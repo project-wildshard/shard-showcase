@@ -12,7 +12,7 @@ def mat(name,c,metal=0,rough=.48):
  return m
 steel=mat("Blue-black tempered steel",(.09,.114,.133),.73,.34); bright=mat("Burnished armor edges",(.225,.246,.259),.81,.26)
 bone=mat("Forged ivory brow",(.63,.56,.45),.52,.31);black=mat("Ash and oil",(.042,.034,.028),.18,.64);hood=mat("Charcoal serge",(.042,.047,.054),0,.81)
-rust=mat("Russet waxed canvas",(.265,.077,.040),0,.72); rustdark=mat("Russet shadow lining",(.104,.026,.016),0,.8)
+rust=mat("Russet waxed canvas",(.245,.072,.039),0,.87); rustdark=mat("Russet shadow lining",(.104,.026,.016),0,.8)
 leather=mat("Saddle leather",(.124,.061,.031),0,.58);skin=mat("Weathered glove hide",(.236,.126,.073),0,.62)
 gold=mat("Aged bronze fixings",(.313,.188,.088),.64,.37)
 def mesh(name,v,f,m,b,smooth=True):
@@ -134,21 +134,35 @@ for i in range(3):
   return x,y,z
  # cap profiles need continuous cross-axis width; a mesh defined by the contour pair below provides actual thickness.
  hull("Right shoulder lames %d"%i,[(1.43-.048*i,.278+.026*i,.381+.023*i,-.092,.095),(1.48-.048*i,.247+.019*i,.407+.019*i,-.119,.12),(1.56-.048*i,.243+.019*i,.392+.019*i,-.101,.104),(1.621-.048*i,.267+.02*i,.353+.018*i,-.065,.073)],steel if i!=1 else bright,'upperL',step=.018,rounding=.039)
-# Diagonal canvas cape and narrow tapering split drape.
+# One long center-lapped panel and a shorter offset side fall, measured
+# against the full costume silhouette. The back/side panel opens the knees
+# instead of repeating the shape of the central cloth.
 def mantle(u,t):
- x= -.066-.294*u-(.028*t*sin(pi*u)); y=-.077-.067*t-.021*sin(pi*u)+.022*sin(14*u)*t
- z=1.616-.093*u-.172*t+.007*sin(u*36)*t*t
+ a=-.08+2.23*u
+ x=-(.136+.206*t)*sin(a)
+ y=.018-(.104+.097*t)*cos(a)+.008*t*sin(16*u)
+ z=1.655-t*(.124+.119*sin(pi*u))-.015*sin(pi*u)+.009*t*t*sin(19*u)
  return x,y,z
-cloth("Russet shoulder mantle",20,14,mantle,rust,'chest')
-def apron(u,t,side):
- x=side*(.032+.144*u+.067*t*u)+.024*sin(3*t+u*3)
- y=-.136-.047*sin(pi*t)-.042*t+.016*cos(u*12+2*t)+.009*sin(u*25-5*t)
- z=1.026-t*(.555-.14*u+(0 if side==1 else -.085))+.010*sin(u*32)*t**5
+cloth("Russet shoulder mantle",24,12,mantle,rust,'chest')
+tube("Mantle rolled seam",[mantle(u,.98) for u in np.linspace(0,1,26)],.0032,rustdark,'chest')
+def front_fall(u,t):
+ q=2*u-1
+ width=.100+.026*sin(pi*t)-.031*t*t
+ center=.031-.061*t+.043*t*t
+ x=center+q*width
+ y=-.146-.030*t-.023*sin(pi*t)+.047*q*q+.012*(.4+.6*t)*cos(3.1*pi*u+1.2*t)
+ z=1.028-t*(.549+.126*u)+.010*sin(19*u+2*t)*t**5
  return x,y,z
-for s in (-1,1):
- cloth("Russet split apron "+str(s),16,24,lambda u,t:apron(u,t,s),rust,'apron')
+def side_fall(u,t):
+ a=.86+u*1.81
+ x=-.026-(.156+.061*t+.012*sin(17*u+2*t)*t)*sin(a)
+ y=-(.140+.057*t)*cos(a)
+ z=1.018-t*(.399+.146*u)+.022*t**3*sin(10*u)
+ return x,y,z
+for name,shape,material,bone in [("Long bias-cut front tabard",front_fall,rust,"apron"),("Offset skirt fall",side_fall,rustdark,"pelvis")]:
+ cloth(name,21,25,shape,material,bone)
  for u in (0,1):
-  tube("Apron piping", [apron(u,t,s) for t in np.linspace(0,1,26)],.0045,rustdark,'apron')
+  tube(name+" | folded selvedge",[shape(u,t) for t in np.linspace(0,1,28)],.0032,rustdark,bone)
 def belt(u,t):
  a=u*2*pi;return .183*cos(a),.135*sin(a),1.023+(t-.5)*.056
 cloth("Waist leather belt",52,2,belt,leather,'pelvis')
