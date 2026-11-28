@@ -1,0 +1,150 @@
+{
+  "artCommit": "e184eebfc3817fb599669c512e25c41b222daf83",
+  "scope": "Local Forge Yard, desktop and emulated portrait touch in Chromium; close inspection isolates the right forearm and hand with the original guard action sampled at 0.68 seconds. No full swept clipping test, physical device or playable production deployment.",
+  "models": [
+    {
+      "id": "visual-hull",
+      "sha256": "3c1e894f1d028acbb1f5e0c1844be7b49d87f30d4be6efbe40cf3e9f74452700",
+      "geometryPositionsSha256": "3a0306d9f8df07a5a1a73c884e3ae5ddc4520fe78b7ff7ad0c283a978dee29c4",
+      "restRigSha256": "25435d84bf842bd9d3ad9487ef91f3579957944a3640e04046f544f80dec92a0",
+      "bytes": 1331728,
+      "joints": 18,
+      "triangles": 57998,
+      "meshParts": 93,
+      "clipCount": 8,
+      "visiblyMovingMeshCenters": {
+        "Stalk": 77,
+        "Planted Strike and Return": 85,
+        "Bellows Break": 83,
+        "Defeat": 93,
+        "Step Turn R": 88
+      }
+    },
+    {
+      "id": "runtime",
+      "sha256": "87448208f5721df31567c25f327d74b883033dbae1ae0371bc410480ee15a1aa",
+      "geometryPositionsSha256": "b5ab1f2e705c3fc126fbbdf834d3f14aae6b6b11f25ee53c52107e7d02ddb460",
+      "restRigSha256": "e23428e917cd0d6f91cceb7470179ec46e6a840b6a92f5bdfa68a4cb67bb74b0",
+      "bytes": 1085204,
+      "joints": 18,
+      "triangles": 35108,
+      "meshParts": 96,
+      "clipCount": 8,
+      "visiblyMovingMeshCenters": {
+        "Stalk": 78,
+        "Planted Strike and Return": 91,
+        "Bellows Break": 90,
+        "Defeat": 96,
+        "Step Turn R": 95
+      }
+    }
+  ],
+  "keyComparisons": {
+    "visual-hull": {
+      "before": {
+        "bytes": 1320968,
+        "channels": 432,
+        "clipKeysSha256": "d63dde286c8d5f1cd4dc135b05ddbf6decc679a5263cbcb6a6bf42e401254d45",
+        "triangles": 57902
+      },
+      "after": {
+        "bytes": 1331728,
+        "channels": 432,
+        "clipKeysSha256": "d63dde286c8d5f1cd4dc135b05ddbf6decc679a5263cbcb6a6bf42e401254d45",
+        "triangles": 57998
+      }
+    },
+    "runtime": {
+      "before": {
+        "bytes": 1154396,
+        "channels": 432,
+        "clipKeysSha256": "343369c70eacfbf6861be98b472dea4d26aecbdd63a9a5fadf50e3f33e602be1",
+        "triangles": 39076
+      },
+      "after": {
+        "bytes": 1085204,
+        "channels": 432,
+        "clipKeysSha256": "343369c70eacfbf6861be98b472dea4d26aecbdd63a9a5fadf50e3f33e602be1",
+        "triangles": 35108
+      }
+    }
+  },
+  "combat": [
+    {
+      "attempt": "visual-hull",
+      "name": "desktop",
+      "viewport": [
+        1024,
+        650
+      ],
+      "trustedChromiumTouch": false,
+      "stalkShotMeters": 0.576,
+      "normalGuardWeight": 0.7143,
+      "guardReleasedAtSpecial": true,
+      "approachMeters": 1.872,
+      "standingNormalStrikeHp": 102,
+      "timedSpecialDodgeHp": 102,
+      "defeatHeroHp": 102,
+      "defeatHeadM": 0.47871,
+      "resetEnemyHp": 57,
+      "resetHeroHp": 120
+    },
+    {
+      "attempt": "visual-hull",
+      "name": "portrait",
+      "viewport": [
+        402,
+        874
+      ],
+      "trustedChromiumTouch": true,
+      "stalkShotMeters": 0.56,
+      "normalGuardWeight": 0.7143,
+      "guardReleasedAtSpecial": true,
+      "approachMeters": 1.872,
+      "standingNormalStrikeHp": 102,
+      "timedSpecialDodgeHp": 102,
+      "defeatHeroHp": 102,
+      "defeatHeadM": 0.47871,
+      "resetEnemyHp": 57,
+      "resetHeroHp": 120
+    },
+    {
+      "attempt": "runtime",
+      "name": "desktop",
+      "viewport": [
+        1024,
+        650
+      ],
+      "trustedChromiumTouch": false,
+      "stalkShotMeters": 0.576,
+      "normalGuardWeight": 0.7143,
+      "guardReleasedAtSpecial": true,
+      "approachMeters": 1.872,
+      "standingNormalStrikeHp": 102,
+      "timedSpecialDodgeHp": 102,
+      "defeatHeroHp": 102,
+      "defeatHeadM": 0.49645,
+      "resetEnemyHp": 57,
+      "resetHeroHp": 120
+    },
+    {
+      "attempt": "runtime",
+      "name": "portrait",
+      "viewport": [
+        402,
+        874
+      ],
+      "trustedChromiumTouch": true,
+      "stalkShotMeters": 0.592,
+      "normalGuardWeight": 0.7143,
+      "guardReleasedAtSpecial": true,
+      "approachMeters": 1.872,
+      "standingNormalStrikeHp": 102,
+      "timedSpecialDodgeHp": 102,
+      "defeatHeroHp": 102,
+      "defeatHeadM": 0.49645,
+      "resetEnemyHp": 57,
+      "resetHeroHp": 120
+    }
+  ]
+}
