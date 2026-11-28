@@ -1,0 +1,92 @@
+[
+  {
+    "id": "panel",
+    "sha256": "c0ed7cb7b85695742698cc9a9f0cf2b0500da81711aff3064e9f086b0f3be248",
+    "geometryPositionsSha256": "c2015d1157354967e9ef6ad62cce6eb6481ea82da299ee9707e93112e2fe463a",
+    "restRigSha256": "1831c7e00d4655ae1a9fc933ccc17edd214deb401b8ccdb9047ccaf6cc77829c",
+    "bytes": 1004072,
+    "joints": 18,
+    "triangles": 20290,
+    "meshParts": 128,
+    "clipCount": 8,
+    "visiblyMovingMeshCenters": {
+      "Stalk": 107,
+      "Planted Strike and Return": 125,
+      "Bellows Break": 123,
+      "Defeat": 127,
+      "Step Turn R": 121
+    }
+  },
+  {
+    "id": "sculpt",
+    "sha256": "4a5035a5d04ea15daf0773452e3238411639f7173f8effb156f501fe3a610143",
+    "geometryPositionsSha256": "fdab3e7ae9b937b4bd045df00a04fd7aeed6e47d51073415dd1b56d9da4ac69f",
+    "restRigSha256": "2d4460366ea62fa40aa37367e323efdceb4323feb4c40e48892382ca6a81cf6d",
+    "bytes": 2507112,
+    "joints": 18,
+    "triangles": 54668,
+    "meshParts": 120,
+    "clipCount": 8,
+    "visiblyMovingMeshCenters": {
+      "Stalk": 104,
+      "Planted Strike and Return": 117,
+      "Bellows Break": 114,
+      "Defeat": 120,
+      "Step Turn R": 114
+    }
+  },
+  {
+    "id": "pattern",
+    "sha256": "e6b46539f2f3d55b7bfb9e6216ff52fbe61294480ee2167366c9ce3aba108b0f",
+    "geometryPositionsSha256": "5c2a6bbf501baf77c2db1d91e68530547d5a6f2923673f0dd6f4a51c98b07be3",
+    "restRigSha256": "96e2801f4633d89c4cce638f55374820b5daa139dafba2472c931684c2c6ef78",
+    "bytes": 4463652,
+    "joints": 18,
+    "triangles": 96960,
+    "meshParts": 179,
+    "clipCount": 8,
+    "visiblyMovingMeshCenters": {
+      "Stalk": 140,
+      "Planted Strike and Return": 177,
+      "Bellows Break": 175,
+      "Defeat": 179,
+      "Step Turn R": 176
+    }
+  },
+  {
+    "id": "visual-hull",
+    "sha256": "60a5d57be8fd75640e3384eb8b9a21afb73ace151e515beeb21b12219b96bb3c",
+    "geometryPositionsSha256": "ac128262dabc3fe964939519db48df402fe53db8043b8ae03b05044ceda0928b",
+    "restRigSha256": "25435d84bf842bd9d3ad9487ef91f3579957944a3640e04046f544f80dec92a0",
+    "bytes": 1224564,
+    "joints": 18,
+    "triangles": 52096,
+    "meshParts": 84,
+    "clipCount": 8,
+    "visiblyMovingMeshCenters": {
+      "Stalk": 58,
+      "Planted Strike and Return": 77,
+      "Bellows Break": 74,
+      "Defeat": 84,
+      "Step Turn R": 79
+    }
+  },
+  {
+    "id": "runtime",
+    "sha256": "9a0e97971d11c2cbabf0b21f8ce0afd9c869a50c3c38ba152869d6f9a416f03a",
+    "geometryPositionsSha256": "4566ea9051d0b685aa116322162ab3c85cda3afbf9e424a7a0ba150f855285da",
+    "restRigSha256": "e23428e917cd0d6f91cceb7470179ec46e6a840b6a92f5bdfa68a4cb67bb74b0",
+    "bytes": 852196,
+    "joints": 18,
+    "triangles": 38586,
+    "meshParts": 89,
+    "clipCount": 8,
+    "visiblyMovingMeshCenters": {
+      "Stalk": 72,
+      "Planted Strike and Return": 84,
+      "Bellows Break": 83,
+      "Defeat": 89,
+      "Step Turn R": 88
+    }
+  }
+]

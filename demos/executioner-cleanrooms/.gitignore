@@ -1,0 +1,8 @@
+**/*.glb
+**/*.blend
+**/__pycache__/
+**/*.blend1
+**/*-still.png
+**/*-proof.png
+**/*-beauty.png
+**/reference-comparison.png

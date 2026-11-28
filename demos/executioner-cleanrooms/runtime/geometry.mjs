@@ -1,0 +1,101 @@
+import * as T from '../../forge-yard/node_modules/three/build/three.module.js';
+import {writeFileSync} from 'node:fs';
+// Geometry kept in authoring coordinates: right +X, up +Z, face -Y.
+const meshes=[];
+const palette={steel:[.113,.151,.177,.68,.31],edge:[.26,.30,.32,.76,.28],black:[.041,.052,.056,.23,.68],rust:[.31,.074,.039,.04,.87],seam:[.172,.036,.019,.02,.92],bone:[.53,.50,.395,.36,.38],leather:[.122,.068,.046,.05,.77],gold:[.33,.19,.087,.73,.35],glow:[.04,.24,.28,.26,.34]};
+const A={root:[0,0,0],pelvis:[0,.015,1.04],chest:[0,.005,1.37],neck:[0,.015,1.69],head:[0,0,1.77], upperL:[.255,.014,1.575],foreL:[.352,-.02,1.29],handL:[.396,-.101,1.064],upperR:[-.255,.014,1.575],foreR:[-.34,-.015,1.29],handR:[-.39,-.095,1.059],thighL:[.102,.012,1.04],shinL:[.137,-.035,.635],footL:[.156,.022,.147],thighR:[-.102,.012,1.04],shinR:[-.135,-.035,.635],footR:[-.156,.022,.147],apron:[0,-.138,1.075]};
+function surface(name,bone,mat,nu,nv,p){
+ const pts=[],tri=[];
+ nu=Math.max(8,Math.round(nu*.75)); nv=Math.max(2,Math.round(nv*.67));
+ for(let j=0;j<=nv;j++)for(let i=0;i<=nu;i++)pts.push(...p(i/nu,j/nv));
+ for(let j=0;j<nv;j++)for(let i=0;i<nu;i++){let a=j*(nu+1)+i,b=a+nu+1;tri.push(a,a+1,b,b,a+1,b+1);}
+ const g=new T.BufferGeometry().setAttribute('position',new T.Float32BufferAttribute(pts,3));
+ g.setIndex(tri);g.computeVertexNormals();
+ meshes.push({name,bone,mat,vertices:Array.from(g.attributes.position.array),triangles:tri});
+}
+const mix=(a,b,t)=>a+(b-a)*t, lerp=(a,b,t)=>a.map((v,i)=>mix(v,b[i],t)), sin=Math.sin,cos=Math.cos,TAU=Math.PI*2;
+function rings(name,bone,mat,rows,start=0,end=TAU,n=40,ripple=0){
+ surface(name,bone,mat,n,(rows.length-1)*3,(u,v)=>{
+   const t=v*(rows.length-1),i=Math.min(Math.floor(t),rows.length-2),[x,y,z,rx,ry]=lerp(rows[i],rows[i+1],t-i), a=mix(start,end,u);
+   return [x+rx*sin(a)*(1+ripple*cos(a*7+v*2)),y-ry*cos(a),z];
+ });
+}
+function limb(name,bone,mat,from,to,profile,start=0,end=TAU,n=32){
+ const a=new T.Vector3(...from),b=new T.Vector3(...to);
+ const axis=new T.Vector3().subVectors(b,a).normalize();
+ const side=new T.Vector3().crossVectors(new T.Vector3(0,1,0),axis).normalize(), face=new T.Vector3().crossVectors(axis,side);
+ surface(name,bone,mat,n,(profile.length-1)*3,(u,v)=>{
+ const k=v*(profile.length-1),i=Math.min(Math.floor(k),profile.length-2),[t,w,d]=lerp(profile[i],profile[i+1],k-i), q=mix(start,end,u);
+ return a.clone().lerp(b,t).addScaledVector(side,w*sin(q)).addScaledVector(face,-d*cos(q)).toArray();
+ });
+}
+const blob=(n,b,m,x,y,z,w,d,h)=>rings(n,b,m,[[x,y,z-h,.001,.001],[x,y,z-h*.83,w*.54,d*.54],[x,y,z-h*.47,w*.86,d*.86],[x,y,z,w,d],[x,y,z+h*.47,w*.86,d*.86],[x,y,z+h*.83,w*.54,d*.54],[x,y,z+h,.001,.001]]);
+rings('fitted coat waist','pelvis','black',[[0,.022,.947,.128,.087],[0,.024,.99,.167,.106],[0,.026,1.09,.154,.109],[0,.027,1.18,.137,.111]]);
+rings('tailored chest','chest','black',[[0,.03,1.075,.141,.107],[0,.033,1.24,.156,.115],[0,.032,1.39,.184,.13],[0,.025,1.51,.215,.113],[0,.017,1.6,.20,.093],[0,.019,1.66,.101,.069]]);
+rings('forged chest cuirass','chest','steel',[[0,.008,1.145,.133,.116],[0,.006,1.225,.155,.128],[0,.005,1.38,.185,.142],[0,.011,1.49,.214,.126],[0,.012,1.56,.181,.099],[0,.016,1.599,.121,.082]],-1.27,1.27,36);
+for(let j=0;j<3;j++){let z=1.14+j*.045;rings('overlapping abdominal lame '+j,'pelvis',j===2?'edge':'steel',[[0,.016,z,.142,.113],[0,.015,z+.01,.151,.123],[0,.014,z+.04,.147,.118]],-1.2,1.2);}
+rings('leather belt','pelvis','leather',[[0,.018,1.063,.162,.123],[0,.018,1.072,.167,.128],[0,.02,1.115,.162,.126],[0,.021,1.124,.158,.121]]);
+blob('cast belt buckle','pelvis','gold',0,-.119,1.096,.035,.014,.025);
+blob('black buckle insert','pelvis','black',0,-.131,1.095,.021,.005,.012);
+rings('quilted throat','neck','black',[[0,.022,1.566,.092,.079],[0,.021,1.62,.087,.077],[0,.013,1.7,.062,.065],[0,.012,1.76,.057,.052]]);
+for(let i=0;i<4;i++){let z=1.63+i*.019;rings('throat rolled hem '+i,'neck','steel',[[0,.011,z,.075-i*.004,.083-i*.003],[0,.011,z+.003,.077-i*.004,.087-i*.003],[0,.011,z+.006,.073-i*.004,.082-i*.003]],-1.2,1.2);}
+blob('shrouded head','head','black',0,.009,1.803,.1,.086,.139);
+rings('hood drape','head','black',[[0,.041,1.648,.081,.074],[0,.036,1.69,.108,.091],[0,.021,1.75,.115,.106],[0,.015,1.836,.111,.115],[0,.02,1.913,.085,.092],[0,.029,1.961,.033,.043],[0,.032,1.975,.001,.001]],.95,TAU-.95,44,.04);
+rings('hood crown fold','head','steel',[[0,.013,1.866,.107,.106],[0,.013,1.90,.092,.112],[0,.014,1.936,.071,.094],[0,.023,1.962,.047,.071],[0,.029,1.977,.005,.009]],-.98,1.09,28,.045);
+rings('ivory forged visor','head','bone',[[0,-.005,1.737,.038,.082],[0,-.013,1.756,.061,.085],[0,-.014,1.793,.075,.096],[0,-.013,1.826,.079,.105],[0,-.004,1.867,.071,.102],[0,.002,1.9,.043,.083],[0,.009,1.917,.018,.058]],-1.45,1.45,38);
+for(const [i,z] of [1.774,1.789,1.807,1.829].entries()){
+ rings('recessed visor slit '+i,'head','black',[[0,-.024,z,.07,.099],[0,-.025,z+.005,.073,.10],[0,-.024,z+.009,.07,.099]],-.95,.95,28);
+}
+for(const x of [-.035,.035])blob('muted eye optic','head','glow',x,-.116,1.834,.015,.003,.0025);
+function drape(n,b,m,w,h,fl,y,z,x,twist=0){
+ surface(n,b,m,42,28,(u,v)=>{
+ const q=2*u-1, folds=sin(u*28+v*.9), width=w*(.78+fl*v);
+ return [x+q*width+twist*v*v,y+.058*q*q-v*.03+.012*(.2+v)*folds,z-v*h*(.69+.31*cos(q*1.62))+.024*v*sin(u*20)];
+ });
+}
+drape('split rust apron','apron','rust',.155,.57,.43,-.137,1.077,.018,-.045);
+drape('left folded skirt panel','pelvis','rust',.104,.40,.58,-.039,1.088,.161,.058);
+drape('right folded skirt panel','pelvis','seam',.11,.46,.42,-.028,1.092,-.167,-.083);
+drape('back coat hem','pelvis','seam',.202,.40,.35,.11,1.08,0,.05);
+surface('rust half mantle','chest','rust',46,25,(u,v)=>{
+ const q=mix(-1.9,.23,u);return [.013+(.123+.201*v)*sin(q),.022-(.151+.058*v)*cos(q)+.013*v*cos(29*u),1.688-v*(.175+.084*sin(Math.PI*u))-.017*v*sin(32*u)];
+});
+surface('crossed leather baldric','chest','leather',10,40,(u,v)=>{
+ let x=mix(-.172,.139,v)+(u-.5)*.044,z=mix(1.605,1.153,v)+(u-.5)*.02;return[x,-.143+.38*x*x-.005*sin(Math.PI*u),z];
+});
+for(const dir of [1,-1]){
+const s=dir>0?'L':'R',U=A['upper'+s],E=A['fore'+s],H=A['hand'+s],Q=A['thigh'+s],K=A['shin'+s],F=A['foot'+s];
+limb('upper sleeve '+s,'upper'+s,'black',U,E,[[0,.051,.06],[.1,.078,.084],[.46,.074,.076],[.87,.059,.063],[1,.055,.059]]);
+limb('slate upper arm defense '+s,'upper'+s,'steel',U,E,[[.23,.074,.086],[.31,.079,.091],[.64,.069,.079],[.85,.053,.064]],-1.35,1.35);
+for(let j=0;j<(dir===1?3:2);j++){
+ const x=U[0]+dir*(.025+j*.026),z=U[2]+.043-j*.044,w=.121-j*.01;
+ rings('laminated sculpted pauldron '+s+j,'upper'+s,j===0?'edge':'steel',[[x,.023,z-.055,w*.88,.11],[x,.022,z-.046,w,.124],[x-dir*.015,.027,z+.007,w*.93,.101],[x-dir*.025,.029,z+.053,w*.57,.073],[x-dir*.046,.029,z+.071,.019,.029]],-1.63,1.63,38);
+}
+blob('elbow articulating pad '+s,'fore'+s,'steel',E[0],E[1]-.029,E[2],.06,.061,.073);
+limb('forearm gauntlet '+s,'fore'+s,'leather',E,H,[[0,.046,.05],[.24,.058,.063],[.75,.046,.052],[1,.036,.043]]);
+limb('sculpted bracer '+s,'fore'+s,'steel',E,H,[[.19,.055,.062],[.26,.069,.075],[.64,.06,.064],[.87,.044,.053]],-1.35,1.35);
+limb('cuff braid '+s,'fore'+s,'gold',E,H,[[.81,.046,.055],[.84,.047,.056],[.87,.045,.054]]);
+blob('glove palm '+s,'hand'+s,'leather',H[0],H[1]-.009,H[2]-.037,.042,.029,.057);
+for(let j=0;j<4;j++){
+ const x=H[0]+(j-1.5)*.018,y=H[1]-.007;
+ limb('articulated finger '+s+j,'hand'+s,'leather',[x,y,H[2]-.064],[x-dir*.008,y-.018,H[2]-.124+.006*Math.abs(j-1.4)],[[0,.011,.013],[.34,.01,.012],[.75,.009,.01],[1,.002,.003]],0,TAU,12);
+ blob('knuckle shield '+s+j,'hand'+s,'steel',x,y-.021,H[2]-.071,.009,.006,.012);
+}
+limb('abducted thumb '+s,'hand'+s,'leather',[H[0]-dir*.031,H[1]-.008,H[2]-.028],[H[0]-dir*.057,H[1]-.034,H[2]-.079],[[0,.014,.016],[.5,.014,.015],[1,.004,.005]],0,TAU,14);
+limb('tailored trousers '+s,'thigh'+s,'black',Q,K,[[0,.081,.086],[.23,.086,.093],[.57,.073,.077],[.92,.057,.064],[1,.054,.059]]);
+limb('tapered thigh steel '+s,'thigh'+s,'steel',Q,K,[[.15,.079,.099],[.24,.089,.11],[.52,.079,.094],[.81,.059,.074]],-1.45,1.45);
+for(const f of [.33,.53])limb('thigh lame rim '+s+f,'thigh'+s,'edge',Q,K,[[f,.08,.102],[f+.013,.081,.104]],-1.23,1.23);
+blob('forged knee cup '+s,'shin'+s,'edge',K[0],K[1]-.05,K[2],.067,.047,.083);
+limb('padded calf '+s,'shin'+s,'leather',K,F,[[0,.056,.06],[.18,.065,.075],[.47,.064,.074],[.72,.047,.06],[1,.041,.054]]);
+limb('fluted tapered greave '+s,'shin'+s,'steel',K,F,[[.07,.058,.069],[.16,.069,.083],[.43,.067,.086],[.73,.049,.068],[.92,.046,.062]],-1.48,1.48);
+limb('convex shin keel '+s,'shin'+s,'edge',K,F,[[.2,.057,.087],[.41,.057,.094],[.73,.041,.074],[.86,.037,.063]],-.22,.22,14);
+rings('formed boot and heel '+s,'foot'+s,'leather',[[F[0],-.044,.014,.056,.117],[F[0],-.051,.025,.06,.122],[F[0],-.048,.059,.061,.122],[F[0],-.041,.085,.055,.109],[F[0],-.009,.11,.05,.077],[F[0],.018,.161,.046,.058],[F[0],.02,.176,.042,.055]]);
+rings('stitched thick outsole '+s,'foot'+s,'black',[[F[0],-.049,.002,.055,.119],[F[0],-.048,.013,.062,.125],[F[0],-.05,.03,.061,.123]]);
+rings('burnished toe guard '+s,'foot'+s,'steel',[[F[0],-.055,.046,.06,.117],[F[0],-.055,.072,.057,.115],[F[0],-.059,.093,.044,.085]],-1.03,1.03,28);
+}
+// The presentation rig points its hands along their positive bone axis.
+for (const m of meshes) if (/^hand[LR]$/.test(m.bone)) {
+ const [,y,z]=A[m.bone];
+ for(let i=0;i<m.vertices.length;i+=3) {m.vertices[i+1]=2*y-m.vertices[i+1];m.vertices[i+2]=2*z-m.vertices[i+2];}
+}
+writeFileSync(process.argv[2]||'/tmp/runtime-executioner.json',JSON.stringify({palette,anchors:A,meshes}));

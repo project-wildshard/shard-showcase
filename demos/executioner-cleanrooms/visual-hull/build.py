@@ -1,0 +1,198 @@
+"""Fresh cleanroom visual-hull Executioner. Run Blender --background --python build.py -- /abs/model.glb."""
+import bpy, numpy as np, math, sys
+from pathlib import Path
+from mathutils import Vector
+from math import sin,cos,pi
+bpy.ops.wm.read_factory_settings(use_empty=True)
+C=bpy.data.collections.new("Forged Warden | measured orthogonal silhouettes");bpy.context.scene.collection.children.link(C)
+B=[]
+def mat(name,c,metal=0,rough=.48):
+ m=bpy.data.materials.new(name);m.diffuse_color=(*c,1);m.use_nodes=True
+ n=m.node_tree.nodes.get("Principled BSDF");n.inputs['Base Color'].default_value=(*c,1);n.inputs['Metallic'].default_value=metal;n.inputs['Roughness'].default_value=rough
+ return m
+steel=mat("Blue-black tempered steel",(.09,.114,.133),.73,.34); bright=mat("Burnished armor edges",(.225,.246,.259),.81,.26)
+bone=mat("Forged ivory brow",(.63,.56,.45),.52,.31);black=mat("Ash and oil",(.042,.034,.028),.18,.64);hood=mat("Charcoal serge",(.042,.047,.054),0,.81)
+rust=mat("Russet waxed canvas",(.265,.077,.040),0,.72); rustdark=mat("Russet shadow lining",(.104,.026,.016),0,.8)
+leather=mat("Saddle leather",(.124,.061,.031),0,.58);skin=mat("Weathered glove hide",(.236,.126,.073),0,.62)
+gold=mat("Aged bronze fixings",(.313,.188,.088),.64,.37)
+def mesh(name,v,f,m,b,smooth=True):
+ me=bpy.data.meshes.new(name);me.from_pydata(v,[],f);me.update();o=bpy.data.objects.new(name,me);C.objects.link(o);me.materials.append(m)
+ for p in me.polygons:p.use_smooth=smooth
+ B.append((o,b));return o
+def signed(x,z,poly):
+ d=np.full(np.broadcast_shapes(np.shape(x),np.shape(z)),np.inf);inside=np.zeros_like(d,dtype=bool)
+ for (a,b),(c,e) in zip(poly,poly[1:]+poly[:1]):
+  u=np.clip(((x-a)*(c-a)+(z-b)*(e-b))/((c-a)**2+(e-b)**2),0,1);d=np.minimum(d,(x-a-u*(c-a))**2+(z-b-u*(e-b))**2)
+  if b!=e: inside^=((b>z)!=(e>z))&(x<(c-a)*(z-b)/(e-b)+a)
+ return np.sqrt(d)*np.where(inside,-1,1)
+def poly(rows,which):
+ # each row: height, left, right, near, far; two distinct orthographic cuts
+ i,j=(1,2) if which==0 else (3,4)
+ return [(r[i],r[0]) for r in rows]+[(r[j],r[0]) for r in rows[::-1]]
+CUBE=np.array([(0,0,0),(1,0,0),(1,1,0),(0,1,0),(0,0,1),(1,0,1),(1,1,1),(0,1,1)])
+TETS=((0,5,1,6),(0,1,2,6),(0,2,3,6),(0,3,7,6),(0,7,4,6),(0,4,5,6))
+def hull(name,rows,m,b,origin=(0,0,0),q=None,step=.026,rounding=.021,power=2.55):
+ p=poly(rows,0);r=poly(rows,1)
+ axes=[np.linspace(lo,hi,max(6,math.ceil((hi-lo)/step)+1)) for lo,hi in [(min(x for x,z in p)-.035,max(x for x,z in p)+.035),(min(x for x,z in r)-.035,max(x for x,z in r)+.035),(rows[0][0]-.035,rows[-1][0]+.035)]]
+ xx,yy,zz=np.ix_(*axes); sx=signed(xx,zz,p); sy=signed(yy,zz,r)
+ # Smooth maximum erodes squared corners while preserving the calibrated central contours.
+ sm=np.clip(rounding-np.abs(sx-sy),0,None);field=np.maximum(sx,sy)+sm*sm/(4*rounding)
+ # Orthogonal intersection is the envelope; resolved cross sections carve its unobserved corners.
+ h=np.asarray([r[0] for r in rows]); limits=[np.interp(zz,h,[r[i] for r in rows]) for i in range(1,5)]
+ xl,xr,yn,yf=limits
+ wx=(xr-xl)/2;wy=(yf-yn)/2
+ e=(((np.abs(xx-(xl+xr)/2)/wx)**power+(np.abs(yy-(yn+yf)/2)/wy)**power)**(1/power)-1)*np.minimum(wx,wy)
+ field=np.maximum(field,e)
+ base=np.stack([field[i:i+field.shape[0]-1,j:j+field.shape[1]-1,k:k+field.shape[2]-1] for i,j,k in CUBE],-1)
+ active=np.argwhere((base.max(-1)>0)&(base.min(-1)<0));vs=[];fs=[];edges={};o=Vector(origin)
+ for ci in active:
+  ids=[tuple(k) for k in (CUBE+ci)]; vals=base[tuple(ci)]
+  coords=[Vector(tuple(axes[a][v[a]] for a in range(3))) for v in ids]
+  def intersection(i,j):
+   key=tuple(sorted((ids[i],ids[j])))
+   if key in edges:return edges[key]
+   v=coords[i].lerp(coords[j],float(vals[i]/(vals[i]-vals[j])));edges[key]=len(vs)
+   vs.append(tuple(o+(q@v if q else v)));return edges[key]
+  for tet in TETS:
+   inn=[i for i in tet if vals[i]<0];out=[i for i in tet if vals[i]>=0]
+   if not inn or not out:continue
+   if len(inn)==2:
+    a,b0=inn;c,d=out;e,f,g,h=intersection(a,c),intersection(a,d),intersection(b0,c),intersection(b0,d);ts=[(e,f,g),(f,h,g)]
+   else:
+    one,other=(inn,out) if len(inn)==1 else (out,inn)
+    ts=[tuple(intersection(one[0],j) for j in other)]
+   normal=coords[out[0]]-coords[inn[0]]
+   if q:normal=q@normal
+   for a,b0,c in ts:
+    A,D,E=map(lambda j:Vector(vs[j]),(a,b0,c));fs.append((a,b0,c) if (D-A).cross(E-A).dot(normal)>0 else (a,c,b0))
+ obj=mesh(name,vs,fs,m,b)
+ if len(fs)>1000:
+  bpy.context.view_layer.objects.active=obj
+  mod=obj.modifiers.new("Contour-preserving triangle reduction","DECIMATE");mod.ratio=max(.40,850/len(fs))
+  bpy.ops.object.modifier_apply(modifier=mod.name)
+ return obj
+def sym(rows):
+ return [(z,-w,w,-d,d) for z,w,d in rows]
+A={'root':(0,0,0),'pelvis':(0,0,.96),'chest':(0,0,1.29),'neck':(0,0,1.63),'head':(0,0,1.71),'upperL':(.27,0,1.51),'foreL':(.36,-.012,1.272),'handL':(.43,-.06,1.04),'upperR':(-.267,0,1.51),'foreR':(-.358,-.022,1.274),'handR':(-.435,-.08,1.052),'thighL':(.112,0,.99),'shinL':(.168,-.021,.555),'footL':(.205,.022,.124),'thighR':(-.112,0,.99),'shinR':(-.168,-.026,.555),'footR':(-.205,.022,.124),'apron':(0,-.143,1.025)}
+def limb(name,b,start,end,profile,m,step=.026,rounding=.023):
+ d=Vector(end)-Vector(start);q=d.to_track_quat('Z','Y')
+ return hull(name,[(z*d.length,a,c,e,f) for z,a,c,e,f in profile],m,b,start,q,step,rounding)
+hull("Forged cuirass",[(1.01,-.14,.14,-.098,.102),(1.09,-.191,.191,-.139,.111),(1.20,-.181,.175,-.143,.133),(1.37,-.224,.232,-.171,.147),(1.49,-.25,.26,-.139,.129),(1.55,-.206,.207,-.112,.112),(1.62,-.096,.101,-.077,.083)],steel,'chest',step=.025,rounding=.065)
+hull("Waist and saddle pelvis",sym([(.876,.158,.103),(.927,.19,.121),(1.024,.179,.122),(1.124,.161,.11)]),black,'pelvis',rounding=.045)
+hull("Ringmail throat",sym([(1.49,.10,.09),(1.56,.108,.091),(1.66,.088,.078),(1.77,.083,.074)]),bright,'neck',step=.020)
+hull("Helmet shell",[(1.69,-.070,.070,-.110,.078),(1.74,-.103,.101,-.139,.102),(1.82,-.103,.101,-.139,.113),(1.915,-.089,.085,-.111,.096),(1.968,-.045,.047,-.054,.061)],steel,'head',step=.017,rounding=.035)
+hull("Ivory forged brow",[(1.792,-.089,.089,-.15,-.109),(1.824,-.104,.104,-.159,-.092),(1.904,-.084,.084,-.121,-.047),(1.952,-.038,.042,-.069,-.018)],bone,'head',step=.013,rounding=.028)
+hull("Black visor inset",[(1.771,-.079,.079,-.147,-.107),(1.783,-.097,.097,-.161,-.109),(1.804,-.093,.093,-.16,-.11)],black,'head',step=.010,rounding=.016)
+def tube(n,pts,r,m,b):
+ d=bpy.data.curves.new(n,'CURVE');d.dimensions='3D';d.bevel_depth=r;d.bevel_resolution=1
+ sp=d.splines.new('POLY');sp.points.add(len(pts)-1)
+ for a,p in zip(sp.points,pts):a.co=(*p,1)
+ o=bpy.data.objects.new(n,d);C.objects.link(o);d.materials.append(m);bpy.context.view_layer.objects.active=o
+ bpy.ops.object.select_all(action='DESELECT');o.select_set(True);bpy.ops.object.convert(target='MESH');B.append((o,b))
+for i in range(3):
+ z=1.756-i*.017
+ tube("Forged breathing rib",[(x,-.152+.041*(abs(x)/.083)**2,z+.011*(abs(x)/.083)) for x in np.linspace(-.083,.083,13)],.0065,bright,'head')
+def cloth(n,nx,ny,fn,m,b,alt=None):
+ v=[fn(i/nx,j/ny) for j in range(ny+1) for i in range(nx+1)];f=[]
+ for j in range(ny):
+  for i in range(nx):
+   a=j*(nx+1)+i; f.append((a,a+1,a+nx+2,a+nx+1))
+ o=mesh(n,v,f,m,b);mod=o.modifiers.new("Canvas thickness","SOLIDIFY");mod.thickness=.009
+ bpy.context.view_layer.objects.active=o;bpy.ops.object.modifier_apply(modifier=mod.name)
+ return o
+def hoodfn(u,t):
+ a=(u-.5)*3.40; x=sin(a)*(.127+.014*t);z=1.72+.283*cos(a)-(.105*t+.073*t*abs(sin(a)));y=-.122+.260*t+.052*t*cos(a);y+=.009*sin(5*a+2*t)
+ return x,y,z
+cloth("Deep open-face hood, curved seam",24,14,hoodfn,hood,'head')
+for u in (0,1):
+ tube("Weighted hood edge",[hoodfn(u,t) for t in np.linspace(0,1,16)],.006,black,'head')
+tube("Hood opening piping",[hoodfn(u,0) for u in np.linspace(0,1,26)],.0045,black,'head')
+for s in ('L','R'):
+ k=1 if s=='L' else -1
+ up,el,ha=(A[x+s] for x in ('upper','fore','hand'))
+ limb("Fitted sleeve", "upper"+s,up,el,sym([(-.17,.063,.066),(0,.096,.093),(.39,.103,.098),(.89,.079,.072),(1.16,.065,.063)]),black)
+ limb("Tapered vambrace","fore"+s,el,ha,sym([(-.13,.062,.063),(.12,.087,.081),(.31,.092,.091),(.65,.074,.079),(.94,.059,.059),(1.03,.053,.051)]),steel)
+ limb("Leather inner cuff","fore"+s,el,ha,sym([(.80,.06,.06),(.88,.076,.071),(1.06,.063,.059)]),leather,step=.015)
+ palm=Vector(ha)+Vector((.018*k,-.005,-.080))
+ limb("Articulated glove palm","hand"+s,ha,palm,sym([(-.16,.031,.034),(.22,.053,.042),(.57,.057,.036),(1,.044,.032)]),skin,step=.015)
+ for i in range(4):
+  x=(i-1.5)*.022
+  tube("Curled individual glove digit",[(palm.x+x,palm.y-.015,palm.z+.028),(palm.x+x,palm.y-.028,palm.z-.030-.006*(2-abs(i-1.5))),(palm.x+x,palm.y-.054,palm.z-.041)],.0105,skin,'hand'+s)
+ tube("Opposed thumb",[(palm.x-.043*k,palm.y-.015,palm.z+.041),(palm.x-.065*k,palm.y-.043,palm.z+.024),(palm.x-.055*k,palm.y-.065,palm.z-.004)],.014,skin,'hand'+s)
+ th,kn,fo=(A[x+s] for x in ('thigh','shin','foot'))
+ limb("Fitted upper leg","thigh"+s,th,kn,sym([(-.17,.078,.083),(.11,.095,.105),(.45,.101,.112),(.87,.077,.086),(1.14,.069,.071)]),black)
+ limb("Tapered greave","shin"+s,kn,fo,sym([(-.13,.068,.072),(.12,.078,.087),(.53,.077,.083),(.78,.061,.070),(1.05,.052,.056)]),steel)
+ x,y,z=kn
+ hull("Kneecap boss",[(z-.079,-.032,.029,-.091,-.045),(z-.049,-.068,.066,-.131,-.047),(z+.015,-.072,.069,-.137,-.043),(z+.082,-.043,.045,-.107,-.042)],bright,'shin'+s,(x,y,0),step=.016)
+ x,y,z=fo
+ hull("Leather weighted boot",[(.006,-.066,.066,-.198,.071),(.039,-.081,.079,-.209,.079),(.07,-.072,.073,-.197,.075),(.125,-.067,.067,-.128,.075),(.183,-.052,.052,-.067,.062)],leather,'foot'+s,(x,y,0),step=.019,rounding=.026)
+ hull("Black heel and sole",[(.000,-.065,.065,-.176,.068),(.017,-.083,.082,-.211,.086),(.040,-.076,.074,-.203,.078)],black,'foot'+s,(x,y,0),step=.018)
+# Layered wraps sit around rather than in front of the shoulder's own silhouette.
+for i in range(3):
+ def shell(u,t):
+  a=(u-.5)*2.86; x=.274+(.155+.014*i)*sin(a)*cos(.3+t*.85); y=-.078+.184*t; z=1.519-.057*i+(.133-.015*i)*cos(a)*cos(.25+t*.9)
+  return x,y,z
+ # cap profiles need continuous cross-axis width; a mesh defined by the contour pair below provides actual thickness.
+ hull("Right shoulder lames %d"%i,[(1.43-.048*i,.278+.026*i,.381+.023*i,-.092,.095),(1.48-.048*i,.247+.019*i,.407+.019*i,-.119,.12),(1.56-.048*i,.243+.019*i,.392+.019*i,-.101,.104),(1.621-.048*i,.267+.02*i,.353+.018*i,-.065,.073)],steel if i!=1 else bright,'upperL',step=.018,rounding=.039)
+# Diagonal canvas cape and narrow tapering split drape.
+def mantle(u,t):
+ x= -.066-.294*u-(.028*t*sin(pi*u)); y=-.077-.067*t-.021*sin(pi*u)+.022*sin(14*u)*t
+ z=1.616-.093*u-.172*t+.007*sin(u*36)*t*t
+ return x,y,z
+cloth("Russet shoulder mantle",20,14,mantle,rust,'chest')
+def apron(u,t,side):
+ x=side*(.032+.144*u+.067*t*u)+.024*sin(3*t+u*3)
+ y=-.136-.047*sin(pi*t)-.042*t+.016*cos(u*12+2*t)+.009*sin(u*25-5*t)
+ z=1.026-t*(.555-.14*u+(0 if side==1 else -.085))+.010*sin(u*32)*t**5
+ return x,y,z
+for s in (-1,1):
+ cloth("Russet split apron "+str(s),16,24,lambda u,t:apron(u,t,s),rust,'apron')
+ for u in (0,1):
+  tube("Apron piping", [apron(u,t,s) for t in np.linspace(0,1,26)],.0045,rustdark,'apron')
+def belt(u,t):
+ a=u*2*pi;return .183*cos(a),.135*sin(a),1.023+(t-.5)*.056
+cloth("Waist leather belt",52,2,belt,leather,'pelvis')
+tube("Diagonal leather harness",[(-.16+.30*t,-.171-.018*sin(pi*t),1.48-.32*t) for t in np.linspace(0,1,22)],.018,leather,'chest')
+for x,y,z,r,b in [(-.01,-.144,1.023,.038,'pelvis'),(.075,-.17,1.225,.018,'chest')]:
+ tube("Aged brass keeper",[(x+r*cos(i*pi/16),y,z+r*sin(i*pi/16)) for i in range(33)],.006,gold,b)
+# Visible seams, splines and rivets distinguish the materials without baking light.
+for s in ('L','R'):
+ k=1 if s=='L' else -1
+ tube('Greave center rail',[(k*.167,-.132,.48),(k*.182,-.108,.36),(k*.193,-.078,.21)],.0055,bright,'shin'+s)
+ tube('Greave ankle cuff',[(k*.200+x,-.07+.087*(abs(x)/.066)**2,.19) for x in np.linspace(-.065,.065,13)],.008,bright,'shin'+s)
+ tube('Vambrace rail',[(k*.393,-.094,1.22),(k*.417,-.127,1.14),(k*.434,-.117,1.093)],.006,bright,'fore'+s)
+for i in range(5):
+ x=-.126+i*.058
+ tube("Brow anchor stud",[(x*.69,-.161,1.828),(x*.69,-.153,1.828)],.0037,gold,'head')
+# Small geometry details are export-visible; no studio-only procedural shader disguise.
+for k in (-1,1):
+ tube('Cuirass sweeping facet seam',[(x*k,y,z) for x,y,z in [(.03,-.170,1.382),(.127,-.159,1.44),(.181,-.13,1.476),(.215,-.101,1.469)]],.0038,bright,'chest')
+ tube('Cuirass waist lapped roll',[(x*k,y,z) for x,y,z in [(.01,-.144,1.123),(.055,-.140,1.139),(.105,-.128,1.168),(.158,-.106,1.177)]],.0045,bright,'chest')
+ for i in range(4):
+  x=k*(.022+i*.020);z=1.622-.013*i
+  tube('Throat mail ring',[(x+.009*cos(t),-.089+.001*i,z+.009*sin(t)) for t in np.linspace(0,2*pi,10)],.0027,steel,'neck')
+ for i in range(3):
+  z=.057+.022*i; y=-.172+i*.031
+  tube('Curved instep seam',[(k*.205+x,y,z+.022*(1-(x/.065)**2)) for x in np.linspace(-.062,.062,10)],.0038,black,'foot'+('L' if k==1 else 'R'))
+def export_preview(output):
+ sc=bpy.context.scene
+ world=bpy.data.worlds.new('Cool workroom');sc.world=world;world.use_nodes=True
+ node=world.node_tree.nodes.get('Background');node.inputs[0].default_value=(.095,.117,.156,1);node.inputs[1].default_value=.38
+ def point(o,p):o.rotation_euler=(Vector(p)-o.location).to_track_quat('-Z','Y').to_euler()
+ spec=[('Large north window',(-3,-4,5),650,(.81,.9,1),3),('Warm near bounce',(3,-3,2.6),390,(1,.68,.48),2),('Cold reflected work lamp',(2.2,2.5,4),850,(.56,.74,1),2.1)]
+ for n,p,power,col,size in spec:
+  d=bpy.data.lights.new(n,'AREA');d.energy=power;d.color=col;d.shape='DISK';d.size=size;o=bpy.data.objects.new(n,d);sc.collection.objects.link(o);o.location=p;point(o,(0,0,1.18))
+ d=bpy.data.cameras.new('35mm review');o=bpy.data.objects.new(d.name,d);sc.collection.objects.link(o);o.location=(2.02,-5.05,2.0);point(o,(0,0,1.02));d.lens=67;sc.camera=o
+ bpy.ops.mesh.primitive_plane_add(size=2000,location=(0,0,-.009));bpy.context.object.data.materials.append(mat('Blue smoke floor',(.053,.058,.067),.02,.83))
+ sc.render.engine='CYCLES';sc.cycles.samples=28;sc.cycles.use_denoising=False;sc.render.threads_mode='FIXED';sc.render.threads=6
+ sc.render.resolution_x=760;sc.render.resolution_y=1040;sc.render.resolution_percentage=100;sc.render.image_settings.file_format='JPEG';sc.render.image_settings.quality=93
+ sc.render.filepath=str(Path(output).with_suffix('.jpg'));bpy.ops.render.render(write_still=True)
+if __name__=='__main__':
+ args=sys.argv[sys.argv.index('--')+1:];out=str(Path(args[0]).resolve());sys.path.insert(0,str(Path(__file__).resolve().parent.parent))
+ from rig import finish
+ rig=finish(C,B,A,{'guard':.9,'force':1.12,'stride':.93},out)
+ if '--preview' in args:
+  rig.animation_data_clear()
+  for pose in rig.pose.bones:pose.matrix_basis.identity()
+  bpy.context.view_layer.update()
+  export_preview(out)

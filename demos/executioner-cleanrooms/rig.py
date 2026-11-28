@@ -1,0 +1,203 @@
+"""Shared Forge Yard action format. Each cleanroom supplies its own mesh and rest joints."""
+import math
+from pathlib import Path
+import bpy
+from mathutils import Vector, Matrix, Quaternion
+
+PARENTS={'root':None,'pelvis':'root','chest':'pelvis','neck':'chest','head':'neck',
+ 'upperL':'chest','foreL':'upperL','handL':'foreL','upperR':'chest','foreR':'upperR','handR':'foreR',
+ 'thighL':'pelvis','shinL':'thighL','footL':'shinL','thighR':'pelvis','shinR':'thighR','footR':'shinR',
+ 'apron':'pelvis'}
+SUCCESSOR={'upperL':'foreL','foreL':'handL','upperR':'foreR','foreR':'handR',
+ 'thighL':'shinL','shinL':'footL','thighR':'shinR','shinR':'footR'}
+DEFAULT={
+ 'root':(0,0,0),'pelvis':(0,0,.98),'chest':(0,0,1.33),
+ 'neck':(0,0,1.57),'head':(0,-.02,1.71),
+ 'upperL':(-.22,.01,1.54),'foreL':(-.34,-.02,1.26),'handL':(-.40,-.07,1.02),
+ 'upperR':(.22,.01,1.54),'foreR':(.34,-.02,1.26),'handR':(.40,-.07,1.02),
+ 'thighL':(-.11,0,.97),'shinL':(-.15,-.04,.53),'footL':(-.18,.01,.10),
+ 'thighR':(.11,0,.97),'shinR':(.15,-.04,.53),'footR':(.18,.01,.10),'apron':(0,-.12,1.04)}
+CLIPS={
+ 'Executioner Closed Guard':73,'Executioner Stalk':37,
+ 'Executioner Planted Strike and Return':91,'Executioner Bellows Break':58,
+ 'Executioner Hit':10,'Executioner Defeat':40,
+ 'Executioner Step Turn L':25,'Executioner Step Turn R':25,
+}
+def smooth(t):
+    t=max(0.,min(1.,t))
+    return t*t*(3.-2.*t)
+def seq(t,keys):
+    for (a,x),(b,y) in zip(keys,keys[1:]):
+        if t<=b:return x+(y-x)*smooth((t-a)/(b-a))
+    return keys[-1][1]
+
+def finish(collection,bindings,anchors,style,output):
+    anchors={k:Vector(anchors.get(k,v)) for k,v in DEFAULT.items()}
+    style=style or {}
+    s=bpy.context.scene
+    s.render.fps=30
+    if hasattr(collection,'objects') and not collection.users:
+        s.collection.children.link(collection)
+    bpy.ops.object.select_all(action='DESELECT')
+    m=bpy.data.armatures.new('Independent clean-room skeleton')
+    r=bpy.data.objects.new('Clean-room actor',m)
+    collection.objects.link(r)
+    r.select_set(True)
+    bpy.context.view_layer.objects.active=r
+    bpy.ops.object.mode_set(mode='EDIT')
+    for name,parent in PARENTS.items():
+        b=m.edit_bones.new(name);b.head=anchors[name]
+        b.tail=anchors[SUCCESSOR[name]] if name in SUCCESSOR else anchors[name]+Vector((0,0,.13))
+        if parent:b.parent=m.edit_bones[parent]
+    bpy.ops.object.mode_set(mode='OBJECT')
+    for obj,name in bindings:
+        if isinstance(obj,str):obj=collection.objects[obj]
+        matrix=obj.matrix_world.copy();obj.parent=r;obj.parent_type='BONE';obj.parent_bone=name
+        bpy.context.view_layer.update();obj.matrix_world=matrix
+    r.animation_data_create()
+    pose=r.pose.bones
+    matrices={b.name:b.matrix_local.copy() for b in m.bones}
+    rests={n:q.to_quaternion() for n,q in matrices.items()}
+    native={n:q.inverted() for n,q in rests.items()}
+    def update():bpy.context.view_layer.update()
+    def rotate(n,axis,ang):
+        pose[n].rotation_quaternion=Quaternion(native[n]@Vector(axis),math.radians(ang))
+    def translate(n,p):
+        pose[n].location=matrices[n].to_3x3().inverted()@Vector(p)
+    def aim(n,base,tip):
+        q=rests[n]
+        dq=(q@Vector((0,1,0))).rotation_difference((tip-base).normalized())
+        pose[n].matrix=Matrix.Translation(base)@(dq@q).to_matrix().to_4x4()
+    def limb(up,lo,end,target,pole,plant=False):
+        a=pose[up].head.copy();v=target-a
+        if v.length<.01:return
+        normal=v.normalized()
+        la=(anchors[lo]-anchors[up]).length
+        lb=(anchors[end]-anchors[lo]).length
+        d=max(abs(la-lb)+.002,min(v.length,la+lb-.0002))
+        perpendicular=Vector(pole)-normal*Vector(pole).dot(normal)
+        j=(la*la-lb*lb+d*d)/(2*d)
+        bend=a+normal*j+perpendicular.normalized()*math.sqrt(max(0.,la*la-j*j))
+        tip=a+normal*d
+        aim(up,a,bend);update()
+        aim(lo,bend,tip);update()
+        if plant:
+            pose[end].matrix=Matrix.Translation(tip)@rests[end].to_matrix().to_4x4()
+        else:
+            aim(end,tip,tip+(tip-bend).normalized())
+        update()
+
+    all_actions=[]
+    for name,frames in CLIPS.items():
+        act=bpy.data.actions.new(name);act.use_fake_user=True
+        r.animation_data.action=act
+        for f in range(1,frames+1):
+            s.frame_set(f)
+            for bone in pose:
+                bone.rotation_mode='QUATERNION'
+                bone.location=(0,0,0)
+                bone.rotation_quaternion=(1,0,0,0)
+                bone.scale=(1,1,1)
+            t=(f-1)/(frames-1)
+            phase=t*math.tau
+            lowered=.028
+            sway=0.
+            advance=0.
+            tilt=0.
+            head=0.
+            torsion=0.
+            left,right=anchors['handL'].copy(),anchors['handR'].copy()
+            left+=Vector((.066,-.157,.192*float(style.get('guard',1))))
+            right+=Vector((-.035,-.074,.104))
+            feet={k:anchors['foot'+k].copy() for k in 'LR'}
+            if name=='Executioner Stalk':
+                lowered=.071+.012*math.cos(phase*2)
+                sway=.020*math.sin(phase)
+                torsion=8.*math.cos(phase)*float(style.get('stride',1))
+                left.y-=.045+.045*math.sin(phase)
+                right.y+=.08*math.sin(phase)
+                for sd,offset in [('L',.5),('R',0.)]:
+                    q=(t+offset)%1;span=.316
+                    if q<=.58:feet[sd].y+=span*(2*q/.58-1)
+                    else:
+                        k=(q-.58)/.42
+                        feet[sd].y+=span*(1-2*smooth(k));feet[sd].z+=.106*math.sin(math.pi*k)**2
+            elif name=='Executioner Planted Strike and Return':
+                load=seq(f,[(1,0),(15,.45),(29,1),(39,.18),(61,0),(91,0)])
+                swing=seq(f,[(1,0),(28,0),(35,.18),(41,1),(51,.76),(73,.10),(91,0)])
+                force=float(style.get('force',1))
+                lowered=.049+.084*swing
+                advance=.19*swing
+                tilt=17*swing-7*load
+                torsion=-17*load+25*swing
+                right=right.lerp(Vector((anchors['handR'].x+.15,.046,1.51)),load)
+                right=right.lerp(Vector((.27,-.79*force,1.22)),swing)
+                feet['R'].y-=.28*seq(f,[(1,0),(34,0),(41,1),(65,1),(91,0)])
+            elif name=='Executioner Bellows Break':
+                raise_=seq(f,[(1,0),(15,.42),(32,1),(36,.76),(39,0),(58,0)])
+                press=seq(f,[(1,0),(33,0),(37,1),(43,.80),(58,0)])
+                lowered=.037+.08*raise_+.275*press
+                advance=.08*press
+                tilt=25*press-8*raise_
+                head=-10*press
+                left=left.lerp(Vector((-.32,-.26,1.56)),raise_).lerp(Vector((-.35,-.45,.66)),press)
+                right=right.lerp(Vector((.43,-.15,1.72)),raise_).lerp(Vector((.30,-.61,.60)),press)
+            elif name=='Executioner Defeat':
+                p=seq(t,[(0,0),(.23,.13),(.56,.64),(1,1)])
+                rotate('root',(1,0,0),-76*p)
+                translate('root',(0,.16*p,.13*p))
+                rotate('chest',(1,0,0),-9*p)
+                rotate('upperL',(0,0,1),-27*p)
+                rotate('upperR',(0,0,1),24*p)
+                rotate('shinL',(1,0,0),-24*p)
+            elif name=='Executioner Hit':
+                p=math.sin(math.pi*t)
+                advance=-.064*p;tilt=-14*p;head=-9*p;torsion=-11*p
+            elif name.startswith('Executioner Step Turn'):
+                sign=1 if name.endswith('R') else -1
+                rotate('root',(0,0,1),90*sign*smooth(t))
+                rturn=Quaternion(Vector((0,0,1)),math.radians(90*sign*smooth(t)))
+                feet['L']=rturn@feet['L'];feet['R']=rturn@feet['R']
+                feet['L'].z+=max(0,math.sin(2*math.pi*t))*.075
+                feet['R'].z+=max(0,-math.sin(2*math.pi*t))*.075
+                left=rturn@left;right=rturn@right
+            else:
+                lowered=.04+.008*math.sin(phase)
+                sway=.009*math.sin(phase)
+                head=2.7*math.sin(phase)
+            if name!='Executioner Defeat':
+                translate('pelvis',(sway,-advance,-lowered))
+                rotate('chest',(1,0,0),tilt)
+                if torsion:
+                    pose['chest'].rotation_quaternion=pose['chest'].rotation_quaternion@Quaternion(native['chest']@Vector((0,0,1)),math.radians(torsion))
+                rotate('head',(1,0,0),head)
+                rotate('apron',(1,0,0),-3*math.sin(phase)-advance*24.)
+                update()
+                for sd,q in feet.items():
+                    limb('thigh'+sd,'shin'+sd,'foot'+sd,q,(-.045 if sd=='L' else .045,-.39,.01),True)
+                limb('upperL','foreL','handL',left,(-.25,.04,-.38))
+                limb('upperR','foreR','handR',right,(.31,.07,-.37))
+            update()
+            for bone in pose:
+                bone.keyframe_insert(data_path='location',frame=f,group=bone.name)
+                bone.keyframe_insert(data_path='rotation_quaternion',frame=f,group=bone.name)
+        for curve in act.fcurves:
+            for key in curve.keyframe_points:key.interpolation='LINEAR'
+        r.animation_data.action=None
+        track=r.animation_data.nla_tracks.new()
+        track.name=name
+        track.strips.new(name,1,act)
+        track.mute=True
+        all_actions.append(track)
+    for t in all_actions:t.mute=False
+    bpy.ops.object.select_all(action='DESELECT')
+    for obj in collection.objects:
+        obj.select_set(True)
+    s.frame_set(1)
+    dest=Path(output);dest.parent.mkdir(parents=True,exist_ok=True)
+    bpy.ops.export_scene.gltf(filepath=str(dest),export_format='GLB',use_selection=True,
+         export_apply=True,export_animation_mode='NLA_TRACKS',export_frame_range=False)
+    for t in all_actions:t.mute=True
+    r.animation_data.action=bpy.data.actions['Executioner Closed Guard']
+    s.frame_set(1)
+    return r

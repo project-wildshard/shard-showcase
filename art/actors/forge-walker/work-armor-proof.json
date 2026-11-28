@@ -1,0 +1,17 @@
+{
+  "clipCount": 12,
+  "articulatedJointCount": 18,
+  "allAnimationKeysExact": true,
+  "allRigAndSocketTransformsExact": true,
+  "sockets": [
+    "grip_R",
+    "grip_L",
+    "ground_socket"
+  ],
+  "dodgeClearance": {
+    "samples": 61,
+    "minSoleBoxAtExportFramesMeters": 0.013996,
+    "minSoleBoxAtQuarterFramesMeters": 0.005471,
+    "rootMoved": false
+  }
+}

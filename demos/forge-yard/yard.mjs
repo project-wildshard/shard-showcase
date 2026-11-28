@@ -1,3 +1,4 @@
+import {cleanroomEntry,CLEANROOMS} from './cleanroom-entry.mjs';
 import {temperedPlateFor} from '../executioner-look/tempered-plate.mjs';
 import {executionerProfile,guardBlendNext} from './executioner-profile.mjs';
 import {createSparFraming} from './spar-framing.mjs';
@@ -47,6 +48,8 @@ try{
  wrap.prepend(render.domElement);
  const query=executionerProfile(new URL(location.href).searchParams);
  const spar=query.get('opponent')==='executioner';
+ const cleanroom=spar?cleanroomEntry(query):null;
+ const heroArmor=(query.get('hero')??(cleanroom?'work-armor':'base'))==='work-armor';
  const returning=spar&&query.get('recovery')==='step';
  const requestedCostume=query.get('costume');
  const costume=returning&&['split','glove'].includes(requestedCostume)?requestedCostume:null;
@@ -133,7 +136,9 @@ try{
  let walker=null,heroHit=0,heroTurn=0,heroYaw=Math.PI;
  const heroClips=['Idle','Stride','Turn','Dodge','Hit','Defeat','Sweep','Chop','Thrust',...Object.values(SIGNATURE_STRIKES)];
  async function loadWalker(){
-  const g=await loader.loadAsync(new URL('../../art/actors/forge-walker/walker.glb',location.href).href);
+  const heroFile=heroArmor?'walker-work-armor.glb':'walker.glb';
+  const g=await loader.loadAsync(new URL('../../art/actors/forge-walker/'+heroFile,location.href).href);
+  if(heroArmor)wrap.dataset.heroArmor='work-armor';
   const hand=g.scene.getObjectByName('grip_R');
   const clips=Object.fromEntries(g.animations.map(a=>[a.name,a]));
   if(!hand||!g.scene.getObjectByName('ground_socket')||heroClips.some(n=>!clips[n]))throw Error('Walker rig or animation missing');
@@ -200,10 +205,11 @@ try{
  const actorBases=[enemyBase,specialistBase,ordnanceBase,foundryBase,terminalBase];
  const manifests=spar?[]:await Promise.all(actorBases.map(path=>fetch(new URL('manifest.json',path)).then(r=>{if(!r.ok)throw Error('Enemy manifest missing');return r.json();})));
  const data={enemyTypes:spar?[{...(bellows?EXECUTIONER_BELLOWS:plantedTurn?EXECUTIONER_TURN:stalking?EXECUTIONER_STALK:returning?EXECUTIONER_RETURN:EXECUTIONER),
-  ...(forgedBoots?{model:fullMail?'full-mail-study.glb':firedVisor?'enamel-study.glb':authoredRim?'authored-rim-study.glb':settledApron?'settled-apron-study.glb':forgedStalk?'forged-hip-study.glb':seamedHood?'hoodfold-study.glb':closedGuard?'closed-guard-study.glb':tailoredUnderlayer?'quilt-study.glb':leadingTurn?'lead-turn-study.glb':drapedShoulder?'fitted-mantle-study.glb':heavyBellows?'heavy-bellows-study.glb':gillVisor?'gill-visor-study.glb':oxideCoat?'oxidecoat-study.glb':'boots-finish.glb'}:reactions&&!plantedTurn?{model:faceModel}:!stalking&&costumeModel?{model:costumeModel}:{}),source:new URL('../executioner-look/',location.href)}]:
+  ...(cleanroom?{name:CLEANROOMS[cleanroom],model:'attempt.glb'}:forgedBoots?{model:fullMail?'full-mail-study.glb':firedVisor?'enamel-study.glb':authoredRim?'authored-rim-study.glb':settledApron?'settled-apron-study.glb':forgedStalk?'forged-hip-study.glb':seamedHood?'hoodfold-study.glb':closedGuard?'closed-guard-study.glb':tailoredUnderlayer?'quilt-study.glb':leadingTurn?'lead-turn-study.glb':drapedShoulder?'fitted-mantle-study.glb':heavyBellows?'heavy-bellows-study.glb':gillVisor?'gill-visor-study.glb':oxideCoat?'oxidecoat-study.glb':'boots-finish.glb'}:reactions&&!plantedTurn?{model:faceModel}:!stalking&&costumeModel?{model:costumeModel}:{}),source:new URL(cleanroom?'../executioner-cleanrooms/'+cleanroom+'/':'../executioner-look/',location.href)}]:
   manifests.flatMap((d,i)=>d.enemyTypes.map(a=>({...a,source:actorBases[i]})))};
  if(spar){
   document.title='Foundry Executioner | Local Spar';
+  if(cleanroom)wrap.dataset.cleanroom=cleanroom;
   wrap.dataset.spar='executioner';
   wrap.dataset.recovery=returning?'step':'planted';
   if(costume)wrap.dataset.costume=costume;
@@ -254,14 +260,14 @@ try{
     let finishedPlates=0,authoredRims=0;
     if(spar)model.scene.traverse(o=>{
      if(!o.isMesh)return;
-     const plate=tempered&&settledApron?temperedPlateFor(o,authoredRim):null;
+     const plate=!cleanroom&&tempered&&settledApron?temperedPlateFor(o,authoredRim):null;
      if(plate){o.material=o.material.clone();finishedPlates++;if(plate.authored)authoredRims++;}
-     applyFoundryMaterial(o.material,true,plate);
+     if(!cleanroom)applyFoundryMaterial(o.material,true,plate);
      o.castShadow=true;o.receiveShadow=true;
      if(o.isSkinnedMesh)o.frustumCulled=false;
     });
-    if(settledApron&&tempered)wrap.dataset.finishPlates=String(finishedPlates);
-    if(authoredRim)wrap.dataset.authoredRims=String(authoredRims);
+    if(!cleanroom&&settledApron&&tempered)wrap.dataset.finishPlates=String(finishedPlates);
+    if(!cleanroom&&authoredRim)wrap.dataset.authoredRims=String(authoredRims);
     artists.set(n,model);return model;
    })
    .finally(()=>loadingModels.delete(n));
