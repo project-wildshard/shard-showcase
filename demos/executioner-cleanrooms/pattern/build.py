@@ -1,8 +1,9 @@
-import bpy, math, os
+import bpy, math, os, sys
 from mathutils import Vector
 from math import sin, cos, pi
 
-OUT=os.path.abspath(os.path.join(os.path.dirname(__file__),'attempt.glb'))
+ARGS=sys.argv[sys.argv.index('--')+1:] if '--' in sys.argv else []
+OUT=os.path.abspath(ARGS[ARGS.index('--out')+1] if '--out' in ARGS else os.path.join(os.path.dirname(__file__),'attempt.glb'))
 RENDER=os.path.abspath(os.path.join(os.path.dirname(__file__),'pattern-beauty.png'))
 # Fully original procedural sculptural costume study. Dimensions in metres, front faces -Y.
 bpy.ops.object.select_all(action='SELECT'); bpy.ops.object.delete(use_global=False)
@@ -141,7 +142,16 @@ for side,s in [('L',-1),('R',1)]:
     # sleeves and limbs
     uv('Sleeve upper '+side,(s*.315,.015,1.40),(.11,.12,.20),cloth_dark,'upper_arm.'+side)
     uv('Sleeve forearm '+side,(s*.407,.015,1.15),(.085,.09,.16),cloth,'forearm.'+side)
-    uv('Gloved hand '+side,(s*.43,-.005,.98),(.07,.075,.09),leather,'hand.'+side)
+    uv('Glove palm '+side,(s*.43,-.010,.987),(.047,.057,.058),leather,'hand.'+side,20,12)
+    for i,length in enumerate([.048,.060,.055,.043]):
+        x=s*(.396+i*.020)
+        a=(x,-.027,.962)
+        b=(x+s*.006,-.042,.962-length*.62)
+        c=(x+s*.009,-.058,.962-length)
+        rod('Glove proximal digit '+side+str(i),a,b,.012,leather,'hand.'+side,8,.010)
+        rod('Glove tucked fingertip '+side+str(i),b,c,.010,leather,'hand.'+side,8,.008)
+        uv('Glove knuckle '+side+str(i),(x,-.039,.962),(.012,.011,.011),leather,'hand.'+side,10,8)
+    rod('Glove thumb '+side,(s*.402,-.032,1.010),(s*.381,-.089,.971),.017,leather,'hand.'+side,10,.011)
     rod('Forearm vambrace '+side,(s*.40,-.07,1.30),(s*.43,-.07,1.07),.082,iron,'forearm.'+side,20,.070)
     curve_line('Vambrace raised rim '+side,[(s*.33,-.104,1.28),(s*.47,-.104,1.28)],.009,edge,'forearm.'+side)
     for i in range(3):
@@ -202,29 +212,66 @@ for row in range(4):
         o=bpy.context.object;o.name='Chain mail ring %02d-%02d'%(row,i);o.data.materials.append(chain);bind(o,'neck')
 # Neck/head hood and ceramic mask
 uv('Neck gorget',(0,-.015,1.63),(.105,.11,.09),chain,'neck')
-uv('Hood | crown and draped back',(0,.045,1.79),(.148,.13,.176),cloth_dark,'head',32,24)
-# Drape hood panel down from crown over shoulders, a curved hanging textile volume.
-surface_panel('Hood | left hanging cheek',(-.09,-.085,1.89),(-.18,-.035,1.61),.11,.13,cloth_dark,'head',folds=4,rows=18,cols=14,asym=-.5)
-surface_panel('Hood | right hanging cheek',(.09,-.085,1.89),(.18,-.035,1.61),.11,.13,cloth_dark,'head',folds=4,rows=18,cols=14,asym=.5)
-# ceramic mask: domed face + brow + cheek contours, all new components
-uv('Pale ceramic faceplate',(0,-.145,1.765),(.135,.065,.12),ceramic,'head',32,24)
-# Facial mask upper brow ridge and lower jaw; shadow face well
-uv('Mask dark eye well',(0,-.200,1.792),(.107,.015,.025),shadow,'head',32,12)
-# Horizontal slotted respirator fins overlap on lower half
-for j,z in enumerate([1.757,1.735,1.713]):
-    bevel_box('Mask vent | ceramic rib %d'%j,(0,-.211,z),(.17,.022,.012),ceramic,'head',.006)
-    # dark openings immediately below ribs
-    bevel_box('Mask slit shadow %d'%j,(0,-.208,z-.009),(.132,.008,.006),shadow,'head',.002)
-for s in [-1,1]:
-    uv('Mask temple rivet '+str(s),(s*.112,-.19,1.78),(.014,.012,.018),bronze,'head',12,8)
-# Rugged hood brow seam/inner rim
-curve_line('Hood face seam',[(-.15,-.16,1.84),(-.12,-.205,1.91),(0,-.215,1.94),(.12,-.205,1.91),(.15,-.16,1.84)],.012,leather,'head')
+# A single tailored hood wraps the head; the negative-Y opening is finished with binding.
+# Each drafted section has a different opening angle so cloth hangs rather than ending in a circular hole.
+hood_rings=[
+    (1.565,.179,-.016,.125,1.00),
+    (1.606,.174,-.002,.135,1.02),
+    (1.661,.154,.009,.143,1.05),
+    (1.724,.146,.007,.149,1.00),
+    (1.787,.155,.014,.158,.91),
+    (1.851,.150,.016,.157,.84),
+    (1.908,.131,.019,.141,.86),
+    (1.949,.084,.021,.092,.95),
+    (1.967,.025,.020,.032,.97)]
+hood_v=[]; hood_f=[]; steps=32
+for j,(z,w,cy,d,open_angle) in enumerate(hood_rings):
+    for i in range(steps+1):
+        u=i/steps
+        a=-open_angle+(pi+2*open_angle)*u
+        falloff=(1-j/(len(hood_rings)-1))**2
+        swell=(.011*sin(10*a+.9*j)+.006*sin(17*a-.42*j))*falloff
+        hood_v.append(((w+swell)*cos(a),cy+(d+swell)*sin(a),z+.008*sin(4*a)*falloff))
+for j in range(len(hood_rings)-1):
+    for i in range(steps):
+        k=j*(steps+1)+i
+        hood_f.append((k,k+1,k+steps+2,k+steps+1))
+hood_f.append(tuple(range((len(hood_rings)-1)*(steps+1),len(hood_v))))
+hood=mesh_obj('Hood | cut crown and hanging folds',hood_v,hood_f,cloth_dark,'head')
+smooth=hood.modifiers.new('Relax bias folds','SUBSURF');smooth.levels=1
+shell=hood.modifiers.new('Folded wool thickness','SOLIDIFY');shell.thickness=.009;shell.offset=-1
+for side,i in [('- side',0),('+ side',steps)]:
+    points=[hood_v[j*(steps+1)+i] for j in range(len(hood_rings))]
+    curve_line('Hood opening | folded edge '+side,points,.005,cloth_hi,'head')
+
+# The upper enamel and lower steel are now different formed shells with real vent gaps.
+# No shadow boxes are laid almost coplanar over a white ellipsoid.
+def formed_band(name,sections,material):
+    v=[];f=[];n=20
+    for z,w,y,wrap in sections:
+        for i in range(n+1):
+            t=2*i/n-1
+            v.append((w*t,y+wrap*t*t,z+.006*t*t))
+    for j in range(len(sections)-1):
+        for i in range(n):
+            a=j*(n+1)+i
+            f.append((a,a+1,a+n+2,a+n+1))
+    o=mesh_obj(name,v,f,material,'head')
+    rim=o.modifiers.new('Drawn shell thickness','SOLIDIFY');rim.thickness=.005;rim.offset=-1
+    bevel=o.modifiers.new('Narrow rounded edge','BEVEL');bevel.width=.002;bevel.segments=2
+    return o
+uv('Mask backing | recessed only',(0,-.092,1.770),(.110,.055,.116),shadow,'head',24,16)
+formed_band('Faceplate | pale enamel brow',[(1.817,.106,-.190,.048),(1.838,.108,-.182,.048),(1.874,.092,-.169,.044),(1.910,.062,-.151,.035),(1.924,.021,-.142,.010)],ceramic)
+formed_band('Faceplate | dark jaw edge',[(1.678,.047,-.136,.02),(1.688,.068,-.159,.036),(1.698,.080,-.166,.041)],iron)
+for j,(z,w,y) in enumerate([(1.712,.078,-.177),(1.735,.087,-.188),(1.758,.095,-.194),(1.782,.101,-.193),(1.805,.104,-.193)]):
+    formed_band('Gilled respirator | dark rolled slat '+str(j),[(z,w,y+.006,.037),(z+.006,w,y,.039),(z+.013,w*.97,y+.002,.040)],iron if j%2==0 else edge)
+for side in [-1,1]:
+    uv('Pivot at mask temple '+str(side),(side*.103,-.142,1.804),(.009,.010,.012),bronze,'head',12,8)
 # Simple hooked executioner's short sword at hip, for recognized armed combat silhouette.
 # Sheath on left hip, no borrowed weapon geometry.
 rod('Hip sword scabbard',(-.22,.005,1.0),(-.32,.005,.70),.036,leather,'pelvis',12,.028)
 curve_line('Scabbard brass throat',[(-.24,-.03,.98),(-.28,-.03,.92)],.008,bronze,'pelvis')
 # Bind this entirely original geometry to the shared animation contract (eight named gameplay clips).
-import sys
 sys.path.insert(0,os.path.dirname(os.path.dirname(__file__)))
 from rig import finish as finish_shared_rig
 actor_collection=bpy.data.collections.new('PATTERN | original cloth-first actor')
@@ -239,6 +286,10 @@ anchors={'root':(0,0,0),'pelvis':(0,0,1.00),'chest':(0,0,1.30),'neck':(0,0,1.58)
  'thighL':(-.13,0,1.0),'shinL':(-.14,0,.59),'footL':(-.15,-.03,.16),
  'thighR':(.13,0,1.0),'shinR':(.14,0,.59),'footR':(.15,-.03,.16),'apron':(0,-.12,1.04)}
 ARM=finish_shared_rig(actor_collection,BINDINGS,anchors,{'guard':1.04,'stride':1.0,'force':1.03},OUT)
+
+if '--preview' not in ARGS:
+    print('WROTE',OUT,os.path.getsize(OUT))
+    raise SystemExit(0)
 
 # Ground, studio lights and camera for clear approved-reference comparison.
 # Only staging elements omitted from GLB; export armature + actor objects, no camera/ground.

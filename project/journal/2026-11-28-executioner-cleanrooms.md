@@ -28,3 +28,14 @@ a cut in both viewports without losing the weapon socket. See
 [recorded browser results](../../demos/executioner-cleanrooms/gameplay-proof.json)
 and [mesh, rest rig and action verification](../../demos/executioner-cleanrooms/model-contract-proof.json).
 These are software Chromium runs, not normal-device performance tests.
+
+## Cut-and-sewn follow-up
+
+The first five-way comparison is pinned to art commit
+`f160de051795255b29703876619f70bb69da7602`. Afterwards #3 received one
+continuous open hood, genuine recesses between the steel gills, a
+separate pale enamel brow, and slimmer articulated-looking glove
+geometry. The glove fingers follow the existing hand bone; they are
+not new independently animated joints. The rest rig stayed exact,
+and the same full spar passed in desktop and portrait Chromium.
+[See the second pass proof](../../demos/executioner-cleanrooms/pattern/hood-rebuild-proof.json).

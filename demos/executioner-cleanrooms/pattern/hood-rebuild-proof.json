@@ -1,0 +1,82 @@
+{
+  "baseBuildCommit": "f160de051795255b29703876619f70bb69da7602",
+  "geometryShaChanged": true,
+  "restRigUnchanged": true,
+  "baseMesh": {
+    "id": "pattern",
+    "sha256": "e6b46539f2f3d55b7bfb9e6216ff52fbe61294480ee2167366c9ce3aba108b0f",
+    "geometryPositionsSha256": "5c2a6bbf501baf77c2db1d91e68530547d5a6f2923673f0dd6f4a51c98b07be3",
+    "restRigSha256": "96e2801f4633d89c4cce638f55374820b5daa139dafba2472c931684c2c6ef78",
+    "bytes": 4463652,
+    "joints": 18,
+    "triangles": 96960,
+    "meshParts": 179,
+    "clipCount": 8,
+    "visiblyMovingMeshCenters": {
+      "Stalk": 140,
+      "Planted Strike and Return": 177,
+      "Bellows Break": 175,
+      "Defeat": 179,
+      "Step Turn R": 176
+    }
+  },
+  "newMesh": {
+    "id": "pattern",
+    "sha256": "0102aecbb2362849bdf5b3db8a1a800d5167089982ab9d181cc59bb3a36f534b",
+    "geometryPositionsSha256": "8b9c75d85d602145d0d0a374116503b9f20a419ae045096e1668ca866abfbc6b",
+    "restRigSha256": "96e2801f4633d89c4cce638f55374820b5daa139dafba2472c931684c2c6ef78",
+    "bytes": 4670144,
+    "joints": 18,
+    "triangles": 97336,
+    "meshParts": 198,
+    "clipCount": 8,
+    "visiblyMovingMeshCenters": {
+      "Stalk": 146,
+      "Planted Strike and Return": 196,
+      "Bellows Break": 194,
+      "Defeat": 198,
+      "Step Turn R": 195
+    }
+  },
+  "browserCombat": [
+    {
+      "attempt": "pattern",
+      "name": "desktop",
+      "viewport": [
+        1024,
+        650
+      ],
+      "trustedChromiumTouch": false,
+      "stalkShotMeters": 0.592,
+      "normalGuardWeight": 0.7143,
+      "guardReleasedAtSpecial": true,
+      "approachMeters": 1.84,
+      "standingNormalStrikeHp": 102,
+      "timedSpecialDodgeHp": 102,
+      "defeatHeroHp": 102,
+      "defeatHeadM": 0.50105,
+      "resetEnemyHp": 57,
+      "resetHeroHp": 120
+    },
+    {
+      "attempt": "pattern",
+      "name": "portrait",
+      "viewport": [
+        402,
+        874
+      ],
+      "trustedChromiumTouch": true,
+      "stalkShotMeters": 0.576,
+      "normalGuardWeight": 0.7143,
+      "guardReleasedAtSpecial": true,
+      "approachMeters": 1.872,
+      "standingNormalStrikeHp": 102,
+      "timedSpecialDodgeHp": 102,
+      "defeatHeroHp": 102,
+      "defeatHeadM": 0.50105,
+      "resetEnemyHp": 57,
+      "resetHeroHp": 120
+    }
+  ],
+  "productionDeployment": false
+}
