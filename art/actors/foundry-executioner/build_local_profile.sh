@@ -41,6 +41,8 @@ run "$work/settled-apron.blend" author_pauldron_wear.py "$work/authored-rim.blen
 glb authored-rim authored-rim-study
 run "$work/authored-rim.blend" fire_visor_finish.py "$work/fired-visor.blend"
 glb fired-visor enamel-study
+run "$work/fired-visor.blend" build_full_mail.py "$work/full-mail.blend"
+glb full-mail full-mail-study
 if [[ -n $dest ]]; then
     mkdir -p -- "$dest"
     # Never replace an existing editable scene at the requested destination.

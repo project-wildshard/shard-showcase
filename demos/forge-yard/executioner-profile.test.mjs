@@ -14,6 +14,8 @@ test('the local study expands the selected Executioner without editing explicit 
  assert.equal(active.get('finish'),'tempered');
  assert.equal(active.get('rim'),'authored');
  assert.equal(active.get('enamel'),'fired');
+ assert.equal(active.get('mail'),'links');
+ assert.equal(executionerProfile('?study=executioner&mail=base').get('mail'),'base');
  assert.equal(executionerProfile('?study=executioner&enamel=base').get('enamel'),'base');
  assert.equal(executionerProfile('?study=executioner&finish=base').get('finish'),'base');
  assert.equal(executionerProfile('?study=executioner&apron=base').get('apron'),'base');

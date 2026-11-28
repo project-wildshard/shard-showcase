@@ -87,17 +87,28 @@ try {
  if(guard||strike){
   const handView=strike&&params.get('inspect')==='glove';
   const clothView=params.get('inspect')==='visor-cloth';
+  const mailView=strike&&params.get('inspect')==='mail';
+  const neck=mailView?gltf.scene.getObjectByName('neck'):null;
+  if(mailView&&!neck)throw Error('Missing throat anchor.');
   const bootView=strike&&params.get('inspect')==='boots';
   const boot=bootView?gltf.scene.getObjectByName('footR'):null;
   if(bootView&&!boot)throw Error('Missing boot anchor.');
   const visorView=strike&&(params.get('inspect')==='visor'||clothView);
   const head=visorView?gltf.scene.getObjectByName('head'):null;
   if(visorView&&!head)throw Error('Missing visor anchor.');
-  if(handView||visorView||bootView){
-   stage.dataset.inspection=bootView?'boots':visorView?(clothView?'visor-cloth':'visor'):'glove';
+  if(handView||visorView||bootView||mailView){
+   stage.dataset.inspection=mailView?'mail':bootView?'boots':visorView?(clothView?'visor-cloth':'visor'):'glove';
    document.querySelector('nav').hidden=true;
   }
   const renderMotion=()=>{
+   if(mailView){
+    const point=neck.getWorldPosition(new T.Vector3());
+    const target=point.clone().add(new T.Vector3(0,.048,.100));
+    camera.fov=37;camera.position.copy(target).add(new T.Vector3(.19,.044,.51));
+    camera.lookAt(target);camera.updateProjectionMatrix();camera.updateMatrixWorld();
+    stage.dataset.closeAnchor=point.toArray().map(n=>n.toFixed(5)).join(',');
+    r.render(scene,camera);return;
+   }
    if(bootView){
     const point=boot.getWorldPosition(new T.Vector3());
     const target=point.clone().add(new T.Vector3(0,-.012,.077));
@@ -125,7 +136,7 @@ try {
    r.render(scene,camera);
   };
   setupMotionStudy(gltf,stage,renderMotion,motion);
-  if(handView||visorView||bootView)window.addEventListener('resize',renderMotion);
+  if(handView||visorView||bootView||mailView)window.addEventListener('resize',renderMotion);
  }
  status.textContent=motion==='stalk'?'Stalk cycle animation. No world movement or combat.':motion==='closed-guard'?'Planted closed guard and breath. No target or combat.':motion?.startsWith('turn-')?'Two-step turn animation. No input or combat.':motion==='bellows'?'Bellows Break animation study. No target or combat.':motion==='return'?'Planted strike plus a weighted return to stance. No target or combat.':strike?'Planted air-strike study. Forge camera framing; no target or combat.':
   guard?'Skinned Blender guard study. No combat or locomotion.':'Static pose from the editable Blender model. No gameplay.';

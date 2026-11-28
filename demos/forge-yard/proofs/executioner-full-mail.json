@@ -1,0 +1,145 @@
+{
+  "geometry": {
+    "untouchedPrimitives": 68,
+    "completeRings": 64,
+    "previousMailTriangles": 2604,
+    "newMailTriangles": 4096
+  },
+  "look": {
+    "matchedPoseCamera": true,
+    "results": {
+      "base": [
+        {
+          "view": "mail",
+          "frame": 0,
+          "camera": "6.350",
+          "anchor": "-0.00396,1.53225,0.09270",
+          "pose": "-0.25498,0.09100,-0.10200;0.21698,0.09000,0.10400;0.33900,1.20600,0.15200"
+        },
+        {
+          "view": "mail",
+          "frame": 50,
+          "camera": "6.350",
+          "anchor": "-0.00326,1.53287,0.02963",
+          "pose": "-0.25498,0.09100,-0.10200;0.21698,0.09000,0.10400;0.33900,1.18604,0.15200"
+        },
+        {
+          "view": "desktop",
+          "frame": 0,
+          "camera": "6.350",
+          "anchor": null,
+          "pose": "-0.25498,0.09100,-0.10200;0.21698,0.09000,0.10400;0.33900,1.20600,0.15200"
+        },
+        {
+          "view": "desktop",
+          "frame": 50,
+          "camera": "6.350",
+          "anchor": null,
+          "pose": "-0.25498,0.09100,-0.10200;0.21698,0.09000,0.10400;0.33900,1.18604,0.15200"
+        }
+      ],
+      "fired": [
+        {
+          "view": "mail",
+          "frame": 0,
+          "camera": "6.350",
+          "anchor": "-0.00396,1.53225,0.09270",
+          "pose": "-0.25498,0.09100,-0.10200;0.21698,0.09000,0.10400;0.33900,1.20600,0.15200"
+        },
+        {
+          "view": "mail",
+          "frame": 50,
+          "camera": "6.350",
+          "anchor": "-0.00326,1.53287,0.02963",
+          "pose": "-0.25498,0.09100,-0.10200;0.21698,0.09000,0.10400;0.33900,1.18604,0.15200"
+        },
+        {
+          "view": "desktop",
+          "frame": 0,
+          "camera": "6.350",
+          "anchor": null,
+          "pose": "-0.25498,0.09100,-0.10200;0.21698,0.09000,0.10400;0.33900,1.20600,0.15200"
+        },
+        {
+          "view": "desktop",
+          "frame": 50,
+          "camera": "6.350",
+          "anchor": null,
+          "pose": "-0.25498,0.09100,-0.10200;0.21698,0.09000,0.10400;0.33900,1.18604,0.15200"
+        }
+      ]
+    }
+  },
+  "animation": {
+    "identicalAuthoredAnimationKeyData": true,
+    "actionCount": 8,
+    "previousBytes": 1641116,
+    "outputBytes": 1667952,
+    "skinnedMeshNodes": 12
+  },
+  "local": {
+    "localOnly": true,
+    "noCheats": true,
+    "results": [
+      {
+        "name": "desktop",
+        "viewport": [
+          1024,
+          650
+        ],
+        "trustedChromiumTouch": false,
+        "forgedLegsChosen": true,
+        "finishedPlates": 12,
+        "authoredRims": 2,
+        "firedEnamel": true,
+        "fullMail": true,
+        "stalkShotMeters": 0.56,
+        "normalGuardWeight": 0.7143,
+        "guardReleasedAtSpecial": true,
+        "approachMeters": 1.856,
+        "standingNormalStrikeHp": 102,
+        "timedSpecialDodgeHp": 102,
+        "defeatHeroHp": 102,
+        "defeatHeadM": 1.06379,
+        "resetEnemyHp": 57,
+        "resetHeroHp": 120
+      },
+      {
+        "name": "portrait",
+        "viewport": [
+          402,
+          874
+        ],
+        "trustedChromiumTouch": true,
+        "forgedLegsChosen": true,
+        "finishedPlates": 12,
+        "authoredRims": 2,
+        "firedEnamel": true,
+        "fullMail": true,
+        "stalkShotMeters": 0.576,
+        "normalGuardWeight": 0.7143,
+        "guardReleasedAtSpecial": true,
+        "approachMeters": 1.872,
+        "standingNormalStrikeHp": 102,
+        "timedSpecialDodgeHp": 102,
+        "defeatHeroHp": 102,
+        "defeatHeadM": 1.06379,
+        "resetEnemyHp": 57,
+        "resetHeroHp": 120
+      }
+    ]
+  },
+  "sampledPoses": 358,
+  "contacts": {
+    "hood": {
+      "priorAffected": 358,
+      "nowAffected": 358,
+      "newAffected": 0
+    },
+    "mask": {
+      "priorAffected": 21,
+      "nowAffected": 21,
+      "newAffected": 0
+    }
+  }
+}

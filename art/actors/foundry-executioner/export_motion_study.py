@@ -45,7 +45,7 @@ for o in art:
     for m in list(o.modifiers):
         bpy.ops.object.modifier_apply(modifier=m.name)
     o.data.calc_loop_triangles()
-    if len(o.data.loop_triangles)>400:
+    if len(o.data.loop_triangles)>400 and not (s.get('executioner_full_mail') and o.name.startswith('Throat mail')):
         m=o.modifiers.new('Bounded review reduction','DECIMATE')
         m.ratio=.41 if any(k in o.name for k in ('Hood','Ceramic')) else .31
         bpy.ops.object.modifier_apply(modifier=m.name)
