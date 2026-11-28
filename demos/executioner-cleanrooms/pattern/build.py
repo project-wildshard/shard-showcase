@@ -23,7 +23,7 @@ cloth_dark=mat('Woven umber',(.085,.052,.036),0,.9)
 leather=mat('Oiled leather',(.13,.065,.033),.06,.54)
 ceramic=mat('Pale fired ceramic',(.57,.53,.447),.11,.47)
 shadow=mat('Mask vent shadow',(.045,.050,.051),.42,.4)
-chain=mat('Darkened chain mail',(.155,.168,.16),.83,.51)
+gorget=mat('Tempered gorget | black oxide',(.044,.049,.052),.62,.78)
 sole=mat('Boot leather',(.09,.068,.052),.08,.62)
 
 def mesh_obj(name, verts, faces, material, bone=None):
@@ -273,17 +273,32 @@ flat_strap('Baldric | flat fitted leather', [(-.22,-.160,1.54),(-.18,-.159,1.48)
 for i in range(6):
     x,y,z=[(-.189,-.165,1.499),(-.123,-.209,1.435),(-.056,-.236,1.38),(.018,-.221,1.330),(.099,-.191,1.27),(.165,-.164,1.223)][i]
     uv('Baldric brass stud %02d'%i,(x,y,z),(.009,.008,.009),bronze,'chest',10,6)
-# Fine chainmail neck bib: repeated ring lattice rendered as linked dark rings on shoulders/neck.
-# torus ring objects oriented in neck bib arc; elegant fine scale visible at gameplay camera.
-for row in range(4):
-    z=1.595+row*.026
-    for i in range(13):
-        a=(i/12-.5)*1.5
-        x=.20*sin(a); y=-.119-.014*cos(a)
-        bpy.ops.mesh.primitive_torus_add(major_radius=.012,minor_radius=.0035,major_segments=8,minor_segments=4,location=(x,y,z))
-        o=bpy.context.object;o.name='Chain mail ring %02d-%02d'%(row,i);o.data.materials.append(chain);bind(o,'neck')
-# Neck/head hood and ceramic mask
-uv('Neck gorget',(0,-.015,1.63),(.105,.11,.09),chain,'neck')
+# The throat reads as one matte, protected silhouette at combat distance.
+# A soft undercollar moves with the neck. The shallow formed steel bib stays
+# attached to the chest, so turning the head does not swing the hardware.
+uv('Throat | padded undercollar',(0,-.028,1.635),(.100,.114,.077),cloth_dark,'neck',20,12)
+def throat_bib():
+    verts=[]; faces=[]; n=30; rows=10
+    for j in range(rows+1):
+        t=j/rows
+        for i in range(n+1):
+            u=2*i/n-1
+            x=u*(.149-.040*t)
+            y=-.151+.040*u*u-.016*sin(pi*t)+.012*t
+            z=1.494+.128*t+(.038-.008*t)*u*u+.005*u
+            verts.append((x,y,z))
+    for j in range(rows):
+        for i in range(n):
+            k=j*(n+1)+i
+            faces.append((k,k+1,k+n+2,k+n+1))
+    bib=mesh_obj('Throat | formed blackened bib',verts,faces,gorget,'chest')
+    for poly in bib.data.polygons: poly.use_smooth=True
+    shell=bib.modifiers.new('Folded steel gauge','SOLIDIFY')
+    shell.thickness=.007; shell.offset=-1
+    curve_line('Throat | rolled upper welt',verts[-n-1::2],.0038,gorget,'chest')
+    for x in (-.111,.119):
+        uv('Throat | recessed pin',(x,-.147,1.566),(.007,.004,.007),gorget,'chest',10,6)
+throat_bib()
 # A single tailored hood wraps the head; the negative-Y opening is finished with binding.
 # Each drafted section has a different opening angle so cloth hangs rather than ending in a circular hole.
 hood_rings=[
@@ -363,7 +378,7 @@ def bake_surface_color(objects):
     groups={
         cloth: 'rust',cloth_hi: 'rust',cloth_dark: 'umber',
         iron: 'plate',edge:'edge',bronze: 'brass',leather:'hide',
-        sole:'hide',ceramic:'enamel',chain:'mail',
+        sole:'hide',ceramic:'enamel',gorget:'hide',
     }
     for material in groups:
         p=material.node_tree.nodes.get('Principled BSDF')
