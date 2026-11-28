@@ -18,10 +18,14 @@ Build both GLBs using [the complete local setup](2026-11-28-executioner-complete
 The existing tailorable source builds into the former `quilt-study.glb` and
 generates the new guard clip through the same Blender model and rig:
 
+The optional source directory below must be new; if it already exists with
+the current build, reuse it and skip regenerating the comparison files.
+
 ```sh
+art/actors/foundry-executioner/build_local_profile.sh --comparisons --save-sources /tmp/executioner-build
 A=art/actors/foundry-executioner
 D=demos/executioner-look
-blender -b /tmp/executioner-closed-guard.blend --python-exit-code 1 \
+blender -b /tmp/executioner-build/closed-guard.blend --python-exit-code 1 \
   --python "$A/verify_closed_guard.py"
 node "$D/verify-tailored-exports.mjs" "$D/quilt-study.glb" \
   "$D/closed-guard-study.glb" 'Executioner Closed Guard'

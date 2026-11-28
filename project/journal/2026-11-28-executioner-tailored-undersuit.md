@@ -16,12 +16,16 @@ This is a small visible improvement, not an overhaul of the character or yard.
 Follow [the complete local setup](2026-11-28-executioner-complete-loop.md).
 For a matched comparison, also export the intermediate lead-turn Blender file:
 
+The optional source directory below must be new; if it already exists with
+the current build, reuse it and skip regenerating the comparison files.
+
 ```sh
+art/actors/foundry-executioner/build_local_profile.sh --comparisons --save-sources /tmp/executioner-build
 A=art/actors/foundry-executioner
 D=demos/executioner-look
-blender -b /tmp/lead-turn.blend --python-exit-code 1 \
+blender -b /tmp/executioner-build/lead-turn.blend --python-exit-code 1 \
   --python "$A/export_motion_study.py" -- "$D/lead-turn-study.glb"
-blender -b /tmp/executioner-tailored.blend --python-exit-code 1 \
+blender -b /tmp/executioner-build/tailored.blend --python-exit-code 1 \
   --python "$A/verify_tailored_harness.py"
 node "$D/verify-tailored-exports.mjs" "$D/lead-turn-study.glb" "$D/quilt-study.glb"
 node "$D/tailored-smoke.mjs" http://127.0.0.1:5355/demos/executioner-look/ /tmp/tailored

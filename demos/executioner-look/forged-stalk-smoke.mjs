@@ -1,4 +1,4 @@
-import {chromium} from 'playwright';
+import {chromium} from '../forge-yard/node_modules/playwright/index.mjs';
 import assert from 'node:assert/strict';
 import {mkdirSync} from 'node:fs';
 const [origin='http://127.0.0.1:5355/demos/executioner-look/',output='/tmp/executioner-forged-stalk']=process.argv.slice(2);

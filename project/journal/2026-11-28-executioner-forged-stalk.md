@@ -23,13 +23,17 @@ Use [the complete local setup](2026-11-28-executioner-complete-loop.md) and
 add `&legs=base` for the older plates and gait. No change to default Forge
 Yard combat, no physical iPhone test, no playable deployment.
 
+The optional source directory below must be new; if it already exists with
+the current build, reuse it and skip regenerating the comparison files.
+
 ```sh
+art/actors/foundry-executioner/build_local_profile.sh --comparisons --save-sources /tmp/executioner-build
 A=art/actors/foundry-executioner
 D=demos/executioner-look
 for variant in seamed-hood forged-stalk; do
-  blender -b "/tmp/executioner-$variant.blend" --python-exit-code 1 \
+  blender -b "/tmp/executioner-build/$variant.blend" --python-exit-code 1 \
     --python "$A/sample_tasset_contacts.py"
-  blender -b "/tmp/executioner-$variant.blend" --python-exit-code 1 \
+  blender -b "/tmp/executioner-build/$variant.blend" --python-exit-code 1 \
     --python "$A/sample_stalk_clearance.py"
 done
 node "$D/verify-tailored-exports.mjs" "$D/hoodfold-study.glb" \

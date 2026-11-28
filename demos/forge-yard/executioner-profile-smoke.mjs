@@ -32,6 +32,7 @@ try{
   assert.equal(selected.guardStudy,'closed');
   assert.equal(selected.hoodStudy,'seamed');
   assert.equal(selected.legStudy,'forged');
+  assert.equal(selected.apronStudy,'settled');
   assert.equal(selected.lens,'detail');
   assert.equal(selected.shoulderStudy,'draped');
   assert.equal(await health('hero'),120);assert.equal(await health('enemy'),57);

@@ -1,36 +1,21 @@
 # Foundry Executioner: opening the complete local study
 
-`?study=executioner` activates the current opt-in local build. It does not change default Forge Yard; explicit feature flags can still be used for individual comparisons. The viewer is local only. Add `&legs=base` to compare the earlier gait and thigh plates. Add `&hood=base` to compare the earlier fabric shape. Add `&guard=base` to compare the previous posture. To compare earlier cloth, also export the lead-turn Blender file to `demos/executioner-look/lead-turn-study.glb` and add `&cloth=base`. The Art Catalog shows evidence, not a hosted playable build.
+`?study=executioner` activates the current opt-in local build. It does not change default Forge Yard; explicit feature flags can still be used for individual comparisons. The viewer is local only. With the comparison exports, add `&apron=base`, `&legs=base`, `&hood=base`, `&guard=base` or `&cloth=base` to step back through those fits. The Art Catalog shows evidence, not a hosted playable build.
 
-From the repository root, build the selected actor from the existing editable source and matching turn script:
+From the repository root, regenerate the latest model and clip exports from
+the editable Blender source:
 
 ```sh
-A=art/actors/foundry-executioner
-blender -b "$A/executioner-draped-mantle-study.blend" --python-exit-code 1 \
-  --python "$A/lead_step_turns.py" -- /tmp/lead-turn.blend
-blender -b /tmp/lead-turn.blend --python-exit-code 1 \
-  --python "$A/tailor_undersuit.py" -- /tmp/executioner-under.blend
-blender -b /tmp/executioner-under.blend --python-exit-code 1 \
-  --python "$A/fit_chest_harness.py" -- /tmp/executioner-tailored.blend
-blender -b /tmp/executioner-tailored.blend --python-exit-code 1 \
-  --python "$A/export_motion_study.py" -- demos/executioner-look/quilt-study.glb
-blender -b /tmp/executioner-tailored.blend --python-exit-code 1 \
-  --python "$A/author_closed_guard.py" -- /tmp/executioner-closed-guard.blend
-blender -b /tmp/executioner-closed-guard.blend --python-exit-code 1 \
-  --python "$A/export_motion_study.py" -- demos/executioner-look/closed-guard-study.glb
-blender -b /tmp/executioner-closed-guard.blend --python-exit-code 1 \
-  --python "$A/shape_seamed_hood.py" -- /tmp/executioner-seamed-hood.blend
-blender -b /tmp/executioner-seamed-hood.blend --python-exit-code 1 \
-  --python "$A/export_motion_study.py" -- demos/executioner-look/hoodfold-study.glb
-blender -b /tmp/executioner-seamed-hood.blend --python-exit-code 1 \
-  --python "$A/fit_forged_tassets.py" -- /tmp/executioner-forged-hip.blend
-blender -b /tmp/executioner-forged-hip.blend --python-exit-code 1 \
-  --python "$A/author_guarded_stalk.py" -- /tmp/executioner-forged-stalk.blend
-blender -b /tmp/executioner-forged-stalk.blend --python-exit-code 1 \
-  --python "$A/export_motion_study.py" -- demos/executioner-look/forged-hip-study.glb
+art/actors/foundry-executioner/build_local_profile.sh
 npm --prefix demos/forge-yard ci
 npm --prefix demos/forge-yard run build
 python -m http.server 5355
+```
+
+For the same-camera comparison GLBs and editable intermediate Blender files:
+
+```sh
+art/actors/foundry-executioner/build_local_profile.sh --comparisons --save-sources /tmp/executioner-build
 ```
 
 Open `http://127.0.0.1:5355/demos/forge-yard/?study=executioner`. The proof runs `node demos/forge-yard/executioner-profile-smoke.mjs` against a local HTTP server with the Playwright Chromium environment. The model, scripts and animation files are editable in Blender; the exported GLB is ignored.

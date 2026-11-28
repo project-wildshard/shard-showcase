@@ -17,11 +17,15 @@ interpenetration-free character.
 Use [the exact local build steps](2026-11-28-executioner-complete-loop.md).
 The former form is still available with `?study=executioner&hood=base`.
 
+The optional source directory below must be new; if it already exists with
+the current build, reuse it and skip regenerating the comparison files.
+
 ```sh
+art/actors/foundry-executioner/build_local_profile.sh --comparisons --save-sources /tmp/executioner-build
 A=art/actors/foundry-executioner
 D=demos/executioner-look
 for variant in closed-guard seamed-hood; do
-  blender -b "/tmp/executioner-$variant.blend" --python-exit-code 1 \
+  blender -b "/tmp/executioner-build/$variant.blend" --python-exit-code 1 \
     --python "$A/sample_hood_contacts.py"
 done
 node "$D/verify-tailored-exports.mjs" "$D/closed-guard-study.glb" "$D/hoodfold-study.glb"
