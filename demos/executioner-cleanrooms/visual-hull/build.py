@@ -11,7 +11,7 @@ def mat(name,c,metal=0,rough=.48):
  n=m.node_tree.nodes.get("Principled BSDF");n.inputs['Base Color'].default_value=(*c,1);n.inputs['Metallic'].default_value=metal;n.inputs['Roughness'].default_value=rough
  return m
 steel=mat("Blue-black tempered steel",(.077,.093,.108),.70,.53); bright=mat("Burnished armor edges",(.173,.188,.200),.71,.42)
-bone=mat("Forged ivory brow",(.63,.56,.45),.52,.31);black=mat("Ash and oil",(.042,.034,.028),.18,.64);hood=mat("Charcoal serge",(.034,.031,.027),0,.94)
+bone=mat("Forged ivory brow",(.56,.50,.407),.46,.49);black=mat("Ash and oil",(.042,.034,.028),.18,.64);hood=mat("Charcoal serge",(.034,.031,.027),0,.94)
 rust=mat("Russet waxed canvas",(.245,.072,.039),0,.87); rustdark=mat("Russet shadow lining",(.104,.026,.016),0,.8)
 leather=mat("Saddle leather",(.124,.061,.031),0,.58);skin=mat("Weathered glove hide",(.236,.126,.073),0,.62)
 gold=mat("Aged bronze fixings",(.313,.188,.088),.64,.37)
@@ -81,7 +81,7 @@ hull("Forged cuirass",[(1.01,-.14,.14,-.098,.102),(1.09,-.191,.191,-.139,.111),(
 hull("Waist and saddle pelvis",sym([(.876,.158,.103),(.927,.19,.121),(1.024,.179,.122),(1.124,.161,.11)]),black,'pelvis',rounding=.045)
 hull("Ringmail throat",sym([(1.49,.10,.09),(1.56,.108,.091),(1.66,.088,.078),(1.77,.083,.074)]),bright,'neck',step=.020)
 hull("Helmet shell",[(1.69,-.070,.070,-.110,.078),(1.74,-.103,.101,-.139,.102),(1.82,-.103,.101,-.139,.113),(1.915,-.089,.085,-.111,.096),(1.968,-.045,.047,-.054,.061)],steel,'head',step=.017,rounding=.035)
-hull("Ivory forged brow",[(1.792,-.089,.089,-.15,-.109),(1.824,-.104,.104,-.159,-.092),(1.904,-.084,.084,-.121,-.047),(1.952,-.038,.042,-.069,-.018)],bone,'head',step=.013,rounding=.028)
+hull("Ivory forged brow",[(1.798,-.071,.075,-.152,-.110),(1.826,-.085,.089,-.160,-.093),(1.896,-.068,.079,-.137,-.051),(1.941,-.031,.046,-.090,-.027)],bone,'head',step=.013,rounding=.028)
 hull("Black visor inset",[(1.771,-.079,.079,-.147,-.107),(1.783,-.097,.097,-.161,-.109),(1.804,-.093,.093,-.16,-.11)],black,'head',step=.010,rounding=.016)
 def tube(n,pts,r,m,b):
  d=bpy.data.curves.new(n,'CURVE');d.dimensions='3D';d.bevel_depth=r;d.bevel_resolution=1
@@ -100,13 +100,31 @@ def cloth(n,nx,ny,fn,m,b,alt=None):
  o=mesh(n,v,f,m,b);mod=o.modifiers.new("Canvas thickness","SOLIDIFY");mod.thickness=.009
  bpy.context.view_layer.objects.active=o;bpy.ops.object.modifier_apply(modifier=mod.name)
  return o
+# The hood is a continuous wrap around the face, with a turned-back
+# opening and a softer crown gathered towards its seam. The silhouette
+# cut of the underlying helmet remains independent of the garment.
+hood_profiles=[
+ (1.608,.142,.138,.029,1.14),
+ (1.649,.142,.149,.020,1.04),
+ (1.714,.128,.163,.015,.92),
+ (1.781,.128,.167,.015,.86),
+ (1.848,.124,.168,.014,.78),
+ (1.910,.110,.150,.017,.70),
+ (1.959,.078,.105,.027,.62),
+ (1.985,.025,.040,.036,.55),
+ (1.989,.004,.008,.037,.55),
+]
 def hoodfn(u,t):
- a=(u-.5)*3.40; x=sin(a)*(.127+.014*t);z=1.72+.283*cos(a)-(.105*t+.073*t*abs(sin(a)));y=-.122+.260*t+.052*t*cos(a);y+=.009*sin(5*a+2*t)
- return x,y,z
-cloth("Deep open-face hood, curved seam",24,14,hoodfn,hood,'head')
+ q=t*(len(hood_profiles)-1)
+ i=min(len(hood_profiles)-2,int(q))
+ z,rx,ry,cy,opening=[a+(b-a)*(q-i) for a,b in zip(hood_profiles[i],hood_profiles[i+1])]
+ theta=opening+u*(2*pi-2*opening)
+ fold=(.010*sin(8.5*theta+2*t)+.005*sin(15*theta-4*t))*(1-t)**1.7
+ return (rx+fold)*sin(theta),cy-(ry+fold)*cos(theta),z+.017*(1-t)**2*cos(theta*2-.20)
+cloth("Rounded shroud with a turned face opening",40,32,hoodfn,hood,'head')
 for u in (0,1):
- tube("Weighted hood edge",[hoodfn(u,t) for t in np.linspace(0,1,16)],.006,black,'head')
-tube("Hood opening piping",[hoodfn(u,0) for u in np.linspace(0,1,26)],.0045,black,'head')
+ tube("Turned hood binding",[hoodfn(u,t) for t in np.linspace(0,1,39)],.0038,black,'head')
+tube("Sewn center crown",[hoodfn(.5,t) for t in np.linspace(.12,.99,26)],.0026,black,'head')
 for s in ('L','R'):
  k=1 if s=='L' else -1
  up,el,ha=(A[x+s] for x in ('upper','fore','hand'))
