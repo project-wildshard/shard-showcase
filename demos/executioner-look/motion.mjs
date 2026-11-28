@@ -3,7 +3,9 @@ import * as T from 'three';
 export function setupMotionStudy(gltf,stage,render,kind='guard') {
  const returning=kind==='return',strike=kind==='strike'||returning;
  const clip=gltf.animations.find(a=>a.name===(returning?'Executioner Planted Strike and Return':strike?'Executioner Planted Strike':'Executioner Guard Study'));
- if(!clip||gltf.animations.length!==1)throw Error('Wrong motion study clip.');
+ const attached=new Set(['Executioner Stalk','Executioner Hit','Executioner Defeat']);
+ if(!clip||gltf.animations.some(a=>a!==clip&&(!returning||!attached.has(a.name))))
+  throw Error('Wrong motion study clip.');
  const skinned=[];
  gltf.scene.traverse(o=>{if(o.isSkinnedMesh)skinned.push(o);});
  if(![7,9,11].includes(skinned.length))throw Error('Unexpected skinned garment inventory.');

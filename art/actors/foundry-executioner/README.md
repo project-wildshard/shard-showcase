@@ -75,3 +75,9 @@ cycle. See the [stalk test and rebuild notes](../../../project/journal/2026-11-2
 planted strike and adds a keyed recoil and one-knee defeat on the same rig.
 The defeat variant is opt-in in the local Forge Yard. See
 [the test and build instructions](../../../project/journal/2026-11-28-executioner-reactions.md).
+
+### Recessed visor
+
+`executioner-visor-study.blend` retains the same four actions and
+rebuilds the two ceramic shells around a real opening. See the
+[visor rebuild and sampling notes](../../../project/journal/2026-11-28-executioner-visor.md).

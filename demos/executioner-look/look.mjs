@@ -70,11 +70,22 @@ try {
  window.addEventListener('resize',()=>choose(view));choose('desktop');
  if(guard||strike){
   const handView=strike&&params.get('inspect')==='glove';
-  if(handView){
-   stage.dataset.inspection='glove';
+  const visorView=strike&&params.get('inspect')==='visor';
+  const head=visorView?gltf.scene.getObjectByName('head'):null;
+  if(visorView&&!head)throw Error('Missing visor anchor.');
+  if(handView||visorView){
+   stage.dataset.inspection=visorView?'visor':'glove';
    document.querySelector('nav').hidden=true;
   }
   const renderMotion=()=>{
+   if(visorView){
+    const point=head.getWorldPosition(new T.Vector3());
+    const target=point.clone().add(new T.Vector3(0,.106,.072));
+    camera.fov=34;camera.position.copy(target).add(new T.Vector3(.24,.045,.52));
+    camera.lookAt(target);camera.updateProjectionMatrix();camera.updateMatrixWorld();
+    stage.dataset.closeAnchor=point.toArray().map(n=>n.toFixed(5)).join(',');
+    r.render(scene,camera);return;
+   }
    if(!handView){r.render(scene,camera);return;}
    const point=new T.Vector3(...stage.dataset.motionMark.split(';').at(-1).split(',').map(Number));
    const pitch=new T.Vector3(.205,.123,.338);
@@ -85,7 +96,7 @@ try {
    r.render(scene,camera);
   };
   setupMotionStudy(gltf,stage,renderMotion,motion);
-  if(handView)window.addEventListener('resize',renderMotion);
+  if(handView||visorView)window.addEventListener('resize',renderMotion);
  }
  status.textContent=motion==='return'?'Planted strike plus a weighted return to stance. No target or combat.':strike?'Planted air-strike study. Forge camera framing; no target or combat.':
   guard?'Skinned Blender guard study. No combat or locomotion.':'Static pose from the editable Blender model. No gameplay.';

@@ -29,6 +29,8 @@ try{
   await p.goto(dest.href);
   await p.waitForFunction(()=>['ready','error'].includes(document.querySelector('#yard').dataset.state));
   assert.equal(await p.locator('#yard').getAttribute('data-state'),'ready');
+  const face=dest.searchParams.get('face')==='recessed'?'recessed':null;
+  assert.equal(await p.locator('#yard').getAttribute('data-face'),face);
   const attack=p.locator('#attack');
   const box=touch?await attack.boundingBox():null;
   const fire=()=>touch?p.touchscreen.tap(box.x+box.width/2,box.y+box.height/2):p.keyboard.press('Space');
@@ -48,7 +50,7 @@ try{
   assert(fall.some(x=>x.y>1.5&&!x.overlay));
   assert(fall.some(x=>x.y<1.18&&x.overlay));
   assert.deepEqual(errors,[]);
-  runs.push({viewport:[width,height],trustedTouch:touch,hitSamples:hitFrames.length,
+  runs.push({face:face??'previous',viewport:[width,height],trustedTouch:touch,hitSamples:hitFrames.length,
    firstDefeatHeadM:fall[0].y,lastDefeatHeadM:fall.at(-1).y,overlayWaitedForDefeat:true});
   await p.close();
  }

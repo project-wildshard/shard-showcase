@@ -1,0 +1,210 @@
+{
+  "detailComparison": true,
+  "samples": [
+    "rest",
+    "strike"
+  ],
+  "linkedToActualHead": true,
+  "viewport": [
+    1000,
+    670
+  ],
+  "rows": [
+    {
+      "id": "original",
+      "anchors": [
+        "0.01300,1.71000,0.02369",
+        "-0.04243,1.58416,0.25964"
+      ],
+      "triangles": 45798,
+      "skinnedMeshes": 11,
+      "clipSeconds": 3.0333,
+      "fit": "6.350"
+    },
+    {
+      "id": "candidate",
+      "anchors": [
+        "0.01300,1.71000,0.02369",
+        "-0.04243,1.58416,0.25964"
+      ],
+      "triangles": 45888,
+      "skinnedMeshes": 11,
+      "clipSeconds": 3.0333,
+      "fit": "6.350"
+    }
+  ],
+  "frontRayChecks": {
+    "previous": {
+      "upperLowerIntersections": 0,
+      "rays": [
+        {
+          "x": -0.025,
+          "linerSamples": 7,
+          "continuousLinerBetweenCeramicSamplesMm": 7
+        },
+        {
+          "x": 0,
+          "linerSamples": 5,
+          "continuousLinerBetweenCeramicSamplesMm": 5
+        },
+        {
+          "x": 0.025,
+          "linerSamples": 5,
+          "continuousLinerBetweenCeramicSamplesMm": 5
+        },
+        {
+          "x": 0.05,
+          "linerSamples": 7,
+          "continuousLinerBetweenCeramicSamplesMm": 7
+        }
+      ],
+      "verticalSpacingMm": 1
+    },
+    "recessed": {
+      "upperLowerIntersections": 0,
+      "rays": [
+        {
+          "x": -0.025,
+          "linerSamples": 15,
+          "continuousLinerBetweenCeramicSamplesMm": 15
+        },
+        {
+          "x": 0,
+          "linerSamples": 18,
+          "continuousLinerBetweenCeramicSamplesMm": 18
+        },
+        {
+          "x": 0.025,
+          "linerSamples": 17,
+          "continuousLinerBetweenCeramicSamplesMm": 17
+        },
+        {
+          "x": 0.05,
+          "linerSamples": 15,
+          "continuousLinerBetweenCeramicSamplesMm": 15
+        }
+      ],
+      "verticalSpacingMm": 1
+    }
+  },
+  "targetedBlenderPairs": {
+    "strikeAndReturn": {
+      "baseFlangeAgainstHood": {
+        "frames": 91,
+        "affected": 0,
+        "peak": 0,
+        "all": 0,
+        "atPeak": 1
+      },
+      "raisedCrestAgainstHood": {
+        "frames": 91,
+        "affected": 0,
+        "peak": 0,
+        "all": 0,
+        "atPeak": 1
+      },
+      "rightVambraceAgainstChest": {
+        "frames": 91,
+        "affected": 0,
+        "peak": 0,
+        "all": 0,
+        "atPeak": 1
+      },
+      "leftApronOnLeftTrouser": {
+        "frames": 91,
+        "affected": 0,
+        "peak": 0,
+        "all": 0,
+        "atPeak": 1
+      },
+      "rightApronOnRightTrouser": {
+        "frames": 91,
+        "affected": 0,
+        "peak": 0,
+        "all": 0,
+        "atPeak": 1
+      },
+      "apronTailAgainstOtherTail": {
+        "frames": 91,
+        "affected": 0,
+        "peak": 0,
+        "all": 0,
+        "atPeak": 1
+      },
+      "browAgainstJaw": {
+        "frames": 91,
+        "affected": 0,
+        "peak": 0,
+        "all": 0,
+        "atPeak": 1
+      },
+      "leftSleeveAgainstMantle": {
+        "frames": 91,
+        "affected": 0,
+        "peak": 0,
+        "all": 0,
+        "atPeak": 1
+      }
+    },
+    "approach": {
+      "baseFlangeAgainstHood": {
+        "frames": 37,
+        "affected": 0,
+        "peak": 0,
+        "all": 0,
+        "atPeak": 1
+      },
+      "raisedCrestAgainstHood": {
+        "frames": 37,
+        "affected": 0,
+        "peak": 0,
+        "all": 0,
+        "atPeak": 1
+      },
+      "rightVambraceAgainstChest": {
+        "frames": 37,
+        "affected": 0,
+        "peak": 0,
+        "all": 0,
+        "atPeak": 1
+      },
+      "leftApronOnLeftTrouser": {
+        "frames": 37,
+        "affected": 0,
+        "peak": 0,
+        "all": 0,
+        "atPeak": 1
+      },
+      "rightApronOnRightTrouser": {
+        "frames": 37,
+        "affected": 0,
+        "peak": 0,
+        "all": 0,
+        "atPeak": 1
+      },
+      "apronTailAgainstOtherTail": {
+        "frames": 37,
+        "affected": 0,
+        "peak": 0,
+        "all": 0,
+        "atPeak": 1
+      },
+      "browAgainstJaw": {
+        "frames": 37,
+        "affected": 0,
+        "peak": 0,
+        "all": 0,
+        "atPeak": 1
+      },
+      "leftSleeveAgainstMantle": {
+        "frames": 37,
+        "affected": 0,
+        "peak": 0,
+        "all": 0,
+        "atPeak": 1
+      }
+    }
+  },
+  "texture": "Vertex patina on sculpted ceramic, no emissive coating",
+  "gameScaleCroppedFromActualThreeJs": true
+}
