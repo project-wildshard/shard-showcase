@@ -32,3 +32,14 @@ lifts and returns, and the body and wrists settle back to their starting pose.
 Rebuild using `step_strike.py` with `-- OUTPUT_DIR --return-step` from
 `executioner-mantle-study.blend`. Use the same export script on the return
 scene for the second GLB. This is one transition, not walk or turn locomotion.
+
+### Split ceramic and darted leather alternative
+
+`executioner-costume-study.blend` is a second cut of the same editable
+weighted return scene, not a new actor. Run `costume_cut.py` on the return
+scene to reconstruct it. The old shape remains in the original return
+source. The alternate has a bent hood, an offset ceramic face, a reshaped
+forged crest, and two separate apron pieces bound partly to the existing
+thigh bones. No keys changed. The shortest cut sacrifices some apron length
+to keep the material clear of the knees. It is a fit and silhouette study,
+not a final material or full-body interpenetration check.

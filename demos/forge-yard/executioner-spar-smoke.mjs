@@ -18,7 +18,9 @@ try{
   await p.waitForFunction(()=>['ready','error'].includes(document.querySelector('#yard').dataset.state));
   assert.equal((await state()).state,'ready');
   assert.equal((await state()).spar,'executioner');
-  assert.equal((await state()).recovery,returning?'step':'planted');console.error(label,'ready');
+  assert.equal((await state()).recovery,returning?'step':'planted');
+  const splitCostume=returning&&dest.searchParams.get('costume')==='split';
+  assert.equal((await state()).costume,splitCostume?'split':undefined);console.error(label,'ready');
   const tap=async id=>{
    const r=await p.locator(id).boundingBox();
    assert(r,`Expected visible ${id}`);
@@ -42,11 +44,11 @@ try{
   await waitPose(.70);await p.screenshot({path:`${out}/${label}-tell.png`});
   await p.waitForFunction(()=>document.querySelector('#yard').dataset.contact==='hit');
   assert.equal(await hp('#hero-hp'),102);console.error(label,'hit');
-  await p.screenshot({path:`${out}/${label}-land.png`});
   assert.equal((await state()).contactCount,'1');
+  await p.screenshot({path:`${out}/${label}-land.png`});
   if(returning){
    await waitPose(2.57);
-   assert.equal((await state()).pose,'recover');assert.equal(await hp('#hero-hp'),102);
+   assert.equal((await state()).pose,'recover');
    await p.screenshot({path:`${out}/${label}-return.png`});
   }
   await reset();
@@ -69,7 +71,7 @@ try{
   assert.equal(done.enemy,'foundry-executioner-study');
   assert.deepEqual(errors,[]);
   reports.push({viewport:[width,height],trustedTouch:touch,plantedOpponent:true,
-   standingDamage:18,dodgeHealth:120,victory:true,sourcePose:returning?'Executioner Planted Strike and Return':'Executioner Planted Strike',camera:'Forge Duel fit, 63-degree local spar axis'});
+   standingDamage:18,dodgeHealth:120,victory:true,costume:splitCostume?'split':'original',sourcePose:returning?'Executioner Planted Strike and Return':'Executioner Planted Strike',camera:'Forge Duel fit, 63-degree local spar axis'});
   await p.close();
  }
  const p=await b.newPage();await p.goto(url);

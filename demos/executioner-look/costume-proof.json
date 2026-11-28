@@ -1,0 +1,108 @@
+{
+  "rigAndTimingPreserved": true,
+  "desktop": [
+    1280,
+    720
+  ],
+  "fixedDistance": true,
+  "samples": [
+    {
+      "camera": "6.350",
+      "triangles": "41229",
+      "seconds": "3.0333",
+      "strike": "-0.25498,0.09100,-0.10200;0.19498,0.09000,0.46400;0.32452,1.31961,0.75133",
+      "rest": "-0.25498,0.09100,-0.10200;0.21698,0.09000,0.10400;0.42978,1.04300,0.11563",
+      "pixels": "228.1"
+    },
+    {
+      "camera": "6.350",
+      "triangles": "35892",
+      "seconds": "3.0333",
+      "strike": "-0.25498,0.09100,-0.10200;0.19498,0.09000,0.46400;0.32452,1.31961,0.75133",
+      "rest": "-0.25498,0.09100,-0.10200;0.21698,0.09000,0.10400;0.42978,1.04300,0.11563",
+      "pixels": "230.6"
+    }
+  ],
+  "cameraAzimuthDeg": 63,
+  "intendedPhysicalScale": [
+    1.98,
+    2.0
+  ],
+  "blenderChecksAtIntegerFrames": {
+    "original": {
+      "leftApronOnLeftTrouser": {
+        "frames": 91,
+        "affected": 42,
+        "peak": 490,
+        "all": 11459,
+        "atPeak": 15
+      },
+      "rightApronOnRightTrouser": {
+        "frames": 91,
+        "affected": 91,
+        "peak": 786,
+        "all": 34242,
+        "atPeak": 17
+      },
+      "apronTailAgainstOtherTail": {
+        "frames": 91,
+        "affected": 83,
+        "peak": 533,
+        "all": 12724,
+        "atPeak": 89
+      },
+      "browAgainstJaw": {
+        "frames": 91,
+        "affected": 0,
+        "peak": 0,
+        "all": 0,
+        "atPeak": 1
+      },
+      "leftSleeveAgainstMantle": {
+        "frames": 91,
+        "affected": 0,
+        "peak": 0,
+        "all": 0,
+        "atPeak": 1
+      }
+    },
+    "split": {
+      "leftApronOnLeftTrouser": {
+        "frames": 91,
+        "affected": 0,
+        "peak": 0,
+        "all": 0,
+        "atPeak": 1
+      },
+      "rightApronOnRightTrouser": {
+        "frames": 91,
+        "affected": 0,
+        "peak": 0,
+        "all": 0,
+        "atPeak": 1
+      },
+      "apronTailAgainstOtherTail": {
+        "frames": 91,
+        "affected": 0,
+        "peak": 0,
+        "all": 0,
+        "atPeak": 1
+      },
+      "browAgainstJaw": {
+        "frames": 91,
+        "affected": 0,
+        "peak": 0,
+        "all": 0,
+        "atPeak": 1
+      },
+      "leftSleeveAgainstMantle": {
+        "frames": 91,
+        "affected": 0,
+        "peak": 0,
+        "all": 0,
+        "atPeak": 1
+      }
+    }
+  },
+  "geometryTrialOnly": true
+}

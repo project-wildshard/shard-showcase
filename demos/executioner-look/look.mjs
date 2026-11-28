@@ -1,7 +1,7 @@
 import * as T from 'three';
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
 import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
-import {DUEL_CAMERA_AXIS,DUEL_CAMERA_FOV,duelDistance} from '../forge-yard/duel-camera.mjs';
+import {DUEL_CAMERA_AXIS,SPAR_CAMERA_AXIS,DUEL_CAMERA_FOV,duelDistance} from '../forge-yard/duel-camera.mjs';
 import {createFoundryDressing} from '../forge-yard/foundry-dressing.mjs';
 import {COVER} from '../forge-yard/arena.mjs';
 import {setupMotionStudy} from './motion.mjs';
@@ -55,12 +55,13 @@ try {
   // The short dimension must fit the full model in narrow phone views.
   if(window.innerWidth<560&&view!=='desktop')camera.position.lerp(new T.Vector3(...target),-.11);
   if(strike&&view==='desktop'){
+   const axis=params.get('axis')==='spar'?SPAR_CAMERA_AXIS:DUEL_CAMERA_AXIS;
    const playerZ=2.6, target=new T.Vector3(0,.91,playerZ*(1-.46));
    const fit=duelDistance(target,stage.clientWidth/stage.clientHeight,
-     [{x:0,z:playerZ,radius:.59,height:2.14},{x:0,z:0,radius:.63,height:2.0}]);
-   camera.fov=DUEL_CAMERA_FOV;camera.position.copy(target).addScaledVector(new T.Vector3(...DUEL_CAMERA_AXIS),fit);camera.lookAt(target);
-   stage.dataset.camera='forge-fixed';stage.dataset.cameraDistance=fit.toFixed(3);
-  }else{camera.lookAt(...target);stage.dataset.camera='inspection';delete stage.dataset.cameraDistance;}
+     [{x:0,z:playerZ,radius:.59,height:2.14},{x:0,z:0,radius:.63,height:2.0}],axis);
+   camera.fov=DUEL_CAMERA_FOV;camera.position.copy(target).addScaledVector(new T.Vector3(...axis),fit);camera.lookAt(target);
+   stage.dataset.camera='forge-fixed';stage.dataset.cameraAxis=axis===SPAR_CAMERA_AXIS?'spar':'forge';stage.dataset.cameraDistance=fit.toFixed(3);
+  }else{camera.lookAt(...target);stage.dataset.camera='inspection';delete stage.dataset.cameraDistance;delete stage.dataset.cameraAxis;}
   camera.updateMatrixWorld();
   for(const el of document.querySelectorAll('button'))el.setAttribute('aria-pressed',String(el.value===view));
   stage.dataset.view=view;draw();

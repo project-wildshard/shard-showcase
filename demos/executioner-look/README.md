@@ -84,3 +84,11 @@ It has the same initial strike and finish as the planted study. The extra
 second returns the advanced boot instead of switching straight to rest.
 The matched browser check compares camera fit, model count, feet and wrist
 landmarks. For the optional in-spar version see the Forge Yard journal.
+
+### Costume comparison
+
+Generate both GLBs with the same export script, using the return and costume
+Blender scenes. Run `node demos/executioner-look/costume-smoke.mjs`. The
+paired captures hold pose, stage, lighting and camera constant. `axis=spar`
+matches the local spar's 63-degree azimuth but still holds the aim point
+fixed. `costume-study.glb` has two additional skinned surfaces for the apron.

@@ -45,6 +45,7 @@ try{
  const query=new URL(location.href).searchParams;
  const spar=query.get('opponent')==='executioner';
  const returning=spar&&query.get('recovery')==='step';
+ const splitCostume=returning&&query.get('costume')==='split';
  const coast=!spar&&query.get('arena')==='breakwater';
  const shift=!spar&&query.get('trial')==='double-shift';
  const sky=coast?0x496972:0x172b34;
@@ -144,12 +145,14 @@ try{
  function say(text,until=1){set(notice,text);noticeUntil=s.time+until;}
  const actorBases=[enemyBase,specialistBase,ordnanceBase,foundryBase,terminalBase];
  const manifests=spar?[]:await Promise.all(actorBases.map(path=>fetch(new URL('manifest.json',path)).then(r=>{if(!r.ok)throw Error('Enemy manifest missing');return r.json();})));
- const data={enemyTypes:spar?[{...(returning?EXECUTIONER_RETURN:EXECUTIONER),source:new URL('../executioner-look/',location.href)}]:
+ const data={enemyTypes:spar?[{...(returning?EXECUTIONER_RETURN:EXECUTIONER),
+  ...(splitCostume?{model:'costume-study.glb'}:{}),source:new URL('../executioner-look/',location.href)}]:
   manifests.flatMap((d,i)=>d.enemyTypes.map(a=>({...a,source:actorBases[i]})))};
  if(spar){
   document.title='Foundry Executioner | Local Spar';
   wrap.dataset.spar='executioner';
   wrap.dataset.recovery=returning?'step':'planted';
+  if(splitCostume)wrap.dataset.costume='split';
   set(wrap.querySelector('.tag'),'Wildshard / local spar');
   for(const n of ['next','trial-link'])$(n).hidden=true;
   $('rival').parentElement.hidden=true;
