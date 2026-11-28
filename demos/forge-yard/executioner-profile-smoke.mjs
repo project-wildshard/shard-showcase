@@ -36,6 +36,7 @@ try{
   assert.equal(selected.finishStudy,'tempered');
   assert(+selected.finishPlates===12);
   assert.equal(+selected.authoredRims,2);
+  assert.equal(selected.enamelStudy,'fired');
   assert.equal(selected.lens,'detail');
   assert.equal(selected.shoulderStudy,'draped');
   assert.equal(await health('hero'),120);assert.equal(await health('enemy'),57);
@@ -77,7 +78,7 @@ try{
   await waitHp(57);assert.equal(await health('hero'),120);
   const reset=await read();assert.equal(reset.bellowsCount,'0');
   assert(await p.locator('#win').evaluate(o=>o.hidden));assert.deepEqual(errors,[]);
-  reports.push({name,viewport:[width,height],trustedChromiumTouch:touch,forgedLegsChosen:true,finishedPlates:+selected.finishPlates,authoredRims:+selected.authoredRims,stalkShotMeters:+stalk.gaitMeters,normalGuardWeight:+guard.guardWeight,guardReleasedAtSpecial:true,approachMeters:+start.gaitMeters,standingNormalStrikeHp:102,timedSpecialDodgeHp:102,defeatHeroHp:survived,defeatHeadM:+end.reactionHeadY,resetEnemyHp:57,resetHeroHp:120});
+  reports.push({name,viewport:[width,height],trustedChromiumTouch:touch,forgedLegsChosen:true,finishedPlates:+selected.finishPlates,authoredRims:+selected.authoredRims,firedEnamel:true,stalkShotMeters:+stalk.gaitMeters,normalGuardWeight:+guard.guardWeight,guardReleasedAtSpecial:true,approachMeters:+start.gaitMeters,standingNormalStrikeHp:102,timedSpecialDodgeHp:102,defeatHeroHp:survived,defeatHeadM:+end.reactionHeadY,resetEnemyHp:57,resetHeroHp:120});
   await p.close();
  }
  console.log(JSON.stringify({localOnly:true,noCheats:true,results:reports},null,2));

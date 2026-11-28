@@ -1,0 +1,157 @@
+{
+  "modelSha256": "21775f90888b9c35bfa7480977d66ebfd8cf9556b0df8c3449eacce526248640",
+  "geometry": {
+    "sameTopologyAndSkinPrimitives": 69,
+    "onlyPaintedMeshes": [
+      "Furnace visor | cut cheek slots",
+      "Furnace visor | formed eyebrow section"
+    ],
+    "isolatedMaterialChanges": [
+      [
+        "Furnace visor | cut cheek slots",
+        "06e \u00b7 Annealed slate steel",
+        "06e \u00b7 Annealed slate steel"
+      ],
+      [
+        "Furnace visor | formed eyebrow section",
+        "06d \u00b7 Calcined ceramic enamel brow",
+        "06d \u00b7 Calcined ceramic enamel brow"
+      ],
+      [
+        "Helmet bowl | swept cranial profile",
+        "02 \u00b7 Blue-black quenched steel",
+        "09 \u00b7 Blackened helmet shell steel"
+      ]
+    ]
+  },
+  "animation": {
+    "identicalAuthoredAnimationKeyData": true,
+    "actionCount": 8,
+    "previousBytes": 1640876,
+    "outputBytes": 1641116,
+    "skinnedMeshNodes": 12
+  },
+  "look": {
+    "matchedPoseCameraAndTriangles": true,
+    "results": {
+      "base": [
+        {
+          "view": "visor",
+          "frame": 0,
+          "camera": "6.350",
+          "anchor": "-0.00024,1.63953,0.15406",
+          "pose": "-0.25498,0.09100,-0.10200;0.21698,0.09000,0.10400;0.33900,1.20600,0.15200",
+          "triangles": 49447
+        },
+        {
+          "view": "visor",
+          "frame": 50,
+          "camera": "6.350",
+          "anchor": "0.00060,1.64870,0.07273",
+          "pose": "-0.25498,0.09100,-0.10200;0.21698,0.09000,0.10400;0.33900,1.18604,0.15200",
+          "triangles": 49447
+        },
+        {
+          "view": "desktop",
+          "frame": 0,
+          "camera": "6.350",
+          "anchor": null,
+          "pose": "-0.25498,0.09100,-0.10200;0.21698,0.09000,0.10400;0.33900,1.20600,0.15200",
+          "triangles": 49447
+        },
+        {
+          "view": "desktop",
+          "frame": 50,
+          "camera": "6.350",
+          "anchor": null,
+          "pose": "-0.25498,0.09100,-0.10200;0.21698,0.09000,0.10400;0.33900,1.18604,0.15200",
+          "triangles": 49447
+        }
+      ],
+      "fired": [
+        {
+          "view": "visor",
+          "frame": 0,
+          "camera": "6.350",
+          "anchor": "-0.00024,1.63953,0.15406",
+          "pose": "-0.25498,0.09100,-0.10200;0.21698,0.09000,0.10400;0.33900,1.20600,0.15200",
+          "triangles": 49447
+        },
+        {
+          "view": "visor",
+          "frame": 50,
+          "camera": "6.350",
+          "anchor": "0.00060,1.64870,0.07273",
+          "pose": "-0.25498,0.09100,-0.10200;0.21698,0.09000,0.10400;0.33900,1.18604,0.15200",
+          "triangles": 49447
+        },
+        {
+          "view": "desktop",
+          "frame": 0,
+          "camera": "6.350",
+          "anchor": null,
+          "pose": "-0.25498,0.09100,-0.10200;0.21698,0.09000,0.10400;0.33900,1.20600,0.15200",
+          "triangles": 49447
+        },
+        {
+          "view": "desktop",
+          "frame": 50,
+          "camera": "6.350",
+          "anchor": null,
+          "pose": "-0.25498,0.09100,-0.10200;0.21698,0.09000,0.10400;0.33900,1.18604,0.15200",
+          "triangles": 49447
+        }
+      ]
+    }
+  },
+  "localCombat": {
+    "localOnly": true,
+    "noCheats": true,
+    "results": [
+      {
+        "name": "desktop",
+        "viewport": [
+          1024,
+          650
+        ],
+        "trustedChromiumTouch": false,
+        "forgedLegsChosen": true,
+        "finishedPlates": 12,
+        "authoredRims": 2,
+        "firedEnamel": true,
+        "stalkShotMeters": 0.592,
+        "normalGuardWeight": 0.7143,
+        "guardReleasedAtSpecial": true,
+        "approachMeters": 1.84,
+        "standingNormalStrikeHp": 102,
+        "timedSpecialDodgeHp": 102,
+        "defeatHeroHp": 102,
+        "defeatHeadM": 1.06379,
+        "resetEnemyHp": 57,
+        "resetHeroHp": 120
+      },
+      {
+        "name": "portrait",
+        "viewport": [
+          402,
+          874
+        ],
+        "trustedChromiumTouch": true,
+        "forgedLegsChosen": true,
+        "finishedPlates": 12,
+        "authoredRims": 2,
+        "firedEnamel": true,
+        "stalkShotMeters": 0.592,
+        "normalGuardWeight": 0.7143,
+        "guardReleasedAtSpecial": true,
+        "approachMeters": 1.84,
+        "standingNormalStrikeHp": 102,
+        "timedSpecialDodgeHp": 102,
+        "defeatHeroHp": 102,
+        "defeatHeadM": 1.06379,
+        "resetEnemyHp": 57,
+        "resetHeroHp": 120
+      }
+    ]
+  }
+}
