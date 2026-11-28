@@ -13,3 +13,5 @@ The approved reference was treated as a silhouette/material brief: tall narrow h
 Assumptions: front is -Y; world-up Z; actor should stand on z=0 and be approximately 1.98m tall. Staging lights/camera/floor are excluded from the GLB.
 
 The second pass replaced separate hood pieces with one hanging textile shell, laid the pale brow above actual gaps between dark formed steel slats, and replaced each mitten with a palm, four tucked fingers and a thumb. The rest rig did not change.
+
+The lower-leg pass drafts a narrow asymmetric boot from a series of cross sections instead of overlapping spheres. The greave is an open-back shaped plate with a separate raised edge. Run `node sole-sample.mjs attempt.glb` after the Forge Yard dependencies have been installed to measure the lowest oriented sole vertex through the six standing actions. It checks mesh geometry in exported bone poses; it is not a physics collision test.

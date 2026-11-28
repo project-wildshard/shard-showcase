@@ -123,6 +123,46 @@ def curve_line(name,pts,thick,material,bone):
     o=bpy.data.objects.new(name,cu);bpy.context.collection.objects.link(o);o.data.materials.append(material)
     bpy.context.view_layer.objects.active=o;o.select_set(True);bpy.ops.object.convert(target='MESH');o=bpy.context.object;o.select_set(False);bind(o,bone);return o
 
+def lasted_boot(side,sign):
+    # The profiles are sections perpendicular to the last, not overlapping ellipsoids.
+    sections=[(.108,.045,.107,.034),(.082,.061,.186,.024),(.030,.068,.207,.024),(-.025,.070,.167,.023),(-.083,.083,.114,.022),(-.152,.086,.089,.022),(-.205,.071,.077,.023),(-.233,.046,.062,.029),(-.240,.010,.052,.036)]
+    def sweep(name,rings,material):
+        n=24;verts=[];faces=[]
+        for y,w,top,base in rings:
+            mid=base+(top-base)*.33
+            for j in range(n):
+                a=j/n*2*pi;power=.68 if sin(a)>0 else .23
+                dz=(top-mid if sin(a)>0 else mid-base)*(1 if sin(a)>0 else -1)*abs(sin(a))**power
+                verts.append((sign*.15+w*cos(a),y,mid+dz))
+        for k in range(len(rings)-1):
+            for j in range(n):
+                faces.append((k*n+j,k*n+(j+1)%n,(k+1)*n+(j+1)%n,(k+1)*n+j))
+        faces.append(tuple(reversed(range(n))))
+        faces.append(tuple(range((len(rings)-1)*n,len(rings))))
+        return mesh_obj(name,verts,faces,material,'foot.'+side)
+    sweep('Boot | continuous leather last '+side,sections,leather)
+    sweep('Boot | narrow stacked sole '+side,[(y,w+.004,base+.013,.0017 if abs(y)<.19 else .0057) for y,w,_zt,base in sections],sole)
+    curve_line('Boot | instep seam '+side,[(sign*.15+x,-.081,.113-max(0,abs(x)-.014)*.52) for x in [-.067,-.049,-.03,0,.03,.049,.067]],.0025,cloth_hi,'foot.'+side)
+
+def formed_greave(side,sign):
+    # A noncircular, open-backed shell follows the front of the shin.
+    rings=[(.228,.056,-.109,.043),(.263,.062,-.117,.050),(.343,.065,-.134,.057),(.443,.079,-.145,.058),(.510,.083,-.148,.059),(.533,.068,-.143,.048)]
+    n=24;v=[];faces=[]
+    for z,w,front,sweep in rings:
+        for j in range(n+1):
+            u=j/n*2-1
+            v.append((sign*.142+w*u,front+sweep*u*u-.008*(1-abs(u))**4,z+.009*u*u))
+    for k in range(len(rings)-1):
+        for j in range(n):
+            b=k*(n+1)+j
+            faces.append((b,b+1,b+n+2,b+n+1))
+    o=mesh_obj('Greave | fitted front shell '+side,v,faces,iron,'shin.'+side)
+    shell=o.modifiers.new('Drawn plate thickness','SOLIDIFY');shell.thickness=.008;shell.offset=-1
+    bevel=o.modifiers.new('Rolled edge','BEVEL');bevel.width=.0025;bevel.segments=2
+    for index,name in [(0,'outside'),(n,'inside')]:
+        pts=[v[k*(n+1)+index] for k in range(len(rings))]
+        curve_line('Greave dark bound rim '+side+' '+name,pts,.0035,edge,'shin.'+side)
+
 # Original geometry is assembled before binding to the shared independent clean-room rig.
 # Tailored base underlayer, modeled as connected soft tapered volumes.
 torso_volume('Gambeson | sculpted waist-to-chest loft',[(1.02,.16,.105,.012),(1.13,.18,.115,.012),(1.25,.17,.112,.008),(1.34,.205,.13,.006),(1.46,.225,.135,.006),(1.54,.18,.115,.008)],cloth_dark,'chest')
@@ -132,13 +172,10 @@ for side,s in [('L',-1),('R',1)]:
     uv('Trouser thigh '+side,(s*.13,.02,.80),(.105,.12,.25),cloth_dark,'thigh.'+side)
     uv('Trouser knee '+side,(s*.14,-.005,.59),(.094,.11,.10),cloth,'shin.'+side)
     uv('Trouser calf '+side,(s*.145,.02,.39),(.078,.095,.22),cloth_dark,'shin.'+side)
-    uv('Boot ankle '+side,(s*.15,-.015,.16),(.09,.12,.13),sole,'foot.'+side)
-    uv('Boot toe '+side,(s*.15,-.115,.075),(.108,.20,.075),sole,'foot.'+side)
-    # Tall formed greaves with rolled edge and rivets
-    rod('Greave shell '+side,(s*.14,-.065,.24),(s*.14,-.075,.53),.078,iron,'shin.'+side,24,.09)
-    rod('Greave raised ridge '+side,(s*.14,-.142,.28),(s*.14,-.155,.50),.012,edge,'shin.'+side,10)
-    uv('Knee cup '+side,(s*.14,-.092,.59),(.105,.055,.085),iron,'shin.'+side)
-    uv('Knee cap glint '+side,(s*.14,-.142,.60),(.052,.018,.025),edge,'shin.'+side)
+    lasted_boot(side,s)
+    formed_greave(side,s)
+    uv('Knee cup '+side,(s*.14,-.096,.584),(.091,.048,.075),iron,'shin.'+side)
+    curve_line('Knee raised rim '+side,[(s*.14+x,-.141+.010*abs(x)/.061,.617-.010*abs(x)/.061) for x in [-.061,-.044,-.027,0,.027,.044,.061]],.0045,edge,'shin.'+side)
     # sleeves and limbs
     uv('Sleeve upper '+side,(s*.315,.015,1.40),(.11,.12,.20),cloth_dark,'upper_arm.'+side)
     uv('Sleeve forearm '+side,(s*.407,.015,1.15),(.085,.09,.16),cloth,'forearm.'+side)

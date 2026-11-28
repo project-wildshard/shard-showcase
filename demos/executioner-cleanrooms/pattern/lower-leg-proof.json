@@ -1,0 +1,70 @@
+{
+  "parentCommit": "3f6910cc4425d0f98fad2a79bea7f8f67d7ce6e4",
+  "model": {
+    "id": "pattern",
+    "sha256": "950d567e92eb7a947c22b89c31e881dcae5e37de23c53b5a2cc24418d7cfe3a1",
+    "geometryPositionsSha256": "878ca722247b5807a206aa3343f2685e637279a63dde5df2f9353c4b349820f8",
+    "restRigSha256": "96e2801f4633d89c4cce638f55374820b5daa139dafba2472c931684c2c6ef78",
+    "bytes": 4729448,
+    "joints": 18,
+    "triangles": 96664,
+    "meshParts": 202,
+    "clipCount": 8,
+    "visiblyMovingMeshCenters": {
+      "Stalk": 150,
+      "Planted Strike and Return": 199,
+      "Bellows Break": 196,
+      "Defeat": 202,
+      "Step Turn R": 199
+    }
+  },
+  "soleMinByActionMeters": {
+    "Executioner Closed Guard": 0.0017,
+    "Executioner Stalk": 0.00116,
+    "Executioner Planted Strike and Return": 0.00147,
+    "Executioner Bellows Break": 0.00023,
+    "Executioner Step Turn L": 0.00169,
+    "Executioner Step Turn R": 0.00169
+  },
+  "samplesPerAction": 61,
+  "localCombat": [
+    {
+      "attempt": "pattern",
+      "name": "desktop",
+      "viewport": [
+        1024,
+        650
+      ],
+      "trustedChromiumTouch": false,
+      "stalkShotMeters": 0.592,
+      "normalGuardWeight": 0.7143,
+      "guardReleasedAtSpecial": true,
+      "approachMeters": 1.84,
+      "standingNormalStrikeHp": 102,
+      "timedSpecialDodgeHp": 102,
+      "defeatHeroHp": 102,
+      "defeatHeadM": 0.50105,
+      "resetEnemyHp": 57,
+      "resetHeroHp": 120
+    },
+    {
+      "attempt": "pattern",
+      "name": "portrait",
+      "viewport": [
+        402,
+        874
+      ],
+      "trustedChromiumTouch": true,
+      "stalkShotMeters": 0.592,
+      "normalGuardWeight": 0.7143,
+      "guardReleasedAtSpecial": true,
+      "approachMeters": 1.856,
+      "standingNormalStrikeHp": 102,
+      "timedSpecialDodgeHp": 102,
+      "defeatHeroHp": 102,
+      "defeatHeadM": 0.50105,
+      "resetEnemyHp": 57,
+      "resetHeroHp": 120
+    }
+  ]
+}
