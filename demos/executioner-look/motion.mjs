@@ -1,11 +1,12 @@
 import * as T from 'three';
 
 export function setupMotionStudy(gltf,stage,render,kind='guard') {
- const bellows=kind==='bellows',returning=kind==='return',strike=kind==='strike'||returning||bellows;
- const clip=gltf.animations.find(a=>a.name===(bellows?'Executioner Bellows Break':returning?'Executioner Planted Strike and Return':strike?'Executioner Planted Strike':'Executioner Guard Study'));
+ const turn=kind==='turn-left'?'L':kind==='turn-right'?'R':null;
+ const bellows=kind==='bellows',returning=kind==='return',strike=kind==='strike'||returning||bellows||!!turn;
+ const clip=gltf.animations.find(a=>a.name===(turn?'Executioner Step Turn '+turn:bellows?'Executioner Bellows Break':returning?'Executioner Planted Strike and Return':strike?'Executioner Planted Strike':'Executioner Guard Study'));
  const attached=new Set(['Executioner Stalk','Executioner Hit','Executioner Defeat','Executioner Step Turn L','Executioner Step Turn R','Executioner Bellows Break']);
- if(bellows)attached.add('Executioner Planted Strike and Return');
- if(!clip||gltf.animations.some(a=>a!==clip&&(!(returning||bellows)||!attached.has(a.name))))
+ if(bellows||turn)attached.add('Executioner Planted Strike and Return');
+ if(!clip||gltf.animations.some(a=>a!==clip&&(!(returning||bellows||turn)||!attached.has(a.name))))
   throw Error('Wrong motion study clip.');
  const skinned=[];
  gltf.scene.traverse(o=>{if(o.isSkinnedMesh)skinned.push(o);});
@@ -26,8 +27,8 @@ export function setupMotionStudy(gltf,stage,render,kind='guard') {
  const play=document.querySelector('#guard-play'),slider=document.querySelector('#guard-frame'),panel=document.querySelector('#guard-panel');
  panel.hidden=false;
  if(strike){
-  play.textContent=bellows?'Play the special attack':returning?'Play strike and return':'Play step and strike';
-  slider.setAttribute('aria-label',bellows?'Special attack progression':returning?'Strike and return progression':'Step and strike progression');
+  play.textContent=turn?'Play the two-step turn':bellows?'Play the special attack':returning?'Play strike and return':'Play step and strike';
+  slider.setAttribute('aria-label',turn?'Two-step turn progression':bellows?'Special attack progression':returning?'Strike and return progression':'Step and strike progression');
  }
  const vec=new T.Vector3(),baseline=[];
  const marks=['footL','footR','handR'].map(name=>wrap.skeleton.bones.find(b=>b.name.replace('.','')===name));
@@ -54,7 +55,7 @@ export function setupMotionStudy(gltf,stage,render,kind='guard') {
   }
   requestAnimationFrame(step);
  });
- stage.dataset.motion=bellows?'bellows-break':returning?'strike-and-return':strike?'planted-strike':'guard-study';stage.dataset.motionSeconds=clip.duration.toFixed(4);
+ stage.dataset.motion=turn?kind:bellows?'bellows-break':returning?'strike-and-return':strike?'planted-strike':'guard-study';stage.dataset.motionSeconds=clip.duration.toFixed(4);
  stage.dataset.skinnedMeshes=String(skinned.length);
  stage.dataset.probeVertices=String(selection.length);seek(0);
 }

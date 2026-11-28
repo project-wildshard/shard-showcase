@@ -30,6 +30,7 @@ try{
   await p.goto(u.href);
   await p.waitForFunction(()=>['ready','error'].includes(document.querySelector('#yard').dataset.state));
   assert.equal(await p.locator('#yard').getAttribute('data-state'),'ready');
+  assert.equal(await p.locator('#yard').getAttribute('data-gaze-study'),u.searchParams.get('gaze'));
   const cd=touch?await p.context().newCDPSession(p):null;
   const rect=touch?await p.locator('#stick').boundingBox():null;
   const move=(x,y)=>cd.send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[{x:rect.x+rect.width/2+x,y:rect.y+rect.height/2+y}]});
@@ -62,7 +63,7 @@ try{
   const visualTravel=yawDiff(turn.at(-1).yaw,turn[0].yaw);
   assert(Math.abs(visualTravel)>1.28,JSON.stringify({name,visualTravel,turn}));
   assert.deepEqual(errors,[]);
-  results.push({name,viewport:[width,height],trustedTouch:touch,authoredHeadingDeltaDeg:shiftAngle*180/Math.PI,plantedSpans:measures,
+  results.push({name,gaze:u.searchParams.get('gaze'),viewport:[width,height],trustedTouch:touch,authoredHeadingDeltaDeg:shiftAngle*180/Math.PI,plantedSpans:measures,
    actualRootTravelRadians:visualTravel,worldRootDidNotMove:true});
   await p.close();
  }

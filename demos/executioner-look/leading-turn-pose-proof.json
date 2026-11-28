@@ -1,0 +1,90 @@
+{
+  "L": {
+    "frames": 25,
+    "maximumFootDeltaMm": 0.0,
+    "headSamples": [
+      {
+        "frame": 1,
+        "old": 0.0,
+        "new": 0.0
+      },
+      {
+        "frame": 4,
+        "old": -10.00357710044473,
+        "new": -21.553341452343727
+      },
+      {
+        "frame": 7,
+        "old": -24.95915611049506,
+        "new": -42.450396364762184
+      },
+      {
+        "frame": 11,
+        "old": -48.404754854709424,
+        "new": -70.50164740884782
+      },
+      {
+        "frame": 17,
+        "old": -79.81982512634093,
+        "new": -95.55908636345825
+      },
+      {
+        "frame": 25,
+        "old": -90.00000512264188,
+        "new": -90.00000512264188
+      }
+    ],
+    "contactFrames": {
+      "hood/brow": 0,
+      "hood/jaw": 0,
+      "hood/lame": 0,
+      "drape/sleeve": 0,
+      "drape/backApron": 0,
+      "leftApron/leftPants": 0
+    }
+  },
+  "R": {
+    "frames": 25,
+    "maximumFootDeltaMm": 0.0,
+    "headSamples": [
+      {
+        "frame": 1,
+        "old": 0.0,
+        "new": 0.0
+      },
+      {
+        "frame": 4,
+        "old": 9.974099171128355,
+        "new": 21.523762383323973
+      },
+      {
+        "frame": 7,
+        "old": 24.906204731682163,
+        "new": 42.39659363137998
+      },
+      {
+        "frame": 11,
+        "old": 48.33320643442753,
+        "new": 70.42750956005908
+      },
+      {
+        "frame": 17,
+        "old": 79.75546725819493,
+        "new": 95.49341343527001
+      },
+      {
+        "frame": 25,
+        "old": 90.00000512264188,
+        "new": 90.00000512264188
+      }
+    ],
+    "contactFrames": {
+      "hood/brow": 0,
+      "hood/jaw": 0,
+      "hood/lame": 0,
+      "drape/sleeve": 0,
+      "drape/backApron": 0,
+      "leftApron/leftPants": 0
+    }
+  }
+}

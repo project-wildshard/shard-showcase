@@ -128,3 +128,9 @@ animation and local spar](../../../project/journal/2026-11-28-executioner-weight
 diagonal cut and extends the cloth-side back shoulder. See [the matched
 front/rear views and rebuild](../../../project/journal/2026-11-28-executioner-draped-mantle.md)
 and [the five-method decision](../../../project/journal/2026-11-28-executioner-technique-decision.md).
+
+### Head-led turn
+
+`lead_step_turns.py` derives the two revised upper-body turns from the
+editable draped-shoulder scene, leaving the seven-action setup and both
+foot key tracks unchanged. See [the local turn build and proof](../../../project/journal/2026-11-28-executioner-leading-turn.md).

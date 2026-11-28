@@ -1,0 +1,72 @@
+{
+  "production": false,
+  "localTest": true,
+  "results": [
+    {
+      "name": "right",
+      "gaze": "lead",
+      "viewport": [
+        1024,
+        650
+      ],
+      "trustedTouch": false,
+      "authoredHeadingDeltaDeg": 90.0002104591497,
+      "plantedSpans": [
+        {
+          "samples": 5,
+          "driftM": 0.00022158519806157506
+        },
+        {
+          "samples": 5,
+          "driftM": 0.0001954482028568825
+        }
+      ],
+      "actualRootTravelRadians": 1.47489,
+      "worldRootDidNotMove": true
+    },
+    {
+      "name": "left",
+      "gaze": "lead",
+      "viewport": [
+        1024,
+        650
+      ],
+      "trustedTouch": false,
+      "authoredHeadingDeltaDeg": -90.0002104591497,
+      "plantedSpans": [
+        {
+          "samples": 5,
+          "driftM": 0.00026795522013951757
+        },
+        {
+          "samples": 5,
+          "driftM": 0.0001967231557290303
+        }
+      ],
+      "actualRootTravelRadians": -1.47489,
+      "worldRootDidNotMove": true
+    },
+    {
+      "name": "portrait",
+      "gaze": "lead",
+      "viewport": [
+        402,
+        874
+      ],
+      "trustedTouch": true,
+      "authoredHeadingDeltaDeg": 90.0002104591497,
+      "plantedSpans": [
+        {
+          "samples": 5,
+          "driftM": 0.00022158519806159512
+        },
+        {
+          "samples": 5,
+          "driftM": 0.00019544820285695064
+        }
+      ],
+      "actualRootTravelRadians": 1.45046,
+      "worldRootDidNotMove": true
+    }
+  ]
+}
