@@ -8,6 +8,8 @@ test('the local study expands the selected Executioner without editing explicit 
  assert.equal(active.get('gaze'),'lead');
  assert.equal(active.get('cloth'),'tailored');
  assert.equal(active.get('guard'),'closed');
+ assert.equal(active.get('hood'),'seamed');
+ assert.equal(executionerProfile('?study=executioner&hood=base').get('hood'),'base');
  assert.equal(executionerProfile('?study=executioner&guard=base').get('guard'),'base');
  assert.equal(executionerProfile('?study=executioner&cloth=base').get('cloth'),'base');
  assert.equal(active.get('opponent'),'executioner');

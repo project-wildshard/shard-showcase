@@ -1,0 +1,199 @@
+{
+  "rig": {
+    "identicalAuthoredAnimationKeyData": true,
+    "actionCount": 8,
+    "previousBytes": 1588684,
+    "outputBytes": 1607992,
+    "skinnedMeshNodes": 12
+  },
+  "checkedIntegerPoses": 358,
+  "pairs": {
+    "Ceramic face | upper brow": {
+      "priorAffected": 0,
+      "checkedAffected": 0,
+      "newAffected": 0,
+      "oldMaxTrianglePairs": 0,
+      "newMaxTrianglePairs": 0
+    },
+    "Ceramic face | lower jaw": {
+      "priorAffected": 0,
+      "checkedAffected": 0,
+      "newAffected": 0,
+      "oldMaxTrianglePairs": 0,
+      "newMaxTrianglePairs": 0
+    },
+    "Dorsal steel guard": {
+      "priorAffected": 358,
+      "checkedAffected": 358,
+      "newAffected": 0,
+      "oldMaxTrianglePairs": 34,
+      "newMaxTrianglePairs": 35
+    },
+    "Right pauldron | drawn flange": {
+      "priorAffected": 0,
+      "checkedAffected": 0,
+      "newAffected": 0,
+      "oldMaxTrianglePairs": 0,
+      "newMaxTrianglePairs": 0
+    },
+    "Pauldron raised crest": {
+      "priorAffected": 0,
+      "checkedAffected": 0,
+      "newAffected": 0,
+      "oldMaxTrianglePairs": 0,
+      "newMaxTrianglePairs": 0
+    },
+    "Shoulder mantle | asymmetric front lap": {
+      "priorAffected": 0,
+      "checkedAffected": 0,
+      "newAffected": 0,
+      "oldMaxTrianglePairs": 0,
+      "newMaxTrianglePairs": 0
+    },
+    "Shoulder mantle | asymmetric fireproof cloth": {
+      "priorAffected": 358,
+      "checkedAffected": 358,
+      "newAffected": 0,
+      "oldMaxTrianglePairs": 346,
+      "newMaxTrianglePairs": 346
+    },
+    "Helmet bowl | swept cranial profile": {
+      "priorAffected": 358,
+      "checkedAffected": 358,
+      "newAffected": 0,
+      "oldMaxTrianglePairs": 94,
+      "newMaxTrianglePairs": 70
+    }
+  },
+  "webgl": {
+    "actualWebGL": true,
+    "previous": [
+      {
+        "v": "close",
+        "frame": 0,
+        "pose": "-0.25498,0.09100,-0.10200;0.21698,0.09000,0.10400;0.33900,1.20600,0.15200"
+      },
+      {
+        "v": "close",
+        "frame": 50,
+        "pose": "-0.25498,0.09100,-0.10200;0.21698,0.09000,0.10400;0.33900,1.18604,0.15200"
+      },
+      {
+        "v": "profile",
+        "frame": 0,
+        "pose": "-0.25498,0.09100,-0.10200;0.21698,0.09000,0.10400;0.33900,1.20600,0.15200"
+      },
+      {
+        "v": "profile",
+        "frame": 50,
+        "pose": "-0.25498,0.09100,-0.10200;0.21698,0.09000,0.10400;0.33900,1.18604,0.15200"
+      },
+      {
+        "v": "rear",
+        "frame": 0,
+        "pose": "-0.25498,0.09100,-0.10200;0.21698,0.09000,0.10400;0.33900,1.20600,0.15200"
+      },
+      {
+        "v": "rear",
+        "frame": 50,
+        "pose": "-0.25498,0.09100,-0.10200;0.21698,0.09000,0.10400;0.33900,1.18604,0.15200"
+      },
+      {
+        "v": "desktop",
+        "frame": 0,
+        "pose": "-0.25498,0.09100,-0.10200;0.21698,0.09000,0.10400;0.33900,1.20600,0.15200",
+        "cameraDistance": "6.350"
+      },
+      {
+        "v": "desktop",
+        "frame": 50,
+        "pose": "-0.25498,0.09100,-0.10200;0.21698,0.09000,0.10400;0.33900,1.18604,0.15200",
+        "cameraDistance": "6.350"
+      }
+    ],
+    "seamed": [
+      {
+        "v": "close",
+        "frame": 0,
+        "pose": "-0.25498,0.09100,-0.10200;0.21698,0.09000,0.10400;0.33900,1.20600,0.15200"
+      },
+      {
+        "v": "close",
+        "frame": 50,
+        "pose": "-0.25498,0.09100,-0.10200;0.21698,0.09000,0.10400;0.33900,1.18604,0.15200"
+      },
+      {
+        "v": "profile",
+        "frame": 0,
+        "pose": "-0.25498,0.09100,-0.10200;0.21698,0.09000,0.10400;0.33900,1.20600,0.15200"
+      },
+      {
+        "v": "profile",
+        "frame": 50,
+        "pose": "-0.25498,0.09100,-0.10200;0.21698,0.09000,0.10400;0.33900,1.18604,0.15200"
+      },
+      {
+        "v": "rear",
+        "frame": 0,
+        "pose": "-0.25498,0.09100,-0.10200;0.21698,0.09000,0.10400;0.33900,1.20600,0.15200"
+      },
+      {
+        "v": "rear",
+        "frame": 50,
+        "pose": "-0.25498,0.09100,-0.10200;0.21698,0.09000,0.10400;0.33900,1.18604,0.15200"
+      },
+      {
+        "v": "desktop",
+        "frame": 0,
+        "pose": "-0.25498,0.09100,-0.10200;0.21698,0.09000,0.10400;0.33900,1.20600,0.15200",
+        "cameraDistance": "6.350"
+      },
+      {
+        "v": "desktop",
+        "frame": 50,
+        "pose": "-0.25498,0.09100,-0.10200;0.21698,0.09000,0.10400;0.33900,1.18604,0.15200",
+        "cameraDistance": "6.350"
+      }
+    ]
+  },
+  "local": {
+    "localOnly": true,
+    "noCheats": true,
+    "results": [
+      {
+        "name": "desktop",
+        "viewport": [
+          1024,
+          650
+        ],
+        "trustedChromiumTouch": false,
+        "normalGuardWeight": 0.7143,
+        "guardReleasedAtSpecial": true,
+        "approachMeters": 1.84,
+        "standingNormalStrikeHp": 102,
+        "timedSpecialDodgeHp": 102,
+        "defeatHeroHp": 102,
+        "defeatHeadM": 1.06379,
+        "resetEnemyHp": 57,
+        "resetHeroHp": 120
+      },
+      {
+        "name": "portrait",
+        "viewport": [
+          402,
+          874
+        ],
+        "trustedChromiumTouch": true,
+        "normalGuardWeight": 0.7143,
+        "guardReleasedAtSpecial": true,
+        "approachMeters": 1.872,
+        "standingNormalStrikeHp": 102,
+        "timedSpecialDodgeHp": 102,
+        "defeatHeroHp": 102,
+        "defeatHeadM": 1.06379,
+        "resetEnemyHp": 57,
+        "resetHeroHp": 120
+      }
+    ]
+  }
+}

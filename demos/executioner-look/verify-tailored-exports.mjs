@@ -29,7 +29,8 @@ function inspect(file){
 }
 const [before,after,extraAction]=process.argv.slice(2);
 const [base,candidate]=[before,after].map(inspect);
-assert.equal(candidate.gain.length,extraAction?8:7);
+assert([7,8].includes(base.gain.length));
+assert.equal(candidate.gain.length,base.gain.length+(extraAction?1:0));
 if(extraAction)assert(candidate.gain.some(a=>a.name===extraAction));
 assert.deepEqual(candidate.gain.filter(a=>a.name!==extraAction),base.gain);
 assert.deepEqual(candidate.skinJointCounts,base.skinJointCounts);
