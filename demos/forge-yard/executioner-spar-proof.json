@@ -1,0 +1,17 @@
+{
+  "testedGameplayCommit": "79b8c828c2f0ec462277e18e6379e7e710fd1f89",
+  "renderer": "headless Chromium with SwiftShader",
+  "isolatedOptIn": true,
+  "defaultRivalRemains": "WSC-ENM-001",
+  "physicalPhoneTest": false,
+  "publishedGame": false,
+  "riggedOpponent": "Foundry Executioner",
+  "sourcePose": "Executioner Planted Strike",
+  "standingDamage": 18,
+  "clipContactFrame": 41,
+  "contactMethod": "oriented horizontal glove disc, not mesh contact",
+  "runs": [
+    {"viewport": [1280, 720], "input": "desktop keyboard and pointer", "dodgePlayerHp": 120, "victory": true},
+    {"viewport": [402, 874], "input": "Chromium touch stick and direct trusted touch taps", "dodgePlayerHp": 120, "victory": true}
+  ]
+}

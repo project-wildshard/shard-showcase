@@ -17,6 +17,12 @@ try{
   await p.waitForFunction(()=>['ready','error'].includes(document.querySelector('#yard').dataset.state));
   assert.equal((await state()).state,'ready');
   assert.equal((await state()).spar,'executioner');console.error(label,'ready');
+  const tap=async id=>{
+   const r=await p.locator(id).boundingBox();
+   assert(r,`Expected visible ${id}`);
+   await p.touchscreen.tap(r.x+r.width/2,r.y+r.height/2);
+  };
+  const reset=async()=>touch?tap('#reset'):p.locator('#reset').click();
   const cdp=touch?await p.context().newCDPSession(p):null;
   const approach=async()=>{
    await p.evaluate(()=>document.activeElement.blur());
@@ -36,17 +42,18 @@ try{
   assert.equal(await hp('#hero-hp'),102);console.error(label,'hit');
   await p.screenshot({path:`${out}/${label}-land.png`});
   assert.equal((await state()).contactCount,'1');
-  await p.locator('#reset').click();
-  await approach();await waitPose(1.23);
-  if(touch)await p.locator('#dodge').tap();else await p.keyboard.press('ShiftLeft');
-  await p.waitForFunction(()=>document.querySelector('#yard').dataset.contact==='dodged');console.error(label,'dodged');
+  await reset();
+  await approach();await waitPose(touch?1.19:1.23);
+  if(touch)await tap('#dodge');else await p.keyboard.press('ShiftLeft');
+  await p.waitForFunction(()=>document.querySelector('#yard').dataset.contactCount==='1');
+  assert.equal((await state()).contact,'dodged');console.error(label,'dodged');
   assert.equal(await hp('#hero-hp'),120);
   assert.equal((await state()).contactCount,'1');
   await p.screenshot({path:`${out}/${label}-dodge.png`});
-  await p.locator('#reset').click();await approach();
+  await reset();await approach();
   for(let i=0;i<3;i++){
    const before=await hp('#enemy-hp');
-   if(touch)await p.locator('#attack').tap();else await p.locator('#attack').click();
+   if(touch)await tap('#attack');else await p.locator('#attack').click();
    await p.waitForFunction(n=>+document.querySelector('#enemy-hp').textContent<n,before);
    if(i<2)await p.waitForFunction(()=>!document.querySelector('#yard').dataset.heroStrikePhase);
   }
@@ -55,7 +62,7 @@ try{
   assert.equal(done.enemy,'foundry-executioner-study');
   assert.deepEqual(errors,[]);
   reports.push({viewport:[width,height],trustedTouch:touch,plantedOpponent:true,
-   standInDamage:18,dodgeHealth:120,victory:true,sourcePose:'Executioner Planted Strike',camera:'Forge Duel fit, 63-degree local spar axis'});
+   standingDamage:18,dodgeHealth:120,victory:true,sourcePose:'Executioner Planted Strike',camera:'Forge Duel fit, 63-degree local spar axis'});
   await p.close();
  }
  const p=await b.newPage();await p.goto(url);

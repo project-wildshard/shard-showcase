@@ -29,3 +29,10 @@ The normal Forge camera hid much of the rival behind Walker at this range.
 The opt-in study uses a 63° side bias and the same camera fitter and field of
 view. The default Forge and Breakwater cameras keep their earlier axis.
 The browser check drives desktop keys and portrait Chrome touch events.
+
+Proof on the same gameplay build shows one 18 HP hit, a separate successful
+dodge with 120 HP remaining, and a victory by attacking back, at both
+1280 × 720 and 402 × 874. The portrait run used Chromium stick input and
+direct trusted touch taps at the visible buttons. Replay the scenarios
+with `node demos/forge-yard/executioner-spar-smoke.mjs` and see
+`demos/forge-yard/executioner-spar-proof.json` for scope.
