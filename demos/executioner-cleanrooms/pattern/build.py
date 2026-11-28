@@ -165,6 +165,39 @@ def formed_greave(side,sign):
         pts=[v[k*(n+1)+index] for k in range(len(rings))]
         curve_line('Greave dark bound rim '+side+' '+name,pts,.0035,edge,'shin.'+side)
 
+def hull_surface(name,rows,material,bone,steps=22):
+    verts=[tuple(section(2*j/steps-1)) for section in rows for j in range(steps+1)]
+    faces=[]
+    for row in range(len(rows)-1):
+        for j in range(steps):
+            k=row*(steps+1)+j
+            faces.append((k,k+1,k+steps+2,k+steps+1))
+    o=mesh_obj(name,verts,faces,material,bone)
+    for poly in o.data.polygons:poly.use_smooth=True
+    solid=o.modifiers.new('Drawn plate thickness','SOLIDIFY');solid.thickness=.008;solid.offset=-1
+    bevel=o.modifiers.new('Worked edge','BEVEL');bevel.width=.002;bevel.segments=2
+    return o,verts[-(steps+1):]
+
+def lamella(name,profile,material,bone):
+    # Each drafted strip is cambered over the deltoid in the front/back
+    # direction. Different overlaps at its ends preserve a readable lip.
+    def section(x,y,z,depth,arch):
+        return lambda u:(x-.012*u*u,y+depth*u,z-arch*u*u+.008*u)
+    return hull_surface(name,[section(*row) for row in profile],material,bone)
+
+def shaped_cuirass():
+    profile=[(1.281,.111,-.171,.062,.005),(1.310,.142,-.192,.072,.014),
+             (1.366,.172,-.216,.083,.014),(1.421,.191,-.225,.097,.012),
+             (1.470,.194,-.217,.095,.014),(1.520,.167,-.198,.077,.012),
+             (1.547,.119,-.178,.058,.004)]
+    def row(z,w,y,camber,frown):
+        return lambda u:(w*u,y+camber*u*u,z-frown*u*u+.008*u)
+    _,top=hull_surface('Cuirass | continuous worked breast shell',[row(*v) for v in profile],iron,'chest',30)
+    curve_line('Cuirass | rolled collar rim',top[1:-1:2],.0048,edge,'chest')
+    for sign in [1,-1]:
+        side=[row(*v)(sign*.90) for v in profile[1:-1]]
+        curve_line('Cuirass | burnt side fold '+str(sign),[(x,y-.006,z) for x,y,z in side],.0034,edge,'chest')
+
 # Original geometry is assembled before binding to the shared independent clean-room rig.
 # Tailored base underlayer, modeled as connected soft tapered volumes.
 torso_volume('Gambeson | sculpted waist-to-chest loft',[(1.02,.16,.105,.012),(1.13,.18,.115,.012),(1.25,.17,.112,.008),(1.34,.205,.13,.006),(1.46,.225,.135,.006),(1.54,.18,.115,.008)],cloth_dark,'chest')
@@ -196,17 +229,22 @@ for side,s in [('L',-1),('R',1)]:
     for i in range(3):
         uv('Vambrace rivet '+side+str(i),(s*(.36+.035*i),-.145,1.24),(.012,.009,.012),bronze,'forearm.'+side,12,8)
     if side=='R':
-        uv('Pauldron under gambeson',(s*.27,0,1.53),(.118,.082,.088),leather,'upper_arm.R')
-        # three overlapping asymmetrical forged scales
-        for i in range(3):
-            z=1.60-i*.075
-            o=uv('Pauldron lamella %d'%i,(s*(.255+i*.012),-.045,z),(.12-i*.016,.036,.044),iron,'upper_arm.R')
-            # fine metallic line on front edge
-            curve_line('Pauldron edge %d'%i,[(.13,-.104,z-.03),(.34,-.096,z-.03)],.006,edge,'upper_arm.R')
-        for xx in [.20,.29,.36]:uv('Shoulder rivet '+str(xx),(xx,-.106,1.62),(.012,.009,.012),bronze,'upper_arm.R',12,8)
+        uv('Pauldron under gambeson',(s*.26,.007,1.51),(.105,.092,.069),cloth_dark,'upper_arm.R')
+        shelves=[
+         [( .150,.004,1.578,.089,.035),(.202,.002,1.633,.116,.055),(.256,.003,1.647,.135,.084),(.303,.003,1.623,.135,.079),(.328,.008,1.594,.123,.063)],
+         [( .241,.000,1.599,.115,.073),(.286,.005,1.619,.135,.084),(.326,.006,1.575,.132,.087),(.356,.009,1.532,.116,.076)],
+         [( .285,.006,1.546,.114,.077),(.327,.006,1.566,.132,.084),(.368,.011,1.512,.123,.076),(.388,.016,1.475,.098,.055)],
+        ]
+        for i,profile in enumerate(shelves):
+            _,lip=lamella('Forged full shoulder lames '+str(i),profile,iron,'upper_arm.R')
+            curve_line('Worn rolled shoulder lip '+str(i),lip[1:-1:2],.0038,edge,'upper_arm.R')
+        for x,y,z in [( .227,-.097,1.598),(.259,.111,1.575),(.332,-.101,1.530),(.363,.100,1.503)]:
+            uv('Set brass shoulder rivet',(x,y,z),(.010,.008,.010),bronze,'upper_arm.R',12,8)
     else:
-        # opposite shoulder kept mostly textile and a small fitted collar guard
-        uv('Left shoulder leather cap',(s*.25,.005,1.53),(.115,.13,.10),leather,'upper_arm.L')
+        # Keep one side textile. This asymmetric sleeved cap lies under
+        # the hanging cut mantle instead of reading as a ball joint.
+        uv('Capped felt sleeve',(s*.247,.007,1.509),(.092,.103,.071),cloth_dark,'upper_arm.L')
+        surface_panel('Russet shoulder short flap',(-.220,-.115,1.574),(-.263,-.141,1.452),.154,.132,cloth,'upper_arm.L',folds=2,rows=8,cols=11,asym=-.6)
 
 # Long narrow shoulder mantle in rust wool, layered like a cut ceremonial sash.
 surface_panel('Rust shoulder mantle | left fall',(-.17,-.11,1.60),(-.34,-.065,1.17),.26,.21,cloth,'chest',folds=4,asym=-.3)
@@ -228,17 +266,12 @@ for k in range(7):
     curve_line('Apron diamond stitch %02d'%k,[(x,-.183,z),(x+.035,-.183,z+.022),(x+.07,-.183,z),(x+.035,-.183,z-.022),(x,-.183,z)],.0025,cloth_hi,'pelvis')
 # Fitted wool gambeson panels visible around and beneath the deliberately partial breastplate.
 surface_panel('Gambeson | tailored front chest',(-.17,-.165,1.52),(.17,-.165,1.28),.16,.16,cloth_dark,'chest',folds=3,rows=14,cols=16)
-# Chest cuirass deliberately limited to breast, leaving cloth body visible.
-uv('Breastplate | shaped iron cuirass',(0,-.133,1.43),(.155,.021,.112),iron,'chest',32,20)
-# Sternum ridge, two curved embossed seams and rivets
-curve_line('Cuirass central ridge',[(0,-.174,1.55),(0,-.186,1.46),(0,-.17,1.33)],.008,edge,'chest')
-for s in [-1,1]:
-    curve_line('Cuirass embossed seam '+str(s),[(s*.04,-.177,1.54),(s*.12,-.179,1.49),(s*.18,-.162,1.40)],.004,edge,'chest')
-for x in [-.16,-.08,.08,.16]:uv('Cuirass hand-set rivet '+str(x),(x,-.174,1.51),(.012,.008,.012),bronze,'chest',12,8)
+# Continuous formed front plate, shaped to the cloth instead of perched on it.
+shaped_cuirass()
 # Leather crossbody baldric, narrow strap crosses front torso.
-flat_strap('Baldric | flat fitted leather', [(-.22,-.16,1.54),(-.18,-.184,1.48),(-.10,-.184,1.40),(0,-.177,1.31),(.13,-.16,1.24),(.21,-.14,1.19)],.052,leather,'chest')
+flat_strap('Baldric | flat fitted leather', [(-.22,-.160,1.54),(-.18,-.159,1.48),(-.10,-.212,1.417),(-.024,-.226,1.353),(.055,-.200,1.308),(.13,-.170,1.25),(.21,-.140,1.19)],.052,leather,'chest')
 for i in range(6):
-    t=i/5; x=-.20+.40*t; z=1.49-.30*t; y=-.202+(.07*t)
+    x,y,z=[(-.189,-.165,1.499),(-.123,-.209,1.435),(-.056,-.236,1.38),(.018,-.221,1.330),(.099,-.191,1.27),(.165,-.164,1.223)][i]
     uv('Baldric brass stud %02d'%i,(x,y,z),(.009,.008,.009),bronze,'chest',10,6)
 # Fine chainmail neck bib: repeated ring lattice rendered as linked dark rings on shoulders/neck.
 # torus ring objects oriented in neck bib arc; elegant fine scale visible at gameplay camera.
