@@ -1,0 +1,403 @@
+{
+  "rig": {
+    "identicalAuthoredAnimationKeyData": false,
+    "onlyStalkRotationsChanged": [
+      "finger_0.L",
+      "finger_1.L",
+      "finger_2.L",
+      "finger_3.L",
+      "forearm.L",
+      "hand.L",
+      "upper_arm.L"
+    ],
+    "groundAndClipEndpointsUnchanged": true,
+    "otherArmChannelMaxRoundoff": 2.384185791015625e-07,
+    "actionCount": 8,
+    "previousBytes": 1607992,
+    "outputBytes": 1617308,
+    "skinnedMeshNodes": 12
+  },
+  "hipChecks": {
+    "integerPoses": 358,
+    "pairs": {
+      "hipL/hipR": {
+        "priorFrames": 28,
+        "candidateFrames": 0,
+        "newFrames": 0,
+        "priorPeak": 40,
+        "candidatePeak": 0
+      },
+      "hipL/pantsL": {
+        "priorFrames": 358,
+        "candidateFrames": 0,
+        "newFrames": 0,
+        "priorPeak": 292,
+        "candidatePeak": 0
+      },
+      "hipL/pantsR": {
+        "priorFrames": 120,
+        "candidateFrames": 0,
+        "newFrames": 0,
+        "priorPeak": 99,
+        "candidatePeak": 0
+      },
+      "hipL/kneeL": {
+        "priorFrames": 0,
+        "candidateFrames": 0,
+        "newFrames": 0,
+        "priorPeak": 0,
+        "candidatePeak": 0
+      },
+      "hipL/apronL": {
+        "priorFrames": 0,
+        "candidateFrames": 0,
+        "newFrames": 0,
+        "priorPeak": 0,
+        "candidatePeak": 0
+      },
+      "hipL/apronR": {
+        "priorFrames": 0,
+        "candidateFrames": 0,
+        "newFrames": 0,
+        "priorPeak": 0,
+        "candidatePeak": 0
+      },
+      "hipL/backL": {
+        "priorFrames": 0,
+        "candidateFrames": 0,
+        "newFrames": 0,
+        "priorPeak": 0,
+        "candidatePeak": 0
+      },
+      "hipL/vambraceL": {
+        "priorFrames": 0,
+        "candidateFrames": 0,
+        "newFrames": 0,
+        "priorPeak": 0,
+        "candidatePeak": 0
+      },
+      "hipL/gloveL": {
+        "priorFrames": 7,
+        "candidateFrames": 0,
+        "newFrames": 0,
+        "priorPeak": 361,
+        "candidatePeak": 0
+      },
+      "hipL/belt": {
+        "priorFrames": 0,
+        "candidateFrames": 0,
+        "newFrames": 0,
+        "priorPeak": 0,
+        "candidatePeak": 0
+      },
+      "hipR/pantsR": {
+        "priorFrames": 358,
+        "candidateFrames": 358,
+        "newFrames": 0,
+        "priorPeak": 290,
+        "candidatePeak": 16
+      },
+      "hipR/pantsL": {
+        "priorFrames": 0,
+        "candidateFrames": 0,
+        "newFrames": 0,
+        "priorPeak": 0,
+        "candidatePeak": 0
+      },
+      "hipR/kneeR": {
+        "priorFrames": 0,
+        "candidateFrames": 0,
+        "newFrames": 0,
+        "priorPeak": 0,
+        "candidatePeak": 0
+      },
+      "hipR/apronR": {
+        "priorFrames": 11,
+        "candidateFrames": 0,
+        "newFrames": 0,
+        "priorPeak": 82,
+        "candidatePeak": 0
+      },
+      "hipR/apronL": {
+        "priorFrames": 0,
+        "candidateFrames": 0,
+        "newFrames": 0,
+        "priorPeak": 0,
+        "candidatePeak": 0
+      },
+      "hipR/backR": {
+        "priorFrames": 0,
+        "candidateFrames": 0,
+        "newFrames": 0,
+        "priorPeak": 0,
+        "candidatePeak": 0
+      },
+      "hipR/vambraceR": {
+        "priorFrames": 0,
+        "candidateFrames": 0,
+        "newFrames": 0,
+        "priorPeak": 0,
+        "candidatePeak": 0
+      },
+      "hipR/gloveR": {
+        "priorFrames": 0,
+        "candidateFrames": 0,
+        "newFrames": 0,
+        "priorPeak": 0,
+        "candidatePeak": 0
+      },
+      "hipR/belt": {
+        "priorFrames": 22,
+        "candidateFrames": 21,
+        "newFrames": 0,
+        "priorPeak": 176,
+        "candidatePeak": 48
+      }
+    }
+  },
+  "stalkUpperChecks": {
+    "integerPoses": 37,
+    "columnOrder": [
+      "priorFrames",
+      "candidateFrames",
+      "newFrames"
+    ],
+    "pairs": {
+      "cuff/drape": [
+        0,
+        0,
+        0
+      ],
+      "cuff/harness": [
+        0,
+        0,
+        0
+      ],
+      "cuff/hood": [
+        0,
+        0,
+        0
+      ],
+      "cuff/lap": [
+        0,
+        0,
+        0
+      ],
+      "cuff/loose_apron": [
+        0,
+        0,
+        0
+      ],
+      "cuff/shell": [
+        0,
+        0,
+        0
+      ],
+      "cuff/tight_apron": [
+        0,
+        0,
+        0
+      ],
+      "cuff/visor": [
+        0,
+        0,
+        0
+      ],
+      "hands/drape": [
+        0,
+        0,
+        0
+      ],
+      "hands/harness": [
+        0,
+        0,
+        0
+      ],
+      "hands/hood": [
+        0,
+        0,
+        0
+      ],
+      "hands/lap": [
+        0,
+        0,
+        0
+      ],
+      "hands/loose_apron": [
+        0,
+        0,
+        0
+      ],
+      "hands/shell": [
+        0,
+        0,
+        0
+      ],
+      "hands/tight_apron": [
+        0,
+        0,
+        0
+      ],
+      "hands/visor": [
+        0,
+        0,
+        0
+      ],
+      "sleeve/harness": [
+        0,
+        0,
+        0
+      ],
+      "sleeve/hood": [
+        37,
+        37,
+        0
+      ],
+      "sleeve/shell": [
+        37,
+        37,
+        0
+      ],
+      "sleeve/visor": [
+        0,
+        0,
+        0
+      ]
+    }
+  },
+  "look": {
+    "actualWebGL": true,
+    "previous": [
+      {
+        "v": "close",
+        "frame": 0,
+        "pose": "-0.25498,0.09100,-0.23240;0.21698,0.09000,0.34360;0.40241,0.94027,0.12027"
+      },
+      {
+        "v": "close",
+        "frame": 50,
+        "pose": "-0.25511,0.09328,0.35184;0.21699,0.08983,-0.21641;0.59272,1.10163,0.12828"
+      },
+      {
+        "v": "profile",
+        "frame": 0,
+        "pose": "-0.25498,0.09100,-0.23240;0.21698,0.09000,0.34360;0.40241,0.94027,0.12027"
+      },
+      {
+        "v": "profile",
+        "frame": 50,
+        "pose": "-0.25511,0.09328,0.35184;0.21699,0.08983,-0.21641;0.59272,1.10163,0.12828"
+      },
+      {
+        "v": "rear",
+        "frame": 0,
+        "pose": "-0.25498,0.09100,-0.23240;0.21698,0.09000,0.34360;0.40241,0.94027,0.12027"
+      },
+      {
+        "v": "rear",
+        "frame": 50,
+        "pose": "-0.25511,0.09328,0.35184;0.21699,0.08983,-0.21641;0.59272,1.10163,0.12828"
+      },
+      {
+        "v": "desktop",
+        "frame": 0,
+        "pose": "-0.25498,0.09100,-0.23240;0.21698,0.09000,0.34360;0.40241,0.94027,0.12027",
+        "cameraDistance": "6.350"
+      },
+      {
+        "v": "desktop",
+        "frame": 50,
+        "pose": "-0.25511,0.09328,0.35184;0.21699,0.08983,-0.21641;0.59272,1.10163,0.12828",
+        "cameraDistance": "6.350"
+      }
+    ],
+    "forged": [
+      {
+        "v": "close",
+        "frame": 0,
+        "pose": "-0.25498,0.09100,-0.23240;0.21698,0.09000,0.34360;0.40241,0.94027,0.12027"
+      },
+      {
+        "v": "close",
+        "frame": 50,
+        "pose": "-0.25511,0.09328,0.35184;0.21699,0.08983,-0.21641;0.59272,1.10163,0.12828"
+      },
+      {
+        "v": "profile",
+        "frame": 0,
+        "pose": "-0.25498,0.09100,-0.23240;0.21698,0.09000,0.34360;0.40241,0.94027,0.12027"
+      },
+      {
+        "v": "profile",
+        "frame": 50,
+        "pose": "-0.25511,0.09328,0.35184;0.21699,0.08983,-0.21641;0.59272,1.10163,0.12828"
+      },
+      {
+        "v": "rear",
+        "frame": 0,
+        "pose": "-0.25498,0.09100,-0.23240;0.21698,0.09000,0.34360;0.40241,0.94027,0.12027"
+      },
+      {
+        "v": "rear",
+        "frame": 50,
+        "pose": "-0.25511,0.09328,0.35184;0.21699,0.08983,-0.21641;0.59272,1.10163,0.12828"
+      },
+      {
+        "v": "desktop",
+        "frame": 0,
+        "pose": "-0.25498,0.09100,-0.23240;0.21698,0.09000,0.34360;0.40241,0.94027,0.12027",
+        "cameraDistance": "6.350"
+      },
+      {
+        "v": "desktop",
+        "frame": 50,
+        "pose": "-0.25511,0.09328,0.35184;0.21699,0.08983,-0.21641;0.59272,1.10163,0.12828",
+        "cameraDistance": "6.350"
+      }
+    ]
+  },
+  "local": {
+    "localOnly": true,
+    "noCheats": true,
+    "results": [
+      {
+        "name": "desktop",
+        "viewport": [
+          1024,
+          650
+        ],
+        "trustedChromiumTouch": false,
+        "forgedLegsChosen": true,
+        "stalkShotMeters": 0.56,
+        "normalGuardWeight": 0.7143,
+        "guardReleasedAtSpecial": true,
+        "approachMeters": 1.872,
+        "standingNormalStrikeHp": 102,
+        "timedSpecialDodgeHp": 102,
+        "defeatHeroHp": 102,
+        "defeatHeadM": 1.06379,
+        "resetEnemyHp": 57,
+        "resetHeroHp": 120
+      },
+      {
+        "name": "portrait",
+        "viewport": [
+          402,
+          874
+        ],
+        "trustedChromiumTouch": true,
+        "forgedLegsChosen": true,
+        "stalkShotMeters": 0.576,
+        "normalGuardWeight": 0.7143,
+        "guardReleasedAtSpecial": true,
+        "approachMeters": 1.84,
+        "standingNormalStrikeHp": 102,
+        "timedSpecialDodgeHp": 102,
+        "defeatHeroHp": 102,
+        "defeatHeadM": 1.06379,
+        "resetEnemyHp": 57,
+        "resetHeroHp": 120
+      }
+    ]
+  }
+}

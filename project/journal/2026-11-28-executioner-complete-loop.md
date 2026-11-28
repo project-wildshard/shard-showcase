@@ -1,6 +1,6 @@
 # Foundry Executioner: opening the complete local study
 
-`?study=executioner` activates the current opt-in local build. It does not change default Forge Yard; explicit feature flags can still be used for individual comparisons. The viewer is local only. Add `&hood=base` to compare the earlier fabric shape. Add `&guard=base` to compare the previous posture. To compare earlier cloth, also export the lead-turn Blender file to `demos/executioner-look/lead-turn-study.glb` and add `&cloth=base`. The Art Catalog shows evidence, not a hosted playable build.
+`?study=executioner` activates the current opt-in local build. It does not change default Forge Yard; explicit feature flags can still be used for individual comparisons. The viewer is local only. Add `&legs=base` to compare the earlier gait and thigh plates. Add `&hood=base` to compare the earlier fabric shape. Add `&guard=base` to compare the previous posture. To compare earlier cloth, also export the lead-turn Blender file to `demos/executioner-look/lead-turn-study.glb` and add `&cloth=base`. The Art Catalog shows evidence, not a hosted playable build.
 
 From the repository root, build the selected actor from the existing editable source and matching turn script:
 
@@ -22,6 +22,12 @@ blender -b /tmp/executioner-closed-guard.blend --python-exit-code 1 \
   --python "$A/shape_seamed_hood.py" -- /tmp/executioner-seamed-hood.blend
 blender -b /tmp/executioner-seamed-hood.blend --python-exit-code 1 \
   --python "$A/export_motion_study.py" -- demos/executioner-look/hoodfold-study.glb
+blender -b /tmp/executioner-seamed-hood.blend --python-exit-code 1 \
+  --python "$A/fit_forged_tassets.py" -- /tmp/executioner-forged-hip.blend
+blender -b /tmp/executioner-forged-hip.blend --python-exit-code 1 \
+  --python "$A/author_guarded_stalk.py" -- /tmp/executioner-forged-stalk.blend
+blender -b /tmp/executioner-forged-stalk.blend --python-exit-code 1 \
+  --python "$A/export_motion_study.py" -- demos/executioner-look/forged-hip-study.glb
 npm --prefix demos/forge-yard ci
 npm --prefix demos/forge-yard run build
 python -m http.server 5355

@@ -31,9 +31,14 @@ try{
   assert.equal(selected.clothStudy,'tailored');
   assert.equal(selected.guardStudy,'closed');
   assert.equal(selected.hoodStudy,'seamed');
+  assert.equal(selected.legStudy,'forged');
   assert.equal(selected.lens,'detail');
   assert.equal(selected.shoulderStudy,'draped');
   assert.equal(await health('hero'),120);assert.equal(await health('enemy'),57);
+  await p.waitForFunction(()=>+document.querySelector('#yard').dataset.gaitMeters>.55);
+  const stalk=await read();
+  assert.equal(stalk.pose,'move');
+  await p.screenshot({path:out+'/'+name+'-stalk.png'});
   await p.waitForFunction(()=>+document.querySelector('#yard').dataset.guardWeight>.70);
   const guard=await read();
   assert.equal(guard.pose,'windup');
@@ -68,7 +73,7 @@ try{
   await waitHp(57);assert.equal(await health('hero'),120);
   const reset=await read();assert.equal(reset.bellowsCount,'0');
   assert(await p.locator('#win').evaluate(o=>o.hidden));assert.deepEqual(errors,[]);
-  reports.push({name,viewport:[width,height],trustedChromiumTouch:touch,normalGuardWeight:+guard.guardWeight,guardReleasedAtSpecial:true,approachMeters:+start.gaitMeters,standingNormalStrikeHp:102,timedSpecialDodgeHp:102,defeatHeroHp:survived,defeatHeadM:+end.reactionHeadY,resetEnemyHp:57,resetHeroHp:120});
+  reports.push({name,viewport:[width,height],trustedChromiumTouch:touch,forgedLegsChosen:true,stalkShotMeters:+stalk.gaitMeters,normalGuardWeight:+guard.guardWeight,guardReleasedAtSpecial:true,approachMeters:+start.gaitMeters,standingNormalStrikeHp:102,timedSpecialDodgeHp:102,defeatHeroHp:survived,defeatHeadM:+end.reactionHeadY,resetEnemyHp:57,resetHeroHp:120});
   await p.close();
  }
  console.log(JSON.stringify({localOnly:true,noCheats:true,results:reports},null,2));

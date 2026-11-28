@@ -41,7 +41,7 @@ try {
  const camera=new T.PerspectiveCamera(39,1,.1,100);
  const views={desktop:[[0.96,3.62,7.3],[0,1.02,0]],close:[[1.78,1.52,3.1],[0,1.02,0]],
    profile:[[3.2,1.39,0.12],[0,1.01,0]],left:[[-2.6,1.62,2.45],[0,1.04,0]],rear:[[1.14,1.55,-3.38],[0,1.04,0]]};
- const motion=params.get('motion'),guard=motion==='guard',strike=motion==='strike'||motion==='return'||motion==='bellows'||motion==='closed-guard'||motion==='turn-left'||motion==='turn-right';
+ const motion=params.get('motion'),guard=motion==='guard',strike=motion==='strike'||motion==='return'||motion==='bellows'||motion==='closed-guard'||motion==='stalk'||motion==='turn-left'||motion==='turn-right';
  let view='desktop';
  function draw(){
   const w=stage.clientWidth,h=stage.clientHeight;camera.aspect=w/h;camera.updateProjectionMatrix();r.setSize(w,h,false);
@@ -111,7 +111,7 @@ try {
   setupMotionStudy(gltf,stage,renderMotion,motion);
   if(handView||visorView||bootView)window.addEventListener('resize',renderMotion);
  }
- status.textContent=motion==='closed-guard'?'Planted closed guard and breath. No target or combat.':motion?.startsWith('turn-')?'Two-step turn animation. No input or combat.':motion==='bellows'?'Bellows Break animation study. No target or combat.':motion==='return'?'Planted strike plus a weighted return to stance. No target or combat.':strike?'Planted air-strike study. Forge camera framing; no target or combat.':
+ status.textContent=motion==='stalk'?'Stalk cycle animation. No world movement or combat.':motion==='closed-guard'?'Planted closed guard and breath. No target or combat.':motion?.startsWith('turn-')?'Two-step turn animation. No input or combat.':motion==='bellows'?'Bellows Break animation study. No target or combat.':motion==='return'?'Planted strike plus a weighted return to stance. No target or combat.':strike?'Planted air-strike study. Forge camera framing; no target or combat.':
   guard?'Skinned Blender guard study. No combat or locomotion.':'Static pose from the editable Blender model. No gameplay.';
  stage.dataset.tone=clay?'clay':localized?'localized':procedural?'procedural':'color';stage.dataset.triangles=String(tris);stage.dataset.modelHeight=span.y.toFixed(3);stage.dataset.state='ready';
 } catch(error){stage.dataset.state='error';status.textContent=error.message;console.error(error);}
