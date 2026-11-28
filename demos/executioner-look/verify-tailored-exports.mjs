@@ -27,13 +27,15 @@ function inspect(file){
  })).sort((a,b)=>a.name.localeCompare(b.name));
  return {bytes:buf.length,skinJointCounts:d.skins.map(s=>s.joints.length),meshCount:d.nodes.filter(n=>n.skin!==undefined).length,gain};
 }
-const [base,candidate]=process.argv.slice(2).map(inspect);
-assert.equal(candidate.gain.length,7);
-assert.deepEqual(candidate.gain,base.gain);
+const [before,after,extraAction]=process.argv.slice(2);
+const [base,candidate]=[before,after].map(inspect);
+assert.equal(candidate.gain.length,extraAction?8:7);
+if(extraAction)assert(candidate.gain.some(a=>a.name===extraAction));
+assert.deepEqual(candidate.gain.filter(a=>a.name!==extraAction),base.gain);
 assert.deepEqual(candidate.skinJointCounts,base.skinJointCounts);
 assert.equal(candidate.meshCount,base.meshCount);
 assert(candidate.bytes-base.bytes<60000);
 console.log(JSON.stringify({
  identicalAuthoredAnimationKeyData:true,actionCount:candidate.gain.length,
- previousBytes:base.bytes,tailoredBytes:candidate.bytes,skinnedMeshNodes:candidate.meshCount,
+ previousBytes:base.bytes,outputBytes:candidate.bytes,skinnedMeshNodes:candidate.meshCount,
 },null,2));

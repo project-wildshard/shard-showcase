@@ -29,9 +29,14 @@ try{
   assert.equal(selected.state,'ready',errors.join('; '));
   assert.equal(selected.gazeStudy,'lead');
   assert.equal(selected.clothStudy,'tailored');
+  assert.equal(selected.guardStudy,'closed');
   assert.equal(selected.lens,'detail');
   assert.equal(selected.shoulderStudy,'draped');
   assert.equal(await health('hero'),120);assert.equal(await health('enemy'),57);
+  await p.waitForFunction(()=>+document.querySelector('#yard').dataset.guardWeight>.70);
+  const guard=await read();
+  assert.equal(guard.pose,'windup');
+  await p.screenshot({path:out+'/'+name+'-guard.png'});
   // No player movement is required; the rival closes the gap naturally.
   await p.waitForFunction(()=>document.querySelector('#yard').dataset.contact==='hit');
   const start=await read();
@@ -42,6 +47,7 @@ try{
   if(touch)await tap('dodge');else await p.keyboard.press('ShiftLeft');
   await p.waitForFunction(()=>document.querySelector('#yard').dataset.bellowsResult==='dodged');
   assert.equal(await health('hero'),102);
+  assert.equal(+(await read()).guardWeight,0);
   const dodge=await read();assert.equal(dodge.bellowsCount,'1');
   await phase('');
   // Subsequent attacks cause ordinary hit reactions and then a full defeat.
@@ -55,13 +61,13 @@ try{
   await p.waitForFunction(()=>+document.querySelector('#yard').dataset.reactionHeadY<1.23);
   await p.screenshot({path:out+'/'+name+'-defeat.png'});
   await p.waitForFunction(()=>!document.querySelector('#win').hidden);
-  const end=await read();assert.equal(end.reactionMode,'defeat');assert.equal(end.bellowsCount,'1');
+  const end=await read();assert.equal(+end.guardWeight,0);assert.equal(end.reactionMode,'defeat');assert.equal(end.bellowsCount,'1');
   const survived=await health('hero');assert(survived>0);
   await tap('reset');
   await waitHp(57);assert.equal(await health('hero'),120);
   const reset=await read();assert.equal(reset.bellowsCount,'0');
   assert(await p.locator('#win').evaluate(o=>o.hidden));assert.deepEqual(errors,[]);
-  reports.push({name,viewport:[width,height],trustedChromiumTouch:touch,approachMeters:+start.gaitMeters,standingNormalStrikeHp:102,timedSpecialDodgeHp:102,defeatHeroHp:survived,defeatHeadM:+end.reactionHeadY,resetEnemyHp:57,resetHeroHp:120});
+  reports.push({name,viewport:[width,height],trustedChromiumTouch:touch,normalGuardWeight:+guard.guardWeight,guardReleasedAtSpecial:true,approachMeters:+start.gaitMeters,standingNormalStrikeHp:102,timedSpecialDodgeHp:102,defeatHeroHp:survived,defeatHeadM:+end.reactionHeadY,resetEnemyHp:57,resetHeroHp:120});
   await p.close();
  }
  console.log(JSON.stringify({localOnly:true,noCheats:true,results:reports},null,2));

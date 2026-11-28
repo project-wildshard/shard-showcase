@@ -1,0 +1,145 @@
+{
+  "glb": {
+    "identicalAuthoredAnimationKeyData": true,
+    "actionCount": 8,
+    "previousBytes": 1534556,
+    "outputBytes": 1588684,
+    "skinnedMeshNodes": 12
+  },
+  "pose": {
+    "integerPoses": 73,
+    "namedPairsNoIntersection": 17,
+    "maxFootDriftM": 1.0841042818235664e-06,
+    "soleZRangeM": [
+      0.008998948149383068,
+      0.009000367484986782
+    ],
+    "maxHeadTravelM": 0.0820555210776101,
+    "seamHandsAndHeadM": 0.0
+  },
+  "look": {
+    "actualWebGL": true,
+    "previous": [
+      {
+        "v": "close",
+        "frame": 0,
+        "pose": "-0.25498,0.09100,-0.10200;0.21698,0.09000,0.10400;0.42978,1.04300,0.11563"
+      },
+      {
+        "v": "desktop",
+        "frame": 0,
+        "pose": "-0.25498,0.09100,-0.10200;0.21698,0.09000,0.10400;0.42978,1.04300,0.11563",
+        "cameraDistance": "6.350"
+      }
+    ],
+    "guard": [
+      {
+        "v": "close",
+        "frame": 0,
+        "pose": "-0.25498,0.09100,-0.10200;0.21698,0.09000,0.10400;0.33900,1.20600,0.15200"
+      },
+      {
+        "v": "close",
+        "frame": 25,
+        "pose": "-0.25498,0.09100,-0.10200;0.21698,0.09000,0.10400;0.33900,1.19665,0.15200"
+      },
+      {
+        "v": "close",
+        "frame": 50,
+        "pose": "-0.25498,0.09100,-0.10200;0.21698,0.09000,0.10400;0.33900,1.18604,0.15200"
+      },
+      {
+        "v": "close",
+        "frame": 75,
+        "pose": "-0.25498,0.09100,-0.10200;0.21698,0.09000,0.10400;0.33900,1.19578,0.15200"
+      },
+      {
+        "v": "close",
+        "frame": 100,
+        "pose": "-0.25498,0.09100,-0.10200;0.21698,0.09000,0.10400;0.33900,1.20600,0.15200"
+      },
+      {
+        "v": "desktop",
+        "frame": 0,
+        "pose": "-0.25498,0.09100,-0.10200;0.21698,0.09000,0.10400;0.33900,1.20600,0.15200",
+        "cameraDistance": "6.350"
+      },
+      {
+        "v": "desktop",
+        "frame": 25,
+        "pose": "-0.25498,0.09100,-0.10200;0.21698,0.09000,0.10400;0.33900,1.19665,0.15200",
+        "cameraDistance": "6.350"
+      },
+      {
+        "v": "desktop",
+        "frame": 50,
+        "pose": "-0.25498,0.09100,-0.10200;0.21698,0.09000,0.10400;0.33900,1.18604,0.15200",
+        "cameraDistance": "6.350"
+      },
+      {
+        "v": "desktop",
+        "frame": 75,
+        "pose": "-0.25498,0.09100,-0.10200;0.21698,0.09000,0.10400;0.33900,1.19578,0.15200",
+        "cameraDistance": "6.350"
+      },
+      {
+        "v": "desktop",
+        "frame": 100,
+        "pose": "-0.25498,0.09100,-0.10200;0.21698,0.09000,0.10400;0.33900,1.20600,0.15200",
+        "cameraDistance": "6.350"
+      }
+    ]
+  },
+  "local": {
+    "localOnly": true,
+    "noCheats": true,
+    "results": [
+      {
+        "name": "desktop",
+        "viewport": [
+          1024,
+          650
+        ],
+        "trustedChromiumTouch": false,
+        "normalGuardWeight": 0.7143,
+        "guardReleasedAtSpecial": true,
+        "approachMeters": 1.84,
+        "standingNormalStrikeHp": 102,
+        "timedSpecialDodgeHp": 102,
+        "defeatHeroHp": 102,
+        "defeatHeadM": 1.06379,
+        "resetEnemyHp": 57,
+        "resetHeroHp": 120
+      },
+      {
+        "name": "portrait",
+        "viewport": [
+          402,
+          874
+        ],
+        "trustedChromiumTouch": true,
+        "normalGuardWeight": 0.7143,
+        "guardReleasedAtSpecial": true,
+        "approachMeters": 1.856,
+        "standingNormalStrikeHp": 102,
+        "timedSpecialDodgeHp": 102,
+        "defeatHeroHp": 102,
+        "defeatHeadM": 1.06379,
+        "resetEnemyHp": 57,
+        "resetHeroHp": 120
+      }
+    ]
+  },
+  "default": [
+    {
+      "query": "",
+      "enemy": "WSC-ENM-001",
+      "guardStudy": false
+    },
+    {
+      "query": "?study=executioner&opponent=sentry",
+      "enemy": "WSC-ENM-001",
+      "guardStudy": false
+    }
+  ]
+}

@@ -1,4 +1,4 @@
-import {executionerProfile} from './executioner-profile.mjs';
+import {executionerProfile,guardBlendNext} from './executioner-profile.mjs';
 import {createSparFraming} from './spar-framing.mjs';
 import {EXECUTIONER,EXECUTIONER_RETURN,EXECUTIONER_STALK,EXECUTIONER_TURN,EXECUTIONER_BELLOWS,BELLOWS_BREAK,STALK_STEP,TURN_STEP,bellowsPhase,executionerPhase} from './executioner-spar.mjs';
 import {applyFoundryMaterial} from '../executioner-look/foundry-material.mjs';
@@ -64,6 +64,7 @@ try{
  const drapedShoulder=heavyBellows&&query.get('shoulder')==='draped';
  const leadingTurn=drapedShoulder&&query.get('gaze')==='lead';
  const tailoredUnderlayer=leadingTurn&&query.get('cloth')==='tailored';
+ const closedGuard=tailoredUnderlayer&&query.get('guard')==='closed';
  const furnaceLight=forgedBoots&&query.get('light')==='furnace';
  const framing=plantedTurn&&['clear','steady'].includes(query.get('frame'))?query.get('frame'):null;
  const detailLens=drapedShoulder&&!framing&&query.get('lens')==='detail';
@@ -191,7 +192,7 @@ try{
  const actorBases=[enemyBase,specialistBase,ordnanceBase,foundryBase,terminalBase];
  const manifests=spar?[]:await Promise.all(actorBases.map(path=>fetch(new URL('manifest.json',path)).then(r=>{if(!r.ok)throw Error('Enemy manifest missing');return r.json();})));
  const data={enemyTypes:spar?[{...(bellows?EXECUTIONER_BELLOWS:plantedTurn?EXECUTIONER_TURN:stalking?EXECUTIONER_STALK:returning?EXECUTIONER_RETURN:EXECUTIONER),
-  ...(forgedBoots?{model:tailoredUnderlayer?'quilt-study.glb':leadingTurn?'lead-turn-study.glb':drapedShoulder?'fitted-mantle-study.glb':heavyBellows?'heavy-bellows-study.glb':gillVisor?'gill-visor-study.glb':oxideCoat?'oxidecoat-study.glb':'boots-finish.glb'}:reactions&&!plantedTurn?{model:faceModel}:!stalking&&costumeModel?{model:costumeModel}:{}),source:new URL('../executioner-look/',location.href)}]:
+  ...(forgedBoots?{model:closedGuard?'closed-guard-study.glb':tailoredUnderlayer?'quilt-study.glb':leadingTurn?'lead-turn-study.glb':drapedShoulder?'fitted-mantle-study.glb':heavyBellows?'heavy-bellows-study.glb':gillVisor?'gill-visor-study.glb':oxideCoat?'oxidecoat-study.glb':'boots-finish.glb'}:reactions&&!plantedTurn?{model:faceModel}:!stalking&&costumeModel?{model:costumeModel}:{}),source:new URL('../executioner-look/',location.href)}]:
   manifests.flatMap((d,i)=>d.enemyTypes.map(a=>({...a,source:actorBases[i]})))};
  if(spar){
   document.title='Foundry Executioner | Local Spar';
@@ -210,6 +211,7 @@ try{
   if(drapedShoulder)wrap.dataset.shoulderStudy='draped';
   if(leadingTurn)wrap.dataset.gazeStudy='lead';
   if(tailoredUnderlayer)wrap.dataset.clothStudy='tailored';
+  if(closedGuard)wrap.dataset.guardStudy='closed';
   if(detailLens)wrap.dataset.lens='detail';
   if(splitView)wrap.dataset.framing=framing;
   set(wrap.querySelector('.tag'),'Wildshard / local spar');
@@ -340,7 +342,7 @@ try{
   if(clips.Turn)clips.Turn=new T.AnimationClip('Turn',clips.Turn.duration,clips.Turn.tracks.filter(t=>!/^root\.(position|quaternion)$/.test(t.name)));
   const sparClip=spar?clips[returning?'Executioner Planted Strike and Return':'Executioner Planted Strike']:null;
   const stalkClip=stalking?clips['Executioner Stalk']:null;
-  if(spar&&(!sparClip||g.animations.length!==(bellows?7:plantedTurn?6:reactions?4:stalking?2:1)||stalking&&!stalkClip))throw Error('Generate the requested Executioner GLB first.');
+  if(spar&&(!sparClip||g.animations.length!==(closedGuard?8:bellows?7:plantedTurn?6:reactions?4:stalking?2:1)||stalking&&!stalkClip))throw Error('Generate the requested Executioner GLB first.');
   const sparAction=sparClip?mixer.clipAction(sparClip).play():null;
   if(sparAction)sparAction.paused=true;
   let stalk=null;
@@ -376,7 +378,14 @@ try{
    const clip=clips['Executioner Bellows Break'];if(!clip)throw Error('Missing bellows action.');
    bellowsAction=mixer.clipAction(clip).setEffectiveWeight(0).play();bellowsAction.paused=true;
   }
-  actor={group,mixer,sparAction,sparClip,stalk,reaction,stepTurn,bellowsAction,weak:g.scene.getObjectByName('weak_socket'),kit:armor,kiln,clips,mode:null,last:null,yaw:face(...enemy.face),turnFor:0,turnCooldown:0};
+  let guard=null;
+  if(closedGuard){
+   const clip=clips['Executioner Closed Guard'];
+   if(!clip)throw Error('Missing planted guard animation.');
+   const a=mixer.clipAction(clip).setEffectiveWeight(0).play();a.paused=true;
+   guard={a,clock:0,weight:0,seconds:clip.duration-STALK_STEP.firstKey};
+  }
+  actor={group,mixer,guard,sparAction,sparClip,stalk,reaction,stepTurn,bellowsAction,weak:g.scene.getObjectByName('weak_socket'),kit:armor,kiln,clips,mode:null,last:null,yaw:face(...enemy.face),turnFor:0,turnCooldown:0};
   wrap.dataset.enemy=enemy.id;wrap.dataset.outcome='';wrap.dataset.variant=enemy.variant??'';wrap.dataset.variantParts=String(armor?.children.length??0);wrap.dataset.variantCue='';wrap.dataset.counterHit='';delete wrap.dataset.thrustAxes;delete wrap.dataset.thrustGap;
   updateHealth(s.player);$('win').hidden=true;set($('enemy-name'),enemy.name);say(enemy.rule??('Fight: '+enemy.name),1.4);
   if(shift){
@@ -643,7 +652,19 @@ try{
      r.hit.time=Math.min(r.hit.getClip().duration-.0001,STALK_STEP.firstKey+(r.hit.getClip().duration-STALK_STEP.firstKey)*hitRatio);
      r.down.time=Math.min(r.down.getClip().duration-.0001,STALK_STEP.firstKey+Math.max(0,enemy.t));
      r.hit.setEffectiveWeight(hitWeight);r.down.setEffectiveWeight(downWeight);
-     actor.sparAction.setEffectiveWeight((1-walk.blend)*under);
+     const planted=(1-walk.blend)*under;
+     let guarded=0;
+     if(actor.guard){
+      const g=actor.guard;
+      g.weight=guardBlendNext(g.weight,enemy,dt);
+      if(g.weight>0)g.clock=(g.clock+dt)%g.seconds;
+      g.a.time=STALK_STEP.firstKey+g.clock;
+      guarded=g.weight*planted;
+      g.a.setEffectiveWeight(guarded);
+      wrap.dataset.guardWeight=guarded.toFixed(4);
+      wrap.dataset.guardTime=g.clock.toFixed(4);
+     }
+     actor.sparAction.setEffectiveWeight(planted-guarded);
      walk.a.setEffectiveWeight(walk.blend*under);
      wrap.dataset.reactionMode=down?'defeat':hit?'hit':'none';
      wrap.dataset.reactionBlend=Math.max(hitWeight,downWeight).toFixed(4);

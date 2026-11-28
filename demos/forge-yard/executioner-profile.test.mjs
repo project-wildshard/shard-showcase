@@ -1,12 +1,14 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import {executionerProfile} from './executioner-profile.mjs';
+import {executionerProfile,guardBlendNext} from './executioner-profile.mjs';
 
 test('the local study expands the selected Executioner without editing explicit options',()=>{
  const original=new URLSearchParams('?study=executioner&lens=default&frame=steady');
  const active=executionerProfile(original);
  assert.equal(active.get('gaze'),'lead');
  assert.equal(active.get('cloth'),'tailored');
+ assert.equal(active.get('guard'),'closed');
+ assert.equal(executionerProfile('?study=executioner&guard=base').get('guard'),'base');
  assert.equal(executionerProfile('?study=executioner&cloth=base').get('cloth'),'base');
  assert.equal(active.get('opponent'),'executioner');
  assert.equal(active.get('shoulder'),'draped');
@@ -19,4 +21,23 @@ test('the default yard and explicitly different encounters do not opt in',()=>{
  for(const query of ['','?study=executioner&opponent=sentry','?opponent=executioner','?study=anything-else']){
   assert.equal(executionerProfile(query).toString(),new URLSearchParams(query).toString());
  }
+});
+
+test('closed guard fades off before normal strike, special, or turn commitment',()=>{
+ let w=0;
+ for(let i=0;i<10;i++)w=guardBlendNext(w,{state:'idle'},1/60);
+ assert.equal(w,1);
+ for(const state of ['windup','turn','move','hit','defeat']){
+  let x=w;
+  for(let i=0;i<8;i++)x=guardBlendNext(x,{state,t:.3},1/60);
+  assert.equal(x,0);
+ }
+});
+
+test('early normal preparation can use the guard but the special ignores it',()=>{
+ const dt=1/60;
+ assert(guardBlendNext(0,{state:'windup',t:.1},dt)>0);
+ assert.equal(guardBlendNext(0,{state:'windup',t:.1,bellows:true},dt),0);
+ assert(guardBlendNext(0,{state:'recover',t:1.405,recover:44/30},dt)>0);
+ assert.equal(guardBlendNext(0,{state:'recover',t:1.1,recover:44/30},dt),0);
 });
