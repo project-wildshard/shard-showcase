@@ -1,0 +1,49 @@
+{
+  "production": false,
+  "optional": true,
+  "defaultUnchanged": true,
+  "runs": [
+    {
+      "boots": "forge",
+      "coat": "oxide",
+      "visor": "gill",
+      "motion": "weighted",
+      "shoulder": "draped",
+      "viewport": [
+        1024,
+        650
+      ],
+      "trustedTouch": false,
+      "result": "hit",
+      "health": 94
+    },
+    {
+      "boots": "forge",
+      "coat": "oxide",
+      "visor": "gill",
+      "motion": "weighted",
+      "shoulder": "draped",
+      "viewport": [
+        1024,
+        650
+      ],
+      "trustedTouch": false,
+      "result": "miss",
+      "health": 120
+    },
+    {
+      "boots": "forge",
+      "coat": "oxide",
+      "visor": "gill",
+      "motion": "weighted",
+      "shoulder": "draped",
+      "viewport": [
+        402,
+        874
+      ],
+      "trustedTouch": true,
+      "result": "dodged",
+      "health": 120
+    }
+  ]
+}

@@ -1,0 +1,464 @@
+{
+  "sampledIntegerPoses": 285,
+  "intentionalExistingContact": [
+    "wrap/backplate",
+    "wrap/hood"
+  ],
+  "actions": {
+    "Executioner Bellows Break": {
+      "frames": 58,
+      "pairs": {
+        "lap/plate": {
+          "oldAffected": 0,
+          "newAffected": 0,
+          "oldPeakTrianglePairs": 0,
+          "newPeakTrianglePairs": 0
+        },
+        "lap/pauldron": {
+          "oldAffected": 0,
+          "newAffected": 0,
+          "oldPeakTrianglePairs": 0,
+          "newPeakTrianglePairs": 0
+        },
+        "lap/cuff": {
+          "oldAffected": 0,
+          "newAffected": 0,
+          "oldPeakTrianglePairs": 0,
+          "newPeakTrianglePairs": 0
+        },
+        "wrap/sleeve": {
+          "oldAffected": 0,
+          "newAffected": 0,
+          "oldPeakTrianglePairs": 0,
+          "newPeakTrianglePairs": 0
+        },
+        "wrap/pauldron": {
+          "oldAffected": 0,
+          "newAffected": 0,
+          "oldPeakTrianglePairs": 0,
+          "newPeakTrianglePairs": 0
+        },
+        "wrap/back_L": {
+          "oldAffected": 0,
+          "newAffected": 0,
+          "oldPeakTrianglePairs": 0,
+          "newPeakTrianglePairs": 0
+        },
+        "wrap/back_R": {
+          "oldAffected": 0,
+          "newAffected": 0,
+          "oldPeakTrianglePairs": 0,
+          "newPeakTrianglePairs": 0
+        },
+        "wrap/trouser_L": {
+          "oldAffected": 0,
+          "newAffected": 0,
+          "oldPeakTrianglePairs": 0,
+          "newPeakTrianglePairs": 0
+        },
+        "wrap/backplate": {
+          "oldAffected": 58,
+          "newAffected": 58,
+          "oldPeakTrianglePairs": 22,
+          "newPeakTrianglePairs": 22
+        },
+        "wrap/hood": {
+          "oldAffected": 58,
+          "newAffected": 58,
+          "oldPeakTrianglePairs": 342,
+          "newPeakTrianglePairs": 338
+        }
+      }
+    },
+    "Executioner Defeat": {
+      "frames": 40,
+      "pairs": {
+        "lap/plate": {
+          "oldAffected": 0,
+          "newAffected": 0,
+          "oldPeakTrianglePairs": 0,
+          "newPeakTrianglePairs": 0
+        },
+        "lap/pauldron": {
+          "oldAffected": 0,
+          "newAffected": 0,
+          "oldPeakTrianglePairs": 0,
+          "newPeakTrianglePairs": 0
+        },
+        "lap/cuff": {
+          "oldAffected": 0,
+          "newAffected": 0,
+          "oldPeakTrianglePairs": 0,
+          "newPeakTrianglePairs": 0
+        },
+        "wrap/sleeve": {
+          "oldAffected": 0,
+          "newAffected": 0,
+          "oldPeakTrianglePairs": 0,
+          "newPeakTrianglePairs": 0
+        },
+        "wrap/pauldron": {
+          "oldAffected": 0,
+          "newAffected": 0,
+          "oldPeakTrianglePairs": 0,
+          "newPeakTrianglePairs": 0
+        },
+        "wrap/back_L": {
+          "oldAffected": 0,
+          "newAffected": 0,
+          "oldPeakTrianglePairs": 0,
+          "newPeakTrianglePairs": 0
+        },
+        "wrap/back_R": {
+          "oldAffected": 0,
+          "newAffected": 0,
+          "oldPeakTrianglePairs": 0,
+          "newPeakTrianglePairs": 0
+        },
+        "wrap/trouser_L": {
+          "oldAffected": 0,
+          "newAffected": 0,
+          "oldPeakTrianglePairs": 0,
+          "newPeakTrianglePairs": 0
+        },
+        "wrap/backplate": {
+          "oldAffected": 40,
+          "newAffected": 40,
+          "oldPeakTrianglePairs": 22,
+          "newPeakTrianglePairs": 22
+        },
+        "wrap/hood": {
+          "oldAffected": 40,
+          "newAffected": 40,
+          "oldPeakTrianglePairs": 342,
+          "newPeakTrianglePairs": 338
+        }
+      }
+    },
+    "Executioner Hit": {
+      "frames": 9,
+      "pairs": {
+        "lap/plate": {
+          "oldAffected": 0,
+          "newAffected": 0,
+          "oldPeakTrianglePairs": 0,
+          "newPeakTrianglePairs": 0
+        },
+        "lap/pauldron": {
+          "oldAffected": 0,
+          "newAffected": 0,
+          "oldPeakTrianglePairs": 0,
+          "newPeakTrianglePairs": 0
+        },
+        "lap/cuff": {
+          "oldAffected": 0,
+          "newAffected": 0,
+          "oldPeakTrianglePairs": 0,
+          "newPeakTrianglePairs": 0
+        },
+        "wrap/sleeve": {
+          "oldAffected": 0,
+          "newAffected": 0,
+          "oldPeakTrianglePairs": 0,
+          "newPeakTrianglePairs": 0
+        },
+        "wrap/pauldron": {
+          "oldAffected": 0,
+          "newAffected": 0,
+          "oldPeakTrianglePairs": 0,
+          "newPeakTrianglePairs": 0
+        },
+        "wrap/back_L": {
+          "oldAffected": 0,
+          "newAffected": 0,
+          "oldPeakTrianglePairs": 0,
+          "newPeakTrianglePairs": 0
+        },
+        "wrap/back_R": {
+          "oldAffected": 0,
+          "newAffected": 0,
+          "oldPeakTrianglePairs": 0,
+          "newPeakTrianglePairs": 0
+        },
+        "wrap/trouser_L": {
+          "oldAffected": 0,
+          "newAffected": 0,
+          "oldPeakTrianglePairs": 0,
+          "newPeakTrianglePairs": 0
+        },
+        "wrap/backplate": {
+          "oldAffected": 9,
+          "newAffected": 9,
+          "oldPeakTrianglePairs": 22,
+          "newPeakTrianglePairs": 22
+        },
+        "wrap/hood": {
+          "oldAffected": 9,
+          "newAffected": 9,
+          "oldPeakTrianglePairs": 340,
+          "newPeakTrianglePairs": 338
+        }
+      }
+    },
+    "Executioner Planted Strike and Return": {
+      "frames": 91,
+      "pairs": {
+        "lap/plate": {
+          "oldAffected": 0,
+          "newAffected": 0,
+          "oldPeakTrianglePairs": 0,
+          "newPeakTrianglePairs": 0
+        },
+        "lap/pauldron": {
+          "oldAffected": 0,
+          "newAffected": 0,
+          "oldPeakTrianglePairs": 0,
+          "newPeakTrianglePairs": 0
+        },
+        "lap/cuff": {
+          "oldAffected": 0,
+          "newAffected": 0,
+          "oldPeakTrianglePairs": 0,
+          "newPeakTrianglePairs": 0
+        },
+        "wrap/sleeve": {
+          "oldAffected": 0,
+          "newAffected": 0,
+          "oldPeakTrianglePairs": 0,
+          "newPeakTrianglePairs": 0
+        },
+        "wrap/pauldron": {
+          "oldAffected": 0,
+          "newAffected": 0,
+          "oldPeakTrianglePairs": 0,
+          "newPeakTrianglePairs": 0
+        },
+        "wrap/back_L": {
+          "oldAffected": 0,
+          "newAffected": 0,
+          "oldPeakTrianglePairs": 0,
+          "newPeakTrianglePairs": 0
+        },
+        "wrap/back_R": {
+          "oldAffected": 0,
+          "newAffected": 0,
+          "oldPeakTrianglePairs": 0,
+          "newPeakTrianglePairs": 0
+        },
+        "wrap/trouser_L": {
+          "oldAffected": 0,
+          "newAffected": 0,
+          "oldPeakTrianglePairs": 0,
+          "newPeakTrianglePairs": 0
+        },
+        "wrap/backplate": {
+          "oldAffected": 91,
+          "newAffected": 91,
+          "oldPeakTrianglePairs": 22,
+          "newPeakTrianglePairs": 22
+        },
+        "wrap/hood": {
+          "oldAffected": 91,
+          "newAffected": 91,
+          "oldPeakTrianglePairs": 342,
+          "newPeakTrianglePairs": 338
+        }
+      }
+    },
+    "Executioner Stalk": {
+      "frames": 37,
+      "pairs": {
+        "lap/plate": {
+          "oldAffected": 0,
+          "newAffected": 0,
+          "oldPeakTrianglePairs": 0,
+          "newPeakTrianglePairs": 0
+        },
+        "lap/pauldron": {
+          "oldAffected": 0,
+          "newAffected": 0,
+          "oldPeakTrianglePairs": 0,
+          "newPeakTrianglePairs": 0
+        },
+        "lap/cuff": {
+          "oldAffected": 0,
+          "newAffected": 0,
+          "oldPeakTrianglePairs": 0,
+          "newPeakTrianglePairs": 0
+        },
+        "wrap/sleeve": {
+          "oldAffected": 0,
+          "newAffected": 0,
+          "oldPeakTrianglePairs": 0,
+          "newPeakTrianglePairs": 0
+        },
+        "wrap/pauldron": {
+          "oldAffected": 0,
+          "newAffected": 0,
+          "oldPeakTrianglePairs": 0,
+          "newPeakTrianglePairs": 0
+        },
+        "wrap/back_L": {
+          "oldAffected": 0,
+          "newAffected": 0,
+          "oldPeakTrianglePairs": 0,
+          "newPeakTrianglePairs": 0
+        },
+        "wrap/back_R": {
+          "oldAffected": 0,
+          "newAffected": 0,
+          "oldPeakTrianglePairs": 0,
+          "newPeakTrianglePairs": 0
+        },
+        "wrap/trouser_L": {
+          "oldAffected": 0,
+          "newAffected": 0,
+          "oldPeakTrianglePairs": 0,
+          "newPeakTrianglePairs": 0
+        },
+        "wrap/backplate": {
+          "oldAffected": 37,
+          "newAffected": 37,
+          "oldPeakTrianglePairs": 22,
+          "newPeakTrianglePairs": 22
+        },
+        "wrap/hood": {
+          "oldAffected": 37,
+          "newAffected": 37,
+          "oldPeakTrianglePairs": 340,
+          "newPeakTrianglePairs": 338
+        }
+      }
+    },
+    "Executioner Step Turn L": {
+      "frames": 25,
+      "pairs": {
+        "lap/plate": {
+          "oldAffected": 0,
+          "newAffected": 0,
+          "oldPeakTrianglePairs": 0,
+          "newPeakTrianglePairs": 0
+        },
+        "lap/pauldron": {
+          "oldAffected": 0,
+          "newAffected": 0,
+          "oldPeakTrianglePairs": 0,
+          "newPeakTrianglePairs": 0
+        },
+        "lap/cuff": {
+          "oldAffected": 0,
+          "newAffected": 0,
+          "oldPeakTrianglePairs": 0,
+          "newPeakTrianglePairs": 0
+        },
+        "wrap/sleeve": {
+          "oldAffected": 0,
+          "newAffected": 0,
+          "oldPeakTrianglePairs": 0,
+          "newPeakTrianglePairs": 0
+        },
+        "wrap/pauldron": {
+          "oldAffected": 0,
+          "newAffected": 0,
+          "oldPeakTrianglePairs": 0,
+          "newPeakTrianglePairs": 0
+        },
+        "wrap/back_L": {
+          "oldAffected": 0,
+          "newAffected": 0,
+          "oldPeakTrianglePairs": 0,
+          "newPeakTrianglePairs": 0
+        },
+        "wrap/back_R": {
+          "oldAffected": 0,
+          "newAffected": 0,
+          "oldPeakTrianglePairs": 0,
+          "newPeakTrianglePairs": 0
+        },
+        "wrap/trouser_L": {
+          "oldAffected": 0,
+          "newAffected": 0,
+          "oldPeakTrianglePairs": 0,
+          "newPeakTrianglePairs": 0
+        },
+        "wrap/backplate": {
+          "oldAffected": 25,
+          "newAffected": 25,
+          "oldPeakTrianglePairs": 22,
+          "newPeakTrianglePairs": 22
+        },
+        "wrap/hood": {
+          "oldAffected": 25,
+          "newAffected": 25,
+          "oldPeakTrianglePairs": 340,
+          "newPeakTrianglePairs": 338
+        }
+      }
+    },
+    "Executioner Step Turn R": {
+      "frames": 25,
+      "pairs": {
+        "lap/plate": {
+          "oldAffected": 0,
+          "newAffected": 0,
+          "oldPeakTrianglePairs": 0,
+          "newPeakTrianglePairs": 0
+        },
+        "lap/pauldron": {
+          "oldAffected": 0,
+          "newAffected": 0,
+          "oldPeakTrianglePairs": 0,
+          "newPeakTrianglePairs": 0
+        },
+        "lap/cuff": {
+          "oldAffected": 0,
+          "newAffected": 0,
+          "oldPeakTrianglePairs": 0,
+          "newPeakTrianglePairs": 0
+        },
+        "wrap/sleeve": {
+          "oldAffected": 0,
+          "newAffected": 0,
+          "oldPeakTrianglePairs": 0,
+          "newPeakTrianglePairs": 0
+        },
+        "wrap/pauldron": {
+          "oldAffected": 0,
+          "newAffected": 0,
+          "oldPeakTrianglePairs": 0,
+          "newPeakTrianglePairs": 0
+        },
+        "wrap/back_L": {
+          "oldAffected": 0,
+          "newAffected": 0,
+          "oldPeakTrianglePairs": 0,
+          "newPeakTrianglePairs": 0
+        },
+        "wrap/back_R": {
+          "oldAffected": 0,
+          "newAffected": 0,
+          "oldPeakTrianglePairs": 0,
+          "newPeakTrianglePairs": 0
+        },
+        "wrap/trouser_L": {
+          "oldAffected": 0,
+          "newAffected": 0,
+          "oldPeakTrianglePairs": 0,
+          "newPeakTrianglePairs": 0
+        },
+        "wrap/backplate": {
+          "oldAffected": 25,
+          "newAffected": 25,
+          "oldPeakTrianglePairs": 22,
+          "newPeakTrianglePairs": 22
+        },
+        "wrap/hood": {
+          "oldAffected": 25,
+          "newAffected": 25,
+          "oldPeakTrianglePairs": 340,
+          "newPeakTrianglePairs": 338
+        }
+      }
+    }
+  }
+}

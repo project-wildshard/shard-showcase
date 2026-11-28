@@ -27,6 +27,8 @@ try{
   assert.equal(await yard.getAttribute('data-visor-study'),visor);
   const motion=visor&&u.searchParams.get('motion')==='weighted'?'weighted':null;
   assert.equal(await yard.getAttribute('data-bellows-motion'),motion);
+  const shoulder=motion&&u.searchParams.get('shoulder')==='draped'?'draped':null;
+  assert.equal(await yard.getAttribute('data-shoulder-study'),shoulder);
   const cdp=touch?await p.context().newCDPSession(p):null;
   const tap=async({x,y,width,height})=>{
    const touchPoints=[{x:x+width/2,y:y+height/2}];
@@ -61,7 +63,7 @@ try{
   assert.equal(await yard.getAttribute('data-bellows-count'),'1');
   assert.deepEqual(errors,[]);
   if(mode!=='miss')await p.screenshot({path:`${out}/${mode}.png`});
-  runs.push({boots:boots??'previous',coat,visor,motion,viewport:[width,height],trustedTouch:touch,result,health:hp});
+  runs.push({boots:boots??'previous',coat,visor,motion,shoulder,viewport:[width,height],trustedTouch:touch,result,health:hp});
   await p.close();
  }
  const q=await b.newPage();await q.goto(origin);

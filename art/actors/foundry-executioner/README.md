@@ -121,3 +121,10 @@ eye slit remains open. See [the rebuild and clearance test](../../../project/jou
 `executioner-weighted-bellows-study.blend` lowers the hips earlier and
 braces one hand while the other gives a clearer cue. See [the matched
 animation and local spar](../../../project/journal/2026-11-28-executioner-weighted-bellows.md).
+
+### Draped shoulder
+
+`executioner-draped-mantle-study.blend` changes the high front lap to a
+diagonal cut and extends the cloth-side back shoulder. See [the matched
+front/rear views and rebuild](../../../project/journal/2026-11-28-executioner-draped-mantle.md)
+and [the five-method decision](../../../project/journal/2026-11-28-executioner-technique-decision.md).

@@ -1,0 +1,160 @@
+{
+  "matchedRigCamerasAndPose": true,
+  "actualWebGL": true,
+  "rows": [
+    {
+      "id": "base",
+      "views": [
+        {
+          "name": "close",
+          "frame": 0,
+          "anchor": null,
+          "cameraDistance": null,
+          "motionSeconds": 1.9333,
+          "triangles": 49307
+        },
+        {
+          "name": "close",
+          "frame": 46,
+          "anchor": null,
+          "cameraDistance": null,
+          "motionSeconds": 1.9333,
+          "triangles": 49307
+        },
+        {
+          "name": "close",
+          "frame": 63,
+          "anchor": null,
+          "cameraDistance": null,
+          "motionSeconds": 1.9333,
+          "triangles": 49307
+        },
+        {
+          "name": "rear",
+          "frame": 0,
+          "anchor": null,
+          "cameraDistance": null,
+          "motionSeconds": 1.9333,
+          "triangles": 49307
+        },
+        {
+          "name": "rear",
+          "frame": 46,
+          "anchor": null,
+          "cameraDistance": null,
+          "motionSeconds": 1.9333,
+          "triangles": 49307
+        },
+        {
+          "name": "rear",
+          "frame": 63,
+          "anchor": null,
+          "cameraDistance": null,
+          "motionSeconds": 1.9333,
+          "triangles": 49307
+        },
+        {
+          "name": "desktop",
+          "frame": 0,
+          "anchor": null,
+          "cameraDistance": "6.350",
+          "motionSeconds": 1.9333,
+          "triangles": 49307
+        },
+        {
+          "name": "desktop",
+          "frame": 46,
+          "anchor": null,
+          "cameraDistance": "6.350",
+          "motionSeconds": 1.9333,
+          "triangles": 49307
+        },
+        {
+          "name": "desktop",
+          "frame": 63,
+          "anchor": null,
+          "cameraDistance": "6.350",
+          "motionSeconds": 1.9333,
+          "triangles": 49307
+        }
+      ]
+    },
+    {
+      "id": "mantle",
+      "views": [
+        {
+          "name": "close",
+          "frame": 0,
+          "anchor": null,
+          "cameraDistance": null,
+          "motionSeconds": 1.9333,
+          "triangles": 49307
+        },
+        {
+          "name": "close",
+          "frame": 46,
+          "anchor": null,
+          "cameraDistance": null,
+          "motionSeconds": 1.9333,
+          "triangles": 49307
+        },
+        {
+          "name": "close",
+          "frame": 63,
+          "anchor": null,
+          "cameraDistance": null,
+          "motionSeconds": 1.9333,
+          "triangles": 49307
+        },
+        {
+          "name": "rear",
+          "frame": 0,
+          "anchor": null,
+          "cameraDistance": null,
+          "motionSeconds": 1.9333,
+          "triangles": 49307
+        },
+        {
+          "name": "rear",
+          "frame": 46,
+          "anchor": null,
+          "cameraDistance": null,
+          "motionSeconds": 1.9333,
+          "triangles": 49307
+        },
+        {
+          "name": "rear",
+          "frame": 63,
+          "anchor": null,
+          "cameraDistance": null,
+          "motionSeconds": 1.9333,
+          "triangles": 49307
+        },
+        {
+          "name": "desktop",
+          "frame": 0,
+          "anchor": null,
+          "cameraDistance": "6.350",
+          "motionSeconds": 1.9333,
+          "triangles": 49307
+        },
+        {
+          "name": "desktop",
+          "frame": 46,
+          "anchor": null,
+          "cameraDistance": "6.350",
+          "motionSeconds": 1.9333,
+          "triangles": 49307
+        },
+        {
+          "name": "desktop",
+          "frame": 63,
+          "anchor": null,
+          "cameraDistance": "6.350",
+          "motionSeconds": 1.9333,
+          "triangles": 49307
+        }
+      ]
+    }
+  ]
+}
