@@ -24,6 +24,16 @@ export function turnHeading(b){
  const [x,z]=b.turnFrom,co=Math.cos(angle),si=Math.sin(angle);
  return [x*co+z*si,z*co-x*si];
 }
+export const BELLOWS_BREAK=Object.freeze({hitPoints:38,wind:32/30,active:9/30,contact:4/30,recover:16/30,
+ radius:1.36,offset:.65,damage:26});
+export const EXECUTIONER_BELLOWS=Object.freeze({
+ ...EXECUTIONER_TURN,bellowsEnabled:true,model:'bellows-finish.glb',
+});
+export function bellowsPhase(b){
+ const {wind,active,recover}=BELLOWS_BREAK;
+ return b.state==='windup'?Math.min(wind,b.t):b.state==='active'?wind+Math.min(active,b.t):
+  b.state==='recover'?wind+active+Math.min(recover,b.t):0;
+}
 const interval=[
  ['windup',0,34/30],['active',34/30,46/30],['recover',46/30,null]
 ];

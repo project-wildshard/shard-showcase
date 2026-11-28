@@ -1,5 +1,5 @@
 // Original, engine-independent game logic for the local Forge Yard demo.
-import {EXECUTIONER,TURN_STEP,turnHeading,executionerTouches} from './executioner-spar.mjs';
+import {EXECUTIONER,BELLOWS_BREAK,TURN_STEP,turnHeading,executionerTouches} from './executioner-spar.mjs';
 import {configuration} from './variants.mjs';
 import {SURGE,surgeAt,surgeTouches} from './breakwater-surge.mjs';
 export const ARENA=10.5;
@@ -104,12 +104,18 @@ function fireSalvo(s,b,p){
 function state(s,b,next){
  if(b.state==='turn'){b.face=turnHeading(b);b.turnDoneFace=[...b.face];}
  b.state=next;b.t=0;
- if(next==='active')b.activeDuration=b.attack==='executioner'?EXECUTIONER.active:ACTIVE[b.attack]??.29;
+ if(b.bellows&&!['windup','active','recover'].includes(next))b.bellows=false;
+ if(next==='active')b.activeDuration=b.bellows?BELLOWS_BREAK.active:b.attack==='executioner'?EXECUTIONER.active:ACTIVE[b.attack]??.29;
  s.events.push({type:'enemy-state',enemy:b.id,state:next,style:b.attack});
 }
 function beginWind(s,b,p,wind=b.windup){
  b.lock=norm(p.x-b.x,p.z-b.z);b.lockLength=Math.max(1.5,gap(b,p));
  b.dashHit=false;b.chargeConnected=false;b.shots=0;b.mark={x:p.x,z:p.z};b.windReady=wind;
+ if(b.bellowsEnabled&&!b.bellowsUsed&&b.life<=BELLOWS_BREAK.hitPoints){
+  b.bellows=b.bellowsUsed=true;
+  b.windReady=BELLOWS_BREAK.wind;
+  b.mark={x:b.x+b.lock[0]*BELLOWS_BREAK.offset,z:b.z+b.lock[1]*BELLOWS_BREAK.offset};
+ }
  state(s,b,'windup');
 }
 export function tick(s,seconds,input=[0,0]){
@@ -275,7 +281,14 @@ export function tick(s,seconds,input=[0,0]){
      s.events.push({type:'split-strike',enemy:b.id,index});
     }
    }
-   if(b.attack==='executioner'&&!b.dashHit&&b.t+1e-6>=EXECUTIONER.contact){
+   if(b.bellows&&!b.dashHit&&b.t+1e-6>=BELLOWS_BREAK.contact){
+    b.dashHit=true;
+    const inRing=gap(p,b.mark)<BELLOWS_BREAK.radius&&!reachBlocked(b.mark,p);
+    const hit=inRing&&strikePlayer(s,b,BELLOWS_BREAK.damage,'bellows-break');
+    s.events.push({type:'executioner-bellows-release',result:hit?'hit':p.dodge>0?'dodged':'miss',
+     mark:{...b.mark}});
+   }
+   if(b.attack==='executioner'&&!b.bellows&&!b.dashHit&&b.t+1e-6>=EXECUTIONER.contact){
     b.dashHit=true;
     const hit=executionerTouches(b,p)&&!reachBlocked(b,p)&&strikePlayer(s,b,EXECUTIONER.damage);
     s.events.push({type:'executioner-contact',result:hit?'hit':p.dodge>0?'dodged':'miss'});
@@ -298,7 +311,7 @@ export function tick(s,seconds,input=[0,0]){
     b.echoed=true;
     s.events.push({type:'echo',enemy:b.id});
     beginWind(s,b,p,b.windup*.63);
-   }else if(b.t>=b.recover){
+   }else if(b.t>=(b.bellows?BELLOWS_BREAK.recover:b.recover)){
     b.feinted=false;b.echoed=false;b.rushReady=true;
     state(s,b,'idle');
    }

@@ -92,3 +92,9 @@ neck and chest joints. All earlier clips remain editable. See
 
 `executioner-turn-study.blend` keeps the same rig and adds two planted
 90° turns. Use the [local flank test and rebuild instructions](../../../project/journal/2026-11-28-executioner-turn.md).
+
+### Bellows Break
+
+`executioner-bellows-study.blend` adds a seventh action on the same rig.
+The alternate spar uses a fixed, readable heat ring and a single release.
+See [the local build and measurement notes](../../../project/journal/2026-11-28-executioner-bellows.md).

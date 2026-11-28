@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {create,spawn,press,tick} from './arena.mjs';
-import {EXECUTIONER,EXECUTIONER_RETURN,EXECUTIONER_STALK,EXECUTIONER_TURN,executionerPhase,executionerTouches} from './executioner-spar.mjs';
+import {EXECUTIONER,EXECUTIONER_RETURN,EXECUTIONER_STALK,EXECUTIONER_TURN,EXECUTIONER_BELLOWS,BELLOWS_BREAK,bellowsPhase,executionerPhase,executionerTouches} from './executioner-spar.mjs';
 const step=1/60;
 const run=(s,n,input)=>{for(let i=0;i<n;i++)tick(s,step,input);};
 const setup=()=>{
@@ -78,5 +78,24 @@ test('opt-in flank turn rotates 90 degrees in two steps, without translation',()
   assert(Math.abs(b.face[0]-sign)<1e-8&&Math.abs(b.face[1])<1e-8);
   const e=s.events.filter(e=>e.type==='executioner-turn-done');assert.equal(e.length,1);
   assert.deepEqual(e[0].heading,b.face);
+ }
+});
+
+test('Bellows Break commits one fixed warning and one distinct release',()=>{
+ for(const [want,hp] of [['hit',94],['miss',120],['dodged',120]]){
+  const s=create([EXECUTIONER_BELLOWS]),b=spawn(s,0,{x:0,z:0});s.player.z=1.17;b.life=38;
+  run(s,1);assert.equal(b.state,'windup');assert(b.bellows&&b.bellowsUsed);
+  assert.deepEqual(b.mark,{x:0,z:BELLOWS_BREAK.offset});
+  while(b.state==='windup')run(s,1);
+  assert.equal(s.player.hp,120);
+  if(want==='miss')s.player.x=-2;
+  if(want==='dodged')assert(press(s,'dodge'));
+  run(s,8);
+  assert.equal(s.player.hp,hp);
+  assert.equal(s.events.find(e=>e.type==='executioner-bellows-release').result,want);
+  assert.ok(Math.abs(bellowsPhase(b)-1.2)<1e-6);
+  run(s,70);
+  assert.equal(s.events.filter(e=>e.type==='executioner-bellows-release').length,1);
+  assert(!b.bellows);
  }
 });

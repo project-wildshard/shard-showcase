@@ -1,0 +1,105 @@
+{
+  "production": false,
+  "optional": true,
+  "defaultUnchanged": true,
+  "runs": [
+    {
+      "viewport": [
+        1024,
+        650
+      ],
+      "trustedTouch": false,
+      "result": "hit",
+      "health": 94
+    },
+    {
+      "viewport": [
+        1024,
+        650
+      ],
+      "trustedTouch": false,
+      "result": "miss",
+      "health": 120
+    },
+    {
+      "viewport": [
+        402,
+        874
+      ],
+      "trustedTouch": true,
+      "result": "dodged",
+      "health": 120
+    }
+  ],
+  "blenderFrames": 58,
+  "releaseFrame": 37,
+  "fixedRadiusM": 1.36,
+  "hpThreshold": 38,
+  "damage": 26,
+  "maxAttempts": 1,
+  "rightPalmHighM": 1.6799999475479126,
+  "rightPalmReleaseM": 0.5626490116119385,
+  "plantedFootMaxDriftM": {
+    "L": 3.1157415872426905e-06,
+    "R": 9.924945232084006e-07
+  },
+  "garmentPairs": {
+    "baseFlangeAgainstHood": {
+      "frames": 58,
+      "affected": 0,
+      "peak": 0,
+      "all": 0,
+      "atPeak": 1
+    },
+    "raisedCrestAgainstHood": {
+      "frames": 58,
+      "affected": 0,
+      "peak": 0,
+      "all": 0,
+      "atPeak": 1
+    },
+    "rightVambraceAgainstChest": {
+      "frames": 58,
+      "affected": 0,
+      "peak": 0,
+      "all": 0,
+      "atPeak": 1
+    },
+    "leftApronOnLeftTrouser": {
+      "frames": 58,
+      "affected": 0,
+      "peak": 0,
+      "all": 0,
+      "atPeak": 1
+    },
+    "rightApronOnRightTrouser": {
+      "frames": 58,
+      "affected": 0,
+      "peak": 0,
+      "all": 0,
+      "atPeak": 1
+    },
+    "apronTailAgainstOtherTail": {
+      "frames": 58,
+      "affected": 0,
+      "peak": 0,
+      "all": 0,
+      "atPeak": 1
+    },
+    "browAgainstJaw": {
+      "frames": 58,
+      "affected": 0,
+      "peak": 0,
+      "all": 0,
+      "atPeak": 1
+    },
+    "leftSleeveAgainstMantle": {
+      "frames": 58,
+      "affected": 0,
+      "peak": 0,
+      "all": 0,
+      "atPeak": 1
+    }
+  },
+  "generatedGLBBytes": 1448944
+}

@@ -1,4 +1,4 @@
-import {EXECUTIONER,EXECUTIONER_RETURN,EXECUTIONER_STALK,EXECUTIONER_TURN,STALK_STEP,TURN_STEP,executionerPhase} from './executioner-spar.mjs';
+import {EXECUTIONER,EXECUTIONER_RETURN,EXECUTIONER_STALK,EXECUTIONER_TURN,EXECUTIONER_BELLOWS,BELLOWS_BREAK,STALK_STEP,TURN_STEP,bellowsPhase,executionerPhase} from './executioner-spar.mjs';
 import {applyFoundryMaterial} from '../executioner-look/foundry-material.mjs';
 import {SIGNATURE_STRIKES,walkerStrike,walkerStrikePhase} from './walker-strike.mjs';
 import {beaconThrustWeight,createThrustAlignment} from './thrust-alignment.mjs';
@@ -54,6 +54,7 @@ try{
  const faceStyle=reactions&&['recessed','cowl'].includes(requestedFace)?requestedFace:null;
  const plantedTurn=faceStyle==='cowl'&&query.get('turn')==='step';
  const faceModel=faceStyle==='cowl'?'cowl-finish.glb':faceStyle==='recessed'?'visor-finish.glb':'reaction-finish.glb';
+ const bellows=plantedTurn&&query.get('special')==='bellows';
  const coast=!spar&&query.get('arena')==='breakwater';
  const shift=!spar&&query.get('trial')==='double-shift';
  const sky=coast?0x496972:0x172b34;
@@ -149,11 +150,17 @@ try{
  const shellShot=mesh(new T.IcosahedronGeometry(.13,1),basic(0xffad68,.99));
  const muzzleTrace=mesh(new T.BoxGeometry(.045,.045,1),basic(0xff996b,.88));
  scene.add(shellShot,muzzleTrace);shellShot.visible=muzzleTrace.visible=false;
- let noticeUntil=0,salvoFlash=0;
+ let noticeUntil=0,salvoFlash=0,bellowsFlash=null;
+ const hotDisc=bellows?mesh(new T.CircleGeometry(1,64),basic(0xe87425,.10)):null;
+ const hotEdge=bellows?mesh(new T.RingGeometry(.97,1,64),basic(0xffbb62,.92)):null;
+ const hotSweep=bellows?mesh(new T.RingGeometry(.91,1,64),basic(0xffd17e,.9)):null;
+ if(bellows)for(const o of [hotDisc,hotEdge,hotSweep]){
+  o.rotation.x=-Math.PI/2;o.visible=false;scene.add(o);
+ }
  function say(text,until=1){set(notice,text);noticeUntil=s.time+until;}
  const actorBases=[enemyBase,specialistBase,ordnanceBase,foundryBase,terminalBase];
  const manifests=spar?[]:await Promise.all(actorBases.map(path=>fetch(new URL('manifest.json',path)).then(r=>{if(!r.ok)throw Error('Enemy manifest missing');return r.json();})));
- const data={enemyTypes:spar?[{...(plantedTurn?EXECUTIONER_TURN:stalking?EXECUTIONER_STALK:returning?EXECUTIONER_RETURN:EXECUTIONER),
+ const data={enemyTypes:spar?[{...(bellows?EXECUTIONER_BELLOWS:plantedTurn?EXECUTIONER_TURN:stalking?EXECUTIONER_STALK:returning?EXECUTIONER_RETURN:EXECUTIONER),
   ...(reactions&&!plantedTurn?{model:faceModel}:!stalking&&costumeModel?{model:costumeModel}:{}),source:new URL('../executioner-look/',location.href)}]:
   manifests.flatMap((d,i)=>d.enemyTypes.map(a=>({...a,source:actorBases[i]})))};
  if(spar){
@@ -165,6 +172,7 @@ try{
   if(reactions)wrap.dataset.reactions='authored';
   if(faceStyle)wrap.dataset.face=faceStyle;
   if(plantedTurn)wrap.dataset.turnStudy='step';
+  if(bellows)wrap.dataset.specialStudy='bellows';
   set(wrap.querySelector('.tag'),'Wildshard / local spar');
   for(const n of ['next','trial-link'])$(n).hidden=true;
   $('rival').parentElement.hidden=true;
@@ -271,7 +279,7 @@ try{
   if(spar){
    s.player.z=.65;who=-1;
    delete wrap.dataset.contact;wrap.dataset.contactCount='0';
-   wrap.dataset.pose='idle';wrap.dataset.strikeTime='0';delete wrap.dataset.turnCompleteYaw;
+   wrap.dataset.pose='idle';wrap.dataset.strikeTime='0';delete wrap.dataset.turnCompleteYaw;delete wrap.dataset.bellowsResult;wrap.dataset.bellowsCount='0';bellowsFlash=null;
   }
   if(carryHp!==null)s.player.hp=carryHp;
   heroYaw=face(...s.player.face);heroHit=heroTurn=0;
@@ -293,7 +301,7 @@ try{
   if(clips.Turn)clips.Turn=new T.AnimationClip('Turn',clips.Turn.duration,clips.Turn.tracks.filter(t=>!/^root\.(position|quaternion)$/.test(t.name)));
   const sparClip=spar?clips[returning?'Executioner Planted Strike and Return':'Executioner Planted Strike']:null;
   const stalkClip=stalking?clips['Executioner Stalk']:null;
-  if(spar&&(!sparClip||g.animations.length!==(plantedTurn?6:reactions?4:stalking?2:1)||stalking&&!stalkClip))throw Error('Generate the requested Executioner GLB first.');
+  if(spar&&(!sparClip||g.animations.length!==(bellows?7:plantedTurn?6:reactions?4:stalking?2:1)||stalking&&!stalkClip))throw Error('Generate the requested Executioner GLB first.');
   const sparAction=sparClip?mixer.clipAction(sparClip).play():null;
   if(sparAction)sparAction.paused=true;
   let stalk=null;
@@ -324,7 +332,12 @@ try{
    stepTurn={last:false,R:make('Executioner Step Turn R'),L:make('Executioner Step Turn L'),
     root,vec:new T.Vector3()};
   }
-  actor={group,mixer,sparAction,sparClip,stalk,reaction,stepTurn,weak:g.scene.getObjectByName('weak_socket'),kit:armor,kiln,clips,mode:null,last:null,yaw:face(...enemy.face),turnFor:0,turnCooldown:0};
+  let bellowsAction=null;
+  if(bellows){
+   const clip=clips['Executioner Bellows Break'];if(!clip)throw Error('Missing bellows action.');
+   bellowsAction=mixer.clipAction(clip).setEffectiveWeight(0).play();bellowsAction.paused=true;
+  }
+  actor={group,mixer,sparAction,sparClip,stalk,reaction,stepTurn,bellowsAction,weak:g.scene.getObjectByName('weak_socket'),kit:armor,kiln,clips,mode:null,last:null,yaw:face(...enemy.face),turnFor:0,turnCooldown:0};
   wrap.dataset.enemy=enemy.id;wrap.dataset.outcome='';wrap.dataset.variant=enemy.variant??'';wrap.dataset.variantParts=String(armor?.children.length??0);wrap.dataset.variantCue='';wrap.dataset.counterHit='';delete wrap.dataset.thrustAxes;delete wrap.dataset.thrustGap;
   updateHealth(s.player);$('win').hidden=true;set($('enemy-name'),enemy.name);say(enemy.rule??('Fight: '+enemy.name),1.4);
   if(shift){
@@ -437,12 +450,16 @@ try{
    if(e.type==='enemy-state'&&e.state==='windup'){
     const cue={executioner:'PLANTED STRIKE · step away or dodge',windmill:'SWEEP · step back',beam:'BEAM · move sideways',pounce:'POUNCE · dodge',charge:'CHARGE · break the line',
      hook:'HOOK · leave the lane',guard:'CORE OPEN · watch the shove',burrow:'SNARE · leave the mark',burst:'BURST · get out of the ring',salvo:'SALVO · step out of the line',lunge:'LUNGE · dodge sideways',mortar:'MORTAR · leave the landing zone',crosscut:'CROSSCUT · step forward or back',vacuum:'INTAKE · leave the pull lane',stilt:'DOUBLE CUT · leave the marks',relay:'LANTERNS · stay in the gap',recoil:'RECOIL · step out of the jet',shutter:'SHUTTERS OPEN · punish the piston',seed:'SEED LINE · step across the marks',harrow:'SWEEP · leave the fan or dodge through',flank:'SIDE STEP · leave your mark'};
-    say(cue[enemy.attack],enemy.windReady+.18);
+    say(enemy.bellows?'BELLOWS BREAK · leave the amber ring':cue[enemy.attack],enemy.windReady+.18);
    }
    if(e.type==='enemy-state'&&e.state==='recover'&&wardenOpen(enemy))say('CORE OPEN · strike before it closes',enemy.recover);
    if(e.type==='enemy-state'&&e.state==='recover'&&ramOpen(enemy))say('ARMOR OPEN · counter now',RAM_OPEN_SECONDS);
    if(e.type==='salvo-shot')salvoFlash=.11;
    if(e.type==='executioner-turn-done')wrap.dataset.turnCompleteYaw=face(...e.heading).toFixed(5);
+   if(e.type==='executioner-bellows-release'){
+    wrap.dataset.bellowsResult=e.result;wrap.dataset.bellowsCount=String(+wrap.dataset.bellowsCount+1);
+    bellowsFlash={mark:e.mark,at:s.time};say(e.result==='dodged'?'Dodged the heat pulse':e.result==='miss'?'Heat pulse missed':'Bellows Break',.55);
+   }
    if(e.type==='executioner-contact'){
     wrap.dataset.contact=e.result;
     wrap.dataset.contactCount=String(+wrap.dataset.contactCount+1);
@@ -567,7 +584,14 @@ try{
      const downWeight=down?clamp(enemy.t/.12,0,1):0;
      const turn=actor.stepTurn,turning=!!turn&&enemy.state==='turn';
      const turnWeight=turning?clamp(enemy.t/.10,0,1):0;
-     const under=1-hitWeight-downWeight-turnWeight;
+     const cast=bellows&&enemy.bellows,castWeight=cast?1:0;
+     const under=1-hitWeight-downWeight-turnWeight-castWeight;
+     if(actor.bellowsAction){
+      actor.bellowsAction.setEffectiveWeight(castWeight);
+      actor.bellowsAction.time=Math.min(actor.bellowsAction.getClip().duration-.0001,STALK_STEP.firstKey+bellowsPhase(enemy));
+      wrap.dataset.bellowsPhase=cast?enemy.state:'';
+      wrap.dataset.bellowsTime=cast?bellowsPhase(enemy).toFixed(4):'';
+     }
      if(turn){
       for(const [name,a] of [['L',turn.L],['R',turn.R]]){
        a.setEffectiveWeight(turning&&(enemy.turnSign>0?'R':'L')===name?turnWeight:0);
@@ -615,6 +639,20 @@ try{
    k.gates.forEach((o,j)=>{o.position.x=k.rests[j]+(j===0?-k.slide:k.slide);});
    wrap.dataset.kilnGap=(2*k.slide).toFixed(3);
    wrap.dataset.kilnGuard=open?'open':enemy.life>0?'closed':'down';
+  }
+  if(bellows){
+   const cast=enemy.bellows&&['windup','active'].includes(enemy.state)&&!enemy.dashHit;
+   const origin=cast?enemy.mark:bellowsFlash?.mark;
+   const age=bellowsFlash?s.time-bellowsFlash.at:Infinity;
+   hotDisc.visible=hotEdge.visible=!!cast;hotSweep.visible=!cast&&age<.36;
+   if(origin){
+    hotDisc.position.set(origin.x,.021,origin.z);hotEdge.position.set(origin.x,.025,origin.z);
+    hotDisc.scale.setScalar(BELLOWS_BREAK.radius);hotEdge.scale.setScalar(BELLOWS_BREAK.radius);
+    hotDisc.material.opacity=.08+.09*clamp(bellowsPhase(enemy)/BELLOWS_BREAK.wind,0,1);
+    hotSweep.position.set(origin.x,.031,origin.z);
+    hotSweep.scale.setScalar(BELLOWS_BREAK.radius*Math.max(.22,Math.min(1,age/.26)));
+    hotSweep.material.opacity=.91*Math.max(0,1-age/.36);
+   }
   }
   const bomb=enemy.attack==='mortar',cross=enemy.attack==='crosscut';
   const two=['stilt','relay','seed'].includes(enemy.attack),flank=enemy.attack==='flank',harrow=enemy.attack==='harrow';
