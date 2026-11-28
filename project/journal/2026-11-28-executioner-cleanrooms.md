@@ -17,3 +17,14 @@ surface break-up still leave the scene below the target. Improve the
 silhouette and cloth/steel layering at gameplay distance before marking
 any attempt as final. Use the shared camera for comparisons, not a more
 flattering free camera.
+
+## Replayed in Chromium
+
+All five independent enemies completed the same combat loop at 1024×650
+and emulated 402×874 portrait touch: chase, normal hit, player cut,
+Bellows dodge without extra damage, defeat with the head pose falling,
+and reset to the starting HP. The Walker baseline and refit each landed
+a cut in both viewports without losing the weapon socket. See
+[recorded browser results](../../demos/executioner-cleanrooms/gameplay-proof.json)
+and [mesh, rest rig and action verification](../../demos/executioner-cleanrooms/model-contract-proof.json).
+These are software Chromium runs, not normal-device performance tests.
