@@ -10,8 +10,8 @@ def mat(name,c,metal=0,rough=.48):
  m=bpy.data.materials.new(name);m.diffuse_color=(*c,1);m.use_nodes=True
  n=m.node_tree.nodes.get("Principled BSDF");n.inputs['Base Color'].default_value=(*c,1);n.inputs['Metallic'].default_value=metal;n.inputs['Roughness'].default_value=rough
  return m
-steel=mat("Blue-black tempered steel",(.09,.114,.133),.73,.34); bright=mat("Burnished armor edges",(.225,.246,.259),.81,.26)
-bone=mat("Forged ivory brow",(.63,.56,.45),.52,.31);black=mat("Ash and oil",(.042,.034,.028),.18,.64);hood=mat("Charcoal serge",(.042,.047,.054),0,.81)
+steel=mat("Blue-black tempered steel",(.077,.093,.108),.70,.53); bright=mat("Burnished armor edges",(.173,.188,.200),.71,.42)
+bone=mat("Forged ivory brow",(.63,.56,.45),.52,.31);black=mat("Ash and oil",(.042,.034,.028),.18,.64);hood=mat("Charcoal serge",(.034,.031,.027),0,.94)
 rust=mat("Russet waxed canvas",(.245,.072,.039),0,.87); rustdark=mat("Russet shadow lining",(.104,.026,.016),0,.8)
 leather=mat("Saddle leather",(.124,.061,.031),0,.58);skin=mat("Weathered glove hide",(.236,.126,.073),0,.62)
 gold=mat("Aged bronze fixings",(.313,.188,.088),.64,.37)
@@ -138,10 +138,11 @@ for i in range(3):
 # against the full costume silhouette. The back/side panel opens the knees
 # instead of repeating the shape of the central cloth.
 def mantle(u,t):
- a=-.08+2.23*u
- x=-(.136+.206*t)*sin(a)
- y=.018-(.104+.097*t)*cos(a)+.008*t*sin(16*u)
- z=1.655-t*(.124+.119*sin(pi*u))-.015*sin(pi*u)+.009*t*t*sin(19*u)
+ # The front drop extends beyond the chest contour before turning back
+ # around the shoulder. Anchor width is narrow at the collar.
+ x=-.058-.252*u-.020*t*sin(pi*u)-.031*t*u
+ y=-.103-.126*sin(pi*u*.92)*t-.067*sin(pi*u)+.077*u**6+.005*t*sin(18*u)
+ z=1.658-.082*u-t*(.112+.090*sin(pi*u))+.010*t*t*sin(20*u)
  return x,y,z
 cloth("Russet shoulder mantle",24,12,mantle,rust,'chest')
 tube("Mantle rolled seam",[mantle(u,.98) for u in np.linspace(0,1,26)],.0032,rustdark,'chest')

@@ -8,8 +8,17 @@ const names=Object.fromEntries(gltf.animations.map(clip=>[clip.name,clip]));
 assert.equal(gltf.animations.length,8);
 for (const subset of ['Closed Guard','Stalk','Planted Strike and Return','Bellows Break','Hit','Defeat','Step Turn L','Step Turn R'])
  assert.ok(names['Executioner '+subset],subset);
-const meshCount={mesh:0,triangles:0};
-gltf.scene.traverse(o=>{if(o.isMesh){meshCount.mesh++;meshCount.triangles+=(o.geometry.index?.count??o.geometry.attributes.position.count)/3;}});
+const meshCount={mesh:0,triangles:0,colorizedMeshes:0};
+gltf.scene.traverse(o=>{
+ if (!o.isMesh) return;
+ meshCount.mesh++;
+ const {position,color}=o.geometry.attributes;
+ meshCount.triangles+=(o.geometry.index?.count??position.count)/3;
+ assert.ok(color, o.name+' must carry procedural surface color');
+ assert.equal(color.count,position.count,o.name+' color count');
+ meshCount.colorizedMeshes++;
+});
+assert.ok(meshCount.colorizedMeshes>0);
 assert.ok(meshCount.triangles>20000);
 const mix=new AnimationMixer(gltf.scene), report={bytes:bytes.length,...meshCount,clips:[]};
 for(const clip of gltf.animations){
