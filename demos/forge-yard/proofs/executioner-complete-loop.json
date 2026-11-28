@@ -1,0 +1,48 @@
+{
+  "localOnly": true,
+  "noCheats": true,
+  "results": [
+    {
+      "name": "desktop",
+      "viewport": [
+        1024,
+        650
+      ],
+      "trustedChromiumTouch": false,
+      "approachMeters": 1.84,
+      "standingNormalStrikeHp": 102,
+      "timedSpecialDodgeHp": 102,
+      "defeatHeroHp": 102,
+      "defeatHeadM": 1.06379,
+      "resetEnemyHp": 57,
+      "resetHeroHp": 120
+    },
+    {
+      "name": "portrait",
+      "viewport": [
+        402,
+        874
+      ],
+      "trustedChromiumTouch": true,
+      "approachMeters": 1.872,
+      "standingNormalStrikeHp": 102,
+      "timedSpecialDodgeHp": 102,
+      "defeatHeroHp": 102,
+      "defeatHeadM": 1.06379,
+      "resetEnemyHp": 57,
+      "resetHeroHp": 120
+    }
+  ],
+  "defaultAndExplicitOther": [
+    {
+      "query": "",
+      "rival": "WSC-ENM-001",
+      "state": "ready"
+    },
+    {
+      "query": "?study=executioner&opponent=sentry",
+      "rival": "WSC-ENM-001",
+      "state": "ready"
+    }
+  ]
+}

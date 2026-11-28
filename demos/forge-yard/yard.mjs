@@ -1,3 +1,4 @@
+import {executionerProfile} from './executioner-profile.mjs';
 import {createSparFraming} from './spar-framing.mjs';
 import {EXECUTIONER,EXECUTIONER_RETURN,EXECUTIONER_STALK,EXECUTIONER_TURN,EXECUTIONER_BELLOWS,BELLOWS_BREAK,STALK_STEP,TURN_STEP,bellowsPhase,executionerPhase} from './executioner-spar.mjs';
 import {applyFoundryMaterial} from '../executioner-look/foundry-material.mjs';
@@ -43,7 +44,7 @@ try{
  const render=new T.WebGLRenderer({antialias:true,powerPreference:'low-power'});
  render.setPixelRatio(Math.min(devicePixelRatio,1.5));render.toneMapping=T.ACESFilmicToneMapping;render.toneMappingExposure=1.16;
  wrap.prepend(render.domElement);
- const query=new URL(location.href).searchParams;
+ const query=executionerProfile(new URL(location.href).searchParams);
  const spar=query.get('opponent')==='executioner';
  const returning=spar&&query.get('recovery')==='step';
  const requestedCostume=query.get('costume');
