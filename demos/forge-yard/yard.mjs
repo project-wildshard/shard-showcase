@@ -1,4 +1,4 @@
-import {EXECUTIONER,EXECUTIONER_RETURN,executionerPhase} from './executioner-spar.mjs';
+import {EXECUTIONER,EXECUTIONER_RETURN,EXECUTIONER_STALK,STALK_STEP,executionerPhase} from './executioner-spar.mjs';
 import {applyFoundryMaterial} from '../executioner-look/foundry-material.mjs';
 import {SIGNATURE_STRIKES,walkerStrike,walkerStrikePhase} from './walker-strike.mjs';
 import {beaconThrustWeight,createThrustAlignment} from './thrust-alignment.mjs';
@@ -48,6 +48,7 @@ try{
  const requestedCostume=query.get('costume');
  const costume=returning&&['split','glove'].includes(requestedCostume)?requestedCostume:null;
  const costumeModel=costume==='glove'?'glove-finish.glb':costume==='split'?'costume-study.glb':null;
+ const stalking=costume==='glove'&&query.get('gait')==='stalk';
  const coast=!spar&&query.get('arena')==='breakwater';
  const shift=!spar&&query.get('trial')==='double-shift';
  const sky=coast?0x496972:0x172b34;
@@ -147,14 +148,15 @@ try{
  function say(text,until=1){set(notice,text);noticeUntil=s.time+until;}
  const actorBases=[enemyBase,specialistBase,ordnanceBase,foundryBase,terminalBase];
  const manifests=spar?[]:await Promise.all(actorBases.map(path=>fetch(new URL('manifest.json',path)).then(r=>{if(!r.ok)throw Error('Enemy manifest missing');return r.json();})));
- const data={enemyTypes:spar?[{...(returning?EXECUTIONER_RETURN:EXECUTIONER),
-  ...(costumeModel?{model:costumeModel}:{}),source:new URL('../executioner-look/',location.href)}]:
+ const data={enemyTypes:spar?[{...(stalking?EXECUTIONER_STALK:returning?EXECUTIONER_RETURN:EXECUTIONER),
+  ...(!stalking&&costumeModel?{model:costumeModel}:{}),source:new URL('../executioner-look/',location.href)}]:
   manifests.flatMap((d,i)=>d.enemyTypes.map(a=>({...a,source:actorBases[i]})))};
  if(spar){
   document.title='Foundry Executioner | Local Spar';
   wrap.dataset.spar='executioner';
   wrap.dataset.recovery=returning?'step':'planted';
   if(costume)wrap.dataset.costume=costume;
+  if(stalking)wrap.dataset.gait='stalk';
   set(wrap.querySelector('.tag'),'Wildshard / local spar');
   for(const n of ['next','trial-link'])$(n).hidden=true;
   $('rival').parentElement.hidden=true;
@@ -282,10 +284,18 @@ try{
   // The yard owns heading. Keep the articulated motion but discard the baked root swivel.
   if(clips.Turn)clips.Turn=new T.AnimationClip('Turn',clips.Turn.duration,clips.Turn.tracks.filter(t=>!/^root\.(position|quaternion)$/.test(t.name)));
   const sparClip=spar?clips[returning?'Executioner Planted Strike and Return':'Executioner Planted Strike']:null;
-  if(spar&&(!sparClip||g.animations.length!==1))throw Error('Generate the requested Executioner GLB first.');
+  const stalkClip=stalking?clips['Executioner Stalk']:null;
+  if(spar&&(!sparClip||g.animations.length!==(stalking?2:1)||stalking&&!stalkClip))throw Error('Generate the requested Executioner GLB first.');
   const sparAction=sparClip?mixer.clipAction(sparClip).play():null;
   if(sparAction)sparAction.paused=true;
-  actor={group,mixer,sparAction,sparClip,weak:g.scene.getObjectByName('weak_socket'),kit:armor,kiln,clips,mode:null,last:null,yaw:face(...enemy.face),turnFor:0,turnCooldown:0};
+  let stalk=null;
+  if(stalkClip){
+   const a=mixer.clipAction(stalkClip).setEffectiveWeight(0).play();a.paused=true;
+   const feet=['footL','footR'].map(n=>g.scene.getObjectByName(n));
+   if(feet.some(n=>!n))throw Error('Missing stalk feet.');
+   stalk={a,feet,meters:0,blend:0,prev:[enemy.x,enemy.z],vec:new T.Vector3()};
+  }
+  actor={group,mixer,sparAction,sparClip,stalk,weak:g.scene.getObjectByName('weak_socket'),kit:armor,kiln,clips,mode:null,last:null,yaw:face(...enemy.face),turnFor:0,turnCooldown:0};
   wrap.dataset.enemy=enemy.id;wrap.dataset.outcome='';wrap.dataset.variant=enemy.variant??'';wrap.dataset.variantParts=String(armor?.children.length??0);wrap.dataset.variantCue='';wrap.dataset.counterHit='';delete wrap.dataset.thrustAxes;delete wrap.dataset.thrustGap;
   updateHealth(s.player);$('win').hidden=true;set($('enemy-name'),enemy.name);say(enemy.rule??('Fight: '+enemy.name),1.4);
   if(shift){
@@ -500,11 +510,30 @@ try{
    if(enemy.state!=='defeat'){
     // Avoid sampling the exact loop boundary. A completed recovery is held for
     // the remainder of the state; the optional variant completes the weighted reset.
-    actor.sparAction.time=Math.min(actor.sparClip.duration-0.0001,u);
+    const walk=actor.stalk;
+    actor.sparAction.time=Math.min(actor.sparClip.duration-.0001,u+STALK_STEP.firstKey);
+    if(walk){
+     const distance=Math.hypot(enemy.x-walk.prev[0],enemy.z-walk.prev[1]);
+     walk.prev=[enemy.x,enemy.z];
+     const moving=enemy.state==='move';
+     walk.meters+=moving?distance:0;
+     const phase=walk.meters/STALK_STEP.stride%1;
+     walk.blend=clamp(walk.blend+(moving?1:-1)*dt/(moving?.18:.14),0,1);
+     walk.a.time=STALK_STEP.firstKey+STALK_STEP.seconds*phase;
+     walk.a.setEffectiveWeight(walk.blend);
+     actor.sparAction.setEffectiveWeight(1-walk.blend);
+     wrap.dataset.gaitPhase=phase.toFixed(5);
+     wrap.dataset.gaitBlend=walk.blend.toFixed(4);wrap.dataset.gaitMeters=walk.meters.toFixed(4);
+    }
     actor.mixer.update(0);
+    if(walk&&enemy.state==='move'){
+     actor.group.updateMatrixWorld(true);
+     wrap.dataset.gaitFeet=walk.feet.map(n=>n.getWorldPosition(walk.vec).toArray().map(x=>x.toFixed(5)).join(',')).join(';');
+    }
    }
    wrap.dataset.pose=enemy.state;
-   wrap.dataset.strikeTime=actor.sparAction.time.toFixed(3);
+   wrap.dataset.strikeTime=u.toFixed(3);
+   wrap.dataset.attackClipTime=actor.sparAction.time.toFixed(3);
   }else{action(enemy,actor.turnFor?'turn':enemy.state);actor.mixer.update(dt);}
   if(actor.kiln){
    const open=wardenOpen(enemy),k=actor.kiln;

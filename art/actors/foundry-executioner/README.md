@@ -61,3 +61,10 @@ the script fuses smooth volumes and normalizes the original digit weights
 over the connected palm. The cuffs are unchanged. See [glove fit and browser
 proof](../../../project/journal/2026-11-28-executioner-glove.md) for build
 and opt-in local spar instructions.
+
+### Stalk cycle and local chase
+
+`executioner-stalk-study.blend` saves the rigid and skinned asset with
+both the original planted strike and a distance-driven stalk action.
+`stalk_action.py` returns to the same authored pose after one 1.152 m
+cycle. See the [stalk test and rebuild notes](../../../project/journal/2026-11-28-executioner-stalk.md).

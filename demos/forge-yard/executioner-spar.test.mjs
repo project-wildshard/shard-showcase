@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {create,spawn,press,tick} from './arena.mjs';
-import {EXECUTIONER,EXECUTIONER_RETURN,executionerPhase,executionerTouches} from './executioner-spar.mjs';
+import {EXECUTIONER,EXECUTIONER_RETURN,EXECUTIONER_STALK,executionerPhase,executionerTouches} from './executioner-spar.mjs';
 const step=1/60;
 const run=(s,n,input)=>{for(let i=0;i<n;i++)tick(s,step,input);};
 const setup=()=>{
@@ -50,4 +50,20 @@ test('the optional return extends only recovery, not the damage tick',()=>{
  assert(executionerPhase(b)>2.9);
  s.player.z=2;run(s,6);assert.equal(b.state,'idle');
  assert.equal(executionerPhase(b),0);
+});
+
+test('opt-in stalk closes down a stationary target while the planted form waits',()=>{
+ for(const mode of [EXECUTIONER_RETURN,EXECUTIONER_STALK]){
+  const s=create([mode]),b=spawn(s,0,{x:0,z:0});s.player.z=3.1;
+  run(s,119);
+  if(mode===EXECUTIONER_RETURN){
+   assert.equal(b.z,0);assert.equal(b.state,'idle');
+  }else{
+   assert.ok(Math.abs(b.z-1.872)<1e-6);
+   assert.equal(b.state,'windup');assert.equal(s.player.hp,120);
+   while(b.state==='windup')run(s,1);
+   run(s,12);assert.equal(s.player.hp,102);
+   assert.ok(Math.abs(executionerPhase(b)-40/30)<1e-6);
+  }
+ }
 });

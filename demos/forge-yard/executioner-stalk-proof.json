@@ -1,0 +1,142 @@
+{
+  "optionalChase": true,
+  "defaultUnchanged": true,
+  "readings": [
+    {
+      "name": "desktop",
+      "viewport": [
+        1024,
+        650
+      ],
+      "stoodStill": true,
+      "distanceAtFullBlendM": 1.872,
+      "stanceWorldFootZ": {
+        "L": [
+          {
+            "samples": 10,
+            "driftM": 7.00000000000145e-05
+          }
+        ],
+        "R": [
+          {
+            "samples": 24,
+            "driftM": 5.999999999994898e-05
+          },
+          {
+            "samples": 10,
+            "driftM": 7.00000000000145e-05
+          }
+        ]
+      },
+      "hitClipSeconds": 1.383,
+      "standingHealth": 102,
+      "dodgeHealth": 120
+    },
+    {
+      "name": "portrait",
+      "viewport": [
+        402,
+        874
+      ],
+      "stoodStill": true,
+      "distanceAtFullBlendM": 1.872,
+      "stanceWorldFootZ": {
+        "L": [
+          {
+            "samples": 11,
+            "driftM": 5.999999999994898e-05
+          }
+        ],
+        "R": [
+          {
+            "samples": 24,
+            "driftM": 5.999999999994898e-05
+          },
+          {
+            "samples": 11,
+            "driftM": 6.0000000000060005e-05
+          }
+        ]
+      },
+      "hitClipSeconds": 1.367,
+      "standingHealth": 102,
+      "dodgeHealth": 120
+    }
+  ],
+  "production": false,
+  "stalkCycleSeconds": 1.2,
+  "strideM": 1.152,
+  "straightPaceMps": 0.96,
+  "glbBytes": 1193524,
+  "actions": [
+    "Executioner Planted Strike and Return",
+    "Executioner Stalk"
+  ],
+  "blenderLoopFootGapM": {
+    "L": 0.0,
+    "R": 0.0
+  },
+  "blenderMaxLegSolveErrorM": {
+    "L": 3.723509183911084e-06,
+    "R": 9.137522780652035e-07
+  },
+  "clearedGaitSamples": {
+    "baseFlangeAgainstHood": {
+      "frames": 37,
+      "affected": 0,
+      "peak": 0,
+      "all": 0,
+      "atPeak": 1
+    },
+    "raisedCrestAgainstHood": {
+      "frames": 37,
+      "affected": 0,
+      "peak": 0,
+      "all": 0,
+      "atPeak": 1
+    },
+    "rightVambraceAgainstChest": {
+      "frames": 37,
+      "affected": 0,
+      "peak": 0,
+      "all": 0,
+      "atPeak": 1
+    },
+    "leftApronOnLeftTrouser": {
+      "frames": 37,
+      "affected": 0,
+      "peak": 0,
+      "all": 0,
+      "atPeak": 1
+    },
+    "rightApronOnRightTrouser": {
+      "frames": 37,
+      "affected": 0,
+      "peak": 0,
+      "all": 0,
+      "atPeak": 1
+    },
+    "apronTailAgainstOtherTail": {
+      "frames": 37,
+      "affected": 0,
+      "peak": 0,
+      "all": 0,
+      "atPeak": 1
+    },
+    "browAgainstJaw": {
+      "frames": 37,
+      "affected": 0,
+      "peak": 0,
+      "all": 0,
+      "atPeak": 1
+    },
+    "leftSleeveAgainstMantle": {
+      "frames": 37,
+      "affected": 0,
+      "peak": 0,
+      "all": 0,
+      "atPeak": 1
+    }
+  },
+  "footMeasure": "world longitudinal axis, fully blended straight approach only"
+}

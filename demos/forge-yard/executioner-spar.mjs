@@ -1,4 +1,4 @@
-// The diagnostic strikes once at Blender frame 41 (animation t=40/30).
+// The diagnostic strikes once at Blender frame 41 (clip time 41/30, elapsed 40/30).
 // Use a forgiving glove-centered gameplay disc, not rendered mesh collision.
 export const EXECUTIONER=Object.freeze({
  id:'foundry-executioner-study',name:'Foundry Executioner',model:'strike-study.glb',
@@ -8,6 +8,11 @@ export const EXECUTIONER=Object.freeze({
 });
 export const EXECUTIONER_RETURN=Object.freeze({
  ...EXECUTIONER,model:'return-study.glb',recover:44/30,
+});
+export const STALK_STEP=Object.freeze({stride:1.152,seconds:36/30,firstKey:1/30});
+export const EXECUTIONER_STALK=Object.freeze({
+ ...EXECUTIONER_RETURN,model:'stalk-finish.glb',pace:.96,
+ rule:'Local spar · watch the approach and read the planted strike.',
 });
 const interval=[
  ['windup',0,34/30],['active',34/30,46/30],['recover',46/30,null]
