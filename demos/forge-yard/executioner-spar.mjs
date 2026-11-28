@@ -6,14 +6,17 @@ export const EXECUTIONER=Object.freeze({
  windup:34/30,active:12/30,recover:14/30,contact:6/30,damage:18,reach:1.24,
  rule:'Local spar · close the gap, then read the planted strike.',
 });
+export const EXECUTIONER_RETURN=Object.freeze({
+ ...EXECUTIONER,model:'return-study.glb',recover:44/30,
+});
 const interval=[
- ['windup',0,34/30],['active',34/30,46/30],['recover',46/30,60/30]
+ ['windup',0,34/30],['active',34/30,46/30],['recover',46/30,null]
 ];
 export function executionerPhase(b){
  const span=interval.find(([state])=>state===b.state);
  if(!span)return 0;
  const [,first,last]=span;
- return Math.min(last,first+Math.max(0,b.t));
+ return Math.min(last??first+b.recover,first+Math.max(0,b.t));
 }
 export function executionerTouches(b,p){
  const [u,v]=b.lock;

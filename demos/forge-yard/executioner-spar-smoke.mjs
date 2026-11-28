@@ -12,11 +12,13 @@ try{
   p.setDefaultTimeout(75000);
   const errors=[];p.on('pageerror',e=>errors.push(e.message));p.on('console',m=>{if(m.type()==='error')errors.push(m.text());});
   const dest=new URL(url);dest.searchParams.set('opponent','executioner');
+  const returning=dest.searchParams.get('recovery')==='step';
   await p.goto(dest.href);console.error(label,'loaded');
   const yard=p.locator('#yard'),state=()=>yard.evaluate(o=>({...o.dataset}));
   await p.waitForFunction(()=>['ready','error'].includes(document.querySelector('#yard').dataset.state));
   assert.equal((await state()).state,'ready');
-  assert.equal((await state()).spar,'executioner');console.error(label,'ready');
+  assert.equal((await state()).spar,'executioner');
+  assert.equal((await state()).recovery,returning?'step':'planted');console.error(label,'ready');
   const tap=async id=>{
    const r=await p.locator(id).boundingBox();
    assert(r,`Expected visible ${id}`);
@@ -42,6 +44,11 @@ try{
   assert.equal(await hp('#hero-hp'),102);console.error(label,'hit');
   await p.screenshot({path:`${out}/${label}-land.png`});
   assert.equal((await state()).contactCount,'1');
+  if(returning){
+   await waitPose(2.57);
+   assert.equal((await state()).pose,'recover');assert.equal(await hp('#hero-hp'),102);
+   await p.screenshot({path:`${out}/${label}-return.png`});
+  }
   await reset();
   await approach();await waitPose(touch?1.19:1.23);
   if(touch)await tap('#dodge');else await p.keyboard.press('ShiftLeft');
@@ -62,7 +69,7 @@ try{
   assert.equal(done.enemy,'foundry-executioner-study');
   assert.deepEqual(errors,[]);
   reports.push({viewport:[width,height],trustedTouch:touch,plantedOpponent:true,
-   standingDamage:18,dodgeHealth:120,victory:true,sourcePose:'Executioner Planted Strike',camera:'Forge Duel fit, 63-degree local spar axis'});
+   standingDamage:18,dodgeHealth:120,victory:true,sourcePose:returning?'Executioner Planted Strike and Return':'Executioner Planted Strike',camera:'Forge Duel fit, 63-degree local spar axis'});
   await p.close();
  }
  const p=await b.newPage();await p.goto(url);

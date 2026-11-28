@@ -68,3 +68,19 @@ node demos/executioner-look/strike-smoke.mjs
 ```
 
 Open `?mesh=./strike-study.glb&motion=strike&tone=localized&stage=forge`. Same skinned GLB and finish throughout. This view reuses Forge Yard dressing, camera axis and FOV, with the aim fixed as if the player stood 2.60 m away on the centerline. It does not run the game camera's dynamic following or the fight. Both local Chromium views played and rewound the weighted 2.033 s clip. The edited step advances 0.361 m and the sampled rear foot drifts at most 0.01 mm. There were no left-sleeve intersections with either mantle panel on the 61 Blender sample frames; other garment contacts and sub-frame overlaps remain untested. The generated GLB stays out of Git.
+
+### Weighted reset comparison
+
+```sh
+A=art/actors/foundry-executioner
+D=demos/executioner-look
+blender -b "$A/executioner-return-study.blend" --python-exit-code 1 \
+  --python "$A/export_motion_study.py" -- "$D/return-study.glb"
+node "$D/return-smoke.mjs"
+```
+
+Open `?mesh=./return-study.glb&motion=return&tone=localized&stage=forge`.
+It has the same initial strike and finish as the planted study. The extra
+second returns the advanced boot instead of switching straight to rest.
+The matched browser check compares camera fit, model count, feet and wrist
+landmarks. For the optional in-spar version see the Forge Yard journal.

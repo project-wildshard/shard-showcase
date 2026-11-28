@@ -1,4 +1,4 @@
-import {EXECUTIONER,executionerPhase} from './executioner-spar.mjs';
+import {EXECUTIONER,EXECUTIONER_RETURN,executionerPhase} from './executioner-spar.mjs';
 import {applyFoundryMaterial} from '../executioner-look/foundry-material.mjs';
 import {SIGNATURE_STRIKES,walkerStrike,walkerStrikePhase} from './walker-strike.mjs';
 import {beaconThrustWeight,createThrustAlignment} from './thrust-alignment.mjs';
@@ -44,6 +44,7 @@ try{
  wrap.prepend(render.domElement);
  const query=new URL(location.href).searchParams;
  const spar=query.get('opponent')==='executioner';
+ const returning=spar&&query.get('recovery')==='step';
  const coast=!spar&&query.get('arena')==='breakwater';
  const shift=!spar&&query.get('trial')==='double-shift';
  const sky=coast?0x496972:0x172b34;
@@ -143,11 +144,12 @@ try{
  function say(text,until=1){set(notice,text);noticeUntil=s.time+until;}
  const actorBases=[enemyBase,specialistBase,ordnanceBase,foundryBase,terminalBase];
  const manifests=spar?[]:await Promise.all(actorBases.map(path=>fetch(new URL('manifest.json',path)).then(r=>{if(!r.ok)throw Error('Enemy manifest missing');return r.json();})));
- const data={enemyTypes:spar?[{...EXECUTIONER,source:new URL('../executioner-look/',location.href)}]:
+ const data={enemyTypes:spar?[{...(returning?EXECUTIONER_RETURN:EXECUTIONER),source:new URL('../executioner-look/',location.href)}]:
   manifests.flatMap((d,i)=>d.enemyTypes.map(a=>({...a,source:actorBases[i]})))};
  if(spar){
   document.title='Foundry Executioner | Local Spar';
   wrap.dataset.spar='executioner';
+  wrap.dataset.recovery=returning?'step':'planted';
   set(wrap.querySelector('.tag'),'Wildshard / local spar');
   for(const n of ['next','trial-link'])$(n).hidden=true;
   $('rival').parentElement.hidden=true;
@@ -274,8 +276,8 @@ try{
   delete wrap.dataset.kilnGap;delete wrap.dataset.kilnGuard;
   // The yard owns heading. Keep the articulated motion but discard the baked root swivel.
   if(clips.Turn)clips.Turn=new T.AnimationClip('Turn',clips.Turn.duration,clips.Turn.tracks.filter(t=>!/^root\.(position|quaternion)$/.test(t.name)));
-  const sparClip=spar?clips['Executioner Planted Strike']:null;
-  if(spar&&(!sparClip||g.animations.length!==1))throw Error('Generate the Executioner strike GLB first.');
+  const sparClip=spar?clips[returning?'Executioner Planted Strike and Return':'Executioner Planted Strike']:null;
+  if(spar&&(!sparClip||g.animations.length!==1))throw Error('Generate the requested Executioner GLB first.');
   const sparAction=sparClip?mixer.clipAction(sparClip).play():null;
   if(sparAction)sparAction.paused=true;
   actor={group,mixer,sparAction,sparClip,weak:g.scene.getObjectByName('weak_socket'),kit:armor,kiln,clips,mode:null,last:null,yaw:face(...enemy.face),turnFor:0,turnCooldown:0};
@@ -492,7 +494,7 @@ try{
    const u=executionerPhase(enemy);
    if(enemy.state!=='defeat'){
     // Avoid sampling the exact loop boundary. A completed recovery is held for
-    // the remainder of the state; hit reaction/return locomotion are not yet authored.
+    // the remainder of the state; the optional variant completes the weighted reset.
     actor.sparAction.time=Math.min(actor.sparClip.duration-0.0001,u);
     actor.mixer.update(0);
    }

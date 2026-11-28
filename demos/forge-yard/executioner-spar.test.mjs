@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {create,spawn,press,tick} from './arena.mjs';
-import {EXECUTIONER,executionerPhase,executionerTouches} from './executioner-spar.mjs';
+import {EXECUTIONER,EXECUTIONER_RETURN,executionerPhase,executionerTouches} from './executioner-spar.mjs';
 const step=1/60;
 const run=(s,n,input)=>{for(let i=0;i<n;i++)tick(s,step,input);};
 const setup=()=>{
@@ -36,4 +36,18 @@ test('locked forearm disc rotates with the opponent',()=>{
  const p={x:0,z:1.22,r:.36},b={x:0,z:0,lock:[0,1]};
  assert(executionerTouches(b,p));
  assert(!executionerTouches({...b,lock:[1,0]},p));
+});
+
+test('the optional return extends only recovery, not the damage tick',()=>{
+ const s=create([EXECUTIONER_RETURN]),b=spawn(s,0,{x:0,z:0});
+ s.player.z=1.18;run(s,1);
+ while(b.state==='windup')run(s,1);
+ run(s,12);
+ assert.equal(s.player.hp,102);
+ assert.ok(Math.abs(executionerPhase(b)-40/30)<1e-6);
+ while(b.state==='active')run(s,1);
+ run(s,85);assert.equal(b.state,'recover');
+ assert(executionerPhase(b)>2.9);
+ s.player.z=2;run(s,6);assert.equal(b.state,'idle');
+ assert.equal(executionerPhase(b),0);
 });

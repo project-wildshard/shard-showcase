@@ -36,3 +36,19 @@ dodge with 120 HP remaining, and a victory by attacking back, at both
 direct trusted touch taps at the visible buttons. Replay the scenarios
 with `node demos/forge-yard/executioner-spar-smoke.mjs` and see
 `demos/forge-yard/executioner-spar-proof.json` for scope.
+
+### Optional weighted recovery
+
+Export the new editable scene to a different file; leave the original spar
+available for comparison:
+
+```sh
+A=art/actors/foundry-executioner
+blender -b -t 8 "$A/executioner-return-study.blend" --python-exit-code 1 \
+  --python "$A/export_motion_study.py" -- demos/executioner-look/return-study.glb
+```
+
+Add `&recovery=step` to the local spar URL. It does not affect the base
+Forge Yard, and the strike tick and damage stay the same. The opponent gets
+an extra second to shift weight and replant the front boot. An interrupted
+recovery can still snap; authored hit reactions and locomotion are separate.

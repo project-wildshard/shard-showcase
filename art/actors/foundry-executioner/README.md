@@ -23,3 +23,12 @@ Third fitting pass: wider stance based on the sculpt underlay, rolled plate hems
 ### Planted step and strike diagnostic
 
 `executioner-step-study.blend` retains the exact authored pose and keyed control bones for a single non-looping 61-frame action at 30 fps. Rebuild with `step_strike.py` on the mantle study, then use `export_motion_study.py` to export the sampled rig. Editable markers: rest, lift, plant, windup, strike and recovery. Behind the model, the two-link IK keeps the rear foot fixed, gives the right boot clearance while it swings, and holds the new front placement through the strike. See `step-contact-proof.json`. No target model, hit test, damage, AI, navigation, cloth solver, or full body collision.
+
+### Return step alternative
+
+`executioner-return-study.blend` keeps the same 61-frame planted strike, then
+adds 30 frames: weight shifts back over the rear boot, the forward boot
+lifts and returns, and the body and wrists settle back to their starting pose.
+Rebuild using `step_strike.py` with `-- OUTPUT_DIR --return-step` from
+`executioner-mantle-study.blend`. Use the same export script on the return
+scene for the second GLB. This is one transition, not walk or turn locomotion.

@@ -1,8 +1,8 @@
 import * as T from 'three';
 
 export function setupMotionStudy(gltf,stage,render,kind='guard') {
- const strike=kind==='strike';
- const clip=gltf.animations.find(a=>a.name===(strike?'Executioner Planted Strike':'Executioner Guard Study'));
+ const returning=kind==='return',strike=kind==='strike'||returning;
+ const clip=gltf.animations.find(a=>a.name===(returning?'Executioner Planted Strike and Return':strike?'Executioner Planted Strike':'Executioner Guard Study'));
  if(!clip||gltf.animations.length!==1)throw Error('Wrong motion study clip.');
  const skinned=[];
  gltf.scene.traverse(o=>{if(o.isSkinnedMesh)skinned.push(o);});
@@ -22,7 +22,10 @@ export function setupMotionStudy(gltf,stage,render,kind='guard') {
  const action=mixer.clipAction(clip);action.setLoop(T.LoopOnce,1);action.clampWhenFinished=true;
  const play=document.querySelector('#guard-play'),slider=document.querySelector('#guard-frame'),panel=document.querySelector('#guard-panel');
  panel.hidden=false;
- if(strike){play.textContent='Play step and strike';slider.setAttribute('aria-label','Step and strike progression');}
+ if(strike){
+  play.textContent=returning?'Play strike and return':'Play step and strike';
+  slider.setAttribute('aria-label',returning?'Strike and return progression':'Step and strike progression');
+ }
  const vec=new T.Vector3(),baseline=[];
  const marks=['footL','footR','handR'].map(name=>wrap.skeleton.bones.find(b=>b.name.replace('.','')===name));
  if(marks.some(b=>!b))throw Error('Missing plant or strike joint.');
@@ -48,7 +51,7 @@ export function setupMotionStudy(gltf,stage,render,kind='guard') {
   }
   requestAnimationFrame(step);
  });
- stage.dataset.motion=strike?'planted-strike':'guard-study';stage.dataset.motionSeconds=clip.duration.toFixed(4);
+ stage.dataset.motion=returning?'strike-and-return':strike?'planted-strike':'guard-study';stage.dataset.motionSeconds=clip.duration.toFixed(4);
  stage.dataset.skinnedMeshes=String(skinned.length);
  stage.dataset.probeVertices=String(selection.length);seek(0);
 }

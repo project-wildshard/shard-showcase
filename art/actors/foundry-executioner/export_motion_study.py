@@ -9,7 +9,7 @@ rig=c.objects['Executioner | pose skeleton']
 assert s.get('executioner_fit')=='mantle'
 assert rig.type=='ARMATURE' and rig.animation_data.action
 clip=rig.animation_data.action
-if clip.name!='Executioner Planted Strike':clip.name='Executioner Guard Study'
+if clip.name not in {'Executioner Planted Strike','Executioner Planted Strike and Return'}:clip.name='Executioner Guard Study'
 art=[o for o in c.objects if o!=rig]
 weighted=[o for o in art if any(m.type=='ARMATURE' for m in o.modifiers)]
 for o in weighted:

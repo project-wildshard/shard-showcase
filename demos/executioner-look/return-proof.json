@@ -1,0 +1,23 @@
+{
+  "source": "Editable weighted Blender action",
+  "desktop": [
+    1280,
+    720
+  ],
+  "sameFixedCamera": true,
+  "oldClipSeconds": 2.0333,
+  "returnClipSeconds": 3.0333,
+  "returnBootTravelM": 0.36067159577654584,
+  "liftM": 0.12771,
+  "rearDriftM": 0,
+  "returnsToStart": true,
+  "gameplay": false,
+  "originalBlenderSamplesEqual": true,
+  "blenderFrames": 91,
+  "mantlePanelVsLeftSleeve": {
+    "comparisons": 182,
+    "overlaps": 0
+  },
+  "toeClearanceAtFrame80M": 0.122151,
+  "sourceGLBBytes": 937280
+}
