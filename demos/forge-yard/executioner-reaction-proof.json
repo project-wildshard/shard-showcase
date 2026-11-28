@@ -1,0 +1,156 @@
+{
+  "localOnly": true,
+  "actionNames": [
+    "Executioner Hit",
+    "Executioner Defeat"
+  ],
+  "runs": [
+    {
+      "viewport": [
+        1024,
+        650
+      ],
+      "trustedTouch": false,
+      "hitSamples": 10,
+      "firstDefeatHeadM": 1.67529,
+      "lastDefeatHeadM": 1.06379,
+      "overlayWaitedForDefeat": true
+    },
+    {
+      "viewport": [
+        402,
+        874
+      ],
+      "trustedTouch": true,
+      "hitSamples": 17,
+      "firstDefeatHeadM": 1.67967,
+      "lastDefeatHeadM": 1.06379,
+      "overlayWaitedForDefeat": true
+    }
+  ],
+  "blenderAuthoredFramesResearch": {
+    "hit": 9,
+    "defeat": 40
+  },
+  "targetedCollisionChecks": [
+    {
+      "baseFlangeAgainstHood": {
+        "frames": 9,
+        "affected": 0,
+        "peak": 0,
+        "all": 0,
+        "atPeak": 1
+      },
+      "raisedCrestAgainstHood": {
+        "frames": 9,
+        "affected": 0,
+        "peak": 0,
+        "all": 0,
+        "atPeak": 1
+      },
+      "rightVambraceAgainstChest": {
+        "frames": 9,
+        "affected": 0,
+        "peak": 0,
+        "all": 0,
+        "atPeak": 1
+      },
+      "leftApronOnLeftTrouser": {
+        "frames": 9,
+        "affected": 0,
+        "peak": 0,
+        "all": 0,
+        "atPeak": 1
+      },
+      "rightApronOnRightTrouser": {
+        "frames": 9,
+        "affected": 0,
+        "peak": 0,
+        "all": 0,
+        "atPeak": 1
+      },
+      "apronTailAgainstOtherTail": {
+        "frames": 9,
+        "affected": 0,
+        "peak": 0,
+        "all": 0,
+        "atPeak": 1
+      },
+      "browAgainstJaw": {
+        "frames": 9,
+        "affected": 0,
+        "peak": 0,
+        "all": 0,
+        "atPeak": 1
+      },
+      "leftSleeveAgainstMantle": {
+        "frames": 9,
+        "affected": 0,
+        "peak": 0,
+        "all": 0,
+        "atPeak": 1
+      }
+    },
+    {
+      "baseFlangeAgainstHood": {
+        "frames": 40,
+        "affected": 0,
+        "peak": 0,
+        "all": 0,
+        "atPeak": 1
+      },
+      "raisedCrestAgainstHood": {
+        "frames": 40,
+        "affected": 0,
+        "peak": 0,
+        "all": 0,
+        "atPeak": 1
+      },
+      "rightVambraceAgainstChest": {
+        "frames": 40,
+        "affected": 0,
+        "peak": 0,
+        "all": 0,
+        "atPeak": 1
+      },
+      "leftApronOnLeftTrouser": {
+        "frames": 40,
+        "affected": 0,
+        "peak": 0,
+        "all": 0,
+        "atPeak": 1
+      },
+      "rightApronOnRightTrouser": {
+        "frames": 40,
+        "affected": 8,
+        "peak": 38,
+        "all": 280,
+        "atPeak": 36
+      },
+      "apronTailAgainstOtherTail": {
+        "frames": 40,
+        "affected": 0,
+        "peak": 0,
+        "all": 0,
+        "atPeak": 1
+      },
+      "browAgainstJaw": {
+        "frames": 40,
+        "affected": 0,
+        "peak": 0,
+        "all": 0,
+        "atPeak": 1
+      },
+      "leftSleeveAgainstMantle": {
+        "frames": 40,
+        "affected": 0,
+        "peak": 0,
+        "all": 0,
+        "atPeak": 1
+      }
+    }
+  ],
+  "defeatLeftKneePlateBottomM": 0.015926,
+  "floorM": 0.007,
+  "playableProduction": false
+}

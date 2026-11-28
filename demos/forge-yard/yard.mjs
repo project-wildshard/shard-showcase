@@ -49,6 +49,7 @@ try{
  const costume=returning&&['split','glove'].includes(requestedCostume)?requestedCostume:null;
  const costumeModel=costume==='glove'?'glove-finish.glb':costume==='split'?'costume-study.glb':null;
  const stalking=costume==='glove'&&query.get('gait')==='stalk';
+ const reactions=stalking&&query.get('reaction')==='play';
  const coast=!spar&&query.get('arena')==='breakwater';
  const shift=!spar&&query.get('trial')==='double-shift';
  const sky=coast?0x496972:0x172b34;
@@ -149,7 +150,7 @@ try{
  const actorBases=[enemyBase,specialistBase,ordnanceBase,foundryBase,terminalBase];
  const manifests=spar?[]:await Promise.all(actorBases.map(path=>fetch(new URL('manifest.json',path)).then(r=>{if(!r.ok)throw Error('Enemy manifest missing');return r.json();})));
  const data={enemyTypes:spar?[{...(stalking?EXECUTIONER_STALK:returning?EXECUTIONER_RETURN:EXECUTIONER),
-  ...(!stalking&&costumeModel?{model:costumeModel}:{}),source:new URL('../executioner-look/',location.href)}]:
+  ...(reactions?{model:'reaction-finish.glb'}:!stalking&&costumeModel?{model:costumeModel}:{}),source:new URL('../executioner-look/',location.href)}]:
   manifests.flatMap((d,i)=>d.enemyTypes.map(a=>({...a,source:actorBases[i]})))};
  if(spar){
   document.title='Foundry Executioner | Local Spar';
@@ -157,6 +158,7 @@ try{
   wrap.dataset.recovery=returning?'step':'planted';
   if(costume)wrap.dataset.costume=costume;
   if(stalking)wrap.dataset.gait='stalk';
+  if(reactions)wrap.dataset.reactions='authored';
   set(wrap.querySelector('.tag'),'Wildshard / local spar');
   for(const n of ['next','trial-link'])$(n).hidden=true;
   $('rival').parentElement.hidden=true;
@@ -285,7 +287,7 @@ try{
   if(clips.Turn)clips.Turn=new T.AnimationClip('Turn',clips.Turn.duration,clips.Turn.tracks.filter(t=>!/^root\.(position|quaternion)$/.test(t.name)));
   const sparClip=spar?clips[returning?'Executioner Planted Strike and Return':'Executioner Planted Strike']:null;
   const stalkClip=stalking?clips['Executioner Stalk']:null;
-  if(spar&&(!sparClip||g.animations.length!==(stalking?2:1)||stalking&&!stalkClip))throw Error('Generate the requested Executioner GLB first.');
+  if(spar&&(!sparClip||g.animations.length!==(reactions?4:stalking?2:1)||stalking&&!stalkClip))throw Error('Generate the requested Executioner GLB first.');
   const sparAction=sparClip?mixer.clipAction(sparClip).play():null;
   if(sparAction)sparAction.paused=true;
   let stalk=null;
@@ -295,7 +297,17 @@ try{
    if(feet.some(n=>!n))throw Error('Missing stalk feet.');
    stalk={a,feet,meters:0,blend:0,prev:[enemy.x,enemy.z],vec:new T.Vector3()};
   }
-  actor={group,mixer,sparAction,sparClip,stalk,weak:g.scene.getObjectByName('weak_socket'),kit:armor,kiln,clips,mode:null,last:null,yaw:face(...enemy.face),turnFor:0,turnCooldown:0};
+  let reaction=null;
+  if(reactions){
+   const hit=clips['Executioner Hit'],down=clips['Executioner Defeat'];
+   const head=g.scene.getObjectByName('head');
+   if(!hit||!down||!head)throw Error('Missing reaction actions or joint.');
+   const startAction=clip=>{
+    const a=mixer.clipAction(clip).setEffectiveWeight(0).play();a.paused=true;return a;
+   };
+   reaction={hit:startAction(hit),down:startAction(down),head,vec:new T.Vector3()};
+  }
+  actor={group,mixer,sparAction,sparClip,stalk,reaction,weak:g.scene.getObjectByName('weak_socket'),kit:armor,kiln,clips,mode:null,last:null,yaw:face(...enemy.face),turnFor:0,turnCooldown:0};
   wrap.dataset.enemy=enemy.id;wrap.dataset.outcome='';wrap.dataset.variant=enemy.variant??'';wrap.dataset.variantParts=String(armor?.children.length??0);wrap.dataset.variantCue='';wrap.dataset.counterHit='';delete wrap.dataset.thrustAxes;delete wrap.dataset.thrustGap;
   updateHealth(s.player);$('win').hidden=true;set($('enemy-name'),enemy.name);say(enemy.rule??('Fight: '+enemy.name),1.4);
   if(shift){
@@ -435,9 +447,9 @@ try{
     const more=shift&&round<shiftRivals.length-1;
     wrap.dataset.outcome=more?'clear':'win';
     set($('win-title'),shift?(more?'First gate cleared':'Double Shift cleared'):enemy.name+' defeated');
-    set($('win-body'),shift?(more?p.hp+' HP carries into the next fight.':p.hp+' HP left · '+(banked+s.time).toFixed(1)+'s in the arena.'):spar?'Local spar cleared. This study does not have a defeat clip yet.':'Try a different rival or change weapons.');
+    set($('win-body'),shift?(more?p.hp+' HP carries into the next fight.':p.hp+' HP left · '+(banked+s.time).toFixed(1)+'s in the arena.'):spar?(reactions?'Local spar cleared.':'Local spar cleared. No defeat clip in this version.'):'Try a different rival or change weapons.');
     set(winNext,shift?(more?'Open next gate':'Run it back'):spar?'Run it back':'Next rival');
-    $('win').hidden=false;
+    $('win').hidden=reactions;
    }
   }
   if(p.hp===0){
@@ -507,11 +519,12 @@ try{
   actor.group.rotation.y=actor.yaw;
   if(spar){
    const u=executionerPhase(enemy);
-   if(enemy.state!=='defeat'){
+   if(reactions||enemy.state!=='defeat'){
     // Avoid sampling the exact loop boundary. A completed recovery is held for
     // the remainder of the state; the optional variant completes the weighted reset.
     const walk=actor.stalk;
-    actor.sparAction.time=Math.min(actor.sparClip.duration-.0001,u+STALK_STEP.firstKey);
+    const hit=reactions&&enemy.state==='hit',down=reactions&&enemy.state==='defeat';
+    if(!hit&&!down)actor.sparAction.time=Math.min(actor.sparClip.duration-.0001,u+STALK_STEP.firstKey);
     if(walk){
      const distance=Math.hypot(enemy.x-walk.prev[0],enemy.z-walk.prev[1]);
      walk.prev=[enemy.x,enemy.z];
@@ -525,7 +538,26 @@ try{
      wrap.dataset.gaitPhase=phase.toFixed(5);
      wrap.dataset.gaitBlend=walk.blend.toFixed(4);wrap.dataset.gaitMeters=walk.meters.toFixed(4);
     }
+    if(reactions){
+     const r=actor.reaction,fallLength=r.down.getClip().duration-STALK_STEP.firstKey;
+     const hitRatio=clamp(enemy.t/.24,0,1);
+     const hitWeight=hit?Math.min(clamp(hitRatio/.22,0,1),clamp((1-hitRatio)/.34,0,1)):0;
+     const downWeight=down?clamp(enemy.t/.12,0,1):0;
+     const under=1-hitWeight-downWeight;
+     r.hit.time=Math.min(r.hit.getClip().duration-.0001,STALK_STEP.firstKey+(r.hit.getClip().duration-STALK_STEP.firstKey)*hitRatio);
+     r.down.time=Math.min(r.down.getClip().duration-.0001,STALK_STEP.firstKey+Math.max(0,enemy.t));
+     r.hit.setEffectiveWeight(hitWeight);r.down.setEffectiveWeight(downWeight);
+     actor.sparAction.setEffectiveWeight((1-walk.blend)*under);
+     walk.a.setEffectiveWeight(walk.blend*under);
+     wrap.dataset.reactionMode=down?'defeat':hit?'hit':'none';
+     wrap.dataset.reactionBlend=Math.max(hitWeight,downWeight).toFixed(4);
+     if(down)$('win').hidden=enemy.t<fallLength;
+    }
     actor.mixer.update(0);
+    if(reactions){
+     actor.group.updateMatrixWorld(true);
+     wrap.dataset.reactionHeadY=actor.reaction.head.getWorldPosition(actor.reaction.vec).y.toFixed(5);
+    }
     if(walk&&enemy.state==='move'){
      actor.group.updateMatrixWorld(true);
      wrap.dataset.gaitFeet=walk.feet.map(n=>n.getWorldPosition(walk.vec).toArray().map(x=>x.toFixed(5)).join(',')).join(';');

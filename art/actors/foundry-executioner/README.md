@@ -68,3 +68,10 @@ and opt-in local spar instructions.
 both the original planted strike and a distance-driven stalk action.
 `stalk_action.py` returns to the same authored pose after one 1.152 m
 cycle. See the [stalk test and rebuild notes](../../../project/journal/2026-11-28-executioner-stalk.md).
+
+### Hit and defeat test
+
+`executioner-reaction-study.blend` keeps the artist-editable stalk and
+planted strike and adds a keyed recoil and one-knee defeat on the same rig.
+The defeat variant is opt-in in the local Forge Yard. See
+[the test and build instructions](../../../project/journal/2026-11-28-executioner-reactions.md).
