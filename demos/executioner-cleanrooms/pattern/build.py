@@ -14,16 +14,16 @@ def mat(name,color,metal=0,rough=.6):
     m=bpy.data.materials.new(name); m.diffuse_color=(*color,1); m.use_nodes=True
     p=m.node_tree.nodes.get('Principled BSDF'); p.inputs['Base Color'].default_value=(*color,1); p.inputs['Metallic'].default_value=metal; p.inputs['Roughness'].default_value=rough
     return m
-iron=mat('Forged iron | cold charcoal',(.105,.125,.14),.78,.31)
-edge=mat('Hammer-bright iron edges',(.30,.34,.36),.78,.27)
-bronze=mat('Blackened brass fasteners',(.36,.20,.085),.72,.32)
+iron=mat('Forged iron | cold charcoal',(.079,.096,.111),.80,.48)
+edge=mat('Hammer-bright iron edges',(.212,.236,.253),.83,.39)
+bronze=mat('Blackened brass fasteners',(.236,.125,.057),.74,.48)
 cloth=mat('Rust-dyed wool | body',(.15,.035,.018),0,.92)
 cloth_hi=mat('Rust wool | faded selvedge',(.28,.075,.032),0,.88)
 cloth_dark=mat('Woven umber',(.085,.052,.036),0,.9)
 leather=mat('Oiled leather',(.13,.065,.033),.06,.54)
-ceramic=mat('Pale fired ceramic',(.72,.68,.57),.17,.32)
+ceramic=mat('Pale fired ceramic',(.57,.53,.447),.11,.47)
 shadow=mat('Mask vent shadow',(.045,.050,.051),.42,.4)
-chain=mat('Darkened chain mail',(.22,.24,.24),.85,.38)
+chain=mat('Darkened chain mail',(.155,.168,.16),.83,.51)
 sole=mat('Boot leather',(.09,.068,.052),.08,.62)
 
 def mesh_obj(name, verts, faces, material, bone=None):
@@ -324,6 +324,55 @@ anchors={'root':(0,0,0),'pelvis':(0,0,1.00),'chest':(0,0,1.30),'neck':(0,0,1.58)
  'upperR':(.24,0,1.50),'foreR':(.38,0,1.25),'handR':(.43,-.02,1.02),
  'thighL':(-.13,0,1.0),'shinL':(-.14,0,.59),'footL':(-.15,-.03,.16),
  'thighR':(.13,0,1.0),'shinR':(.14,0,.59),'footR':(.15,-.03,.16),'apron':(0,-.12,1.04)}
+def bake_surface_color(objects):
+    # Portable COLOR_0, authored in undeformed assembly coordinates. glTF
+    # retains the dye and wear without a shader or external texture.
+    groups={
+        cloth: 'rust',cloth_hi: 'rust',cloth_dark: 'umber',
+        iron: 'plate',edge:'edge',bronze: 'brass',leather:'hide',
+        sole:'hide',ceramic:'enamel',chain:'mail',
+    }
+    for material in groups:
+        p=material.node_tree.nodes.get('Principled BSDF')
+        attr=material.node_tree.nodes.new('ShaderNodeVertexColor');attr.layer_name='FoundryFinish'
+        material.node_tree.links.new(attr.outputs['Color'],p.inputs['Base Color'])
+    bpy.context.view_layer.update()
+    for ob in objects:
+        if ob.type!='MESH' or not ob.data.materials:continue
+        material=ob.data.materials[0]
+        family=groups.get(material)
+        if family is None:continue
+        color=ob.data.color_attributes.new(name='FoundryFinish',type='FLOAT_COLOR',domain='POINT')
+        center=ob.matrix_world
+        base=material.diffuse_color[:3]
+        for v in ob.data.vertices:
+            x,y,z=center@v.co
+            # Low frequencies survive the phone-distance projection;
+            # this is patina and dye variation, not literal weave threads.
+            drift=.55*sin(19*x+5*y+7*z)+.27*sin(37*y-13*z)+.18*sin(66*x+27*y+11*z)
+            stain=(.5+.5*sin(10.0*x-9.0*y+6.2*z))**3
+            rub=(.5+.5*sin(18*x+3*y-8*z))**4
+            tint=(1.,1.,1.)
+            if family in ('rust','umber'):
+                hem=max(0,1-min(1,(z-.28)/.91))
+                scale=.82+.26*drift+.14*rub-.18*hem
+                tint=(1.11,1.02,.87) if family=='rust' else (.97,.99,1.08)
+            elif family in ('plate','edge'):
+                wear=(.35+.65*rub)*(.55+.45*max(0,min(1,(-y+.07)/.37)))
+                scale=.83+.20*drift+.52*wear
+                tint=(1.04+.12*stain,.99,.94-.15*stain)
+            elif family=='enamel':
+                scale=.88+.12*drift-.24*stain
+                tint=(1.05,.99,.88)
+            elif family in ('brass','mail'):
+                scale=.86+.19*drift+.11*rub
+            else:
+                scale=.82+.19*drift+.22*rub
+                tint=(1.05,1.,.91)
+            color.data[v.index].color=(*(max(.001,min(1,c*scale*t)) for c,t in zip(base,tint)),1.)
+        ob.data.color_attributes.active_color=color
+
+bake_surface_color(actor_collection.objects)
 ARM=finish_shared_rig(actor_collection,BINDINGS,anchors,{'guard':1.04,'stride':1.0,'force':1.03},OUT)
 
 if '--preview' not in ARGS:
