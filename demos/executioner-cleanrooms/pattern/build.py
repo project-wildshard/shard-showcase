@@ -100,7 +100,9 @@ def surface_panel(name, upper, lower, width_top, width_bottom, material, bone, f
             k=j*(cols+1)+i; faces.append((k,k+1,k+cols+2,k+cols+1))
     ob=mesh_obj(name,verts,faces,material,bone)
     s=ob.modifiers.new('Wool thickness','SOLIDIFY');s.thickness=.014;s.offset=0
-    sub=ob.modifiers.new('Soft cloth surface','SUBSURF');sub.levels=1;sub.render_levels=2
+    # Densely sampled cut patterns already resolve the authored folds.
+    # Smooth the evaluated shell without globally subdividing hidden backs and rims.
+    relaxed=ob.modifiers.new('Relax pattern folds','SMOOTH');relaxed.factor=.17;relaxed.iterations=2
     # seam piping follows both long edges, plus a doubled stitched hem
     for side in [-1,1]:
         pts=[]

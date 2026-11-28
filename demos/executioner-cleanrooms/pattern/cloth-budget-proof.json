@@ -1,0 +1,89 @@
+{
+  "fullDetailCommit": "c5c38697ec58a9262d484ee66f01625094ff7de0",
+  "model": {
+    "id": "pattern",
+    "sha256": "5e25a2689a231bbf52ecf4a068bc92197c65f05a1a3ee9e1eb6dc6307f867b6a",
+    "geometryPositionsSha256": "31bde5cf6bdd2ddfb6013c0ea8ad75d010e2ed9155f69376c923529baf070c09",
+    "restRigSha256": "96e2801f4633d89c4cce638f55374820b5daa139dafba2472c931684c2c6ef78",
+    "bytes": 2962408,
+    "joints": 18,
+    "triangles": 64096,
+    "meshParts": 202,
+    "clipCount": 8,
+    "visiblyMovingMeshCenters": {
+      "Stalk": 150,
+      "Planted Strike and Return": 199,
+      "Bellows Break": 196,
+      "Defeat": 202,
+      "Step Turn R": 199
+    }
+  },
+  "assetsAndKeyComparison": {
+    "before": {
+      "bytes": 4729448,
+      "channels": 432,
+      "clipKeysSha256": "5cac7d23841604b63b1ff41454b5a237780ad66cceb788c1dbc48950fa2aa48d",
+      "triangles": 96664
+    },
+    "after": {
+      "bytes": 2962408,
+      "channels": 432,
+      "clipKeysSha256": "5cac7d23841604b63b1ff41454b5a237780ad66cceb788c1dbc48950fa2aa48d",
+      "triangles": 64096
+    }
+  },
+  "sameGuardCrop": {
+    "width": 221,
+    "height": 303,
+    "meanRGBChannelAbsoluteDelta": 0.364216,
+    "pixelsWithMaxRGBDeltaOver20": 389
+  },
+  "soleMinByActionMeters": {
+    "Executioner Closed Guard": 0.0017,
+    "Executioner Stalk": 0.00116,
+    "Executioner Planted Strike and Return": 0.00147,
+    "Executioner Bellows Break": 0.00023,
+    "Executioner Step Turn L": 0.00169,
+    "Executioner Step Turn R": 0.00169
+  },
+  "localCombat": [
+    {
+      "attempt": "pattern",
+      "name": "desktop",
+      "viewport": [
+        1024,
+        650
+      ],
+      "trustedChromiumTouch": false,
+      "stalkShotMeters": 0.592,
+      "normalGuardWeight": 0.7143,
+      "guardReleasedAtSpecial": true,
+      "approachMeters": 1.84,
+      "standingNormalStrikeHp": 102,
+      "timedSpecialDodgeHp": 102,
+      "defeatHeroHp": 102,
+      "defeatHeadM": 0.50105,
+      "resetEnemyHp": 57,
+      "resetHeroHp": 120
+    },
+    {
+      "attempt": "pattern",
+      "name": "portrait",
+      "viewport": [
+        402,
+        874
+      ],
+      "trustedChromiumTouch": true,
+      "stalkShotMeters": 0.56,
+      "normalGuardWeight": 0.7143,
+      "guardReleasedAtSpecial": true,
+      "approachMeters": 1.84,
+      "standingNormalStrikeHp": 102,
+      "timedSpecialDodgeHp": 102,
+      "defeatHeroHp": 102,
+      "defeatHeadM": 0.50105,
+      "resetEnemyHp": 57,
+      "resetHeroHp": 120
+    }
+  ]
+}
