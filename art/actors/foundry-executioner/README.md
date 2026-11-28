@@ -43,3 +43,12 @@ forged crest, and two separate apron pieces bound partly to the existing
 thigh bones. No keys changed. The shortest cut sacrifices some apron length
 to keep the material clear of the knees. It is a fit and silhouette study,
 not a final material or full-body interpenetration check.
+
+### Forged plate alternative
+
+`executioner-forge-plate-study.blend` is the optional charcoal steel,
+shoulder harness and throat mail shape experiment on the split costume.
+Build the variant with `forge_plate.py`; use `verify_forge_plate.py` for
+the sampled hood/plate clearance. All earlier keyframes remain unchanged.
+This source is for the matched look test, not the current local combat
+costume. See the [rebuild notes](../../../project/journal/2026-11-28-executioner-forge-plate.md).

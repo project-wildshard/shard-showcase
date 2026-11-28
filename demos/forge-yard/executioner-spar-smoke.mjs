@@ -52,8 +52,15 @@ try{
    await p.screenshot({path:`${out}/${label}-return.png`});
   }
   await reset();
-  await approach();await waitPose(touch?1.19:1.23);
-  if(touch)await tap('#dodge');else await p.keyboard.press('ShiftLeft');
+  await approach();
+  const dodgeButton=touch?await p.locator('#dodge').boundingBox():null;
+  await waitPose(touch?1.12:1.23);
+  if(touch){
+   assert(dodgeButton);
+   const {x,y,width,height}=dodgeButton;
+   await cdp.send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[{x:x+width/2,y:y+height/2}]});
+   await cdp.send('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]});
+  }else await p.keyboard.press('ShiftLeft');
   await p.waitForFunction(()=>document.querySelector('#yard').dataset.contactCount==='1');
   assert.equal((await state()).contact,'dodged');console.error(label,'dodged');
   assert.equal(await hp('#hero-hp'),120);
