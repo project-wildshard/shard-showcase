@@ -3,8 +3,8 @@
 // Hysteresis keeps the camera from chattering at the boundary.
 const deg=Math.PI/180;
 const normal={yaw:63*deg,pitch:24*deg};
-const flank=112*deg;
-export function createSparFraming(){
+export function createSparFraming({steady=false}={}){
+ const flank=(steady?16:112)*deg;
  let onFlank=false,yaw=normal.yaw;
  return (px,pz,dt,cut=false)=>{
   if(cut){onFlank=false;yaw=normal.yaw;}

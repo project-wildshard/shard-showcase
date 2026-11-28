@@ -57,23 +57,38 @@ try{
  const faceModel=faceStyle==='cowl'?'cowl-finish.glb':faceStyle==='recessed'?'visor-finish.glb':'reaction-finish.glb';
  const bellows=plantedTurn&&query.get('special')==='bellows';
  const forgedBoots=bellows&&query.get('boots')==='forge';
- const splitView=plantedTurn&&query.get('frame')==='clear'?createSparFraming():null;
+ const furnaceLight=forgedBoots&&query.get('light')==='furnace';
+ const framing=plantedTurn&&['clear','steady'].includes(query.get('frame'))?query.get('frame'):null;
+ const splitView=framing?createSparFraming({steady:framing==='steady'}):null;
  const coast=!spar&&query.get('arena')==='breakwater';
  const shift=!spar&&query.get('trial')==='double-shift';
  const sky=coast?0x496972:0x172b34;
  const scene=new T.Scene(),camera=new T.PerspectiveCamera(DUEL_CAMERA_FOV,1,.09,85);
  scene.background=new T.Color(sky);scene.fog=new T.FogExp2(sky,coast?.028:.036);
  const env=new RoomEnvironment(),pmrem=new T.PMREMGenerator(render);
- scene.environment=pmrem.fromScene(env,.06).texture;scene.environmentIntensity=.40;env.dispose();pmrem.dispose();
- scene.add(new T.HemisphereLight(0xa6dce7,coast?0x3b4b53:0x302822,coast?1.43:1.18));
+ scene.environment=pmrem.fromScene(env,.06).texture;scene.environmentIntensity=furnaceLight?.30:.40;env.dispose();pmrem.dispose();
+ scene.add(new T.HemisphereLight(0xa6dce7,coast?0x3b4b53:0x302822,coast?1.43:furnaceLight?.86:1.18));
  const key=new T.DirectionalLight(coast?0xffd9bd:0xffdabd,coast?2.8:2.44);key.position.set(-6,11,4);scene.add(key);
- const rim=new T.DirectionalLight(0x86cafa,1.28);rim.position.set(8,6,-8);scene.add(rim);
+ const rim=new T.DirectionalLight(0x86cafa,furnaceLight?1.66:1.28);rim.position.set(8,6,-8);scene.add(rim);
+ if(furnaceLight){
+  render.shadowMap.enabled=true;render.shadowMap.type=T.PCFShadowMap;
+  render.toneMappingExposure=1.12;
+  key.color.setHex(0xffb880);key.intensity=2.9;key.position.set(-4.8,7.8,5.1);
+  key.target.position.set(0,0,-1.5);scene.add(key.target);
+  key.castShadow=true;key.shadow.mapSize.set(1024,1024);
+  Object.assign(key.shadow.camera,{left:-7.2,right:7.2,top:7.2,bottom:-7.2,near:.3,far:29});
+  key.shadow.camera.updateProjectionMatrix();key.shadow.bias=-.00025;key.shadow.normalBias=.018;
+  wrap.dataset.lightStudy='furnace';wrap.dataset.shadowPixels='1024';
+ }
 
  const updateSurge=coast?createSurgeFx(scene):null;
  const gantry=coast?createBreakwaterGantry(scene):null;
  let gantryClock=0;
  const tideNotice=$('tide');
  const dressing=coast?createBreakwaterDressing(scene,COVER):createFoundryDressing(scene,COVER);
+ if(furnaceLight)scene.traverse(o=>{
+  if(o.isMesh&&o.material&&!o.material.transparent)o.receiveShadow=true;
+ });
  if(coast){
   document.title='Signal Breakwater | Wildshard Combat Prototype';
   $('arena-name').firstChild.data='Signal ';
@@ -89,6 +104,7 @@ try{
 
  const loader=new GLTFLoader(),alivePlayer=joint(scene,0,0,0);
  function shadow(parent,scale){
+  if(furnaceLight)return null;
   const o=mesh(new T.CircleGeometry(scale,24),basic(0x081116,.39));
   o.rotation.x=-Math.PI/2;o.position.y=.012;parent.add(o);return o;
  }
@@ -104,6 +120,9 @@ try{
   const hand=g.scene.getObjectByName('grip_R');
   const clips=Object.fromEntries(g.animations.map(a=>[a.name,a]));
   if(!hand||!g.scene.getObjectByName('ground_socket')||heroClips.some(n=>!clips[n]))throw Error('Walker rig or animation missing');
+  if(furnaceLight)g.scene.traverse(o=>{
+   if(o.isMesh){o.castShadow=true;o.receiveShadow=true;}
+  });
   alivePlayer.add(g.scene);hand.add(grip);
   walker={mixer:new T.AnimationMixer(g.scene),clips,name:null,last:null};
   wrap.dataset.heroRig='Walker';wrap.dataset.weaponSocket=hand.name;
@@ -177,7 +196,7 @@ try{
   if(plantedTurn)wrap.dataset.turnStudy='step';
   if(bellows)wrap.dataset.specialStudy='bellows';
   if(forgedBoots)wrap.dataset.boots='forge';
-  if(splitView)wrap.dataset.framing='clear';
+  if(splitView)wrap.dataset.framing=framing;
   set(wrap.querySelector('.tag'),'Wildshard / local spar');
   for(const n of ['next','trial-link'])$(n).hidden=true;
   $('rival').parentElement.hidden=true;
@@ -790,6 +809,11 @@ try{
    wrap.dataset[who+'ViewX']=point.x.toFixed(3);wrap.dataset[who+'ViewY']=point.y.toFixed(3);
   };
   viewport('player',p.x,1.02,p.z);viewport('enemy',enemy.x,Math.min(enemy.height*.60,1.10),enemy.z);
+  if(splitView){
+   const from=point.set(p.x,1.02,p.z).project(camera).x;
+   const to=point.set(p.x+.20,1.02,p.z).project(camera).x;
+   wrap.dataset.worldRightProjection=(to-from).toFixed(6);
+  }
   if(gantry){
    const pose=gantry.step(gantryClock+=dt);
    viewport('cargo',pose.x,(4.09-pose.drop)*GANTRY_HEIGHT_SCALE,GANTRY_Z);
@@ -798,5 +822,6 @@ try{
    wrap.dataset.gantryTriangles=String(gantry.triangles);
   }
   render.render(scene,camera);
+  if(furnaceLight&&key.shadow.map)wrap.dataset.actorShadowMap='ready';
  });
 }catch(e){wrap.dataset.state='error';set(notice,'Forge Yard could not load. WebGL and served assets are required.');console.error(e);}

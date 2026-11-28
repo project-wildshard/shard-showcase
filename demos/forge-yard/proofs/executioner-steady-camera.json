@@ -1,0 +1,57 @@
+{
+  "checks": "continuous right input only; projection is fixed-camera local derivative, not subjective controller feel",
+  "results": [
+    {
+      "name": "desktop",
+      "viewport": [
+        1024,
+        650
+      ],
+      "trustedTouch": false,
+      "camera": "clear",
+      "samples": 13,
+      "minimumWorldRightProjection": -0.023732,
+      "peakCenterSeparationPixels": 231.424,
+      "maximumDeviationDeg": 47.8730629357656
+    },
+    {
+      "name": "desktop",
+      "viewport": [
+        1024,
+        650
+      ],
+      "trustedTouch": false,
+      "camera": "steady",
+      "samples": 21,
+      "minimumWorldRightProjection": 0.032765,
+      "peakCenterSeparationPixels": 421.88800000000003,
+      "maximumDeviationDeg": 46.0175309523224
+    },
+    {
+      "name": "portrait",
+      "viewport": [
+        402,
+        874
+      ],
+      "trustedTouch": true,
+      "camera": "clear",
+      "samples": 16,
+      "minimumWorldRightProjection": -0.03715,
+      "peakCenterSeparationPixels": 174.267,
+      "maximumDeviationDeg": 48.423102419091194
+    },
+    {
+      "name": "portrait",
+      "viewport": [
+        402,
+        874
+      ],
+      "trustedTouch": true,
+      "camera": "steady",
+      "samples": 15,
+      "minimumWorldRightProjection": 0.05861,
+      "peakCenterSeparationPixels": 217.683,
+      "maximumDeviationDeg": 46.54465212384275
+    }
+  ]
+}

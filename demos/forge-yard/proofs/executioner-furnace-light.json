@@ -1,0 +1,81 @@
+{
+  "actualWebGL": true,
+  "sameArenaAndOutfit": true,
+  "production": false,
+  "results": [
+    {
+      "viewport": [
+        1024,
+        650
+      ],
+      "trustedTouch": false,
+      "modes": [
+        {
+          "light": "default",
+          "shadowMap": null,
+          "hero": [
+            0,
+            0.65
+          ],
+          "rival": [
+            0,
+            -0.578
+          ],
+          "windupSeconds": 0.65,
+          "healthAfterPulse": 94
+        },
+        {
+          "light": "furnace",
+          "shadowMap": "ready",
+          "hero": [
+            0,
+            0.65
+          ],
+          "rival": [
+            0,
+            -0.578
+          ],
+          "windupSeconds": 0.6333,
+          "healthAfterPulse": 94
+        }
+      ]
+    },
+    {
+      "viewport": [
+        402,
+        874
+      ],
+      "trustedTouch": true,
+      "modes": [
+        {
+          "light": "default",
+          "shadowMap": null,
+          "hero": [
+            0,
+            0.65
+          ],
+          "rival": [
+            0,
+            -0.578
+          ],
+          "windupSeconds": 0.6333,
+          "healthAfterPulse": 94
+        },
+        {
+          "light": "furnace",
+          "shadowMap": "ready",
+          "hero": [
+            0,
+            0.65
+          ],
+          "rival": [
+            0,
+            -0.578
+          ],
+          "windupSeconds": 0.6667,
+          "healthAfterPulse": 94
+        }
+      ]
+    }
+  ]
+}

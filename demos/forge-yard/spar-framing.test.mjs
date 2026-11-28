@@ -17,3 +17,13 @@ test('optional flank framing stays stable on approach and opens the obstructed s
  assert(Math.abs(reset.yaw*180/Math.PI-63)<.02);
  assert.equal(step(.65,.4,1/60,true).onFlank,false);
 });
+
+test('steady alternate never crosses the world-side sign change',()=>{
+ const step=createSparFraming({steady:true});
+ let last;
+ for(let i=0;i<120;i++){
+  last=step(i<60?2.6:.25,1.2,.016);
+  assert(last.yaw>0&&last.yaw<Math.PI/2);
+ }
+ assert(!last.onFlank);
+});
