@@ -2,7 +2,7 @@ import * as T from '../../forge-yard/node_modules/three/build/three.module.js';
 import {writeFileSync} from 'node:fs';
 // Geometry kept in authoring coordinates: right +X, up +Z, face -Y.
 const meshes=[];
-const palette={steel:[.113,.151,.177,.68,.31],edge:[.26,.30,.32,.76,.28],black:[.041,.052,.056,.23,.68],rust:[.31,.074,.039,.04,.87],seam:[.172,.036,.019,.02,.92],bone:[.53,.50,.395,.36,.38],leather:[.122,.068,.046,.05,.77],gold:[.33,.19,.087,.73,.35],glow:[.04,.24,.28,.26,.34]};
+const palette={steel:[.097,.119,.136,.77,.58],edge:[.195,.225,.242,.72,.45],black:[.041,.052,.056,.23,.68],rust:[.31,.074,.039,.04,.87],seam:[.172,.036,.019,.02,.92],bone:[.54,.49,.38,.34,.49],leather:[.122,.068,.046,.05,.77],gold:[.33,.19,.087,.73,.35],glow:[.04,.24,.28,.26,.34]};
 const A={root:[0,0,0],pelvis:[0,.015,1.04],chest:[0,.005,1.37],neck:[0,.015,1.69],head:[0,0,1.77], upperL:[.255,.014,1.575],foreL:[.352,-.02,1.29],handL:[.396,-.101,1.064],upperR:[-.255,.014,1.575],foreR:[-.34,-.015,1.29],handR:[-.39,-.095,1.059],thighL:[.102,.012,1.04],shinL:[.137,-.035,.635],footL:[.156,.022,.147],thighR:[-.102,.012,1.04],shinR:[-.135,-.035,.635],footR:[-.156,.022,.147],apron:[0,-.138,1.075]};
 function surface(name,bone,mat,nu,nv,p){
  const pts=[],tri=[];
@@ -58,12 +58,17 @@ drape('left folded skirt panel','pelvis','rust',.104,.40,.58,-.039,1.088,.161,.0
 drape('right folded skirt panel','pelvis','seam',.11,.46,.42,-.028,1.092,-.167,-.083);
 drape('back coat hem','pelvis','seam',.202,.40,.35,.11,1.08,0,.05);
 function woolMantle(u,v){
- const q=mix(-2.08,.23,u), pinch=sin(5*Math.PI*u+v*.8), drop=.15+.124*sin(Math.PI*u)**.75;
- return [.013+(.111+.216*v)*sin(q),.035-(.118+.178*v)*cos(q)+.011*v*pinch,1.699-v*drop-.015*v*v*sin(26*u)];
+ // A front fall and shoulder wrap cut from the same continuous surface.
+ // Roll the outer stations back only after clearing the sleeve in front.
+ const curve=sin(Math.PI*u), grain=sin(6*Math.PI*u+v*.4);
+ const x=-.047-.249*u-v*(.024+.047*curve);
+ const y=-.104-.060*curve-.073*v*Math.sin(Math.PI*u*.92)+.076*u**6+.009*grain*v*v;
+ const z=1.689-.074*u-v*(.120+.110*curve)-.011*v*v*sin(20*u);
+ return [x,y,z];
 }
 surface('rust half mantle','chest','rust',46,25,woolMantle);
 surface('bound mantle edge','chest','seam',46,4,(u,v)=>{
- const p=woolMantle(u,.96+.04*v);return [p[0]-.001,p[1]-.003,p[2]+.001];
+ const p=woolMantle(u,.957+.043*v);return [p[0]-.001,p[1]-.003,p[2]+.001];
 });
 surface('crossed leather baldric','chest','leather',10,40,(u,v)=>{
  let x=mix(-.172,.139,v)+(u-.5)*.044,z=mix(1.605,1.153,v)+(u-.5)*.02;return[x,-.143+.38*x*x-.005*sin(Math.PI*u),z];
@@ -80,7 +85,9 @@ for(let j=0;j<(dir===1?3:0);j++){
 // opposite side is a readable silhouette instead of symmetrical bands.
 blob('elbow articulating pad '+s,'fore'+s,'steel',E[0],E[1]-.029,E[2],.06,.061,.073);
 limb('forearm gauntlet '+s,'fore'+s,'leather',E,H,[[0,.046,.05],[.24,.058,.063],[.75,.046,.052],[1,.036,.043]]);
-limb('sculpted bracer '+s,'fore'+s,'steel',E,H,[[.19,.055,.062],[.26,.069,.075],[.64,.06,.064],[.87,.044,.053]],-1.35,1.35);
+limb('pressed main bracer '+s,'fore'+s,'steel',E,H,[[.18,.046,.061],[.29,.067,.077],[.48,.064,.080],[.71,.052,.068],[.80,.044,.058]],-1.46,1.46,36);
+limb('rolled bracer wrist plate '+s,'fore'+s,'steel',E,H,[[.70,.044,.056],[.75,.054,.066],[.83,.052,.063],[.89,.043,.053]],-1.36,1.36,30);
+limb('hand-rubbed bracer bevel '+s,'fore'+s,'edge',E,H,[[.25,.056,.071],[.29,.069,.079],[.32,.067,.080]],-1.35,1.35,30);
 limb('cuff braid '+s,'fore'+s,'gold',E,H,[[.81,.046,.055],[.84,.047,.056],[.87,.045,.054]]);
 blob('glove palm '+s,'hand'+s,'leather',H[0],H[1]-.009,H[2]-.037,.042,.029,.057);
 for(let j=0;j<4;j++){
