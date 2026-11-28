@@ -81,3 +81,9 @@ The defeat variant is opt-in in the local Forge Yard. See
 `executioner-visor-study.blend` retains the same four actions and
 rebuilds the two ceramic shells around a real opening. See the
 [visor rebuild and sampling notes](../../../project/journal/2026-11-28-executioner-visor.md).
+
+### Weighted cowl
+
+`executioner-cowl-study.blend` binds the shaped hood to the existing head,
+neck and chest joints. All earlier clips remain editable. See
+[the cowl rebuild and anchor check](../../../project/journal/2026-11-28-executioner-cowl.md).

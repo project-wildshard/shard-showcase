@@ -29,7 +29,8 @@ try{
   await p.goto(dest.href);
   await p.waitForFunction(()=>['ready','error'].includes(document.querySelector('#yard').dataset.state));
   assert.equal(await p.locator('#yard').getAttribute('data-state'),'ready');
-  const face=dest.searchParams.get('face')==='recessed'?'recessed':null;
+  const variant=dest.searchParams.get('face');
+  const face=['recessed','cowl'].includes(variant)?variant:null;
   assert.equal(await p.locator('#yard').getAttribute('data-face'),face);
   const attack=p.locator('#attack');
   const box=touch?await attack.boundingBox():null;

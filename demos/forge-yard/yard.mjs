@@ -50,7 +50,9 @@ try{
  const costumeModel=costume==='glove'?'glove-finish.glb':costume==='split'?'costume-study.glb':null;
  const stalking=costume==='glove'&&query.get('gait')==='stalk';
  const reactions=stalking&&query.get('reaction')==='play';
- const recessedFace=reactions&&query.get('face')==='recessed';
+ const requestedFace=query.get('face');
+ const faceStyle=reactions&&['recessed','cowl'].includes(requestedFace)?requestedFace:null;
+ const faceModel=faceStyle==='cowl'?'cowl-finish.glb':faceStyle==='recessed'?'visor-finish.glb':'reaction-finish.glb';
  const coast=!spar&&query.get('arena')==='breakwater';
  const shift=!spar&&query.get('trial')==='double-shift';
  const sky=coast?0x496972:0x172b34;
@@ -151,7 +153,7 @@ try{
  const actorBases=[enemyBase,specialistBase,ordnanceBase,foundryBase,terminalBase];
  const manifests=spar?[]:await Promise.all(actorBases.map(path=>fetch(new URL('manifest.json',path)).then(r=>{if(!r.ok)throw Error('Enemy manifest missing');return r.json();})));
  const data={enemyTypes:spar?[{...(stalking?EXECUTIONER_STALK:returning?EXECUTIONER_RETURN:EXECUTIONER),
-  ...(reactions?{model:recessedFace?'visor-finish.glb':'reaction-finish.glb'}:!stalking&&costumeModel?{model:costumeModel}:{}),source:new URL('../executioner-look/',location.href)}]:
+  ...(reactions?{model:faceModel}:!stalking&&costumeModel?{model:costumeModel}:{}),source:new URL('../executioner-look/',location.href)}]:
   manifests.flatMap((d,i)=>d.enemyTypes.map(a=>({...a,source:actorBases[i]})))};
  if(spar){
   document.title='Foundry Executioner | Local Spar';
@@ -160,7 +162,7 @@ try{
   if(costume)wrap.dataset.costume=costume;
   if(stalking)wrap.dataset.gait='stalk';
   if(reactions)wrap.dataset.reactions='authored';
-  if(recessedFace)wrap.dataset.face='recessed';
+  if(faceStyle)wrap.dataset.face=faceStyle;
   set(wrap.querySelector('.tag'),'Wildshard / local spar');
   for(const n of ['next','trial-link'])$(n).hidden=true;
   $('rival').parentElement.hidden=true;

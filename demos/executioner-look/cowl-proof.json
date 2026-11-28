@@ -1,0 +1,325 @@
+{
+  "detailComparison": true,
+  "samples": [
+    "rest",
+    "strike"
+  ],
+  "linkedToActualHead": true,
+  "viewport": [
+    1000,
+    670
+  ],
+  "rows": [
+    {
+      "id": "original",
+      "anchors": [
+        "0.01300,1.71000,0.02369",
+        "-0.04243,1.58416,0.25964"
+      ],
+      "triangles": 45888,
+      "skinnedMeshes": 11,
+      "clipSeconds": 3.0333,
+      "fit": "6.350"
+    },
+    {
+      "id": "candidate",
+      "anchors": [
+        "0.01300,1.71000,0.02369",
+        "-0.04243,1.58416,0.25964"
+      ],
+      "triangles": 47752,
+      "skinnedMeshes": 12,
+      "clipSeconds": 3.0333,
+      "fit": "6.350"
+    }
+  ],
+  "blenderAnchorCheck": {
+    "normalizedWeights": true,
+    "zoneSamples": {
+      "head": 840,
+      "chest": 216
+    },
+    "samples": [
+      {
+        "frame": 1,
+        "headZoneFromHeadM": 5.9001177992104174e-09,
+        "hemFromChestM": 1.1920976401281588e-07,
+        "hemIfHeadDrivenMismatchM": 6.9560805183738614e-09
+      },
+      {
+        "frame": 17,
+        "headZoneFromHeadM": 1.2428321475816144e-07,
+        "hemFromChestM": 1.1020706304594833e-07,
+        "hemIfHeadDrivenMismatchM": 0.024053361001626593
+      },
+      {
+        "frame": 35,
+        "headZoneFromHeadM": 4.338250511448118e-07,
+        "hemFromChestM": 2.1770615456560515e-07,
+        "hemIfHeadDrivenMismatchM": 0.047231648720788215
+      },
+      {
+        "frame": 41,
+        "headZoneFromHeadM": 1.5857942830547507e-07,
+        "hemFromChestM": 1.1438758873618282e-07,
+        "hemIfHeadDrivenMismatchM": 0.04528252069069208
+      },
+      {
+        "frame": 61,
+        "headZoneFromHeadM": 3.3065135447351545e-07,
+        "hemFromChestM": 7.954408441227905e-08,
+        "hemIfHeadDrivenMismatchM": 0.006979322094099834
+      },
+      {
+        "frame": 80,
+        "headZoneFromHeadM": 7.594830415703475e-08,
+        "hemFromChestM": 1.3943012134103782e-07,
+        "hemIfHeadDrivenMismatchM": 0.008691408983518912
+      },
+      {
+        "frame": 91,
+        "headZoneFromHeadM": 5.9001177992104174e-09,
+        "hemFromChestM": 1.1920976401281588e-07,
+        "hemIfHeadDrivenMismatchM": 6.9560805183738614e-09
+      }
+    ]
+  },
+  "bvhNamedPairs": {
+    "strikeReturn": {
+      "baseFlangeAgainstHood": {
+        "frames": 91,
+        "affected": 0,
+        "peak": 0,
+        "all": 0,
+        "atPeak": 1
+      },
+      "raisedCrestAgainstHood": {
+        "frames": 91,
+        "affected": 0,
+        "peak": 0,
+        "all": 0,
+        "atPeak": 1
+      },
+      "rightVambraceAgainstChest": {
+        "frames": 91,
+        "affected": 0,
+        "peak": 0,
+        "all": 0,
+        "atPeak": 1
+      },
+      "leftApronOnLeftTrouser": {
+        "frames": 91,
+        "affected": 0,
+        "peak": 0,
+        "all": 0,
+        "atPeak": 1
+      },
+      "rightApronOnRightTrouser": {
+        "frames": 91,
+        "affected": 0,
+        "peak": 0,
+        "all": 0,
+        "atPeak": 1
+      },
+      "apronTailAgainstOtherTail": {
+        "frames": 91,
+        "affected": 0,
+        "peak": 0,
+        "all": 0,
+        "atPeak": 1
+      },
+      "browAgainstJaw": {
+        "frames": 91,
+        "affected": 0,
+        "peak": 0,
+        "all": 0,
+        "atPeak": 1
+      },
+      "leftSleeveAgainstMantle": {
+        "frames": 91,
+        "affected": 0,
+        "peak": 0,
+        "all": 0,
+        "atPeak": 1
+      }
+    },
+    "stalk": {
+      "baseFlangeAgainstHood": {
+        "frames": 37,
+        "affected": 0,
+        "peak": 0,
+        "all": 0,
+        "atPeak": 1
+      },
+      "raisedCrestAgainstHood": {
+        "frames": 37,
+        "affected": 0,
+        "peak": 0,
+        "all": 0,
+        "atPeak": 1
+      },
+      "rightVambraceAgainstChest": {
+        "frames": 37,
+        "affected": 0,
+        "peak": 0,
+        "all": 0,
+        "atPeak": 1
+      },
+      "leftApronOnLeftTrouser": {
+        "frames": 37,
+        "affected": 0,
+        "peak": 0,
+        "all": 0,
+        "atPeak": 1
+      },
+      "rightApronOnRightTrouser": {
+        "frames": 37,
+        "affected": 0,
+        "peak": 0,
+        "all": 0,
+        "atPeak": 1
+      },
+      "apronTailAgainstOtherTail": {
+        "frames": 37,
+        "affected": 0,
+        "peak": 0,
+        "all": 0,
+        "atPeak": 1
+      },
+      "browAgainstJaw": {
+        "frames": 37,
+        "affected": 0,
+        "peak": 0,
+        "all": 0,
+        "atPeak": 1
+      },
+      "leftSleeveAgainstMantle": {
+        "frames": 37,
+        "affected": 0,
+        "peak": 0,
+        "all": 0,
+        "atPeak": 1
+      }
+    },
+    "hitAndDefeat": [
+      {
+        "baseFlangeAgainstHood": {
+          "frames": 9,
+          "affected": 0,
+          "peak": 0,
+          "all": 0,
+          "atPeak": 1
+        },
+        "raisedCrestAgainstHood": {
+          "frames": 9,
+          "affected": 0,
+          "peak": 0,
+          "all": 0,
+          "atPeak": 1
+        },
+        "rightVambraceAgainstChest": {
+          "frames": 9,
+          "affected": 0,
+          "peak": 0,
+          "all": 0,
+          "atPeak": 1
+        },
+        "leftApronOnLeftTrouser": {
+          "frames": 9,
+          "affected": 0,
+          "peak": 0,
+          "all": 0,
+          "atPeak": 1
+        },
+        "rightApronOnRightTrouser": {
+          "frames": 9,
+          "affected": 0,
+          "peak": 0,
+          "all": 0,
+          "atPeak": 1
+        },
+        "apronTailAgainstOtherTail": {
+          "frames": 9,
+          "affected": 0,
+          "peak": 0,
+          "all": 0,
+          "atPeak": 1
+        },
+        "browAgainstJaw": {
+          "frames": 9,
+          "affected": 0,
+          "peak": 0,
+          "all": 0,
+          "atPeak": 1
+        },
+        "leftSleeveAgainstMantle": {
+          "frames": 9,
+          "affected": 0,
+          "peak": 0,
+          "all": 0,
+          "atPeak": 1
+        }
+      },
+      {
+        "baseFlangeAgainstHood": {
+          "frames": 40,
+          "affected": 0,
+          "peak": 0,
+          "all": 0,
+          "atPeak": 1
+        },
+        "raisedCrestAgainstHood": {
+          "frames": 40,
+          "affected": 0,
+          "peak": 0,
+          "all": 0,
+          "atPeak": 1
+        },
+        "rightVambraceAgainstChest": {
+          "frames": 40,
+          "affected": 0,
+          "peak": 0,
+          "all": 0,
+          "atPeak": 1
+        },
+        "leftApronOnLeftTrouser": {
+          "frames": 40,
+          "affected": 0,
+          "peak": 0,
+          "all": 0,
+          "atPeak": 1
+        },
+        "rightApronOnRightTrouser": {
+          "frames": 40,
+          "affected": 8,
+          "peak": 38,
+          "all": 280,
+          "atPeak": 36
+        },
+        "apronTailAgainstOtherTail": {
+          "frames": 40,
+          "affected": 0,
+          "peak": 0,
+          "all": 0,
+          "atPeak": 1
+        },
+        "browAgainstJaw": {
+          "frames": 40,
+          "affected": 0,
+          "peak": 0,
+          "all": 0,
+          "atPeak": 1
+        },
+        "leftSleeveAgainstMantle": {
+          "frames": 40,
+          "affected": 0,
+          "peak": 0,
+          "all": 0,
+          "atPeak": 1
+        }
+      }
+    ]
+  },
+  "exportBytes": 1336012,
+  "clothSimulation": false
+}
