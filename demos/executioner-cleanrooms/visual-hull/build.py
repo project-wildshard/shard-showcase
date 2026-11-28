@@ -1,7 +1,7 @@
 """Fresh cleanroom visual-hull Executioner. Run Blender --background --python build.py -- /abs/model.glb."""
 import bpy, numpy as np, math, sys
 from pathlib import Path
-from mathutils import Vector
+from mathutils import Matrix, Vector
 from math import sin,cos,pi
 bpy.ops.wm.read_factory_settings(use_empty=True)
 C=bpy.data.collections.new("Forged Warden | measured orthogonal silhouettes");bpy.context.scene.collection.children.link(C)
@@ -219,6 +219,14 @@ for k in (-1,1):
  for i in range(3):
   z=.057+.022*i; y=-.172+i*.031
   tube('Curved instep seam',[(k*.205+x,y,z+.022*(1-(x/.065)**2)) for x in np.linspace(-.062,.062,10)],.0038,black,'foot'+('L' if k==1 else 'R'))
+# The shared motion drives the terminal bone along its positive axis.
+# Rotate only the glove geometry around the wrist pivot so the fingers
+# extend away from the cuff with that motion. The rest rig is unchanged.
+for obj,bone in B:
+ if bone in ('handL','handR'):
+  wrist=Vector(A[bone])
+  obj.matrix_world=Matrix.Translation(wrist) @ Matrix.Rotation(pi,4,'X') @ Matrix.Translation(-wrist) @ obj.matrix_world
+
 def export_preview(output):
  sc=bpy.context.scene
  world=bpy.data.worlds.new('Cool workroom');sc.world=world;world.use_nodes=True

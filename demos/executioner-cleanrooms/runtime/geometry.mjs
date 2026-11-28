@@ -92,11 +92,13 @@ limb('cuff braid '+s,'fore'+s,'gold',E,H,[[.81,.046,.055],[.84,.047,.056],[.87,.
 // Sewn gauntlet: slightly squared palm back, tapered around a diagonal
 // knuckle row, with the thumb swung out from a shallower inside edge.
 rings('gauntlet | sewn palm '+s,'hand'+s,'leather',[
+ [H[0]+dir*.006,H[1]-.008,H[2]-.084,.0006,.0006],
  [H[0]+dir*.006,H[1]-.008,H[2]-.081,.023,.017],
  [H[0]+dir*.004,H[1]-.010,H[2]-.066,.037,.025],
  [H[0],H[1]-.012,H[2]-.041,.040,.026],
  [H[0],H[1]-.007,H[2]-.018,.035,.025],
- [H[0],H[1]-.003,H[2]+.009,.024,.021]]);
+ [H[0],H[1]-.003,H[2]+.009,.024,.021],
+ [H[0],H[1]-.003,H[2]+.011,.0006,.0006]]);
 for(let j=0;j<4;j++){
  const p=[-.029,-.010,.010,.028][j], reach=[.050,.056,.051,.041][j], x=H[0]+dir*p, y=H[1]-.010, z=H[2]-.059+p*.28;
  const a=[x,y,z], b=[x+dir*.002,y-.014,z-reach*.71], c=[x+dir*.004,y-.033,z-reach];
