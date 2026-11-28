@@ -131,12 +131,24 @@ for s in ('L','R'):
  limb("Fitted sleeve", "upper"+s,up,el,sym([(-.17,.063,.066),(0,.096,.093),(.39,.103,.098),(.89,.079,.072),(1.16,.065,.063)]),black)
  limb("Tapered vambrace","fore"+s,el,ha,sym([(-.13,.062,.063),(.12,.087,.081),(.31,.092,.091),(.65,.074,.079),(.94,.059,.059),(1.03,.053,.051)]),steel)
  limb("Leather inner cuff","fore"+s,el,ha,sym([(.80,.06,.06),(.88,.076,.071),(1.06,.063,.059)]),leather,step=.015)
- palm=Vector(ha)+Vector((.018*k,-.005,-.080))
- limb("Articulated glove palm","hand"+s,ha,palm,sym([(-.16,.031,.034),(.22,.053,.042),(.57,.057,.036),(1,.044,.032)]),skin,step=.015)
- for i in range(4):
-  x=(i-1.5)*.022
-  tube("Curled individual glove digit",[(palm.x+x,palm.y-.015,palm.z+.028),(palm.x+x,palm.y-.028,palm.z-.030-.006*(2-abs(i-1.5))),(palm.x+x,palm.y-.054,palm.z-.041)],.0105,skin,'hand'+s)
- tube("Opposed thumb",[(palm.x-.043*k,palm.y-.015,palm.z+.041),(palm.x-.065*k,palm.y-.043,palm.z+.024),(palm.x-.055*k,palm.y-.065,palm.z-.004)],.014,skin,'hand'+s)
+ # A thick base at the thumb tapers to a flatter, oblique knuckle row.
+ # Offset the widest part towards the thumb rather than treating the
+ # entire hand as a ball. Geometry stays on the existing hand bone.
+ palm=Vector(ha)+Vector((.014*k,-.018,-.076))
+ limb("Glove palm | angled knuckle silhouette","hand"+s,ha,palm,
+      [(-.15,-.026,.028,-.027,.031),(.11,-.035,.035,-.036,.035),
+       (.49,-.046,.040,-.041,.036),(.78,-.038,.039,-.034,.028),
+       (1.03,-.034,.035,-.028,.024)],skin,step=.012,rounding=.017)
+ for i,(shift,length,radius) in enumerate(zip((-.031,-.010,.011,.030),(.049,.058,.053,.041),(.010,.010,.0095,.0085))):
+  x=shift*k
+  start=(palm.x+x*.91,palm.y-.014,palm.z+.019+shift*.28)
+  hinge=(palm.x+x,palm.y-.037,palm.z-.013+shift*.28)
+  end=(palm.x+x*1.06,palm.y-.041-length*.31,palm.z-.017-length*.43+shift*.3)
+  tube("Folded glove finger %d"%i,[start,hinge,end],radius,skin,'hand'+s)
+  tube("Dorsal stitch %d"%i,[(x0,y+.009,z) for x0,y,z in (start,hinge)],.0018,leather,'hand'+s)
+ tube("Opposed thumb",[(palm.x-.030*k,palm.y-.006,palm.z+.055),
+      (palm.x-.055*k,palm.y-.033,palm.z+.030),
+      (palm.x-.053*k,palm.y-.059,palm.z+.008)],.0114,skin,'hand'+s)
  th,kn,fo=(A[x+s] for x in ('thigh','shin','foot'))
  limb("Fitted upper leg","thigh"+s,th,kn,sym([(-.17,.078,.083),(.11,.095,.105),(.45,.101,.112),(.87,.077,.086),(1.14,.069,.071)]),black)
  limb("Tapered greave","shin"+s,kn,fo,sym([(-.13,.068,.072),(.12,.078,.087),(.53,.077,.083),(.78,.061,.070),(1.05,.052,.056)]),steel)
