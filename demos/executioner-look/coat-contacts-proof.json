@@ -1,0 +1,389 @@
+{
+  "baseline": {
+    "Executioner Bellows Break": {
+      "frames": 58,
+      "contacts": {
+        "coat_left/trousers_left": [],
+        "coat_left/trousers_right": [],
+        "coat_right/trousers_left": [],
+        "coat_right/trousers_right": [],
+        "rear_left/trousers_left": [],
+        "rear_left/trousers_right": [],
+        "rear_right/trousers_left": [],
+        "rear_right/trousers_right": [],
+        "coat_left/coat_right": [],
+        "rear_left/rear_right": []
+      }
+    },
+    "Executioner Defeat": {
+      "frames": 40,
+      "contacts": {
+        "coat_left/trousers_left": [],
+        "coat_left/trousers_right": [],
+        "coat_right/trousers_left": [],
+        "coat_right/trousers_right": [
+          [
+            33,
+            24
+          ],
+          [
+            34,
+            30
+          ],
+          [
+            35,
+            36
+          ],
+          [
+            36,
+            38
+          ],
+          [
+            37,
+            38
+          ],
+          [
+            38,
+            38
+          ],
+          [
+            39,
+            38
+          ],
+          [
+            40,
+            38
+          ]
+        ],
+        "rear_left/trousers_left": [],
+        "rear_left/trousers_right": [],
+        "rear_right/trousers_left": [],
+        "rear_right/trousers_right": [],
+        "coat_left/coat_right": [],
+        "rear_left/rear_right": []
+      }
+    },
+    "Executioner Hit": {
+      "frames": 9,
+      "contacts": {
+        "coat_left/trousers_left": [],
+        "coat_left/trousers_right": [],
+        "coat_right/trousers_left": [],
+        "coat_right/trousers_right": [],
+        "rear_left/trousers_left": [],
+        "rear_left/trousers_right": [],
+        "rear_right/trousers_left": [],
+        "rear_right/trousers_right": [],
+        "coat_left/coat_right": [],
+        "rear_left/rear_right": []
+      }
+    },
+    "Executioner Planted Strike and Return": {
+      "frames": 91,
+      "contacts": {
+        "coat_left/trousers_left": [],
+        "coat_left/trousers_right": [],
+        "coat_right/trousers_left": [],
+        "coat_right/trousers_right": [],
+        "rear_left/trousers_left": [
+          [
+            39,
+            86
+          ],
+          [
+            40,
+            116
+          ],
+          [
+            41,
+            124
+          ],
+          [
+            42,
+            124
+          ],
+          [
+            43,
+            116
+          ],
+          [
+            44,
+            114
+          ],
+          [
+            45,
+            108
+          ],
+          [
+            46,
+            106
+          ],
+          [
+            47,
+            102
+          ],
+          [
+            48,
+            102
+          ],
+          [
+            49,
+            96
+          ],
+          [
+            50,
+            88
+          ],
+          [
+            51,
+            80
+          ],
+          [
+            52,
+            78
+          ],
+          [
+            53,
+            54
+          ]
+        ],
+        "rear_left/trousers_right": [],
+        "rear_right/trousers_left": [],
+        "rear_right/trousers_right": [],
+        "coat_left/coat_right": [],
+        "rear_left/rear_right": []
+      }
+    },
+    "Executioner Stalk": {
+      "frames": 37,
+      "contacts": {
+        "coat_left/trousers_left": [],
+        "coat_left/trousers_right": [],
+        "coat_right/trousers_left": [],
+        "coat_right/trousers_right": [],
+        "rear_left/trousers_left": [
+          [
+            2,
+            64
+          ],
+          [
+            3,
+            128
+          ],
+          [
+            4,
+            122
+          ],
+          [
+            5,
+            156
+          ],
+          [
+            6,
+            128
+          ],
+          [
+            7,
+            98
+          ]
+        ],
+        "rear_left/trousers_right": [],
+        "rear_right/trousers_left": [],
+        "rear_right/trousers_right": [
+          [
+            21,
+            88
+          ],
+          [
+            22,
+            228
+          ],
+          [
+            23,
+            302
+          ],
+          [
+            24,
+            258
+          ],
+          [
+            25,
+            44
+          ]
+        ],
+        "coat_left/coat_right": [],
+        "rear_left/rear_right": []
+      }
+    },
+    "Executioner Step Turn L": {
+      "frames": 25,
+      "contacts": {
+        "coat_left/trousers_left": [],
+        "coat_left/trousers_right": [],
+        "coat_right/trousers_left": [],
+        "coat_right/trousers_right": [],
+        "rear_left/trousers_left": [],
+        "rear_left/trousers_right": [],
+        "rear_right/trousers_left": [],
+        "rear_right/trousers_right": [],
+        "coat_left/coat_right": [],
+        "rear_left/rear_right": []
+      }
+    },
+    "Executioner Step Turn R": {
+      "frames": 25,
+      "contacts": {
+        "coat_left/trousers_left": [],
+        "coat_left/trousers_right": [],
+        "coat_right/trousers_left": [],
+        "coat_right/trousers_right": [],
+        "rear_left/trousers_left": [],
+        "rear_left/trousers_right": [],
+        "rear_right/trousers_left": [],
+        "rear_right/trousers_right": [],
+        "coat_left/coat_right": [],
+        "rear_left/rear_right": []
+      }
+    }
+  },
+  "oxide": {
+    "Executioner Bellows Break": {
+      "frames": 58,
+      "contacts": {
+        "coat_left/trousers_left": [],
+        "coat_left/trousers_right": [],
+        "coat_right/trousers_left": [],
+        "coat_right/trousers_right": [],
+        "rear_left/trousers_left": [],
+        "rear_left/trousers_right": [],
+        "rear_right/trousers_left": [],
+        "rear_right/trousers_right": [],
+        "coat_left/coat_right": [],
+        "rear_left/rear_right": []
+      }
+    },
+    "Executioner Defeat": {
+      "frames": 40,
+      "contacts": {
+        "coat_left/trousers_left": [],
+        "coat_left/trousers_right": [],
+        "coat_right/trousers_left": [],
+        "coat_right/trousers_right": [
+          [
+            33,
+            16
+          ],
+          [
+            34,
+            30
+          ],
+          [
+            35,
+            34
+          ],
+          [
+            36,
+            34
+          ],
+          [
+            37,
+            34
+          ],
+          [
+            38,
+            34
+          ],
+          [
+            39,
+            34
+          ],
+          [
+            40,
+            34
+          ]
+        ],
+        "rear_left/trousers_left": [],
+        "rear_left/trousers_right": [],
+        "rear_right/trousers_left": [],
+        "rear_right/trousers_right": [],
+        "coat_left/coat_right": [],
+        "rear_left/rear_right": []
+      }
+    },
+    "Executioner Hit": {
+      "frames": 9,
+      "contacts": {
+        "coat_left/trousers_left": [],
+        "coat_left/trousers_right": [],
+        "coat_right/trousers_left": [],
+        "coat_right/trousers_right": [],
+        "rear_left/trousers_left": [],
+        "rear_left/trousers_right": [],
+        "rear_right/trousers_left": [],
+        "rear_right/trousers_right": [],
+        "coat_left/coat_right": [],
+        "rear_left/rear_right": []
+      }
+    },
+    "Executioner Planted Strike and Return": {
+      "frames": 91,
+      "contacts": {
+        "coat_left/trousers_left": [],
+        "coat_left/trousers_right": [],
+        "coat_right/trousers_left": [],
+        "coat_right/trousers_right": [],
+        "rear_left/trousers_left": [],
+        "rear_left/trousers_right": [],
+        "rear_right/trousers_left": [],
+        "rear_right/trousers_right": [],
+        "coat_left/coat_right": [],
+        "rear_left/rear_right": []
+      }
+    },
+    "Executioner Stalk": {
+      "frames": 37,
+      "contacts": {
+        "coat_left/trousers_left": [],
+        "coat_left/trousers_right": [],
+        "coat_right/trousers_left": [],
+        "coat_right/trousers_right": [],
+        "rear_left/trousers_left": [],
+        "rear_left/trousers_right": [],
+        "rear_right/trousers_left": [],
+        "rear_right/trousers_right": [],
+        "coat_left/coat_right": [],
+        "rear_left/rear_right": []
+      }
+    },
+    "Executioner Step Turn L": {
+      "frames": 25,
+      "contacts": {
+        "coat_left/trousers_left": [],
+        "coat_left/trousers_right": [],
+        "coat_right/trousers_left": [],
+        "coat_right/trousers_right": [],
+        "rear_left/trousers_left": [],
+        "rear_left/trousers_right": [],
+        "rear_right/trousers_left": [],
+        "rear_right/trousers_right": [],
+        "coat_left/coat_right": [],
+        "rear_left/rear_right": []
+      }
+    },
+    "Executioner Step Turn R": {
+      "frames": 25,
+      "contacts": {
+        "coat_left/trousers_left": [],
+        "coat_left/trousers_right": [],
+        "coat_right/trousers_left": [],
+        "coat_right/trousers_right": [],
+        "rear_left/trousers_left": [],
+        "rear_left/trousers_right": [],
+        "rear_right/trousers_left": [],
+        "rear_right/trousers_right": [],
+        "coat_left/coat_right": [],
+        "rear_left/rear_right": []
+      }
+    }
+  }
+}

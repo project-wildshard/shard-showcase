@@ -1,0 +1,80 @@
+{
+  "matchedRigCamerasAndPose": true,
+  "actualWebGL": true,
+  "rows": [
+    {
+      "id": "base",
+      "views": [
+        {
+          "name": "close",
+          "frame": 0,
+          "heightPixels": 573.5,
+          "cameraDistance": null,
+          "motionSeconds": 3.0333,
+          "triangles": 49284
+        },
+        {
+          "name": "close",
+          "frame": 44,
+          "heightPixels": 573.5,
+          "cameraDistance": null,
+          "motionSeconds": 3.0333,
+          "triangles": 49284
+        },
+        {
+          "name": "rear",
+          "frame": 44,
+          "heightPixels": 573.3,
+          "cameraDistance": null,
+          "motionSeconds": 3.0333,
+          "triangles": 49284
+        },
+        {
+          "name": "desktop",
+          "frame": 44,
+          "heightPixels": 237,
+          "cameraDistance": "6.350",
+          "motionSeconds": 3.0333,
+          "triangles": 49284
+        }
+      ]
+    },
+    {
+      "id": "oxide",
+      "views": [
+        {
+          "name": "close",
+          "frame": 0,
+          "heightPixels": 573.5,
+          "cameraDistance": null,
+          "motionSeconds": 3.0333,
+          "triangles": 49284
+        },
+        {
+          "name": "close",
+          "frame": 44,
+          "heightPixels": 573.5,
+          "cameraDistance": null,
+          "motionSeconds": 3.0333,
+          "triangles": 49284
+        },
+        {
+          "name": "rear",
+          "frame": 44,
+          "heightPixels": 573.3,
+          "cameraDistance": null,
+          "motionSeconds": 3.0333,
+          "triangles": 49284
+        },
+        {
+          "name": "desktop",
+          "frame": 44,
+          "heightPixels": 237,
+          "cameraDistance": "6.350",
+          "motionSeconds": 3.0333,
+          "triangles": 49284
+        }
+      ]
+    }
+  ]
+}

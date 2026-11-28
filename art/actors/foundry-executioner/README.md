@@ -103,3 +103,9 @@ See [the local build and measurement notes](../../../project/journal/2026-11-28-
 
 `executioner-forge-boots-study.blend` gives the same rig a reinforced toe
 and fitted sole. See [the floor and material export checks](../../../project/journal/2026-11-28-executioner-boots.md).
+
+### Oxide firecoat
+
+`executioner-oxide-coat-study.blend` flares the front and rear woven
+panels without changing the skeleton. See [the garment comparison and local
+test](../../../project/journal/2026-11-28-executioner-coat.md).
