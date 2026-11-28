@@ -56,6 +56,7 @@ try{
  const plantedTurn=faceStyle==='cowl'&&query.get('turn')==='step';
  const faceModel=faceStyle==='cowl'?'cowl-finish.glb':faceStyle==='recessed'?'visor-finish.glb':'reaction-finish.glb';
  const bellows=plantedTurn&&query.get('special')==='bellows';
+ const forgedBoots=bellows&&query.get('boots')==='forge';
  const splitView=plantedTurn&&query.get('frame')==='clear'?createSparFraming():null;
  const coast=!spar&&query.get('arena')==='breakwater';
  const shift=!spar&&query.get('trial')==='double-shift';
@@ -163,7 +164,7 @@ try{
  const actorBases=[enemyBase,specialistBase,ordnanceBase,foundryBase,terminalBase];
  const manifests=spar?[]:await Promise.all(actorBases.map(path=>fetch(new URL('manifest.json',path)).then(r=>{if(!r.ok)throw Error('Enemy manifest missing');return r.json();})));
  const data={enemyTypes:spar?[{...(bellows?EXECUTIONER_BELLOWS:plantedTurn?EXECUTIONER_TURN:stalking?EXECUTIONER_STALK:returning?EXECUTIONER_RETURN:EXECUTIONER),
-  ...(reactions&&!plantedTurn?{model:faceModel}:!stalking&&costumeModel?{model:costumeModel}:{}),source:new URL('../executioner-look/',location.href)}]:
+  ...(forgedBoots?{model:'boots-finish.glb'}:reactions&&!plantedTurn?{model:faceModel}:!stalking&&costumeModel?{model:costumeModel}:{}),source:new URL('../executioner-look/',location.href)}]:
   manifests.flatMap((d,i)=>d.enemyTypes.map(a=>({...a,source:actorBases[i]})))};
  if(spar){
   document.title='Foundry Executioner | Local Spar';
@@ -175,6 +176,7 @@ try{
   if(faceStyle)wrap.dataset.face=faceStyle;
   if(plantedTurn)wrap.dataset.turnStudy='step';
   if(bellows)wrap.dataset.specialStudy='bellows';
+  if(forgedBoots)wrap.dataset.boots='forge';
   if(splitView)wrap.dataset.framing='clear';
   set(wrap.querySelector('.tag'),'Wildshard / local spar');
   for(const n of ['next','trial-link'])$(n).hidden=true;

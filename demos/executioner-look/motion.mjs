@@ -3,7 +3,7 @@ import * as T from 'three';
 export function setupMotionStudy(gltf,stage,render,kind='guard') {
  const returning=kind==='return',strike=kind==='strike'||returning;
  const clip=gltf.animations.find(a=>a.name===(returning?'Executioner Planted Strike and Return':strike?'Executioner Planted Strike':'Executioner Guard Study'));
- const attached=new Set(['Executioner Stalk','Executioner Hit','Executioner Defeat']);
+ const attached=new Set(['Executioner Stalk','Executioner Hit','Executioner Defeat','Executioner Step Turn L','Executioner Step Turn R','Executioner Bellows Break']);
  if(!clip||gltf.animations.some(a=>a!==clip&&(!returning||!attached.has(a.name))))
   throw Error('Wrong motion study clip.');
  const skinned=[];

@@ -19,6 +19,8 @@ try{
   const yard=p.locator('#yard');
   assert.equal(await yard.getAttribute('data-state'),'ready');
   assert.equal(await yard.getAttribute('data-special-study'),'bellows');
+  const boots=u.searchParams.get('boots')==='forge'?'forge':null;
+  assert.equal(await yard.getAttribute('data-boots'),boots);
   const cdp=touch?await p.context().newCDPSession(p):null;
   const tap=async({x,y,width,height})=>{
    const touchPoints=[{x:x+width/2,y:y+height/2}];
@@ -53,7 +55,7 @@ try{
   assert.equal(await yard.getAttribute('data-bellows-count'),'1');
   assert.deepEqual(errors,[]);
   if(mode!=='miss')await p.screenshot({path:`${out}/${mode}.png`});
-  runs.push({viewport:[width,height],trustedTouch:touch,result,health:hp});
+  runs.push({boots:boots??'previous',viewport:[width,height],trustedTouch:touch,result,health:hp});
   await p.close();
  }
  const q=await b.newPage();await q.goto(origin);

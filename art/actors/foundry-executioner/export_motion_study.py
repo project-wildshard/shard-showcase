@@ -16,7 +16,7 @@ for o in weighted:
     mat=o.matrix_world.copy();o.parent=rig;o.matrix_world=mat
     assert all(abs(sum(g.weight for g in v.groups)-1)<.001 for v in o.data.vertices)
 # The physical material constants survive Blender → GLB; no baked texture claims.
-materials={o.active_material for o in art if o.active_material}
+materials={slot.material for o in art for slot in o.material_slots if slot.material}
 for m in materials:
     p=next((node for node in m.node_tree.nodes if node.type=='BSDF_PRINCIPLED'),None)
     if not p:continue

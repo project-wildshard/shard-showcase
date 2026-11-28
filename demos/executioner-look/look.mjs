@@ -71,14 +71,25 @@ try {
  if(guard||strike){
   const handView=strike&&params.get('inspect')==='glove';
   const clothView=params.get('inspect')==='visor-cloth';
+  const bootView=strike&&params.get('inspect')==='boots';
+  const boot=bootView?gltf.scene.getObjectByName('footR'):null;
+  if(bootView&&!boot)throw Error('Missing boot anchor.');
   const visorView=strike&&(params.get('inspect')==='visor'||clothView);
   const head=visorView?gltf.scene.getObjectByName('head'):null;
   if(visorView&&!head)throw Error('Missing visor anchor.');
-  if(handView||visorView){
-   stage.dataset.inspection=visorView?(clothView?'visor-cloth':'visor'):'glove';
+  if(handView||visorView||bootView){
+   stage.dataset.inspection=bootView?'boots':visorView?(clothView?'visor-cloth':'visor'):'glove';
    document.querySelector('nav').hidden=true;
   }
   const renderMotion=()=>{
+   if(bootView){
+    const point=boot.getWorldPosition(new T.Vector3());
+    const target=point.clone().add(new T.Vector3(0,-.012,.077));
+    camera.fov=35;camera.position.copy(target).add(new T.Vector3(.33,.19,.57));
+    camera.lookAt(target);camera.updateProjectionMatrix();camera.updateMatrixWorld();
+    stage.dataset.closeAnchor=point.toArray().map(n=>n.toFixed(5)).join(',');
+    r.render(scene,camera);return;
+   }
    if(visorView){
     const point=head.getWorldPosition(new T.Vector3());
     const target=point.clone().add(clothView?new T.Vector3(-.02,.015,.042):new T.Vector3(0,.106,.072));
@@ -98,7 +109,7 @@ try {
    r.render(scene,camera);
   };
   setupMotionStudy(gltf,stage,renderMotion,motion);
-  if(handView||visorView)window.addEventListener('resize',renderMotion);
+  if(handView||visorView||bootView)window.addEventListener('resize',renderMotion);
  }
  status.textContent=motion==='return'?'Planted strike plus a weighted return to stance. No target or combat.':strike?'Planted air-strike study. Forge camera framing; no target or combat.':
   guard?'Skinned Blender guard study. No combat or locomotion.':'Static pose from the editable Blender model. No gameplay.';

@@ -98,3 +98,8 @@ neck and chest joints. All earlier clips remain editable. See
 `executioner-bellows-study.blend` adds a seventh action on the same rig.
 The alternate spar uses a fixed, readable heat ring and a single release.
 See [the local build and measurement notes](../../../project/journal/2026-11-28-executioner-bellows.md).
+
+### Formed boots
+
+`executioner-forge-boots-study.blend` gives the same rig a reinforced toe
+and fitted sole. See [the floor and material export checks](../../../project/journal/2026-11-28-executioner-boots.md).
