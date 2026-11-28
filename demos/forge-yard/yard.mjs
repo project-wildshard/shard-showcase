@@ -1,3 +1,4 @@
+import {createSparFraming} from './spar-framing.mjs';
 import {EXECUTIONER,EXECUTIONER_RETURN,EXECUTIONER_STALK,EXECUTIONER_TURN,EXECUTIONER_BELLOWS,BELLOWS_BREAK,STALK_STEP,TURN_STEP,bellowsPhase,executionerPhase} from './executioner-spar.mjs';
 import {applyFoundryMaterial} from '../executioner-look/foundry-material.mjs';
 import {SIGNATURE_STRIKES,walkerStrike,walkerStrikePhase} from './walker-strike.mjs';
@@ -55,6 +56,7 @@ try{
  const plantedTurn=faceStyle==='cowl'&&query.get('turn')==='step';
  const faceModel=faceStyle==='cowl'?'cowl-finish.glb':faceStyle==='recessed'?'visor-finish.glb':'reaction-finish.glb';
  const bellows=plantedTurn&&query.get('special')==='bellows';
+ const splitView=plantedTurn&&query.get('frame')==='clear'?createSparFraming():null;
  const coast=!spar&&query.get('arena')==='breakwater';
  const shift=!spar&&query.get('trial')==='double-shift';
  const sky=coast?0x496972:0x172b34;
@@ -173,6 +175,7 @@ try{
   if(faceStyle)wrap.dataset.face=faceStyle;
   if(plantedTurn)wrap.dataset.turnStudy='step';
   if(bellows)wrap.dataset.specialStudy='bellows';
+  if(splitView)wrap.dataset.framing='clear';
   set(wrap.querySelector('.tag'),'Wildshard / local spar');
   for(const n of ['next','trial-link'])$(n).hidden=true;
   $('rival').parentElement.hidden=true;
@@ -768,7 +771,14 @@ try{
   // Frame both rigs without changing the world-relative stick axes.
   const a=cut?1:1-Math.exp(-dt*8),dx=enemy.x-p.x,dz=enemy.z-p.z;
   look.lerp(goal.set(p.x+dx*.46,.91,p.z+dz*.46),a);
-  const fit=duelDistance(look,camera.aspect,[{x:p.x,z:p.z,radius:.59,height:2.14},enemy],cameraRay);
+  const detail=splitView?.(-dx,-dz,dt,cut);
+  const ray=detail?.axis??cameraRay;
+  if(detail){
+   cameraAxis.fromArray(ray);
+   wrap.dataset.framingYaw=detail.yaw.toFixed(4);
+   wrap.dataset.flankView=detail.onFlank?'split':'normal';
+  }
+  const fit=duelDistance(look,camera.aspect,[{x:p.x,z:p.z,radius:.59,height:2.14},enemy],ray);
   cameraDistance=cut?fit:Math.max(fit,cameraDistance+(fit-cameraDistance)*(1-Math.exp(-dt*4)));
   camera.position.copy(look).addScaledVector(cameraAxis,cameraDistance);
   wrap.dataset.cameraDistance=cameraDistance.toFixed(3);

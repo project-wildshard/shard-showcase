@@ -1,0 +1,77 @@
+{
+  "localOnly": true,
+  "sameOptInRivalAndRoute": true,
+  "gameplayRulesUnchanged": true,
+  "results": [
+    {
+      "viewport": [
+        1024,
+        650
+      ],
+      "trustedTouch": false,
+      "rows": [
+        {
+          "camera": "fixed",
+          "separationPixels": 8.192,
+          "hero": [
+            2.607,
+            -0.73
+          ],
+          "rival": [
+            0,
+            -1.97
+          ],
+          "azimuth": 63
+        },
+        {
+          "camera": "adaptive",
+          "separationPixels": 256.512,
+          "hero": [
+            2.683,
+            -0.807
+          ],
+          "rival": [
+            0,
+            -2.002
+          ],
+          "azimuth": 112.00178979217334
+        }
+      ]
+    },
+    {
+      "viewport": [
+        402,
+        874
+      ],
+      "trustedTouch": true,
+      "rows": [
+        {
+          "camera": "fixed",
+          "separationPixels": 58.89300000000001,
+          "hero": [
+            3.22,
+            -0.883
+          ],
+          "rival": [
+            0,
+            -2.002
+          ],
+          "azimuth": 63
+        },
+        {
+          "camera": "adaptive",
+          "separationPixels": 180.9,
+          "hero": [
+            3.067,
+            -0.883
+          ],
+          "rival": [
+            0,
+            -2.018
+          ],
+          "azimuth": 112.00178979217334
+        }
+      ]
+    }
+  ]
+}
