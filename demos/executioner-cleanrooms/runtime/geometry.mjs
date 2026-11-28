@@ -89,13 +89,26 @@ limb('pressed main bracer '+s,'fore'+s,'steel',E,H,[[.18,.046,.061],[.29,.067,.0
 limb('rolled bracer wrist plate '+s,'fore'+s,'steel',E,H,[[.70,.044,.056],[.75,.054,.066],[.83,.052,.063],[.89,.043,.053]],-1.36,1.36,30);
 limb('hand-rubbed bracer bevel '+s,'fore'+s,'edge',E,H,[[.25,.056,.071],[.29,.069,.079],[.32,.067,.080]],-1.35,1.35,30);
 limb('cuff braid '+s,'fore'+s,'gold',E,H,[[.81,.046,.055],[.84,.047,.056],[.87,.045,.054]]);
-blob('glove palm '+s,'hand'+s,'leather',H[0],H[1]-.009,H[2]-.037,.042,.029,.057);
+// Sewn gauntlet: slightly squared palm back, tapered around a diagonal
+// knuckle row, with the thumb swung out from a shallower inside edge.
+rings('gauntlet | sewn palm '+s,'hand'+s,'leather',[
+ [H[0]+dir*.006,H[1]-.008,H[2]-.081,.023,.017],
+ [H[0]+dir*.004,H[1]-.010,H[2]-.066,.037,.025],
+ [H[0],H[1]-.012,H[2]-.041,.040,.026],
+ [H[0],H[1]-.007,H[2]-.018,.035,.025],
+ [H[0],H[1]-.003,H[2]+.009,.024,.021]]);
 for(let j=0;j<4;j++){
- const x=H[0]+(j-1.5)*.018,y=H[1]-.007;
- limb('articulated finger '+s+j,'hand'+s,'leather',[x,y,H[2]-.064],[x-dir*.008,y-.018,H[2]-.124+.006*Math.abs(j-1.4)],[[0,.011,.013],[.34,.01,.012],[.75,.009,.01],[1,.002,.003]],0,TAU,12);
- blob('knuckle shield '+s+j,'hand'+s,'steel',x,y-.021,H[2]-.071,.009,.006,.012);
+ const p=[-.029,-.010,.010,.028][j], reach=[.050,.056,.051,.041][j], x=H[0]+dir*p, y=H[1]-.010, z=H[2]-.059+p*.28;
+ const a=[x,y,z], b=[x+dir*.002,y-.014,z-reach*.71], c=[x+dir*.004,y-.033,z-reach];
+ limb('sewn proximal glove fold '+s+j,'hand'+s,'leather',a,b,[[0,.0095,.012],[.3,.011,.012],[.76,.0105,.011],[1,.009,.010]],0,TAU,14);
+ limb('turned glove fingertip '+s+j,'hand'+s,'leather',b,c,[[0,.009,.010],[.56,.008,.008],[.83,.006,.007],[1,.002,.002]],0,TAU,12);
 }
-limb('abducted thumb '+s,'hand'+s,'leather',[H[0]-dir*.031,H[1]-.008,H[2]-.028],[H[0]-dir*.057,H[1]-.034,H[2]-.079],[[0,.014,.016],[.5,.014,.015],[1,.004,.005]],0,TAU,14);
+surface('stitched dorsal leather saddle '+s,'hand'+s,'black',16,15,(u,v)=>{
+ const q=u*2-1,x=H[0]+dir*q*(.026+.012*sin(Math.PI*v));
+ return [x,H[1]+.013+.004*sin(Math.PI*v)-.013*q*q,H[2]-.014-.059*v+.005*q*v];
+});
+limb('offset opposing thumb '+s,'hand'+s,'leather',[H[0]-dir*.022,H[1]-.015,H[2]-.025],[H[0]-dir*.054,H[1]-.042,H[2]-.065],[[0,.012,.015],[.3,.014,.015],[.73,.012,.012],[1,.008,.008]],0,TAU,16);
+limb('turned thumb pad '+s,'hand'+s,'leather',[H[0]-dir*.054,H[1]-.042,H[2]-.065],[H[0]-dir*.049,H[1]-.061,H[2]-.071],[[0,.009,.010],[.64,.008,.008],[1,.002,.002]],0,TAU,12);
 limb('tailored trousers '+s,'thigh'+s,'black',Q,K,[[0,.081,.086],[.23,.086,.093],[.57,.073,.077],[.92,.057,.064],[1,.054,.059]]);
 limb('tapered thigh steel '+s,'thigh'+s,'steel',Q,K,[[.15,.079,.099],[.24,.089,.11],[.52,.079,.094],[.81,.059,.074]],-1.45,1.45);
 for(const f of [.33,.53])limb('thigh lame rim '+s+f,'thigh'+s,'edge',Q,K,[[f,.08,.102],[f+.013,.081,.104]],-1.23,1.23);
