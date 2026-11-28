@@ -57,8 +57,13 @@ drape('split rust apron','apron','rust',.155,.57,.43,-.137,1.077,.018,-.045);
 drape('left folded skirt panel','pelvis','rust',.104,.40,.58,-.039,1.088,.161,.058);
 drape('right folded skirt panel','pelvis','seam',.11,.46,.42,-.028,1.092,-.167,-.083);
 drape('back coat hem','pelvis','seam',.202,.40,.35,.11,1.08,0,.05);
-surface('rust half mantle','chest','rust',46,25,(u,v)=>{
- const q=mix(-1.9,.23,u);return [.013+(.123+.201*v)*sin(q),.022-(.151+.058*v)*cos(q)+.013*v*cos(29*u),1.688-v*(.175+.084*sin(Math.PI*u))-.017*v*sin(32*u)];
+function woolMantle(u,v){
+ const q=mix(-2.08,.23,u), pinch=sin(5*Math.PI*u+v*.8), drop=.15+.124*sin(Math.PI*u)**.75;
+ return [.013+(.111+.216*v)*sin(q),.035-(.118+.178*v)*cos(q)+.011*v*pinch,1.699-v*drop-.015*v*v*sin(26*u)];
+}
+surface('rust half mantle','chest','rust',46,25,woolMantle);
+surface('bound mantle edge','chest','seam',46,4,(u,v)=>{
+ const p=woolMantle(u,.96+.04*v);return [p[0]-.001,p[1]-.003,p[2]+.001];
 });
 surface('crossed leather baldric','chest','leather',10,40,(u,v)=>{
  let x=mix(-.172,.139,v)+(u-.5)*.044,z=mix(1.605,1.153,v)+(u-.5)*.02;return[x,-.143+.38*x*x-.005*sin(Math.PI*u),z];
@@ -67,10 +72,12 @@ for(const dir of [1,-1]){
 const s=dir>0?'L':'R',U=A['upper'+s],E=A['fore'+s],H=A['hand'+s],Q=A['thigh'+s],K=A['shin'+s],F=A['foot'+s];
 limb('upper sleeve '+s,'upper'+s,'black',U,E,[[0,.051,.06],[.1,.078,.084],[.46,.074,.076],[.87,.059,.063],[1,.055,.059]]);
 limb('slate upper arm defense '+s,'upper'+s,'steel',U,E,[[.23,.074,.086],[.31,.079,.091],[.64,.069,.079],[.85,.053,.064]],-1.35,1.35);
-for(let j=0;j<(dir===1?3:2);j++){
+for(let j=0;j<(dir===1?3:0);j++){
  const x=U[0]+dir*(.025+j*.026),z=U[2]+.043-j*.044,w=.121-j*.01;
- rings('laminated sculpted pauldron '+s+j,'upper'+s,j===0?'edge':'steel',[[x,.023,z-.055,w*.88,.11],[x,.022,z-.046,w,.124],[x-dir*.015,.027,z+.007,w*.93,.101],[x-dir*.025,.029,z+.053,w*.57,.073],[x-dir*.046,.029,z+.071,.019,.029]],-1.63,1.63,38);
+ rings('laminated sculpted pauldron '+s+j,'upper'+s,'steel',[[x,.023,z-.055,w*.88,.11],[x,.022,z-.046,w,.124],[x-dir*.015,.027,z+.007,w*.93,.101],[x-dir*.025,.029,z+.053,w*.57,.073],[x-dir*.046,.029,z+.071,.019,.029]],-1.63,1.63,38);
 }
+// Leave one shoulder weighted by fabric, so the layered steel on the
+// opposite side is a readable silhouette instead of symmetrical bands.
 blob('elbow articulating pad '+s,'fore'+s,'steel',E[0],E[1]-.029,E[2],.06,.061,.073);
 limb('forearm gauntlet '+s,'fore'+s,'leather',E,H,[[0,.046,.05],[.24,.058,.063],[.75,.046,.052],[1,.036,.043]]);
 limb('sculpted bracer '+s,'fore'+s,'steel',E,H,[[.19,.055,.062],[.26,.069,.075],[.64,.06,.064],[.87,.044,.053]],-1.35,1.35);
@@ -97,5 +104,23 @@ rings('burnished toe guard '+s,'foot'+s,'steel',[[F[0],-.055,.046,.06,.117],[F[0
 for (const m of meshes) if (/^hand[LR]$/.test(m.bone)) {
  const [,y,z]=A[m.bone];
  for(let i=0;i<m.vertices.length;i+=3) {m.vertices[i+1]=2*y-m.vertices[i+1];m.vertices[i+2]=2*z-m.vertices[i+2];}
+}
+// Material variation travels with the generated surface; no image or
+// scene-specific lighting is baked. Edge patina and folded cloth dye
+// are distinct fields in the same fixed rest-space coordinate system.
+for (const m of meshes) {
+ const [r,g,b]=palette[m.mat]; const c=[];
+ const wool=m.mat==='rust'||m.mat==='seam';
+ const metal=m.mat==='steel'||m.mat==='edge'||m.mat==='bone'||m.mat==='gold';
+ for(let i=0;i<m.vertices.length;i+=3) {
+   const [x,y,z]=m.vertices.slice(i,i+3);
+   const drift=.56*sin(24*x+7*y-9*z)+.29*sin(19*y+21*z)+.15*sin(49*x-26*y+73*z);
+   const rub=(.5+.5*cos(37*x+29*y-16*z))**7;
+   const heightWear=Math.max(0,1-z/1.15);
+   const f=wool? .83+.20*drift+.13*heightWear : metal? .76+.19*drift+.32*rub : .92+.13*drift;
+   const red=wool? .016*heightWear : metal? .008*rub : 0;
+   c.push(Math.min(1,r*f+red),Math.min(1,g*f),Math.min(1,b*f),1);
+ }
+ m.colors=c;
 }
 writeFileSync(process.argv[2]||'/tmp/runtime-executioner.json',JSON.stringify({palette,anchors:A,meshes}));

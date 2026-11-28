@@ -21,6 +21,9 @@ for key, (r,g,b,metal,rough) in data['palette'].items():
     bs.inputs['Base Color'].default_value=(r,g,b,1)
     bs.inputs['Metallic'].default_value=metal
     bs.inputs['Roughness'].default_value=rough
+    attr=mat.node_tree.nodes.new('ShaderNodeVertexColor')
+    attr.layer_name='RuntimeFinish'
+    mat.node_tree.links.new(attr.outputs['Color'],bs.inputs['Base Color'])
     materials[key]=mat
 bindings=[]
 for spec in data['meshes']:
@@ -30,6 +33,8 @@ for spec in data['meshes']:
     mesh=bpy.data.meshes.new(spec['name'])
     mesh.from_pydata(vertices, [], triangles)
     mesh.update()
+    color=mesh.color_attributes.new(name='RuntimeFinish',type='FLOAT_COLOR',domain='POINT')
+    color.data.foreach_set('color',spec.get('colors',list(materials[spec['mat']].diffuse_color)*len(vertices)))
     for p in mesh.polygons: p.use_smooth=True
     obj=bpy.data.objects.new(spec['name'],mesh)
     collection.objects.link(obj)
