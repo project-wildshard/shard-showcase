@@ -1,0 +1,142 @@
+{
+  "geometry": {
+    "unchangedPrimitives": 69,
+    "directlyPaintedEdges": {
+      "Pauldron raised crest": {
+        "vertexWeights": 843,
+        "overHalf": 79
+      },
+      "Right pauldron | drawn flange": {
+        "vertexWeights": 335,
+        "overHalf": 49
+      }
+    }
+  },
+  "animation": {
+    "identicalAuthoredAnimationKeyData": true,
+    "actionCount": 8,
+    "previousBytes": 1635848,
+    "outputBytes": 1640876,
+    "skinnedMeshNodes": 12
+  },
+  "look": {
+    "sameGLB": true,
+    "matchedPoseCameraAndTriangles": true,
+    "results": {
+      "base": {
+        "plates": 12,
+        "samples": [
+          {
+            "view": "close",
+            "frame": 0,
+            "camera": null,
+            "pose": "-0.25498,0.09100,-0.10200;0.21698,0.09000,0.10400;0.33900,1.20600,0.15200",
+            "triangles": 49447
+          },
+          {
+            "view": "close",
+            "frame": 50,
+            "camera": null,
+            "pose": "-0.25498,0.09100,-0.10200;0.21698,0.09000,0.10400;0.33900,1.18604,0.15200",
+            "triangles": 49447
+          },
+          {
+            "view": "desktop",
+            "frame": 0,
+            "camera": "6.350",
+            "pose": "-0.25498,0.09100,-0.10200;0.21698,0.09000,0.10400;0.33900,1.20600,0.15200",
+            "triangles": 49447
+          },
+          {
+            "view": "desktop",
+            "frame": 50,
+            "camera": "6.350",
+            "pose": "-0.25498,0.09100,-0.10200;0.21698,0.09000,0.10400;0.33900,1.18604,0.15200",
+            "triangles": 49447
+          }
+        ]
+      },
+      "tempered": {
+        "plates": 12,
+        "samples": [
+          {
+            "view": "close",
+            "frame": 0,
+            "camera": null,
+            "pose": "-0.25498,0.09100,-0.10200;0.21698,0.09000,0.10400;0.33900,1.20600,0.15200",
+            "triangles": 49447
+          },
+          {
+            "view": "close",
+            "frame": 50,
+            "camera": null,
+            "pose": "-0.25498,0.09100,-0.10200;0.21698,0.09000,0.10400;0.33900,1.18604,0.15200",
+            "triangles": 49447
+          },
+          {
+            "view": "desktop",
+            "frame": 0,
+            "camera": "6.350",
+            "pose": "-0.25498,0.09100,-0.10200;0.21698,0.09000,0.10400;0.33900,1.20600,0.15200",
+            "triangles": 49447
+          },
+          {
+            "view": "desktop",
+            "frame": 50,
+            "camera": "6.350",
+            "pose": "-0.25498,0.09100,-0.10200;0.21698,0.09000,0.10400;0.33900,1.18604,0.15200",
+            "triangles": 49447
+          }
+        ]
+      }
+    }
+  },
+  "localCombat": {
+    "localOnly": true,
+    "noCheats": true,
+    "results": [
+      {
+        "name": "desktop",
+        "viewport": [
+          1024,
+          650
+        ],
+        "trustedChromiumTouch": false,
+        "forgedLegsChosen": true,
+        "finishedPlates": 12,
+        "authoredRims": 2,
+        "stalkShotMeters": 0.592,
+        "normalGuardWeight": 0.7143,
+        "guardReleasedAtSpecial": true,
+        "approachMeters": 1.84,
+        "standingNormalStrikeHp": 102,
+        "timedSpecialDodgeHp": 102,
+        "defeatHeroHp": 102,
+        "defeatHeadM": 1.06379,
+        "resetEnemyHp": 57,
+        "resetHeroHp": 120
+      },
+      {
+        "name": "portrait",
+        "viewport": [
+          402,
+          874
+        ],
+        "trustedChromiumTouch": true,
+        "forgedLegsChosen": true,
+        "finishedPlates": 12,
+        "authoredRims": 2,
+        "stalkShotMeters": 0.592,
+        "normalGuardWeight": 0.7143,
+        "guardReleasedAtSpecial": true,
+        "approachMeters": 1.84,
+        "standingNormalStrikeHp": 102,
+        "timedSpecialDodgeHp": 102,
+        "defeatHeroHp": 102,
+        "defeatHeadM": 1.06379,
+        "resetEnemyHp": 57,
+        "resetHeroHp": 120
+      }
+    ]
+  }
+}

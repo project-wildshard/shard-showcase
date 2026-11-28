@@ -54,6 +54,6 @@ for o in art:o.select_set(True)
 bpy.context.view_layer.objects.active=rig
 bpy.ops.export_scene.gltf(filepath=str(out),export_format='GLB',use_selection=True,
  export_animations=True,export_animation_mode='ACTIONS',export_frame_range=True,
- export_force_sampling=True,export_def_bones=False,export_rest_position_armature=True)
+ export_force_sampling=True,export_def_bones=False,export_attributes=bool(s.get('executioner_edge_attributes')),export_rest_position_armature=True)
 print(json.dumps({'rigBones':len(rig.data.bones),'weightedMeshes':len(weighted),'bytes':out.stat().st_size,
  'sourceClip':rig.animation_data.action.name,'frames':[s.frame_start,s.frame_end],'playable':False}))

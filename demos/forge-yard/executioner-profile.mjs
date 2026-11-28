@@ -3,7 +3,7 @@
 const defaults=Object.freeze({
  opponent:'executioner',recovery:'step',costume:'glove',gait:'stalk',reaction:'play',
  face:'cowl',turn:'step',special:'bellows',boots:'forge',coat:'oxide',visor:'gill',
- motion:'weighted',shoulder:'draped',lens:'detail',gaze:'lead',cloth:'tailored',guard:'closed',hood:'seamed',legs:'forged',apron:'settled',finish:'tempered',
+ motion:'weighted',shoulder:'draped',lens:'detail',gaze:'lead',cloth:'tailored',guard:'closed',hood:'seamed',legs:'forged',apron:'settled',finish:'tempered',rim:'authored',
 });
 export function executionerProfile(input){
  const q=new URLSearchParams(input);

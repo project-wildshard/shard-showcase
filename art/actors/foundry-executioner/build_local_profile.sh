@@ -37,6 +37,8 @@ run "$work/forged-hip.blend" author_guarded_stalk.py "$work/forged-stalk.blend"
 maybe forged-stalk forged-hip-study
 run "$work/forged-stalk.blend" fit_settled_apron.py "$work/settled-apron.blend"
 glb settled-apron settled-apron-study
+run "$work/settled-apron.blend" author_pauldron_wear.py "$work/authored-rim.blend"
+glb authored-rim authored-rim-study
 if [[ -n $dest ]]; then
     mkdir -p -- "$dest"
     # Never replace an existing editable scene at the requested destination.

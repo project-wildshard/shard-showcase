@@ -70,6 +70,7 @@ try{
  const forgedStalk=seamedHood&&query.get('legs')==='forged';
  const tempered=query.get('finish')==='tempered';
  const settledApron=forgedStalk&&query.get('apron')==='settled';
+ const authoredRim=settledApron&&tempered&&query.get('rim')==='authored';
  const furnaceLight=forgedBoots&&query.get('light')==='furnace';
  const framing=plantedTurn&&['clear','steady'].includes(query.get('frame'))?query.get('frame'):null;
  const detailLens=drapedShoulder&&!framing&&query.get('lens')==='detail';
@@ -197,7 +198,7 @@ try{
  const actorBases=[enemyBase,specialistBase,ordnanceBase,foundryBase,terminalBase];
  const manifests=spar?[]:await Promise.all(actorBases.map(path=>fetch(new URL('manifest.json',path)).then(r=>{if(!r.ok)throw Error('Enemy manifest missing');return r.json();})));
  const data={enemyTypes:spar?[{...(bellows?EXECUTIONER_BELLOWS:plantedTurn?EXECUTIONER_TURN:stalking?EXECUTIONER_STALK:returning?EXECUTIONER_RETURN:EXECUTIONER),
-  ...(forgedBoots?{model:settledApron?'settled-apron-study.glb':forgedStalk?'forged-hip-study.glb':seamedHood?'hoodfold-study.glb':closedGuard?'closed-guard-study.glb':tailoredUnderlayer?'quilt-study.glb':leadingTurn?'lead-turn-study.glb':drapedShoulder?'fitted-mantle-study.glb':heavyBellows?'heavy-bellows-study.glb':gillVisor?'gill-visor-study.glb':oxideCoat?'oxidecoat-study.glb':'boots-finish.glb'}:reactions&&!plantedTurn?{model:faceModel}:!stalking&&costumeModel?{model:costumeModel}:{}),source:new URL('../executioner-look/',location.href)}]:
+  ...(forgedBoots?{model:authoredRim?'authored-rim-study.glb':settledApron?'settled-apron-study.glb':forgedStalk?'forged-hip-study.glb':seamedHood?'hoodfold-study.glb':closedGuard?'closed-guard-study.glb':tailoredUnderlayer?'quilt-study.glb':leadingTurn?'lead-turn-study.glb':drapedShoulder?'fitted-mantle-study.glb':heavyBellows?'heavy-bellows-study.glb':gillVisor?'gill-visor-study.glb':oxideCoat?'oxidecoat-study.glb':'boots-finish.glb'}:reactions&&!plantedTurn?{model:faceModel}:!stalking&&costumeModel?{model:costumeModel}:{}),source:new URL('../executioner-look/',location.href)}]:
   manifests.flatMap((d,i)=>d.enemyTypes.map(a=>({...a,source:actorBases[i]})))};
  if(spar){
   document.title='Foundry Executioner | Local Spar';
@@ -246,16 +247,17 @@ try{
   const a=data.enemyTypes[n];
   const result=loader.loadAsync(new URL(a.model,a.source).href)
    .then(model=>{
-    let finishedPlates=0;
+    let finishedPlates=0,authoredRims=0;
     if(spar)model.scene.traverse(o=>{
      if(!o.isMesh)return;
-     const plate=tempered&&settledApron?temperedPlateFor(o):null;
-     if(plate){o.material=o.material.clone();finishedPlates++;}
+     const plate=tempered&&settledApron?temperedPlateFor(o,authoredRim):null;
+     if(plate){o.material=o.material.clone();finishedPlates++;if(plate.authored)authoredRims++;}
      applyFoundryMaterial(o.material,true,plate);
      o.castShadow=true;o.receiveShadow=true;
      if(o.isSkinnedMesh)o.frustumCulled=false;
     });
     if(settledApron&&tempered)wrap.dataset.finishPlates=String(finishedPlates);
+    if(authoredRim)wrap.dataset.authoredRims=String(authoredRims);
     artists.set(n,model);return model;
    })
    .finally(()=>loadingModels.delete(n));

@@ -37,19 +37,20 @@ try {
  const neutral=clay?new T.MeshStandardMaterial({color:0x888783,roughness:.72,metalness:0}):null;
  const gltf=await new GLTFLoader().loadAsync(source);scene.add(gltf.scene);
  let tris=0;
- const finished=[];
+ const finished=[];let authored=0;
  gltf.scene.traverse(o=>{
   if(!o.isMesh)return;
   if(neutral)o.material=neutral;
   else if(procedural){
-   const plate=params.get('finish')==='tempered'?temperedPlateFor(o):null;
-   if(plate){o.material=o.material.clone();finished.push(o.name);}
+   const plate=params.get('finish')==='tempered'?temperedPlateFor(o,params.get('rim')==='authored'):null;
+   if(plate){o.material=o.material.clone();finished.push(o.name);if(plate.authored)authored++;}
    applyFoundryMaterial(o.material,localized,plate);
   }
   o.castShadow=true;o.receiveShadow=true;
   tris+=(o.geometry.index?.count??o.geometry.attributes.position.count)/3;
  });
  stage.dataset.finishPlates=String(finished.length);
+ stage.dataset.authoredRims=String(authored);
  stage.dataset.finishDebug=finished.join(',');
  const bounds=new T.Box3().setFromObject(gltf.scene), span=bounds.getSize(new T.Vector3());
  if(span.y<1.75||span.y>2.15||!Number.isFinite(tris))throw Error('Unexpected model scale.');

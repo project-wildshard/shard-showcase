@@ -13,6 +13,9 @@ uniform float uFoundryLocalized;
 uniform int uPlateRole;
 uniform vec3 uPlateMin;
 uniform vec3 uPlateSpan;
+#ifdef WSC_AUTHORED_RIM
+varying float vRimWeight;
+#endif
 #endif
 float fHash(vec3 p){
  p=fract(p*vec3(.1031,.1030,.0973));p+=dot(p,p.yxz+33.33);
@@ -38,7 +41,7 @@ export function applyFoundryMaterial(material, localized=false, plate=null) {
  if(material.userData.foundry)return;
  material.userData.foundry=true;
  const family=property(material.name.toLowerCase());
- if(plate)material.defines={...material.defines,TEMPERED_PLATE:1};
+ if(plate)material.defines={...material.defines,TEMPERED_PLATE:1,...(plate.authored?{WSC_AUTHORED_RIM:1}:{})};
  material.onBeforeCompile=shader=>{
   if(plate){
    shader.uniforms.uPlateRole={value:plate.role};
@@ -49,6 +52,10 @@ export function applyFoundryMaterial(material, localized=false, plate=null) {
   shader.uniforms.uFoundryLocalized={value:Number(localized)};
   shader.vertexShader='varying vec3 vFoundryPosition;\n'+shader.vertexShader;
   shader.vertexShader=shader.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\n vFoundryPosition=position;');
+  if(plate?.authored){
+   shader.vertexShader='attribute float _wsc_rim_weight;\nvarying float vRimWeight;\n'+shader.vertexShader;
+   shader.vertexShader=shader.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\n vRimWeight=_wsc_rim_weight;');
+  }
   shader.fragmentShader=substance+shader.fragmentShader;
   shader.fragmentShader=shader.fragmentShader.replace('#include <color_fragment>',`
   #include <color_fragment>
@@ -82,12 +89,20 @@ export function applyFoundryMaterial(material, localized=false, plate=null) {
    else if(uPlateRole==3)rimLine+=.16*plateQ.x;
    float rimGap=uPlateRole==2?rimLine:min(abs(rimLine-.15),abs(rimLine-.89));
    float contact=(1.-smoothstep(.028,.115,rimGap))*(.42+.56*smoothstep(.24,.71,foundryMacro));
+   #ifdef WSC_AUTHORED_RIM
+   // Mask from the real open mesh edge, not the old height approximation.
+   float edgeWear=clamp(vRimWeight,0.,1.);
+   contact=contact*.38+edgeWear*(.85+.15*foundryMacro);
+   #endif
    float broad=smoothstep(.36,.91,plateQ.z)*smoothstep(.19,.74,foundryMacro)*.40;
    oxidePad=(1.-smoothstep(.11,.59,plateQ.z))*smoothstep(.47,.78,foundryMacro);
    burnish=clamp(contact+broad-contact*broad,0.,1.);
    vec3 cooled=vec3(.075,.094,.105);
    vec3 tempered=mix(cooled*mix(.64,1.16,foundryMacro),vec3(.184,.182,.164),burnish*.78);
    diffuseColor.rgb=mix(tempered,vec3(.074,.048,.031),oxidePad*.29);
+   #ifdef WSC_AUTHORED_RIM
+   diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.298,.269,.231),.68*pow(edgeWear,1.18));
+   #endif
    foundryHeight*=.44;
   #endif
   }else if(uFoundryClass<2.5){
@@ -119,6 +134,6 @@ export function applyFoundryMaterial(material, localized=false, plate=null) {
    vec3 fGrad=(dFdx(foundryHeight)*fRx+dFdy(foundryHeight)*fRy)*(.0016*fVisible);
    if(abs(fDet)>1e-12)normal=normalize(abs(fDet)*normal-sign(fDet)*fGrad);`);
  };
- material.customProgramCacheKey=()=>plate?'wsc-foundry-tempered-v1':'wsc-foundry-review-v1';
+ material.customProgramCacheKey=()=>plate?.authored?'wsc-foundry-authored-rim-v1':plate?'wsc-foundry-tempered-v1':'wsc-foundry-review-v1';
  material.needsUpdate=true;
 }
