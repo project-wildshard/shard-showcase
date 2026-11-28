@@ -21,7 +21,10 @@ for m in materials:
     p=next((node for node in m.node_tree.nodes if node.type=='BSDF_PRINCIPLED'),None)
     if not p:continue
     for k in ('Base Color','Normal','Roughness','Metallic'):
-        for link in list(p.inputs[k].links):m.node_tree.links.remove(link)
+        for link in list(p.inputs[k].links):
+            if k=='Base Color' and link.from_node.type=='VERTEX_COLOR' and link.from_node.layer_name=='GloveDye':
+                continue
+            m.node_tree.links.remove(link)
     p.inputs['Base Color'].default_value=m.diffuse_color
 # Bake only rigid attachments' geometry. Keep weighted meshes on the original
 # control cage so the glTF applies skinning in the renderer, not in Blender.

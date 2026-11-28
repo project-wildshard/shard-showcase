@@ -6,7 +6,7 @@ export function setupMotionStudy(gltf,stage,render,kind='guard') {
  if(!clip||gltf.animations.length!==1)throw Error('Wrong motion study clip.');
  const skinned=[];
  gltf.scene.traverse(o=>{if(o.isSkinnedMesh)skinned.push(o);});
- if(![7,9].includes(skinned.length))throw Error('Unexpected skinned garment inventory.');
+ if(![7,9,11].includes(skinned.length))throw Error('Unexpected skinned garment inventory.');
  const wrap=skinned.find(o=>o.name.includes('fireproof_cloth'));
  if(!wrap)throw Error('Weighted mantle missing.');
  const joints=wrap.geometry.attributes.skinIndex, weights=wrap.geometry.attributes.skinWeight;

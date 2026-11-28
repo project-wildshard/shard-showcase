@@ -1,0 +1,105 @@
+{
+  "detailComparison": true,
+  "samples": [
+    "rest",
+    "strike"
+  ],
+  "linkedToActualRightWrist": true,
+  "viewport": [
+    1000,
+    670
+  ],
+  "rows": [
+    {
+      "id": "original",
+      "anchors": [
+        "0.42978,1.043,0.11563",
+        "0.32452,1.31961,0.75133"
+      ],
+      "triangles": 41558,
+      "skinnedMeshes": 9,
+      "clipSeconds": 3.0333,
+      "fit": "6.350"
+    },
+    {
+      "id": "candidate",
+      "anchors": [
+        "0.42978,1.043,0.11563",
+        "0.32452,1.31961,0.75133"
+      ],
+      "triangles": 45798,
+      "skinnedMeshes": 11,
+      "clipSeconds": 3.0333,
+      "fit": "6.350"
+    }
+  ],
+  "blender": {
+    "Sculpted glove | L": {
+      "components": 1,
+      "manifold": true,
+      "dominantWeightVertices": {
+        "hand.L": 482,
+        "finger_0.L": 104,
+        "finger_1.L": 119,
+        "finger_2.L": 102,
+        "finger_3.L": 95,
+        "thumb.L": 140
+      },
+      "maxSampledP99EdgeStretch": 1.572219965385999,
+      "maxObservedStretch": 3.280698705451287,
+      "frames": 91
+    },
+    "Sculpted glove | R": {
+      "components": 1,
+      "manifold": true,
+      "dominantWeightVertices": {
+        "hand.R": 417,
+        "finger_0.R": 105,
+        "finger_1.R": 108,
+        "finger_2.R": 96,
+        "finger_3.R": 91,
+        "thumb.R": 125
+      },
+      "maxSampledP99EdgeStretch": 1.5257679952271528,
+      "maxObservedStretch": 3.543246679878578,
+      "frames": 91
+    }
+  },
+  "initialUnsmoothed": {
+    "Sculpted glove | L": {
+      "components": 1,
+      "manifold": true,
+      "dominantWeightVertices": {
+        "hand.L": 538,
+        "finger_0.L": 225,
+        "finger_1.L": 233,
+        "finger_2.L": 211,
+        "finger_3.L": 164,
+        "thumb.L": 235
+      },
+      "maxSampledP99EdgeStretch": 2.0615712105039874,
+      "maxObservedStretch": 4.76359773499003,
+      "frames": 91
+    },
+    "Sculpted glove | R": {
+      "components": 1,
+      "manifold": true,
+      "dominantWeightVertices": {
+        "hand.R": 471,
+        "finger_0.R": 188,
+        "finger_1.R": 265,
+        "finger_2.R": 266,
+        "finger_3.R": 203,
+        "thumb.R": 211
+      },
+      "maxSampledP99EdgeStretch": 3.831210488170093,
+      "maxObservedStretch": 7.018138611673873,
+      "frames": 91
+    }
+  },
+  "exportBytes": 1157296,
+  "blenderRigBones": 34,
+  "gloveVertexColorAndSkinBothExported": true,
+  "earlierClipUnchanged": true,
+  "reviewOnlyNotLive": true
+}

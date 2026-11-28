@@ -68,7 +68,25 @@ try {
  }
  document.querySelector('nav').addEventListener('click',e=>{if(e.target.tagName==='BUTTON')choose(e.target.value);});
  window.addEventListener('resize',()=>choose(view));choose('desktop');
- if(guard||strike)setupMotionStudy(gltf,stage,()=>r.render(scene,camera),motion);
+ if(guard||strike){
+  const handView=strike&&params.get('inspect')==='glove';
+  if(handView){
+   stage.dataset.inspection='glove';
+   document.querySelector('nav').hidden=true;
+  }
+  const renderMotion=()=>{
+   if(!handView){r.render(scene,camera);return;}
+   const point=new T.Vector3(...stage.dataset.motionMark.split(';').at(-1).split(',').map(Number));
+   const pitch=new T.Vector3(.205,.123,.338);
+   const aim=point.clone().add(new T.Vector3(.015,-.045,.015));
+   camera.fov=32;camera.position.copy(point).add(pitch);camera.lookAt(aim);
+   camera.updateProjectionMatrix();camera.updateMatrixWorld();
+   stage.dataset.closeAnchor=point.toArray().join(',');
+   r.render(scene,camera);
+  };
+  setupMotionStudy(gltf,stage,renderMotion,motion);
+  if(handView)window.addEventListener('resize',renderMotion);
+ }
  status.textContent=motion==='return'?'Planted strike plus a weighted return to stance. No target or combat.':strike?'Planted air-strike study. Forge camera framing; no target or combat.':
   guard?'Skinned Blender guard study. No combat or locomotion.':'Static pose from the editable Blender model. No gameplay.';
  stage.dataset.tone=clay?'clay':localized?'localized':procedural?'procedural':'color';stage.dataset.triangles=String(tris);stage.dataset.modelHeight=span.y.toFixed(3);stage.dataset.state='ready';

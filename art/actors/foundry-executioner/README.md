@@ -52,3 +52,12 @@ Build the variant with `forge_plate.py`; use `verify_forge_plate.py` for
 the sampled hood/plate clearance. All earlier keyframes remain unchanged.
 This source is for the matched look test, not the current local combat
 costume. See the [rebuild notes](../../../project/journal/2026-11-28-executioner-forge-plate.md).
+
+### Connected glove alternative
+
+`executioner-glove-study.blend` is the latest editable look on the forged
+costume. Lower-finger lengths and taper can be changed in `glove_sculpt.py`;
+the script fuses smooth volumes and normalizes the original digit weights
+over the connected palm. The cuffs are unchanged. See [glove fit and browser
+proof](../../../project/journal/2026-11-28-executioner-glove.md) for build
+and opt-in local spar instructions.

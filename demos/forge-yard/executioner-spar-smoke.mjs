@@ -19,8 +19,9 @@ try{
   assert.equal((await state()).state,'ready');
   assert.equal((await state()).spar,'executioner');
   assert.equal((await state()).recovery,returning?'step':'planted');
-  const splitCostume=returning&&dest.searchParams.get('costume')==='split';
-  assert.equal((await state()).costume,splitCostume?'split':undefined);console.error(label,'ready');
+  const variant=dest.searchParams.get('costume');
+  const costume=returning&&['split','glove'].includes(variant)?variant:undefined;
+  assert.equal((await state()).costume,costume);console.error(label,'ready');
   const tap=async id=>{
    const r=await p.locator(id).boundingBox();
    assert(r,`Expected visible ${id}`);
@@ -78,7 +79,7 @@ try{
   assert.equal(done.enemy,'foundry-executioner-study');
   assert.deepEqual(errors,[]);
   reports.push({viewport:[width,height],trustedTouch:touch,plantedOpponent:true,
-   standingDamage:18,dodgeHealth:120,victory:true,costume:splitCostume?'split':'original',sourcePose:returning?'Executioner Planted Strike and Return':'Executioner Planted Strike',camera:'Forge Duel fit, 63-degree local spar axis'});
+   standingDamage:18,dodgeHealth:120,victory:true,costume:costume??'original',sourcePose:returning?'Executioner Planted Strike and Return':'Executioner Planted Strike',camera:'Forge Duel fit, 63-degree local spar axis'});
   await p.close();
  }
  const p=await b.newPage();await p.goto(url);
