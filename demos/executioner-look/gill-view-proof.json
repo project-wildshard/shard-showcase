@@ -1,0 +1,80 @@
+{
+  "matchedRigCamerasAndPose": true,
+  "actualWebGL": true,
+  "rows": [
+    {
+      "id": "base",
+      "views": [
+        {
+          "name": "visor",
+          "frame": 0,
+          "anchor": "0.01300,1.71000,0.02369",
+          "cameraDistance": "6.350",
+          "motionSeconds": 3.0333,
+          "triangles": 49284
+        },
+        {
+          "name": "visor",
+          "frame": 44,
+          "anchor": "-0.04243,1.58416,0.25964",
+          "cameraDistance": "6.350",
+          "motionSeconds": 3.0333,
+          "triangles": 49284
+        },
+        {
+          "name": "close",
+          "frame": 44,
+          "anchor": null,
+          "cameraDistance": null,
+          "motionSeconds": 3.0333,
+          "triangles": 49284
+        },
+        {
+          "name": "desktop",
+          "frame": 44,
+          "anchor": null,
+          "cameraDistance": "6.350",
+          "motionSeconds": 3.0333,
+          "triangles": 49284
+        }
+      ]
+    },
+    {
+      "id": "gill",
+      "views": [
+        {
+          "name": "visor",
+          "frame": 0,
+          "anchor": "0.01300,1.71000,0.02369",
+          "cameraDistance": "6.350",
+          "motionSeconds": 3.0333,
+          "triangles": 49307
+        },
+        {
+          "name": "visor",
+          "frame": 44,
+          "anchor": "-0.04243,1.58416,0.25964",
+          "cameraDistance": "6.350",
+          "motionSeconds": 3.0333,
+          "triangles": 49307
+        },
+        {
+          "name": "close",
+          "frame": 44,
+          "anchor": null,
+          "cameraDistance": null,
+          "motionSeconds": 3.0333,
+          "triangles": 49307
+        },
+        {
+          "name": "desktop",
+          "frame": 44,
+          "anchor": null,
+          "cameraDistance": "6.350",
+          "motionSeconds": 3.0333,
+          "triangles": 49307
+        }
+      ]
+    }
+  ]
+}

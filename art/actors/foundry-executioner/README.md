@@ -109,3 +109,9 @@ and fitted sole. See [the floor and material export checks](../../../project/jou
 `executioner-oxide-coat-study.blend` flares the front and rear woven
 panels without changing the skeleton. See [the garment comparison and local
 test](../../../project/journal/2026-11-28-executioner-coat.md).
+
+### Gilled furnace visor
+
+`executioner-gill-visor-study.blend` uses a fitted enamel brow, a physically
+pierced slate-steel lower mask, and recessed dark backing; the original
+eye slit remains open. See [the rebuild and clearance test](../../../project/journal/2026-11-28-executioner-gill-visor.md).

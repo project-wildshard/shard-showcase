@@ -1,0 +1,165 @@
+{
+  "restSlotRays": [
+    {
+      "x": -0.022,
+      "slots": [
+        [
+          1.7515,
+          1.758,
+          14
+        ],
+        [
+          1.775,
+          1.782,
+          15
+        ],
+        [
+          1.7925,
+          1.796,
+          8
+        ]
+      ]
+    },
+    {
+      "x": 0.046,
+      "slots": [
+        [
+          1.7545,
+          1.761,
+          14
+        ],
+        [
+          1.778,
+          1.7845,
+          14
+        ],
+        [
+          1.795,
+          1.799,
+          9
+        ]
+      ]
+    }
+  ],
+  "actions": {
+    "Executioner Bellows Break": {
+      "frames": 58,
+      "contacts": {
+        "brow/jaw": {
+          "affected": 0,
+          "maxTrianglePairs": 0
+        },
+        "brow/hood": {
+          "affected": 0,
+          "maxTrianglePairs": 0
+        },
+        "jaw/hood": {
+          "affected": 0,
+          "maxTrianglePairs": 0
+        }
+      }
+    },
+    "Executioner Defeat": {
+      "frames": 40,
+      "contacts": {
+        "brow/jaw": {
+          "affected": 0,
+          "maxTrianglePairs": 0
+        },
+        "brow/hood": {
+          "affected": 0,
+          "maxTrianglePairs": 0
+        },
+        "jaw/hood": {
+          "affected": 0,
+          "maxTrianglePairs": 0
+        }
+      }
+    },
+    "Executioner Hit": {
+      "frames": 9,
+      "contacts": {
+        "brow/jaw": {
+          "affected": 0,
+          "maxTrianglePairs": 0
+        },
+        "brow/hood": {
+          "affected": 0,
+          "maxTrianglePairs": 0
+        },
+        "jaw/hood": {
+          "affected": 0,
+          "maxTrianglePairs": 0
+        }
+      }
+    },
+    "Executioner Planted Strike and Return": {
+      "frames": 91,
+      "contacts": {
+        "brow/jaw": {
+          "affected": 0,
+          "maxTrianglePairs": 0
+        },
+        "brow/hood": {
+          "affected": 0,
+          "maxTrianglePairs": 0
+        },
+        "jaw/hood": {
+          "affected": 0,
+          "maxTrianglePairs": 0
+        }
+      }
+    },
+    "Executioner Stalk": {
+      "frames": 37,
+      "contacts": {
+        "brow/jaw": {
+          "affected": 0,
+          "maxTrianglePairs": 0
+        },
+        "brow/hood": {
+          "affected": 0,
+          "maxTrianglePairs": 0
+        },
+        "jaw/hood": {
+          "affected": 0,
+          "maxTrianglePairs": 0
+        }
+      }
+    },
+    "Executioner Step Turn L": {
+      "frames": 25,
+      "contacts": {
+        "brow/jaw": {
+          "affected": 0,
+          "maxTrianglePairs": 0
+        },
+        "brow/hood": {
+          "affected": 0,
+          "maxTrianglePairs": 0
+        },
+        "jaw/hood": {
+          "affected": 0,
+          "maxTrianglePairs": 0
+        }
+      }
+    },
+    "Executioner Step Turn R": {
+      "frames": 25,
+      "contacts": {
+        "brow/jaw": {
+          "affected": 0,
+          "maxTrianglePairs": 0
+        },
+        "brow/hood": {
+          "affected": 0,
+          "maxTrianglePairs": 0
+        },
+        "jaw/hood": {
+          "affected": 0,
+          "maxTrianglePairs": 0
+        }
+      }
+    }
+  }
+}
