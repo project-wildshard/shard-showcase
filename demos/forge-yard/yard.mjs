@@ -59,6 +59,7 @@ try{
  const forgedBoots=bellows&&query.get('boots')==='forge';
  const oxideCoat=forgedBoots&&query.get('coat')==='oxide';
  const gillVisor=oxideCoat&&query.get('visor')==='gill';
+ const heavyBellows=gillVisor&&query.get('motion')==='weighted';
  const furnaceLight=forgedBoots&&query.get('light')==='furnace';
  const framing=plantedTurn&&['clear','steady'].includes(query.get('frame'))?query.get('frame'):null;
  const splitView=framing?createSparFraming({steady:framing==='steady'}):null;
@@ -185,7 +186,7 @@ try{
  const actorBases=[enemyBase,specialistBase,ordnanceBase,foundryBase,terminalBase];
  const manifests=spar?[]:await Promise.all(actorBases.map(path=>fetch(new URL('manifest.json',path)).then(r=>{if(!r.ok)throw Error('Enemy manifest missing');return r.json();})));
  const data={enemyTypes:spar?[{...(bellows?EXECUTIONER_BELLOWS:plantedTurn?EXECUTIONER_TURN:stalking?EXECUTIONER_STALK:returning?EXECUTIONER_RETURN:EXECUTIONER),
-  ...(forgedBoots?{model:gillVisor?'gill-visor-study.glb':oxideCoat?'oxidecoat-study.glb':'boots-finish.glb'}:reactions&&!plantedTurn?{model:faceModel}:!stalking&&costumeModel?{model:costumeModel}:{}),source:new URL('../executioner-look/',location.href)}]:
+  ...(forgedBoots?{model:heavyBellows?'heavy-bellows-study.glb':gillVisor?'gill-visor-study.glb':oxideCoat?'oxidecoat-study.glb':'boots-finish.glb'}:reactions&&!plantedTurn?{model:faceModel}:!stalking&&costumeModel?{model:costumeModel}:{}),source:new URL('../executioner-look/',location.href)}]:
   manifests.flatMap((d,i)=>d.enemyTypes.map(a=>({...a,source:actorBases[i]})))};
  if(spar){
   document.title='Foundry Executioner | Local Spar';
@@ -200,6 +201,7 @@ try{
   if(forgedBoots)wrap.dataset.boots='forge';
   if(oxideCoat)wrap.dataset.coatStudy='oxide';
   if(gillVisor)wrap.dataset.visorStudy='gill';
+  if(heavyBellows)wrap.dataset.bellowsMotion='weighted';
   if(splitView)wrap.dataset.framing=framing;
   set(wrap.querySelector('.tag'),'Wildshard / local spar');
   for(const n of ['next','trial-link'])$(n).hidden=true;

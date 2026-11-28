@@ -115,3 +115,9 @@ test](../../../project/journal/2026-11-28-executioner-coat.md).
 `executioner-gill-visor-study.blend` uses a fitted enamel brow, a physically
 pierced slate-steel lower mask, and recessed dark backing; the original
 eye slit remains open. See [the rebuild and clearance test](../../../project/journal/2026-11-28-executioner-gill-visor.md).
+
+### Weighted Bellows animation
+
+`executioner-weighted-bellows-study.blend` lowers the hips earlier and
+braces one hand while the other gives a clearer cue. See [the matched
+animation and local spar](../../../project/journal/2026-11-28-executioner-weighted-bellows.md).
