@@ -22,7 +22,7 @@ for m in materials:
     if not p:continue
     for k in ('Base Color','Normal','Roughness','Metallic'):
         for link in list(p.inputs[k].links):
-            if k=='Base Color' and link.from_node.type=='VERTEX_COLOR' and link.from_node.layer_name in {'GloveDye','VisorPatina','ShoulderDye'}:
+            if k=='Base Color' and link.from_node.type=='VERTEX_COLOR' and link.from_node.layer_name in {'GloveDye','VisorPatina','ShoulderDye','QuiltDye'}:
                 continue
             m.node_tree.links.remove(link)
     p.inputs['Base Color'].default_value=m.diffuse_color

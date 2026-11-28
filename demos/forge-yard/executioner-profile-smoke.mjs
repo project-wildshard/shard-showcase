@@ -28,6 +28,7 @@ try{
   const selected=await read();
   assert.equal(selected.state,'ready',errors.join('; '));
   assert.equal(selected.gazeStudy,'lead');
+  assert.equal(selected.clothStudy,'tailored');
   assert.equal(selected.lens,'detail');
   assert.equal(selected.shoulderStudy,'draped');
   assert.equal(await health('hero'),120);assert.equal(await health('enemy'),57);

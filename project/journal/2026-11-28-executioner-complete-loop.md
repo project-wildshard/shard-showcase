@@ -1,6 +1,6 @@
 # Foundry Executioner: opening the complete local study
 
-`?study=executioner` activates the current opt-in local build. It does not change default Forge Yard; explicit feature flags can still be used for individual comparisons. The viewer is local only. The Art Catalog shows evidence, not a hosted playable build.
+`?study=executioner` activates the current opt-in local build. It does not change default Forge Yard; explicit feature flags can still be used for individual comparisons. The viewer is local only. To compare earlier cloth, also export the lead-turn Blender file to `demos/executioner-look/lead-turn-study.glb` and add `&cloth=base`. The Art Catalog shows evidence, not a hosted playable build.
 
 From the repository root, build the selected actor from the existing editable source and matching turn script:
 
@@ -9,7 +9,11 @@ A=art/actors/foundry-executioner
 blender -b "$A/executioner-draped-mantle-study.blend" --python-exit-code 1 \
   --python "$A/lead_step_turns.py" -- /tmp/lead-turn.blend
 blender -b /tmp/lead-turn.blend --python-exit-code 1 \
-  --python "$A/export_motion_study.py" -- demos/executioner-look/lead-turn-study.glb
+  --python "$A/tailor_undersuit.py" -- /tmp/executioner-under.blend
+blender -b /tmp/executioner-under.blend --python-exit-code 1 \
+  --python "$A/fit_chest_harness.py" -- /tmp/executioner-tailored.blend
+blender -b /tmp/executioner-tailored.blend --python-exit-code 1 \
+  --python "$A/export_motion_study.py" -- demos/executioner-look/quilt-study.glb
 npm --prefix demos/forge-yard ci
 npm --prefix demos/forge-yard run build
 python -m http.server 5355

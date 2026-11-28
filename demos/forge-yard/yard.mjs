@@ -63,6 +63,7 @@ try{
  const heavyBellows=gillVisor&&query.get('motion')==='weighted';
  const drapedShoulder=heavyBellows&&query.get('shoulder')==='draped';
  const leadingTurn=drapedShoulder&&query.get('gaze')==='lead';
+ const tailoredUnderlayer=leadingTurn&&query.get('cloth')==='tailored';
  const furnaceLight=forgedBoots&&query.get('light')==='furnace';
  const framing=plantedTurn&&['clear','steady'].includes(query.get('frame'))?query.get('frame'):null;
  const detailLens=drapedShoulder&&!framing&&query.get('lens')==='detail';
@@ -190,7 +191,7 @@ try{
  const actorBases=[enemyBase,specialistBase,ordnanceBase,foundryBase,terminalBase];
  const manifests=spar?[]:await Promise.all(actorBases.map(path=>fetch(new URL('manifest.json',path)).then(r=>{if(!r.ok)throw Error('Enemy manifest missing');return r.json();})));
  const data={enemyTypes:spar?[{...(bellows?EXECUTIONER_BELLOWS:plantedTurn?EXECUTIONER_TURN:stalking?EXECUTIONER_STALK:returning?EXECUTIONER_RETURN:EXECUTIONER),
-  ...(forgedBoots?{model:leadingTurn?'lead-turn-study.glb':drapedShoulder?'fitted-mantle-study.glb':heavyBellows?'heavy-bellows-study.glb':gillVisor?'gill-visor-study.glb':oxideCoat?'oxidecoat-study.glb':'boots-finish.glb'}:reactions&&!plantedTurn?{model:faceModel}:!stalking&&costumeModel?{model:costumeModel}:{}),source:new URL('../executioner-look/',location.href)}]:
+  ...(forgedBoots?{model:tailoredUnderlayer?'quilt-study.glb':leadingTurn?'lead-turn-study.glb':drapedShoulder?'fitted-mantle-study.glb':heavyBellows?'heavy-bellows-study.glb':gillVisor?'gill-visor-study.glb':oxideCoat?'oxidecoat-study.glb':'boots-finish.glb'}:reactions&&!plantedTurn?{model:faceModel}:!stalking&&costumeModel?{model:costumeModel}:{}),source:new URL('../executioner-look/',location.href)}]:
   manifests.flatMap((d,i)=>d.enemyTypes.map(a=>({...a,source:actorBases[i]})))};
  if(spar){
   document.title='Foundry Executioner | Local Spar';
@@ -208,6 +209,7 @@ try{
   if(heavyBellows)wrap.dataset.bellowsMotion='weighted';
   if(drapedShoulder)wrap.dataset.shoulderStudy='draped';
   if(leadingTurn)wrap.dataset.gazeStudy='lead';
+  if(tailoredUnderlayer)wrap.dataset.clothStudy='tailored';
   if(detailLens)wrap.dataset.lens='detail';
   if(splitView)wrap.dataset.framing=framing;
   set(wrap.querySelector('.tag'),'Wildshard / local spar');

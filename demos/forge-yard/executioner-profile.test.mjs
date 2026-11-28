@@ -6,6 +6,8 @@ test('the local study expands the selected Executioner without editing explicit 
  const original=new URLSearchParams('?study=executioner&lens=default&frame=steady');
  const active=executionerProfile(original);
  assert.equal(active.get('gaze'),'lead');
+ assert.equal(active.get('cloth'),'tailored');
+ assert.equal(executionerProfile('?study=executioner&cloth=base').get('cloth'),'base');
  assert.equal(active.get('opponent'),'executioner');
  assert.equal(active.get('shoulder'),'draped');
  assert.equal(active.get('special'),'bellows');
