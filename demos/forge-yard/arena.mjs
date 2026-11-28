@@ -1,4 +1,5 @@
 // Original, engine-independent game logic for the local Forge Yard demo.
+import {EXECUTIONER,executionerTouches} from './executioner-spar.mjs';
 import {configuration} from './variants.mjs';
 import {SURGE,surgeAt,surgeTouches} from './breakwater-surge.mjs';
 export const ARENA=10.5;
@@ -102,7 +103,7 @@ function fireSalvo(s,b,p){
 }
 function state(s,b,next){
  b.state=next;b.t=0;
- if(next==='active')b.activeDuration=ACTIVE[b.attack]??.29;
+ if(next==='active')b.activeDuration=b.attack==='executioner'?EXECUTIONER.active:ACTIVE[b.attack]??.29;
  s.events.push({type:'enemy-state',enemy:b.id,state:next,style:b.attack});
 }
 function beginWind(s,b,p,wind=b.windup){
@@ -172,7 +173,7 @@ export function tick(s,seconds,input=[0,0]){
    if(d<=b.reach&&!reachBlocked(b,p)){
      beginWind(s,b,p);continue;
    }
-   if(d>1.15){
+   if(d>1.15&&b.pace>0){
     if(b.state!=='move'){
      state(s,b,'move');
      if(b.variant==='rusher'&&b.rushReady){
@@ -261,6 +262,11 @@ export function tick(s,seconds,input=[0,0]){
      if(gap(p,mark)<radius&&!reachBlocked(mark,p))strikePlayer(s,b);
      s.events.push({type:'split-strike',enemy:b.id,index});
     }
+   }
+   if(b.attack==='executioner'&&!b.dashHit&&b.t+1e-6>=EXECUTIONER.contact){
+    b.dashHit=true;
+    const hit=executionerTouches(b,p)&&!reachBlocked(b,p)&&strikePlayer(s,b,EXECUTIONER.damage);
+    s.events.push({type:'executioner-contact',result:hit?'hit':p.dodge>0?'dodged':'miss'});
    }
    if(b.attack==='recoil'&&b.t<=.32)place(b,b.x-b.lock[0]*3.35*dt,b.z-b.lock[1]*3.35*dt);
    if(b.attack==='salvo'&&b.shots<3&&b.t+1e-6>=b.shots*.28){b.shots++;fireSalvo(s,b,p);}

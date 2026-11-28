@@ -1,0 +1,39 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {create,spawn,press,tick} from './arena.mjs';
+import {EXECUTIONER,executionerPhase,executionerTouches} from './executioner-spar.mjs';
+const step=1/60;
+const run=(s,n,input)=>{for(let i=0;i<n;i++)tick(s,step,input);};
+const setup=()=>{
+ const s=create([EXECUTIONER]),b=spawn(s,0,{x:0,z:0});
+ s.player.z=1.18;run(s,1);
+ return [s,b];
+};
+test('planted strike damages once at the authored frame, not on windup',()=>{
+ const [s,b]=setup();
+ assert.equal(b.state,'windup');
+ while(b.state==='windup')run(s,1);
+ assert.equal(s.player.hp,120);assert.equal(b.state,'active');
+ run(s,11);assert.equal(s.player.hp,120);
+ run(s,1);assert.equal(s.player.hp,102);
+ assert.ok(Math.abs(executionerPhase(b)-40/30)<1e-6);
+ run(s,20);assert.equal(s.player.hp,102);assert.equal(b.state,'recover');
+ const contacts=s.events.filter(e=>e.type==='executioner-contact');
+ assert.deepEqual(contacts,[{type:'executioner-contact',result:'hit'}]);
+});
+test('dodging and leaving the glove disc avoid damage; planted rival does not glide',()=>{
+ for(const dodge of [true,false]){
+  const [s,b]=setup();
+  run(s,74);
+  if(dodge)assert(press(s,'dodge'));
+  run(s,32,dodge?[0,0]:[-1,0]);
+  assert.equal(s.player.hp,120);
+  assert.equal(s.events.find(e=>e.type==='executioner-contact').result,dodge?'dodged':'miss');
+  assert.deepEqual([b.x,b.z],[0,0]);
+ }
+});
+test('locked forearm disc rotates with the opponent',()=>{
+ const p={x:0,z:1.22,r:.36},b={x:0,z:0,lock:[0,1]};
+ assert(executionerTouches(b,p));
+ assert(!executionerTouches({...b,lock:[1,0]},p));
+});

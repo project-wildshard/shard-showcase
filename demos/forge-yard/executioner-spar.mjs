@@ -1,0 +1,22 @@
+// The diagnostic strikes once at Blender frame 41 (animation t=40/30).
+// Use a forgiving glove-centered gameplay disc, not rendered mesh collision.
+export const EXECUTIONER=Object.freeze({
+ id:'foundry-executioner-study',name:'Foundry Executioner',model:'strike-study.glb',
+ attack:'executioner',hp:57,radius:.47,height:1.98,pace:0,
+ windup:34/30,active:12/30,recover:14/30,contact:6/30,damage:18,reach:1.24,
+ rule:'Local spar · close the gap, then read the planted strike.',
+});
+const interval=[
+ ['windup',0,34/30],['active',34/30,46/30],['recover',46/30,60/30]
+];
+export function executionerPhase(b){
+ const span=interval.find(([state])=>state===b.state);
+ if(!span)return 0;
+ const [,first,last]=span;
+ return Math.min(last,first+Math.max(0,b.t));
+}
+export function executionerTouches(b,p){
+ const [u,v]=b.lock;
+ const x=b.x+v*.30+u*.90,z=b.z-u*.30+v*.90;
+ return Math.hypot(p.x-x,p.z-z)<=p.r+.24;
+}

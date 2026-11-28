@@ -1,6 +1,8 @@
+import {EXECUTIONER,executionerPhase} from './executioner-spar.mjs';
+import {applyFoundryMaterial} from '../executioner-look/foundry-material.mjs';
 import {SIGNATURE_STRIKES,walkerStrike,walkerStrikePhase} from './walker-strike.mjs';
 import {beaconThrustWeight,createThrustAlignment} from './thrust-alignment.mjs';
-import {DUEL_CAMERA_AXIS,DUEL_CAMERA_FOV,duelDistance} from './duel-camera.mjs';
+import {DUEL_CAMERA_AXIS,SPAR_CAMERA_AXIS,DUEL_CAMERA_FOV,duelDistance} from './duel-camera.mjs';
 import {createImpactEffects,surfaceCue} from './impact-effects.mjs';
 import {createSurgeFx} from './breakwater-surge-fx.mjs';
 import {SURGE} from './breakwater-surge.mjs';
@@ -41,8 +43,9 @@ try{
  render.setPixelRatio(Math.min(devicePixelRatio,1.5));render.toneMapping=T.ACESFilmicToneMapping;render.toneMappingExposure=1.16;
  wrap.prepend(render.domElement);
  const query=new URL(location.href).searchParams;
- const coast=query.get('arena')==='breakwater';
- const shift=query.get('trial')==='double-shift';
+ const spar=query.get('opponent')==='executioner';
+ const coast=!spar&&query.get('arena')==='breakwater';
+ const shift=!spar&&query.get('trial')==='double-shift';
  const sky=coast?0x496972:0x172b34;
  const scene=new T.Scene(),camera=new T.PerspectiveCamera(DUEL_CAMERA_FOV,1,.09,85);
  scene.background=new T.Color(sky);scene.fog=new T.FogExp2(sky,coast?.028:.036);
@@ -139,8 +142,16 @@ try{
  let noticeUntil=0,salvoFlash=0;
  function say(text,until=1){set(notice,text);noticeUntil=s.time+until;}
  const actorBases=[enemyBase,specialistBase,ordnanceBase,foundryBase,terminalBase];
- const manifests=await Promise.all(actorBases.map(path=>fetch(new URL('manifest.json',path)).then(r=>{if(!r.ok)throw Error('Enemy manifest missing');return r.json();})));
- const data={enemyTypes:manifests.flatMap((d,i)=>d.enemyTypes.map(a=>({...a,source:actorBases[i]})))};
+ const manifests=spar?[]:await Promise.all(actorBases.map(path=>fetch(new URL('manifest.json',path)).then(r=>{if(!r.ok)throw Error('Enemy manifest missing');return r.json();})));
+ const data={enemyTypes:spar?[{...EXECUTIONER,source:new URL('../executioner-look/',location.href)}]:
+  manifests.flatMap((d,i)=>d.enemyTypes.map(a=>({...a,source:actorBases[i]})))};
+ if(spar){
+  document.title='Foundry Executioner | Local Spar';
+  wrap.dataset.spar='executioner';
+  set(wrap.querySelector('.tag'),'Wildshard / local spar');
+  for(const n of ['next','trial-link'])$(n).hidden=true;
+  $('rival').parentElement.hidden=true;
+ }
  const shiftRivals=['WSC-ENM-001','WSC-ENM-002'].map(id=>data.enemyTypes.findIndex(e=>e.id===id));
  if(shift&&shiftRivals.some(n=>n<0))throw Error('Double Shift roster missing');
  let round=0,banked=0;
@@ -159,7 +170,15 @@ try{
   if(loadingModels.has(n))return loadingModels.get(n);
   const a=data.enemyTypes[n];
   const result=loader.loadAsync(new URL(a.model,a.source).href)
-   .then(model=>{artists.set(n,model);return model;})
+   .then(model=>{
+    if(spar)model.scene.traverse(o=>{
+     if(!o.isMesh)return;
+     applyFoundryMaterial(o.material,true);
+     o.castShadow=true;o.receiveShadow=true;
+     if(o.isSkinnedMesh)o.frustumCulled=false;
+    });
+    artists.set(n,model);return model;
+   })
    .finally(()=>loadingModels.delete(n));
   loadingModels.set(n,result);return result;
  }
@@ -232,6 +251,11 @@ try{
   }
   const old=s.weapon;
   s=create(data.enemyTypes,{breakwater:coast});select(s,old);
+  if(spar){
+   s.player.z=.65;who=-1;
+   delete wrap.dataset.contact;wrap.dataset.contactCount='0';
+   wrap.dataset.pose='idle';wrap.dataset.strikeTime='0';
+  }
   if(carryHp!==null)s.player.hp=carryHp;
   heroYaw=face(...s.player.face);heroHit=heroTurn=0;
   effects.clear();previousSlash=null;prevFxPhase='';wrap.dataset.fxPhase='idle';wrap.dataset.fxKind='';
@@ -250,7 +274,11 @@ try{
   delete wrap.dataset.kilnGap;delete wrap.dataset.kilnGuard;
   // The yard owns heading. Keep the articulated motion but discard the baked root swivel.
   if(clips.Turn)clips.Turn=new T.AnimationClip('Turn',clips.Turn.duration,clips.Turn.tracks.filter(t=>!/^root\.(position|quaternion)$/.test(t.name)));
-  actor={group,mixer,weak:g.scene.getObjectByName('weak_socket'),kit:armor,kiln,clips,mode:null,last:null,yaw:face(...enemy.face),turnFor:0,turnCooldown:0};
+  const sparClip=spar?clips['Executioner Planted Strike']:null;
+  if(spar&&(!sparClip||g.animations.length!==1))throw Error('Generate the Executioner strike GLB first.');
+  const sparAction=sparClip?mixer.clipAction(sparClip).play():null;
+  if(sparAction)sparAction.paused=true;
+  actor={group,mixer,sparAction,sparClip,weak:g.scene.getObjectByName('weak_socket'),kit:armor,kiln,clips,mode:null,last:null,yaw:face(...enemy.face),turnFor:0,turnCooldown:0};
   wrap.dataset.enemy=enemy.id;wrap.dataset.outcome='';wrap.dataset.variant=enemy.variant??'';wrap.dataset.variantParts=String(armor?.children.length??0);wrap.dataset.variantCue='';wrap.dataset.counterHit='';delete wrap.dataset.thrustAxes;delete wrap.dataset.thrustGap;
   updateHealth(s.player);$('win').hidden=true;set($('enemy-name'),enemy.name);say(enemy.rule??('Fight: '+enemy.name),1.4);
   if(shift){
@@ -337,6 +365,7 @@ try{
  }
  $('next').onclick=()=>void chooseRival((i+1)%data.enemyTypes.length);
  winNext.onclick=()=>{
+  if(spar){start(i);return;}
   if(!shift){$('next').onclick();return;}
   if(wrap.dataset.outcome==='clear')void advanceShift();
   else restartShift();
@@ -345,7 +374,7 @@ try{
  const first=shift?shiftRivals[0]:0;
  await Promise.all([loadRival(first),loadWeapon('014'),loadWalker()]);
  start(first);
- const look=new T.Vector3(),goal=new T.Vector3(),point=new T.Vector3(),cameraAxis=new T.Vector3(...DUEL_CAMERA_AXIS);
+ const look=new T.Vector3(),goal=new T.Vector3(),point=new T.Vector3(),cameraRay=spar?SPAR_CAMERA_AXIS:DUEL_CAMERA_AXIS, cameraAxis=new T.Vector3(...cameraRay);
  let cameraDistance=0;
  let last=0,accum=0;
  function resize(){const w=wrap.clientWidth,h=wrap.clientHeight;if(!w||!h)return;camera.aspect=w/h;camera.updateProjectionMatrix();render.setSize(w,h,false);}
@@ -360,13 +389,18 @@ try{
   for(;accum>=1/60;accum-=1/60)if(!rivalLoading&&!(shift&&wrap.dataset.outcome))tick(s,1/60,m);
   for(const e of s.events.splice(0)){
    if(e.type==='enemy-state'&&e.state==='windup'){
-    const cue={windmill:'SWEEP · step back',beam:'BEAM · move sideways',pounce:'POUNCE · dodge',charge:'CHARGE · break the line',
+    const cue={executioner:'PLANTED STRIKE · step away or dodge',windmill:'SWEEP · step back',beam:'BEAM · move sideways',pounce:'POUNCE · dodge',charge:'CHARGE · break the line',
      hook:'HOOK · leave the lane',guard:'CORE OPEN · watch the shove',burrow:'SNARE · leave the mark',burst:'BURST · get out of the ring',salvo:'SALVO · step out of the line',lunge:'LUNGE · dodge sideways',mortar:'MORTAR · leave the landing zone',crosscut:'CROSSCUT · step forward or back',vacuum:'INTAKE · leave the pull lane',stilt:'DOUBLE CUT · leave the marks',relay:'LANTERNS · stay in the gap',recoil:'RECOIL · step out of the jet',shutter:'SHUTTERS OPEN · punish the piston',seed:'SEED LINE · step across the marks',harrow:'SWEEP · leave the fan or dodge through',flank:'SIDE STEP · leave your mark'};
     say(cue[enemy.attack],enemy.windReady+.18);
    }
    if(e.type==='enemy-state'&&e.state==='recover'&&wardenOpen(enemy))say('CORE OPEN · strike before it closes',enemy.recover);
    if(e.type==='enemy-state'&&e.state==='recover'&&ramOpen(enemy))say('ARMOR OPEN · counter now',RAM_OPEN_SECONDS);
    if(e.type==='salvo-shot')salvoFlash=.11;
+   if(e.type==='executioner-contact'){
+    wrap.dataset.contact=e.result;
+    wrap.dataset.contactCount=String(+wrap.dataset.contactCount+1);
+    if(e.result!=='hit')say(e.result==='dodged'?'Dodged':'Strike missed',.48);
+   }
    if(e.type==='mortar-impact')say('Mortar impact',.34);
    if(e.type==='shield')blockedHit=true;
    const variation={shield:'Shield reduced your hit',rush:'RUSH · take space',feint:'FEINT · watch the next tell',echo:'ECHO · follow-up coming',pulse:'OVERLOAD · step outside',discharge:'Discharge'};
@@ -384,15 +418,15 @@ try{
     const more=shift&&round<shiftRivals.length-1;
     wrap.dataset.outcome=more?'clear':'win';
     set($('win-title'),shift?(more?'First gate cleared':'Double Shift cleared'):enemy.name+' defeated');
-    set($('win-body'),shift?(more?p.hp+' HP carries into the next fight.':p.hp+' HP left · '+(banked+s.time).toFixed(1)+'s in the arena.'):'Try a different rival or change weapons.');
-    set(winNext,shift?(more?'Open next gate':'Run it back'):'Next rival');
+    set($('win-body'),shift?(more?p.hp+' HP carries into the next fight.':p.hp+' HP left · '+(banked+s.time).toFixed(1)+'s in the arena.'):spar?'Local spar cleared. This study does not have a defeat clip yet.':'Try a different rival or change weapons.');
+    set(winNext,shift?(more?'Open next gate':'Run it back'):spar?'Run it back':'Next rival');
     $('win').hidden=false;
    }
   }
   if(p.hp===0){
    wrap.dataset.outcome='loss';set($('win-title'),'Walker down');
-   set($('win-body'),shift?'Round '+(round+1)+' of 2. A new run starts at the first gate.':'Restart or try another rival.');
-   set(winNext,shift?'Retry trial':'Next rival');$('win').hidden=false;
+   set($('win-body'),shift?'Round '+(round+1)+' of 2. A new run starts at the first gate.':spar?'Restart to try the tell again.':'Restart or try another rival.');
+   set(winNext,shift?'Retry trial':spar?'Retry spar':'Next rival');$('win').hidden=false;
   }
   if(s.time>noticeUntil)set(notice,WEAPONS[s.weapon].name);
   updateHealth(p);
@@ -452,9 +486,19 @@ try{
   actor.turnFor=tracking?Math.max(0,actor.turnFor-dt):0;
   // Never lag the readable, locked attacks behind the simulation.
   if(tracking)actor.yaw+=enemyYawError*(1-Math.exp(-dt*7));
-  else if(locking)actor.yaw=face(...enemy.lock);
+  else if(locking||spar&&enemy.state==='recover')actor.yaw=face(...enemy.lock);
   actor.group.rotation.y=actor.yaw;
-  action(enemy,actor.turnFor?'turn':enemy.state);actor.mixer.update(dt);
+  if(spar){
+   const u=executionerPhase(enemy);
+   if(enemy.state!=='defeat'){
+    // Avoid sampling the exact loop boundary. A completed recovery is held for
+    // the remainder of the state; hit reaction/return locomotion are not yet authored.
+    actor.sparAction.time=Math.min(actor.sparClip.duration-0.0001,u);
+    actor.mixer.update(0);
+   }
+   wrap.dataset.pose=enemy.state;
+   wrap.dataset.strikeTime=actor.sparAction.time.toFixed(3);
+  }else{action(enemy,actor.turnFor?'turn':enemy.state);actor.mixer.update(dt);}
   if(actor.kiln){
    const open=wardenOpen(enemy),k=actor.kiln;
    const target=(open||enemy.state==='defeat') ? .30 : 0;
@@ -484,7 +528,7 @@ try{
    sweepClockGeo.setDrawRange(0,6*Math.ceil(left*64));
    wrap.dataset.sweepRadius=r.toFixed(3);wrap.dataset.sweepRemaining=left.toFixed(3);
   }
-  warningRing.visible=(warn&&radial&&!sweep)||markerAfter;warningPlane.visible=warn&&!radial&&!two&&!fanned&&enemy.attack!=='burrow';
+  warningRing.visible=(warn&&radial&&!sweep)||markerAfter;warningPlane.visible=warn&&!spar&&!radial&&!two&&!fanned&&enemy.attack!=='burrow';
   intakeFan.visible=enemy.life>0&&enemy.attack==='vacuum'&&(warn||enemy.state==='active'&&enemy.t<.42);
   jetFan.visible=warn&&enemy.attack==='recoil';
   for(const o of [intakeFan,jetFan])if(o.visible){
@@ -577,7 +621,7 @@ try{
   // Frame both rigs without changing the world-relative stick axes.
   const a=cut?1:1-Math.exp(-dt*8),dx=enemy.x-p.x,dz=enemy.z-p.z;
   look.lerp(goal.set(p.x+dx*.46,.91,p.z+dz*.46),a);
-  const fit=duelDistance(look,camera.aspect,[{x:p.x,z:p.z,radius:.59,height:2.14},enemy]);
+  const fit=duelDistance(look,camera.aspect,[{x:p.x,z:p.z,radius:.59,height:2.14},enemy],cameraRay);
   cameraDistance=cut?fit:Math.max(fit,cameraDistance+(fit-cameraDistance)*(1-Math.exp(-dt*4)));
   camera.position.copy(look).addScaledVector(cameraAxis,cameraDistance);
   wrap.dataset.cameraDistance=cameraDistance.toFixed(3);
