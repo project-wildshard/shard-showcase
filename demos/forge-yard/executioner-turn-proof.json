@@ -1,0 +1,195 @@
+{
+  "production": false,
+  "localTest": true,
+  "results": [
+    {
+      "name": "right",
+      "viewport": [
+        1024,
+        650
+      ],
+      "trustedTouch": false,
+      "authoredHeadingDeltaDeg": 90.0002104591497,
+      "plantedSpans": [
+        {
+          "samples": 4,
+          "driftM": 0.00016401219466860098
+        },
+        {
+          "samples": 6,
+          "driftM": 0.00018788294228045917
+        }
+      ],
+      "actualRootTravelRadians": 1.48387,
+      "worldRootDidNotMove": true
+    },
+    {
+      "name": "left",
+      "viewport": [
+        1024,
+        650
+      ],
+      "trustedTouch": false,
+      "authoredHeadingDeltaDeg": -90.0002104591497,
+      "plantedSpans": [
+        {
+          "samples": 5,
+          "driftM": 0.00026795522013951757
+        },
+        {
+          "samples": 5,
+          "driftM": 0.0001967231557290303
+        }
+      ],
+      "actualRootTravelRadians": -1.45046,
+      "worldRootDidNotMove": true
+    },
+    {
+      "name": "portrait",
+      "viewport": [
+        402,
+        874
+      ],
+      "trustedTouch": true,
+      "authoredHeadingDeltaDeg": 90.0002104591497,
+      "plantedSpans": [
+        {
+          "samples": 5,
+          "driftM": 0.00022158519806159512
+        },
+        {
+          "samples": 5,
+          "driftM": 0.00019544820285695064
+        }
+      ],
+      "actualRootTravelRadians": 1.45046,
+      "worldRootDidNotMove": true
+    }
+  ],
+  "movementTriggerDeg": 60,
+  "rootTurnSeconds": 0.8,
+  "packedGLBBytes": 1397776,
+  "maxBlenderLegSolveErrorM": {
+    "Executioner Step Turn R": 1.7462991164289067e-06,
+    "Executioner Step Turn L": 2.3124662636262458e-06
+  },
+  "clothing": [
+    {
+      "baseFlangeAgainstHood": {
+        "frames": 25,
+        "affected": 0,
+        "peak": 0,
+        "all": 0,
+        "atPeak": 1
+      },
+      "raisedCrestAgainstHood": {
+        "frames": 25,
+        "affected": 0,
+        "peak": 0,
+        "all": 0,
+        "atPeak": 1
+      },
+      "rightVambraceAgainstChest": {
+        "frames": 25,
+        "affected": 0,
+        "peak": 0,
+        "all": 0,
+        "atPeak": 1
+      },
+      "leftApronOnLeftTrouser": {
+        "frames": 25,
+        "affected": 0,
+        "peak": 0,
+        "all": 0,
+        "atPeak": 1
+      },
+      "rightApronOnRightTrouser": {
+        "frames": 25,
+        "affected": 0,
+        "peak": 0,
+        "all": 0,
+        "atPeak": 1
+      },
+      "apronTailAgainstOtherTail": {
+        "frames": 25,
+        "affected": 0,
+        "peak": 0,
+        "all": 0,
+        "atPeak": 1
+      },
+      "browAgainstJaw": {
+        "frames": 25,
+        "affected": 0,
+        "peak": 0,
+        "all": 0,
+        "atPeak": 1
+      },
+      "leftSleeveAgainstMantle": {
+        "frames": 25,
+        "affected": 0,
+        "peak": 0,
+        "all": 0,
+        "atPeak": 1
+      }
+    },
+    {
+      "baseFlangeAgainstHood": {
+        "frames": 25,
+        "affected": 0,
+        "peak": 0,
+        "all": 0,
+        "atPeak": 1
+      },
+      "raisedCrestAgainstHood": {
+        "frames": 25,
+        "affected": 0,
+        "peak": 0,
+        "all": 0,
+        "atPeak": 1
+      },
+      "rightVambraceAgainstChest": {
+        "frames": 25,
+        "affected": 0,
+        "peak": 0,
+        "all": 0,
+        "atPeak": 1
+      },
+      "leftApronOnLeftTrouser": {
+        "frames": 25,
+        "affected": 0,
+        "peak": 0,
+        "all": 0,
+        "atPeak": 1
+      },
+      "rightApronOnRightTrouser": {
+        "frames": 25,
+        "affected": 0,
+        "peak": 0,
+        "all": 0,
+        "atPeak": 1
+      },
+      "apronTailAgainstOtherTail": {
+        "frames": 25,
+        "affected": 0,
+        "peak": 0,
+        "all": 0,
+        "atPeak": 1
+      },
+      "browAgainstJaw": {
+        "frames": 25,
+        "affected": 0,
+        "peak": 0,
+        "all": 0,
+        "atPeak": 1
+      },
+      "leftSleeveAgainstMantle": {
+        "frames": 25,
+        "affected": 0,
+        "peak": 0,
+        "all": 0,
+        "atPeak": 1
+      }
+    }
+  ],
+  "groundMeasure": "world foot joint, only fully blended samples in the planted spans"
+}

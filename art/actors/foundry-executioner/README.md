@@ -87,3 +87,8 @@ rebuilds the two ceramic shells around a real opening. See the
 `executioner-cowl-study.blend` binds the shaped hood to the existing head,
 neck and chest joints. All earlier clips remain editable. See
 [the cowl rebuild and anchor check](../../../project/journal/2026-11-28-executioner-cowl.md).
+
+### Flank turn alternative
+
+`executioner-turn-study.blend` keeps the same rig and adds two planted
+90° turns. Use the [local flank test and rebuild instructions](../../../project/journal/2026-11-28-executioner-turn.md).

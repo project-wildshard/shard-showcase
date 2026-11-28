@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {create,spawn,press,tick} from './arena.mjs';
-import {EXECUTIONER,EXECUTIONER_RETURN,EXECUTIONER_STALK,executionerPhase,executionerTouches} from './executioner-spar.mjs';
+import {EXECUTIONER,EXECUTIONER_RETURN,EXECUTIONER_STALK,EXECUTIONER_TURN,executionerPhase,executionerTouches} from './executioner-spar.mjs';
 const step=1/60;
 const run=(s,n,input)=>{for(let i=0;i<n;i++)tick(s,step,input);};
 const setup=()=>{
@@ -65,5 +65,18 @@ test('opt-in stalk closes down a stationary target while the planted form waits'
    run(s,12);assert.equal(s.player.hp,102);
    assert.ok(Math.abs(executionerPhase(b)-40/30)<1e-6);
   }
+ }
+});
+
+test('opt-in flank turn rotates 90 degrees in two steps, without translation',()=>{
+ for(const sign of [-1,1]){
+  const s=create([EXECUTIONER_TURN]),b=spawn(s,0,{x:0,z:0});
+  s.player.x=sign*3;s.player.z=.25;
+  run(s,1);assert.equal(b.state,'turn');assert.equal(b.turnSign,sign);
+  run(s,47);assert.equal(b.state,'turn');assert.deepEqual([b.x,b.z],[0,0]);
+  run(s,1);assert.equal(b.state,'idle');assert.deepEqual([b.x,b.z],[0,0]);
+  assert(Math.abs(b.face[0]-sign)<1e-8&&Math.abs(b.face[1])<1e-8);
+  const e=s.events.filter(e=>e.type==='executioner-turn-done');assert.equal(e.length,1);
+  assert.deepEqual(e[0].heading,b.face);
  }
 });

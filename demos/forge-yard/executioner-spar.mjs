@@ -14,6 +14,16 @@ export const EXECUTIONER_STALK=Object.freeze({
  ...EXECUTIONER_RETURN,model:'stalk-finish.glb',pace:.96,
  rule:'Local spar · watch the approach and read the planted strike.',
 });
+export const TURN_STEP=Object.freeze({seconds:24/30,trigger:Math.PI/3,angle:Math.PI/2});
+export const EXECUTIONER_TURN=Object.freeze({
+ ...EXECUTIONER_STALK,model:'turn-finish.glb',turnStep:true,
+});
+export function turnHeading(b){
+ const p=Math.min(1,Math.max(0,b.t/TURN_STEP.seconds));
+ const angle=TURN_STEP.angle*b.turnSign*p*p*(3-2*p);
+ const [x,z]=b.turnFrom,co=Math.cos(angle),si=Math.sin(angle);
+ return [x*co+z*si,z*co-x*si];
+}
 const interval=[
  ['windup',0,34/30],['active',34/30,46/30],['recover',46/30,null]
 ];

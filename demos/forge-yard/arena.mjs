@@ -1,5 +1,5 @@
 // Original, engine-independent game logic for the local Forge Yard demo.
-import {EXECUTIONER,executionerTouches} from './executioner-spar.mjs';
+import {EXECUTIONER,TURN_STEP,turnHeading,executionerTouches} from './executioner-spar.mjs';
 import {configuration} from './variants.mjs';
 import {SURGE,surgeAt,surgeTouches} from './breakwater-surge.mjs';
 export const ARENA=10.5;
@@ -102,6 +102,7 @@ function fireSalvo(s,b,p){
  if(along>0&&along<b.reach+.35&&off<.61&&!reachBlocked(b,p))strikePlayer(s,b);
 }
 function state(s,b,next){
+ if(b.state==='turn'){b.face=turnHeading(b);b.turnDoneFace=[...b.face];}
  b.state=next;b.t=0;
  if(next==='active')b.activeDuration=b.attack==='executioner'?EXECUTIONER.active:ACTIVE[b.attack]??.29;
  s.events.push({type:'enemy-state',enemy:b.id,state:next,style:b.attack});
@@ -168,7 +169,18 @@ export function tick(s,seconds,input=[0,0]){
     s.events.push({type:'pulse',enemy:b.id});
    }
   }
+  if(b.state==='turn'){
+   if(b.t+1e-7>=TURN_STEP.seconds){
+    state(s,b,'idle');s.events.push({type:'executioner-turn-done',heading:b.turnDoneFace});
+   }
+   continue;
+  }
   if(b.state==='idle'||b.state==='move'){
+   const turn=b.turnStep?Math.atan2(aim[0]*b.face[1]-aim[1]*b.face[0],dot(b.face,aim)):0;
+   if(Math.abs(turn)>=TURN_STEP.trigger){
+    b.turnFrom=[...b.face];b.turnSign=Math.sign(turn);
+    state(s,b,'turn');continue;
+   }
    b.face=aim;
    if(d<=b.reach&&!reachBlocked(b,p)){
      beginWind(s,b,p);continue;
