@@ -1,0 +1,145 @@
+{
+  "actualWebGL": true,
+  "production": false,
+  "rows": [
+    {
+      "name": "desktop",
+      "mode": "base",
+      "viewport": [
+        1024,
+        650
+      ],
+      "heightEstimatePixels": 211.74,
+      "cameraDistance": 6.35,
+      "ringNdcExtents": null,
+      "windupSeconds": 0.9667,
+      "hero": [
+        0,
+        0.65
+      ],
+      "opponent": [
+        0,
+        -0.578
+      ],
+      "hpAfterPulse": 94
+    },
+    {
+      "name": "desktop",
+      "mode": "detail",
+      "viewport": [
+        1024,
+        650
+      ],
+      "heightEstimatePixels": 271.94,
+      "cameraDistance": 5.119,
+      "ringNdcExtents": [
+        0.3945,
+        0.7016
+      ],
+      "windupSeconds": 1,
+      "hero": [
+        0,
+        0.65
+      ],
+      "opponent": [
+        0,
+        -0.578
+      ],
+      "hpAfterPulse": 94
+    },
+    {
+      "name": "portrait",
+      "mode": "base",
+      "viewport": [
+        402,
+        874
+      ],
+      "heightEstimatePixels": 218.11,
+      "cameraDistance": 8.322,
+      "ringNdcExtents": null,
+      "windupSeconds": 1,
+      "hero": [
+        0,
+        0.65
+      ],
+      "opponent": [
+        0,
+        -0.578
+      ],
+      "hpAfterPulse": 94
+    },
+    {
+      "name": "portrait",
+      "mode": "detail",
+      "viewport": [
+        402,
+        874
+      ],
+      "heightEstimatePixels": 234.04,
+      "cameraDistance": 8.112,
+      "ringNdcExtents": [
+        0.8517,
+        0.4031
+      ],
+      "windupSeconds": 0.9833,
+      "hero": [
+        0,
+        0.65
+      ],
+      "opponent": [
+        0,
+        -0.578
+      ],
+      "hpAfterPulse": 94
+    }
+  ],
+  "playRoutes": {
+    "production": false,
+    "optional": true,
+    "defaultUnchanged": true,
+    "runs": [
+      {
+        "boots": "forge",
+        "coat": "oxide",
+        "visor": "gill",
+        "motion": "weighted",
+        "shoulder": "draped",
+        "viewport": [
+          1024,
+          650
+        ],
+        "trustedTouch": false,
+        "result": "hit",
+        "health": 94
+      },
+      {
+        "boots": "forge",
+        "coat": "oxide",
+        "visor": "gill",
+        "motion": "weighted",
+        "shoulder": "draped",
+        "viewport": [
+          1024,
+          650
+        ],
+        "trustedTouch": false,
+        "result": "miss",
+        "health": 120
+      },
+      {
+        "boots": "forge",
+        "coat": "oxide",
+        "visor": "gill",
+        "motion": "weighted",
+        "shoulder": "draped",
+        "viewport": [
+          402,
+          874
+        ],
+        "trustedTouch": true,
+        "result": "dodged",
+        "health": 120
+      }
+    ]
+  }
+}

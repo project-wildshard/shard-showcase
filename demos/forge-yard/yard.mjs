@@ -3,7 +3,7 @@ import {EXECUTIONER,EXECUTIONER_RETURN,EXECUTIONER_STALK,EXECUTIONER_TURN,EXECUT
 import {applyFoundryMaterial} from '../executioner-look/foundry-material.mjs';
 import {SIGNATURE_STRIKES,walkerStrike,walkerStrikePhase} from './walker-strike.mjs';
 import {beaconThrustWeight,createThrustAlignment} from './thrust-alignment.mjs';
-import {DUEL_CAMERA_AXIS,SPAR_CAMERA_AXIS,DUEL_CAMERA_FOV,duelDistance} from './duel-camera.mjs';
+import {DUEL_CAMERA_AXIS,SPAR_CAMERA_AXIS,DETAIL_SPAR_AXIS,DUEL_CAMERA_FOV,duelDistance} from './duel-camera.mjs';
 import {createImpactEffects,surfaceCue} from './impact-effects.mjs';
 import {createSurgeFx} from './breakwater-surge-fx.mjs';
 import {SURGE} from './breakwater-surge.mjs';
@@ -63,6 +63,7 @@ try{
  const drapedShoulder=heavyBellows&&query.get('shoulder')==='draped';
  const furnaceLight=forgedBoots&&query.get('light')==='furnace';
  const framing=plantedTurn&&['clear','steady'].includes(query.get('frame'))?query.get('frame'):null;
+ const detailLens=drapedShoulder&&!framing&&query.get('lens')==='detail';
  const splitView=framing?createSparFraming({steady:framing==='steady'}):null;
  const coast=!spar&&query.get('arena')==='breakwater';
  const shift=!spar&&query.get('trial')==='double-shift';
@@ -204,6 +205,7 @@ try{
   if(gillVisor)wrap.dataset.visorStudy='gill';
   if(heavyBellows)wrap.dataset.bellowsMotion='weighted';
   if(drapedShoulder)wrap.dataset.shoulderStudy='draped';
+  if(detailLens)wrap.dataset.lens='detail';
   if(splitView)wrap.dataset.framing=framing;
   set(wrap.querySelector('.tag'),'Wildshard / local spar');
   for(const n of ['next','trial-link'])$(n).hidden=true;
@@ -465,7 +467,7 @@ try{
  const first=shift?shiftRivals[0]:0;
  await Promise.all([loadRival(first),loadWeapon('014'),loadWalker()]);
  start(first);
- const look=new T.Vector3(),goal=new T.Vector3(),point=new T.Vector3(),cameraRay=spar?SPAR_CAMERA_AXIS:DUEL_CAMERA_AXIS, cameraAxis=new T.Vector3(...cameraRay);
+ const look=new T.Vector3(),goal=new T.Vector3(),point=new T.Vector3(),cameraRay=detailLens?DETAIL_SPAR_AXIS:spar?SPAR_CAMERA_AXIS:DUEL_CAMERA_AXIS, cameraAxis=new T.Vector3(...cameraRay);
  let cameraDistance=0;
  let last=0,accum=0;
  function resize(){const w=wrap.clientWidth,h=wrap.clientHeight;if(!w||!h)return;camera.aspect=w/h;camera.updateProjectionMatrix();render.setSize(w,h,false);}
@@ -807,7 +809,9 @@ try{
    wrap.dataset.framingYaw=detail.yaw.toFixed(4);
    wrap.dataset.flankView=detail.onFlank?'split':'normal';
   }
-  const fit=duelDistance(look,camera.aspect,[{x:p.x,z:p.z,radius:.59,height:2.14},enemy],ray);
+  const mark=detailLens?(enemy.bellows&&enemy.mark?enemy.mark:{x:enemy.x+enemy.face[0]*BELLOWS_BREAK.offset,z:enemy.z+enemy.face[1]*BELLOWS_BREAK.offset}):null;
+  const fit=duelDistance(look,camera.aspect,[{x:p.x,z:p.z,radius:.59,height:2.14},enemy],ray,
+    detailLens?{minimum:4.85,mark,radius:BELLOWS_BREAK.radius}:undefined);
   cameraDistance=cut?fit:Math.max(fit,cameraDistance+(fit-cameraDistance)*(1-Math.exp(-dt*4)));
   camera.position.copy(look).addScaledVector(cameraAxis,cameraDistance);
   wrap.dataset.cameraDistance=cameraDistance.toFixed(3);
@@ -817,6 +821,19 @@ try{
    wrap.dataset[who+'ViewX']=point.x.toFixed(3);wrap.dataset[who+'ViewY']=point.y.toFixed(3);
   };
   viewport('player',p.x,1.02,p.z);viewport('enemy',enemy.x,Math.min(enemy.height*.60,1.10),enemy.z);
+  if(drapedShoulder){
+   const bottom=point.set(enemy.x,.02,enemy.z).project(camera).y;
+   const top=point.set(enemy.x,enemy.height,enemy.z).project(camera).y;
+   wrap.dataset.enemyModelHeightPx=(Math.abs(top-bottom)*wrap.clientHeight*.5).toFixed(2);
+   if(mark){
+    let width=0,height=0;
+    for(let j=0;j<32;j++){const t=j/32*Math.PI*2;
+     point.set(mark.x+BELLOWS_BREAK.radius*Math.cos(t),.025,mark.z+BELLOWS_BREAK.radius*Math.sin(t)).project(camera);
+     width=Math.max(width,Math.abs(point.x));height=Math.max(height,Math.abs(point.y));
+    }
+    wrap.dataset.ringFraming=[width.toFixed(4),height.toFixed(4)].join(',');
+   }
+  }
   if(splitView){
    const from=point.set(p.x,1.02,p.z).project(camera).x;
    const to=point.set(p.x+.20,1.02,p.z).project(camera).x;
