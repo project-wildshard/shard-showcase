@@ -11,6 +11,8 @@ test('the local study expands the selected Executioner without editing explicit 
  assert.equal(active.get('hood'),'seamed');
  assert.equal(active.get('legs'),'forged');
  assert.equal(active.get('apron'),'settled');
+ assert.equal(active.get('finish'),'tempered');
+ assert.equal(executionerProfile('?study=executioner&finish=base').get('finish'),'base');
  assert.equal(executionerProfile('?study=executioner&apron=base').get('apron'),'base');
  assert.equal(executionerProfile('?study=executioner&legs=base').get('legs'),'base');
  assert.equal(executionerProfile('?study=executioner&hood=base').get('hood'),'base');

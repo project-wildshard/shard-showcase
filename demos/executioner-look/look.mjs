@@ -1,3 +1,4 @@
+import {temperedPlateFor} from './tempered-plate.mjs';
 import * as T from 'three';
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
 import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
@@ -35,7 +36,21 @@ try {
  const procedural=!clay&&(localized||params.get('tone')==='procedural');
  const neutral=clay?new T.MeshStandardMaterial({color:0x888783,roughness:.72,metalness:0}):null;
  const gltf=await new GLTFLoader().loadAsync(source);scene.add(gltf.scene);
- let tris=0;gltf.scene.traverse(o=>{if(o.isMesh){if(neutral)o.material=neutral;else if(procedural)applyFoundryMaterial(o.material,localized);o.castShadow=true;o.receiveShadow=true;tris+=(o.geometry.index?.count??o.geometry.attributes.position.count)/3;}});
+ let tris=0;
+ const finished=[];
+ gltf.scene.traverse(o=>{
+  if(!o.isMesh)return;
+  if(neutral)o.material=neutral;
+  else if(procedural){
+   const plate=params.get('finish')==='tempered'?temperedPlateFor(o):null;
+   if(plate){o.material=o.material.clone();finished.push(o.name);}
+   applyFoundryMaterial(o.material,localized,plate);
+  }
+  o.castShadow=true;o.receiveShadow=true;
+  tris+=(o.geometry.index?.count??o.geometry.attributes.position.count)/3;
+ });
+ stage.dataset.finishPlates=String(finished.length);
+ stage.dataset.finishDebug=finished.join(',');
  const bounds=new T.Box3().setFromObject(gltf.scene), span=bounds.getSize(new T.Vector3());
  if(span.y<1.75||span.y>2.15||!Number.isFinite(tris))throw Error('Unexpected model scale.');
  const camera=new T.PerspectiveCamera(39,1,.1,100);

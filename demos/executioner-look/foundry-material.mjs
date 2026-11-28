@@ -9,6 +9,11 @@ const substance=`
 varying vec3 vFoundryPosition;
 uniform float uFoundryClass;
 uniform float uFoundryLocalized;
+#ifdef TEMPERED_PLATE
+uniform int uPlateRole;
+uniform vec3 uPlateMin;
+uniform vec3 uPlateSpan;
+#endif
 float fHash(vec3 p){
  p=fract(p*vec3(.1031,.1030,.0973));p+=dot(p,p.yxz+33.33);
  return fract((p.x+p.y)*p.z);
@@ -29,11 +34,17 @@ float fScale(vec3 p){
  return .53*coarse+.28*fNoise(p*35.2)+.19*grain;
 }
 `;
-export function applyFoundryMaterial(material, localized=false) {
+export function applyFoundryMaterial(material, localized=false, plate=null) {
  if(material.userData.foundry)return;
  material.userData.foundry=true;
  const family=property(material.name.toLowerCase());
+ if(plate)material.defines={...material.defines,TEMPERED_PLATE:1};
  material.onBeforeCompile=shader=>{
+  if(plate){
+   shader.uniforms.uPlateRole={value:plate.role};
+   shader.uniforms.uPlateMin={value:plate.min};
+   shader.uniforms.uPlateSpan={value:plate.span};
+  }
   shader.uniforms.uFoundryClass={value:family};
   shader.uniforms.uFoundryLocalized={value:Number(localized)};
   shader.vertexShader='varying vec3 vFoundryPosition;\n'+shader.vertexShader;
@@ -44,6 +55,9 @@ export function applyFoundryMaterial(material, localized=false) {
   vec3 foundryPoint=vFoundryPosition;
   float foundryBody=fScale(foundryPoint),foundryMacro=fNoise(foundryPoint*5.7);
   float foundryHeight=fNoise(foundryPoint*223.);
+  #ifdef TEMPERED_PLATE
+  float burnish=0.,oxidePad=0.;
+  #endif
   if(uFoundryClass<.5){
    float woven=fWeave(foundryPoint);
    diffuseColor.rgb *= .67+foundryBody*.48+woven*.11;
@@ -58,6 +72,24 @@ export function applyFoundryMaterial(material, localized=false) {
    diffuseColor.rgb=mix(diffuseColor.rgb*mix(.68+.68*foundryBody,.90+.22*foundryBody,uFoundryLocalized),
                        vec3(.132,.058,.027),mix(oxide*.65,localizedOxide*.54,uFoundryLocalized));
    foundryHeight*=mix(.70,.16+.34*distributed,uFoundryLocalized);
+  #ifdef TEMPERED_PLATE
+   vec3 plateQ=clamp((foundryPoint-uPlateMin)/uPlateSpan,0.,1.);
+   float rimLine=plateQ.y;
+   // Curved abrasion across the shoulder lips and leg rims; a much
+   // broader, incomplete burnish on the cuirass keel.
+   if(uPlateRole==1)rimLine+=.22*plateQ.x-.06*plateQ.z;
+   else if(uPlateRole==2)rimLine=abs(plateQ.x-.59-.19*(plateQ.y-.5));
+   else if(uPlateRole==3)rimLine+=.16*plateQ.x;
+   float rimGap=uPlateRole==2?rimLine:min(abs(rimLine-.15),abs(rimLine-.89));
+   float contact=(1.-smoothstep(.028,.115,rimGap))*(.42+.56*smoothstep(.24,.71,foundryMacro));
+   float broad=smoothstep(.36,.91,plateQ.z)*smoothstep(.19,.74,foundryMacro)*.40;
+   oxidePad=(1.-smoothstep(.11,.59,plateQ.z))*smoothstep(.47,.78,foundryMacro);
+   burnish=clamp(contact+broad-contact*broad,0.,1.);
+   vec3 cooled=vec3(.075,.094,.105);
+   vec3 tempered=mix(cooled*mix(.64,1.16,foundryMacro),vec3(.184,.182,.164),burnish*.78);
+   diffuseColor.rgb=mix(tempered,vec3(.074,.048,.031),oxidePad*.29);
+   foundryHeight*=.44;
+  #endif
   }else if(uFoundryClass<2.5){
    float pore=fNoise(foundryPoint*165.);
    diffuseColor.rgb *= .59+.87*foundryBody+.17*pore;
@@ -69,7 +101,15 @@ export function applyFoundryMaterial(material, localized=false) {
   }`);
   shader.fragmentShader=shader.fragmentShader.replace('#include <roughnessmap_fragment>',`
    #include <roughnessmap_fragment>
-   roughnessFactor=clamp(roughnessFactor+(foundryBody-.48)*(uFoundryClass<1.5?.54:.32),.23,.96);`);
+   roughnessFactor=clamp(roughnessFactor+(foundryBody-.48)*(uFoundryClass<1.5?.54:.32),.23,.96);
+   #ifdef TEMPERED_PLATE
+   roughnessFactor=clamp(.59-.32*burnish+.16*oxidePad+(foundryBody-.48)*.14,.26,.73);
+   #endif
+  `);
+  if(plate)shader.fragmentShader=shader.fragmentShader.replace('#include <metalnessmap_fragment>',`
+   #include <metalnessmap_fragment>
+   metalnessFactor=clamp(.78+.14*burnish-.26*oxidePad,.44,.93);
+  `);
   shader.fragmentShader=shader.fragmentShader.replace('#include <normal_fragment_maps>',`
    #include <normal_fragment_maps>
    vec3 fQx=dFdx(-vViewPosition),fQy=dFdy(-vViewPosition);
@@ -79,6 +119,6 @@ export function applyFoundryMaterial(material, localized=false) {
    vec3 fGrad=(dFdx(foundryHeight)*fRx+dFdy(foundryHeight)*fRy)*(.0016*fVisible);
    if(abs(fDet)>1e-12)normal=normalize(abs(fDet)*normal-sign(fDet)*fGrad);`);
  };
- material.customProgramCacheKey=()=>'wsc-foundry-review-v1';
+ material.customProgramCacheKey=()=>plate?'wsc-foundry-tempered-v1':'wsc-foundry-review-v1';
  material.needsUpdate=true;
 }

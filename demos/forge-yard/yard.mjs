@@ -1,3 +1,4 @@
+import {temperedPlateFor} from '../executioner-look/tempered-plate.mjs';
 import {executionerProfile,guardBlendNext} from './executioner-profile.mjs';
 import {createSparFraming} from './spar-framing.mjs';
 import {EXECUTIONER,EXECUTIONER_RETURN,EXECUTIONER_STALK,EXECUTIONER_TURN,EXECUTIONER_BELLOWS,BELLOWS_BREAK,STALK_STEP,TURN_STEP,bellowsPhase,executionerPhase} from './executioner-spar.mjs';
@@ -67,6 +68,7 @@ try{
  const closedGuard=tailoredUnderlayer&&query.get('guard')==='closed';
  const seamedHood=closedGuard&&query.get('hood')==='seamed';
  const forgedStalk=seamedHood&&query.get('legs')==='forged';
+ const tempered=query.get('finish')==='tempered';
  const settledApron=forgedStalk&&query.get('apron')==='settled';
  const furnaceLight=forgedBoots&&query.get('light')==='furnace';
  const framing=plantedTurn&&['clear','steady'].includes(query.get('frame'))?query.get('frame'):null;
@@ -218,6 +220,7 @@ try{
   if(seamedHood)wrap.dataset.hoodStudy='seamed';
   if(forgedStalk)wrap.dataset.legStudy='forged';
   if(settledApron)wrap.dataset.apronStudy='settled';
+  if(settledApron&&tempered)wrap.dataset.finishStudy='tempered';
   if(detailLens)wrap.dataset.lens='detail';
   if(splitView)wrap.dataset.framing=framing;
   set(wrap.querySelector('.tag'),'Wildshard / local spar');
@@ -243,12 +246,16 @@ try{
   const a=data.enemyTypes[n];
   const result=loader.loadAsync(new URL(a.model,a.source).href)
    .then(model=>{
+    let finishedPlates=0;
     if(spar)model.scene.traverse(o=>{
      if(!o.isMesh)return;
-     applyFoundryMaterial(o.material,true);
+     const plate=tempered&&settledApron?temperedPlateFor(o):null;
+     if(plate){o.material=o.material.clone();finishedPlates++;}
+     applyFoundryMaterial(o.material,true,plate);
      o.castShadow=true;o.receiveShadow=true;
      if(o.isSkinnedMesh)o.frustumCulled=false;
     });
+    if(settledApron&&tempered)wrap.dataset.finishPlates=String(finishedPlates);
     artists.set(n,model);return model;
    })
    .finally(()=>loadingModels.delete(n));
