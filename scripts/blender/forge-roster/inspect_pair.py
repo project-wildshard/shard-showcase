@@ -1,7 +1,7 @@
 """Render the exact exported weapon meshes in a neutral, unanimated studio."""
 from pathlib import Path
-import bpy,sys
-from mathutils import Vector
+import bpy,math,sys
+from mathutils import Matrix,Vector
 
 root=Path(__file__).resolve().parents[3]
 output=Path(sys.argv[sys.argv.index('--')+1])
@@ -13,9 +13,12 @@ for i,id in enumerate(ids):
     bpy.ops.import_scene.gltf(filepath=str(root/'art/weapons/forge-roster'/f'{id}.glb'))
     for obj in set(bpy.data.objects)-seen:
         if obj.parent is None:
-            obj.location.x+=(i-(len(ids)-1)*.5)*1.18
-            # Angle the tools independently to show the hollow bell and the trailing barb.
-            obj.rotation_euler.z=-.17 if id=='028' else -.61
+            # Present the originally flat Blender build along world Z, then yaw
+            # the bell further so the pocket behind its lip is visible.
+            turn=Matrix.Rotation(.20 if id=='028' else -.72,4,'Z')
+            raise_axis=Matrix.Rotation(math.pi/2,4,'X')
+            place=Matrix.Translation(((i-(len(ids)-1)*.5)*1.25,0,0))
+            obj.matrix_world=place@turn@raise_axis@obj.matrix_world
 world=bpy.data.worlds.new('Neutral forge bay');scene.world=world;world.use_nodes=True
 world.node_tree.nodes['Background'].inputs[0].default_value=(.112,.146,.173,1)
 world.node_tree.nodes['Background'].inputs[1].default_value=.58
@@ -31,7 +34,7 @@ for label,pos,power,color,size in [
 cam=bpy.data.cameras.new('Orthographic details');camera=bpy.data.objects.new(cam.name,cam)
 scene.collection.objects.link(camera);camera.location=(.25,-6,1.15);aim(camera,(0,0,.55))
 cam.type='ORTHO';cam.ortho_scale=3.48;scene.camera=camera
-scene.render.engine='CYCLES';scene.cycles.samples=28;scene.cycles.use_denoising=True
+scene.render.engine='CYCLES';scene.cycles.samples=48;scene.cycles.use_denoising=False
 scene.render.resolution_x=940;scene.render.resolution_y=850;scene.render.resolution_percentage=100
 scene.render.image_settings.file_format='PNG';scene.render.filepath=str(output)
 bpy.ops.render.render(write_still=True)

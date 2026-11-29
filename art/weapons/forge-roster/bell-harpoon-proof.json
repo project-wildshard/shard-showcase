@@ -1,0 +1,66 @@
+{
+  "rigAndGeometry": [
+    {
+      "id": "WSC-WPN-028",
+      "name": "Breakwater Harpoon",
+      "file": "028.glb",
+      "triangles": 2000,
+      "bytes": 146952,
+      "clips": {
+        "Ready": 0.8,
+        "Attack_thrust": 1.0
+      },
+      "head_bounds": [
+        0.434,
+        0.075,
+        1.5905
+      ]
+    },
+    {
+      "id": "WSC-WPN-029",
+      "name": "Bell Foundry Hammer",
+      "file": "029.glb",
+      "triangles": 2204,
+      "bytes": 138916,
+      "clips": {
+        "Ready": 0.8,
+        "Attack_chop": 1.0
+      },
+      "head_bounds": [
+        0.4903,
+        0.128,
+        0.6638
+      ]
+    }
+  ],
+  "localBrowser": {
+    "localOnly": true,
+    "viewport": [
+      402,
+      874
+    ],
+    "trustedChromiumTouch": true,
+    "report": [
+      {
+        "id": "028",
+        "label": "Breakwater Harpoon",
+        "mode": "after",
+        "damage": 21,
+        "clip": "Thrust",
+        "hp": 71,
+        "gripAndTipSockets": true
+      },
+      {
+        "id": "029",
+        "label": "Bell Foundry Hammer",
+        "mode": "after",
+        "damage": 29,
+        "clip": "Chop",
+        "hp": 63,
+        "gripAndTipSockets": true
+      }
+    ]
+  },
+  "unitTestsPassed": 43,
+  "yardWeaponCount": 16
+}
