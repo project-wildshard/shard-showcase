@@ -1,0 +1,162 @@
+{
+  "baseline": "22b2bb9eb6905a7d6698f5bf1773f99f1cf0b626",
+  "assetSource": "0ac6b034b7354760a4fb477fff622b071dc2040f",
+  "matchedPortraitBrowser": {
+    "before": [
+      {
+        "attempt": "visual-hull",
+        "name": "portrait",
+        "viewport": [
+          402,
+          874
+        ],
+        "trustedChromiumTouch": true,
+        "stalkShotMeters": 0.576,
+        "normalGuardWeight": 0.7143,
+        "guardReleasedAtSpecial": true,
+        "approachMeters": 1.872,
+        "standingNormalStrikeHp": 102,
+        "timedSpecialDodgeHp": 102,
+        "defeatHeroHp": 102,
+        "defeatHeadM": 0.47871,
+        "resetEnemyHp": 57,
+        "resetHeroHp": 120
+      },
+      {
+        "attempt": "runtime",
+        "name": "portrait",
+        "viewport": [
+          402,
+          874
+        ],
+        "trustedChromiumTouch": true,
+        "stalkShotMeters": 0.56,
+        "normalGuardWeight": 0.7143,
+        "guardReleasedAtSpecial": true,
+        "approachMeters": 1.856,
+        "standingNormalStrikeHp": 102,
+        "timedSpecialDodgeHp": 102,
+        "defeatHeroHp": 102,
+        "defeatHeadM": 0.49645,
+        "resetEnemyHp": 57,
+        "resetHeroHp": 120
+      }
+    ],
+    "after": [
+      {
+        "attempt": "visual-hull",
+        "name": "portrait",
+        "viewport": [
+          402,
+          874
+        ],
+        "trustedChromiumTouch": true,
+        "stalkShotMeters": 0.576,
+        "normalGuardWeight": 0.7143,
+        "guardReleasedAtSpecial": true,
+        "approachMeters": 1.872,
+        "standingNormalStrikeHp": 102,
+        "timedSpecialDodgeHp": 102,
+        "defeatHeroHp": 102,
+        "defeatHeadM": 0.47871,
+        "resetEnemyHp": 57,
+        "resetHeroHp": 120
+      },
+      {
+        "attempt": "runtime",
+        "name": "portrait",
+        "viewport": [
+          402,
+          874
+        ],
+        "trustedChromiumTouch": true,
+        "stalkShotMeters": 0.576,
+        "normalGuardWeight": 0.7143,
+        "guardReleasedAtSpecial": true,
+        "approachMeters": 1.872,
+        "standingNormalStrikeHp": 102,
+        "timedSpecialDodgeHp": 102,
+        "defeatHeroHp": 102,
+        "defeatHeadM": 0.49645,
+        "resetEnemyHp": 57,
+        "resetHeroHp": 120
+      }
+    ],
+    "normalControls": true,
+    "localOnly": true
+  },
+  "independentRestJoints": {
+    "countEach": 18,
+    "exactUnchangedTransforms": true,
+    "differentBetweenBuilds": true
+  },
+  "animationKeys": {
+    "visual-hull": {
+      "before": {
+        "bytes": 1484836,
+        "channels": 432,
+        "clipKeysSha256": "d63dde286c8d5f1cd4dc135b05ddbf6decc679a5263cbcb6a6bf42e401254d45",
+        "triangles": 65900
+      },
+      "after": {
+        "bytes": 1566712,
+        "channels": 432,
+        "clipKeysSha256": "d63dde286c8d5f1cd4dc135b05ddbf6decc679a5263cbcb6a6bf42e401254d45",
+        "triangles": 69520
+      }
+    },
+    "runtime": {
+      "before": {
+        "bytes": 1256304,
+        "channels": 432,
+        "clipKeysSha256": "343369c70eacfbf6861be98b472dea4d26aecbdd63a9a5fadf50e3f33e602be1",
+        "triangles": 41486
+      },
+      "after": {
+        "bytes": 1314656,
+        "channels": 432,
+        "clipKeysSha256": "343369c70eacfbf6861be98b472dea4d26aecbdd63a9a5fadf50e3f33e602be1",
+        "triangles": 43676
+      }
+    }
+  },
+  "finalModelContracts": [
+    {
+      "id": "visual-hull",
+      "sha256": "3bd34c7a2792f9358b8f2c7a7f53a6361b370fa249e4dccaac7a6549d452694f",
+      "geometryPositionsSha256": "dc2e5a97bf3f02f12934a6fe5d77fe606816b925f54e65f274432694d83b96ea",
+      "restRigSha256": "25435d84bf842bd9d3ad9487ef91f3579957944a3640e04046f544f80dec92a0",
+      "bytes": 1566712,
+      "joints": 18,
+      "triangles": 69520,
+      "meshParts": 124,
+      "clipCount": 8,
+      "visiblyMovingMeshCenters": {
+        "Stalk": 108,
+        "Planted Strike and Return": 113,
+        "Bellows Break": 108,
+        "Defeat": 124,
+        "Step Turn R": 120
+      }
+    },
+    {
+      "id": "runtime",
+      "sha256": "bf09bef8c420b72a47c6c90e01beccb7c398e14ebf03f88aab83c43d2747d20f",
+      "geometryPositionsSha256": "ff733593b4a0af88fb2c3d02eef399410f658bb2494ad561a558489c1c58d988",
+      "restRigSha256": "e23428e917cd0d6f91cceb7470179ec46e6a840b6a92f5bdfa68a4cb67bb74b0",
+      "bytes": 1314656,
+      "joints": 18,
+      "triangles": 43676,
+      "meshParts": 119,
+      "clipCount": 8,
+      "visiblyMovingMeshCenters": {
+        "Stalk": 89,
+        "Planted Strike and Return": 114,
+        "Bellows Break": 113,
+        "Defeat": 119,
+        "Step Turn R": 118
+      }
+    }
+  ],
+  "unitTestsPassed": 42
+}
