@@ -125,3 +125,26 @@ for side,q in [('L',-1),('R',1)]:
     pants=find('Jointed upper trousers','hip_'+side)
     profile(pants,[(q*.167,.020,.527,.086,.088),(q*.161,.020,.629,.095,.101),(q*.151,.039,.730,.107,.112),
        (q*.144,.046,.803,.108,.108),(q*.139,.039,.900,.105,.101)],duck,n=24,fold=.011,soft=0)
+# Carry the fitted look below the belt; the original round knee caps and
+# proxy mitten faceting were particularly conspicuous in the first studio.
+profile(find('Waisted utility breeches','pelvis'),[(0,.020,.817,.200,.112),
+ (0,.015,.870,.214,.123),(0,.010,.933,.216,.134),(0,.005,.987,.194,.123)],duck,n=28,fold=.009,soft=0)
+for side,q in [('L',-1),('R',1)]:
+    lower=find('Armoured lower leg','knee_'+side)
+    profile(lower,[(q*.176,.005,.142,.068,.071),(q*.174,-.007,.195,.070,.078),
+        (q*.174,-.005,.269,.076,.083),(q*.172,.004,.366,.088,.087),
+        (q*.171,.013,.487,.091,.089),(q*.169,.011,.532,.086,.084)],duck,n=28,fold=.006,soft=0)
+    knee=find('Bronze knee cap','knee_'+side)
+    profile(knee,[(q*.172,-.089,.458,.037,.013),(q*.174,-.107,.481,.060,.019),
+      (q*.174,-.116,.508,.073,.028),(q*.171,-.101,.548,.066,.024),
+      (q*.168,-.083,.566,.037,.013)],trim,n=26)
+    glove=find('Leather glove','hand_'+side)
+    profile(glove,[(q*.416,-.060,.915,.033,.035),(q*.415,-.061,.939,.046,.046),
+        (q*.411,-.060,.973,.058,.063),(q*.403,-.041,1.008,.055,.059),
+        (q*.392,-.026,1.042,.046,.050)],hide,n=26,fold=.007,soft=0)
+    pad=find('Padded knuckle keeper','hand_'+side)
+    profile(pad,[(q*.418,-.109,.935,.028,.016),(q*.417,-.120,.956,.045,.016),
+        (q*.409,-.118,.979,.046,.016),(q*.401,-.103,1.001,.034,.014)],gasket,n=22)
+    profile(find('Safety bronze toe','boot_'+side),[(q*.175,-.183,.068,.055,.041),
+        (q*.175,-.196,.087,.069,.052),(q*.175,-.187,.109,.064,.047),
+        (q*.175,-.158,.141,.050,.037)],gasket,n=24)
