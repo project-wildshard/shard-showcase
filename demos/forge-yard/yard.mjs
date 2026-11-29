@@ -17,7 +17,7 @@ import {createFoundryDressing} from './foundry-dressing.mjs';
 import * as T from 'three';
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
 import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
-import {ARENA,COVER,WEAPONS,WALKER_DODGE_SECONDS,ramOpen,wardenOpen,RAM_OPEN_SECONDS,sweepRadius,create,spawn,press,select,tick,MORTAR_RADIUS,CROSS_HALF_WIDTH,RELAY_RADIUS,STILT_RADIUS,splitMarks,SEED_RADIUS,FLANK_RADIUS,HARROW_WIND,seedMarks,harrowLine} from './arena.mjs';
+import {ARENA,COVER,WEAPONS,WALKER_DODGE_SECONDS,ramOpen,wardenOpen,RAM_OPEN_SECONDS,sweepRadius,create,spawn,press,select,tick,MORTAR_RADIUS,CROSS_HALF_WIDTH,RELAY_RADIUS,STILT_RADIUS,splitMarks,SEED_RADIUS,FLANK_RADIUS,HARROW_WIND,seedMarks,harrowLine,lockOpen,LOCK_HALF_WIDTH,LOCK_VENT_RADIUS} from './arena.mjs';
 import {VARIANTS} from './variants.mjs';
 
 const $=n=>document.querySelector('#'+n);
@@ -28,6 +28,7 @@ const specialistBase=new URL('../../art/actors/dock-specialists/',location.href)
 const ordnanceBase=new URL('../../art/actors/dock-ordnance/',location.href);
 const foundryBase=new URL('../../art/actors/dock-foundry/',location.href);
 const terminalBase=new URL('../../art/actors/dock-terminal/',location.href);
+const lockkeeperBase=new URL('../../art/actors/dock-lockkeeper/',location.href);
 const weaponBase=new URL('../../art/weapons/',location.href);
 const clipNames={idle:'Idle',move:'Move',turn:'Turn',feint:'Move',windup:'Windup',active:'Attack',recover:'Recover',hit:'Hit',defeat:'Defeat'};
 const mat=(c,metal=.45,rough=.46)=>new T.MeshStandardMaterial({color:c,metalness:metal,roughness:rough});
@@ -203,7 +204,7 @@ try{
   o.rotation.x=-Math.PI/2;o.visible=false;scene.add(o);
  }
  function say(text,until=1){set(notice,text);noticeUntil=s.time+until;}
- const actorBases=[enemyBase,specialistBase,ordnanceBase,foundryBase,terminalBase];
+ const actorBases=[enemyBase,specialistBase,ordnanceBase,foundryBase,terminalBase,lockkeeperBase];
  const manifests=spar?[]:await Promise.all(actorBases.map(path=>fetch(new URL('manifest.json',path)).then(r=>{if(!r.ok)throw Error('Enemy manifest missing');return r.json();})));
  const data={enemyTypes:spar?[{...(bellows?EXECUTIONER_BELLOWS:plantedTurn?EXECUTIONER_TURN:stalking?EXECUTIONER_STALK:returning?EXECUTIONER_RETURN:EXECUTIONER),
   ...(cleanroom?{name:CLEANROOMS[cleanroom],model:'attempt.glb'}:forgedBoots?{model:fullMail?'full-mail-study.glb':firedVisor?'enamel-study.glb':authoredRim?'authored-rim-study.glb':settledApron?'settled-apron-study.glb':forgedStalk?'forged-hip-study.glb':seamedHood?'hoodfold-study.glb':closedGuard?'closed-guard-study.glb':tailoredUnderlayer?'quilt-study.glb':leadingTurn?'lead-turn-study.glb':drapedShoulder?'fitted-mantle-study.glb':heavyBellows?'heavy-bellows-study.glb':gillVisor?'gill-visor-study.glb':oxideCoat?'oxidecoat-study.glb':'boots-finish.glb'}:reactions&&!plantedTurn?{model:faceModel}:!stalking&&costumeModel?{model:costumeModel}:{}),source:new URL(cleanroom?'../executioner-cleanrooms/'+cleanroom+'/':'../executioner-look/',location.href)}]:
@@ -342,6 +343,7 @@ try{
    scene.remove(actor.group);
   }
   const old=s.weapon;
+  delete wrap.dataset.lockRelease;
   s=create(data.enemyTypes,{breakwater:coast});select(s,old);
   if(spar){
    s.player.z=.65;who=-1;
@@ -423,7 +425,7 @@ try{
  function action(bot,name){
   if(name===actor.mode)return;
   actor.mode=name;
-  const clip=actor.clips[name==='active'&&(bot.echoed||['mortar','relay','seed','flank'].includes(bot.attack))?'Special':clipNames[name]]??actor.clips.Idle;
+  const clip=actor.clips[name==='active'&&(bot.echoed||bot.vent||['mortar','relay','seed','flank'].includes(bot.attack))?'Special':clipNames[name]]??actor.clips.Idle;
   if(!clip)return;
   if(actor.last){actor.last.fadeOut(.08);}
   const a=actor.mixer.clipAction(clip).reset().fadeIn(.10);
@@ -523,11 +525,15 @@ try{
   for(const e of s.events.splice(0)){
    if(e.type==='enemy-state'&&e.state==='windup'){
     const cue={executioner:'PLANTED STRIKE · step away or dodge',windmill:'SWEEP · step back',beam:'BEAM · move sideways',pounce:'POUNCE · dodge',charge:'CHARGE · break the line',
-     hook:'HOOK · leave the lane',guard:'CORE OPEN · watch the shove',burrow:'SNARE · leave the mark',burst:'BURST · get out of the ring',salvo:'SALVO · step out of the line',lunge:'LUNGE · dodge sideways',mortar:'MORTAR · leave the landing zone',crosscut:'CROSSCUT · step forward or back',vacuum:'INTAKE · leave the pull lane',stilt:'DOUBLE CUT · leave the marks',relay:'LANTERNS · stay in the gap',recoil:'RECOIL · step out of the jet',shutter:'SHUTTERS OPEN · punish the piston',seed:'SEED LINE · step across the marks',harrow:'SWEEP · leave the fan or dodge through',flank:'SIDE STEP · leave your mark'};
+     hook:'HOOK · leave the lane',guard:'CORE OPEN · watch the shove',burrow:'SNARE · leave the mark',burst:'BURST · get out of the ring',salvo:'SALVO · step out of the line',lunge:'LUNGE · dodge sideways',mortar:'MORTAR · leave the landing zone',crosscut:'CROSSCUT · step forward or back',vacuum:'INTAKE · leave the pull lane',stilt:'DOUBLE CUT · leave the marks',relay:'LANTERNS · stay in the gap',recoil:'RECOIL · step out of the jet',shutter:'SHUTTERS OPEN · punish the piston',seed:'SEED LINE · step across the marks',harrow:'SWEEP · leave the fan or dodge through',flank:'SIDE STEP · leave your mark',lockgate:enemy.vent?'PRESSURE VENT · retreat beyond the ring':'GATE RAM · step across the lane'};
     say(enemy.bellows?'BELLOWS BREAK · leave the amber ring':cue[enemy.attack],enemy.windReady+.18);
    }
    if(e.type==='enemy-state'&&e.state==='recover'&&wardenOpen(enemy))say('CORE OPEN · strike before it closes',enemy.recover);
    if(e.type==='enemy-state'&&e.state==='recover'&&ramOpen(enemy))say('ARMOR OPEN · counter now',RAM_OPEN_SECONDS);
+   if(e.type==='enemy-state'&&e.state==='recover'&&lockOpen(enemy))say('LOCK OPEN · counter now',1.20);
+   if(e.type==='lock-release'){
+    wrap.dataset.lockRelease=e.move+(e.hit?':hit':':clear');
+   }
    if(e.type==='salvo-shot')salvoFlash=.11;
    if(e.type==='executioner-turn-done')wrap.dataset.turnCompleteYaw=face(...e.heading).toFixed(5);
    if(e.type==='executioner-bellows-release'){
@@ -744,6 +750,9 @@ try{
   const two=['stilt','relay','seed'].includes(enemy.attack),flank=enemy.attack==='flank',harrow=enemy.attack==='harrow';
   const markerAfter=enemy.life>0&&enemy.state==='active'&&flank&&!enemy.dashHit;
   const warn=enemy.life>0&&(enemy.state==='windup'||(bomb&&enemy.state==='active'&&!enemy.dashHit));
+  const lock=enemy.attack==='lockgate',vent=lock&&enemy.vent;
+  const lockTell=lock&&enemy.life>0&&(enemy.state==='windup'||(enemy.state==='active'&&!enemy.dashHit));
+  if(lock)wrap.dataset.lockTell=lockTell?(vent?'vent':'gate'):'';
   const radial=['windmill','pounce','burst','mortar','flank'].includes(enemy.attack);
   const fanned=enemy.attack==='vacuum'||enemy.attack==='recoil'||harrow;
   const sweep=enemy.attack==='windmill'&&enemy.life>0;
@@ -761,7 +770,7 @@ try{
    sweepClockGeo.setDrawRange(0,6*Math.ceil(left*64));
    wrap.dataset.sweepRadius=r.toFixed(3);wrap.dataset.sweepRemaining=left.toFixed(3);
   }
-  warningRing.visible=(warn&&radial&&!sweep)||markerAfter;warningPlane.visible=warn&&!spar&&!radial&&!two&&!fanned&&enemy.attack!=='burrow';
+  warningRing.visible=(warn&&radial&&!sweep)||markerAfter||(lockTell&&vent);warningPlane.visible=lock?(lockTell&&!vent):warn&&!spar&&!radial&&!two&&!fanned&&enemy.attack!=='burrow';
   intakeFan.visible=enemy.life>0&&enemy.attack==='vacuum'&&(warn||enemy.state==='active'&&enemy.t<.42);
   jetFan.visible=warn&&enemy.attack==='recoil';
   for(const o of [intakeFan,jetFan])if(o.visible){
@@ -781,6 +790,9 @@ try{
    warningRing.position.set(marked?enemy.mark.x:enemy.x+enemy.lock[0]*d,.027,marked?enemy.mark.z:enemy.z+enemy.lock[1]*d);
    warningRing.scale.setScalar(bomb?MORTAR_RADIUS:flank?FLANK_RADIUS:r);
   }
+  if(lockTell&&vent){
+   warningRing.position.set(enemy.x,.031,enemy.z);warningRing.scale.setScalar(LOCK_VENT_RADIUS);
+  }
   const tell=snareTell(enemy);
   if(tell){
    wrap.dataset.snarePhase=tell.phase;wrap.dataset.snareRadius=tell.radius;
@@ -790,7 +802,7 @@ try{
    const d=enemy.reach;
    warningPlane.position.set(cross?enemy.mark.x:enemy.x+enemy.lock[0]*d/2,.030,cross?enemy.mark.z:enemy.z+enemy.lock[1]*d/2);
    warningPlane.rotation.z=face(...enemy.lock)+(cross?Math.PI/2:0);
-   warningPlane.scale.set(cross?CROSS_HALF_WIDTH*2:enemy.attack==='beam'||enemy.attack==='salvo'?1.22:1.48,cross?3.44:d,1);
+   warningPlane.scale.set(cross?CROSS_HALF_WIDTH*2:lock?2*LOCK_HALF_WIDTH:enemy.attack==='beam'||enemy.attack==='salvo'?1.22:1.48,cross?3.44:d,1);
   }
   const splitVisible=two&&enemy.life>0&&(enemy.state==='windup'||enemy.state==='active');
   const seeded=enemy.attack==='seed';
@@ -813,11 +825,11 @@ try{
   }
   pulseRing.visible=enemy.life>0&&enemy.pulse>0;
   if(pulseRing.visible){pulseRing.position.set(enemy.x,.047,enemy.z);pulseRing.scale.setScalar(2.25);pulseRing.material.opacity=.62+Math.sin(enemy.pulse*30)*.18;}
-  counterRing.visible=ramOpen(enemy);
+  counterRing.visible=ramOpen(enemy)||lockOpen(enemy);
   wrap.dataset.counterOpen=counterRing.visible?'1':'0';
   if(counterRing.visible){
    counterRing.position.set(enemy.x,.054,enemy.z);counterRing.scale.setScalar(enemy.r+.39);
-   counterRing.material.opacity=.33+.58*Math.max(0,1-enemy.t/RAM_OPEN_SECONDS);
+   counterRing.material.opacity=.33+.58*Math.max(0,1-enemy.t/(lock?1.2:RAM_OPEN_SECONDS));
   }
   const weak=(impactEvent||strike?.style==='thrust')?actor.weak?.getWorldPosition(weakPoint):null;
   const cue=impactEvent?surfaceCue(p,enemy,weak?.y):null;

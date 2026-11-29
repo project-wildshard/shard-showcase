@@ -145,11 +145,22 @@ test('the terminal rivals use shutters, three pockets, a moving beam, and a late
   assert.equal(safe.player.hp,120,'moving away from the locked spot beats the flank');
  }
 });
-test('all 100 variant entries add a verified rule to their underlying enemy behavior',async()=>{
+const lockkeeper=JSON.parse(readFileSync(new URL('../../art/actors/dock-lockkeeper/manifest.json',import.meta.url))).enemyTypes;
+test('Lockkeeper ram is avoidable, recovery is punishable, and half health vents once',()=>{
+ const init=()=>{const s=create(lockkeeper);return [s,spawn(s,0,{x:0,z:3.9})];};
+ const [hit,b]=init();advance(hit,1.18);assert.equal(hit.player.hp,102);
+ const [dodge]=init();advance(dodge,.25);advance(dodge,.29,[-1,0]);advance(dodge,.58);assert.equal(dodge.player.hp,120);
+ advance(hit,.44);assert.equal(b.state,'recover');assert(press(hit,'attack'));advance(hit,.24);
+ assert(hit.events.some(e=>e.type==='enemy-hit'&&e.counter&&e.damage===26));
+ const [vent,c]=init();c.life=30;advance(vent,1.53);assert.equal(vent.player.hp,95);assert(c.ventUsed);
+ advance(vent,4.4);assert.equal(vent.events.filter(e=>e.type==='lock-release'&&e.move==='vent').length,1);
+ const [safe,k]=init();k.life=30;advance(safe,.22);advance(safe,.40,[0,1]);advance(safe,1);assert.equal(safe.player.hp,120);
+});
+test('all 105 variant entries add a verified rule to their underlying enemy behavior',async()=>{
  const {roster,VARIANTS}=await import('./variants.mjs');
- const base=[...spec,...extra,...ordnance,...foundry,...terminal],v=roster(base);
- assert.equal(v.length,100);
- assert.equal(new Set(v.map(x=>x.id)).size,100);
+ const base=[...spec,...extra,...ordnance,...foundry,...terminal,...lockkeeper],v=roster(base);
+ assert.equal(v.length,105);
+ assert.equal(new Set(v.map(x=>x.id)).size,105);
  assert(v.every(x=>x.rule&&x.attack&&x.model));
  for(const type of base){
   function fresh(z,variant){const s=create([type]);return [s,spawn(s,0,{x:0,z},variant)];}

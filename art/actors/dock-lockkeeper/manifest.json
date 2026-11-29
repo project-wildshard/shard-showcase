@@ -1,0 +1,7 @@
+{
+  "schema": 1,
+  "units": "meters",
+  "enemyTypes": [
+    {"id":"WSC-ENM-021","name":"Bronze Lockkeeper","model":"lockkeeper.glb","move":"articulated twin tracks","attack":"lockgate","radius":0.78,"height":1.90,"pace":1.33,"hp":77,"reach":2.78,"windup":0.79,"recover":1.47,"turnStep":true}
+  ]
+}
