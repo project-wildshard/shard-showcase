@@ -1,0 +1,50 @@
+{
+  "geometry": [
+    {
+      "model": "duplex-strainer",
+      "bytes": 175820,
+      "triangles": 6928,
+      "materialBatches": 7,
+      "foremostWallZ": -10.579,
+      "playableEdgeZ": -10.5
+    },
+    {
+      "model": "gauge-manifold",
+      "bytes": 133344,
+      "triangles": 5480,
+      "materialBatches": 7,
+      "foremostWallZ": -10.724,
+      "playableEdgeZ": -10.5
+    }
+  ],
+  "browser": {
+    "viewport": [
+      402,
+      874
+    ],
+    "trustedTouch": true,
+    "results": [
+      {
+        "mode": "foundry",
+        "fixtures": "2",
+        "cover": 4,
+        "damage": 19,
+        "errors": []
+      },
+      {
+        "mode": "breakwater",
+        "fixtures": 0,
+        "cover": 4,
+        "damage": null,
+        "errors": []
+      },
+      {
+        "mode": "missing",
+        "fixtures": "unavailable",
+        "cover": 4,
+        "damage": null,
+        "errors": []
+      }
+    ]
+  }
+}
