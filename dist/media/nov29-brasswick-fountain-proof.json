@@ -1,0 +1,29 @@
+{
+  "scope": "W01 static plaza composition; WebGL water animation. Not production, native traversal, or a physical phone.",
+  "views": {
+    "desktop": {
+      "viewport": [
+        1320,
+        800
+      ],
+      "calls": 242,
+      "triangles": 129095,
+      "meshes": 23,
+      "removed": 1,
+      "aspect": 1.65,
+      "imagesChangeBetweenPhases": true
+    },
+    "portrait": {
+      "viewport": [
+        402,
+        874
+      ],
+      "calls": 195,
+      "triangles": 113174,
+      "meshes": 23,
+      "removed": 1,
+      "aspect": 0.459954233409611,
+      "imagesChangeBetweenPhases": true
+    }
+  }
+}
