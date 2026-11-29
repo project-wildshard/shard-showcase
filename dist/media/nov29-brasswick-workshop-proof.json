@@ -1,0 +1,29 @@
+{
+  "scope": "W0b-inspired Workshop Lane; local art stage. Not official placement, native traversal, or phone performance.",
+  "views": {
+    "desktop": {
+      "viewport": [
+        1320,
+        800
+      ],
+      "calls": 302,
+      "triangles": 291189,
+      "meshes": 0,
+      "removed": 0,
+      "buildings": 4,
+      "aspect": 1.65
+    },
+    "portrait": {
+      "viewport": [
+        402,
+        874
+      ],
+      "calls": 262,
+      "triangles": 284885,
+      "meshes": 0,
+      "removed": 0,
+      "buildings": 4,
+      "aspect": 0.459954233409611
+    }
+  }
+}
