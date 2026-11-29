@@ -1,0 +1,103 @@
+{
+  "rigAndGeometry": {
+    "triangles": 6336,
+    "bytes": 197672,
+    "sha256": "d5e0a4156111a8216ccf9b227ff7654e028e8d0570fd4060b9c9ec222c6e5a00",
+    "joints": 7,
+    "sockets": [
+      "ground_socket",
+      "weak_socket",
+      "attack_socket"
+    ],
+    "movingJoints": {
+      "Idle": [
+        "body",
+        "tail",
+        "tipL",
+        "tipR",
+        "wingL",
+        "wingR"
+      ],
+      "Move": [
+        "body",
+        "tail",
+        "tipL",
+        "tipR",
+        "wingL",
+        "wingR"
+      ],
+      "Turn": [
+        "body",
+        "tail",
+        "tipL",
+        "tipR",
+        "wingL",
+        "wingR"
+      ],
+      "Windup": [
+        "body",
+        "tail",
+        "tipL",
+        "tipR",
+        "wingL",
+        "wingR"
+      ],
+      "Attack": [
+        "body",
+        "tail",
+        "tipL",
+        "tipR",
+        "wingL",
+        "wingR"
+      ],
+      "Special": [
+        "body",
+        "tail",
+        "tipL",
+        "tipR",
+        "wingL",
+        "wingR"
+      ],
+      "Recover": [
+        "body",
+        "tail",
+        "tipL",
+        "tipR",
+        "wingL",
+        "wingR"
+      ],
+      "Hit": [
+        "body",
+        "tail",
+        "tipL",
+        "tipR",
+        "wingL",
+        "wingR"
+      ],
+      "Defeat": [
+        "body",
+        "tail",
+        "tipL",
+        "tipR",
+        "wingL",
+        "wingR"
+      ]
+    }
+  },
+  "localFight": {
+    "viewport": [
+      402,
+      874
+    ],
+    "trustedChromiumTouch": true,
+    "confirmedWingDamage": 17,
+    "wingWakeAvoidedThroughCenter": true,
+    "keelWakeAvoidedBySidestep": true,
+    "fullHealthVictory": 120,
+    "resetEnemyHp": 78,
+    "errors": []
+  },
+  "passedLocalTests": 44,
+  "baseEnemies": 23,
+  "behaviorCombinations": 115
+}
