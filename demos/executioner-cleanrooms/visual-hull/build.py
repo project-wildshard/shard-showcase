@@ -252,11 +252,40 @@ def mantle(u,t):
  # The front drop extends beyond the chest contour before turning back
  # around the shoulder. Anchor width is narrow at the collar.
  x=-.058-.252*u-.020*t*sin(pi*u)-.031*t*u
- y=-.103-.126*sin(pi*u*.92)*t-.067*sin(pi*u)+.077*u**6+.005*t*sin(18*u)
+ y=-.103-.126*sin(pi*u*.92)*t-.067*sin(pi*u)+.077*u**6+.017*sin(pi*u)*sin(13*u+3*t)*(.45+.55*t)+.005*t*sin(27*u)
  z=1.658-.082*u-t*(.112+.090*sin(pi*u))+.010*t*t*sin(20*u)
  return x,y,z
 cloth("Russet shoulder mantle",24,12,mantle,rust,'chest')
 tube("Mantle rolled seam",[mantle(u,.98) for u in np.linspace(0,1,26)],.0032,rustdark,'chest')
+# A folded wrap over the small mail collar. Three eccentric bands
+# carry different ridges; their forked ends stay on the chest/shoulder
+# rather than following the head when it turns.
+def scarf_band(i,u,t):
+ a=(u*2-1)*pi
+ r=.094+.009*(1-i*.34)+.004*sin(7*a+i+t*pi)
+ v=.095+.013*(1-i*.34)+.006*sin(a*6+2*t+i)+.006*sin(pi*t)
+ z=1.532+i*.027+.052*t+.013*sin(a+.68*i)+.012*(1-cos(a))+.005*cos(a*3+t)
+ return r*sin(a)-.010*i,-v*cos(a)-.019,z
+for i in range(3):
+ def layer(u,t):return scarf_band(i,u,t)
+ cloth("Collar scarf | turned bias fold %d"%i,38,6,layer,rust,'neck')
+ tube("Collar scarf | bound lower ridge %d"%i,[layer(u,.12) for u in np.linspace(0,1,25)],.0018,rustdark,'neck')
+def scarf_knot(u,t):
+ a=2*pi*u
+ r=(.033+.022*sin(pi*t))
+ return -.107+.038*t+r*.72*cos(a),-.103-r*.50*sin(a),1.556+.087*t+.019*cos(a)
+cloth("Collar scarf | compressed side knot",27,9,scarf_knot,rust,'chest')
+for i in range(2):
+ def scarf_tail(u,t):
+  q=2*u-1
+  w=(.029+.013*t)*(1-.39*t*t)
+  x=-.110-.038*i-.120*t+q*w
+  y=-.130-.031*i-.048*sin(pi*t*.84)+.014*q*q+.011*sin(5*q+2*t)
+  z=1.606-.037*i-t*(.146+.036*i)+.012*q*t*t
+  return x,y,z
+ cloth("Collar scarf | bias cut tail %d"%i,17,15,scarf_tail,rust if i==0 else rustdark,'chest')
+ for u in (0,1):
+  tube("Collar scarf | stitched tail edge",[scarf_tail(u,t) for t in np.linspace(0,1,16)],.0017,rustdark,'chest')
 def front_fall(side,u,t):
  # Narrow at the belt, flared where the panel breaks away. The hems
  # sweep opposite ways, with an open V rather than a solid apron.

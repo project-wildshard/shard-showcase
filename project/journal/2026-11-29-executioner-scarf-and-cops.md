@@ -1,0 +1,3 @@
+# Executioner 04 scarf and 05 knee armor
+
+Keep the two clean-rooms independent. Visual Hull 04 has an eccentric three-fold russet neck wrap, side knot and uneven bias-cut tails layered into the re-shaped mantle. Runtime 05 replaces the rounded knees with individually evaluated pressed steel cups, rolled flanges, pointed side returns and bronze fasteners. Neither pass changes rigging or animation source. Rebuild with `BLENDER_THREADS=4 bash demos/executioner-cleanrooms/build-all.sh visual-hull runtime` from the root. Rebuilt GLBs and temporary renders remain ignored; the procedural sources are the editable artifacts.

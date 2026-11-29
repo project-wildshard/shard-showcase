@@ -191,7 +191,27 @@ limb('turned thumb pad '+s,'hand'+s,'leather',[H[0]-dir*.054,H[1]-.042,H[2]-.065
 limb('tailored trousers '+s,'thigh'+s,'black',Q,K,[[0,.081,.086],[.23,.086,.093],[.57,.073,.077],[.92,.057,.064],[1,.054,.059]]);
 limb('tapered thigh steel '+s,'thigh'+s,'steel',Q,K,[[.15,.079,.099],[.24,.089,.11],[.52,.079,.094],[.81,.059,.074]],-1.45,1.45);
 for(const f of [.33,.53])limb('thigh lame rim '+s+f,'thigh'+s,'edge',Q,K,[[f,.08,.102],[f+.013,.081,.104]],-1.23,1.23);
-blob('forged knee cup '+s,'shin'+s,'edge',K[0],K[1]-.05,K[2],.067,.047,.083);
+// Rather than a solid knee bubble, forge an open-backed shell with a
+// recessed trough and a pointed side wing. These are separate runtime surfaces.
+function legCop(u,v,off=0){
+ const a=mix(-1.45,1.45,u);
+ const x=dir*(.067+.008*sin(Math.PI*v))*sin(a);
+ const crease=(.013+.005*sin(Math.PI*v))*Math.exp(-12*a*a);
+ return [K[0]+x,K[1]-.014-(.097+.015*sin(Math.PI*v)+off)*cos(a)-crease,
+   K[2]-.079+.158*v+.034*v*v*sin(a)**2+.021*x*dir];
+}
+surface('pressed center knee cop '+s,'shin'+s,'steel',33,25,legCop);
+surface('rolled upper knee flange '+s,'shin'+s,'edge',32,6,(u,v)=>legCop(u,.93+.07*v,.001+.004*sin(Math.PI*v)));
+surface('rolled lower knee flange '+s,'shin'+s,'edge',32,6,(u,v)=>legCop(u,.07*v,.001+.004*sin(Math.PI*v)));
+surface('pointed lateral cop wing '+s,'shin'+s,'black',23,19,(u,v)=>{
+ const a=.57+1.14*u, notch=sin(Math.PI*u);
+ return [K[0]+dir*(.020+.071*sin(a)),-.037-.096*cos(a)-.006*notch,
+   K[2]-.071+.118*v+(v>.5?1:-1)*notch*.020*Math.abs(v-.5)*2];
+});
+for(const v of [.23,.75]){
+ const [x,y,z]=legCop(.77,v,.011);
+ blob('flattened cop rivet '+s+v,'shin'+s,'gold',x,y,z,.005,.004,.005);
+}
 limb('padded calf '+s,'shin'+s,'leather',K,F,[[0,.056,.06],[.18,.065,.075],[.47,.064,.074],[.72,.047,.06],[1,.041,.054]]);
 limb('fluted tapered greave '+s,'shin'+s,'steel',K,F,[[.07,.058,.069],[.16,.069,.083],[.43,.067,.086],[.73,.049,.068],[.92,.046,.062]],-1.48,1.48);
 limb('convex shin keel '+s,'shin'+s,'edge',K,F,[[.2,.057,.087],[.41,.057,.094],[.73,.041,.074],[.86,.037,.063]],-.22,.22,14);
