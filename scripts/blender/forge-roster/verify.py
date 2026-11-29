@@ -44,7 +44,10 @@ for f in sorted(p.glob("*.glb")):
     head=next(v for v in nodes if "Forged profile" in v["name"])
     mesh=g["meshes"][head["mesh"]]
     geo=g["accessors"][mesh["primitives"][0]["attributes"]["POSITION"]]
-    bound=tuple(round(b-a,4) for a,b in zip(geo["min"],geo["max"]))
+    # Some authored parts (such as the fired censer core) keep object
+    # scale in glTF. Include it rather than verifying unit-sphere bounds.
+    scale=head.get("scale",[1,1,1])
+    bound=tuple(round((b-a)*abs(k),4) for a,b,k in zip(geo["min"],geo["max"],scale))
     assert bound not in bounds,bound
     bounds.add(bound)
     label=next(x["name"] for x in nodes if x["name"].startswith(f.stem+" "))

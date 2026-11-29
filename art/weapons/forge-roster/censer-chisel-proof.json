@@ -1,0 +1,66 @@
+{
+  "models": [
+    {
+      "id": "WSC-WPN-032",
+      "name": "Ember Censer",
+      "file": "032.glb",
+      "triangles": 3144,
+      "bytes": 181200,
+      "clips": {
+        "Ready": 0.8,
+        "Attack_chop": 1.0
+      },
+      "head_bounds": [
+        0.256,
+        0.256,
+        0.382
+      ]
+    },
+    {
+      "id": "WSC-WPN-033",
+      "name": "Reef Chisel",
+      "file": "033.glb",
+      "triangles": 1456,
+      "bytes": 115116,
+      "clips": {
+        "Ready": 0.8,
+        "Attack_thrust": 1.0
+      },
+      "head_bounds": [
+        0.166,
+        0.1278,
+        1.053
+      ]
+    }
+  ],
+  "totalRoster": 20,
+  "unitTests": 44,
+  "portrait": {
+    "localOnly": true,
+    "viewport": [
+      402,
+      874
+    ],
+    "trustedChromiumTouch": true,
+    "report": [
+      {
+        "id": "032",
+        "label": "Ember Censer",
+        "mode": "after",
+        "damage": 27,
+        "clip": "Chop",
+        "hp": 65,
+        "gripAndTipSockets": true
+      },
+      {
+        "id": "033",
+        "label": "Reef Chisel",
+        "mode": "after",
+        "damage": 22,
+        "clip": "Thrust",
+        "hp": 70,
+        "gripAndTipSockets": true
+      }
+    ]
+  }
+}
