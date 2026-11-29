@@ -1,3 +1,5 @@
 # Estuary Courier
 
 An original optional Walker kit with a swept enamel brow, separate recessed smoked lenses, folded saffron neckcloth, pressed elbow/knee accents and an off-centre leather and enamel dispatch pack. It inherits the existing Walker combat rig and does not change default Walker or ship a new class. Rebuild from the tracked base blend and the single deterministic outfit script; intermediate Blender files and renders are not part of the art commit.
+
+Studio inspection led to a second pass on the gloves, knees and folded collar, and a final clearance adjustment on the rear enamel case. The 886,616-byte export has 27,034 triangles. An exact comparison confirmed 18 joint transforms, three socket transforms, and all animation keys in 12 clips. The final 402 × 874 Chromium run used normal touch controls, stepped past the Lockkeeper's two hazards, dealt a 41-point first counter, won at 120 HP and reset. All 44 local unit tests passed. This is a local test, not a production gameplay release.

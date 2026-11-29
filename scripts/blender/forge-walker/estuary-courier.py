@@ -89,13 +89,13 @@ pack=find('Waxed canvas coil pack','pack')
 profile(pack,[(.036,.152,1.076,.062,.054),(.025,.175,1.117,.117,.072),(.013,.184,1.180,.139,.087),
  (-.009,.189,1.338,.120,.094),(-.019,.186,1.415,.100,.078),(-.023,.151,1.468,.067,.050)],
  leather,n=32,fold=.008,soft=0)
-v,f=grid(lambda u,t:(-.012+.114*u,.218+.061*sin(pi*t*.81)-.045*u*u,
+v,f=grid(lambda u,t:(-.012+.114*u,.254+.066*sin(pi*t*.81)-.027*u*u,
    1.446-.226*t+.038*u*u),23,13)
 mesh('Turned enamel dispatch case face',pack,v,f,enamel,solid=.013,soft=.003,color=.34)
 for q in (-1,1):
-    strap('Dispatch case retaining band',pack,[(q*.056-.014,.281-.034*(2*t-1)**2,1.397-.167*t)
+    strap('Dispatch case retaining band',pack,[(q*.056-.014,.322-.034*(2*t-1)**2,1.397-.167*t)
           for t in [i/12 for i in range(13)]],.023,leather)
-    strap('Small dispatch case brass slip',pack,[(q*.056-.014,.275,1.269),(q*.056-.014,.268,1.230)],.032,brass)
+    strap('Small dispatch case brass slip',pack,[(q*.056-.014,.329,1.269),(q*.056-.014,.321,1.230)],.032,brass)
 coats=sorted((o for o in kit.objects if o.type=='MESH' and o.name.startswith('Split lower coat')),key=lambda o:o.name)
 for o,q in zip(coats,(-1,1),strict=True):
     v,f=grid(lambda u,t:(q*(.106+.030*t+.088*u),.105+.046*t-.046*u*u+.016*sin(5*u+2*t),

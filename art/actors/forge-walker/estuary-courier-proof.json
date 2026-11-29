@@ -1,0 +1,32 @@
+{
+  "rig": {
+    "clipCount": 12,
+    "articulatedJointCount": 18,
+    "allAnimationKeysExact": true,
+    "allRigAndSocketTransformsExact": true,
+    "sockets": [
+      "grip_R",
+      "grip_L",
+      "ground_socket"
+    ]
+  },
+  "glb": {
+    "bytes": 886616,
+    "triangles": 27034
+  },
+  "combat": {
+    "viewport": [
+      402,
+      874
+    ],
+    "trustedChromiumTouch": true,
+    "hero": "estuary-courier",
+    "weaponSocket": "grip_R",
+    "gateAvoided": true,
+    "ventAvoided": true,
+    "firstCounterDamage": 41,
+    "victory": 120,
+    "defeatAndReset": true,
+    "errors": []
+  }
+}
