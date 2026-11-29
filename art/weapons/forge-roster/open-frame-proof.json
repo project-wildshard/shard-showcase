@@ -67,10 +67,10 @@
         "triangles": 1780
       },
       "after": {
-        "bytes": 181884,
+        "bytes": 182640,
         "channels": 12,
         "clipKeysSha256": "9697daf5de8bea5f83a9db0fba1a21ce36581539526a11265cfc073a521846de",
-        "triangles": 2432
+        "triangles": 2440
       }
     }
   }

@@ -148,8 +148,8 @@
       "id": "WSC-WPN-024",
       "name": "Glassbreaker Fan",
       "file": "024.glb",
-      "triangles": 2432,
-      "bytes": 181884,
+      "triangles": 2440,
+      "bytes": 182640,
       "clips": {
         "Ready": 0.8,
         "Attack_sweep": 1.0

@@ -159,7 +159,18 @@ for i,(id,label,family,handle,t,accent,poly) in enumerate(rows):
             ex,ey=curve[i];bend=ex*.5
             w=.034 if i==6 else .025
             cx=ex*.15
-            rib=[(cx-w,.33),(cx+w,.33),(bend+w*1.1,.61),(ex+w*.46,ey-.021),(ex-w*.42,ey-.004),(bend-w,.62)]
+            path=[Vector((cx,.33)),Vector((bend,.613)),Vector((ex*.978,ey-.014))]
+            # Offsets are perpendicular to each centerline section. Axis-only
+            # offsets cross each other on the most sharply swept left rib.
+            sides=[]
+            for sign in (-1,1):
+                edge_path=[]
+                for j,center in enumerate(path):
+                    d=(path[min(len(path)-1,j+1)]-path[max(0,j-1)]).normalized()
+                    end_scale=(1,1,.56)[j]
+                    edge_path.append(tuple(center+sign*Vector((-d.y,d.x))*w*end_scale))
+                sides.append(edge_path)
+            rib=sides[0]+sides[1][::-1]
             detail.append(slab(c,"Bent spring-steel rib",rib,-.025,.05,body,edge))
             if i in (2,6,10):
                 for sign in (-1,1):
