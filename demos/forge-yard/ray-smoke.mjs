@@ -27,9 +27,12 @@ try{
  const stop=()=>input.send('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]});
  const forward=async range=>{await steer(0,-1);await gap(0,range);await stop();};
  // At stock health, the center is safe; deliberately cross a wing lane once.
- await forward(2.11);await wait('rayTell','wings');
- await steer(1,0);await page.waitForFunction(()=>+document.querySelector('#yard').dataset.playerX>=.99);
- await stop();await wait('rayRelease','wings:hit');assert.equal(await hp('hero'),103);
+ await steer(0,-1);await wait('rayTell','wings');await gap(0,2.72);await stop();
+ await steer(.61,0);await page.waitForFunction(()=>+document.querySelector('#yard').dataset.playerX>=.70);
+ await stop();
+ await page.waitForFunction(()=>Boolean(document.querySelector('#yard').dataset.rayRelease));
+ assert.equal(await yard.getAttribute('data-ray-release'),'wings:hit',JSON.stringify(await yard.evaluate(o=>({...o.dataset}))));
+ assert.equal(await hp('hero'),103);
  await page.locator('#reset').tap();await waitHp(78);assert.equal(await hp('hero'),120);
  await forward(1.99);await wait('rayTell','wings');await shot('ray-wings');
  await wait('rayRelease','wings:clear');assert.equal(await hp('hero'),120);
@@ -42,7 +45,7 @@ try{
  await steer(1,0);await page.waitForFunction(()=>+document.querySelector('#yard').dataset.playerX>=.93);
  await stop();await shot('ray-keel');
  await wait('pose','Special');await wait('rayRelease','keel:clear');assert.equal(await hp('hero'),120);
- await steer(-1,0);await page.waitForFunction(()=>+document.querySelector('#yard').dataset.playerX<=.10);await stop();
+ await steer(-.62,0);await page.waitForFunction(()=>+document.querySelector('#yard').dataset.playerX<=.32);await stop();
  await forward(1.45);await page.locator('#attack').tap();
  await wait('outcome','win');await wait('pose','Defeat');
  assert.equal(await hp('enemy'),0);assert.equal(await hp('hero'),120);
