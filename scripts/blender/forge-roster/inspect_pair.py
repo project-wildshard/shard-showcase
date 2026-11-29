@@ -15,7 +15,7 @@ for i,id in enumerate(ids):
         if obj.parent is None:
             # Present the originally flat Blender build along world Z, then yaw
             # the bell further so the pocket behind its lip is visible.
-            turn=Matrix.Rotation(.20 if id=='028' else -.72,4,'Z')
+            turn=Matrix.Rotation({'028':.20,'029':-.72,'030':-.24,'031':.16}.get(id,.16),4,'Z')
             raise_axis=Matrix.Rotation(math.pi/2,4,'X')
             place=Matrix.Translation(((i-(len(ids)-1)*.5)*1.25,0,0))
             obj.matrix_world=place@turn@raise_axis@obj.matrix_world
@@ -33,7 +33,7 @@ for label,pos,power,color,size in [
     obj=bpy.data.objects.new(label,light);scene.collection.objects.link(obj);obj.location=pos;aim(obj,(0,0,.52))
 cam=bpy.data.cameras.new('Orthographic details');camera=bpy.data.objects.new(cam.name,cam)
 scene.collection.objects.link(camera);camera.location=(.25,-6,1.15);aim(camera,(0,0,.55))
-cam.type='ORTHO';cam.ortho_scale=3.48;scene.camera=camera
+cam.type='ORTHO';cam.ortho_scale=3.76 if '031' in ids else 3.48;scene.camera=camera
 scene.render.engine='CYCLES';scene.cycles.samples=48;scene.cycles.use_denoising=False
 scene.render.resolution_x=940;scene.render.resolution_y=850;scene.render.resolution_percentage=100
 scene.render.image_settings.file_format='PNG';scene.render.filepath=str(output)

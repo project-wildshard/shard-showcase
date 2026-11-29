@@ -41,7 +41,9 @@ export const WEAPONS=[
  ['026','Flux Lantern','sweep',1.91,16,.16,.43],
  ['027','Tide Key','chop',2.18,28,.35,.74],
  ['028','Breakwater Harpoon','thrust',2.93,21,.23,.51],
- ['029','Bell Foundry Hammer','chop',2.13,29,.38,.78]
+ ['029','Bell Foundry Hammer','chop',2.13,29,.38,.78],
+ ['030','Silt Sickle','sweep',2.27,18,.21,.49],
+ ['031','Gull Trident','thrust',3.19,23,.31,.65]
 ].map(([id,name,style,reach,power,wind,cycle])=>({id,name,style,reach,power,wind,cycle}));
 function place(o,x,z){
  const before=[o.x,o.z];

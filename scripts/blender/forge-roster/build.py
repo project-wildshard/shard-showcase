@@ -30,6 +30,8 @@ rows=[
  ("027","Tide Key","chop",.65,.095,(.57,.25,.075),[(-.12,.38),(.13,.38),(.14,.72),(.31,.82),(.37,1.06),(.25,1.22),(.105,1.18),(.09,1.01),(.16,.97),(.12,.89),(-.10,.89),(-.155,.96),(-.10,1.05),(-.137,1.22),(-.30,1.20),(-.38,1.045),(-.31,.83),(-.13,.72)]),
  ("028","Breakwater Harpoon","thrust",.91,.075,(.14,.52,.47),[(-.068,.32),(.095,.32),(.106,.61),(.079,.93),(.120,1.22),(.175,1.53),(.144,1.735),(.066,1.93),(.035,1.747),(-.022,1.598),(-.115,1.491),(-.270,1.445),(-.222,1.367),(-.162,1.284),(-.139,1.03),(-.100,.80)]),
  ("029","Bell Foundry Hammer","chop",.66,.128,(.70,.34,.12),[(-.102,.42),(.103,.42),(.139,.72),(.263,.812),(.276,.964),(.156,1.069),(-.124,1.085),(-.218,.967),(-.202,.790),(-.121,.695)]),
+ ("030","Silt Sickle","sweep",.51,.071,(.55,.237,.097),[(-.077,.30),(.076,.32),(.104,.61),(.175,.79),(.215,.96),(.166,1.145),(.048,1.29),(-.117,1.358),(-.324,1.321),(-.438,1.203),(-.431,1.081),(-.38,1.154),(-.284,1.209),(-.142,1.204),(-.036,1.12),(.008,.988),(-.068,.783),(-.101,.590)]),
+ ("031","Gull Trident","thrust",1.04,.066,(.117,.54,.48),[(-.092,.55),(.092,.55),(.129,.78),(.116,1.01),(.076,1.29),(.072,1.52),(.035,1.83),(0,2.04),(-.030,1.83),(-.060,1.55),(-.078,1.27),(-.10,.96),(-.134,.77)]),
 
 ]
 
@@ -243,6 +245,68 @@ for i,(id,label,family,handle,t,accent,poly) in enumerate(rows):
             detail.append(tube(c,"Normalized round cheek washer",-.048,.878,sign*.084,.103,.042,bronze,False,20))
             detail.append(tube(c,"Hex pin",-.048,.878,sign*.11,.05,.031,body,False,6))
         tip=(.468,1.082)
+    elif id=="030":
+        # The crescent is a succession of forged cross-sections. At every
+        # section the inside edge is thin and the outside spine is rounded.
+        bpy.data.objects.remove(lead,do_unlink=True)
+        stations=[((-.081,.30),(.084,.30),.033),((-.088,.46),(.084,.46),.037),
+          ((-.081,.64),(.113,.65),.041),((-.048,.79),(.171,.78),.040),
+          ((.003,.949),(.216,.961),.035),((-.049,1.108),(.166,1.145),.033),
+          ((-.152,1.202),(.056,1.287),.027),((-.285,1.197),(-.120,1.355),.024),
+          ((-.365,1.146),(-.313,1.320),.019),((-.435,1.085),(-.426,1.098),.003)]
+        # A cubic interpolant rounds the plan view without losing the
+        # different cross-section at the ferrule and at the thin hook tip.
+        def smooth_sections(stations):
+            flat=[(*a,*b,w) for a,b,w in stations]
+            for i in range(len(flat)-1):
+                p,q,r,s=(flat[max(0,i-1)],flat[i],flat[i+1],flat[min(i+2,len(flat)-1)])
+                for j in range(4):
+                    t=j/4
+                    x,y,u,v,w=(.5*(2*b+(-a+c)*t+(2*a-5*b+4*c-d)*t*t+(-a+3*b-3*c+d)*t*t*t)
+                                  for a,b,c,d in zip(p,q,r,s))
+                    yield (x,y),(u,v),w
+            yield stations[-1]
+        stations=list(smooth_sections(stations))
+        v=[];f=[]
+        for inside,outside,w in stations:
+            for u,z in [(0,-.0015),(.31,-w),(.87,-w*.61),(1,0),(.87,w*.61),(.31,w),(0,.0015)]:
+                v.append((inside[0]+(outside[0]-inside[0])*u,inside[1]+(outside[1]-inside[1])*u,z))
+        count=7
+        for i in range(len(stations)-1):
+            for j in range(count):
+                a=i*count+j;b=i*count+(j+1)%count;f.append((a,b,b+count,a+count))
+        f.extend((tuple(reversed(range(count))),tuple(range(len(v)-count,len(v)))))
+        mesh=bpy.data.meshes.new("Forged crescent sections");mesh.from_pydata(v,[],f);mesh.update()
+        bm=bmesh.new();bm.from_mesh(mesh);bmesh.ops.recalc_face_normals(bm,faces=list(bm.faces));bm.to_mesh(mesh);bm.free()
+        lead=bpy.data.objects.new("Forged profile",mesh);c.objects.link(lead)
+        mesh.materials.append(edge);mesh.materials.append(body)
+        for face in mesh.polygons:face.material_index=0 if face.index%count in (0,5,6) else 1
+        bevel(lead,.0025)
+        throat=[(-.112,.367),(.117,.352),(.109,.516),(.148,.658),(.106,.717),(-.11,.643),(-.121,.512)]
+        detail.append(slab(c,"Oval copper ferrule",throat,-.048,.096,bronze,body))
+        for sign in (-1,1):
+            for x,y in [(-.055,.402),(.066,.514),(-.067,.599)]:
+                detail.append(tube(c,"Flush ferrule pin",x,y,sign*.052,.016,.010,body,False,10))
+        tip=(-.435,1.085)
+    elif id=="031":
+        # Independent forged fork tines leave two open channels. The sides
+        # are curved inward slightly, distinct from the narrow center blade.
+        lead.data.materials[0]=edge
+        for side in (-1,1):
+            tine=[(.084,.715),(.222,.789),(.348,.924),(.410,1.087),(.410,1.378),
+                  (.371,1.560),(.281,1.807),(.295,1.542),(.291,1.348),(.283,1.160),
+                  (.222,1.025),(.109,.907)]
+            detail.append(slab(c,"Swept open fork tine",[(side*x,y) for x,y in tine],-.036,.072,body,edge))
+            for sign in (-1,1):
+                runner=[(.241,.903),(.329,1.005),(.350,1.207),(.336,1.530),(.314,1.593),(.308,1.235),(.284,1.035),(.221,.927)]
+                detail.append(slab(c,"Worn bronze reinforcing rib",[(side*x,y) for x,y in runner],sign*.041-.005,.010,bronze))
+        bridge=[(-.254,.817),(-.127,.714),(-.098,.532),(.098,.532),(.127,.714),(.254,.817),
+                (.196,.889),(.105,.841),(-.105,.841),(-.196,.889)]
+        detail.append(slab(c,"Forged fork root ferrule",bridge,-.050,.100,bronze,body))
+        for sign in (-1,1):
+            detail.append(slab(c,"Sea glass spine inlay",[(-.024,.761),(.029,.761),(.024,1.311),(.010,1.654),(-.012,1.636),(-.027,1.270)],
+                               sign*.039-.003,.006,m))
+            detail.append(tube(c,"Dark fork socket rivet",0,.650,sign*.057,.043,.017,body,False,12))
     else:
         main=[(cx+(x-cx)*.61,cy+(y-cy)*.64) for x,y in poly]
         for sign in (-1,1):
