@@ -15,7 +15,7 @@ for i,id in enumerate(ids):
         if obj.parent is None:
             # Present the originally flat Blender build along world Z, then yaw
             # the bell further so the pocket behind its lip is visible.
-            turn=Matrix.Rotation({'028':.20,'029':-.72,'030':-.24,'031':.16}.get(id,.16),4,'Z')
+            turn=Matrix.Rotation({'028':.20,'029':-.72,'030':-.24,'031':.16,'032':-.40,'033':.27}.get(id,.16),4,'Z')
             raise_axis=Matrix.Rotation(math.pi/2,4,'X')
             place=Matrix.Translation(((i-(len(ids)-1)*.5)*1.25,0,0))
             obj.matrix_world=place@turn@raise_axis@obj.matrix_world

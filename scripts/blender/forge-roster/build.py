@@ -33,6 +33,10 @@ rows=[
  ("030","Silt Sickle","sweep",.51,.071,(.55,.237,.097),[(-.077,.30),(.076,.32),(.104,.61),(.175,.79),(.215,.96),(.166,1.145),(.048,1.29),(-.117,1.358),(-.324,1.321),(-.438,1.203),(-.431,1.081),(-.38,1.154),(-.284,1.209),(-.142,1.204),(-.036,1.12),(.008,.988),(-.068,.783),(-.101,.590)]),
  ("031","Gull Trident","thrust",1.04,.066,(.117,.54,.48),[(-.092,.55),(.092,.55),(.129,.78),(.116,1.01),(.076,1.29),(.072,1.52),(.035,1.83),(0,2.04),(-.030,1.83),(-.060,1.55),(-.078,1.27),(-.10,.96),(-.134,.77)]),
 
+
+ ("032","Ember Censer","chop",.61,.18,(.96,.24,.044),[(-.098,.55),(.098,.55),(.175,.72),(.215,.90),(.166,1.08),(.073,1.194),(-.070,1.194),(-.166,1.08),(-.215,.90),(-.175,.72)]),
+ ("033","Reef Chisel","thrust",.50,.078,(.057,.58,.44),[(-.085,.33),(.085,.33),(.122,.57),(.106,.91),(.097,1.19),(.109,1.46),(-.045,1.57),(-.104,1.42),(-.095,1.19),(-.115,.83),(-.127,.56)]),
+
 ]
 
 def mat(name,c,metal=.72,r=.33,em=0):
@@ -307,6 +311,64 @@ for i,(id,label,family,handle,t,accent,poly) in enumerate(rows):
             detail.append(slab(c,"Sea glass spine inlay",[(-.024,.761),(.029,.761),(.024,1.311),(.010,1.654),(-.012,1.636),(-.027,1.270)],
                                sign*.039-.003,.006,m))
             detail.append(tube(c,"Dark fork socket rivet",0,.650,sign*.057,.043,.017,body,False,12))
+    elif id=="032":
+        # Solid ceramic core inside an open cage. Ribs run from the ferrule
+        # to the cap; no opaque decorative slab behind the slots.
+        bpy.data.objects.remove(lead,do_unlink=True)
+        lead=orb(c,"Forged profile | fired ember core",(0,.883,0),(.128,.191,.128),m)
+        for y,l,rad in [(.583,.115,.078),(.708,.102,.139),(1.068,.094,.146),(1.135,.052,.099),(1.172,.032,.059)]:
+            detail.append(tube(c,"Turned dark metal cage collar",0,y,0,rad,l,bronze if y in (.708,1.068) else body,v=16))
+        for i in range(7):
+            a=i*math.tau/7
+            vs=[];faces=[]
+            for j in range(10):
+                t0=j/9; y=.697+.387*t0; bend=a+.37*math.sin(t0*math.pi*.88)
+                rad=.112+.105*math.sin(t0*math.pi)**.88
+                width=.063+.049*math.sin(math.pi*t0)
+                for da,rr in [(-width,rad-.028),(width,rad-.028),(width,rad),(-width,rad)]:
+                    vs.append((rr*math.cos(bend+da),y,rr*math.sin(bend+da)))
+            for j in range(9):
+                for k in range(4):
+                    v=j*4+k;w=j*4+(k+1)%4;faces.append((v,w,w+4,v+4))
+            faces.extend(((3,2,1,0),(36,37,38,39)))
+            me=bpy.data.meshes.new("Curved cage rib");me.from_pydata(vs,[],faces);me.update()
+            bm=bmesh.new();bm.from_mesh(me);bmesh.ops.recalc_face_normals(bm,faces=list(bm.faces));bm.to_mesh(me);bm.free()
+            o=bpy.data.objects.new("Forged open cage rib",me);c.objects.link(o);me.materials.append(body)
+            for f in me.polygons:f.use_smooth=f.index%4 in (0,2)
+            bevel(o,.006);detail.append(o)
+        tip=(0,1.188)
+    elif id=="033":
+        # Unequal facets converge on a real bevel, rather than an extruded
+        # silhouette with a triangle pasted on the front.
+        bpy.data.objects.remove(lead,do_unlink=True)
+        profiles=[
+            (.355,-.077,.074,.047,0),(.52,-.115,.115,.068,-.006),
+            (.694,-.121,.120,.062,-.013),(.905,-.106,.103,.054,-.020),
+            (1.212,-.096,.107,.049,-.013),(1.405,-.103,.109,.040,-.025),
+            (1.477,-.096,.099,.023,-.037),(1.535,-.069,.051,.006,-.044),
+        ]
+        v=[];f=[]
+        for y,l,r,d,x in profiles:
+            for u,z in [(.0,0),(.20,-d*.76),(.53,-d),(.81,-d*.63),(1,0),(.84,d*.49),(.42,d*.89),(.16,d*.65)]:
+                end=max(0,(y-1.405)/.13)
+                v.append((l+(r-l)*u,y+end*(.045-.098*u),z))
+        for j in range(len(profiles)-1):
+            for i in range(8):
+                a=j*8+i;b=j*8+(i+1)%8;f.append((a,b,b+8,a+8))
+        f.extend((tuple(reversed(range(8))),tuple(range(len(v)-8,len(v)))))
+        me=bpy.data.meshes.new("Asymmetric thickness sections");me.from_pydata(v,[],f);me.update()
+        bm=bmesh.new();bm.from_mesh(me);bmesh.ops.recalc_face_normals(bm,faces=list(bm.faces));bm.to_mesh(me);bm.free()
+        lead=bpy.data.objects.new("Forged profile | skew chisel blade",me);c.objects.link(lead)
+        me.materials.append(body);me.materials.append(edge);me.materials.append(bronze)
+        for face in me.polygons:
+            face.material_index=1 if face.index>=5*8 or face.index%8 in (0,3,4,7) else 0
+        bevel(lead,.003)
+        detail.append(slab(c,"Keyed bronze ferrule",[(-.111,.329),(.111,.329),(.122,.429),(.091,.533),(-.089,.557),(-.126,.454)],-.059,.118,bronze,body))
+        for sign in (-1,1):
+            detail.append(slab(c,"Channeled green inset",[(-.052,.628),(-.024,.600),(-.013,.673),(-.028,1.214),(-.046,1.225)],
+                sign*.054-.004,.008,m))
+            detail.append(tube(c,"Seated ferrule fastener",-.041,.440,sign*.063,.022,.014,body,False,8))
+        tip=(-.069,1.58)
     else:
         main=[(cx+(x-cx)*.61,cy+(y-cy)*.64) for x,y in poly]
         for sign in (-1,1):
