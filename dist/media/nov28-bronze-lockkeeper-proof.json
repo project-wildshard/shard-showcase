@@ -1,0 +1,13 @@
+{
+  "viewport": [
+    402,
+    874
+  ],
+  "trustedChromiumTouch": true,
+  "gateAvoided": true,
+  "ventAvoided": true,
+  "firstCounterDamage": 41,
+  "victory": 120,
+  "defeatAndReset": true,
+  "errors": []
+}
