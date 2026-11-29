@@ -1,0 +1,77 @@
+{
+  "localOnly": true,
+  "viewport": [
+    402,
+    874
+  ],
+  "trustedChromiumTouch": true,
+  "report": [
+    {
+      "id": "015",
+      "label": "Dock Cleaver",
+      "mode": "before",
+      "damage": 22,
+      "clip": "Chop",
+      "hp": 70,
+      "gripAndTipSockets": true
+    },
+    {
+      "id": "015",
+      "label": "Dock Cleaver",
+      "mode": "after",
+      "damage": 22,
+      "clip": "Chop",
+      "hp": 70,
+      "gripAndTipSockets": true
+    },
+    {
+      "id": "017",
+      "label": "Rivet Maul",
+      "mode": "before",
+      "damage": 30,
+      "clip": "MaulDrop",
+      "hp": 62,
+      "gripAndTipSockets": true
+    },
+    {
+      "id": "017",
+      "label": "Rivet Maul",
+      "mode": "after",
+      "damage": 30,
+      "clip": "MaulDrop",
+      "hp": 62,
+      "gripAndTipSockets": true
+    }
+  ],
+  "artCommit": "d3400ea8e9ae03146eb3f1cdc5677e6cfdb03ed0",
+  "animationKeys": {
+    "015": {
+      "before": {
+        "bytes": 133056,
+        "channels": 12,
+        "clipKeysSha256": "ca795de173eb077e84f45e4fb9a33cc0dcd72f19148c38c169fb1422d4a4eb6f",
+        "triangles": 1672
+      },
+      "after": {
+        "bytes": 142624,
+        "channels": 12,
+        "clipKeysSha256": "ca795de173eb077e84f45e4fb9a33cc0dcd72f19148c38c169fb1422d4a4eb6f",
+        "triangles": 1880
+      }
+    },
+    "017": {
+      "before": {
+        "bytes": 142428,
+        "channels": 12,
+        "clipKeysSha256": "fee02e1331323ee68761fb5c655599973dfb27ea0cb9a3a5ed912ca643544cec",
+        "triangles": 1844
+      },
+      "after": {
+        "bytes": 198524,
+        "channels": 12,
+        "clipKeysSha256": "fee02e1331323ee68761fb5c655599973dfb27ea0cb9a3a5ed912ca643544cec",
+        "triangles": 2636
+      }
+    }
+  }
+}
