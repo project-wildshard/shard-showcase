@@ -179,7 +179,7 @@ for o in kit.objects:
 
 options=sys.argv[sys.argv.index('--')+2:]
 if options:
-    assert len(options)==1 and options[0] in ('floodline','kiln-surveyor','tidemark-salvager'),options
+    assert len(options)==1 and options[0] in ('floodline','kiln-surveyor','tidemark-salvager','estuary-courier'),options
     runpy.run_path(str(Path(__file__).with_name(options[0]+'.py')),init_globals={
         'material':material,'find':find,'profile':profile,'setmat':setmat,'replace':replace,'kit':kit
     })

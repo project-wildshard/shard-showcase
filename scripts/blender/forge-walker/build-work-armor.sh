@@ -6,7 +6,7 @@ body="$root/art/actors/forge-walker"
 preset=${WALKER_PRESET:-work-armor}
 case "$preset" in
   work-armor) opts=() ;;
-  floodline|kiln-surveyor|tidemark-salvager) opts=("$preset") ;;
+  floodline|kiln-surveyor|tidemark-salvager|estuary-courier) opts=("$preset") ;;
   *) printf 'Unknown Walker preset: %s\n' "$preset" >&2; exit 1 ;;
 esac
 tmp=$(mktemp -d "${TMPDIR:-/tmp}/forge-walker-work.XXXXXX")
