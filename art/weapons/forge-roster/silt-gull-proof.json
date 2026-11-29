@@ -1,0 +1,68 @@
+{
+  "rigAndGeometry": [
+    {
+      "id": "WSC-WPN-030",
+      "name": "Silt Sickle",
+      "file": "030.glb",
+      "triangles": 2660,
+      "bytes": 187220,
+      "clips": {
+        "Ready": 0.8,
+        "Attack_sweep": 1.0
+      },
+      "head_bounds": [
+        0.5177,
+        0.0817,
+        0.949
+      ],
+      "sha256": "fec0d420faf8c1935f5bd69ef4e62f1405aaecbfbc4a7c1f7bc5ce29a3938917"
+    },
+    {
+      "id": "WSC-WPN-031",
+      "name": "Gull Trident",
+      "file": "031.glb",
+      "triangles": 1916,
+      "bytes": 140928,
+      "clips": {
+        "Ready": 0.8,
+        "Attack_thrust": 1.0
+      },
+      "head_bounds": [
+        0.263,
+        0.066,
+        1.4718
+      ],
+      "sha256": "b1ba59115a78f98495a8471c7bddaf432bad5adb28d2df45092b04d9f0bbb141"
+    }
+  ],
+  "localBrowser": {
+    "localOnly": true,
+    "viewport": [
+      402,
+      874
+    ],
+    "trustedChromiumTouch": true,
+    "report": [
+      {
+        "id": "030",
+        "label": "Silt Sickle",
+        "mode": "after",
+        "damage": 18,
+        "clip": "Sweep",
+        "hp": 74,
+        "gripAndTipSockets": true
+      },
+      {
+        "id": "031",
+        "label": "Gull Trident",
+        "mode": "after",
+        "damage": 23,
+        "clip": "Thrust",
+        "hp": 69,
+        "gripAndTipSockets": true
+      }
+    ]
+  },
+  "unitTestsPassed": 44,
+  "yardWeaponCount": 18
+}
