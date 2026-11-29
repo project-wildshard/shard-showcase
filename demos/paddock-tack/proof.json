@@ -1,0 +1,239 @@
+{
+  "scope": "W10a local art study; no horse behavior, native placement or physical phone.",
+  "frames": {
+    "porch-desktop": {
+      "viewport": [
+        1320,
+        800
+      ],
+      "view": "porch",
+      "dimensions": {
+        "porch": {
+          "bytes": 896228,
+          "triangles": 8836,
+          "meshes": 6,
+          "size": [
+            5.402,
+            3.534,
+            3.6886
+          ]
+        },
+        "tack": {
+          "bytes": 529696,
+          "triangles": 9364,
+          "meshes": 6,
+          "size": [
+            1.0509,
+            1.2805,
+            1.2245
+          ]
+        }
+      },
+      "clearance": {
+        "porchToTrough": 5.395,
+        "porchToFeedBin": 5.59,
+        "porchToArchivedChuteSide": 7.258,
+        "rightSideAisle": 2.48,
+        "frontEaveY": 2.392
+      },
+      "draws": 336,
+      "triangles": 175463,
+      "linkedProps": 31
+    },
+    "porch-portrait": {
+      "viewport": [
+        402,
+        874
+      ],
+      "view": "porch",
+      "dimensions": {
+        "porch": {
+          "bytes": 896228,
+          "triangles": 8836,
+          "meshes": 6,
+          "size": [
+            5.402,
+            3.534,
+            3.6886
+          ]
+        },
+        "tack": {
+          "bytes": 529696,
+          "triangles": 9364,
+          "meshes": 6,
+          "size": [
+            1.0509,
+            1.2805,
+            1.2245
+          ]
+        }
+      },
+      "clearance": {
+        "porchToTrough": 5.395,
+        "porchToFeedBin": 5.59,
+        "porchToArchivedChuteSide": 7.258,
+        "rightSideAisle": 2.48,
+        "frontEaveY": 2.392
+      },
+      "draws": 300,
+      "triangles": 167830,
+      "linkedProps": 31
+    },
+    "detail-desktop": {
+      "viewport": [
+        1320,
+        800
+      ],
+      "view": "detail",
+      "dimensions": {
+        "porch": {
+          "bytes": 896228,
+          "triangles": 8836,
+          "meshes": 6,
+          "size": [
+            5.402,
+            3.534,
+            3.6886
+          ]
+        },
+        "tack": {
+          "bytes": 529696,
+          "triangles": 9364,
+          "meshes": 6,
+          "size": [
+            1.0509,
+            1.2805,
+            1.2245
+          ]
+        }
+      },
+      "clearance": {
+        "porchToTrough": 5.395,
+        "porchToFeedBin": 5.59,
+        "porchToArchivedChuteSide": 7.258,
+        "rightSideAisle": 2.48,
+        "frontEaveY": 2.392
+      },
+      "draws": 310,
+      "triangles": 170260,
+      "linkedProps": 31
+    },
+    "detail-portrait": {
+      "viewport": [
+        402,
+        874
+      ],
+      "view": "detail",
+      "dimensions": {
+        "porch": {
+          "bytes": 896228,
+          "triangles": 8836,
+          "meshes": 6,
+          "size": [
+            5.402,
+            3.534,
+            3.6886
+          ]
+        },
+        "tack": {
+          "bytes": 529696,
+          "triangles": 9364,
+          "meshes": 6,
+          "size": [
+            1.0509,
+            1.2805,
+            1.2245
+          ]
+        }
+      },
+      "clearance": {
+        "porchToTrough": 5.395,
+        "porchToFeedBin": 5.59,
+        "porchToArchivedChuteSide": 7.258,
+        "rightSideAisle": 2.48,
+        "frontEaveY": 2.392
+      },
+      "draws": 266,
+      "triangles": 142901,
+      "linkedProps": 31
+    },
+    "fit-desktop": {
+      "viewport": [
+        1320,
+        800
+      ],
+      "view": "fit",
+      "dimensions": {
+        "porch": {
+          "bytes": 896228,
+          "triangles": 8836,
+          "meshes": 6,
+          "size": [
+            5.402,
+            3.534,
+            3.6886
+          ]
+        },
+        "tack": {
+          "bytes": 529696,
+          "triangles": 9364,
+          "meshes": 6,
+          "size": [
+            1.0509,
+            1.2805,
+            1.2245
+          ]
+        }
+      },
+      "clearance": {
+        "porchToTrough": 5.395,
+        "porchToFeedBin": 5.59,
+        "porchToArchivedChuteSide": 7.258,
+        "rightSideAisle": 2.48,
+        "frontEaveY": 2.392
+      },
+      "draws": 449,
+      "triangles": 194424,
+      "linkedProps": 31
+    },
+    "fit-portrait": {
+      "viewport": [
+        402,
+        874
+      ],
+      "view": "fit",
+      "dimensions": {
+        "porch": {
+          "bytes": 896228,
+          "triangles": 8836,
+          "meshes": 6,
+          "size": [
+            5.402,
+            3.534,
+            3.6886
+          ]
+        },
+        "tack": {
+          "bytes": 529696,
+          "triangles": 9364,
+          "meshes": 6,
+          "size": [
+            1.0509,
+            1.2805,
+            1.2245
+          ]
+        }
+      },
+      "clearance": {
+        "porchToTrough": 5.395,
+        "porchToFeedBin": 5.59,
+        "porchToArchivedChuteSide": 7.258,
+        "rightSideAisle": 2.48,
+        "frontEaveY": 2.392
+      },
+      "draws": 369,
+      "triangles": 177532,
+      "linkedProps": 31
+    }
+  }
+}
