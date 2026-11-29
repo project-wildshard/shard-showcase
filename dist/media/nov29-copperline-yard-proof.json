@@ -1,0 +1,101 @@
+{
+  "scope": "E02 local Copperline Yard staging; no enemy logic, native collision or physical phone.",
+  "frames": {
+    "threshold-desktop": {
+      "viewport": [
+        1320,
+        800
+      ],
+      "view": "threshold",
+      "probes": 810,
+      "hits": 810,
+      "minPathClear": 1.278,
+      "maxStep": 0,
+      "wallHeight": 3.016,
+      "bayCount": 20,
+      "reelCount": 3,
+      "draws": 327,
+      "triangles": 1044798
+    },
+    "threshold-portrait": {
+      "viewport": [
+        402,
+        874
+      ],
+      "view": "threshold",
+      "probes": 810,
+      "hits": 810,
+      "minPathClear": 1.278,
+      "maxStep": 0,
+      "wallHeight": 3.016,
+      "bayCount": 20,
+      "reelCount": 3,
+      "draws": 299,
+      "triangles": 1020520
+    },
+    "bay-desktop": {
+      "viewport": [
+        1320,
+        800
+      ],
+      "view": "bay",
+      "probes": 810,
+      "hits": 810,
+      "minPathClear": 1.278,
+      "maxStep": 0,
+      "wallHeight": 3.016,
+      "bayCount": 20,
+      "reelCount": 3,
+      "draws": 298,
+      "triangles": 1020518
+    },
+    "bay-portrait": {
+      "viewport": [
+        402,
+        874
+      ],
+      "view": "bay",
+      "probes": 810,
+      "hits": 810,
+      "minPathClear": 1.278,
+      "maxStep": 0,
+      "wallHeight": 3.016,
+      "bayCount": 20,
+      "reelCount": 3,
+      "draws": 238,
+      "triangles": 996351
+    },
+    "service-desktop": {
+      "viewport": [
+        1320,
+        800
+      ],
+      "view": "service",
+      "probes": 810,
+      "hits": 810,
+      "minPathClear": 1.278,
+      "maxStep": 0,
+      "wallHeight": 3.016,
+      "bayCount": 20,
+      "reelCount": 3,
+      "draws": 306,
+      "triangles": 1028140
+    },
+    "service-portrait": {
+      "viewport": [
+        402,
+        874
+      ],
+      "view": "service",
+      "probes": 810,
+      "hits": 810,
+      "minPathClear": 1.278,
+      "maxStep": 0,
+      "wallHeight": 3.016,
+      "bayCount": 20,
+      "reelCount": 3,
+      "draws": 238,
+      "triangles": 998875
+    }
+  }
+}
