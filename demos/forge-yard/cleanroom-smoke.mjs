@@ -2,6 +2,7 @@ import {CLEANROOMS} from './cleanroom-entry.mjs';
 import {chromium} from 'playwright';
 import assert from 'node:assert/strict';
 import {mkdirSync,writeFileSync} from 'node:fs';
+import {resolve} from 'node:path';
 const [origin='http://127.0.0.1:5355/demos/forge-yard/',out='/tmp/executioner-cleanrooms',...selectedAttempts]=process.argv.slice(2);
 mkdirSync(out,{recursive:true});
 const browser=await chromium.launch({executablePath:process.env.CHROMIUM_BINARY,args:['--enable-unsafe-swiftshader','--use-angle=swiftshader',...JSON.parse(process.env.CHROMIUM_EXTRA_ARGS??'[]')]});
@@ -28,6 +29,11 @@ try{
    await dev.send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints});await dev.send('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]});
   };
   const attack=()=>touch?tap('attack'):p.keyboard.press('Space');
+  const baseline=process.env.CLEANROOM_BASELINE;
+  if(baseline){
+   await p.route('**/executioner-cleanrooms/'+attempt+'/attempt.glb',route=>
+    route.fulfill({path:resolve(baseline,attempt+'.glb'),contentType:'model/gltf-binary'}));
+  }
   await p.goto(url.href);
   await p.waitForFunction(()=>['ready','error'].includes(document.querySelector('#yard').dataset.state));
   const selected=await read();

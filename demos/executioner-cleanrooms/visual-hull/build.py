@@ -80,7 +80,12 @@ A={'root':(0,0,0),'pelvis':(0,0,.96),'chest':(0,0,1.29),'neck':(0,0,1.63),'head'
 def limb(name,b,start,end,profile,m,step=.026,rounding=.023):
  d=Vector(end)-Vector(start);q=d.to_track_quat('Z','Y')
  return hull(name,[(z*d.length,a,c,e,f) for z,a,c,e,f in profile],m,b,start,q,step,rounding)
-hull("Forged cuirass",[(1.01,-.14,.14,-.098,.102),(1.09,-.191,.191,-.139,.111),(1.20,-.181,.175,-.143,.133),(1.37,-.224,.232,-.171,.147),(1.49,-.25,.26,-.139,.129),(1.55,-.206,.207,-.112,.112),(1.62,-.096,.101,-.077,.083)],steel,'chest',step=.025,rounding=.065)
+# Recess the shell-facing half of the silhouette; the upper leather
+# backing remains behind the metal and never paints over the breast shells.
+base_torso=[(1.01,-.14,.14,-.098,.102),(1.09,-.191,.191,-.139,.111),
+ (1.20,-.181,.175,-.143,.133),(1.37,-.224,.232,-.171,.147),
+ (1.49,-.25,.26,-.139,.129),(1.55,-.206,.207,-.112,.112),(1.62,-.096,.101,-.077,.083)]
+hull("Recessed leather cuirass underbody",[(z,.84*x,.84*y,.60*a,b) for z,x,y,a,b in base_torso],black,'chest',step=.025,rounding=.05)
 hull("Waist and saddle pelvis",sym([(.876,.158,.103),(.927,.19,.121),(1.024,.179,.122),(1.124,.161,.11)]),black,'pelvis',rounding=.045)
 hull("Ringmail throat",sym([(1.49,.10,.09),(1.56,.108,.091),(1.66,.088,.078),(1.77,.083,.074)]),bright,'neck',step=.020)
 hull("Helmet shell",[(1.69,-.070,.070,-.110,.078),(1.74,-.103,.101,-.139,.102),(1.82,-.103,.101,-.139,.113),(1.915,-.089,.085,-.111,.096),(1.968,-.045,.047,-.054,.061)],steel,'head',step=.017,rounding=.035)
@@ -197,6 +202,51 @@ for i in range(3):
  for u in (.17,.80):
   x,y,z=shoulder(u,.40)
   tube("Peened shoulder rivet",[(x,y,z),(x+.005,y,z)],.0049,bright,'upperL')
+# Two shaped breast shells over the orthogonal torso. The central gap
+# exposes the black underbody; each compressed flange returns into the
+# silhouette rather than ending at a flat color boundary.
+for side in (-1,1):
+ def chest_shell(u,t):
+  z=1.194+.326*t
+  a=.10+1.20*u
+  w=.180+.039*t+.008*sin(pi*t)
+  x=side*(.004+w*sin(a))+.008*sin(pi*t)
+  depth=.145+.038*sin(pi*t*.90)
+  ridge=.009*sin(pi*t)*(1-sin(a))
+  y=-.001-(depth+ridge)*cos(a)+.006*sin(pi*u)*sin(4*pi*t+u)
+  z+=.042*u*u*(1-t)**2-.033*u**4*t*t
+  return x,y,z
+ shell=cloth("Lapped asymmetrical breast shell",18,12,chest_shell,steel,'chest')
+ # Per-vertex planishing, visible in the export rather than studio-only noise.
+ polished=bpy.data.materials.get("Planished and smoke-stained breast steel")
+ if not polished:
+  polished=mat("Planished and smoke-stained breast steel",(.08,.079,.076),.75,.51)
+  nodes=polished.node_tree.nodes
+  colors=nodes.new('ShaderNodeVertexColor');colors.layer_name='PlanishTint'
+  polished.node_tree.links.new(colors.outputs['Color'],nodes.get('Principled BSDF').inputs['Base Color'])
+ shell.data.materials[0]=polished
+ field=shell.data.color_attributes.new(name='PlanishTint',type='FLOAT_COLOR',domain='POINT')
+ shell.data.color_attributes.active_color=field
+ for vert,c in zip(shell.data.vertices,field.data):
+  x,y,z=vert.co
+  drift=.015*sin(39*x+15*z)*sin(17*z-31*x)+.006*sin(108*z+14*x)
+  shallow=max(0,1-abs((z-1.43)/.11))
+  key=.067+drift+.041*shallow*(.46+.54*sin(12*x+11*z)**2)
+  c.color=(key*1.075,key*.96,key*.85,1)
+ for t in (0,1):
+  tube("Worn curled breast flange",[chest_shell(u,t) for u in np.linspace(0,1,19)],.0034,bright,'chest')
+ for u in (.13,.77):
+  x,y,z=chest_shell(u,.9)
+  tube("Low round breast rivet",[(x,y,z),(x,y-.004,z)],.005,gold,'chest')
+for i in range(3):
+ def belly_lame(u,t):
+  a=(2*u-1)*1.42
+  x=(.162+.006*i+.014*t)*sin(a)
+  y=-(.158+.004*i+.014*t)*cos(a)
+  z=1.079+i*.048+.062*t+.022*sin(a)**2+.006*i*sin(a)
+  return x,y,z
+ cloth("Overlapping forged belly lame %d"%i,18,4,belly_lame,steel,'chest')
+ tube("Planished lower lame edge %d"%i,[belly_lame(u,0) for u in np.linspace(0,1,21)],.0034,bright,'chest')
 # One long center-lapped panel and a shorter offset side fall, measured
 # against the full costume silhouette. The back/side panel opens the knees
 # instead of repeating the shape of the central cloth.
@@ -247,8 +297,6 @@ for i in range(5):
  tube("Brow anchor stud",[(x*.69,-.161,1.828),(x*.69,-.153,1.828)],.0037,gold,'head')
 # Small geometry details are export-visible; no studio-only procedural shader disguise.
 for k in (-1,1):
- tube('Cuirass sweeping facet seam',[(x*k,y,z) for x,y,z in [(.03,-.170,1.382),(.127,-.159,1.44),(.181,-.13,1.476),(.215,-.101,1.469)]],.0038,bright,'chest')
- tube('Cuirass waist lapped roll',[(x*k,y,z) for x,y,z in [(.01,-.144,1.123),(.055,-.140,1.139),(.105,-.128,1.168),(.158,-.106,1.177)]],.0045,bright,'chest')
  for i in range(4):
   x=k*(.022+i*.020);z=1.622-.013*i
   tube('Throat mail ring',[(x+.009*cos(t),-.089+.001*i,z+.009*sin(t)) for t in np.linspace(0,2*pi,10)],.0027,steel,'neck')

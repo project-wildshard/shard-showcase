@@ -60,11 +60,38 @@ for(let i=0;i<4;i++){let z=1.63+i*.019;rings('throat rolled hem '+i,'neck','stee
 blob('shrouded head','head','black',0,.009,1.803,.1,.086,.139);
 rings('hood drape','head','black',[[0,.041,1.648,.081,.074],[0,.036,1.69,.108,.091],[0,.021,1.75,.115,.106],[0,.015,1.836,.111,.115],[0,.02,1.913,.085,.092],[0,.029,1.961,.033,.043],[0,.032,1.975,.001,.001]],.95,TAU-.95,44,.04);
 rings('hood crown fold','head','steel',[[0,.013,1.866,.107,.106],[0,.013,1.90,.092,.112],[0,.014,1.936,.071,.094],[0,.023,1.962,.047,.071],[0,.029,1.977,.005,.009]],-.98,1.09,28,.045);
-rings('ivory forged visor','head','bone',[[0,-.005,1.737,.038,.082],[0,-.013,1.756,.061,.085],[0,-.014,1.793,.075,.096],[0,-.013,1.826,.079,.105],[0,-.004,1.867,.071,.102],[0,.002,1.9,.043,.083],[0,.009,1.917,.018,.058]],-1.45,1.45,38);
-for(const [i,z] of [1.774,1.789,1.807,1.829].entries()){
- rings('recessed visor slit '+i,'head','black',[[0,-.024,z,.07,.099],[0,-.025,z+.005,.073,.10],[0,-.024,z+.009,.07,.099]],-.95,.95,28);
+// Continuous curved surfaces with an actual horizontal opening in the
+// mask geometry. The dark shrouded head is behind that opening. The cheek
+// return deepens the outer silhouette without borrowing the hull mesh.
+const maskSections=[
+ [1.721,.055,.103],[1.759,.081,.115],[1.802,.098,.128],
+ [1.849,.101,.129],[1.892,.080,.115],[1.923,.055,.089],[1.937,.028,.072]
+];
+function maskXYZ(point,a,off=0){
+ const [z,w,d]=point, corner=sin(a)*sin(a),ridge=.009*Math.exp(-Math.abs(a)/.21);
+ return [w*sin(a),-.011-(d+off)*cos(a)-ridge,z+.022*corner];
 }
-for(const x of [-.035,.035])blob('muted eye optic','head','glow',x,-.116,1.834,.015,.003,.0025);
+function maskSurface(name,mat,profile,limit,off=0){
+ surface(name,'head',mat,46,profile.length*4,(u,v)=>{
+  const q=v*(profile.length-1),i=Math.min(Math.floor(q),profile.length-2);
+  return maskXYZ(lerp(profile[i],profile[i+1],q-i),mix(-limit,limit,u),off);
+ });
+}
+maskSurface('Ivory fired mask lower shell','bone',maskSections.slice(0,3),1.29);
+maskSurface('Ivory fired mask raised brow','bone',maskSections.slice(3),1.26);
+maskSurface('Forged upper lip over exposed visor','edge',[[1.843,.102,.127],[1.849,.103,.132],[1.855,.104,.133]],1.26,.003);
+maskSurface('Lower edge below open visor','steel',[[1.795,.099,.126],[1.803,.100,.131],[1.810,.099,.129]],1.24,.003);
+for(const side of [-1,1]){
+ surface('Rolled outer cheek return '+side,'head','steel',14,25,(u,v)=>{
+  const q=v*4.72,i=Math.min(Math.floor(q),maskSections.length-2);
+  return maskXYZ(lerp(maskSections[i],maskSections[i+1],q-i),side*mix(1.19,1.67,u),-.001+.007*sin(Math.PI*u));
+ });
+ blob('Eye behind the visor edge','head','glow',side*.034,-.132,1.829,.017,.003,.0024);
+ for(let j=0;j<3;j++) surface('Cheek draw slot '+side+'-'+j,'head','black',13,5,(u,v)=>{
+  const a=side*mix(.33+.08*j,.90+.05*j,u);
+  return maskXYZ([1.749+.014*j+.005*v,.075+.006*j,.111+.006*j],a,.0015);
+ });
+}
 // Separate cut panels with pleats that start at a pinned gathering and
 // broaden toward an anisotropic, bias-cut edge. The front still moves on
 // the apron bone; side and back returns remain on the pelvis.
