@@ -1,0 +1,49 @@
+{
+  "browser": {
+    "viewport": [
+      402,
+      874
+    ],
+    "trustedChromiumTouch": true,
+    "confirmedRingDamage": 18,
+    "ringAvoidedFromInside": true,
+    "specialAvoidedFromOutside": true,
+    "fullHealthVictory": 120,
+    "resetEnemyHp": 74,
+    "errors": []
+  },
+  "model": {
+    "bytes": 219704,
+    "sha256": "0ba32d6ffc27cecf9fb71cec332be4458592e61a7e37c898009db9c5313d126e",
+    "triangles": 6984,
+    "drawPrimitives": 21,
+    "joints": [
+      "root",
+      "body",
+      "wheel",
+      "core",
+      "petal0",
+      "petal1",
+      "petal2"
+    ],
+    "sockets": [
+      "ground_socket",
+      "weak_socket",
+      "attack_socket"
+    ],
+    "names": [
+      "Idle",
+      "Move",
+      "Turn",
+      "Windup",
+      "Attack",
+      "Special",
+      "Recover",
+      "Hit",
+      "Defeat"
+    ],
+    "channels": 189
+  },
+  "unitTestsPassed": 43,
+  "prototypeOnly": true
+}
