@@ -1,0 +1,97 @@
+{
+  "scope": "W9b local Rock Lookout composition only; no native navigation or real phone.",
+  "frames": {
+    "vista-desktop": {
+      "viewport": [
+        1320,
+        800
+      ],
+      "view": "vista",
+      "calls": 141,
+      "triangles": 498365,
+      "shelfY": 16,
+      "benchBounds": [
+        -0.31650002300739305,
+        16,
+        -0.9549999833106995,
+        0.31650000065565126,
+        16.60450007021427,
+        0.9549999833106996
+      ],
+      "treeInstances": 6,
+      "distantFirInstances": 273,
+      "terrainPlants": 65,
+      "houseInstances": 10,
+      "modelFiles": 11
+    },
+    "vista-portrait": {
+      "viewport": [
+        402,
+        874
+      ],
+      "view": "vista",
+      "calls": 129,
+      "triangles": 471703,
+      "shelfY": 16,
+      "benchBounds": [
+        -0.31650002300739305,
+        16,
+        -0.9549999833106995,
+        0.31650000065565126,
+        16.60450007021427,
+        0.9549999833106996
+      ],
+      "treeInstances": 6,
+      "distantFirInstances": 273,
+      "terrainPlants": 65,
+      "houseInstances": 10,
+      "modelFiles": 11
+    },
+    "shelf-desktop": {
+      "viewport": [
+        1320,
+        800
+      ],
+      "view": "shelf",
+      "calls": 114,
+      "triangles": 286362,
+      "shelfY": 16,
+      "benchBounds": [
+        -0.31650002300739305,
+        16,
+        -0.9549999833106995,
+        0.31650000065565126,
+        16.60450007021427,
+        0.9549999833106996
+      ],
+      "treeInstances": 6,
+      "distantFirInstances": 273,
+      "terrainPlants": 65,
+      "houseInstances": 10,
+      "modelFiles": 11
+    },
+    "shelf-portrait": {
+      "viewport": [
+        402,
+        874
+      ],
+      "view": "shelf",
+      "calls": 114,
+      "triangles": 286362,
+      "shelfY": 16,
+      "benchBounds": [
+        -0.31650002300739305,
+        16,
+        -0.9549999833106995,
+        0.31650000065565126,
+        16.60450007021427,
+        0.9549999833106996
+      ],
+      "treeInstances": 6,
+      "distantFirInstances": 273,
+      "terrainPlants": 65,
+      "houseInstances": 10,
+      "modelFiles": 11
+    }
+  }
+}
