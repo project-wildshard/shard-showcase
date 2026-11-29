@@ -8,7 +8,9 @@ mkdirSync(out,{recursive:true});
 const browser=await chromium.launch({executablePath:process.env.CHROMIUM_BINARY,args:['--enable-unsafe-swiftshader','--use-angle=swiftshader',...JSON.parse(process.env.CHROMIUM_EXTRA_ARGS??'[]')]});
 const report=[];
 try{
- const pairs=process.env.FORGE_OPEN_FRAME_PAIR
+ const pairs=process.env.FORGE_BELL_HARPOON_PAIR
+   ?[['028','Breakwater Harpoon',21,'thrust','Thrust'],['029','Bell Foundry Hammer',29,'chop','Chop']]
+   :process.env.FORGE_OPEN_FRAME_PAIR
    ?[['021','Beacon Lance',20,'thrust','Thrust'],['024','Glassbreaker Fan',17,'sweep','Sweep']]
    :process.env.FORGE_FRESH_PAIR
    ?[['026','Flux Lantern',16,'sweep','Sweep'],['027','Tide Key',28,'chop','Chop']]

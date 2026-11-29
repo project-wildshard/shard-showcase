@@ -28,6 +28,8 @@ rows=[
  ("025","Rail Needle","thrust",.48,.053,(.93,.73,.23),[(-.07,.16),(.07,.16),(.085,.4),(.165,.48),(.112,.58),(.055,.68),(.04,1.48),(0,1.79),(-.044,1.48),(-.067,.67),(-.15,.54),(-.16,.43),(-.09,.37)]),
  ("026","Flux Lantern","sweep",.39,.10,(.035,.61,.54),[(-.13,.24),(.13,.24),(.17,.41),(.15,.50),(.07,.58),(-.07,.58),(-.15,.50),(-.17,.41)]),
  ("027","Tide Key","chop",.65,.095,(.57,.25,.075),[(-.12,.38),(.13,.38),(.14,.72),(.31,.82),(.37,1.06),(.25,1.22),(.105,1.18),(.09,1.01),(.16,.97),(.12,.89),(-.10,.89),(-.155,.96),(-.10,1.05),(-.137,1.22),(-.30,1.20),(-.38,1.045),(-.31,.83),(-.13,.72)]),
+ ("028","Breakwater Harpoon","thrust",.91,.075,(.14,.52,.47),[(-.068,.32),(.095,.32),(.106,.61),(.079,.93),(.120,1.22),(.175,1.53),(.144,1.735),(.066,1.93),(.035,1.747),(-.022,1.598),(-.115,1.491),(-.270,1.445),(-.222,1.367),(-.162,1.284),(-.139,1.03),(-.100,.80)]),
+ ("029","Bell Foundry Hammer","chop",.66,.128,(.70,.34,.12),[(-.102,.42),(.103,.42),(.139,.72),(.263,.812),(.276,.964),(.156,1.069),(-.124,1.085),(-.218,.967),(-.202,.790),(-.121,.695)]),
 
 ]
 
@@ -198,6 +200,49 @@ for i,(id,label,family,handle,t,accent,poly) in enumerate(rows):
             for x,y in [(-.096,.619),(.101,.619),(-.205,.899),(.206,.897)]:
                 detail.append(tube(c,"Countersunk lock pin",x,y,sign*.067,.019,.014,edge,False,10))
         lead.data.materials[0]=body
+    elif id=="028":
+        # Twisted swept blade: a pronounced concave trailing barb, narrow
+        # sharpened edge, and a stand-off brass runner with a real air gap.
+        lead.data.materials[0]=edge
+        inner=[(-.087,.45),(.052,.45),(.046,.90),(.094,1.262),(.136,1.553),(.095,1.746),
+               (.024,1.620),(-.076,1.511),(-.177,1.449),(-.140,1.382),(-.117,1.262),(-.091,.91)]
+        rail=[(-.077,.53),(-.178,.596),(-.213,.70),(-.227,.91),(-.194,1.098),(-.135,1.205),
+              (-.120,1.142),(-.151,1.012),(-.162,.896),(-.148,.730),(-.071,.662)]
+        detail.append(slab(c,"Cast counter-current runner",rail,-.080,.160,bronze,body))
+        for sign in (-1,1):
+            detail.append(slab(c,"Heat darkened harpoon spine",inner,sign*.038-.012,.024,body))
+            detail.append(slab(c,"Shallow sea-glass fuller",[(-.056,.665),(.018,.66),(.011,.895),(.049,1.25),
+                               (.086,1.475),(.041,1.415),(-.032,1.208),(-.062,.908)],sign*.054-.003,.006,m))
+            detail.append(tube(c,"Runner foot bronze pin",-.065,.613,sign*.072,.025,.022,bronze,False,12))
+        for y in (.302,.372,.442):
+            detail.append(tube(c,"Forged socket collar",0,y,0,.065,.043,body if y!=.372 else bronze,v=14))
+    elif id=="029":
+        # Offset bell-shaped peen cast as successive circular sections. The
+        # last face is actually recessed, not a dark plate applied over a flat cap.
+        rings=[(.104,.076),(.181,.114),(.286,.121),(.369,.162),(.403,.189),
+               (.452,.202),(.482,.183),(.482,.137),(.445,.121)]
+        n=24;v=[];f=[]
+        for x,r in rings:
+            for j in range(n):
+                a=math.tau*j/n
+                v.append((x,.891+r*math.cos(a),r*math.sin(a)))
+        for i in range(len(rings)-1):
+            for j in range(n):f.append((i*n+j,i*n+(j+1)%n,(i+1)*n+(j+1)%n,(i+1)*n+j))
+        f += [tuple(reversed(range(n))),tuple(range(len(v)-n,len(v)))]
+        mesh=bpy.data.meshes.new("Bell die");mesh.from_pydata(v,[],f);mesh.update()
+        bm=bmesh.new();bm.from_mesh(mesh);bmesh.ops.recalc_face_normals(bm,faces=list(bm.faces));bm.to_mesh(mesh);bm.free()
+        bell=bpy.data.objects.new("Hollow bell die",mesh);c.objects.link(bell);detail.append(bell)
+        for material in (bronze,edge,body):mesh.materials.append(material)
+        for face in mesh.polygons:
+            face.material_index=2 if face.index>=7*n else 1 if face.index>=5*n else 0
+            face.use_smooth=face.index<n*(len(rings)-1)
+        bevel(bell,.006)
+        counter=[(-.41,.840),(-.354,.780),(-.201,.766),(-.138,.811),(-.140,.997),(-.244,1.029),(-.355,1.002),(-.410,.945)]
+        detail.append(slab(c,"Forged counterweight wedge",counter,-.107,.214,body,edge))
+        for sign in (-1,1):
+            detail.append(tube(c,"Normalized round cheek washer",-.048,.878,sign*.084,.103,.042,bronze,False,20))
+            detail.append(tube(c,"Hex pin",-.048,.878,sign*.11,.05,.031,body,False,6))
+        tip=(.468,1.082)
     else:
         main=[(cx+(x-cx)*.61,cy+(y-cy)*.64) for x,y in poly]
         for sign in (-1,1):

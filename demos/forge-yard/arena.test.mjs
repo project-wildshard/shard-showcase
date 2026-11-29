@@ -4,9 +4,9 @@ import {readFileSync} from 'node:fs';
 import {WEAPONS,create,spawn,press,select,tick,ramOpen,sweepRadius,splitMarks,seedMarks,harrowLine,loomContact,LOOM_CORE,LOOM_INNER,LOOM_OUTER} from './arena.mjs';
 const spec=JSON.parse(readFileSync(new URL('../../art/actors/dock-enemies/manifest.json',import.meta.url))).enemyTypes;
 const advance=(s,d,dir)=>{for(let i=0;i<d*60;i++)tick(s,1/60,dir);};
-test('all twelve weapons equip and damage a reachable enemy once per swing',()=>{
- assert.equal(WEAPONS.length,14);
- for(let i=0;i<12;i++){
+test('all sixteen weapons equip and damage a reachable enemy once per swing',()=>{
+ assert.equal(WEAPONS.length,16);
+ for(let i=0;i<WEAPONS.length;i++){
   const s=create(spec);const e=spawn(s,0,{x:0,z:4.3});
   select(s,i);assert(press(s,'attack'));advance(s,.6);
   assert.equal(e.life,e.maxHp-WEAPONS[i].power);
