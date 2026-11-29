@@ -1,0 +1,27 @@
+{
+  "scope": "Standalone and exact browser reimports; no level transforms, donors or navigation.",
+  "models": [
+    {
+      "file": "wsc-module-042-copperline-divider.glb",
+      "size": [
+        3.852,
+        3.016,
+        0.794
+      ],
+      "triangles": 4860,
+      "bytes": 409076,
+      "sha256": "d5551e38112068a6b8cea5e484f85c29112953c28667750f6af8e3537b45fcfe"
+    },
+    {
+      "file": "wsc-prop-088-washdown-reel.glb",
+      "size": [
+        1.366,
+        1.315,
+        0.91311
+      ],
+      "triangles": 7622,
+      "bytes": 222324,
+      "sha256": "515daed0f26332de1be932fa7e8eeb06e048d4ff16c51b2d22a69649242d048f"
+    }
+  ]
+}
