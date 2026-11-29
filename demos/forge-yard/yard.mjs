@@ -51,7 +51,7 @@ try{
  const spar=query.get('opponent')==='executioner';
  const cleanroom=spar?cleanroomEntry(query):null;
  const heroPreset=query.get('hero')??(cleanroom?'work-armor':'base');
- const heroArmor=['work-armor','floodline'].includes(heroPreset)?heroPreset:null;
+ const heroArmor=['work-armor','floodline','kiln-surveyor'].includes(heroPreset)?heroPreset:null;
  const returning=spar&&query.get('recovery')==='step';
  const requestedCostume=query.get('costume');
  const costume=returning&&['split','glove'].includes(requestedCostume)?requestedCostume:null;

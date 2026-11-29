@@ -1,0 +1,31 @@
+{
+  "rig": {
+    "clipCount": 12,
+    "articulatedJointCount": 18,
+    "allAnimationKeysExact": true,
+    "allRigAndSocketTransformsExact": true,
+    "sockets": [
+      "grip_R",
+      "grip_L",
+      "ground_socket"
+    ]
+  },
+  "animationChannels": 648,
+  "glbBytes": 607668,
+  "triangles": 14882,
+  "localFight": {
+    "viewport": [
+      402,
+      874
+    ],
+    "trustedChromiumTouch": true,
+    "hero": "kiln-surveyor",
+    "weaponSocket": "grip_R",
+    "gateAvoided": true,
+    "ventAvoided": true,
+    "firstCounterDamage": 41,
+    "victory": 120,
+    "defeatAndReset": true,
+    "errors": []
+  }
+}

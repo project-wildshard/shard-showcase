@@ -18,6 +18,9 @@ try {
   return r>=min&&r<=max;
  },[min,max],{timeout:20000});
  await p.goto(url);await wait('state','ready');
+ const hero=new URL(url).searchParams.get('hero');
+ assert.equal(await yard.getAttribute('data-hero-armor'),hero);
+ assert.equal(await yard.getAttribute('data-weapon-socket'),'grip_R');
  await p.locator('#rival').selectOption({label:'Bronze Lockkeeper'});
  await wait('enemy','WSC-ENM-021');
  await p.locator('#weapon').selectOption('017');await wait('equipped','017');
@@ -54,5 +57,5 @@ try {
  await p.waitForFunction(()=>+document.querySelector('#enemy-hp').textContent===77);
  assert.equal(await hp('hero'),120);assert.equal(await yard.getAttribute('data-lock-release'),null);
  assert.deepEqual(errors,[]);
- writeFileSync(join(out,'proof.json'),JSON.stringify({viewport:[402,874],trustedChromiumTouch:true,gateAvoided:true,ventAvoided:true,firstCounterDamage:41,victory,defeatAndReset:true,errors},null,2)+'\n');
+ writeFileSync(join(out,'proof.json'),JSON.stringify({viewport:[402,874],trustedChromiumTouch:true,...(hero?{hero,weaponSocket:'grip_R'}:{}),gateAvoided:true,ventAvoided:true,firstCounterDamage:41,victory,defeatAndReset:true,errors},null,2)+'\n');
 } finally {await browser.close();}
