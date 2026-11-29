@@ -26,6 +26,9 @@ rows=[
  ("023","Counterweight Flail","chop",.52,.11,(.80,.23,.34),[(-.33,.83),(-.23,.68),(-.08,.73),(0,.64),(.08,.73),(.23,.68),(.33,.83),(.31,1.09),(.20,1.21),(-.21,1.21),(-.34,1.07)]),
  ("024","Glassbreaker Fan","sweep",.30,.096,(.27,.71,.95),[(-.09,.13),(.10,.13),(.10,.33),(.42,.54),(.49,.72),(.25,.91),(0,.99),(-.28,.91),(-.49,.71),(-.42,.56),(-.10,.33)]),
  ("025","Rail Needle","thrust",.48,.053,(.93,.73,.23),[(-.07,.16),(.07,.16),(.085,.4),(.165,.48),(.112,.58),(.055,.68),(.04,1.48),(0,1.79),(-.044,1.48),(-.067,.67),(-.15,.54),(-.16,.43),(-.09,.37)]),
+ ("026","Flux Lantern","sweep",.39,.10,(.035,.61,.54),[(-.13,.24),(.13,.24),(.17,.41),(.15,.50),(.07,.58),(-.07,.58),(-.15,.50),(-.17,.41)]),
+ ("027","Tide Key","chop",.65,.095,(.57,.25,.075),[(-.12,.38),(.13,.38),(.14,.72),(.31,.82),(.37,1.06),(.25,1.22),(.105,1.18),(.09,1.01),(.16,.97),(.12,.89),(-.10,.89),(-.155,.96),(-.10,1.05),(-.137,1.22),(-.30,1.20),(-.38,1.045),(-.31,.83),(-.13,.72)]),
+
 ]
 
 def mat(name,c,metal=.72,r=.33,em=0):
@@ -68,6 +71,16 @@ def clip(rig,name,keys):
             p.keyframe_insert(data_path="rotation_euler",frame=f,group=n);p.keyframe_insert(data_path="location",frame=f,group=n)
     a=rig.animation_data.action;a.name=name;rig.animation_data.action=None
     t=rig.animation_data.nla_tracks.new();t.name=name;t.strips.new(name,1,a)
+def orb(c,name,xyz,scale,ma):
+    bpy.ops.mesh.primitive_uv_sphere_add(segments=20,ring_count=12,location=xyz)
+    o=bpy.context.object;o.name=name;o.scale=scale;link(o,c,ma)
+    for f in o.data.polygons:f.use_smooth=True
+    return o
+def ring(c,name,xyz,r,t,ma,angle=0):
+    bpy.ops.mesh.primitive_torus_add(major_segments=26,minor_segments=8,location=xyz,major_radius=r,minor_radius=t,rotation=(0,angle,0))
+    o=bpy.context.object;o.name=name;link(o,c,ma)
+    for f in o.data.polygons:f.use_smooth=True
+    return o
 assert selected <= {r[0] for r in rows}, selected
 for i,(id,label,family,handle,t,accent,poly) in enumerate(rows):
     if selected and id not in selected: continue
@@ -109,6 +122,25 @@ for i,(id,label,family,handle,t,accent,poly) in enumerate(rows):
                 o=tube(c,name,sign*x,.924,0,r,d,ma,False,12)
                 o.rotation_euler.y=math.pi/2
                 detail.append(o)
+    elif id=="026":
+        # A floating glaze core inside interlocking rails. No flat infill;
+        # ambient light can pass through the cage in side view.
+        luminous=mat("Flux ceramic captive light",(.035,.56,.44),.14,.30,1.65)
+        detail.append(orb(c,"Glazed flux seed",(0,.76,0),(.107,.150,.102),luminous))
+        detail.append(ring(c,"Bronze outer gimbal",(0,.76,0),.241,.023,bronze))
+        detail.append(ring(c,"Nickel cross gimbal",(0,.76,0),.206,.018,edge,math.pi/2))
+        detail.append(tube(c,"Gimbal outer cap",0,1.015,0,.064,.086,body,v=8))
+        for k in (-1,1):
+            detail.append(orb(c,"Glazed counterweight",(k*.235,.755,0),(.033,.051,.042),edge))
+        tip=(0,1.058)
+    elif id=="027":
+        # The concave Tide Key jaws are open. Dark cheek plates and a copper
+        # collar support the silhouette rather than filling the jaw gap.
+        for sign in (-1,1):
+            detail.append(slab(c,"Oxidized yoke shoe",[(-.138,.53),(.143,.53),(.131,.738),(.212,.814),(.169,.866),(-.166,.872),(-.222,.814),(-.138,.731)],sign*.047-.011,.022,bronze))
+            for x,y in [(-.096,.619),(.101,.619),(-.205,.899),(.206,.897)]:
+                detail.append(tube(c,"Countersunk lock pin",x,y,sign*.067,.019,.014,edge,False,10))
+        lead.data.materials[0]=body
     else:
         main=[(cx+(x-cx)*.61,cy+(y-cy)*.64) for x,y in poly]
         for sign in (-1,1):
@@ -139,7 +171,7 @@ for i,(id,label,family,handle,t,accent,poly) in enumerate(rows):
     if selected: continue
     for track in rig.animation_data.nla_tracks:track.mute=True
     S.frame_set(1)
-    rig.location=((i%4-1.5)*1.36,((2-i//4)-1)*3.01,0)
+    rig.location=((i%4-1.5)*1.36,(((len(rows)-1)//4)*.5-i//4)*3.01,0)
     curve=bpy.data.curves.new(label,"FONT");curve.body=label;curve.size=.125;curve.align_x="CENTER";curve.materials.append(label_material)
     caption=bpy.data.objects.new(label+" caption",curve);c.objects.link(caption);caption.location=(rig.location.x,rig.location.y-1.33,.001)
 
@@ -150,7 +182,7 @@ for n,p,E,m,h in (("Cool",(-3,2,6),1600,(.64,.82,1),6),("Warm",(4,-3,4),1250,(1,
     light=bpy.data.lights.new(n,"AREA");light.energy=E;light.size=h;light.color=m
     o=bpy.data.objects.new(n,light);S.collection.objects.link(o);o.location=p;aim(o,(0,0,0))
 c=bpy.data.cameras.new("Kit board");o=bpy.data.objects.new("Kit board",c);S.collection.objects.link(o);S.camera=o
-o.location=(0,.44,14);o.rotation_euler=(0,0,0);c.type="ORTHO";c.ortho_scale=10.45
+o.location=(0,.44,14);o.rotation_euler=(0,0,0);c.type="ORTHO";c.ortho_scale=13.2
 S.render.engine="CYCLES";S.cycles.use_denoising=False;S.cycles.samples=36
 S.render.resolution_x=1020;S.render.resolution_y=1320;S.render.resolution_percentage=100;S.render.image_settings.file_format="PNG"
 S.render.filepath=str(SCRATCH/"forge-roster.png")

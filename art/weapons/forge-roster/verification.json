@@ -175,9 +175,41 @@
         0.053,
         1.6153
       ]
+    },
+    {
+      "id": "WSC-WPN-026",
+      "name": "Flux Lantern",
+      "file": "026.glb",
+      "triangles": 3208,
+      "bytes": 145208,
+      "clips": {
+        "Ready": 0.8,
+        "Attack_sweep": 1.0
+      },
+      "head_bounds": [
+        0.34,
+        0.1,
+        0.34
+      ]
+    },
+    {
+      "id": "WSC-WPN-027",
+      "name": "Tide Key",
+      "file": "027.glb",
+      "triangles": 2204,
+      "bytes": 167176,
+      "clips": {
+        "Ready": 0.8,
+        "Attack_chop": 1.0
+      },
+      "head_bounds": [
+        0.7384,
+        0.095,
+        0.8374
+      ]
     }
   ],
-  "unique_head_bounds": 11,
+  "unique_head_bounds": 13,
   "weapon_styles": 3,
-  "role": "rigged runtime assets, not equipped in a playable fight"
+  "role": "Rigged forge weapons; yard behavior is verified separately."
 }

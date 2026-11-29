@@ -21,7 +21,7 @@ test('visual impact clamping is finite for overlap, a missing socket or an extre
 
 test('all twelve original weapon exports contain both authored motion sockets',()=>{
  const root=new URL('../../art/weapons/',import.meta.url);
- const files=['signal-shear/signal-shear.glb',...Array.from({length:11},(_,i)=>'forge-roster/'+String(i+15).padStart(3,'0')+'.glb')];
+ const files=['signal-shear/signal-shear.glb',...Array.from({length:13},(_,i)=>'forge-roster/'+String(i+15).padStart(3,'0')+'.glb')];
  for(const file of files){
   const b=readFileSync(new URL(file,root));
   const g=JSON.parse(b.subarray(20,20+b.readUInt32LE(12)));

@@ -5,7 +5,7 @@ import {WEAPONS,create,spawn,press,select,tick,ramOpen,sweepRadius,splitMarks,se
 const spec=JSON.parse(readFileSync(new URL('../../art/actors/dock-enemies/manifest.json',import.meta.url))).enemyTypes;
 const advance=(s,d,dir)=>{for(let i=0;i<d*60;i++)tick(s,1/60,dir);};
 test('all twelve weapons equip and damage a reachable enemy once per swing',()=>{
- assert.equal(WEAPONS.length,12);
+ assert.equal(WEAPONS.length,14);
  for(let i=0;i<12;i++){
   const s=create(spec);const e=spawn(s,0,{x:0,z:4.3});
   select(s,i);assert(press(s,'attack'));advance(s,.6);

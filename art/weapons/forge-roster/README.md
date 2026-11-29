@@ -22,3 +22,16 @@ blender -b -t 4 --python-exit-code 1 --python scripts/blender/forge-roster/build
 This selected export writes only the two GLBs to the given scratch directory.
 Dock Cleaver has an exposed nickel edge, raised spine and copper heel shoe.
 Rivet Maul has turned striking dies, a forged cheek and a brass service plate.
+
+## Flux Lantern and Tide Key
+
+Two new selectable Forge Yard weapons, not skins of existing geometry.
+Flux Lantern uses the Sweep stance: rotating-gimbal styling around a captive
+glaze light. Tide Key uses Chop: an open crescent yoke with copper cheek
+plates. Both have hand and tip sockets, two rigid joints, Ready and attack
+clips. Each uses the existing Walker animation family, not a new body clip.
+
+```sh
+blender -b -t 4 --python-exit-code 1 --python scripts/blender/forge-roster/build.py -- /tmp/forge-new-pair 026 027
+FORGE_FRESH_PAIR=1 node demos/forge-yard/forged-pair-smoke.mjs http://127.0.0.1:5356/demos/forge-yard/ /tmp/forge-new-pair
+```

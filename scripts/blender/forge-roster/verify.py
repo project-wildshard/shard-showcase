@@ -50,6 +50,6 @@ for f in sorted(p.glob("*.glb")):
     label=next(x["name"] for x in nodes if x["name"].startswith(f.stem+" "))
     results.append({"id":"WSC-WPN-"+f.stem,"name":label.split(" ",1)[1],"file":f.name,"triangles":tris,
                     "bytes":len(b),"clips":clips,"head_bounds":bound})
-assert len(results)==11 and len(bounds)==11
+assert len(results)==13 and len(bounds)==13
 print(json.dumps({"weapons":results,"unique_head_bounds":len(bounds),"weapon_styles":3,
                   "role":"rigged runtime assets, not equipped in a playable fight"},indent=2))

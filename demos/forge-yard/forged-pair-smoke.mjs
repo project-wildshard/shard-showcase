@@ -8,7 +8,10 @@ mkdirSync(out,{recursive:true});
 const browser=await chromium.launch({executablePath:process.env.CHROMIUM_BINARY,args:['--enable-unsafe-swiftshader','--use-angle=swiftshader',...JSON.parse(process.env.CHROMIUM_EXTRA_ARGS??'[]')]});
 const report=[];
 try{
- for(const [id,label,damage] of [['015','Dock Cleaver',22],['017','Rivet Maul',30]])
+ const pairs=process.env.FORGE_FRESH_PAIR
+   ?[['026','Flux Lantern',16,'sweep','Sweep'],['027','Tide Key',28,'chop','Chop']]
+   :[['015','Dock Cleaver',22,'chop','Chop'],['017','Rivet Maul',30,'chop','MaulDrop']];
+ for(const [id,label,damage,style,expectedClip] of pairs)
  for(const mode of original?['before','after']:['after']){
   const p=await browser.newPage({viewport:{width:402,height:874},isMobile:true,hasTouch:true,deviceScaleFactor:1});
   p.setDefaultTimeout(55000);
@@ -21,7 +24,7 @@ try{
     fn(now);
     const y=document.querySelector('#yard'),d=y?.dataset;
     const hp=+document.querySelector('#enemy-hp')?.textContent;
-    if(!window.hit&&window.startHp>hp&&d?.fxKind==='chop'&&+d?.fxParticles>0&&+d?.fxAgeMs>=45){
+    if(!window.hit&&window.startHp>hp&&d?.fxKind===window.wantStyle&&+d?.fxParticles>0&&+d?.fxAgeMs>=45){
      window.hit={hp,clip:d.heroClip,image:y.querySelector('canvas').toDataURL('image/png')};
     }
    });
@@ -37,12 +40,12 @@ try{
   await wait(()=>{const d=document.querySelector('#yard').dataset;return Math.hypot(d.playerX-d.enemyX,d.playerZ-d.enemyZ)<1.76;});
   await cdp.send('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]});
   const before=+await p.locator('#enemy-hp').textContent();
-  await p.evaluate(n=>{window.startHp=n},before);
+  await p.evaluate(({n,k})=>{window.startHp=n;window.wantStyle=k},{n:before,k:style});
   await p.locator('#attack').tap();
   await wait(()=>window.hit);
   const {image,hp,clip}=await p.evaluate(()=>window.hit);
   assert.equal(before-hp,damage);
-  assert.ok(clip&&!['Idle','Run'].includes(clip));
+  assert.equal(clip,expectedClip);
   assert.deepEqual(errors,[]);
   const png=Buffer.from(image.split(',')[1],'base64');
   assert.ok(png.length>10000);
