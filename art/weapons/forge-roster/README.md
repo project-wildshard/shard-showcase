@@ -8,3 +8,17 @@ Read `verification.json` for the exact clip names, triangles, byte counts, and h
 blender -b -t 8 --factory-startup --python-exit-code 1 --python scripts/blender/forge-roster/build.py -- /tmp/forge-roster
 python scripts/blender/forge-roster/verify.py art/weapons/forge-roster
 ```
+
+## Dock Cleaver and Rivet Maul facelift
+
+The historical Blender roster board and its preview show the first-pass meshes.
+The current editable source for 015 and 017 is the Python builder. It rebuilds
+the remastered pair with their original animated grip/head rig and sockets:
+
+```sh
+blender -b -t 4 --python-exit-code 1 --python scripts/blender/forge-roster/build.py -- /tmp/forge-pair 015 017
+```
+
+This selected export writes only the two GLBs to the given scratch directory.
+Dock Cleaver has an exposed nickel edge, raised spine and copper heel shoe.
+Rivet Maul has turned striking dies, a forged cheek and a brass service plate.

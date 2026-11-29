@@ -4,8 +4,8 @@
       "id": "WSC-WPN-015",
       "name": "Dock Cleaver",
       "file": "015.glb",
-      "triangles": 1672,
-      "bytes": 133056,
+      "triangles": 1880,
+      "bytes": 142624,
       "clips": {
         "Ready": 0.8,
         "Attack_chop": 1.0
@@ -36,8 +36,8 @@
       "id": "WSC-WPN-017",
       "name": "Rivet Maul",
       "file": "017.glb",
-      "triangles": 1844,
-      "bytes": 142428,
+      "triangles": 2636,
+      "bytes": 198524,
       "clips": {
         "Ready": 0.8,
         "Attack_chop": 1.0

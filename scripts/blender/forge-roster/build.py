@@ -6,6 +6,9 @@ from mathutils import Vector
 ROOT=Path(__file__).resolve().parents[3]
 OUT=ROOT/"art/weapons/forge-roster"
 SCRATCH=Path(sys.argv[sys.argv.index("--")+1]) if "--" in sys.argv else OUT
+selected=set(sys.argv[sys.argv.index("--")+2:]) if "--" in sys.argv else set()
+# For individual refreshes, write only the requested assets to scratch.
+if selected: OUT=SCRATCH
 OUT.mkdir(parents=True,exist_ok=True);SCRATCH.mkdir(parents=True,exist_ok=True)
 bpy.ops.wm.read_factory_settings(use_empty=True)
 S=bpy.context.scene;S.render.fps=30
@@ -65,7 +68,9 @@ def clip(rig,name,keys):
             p.keyframe_insert(data_path="rotation_euler",frame=f,group=n);p.keyframe_insert(data_path="location",frame=f,group=n)
     a=rig.animation_data.action;a.name=name;rig.animation_data.action=None
     t=rig.animation_data.nla_tracks.new();t.name=name;t.strips.new(name,1,a)
+assert selected <= {r[0] for r in rows}, selected
 for i,(id,label,family,handle,t,accent,poly) in enumerate(rows):
+    if selected and id not in selected: continue
     c=bpy.data.collections.new(label);S.collection.children.link(c)
     m=mat(label+" enamel",accent,.34,.35,.21); base=min(y for _,y in poly);tip=max(poly,key=lambda q:q[1]);p=(0,0,0)
     tube(c,"Leather grip",0,-handle*.32,0,.049,handle*.47,wrap)
@@ -74,12 +79,42 @@ for i,(id,label,family,handle,t,accent,poly) in enumerate(rows):
     tube(c,"Pommel",0,-handle+.035,0,.058,.06,bronze,v=6)
     lead=slab(c,"Forged profile",poly,-t*.5,t,body,edge)
     cx=sum(x for x,_ in poly)/len(poly);cy=sum(y for _,y in poly)/len(poly)
-    main=[(cx+(x-cx)*.61,cy+(y-cy)*.64) for x,y in poly]
     detail=[]
-    for sign in (-1,1):
-        detail.append(slab(c,"Color-backed wear plate",main,sign*t*.5-(.008 if sign<0 else 0),.008,m))
-        for x,y in [(cx-.035,cy-.085),(cx+.035,cy-.085),(cx,cy+.11)]:
-            detail.append(tube(c,"Countersunk rivet",x,y,sign*(t*.5+.012),.012,.012,bronze,False,8))
+    if id=="015":
+        # Dense spine, exposed edge and a small copper repair shoe. No
+        # color-filled inset repeats the blade silhouette on either face.
+        lead.data.materials[0]=edge
+        spine=[(-.13,.20),(.075,.23),(.12,.39),(.105,.82),(.018,1.061),
+               (-.177,1.067),(-.182,.73),(-.157,.45)]
+        tooth=[(-.16,.375),(.166,.40),(.180,.48),(.132,.535),(-.175,.508)]
+        fuller=[(-.133,.55),(-.077,.52),(-.028,.76),(-.050,.950),(-.113,.978)]
+        for sign in (-1,1):
+            detail.append(slab(c,"Raised forge-black spine",spine,sign*.046-.014,.028,body))
+            detail.append(slab(c,"Heat-stained copper heel shoe",tooth,sign*.064-.016,.032,bronze))
+            detail.append(slab(c,"Recessed blue enamel fuller",fuller,sign*.064-.003,.006,m))
+            for x,y in [(-.111,.446),(.111,.457),(-.119,.904)]:
+                detail.append(tube(c,"Flush copper pin",x,y,sign*.078,.013,.010,bronze,False,12))
+    elif id=="017":
+        # A folded tool head with turned end dies. Their octagonal flanges
+        # and circular recesses read at a distance, even with enamel muted.
+        cheek=[(-.286,.771),(-.11,.703),(.096,.716),(.292,.817),
+               (.240,1.041),(.082,1.112),(-.199,1.080),(-.314,.982)]
+        bridge=[(-.121,.771),(.111,.758),(.14,.896),(.068,.999),(-.071,1.003),(-.147,.910)]
+        for sign in (-1,1):
+            detail.append(slab(c,"Raised rough forged steel cheek",cheek,sign*.12-.021,.042,body))
+            detail.append(slab(c,"Heat-stained brass service plate",bridge,sign*.151-.015,.030,bronze))
+            for x,y in [(-.237,.924),(.179,.923),(-.02,.863)]:
+                detail.append(tube(c,"Recessed press pin",x,y,sign*.145,.025,.020,edge,False,10))
+            for x,r,d,name,ma in [(.346,.151,.122,"Forged die flange",body),(.399,.134,.048,"Turned die face",edge),(.423,.085,.012,"Recessed dark strike pad",wrap)]:
+                o=tube(c,name,sign*x,.924,0,r,d,ma,False,12)
+                o.rotation_euler.y=math.pi/2
+                detail.append(o)
+    else:
+        main=[(cx+(x-cx)*.61,cy+(y-cy)*.64) for x,y in poly]
+        for sign in (-1,1):
+            detail.append(slab(c,"Color-backed wear plate",main,sign*t*.5-(.008 if sign<0 else 0),.008,m))
+            for x,y in [(cx-.035,cy-.085),(cx+.035,cy-.085),(cx,cy+.11)]:
+                detail.append(tube(c,"Countersunk rivet",x,y,sign*(t*.5+.012),.012,.012,bronze,False,8))
     gd=bpy.data.armatures.new(label+" rig");rig=bpy.data.objects.new(id+" "+label,gd);c.objects.link(rig)
     bpy.ops.object.select_all(action="DESELECT");rig.select_set(True);bpy.context.view_layer.objects.active=rig;bpy.ops.object.mode_set(mode="EDIT")
     core=gd.edit_bones.new("grip");core.head=(0,0,0);core.tail=(0,.08,0)
@@ -101,12 +136,14 @@ for i,(id,label,family,handle,t,accent,poly) in enumerate(rows):
     bpy.ops.export_scene.gltf(filepath=str(OUT/(id+".glb")),export_format="GLB",use_selection=True,export_apply=True,export_animation_mode="NLA_TRACKS")
     for o in c.objects:
         if o.type=="EMPTY" and o.name.endswith("_socket"):o.name=label+" • "+o.name
+    if selected: continue
     for track in rig.animation_data.nla_tracks:track.mute=True
     S.frame_set(1)
     rig.location=((i%4-1.5)*1.36,((2-i//4)-1)*3.01,0)
     curve=bpy.data.curves.new(label,"FONT");curve.body=label;curve.size=.125;curve.align_x="CENTER";curve.materials.append(label_material)
     caption=bpy.data.objects.new(label+" caption",curve);c.objects.link(caption);caption.location=(rig.location.x,rig.location.y-1.33,.001)
 
+if selected: sys.exit(0)
 bpy.ops.mesh.primitive_plane_add(size=18,location=(0,0,-.18));bpy.context.object.data.materials.append(floor)
 world=bpy.data.worlds.new("Forge ambient");S.world=world;world.use_nodes=True;world.node_tree.nodes["Background"].inputs["Strength"].default_value=.35
 for n,p,E,m,h in (("Cool",(-3,2,6),1600,(.64,.82,1),6),("Warm",(4,-3,4),1250,(1,.54,.29),4)):
