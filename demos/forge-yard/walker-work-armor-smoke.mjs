@@ -8,7 +8,7 @@ const b=await chromium.launch({executablePath:process.env.CHROMIUM_BINARY,args:[
 try{
  const results=[];
  for(const [view,w,h,touch] of [['desktop',1024,650,false],['portrait',402,874,true]].filter(x=>!process.env.WALKER_VIEW||x[0]===process.env.WALKER_VIEW))
- for(const hero of ['base','work-armor']){
+ for(const hero of (process.env.WALKER_KITS??'base,work-armor').split(',')){
   const p=await b.newPage({viewport:{width:w,height:h},hasTouch:touch,isMobile:touch,deviceScaleFactor:1});
   p.setDefaultTimeout(90000);
   const errors=[];p.on('pageerror',e=>errors.push(e.message));p.on('console',m=>{if(m.type()==='error')errors.push(m.text());});
@@ -19,7 +19,7 @@ try{
   await p.waitForFunction(()=>['ready','error'].includes(document.querySelector('#yard').dataset.state));
   const selected=await read();
   assert.equal(selected.state,'ready',errors.join('; '));assert.equal(selected.weaponSocket,'grip_R');
-  assert.equal(selected.heroArmor,hero==='base'?undefined:'work-armor');
+  assert.equal(selected.heroArmor,hero==='base'?undefined:hero);
   await p.waitForFunction(()=>+document.querySelector('#yard').dataset.gaitMeters>.63);
   const pose=await read();
   await p.screenshot({path:out+'/'+view+'-'+hero+'.png'});

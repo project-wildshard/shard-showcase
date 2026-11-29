@@ -1,5 +1,6 @@
 """Walker work armor concept pass. Refit costume meshes without changing bones or clips."""
-import bpy, math, sys
+import bpy, math, sys, runpy
+from pathlib import Path
 from mathutils import Matrix, Vector
 
 scene=bpy.context.scene
@@ -175,6 +176,13 @@ for o in kit.objects:
     if o.name.startswith('Deep rear heat vane'):setmat(o,oxide)
     if o.name.startswith('Helmet side comms'):setmat(o,oxide)
     if o.name.startswith('Torso latch'):setmat(o,brass)
+
+options=sys.argv[sys.argv.index('--')+2:]
+if options:
+    assert options==['floodline'],options
+    runpy.run_path(str(Path(__file__).with_name('floodline.py')),init_globals={
+        'material':material,'find':find,'profile':profile,'setmat':setmat,'replace':replace,'kit':kit
+    })
 
 # Feed authored color to both Blender and glTF only on objects with paint.
 # Old meshes assigned to the same materials fall back to diffuse Base Color.

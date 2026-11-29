@@ -49,7 +49,8 @@ try{
  const query=executionerProfile(new URL(location.href).searchParams);
  const spar=query.get('opponent')==='executioner';
  const cleanroom=spar?cleanroomEntry(query):null;
- const heroArmor=(query.get('hero')??(cleanroom?'work-armor':'base'))==='work-armor';
+ const heroPreset=query.get('hero')??(cleanroom?'work-armor':'base');
+ const heroArmor=['work-armor','floodline'].includes(heroPreset)?heroPreset:null;
  const returning=spar&&query.get('recovery')==='step';
  const requestedCostume=query.get('costume');
  const costume=returning&&['split','glove'].includes(requestedCostume)?requestedCostume:null;
@@ -136,9 +137,9 @@ try{
  let walker=null,heroHit=0,heroTurn=0,heroYaw=Math.PI;
  const heroClips=['Idle','Stride','Turn','Dodge','Hit','Defeat','Sweep','Chop','Thrust',...Object.values(SIGNATURE_STRIKES)];
  async function loadWalker(){
-  const heroFile=heroArmor?'walker-work-armor.glb':'walker.glb';
+  const heroFile=heroArmor?'walker-'+heroArmor+'.glb':'walker.glb';
   const g=await loader.loadAsync(new URL('../../art/actors/forge-walker/'+heroFile,location.href).href);
-  if(heroArmor)wrap.dataset.heroArmor='work-armor';
+  if(heroArmor)wrap.dataset.heroArmor=heroArmor;
   const hand=g.scene.getObjectByName('grip_R');
   const clips=Object.fromEntries(g.animations.map(a=>[a.name,a]));
   if(!hand||!g.scene.getObjectByName('ground_socket')||heroClips.some(n=>!clips[n]))throw Error('Walker rig or animation missing');
