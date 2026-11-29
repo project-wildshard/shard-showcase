@@ -100,16 +100,16 @@
       "id": "WSC-WPN-021",
       "name": "Beacon Lance",
       "file": "021.glb",
-      "triangles": 1960,
-      "bytes": 148556,
+      "triangles": 2096,
+      "bytes": 158664,
       "clips": {
         "Ready": 0.8,
         "Attack_thrust": 1.0
       },
       "head_bounds": [
-        0.5786,
-        0.08,
-        1.2091
+        0.2036,
+        0.076,
+        1.2092
       ]
     },
     {
@@ -148,16 +148,16 @@
       "id": "WSC-WPN-024",
       "name": "Glassbreaker Fan",
       "file": "024.glb",
-      "triangles": 1780,
-      "bytes": 138756,
+      "triangles": 2432,
+      "bytes": 181884,
       "clips": {
         "Ready": 0.8,
         "Attack_sweep": 1.0
       },
       "head_bounds": [
-        0.9635,
-        0.096,
-        0.8542
+        0.9401,
+        0.064,
+        0.3094
       ]
     },
     {

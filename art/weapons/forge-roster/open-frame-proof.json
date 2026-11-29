@@ -1,0 +1,77 @@
+{
+  "localOnly": true,
+  "viewport": [
+    402,
+    874
+  ],
+  "trustedChromiumTouch": true,
+  "report": [
+    {
+      "id": "021",
+      "label": "Beacon Lance",
+      "mode": "before",
+      "damage": 20,
+      "clip": "Thrust",
+      "hp": 72,
+      "gripAndTipSockets": true
+    },
+    {
+      "id": "021",
+      "label": "Beacon Lance",
+      "mode": "after",
+      "damage": 20,
+      "clip": "Thrust",
+      "hp": 72,
+      "gripAndTipSockets": true
+    },
+    {
+      "id": "024",
+      "label": "Glassbreaker Fan",
+      "mode": "before",
+      "damage": 17,
+      "clip": "Sweep",
+      "hp": 75,
+      "gripAndTipSockets": true
+    },
+    {
+      "id": "024",
+      "label": "Glassbreaker Fan",
+      "mode": "after",
+      "damage": 17,
+      "clip": "Sweep",
+      "hp": 75,
+      "gripAndTipSockets": true
+    }
+  ],
+  "mountsUnchanged": true,
+  "assetGeometryAndExactClipKeys": {
+    "021": {
+      "before": {
+        "bytes": 148556,
+        "channels": 12,
+        "clipKeysSha256": "9bb88b7183439f46c00bee5f2850479c30f3f22e2a8f5d5c0eec67f81336d6f8",
+        "triangles": 1960
+      },
+      "after": {
+        "bytes": 158664,
+        "channels": 12,
+        "clipKeysSha256": "9bb88b7183439f46c00bee5f2850479c30f3f22e2a8f5d5c0eec67f81336d6f8",
+        "triangles": 2096
+      }
+    },
+    "024": {
+      "before": {
+        "bytes": 138756,
+        "channels": 12,
+        "clipKeysSha256": "9697daf5de8bea5f83a9db0fba1a21ce36581539526a11265cfc073a521846de",
+        "triangles": 1780
+      },
+      "after": {
+        "bytes": 181884,
+        "channels": 12,
+        "clipKeysSha256": "9697daf5de8bea5f83a9db0fba1a21ce36581539526a11265cfc073a521846de",
+        "triangles": 2432
+      }
+    }
+  }
+}

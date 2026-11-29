@@ -35,3 +35,22 @@ clips. Each uses the existing Walker animation family, not a new body clip.
 blender -b -t 4 --python-exit-code 1 --python scripts/blender/forge-roster/build.py -- /tmp/forge-new-pair 026 027
 FORGE_FRESH_PAIR=1 node demos/forge-yard/forged-pair-smoke.mjs http://127.0.0.1:5356/demos/forge-yard/ /tmp/forge-new-pair
 ```
+
+## Open-frame refits: Beacon Lance and Glassbreaker Fan
+
+The lance has a nickel point between open bronze runners. The fan uses
+spring-steel ribs, a nickel rim and a bronze pivot instead of a filled plate.
+Their existing two-joint rigs, mount nodes, clips and combat settings are
+preserved. The editable source is the same build script, selected by ID:
+
+```sh
+blender -b -t 4 --python-exit-code 1 --python scripts/blender/forge-roster/build.py -- /tmp/refit 021 024
+FORGE_OPEN_FRAME_PAIR=1 node demos/forge-yard/forged-pair-smoke.mjs http://127.0.0.1:5356/demos/forge-yard/ /tmp/refit-touch /tmp/refit-before
+```
+
+The third browser argument is an optional directory with the earlier 021 and
+024 GLBs. In matched mode only those mesh responses are swapped. To check
+asset contracts, run `scripts/blender/forge-roster/compare-mounts.py` and
+`demos/executioner-cleanrooms/pattern/compare-clip-keys.mjs` on each old/new
+pair. The browser check measures registered close hits, not visible tip
+collision or absolute reach.

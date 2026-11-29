@@ -122,6 +122,52 @@ for i,(id,label,family,handle,t,accent,poly) in enumerate(rows):
                 o=tube(c,name,sign*x,.924,0,r,d,ma,False,12)
                 o.rotation_euler.y=math.pi/2
                 detail.append(o)
+    elif id=="021":
+        # Separate nickel spear and cast runners leave an open throat in side view.
+        # Keep the old mounting depth and the highest-point tip socket.
+        bpy.data.objects.remove(lead,do_unlink=True)
+        profile=[(-.104,.48),(.101,.48),(.083,.76),(.069,1.05),(.044,1.35),(0,1.71),
+                 (-.056,1.34),(-.089,1.05),(-.103,.77)]
+        lead=slab(c,"Forged profile",profile,-.038,.076,edge,body)
+        for side in (-1,1):
+            shoulder=[(.077,.675),(.224,.773),(.294,.927),(.287,1.115),(.245,1.284),
+                      (.185,1.386),(.171,1.327),(.208,1.184),(.218,1.040),(.177,.925),(.091,.862)]
+            jaw=[(.232,.891),(.281,.959),(.264,1.155),(.231,1.252),(.206,1.208),(.228,1.089),(.216,.953)]
+            detail.append(slab(c,"Bronze open runner",[(side*x,y) for x,y in shoulder],-.057,.114,bronze,body))
+            detail.append(slab(c,"Charcoal runner inlay",[(side*x,y) for x,y in jaw],.055,.012,body))
+            detail.append(slab(c,"Charcoal runner inlay",[(side*x,y) for x,y in jaw],-.067,.012,body))
+            for z in (-.053,.053):
+                detail.append(tube(c,"Burnished runner stud",side*.132,.837,z,.021,.023,edge,False,10))
+        core=mat("Beacon amber behind smoke glass",(.86,.239,.037),.20,.22,1.14)
+        for sign in (-1,1):
+            detail.append(slab(c,"Tapered oil-blue central fuller",[(-.035,.535),(.035,.535),(.029,.807),(0,1.28),(-.028,.816)],
+                               sign*.043-.004,.008,body))
+            detail.append(slab(c,"Pinhole enamel sight",[(-.022,.793),(.012,.793),(.016,.992),(.002,1.105),(-.015,.998)],
+                               sign*.050-.002,.004,core))
+    elif id=="024":
+        # Ribs carry a genuinely open nickel frame, not a plate with painted spokes.
+        bpy.data.objects.remove(lead,do_unlink=True)
+        curve=[(-.48,.716),(-.448,.764),(-.369,.833),(-.272,.898),(-.175,.943),(-.088,.977),
+               (0,.99),(.088,.977),(.175,.943),(.272,.898),(.369,.833),(.448,.764),(.48,.716)]
+        band=curve+[(x*.926,y-.050) for x,y in curve[::-1]]
+        lead=slab(c,"Forged profile",band,-.032,.064,edge,body)
+        root=slab(c,"Cupped blue steel fan hub",[(-.094,.13),(.094,.13),(.107,.258),(.171,.364),(.135,.435),(-.134,.435),(-.174,.358),(-.101,.257)],
+                  -.055,.11,body,bronze)
+        detail.append(root)
+        blue=mat("Glassbreaker cold enamel",(.084,.295,.385),.26,.28,.26)
+        for i in (0,2,4,6,8,10,12):
+            ex,ey=curve[i];bend=ex*.5
+            w=.034 if i==6 else .025
+            cx=ex*.15
+            rib=[(cx-w,.33),(cx+w,.33),(bend+w*1.1,.61),(ex+w*.46,ey-.021),(ex-w*.42,ey-.004),(bend-w,.62)]
+            detail.append(slab(c,"Bent spring-steel rib",rib,-.025,.05,body,edge))
+            if i in (2,6,10):
+                for sign in (-1,1):
+                    detail.append(slab(c,"Blue narrow fired rib inlay",[(cx-.007,.39),(cx+.006,.39),(bend+.008,.612),
+                               (ex+.004,ey-.077),(ex-.006,ey-.071),(bend-.008,.615)],sign*.031-.004,.008,blue))
+        for sign in (-1,1):
+            detail.append(tube(c,"Bronze flared fan pivot",0,.357,sign*.068,.091,.028,bronze,False,16))
+            detail.append(tube(c,"Smoked hinge cap",0,.357,sign*.087,.047,.012,body,False,14))
     elif id=="026":
         # A floating glaze core inside interlocking rails. No flat infill;
         # ambient light can pass through the cage in side view.
