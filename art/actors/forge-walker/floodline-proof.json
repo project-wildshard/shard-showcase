@@ -1,0 +1,82 @@
+{
+  "local": true,
+  "results": [
+    {
+      "view": "desktop",
+      "viewport": [
+        1024,
+        650
+      ],
+      "hero": "work-armor",
+      "touch": false,
+      "socket": "grip_R",
+      "approachMeters": 0.64,
+      "standingHit": 102,
+      "walkerStrikeDamage": 19
+    },
+    {
+      "view": "desktop",
+      "viewport": [
+        1024,
+        650
+      ],
+      "hero": "floodline",
+      "touch": false,
+      "socket": "grip_R",
+      "approachMeters": 0.656,
+      "standingHit": 102,
+      "walkerStrikeDamage": 19
+    },
+    {
+      "view": "portrait",
+      "viewport": [
+        402,
+        874
+      ],
+      "hero": "work-armor",
+      "touch": true,
+      "socket": "grip_R",
+      "approachMeters": 0.656,
+      "standingHit": 102,
+      "walkerStrikeDamage": 19
+    },
+    {
+      "view": "portrait",
+      "viewport": [
+        402,
+        874
+      ],
+      "hero": "floodline",
+      "touch": true,
+      "socket": "grip_R",
+      "approachMeters": 0.64,
+      "standingHit": 102,
+      "walkerStrikeDamage": 19
+    }
+  ],
+  "exactRig": {
+    "clipCount": 12,
+    "articulatedJointCount": 18,
+    "allAnimationKeysExact": true,
+    "allRigAndSocketTransformsExact": true,
+    "sockets": [
+      "grip_R",
+      "grip_L",
+      "ground_socket"
+    ]
+  },
+  "exactKeys": {
+    "before": {
+      "bytes": 571852,
+      "channels": 648,
+      "clipKeysSha256": "31702153b513d34ad15ee4c1ebf80d0ef47de9d50cb36269ab1d7bbd7a0fb42d",
+      "triangles": 8636
+    },
+    "after": {
+      "bytes": 586460,
+      "channels": 648,
+      "clipKeysSha256": "31702153b513d34ad15ee4c1ebf80d0ef47de9d50cb36269ab1d7bbd7a0fb42d",
+      "triangles": 9664
+    }
+  }
+}

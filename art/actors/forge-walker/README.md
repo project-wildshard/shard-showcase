@@ -25,6 +25,6 @@ python scripts/blender/forge-walker/verify_work_armor.py \
 ```
 
 Serve the repository after building the Forge Yard and open
-`/demos/forge-yard/?study=executioner&hero=floodline` to equip the kit.
+`/demos/forge-yard/?hero=floodline` to equip the kit.
 Pass a new filename to the build command to retain the generated editable
 Blender project in addition to the GLB.

@@ -13,6 +13,7 @@ try{
   p.setDefaultTimeout(90000);
   const errors=[];p.on('pageerror',e=>errors.push(e.message));p.on('console',m=>{if(m.type()==='error')errors.push(m.text());});
   const u=new URL(root);u.search=new URLSearchParams({study:'executioner',hero});
+  if(process.env.WALKER_ATTEMPT)u.searchParams.set('attempt',process.env.WALKER_ATTEMPT);
   const stage=p.locator('#yard');
   const read=()=>stage.evaluate(o=>({...o.dataset}));
   await p.goto(u.href);
