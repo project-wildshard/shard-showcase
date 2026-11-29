@@ -14,6 +14,7 @@ import {createSnareTell} from './snare-tell.mjs';
 import {createBreakwaterGantry,GANTRY_Z,GANTRY_HEIGHT_SCALE} from './breakwater-gantry.mjs';
 import {createBreakwaterDressing} from './breakwater-dressing.mjs';
 import {createFoundryDressing} from './foundry-dressing.mjs';
+import {addForgeFilterBank} from './forge-filter-bank.mjs';
 import * as T from 'three';
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
 import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
@@ -127,6 +128,10 @@ try{
  if(dressing.wallModules)wrap.dataset.wallModules=String(dressing.wallModules);
 
  const loader=new GLTFLoader(),alivePlayer=joint(scene,0,0,0);
+ const sceneryBase=new URL('../../art/props/forge-filter-bank/',location.href);
+ const filters=coast?Promise.resolve():addForgeFilterBank(scene,loader,sceneryBase,ARENA)
+  .then(count=>{wrap.dataset.filterFixtures=String(count);})
+  .catch(()=>{wrap.dataset.filterFixtures='unavailable';});
  function shadow(parent,scale){
   if(furnaceLight)return null;
   const o=mesh(new T.CircleGeometry(scale,24),basic(0x081116,.39));
@@ -535,7 +540,7 @@ try{
  };
  $('reset').onclick=()=>shift?restartShift():start(i);
  const first=shift?shiftRivals[0]:0;
- await Promise.all([loadRival(first),loadWeapon('014'),loadWalker()]);
+ await Promise.all([loadRival(first),loadWeapon('014'),loadWalker(),filters]);
  start(first);
  const look=new T.Vector3(),goal=new T.Vector3(),point=new T.Vector3(),cameraRay=detailLens?DETAIL_SPAR_AXIS:spar?SPAR_CAMERA_AXIS:DUEL_CAMERA_AXIS, cameraAxis=new T.Vector3(...cameraRay);
  let cameraDistance=0;
