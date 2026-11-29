@@ -65,28 +65,43 @@ for(const [i,z] of [1.774,1.789,1.807,1.829].entries()){
  rings('recessed visor slit '+i,'head','black',[[0,-.024,z,.07,.099],[0,-.025,z+.005,.073,.10],[0,-.024,z+.009,.07,.099]],-.95,.95,28);
 }
 for(const x of [-.035,.035])blob('muted eye optic','head','glow',x,-.116,1.834,.015,.003,.0025);
-function drape(n,b,m,w,h,fl,y,z,x,twist=0){
- surface(n,b,m,42,28,(u,v)=>{
- const q=2*u-1, folds=sin(u*28+v*.9), width=w*(.78+fl*v);
- return [x+q*width+twist*v*v,y+.058*q*q-v*.03+.012*(.2+v)*folds,z-v*h*(.69+.31*cos(q*1.62))+.024*v*sin(u*20)];
+// Separate cut panels with pleats that start at a pinned gathering and
+// broaden toward an anisotropic, bias-cut edge. The front still moves on
+// the apron bone; side and back returns remain on the pelvis.
+function makeDrape(name,bone,mat,{width,length,flare,y,z,x=0,shear=0,depth=.037,angle=1}){
+ const shape=(u,v)=>{
+  const q=2*u-1;
+  const side=q*width*(.72+flare*v)+shear*v*v;
+  const fold=(.67*sin(9*u+2.1*v)+.26*sin(19*u+1.45*v)+.07*sin(37*u+v))*(.23+.77*v);
+  const lower=length*(.91+.21*q-.24*q*q)+.025*sin(u*16);
+  return [x+side,y+(.041*q*q-.037*v+depth*fold)*angle,z-v*lower-.017*sin(u*9)*v*v];
+ };
+ surface(name,bone,mat,42,27,shape);
+ for(const side of [0,1])surface(name+' | turned selvedge '+side,bone,'seam',8,24,(u,v)=>{
+  const q=side===0?.032*u:1-.032*u, p=shape(q,v);
+  return [p[0],p[1]-.002-.004*sin(Math.PI*u),p[2]];
+ });
+ surface(name+' | folded bottom',bone,'seam',42,4,(u,v)=>{
+  const p=shape(u,.964+.036*v);return[p[0],p[1]-.002-.005*sin(Math.PI*v),p[2]];
  });
 }
-drape('split rust apron','apron','rust',.155,.57,.43,-.137,1.077,.018,-.045);
-drape('left folded skirt panel','pelvis','rust',.104,.40,.58,-.039,1.088,.161,.058);
-drape('right folded skirt panel','pelvis','seam',.11,.46,.42,-.028,1.092,-.167,-.083);
-drape('back coat hem','pelvis','seam',.202,.40,.35,.11,1.08,0,.05);
+makeDrape('Long oxide apron','apron','rust',{width:.139,length:.635,flare:.52,y:-.144,z:1.085,x:.028,shear:-.067,depth:.054});
+makeDrape('Left doubled side panel','pelvis','seam',{width:.096,length:.476,flare:.62,y:-.061,z:1.093,x:.155,shear:.053,depth:.041});
+makeDrape('Right oxblood wrap panel','pelvis','rust',{width:.096,length:.481,flare:.59,y:-.041,z:1.085,x:-.168,shear:-.063});
+makeDrape('Back folded coat hem','pelvis','seam',{width:.196,length:.46,flare:.37,y:.116,z:1.087,shear:.051,angle:-1});
 function woolMantle(u,v){
- // A front fall and shoulder wrap cut from the same continuous surface.
- // Roll the outer stations back only after clearing the sleeve in front.
- const curve=sin(Math.PI*u), grain=sin(6*Math.PI*u+v*.4);
- const x=-.047-.249*u-v*(.024+.047*curve);
- const y=-.104-.060*curve-.073*v*Math.sin(Math.PI*u*.92)+.076*u**6+.009*grain*v*v;
- const z=1.689-.074*u-v*(.120+.110*curve)-.011*v*v*sin(20*u);
+ const c=sin(Math.PI*u), fold=.66*sin(12*u+1.45*v)*c+.34*sin(27*u+2*v)*c;
+ const x=-.047-.249*u-v*(.020+.036*c)-.008*fold;
+ const y=-.107-.065*c-.069*v*sin(Math.PI*u*.94)+.069*u**6+.028*fold*(.23+.77*v);
+ const z=1.686-.071*u-v*(.132+.128*c)-.024*fold*v*v;
  return [x,y,z];
 }
-surface('rust half mantle','chest','rust',46,25,woolMantle);
-surface('bound mantle edge','chest','seam',46,4,(u,v)=>{
- const p=woolMantle(u,.957+.043*v);return [p[0]-.001,p[1]-.003,p[2]+.001];
+surface('Pleated rust shoulder mantle','chest','rust',48,31,woolMantle);
+surface('Turned bound shoulder hem','chest','seam',48,5,(u,v)=>{
+ const p=woolMantle(u,.936+.064*v);return [p[0]-.001,p[1]-.002-.004*sin(Math.PI*v),p[2]];
+});
+surface('Dark reverse lining', 'chest','seam',38,6,(u,v)=>{
+ const p=woolMantle(u,.77+.23*v);return[p[0]+.002,p[1]+.008,p[2]-.006-.007*sin(Math.PI*v)];
 });
 surface('crossed leather baldric','chest','leather',10,40,(u,v)=>{
  let x=mix(-.172,.139,v)+(u-.5)*.044,z=mix(1.605,1.153,v)+(u-.5)*.02;return[x,-.143+.38*x*x-.005*sin(Math.PI*u),z];

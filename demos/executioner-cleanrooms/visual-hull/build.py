@@ -15,6 +15,9 @@ bone=mat("Forged ivory brow",(.56,.50,.407),.46,.49);black=mat("Ash and oil",(.0
 rust=mat("Russet waxed canvas",(.245,.072,.039),0,.87); rustdark=mat("Russet shadow lining",(.104,.026,.016),0,.8)
 leather=mat("Saddle leather",(.124,.061,.031),0,.58);skin=mat("Weathered glove hide",(.236,.126,.073),0,.62)
 gold=mat("Aged bronze fixings",(.313,.188,.088),.64,.37)
+oldhide=mat("Oiled brown boot leather",(.072,.040,.025),.06,.77)
+bootsteel=mat("Worn shin steel",(.104,.108,.110),.76,.54)
+
 def mesh(name,v,f,m,b,smooth=True):
  me=bpy.data.meshes.new(name);me.from_pydata(v,[],f);me.update();o=bpy.data.objects.new(name,me);C.objects.link(o);me.materials.append(m)
  for p in me.polygons:p.use_smooth=smooth
@@ -151,12 +154,34 @@ for s in ('L','R'):
       (palm.x-.053*k,palm.y-.059,palm.z+.008)],.0114,skin,'hand'+s)
  th,kn,fo=(A[x+s] for x in ('thigh','shin','foot'))
  limb("Fitted upper leg","thigh"+s,th,kn,sym([(-.17,.078,.083),(.11,.095,.105),(.45,.101,.112),(.87,.077,.086),(1.14,.069,.071)]),black)
- limb("Tapered greave","shin"+s,kn,fo,sym([(-.13,.068,.072),(.12,.078,.087),(.53,.077,.083),(.78,.061,.070),(1.05,.052,.056)]),steel)
+ # Keep the shin bone and the ankle envelope. The calf is cloth;
+ # a contoured steel shell wraps just the front and sides.
+ limb("Fitted padded gaiter","shin"+s,kn,fo,sym([(-.11,.059,.065),(.13,.069,.075),(.50,.062,.073),(.78,.048,.057),(1.01,.045,.046)]),black)
+ direction=Vector(fo)-Vector(kn)
+ q=direction.to_track_quat('Z','Y')
+ def greave(u,t):
+  a=(u-.5)*3.22
+  w=.071+.008*sin(pi*t)-.027*t
+  depth=.092-.024*t+.009*sin(pi*t)
+  ridge=.008*(1-abs(2*u-1))**5
+  z=direction.length*(.12+.79*t)-.018*cos(a)**2*sin(pi*t)
+  v=Vector((w*sin(a),-(depth+ridge)*cos(a),z))
+  return tuple(Vector(kn)+q@v)
+ cloth("Open-back folded steel greave",25,12,greave,bootsteel,'shin'+s)
+ for u in (0,1):
+  tube("Narrow bright greave fold",[greave(u,t) for t in np.linspace(0,1,24)],.0028,bright,'shin'+s)
  x,y,z=kn
- hull("Kneecap boss",[(z-.079,-.032,.029,-.091,-.045),(z-.049,-.068,.066,-.131,-.047),(z+.015,-.072,.069,-.137,-.043),(z+.082,-.043,.045,-.107,-.042)],bright,'shin'+s,(x,y,0),step=.016)
+ hull("Angular kneecap cop",[(z-.068,-.037,.036,-.075,-.038),(z-.043,-.062,.062,-.109,-.045),(z+.019,-.066,.064,-.126,-.052),(z+.070,-.038,.038,-.101,-.048),(z+.084,-.010,.01,-.075,-.066)],steel,'shin'+s,(x,y,0),step=.016,rounding=.015,power=2.9)
  x,y,z=fo
- hull("Leather weighted boot",[(.006,-.066,.066,-.198,.071),(.039,-.081,.079,-.209,.079),(.07,-.072,.073,-.197,.075),(.125,-.067,.067,-.128,.075),(.183,-.052,.052,-.067,.062)],leather,'foot'+s,(x,y,0),step=.019,rounding=.026)
- hull("Black heel and sole",[(.000,-.065,.065,-.176,.068),(.017,-.083,.082,-.211,.086),(.040,-.076,.074,-.203,.078)],black,'foot'+s,(x,y,0),step=.018)
+ hull("Lasted oiled leather boot",[(.006,-.054,.050,-.170,.061),(.038,-.064,.062,-.182,.069),(.063,-.062,.058,-.179,.070),(.086,-.054,.053,-.148,.066),(.127,-.046,.046,-.087,.065),(.177,-.044,.044,-.060,.052),(.209,-.044,.046,-.055,.050)],oldhide,'foot'+s,(x,y,0),step=.016,rounding=.016,power=3.4)
+ hull("Layered welt and low heel",[(.000,-.051,.048,-.145,.061),(.012,-.065,.063,-.185,.072),(.028,-.066,.064,-.186,.072),(.035,-.063,.061,-.180,.069)],black,'foot'+s,(x,y,0),step=.014,rounding=.006,power=3.7)
+ def stitch(u):
+  a=u*2*pi
+  return x+.062*cos(a),y-.057+.122*sin(a),.034+.006*max(0,-sin(a))
+ tube("Boot welt stitch",[stitch(u) for u in np.linspace(0,1,35)],.0029,leather,'foot'+s)
+ for i in range(2):
+  z=.089+.022*i
+  tube("Overlapping toe saddle stitch",[(x+w,y-.123+.023*i+.026*(abs(w)/.052)**2,z-.008*(abs(w)/.052)**2) for w in np.linspace(-.052,.052,15)],.0034,leather,'foot'+s)
 # Open forged lames follow the shoulder, rather than solid rounded
 # volumes. Their cut edges step down and out while the cuff can still turn.
 for i in range(3):
@@ -216,8 +241,6 @@ for x,y,z,r,b in [(-.01,-.144,1.023,.038,'pelvis'),(.075,-.17,1.225,.018,'chest'
 # Visible seams, splines and rivets distinguish the materials without baking light.
 for s in ('L','R'):
  k=1 if s=='L' else -1
- tube('Greave center rail',[(k*.167,-.132,.48),(k*.182,-.108,.36),(k*.193,-.078,.21)],.0055,bright,'shin'+s)
- tube('Greave ankle cuff',[(k*.200+x,-.07+.087*(abs(x)/.066)**2,.19) for x in np.linspace(-.065,.065,13)],.008,bright,'shin'+s)
  tube('Vambrace rail',[(k*.393,-.094,1.22),(k*.417,-.127,1.14),(k*.434,-.117,1.093)],.006,bright,'fore'+s)
 for i in range(5):
  x=-.126+i*.058
