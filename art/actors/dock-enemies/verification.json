@@ -260,8 +260,8 @@
       "id": "WSC-ENM-002",
       "file": "skitter.glb",
       "behavior": "pounce",
-      "triangles": 1308,
-      "bytes": 185812,
+      "triangles": 3152,
+      "bytes": 222172,
       "clips": {
         "Idle": {
           "duration": 1.6,
@@ -569,8 +569,8 @@
       "id": "WSC-ENM-003",
       "file": "wasp.glb",
       "behavior": "beam",
-      "triangles": 956,
-      "bytes": 109824,
+      "triangles": 3180,
+      "bytes": 184096,
       "clips": {
         "Idle": {
           "duration": 1.6,

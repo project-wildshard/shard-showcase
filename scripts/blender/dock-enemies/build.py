@@ -4,6 +4,8 @@ from mathutils import Vector
 from pathlib import Path
 R=Path(__file__).resolve().parents[3]; OUT=R/'art/actors/dock-enemies'
 TMP=Path(sys.argv[sys.argv.index('--')+1]) if '--' in sys.argv else OUT
+chosen=set(sys.argv[sys.argv.index('--')+2:]) if '--' in sys.argv else set()
+if chosen: OUT=TMP
 TMP.mkdir(parents=True,exist_ok=True)
 bpy.ops.wm.read_factory_settings(use_empty=True);s=bpy.context.scene;s.render.fps=30
 def mat(name,color,metal=.62,rough=.38,emit=0):
@@ -45,9 +47,32 @@ def faceplate(c,n,x,y,z,w,h,color,glow):
  for sign in (-1,1):objs.append(box(c,'Shell steel plate',(x+sign*w*.42,y-.10,z),(w*.11,.09,h*.73),color,r=.015))
  return objs
 
+def shaped(c,name,rows,m):
+ # Rings are authored in xy sections. Their w/d varies from nose to tail
+ # and does not produce box normals along the shoulders and rim.
+ v=[];f=[];n=16
+ for y,z,x,w,h in rows:
+  for i in range(n):
+   u=i*2*math.pi/n
+   v.append((x+w*math.cos(u),y,z+h*math.sin(u)))
+ f+=[tuple(reversed(range(n))),tuple(range(len(v)-n,len(v)))]
+ for k in range(len(rows)-1):
+  for i in range(n):
+   j=(i+1)%n; f.append((n*k+i,n*k+j,n*(k+1)+j,n*(k+1)+i))
+ g=bpy.data.meshes.new(name);g.from_pydata(v,[],[tuple(reversed(q)) for q in f]);g.update()
+ o=bpy.data.objects.new(name,g);c.objects.link(o);g.materials.append(m)
+ for q in g.polygons:q.use_smooth=len(q.vertices)==4
+ return o
+def torus(c,n,p,r,t,m):
+ bpy.ops.mesh.primitive_torus_add(major_segments=22,minor_segments=8,location=p,major_radius=r,minor_radius=t)
+ o=bpy.context.object;o.name=n
+ for q in o.data.polygons:q.use_smooth=True
+ return attach_collection(o,c,m)
 spec=[('sentry','Gate Sentry',(0.57,.27,.075),'windmill'),('skitter','Rivet Skitter',(.12,.48,.52),'pounce'),
       ('wasp','Beacon Wasp',(.41,.26,.65),'beam'),('ram','Ballast Ram',(.58,.155,.10),'charge')]
+assert chosen <= {s[0] for s in spec}, chosen
 for i,(slug,label,col,style) in enumerate(spec):
+ if chosen and slug not in chosen: continue
  c=bpy.data.collections.new(label);s.collection.children.link(c)
  paint=mat(label+' enamel',col,.45,.34)
  eye=mat(label+' eye',(.08,.74,.68) if style in ('windmill','pounce') else (1,.37,.11),.1,.27,1.8)
@@ -90,25 +115,43 @@ for i,(slug,label,col,style) in enumerate(spec):
        wheel(c,'Rotary shoulder bearing',(x+sign*.177,.008,1.673),.12,.046,iron,12))
  elif style=='pounce':
   joint('body',(0,0,.55),'root');joint('head',(0,-.51,.69))
-  put('body',orb(c,'Low shell',(0,0,.67),(.51,.64,.345),paint),box(c,'Carapace rail',(0,-.04,.97),(.43,.61,.14),iron))
-  put('head',*faceplate(c,'Split head',0,-.55,.64,.46,.36,paint,eye))
+  jade=mat('Skitter . aged viridian enamel',(.043,.225,.199),.59,.49)
+  put('body',shaped(c,'Low graphite belly casting',[(-.54,.59,0,.22,.18),(-.39,.59,0,.41,.213),(.19,.57,0,.45,.226),(.47,.52,0,.35,.152),(.57,.51,0,.19,.11)],iron))
+  for j,(y,w,z) in enumerate([(-.34,.407,.777),(-.06,.459,.816),(.23,.422,.759)]):
+   put('body',shaped(c,'Overlapping enamel back lame '+str(j),[(y-.17,z-.076,0,w*.76,.112),(y-.102,z,0,w,.164),(y+.079,z-.037,0,w*.96,.139),(y+.154,z-.100,0,w*.88,.069)],jade))
+   for sign in (-1,1):
+    put('body',wheel(c,'Recessed bronze shell pin',(sign*w*.89,y,z+.024),.024,.025,brass,8,'X'))
+  put('head',shaped(c,'Sloped graphite face',[(-.704,.659,0,.171,.101),(-.61,.665,0,.237,.142),(-.48,.677,0,.232,.139),(-.44,.68,0,.162,.102)],iron),
+      box(c,'Recessed curved eye tint',(0,-.709,.669),(.264,.022,.040),eye,r=.009))
   for xsign in (-1,1):
    for ysign in (-1,1):
     x,yy=xsign*.35,ysign*.35;n='leg_'+('L' if xsign<0 else 'R')+('F' if ysign<0 else 'B')
     joint(n,(x,yy,.59))
-    end=(xsign*.69,yy+ysign*.19,.15)
-    put(n,beam(c,'Knee strut',(x,yy,.58),end,.094,silver),orb(c,'Fore claw',end,(.15,.18,.10),iron),
-        orb(c,'Exposed knee',(x,yy,.60),(.146,.13,.12),brass))
+    pivot=(xsign*.58,yy+ysign*.05,.41); end=(xsign*.69,yy+ysign*.19,.15)
+    put(n,beam(c,'Recessed straight actuator',(x,yy,.58),end,.052,silver),
+      beam(c,'Swept upper leg',(x,yy,.58),pivot,.084,jade),beam(c,'Tapered outer shank',pivot,end,.065,iron),
+      wheel(c,'Exposed pin with bronze collar',pivot,.087,.071,brass,12,'X'),
+      shaped(c,'Tapered grip toe',[(end[1]-.14,.11,end[0],.08,.048),(end[1]-.02,.133,end[0],.126,.067),(end[1]+.113,.134,end[0],.079,.051)],iron))
  elif style=='beam':
   joint('body',(0,0,1.27),'root');joint('head',(0,-.35,1.23))
-  put('body',orb(c,'Hover nacelle',(0,.02,1.30),(.47,.52,.31),paint),box(c,'Cooling spine',(0,.12,1.54),(.23,.52,.14),iron))
-  put('head',wheel(c,'Circular lens',(0,-.40,1.29),.222,.18,silver,16,'Y'),
-      wheel(c,'Bright lens',(0,-.505,1.29),.128,.026,eye,16,'Y'))
+  ink=mat('Wasp . cast indigo ceramic',(.105,.073,.192),.47,.45)
+  put('body',shaped(c,'Swept nose and tapered tail',[(-.346,1.27,0,.173,.154),(-.227,1.30,0,.346,.230),(.034,1.30,0,.445,.270),(.285,1.30,0,.345,.207),(.513,1.29,0,.188,.120),(.648,1.29,0,.034,.056)],ink),
+      box(c,'Tail brass break rib',(0,.43,1.385),(.165,.154,.068),brass,r=.018))
+  put('head',wheel(c,'Recessed wide lens housing',(0,-.43,1.29),.205,.145,iron,20,'Y'),
+      wheel(c,'Copper lens highlight',(0,-.507,1.29),.165,.033,brass,20,'Y'),
+      wheel(c,'Bright lens',(0,-.531,1.29),.117,.019,eye,18,'Y'))
   for sign,name in [(-1,'L'),(1,'R')]:
-   x=sign*.63;joint('wing_'+name,(sign*.37,0,1.39))
-   put('wing_'+name,box(c,'Gull strut',(x,.06,1.41),(.60,.22,.10),silver,r=.033,angle=sign*.3),
-       wheel(c,'Rotor ring',(sign*.86,.08,1.41),.25,.116,iron,16,'Z'),
-       wheel(c,'Rotor signal',(sign*.86,.08,1.49),.15,.034,eye,16,'Z'))
+   x=sign*.86;joint('wing_'+name,(sign*.37,0,1.39))
+   put('wing_'+name,beam(c,'Twin swept spars',(sign*.34,-.19,1.39),(x,.037,1.43),.054,iron),
+       beam(c,'Rear strut',(sign*.32,.24,1.36),(x,.179,1.40),.046,silver),
+       torus(c,'Hollow turbine guard',(x,.094,1.43),.212,.040,ink),
+       torus(c,'Rim locking groove',(x,.094,1.452),.230,.013,silver),
+       wheel(c,'Turbine hub',(x,.094,1.438),.056,.060,brass,12,'Z'),
+       wheel(c,'Rotor tell',(x,.094,1.477),.034,.023,eye,12,'Z'))
+   for k in range(4):
+    a=.46+k*math.pi/2
+    blade=box(c,'Recessed turbine vane',(x+.103*math.cos(a),.094+.103*math.sin(a),1.418),(.181,.049,.031),iron,r=.009,angle=a+.32)
+    put('wing_'+name,blade)
  elif style=='charge':
   joint('body',(0,0,.55),'root');joint('head',(0,-.65,.48))
   coat=mat('Ram . aged safety oxide',(.32,.113,.041),.51,.40)
@@ -243,13 +286,15 @@ for i,(slug,label,col,style) in enumerate(spec):
  bpy.ops.object.select_all(action='DESELECT')
  for o in c.objects:o.select_set(True)
  bpy.ops.export_scene.gltf(filepath=str(OUT/(slug+'.glb')),export_format='GLB',use_selection=True,export_apply=True,export_animation_mode='NLA_TRACKS')
- for t in rig.animation_data.nla_tracks:t.mute=True
  for o in c.objects:
   if o.type=='EMPTY':o.name=label+' | '+o.name
+ if chosen: continue
+ for t in rig.animation_data.nla_tracks:t.mute=True
  for q in rig.pose.bones:q.rotation_euler=(0,0,0);q.location=(0,0,0)
  s.frame_set(1);rig.location.x=(i-1.5)*2.10
  text=bpy.data.curves.new(label,'FONT');text.body=label;text.align_x='CENTER';text.size=.13;text.materials.append(labels)
  o=bpy.data.objects.new(label+' label',text);s.collection.objects.link(o);o.location=(rig.location.x,-.8,.02);o.rotation_euler.x=math.radians(68)
+if chosen: sys.exit(0)
 bpy.ops.mesh.primitive_plane_add(size=24);bpy.context.object.data.materials.append(dark)
 def aim(o,p):o.rotation_euler=(Vector(p)-o.location).to_track_quat('-Z','Y').to_euler()
 for n,p,E,col,size in [('Key',(-4,-6,6),1600,(.63,.86,1),5),('Rim',(4,1,4),1300,(1,.42,.17),3)]:
