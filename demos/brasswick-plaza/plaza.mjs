@@ -2,9 +2,11 @@ import * as T from 'three';
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
 import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
 import {makeFountain} from './fountain.mjs';
+import {makeStreetGround,makeWorkshopBay,makePostern,street} from './street-kit.mjs';
 
 const query=new URLSearchParams(location.search);
 const still=query.has('t') ? Number(query.get('t')) : null;
+const streetView=query.get('view')==='street';
 const r=new T.WebGLRenderer({antialias:true,powerPreference:'high-performance'});
 r.setPixelRatio(Math.min(1.5,devicePixelRatio));
 r.toneMapping=T.ACESFilmicToneMapping; r.toneMappingExposure=1.05;
@@ -41,13 +43,19 @@ const sun=new T.DirectionalLight('#ffdbac',2.46);
 sun.position.set(-13,21,10); sun.target.position.set(0,2,-3);
 sun.castShadow=true; sun.shadow.mapSize.set(1536,1536);
 Object.assign(sun.shadow.camera,{near:.5,far:62,left:-23,right:23,top:19,bottom:-17});
+if(streetView){sun.position.set(13,22,7);sun.target.position.set(street.x,1,-9);}
+
 sun.shadow.normalBias=.04; sun.shadow.bias=-.00028; scene.add(sun,sun.target);
 const camera=new T.PerspectiveCamera(48,1,.065,90);
 const target=new T.Vector3();
 function resize(){
   const {innerWidth:w,innerHeight:h}=window;
   camera.aspect=w/h; r.setSize(w,h);
-  if(w/h<.86){
+  if(streetView){
+    camera.fov=w/h<.86?73:52;
+    camera.position.set(street.x+.05,1.72,8.25);
+    target.set(street.x-.82,w/h<.86?2.26:2.57,-7.08);
+  } else if(w/h<.86){
     camera.fov=73; camera.position.set(-.15,1.83,11.2); target.set(-5.3,3.65,-2);
   } else {
     camera.fov=51; camera.position.set(.4,1.85,10.8); target.set(-3.5,4.4,-4.2);
@@ -59,7 +67,7 @@ const loader=new GLTFLoader(), root='../../public/assets/wildshard-art/';
 const use=async(name,x,y,z,yaw=0)=>{
   const {scene:model}=await loader.loadAsync(root+name+'.glb');
   model.position.set(x,y,z); model.rotation.y=yaw;
-  model.traverse(o=>{if(o.isMesh){o.castShadow=true;o.receiveShadow=true}});
+  model.traverse(o=>{if(o.isMesh){o.castShadow=!streetView || name==='town-gate-merchant-house';o.receiveShadow=true}});
   scene.add(model); return model;
 };
 // Procedural mineral finish on the existing plaster, limestone and fired roofs.
@@ -87,6 +95,8 @@ function weather(m){
   };
 }
 try {
+  let removed=0, fountain=null;
+  if(!streetView){
   const [shell]=await Promise.all([
     use('town-gate-plaza-shell',0,0,0),
     use('market-awning-stall',-9.9,0,4.2,.24),
@@ -96,21 +106,45 @@ try {
     use('wsc-prop-012-deciduous-tree-far',8,0,4),
   ]);
   // Replace only the source shell's water. Keep the W01 basin, façade and plaza placement.
-  let removed=0;
   shell.traverse(o=>{if(o.isMesh && o.material?.name==='Fountain water'){o.visible=false;removed++} else if(o.isMesh)weather(o.material);});
   if(removed!==1)throw new Error('Expected exactly one shell water primitive, got '+removed);
-  const fountain=makeFountain();
+  fountain=makeFountain();
   fountain.group.position.set(-5.7,.07,-1.8);
   scene.add(fountain.group);
+  }
+  let buildings=0;
+  if(streetView){
+    const ground=makeStreetGround();ground.position.x=street.x;ground.traverse(o=>{if(o.isMesh)o.castShadow=false});scene.add(ground);
+    const doors=await Promise.all([
+      use('town-gate-merchant-house',street.x-6.75,0,3.7,Math.PI/2),
+      use('town-gate-merchant-house',street.x+6.75,0,-3.9,-Math.PI/2),
+      use('town-gate-merchant-house',street.x-6.75,0,-12.2,Math.PI/2),
+      use('town-gate-merchant-house',street.x+6.75,0,-18.15,-Math.PI/2),
+    ]);
+    buildings=doors.length;
+    for(const home of doors)home.traverse(o=>{if(o.isMesh)weather(o.material)});
+    for(const [side,z] of [[-1,3.7],[1,-3.9],[-1,-12.2]]){
+      const bay=makeWorkshopBay();bay.rotation.y=-side*Math.PI/2;
+      bay.position.set(street.x+side*3.60,.03,z-2.11);scene.add(bay);
+    }
+    const postern=makePostern();postern.position.set(street.x,0,-25.9);scene.add(postern);
+    await Promise.all([
+      use('wsc-prop-006-west-flower-tub',street.x-3.4,.08,-4.1,.2),
+      use('wsc-prop-006-west-flower-tub',street.x+3.4,.08,2.4,2.04),
+      use('wsc-prop-015-pennant-string',street.x,4.5,-5.72,.13),
+      use('wsc-prop-015-pennant-string',street.x,4.6,-14.4,-.19),
+      use('wsc-prop-012-deciduous-tree-far',street.x-2.35,-.005,-30.9),
+    ]);
+  }
   const started=performance.now();
   function frame(){
-    fountain.setTime(still ?? (performance.now()-started)*.001);
+    fountain?.setTime(still ?? (performance.now()-started)*.001);
     r.render(scene,camera);
   }
   frame();
   document.documentElement.dataset.ready='true';
-  window.capturePlaza=t=>{fountain.setTime(t);r.render(scene,camera);return {calls:r.info.render.calls,
-    triangles:r.info.render.triangles, meshes:fountain.group.children.length, removed, aspect:camera.aspect};};
+  window.capturePlaza=t=>{fountain?.setTime(t);r.render(scene,camera);return {calls:r.info.render.calls,
+    triangles:r.info.render.triangles, meshes:fountain?.group.children.length??0, removed, buildings, aspect:camera.aspect};};
   if(still===null)r.setAnimationLoop(frame);
 } catch(e) {
   document.getElementById('error').textContent=e.message;

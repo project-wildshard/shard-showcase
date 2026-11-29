@@ -26,3 +26,22 @@ verify that the water footprint remains inside the coping and captures
 change between phases without allocating new geometry. Render counters
 include the scene and shadow pass, not a phone performance measurement.
 The moving water is a visual effect, not a water or collision system.
+
+## Workshop Lane
+
+Add `?view=street` to stage a 36 m shop-lined lane based on W0b's
+closed shopfront direction, not the full planned 72 m Main Street.
+The view reuses four tracked merchant gables and the flower tub,
+pennant and far tree models. Original reusable parts are the
+curved copper storefront bay, ashlar pavement and gutter, and
+the masonry postern. `street-kit.mjs` builds all three from code.
+No new binary art is required. The rear postern is not one of the
+six named gates. Unit tests and nine staged ray samples check that
+the 5.1 m lane stays clear and the arch has at least 2.44 m of
+headroom in those samples. This is not native traversal validation.
+
+```sh
+node --test demos/brasswick-plaza/{street,fountain}.test.mjs
+node demos/brasswick-plaza/capture.mjs \
+  http://127.0.0.1:5356/demos/brasswick-plaza/ /tmp/workshop-lane street
+```
