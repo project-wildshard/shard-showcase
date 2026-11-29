@@ -1,0 +1,63 @@
+{
+  "localOnly": true,
+  "viewport": [
+    402,
+    874
+  ],
+  "trustedChromiumTouch": true,
+  "report": [
+    {
+      "id": "026",
+      "label": "Flux Lantern",
+      "mode": "after",
+      "damage": 16,
+      "clip": "Sweep",
+      "hp": 76,
+      "gripAndTipSockets": true
+    },
+    {
+      "id": "027",
+      "label": "Tide Key",
+      "mode": "after",
+      "damage": 28,
+      "clip": "Chop",
+      "hp": 64,
+      "gripAndTipSockets": true
+    }
+  ],
+  "artCommit": "57f6c8bd967a9c275d156a32c4faa7c4236320a0",
+  "assets": [
+    {
+      "id": "WSC-WPN-026",
+      "name": "Flux Lantern",
+      "file": "026.glb",
+      "triangles": 3208,
+      "bytes": 145208,
+      "clips": {
+        "Ready": 0.8,
+        "Attack_sweep": 1.0
+      },
+      "head_bounds": [
+        0.34,
+        0.1,
+        0.34
+      ]
+    },
+    {
+      "id": "WSC-WPN-027",
+      "name": "Tide Key",
+      "file": "027.glb",
+      "triangles": 2204,
+      "bytes": 167176,
+      "clips": {
+        "Ready": 0.8,
+        "Attack_chop": 1.0
+      },
+      "head_bounds": [
+        0.7384,
+        0.095,
+        0.8374
+      ]
+    }
+  ]
+}
