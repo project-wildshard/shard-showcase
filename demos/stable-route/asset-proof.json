@@ -1,0 +1,27 @@
+{
+  "scope": "Standalone and exact browser reimports; no level transforms, donors or navigation.",
+  "models": [
+    {
+      "file": "wsc-module-039-chiseled-runnel.glb",
+      "size": [
+        0.48682,
+        0.168,
+        1.986
+      ],
+      "triangles": 276,
+      "bytes": 70124,
+      "sha256": "75199d14626335d7dd780717cf0636cf15fce5f654acaff00858fa8a93429540"
+    },
+    {
+      "file": "wsc-prop-085-hoofway-medallion.glb",
+      "size": [
+        0.94,
+        0.046,
+        0.94
+      ],
+      "triangles": 888,
+      "bytes": 33660,
+      "sha256": "81ec98ff32f2b4346e59b0810f97573c482f29c769ac365fa45593ddb3b3fb0f"
+    }
+  ]
+}

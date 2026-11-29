@@ -1,0 +1,3 @@
+# Connect the West town to the paddock
+
+The earlier Brasswick street, Stable Gate and tack porch could be viewed separately. This pass joins the underlying map anchors so the gate's scale and the contrast between town paving and the paddock can be judged in one eye-height composition. Keep service locations, the stable lot, gate centre, trough, mounting block, feed bin and the tack porch at their existing map positions. New route language: half-round drain modules at the lane edges and a low hoof-mark brass medallion at junctions. The route is a scripted browser camera, not the Developer build; requirements for native traversal remain open.

@@ -1,0 +1,11 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Wildshard: Main Street to the Paddock</title>
+<script type="importmap">{"imports":{"three":"/__brasswick_deps__/three/build/three.module.js","three/addons/":"/__brasswick_deps__/three/examples/jsm/"}}</script>
+<style>
+html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#a9bdc4;color:#fff8e7;font:14px system-ui}canvas{display:block}#error{position:absolute;top:1rem;left:1rem;color:#7a2520;background:#fff6e8}nav[hidden]{display:none}nav{display:flex;gap:.5rem;align-items:center;position:absolute;bottom:1rem;left:50%;transform:translateX(-50%);width:max-content;max-width:95%;background:#243736e8;border:1px solid #debd7d80;padding:.65rem;border-radius:.7rem;box-sizing:border-box}button{background:#ecdbb7;padding:.4rem .7rem;border:0;border-radius:.3rem;color:#273d39}input{width:min(30vw,230px)}output{min-width:7ch;text-align:right;font-variant-numeric:tabular-nums}
+</style>
+<nav aria-label="Route preview"><button id="play" aria-keyshortcuts="Space">Walk</button><input id="progress" aria-label="Distance along route" type="range" min="0" max="1000" value="0"><output id="metres" for="progress">0 m</output></nav>
+<div id="error" role="status"></div><script type="module" src="./scene.mjs"></script>
