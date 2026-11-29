@@ -1,0 +1,27 @@
+{
+  "scope": "Standalone and exact browser reimports; no level transforms, donors or navigation.",
+  "models": [
+    {
+      "file": "wsc-module-041-juniper-rain-cell.glb",
+      "size": [
+        3.22,
+        0.7308,
+        1.358
+      ],
+      "triangles": 2480,
+      "bytes": 249056,
+      "sha256": "0be47df6aace5f51b2db94ff022239b8c171f66e5be0dc778fda937934583280"
+    },
+    {
+      "file": "wsc-prop-087-enamel-wayfinder.glb",
+      "size": [
+        1.69208,
+        1.51,
+        0.349
+      ],
+      "triangles": 672,
+      "bytes": 69564,
+      "sha256": "69c7fc41be583cb5a71f5a55cd6bc3f9a7573211f258cbb646c697468fbbbc7b"
+    }
+  ]
+}

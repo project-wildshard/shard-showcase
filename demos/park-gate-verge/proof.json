@@ -1,0 +1,323 @@
+{
+  "scope": "W5a local park verge art; no native collision, scoring, traversal, or physical phone.",
+  "frames": {
+    "trail-desktop": {
+      "viewport": [
+        1320,
+        800
+      ],
+      "view": "trail",
+      "lanes": [
+        {
+          "x": -11,
+          "span": [
+            0,
+            45
+          ],
+          "width": 3.900000095367435,
+          "toe": 45,
+          "crest": 2.4000000953674316
+        },
+        {
+          "x": 0,
+          "span": [
+            0,
+            45
+          ],
+          "width": 3.9000000953674365,
+          "toe": 45,
+          "crest": 3.5999999046325684
+        },
+        {
+          "x": 11,
+          "span": [
+            0,
+            45
+          ],
+          "width": 3.900000095367435,
+          "toe": 45,
+          "crest": 4.800000190734863
+        }
+      ],
+      "wallSize": [
+        9.0556640625,
+        4.547785207629204,
+        45
+      ],
+      "wallAxis": "z",
+      "cellCount": 6,
+      "wayfinders": 2,
+      "trailProbeCount": 865,
+      "trailHits": 865,
+      "trailFixtureClearance": 1.546,
+      "maxTrailStep": 0.026,
+      "draws": 340,
+      "triangles": 1478979
+    },
+    "trail-portrait": {
+      "viewport": [
+        402,
+        874
+      ],
+      "view": "trail",
+      "lanes": [
+        {
+          "x": -11,
+          "span": [
+            0,
+            45
+          ],
+          "width": 3.900000095367435,
+          "toe": 45,
+          "crest": 2.4000000953674316
+        },
+        {
+          "x": 0,
+          "span": [
+            0,
+            45
+          ],
+          "width": 3.9000000953674365,
+          "toe": 45,
+          "crest": 3.5999999046325684
+        },
+        {
+          "x": 11,
+          "span": [
+            0,
+            45
+          ],
+          "width": 3.900000095367435,
+          "toe": 45,
+          "crest": 4.800000190734863
+        }
+      ],
+      "wallSize": [
+        9.0556640625,
+        4.547785207629204,
+        45
+      ],
+      "wallAxis": "z",
+      "cellCount": 6,
+      "wayfinders": 2,
+      "trailProbeCount": 865,
+      "trailHits": 865,
+      "trailFixtureClearance": 1.546,
+      "maxTrailStep": 0.026,
+      "draws": 273,
+      "triangles": 1301649
+    },
+    "runup-desktop": {
+      "viewport": [
+        1320,
+        800
+      ],
+      "view": "runup",
+      "lanes": [
+        {
+          "x": -11,
+          "span": [
+            0,
+            45
+          ],
+          "width": 3.900000095367435,
+          "toe": 45,
+          "crest": 2.4000000953674316
+        },
+        {
+          "x": 0,
+          "span": [
+            0,
+            45
+          ],
+          "width": 3.9000000953674365,
+          "toe": 45,
+          "crest": 3.5999999046325684
+        },
+        {
+          "x": 11,
+          "span": [
+            0,
+            45
+          ],
+          "width": 3.900000095367435,
+          "toe": 45,
+          "crest": 4.800000190734863
+        }
+      ],
+      "wallSize": [
+        9.0556640625,
+        4.547785207629204,
+        45
+      ],
+      "wallAxis": "z",
+      "cellCount": 6,
+      "wayfinders": 2,
+      "trailProbeCount": 865,
+      "trailHits": 865,
+      "trailFixtureClearance": 1.546,
+      "maxTrailStep": 0.026,
+      "draws": 242,
+      "triangles": 1267466
+    },
+    "runup-portrait": {
+      "viewport": [
+        402,
+        874
+      ],
+      "view": "runup",
+      "lanes": [
+        {
+          "x": -11,
+          "span": [
+            0,
+            45
+          ],
+          "width": 3.900000095367435,
+          "toe": 45,
+          "crest": 2.4000000953674316
+        },
+        {
+          "x": 0,
+          "span": [
+            0,
+            45
+          ],
+          "width": 3.9000000953674365,
+          "toe": 45,
+          "crest": 3.5999999046325684
+        },
+        {
+          "x": 11,
+          "span": [
+            0,
+            45
+          ],
+          "width": 3.900000095367435,
+          "toe": 45,
+          "crest": 4.800000190734863
+        }
+      ],
+      "wallSize": [
+        9.0556640625,
+        4.547785207629204,
+        45
+      ],
+      "wallAxis": "z",
+      "cellCount": 6,
+      "wayfinders": 2,
+      "trailProbeCount": 865,
+      "trailHits": 865,
+      "trailFixtureClearance": 1.546,
+      "maxTrailStep": 0.026,
+      "draws": 241,
+      "triangles": 1267150
+    },
+    "verge-desktop": {
+      "viewport": [
+        1320,
+        800
+      ],
+      "view": "verge",
+      "lanes": [
+        {
+          "x": -11,
+          "span": [
+            0,
+            45
+          ],
+          "width": 3.900000095367435,
+          "toe": 45,
+          "crest": 2.4000000953674316
+        },
+        {
+          "x": 0,
+          "span": [
+            0,
+            45
+          ],
+          "width": 3.9000000953674365,
+          "toe": 45,
+          "crest": 3.5999999046325684
+        },
+        {
+          "x": 11,
+          "span": [
+            0,
+            45
+          ],
+          "width": 3.900000095367435,
+          "toe": 45,
+          "crest": 4.800000190734863
+        }
+      ],
+      "wallSize": [
+        9.0556640625,
+        4.547785207629204,
+        45
+      ],
+      "wallAxis": "z",
+      "cellCount": 6,
+      "wayfinders": 2,
+      "trailProbeCount": 865,
+      "trailHits": 865,
+      "trailFixtureClearance": 1.546,
+      "maxTrailStep": 0.026,
+      "draws": 262,
+      "triangles": 1314126
+    },
+    "verge-portrait": {
+      "viewport": [
+        402,
+        874
+      ],
+      "view": "verge",
+      "lanes": [
+        {
+          "x": -11,
+          "span": [
+            0,
+            45
+          ],
+          "width": 3.900000095367435,
+          "toe": 45,
+          "crest": 2.4000000953674316
+        },
+        {
+          "x": 0,
+          "span": [
+            0,
+            45
+          ],
+          "width": 3.9000000953674365,
+          "toe": 45,
+          "crest": 3.5999999046325684
+        },
+        {
+          "x": 11,
+          "span": [
+            0,
+            45
+          ],
+          "width": 3.900000095367435,
+          "toe": 45,
+          "crest": 4.800000190734863
+        }
+      ],
+      "wallSize": [
+        9.0556640625,
+        4.547785207629204,
+        45
+      ],
+      "wallAxis": "z",
+      "cellCount": 6,
+      "wayfinders": 2,
+      "trailProbeCount": 865,
+      "trailHits": 865,
+      "trailFixtureClearance": 1.546,
+      "maxTrailStep": 0.026,
+      "draws": 230,
+      "triangles": 1289792
+    }
+  }
+}
