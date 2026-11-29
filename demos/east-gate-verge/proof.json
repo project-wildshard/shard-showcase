@@ -1,0 +1,89 @@
+{
+  "scope": "W0a/M07 local East Gate landscape only; no native navigation or real phone.",
+  "frames": {
+    "west-desktop": {
+      "viewport": [
+        1320,
+        800
+      ],
+      "mode": "west",
+      "calls": 486,
+      "triangles": 476875,
+      "crownBottom": 6.245,
+      "jambGap": 12.05723991394043,
+      "map": {
+        "spanZ": 8,
+        "seamZ": 0,
+        "roadHalf": 6.25,
+        "depthFar": -110,
+        "depthNear": 28,
+        "side": 62
+      },
+      "modelFiles": 15,
+      "shrubs": 180
+    },
+    "west-portrait": {
+      "viewport": [
+        402,
+        874
+      ],
+      "mode": "west",
+      "calls": 343,
+      "triangles": 423598,
+      "crownBottom": 6.245,
+      "jambGap": 12.05723991394043,
+      "map": {
+        "spanZ": 8,
+        "seamZ": 0,
+        "roadHalf": 6.25,
+        "depthFar": -110,
+        "depthNear": 28,
+        "side": 62
+      },
+      "modelFiles": 15,
+      "shrubs": 180
+    },
+    "east-desktop": {
+      "viewport": [
+        1320,
+        800
+      ],
+      "mode": "east",
+      "calls": 248,
+      "triangles": 315418,
+      "crownBottom": 6.245,
+      "jambGap": 12.05723991394043,
+      "map": {
+        "spanZ": 8,
+        "seamZ": 0,
+        "roadHalf": 6.25,
+        "depthFar": -110,
+        "depthNear": 28,
+        "side": 62
+      },
+      "modelFiles": 15,
+      "shrubs": 180
+    },
+    "east-portrait": {
+      "viewport": [
+        402,
+        874
+      ],
+      "mode": "east",
+      "calls": 146,
+      "triangles": 226051,
+      "crownBottom": 6.245,
+      "jambGap": 12.05723991394043,
+      "map": {
+        "spanZ": 8,
+        "seamZ": 0,
+        "roadHalf": 6.25,
+        "depthFar": -110,
+        "depthNear": 28,
+        "side": 62
+      },
+      "modelFiles": 15,
+      "shrubs": 180
+    }
+  }
+}
