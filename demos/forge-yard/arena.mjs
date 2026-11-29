@@ -9,6 +9,11 @@ const SHIELD_OPEN_STATES=['windup','recover','hit','feint'];
 export const wardenOpen=b=>b.attack==='guard'&&b.life>0&&SHIELD_OPEN_STATES.includes(b.state);
 export const LOOM_INNER=1.34,LOOM_OUTER=2.81,LOOM_CORE=1.69;
 export const loomContact=(distance,core)=>core?distance<=LOOM_CORE:distance>=LOOM_INNER&&distance<=LOOM_OUTER;
+export const RAY_WING_OFFSET=1.03,RAY_WING_HALF=.43,RAY_KEEL_HALF=.57,RAY_NEAR=.25;
+export function rayContact(along,across,reach,keel){
+ if(along<RAY_NEAR||along>reach)return false;
+ return keel?Math.abs(across)<=RAY_KEEL_HALF:Math.abs(Math.abs(across)-RAY_WING_OFFSET)<=RAY_WING_HALF;
+}
 export const LOCK_HALF_WIDTH=.62,LOCK_VENT_RADIUS=2.25;
 export const lockOpen=b=>b.attack==='lockgate'&&b.state==='recover'&&b.life>0&&b.t<1.20;
 export const SNARE_RADIUS=.93;
@@ -89,7 +94,7 @@ function strikePlayer(s,b,damage=DAM[b.attack],style=b.attack){
  p.hp=Math.max(0,p.hp-damage);p.inv=.26;
  s.events.push({type:'player-hit',enemy:b.id,style,hp:p.hp});return true;
 }
-const ACTIVE={charge:.56,pounce:.39,salvo:.62,lunge:.32,mortar:.61,crosscut:.38,vacuum:.57,stilt:.62,relay:.66,recoil:.39,shutter:.36,lockgate:.70,cinderloom:.66,seed:.69,harrow:.59,flank:.48};
+const ACTIVE={charge:.56,pounce:.39,salvo:.62,lunge:.32,mortar:.61,crosscut:.38,vacuum:.57,stilt:.62,relay:.66,recoil:.39,shutter:.36,lockgate:.70,cinderloom:.66,slipray:.74,seed:.69,harrow:.59,flank:.48};
 export const MORTAR_RADIUS=1.48,CROSS_HALF_WIDTH=.56,RELAY_RADIUS=.98,STILT_RADIUS=1.01,SEED_RADIUS=.70,FLANK_RADIUS=1.04,HARROW_WIND=.87;
 export function seedMarks(b){
  const {x,z}=b.mark,[u,v]=b.lock;
@@ -113,6 +118,7 @@ function state(s,b,next){
  if(b.state==='turn'){b.face=turnHeading(b);b.turnDoneFace=[...b.face];}
  b.state=next;b.t=0;
  if(b.vent&&!['windup','active','recover'].includes(next))b.vent=false;
+ if(b.rayKeel&&!['windup','active','recover'].includes(next))b.rayKeel=false;
  if(b.loomCore&&!['windup','active','recover'].includes(next))b.loomCore=false;
  if(b.bellows&&!['windup','active','recover'].includes(next))b.bellows=false;
  if(next==='active')b.activeDuration=b.bellows?BELLOWS_BREAK.active:b.attack==='executioner'?EXECUTIONER.active:ACTIVE[b.attack]??.29;
@@ -120,6 +126,10 @@ function state(s,b,next){
 }
 function beginWind(s,b,p,wind=b.windup){
  b.lock=norm(p.x-b.x,p.z-b.z);b.lockLength=Math.max(1.5,gap(b,p));
+ if(b.attack==='slipray'){
+  b.rayKeel=!b.rayKeelUsed&&b.life<=b.maxHp*.5;
+  if(b.rayKeel)wind=1.58;
+ }
  if(b.attack==='cinderloom'){
   b.loomCore=!b.loomCoreUsed&&b.life<=b.maxHp*.5;
   if(b.loomCore)wind=1.19;
@@ -272,6 +282,13 @@ export function tick(s,seconds,input=[0,0]){
     const inZone=b.vent?d<=LOCK_VENT_RADIUS:along>=0&&along<=b.reach&&Math.abs(dx*v-dz*u)<=LOCK_HALF_WIDTH;
     const hit=inZone&&!reachBlocked(b,p)&&strikePlayer(s,b,b.vent?25:18,b.vent?'lock-vent':'lock-gate');
     s.events.push({type:'lock-release',move:b.vent?'vent':'gate',hit});
+   }
+   if(b.attack==='slipray'&&!b.dashHit&&b.t+1e-6>=(b.rayKeel?.36:.26)){
+    b.dashHit=true;
+    if(b.rayKeel)b.rayKeelUsed=true;
+    const dx=p.x-b.x,dz=p.z-b.z,[x,z]=b.lock,move=b.rayKeel?'keel':'wings';
+    const hit=rayContact(dx*x+dz*z,dx*z-dz*x,b.reach,b.rayKeel)&&!reachBlocked(b,p)&&strikePlayer(s,b,b.rayKeel?25:17,'ray-'+move);
+    s.events.push({type:'ray-release',move,hit});
    }
    if(b.attack==='cinderloom'&&!b.dashHit&&b.t+1e-6>=(b.loomCore?.30:.22)){
     b.dashHit=true;

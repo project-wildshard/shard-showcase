@@ -1,0 +1,7 @@
+{
+  "schema": 1,
+  "units": "meters",
+  "enemyTypes": [
+    {"id":"WSC-ENM-023","name":"Slipwake Ray","model":"ray.glb","move":"hover with articulated fins opposed across the spine","attack":"slipray","radius":0.72,"height":1.36,"pace":1.40,"hp":78,"reach":3.9,"windup":1.34,"recover":1.16}
+  ]
+}

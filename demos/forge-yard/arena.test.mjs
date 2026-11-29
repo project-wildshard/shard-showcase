@@ -1,7 +1,7 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
-import {WEAPONS,create,spawn,press,select,tick,ramOpen,sweepRadius,splitMarks,seedMarks,harrowLine,loomContact,LOOM_CORE,LOOM_INNER,LOOM_OUTER} from './arena.mjs';
+import {WEAPONS,create,spawn,press,select,tick,ramOpen,sweepRadius,splitMarks,seedMarks,harrowLine,loomContact,LOOM_CORE,rayContact,LOOM_INNER,LOOM_OUTER} from './arena.mjs';
 const spec=JSON.parse(readFileSync(new URL('../../art/actors/dock-enemies/manifest.json',import.meta.url))).enemyTypes;
 const advance=(s,d,dir)=>{for(let i=0;i<d*60;i++)tick(s,1/60,dir);};
 test('all sixteen weapons equip and damage a reachable enemy once per swing',()=>{
@@ -171,11 +171,28 @@ test('Cinder Loom damages inside the shown annulus, then reverses the safe zone 
   assert.equal(s.events.filter(e=>e.type==='loom-release'&&e.move==='core').length,special?1:0);
  }
 });
-test('all 110 variant entries add a verified rule to their underlying enemy behavior',async()=>{
+const ray=JSON.parse(readFileSync(new URL('../../art/actors/dock-ray/manifest.json',import.meta.url))).enemyTypes;
+test('Slipwake rays leave the middle clear until the once-only keel wake',()=>{
+ for(const [x,wing,keel] of [[0,false,true],[.94,true,false],[-.94,true,false],[1.69,false,false]]){
+  assert.equal(rayContact(2,x,3.9,false),wing);
+  assert.equal(rayContact(2,x,3.9,true),keel);
+ }
+ assert(!rayContact(.24,1.03,3.9,false));assert(!rayContact(3.91,0,3.9,true));
+ for(const [keel,x,loss] of [[false,0,0],[false,1.03,17],[true,0,25],[true,1.03,0]]){
+  const s=create(ray);const b=spawn(s,0,{x:0,z:3.75});
+  if(keel)b.life=35;
+  advance(s,.05);assert.equal(b.state,'windup');s.player.x=x;
+  advance(s,2.12);
+  assert.equal(s.player.hp,120-loss);
+  assert.deepEqual(s.events.find(e=>e.type==='ray-release'),{type:'ray-release',move:keel?'keel':'wings',hit:!!loss});
+  if(keel){advance(s,3.7);assert.equal(s.events.filter(e=>e.type==='ray-release'&&e.move==='keel').length,1);}
+ }
+});
+test('all 115 variant entries add a verified rule to their underlying enemy behavior',async()=>{
  const {roster,VARIANTS}=await import('./variants.mjs');
- const base=[...spec,...extra,...ordnance,...foundry,...terminal,...lockkeeper,...loom],v=roster(base);
- assert.equal(v.length,110);
- assert.equal(new Set(v.map(x=>x.id)).size,110);
+ const base=[...spec,...extra,...ordnance,...foundry,...terminal,...lockkeeper,...loom,...ray],v=roster(base);
+ assert.equal(v.length,115);
+ assert.equal(new Set(v.map(x=>x.id)).size,115);
  assert(v.every(x=>x.rule&&x.attack&&x.model));
  for(const type of base){
   function fresh(z,variant){const s=create([type]);return [s,spawn(s,0,{x:0,z},variant)];}
