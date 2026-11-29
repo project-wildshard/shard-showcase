@@ -1,0 +1,239 @@
+{
+  "scope": "Browser art walkthrough on plan anchors. No native actor collision, shipped level, mounted gameplay or actual phone.",
+  "frames": {
+    "main-desktop": {
+      "viewport": [
+        1320,
+        800
+      ],
+      "view": "main",
+      "camera": [
+        -82,
+        1.79,
+        0.001
+      ],
+      "metres": 4,
+      "length": 152.879,
+      "minStable": 5.526,
+      "minObelisk": 4.563,
+      "boundarySamples": 1224,
+      "centerSamples": 612,
+      "downwardRays": 1836,
+      "minGround": 0.02,
+      "maxGround": 0.023,
+      "gateOpening": 12,
+      "fences": 80,
+      "runnels": 36,
+      "medallions": 5,
+      "houseLots": 18,
+      "drawCalls": 257,
+      "triangles": 1331329
+    },
+    "lane-desktop": {
+      "viewport": [
+        1320,
+        800
+      ],
+      "view": "lane",
+      "camera": [
+        -35.976,
+        1.79,
+        -23.631
+      ],
+      "metres": 66,
+      "length": 152.879,
+      "minStable": 5.526,
+      "minObelisk": 4.563,
+      "boundarySamples": 1224,
+      "centerSamples": 612,
+      "downwardRays": 1836,
+      "minGround": 0.02,
+      "maxGround": 0.023,
+      "gateOpening": 12,
+      "fences": 80,
+      "runnels": 36,
+      "medallions": 5,
+      "houseLots": 18,
+      "drawCalls": 400,
+      "triangles": 1450896
+    },
+    "threshold-desktop": {
+      "viewport": [
+        1320,
+        800
+      ],
+      "view": "threshold",
+      "camera": [
+        -36,
+        1.79,
+        -48.63
+      ],
+      "metres": 91,
+      "length": 152.879,
+      "minStable": 5.526,
+      "minObelisk": 4.563,
+      "boundarySamples": 1224,
+      "centerSamples": 612,
+      "downwardRays": 1836,
+      "minGround": 0.02,
+      "maxGround": 0.023,
+      "gateOpening": 12,
+      "fences": 80,
+      "runnels": 36,
+      "medallions": 5,
+      "houseLots": 18,
+      "drawCalls": 423,
+      "triangles": 1433986
+    },
+    "paddock-desktop": {
+      "viewport": [
+        1320,
+        800
+      ],
+      "view": "paddock",
+      "camera": [
+        -39.277,
+        1.79,
+        -95.305
+      ],
+      "metres": 138,
+      "length": 152.879,
+      "minStable": 5.526,
+      "minObelisk": 4.563,
+      "boundarySamples": 1224,
+      "centerSamples": 612,
+      "downwardRays": 1836,
+      "minGround": 0.02,
+      "maxGround": 0.023,
+      "gateOpening": 12,
+      "fences": 80,
+      "runnels": 36,
+      "medallions": 5,
+      "houseLots": 18,
+      "drawCalls": 355,
+      "triangles": 907555
+    },
+    "main-portrait": {
+      "viewport": [
+        402,
+        874
+      ],
+      "view": "main",
+      "camera": [
+        -82,
+        1.79,
+        0.001
+      ],
+      "metres": 4,
+      "length": 152.879,
+      "minStable": 5.526,
+      "minObelisk": 4.563,
+      "boundarySamples": 1224,
+      "centerSamples": 612,
+      "downwardRays": 1836,
+      "minGround": 0.02,
+      "maxGround": 0.023,
+      "gateOpening": 12,
+      "fences": 80,
+      "runnels": 36,
+      "medallions": 5,
+      "houseLots": 18,
+      "drawCalls": 241,
+      "triangles": 1269811
+    },
+    "lane-portrait": {
+      "viewport": [
+        402,
+        874
+      ],
+      "view": "lane",
+      "camera": [
+        -35.976,
+        1.79,
+        -23.631
+      ],
+      "metres": 66,
+      "length": 152.879,
+      "minStable": 5.526,
+      "minObelisk": 4.563,
+      "boundarySamples": 1224,
+      "centerSamples": 612,
+      "downwardRays": 1836,
+      "minGround": 0.02,
+      "maxGround": 0.023,
+      "gateOpening": 12,
+      "fences": 80,
+      "runnels": 36,
+      "medallions": 5,
+      "houseLots": 18,
+      "drawCalls": 376,
+      "triangles": 1437126
+    },
+    "threshold-portrait": {
+      "viewport": [
+        402,
+        874
+      ],
+      "view": "threshold",
+      "camera": [
+        -36,
+        1.79,
+        -48.63
+      ],
+      "metres": 91,
+      "length": 152.879,
+      "minStable": 5.526,
+      "minObelisk": 4.563,
+      "boundarySamples": 1224,
+      "centerSamples": 612,
+      "downwardRays": 1836,
+      "minGround": 0.02,
+      "maxGround": 0.023,
+      "gateOpening": 12,
+      "fences": 80,
+      "runnels": 36,
+      "medallions": 5,
+      "houseLots": 18,
+      "drawCalls": 329,
+      "triangles": 1405426
+    },
+    "paddock-portrait": {
+      "viewport": [
+        402,
+        874
+      ],
+      "view": "paddock",
+      "camera": [
+        -39.277,
+        1.79,
+        -95.305
+      ],
+      "metres": 138,
+      "length": 152.879,
+      "minStable": 5.526,
+      "minObelisk": 4.563,
+      "boundarySamples": 1224,
+      "centerSamples": 612,
+      "downwardRays": 1836,
+      "minGround": 0.02,
+      "maxGround": 0.023,
+      "gateOpening": 12,
+      "fences": 80,
+      "runnels": 36,
+      "medallions": 5,
+      "houseLots": 18,
+      "drawCalls": 269,
+      "triangles": 897999
+    }
+  },
+  "desktopControls": {
+    "walk": true,
+    "pause": true,
+    "scrubToEnd": true
+  },
+  "portraitControls": {
+    "walk": true,
+    "pause": true,
+    "scrubToEnd": true
+  }
+}
