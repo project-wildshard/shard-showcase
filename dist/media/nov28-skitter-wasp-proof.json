@@ -1,0 +1,98 @@
+{
+  "localOnly": true,
+  "viewport": [
+    402,
+    874
+  ],
+  "trustedChromiumTouch": true,
+  "result": [
+    {
+      "id": "WSC-ENM-002",
+      "slug": "skitter",
+      "mode": "before",
+      "heroHpAtVictory": 78,
+      "sampledPoses": [
+        "Windup",
+        "Attack",
+        "Recover",
+        "Idle",
+        "Hit",
+        "Defeat"
+      ],
+      "defeatAndReset": true
+    },
+    {
+      "id": "WSC-ENM-002",
+      "slug": "skitter",
+      "mode": "after",
+      "heroHpAtVictory": 78,
+      "sampledPoses": [
+        "Attack",
+        "Recover",
+        "Windup",
+        "Hit",
+        "Defeat"
+      ],
+      "defeatAndReset": true
+    },
+    {
+      "id": "WSC-ENM-003",
+      "slug": "wasp",
+      "mode": "before",
+      "heroHpAtVictory": 94,
+      "sampledPoses": [
+        "Attack",
+        "Recover",
+        "Idle",
+        "Windup",
+        "Defeat"
+      ],
+      "defeatAndReset": true
+    },
+    {
+      "id": "WSC-ENM-003",
+      "slug": "wasp",
+      "mode": "after",
+      "heroHpAtVictory": 94,
+      "sampledPoses": [
+        "Attack",
+        "Recover",
+        "Idle",
+        "Windup",
+        "Defeat"
+      ],
+      "defeatAndReset": true
+    }
+  ],
+  "artCommit": "e5dabc8bde6c2a61dfe0e256dbd5cca0c4815553",
+  "animationKeys": {
+    "skitter": {
+      "before": {
+        "bytes": 185812,
+        "channels": 189,
+        "clipKeysSha256": "eccd53c84c8e147ec72be99d80a59e36294a2af97d77cd4e22cfebcda95c97e0",
+        "triangles": 1308
+      },
+      "after": {
+        "bytes": 222172,
+        "channels": 189,
+        "clipKeysSha256": "eccd53c84c8e147ec72be99d80a59e36294a2af97d77cd4e22cfebcda95c97e0",
+        "triangles": 3152
+      }
+    },
+    "wasp": {
+      "before": {
+        "bytes": 109824,
+        "channels": 135,
+        "clipKeysSha256": "9ca605848a120f1c476c101e362270f7d53385f52587550b1b34faac7f069223",
+        "triangles": 956
+      },
+      "after": {
+        "bytes": 184096,
+        "channels": 135,
+        "clipKeysSha256": "9ca605848a120f1c476c101e362270f7d53385f52587550b1b34faac7f069223",
+        "triangles": 3180
+      }
+    }
+  }
+}
