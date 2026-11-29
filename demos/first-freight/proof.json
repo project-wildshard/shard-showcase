@@ -1,0 +1,131 @@
+{
+  "scope": "E01 local static freight apron art; no traffic, gameplay, placement or physical phone.",
+  "frames": {
+    "arrival-desktop": {
+      "viewport": [
+        1320,
+        800
+      ],
+      "view": "arrival",
+      "routeRays": 357,
+      "bridgeRays": 93,
+      "minGround": 0,
+      "maxGround": 0.0161,
+      "coverClearance": 4.39,
+      "bridgeDimensions": [
+        3.6,
+        8.4
+      ],
+      "archivedCover": 3,
+      "roadWidth": 17,
+      "triangles": 349776,
+      "draws": 222,
+      "screenshotOnly": true
+    },
+    "arrival-portrait": {
+      "viewport": [
+        402,
+        874
+      ],
+      "view": "arrival",
+      "routeRays": 357,
+      "bridgeRays": 93,
+      "minGround": 0,
+      "maxGround": 0.0161,
+      "coverClearance": 4.39,
+      "bridgeDimensions": [
+        3.6,
+        8.4
+      ],
+      "archivedCover": 3,
+      "roadWidth": 17,
+      "triangles": 291451,
+      "draws": 140,
+      "screenshotOnly": true
+    },
+    "deck-desktop": {
+      "viewport": [
+        1320,
+        800
+      ],
+      "view": "deck",
+      "routeRays": 357,
+      "bridgeRays": 93,
+      "minGround": 0,
+      "maxGround": 0.0161,
+      "coverClearance": 4.39,
+      "bridgeDimensions": [
+        3.6,
+        8.4
+      ],
+      "archivedCover": 3,
+      "roadWidth": 17,
+      "triangles": 329868,
+      "draws": 167,
+      "screenshotOnly": true
+    },
+    "deck-portrait": {
+      "viewport": [
+        402,
+        874
+      ],
+      "view": "deck",
+      "routeRays": 357,
+      "bridgeRays": 93,
+      "minGround": 0,
+      "maxGround": 0.0161,
+      "coverClearance": 4.39,
+      "bridgeDimensions": [
+        3.6,
+        8.4
+      ],
+      "archivedCover": 3,
+      "roadWidth": 17,
+      "triangles": 273413,
+      "draws": 96,
+      "screenshotOnly": true
+    },
+    "scale-desktop": {
+      "viewport": [
+        1320,
+        800
+      ],
+      "view": "scale",
+      "routeRays": 357,
+      "bridgeRays": 93,
+      "minGround": 0,
+      "maxGround": 0.0161,
+      "coverClearance": 4.39,
+      "bridgeDimensions": [
+        3.6,
+        8.4
+      ],
+      "archivedCover": 3,
+      "roadWidth": 17,
+      "triangles": 420110,
+      "draws": 259,
+      "screenshotOnly": true
+    },
+    "scale-portrait": {
+      "viewport": [
+        402,
+        874
+      ],
+      "view": "scale",
+      "routeRays": 357,
+      "bridgeRays": 93,
+      "minGround": 0,
+      "maxGround": 0.0161,
+      "coverClearance": 4.39,
+      "bridgeDimensions": [
+        3.6,
+        8.4
+      ],
+      "archivedCover": 3,
+      "roadWidth": 17,
+      "triangles": 407244,
+      "draws": 231,
+      "screenshotOnly": true
+    }
+  }
+}

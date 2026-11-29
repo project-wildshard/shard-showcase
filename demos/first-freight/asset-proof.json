@@ -1,0 +1,27 @@
+{
+  "scope": "Standalone and exact browser reimports; no level transforms, donors or navigation.",
+  "models": [
+    {
+      "file": "wsc-module-040-freight-weighbridge.glb",
+      "size": [
+        3.6,
+        0.134,
+        8.443
+      ],
+      "triangles": 2060,
+      "bytes": 111160,
+      "sha256": "780e7a6ba24abb3644a27a408bc26bd280472566b1beea3a29d746e6d31bddbd"
+    },
+    {
+      "file": "wsc-prop-086-scale-dial-cabinet.glb",
+      "size": [
+        0.804,
+        1.76827,
+        0.59
+      ],
+      "triangles": 1626,
+      "bytes": 125872,
+      "sha256": "d6719702c3b889d14f8b3bcf2143c0b0a2dc5ceb7bfd4e703e90f524183a512c"
+    }
+  ]
+}
