@@ -2,7 +2,7 @@ import * as T from '../../forge-yard/node_modules/three/build/three.module.js';
 import {writeFileSync} from 'node:fs';
 // Geometry kept in authoring coordinates: right +X, up +Z, face -Y.
 const meshes=[];
-const palette={steel:[.097,.119,.136,.77,.58],edge:[.195,.225,.242,.72,.45],black:[.041,.052,.056,.23,.68],rust:[.31,.074,.039,.04,.87],seam:[.172,.036,.019,.02,.92],bone:[.54,.49,.38,.34,.49],leather:[.122,.068,.046,.05,.77],gold:[.33,.19,.087,.73,.35],glow:[.04,.24,.28,.26,.34]};
+const palette={steel:[.070,.078,.086,.77,.59],edge:[.151,.156,.160,.76,.48],black:[.041,.052,.056,.23,.68],rust:[.31,.074,.039,.04,.87],seam:[.172,.036,.019,.02,.92],bone:[.54,.49,.38,.34,.49],leather:[.122,.068,.046,.05,.77],gold:[.33,.19,.087,.73,.35],glow:[.04,.24,.28,.26,.34]};
 const A={root:[0,0,0],pelvis:[0,.015,1.04],chest:[0,.005,1.37],neck:[0,.015,1.69],head:[0,0,1.77], upperL:[.255,.014,1.575],foreL:[.352,-.02,1.29],handL:[.396,-.101,1.064],upperR:[-.255,.014,1.575],foreR:[-.34,-.015,1.29],handR:[-.39,-.095,1.059],thighL:[.102,.012,1.04],shinL:[.137,-.035,.635],footL:[.156,.022,.147],thighR:[-.102,.012,1.04],shinR:[-.135,-.035,.635],footR:[-.156,.022,.147],apron:[0,-.138,1.075]};
 function surface(name,bone,mat,nu,nv,p){
  const pts=[],tri=[];
@@ -32,7 +32,25 @@ function limb(name,bone,mat,from,to,profile,start=0,end=TAU,n=32){
 const blob=(n,b,m,x,y,z,w,d,h)=>rings(n,b,m,[[x,y,z-h,.001,.001],[x,y,z-h*.83,w*.54,d*.54],[x,y,z-h*.47,w*.86,d*.86],[x,y,z,w,d],[x,y,z+h*.47,w*.86,d*.86],[x,y,z+h*.83,w*.54,d*.54],[x,y,z+h,.001,.001]]);
 rings('fitted coat waist','pelvis','black',[[0,.022,.947,.128,.087],[0,.024,.99,.167,.106],[0,.026,1.09,.154,.109],[0,.027,1.18,.137,.111]]);
 rings('tailored chest','chest','black',[[0,.03,1.075,.141,.107],[0,.033,1.24,.156,.115],[0,.032,1.39,.184,.13],[0,.025,1.51,.215,.113],[0,.017,1.6,.20,.093],[0,.019,1.66,.101,.069]]);
-rings('forged chest cuirass','chest','steel',[[0,.008,1.145,.133,.116],[0,.006,1.225,.155,.128],[0,.005,1.38,.185,.142],[0,.011,1.49,.214,.126],[0,.012,1.56,.181,.099],[0,.016,1.599,.121,.082]],-1.27,1.27,36);
+// Shaped sheet metal: a shallow center crease, dropped scallop and two
+// independently generated rolled edges. No geometry from the hull build.
+const breastRows=[[.133,.118,1.144],[.154,.137,1.219],[.188,.146,1.378],[.213,.131,1.486],[.181,.102,1.551],[.123,.085,1.598]];
+function breast(u,v,offset=0){
+ const t=v*(breastRows.length-1),i=Math.min(Math.floor(t),breastRows.length-2);
+ const [w,d,h]=lerp(breastRows[i],breastRows[i+1],t-i);
+ const a=mix(-1.33,1.33,u)+.022*sin(v*12), x=w*sin(a);
+ const shoulderCut=.045*v**4*sin(a)**2;
+ const scallop=.030*(1-v)**5*cos(a*2);
+ const crease=.014*(sin(Math.PI*v)**.75)*Math.exp(-Math.abs(x+.013)/.045);
+ const planish=.0026*sin(53*x+17*h)*sin(38*h-11*x);
+ return [x,.006-d*cos(a)-crease+planish-offset,h-shoulderCut-scallop];
+}
+surface('planished and creased breastplate','chest','steel',54,46,breast);
+for(const side of [0,1])surface('rolled outer chest lip '+side,'chest','edge',10,44,(u,v)=>{
+ const a=side===0?.010+.038*u:.990-.038*u;
+ return breast(a,v,.001+.004*sin(Math.PI*u));
+});
+surface('scalloped lower chest lip','chest','edge',54,6,(u,v)=>breast(u,.012+.058*v,.001+.003*sin(Math.PI*v)));
 for(let j=0;j<3;j++){let z=1.14+j*.045;rings('overlapping abdominal lame '+j,'pelvis',j===2?'edge':'steel',[[0,.016,z,.142,.113],[0,.015,z+.01,.151,.123],[0,.014,z+.04,.147,.118]],-1.2,1.2);}
 rings('leather belt','pelvis','leather',[[0,.018,1.063,.162,.123],[0,.018,1.072,.167,.128],[0,.02,1.115,.162,.126],[0,.021,1.124,.158,.121]]);
 blob('cast belt buckle','pelvis','gold',0,-.119,1.096,.035,.014,.025);
@@ -137,7 +155,7 @@ for (const m of meshes) {
  for(let i=0;i<m.vertices.length;i+=3) {
    const [x,y,z]=m.vertices.slice(i,i+3);
    const drift=.56*sin(24*x+7*y-9*z)+.29*sin(19*y+21*z)+.15*sin(49*x-26*y+73*z);
-   const rub=(.5+.5*cos(37*x+29*y-16*z))**7;
+   const rub=(.5+.5*cos(57*x+24*y-33*z))**11*(.60+.40*sin(21*z+14*y)**2);
    const heightWear=Math.max(0,1-z/1.15);
    const f=wool? .83+.20*drift+.13*heightWear : metal? .76+.19*drift+.32*rub : .92+.13*drift;
    const red=wool? .016*heightWear : metal? .008*rub : 0;

@@ -10,7 +10,7 @@ def mat(name,c,metal=0,rough=.48):
  m=bpy.data.materials.new(name);m.diffuse_color=(*c,1);m.use_nodes=True
  n=m.node_tree.nodes.get("Principled BSDF");n.inputs['Base Color'].default_value=(*c,1);n.inputs['Metallic'].default_value=metal;n.inputs['Roughness'].default_value=rough
  return m
-steel=mat("Blue-black tempered steel",(.077,.093,.108),.70,.53); bright=mat("Burnished armor edges",(.173,.188,.200),.71,.42)
+steel=mat("Blue-black tempered steel",(.056,.061,.066),.73,.59); bright=mat("Burnished armor edges",(.133,.139,.144),.74,.46)
 bone=mat("Forged ivory brow",(.56,.50,.407),.46,.49);black=mat("Ash and oil",(.042,.034,.028),.18,.64);hood=mat("Charcoal serge",(.034,.031,.027),0,.94)
 rust=mat("Russet waxed canvas",(.245,.072,.039),0,.87); rustdark=mat("Russet shadow lining",(.104,.026,.016),0,.8)
 leather=mat("Saddle leather",(.124,.061,.031),0,.58);skin=mat("Weathered glove hide",(.236,.126,.073),0,.62)
@@ -157,13 +157,21 @@ for s in ('L','R'):
  x,y,z=fo
  hull("Leather weighted boot",[(.006,-.066,.066,-.198,.071),(.039,-.081,.079,-.209,.079),(.07,-.072,.073,-.197,.075),(.125,-.067,.067,-.128,.075),(.183,-.052,.052,-.067,.062)],leather,'foot'+s,(x,y,0),step=.019,rounding=.026)
  hull("Black heel and sole",[(.000,-.065,.065,-.176,.068),(.017,-.083,.082,-.211,.086),(.040,-.076,.074,-.203,.078)],black,'foot'+s,(x,y,0),step=.018)
-# Layered wraps sit around rather than in front of the shoulder's own silhouette.
+# Open forged lames follow the shoulder, rather than solid rounded
+# volumes. Their cut edges step down and out while the cuff can still turn.
 for i in range(3):
- def shell(u,t):
-  a=(u-.5)*2.86; x=.274+(.155+.014*i)*sin(a)*cos(.3+t*.85); y=-.078+.184*t; z=1.519-.057*i+(.133-.015*i)*cos(a)*cos(.25+t*.9)
+ def shoulder(u,t):
+  a=(2*u-1)*1.34
+  width=(.074-.010*i)+.037*t
+  x=.265+.028*i+width*(.35+.65*t)*cos(a)-.037*(1-t)
+  y=(.099-.008*i+.025*t)*sin(a)-.013
+  z=1.644-.051*i-.078*t-.039*sin(a)**2+.011*t*sin(2*a)
   return x,y,z
- # cap profiles need continuous cross-axis width; a mesh defined by the contour pair below provides actual thickness.
- hull("Right shoulder lames %d"%i,[(1.43-.048*i,.278+.026*i,.381+.023*i,-.092,.095),(1.48-.048*i,.247+.019*i,.407+.019*i,-.119,.12),(1.56-.048*i,.243+.019*i,.392+.019*i,-.101,.104),(1.621-.048*i,.267+.02*i,.353+.018*i,-.065,.073)],steel if i!=1 else bright,'upperL',step=.018,rounding=.039)
+ cloth("Forged overlapping shoulder lame %d"%i,29,8,shoulder,steel,'upperL')
+ tube("Washed steel cut edge %d"%i,[shoulder(u,1) for u in np.linspace(0,1,33)],.0035,bright,'upperL')
+ for u in (.17,.80):
+  x,y,z=shoulder(u,.40)
+  tube("Peened shoulder rivet",[(x,y,z),(x+.005,y,z)],.0049,bright,'upperL')
 # One long center-lapped panel and a shorter offset side fall, measured
 # against the full costume silhouette. The back/side panel opens the knees
 # instead of repeating the shape of the central cloth.
@@ -197,7 +205,12 @@ for name,shape,material,bone in [("Long bias-cut front tabard",front_fall,rust,"
 def belt(u,t):
  a=u*2*pi;return .183*cos(a),.135*sin(a),1.023+(t-.5)*.056
 cloth("Waist leather belt",52,2,belt,leather,'pelvis')
-tube("Diagonal leather harness",[(-.16+.30*t,-.171-.018*sin(pi*t),1.48-.32*t) for t in np.linspace(0,1,22)],.018,leather,'chest')
+def harness(u,t):
+ x=-.175+.328*t+.040*(u-.5)
+ return x,-.164-.023*sin(pi*t)+.050*(abs(x)/.22)**2-.004*sin(pi*u),1.505-.355*t+.018*(u-.5)
+cloth("Broad cut leather harness",9,32,harness,leather,'chest')
+for side in (0,1):
+ tube("Harness waxed stitched edge",[harness(side,t) for t in np.linspace(0,1,37)],.0019,rustdark,'chest')
 for x,y,z,r,b in [(-.01,-.144,1.023,.038,'pelvis'),(.075,-.17,1.225,.018,'chest')]:
  tube("Aged brass keeper",[(x+r*cos(i*pi/16),y,z+r*sin(i*pi/16)) for i in range(33)],.006,gold,b)
 # Visible seams, splines and rivets distinguish the materials without baking light.
