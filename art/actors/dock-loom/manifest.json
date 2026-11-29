@@ -1,0 +1,7 @@
+{
+ "schema": 1,
+ "units": "meters",
+ "enemyTypes": [
+  {"id":"WSC-ENM-022","name":"Cinder Loom","model":"loom.glb","move":"spiral hover cage","attack":"cinderloom","radius":0.62,"height":1.84,"pace":1.46,"hp":74,"reach":2.76,"windup":0.94,"recover":1.41}
+ ]
+}

@@ -19,7 +19,7 @@ try{
  assert.equal(await yard.getAttribute('data-hero-rig'),'Walker');
  assert.equal(await yard.getAttribute('data-weapon-socket'),'grip_R');
  assert.equal(await page.locator('#weapon option').count(),WEAPONS.length);
- const modelsAtReady=await page.evaluate(()=>performance.getEntriesByType('resource').filter(e=>/dock-(?:enemies|specialists|ordnance|foundry|terminal|lockkeeper)\/.*\.glb$/.test(e.name)).map(e=>e.name.split('/').pop()));
+ const modelsAtReady=await page.evaluate(()=>performance.getEntriesByType('resource').filter(e=>/dock-(?:enemies|specialists|ordnance|foundry|terminal|lockkeeper|loom)\/.*\.glb$/.test(e.name)).map(e=>e.name.split('/').pop()));
  assert.deepEqual(modelsAtReady,['sentry.glb'],'only the first rival should load at startup');
  const waitRival=n=>page.waitForFunction(id=>document.querySelector('#yard').dataset.enemy===id,'WSC-ENM-'+String(n+1).padStart(3,'0'));
  const stick=await page.locator('#stick').boundingBox(),cdp=await page.context().newCDPSession(page);
@@ -28,7 +28,7 @@ try{
  await page.locator('#weapon').selectOption('017');
  await page.waitForFunction(()=>document.querySelector('#yard').dataset.equipped==='017');
  const victories=[],framing=[];
- for(let n=0;n<21;n++){
+ for(let n=0;n<22;n++){
   if(n){await page.locator('#win-next').tap();await waitRival(n);}
   const label=await page.locator('#enemy-name').textContent();
   const track=()=>yard.evaluate(e=>{
@@ -91,7 +91,7 @@ try{
  }
  const inspectedVariants=[];
  const mode=['rusher','bulwark','feinter','echo','overload'];
- for(let n=0;n<21;n++){
+ for(let n=0;n<22;n++){
   if(n){await page.locator('#next').tap();await waitRival(n);}
   const type='WSC-ENM-'+String(n+1).padStart(3,'0');
   for(const id of mode){
@@ -112,7 +112,7 @@ try{
   }
   await page.locator('#variant').selectOption('');
  }
- assert.equal(inspectedVariants.length,105);
+ assert.equal(inspectedVariants.length,110);
  assert.deepEqual(errors,[]);
  console.log(JSON.stringify({trustedTouch:true,modelsAtReady,victories,weaponModelsLoaded:WEAPONS.length,weaponsHit,heroStyles,inspectedVariants,viewport:[402,874],framing,errors},null,2));
 }finally{await browser.close();}

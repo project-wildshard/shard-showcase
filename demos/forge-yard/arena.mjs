@@ -7,6 +7,8 @@ export const WALKER_DODGE_SECONDS=.245;
 export const RAM_OPEN_SECONDS=.88;
 const SHIELD_OPEN_STATES=['windup','recover','hit','feint'];
 export const wardenOpen=b=>b.attack==='guard'&&b.life>0&&SHIELD_OPEN_STATES.includes(b.state);
+export const LOOM_INNER=1.34,LOOM_OUTER=2.81,LOOM_CORE=1.69;
+export const loomContact=(distance,core)=>core?distance<=LOOM_CORE:distance>=LOOM_INNER&&distance<=LOOM_OUTER;
 export const LOCK_HALF_WIDTH=.62,LOCK_VENT_RADIUS=2.25;
 export const lockOpen=b=>b.attack==='lockgate'&&b.state==='recover'&&b.life>0&&b.t<1.20;
 export const SNARE_RADIUS=.93;
@@ -85,7 +87,7 @@ function strikePlayer(s,b,damage=DAM[b.attack],style=b.attack){
  p.hp=Math.max(0,p.hp-damage);p.inv=.26;
  s.events.push({type:'player-hit',enemy:b.id,style,hp:p.hp});return true;
 }
-const ACTIVE={charge:.56,pounce:.39,salvo:.62,lunge:.32,mortar:.61,crosscut:.38,vacuum:.57,stilt:.62,relay:.66,recoil:.39,shutter:.36,lockgate:.70,seed:.69,harrow:.59,flank:.48};
+const ACTIVE={charge:.56,pounce:.39,salvo:.62,lunge:.32,mortar:.61,crosscut:.38,vacuum:.57,stilt:.62,relay:.66,recoil:.39,shutter:.36,lockgate:.70,cinderloom:.66,seed:.69,harrow:.59,flank:.48};
 export const MORTAR_RADIUS=1.48,CROSS_HALF_WIDTH=.56,RELAY_RADIUS=.98,STILT_RADIUS=1.01,SEED_RADIUS=.70,FLANK_RADIUS=1.04,HARROW_WIND=.87;
 export function seedMarks(b){
  const {x,z}=b.mark,[u,v]=b.lock;
@@ -109,12 +111,17 @@ function state(s,b,next){
  if(b.state==='turn'){b.face=turnHeading(b);b.turnDoneFace=[...b.face];}
  b.state=next;b.t=0;
  if(b.vent&&!['windup','active','recover'].includes(next))b.vent=false;
+ if(b.loomCore&&!['windup','active','recover'].includes(next))b.loomCore=false;
  if(b.bellows&&!['windup','active','recover'].includes(next))b.bellows=false;
  if(next==='active')b.activeDuration=b.bellows?BELLOWS_BREAK.active:b.attack==='executioner'?EXECUTIONER.active:ACTIVE[b.attack]??.29;
  s.events.push({type:'enemy-state',enemy:b.id,state:next,style:b.attack});
 }
 function beginWind(s,b,p,wind=b.windup){
  b.lock=norm(p.x-b.x,p.z-b.z);b.lockLength=Math.max(1.5,gap(b,p));
+ if(b.attack==='cinderloom'){
+  b.loomCore=!b.loomCoreUsed&&b.life<=b.maxHp*.5;
+  if(b.loomCore)wind=1.19;
+ }
  if(b.attack==='lockgate'){
   b.vent=!b.ventUsed&&b.life<=b.maxHp*.5;
   if(b.vent)wind=1.12;
@@ -263,6 +270,13 @@ export function tick(s,seconds,input=[0,0]){
     const inZone=b.vent?d<=LOCK_VENT_RADIUS:along>=0&&along<=b.reach&&Math.abs(dx*v-dz*u)<=LOCK_HALF_WIDTH;
     const hit=inZone&&!reachBlocked(b,p)&&strikePlayer(s,b,b.vent?25:18,b.vent?'lock-vent':'lock-gate');
     s.events.push({type:'lock-release',move:b.vent?'vent':'gate',hit});
+   }
+   if(b.attack==='cinderloom'&&!b.dashHit&&b.t+1e-6>=(b.loomCore?.30:.22)){
+    b.dashHit=true;
+    if(b.loomCore)b.loomCoreUsed=true;
+    const move=b.loomCore?'core':'ring';
+    const hit=loomContact(d,b.loomCore)&&!reachBlocked(b,p)&&strikePlayer(s,b,b.loomCore?24:18,'loom-'+move);
+    s.events.push({type:'loom-release',move,hit});
    }
    if(b.attack==='seed'&&b.shots<3&&b.t+1e-6>=[.16,.34,.52][b.shots]){
     const index=b.shots++,mark=seedMarks(b)[index];
