@@ -247,9 +247,7 @@ for i in range(3):
   return x,y,z
  cloth("Overlapping forged belly lame %d"%i,18,4,belly_lame,steel,'chest')
  tube("Planished lower lame edge %d"%i,[belly_lame(u,0) for u in np.linspace(0,1,21)],.0034,bright,'chest')
-# One long center-lapped panel and a shorter offset side fall, measured
-# against the full costume silhouette. The back/side panel opens the knees
-# instead of repeating the shape of the central cloth.
+# Separate bias-cut panels leave the leading knee visible.
 def mantle(u,t):
  # The front drop extends beyond the chest contour before turning back
  # around the shoulder. Anchor width is narrow at the collar.
@@ -259,24 +257,40 @@ def mantle(u,t):
  return x,y,z
 cloth("Russet shoulder mantle",24,12,mantle,rust,'chest')
 tube("Mantle rolled seam",[mantle(u,.98) for u in np.linspace(0,1,26)],.0032,rustdark,'chest')
-def front_fall(u,t):
+def front_fall(side,u,t):
+ # Narrow at the belt, flared where the panel breaks away. The hems
+ # sweep opposite ways, with an open V rather than a solid apron.
  q=2*u-1
- width=.100+.026*sin(pi*t)-.031*t*t
- center=.031-.061*t+.043*t*t
- x=center+q*width
- y=-.146-.030*t-.023*sin(pi*t)+.047*q*q+.012*(.4+.6*t)*cos(3.1*pi*u+1.2*t)
- z=1.028-t*(.549+.126*u)+.010*sin(19*u+2*t)*t**5
+ center=side*(.045+.052*t)+.015*t*t
+ w=(.055+.024*sin(pi*t))*(1-.25*t)
+ x=center+q*w+.017*sin(1.35*pi*t)*side
+ angle=pi*(u*1.8+.32*t)
+ fold=(.011*sin(angle)+.006*sin(2.3*angle))*(.46+.54*t)
+ y=-.158-.053*t-.019*sin(pi*t)+.026*q*q+fold
+ low=.590 if side<0 else .392
+ z=1.031-t*(low-.087*q*side)+.018*sin(10*u+.7*t)*t**4
  return x,y,z
 def side_fall(u,t):
- a=.86+u*1.81
- x=-.026-(.156+.061*t+.012*sin(17*u+2*t)*t)*sin(a)
- y=-(.140+.057*t)*cos(a)
- z=1.018-t*(.399+.146*u)+.022*t**3*sin(10*u)
+ a=.90+u*1.64
+ x=-.032-(.165+.045*t+.014*sin(15*u+2*t)*t)*sin(a)
+ y=-(.148+.055*t)*cos(a)
+ z=1.021-t*(.313+.134*u)+.021*t**3*sin(10*u)
  return x,y,z
-for name,shape,material,bone in [("Long bias-cut front tabard",front_fall,rust,"apron"),("Offset skirt fall",side_fall,rustdark,"pelvis")]:
- cloth(name,21,25,shape,material,bone)
+for name,shape,material,bone in [
+ ("Long narrow bias-cut tabard",lambda u,t:front_fall(-1,u,t),rust,"apron"),
+ ("Short staggered bias-cut tabard",lambda u,t:front_fall(1,u,t),rustdark,"apron"),
+ ("Offset skirt fall",side_fall,rustdark,"pelvis")]:
+ cloth(name,18,24,shape,material,bone)
  for u in (0,1):
-  tube(name+" | folded selvedge",[shape(u,t) for t in np.linspace(0,1,28)],.0032,rustdark,bone)
+  tube(name+" | folded selvedge",[shape(u,t) for t in np.linspace(0,1,24)],.0024,rustdark,bone)
+ tube(name+" | turned lower hem",[shape(u,.988) for u in np.linspace(0,1,19)],.0036,rustdark,bone)
+# Staggered cross-stitches sit on the left long fall, not on the cloth edge.
+for j in range(11):
+ t=.30+.053*j
+ a=front_fall(-1,.083,t)
+ b=front_fall(-1,.055,t+.016)
+ tube("Waxed tabard seam stitch",[tuple(a[i]-(.009 if i==1 else 0) for i in range(3)),
+      tuple(b[i]-(.009 if i==1 else 0) for i in range(3))],.0009,rustdark,"apron")
 def belt(u,t):
  a=u*2*pi;return .183*cos(a),.135*sin(a),1.023+(t-.5)*.056
 cloth("Waist leather belt",52,2,belt,leather,'pelvis')

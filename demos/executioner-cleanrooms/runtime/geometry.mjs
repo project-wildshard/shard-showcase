@@ -116,22 +116,37 @@ makeDrape('Long oxide apron','apron','rust',{width:.139,length:.635,flare:.52,y:
 makeDrape('Left doubled side panel','pelvis','seam',{width:.096,length:.476,flare:.62,y:-.061,z:1.093,x:.155,shear:.053,depth:.041});
 makeDrape('Right oxblood wrap panel','pelvis','rust',{width:.096,length:.481,flare:.59,y:-.041,z:1.085,x:-.168,shear:-.063});
 makeDrape('Back folded coat hem','pelvis','seam',{width:.196,length:.46,flare:.37,y:.116,z:1.087,shear:.051,angle:-1});
+// Asymmetric shoulder wrap. Sections follow an elliptic body contour;
+// the side and back go around the shoulder instead of ending at its front.
 function woolMantle(u,v){
- const c=sin(Math.PI*u), fold=.66*sin(12*u+1.45*v)*c+.34*sin(27*u+2*v)*c;
- const x=-.047-.249*u-v*(.020+.036*c)-.008*fold;
- const y=-.107-.065*c-.069*v*sin(Math.PI*u*.94)+.069*u**6+.028*fold*(.23+.77*v);
- const z=1.686-.071*u-v*(.132+.128*c)-.024*fold*v*v;
+ const a=mix(-.24,3.78,u),half=sin(Math.PI*u)**.8;
+ const fold=.58*sin(17*u+2.2*v)*half+.34*sin(31*u+2*v)*half;
+ const radius=v*(.090+.115*half+.062*Math.exp(-(((u-.46)/.18)**2)));
+ const x=(-.101-radius)*sin(a)-.018*u*v-.007*fold;
+ const y=.018-(.105+v*(.088+.034*half))*cos(a)+.010*fold*v;
+ const z=1.644-.028*u-v*(.100+.115*Math.exp(-(((u-.50)/.25)**2)))-.022*fold*(.2+.8*v);
  return [x,y,z];
 }
-surface('Pleated rust shoulder mantle','chest','rust',48,31,woolMantle);
-surface('Turned bound shoulder hem','chest','seam',48,5,(u,v)=>{
- const p=woolMantle(u,.936+.064*v);return [p[0]-.001,p[1]-.002-.004*sin(Math.PI*v),p[2]];
+surface('Wrapped rust mantle from throat to shoulder back','chest','rust',62,27,woolMantle);
+surface('Turned bound shoulder hem','chest','seam',60,5,(u,v)=>{
+ const p=woolMantle(u,.945+.055*v),a=mix(-.24,3.78,u),d=.003+.003*sin(Math.PI*v);
+ return [p[0]-d*sin(a),p[1]-d*cos(a),p[2]];
 });
-surface('Dark reverse lining', 'chest','seam',38,6,(u,v)=>{
- const p=woolMantle(u,.77+.23*v);return[p[0]+.002,p[1]+.008,p[2]-.006-.007*sin(Math.PI*v)];
+surface('Reverse mantle binding','chest','seam',54,5,(u,v)=>{
+ const p=woolMantle(u,.85+.15*v),a=mix(-.24,3.78,u);
+ return[p[0]+.006*sin(a),p[1]+.006*cos(a),p[2]-.004];
 });
+for(const depth of [.16,.36,.63]){
+ surface('Turned diagonal wool ridge '+depth,'chest','rust',48,4,(u,v)=>{
+   const t=.08+.87*u, p=woolMantle(t,depth+v*.038+.026*sin(u*3.6)),a=mix(-.24,3.78,t);
+   const l=.001+.004*sin(Math.PI*v)*sin(Math.PI*u);
+   return[p[0]-l*sin(a),p[1]-l*cos(a),p[2]+.001];
+ });
+}
+blob('Clasp below left throat fold','chest','gold',-.034,-.137,1.579,.020,.011,.022);
 surface('crossed leather baldric','chest','leather',10,40,(u,v)=>{
- let x=mix(-.172,.139,v)+(u-.5)*.044,z=mix(1.605,1.153,v)+(u-.5)*.02;return[x,-.143+.38*x*x-.005*sin(Math.PI*u),z];
+ const x=mix(-.071,.119,v)+(u-.5)*.038,z=mix(1.434,1.100,v)+(u-.5)*.018;
+ return[x,-(.169+.021*sin(Math.PI*v))+.43*x*x-.004*sin(Math.PI*u),z];
 });
 for(const dir of [1,-1]){
 const s=dir>0?'L':'R',U=A['upper'+s],E=A['fore'+s],H=A['hand'+s],Q=A['thigh'+s],K=A['shin'+s],F=A['foot'+s];
