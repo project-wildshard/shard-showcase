@@ -121,10 +121,11 @@ makeDrape('Back folded coat hem','pelvis','seam',{width:.196,length:.46,flare:.3
 function woolMantle(u,v){
  const a=mix(-.24,3.78,u),half=sin(Math.PI*u)**.8;
  const fold=.58*sin(17*u+2.2*v)*half+.34*sin(31*u+2*v)*half;
- const radius=v*(.090+.115*half+.062*Math.exp(-(((u-.46)/.18)**2)));
+ const shoulder=Math.exp(-(((u-.46)/.20)**2));
+ const radius=(v**.78)*(.090+.115*half+.100*shoulder);
  const x=(-.101-radius)*sin(a)-.018*u*v-.007*fold;
  const y=.018-(.105+v*(.088+.034*half))*cos(a)+.010*fold*v;
- const z=1.644-.028*u-v*(.100+.115*Math.exp(-(((u-.50)/.25)**2)))-.022*fold*(.2+.8*v);
+ const z=1.644-.028*u+.039*shoulder-(v**(1+.88*shoulder))*(.100+.108*shoulder)-.022*fold*(.2+.8*v);
  return [x,y,z];
 }
 surface('Wrapped rust mantle from throat to shoulder back','chest','rust',62,27,woolMantle);
@@ -150,8 +151,9 @@ surface('crossed leather baldric','chest','leather',10,40,(u,v)=>{
 });
 for(const dir of [1,-1]){
 const s=dir>0?'L':'R',U=A['upper'+s],E=A['fore'+s],H=A['hand'+s],Q=A['thigh'+s],K=A['shin'+s],F=A['foot'+s];
-limb('upper sleeve '+s,'upper'+s,'black',U,E,[[0,.051,.06],[.1,.078,.084],[.46,.074,.076],[.87,.059,.063],[1,.055,.059]]);
-limb('slate upper arm defense '+s,'upper'+s,'steel',U,E,[[.23,.074,.086],[.31,.079,.091],[.64,.069,.079],[.85,.053,.064]],-1.35,1.35);
+limb('upper sleeve '+s,'upper'+s,'black',U,E,dir>0?[[0,.051,.06],[.1,.078,.084],[.46,.074,.076],[.87,.059,.063],[1,.055,.059]]:
+ [[0,.041,.046],[.14,.053,.053],[.46,.063,.062],[.87,.059,.063],[1,.055,.059]]);
+if(dir>0)limb('slate upper arm defense '+s,'upper'+s,'steel',U,E,[[.23,.074,.086],[.31,.079,.091],[.64,.069,.079],[.85,.053,.064]],-1.35,1.35);
 for(let j=0;j<(dir===1?3:0);j++){
  const x=U[0]+dir*(.025+j*.026),z=U[2]+.043-j*.044,w=.121-j*.01;
  rings('laminated sculpted pauldron '+s+j,'upper'+s,'steel',[[x,.023,z-.055,w*.88,.11],[x,.022,z-.046,w,.124],[x-dir*.015,.027,z+.007,w*.93,.101],[x-dir*.025,.029,z+.053,w*.57,.073],[x-dir*.046,.029,z+.071,.019,.029]],-1.63,1.63,38);
