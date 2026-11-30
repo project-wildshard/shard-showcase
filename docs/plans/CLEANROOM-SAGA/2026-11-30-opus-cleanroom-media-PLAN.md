@@ -1,0 +1,288 @@
+# A media package for every zone clean room (CM)
+
+> Written by: Claude
+
+> **State:** ready for review, 2026-11-30. CM1 is the shared kit, then
+> six rooms that are idle now (CM2–CM7). Mossgate (CM8) and Brasscap
+> (CM9) wait for their Fable sessions to go idle and their builds to be
+> playable. Ask: A23.
+
+Saga: [cleanroom saga](2026-11-26-opus-cleanroom-saga-master-PLAN.md),
+phase 1, beside the
+[zone clean rooms plan](2026-11-26-opus-zone-cleanrooms-PLAN.md).
+Surveyed 2026-11-30, read-only, against the rooms in
+`~/projects/game-demos/`: Cratefall `3afcd88`, Signal Dunes `aa92536`,
+Nalati `d3f733e`, Sky Reach `2b9ea44`, Driftwood `42ac110`, Pine
+Hollow `132ff9f`, Nine Dragon `401dbe5`, Mossgate `a5a8956` (dirty),
+Brasscap `b2a23ce` (dirty).
+
+## Why
+
+Jake, 2026-11-30 (A23): *"can you make a plan here to generate a
+docs/media package for each of the cleanrooms ( brasscap & mosscap
+last )"*. That came after he asked *"do we have videos & images to
+kind of give a 'idea' of what this zone is"*. Only the Showcase room
+(Cratefall) has one: `docs/media/`, with 182 captioned stills, 18
+frame-stepped clips and 4 trailers. It was made so *"an agent arriving
+cold can see what CRATEFALL is, how it looks and plays, and why it is
+built that way, before reading any code"*.
+
+Jake's picks, 2026-11-30 (question tool):
+
+- **Builder:** one Opus agent per room, working in that room. It adds
+  `tools/media/` and `docs/media/`. Where a hook is missing, it may add
+  a small dev-only one.
+- **Location:** the room's own `docs/media/`, committed and pushed to
+  the room's GitHub repo.
+- **Size:** *"Full cratefall parity but one lane per room."* That
+  overrides the under-an-hour lane rule: the review put each room at
+  about a day of agent time. The lanes commit section by section, so
+  a lane that stops can be resumed from the checker's list of what is
+  missing.
+- **Timing:** *"everyone is idle except brasscap & mosscap"*. Six
+  rooms are shot now. Mossgate ("mosscap") and Brasscap go last.
+
+## Can it be done? (the code review, 2026-11-30)
+
+Two read-only subagents read each room's three.js code against
+Cratefall's media tooling.
+
+**What Cratefall's tooling really needs.** Most of it is not in the
+game. `tools/golden/init.js` runs before the game loads and supplies
+three things:
+
+- a fixed 60 Hz `requestAnimationFrame` with `freeze`/`thaw`/`step`;
+- a seeded `Math.random`;
+- a cleared save and a faked touch phone.
+
+It works because the game takes its frame time from the rAF timestamp
+(`src/game.ts:216`). On top of that, `tools/media/lib.js` stages each
+shot through the game's own handles:
+
+- teleport the hero and hold the camera;
+- force the hour and weather;
+- spawn and clear robots, and set god mode;
+- quiet the HUD and open panels;
+- swap layouts live.
+
+The trailer's soundtrack comes from the game's own audio modules,
+rendered on an `OfflineAudioContext`.
+
+**Every room takes the same init script.** All eight compute their
+frame time from the rAF timestamp, so `init.js` works in each one
+unchanged. The staging layer (`lib.js`) is what differs per room.
+
+| Room         | Verdict   | Missing hooks to add              |
+|--------------|-----------|-----------------------------------|
+| Nalati       | yes, ~1 d | god patch                         |
+| Sky Reach    | yes, ~1 d | `?q`, `?nogov`, god patch         |
+| Signal Dunes | yes, ~1 d | god patch, offline music          |
+| Pine Hollow  | yes, ~1 d | ready, camera, weather, `?q`      |
+| Nine Dragon  | yes, ~1 d | ready signal, offline audio       |
+| Driftwood    | yes, 1.5 d| storm, `?q`, god patch            |
+| Mossgate     | after wiring | combat and windows not wired   |
+| Brasscap     | not yet   | no player, HUD or combat yet      |
+
+**How the rooms differ.** No room copies Cratefall: none uses its
+names, and each has its own global handle and module layout
+(`__game`, `__dbg`, `G`, `__dw`, `__ph`, `__mg`, `__bc`). What they
+share comes from the common brief: three layouts and synthesised
+audio. Mossgate is closest in idiom: a camera rig, the same zoom
+clamp, the 0.04 hitstop. It also has the brief closest to Cratefall's
+(a hub, levels 1–20, gate elites, a wave arena). Driftwood is closest
+in structure (a fixed-step simulation and a sim/view split).
+
+**What each room's content changes in the parity sections:**
+
+- **Day and night.** Only Nalati, Driftwood and Mossgate have an hour
+  clock.
+  - Signal Dunes has seven quest-driven moods.
+  - Sky Reach is golden hour forever.
+  - Pine Hollow, Nine Dragon (blue hour) and Brasscap (sunset) are
+    fixed.
+- **Weather.** Sky Reach has none. Elsewhere the storm becomes the
+  local thing: a sandstorm, a typhoon, a storm cell or rain.
+- **Melee and Overdrive shots.** Only Nine Dragon and Mossgate have
+  melee. Pine Hollow is ranged only.
+- **Golden frames.** No room has golden scene sets, a "start" baseline
+  or painted targets (D40 rules out painted ones). Each room shoots
+  only the "now" column.
+- **Bigger than Cratefall.** Driftwood's undersea half doubles its
+  zone section. Nalati has the most mounts.
+
+**Traps the reviewers found:**
+
+- **Wall-clock code.** Anything on `setTimeout`, `setInterval`,
+  `Date.now()` or `performance.now()` runs fast in stepped clips:
+  - the bots in Signal Dunes, Driftwood and Sky Reach;
+  - level streaming and a dungeon fight's end in Nine Dragon;
+  - the avatar's breathing and elite respawns in Pine Hollow.
+- **Sky Reach's resolution governor** drops quality while frames are
+  stepped.
+- **Nalati's `?dev`** changes play (it unlocks the full kit), and
+  Signal Dunes' `?dev=<name>` loads a dev page instead of the game.
+
+## Context a fresh executor needs
+
+Read in this order:
+
+1. The room's `README.md` and `ZONE-DESCRIPTION.md`: what the game is.
+2. Cratefall's `docs/media/README.md` and each section README in
+   `~/projects/game-demos/showcase-zone-clean-room`: the shape to
+   match.
+3. `support/media/PARITY.md` and `support/media/kit/` (CM1): the
+   spec, the shared runner and the checker.
+4. This plan's review section, and the row for your room.
+5. The room's own debug handle and tools, at the paths cited above.
+
+## Rows
+
+### CM1 The shared kit, spec and checker (here)
+
+Write three things in `support/media/`:
+
+- **`PARITY.md`**, the spec for every room:
+  - **Sections:** zone, golden (now only), hud in three layouts,
+    combat (including elites and bosses), features, clips, trailer.
+  - **Formats:** Cratefall's.
+  - **A floor per section,** taken from Cratefall's counts. Examples:
+    zone ≥ 30, golden ≥ 15, hud ≥ 40, combat ≥ 20, features ≥ 20,
+    clips ≥ 15, and 4 trailers with posters.
+  - **The caption rule:** say what, where and why, and use "Weak:"
+    honestly.
+  - **"Below the floor":** a section of the room's README where it
+    lowers a floor with a reason, such as no day cycle.
+- **`kit/`**: the room-agnostic part of Cratefall's tooling, with
+  every Cratefall name removed:
+  - `init.js` (the fixed clock, seed, fresh save and touch faking);
+  - `cdp.mjs`;
+  - a `shoot.mjs` runner that loads a room adapter;
+  - the frame-stepped clip assembler (ffmpeg);
+  - `readme.mjs`;
+  - the trailer cutter and offline-audio harness;
+  - a template `lib.js` adapter, with the functions each room fills
+    in (ready, stage, camera, god, hour, weather, spawn, panel,
+    layout).
+- **`check-media.py <room>`**. It checks:
+  - every section against its floor (or the room's "Below the floor"
+    entry);
+  - every README image and video link resolves;
+  - stills are JPEG at the right sizes;
+  - with ffprobe, clips are H.264 at 30 fps and 10 s or less, and
+    trailers have their lengths, sizes and audio;
+  - no file under `docs/media/` or `tools/media/` names Wildshard,
+    shard-showcase, the Kitchen Sink or Cratefall.
+
+Done when:
+
+- the checker passes on Cratefall's `docs/media/`;
+- the checker fails, listing every missing section, on an empty
+  folder;
+- the kit, with a Cratefall adapter, shoots one still and one clip
+  from a scratch build of Cratefall into `tmp/cm1/`, and they match
+  Cratefall's own shots in size and format.
+
+### CM2–CM7 One room each, idle now
+
+Order: Nalati, Sky Reach, Signal Dunes, Pine Hollow, Nine Dragon,
+Driftwood (easiest first). Up to three can run at once. Each lane
+uses its own agent-browser session and its own port.
+
+| Row | Room         | Special work                               |
+|-----|--------------|--------------------------------------------|
+| CM2 | Nalati       | never `?dev`; storms are placed            |
+| CM3 | Sky Reach    | add `?q`, `?nogov`; altitude for day/storm |
+| CM4 | Signal Dunes | moods for hours; frame-wait the bot moves  |
+| CM5 | Pine Hollow  | expose camera and rain; no night or melee  |
+| CM6 | Nine Dragon  | typhoon for storm; streaming timeouts      |
+| CM7 | Driftwood    | undersea half; add storm hook and `?q`     |
+
+**Every lane, in the room:**
+
+1. **Check the room is idle.** No `hc` agent may be working in it.
+   Note `git status -sb`. If the room is ahead of `origin`, or has
+   dirty files, never touch those files or commits.
+2. **Build HEAD in a scratch copy,** made with `git archive HEAD` into
+   `$TMPDIR`, and serve its `dist`. Write down the commit; the README
+   names it.
+3. **Write the room's media tooling.** Copy the kit into
+   `tools/media/`. Write the room's own adapter, `shots.js` and
+   `clips.js`.
+   - Prefer patching from the page, as god mode is in Cratefall.
+   - Any source hook goes behind a dev-only flag and is listed under
+     "Hooks added" in the README.
+   - Any wall-clock timer that leaks into clips is stepped from the
+     adapter or noted in a caption.
+4. **Shoot, look, caption.** Shoot section by section. Look at every
+   frame. Reject black or loading frames, debug overlays, a clipped
+   hero, and frames that don't show what the caption says. Commit
+   each section by pathspec when it passes the checker. Then cut the
+   two trailers, each with a landscape and a portrait version.
+5. **Push.** Push only if the room was level with `origin` when the
+   lane started. If not, stop and ask Jake, because the push would
+   publish his unpushed commits too.
+
+Done when:
+
+- `python3 -I support/media/check-media.py <room>` passes;
+- the README names the commit shot, how to re-shoot, the hooks added,
+  "What is not here yet" and "Below the floor";
+- the commits are on the room's `origin/main`, or Jake was asked
+  about the push.
+
+### CM8 Mossgate
+
+Same as CM2–CM7. Starts when Jake says its Fable session is idle and
+its combat world and windows are wired into the game. Mossgate is the
+best fit for full parity: its brief is the closest to Cratefall's.
+
+### CM9 Brasscap
+
+Starts when Jake says its session is idle and the build has a player,
+a HUD and combat. Before shooting, re-run the capability review on the
+new code and add Brasscap's special work to this table. Sunset is
+fixed and the dust storm is the only weather.
+
+### CM10 The index
+
+`support/media/README.md` here gets one line per room: a link to its
+`docs/media/` on GitHub, the commit it was shot from, and its counts.
+Do this after each room lands, so it grows. Done when every landed
+room is listed and every link resolves.
+
+## Seams
+
+- **Owns:** `support/media/` here. In each room, `tools/media/`,
+  `docs/media/` and the small dev hooks it lists. Nothing else in a
+  room.
+- **Jake's Fable sessions** own the rest of every room. A lane never
+  runs while a session is active in its room. If one starts mid-lane,
+  the lane commits what passed and stops.
+- **The zone clean rooms plan (ZC4/ZC5):** a room's `golden/` here is
+  a snapshot. It counts toward ZC4/ZC5's "golden frames are shot" only
+  when Jake has called that build done. Re-shoot it then with
+  `shoot.mjs golden/`.
+- **Clean-room hygiene (ZC1):** room files name nothing from
+  Wildshard. The checker enforces this.
+
+## Verification
+
+- `check-media.py` on each room: counts, links, formats and names.
+  It must also pass on Cratefall and fail on an empty folder (CM1).
+- The lane looks at every frame before committing.
+- Jake opens the room's `docs/media/zone/README.md` and one trailer
+  on GitHub, and agrees it gives *"an idea of what this zone is"*.
+
+## Sync
+
+- **Saga master plan:** add this plan under phase 1.
+- **Zone clean rooms plan:** add a seam line pointing to it.
+- **`docs/decisions.md`:** none. Jake's picks are recorded in this
+  plan's Why, and they don't change a standing rule.
+- **`AGENTS.md`:** none. Nothing changes how agents work in this repo.
+- **PRD:** none. The clean rooms sit outside the shard's product.
+
+## Open decisions for Jake
+
+- Go on the plan as written. CM1 builds first, then up to three room
+  lanes at once.

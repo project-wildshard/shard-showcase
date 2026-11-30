@@ -1,0 +1,25 @@
+# Clean-room media packages
+
+> Written by: Claude
+
+Jake asked for a plan to give every zone clean room a `docs/media/`
+package like Cratefall's (A23), with Brasscap and Mossgate last. His
+picks: one Opus lane per room, working in the room; full Cratefall
+parity; six rooms idle now.
+
+Two read-only subagents reviewed the eight rooms' code against
+Cratefall's media tooling. What I learned:
+
+- **The clock harness lives outside the game.** Cratefall's fixed
+  clock, seed and fresh save all come from `tools/golden/init.js`,
+  not the game itself. Every room takes rAF-timestamp frame time, so
+  that script works in all eight unchanged. Only the staging adapter
+  differs per room. That made CM1 (a shared, de-Cratefalled kit plus
+  a checker) the obvious first row.
+- **The rooms are independent designs.** No room copies Cratefall's
+  names. Mossgate is the closest in idiom, Driftwood in structure.
+- **Brasscap can't be shot yet:** it has no player, HUD or combat.
+  Mossgate has combat and windows code, but neither is wired into the
+  game yet.
+- **Day and night parity mostly doesn't apply.** Five rooms have a
+  fixed or mood-driven sky.

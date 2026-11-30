@@ -100,7 +100,9 @@ clean room proved, in the zone's own art direction.
 - **Phase 1:**
   [2026-11-26-opus-zone-cleanrooms-PLAN.md](2026-11-26-opus-zone-cleanrooms-PLAN.md).
   Starter packs, then each zone's one-shot, audit
-  and golden frames.
+  and golden frames. Beside it,
+  [2026-11-30-opus-cleanroom-media-PLAN.md](2026-11-30-opus-cleanroom-media-PLAN.md):
+  a Cratefall-sized `docs/media/` package in each room.
 - **Phase 2:** the docs site lives in the shard-format repo, under its
   own commits (D37). Explainer artifacts for Jake are published from
   this saga. Plan row: ZC-F in the phase 1 plan tracks the link back.
