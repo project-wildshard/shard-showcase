@@ -22,3 +22,19 @@ My two tweaks:
 - Brasscap's ranged line got its own phrase ("kicks like a mule")
   instead of reusing Pine Hollow's.
 - Mossgate's board went plain: "A bounty board by the Hollow's gate."
+
+## Later: Mossgate, grander and fuller
+
+Jake wanted Mossgate "grander and fuller, similar to the showcase
+cleanroom full of content and set pieces". An Opus subagent brought the
+showcase's density over in Mossgate's storybook skin. It added:
+- the Hollow as a hub of named folk, with a quest giver for each tier;
+- thirteen courses with personal bests, above and below the hills;
+- the Lantern Market under the hills;
+- the Thornring wave arena and the Mistfall zone event;
+- ten set-piece ideas and an elite at each band gate;
+- a full economy built on brass acorns, kiln tiers, loot and a pack.
+
+I dropped the one named elite, a giant boar, which clashed with boars
+as mounts. I also took "the boss" off the bounty board, so the boss
+stays untouched. It is now about 214 lines.
