@@ -1,0 +1,217 @@
+{
+  "scope": "Static E10c Room 2 geometry check, 8.7 m sample band at 0.9 m total width. No Room 1 join, native gameplay, physical device or full climb.",
+  "pins": {
+    "wsc-prop-040-mover-access-ladder.glb": "b7f3235d92c1caa15629e19129fce8e4ebe3fe5e4d2a8135858f80a7561c6245",
+    "wsc-prop-064-metal-floor-plates.glb": "7e4eef8077b1d59fd31d17235ef1cedca8bab9910c0c283bcf5546fae144ed85",
+    "wsc-arch-002-industrial-wall-bay.glb": "24f3a7736d111033d724f0f6244c4d10f757fe3066ea1b8b12d5ef60a5a6f625",
+    "wsc-module-021-open-circular-vault-door.glb": "dcaca9e40d0e6421fdd62c1dedf537e7004ad0016b05144beed419377682cc68",
+    "wsc-prop-063-round-vault-bulkhead.glb": "25db93c5d45901a6599674ea857982700f57705c1b171e23978140537e41eedf",
+    "vault-r2-threshold.glb": "062500ecca62937fc39bd56e9f15c12a1275234409d764e89e8b853075976510"
+  },
+  "frames": {
+    "open-desktop": {
+      "viewport": [
+        1320,
+        800
+      ],
+      "view": "open",
+      "floor": 792,
+      "floorHits": 792,
+      "worst": 0.05454002980437633,
+      "worstAt": [
+        7.88,
+        -0.45,
+        0.9514599701956237
+      ],
+      "thresholdWorst": 4.196166991654593e-8,
+      "openBlocks": 0,
+      "sealedBlocks": 45,
+      "fixtureBlocks": 0,
+      "pose": [
+        [
+          0.97,
+          2.65,
+          1.78
+        ],
+        [
+          7.93,
+          2.52,
+          0.03
+        ]
+      ],
+      "door": "open",
+      "triangles": 108300,
+      "draws": 135
+    },
+    "open-portrait": {
+      "viewport": [
+        402,
+        874
+      ],
+      "view": "open",
+      "floor": 792,
+      "floorHits": 792,
+      "worst": 0.05454002980437633,
+      "worstAt": [
+        7.88,
+        -0.45,
+        0.9514599701956237
+      ],
+      "thresholdWorst": 4.196166991654593e-8,
+      "openBlocks": 0,
+      "sealedBlocks": 45,
+      "fixtureBlocks": 0,
+      "pose": [
+        [
+          0.97,
+          2.65,
+          1.78
+        ],
+        [
+          7.93,
+          2.52,
+          0.03
+        ]
+      ],
+      "door": "open",
+      "triangles": 72896,
+      "draws": 87
+    },
+    "sealed-desktop": {
+      "viewport": [
+        1320,
+        800
+      ],
+      "view": "sealed",
+      "floor": 792,
+      "floorHits": 792,
+      "worst": 0.05454002980437633,
+      "worstAt": [
+        7.88,
+        -0.45,
+        0.9514599701956237
+      ],
+      "thresholdWorst": 4.196166991654593e-8,
+      "openBlocks": 0,
+      "sealedBlocks": 45,
+      "fixtureBlocks": 0,
+      "pose": [
+        [
+          4.31,
+          2.55,
+          -0.49
+        ],
+        [
+          7.62,
+          2.57,
+          0.02
+        ]
+      ],
+      "door": "closed",
+      "triangles": 58688,
+      "draws": 69
+    },
+    "sealed-portrait": {
+      "viewport": [
+        402,
+        874
+      ],
+      "view": "sealed",
+      "floor": 792,
+      "floorHits": 792,
+      "worst": 0.05454002980437633,
+      "worstAt": [
+        7.88,
+        -0.45,
+        0.9514599701956237
+      ],
+      "thresholdWorst": 4.196166991654593e-8,
+      "openBlocks": 0,
+      "sealedBlocks": 45,
+      "fixtureBlocks": 0,
+      "pose": [
+        [
+          4.31,
+          2.55,
+          -0.49
+        ],
+        [
+          7.62,
+          2.57,
+          0.02
+        ]
+      ],
+      "door": "closed",
+      "triangles": 38296,
+      "draws": 47
+    },
+    "relay-desktop": {
+      "viewport": [
+        1320,
+        800
+      ],
+      "view": "relay",
+      "floor": 792,
+      "floorHits": 792,
+      "worst": 0.05454002980437633,
+      "worstAt": [
+        7.88,
+        -0.45,
+        0.9514599701956237
+      ],
+      "thresholdWorst": 4.196166991654593e-8,
+      "openBlocks": 0,
+      "sealedBlocks": 45,
+      "fixtureBlocks": 0,
+      "pose": [
+        [
+          0.74,
+          2.43,
+          -4.13
+        ],
+        [
+          3.74,
+          2.58,
+          -7.41
+        ]
+      ],
+      "door": "open",
+      "triangles": 67952,
+      "draws": 103
+    },
+    "relay-portrait": {
+      "viewport": [
+        402,
+        874
+      ],
+      "view": "relay",
+      "floor": 792,
+      "floorHits": 792,
+      "worst": 0.05454002980437633,
+      "worstAt": [
+        7.88,
+        -0.45,
+        0.9514599701956237
+      ],
+      "thresholdWorst": 4.196166991654593e-8,
+      "openBlocks": 0,
+      "sealedBlocks": 45,
+      "fixtureBlocks": 0,
+      "pose": [
+        [
+          0.74,
+          2.43,
+          -4.13
+        ],
+        [
+          3.74,
+          2.58,
+          -7.41
+        ]
+      ],
+      "door": "open",
+      "triangles": 52024,
+      "draws": 87
+    }
+  }
+}
