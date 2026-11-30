@@ -32,3 +32,9 @@ Jake on what comes next: *"we cant continue the format stuff until the
 cleanrooms are done"*. That gate is now in the saga state line, so no
 agent proposes phase 2 or 3 work early. The only next steps are his
 zone builds and descriptions.
+
+Jake asked how much Fable each clean room used. The transcripts on the mini
+give it at list price: $1,834 of Fable in total, $1,099 of it the Showcase
+(about 24 h). His "three weeks of Fable" puts a week near $611, which
+matches the $580 he quoted for the Showcase's first 100%. It lives in
+`support/fable-usage.md`, with a re-runnable `fable-usage.py` beside it.
