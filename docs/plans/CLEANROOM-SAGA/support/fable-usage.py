@@ -4,10 +4,10 @@ Reads this machine's transcripts (~/.claude/projects/*-clean-room/**/*.jsonl,
 subagents included), counts each assistant message once (by message id) and
 prices its usage. Prints a markdown table for fable-usage.md.
 
-  python3 -I fable-usage.py [weeks]
+  python3 -I fable-usage.py [week_usd]
 
-`weeks` (default 3.15, Jake's meter on 2026-11-30) is how many weekly Fable allowances all clean-room Fable
-use adds up to; each zone's % of a week is its share of that.
+`week_usd` (default 600, Jake 2026-11-30) is one weekly Fable allowance in
+list-price dollars; each zone's % of a week is its Fable $ over that.
 """
 import collections
 import json
@@ -60,11 +60,10 @@ def tally():
 
 
 def main():
-    weeks = float(sys.argv[1]) if len(sys.argv) > 1 else 3.15
+    week = float(sys.argv[1]) if len(sys.argv) > 1 else 600.0
     usd, span = tally()
     zones = sorted({z for z, _ in usd}, key=lambda z: -usd[(z, "fable")])
     fable_total = sum(usd[(z, "fable")] for z in zones)
-    week = fable_total / weeks
     print(f"| Clean room   | Fable $ | % of a week | Opus $ | Fable from–to (UTC) |")
     print(f"|--------------|---------|-------------|--------|---------------------|")
     for z in zones:
@@ -72,8 +71,8 @@ def main():
         a, b = span.get(z, ("", ""))
         print(f"| {z:<12} | {f:7,.0f} | {100 * f / week:10.0f}% | {o:6,.0f} | {a[5:10]} → {b[5:10]}       |")
     opus_total = sum(usd[(z, 'opus')] for z in zones)
-    print(f"| **total**    | {fable_total:7,.0f} | {100 * weeks:10.0f}% | {opus_total:6,.0f} |                     |")
-    print(f"\nOne weekly Fable allowance ≈ ${week:,.0f} at list price ({weeks:g} weeks).")
+    print(f"| **total**    | {fable_total:7,.0f} | {100 * fable_total / week:10.0f}% | {opus_total:6,.0f} |                     |")
+    print(f"\nOne weekly Fable allowance taken as ${week:,.0f} at list price.")
 
 
 main()

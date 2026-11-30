@@ -37,8 +37,11 @@ Jake asked how much Fable each clean room used. The transcripts on the mini
 give it at list price: $1,834 of Fable in total, $1,099 of it the Showcase
 (about 24 h). His "three weeks of Fable" puts a week near $611, which
 matches the $580 he quoted for the Showcase's first 100%. It lives in
-`support/fable-usage.md`, with a re-runnable `fable-usage.py` beside it.
+`CLEANROOM-SAGA/support/fable-usage.md`, with a re-runnable `fable-usage.py` beside it.
 
 Jake: the current week is at 15%, so it adds up to 315%. The usage file now
 divides by 3.15 (a week is about $596, even closer to his $580), and the script
 defaults to 3.15.
+
+Jake: *"lets assume its like 600$"*. The usage file and script now use a fixed
+$600 week instead of dividing his 315% by 3.15. The total comes out at 314%.
