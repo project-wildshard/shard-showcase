@@ -1,0 +1,16 @@
+{
+  "scope": "Standalone and exact browser reimports; no level transforms, donors or navigation.",
+  "models": [
+    {
+      "file": "wsc-prop-098-juniper-rest-bench.glb",
+      "size": [
+        2.21,
+        1.05277,
+        0.65645
+      ],
+      "triangles": 476,
+      "bytes": 50396,
+      "sha256": "0d53f64138a99bf9beaafd36549bbf6ab13e2965503e14a9dae0c9bb5a095822"
+    }
+  ]
+}
