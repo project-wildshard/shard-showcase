@@ -56,10 +56,10 @@ for(let i=0;i<19;i++){
 sc.add(batch(back));
 sc.updateMatrixWorld(true);
 const cameraPos=()=>{const phone=innerWidth/innerHeight<.8;
- const [eye,target]=view==='bench'?[p(phone?2.06:.85,1.61,phone?1.11:.73),p(-1.10,.50,-2.76)]:
- view==='summit'?[p(phone?4.15:3.75,phone?2.28:2.05,phone?5.68:4.45),p(-.88,.38,-1.20)]:
+ const [eye,target]=view==='bench'?[p(phone?.23:.85,phone?1.95:1.61,phone?2.94:.73),p(-1.10,.50,-2.76)]:
+ view==='summit'?[p(phone?4.78:3.75,phone?2.72:2.05,phone?6.32:4.45),p(-.88,.38,-1.20)]:
  [V(phone?24:27,phone?3.25:4.0,phone?9.4:14.75),V(45.1,5.45,-.1)];
- cam.position.copy(eye);cam.lookAt(target);cam.aspect=innerWidth/innerHeight;cam.updateProjectionMatrix();r.setSize(innerWidth,innerHeight);r.render(sc,cam);
+ cam.fov=phone?60:49;cam.position.copy(eye);cam.lookAt(target);cam.aspect=innerWidth/innerHeight;cam.updateProjectionMatrix();r.setSize(innerWidth,innerHeight);r.render(sc,cam);
 };
 window.addEventListener('resize',cameraPos);cameraPos();
 const ray=new T.Raycaster(), occluders=[office,trim,...fixtures];

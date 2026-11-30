@@ -5,9 +5,10 @@ function grain(effect){
  const c=document.createElement('canvas');c.width=c.height=256;const ctx=c.getContext('2d'),f=ctx.createImageData(256,256);
  for(let y=0;y<256;y++)for(let x=0;x<256;x++){
   const a=(y*256+x)*4;
-  const lanes=Math.sin(x*Math.PI/32)*Math.sin(y*Math.PI/64), veins=Math.sin((x+y*2)*Math.PI/32);
+  const a1=x*Math.PI/128,b1=y*Math.PI/128;
+  const lanes=(Math.sin(2*a1+b1+.9*Math.sin(3*b1))+Math.sin(b1-3*a1+.7*Math.cos(2*b1)))*.5,veins=Math.sin(7*a1+3*b1+1.3*Math.sin(5*b1));
   const fine=seed(x+256*y+effect*17),pale=seed(x+256*y+3001)>.989?42:0;
-  const value=Math.min(255,Math.max(35,180+lanes*19+veins*9+65*(fine-.5)+pale));
+  const value=Math.min(255,Math.max(35,193+lanes*7+veins*3+43*(fine-.5)+pale*.55));
   f.data[a]=f.data[a+1]=f.data[a+2]=value;f.data[a+3]=255;
  }
  ctx.putImageData(f,0,0);
