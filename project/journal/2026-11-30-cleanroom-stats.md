@@ -18,3 +18,22 @@ Gotchas I hit:
   Nalati to 127k. It now counts only git-tracked code files.
 - `fable-usage.py` ran `main()` on import. It is now behind a
   `__main__` guard.
+
+## Later: time columns
+
+Jake wanted Fable hours, Fable turns and total agent hours, then
+"wallclock hours, agent hours, fable agent hours". Added a Time table.
+These come from transcript events, with a gap of more than 10 minutes
+counted as idle:
+- wallclock hours, the union of active time;
+- agent hours, summed over the main session and every subagent;
+- Fable agent hours;
+- Fable turns, which are API calls;
+- prompts typed by a person.
+
+At 20:05 UTC: 88 wallclock hours, 203 agent hours, 121 of them Fable,
+and 15.6k Fable turns. The Showcase alone ran 23 wallclock hours and
+95 agent hours.
+
+Since 17:50 Mossgate and Brasscap each wrote about 35k lines, in about
+three hours each.
