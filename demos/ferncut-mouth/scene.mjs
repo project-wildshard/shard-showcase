@@ -102,13 +102,28 @@ for(let i=0;i<138;i++){
  const x=(i%2?-1:1)*(2.04+seed(i+133)*8.4),z=seed(i+633)*18+.20;
  fern(plants,x,walkY(x,z)-.04,z,.26+.46*seed(i+883),i+19);
 }
+function skirt(radius,height,off){
+ const v=[],ix=[],n=18;
+ for(let j=0;j<5;j++)for(let i=0;i<n;i++){
+  const a=Math.PI*2*i/n,fr=[.66,1,.66,.33,.026][j];
+  const r=radius*fr*(i%2===0?1:.75)*(.87+.27*seed(off+13*i+j));
+  const y=height*[.03,0,.32,.67,1][j]+height*(seed(off+i*19+j)-.50)*(j<2?.27:.14);
+  v.push(r*Math.cos(a)+height*j*.012,y,r*Math.sin(a));
+ }
+ for(let j=0;j<4;j++)for(let i=0;i<n;i++){const x=j*n+i,y=j*n+(i+1)%n;ix.push(x,y+n,y,x,x+n,y+n);}
+ const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(v,3));g.setIndex(ix);
+ const flat=g.toNonIndexed();flat.computeVertexNormals();return flat;
+}
 for(let i=0;i<61;i++){
  const back=i>25,x=(i%2?-1:1)*(2.9+seed(i+941)*(back?23:9.2)),z=back?-13+seed(i+155)*9:3.9+seed(i+155)*19.6,height=(back?4.1:2.1)+3.9*seed(i+169);
  const treeY=walkY(x,z);rod(plants,soil[1],[x,treeY,z],[x-.13,treeY+height,z+.14],.097,.042,8);
  for(let j=0;j<4;j++){
   const h=height*(.43+j*.15),w=height*(.29-j*.038);
-  const o=mesh(plants,new T.ConeGeometry(w,height*.48,8),leaf[(i+j)%5],x-.1,treeY+h,z+.12);o.rotation.y=seed(i)*3.14;o.geometry.deleteAttribute("uv");
+  const o=mesh(plants,skirt(w,height*.45,i*109+j*19),leaf[(i+j)%5],x-.1,treeY+h-height*.23,z+.12);o.rotation.y=seed(i)*3.14+j*.46;
  }
+}
+for(let i=0;i<14;i++){
+ const x=(i-7)*4.9,z=30+7*seed(i+210);rock(ground,x,-.75,z,7+seed(i+333)*7,1.9+2*seed(i+91),5.3,i+243);
 }
 const add=g=>{const o=batch(g);sc.add(o);return o};
 const terrain=path;

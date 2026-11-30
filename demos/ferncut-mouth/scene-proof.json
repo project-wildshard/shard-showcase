@@ -1,0 +1,104 @@
+{
+  "scope": "Rebuilt south W9a liner stations 43 to 60 and editorial approach. Point probes, not native player or physical device.",
+  "pins": {
+    "w9a-rock-squeeze-study.json": "e0f7aefe417cb554be390bb1fa8044648a939b821014e0f68c385533d296a508"
+  },
+  "frames": {
+    "approach-desktop": {
+      "viewport": [
+        1320,
+        800
+      ],
+      "view": "approach",
+      "walk": 598,
+      "clear": 598,
+      "walkTotal": 598,
+      "ramp": 51,
+      "rampTotal": 51,
+      "facade": 99,
+      "facadeTotal": 99,
+      "draws": 83,
+      "triangles": 166546
+    },
+    "approach-portrait": {
+      "viewport": [
+        402,
+        874
+      ],
+      "view": "approach",
+      "walk": 598,
+      "clear": 598,
+      "walkTotal": 598,
+      "ramp": 51,
+      "rampTotal": 51,
+      "facade": 99,
+      "facadeTotal": 99,
+      "draws": 82,
+      "triangles": 166202
+    },
+    "return-desktop": {
+      "viewport": [
+        1320,
+        800
+      ],
+      "view": "return",
+      "walk": 598,
+      "clear": 598,
+      "walkTotal": 598,
+      "ramp": 51,
+      "rampTotal": 51,
+      "facade": 99,
+      "facadeTotal": 99,
+      "draws": 82,
+      "triangles": 166374
+    },
+    "return-portrait": {
+      "viewport": [
+        402,
+        874
+      ],
+      "view": "return",
+      "walk": 598,
+      "clear": 598,
+      "walkTotal": 598,
+      "ramp": 51,
+      "rampTotal": 51,
+      "facade": 99,
+      "facadeTotal": 99,
+      "draws": 80,
+      "triangles": 165730
+    },
+    "detail-desktop": {
+      "viewport": [
+        1320,
+        800
+      ],
+      "view": "detail",
+      "walk": 598,
+      "clear": 598,
+      "walkTotal": 598,
+      "ramp": 51,
+      "rampTotal": 51,
+      "facade": 99,
+      "facadeTotal": 99,
+      "draws": 83,
+      "triangles": 166546
+    },
+    "detail-portrait": {
+      "viewport": [
+        402,
+        874
+      ],
+      "view": "detail",
+      "walk": 598,
+      "clear": 598,
+      "walkTotal": 598,
+      "ramp": 51,
+      "rampTotal": 51,
+      "facade": 99,
+      "facadeTotal": 99,
+      "draws": 76,
+      "triangles": 165104
+    }
+  }
+}
