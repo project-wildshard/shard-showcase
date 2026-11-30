@@ -1,0 +1,979 @@
+{
+  "scope": "W4b static art on archived dimensions, with editorial spectator verge. Not ball, lever, player physics, scoring or device qualification.",
+  "pins": {
+    "w4b-release-stand.glb": "c81fe635452ec55a31bdbd6db1980a26a252f0c3dbc945aefa89cd1b462eb54d",
+    "w4b-ball-gate-bar.glb": "904f00c4786f491114112a165e516eb2ff3ae5aabe76a886bcb8bfd72165c960",
+    "w4b-ball-gate-yoke.glb": "bfc8d29690d27da4bafe01feee379aaabb875aec6db0f01781ba3f4dcb79624c",
+    "wsc-plan-004-rolling-ball.glb": "c04881c87359049db80b6f17772628543628688dd6fee3c58e1bf6f7f3ebe171",
+    "wsc-plan-005-skittle-pin.glb": "6863ee9338d4859d2a7ef68dd556e16cdeb2949c6cb33a9ca90c808531fe1d43",
+    "w4b-skittle-scoreboard.glb": "1963bbb38549ace71df0408271b0b0457299cc99313f75f394f56cc05e32ac74"
+  },
+  "frames": {
+    "vista-desktop": {
+      "viewport": [
+        1320,
+        800
+      ],
+      "mode": "vista",
+      "ramp": {
+        "toe": -42,
+        "crest": -18,
+        "rise": 6,
+        "width": 4,
+        "laneZ": 196
+      },
+      "stand": {
+        "x": -30,
+        "y": 0.04,
+        "z": 200.55
+      },
+      "gate": {
+        "x": -26.14,
+        "baseY": 4.72,
+        "z": 196,
+        "half": [
+          0.088,
+          0.49,
+          1.83
+        ],
+        "lift": 1.78,
+        "ticks": 36
+      },
+      "bodies": [
+        {
+          "type": "ball",
+          "world": [
+            -19.5,
+            6.463621125123533,
+            196
+          ]
+        },
+        {
+          "type": "ball",
+          "world": [
+            -21.3,
+            6.0136211251235325,
+            196
+          ]
+        },
+        {
+          "type": "ball",
+          "world": [
+            -23.1,
+            5.563621125123532,
+            196
+          ]
+        },
+        {
+          "type": "ball",
+          "world": [
+            -24.9,
+            5.113621125123533,
+            196
+          ]
+        },
+        {
+          "type": "pin",
+          "world": [
+            -50,
+            0.688,
+            196
+          ]
+        },
+        {
+          "type": "pin",
+          "world": [
+            -51.2,
+            0.688,
+            195.45
+          ]
+        },
+        {
+          "type": "pin",
+          "world": [
+            -51.2,
+            0.688,
+            196.55
+          ]
+        },
+        {
+          "type": "pin",
+          "world": [
+            -52.4,
+            0.688,
+            194.9
+          ]
+        },
+        {
+          "type": "pin",
+          "world": [
+            -52.4,
+            0.688,
+            196
+          ]
+        },
+        {
+          "type": "pin",
+          "world": [
+            -52.4,
+            0.688,
+            197.1
+          ]
+        },
+        {
+          "type": "pin",
+          "world": [
+            -53.6,
+            0.688,
+            194.35
+          ]
+        },
+        {
+          "type": "pin",
+          "world": [
+            -53.6,
+            0.688,
+            195.45
+          ]
+        },
+        {
+          "type": "pin",
+          "world": [
+            -53.6,
+            0.688,
+            196.55
+          ]
+        },
+        {
+          "type": "pin",
+          "world": [
+            -53.6,
+            0.688,
+            197.65
+          ]
+        }
+      ],
+      "board": [
+        -59,
+        0.04,
+        193.6
+      ],
+      "boardYaw": 0.42,
+      "laneSamples": 705,
+      "laneHits": 705,
+      "maxLaneError": 3.1780134079895106e-15,
+      "walkSamples": 663,
+      "walkHits": 663,
+      "clearance": 663,
+      "blocked": 0,
+      "blockedAt": [],
+      "draws": 270,
+      "triangles": 730148
+    },
+    "vista-portrait": {
+      "viewport": [
+        402,
+        874
+      ],
+      "mode": "vista",
+      "ramp": {
+        "toe": -42,
+        "crest": -18,
+        "rise": 6,
+        "width": 4,
+        "laneZ": 196
+      },
+      "stand": {
+        "x": -30,
+        "y": 0.04,
+        "z": 200.55
+      },
+      "gate": {
+        "x": -26.14,
+        "baseY": 4.72,
+        "z": 196,
+        "half": [
+          0.088,
+          0.49,
+          1.83
+        ],
+        "lift": 1.78,
+        "ticks": 36
+      },
+      "bodies": [
+        {
+          "type": "ball",
+          "world": [
+            -19.5,
+            6.463621125123533,
+            196
+          ]
+        },
+        {
+          "type": "ball",
+          "world": [
+            -21.3,
+            6.0136211251235325,
+            196
+          ]
+        },
+        {
+          "type": "ball",
+          "world": [
+            -23.1,
+            5.563621125123532,
+            196
+          ]
+        },
+        {
+          "type": "ball",
+          "world": [
+            -24.9,
+            5.113621125123533,
+            196
+          ]
+        },
+        {
+          "type": "pin",
+          "world": [
+            -50,
+            0.688,
+            196
+          ]
+        },
+        {
+          "type": "pin",
+          "world": [
+            -51.2,
+            0.688,
+            195.45
+          ]
+        },
+        {
+          "type": "pin",
+          "world": [
+            -51.2,
+            0.688,
+            196.55
+          ]
+        },
+        {
+          "type": "pin",
+          "world": [
+            -52.4,
+            0.688,
+            194.9
+          ]
+        },
+        {
+          "type": "pin",
+          "world": [
+            -52.4,
+            0.688,
+            196
+          ]
+        },
+        {
+          "type": "pin",
+          "world": [
+            -52.4,
+            0.688,
+            197.1
+          ]
+        },
+        {
+          "type": "pin",
+          "world": [
+            -53.6,
+            0.688,
+            194.35
+          ]
+        },
+        {
+          "type": "pin",
+          "world": [
+            -53.6,
+            0.688,
+            195.45
+          ]
+        },
+        {
+          "type": "pin",
+          "world": [
+            -53.6,
+            0.688,
+            196.55
+          ]
+        },
+        {
+          "type": "pin",
+          "world": [
+            -53.6,
+            0.688,
+            197.65
+          ]
+        }
+      ],
+      "board": [
+        -59,
+        0.04,
+        193.6
+      ],
+      "boardYaw": 0.42,
+      "laneSamples": 705,
+      "laneHits": 705,
+      "maxLaneError": 3.1780134079895106e-15,
+      "walkSamples": 663,
+      "walkHits": 663,
+      "clearance": 663,
+      "blocked": 0,
+      "blockedAt": [],
+      "draws": 240,
+      "triangles": 723230
+    },
+    "catch-desktop": {
+      "viewport": [
+        1320,
+        800
+      ],
+      "mode": "catch",
+      "ramp": {
+        "toe": -42,
+        "crest": -18,
+        "rise": 6,
+        "width": 4,
+        "laneZ": 196
+      },
+      "stand": {
+        "x": -30,
+        "y": 0.04,
+        "z": 200.55
+      },
+      "gate": {
+        "x": -26.14,
+        "baseY": 4.72,
+        "z": 196,
+        "half": [
+          0.088,
+          0.49,
+          1.83
+        ],
+        "lift": 1.78,
+        "ticks": 36
+      },
+      "bodies": [
+        {
+          "type": "ball",
+          "world": [
+            -19.5,
+            6.463621125123533,
+            196
+          ]
+        },
+        {
+          "type": "ball",
+          "world": [
+            -21.3,
+            6.0136211251235325,
+            196
+          ]
+        },
+        {
+          "type": "ball",
+          "world": [
+            -23.1,
+            5.563621125123532,
+            196
+          ]
+        },
+        {
+          "type": "ball",
+          "world": [
+            -24.9,
+            5.113621125123533,
+            196
+          ]
+        },
+        {
+          "type": "pin",
+          "world": [
+            -50,
+            0.688,
+            196
+          ]
+        },
+        {
+          "type": "pin",
+          "world": [
+            -51.2,
+            0.688,
+            195.45
+          ]
+        },
+        {
+          "type": "pin",
+          "world": [
+            -51.2,
+            0.688,
+            196.55
+          ]
+        },
+        {
+          "type": "pin",
+          "world": [
+            -52.4,
+            0.688,
+            194.9
+          ]
+        },
+        {
+          "type": "pin",
+          "world": [
+            -52.4,
+            0.688,
+            196
+          ]
+        },
+        {
+          "type": "pin",
+          "world": [
+            -52.4,
+            0.688,
+            197.1
+          ]
+        },
+        {
+          "type": "pin",
+          "world": [
+            -53.6,
+            0.688,
+            194.35
+          ]
+        },
+        {
+          "type": "pin",
+          "world": [
+            -53.6,
+            0.688,
+            195.45
+          ]
+        },
+        {
+          "type": "pin",
+          "world": [
+            -53.6,
+            0.688,
+            196.55
+          ]
+        },
+        {
+          "type": "pin",
+          "world": [
+            -53.6,
+            0.688,
+            197.65
+          ]
+        }
+      ],
+      "board": [
+        -59,
+        0.04,
+        193.6
+      ],
+      "boardYaw": 0.42,
+      "laneSamples": 705,
+      "laneHits": 705,
+      "maxLaneError": 3.1780134079895106e-15,
+      "walkSamples": 663,
+      "walkHits": 663,
+      "clearance": 663,
+      "blocked": 0,
+      "blockedAt": [],
+      "draws": 255,
+      "triangles": 725921
+    },
+    "catch-portrait": {
+      "viewport": [
+        402,
+        874
+      ],
+      "mode": "catch",
+      "ramp": {
+        "toe": -42,
+        "crest": -18,
+        "rise": 6,
+        "width": 4,
+        "laneZ": 196
+      },
+      "stand": {
+        "x": -30,
+        "y": 0.04,
+        "z": 200.55
+      },
+      "gate": {
+        "x": -26.14,
+        "baseY": 4.72,
+        "z": 196,
+        "half": [
+          0.088,
+          0.49,
+          1.83
+        ],
+        "lift": 1.78,
+        "ticks": 36
+      },
+      "bodies": [
+        {
+          "type": "ball",
+          "world": [
+            -19.5,
+            6.463621125123533,
+            196
+          ]
+        },
+        {
+          "type": "ball",
+          "world": [
+            -21.3,
+            6.0136211251235325,
+            196
+          ]
+        },
+        {
+          "type": "ball",
+          "world": [
+            -23.1,
+            5.563621125123532,
+            196
+          ]
+        },
+        {
+          "type": "ball",
+          "world": [
+            -24.9,
+            5.113621125123533,
+            196
+          ]
+        },
+        {
+          "type": "pin",
+          "world": [
+            -50,
+            0.688,
+            196
+          ]
+        },
+        {
+          "type": "pin",
+          "world": [
+            -51.2,
+            0.688,
+            195.45
+          ]
+        },
+        {
+          "type": "pin",
+          "world": [
+            -51.2,
+            0.688,
+            196.55
+          ]
+        },
+        {
+          "type": "pin",
+          "world": [
+            -52.4,
+            0.688,
+            194.9
+          ]
+        },
+        {
+          "type": "pin",
+          "world": [
+            -52.4,
+            0.688,
+            196
+          ]
+        },
+        {
+          "type": "pin",
+          "world": [
+            -52.4,
+            0.688,
+            197.1
+          ]
+        },
+        {
+          "type": "pin",
+          "world": [
+            -53.6,
+            0.688,
+            194.35
+          ]
+        },
+        {
+          "type": "pin",
+          "world": [
+            -53.6,
+            0.688,
+            195.45
+          ]
+        },
+        {
+          "type": "pin",
+          "world": [
+            -53.6,
+            0.688,
+            196.55
+          ]
+        },
+        {
+          "type": "pin",
+          "world": [
+            -53.6,
+            0.688,
+            197.65
+          ]
+        }
+      ],
+      "board": [
+        -59,
+        0.04,
+        193.6
+      ],
+      "boardYaw": 0.42,
+      "laneSamples": 705,
+      "laneHits": 705,
+      "maxLaneError": 3.1780134079895106e-15,
+      "walkSamples": 663,
+      "walkHits": 663,
+      "clearance": 663,
+      "blocked": 0,
+      "blockedAt": [],
+      "draws": 239,
+      "triangles": 723481
+    },
+    "release-desktop": {
+      "viewport": [
+        1320,
+        800
+      ],
+      "mode": "release",
+      "ramp": {
+        "toe": -42,
+        "crest": -18,
+        "rise": 6,
+        "width": 4,
+        "laneZ": 196
+      },
+      "stand": {
+        "x": -30,
+        "y": 0.04,
+        "z": 200.55
+      },
+      "gate": {
+        "x": -26.14,
+        "baseY": 4.72,
+        "z": 196,
+        "half": [
+          0.088,
+          0.49,
+          1.83
+        ],
+        "lift": 1.78,
+        "ticks": 36
+      },
+      "bodies": [
+        {
+          "type": "ball",
+          "world": [
+            -19.5,
+            6.463621125123533,
+            196
+          ]
+        },
+        {
+          "type": "ball",
+          "world": [
+            -21.3,
+            6.0136211251235325,
+            196
+          ]
+        },
+        {
+          "type": "ball",
+          "world": [
+            -23.1,
+            5.563621125123532,
+            196
+          ]
+        },
+        {
+          "type": "ball",
+          "world": [
+            -24.9,
+            5.113621125123533,
+            196
+          ]
+        },
+        {
+          "type": "pin",
+          "world": [
+            -50,
+            0.688,
+            196
+          ]
+        },
+        {
+          "type": "pin",
+          "world": [
+            -51.2,
+            0.688,
+            195.45
+          ]
+        },
+        {
+          "type": "pin",
+          "world": [
+            -51.2,
+            0.688,
+            196.55
+          ]
+        },
+        {
+          "type": "pin",
+          "world": [
+            -52.4,
+            0.688,
+            194.9
+          ]
+        },
+        {
+          "type": "pin",
+          "world": [
+            -52.4,
+            0.688,
+            196
+          ]
+        },
+        {
+          "type": "pin",
+          "world": [
+            -52.4,
+            0.688,
+            197.1
+          ]
+        },
+        {
+          "type": "pin",
+          "world": [
+            -53.6,
+            0.688,
+            194.35
+          ]
+        },
+        {
+          "type": "pin",
+          "world": [
+            -53.6,
+            0.688,
+            195.45
+          ]
+        },
+        {
+          "type": "pin",
+          "world": [
+            -53.6,
+            0.688,
+            196.55
+          ]
+        },
+        {
+          "type": "pin",
+          "world": [
+            -53.6,
+            0.688,
+            197.65
+          ]
+        }
+      ],
+      "board": [
+        -59,
+        0.04,
+        193.6
+      ],
+      "boardYaw": 0.42,
+      "laneSamples": 705,
+      "laneHits": 705,
+      "maxLaneError": 3.1780134079895106e-15,
+      "walkSamples": 663,
+      "walkHits": 663,
+      "clearance": 663,
+      "blocked": 0,
+      "blockedAt": [],
+      "draws": 295,
+      "triangles": 733790
+    },
+    "release-portrait": {
+      "viewport": [
+        402,
+        874
+      ],
+      "mode": "release",
+      "ramp": {
+        "toe": -42,
+        "crest": -18,
+        "rise": 6,
+        "width": 4,
+        "laneZ": 196
+      },
+      "stand": {
+        "x": -30,
+        "y": 0.04,
+        "z": 200.55
+      },
+      "gate": {
+        "x": -26.14,
+        "baseY": 4.72,
+        "z": 196,
+        "half": [
+          0.088,
+          0.49,
+          1.83
+        ],
+        "lift": 1.78,
+        "ticks": 36
+      },
+      "bodies": [
+        {
+          "type": "ball",
+          "world": [
+            -19.5,
+            6.463621125123533,
+            196
+          ]
+        },
+        {
+          "type": "ball",
+          "world": [
+            -21.3,
+            6.0136211251235325,
+            196
+          ]
+        },
+        {
+          "type": "ball",
+          "world": [
+            -23.1,
+            5.563621125123532,
+            196
+          ]
+        },
+        {
+          "type": "ball",
+          "world": [
+            -24.9,
+            5.113621125123533,
+            196
+          ]
+        },
+        {
+          "type": "pin",
+          "world": [
+            -50,
+            0.688,
+            196
+          ]
+        },
+        {
+          "type": "pin",
+          "world": [
+            -51.2,
+            0.688,
+            195.45
+          ]
+        },
+        {
+          "type": "pin",
+          "world": [
+            -51.2,
+            0.688,
+            196.55
+          ]
+        },
+        {
+          "type": "pin",
+          "world": [
+            -52.4,
+            0.688,
+            194.9
+          ]
+        },
+        {
+          "type": "pin",
+          "world": [
+            -52.4,
+            0.688,
+            196
+          ]
+        },
+        {
+          "type": "pin",
+          "world": [
+            -52.4,
+            0.688,
+            197.1
+          ]
+        },
+        {
+          "type": "pin",
+          "world": [
+            -53.6,
+            0.688,
+            194.35
+          ]
+        },
+        {
+          "type": "pin",
+          "world": [
+            -53.6,
+            0.688,
+            195.45
+          ]
+        },
+        {
+          "type": "pin",
+          "world": [
+            -53.6,
+            0.688,
+            196.55
+          ]
+        },
+        {
+          "type": "pin",
+          "world": [
+            -53.6,
+            0.688,
+            197.65
+          ]
+        }
+      ],
+      "board": [
+        -59,
+        0.04,
+        193.6
+      ],
+      "boardYaw": 0.42,
+      "laneSamples": 705,
+      "laneHits": 705,
+      "maxLaneError": 3.1780134079895106e-15,
+      "walkSamples": 663,
+      "walkHits": 663,
+      "clearance": 663,
+      "blocked": 0,
+      "blockedAt": [],
+      "draws": 206,
+      "triangles": 718747
+    }
+  }
+}
