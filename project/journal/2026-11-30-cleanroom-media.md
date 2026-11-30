@@ -49,3 +49,12 @@ Surprises:
 - Cratefall's own clips.js calls shot helpers across separately
   wrapped scopes; the kit injects shots and clips in one scope instead.
 - Python was dropped entirely: the trailer cutter is `cut.mjs` now.
+
+Nalati (CM2) landed in its own repo: 155 stills, 15 clips and 4
+trailers, `check.mjs` green, pushed, with no source hooks. It took
+about an hour of agent time.
+- Jake then stopped the run after Nalati, so the plan is held.
+- The lane's gotchas went into the plan for whoever runs the next
+  room. The trailer's Vite cache and offline music scheduling were
+  the non-obvious ones.
+- The index of landed packages starts at `support/media/README.md`.

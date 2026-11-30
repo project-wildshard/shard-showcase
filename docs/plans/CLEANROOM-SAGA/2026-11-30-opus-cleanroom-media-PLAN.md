@@ -2,11 +2,11 @@
 
 > Written by: Claude
 
-> **State:** in progress, 2026-11-30: Jake's go, one room at a time.
-> CM1 (the kit, spec and checker) is done (`24d1acd`). CM2 (Nalati) is
-> building (an Opus lane, coordinated by the planning session), then
-> CM3–CM7 one by one. CM8 and CM9 wait for their Fable
-> sessions to go idle and their builds to be playable. Ask: A23.
+> **State:** held, 2026-11-30: CM1 (the kit) and CM2 (Nalati) are
+> done. Jake stopped after Nalati (*"wrap up once it finished nalati,
+> instead of doing the other zones"*), so CM3–CM9 wait for his go.
+> CM8 and CM9 also wait for their Fable sessions to go idle and their
+> builds to be playable. Ask: A23.
 
 Saga: [cleanroom saga](2026-11-26-opus-cleanroom-saga-master-PLAN.md),
 phase 1, beside the
@@ -226,6 +226,31 @@ lane uses its own agent-browser session and its own port.
 | CM5 | Pine Hollow  | expose camera and rain; no night or melee  |
 | CM6 | Nine Dragon  | typhoon for storm; streaming timeouts      |
 | CM7 | Driftwood    | undersea half; add storm hook and `?q`     |
+
+**CM2 Nalati: done** 2026-11-30, `029ef24`–`62b9bfe` in the room, on
+its `origin/main`; `check.mjs` passes. 44 zone, 17 golden, 48 HUD,
+25 combat, 21 features, 15 clips, 4 trailers (about 74 MB). No source
+hooks; every patch is page-side. Dropped and listed in the room's
+README: the eagle in flight, a lightning still, some foes hidden by
+tall grass, and the Guardian clip. Weakest: clips sit exactly at the
+floor, and the kokpar, stallion and eagle-strike clips are marked
+Weak. The lane ran about an hour of agent time.
+
+**Lessons from Nalati for the next lane:**
+
+- The kit has no golden helper; each room defines its own fixed
+  lenses.
+- `trailer/render.mjs` runs Vite from the repo root, so its cache
+  lands in the room's `node_modules`. Run it from a scratch copy whose
+  `node_modules` links to the room's packages (including `.pnpm`).
+- A music director that schedules just ahead of `currentTime` needs a
+  proxy clock wound forward for the offline render.
+- Huge or translucent bosses need a far lens; small rooms make the rig
+  camera hit the walls.
+- Stage fights where the ground cover won't hide the foes.
+- In a shot item, `title` is the README heading, not a flag.
+- The dcg hook blocks `>` redirects into `$TMPDIR`; use the Write
+  tool or `>>`.
 
 **Every lane, in the room:**
 

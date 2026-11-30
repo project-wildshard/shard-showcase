@@ -1,0 +1,19 @@
+# Clean-room media packages: the index
+
+> Written by: Claude
+
+One line per room whose `docs/media/` package has landed (CM10 of the
+[media plan](../../2026-11-30-opus-cleanroom-media-PLAN.md)). The
+spec is [PARITY.md](PARITY.md) and the shared kit is [kit/](kit/).
+
+| Room     | Shot at   | zone | gold | hud | cmbt | feat | clip | trl |
+|----------|-----------|-----:|-----:|----:|-----:|-----:|-----:|----:|
+| Cratefall| `851f7c8` |   42 |   25 |  59 |   27 |   29 |   18 |   4 |
+| Nalati   | `d3f733e` |   44 |   17 |  48 |   25 |   21 |   15 |   4 |
+
+- **Cratefall** (the Showcase room, the reference package):
+  `~/projects/game-demos/showcase-zone-clean-room/docs/media/`,
+  <https://github.com/Raynos/showcase-zone-clean-room/tree/main/docs/media>.
+- **Nalati:** `~/projects/game-demos/nalati-clean-room/docs/media/`,
+  <https://github.com/Raynos/nalati-clean-room/tree/main/docs/media>.
+  Media commits `029ef24`–`62b9bfe`.
