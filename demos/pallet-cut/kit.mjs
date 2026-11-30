@@ -41,7 +41,7 @@ export function hoist(){
  }
  for(let i=0;i<17;i++){
   const a=-2.41+i*.284;
-  curved(g,roofMat[i%5],-2.66,2.66,a,a+.282,roof,24,14);
+  curved(g,roofMat[i%5],-2.66,2.66,a,a+.282,roof,12,13);
  }
  for(const z of [-1.77,1.77]){
   box(g,rust,0,3.61,z,4.55,.133,.11);
