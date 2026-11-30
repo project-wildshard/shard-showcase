@@ -1,0 +1,99 @@
+"""Stats per clean room: code, files, commits, Fable and Opus spend.
+
+Reads each ~/projects/game-demos/<zone>-clean-room checkout (git and
+cloc, read-only) and this machine's Claude Code transcripts (through
+fable-usage.py's tally). Prints markdown tables for cleanroom-stats.md.
+
+  python3 -I cleanroom-stats.py
+
+Code is cloc's count of code lines (no blanks or comments) in
+git-tracked files, without data and prose (JSON, Markdown, YAML and
+the like). Untracked output (node_modules, dist, shots) never counts.
+Files are git-tracked files; shots are files under shots/ on disk.
+"""
+import collections
+import importlib.util
+import json
+import pathlib
+import subprocess
+
+HERE = pathlib.Path(__file__).resolve().parent
+DEMOS = pathlib.Path.home() / "projects" / "game-demos"
+
+spec = importlib.util.spec_from_file_location("fable_usage", HERE / "fable-usage.py")
+fable_usage = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(fable_usage)
+
+
+def run(*cmd, cwd):
+    r = subprocess.run(cmd, cwd=cwd, capture_output=True, text=True)
+    return r.stdout.strip() if r.returncode == 0 else ""
+
+
+NOT_CODE = {"JSON", "Markdown", "YAML", "Text", "SVG", "XML", "CSV", "INI", "TOML"}
+
+
+def cloc(room):
+    """Code lines in git-tracked files, by top folder (src, tests, tools, other)."""
+    out = run("cloc", "--json", "--quiet", "--vcs=git", "--by-file-by-lang", cwd=room)
+    data = json.loads(out).get("by_file", {}) if out else {}
+    by_dir, langs = collections.Counter(), collections.Counter()
+    for path, v in data.items():
+        if path in ("header", "SUM") or not isinstance(v, dict) or "language" not in v:
+            continue
+        if v["language"] in NOT_CODE:
+            continue
+        path = path.removeprefix("./")
+        top = path.split("/")[0] if "/" in path else "other"
+        by_dir[top if top in ("src", "tests", "tools") else "other"] += v["code"]
+        langs[v["language"]] += v["code"]
+    return by_dir, langs
+
+
+def room_stats(room):
+    s = {}
+    by_dir, s["langs"] = cloc(room)
+    for sub in ("src", "tests", "tools", "other"):
+        s[sub] = by_dir[sub]
+    s["code"] = sum(by_dir.values())
+    s["files"] = len(run("git", "ls-files", cwd=room).splitlines())
+    shots = room / "shots"
+    s["shots"] = sum(1 for p in shots.rglob("*") if p.is_file()) if shots.is_dir() else 0
+    s["commits"] = int(run("git", "rev-list", "--count", "HEAD", cwd=room) or 0)
+    log = run("git", "log", "--format=%cd", "--date=format-local:%m-%d %H:%M", cwd=room,
+              ).splitlines()
+    s["first"], s["last"] = (log[-1], log[0]) if log else ("", "")
+    return s
+
+
+def main():
+    usd, span = fable_usage.tally()
+    rooms = sorted(DEMOS.glob("*-clean-room"))
+    rows = []
+    for room in rooms:
+        zone = room.name[: -len("-clean-room")].replace("-zone", "")
+        s = room_stats(room)
+        s["zone"] = zone
+        s["fable"], s["opus"] = usd[(zone, "fable")], usd[(zone, "opus")]
+        rows.append(s)
+    rows.sort(key=lambda s: -s["fable"])
+
+    t = {k: sum(s[k] for s in rows) for k in ("code", "tests", "files", "shots", "commits",
+                                               "fable", "opus")}
+    t.update(zone="**total**", first="", last="")
+    per = lambda s: f"{1000 * s['fable'] / s['code']:,.1f}" if s["code"] else "–"
+
+    print("| Clean room   |    Code |  Tests |  Files |  Shots | Commits |")
+    print("|--------------|--------:|-------:|-------:|-------:|--------:|")
+    for s in rows + [t]:
+        print(f"| {s['zone']:<12} | {s['code']:>7,} | {s['tests']:>6,} | {s['files']:>6,} "
+              f"| {s['shots']:>6,} | {s['commits']:>7,} |")
+    print()
+    print("| Clean room   | Fable $ | Opus $ | $ per kLOC | First commit | Last commit |")
+    print("|--------------|--------:|-------:|-----------:|--------------|-------------|")
+    for s in rows + [t]:
+        print(f"| {s['zone']:<12} | {s['fable']:>7,.0f} | {s['opus']:>6,.0f} | {per(s):>10} "
+              f"| {s['first']:<12} | {s['last']:<11} |")
+
+if __name__ == "__main__":
+    main()

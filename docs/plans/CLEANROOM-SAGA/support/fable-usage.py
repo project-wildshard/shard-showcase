@@ -84,4 +84,5 @@ def main():
     print(f"\nOne weekly Fable allowance taken as ${week:,.0f} at list price.")
 
 
-main()
+if __name__ == "__main__":
+    main()
