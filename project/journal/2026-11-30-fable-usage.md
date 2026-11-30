@@ -15,3 +15,5 @@
   eight zone rooms have started now, so Mossgate ($14) and Brasscap
   ($2) appear as new rows. The five older zones barely moved since
   15:09; Nine Dragon went from $78 to $86.
+- 20:08 UTC refresh: Mossgate ($92) and Brasscap ($67) are now
+  running at full speed. Nalati is moving again.
