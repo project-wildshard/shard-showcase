@@ -1,0 +1,16 @@
+{
+  "scope": "Standalone and exact browser reimports; no level transforms, donors or navigation.",
+  "models": [
+    {
+      "file": "wsc-module-049-market-threshold.glb",
+      "size": [
+        1.56,
+        0.21,
+        1.07
+      ],
+      "triangles": 144,
+      "bytes": 14548,
+      "sha256": "9cf0fcd582088c367f6614f94317174dcf9eb9b769480bc0d154fcb5799e0855"
+    }
+  ]
+}
