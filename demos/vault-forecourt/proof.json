@@ -1,0 +1,214 @@
+{
+  "scope": "E04-E08 local Vault surface art study; no keycard, collision, native placement or portal transport.",
+  "frames": {
+    "arrival-desktop": {
+      "viewport": [
+        1320,
+        800
+      ],
+      "view": "arrival",
+      "still": true,
+      "visualPhase": 0.827,
+      "total": 528,
+      "floor": 528,
+      "treads": [
+        1.0850000381469727,
+        0.9300000071525576,
+        0.7749999761581419,
+        0.6200000047683714,
+        0.46500000357627846,
+        0.3100000023841858,
+        0.15500000119209267
+      ],
+      "apertureHits": 0,
+      "apertureSamples": 99,
+      "archSurfaceXZ": [
+        224,
+        -122
+      ],
+      "archSill": 1.085,
+      "archBounds": [
+        4.820000171661377,
+        4.130000114440918,
+        1.2890000343322754
+      ],
+      "draws": 454,
+      "triangles": 200289
+    },
+    "arrival-portrait": {
+      "viewport": [
+        402,
+        874
+      ],
+      "view": "arrival",
+      "still": true,
+      "visualPhase": 0.827,
+      "total": 528,
+      "floor": 528,
+      "treads": [
+        1.0850000381469727,
+        0.9300000071525576,
+        0.7749999761581419,
+        0.6200000047683714,
+        0.46500000357627846,
+        0.3100000023841858,
+        0.15500000119209267
+      ],
+      "apertureHits": 0,
+      "apertureSamples": 99,
+      "archSurfaceXZ": [
+        224,
+        -122
+      ],
+      "archSill": 1.085,
+      "archBounds": [
+        4.820000171661377,
+        4.130000114440918,
+        1.2890000343322754
+      ],
+      "draws": 339,
+      "triangles": 174346
+    },
+    "threshold-desktop": {
+      "viewport": [
+        1320,
+        800
+      ],
+      "view": "threshold",
+      "still": true,
+      "visualPhase": 0.827,
+      "total": 528,
+      "floor": 528,
+      "treads": [
+        1.0850000381469727,
+        0.9300000071525576,
+        0.7749999761581419,
+        0.6200000047683714,
+        0.46500000357627846,
+        0.3100000023841858,
+        0.15500000119209267
+      ],
+      "apertureHits": 0,
+      "apertureSamples": 99,
+      "archSurfaceXZ": [
+        224,
+        -122
+      ],
+      "archSill": 1.085,
+      "archBounds": [
+        4.820000171661377,
+        4.130000114440918,
+        1.2890000343322754
+      ],
+      "draws": 453,
+      "triangles": 199905
+    },
+    "threshold-portrait": {
+      "viewport": [
+        402,
+        874
+      ],
+      "view": "threshold",
+      "still": true,
+      "visualPhase": 0.827,
+      "total": 528,
+      "floor": 528,
+      "treads": [
+        1.0850000381469727,
+        0.9300000071525576,
+        0.7749999761581419,
+        0.6200000047683714,
+        0.46500000357627846,
+        0.3100000023841858,
+        0.15500000119209267
+      ],
+      "apertureHits": 0,
+      "apertureSamples": 99,
+      "archSurfaceXZ": [
+        224,
+        -122
+      ],
+      "archSill": 1.085,
+      "archBounds": [
+        4.820000171661377,
+        4.130000114440918,
+        1.2890000343322754
+      ],
+      "draws": 359,
+      "triangles": 181617
+    },
+    "flue-desktop": {
+      "viewport": [
+        1320,
+        800
+      ],
+      "view": "flue",
+      "still": true,
+      "visualPhase": 0.827,
+      "total": 528,
+      "floor": 528,
+      "treads": [
+        1.0850000381469727,
+        0.9300000071525576,
+        0.7749999761581419,
+        0.6200000047683714,
+        0.46500000357627846,
+        0.3100000023841858,
+        0.15500000119209267
+      ],
+      "apertureHits": 0,
+      "apertureSamples": 99,
+      "archSurfaceXZ": [
+        224,
+        -122
+      ],
+      "archSill": 1.085,
+      "archBounds": [
+        4.820000171661377,
+        4.130000114440918,
+        1.2890000343322754
+      ],
+      "draws": 369,
+      "triangles": 173730
+    },
+    "flue-portrait": {
+      "viewport": [
+        402,
+        874
+      ],
+      "view": "flue",
+      "still": true,
+      "visualPhase": 0.827,
+      "total": 528,
+      "floor": 528,
+      "treads": [
+        1.0850000381469727,
+        0.9300000071525576,
+        0.7749999761581419,
+        0.6200000047683714,
+        0.46500000357627846,
+        0.3100000023841858,
+        0.15500000119209267
+      ],
+      "apertureHits": 0,
+      "apertureSamples": 99,
+      "archSurfaceXZ": [
+        224,
+        -122
+      ],
+      "archSill": 1.085,
+      "archBounds": [
+        4.820000171661377,
+        4.130000114440918,
+        1.2890000343322754
+      ],
+      "draws": 307,
+      "triangles": 157777
+    }
+  },
+  "visualMotion": {
+    "separatePortraitCheck": true,
+    "phaseAdvanced": true,
+    "reducedMotionIsStill": true
+  }
+}

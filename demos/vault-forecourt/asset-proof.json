@@ -1,0 +1,27 @@
+{
+  "scope": "Standalone and exact browser reimports; no level transforms, donors or navigation.",
+  "models": [
+    {
+      "file": "wsc-module-047-vault-stair.glb",
+      "size": [
+        3.78,
+        1.3628,
+        3.77
+      ],
+      "triangles": 2908,
+      "bytes": 133708,
+      "sha256": "a2276445d687aeb56dde3916998cd81d61f457a7749dacb1e2817dade6a68900"
+    },
+    {
+      "file": "wsc-prop-095-ribbed-flue.glb",
+      "size": [
+        1.33934,
+        1.7935,
+        1.36
+      ],
+      "triangles": 2124,
+      "bytes": 91164,
+      "sha256": "b6a0d21728695b6cdab2c4feb06cd0daa496756df08dbe1a6c89573409a19144"
+    }
+  ]
+}
