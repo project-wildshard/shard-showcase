@@ -31,3 +31,10 @@ counted: the mod wants letters then digits.
   overtaken. Its state is now "held".
 - Signal Dunes is 9 commits ahead of `origin` with an uncommitted
   description edit. That is Jake's; I noted it and touched nothing.
+
+## Later: D33 and D34 amended
+
+Jake said to amend both. Each keeps its text and gains a dated line:
+D33's pilot order was overtaken and its done-when stands; D34's "no
+GitHub" held only at hand-off. The zone plan's open decision on them
+is gone.

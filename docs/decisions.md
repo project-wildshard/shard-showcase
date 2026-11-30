@@ -40,7 +40,9 @@ the shard itself.
 - **D33**: 2026-11-26: Signal Dunes is the pilot. After it, the clean
   rooms run one at a time. One is done when it plays on a phone from
   level 1 to the main-quest boss, an Opus audit passes D32, and its
-  golden frames are shot.
+  golden frames are shot. Amended 2026-11-30: the pilot order was
+  overtaken. The rooms ran side by side from 11-26, and Jake picks
+  which goes next. The done-when stands.
 - **D34**: 2026-11-26: Jake runs every Fable session himself; agents
   never spawn or prompt Fable. Agents hand him a starter pack, a local
   `~/projects/game-demos/<zone>-clean-room` folder after `git init`
@@ -51,6 +53,8 @@ the shard itself.
 
   The brief names TypeScript, three.js and Rapier, and says *"to save
   costs and tokens, delegate non-visual work to opus"*.
+  Amended 2026-11-30: "no GitHub" held only at hand-off. Every room now
+  has its own repo, `Raynos/<slug>-clean-room`.
 - **D35**: 2026-11-26: the camera rule, for the clean rooms and later
   the engine:
   - third person by default, and melee is third person only;

@@ -38,7 +38,7 @@ cleanrooms + the art refresh of brashwick"*.
   and elites.
 
   Since then (checked 2026-11-30): every room now has a GitHub repo,
-  `Raynos/<slug>-clean-room`, against D34's "no GitHub". The
+  `Raynos/<slug>-clean-room` (D34, amended 2026-11-30). The
   descriptions were renovated in passes at Jake's steer, the last
   ones (Mossgate, Brasscap) on 11-30; journals
   `2026-11-27-pine-nine-second-pass.md` and
@@ -68,7 +68,7 @@ cleanrooms + the art refresh of brashwick"*.
   - Not yet: a real phone, the audit, golden frames, Jake's "done".
   - The pilot order was overtaken: Jake started the other rooms
     side by side before it finished, so its lessons never went into
-    the other briefs (see Open decisions).
+    the other briefs (D33, amended 2026-11-30).
 - [ ] **ZC5 The other seven.** Same done-when as ZC4, for each of
   Nalati, Sky Reach, Driftwood, Pine Hollow, Nine Dragon, Mossgate
   and Brasscap. Where each one stands is in the table below.
@@ -129,17 +129,13 @@ ZC5 are checked by a phone playthrough, the audit and the frames.
 
 ## Sync
 
-- `docs/decisions.md`: D31–D36 hold the rules. D33 (pilot, then one at
-  a time) and D34 (no GitHub) no longer match what happened; see Open
-  decisions.
+- `docs/decisions.md`: D31–D36 hold the rules. D33 and D34 were amended
+  2026-11-30 to match what happened: the rooms ran side by side, and
+  each is on GitHub.
 - `AGENTS.md`: none.
 
 ## Open decisions for Jake
 
-- **D33 and D34 drifted.** The rooms ran side by side, not one at a
-  time after the Signal Dunes pilot, and every room is on GitHub.
-  Should `docs/decisions.md` be amended to match, or do they still
-  hold for what comes next (the audits, an AAA push)?
 - **What "done" takes now.** D33's done-when needs a real-phone
   playthrough, an Opus audit and golden frames. Six rooms wait only
   on those. Jake picks which room goes first.
