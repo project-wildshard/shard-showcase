@@ -27,3 +27,8 @@ corepack's pnpm shim, which walks up to the nearest package.json with a
 under `tmp/push-gate/` the walk reached the root package.json that the
 test breaks on purpose. The fixture now pins `packageManager` from the
 real package.json. The real repo was never affected because it pins one.
+
+Jake on what comes next: *"we cant continue the format stuff until the
+cleanrooms are done"*. That gate is now in the saga state line, so no
+agent proposes phase 2 or 3 work early. The only next steps are his
+zone builds and descriptions.

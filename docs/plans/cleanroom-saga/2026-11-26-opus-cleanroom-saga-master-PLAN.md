@@ -10,8 +10,11 @@
 >   (D40: text prompts only). Signal Dunes, Nalati, Sky Reach and
 >   Driftwood have Fable builds, none audited yet (2026-11-29);
 > - phase 2: the format docs site is live at `format.wildshard.io`
->   (shard-format `661430f`–`f47ccda`), deployed by hand; Jake to
->   review it and the Worker name `wildshard-format`.
+>   (shard-format `661430f`–`f47ccda`), deployed by hand. Jake,
+>   2026-11-29: *"format site is fine for now"*;
+> - gate (Jake, 2026-11-29): *"we cant continue the format stuff until
+>   the cleanrooms are done"*. Phases 2 and 3 wait for every clean
+>   room; agents propose no format or engine work before then.
 >
 > Ask: A19.
 
