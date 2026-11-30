@@ -29,3 +29,23 @@ rooms. *"those repos should know nothing about this shard showcase
 repo ... no back links."* The checker moved from a Python script here
 to `check.mjs` inside the kit. It runs in the room, and it also scans
 the room's media commits for back-references.
+
+## CM1: the kit, the spec, the checker
+
+Built `support/media/kit/` from Cratefall's tooling. The split was
+clean: `init.js` and the CDP client were already generic, and the rest
+became a runner that only talks to a per-room adapter. Proof it works:
+a scratch build of Cratefall HEAD plus a throwaway adapter shot the
+stable still byte-for-byte close to Cratefall's own (RMSE 0.009), and
+the town-life clip came out the same size, length and framing.
+
+Surprises:
+
+- The checker has to scan for the very names the standalone rule bans,
+  yet must not spell them. So the word list is base64 in `check.mjs`.
+  Slightly silly, but `grep` over the kit stays empty.
+- Cratefall's trailers report 29.93 fps average (the last frame's
+  duration); the nominal rate is 30/1. The checker reads the nominal.
+- Cratefall's own clips.js calls shot helpers across separately
+  wrapped scopes; the kit injects shots and clips in one scope instead.
+- Python was dropped entirely: the trailer cutter is `cut.mjs` now.
