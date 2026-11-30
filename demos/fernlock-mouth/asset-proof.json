@@ -1,0 +1,27 @@
+{
+  "scope": "Standalone and exact browser reimports; no level transforms, donors or navigation.",
+  "models": [
+    {
+      "file": "wsc-module-044-fernlock-mouth.glb",
+      "size": [
+        9.24286,
+        4.71408,
+        2.85091
+      ],
+      "triangles": 1728,
+      "bytes": 45568,
+      "sha256": "3cd4c3235588cd1508f8e246cc1752adc37318f0cdc2e3e100fb3efed1133145"
+    },
+    {
+      "file": "wsc-prop-092-copper-tip-fern.glb",
+      "size": [
+        1.98614,
+        1.1214,
+        2.12834
+      ],
+      "triangles": 2496,
+      "bytes": 135388,
+      "sha256": "0559f5f40d0e1939ae28ee792f0f4d3ec33aef08da416ea87da2286a43fc86d8"
+    }
+  ]
+}

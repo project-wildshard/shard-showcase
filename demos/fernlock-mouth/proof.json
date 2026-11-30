@@ -1,0 +1,119 @@
+{
+  "scope": "W9a local south cave mouth and first descent; no native cuts or crouch passage.",
+  "frames": {
+    "approach-desktop": {
+      "viewport": [
+        1320,
+        800
+      ],
+      "view": "approach",
+      "tries": 465,
+      "hits": 465,
+      "maxRampDelta": 1.0453795162845836e-7,
+      "nominalGradeDeg": 15.255,
+      "worldSouthMouth": [
+        -200,
+        0,
+        74
+      ],
+      "ferns": 12,
+      "draws": 231,
+      "triangles": 2299131
+    },
+    "approach-portrait": {
+      "viewport": [
+        402,
+        874
+      ],
+      "view": "approach",
+      "tries": 465,
+      "hits": 465,
+      "maxRampDelta": 1.0453795162845836e-7,
+      "nominalGradeDeg": 15.255,
+      "worldSouthMouth": [
+        -200,
+        0,
+        74
+      ],
+      "ferns": 12,
+      "draws": 188,
+      "triangles": 2005370
+    },
+    "threshold-desktop": {
+      "viewport": [
+        1320,
+        800
+      ],
+      "view": "threshold",
+      "tries": 465,
+      "hits": 465,
+      "maxRampDelta": 1.0453795162845836e-7,
+      "nominalGradeDeg": 15.255,
+      "worldSouthMouth": [
+        -200,
+        0,
+        74
+      ],
+      "ferns": 12,
+      "draws": 183,
+      "triangles": 1974705
+    },
+    "threshold-portrait": {
+      "viewport": [
+        402,
+        874
+      ],
+      "view": "threshold",
+      "tries": 465,
+      "hits": 465,
+      "maxRampDelta": 1.0453795162845836e-7,
+      "nominalGradeDeg": 15.255,
+      "worldSouthMouth": [
+        -200,
+        0,
+        74
+      ],
+      "ferns": 12,
+      "draws": 173,
+      "triangles": 1924207
+    },
+    "fern-desktop": {
+      "viewport": [
+        1320,
+        800
+      ],
+      "view": "fern",
+      "tries": 465,
+      "hits": 465,
+      "maxRampDelta": 1.0453795162845836e-7,
+      "nominalGradeDeg": 15.255,
+      "worldSouthMouth": [
+        -200,
+        0,
+        74
+      ],
+      "ferns": 12,
+      "draws": 175,
+      "triangles": 1958677
+    },
+    "fern-portrait": {
+      "viewport": [
+        402,
+        874
+      ],
+      "view": "fern",
+      "tries": 465,
+      "hits": 465,
+      "maxRampDelta": 1.0453795162845836e-7,
+      "nominalGradeDeg": 15.255,
+      "worldSouthMouth": [
+        -200,
+        0,
+        74
+      ],
+      "ferns": 12,
+      "draws": 171,
+      "triangles": 1943739
+    }
+  }
+}
