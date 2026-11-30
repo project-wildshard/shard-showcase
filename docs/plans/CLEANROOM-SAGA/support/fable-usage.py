@@ -6,7 +6,7 @@ prices its usage. Prints a markdown table for fable-usage.md.
 
   python3 -I fable-usage.py [weeks]
 
-`weeks` (default 3) is how many weekly Fable allowances all clean-room Fable
+`weeks` (default 3.15, Jake's meter on 2026-11-30) is how many weekly Fable allowances all clean-room Fable
 use adds up to; each zone's % of a week is its share of that.
 """
 import collections
@@ -60,7 +60,7 @@ def tally():
 
 
 def main():
-    weeks = float(sys.argv[1]) if len(sys.argv) > 1 else 3.0
+    weeks = float(sys.argv[1]) if len(sys.argv) > 1 else 3.15
     usd, span = tally()
     zones = sorted({z for z, _ in usd}, key=lambda z: -usd[(z, "fable")])
     fable_total = sum(usd[(z, "fable")] for z in zones)

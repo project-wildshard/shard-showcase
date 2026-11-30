@@ -38,3 +38,7 @@ give it at list price: $1,834 of Fable in total, $1,099 of it the Showcase
 (about 24 h). His "three weeks of Fable" puts a week near $611, which
 matches the $580 he quoted for the Showcase's first 100%. It lives in
 `support/fable-usage.md`, with a re-runnable `fable-usage.py` beside it.
+
+Jake: the current week is at 15%, so it adds up to 315%. The usage file now
+divides by 3.15 (a week is about $596, even closer to his $580), and the script
+defaults to 3.15.
