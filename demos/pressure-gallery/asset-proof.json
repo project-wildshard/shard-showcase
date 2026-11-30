@@ -1,0 +1,27 @@
+{
+  "scope": "Standalone and exact browser reimports; no level transforms, donors or navigation.",
+  "models": [
+    {
+      "file": "wsc-prop-090-pressure-station.glb",
+      "size": [
+        1.318,
+        1.598,
+        0.62821
+      ],
+      "triangles": 3020,
+      "bytes": 121040,
+      "sha256": "1f1dc1dfdb3d048d2db0d5fd78dd1489af93f80d17258782f1aee700a1b64c25"
+    },
+    {
+      "file": "wsc-prop-091-vault-inspection-sconce.glb",
+      "size": [
+        0.508,
+        0.629,
+        0.36898
+      ],
+      "triangles": 580,
+      "bytes": 34956,
+      "sha256": "4a63a602b1d0fdcdba9405a3e9ca38eb479a93bcb843377b80a397ca6654cd6d"
+    }
+  ]
+}

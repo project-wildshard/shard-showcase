@@ -1,0 +1,119 @@
+{
+  "scope": "E10a art study at exact arrival-shell pose; no live portal or collision.",
+  "frames": {
+    "arrival-desktop": {
+      "viewport": [
+        1320,
+        800
+      ],
+      "view": "arrival",
+      "probes": 637,
+      "hits": 637,
+      "lowestFloor": -0.0030004413236118105,
+      "highestFloor": -0.00299962186676066,
+      "fixtureAisleClearance": 0.8379999918937686,
+      "doorLocalZ": -5.62,
+      "doorFrontZ": -5.1910000930309526,
+      "returnConsoleXMin": -3.6800000459137303,
+      "stations": 2,
+      "lamps": 6,
+      "draws": 54,
+      "triangles": 30769
+    },
+    "arrival-portrait": {
+      "viewport": [
+        402,
+        874
+      ],
+      "view": "arrival",
+      "probes": 637,
+      "hits": 637,
+      "lowestFloor": -0.0030004413236118105,
+      "highestFloor": -0.00299962186676066,
+      "fixtureAisleClearance": 0.8379999918937686,
+      "doorLocalZ": -5.62,
+      "doorFrontZ": -5.1910000930309526,
+      "returnConsoleXMin": -3.6800000459137303,
+      "stations": 2,
+      "lamps": 6,
+      "draws": 32,
+      "triangles": 23741
+    },
+    "aperture-desktop": {
+      "viewport": [
+        1320,
+        800
+      ],
+      "view": "aperture",
+      "probes": 637,
+      "hits": 637,
+      "lowestFloor": -0.0030004413236118105,
+      "highestFloor": -0.00299962186676066,
+      "fixtureAisleClearance": 0.8379999918937686,
+      "doorLocalZ": -5.62,
+      "doorFrontZ": -5.1910000930309526,
+      "returnConsoleXMin": -3.6800000459137303,
+      "stations": 2,
+      "lamps": 6,
+      "draws": 44,
+      "triangles": 27341
+    },
+    "aperture-portrait": {
+      "viewport": [
+        402,
+        874
+      ],
+      "view": "aperture",
+      "probes": 637,
+      "hits": 637,
+      "lowestFloor": -0.0030004413236118105,
+      "highestFloor": -0.00299962186676066,
+      "fixtureAisleClearance": 0.8379999918937686,
+      "doorLocalZ": -5.62,
+      "doorFrontZ": -5.1910000930309526,
+      "returnConsoleXMin": -3.6800000459137303,
+      "stations": 2,
+      "lamps": 6,
+      "draws": 28,
+      "triangles": 23161
+    },
+    "instruments-desktop": {
+      "viewport": [
+        1320,
+        800
+      ],
+      "view": "instruments",
+      "probes": 637,
+      "hits": 637,
+      "lowestFloor": -0.0030004413236118105,
+      "highestFloor": -0.00299962186676066,
+      "fixtureAisleClearance": 0.8379999918937686,
+      "doorLocalZ": -5.62,
+      "doorFrontZ": -5.1910000930309526,
+      "returnConsoleXMin": -3.6800000459137303,
+      "stations": 2,
+      "lamps": 6,
+      "draws": 32,
+      "triangles": 15256
+    },
+    "instruments-portrait": {
+      "viewport": [
+        402,
+        874
+      ],
+      "view": "instruments",
+      "probes": 637,
+      "hits": 637,
+      "lowestFloor": -0.0030004413236118105,
+      "highestFloor": -0.00299962186676066,
+      "fixtureAisleClearance": 0.8379999918937686,
+      "doorLocalZ": -5.62,
+      "doorFrontZ": -5.1910000930309526,
+      "returnConsoleXMin": -3.6800000459137303,
+      "stations": 2,
+      "lamps": 6,
+      "draws": 28,
+      "triangles": 14676
+    }
+  }
+}
