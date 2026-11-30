@@ -1,0 +1,27 @@
+{
+  "scope": "Standalone and exact browser reimports; no level transforms, donors or navigation.",
+  "models": [
+    {
+      "file": "wsc-module-052-woven-millstone-backstop.glb",
+      "size": [
+        7.155,
+        2.61,
+        1.26957
+      ],
+      "triangles": 5242,
+      "bytes": 162588,
+      "sha256": "8484a770eb93d583795318c0ef5b70c87f7d163f9d024e69322a78f985e652fc"
+    },
+    {
+      "file": "wsc-prop-101-millstone-return-cradle.glb",
+      "size": [
+        2.36,
+        0.93827,
+        1.21
+      ],
+      "triangles": 1764,
+      "bytes": 80116,
+      "sha256": "1ad891082553a2e68be9dff459f60db03f51f97fe8608a237bff6b7717ab3e7e"
+    }
+  ]
+}
