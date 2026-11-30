@@ -1,0 +1,27 @@
+{
+  "scope": "Standalone and exact browser reimports; no level transforms, donors or navigation.",
+  "models": [
+    {
+      "file": "wsc-module-060-commons-runnel.glb",
+      "size": [
+        4.00139,
+        0.31753,
+        1.06
+      ],
+      "triangles": 1240,
+      "bytes": 103132,
+      "sha256": "b5ca0ea60fcc85bfad5091f1700082413f0a7350fa92a4f4aa667ebc345170dd"
+    },
+    {
+      "file": "wsc-prop-109-three-weight-relay.glb",
+      "size": [
+        1.84923,
+        1.65394,
+        0.8
+      ],
+      "triangles": 4900,
+      "bytes": 165180,
+      "sha256": "c1c2ba8942c361cd1188c080f80688155b25dd91e429eb2f81e1c19df256b62d"
+    }
+  ]
+}
