@@ -161,9 +161,9 @@ Each row's full brief is in its section below.
 | CM3  | Sky Reach                           | done `ce44854`–`7dfbbcf`    |
 | CM4  | Signal Dunes                        | running (lane 2)            |
 | CM5  | Pine Hollow                         | done `fee2e86`–`3602db8`    |
-| CM6  | Nine Dragon                         | running (lane 1)            |
+| CM6  | Nine Dragon                         | done `5941a89`–`344f9b5`    |
 | CM7  | Driftwood                           | done `6a84d13`–`8e44c79`    |
-| CM8  | Mossgate                            | queued: Jake's go, 11-30    |
+| CM8  | Mossgate                            | running (lane 1)            |
 | CM9  | Brasscap                            | held: Fable still building  |
 | CM10 | The index, one line per landed room | open: grows with each room  |
 
@@ -291,6 +291,17 @@ Below the floor: `zone.night` 0 (no clock) and `combat.melee` 0
 or walls filled the frame, and three features. Weakest: six zone
 captions marked Weak (boughs, shadow), and rain, which barely reads
 at phone size. About 85 minutes of agent time.
+
+**CM6 Nine Dragon: done** 2026-11-30, `5941a89`–`344f9b5` in the
+room, on its `origin/main` (mini fast-forwarded); `check.mjs` passes
+here too. 46 zone, 18 golden, 56 HUD (20/19/15, 2 single-view), 28
+combat, 22 features, 18 clips, 4 trailers (about 79 MB). No source
+hooks: the stepped clock covers its wall-clock streaming and boss-end
+timers, and the trailer score is its own audio engine on an offline
+context. Nothing below the floor; blue hour forever is under "What is
+not here yet". Dropped: the guandao clip (torch flames washed it
+out) and the landscape dragon clip, cut to stay under 80 MB. Weakest:
+three bosses and the perfect dodge. About 85 minutes of agent time.
 
 **CM7 Driftwood: done** 2026-11-30, `6a84d13`–`8e44c79` in the room,
 on its `origin/main` (mini fast-forwarded; its untracked

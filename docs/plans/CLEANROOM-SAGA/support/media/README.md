@@ -13,6 +13,7 @@ spec is [PARITY.md](PARITY.md) and the shared kit is [kit/](kit/).
 | Sky Reach| `2b9ea44` |   53 |   18 |  51 |   31 |   32 |   21 |   4 |
 | PineHollw| `132ff9f` |   47 |   16 |  54 |   27 |   22 |   17 |   4 |
 | Driftwood| `42ac110` |   56 |   20 |  63 |   32 |   22 |   19 |   4 |
+| NineDragn| `401dbe5` |   46 |   18 |  56 |   28 |   22 |   18 |   4 |
 
 - **Cratefall** (the Showcase room, the reference package):
   `~/projects/game-demos/showcase-zone-clean-room/docs/media/`,
@@ -31,3 +32,7 @@ spec is [PARITY.md](PARITY.md) and the shared kit is [kit/](kit/).
   `~/projects/game-demos/driftwood-clean-room/docs/media/`,
   <https://github.com/Raynos/driftwood-clean-room/tree/main/docs/media>.
   Media commits `6a84d13`–`8e44c79`.
+- **Nine Dragon:**
+  `~/projects/game-demos/nine-dragon-clean-room/docs/media/`,
+  <https://github.com/Raynos/nine-dragon-clean-room/tree/main/docs/media>.
+  Media commits `5941a89`–`344f9b5`.

@@ -60,3 +60,17 @@ clean and level at `cd66428`, and no agent is working in it. The
 "mosscap" Herdr tab is a bash pane in Signal Dunes, not in Mossgate.
 It's cloned here and queued for Nine Dragon's lane. Only Brasscap is
 left on hold.
+
+## Nine Dragon landed, Mossgate shooting
+
+Nine Dragon passed its checker, and when I re-ran it here it passed
+again. It's the fourth room in a row with no source hooks: the kit's
+stepped clock carried its wall-clock streaming and boss-end timers.
+Every review verdict assumed hooks would be needed. Across four rooms
+none were, because each game's debug handle exposes enough to drive
+the shot from the page. Its lane hit the 80 MB guide and dropped a
+weak clip, not a strong one, to stay under.
+
+Mossgate took the free lane at `cd66428`. Its brief tells it to
+re-read what is wired now; the review was written before combat and
+the windows landed.
