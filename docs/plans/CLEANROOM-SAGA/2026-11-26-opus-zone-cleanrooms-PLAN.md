@@ -2,10 +2,13 @@
 
 > Written by: Claude
 
-> **State:** in progress, 2026-11-26: ZC1 and ZC2 done (one shared
-> brief, no concept art, D40). Every row after ZC2 waits on Jake: he
-> approves each zone's brief and description and runs its Fable
-> session himself (D34). Ask: A19.
+> **State:** in progress, 2026-11-30: ZC1 and ZC2 done (one shared
+> brief, no concept art, D40). Jake's Fable runs are going: Signal
+> Dunes, Nalati, Sky Reach, Driftwood and Pine Hollow are still
+> building, and Jake does the Mossgate, Brasscap and Nine Dragon
+> descriptions himself. No ZC4 or ZC5 audit or golden frames until
+> Jake says a build is done (2026-11-29: *"Not yet, still
+> building"*). Fable spend so far: `support/fable-usage.md`. Ask: A19.
 
 Saga: [cleanroom saga](2026-11-26-opus-cleanroom-saga-master-PLAN.md),
 phase 1. Rules: D31–D36 in `docs/decisions.md`. Research §5 lists

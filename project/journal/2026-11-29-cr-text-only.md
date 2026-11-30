@@ -45,3 +45,7 @@ defaults to 3.15.
 
 Jake: *"lets assume its like 600$"*. The usage file and script now use a fixed
 $600 week instead of dividing his 315% by 3.15. The total comes out at 314%.
+
+On the way out: claimed A20 (test fix) and A21 (Fable usage) as done, and
+made the ZC state line say which runs are building and that audits wait for
+Jake.
