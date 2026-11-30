@@ -1,0 +1,27 @@
+{
+  "scope": "Standalone and exact browser reimports; no level transforms, donors or navigation.",
+  "models": [
+    {
+      "file": "wsc-module-061-freight-hood.glb",
+      "size": [
+        5.32,
+        4.17796,
+        4.826
+      ],
+      "triangles": 12636,
+      "bytes": 430044,
+      "sha256": "50050df4c988e4dca66498b3c5f903d937faab26455bbdf91d4087577aa3cb15"
+    },
+    {
+      "file": "wsc-prop-110-chain-guide.glb",
+      "size": [
+        1.26,
+        0.907,
+        0.83
+      ],
+      "triangles": 1772,
+      "bytes": 90208,
+      "sha256": "00bd9f689dd434e45e9f28490fdb896820836e327addb546de9e013a737ff430"
+    }
+  ]
+}

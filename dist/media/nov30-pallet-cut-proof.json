@@ -1,0 +1,299 @@
+{
+  "scope": "Pinned E8b pit and lanterns. Static approach art and sampled geometry only, no native traversal, collision, encounter or device test.",
+  "pins": {
+    "e8b-big-pallet-pit.glb": "37816bad3b38f8b8d72b8fe87af478488ee1243c9f6cfed9b92f5d7336ce799f",
+    "e8b-pit-shoulder-lantern.glb": "687d40bf813a923400695aec3a0ed7af68fb6090ce69063abd81d9fbe5476f76",
+    "e8b-pit-threshold-proof.json": "3e0d0eec5cd05ce00ea2b044ffcd18a77fe6a6c38d0ab9af7a76aa301eb2d07d",
+    "e8b-big-pallet-pit-proof.json": "4b752e7771bde626baea4aee8da50aa2e3da15bbeba43593459e169b1428579a"
+  },
+  "frames": {
+    "approach-desktop": {
+      "viewport": [
+        1320,
+        800
+      ],
+      "view": "approach",
+      "worldCenter": [
+        96,
+        0,
+        -206
+      ],
+      "lanterns": [
+        [
+          -3.55,
+          0,
+          -15.6
+        ],
+        [
+          3.55,
+          0,
+          -15.6
+        ],
+        [
+          -3.55,
+          0,
+          15.6
+        ],
+        [
+          3.55,
+          0,
+          15.6
+        ]
+      ],
+      "pitSize": [
+        28,
+        2.9,
+        27.1295
+      ],
+      "laneClear": 1185,
+      "floorCount": 1185,
+      "laneSamples": 1185,
+      "minFloor": 0,
+      "maxFloor": 0.05,
+      "shoulderClear": 102,
+      "shoulderTotal": 102,
+      "draws": 195,
+      "triangles": 145792
+    },
+    "approach-portrait": {
+      "viewport": [
+        402,
+        874
+      ],
+      "view": "approach",
+      "worldCenter": [
+        96,
+        0,
+        -206
+      ],
+      "lanterns": [
+        [
+          -3.55,
+          0,
+          -15.6
+        ],
+        [
+          3.55,
+          0,
+          -15.6
+        ],
+        [
+          -3.55,
+          0,
+          15.6
+        ],
+        [
+          3.55,
+          0,
+          15.6
+        ]
+      ],
+      "pitSize": [
+        28,
+        2.9,
+        27.1295
+      ],
+      "laneClear": 1185,
+      "floorCount": 1185,
+      "laneSamples": 1185,
+      "minFloor": 0,
+      "maxFloor": 0.05,
+      "shoulderClear": 102,
+      "shoulderTotal": 102,
+      "draws": 175,
+      "triangles": 138404
+    },
+    "loading-desktop": {
+      "viewport": [
+        1320,
+        800
+      ],
+      "view": "loading",
+      "worldCenter": [
+        96,
+        0,
+        -206
+      ],
+      "lanterns": [
+        [
+          -3.55,
+          0,
+          -15.6
+        ],
+        [
+          3.55,
+          0,
+          -15.6
+        ],
+        [
+          -3.55,
+          0,
+          15.6
+        ],
+        [
+          3.55,
+          0,
+          15.6
+        ]
+      ],
+      "pitSize": [
+        28,
+        2.9,
+        27.1295
+      ],
+      "laneClear": 1185,
+      "floorCount": 1185,
+      "laneSamples": 1185,
+      "minFloor": 0,
+      "maxFloor": 0.05,
+      "shoulderClear": 102,
+      "shoulderTotal": 102,
+      "draws": 198,
+      "triangles": 146968
+    },
+    "loading-portrait": {
+      "viewport": [
+        402,
+        874
+      ],
+      "view": "loading",
+      "worldCenter": [
+        96,
+        0,
+        -206
+      ],
+      "lanterns": [
+        [
+          -3.55,
+          0,
+          -15.6
+        ],
+        [
+          3.55,
+          0,
+          -15.6
+        ],
+        [
+          -3.55,
+          0,
+          15.6
+        ],
+        [
+          3.55,
+          0,
+          15.6
+        ]
+      ],
+      "pitSize": [
+        28,
+        2.9,
+        27.1295
+      ],
+      "laneClear": 1185,
+      "floorCount": 1185,
+      "laneSamples": 1185,
+      "minFloor": 0,
+      "maxFloor": 0.05,
+      "shoulderClear": 102,
+      "shoulderTotal": 102,
+      "draws": 175,
+      "triangles": 139100
+    },
+    "guide-desktop": {
+      "viewport": [
+        1320,
+        800
+      ],
+      "view": "guide",
+      "worldCenter": [
+        96,
+        0,
+        -206
+      ],
+      "lanterns": [
+        [
+          -3.55,
+          0,
+          -15.6
+        ],
+        [
+          3.55,
+          0,
+          -15.6
+        ],
+        [
+          -3.55,
+          0,
+          15.6
+        ],
+        [
+          3.55,
+          0,
+          15.6
+        ]
+      ],
+      "pitSize": [
+        28,
+        2.9,
+        27.1295
+      ],
+      "laneClear": 1185,
+      "floorCount": 1185,
+      "laneSamples": 1185,
+      "minFloor": 0,
+      "maxFloor": 0.05,
+      "shoulderClear": 102,
+      "shoulderTotal": 102,
+      "draws": 172,
+      "triangles": 140076
+    },
+    "guide-portrait": {
+      "viewport": [
+        402,
+        874
+      ],
+      "view": "guide",
+      "worldCenter": [
+        96,
+        0,
+        -206
+      ],
+      "lanterns": [
+        [
+          -3.55,
+          0,
+          -15.6
+        ],
+        [
+          3.55,
+          0,
+          -15.6
+        ],
+        [
+          -3.55,
+          0,
+          15.6
+        ],
+        [
+          3.55,
+          0,
+          15.6
+        ]
+      ],
+      "pitSize": [
+        28,
+        2.9,
+        27.1295
+      ],
+      "laneClear": 1185,
+      "floorCount": 1185,
+      "laneSamples": 1185,
+      "minFloor": 0,
+      "maxFloor": 0.05,
+      "shoulderClear": 102,
+      "shoulderTotal": 102,
+      "draws": 155,
+      "triangles": 136232
+    }
+  }
+}
