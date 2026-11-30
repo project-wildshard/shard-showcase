@@ -1,0 +1,27 @@
+{
+  "scope": "Standalone and exact browser reimports; no level transforms, donors or navigation.",
+  "models": [
+    {
+      "file": "wsc-module-056-bracken-slate-shade.glb",
+      "size": [
+        3.26827,
+        2.93925,
+        1.73355
+      ],
+      "triangles": 1260,
+      "bytes": 84124,
+      "sha256": "422fb676e228dd2fb14b83d0468ec072cfc4d4c131c2b02267f9f968e95bcab4"
+    },
+    {
+      "file": "wsc-prop-105-bracken-compass.glb",
+      "size": [
+        0.818,
+        0.162,
+        0.818
+      ],
+      "triangles": 2160,
+      "bytes": 91308,
+      "sha256": "d245040531994e607d2c1ba41823c14c77724666276a79ea4289bb3b3fb17fd8"
+    }
+  ]
+}

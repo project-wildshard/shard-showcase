@@ -1,0 +1,152 @@
+{
+  "scope": "Exact reused deck and bridge visual geometry, editorial scenery. No engine climb installation or physical device.",
+  "pins": {
+    "canonical-decks.glb": "071ac08e818c0d1a7d666ac9e8352e4cbf9bc983c855ca10bc111bff3a04552b"
+  },
+  "frames": {
+    "rise-desktop": {
+      "viewport": [
+        1320,
+        800
+      ],
+      "view": "rise",
+      "floor": 247,
+      "floorTotal": 247,
+      "tread": 15,
+      "base": 221,
+      "baseTotal": 221,
+      "gap": 30,
+      "gapTotal": 30,
+      "fixtureClear": 30,
+      "origin": [
+        -146,
+        0,
+        44
+      ],
+      "height": 10,
+      "guardOpening": 1.5,
+      "draws": 114,
+      "triangles": 70220
+    },
+    "rise-portrait": {
+      "viewport": [
+        402,
+        874
+      ],
+      "view": "rise",
+      "floor": 247,
+      "floorTotal": 247,
+      "tread": 15,
+      "base": 221,
+      "baseTotal": 221,
+      "gap": 30,
+      "gapTotal": 30,
+      "fixtureClear": 30,
+      "origin": [
+        -146,
+        0,
+        44
+      ],
+      "height": 10,
+      "guardOpening": 1.5,
+      "draws": 108,
+      "triangles": 68528
+    },
+    "arrival-desktop": {
+      "viewport": [
+        1320,
+        800
+      ],
+      "view": "arrival",
+      "floor": 247,
+      "floorTotal": 247,
+      "tread": 15,
+      "base": 221,
+      "baseTotal": 221,
+      "gap": 30,
+      "gapTotal": 30,
+      "fixtureClear": 30,
+      "origin": [
+        -146,
+        0,
+        44
+      ],
+      "height": 10,
+      "guardOpening": 1.5,
+      "draws": 108,
+      "triangles": 68528
+    },
+    "arrival-portrait": {
+      "viewport": [
+        402,
+        874
+      ],
+      "view": "arrival",
+      "floor": 247,
+      "floorTotal": 247,
+      "tread": 15,
+      "base": 221,
+      "baseTotal": 221,
+      "gap": 30,
+      "gapTotal": 30,
+      "fixtureClear": 30,
+      "origin": [
+        -146,
+        0,
+        44
+      ],
+      "height": 10,
+      "guardOpening": 1.5,
+      "draws": 108,
+      "triangles": 68528
+    },
+    "shade-desktop": {
+      "viewport": [
+        1320,
+        800
+      ],
+      "view": "shade",
+      "floor": 247,
+      "floorTotal": 247,
+      "tread": 15,
+      "base": 221,
+      "baseTotal": 221,
+      "gap": 30,
+      "gapTotal": 30,
+      "fixtureClear": 30,
+      "origin": [
+        -146,
+        0,
+        44
+      ],
+      "height": 10,
+      "guardOpening": 1.5,
+      "draws": 104,
+      "triangles": 68240
+    },
+    "shade-portrait": {
+      "viewport": [
+        402,
+        874
+      ],
+      "view": "shade",
+      "floor": 247,
+      "floorTotal": 247,
+      "tread": 15,
+      "base": 221,
+      "baseTotal": 221,
+      "gap": 30,
+      "gapTotal": 30,
+      "fixtureClear": 30,
+      "origin": [
+        -146,
+        0,
+        44
+      ],
+      "height": 10,
+      "guardOpening": 1.5,
+      "draws": 101,
+      "triangles": 64628
+    }
+  }
+}
