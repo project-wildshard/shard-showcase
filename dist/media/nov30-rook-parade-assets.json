@@ -1,0 +1,27 @@
+{
+  "scope": "Standalone and exact browser reimports; no level transforms, donors or navigation.",
+  "models": [
+    {
+      "file": "wsc-module-046-rook-shop-marquee.glb",
+      "size": [
+        4.94,
+        0.87612,
+        1.305
+      ],
+      "triangles": 3952,
+      "bytes": 198192,
+      "sha256": "ccc070c865446fc361cbac705ffce4b1d46f436e7ad5e938fce4125a1548b506"
+    },
+    {
+      "file": "wsc-prop-094-rook-trade-sign.glb",
+      "size": [
+        1.202,
+        1.39785,
+        0.17
+      ],
+      "triangles": 1156,
+      "bytes": 61024,
+      "sha256": "c7b04f4933adbea3f472990c4140e19224c27dd51be338941cd50fa47e731ae7"
+    }
+  ]
+}
