@@ -1,9 +1,9 @@
 # Fable usage per clean room
 
-> Written by: Claude. Snapshot taken 2026-11-30 01:31 UTC, while
-> Nalati, Signal Dunes, Sky Reach, Driftwood and Pine Hollow were
-> still building. To refresh it, run `python3 -I fable-usage.py` (it's
-> in this folder) on the Mac mini and paste the table in.
+> Written by: Claude. Snapshot taken 2026-11-30 15:09 UTC, while
+> every room but the Showcase was still running. To refresh it, run
+> `python3 -I fable-usage.py` (it's in this folder) on the Mac mini
+> and paste the table in.
 
 Jake, 2026-11-29: *"we used 100% of the fable of two accounts, plus
 one fable reset, so like 3 weeks worth of fable in wall clock week
@@ -15,12 +15,13 @@ Fable dollars.
 | Clean room   | Fable $ | % of a week | Opus $ | Fable from–to (UTC) |
 |--------------|---------|-------------|--------|---------------------|
 | showcase     |   1,099 |        183% |    583 | 11-25 → 11-26       |
-| nalati       |     268 |         45% |    133 | 11-27 → 11-30       |
-| signal-dunes |     216 |         36% |    111 | 11-27 → 11-30       |
-| sky-reach    |     169 |         28% |     93 | 11-27 → 11-30       |
-| driftwood    |     110 |         18% |     87 | 11-27 → 11-30       |
-| pine-hollow  |      19 |          3% |     10 | 11-30 → 11-30       |
-| **total**    |   1,882 |        314% |  1,015 |                     |
+| nalati       |     300 |         50% |    152 | 11-27 → 11-30       |
+| signal-dunes |     243 |         40% |    111 | 11-27 → 11-30       |
+| sky-reach    |     209 |         35% |    104 | 11-27 → 11-30       |
+| driftwood    |     150 |         25% |     91 | 11-27 → 11-30       |
+| pine-hollow  |     116 |         19% |     86 | 11-30 → 11-30       |
+| nine-dragon  |      78 |         13% |     30 | 11-30 → 11-30       |
+| **total**    |   2,195 |        366% |  1,156 |                     |
 
 One weekly Fable allowance taken as $600 at list price (Jake,
 2026-11-30: *"lets assume its like 600$"*).
@@ -38,8 +39,9 @@ One weekly Fable allowance taken as $600 at list price (Jake,
 - **% of a week** is each session's Fable $ ÷ $600, the value Jake
   settled on for one weekly allowance. The transcripts don't record the
   meter, so the $600 comes from two checks that agree: Jake's meter
-  reads 315% in all (two accounts used up, one reset used up, 15% of
-  the current week), and $1,878 ÷ 3.15 ≈ $596; and the Showcase run
+  read 315% in all on 11-29 (two accounts used up, one reset used
+  up, 15% of the current week), and the $1,878 counted then ÷ 3.15 ≈
+  $596; and the Showcase run
   hit 100% at about $580
   ([cleanroom-research.md](cleanroom-research.md) §2). The script
   takes another value as an argument (`fable-usage.py 580`). It
