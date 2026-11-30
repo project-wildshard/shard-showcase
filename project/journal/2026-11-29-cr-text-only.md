@@ -19,3 +19,11 @@ Then Jake answered in one batch: keep the candidates as a record, with
 image 1 of each set picked (record only, not a target). Hold CR1 and
 CR2. The four built zones are still building, so no audits yet, and he
 does the next four descriptions himself. The format site is fine for now.
+
+The push was red on main itself: `staged-check-tree.test.mjs` failed
+with "Invalid package.json in ../../../package.json". The cause is
+corepack's pnpm shim, which walks up to the nearest package.json with a
+`packageManager` field. The fixture had none, so from the gate copy
+under `tmp/push-gate/` the walk reached the root package.json that the
+test breaks on purpose. The fixture now pins `packageManager` from the
+real package.json. The real repo was never affected because it pins one.
