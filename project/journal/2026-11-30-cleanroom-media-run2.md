@@ -34,3 +34,14 @@ review had listed as missing. I re-ran its checker and the foreign-name
 grep here before trusting the report, then fast-forwarded the mini.
 Nine Dragon took the free lane. Its brief now carries Sky Reach's
 lessons and points at the finished library as a second example.
+
+## Pine Hollow landed
+
+CM5 took about 85 minutes. Like Sky Reach, it needed no source hooks.
+The review had listed four missing hooks (ready, camera, rain,
+quality), and `__ph` turned out to carry enough to patch all four
+from the page. It is the first room with real "Below the floor"
+lines: no night and no melee, both true to the game. Its lane hit a
+context reset mid-run and lost the reason for each dropped zone shot,
+so the brief now says to keep a dropped-shots file. Driftwood took
+the free lane; Signal Dunes is the last one queued.

@@ -160,9 +160,9 @@ Each row's full brief is in its section below.
 | CM2  | Nalati                              | done `029ef24`–`62b9bfe`    |
 | CM3  | Sky Reach                           | done `ce44854`–`7dfbbcf`    |
 | CM4  | Signal Dunes                        | queued, last                |
-| CM5  | Pine Hollow                         | running (lane 2)            |
+| CM5  | Pine Hollow                         | done `fee2e86`–`3602db8`    |
 | CM6  | Nine Dragon                         | running (lane 1)            |
-| CM7  | Driftwood                           | queued                      |
+| CM7  | Driftwood                           | running (lane 2)            |
 | CM8  | Mossgate                            | held: Fable still building  |
 | CM9  | Brasscap                            | held: Fable still building  |
 | CM10 | The index, one line per landed room | open: grows with each room  |
@@ -280,6 +280,22 @@ no weather are under "What is not here yet". Dropped: the loot still
 and Eastmarch. Weakest: eight combat captions marked Weak, and the
 starfall clip, where the happening card covers the frame. About 75
 minutes of agent time.
+
+**CM5 Pine Hollow: done** 2026-11-30, `fee2e86`–`3602db8` in the
+room, on its `origin/main` (mini fast-forwarded); `check.mjs` passes
+here too. 47 zone, 16 golden, 54 HUD (18 per layout), 27 combat, 22
+features, 17 clips, 4 trailers (about 71 MB). No source hooks: ready,
+camera, rain and the phone tier are all page-side through `__ph`.
+Below the floor: `zone.night` 0 (no clock) and `combat.melee` 0
+(ranged only). Dropped: four zone and two golden stills where boughs
+or walls filled the frame, and three features. Weakest: six zone
+captions marked Weak (boughs, shadow), and rain, which barely reads
+at phone size. About 85 minutes of agent time.
+
+**Lessons from Pine Hollow:** `shoot.mjs` stalls after about 40 shots
+in one run, so split sections; keep a dropped-shots file through
+context resets; dense scenery pulls the collision camera in, so use
+long views for weather and first person for combat.
 
 **Lessons from Sky Reach:** drive input with a frame-counted tap (a
 debug `press` on `setTimeout` runs on the wall clock); spawn flyers
