@@ -4,7 +4,8 @@
 
 > **State:** in progress, 2026-11-30: Jake's go, one room at a time.
 > CM1 (the kit, spec and checker) is done (`24d1acd`). CM2 (Nalati) is
-> next, then CM3–CM7 one by one. CM8 and CM9 wait for their Fable
+> building (an Opus lane, coordinated by the planning session), then
+> CM3–CM7 one by one. CM8 and CM9 wait for their Fable
 > sessions to go idle and their builds to be playable. Ask: A23.
 
 Saga: [cleanroom saga](2026-11-26-opus-cleanroom-saga-master-PLAN.md),
