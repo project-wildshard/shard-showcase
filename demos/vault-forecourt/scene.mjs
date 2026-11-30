@@ -2,6 +2,8 @@ import * as T from 'three';
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
 import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
 import {batch,box,mat,pipe,rod,flue,flight,stair,seed} from './kit.mjs';
+import {stageCauseway} from './causeway.mjs';
+const options=new URLSearchParams(location.search);
 
 const scene=new T.Scene(),camera=new T.PerspectiveCamera(62,1,.026,100);
 scene.background=new T.Color('#84a9bc');scene.fog=new T.Fog('#a8b3b8',30,69);
@@ -116,11 +118,11 @@ for(let p=0;p<=2;p++){
  }
  place(flue(),x,4.64+h,z,p*.17,p===1?1.03:.82);
 }
-const loader=new GLTFLoader();
+const loader=new GLTFLoader(),staged=[];
 const names=['wsc-arch-007-training-vault-portal','wsc-prop-061-keyhole-banner','wsc-prop-062-vault-information-sign','wsc-prop-014-far-planting','wsc-prop-057-foundry-furnace','wsc-prop-012-deciduous-tree-far','wsc-prop-066-orange-cover-barrier'];
 const [arch,banner,sign,plant,furnace,tree,barrier]=await Promise.all(names.map(async n=>(await loader.loadAsync('../../public/assets/wildshard-art/'+n+'.glb')).scene));
 function fit(o,x,y,z,a,scale){
- const bb=new T.Box3().setFromObject(o,true);return place(o,x,y-bb.min.y*scale,z,a,scale);
+ const bb=new T.Box3().setFromObject(o,true);const out=place(o,x,y-bb.min.y*scale,z,a,scale);staged.push(out);return out;
 }
 const floorStair=place(stair(),0,0,0),archObj=place(arch,0,flight.landing,0);
 fit(banner,-3.28,1.18,.46,0,.94);fit(banner,3.28,1.18,.46,0,.94);
@@ -184,7 +186,8 @@ for(let i=0;i<22;i++){
  if(Math.abs(x)<2.17)continue;
  const f=b(masonry,gravel[i%7],x,.022,z,.09+seed(i*13)*.13,.046,.034+seed(i*38)*.09);f.rotation.y=seed(i*17)*6.28;
 }
-scene.add(batch(masonry));
+const built=batch(masonry);scene.add(built);
+const causeway=options.has('route')?await stageCauseway({scene,loader,place,brick,mortar,texture:tex}):null;
 scene.updateMatrixWorld(true);
 
 const q=new T.Raycaster(),down=new T.Vector3(0,-1,0);
@@ -208,22 +211,70 @@ const bounds=new T.Box3().setFromObject(archObj,true);
 const views={
  arrival:{from:[.44,1.78,9.17],to:[.01,3.05,.08]},
  threshold:{from:[-3.78,2.04,6.72],to:[-.24,2.82,.24]},
- flue:{from:[5.31,5.83,4.93],to:[2.09,6.30,-1.81]}
+ flue:{from:[5.31,5.83,4.93],to:[2.09,6.30,-1.81]},
+ bay:{from:[3.28,1.73,30.4],to:[-.30,1.73,37.65]},
+ lane:{from:[-.38,1.73,24.9],to:[.06,2.31,2.1]},
+ overview:{from:[17.5,25.4,34.7],to:[-.10,1.15,19.0]}
 };
-const options=new URLSearchParams(location.search);
-const view=options.get('view')??'arrival',preset=views[view]??views.arrival;
+const view=options.get('view')??(causeway?'walk':'arrival'),preset=views[view]??views.arrival;
 const still=options.has('still')||matchMedia('(prefers-reduced-motion: reduce)').matches;
+let routeT=0;
+const routeEffect=causeway?(()=>{
+ const {path,routeBase,roots,bay,mouth,localToWorld,layout}=causeway;
+ const ray=new T.Raycaster(),down=new T.Vector3(0,-1,0),floorMeshes=[soil,paving,routeBase];
+ const fixtures=[...roots,...staged,built,floorStair,archObj];
+ let samples=0,supports=0,clearanceSamples=0,obstacles=0,min=Infinity,max=-Infinity;
+ const sides=[-.99,-.66,-.33,0,.33,.66,.99],heights=[.27,.93,1.72];
+ for(let i=0;i<=80;i++){
+  const t=i/80,p=path.getPointAt(t),wb=path.getTangentAt(t),lateral=new T.Vector3(-wb.z,0,wb.x).normalize();
+  for(const a of sides){
+   const point=p.clone().addScaledVector(lateral,a);point.y=2.12;
+   ray.set(point,down);ray.far=3;
+   const h=ray.intersectObjects(floorMeshes,true)[0];samples++;
+   if(h&&Math.abs(h.point.y)<.02){supports++;min=Math.min(min,h.point.y);max=Math.max(max,h.point.y);}
+  }
+  for(const y of heights){
+   const a=p.clone().addScaledVector(lateral,-1.05);
+   ray.set(a.setY(y),lateral);ray.far=2.10;
+   clearanceSamples++;if(ray.intersectObjects(fixtures,true).length)obstacles++;
+  }
+ }
+ const frameXY=localToWorld(bay);
+ return {markerDistance:causeway.markerDistance,routeLength:path.getLength(),floorSamples:samples,supports,clearanceSamples,obstacles,minFloor:min,maxFloor:max,
+  surfaceArch:layout.arch_x_z,coverBay:frameXY,coverBayYaw:causeway.yaw+causeway.angle,mouthWorld:localToWorld(mouth),endWorld:localToWorld(path.getPointAt(1))};
+})():null;
+let ui;
+if(causeway&&view==='walk'&&!options.has('still')){
+ ui=document.createElement('section');ui.className='route-ui';ui.setAttribute('aria-label','Local art preview controls');
+ const heading=document.createElement('strong');heading.textContent='SLAG CAUSEWAY';
+ const caption=document.createElement('label');caption.textContent='Cover bay to Vault steps';
+ const slider=document.createElement('input');slider.type='range';slider.min='0';slider.max='100';slider.value='0';slider.id='route-position';
+ caption.htmlFor=slider.id;
+ slider.addEventListener('input',()=>window.routeSeek(Number(slider.value)/100));
+ ui.append(heading,caption,slider);document.body.append(ui);
+}
 function render(){
  camera.aspect=innerWidth/innerHeight;camera.fov=camera.aspect<.60?(view==='arrival'?67:70):62;
- const shot=camera.aspect<.60&&view==='threshold'?{from:[-3.18,1.98,7.57],to:[-.29,2.72,.38]}:preset;
+ let shot=camera.aspect<.60&&view==='threshold'?{from:[-3.18,1.98,7.57],to:[-.29,2.72,.38]}:preset;
+ if(causeway&&view==='walk'){
+  const p=causeway.path.getPointAt(routeT),t=causeway.path.getTangentAt(routeT);
+  shot={from:[p.x,1.71,p.z],to:[p.x+t.x*4,1.91+routeT*.67,p.z+t.z*4]};
+ }
+ if(causeway&&view==='overview'&&camera.aspect<.60){
+  shot={from:[15.2,31.40,39.1],to:[0,1.14,19.8]};
+ }
  camera.updateProjectionMatrix();camera.position.set(...shot.from);camera.lookAt(...shot.to);
  r.setSize(innerWidth,innerHeight);r.render(scene,camera);
 }
+window.routeSeek=value=>{
+ if(!causeway||typeof value!=='number'||!Number.isFinite(value))return;
+ routeT=Math.min(1,Math.max(0,value));if(ui)ui.querySelector('input').value=String(Math.round(routeT*100));render();
+};
 window.addEventListener('resize',render);render();
 if(!still)r.setAnimationLoop(t=>{
  shield.uniforms.phase.value=.827+t*.00093;
  r.render(scene,camera);
 });
 window.galleryProof=()=>({view,still,visualPhase:shield.uniforms.phase.value,total,floor,treads,apertureHits,apertureSamples:99,archSurfaceXZ:[224,-122],archSill:archObj.position.y,
- archBounds:bounds.getSize(new T.Vector3()).toArray(),draws:r.info.render.calls,triangles:r.info.render.triangles});
+ archBounds:bounds.getSize(new T.Vector3()).toArray(),draws:r.info.render.calls,triangles:r.info.render.triangles,route:routeEffect,routeT,camera:camera.position.toArray()});
 document.documentElement.dataset.ready='true';

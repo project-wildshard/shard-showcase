@@ -14,3 +14,16 @@ node demos/vault-forecourt/capture.mjs http://127.0.0.1:5357/demos/vault-forecou
 ```
 
 The capture checks sampled each tread, a local floor ribbon and the donor arch opening; the decorative field is deliberately excluded from geometry probes. No player controller, keycard, collision, enemy, native placement, transfer or release accompanies the catalogue.
+
+## Slag Causeway route study
+
+Open `demos/vault-forecourt/?route` and scrub **Cover bay to Vault steps** to inspect the connecting path at eye height. `?route&view=overview&still` shows both ends. This preserves the exact E04 cover bay origin and yaw and the Training Vault surface XZ datum from the tracked layout. The arch-facing direction is an editorial choice derived from those two measured points. The original bay shell and furnace are resituated together with their recorded offset; the cladding, roof edge, low rail, gantries and lane materials are new.
+
+**WSC-MODULE-048** is a standalone 4.09 m cast slot-drain curb with alternating angled grates. Its geometry is rebuilt by `causeway.mjs`; its base is at Y=0, centered in X and Z. Install off the walking strip as in the route study.
+
+```sh
+node demos/vault-forecourt/bake-causeway.mjs http://127.0.0.1:5357/demos/vault-forecourt/
+node demos/vault-forecourt/capture-causeway.mjs http://127.0.0.1:5357/demos/vault-forecourt/ /tmp/slag-causeway
+```
+
+The camera goes from the bay mouth to the foot of the steps, not between the centers of the two landmarks. Sampled geometry, fixed eye height and the scrubber are not a player controller, native collision validation or evidence of a live encounter.
