@@ -1,0 +1,27 @@
+{
+  "scope": "Standalone and exact browser reimports; no level transforms, donors or navigation.",
+  "models": [
+    {
+      "file": "wsc-module-055-twin-crown-outfall.glb",
+      "size": [
+        7.24921,
+        2.144,
+        1.65
+      ],
+      "triangles": 4888,
+      "bytes": 320784,
+      "sha256": "4e7fec27361f031f303d0ae52c6db71999356cc89e1c6cf30e7b6ea8f4e1386f"
+    },
+    {
+      "file": "wsc-prop-104-marsh-sedge.glb",
+      "size": [
+        1.7675,
+        1.48938,
+        1.71246
+      ],
+      "triangles": 1608,
+      "bytes": 66912,
+      "sha256": "9a9b059f32effc40ecab35ce1f72ff4256b39c845106faee368ac96231422093"
+    }
+  ]
+}
