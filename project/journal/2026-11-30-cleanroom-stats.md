@@ -37,3 +37,12 @@ and 15.6k Fable turns. The Showcase alone ran 23 wallclock hours and
 
 Since 17:50 Mossgate and Brasscap each wrote about 35k lines, in about
 three hours each.
+
+## Later: the dashboard
+
+Jake asked to see all the data, so I built a Clean Room Stats Data
+artifact. It has the totals, a by-room bar chart with eleven metrics
+to pick from, and the full table, all drawn from a CSV snapshot. The
+CSV now comes from `cleanroom-stats.py --csv`, not a scratch script,
+so a refresh can be repeated. The page passed a syntax check, but
+nobody had opened it by hand-over, so its own check hasn't run yet.

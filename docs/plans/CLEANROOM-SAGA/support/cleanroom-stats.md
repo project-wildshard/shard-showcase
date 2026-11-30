@@ -4,6 +4,10 @@
 > Showcase is finished, and the eight zone rooms are running or
 > paused. To refresh it, run `python3 -I cleanroom-stats.py` (it's in
 > this folder) on the Mac mini and paste the tables in.
+> `--csv` prints every column, one row per room: the data behind
+> the Clean Room Stats dashboard
+> (https://claude.ai/artifact/1t9grTKtPKg3B52me6XnBz, private to
+> Jake), uploaded there as its rooms file.
 
 Jake, 2026-11-30: *"lets start gathering some stats & data on each
 cleanroom loc, files, commits, fable, opus etc"*, then *"Fable hours

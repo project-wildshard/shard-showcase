@@ -4,7 +4,8 @@ Reads each ~/projects/game-demos/<zone>-clean-room checkout (git and
 cloc, read-only) and this machine's Claude Code transcripts (through
 fable-usage.py's tally). Prints markdown tables for cleanroom-stats.md.
 
-  python3 -I cleanroom-stats.py
+  python3 -I cleanroom-stats.py          # markdown tables
+  python3 -I cleanroom-stats.py --csv    # one CSV row per room, every column
 
 Code is cloc's count of code lines (no blanks or comments) in
 git-tracked files, without data and prose (JSON, Markdown, YAML and
@@ -12,11 +13,13 @@ the like). Untracked output (node_modules, dist, shots) never counts.
 Files are git-tracked files; shots are files under shots/ on disk.
 """
 import collections
+import csv
 import datetime
 import importlib.util
 import json
 import pathlib
 import subprocess
+import sys
 
 HERE = pathlib.Path(__file__).resolve().parent
 DEMOS = pathlib.Path.home() / "projects" / "game-demos"
@@ -127,6 +130,22 @@ def room_stats(room):
     return s
 
 
+def write_csv(rows):
+    """Every column for the Clean Room Stats dashboard (its rooms dataset)."""
+    out = csv.writer(sys.stdout)
+    out.writerow(["room", "code", "src", "tests", "tools", "other", "typescript", "files", "shots",
+                  "commits", "first_commit", "last_commit", "fable_usd", "opus_usd", "week_pct",
+                  "fable_from", "fable_to", "wallclock_h", "agent_h", "fable_agent_h",
+                  "fable_turns", "prompts"])
+    for s in rows:
+        out.writerow([s["zone"], s["code"], s["src"], s["tests"], s["tools"], s["other"],
+                      s["langs"].get("TypeScript", 0), s["files"], s["shots"], s["commits"],
+                      s["first"], s["last"], round(s["fable"], 2), round(s["opus"], 2),
+                      round(100 * s["fable"] / 600, 1), s["fable_from"], s["fable_to"],
+                      round(s["wall_h"], 2), round(s["agent_h"], 2), round(s["fable_h"], 2),
+                      s["fable_calls"], s["prompts"]])
+
+
 def main():
     usd, span = fable_usage.tally()
     rooms = sorted(DEMOS.glob("*-clean-room"))
@@ -137,8 +156,11 @@ def main():
         s["zone"] = zone
         s["fable"], s["opus"] = usd[(zone, "fable")], usd[(zone, "opus")]
         s.update(time_stats(fable_usage.ROOT / (fable_usage.PREFIX + room.name)))
+        s["fable_from"], s["fable_to"] = (t[:16].replace("T", " ") for t in span.get(zone, ("", "")))
         rows.append(s)
     rows.sort(key=lambda s: -s["fable"])
+    if "--csv" in sys.argv:
+        return write_csv(rows)
 
     t = {k: sum(s[k] for s in rows) for k in ("code", "tests", "files", "shots", "commits",
                                                "fable", "opus")}
