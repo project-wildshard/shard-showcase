@@ -4,7 +4,9 @@ import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
 import {batch,box,mat,pipe,rod,rookSign,seed,shopMarquee} from './kit.mjs';
 
 import {buildWest,plan,positionAt} from './west-stitch.mjs';
-const query=new URLSearchParams(location.search), town=query.has('town');
+import {buildEast,eastPlan} from './east-stitch.mjs';
+const query=new URLSearchParams(location.search), east=query.has('east'),town=query.has('town')||east;
+const path=t=>positionAt(t,east?eastPlan.route:plan.route);
 const scene=new T.Scene(),camera=new T.PerspectiveCamera(58,1,.035,town?280:85);
 scene.background=new T.Color('#80aaba');scene.fog=new T.Fog('#afbfba',town?43:28,town?105:69);
 const r=new T.WebGLRenderer({antialias:true});r.toneMapping=T.ACESFilmicToneMapping;r.toneMappingExposure=1.07;
@@ -20,6 +22,13 @@ if(town){
  sun.position.set(-1,36,27);sun.target.position.set(12,2,-1);
  Object.assign(sun.shadow.camera,{left:-41,right:40,top:32,bottom:-31,far:100});
  sun.shadow.mapSize.set(3072,3072);
+ if(east){
+  sun.shadow.mapSize.set(2048,2048);
+  r.shadowMap.autoUpdate=false; r.shadowMap.needsUpdate=true;
+  sun.position.set(85,45,34);sun.target.position.set(55,2,0);
+  Object.assign(sun.shadow.camera,{left:-41,right:41,top:30,bottom:-37,far:115});
+ }
+
 }
 sun.shadow.normalBias=.033;scene.add(sun,sun.target,new T.HemisphereLight('#bde9ff','#b79769',.88));
 // Frozen weather gradient and soft fair-weather cloud shapes in world space; no image dependency.
@@ -259,13 +268,15 @@ for(const [o,x,y,z,angle] of [[spear,-1.46,1.37,5.13,0],[sword,-.61,1.20,5.15,0]
 }
 function instance(src,placements,cast=true){
  src.updateMatrixWorld(true);const base=bottom(src),up=new T.Vector3(0,1,0);
+ const instances=[];
  const ts=placements.map(([x,y,z,angle,scale=1])=>new T.Matrix4().compose(new T.Vector3(x,y-base*scale,z),new T.Quaternion().setFromAxisAngle(up,angle),new T.Vector3(scale,scale,scale)));
  src.traverse(o=>{
   if(!o.isMesh)return;
   const m=new T.InstancedMesh(o.geometry,o.material,placements.length);
   ts.forEach((tr,i)=>m.setMatrixAt(i,new T.Matrix4().multiplyMatrices(tr,o.matrixWorld)));
-  m.computeBoundingSphere();m.castShadow=cast;m.receiveShadow=true;scene.add(m);
+  m.computeBoundingSphere();m.castShadow=cast;m.receiveShadow=true;scene.add(m);instances.push(m);
  });
+ return instances;
 }
 if(!town){
 const residences=[];
@@ -277,7 +288,8 @@ instance(tree,[[-10.3,0,-7.5,.2,.81],[7.95,0,-7.7,1.4,.9],[10.34,0,7.43,1.1,.86]
 instance(pine,[[36,0,-7,0,1.2],[37,0,8,.8],[44,0,-2,.2],[43,0,7,1.76],[47,0,-9,1.2]],false);
 tile(all,stone,37.8,-.064,0,24,.12,27);
 tile(all,stone,-1.2,-.30,0,105,.28,75);}
-const west=town?await buildWest({scene,floor,tile,pavers,stone,loader,placeAligned,instance,house,tree}):null;
+const west=town?await buildWest({scene,floor,tile,pavers,stone,loader,placeAligned,instance,house,tree,east}):null;
+const eastward=east?await buildEast({scene,floor,tile,pavers,loader,instance,pine}):null;
 const paved=batch(floor);scene.add(paved);
 
 // Existing closed-shop module (canonical lot behind each active shop).
@@ -318,50 +330,66 @@ const views={
  outfitter:{from:[-4.44,1.70,-.83],to:[-.90,2.62,5.58]},
 };
 const view=query.get('view')??'street',preset=views[view]??views.street;
-let fraction=.12, traversal=null;
+let fraction=east?.21:.12, traversal=null;
 if(west){
  const hud=document.createElement('label');hud.id='west-controls';
  hud.innerHTML='<span>Main Street to Brasswick</span><input aria-label="Walk from the shops to the plaza" type="range" min="0" max="1000" value="120">';
+ if(east){
+  hud.querySelector('span').textContent='Brasswick Square to East Gate';
+  const input=hud.querySelector('input');input.setAttribute('aria-label','Follow the art route through East Gate');input.value='210';
+ }
  document.body.append(hud);
  hud.querySelector('input').addEventListener('input',e=>{fraction=e.target.valueAsNumber/1000;render();});
  let floorCount=0,floorHits=0,clearanceChecks=0,blockedRays=0;
  const across=new T.Vector3(0,0,1);
- for(let i=0;i<=80;i++){
-  const {x,z}=positionAt(i/80);
+ const steps=east?124:80;
+ for(let i=0;i<=steps;i++){
+  const {x,z,dx,dz}=path(i/steps);
+  const u=east?-dz:0,v=east?dx:1;
+  across.set(u,0,v);
   for(let j=-3;j<=3;j++){
-   probes.set(new T.Vector3(x,1.4,z+j*.26),down);
+   probes.set(new T.Vector3(x+u*j*.26,1.4,z+v*j*.26),down);
    floorCount++;
    const hit=probes.intersectObject(paved,true)[0];
    if(hit&&hit.point.y>=-.005&&hit.point.y<.10)floorHits++;
   }
   for(const y of [.22,.93,1.72]){
-   probes.set(new T.Vector3(x,y,z-.9),across);
+   probes.set(new T.Vector3(x-u*.9,y,z-v*.9),across);
    probes.far=1.8;clearanceChecks++;
-   if(probes.intersectObjects([...blocked,...roots,...west.obstacles],true).length)blockedRays++;
+   if(probes.intersectObjects([...blocked,...roots,...west.obstacles,...(eastward?.obstacles??[])],true).length)blockedRays++;
    probes.far=Infinity;
   }
  }
- traversal={length:positionAt(0).length,floorCount,floorHits,clearanceChecks,blockedRays};
+ traversal={length:path(0).length,floorCount,floorHits,clearanceChecks,blockedRays};
 }
 
+let lastWidth=0,lastHeight=0;
 function render(){
  camera.aspect=innerWidth/innerHeight;
  const portrait=camera.aspect<.65;
  const phone=portrait&&view==='rook'?{from:[3.30,1.85,1.55],to:[.95,2.66,-5.22]}:portrait&&view==='outfitter'?{from:[-3.60,1.78,-1.44],to:[-.93,2.56,5.57]}:null;
- const p=positionAt(fraction);
+ const p=path(fraction);
  const art=west?view==='square'
   ?{from:portrait?[17.4,1.92,7.1]:[16.05,2.05,6.2],to:[28.1,5.66,-3.9]}
   :view==='overview'
   ?{from:portrait?[-18,37,47]:[-22,34,45],to:portrait?[15,3,-.2]:[13.5,3.1,-.4]}
   :{from:[p.x,1.753,p.z],to:[31.5,6.35,-1.1]}:null;
- const shot=art??phone??preset;
+ const gateShot=east?(view==='gate'
+   ?{from:portrait?[44.6,1.86,1.85]:[43.7,1.90,1.45],to:[57,4.45,.05]}
+   :view==='overlook'
+   ?{from:portrait?[29,27,40]:[30,27,35],to:[53,3.4,.25]}
+   :{from:[p.x,1.753,p.z],to:[p.x+Math.max(5,14*p.dx),Math.min(4.06,2.21+Math.max(0,1.85-Math.abs(p.x-56)*.12)),T.MathUtils.lerp(p.z,0,.79)]}):null;
+ const shot=gateShot??art??phone??preset;
  camera.fov=west?(portrait?72:57):phone?70:58;camera.updateProjectionMatrix();
  camera.position.set(...shot.from);camera.lookAt(...shot.to);
- r.setSize(innerWidth,innerHeight);r.render(scene,camera);
+ if(lastWidth!==innerWidth||lastHeight!==innerHeight){
+  r.setSize(innerWidth,innerHeight);lastWidth=innerWidth;lastHeight=innerHeight;
+ }
+ r.render(scene,camera);
 }
 window.addEventListener('resize',render);render();
 window.galleryProof=()=>({view,total,hits,min,max,fixtureCenterlineSetback:clearance,counterCenter,
  shopLotsWorld:[[-72,-57,-20,-6],[-72,-57,6,20]],reservedKeeperPointsWorld:[[-64,-3.5],[-64,3.5]],
- town:!!west,traversal,plan:west?plan:null,obeliskHeight:west?.height,hiddenWater:west?.hidden,routeCamera:west?camera.position.toArray():null,
+ town:!!west,traversal,plan:west?plan:null,eastPlan:east?eastPlan:null,gateSpanMinY:eastward?.gateSpanMinY,gateOrigin:eastward?.gateOrigin,obeliskHeight:west?.height,hiddenWater:west?.hidden,routeCamera:west?camera.position.toArray():null,
  draws:r.info.render.calls,triangles:r.info.render.triangles});
 document.documentElement.dataset.ready='true';

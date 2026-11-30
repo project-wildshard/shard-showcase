@@ -30,3 +30,18 @@ node demos/rook-parade/capture-west.mjs http://127.0.0.1:5357/demos/rook-parade/
 ```
 
 The proof checks the camera route and visual frames in Chromium, not the full town plan, native collisions, physical iPhone, shops or gate traversal.
+
+## Brasswick Square to East Gate
+
+Add `?east` for the 62 m camera route around the obelisk and through the two threshold lines. `?east&view=gate` frames the masonry portal; `?east&view=overlook` shows where the plaza meets Iron Road. Existing Rook Parade and `?town` views stay separate.
+
+The W0b plaza ends at world X −16. The gate lintel and tower placements follow `scripts/blender/showcase-studies/east_gate_boundary.py` at X −8 and the open industrial boundary at X 0. The near road, shoulder profile and distant tree cut use the prior East Gate Verge height source with an editorial crop. Shop plan, monument and animated-water assets remain intact. New lamp positions and verge dressing are editorial.
+
+**WSC-PROP-096:** Low octagonal Eastway threshold light with a stone shaft and caged amber lens. GLB base is at grade. The lens is emissive, not a dynamic light; several can be placed without extra light or shadow maps.
+
+```sh
+node demos/rook-parade/bake-east.mjs http://127.0.0.1:5357/demos/rook-parade/
+node demos/rook-parade/capture-east.mjs http://127.0.0.1:5357/demos/rook-parade/ /tmp/east-gate-captures
+```
+
+The check samples floor and horizontal clearance against the selected art meshes and verifies the camera path. It does not test a player controller, real phone performance or runtime gate rules.

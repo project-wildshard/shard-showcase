@@ -8,15 +8,14 @@ export const plan=Object.freeze({
   street:[-128,-56], plaza:[-56,-16,-20,20], monument:[-34,0],
   fountain:[-41.4,-8.2], route:[[-67,0],[-57,0],[-49,1.05],[-42,2.35]]
 });
-export function positionAt(t){
-  const pts=plan.route;
+export function positionAt(t,pts=plan.route){
   const ds=pts.slice(1).map(([x,z],i)=>Math.hypot(x-pts[i][0],z-pts[i][1]));
   const length=ds.reduce((a,b)=>a+b,0);
   let d=Math.max(0,Math.min(t,1))*length;
   for(let i=0;i<ds.length;i++){
     if(d<=ds[i]||i===ds.length-1){
       const f=d/ds[i];
-      return {x:T.MathUtils.lerp(pts[i][0],pts[i+1][0],f)+64,z:T.MathUtils.lerp(pts[i][1],pts[i+1][1],f),length};
+      return {x:T.MathUtils.lerp(pts[i][0],pts[i+1][0],f)+64,z:T.MathUtils.lerp(pts[i][1],pts[i+1][1],f),length,dx:(pts[i+1][0]-pts[i][0])/ds[i],dz:(pts[i+1][1]-pts[i][1])/ds[i]};
     }
     d-=ds[i];
   }
@@ -34,7 +33,7 @@ export function marketInlay(){
   }
   return batch(g);
 }
-export async function buildWest({scene,floor,tile,pavers,stone,loader,placeAligned,instance,house,tree}){
+export async function buildWest({scene,floor,tile,pavers,stone,loader,placeAligned,instance,house,tree,east=false}){
   // One labelled road surface, cropped at the original plaza edge. Existing
   // shopfront origins are untouched. Inset pavers leave a shallow mortar line.
   const block=(xmin,xmax,zmin,zmax,level,step)=>{
@@ -49,8 +48,10 @@ export async function buildWest({scene,floor,tile,pavers,stone,loader,placeAlign
   tile(floor,stone,-28,-.143,0,72,.30,12);
   tile(floor,stone,28,-.143,0,40,.30,40);
   // Build an art backdrop only: no invented connection to another gate.
-  tile(floor,stone,57,-.153,0,18,.30,53);
-  block(48,54,-10,10,.065,1.35);
+  if(!east){
+    tile(floor,stone,57,-.153,0,18,.30,53);
+    block(48,54,-10,10,.065,1.35);
+  }
   block(-64,8,-6,6,.065,1.0);
   block(8,48,-20,20,.065,1.28);
   for(const side of [-1,1]){
@@ -72,12 +73,12 @@ export async function buildWest({scene,floor,tile,pavers,stone,loader,placeAlign
   const f=makeFountain();f.group.position.set(22.6,.065,-8.2);f.setTime(2.4);scene.add(f.group);
   const obBox=new T.Box3().setFromObject(ob,true), height=obBox.max.y-obBox.min.y;
   instance(lamps,[[-42,.065,-4.96,0],[-27,.065,4.96,0],[-10.6,.065,-4.96,0],[6.1,.065,4.96,0],[12.7,.065,-7.98,0],[12.7,.065,7.98,0],[37,.065,-11.8,0],[37,.065,11.8,0]]);
-  instance(house,[-53,-40,-30,14,28,43].flatMap(x=>[-1,1].map(s=>[x,x>8?.065:.057,s*(x>8?24:10.1),s<0?0:Math.PI,x>8?1.10:1])).concat([
+  instance(house,[-53,-40,-30,14,28,43].flatMap(x=>[-1,1].map(s=>[x,x>8?.065:.057,s*(x>8?24:10.1),s<0?0:Math.PI,x>8?1.10:1])).concat(east?[[49,.065,-16,-Math.PI/2,1.14],[49,.065,16,-Math.PI/2,1.14]]:[
     [54,.065,-15,-Math.PI/2,1.16],[56,.065,-4,-Math.PI/2,1.27],
     [52,.065,12,-Math.PI/2,1.12],[63,.065,16,-Math.PI/2,1.23]
   ]));
   instance(tree,[[13.8,.065,16,.17,1.04],[22,.065,17.7,.4,1.2],[38,.065,16,1.1,1.15],[38,.065,-17,2,1.17],[17,.065,-17,1.67,.97],[47,.065,-12.5,.6,1.13],[44,.065,6,1.06,1.15],
-    [48,.065,-3,.56,.94],[59,.065,5,.28,1.26],[59,.065,-22,.4,1.42],[63,.065,23,1.55,1.35]]);
+    ...(east?[[49,.065,-13,.56,.94],[51,.065,13,.28,1.26]]:[[48,.065,-3,.56,.94],[59,.065,5,.28,1.26],[59,.065,-22,.4,1.42],[63,.065,23,1.55,1.35]])]);
   const backdrop = new T.Group();
   for(const side of [-1,1]){
     for(let i=0;i<7;i++){
