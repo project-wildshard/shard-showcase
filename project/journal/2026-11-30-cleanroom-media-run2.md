@@ -45,3 +45,18 @@ lines: no night and no melee, both true to the game. Its lane hit a
 context reset mid-run and lost the reason for each dropped zone shot,
 so the brief now says to keep a dropped-shots file. Driftwood took
 the free lane; Signal Dunes is the last one queued.
+
+## Driftwood landed, Mossgate added
+
+Driftwood was the room the review sized at a day and a half, for its
+undersea half. It took about 70 minutes, faster than Pine Hollow. The
+fixed-step sim turned out to be the easy part: snap the accumulator
+from the page and every frame is one step. Again no source hooks;
+`__dw` already had a storm-front starter. Signal Dunes took the free
+lane.
+
+Jake then said Mossgate is ready for media. Its mini checkout is
+clean and level at `cd66428`, and no agent is working in it. The
+"mosscap" Herdr tab is a bash pane in Signal Dunes, not in Mossgate.
+It's cloned here and queued for Nine Dragon's lane. Only Brasscap is
+left on hold.

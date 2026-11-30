@@ -12,6 +12,7 @@ spec is [PARITY.md](PARITY.md) and the shared kit is [kit/](kit/).
 | Nalati   | `d3f733e` |   44 |   17 |  48 |   25 |   21 |   15 |   4 |
 | Sky Reach| `2b9ea44` |   53 |   18 |  51 |   31 |   32 |   21 |   4 |
 | PineHollw| `132ff9f` |   47 |   16 |  54 |   27 |   22 |   17 |   4 |
+| Driftwood| `42ac110` |   56 |   20 |  63 |   32 |   22 |   19 |   4 |
 
 - **Cratefall** (the Showcase room, the reference package):
   `~/projects/game-demos/showcase-zone-clean-room/docs/media/`,
@@ -26,3 +27,7 @@ spec is [PARITY.md](PARITY.md) and the shared kit is [kit/](kit/).
   `~/projects/game-demos/pine-hollow-clean-room/docs/media/`,
   <https://github.com/Raynos/pine-hollow-clean-room/tree/main/docs/media>.
   Media commits `fee2e86`–`3602db8`.
+- **Driftwood:**
+  `~/projects/game-demos/driftwood-clean-room/docs/media/`,
+  <https://github.com/Raynos/driftwood-clean-room/tree/main/docs/media>.
+  Media commits `6a84d13`–`8e44c79`.

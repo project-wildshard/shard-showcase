@@ -4,8 +4,8 @@
 
 > **State:** active, 2026-11-30: CM1 and CM2 are done. Jake's go for
 > CM3–CM7, run as two Opus lanes at a time from clones on the MacBook
-> (see "Run 2"). This run ends at CM7 plus CM10; CM8 and CM9 wait for
-> their own go. Ask: A23.
+> (see "Run 2"). Jake added CM8 (*"mossgate is ready for media"*).
+> This run ends at CM8 plus CM10; CM9 waits for its own go. Ask: A23.
 
 Saga: [cleanroom saga](2026-11-26-opus-cleanroom-saga-master-PLAN.md),
 phase 1, beside the
@@ -159,11 +159,11 @@ Each row's full brief is in its section below.
 | CM1  | The shared kit, spec and checker    | done `24d1acd`              |
 | CM2  | Nalati                              | done `029ef24`–`62b9bfe`    |
 | CM3  | Sky Reach                           | done `ce44854`–`7dfbbcf`    |
-| CM4  | Signal Dunes                        | queued, last                |
+| CM4  | Signal Dunes                        | running (lane 2)            |
 | CM5  | Pine Hollow                         | done `fee2e86`–`3602db8`    |
 | CM6  | Nine Dragon                         | running (lane 1)            |
-| CM7  | Driftwood                           | running (lane 2)            |
-| CM8  | Mossgate                            | held: Fable still building  |
+| CM7  | Driftwood                           | done `6a84d13`–`8e44c79`    |
+| CM8  | Mossgate                            | queued: Jake's go, 11-30    |
 | CM9  | Brasscap                            | held: Fable still building  |
 | CM10 | The index, one line per landed room | open: grows with each room  |
 
@@ -292,6 +292,18 @@ or walls filled the frame, and three features. Weakest: six zone
 captions marked Weak (boughs, shadow), and rain, which barely reads
 at phone size. About 85 minutes of agent time.
 
+**CM7 Driftwood: done** 2026-11-30, `6a84d13`–`8e44c79` in the room,
+on its `origin/main` (mini fast-forwarded; its untracked
+`items2.png` untouched); `check.mjs` passes here too. 56 zone, 20
+golden, 63 HUD (25/20/18), 32 combat, 22 features, 19 clips, 4
+trailers (about 74 MB), surface and undersea in each. No source
+hooks: the storm uses the game's own storm-front starter, and the
+fixed step is held from the page by snapping the sim's accumulator.
+Nothing below the floor. Dropped: the Emberpeak caldera, the dodge
+roll, the riser clip and six features whose subject never showed.
+Weakest: six bosses and elites read small or hidden. About 70 minutes
+of agent time.
+
 **Lessons from Pine Hollow:** `shoot.mjs` stalls after about 40 shots
 in one run, so split sections; keep a dropped-shots file through
 context resets; dense scenery pulls the collision camera in, so use
@@ -356,7 +368,10 @@ Done when:
 ### CM8 Mossgate
 
 Same as CM2–CM7. Starts when Jake says its Fable session is idle and
-its combat world and windows are wired into the game. Mossgate is the
+its combat world and windows are wired into the game. Jake,
+2026-11-30: *"mossgate is ready for media"*. The mini's checkout is
+clean and level with `origin` at `cd66428`; it was cloned to the
+MacBook and takes the next free lane. Mossgate is the
 best fit for full parity: its brief is the closest to Cratefall's.
 
 ### CM9 Brasscap
