@@ -3,9 +3,9 @@
 > Written by: Claude
 
 > **State:** in progress, 2026-11-30: Jake's go, one room at a time.
-> CM1 (the kit) is building (Claude, the planning session). CM2–CM7
-> follow one by one. CM8 and CM9 wait for their Fable sessions to go
-> idle and their builds to be playable. Ask: A23.
+> CM1 (the kit, spec and checker) is done (`24d1acd`). CM2 (Nalati) is
+> next, then CM3–CM7 one by one. CM8 and CM9 wait for their Fable
+> sessions to go idle and their builds to be playable. Ask: A23.
 
 Saga: [cleanroom saga](2026-11-26-opus-cleanroom-saga-master-PLAN.md),
 phase 1, beside the
@@ -153,6 +153,12 @@ Read in this order:
 ## Rows
 
 ### CM1 The shared kit, spec and checker (here)
+
+**Done** 2026-11-30, `24d1acd`: [PARITY.md](support/media/PARITY.md)
+and [kit/](support/media/kit/README.md). All three done-when checks
+were run. The kit's still matched Cratefall's own frame (RMSE 0.009),
+and its clip matched in size, length and codec. A grep for the
+foreign names over `kit/` is empty.
 
 Write three things in `support/media/`:
 
