@@ -51,8 +51,9 @@ that you can start with:
   aboard, then fight car to car and jump the gaps at full speed.
 - Take the locomotive and the train is yours: throttle, brake and
   whistle, running the gauntlet past the bandit camps.
-- **On the mesa tops, the frontier:** a depot town with a sheriff, a
-  saloon, a stable and a gunsmith, and out along the rim, for example
+- **On the mesa tops, the frontier:** a busy depot town with a
+  sheriff, a saloon, a stable, a gunsmith, a general store and plenty
+  of folk with work for you, and out along the rim, for example
   ranches, homesteads, a stagecoach road, a telegraph line, and more.
 - **In the canyon:** for example the river, the trestles, bandit
   camps, a ghost town, and more.
@@ -62,6 +63,9 @@ that you can start with:
 - Horses to ride the rim and the canyon, and to shoot from at a gallop.
 - **Quick-draw duels:** face an outlaw down the main street, hands at
   your sides, and draw first.
+- Places to play, for example a shooting gallery, bottles on a fence,
+  a horse race round the rim and a handcar race on the rails, and
+  more, each keeping your personal best.
 - Secrets, vistas, caches and collectibles all over, from the high rim
   to the deepest mine.
 - Levels 1 to 20, levelled by fighting.
@@ -119,6 +123,10 @@ fight. The story, the steps and the boss are yours to design.
 
 ## Quests
 
-- Side quests from the town, the canyon and the mines.
-- Happenings, for example a dust storm rolling up the canyon, and more.
+- Side quests from the town, the canyon and the mines, from quest
+  givers who show a grey "!" while you're too low and a yellow "!"
+  once you can take it.
+- Happenings, for example a dust storm rolling up the canyon, a bandit
+  raid on the depot town, and more.
 - The sheriff's bounty board, with a wanted poster for every outlaw.
+- Silver dollars, loot, chests and saddlebags to carry it in.

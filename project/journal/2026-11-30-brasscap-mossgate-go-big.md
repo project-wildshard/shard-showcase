@@ -38,3 +38,14 @@ showcase's density over in Mossgate's storybook skin. It added:
 I dropped the one named elite, a giant boar, which clashed with boars
 as mounts. I also took "the boss" off the bounty board, so the boss
 stays untouched. It is now about 214 lines.
+
+## Later: Brasscap, a light nudge
+
+Jake started Mossgate. For Brasscap he wanted "a little bit more
+content but dont go overboard, let fable fill in the gaps". So it got
+a nudge, not the full Mossgate treatment:
+- a busier town, with a general store and folk with work for you;
+- one bullet of places to play with personal bests;
+- quest givers with grey and yellow "!";
+- a bandit raid on the town as a happening;
+- one economy line: silver dollars, loot, chests and saddlebags.
