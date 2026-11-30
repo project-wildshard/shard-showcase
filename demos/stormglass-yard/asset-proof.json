@@ -1,0 +1,27 @@
+{
+  "scope": "Standalone and exact browser reimports; no level transforms, donors or navigation.",
+  "models": [
+    {
+      "file": "wsc-prop-100-stormglass-gooseneck.glb",
+      "size": [
+        0.76,
+        3.27673,
+        1.575
+      ],
+      "triangles": 1412,
+      "bytes": 52952,
+      "sha256": "7e1d064b2e036866ad6f1c464a4d74a02ed60a2f60d5530583cf80ccdd4e9844"
+    },
+    {
+      "file": "wsc-module-051-stormglass-drain-cassette.glb",
+      "size": [
+        2.46,
+        0.191,
+        1.16
+      ],
+      "triangles": 648,
+      "bytes": 50592,
+      "sha256": "2efc38fd19ba6f9f21fca21ba49b663bcc10c860a9d96197f128e666aa4b597d"
+    }
+  ]
+}
