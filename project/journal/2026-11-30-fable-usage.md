@@ -6,3 +6,8 @@
   at 15:09 UTC and committed the table (A22): 366% of a week, $2,195
   Fable at list price, up from 314% fourteen hours earlier. Nine
   Dragon showed up as a new row; Pine Hollow went from $19 to $116.
+- Jake then picked a session-brief line over a daily commit or staying
+  manual. New SessionStart hook `fable-usage.sh` runs the script with
+  `--brief`. Read-only, commits nothing, silent on the MacBook (no
+  clean-room transcripts there). It takes about 4 s because it reads
+  every transcript in full; if that gets slow, cache it.

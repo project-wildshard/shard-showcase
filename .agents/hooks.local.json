@@ -5,6 +5,12 @@
       "script": ".agents/hooks/wildshard-status.sh",
       "status": "Checking for a pending sdk migration",
       "timeout": 10
+    },
+    {
+      "event": "SessionStart",
+      "script": ".agents/hooks/fable-usage.sh",
+      "status": "Totting up clean-room Fable spend",
+      "timeout": 15
     }
   ]
 }

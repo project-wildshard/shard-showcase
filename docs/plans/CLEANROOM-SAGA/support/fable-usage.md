@@ -3,7 +3,9 @@
 > Written by: Claude. Snapshot taken 2026-11-30 15:09 UTC, while
 > every room but the Showcase was still running. To refresh it, run
 > `python3 -I fable-usage.py` (it's in this folder) on the Mac mini
-> and paste the table in.
+> and paste the table in. Every new agent session on the Mac mini
+> prints the running total as one line
+> (`.agents/hooks/fable-usage.sh`).
 
 Jake, 2026-11-29: *"we used 100% of the fable of two accounts, plus
 one fable reset, so like 3 weeks worth of fable in wall clock week

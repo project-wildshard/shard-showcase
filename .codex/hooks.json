@@ -19,6 +19,12 @@
             "command": "bash \"$(git rev-parse --show-toplevel)/.agents/hooks/wildshard-status.sh\"",
             "timeout": 10,
             "statusMessage": "Checking for a pending sdk migration"
+          },
+          {
+            "type": "command",
+            "command": "bash \"$(git rev-parse --show-toplevel)/.agents/hooks/fable-usage.sh\"",
+            "timeout": 15,
+            "statusMessage": "Totting up clean-room Fable spend"
           }
         ]
       }

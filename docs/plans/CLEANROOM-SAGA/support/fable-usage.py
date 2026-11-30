@@ -4,7 +4,10 @@ Reads this machine's transcripts (~/.claude/projects/*-clean-room/**/*.jsonl,
 subagents included), counts each assistant message once (by message id) and
 prices its usage. Prints a markdown table for fable-usage.md.
 
-  python3 -I fable-usage.py [week_usd]
+  python3 -I fable-usage.py [--brief] [week_usd]
+
+--brief prints one line instead (the session brief's Fable line, from
+.agents/hooks/fable-usage.sh), and nothing on a machine with no clean rooms.
 
 `week_usd` (default 600, Jake 2026-11-30) is one weekly Fable allowance in
 list-price dollars; each zone's % of a week is its Fable $ over that.
@@ -60,10 +63,16 @@ def tally():
 
 
 def main():
-    week = float(sys.argv[1]) if len(sys.argv) > 1 else 600.0
+    args = [a for a in sys.argv[1:] if a != "--brief"]
+    week = float(args[0]) if args else 600.0
     usd, span = tally()
     zones = sorted({z for z, _ in usd}, key=lambda z: -usd[(z, "fable")])
     fable_total = sum(usd[(z, "fable")] for z in zones)
+    if "--brief" in sys.argv:
+        if zones:
+            print(f"-- Fable in clean rooms: {100 * fable_total / week:.0f}% of a ${week:,.0f} week"
+                  f" (${fable_total:,.0f} list); docs/plans/CLEANROOM-SAGA/support/fable-usage.md --")
+        return
     print(f"| Clean room   | Fable $ | % of a week | Opus $ | Fable from–to (UTC) |")
     print(f"|--------------|---------|-------------|--------|---------------------|")
     for z in zones:
