@@ -1,0 +1,148 @@
+{
+  "scope": "Pinned Band 6 meshes and transforms. Editorial service lane. Geometric point checks, not native encounter, collision or device.",
+  "pins": {
+    "e6-sight-screen.glb": "102faeea77538d07423be1a4104c4b9260d39e35a84236157104b11da546db4e",
+    "e6-low-cover-return.glb": "93588fe078bae7b87546d439ef007c6645c04aada40ebc79f48ff324ce68cc99",
+    "e6-duel-cover.json": "82721c7c93df73db4c2bd663616dbf59b4d860ff48e2ff103a13097cf71cc315"
+  },
+  "frames": {
+    "gantry-desktop": {
+      "viewport": [
+        1320,
+        800
+      ],
+      "view": "gantry",
+      "screenProof": [
+        false,
+        true
+      ],
+      "assembledProof": [
+        false,
+        true
+      ],
+      "clearance": 589,
+      "support": 589,
+      "total": 589,
+      "head": 189,
+      "headTotal": 189,
+      "minHead": 3.6876,
+      "draws": 108,
+      "triangles": 81320
+    },
+    "gantry-portrait": {
+      "viewport": [
+        402,
+        874
+      ],
+      "view": "gantry",
+      "screenProof": [
+        false,
+        true
+      ],
+      "assembledProof": [
+        false,
+        true
+      ],
+      "clearance": 589,
+      "support": 589,
+      "total": 589,
+      "head": 189,
+      "headTotal": 189,
+      "minHead": 3.6876,
+      "draws": 95,
+      "triangles": 68286
+    },
+    "screen-desktop": {
+      "viewport": [
+        1320,
+        800
+      ],
+      "view": "screen",
+      "screenProof": [
+        false,
+        true
+      ],
+      "assembledProof": [
+        false,
+        true
+      ],
+      "clearance": 589,
+      "support": 589,
+      "total": 589,
+      "head": 189,
+      "headTotal": 189,
+      "minHead": 3.6876,
+      "draws": 97,
+      "triangles": 63556
+    },
+    "screen-portrait": {
+      "viewport": [
+        402,
+        874
+      ],
+      "view": "screen",
+      "screenProof": [
+        false,
+        true
+      ],
+      "assembledProof": [
+        false,
+        true
+      ],
+      "clearance": 589,
+      "support": 589,
+      "total": 589,
+      "head": 189,
+      "headTotal": 189,
+      "minHead": 3.6876,
+      "draws": 84,
+      "triangles": 53020
+    },
+    "spool-desktop": {
+      "viewport": [
+        1320,
+        800
+      ],
+      "view": "spool",
+      "screenProof": [
+        false,
+        true
+      ],
+      "assembledProof": [
+        false,
+        true
+      ],
+      "clearance": 589,
+      "support": 589,
+      "total": 589,
+      "head": 189,
+      "headTotal": 189,
+      "minHead": 3.6876,
+      "draws": 93,
+      "triangles": 76616
+    },
+    "spool-portrait": {
+      "viewport": [
+        402,
+        874
+      ],
+      "view": "spool",
+      "screenProof": [
+        false,
+        true
+      ],
+      "assembledProof": [
+        false,
+        true
+      ],
+      "clearance": 589,
+      "support": 589,
+      "total": 589,
+      "head": 189,
+      "headTotal": 189,
+      "minHead": 3.6876,
+      "draws": 92,
+      "triangles": 76508
+    }
+  }
+}
