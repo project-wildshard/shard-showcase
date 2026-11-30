@@ -6,8 +6,9 @@
 > in meta (J446, J447) it holds no rows of its own: each member plan
 > counts its own. Jake answered the open decisions in a grill
 > (D30–D39 in `docs/decisions.md`). Where it stands:
-> - phase 1: the eight starter packs are done; the concept candidates
->   wait on Jake's picks (ZC3);
+> - phase 1: the eight starter packs are done, with no concept art
+>   (D40: text prompts only). Signal Dunes, Nalati, Sky Reach and
+>   Driftwood have Fable builds, none audited yet (2026-11-29);
 > - phase 2: the format docs site is live at `format.wildshard.io`
 >   (shard-format `661430f`–`f47ccda`), deployed by hand; Jake to
 >   review it and the Worker name `wildshard-format`.
@@ -49,7 +50,7 @@ slices and about 2,100 hours, none of them built (research §2–§3).
 There are two halves:
 
 1. **Nine clean rooms.** Each zone is a playable Fable-built game made
-   from a plain description and three approved concept images, played
+   from a plain text description, with no concept art (D40), played
    on a phone to its boss, audited, and shot as golden frames.
 2. **An engine and format that take them.** Their content and
    mechanics come into Wildshard, server-authoritative and inside the
@@ -63,7 +64,7 @@ clean room proved, in the zone's own art direction.
 ## How it runs (D31–D36)
 
 - **Jake runs Fable.** Agents never spawn or prompt Fable. They make
-  each zone's starter pack (D34), make concept candidates, audit the
+  each zone's starter pack (D34), audit the
   result and shoot golden frames.
 - **One one-shot per zone** (D31), the Signal Dunes pilot first, then
   one at a time (D33).
@@ -72,8 +73,8 @@ clean room proved, in the zone's own art direction.
   and combat content. Each is built around the zone's own identity.
 - **The camera** (D35): third person; a drawn ranged weapon goes first
   person.
-- **The look** (D36): each zone's own art direction, in words and in
-  three approved concept images.
+- **The look** (D36, D40): each zone's own art direction, in words
+  only. No concept images.
 
 ## Phases and member plans
 
@@ -91,11 +92,11 @@ clean room proved, in the zone's own art direction.
   - CR1: quality frames;
   - CR2: mix and match the design;
   - CR3: wire it into the Kitchen Sink;
-  - CR4: Brasswick concept art in the Kitchen Sink style;
+  - CR4: Brasswick concept art, dropped (D40);
   - CR5: the restyle brief for Jake's Fable session.
 - **Phase 1:**
   [2026-11-26-opus-zone-cleanrooms-PLAN.md](2026-11-26-opus-zone-cleanrooms-PLAN.md).
-  Starter packs, concept candidates, then each zone's one-shot, audit
+  Starter packs, then each zone's one-shot, audit
   and golden frames.
 - **Phase 2:** the docs site lives in the shard-format repo, under its
   own commits (D37). Explainer artifacts for Jake are published from
@@ -144,8 +145,8 @@ is Nine Dragon.
 
 - **The Kitchen Sink**
   ([plan](../2026-10-20-opus-kitchen-sink-PLAN.md)) stays the
-  Showcase's build plan. Its look target becomes the new Showcase
-  concept art, painted in its own style (D36). Phase 3 reuses its
+  Showcase's build plan. Its look stays its own style (19ab), set in
+  words with no concept art (D40). Phase 3 reuses its
   slices, and CR2 decides which side's design wins, item by item.
 - **Meta:** the five plans moved here on 2026-11-26. Each left a
   pointer at its old path (D38).
