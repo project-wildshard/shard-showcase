@@ -10,6 +10,7 @@ spec is [PARITY.md](PARITY.md) and the shared kit is [kit/](kit/).
 |----------|-----------|-----:|-----:|----:|-----:|-----:|-----:|----:|
 | Cratefall| `851f7c8` |   42 |   25 |  59 |   27 |   29 |   18 |   4 |
 | Nalati   | `d3f733e` |   44 |   17 |  48 |   25 |   21 |   15 |   4 |
+| Sky Reach| `2b9ea44` |   53 |   18 |  51 |   31 |   32 |   21 |   4 |
 
 - **Cratefall** (the Showcase room, the reference package):
   `~/projects/game-demos/showcase-zone-clean-room/docs/media/`,
@@ -17,3 +18,6 @@ spec is [PARITY.md](PARITY.md) and the shared kit is [kit/](kit/).
 - **Nalati:** `~/projects/game-demos/nalati-clean-room/docs/media/`,
   <https://github.com/Raynos/nalati-clean-room/tree/main/docs/media>.
   Media commits `029ef24`–`62b9bfe`.
+- **Sky Reach:** `~/projects/game-demos/sky-reach-clean-room/docs/media/`,
+  <https://github.com/Raynos/sky-reach-clean-room/tree/main/docs/media>.
+  Media commits `ce44854`–`7dfbbcf`.

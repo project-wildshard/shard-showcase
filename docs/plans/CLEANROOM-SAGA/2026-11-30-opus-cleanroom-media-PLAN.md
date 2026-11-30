@@ -158,10 +158,10 @@ Each row's full brief is in its section below.
 |------|-------------------------------------|-----------------------------|
 | CM1  | The shared kit, spec and checker    | done `24d1acd`              |
 | CM2  | Nalati                              | done `029ef24`–`62b9bfe`    |
-| CM3  | Sky Reach                           | running (lane 1)            |
+| CM3  | Sky Reach                           | done `ce44854`–`7dfbbcf`    |
 | CM4  | Signal Dunes                        | queued, last                |
 | CM5  | Pine Hollow                         | running (lane 2)            |
-| CM6  | Nine Dragon                         | queued                      |
+| CM6  | Nine Dragon                         | running (lane 1)            |
 | CM7  | Driftwood                           | queued                      |
 | CM8  | Mossgate                            | held: Fable still building  |
 | CM9  | Brasscap                            | held: Fable still building  |
@@ -269,6 +269,24 @@ README: the eagle in flight, a lightning still, some foes hidden by
 tall grass, and the Guardian clip. Weakest: clips sit exactly at the
 floor, and the kokpar, stallion and eagle-strike clips are marked
 Weak. The lane ran about an hour of agent time.
+
+**CM3 Sky Reach: done** 2026-11-30, `ce44854`–`7dfbbcf` in the room,
+on its `origin/main` (mini fast-forwarded); `check.mjs` passes, and
+re-run here it passes too. 53 zone, 18 golden, 51 HUD (19/16/16), 31
+combat, 32 features, 21 clips, 4 trailers (about 76 MB). No source
+hooks: `?nogov` and `?fresh` already existed, and god mode is a
+page-side wrapper. Nothing below the floor; golden hour forever and
+no weather are under "What is not here yet". Dropped: the loot still
+and Eastmarch. Weakest: eight combat captions marked Weak, and the
+starfall clip, where the happening card covers the frame. About 75
+minutes of agent time.
+
+**Lessons from Sky Reach:** drive input with a frame-counted tap (a
+debug `press` on `setTimeout` runs on the wall clock); spawn flyers
+unengaged; ground casts from just above the target; a proxy audio
+clock wound by hand renders the game's audio offline unchanged;
+`cut.mjs` needs per-shot frames that sum to the edit at fractional
+frames per beat.
 
 **Lessons from Nalati for the next lane:**
 

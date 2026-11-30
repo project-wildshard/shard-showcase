@@ -25,3 +25,12 @@ CM8 and CM9 still wait for Mossgate's and Brasscap's Fable sessions.
 The dcg hook blocked a python heredoc edit and any git command built
 from a loop variable, so the plan edits went through Edit and the
 clones through literal commands.
+
+## Sky Reach landed
+
+CM3 finished in about 75 minutes: 210 stills, 21 clips and 4 trailers,
+no source hooks. The game already had `?nogov` and `?fresh`, which the
+review had listed as missing. I re-ran its checker and the foreign-name
+grep here before trusting the report, then fast-forwarded the mini.
+Nine Dragon took the free lane. Its brief now carries Sky Reach's
+lessons and points at the finished library as a second example.
