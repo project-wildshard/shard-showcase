@@ -1,0 +1,27 @@
+{
+  "scope": "Standalone and exact browser reimports; no level transforms, donors or navigation.",
+  "models": [
+    {
+      "file": "wsc-module-059-catenary-bridge.glb",
+      "size": [
+        8.03356,
+        4.818,
+        1.08
+      ],
+      "triangles": 4652,
+      "bytes": 170212,
+      "sha256": "019135e614eabe23f0f16effc2895f20bbbd721558bd40451ad4f0c729efc9ed"
+    },
+    {
+      "file": "wsc-prop-108-insulated-cable-reel.glb",
+      "size": [
+        1.38,
+        1.589,
+        1.5537
+      ],
+      "triangles": 11858,
+      "bytes": 331876,
+      "sha256": "7fad8fd9a3227ca4b24a7e5a93d6fe57ce6c1f79fbc829175e4d4614c05471ea"
+    }
+  ]
+}
