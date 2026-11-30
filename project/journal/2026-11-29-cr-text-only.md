@@ -14,3 +14,8 @@ three concept images, and the saga's state line still said ZC3.
   concept images. Its state now notes that Signal Dunes, Nalati, Sky
   Reach and Driftwood have Fable builds in game-demos (101, 197, 96
   and 52 commits) and none is audited yet.
+
+Then Jake answered in one batch: keep the candidates as a record, with
+image 1 of each set picked (record only, not a target). Hold CR1 and
+CR2. The four built zones are still building, so no audits yet, and he
+does the next four descriptions himself. The format site is fine for now.

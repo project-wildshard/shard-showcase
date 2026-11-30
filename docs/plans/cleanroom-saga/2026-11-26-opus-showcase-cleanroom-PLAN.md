@@ -148,8 +148,11 @@ palette and style are not.
   three links resolve.
 - [x] ~~**CR4 Brasswick concept art.**~~ Dropped by D40; Jake,
   2026-11-29: *"concept art is skimmed and we are doing text prompt
-  cleanrooms only"*. The nine candidates in
-  `support/showcase/candidates/` are not a target. The row as it was:
+  cleanrooms only"*. The nine candidates stay in
+  `support/showcase/candidates/` as a record. Jake picked image 1 of
+  each set (`a-square-1`, `b-gate-1`, `c-fight-1`), 2026-11-29, for
+  the record only: they are not a target and CR5 stays text. The row
+  as it was:
   Jake: *"the art refresh of
   brashwick"*. Make nine candidates with Codex's default `image_gen`
   (D36): the Brasswick town square, the gate and the Crate Fields
