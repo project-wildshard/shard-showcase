@@ -1,0 +1,305 @@
+{
+  "scope": "Pinned static 2-of-3 W4a plate state. Editorial courtyard, no native puzzle, physics, collision or device pass.",
+  "pins": {
+    "haul-crate.glb": "d7a5f8fcb2b835d0c0c77c3051ebd950ed449dc2c563e10779fdc5f01cc6bb44",
+    "wsc-plan-006-pressure-plate.glb": "cdf40fa1f1036818e460ba5a29f95cbb547c09f8e361e5fbbb1d536d895847cc",
+    "w4a-plate-gate-grate.glb": "c5e6b3f4cadc6a8735a73ce2e214ea603cc9a23e47eec1c04b80ecf10bc8a896",
+    "w4a-native-grate-proof.json": "da97c8b810876327fd8cccc95869c66679d6e203a25f5b38dafa5eab0c67c420"
+  },
+  "frames": {
+    "arrival-desktop": {
+      "viewport": [
+        1320,
+        800
+      ],
+      "view": "arrival",
+      "gateBounds": [
+        [
+          -52.2385,
+          0.06,
+          182.37199
+        ],
+        [
+          -51.83,
+          3.715,
+          201.62801
+        ]
+      ],
+      "treadTops": [
+        0.3225,
+        0.3225,
+        0.3625
+      ],
+      "crateBottoms": [
+        0.3225,
+        0.3225
+      ],
+      "plateCenters": [
+        [
+          -82,
+          192
+        ],
+        [
+          -72,
+          192
+        ],
+        [
+          -62,
+          192
+        ]
+      ],
+      "support": 465,
+      "clear": 465,
+      "count": 465,
+      "grateHits": 288,
+      "grateSamples": 657,
+      "draws": 194,
+      "triangles": 134304
+    },
+    "arrival-portrait": {
+      "viewport": [
+        402,
+        874
+      ],
+      "view": "arrival",
+      "gateBounds": [
+        [
+          -52.2385,
+          0.06,
+          182.37199
+        ],
+        [
+          -51.83,
+          3.715,
+          201.62801
+        ]
+      ],
+      "treadTops": [
+        0.3225,
+        0.3225,
+        0.3625
+      ],
+      "crateBottoms": [
+        0.3225,
+        0.3225
+      ],
+      "plateCenters": [
+        [
+          -82,
+          192
+        ],
+        [
+          -72,
+          192
+        ],
+        [
+          -62,
+          192
+        ]
+      ],
+      "support": 465,
+      "clear": 465,
+      "count": 465,
+      "grateHits": 288,
+      "grateSamples": 657,
+      "draws": 174,
+      "triangles": 126708
+    },
+    "gate-desktop": {
+      "viewport": [
+        1320,
+        800
+      ],
+      "view": "gate",
+      "gateBounds": [
+        [
+          -52.2385,
+          0.06,
+          182.37199
+        ],
+        [
+          -51.83,
+          3.715,
+          201.62801
+        ]
+      ],
+      "treadTops": [
+        0.3225,
+        0.3225,
+        0.3625
+      ],
+      "crateBottoms": [
+        0.3225,
+        0.3225
+      ],
+      "plateCenters": [
+        [
+          -82,
+          192
+        ],
+        [
+          -72,
+          192
+        ],
+        [
+          -62,
+          192
+        ]
+      ],
+      "support": 465,
+      "clear": 465,
+      "count": 465,
+      "grateHits": 288,
+      "grateSamples": 657,
+      "draws": 194,
+      "triangles": 134304
+    },
+    "gate-portrait": {
+      "viewport": [
+        402,
+        874
+      ],
+      "view": "gate",
+      "gateBounds": [
+        [
+          -52.2385,
+          0.06,
+          182.37199
+        ],
+        [
+          -51.83,
+          3.715,
+          201.62801
+        ]
+      ],
+      "treadTops": [
+        0.3225,
+        0.3225,
+        0.3625
+      ],
+      "crateBottoms": [
+        0.3225,
+        0.3225
+      ],
+      "plateCenters": [
+        [
+          -82,
+          192
+        ],
+        [
+          -72,
+          192
+        ],
+        [
+          -62,
+          192
+        ]
+      ],
+      "support": 465,
+      "clear": 465,
+      "count": 465,
+      "grateHits": 288,
+      "grateSamples": 657,
+      "draws": 158,
+      "triangles": 124096
+    },
+    "relay-desktop": {
+      "viewport": [
+        1320,
+        800
+      ],
+      "view": "relay",
+      "gateBounds": [
+        [
+          -52.2385,
+          0.06,
+          182.37199
+        ],
+        [
+          -51.83,
+          3.715,
+          201.62801
+        ]
+      ],
+      "treadTops": [
+        0.3225,
+        0.3225,
+        0.3625
+      ],
+      "crateBottoms": [
+        0.3225,
+        0.3225
+      ],
+      "plateCenters": [
+        [
+          -82,
+          192
+        ],
+        [
+          -72,
+          192
+        ],
+        [
+          -62,
+          192
+        ]
+      ],
+      "support": 465,
+      "clear": 465,
+      "count": 465,
+      "grateHits": 288,
+      "grateSamples": 657,
+      "draws": 169,
+      "triangles": 129440
+    },
+    "relay-portrait": {
+      "viewport": [
+        402,
+        874
+      ],
+      "view": "relay",
+      "gateBounds": [
+        [
+          -52.2385,
+          0.06,
+          182.37199
+        ],
+        [
+          -51.83,
+          3.715,
+          201.62801
+        ]
+      ],
+      "treadTops": [
+        0.3225,
+        0.3225,
+        0.3625
+      ],
+      "crateBottoms": [
+        0.3225,
+        0.3225
+      ],
+      "plateCenters": [
+        [
+          -82,
+          192
+        ],
+        [
+          -72,
+          192
+        ],
+        [
+          -62,
+          192
+        ]
+      ],
+      "support": 465,
+      "clear": 465,
+      "count": 465,
+      "grateHits": 288,
+      "grateSamples": 657,
+      "draws": 154,
+      "triangles": 127752
+    }
+  }
+}

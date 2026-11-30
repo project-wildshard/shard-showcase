@@ -20,7 +20,7 @@ function install(o){o.traverse(m=>{if(m.isMesh)m.castShadow=m.receiveShadow=true
 const B=o=>new T.Box3().setFromObject(o,true),plates=[],crates=[],treads=[];
 const ds=await Promise.all([donor('w4a-plate-gate-grate.glb'),...spec.plates.map(()=>donor('wsc-plan-006-pressure-plate.glb')),donor('haul-crate.glb'),donor('haul-crate.glb')]);
 const origin=V(-67,0,192),toLocal=(x,y,z)=>V(x,y,z).sub(origin);
-const gate=ds[0];gate.position.copy(origin).negate();install(gate);
+const gate=ds[0];gate.position.copy(toLocal(-52,spec.gate.yBottom,spec.gate.z));install(gate);
 const floor=.06;
 for(const [i,p] of spec.plates.entries()){
  const plate=ds[i+1],t=plate.getObjectByName('Moving_Tread')??(()=>{let t;plate.traverse(o=>{if(o.name.includes('Moving_Tread'))t=o});return t})();
@@ -39,7 +39,7 @@ for(const [i,p] of spec.plates.entries()){
 }
 const drainGroup=new T.Group(),fixtures=[];
 for(let i=0;i<7;i++){const o=runnel();o.position.set(-12+i*4.02,floor,6.96);drainGroup.add(o)}
-sc.add(drainGroup);fixtures.push(drainGroup);
+const drains=batch(drainGroup);sc.add(drains);fixtures.push(drains);
 const a=relay();a.position.set(3.05,floor,5.66);a.rotation.y=-.46;sc.add(a);fixtures.push(a);
 const g=new T.Group(),field=new T.Group(),stone=new T.Group(),plants=new T.Group();
 const m=['#b3a182','#a99678','#a38c6c','#b0a18a','#a39482','#857964'].map(c=>mat(c,.93));
@@ -98,6 +98,38 @@ for(let i=0;i<84;i++){
  const x=-19+seed(i*79+123)*40,z=(i%2?8.60:-9.5)+seed(i*23)*1.4;
  const h=.16+seed(i)*.37;rod(plants,leaf[i%5],[x,.06,z],[x-.16+seed(i*7)*.33,h,z+.12],.024,.003,5);
 }
+// Past the pinned grate: a continuation of the town court, not a backdrop void.
+for(const [x,z,w,h] of [[27,-12,7.3,5.8],[29,-3.8,7.4,7.1],[30,5.3,8.6,6.2],[27,14.6,6.1,4.7]]){
+ const front=x-w/2-.02;
+ box(stone,m[2],x,h/2,z,w,h,7.8);
+ box(stone,m[0],x,.26,z,w+.14,.43,8);
+ box(stone,oak,x,h-.17,z,w+.36,.18,8.14);
+ for(const a of [-1,1]){
+  const o=box(stone,roof[(Math.round(z)+16)%4],x+a*w*.255,h+.67,z,w*.585,.17,8.22);
+  o.rotation.z=-a*.39;
+ }
+ for(const dz of [-2.34,0,2.34]){
+  box(stone,black,front,1.16,z+dz,.089,2.08,1.22);
+  for(let j=0;j<5;j++){
+   box(stone,oak,front-.05,.96,z+dz+(j-2)*.222,.045,1.78,.209);
+   box(stone,m[j%5],front-.06,.27+j*.37,z+dz-.72,.20,.356,.21);
+   box(stone,m[(j+2)%5],front-.045,.27+j*.37,z+dz+.72,.20,.356,.21);
+  }
+  box(stone,m[0],front-.095,2.13,z+dz,.25,.23,1.74);
+  box(stone,black,front-.041,h-.96,z+dz,.085,.69,.51);
+  box(stone,m[3],front-.11,h-1.34,z+dz,.24,.12,.75);
+ }
+}
+for(const [x,z] of [[19.3,-7.1],[19.5,7.8],[25.3,10],[22.5,-13.4]]){
+ box(stone,m[3],x,.24,z,1.61,.43,2.63);
+ box(stone,m[0],x,.51,z,1.69,.11,2.69);
+ box(stone,black,x,.573,z,1.28,.04,2.28);
+ for(let i=0;i<18;i++){
+  const u=x+(seed(i+x)-.5)*1.19,v=z+(seed(i+z)-.5)*2.02;
+  const o=mesh(plants,new T.IcosahedronGeometry(.19+seed(i*12+z)*.18,1),leaf[i%5],u,.65+seed(i+u)*.15,v);
+  o.scale.set(1.02,.72,.77);
+ }
+}
 for(const group of [field,stone,plants])sc.add(batch(group));
 weather([],ground);sc.updateMatrixWorld(true);
 const draw=()=>{const phone=innerWidth/innerHeight<.72;
@@ -122,6 +154,9 @@ for(let i=0;i<31;i++)for(let j=0;j<15;j++){
  if(Math.abs(shoot(V(x,.4,z),V(x,-.30,z),[ground])?.point.y-floor)<.001)support++;
  if(!shoot(V(x,2.30,z),V(x,.065,z),fixtures))clear++;
 }
-const closedRays=[.09,.50,1,1.5,2,2.5,3,3.42].map(y=>!!shoot(toLocal(spec.gate.x-1,y,spec.gate.z),toLocal(spec.gate.x+1,y,spec.gate.z),[gate]));
-window.commonsProof=()=>({view,gateBounds,treadTops,crateBottoms,plateCenters,support,clear,count,closedRays,draws:r.info.render.calls,triangles:r.info.render.triangles});
+let grateHits=0,grateSamples=0;for(let i=0;i<73;i++)for(let j=0;j<9;j++){
+ const z=spec.gate.z+(i-36)*.26,y=.16+j*.41;grateSamples++;
+ if(shoot(toLocal(spec.gate.x-1,y,z),toLocal(spec.gate.x+1,y,z),[gate]))grateHits++;
+}
+window.commonsProof=()=>({view,gateBounds,treadTops,crateBottoms,plateCenters,support,clear,count,grateHits,grateSamples,draws:r.info.render.calls,triangles:r.info.render.triangles});
 document.documentElement.dataset.ready='true';

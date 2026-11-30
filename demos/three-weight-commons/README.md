@@ -3,5 +3,5 @@ An editorial West Physics Yard slice around the existing three pressure plates. 
 
 - WSC-MODULE-060: Commons ashlar runnel. Edit stone profiles, grate bars and material recipes in `kit.mjs`.
 - WSC-PROP-109: Three-weight brass relay. Edit cast housing, signal glass and fasteners in `kit.mjs`.
-- Authored dressing, cameras and exact donor transforms: `scene.mjs`. The closed grate donor already has world coordinates; remove the scene origin once.
+- Authored dressing, cameras and exact donor transforms: `scene.mjs`. The closed grate donor is local to its insertion anchor (−52, .06, 192); the mesh center is offset from that anchor.
 - Serve the repo root over HTTP with Three.js available at `/__brasswick_deps__/three`. Run `node demos/three-weight-commons/bake.mjs <scene-url>` then `node demos/three-weight-commons/capture.mjs <scene-url> <output-folder>` with Playwright and Chromium. Receipts cover donor hashes, exported bounds, render layout and static probes, not a runtime puzzle pass.

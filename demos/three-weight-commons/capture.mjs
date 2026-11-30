@@ -27,7 +27,7 @@ try{
   const expected=[[gate.x-gate.hw,gate.yBottom,gate.z-gate.hd],[gate.x+gate.hw,gate.yTop,gate.z+gate.hd]];
   for(let a=0;a<2;a++)for(let k=0;k<3;k++)assert.ok(Math.abs(m.gateBounds[a][k]-expected[a][k])<.02);
   assert.equal(m.support,465);assert.equal(m.clear,465);assert.equal(m.count,465);
-  assert.ok(m.closedRays.some(Boolean));assert.deepEqual(errors,[]);
+  assert.equal(m.grateSamples,657);assert.ok(m.grateHits>80&&m.grateHits<580);assert.deepEqual(errors,[]);
   assert.ok(m.draws<350&&m.triangles<450000);
   proof.frames[k]={viewport:[w,h],...m};await page.close();
  }
