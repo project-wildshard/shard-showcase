@@ -1,0 +1,16 @@
+{
+  "scope": "Standalone and exact browser reimports; no level transforms, donors or navigation.",
+  "models": [
+    {
+      "file": "wsc-prop-096-eastway-lamp.glb",
+      "size": [
+        0.552,
+        1.093,
+        0.552
+      ],
+      "triangles": 416,
+      "bytes": 22676,
+      "sha256": "62f4bf0f404a2d4c040c05c86873b939cb4ce7145fd837ccd79ae648ec0bae96"
+    }
+  ]
+}
