@@ -1,0 +1,27 @@
+{
+  "scope": "Standalone and exact browser reimports; no level transforms, donors or navigation.",
+  "models": [
+    {
+      "file": "wsc-module-043-tension-shoe.glb",
+      "size": [
+        2.49,
+        1.4227,
+        0.84762
+      ],
+      "triangles": 2332,
+      "bytes": 99676,
+      "sha256": "eff30dace47646479be67335d206fd0adc3275d99ca3fb0b32091659bdb65c56"
+    },
+    {
+      "file": "wsc-prop-089-copper-ridge-vent.glb",
+      "size": [
+        1.53,
+        0.913,
+        0.93194
+      ],
+      "triangles": 1440,
+      "bytes": 81100,
+      "sha256": "1663e604132acc8ed214eab4d90eccf982d52f2aa7e91ea44ac98fa25cc8f9a3"
+    }
+  ]
+}

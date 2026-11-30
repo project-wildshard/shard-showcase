@@ -1,0 +1,155 @@
+{
+  "scope": "W6c local roof bridge at rest; no native sway, collision or physical phone.",
+  "frames": {
+    "crossing-desktop": {
+      "viewport": [
+        1320,
+        800
+      ],
+      "view": "crossing",
+      "span": 22.02271554554524,
+      "plankCount": 54,
+      "probes": 270,
+      "hits": 270,
+      "minDeckY": 17.35022358596325,
+      "shoeBounds": [
+        2.490000009536743,
+        1.4226951748132706,
+        0.8476187884807587
+      ],
+      "shoeMinimumY": -0.09399999678134918,
+      "plankWidth": 1.6,
+      "tankRadius": 16,
+      "tankRoofY": 18,
+      "shoeCt": 2,
+      "ventCt": 3,
+      "draws": 154,
+      "triangles": 1659958
+    },
+    "crossing-portrait": {
+      "viewport": [
+        402,
+        874
+      ],
+      "view": "crossing",
+      "span": 22.02271554554524,
+      "plankCount": 54,
+      "probes": 270,
+      "hits": 270,
+      "minDeckY": 17.35022358596325,
+      "shoeBounds": [
+        2.490000009536743,
+        1.4226951748132706,
+        0.8476187884807587
+      ],
+      "shoeMinimumY": -0.09399999678134918,
+      "plankWidth": 1.6,
+      "tankRadius": 16,
+      "tankRoofY": 18,
+      "shoeCt": 2,
+      "ventCt": 3,
+      "draws": 154,
+      "triangles": 1659958
+    },
+    "silhouette-desktop": {
+      "viewport": [
+        1320,
+        800
+      ],
+      "view": "silhouette",
+      "span": 22.02271554554524,
+      "plankCount": 54,
+      "probes": 270,
+      "hits": 270,
+      "minDeckY": 17.35022358596325,
+      "shoeBounds": [
+        2.490000009536743,
+        1.4226951748132706,
+        0.8476187884807587
+      ],
+      "shoeMinimumY": -0.09399999678134918,
+      "plankWidth": 1.6,
+      "tankRadius": 16,
+      "tankRoofY": 18,
+      "shoeCt": 2,
+      "ventCt": 3,
+      "draws": 154,
+      "triangles": 1659958
+    },
+    "silhouette-portrait": {
+      "viewport": [
+        402,
+        874
+      ],
+      "view": "silhouette",
+      "span": 22.02271554554524,
+      "plankCount": 54,
+      "probes": 270,
+      "hits": 270,
+      "minDeckY": 17.35022358596325,
+      "shoeBounds": [
+        2.490000009536743,
+        1.4226951748132706,
+        0.8476187884807587
+      ],
+      "shoeMinimumY": -0.09399999678134918,
+      "plankWidth": 1.6,
+      "tankRadius": 16,
+      "tankRoofY": 18,
+      "shoeCt": 2,
+      "ventCt": 3,
+      "draws": 126,
+      "triangles": 1651662
+    },
+    "roof-desktop": {
+      "viewport": [
+        1320,
+        800
+      ],
+      "view": "roof",
+      "span": 22.02271554554524,
+      "plankCount": 54,
+      "probes": 270,
+      "hits": 270,
+      "minDeckY": 17.35022358596325,
+      "shoeBounds": [
+        2.490000009536743,
+        1.4226951748132706,
+        0.8476187884807587
+      ],
+      "shoeMinimumY": -0.09399999678134918,
+      "plankWidth": 1.6,
+      "tankRadius": 16,
+      "tankRoofY": 18,
+      "shoeCt": 2,
+      "ventCt": 3,
+      "draws": 134,
+      "triangles": 1644082
+    },
+    "roof-portrait": {
+      "viewport": [
+        402,
+        874
+      ],
+      "view": "roof",
+      "span": 22.02271554554524,
+      "plankCount": 54,
+      "probes": 270,
+      "hits": 270,
+      "minDeckY": 17.35022358596325,
+      "shoeBounds": [
+        2.490000009536743,
+        1.4226951748132706,
+        0.8476187884807587
+      ],
+      "shoeMinimumY": -0.09399999678134918,
+      "plankWidth": 1.6,
+      "tankRadius": 16,
+      "tankRoofY": 18,
+      "shoeCt": 2,
+      "ventCt": 3,
+      "draws": 125,
+      "triangles": 1642346
+    }
+  }
+}
