@@ -3,7 +3,8 @@ import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
 import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
 import {batch,box,mat,rainCell,rod,seed,wayfinder} from './kit.mjs';
 import {at,tangent,basis,length,buildGateWalk} from './gate-walk.mjs';
-const query=new URLSearchParams(location.search),crossing=query.has('crossing');
+import {buildOverlook,distantOak} from './overlook.mjs';
+const query=new URLSearchParams(location.search),crossing=query.has('crossing'),overlook=query.has('overlook');
 
 const scene=new T.Scene(),camera=new T.PerspectiveCamera(54,1,.05,210);
 const renderer=new T.WebGLRenderer({antialias:true});
@@ -33,6 +34,11 @@ sun.castShadow=true;Object.assign(sun.shadow.camera,{left:-39,right:39,top:36,bo
 if(crossing){
  sun.position.set(-49,36,-51);sun.target.position.set(-42,0,-24);
  Object.assign(sun.shadow.camera,{left:-61,right:61,top:40,bottom:-42,far:113});
+ renderer.shadowMap.autoUpdate=false;renderer.shadowMap.needsUpdate=true;
+}
+if(overlook){
+ sun.position.set(-39,23,38);sun.target.position.set(-27,0,55);
+ Object.assign(sun.shadow.camera,{left:-34,right:34,top:32,bottom:-30,far:92});
  renderer.shadowMap.autoUpdate=false;renderer.shadowMap.needsUpdate=true;
 }
 sun.shadow.mapSize.set(2048,2048);sun.shadow.normalBias=.04;sun.shadow.bias=-.00015;scene.add(hemi,sun,sun.target);
@@ -165,7 +171,18 @@ function forest(src,rows){
   batch.castShadow=true;batch.receiveShadow=true;scene.add(batch);
  });
 }
-forest(donors[names[5]],treeRows[0]);forest(donors[names[6]],treeRows[1]);
+const overlookView=query.get('view')||'wing';
+function treeInPocket(x,z){return x< -15&&Math.abs(z-54)<18&&x> -51;}
+function farTreeRows(rows){return rows.filter(([x,y,z])=>!treeInPocket(x,z));}
+if(overlook&&!query.has('fulltrees')){
+ const near=(rows)=>rows.filter(([x,y,z])=>treeInPocket(x,z)&&Math.hypot(x+26,z-54)>7);
+ forest(donors[names[5]],near(treeRows[0]));forest(distantOak(),farTreeRows(treeRows[0]));
+ forest(donors[names[6]],treeRows[1].filter(([x,y,z])=>!treeInPocket(x,z)||Math.hypot(x+32,z-53)>7));
+}else{
+ forest(donors[names[5]],overlook?treeRows[0].filter(([x,y,z])=>!treeInPocket(x,z)||Math.hypot(x+26,z-54)>7):treeRows[0]);
+ forest(donors[names[6]],treeRows[1].filter(([x,y,z])=>!overlook||!treeInPocket(x,z)||Math.hypot(x+32,z-53)>7));
+}
+const overlookProof=overlook?buildOverlook({scene,paving:[pad],add}):null;
 for(const [i,row] of [[-19.2,13],[-22.5,24],[19.3,16],[20.5,26],[16.0,-7.0],[-9.8,-18],[9.4,-13],[18.8,6]].entries()){
  add(donors[names[7]],row[0],.108,row[1],seed(i*11)*6.28,.92+seed(i*13)*.4,true);
  add(donors[names[8]],row[0]+(row[0]>0?1:-1),.01,row[1]+1.5,seed(i*27)*6.28,.45+seed(i*13)*.4,true);
@@ -219,7 +236,7 @@ if(newRoute){
  crossingProof={basis,length,surfaceHits,checked,clearanceChecks,blocked,benches:newRoute.benchCount,
   trees:newRoute.treeCount,pathJoin:groundRay.intersectObjects(paving,false).length};
 }
-const view=query.get('view')??(crossing?'grove':'trail');
+const view=overlook?overlookView:query.get('view')??(crossing?'grove':'trail');
 const preset=views[view]??views.trail;
 let travel=.43;
 if(newRoute&&view==='grove'){
@@ -231,14 +248,19 @@ let pw=0,ph=0;
 function render(){
  camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();
  const phone=camera.aspect<.65,p=at(travel),d=tangent(travel);
- const shot=!newRoute?preset:view==='gatewalk'
+ const shot=overlook?(view==='terrace'
+  ?{from:phone?[-27.7,2.30,43.65]:[-24.8,2.30,43.65],to:[-30.4,1.53,49.73]}
+  :view==='runout'
+  ?{from:phone?[-36.45,3.27,58.0]:[-36.15,3.29,60.2],to:[-11,2.98,47]}
+  :{from:phone?[-20.22,2.18,46.87]:[-19.2,2.31,44.73],to:[-28.7,2.12,54.1]})
+  :!newRoute?preset:view==='gatewalk'
   ?{from:[-94,1.87,-17.62],to:[-81,4.40,-16.56]}
   :view==='rest'
   ?{from:phone?[-43.8,1.75,-24.20]:[-42.55,1.79,-25.0],to:[-46.50,.88,-20.35]}
   :view==='junction'
   ?{from:phone?[4.65,2.1,-39.52]:[1.57,2.03,-40.66],to:[7.2,1.35,-25.9]}
   :{from:[p.x,1.79,p.z],to:[p.x+d.x*12,1.72,p.z+d.z*12]};
- camera.fov=newRoute?(phone?69:56):54;camera.updateProjectionMatrix();
+ camera.fov=overlook?(phone?64:54):newRoute?(phone?69:56):54;camera.updateProjectionMatrix();
  camera.position.set(...shot.from);camera.lookAt(...shot.to);
  const [x,y,z]=shot.from;sky.position.set(x,0,z);
  if(pw!==innerWidth||ph!==innerHeight){pw=innerWidth;ph=innerHeight;renderer.setSize(pw,ph);}
@@ -248,5 +270,5 @@ window.addEventListener('resize',render);
 render();
 window.parkProof=()=>({view,lanes,wallSize:wallSize.toArray(),wallAxis,cellCount:cells.length,wayfinders:2,
  trailProbeCount:865,trailHits:hits,trailFixtureClearance:+clear.toFixed(3),maxTrailStep:+maximumGap.toFixed(4),
- crossingProof,camera:camera.position.toArray(),draws:renderer.info.render.calls,triangles:renderer.info.render.triangles});
+ crossingProof,overlookProof,camera:camera.position.toArray(),draws:renderer.info.render.calls,triangles:renderer.info.render.triangles});
 document.documentElement.dataset.ready='true';

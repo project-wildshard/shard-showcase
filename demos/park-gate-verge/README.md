@@ -22,3 +22,31 @@ node demos/park-gate-verge/capture-gate.mjs http://127.0.0.1:5357/demos/park-gat
 ```
 
 Automated checks cover the visual ground ribbon, fixture clearance, old verge overlap and nine scrubber positions. They do not test native gate traversal, terrain collision or real phone performance.
+
+## Copperwing Overlook (W5a art extension)
+
+Use `?overlook` for the new spectator pocket and `?overlook&view=terrace` or
+`?overlook&view=runout` to inspect the seats and look back toward the basin.
+This dressing extends the west shoulder of the existing concrete pad. It is
+editorial, not an archived spectator structure or native player route. The
+three 45 m run-ups, kicker toes, 2.4/3.6/4.8 m crests and both D7 walls retain
+their prior geometry and positions. The new stone apron connects visual grade
+without entering the ride lanes. The metalwork is patinated copper over
+laminated timber, visually distinct from the orange ride surfaces.
+
+- **WSC-MODULE-050**: Copperwing overlook canopy, edit `pavilion()` in
+  `overlook.mjs`. This is the full standalone roof, ribs, footings and lamps;
+  pivot is centered at grade.
+- **WSC-PROP-099**: Dry-set overlook terrace seat, edit `bleacher()` in
+  `overlook.mjs`. It includes the stone tiers, timber seats and inset enamel;
+  front faces local +X, grade is at Y=0.
+- The grading, dressing and path live in `buildOverlook()`; the distant oak
+  is local view dressing, not a new inventory row. The same cameras accept
+  `&fulltrees` to compare the original oak geometry with the distant proxy.
+
+Reuse the local Three/Chromium setup above. Bake and reimport the standalone
+assets with `node demos/park-gate-verge/bake-overlook.mjs "$URL?overlook"`.
+Capture and recheck both 1320 × 800 and emulated 402 × 874 with
+`node demos/park-gate-verge/capture-overlook.mjs "$URL" /tmp/overlook-check`.
+The proof covers visible art geometry and its effect on the nearby approach;
+it is not a frame-rate measurement, collision bake or physical iPhone test.

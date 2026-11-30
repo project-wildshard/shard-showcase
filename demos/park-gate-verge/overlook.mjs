@@ -131,6 +131,35 @@ export function buildOverlook({scene,paving,add}){
   const y=Math.max(0,(1-((x+42)/10.4)**2-((z-53)/7.96)**2))**1.58*2.83;
   for(let b=0;b<3;b++)rod(floor,flora[(i+b)%4],[x,y,z],[x+.18*seed(i*71+b),y+h*(.67+b*.14),z-.21+seed(i+b)*.38],.022,.002,4);
  }
+ // Dress foreground grade with seeded tussocks following the existing two berm surfaces.
+ const fern=['#35482e','#5f773d','#879153','#616f47'].map(c=>mat(c,.91));
+ const stalk=mat('#b6a171',.88),blossom=mat('#c08a70',.84),bud=mat('#dec2a1',.87);
+ for(let i=1;i<=215;i++){
+  const x=-34+seed(i*61)*16.5,z=43+seed(i*113)*19;
+  if(x< -24.2&&z>50.72&&z<58.55&&x> -32.6)continue;
+  if(x< -30.3&&x> -34.15&&Math.abs(z-46.5)<3.03)continue;
+  if(z>52.64&&z<55.96&&Math.abs(z-(54.2-.085*Math.min(22,(-15.8-x)/.524)))<1.38)continue;
+  const f1=1-((x+21)/7)**2-((z-40)/11)**2,f2=1-((x+32)/11)**2-((z-74)/12)**2;
+  // Those two hills use half-ellipsoid crowns in scene.mjs.
+  const hill=(f,c)=>f>0?Math.sqrt(f)*(.74+.37*Math.sin(c))*2.65+.016:0;
+  const y=Math.max(hill(f1,-21),hill(f2,-32),0);
+  if(y<.10&&x> -25)continue;
+  const H=.25+seed(i*37+9)*.51;
+  for(let k=0;k<6;k++){
+   const a=k*2.4+seed(i*97)*5.8,h=H*(.59+.39*seed(i*k+66)),w=.042+.020*seed(i+k*29);
+   const dx=Math.cos(a),dz=Math.sin(a);
+   const root=[x+dx*.1,y-.035,z+dz*.1],mid=[x+dx*h*.20,y+h*.65,z+dz*h*.20],tip=[x+dx*h*.49,y+h,z+dz*h*.49];
+   const m=fern[(i+k)%4];m.side=T.DoubleSide;
+   strip(floor,m,[[[root[0]+dz*w,root[1],root[2]-dx*w],[root[0]-dz*w,root[1],root[2]+dx*w]],[[mid[0]+dz*w*.6,mid[1],mid[2]-dx*w*.6],[mid[0]-dz*w*.6,mid[1],mid[2]+dx*w*.6]],[tip,tip]]);
+  }
+  if(i%7===0){
+   const end=[x+.14,y+H*1.26,z-.08];
+   rod(floor,stalk,[x,y-.02,z],end,.012,.006,4);
+   for(let k=0;k<4;k++){
+    const a=k*Math.PI*.5;const b=new T.Mesh(new T.IcosahedronGeometry(.048,0),k%3===0?bud:blossom);b.position.set(end[0]+Math.cos(a)*.039,end[1],end[2]+Math.sin(a)*.039);b.scale.set(1,.72,1);floor.add(b);
+   }
+  }
+ }
  const parts=[add(pavilion(),-27.96,.107,54.68),add(bleacher(),-31.20,.01,46.50)];
  // Freeze structural and floor geometry but preserve transforms for offline checks.
  scene.add(batch(floor));scene.updateMatrixWorld(true);floor.updateMatrixWorld(true);
