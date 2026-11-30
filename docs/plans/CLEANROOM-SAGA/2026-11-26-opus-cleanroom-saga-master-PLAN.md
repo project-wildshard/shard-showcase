@@ -7,8 +7,9 @@
 > counts its own. Jake answered the open decisions in a grill
 > (D30–D39 in `docs/decisions.md`). Where it stands:
 > - phase 1: the eight starter packs are done, with no concept art
->   (D40: text prompts only). Signal Dunes, Nalati, Sky Reach and
->   Driftwood have Fable builds, none audited yet (2026-11-29);
+>   (D40: text prompts only). Six rooms have a V1 a bot plays to the
+>   final boss; Mossgate and Brasscap are still building. None is
+>   phone-played, audited or called done (2026-11-30);
 > - phase 2: the format docs site is live at `format.wildshard.io`
 >   (shard-format `661430f`–`f47ccda`), deployed by hand. Jake,
 >   2026-11-29: *"format site is fine for now"*;

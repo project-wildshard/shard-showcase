@@ -153,6 +153,21 @@ Read in this order:
 
 ## Rows
 
+Each row's full brief is in its section below.
+
+| Row  | Work                                | State                       |
+|------|-------------------------------------|-----------------------------|
+| CM1  | The shared kit, spec and checker    | done `24d1acd`              |
+| CM2  | Nalati                              | done `029ef24`–`62b9bfe`    |
+| CM3  | Sky Reach                           | held for Jake's go          |
+| CM4  | Signal Dunes                        | held for Jake's go          |
+| CM5  | Pine Hollow                         | held for Jake's go          |
+| CM6  | Nine Dragon                         | held for Jake's go          |
+| CM7  | Driftwood                           | held for Jake's go          |
+| CM8  | Mossgate                            | held: Fable still building  |
+| CM9  | Brasscap                            | held: Fable still building  |
+| CM10 | The index, one line per landed room | open: grows with each room  |
+
 ### CM1 The shared kit, spec and checker (here)
 
 **Done** 2026-11-30, `24d1acd`: [PARITY.md](support/media/PARITY.md)

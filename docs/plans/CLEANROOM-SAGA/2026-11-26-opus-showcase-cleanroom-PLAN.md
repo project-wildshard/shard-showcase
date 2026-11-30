@@ -2,12 +2,13 @@
 
 > Written by: Claude
 
-> **State:** in progress, 2026-11-29: CR4 is dropped (D40: no concept
-> art, the clean rooms are text prompts only). CR1, CR2 and CR5 hold
-> for Jake's go; CR3 follows CR2. Ask: A18 (the
-> prompt itself was A16).
-> The re-look came out of the saga grill (D36), and D40 made it
-> words only.
+> **State:** held, 2026-11-30: no row has moved since 11-29. CR1,
+> CR2 and CR5 wait for Jake's go; CR3 follows CR2. CR4 is dropped
+> (D40: text prompts only). Cratefall itself is idle at `3afcd88`
+> since 11-26 and live on GitHub Pages. CR5 no longer waits on the
+> Signal Dunes pilot: six zone rooms reached V1 side by side, so when
+> the restyle runs is Jake's call. Ask: A18 (the prompt itself was
+> A16).
 
 Saga: [cleanroom saga](2026-11-26-opus-cleanroom-saga-master-PLAN.md),
 phase 0. It serves the
@@ -15,6 +16,8 @@ phase 0. It serves the
 [cleanroom-research.md](support/cleanroom-research.md).
 Surveyed 2026-11-26 against this repo at `a601dfb` and the clean room
 (`~/projects/game-demos/showcase-zone-clean-room`) at `3afcd88`.
+Re-audited 2026-11-30: the room is still at `3afcd88`, level with
+`origin`, and the live URL answers.
 
 ## Why
 
@@ -88,7 +91,11 @@ times, and the clean room's `docs/AAA-PLAN.md`):
 - **What it left behind:** 25 golden frames (start, now and painted
   target), a media library (`docs/media/`, 182 stills and 18 clips), a
   trailer, and a state page. None of it has been checked on a real
-  phone.
+  phone: `docs/PLAYTEST.md` was played in a phone-sized browser.
+- **Since then:** the media library was shot at `851f7c8`, about two
+  hours before `3afcd88`. It is now the reference package for every
+  zone room (the [media plan](2026-11-30-opus-cleanroom-media-PLAN.md)),
+  and the shared checker passes on it.
 
 ## Rows
 
@@ -168,8 +175,9 @@ palette and style are not.
   Kitchen Sink's orange-and-grey style (19ab), keep the gameplay, and
   apply the camera rule (D35: a drawn ranged weapon goes first
   person). Done when the brief sits in Cratefall's repo, uncommitted,
-  for Jake. It runs after the Signal
-  Dunes pilot (D33).
+  for Jake. It was to run after the
+  Signal Dunes pilot (D33); the zone rooms ran side by side instead,
+  so Jake picks when.
 
 ## Seams
 
@@ -177,9 +185,12 @@ palette and style are not.
   `support/cleanroom-targets/`. It edits one row in the Kitchen Sink
   plan's §5 and §6, one line in its STATE.md, and appends rows to
   its OPEN-QUESTIONS.md.
-- **Other agents:** `t14` is working on plan archiving on `main`.
-  That touches `docs/plans/` but not the Kitchen Sink files. Work is on
-  `main` only (D29).
+- **Other agents:** check `hc ls` before editing the Kitchen Sink
+  files. On 2026-11-30 no agent was on them. Work is on `main` only
+  (D29).
+- **Media plan:** Cratefall's `docs/media/` is the reference every
+  zone room's package is checked against. CR1's frames come from it,
+  so CR1 never edits it.
 - **Clean room:** a separate repo with its own session. Jake runs its
   restyle himself (D34). CR5 only drops a text brief into its repo.
 
