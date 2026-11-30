@@ -1,0 +1,27 @@
+{
+  "scope": "Standalone and exact browser reimports; no level transforms, donors or navigation.",
+  "models": [
+    {
+      "file": "wsc-module-062-field-boundary.glb",
+      "size": [
+        4.15253,
+        0.88546,
+        0.92485
+      ],
+      "triangles": 2632,
+      "bytes": 207404,
+      "sha256": "7170f0779cb0793ea2719e14f65a67c8116a9c516af13f2ed69c85aaa06c454e"
+    },
+    {
+      "file": "wsc-prop-111-windthorn.glb",
+      "size": [
+        4.93533,
+        4.72122,
+        4.21745
+      ],
+      "triangles": 19696,
+      "bytes": 636548,
+      "sha256": "4660426a2d2152df667962f1f054b14c787fe2beda3aecc02b3ea1b5128c1384"
+    }
+  ]
+}

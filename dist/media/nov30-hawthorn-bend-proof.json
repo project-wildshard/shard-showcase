@@ -1,0 +1,208 @@
+{
+  "scope": "Extracted W08 pole and candidate perch. Static art, deck, path and sightline geometry probes; not native grapple, collision or phone testing.",
+  "pins": {
+    "w08-hook-one-pinned.glb": "9fa87e6ed8b085f29931815515938ae6147d6fdd8f18846c7a54aa72afecc332",
+    "../../public/assets/wildshard-art/w7a-pole-one-perch.glb": "3b50f9befceb6b32e06d6fad638259fa6f6d54adcbe050b1ed7b313140f9a85a",
+    "../../project/layouts/w7a-pole-one-perch-proof.json": "798c79fb17519778dfc98e5902d4a5f31c849df7ebae63af84dc9397bcf1d242"
+  },
+  "frames": {
+    "path-desktop": {
+      "viewport": [
+        1320,
+        800
+      ],
+      "view": "path",
+      "anchor": [
+        -150,
+        12,
+        -44
+      ],
+      "start": [
+        -142,
+        -22
+      ],
+      "deck": {
+        "x": -151,
+        "y": 4.4,
+        "z": -46.62,
+        "width": 3.4,
+        "length": 2.24
+      },
+      "deckPass": 63,
+      "deckSamples": 63,
+      "floor": 468,
+      "clear": 468,
+      "blocked": [],
+      "paths": 468,
+      "sights": 25,
+      "sightSamples": 25,
+      "draws": 316,
+      "triangles": 367912
+    },
+    "path-portrait": {
+      "viewport": [
+        402,
+        874
+      ],
+      "view": "path",
+      "anchor": [
+        -150,
+        12,
+        -44
+      ],
+      "start": [
+        -142,
+        -22
+      ],
+      "deck": {
+        "x": -151,
+        "y": 4.4,
+        "z": -46.62,
+        "width": 3.4,
+        "length": 2.24
+      },
+      "deckPass": 63,
+      "deckSamples": 63,
+      "floor": 468,
+      "clear": 468,
+      "blocked": [],
+      "paths": 468,
+      "sights": 25,
+      "sightSamples": 25,
+      "draws": 289,
+      "triangles": 325228
+    },
+    "perch-desktop": {
+      "viewport": [
+        1320,
+        800
+      ],
+      "view": "perch",
+      "anchor": [
+        -150,
+        12,
+        -44
+      ],
+      "start": [
+        -142,
+        -22
+      ],
+      "deck": {
+        "x": -151,
+        "y": 4.4,
+        "z": -46.62,
+        "width": 3.4,
+        "length": 2.24
+      },
+      "deckPass": 63,
+      "deckSamples": 63,
+      "floor": 468,
+      "clear": 468,
+      "blocked": [],
+      "paths": 468,
+      "sights": 25,
+      "sightSamples": 25,
+      "draws": 244,
+      "triangles": 275628
+    },
+    "perch-portrait": {
+      "viewport": [
+        402,
+        874
+      ],
+      "view": "perch",
+      "anchor": [
+        -150,
+        12,
+        -44
+      ],
+      "start": [
+        -142,
+        -22
+      ],
+      "deck": {
+        "x": -151,
+        "y": 4.4,
+        "z": -46.62,
+        "width": 3.4,
+        "length": 2.24
+      },
+      "deckPass": 63,
+      "deckSamples": 63,
+      "floor": 468,
+      "clear": 468,
+      "blocked": [],
+      "paths": 468,
+      "sights": 25,
+      "sightSamples": 25,
+      "draws": 220,
+      "triangles": 233944
+    },
+    "thorn-desktop": {
+      "viewport": [
+        1320,
+        800
+      ],
+      "view": "thorn",
+      "anchor": [
+        -150,
+        12,
+        -44
+      ],
+      "start": [
+        -142,
+        -22
+      ],
+      "deck": {
+        "x": -151,
+        "y": 4.4,
+        "z": -46.62,
+        "width": 3.4,
+        "length": 2.24
+      },
+      "deckPass": 63,
+      "deckSamples": 63,
+      "floor": 468,
+      "clear": 468,
+      "blocked": [],
+      "paths": 468,
+      "sights": 25,
+      "sightSamples": 25,
+      "draws": 268,
+      "triangles": 300928
+    },
+    "thorn-portrait": {
+      "viewport": [
+        402,
+        874
+      ],
+      "view": "thorn",
+      "anchor": [
+        -150,
+        12,
+        -44
+      ],
+      "start": [
+        -142,
+        -22
+      ],
+      "deck": {
+        "x": -151,
+        "y": 4.4,
+        "z": -46.62,
+        "width": 3.4,
+        "length": 2.24
+      },
+      "deckPass": 63,
+      "deckSamples": 63,
+      "floor": 468,
+      "clear": 468,
+      "blocked": [],
+      "paths": 468,
+      "sights": 25,
+      "sightSamples": 25,
+      "draws": 268,
+      "triangles": 300928
+    }
+  }
+}
