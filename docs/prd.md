@@ -5,7 +5,7 @@ A15); Jake: "its the whole purpose of the repo".
 
 Living doc: **what** this repo is for and **why**. How it is built is
 `docs/design.md`; decisions are `docs/decisions.md`; the plan is
-`docs/plans/2026-10-20-opus-kitchen-sink-PLAN.md`. Requirement ids (`R-1`) are stable: cite
+`docs/plans/KITCHEN-SINK-SAGA/2026-10-20-opus-kitchen-sink-PLAN.md`. Requirement ids (`R-1`) are stable: cite
 them from plans, commits and tests.
 
 ## One line
@@ -36,7 +36,7 @@ from data, and plays like an MMO zone from level 1 to 20.
 In vertical play slices, west half first (Jake, 2026-11-03): each slice
 does only the engine work its piece needs, builds that piece, and
 migrates every other shard it touches. The slices are in
-`docs/plans/kitchen-sink-v2/slices/`. Nothing is built until Jake says
+`docs/plans/KITCHEN-SINK-SAGA/slices/`. Nothing is built until Jake says
 "build it".
 
 ## Not this repo

@@ -7,7 +7,7 @@
 > anything they open up, so its phase 1 to 3 plans can be written.
 > Settled answers are promoted to D-decisions in `docs/decisions.md`.
 
-Plan and research live in `docs/plans/cleanroom-saga/`: the master
+Plan and research live in `docs/plans/CLEANROOM-SAGA/`: the master
 plan `2026-11-26-opus-cleanroom-saga-master-PLAN.md` and
 `support/cleanroom-research.md`.
 
@@ -166,7 +166,7 @@ plan `2026-11-26-opus-cleanroom-saga-master-PLAN.md` and
     WASM-HOST, HOST-AUDIT, Procedural RPG lessons, plus
     PROTOTYPE-TO-MMO.
   - **How they come in:** *"Move them here now"*: git-move them into
-    `docs/plans/cleanroom-saga/` and leave a pointer in meta.
+    `docs/plans/CLEANROOM-SAGA/` and leave a pointer in meta.
   - **Restyle:** a restyle pass on Cratefall (recommended): keep its
     gameplay; change palette, materials and lighting, and take the
     neon out, against the new concept art.

@@ -147,7 +147,7 @@ is Nine Dragon.
 ## Seams
 
 - **The Kitchen Sink**
-  ([plan](../2026-10-20-opus-kitchen-sink-PLAN.md)) stays the
+  ([plan](../KITCHEN-SINK-SAGA/2026-10-20-opus-kitchen-sink-PLAN.md)) stays the
   Showcase's build plan. Its look stays its own style (19ab), set in
   words with no concept art (D40). Phase 3 reuses its
   slices, and CR2 decides which side's design wins, item by item.

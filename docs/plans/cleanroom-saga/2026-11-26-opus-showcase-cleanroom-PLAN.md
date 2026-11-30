@@ -11,7 +11,7 @@
 
 Saga: [cleanroom saga](2026-11-26-opus-cleanroom-saga-master-PLAN.md),
 phase 0. It serves the
-[Kitchen Sink](../2026-10-20-opus-kitchen-sink-PLAN.md). Research:
+[Kitchen Sink](../KITCHEN-SINK-SAGA/2026-10-20-opus-kitchen-sink-PLAN.md). Research:
 [cleanroom-research.md](support/cleanroom-research.md).
 Surveyed 2026-11-26 against this repo at `a601dfb` and the clean room
 (`~/projects/game-demos/showcase-zone-clean-room`) at `3afcd88`.
@@ -135,7 +135,7 @@ palette and style are not.
   - **Cratefall overwrites:** the plan changes to match.
   - **Kitchen Sink comes back:** the plan's design stays.
   - **Ask:** it becomes a row with a recommendation in
-    [OPEN-QUESTIONS](../kitchen-sink-v2/OPEN-QUESTIONS.md).
+    [OPEN-QUESTIONS](../KITCHEN-SINK-SAGA/OPEN-QUESTIONS.md).
 
   The calls Jake has already made are recorded as decided: third
   person, the dodge roll, names don't matter, and status effects are
@@ -143,7 +143,7 @@ palette and style are not.
   in OPEN-QUESTIONS.
 - [ ] **CR3 Wire it into the parent.** Add a row for this plan to
   the Kitchen Sink plan's §5. Add Cratefall live and its state page to
-  §6. Add one line to `kitchen-sink-v2/STATE.md`: the shard's quality
+  §6. Add one line to `KITCHEN-SINK-SAGA/STATE.md`: the shard's quality
   bar is the CR1 frames, and its style stays its own. Done when the
   three links resolve.
 - [x] ~~**CR4 Brasswick concept art.**~~ Dropped by D40; Jake,

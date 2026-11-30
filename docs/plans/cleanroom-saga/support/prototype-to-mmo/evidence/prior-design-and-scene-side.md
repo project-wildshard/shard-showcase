@@ -140,7 +140,7 @@ These are verified in code under `wildshard/shard-format/src/format/` (391 modul
 
 ## 4. The showcase plans
 
-[doc] `shard-showcase/docs/plans/KITCHEN-SINK.md` plus `kitchen-sink-v2/`. The goal is "every engine feature in one place, authored with **0 % custom TypeScript**… Shared hosts, data rows and AssemblyScript only. A feature that can't be built that way becomes a Wave 1 host row."
+[doc] `shard-showcase/docs/plans/KITCHEN-SINK.md` plus `KITCHEN-SINK-SAGA/`. The goal is "every engine feature in one place, authored with **0 % custom TypeScript**… Shared hosts, data rows and AssemblyScript only. A feature that can't be built that way becomes a Wave 1 host row."
 
 **Contents.**
 - A town hub with level-tier quest givers, shops, a stable hand and a kill-contract board.

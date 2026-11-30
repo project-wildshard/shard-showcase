@@ -298,7 +298,7 @@ There are three routes:
 
 **A host** is shared engine code that shards drive with data (engine
 `docs/HOST-BAR.md`; register `engine/lint/host-register.json`, 416
-rows). Birthing a new one takes 11 steps (`kitchen-sink-v2/slices/
+rows). Birthing a new one takes 11 steps (`KITCHEN-SINK-SAGA/slices/
 IMPACT.md` §3): a format schema, routing, generated types, the engine
 host, an SDK facade, shared AssemblyScript, the bake, the register,
 tests, docs, and migrating every user. Across repos that means a
@@ -407,7 +407,7 @@ finishers and weak points, simulated adventurers, the landscape HUD,
 synth audio, and the Tally Book and Overtime endgame.
 
 The Kitchen Sink slices still name singleplayer-era paths, and
-re-baselining them is open row MR1 in `kitchen-sink-v2/STATE.md`.
+re-baselining them is open row MR1 in `KITCHEN-SINK-SAGA/STATE.md`.
 
 ## 5. Clean rooms of the other eight zones
 
@@ -514,7 +514,7 @@ re-baselining them is open row MR1 in `kitchen-sink-v2/STATE.md`.
   - A16 and A19;
   - `project/journal/2026-11-25-fable-one-shot-prompt.md`;
   - the commits `efa2105` to `34ba249`;
-  - the Kitchen Sink plan and `kitchen-sink-v2/slices/IMPACT.md`;
+  - the Kitchen Sink plan and `KITCHEN-SINK-SAGA/slices/IMPACT.md`;
   - `docs/GUIDE.md`.
 - **The clean room:** `README.md`, `ZONE-DESCRIPTION.md`,
   `docs/AAA-PLAN.md`, `docs/media/`, and the session transcript
