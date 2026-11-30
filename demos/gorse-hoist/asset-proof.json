@@ -1,0 +1,27 @@
+{
+  "scope": "Standalone and exact browser reimports; no level transforms, donors or navigation.",
+  "models": [
+    {
+      "file": "wsc-module-054-gorse-winding-head.glb",
+      "size": [
+        2.68,
+        0.94252,
+        0.692
+      ],
+      "triangles": 10016,
+      "bytes": 297612,
+      "sha256": "168b4021ad620d7140a8d2078c8f7651cdb97bc85023fb02eb900af10c342159"
+    },
+    {
+      "file": "wsc-prop-103-ridge-wind-pennant.glb",
+      "size": [
+        1.942,
+        2.205,
+        0.3934
+      ],
+      "triangles": 760,
+      "bytes": 29468,
+      "sha256": "3c0bc139d5fe692ed1a60fc9d4606f871825ba4ade6bcb9578203b7b3ecb03c2"
+    }
+  ]
+}
