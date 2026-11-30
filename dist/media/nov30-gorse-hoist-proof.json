@@ -1,0 +1,298 @@
+{
+  "scope": "Static W6a art study at lower and upper pose. Deck surfaces and added fixture clearance only; no motion, motor, or physical device.",
+  "pins": {
+    "public/assets/wildshard-art/wsc-kit-002-station4-spinner.glb": "d6eada249cb5b79d4e24de992678f063560f41fc7fa4cfc5892d8d7ee9a4a5e5",
+    "public/assets/wildshard-art/w6a-spinner-lift-lip.glb": "2e0d5e768d1f6b6dce24d6d27bceaf6ff223f4eae5b77c3f503f13e6d1ce3dda",
+    "scripts/blender/west-movers-roof/movers.py": "2b5a6983fde90b9374414559fe51603aa939eaa46df42de913d012eda9e2df15"
+  },
+  "frames": {
+    "approach-desktop": {
+      "viewport": [
+        1320,
+        800
+      ],
+      "view": "approach",
+      "cageY": 6,
+      "samples": 390,
+      "hits": 390,
+      "worst": 0.004000186920166016,
+      "clear": 75,
+      "clearCount": 75,
+      "headroom": 2.1999999999999993,
+      "receiverCenter": [
+        -164,
+        17.7,
+        -103
+      ],
+      "cageTrack": [
+        [
+          -157,
+          6,
+          -103
+        ],
+        [
+          -157,
+          6.3,
+          -103
+        ],
+        [
+          -157,
+          12,
+          -103
+        ],
+        [
+          -157,
+          17.7,
+          -103
+        ],
+        [
+          -157,
+          18,
+          -103
+        ]
+      ],
+      "draws": 110,
+      "triangles": 112448
+    },
+    "approach-portrait": {
+      "viewport": [
+        402,
+        874
+      ],
+      "view": "approach",
+      "cageY": 6,
+      "samples": 390,
+      "hits": 390,
+      "worst": 0.004000186920166016,
+      "clear": 75,
+      "clearCount": 75,
+      "headroom": 2.1999999999999993,
+      "receiverCenter": [
+        -164,
+        17.7,
+        -103
+      ],
+      "cageTrack": [
+        [
+          -157,
+          6,
+          -103
+        ],
+        [
+          -157,
+          6.3,
+          -103
+        ],
+        [
+          -157,
+          12,
+          -103
+        ],
+        [
+          -157,
+          17.7,
+          -103
+        ],
+        [
+          -157,
+          18,
+          -103
+        ]
+      ],
+      "draws": 110,
+      "triangles": 112448
+    },
+    "summit-desktop": {
+      "viewport": [
+        1320,
+        800
+      ],
+      "view": "summit",
+      "cageY": 18,
+      "samples": 390,
+      "hits": 390,
+      "worst": 0.0039997100830078125,
+      "clear": 75,
+      "clearCount": 75,
+      "headroom": 2.1999999999999993,
+      "receiverCenter": [
+        -164,
+        17.7,
+        -103
+      ],
+      "cageTrack": [
+        [
+          -157,
+          6,
+          -103
+        ],
+        [
+          -157,
+          6.3,
+          -103
+        ],
+        [
+          -157,
+          12,
+          -103
+        ],
+        [
+          -157,
+          17.7,
+          -103
+        ],
+        [
+          -157,
+          18,
+          -103
+        ]
+      ],
+      "draws": 86,
+      "triangles": 99724
+    },
+    "summit-portrait": {
+      "viewport": [
+        402,
+        874
+      ],
+      "view": "summit",
+      "cageY": 18,
+      "samples": 390,
+      "hits": 390,
+      "worst": 0.0039997100830078125,
+      "clear": 75,
+      "clearCount": 75,
+      "headroom": 2.1999999999999993,
+      "receiverCenter": [
+        -164,
+        17.7,
+        -103
+      ],
+      "cageTrack": [
+        [
+          -157,
+          6,
+          -103
+        ],
+        [
+          -157,
+          6.3,
+          -103
+        ],
+        [
+          -157,
+          12,
+          -103
+        ],
+        [
+          -157,
+          17.7,
+          -103
+        ],
+        [
+          -157,
+          18,
+          -103
+        ]
+      ],
+      "draws": 80,
+      "triangles": 98964
+    },
+    "detail-desktop": {
+      "viewport": [
+        1320,
+        800
+      ],
+      "view": "detail",
+      "cageY": 18,
+      "samples": 390,
+      "hits": 390,
+      "worst": 0.0039997100830078125,
+      "clear": 75,
+      "clearCount": 75,
+      "headroom": 2.1999999999999993,
+      "receiverCenter": [
+        -164,
+        17.7,
+        -103
+      ],
+      "cageTrack": [
+        [
+          -157,
+          6,
+          -103
+        ],
+        [
+          -157,
+          6.3,
+          -103
+        ],
+        [
+          -157,
+          12,
+          -103
+        ],
+        [
+          -157,
+          17.7,
+          -103
+        ],
+        [
+          -157,
+          18,
+          -103
+        ]
+      ],
+      "draws": 81,
+      "triangles": 93564
+    },
+    "detail-portrait": {
+      "viewport": [
+        402,
+        874
+      ],
+      "view": "detail",
+      "cageY": 18,
+      "samples": 390,
+      "hits": 390,
+      "worst": 0.0039997100830078125,
+      "clear": 75,
+      "clearCount": 75,
+      "headroom": 2.1999999999999993,
+      "receiverCenter": [
+        -164,
+        17.7,
+        -103
+      ],
+      "cageTrack": [
+        [
+          -157,
+          6,
+          -103
+        ],
+        [
+          -157,
+          6.3,
+          -103
+        ],
+        [
+          -157,
+          12,
+          -103
+        ],
+        [
+          -157,
+          17.7,
+          -103
+        ],
+        [
+          -157,
+          18,
+          -103
+        ]
+      ],
+      "draws": 82,
+      "triangles": 93608
+    }
+  }
+}
