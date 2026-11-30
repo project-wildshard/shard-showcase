@@ -1,0 +1,27 @@
+{
+  "scope": "Standalone and exact browser reimports; no level transforms, donors or navigation.",
+  "models": [
+    {
+      "file": "wsc-module-053-copper-relay-inset.glb",
+      "size": [
+        2.92,
+        2.46,
+        0.44185
+      ],
+      "triangles": 4880,
+      "bytes": 163084,
+      "sha256": "cab6d6faa6cd0187346d1f758d0d9afd1a1214f225c2c4da0f7b1759e002af96"
+    },
+    {
+      "file": "wsc-prop-102-vault-prism-lantern.glb",
+      "size": [
+        0.49,
+        0.97,
+        0.688
+      ],
+      "triangles": 4596,
+      "bytes": 123796,
+      "sha256": "ac0ea8da513702b146c3ab76eecf93fac020ca6d7cc041ae9f600338f9316a1c"
+    }
+  ]
+}
