@@ -3,8 +3,10 @@ import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
 import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
 import {batch,box,mat,pipe,rod,rookSign,seed,shopMarquee} from './kit.mjs';
 
-const scene=new T.Scene(),camera=new T.PerspectiveCamera(58,1,.035,85);
-scene.background=new T.Color('#80aaba');scene.fog=new T.Fog('#afbfba',28,69);
+import {buildWest,plan,positionAt} from './west-stitch.mjs';
+const query=new URLSearchParams(location.search), town=query.has('town');
+const scene=new T.Scene(),camera=new T.PerspectiveCamera(58,1,.035,town?280:85);
+scene.background=new T.Color('#80aaba');scene.fog=new T.Fog('#afbfba',town?43:28,town?105:69);
 const r=new T.WebGLRenderer({antialias:true});r.toneMapping=T.ACESFilmicToneMapping;r.toneMappingExposure=1.07;
 r.shadowMap.enabled=true;r.shadowMap.type=T.PCFShadowMap;
 r.setPixelRatio(Math.min(1.5,devicePixelRatio));document.body.append(r.domElement);
@@ -14,9 +16,14 @@ const sun=new T.DirectionalLight('#ffe1b5',2.85);
 sun.position.set(-11,16,9);sun.target.position.set(-.3,1,-2);
 sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);
 Object.assign(sun.shadow.camera,{left:-23,right:23,top:17,bottom:-17,near:.5,far:43});
+if(town){
+ sun.position.set(-1,36,27);sun.target.position.set(12,2,-1);
+ Object.assign(sun.shadow.camera,{left:-41,right:40,top:32,bottom:-31,far:100});
+ sun.shadow.mapSize.set(3072,3072);
+}
 sun.shadow.normalBias=.033;scene.add(sun,sun.target,new T.HemisphereLight('#bde9ff','#b79769',.88));
 // Frozen weather gradient and soft fair-weather cloud shapes in world space; no image dependency.
-const sky=new T.Mesh(new T.SphereGeometry(71,40,22),new T.ShaderMaterial({
+const sky=new T.Mesh(new T.SphereGeometry(town?170:71,40,22),new T.ShaderMaterial({
  side:T.BackSide,depthWrite:false,fog:false,uniforms:{
   horizon:{value:new T.Color('#d2ddd6')},zenith:{value:new T.Color('#628eac')},cloud:{value:new T.Color('#f5eadc')}
  },
@@ -82,6 +89,7 @@ function label(text,sub,g,w,h,x,y,z,color,ground){
  const o=new T.Mesh(new T.PlaneGeometry(w,h),new T.MeshStandardMaterial({map:t,roughness:.89}));
  o.position.set(x,y,z);g.add(o);
 }
+if(!town){
 tile(floor,stone,-2,-.242,0,56,.37,28);
 for(let i=0;i<66;i++){
  const x=-28.1+i*.786;
@@ -99,7 +107,7 @@ for(const s of [-1,1]){
   for(let j=-2;j<=2;j++)tile(floor,dark,x+j*.071,.075,s*2.83,.026,.018,.194);
  }
 }
-const paved=batch(floor);scene.add(paved);
+}
 const assets=['wsc-arch-006-shop-interior-kit','w2b-rook-forge-tray','w2b-stock-wall','wsc-prop-006-west-flower-tub','w0b-closed-front-14m','town-gate-merchant-house','wsc-prop-021-timber-barrel','wsc-prop-012-deciduous-tree-far','wsc-prop-046-conifer-tree-far','wsc-gear-001-sword','wsc-gear-003-bow','wsc-gear-002-spear'];
 const loader=new GLTFLoader();
 const [oak,forge,stock,flowers,closed,house,barrel,tree,pine,sword,bow,spear]=await Promise.all(assets.map(async name=>(await loader.loadAsync('../../public/assets/wildshard-art/'+name+'.glb')).scene));
@@ -168,6 +176,38 @@ function buildShop(side){
   roof.rotation.x=-.23;
   if(j%3===0)tile(detail,walnut,x,h-.18,.107,.067,.23,.306);
  }
+ // New silhouette for the stitched overhead view. Original street presets
+ // keep their existing frontage-only geometry.
+ if(town){
+  const panel=rook?verm:dark, seam=rook?antique:patina;
+  const localRoof=6.86, angle=.251;
+  for(const slope of [-1,1]){
+   const z=-7.13+slope*3.43;
+   const skin=tile(detail,panel,0,h+1.07,z,15.52,.136,localRoof+.38);
+   skin.rotation.x=slope*angle;
+   for(let i=0;i<27;i++){
+    const rib=tile(detail,i%3===0?seam:panel,-7.52+i*.58,h+1.155,z,.054,.061,localRoof+.39);
+    rib.rotation.x=slope*angle;
+   }
+   for(const e of [-1,1]){
+    const fascia=tile(detail,walnut,e*7.733,h+1.018,z,.134,.23,localRoof+.39);
+    fascia.rotation.x=slope*angle;
+   }
+  }
+  for(const e of [-1,1]){
+   const x=e*7.499;
+   const face=new T.BufferGeometry().setAttribute('position',new T.Float32BufferAttribute([
+    x,h+.035,-14.04,x,h+.035,-.220,x,h+1.91,-7.13
+   ],3)).setAttribute('uv',new T.Float32BufferAttribute([0,0,3.8,0,1.9,.7],2));
+   face.setIndex(e>0?[2,1,0]:[0,1,2]);face.computeVertexNormals();
+   detail.add(new T.Mesh(face,rook?ochre:teal));
+   rod(detail,walnut,[x,h+.12,-13.88],[x,h+1.90,-7.13],.05,.05,8);
+   rod(detail,walnut,[x,h+1.90,-7.13],[x,h+.12,-.38],.05,.05,8);
+  }
+  rod(detail,seam,[-7.80,h+2.01,-7.13],[7.80,h+2.01,-7.13],.114,.114,12);
+  tile(detail,rook?antique:patina,4.39,h+1.66,-9.55,.74,1.91,.62);
+  tile(detail,walnut,4.39,h+2.58,-9.55,.89,.18,.76);
+ }
  const fasciaY=rook?3.85:3.79;
  tile(detail,rook?antique:ink,0,fasciaY,.144,5.92,1.16,.090);
  label(rook?'TINKER ROOK':'OUTFITTER',rook?'UPGRADES  /  FORGE':'STOCK  /  TRADE',g,5.79,1.07,0,fasciaY,.201,rook?'#4b2a24':'#d8af73',rook?'#c38e5a':'#244644');
@@ -227,6 +267,7 @@ function instance(src,placements,cast=true){
   m.computeBoundingSphere();m.castShadow=cast;m.receiveShadow=true;scene.add(m);
  });
 }
+if(!town){
 const residences=[];
 for(const s of [-1,1])for(const [x,z] of [[-17.9,10.1],[12.75,10.1],[22.1,9.8],[31,8.9]]){
  residences.push([x,.056,s*z,s===-1?0:Math.PI]);
@@ -235,7 +276,9 @@ instance(house,residences);
 instance(tree,[[-10.3,0,-7.5,.2,.81],[7.95,0,-7.7,1.4,.9],[10.34,0,7.43,1.1,.86],[24.6,0,-5.65,1.17],[23.8,0,6.65,.1],[34.4,0,-3.1,1,.92],[39.4,0,4.9,.2,1.05]]);
 instance(pine,[[36,0,-7,0,1.2],[37,0,8,.8],[44,0,-2,.2],[43,0,7,1.76],[47,0,-9,1.2]],false);
 tile(all,stone,37.8,-.064,0,24,.12,27);
-tile(all,stone,-1.2,-.30,0,105,.28,75);
+tile(all,stone,-1.2,-.30,0,105,.28,75);}
+const west=town?await buildWest({scene,floor,tile,pavers,stone,loader,placeAligned,instance,house,tree}):null;
+const paved=batch(floor);scene.add(paved);
 
 // Existing closed-shop module (canonical lot behind each active shop).
 for(const s of [-1,1])placeAligned(closed,-17.88,.056,s*6.15,s===-1?0:Math.PI);
@@ -274,18 +317,51 @@ const views={
  rook:{from:[4.23,1.76,-.07],to:[.96,2.80,-5.56]},
  outfitter:{from:[-4.44,1.70,-.83],to:[-.90,2.62,5.58]},
 };
-const view=new URLSearchParams(location.search).get('view')??'street',preset=views[view]??views.street;
+const view=query.get('view')??'street',preset=views[view]??views.street;
+let fraction=.12, traversal=null;
+if(west){
+ const hud=document.createElement('label');hud.id='west-controls';
+ hud.innerHTML='<span>Main Street to Brasswick</span><input aria-label="Walk from the shops to the plaza" type="range" min="0" max="1000" value="120">';
+ document.body.append(hud);
+ hud.querySelector('input').addEventListener('input',e=>{fraction=e.target.valueAsNumber/1000;render();});
+ let floorCount=0,floorHits=0,clearanceChecks=0,blockedRays=0;
+ const across=new T.Vector3(0,0,1);
+ for(let i=0;i<=80;i++){
+  const {x,z}=positionAt(i/80);
+  for(let j=-3;j<=3;j++){
+   probes.set(new T.Vector3(x,1.4,z+j*.26),down);
+   floorCount++;
+   const hit=probes.intersectObject(paved,true)[0];
+   if(hit&&hit.point.y>=-.005&&hit.point.y<.10)floorHits++;
+  }
+  for(const y of [.22,.93,1.72]){
+   probes.set(new T.Vector3(x,y,z-.9),across);
+   probes.far=1.8;clearanceChecks++;
+   if(probes.intersectObjects([...blocked,...roots,...west.obstacles],true).length)blockedRays++;
+   probes.far=Infinity;
+  }
+ }
+ traversal={length:positionAt(0).length,floorCount,floorHits,clearanceChecks,blockedRays};
+}
+
 function render(){
  camera.aspect=innerWidth/innerHeight;
  const portrait=camera.aspect<.65;
  const phone=portrait&&view==='rook'?{from:[3.30,1.85,1.55],to:[.95,2.66,-5.22]}:portrait&&view==='outfitter'?{from:[-3.60,1.78,-1.44],to:[-.93,2.56,5.57]}:null;
- const shot=phone??preset;
- camera.fov=phone?70:58;camera.updateProjectionMatrix();
+ const p=positionAt(fraction);
+ const art=west?view==='square'
+  ?{from:portrait?[17.4,1.92,7.1]:[16.05,2.05,6.2],to:[28.1,5.66,-3.9]}
+  :view==='overview'
+  ?{from:portrait?[-18,37,47]:[-22,34,45],to:portrait?[15,3,-.2]:[13.5,3.1,-.4]}
+  :{from:[p.x,1.753,p.z],to:[31.5,6.35,-1.1]}:null;
+ const shot=art??phone??preset;
+ camera.fov=west?(portrait?72:57):phone?70:58;camera.updateProjectionMatrix();
  camera.position.set(...shot.from);camera.lookAt(...shot.to);
  r.setSize(innerWidth,innerHeight);r.render(scene,camera);
 }
 window.addEventListener('resize',render);render();
 window.galleryProof=()=>({view,total,hits,min,max,fixtureCenterlineSetback:clearance,counterCenter,
  shopLotsWorld:[[-72,-57,-20,-6],[-72,-57,6,20]],reservedKeeperPointsWorld:[[-64,-3.5],[-64,3.5]],
+ town:!!west,traversal,plan:west?plan:null,obeliskHeight:west?.height,hiddenWater:west?.hidden,routeCamera:west?camera.position.toArray():null,
  draws:r.info.render.calls,triangles:r.info.render.triangles});
 document.documentElement.dataset.ready='true';

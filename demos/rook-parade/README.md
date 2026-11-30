@@ -15,3 +15,18 @@ node demos/rook-parade/capture.mjs http://127.0.0.1:5357/demos/rook-parade/ /tmp
 ```
 
 Six desktop and portrait Chromium views sample visual fit. The checker measures the reserved central ground ribbon and cabinet/fixture setback; it does not run native traversal, shop logic or iPhone Safari.
+
+## Main Street to Brasswick Square
+
+Add `?town` for the separate stitched view; the original three Rook Parade presets still work without it. The camera slider follows the central 25 m approach from the two shops to the square. Try `?town&view=square` and `?town&view=overview` for the other views.
+
+The authored ground reconnects a nominal 72 × 12 m street and the archived 40 × 40 m plaza at world X −56. The obelisk uses the archived (−34, 0) position and the catalogue mesh; active shop lots and the stock counter keep their earlier placements. The basin offset, paving pattern, new market inlay, greenery and building backdrop are art direction, not additional archived positions. Animated-water source is reused from Brasswick Fountain Court; the captures hold its time fixed.
+
+**WSC-MODULE-049** is a 1.56 × 1.07 m flush market threshold with copper double chevrons. Its origin is the top reference plane; inset the foundation instead of placing the whole asset on the walking surface. It has editable geometry in `west-stitch.mjs` and a standalone GLB.
+
+```sh
+node demos/rook-parade/bake-west.mjs http://127.0.0.1:5357/demos/rook-parade/
+node demos/rook-parade/capture-west.mjs http://127.0.0.1:5357/demos/rook-parade/ /tmp/west-captures
+```
+
+The proof checks the camera route and visual frames in Chromium, not the full town plan, native collisions, physical iPhone, shops or gate traversal.

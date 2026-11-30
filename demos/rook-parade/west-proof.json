@@ -1,0 +1,675 @@
+{
+  "scope": "Connected West art route, not game collision or six-gate acceptance.",
+  "frames": {
+    "route-desktop": {
+      "viewport": [
+        1320,
+        800
+      ],
+      "view": "route",
+      "total": 729,
+      "hits": 729,
+      "min": 0.007000005804002285,
+      "max": 0.06300000101327918,
+      "fixtureCenterlineSetback": 4.12084610644755,
+      "counterCenter": [
+        -66.15,
+        0.056,
+        4.7
+      ],
+      "shopLotsWorld": [
+        [
+          -72,
+          -57,
+          -20,
+          -6
+        ],
+        [
+          -72,
+          -57,
+          6,
+          20
+        ]
+      ],
+      "reservedKeeperPointsWorld": [
+        [
+          -64,
+          -3.5
+        ],
+        [
+          -64,
+          3.5
+        ]
+      ],
+      "town": true,
+      "traversal": {
+        "length": 25.188303028912912,
+        "floorCount": 567,
+        "floorHits": 567,
+        "clearanceChecks": 243,
+        "blockedRays": 0
+      },
+      "plan": {
+        "street": [
+          -128,
+          -56
+        ],
+        "plaza": [
+          -56,
+          -16,
+          -20,
+          20
+        ],
+        "monument": [
+          -34,
+          0
+        ],
+        "fountain": [
+          -41.4,
+          -8.2
+        ],
+        "route": [
+          [
+            -67,
+            0
+          ],
+          [
+            -57,
+            0
+          ],
+          [
+            -49,
+            1.05
+          ],
+          [
+            -42,
+            2.35
+          ]
+        ]
+      },
+      "obeliskHeight": 22,
+      "hiddenWater": 1,
+      "routeCamera": [
+        0.022596363469553182,
+        1.753,
+        0
+      ],
+      "draws": 509,
+      "triangles": 1016516,
+      "scrubber": [
+        [
+          -3,
+          1.753,
+          0
+        ],
+        [
+          0.14853787861411405,
+          1.753,
+          0
+        ],
+        [
+          3.297075757228228,
+          1.753,
+          0
+        ],
+        [
+          6.445613635842342,
+          1.753,
+          0
+        ],
+        [
+          9.572091959923114,
+          1.753,
+          0.33758706973990926
+        ],
+        [
+          12.693856019565395,
+          1.753,
+          0.7473186025679585
+        ],
+        [
+          15.808786045272889,
+          1.753,
+          1.2002031226935355
+        ],
+        [
+          18.90439302263644,
+          1.753,
+          1.7751015613467676
+        ],
+        [
+          21.999999999999993,
+          1.753,
+          2.35
+        ]
+      ]
+    },
+    "route-portrait": {
+      "viewport": [
+        402,
+        874
+      ],
+      "view": "route",
+      "total": 729,
+      "hits": 729,
+      "min": 0.007000005804002285,
+      "max": 0.06300000101327918,
+      "fixtureCenterlineSetback": 4.12084610644755,
+      "counterCenter": [
+        -66.15,
+        0.056,
+        4.7
+      ],
+      "shopLotsWorld": [
+        [
+          -72,
+          -57,
+          -20,
+          -6
+        ],
+        [
+          -72,
+          -57,
+          6,
+          20
+        ]
+      ],
+      "reservedKeeperPointsWorld": [
+        [
+          -64,
+          -3.5
+        ],
+        [
+          -64,
+          3.5
+        ]
+      ],
+      "town": true,
+      "traversal": {
+        "length": 25.188303028912912,
+        "floorCount": 567,
+        "floorHits": 567,
+        "clearanceChecks": 243,
+        "blockedRays": 0
+      },
+      "plan": {
+        "street": [
+          -128,
+          -56
+        ],
+        "plaza": [
+          -56,
+          -16,
+          -20,
+          20
+        ],
+        "monument": [
+          -34,
+          0
+        ],
+        "fountain": [
+          -41.4,
+          -8.2
+        ],
+        "route": [
+          [
+            -67,
+            0
+          ],
+          [
+            -57,
+            0
+          ],
+          [
+            -49,
+            1.05
+          ],
+          [
+            -42,
+            2.35
+          ]
+        ]
+      },
+      "obeliskHeight": 22,
+      "hiddenWater": 1,
+      "routeCamera": [
+        0.022596363469553182,
+        1.753,
+        0
+      ],
+      "draws": 438,
+      "triangles": 979990,
+      "scrubber": [
+        [
+          -3,
+          1.753,
+          0
+        ],
+        [
+          0.14853787861411405,
+          1.753,
+          0
+        ],
+        [
+          3.297075757228228,
+          1.753,
+          0
+        ],
+        [
+          6.445613635842342,
+          1.753,
+          0
+        ],
+        [
+          9.572091959923114,
+          1.753,
+          0.33758706973990926
+        ],
+        [
+          12.693856019565395,
+          1.753,
+          0.7473186025679585
+        ],
+        [
+          15.808786045272889,
+          1.753,
+          1.2002031226935355
+        ],
+        [
+          18.90439302263644,
+          1.753,
+          1.7751015613467676
+        ],
+        [
+          21.999999999999993,
+          1.753,
+          2.35
+        ]
+      ]
+    },
+    "square-desktop": {
+      "viewport": [
+        1320,
+        800
+      ],
+      "view": "square",
+      "total": 729,
+      "hits": 729,
+      "min": 0.007000005804002285,
+      "max": 0.06300000101327918,
+      "fixtureCenterlineSetback": 4.12084610644755,
+      "counterCenter": [
+        -66.15,
+        0.056,
+        4.7
+      ],
+      "shopLotsWorld": [
+        [
+          -72,
+          -57,
+          -20,
+          -6
+        ],
+        [
+          -72,
+          -57,
+          6,
+          20
+        ]
+      ],
+      "reservedKeeperPointsWorld": [
+        [
+          -64,
+          -3.5
+        ],
+        [
+          -64,
+          3.5
+        ]
+      ],
+      "town": true,
+      "traversal": {
+        "length": 25.188303028912912,
+        "floorCount": 567,
+        "floorHits": 567,
+        "clearanceChecks": 243,
+        "blockedRays": 0
+      },
+      "plan": {
+        "street": [
+          -128,
+          -56
+        ],
+        "plaza": [
+          -56,
+          -16,
+          -20,
+          20
+        ],
+        "monument": [
+          -34,
+          0
+        ],
+        "fountain": [
+          -41.4,
+          -8.2
+        ],
+        "route": [
+          [
+            -67,
+            0
+          ],
+          [
+            -57,
+            0
+          ],
+          [
+            -49,
+            1.05
+          ],
+          [
+            -42,
+            2.35
+          ]
+        ]
+      },
+      "obeliskHeight": 22,
+      "hiddenWater": 1,
+      "routeCamera": [
+        16.05,
+        2.05,
+        6.2
+      ],
+      "draws": 411,
+      "triangles": 964433
+    },
+    "square-portrait": {
+      "viewport": [
+        402,
+        874
+      ],
+      "view": "square",
+      "total": 729,
+      "hits": 729,
+      "min": 0.007000005804002285,
+      "max": 0.06300000101327918,
+      "fixtureCenterlineSetback": 4.12084610644755,
+      "counterCenter": [
+        -66.15,
+        0.056,
+        4.7
+      ],
+      "shopLotsWorld": [
+        [
+          -72,
+          -57,
+          -20,
+          -6
+        ],
+        [
+          -72,
+          -57,
+          6,
+          20
+        ]
+      ],
+      "reservedKeeperPointsWorld": [
+        [
+          -64,
+          -3.5
+        ],
+        [
+          -64,
+          3.5
+        ]
+      ],
+      "town": true,
+      "traversal": {
+        "length": 25.188303028912912,
+        "floorCount": 567,
+        "floorHits": 567,
+        "clearanceChecks": 243,
+        "blockedRays": 0
+      },
+      "plan": {
+        "street": [
+          -128,
+          -56
+        ],
+        "plaza": [
+          -56,
+          -16,
+          -20,
+          20
+        ],
+        "monument": [
+          -34,
+          0
+        ],
+        "fountain": [
+          -41.4,
+          -8.2
+        ],
+        "route": [
+          [
+            -67,
+            0
+          ],
+          [
+            -57,
+            0
+          ],
+          [
+            -49,
+            1.05
+          ],
+          [
+            -42,
+            2.35
+          ]
+        ]
+      },
+      "obeliskHeight": 22,
+      "hiddenWater": 1,
+      "routeCamera": [
+        17.4,
+        1.92,
+        7.1
+      ],
+      "draws": 407,
+      "triangles": 951553
+    },
+    "overview-desktop": {
+      "viewport": [
+        1320,
+        800
+      ],
+      "view": "overview",
+      "total": 729,
+      "hits": 729,
+      "min": 0.007000005804002285,
+      "max": 0.06300000101327918,
+      "fixtureCenterlineSetback": 4.12084610644755,
+      "counterCenter": [
+        -66.15,
+        0.056,
+        4.7
+      ],
+      "shopLotsWorld": [
+        [
+          -72,
+          -57,
+          -20,
+          -6
+        ],
+        [
+          -72,
+          -57,
+          6,
+          20
+        ]
+      ],
+      "reservedKeeperPointsWorld": [
+        [
+          -64,
+          -3.5
+        ],
+        [
+          -64,
+          3.5
+        ]
+      ],
+      "town": true,
+      "traversal": {
+        "length": 25.188303028912912,
+        "floorCount": 567,
+        "floorHits": 567,
+        "clearanceChecks": 243,
+        "blockedRays": 0
+      },
+      "plan": {
+        "street": [
+          -128,
+          -56
+        ],
+        "plaza": [
+          -56,
+          -16,
+          -20,
+          20
+        ],
+        "monument": [
+          -34,
+          0
+        ],
+        "fountain": [
+          -41.4,
+          -8.2
+        ],
+        "route": [
+          [
+            -67,
+            0
+          ],
+          [
+            -57,
+            0
+          ],
+          [
+            -49,
+            1.05
+          ],
+          [
+            -42,
+            2.35
+          ]
+        ]
+      },
+      "obeliskHeight": 22,
+      "hiddenWater": 1,
+      "routeCamera": [
+        -22,
+        34,
+        45
+      ],
+      "draws": 680,
+      "triangles": 1056828
+    },
+    "overview-portrait": {
+      "viewport": [
+        402,
+        874
+      ],
+      "view": "overview",
+      "total": 729,
+      "hits": 729,
+      "min": 0.007000005804002285,
+      "max": 0.06300000101327918,
+      "fixtureCenterlineSetback": 4.12084610644755,
+      "counterCenter": [
+        -66.15,
+        0.056,
+        4.7
+      ],
+      "shopLotsWorld": [
+        [
+          -72,
+          -57,
+          -20,
+          -6
+        ],
+        [
+          -72,
+          -57,
+          6,
+          20
+        ]
+      ],
+      "reservedKeeperPointsWorld": [
+        [
+          -64,
+          -3.5
+        ],
+        [
+          -64,
+          3.5
+        ]
+      ],
+      "town": true,
+      "traversal": {
+        "length": 25.188303028912912,
+        "floorCount": 567,
+        "floorHits": 567,
+        "clearanceChecks": 243,
+        "blockedRays": 0
+      },
+      "plan": {
+        "street": [
+          -128,
+          -56
+        ],
+        "plaza": [
+          -56,
+          -16,
+          -20,
+          20
+        ],
+        "monument": [
+          -34,
+          0
+        ],
+        "fountain": [
+          -41.4,
+          -8.2
+        ],
+        "route": [
+          [
+            -67,
+            0
+          ],
+          [
+            -57,
+            0
+          ],
+          [
+            -49,
+            1.05
+          ],
+          [
+            -42,
+            2.35
+          ]
+        ]
+      },
+      "obeliskHeight": 22,
+      "hiddenWater": 1,
+      "routeCamera": [
+        -18,
+        37,
+        47
+      ],
+      "draws": 662,
+      "triangles": 1052052
+    }
+  }
+}
