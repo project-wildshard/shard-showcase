@@ -16,4 +16,6 @@
   ($2) appear as new rows. The five older zones barely moved since
   15:09; Nine Dragon went from $78 to $86.
 - 20:08 UTC refresh: Mossgate ($92) and Brasscap ($67) are now
-  running at full speed. Nalati is moving again.
+  running at full speed. Nalati gained 8 commits since 17:50 with
+  no new spend in this machine's transcripts, so that work ran
+  somewhere these numbers don't see.
