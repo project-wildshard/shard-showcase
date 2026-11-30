@@ -13,3 +13,6 @@ sagas in the 11-29 grill, so meta's STATE can scan them.
 - meta's `scripts/plan-move.mjs` rewrote the links; the broken-link
   count stayed at 16, all older than this move. Mentions of the old
   singleplayer paths in history notes were left alone.
+- A pathspec commit on this case-blind disk re-read the old
+  `cleanroom-saga/` paths as modified, so the case-only rename went in
+  as a second commit built with write-tree and commit-tree.
