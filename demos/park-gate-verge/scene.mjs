@@ -2,6 +2,8 @@ import * as T from 'three';
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
 import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
 import {batch,box,mat,rainCell,rod,seed,wayfinder} from './kit.mjs';
+import {at,tangent,basis,length,buildGateWalk} from './gate-walk.mjs';
+const query=new URLSearchParams(location.search),crossing=query.has('crossing');
 
 const scene=new T.Scene(),camera=new T.PerspectiveCamera(54,1,.05,210);
 const renderer=new T.WebGLRenderer({antialias:true});
@@ -28,6 +30,11 @@ sky.renderOrder=-100;scene.add(sky);
 const hemi=new T.HemisphereLight('#cfe6ff','#8d8451',.84);
 const sun=new T.DirectionalLight('#fff0cd',2.4);sun.position.set(-42,44,17);sun.target.position.set(0,0,22);
 sun.castShadow=true;Object.assign(sun.shadow.camera,{left:-39,right:39,top:36,bottom:-33,near:1,far:115});
+if(crossing){
+ sun.position.set(-49,36,-51);sun.target.position.set(-42,0,-24);
+ Object.assign(sun.shadow.camera,{left:-61,right:61,top:40,bottom:-42,far:113});
+ renderer.shadowMap.autoUpdate=false;renderer.shadowMap.needsUpdate=true;
+}
 sun.shadow.mapSize.set(2048,2048);sun.shadow.normalBias=.04;sun.shadow.bias=-.00015;scene.add(hemi,sun,sun.target);
 
 function grain(dirt){
@@ -98,7 +105,7 @@ const greenA=mat('#68753f'),greenB=mat('#434e36'),clay=mat('#6c583c'),trim=mat('
 const stuff=new T.Group();
 const kerb=mat('#ac9871'),paver=mat('#65705d'),paint=mat('#79a090',.79);
 function center(z){return z<-13?5.1+(-13-z)*5.2/25:z<4?5.1-(z+13)*4.3/17:0}
-for(const side of [-1,1])for(let k=0;k<35;k++){
+for(const side of [-1,1])for(let k=crossing?5:0;k<35;k++){
  const z=-37.4+k*1.16,x=center(z)+side*3.33;
  const o=box(stuff,k%4===0?paver:kerb,x,.022,z,.31,.068,1.09);
  o.rotation.y=z<-13?-.205:-.248;
@@ -168,6 +175,9 @@ const cells=[[-3.9,-6.25,.24],[7.65,-4.4,-.14],[8.65,-9.5,-.26],[-1.9,-13.8,.21]
 const fixtures=cells.map(([x,z,r])=>add(rain,x,.014,z,r,1));
 fixtures.push(add(sign,-3.05,0,-7.45,Math.PI-.2));
 fixtures.push(add(sign,10.68,0,-16.9,Math.PI-.1));
+const newRoute=crossing?buildGateWalk({scene,pathT,forest,add,green:{
+ broad:donors[names[5]],pine:donors[names[6]],flower:donors[names[7]],rock:donors[names[8]]
+}}):null;
 const groundRay=new T.Raycaster(),p=new T.Vector3(),down=new T.Vector3(0,-1,0);
 scene.updateMatrixWorld(true);
 const bounds=fixtures.map(mb);
@@ -190,17 +200,53 @@ const views={
  runup:{from:[-.28,1.64,11.2],to:[0,3.65,52]},
  verge:{from:[.5,1.48,-12],to:[-3.5,.85,-6.85]},
 };
-const view=new URLSearchParams(location.search).get('view')??'trail';
+let crossingProof=null;
+if(newRoute){
+ let surfaceHits=0,checked=0,clearanceChecks=0,blocked=0;
+ for(let i=0;i<=180;i++){
+  const f=(i+.25)/180.5,p=at(f),d=tangent(f),side=new T.Vector3(-d.z,0,d.x);
+  for(let j=-3;j<=3;j++){
+   const origin=p.clone().addScaledVector(side,j*.53);origin.y=1.90;groundRay.set(origin,down);checked++;
+   if(groundRay.intersectObject(newRoute.walk,false)[0])surfaceHits++;
+  }
+  for(const y of [.25,.91,1.72]){
+   const origin=p.clone().addScaledVector(side,-1.04);origin.y=y;groundRay.set(origin,side);groundRay.far=2.08;clearanceChecks++;
+   if(groundRay.intersectObjects(newRoute.groundFixtures,true).length)blocked++;
+   groundRay.far=Infinity;
+  }
+ }
+ groundRay.set(new T.Vector3(10.3,2,-37.86),down);
+ crossingProof={basis,length,surfaceHits,checked,clearanceChecks,blocked,benches:newRoute.benchCount,
+  trees:newRoute.treeCount,pathJoin:groundRay.intersectObjects(paving,false).length};
+}
+const view=query.get('view')??(crossing?'grove':'trail');
 const preset=views[view]??views.trail;
+let travel=.43;
+if(newRoute&&view==='grove'){
+ const hud=document.createElement('label');hud.id='park-controls';
+ hud.innerHTML='<span>Park Gate to Juniper Verge</span><input aria-label="Move along the access trail" type="range" min="0" max="1000" value="430">';
+ document.body.append(hud);hud.querySelector('input').addEventListener('input',e=>{travel=e.target.valueAsNumber/1000;render();});
+}
+let pw=0,ph=0;
 function render(){
  camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();
- camera.position.set(...preset.from);camera.lookAt(...preset.to);
- const [x,y,z]=preset.from;sky.position.set(x,0,z);
- renderer.setSize(innerWidth,innerHeight);renderer.render(scene,camera);
+ const phone=camera.aspect<.65,p=at(travel),d=tangent(travel);
+ const shot=!newRoute?preset:view==='gatewalk'
+  ?{from:[-94,1.87,-17.62],to:[-81,4.40,-16.56]}
+  :view==='rest'
+  ?{from:phone?[-43.8,1.75,-24.20]:[-42.55,1.79,-25.0],to:[-46.50,.88,-20.35]}
+  :view==='junction'
+  ?{from:phone?[4.65,2.1,-39.52]:[1.57,2.03,-40.66],to:[7.2,1.35,-25.9]}
+  :{from:[p.x,1.79,p.z],to:[p.x+d.x*12,1.72,p.z+d.z*12]};
+ camera.fov=newRoute?(phone?69:56):54;camera.updateProjectionMatrix();
+ camera.position.set(...shot.from);camera.lookAt(...shot.to);
+ const [x,y,z]=shot.from;sky.position.set(x,0,z);
+ if(pw!==innerWidth||ph!==innerHeight){pw=innerWidth;ph=innerHeight;renderer.setSize(pw,ph);}
+ renderer.render(scene,camera);
 }
 window.addEventListener('resize',render);
 render();
 window.parkProof=()=>({view,lanes,wallSize:wallSize.toArray(),wallAxis,cellCount:cells.length,wayfinders:2,
  trailProbeCount:865,trailHits:hits,trailFixtureClearance:+clear.toFixed(3),maxTrailStep:+maximumGap.toFixed(4),
- draws:renderer.info.render.calls,triangles:renderer.info.render.triangles});
+ crossingProof,camera:camera.position.toArray(),draws:renderer.info.render.calls,triangles:renderer.info.render.triangles});
 document.documentElement.dataset.ready='true';

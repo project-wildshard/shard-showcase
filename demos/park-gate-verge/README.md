@@ -7,3 +7,18 @@ A quiet W5a landscape slice, following the W07 mockup's sequence: warm paving an
 - `capture.mjs` checks six cameras, exact strip extents and kicker toes, and 865 downward paved-trail ray hits. The clearance measurement is against the new cell and wayfinder bounds only. No native collision, drainage simulation, hoverboard mechanics, or physical-device verification.
 
 To rebuild, provide Three.js 0.187 at the root `__brasswick_deps__` alias and Playwright accessible to this directory. Serve the repo root over HTTP; then run `node demos/park-gate-verge/bake.mjs <study-url>` and `node demos/park-gate-verge/capture.mjs <study-url> <output-dir>`. Set `CHROMIUM_BINARY` and JSON `CHROMIUM_EXTRA_ARGS` to use a non-default Chromium build.
+
+## Park Gate to Juniper Verge
+
+Add `?crossing` to see the route from the original Park Gate datum through a wooded approach to the previous Juniper Verge path. The connected view opens on the camera scrubber. Add `&view=gatewalk` for the gate, `junction` for the existing path overlap, or `rest` for the new bench. The original study's three views and lane layout remain available without `?crossing`.
+
+Park Gate uses the source world X/Z (−95, 60), which maps to local (−83, −17), and the nominal 12 m opening from the W0b plan. The masonry and signage are editorial. The 122.68 m local route starts just inside the gate and ends on the established verge, overlapping the known pavement before the unchanged run-ups. The new forest terrain and fixtures are local art, not native coordinates beyond the original source anchors.
+
+**WSC-PROP-098 Juniper rest bench:** 2.21 m hardwood slats with a canted back, dark iron brace and two stone feet. The two placements reuse one editable recipe and one standalone, dimension-checked GLB.
+
+```sh
+node demos/park-gate-verge/bake-gate.mjs http://127.0.0.1:5357/demos/park-gate-verge/
+node demos/park-gate-verge/capture-gate.mjs http://127.0.0.1:5357/demos/park-gate-verge/ /tmp/park-crossing-captures
+```
+
+Automated checks cover the visual ground ribbon, fixture clearance, old verge overlap and nine scrubber positions. They do not test native gate traversal, terrain collision or real phone performance.
