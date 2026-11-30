@@ -1,0 +1,160 @@
+{
+  "scope": "Pinned office sector, roof trim and Gold. Editorial skyline and new fixtures only; no native engine systems or physical device.",
+  "pins": {
+    "c3-office-sector.glb": "631f39353d7eed6d4bba196f71a30342f7a5aac1fb1d3579560807c8db971f31",
+    "w9b-gold-find-cube.glb": "3dfd3a95e261b340911f5b93ffce91a8840a91a0464b915336567aa2f3b6bce0",
+    "e13-foreman-roof-dressing.glb": "b73367b786890b97ae7d95ce940b8d6992fd1a8427824b93f2532f5e45e98c38"
+  },
+  "frames": {
+    "court-desktop": {
+      "viewport": [
+        1320,
+        800
+      ],
+      "view": "court",
+      "court": [
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "roof": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "roofSamples": 162,
+      "roofTotal": 162,
+      "draws": 340,
+      "triangles": 35240
+    },
+    "court-portrait": {
+      "viewport": [
+        402,
+        874
+      ],
+      "view": "court",
+      "court": [
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "roof": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "roofSamples": 162,
+      "roofTotal": 162,
+      "draws": 321,
+      "triangles": 35012
+    },
+    "summit-desktop": {
+      "viewport": [
+        1320,
+        800
+      ],
+      "view": "summit",
+      "court": [
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "roof": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "roofSamples": 162,
+      "roofTotal": 162,
+      "draws": 289,
+      "triangles": 34256
+    },
+    "summit-portrait": {
+      "viewport": [
+        402,
+        874
+      ],
+      "view": "summit",
+      "court": [
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "roof": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "roofSamples": 162,
+      "roofTotal": 162,
+      "draws": 269,
+      "triangles": 33580
+    },
+    "bench-desktop": {
+      "viewport": [
+        1320,
+        800
+      ],
+      "view": "bench",
+      "court": [
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "roof": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "roofSamples": 162,
+      "roofTotal": 162,
+      "draws": 241,
+      "triangles": 32812
+    },
+    "bench-portrait": {
+      "viewport": [
+        402,
+        874
+      ],
+      "view": "bench",
+      "court": [
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "roof": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "roofSamples": 162,
+      "roofTotal": 162,
+      "draws": 249,
+      "triangles": 33284
+    }
+  }
+}

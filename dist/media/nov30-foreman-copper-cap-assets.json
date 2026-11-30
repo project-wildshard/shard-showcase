@@ -1,0 +1,27 @@
+{
+  "scope": "Standalone and exact browser reimports; no level transforms, donors or navigation.",
+  "models": [
+    {
+      "file": "wsc-module-057-copper-weather-hood.glb",
+      "size": [
+        2.24138,
+        1.31638,
+        1.554
+      ],
+      "triangles": 2490,
+      "bytes": 97776,
+      "sha256": "dc72a5482fc4971d48960a85f4822e77f0d1e9b02bb4569b74237ee827dc6c43"
+    },
+    {
+      "file": "wsc-prop-106-ceramic-drip-separator.glb",
+      "size": [
+        0.642,
+        1.08915,
+        0.585
+      ],
+      "triangles": 4908,
+      "bytes": 134512,
+      "sha256": "f340a2df176ce005cf85785c0c04eade970d4fdc2dde3e079076e18ea0005444"
+    }
+  ]
+}
