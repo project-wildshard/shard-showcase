@@ -1,0 +1,27 @@
+{
+  "scope": "Standalone and exact browser reimports; no level transforms, donors or navigation.",
+  "models": [
+    {
+      "file": "wsc-module-050-copperwing-canopy.glb",
+      "size": [
+        7.646,
+        4.16296,
+        5.77236
+      ],
+      "triangles": 5280,
+      "bytes": 181644,
+      "sha256": "222909cb2cad40b94abe4cf4b0aace864eccab57490d43a86ce3165579f5734f"
+    },
+    {
+      "file": "wsc-prop-099-overlook-terrace-seat.glb",
+      "size": [
+        2.752,
+        1.8295,
+        5.74886
+      ],
+      "triangles": 1080,
+      "bytes": 84308,
+      "sha256": "839a2adad273ca1872d2c19c473f38c41f8ab8b263078a1a08559477504b19db"
+    }
+  ]
+}
