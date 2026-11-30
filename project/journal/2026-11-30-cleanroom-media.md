@@ -23,3 +23,9 @@ Cratefall's media tooling. What I learned:
   game yet.
 - **Day and night parity mostly doesn't apply.** Five rooms have a
   fixed or mood-driven sky.
+
+Jake gave the go: one room at a time, and the rooms must stay clean
+rooms. *"those repos should know nothing about this shard showcase
+repo ... no back links."* The checker moved from a Python script here
+to `check.mjs` inside the kit. It runs in the room, and it also scans
+the room's media commits for back-references.

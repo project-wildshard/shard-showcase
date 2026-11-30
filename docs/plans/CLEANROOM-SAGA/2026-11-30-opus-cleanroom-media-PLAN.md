@@ -2,10 +2,10 @@
 
 > Written by: Claude
 
-> **State:** ready for review, 2026-11-30. CM1 is the shared kit, then
-> six rooms that are idle now (CM2–CM7). Mossgate (CM8) and Brasscap
-> (CM9) wait for their Fable sessions to go idle and their builds to be
-> playable. Ask: A23.
+> **State:** in progress, 2026-11-30: Jake's go, one room at a time.
+> CM1 (the kit) is building (Claude, the planning session). CM2–CM7
+> follow one by one. CM8 and CM9 wait for their Fable sessions to go
+> idle and their builds to be playable. Ask: A23.
 
 Saga: [cleanroom saga](2026-11-26-opus-cleanroom-saga-master-PLAN.md),
 phase 1, beside the
@@ -41,6 +41,21 @@ Jake's picks, 2026-11-30 (question tool):
   missing.
 - **Timing:** *"everyone is idle except brasscap & mosscap"*. Six
   rooms are shot now. Mossgate ("mosscap") and Brasscap go last.
+
+Jake's go, 2026-11-30: one room at a time, and *"lets also make sure
+the cleanrooms stay clean rooms, those repos should know nothing about
+this shard showcase repo, so everytihng that goes into those repos
+must be standalone etc. no back links."* That gives the **standalone
+rule**:
+
+- Nothing written into a room may name or link this repo, its paths,
+  its plan or ask ids (CM, A23), Wildshard or the Kitchen Sink. That
+  covers files, READMEs, code comments and commit messages.
+- What goes in must run on its own. The kit is copied in whole, with
+  no imports or paths back to `support/media/`. The checker and the
+  room's section floors live in the room's `tools/media/`.
+- This repo may know about the rooms, but no room may know about this
+  repo.
 
 ## Can it be done? (the code review, 2026-11-30)
 
@@ -141,7 +156,8 @@ Read in this order:
 
 Write three things in `support/media/`:
 
-- **`PARITY.md`**, the spec for every room:
+- **`PARITY.md`**, the spec for every room. It stays here; each room
+  gets its floors as `tools/media/floors.json`:
   - **Sections:** zone, golden (now only), hud in three layouts,
     combat (including elites and bosses), features, clips, trailer.
   - **Formats:** Cratefall's.
@@ -152,8 +168,9 @@ Write three things in `support/media/`:
     honestly.
   - **"Below the floor":** a section of the room's README where it
     lowers a floor with a reason, such as no day cycle.
-- **`kit/`**: the room-agnostic part of Cratefall's tooling, with
-  every Cratefall name removed:
+- **`kit/`**: the room-agnostic part of Cratefall's tooling. Every
+  Cratefall name is removed, and nothing in it points back here (the
+  standalone rule), so a room gets it as a plain copy:
   - `init.js` (the fixed clock, seed, fresh save and touch faking);
   - `cdp.mjs`;
   - a `shoot.mjs` runner that loads a room adapter;
@@ -163,7 +180,9 @@ Write three things in `support/media/`:
   - a template `lib.js` adapter, with the functions each room fills
     in (ready, stage, camera, god, hour, weather, spawn, panel,
     layout).
-- **`check-media.py <room>`**. It checks:
+- **`kit/check.mjs`**, the checker. It is Node, so a room needs no
+  Python, and it runs from inside a room as
+  `node tools/media/check.mjs`. It checks:
   - every section against its floor (or the room's "Below the floor"
     entry);
   - every README image and video link resolves;
@@ -171,7 +190,11 @@ Write three things in `support/media/`:
   - with ffprobe, clips are H.264 at 30 fps and 10 s or less, and
     trailers have their lengths, sizes and audio;
   - no file under `docs/media/` or `tools/media/` names Wildshard,
-    shard-showcase, the Kitchen Sink or Cratefall.
+    shard-showcase, the Kitchen Sink or Cratefall, links to
+    `project-wildshard`, or carries a plan or ask id (the standalone
+    rule);
+  - the room's own media commits carry none of those either. It reads
+    `git log` over `tools/media/` and `docs/media/`.
 
 Done when:
 
@@ -185,8 +208,8 @@ Done when:
 ### CM2–CM7 One room each, idle now
 
 Order: Nalati, Sky Reach, Signal Dunes, Pine Hollow, Nine Dragon,
-Driftwood (easiest first). Up to three can run at once. Each lane
-uses its own agent-browser session and its own port.
+Driftwood (easiest first). One room at a time (Jake, 2026-11-30). Each
+lane uses its own agent-browser session and its own port.
 
 | Row | Room         | Special work                               |
 |-----|--------------|--------------------------------------------|
@@ -224,7 +247,7 @@ uses its own agent-browser session and its own port.
 
 Done when:
 
-- `python3 -I support/media/check-media.py <room>` passes;
+- `node tools/media/check.mjs`, run in the room, passes;
 - the README names the commit shot, how to re-shoot, the hooks added,
   "What is not here yet" and "Below the floor";
 - the commits are on the room's `origin/main`, or Jake was asked
@@ -262,12 +285,13 @@ room is listed and every link resolves.
   a snapshot. It counts toward ZC4/ZC5's "golden frames are shot" only
   when Jake has called that build done. Re-shoot it then with
   `shoot.mjs golden/`.
-- **Clean-room hygiene (ZC1):** room files name nothing from
-  Wildshard. The checker enforces this.
+- **Clean-room hygiene (ZC1, and Jake's standalone rule):** no room
+  file or commit names or links this repo or Wildshard. The checker
+  enforces this.
 
 ## Verification
 
-- `check-media.py` on each room: counts, links, formats and names.
+- `check.mjs` on each room: counts, links, formats and names.
   It must also pass on Cratefall and fail on an empty folder (CM1).
 - The lane looks at every frame before committing.
 - Jake opens the room's `docs/media/zone/README.md` and one trailer
@@ -284,5 +308,4 @@ room is listed and every link resolves.
 
 ## Open decisions for Jake
 
-- Go on the plan as written. CM1 builds first, then up to three room
-  lanes at once.
+None. Jake gave the go on 2026-11-30.
