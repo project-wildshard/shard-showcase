@@ -1,0 +1,27 @@
+{
+  "scope": "Standalone and exact browser reimports; no level transforms, donors or navigation.",
+  "models": [
+    {
+      "file": "wsc-module-045-plumb-intake.glb",
+      "size": [
+        4.36207,
+        0.973,
+        4.36207
+      ],
+      "triangles": 656,
+      "bytes": 43612,
+      "sha256": "a610e72d11987b710ddea1fcfb71d4ae316d0de92533dbb049e44f8118d2e617"
+    },
+    {
+      "file": "wsc-prop-093-plumb-service-perch.glb",
+      "size": [
+        1.26847,
+        1.00407,
+        0.878
+      ],
+      "triangles": 1180,
+      "bytes": 62096,
+      "sha256": "c703d03c9c2e9d9c2ac368ef505ad8d1c9b15ddcf03afd286f26e057182ab6ee"
+    }
+  ]
+}
