@@ -11,3 +11,7 @@
   `--brief`. Read-only, commits nothing, silent on the MacBook (no
   clean-room transcripts there). It takes about 4 s because it reads
   every transcript in full; if that gets slow, cache it.
+- 17:44 UTC refresh: 371% of a week, $2,227 Fable at list price. All
+  eight zone rooms have started now, so Mossgate ($14) and Brasscap
+  ($2) appear as new rows. The five older zones barely moved since
+  15:09; Nine Dragon went from $78 to $86.
