@@ -1,0 +1,27 @@
+{
+  "scope": "Standalone and exact browser reimports; no level transforms, donors or navigation.",
+  "models": [
+    {
+      "file": "wsc-module-058-ferncut-runnel.glb",
+      "size": [
+        1.26229,
+        0.38415,
+        3.95585
+      ],
+      "triangles": 1112,
+      "bytes": 76924,
+      "sha256": "19077644ed9eb11f78399859a59548faed210766cd62a52bedbc19b30ffd17df"
+    },
+    {
+      "file": "wsc-prop-107-ferncut-trail-marker.glb",
+      "size": [
+        0.75021,
+        1.87259,
+        0.62246
+      ],
+      "triangles": 478,
+      "bytes": 37752,
+      "sha256": "6b30e2ff0b865b7a9e034922bb7f02d6571be2185152d7eab340077366f26079"
+    }
+  ]
+}
