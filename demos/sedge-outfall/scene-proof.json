@@ -1,0 +1,124 @@
+{
+  "scope": "Editorial East E03 stormwater outfall. Surface continuity only; no world placement, traversal, water physics, or physical device.",
+  "pins": {
+    "public/assets/wildshard-art/wsc-prop-041-industrial-tank.glb": "d23b541afae7415a170f00782047fd1761558df7148fd396e2495d7544e5feed",
+    "demos/plumb-intake/scene.mjs": "470759cbc195996cef843d1bd23d15da368bd942 (Git blob)"
+  },
+  "frames": {
+    "outlet-desktop": {
+      "viewport": [
+        1320,
+        800
+      ],
+      "view": "outlet",
+      "deckProbes": 616,
+      "deckHits": 616,
+      "bridgeProbes": 405,
+      "bridgeHits": 405,
+      "clipWidthMeters": 9.22,
+      "preservedChannelX": [
+        -7.64,
+        7.64
+      ],
+      "clock": 0.9,
+      "draws": 102,
+      "triangles": 471092
+    },
+    "outlet-portrait": {
+      "viewport": [
+        402,
+        874
+      ],
+      "view": "outlet",
+      "deckProbes": 616,
+      "deckHits": 616,
+      "bridgeProbes": 405,
+      "bridgeHits": 405,
+      "clipWidthMeters": 9.22,
+      "preservedChannelX": [
+        -7.64,
+        7.64
+      ],
+      "clock": 0.9,
+      "draws": 91,
+      "triangles": 457992
+    },
+    "bank-desktop": {
+      "viewport": [
+        1320,
+        800
+      ],
+      "view": "bank",
+      "deckProbes": 616,
+      "deckHits": 616,
+      "bridgeProbes": 405,
+      "bridgeHits": 405,
+      "clipWidthMeters": 9.22,
+      "preservedChannelX": [
+        -7.64,
+        7.64
+      ],
+      "clock": 0.9,
+      "draws": 102,
+      "triangles": 471092
+    },
+    "bank-portrait": {
+      "viewport": [
+        402,
+        874
+      ],
+      "view": "bank",
+      "deckProbes": 616,
+      "deckHits": 616,
+      "bridgeProbes": 405,
+      "bridgeHits": 405,
+      "clipWidthMeters": 9.22,
+      "preservedChannelX": [
+        -7.64,
+        7.64
+      ],
+      "clock": 0.9,
+      "draws": 92,
+      "triangles": 458004
+    },
+    "crossing-desktop": {
+      "viewport": [
+        1320,
+        800
+      ],
+      "view": "crossing",
+      "deckProbes": 616,
+      "deckHits": 616,
+      "bridgeProbes": 405,
+      "bridgeHits": 405,
+      "clipWidthMeters": 9.22,
+      "preservedChannelX": [
+        -7.64,
+        7.64
+      ],
+      "clock": 0.9,
+      "draws": 92,
+      "triangles": 458004
+    },
+    "crossing-portrait": {
+      "viewport": [
+        402,
+        874
+      ],
+      "view": "crossing",
+      "deckProbes": 616,
+      "deckHits": 616,
+      "bridgeProbes": 405,
+      "bridgeHits": 405,
+      "clipWidthMeters": 9.22,
+      "preservedChannelX": [
+        -7.64,
+        7.64
+      ],
+      "clock": 0.9,
+      "draws": 76,
+      "triangles": 439788
+    }
+  },
+  "distinctWaterFrames": true
+}
