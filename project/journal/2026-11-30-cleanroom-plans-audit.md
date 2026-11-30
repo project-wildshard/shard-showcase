@@ -38,3 +38,5 @@ Jake said to amend both. Each keeps its text and gains a dated line:
 D33's pilot order was overtaken and its done-when stands; D34's "no
 GitHub" held only at hand-off. The zone plan's open decision on them
 is gone.
+
+Ask receipt claimed late, at exit: A26, done.
