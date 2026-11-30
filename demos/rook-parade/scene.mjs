@@ -5,7 +5,8 @@ import {batch,box,mat,pipe,rod,rookSign,seed,shopMarquee} from './kit.mjs';
 
 import {buildWest,plan,positionAt} from './west-stitch.mjs';
 import {buildEast,eastPlan} from './east-stitch.mjs';
-const query=new URLSearchParams(location.search), east=query.has('east'),town=query.has('town')||east;
+import {buildCommons} from './commons.mjs';
+const query=new URLSearchParams(location.search), commons=query.has('commons'),east=query.has('east'),town=query.has('town')||east||commons;
 const path=t=>positionAt(t,east?eastPlan.route:plan.route);
 const scene=new T.Scene(),camera=new T.PerspectiveCamera(58,1,.035,town?280:85);
 scene.background=new T.Color('#80aaba');scene.fog=new T.Fog('#afbfba',town?43:28,town?105:69);
@@ -22,10 +23,14 @@ if(town){
  sun.position.set(-1,36,27);sun.target.position.set(12,2,-1);
  Object.assign(sun.shadow.camera,{left:-41,right:40,top:32,bottom:-31,far:100});
  sun.shadow.mapSize.set(3072,3072);
- if(east){
+ if(commons){
+  sun.position.set(-7,19,-29);sun.target.position.set(26,1,1);
+  sun.color.set('#ffd6a5');sun.intensity=2.65;
+ }
+ if(east||commons){
   sun.shadow.mapSize.set(2048,2048);
   r.shadowMap.autoUpdate=false; r.shadowMap.needsUpdate=true;
-  sun.position.set(85,45,34);sun.target.position.set(55,2,0);
+  if(east){sun.position.set(85,45,34);sun.target.position.set(55,2,0);}
   Object.assign(sun.shadow.camera,{left:-41,right:41,top:30,bottom:-37,far:115});
  }
 
@@ -288,8 +293,9 @@ instance(tree,[[-10.3,0,-7.5,.2,.81],[7.95,0,-7.7,1.4,.9],[10.34,0,7.43,1.1,.86]
 instance(pine,[[36,0,-7,0,1.2],[37,0,8,.8],[44,0,-2,.2],[43,0,7,1.76],[47,0,-9,1.2]],false);
 tile(all,stone,37.8,-.064,0,24,.12,27);
 tile(all,stone,-1.2,-.30,0,105,.28,75);}
-const west=town?await buildWest({scene,floor,tile,pavers,stone,loader,placeAligned,instance,house,tree,east}):null;
+const west=town?await buildWest({scene,floor,tile,pavers,stone,loader,placeAligned,instance,house,tree,east,commons}):null;
 const eastward=east?await buildEast({scene,floor,tile,pavers,loader,instance,pine}):null;
+const civic=commons?await buildCommons({scene,loader}):null;
 const paved=batch(floor);scene.add(paved);
 
 // Existing closed-shop module (canonical lot behind each active shop).
@@ -331,7 +337,7 @@ const views={
 };
 const view=query.get('view')??'street',preset=views[view]??views.street;
 let fraction=east?.21:.12, traversal=null;
-if(west){
+if(west&&!commons){
  const hud=document.createElement('label');hud.id='west-controls';
  hud.innerHTML='<span>Main Street to Brasswick</span><input aria-label="Walk from the shops to the plaza" type="range" min="0" max="1000" value="120">';
  if(east){
@@ -364,6 +370,32 @@ if(west){
 }
 
 let lastWidth=0,lastHeight=0;
+const civicPoses={
+  commons:{from:[15.8,1.94,-1.2],to:[26.3,1.82,-14.65],phone:[15.96,1.99,-4.14],phoneTo:[23.25,1.99,-14.65]},
+  trophies:{from:[19.70,1.85,-11.45],to:[22.2,1.91,-17.60],phone:[21.3,1.93,-9.7]},
+  quests:{from:[30.9,1.83,10.14],to:[28.0,2.14,16.78],phone:[29.5,1.91,9.30]},
+  contracts:{from:[34.7,1.88,-10.5],to:[38.1,1.95,-16.82],phone:[36.7,1.91,-9.80]},
+  feats:{from:[7.19,1.83,-8.12],to:[10.34,1.31,-11.99],phone:[8.78,1.84,-8.25]},
+};
+let civicProof=null;
+if(civic){
+  let sampled=0,floorHits=0,blocked=0;
+  const desks=[];
+  for(const [key,root] of Object.entries(civic.roots)){
+   desks.push({key,xz:[root.position.x-64,root.position.z],yaw:root.rotation.y});
+   const forward=new T.Vector3(Math.sin(root.rotation.y),0,Math.cos(root.rotation.y));
+   const across=new T.Vector3(forward.z,0,-forward.x);
+   for(let i=0;i<17;i++)for(let j=-2;j<=2;j++){
+    const origin=new T.Vector3(root.position.x,1.66,root.position.z).addScaledVector(forward,1.37+i*.205).addScaledVector(across,j*.29);
+    probes.set(origin,down);sampled++;
+    if(probes.intersectObject(paved,true)[0])floorHits++;
+    probes.set(origin,forward);probes.far=.28;
+    if(probes.intersectObjects([...west.obstacles,...civic.obstacles],true).length)blocked++;
+    probes.far=Infinity;
+   }
+  }
+  civicProof={desks,emptyFrameCount:civic.slots.length,sampled,floorHits,blocked};
+}
 function render(){
  camera.aspect=innerWidth/innerHeight;
  const portrait=camera.aspect<.65;
@@ -379,8 +411,9 @@ function render(){
    :view==='overlook'
    ?{from:portrait?[29,27,40]:[30,27,35],to:[53,3.4,.25]}
    :{from:[p.x,1.753,p.z],to:[p.x+Math.max(5,14*p.dx),Math.min(4.06,2.21+Math.max(0,1.85-Math.abs(p.x-56)*.12)),T.MathUtils.lerp(p.z,0,.79)]}):null;
- const shot=gateShot??art??phone??preset;
- camera.fov=west?(portrait?72:57):phone?70:58;camera.updateProjectionMatrix();
+ const cv=civicPoses[view]??civicPoses.commons;
+ const shot=civic?{from:portrait?cv.phone:cv.from,to:portrait?(cv.phoneTo??cv.to):cv.to}:gateShot??art??phone??preset;
+ camera.fov=civic?(portrait?69:53):west?(portrait?72:57):phone?70:58;camera.updateProjectionMatrix();
  camera.position.set(...shot.from);camera.lookAt(...shot.to);
  if(lastWidth!==innerWidth||lastHeight!==innerHeight){
   r.setSize(innerWidth,innerHeight);lastWidth=innerWidth;lastHeight=innerHeight;
@@ -390,6 +423,6 @@ function render(){
 window.addEventListener('resize',render);render();
 window.galleryProof=()=>({view,total,hits,min,max,fixtureCenterlineSetback:clearance,counterCenter,
  shopLotsWorld:[[-72,-57,-20,-6],[-72,-57,6,20]],reservedKeeperPointsWorld:[[-64,-3.5],[-64,3.5]],
- town:!!west,traversal,plan:west?plan:null,eastPlan:east?eastPlan:null,gateSpanMinY:eastward?.gateSpanMinY,gateOrigin:eastward?.gateOrigin,obeliskHeight:west?.height,hiddenWater:west?.hidden,routeCamera:west?camera.position.toArray():null,
+ town:!!west,traversal,civicProof,plan:west?plan:null,eastPlan:east?eastPlan:null,gateSpanMinY:eastward?.gateSpanMinY,gateOrigin:eastward?.gateOrigin,obeliskHeight:west?.height,hiddenWater:west?.hidden,routeCamera:west?camera.position.toArray():null,
  draws:r.info.render.calls,triangles:r.info.render.triangles});
 document.documentElement.dataset.ready='true';

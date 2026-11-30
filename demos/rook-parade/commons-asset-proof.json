@@ -1,0 +1,16 @@
+{
+  "scope": "Standalone and exact browser reimports; no level transforms, donors or navigation.",
+  "models": [
+    {
+      "file": "wsc-prop-097-civic-feats-lectern.glb",
+      "size": [
+        2.15,
+        1.69936,
+        0.87617
+      ],
+      "triangles": 340,
+      "bytes": 25712,
+      "sha256": "d94a74b7c79235e839fed4c30ccb85cbd1e60b633bbc1083c6ebcd0fac2954d2"
+    }
+  ]
+}

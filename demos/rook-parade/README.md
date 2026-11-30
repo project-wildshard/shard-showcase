@@ -45,3 +45,16 @@ node demos/rook-parade/capture-east.mjs http://127.0.0.1:5357/demos/rook-parade/
 ```
 
 The check samples floor and horizontal clearance against the selected art meshes and verifies the camera path. It does not test a player controller, real phone performance or runtime gate rules.
+
+## Brasswick Commons
+
+Add `?commons` to see the square with its four civic fixtures. Add `&view=quests`, `trophies`, `contracts`, or `feats` for close camera angles. The older Rook Parade and crossings are separate modes. Fixture origins use the W0b reference staging in `scripts/blender/west-town/assemble.py`: Quest Board (−36, 17), Contracts (−26, −17), Trophy Hall (−42, −18), Feats (−54, −12). The three reused stalls use the reference positions. The architecture, typography and nearby lighting are editorial, not new game state.
+
+The Trophy Hall uses the catalogue backing and twelve unoccupied frame meshes. The quest boards and contract tiles reuse catalogue assets; the paper overlays, shelters and fascias are editable in `commons.mjs`. **WSC-PROP-097** is a portable stone and copper lectern with a blank enamel inset. The title is applied only when placing the prop here.
+
+```sh
+node demos/rook-parade/bake-commons.mjs http://127.0.0.1:5357/demos/rook-parade/
+node demos/rook-parade/capture-commons.mjs http://127.0.0.1:5357/demos/rook-parade/ /tmp/commons-captures
+```
+
+The capturer checks archive anchors, twelve distinct empty display frames, 340 approach-floor/short horizontal samples and five pairs of visual views. There is no quest, contract, progression or player controller code.

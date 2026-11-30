@@ -33,7 +33,7 @@ export function marketInlay(){
   }
   return batch(g);
 }
-export async function buildWest({scene,floor,tile,pavers,stone,loader,placeAligned,instance,house,tree,east=false}){
+export async function buildWest({scene,floor,tile,pavers,stone,loader,placeAligned,instance,house,tree,east=false,commons=false}){
   // One labelled road surface, cropped at the original plaza edge. Existing
   // shopfront origins are untouched. Inset pavers leave a shallow mortar line.
   const block=(xmin,xmax,zmin,zmax,level,step)=>{
@@ -54,6 +54,15 @@ export async function buildWest({scene,floor,tile,pavers,stone,loader,placeAlign
   }
   block(-64,8,-6,6,.065,1.0);
   block(8,48,-20,20,.065,1.28);
+  if(commons){
+    tile(floor,stone,28,-.190,0,53,.30,61);
+    for(const side of [-1,1]){
+      for(let i=0;i<22;i++)for(let j=0;j<4;j++){
+        const x=8.95+i*1.90,z=side*(20.6+j*1.29);
+        tile(floor,pavers[(i*3+j*5)%8],x,-.067,z,1.84,.036,1.24);
+      }
+    }
+  }
   for(const side of [-1,1]){
     tile(floor,lime,-28,.027,side*5.68,72,.067,.38);
     tile(floor,lime,28,.027,side*19.64,39.6,.067,.51);
@@ -72,12 +81,12 @@ export async function buildWest({scene,floor,tile,pavers,stone,loader,placeAlign
   if(hidden!==1)throw Error('Expected one existing basin water mesh; got '+hidden);
   const f=makeFountain();f.group.position.set(22.6,.065,-8.2);f.setTime(2.4);scene.add(f.group);
   const obBox=new T.Box3().setFromObject(ob,true), height=obBox.max.y-obBox.min.y;
-  instance(lamps,[[-42,.065,-4.96,0],[-27,.065,4.96,0],[-10.6,.065,-4.96,0],[6.1,.065,4.96,0],[12.7,.065,-7.98,0],[12.7,.065,7.98,0],[37,.065,-11.8,0],[37,.065,11.8,0]]);
+  instance(lamps,[[-42,.065,-4.96,0],[-27,.065,4.96,0],[-10.6,.065,-4.96,0],[6.1,.065,4.96,0],[12.7,.065,-7.98,0],[12.7,.065,7.98,0],[commons?43.9:37,.065,commons?-11.2:-11.8,0],[37,.065,11.8,0]]);
   instance(house,[-53,-40,-30,14,28,43].flatMap(x=>[-1,1].map(s=>[x,x>8?.065:.057,s*(x>8?24:10.1),s<0?0:Math.PI,x>8?1.10:1])).concat(east?[[49,.065,-16,-Math.PI/2,1.14],[49,.065,16,-Math.PI/2,1.14]]:[
     [54,.065,-15,-Math.PI/2,1.16],[56,.065,-4,-Math.PI/2,1.27],
     [52,.065,12,-Math.PI/2,1.12],[63,.065,16,-Math.PI/2,1.23]
   ]));
-  instance(tree,[[13.8,.065,16,.17,1.04],[22,.065,17.7,.4,1.2],[38,.065,16,1.1,1.15],[38,.065,-17,2,1.17],[17,.065,-17,1.67,.97],[47,.065,-12.5,.6,1.13],[44,.065,6,1.06,1.15],
+  instance(tree,[[13.8,.065,16,.17,1.04],[22,.065,17.7,.4,1.2],[38,.065,16,1.1,1.15],[commons?43.6:38,.065,commons?-14.9:-17,2,1.17],[17,.065,-17,1.67,.97],[47,.065,-12.5,.6,1.13],[44,.065,6,1.06,1.15],
     ...(east?[[49,.065,-13,.56,.94],[51,.065,13,.28,1.26]]:[[48,.065,-3,.56,.94],[59,.065,5,.28,1.26],[59,.065,-22,.4,1.42],[63,.065,23,1.55,1.35]])]);
   const backdrop = new T.Group();
   for(const side of [-1,1]){
@@ -89,7 +98,7 @@ export async function buildWest({scene,floor,tile,pavers,stone,loader,placeAlign
   }
   scene.add(batch(backdrop));
   const obstacles=[ob,b];
-  for(const [x,z,yaw] of [[17,12.35,-.45],[26.4,14.12,3.06],[35,12.0,2.70]])
+  for(const [x,z,yaw] of (commons?[[40,7,.13],[40,-7,2.87],[16,-7,2.6]]:[[17,12.35,-.45],[26.4,14.12,3.06],[35,12.0,2.70]]))
     obstacles.push(placeAligned(awning,x,.065,z,yaw));
   instance(marketInlay(),Array.from({length:7},(_,i)=>[8.07,-.134,-4.59+i*1.53,Math.PI/2]),false);
   return {height,obstacles,hidden,renderWater:t=>f.setTime(t)};
