@@ -2,11 +2,10 @@
 
 > Written by: Claude
 
-> **State:** held, 2026-11-30: CM1 (the kit) and CM2 (Nalati) are
-> done. Jake stopped after Nalati (*"wrap up once it finished nalati,
-> instead of doing the other zones"*), so CM3–CM9 wait for his go.
-> CM8 and CM9 also wait for their Fable sessions to go idle and their
-> builds to be playable. Ask: A23.
+> **State:** active, 2026-11-30: CM1 and CM2 are done. Jake's go for
+> CM3–CM7, run as two Opus lanes at a time from clones on the MacBook
+> (see "Run 2"). This run ends at CM7 plus CM10; CM8 and CM9 wait for
+> their own go. Ask: A23.
 
 Saga: [cleanroom saga](2026-11-26-opus-cleanroom-saga-master-PLAN.md),
 phase 1, beside the
@@ -159,14 +158,33 @@ Each row's full brief is in its section below.
 |------|-------------------------------------|-----------------------------|
 | CM1  | The shared kit, spec and checker    | done `24d1acd`              |
 | CM2  | Nalati                              | done `029ef24`–`62b9bfe`    |
-| CM3  | Sky Reach                           | held for Jake's go          |
-| CM4  | Signal Dunes                        | held for Jake's go          |
-| CM5  | Pine Hollow                         | held for Jake's go          |
-| CM6  | Nine Dragon                         | held for Jake's go          |
-| CM7  | Driftwood                           | held for Jake's go          |
+| CM3  | Sky Reach                           | running (lane 1)            |
+| CM4  | Signal Dunes                        | queued, last                |
+| CM5  | Pine Hollow                         | running (lane 2)            |
+| CM6  | Nine Dragon                         | queued                      |
+| CM7  | Driftwood                           | queued                      |
 | CM8  | Mossgate                            | held: Fable still building  |
 | CM9  | Brasscap                            | held: Fable still building  |
 | CM10 | The index, one line per landed room | open: grows with each room  |
+
+### Run 2: CM3–CM7 (Jake's go, 2026-11-30)
+
+Jake, 2026-11-30 (question tool and chat), after CM2:
+
+- **Go for CM3–CM7.** *"You can run two opus 5.5 lanes to do two
+  cleanrooms in parallel"*: two lanes at a time, each a subagent in
+  its own room with its own agent-browser session and port. Sky Reach
+  and Pine Hollow first, then Nine Dragon and Driftwood, then Signal
+  Dunes.
+- **Where:** the rooms live on mini-ts. Each lane works in a clone
+  from GitHub at `~/projects/game-demos/<room>` on the MacBook and
+  pushes to `origin/main`. After each push, the mini's checkout is
+  fast-forwarded over ssh (`git pull --ff-only`) if it is idle there.
+  Jake's dirty files on the mini (Driftwood's untracked `items2.png`,
+  Signal Dunes' `ZONE-DESCRIPTION.md`) are left alone.
+- **Signal Dunes (CM4):** Jake pushed its 9 commits (*"dunes is pushed
+  btw"*); GitHub is at `aa92536`, the surveyed commit.
+- **The run ends** at CM7 plus CM10. CM8 and CM9 wait for their own go.
 
 ### CM1 The shared kit, spec and checker (here)
 
@@ -230,8 +248,9 @@ Done when:
 ### CM2–CM7 One room each, idle now
 
 Order: Nalati, Sky Reach, Signal Dunes, Pine Hollow, Nine Dragon,
-Driftwood (easiest first). One room at a time (Jake, 2026-11-30). Each
-lane uses its own agent-browser session and its own port.
+Driftwood (easiest first). CM2 ran alone; from CM3, two lanes at a
+time (Run 2). Each lane uses its own agent-browser session and its
+own port.
 
 | Row | Room         | Special work                               |
 |-----|--------------|--------------------------------------------|

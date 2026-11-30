@@ -1,0 +1,27 @@
+# Clean-room media, run 2: two lanes at a time
+
+> Written by: Claude
+
+Jake picked the media plan back up and gave the go for CM3–CM7, with
+two Opus lanes running side by side. The odd part was where to work.
+The rooms live on mini-ts, and this session is on the MacBook, whose
+`~/projects/game-demos` held none of them. Jake chose clones from
+GitHub on the MacBook. Each lane pushes to `origin/main`, and I
+fast-forward the mini's checkout afterwards. The mini's
+own dirty files (Driftwood's untracked `items2.png`, Signal Dunes'
+`ZONE-DESCRIPTION.md` edit) stay untouched.
+
+Signal Dunes was 9 commits ahead of `origin`, so its lane would have
+shot old code. Jake pushed it mid-question, so it's back in the queue,
+last. GitHub's head is `aa92536`, the commit the review surveyed.
+
+Each lane gets the same written brief: read order, the standalone
+rule, the commit shape copied from Nalati's media commits ("Media: …"
+plus the Assisted-by line), a port block (273x0) and an agent-browser
+session of its own. Sky Reach and Pine Hollow go first. Nine Dragon,
+Driftwood and then Signal Dunes take the free lane as each finishes.
+CM8 and CM9 still wait for Mossgate's and Brasscap's Fable sessions.
+
+The dcg hook blocked a python heredoc edit and any git command built
+from a loop variable, so the plan edits went through Edit and the
+clones through literal commands.
