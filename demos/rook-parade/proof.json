@@ -1,0 +1,263 @@
+{
+  "scope": "W1a local Main Street shopfront art study; no native shop, actor or controller traversal.",
+  "frames": {
+    "street-desktop": {
+      "viewport": [
+        1320,
+        800
+      ],
+      "view": "street",
+      "total": 729,
+      "hits": 729,
+      "min": 1.460313203693886e-9,
+      "max": 1.4603138698277007e-9,
+      "fixtureCenterlineSetback": 4.12084610644755,
+      "counterCenter": [
+        -66.15,
+        0.056,
+        4.7
+      ],
+      "shopLotsWorld": [
+        [
+          -72,
+          -57,
+          -20,
+          -6
+        ],
+        [
+          -72,
+          -57,
+          6,
+          20
+        ]
+      ],
+      "reservedKeeperPointsWorld": [
+        [
+          -64,
+          -3.5
+        ],
+        [
+          -64,
+          3.5
+        ]
+      ],
+      "draws": 538,
+      "triangles": 563052
+    },
+    "street-portrait": {
+      "viewport": [
+        402,
+        874
+      ],
+      "view": "street",
+      "total": 729,
+      "hits": 729,
+      "min": 1.460313203693886e-9,
+      "max": 1.4603138698277007e-9,
+      "fixtureCenterlineSetback": 4.12084610644755,
+      "counterCenter": [
+        -66.15,
+        0.056,
+        4.7
+      ],
+      "shopLotsWorld": [
+        [
+          -72,
+          -57,
+          -20,
+          -6
+        ],
+        [
+          -72,
+          -57,
+          6,
+          20
+        ]
+      ],
+      "reservedKeeperPointsWorld": [
+        [
+          -64,
+          -3.5
+        ],
+        [
+          -64,
+          3.5
+        ]
+      ],
+      "draws": 426,
+      "triangles": 546510
+    },
+    "rook-desktop": {
+      "viewport": [
+        1320,
+        800
+      ],
+      "view": "rook",
+      "total": 729,
+      "hits": 729,
+      "min": 1.460313203693886e-9,
+      "max": 1.4603138698277007e-9,
+      "fixtureCenterlineSetback": 4.12084610644755,
+      "counterCenter": [
+        -66.15,
+        0.056,
+        4.7
+      ],
+      "shopLotsWorld": [
+        [
+          -72,
+          -57,
+          -20,
+          -6
+        ],
+        [
+          -72,
+          -57,
+          6,
+          20
+        ]
+      ],
+      "reservedKeeperPointsWorld": [
+        [
+          -64,
+          -3.5
+        ],
+        [
+          -64,
+          3.5
+        ]
+      ],
+      "draws": 461,
+      "triangles": 506271
+    },
+    "rook-portrait": {
+      "viewport": [
+        402,
+        874
+      ],
+      "view": "rook",
+      "total": 729,
+      "hits": 729,
+      "min": 1.460313203693886e-9,
+      "max": 1.4603138698277007e-9,
+      "fixtureCenterlineSetback": 4.12084610644755,
+      "counterCenter": [
+        -66.15,
+        0.056,
+        4.7
+      ],
+      "shopLotsWorld": [
+        [
+          -72,
+          -57,
+          -20,
+          -6
+        ],
+        [
+          -72,
+          -57,
+          6,
+          20
+        ]
+      ],
+      "reservedKeeperPointsWorld": [
+        [
+          -64,
+          -3.5
+        ],
+        [
+          -64,
+          3.5
+        ]
+      ],
+      "draws": 379,
+      "triangles": 491448
+    },
+    "outfitter-desktop": {
+      "viewport": [
+        1320,
+        800
+      ],
+      "view": "outfitter",
+      "total": 729,
+      "hits": 729,
+      "min": 1.460313203693886e-9,
+      "max": 1.4603138698277007e-9,
+      "fixtureCenterlineSetback": 4.12084610644755,
+      "counterCenter": [
+        -66.15,
+        0.056,
+        4.7
+      ],
+      "shopLotsWorld": [
+        [
+          -72,
+          -57,
+          -20,
+          -6
+        ],
+        [
+          -72,
+          -57,
+          6,
+          20
+        ]
+      ],
+      "reservedKeeperPointsWorld": [
+        [
+          -64,
+          -3.5
+        ],
+        [
+          -64,
+          3.5
+        ]
+      ],
+      "draws": 423,
+      "triangles": 530543
+    },
+    "outfitter-portrait": {
+      "viewport": [
+        402,
+        874
+      ],
+      "view": "outfitter",
+      "total": 729,
+      "hits": 729,
+      "min": 1.460313203693886e-9,
+      "max": 1.4603138698277007e-9,
+      "fixtureCenterlineSetback": 4.12084610644755,
+      "counterCenter": [
+        -66.15,
+        0.056,
+        4.7
+      ],
+      "shopLotsWorld": [
+        [
+          -72,
+          -57,
+          -20,
+          -6
+        ],
+        [
+          -72,
+          -57,
+          6,
+          20
+        ]
+      ],
+      "reservedKeeperPointsWorld": [
+        [
+          -64,
+          -3.5
+        ],
+        [
+          -64,
+          3.5
+        ]
+      ],
+      "draws": 384,
+      "triangles": 477112
+    }
+  }
+}
