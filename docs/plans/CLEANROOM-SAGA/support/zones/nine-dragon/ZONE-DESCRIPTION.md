@@ -13,8 +13,9 @@ ever built, from the first step to the last.
 It is one zone of a bigger MMO world, joined to its neighbours by
 roads, so it fits inside one 500 × 500 × 500 m cube and never grows.
 Four streets enter at the middle of the cube's four sides, halfway up,
-each crossing a bridge off the edge to the rest of the world; nothing
-beyond needs to exist yet. Both mini dungeons sit inside the cube too.
+each crossing a bridge off the edge to the rest of the world;
+nothing beyond needs to exist yet. All three mini dungeons sit
+inside the cube too.
 
 - **Use the whole cube, every corner of it.** The city fills the full
   500 × 500 m footprint and its full height, from the black water on
@@ -53,9 +54,14 @@ that you can start with:
 - Weather with weight: drizzle, and typhoons that take your glide.
 - Secrets, vistas, caches and collectibles on every level.
 - Levels 1 to 20, levelled by fighting.
-- Two mini dungeons: a flooded gambling den in the sump, fought room
-  by room as the water rises, and a pagoda of humming servers hung
-  under the crown, fought floor by floor from its roof to its root.
+- Three mini dungeons: the old stone fort the whole city was built
+  on, still standing in the black water of the sump with nine cities
+  pressing down on its roof, fought hall by hall through its
+  courtyards to its gate; a gilded floating restaurant as big as a
+  palace, moored in the black water, fought deck by deck from its
+  banquet halls down to its hull; and a pagoda of humming servers
+  hung under the crown, fought floor by floor from its roof to its
+  root.
 
 ## Features
 
