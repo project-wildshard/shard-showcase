@@ -53,7 +53,7 @@ tr.overall td{border-bottom:2px solid var(--ink)}
 .panel .sc span{display:block;font-size:12px;color:var(--mute)}
 .panel h4{margin:14px 0 4px;font-size:13px}
 .panel p{margin:0 0 8px}
-.panel ul{padding-left:18px;margin:4px 0}
+.panel ul,.panel ol{padding-left:18px;margin:4px 0}
 .panel code{font-size:12px;overflow-wrap:anywhere}
 .close{display:none}
 .empty{color:var(--mute)}
@@ -121,7 +121,7 @@ const narrow=()=>matchMedia('(max-width:1000px)').matches;
 document.getElementById('close').onclick=()=>{panel.hidden=true};
 if(narrow())panel.hidden=true;
 const plain=s=>String(s||'').replace(/\*/g,'').replace(/\s+/g,' ');
-Promise.all([fetch('data.json').then(r=>r.json()),fetch('catalogue.json').then(r=>r.ok?r.json():{}).catch(()=>({}))]).then(([D,CAT])=>{
+Promise.all([fetch('data.json').then(r=>r.json()),fetch('catalogue.json').then(r=>r.ok?r.json():{}).catch(()=>({})),fetch('briefs.json').then(r=>r.ok?r.json():{}).catch(()=>({}))]).then(([D,CAT,BR])=>{
   const cats=D.categories,crit=D.criteria;
   const zs=D.zones.map(z=>{
     const s=z.scores||{};
@@ -154,11 +154,13 @@ Promise.all([fetch('data.json').then(r=>r.json()),fetch('catalogue.json').then(r
   });
   const grid=document.getElementById('grid');
   grid.innerHTML=h+'</tbody>';
+  const briefHtml=z=>{const b=BR[z.folder];if(!b)return '';const p=b.projected||{};const po=avg(cats.map(c=>p[c.id]));
+    return '<h4>Round-1 brief: '+f1(z.overall)+' → '+f1(po)+' projected</h4><p class="empty">'+cats.map(c=>c.id+' '+f1(p[c.id])).join(' · ')+'. '+(b.fix_first||[]).length+' fixes first, then five borrows:</p><ol>'+(b.borrows||[]).map(x=>'<li>'+esc(x.title)+' <span class="empty">('+esc((x.criteria||[]).join(', '))+')</span></li>').join('')+'</ol><p class="empty">Full brief: <code>support/zone-review/briefs/'+esc(z.folder.replace(/^cleanroom-/,''))+'-r1/BRIEF.md</code></p>'};
   const showZone=z=>{
     const list=a=>a&&a.length?'<ul>'+a.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul>':'<p class="empty">none listed</p>';
     detail.innerHTML='<h2>'+esc(z.name)+'</h2><p class="empty">'+(z.ws?'Wildshard engine zone':'Clean room')+' · <code>'+esc((z.sha||'').slice(0,8))+'</code></p>'+
       '<div class="sc"><div><b>'+f1(z.overall)+'</b><span>overall</span></div>'+cats.map(c=>'<div><b style="font-size:22px">'+f1(z.cat[c.id])+'</b><span>'+c.id+'</span></div>').join('')+'</div>'+
-      '<h4>Verdict</h4><p>'+esc(z.verdict||'')+'</p><h4>Fix first</h4>'+list(z.fix_first)+'<h4>Top strengths</h4>'+list(z.top_strengths)+'<h4>Top gaps</h4>'+list(z.top_gaps);
+      '<h4>Verdict</h4><p>'+esc(z.verdict||'')+'</p>'+briefHtml(z)+'<h4>Fix first</h4>'+list(z.fix_first)+'<h4>Top strengths</h4>'+list(z.top_strengths)+'<h4>Top gaps</h4>'+list(z.top_gaps);
   };
   const show=(zi,k)=>{
     const z=zs[zi];if(!z)return;

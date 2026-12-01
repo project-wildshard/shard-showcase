@@ -1,0 +1,622 @@
+{
+ "cleanroom-brasscap": {
+  "fix_first": [
+   "No title screen; dead Save & Quit",
+   "More than two attackers; no off-screen warning",
+   "Elite Old Scratch on the first quest road",
+   "Band leaks into lesson areas",
+   "Failed happening leaves its pack",
+   "Second main step stalls",
+   "Unguarded lethal edges on quest routes",
+   "Snagged approaches",
+   "Camera in rock and walls; Wen's close-up",
+   "Desktop aim is a hold; wrong-device hints",
+   "Wrong travel arrival banner",
+   "Boiler Bess and the Deacon",
+   "Small opening-route breaks"
+  ],
+  "borrows": [
+   {
+    "title": "Brasscap keeps its own hours",
+    "criteria": [
+     "M1",
+     "A7",
+     "W9"
+    ]
+   },
+   {
+    "title": "The wire (chat as an icon and a badge)",
+    "criteria": [
+     "U10",
+     "M4",
+     "M1"
+    ]
+   },
+   {
+    "title": "Reasons to ride back",
+    "criteria": [
+     "M11",
+     "M5"
+    ]
+   },
+   {
+    "title": "A quiet HUD that grows in a fight",
+    "criteria": [
+     "U3",
+     "U5"
+    ]
+   },
+   {
+    "title": "The front door",
+    "criteria": [
+     "U1",
+     "U2"
+    ]
+   }
+  ],
+  "projected": {
+   "G": 6.83,
+   "W": 7.08,
+   "M": 6.83,
+   "A": 6.38,
+   "U": 6.7,
+   "P": 6.5
+  }
+ },
+ "cleanroom-cratefall": {
+  "fix_first": [
+   "Camera inside rock loses the hero",
+   "Split frame on desktop aim (re-check)",
+   "FPS counter on for every player",
+   "More than two attackers at once",
+   "Gate elites kill before they teach",
+   "Foreman Unit 7 pulls the sentry camp",
+   "Walks snag, Gauntlet porch included",
+   "Band gates walked round at level 1",
+   "Quest tracker jumps to newest and goes blank",
+   "Bounties self-pay while pointing at the board",
+   "Waste Not completes on accept",
+   "Stale course timer and Tuning badge",
+   "HUD text prints over text",
+   "Falls through the vault floor"
+  ],
+  "borrows": [
+   {
+    "title": "A HUD that goes quiet, and a day that ebbs",
+    "criteria": [
+     "U3",
+     "U11",
+     "U10",
+     "W9"
+    ]
+   },
+   {
+    "title": "A guide that follows the road",
+    "criteria": [
+     "W10",
+     "U6",
+     "U9"
+    ]
+   },
+   {
+    "title": "Clocking off, a finish worth reaching",
+    "criteria": [
+     "P7"
+    ]
+   },
+   {
+    "title": "Levelled by fighting, read at a glance",
+    "criteria": [
+     "M2"
+    ]
+   },
+   {
+    "title": "Brasswick on a clock",
+    "criteria": [
+     "A7"
+    ]
+   }
+  ],
+  "projected": {
+   "G": 7.67,
+   "W": 7.58,
+   "M": 7.58,
+   "A": 7.13,
+   "U": 7.5,
+   "P": 7.17
+  }
+ },
+ "cleanroom-driftwood": {
+  "fix_first": [
+   "Shop never opens from talk",
+   "No chat entry point",
+   "No loading screen",
+   "Menus and talk don't pause; death over dialogue",
+   "Hubs aren't safe",
+   "Camp walled from first quest; lookout step 1.6 m",
+   "No walk route to Keeper Fitch; Fitch speaks Nana's line",
+   "Boat runs aground with no way off; Mossback slope",
+   "Chase camera jams at pinch points",
+   "Desktop right-click isn't an aim toggle",
+   "Marigold escape and ship boarding need forcing",
+   "Unfair fights at named places and bosses",
+   "Whole chain unassisted from a fresh save"
+  ],
+  "borrows": [
+   {
+    "title": "Other adventurers on the water, and a light chat",
+    "criteria": [
+     "M1",
+     "M4",
+     "U10",
+     "U5"
+    ]
+   },
+   {
+    "title": "One quiet HUD, fixed thumbs, and hints once",
+    "criteria": [
+     "U3",
+     "U11",
+     "W1"
+    ]
+   },
+   {
+    "title": "Fair fights: two attackers, a clear tell",
+    "criteria": [
+     "M7",
+     "M12"
+    ]
+   },
+   {
+    "title": "Gear worth buying, at every hub",
+    "criteria": [
+     "M5",
+     "M6",
+     "M3",
+     "U8"
+    ]
+   },
+   {
+    "title": "Happenings you see from afar and join",
+    "criteria": [
+     "W11",
+     "W6",
+     "W9"
+    ]
+   }
+  ],
+  "projected": {
+   "G": 6.83,
+   "W": 6.92,
+   "M": 6.67,
+   "A": 6.25,
+   "U": 6.5,
+   "P": 6.17
+  }
+ },
+ "cleanroom-mossgate": {
+  "fix_first": [
+   "Loading screen and no upside-down first frame",
+   "Waypoints point at the next reachable objective",
+   "Ford Brazier and Millrace finish out of Old Gulper's reach",
+   "Bounty board opens",
+   "Bryony's stable works",
+   "Burdock's root lift works",
+   "Lamp Oil relights the flame",
+   "Ending waits for Old Hush",
+   "Desktop right-click is an aim toggle",
+   "Camera and hero keep out of solid things",
+   "No HUD overlaps, one toast, downs minimap, hint retires"
+  ],
+  "borrows": [
+   {
+    "title": "Roads that lead, and ground that says where you are",
+    "criteria": [
+     "W10",
+     "W9",
+     "G2",
+     "G5",
+     "P1",
+     "P3"
+    ]
+   },
+   {
+    "title": "A camera that shows the fight, the threat and the speaker",
+    "criteria": [
+     "G4",
+     "M7",
+     "M9",
+     "A7"
+    ]
+   },
+   {
+    "title": "Other folk on the roads, chat, and a Hollow that keeps hours",
+    "criteria": [
+     "M1",
+     "M4",
+     "U10",
+     "A7",
+     "U5"
+    ]
+   },
+   {
+    "title": "A quiet HUD by context, and hints once",
+    "criteria": [
+     "U3",
+     "U11",
+     "U5",
+     "U6",
+     "U9",
+     "P2"
+    ]
+   },
+   {
+    "title": "Old Hush as a set piece, and a morning-came card",
+    "criteria": [
+     "W5",
+     "M12",
+     "P7"
+    ]
+   }
+  ],
+  "projected": {
+   "G": 6.17,
+   "W": 6.75,
+   "M": 6.92,
+   "A": 6.25,
+   "U": 6.6,
+   "P": 6.33
+  }
+ },
+ "cleanroom-nalati": {
+  "fix_first": [
+   "No loading screen",
+   "Opening fights kill a level-1 hero",
+   "Night host at the horse step",
+   "The climb back to the Sky Meadow",
+   "Snags at camp and in the field",
+   "Camera inside geometry and the vista frame",
+   "Right-click aim is a hold",
+   "Escape across panels",
+   "Armour never shows",
+   "Lamb pick-up reach",
+   "Raid clock hidden behind the main quest"
+  ],
+  "borrows": [
+   {
+    "title": "Riders on the summer pasture, and the alarms they answer",
+    "criteria": [
+     "M1",
+     "M4",
+     "U10",
+     "W11",
+     "A7",
+     "U5"
+    ]
+   },
+   {
+    "title": "A fair fight you can read before it lands",
+    "criteria": [
+     "M7",
+     "M2",
+     "G6",
+     "A3"
+    ]
+   },
+   {
+    "title": "A HUD that goes quiet and teaches the thumb once",
+    "criteria": [
+     "U3",
+     "U11",
+     "U6"
+    ]
+   },
+   {
+    "title": "The horse in the first session",
+    "criteria": [
+     "W1",
+     "W9",
+     "M6"
+    ]
+   },
+   {
+    "title": "The gold barrow and its defenders in their own forms",
+    "criteria": [
+     "A4",
+     "P1",
+     "G2"
+    ]
+   }
+  ],
+  "projected": {
+   "G": 6.67,
+   "W": 7.42,
+   "M": 7.08,
+   "A": 6.38,
+   "U": 6.4,
+   "P": 7.0
+  }
+ },
+ "cleanroom-nine-dragon": {
+  "fix_first": [
+   "Waypoint routes along walkable ground, first pin on Lam",
+   "Crown retry resets dragon HP and phase together",
+   "Rat Alley wall tap out of the facade, anchors in view",
+   "Fort Breach door wins its interact over the dock",
+   "Mr. Ho reachable, no nameplate through walls",
+   "No XP or kills from falls while climbing or diving",
+   "Desktop right-click aim is a toggle",
+   "No damage from unseen attackers on the Rain Well stair",
+   "Dialogue never blocks walking; quests never hide shops",
+   "No Dragon Line prompt while the line is asleep",
+   "Enemies detour walls; lunges stay on the street",
+   "Messages never overlap or slide under controls"
+  ],
+  "borrows": [
+   {
+    "title": "Fair fights: every attacker waits its turn",
+    "criteria": [
+     "M7",
+     "A5"
+    ]
+   },
+   {
+    "title": "A map of every level you can plan a route on",
+    "criteria": [
+     "U7",
+     "W10"
+    ]
+   },
+   {
+    "title": "A camera that pulls in, never through",
+    "criteria": [
+     "P4",
+     "G4",
+     "P2"
+    ]
+   },
+   {
+    "title": "The Stack talks back: couriers, radio, hours",
+    "criteria": [
+     "M1",
+     "U10",
+     "M4",
+     "A7"
+    ]
+   },
+   {
+    "title": "A quiet HUD that changes with what you do",
+    "criteria": [
+     "U3",
+     "U5",
+     "U11"
+    ]
+   }
+  ],
+  "projected": {
+   "G": 6.67,
+   "W": 7.08,
+   "M": 6.75,
+   "A": 6.25,
+   "U": 6.5,
+   "P": 6.17
+  }
+ },
+ "cleanroom-pine-hollow": {
+  "fix_first": [
+   "Respawn on the lodge roof",
+   "Wolves hover, stick and pile on slopes",
+   "More than two attackers; legends kill unread",
+   "Wolves at the lodge; talk camera misses Maren",
+   "Ride exits drop you into a live pack",
+   "Waypoint into water, and snags",
+   "Camera inside rocks and walls",
+   "Dock and mill objectives can't be acted on",
+   "Bosses won by dying",
+   "Desktop right-click aim is a hold",
+   "Prompts and hints don't match the device",
+   "Continue offered on a fresh profile"
+  ],
+  "borrows": [
+   {
+    "title": "Fights you lose by misreading them",
+    "criteria": [
+     "M7",
+     "W5",
+     "G6",
+     "A3",
+     "A5",
+     "M6"
+    ]
+   },
+   {
+    "title": "A lodge that lives, and hunters on the roads",
+    "criteria": [
+     "M1",
+     "A7",
+     "U10",
+     "M4",
+     "U5"
+    ]
+   },
+   {
+    "title": "Creatures and people that hold up at arm's length",
+    "criteria": [
+     "A4",
+     "A6",
+     "A1",
+     "P2",
+     "A5"
+    ]
+   },
+   {
+    "title": "A first circuit that pays, and happenings seen from afar",
+    "criteria": [
+     "W1",
+     "W9",
+     "W11",
+     "W8",
+     "M5",
+     "M6"
+    ]
+   },
+   {
+    "title": "A horse for the forest floor",
+    "criteria": [
+     "M8",
+     "A8",
+     "W7"
+    ]
+   }
+  ],
+  "projected": {
+   "G": 6.17,
+   "W": 6.67,
+   "M": 6.33,
+   "A": 5.63,
+   "U": 6.0,
+   "P": 6.17
+  }
+ },
+ "cleanroom-signal-dunes": {
+  "fix_first": [
+   "Detailed loading screen",
+   "Safe spawn",
+   "Safe opening road",
+   "No foe deaths in the Singer step",
+   "Named fights deliberate and retryable",
+   "Uzur-Tor answers ranged play; climb readable",
+   "Camel faster than a run, no stalls, pen exit",
+   "Dry Run offer order and mounted retry",
+   "Waypoints route round walls; board from any side",
+   "Talk and shop prompts; speakers face the hero",
+   "Desktop aim toggles",
+   "Stop tracking, one label, desktop Chart edges",
+   "Boss roar plays",
+   "Scripted cameras outside geometry",
+   "Cape clear of body and stick"
+  ],
+  "borrows": [
+   {
+    "title": "The desert takes turns",
+    "criteria": [
+     "M7",
+     "A5",
+     "W1",
+     "M12"
+    ]
+   },
+   {
+    "title": "A camera that never hides the hero",
+    "criteria": [
+     "G4",
+     "P3",
+     "P4"
+    ]
+   },
+   {
+    "title": "A HUD that rests, a first fight that is taught",
+    "criteria": [
+     "U3",
+     "U11"
+    ]
+   },
+   {
+    "title": "Other riders on the Salt Road, a quiet chat",
+    "criteria": [
+     "M1",
+     "M4",
+     "U10",
+     "U5"
+    ]
+   },
+   {
+    "title": "Lastwater at work",
+    "criteria": [
+     "A7",
+     "M1"
+    ]
+   }
+  ],
+  "projected": {
+   "G": 6.33,
+   "W": 7.08,
+   "M": 6.92,
+   "A": 5.88,
+   "U": 6.7,
+   "P": 6.0
+  }
+ },
+ "cleanroom-sky-reach": {
+  "fix_first": [
+   "A real loading screen",
+   "A safe opening to Kitewick",
+   "The windglass step finishes",
+   "Old Butterhorn off the level 2 route",
+   "Ledge gunners can be answered",
+   "A Mossback save loads on solid ground",
+   "The Storm Crown floor seam",
+   "Harrow beatable, a fall keeps the fight",
+   "Free Zephra shows as required",
+   "No happening during a boss",
+   "Snags and bodies that overlap",
+   "Heights routes and a way home from the Crown",
+   "The camera stays out of the scenery",
+   "Desktop right-click aim toggles",
+   "Main quest stays tracked, prompts current",
+   "Quest items off the sell list",
+   "A clean run from level 1 to victory"
+  ],
+  "borrows": [
+   {
+    "title": "A first fifteen minutes that builds to the board",
+    "criteria": [
+     "W1",
+     "M6",
+     "W9",
+     "M12"
+    ]
+   },
+   {
+    "title": "Fair fights: two at a time, warned, and readable",
+    "criteria": [
+     "M7",
+     "G6",
+     "A3",
+     "A5"
+    ]
+   },
+   {
+    "title": "Kitewick lives without you",
+    "criteria": [
+     "M1",
+     "A7",
+     "U10",
+     "M4"
+    ]
+   },
+   {
+    "title": "Edges that hold, and a fall that costs seconds",
+    "criteria": [
+     "W10",
+     "P4"
+    ]
+   },
+   {
+    "title": "A quiet HUD with one of everything",
+    "criteria": [
+     "U3",
+     "U11"
+    ]
+   }
+  ],
+  "projected": {
+   "G": 6.67,
+   "W": 7.0,
+   "M": 6.33,
+   "A": 6.38,
+   "U": 6.6,
+   "P": 6.33
+  }
+ }
+}

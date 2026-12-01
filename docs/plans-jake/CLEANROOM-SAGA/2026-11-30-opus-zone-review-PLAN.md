@@ -6,13 +6,12 @@
 > (*"Approved"*), said go on the reviews (*"Go and run zone review for
 > all the zones. I want to see the artifact board the heatmap upon
 > completion"*), then on the roll-out (question tool, 2026-12-01:
-> ZR6 and ZR7, then ZR8). Done: ZR1–ZR7, and ZR12's review (Brasscap,
-> 6.17). The board
-> (https://claude.ai/artifact/AVcxtEdv2KaU95gMEZ8VYD) holds 13 zones
-> and the catalogue. Cratefall's review is in its room
-> (`docs/REVIEW-R1.md`, `7b216f4`). Now: ZR8, the round-1 briefs for
-> all nine rooms, weakest first. Then ZR9, ZR10's brief links and
-> ZR11 after Jake's Fable runs.
+> ZR6 and ZR7, then ZR8). Done: ZR1–ZR8 and ZR10, and ZR12's review
+> and brief (Brasscap). The board
+> (https://claude.ai/artifact/AVcxtEdv2KaU95gMEZ8VYD) holds 13 zones,
+> the catalogue and all nine briefs. Cratefall's review is in its room
+> (`docs/REVIEW-R1.md`, `7b216f4`). Open: ZR9 (how the rooms receive
+> their briefs waits on Jake), then ZR11 after his Fable runs.
 > Ask: A28.
 
 Saga: [cleanroom saga](2026-11-26-opus-cleanroom-saga-master-PLAN.md),
@@ -149,14 +148,23 @@ merged `REVIEW.md`; briefs as `support/zone-review/briefs/<room>-r1/`
   the board in every cell's panel (`board/catalogue.json`). No zone
   reaches 7 on W9, W10, M7, A7, U3 or P4; those point to an outside
   bar. Rebuilt by `board/build.py` then `board/rollup.py`.
-- [ ] **ZR8 Round-1 briefs.** One per clean room, by a triple: an
-  Opus and a Codex brief written blind from the room's merged review
-  and the catalogue, merged by a third Opus into
-  `support/zone-review/briefs/<room>-r1/BRIEF.md`: a fix-first list (P
-  scored 0–2, broken mechanics), then the five borrows that most lift
-  its weakest categories toward 7. Content borrows the shape and
-  amount, never the content. Words and media only, no code paths.
-  Done when all eight exist.
+- [x] **ZR8 Round-1 briefs.** One per clean room, by a triple: an Opus
+      and a Codex brief written blind from the room's merged review and
+      the catalogue, merged by a third Opus into
+      `support/zone-review/briefs/<room>-r1/BRIEF.md`: a fix-first list
+      (P scored 0–2, broken mechanics), then the five borrows that most
+      lift its weakest categories toward 7. Content borrows the shape
+      and amount, never the content. Words and media only, no code
+      paths. Done when all eight exist. **Done** 2026-12-01, nine with
+      Brasscap: `support/zone-review/briefs/<room>-r1/` (`opus.md`,
+      `codex.md`, `BRIEF.md`), written to
+      [BRIEF-WRITER.md](support/zone-review/BRIEF-WRITER.md) and merged
+      to [BRIEF-MERGER.md](support/zone-review/BRIEF-MERGER.md). Each
+      borrow has a standalone Build part and a Source part that
+      `board/room_copy.py` strips for the room. Projected: Cratefall
+      7.44 (every category 7 or more), Nalati 6.83, Brasscap 6.72, Nine
+      Dragon 6.57, Driftwood 6.56, Sky Reach 6.55, Mossgate 6.50, Signal
+      Dunes 6.48, Pine Hollow 6.16.
 - [ ] **ZR9 Drop into the rooms.** Each clean room gets its review
   and its brief, uncommitted, as `REVIEW-R1.md` and `BORROW-R1.md`.
   Done when all eight rooms hold both and nothing in them is
@@ -165,10 +173,12 @@ merged `REVIEW.md`; briefs as `support/zone-review/briefs/<room>-r1/`
   that"*): its review went in as `docs/REVIEW-R1.md`, committed and
   pushed (`7b216f4`), scrubbed to the standalone rule (no evidence
   key, decision ids or calibration section pointing back here).
-- [ ] **ZR10 The board.** One artifact: a 12-zone by 56-criteria
+- [x] **ZR10 The board.** One artifact: a 12-zone by 56-criteria
   heatmap, each cell opening its strength, weakness and evidence; the
   catalogue; links to the briefs. Done when it is published and
-  linked from this plan.
+  linked from this plan. **Done** 2026-12-01:
+  https://claude.ai/artifact/AVcxtEdv2KaU95gMEZ8VYD, 13 zones, the
+  catalogue in every cell and each room's brief in its zone panel.
 - [ ] **ZR11 Re-review after each Fable run.** Jake runs the rooms
   weakest first. When a room's run ends, a new triple re-reviews all 56
   criteria at the new SHA, and the board is re-published. Done when
@@ -177,7 +187,8 @@ merged `REVIEW.md`; briefs as `support/zone-review/briefs/<room>-r1/`
   dropped the same way
   when its `NEXT.md` says it plays to its boss. Done when it has a
   review, a brief and a place on the board. Review and board done
-  2026-12-01 (`0bd6c91f`, 6.17); the brief waits on ZR8.
+  2026-12-01 (`0bd6c91f`, 6.17), and its brief with ZR8; it drops
+  into its room with the others at ZR9.
 
 Later rounds (round 2 on toward best-in-class) start only on Jake's
 word, as new rows.

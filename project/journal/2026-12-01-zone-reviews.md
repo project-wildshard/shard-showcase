@@ -168,3 +168,14 @@ fifth borrow is the barrow and its bosses in their own forms.
 
 Cratefall merged at a projected 7.44 with every category at 7 or more,
 the first brief that clears the bar on paper.
+
+## ZR8 done
+
+Brasscap merged last at a projected 6.72, so all nine briefs exist.
+Every room's brief reaches for the same three things the board showed:
+fair fights, a quiet HUD and other people with a light chat. The room
+copies come from `board/room_copy.py`, which strips the Source parts,
+the drafts' differences and the JSON and refuses any other room's
+name. Its first run caught a numbered "Where the drafts differed"
+heading in Cratefall's brief that it had missed. The board's zone
+panels now show each brief.
