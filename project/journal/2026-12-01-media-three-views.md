@@ -56,3 +56,7 @@ name), so room runs go from `$TMPDIR`.
 GitHub's renderer turns `height="180"` into `height:auto;
 max-height:180px`. The aspect holds, so all three takes come out 180
 px high: a 770 px row in an 804 px README column.
+
+MV1 is marked done in the plan (`063d178`). Next come the room rows,
+two at a time. Each lane starts from lane-brief.md's "Three-view
+re-shoot".

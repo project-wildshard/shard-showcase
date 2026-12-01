@@ -4,8 +4,8 @@
 
 > **State:** in progress, 2026-12-01. Jake: *"hey brasscap media is
 > ready right ?"*, *"so that means you can use a subagent to run the
-> media in 3 viewports plan to completion ?"*. MV1 is building (one
-> Opus lane), then the rooms two at a time, then MV11. Ask: A30.
+> media in 3 viewports plan to completion ?"*. MV1 is done
+> (`063d178`); next the rooms two at a time, then MV11. Ask: A30.
 
 Saga: [cleanroom saga](2026-11-26-opus-cleanroom-saga-master-PLAN.md),
 phase 1. It follows the
@@ -70,7 +70,7 @@ Read in this order:
 
 | Row  | Work                                        | State           |
 |------|---------------------------------------------|-----------------|
-| MV1  | The kit shoots, checks and shows 3 views    | open            |
+| MV1  | The kit shoots, checks and shows 3 views    | done `063d178`  |
 | MV2  | Nalati                                      | open, after MV1 |
 | MV3  | Sky Reach                                   | open, after MV1 |
 | MV4  | Signal Dunes                                | open, after MV1 |
@@ -83,6 +83,32 @@ Read in this order:
 | MV11 | The showcase site shows the three together  | open, after MV2 |
 
 ### MV1 The kit shoots, checks and shows three views (here)
+
+**Done** 2026-12-01, `063d178`. All four done-when checks were run;
+the commit body has the evidence.
+
+- **Mossgate fails.** The new checker names 139 stills under "takes"
+  (all 151 shots but the 12 HUD shots with three takes), run read-only
+  from a `$TMPDIR` copy. It fails on all eight kit rooms, with 109 to
+  139 stills each.
+- **The fixture passes.** It also fails on seven breaks, each named.
+  The fixture is
+  [three-view-fixture.mjs](support/media/three-view-fixture.mjs), to
+  re-run after any checker change.
+- **One row on GitHub.** The GitHub render shows each shot as one row
+  of three takes 180 px high, 770 px wide.
+- **The standalone grep over `kit/` is empty.**
+
+What a room lane needs to know:
+
+- **Shot floors.** A still floor now counts shots, and each view's
+  floor counts its takes. HUD is 15 shots, not 40 stills.
+- **`views` keeps its shape** (an array) but needs `single`. A shot may
+  add `lens: { d: {...} }`; the runner has `M.v` and `M.lens`.
+- **The copy list** and per-room notes are in
+  [lane-brief.md](support/media/lane-brief.md), "Three-view re-shoot".
+  Pine Hollow's features are 19 shots against 20, and its clone has
+  three dirty zone stills.
 
 In `support/media/kit/`:
 
