@@ -80,7 +80,7 @@ Read in this order:
 | MV8  | Mossgate                                    | open, after MV1 |
 | MV9  | Cratefall (the Showcase room)               | open, after MV1 |
 | MV10 | Brasscap                                    | open, after MV1 |
-| MV11 | The showcase site shows the three together  | open, after MV2 |
+| MV11 | The showcase site shows the three together  | done `4a609d7`  |
 
 ### MV1 The kit shoots, checks and shows three views (here)
 
@@ -250,6 +250,19 @@ Done when: a pinned room with three-view media shows three takes per
 tile on a desktop zone page; `pnpm check` and `pnpm test:e2e` pass
 there; the e2e has a case that fails if a tile shows only one take of
 a three-take shot.
+
+**Done** 2026-12-01, showcase.wildshard.io `4a609d7`, deployed and
+live, with Nalati (`67c24b9`) and Sky Reach (`6471a38`) pinned by
+the pin bump (`d61f7b3`). `takes.ts` groups an item's stills by
+shot and needs all three takes, so an old-format or half re-shot
+room keeps its one tile. At 1440 wide a row stands 315 px high; an
+upright phone shows the portrait take with "+2", a sideways one the
+landscape take. The card and og:image take the desktop golden. The
+e2e `takes.spec.ts` checks Nalati and every other pin; a CSS mutant
+that hides two takes fails it. `pnpm check` and the e2e (78 passed)
+are green. Left for Jake: one row per shot makes a zone section much
+longer than the old portrait grid; two rows across start only past
+about 1560 px.
 
 ## Seams
 

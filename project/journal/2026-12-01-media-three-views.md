@@ -87,3 +87,11 @@ between staging and the shutter drift out of a narrow portrait
 frame, so four combat shots turn their portrait camera toward them.
 Contact sheets (one row per shot, three takes at one height) made it
 quick to look at all 384 takes. No still needed `single`.
+
+MV11, the site (showcase.wildshard.io `4a609d7`). The rooms' new
+README line already parsed into three stills per shot; the site
+only showed the first. It now groups them by shot and shows a row
+of three at one height, or the take a phone is held for. A room
+not yet re-shot falls through to the old tile, so the pin bump can
+bring rooms in one by one. The catch is length: one row per shot
+makes the zone section several times taller on a desktop.
