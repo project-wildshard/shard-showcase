@@ -503,8 +503,10 @@ own sound), cut fast and ending on all nine together. Brasscap has no
 trailer until CM9 shoots it, so its part comes from its
 `docs/media/` stills until then; the script re-cuts in a minute when
 it lands. The script lives here in `src/scripts/hype-trailer/`; the
-mp4 is not committed (it lives in the rooms' own media and on a
-claude.ai artifact), since no room may know this repo.
+mp4 is not committed: the master is `~/Movies/wildshard/nine-rooms-45s.mp4`
+on the MacBook and a web copy plays on the
+[artifact](https://claude.ai/artifact/KffuPRizCp6PpXgwQbu1Bm). No room
+holds it, since no room may know this repo.
 
 Done when: the script renders a 45.0 s 1920x1080 H.264 + AAC mp4 with
 all nine rooms in it, Jake has it on an artifact opened in Chrome,
