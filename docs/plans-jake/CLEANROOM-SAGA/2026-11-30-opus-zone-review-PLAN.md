@@ -1,11 +1,11 @@
-# Review the zones: one rubric, twelve zones
+# Review every zone, then roll the strengths out
 
 > Written by: Claude
 
-> **State:** ready for review, 2026-11-30. The rubric comes first
-> (Jake: *"we need to make a review rubric plan first"*). Jake has
-> ruled on every open decision and all seven conflicts (Decided,
-> below). No zone is reviewed until he says go on ZR1. Ask: A28.
+> **State:** ready for review, 2026-11-30. The rubric and the
+> roll-out are settled (RUBRIC.md and the grill,
+> `project/brainstorms/2026-11-30-zone-review.md`, D41). No zone is
+> reviewed until Jake says go on ZR1. Ask: A28.
 
 Saga: [cleanroom saga](2026-11-26-opus-cleanroom-saga-master-PLAN.md),
 beside phase 1. Surveyed 2026-11-30 against this repo at `c2d1d85`.
@@ -35,6 +35,13 @@ movement and mounts, camera, zone depth, maps, character and
 inventory UI, physics, and whether the zone is built well, all
 rolling up into six: Graphics; Good zone, content and world; Good and
 fun MMO; Well animated and detailed; UI and HUD; Polished, no slop.
+
+**The point** (Jake, the grill, 2026-11-30): *"basically we want to
+review all zones, so that some zones can borrow concepts & tehcniques
+from other zones … We want to beef up the cleanrooms, and have them
+borrow from other cleanrooms to all beef up to the same level of
+quality, graphics, polish, content, etc."* The review is the first
+half; the roll-out of strengths (D41) is the second.
 
 ## The twelve zones
 
@@ -70,33 +77,63 @@ evidence or `?`.
 
 ## Rows
 
-Each row is one Codex lane's job, under an hour.
+Codex lanes (GPT 6.2 sol, at most 5 at once) play and score. The
+Opus coordinator writes the catalogue and the briefs (D41).
 
-- [ ] **ZR1 Freeze the rubric.** Jake reviews RUBRIC.md and
-  answers the open decisions; it is frozen into
-  `support/zone-review/RUBRIC.md`. Done when he approves and the
-  file matches.
+**Part 1: review**
+
+- [ ] **ZR1 Freeze the rubric.** Jake says go on RUBRIC.md, after a
+  read of Cratefall's `docs/HUD-STUDY.md`, `HUD.md` and
+  `AAA-PLAN.md`. Done when he approves and its State says frozen.
 - [ ] **ZR2 Launch lines.** For each of the 12 zones, one verified
   command that serves it and one that plays it to the boss. Done when
   each line has run once and its output is noted in
   `support/zone-review/LAUNCH.md`.
-- [ ] **ZR3 Calibrate.** Two lanes score Cratefall alone, without seeing
-      each other's work. Done when every criterion where they differ by
-      3 or more (out of 10) has a sharper anchor in RUBRIC.md, and the
-      lane's time is noted (over an hour splits ZR4 and ZR5 by
-      category).
-- [ ] **ZR4 Review the four Wildshard zones,** one lane each. Done
-  when four review files exist, every score with evidence or `?`.
-- [ ] **ZR5 Review the eight clean rooms,** one lane each, in two
-  waves of four. Done when eight review files exist, same bar.
+- [ ] **ZR3 Calibrate.** Two lanes score Cratefall blind. Done when
+  every criterion where they differ by 3 or more (out of 10) has a
+  sharper anchor in RUBRIC.md, and the lane's time is noted (over an
+  hour splits ZR4 and ZR5 by category).
+- [ ] **ZR4 Review the four Wildshard zones,** one lane each, as a
+  source only (D41). Done when four review files exist here, each
+  pinned to a SHA, every score with evidence or `?`.
+- [ ] **ZR5 Review the eight clean rooms,** one lane each. Done when
+  eight review files exist, same bar.
 - [ ] **ZR6 Paired comparisons.** Pine Hollow, Driftwood, Nalati and
   Nine Dragon, Wildshard against clean room. Done when each pair has
   one page: where each side wins, criterion by criterion.
-- [ ] **ZR7 The board.** All 12 zones by 56 criteria as an artifact
-  for Jake, with the gaps ranked across zones. Done when it is
-  published and linked from this plan.
 
-ZR4 and ZR5 are 12 lanes in three waves of at most 5.
+**Part 2: roll out, round 1**
+
+- [ ] **ZR7 The strengths catalogue.** The Opus coordinator rolls the
+  12 reviews up into `support/zone-review/CATALOGUE.md`: per
+  criterion, the best zone and why; "no room does this well" with
+  the outside bar from Jake's references where none is good; and an
+  "engine candidate" tag on techniques the engine should own one day.
+  Done when every criterion has an entry.
+- [ ] **ZR8 Round-1 briefs.** One per clean room,
+  `support/zone-review/briefs/<room>-r1.md`: a fix-first list (P
+  scored 0–2, broken mechanics), then the five borrows that most lift
+  its weakest categories toward 7. Content borrows the shape and
+  amount, never the content. Words and media only, no code paths.
+  Done when all eight exist.
+- [ ] **ZR9 Drop into the rooms.** Each clean room gets its review
+  and its brief, uncommitted, as `REVIEW-R1.md` and `BORROW-R1.md`.
+  Done when all eight rooms hold both and nothing in them is
+  committed by an agent.
+- [ ] **ZR10 The board.** One artifact: a 12-zone by 56-criteria
+  heatmap, each cell opening its strength, weakness and evidence; the
+  catalogue; links to the briefs. Done when it is published and
+  linked from this plan.
+- [ ] **ZR11 Re-review after each Fable run.** Jake runs the rooms
+  weakest first. When a room's run ends, one lane re-reviews all 56
+  criteria at the new SHA, and the board is re-published. Done when
+  every room has a round-1 re-review.
+- [ ] **ZR12 Brasscap.** Reviewed, briefed and dropped the same way
+  when its `NEXT.md` says it plays to its boss. Done when it has a
+  review, a brief and a place on the board.
+
+Later rounds (round 2 on toward best-in-class) start only on Jake's
+word, as new rows.
 
 ## Seams
 
@@ -104,15 +141,17 @@ ZR4 and ZR5 are 12 lanes in three waves of at most 5.
   to `tmp/zone-review/` in this repo, and review files to
   `support/zone-review/`. This plan owns both.
 - **Clean rooms** belong to Jake's Fable sessions (D34). A lane only
-  runs a room that is idle and level with origin; all seven were on
-  2026-11-30. Brasscap waits for ZC5.
+  runs a room that is idle and level with origin, and pins that SHA.
+  Agents add only the uncommitted `REVIEW-R1.md` and `BORROW-R1.md`
+  (ZR9). Brasscap waits for ZC5.
 - **Wildshard shards** have their own agents. Before ZR4, run `hc ls`
   for each repo and don't review one that is mid-change.
 - **Ports:** each lane serves on its own port, so lanes never share a
   dev server.
 - **Polish Brasswick**
-  ([plan](2026-11-30-opus-polish-brasswick-PLAN.md)) takes
-  Cratefall's review as the input for PB1–PB4.
+  ([plan](2026-11-30-opus-polish-brasswick-PLAN.md)) stays a
+  separate, later pass. Cratefall gets a round-1 brief like every
+  room (D41).
 - **Not read yet:** Cratefall's `docs/HUD-STUDY.md`, `HUD.md` and
   `AAA-PLAN.md`. ZR1 reads them before the rubric is frozen.
 
@@ -127,8 +166,9 @@ zone.
 ## Sync
 
 - `docs/prd.md`: none, because a review isn't a product change.
-- `docs/decisions.md`: the rubric becomes a decision only if Jake
-  makes it the standing bar for zones.
+- `docs/decisions.md`: D41 records the review and roll-out. The
+  rubric itself becomes a decision only if Jake makes it the standing
+  bar for zones.
 - `AGENTS.md`: none.
 - Saga master: this plan is listed beside phase 1.
 

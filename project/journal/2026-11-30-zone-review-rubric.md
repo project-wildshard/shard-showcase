@@ -44,3 +44,12 @@ HUD; polish with no slop), with each item from his list as its own
 criterion. The four lenses folded into them, and the rubric grew from
 47 criteria to 56. Audio, which he listed without a roll-up, sits
 under the MMO category.
+
+Then a grill (28 questions, four at a time once Jake asked for that)
+turned the review into the first half of a roll-out. Every zone is
+scored; the clean rooms borrow from each other until each reaches 7 in
+every category, through briefs that Jake hands his own Fable sessions.
+He went against my recommendation four times: full re-reviews rather
+than touched rows, words-only briefs that Fable may still look past,
+weakest rooms first, and a paragraph per score rather than a line. All
+four cost more and buy depth. D41 holds it; ZR7-ZR12 are the new rows.

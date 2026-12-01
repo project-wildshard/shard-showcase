@@ -98,3 +98,30 @@ the shard itself.
   direction in the zone's existing vibe: *"We want each zone to have
   their own vibe and they already have their own vibes."* Signal Dunes
   goes first. Supersedes D36's concept images and D34's `concept/`.
+- **D41**: 2026-11-30: the zone review feeds a roll-out of strengths.
+  Jake: *"we want to review all zones, so that some zones can borrow
+  concepts & tehcniques from other zones … We want to beef up the
+  cleanrooms, and have them borrow from other cleanrooms to all beef
+  up to the same level"*. From the grill
+  (`project/brainstorms/2026-11-30-zone-review.md`, Q1–Q28):
+  - every zone is scored on RUBRIC.md's 56 criteria, with a short
+    paragraph of strength and of weakness beside each score; a
+    separate strengths catalogue is rolled up from them;
+  - the four Wildshard zones are a source only: scored on the same
+    rubric, their concepts reach clean rooms in plain words, and
+    nothing rolls into them until the clean rooms are done;
+  - round 1 lifts every clean room to at least 7 in every category;
+    later rounds chase the best room, and start only on Jake's word;
+  - Jake's Fable sessions do the building (D34 stands). Each room
+    gets its review and a brief dropped in uncommitted: a fix-first
+    list, then the five borrows that most lift its weakest
+    categories. Briefs are words and media only, though Fable may open
+    other clean rooms; content borrows the shape and amount, never
+    the content; techniques are shared, each room's look stays its
+    own;
+  - review all first, then roll out; Brasscap joins when done;
+    Fable runs go weakest room first; every run is followed by a full
+    re-review; the board is one artifact, re-published each round;
+  - Codex lanes play and score; the Opus coordinator writes the
+    catalogue and the briefs, and tags "engine candidate" techniques
+    for phase 3.

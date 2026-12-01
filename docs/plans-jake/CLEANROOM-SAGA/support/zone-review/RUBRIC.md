@@ -225,12 +225,17 @@ placeholder / no broken stuff"*.
 
 One file per zone, `support/zone-review/<side>-<slug>.md`:
 
-- the score table, all 56 criteria, with evidence for each;
+- the room's SHA, idle and level with origin when the lane started;
+- the score table, all 56 criteria. Beside every score: a short
+  paragraph of strength, a short paragraph of weakness (two or three
+  sentences each), and the evidence;
 - the six category scores and the overall score, out of 10, each
   with its `?` count beside it;
 - the W9 timings as their own small table;
 - the top five strengths and the top ten gaps, ranked by how much
   fixing each would raise W and M (the fun);
+- a fix-first list: anything scored 0–2 in P, and any broken
+  mechanic;
 - a one-paragraph verdict: is it a fun MMO zone at the bar, and what
   stops it.
 
@@ -251,6 +256,10 @@ One file per zone, `support/zone-review/<side>-<slug>.md`:
    [index](../media/README.md)), and its frames count as evidence.
    The Wildshard zones have none, so their lane shoots its own.
 4. **Score** against the rubric, then write the file.
+
+**Audio (M10):** the lane can't hear. It lists what exists (music
+per place and fight, SFX coverage, ambience) and scores the coverage;
+the sound itself is `?` until Jake listens.
 
 **What a lane can't measure:** a real iPhone. Touch feel (U4) and
 the frame rate on the device (P6) stay `?` until Jake plays it.
