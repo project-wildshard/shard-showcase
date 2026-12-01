@@ -1,0 +1,540 @@
+{
+  "scope": "Opt-in dry-goods art on the archived Brasswick Plaza market counter. The route sampling addresses the new dressing only. No NPC, gameplay, native collision or field device.",
+  "pins": {
+    "./asset-proof.json": "24f3aab53c47421af6ca6a017912a8699a117b71ee19e0d2125d63175e642d22",
+    "../../public/assets/wildshard-art/market-awning-stall.glb": "b240fd8056db68d9b1caeaefc61459de4171f1345782726b0da40d0a1c614f04",
+    "../../public/assets/wildshard-art/town-gate-plaza-shell.glb": "37c2381f702eaeda6e26368d0c8df0249922df1fd016b041596189aefa3ba228",
+    "../../project/layouts/w0b-plaza-stall-stock-proof.json": "11c929fca2cc8a70f87de700c7c364523f8968f4e319489a594d9725ab1e56b3",
+    "../brasswick-plaza/fountain.mjs": "7bdf297b5edd1db31014989a926411b2f9978b14b3b4e825e1d1b8b9a199129d"
+  },
+  "frames": {
+    "court-desktop": {
+      "viewport": [
+        1320,
+        800
+      ],
+      "calls": 329,
+      "triangles": 168387,
+      "meshes": 23,
+      "removed": 1,
+      "buildings": 0,
+      "textiles": {
+        "view": "court",
+        "style": "Saffron Bolt",
+        "assetIds": [
+          "WSC-PROP-131",
+          "WSC-PROP-132"
+        ],
+        "stage": [
+          -9.9,
+          0,
+          4.2,
+          0.24
+        ],
+        "counterInsertY": 1.111,
+        "bounds": [
+          [
+            [
+              -0.674,
+              1.111,
+              -0.255
+            ],
+            [
+              0.311,
+              1.445,
+              0.30472
+            ]
+          ],
+          [
+            [
+              0.3615,
+              1.111,
+              -0.151
+            ],
+            [
+              0.6645,
+              1.44667,
+              0.133
+            ]
+          ]
+        ],
+        "feet": [
+          {
+            "matches": 99,
+            "total": 117,
+            "gap": [
+              0.002,
+              0.002
+            ]
+          },
+          {
+            "matches": 99,
+            "total": 117,
+            "gap": [
+              0.002,
+              0.002
+            ]
+          },
+          {
+            "matches": 90,
+            "total": 117,
+            "gap": [
+              0.002,
+              0.002
+            ]
+          },
+          {
+            "matches": 90,
+            "total": 117,
+            "gap": [
+              0.002,
+              0.002
+            ]
+          }
+        ],
+        "routeSamples": 190
+      },
+      "aspect": 1.65
+    },
+    "court-portrait": {
+      "viewport": [
+        402,
+        874
+      ],
+      "calls": 282,
+      "triangles": 161075,
+      "meshes": 23,
+      "removed": 1,
+      "buildings": 0,
+      "textiles": {
+        "view": "court",
+        "style": "Saffron Bolt",
+        "assetIds": [
+          "WSC-PROP-131",
+          "WSC-PROP-132"
+        ],
+        "stage": [
+          -9.9,
+          0,
+          4.2,
+          0.24
+        ],
+        "counterInsertY": 1.111,
+        "bounds": [
+          [
+            [
+              -0.674,
+              1.111,
+              -0.255
+            ],
+            [
+              0.311,
+              1.445,
+              0.30472
+            ]
+          ],
+          [
+            [
+              0.3615,
+              1.111,
+              -0.151
+            ],
+            [
+              0.6645,
+              1.44667,
+              0.133
+            ]
+          ]
+        ],
+        "feet": [
+          {
+            "matches": 99,
+            "total": 117,
+            "gap": [
+              0.002,
+              0.002
+            ]
+          },
+          {
+            "matches": 99,
+            "total": 117,
+            "gap": [
+              0.002,
+              0.002
+            ]
+          },
+          {
+            "matches": 90,
+            "total": 117,
+            "gap": [
+              0.002,
+              0.002
+            ]
+          },
+          {
+            "matches": 90,
+            "total": 117,
+            "gap": [
+              0.002,
+              0.002
+            ]
+          }
+        ],
+        "routeSamples": 190
+      },
+      "aspect": 0.459954233409611
+    },
+    "counter-desktop": {
+      "viewport": [
+        1320,
+        800
+      ],
+      "calls": 264,
+      "triangles": 151816,
+      "meshes": 23,
+      "removed": 1,
+      "buildings": 0,
+      "textiles": {
+        "view": "counter",
+        "style": "Saffron Bolt",
+        "assetIds": [
+          "WSC-PROP-131",
+          "WSC-PROP-132"
+        ],
+        "stage": [
+          -9.9,
+          0,
+          4.2,
+          0.24
+        ],
+        "counterInsertY": 1.111,
+        "bounds": [
+          [
+            [
+              -0.674,
+              1.111,
+              -0.255
+            ],
+            [
+              0.311,
+              1.445,
+              0.30472
+            ]
+          ],
+          [
+            [
+              0.3615,
+              1.111,
+              -0.151
+            ],
+            [
+              0.6645,
+              1.44667,
+              0.133
+            ]
+          ]
+        ],
+        "feet": [
+          {
+            "matches": 99,
+            "total": 117,
+            "gap": [
+              0.002,
+              0.002
+            ]
+          },
+          {
+            "matches": 99,
+            "total": 117,
+            "gap": [
+              0.002,
+              0.002
+            ]
+          },
+          {
+            "matches": 90,
+            "total": 117,
+            "gap": [
+              0.002,
+              0.002
+            ]
+          },
+          {
+            "matches": 90,
+            "total": 117,
+            "gap": [
+              0.002,
+              0.002
+            ]
+          }
+        ],
+        "routeSamples": 190
+      },
+      "aspect": 1.65
+    },
+    "counter-portrait": {
+      "viewport": [
+        402,
+        874
+      ],
+      "calls": 233,
+      "triangles": 122696,
+      "meshes": 23,
+      "removed": 1,
+      "buildings": 0,
+      "textiles": {
+        "view": "counter",
+        "style": "Saffron Bolt",
+        "assetIds": [
+          "WSC-PROP-131",
+          "WSC-PROP-132"
+        ],
+        "stage": [
+          -9.9,
+          0,
+          4.2,
+          0.24
+        ],
+        "counterInsertY": 1.111,
+        "bounds": [
+          [
+            [
+              -0.674,
+              1.111,
+              -0.255
+            ],
+            [
+              0.311,
+              1.445,
+              0.30472
+            ]
+          ],
+          [
+            [
+              0.3615,
+              1.111,
+              -0.151
+            ],
+            [
+              0.6645,
+              1.44667,
+              0.133
+            ]
+          ]
+        ],
+        "feet": [
+          {
+            "matches": 99,
+            "total": 117,
+            "gap": [
+              0.002,
+              0.002
+            ]
+          },
+          {
+            "matches": 99,
+            "total": 117,
+            "gap": [
+              0.002,
+              0.002
+            ]
+          },
+          {
+            "matches": 90,
+            "total": 117,
+            "gap": [
+              0.002,
+              0.002
+            ]
+          },
+          {
+            "matches": 90,
+            "total": 117,
+            "gap": [
+              0.002,
+              0.002
+            ]
+          }
+        ],
+        "routeSamples": 190
+      },
+      "aspect": 0.459954233409611
+    },
+    "weave-desktop": {
+      "viewport": [
+        1320,
+        800
+      ],
+      "calls": 233,
+      "triangles": 122696,
+      "meshes": 23,
+      "removed": 1,
+      "buildings": 0,
+      "textiles": {
+        "view": "weave",
+        "style": "Saffron Bolt",
+        "assetIds": [
+          "WSC-PROP-131",
+          "WSC-PROP-132"
+        ],
+        "stage": [
+          -9.9,
+          0,
+          4.2,
+          0.24
+        ],
+        "counterInsertY": 1.111,
+        "bounds": [
+          [
+            [
+              -0.674,
+              1.111,
+              -0.255
+            ],
+            [
+              0.311,
+              1.445,
+              0.30472
+            ]
+          ],
+          [
+            [
+              0.3615,
+              1.111,
+              -0.151
+            ],
+            [
+              0.6645,
+              1.44667,
+              0.133
+            ]
+          ]
+        ],
+        "feet": [
+          {
+            "matches": 99,
+            "total": 117,
+            "gap": [
+              0.002,
+              0.002
+            ]
+          },
+          {
+            "matches": 99,
+            "total": 117,
+            "gap": [
+              0.002,
+              0.002
+            ]
+          },
+          {
+            "matches": 90,
+            "total": 117,
+            "gap": [
+              0.002,
+              0.002
+            ]
+          },
+          {
+            "matches": 90,
+            "total": 117,
+            "gap": [
+              0.002,
+              0.002
+            ]
+          }
+        ],
+        "routeSamples": 190
+      },
+      "aspect": 1.65
+    },
+    "weave-portrait": {
+      "viewport": [
+        402,
+        874
+      ],
+      "calls": 230,
+      "triangles": 120152,
+      "meshes": 23,
+      "removed": 1,
+      "buildings": 0,
+      "textiles": {
+        "view": "weave",
+        "style": "Saffron Bolt",
+        "assetIds": [
+          "WSC-PROP-131",
+          "WSC-PROP-132"
+        ],
+        "stage": [
+          -9.9,
+          0,
+          4.2,
+          0.24
+        ],
+        "counterInsertY": 1.111,
+        "bounds": [
+          [
+            [
+              -0.674,
+              1.111,
+              -0.255
+            ],
+            [
+              0.311,
+              1.445,
+              0.30472
+            ]
+          ],
+          [
+            [
+              0.3615,
+              1.111,
+              -0.151
+            ],
+            [
+              0.6645,
+              1.44667,
+              0.133
+            ]
+          ]
+        ],
+        "feet": [
+          {
+            "matches": 99,
+            "total": 117,
+            "gap": [
+              0.002,
+              0.002
+            ]
+          },
+          {
+            "matches": 99,
+            "total": 117,
+            "gap": [
+              0.002,
+              0.002
+            ]
+          },
+          {
+            "matches": 90,
+            "total": 117,
+            "gap": [
+              0.002,
+              0.002
+            ]
+          },
+          {
+            "matches": 90,
+            "total": 117,
+            "gap": [
+              0.002,
+              0.002
+            ]
+          }
+        ],
+        "routeSamples": 190
+      },
+      "aspect": 0.459954233409611
+    }
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "scope": "Standalone and exact browser reimports; no level transforms, donors or navigation.",
+  "models": [
+    {
+      "file": "wsc-prop-131-saffron-bolt-rack.glb",
+      "size": [
+        0.985,
+        0.334,
+        0.55972
+      ],
+      "triangles": 13344,
+      "bytes": 612648,
+      "sha256": "e2691f239a9e55a672a5ef4380e1906a8bc6b290930f18c4c98c5bcba9a54d80"
+    },
+    {
+      "file": "wsc-prop-132-dyeguild-swatch-frame.glb",
+      "size": [
+        0.303,
+        0.33567,
+        0.284
+      ],
+      "triangles": 2870,
+      "bytes": 306412,
+      "sha256": "b4bd67a98817a1bdb0ca9a0eac9738932a065fb06592eec9b7da8f5f66d2936e"
+    }
+  ]
+}
