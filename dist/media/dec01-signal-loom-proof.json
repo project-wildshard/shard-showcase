@@ -1,0 +1,155 @@
+{
+  "scope": "E11c archived forecourt art and C1 join with off-route dressing; no installed gameplay.",
+  "pins": {
+    "./asset-proof.json": "9942a94030f8a453fb89457852d6974795950a7e92940f837ba9df0e70f9f42f",
+    "../../public/assets/wildshard-art/wsc-scene-007-forecourt.glb": "496698e86f76e0bc5c9834eb0fc648bf1edeea4fc15d5eee85264c238edfa41a",
+    "../../public/assets/wildshard-art/wsc-scene-007-c1-loading-yard.glb": "77cdcd7033f3c03a8fcf1c8e38b024adfca2470f53cd4af76b5b901a90431394",
+    "../../scripts/blender/showcase-studies/gauntlet_forecourt.py": "f6fd6264973fcb401abcceedae88cb91027f9b05b9c5d3190ef95886c241db36"
+  },
+  "frames": {
+    "junction-desktop": {
+      "viewport": [
+        1320,
+        800
+      ],
+      "view": "junction",
+      "worldOrigin": [
+        80,
+        0,
+        132
+      ],
+      "shelterAt": [
+        87.4,
+        0.008,
+        137.1
+      ],
+      "retainedPortalLines": 310,
+      "retainedFloorComparisons": 550,
+      "c1SeamChecks": 7,
+      "footingHits": 4,
+      "boardGapEstimate": 4.059,
+      "canopyHeight": 7.2383,
+      "triangles": 34425
+    },
+    "junction-portrait": {
+      "viewport": [
+        402,
+        874
+      ],
+      "view": "junction",
+      "worldOrigin": [
+        80,
+        0,
+        132
+      ],
+      "shelterAt": [
+        87.4,
+        0.008,
+        137.1
+      ],
+      "retainedPortalLines": 310,
+      "retainedFloorComparisons": 550,
+      "c1SeamChecks": 7,
+      "footingHits": 4,
+      "boardGapEstimate": 4.059,
+      "canopyHeight": 7.2383,
+      "triangles": 31533
+    },
+    "routes-desktop": {
+      "viewport": [
+        1320,
+        800
+      ],
+      "view": "routes",
+      "worldOrigin": [
+        80,
+        0,
+        132
+      ],
+      "shelterAt": [
+        87.4,
+        0.008,
+        137.1
+      ],
+      "retainedPortalLines": 310,
+      "retainedFloorComparisons": 550,
+      "c1SeamChecks": 7,
+      "footingHits": 4,
+      "boardGapEstimate": 4.059,
+      "canopyHeight": 7.2383,
+      "triangles": 37514
+    },
+    "routes-portrait": {
+      "viewport": [
+        402,
+        874
+      ],
+      "view": "routes",
+      "worldOrigin": [
+        80,
+        0,
+        132
+      ],
+      "shelterAt": [
+        87.4,
+        0.008,
+        137.1
+      ],
+      "retainedPortalLines": 310,
+      "retainedFloorComparisons": 550,
+      "c1SeamChecks": 7,
+      "footingHits": 4,
+      "boardGapEstimate": 4.059,
+      "canopyHeight": 7.2383,
+      "triangles": 34337
+    },
+    "enamel-desktop": {
+      "viewport": [
+        1320,
+        800
+      ],
+      "view": "enamel",
+      "worldOrigin": [
+        80,
+        0,
+        132
+      ],
+      "shelterAt": [
+        87.4,
+        0.008,
+        137.1
+      ],
+      "retainedPortalLines": 310,
+      "retainedFloorComparisons": 550,
+      "c1SeamChecks": 7,
+      "footingHits": 4,
+      "boardGapEstimate": 4.059,
+      "canopyHeight": 7.2383,
+      "triangles": 35231
+    },
+    "enamel-portrait": {
+      "viewport": [
+        402,
+        874
+      ],
+      "view": "enamel",
+      "worldOrigin": [
+        80,
+        0,
+        132
+      ],
+      "shelterAt": [
+        87.4,
+        0.008,
+        137.1
+      ],
+      "retainedPortalLines": 310,
+      "retainedFloorComparisons": 550,
+      "c1SeamChecks": 7,
+      "footingHits": 4,
+      "boardGapEstimate": 4.059,
+      "canopyHeight": 7.2383,
+      "triangles": 33595
+    }
+  }
+}
