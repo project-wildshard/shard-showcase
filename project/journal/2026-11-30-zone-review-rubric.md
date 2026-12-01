@@ -73,3 +73,6 @@ in a scratch copy under tmp/ walks up into this repo's workspace. No
 harm was done, and the brief now says --ignore-workspace. The merger
 JSON also carries every strength and weakness, so the board can show
 them from that block alone.
+
+The --ignore-workspace line itself missed the first commit (the brief had
+been reflowed) and landed in the next.

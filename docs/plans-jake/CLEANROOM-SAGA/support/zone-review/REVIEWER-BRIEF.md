@@ -49,7 +49,10 @@ unless absolute.
 2. **Scratch copy.** `git archive <sha>` into
    `tmp/zone-review/<zone-slug>-<author>/src` and work there. Link
    its `node_modules` to the repo's own (`ln -s <repo>/node_modules`)
-   rather than installing.
+   rather than installing. If the repo has no `node_modules`, install
+   in the scratch copy with `pnpm install --ignore-workspace`: a plain
+   `pnpm install` there walks up into this repo's workspace and
+   installs this repo instead.
 3. **Serve it on your port only.**
    - Clean room: `npx vite --port <port> --strictPort` from the
      scratch copy (or `vite build` then `vite preview --port <port>`).
