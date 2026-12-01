@@ -240,6 +240,35 @@ placeholder / no broken stuff"*.
 |     | boss works with no forged save; death and        |            |
 |     | restart work; a "zone complete" moment           |            |
 
+## Anchors from the Cratefall pilot (ZR3, 2026-12-01)
+
+The pilot's two blind reviews never differed by 3 or more, so the
+scale holds. They split on method in six places; from Signal Dunes
+on, these rules settle them. (Sky Reach, Nalati, Driftwood and
+Cratefall were merged before this section; their mergers already
+applied the same calls by hand.)
+
+- **U4:** `?` for every lane. The layout measured in emulation
+  (slots, sizes, overlaps, the action budget) goes in the notes.
+- **P7** has three parts: a fresh run to the boss, death and restart,
+  a "zone complete" moment. Score the parts seen; cite the zone's own
+  QA record for a part not seen. The row is `?` only when no part was
+  seen. A run boosted by the zone's own debug tools counts, but say
+  so.
+- **W9, what a notice is:** something new to look at or hear about (a
+  place, an NPC, an event, a sighting, a reveal). Loot lines, chat
+  lines, streak pops and repeated toasts are not notices; they are HUD
+  noise, scored under U3. Time by the game clock, tool pauses left
+  out.
+- **M9, "drawn":** D35 says drawing a ranged weapon switches to first
+  person. A bow drawn at the hip that stays over the shoulder is a
+  miss against D35. Camera collision is scored under G4 and P4, not
+  M9.
+- **Played or not:** a W or M row that was not played is capped at 6,
+  or `?`. Media frames can support a G or A score, not a fun score.
+- **U7 in a single-zone clean room:** with no world beyond the zone,
+  score the zone map alone, capped at 8.
+
 ## What a review hands back
 
 Each zone is reviewed twice, blind, by an Opus 5.5 subagent and a

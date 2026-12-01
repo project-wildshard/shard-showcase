@@ -16,3 +16,9 @@ Wildshard Driftwood merged at 5.24 (Opus 4.81, Codex 5.90), with 13
 disagreements settled from captures and source. Its own dev server
 will not start a run at the latest commit (a 404 on the packs file),
 which tops its fix-first list.
+
+Cratefall merged at 7.07 (Opus 7.2, Codex 7.14), the best so far. As
+the rubric pilot it passed: no criterion split by 3 or more. The
+reviewers did split on method in six places (what a notice is, what
+"drawn" means, partial evidence for P7, and so on), and those calls
+are now anchors in RUBRIC.md for the zones still to run.

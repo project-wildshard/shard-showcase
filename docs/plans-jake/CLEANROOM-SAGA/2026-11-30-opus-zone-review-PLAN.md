@@ -114,7 +114,7 @@ merged `REVIEW.md`; briefs as `support/zone-review/briefs/<room>-r1/`
       command that serves it and one that plays it to the boss. Done
       when each line has run once and its output is noted in
       `support/zone-review/LAUNCH.md`.
-- [ ] **ZR3 Pilot on Cratefall.** The full triple (Opus review,
+- [x] **ZR3 Pilot on Cratefall.** The full triple (Opus review,
   Codex review, Opus merge) on Cratefall first. Done when the merged
   review exists, every criterion where the two differ by 3 or more
   has a sharper anchor in RUBRIC.md, and each agent's time is noted
