@@ -59,3 +59,10 @@ a Codex 6.2 sol draft, each blind in a fresh context, merged by a third
 Opus. Two models disagreeing is now the calibration, so the Cratefall
 step became a pilot of the triple. Where the drafts differ by 3 or more,
 the merger checks the evidence itself instead of averaging. D42.
+
+Jake approved the plan and said go on all twelve reviews. Cratefall's
+HUD study sharpened the HUD anchors before the freeze (an action budget,
+context-driven HUDs, a clear middle). The reviewers and mergers share
+two briefs, so the two blind drafts differ by model, not by
+instructions. They run in waves of four zones, so at most eight
+headless browsers share the machine.

@@ -2,11 +2,11 @@
 
 > Written by: Claude
 
-> **State:** draft, 2026-11-30, with every ruling Jake made in A28.
-> It is frozen on his go (ZR1 of the
-> [zone review plan](../../2026-11-30-opus-zone-review-PLAN.md)),
-> after a read of Cratefall's `docs/HUD-STUDY.md`, `HUD.md` and
-> `AAA-PLAN.md`. Calibration (ZR3) may sharpen its anchors.
+> **State:** frozen, 2026-11-30, on Jake's go ("Approved"; ZR1 of the
+> [zone review plan](../../2026-11-30-opus-zone-review-PLAN.md)).
+> Cratefall's `docs/HUD-STUDY.md`, `HUD.md` and `AAA-PLAN.md` were
+> read first; they sharpened U3–U5 and P6. The Cratefall pilot (ZR3)
+> may still sharpen anchors.
 
 One rubric for every zone, Wildshard shard or clean room: six
 categories, 56 criteria. The categories and the items in them are
@@ -199,6 +199,23 @@ UI, Chat, shop, shops UI"*.
 | U11 | Hints once, the first time; no dev chrome for    | FL, E108   |
 |     | players                                          |            |
 
+**Sharper anchors for U3–U5**, from Cratefall's own HUD study
+(`docs/HUD-STUDY.md` and `docs/HUD.md` in its repo, read 2026-11-30):
+a 7 or more needs most of these.
+
+- An action budget: at most seven thumb buttons in a fight, one large
+  primary (about 18 % of a landscape phone's height), every other at
+  least 44 pt; icons, no labels, no padlocks.
+- Context decides: exploring, fighting, aiming, riding, talking and a
+  boss each show only what they need.
+- Information appears when it changes and fades when it doesn't.
+- The middle belongs to the game: nothing drawn between 30 and 70 % of
+  the width and 22 and 75 % of the height but prompts, combat text,
+  the crosshair and the waypoint.
+- Anything used less than once a minute lives in a menu.
+- Phone portrait, phone landscape and desktop are one system over the
+  same slots, measured from the safe area.
+
 ## P: Polished and detailed, no slop
 
 Jake: *"Does the physics work well in the zone"*, *"does it feel
@@ -216,7 +233,9 @@ placeholder / no broken stuff"*.
 |     | behave; nothing jitters, floats or clips         |            |
 | P5  | Stability: no errors, soft locks, or falls       | FL         |
 |     | through the world                                |            |
-| P6  | Steady frame rate at phone size, no hitches      | PS5, JK    |
+| P6  | Steady frame rate at phone size, no hitches;     | PS5, JK    |
+|     | draw calls, triangles and heap from a perf       |            |
+|     | overlay where the zone has one                   |            |
 | P7  | Sanity check of done: a run from level 1 to the  | D33, FL    |
 |     | boss works with no forged save; death and        |            |
 |     | restart work; a "zone complete" moment           |            |

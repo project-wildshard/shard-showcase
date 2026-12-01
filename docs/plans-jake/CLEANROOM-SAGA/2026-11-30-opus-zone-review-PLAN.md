@@ -2,10 +2,14 @@
 
 > Written by: Claude
 
-> **State:** ready for review, 2026-11-30. The rubric and the
-> roll-out are settled (RUBRIC.md and the grill,
-> `project/brainstorms/2026-11-30-zone-review.md`, D41). No zone is
-> reviewed until Jake says go on ZR1. Ask: A28.
+> **State:** in progress, 2026-11-30. Jake approved the plan
+> (*"Approved"*) and said go on the reviews: *"Go and run zone review
+> for all the zones. I want to see the artifact board the heatmap upon
+> completion"*. ZR1 is done (RUBRIC.md frozen). The reviews run in
+> waves of four zones, each zone an Opus and a Codex review and an
+> Opus merge (REVIEWER-BRIEF.md, MERGER-BRIEF.md). ZR2 is folded into
+> the reviews and ZR3 runs in wave 1, beside the others. The board
+> (ZR10) follows the last merge. Ask: A28.
 
 Saga: [cleanroom saga](2026-11-26-opus-cleanroom-saga-master-PLAN.md),
 beside phase 1. Surveyed 2026-11-30 against this repo at `c2d1d85`.
@@ -101,13 +105,15 @@ merged `REVIEW.md`; briefs as `support/zone-review/briefs/<room>-r1/`
 
 **Part 1: review**
 
-- [ ] **ZR1 Freeze the rubric.** Jake says go on RUBRIC.md, after a
+- [x] **ZR1 Freeze the rubric.** Jake says go on RUBRIC.md, after a
   read of Cratefall's `docs/HUD-STUDY.md`, `HUD.md` and
   `AAA-PLAN.md`. Done when he approves and its State says frozen.
-- [ ] **ZR2 Launch lines.** For each of the 12 zones, one verified
-  command that serves it and one that plays it to the boss. Done when
-  each line has run once and its output is noted in
-  `support/zone-review/LAUNCH.md`.
+- [ ] **ZR2 Launch lines.** Folded into the reviews (2026-11-30): each
+      reviewer records the commands it used, and each merged `REVIEW.md`
+      has a "Launch" section. For each of the 12 zones, one verified
+      command that serves it and one that plays it to the boss. Done
+      when each line has run once and its output is noted in
+      `support/zone-review/LAUNCH.md`.
 - [ ] **ZR3 Pilot on Cratefall.** The full triple (Opus review,
   Codex review, Opus merge) on Cratefall first. Done when the merged
   review exists, every criterion where the two differ by 3 or more
