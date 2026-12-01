@@ -1,0 +1,7 @@
+# Porcelain Span · East Band 6
+
+Standalone barrel-roof switchhouse and enamel/porcelain insulator crown. Static artwork, not a switch players can operate. The roof, facade windows, shallow course joints, louvers, ceramic discs and rising cable silhouette are modeled. Archive layout references describe fit, not new combat programming.
+
+`archive-e6.json` is a compact placement extract from Round 5 at `Raynos/project-wildshard-singleplayer@ce1cf050b3`, with matching original source blob IDs. Run `node extract.mjs <absolute-layout.js> <absolute-placement.js> <output.json>` to reproduce the extract from the archived checkout. `scene.mjs` uses the original screen and low-cover GLBs; other local scenery is illustrative. Capture compares both representative donors' eye-height rays to the prior receipt, checks archived pack/cover positions, and samples clearance on selected layout paths. This is not a native traversal or encounter test.
+
+Install Three 0.187 and Playwright 1.65 in scratch. Link its dependencies at repository `__brasswick_deps__` and local `node_modules`; serve the repo root by HTTP. Set `CHROMIUM_BINARY` and optional `CHROMIUM_EXTRA_ARGS` for non-Playwright builds. Run `node demos/porcelain-span/bake.mjs <demo-url>` to generate and reimport the GLBs, then `node demos/porcelain-span/capture.mjs <demo-url> <scratch-dir>` for six Chromium views and fit proof. See `scene-proof.json` for validated dimensions and samples.

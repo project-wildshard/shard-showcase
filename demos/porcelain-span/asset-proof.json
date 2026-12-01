@@ -1,0 +1,27 @@
+{
+  "scope": "Standalone and exact browser reimports; no level transforms, donors or navigation.",
+  "models": [
+    {
+      "file": "wsc-module-073-porcelain-switchhouse.glb",
+      "size": [
+        6.86,
+        4.405,
+        5.974
+      ],
+      "triangles": 11304,
+      "bytes": 732888,
+      "sha256": "d44dfee888f76125229ec304ead613dd074995d1df5a74277a04a79add6ce251"
+    },
+    {
+      "file": "wsc-prop-124-insulator-crown.glb",
+      "size": [
+        4.36,
+        4.93766,
+        1.51217
+      ],
+      "triangles": 10332,
+      "bytes": 278036,
+      "sha256": "379c300452977e6e916d573917e6f87c0b8b72ad39a32e8791032d2cfa37c62e"
+    }
+  ]
+}
