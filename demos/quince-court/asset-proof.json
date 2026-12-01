@@ -1,0 +1,27 @@
+{
+  "scope": "Standalone and exact browser reimports; no level transforms, donors or navigation.",
+  "models": [
+    {
+      "file": "wsc-module-074-quince-cistern.glb",
+      "size": [
+        1.9,
+        1.2946,
+        1.9
+      ],
+      "triangles": 3354,
+      "bytes": 108092,
+      "sha256": "6a6b9af3aafd8d13c955f6633ceda0af10e9c5441f931a5e625765ac45fa4c5f"
+    },
+    {
+      "file": "wsc-prop-125-quince-tree.glb",
+      "size": [
+        4.05713,
+        3.25237,
+        3.61358
+      ],
+      "triangles": 17234,
+      "bytes": 623832,
+      "sha256": "90ad1271d7b77ad2ae773b886ff8729da0e0e3c03214beabc5b65ce9f8bf47ce"
+    }
+  ]
+}

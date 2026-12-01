@@ -58,7 +58,7 @@ const shaping=[[-62,2,12,8,2.6],[-56,-45,14,8,3.60],[-36,-55,13,10,2.9],[-29,-10
 function rise(u,v,h,i){
  return h*Math.max(0,1-u*u-v*v)**1.35*(.91+.12*Math.sin(u*9+i)*Math.cos(v*7));
 }
-function vergeGround(px,pz){
+export function vergeGround(px,pz){
  return Math.max(-.067,...shaping.map(([x,z,rx,rz,h],i)=>-.066+rise((px-x)/rx,(pz-z)/rz,h,i)));
 }
 function hill(x,z,rx,rz,height,i){
@@ -149,5 +149,5 @@ export function buildGateWalk({scene,pathT,green,forest,add}){
  }
  forest(green.broad,treeRows[0]);forest(green.pine,treeRows[1]);forest(green.flower,flowerRows);forest(green.rock,rockRows);
  for(const [i,q] of shaping.entries())scene.add(hill(...q,i));
- return {walk,groundFixtures,benchCount:rests.length,treeCount:treeRows[0].length+treeRows[1].length};
+ return {walk,groundFixtures,benchCount:rests.length,treeCount:treeRows[0].length+treeRows[1].length,treeRows};
 }

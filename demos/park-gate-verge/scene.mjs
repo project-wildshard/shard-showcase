@@ -272,3 +272,5 @@ window.parkProof=()=>({view,lanes,wallSize:wallSize.toArray(),wallAxis,cellCount
  trailProbeCount:865,trailHits:hits,trailFixtureClearance:+clear.toFixed(3),maxTrailStep:+maximumGap.toFixed(4),
  crossingProof,overlookProof,camera:camera.position.toArray(),draws:renderer.info.render.calls,triangles:renderer.info.render.triangles});
 document.documentElement.dataset.ready='true';
+
+export const parkStage={scene,camera,renderer,sky,sun,newRoute,render};
