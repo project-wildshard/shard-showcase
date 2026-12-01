@@ -168,6 +168,7 @@ Each row's full brief is in its section below.
 | CM9  | Brasscap                            | running, from `61b5ae6`     |
 | CM10 | The index, one line per landed room | open: grows with each room  |
 | CM11 | The kit's Vite config redirects tmp | done `9620fdb`              |
+| CM12 | Brasscap's interim frames leave the site | open: after CM9 is pinned |
 
 ### Run 2: CM3–CM7 (Jake's go, 2026-11-30)
 
@@ -471,3 +472,19 @@ room is listed and every link resolves.
 ## Open decisions for Jake
 
 None. Jake gave the go on 2026-11-30.
+
+### CM12 Brasscap's interim frames leave the showcase site
+
+Found 2026-12-01 by showcase.wildshard.io's SHOWCASE-MEDIA plan (SM7,
+archived there): every zone page on the site is now built from its
+pinned `docs/media/`, and Brasscap alone still shows the interim
+screenshots `src/site/public/frames/brasscap.jpg` and
+`brasscap-title.jpg`, because it had no library at its pin. Once CM9
+lands and the site's daily pin bump (or `gh workflow run pin-bump.yml`
+in showcase.wildshard.io) pins a Brasscap commit with `docs/media/`,
+delete those two files and the frames README's line about them, in
+showcase.wildshard.io.
+
+Done when: Brasscap's pin in showcase.wildshard.io `src/zones.json`
+has a `docs/media/` library, the two frame files are gone, and
+`pnpm check` and `pnpm test:e2e` pass there.
