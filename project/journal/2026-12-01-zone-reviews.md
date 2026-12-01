@@ -136,3 +136,12 @@ Driftwood's engine zone wins 13 criteria, mostly made things. The
 board's cells now carry each criterion's catalogue entry. Brasscap
 came out second overall (6.17), a hair over Nalati (6.16); I first
 told Jake fourth, which was wrong.
+
+## ZR8 started
+
+The brief writers needed their own instructions, like the reviewers
+had: BRIEF-WRITER.md and BRIEF-MERGER.md. The key rule is that each
+borrow has a standalone Build part (no other zone or repo named) and a
+separate Source part, so the brief can go into its room with the
+sources stripped. Wave 1 is the five weakest rooms, Opus and Codex
+each.
