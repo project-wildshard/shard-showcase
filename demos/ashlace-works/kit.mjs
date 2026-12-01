@@ -57,13 +57,18 @@ export function cyclone(){
 export function shutter(){
  const root=new T.Group();root.name='WSC-PROP-128 Ashlace draft damper';
  const s=new T.Group();plateFrame(s);root.add(batch(s));
- const hinge=new T.Group();hinge.name='AshlaceHinge';hinge.position.set(0,.795,.122);root.add(hinge);
- const fins=new T.Group();
- for(let i=0;i<5;i++){const a=box(fins,i%2?stale:steel,0,(i-2)*.168,0,.674,.105,.056);a.rotation.x=.18}
- hinge.add(batch(fins));
- const times=[0,1,2,3,4],a=[0,.16,.58,.18,0],q=[];
- for(const t of a)q.push(...new T.Quaternion().setFromAxisAngle(new T.Vector3(1,0,0),t).toArray());
- root.animations=[new T.AnimationClip('Draft cycle',4,[new T.QuaternionKeyframeTrack('AshlaceHinge.quaternion',times,q)])];
+ const times=[0,1,2,3,4],angles=[0,.16,.58,.18,0],tracks=[];
+ for(let i=0;i<5;i++){
+  const hinge=new T.Group();hinge.name='AshlaceHinge'+i;
+  hinge.position.set(0,.795+(i-2)*.168,.122);root.add(hinge);
+  const w=i===0||i===4?.542:.727;
+  const f=box(hinge,i%2?stale:steel,0,0,0,w,.135,.056);f.rotation.x=.12;
+  for(const x of [-w/2,w/2])rod(hinge,rim,[x,0,0],[x*1.1,0,0],.023,.018,8);
+  const q=[];
+  for(const a of angles)q.push(...new T.Quaternion().setFromAxisAngle(new T.Vector3(1,0,0),a*(1+(i-2)*.047)).toArray());
+  tracks.push(new T.QuaternionKeyframeTrack(hinge.name+'.quaternion',times,q));
+ }
+ root.animations=[new T.AnimationClip('Draft cycle',4,tracks)];
  return root
 }
 function plateFrame(g){

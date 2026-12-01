@@ -1,0 +1,35 @@
+{
+  "scope": "Standalone and exact browser reimports; no level transforms, donors or navigation.",
+  "models": [
+    {
+      "file": "wsc-module-077-ashlace-cyclone.glb",
+      "size": [
+        4.073,
+        6.94,
+        2.13191
+      ],
+      "triangles": 12488,
+      "bytes": 391116,
+      "clips": [],
+      "sha256": "d9bf87d4455db4f6b7eb658fcf9949d6e7c3827ba23d9196a2d2d3acc57da110"
+    },
+    {
+      "file": "wsc-prop-128-ashlace-damper.glb",
+      "size": [
+        1.134,
+        1.2095,
+        0.25988
+      ],
+      "triangles": 1780,
+      "bytes": 85644,
+      "clips": [
+        {
+          "name": "Draft cycle",
+          "duration": 4,
+          "tracks": 5
+        }
+      ],
+      "sha256": "c386ddf54bfd76778abede7cd9c3f2f4e912d0d037b1f64d79aa7ac64636f82c"
+    }
+  ]
+}
