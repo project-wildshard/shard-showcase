@@ -165,3 +165,6 @@ every level.
 
 Nalati merged at a projected 6.82, the highest after Cratefall; its
 fifth borrow is the barrow and its bosses in their own forms.
+
+Cratefall merged at a projected 7.44 with every category at 7 or more,
+the first brief that clears the bar on paper.
