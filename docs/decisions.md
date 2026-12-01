@@ -18,7 +18,7 @@ the shard itself.
   on main only, no worktrees, no landing' mode". The pre-push gate runs
   the same `pnpm check` as CI, so landing's CI wait bought little.
 - **D30**: 2026-11-26 (A19): the cleanroom saga lives in this repo,
-  in `docs/plans/CLEANROOM-SAGA/`, after meta's multi-repo saga. It
+  in `docs/plans-jake/CLEANROOM-SAGA/`, after meta's multi-repo saga. It
   covers Fable clean rooms of all nine zones, then the path that gets
   them into Wildshard. Jake: "This is going to become a saga lol".
   Grill: `project/brainstorms/2026-11-26-cleanroom-saga.md`.

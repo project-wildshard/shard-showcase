@@ -47,7 +47,7 @@ when done.
 - `src/test/.kit/`: tests of repo-kit's scripts (hidden, beside the
   shard source).
 - `src/`: the shard source, like shard-brasscap's (not yet imported).
-- `docs/`: living docs. `docs/plans/` is the queue, `docs/tasks/asks/`
+- `docs/`: living docs. `docs/plans-jake/` is the queue, `docs/tasks/asks/`
   the receipts.
 - `project/`: history. `journal/`, `origins/` (the meta-repo plans this
   repo came from), `archive/`.
