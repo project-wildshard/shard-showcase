@@ -1,0 +1,213 @@
+{
+  "scope": "Copper Watch art staging beside E5b North Gate. Exact gate clips sampled, not native alarm, collision, or access changes.",
+  "pins": {
+    "../../project/layouts/e5b-alarm-gate-fit.json": "0b81df16a86e5f8ba851784de3682792fe1f39a01fe171be83cee4242107cfe2",
+    "../../project/layouts/e5b-alarm-gate-motion-proof.json": "c2dd0022e06854f9b1ff160f94b861f0f6638f87e94196f304633c4fbf8301a3",
+    "../../public/assets/wildshard-art/e5b-alarm-gate-pair-motion.glb": "f79ae9baf004cc550db96aa6568a1a5194f04c32e8cac9a1557d07235a184d06",
+    "asset-proof.json": "effe48705f4b5d42fc41c9c6c72873ef6ed74e73788d7c6129420ec1538607bc",
+    "../../public/assets/wildshard-art/wsc-prop-058-shipping-container.glb": "8bd1c2bca075256315a8bf5a76b5da489b3e42fca0def63d06088031695232af",
+    "../../public/assets/wildshard-art/wsc-module-023-corrugated-yard-fence.glb": "7adef24ac76e756865ec8ddc7ab8c054375759334d0861ce93036791f098d020",
+    "../../public/assets/wildshard-art/wsc-module-024-floodlight-tower.glb": "316a77c8fdabebbbc2767fe035b7a24caa749773cffe98f2dcf99791d7ec16b2",
+    "../../public/assets/wildshard-art/wsc-prop-046-conifer-tree-far.glb": "43362bfe9c1673367c0065eef2eb88759564a69df379feb2f27dc140e9a699a6"
+  },
+  "frames": {
+    "approach-desktop": {
+      "viewport": [
+        1320,
+        800
+      ],
+      "view": "approach",
+      "origin": [
+        148,
+        0,
+        14
+      ],
+      "yawDegrees": 180,
+      "phase": 0,
+      "localGatehouse": [
+        20.12,
+        0,
+        -5.68
+      ],
+      "gatehouseAtWorld": [
+        127.88,
+        0,
+        19.68
+      ],
+      "poses": 289,
+      "poseChecks": 1156,
+      "openGap": 16.24,
+      "halfGap": 8.12,
+      "closedGap": 0,
+      "minBoxGap": 2.8695,
+      "openApertureRays": 341,
+      "openRayHits": 0,
+      "floorHits": 403
+    },
+    "approach-portrait": {
+      "viewport": [
+        402,
+        874
+      ],
+      "view": "approach",
+      "origin": [
+        148,
+        0,
+        14
+      ],
+      "yawDegrees": 180,
+      "phase": 0,
+      "localGatehouse": [
+        20.12,
+        0,
+        -5.68
+      ],
+      "gatehouseAtWorld": [
+        127.88,
+        0,
+        19.68
+      ],
+      "poses": 289,
+      "poseChecks": 1156,
+      "openGap": 16.24,
+      "halfGap": 8.12,
+      "closedGap": 0,
+      "minBoxGap": 2.8695,
+      "openApertureRays": 341,
+      "openRayHits": 0,
+      "floorHits": 403
+    },
+    "pocket-desktop": {
+      "viewport": [
+        1320,
+        800
+      ],
+      "view": "pocket",
+      "origin": [
+        148,
+        0,
+        14
+      ],
+      "yawDegrees": 180,
+      "phase": 0.5,
+      "localGatehouse": [
+        20.12,
+        0,
+        -5.68
+      ],
+      "gatehouseAtWorld": [
+        127.88,
+        0,
+        19.68
+      ],
+      "poses": 289,
+      "poseChecks": 1156,
+      "openGap": 16.24,
+      "halfGap": 8.12,
+      "closedGap": 0,
+      "minBoxGap": 2.8695,
+      "openApertureRays": 341,
+      "openRayHits": 0,
+      "floorHits": 403
+    },
+    "pocket-portrait": {
+      "viewport": [
+        402,
+        874
+      ],
+      "view": "pocket",
+      "origin": [
+        148,
+        0,
+        14
+      ],
+      "yawDegrees": 180,
+      "phase": 0.5,
+      "localGatehouse": [
+        20.12,
+        0,
+        -5.68
+      ],
+      "gatehouseAtWorld": [
+        127.88,
+        0,
+        19.68
+      ],
+      "poses": 289,
+      "poseChecks": 1156,
+      "openGap": 16.24,
+      "halfGap": 8.12,
+      "closedGap": 0,
+      "minBoxGap": 2.8695,
+      "openApertureRays": 341,
+      "openRayHits": 0,
+      "floorHits": 403
+    },
+    "glass-desktop": {
+      "viewport": [
+        1320,
+        800
+      ],
+      "view": "glass",
+      "origin": [
+        148,
+        0,
+        14
+      ],
+      "yawDegrees": 180,
+      "phase": 0,
+      "localGatehouse": [
+        20.12,
+        0,
+        -5.68
+      ],
+      "gatehouseAtWorld": [
+        127.88,
+        0,
+        19.68
+      ],
+      "poses": 289,
+      "poseChecks": 1156,
+      "openGap": 16.24,
+      "halfGap": 8.12,
+      "closedGap": 0,
+      "minBoxGap": 2.8695,
+      "openApertureRays": 341,
+      "openRayHits": 0,
+      "floorHits": 403
+    },
+    "glass-portrait": {
+      "viewport": [
+        402,
+        874
+      ],
+      "view": "glass",
+      "origin": [
+        148,
+        0,
+        14
+      ],
+      "yawDegrees": 180,
+      "phase": 0,
+      "localGatehouse": [
+        20.12,
+        0,
+        -5.68
+      ],
+      "gatehouseAtWorld": [
+        127.88,
+        0,
+        19.68
+      ],
+      "poses": 289,
+      "poseChecks": 1156,
+      "openGap": 16.24,
+      "halfGap": 8.12,
+      "closedGap": 0,
+      "minBoxGap": 2.8695,
+      "openApertureRays": 341,
+      "openRayHits": 0,
+      "floorHits": 403
+    }
+  }
+}

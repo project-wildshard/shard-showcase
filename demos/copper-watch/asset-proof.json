@@ -1,0 +1,27 @@
+{
+  "scope": "Standalone and exact browser reimports; no level transforms, donors or navigation.",
+  "models": [
+    {
+      "file": "wsc-module-081-copper-watch-gatehouse.glb",
+      "size": [
+        6.416,
+        5.12,
+        5.026
+      ],
+      "triangles": 15620,
+      "bytes": 1021332,
+      "sha256": "e85e0b43778f072a68f5c36632173bd6b43fed526ebd3f00359627e27a0dba30"
+    },
+    {
+      "file": "wsc-prop-138-greyglass-watch-lantern.glb",
+      "size": [
+        0.322,
+        0.543,
+        0.4155
+      ],
+      "triangles": 820,
+      "bytes": 40588,
+      "sha256": "5e07924a561e26f706b9c64e20f7c673e7fac13aed9e7db5ac2197057fdd8673"
+    }
+  ]
+}
