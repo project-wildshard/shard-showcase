@@ -9,7 +9,7 @@ spec is [PARITY.md](PARITY.md) and the shared kit is [kit/](kit/).
 | Room     | Shot at   | zone | gold | hud | cmbt | feat | clip | trl |
 |----------|-----------|-----:|-----:|----:|-----:|-----:|-----:|----:|
 | Cratefall| `851f7c8` |   42 |   25 |  59 |   27 |   29 |   18 |   4 |
-| Nalati   | `d3f733e` |   44 |   17 |  48 |   25 |   21 |   15 |   4 |
+| Nalati   | `62b9bfe` |   44 |   17 |  21 |   25 |   21 |   15 |   4 |
 | Sky Reach| `7dfbbcf` |   53 |   18 |  19 |   31 |   23 |   21 |   4 |
 | PineHollw| `132ff9f` |   47 |   16 |  54 |   27 |   22 |   17 |   4 |
 | Driftwood| `42ac110` |   56 |   20 |  63 |   32 |   22 |   19 |   4 |
@@ -23,7 +23,10 @@ spec is [PARITY.md](PARITY.md) and the shared kit is [kit/](kit/).
   <https://github.com/Raynos/showcase-zone-clean-room/tree/main/docs/media>.
 - **Nalati:** `~/projects/game-demos/nalati-clean-room/docs/media/`,
   <https://github.com/Raynos/nalati-clean-room/tree/main/docs/media>.
-  Media commits `029ef24`–`62b9bfe`.
+  Media commits `029ef24`–`62b9bfe`; three views `d00a931`–`67c24b9`.
+  Its still counts are shots, each in portrait, landscape and desktop
+  (128 shots, 384 takes); clips and trailers are still from `d3f733e`.
+  About 99 MB.
 - **Sky Reach:**
   `~/projects/game-demos/sky-reach-clean-room/docs/media/`,
   <https://github.com/Raynos/sky-reach-clean-room/tree/main/docs/media>.

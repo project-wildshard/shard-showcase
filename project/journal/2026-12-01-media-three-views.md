@@ -75,3 +75,15 @@ fought over the page, and one HUD landscape take came out with no HUD,
 aimed at the rocks. Every take shot in that window was re-shot. Run
 one shoot.mjs per session at a time, and wait for a backgrounded run
 to end before starting another.
+
+MV2, Nalati, in about an hour, at four to five seconds a take. Two
+framing traps came up again and again. A fixed lens takes one field
+of view for every shape, so a lens framed for a wide screen is a
+narrow slice on a tall phone; every golden frame now opens wider in
+portrait. The adapter's default goes the other way, 62 degrees in
+portrait but 46 in landscape and desktop, which cut the rider off at
+the bottom of seven over-the-shoulder zone shots. Foes that walk
+between staging and the shutter drift out of a narrow portrait
+frame, so four combat shots turn their portrait camera toward them.
+Contact sheets (one row per shot, three takes at one height) made it
+quick to look at all 384 takes. No still needed `single`.

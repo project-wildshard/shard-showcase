@@ -71,7 +71,7 @@ Read in this order:
 | Row  | Work                                        | State           |
 |------|---------------------------------------------|-----------------|
 | MV1  | The kit shoots, checks and shows 3 views    | done `063d178`  |
-| MV2  | Nalati                                      | open, after MV1 |
+| MV2  | Nalati                             | done `d00a931`–`67c24b9` |
 | MV3  | Sky Reach                          | done `d9f83cd`–`6471a38` |
 | MV4  | Signal Dunes                                | open, after MV1 |
 | MV5  | Pine Hollow                                 | open, after MV1 |
@@ -199,6 +199,25 @@ to shoot and look at: likely 1.5 hours, past the one-hour lane rule, as
 CM's rooms were (Jake allowed one lane per room there). The lane
 commits section by section, so a stopped lane resumes from the
 checker's list of missing takes.
+
+**MV2 Nalati: done** 2026-12-01, `d00a931`–`67c24b9` in the room, on
+its `origin/main` (mini fast-forwarded); `check.mjs` passes. 44
+zone, 17 golden, 21 HUD, 25 combat and 21 features: 128 shots, each
+in p, l and d, so 384 takes (about 99 MB with the untouched clips and
+trailers). No single-view shots: the eight HUD stills that had one or
+two views (naming the horse, the fall, low health, a discovery, level
+up, the barrow, the race, the ending) read fine in all three. Twelve
+shots got per-view overrides. Seven zone over-the-shoulder lenses
+open to 60° in landscape and desktop, where the wide default of 46°
+cut the rider off at the bottom. In portrait, the camera turns toward
+the foe for the bow shot, Parthian Fan and Kara Bek, and toward the
+rider at the barrow door; the Faceless rider is turned into every
+view, so its Weak is gone. Every golden frame also opens to 72° in
+portrait, where the landscape lens was a narrow slice. Weakest:
+Parthian Fan (one or two thieves in frame, now marked Weak), the
+glacier lake's wide takes (the vista prompt over the rider, marked
+Weak) and the title card, where poplars still hide the rider. About
+an hour of agent time.
 
 **MV3 Sky Reach: done** 2026-12-01, `d9f83cd`–`6471a38` in the room,
 on its `origin/main` (mini fast-forwarded); `check.mjs` passes. 53
