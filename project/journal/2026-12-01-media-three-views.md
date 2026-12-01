@@ -166,3 +166,7 @@ root, banners and a rock wall. The Sleeper King had been a rock wall
 since CM8; moving him into his own hall fixed every view and lifted
 his Weak. One trap: the Walking Hill reads the clock, so it stood
 somewhere else in each take, and the old portrait lens lost it.
+
+Jake then said lanes work on the MacBook only, never the mini: the
+fast-forward step is gone from the plan. Cratefall is shot from round
+one on his word, while a round-two rework sits open on the mini.

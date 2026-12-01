@@ -148,8 +148,8 @@ Done when:
 ### MV2–MV10 One room each
 
 Each lane works in its room, as a CM lane did (idle check, a scratch
-build of HEAD, push only when level with `origin`, then fast-forward
-the mini). In the room:
+build of HEAD, push only when level with `origin`). Never the mini:
+no ssh, no fast-forward (Jake, 2026-12-01). In the room:
 
 1. Copy MV1's changed kit files into `tools/media/`. Move the room's
    floors to per-view floors.
@@ -190,8 +190,8 @@ Done when, per room:
 - every still in zone, golden, combat, features and hud has a `-p`,
   `-l` and `-d` take, or is listed under "Single-view shots" with a
   reason;
-- the commits are on the room's `origin/main` and the mini is
-  fast-forwarded, or Jake was asked about the push;
+- the commits are on the room's `origin/main`, or Jake was asked
+  about the push;
 - the room's index line here has the new commit and counts.
 
 Each row is one lane. A room has about 150 stills, so about 450 takes
@@ -477,6 +477,11 @@ Jake's picks, 2026-12-01 (question tool):
   MV5 re-shoots over them in all three views (question tool,
   2026-12-01).
 - **Where:** every capture runs on the MacBook, in the clones under
-  `~/projects/game-demos/`; the mini only fast-forwards after a push
-  (Jake, 2026-12-01: *"i expected all the media capturing to happen
-  here on macbook"*).
+  `~/projects/game-demos/` (Jake, 2026-12-01: *"i expected all the
+  media capturing to happen here on macbook"*). Then, later the same
+  day: *"only work on the macbook, dont work on the mini."* Lanes no
+  longer touch the mini at all: no ssh, no fast-forward. MV2–MV8 and
+  MV10 had fast-forwarded idle mini checkouts before that word.
+- **Cratefall (MV9):** a round-two rework was open on the mini.
+  Jake's pick (question tool): *"Shoot now anyway"*, from `7b216f4`,
+  the round-one look, on the MacBook.
