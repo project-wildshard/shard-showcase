@@ -105,3 +105,8 @@ it blind; the merge follows.
 The Opus reviewer was cut off once by an expired login and resumed
 from its own scratch. Its draft scores `6bb9a5f` at 6.08 with three
 `?` rows; the Codex lane is still playing.
+
+## Brasscap Codex draft
+
+The Codex lane scored the same SHA 6.77 with two `?` rows, so the
+two drafts sit 0.7 apart overall; the merge goes next.
