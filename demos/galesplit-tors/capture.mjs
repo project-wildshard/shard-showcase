@@ -5,6 +5,17 @@ import {createHash} from 'node:crypto';
 const [url,out]=process.argv.slice(2);await mkdir(out,{recursive:true});
 const p={scope:'Static W7a/W7b art fit in semantically verified W08 rebuild. No native install, collision or phone performance. Straight-line sample envelopes are not a physical replay.',pins:{},frames:{}};
 for(const f of ['./asset-proof.json','../../project/layouts/w7a-summit-hop-proof.json','../../public/assets/wildshard-art/w7a-summit-outboard-ring.glb'])p.pins[f]=createHash('sha256').update(await readFile(new URL(f,import.meta.url))).digest('hex');
+const json=async f=>JSON.parse(await readFile(f,'utf8'));
+const receipt=await json(process.env.W08_PARITY);
+const expected=await json(new URL('../../scripts/blender/west-zip/expected.json',import.meta.url));
+assert.deepEqual(receipt.matched_signature,expected.normalized_semantic_signature);
+const bytes=await readFile(new URL('./w08-reference.glb',import.meta.url));
+assert.equal(receipt.bytes,bytes.length);
+assert.equal(receipt.rebuilt_sha256,createHash('sha256').update(bytes).digest('hex'));
+p.baseline=receipt;
+for(const a of (await json(new URL('./asset-proof.json',import.meta.url))).models) {
+ const raw=await readFile(new URL(a.file,import.meta.url));assert.equal(raw.length,a.bytes);assert.equal(createHash('sha256').update(raw).digest('hex'),a.sha256);
+}
 const b=await chromium.launch({executablePath:process.env.CHROMIUM_BINARY,args:JSON.parse(process.env.CHROMIUM_EXTRA_ARGS??'[]')});
 try{
  for(const view of ['summit','cleft','pine'])for(const [name,w,h,mobile] of [['desktop',1320,800,false],['portrait',402,874,true]]){

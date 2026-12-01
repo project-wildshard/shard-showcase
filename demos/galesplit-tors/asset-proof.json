@@ -4,24 +4,24 @@
     {
       "file": "wsc-module-072-galesplit-tors.glb",
       "size": [
-        32.72338,
-        43.5876,
+        37.63087,
+        43.71135,
         39.31326
       ],
-      "triangles": 15124,
-      "bytes": 444360,
-      "sha256": "1598bc3cccb228c5d6814554a7e1c52614baacc362e2ac7419ac87df8b734746"
+      "triangles": 26592,
+      "bytes": 852368,
+      "sha256": "8fa3881d85e171439a20761d7ef82ce1af4479022daf6f3219ee92f0d7bf607c"
     },
     {
       "file": "wsc-prop-123-windhook-pine.glb",
       "size": [
-        4.71857,
-        4.73952,
-        3.19111
+        4.78441,
+        4.82046,
+        3.33129
       ],
-      "triangles": 10224,
-      "bytes": 313408,
-      "sha256": "077046d03ba676cf8ea30e6a1f61ee8d4cd60424bc42e5369f5725aab9af1f38"
+      "triangles": 11610,
+      "bytes": 425488,
+      "sha256": "9d5a0abe532acd1df032b7443c6c8dc0a2d7b8a14b58d2565f06b10c4fdbcc0b"
     }
   ]
 }
