@@ -1,2 +1,4 @@
 # Signal Loom
 A split canopy and a separate enamel plate beside the East Gauntlet forecourt route split, built against the original C1/Titan scene. Reproducible Three.js sources and two standalone GLBs. No trigger or live directional change.
+
+The forecourt is the original WSC-SCENE-007 export anchored at map (80,0,132). The C1 loading yard joins at its retained (55,0,163) origin. The proposed canopy sits at (87.4,0.008,137.1), beyond the existing presentation board and outside both route corridors. The split plate has amber toward the lower-X C1 entrance and teal toward the higher-X Titan entrance. The original checkpoint, both 16 m portal cuts, the C1 ramp, board, and Titan road are unchanged. 310 sampled portal sightlines still clear, 550 sampled floor hits match the original, and the seven seam measurements stay within 14 mm. All four footings seat on the panel. No live timing, gameplay or phone performance validation.

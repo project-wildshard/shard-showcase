@@ -1,0 +1,27 @@
+{
+  "scope": "Standalone and exact browser reimports; no level transforms, donors or navigation.",
+  "models": [
+    {
+      "file": "wsc-module-079-signal-loom.glb",
+      "size": [
+        10.14204,
+        7.23027,
+        4.4825
+      ],
+      "triangles": 7816,
+      "bytes": 315844,
+      "sha256": "3d91d0277c9b9328ebcb37cb903408aa5c821aa6ed723bb2b25ffeb901f38536"
+    },
+    {
+      "file": "wsc-prop-130-split-route-plate.glb",
+      "size": [
+        2.47,
+        1.535,
+        0.61
+      ],
+      "triangles": 200,
+      "bytes": 22764,
+      "sha256": "4d74a6e06c38962e255f75c622a007b888457becf4dc9c20288fb6604ae5d6c9"
+    }
+  ]
+}

@@ -5,6 +5,15 @@ const ochre=mat('#bd6d30',.61,.31),azure=mat('#60858a',.62,.31),muted=mat('#536b
 const sheet=['#667e83','#657780','#738188','#879296','#596d75','#748a8f'].map(c=>mat(c,.57,.41));
 const amber=mat('#ffbf71',.60);amber.emissive.set('#d4863c');amber.emissiveIntensity=.48;
 const cyan=mat('#aae1de',.6);cyan.emissive.set('#4bd0d3');cyan.emissiveIntensity=.48;
+function rolledSheet(){
+ const c=document.createElement('canvas');c.width=c.height=96;const ctx=c.getContext('2d'),p=ctx.createImageData(96,96);
+ for(let y=0;y<96;y++)for(let x=0;x<96;x++){
+  const v=220+13*Math.sin(x*.27+Math.sin(y*.13)*.26)+15*(seed(x+96*y)-.5)+(x<2?-20:0);
+  p.data.set([v,v+2,v+3,255],(x+y*96)*4);
+ }
+ ctx.putImageData(p,0,0);
+ const t=new T.CanvasTexture(c);t.colorSpace=T.SRGBColorSpace;for(const m of sheet)m.map=t;
+}
 function roofY(x,z){return 4.57+.036*x+.052*x*x-.31*z+.064*z*z;}
 function panel(g,m,x0,x1,z0,z1,thick=.068,lift=0){
  const pts=[[x0,z0],[x1,z0],[x1,z1],[x0,z1]],p=[];
@@ -14,7 +23,8 @@ function panel(g,m,x0,x1,z0,z1,thick=.068,lift=0){
  t.setIndex([0,1,2,0,2,3,4,6,5,4,7,6,0,4,5,0,5,1,1,5,6,1,6,2,2,6,7,2,7,3,3,7,4,3,4,0]);t.computeVertexNormals();return mesh(g,t,m);
 }
 export function loom(){
- const g=new T.Group();g.name='WSC-MODULE-079 Signal Loom sawtooth shelter';
+ rolledSheet();
+ const g=new T.Group();g.name='WSC-MODULE-079 Signal Loom folded-steel shelter';
  for(const x of [-4.08,-1.49,1.49,4.08]){
   box(g,concrete,x,.136,1.48,.79,.272,.84);
   box(g,ink,x,1.87,1.48,.204,3.28,.227);
@@ -52,7 +62,7 @@ export function loom(){
 }
 function arrow(g,s){
  const m=s<0?amber:cyan;
- const shape=new T.Shape([[-.49,-.083],[.042,-.083],[.042,-.198],[.44,0],[.042,.198],[.042,.083],[-.49,.083]].map(([x,y])=>new T.Vector2(x*s,y)));
+ const shape=new T.Shape([[-.49,-.083],[.042,-.083],[.042,-.198],[.44,0],[.042,.198],[.042,.083],[-.49,.083]].map(([x,y])=>new T.Vector2(-x*s,y)));
  const o=mesh(g,new T.ExtrudeGeometry(shape,{depth:.026,bevelEnabled:true,bevelSegments:1,bevelThickness:.008,bevelSize:.009}),m,s*.57,1.24,-.164);
  o.rotation.y=Math.PI;
 }
