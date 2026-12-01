@@ -1,10 +1,27 @@
 import * as T from 'three';
-import {mat,mesh,box,rod,extrude,batch,seed} from '../bracken-deck/kit.mjs';
+import {mat,mesh,box,rod,batch,seed} from '../bracken-deck/kit.mjs';
 const ash=['#ada69a','#8f8e88','#b3afa4','#9c9b91','#c0b7a8','#878b88'].map(c=>mat(c,.91));
 const seam=mat('#545956',.94),metal=mat('#293c43',.58,.45),silver=mat('#829a9b',.55,.42);
 const light=mat('#bdebf0',.38);light.emissive.set('#63c1db');light.emissiveIntensity=.83;
 const blue=mat('#416f81',.65,.24),enamel=mat('#9bb4af',.6,.15);
-const blade=(g,m,p,d,z,b=.03)=>{const o=extrude(g,m,p,d,b);o.position.z=z-d/2;return o};
+// One small tile is shared across the six limestone shades. Bake the marked stone
+// grain into the portable material rather than depending on a Three-only shader.
+function stoneGrain(){
+ const canvas=document.createElement('canvas');canvas.width=canvas.height=192;
+ const ctx=canvas.getContext('2d'),px=ctx.createImageData(192,192);
+ for(let y=0;y<192;y++)for(let x=0;x<192;x++){
+  const low=Math.sin(.098*x+Math.sin(y*.051))*Math.sin(.06*y+.021*x);
+  const band=Math.sin(y*.28+2*Math.sin(x*.048));
+  const grain=seed(x+y*192);
+  const pin=grain<.035?29:0;
+  const v=228+low*12+band*8+(grain-.5)*19-pin,o=(x+192*y)*4;
+  px.data.set([v+4,v+1,v-2,255],o);
+ }
+ ctx.putImageData(px,0,0);
+ const tex=new T.CanvasTexture(canvas);tex.colorSpace=T.SRGBColorSpace;tex.wrapS=tex.wrapT=T.RepeatWrapping;
+ for(const m of ash)m.map=tex;
+}
+const blade=(g,m,p,d,z,b=.03)=>{const o=mesh(g,new T.ExtrudeGeometry(new T.Shape(p.map(a=>new T.Vector2(...a))),{depth:d,bevelEnabled:!!b,bevelSize:b,bevelThickness:b,bevelSegments:1,curveSegments:4}),m);o.position.z=z-d/2;return o};
 function wedge(g,m,a,b,r,R,y,d,z){
  const p=[];for(let i=0;i<=5;i++){const t=a+(b-a)*i/5;p.push([R*Math.cos(t),y+R*Math.sin(t)])}
  for(let i=5;i>=0;i--){const t=a+(b-a)*i/5;p.push([r*Math.cos(t),y+r*Math.sin(t)])}
@@ -27,6 +44,7 @@ function pier(g,s){
  for(const k of [-1,1])rod(g,silver,[x+s*.63,1.0,k*.82],[x+s*.65,5.82,k*.82],.035,.033,10);
 }
 export function arch(){
+ stoneGrain();
  const g=new T.Group();g.name='WSC-MODULE-075 Frostline limestone signal arch';
  pier(g,-1);pier(g,1);
  for(let i=0;i<23;i++){

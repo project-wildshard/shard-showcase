@@ -31,7 +31,7 @@ try{
  const proof={scope:'Standalone and exact browser reimports; no level transforms, donors or navigation.',models:[]};
  for(const {file,bytes,size,triangles} of files){
   const buf=Buffer.from(bytes);assert.equal(buf.toString('ascii',0,4),'glTF');
-  assert.ok(size.every(m=>m>0)&&buf.length<1100000);
+  assert.ok(size.every(m=>m>0)&&buf.length<1600000,file+' '+buf.length);
   await writeFile(new URL(file,import.meta.url),buf);
   proof.models.push({file,size,triangles,bytes:buf.length,sha256:createHash('sha256').update(buf).digest('hex')});
  }
