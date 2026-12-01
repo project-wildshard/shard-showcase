@@ -1,0 +1,27 @@
+{
+  "scope": "Standalone and exact browser reimports; no level transforms, donors or navigation.",
+  "models": [
+    {
+      "file": "wsc-module-080-foxglove-bank.glb",
+      "size": [
+        58,
+        2.21464,
+        27
+      ],
+      "triangles": 12528,
+      "bytes": 359928,
+      "sha256": "decafe5bc9871a3f4538269c4f1c140877d6331efd27c0614219a565e0ad9645"
+    },
+    {
+      "file": "wsc-prop-137-ridgeline-foxglove.glb",
+      "size": [
+        0.96364,
+        1.09582,
+        0.88009
+      ],
+      "triangles": 10720,
+      "bytes": 382592,
+      "sha256": "5f7712b53075f20e9bcd8a6704e7873ec7d39ef56ab7351b46536dd9587b37aa"
+    }
+  ]
+}

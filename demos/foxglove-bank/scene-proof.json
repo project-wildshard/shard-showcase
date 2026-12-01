@@ -1,0 +1,208 @@
+{
+  "scope": "W10b Foxglove Bank browser art staging only. Exact source oval reconstruction; no gameplay or deployment verdict.",
+  "pins": {
+    "public/assets/wildshard-art/wsc-prop-043-riding-ring.glb": "55b6d449492bcdff75631b7c55e8b6a8211986552dd050e37c4a147758668813",
+    "public/assets/wildshard-art/wsc-module-010-riding-start-gantry.glb": "784738b070cdf0d5b400355249d0b3f12697369064274433857b9793b5786774",
+    "public/assets/wildshard-art/wsc-prop-042-riding-timer-display.glb": "d2cb7dd20b0ece91c20c08bf2ac735a0400ac7fffc985a479181e3f65accd5f9",
+    "public/assets/wildshard-art/w10b-reusable-riding-jump-wip.glb": "0881ec693a68897ff8eadc60cd648237ec8bd969c4d05c7fd6faef09445c3680",
+    "public/assets/wildshard-art/wsc-prop-012-deciduous-tree.glb": "83685e45bd4ef2af08941de87909aaf0f7078dbecfe784bc06a9fc8fc4d8a355",
+    "public/assets/wildshard-art/wsc-prop-046-conifer-tree.glb": "a5b52da910f80f33a40fad2ba15d5e7904c0d2f3b1b438d4b6401971ace8c18d",
+    "../../project/layouts/w10b-riding-course-study.json": "2e5470d81f6a525194da2c143720c5d245cfb871dcc609a46e747ae2403c868f",
+    "../../scripts/blender/west-scene-r02/assemble.py": "9e44dc6bb8d4efdd99d3163dffc38794299329bdd55682021ce7b14a48af3c97",
+    "asset-proof.json": "6dea5df49c46efa8a3feca57df02139990d36c40956e022331a9fb0dc922f235"
+  },
+  "frames": {
+    "shoulder-desktop": {
+      "viewport": [
+        1320,
+        800
+      ],
+      "view": "shoulder",
+      "laneProbes": 704,
+      "bankProbes": 364,
+      "gradeDelta": 1e-7,
+      "minSetback": 3,
+      "trackVertices": 384,
+      "course": {
+        "center_blender_xy_m": [
+          -122,
+          186
+        ],
+        "outer_size_m": [
+          208,
+          88
+        ],
+        "centreline_m": 478.761,
+        "half_straight_m": 60,
+        "centerline_radius_m": 38,
+        "track_width_m": 12
+      },
+      "rings": 8,
+      "jumps": 4,
+      "foxgloveClumps": 58,
+      "reusedOaks": 5,
+      "renderCalls": 383,
+      "triangles": 1411909
+    },
+    "shoulder-portrait": {
+      "viewport": [
+        402,
+        874
+      ],
+      "view": "shoulder",
+      "laneProbes": 704,
+      "bankProbes": 364,
+      "gradeDelta": 1e-7,
+      "minSetback": 3,
+      "trackVertices": 384,
+      "course": {
+        "center_blender_xy_m": [
+          -122,
+          186
+        ],
+        "outer_size_m": [
+          208,
+          88
+        ],
+        "centreline_m": 478.761,
+        "half_straight_m": 60,
+        "centerline_radius_m": 38,
+        "track_width_m": 12
+      },
+      "rings": 8,
+      "jumps": 4,
+      "foxgloveClumps": 58,
+      "reusedOaks": 5,
+      "renderCalls": 279,
+      "triangles": 1048769
+    },
+    "overview-desktop": {
+      "viewport": [
+        1320,
+        800
+      ],
+      "view": "overview",
+      "laneProbes": 704,
+      "bankProbes": 364,
+      "gradeDelta": 1e-7,
+      "minSetback": 3,
+      "trackVertices": 384,
+      "course": {
+        "center_blender_xy_m": [
+          -122,
+          186
+        ],
+        "outer_size_m": [
+          208,
+          88
+        ],
+        "centreline_m": 478.761,
+        "half_straight_m": 60,
+        "centerline_radius_m": 38,
+        "track_width_m": 12
+      },
+      "rings": 8,
+      "jumps": 4,
+      "foxgloveClumps": 58,
+      "reusedOaks": 5,
+      "renderCalls": 515,
+      "triangles": 1585469
+    },
+    "overview-portrait": {
+      "viewport": [
+        402,
+        874
+      ],
+      "view": "overview",
+      "laneProbes": 704,
+      "bankProbes": 364,
+      "gradeDelta": 1e-7,
+      "minSetback": 3,
+      "trackVertices": 384,
+      "course": {
+        "center_blender_xy_m": [
+          -122,
+          186
+        ],
+        "outer_size_m": [
+          208,
+          88
+        ],
+        "centreline_m": 478.761,
+        "half_straight_m": 60,
+        "centerline_radius_m": 38,
+        "track_width_m": 12
+      },
+      "rings": 8,
+      "jumps": 4,
+      "foxgloveClumps": 58,
+      "reusedOaks": 5,
+      "renderCalls": 449,
+      "triangles": 1542541
+    },
+    "bells-desktop": {
+      "viewport": [
+        1320,
+        800
+      ],
+      "view": "bells",
+      "laneProbes": 704,
+      "bankProbes": 364,
+      "gradeDelta": 1e-7,
+      "minSetback": 3,
+      "trackVertices": 384,
+      "course": {
+        "center_blender_xy_m": [
+          -122,
+          186
+        ],
+        "outer_size_m": [
+          208,
+          88
+        ],
+        "centreline_m": 478.761,
+        "half_straight_m": 60,
+        "centerline_radius_m": 38,
+        "track_width_m": 12
+      },
+      "rings": 8,
+      "jumps": 4,
+      "foxgloveClumps": 58,
+      "reusedOaks": 5,
+      "renderCalls": 375,
+      "triangles": 1316201
+    },
+    "bells-portrait": {
+      "viewport": [
+        402,
+        874
+      ],
+      "view": "bells",
+      "laneProbes": 704,
+      "bankProbes": 364,
+      "gradeDelta": 1e-7,
+      "minSetback": 3,
+      "trackVertices": 384,
+      "course": {
+        "center_blender_xy_m": [
+          -122,
+          186
+        ],
+        "outer_size_m": [
+          208,
+          88
+        ],
+        "centreline_m": 478.761,
+        "half_straight_m": 60,
+        "centerline_radius_m": 38,
+        "track_width_m": 12
+      },
+      "rings": 8,
+      "jumps": 4,
+      "foxgloveClumps": 58,
+      "reusedOaks": 5,
+      "renderCalls": 297,
+      "triangles": 1140835
+    }
+  }
+}
