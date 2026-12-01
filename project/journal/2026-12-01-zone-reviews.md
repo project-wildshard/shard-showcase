@@ -59,3 +59,11 @@ Pine Hollow (engine) merged at 4.59 (Opus 4.47, Codex 5.11). Its main
 quest is fine; staging reverts every flag the page sets, likely a
 shell and cook engine mismatch. Its zone card reads "Nalati
 Grasslands": the staging zone cards are crossed for three zones.
+
+Mossgate merged at 5.76 (Opus 5.44, Codex 6.26), the last of the 12.
+The board is built from the 12 REVIEW.md files and published. Cratefall
+leads at 7.07, the other clean rooms sit between 5.4 and 6.2, and the
+four engine zones between 3.0 and 5.2. No clean room reaches 7 in UI
+or Polish. None of the four engine zones plays under its own
+wildshard dev, and staging's zone cards are crossed for three of them;
+both are worth a word to the engine side.

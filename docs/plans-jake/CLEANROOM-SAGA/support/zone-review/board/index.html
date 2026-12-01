@@ -25,6 +25,10 @@ h2{font-size:22px;margin-bottom:6px}
 .figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(10em,1fr));gap:12px;margin-top:20px;border-top:2px solid var(--ink);padding-top:12px}
 .figs b{display:block;font-family:"Source Serif 4",Georgia,serif;font-size:30px;line-height:1.1;font-variant-numeric:tabular-nums}
 .figs span{font-size:13px;color:var(--mute)}
+.notes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,26em),1fr));gap:12px 32px;margin-top:18px}
+.notes h3{font-size:17px;margin-bottom:4px}
+.notes ul{margin:0;padding-left:18px;color:var(--mute)}
+.notes li{margin-bottom:4px}
 .main{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:24px;align-items:start}
 .scroll{overflow-x:auto}
 table{border-collapse:separate;border-spacing:2px;font-size:13px;width:100%}
@@ -63,6 +67,19 @@ tr.overall td{border-bottom:2px solid var(--ink)}
 <h1 id="headline">Twelve zones scored on 56 criteria</h1>
 <p class="lede" id="lede">Each zone was reviewed twice, blind, by an Opus 5.5 and a Codex GPT 6.2 sol, and the two reviews were merged by a third Opus. Scores are out of 10; the round-1 floor is 7.</p>
 <div class="figs" id="figs"></div>
+<div class="notes">
+<div><h3>Across every zone</h3><ul>
+<li>No clean room reaches 7 in UI or in Polish, Cratefall included (6.8 and 6.5).</li>
+<li>Five clean rooms ship with no loading screen at all (U2 at 0).</li>
+<li>Fights put 3 to 8 attackers on the hero, against a bar of 2, and the camera ends up inside rock and walls in nearly every zone.</li>
+<li>Most clean rooms have no chat and no other adventurers: only Cratefall scores above 5 on M1, "feels alive like an MMO".</li>
+</ul></div>
+<div><h3>Read with care</h3><ul>
+<li>U4 (touch feel) and P6 (phone frame rate) are <b>?</b> for every zone until Jake plays them on a phone.</li>
+<li>None of the four engine zones plays under its own <code>wildshard dev</code>; all were scored on staging, whose zone cards are crossed (Nalati reads "Mossgate Hollow").</li>
+<li>Many reviewers lost servers and saves to outside kills and an engine release, so several bosses were reached with the zone's own debug starts or bots. Each review says where.</li>
+</ul></div>
+</div>
 </div>
 </section>
 
