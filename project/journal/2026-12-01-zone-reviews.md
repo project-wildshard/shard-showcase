@@ -117,3 +117,8 @@ The merge settled Brasscap at 6.17 with two `?` rows. It orbited
 seven places itself to settle P3 (6), and confirmed that Save and Quit
 to Title is broken: the confirm button is invisible. The board now
 holds 13 zones.
+
+## ZC5 closed
+
+Jake said close ZC5: Brasscap plays to the Silver Queen, has its media
+and is reviewed, so the zone clean rooms plan has only ZC-F open.

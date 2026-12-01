@@ -2,13 +2,13 @@
 
 > Written by: Claude
 
-> **State:** in progress, almost done, 2026-11-30. Jake (A27): this
-> plan is *"implement zone cleanroom"*, and it is almost done. Seven
-> zone rooms are implemented: each plays from level 1 to its final
-> boss. With Cratefall that makes eight. Brasscap is almost done in
-> Jake's session, and ZC5 closes when it lands. ZC-F is half done.
-> The real-phone playthrough, the audit and the golden frames are no
-> longer this plan's done-when (D33, amended 11-30). Ask: A19, A27.
+> **State:** in progress, almost done, 2026-12-01. Jake (A27): this
+> plan is *"implement zone cleanroom"*. All eight zone rooms are
+> implemented: each plays from level 1 to its final boss, Brasscap
+> last (ZC5 closed 2026-12-01). With Cratefall that makes nine. Open:
+> ZC-F, half done. The real-phone playthrough, the audit and the
+> golden frames are no longer this plan's done-when (D33, amended
+> 11-30). Ask: A19, A27.
 
 Saga: [cleanroom saga](2026-11-26-opus-cleanroom-saga-master-PLAN.md),
 phase 1. Rules: D31–D36 in `docs/decisions.md`. Research §5 lists
@@ -69,11 +69,12 @@ cleanrooms + the art refresh of brashwick"*.
   - The pilot order was overtaken: Jake started the other rooms
     side by side before it finished, so its lessons never went into
     the other briefs (D33, amended 2026-11-30).
-- [ ] **ZC5 The other seven.** Same done-when as ZC4, for each of
+- [x] **ZC5 The other seven.** Same done-when as ZC4, for each of
   Nalati, Sky Reach, Driftwood, Pine Hollow, Nine Dragon, Mossgate
-  and Brasscap. Six are done, and Brasscap is almost done (Jake,
-  2026-11-30). Done when Brasscap's `NEXT.md` says it plays to its
-  final boss.
+  and Brasscap. Done when Brasscap's `NEXT.md` says it plays to its
+  final boss. **Done** 2026-12-01: Brasscap's `NEXT.md` (`61b5ae6`)
+  plays from level 1 to the Silver Queen at level 20, its media
+  landed (`6bb9a5f`) and its zone review scored it 6.17.
 - [ ] **ZC-F Phase 2 link.** The shard-format docs site at
   `format.wildshard.io` and the explainer artifacts are linked from
   the master plan. Done when both URLs resolve. Half done,
@@ -114,9 +115,9 @@ on GitHub.
 
 - **Owns:** `support/zones/` here and the eight game-demos folders,
   until Jake takes each one over for its Fable run.
-- **Media packages**
-  ([CM plan](../../../project/archive/2026-11-30-opus-cleanroom-media-PLAN.md)) add
-  `tools/media/` and `docs/media/` to each room while it is idle. A
+- **Media packages** ([CM
+  plan](../../../project/archive/2026-11-30-opus-cleanroom-media-PLAN.md))
+  add `tools/media/` and `docs/media/` to each room while it is idle. A
   room's `golden/` from there counts toward ZC4/ZC5 only once Jake has
   called that build done.
 - **Stats:** `support/cleanroom-stats.md` and
