@@ -159,3 +159,6 @@ animation (A) starts at 4.25.
 
 Mossgate merged at a projected 6.50; its merger gave the fifth slot
 to the quiet HUD because U is its weakest category.
+
+Nine Dragon merged at a projected 6.57, led by fair fights and a map of
+every level.
