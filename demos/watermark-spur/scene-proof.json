@@ -1,0 +1,138 @@
+{
+  "scope": "Band 3 anchor 1, pinned donor and geometric checks against the new dressing. No payout, level placement, native movement or physical phone.",
+  "pins": {
+    "../../public/assets/wildshard-art/e1d-band1-scrip-opening.glb": "33ffea4a64ab2caf50f6b89b37f6996d152f313c6b7247f69f9768db70add144",
+    "../../public/assets/wildshard-art/haul-crate.glb": "d7a5f8fcb2b835d0c0c77c3051ebd950ed449dc2c563e10779fdc5f01cc6bb44",
+    "../../public/assets/wildshard-art/e3-suspended-pillar-screen.glb": "b97aac0a7b80e50f2c2d066e51e89cbf32c1ccbed65b83cfd776c9b03c65f69e",
+    "../../project/layouts/e13-band3-scrip-anchors.json": "5f4769b5c8c2ace3c338fc9113db3a9db05c697b52f023042e440d504e880d7b",
+    "../../project/layouts/e13-band3-scrip-fit-proof.json": "8d0b168fcae3080c6329554192c02e6441b491b2bda698b9981f7f1b5d006eee"
+  },
+  "frames": {
+    "turnout-desktop": {
+      "viewport": [
+        1320,
+        800
+      ],
+      "view": "turnout",
+      "anchor": [
+        174.25,
+        -180.0723547906108
+      ],
+      "yaw": 0,
+      "lidPass": 109,
+      "lidSamples": 109,
+      "approachPass": 176,
+      "approachSamples": 176,
+      "turnoutPass": 435,
+      "foot": 435,
+      "turnoutSamples": 435,
+      "draws": 156,
+      "triangles": 63414
+    },
+    "turnout-portrait": {
+      "viewport": [
+        402,
+        874
+      ],
+      "view": "turnout",
+      "anchor": [
+        174.25,
+        -180.0723547906108
+      ],
+      "yaw": 0,
+      "lidPass": 109,
+      "lidSamples": 109,
+      "approachPass": 176,
+      "approachSamples": 176,
+      "turnoutPass": 435,
+      "foot": 435,
+      "turnoutSamples": 435,
+      "draws": 132,
+      "triangles": 58927
+    },
+    "culvert-desktop": {
+      "viewport": [
+        1320,
+        800
+      ],
+      "view": "culvert",
+      "anchor": [
+        174.25,
+        -180.0723547906108
+      ],
+      "yaw": 0,
+      "lidPass": 109,
+      "lidSamples": 109,
+      "approachPass": 176,
+      "approachSamples": 176,
+      "turnoutPass": 435,
+      "foot": 435,
+      "turnoutSamples": 435,
+      "draws": 150,
+      "triangles": 61690
+    },
+    "culvert-portrait": {
+      "viewport": [
+        402,
+        874
+      ],
+      "view": "culvert",
+      "anchor": [
+        174.25,
+        -180.0723547906108
+      ],
+      "yaw": 0,
+      "lidPass": 109,
+      "lidSamples": 109,
+      "approachPass": 176,
+      "approachSamples": 176,
+      "turnoutPass": 435,
+      "foot": 435,
+      "turnoutSamples": 435,
+      "draws": 131,
+      "triangles": 59595
+    },
+    "cache-desktop": {
+      "viewport": [
+        1320,
+        800
+      ],
+      "view": "cache",
+      "anchor": [
+        174.25,
+        -180.0723547906108
+      ],
+      "yaw": 0,
+      "lidPass": 109,
+      "lidSamples": 109,
+      "approachPass": 176,
+      "approachSamples": 176,
+      "turnoutPass": 435,
+      "foot": 435,
+      "turnoutSamples": 435,
+      "draws": 126,
+      "triangles": 55702
+    },
+    "cache-portrait": {
+      "viewport": [
+        402,
+        874
+      ],
+      "view": "cache",
+      "anchor": [
+        174.25,
+        -180.0723547906108
+      ],
+      "yaw": 0,
+      "lidPass": 109,
+      "lidSamples": 109,
+      "approachPass": 176,
+      "approachSamples": 176,
+      "turnoutPass": 435,
+      "foot": 435,
+      "turnoutSamples": 435,
+      "draws": 120,
+      "triangles": 53978
+    }
+  }
+}
