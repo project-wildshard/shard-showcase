@@ -21,3 +21,11 @@ scores 0–4 with evidence, and "?" when it isn't measured. A two-lane
 calibration on Cratefall is the plan's own test: if two lanes can't
 agree within a point, the rubric isn't ready. The draft lets the
 newest decision win each contradiction, and asks Jake to confirm.
+
+Later the same night, Jake ruled on everything the draft had left
+open. The biggest change is the bar. It is no longer AAA PS5 realism:
+the top score is a style nailed the way Wind Waker or Mario Odyssey
+nail theirs, and the scale is built around AA or indie polish with
+no junk, no placeholder and nothing broken. He also added one
+requirement no plan had before: on desktop, right-click aim is a
+toggle, not a hold.

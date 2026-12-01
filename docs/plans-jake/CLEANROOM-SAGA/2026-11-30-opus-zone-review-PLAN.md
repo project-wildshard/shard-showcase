@@ -2,10 +2,10 @@
 
 > Written by: Claude
 
-> **State:** draft, for review, 2026-11-30. The rubric comes first
-> (Jake: *"we need to make a review rubric plan first"*). No zone is
-> reviewed until he approves the rubric below and answers the open
-> decisions. Ask: A28.
+> **State:** ready for review, 2026-11-30. The rubric comes first
+> (Jake: *"we need to make a review rubric plan first"*). Jake has
+> ruled on every open decision and all seven conflicts (Decided,
+> below). No zone is reviewed until he says go on ZR1. Ask: A28.
 
 Saga: [cleanroom saga](2026-11-26-opus-cleanroom-saga-master-PLAN.md),
 beside phase 1. Surveyed 2026-11-30 against this repo at `c2d1d85`.
@@ -64,10 +64,18 @@ Each criterion scores 0 to 4, with its evidence.
 | Score | Means                                                   |
 |------:|---------------------------------------------------------|
 | 0     | Missing                                                 |
-| 1     | Placeholder: there, but grey, broken or a stand-in      |
-| 2     | Works, but flat: you would not show it to anyone        |
-| 3     | Good: an indie game would ship it                       |
-| 4     | AAA: it holds up next to a shipped PS5 game             |
+| 1     | Junk: broken, placeholder, grey or a stand-in           |
+| 2     | Half-assed: it works, but it's flat or unfinished       |
+| 3     | Solid: AA or indie quality, polished, no junk           |
+| 4     | Nailed it: its own style fully realised and detailed    |
+
+The bar is not AAA PS5 realism. Jake, 2026-11-30: *"the art style
+can be different right it doesn't have to be AAA PS5; like Mario
+oddysey or Legend of zelda wind waker are fucking great. Like they
+nailed their styles and their art direction we are ranking them on
+how polished and great and detailed and AA Indie quality everything
+is. No junk / no trash / no half assing / no placeholder / no broken
+stuff"*.
 
 **An unmeasured criterion is `?`, never 2.** Every score names its
 evidence: a capture, a clip, a timing, or a step in the play log.
@@ -144,31 +152,35 @@ not on how it is authored.
 | H8  | Desktop: a full MMO HUD (GW2, Black Desert)      | BRIEF      |
 | H9  | Quest, chat and map UI thought through           | QA 11-19   |
 | H10 | First-time hints once; no dev chrome for players | FL, E108   |
+| H11 | A detailed loading screen                        | OB8        |
 
 ### Lens P: polished and finished (the expected standards)
 
 | Id  | Criterion                                        | From       |
 |-----|--------------------------------------------------|------------|
 | P1  | A wow from the first frame; never AI-concept slop| BRIEF, D40 |
+|     | or a style half reached                          |            |
 | P2  | No placeholder: no stencils, grid floors, plain  | KS 19ab    |
 |     | blocks, grey                                     |            |
 | P3  | One style; everything sits right; composed views | WC D39     |
-| P4  | Grounded image: tone mapping, AO, soft contact   | PS5        |
-|     | shadows                                          |            |
+| P4  | Grounded image: light and shadow sit things in   | PS5        |
+|     | the world, as its style needs                    |            |
 | P5  | Motion: starts, stops, foot IK, camera spring arm| PS5        |
-| P6  | Camera rule: third person; a drawn ranged weapon | D35        |
-|     | goes first person; smooth swaps                  |            |
+| P6  | Camera rule: third person; a drawn ranged weapon | D35, A28   |
+|     | goes first person; smooth swaps; on desktop,     |            |
+|     | right-click aim is a toggle, not a hold          |            |
 | P7  | Every seen m² polished; holds up in a 360° orbit | WC D60, JK |
 | P8  | Steady frame rate at phone size, no hitches      | PS5, JK    |
-| P9  | Finishable from level 1 to the boss; death and   | BRIEF, FL  |
-|     | restart; a "zone complete" moment                |            |
+| P9  | Sanity check of done: a run from level 1 to the  | D33, FL    |
+|     | boss works with no forged save; death and        |            |
+|     | restart work; a "zone complete" moment           |            |
 | P10 | No errors, soft locks or falls through the world | FL         |
 
 ### What a review hands back
 
 One file per zone, `support/zone-review/<side>-<slug>.md`:
 
-- the score table, all 46 criteria, with evidence for each;
+- the score table, all 47 criteria, with evidence for each;
 - each lens's average, with the `?` count beside it;
 - the Z3 timings as their own small table;
 - the top five strengths and the top ten gaps, ranked by how much
@@ -223,7 +235,7 @@ Each row is one Codex lane's job, under an hour.
 - [ ] **ZR6 Paired comparisons.** Pine Hollow, Driftwood, Nalati and
   Nine Dragon, Wildshard against clean room. Done when each pair has
   one page: where each side wins, criterion by criterion.
-- [ ] **ZR7 The board.** All 12 zones by 46 criteria as an artifact
+- [ ] **ZR7 The board.** All 12 zones by 47 criteria as an artifact
   for Jake, with the gaps ranked across zones. Done when it is
   published and linked from this plan.
 
@@ -262,20 +274,27 @@ zone.
 - `AGENTS.md`: none.
 - Saga master: this plan is listed beside phase 1.
 
+## Decided (Jake, 2026-11-30)
+
+- **The bar:** a style nailed, not AAA realism (the score table).
+- **Kitchen Sink lens:** player-facing only, *"plays like an MMO
+  zone"*. Its authoring goal (0 % custom TypeScript) isn't scored.
+- **Play depth:** 15 minutes by hand, then one fight per band, an
+  elite and the boss, with the bots doing the walk.
+- **Weighting:** the four lenses count equally; gaps rank by lens Z.
+- **The seven conflicts** (WHAT-GOOD-LOOKS-LIKE, last section):
+  1. Camera: D35 (third person, first person for a drawn ranged
+     weapon), and on macOS *"right click for aiming should be a
+     toggle"*.
+  2. Landscape counts: portrait and landscape phone HUDs.
+  3. Done: *"Assume the fucking agents made the zone done, but yeah
+     sure we should sanity check done lol"*. P9 is that check.
+  4. Fun: lanes score lens Z with evidence; Jake's own play overrules
+     any of it.
+  5. The bar: as above.
+  6. Loading screens: detailed is good (OB8, H11).
+  7. Levels are required (M1).
+
 ## Open decisions for Jake
 
-- **The newest word wins?** His plans disagree in seven places
-  (WHAT-GOOD-LOOKS-LIKE, the last section). The draft takes the
-  newest each time: third person with first person for ranged (D35);
-  landscape counts; "done" means implemented, but P9 still scores
-  finishing; Jake judges fun and lanes measure; the bar is AAA (a 4),
-  with 3 as good; levels count.
-- **Kitchen Sink lens:** player-facing only (*"plays like an MMO
-  zone"*), not its authoring goal (every engine feature, 0 % custom
-  TypeScript). The draft recommends player-facing only, because clean
-  rooms are free TypeScript by design.
-- **How deep to play:** 15 minutes by hand, then one fight per band,
-  an elite and the boss, with the bots doing the walk. A full hand
-  playthrough of every zone costs about 12 times more.
-- **Weighting:** the four lenses count equally, and gaps are ranked
-  by lens Z. Say if one lens should count for more.
+None. ZR1 waits only on his go.
