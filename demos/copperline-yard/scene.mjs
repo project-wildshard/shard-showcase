@@ -3,6 +3,8 @@ import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
 import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
 import {batch,box,mat,divider,hoseRack,rod,seed} from './kit.mjs';
 
+const zoneQuery=new URLSearchParams(location.search);
+const habitatView=['shoulder','canopy','coppercaps'].includes(zoneQuery.get('habitat'))?zoneQuery.get('habitat'):null;
 const scene=new T.Scene(),camera=new T.PerspectiveCamera(54,1,.05,210);
 const renderer=new T.WebGLRenderer({antialias:true});
 renderer.toneMapping=T.ACESFilmicToneMapping;renderer.toneMappingExposure=1.015;
@@ -150,7 +152,7 @@ for(const s of [-1,1]){
  for(const [i,z] of [8.1,11.1,22.1,24.9,40.8,43.3,54.4].entries())
   palletRows.push([s*(10.61+seed(i*43+41)*1.55),.003,z,seed(i*87)*2.7,.94+seed(i*37)*.43]);
 }
-repeat(pallet,palletRows,true);repeat(container,containerRows,true);
+const padPallets=repeat(pallet,palletRows,true), sideContainers=repeat(container,containerRows,true);
 for(const [x,z,s] of [[10.96,29.55,.9],[-11.8,46.4,.92],[-1.10,26.9,.8]])place(spool,x,.006,z,1.32,s,true);
 const berm=new T.Group();
 for(let i=0;i<22;i++){
@@ -172,16 +174,29 @@ for(const [l,x] of [-5,5].entries())for(let z=6;z<=46;z+=.5)for(let j=0;j<5;j++)
  if(hit){hits++;const i=l*5+j;if(last[i]!==undefined)maxStep=Math.max(maxStep,Math.abs(last[i]-hit.point.y));last[i]=hit.point.y}
  for(const b of fixtures)minClear=Math.min(minClear,Math.hypot(Math.max(b.min.x-px,px-b.max.x,0),Math.max(b.min.z-z,z-b.max.z,0)));
 }
+let habitat=null;
+if(habitatView){
+ renderer.toneMappingExposure=.96;hemi.intensity=.75;sun.intensity=2.53;
+ const {installHabitat}=await import('../copperleaf-break/placement.mjs');
+ habitat=await installHabitat({scene,zone,base,obstacles:[...walls,...racks,...padPallets,...sideContainers],loader,view:habitatView});
+}
 const views={ threshold:{from:[-5.3,1.77,10.7],to:[-4.3,2.14,44.9]},
  bay:{from:[6.65,1.81,20.4],to:[-2.5,1.85,29.7]},
  service:{from:[-3.95,1.29,16.37],to:[-1.36,.99,20.25]} };
-const view=new URLSearchParams(location.search).get('view')??'threshold', preset=views[view]??views.threshold;
+const view=habitatView??zoneQuery.get('view')??'threshold';
+const habitatCameras={
+ shoulder:[[-13.7,2.45,22.42],[-12.1,1.68,30.4],[-13.10,2.30,23.19],[-12.40,1.67,29.28]],
+ canopy:[[-8.20,2.27,26.51],[-12.51,1.71,28.37],[-8.31,2.22,26.67],[-12.5,1.72,28.09]],
+ coppercaps:[[-12.01,.78,30.71],[-13.00,.31,29.14],[-12.17,.73,30.5],[-12.93,.27,29.15]]
+};
 function render(){
- camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();camera.position.set(...preset.from);camera.lookAt(...preset.to);
- sky.position.set(preset.from[0],0,preset.from[2]);renderer.setSize(innerWidth,innerHeight);renderer.render(scene,camera);
+ const h=habitatCameras[view],phone=innerWidth/innerHeight<.72;
+ const [from,to]=h?(phone?h.slice(2):h.slice(0,2)):[(views[view]??views.threshold).from,(views[view]??views.threshold).to];
+ camera.aspect=innerWidth/innerHeight;camera.fov=h?(phone?64:52):54;camera.updateProjectionMatrix();camera.position.set(...from);camera.lookAt(...to);
+ sky.position.set(from[0],0,from[2]);renderer.setSize(innerWidth,innerHeight);renderer.render(scene,camera);
 }
 window.addEventListener('resize',render);render();
 window.copperProof=()=>({view,probes:810,hits,minPathClear:+minClear.toFixed(3),maxStep:+maxStep.toFixed(4),
- wallHeight:+mb(source).getSize(new T.Vector3()).y.toFixed(3),bayCount:walls.length,reelCount:racks.length,
+ wallHeight:+mb(source).getSize(new T.Vector3()).y.toFixed(3),bayCount:walls.length,reelCount:racks.length,habitat,
  draws:renderer.info.render.calls,triangles:renderer.info.render.triangles});
 document.documentElement.dataset.ready='true';

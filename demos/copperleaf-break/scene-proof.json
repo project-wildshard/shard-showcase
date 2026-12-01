@@ -1,0 +1,436 @@
+{
+  "scope": "Art-only Band 2 copperline study; preserves archived E02 assets and both lanes. No new native traversability or gameplay verdict.",
+  "pins": {
+    "./asset-proof.json": "e7c9f854b8ac40e790d1c97ca3305dd91e34354ad7a0e179de7c3ddf0c30793a",
+    "../copperline-yard/kit.mjs": "74da552abe94edd9b44b2b64825d5f3f18ea097bc0fb8fa32bca3867ceaa16eb",
+    "../copperline-yard/proof.json": "20ab802e02125f0247aad7220dc1c1393354d1b79b631bbc82a1d65bd8d14b21",
+    "../../public/assets/wildshard-art/wsc-prop-053-e02-dock-face.glb": "ba9c879941f7e8f3fd87dd35aa50f2fed934cf50961b85bc7a27d8ee517c32bd",
+    "../../public/assets/wildshard-art/wsc-prop-054-yard-shed.glb": "fd3f5e9c0964375df9e54cf342fa9707ce2fba4e8d7df763ab258c33c195d291",
+    "../../public/assets/wildshard-art/wsc-prop-009-stacked-pallets.glb": "65c4445da8e7b3faf5f860b3280fb191646fb6951deeb9a950aea9eaa87e2ace",
+    "../../public/assets/wildshard-art/wsc-prop-058-shipping-container.glb": "8bd1c2bca075256315a8bf5a76b5da489b3e42fca0def63d06088031695232af",
+    "../../public/assets/wildshard-art/wsc-prop-020-cable-spool.glb": "f6aee08b1e445990bf6b5334c62966567f59008f8298b9db11bd9ab2fdcb2210",
+    "../../public/assets/wildshard-art/wsc-prop-046-conifer-tree-far.glb": "43362bfe9c1673367c0065eef2eb88759564a69df379feb2f27dc140e9a699a6"
+  },
+  "frames": {
+    "shoulder-desktop": {
+      "viewport": [
+        1320,
+        800
+      ],
+      "view": "shoulder",
+      "probes": 810,
+      "hits": 810,
+      "minPathClear": 1.278,
+      "maxStep": 0,
+      "wallHeight": 3.016,
+      "bayCount": 20,
+      "reelCount": 3,
+      "habitat": {
+        "view": "shoulder",
+        "retainedFloorSamples": 810,
+        "unchangedLaneSections": 243,
+        "shoulderBounds": [
+          -16,
+          -9.95,
+          25.18,
+          30.55
+        ],
+        "obstacleBounds": 41,
+        "poses": [
+          {
+            "at": [
+              -12.57,
+              -0.058,
+              27.95
+            ],
+            "aabb": [
+              [
+                -13.7833,
+                -0.065,
+                26.6317
+              ],
+              [
+                -10.7704,
+                3.4169,
+                29.0892
+              ]
+            ],
+            "floorY": -0.051
+          },
+          {
+            "at": [
+              -12.96,
+              -0.014406429141759866,
+              29.12
+            ],
+            "aabb": [
+              [
+                -14.2025,
+                -0.071,
+                28.3132
+              ],
+              [
+                -11.6742,
+                0.5522,
+                29.9279
+              ]
+            ],
+            "floorY": -0.051
+          }
+        ]
+      },
+      "draws": 308,
+      "triangles": 1064520
+    },
+    "shoulder-portrait": {
+      "viewport": [
+        402,
+        874
+      ],
+      "view": "shoulder",
+      "probes": 810,
+      "hits": 810,
+      "minPathClear": 1.278,
+      "maxStep": 0,
+      "wallHeight": 3.016,
+      "bayCount": 20,
+      "reelCount": 3,
+      "habitat": {
+        "view": "shoulder",
+        "retainedFloorSamples": 810,
+        "unchangedLaneSections": 243,
+        "shoulderBounds": [
+          -16,
+          -9.95,
+          25.18,
+          30.55
+        ],
+        "obstacleBounds": 41,
+        "poses": [
+          {
+            "at": [
+              -12.57,
+              -0.058,
+              27.95
+            ],
+            "aabb": [
+              [
+                -13.7833,
+                -0.065,
+                26.6317
+              ],
+              [
+                -10.7704,
+                3.4169,
+                29.0892
+              ]
+            ],
+            "floorY": -0.051
+          },
+          {
+            "at": [
+              -12.96,
+              -0.014406429141759866,
+              29.12
+            ],
+            "aabb": [
+              [
+                -14.2025,
+                -0.071,
+                28.3132
+              ],
+              [
+                -11.6742,
+                0.5522,
+                29.9279
+              ]
+            ],
+            "floorY": -0.051
+          }
+        ]
+      },
+      "draws": 306,
+      "triangles": 1064083
+    },
+    "canopy-desktop": {
+      "viewport": [
+        1320,
+        800
+      ],
+      "view": "canopy",
+      "probes": 810,
+      "hits": 810,
+      "minPathClear": 1.278,
+      "maxStep": 0,
+      "wallHeight": 3.016,
+      "bayCount": 20,
+      "reelCount": 3,
+      "habitat": {
+        "view": "canopy",
+        "retainedFloorSamples": 810,
+        "unchangedLaneSections": 243,
+        "shoulderBounds": [
+          -16,
+          -9.95,
+          25.18,
+          30.55
+        ],
+        "obstacleBounds": 41,
+        "poses": [
+          {
+            "at": [
+              -12.57,
+              -0.058,
+              27.95
+            ],
+            "aabb": [
+              [
+                -13.7833,
+                -0.065,
+                26.6317
+              ],
+              [
+                -10.7704,
+                3.4169,
+                29.0892
+              ]
+            ],
+            "floorY": -0.051
+          },
+          {
+            "at": [
+              -12.96,
+              -0.014406429141759866,
+              29.12
+            ],
+            "aabb": [
+              [
+                -14.2025,
+                -0.071,
+                28.3132
+              ],
+              [
+                -11.6742,
+                0.5522,
+                29.9279
+              ]
+            ],
+            "floorY": -0.051
+          }
+        ]
+      },
+      "draws": 235,
+      "triangles": 1031317
+    },
+    "canopy-portrait": {
+      "viewport": [
+        402,
+        874
+      ],
+      "view": "canopy",
+      "probes": 810,
+      "hits": 810,
+      "minPathClear": 1.278,
+      "maxStep": 0,
+      "wallHeight": 3.016,
+      "bayCount": 20,
+      "reelCount": 3,
+      "habitat": {
+        "view": "canopy",
+        "retainedFloorSamples": 810,
+        "unchangedLaneSections": 243,
+        "shoulderBounds": [
+          -16,
+          -9.95,
+          25.18,
+          30.55
+        ],
+        "obstacleBounds": 41,
+        "poses": [
+          {
+            "at": [
+              -12.57,
+              -0.058,
+              27.95
+            ],
+            "aabb": [
+              [
+                -13.7833,
+                -0.065,
+                26.6317
+              ],
+              [
+                -10.7704,
+                3.4169,
+                29.0892
+              ]
+            ],
+            "floorY": -0.051
+          },
+          {
+            "at": [
+              -12.96,
+              -0.014406429141759866,
+              29.12
+            ],
+            "aabb": [
+              [
+                -14.2025,
+                -0.071,
+                28.3132
+              ],
+              [
+                -11.6742,
+                0.5522,
+                29.9279
+              ]
+            ],
+            "floorY": -0.051
+          }
+        ]
+      },
+      "draws": 233,
+      "triangles": 789967
+    },
+    "coppercaps-desktop": {
+      "viewport": [
+        1320,
+        800
+      ],
+      "view": "coppercaps",
+      "probes": 810,
+      "hits": 810,
+      "minPathClear": 1.278,
+      "maxStep": 0,
+      "wallHeight": 3.016,
+      "bayCount": 20,
+      "reelCount": 3,
+      "habitat": {
+        "view": "coppercaps",
+        "retainedFloorSamples": 810,
+        "unchangedLaneSections": 243,
+        "shoulderBounds": [
+          -16,
+          -9.95,
+          25.18,
+          30.55
+        ],
+        "obstacleBounds": 41,
+        "poses": [
+          {
+            "at": [
+              -12.57,
+              -0.058,
+              27.95
+            ],
+            "aabb": [
+              [
+                -13.7833,
+                -0.065,
+                26.6317
+              ],
+              [
+                -10.7704,
+                3.4169,
+                29.0892
+              ]
+            ],
+            "floorY": -0.051
+          },
+          {
+            "at": [
+              -12.96,
+              -0.014406429141759866,
+              29.12
+            ],
+            "aabb": [
+              [
+                -14.2025,
+                -0.071,
+                28.3132
+              ],
+              [
+                -11.6742,
+                0.5522,
+                29.9279
+              ]
+            ],
+            "floorY": -0.051
+          }
+        ]
+      },
+      "draws": 234,
+      "triangles": 789969
+    },
+    "coppercaps-portrait": {
+      "viewport": [
+        402,
+        874
+      ],
+      "view": "coppercaps",
+      "probes": 810,
+      "hits": 810,
+      "minPathClear": 1.278,
+      "maxStep": 0,
+      "wallHeight": 3.016,
+      "bayCount": 20,
+      "reelCount": 3,
+      "habitat": {
+        "view": "coppercaps",
+        "retainedFloorSamples": 810,
+        "unchangedLaneSections": 243,
+        "shoulderBounds": [
+          -16,
+          -9.95,
+          25.18,
+          30.55
+        ],
+        "obstacleBounds": 41,
+        "poses": [
+          {
+            "at": [
+              -12.57,
+              -0.058,
+              27.95
+            ],
+            "aabb": [
+              [
+                -13.7833,
+                -0.065,
+                26.6317
+              ],
+              [
+                -10.7704,
+                3.4169,
+                29.0892
+              ]
+            ],
+            "floorY": -0.051
+          },
+          {
+            "at": [
+              -12.96,
+              -0.014406429141759866,
+              29.12
+            ],
+            "aabb": [
+              [
+                -14.2025,
+                -0.071,
+                28.3132
+              ],
+              [
+                -11.6742,
+                0.5522,
+                29.9279
+              ]
+            ],
+            "floorY": -0.051
+          }
+        ]
+      },
+      "draws": 233,
+      "triangles": 789967
+    }
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "scope": "Standalone and exact browser reimports; no level transforms, donors or navigation.",
+  "models": [
+    {
+      "file": "wsc-prop-133-grey-willow.glb",
+      "size": [
+        3.00751,
+        3.48189,
+        2.70613
+      ],
+      "triangles": 13260,
+      "bytes": 583988,
+      "sha256": "1188b798885e5102225d598c4467ed8f66e9c935deb38273a904558cdef17255"
+    },
+    {
+      "file": "wsc-prop-134-coppercap-deadfall.glb",
+      "size": [
+        2.75788,
+        0.62319,
+        0.7263
+      ],
+      "triangles": 12886,
+      "bytes": 698056,
+      "sha256": "134b22b6600d983483b822bc77e4d12cf3bd2ecd77ef4f792318fd6f5ed786f4"
+    }
+  ]
+}
