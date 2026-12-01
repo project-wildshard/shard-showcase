@@ -35,3 +35,7 @@ and play staging instead.
 Pine Hollow (clean room) merged at 5.40 (Opus 5.23, Codex 6.09). Its
 animation is the weakest category so far (4.25): the hub NPCs stand
 still and the enemies are boxy up close.
+
+Nalati (engine) merged at 4.88 (Opus 4.90, Codex 5.29), scored against
+staging because its own dev build freezes the player. The zone select
+card for Nalati says "MOSSGATE HOLLOW".
