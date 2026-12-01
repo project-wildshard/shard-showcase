@@ -1,0 +1,223 @@
+{
+  "scope": "E4 Band 4 archived art envelope with an addition behind the rear wall. No installed path, cover, combat, VFX, or gameplay.",
+  "pins": {
+    "./asset-proof.json": "7586a28dcbd91a1416538112ebde6c5dd58743f6813e3f59d22cd84747055bc9",
+    "../../project/layouts/e4-cover-bay-proof.json": "f19f25b01ec15ab8edd81fb0954eac4457dffe29d81df6f55bad73d20c38880b",
+    "../../scripts/blender/showcase-studies/band4_cover_bay.py": "5026dbc21ac6ef96b34067c4bc7545e6066afb33f0ae863fc9581a6fe794da79",
+    "../../public/assets/wildshard-art/e4-cover-bay-shell.glb": "f58972a6d877906fa16f28527e8b0e46c78750a5c04aad9a45c641821228cdc9",
+    "../../public/assets/wildshard-art/wsc-prop-057-foundry-furnace.glb": "0c47183c8f38699661f527d01b8e85a4891e03ec898cabd028b07568e32b8530",
+    "../../public/assets/wildshard-art/e4-ground-slag-decal.glb": "5e4ff946ef5291df0d08ff0e5d7ed8f07a3a13c60716606da410604f774487c8"
+  },
+  "frames": {
+    "mouth-desktop": {
+      "viewport": [
+        1320,
+        800
+      ],
+      "view": "mouth",
+      "archive": {
+        "anchor": [
+          186.43627261251038,
+          -116.5796015237363
+        ],
+        "heading": 1.6166407742660256,
+        "entry": [
+          224,
+          -122
+        ],
+        "mouth": 5.5,
+        "proxyRadius": 1.4
+      },
+      "foundationHits": 8,
+      "retainedFloorMatches": 851,
+      "mouthRays": 12,
+      "addedClearRays": 155,
+      "rearSeparation": 0.3164,
+      "twinHeight": 6.94,
+      "cycleQuaternionX": [
+        0,
+        0.079915,
+        0.285952,
+        0.089879,
+        0
+      ],
+      "animatedTracks": 5,
+      "stageTriangles": 48898
+    },
+    "mouth-portrait": {
+      "viewport": [
+        402,
+        874
+      ],
+      "view": "mouth",
+      "archive": {
+        "anchor": [
+          186.43627261251038,
+          -116.5796015237363
+        ],
+        "heading": 1.6166407742660256,
+        "entry": [
+          224,
+          -122
+        ],
+        "mouth": 5.5,
+        "proxyRadius": 1.4
+      },
+      "foundationHits": 8,
+      "retainedFloorMatches": 851,
+      "mouthRays": 12,
+      "addedClearRays": 155,
+      "rearSeparation": 0.3164,
+      "twinHeight": 6.94,
+      "cycleQuaternionX": [
+        0,
+        0.079915,
+        0.285952,
+        0.089879,
+        0
+      ],
+      "animatedTracks": 5,
+      "stageTriangles": 47706
+    },
+    "cut-desktop": {
+      "viewport": [
+        1320,
+        800
+      ],
+      "view": "cut",
+      "archive": {
+        "anchor": [
+          186.43627261251038,
+          -116.5796015237363
+        ],
+        "heading": 1.6166407742660256,
+        "entry": [
+          224,
+          -122
+        ],
+        "mouth": 5.5,
+        "proxyRadius": 1.4
+      },
+      "foundationHits": 8,
+      "retainedFloorMatches": 851,
+      "mouthRays": 12,
+      "addedClearRays": 155,
+      "rearSeparation": 0.3164,
+      "twinHeight": 6.94,
+      "cycleQuaternionX": [
+        0,
+        0.079915,
+        0.285952,
+        0.089879,
+        0
+      ],
+      "animatedTracks": 5,
+      "stageTriangles": 48598
+    },
+    "cut-portrait": {
+      "viewport": [
+        402,
+        874
+      ],
+      "view": "cut",
+      "archive": {
+        "anchor": [
+          186.43627261251038,
+          -116.5796015237363
+        ],
+        "heading": 1.6166407742660256,
+        "entry": [
+          224,
+          -122
+        ],
+        "mouth": 5.5,
+        "proxyRadius": 1.4
+      },
+      "foundationHits": 8,
+      "retainedFloorMatches": 851,
+      "mouthRays": 12,
+      "addedClearRays": 155,
+      "rearSeparation": 0.3164,
+      "twinHeight": 6.94,
+      "cycleQuaternionX": [
+        0,
+        0.079915,
+        0.285952,
+        0.089879,
+        0
+      ],
+      "animatedTracks": 5,
+      "stageTriangles": 47998
+    },
+    "damper-desktop": {
+      "viewport": [
+        1320,
+        800
+      ],
+      "view": "damper",
+      "archive": {
+        "anchor": [
+          186.43627261251038,
+          -116.5796015237363
+        ],
+        "heading": 1.6166407742660256,
+        "entry": [
+          224,
+          -122
+        ],
+        "mouth": 5.5,
+        "proxyRadius": 1.4
+      },
+      "foundationHits": 8,
+      "retainedFloorMatches": 851,
+      "mouthRays": 12,
+      "addedClearRays": 155,
+      "rearSeparation": 0.3164,
+      "twinHeight": 6.94,
+      "cycleQuaternionX": [
+        0,
+        0.079915,
+        0.285952,
+        0.089879,
+        0
+      ],
+      "animatedTracks": 5,
+      "stageTriangles": 43261
+    },
+    "damper-portrait": {
+      "viewport": [
+        402,
+        874
+      ],
+      "view": "damper",
+      "archive": {
+        "anchor": [
+          186.43627261251038,
+          -116.5796015237363
+        ],
+        "heading": 1.6166407742660256,
+        "entry": [
+          224,
+          -122
+        ],
+        "mouth": 5.5,
+        "proxyRadius": 1.4
+      },
+      "foundationHits": 8,
+      "retainedFloorMatches": 851,
+      "mouthRays": 12,
+      "addedClearRays": 155,
+      "rearSeparation": 0.3164,
+      "twinHeight": 6.94,
+      "cycleQuaternionX": [
+        0,
+        0.079915,
+        0.285952,
+        0.089879,
+        0
+      ],
+      "animatedTracks": 5,
+      "stageTriangles": 45503
+    }
+  }
+}
