@@ -1,6 +1,18 @@
 import * as T from 'three';
 import {mat,mesh,batch,rod,seed} from '../bracken-deck/kit.mjs';
-const stone=new T.MeshStandardMaterial({vertexColors:true,roughness:.87});
+const stone=new T.MeshStandardMaterial({vertexColors:true,roughness:.93});
+function grain(){
+ const c=document.createElement('canvas');c.width=c.height=192;const ctx=c.getContext('2d'),a=ctx.createImageData(192,192);
+ for(let y=0;y<192;y++)for(let x=0;x<192;x++){
+  const i=(x+192*y)*4,n=seed(x+192*y);
+  const layer=Math.sin(y*.24+Math.sin(x*.073)*1.8+Math.cos(y*.045)*2);
+  const splitting=seed(Math.floor(x/3)+Math.floor((y+x*.16)/2)*173)<.17?25:0;
+  const v=224+layer*15+(n-.5)*31-splitting;
+  a.data.set([v+4,v+2,v-1,255],i);
+ }
+ ctx.putImageData(a,0,0);
+ const t=new T.CanvasTexture(c);t.wrapS=t.wrapT=T.RepeatWrapping;t.colorSpace=T.SRGBColorSpace;stone.map=t;
+}
 const shades=['#434e4d','#6e7061','#8a8170','#a28f74','#515854','#384545'].map(c=>new T.Color(c));
 const leafy=['#49613c','#6e7d46','#62774e','#879561','#9a9d62'].map(c=>{const m=mat(c,.91);m.side=T.DoubleSide;return m});
 const twig=mat('#766848',.92);
@@ -14,10 +26,11 @@ function shard(g,x,z,rx,rz,h,lean,key){
   const t=j/R,end=Math.max(.085,1-t**2.4),sh=.86+.15*Math.sin(t*2.8);
   for(let i=0;i<=N;i++){
    const a=(i%N)*Math.PI*2/N;
-   const r=end*sh*(.87+.10*Math.sin(a*5+key)+.085*Math.cos(a*9-key)+.024*Math.sin(t*91+a*2.3));
+   const fracture=1-.18*Math.max(0,Math.sin(a*3.0+key+t*1.14))**10;
+   const r=end*sh*fracture*(.84+.14*Math.sin(a*5+key)+.098*Math.cos(a*9-key)+.025*Math.sin(t*91+a*2.3));
    const X=Math.cos(a)*rx*r,Z=Math.sin(a)*rz*r;
    const Y=t*h+(.163*X+.16*Z)*Math.sin(t*3.11)+.043*Math.sin(3*a+t*23)*Math.sin(Math.PI*t);
-   p.push(x+X+lean*t**1.25,Y,z+Z+.24*t);uv.push(i/N,t*3);
+   p.push(x+X+lean*t**1.25,Y,z+Z+.24*t);uv.push(i/N*2.3,t*2.6);
    const L=t*h-.55*X+.29*Z,w=Math.sin(L*19+key)+.38*Math.sin(L*53+a*4);
    const v=w>1.11?3:w>.48?2:w>-.5?1:w>-.8?0:5;
    const co=shades[v].clone().lerp(shades[4],seed((i%N)*39+j*17+key)*.31)
@@ -32,6 +45,7 @@ function shard(g,x,z,rx,rz,h,lean,key){
  geom(g,stone,p,ix,uv,c)
 }
 export function fan(){
+ grain();
  const g=new T.Group();g.name='WSC-MODULE-078 Mica schist fan';
  for(const [x,z,rx,rz,h,l,i] of [
   [-1.34,-.08,.91,.45,1.81,.95,31],[-.72,-.24,1.14,.49,3.08,1.43,64],

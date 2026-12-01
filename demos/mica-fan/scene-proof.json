@@ -1,0 +1,223 @@
+{
+  "scope": "W8b retained art-only south pitches and cedar rests. No climb simulation.",
+  "pins": {
+    "./asset-proof.json": "c7cccbf8ae08ff8b5e15deaf50478001faef1c93b6501ca1f3ead3330316cf9d",
+    "./w8b-context.glb": "1e2d8fb6eeac5239d0e95973ba2eee5116587d352ad66af04aead195909a95ee",
+    "../../scripts/blender/rock-scramble/build.py": "4a5f609ed767b4d28e4298f86f181d6654656609bf0e21811037c1f31ace2071",
+    "../../scripts/blender/west-climb-rock/expected.json": "82d30aff047f60e7f56067e48a6504329bb0c5e3fb22bff44379943d2ec7eb90"
+  },
+  "frames": {
+    "foot-desktop": {
+      "viewport": [
+        1320,
+        800
+      ],
+      "view": "foot",
+      "pitches": 3,
+      "rests": 2,
+      "retainedPitchMatches": 585,
+      "retainedRestSamples": 42,
+      "newClearCrosschecks": 351,
+      "minimumFanAndFernBBoxMargin": 4.8378,
+      "rootedPlacementCount": 10,
+      "localOrigin": [
+        -216,
+        0,
+        72
+      ],
+      "triangles": 173330
+    },
+    "foot-portrait": {
+      "viewport": [
+        402,
+        874
+      ],
+      "view": "foot",
+      "pitches": 3,
+      "rests": 2,
+      "retainedPitchMatches": 585,
+      "retainedRestSamples": 42,
+      "newClearCrosschecks": 351,
+      "minimumFanAndFernBBoxMargin": 4.8378,
+      "rootedPlacementCount": 10,
+      "localOrigin": [
+        -216,
+        0,
+        72
+      ],
+      "triangles": 165398
+    },
+    "ridge-desktop": {
+      "viewport": [
+        1320,
+        800
+      ],
+      "view": "ridge",
+      "pitches": 3,
+      "rests": 2,
+      "retainedPitchMatches": 585,
+      "retainedRestSamples": 42,
+      "newClearCrosschecks": 351,
+      "minimumFanAndFernBBoxMargin": 4.8378,
+      "rootedPlacementCount": 10,
+      "localOrigin": [
+        -216,
+        0,
+        72
+      ],
+      "triangles": 173658
+    },
+    "ridge-portrait": {
+      "viewport": [
+        402,
+        874
+      ],
+      "view": "ridge",
+      "pitches": 3,
+      "rests": 2,
+      "retainedPitchMatches": 585,
+      "retainedRestSamples": 42,
+      "newClearCrosschecks": 351,
+      "minimumFanAndFernBBoxMargin": 4.8378,
+      "rootedPlacementCount": 10,
+      "localOrigin": [
+        -216,
+        0,
+        72
+      ],
+      "triangles": 171278
+    },
+    "fronds-desktop": {
+      "viewport": [
+        1320,
+        800
+      ],
+      "view": "fronds",
+      "pitches": 3,
+      "rests": 2,
+      "retainedPitchMatches": 585,
+      "retainedRestSamples": 42,
+      "newClearCrosschecks": 351,
+      "minimumFanAndFernBBoxMargin": 4.8378,
+      "rootedPlacementCount": 10,
+      "localOrigin": [
+        -216,
+        0,
+        72
+      ],
+      "triangles": 166028
+    },
+    "fronds-portrait": {
+      "viewport": [
+        402,
+        874
+      ],
+      "view": "fronds",
+      "pitches": 3,
+      "rests": 2,
+      "retainedPitchMatches": 585,
+      "retainedRestSamples": 42,
+      "newClearCrosschecks": 351,
+      "minimumFanAndFernBBoxMargin": 4.8378,
+      "rootedPlacementCount": 10,
+      "localOrigin": [
+        -216,
+        0,
+        72
+      ],
+      "triangles": 146598
+    }
+  },
+  "rebuild": {
+    "pitches": [
+      {
+        "pitch": 1,
+        "toe_three": [
+          -216,
+          0.06,
+          72.3
+        ],
+        "lip_three": [
+          -216,
+          5.35,
+          69.05
+        ],
+        "plane_width_m": 1.88,
+        "angle_deg": 58.435,
+        "minimum_shell_clearance_m": 2.0792,
+        "samples": 891
+      },
+      {
+        "pitch": 2,
+        "toe_three": [
+          -216,
+          5.35,
+          67.41
+        ],
+        "lip_three": [
+          -214.5,
+          10.75,
+          65.16
+        ],
+        "plane_width_m": 1.88,
+        "angle_deg": 63.4,
+        "minimum_shell_clearance_m": 1.2197,
+        "samples": 891
+      },
+      {
+        "pitch": 3,
+        "toe_three": [
+          -214.5,
+          10.75,
+          63.35
+        ],
+        "lip_three": [
+          -212.6,
+          16,
+          60.3
+        ],
+        "plane_width_m": 1.88,
+        "angle_deg": 55.61,
+        "minimum_shell_clearance_m": 1.3638,
+        "samples": 891
+      }
+    ],
+    "rests": [
+      {
+        "walking_height_m": 5.368,
+        "verified_lane_width_m": 1.1,
+        "center_run_m": 1.64,
+        "minimum_run_across_verified_lane_m": 1.353,
+        "minimum_core_clearance_m": 1.5826,
+        "summit_top_matches_m": null,
+        "core_samples": 150,
+        "deck_samples": 27
+      },
+      {
+        "walking_height_m": 10.768,
+        "verified_lane_width_m": 1.1,
+        "center_run_m": 1.81,
+        "minimum_run_across_verified_lane_m": 1.866,
+        "minimum_core_clearance_m": 1.7029,
+        "summit_top_matches_m": null,
+        "core_samples": 150,
+        "deck_samples": 30
+      },
+      {
+        "walking_height_m": 16.038,
+        "verified_lane_width_m": 1.1,
+        "center_run_m": 4.5,
+        "minimum_run_across_verified_lane_m": 4.192,
+        "minimum_core_clearance_m": null,
+        "summit_top_matches_m": 16,
+        "core_samples": 0,
+        "deck_samples": 66
+      }
+    ],
+    "archived_massing_removed_from_review_copy": 7,
+    "nodes": 7,
+    "triangles": 2796,
+    "bytes": 157268,
+    "limitations": "Static art. Archived baseline is unchanged. No climb motor, collision, mantle or playable route."
+  }
+}
