@@ -22,3 +22,8 @@ the rubric pilot it passed: no criterion split by 3 or more. The
 reviewers did split on method in six places (what a notice is, what
 "drawn" means, partial evidence for P7, and so on), and those calls
 are now anchors in RUBRIC.md for the zones still to run.
+
+Signal Dunes merged at 5.94 (Opus 6.02, Codex 6.24), the first merge
+to run on the pilot anchors. Its reviewers, like Cratefall's, had
+servers and browsers killed from outside during play; the engine
+release reclaiming browser slots is the likely cause.
