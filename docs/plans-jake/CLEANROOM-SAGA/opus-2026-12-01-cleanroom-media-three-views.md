@@ -126,8 +126,7 @@ the mini). In the room:
    floors to per-view floors.
 2. In `shots.js`, drop the `views` fields that limit a still to fewer
    than three. Add per-view lens overrides where a take frames badly.
-   Golden stills keep `hud: false`, unless Jake picks otherwise (Open
-   decisions).
+   Golden stills keep `hud: false` (Jake's pick, 2026-12-01).
 3. Re-shoot the still sections: zone, golden, combat, features, hud.
    Shoot by section and view, in runs under 40 shots (`shoot.mjs`
    stalls past that, as Pine Hollow found). **Look at every take.**
@@ -228,12 +227,9 @@ a three-take shot.
 
 ## Open decisions for Jake
 
-Asked with the question tool on 2026-12-01:
+Jake's picks, 2026-12-01 (question tool):
 
-1. **Goldens with or without the HUD?** Recommended: without, in all
-   three views. They are the art frames, and the site uses the first
-   wide one as a room's lead picture.
-2. **How many lanes at once?** Recommended: two at a time, like CM's
-   Run 2, about 1.5 hours each, so the eight idle rooms take about six
-   hours.
-3. **Go?** The plan moves to `in progress` on Jake's word.
+- **Goldens:** no HUD, in all three views.
+- **Lanes:** two at a time, like CM's Run 2.
+- **Go:** not yet. Jake: hold for review. The plan stays `ready for
+  review` until he gives it.
