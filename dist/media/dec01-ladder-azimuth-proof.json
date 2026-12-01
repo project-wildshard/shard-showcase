@@ -1,0 +1,172 @@
+{
+  "scope": "Original Room 3 lower climb crop, sampled bounds and marker sightlines. Not ladder mechanics, collision, lift or phone acceptance.",
+  "pins": {
+    "./donor-proof.json": "58cf5339c87f3345e089f7378a9e6152d8d419d461716b1fa0319f4abb9a4206",
+    "./e10c-room3-lower-donor.glb": "764d608466ed5d5c83e86bbfd3973b2536e9bfd2a50df6717fafe43e53c3297e",
+    "../../project/layouts/e10c-vault-room-03-study.json": "eb482ae5312566e2261db9ce7eebc5a1869e427f465e9067215402143da058ea"
+  },
+  "frames": {
+    "entry-desktop": {
+      "viewport": [
+        1320,
+        800
+      ],
+      "view": "entry",
+      "meshes": 210,
+      "ladder": 6,
+      "ladderBounds": [
+        -10.999999661535925,
+        0.8999999761581421,
+        -0.4530000575427959,
+        -10.62449950812828,
+        4.630000114440918,
+        0.45300000298531307
+      ],
+      "markerTotal": 6,
+      "markerVisible": 6,
+      "gaitTotal": 645,
+      "gaitClear": 645,
+      "ladderTotal": 646,
+      "ladderClear": 646,
+      "stockLights": 4,
+      "intersections": 0,
+      "drawings": 213,
+      "triangles": 230115
+    },
+    "entry-portrait": {
+      "viewport": [
+        402,
+        874
+      ],
+      "view": "entry",
+      "meshes": 210,
+      "ladder": 6,
+      "ladderBounds": [
+        -10.999999661535925,
+        0.8999999761581421,
+        -0.4530000575427959,
+        -10.62449950812828,
+        4.630000114440918,
+        0.45300000298531307
+      ],
+      "markerTotal": 6,
+      "markerVisible": 6,
+      "gaitTotal": 645,
+      "gaitClear": 645,
+      "ladderTotal": 646,
+      "ladderClear": 646,
+      "stockLights": 4,
+      "intersections": 0,
+      "drawings": 192,
+      "triangles": 214920
+    },
+    "climb-desktop": {
+      "viewport": [
+        1320,
+        800
+      ],
+      "view": "climb",
+      "meshes": 210,
+      "ladder": 6,
+      "ladderBounds": [
+        -10.999999661535925,
+        0.8999999761581421,
+        -0.4530000575427959,
+        -10.62449950812828,
+        4.630000114440918,
+        0.45300000298531307
+      ],
+      "markerTotal": 6,
+      "markerVisible": 6,
+      "gaitTotal": 645,
+      "gaitClear": 645,
+      "ladderTotal": 646,
+      "ladderClear": 646,
+      "stockLights": 4,
+      "intersections": 0,
+      "drawings": 205,
+      "triangles": 222251
+    },
+    "climb-portrait": {
+      "viewport": [
+        402,
+        874
+      ],
+      "view": "climb",
+      "meshes": 210,
+      "ladder": 6,
+      "ladderBounds": [
+        -10.999999661535925,
+        0.8999999761581421,
+        -0.4530000575427959,
+        -10.62449950812828,
+        4.630000114440918,
+        0.45300000298531307
+      ],
+      "markerTotal": 6,
+      "markerVisible": 6,
+      "gaitTotal": 645,
+      "gaitClear": 645,
+      "ladderTotal": 646,
+      "ladderClear": 646,
+      "stockLights": 4,
+      "intersections": 0,
+      "drawings": 185,
+      "triangles": 220710
+    },
+    "detail-desktop": {
+      "viewport": [
+        1320,
+        800
+      ],
+      "view": "detail",
+      "meshes": 210,
+      "ladder": 6,
+      "ladderBounds": [
+        -10.999999661535925,
+        0.8999999761581421,
+        -0.4530000575427959,
+        -10.62449950812828,
+        4.630000114440918,
+        0.45300000298531307
+      ],
+      "markerTotal": 6,
+      "markerVisible": 6,
+      "gaitTotal": 645,
+      "gaitClear": 645,
+      "ladderTotal": 646,
+      "ladderClear": 646,
+      "stockLights": 4,
+      "intersections": 0,
+      "drawings": 171,
+      "triangles": 187114
+    },
+    "detail-portrait": {
+      "viewport": [
+        402,
+        874
+      ],
+      "view": "detail",
+      "meshes": 210,
+      "ladder": 6,
+      "ladderBounds": [
+        -10.999999661535925,
+        0.8999999761581421,
+        -0.4530000575427959,
+        -10.62449950812828,
+        4.630000114440918,
+        0.45300000298531307
+      ],
+      "markerTotal": 6,
+      "markerVisible": 6,
+      "gaitTotal": 645,
+      "gaitClear": 645,
+      "ladderTotal": 646,
+      "ladderClear": 646,
+      "stockLights": 4,
+      "intersections": 0,
+      "drawings": 165,
+      "triangles": 186564
+    }
+  }
+}
