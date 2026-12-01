@@ -148,7 +148,11 @@ merged `REVIEW.md`; briefs as `support/zone-review/briefs/<room>-r1/`
 - [ ] **ZR9 Drop into the rooms.** Each clean room gets its review
   and its brief, uncommitted, as `REVIEW-R1.md` and `BORROW-R1.md`.
   Done when all eight rooms hold both and nothing in them is
-  committed by an agent.
+  committed by an agent. Jake changed this for Cratefall
+  (2026-12-01, *"drop the review report ... in the ... repo and push
+  that"*): its review went in as `docs/REVIEW-R1.md`, committed and
+  pushed (`7b216f4`), scrubbed to the standalone rule (no evidence
+  key, decision ids or calibration section pointing back here).
 - [ ] **ZR10 The board.** One artifact: a 12-zone by 56-criteria
   heatmap, each cell opening its strength, weakness and evidence; the
   catalogue; links to the briefs. Done when it is published and

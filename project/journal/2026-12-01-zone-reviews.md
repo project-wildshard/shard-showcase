@@ -75,3 +75,11 @@ then archive. Brasscap on the mini was clean and level at `61b5ae6`
 with no agent in it, so I cloned it here and started one Opus lane on
 port 27370 with the shared lane brief. It uses npm, not pnpm, and
 bakes before it builds; the brief said so.
+
+## Cratefall's review, into the room
+
+Jake asked for the Cratefall review in its repo, pushed. The merged
+review pointed back here in a few places (the evidence key, the launch
+lines, D35, the rubric calibration section), so the copy in the room
+drops or rewords those to keep the room standalone. It is
+`docs/REVIEW-R1.md` at `7b216f4`; the mini was fast-forwarded.
