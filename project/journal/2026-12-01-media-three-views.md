@@ -143,3 +143,14 @@ hand: a one-shot retake started while the HUD run was going closed
 the shared browser, and a later portrait run came back with a black
 scene and a tiled panel. Re-shooting the whole set fixed both. Look
 at every portrait too, not only the wide takes.
+
+MV10, Brasscap, in about 1.1 hours, at three seconds a take. The
+odd one out: CM9 framed its goldens in portrait, so the portraits are
+kept as they were and only the wide takes needed thought. Most of
+them did not: a fixed fov of 55 on a wide screen is close to what
+the game's own rig gives. The faults were near rock and props in the
+wide frames (a spire beside the Needles lens, a cave mouth showing
+sky in the mines) and the trailing horse, which wanders into a wide
+take that never saw it in portrait. Contact sheets of the three takes
+side by side made the 136 shots quick to judge, and throwaway ids
+shot in landscape only settled each fix in a minute.

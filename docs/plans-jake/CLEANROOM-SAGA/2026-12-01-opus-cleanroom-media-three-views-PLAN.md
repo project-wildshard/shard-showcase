@@ -79,7 +79,7 @@ Read in this order:
 | MV7  | Driftwood                          | done `809b6b8`–`1df6973` |
 | MV8  | Mossgate                                    | open, after MV1 |
 | MV9  | Cratefall (the Showcase room)               | open, after MV1 |
-| MV10 | Brasscap                                    | open, after MV1 |
+| MV10 | Brasscap                           | done `f110873`–`549e32a` |
 | MV11 | The showcase site shows the three together  | done `4a609d7`  |
 
 ### MV1 The kit shoots, checks and shows three views (here)
@@ -341,6 +341,33 @@ view, so his Weak is gone. Weakest: Rustjaw, Greatmaw, Cindermaw and
 the Mother of Lures (still small or hidden, Weak kept), the Bonefields
 roster (the hound behind the hero, still Weak) and the Sunken Palace
 (dim, Weak). About 1.3 hours of agent time.
+
+**MV10 Brasscap: done** 2026-12-01, `f110873`–`549e32a` in the room,
+on its `origin/main` (mini fast-forwarded); `check.mjs` passes. Shot
+from `6bb9a5f` (the game code is the same as CM9's `61b5ae6`). 48
+zone, 19 golden, 18 HUD, 31 combat and 20 features: 136 shots, each
+in p, l and d, so 408 takes (about 89 MB with the untouched clips and
+trailers). Sunset is fixed and the dust storm stays the only weather.
+No single-view shots: the three portrait-only HUD stills (level up,
+the storm card, the death card) read fine in all three. CM9 framed
+its goldens in portrait at fov 55, so the portraits were kept byte
+for byte (fov 55 vertical opens wide on a wide screen, which suits
+most of them) and only wide takes got lenses. The adapter now honours
+`fov` and a `dyaw` turn on a rig hold, and the staging helpers
+resolve `p`/`l`/`d` options (spot, orbit and the fixed lens take
+`turn`, `at`, `look`, `dist`, `deg`, `from`). Lens fixes on 8 shots,
+all in the wide takes. Zone: the livery brings the boom in past a
+dark eave, the Needles comes in closer and turns off a spire, Hollis
+stands back on a short boom so the drifter clears the fence and tree,
+and Underhalt stands back beside the boxcar so the post no longer
+crosses the drifter. Golden: the Needles aims west at fov 42 off a
+spire beside the lens, the Pump House and the Mother Lode narrow to
+fov 40 so the cave fills the frame. Features: the Longrope turns off
+a red pennant on the wire. Three shots hide the trailing horse
+(mission gate, Perdition street, the wyrms). Weakest: the dust wyrms
+(now Weak: the nearer one hides the drifter), the Sump, Tinplate
+Crowe and the stampede (Weak kept), and Underhalt (Weak now portrait
+only). About 1.1 hours of agent time.
 
 ### MV11 The showcase site shows the three together
 

@@ -16,7 +16,7 @@ spec is [PARITY.md](PARITY.md) and the shared kit is [kit/](kit/).
 | NineDragn| `401dbe5` |   46 |   18 |  56 |   28 |   22 |   18 |   4 |
 | Mossgate | `cd66428` |   50 |   18 |  54 |   34 |   23 |   17 |   4 |
 | SignalDun| `b970912` |   52 |   25 |  25 |   29 |   22 |   17 |   4 |
-| Brasscap | `61b5ae6` |   48 |   19 |  48 |   31 |   20 |   16 |   4 |
+| Brasscap | `f110873` |   48 |   19 |  18 |   31 |   20 |   16 |   4 |
 
 - **Cratefall** (the Showcase room, the reference package):
   `~/projects/game-demos/showcase-zone-clean-room/docs/media/`,
@@ -69,4 +69,7 @@ spec is [PARITY.md](PARITY.md) and the shared kit is [kit/](kit/).
 - **Brasscap:**
   `~/projects/game-demos/brasscap-clean-room/docs/media/`,
   <https://github.com/Raynos/brasscap-clean-room/tree/main/docs/media>.
-  Media commits `78d6c83`–`6bb9a5f`.
+  Media commits `78d6c83`–`6bb9a5f`; three views `f110873`–`549e32a`.
+  Its still counts are shots, each in portrait, landscape and desktop
+  (136 shots, 408 takes); clips and trailers are still from `61b5ae6`.
+  About 89 MB.
