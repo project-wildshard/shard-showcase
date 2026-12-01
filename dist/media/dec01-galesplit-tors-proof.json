@@ -1,0 +1,189 @@
+{
+  "scope": "Static W7a/W7b art fit in semantically verified W08 rebuild. No native install, collision or phone performance. Straight-line sample envelopes are not a physical replay.",
+  "pins": {
+    "./asset-proof.json": "b6334becfd4cb51d7eb5718ce695a3529cf9f93e8c759998df72883ef9e2fb75",
+    "../../project/layouts/w7a-summit-hop-proof.json": "a1be38d8e45841ae93dff1e16fa46ef09027adbe1b442a76b5dfa0fc90d71655",
+    "../../public/assets/wildshard-art/w7a-summit-outboard-ring.glb": "20d5cd64fbe90e3b72708f38e64cd5b65bd22aabfc412a242c66ceb55edc9c7a"
+  },
+  "frames": {
+    "summit-desktop": {
+      "viewport": [
+        1320,
+        800
+      ],
+      "view": "summit",
+      "originalHookCount": 5,
+      "launch": [
+        -212,
+        45,
+        -34
+      ],
+      "ring": [
+        -211.4,
+        46.4,
+        -38.9
+      ],
+      "references": 27,
+      "westEdge": -216.81916414371463,
+      "closestNewArt": -228.64665447582627,
+      "separationM": 11.827490332111637,
+      "clear": 92,
+      "tests": 92,
+      "pines": 11,
+      "draws": 506,
+      "triangles": 308694
+    },
+    "summit-portrait": {
+      "viewport": [
+        402,
+        874
+      ],
+      "view": "summit",
+      "originalHookCount": 5,
+      "launch": [
+        -212,
+        45,
+        -34
+      ],
+      "ring": [
+        -211.4,
+        46.4,
+        -38.9
+      ],
+      "references": 27,
+      "westEdge": -216.81916414371463,
+      "closestNewArt": -228.64665447582627,
+      "separationM": 11.827490332111637,
+      "clear": 92,
+      "tests": 92,
+      "pines": 11,
+      "draws": 382,
+      "triangles": 292862
+    },
+    "cleft-desktop": {
+      "viewport": [
+        1320,
+        800
+      ],
+      "view": "cleft",
+      "originalHookCount": 5,
+      "launch": [
+        -212,
+        45,
+        -34
+      ],
+      "ring": [
+        -211.4,
+        46.4,
+        -38.9
+      ],
+      "references": 27,
+      "westEdge": -216.81916414371463,
+      "closestNewArt": -228.64665447582627,
+      "separationM": 11.827490332111637,
+      "clear": 92,
+      "tests": 92,
+      "pines": 11,
+      "draws": 440,
+      "triangles": 351576
+    },
+    "cleft-portrait": {
+      "viewport": [
+        402,
+        874
+      ],
+      "view": "cleft",
+      "originalHookCount": 5,
+      "launch": [
+        -212,
+        45,
+        -34
+      ],
+      "ring": [
+        -211.4,
+        46.4,
+        -38.9
+      ],
+      "references": 27,
+      "westEdge": -216.81916414371463,
+      "closestNewArt": -228.64665447582627,
+      "separationM": 11.827490332111637,
+      "clear": 92,
+      "tests": 92,
+      "pines": 11,
+      "draws": 393,
+      "triangles": 313454
+    },
+    "pine-desktop": {
+      "viewport": [
+        1320,
+        800
+      ],
+      "view": "pine",
+      "originalHookCount": 5,
+      "launch": [
+        -212,
+        45,
+        -34
+      ],
+      "ring": [
+        -211.4,
+        46.4,
+        -38.9
+      ],
+      "references": 27,
+      "westEdge": -216.81916414371463,
+      "closestNewArt": -228.64665447582627,
+      "separationM": 11.827490332111637,
+      "clear": 92,
+      "tests": 92,
+      "pines": 11,
+      "draws": 434,
+      "triangles": 360026
+    },
+    "pine-portrait": {
+      "viewport": [
+        402,
+        874
+      ],
+      "view": "pine",
+      "originalHookCount": 5,
+      "launch": [
+        -212,
+        45,
+        -34
+      ],
+      "ring": [
+        -211.4,
+        46.4,
+        -38.9
+      ],
+      "references": 27,
+      "westEdge": -216.81916414371463,
+      "closestNewArt": -228.64665447582627,
+      "separationM": 11.827490332111637,
+      "clear": 92,
+      "tests": 92,
+      "pines": 11,
+      "draws": 362,
+      "triangles": 279324
+    }
+  },
+  "baseline": {
+    "matched_signature": [
+      "6e6b1692565a314162d3861223ab3454e9475e23bb1a2e01a88a14e76be6722f",
+      2580
+    ],
+    "raw_signature": [
+      "6e6b1692565a314162d3861223ab3454e9475e23bb1a2e01a88a14e76be6722f",
+      2580
+    ],
+    "known_arm_uv_values": [
+      0.3125000596046448,
+      0.3125
+    ],
+    "rebuilt_arm_uv_writes": 0,
+    "rebuilt_sha256": "ff72af439cdadfeac5f6737f77934ce2a3e8c4956456aa5cc0b4c06db7515091",
+    "bytes": 12528776
+  }
+}
