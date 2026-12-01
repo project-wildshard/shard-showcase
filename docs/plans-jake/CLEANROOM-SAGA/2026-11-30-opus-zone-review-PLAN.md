@@ -10,8 +10,9 @@
 > and brief (Brasscap). The board
 > (https://claude.ai/artifact/AVcxtEdv2KaU95gMEZ8VYD) holds 13 zones,
 > the catalogue and all nine briefs. Cratefall's review is in its room
-> (`docs/REVIEW-R1.md`, `7b216f4`). Open: ZR9 (how the rooms receive
-> their briefs waits on Jake), then ZR11 after his Fable runs.
+> (`docs/REVIEW-R1.md`, `7b216f4`). Open: ZR9 is held on Jake
+> (2026-12-01, question tool: Hold; *"I will read the briefs first"*),
+> then ZR11 after his Fable runs.
 > Ask: A28.
 
 Saga: [cleanroom saga](2026-11-26-opus-cleanroom-saga-master-PLAN.md),

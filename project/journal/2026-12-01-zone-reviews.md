@@ -179,3 +179,10 @@ the drafts' differences and the JSON and refuses any other room's
 name. Its first run caught a numbered "Where the drafts differed"
 heading in Cratefall's brief that it had missed. The board's zone
 panels now show each brief.
+
+## ZR9 held, tmp trimmed
+
+Jake chose Hold for ZR9: he reads the briefs before any room gets
+them. tmp/zone-review went from 14 GB to 6.8 GB by deleting the 25
+reviewer source copies (git archive of pinned SHAs, rebuildable);
+every capture and log the reviews cite is kept.
