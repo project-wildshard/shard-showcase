@@ -101,7 +101,9 @@ clean room proved, in the zone's own art direction.
   [2026-11-26-opus-zone-cleanrooms-PLAN.md](2026-11-26-opus-zone-cleanrooms-PLAN.md).
   Starter packs, then each zone's one-shot, built to V1. Beside it,
   [2026-11-30-opus-cleanroom-media-PLAN.md](2026-11-30-opus-cleanroom-media-PLAN.md):
-  a Cratefall-sized `docs/media/` package in each room.
+  a Cratefall-sized `docs/media/` package in each room. Its follow-up,
+  [opus-2026-12-01-cleanroom-media-three-views.md](opus-2026-12-01-cleanroom-media-three-views.md)
+  (MV, A30), re-shoots every still in portrait, landscape and desktop.
 - **Beside phase 1:**
   [2026-11-30-opus-zone-review-PLAN.md](2026-11-30-opus-zone-review-PLAN.md),
   a draft: one rubric (Kitchen Sink goal, a fun zone, the expected

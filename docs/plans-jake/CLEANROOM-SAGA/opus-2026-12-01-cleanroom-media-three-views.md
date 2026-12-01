@@ -1,0 +1,239 @@
+# Every clean-room still in portrait, landscape and desktop (MV)
+
+> Written by: Claude
+
+> **State:** ready for review, 2026-12-01. Ask: A30.
+
+Saga: [cleanroom saga](2026-11-26-opus-cleanroom-saga-master-PLAN.md),
+phase 1. It follows the
+[cleanroom media plan](2026-11-30-opus-cleanroom-media-PLAN.md) (CM),
+which made every room's `docs/media/`. Surveyed 2026-12-01, read-only,
+against the rooms' checkouts in `~/projects/game-demos/` and the kit
+in [support/media/kit/](support/media/kit/README.md).
+
+## Why
+
+Jake, 2026-12-01 (A30): *"we have cleanroom media in 8/9 of the
+cleanrooms. But it appears to all be goldens ( desktop ) and then
+portrait screenshots, Can we have landscape HUD, desktop HUD, can we
+re-take all the images once in portrait, once in desktop, once in
+landscape ? Show all three for each ?"*
+
+He is right. The kit shoots a still in portrait only unless its shot
+names more views (`shoot.mjs`: `item.views || ['p']`). Only the HUD
+section names them, and not on every shot. The survey, counting
+stills by size (p = portrait 402x874, l = landscape 874x402, d =
+desktop 1440x900):
+
+| Room         | zone      | golden | hud p/l/d | combat    | features      |
+|--------------|-----------|--------|-----------|-----------|---------------|
+| Cratefall    | 41 p, 1 d | 25 p   | 35/13/11  | 27 p      | 29 p          |
+| Nalati       | 44 p      | 17 l   | 21/14/13  | 25 l      | 21 l          |
+| Sky Reach    | 53 p      | 18 l   | 19/16/16  | 31 p      | 23 p, 9 l     |
+| Signal Dunes | 52 p      | 25 l   | 25/22/20  | 29 p      | 21 p, 1 l     |
+| Pine Hollow  | 44 p, 3 o | 16 l   | 18/18/18  | 27 p      | 16 p, 3 l, 3 d|
+| Nine Dragon  | 46 p      | 18 l   | 22/19/15  | 27 p, 1 l | 22 p          |
+| Driftwood    | 56 p      | 20 l   | 25/20/18  | 32 p      | 18 p, 4 l     |
+| Mossgate     | 50 p      | 18 p   | 25/14/15  | 34 p      | 23 p          |
+| Brasscap     | 48 p      | 19 p   | 18/15/15  | 31 p      | 20 p          |
+
+(`o` is other sizes. Brasscap's library is CM9's, still being shot.)
+
+So about 1,300 stills, and only the HUD section has any desktop take.
+The goldens Jake reads as desktop are landscape phone frames (874x402)
+with the HUD off. Everything else is a portrait phone frame with the
+HUD on.
+
+The fix: every still is shot three times, once per layout, each with
+that layout's own HUD, and the three are shown side by side. Clips and
+trailers are not touched: Jake asked about images.
+
+## Context a fresh executor needs
+
+Read in this order:
+
+1. The CM plan's "Every lane, in the room" list and the lessons from
+   Run 2: the same rules hold here, above all the **standalone rule**
+   (nothing in a room names or links this repo, Wildshard, or a plan
+   or ask id).
+2. [support/media/lane-brief.md](support/media/lane-brief.md), as
+   MV1 leaves it.
+3. The room's `tools/media/README.md`, `shots.js` and adapter: how its
+   shots are staged.
+4. The room's `docs/media/hud/README.md`: what a three-view shot looks
+   like today.
+
+## Rows
+
+| Row  | Work                                        | State           |
+|------|---------------------------------------------|-----------------|
+| MV1  | The kit shoots, checks and shows 3 views    | open            |
+| MV2  | Nalati                                      | open, after MV1 |
+| MV3  | Sky Reach                                   | open, after MV1 |
+| MV4  | Signal Dunes                                | open, after MV1 |
+| MV5  | Pine Hollow                                 | open, after MV1 |
+| MV6  | Nine Dragon                                 | open, after MV1 |
+| MV7  | Driftwood                                   | open, after MV1 |
+| MV8  | Mossgate                                    | open, after MV1 |
+| MV9  | Cratefall (the Showcase room)               | open, after MV1 |
+| MV10 | Brasscap                                    | after CM9 lands |
+| MV11 | The showcase site shows the three together  | open, after MV2 |
+
+### MV1 The kit shoots, checks and shows three views (here)
+
+In `support/media/kit/`:
+
+- **`shoot.mjs`:** a still with no `views` is shot as `['p', 'l',
+  'd']`, named `-p`, `-l`, `-d`. A shot may still name fewer, but only
+  with a `single: '<reason>'` field. Clips keep their own `views`, with
+  portrait as the default.
+- **`shots.template.js` and the adapter template:** a lens may take
+  per-view overrides (`{ p: {...}, l: {...}, d: {...} }` for camera,
+  fov and hero spot), because a lens framed for a tall phone can show
+  the map's edge, or lose the subject, on a wide screen.
+- **`readme.mjs`:** a shot's three takes are shown together, in one
+  row, all at one height, in the order portrait, landscape, desktop.
+  Each links to its full-size file.
+- **`check.mjs`:** every still has all three takes at the right sizes.
+  A missing take fails, unless the shot carries `single` and the
+  room's `docs/media/README.md` lists it under "Single-view shots"
+  with the same reason. `floors.template.json` gets per-view floors
+  for every still section.
+- **`PARITY.md` and `lane-brief.md`:** the three-view rule, the
+  `single` escape hatch, and a size note. A desktop take is about
+  200 KB against 70 KB for a phone take, so a room's library grows by
+  roughly 40 MB, to about 110 MB.
+
+Done when:
+
+- the new `check.mjs`, run on Mossgate's current `docs/media/`, fails
+  and names every still that is missing a take;
+- it passes on a fixture with three takes per still, plus one
+  `single` shot listed in its README;
+- `readme.mjs` on that fixture writes each shot's takes on one line,
+  and the line renders as one row in a GitHub markdown preview (a
+  screenshot is in the commit body);
+- a grep for the names the standalone rule bans, run over `kit/`,
+  comes back empty.
+
+### MV2–MV10 One room each
+
+Each lane works in its room, as a CM lane did (idle check, a scratch
+build of HEAD, push only when level with `origin`, then fast-forward
+the mini). In the room:
+
+1. Copy MV1's changed kit files into `tools/media/`. Move the room's
+   floors to per-view floors.
+2. In `shots.js`, drop the `views` fields that limit a still to fewer
+   than three. Add per-view lens overrides where a take frames badly.
+   Golden stills keep `hud: false`, unless Jake picks otherwise (Open
+   decisions).
+3. Re-shoot the still sections: zone, golden, combat, features, hud.
+   Shoot by section and view, in runs under 40 shots (`shoot.mjs`
+   stalls past that, as Pine Hollow found). **Look at every take.**
+   A wide take that shows the map's edge or a missing subject gets a
+   lens override, not a pass.
+4. Run `readme.mjs` and `check.mjs`. Commit each section by pathspec
+   when it passes. Captions stay per shot; when a take differs (say a
+   window that docks in landscape), say so under **Where**.
+5. Update the room's line in this repo's
+   [support/media/README.md](support/media/README.md) (the CM10 index):
+   the new commit and the counts.
+
+| Row  | Room         | Special work                                  |
+|------|--------------|-----------------------------------------------|
+| MV2  | Nalati       | never `?dev`; combat and features are wide    |
+| MV3  | Sky Reach    | `?nogov` on, or the governor blurs desktop    |
+| MV4  | Signal Dunes | moods stand in for hours, as in CM4           |
+| MV5  | Pine Hollow  | boughs crowd wide lenses: long views          |
+| MV6  | Nine Dragon  | streaming timers stay stepped, as in CM6      |
+| MV7  | Driftwood    | undersea stills need wide lenses as well      |
+| MV8  | Mossgate     | desktop riding and gliding: shoot or `single` |
+| MV9  | Cratefall    | its own pre-kit tooling: port the 3 changes   |
+| MV10 | Brasscap     | waits for CM9 to land, then shoots all three  |
+
+MV9 is the odd one: Cratefall's `tools/media/` came before the kit,
+so the lane ports MV1's three changes into its `lib.js`, shoot and
+readme scripts by hand, and its checker is the kit's.
+
+Done when, per room:
+
+- `node tools/media/check.mjs` passes in the room under MV1's rules;
+- every still in zone, golden, combat, features and hud has a `-p`,
+  `-l` and `-d` take, or is listed under "Single-view shots" with a
+  reason;
+- the commits are on the room's `origin/main` and the mini is
+  fast-forwarded, or Jake was asked about the push;
+- the room's index line here has the new commit and counts.
+
+Each row is one lane. A room has about 150 stills, so about 450 takes
+to shoot and look at: likely 1.5 hours, past the one-hour lane rule, as
+CM's rooms were (Jake allowed one lane per room there). The lane
+commits section by section, so a stopped lane resumes from the
+checker's list of missing takes.
+
+### MV11 The showcase site shows the three together
+
+Work in `showcase.wildshard.io`, tracked here. A zone page today shows
+one tile per shot (its first still, `leadOf` in
+`src/tools/zone-media.ts`) with a count, and the lightbox steps
+through the rest. After MV2 lands, a shot with three takes shows all
+three in its tile: portrait, landscape and desktop at one height on a
+wide screen, and on a phone, the take that matches the phone's
+orientation, with the other two in the lightbox. The daily pin bump
+brings each room in as its MV row lands.
+
+Done when: a pinned room with three-view media shows three takes per
+tile on a desktop zone page; `pnpm check` and `pnpm test:e2e` pass
+there; the e2e has a case that fails if a tile shows only one take of
+a three-take shot.
+
+## Seams
+
+- **Owns:** `support/media/kit/`, `PARITY.md`, `lane-brief.md` and the
+  index here. In each room, `tools/media/` and the still sections of
+  `docs/media/`. Clips and trailers are untouched.
+- **CM9 (Brasscap):** a CM lane is shooting Brasscap with the old kit.
+  MV10 starts only after CM9 lands, so the two never shoot one room.
+  CM13 (the hype cut) uses trailers only, so it is not affected.
+- **Jake's Fable sessions** own the rest of every room. As in CM, a
+  lane never runs while a session is active in its room.
+- **Zone review (ZR, t24, on `main`):** it reads the rooms' media for
+  its reviews. Re-shot stills change none of its findings; nothing to
+  wait on.
+- **showcase.wildshard.io:** MV11 is that repo's work. Its zone pages
+  read the pinned libraries, so they keep working while rooms are
+  half re-shot (a shot with one take is shown as today).
+
+## Verification
+
+- MV1 proves the checker fails on today's libraries and passes on a
+  three-view fixture.
+- In each room, `check.mjs` going green is the gate. It reads real
+  JPEG sizes, so a take shot at the wrong view fails.
+- The lane looks at every take before it commits.
+- Jake opens one room's `docs/media/zone/README.md` on GitHub and one
+  zone page on the site, and sees three takes per shot.
+
+## Sync
+
+- **Saga master plan:** add this plan under phase 1, beside the CM
+  plan.
+- **CM plan:** none. It is about to archive, and this plan links back
+  to it.
+- **`docs/decisions.md`:** none. It is a media spec change, recorded in
+  `PARITY.md`, and no standing rule moves.
+- **`AGENTS.md`:** none. Nothing changes how agents work in this repo.
+- **PRD:** none. The clean rooms sit outside the shard's product.
+
+## Open decisions for Jake
+
+Asked with the question tool on 2026-12-01:
+
+1. **Goldens with or without the HUD?** Recommended: without, in all
+   three views. They are the art frames, and the site uses the first
+   wide one as a room's lead picture.
+2. **How many lanes at once?** Recommended: two at a time, like CM's
+   Run 2, about 1.5 hours each, so the eight idle rooms take about six
+   hours.
+3. **Go?** The plan moves to `in progress` on Jake's word.
