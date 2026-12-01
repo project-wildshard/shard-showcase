@@ -2,17 +2,17 @@
 
 > Written by: Claude
 
-> **State:** in progress, 2026-11-30. Jake approved the plan
-> (*"Approved"*) and said go on the reviews: *"Go and run zone review
-> for all the zones. I want to see the artifact board the heatmap upon
-> completion"*. ZR1 to ZR5 are done (2026-12-01): all 12 zones have
-> an Opus review, a Codex review and an Opus merge, and the board's
-> heatmap is published (ZR10, first version:
-> https://claude.ai/artifact/AVcxtEdv2KaU95gMEZ8VYD). Cratefall's
-> review is in its room (`docs/REVIEW-R1.md`, `7b216f4`). ZR12:
-> Brasscap is reviewed (6.17 at `6bb9a5f`, `0bd6c91f`) and on the
-> board as the 13th zone; its brief comes with ZR8. Open: ZR6, then the catalogue (ZR7) and briefs (ZR8), which wait on
-> Jake's go.
+> **State:** in progress, 2026-12-01. Jake approved the plan
+> (*"Approved"*), said go on the reviews (*"Go and run zone review for
+> all the zones. I want to see the artifact board the heatmap upon
+> completion"*), then on the roll-out (question tool, 2026-12-01:
+> ZR6 and ZR7, then ZR8). Done: ZR1–ZR7, and ZR12's review (Brasscap,
+> 6.17). The board
+> (https://claude.ai/artifact/AVcxtEdv2KaU95gMEZ8VYD) holds 13 zones
+> and the catalogue. Cratefall's review is in its room
+> (`docs/REVIEW-R1.md`, `7b216f4`). Now: ZR8, the round-1 briefs for
+> all nine rooms, weakest first. Then ZR9, ZR10's brief links and
+> ZR11 after Jake's Fable runs.
 > Ask: A28.
 
 Saga: [cleanroom saga](2026-11-26-opus-cleanroom-saga-master-PLAN.md),
@@ -128,18 +128,27 @@ merged `REVIEW.md`; briefs as `support/zone-review/briefs/<room>-r1/`
   pinned to a SHA, every score with evidence or `?`.
 - [x] **ZR5 Review the eight clean rooms,** a triple each. Done when
   eight merged reviews exist, same bar.
-- [ ] **ZR6 Paired comparisons.** Pine Hollow, Driftwood, Nalati and
+- [x] **ZR6 Paired comparisons.** Pine Hollow, Driftwood, Nalati and
   Nine Dragon, Wildshard against clean room. Done when each pair has
-  one page: where each side wins, criterion by criterion.
+  one page: where each side wins, criterion by criterion. **Done**
+  2026-12-01: [support/zone-review/pairs/](support/zone-review/pairs/)
+  (`pine-hollow.md`, `driftwood.md`, `nalati.md`, `nine-dragon.md`).
+  The clean room wins every pair overall; the engine zones win on
+  made things (Pine Hollow's NPCs and elk, Driftwood's puzzles and
+  shop) and on loaders and quiet HUDs.
 
 **Part 2: roll out, round 1**
 
-- [ ] **ZR7 The strengths catalogue.** The Opus coordinator rolls the
+- [x] **ZR7 The strengths catalogue.** The Opus coordinator rolls the
   12 reviews up into `support/zone-review/CATALOGUE.md`: per
   criterion, the best zone and why; "no room does this well" with
   the outside bar from Jake's references where none is good; and an
   "engine candidate" tag on techniques the engine should own one day.
-  Done when every criterion has an entry.
+  Done when every criterion has an entry. **Done** 2026-12-01:
+  [CATALOGUE.md](support/zone-review/CATALOGUE.md), all 56, and on
+  the board in every cell's panel (`board/catalogue.json`). No zone
+  reaches 7 on W9, W10, M7, A7, U3 or P4; those point to an outside
+  bar. Rebuilt by `board/build.py` then `board/rollup.py`.
 - [ ] **ZR8 Round-1 briefs.** One per clean room, by a triple: an
   Opus and a Codex brief written blind from the room's merged review
   and the catalogue, merged by a third Opus into

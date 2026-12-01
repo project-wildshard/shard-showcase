@@ -122,3 +122,17 @@ holds 13 zones.
 
 Jake said close ZC5: Brasscap plays to the Silver Queen, has its media
 and is reviewed, so the zone clean rooms plan has only ZC-F open.
+
+## ZR6 and ZR7: the pairs and the catalogue
+
+Jake said go on the roll-out. The pairs and the catalogue are rolled up
+from the 13 merged reviews by a script (`board/rollup.py`), with the
+judgment written by hand in `rollup_hand.py`: a take per pair, a note
+per category, the outside bar for the eight criteria no zone does well
+and the engine candidates. Cratefall leads or shares the lead on most
+rows, so the catalogue names a second zone wherever one is level, to
+spread the borrowing. The clean room wins all four pairs overall, but
+Driftwood's engine zone wins 13 criteria, mostly made things. The
+board's cells now carry each criterion's catalogue entry. Brasscap
+came out second overall (6.17), a hair over Nalati (6.16); I first
+told Jake fourth, which was wrong.

@@ -73,6 +73,7 @@ tr.overall td{border-bottom:2px solid var(--ink)}
 <li>Five clean rooms ship with no loading screen at all (U2 at 0).</li>
 <li>Fights put 3 to 9 attackers on the hero, against a bar of 2, and the camera ends up inside rock and walls in nearly every zone.</li>
 <li>Most clean rooms have no chat and no other adventurers: only Cratefall scores above 5 on M1, "feels alive like an MMO".</li>
+<li>No zone reaches 7 on six criteria: density (W9), roads and edges (W10), fair fights (M7), NPC animation (A7), a quiet HUD (U3) and physics (P4). Their cells point to an outside bar instead of a room.</li>
 </ul></div>
 <div><h3>Read with care</h3><ul>
 <li>U4 (touch feel) and P6 (phone frame rate) are <b>?</b> for every zone until Jake plays them on a phone.</li>
@@ -113,13 +114,14 @@ const ink=v=>v==null?'':((v<2.5||v>=8.5)?'#fff':'#121212');
 const avg=a=>{const n=a.filter(x=>x!=null);return n.length?n.reduce((s,x)=>s+x,0)/n.length:null};
 const f1=v=>v==null?'?':(Math.round(v*10)/10).toFixed(1);
 const short=t=>String(t).split(/[:;(]/)[0];
-const label=z=>{const n={cratefall:'Cratefall','signal-dunes':'Signal Dunes',nalati:'Nalati','sky-reach':'Sky Reach',driftwood:'Driftwood','pine-hollow':'Pine Hollow','nine-dragon':'Nine Dragon',mossgate:'Mossgate'};const slug=z.folder.replace(/^(cleanroom|wildshard)-/,'');return n[slug]||z.zone||slug};
+const label=z=>{const n={cratefall:'Cratefall','signal-dunes':'Signal Dunes',nalati:'Nalati','sky-reach':'Sky Reach',driftwood:'Driftwood','pine-hollow':'Pine Hollow','nine-dragon':'Nine Dragon',mossgate:'Mossgate',brasscap:'Brasscap'};const slug=z.folder.replace(/^(cleanroom|wildshard)-/,'');return n[slug]||z.zone||slug};
 document.getElementById('ramp').innerHTML=[...warm,...cool].map(c=>'<i style="background:'+c+'"></i>').join('');
 const panel=document.getElementById('panel'),detail=document.getElementById('detail');
 const narrow=()=>matchMedia('(max-width:1000px)').matches;
 document.getElementById('close').onclick=()=>{panel.hidden=true};
 if(narrow())panel.hidden=true;
-fetch('data.json').then(r=>r.json()).then(D=>{
+const plain=s=>String(s||'').replace(/\*/g,'').replace(/\s+/g,' ');
+Promise.all([fetch('data.json').then(r=>r.json()),fetch('catalogue.json').then(r=>r.ok?r.json():{}).catch(()=>({}))]).then(([D,CAT])=>{
   const cats=D.categories,crit=D.criteria;
   const zs=D.zones.map(z=>{
     const s=z.scores||{};
@@ -168,7 +170,8 @@ fetch('data.json').then(r=>r.json()).then(D=>{
       const bz=zs.filter(q=>q.scores?.[k]!=null&&q.scores[k]===best[k]).map(q=>q.name);
       detail.innerHTML='<h2>'+esc(z.name)+' · '+k+'</h2><p>'+esc(crit[k])+'</p>'+
         '<div class="sc"><div><b>'+(v??'?')+'</b><span>merged</span></div><div><b style="font-size:22px">'+(o??'?')+'</b><span>Opus</span></div><div><b style="font-size:22px">'+(x??'?')+'</b><span>Codex</span></div><div><b style="font-size:22px">'+(best[k]??'?')+'</b><span>best: '+esc(bz.join(', '))+'</span></div></div>'+
-        '<h4>Strength</h4><p>'+esc(n.s||'—')+'</p><h4>Weakness</h4><p>'+esc(n.w||'—')+'</p><h4>Evidence</h4><p><code>'+esc(n.e||'—')+'</code></p>';
+        '<h4>Strength</h4><p>'+esc(n.s||'—')+'</p><h4>Weakness</h4><p>'+esc(n.w||'—')+'</p><h4>Evidence</h4><p><code>'+esc(n.e||'—')+'</code></p>'+
+        (CAT[k]?'<h4>Catalogue</h4>'+(CAT[k].nobody?'<p><b>No room does this well.</b> Outside bar: '+esc(plain(CAT[k].outside))+'</p>':'<p>Best: '+esc((CAT[k].best||[]).join(', '))+'. Borrow from there.</p>')+(CAT[k].engine?'<p><b>Engine candidate:</b> '+esc(plain(CAT[k].engine))+'</p>':''):'');
     }
     if(narrow())panel.hidden=false;
   };

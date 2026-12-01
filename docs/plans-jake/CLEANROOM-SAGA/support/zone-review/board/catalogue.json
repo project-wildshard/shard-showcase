@@ -1,0 +1,596 @@
+{
+ "G1": {
+  "best": [
+   "Brasscap",
+   "Cratefall"
+  ],
+  "max": 8,
+  "nobody": false,
+  "outside": "",
+  "engine": ""
+ },
+ "G2": {
+  "best": [
+   "Cratefall",
+   "Driftwood (engine)"
+  ],
+  "max": 7,
+  "nobody": false,
+  "outside": "",
+  "engine": ""
+ },
+ "G3": {
+  "best": [
+   "Cratefall"
+  ],
+  "max": 8,
+  "nobody": false,
+  "outside": "",
+  "engine": "tone mapping, ambient occlusion and soft shadows as one shared lighting stack (the PS5-feel plan's first gap)."
+ },
+ "G4": {
+  "best": [
+   "Cratefall"
+  ],
+  "max": 7,
+  "nobody": false,
+  "outside": "",
+  "engine": ""
+ },
+ "G5": {
+  "best": [
+   "Brasscap",
+   "Cratefall",
+   "Driftwood (clean room)",
+   "Nine Dragon (clean room)",
+   "Signal Dunes"
+  ],
+  "max": 8,
+  "nobody": false,
+  "outside": "",
+  "engine": ""
+ },
+ "G6": {
+  "best": [
+   "Cratefall"
+  ],
+  "max": 8,
+  "nobody": false,
+  "outside": "",
+  "engine": "a shared hit, spark and weather effect library, so every zone gets readable impacts."
+ },
+ "W1": {
+  "best": [
+   "Cratefall"
+  ],
+  "max": 8,
+  "nobody": false,
+  "outside": "",
+  "engine": ""
+ },
+ "W2": {
+  "best": [
+   "Brasscap",
+   "Cratefall",
+   "Driftwood (clean room)",
+   "Nalati (clean room)",
+   "Nine Dragon (clean room)",
+   "Signal Dunes",
+   "Sky Reach"
+  ],
+  "max": 8,
+  "nobody": false,
+  "outside": "",
+  "engine": ""
+ },
+ "W3": {
+  "best": [
+   "Cratefall",
+   "Nalati (clean room)",
+   "Nine Dragon (clean room)",
+   "Signal Dunes"
+  ],
+  "max": 8,
+  "nobody": false,
+  "outside": "",
+  "engine": ""
+ },
+ "W4": {
+  "best": [
+   "Nalati (clean room)",
+   "Nine Dragon (clean room)",
+   "Signal Dunes"
+  ],
+  "max": 8,
+  "nobody": false,
+  "outside": "",
+  "engine": ""
+ },
+ "W5": {
+  "best": [
+   "Cratefall",
+   "Nalati (clean room)"
+  ],
+  "max": 8,
+  "nobody": false,
+  "outside": "",
+  "engine": ""
+ },
+ "W6": {
+  "best": [
+   "Brasscap",
+   "Cratefall",
+   "Nalati (clean room)",
+   "Nine Dragon (clean room)"
+  ],
+  "max": 7,
+  "nobody": false,
+  "outside": "",
+  "engine": ""
+ },
+ "W7": {
+  "best": [
+   "Brasscap",
+   "Nine Dragon (clean room)",
+   "Sky Reach",
+   "Driftwood (engine)"
+  ],
+  "max": 8,
+  "nobody": false,
+  "outside": "",
+  "engine": ""
+ },
+ "W8": {
+  "best": [
+   "Cratefall"
+  ],
+  "max": 8,
+  "nobody": false,
+  "outside": "",
+  "engine": ""
+ },
+ "W9": {
+  "best": [
+   "Brasscap",
+   "Cratefall",
+   "Mossgate",
+   "Nalati (clean room)",
+   "Nine Dragon (clean room)",
+   "Signal Dunes"
+  ],
+  "max": 6,
+  "nobody": true,
+  "outside": "GW2's density, from Jake's own fun-zone plan (GW2 \u00a74.4): a\nnotice every 20\u201340 s, an interaction every 1\u20132 min and a set piece every\n5\u201315 min, timed on a fresh save. A notice is a new place, NPC, event,\nsighting or reveal; loot lines, chat and repeated toasts are noise\n(rubric anchor, W9).",
+  "engine": ""
+ },
+ "W10": {
+  "best": [
+   "Cratefall",
+   "Nalati (clean room)"
+  ],
+  "max": 6,
+  "nobody": true,
+  "outside": "Roads that lead and edges that hold. Wind Waker's rule of a\nlandmark always in view, and Jake's own: no enemies near spawn and no\nboss by accident (WC D67, WC06), and *\"not \u2026 a low texture, blurry\ncliff\"* from the road (OB13). Concretely: a railed or blocked lethal\nedge wherever a path runs beside it, no snag on a waymarked route, and\nthe level band rising with distance from the hub, never a 7\u20139 pack\nbeside a 1\u20133 quest.",
+  "engine": ""
+ },
+ "W11": {
+  "best": [
+   "Cratefall"
+  ],
+  "max": 8,
+  "nobody": false,
+  "outside": "",
+  "engine": "a happenings framework: a clock, a fail branch, a beacon seen across the zone, and a payout."
+ },
+ "W12": {
+  "best": [
+   "Brasscap",
+   "Cratefall",
+   "Driftwood (clean room)",
+   "Nalati (clean room)",
+   "Nine Dragon (clean room)",
+   "Signal Dunes",
+   "Sky Reach",
+   "Driftwood (engine)"
+  ],
+  "max": 8,
+  "nobody": false,
+  "outside": "",
+  "engine": ""
+ },
+ "M1": {
+  "best": [
+   "Cratefall"
+  ],
+  "max": 8,
+  "nobody": false,
+  "outside": "",
+  "engine": "presence: async ghosts, leaderboards and notes first, then chat and other players (GW2 \u00a77)."
+ },
+ "M2": {
+  "best": [
+   "Brasscap",
+   "Mossgate",
+   "Nine Dragon (clean room)"
+  ],
+  "max": 7,
+  "nobody": false,
+  "outside": "",
+  "engine": ""
+ },
+ "M3": {
+  "best": [
+   "Brasscap",
+   "Cratefall",
+   "Nalati (clean room)",
+   "Signal Dunes",
+   "Sky Reach"
+  ],
+  "max": 8,
+  "nobody": false,
+  "outside": "",
+  "engine": ""
+ },
+ "M4": {
+  "best": [
+   "Cratefall"
+  ],
+  "max": 7,
+  "nobody": false,
+  "outside": "",
+  "engine": "quests, chat and shops as engine systems with one data shape, not rebuilt per zone."
+ },
+ "M5": {
+  "best": [
+   "Cratefall",
+   "Signal Dunes"
+  ],
+  "max": 7,
+  "nobody": false,
+  "outside": "",
+  "engine": ""
+ },
+ "M6": {
+  "best": [
+   "Cratefall",
+   "Mossgate",
+   "Signal Dunes"
+  ],
+  "max": 7,
+  "nobody": false,
+  "outside": "",
+  "engine": ""
+ },
+ "M7": {
+  "best": [
+   "Cratefall",
+   "Mossgate"
+  ],
+  "max": 6,
+  "nobody": true,
+  "outside": "GW2's fair fight (GW2 \u00a77.2, RPG): at most two attackers on the\nhero at once, every hit telegraphed before it lands, and a warning for an\nattacker off screen. The reference feel is a Monster Hunter or Zelda\ntelegraph: you lose because you misread it, not because a fourth robot\njoined.",
+  "engine": "an attack-slot cap (at most two attackers) and off-screen warnings in the combat core."
+ },
+ "M8": {
+  "best": [
+   "Cratefall",
+   "Mossgate",
+   "Nalati (clean room)",
+   "Nine Dragon (clean room)",
+   "Sky Reach"
+  ],
+  "max": 7,
+  "nobody": false,
+  "outside": "",
+  "engine": "a movement kit (sprint, jump, roll, climb, mounts) with one tuned feel."
+ },
+ "M9": {
+  "best": [
+   "Cratefall"
+  ],
+  "max": 7,
+  "nobody": false,
+  "outside": "",
+  "engine": "the D35 camera rig: over the shoulder, first person on aim, and a spring arm with collision."
+ },
+ "M10": {
+  "best": [
+   "Cratefall",
+   "Mossgate",
+   "Nalati (clean room)"
+  ],
+  "max": 8,
+  "nobody": false,
+  "outside": "",
+  "engine": "an audio director: music by place and fight state, with one mix."
+ },
+ "M11": {
+  "best": [
+   "Cratefall"
+  ],
+  "max": 8,
+  "nobody": false,
+  "outside": "",
+  "engine": "world clocks: day and night, weather, resets and return reasons."
+ },
+ "M12": {
+  "best": [
+   "Cratefall",
+   "Nalati (clean room)",
+   "Nine Dragon (clean room)",
+   "Driftwood (engine)"
+  ],
+  "max": 7,
+  "nobody": false,
+  "outside": "",
+  "engine": ""
+ },
+ "A1": {
+  "best": [
+   "Cratefall"
+  ],
+  "max": 7,
+  "nobody": false,
+  "outside": "",
+  "engine": ""
+ },
+ "A2": {
+  "best": [
+   "Nine Dragon (clean room)"
+  ],
+  "max": 7,
+  "nobody": false,
+  "outside": "",
+  "engine": "locomotion with starts, stops and turns, shared by every hero."
+ },
+ "A3": {
+  "best": [
+   "Cratefall",
+   "Driftwood (clean room)",
+   "Nine Dragon (clean room)"
+  ],
+  "max": 7,
+  "nobody": false,
+  "outside": "",
+  "engine": ""
+ },
+ "A4": {
+  "best": [
+   "Cratefall"
+  ],
+  "max": 8,
+  "nobody": false,
+  "outside": "",
+  "engine": ""
+ },
+ "A5": {
+  "best": [
+   "Brasscap",
+   "Cratefall",
+   "Driftwood (clean room)",
+   "Nalati (clean room)"
+  ],
+  "max": 7,
+  "nobody": false,
+  "outside": "",
+  "engine": ""
+ },
+ "A6": {
+  "best": [
+   "Cratefall",
+   "Driftwood (engine)",
+   "Nalati (engine)"
+  ],
+  "max": 7,
+  "nobody": false,
+  "outside": "",
+  "engine": ""
+ },
+ "A7": {
+  "best": [
+   "Cratefall"
+  ],
+  "max": 6,
+  "nobody": true,
+  "outside": "A WoW or GW2 hub: NPCs on routines (open the shop, walk to the\nwell, sit at night), an idle and a talk loop each, and a few ambient\ntownsfolk who aren't quest givers. *\"Feels alive like an MMO\"* starts\nhere.",
+  "engine": ""
+ },
+ "A8": {
+  "best": [
+   "Brasscap",
+   "Cratefall",
+   "Driftwood (clean room)",
+   "Mossgate",
+   "Sky Reach"
+  ],
+  "max": 7,
+  "nobody": false,
+  "outside": "",
+  "engine": ""
+ },
+ "U1": {
+  "best": [
+   "Cratefall",
+   "Driftwood (clean room)",
+   "Nalati (clean room)",
+   "Signal Dunes",
+   "Sky Reach"
+  ],
+  "max": 8,
+  "nobody": false,
+  "outside": "",
+  "engine": "a title screen frame each zone dresses with its own art."
+ },
+ "U2": {
+  "best": [
+   "Cratefall"
+  ],
+  "max": 8,
+  "nobody": false,
+  "outside": "",
+  "engine": "the detailed loading screen (OB8: *\"the detailed loading screen is the only loading screen we want\"*)."
+ },
+ "U3": {
+  "best": [
+   "Cratefall",
+   "Pine Hollow (clean room)",
+   "Driftwood (engine)",
+   "Nalati (engine)",
+   "Nine Dragon (engine)",
+   "Pine Hollow (engine)"
+  ],
+  "max": 5,
+  "nobody": true,
+  "outside": "Jake's own HUD rulings (UIP 2026-11-03, HUDG 2026-11-19):\nnothing permanent and busy, one chip under the minimap that an activity\ntakes over, one toast slot for 2.5 s, HP only in combat, chat as an icon\nwith a badge, and right-thumb buttons that never move. Genshin's and\nWhere Winds Meet's phone HUDs are his references for how little shows at\nrest.",
+  "engine": "one HUD spec for every zone (FL M3), with Jake's rules built in."
+ },
+ "U4": {
+  "best": [],
+  "max": null,
+  "nobody": true,
+  "outside": "Unscored until Jake plays on a real phone (the rubric holds\ntouch feel `?` for every lane). The bar is Genshin on an iPhone 17 Pro:\nthumbs reach every action without moving, nothing overlaps in portrait\nor landscape.",
+  "engine": "portrait and landscape phone layouts from that same HUD spec."
+ },
+ "U5": {
+  "best": [
+   "Cratefall"
+  ],
+  "max": 7,
+  "nobody": false,
+  "outside": "",
+  "engine": "the desktop MMO HUD from that same spec."
+ },
+ "U6": {
+  "best": [
+   "Brasscap",
+   "Driftwood (clean room)",
+   "Nine Dragon (clean room)",
+   "Signal Dunes",
+   "Driftwood (engine)"
+  ],
+  "max": 7,
+  "nobody": false,
+  "outside": "",
+  "engine": "the minimap."
+ },
+ "U7": {
+  "best": [
+   "Brasscap",
+   "Cratefall",
+   "Signal Dunes",
+   "Sky Reach",
+   "Driftwood (engine)"
+  ],
+  "max": 7,
+  "nobody": false,
+  "outside": "",
+  "engine": "the zone and world map."
+ },
+ "U8": {
+  "best": [
+   "Cratefall"
+  ],
+  "max": 8,
+  "nobody": false,
+  "outside": "",
+  "engine": "character and inventory screens."
+ },
+ "U9": {
+  "best": [
+   "Brasscap",
+   "Cratefall",
+   "Driftwood (clean room)",
+   "Nalati (clean room)",
+   "Nine Dragon (clean room)",
+   "Pine Hollow (clean room)",
+   "Signal Dunes",
+   "Sky Reach"
+  ],
+  "max": 7,
+  "nobody": false,
+  "outside": "",
+  "engine": "the quest tracker and log."
+ },
+ "U10": {
+  "best": [
+   "Cratefall"
+  ],
+  "max": 7,
+  "nobody": false,
+  "outside": "",
+  "engine": "chat and shop UI."
+ },
+ "U11": {
+  "best": [
+   "Brasscap"
+  ],
+  "max": 7,
+  "nobody": false,
+  "outside": "",
+  "engine": "hints once, and no dev chrome in a player build."
+ },
+ "P1": {
+  "best": [
+   "Brasscap",
+   "Cratefall",
+   "Driftwood (clean room)"
+  ],
+  "max": 7,
+  "nobody": false,
+  "outside": "",
+  "engine": ""
+ },
+ "P2": {
+  "best": [
+   "Cratefall"
+  ],
+  "max": 7,
+  "nobody": false,
+  "outside": "",
+  "engine": ""
+ },
+ "P3": {
+  "best": [
+   "Sky Reach"
+  ],
+  "max": 7,
+  "nobody": false,
+  "outside": "",
+  "engine": ""
+ },
+ "P4": {
+  "best": [
+   "Cratefall"
+  ],
+  "max": 6,
+  "nobody": true,
+  "outside": "The PS5-feel plan's order (PS5, 2026-11-11): a camera spring\narm that never ends up inside rock, then props and bodies that react.\nThe reference is Breath of the Wild: things you hit move, nothing you\nwalk on snags, and the camera pulls in rather than clipping through.",
+  "engine": "physics and the camera's collision with the world."
+ },
+ "P5": {
+  "best": [
+   "Cratefall",
+   "Nalati (clean room)"
+  ],
+  "max": 7,
+  "nobody": false,
+  "outside": "",
+  "engine": "crash, soft-lock and save handling."
+ },
+ "P6": {
+  "best": [],
+  "max": null,
+  "nobody": true,
+  "outside": "Unscored everywhere: lanes shared one machine, so frame rate\nwaits for Jake's phone. The bar is the PS5-feel plan's *\"60 fps running\nfull feature, full graphics quality in the browser\"*.",
+  "engine": "a frame-rate governor tuned on real phones."
+ },
+ "P7": {
+  "best": [
+   "Nalati (clean room)"
+  ],
+  "max": 8,
+  "nobody": false,
+  "outside": "",
+  "engine": ""
+ }
+}
