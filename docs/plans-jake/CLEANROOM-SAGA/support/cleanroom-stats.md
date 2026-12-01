@@ -1,9 +1,9 @@
 # Clean-room stats
 
-> Written by: Claude. Snapshot taken 2026-11-30 20:05 UTC: the
-> Showcase is finished, and the eight zone rooms are running or
-> paused. To refresh it, run `python3 -I cleanroom-stats.py` (it's in
-> this folder) on the Mac mini and paste the tables in.
+> Written by: Claude. Snapshot taken 2026-12-01 16:01 UTC: every
+> room is finished, Brasscap last. To refresh it, run
+> `python3 -I cleanroom-stats.py` (it's in this folder) on the Mac
+> mini and paste the tables in.
 > `--csv` prints every column, one row per room: the data behind
 > the Clean Room Stats dashboard
 > (https://claude.ai/artifact/1t9grTKtPKg3B52me6XnBz, private to
@@ -19,45 +19,45 @@ is fun, fable turns is fun too. total agent hous is fun too"* and
 | Clean room   |    Code |  Tests |  Files |  Shots | Commits |
 |--------------|--------:|-------:|-------:|-------:|--------:|
 | showcase     |  70,497 |      0 |    854 | 12,652 |     368 |
+| brasscap     |  79,510 |      0 |    257 |      0 |     210 |
 | nalati       |  48,693 |  5,210 |    350 |      0 |     234 |
 | signal-dunes |  48,655 |      0 |    176 |    301 |     116 |
-| sky-reach    |  47,606 |  9,830 |    178 |      0 |     147 |
-| driftwood    |  32,580 |  6,141 |    147 |    315 |      86 |
-| pine-hollow  |  23,613 |      0 |    174 |      0 |      66 |
-| mossgate     |  34,785 |      0 |    155 |     94 |      47 |
-| nine-dragon  |  24,803 |  1,999 |     97 |      0 |      46 |
-| brasscap     |  38,027 |      0 |    143 |      0 |      35 |
-| **total**    | 369,259 | 23,180 |  2,274 | 13,362 |   1,145 |
+| sky-reach    |  49,889 |  9,830 |    443 |      0 |     155 |
+| mossgate     |  41,866 |      0 |    418 |    190 |     114 |
+| driftwood    |  34,618 |  6,141 |    418 |    315 |      95 |
+| pine-hollow  |  25,862 |      0 |    412 |      0 |      74 |
+| nine-dragon  |  27,029 |  1,999 |    341 |      0 |      56 |
+| **total**    | 426,619 | 23,180 |  3,669 | 13,458 |   1,422 |
 
 ## Spend
 
 | Clean room   | Fable $ | Opus $ | $ per kLOC | First commit | Last commit |
 |--------------|--------:|-------:|-----------:|--------------|-------------|
 | showcase     |   1,099 |    583 |       15.6 | 11-25 02:41  | 11-26 13:01 |
+| brasscap     |     487 |    135 |        6.1 | 11-30 12:39  | 12-01 11:01 |
 | nalati       |     301 |    152 |        6.2 | 11-26 23:06  | 11-30 14:56 |
 | signal-dunes |     244 |    111 |        5.0 | 11-26 22:46  | 11-30 10:09 |
-| sky-reach    |     211 |    104 |        4.4 | 11-26 23:30  | 11-30 10:10 |
-| driftwood    |     152 |     91 |        4.7 | 11-26 23:58  | 11-30 10:18 |
-| pine-hollow  |     118 |     86 |        5.0 | 11-27 00:18  | 11-30 10:13 |
-| mossgate     |      92 |     89 |        2.6 | 11-30 12:10  | 11-30 15:05 |
-| nine-dragon  |      86 |     30 |        3.5 | 11-29 22:02  | 11-30 11:12 |
-| brasscap     |      68 |     46 |        1.8 | 11-30 12:39  | 11-30 14:52 |
-| **total**    |   2,371 |  1,291 |        6.4 |              |             |
+| sky-reach    |     211 |    104 |        4.2 | 11-26 23:30  | 11-30 16:49 |
+| mossgate     |     193 |    117 |        4.6 | 11-30 12:10  | 11-30 19:21 |
+| driftwood    |     152 |     91 |        4.4 | 11-26 23:58  | 11-30 18:07 |
+| pine-hollow  |     118 |     86 |        4.6 | 11-27 00:18  | 11-30 16:59 |
+| nine-dragon  |      86 |     30 |        3.2 | 11-29 22:02  | 11-30 18:13 |
+| **total**    |   2,891 |  1,409 |        6.8 |              |             |
 
 ## Time
 
 | Clean room   | Wallclock h | Agent h | Fable agent h | Fable turns | Prompts |
 |--------------|------------:|--------:|--------------:|------------:|--------:|
 | showcase     |        23.2 |    95.2 |          55.2 |       7,503 |      43 |
+| brasscap     |        12.5 |    32.9 |          25.8 |       3,274 |      20 |
 | nalati       |        12.9 |    22.1 |          11.8 |       2,184 |      26 |
 | signal-dunes |        15.9 |    23.9 |          17.4 |       1,566 |      28 |
 | sky-reach    |        13.3 |    19.2 |          13.3 |       1,449 |      18 |
+| mossgate     |         5.9 |    12.8 |           5.9 |       1,292 |      16 |
 | driftwood    |         7.3 |    11.9 |           7.3 |         984 |      13 |
 | pine-hollow  |         6.9 |    12.1 |           6.9 |         767 |      10 |
-| mossgate     |         2.9 |     7.9 |           2.9 |         462 |       7 |
 | nine-dragon  |         3.5 |     5.4 |           3.5 |         442 |       9 |
-| brasscap     |         2.4 |     5.1 |           2.4 |         284 |       5 |
-| **total**    |        88.3 |   202.7 |         120.6 |      15,641 |     159 |
+| **total**    |       101.5 |   235.4 |         147.0 |      19,461 |     183 |
 
 ## How it's counted
 

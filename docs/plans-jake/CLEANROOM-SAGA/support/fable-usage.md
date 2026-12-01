@@ -1,9 +1,9 @@
 # Fable usage per clean room
 
-> Written by: Claude. Snapshot taken 2026-11-30 20:08 UTC, while
-> every room but the Showcase was still running. To refresh it, run
-> `python3 -I fable-usage.py` (it's in this folder) on the Mac mini
-> and paste the table in. Every new agent session on the Mac mini
+> Written by: Claude. Snapshot taken 2026-12-01 16:01 UTC, after
+> Brasscap, the last room, finished: every room is done. To refresh
+> it, run `python3 -I fable-usage.py` (it's in this folder) on the
+> Mac mini and paste the table in. Every new agent session on the Mac mini
 > prints the running total as one line
 > (`.agents/hooks/fable-usage.sh`).
 
@@ -17,15 +17,15 @@ Fable dollars.
 | Clean room   | Fable $ | % of a week | Opus $ | Fable from–to (UTC) |
 |--------------|---------|-------------|--------|---------------------|
 | showcase     |   1,099 |        183% |    583 | 11-25 → 11-26       |
+| brasscap     |     487 |         81% |    135 | 11-30 → 12-01       |
 | nalati       |     301 |         50% |    152 | 11-27 → 11-30       |
 | signal-dunes |     244 |         41% |    111 | 11-27 → 11-30       |
 | sky-reach    |     211 |         35% |    104 | 11-27 → 11-30       |
+| mossgate     |     193 |         32% |    117 | 11-30 → 11-30       |
 | driftwood    |     152 |         25% |     91 | 11-27 → 11-30       |
 | pine-hollow  |     118 |         20% |     86 | 11-30 → 11-30       |
-| mossgate     |      93 |         15% |     89 | 11-30 → 11-30       |
 | nine-dragon  |      86 |         14% |     30 | 11-30 → 11-30       |
-| brasscap     |      68 |         11% |     46 | 11-30 → 11-30       |
-| **total**    |   2,372 |        395% |  1,291 |                     |
+| **total**    |   2,891 |        482% |  1,409 |                     |
 
 One weekly Fable allowance taken as $600 at list price (Jake,
 2026-11-30: *"lets assume its like 600$"*).
