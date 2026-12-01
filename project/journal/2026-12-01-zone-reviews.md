@@ -42,3 +42,7 @@ card for Nalati says "MOSSGATE HOLLOW".
 
 Driftwood (clean room) merged at 5.80 (Opus 5.80, Codex 6.05). Its shop
 never opens, and it has no loading screen at all.
+
+Nine Dragon (clean room) merged at 6.14 (Opus 6.07, Codex 6.59). The
+merger found in the code that dying on the Crown heals the dragon to
+full while it stays in phase two.
