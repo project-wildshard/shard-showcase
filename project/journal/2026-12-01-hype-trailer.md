@@ -17,3 +17,13 @@ new shooting. Two things learned on the way:
 Brasscap had no trailer yet (CM9 was still shooting), so its shots are
 its HUD-free golden frames, three portrait panels sliding in. Swap in
 real footage when `brasscap-30s.mp4` lands.
+
+Cut 2, the same day, after Jake: *"I need to see that there is CONTENT,
+DISCOVERY, ACTION, BOSSES, STUFF TO DO. I want to enter this world."*
+Act 2 now gives each room something to do before its fight, every
+finale flash is a boss, the open is a boom and push-in on Driftwood's
+sea, and the end holds the title-card grid bright instead of fading.
+A booms, risers and whooshes layer made from sines and noise, plus a
+compressor, low end, width and a limiter, takes it to -12 LUFS. A
+light contrast and saturation grade lifts the paler rooms (Sky Reach's
+haze, Pine Hollow's fog).
