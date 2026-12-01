@@ -31,3 +31,7 @@ release reclaiming browser slots is the likely cause.
 Two engine zones (Driftwood, Nalati) would not play under their own
 wildshard dev build, so the reviewer brief now says: score it under P5
 and play staging instead.
+
+Pine Hollow (clean room) merged at 5.40 (Opus 5.23, Codex 6.09). Its
+animation is the weakest category so far (4.25): the hub NPCs stand
+still and the enemies are boxy up close.
