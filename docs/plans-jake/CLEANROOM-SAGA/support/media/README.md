@@ -14,7 +14,7 @@ spec is [PARITY.md](PARITY.md) and the shared kit is [kit/](kit/).
 | PineHollw| `8f0c51c` |   47 |   16 |  18 |   27 |   20 |   17 |   4 |
 | Driftwood| `809b6b8` |   56 |   20 |  25 |   32 |   22 |   19 |   4 |
 | NineDragn| `401dbe5` |   46 |   18 |  56 |   28 |   22 |   18 |   4 |
-| Mossgate | `cd66428` |   50 |   18 |  54 |   34 |   23 |   17 |   4 |
+| Mossgate | `6614527` |   50 |   18 |  26 |   34 |   23 |   17 |   4 |
 | SignalDun| `b970912` |   52 |   25 |  25 |   29 |   22 |   17 |   4 |
 | Brasscap | `f110873` |   48 |   19 |  18 |   31 |   20 |   16 |   4 |
 
@@ -58,7 +58,10 @@ spec is [PARITY.md](PARITY.md) and the shared kit is [kit/](kit/).
 - **Mossgate:**
   `~/projects/game-demos/mossgate-clean-room/docs/media/`,
   <https://github.com/Raynos/mossgate-clean-room/tree/main/docs/media>.
-  Media commits `6fc90cb`–`3fa7f64`.
+  Media commits `6fc90cb`–`3fa7f64`; three views `6614527`–`4891818`.
+  Its still counts are shots, each in portrait, landscape and desktop
+  (151 shots, 453 takes); clips and trailers are still from `cd66428`.
+  About 97 MB.
 - **Signal Dunes:**
   `~/projects/game-demos/signal-dunes-clean-room/docs/media/`,
   <https://github.com/Raynos/signal-dunes-clean-room/tree/main/docs/media>.

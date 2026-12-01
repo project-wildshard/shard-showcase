@@ -154,3 +154,15 @@ sky in the mines) and the trailing horse, which wanders into a wide
 take that never saw it in portrait. Contact sheets of the three takes
 side by side made the 136 shots quick to judge, and throwaway ids
 shot in landscape only settled each fix in a minute.
+
+MV8, Mossgate, in about 1.2 hours, at five seconds a take. The
+special work was easy: desktop riding and gliding just work with keys,
+so no shot needed `single`. The adapter's camera ignored `fov` on the
+boom; wrapping the engine's `setFov` gave the rig a base fov while
+the engine keeps its portrait widening. Like Brasscap, CM8 framed the
+goldens in portrait, so they needed nothing. The faults were the
+usual: the wide HUD's health bar on the hero (look up less), a near
+root, banners and a rock wall. The Sleeper King had been a rock wall
+since CM8; moving him into his own hall fixed every view and lifted
+his Weak. One trap: the Walking Hill reads the clock, so it stood
+somewhere else in each take, and the old portrait lens lost it.

@@ -77,7 +77,7 @@ Read in this order:
 | MV5  | Pine Hollow                        | done `8f0c51c`–`e167901` |
 | MV6  | Nine Dragon                        | done `6a309fb`–`5aba34b` |
 | MV7  | Driftwood                          | done `809b6b8`–`1df6973` |
-| MV8  | Mossgate                                    | open, after MV1 |
+| MV8  | Mossgate                           | done `6614527`–`4891818` |
 | MV9  | Cratefall (the Showcase room)               | open, after MV1 |
 | MV10 | Brasscap                           | done `f110873`–`549e32a` |
 | MV11 | The showcase site shows the three together  | done `4a609d7`  |
@@ -368,6 +368,35 @@ a red pennant on the wire. Three shots hide the trailing horse
 (now Weak: the nearer one hides the drifter), the Sump, Tinplate
 Crowe and the stampede (Weak kept), and Underhalt (Weak now portrait
 only). About 1.1 hours of agent time.
+
+**MV8 Mossgate: done** 2026-12-01, `6614527`–`4891818` in the room,
+on its `origin/main` (mini fast-forwarded); `check.mjs` passes. Shot
+from `6614527` (the game code is the same as CM8's `cd66428`). 50
+zone, 18 golden, 26 HUD, 34 combat and 23 features: 151 shots, each
+in p, l and d, so 453 takes (about 97 MB with the untouched clips and
+trailers). The hour clock and weather are the game's own, held as in
+CM8. No single-view shots. Desktop riding and gliding were shot: the
+boar and the thistledown work with keys, and both read well on
+desktop. The twelve other HUD stills with one or two views read fine in
+all three too; the Controls tab, once desktop only, lists each
+layout's own controls, and its caption says so. CM8 framed its
+goldens in portrait, so the portraits are kept and the wide takes
+needed nothing. The adapter now honours `fov` on a boom hold (as the
+rig's base fov, which the engine still widens in portrait), and the
+staging helpers resolve `p`/`l`/`d` options (`over` also takes `b`,
+`d`, `h`). Lens fixes on 9 shots. Zone: the ford looks from higher
+(the wide frame was all cliff), the Root Halls come in past a near
+root, the Updraft Hall and the Long Stair (desktop) look up less so
+the hero clears the health bar. Combat: the Long Man turns off a line
+of banners, the mudlurks turn so both the hero and a mudlurk show,
+and the Sleeper King moves to his own King's Hall in every view (the
+old barrow-door spot was a rock wall in landscape), so his Weak is
+gone. Features: the Root Swings look down more past the health bar,
+and the Walking Hill looks from higher in portrait and landscape (it
+walks on the clock, so its caption now says each take catches it
+somewhere else). Weakest: the Long Man (banners still near the hero),
+Stormcaller (small over the ridge) and the rain stills (Weak kept).
+About 1.2 hours of agent time.
 
 ### MV11 The showcase site shows the three together
 
