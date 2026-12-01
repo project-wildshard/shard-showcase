@@ -58,7 +58,11 @@ unless absolute.
      scratch copy (or `vite build` then `vite preview --port <port>`).
    - Wildshard shard: `wildshard dev src` from the scratch copy, on
      your port if the cli takes one; otherwise note the URL it prints.
-     Its walk proofs and `wildshard prove` are your bots.
+     Its walk proofs and `wildshard prove` are your bots. If the local
+     dev build won't play (Driftwood and Nalati froze the player or
+     404ed), score that under P5 and play staging instead
+     (`staging.wildshard.io`, zone select). Check that staging's build
+     carries the same content as your SHA, and say so in the header.
 4. **Browser.** Use the `agent-browser` CLI with
    `--session <your session name>` on every call, so you never touch
    another reviewer's browser. Viewports: phone portrait 402×874,

@@ -27,3 +27,7 @@ Signal Dunes merged at 5.94 (Opus 6.02, Codex 6.24), the first merge
 to run on the pilot anchors. Its reviewers, like Cratefall's, had
 servers and browsers killed from outside during play; the engine
 release reclaiming browser slots is the likely cause.
+
+Two engine zones (Driftwood, Nalati) would not play under their own
+wildshard dev build, so the reviewer brief now says: score it under P5
+and play staging instead.
