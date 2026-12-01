@@ -1,3 +1,4 @@
+<meta charset="utf-8">
 <title>Zone Review Board</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -28,7 +29,7 @@ h2{font-size:22px;margin-bottom:6px}
 .scroll{overflow-x:auto}
 table{border-collapse:separate;border-spacing:2px;font-size:13px;width:100%}
 th{font-weight:600;color:var(--mute);vertical-align:bottom;padding:2px}
-th.z{writing-mode:vertical-rl;transform:rotate(180deg);height:118px;text-align:left;white-space:nowrap;cursor:pointer;color:var(--ink)}
+th.z{writing-mode:vertical-rl;transform:rotate(180deg);height:150px;text-align:left;white-space:nowrap;cursor:pointer;color:var(--ink)}
 th.z small{color:var(--mute);font-weight:400}
 th.z.ws{color:var(--mute)}
 td.l{white-space:nowrap;padding-right:8px;max-width:220px;overflow:hidden;text-overflow:ellipsis}
@@ -73,8 +74,8 @@ tr.overall td{border-bottom:2px solid var(--ink)}
 <span class="ramp" id="ramp"></span>
 <span>below the floor of 7 is warm, 7 and up is cool</span>
 <span>· ? not measured</span>
-<span>· ▲ best of all zones</span>
-<span>· grey names are the Wildshard engine zones (a source only)</span>
+<span>· ▲ best of all zones, alone</span>
+<span>· grey names are the Wildshard engine zones (a source to borrow from, not graded to 7)</span>
 </div>
 <div class="scroll"><table id="grid" aria-label="Scores by criterion and zone"></table></div>
 </div>
@@ -108,7 +109,7 @@ fetch('data.json').then(r=>r.json()).then(D=>{
     const cs={};cats.forEach(c=>{cs[c.id]=avg(c.criteria.map(k=>s[k]))});
     return {...z,name:label(z),ws:z.side==='wildshard',cat:cs,overall:avg(cats.map(c=>cs[c.id]))};
   }).sort((a,b)=>(b.overall??-1)-(a.overall??-1));
-  const best={};Object.keys(crit).forEach(k=>{const v=zs.map(z=>z.scores?.[k]).filter(x=>x!=null);best[k]=v.length?Math.max(...v):null});
+  const best={},solo={};Object.keys(crit).forEach(k=>{const v=zs.map(z=>z.scores?.[k]).filter(x=>x!=null);best[k]=v.length?Math.max(...v):null;solo[k]=v.filter(x=>x===best[k]).length===1});
   const cells=zs.flatMap(z=>Object.keys(crit).map(k=>z.scores?.[k])).filter(x=>x!=null);
   const atFloor=cells.filter(x=>x>=7).length;
   const cr=zs.filter(z=>!z.ws),clear=cr.filter(z=>cats.every(c=>z.cat[c.id]!=null&&z.cat[c.id]>=7)).length;
@@ -124,12 +125,12 @@ fetch('data.json').then(r=>r.json()).then(D=>{
     [cells.length?zs.flatMap(z=>Object.keys(crit).map(k=>z.scores?.[k])).filter(x=>x==null).length:'?','scores left ?']
   ].map(([b,s])=>'<div><b>'+b+'</b><span>'+s+'</span></div>').join('');
   const td=(v,cls,attrs,mark)=>{const c=col(v);return '<td tabindex="0" class="c '+cls+(v==null?' na':'')+'" '+attrs+(c?' style="background:'+c+';color:'+ink(v)+'"':'')+'>'+(v==null?'?':(Number.isInteger(v)?v:f1(v)))+(mark?'<span class="best">▲</span>':'')+'</td>'};
-  let h='<thead><tr><th></th>'+zs.map((z,i)=>'<th class="z'+(z.ws?' ws':'')+'" data-z="'+i+'" tabindex="0">'+esc(z.name)+' <small>'+(z.ws?'engine':'clean room')+'</small></th>').join('')+'</tr></thead><tbody>';
+  let h='<thead><tr><th></th>'+zs.map((z,i)=>'<th class="z'+(z.ws?' ws':'')+'" data-z="'+i+'" tabindex="0">'+esc(z.name)+(z.ws?' <small>engine</small>':'')+'</th>').join('')+'</tr></thead><tbody>';
   h+='<tr class="overall"><td class="l cat">Overall</td>'+zs.map((z,i)=>td(z.overall,'cat','data-z="'+i+'" data-k="*"')).join('')+'</tr>';
   cats.forEach(c=>{
     h+='<tr><td class="l cat">'+esc(c.name)+'</td>'+zs.map((z,i)=>td(z.cat[c.id],'cat','data-z="'+i+'" data-k="'+c.id+'"')).join('')+'</tr>';
     c.criteria.forEach(k=>{
-      h+='<tr><td class="l" title="'+esc(crit[k])+'">'+k+' '+esc(short(crit[k]))+'</td>'+zs.map((z,i)=>{const v=z.scores?.[k];return td(v,'','data-z="'+i+'" data-k="'+k+'"',v!=null&&v===best[k]&&v>0)}).join('')+'</tr>';
+      h+='<tr><td class="l" title="'+esc(crit[k])+'">'+k+' '+esc(short(crit[k]))+'</td>'+zs.map((z,i)=>{const v=z.scores?.[k];return td(v,'','data-z="'+i+'" data-k="'+k+'"',v!=null&&v===best[k]&&solo[k]&&v>0)}).join('')+'</tr>';
     });
   });
   const grid=document.getElementById('grid');

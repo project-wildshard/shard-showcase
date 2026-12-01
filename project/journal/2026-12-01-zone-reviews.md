@@ -51,3 +51,6 @@ Nine Dragon (engine) merged at 3.00 (Opus 2.61, Codex 3.78). The grapple
 split was feedback, not a bug: READY shows with no ring locked. The
 zone select cards are crossed: Nalati says MOSSGATE HOLLOW, Nine
 Dragon says SIGNAL DUNES.
+
+The board was previewed with nine zones: it needed a charset, wider
+zone headers, and a best marker only where one zone is best alone.
