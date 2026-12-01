@@ -10,7 +10,7 @@ spec is [PARITY.md](PARITY.md) and the shared kit is [kit/](kit/).
 |----------|-----------|-----:|-----:|----:|-----:|-----:|-----:|----:|
 | Cratefall| `851f7c8` |   42 |   25 |  59 |   27 |   29 |   18 |   4 |
 | Nalati   | `d3f733e` |   44 |   17 |  48 |   25 |   21 |   15 |   4 |
-| Sky Reach| `2b9ea44` |   53 |   18 |  51 |   31 |   32 |   21 |   4 |
+| Sky Reach| `7dfbbcf` |   53 |   18 |  19 |   31 |   23 |   21 |   4 |
 | PineHollw| `132ff9f` |   47 |   16 |  54 |   27 |   22 |   17 |   4 |
 | Driftwood| `42ac110` |   56 |   20 |  63 |   32 |   22 |   19 |   4 |
 | NineDragn| `401dbe5` |   46 |   18 |  56 |   28 |   22 |   18 |   4 |
@@ -27,7 +27,10 @@ spec is [PARITY.md](PARITY.md) and the shared kit is [kit/](kit/).
 - **Sky Reach:**
   `~/projects/game-demos/sky-reach-clean-room/docs/media/`,
   <https://github.com/Raynos/sky-reach-clean-room/tree/main/docs/media>.
-  Media commits `ce44854`–`7dfbbcf`.
+  Media commits `ce44854`–`7dfbbcf`; three views `d9f83cd`–`6471a38`.
+  Its still counts are shots, each in portrait, landscape and desktop
+  (144 shots, 432 takes); clips and trailers are still from `2b9ea44`.
+  About 100 MB.
 - **Pine Hollow:**
   `~/projects/game-demos/pine-hollow-clean-room/docs/media/`,
   <https://github.com/Raynos/pine-hollow-clean-room/tree/main/docs/media>.

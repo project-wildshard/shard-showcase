@@ -60,3 +60,18 @@ px high: a 770 px row in an 804 px README column.
 MV1 is marked done in the plan (`063d178`). Next come the room rows,
 two at a time. Each lane starts from lane-brief.md's "Three-view
 re-shoot".
+
+MV3, Sky Reach, in about an hour. The room was idle and level with
+GitHub, and its floors were the old template byte for byte, so the kit
+copy was the whole move. The shoot itself was quick (four seconds a
+take). The looking took the time, and twelve shots needed a new lens.
+On a wide screen a near roof, a bush or a standing stone takes half
+the frame. The flying elites drift out of it unless the camera pulls
+back. No still needed `single`.
+
+One trap is worth passing on. A shoot started by hand while a chained
+run was still going used the same agent-browser session. The two
+fought over the page, and one HUD landscape take came out with no HUD,
+aimed at the rocks. Every take shot in that window was re-shot. Run
+one shoot.mjs per session at a time, and wait for a backgrounded run
+to end before starting another.

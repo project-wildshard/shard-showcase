@@ -72,7 +72,7 @@ Read in this order:
 |------|---------------------------------------------|-----------------|
 | MV1  | The kit shoots, checks and shows 3 views    | done `063d178`  |
 | MV2  | Nalati                                      | open, after MV1 |
-| MV3  | Sky Reach                                   | open, after MV1 |
+| MV3  | Sky Reach                          | done `d9f83cd`–`6471a38` |
 | MV4  | Signal Dunes                                | open, after MV1 |
 | MV5  | Pine Hollow                                 | open, after MV1 |
 | MV6  | Nine Dragon                                 | open, after MV1 |
@@ -199,6 +199,22 @@ to shoot and look at: likely 1.5 hours, past the one-hour lane rule, as
 CM's rooms were (Jake allowed one lane per room there). The lane
 commits section by section, so a stopped lane resumes from the
 checker's list of missing takes.
+
+**MV3 Sky Reach: done** 2026-12-01, `d9f83cd`–`6471a38` in the room,
+on its `origin/main` (mini fast-forwarded); `check.mjs` passes. 53
+zone, 18 golden, 19 HUD, 31 combat and 23 features: 144 shots, each
+in p, l and d, so 432 takes (about 100 MB with the untouched clips
+and trailers). No single-view shots: the three portrait-only HUD
+stills (discovery, quest complete, respawn) have all three now too.
+Lens fixes on twelve shots. Eight got per-view overrides: the wide
+takes of Kitewick square and the Rootvault door turn or step off a
+roof and a bush; Stormcrows, Skyrender and Red Jory pull back or turn
+so the foe stays in a wide frame; Old Butterhorn's portrait; and the
+portrait of two goldens (glow bridge, Old Mossback). Four needed a new
+lens in every view: the Rootvault gallery, Reach from the Crown, Down
+from the Crown and Old Butterhorn. Weakest: Old Butterhorn (small
+behind a stone, now marked Weak) and the flying elites, which read
+small on desktop. About an hour of agent time.
 
 ### MV11 The showcase site shows the three together
 
