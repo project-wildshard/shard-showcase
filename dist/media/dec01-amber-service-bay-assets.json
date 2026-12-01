@@ -1,0 +1,27 @@
+{
+  "scope": "Standalone and exact browser reimports; no level transforms, donors or navigation.",
+  "models": [
+    {
+      "file": "wsc-module-065-rain-awning.glb",
+      "size": [
+        4.24879,
+        2.97753,
+        3.10134
+      ],
+      "triangles": 2208,
+      "bytes": 106540,
+      "sha256": "fb709fb9e04d8492869f4e1dacb319a0a439114956ccf5015835bbef22821979"
+    },
+    {
+      "file": "wsc-prop-114-service-placard.glb",
+      "size": [
+        1.066,
+        0.546,
+        0.166
+      ],
+      "triangles": 632,
+      "bytes": 45892,
+      "sha256": "8723cfd6da40a511963afc1b388096b9d5fa28367ecccd8ff6de85d269cae6dd"
+    }
+  ]
+}

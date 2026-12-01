@@ -1,0 +1,373 @@
+{
+  "scope": "Exact open-shed/desk/card GLBs with decorative, off-axis weather cover. Height and sight-ray checks only; no controller, stealth, item, progression, native staging or device QA.",
+  "pins": {
+    "../../public/assets/wildshard-art/e5b-keycard-shed-open.glb": "d45a05124a2ee29d575b884bb76fa37d645580252868ffb6d9ba2974240beb05",
+    "../../public/assets/wildshard-art/wsc-kit-006-foreman-desk.glb": "bcaa8a98a7c2522f7d8553fcd60d70d14582d440ad79855cfedd63ce50ff7ff7",
+    "../../public/assets/wildshard-art/wsc-kit-006-vault-keycard.glb": "53258729cc9e8ec16ea0d7bb08a14c80d9696be1f91374c4fa51e6e9062382cc",
+    "../../public/assets/wildshard-art/wsc-prop-058-shipping-container.glb": "8bd1c2bca075256315a8bf5a76b5da489b3e42fca0def63d06088031695232af",
+    "../../public/assets/wildshard-art/wsc-module-023-corrugated-yard-fence.glb": "7adef24ac76e756865ec8ddc7ab8c054375759334d0861ce93036791f098d020",
+    "../../project/layouts/e5b-keycard-shed-walk.json": "2b9d81d0f643e67cea3faf78a1e8f69439c47af64b20e39ac6c0753d7e309cd3"
+  },
+  "frames": {
+    "arrival-desktop": {
+      "viewport": [
+        1320,
+        800
+      ],
+      "view": "arrival",
+      "hits": [
+        [
+          "Cube032_1",
+          1.233004
+        ],
+        [
+          "Cube032_1",
+          1.231094
+        ],
+        [
+          "Cube032_1",
+          1.244324
+        ],
+        [
+          "Cube032_1",
+          1.248483
+        ],
+        [
+          "Cube032_1",
+          1.250405
+        ],
+        [
+          "Cube032_1",
+          1.25289
+        ]
+      ],
+      "desk": [
+        -0.7,
+        0.2145,
+        -0.46
+      ],
+      "card": [
+        -0.38,
+        1.128,
+        -0.36
+      ],
+      "lane": 759,
+      "clear": 759,
+      "grounded": 759,
+      "sight": 6,
+      "seen": 6,
+      "awningSize": [
+        4.248791,
+        2.97753,
+        3.101342
+      ],
+      "signSize": [
+        1.066,
+        0.546,
+        0.166
+      ],
+      "draws": 220,
+      "triangles": 100094
+    },
+    "arrival-portrait": {
+      "viewport": [
+        402,
+        874
+      ],
+      "view": "arrival",
+      "hits": [
+        [
+          "Cube032_1",
+          1.233004
+        ],
+        [
+          "Cube032_1",
+          1.231094
+        ],
+        [
+          "Cube032_1",
+          1.244324
+        ],
+        [
+          "Cube032_1",
+          1.248483
+        ],
+        [
+          "Cube032_1",
+          1.250405
+        ],
+        [
+          "Cube032_1",
+          1.25289
+        ]
+      ],
+      "desk": [
+        -0.7,
+        0.2145,
+        -0.46
+      ],
+      "card": [
+        -0.38,
+        1.128,
+        -0.36
+      ],
+      "lane": 759,
+      "clear": 759,
+      "grounded": 759,
+      "sight": 6,
+      "seen": 6,
+      "awningSize": [
+        4.248791,
+        2.97753,
+        3.101342
+      ],
+      "signSize": [
+        1.066,
+        0.546,
+        0.166
+      ],
+      "draws": 193,
+      "triangles": 88967
+    },
+    "rain-desktop": {
+      "viewport": [
+        1320,
+        800
+      ],
+      "view": "rain",
+      "hits": [
+        [
+          "Cube032_1",
+          1.233004
+        ],
+        [
+          "Cube032_1",
+          1.231094
+        ],
+        [
+          "Cube032_1",
+          1.244324
+        ],
+        [
+          "Cube032_1",
+          1.248483
+        ],
+        [
+          "Cube032_1",
+          1.250405
+        ],
+        [
+          "Cube032_1",
+          1.25289
+        ]
+      ],
+      "desk": [
+        -0.7,
+        0.2145,
+        -0.46
+      ],
+      "card": [
+        -0.38,
+        1.128,
+        -0.36
+      ],
+      "lane": 759,
+      "clear": 759,
+      "grounded": 759,
+      "sight": 6,
+      "seen": 6,
+      "awningSize": [
+        4.248791,
+        2.97753,
+        3.101342
+      ],
+      "signSize": [
+        1.066,
+        0.546,
+        0.166
+      ],
+      "draws": 219,
+      "triangles": 100072
+    },
+    "rain-portrait": {
+      "viewport": [
+        402,
+        874
+      ],
+      "view": "rain",
+      "hits": [
+        [
+          "Cube032_1",
+          1.233004
+        ],
+        [
+          "Cube032_1",
+          1.231094
+        ],
+        [
+          "Cube032_1",
+          1.244324
+        ],
+        [
+          "Cube032_1",
+          1.248483
+        ],
+        [
+          "Cube032_1",
+          1.250405
+        ],
+        [
+          "Cube032_1",
+          1.25289
+        ]
+      ],
+      "desk": [
+        -0.7,
+        0.2145,
+        -0.46
+      ],
+      "card": [
+        -0.38,
+        1.128,
+        -0.36
+      ],
+      "lane": 759,
+      "clear": 759,
+      "grounded": 759,
+      "sight": 6,
+      "seen": 6,
+      "awningSize": [
+        4.248791,
+        2.97753,
+        3.101342
+      ],
+      "signSize": [
+        1.066,
+        0.546,
+        0.166
+      ],
+      "draws": 191,
+      "triangles": 88509
+    },
+    "desk-desktop": {
+      "viewport": [
+        1320,
+        800
+      ],
+      "view": "desk",
+      "hits": [
+        [
+          "Cube032_1",
+          1.233004
+        ],
+        [
+          "Cube032_1",
+          1.231094
+        ],
+        [
+          "Cube032_1",
+          1.244324
+        ],
+        [
+          "Cube032_1",
+          1.248483
+        ],
+        [
+          "Cube032_1",
+          1.250405
+        ],
+        [
+          "Cube032_1",
+          1.25289
+        ]
+      ],
+      "desk": [
+        -0.7,
+        0.2145,
+        -0.46
+      ],
+      "card": [
+        -0.38,
+        1.128,
+        -0.36
+      ],
+      "lane": 759,
+      "clear": 759,
+      "grounded": 759,
+      "sight": 6,
+      "seen": 6,
+      "awningSize": [
+        4.248791,
+        2.97753,
+        3.101342
+      ],
+      "signSize": [
+        1.066,
+        0.546,
+        0.166
+      ],
+      "draws": 169,
+      "triangles": 87573
+    },
+    "desk-portrait": {
+      "viewport": [
+        402,
+        874
+      ],
+      "view": "desk",
+      "hits": [
+        [
+          "Cube032_1",
+          1.233004
+        ],
+        [
+          "Cube032_1",
+          1.231094
+        ],
+        [
+          "Cube032_1",
+          1.244324
+        ],
+        [
+          "Cube032_1",
+          1.248483
+        ],
+        [
+          "Cube032_1",
+          1.250405
+        ],
+        [
+          "Cube032_1",
+          1.25289
+        ]
+      ],
+      "desk": [
+        -0.7,
+        0.2145,
+        -0.46
+      ],
+      "card": [
+        -0.38,
+        1.128,
+        -0.36
+      ],
+      "lane": 759,
+      "clear": 759,
+      "grounded": 759,
+      "sight": 6,
+      "seen": 6,
+      "awningSize": [
+        4.248791,
+        2.97753,
+        3.101342
+      ],
+      "signSize": [
+        1.066,
+        0.546,
+        0.166
+      ],
+      "draws": 157,
+      "triangles": 85097
+    }
+  }
+}
