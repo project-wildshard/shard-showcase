@@ -1,0 +1,27 @@
+{
+  "scope": "Standalone and exact browser reimports; no level transforms, donors or navigation.",
+  "models": [
+    {
+      "file": "wsc-module-064-queuing-apron.glb",
+      "size": [
+        5.8,
+        0.1855,
+        2.767
+      ],
+      "triangles": 3724,
+      "bytes": 266760,
+      "sha256": "9dfeba4f328bb203889724926811182376547df1dad7816edf5431d3d93f5474"
+    },
+    {
+      "file": "wsc-prop-113-board-rack.glb",
+      "size": [
+        2.79,
+        1.03756,
+        0.69
+      ],
+      "triangles": 1388,
+      "bytes": 76764,
+      "sha256": "7c329363688b584583ba9329172aa1fdede550afee10aec13998ff16d18ce664"
+    }
+  ]
+}
