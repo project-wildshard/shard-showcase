@@ -1,0 +1,27 @@
+{
+  "scope": "Standalone and exact browser reimports; no level transforms, donors or navigation.",
+  "models": [
+    {
+      "file": "wsc-module-067-verdigris-shelter.glb",
+      "size": [
+        6,
+        3.355,
+        3.472
+      ],
+      "triangles": 2284,
+      "bytes": 129380,
+      "sha256": "cd208f59e1b6fba2aeee94e50b69fd0e9fb22bb988dcc87e02edeef6417d3aca"
+    },
+    {
+      "file": "wsc-prop-116-cargo-tally.glb",
+      "size": [
+        1.3,
+        1.768,
+        0.88
+      ],
+      "triangles": 1552,
+      "bytes": 77100,
+      "sha256": "7020bac18e9c0b380bbd8f788f63959f9005f43305e0ce081ef16a1fae630fbc"
+    }
+  ]
+}
