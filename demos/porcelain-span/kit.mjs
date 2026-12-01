@@ -51,7 +51,7 @@ export function house(){
  for(const x of [-3.06,3.06]){
   for(let i=0;i<6;i++)for(let j=0;j<8;j++){
    const z=(j-3.5)*.55+((i%2)-.5)*.12,y=.31+i*.39, t=.345+seed(i*47+j*21)*.075;
-   const part=box(g,stone[(i*7+j*3)%5],x,y,z,t,.377,.531);
+   const part=box(g,stone[Math.floor(seed(i*107+j*19+42)**1.48*5)],x,y,z,t,.377,.531);
    part.rotation.z=(seed(i*41+j*93)-.5)*.030;
   }
   for(const z of [-2.16,0,2.20]){
@@ -62,6 +62,12 @@ export function house(){
   box(g,black,x,2.47,0,.35,.17,4.93);
  }
  skin(g);
+ // Two saddle blocks fit the crown pads; cut face follows the barrel radius.
+ for(const x of [-1.35,1.35]){
+  const poly=[[-.34,.022],[.34,.022],[.34,-.09],[0,-.125],[-.34,-.16]];
+  const stub=extrude(g,iron,poly,.66,.026);stub.position.set(x,4.24,-.78);
+  for(const z of [-.70,-.20])for(const dx of [-.24,.24])capsule(g,seams,[x+dx,4.257,z],[x+dx,4.291,z],.037);
+ }
  for(const d of [-2.38,-1.17,.04,1.24,2.31])arch(g,iron,3.22,1.79,d,.17,.16);
  for(const z of [-2.19,2.17]){
   const a=[[-2.94,.2],[2.94,.2],[2.94,2.56]];
@@ -78,6 +84,9 @@ export function house(){
  for(const x of [-1.13,1.13])box(g,iron,x,1.30,2.52,.14,2.08,.14);
  box(g,black,0,1.30,2.529,.05,2.06,.08);
  for(const x of [-.21,.21])capsule(g,seams,[x,1.02,2.58],[x,1.30,2.58],.03);
+ for(const x of [-.87,.87]){
+  for(const y of [.48,.77,1.48,1.80])capsule(g,iron,[x-.07,y,2.55],[x+.07,y,2.55],.023);
+ }
  for(const x of [-.87,.87])capsule(g,ochre,[x-.12,2.01,2.56],[x+.12,2.01,2.56],.026);
  box(g,deck,0,.139,2.79,2.76,.266,.66);
  box(g,cast,0,.062,3.104,2.84,.12,.45);

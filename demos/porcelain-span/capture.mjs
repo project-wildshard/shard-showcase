@@ -20,7 +20,7 @@ try{
   const m=await page.evaluate(()=>window.porcelainProof());const key=view+'-'+name;
   console.log(key,JSON.stringify(m));assert.equal(m.view,view);assert.equal(m.coverInstances,45);
   assert.ok(m.margins.every(el=>el.min>=2));assert.equal(m.fit.clear,m.fit.total);assert.ok(m.fit.total>=400);
-  assert.deepEqual(m.donorTest,donor.cast_eyes_m);assert.ok(m.height>8&&m.triangles<650000);assert.deepEqual(errors,[]);
+  assert.equal(m.support,6);assert.deepEqual(m.donorTest,donor.cast_eyes_m);assert.ok(m.height>8&&m.triangles<650000);assert.deepEqual(errors,[]);
   await page.screenshot({path:out+'/'+key+'.png'});p.frames[key]={viewport:[w,h],...m};await page.close();
  }
  await writeFile(out+'/proof.json',JSON.stringify(p,null,2)+'\n');

@@ -6,7 +6,7 @@ import {batch,box,mat,mesh,rod,seed} from '../bracken-deck/kit.mjs';
 const V=(...p)=>new T.Vector3(...p),origin=[115.5,76],L=(x,y,z)=>V(x-origin[0],y,z-origin[1]);
 const scene=new T.Scene(),cam=new T.PerspectiveCamera(55,1,.06,210),r=new T.WebGLRenderer({antialias:true});
 r.toneMapping=T.ACESFilmicToneMapping;r.toneMappingExposure=1.16;r.shadowMap.enabled=true;r.shadowMap.type=T.PCFShadowMap;
-document.body.append(r.domElement);scene.fog=new T.FogExp2('#9eafb4',.016);
+document.body.append(r.domElement);scene.fog=new T.FogExp2('#a1aeb1',.018);
 const pm=new T.PMREMGenerator(r),env=new RoomEnvironment();scene.environment=pm.fromScene(env).texture;scene.environmentIntensity=.32;env.dispose();pm.dispose();
 const sky=new Sky();sky.scale.setScalar(155);const U=sky.material.uniforms;U.sunPosition.value.set(-5,2,5);U.turbidity.value=4;U.rayleigh.value=2.5;U.mieCoefficient.value=.008;scene.add(sky);
 scene.add(new T.HemisphereLight('#c4dae6','#86715b',.93));
@@ -18,7 +18,7 @@ const [d,proof,house,crown,panel,small]=await Promise.all([
  load('wsc-module-073-porcelain-switchhouse.glb'),load('wsc-prop-124-insulator-crown.glb'),
  load('../../public/assets/wildshard-art/e6-sight-screen.glb'),load('../../public/assets/wildshard-art/e6-low-cover-return.glb')]);
 function add(o,at,yaw=0){o.position.copy(at);o.rotation.y=yaw;scene.add(o);o.traverse(c=>{if(c.isMesh)c.castShadow=c.receiveShadow=true;});return o}
-add(house,V(0,0,0),-Math.PI/2);add(crown,V(.45,4.235,0),-Math.PI/2);
+add(house,V(0,0,0),-Math.PI/2);add(crown,V(.45,4.253,0),-Math.PI/2);
 const anchor=[];
 for(const [x,z,k,yaw] of d.cover){
  if(k==='sightwall'||k==='half'){
@@ -34,12 +34,12 @@ const ground=mesh(scene,new T.PlaneGeometry(240,218),new T.MeshStandardMaterial(
 const wall=mat('#6a6b60',.96),cap=mat('#887e69'),dark=mat('#4b5351',.88,.25),stripe=mat('#8f774a',.82), pavement=mat('#918778');
 const ws=x=>x-origin[0],zs=z=>z-origin[1];
 const rubble=['#727268','#8a7f6b','#978f76','#666657'].map(c=>mat(c,.96));
-for(const [z0,z1] of [[9,58],[74,121]]){
+for(const [z0,z1] of [[d.yard.z0,d.yard.gates.west[0]],[d.yard.gates.west[1],d.yard.z1]]){
  for(let j=0;j<Math.ceil((z1-z0)/3.9);j++){
   const a=z0+j*3.9,b=Math.min(z1,a+3.9);if(b-a<.4)continue;
-  box(terrain,wall,ws(122),1.40,zs((a+b)/2),.60,2.80,b-a-.035);
-  box(terrain,cap,ws(122),2.84,zs((a+b)/2),.80,.16,b-a-.025);
-  if(j%2===0){box(terrain,dark,ws(121.77),1.52,zs(a+.32),.44,3.04,.36);box(terrain,stripe,ws(121.525),2.42,zs(a+.32),.04,.13,.29)}
+  box(terrain,wall,ws(d.yard.westWallX),1.40,zs((a+b)/2),.60,2.80,b-a-.035);
+  box(terrain,cap,ws(d.yard.westWallX),2.84,zs((a+b)/2),.80,.16,b-a-.025);
+  if(j%2===0){box(terrain,dark,ws(d.yard.westWallX-.23),1.52,zs(a+.32),.44,3.04,.36);box(terrain,stripe,ws(d.yard.westWallX-.475),2.42,zs(a+.32),.04,.13,.29)}
  }
 }
 for(const [a,b] of [[8,54],[70,100],[116,122]]){
@@ -56,10 +56,21 @@ for(let j=0;j<15;j++)for(let i=0;i<3;i++){
  if(j>3&&seed(i*62+j*17)>.83)continue;
  const o=box(extras,i%2?pavement:cap,x,.027,z,.52,.054,.69);o.rotation.y=(seed(i*17+j*9)-.5)*.092;
 }
-for(let i=0;i<24;i++){
- const z=-92+seed(i*89+10)*202;
- const o=mesh(extras,new T.IcosahedronGeometry(1,2),rubble[i%4],24+seed(i*31)*43,-3.5,z);
- o.scale.set(5+seed(i*33)*19,7+seed(i*61)*13,9+seed(i*73)*21);
+// Distant terrain only; keep the insulator profile against the sky.
+for(let i=0;i<22;i++){
+ const z=-117+seed(i*89+10)*225;
+ const o=mesh(extras,new T.IcosahedronGeometry(1,3),rubble[i%4],46+seed(i*31)*43,-6,z);
+ o.scale.set(10+seed(i*33)*19,7+seed(i*61)*11,12+seed(i*73)*21);
+}
+for(const [z,h] of [[-36,5.2],[33,5.8],[46,4.15],[-60,4.1]]){
+ const x=11.8+(z%4)*.19;
+ box(terrain,dark,x,h*.51,z,1.5,h,1.47);
+ box(terrain,cap,x,h+.09,z,1.97,.26,1.93);
+}
+for(let i=0;i<148;i++){
+ const z=seed(i*87)*44-21,x=-4.3-seed(i*61)*16;
+ if(Math.abs(z)<1.55)continue;
+ const g=mesh(extras,new T.IcosahedronGeometry(.032+seed(i*17)*.11,0),rubble[i%4],x,.013,z);g.scale.set(1.5,.24,.9);
 }
 scene.add(batch(terrain),batch(extras));
 scene.updateMatrixWorld(true);
@@ -70,7 +81,7 @@ const clearance=(x,z)=>Math.hypot(Math.max(mnx-x,0,x-mxx),Math.max(mnz-z,0,z-mxz
 const type=(k,items,radius)=>({kind:k,count:items.length,min:+Math.min(...items.map(p=>clearance(...p)-radius(p))).toFixed(3)});
 const keep=d.quests.filter(q=>q[0]<122),margins=[type('pack-floors',d.packs,()=>8),type('cover-bounds',d.cover,p=>p[2]==='sightwall'?6.1:3.2),type('chests',d.chests,()=>2),type('crates',d.crates,()=>2),type('quests',keep,()=>2)];
 const ray=new T.Raycaster(),fit={total:0,clear:0};
-for(const [a,b] of [[d.entry,[34,30]],[[34,14],[108,16]],[[66,111],[62,122]],[[108,110],[108,122]],[[107,65],[122,66]],...d.packs.slice(1).map((p,i)=>[d.packs[i],p])]){
+for(const [a,b] of [[d.entry,[34,30]],[[34,14],[108,16]],[[66,111],[62,122]],[[108,110],[108,122]],[[107,65],[d.yard.westWallX,66]],...d.packs.slice(1).map((p,i)=>[d.packs[i],p])]){
  const len=Math.hypot(b[0]-a[0],b[1]-a[1]),sx=(b[1]-a[1])/len,sz=(a[0]-b[0])/len;
  for(const offset of [-1.2,-.6,0,.6,1.2])for(const h of [.15,1.1,1.75,2.3,3.1]){
   ray.set(L(a[0]+offset*sx,h,a[1]+offset*sz),V((b[0]-a[0])/len,0,(b[1]-a[1])/len));ray.far=len;fit.total++;
@@ -79,6 +90,12 @@ for(const [a,b] of [[d.entry,[34,30]],[[34,14],[108,16]],[[66,111],[62,122]],[[1
 }
 const screen=anchor.find(a=>a.k==='sightwall'&&a.pos[0]===proof.sightwall.xz[0]&&Math.abs(a.pos[1]-proof.sightwall.xz[1])<1e-4);
 const low=anchor.find(a=>a.k==='half'&&Math.abs(a.pos[0]-proof.half.xz[0])<1e-4&&Math.abs(a.pos[1]-proof.half.xz[1])<1e-4);
+let support=0;
+for(const z of [-1.35,1.35])for(const x of [.29,.45,.60]){
+ ray.set(V(x,4.63,z),V(0,-1,0));ray.far=1;
+ const base=ray.intersectObject(house,true)[0]?.point.y;
+ if(base>=4.24&&base<=4.31)support++;
+}
 const donorTest={};for(const y of [.85,1.7,3.1]){
  donorTest[y]=[screen,low].map((a)=>{
   // Sweep the long face only, with start and direction transformed by the donor.
@@ -95,11 +112,11 @@ function show(){
  const poses={
   approach:[phone?[-15.8,3.62,12]:[-19,4.35,14],[.1,4.31,0]],
   parapet:[phone?[-9.7,7.2,-10.9]:[-12.9,8.45,-12.8],[.35,4.42,-.1]],
-  ceramic:[phone?[-5.9,6.62,3.55]:[-5.9,6.76,3.80],[.16,6.57,-.03]],
+  ceramic:[phone?[-7.2,6.85,4.05]:[-6.4,6.96,3.60],[.18,6.88,-.03]],
  };
  const [from,to]=poses[v];cam.position.set(...from);cam.lookAt(...to);cam.fov=phone?64:52;cam.aspect=innerWidth/innerHeight;cam.updateProjectionMatrix();
  sky.position.copy(cam.position);r.setSize(innerWidth,innerHeight);r.render(scene,cam);
 }
 show();window.addEventListener('resize',show);
-window.porcelainProof=()=>({view:v,origin,bounds:[mnx,mnz,mxx,mxz],height:bbox.max.y,margins,fit,donorTest,coverInstances:anchor.length,screen:screen.pos,low:low.pos,draws:r.info.render.calls,triangles:r.info.render.triangles});
+window.porcelainProof=()=>({view:v,origin,bounds:[mnx,mnz,mxx,mxz],height:bbox.max.y,margins,fit,support,donorTest,coverInstances:anchor.length,screen:screen.pos,low:low.pos,draws:r.info.render.calls,triangles:r.info.render.triangles});
 document.documentElement.dataset.porcelain='ready';
