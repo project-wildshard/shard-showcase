@@ -1,0 +1,27 @@
+{
+  "scope": "Standalone and exact browser reimports; no level transforms, donors or navigation.",
+  "models": [
+    {
+      "file": "wsc-prop-135-glintline-entry-marker.glb",
+      "size": [
+        3.422,
+        2.73,
+        0.43499
+      ],
+      "triangles": 2262,
+      "bytes": 207512,
+      "sha256": "4ed6cf2cd67aaed79f6b32cc83addceec5dcee3731d90c4fd556af815ab04c20"
+    },
+    {
+      "file": "wsc-prop-136-glintline-board-rack.glb",
+      "size": [
+        2.33,
+        1.15438,
+        0.664
+      ],
+      "triangles": 1280,
+      "bytes": 71660,
+      "sha256": "351d58f1ea39a9ab1c6577b7c8b718fde52b9499202a3daa8f52ffd8f2ebc540"
+    }
+  ]
+}
