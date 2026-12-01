@@ -1,0 +1,27 @@
+{
+  "scope": "Standalone and exact browser reimports; no level transforms, donors or navigation.",
+  "models": [
+    {
+      "file": "wsc-prop-117-cinder-rowan.glb",
+      "size": [
+        3.82132,
+        4.28152,
+        3.82381
+      ],
+      "triangles": 21816,
+      "bytes": 659156,
+      "sha256": "0640fb95dcada5278580aa8d66eb5bff48b2a61d21573a009ad613fa7aaae994"
+    },
+    {
+      "file": "wsc-prop-117-cinder-rowan-far.glb",
+      "size": [
+        4.10985,
+        4.11973,
+        3.78433
+      ],
+      "triangles": 2916,
+      "bytes": 143192,
+      "sha256": "7c8ff8d790704b3b84fbebdf99e0377f97b1116f91cfc3de17f547cd05b05b5e"
+    }
+  ]
+}
