@@ -1,0 +1,27 @@
+{
+  "scope": "Standalone and exact browser reimports; no level transforms, donors or navigation.",
+  "models": [
+    {
+      "file": "wsc-prop-121-broadside-press.glb",
+      "size": [
+        1.94,
+        2.40852,
+        0.986
+      ],
+      "triangles": 2914,
+      "bytes": 115928,
+      "sha256": "0c749c169c0939b5da5e573eae0663cc6521eef9f1adc17a94b5e72d57fce1e5"
+    },
+    {
+      "file": "wsc-module-071-broadside-rack.glb",
+      "size": [
+        2.259,
+        2.364,
+        0.93
+      ],
+      "triangles": 1376,
+      "bytes": 88924,
+      "sha256": "e4081d6e6625364f53d56f75f7fdbfbe129bc65d16c62d316611be2e5cc831eb"
+    }
+  ]
+}
