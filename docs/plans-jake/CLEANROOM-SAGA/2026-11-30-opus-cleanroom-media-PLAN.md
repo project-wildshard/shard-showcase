@@ -170,6 +170,7 @@ Each row's full brief is in its section below.
 | CM11 | The kit's Vite config redirects tmp | done `9620fdb`              |
 | CM12 | Brasscap's interim frames leave the site | open: after CM9 is pinned |
 | CM13 | A 45 s hype cut of all nine rooms       | done `0de454d`, `ba55cf9` |
+| CM14 | Recut the hype trailer with Brasscap footage | open: after CM9's trailer |
 
 ### Run 2: CM3–CM7 (Jake's go, 2026-11-30)
 
@@ -511,3 +512,20 @@ holds it, since no room may know this repo.
 Done when: the script renders a 45.0 s 1920x1080 H.264 + AAC mp4 with
 all nine rooms in it, Jake has it on an artifact opened in Chrome,
 and the script is on main.
+
+### CM14 Recut the hype trailer with Brasscap's own footage
+
+Jake, 2026-12-01 12:17 Cancún (asks 12-01 row 10): *"hey the brasscap
+videos are still in progress ? so that's why there's just stills ?"*
+and *"we need to recut the trailer when brasscap clips are done ?"*
+
+CM13's cut shows Brasscap only as golden stills, because CM9 had not
+shot its trailer yet. When `brasscap-clean-room/docs/media/trailer/
+brasscap-30s.mp4` lands, pick its best vista, a thing to do plus a
+fight (3 s), and its boss for the finale flash from a half-second
+sheet, put them in `src/scripts/hype-trailer/cut.mjs` in place of the
+three still panels (and the grid's drawn card with its own title card),
+re-render, review every shot and republish the artifact.
+
+Done when: the cut has no Brasscap stills, Brasscap's own sound is in
+its slot, the script is on main and the artifact plays the new cut.
