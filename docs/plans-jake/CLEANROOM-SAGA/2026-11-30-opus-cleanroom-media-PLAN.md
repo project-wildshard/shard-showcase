@@ -166,7 +166,7 @@ Each row's full brief is in its section below.
 | CM8  | Mossgate                            | done `6fc90cb`–`3fa7f64`    |
 | CM9  | Brasscap                            | held: Fable still building  |
 | CM10 | The index, one line per landed room | open: grows with each room  |
-| CM11 | The kit's Vite config redirects tmp | open: repo-kit check red   |
+| CM11 | The kit's Vite config redirects tmp | done `9620fdb`              |
 
 ### Run 2: CM3–CM7 (Jake's go, 2026-11-30)
 
@@ -432,15 +432,7 @@ room is listed and every link resolves.
 
 ### CM11 The kit's Vite config redirects tmp
 
-Found 2026-11-30 by meta PLANS-BY-PERSON PP11. CM1 added
-`support/media/kit/trailer/vite.audio.config.ts`, a Vite config that
-does not call `viteTmpRoot()`. repo-kit's `pnpm check` scans every
-org checkout's Vite configs
-(`test/tooling/vite-tmp-coverage.test.mjs`), so every repo-kit push
-fails two tests on it. Fix: import `viteTmpRoot` from the kit's
-`vite-tmp.mjs` and call it first in plugins, or move the config out
-of the scanned tree. Done when that repo-kit test passes with this
-checkout beside it.
+**Done** 2026-11-30, `9620fdb`. Receipts in its commit body.
 
 ## Seams
 
