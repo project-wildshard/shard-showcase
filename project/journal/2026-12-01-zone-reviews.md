@@ -92,3 +92,10 @@ passes. The index has its line, so every room is in it. I meant to
 archive the plan, but the media agent had added CM12 (the site's
 interim Brasscap frames) and CM14 (the hype trailer recut), both
 waiting on this lane, so the plan stays live until they land.
+
+## Brasscap review started (ZR12)
+
+Brasscap now meets ZR12: its NEXT.md plays to the Silver Queen and
+its media library landed. The room was idle and level at `6bb9a5f`,
+so the Opus reviewer (port 5340) and the Codex lane (5341) started on
+it blind; the merge follows.

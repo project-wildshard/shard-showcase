@@ -8,8 +8,12 @@
 > completion"*. ZR1 to ZR5 are done (2026-12-01): all 12 zones have
 > an Opus review, a Codex review and an Opus merge, and the board's
 > heatmap is published (ZR10, first version:
-> https://claude.ai/artifact/AVcxtEdv2KaU95gMEZ8VYD). Open: ZR6, then
-> the catalogue (ZR7) and briefs (ZR8), which wait on Jake's go.
+> https://claude.ai/artifact/AVcxtEdv2KaU95gMEZ8VYD). Cratefall's
+> review is in its room (`docs/REVIEW-R1.md`, `7b216f4`). ZR12
+> (Brasscap) is running since 2026-12-01: its `NEXT.md` plays to the
+> Silver Queen and its media landed, so the triple reviews `6bb9a5f`.
+> Open: ZR6, then the catalogue (ZR7) and briefs (ZR8), which wait on
+> Jake's go.
 > Ask: A28.
 
 Saga: [cleanroom saga](2026-11-26-opus-cleanroom-saga-master-PLAN.md),
