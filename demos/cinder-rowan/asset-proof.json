@@ -4,24 +4,24 @@
     {
       "file": "wsc-prop-117-cinder-rowan.glb",
       "size": [
-        3.82094,
-        4.28031,
-        3.82495
+        3.82132,
+        4.28152,
+        3.82381
       ],
-      "triangles": 19944,
-      "bytes": 602988,
-      "sha256": "f77afbce2e22105b65dd72f03f1b04621f564733aa90f25ba3b527519ad2f65d"
+      "triangles": 21816,
+      "bytes": 659156,
+      "sha256": "0640fb95dcada5278580aa8d66eb5bff48b2a61d21573a009ad613fa7aaae994"
     },
     {
       "file": "wsc-prop-117-cinder-rowan-far.glb",
       "size": [
-        4.11081,
-        4.11758,
-        3.7864
+        4.10985,
+        4.11973,
+        3.78433
       ],
-      "triangles": 2412,
-      "bytes": 128080,
-      "sha256": "18959abd1ce3d0fe81fba51262d0c926eadeb5573285b8cd18e06463d281fd69"
+      "triangles": 2916,
+      "bytes": 143192,
+      "sha256": "7c8ff8d790704b3b84fbebdf99e0377f97b1116f91cfc3de17f547cd05b05b5e"
     }
   ]
 }

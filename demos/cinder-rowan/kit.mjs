@@ -22,10 +22,10 @@ function taper(g,points,r0,r1,n){
 function leaf(g,p,dir,len,w,m,roll){
  const d=dir.clone().normalize(),s=d.clone().cross(V(0,1,0)).normalize().applyAxisAngle(d,roll);
  const up=s.clone().cross(d).normalize(), pts=[];
- for(const [a,b,c] of [[0,0,0],[.37,-.48,.05],[.64,-.39,-.10],[1,0,-.16],[.64,.39,-.10],[.37,.48,.05],[.45,0,.17]]){
+ for(const [a,b,c] of [[0,0,0],[.20,-.30,.07],[.39,-.48,.05],[.62,-.40,-.07],[.81,-.22,-.15],[1,0,-.15],[.81,.23,-.12],[.61,.42,-.06],[.37,.49,.04],[.17,.29,.05],[.46,0,.25]]){
   pts.push(...p.clone().addScaledVector(d,a*len).addScaledVector(s,b*w).addScaledVector(up,c*w));
  }
- const geo=new T.BufferGeometry().setAttribute('position',new T.Float32BufferAttribute(pts,3));geo.setIndex([0,1,6,1,2,6,2,3,6,3,4,6,4,5,6,5,0,6]);geo.computeVertexNormals();mesh(g,geo,m);
+ const geo=new T.BufferGeometry().setAttribute('position',new T.Float32BufferAttribute(pts,3));geo.setIndex(Array.from({length:10},(_,i)=>[i,(i+1)%10,10]).flat());geo.computeVertexNormals();mesh(g,geo,m);
 }
 const twigs=[
  [[.08,1.03,-.03],[-.23,1.43,-.27],[-.45,1.69,-.69],[-.15,2.12,-.91]],
@@ -54,15 +54,15 @@ export function rowan(far=false){
    for(let k=1;k<=(far?3:6);k++)for(const side of [-1,1]){
     const frac=k/(far?4:7),q=p.clone().lerp(e,frac);
     const n=axis.clone().multiplyScalar(.51).addScaledVector(ort,side).addScaledVector(V(0,1,0),.28*(seed(id+k*11)-.6));
-    leaf(g,q,n,(far?.34:.23)+(1-frac)*(far?.31:.20),(far?.21:.109)+seed(id+k)*.066,petals[(i+2*j+k)%6],(seed(id+9*k)-.5)*.94);
+    leaf(g,q,n,(far?.34:.23)+(1-frac)*(far?.31:.20),(far?.23:.145)+seed(id+k)*.092,petals[(i+2*j+k)%6],(seed(id+9*k)-.5)*.94);
    }
    leaf(g,e,axis,far?.45:.31,far?.25:.14,petals[(i+j+2)%6],.21);
    if(j%2===0){
     const q=e.clone().lerp(p,.14);q.y-=.09;
     if(!far)rod(g,scar,e.toArray(),q.toArray(),.008,.004,5);
     for(let k=0;k<(far?3:10);k++){
-     const t=k*2.39996,r=(far?.12:.11)*Math.sqrt(k/(far?2:9));
-     mesh(g,new T.IcosahedronGeometry(far?.060:.043+seed(id+k*5)*.011,far?0:1),fruit[(k+j)%3],q.x+Math.cos(t)*r,q.y-.021*k,q.z+Math.sin(t)*r);
+     const t=k*2.39996,r=(far?.094:.086)*Math.sqrt(k/(far?2:9));
+     mesh(g,new T.IcosahedronGeometry(far?.043:.025+seed(id+k*5)*.011,far?0:1),fruit[(k+j)%3],q.x+Math.cos(t)*r,q.y-.015*k,q.z+Math.sin(t)*r);
     }
    }
   }
