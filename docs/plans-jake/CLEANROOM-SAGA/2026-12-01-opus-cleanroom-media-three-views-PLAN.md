@@ -261,3 +261,11 @@ Jake's picks, 2026-12-01 (question tool):
 - **Goldens:** no HUD, in all three views.
 - **Lanes:** two at a time, like CM's Run 2.
 - **Go:** given in chat, 2026-12-01 (quoted in the State line).
+- **Pine Hollow's three uncommitted zone stills** (`greyjaw-den`,
+  `the-foundry`, `whisper-landing`, 2464x1328, in the MacBook clone):
+  MV5 re-shoots over them in all three views (question tool,
+  2026-12-01).
+- **Where:** every capture runs on the MacBook, in the clones under
+  `~/projects/game-demos/`; the mini only fast-forwards after a push
+  (Jake, 2026-12-01: *"i expected all the media capturing to happen
+  here on macbook"*).
