@@ -54,3 +54,8 @@ Dragon says SIGNAL DUNES.
 
 The board was previewed with nine zones: it needed a charset, wider
 zone headers, and a best marker only where one zone is best alone.
+
+Pine Hollow (engine) merged at 4.59 (Opus 4.47, Codex 5.11). Its main
+quest is fine; staging reverts every flag the page sets, likely a
+shell and cook engine mismatch. Its zone card reads "Nalati
+Grasslands": the staging zone cards are crossed for three zones.
