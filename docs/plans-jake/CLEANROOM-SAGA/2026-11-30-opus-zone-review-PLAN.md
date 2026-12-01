@@ -77,8 +77,27 @@ evidence or `?`.
 
 ## Rows
 
-Codex lanes (GPT 6.2 sol, at most 5 at once) play and score. The
-Opus coordinator writes the catalogue and the briefs (D41).
+**Two blind authors, then a merger (D42).** Every review and every
+brief is made twice, independently, then merged by a third:
+
+1. an **Opus 5.5 subagent** (high effort) does the full work alone;
+2. a **Codex GPT 6.2 sol lane** (high effort) does the same work
+   alone;
+3. a third, separate **Opus 5.5 subagent** (high effort) merges the
+   two into one.
+
+Each is a clean room: a fresh context with only the rubric, the
+sources and the zone. A reviewer never sees the other reviewer's
+work, other zones' reviews or this plan's history. The merger reads
+both drafts and the rubric; where the two differ by 3 or more on a
+criterion, it checks the evidence itself before it settles the score.
+At most 5 Codex lanes and 5 Opus subagents run at once. The Opus
+coordinator (this session) only briefs agents, rolls up the
+catalogue and keeps the board.
+
+Files: `support/zone-review/<side>-<slug>/opus.md`, `codex.md` and the
+merged `REVIEW.md`; briefs as `support/zone-review/briefs/<room>-r1/`
+`opus.md`, `codex.md` and the merged `BRIEF.md`.
 
 **Part 1: review**
 
@@ -89,15 +108,16 @@ Opus coordinator writes the catalogue and the briefs (D41).
   command that serves it and one that plays it to the boss. Done when
   each line has run once and its output is noted in
   `support/zone-review/LAUNCH.md`.
-- [ ] **ZR3 Calibrate.** Two lanes score Cratefall blind. Done when
-  every criterion where they differ by 3 or more (out of 10) has a
-  sharper anchor in RUBRIC.md, and the lane's time is noted (over an
-  hour splits ZR4 and ZR5 by category).
-- [ ] **ZR4 Review the four Wildshard zones,** one lane each, as a
-  source only (D41). Done when four review files exist here, each
+- [ ] **ZR3 Pilot on Cratefall.** The full triple (Opus review,
+  Codex review, Opus merge) on Cratefall first. Done when the merged
+  review exists, every criterion where the two differ by 3 or more
+  has a sharper anchor in RUBRIC.md, and each agent's time is noted
+  (over an hour splits ZR4 and ZR5 by category).
+- [ ] **ZR4 Review the four Wildshard zones,** a triple each, as a
+  source only (D41). Done when four merged reviews exist here, each
   pinned to a SHA, every score with evidence or `?`.
-- [ ] **ZR5 Review the eight clean rooms,** one lane each. Done when
-  eight review files exist, same bar.
+- [ ] **ZR5 Review the eight clean rooms,** a triple each. Done when
+  eight merged reviews exist, same bar.
 - [ ] **ZR6 Paired comparisons.** Pine Hollow, Driftwood, Nalati and
   Nine Dragon, Wildshard against clean room. Done when each pair has
   one page: where each side wins, criterion by criterion.
@@ -110,8 +130,10 @@ Opus coordinator writes the catalogue and the briefs (D41).
   the outside bar from Jake's references where none is good; and an
   "engine candidate" tag on techniques the engine should own one day.
   Done when every criterion has an entry.
-- [ ] **ZR8 Round-1 briefs.** One per clean room,
-  `support/zone-review/briefs/<room>-r1.md`: a fix-first list (P
+- [ ] **ZR8 Round-1 briefs.** One per clean room, by a triple: an
+  Opus and a Codex brief written blind from the room's merged review
+  and the catalogue, merged by a third Opus into
+  `support/zone-review/briefs/<room>-r1/BRIEF.md`: a fix-first list (P
   scored 0–2, broken mechanics), then the five borrows that most lift
   its weakest categories toward 7. Content borrows the shape and
   amount, never the content. Words and media only, no code paths.
@@ -125,10 +147,11 @@ Opus coordinator writes the catalogue and the briefs (D41).
   catalogue; links to the briefs. Done when it is published and
   linked from this plan.
 - [ ] **ZR11 Re-review after each Fable run.** Jake runs the rooms
-  weakest first. When a room's run ends, one lane re-reviews all 56
+  weakest first. When a room's run ends, a new triple re-reviews all 56
   criteria at the new SHA, and the board is re-published. Done when
   every room has a round-1 re-review.
-- [ ] **ZR12 Brasscap.** Reviewed, briefed and dropped the same way
+- [ ] **ZR12 Brasscap.** Reviewed, briefed (each by a triple) and
+  dropped the same way
   when its `NEXT.md` says it plays to its boss. Done when it has a
   review, a brief and a place on the board.
 

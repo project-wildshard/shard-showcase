@@ -53,3 +53,9 @@ He went against my recommendation four times: full re-reviews rather
 than touched rows, words-only briefs that Fable may still look past,
 weakest rooms first, and a paragraph per score rather than a line. All
 four cost more and buy depth. D41 holds it; ZR7-ZR12 are the new rows.
+
+Jake then made every review and every brief a triple: an Opus 5.5 and
+a Codex 6.2 sol draft, each blind in a fresh context, merged by a third
+Opus. Two models disagreeing is now the calibration, so the Cratefall
+step became a pilot of the triple. Where the drafts differ by 3 or more,
+the merger checks the evidence itself instead of averaging. D42.

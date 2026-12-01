@@ -124,4 +124,17 @@ the shard itself.
     re-review; the board is one artifact, re-published each round;
   - Codex lanes play and score; the Opus coordinator writes the
     catalogue and the briefs, and tags "engine candidate" techniques
-    for phase 3.
+    for phase 3. (Authors superseded by D42.)
+- **D42**: 2026-11-30: every zone review and every brief is made
+  twice, blind, then merged. Jake: *"We need one independent cleanroom
+  review from an Opus 5.5 high subagent. We need one independent
+  cleanroom review from a Codex 6.2 Sol high lane. Then those two
+  reviews must be merged by another third indepdenent cleanroom opus
+  5.5 high subagent who's job it is to coalese and merge the
+  reviews."* The same for briefs: *"an opus & and a codex write a
+  cleanroom brief on how to improve the thing. Then a seperate third
+  opus merges those two briefs into one brief"*. It covers the four
+  Wildshard zones and the eight clean rooms. Clean room here means a
+  fresh context per agent: no agent sees the other draft, and only
+  the merger reads both. Supersedes D41's "Codex lanes play and
+  score; the Opus coordinator writes the briefs".

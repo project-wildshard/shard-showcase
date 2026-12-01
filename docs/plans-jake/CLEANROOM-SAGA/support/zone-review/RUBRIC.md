@@ -223,7 +223,10 @@ placeholder / no broken stuff"*.
 
 ## What a review hands back
 
-One file per zone, `support/zone-review/<side>-<slug>.md`:
+Each zone is reviewed twice, blind, by an Opus 5.5 subagent and a
+Codex GPT 6.2 sol lane, both at high effort; a third Opus subagent
+merges the two into `support/zone-review/<side>-<slug>/REVIEW.md`
+(D42). Each draft, and the merge, holds:
 
 - the room's SHA, idle and level with origin when the lane started;
 - the score table, all 56 criteria. Beside every score: a short
@@ -238,6 +241,10 @@ One file per zone, `support/zone-review/<side>-<slug>.md`:
   mechanic;
 - a one-paragraph verdict: is it a fun MMO zone at the bar, and what
   stops it.
+
+The merge adds, for every criterion where the drafts differ by 3 or
+more, which score it kept and why, after checking the evidence
+itself.
 
 ## How a zone is reviewed
 
