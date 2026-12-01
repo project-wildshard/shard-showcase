@@ -1,0 +1,3 @@
+# Kestrel Eave
+World art for the W7b zip-house, with an original swept copper-scale shelter and a kestrel-shaped wind marker as editable Three.js sources and standalone GLBs. No change to the native ride or route.
+To rebuild the retained context, run `blender -b -t 6 --python-exit-code 1 --python scripts/blender/west-zip/build.py -- --output /tmp/kestrel-w08`, then `blender -b /tmp/kestrel-w08/west-zip-route-editable.blend -t 6 --python-exit-code 1 --python demos/kestrel-eave/context.py -- demos/kestrel-eave/w08-context.glb`. Keep that scene cache out of Git. Then use the standard local Three.js server and `node bake.mjs URL`, `node capture.mjs URL OUT` from this directory.
