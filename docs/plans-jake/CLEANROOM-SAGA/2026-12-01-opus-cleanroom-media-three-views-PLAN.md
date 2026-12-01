@@ -2,7 +2,10 @@
 
 > Written by: Claude
 
-> **State:** ready for review, 2026-12-01. Ask: A30.
+> **State:** in progress, 2026-12-01. Jake: *"hey brasscap media is
+> ready right ?"*, *"so that means you can use a subagent to run the
+> media in 3 viewports plan to completion ?"*. MV1 is building (one
+> Opus lane), then the rooms two at a time, then MV11. Ask: A30.
 
 Saga: [cleanroom saga](2026-11-26-opus-cleanroom-saga-master-PLAN.md),
 phase 1. It follows the
@@ -76,7 +79,7 @@ Read in this order:
 | MV7  | Driftwood                                   | open, after MV1 |
 | MV8  | Mossgate                                    | open, after MV1 |
 | MV9  | Cratefall (the Showcase room)               | open, after MV1 |
-| MV10 | Brasscap                                    | after CM9 lands |
+| MV10 | Brasscap                                    | open, after MV1 |
 | MV11 | The showcase site shows the three together  | open, after MV2 |
 
 ### MV1 The kit shoots, checks and shows three views (here)
@@ -149,7 +152,7 @@ the mini). In the room:
 | MV7  | Driftwood    | undersea stills need wide lenses as well      |
 | MV8  | Mossgate     | desktop riding and gliding: shoot or `single` |
 | MV9  | Cratefall    | its own pre-kit tooling: port the 3 changes   |
-| MV10 | Brasscap     | waits for CM9 to land, then shoots all three  |
+| MV10 | Brasscap     | CM9 landed at `6bb9a5f`; shoot from there     |
 
 MV9 is the odd one: Cratefall's `tools/media/` came before the kit,
 so the lane ports MV1's three changes into its `lib.js`, shoot and
@@ -192,8 +195,8 @@ a three-take shot.
 - **Owns:** `support/media/kit/`, `PARITY.md`, `lane-brief.md` and the
   index here. In each room, `tools/media/` and the still sections of
   `docs/media/`. Clips and trailers are untouched.
-- **CM9 (Brasscap):** a CM lane is shooting Brasscap with the old kit.
-  MV10 starts only after CM9 lands, so the two never shoot one room.
+- **CM9 (Brasscap):** landed at `6bb9a5f` and the CM plan is archived,
+  so MV10 is free to start once MV1 is done.
   CM13 (the hype cut) uses trailers only, so it is not affected.
 - **Jake's Fable sessions** own the rest of every room. As in CM, a
   lane never runs while a session is active in its room.
@@ -231,5 +234,4 @@ Jake's picks, 2026-12-01 (question tool):
 
 - **Goldens:** no HUD, in all three views.
 - **Lanes:** two at a time, like CM's Run 2.
-- **Go:** not yet. Jake: hold for review. The plan stays `ready for
-  review` until he gives it.
+- **Go:** given in chat, 2026-12-01 (quoted in the State line).
