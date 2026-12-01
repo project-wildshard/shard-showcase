@@ -60,7 +60,7 @@ function fabric(g,m,cols,rows,surface){
 const wave=(u,v,seed)=>Math.sin(u*Math.PI*8+seed+v*3)*.009+Math.sin(u*Math.PI*3.6-v*4+seed)*.007;
 function turned(g,y,z,x,w,r,i){
  // Cylinder surface uses continuous axial artwork; inset spiral represents successive fabric layers.
- fabric(g,mats[i],20,46,(u,v)=>{
+ fabric(g,mats[i],16,38,(u,v)=>{
    const a=v*Math.PI*2,rr=r*(1+.022*Math.sin(u*19+a*3)+.015*Math.cos(a*7));
    return [x+(u-.5)*w+.002*Math.sin(a*4),y+rr*Math.cos(a),z+rr*Math.sin(a)];
  });
@@ -73,7 +73,7 @@ function turned(g,y,z,x,w,r,i){
    const theta=n/120*Math.PI*12,rr=r*(.18+n/120*.745);
    pts.push(new T.Vector3(edge+sign*.003,y+rr*Math.cos(theta),z+rr*Math.sin(theta)));
   }
-  mesh(g,new T.TubeGeometry(new T.CatmullRomCurve3(pts),120,.00085,4,false),fib[i]);
+  mesh(g,new T.TubeGeometry(new T.CatmullRomCurve3(pts),80,.00085,3,false),fib[i]);
   rod(g,pale,[edge,y,z],[edge+sign*.023,y,z],r*.224,r*.22,14);
   rod(g,bronze,[edge+sign*.02,y,z],[edge+sign*.033,y,z],r*.24,r*.21,14);
  }
@@ -92,9 +92,9 @@ export function bolts(){
  for(const t of rolls)turned(g,...t);
  for(const [x0,w,y,z,i,l] of [[-.18,.762,.13,.005,0,.285],[-.20,.764,.174,-.142,1,.235],[-.18,.739,.273,-.17,3,.19]]){
   const s=(u,v)=>[x0+(u-.5)*w+.011*Math.sin(v*3+u*7)*v,y+.061*Math.cos(v*1.75)-.082*v+wave(u,v,i)*v,z+.008+(l*v)-.018*v*v+wave(u,v,i)*v];
-  fabric(g,mats[i],36,22,s);
+  fabric(g,mats[i],29,18,s);
   for(let k=0;k<38;k++){
-   const a=s(k/37,1),b=[a[0]+(seed(k*41+i)-.5)*.007,a[1]-.018-seed(i*179+k)*.017,a[2]+.007+seed(k*17+i)*.006];
+   const a=s(k/37,1),b=[a[0]+(seed(k*41+i)-.5)*.007,Math.max(.004,a[1]-.018-seed(i*179+k)*.017),a[2]+.007+seed(k*17+i)*.006];
    rod(g,fib[i],a,b,.0019,.00085,4);
   }
  }

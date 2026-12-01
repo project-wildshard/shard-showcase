@@ -7,6 +7,8 @@ import {makeStreetGround,makeWorkshopBay,makePostern,street} from './street-kit.
 const query=new URLSearchParams(location.search);
 const still=query.has('t') ? Number(query.get('t')) : null;
 const streetView=query.get('view')==='street';
+const textile=query.get('textile');
+const textileView=!streetView&&['court','counter','weave'].includes(textile);
 const r=new T.WebGLRenderer({antialias:true,powerPreference:'high-performance'});
 r.setPixelRatio(Math.min(1.5,devicePixelRatio));
 r.toneMapping=T.ACESFilmicToneMapping; r.toneMappingExposure=1.05;
@@ -51,7 +53,15 @@ const target=new T.Vector3();
 function resize(){
   const {innerWidth:w,innerHeight:h}=window;
   camera.aspect=w/h; r.setSize(w,h);
-  if(streetView){
+  if(textileView){
+    const phone=w/h<.78;
+    const [from,to]={
+      court:[phone?[-12.38,2.5,8.7]:[-12.36,2.92,9.38],[-8.63,1.70,2.70]],
+      counter:[phone?[-9.58,1.91,6.21]:[-9.86,1.89,5.99],[phone?-9.78:-9.94,1.32,4.22]],
+      weave:[phone?[-9.08,1.57,4.91]:[-9.52,1.60,5.16],phone?[-9.43,1.34,4.14]:[-9.93,1.34,4.24]]
+    }[textile];
+    camera.fov=phone?63:49;camera.position.set(...from);target.set(...to);
+  } else if(streetView){
     camera.fov=w/h<.86?73:52;
     camera.position.set(street.x+.05,1.72,8.25);
     target.set(street.x-.82,w/h<.86?2.26:2.57,-7.08);
@@ -95,9 +105,9 @@ function weather(m){
   };
 }
 try {
-  let removed=0, fountain=null;
+  let removed=0, fountain=null, textiles=null;
   if(!streetView){
-  const [shell]=await Promise.all([
+  const [shell,stall]=await Promise.all([
     use('town-gate-plaza-shell',0,0,0),
     use('market-awning-stall',-9.9,0,4.2,.24),
     use('wsc-prop-006-west-flower-tub',-8.2,0,4.7),
@@ -111,6 +121,7 @@ try {
   fountain=makeFountain();
   fountain.group.position.set(-5.7,.07,-1.8);
   scene.add(fountain.group);
+  if(textileView){const {installTextiles}=await import("../saffron-bolt/placement.mjs");textiles=await installTextiles({scene,stall,loader,view:textile});}
   }
   let buildings=0;
   if(streetView){
@@ -144,7 +155,7 @@ try {
   frame();
   document.documentElement.dataset.ready='true';
   window.capturePlaza=t=>{fountain?.setTime(t);r.render(scene,camera);return {calls:r.info.render.calls,
-    triangles:r.info.render.triangles, meshes:fountain?.group.children.length??0, removed, buildings, aspect:camera.aspect};};
+    triangles:r.info.render.triangles, meshes:fountain?.group.children.length??0, removed, buildings, textiles, aspect:camera.aspect};};
   if(still===null)r.setAnimationLoop(frame);
 } catch(e) {
   document.getElementById('error').textContent=e.message;
