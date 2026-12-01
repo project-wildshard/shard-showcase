@@ -20,3 +20,7 @@ shooting it with the old kit.
 The real work is the looking. A lens framed for a tall phone often
 shows the map's edge on a wide screen, so the kit grows per-view lens
 overrides.
+
+The file was first named `opus-2026-12-01-…md`, by the write-plan
+skill's pattern. The Plans panel lists only `*-PLAN.md` files, so Jake
+could not see it there. Renamed to the saga's `<date>-opus-…-PLAN.md`.
