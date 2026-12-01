@@ -9,10 +9,9 @@
 > an Opus review, a Codex review and an Opus merge, and the board's
 > heatmap is published (ZR10, first version:
 > https://claude.ai/artifact/AVcxtEdv2KaU95gMEZ8VYD). Cratefall's
-> review is in its room (`docs/REVIEW-R1.md`, `7b216f4`). ZR12
-> (Brasscap) is running since 2026-12-01: its `NEXT.md` plays to the
-> Silver Queen and its media landed, so the triple reviews `6bb9a5f`.
-> Open: ZR6, then the catalogue (ZR7) and briefs (ZR8), which wait on
+> review is in its room (`docs/REVIEW-R1.md`, `7b216f4`). ZR12:
+> Brasscap is reviewed (6.17 at `6bb9a5f`, `0bd6c91f`) and on the
+> board as the 13th zone; its brief comes with ZR8. Open: ZR6, then the catalogue (ZR7) and briefs (ZR8), which wait on
 > Jake's go.
 > Ask: A28.
 
@@ -168,7 +167,8 @@ merged `REVIEW.md`; briefs as `support/zone-review/briefs/<room>-r1/`
 - [ ] **ZR12 Brasscap.** Reviewed, briefed (each by a triple) and
   dropped the same way
   when its `NEXT.md` says it plays to its boss. Done when it has a
-  review, a brief and a place on the board.
+  review, a brief and a place on the board. Review and board done
+  2026-12-01 (`0bd6c91f`, 6.17); the brief waits on ZR8.
 
 Later rounds (round 2 on toward best-in-class) start only on Jake's
 word, as new rows.
