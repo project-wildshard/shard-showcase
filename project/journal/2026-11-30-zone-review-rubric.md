@@ -29,3 +29,7 @@ nail theirs, and the scale is built around AA or indie polish with
 no junk, no placeholder and nothing broken. He also added one
 requirement no plan had before: on desktop, right-click aim is a
 toggle, not a hold.
+
+On Jake's ask the rubric moved out of the plan into its own file,
+`support/zone-review/RUBRIC.md`, so there is one copy to read and the
+plan points at it.
