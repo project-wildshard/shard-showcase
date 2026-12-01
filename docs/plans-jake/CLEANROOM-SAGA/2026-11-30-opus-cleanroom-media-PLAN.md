@@ -2,11 +2,12 @@
 
 > Written by: Claude
 
-> **State:** in progress, 2026-12-01: CM1–CM8 are done; seven rooms have a
-> library on GitHub and in the CM10 index. CM9 (Brasscap) is running:
+> **State:** in progress, 2026-12-01: CM1–CM11 and CM13 are done;
+> all eight rooms have a library on GitHub and in the CM10 index.
 > Jake, 2026-12-01: *"Basically complete, and archive cleanroom media
-> by doing brasscap"*. Brasscap is done at `61b5ae6`; one Opus lane
-> shoots it, then CM10 gets its line and this plan archives. Ask: A23.
+> by doing brasscap"*: CM9 landed (`78d6c83`–`6bb9a5f`). Open: CM12
+> and CM14, which waited on CM9; the plan archives when they land.
+> Ask: A23.
 
 Saga: [cleanroom saga](2026-11-26-opus-cleanroom-saga-master-PLAN.md),
 phase 1, beside the
@@ -165,8 +166,8 @@ Each row's full brief is in its section below.
 | CM6  | Nine Dragon                         | done `5941a89`–`344f9b5`    |
 | CM7  | Driftwood                           | done `6a84d13`–`8e44c79`    |
 | CM8  | Mossgate                            | done `6fc90cb`–`3fa7f64`    |
-| CM9  | Brasscap                            | running, from `61b5ae6`     |
-| CM10 | The index, one line per landed room | open: grows with each room  |
+| CM9  | Brasscap                            | done `78d6c83`–`6bb9a5f`    |
+| CM10 | The index, one line per landed room | done: all eight rooms       |
 | CM11 | The kit's Vite config redirects tmp | done `9620fdb`              |
 | CM12 | Brasscap's interim frames leave the site | open: after CM9 is pinned |
 | CM13 | A 45 s hype cut of all nine rooms       | done `0de454d`, `ba55cf9` |
@@ -427,6 +428,29 @@ shooting, re-run the capability review on the new code and add
 Brasscap's special work to this table. Sunset is fixed and the dust
 storm is the only weather.
 
+**CM9 Brasscap: done** 2026-12-01, `78d6c83`–`6bb9a5f` in the room,
+on its `origin/main` (mini fast-forwarded); `check.mjs` passes here
+too. Shot at `61b5ae6`: 48 zone, 19 golden, 48 HUD, 31 combat, 20
+features, 16 clips, 4 trailers (about 65 MB). No source hooks;
+everything is page-side in the adapter. Nothing below the floor; the
+fixed sunset is under "What is not here yet". Special work: the train
+is staged live (roof over the trestle, the locomotive, Boiler Bess's
+crew, the Silver Queen hunt), and the lift, zipline, ore cart,
+handcar and horse are shot through the game's own systems. Dropped:
+ten zone stills, vultures, the lariat (still and clip), Old Thunder
+(his eruption throws the hero off the rim), the horse whistle and the
+first-sight camera. Weakest: The Sump, Underhalt station, the sabre's
+Whirl, Crowe in the dark cavern, the stampede. About 85 minutes of
+agent time.
+
+**Lessons from Brasscap:** offline, the audio engine frees voices by
+stopping them "now", which is the render's position, so winding a
+proxy clock ahead silences whole stretches; pump the engine's update
+from chained `ctx.suspend` calls every 0.1 s on the render's own
+clock instead. Wait for a duel's draw phase before tapping. Stage a
+happening at its own site, not near it. Measure effect cues with
+per-frame brightness rather than guessing.
+
 ### CM10 The index
 
 `support/media/README.md` here gets one line per room: a link to its
@@ -501,11 +525,11 @@ the existing videos is fine."*
 An ffmpeg edit, no new shooting: the best seconds of each room's
 `docs/media/trailer/*-30s.mp4` (landscape, 1920x1080, 30 fps, with its
 own sound), cut fast and ending on all nine together. Brasscap has no
-trailer until CM9 shoots it, so its part comes from its
-`docs/media/` stills until then; the script re-cuts in a minute when
-it lands. The script lives here in `src/scripts/hype-trailer/`; the
-mp4 is not committed: the master is `~/Movies/wildshard/nine-rooms-45s.mp4`
-on the MacBook and a web copy plays on the
+trailer until CM9 shoots it, so its part comes from its `docs/media/`
+stills until then; the script re-cuts in a minute when it lands. The
+script lives here in `src/scripts/hype-trailer/`; the mp4 is not
+committed: the master is `~/Movies/wildshard/nine-rooms-45s.mp4` on the
+MacBook and a web copy plays on the
 [artifact](https://claude.ai/artifact/KffuPRizCp6PpXgwQbu1Bm). No room
 holds it, since no room may know this repo.
 

@@ -16,6 +16,7 @@ spec is [PARITY.md](PARITY.md) and the shared kit is [kit/](kit/).
 | NineDragn| `401dbe5` |   46 |   18 |  56 |   28 |   22 |   18 |   4 |
 | Mossgate | `cd66428` |   50 |   18 |  54 |   34 |   23 |   17 |   4 |
 | SignalDun| `aa92536` |   52 |   25 |  67 |   29 |   22 |   17 |   4 |
+| Brasscap | `61b5ae6` |   48 |   19 |  48 |   31 |   20 |   16 |   4 |
 
 - **Cratefall** (the Showcase room, the reference package):
   `~/projects/game-demos/showcase-zone-clean-room/docs/media/`,
@@ -23,7 +24,8 @@ spec is [PARITY.md](PARITY.md) and the shared kit is [kit/](kit/).
 - **Nalati:** `~/projects/game-demos/nalati-clean-room/docs/media/`,
   <https://github.com/Raynos/nalati-clean-room/tree/main/docs/media>.
   Media commits `029ef24`–`62b9bfe`.
-- **Sky Reach:** `~/projects/game-demos/sky-reach-clean-room/docs/media/`,
+- **Sky Reach:**
+  `~/projects/game-demos/sky-reach-clean-room/docs/media/`,
   <https://github.com/Raynos/sky-reach-clean-room/tree/main/docs/media>.
   Media commits `ce44854`–`7dfbbcf`.
 - **Pine Hollow:**
@@ -46,3 +48,7 @@ spec is [PARITY.md](PARITY.md) and the shared kit is [kit/](kit/).
   `~/projects/game-demos/signal-dunes-clean-room/docs/media/`,
   <https://github.com/Raynos/signal-dunes-clean-room/tree/main/docs/media>.
   Media commits `6ff9c57`–`5c25392`.
+- **Brasscap:**
+  `~/projects/game-demos/brasscap-clean-room/docs/media/`,
+  <https://github.com/Raynos/brasscap-clean-room/tree/main/docs/media>.
+  Media commits `78d6c83`–`6bb9a5f`.

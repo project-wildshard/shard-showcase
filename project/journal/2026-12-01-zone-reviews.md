@@ -83,3 +83,12 @@ review pointed back here in a few places (the evidence key, the launch
 lines, D35, the rubric calibration section), so the copy in the room
 drops or rewords those to keep the room standalone. It is
 `docs/REVIEW-R1.md` at `7b216f4`; the mini was fast-forwarded.
+
+## Brasscap's media landed (CM9, CM10)
+
+The lane shot Brasscap at `61b5ae6`, eight sections all at or above
+the floor, and pushed `6bb9a5f`; I re-ran its checker here and it
+passes. The index has its line, so every room is in it. I meant to
+archive the plan, but the media agent had added CM12 (the site's
+interim Brasscap frames) and CM14 (the hype trailer recut), both
+waiting on this lane, so the plan stays live until they land.
