@@ -1,0 +1,219 @@
+{
+  "scope": "Static C1 GLB overlay and exact ramp/terrace clearance; not native play, collision, working tally, or iPhone acceptance.",
+  "pins": {
+    "../../public/assets/wildshard-art/wsc-scene-007-c1-loading-yard.glb": "77cdcd7033f3c03a8fcf1c8e38b024adfca2470f53cd4af76b5b901a90431394",
+    "../../project/layouts/wsc-scene-007-c1-loading.json": "3dd193ed068d08191460efbcfb8705b16e7ce0a2844edd07c739c2057b853ca0"
+  },
+  "frames": {
+    "ramp-desktop": {
+      "viewport": [
+        1320,
+        800
+      ],
+      "view": "ramp",
+      "origin": [
+        55,
+        0,
+        163
+      ],
+      "rampCenters": [
+        30,
+        80
+      ],
+      "donorMeshes": 88,
+      "terrace": [
+        17,
+        3.012,
+        -18.41
+      ],
+      "desk": [
+        17.62,
+        3.012,
+        -19.1
+      ],
+      "samples": 1359,
+      "floor": 1359,
+      "clear": 1359,
+      "head": 189,
+      "foot": 247,
+      "approachClear": 247,
+      "triangles": 29710,
+      "draws": 158
+    },
+    "ramp-portrait": {
+      "viewport": [
+        402,
+        874
+      ],
+      "view": "ramp",
+      "origin": [
+        55,
+        0,
+        163
+      ],
+      "rampCenters": [
+        30,
+        80
+      ],
+      "donorMeshes": 88,
+      "terrace": [
+        17,
+        3.012,
+        -18.41
+      ],
+      "desk": [
+        17.62,
+        3.012,
+        -19.1
+      ],
+      "samples": 1359,
+      "floor": 1359,
+      "clear": 1359,
+      "head": 189,
+      "foot": 247,
+      "approachClear": 247,
+      "triangles": 28234,
+      "draws": 142
+    },
+    "terrace-desktop": {
+      "viewport": [
+        1320,
+        800
+      ],
+      "view": "terrace",
+      "origin": [
+        55,
+        0,
+        163
+      ],
+      "rampCenters": [
+        30,
+        80
+      ],
+      "donorMeshes": 88,
+      "terrace": [
+        17,
+        3.012,
+        -18.41
+      ],
+      "desk": [
+        17.62,
+        3.012,
+        -19.1
+      ],
+      "samples": 1359,
+      "floor": 1359,
+      "clear": 1359,
+      "head": 189,
+      "foot": 247,
+      "approachClear": 247,
+      "triangles": 28330,
+      "draws": 145
+    },
+    "terrace-portrait": {
+      "viewport": [
+        402,
+        874
+      ],
+      "view": "terrace",
+      "origin": [
+        55,
+        0,
+        163
+      ],
+      "rampCenters": [
+        30,
+        80
+      ],
+      "donorMeshes": 88,
+      "terrace": [
+        17,
+        3.012,
+        -18.41
+      ],
+      "desk": [
+        17.62,
+        3.012,
+        -19.1
+      ],
+      "samples": 1359,
+      "floor": 1359,
+      "clear": 1359,
+      "head": 189,
+      "foot": 247,
+      "approachClear": 247,
+      "triangles": 27754,
+      "draws": 139
+    },
+    "detail-desktop": {
+      "viewport": [
+        1320,
+        800
+      ],
+      "view": "detail",
+      "origin": [
+        55,
+        0,
+        163
+      ],
+      "rampCenters": [
+        30,
+        80
+      ],
+      "donorMeshes": 88,
+      "terrace": [
+        17,
+        3.012,
+        -18.41
+      ],
+      "desk": [
+        17.62,
+        3.012,
+        -19.1
+      ],
+      "samples": 1359,
+      "floor": 1359,
+      "clear": 1359,
+      "head": 189,
+      "foot": 247,
+      "approachClear": 247,
+      "triangles": 27706,
+      "draws": 137
+    },
+    "detail-portrait": {
+      "viewport": [
+        402,
+        874
+      ],
+      "view": "detail",
+      "origin": [
+        55,
+        0,
+        163
+      ],
+      "rampCenters": [
+        30,
+        80
+      ],
+      "donorMeshes": 88,
+      "terrace": [
+        17,
+        3.012,
+        -18.41
+      ],
+      "desk": [
+        17.62,
+        3.012,
+        -19.1
+      ],
+      "samples": 1359,
+      "floor": 1359,
+      "clear": 1359,
+      "head": 189,
+      "foot": 247,
+      "approachClear": 247,
+      "triangles": 27706,
+      "draws": 137
+    }
+  }
+}
