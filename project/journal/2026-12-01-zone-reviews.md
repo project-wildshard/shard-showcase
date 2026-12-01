@@ -46,3 +46,8 @@ never opens, and it has no loading screen at all.
 Nine Dragon (clean room) merged at 6.14 (Opus 6.07, Codex 6.59). The
 merger found in the code that dying on the Crown heals the dragon to
 full while it stays in phase two.
+
+Nine Dragon (engine) merged at 3.00 (Opus 2.61, Codex 3.78). The grapple
+split was feedback, not a bug: READY shows with no ring locked. The
+zone select cards are crossed: Nalati says MOSSGATE HOLLOW, Nine
+Dragon says SIGNAL DUNES.
