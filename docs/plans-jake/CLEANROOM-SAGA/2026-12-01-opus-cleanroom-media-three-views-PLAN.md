@@ -75,7 +75,7 @@ Read in this order:
 | MV3  | Sky Reach                          | done `d9f83cd`–`6471a38` |
 | MV4  | Signal Dunes                       | done `b970912`–`48708d7` |
 | MV5  | Pine Hollow                        | done `8f0c51c`–`e167901` |
-| MV6  | Nine Dragon                                 | open, after MV1 |
+| MV6  | Nine Dragon                        | done `6a309fb`–`5aba34b` |
 | MV7  | Driftwood                          | done `809b6b8`–`1df6973` |
 | MV8  | Mossgate                                    | open, after MV1 |
 | MV9  | Cratefall (the Showcase room)               | open, after MV1 |
@@ -285,6 +285,33 @@ three, as was the old portrait). Weakest: Greyjaw Den (boughs over
 the top, still Weak), Unit Seven (small among the station's lamps,
 now Weak), swimming (the body is lost under the water, Weak) and the
 Starstring (Weak kept). About 1.2 hours of agent time.
+
+**MV6 Nine Dragon: done** 2026-12-01, `6a309fb`–`5aba34b` in the
+room, on its `origin/main` (mini fast-forwarded); `check.mjs` passes.
+46 zone, 18 golden, 22 HUD, 28 combat and 22 features: 136 shots,
+each in p, l and d, so 408 takes (about 107 MB with the untouched
+clips and trailers). The streaming and boss-end timers stay on the
+stepped clock through the adapter's `setTimeout` patch, unchanged;
+blue hour is fixed. No single-view shots: the eight HUD stills with
+one or two views (interact prompt, grapple reticle, area banner,
+level up, blackout, low health, defeated, ending) read fine in all
+three, and the landscape-only dragon still became
+`combat/dragon-close`, a second dragon shot in all three views.
+Golden portraits already open to 72° in the adapter. The adapter now
+honours `fov` on a rig hold, and every staging helper resolves
+`p`/`l`/`d` options (`MS.stand` also takes a per-view `stand`
+spot). Lens fixes on 8 shots. Wide takes only: the Leap steps the
+Courier forward from under an awning, the Needle Tower opens to 74°
+and looks up the tower instead of at its wall, the Scrapyard swings
+off a heap that pulled the camera onto his back, Under the Pagoda
+turns so the pagoda stands beside him, the fort gate turns onto the
+gold-lit stall its caption names (a stall wall filled the frame),
+and the levels-below lens moves inside the railing to look straight
+down the well. Portrait only: the Coffin Row golden turns onto the
+lit coffin wall. Weakest: the Drowned General, Madam Xu, the zone's
+Golden Carp lane, the Fort Gate golden and the perfect dodge (all
+Weak kept); the Slag King is now Weak in portrait only. About 1.1
+hours of agent time.
 
 **MV7 Driftwood: done** 2026-12-01, `809b6b8`–`1df6973` in the room,
 on its `origin/main` (mini fast-forwarded; Jake's untracked

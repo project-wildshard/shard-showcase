@@ -129,3 +129,17 @@ options, so a shot's `lens` can move the boom, not only the camera.
 A surprise: the underwater harpoon's shark, spawned at the old depth,
 now sank through the sea floor into the Dry Deep, so every take showed
 empty water. It spawns higher now. No still needed `single`.
+
+MV6, Nine Dragon, in about 1.1 hours, at six seconds a take. The
+stepped timers needed nothing: the adapter's `setTimeout` patch
+already ran them on the frame clock. Fewer wide faults than the
+desert or the sea, because the game's rig widens its own view in
+portrait and the HUD's health bar sits below the hero here. What
+broke the wide takes was the city's clutter: an awning, a stall
+wall, a heap behind the Courier pulling the boom onto his back. Eight
+shots got a lens. The old landscape-only dragon shot became a second
+dragon shot in all three views. The MV3 trap bit again, by my own
+hand: a one-shot retake started while the HUD run was going closed
+the shared browser, and a later portrait run came back with a black
+scene and a tiled panel. Re-shooting the whole set fixed both. Look
+at every portrait too, not only the wide takes.

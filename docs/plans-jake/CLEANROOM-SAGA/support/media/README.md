@@ -51,7 +51,10 @@ spec is [PARITY.md](PARITY.md) and the shared kit is [kit/](kit/).
 - **Nine Dragon:**
   `~/projects/game-demos/nine-dragon-clean-room/docs/media/`,
   <https://github.com/Raynos/nine-dragon-clean-room/tree/main/docs/media>.
-  Media commits `5941a89`–`344f9b5`.
+  Media commits `5941a89`–`344f9b5`; three views `6a309fb`–`5aba34b`.
+  Its still counts are shots, each in portrait, landscape and desktop
+  (136 shots, 408 takes); clips and trailers are still from `401dbe5`.
+  About 107 MB.
 - **Mossgate:**
   `~/projects/game-demos/mossgate-clean-room/docs/media/`,
   <https://github.com/Raynos/mossgate-clean-room/tree/main/docs/media>.
