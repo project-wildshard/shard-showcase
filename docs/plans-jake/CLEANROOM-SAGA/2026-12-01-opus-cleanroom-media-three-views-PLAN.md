@@ -74,7 +74,7 @@ Read in this order:
 | MV2  | Nalati                             | done `d00a931`–`67c24b9` |
 | MV3  | Sky Reach                          | done `d9f83cd`–`6471a38` |
 | MV4  | Signal Dunes                       | done `b970912`–`48708d7` |
-| MV5  | Pine Hollow                                 | open, after MV1 |
+| MV5  | Pine Hollow                        | done `8f0c51c`–`e167901` |
 | MV6  | Nine Dragon                                 | open, after MV1 |
 | MV7  | Driftwood                                   | open, after MV1 |
 | MV8  | Mossgate                                    | open, after MV1 |
@@ -257,6 +257,34 @@ in frame. Weakest: the Red Gate (still marked Weak), the whip
 grapple (the hero is under the frame in every view, now marked
 Weak) and the waterskin, where the wide HUD still covers the hero.
 About 1.2 hours of agent time.
+
+**MV5 Pine Hollow: done** 2026-12-01, `8f0c51c`–`e167901` in the
+room, on its `origin/main` (mini fast-forwarded); `check.mjs` passes.
+47 zone, 16 golden, 18 HUD, 27 combat and 20 features: 128 shots,
+each in p, l and d, so 384 takes (about 98 MB with the untouched
+clips and trailers). Jake's three uncommitted 2464x1328 zone stills
+were shot over and only their removal was committed. Features had 19
+shots against 20: a new one, swimming in the Stillwater, fills it
+(the CM lane had dropped it with the hunter out of frame; a raised
+boom looking down and away from the sun shows him). No single-view
+shots: the three portrait-and-landscape weather stills and the three
+desktop-only panels read fine in all three. Golden portraits already
+open to 72° in the adapter, and the game's rig sets its own field of
+view per layout, so most lenses needed nothing. The adapter now
+honours `fov` on a rig hold too. Lens fixes on 10 shots. Boughs and
+rocks: the Hunters' Blind moves to a north-west approach in every
+view (the long lens tried first hit a trunk), Stillwater Dock opens
+to 70° and tips up in the wide takes, and Greywood Deep turns off a
+near bough there; the Old Bridge and Silverbough Plaza goldens turn
+in portrait onto the bridge and a pavilion. Foes hidden behind the
+hunter: Sootpaw and Unit Seven turn (Unit Seven also spawns closer)
+in every view, the Thornwarden and Garrick Vane in the wide ones,
+and the Starstring moves to the Aerie, where the gloomwing sits on
+the crosshair in open boughs (the plaza lens was blocked in all
+three, as was the old portrait). Weakest: Greyjaw Den (boughs over
+the top, still Weak), Unit Seven (small among the station's lamps,
+now Weak), swimming (the body is lost under the water, Weak) and the
+Starstring (Weak kept). About 1.2 hours of agent time.
 
 ### MV11 The showcase site shows the three together
 

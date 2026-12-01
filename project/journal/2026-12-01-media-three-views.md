@@ -105,3 +105,17 @@ phone hides the hero on a wide screen. Pitching the wide takes down,
 or stepping the camera in, fixed most of the 22 shots. A shot's
 setup can also read `M.v`: the Red Gate stands the hero further back
 in the wide views. No still needed `single`.
+
+MV5, Pine Hollow, in about 1.2 hours. Less to fix than the other
+rooms: the adapter already opened fixed lenses to 72 degrees in
+portrait, and the game's own camera rig picks its field of view per
+layout, so most takes framed themselves. The plan's warning about
+boughs was half right. A long lens on the Hunters' Blind hit a trunk;
+walking round the blind to another side did what the long view was
+meant to. The bigger fault was older: four foes stood straight
+behind the hunter in every view, and the takes matched the old
+portraits pixel for pixel, so the CM lane had shipped them hidden. A
+small turn of the held camera fixed each. Shooting landscape-only
+probe shots (temporary ids, deleted after) was a quick way to try
+four approaches at once. Swimming, dropped in CM, came back as the
+20th feature once the boom rose and looked away from the sun.
