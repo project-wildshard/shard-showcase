@@ -8,9 +8,10 @@
 > after a read of Cratefall's `docs/HUD-STUDY.md`, `HUD.md` and
 > `AAA-PLAN.md`. Calibration (ZR3) may sharpen its anchors.
 
-One rubric for every zone, Wildshard shard or clean room: four
-lenses, 47 criteria. The ground for each criterion, with Jake's own
-words, is [WHAT-GOOD-LOOKS-LIKE.md](WHAT-GOOD-LOOKS-LIKE.md).
+One rubric for every zone, Wildshard shard or clean room: six
+categories, 56 criteria. The categories and the items in them are
+Jake's (2026-11-30, below). The ground for each criterion, with his
+own words, is [WHAT-GOOD-LOOKS-LIKE.md](WHAT-GOOD-LOOKS-LIKE.md).
 
 ## The scale
 
@@ -27,8 +28,8 @@ the number inside a band says how far into it the zone gets.
 | 7–8   | Solid: AA or indie quality, polished, no junk           |
 | 9–10  | Nailed it: its own style fully realised and detailed    |
 
-A lens score is the average of its criteria, out of 10. A zone's
-overall score is the average of its four lenses, out of 10.
+A category score is the average of its criteria, out of 10. A zone's
+overall score is the average of its six categories, out of 10.
 
 The bar is not AAA PS5 realism. Jake, 2026-11-30: *"the art style
 can be different right it doesn't have to be AAA PS5; like Mario
@@ -39,113 +40,197 @@ is. No junk / no trash / no half assing / no placeholder / no broken
 stuff"*.
 
 **An unmeasured criterion is `?`, never a middling 5.** Every score
-names its evidence: a capture, a clip, a timing, or a step in the play
-log. A score with no evidence is `?`. The "From" column names the source
-tags in [WHAT-GOOD-LOOKS-LIKE.md](WHAT-GOOD-LOOKS-LIKE.md).
+names its evidence: a capture, a clip, a timing, or a step in the
+play log. A score with no evidence is `?`. The "From" column names
+the source: `J` is Jake's list of 2026-11-30, and the other tags are
+in [WHAT-GOOD-LOOKS-LIKE.md](WHAT-GOOD-LOOKS-LIKE.md).
 
-## Lens Z: a good zone (is it fun?)
+## The six categories
+
+Jake, 2026-11-30: *"So this rolls up with everything else into"*:
+
+| Id | Category                                 | Criteria |
+|----|------------------------------------------|---------:|
+| G  | Graphics                                 |        6 |
+| W  | Good zone, good content, good world      |       12 |
+| M  | Good and fun MMO                         |       12 |
+| A  | Well animated, well detailed             |        8 |
+| U  | UI and HUD well designed                 |       11 |
+| P  | Polished and detailed, no slop           |        7 |
+
+## G: Graphics
+
+Jake: *"Graphics & look feel, detail of the zone."*
 
 | Id  | Criterion                                        | From       |
 |-----|--------------------------------------------------|------------|
-| Z1  | First five minutes: a hook, and the way is clear | WC06, GW2  |
-| Z2  | Place, content and order designed together; it   | GW2        |
-|     | ebbs and flows                                   |            |
-| Z3  | Density, timed over 15 min of play: a notice per | GW2 §4.4   |
-|     | 20–40 s, an interaction per 1–2 min, a set piece |            |
-|     | per 5–15 min                                     |            |
-| Z4  | Core loop: fight, reward, get stronger, go       | KS, GW2    |
-|     | harder; a 15 min session ends on a payoff        |            |
-| Z5  | Combat feel: weight, hit-stop, impact, readable  | BRIEF, RPG |
-|     | foes                                             |            |
-| Z6  | Fair fights: at most 2 attackers, telegraphs     | GW2, RPG   |
-|     | before hits, off-screen warnings                 |            |
-| Z7  | Organic fun: traversal toys, reveals, vistas     | WC D31     |
-| Z8  | Exploring pays: hinted secrets, caches, finds    | WC, RPG    |
-| Z9  | Happenings: a timer, a fail branch, a signal     | GW2 §7.2   |
+| G1  | Look and feel: its own style nailed; a wow from  | J, BRIEF   |
+|     | the first frame; never AI-concept slop           |            |
+| G2  | Detail of the zone: set dressing, materials and  | J, BRIEF   |
+|     | textures dense and right for the style           |            |
+| G3  | Light and image: light, shadow and sky sit       | PS5        |
+|     | things in the world, as the style needs          |            |
+| G4  | Composition: views are framed; it looks right    | WC D39,    |
+|     | from the road and the edges                      | OB13       |
+| G5  | Biomes look distinct: each place reads at a      | J, WC06    |
+|     | glance by shape, colour and light                |            |
+| G6  | Effects: hits, spells, weather, water and fire   | BRIEF      |
+|     | effects match the style                          |            |
+
+## W: Good zone, good content, good world
+
+Jake: *"Zone depth, zone content, zone quests, zone biomes, zone
+enemies, zone activites, non combat activites, combat activities,
+special bosses etc."*, and *"Is the actual zone built well, does the
+content feel detailed, does it feel polished, can you traverse
+cleanly."*
+
+| Id  | Criterion                                        | From       |
+|-----|--------------------------------------------------|------------|
+| W1  | First five minutes: a hook, and the way is clear | WC06, GW2  |
+| W2  | Zone depth: enough places, biomes and content    | J, D32     |
+|     | for its level range, none of it filler           |            |
+| W3  | Zone quests: a multi-step main quest and side    | J, D32     |
+|     | quests with a reason and a payoff                |            |
+| W4  | Zone enemies: several types per band, rare       | J, KS      |
+|     | variants, elites as soft gates                   |            |
+| W5  | Special bosses: a final boss and named elites,   | J, WC D67  |
+|     | each a set piece, never fought by accident       |            |
+| W6  | Combat activities: arenas, waves, contracts,     | J, KS      |
+|     | hunts, each different                            |            |
+| W7  | Non-combat activities: traversal toys, puzzles,  | J, WC D31  |
+|     | races, vistas, things to do without a fight      |            |
+| W8  | Exploring pays: hinted secrets, caches, finds    | WC, RPG    |
+| W9  | Density and flow, timed over 15 min of play: a   | GW2 §4.4   |
+|     | notice per 20–40 s, an interaction per 1–2 min,  |            |
+|     | a set piece per 5–15 min; it ebbs and flows      |            |
+| W10 | Built well: paths read, roads lead somewhere,    | J, GW2     |
+|     | you traverse cleanly with no snags or dead walks |            |
+| W11 | Happenings: a timer, a fail branch, a signal     | GW2 §7.2   |
 |     | seen from afar                                   |            |
-| Z10 | Variety: places differ in role and silhouette;   | WC06       |
-|     | foes and set pieces don't repeat                 |            |
-| Z11 | Its own pillars, a signature moment, the         | GW2, D32   |
+| W12 | Its own pillars, a signature moment, the         | GW2, D32   |
 |     | original zone's charm                            |            |
-| Z12 | The boss is a climax you'd tell someone about;   | WC D67     |
-|     | never fought by accident                         |            |
-| Z13 | No friction: no dead walks, no long run back     | GW2 §11    |
-|     | after death, no grind wall                       |            |
-| Z14 | Verdict: after the boss, would you play another  | (new)      |
+
+## M: Good and fun MMO
+
+Jake: *"Does it feel alive like an MMO"*, *"Quests, quests UI, Chat,
+shop, shops UI"*, *"Movement, mounts,"*, *"Camera controls,"* and
+*"Audio"*. The Kitchen Sink's goal, *"it plays like an MMO zone"*,
+scored on what a player meets, not on how it is authored.
+
+| Id  | Criterion                                        | From       |
+|-----|--------------------------------------------------|------------|
+| M1  | Feels alive like an MMO: NPCs on routines, other | J, VIS     |
+|     | adventurers, chat, events going on without you   |            |
+| M2  | Levels from kills across clear bands; con        | KS, D32    |
+|     | colours; grey or yellow "!" givers by level      |            |
+| M3  | A hub: NPCs who talk, quest givers, vendors, a   | KS         |
+|     | contract board                                   |            |
+| M4  | Quests, chat and shops work as systems: accept,  | J          |
+|     | track, turn in, talk, buy, sell                  |            |
+| M5  | Loot and economy: drops, a currency with a sink, | KS, GW2    |
+|     | upgrades worth buying                            |            |
+| M6  | Core loop: fight, reward, get stronger, go       | KS, GW2    |
+|     | harder; a 15 min session ends on a payoff        |            |
+| M7  | Combat is fun: fair (at most 2 attackers,        | GW2, RPG   |
+|     | telegraphs, off-screen warnings) and varied      |            |
+| M8  | Movement and mounts: running, jumping, climbing  | J, KS      |
+|     | and riding feel good and fast enough             |            |
+| M9  | Camera controls: D35 (third person, first person | J, D35     |
+|     | for a drawn ranged weapon), smooth swaps; on     |            |
+|     | desktop, right-click aim is a toggle             |            |
+| M10 | Audio: music by place and fight, SFX with        | J, KS      |
+|     | weight, ambience that sets the place             |            |
+| M11 | World systems and return: day and night,         | KS, GW2 §7 |
+|     | weather, and at least 3 reasons to come back     |            |
+| M12 | Verdict: after the boss, would you play another  | (new)      |
 |     | zone?                                            |            |
 
-## Lens M: a good MMO (the Kitchen Sink's goal)
+## A: Well animated, well detailed
 
-*"it plays like an MMO zone"* (KS §1). Scored on what a player meets,
-not on how it is authored.
-
-| Id  | Criterion                                        | From       |
-|-----|--------------------------------------------------|------------|
-| M1  | Levels from kills, across clear level bands      | KS, D32    |
-| M2  | Enemies: several types per band, rare variants,  | KS         |
-|     | con-coloured nameplates                          |            |
-| M3  | Elites as soft gates; a final boss with an intro | KS, D32    |
-| M4  | Main quest of several steps; side quests; grey   | KS, D32    |
-|     | or yellow "!" givers by level                    |            |
-| M5  | A hub: NPCs who talk, vendors, a contract board  | KS         |
-| M6  | Weapons: melee and ranged, each with a use       | KS, D32    |
-| M7  | Loot and economy: drops, a currency with a sink, | KS, GW2    |
-|     | upgrades worth buying                            |            |
-| M8  | A peaceful half and a combat half, a gate between| KS         |
-| M9  | World systems: day and night, weather, night foes| KS         |
-| M10 | Reasons to return: at least 3 of meta clock, fail| GW2 §7     |
-|     | branches, long sink, resets, presence            |            |
-| M11 | Presence: a name and title, chat, leaderboards   | VIS, GW2   |
-|     | or ghosts                                        |            |
-| M12 | Audio: music by place and fight, SFX, ambience   | KS         |
-
-## Lens H: a good HUD
+Jake: *"Enemies graphics, animations"*, *"NPC graphics, animations"*,
+*"Main character graphics, animatiosn, combat animtions"*.
 
 | Id  | Criterion                                        | From       |
 |-----|--------------------------------------------------|------------|
-| H1  | Minimal: nothing permanent and busy; banners fade| UIP, HUDM  |
-| H2  | One chip under the minimap; an activity takes it | HUDM       |
-| H3  | One toast slot, one line, about 2.5 s            | HUDG, UIP  |
-| H4  | HP in combat only; ammo only with a ranged weapon| HUDG       |
-| H5  | No overlaps with every optional element on       | HUDG, HT   |
-| H6  | Thumb controls never move; no dead buttons       | HUDG, UIP  |
-| H7  | Phone portrait and landscape, touch that works   | BRIEF      |
-| H8  | Desktop: a full MMO HUD (GW2, Black Desert)      | BRIEF      |
-| H9  | Quest, chat and map UI thought through           | QA 11-19   |
-| H10 | First-time hints once; no dev chrome for players | FL, E108   |
-| H11 | A detailed loading screen                        | OB8        |
+| A1  | Main character model: detailed, on style, gear   | J          |
+|     | that shows                                       |            |
+| A2  | Main character motion: starts, stops, turns,     | J, PS5     |
+|     | feet on slopes, jumps and climbs                 |            |
+| A3  | Combat animations: swings and shots with weight, | J, RPG     |
+|     | hit-stop, hit reactions, deaths                  |            |
+| A4  | Enemy models: detailed, on style, each type      | J          |
+|     | distinct by silhouette                           |            |
+| A5  | Enemy animations: idle, move, telegraphed        | J, RPG     |
+|     | attacks, hit and death                           |            |
+| A6  | NPC models: detailed, on style, each one         | J          |
+|     | recognisable                                     |            |
+| A7  | NPC animations: idle, talk, routines, reactions  | J          |
+| A8  | Mounts and creatures: models and motion as good  | J          |
+|     | as the rest                                      |            |
 
-## Lens P: polished and finished (the expected standards)
+## U: UI and HUD well designed
+
+Jake: *"Loading screen / Title screen"*, *"HUD"*, *"A great minimap,
+a great world map, a great zone map."*, *"Really good character /
+inventory / quest HUD / UI"*, and the UI half of *"Quests, quests
+UI, Chat, shop, shops UI"*.
 
 | Id  | Criterion                                        | From       |
 |-----|--------------------------------------------------|------------|
-| P1  | A wow from the first frame; never AI-concept slop| BRIEF, D40 |
-|     | or a style half reached                          |            |
-| P2  | No placeholder: no stencils, grid floors, plain  | KS 19ab    |
-|     | blocks, grey                                     |            |
-| P3  | One style; everything sits right; composed views | WC D39     |
-| P4  | Grounded image: light and shadow sit things in   | PS5        |
-|     | the world, as its style needs                    |            |
-| P5  | Motion: starts, stops, foot IK, camera spring arm| PS5        |
-| P6  | Camera rule: third person; a drawn ranged weapon | D35, A28   |
-|     | goes first person; smooth swaps; on desktop,     |            |
-|     | right-click aim is a toggle, not a hold          |            |
-| P7  | Every seen m² polished; holds up in a 360° orbit | WC D60, JK |
-| P8  | Steady frame rate at phone size, no hitches      | PS5, JK    |
-| P9  | Sanity check of done: a run from level 1 to the  | D33, FL    |
+| U1  | Title screen: sets the zone's tone; clean start  | J          |
+| U2  | Loading screen: detailed, worth looking at       | J, OB8     |
+| U3  | HUD: minimal, nothing permanent and busy; one    | J, UIP,    |
+|     | chip, one toast slot; HP only in combat          | HUDG       |
+| U4  | HUD on the phone: portrait and landscape, no     | BRIEF,     |
+|     | overlaps, thumb controls that never move         | HUDG       |
+| U5  | HUD on desktop: a full MMO HUD (GW2, Black       | BRIEF      |
+|     | Desert)                                          |            |
+| U6  | Minimap: readable at a glance; shows what        | J          |
+|     | matters nearby                                   |            |
+| U7  | World map and zone map: you can plan a route     | J          |
+|     | from them; pins, fog, legend                     |            |
+| U8  | Character and inventory screens: gear, stats and | J          |
+|     | items clear and good to use                      |            |
+| U9  | Quest HUD and quest log: the next step is always | J, QA      |
+|     | clear; the log is easy to read                   |            |
+| U10 | Chat and shop UI: chat is light (an icon and a   | J, HUDG    |
+|     | badge); buying and selling is quick              |            |
+| U11 | Hints once, the first time; no dev chrome for    | FL, E108   |
+|     | players                                          |            |
+
+## P: Polished and detailed, no slop
+
+Jake: *"Does the physics work well in the zone"*, *"does it feel
+polished"*, and *"No junk / no trash / no half assing / no
+placeholder / no broken stuff"*.
+
+| Id  | Criterion                                        | From       |
+|-----|--------------------------------------------------|------------|
+| P1  | No placeholder: no stencils, grid floors, plain  | KS 19ab    |
+|     | blocks, grey, stand-ins                          |            |
+| P2  | No slop: one style, everything sits right, no    | WC D39     |
+|     | half-assed corner                                |            |
+| P3  | Every seen m² polished; holds up in a 360° orbit | WC D60, JK |
+| P4  | Physics works: props, bodies and collisions      | J          |
+|     | behave; nothing jitters, floats or clips         |            |
+| P5  | Stability: no errors, soft locks, or falls       | FL         |
+|     | through the world                                |            |
+| P6  | Steady frame rate at phone size, no hitches      | PS5, JK    |
+| P7  | Sanity check of done: a run from level 1 to the  | D33, FL    |
 |     | boss works with no forged save; death and        |            |
 |     | restart work; a "zone complete" moment           |            |
-| P10 | No errors, soft locks or falls through the world | FL         |
 
 ## What a review hands back
 
 One file per zone, `support/zone-review/<side>-<slug>.md`:
 
-- the score table, all 47 criteria, with evidence for each;
-- each lens's average, with the `?` count beside it;
-- the Z3 timings as their own small table;
+- the score table, all 56 criteria, with evidence for each;
+- the six category scores and the overall score, out of 10, each
+  with its `?` count beside it;
+- the W9 timings as their own small table;
 - the top five strengths and the top ten gaps, ranked by how much
-  fixing each would raise lens Z;
+  fixing each would raise W and M (the fun);
 - a one-paragraph verdict: is it a fun MMO zone at the bar, and what
   stops it.
 
@@ -158,38 +243,42 @@ One file per zone, `support/zone-review/<side>-<slug>.md`:
    `pnpm dev` and its own `tools/play.sh` bot. A Wildshard zone runs
    with `wildshard dev .` and its walk proofs. Play in a headless,
    phone-sized portrait browser, then landscape, then desktop. Do the
-   first 15 minutes by hand (timing Z3 as you go), then one fight in
-   every band, an elite and the boss.
+   first 15 minutes by hand (timing W9 as you go), then one fight in
+   every band, an elite and the boss. Open every screen: title,
+   loading, map, character, inventory, quest log, chat, shop.
 3. **Capture** what each score cites into `tmp/zone-review/<zone>/`.
    Clean rooms already have a media package (`docs/media/`, in the
-   [index](../media/README.md)), and its frames count as
-   evidence. The Wildshard zones have none, so their lane shoots its
-   own.
+   [index](../media/README.md)), and its frames count as evidence.
+   The Wildshard zones have none, so their lane shoots its own.
 4. **Score** against the rubric, then write the file.
 
-**What a lane can't measure:** a real iPhone. H7's touch feel and
-P8 on the device stay `?` until Jake plays it. Headless frame rate
-is noted, but it is not the phone's. Fun is judged by Jake in the
-end; the lane's Z scores are evidence for him (GW2: bots measure,
-Jake judges).
+**What a lane can't measure:** a real iPhone. Touch feel (U4) and
+the frame rate on the device (P6) stay `?` until Jake plays it.
+Headless frame rate is noted, but it is not the phone's. Fun is
+judged by Jake in the end; the lane's W and M scores are evidence
+for him (GW2: bots measure, Jake judges).
 
 ## Rulings behind it (Jake, 2026-11-30)
 
-- **The bar:** a style nailed, not AAA realism (the score table).
-- **Kitchen Sink lens:** player-facing only, *"plays like an MMO
+- **The categories:** the six above, with every item from his list
+  as its own criterion.
+- **The scale:** out of 10; the bar is a style nailed, not AAA
+  realism.
+- **Kitchen Sink goal:** player-facing only, *"plays like an MMO
   zone"*. Its authoring goal (0 % custom TypeScript) isn't scored.
 - **Play depth:** 15 minutes by hand, then one fight per band, an
   elite and the boss, with the bots doing the walk.
-- **Weighting:** the four lenses count equally; gaps rank by lens Z.
+- **Weighting:** the six categories count equally; gaps rank by how
+  much they'd raise W and M.
 - **The seven conflicts** (WHAT-GOOD-LOOKS-LIKE, last section):
   1. Camera: D35 (third person, first person for a drawn ranged
      weapon), and on macOS *"right click for aiming should be a
-     toggle"*.
-  2. Landscape counts: portrait and landscape phone HUDs.
+     toggle"* (M9).
+  2. Landscape counts: portrait and landscape phone HUDs (U4).
   3. Done: *"Assume the fucking agents made the zone done, but yeah
-     sure we should sanity check done lol"*. P9 is that check.
-  4. Fun: lanes score lens Z with evidence; Jake's own play overrules
-     any of it.
+     sure we should sanity check done lol"*. P7 is that check.
+  4. Fun: lanes score W and M with evidence; Jake's own play
+     overrules any of it.
   5. The bar: as above.
-  6. Loading screens: detailed is good (OB8, H11).
-  7. Levels are required (M1).
+  6. Loading screens: detailed is good (U2).
+  7. Levels are required (M2).

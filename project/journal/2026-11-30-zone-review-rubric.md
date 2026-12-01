@@ -37,3 +37,10 @@ plan points at it.
 Jake then asked for scores out of 10 instead of 0-4. The six bands
 keep the same meanings, with "decent" added in the middle so a 5 or 6
 means finished but plain. Calibration now fails at a gap of 3 or more.
+
+Jake then set the categories himself: six roll-ups (graphics; zone,
+content and world; a good and fun MMO; animation and detail; UI and
+HUD; polish with no slop), with each item from his list as its own
+criterion. The four lenses folded into them, and the rubric grew from
+47 criteria to 56. Audio, which he listed without a roll-up, sits
+under the MMO category.

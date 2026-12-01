@@ -28,9 +28,13 @@ yet )"*, with up to 5 Codex lanes (GPT 6.2 sol). Then, in order:
   zone' lol."*, *"and also wtf is a good MMO"*, *"and also wtf is a
   good HUD"*, *"and also wtf is polished & finished"*.
 
-His four questions are the rubric's four lenses. His three goals map
-onto them: the fun zone is lens Z, the Kitchen Sink's goal is lens M,
-and the expected standards are lenses H and P.
+Then he set the categories himself (2026-11-30): audio, title and
+loading screens, HUD, *"Does it feel alive like an MMO"*, graphics,
+enemy, NPC and main-character animation, quests, chat and shops,
+movement and mounts, camera, zone depth, maps, character and
+inventory UI, physics, and whether the zone is built well, all
+rolling up into six: Graphics; Good zone, content and world; Good and
+fun MMO; Well animated and detailed; UI and HUD; Polished, no slop.
 
 ## The twelve zones
 
@@ -61,8 +65,8 @@ comparison.
 
 The rubric, and how a lane plays and scores a zone, is in
 [support/zone-review/RUBRIC.md](support/zone-review/RUBRIC.md):
-four lenses (a good zone, a good MMO, a good HUD, polished and
-finished), 47 criteria, each scored out of 10 with evidence or `?`.
+Jake's six categories, 56 criteria, each scored out of 10 with
+evidence or `?`.
 
 ## Rows
 
@@ -79,7 +83,8 @@ Each row is one Codex lane's job, under an hour.
 - [ ] **ZR3 Calibrate.** Two lanes score Cratefall alone, without seeing
       each other's work. Done when every criterion where they differ by
       3 or more (out of 10) has a sharper anchor in RUBRIC.md, and the
-      lane's time is noted (over an hour splits ZR4 and ZR5 by lens).
+      lane's time is noted (over an hour splits ZR4 and ZR5 by
+      category).
 - [ ] **ZR4 Review the four Wildshard zones,** one lane each. Done
   when four review files exist, every score with evidence or `?`.
 - [ ] **ZR5 Review the eight clean rooms,** one lane each, in two
@@ -87,7 +92,7 @@ Each row is one Codex lane's job, under an hour.
 - [ ] **ZR6 Paired comparisons.** Pine Hollow, Driftwood, Nalati and
   Nine Dragon, Wildshard against clean room. Done when each pair has
   one page: where each side wins, criterion by criterion.
-- [ ] **ZR7 The board.** All 12 zones by 47 criteria as an artifact
+- [ ] **ZR7 The board.** All 12 zones by 56 criteria as an artifact
   for Jake, with the gaps ranked across zones. Done when it is
   published and linked from this plan.
 
@@ -129,24 +134,9 @@ zone.
 
 ## Decided (Jake, 2026-11-30)
 
-- **The bar:** a style nailed, not AAA realism (the score table).
-- **Kitchen Sink lens:** player-facing only, *"plays like an MMO
-  zone"*. Its authoring goal (0 % custom TypeScript) isn't scored.
-- **Play depth:** 15 minutes by hand, then one fight per band, an
-  elite and the boss, with the bots doing the walk.
-- **Weighting:** the four lenses count equally; gaps rank by lens Z.
-- **The seven conflicts** (WHAT-GOOD-LOOKS-LIKE, last section):
-  1. Camera: D35 (third person, first person for a drawn ranged
-     weapon), and on macOS *"right click for aiming should be a
-     toggle"*.
-  2. Landscape counts: portrait and landscape phone HUDs.
-  3. Done: *"Assume the fucking agents made the zone done, but yeah
-     sure we should sanity check done lol"*. P9 is that check.
-  4. Fun: lanes score lens Z with evidence; Jake's own play overrules
-     any of it.
-  5. The bar: as above.
-  6. Loading screens: detailed is good (OB8, H11).
-  7. Levels are required (M1).
+Every ruling (the six categories, the scale out of 10, the bar, the
+Kitchen Sink goal, play depth, weighting and the seven conflicts) is
+kept in one place: RUBRIC.md, "Rulings behind it".
 
 ## Open decisions for Jake
 
