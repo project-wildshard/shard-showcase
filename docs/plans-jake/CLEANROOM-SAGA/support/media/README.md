@@ -15,6 +15,7 @@ spec is [PARITY.md](PARITY.md) and the shared kit is [kit/](kit/).
 | Driftwood| `42ac110` |   56 |   20 |  63 |   32 |   22 |   19 |   4 |
 | NineDragn| `401dbe5` |   46 |   18 |  56 |   28 |   22 |   18 |   4 |
 | Mossgate | `cd66428` |   50 |   18 |  54 |   34 |   23 |   17 |   4 |
+| SignalDun| `aa92536` |   52 |   25 |  67 |   29 |   22 |   17 |   4 |
 
 - **Cratefall** (the Showcase room, the reference package):
   `~/projects/game-demos/showcase-zone-clean-room/docs/media/`,
@@ -41,3 +42,7 @@ spec is [PARITY.md](PARITY.md) and the shared kit is [kit/](kit/).
   `~/projects/game-demos/mossgate-clean-room/docs/media/`,
   <https://github.com/Raynos/mossgate-clean-room/tree/main/docs/media>.
   Media commits `6fc90cb`–`3fa7f64`.
+- **Signal Dunes:**
+  `~/projects/game-demos/signal-dunes-clean-room/docs/media/`,
+  <https://github.com/Raynos/signal-dunes-clean-room/tree/main/docs/media>.
+  Media commits `6ff9c57`–`5c25392`.

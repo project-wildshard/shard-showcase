@@ -84,3 +84,25 @@ source hooks. Its lane amended an unpushed commit after chaining two
 commits with `;` instead of `&&`; nothing pushed was rewritten. Only
 Signal Dunes is still running. Brasscap is the one room without a
 go, so the second lane sits idle.
+
+## Signal Dunes landed; the run is done
+
+Signal Dunes was the last lane, at about 90 minutes. It used moods for
+hours and needed no source hooks. Its lane did patch the adapter so
+holding the camera also ends a boss cutscene, which otherwise hides
+the HUD. It is the one room whose mini checkout I left behind: the
+deal with Jake was to fast-forward only a clean checkout, and his
+`ZONE-DESCRIPTION.md` edit is still there. A pull would be safe, but
+it is his to run.
+
+The run's total: six rooms in about seven and a half hours of
+wall-clock time on two lanes. Each took 70–90 minutes, against the
+review's estimate of a day. None of the six needed a source hook. The
+review read missing hooks off the code, but each game's debug handle
+already had enough to drive the shot from the page. Seven rooms are
+indexed. Brasscap is the only one left, and it waits for Jake.
+
+The lane brief that grew through the run (read order, standalone
+rule, one block of lessons per lane) was a scratchpad file. Its
+lessons are folded into the plan's per-room notes, so nothing is lost
+when the scratchpad goes.

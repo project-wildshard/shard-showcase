@@ -2,10 +2,10 @@
 
 > Written by: Claude
 
-> **State:** active, 2026-11-30: CM1 and CM2 are done. Jake's go for
-> CM3–CM7, run as two Opus lanes at a time from clones on the MacBook
-> (see "Run 2"). Jake added CM8 (*"mossgate is ready for media"*).
-> This run ends at CM8 plus CM10; CM9 waits for its own go. Ask: A23.
+> **State:** held, 2026-11-30: CM1–CM8 are done; seven rooms have a
+> library on GitHub and in the CM10 index. Only CM9 (Brasscap) is
+> left, and it waits for Jake's go once its Fable session is idle and
+> the build has a player, a HUD and combat. Ask: A23.
 
 Saga: [cleanroom saga](2026-11-26-opus-cleanroom-saga-master-PLAN.md),
 phase 1, beside the
@@ -159,7 +159,7 @@ Each row's full brief is in its section below.
 | CM1  | The shared kit, spec and checker    | done `24d1acd`              |
 | CM2  | Nalati                              | done `029ef24`–`62b9bfe`    |
 | CM3  | Sky Reach                           | done `ce44854`–`7dfbbcf`    |
-| CM4  | Signal Dunes                        | running (lane 2)            |
+| CM4  | Signal Dunes                        | done `6ff9c57`–`5c25392`    |
 | CM5  | Pine Hollow                         | done `fee2e86`–`3602db8`    |
 | CM6  | Nine Dragon                         | done `5941a89`–`344f9b5`    |
 | CM7  | Driftwood                           | done `6a84d13`–`8e44c79`    |
@@ -291,6 +291,20 @@ Below the floor: `zone.night` 0 (no clock) and `combat.melee` 0
 or walls filled the frame, and three features. Weakest: six zone
 captions marked Weak (boughs, shadow), and rain, which barely reads
 at phone size. About 85 minutes of agent time.
+
+**CM4 Signal Dunes: done** 2026-11-30, `6ff9c57`–`5c25392` in the
+room, on its `origin/main`; `check.mjs` passes here too. 52 zone, 25
+golden, 67 HUD (23/22/20, 2 single-view), 29 combat, 22 features, 17
+clips, 4 trailers (about 61 MB). No source hooks: god mode and the
+offline score are page-side, and the adapter ends a boss cutscene
+whenever it holds the camera. Moods stand in for hours; nothing below
+the floor. Dropped: the lightning clip (a few-frame flash never
+read), "the mountain walks", one sandstorm golden, an elite and two
+features. Weakest: six features and four golden frames. About 90
+minutes of agent time. The mini's checkout was not fast-forwarded:
+it still has Jake's uncommitted `ZONE-DESCRIPTION.md` edit, so it
+sits 9 behind `origin` until he pulls (`git pull --ff-only` is safe;
+no media file touches that file).
 
 **CM6 Nine Dragon: done** 2026-11-30, `5941a89`–`344f9b5` in the
 room, on its `origin/main` (mini fast-forwarded); `check.mjs` passes
