@@ -33,3 +33,7 @@ toggle, not a hold.
 On Jake's ask the rubric moved out of the plan into its own file,
 `support/zone-review/RUBRIC.md`, so there is one copy to read and the
 plan points at it.
+
+Jake then asked for scores out of 10 instead of 0-4. The six bands
+keep the same meanings, with "decent" added in the middle so a 5 or 6
+means finished but plain. Calibration now fails at a gap of 3 or more.

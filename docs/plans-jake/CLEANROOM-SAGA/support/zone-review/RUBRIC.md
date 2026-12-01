@@ -14,15 +14,21 @@ words, is [WHAT-GOOD-LOOKS-LIKE.md](WHAT-GOOD-LOOKS-LIKE.md).
 
 ## The scale
 
-Each criterion scores 0 to 4, with its evidence.
+Each criterion scores 0 to 10, with its evidence (Jake, 2026-11-30:
+*"Can we score RUBRIC out of 10 ?"*). The bands set the meaning, and
+the number inside a band says how far into it the zone gets.
 
 | Score | Means                                                   |
 |------:|---------------------------------------------------------|
 | 0     | Missing                                                 |
-| 1     | Junk: broken, placeholder, grey or a stand-in           |
-| 2     | Half-assed: it works, but it's flat or unfinished       |
-| 3     | Solid: AA or indie quality, polished, no junk           |
-| 4     | Nailed it: its own style fully realised and detailed    |
+| 1–2   | Junk: broken, placeholder, grey or a stand-in           |
+| 3–4   | Half-assed: it works, but it's flat or unfinished       |
+| 5–6   | Decent: finished and working, but plain; nothing sings  |
+| 7–8   | Solid: AA or indie quality, polished, no junk           |
+| 9–10  | Nailed it: its own style fully realised and detailed    |
+
+A lens score is the average of its criteria, out of 10. A zone's
+overall score is the average of its four lenses, out of 10.
 
 The bar is not AAA PS5 realism. Jake, 2026-11-30: *"the art style
 can be different right it doesn't have to be AAA PS5; like Mario
@@ -32,9 +38,9 @@ how polished and great and detailed and AA Indie quality everything
 is. No junk / no trash / no half assing / no placeholder / no broken
 stuff"*.
 
-**An unmeasured criterion is `?`, never 2.** Every score names its
-evidence: a capture, a clip, a timing, or a step in the play log.
-A score with no evidence is `?`. The "From" column names the source
+**An unmeasured criterion is `?`, never a middling 5.** Every score
+names its evidence: a capture, a clip, a timing, or a step in the play
+log. A score with no evidence is `?`. The "From" column names the source
 tags in [WHAT-GOOD-LOOKS-LIKE.md](WHAT-GOOD-LOOKS-LIKE.md).
 
 ## Lens Z: a good zone (is it fun?)

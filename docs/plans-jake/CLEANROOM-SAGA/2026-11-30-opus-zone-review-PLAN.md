@@ -62,7 +62,7 @@ comparison.
 The rubric, and how a lane plays and scores a zone, is in
 [support/zone-review/RUBRIC.md](support/zone-review/RUBRIC.md):
 four lenses (a good zone, a good MMO, a good HUD, polished and
-finished), 47 criteria, each scored 0–4 with evidence or `?`.
+finished), 47 criteria, each scored out of 10 with evidence or `?`.
 
 ## Rows
 
@@ -76,10 +76,10 @@ Each row is one Codex lane's job, under an hour.
   command that serves it and one that plays it to the boss. Done when
   each line has run once and its output is noted in
   `support/zone-review/LAUNCH.md`.
-- [ ] **ZR3 Calibrate.** Two lanes score Cratefall alone, without
-  seeing each other's work. Done when every criterion where they
-  differ by 2 or more has a sharper anchor in RUBRIC.md, and the
-  lane's time is noted (over an hour splits ZR4 and ZR5 by lens).
+- [ ] **ZR3 Calibrate.** Two lanes score Cratefall alone, without seeing
+      each other's work. Done when every criterion where they differ by
+      3 or more (out of 10) has a sharper anchor in RUBRIC.md, and the
+      lane's time is noted (over an hour splits ZR4 and ZR5 by lens).
 - [ ] **ZR4 Review the four Wildshard zones,** one lane each. Done
   when four review files exist, every score with evidence or `?`.
 - [ ] **ZR5 Review the eight clean rooms,** one lane each, in two
@@ -114,7 +114,8 @@ ZR4 and ZR5 are 12 lanes in three waves of at most 5.
 ## Verification
 
 ZR3's calibration is this plan's check: if two lanes can't score the
-same zone within one point, the rubric isn't sharp enough to use.
+same zone within 2 points out of 10, the rubric isn't sharp enough to
+use.
 After that, Jake spot-checks one review against his own play of that
 zone.
 
