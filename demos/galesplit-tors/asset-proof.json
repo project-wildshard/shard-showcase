@@ -1,0 +1,27 @@
+{
+  "scope": "Standalone and exact browser reimports; no level transforms, donors or navigation.",
+  "models": [
+    {
+      "file": "wsc-module-072-galesplit-tors.glb",
+      "size": [
+        32.72338,
+        43.5876,
+        39.31326
+      ],
+      "triangles": 15124,
+      "bytes": 444360,
+      "sha256": "1598bc3cccb228c5d6814554a7e1c52614baacc362e2ac7419ac87df8b734746"
+    },
+    {
+      "file": "wsc-prop-123-windhook-pine.glb",
+      "size": [
+        4.71857,
+        4.73952,
+        3.19111
+      ],
+      "triangles": 10224,
+      "bytes": 313408,
+      "sha256": "077046d03ba676cf8ea30e6a1f61ee8d4cd60424bc42e5369f5725aab9af1f38"
+    }
+  ]
+}
