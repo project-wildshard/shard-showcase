@@ -1,0 +1,27 @@
+{
+  "scope": "Standalone and exact browser reimports; no level transforms, donors or navigation.",
+  "models": [
+    {
+      "file": "wsc-module-063-culvert-headwall.glb",
+      "size": [
+        4.84,
+        2.021,
+        1.42
+      ],
+      "triangles": 2664,
+      "bytes": 218268,
+      "sha256": "c08cecadc271af7803bc645845c66c04ef4bca8dca61519cd4c08d688674169f"
+    },
+    {
+      "file": "wsc-prop-112-watermark-column.glb",
+      "size": [
+        0.92,
+        1.972,
+        0.92
+      ],
+      "triangles": 2108,
+      "bytes": 91116,
+      "sha256": "e3e3a949b82f5ee0efc3d16d1adadec485709fffe2674f02ae22674acab3d44b"
+    }
+  ]
+}
