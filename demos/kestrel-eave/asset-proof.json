@@ -1,0 +1,27 @@
+{
+  "scope": "Standalone and exact browser reimports; no level transforms, donors or navigation.",
+  "models": [
+    {
+      "file": "wsc-module-076-kestrel-eave.glb",
+      "size": [
+        4.07928,
+        3.57619,
+        2.85
+      ],
+      "triangles": 7120,
+      "bytes": 293552,
+      "sha256": "21057c52e7e5e61e93920f0585929c2165a3ef50cb861a116d9b65e933ee5cd0"
+    },
+    {
+      "file": "wsc-prop-127-kestrel-wind-fan.glb",
+      "size": [
+        2.58728,
+        2.92429,
+        2.1636
+      ],
+      "triangles": 428,
+      "bytes": 25000,
+      "sha256": "acea2abef61865084054c137619641b9290ce5cbaf53124c3489ac90b6e3fdb3"
+    }
+  ]
+}

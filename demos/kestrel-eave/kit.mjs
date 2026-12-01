@@ -15,23 +15,28 @@ function mergeUV(g,m,a){
  a.setAttribute('uv',new T.Float32BufferAttribute(v,2));
  return mesh(g,a,m)
 }
+const roof=(x,z)=>2.34+(1.45+x)*.24-(z+.66)**2*.11+.43*Math.exp(-((x-1.64)**2)/.32);
 function tile(g,x,z,w,l,m,i) {
- const roof=(x,z)=>2.32+(1.45+x)*.24-(z+1.20)**2*.27+.43*Math.exp(-((x-1.64)**2)/.32);
  const points=[];
  for(const bottom of [false,true])for(const [a,b] of [[-w*.52,-l*.56],[w*.52,-l*.56],[w*.49,l*.46],[-w*.49,l*.46]]){
   const xx=x+a,zz=z+b;
   points.push([xx,roof(xx,zz)+(bottom?0:.055)+.008*seed(i),zz])
  }
- newMesh(g,m,points,[0,2,1,0,3,2,4,5,6,4,6,7,0,1,5,0,5,4,1,2,6,1,6,5,2,3,7,2,7,6,3,0,4,3,4,7])
+ newMesh(g,m,points,[0,2,1,0,3,2,4,5,6,4,6,7,0,1,5,0,5,4,1,2,6,1,6,5,2,3,7,2,7,6,3,0,4,3,4,7].reverse())
 }
 export function eave(){
  const g=new T.Group();g.name='WSC-MODULE-076 Kestrel copper-scale eave';
  for(const x of [-1.56,1.55])for(const z of [-1.18,1.11]){
   box(g,sand[x>0?1:0],x,.10,z,.60,.20,.56);
-  box(g,shade,x,1.03,z,.152,1.84,.174);
+  const h=roof(x,z)-.11;
+  box(g,shade,x,h*.5+.08,z,.148,h-.014,.162);
   box(g,brass,x,.34,z,.179,.128,.196);
-  rod(g,oak,[x,.31,z],[x+Math.sign(x)*.08,2.0,z],.075,.066,9);
-  for(const f of [-1,1])rod(g,oak,[x,1.43,z],[x-f*.53,2.12,z],.059,.075,8);
+  box(g,copper,x,h-.045,z,.218,.125,.238);
+  rod(g,oak,[x,.31,z],[x+Math.sign(x)*.042,h-.041,z],.075,.066,9);
+  for(const f of [-1,1]){
+   const xx=x+f*.44,zz=z-Math.sign(z)*.09;
+   rod(g,oak,[x,h-.56,z],[xx,roof(xx,zz)-.089,zz],.056,.057,8);
+  }
  }
  // Overlapping, individually modeled metal scales form an asymmetric upturned sweep.
  for(let i=0;i<15;i++)for(let j=0;j<10;j++){
@@ -41,13 +46,18 @@ export function eave(){
  for(const z of [-1.25,1.25]){
   for(let i=0;i<24;i++){
    const a=-1.92+i*.16,b=a+.16;
-   const top=x=>2.32+(1.45+x)*.24-(z+1.20)**2*.27+.43*Math.exp(-((x-1.64)**2)/.32)+.06;
+   const top=x=>2.34+(1.45+x)*.24-(z+.66)**2*.11+.43*Math.exp(-((x-1.64)**2)/.32)+.06;
    rod(g,i%8===0?pale:copper,[a,top(a),z],[b,top(b),z],.029,.029,8);
   }
  }
- for(const x of [-1.55,-.53,.52,1.52]){
-  const top=2.13+(1.45+x)*.22;
-  rod(g,iron,[x,top-.83,1.13],[x,top,-1.05],.047,.050,8);
+ // Continuous edge rails and transverse timber rafters hug the true profile.
+ for(const z of [-1.16,1.11])for(let i=0;i<23;i++){
+  const a=-1.84+i*.16,b=a+.16;
+  rod(g,oak,[a,roof(a,z)-.087,z],[b,roof(b,z)-.087,z],.073,.073,9);
+ }
+ for(const x of [-1.56,-.50,.58,1.55])for(let j=0;j<12;j++){
+  const a=-1.21+j*.20,b=a+.20;
+  rod(g,iron,[x,roof(x,a)-.052,a],[x,roof(x,b)-.052,b],.047,.050,8);
  }
  return batch(g)
 }
