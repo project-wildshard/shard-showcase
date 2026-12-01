@@ -44,7 +44,7 @@ function patch(x,z,w,r,steps,index){
 patch(wx,wz,1.57,1.46,26,31);
 placed.forEach(([x,z,,s],i)=>patch(x,z,.49*s,.43*s,17,i));
 for(let i=0;i<8;i++){
- const x=wx+Math.sin(i*.53)*.50-.10,z=wz+i*.52-1.04;
+ const x=wx+Math.sin(i*.63)*.64-.26,z=wz+i*.46-2.00;
  if(span(x,z)<3.75)continue;
  const o=mesh(decor,new T.IcosahedronGeometry(1,1),stone[i%4],x,vergeGround(x,z)+.036,z);o.scale.set(.38,.064,.30);o.rotation.y=i*.58;
 }
@@ -78,7 +78,7 @@ const near=placed.map(([x,z,y,s])=>({local:[x,y,z],world:[-z-112,y,x+143],scale:
 sun.position.set(-96,31,29);sun.target.position.set(-69,0,-11);scene.updateMatrixWorld(true);
 function shot(){
  const phone=innerWidth/innerHeight<.72,t={
-   approach:[phone?[-80.0,2.41,-15.4]:[-81.8,2.35,-15.22],[-72,1.85,-6.45]],
+   approach:[phone?[-77.0,2.55,-16.65]:[-77.6,2.63,-17.55],[-72.4,1.89,-8.65]],
    court:[phone?[-66.1,2.24,-7.8]:[-64.35,2.63,-7.9],[-75.0,1.75,-8.55]],
    quince:[phone?[-72.15,2.21,-10.40]:[-72.85,2.18,-10.58],[-70.0,2.18,-8.96]],
  }[view];

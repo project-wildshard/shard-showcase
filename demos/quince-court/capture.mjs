@@ -16,8 +16,8 @@ try{
   const m=await page.evaluate(()=>window.quinceProof());const key=view+'-'+name;
   console.log(key,JSON.stringify(m));assert.equal(m.view,view);
   assert.deepEqual(m.basis.mapGate,[-95,60]);assert.equal(m.base.surfaceHits,1267);assert.equal(m.base.blocked,0);
-  assert.equal(m.base.trees,70);assert.equal(m.base.benches,2);assert.ok(m.near.length>=5);
-  assert.equal(m.metrics.route,m.metrics.clear);assert.equal(m.metrics.floor,m.metrics.hits);
+  assert.equal(m.base.trees,70);assert.equal(m.base.benches,2);assert.equal(m.near.length,5);
+  assert.equal(m.metrics.route,603);assert.equal(m.metrics.route,m.metrics.clear);assert.equal(m.metrics.floor,603);assert.equal(m.metrics.floor,m.metrics.hits);
   assert.ok(m.near.every(e=>e.centerFromRoute>=5.25&&e.retainedTreeMargin>=1.57));assert.deepEqual(errors,[]);
   await page.screenshot({path:out+'/'+key+'.png'});p.frames[key]={viewport:[w,h],...m};await page.close();
  }
