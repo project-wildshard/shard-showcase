@@ -6,7 +6,7 @@
 
 Saga: [cleanroom saga](2026-11-26-opus-cleanroom-saga-master-PLAN.md),
 phase 1. It follows the
-[cleanroom media plan](2026-11-30-opus-cleanroom-media-PLAN.md) (CM),
+[cleanroom media plan](../../../project/archive/2026-11-30-opus-cleanroom-media-PLAN.md) (CM),
 which made every room's `docs/media/`. Surveyed 2026-12-01, read-only,
 against the rooms' checkouts in `~/projects/game-demos/` and the kit
 in [support/media/kit/](support/media/kit/README.md).

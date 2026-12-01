@@ -24,3 +24,8 @@ overrides.
 The file was first named `opus-2026-12-01-…md`, by the write-plan
 skill's pattern. The Plans panel lists only `*-PLAN.md` files, so Jake
 could not see it there. Renamed to the saga's `<date>-opus-…-PLAN.md`.
+
+Later the same day the CM plan closed. t24 handed it over once
+Brasscap's library landed. The site's pin bump moved Brasscap onto
+6bb9a5f, its two stand-in frames came out of showcase.wildshard.io
+(CM12), and the plan went to project/archive/ with its links fixed.

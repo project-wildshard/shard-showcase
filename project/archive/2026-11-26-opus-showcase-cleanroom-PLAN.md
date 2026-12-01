@@ -97,7 +97,7 @@ times, and the clean room's `docs/AAA-PLAN.md`):
 - **Since then:** the media library was shot at `851f7c8`, about two
   hours before `3afcd88`. It is now the reference package for every zone
   room (the [media
-  plan](../../docs/plans-jake/CLEANROOM-SAGA/2026-11-30-opus-cleanroom-media-PLAN.md)),
+  plan](2026-11-30-opus-cleanroom-media-PLAN.md)),
   and the shared checker passes on it.
 
 ## Rows

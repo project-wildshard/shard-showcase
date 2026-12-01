@@ -2,16 +2,18 @@
 
 > Written by: Claude
 
-> **State:** in progress, 2026-12-01: CM1–CM11 and CM13 are done;
-> all eight rooms have a library on GitHub and in the CM10 index.
+> **State:** done, 2026-12-01: every row CM1–CM14 is built, and
+> all nine rooms have a library on GitHub and in the CM10 index.
 > Jake, 2026-12-01: *"Basically complete, and archive cleanroom media
-> by doing brasscap"*: CM9 landed (`78d6c83`–`6bb9a5f`). Open: CM12
-> and CM14, which waited on CM9; the plan archives when they land.
+> by doing brasscap"*: CM9 landed (`78d6c83`–`6bb9a5f`), then CM14
+> (`ab8a814`) and CM12 (showcase.wildshard.io `07a465a`). Archived
+> 2026-12-01. Follow-up: the MV plan (A30) re-shoots every still in
+> portrait, landscape and desktop.
 > Ask: A23.
 
-Saga: [cleanroom saga](2026-11-26-opus-cleanroom-saga-master-PLAN.md),
+Saga: [cleanroom saga](../../docs/plans-jake/CLEANROOM-SAGA/2026-11-26-opus-cleanroom-saga-master-PLAN.md),
 phase 1, beside the
-[zone clean rooms plan](2026-11-26-opus-zone-cleanrooms-PLAN.md).
+[zone clean rooms plan](../../docs/plans-jake/CLEANROOM-SAGA/2026-11-26-opus-zone-cleanrooms-PLAN.md).
 Surveyed 2026-11-30, read-only, against the rooms in
 `~/projects/game-demos/`: Cratefall `3afcd88`, Signal Dunes `aa92536`,
 Nalati `d3f733e`, Sky Reach `2b9ea44`, Driftwood `42ac110`, Pine
@@ -169,7 +171,7 @@ Each row's full brief is in its section below.
 | CM9  | Brasscap                            | done `78d6c83`–`6bb9a5f`    |
 | CM10 | The index, one line per landed room | done: all eight rooms       |
 | CM11 | The kit's Vite config redirects tmp | done `9620fdb`              |
-| CM12 | Brasscap's interim frames leave the site | open: after CM9 is pinned |
+| CM12 | Brasscap's interim frames leave the site | done (site `07a465a`) |
 | CM13 | A 45 s hype cut of all nine rooms       | done `0de454d`, `ba55cf9` |
 | CM14 | Recut the hype trailer with Brasscap footage | done `ab8a814` |
 
@@ -194,8 +196,8 @@ Jake, 2026-11-30 (question tool and chat), after CM2:
 
 ### CM1 The shared kit, spec and checker (here)
 
-**Done** 2026-11-30, `24d1acd`: [PARITY.md](support/media/PARITY.md)
-and [kit/](support/media/kit/README.md). All three done-when checks
+**Done** 2026-11-30, `24d1acd`: [PARITY.md](../../docs/plans-jake/CLEANROOM-SAGA/support/media/PARITY.md)
+and [kit/](../../docs/plans-jake/CLEANROOM-SAGA/support/media/kit/README.md). All three done-when checks
 were run. The kit's still matched Cratefall's own frame (RMSE 0.009),
 and its clip matched in size, length and codec. A grep for the
 foreign names over `kit/` is empty.
@@ -421,7 +423,7 @@ best fit for full parity: its brief is the closest to Cratefall's.
 
 Starts when Jake says its session is idle and the build has a player, a
 HUD and combat. Brief its lane with
-[support/media/lane-brief.md](support/media/lane-brief.md): the read
+[support/media/lane-brief.md](../../docs/plans-jake/CLEANROOM-SAGA/support/media/lane-brief.md): the read
 order, the standalone rule and every lane's lessons from Run 2, plus a
 port block (27370) and an agent-browser session of its own. Before
 shooting, re-run the capability review on the new code and add
@@ -500,6 +502,11 @@ room is listed and every link resolves.
 None. Jake gave the go on 2026-11-30.
 
 ### CM12 Brasscap's interim frames leave the showcase site
+
+**Done** 2026-12-01: the site's pin bump (run 46704975492) pinned
+Brasscap at `6bb9a5f`, which has its library; the two frames and the
+README's line about them left in showcase.wildshard.io `07a465a`, with
+`pnpm check` and `pnpm test:e2e` (56 passed) green there.
 
 Found 2026-12-01 by showcase.wildshard.io's SHOWCASE-MEDIA plan (SM7,
 archived there): every zone page on the site is now built from its

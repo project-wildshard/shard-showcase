@@ -3,7 +3,7 @@
 > Written by: Claude
 
 One line per room whose `docs/media/` package has landed (CM10 of the
-[media plan](../../2026-11-30-opus-cleanroom-media-PLAN.md)). The
+[media plan](../../../../../project/archive/2026-11-30-opus-cleanroom-media-PLAN.md)). The
 spec is [PARITY.md](PARITY.md) and the shared kit is [kit/](kit/).
 
 | Room     | Shot at   | zone | gold | hud | cmbt | feat | clip | trl |

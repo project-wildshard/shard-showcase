@@ -13,7 +13,7 @@ you share nothing with it but the CPU.
 1. Your room's `README.md`, `ZONE-DESCRIPTION.md` and `docs/NEXT.md`
    (if present): what the game is.
 2. The plan (this is in a different repo; read-only for you):
-   `/Users/raynos/projects/games/wildshard/shard-showcase/docs/plans-jake/CLEANROOM-SAGA/2026-11-30-opus-cleanroom-media-PLAN.md`.
+   `/Users/raynos/projects/games/wildshard/shard-showcase/project/archive/2026-11-30-opus-cleanroom-media-PLAN.md`.
    Read "Can it be done?", the "Every lane, in the room" steps, the
    "Lessons from Nalati", and the row for your room. It lists the
    traps for your room (wall-clock timers, missing hooks, flags that

@@ -115,7 +115,7 @@ on GitHub.
 - **Owns:** `support/zones/` here and the eight game-demos folders,
   until Jake takes each one over for its Fable run.
 - **Media packages**
-  ([CM plan](2026-11-30-opus-cleanroom-media-PLAN.md)) add
+  ([CM plan](../../../project/archive/2026-11-30-opus-cleanroom-media-PLAN.md)) add
   `tools/media/` and `docs/media/` to each room while it is idle. A
   room's `golden/` from there counts toward ZC4/ZC5 only once Jake has
   called that build done.

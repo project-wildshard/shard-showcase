@@ -5,7 +5,7 @@
 The bar every zone clean room's `docs/media/` must reach: what
 Cratefall's library has (`showcase-zone-clean-room` at `3afcd88`,
 shot from `851f7c8`), restated as sections, formats and floors. The
-[media plan](../../2026-11-30-opus-cleanroom-media-PLAN.md) owns the
+[media plan](../../../../../project/archive/2026-11-30-opus-cleanroom-media-PLAN.md) owns the
 rows. This spec stays here. A room gets only `kit/` (copied to
 `tools/media/`) and its floors (`tools/media/floors.json`).
 
@@ -104,7 +104,7 @@ a reason of at least a sentence:
 A key is a section (`zone`) or a section and a view (`hud.l`). Good
 reasons come from the room's content, such as no day cycle, no
 weather, ranged combat only or a single layout. The
-[review](../../2026-11-30-opus-cleanroom-media-PLAN.md) lists them per
+[review](../../../../../project/archive/2026-11-30-opus-cleanroom-media-PLAN.md) lists them per
 room. "Not enough time" is not a reason; commit what passed and stop.
 
 ## The checker
