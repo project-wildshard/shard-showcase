@@ -1,6 +1,5 @@
 // The nine-room hype trailer: 45 s, 1920x1080, 30 fps, cut with ffmpeg
-// from each clean room's own 30 s trailer (docs/media/trailer/) and, for a
-// room with no trailer yet, from its golden stills as sliding panels.
+// from each clean room's own 30 s trailer (docs/media/trailer/).
 //
 //   node src/scripts/hype-trailer/cut.mjs [--rooms <dir>] [--out <dir>]
 //
@@ -39,17 +38,14 @@ const TRAILER = {
   dragon: ['nine-dragon-clean-room', 'nine-dragon-stack', 26.43],
   drift: ['driftwood-clean-room', 'driftwood', 26.54],
   moss: ['mossgate-clean-room', 'mossgate', 25.0],
+  brass: ['brasscap-clean-room', 'brasscap', 26.0],
 };
 const file = (room) => {
   const [dir, name] = TRAILER[room];
   return join(ROOMS, dir, 'docs/media/trailer', `${name}-30s.mp4`);
 };
-const BRASS = join(ROOMS, 'brasscap-clean-room/docs/media/golden');
-const still = (name) => join(BRASS, `${name}.jpg`);
-const BRASS_SUB = 'A RAILROAD TOWN AT THE END OF A LONG SUNSET';
-const BRASS_END = 'TAKE THE SHERIFF’S DOLLAR.';
 
-// Video: [room, from seconds, frames, what] or ['brass', [stills], frames, what].
+// Video: [room, from seconds, frames, what, options?].
 // Every `from` sits inside one shot of that room's trailer (its cuts.json).
 const VIDEO = [
   // Act 1, the worlds: 36 frames each (10.8 s).
@@ -60,7 +56,7 @@ const VIDEO = [
   ['pine', 3.3, 36, 'the Heartpine'],
   ['nalati', 5.6, 36, 'the herd'],
   ['moss', 0.6, 36, 'the hollow at dawn'],
-  ['brass', ['widows-needle', 'town-from-above', 'needles'], 36, 'the mesa'],
+  ['brass', 0.5, 36, 'the town under the mesa'],
   ['cratefall', 0.6, 36, 'Brasswick'],
   // Act 2, things to do and then a fight (26.6 s).
   ['pine', 12.6, 36, 'the city in the crowns'],
@@ -71,7 +67,9 @@ const VIDEO = [
   ['moss', 8.4, 48, 'the fire staff'],
   ['dunes', 7.1, 33, 'the sand slide'],
   ['dunes', 13.6, 42, 'the dune fight'],
-  ['brass', ['depot', 'hollow', 'saloon'], 90, 'depot, hollow, saloon'],
+  ['brass', 5.8, 30, 'the train'],
+  ['brass', 14.9, 30, 'the revolvers'],
+  ['brass', 19.0, 30, 'the gatling'],
   ['drift', 5.9, 30, 'the zipline'],
   ['drift', 9.3, 24, 'the manta ride'],
   ['drift', 16.2, 36, 'the sword'],
@@ -91,14 +89,14 @@ const VIDEO = [
   ['dunes', 22.6, 12, 'Uzur'],
   ['pine', 21.7, 12, 'the king'],
   ['moss', 21.6, 12, 'the Old Hush'],
-  ['brass', ['mother-lode', 'perdition', 'storm'], 12, 'the deep'],
+  ['brass', 21.0, 12, 'the queen'],
   ['cratefall', 23.0, 12, 'the Crate Titan'],
   // ... and all nine title cards (4 s), held to the last frame.
   ['grid', null, 120, 'all nine'],
 ];
 
 // Sound: [room, from seconds, seconds], back to back. Act 2 follows its
-// pictures; Brasscap rides on from the dune fight; Cratefall's titan runs
+// pictures; Cratefall's titan runs
 // on into its own beat and title sting under the finale.
 const AUDIO = [
   ['cratefall', 2.4, 10.8],
@@ -109,7 +107,10 @@ const AUDIO = [
   ['moss', 12.2, 1.4],
   ['moss', 8.4, 1.6],
   ['dunes', 7.1, 1.1],
-  ['dunes', 13.6, 4.4],
+  ['dunes', 13.6, 1.4],
+  ['brass', 5.8, 1.0],
+  ['brass', 14.9, 1.0],
+  ['brass', 19.0, 1.0],
   ['drift', 5.9, 1.0],
   ['drift', 9.3, 0.8],
   ['drift', 16.2, 1.2],
@@ -143,110 +144,14 @@ for (const room of Object.keys(TRAILER)) {
   if (!existsSync(file(room))) throw new Error(`no trailer: ${file(room)}`);
 }
 
-/** Three portrait stills side by side, sliding up in turn, each panning slowly. */
-function panels(stills, frames, out) {
-  const pw = 636;
-  const gap = 6;
-  const stagger = frames > 24 ? 3 : 1;
-  const inputs = stills.flatMap((s) => ['-loop', '1', '-framerate', `${FPS}`, '-t', `${frames / FPS}`, '-i', still(s)]);
-  const parts = stills.map((_, i) => {
-    const dir = i % 2 ? `(ih-${H})*(1-n/${frames})` : `(ih-${H})*n/${frames}`;
-    return `[${i}:v]scale=${pw}:-2,crop=${pw}:${H}:0:'${dir}',setsar=1[p${i}]`;
-  });
-  let chain = `color=c=black:s=${W}x${H}:r=${FPS}:d=${frames / FPS}[b0]`;
-  stills.forEach((_, i) => {
-    const x = i * (pw + gap);
-    const k = i * stagger;
-    const y = `if(lt(n,${k}),${H},if(lt(n,${k + 4}),${H}*(1-(n-${k})/4),0))`;
-    chain += `;[b${i}][p${i}]overlay=x=${x}:y='${y}':eval=frame[b${i + 1}]`;
-  });
-  ff([
-    ...inputs,
-    '-filter_complex',
-    `${parts.join(';')};${chain}`,
-    '-map',
-    `[b${stills.length}]`,
-    '-frames:v',
-    `${frames}`,
-    ...X264,
-    out,
-  ]);
-}
-
-/** Brasscap's title card, drawn like the others: a frame, a heavy title. */
-function brassCard(out) {
-  const font = '/System/Library/Fonts/Supplemental/Arial Black.ttf';
-  const thin = '/System/Library/Fonts/Supplemental/Arial Bold.ttf';
-  execFileSync('magick', [
-    still('town-from-above'),
-    '-resize',
-    '640x',
-    '-gravity',
-    'center',
-    '-crop',
-    '640x360+0+0',
-    '+repage',
-    '-fill',
-    '#0006',
-    '-draw',
-    'rectangle 0,0 640,360',
-    '-font',
-    font,
-    '-pointsize',
-    '54',
-    '-kerning',
-    '2',
-    '-fill',
-    '#0008',
-    '-annotate',
-    '+2-28',
-    'BRASSCAP',
-    '-fill',
-    'white',
-    '-annotate',
-    '+0-30',
-    'BRASSCAP',
-    '-pointsize',
-    '30',
-    '-fill',
-    '#0008',
-    '-annotate',
-    '+2+22',
-    'MESA',
-    '-fill',
-    'white',
-    '-annotate',
-    '+0+20',
-    'MESA',
-    '-font',
-    thin,
-    '-pointsize',
-    '11',
-    '-fill',
-    'white',
-    '-annotate',
-    '+0+62',
-    BRASS_SUB,
-    '-fill',
-    '#f3c46b',
-    '-annotate',
-    '+0+82',
-    BRASS_END,
-    out,
-  ]);
-}
-
 /** All nine title cards in a 3x3 grid with thin gutters, popping in one by one. */
 function grid(frames, out) {
-  const order = ['cratefall', 'nalati', 'sky', 'dunes', 'pine', 'dragon', 'drift', 'moss'];
-  const card = join(PIECES, 'brass-card.png');
-  brassCard(card);
+  const order = ['cratefall', 'nalati', 'sky', 'dunes', 'pine', 'dragon', 'drift', 'moss', 'brass'];
   const inputs = order.flatMap((r) => ['-ss', `${TRAILER[r][2]}`, '-t', `${frames / FPS}`, '-i', file(r)]);
-  inputs.push('-loop', '1', '-framerate', `${FPS}`, '-t', `${frames / FPS}`, '-i', card);
   const cw = W / 3;
   const ch = H / 3;
   const g = 3; // half a gutter
-  const cells = [...order, 'brass'].map((_, i) => {
+  const cells = order.map((_, i) => {
     const k = i * 3;
     return (
       `[${i}:v]fps=${FPS},scale=${cw - 2 * g}:${ch - 2 * g},setsar=1,pad=${cw}:${ch}:${g}:${g}:black,` +
@@ -271,7 +176,6 @@ function shot(room, from, frames, opts, out) {
 const pieces = VIDEO.map(([room, from, frames, , opts], i) => {
   const out = join(PIECES, `${String(i).padStart(2, '0')}-${room}.mp4`);
   if (room === 'grid') grid(frames, out);
-  else if (room === 'brass') panels(from, frames, out);
   else shot(room, from, frames, opts, out);
   return out;
 });

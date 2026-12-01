@@ -27,3 +27,9 @@ A booms, risers and whooshes layer made from sines and noise, plus a
 compressor, low end, width and a limiter, takes it to -12 LUFS. A
 light contrast and saturation grade lifts the paler rooms (Sky Reach's
 haze, Pine Hollow's fog).
+
+Cut 3 (CM14), the same day: Brasscap's own trailer landed, so its
+still panels gave way to its footage (the town under the mesa, the
+train, the revolvers, the gatling, the bone-wyrm queen) with its own
+sound and title card, and the still-panel code went. Every shot in the
+trailer is now game footage from the nine rooms' own trailers.
