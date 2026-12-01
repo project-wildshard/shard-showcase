@@ -24,6 +24,7 @@ import sys
 HERE = pathlib.Path(__file__).resolve().parent
 DEMOS = pathlib.Path.home() / "projects" / "game-demos"
 
+sys.dont_write_bytecode = True  # no __pycache__ left in the docs folder
 spec = importlib.util.spec_from_file_location("fable_usage", HERE / "fable-usage.py")
 fable_usage = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(fable_usage)

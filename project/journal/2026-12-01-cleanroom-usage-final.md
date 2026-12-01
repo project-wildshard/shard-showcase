@@ -19,3 +19,4 @@ someone reopens a room.
 - The Clean Room Stats dashboard got the new CSV and its snapshot
   line now says every room is finished.
 - Filed the ask (A29) late, at exit; it was done before it existed.
+- cleanroom-stats.py no longer leaves a __pycache__ in support/.
