@@ -152,3 +152,7 @@ Signal Dunes (5.94, projected 6.48) and Sky Reach (5.84, projected
 6.55) have merged briefs. Every writer reached for fair fights and a
 quiet HUD, and most for other adventurers with a light chat: the
 same gaps the board showed in every room.
+
+Driftwood (projected 6.56) and Pine Hollow (6.16) merged next. Pine
+Hollow stays the weakest room even after its brief, because its
+animation (A) starts at 4.25.
