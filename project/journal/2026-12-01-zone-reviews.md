@@ -67,3 +67,11 @@ four engine zones between 3.0 and 5.2. No clean room reaches 7 in UI
 or Polish. None of the four engine zones plays under its own
 wildshard dev, and staging's zone cards are crossed for three of them;
 both are worth a word to the engine side.
+
+## Brasscap media lane (CM9)
+
+Jake called Brasscap done and asked to finish the media plan with it,
+then archive. Brasscap on the mini was clean and level at `61b5ae6`
+with no agent in it, so I cloned it here and started one Opus lane on
+port 27370 with the shared lane brief. It uses npm, not pnpm, and
+bakes before it builds; the brief said so.
