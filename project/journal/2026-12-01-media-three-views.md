@@ -119,3 +119,13 @@ small turn of the held camera fixed each. Shooting landscape-only
 probe shots (temporary ids, deleted after) was a quick way to try
 four approaches at once. Swimming, dropped in CM, came back as the
 20th feature once the boom rose and looked away from the sun.
+
+MV7, Driftwood, in about 1.3 hours. The plan's warning held: the
+undersea and Dry Deep stills were the worst wide takes. Their boom
+lenses sat low behind the hero, so in a wide frame a crystal, a kelp
+stem or a rock filled a third of it. Raising the boom and looking down
+fixed them. That needed the staging helpers to resolve per-view
+options, so a shot's `lens` can move the boom, not only the camera.
+A surprise: the underwater harpoon's shark, spawned at the old depth,
+now sank through the sea floor into the Dry Deep, so every take showed
+empty water. It spawns higher now. No still needed `single`.

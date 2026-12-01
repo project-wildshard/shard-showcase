@@ -12,7 +12,7 @@ spec is [PARITY.md](PARITY.md) and the shared kit is [kit/](kit/).
 | Nalati   | `62b9bfe` |   44 |   17 |  21 |   25 |   21 |   15 |   4 |
 | Sky Reach| `7dfbbcf` |   53 |   18 |  19 |   31 |   23 |   21 |   4 |
 | PineHollw| `8f0c51c` |   47 |   16 |  18 |   27 |   20 |   17 |   4 |
-| Driftwood| `42ac110` |   56 |   20 |  63 |   32 |   22 |   19 |   4 |
+| Driftwood| `809b6b8` |   56 |   20 |  25 |   32 |   22 |   19 |   4 |
 | NineDragn| `401dbe5` |   46 |   18 |  56 |   28 |   22 |   18 |   4 |
 | Mossgate | `cd66428` |   50 |   18 |  54 |   34 |   23 |   17 |   4 |
 | SignalDun| `b970912` |   52 |   25 |  25 |   29 |   22 |   17 |   4 |
@@ -44,7 +44,10 @@ spec is [PARITY.md](PARITY.md) and the shared kit is [kit/](kit/).
 - **Driftwood:**
   `~/projects/game-demos/driftwood-clean-room/docs/media/`,
   <https://github.com/Raynos/driftwood-clean-room/tree/main/docs/media>.
-  Media commits `6a84d13`–`8e44c79`.
+  Media commits `6a84d13`–`8e44c79`; three views `809b6b8`–`1df6973`.
+  Its still counts are shots, each in portrait, landscape and desktop
+  (155 shots, 465 takes); clips and trailers are still from `42ac110`.
+  About 99 MB.
 - **Nine Dragon:**
   `~/projects/game-demos/nine-dragon-clean-room/docs/media/`,
   <https://github.com/Raynos/nine-dragon-clean-room/tree/main/docs/media>.

@@ -76,7 +76,7 @@ Read in this order:
 | MV4  | Signal Dunes                       | done `b970912`–`48708d7` |
 | MV5  | Pine Hollow                        | done `8f0c51c`–`e167901` |
 | MV6  | Nine Dragon                                 | open, after MV1 |
-| MV7  | Driftwood                                   | open, after MV1 |
+| MV7  | Driftwood                          | done `809b6b8`–`1df6973` |
 | MV8  | Mossgate                                    | open, after MV1 |
 | MV9  | Cratefall (the Showcase room)               | open, after MV1 |
 | MV10 | Brasscap                                    | open, after MV1 |
@@ -285,6 +285,35 @@ three, as was the old portrait). Weakest: Greyjaw Den (boughs over
 the top, still Weak), Unit Seven (small among the station's lamps,
 now Weak), swimming (the body is lost under the water, Weak) and the
 Starstring (Weak kept). About 1.2 hours of agent time.
+
+**MV7 Driftwood: done** 2026-12-01, `809b6b8`–`1df6973` in the room,
+on its `origin/main` (mini fast-forwarded; Jake's untracked
+`items2.png` left alone); `check.mjs` passes. 56 zone, 20 golden, 25
+HUD, 32 combat and 22 features: 155 shots, each in p, l and d, so 465
+takes (about 99 MB with the untouched clips and trailers). The
+accumulator snap and the game's own storm-front starter are kept. No
+single-view shots: the eight HUD stills with one or two views and
+the four landscape-only day frames read fine in all three. Every
+golden frame opens to 72° in portrait. The adapter now honours `fov`
+on a rig hold (it holds the rig's fov kick), and every staging
+helper resolves `p`/`l`/`d` options, so a shot-level `lens` can move
+a helper's boom (`up`, `back`, `lookUp`) as well as the camera. Lens
+fixes on 11 shots. Undersea and Dry Deep, all in the wide takes:
+Stormglass Quarry and the Standing Kelp raise the boom and look down
+(a crystal and the kelp hid the hero), Emberroot Forge comes in
+closer and higher past a rock, the Sunken Palace and Maelstrom Keep
+look lower so the hero clears the HUD, and Old Hunger turns and pulls
+in off a pillar that took half the frame. Elsewhere: the Mossback
+ruins and Old Pincer pitch down off the health bar, the Gale-Rider
+pitches up so the bird is in frame, and the Sandpiper turns off a
+Crown Stone. In every view, the Bonefields roster turns toward the
+foes. A staging fix too: the underwater harpoon's Tigerfin, spawned
+at the old depth, now sank through to the Dry Deep and left an
+empty sea in all three takes, so it spawns higher. Captain Scuttle now reads in every
+view, so his Weak is gone. Weakest: Rustjaw, Greatmaw, Cindermaw and
+the Mother of Lures (still small or hidden, Weak kept), the Bonefields
+roster (the hound behind the hero, still Weak) and the Sunken Palace
+(dim, Weak). About 1.3 hours of agent time.
 
 ### MV11 The showcase site shows the three together
 
