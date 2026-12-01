@@ -1,13 +1,13 @@
 #!/usr/bin/env node
 // repo-kit's Vite/Vitest temp redirect and janitor. One copy lives in repo-kit; every org repo carries a byte-identical
-// copy at scripts/vite-tmp.mjs, and repo-kit's test/tooling/vite-tmp-coverage.test.mjs fails when a repo's Vite or
+// copy at src/scripts/.kit/vite-tmp.mjs, and repo-kit's src/test/.kit/vite-tmp-coverage.test.mjs fails when a repo's Vite or
 // Vitest config does not use it or its copy drifts. Background: meta docs/plans/TEMP-HYGIENE-PLAN.md.
 //
 // macOS empties /private/tmp and $TMPDIR at boot, before login, and a boot with many files there hangs. Vitest 5 writes
 // every transformed module under join(os.tmpdir(), nanoid()) (a 21-character folder holding client/ and ssr/), and a
 // killed run never removes it. viteTmpRoot() points TMPDIR at <repo>/tmp/vitest/<pid> while the config loads, which is
 // before Vitest creates either temp folder, and removes that folder when Vitest closes or the process exits.
-// Run directly (`node scripts/vite-tmp.mjs [--dry-run]`) it is the janitor: dead runs' folders in tmp/vitest, the
+// Run directly (`node src/scripts/.kit/vite-tmp.mjs [--dry-run]`) it is the janitor: dead runs' folders in tmp/vitest, the
 // stale Vitest folders already in the system temp dir, and an over-size compile cache.
 import { spawn } from 'node:child_process';
 import { lstatSync, mkdirSync, readdirSync, rmSync, statSync, writeFileSync } from 'node:fs';

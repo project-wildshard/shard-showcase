@@ -13,6 +13,10 @@ repeatable and every clip is smooth, however busy the machine is.
 ## Using it in a game
 
 1. Copy this folder, whole, to `tools/media/` in the game's repo.
+   Copy repo-kit's `scripts/vite-tmp.mjs` and `scripts/vite-tmp.d.mts`
+   to the game's `scripts/`, byte for byte, unless it has them:
+   `trailer/vite.audio.config.ts` calls their `viteTmpRoot()`, which
+   keeps Vite's temp files in the repo's `tmp/`.
 2. Copy and fill in the templates. Delete each template once it is
    copied:
    - `adapter.template.js` to `adapter.js`: the game's verbs.
