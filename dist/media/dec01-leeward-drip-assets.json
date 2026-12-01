@@ -1,0 +1,16 @@
+{
+  "scope": "Standalone and exact browser reimports; no level transforms, donors or navigation.",
+  "models": [
+    {
+      "file": "wsc-prop-122-copper-rain-chain.glb",
+      "size": [
+        0.28,
+        4.194,
+        0.28883
+      ],
+      "triangles": 5892,
+      "bytes": 186908,
+      "sha256": "789cf63926a6e7ac499c9e3bb3887308ffa37eb23ffbb8a3a5f18b734cd8f5a0"
+    }
+  ]
+}
