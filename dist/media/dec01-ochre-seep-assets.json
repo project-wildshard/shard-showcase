@@ -1,0 +1,27 @@
+{
+  "scope": "Standalone and exact browser reimports; no level transforms, donors or navigation.",
+  "models": [
+    {
+      "file": "wsc-module-070-ochre-basalt-bank.glb",
+      "size": [
+        5.46651,
+        1.18103,
+        2.23402
+      ],
+      "triangles": 3948,
+      "bytes": 90140,
+      "sha256": "1f6a071f17f2d27875ff875cf00a55adef8c2aef979bd0e3118d59216a022b66"
+    },
+    {
+      "file": "wsc-prop-120-ironlace-rush.glb",
+      "size": [
+        1.17352,
+        0.94855,
+        1.07496
+      ],
+      "triangles": 1212,
+      "bytes": 46384,
+      "sha256": "e867f4bffdfe665316b22ae26d8cde8b9c7af7cc6efe479c8da169c9dedd24ee"
+    }
+  ]
+}
