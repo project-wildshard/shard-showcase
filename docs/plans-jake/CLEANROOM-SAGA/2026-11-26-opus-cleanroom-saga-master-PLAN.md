@@ -18,7 +18,7 @@
 >   the cleanrooms are done"*. Phases 2 and 3 wait for every clean
 >   room; agents propose no format or engine work before then.
 >
-> Ask: A19, A27.
+> Ask: A19, A27, A28.
 
 Research:
 [support/cleanroom-research.md](support/cleanroom-research.md). It
@@ -102,6 +102,11 @@ clean room proved, in the zone's own art direction.
   Starter packs, then each zone's one-shot, built to V1. Beside it,
   [2026-11-30-opus-cleanroom-media-PLAN.md](2026-11-30-opus-cleanroom-media-PLAN.md):
   a Cratefall-sized `docs/media/` package in each room.
+- **Beside phase 1:**
+  [2026-11-30-opus-zone-review-PLAN.md](2026-11-30-opus-zone-review-PLAN.md),
+  a draft: one rubric (Kitchen Sink goal, a fun zone, the expected
+  standards) and a review of the four Wildshard zones and the eight
+  clean rooms (A28).
 - **Phase 2:** the docs site lives in the shard-format repo, under its
   own commits (D37). Explainer artifacts for Jake are published from
   this saga. Plan row: ZC-F in the phase 1 plan tracks the link back.

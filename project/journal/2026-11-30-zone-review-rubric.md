@@ -1,0 +1,23 @@
+# A rubric before twelve zone reviews
+
+> Written by: Claude
+
+A28. Jake wanted a full review of the four Wildshard zones and the
+eight clean rooms, then stopped it before it started: the rubric comes
+first. He named the lenses as he went (the Kitchen Sink's goal, a fun
+zone, the expected standards), then asked what his own plans already
+say a good zone, a good MMO, a good HUD and "polished & finished" are.
+
+A background agent searched meta, singleplayer and this repo and found
+the four plans he named: GW2-ZONES and WORLDCLAW-SHARD in
+singleplayer, and PS5-feel and prototype-to-MMO here. It also found
+about fifteen others, from the HUD grill to FINISH-LINE. I
+spot-checked six of its quotes against the files before using any.
+They go in `support/zone-review/WHAT-GOOD-LOOKS-LIKE.md`, with the
+seven places his plans contradict each other.
+
+The rubric has four lenses, one per question, and 46 criteria. Each
+scores 0–4 with evidence, and "?" when it isn't measured. A two-lane
+calibration on Cratefall is the plan's own test: if two lanes can't
+agree within a point, the rubric isn't ready. The draft lets the
+newest decision win each contradiction, and asks Jake to confirm.
