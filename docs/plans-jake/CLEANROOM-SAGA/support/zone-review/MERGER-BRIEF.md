@@ -61,8 +61,17 @@ End with exactly one JSON block, every criterion present:
 {"zone": "<zone>", "side": "<cleanroom|wildshard>", "sha": "<sha>",
  "author": "merged",
  "scores": {"G1": 7, "G2": null, "...": 0},
- "opus": {"G1": 7, "...": 0}, "codex": {"G1": 6, "...": 0}}
+ "opus": {"G1": 7, "...": 0}, "codex": {"G1": 6, "...": 0},
+ "notes": {"G1": {"s": "<strength paragraph>",
+                  "w": "<weakness paragraph>",
+                  "e": "<evidence paths>"}, "...": {}},
+ "verdict": "<the verdict paragraph>",
+ "top_strengths": ["...", "..."], "top_gaps": ["...", "..."],
+ "fix_first": ["...", "..."]}
 ```
+
+The board is built from this block alone, so `notes` holds the same
+merged strength and weakness text as the table, for every criterion.
 
 ## Done when
 

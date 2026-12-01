@@ -66,3 +66,10 @@ context-driven HUDs, a clear middle). The reviewers and mergers share
 two briefs, so the two blind drafts differ by model, not by
 instructions. They run in waves of four zones, so at most eight
 headless browsers share the machine.
+
+Reviews are under way. One Opus reviewer found that two rooms on this
+Mac (Nalati, Cratefall) have no node_modules, and a plain pnpm install
+in a scratch copy under tmp/ walks up into this repo's workspace. No
+harm was done, and the brief now says --ignore-workspace. The merger
+JSON also carries every strength and weakness, so the board can show
+them from that block alone.

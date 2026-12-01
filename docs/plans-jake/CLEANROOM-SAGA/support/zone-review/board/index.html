@@ -1,0 +1,162 @@
+<title>Zone Review Board</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a scorecard for Jake, read and clicked through
+   IDEA a league table: zones as columns ranked by overall score, criteria as rows
+   PICTURE the 56-row by 12-zone heatmap, warm below the floor of 7, cool above it
+   COLOUR white, ink #121212, warm ramp to #c0392b below 7, cool ramp to #1f6f8b at 7 and up, red tab
+   TYPE Source Serif 4 600 display + Inter
+   LAYOUT finding and key figures on top; heatmap left with a sticky detail panel right; on phones a bottom sheet */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#10191e);--ink:light-dark(#121212,#e9eef0);--mute:light-dark(#5b6266,#9aa7ad);--rule:light-dark(#d5dde1,#2a3a42);--panel:light-dark(#eef3f5,#172630);--red:light-dark(#e3120b,#ff5a4f);--na:light-dark(#e4e7e9,#26333a)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:15px/1.5 Inter,system-ui,sans-serif;overflow-x:clip;margin:0}
+.band{padding-block:clamp(20px,3vw,40px);padding-left:max(4vw,16px,env(safe-area-inset-left,0px));padding-right:max(4vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1400px;margin:0 auto}
+.tab{display:inline-block;background:var(--red);color:#fff;font-weight:600;font-size:13px;padding:4px 10px;margin-bottom:14px}
+h1,h2,h3{font-family:"Source Serif 4",Georgia,serif;font-weight:600;letter-spacing:-.02em;line-height:1.1;margin:0}
+h1{font-size:clamp(28px,3.8vw,44px);max-width:26ch}
+h2{font-size:22px;margin-bottom:6px}
+.lede{font-size:16px;max-width:75ch;margin:10px 0 0;color:var(--mute)}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(10em,1fr));gap:12px;margin-top:20px;border-top:2px solid var(--ink);padding-top:12px}
+.figs b{display:block;font-family:"Source Serif 4",Georgia,serif;font-size:30px;line-height:1.1;font-variant-numeric:tabular-nums}
+.figs span{font-size:13px;color:var(--mute)}
+.main{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:24px;align-items:start}
+.scroll{overflow-x:auto}
+table{border-collapse:separate;border-spacing:2px;font-size:13px;width:100%}
+th{font-weight:600;color:var(--mute);vertical-align:bottom;padding:2px}
+th.z{writing-mode:vertical-rl;transform:rotate(180deg);height:118px;text-align:left;white-space:nowrap;cursor:pointer;color:var(--ink)}
+th.z small{color:var(--mute);font-weight:400}
+th.z.ws{color:var(--mute)}
+td.l{white-space:nowrap;padding-right:8px;max-width:220px;overflow:hidden;text-overflow:ellipsis}
+td.l.cat{font-weight:600;padding-top:10px}
+td.c{width:44px;min-width:30px;height:24px;text-align:center;font-variant-numeric:tabular-nums;cursor:pointer;border-radius:2px;font-weight:500}
+td.c.cat{font-weight:700;height:28px}
+td.c.na{background:var(--na);color:var(--mute)}
+td.c:focus-visible,td.c.sel{outline:2px solid var(--ink);outline-offset:1px}
+td.c .best{font-size:9px;vertical-align:super}
+tr.overall td{border-bottom:2px solid var(--ink)}
+.key{display:flex;flex-wrap:wrap;gap:6px 16px;margin:10px 0;font-size:13px;color:var(--mute);align-items:center}
+.ramp{display:inline-flex;gap:1px}
+.ramp i{display:inline-block;width:18px;height:12px}
+.panel{position:sticky;top:12px;background:var(--panel);padding:18px;max-height:calc(100vh - 24px);overflow:auto}
+.panel .sc{display:flex;gap:16px;margin:10px 0;font-variant-numeric:tabular-nums}
+.panel .sc b{font-family:"Source Serif 4",Georgia,serif;font-size:34px;line-height:1}
+.panel .sc span{display:block;font-size:12px;color:var(--mute)}
+.panel h4{margin:14px 0 4px;font-size:13px}
+.panel p{margin:0 0 8px}
+.panel ul{padding-left:18px;margin:4px 0}
+.panel code{font-size:12px;overflow-wrap:anywhere}
+.close{display:none}
+.empty{color:var(--mute)}
+@media(max-width:1000px){.main{grid-template-columns:minmax(0,1fr)}.panel{position:fixed;left:0;right:0;bottom:0;top:auto;max-height:55vh;z-index:5;padding:16px max(16px,env(safe-area-inset-left,0px)) calc(16px + env(safe-area-inset-bottom,0px));box-shadow:0 -1px 0 var(--rule)}.panel[hidden]{display:none}.close{display:block;float:right;font:inherit;background:none;border:1px solid var(--rule);color:var(--ink);padding:4px 10px;cursor:pointer}}
+@media(max-width:600px){td.l{max-width:120px}td.c{width:28px;font-size:11px}th.z{height:96px;font-size:11px}}
+</style>
+
+<section class="band">
+<div class="wrap">
+<div class="tab">Zone review · round 0</div>
+<h1 id="headline">Twelve zones scored on 56 criteria</h1>
+<p class="lede" id="lede">Each zone was reviewed twice, blind, by an Opus 5.5 and a Codex GPT 6.2 sol, and the two reviews were merged by a third Opus. Scores are out of 10; the round-1 floor is 7.</p>
+<div class="figs" id="figs"></div>
+</div>
+</section>
+
+<section class="band" style="padding-top:0">
+<div class="wrap main">
+<div>
+<div class="key">
+<span>Score</span>
+<span class="ramp" id="ramp"></span>
+<span>below the floor of 7 is warm, 7 and up is cool</span>
+<span>· ? not measured</span>
+<span>· ▲ best of all zones</span>
+<span>· grey names are the Wildshard engine zones (a source only)</span>
+</div>
+<div class="scroll"><table id="grid" aria-label="Scores by criterion and zone"></table></div>
+</div>
+<aside class="panel" id="panel">
+<button class="close" id="close" type="button">Close</button>
+<div id="detail"><h2>Pick a cell</h2><p class="empty">Click any score to see the merged strength, weakness and evidence, and what each reviewer gave it. Click a zone's name for its verdict and fix-first list.</p></div>
+</aside>
+</div>
+</section>
+
+<script>
+{
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const warm=['#a3261b','#c0392b','#d4573a','#e07b4c','#eaa06a','#f2c48f','#f7dfb9'];
+const cool=['#cfe6ee','#8cc3d6','#3f8fae','#1f6f8b'];
+const col=v=>v==null?null:(v<7?warm[Math.max(0,Math.min(6,Math.floor(v)))]:cool[Math.max(0,Math.min(3,Math.floor(v)-7))]);
+const ink=v=>v==null?'':((v<2.5||v>=8.5)?'#fff':'#121212');
+const avg=a=>{const n=a.filter(x=>x!=null);return n.length?n.reduce((s,x)=>s+x,0)/n.length:null};
+const f1=v=>v==null?'?':(Math.round(v*10)/10).toFixed(1);
+const short=t=>String(t).split(/[:;(]/)[0];
+const label=z=>{const n={cratefall:'Cratefall','signal-dunes':'Signal Dunes',nalati:'Nalati','sky-reach':'Sky Reach',driftwood:'Driftwood','pine-hollow':'Pine Hollow','nine-dragon':'Nine Dragon',mossgate:'Mossgate'};const slug=z.folder.replace(/^(cleanroom|wildshard)-/,'');return n[slug]||z.zone||slug};
+document.getElementById('ramp').innerHTML=[...warm,...cool].map(c=>'<i style="background:'+c+'"></i>').join('');
+const panel=document.getElementById('panel'),detail=document.getElementById('detail');
+const narrow=()=>matchMedia('(max-width:1000px)').matches;
+document.getElementById('close').onclick=()=>{panel.hidden=true};
+if(narrow())panel.hidden=true;
+fetch('data.json').then(r=>r.json()).then(D=>{
+  const cats=D.categories,crit=D.criteria;
+  const zs=D.zones.map(z=>{
+    const s=z.scores||{};
+    const cs={};cats.forEach(c=>{cs[c.id]=avg(c.criteria.map(k=>s[k]))});
+    return {...z,name:label(z),ws:z.side==='wildshard',cat:cs,overall:avg(cats.map(c=>cs[c.id]))};
+  }).sort((a,b)=>(b.overall??-1)-(a.overall??-1));
+  const best={};Object.keys(crit).forEach(k=>{const v=zs.map(z=>z.scores?.[k]).filter(x=>x!=null);best[k]=v.length?Math.max(...v):null});
+  const cells=zs.flatMap(z=>Object.keys(crit).map(k=>z.scores?.[k])).filter(x=>x!=null);
+  const atFloor=cells.filter(x=>x>=7).length;
+  const cr=zs.filter(z=>!z.ws),clear=cr.filter(z=>cats.every(c=>z.cat[c.id]!=null&&z.cat[c.id]>=7)).length;
+  const top=zs[0];
+  if(top){
+    document.getElementById('headline').textContent=top.name+' leads at '+f1(top.overall)+'; '+clear+' of '+cr.length+' clean rooms already clear 7 in every category';
+  }
+  document.getElementById('figs').innerHTML=[
+    [zs.length,'zones scored'],
+    [top?f1(top.overall):'?','best overall ('+(top?esc(top.name):'')+')'],
+    [f1(avg(zs.map(z=>z.overall))),'mean overall score'],
+    [cells.length?Math.round(atFloor/cells.length*100)+'%':'?','of scores at 7 or more'],
+    [cells.length?zs.flatMap(z=>Object.keys(crit).map(k=>z.scores?.[k])).filter(x=>x==null).length:'?','scores left ?']
+  ].map(([b,s])=>'<div><b>'+b+'</b><span>'+s+'</span></div>').join('');
+  const td=(v,cls,attrs,mark)=>{const c=col(v);return '<td tabindex="0" class="c '+cls+(v==null?' na':'')+'" '+attrs+(c?' style="background:'+c+';color:'+ink(v)+'"':'')+'>'+(v==null?'?':(Number.isInteger(v)?v:f1(v)))+(mark?'<span class="best">▲</span>':'')+'</td>'};
+  let h='<thead><tr><th></th>'+zs.map((z,i)=>'<th class="z'+(z.ws?' ws':'')+'" data-z="'+i+'" tabindex="0">'+esc(z.name)+' <small>'+(z.ws?'engine':'clean room')+'</small></th>').join('')+'</tr></thead><tbody>';
+  h+='<tr class="overall"><td class="l cat">Overall</td>'+zs.map((z,i)=>td(z.overall,'cat','data-z="'+i+'" data-k="*"')).join('')+'</tr>';
+  cats.forEach(c=>{
+    h+='<tr><td class="l cat">'+esc(c.name)+'</td>'+zs.map((z,i)=>td(z.cat[c.id],'cat','data-z="'+i+'" data-k="'+c.id+'"')).join('')+'</tr>';
+    c.criteria.forEach(k=>{
+      h+='<tr><td class="l" title="'+esc(crit[k])+'">'+k+' '+esc(short(crit[k]))+'</td>'+zs.map((z,i)=>{const v=z.scores?.[k];return td(v,'','data-z="'+i+'" data-k="'+k+'"',v!=null&&v===best[k]&&v>0)}).join('')+'</tr>';
+    });
+  });
+  const grid=document.getElementById('grid');
+  grid.innerHTML=h+'</tbody>';
+  const showZone=z=>{
+    const list=a=>a&&a.length?'<ul>'+a.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul>':'<p class="empty">none listed</p>';
+    detail.innerHTML='<h2>'+esc(z.name)+'</h2><p class="empty">'+(z.ws?'Wildshard engine zone':'Clean room')+' · <code>'+esc((z.sha||'').slice(0,8))+'</code></p>'+
+      '<div class="sc"><div><b>'+f1(z.overall)+'</b><span>overall</span></div>'+cats.map(c=>'<div><b style="font-size:22px">'+f1(z.cat[c.id])+'</b><span>'+c.id+'</span></div>').join('')+'</div>'+
+      '<h4>Verdict</h4><p>'+esc(z.verdict||'')+'</p><h4>Fix first</h4>'+list(z.fix_first)+'<h4>Top strengths</h4>'+list(z.top_strengths)+'<h4>Top gaps</h4>'+list(z.top_gaps);
+  };
+  const show=(zi,k)=>{
+    const z=zs[zi];if(!z)return;
+    if(k==='*'||!crit[k]&&!cats.find(c=>c.id===k)){showZone(z);}
+    else if(cats.find(c=>c.id===k)){const c=cats.find(c=>c.id===k);detail.innerHTML='<h2>'+esc(z.name)+': '+esc(c.name)+'</h2><div class="sc"><div><b>'+f1(z.cat[k])+'</b><span>category average</span></div></div><ul>'+c.criteria.map(q=>'<li>'+q+' '+esc(short(crit[q]))+': <b>'+(z.scores?.[q]??'?')+'</b></li>').join('')+'</ul>';}
+    else{
+      const n=(z.notes||{})[k]||{};
+      const o=z.opus?.[k],x=z.codex?.[k],v=z.scores?.[k];
+      const bz=zs.filter(q=>q.scores?.[k]!=null&&q.scores[k]===best[k]).map(q=>q.name);
+      detail.innerHTML='<h2>'+esc(z.name)+' · '+k+'</h2><p>'+esc(crit[k])+'</p>'+
+        '<div class="sc"><div><b>'+(v??'?')+'</b><span>merged</span></div><div><b style="font-size:22px">'+(o??'?')+'</b><span>Opus</span></div><div><b style="font-size:22px">'+(x??'?')+'</b><span>Codex</span></div><div><b style="font-size:22px">'+(best[k]??'?')+'</b><span>best: '+esc(bz.join(', '))+'</span></div></div>'+
+        '<h4>Strength</h4><p>'+esc(n.s||'—')+'</p><h4>Weakness</h4><p>'+esc(n.w||'—')+'</p><h4>Evidence</h4><p><code>'+esc(n.e||'—')+'</code></p>';
+    }
+    if(narrow())panel.hidden=false;
+  };
+  const pick=e=>{const t=e.target.closest('[data-z]');if(!t)return;grid.querySelectorAll('.sel').forEach(x=>x.classList.remove('sel'));if(t.tagName==='TD')t.classList.add('sel');show(+t.dataset.z,t.dataset.k||'*')};
+  grid.addEventListener('click',pick);
+  grid.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();pick(e)}});
+}).catch(()=>{document.getElementById('headline').textContent='The board data did not load'});
+}
+</script>
