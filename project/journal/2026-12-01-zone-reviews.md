@@ -39,3 +39,6 @@ still and the enemies are boxy up close.
 Nalati (engine) merged at 4.88 (Opus 4.90, Codex 5.29), scored against
 staging because its own dev build freezes the player. The zone select
 card for Nalati says "MOSSGATE HOLLOW".
+
+Driftwood (clean room) merged at 5.80 (Opus 5.80, Codex 6.05). Its shop
+never opens, and it has no loading screen at all.
