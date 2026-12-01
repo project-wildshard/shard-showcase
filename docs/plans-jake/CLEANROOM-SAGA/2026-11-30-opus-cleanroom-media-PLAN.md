@@ -169,6 +169,7 @@ Each row's full brief is in its section below.
 | CM10 | The index, one line per landed room | open: grows with each room  |
 | CM11 | The kit's Vite config redirects tmp | done `9620fdb`              |
 | CM12 | Brasscap's interim frames leave the site | open: after CM9 is pinned |
+| CM13 | A 45 s hype cut of all nine rooms       | building                  |
 
 ### Run 2: CM3–CM7 (Jake's go, 2026-11-30)
 
@@ -488,3 +489,23 @@ showcase.wildshard.io.
 Done when: Brasscap's pin in showcase.wildshard.io `src/zones.json`
 has a `docs/media/` library, the two frame files are gone, and
 `pnpm check` and `pnpm test:e2e` pass there.
+
+### CM13 A 45 s hype cut of all nine rooms
+
+Jake, 2026-12-01 12:00 Cancún (asks 12-01 row 6): *"The trailers in
+the showcase / media of the cleanrooms are lit, Can you make a single
+edited hype trailer 45s long from all 9 cleanrooms ? Just an edit of
+the existing videos is fine."*
+
+An ffmpeg edit, no new shooting: the best seconds of each room's
+`docs/media/trailer/*-30s.mp4` (landscape, 1920x1080, 30 fps, with its
+own sound), cut fast and ending on all nine together. Brasscap has no
+trailer until CM9 shoots it, so its part comes from its
+`docs/media/` stills until then; the script re-cuts in a minute when
+it lands. The script lives here in `src/scripts/hype-trailer/`; the
+mp4 is not committed (it lives in the rooms' own media and on a
+claude.ai artifact), since no room may know this repo.
+
+Done when: the script renders a 45.0 s 1920x1080 H.264 + AAC mp4 with
+all nine rooms in it, Jake has it on an artifact opened in Chrome,
+and the script is on main.
