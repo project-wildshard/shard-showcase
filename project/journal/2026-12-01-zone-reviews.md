@@ -162,3 +162,6 @@ to the quiet HUD because U is its weakest category.
 
 Nine Dragon merged at a projected 6.57, led by fair fights and a map of
 every level.
+
+Nalati merged at a projected 6.82, the highest after Cratefall; its
+fifth borrow is the barrow and its bosses in their own forms.
