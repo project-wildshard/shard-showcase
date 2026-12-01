@@ -308,3 +308,6 @@ window.addEventListener('resize',go);go();
 window.stormProof=()=>({view,origin:[ox,oz],entries,wallSegments:walls,serviceLamps:lamps.length,drains:9,route,checked,hit,clearance,blocked,blockedAt,maxStep,
  activeLenses:lenses.map(o=>o.material.emissiveIntensity),camera:camera.position.toArray(),draws:renderer.info.render.calls,triangles:renderer.info.render.triangles});
 document.documentElement.dataset.ready='true';
+
+// Optional editorial overlays can reuse this exact stage without cloning its geometry.
+export const stormStage={scene,camera,renderer,sky,rain,go,local,route,walls,yard};

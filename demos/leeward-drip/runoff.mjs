@@ -42,7 +42,7 @@ export function makeRunoff(toLocal){
   for(const [index,e] of emitters.entries()){
    for(let l=0;l<lanes;l++)for(let k=0;k<perLane;k++){
     const h=seed(index*81+l*51+k*32),phase=fract((seconds+h*.08)/fall+(k*1.0/perLane)+l*.0163);
-    const t=phase,dt=Math.min(.98,t+.021+.057*h),offset=.18*(l/(lanes-1)-.5);
+    const t=phase,dt=Math.min(1,t+.021+.057*h),offset=.18*(l/(lanes-1)-.5);
     const drop=f=>toLocal(e.x+offset+f*f*(.106+.066*h),Math.max(.029,e.h*(1-f*f)),e.z+f*f*(.32+.18*h));
     const A=drop(t),B=drop(dt),op=(.18+.57*h)*Math.min(1,t*11,(1-t)*21);
     segment(d,i++,A,B,op*.19,op);peak=Math.max(peak,A[1]);low=Math.min(low,B[1]);if(op>.13)visible++;
