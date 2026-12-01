@@ -1,0 +1,27 @@
+{
+  "scope": "Standalone and exact browser reimports; no level transforms, donors or navigation.",
+  "models": [
+    {
+      "file": "wsc-module-066-mossline-verge.glb",
+      "size": [
+        3.96,
+        0.668,
+        1.8695
+      ],
+      "triangles": 2080,
+      "bytes": 142760,
+      "sha256": "5a3890c1bf9a701e44be5cd055521ecee9680d750f781712d2a152a11a51a90a"
+    },
+    {
+      "file": "wsc-prop-115-mossline-marker.glb",
+      "size": [
+        1.12346,
+        2.37,
+        0.87286
+      ],
+      "triangles": 1028,
+      "bytes": 52320,
+      "sha256": "704549930d4b45596a273c674c568c80d4ecb14d9b5de60452fd797e7367081c"
+    }
+  ]
+}
