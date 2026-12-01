@@ -25,10 +25,14 @@ executor and to Jake, without trampling parallel work.
 
 ## 1. Name and skeleton
 
-`docs/plans-<you>/<model>-<YYYY-MM-DD>-<slug>.md`: `<model>` is the running
-model's lowercase family (`opus`, `fable`, `sonnet`, `codex`, …, what
-your `Assisted-by:` trailer says), the date is today, the slug says
-the outcome (`opus-2026-11-04-queue-view.md`).
+`docs/plans-<you>/<YYYY-MM-DD>-<model>-<slug>-PLAN.md`, in a saga's
+folder when it belongs to one: the date is today, `<model>` is the
+running model's lowercase family (`opus`, `fable`, `sonnet`, `codex`,
+…, what your `Assisted-by:` trailer says), the slug says the outcome
+(`2026-11-04-opus-queue-view-PLAN.md`). A `0review-` prefix may mark a
+draft. The pre-commit refuses any other name for a new plan
+(`.githooks/plan-name.mjs`, A31), and plan panels list only `-PLAN.md`
+files.
 
 ```markdown
 # <Outcome, as a title>
