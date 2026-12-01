@@ -2,10 +2,11 @@
 
 > Written by: Claude
 
-> **State:** held, 2026-11-30: CM1–CM8 are done; seven rooms have a
-> library on GitHub and in the CM10 index. Only CM9 (Brasscap) is
-> left, and it waits for Jake's go once its Fable session is idle and
-> the build has a player, a HUD and combat. Ask: A23.
+> **State:** in progress, 2026-12-01: CM1–CM8 are done; seven rooms have a
+> library on GitHub and in the CM10 index. CM9 (Brasscap) is running:
+> Jake, 2026-12-01: *"Basically complete, and archive cleanroom media
+> by doing brasscap"*. Brasscap is done at `61b5ae6`; one Opus lane
+> shoots it, then CM10 gets its line and this plan archives. Ask: A23.
 
 Saga: [cleanroom saga](2026-11-26-opus-cleanroom-saga-master-PLAN.md),
 phase 1, beside the
@@ -164,7 +165,7 @@ Each row's full brief is in its section below.
 | CM6  | Nine Dragon                         | done `5941a89`–`344f9b5`    |
 | CM7  | Driftwood                           | done `6a84d13`–`8e44c79`    |
 | CM8  | Mossgate                            | done `6fc90cb`–`3fa7f64`    |
-| CM9  | Brasscap                            | held: Fable still building  |
+| CM9  | Brasscap                            | running, from `61b5ae6`     |
 | CM10 | The index, one line per landed room | open: grows with each room  |
 | CM11 | The kit's Vite config redirects tmp | done `9620fdb`              |
 
