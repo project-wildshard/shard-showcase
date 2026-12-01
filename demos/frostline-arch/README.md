@@ -1,0 +1,2 @@
+# Frostline Arch
+Proposed world art on the retained Round 5 G3 junction, not a gate replacement, boss arena, or map edit. WSC-MODULE-075 is a sectional limestone arch above the lane. WSC-PROP-126 is a separately editable enamel signal badge. The existing junction GLB and its source stay untouched. Site markup and archive basis are included in the scene proof. Run the repository's standard Three/Playwright preview server and invoke `bake.mjs URL` and `capture.mjs URL OUT` from this directory to regenerate or inspect the GLBs.
