@@ -95,3 +95,13 @@ of three at one height, or the take a phone is held for. A room
 not yet re-shot falls through to the old tile, so the pin bump can
 bring rooms in one by one. The catch is length: one row per shot
 makes the zone section several times taller on a desktop.
+
+MV4, Signal Dunes, in a bit over an hour. The kit copy was the whole
+move again, and the adapter already pinned a mood in place of an
+hour. The looking found one fault over and over: the landscape and
+desktop HUDs put the health bar across the bottom middle, right where
+a follow camera puts the hero, so a vista that reads fine on a tall
+phone hides the hero on a wide screen. Pitching the wide takes down,
+or stepping the camera in, fixed most of the 22 shots. A shot's
+setup can also read `M.v`: the Red Gate stands the hero further back
+in the wide views. No still needed `single`.

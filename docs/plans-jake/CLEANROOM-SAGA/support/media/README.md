@@ -15,7 +15,7 @@ spec is [PARITY.md](PARITY.md) and the shared kit is [kit/](kit/).
 | Driftwood| `42ac110` |   56 |   20 |  63 |   32 |   22 |   19 |   4 |
 | NineDragn| `401dbe5` |   46 |   18 |  56 |   28 |   22 |   18 |   4 |
 | Mossgate | `cd66428` |   50 |   18 |  54 |   34 |   23 |   17 |   4 |
-| SignalDun| `aa92536` |   52 |   25 |  67 |   29 |   22 |   17 |   4 |
+| SignalDun| `b970912` |   52 |   25 |  25 |   29 |   22 |   17 |   4 |
 | Brasscap | `61b5ae6` |   48 |   19 |  48 |   31 |   20 |   16 |   4 |
 
 - **Cratefall** (the Showcase room, the reference package):
@@ -53,7 +53,10 @@ spec is [PARITY.md](PARITY.md) and the shared kit is [kit/](kit/).
 - **Signal Dunes:**
   `~/projects/game-demos/signal-dunes-clean-room/docs/media/`,
   <https://github.com/Raynos/signal-dunes-clean-room/tree/main/docs/media>.
-  Media commits `6ff9c57`–`5c25392`.
+  Media commits `6ff9c57`–`5c25392`; three views `b970912`–`48708d7`.
+  Its still counts are shots, each in portrait, landscape and desktop
+  (153 shots, 459 takes); clips and trailers are still from `aa92536`.
+  About 85 MB.
 - **Brasscap:**
   `~/projects/game-demos/brasscap-clean-room/docs/media/`,
   <https://github.com/Raynos/brasscap-clean-room/tree/main/docs/media>.

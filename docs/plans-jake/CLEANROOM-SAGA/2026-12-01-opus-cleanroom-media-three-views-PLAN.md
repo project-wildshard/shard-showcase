@@ -73,7 +73,7 @@ Read in this order:
 | MV1  | The kit shoots, checks and shows 3 views    | done `063d178`  |
 | MV2  | Nalati                             | done `d00a931`–`67c24b9` |
 | MV3  | Sky Reach                          | done `d9f83cd`–`6471a38` |
-| MV4  | Signal Dunes                                | open, after MV1 |
+| MV4  | Signal Dunes                       | done `b970912`–`48708d7` |
 | MV5  | Pine Hollow                                 | open, after MV1 |
 | MV6  | Nine Dragon                                 | open, after MV1 |
 | MV7  | Driftwood                                   | open, after MV1 |
@@ -234,6 +234,29 @@ lens in every view: the Rootvault gallery, Reach from the Crown, Down
 from the Crown and Old Butterhorn. Weakest: Old Butterhorn (small
 behind a stone, now marked Weak) and the flying elites, which read
 small on desktop. About an hour of agent time.
+
+**MV4 Signal Dunes: done** 2026-12-01, `b970912`–`48708d7` in the
+room, on its `origin/main` (mini fast-forwarded; Jake's uncommitted
+`ZONE-DESCRIPTION.md` edit kept, as no pulled commit touched it);
+`check.mjs` passes. 52 zone, 25 golden, 25 HUD, 29 combat and 22
+features: 153 shots, each in p, l and d, so 459 takes (about 85 MB
+with the untouched clips and trailers). Moods stand in for hours as
+in CM4; the adapter's mood pin needed no change. No single-view
+shots: the six HUD stills with one or two views and the landscape
+Singer ride read fine in all three. Every golden frame opens to 72°
+in portrait. Lens fixes on 22 shots, all in landscape and desktop
+only. The usual fault was the hero hidden behind the wide HUD's
+health bar: the six Erg mood stills, exploring and level up (the
+same Razor lens), Farseer Rock, Kite-Mother's Roost, the Listeners,
+the sandstorm front, the waterskin and the kite migration look
+lower or step closer. The Sleeper and the boss dusk turn off a near
+banner. Greyfin and Heartstone pitch so the elite is in frame, the
+carrion kites and the whip grapple pull back, Uzur-Tor opens to
+75–80°, and the Red Gate stands the hero 16 m back so the arch is
+in frame. Weakest: the Red Gate (still marked Weak), the whip
+grapple (the hero is under the frame in every view, now marked
+Weak) and the waterskin, where the wide HUD still covers the hero.
+About 1.2 hours of agent time.
 
 ### MV11 The showcase site shows the three together
 
