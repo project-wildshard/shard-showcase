@@ -1,0 +1,249 @@
+{
+  "scope": "Static Brasswick Commons fixture and civic approach study. No publishing interaction, workshop gameplay, native collision or physical iPhone.",
+  "pins": {
+    "../rook-parade/commons.mjs": "539c7ef752bb04b3948f540b9352128c5c5638ea17b92d6e048e3d415780090e",
+    "../../public/assets/wildshard-art/quest-board.glb": "84b82ec701da4529f5d9403e137d10a28ea370b87ada4ba28f837dc0ba1472aa"
+  },
+  "frames": {
+    "court-desktop": {
+      "viewport": [
+        1320,
+        800
+      ],
+      "view": "court",
+      "questWorld": [
+        -36,
+        17
+      ],
+      "otherCivic": [
+        [
+          -36,
+          17
+        ],
+        [
+          -26,
+          -17
+        ],
+        [
+          -42,
+          -18
+        ],
+        [
+          -54,
+          -12
+        ]
+      ],
+      "empty": 12,
+      "plaza": [
+        40,
+        40
+      ],
+      "samples": 703,
+      "supports": 703,
+      "newHits": 0,
+      "lanesClear": 81,
+      "draws": 379,
+      "triangles": 116195
+    },
+    "court-portrait": {
+      "viewport": [
+        402,
+        874
+      ],
+      "view": "court",
+      "questWorld": [
+        -36,
+        17
+      ],
+      "otherCivic": [
+        [
+          -36,
+          17
+        ],
+        [
+          -26,
+          -17
+        ],
+        [
+          -42,
+          -18
+        ],
+        [
+          -54,
+          -12
+        ]
+      ],
+      "empty": 12,
+      "plaza": [
+        40,
+        40
+      ],
+      "samples": 703,
+      "supports": 703,
+      "newHits": 0,
+      "lanesClear": 81,
+      "draws": 329,
+      "triangles": 103387
+    },
+    "workshop-desktop": {
+      "viewport": [
+        1320,
+        800
+      ],
+      "view": "workshop",
+      "questWorld": [
+        -36,
+        17
+      ],
+      "otherCivic": [
+        [
+          -36,
+          17
+        ],
+        [
+          -26,
+          -17
+        ],
+        [
+          -42,
+          -18
+        ],
+        [
+          -54,
+          -12
+        ]
+      ],
+      "empty": 12,
+      "plaza": [
+        40,
+        40
+      ],
+      "samples": 703,
+      "supports": 703,
+      "newHits": 0,
+      "lanesClear": 81,
+      "draws": 371,
+      "triangles": 103306
+    },
+    "workshop-portrait": {
+      "viewport": [
+        402,
+        874
+      ],
+      "view": "workshop",
+      "questWorld": [
+        -36,
+        17
+      ],
+      "otherCivic": [
+        [
+          -36,
+          17
+        ],
+        [
+          -26,
+          -17
+        ],
+        [
+          -42,
+          -18
+        ],
+        [
+          -54,
+          -12
+        ]
+      ],
+      "empty": 12,
+      "plaza": [
+        40,
+        40
+      ],
+      "samples": 703,
+      "supports": 703,
+      "newHits": 0,
+      "lanesClear": 81,
+      "draws": 280,
+      "triangles": 89435
+    },
+    "detail-desktop": {
+      "viewport": [
+        1320,
+        800
+      ],
+      "view": "detail",
+      "questWorld": [
+        -36,
+        17
+      ],
+      "otherCivic": [
+        [
+          -36,
+          17
+        ],
+        [
+          -26,
+          -17
+        ],
+        [
+          -42,
+          -18
+        ],
+        [
+          -54,
+          -12
+        ]
+      ],
+      "empty": 12,
+      "plaza": [
+        40,
+        40
+      ],
+      "samples": 703,
+      "supports": 703,
+      "newHits": 0,
+      "lanesClear": 81,
+      "draws": 369,
+      "triangles": 103030
+    },
+    "detail-portrait": {
+      "viewport": [
+        402,
+        874
+      ],
+      "view": "detail",
+      "questWorld": [
+        -36,
+        17
+      ],
+      "otherCivic": [
+        [
+          -36,
+          17
+        ],
+        [
+          -26,
+          -17
+        ],
+        [
+          -42,
+          -18
+        ],
+        [
+          -54,
+          -12
+        ]
+      ],
+      "empty": 12,
+      "plaza": [
+        40,
+        40
+      ],
+      "samples": 703,
+      "supports": 703,
+      "newHits": 0,
+      "lanesClear": 81,
+      "draws": 280,
+      "triangles": 89435
+    }
+  }
+}
