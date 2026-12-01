@@ -145,3 +145,10 @@ borrow has a standalone Build part (no other zone or repo named) and a
 separate Source part, so the brief can go into its room with the
 sources stripped. Wave 1 is the five weakest rooms, Opus and Codex
 each.
+
+## First briefs merged
+
+Signal Dunes (5.94, projected 6.48) and Sky Reach (5.84, projected
+6.55) have merged briefs. Every writer reached for fair fights and a
+quiet HUD, and most for other adventurers with a light chat: the
+same gaps the board showed in every room.
