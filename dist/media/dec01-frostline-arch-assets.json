@@ -1,0 +1,27 @@
+{
+  "scope": "Standalone and exact browser reimports; no level transforms, donors or navigation.",
+  "models": [
+    {
+      "file": "wsc-module-075-frostline-arch.glb",
+      "size": [
+        19.58349,
+        15.25618,
+        3.42
+      ],
+      "triangles": 12708,
+      "bytes": 960300,
+      "sha256": "8b2e0ea8ae4517e1edf74e5021572ad9072a153cf7aa88c139c758a4376ffc98"
+    },
+    {
+      "file": "wsc-prop-126-frostline-beacon.glb",
+      "size": [
+        1.336,
+        1.356,
+        0.507
+      ],
+      "triangles": 872,
+      "bytes": 57364,
+      "sha256": "4f732777c9f2b71e83a0117325c966ae1d02657bfe70232317d00025fc420535"
+    }
+  ]
+}
