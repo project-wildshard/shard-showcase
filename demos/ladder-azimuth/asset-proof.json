@@ -1,0 +1,27 @@
+{
+  "scope": "Standalone and exact browser reimports; no level transforms, donors or navigation.",
+  "models": [
+    {
+      "file": "wsc-module-068-vault-ledge-light.glb",
+      "size": [
+        1.39998,
+        0.238,
+        0.27724
+      ],
+      "triangles": 336,
+      "bytes": 27628,
+      "sha256": "9b052c0efb7415ef2b54219cb226719025e0b14ffb612697c5b707a1297d4ef3"
+    },
+    {
+      "file": "wsc-prop-118-ladder-azimuth.glb",
+      "size": [
+        1.162,
+        1.222,
+        0.183
+      ],
+      "triangles": 550,
+      "bytes": 87444,
+      "sha256": "1e5ccf6b0b89e80ba475df104d7a41a2f06d676171bfd9146ba3f30fd9723e0e"
+    }
+  ]
+}
