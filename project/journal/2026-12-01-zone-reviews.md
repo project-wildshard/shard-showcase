@@ -99,3 +99,9 @@ Brasscap now meets ZR12: its NEXT.md plays to the Silver Queen and
 its media library landed. The room was idle and level at `6bb9a5f`,
 so the Opus reviewer (port 5340) and the Codex lane (5341) started on
 it blind; the merge follows.
+
+## Brasscap Opus draft
+
+The Opus reviewer was cut off once by an expired login and resumed
+from its own scratch. Its draft scores `6bb9a5f` at 6.08 with three
+`?` rows; the Codex lane is still playing.
