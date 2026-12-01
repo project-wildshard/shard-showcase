@@ -1,13 +1,14 @@
-# Eight zone clean rooms (ZC)
+# Implement the eight zone clean rooms (ZC)
 
 > Written by: Claude
 
-> **State:** in progress, 2026-11-30: ZC1 and ZC2 done, and all
-> eight descriptions are final. Six rooms have a V1 that a bot plays to
-> the final boss: Signal Dunes, Nalati, Sky Reach, Driftwood, Pine
-> Hollow and Nine Dragon. Mossgate and Brasscap are still building in
-> Jake's sessions. No room has been played on a real phone, audited or
-> called done by Jake, so ZC4 and ZC5 stay open. Ask: A19.
+> **State:** in progress, almost done, 2026-11-30. Jake (A27): this
+> plan is *"implement zone cleanroom"*, and it is almost done. Seven
+> zone rooms are implemented: each plays from level 1 to its final
+> boss. With Cratefall that makes eight. Brasscap is almost done in
+> Jake's session, and ZC5 closes when it lands. ZC-F is half done.
+> The real-phone playthrough, the audit and the golden frames are no
+> longer this plan's done-when (D33, amended 11-30). Ask: A19, A27.
 
 Saga: [cleanroom saga](2026-11-26-opus-cleanroom-saga-master-PLAN.md),
 phase 1. Rules: D31–D36 in `docs/decisions.md`. Research §5 lists
@@ -59,19 +60,20 @@ cleanrooms + the art refresh of brashwick"*.
   says "the main quest's final boss" and points its art bullet at
   the description's Look section. Jake, 2026-11-26: *"make the
   README.md the same in all 8 repos ( minus the title line )"*.
-- [ ] **ZC4 Signal Dunes one-shot (pilot).** Jake runs Fable in the
-  folder. Done when D33 holds: it plays on a phone to the main boss
-  the description names, an Opus audit scores the D32 bar, and the
-  golden frames are shot.
-  - Built, 2026-11-30: V1 at `aa92536`, 116 commits. A bot finishes
+- [x] **ZC4 Signal Dunes one-shot (pilot).** Jake runs Fable in the
+  folder. Done when it is implemented (D33, amended 11-30): the
+  room's own `NEXT.md` says it plays from level 1 to the main boss
+  the description names, and a bot has shown it.
+  - Done, 2026-11-30: V1 at `aa92536`, now `5c25392`. A bot finishes
     the main quest, and a fair-fight bot beats all three bosses.
-  - Not yet: a real phone, the audit, golden frames, Jake's "done".
   - The pilot order was overtaken: Jake started the other rooms
     side by side before it finished, so its lessons never went into
     the other briefs (D33, amended 2026-11-30).
 - [ ] **ZC5 The other seven.** Same done-when as ZC4, for each of
   Nalati, Sky Reach, Driftwood, Pine Hollow, Nine Dragon, Mossgate
-  and Brasscap. Where each one stands is in the table below.
+  and Brasscap. Six are done, and Brasscap is almost done (Jake,
+  2026-11-30). Done when Brasscap's `NEXT.md` says it plays to its
+  final boss.
 - [ ] **ZC-F Phase 2 link.** The shard-format docs site at
   `format.wildshard.io` and the explainer artifacts are linked from
   the master plan. Done when both URLs resolve. Half done,
@@ -80,32 +82,33 @@ cleanrooms + the art refresh of brashwick"*.
 
 ### Where each room stands (2026-11-30)
 
-Read from each room's git and its own `NEXT.md` ("where V1 stands").
+Read from each room's git (after a fetch) and its own `NEXT.md`, at
+about 22:15 on 11-30. Rooms are
+`~/projects/game-demos/<slug>-clean-room` and `Raynos/<slug>-clean-room`
+on GitHub.
 
-| Room         | Build    | Commits | HEAD      | vs origin            |
-|--------------|----------|--------:|-----------|----------------------|
-| Signal Dunes | V1       |     116 | `aa92536` | 9 ahead, 1 dirty     |
-| Nalati       | V1       |     234 | `62b9bfe` | level                |
-| Sky Reach    | V1       |     147 | `2b9ea44` | level                |
-| Driftwood    | V1       |      86 | `42ac110` | level, 1 untracked   |
-| Pine Hollow  | V1       |      66 | `132ff9f` | level                |
-| Nine Dragon  | V1       |      46 | `401dbe5` | level                |
-| Mossgate     | building |      49 | `aa406e6` | level, 2 dirty       |
-| Brasscap     | building |      36 | `1ba13c0` | level, 2 dirty       |
+| Room         | Build       | Commits | HEAD      | vs origin |
+|--------------|-------------|--------:|-----------|-----------|
+| Signal Dunes | V1          |     125 | `5c25392` | level     |
+| Nalati       | V1          |     234 | `62b9bfe` | level     |
+| Sky Reach    | V1          |     155 | `7dfbbcf` | level     |
+| Driftwood    | V1          |      95 | `8e44c79` | level     |
+| Pine Hollow  | V1          |      74 | `3602db8` | level     |
+| Nine Dragon  | V1          |      56 | `344f9b5` | level     |
+| Mossgate     | V1          |     114 | `3fa7f64` | level     |
+| Brasscap     | almost done |     168 | `1b767a2` | GitHub    |
 
 - **V1** means the room's own `NEXT.md` says it plays from level 1
-  to the final boss. Every one was shown by a bot in a headless,
-  phone-sized browser. Every `NEXT.md` puts "play it on a real
-  iPhone" first, and none has been.
-- **Golden frames:** only Nalati has any, 17 "now" frames from its
-  media package (CM2). They count for ZC5 only once Jake calls
-  Nalati done.
-- **Audit:** none yet for any room.
-- **Signal Dunes** is 9 commits ahead of `origin` and its
-  `ZONE-DESCRIPTION.md` has an uncommitted 7-line edit that matches
-  the copy here. Both are Jake's; no agent pushes or commits them.
-- **Mossgate and Brasscap** had live sessions and commits at about
-  15:10 on 11-30. Their dirty files are that work.
+  to the final boss, shown by a bot in a headless, phone-sized
+  browser. Mossgate's walker passed all 129 legs of its main quest.
+- **Brasscap** has no folder in `~/projects/game-demos/` any more.
+  Its numbers are read from GitHub, where Jake's Fable session was
+  still pushing at 22:12 on 11-30.
+- **Every room is clean and level with `origin`**, Signal Dunes
+  included (its 9 commits and description edit were pushed).
+- **After this plan:** every `NEXT.md` still lists "play it on a real
+  iPhone" first. Only Nalati has golden frames (17, CM2), and no room
+  has an audit. These are no longer this plan's done-when.
 
 ## Seams
 
@@ -125,17 +128,18 @@ Read from each room's git and its own `NEXT.md` ("where V1 stands").
 ## Verification
 
 ZC1–ZC3 are checked by reading the files and the review page. ZC4 and
-ZC5 are checked by a phone playthrough, the audit and the frames.
+ZC5 are checked by each room's `NEXT.md` and its bot run to the final
+boss.
 
 ## Sync
 
 - `docs/decisions.md`: D31–D36 hold the rules. D33 and D34 were amended
   2026-11-30 to match what happened: the rooms ran side by side, and
-  each is on GitHub.
+  each is on GitHub. D33 was amended again the same day (A27): a room
+  is done when it is implemented.
 - `AGENTS.md`: none.
 
 ## Open decisions for Jake
 
-- **What "done" takes now.** D33's done-when needs a real-phone
-  playthrough, an Opus audit and golden frames. Six rooms wait only
-  on those. Jake picks which room goes first.
+None. Jake settled what "done" takes on 2026-11-30 (A27): a room is
+implemented.

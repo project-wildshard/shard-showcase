@@ -2,18 +2,20 @@
 
 > Written by: Claude
 
-> **State:** held, 2026-11-30: no row has moved since 11-29. CR1,
-> CR2 and CR5 wait for Jake's go; CR3 follows CR2. CR4 is dropped
-> (D40: text prompts only). Cratefall itself is idle at `3afcd88`
-> since 11-26 and live on GitHub Pages. CR5 no longer waits on the
-> Signal Dunes pilot: six zone rooms reached V1 side by side, so when
-> the restyle runs is Jake's call. Ask: A18 (the prompt itself was
-> A16).
+> **State:** done, 2026-11-30, archived on Jake's word, A27: *"Close
+> showcase cleanroom plan"*. What landed: the prompt record, Cratefall
+> itself (live, `3afcd88`, then `26d30fc` on 11-30) and its media
+> library. CR4 was dropped by D40. CR1, CR2, CR3 and CR5 were never
+> picked and are dropped here. Brasswick's polish goes on in
+> [Polish Brasswick](../../docs/plans-jake/CLEANROOM-SAGA/2026-11-30-opus-polish-brasswick-PLAN.md).
+> Ask: A18 (the prompt itself was A16).
 
-Saga: [cleanroom saga](2026-11-26-opus-cleanroom-saga-master-PLAN.md),
-phase 0. It serves the
-[Kitchen Sink](../KITCHEN-SINK-SAGA/2026-10-20-opus-kitchen-sink-PLAN.md). Research:
-[cleanroom-research.md](support/cleanroom-research.md).
+Saga: [cleanroom
+saga](../../docs/plans-jake/CLEANROOM-SAGA/2026-11-26-opus-cleanroom-saga-master-PLAN.md),
+phase 0. It serves the [Kitchen
+Sink](../../docs/plans-jake/KITCHEN-SINK-SAGA/2026-10-20-opus-kitchen-sink-PLAN.md).
+Research:
+[cleanroom-research.md](../../docs/plans-jake/CLEANROOM-SAGA/support/cleanroom-research.md).
 Surveyed 2026-11-26 against this repo at `a601dfb` and the clean room
 (`~/projects/game-demos/showcase-zone-clean-room`) at `3afcd88`.
 Re-audited 2026-11-30: the room is still at `3afcd88`, level with
@@ -93,8 +95,9 @@ times, and the clean room's `docs/AAA-PLAN.md`):
   trailer, and a state page. None of it has been checked on a real
   phone: `docs/PLAYTEST.md` was played in a phone-sized browser.
 - **Since then:** the media library was shot at `851f7c8`, about two
-  hours before `3afcd88`. It is now the reference package for every
-  zone room (the [media plan](2026-11-30-opus-cleanroom-media-PLAN.md)),
+  hours before `3afcd88`. It is now the reference package for every zone
+  room (the [media
+  plan](../../docs/plans-jake/CLEANROOM-SAGA/2026-11-30-opus-cleanroom-media-PLAN.md)),
   and the shared checker passes on it.
 
 ## Rows
@@ -142,7 +145,7 @@ palette and style are not.
   - **Cratefall overwrites:** the plan changes to match.
   - **Kitchen Sink comes back:** the plan's design stays.
   - **Ask:** it becomes a row with a recommendation in
-    [OPEN-QUESTIONS](../KITCHEN-SINK-SAGA/OPEN-QUESTIONS.md).
+    [OPEN-QUESTIONS](../../docs/plans-jake/KITCHEN-SINK-SAGA/OPEN-QUESTIONS.md).
 
   The calls Jake has already made are recorded as decided: third
   person, the dodge roll, names don't matter, and status effects are

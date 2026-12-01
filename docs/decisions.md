@@ -42,7 +42,12 @@ the shard itself.
   level 1 to the main-quest boss, an Opus audit passes D32, and its
   golden frames are shot. Amended 2026-11-30: the pilot order was
   overtaken. The rooms ran side by side from 11-26, and Jake picks
-  which goes next. The done-when stands.
+  which goes next. Amended again 2026-11-30 (A27, Jake: *"Zone
+  cleanroom plan is the 'implement zone cleanroom'"*): a room is done
+  when it is implemented, meaning its own `NEXT.md` says it plays from
+  level 1 to the main-quest boss and a bot has shown it. The phone
+  playthrough, the audit and the golden frames are no longer part of
+  done.
 - **D34**: 2026-11-26: Jake runs every Fable session himself; agents
   never spawn or prompt Fable. Agents hand him a starter pack, a local
   `~/projects/game-demos/<zone>-clean-room` folder after `git init`

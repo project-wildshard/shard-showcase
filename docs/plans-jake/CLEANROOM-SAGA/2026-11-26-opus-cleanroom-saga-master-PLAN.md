@@ -6,10 +6,11 @@
 > in meta (J446, J447) it holds no rows of its own: each member plan
 > counts its own. Jake answered the open decisions in a grill
 > (D30–D39 in `docs/decisions.md`). Where it stands:
-> - phase 1: the eight starter packs are done, with no concept art
->   (D40: text prompts only). Six rooms have a V1 a bot plays to the
->   final boss; Mossgate and Brasscap are still building. None is
->   phone-played, audited or called done (2026-11-30);
+> - phase 0: the showcase cleanroom plan closed 2026-11-30 (A27);
+>   Polish Brasswick, a placeholder draft, takes its place;
+> - phase 1: almost done (Jake, 2026-11-30, A27). Its done-when is now
+>   "implemented" (D33). Seven zone rooms play to their final boss, and
+>   Brasscap is almost done;
 > - phase 2: the format docs site is live at `format.wildshard.io`
 >   (shard-format `661430f`–`f47ccda`), deployed by hand. Jake,
 >   2026-11-29: *"format site is fine for now"*;
@@ -17,7 +18,7 @@
 >   the cleanrooms are done"*. Phases 2 and 3 wait for every clean
 >   room; agents propose no format or engine work before then.
 >
-> Ask: A19.
+> Ask: A19, A27.
 
 Research:
 [support/cleanroom-research.md](support/cleanroom-research.md). It
@@ -84,24 +85,21 @@ clean room proved, in the zone's own art direction.
 
 | Phase | Member plan                            | State             |
 |-------|----------------------------------------|-------------------|
-| 0     | Showcase clean room and restyle        | in progress       |
-| 1     | Eight zone clean rooms                 | in progress       |
+| 0     | Polish Brasswick                       | draft             |
+| 1     | Implement eight zone clean rooms       | almost done       |
 | 2     | Shard format docs site and artifacts   | in progress       |
 | 3     | Upload: the moved meta plans, then one | moved, parked     |
 |       | plan per piece                         |                   |
 
 - **Phase 0:**
-  [2026-11-26-opus-showcase-cleanroom-PLAN.md](2026-11-26-opus-showcase-cleanroom-PLAN.md).
-  The rows:
-  - CR1: quality frames;
-  - CR2: mix and match the design;
-  - CR3: wire it into the Kitchen Sink;
-  - CR4: Brasswick concept art, dropped (D40);
-  - CR5: the restyle brief for Jake's Fable session.
+  [2026-11-30-opus-polish-brasswick-PLAN.md](2026-11-30-opus-polish-brasswick-PLAN.md),
+  a placeholder for review: improve the HUD, the graphics, the
+  gameplay loop and the art style. It replaces the showcase cleanroom
+  plan, closed 2026-11-30 (A27) and archived at
+  [project/archive/](../../../project/archive/2026-11-26-opus-showcase-cleanroom-PLAN.md).
 - **Phase 1:**
   [2026-11-26-opus-zone-cleanrooms-PLAN.md](2026-11-26-opus-zone-cleanrooms-PLAN.md).
-  Starter packs, then each zone's one-shot, audit
-  and golden frames. Beside it,
+  Starter packs, then each zone's one-shot, built to V1. Beside it,
   [2026-11-30-opus-cleanroom-media-PLAN.md](2026-11-30-opus-cleanroom-media-PLAN.md):
   a Cratefall-sized `docs/media/` package in each room.
 - **Phase 2:** the docs site lives in the shard-format repo, under its
@@ -150,10 +148,11 @@ is Nine Dragon.
 ## Seams
 
 - **The Kitchen Sink**
-  ([plan](../KITCHEN-SINK-SAGA/2026-10-20-opus-kitchen-sink-PLAN.md)) stays the
-  Showcase's build plan. Its look stays its own style (19ab), set in
-  words with no concept art (D40). Phase 3 reuses its
-  slices, and CR2 decides which side's design wins, item by item.
+  ([plan](../KITCHEN-SINK-SAGA/2026-10-20-opus-kitchen-sink-PLAN.md))
+  stays the Showcase's build plan. Its look stays its own style (19ab),
+  set in words with no concept art (D40). Phase 3 reuses its slices.
+  Which side's design wins was CR2's job; that row was dropped with its
+  plan (A27).
 - **Meta:** the five plans moved here on 2026-11-26. Each left a
   pointer at its old path (D38).
 - **shard-format:** the phase 2 docs site lives there, under its own
