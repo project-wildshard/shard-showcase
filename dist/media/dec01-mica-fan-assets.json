@@ -1,0 +1,27 @@
+{
+  "scope": "Standalone and exact browser reimports; no level transforms, donors or navigation.",
+  "models": [
+    {
+      "file": "wsc-module-078-mica-fan.glb",
+      "size": [
+        3.64521,
+        3.101,
+        2.64072
+      ],
+      "triangles": 13872,
+      "bytes": 459096,
+      "sha256": "e65ac8c4803006567aef2be7d273e192b1493c48689703e211eae9ce86a1cd17"
+    },
+    {
+      "file": "wsc-prop-129-rock-spleenwort.glb",
+      "size": [
+        1.31996,
+        0.88101,
+        1.43706
+      ],
+      "triangles": 4368,
+      "bytes": 199928,
+      "sha256": "660a17715f5121ebcb61d4203ee4e31dc0dd0a17f54a1b9b288300060580c24f"
+    }
+  ]
+}
