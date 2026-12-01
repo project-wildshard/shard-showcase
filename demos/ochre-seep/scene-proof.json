@@ -1,0 +1,167 @@
+{
+  "scope": "Static E04 landscape dressing and original causeway clearance. No native placement, collision, fluid simulation or physical iPhone.",
+  "pins": {
+    "../../project/layouts/e4-cover-bay-proof.json": "f19f25b01ec15ab8edd81fb0954eac4457dffe29d81df6f55bad73d20c38880b",
+    "../vault-forecourt/causeway.mjs": "a6e2c63d65d87485429351b925e6d2f943c612e62ba0f7e50fc800ee36d783f7",
+    "../../public/assets/wildshard-art/e4-cover-bay-shell.glb": "f58972a6d877906fa16f28527e8b0e46c78750a5c04aad9a45c641821228cdc9",
+    "../../public/assets/wildshard-art/wsc-prop-057-foundry-furnace.glb": "0c47183c8f38699661f527d01b8e85a4891e03ec898cabd028b07568e32b8530"
+  },
+  "frames": {
+    "arrival-desktop": {
+      "viewport": [
+        1320,
+        800
+      ],
+      "view": "arrival",
+      "worldBay": [
+        186.43627261251038,
+        -116.5796015237363
+      ],
+      "arch": [
+        224,
+        -122
+      ],
+      "markerDistance": 37.95279087080579,
+      "path": 32.56018057229056,
+      "checks": 567,
+      "supported": 567,
+      "span": 243,
+      "clear": 243,
+      "sceneClear": 243,
+      "extraHits": 0,
+      "reedCount": 7,
+      "draws": 344,
+      "triangles": 130612
+    },
+    "arrival-portrait": {
+      "viewport": [
+        402,
+        874
+      ],
+      "view": "arrival",
+      "worldBay": [
+        186.43627261251038,
+        -116.5796015237363
+      ],
+      "arch": [
+        224,
+        -122
+      ],
+      "markerDistance": 37.95279087080579,
+      "path": 32.56018057229056,
+      "checks": 567,
+      "supported": 567,
+      "span": 243,
+      "clear": 243,
+      "sceneClear": 243,
+      "extraHits": 0,
+      "reedCount": 7,
+      "draws": 310,
+      "triangles": 127458
+    },
+    "waterline-desktop": {
+      "viewport": [
+        1320,
+        800
+      ],
+      "view": "waterline",
+      "worldBay": [
+        186.43627261251038,
+        -116.5796015237363
+      ],
+      "arch": [
+        224,
+        -122
+      ],
+      "markerDistance": 37.95279087080579,
+      "path": 32.56018057229056,
+      "checks": 567,
+      "supported": 567,
+      "span": 243,
+      "clear": 243,
+      "sceneClear": 243,
+      "extraHits": 0,
+      "reedCount": 7,
+      "draws": 322,
+      "triangles": 129190
+    },
+    "waterline-portrait": {
+      "viewport": [
+        402,
+        874
+      ],
+      "view": "waterline",
+      "worldBay": [
+        186.43627261251038,
+        -116.5796015237363
+      ],
+      "arch": [
+        224,
+        -122
+      ],
+      "markerDistance": 37.95279087080579,
+      "path": 32.56018057229056,
+      "checks": 567,
+      "supported": 567,
+      "span": 243,
+      "clear": 243,
+      "sceneClear": 243,
+      "extraHits": 0,
+      "reedCount": 7,
+      "draws": 293,
+      "triangles": 113920
+    },
+    "detail-desktop": {
+      "viewport": [
+        1320,
+        800
+      ],
+      "view": "detail",
+      "worldBay": [
+        186.43627261251038,
+        -116.5796015237363
+      ],
+      "arch": [
+        224,
+        -122
+      ],
+      "markerDistance": 37.95279087080579,
+      "path": 32.56018057229056,
+      "checks": 567,
+      "supported": 567,
+      "span": 243,
+      "clear": 243,
+      "sceneClear": 243,
+      "extraHits": 0,
+      "reedCount": 7,
+      "draws": 284,
+      "triangles": 114724
+    },
+    "detail-portrait": {
+      "viewport": [
+        402,
+        874
+      ],
+      "view": "detail",
+      "worldBay": [
+        186.43627261251038,
+        -116.5796015237363
+      ],
+      "arch": [
+        224,
+        -122
+      ],
+      "markerDistance": 37.95279087080579,
+      "path": 32.56018057229056,
+      "checks": 567,
+      "supported": 567,
+      "span": 243,
+      "clear": 243,
+      "sceneClear": 243,
+      "extraHits": 0,
+      "reedCount": 7,
+      "draws": 272,
+      "triangles": 111768
+    }
+  }
+}
