@@ -29,19 +29,25 @@ standalone etc. no back links."*
 
 | Section     | Holds                                       | Floor   |
 |-------------|---------------------------------------------|---------|
-| `zone/`     | Every part of the map; day, night, storm    | 30      |
-| `golden/`   | The golden frames, "now" column only        | 15      |
-| `hud/`      | HUD contexts and every panel, 3 layouts     | 40      |
-| `combat/`   | Weapons, skills, enemies, elites, bosses    | 20      |
-| `features/` | One showcase per system                     | 20      |
+| `zone/`     | Every part of the map; day, night, storm    | 30 shots|
+| `golden/`   | The golden frames, "now" column only        | 15 shots|
+| `hud/`      | HUD contexts and every panel                | 15 shots|
+| `combat/`   | Weapons, skills, enemies, elites, bosses    | 20 shots|
+| `features/` | One showcase per system                     | 20 shots|
 | `clips/`    | Frame-stepped gameplay videos               | 15      |
 | `trailer/`  | 30 s and 15 s, landscape and portrait       | 4       |
 
-- **HUD views:** at least 15 portrait, 8 landscape and 8 desktop
-  stills. Cratefall has 35, 13 and 11.
+- **A still floor counts shots,** and every shot has three takes (see
+  "Three views"). Each view also has a floor of its own: at least the
+  section's floor of takes, so `zone` needs 30 portrait, 30 landscape
+  and 30 desktop takes. A room lowers one view as `zone.d`.
+- **HUD** was 40 stills split by view (15 portrait, 8 landscape, 8
+  desktop) before every still had three takes. It is now 15 shots,
+  45 takes; the rooms have 18 to 26 HUD shots.
 - **Cratefall's counts:** zone 42, golden 25, HUD 59, combat 27,
-  features 29, clips 18, trailers 4. The floors are about 70% of
-  those, so a smaller room can reach parity without padding.
+  features 29, clips 18, trailers 4 (stills, before three views). The
+  floors are about 70% of those, so a smaller room can reach parity
+  without padding.
 - **Every section** has a `README.md`. `readme.mjs` writes it from
   `shots.js` and `clips.js`.
 - **The root `docs/media/README.md`** has the game in one paragraph,
@@ -50,6 +56,36 @@ standalone etc. no back links."*
   shot" (it names the commit, in backticks) and "Re-shooting it".
   `kit/media-readme.template.md` is the start.
 
+## Three views
+
+Jake, 2026-12-01: *"Can we have landscape HUD, desktop HUD, can we
+re-take all the images once in portrait, once in desktop, once in
+landscape ? Show all three for each ?"*
+
+- **Every still is shot three times,** once per layout, each with that
+  layout's own HUD: `<name>-p.jpg` (402x874), `<name>-l.jpg` (874x402)
+  and `<name>-d.jpg` (1440x900). Golden stills keep the HUD off in all
+  three.
+- **The escape hatch is `single`.** A still may be shot in fewer views
+  only when its shot carries `single: '<reason>'` with the views it
+  has, and the room's `docs/media/README.md` lists it under "Single-view
+  shots" with the same reason. A good reason comes from the game (a
+  control that exists on touch only), never from a take that framed
+  badly. A one-view still is `<name>.jpg`.
+- **A bad take gets a lens, not a pass.** A lens framed for a tall
+  phone can show the map's edge or lose its subject on a wide screen;
+  the kit takes per-view lens overrides for that (`kit/README.md`,
+  "Three views").
+- **Clips and trailers are unchanged:** a clip keeps its own views,
+  portrait when it names none.
+- **Shown together:** each section README puts a shot's takes in one
+  row at one height, portrait, landscape, desktop, each linked to its
+  full-size file.
+- **Size:** a desktop take is about 135 KB on a HUD frame and up to
+  about 200 KB on busy scenery, against 55 to 70 KB for a phone take.
+  A room's library grows by roughly 40 MB, to about 110 MB, so the
+  folder's cap is now 120 MB (it was 80 MB).
+
 ## Formats
 
 These are Cratefall's. `floors.template.json` carries them, so the
@@ -57,7 +93,8 @@ checker reads them from the room.
 
 - **Stills:** JPEG q80 at CSS size: portrait 402x874, landscape
   874x402 (both rendered at device ratio 2, then scaled down), desktop
-  1440x900. A `detail` still keeps device pixels (804x1748).
+  1440x900, one take of each per still. A `detail` still keeps device
+  pixels (804x1748 portrait, 1748x804 landscape).
 - **Clips:** H.264 at 30 fps, at most 10 s, CRF 28, `+faststart`, no
   audio, at most about 3 MB. Portrait is 540x1174, landscape 1174x540,
   desktop 960x600. A poster JPEG sits beside each, at still size.
@@ -110,9 +147,10 @@ room. "Not enough time" is not a reason; commit what passed and stop.
 ## The checker
 
 From the room root: `node tools/media/check.mjs`. It covers the floors
-(per view too), the README headings and commit, the links, the JPEG
-sizes, and with ffprobe the clip and trailer formats. It also scans
-for foreign names. `kit/README.md` has its flags.
+(per view too), every still's three takes and the single-view list,
+the README headings and commit, the links, the JPEG sizes, and with
+ffprobe the clip and trailer formats. It also scans for foreign names.
+`kit/README.md` has its flags.
 
 Calibration, 2026-11-30 (CM1):
 
@@ -122,3 +160,17 @@ Calibration, 2026-11-30 (CM1):
   since the game's own name is on the list.
 - **An empty `docs/media/` fails.** The checker lists the missing
   README and all seven sections.
+
+Calibration, 2026-12-01 (MV1, the three-view checker):
+
+- **Mossgate's library fails,** as every room's does until its MV row
+  re-shoots it. Run from a scratch copy of its `tools/media/` with the
+  new `check.mjs` and floors, it names 139 stills under "takes": all
+  151 shots but the 12 HUD shots that already had three takes. It
+  adds 9 per-view floor lines.
+- **The fixture passes.** `three-view-fixture.mjs` here builds a
+  library with three takes per still and two single-view shots, and
+  checks that `readme.mjs` writes one row per shot. It passes
+  `check.mjs`, then fails it seven ways, one break at a time. Re-run it
+  after any change to the checker:
+  `node docs/plans-jake/CLEANROOM-SAGA/support/media/three-view-fixture.mjs`.

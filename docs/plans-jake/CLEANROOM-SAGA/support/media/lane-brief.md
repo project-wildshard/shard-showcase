@@ -8,6 +8,116 @@ shot with a shared kit. The room you own is named in your prompt.
 Another lane is doing a different room at the same time on this Mac;
 you share nothing with it but the CPU.
 
+If your prompt names a three-view row (MV2 to MV10), the room already
+has its library: read "Three-view re-shoot (MV2 to MV10)" below first.
+It says what changes; the rest of this brief still holds.
+
+## Three-view re-shoot (MV2 to MV10)
+
+The plan, read-only:
+`/Users/raynos/projects/games/wildshard/shard-showcase/docs/plans-jake/CLEANROOM-SAGA/2026-12-01-opus-cleanroom-media-three-views-PLAN.md`.
+Read its MV2 to MV10 section and your row's special work. Then read
+"Three views" in `PARITY.md` and in `kit/README.md`.
+
+**The rule.** Every still in zone, golden, hud, combat and features
+is shot three times, once per layout with that layout's own HUD:
+`<name>-p.jpg` 402x874, `<name>-l.jpg` 874x402, `<name>-d.jpg`
+1440x900. Golden stills keep the HUD off in all three. A still has
+fewer views only with `single: '<reason>'` in `shots.js` and the same
+reason under "## Single-view shots" in `docs/media/README.md`. The
+reason must come from the game, such as a control that exists on
+touch only. A take that frames badly needs a lens override, not
+`single`. Clips and trailers are not touched.
+
+**Copy from the kit** into the room's `tools/media/`, overwriting.
+The kit is
+`docs/plans-jake/CLEANROOM-SAGA/support/media/kit/` in the plan's
+repo.
+
+| Kit file              | Room file                | Why                   |
+|-----------------------|--------------------------|-----------------------|
+| `shoot.mjs`           | `shoot.mjs`              | 3 views, single, view |
+| `runner.js`           | `runner.js`              | `M.v`, `M.lens`       |
+| `readme.mjs`          | `readme.mjs`             | one row per shot      |
+| `check.mjs`           | `check.mjs`              | takes, shot floors    |
+| `README.md`           | `README.md`              | "Three views" section |
+| `floors.template.json`| `floors.json`            | per-view floors       |
+
+- The eight kit rooms' `floors.json` were the old template byte for
+  byte on 2026-12-01, so copying the template over is the whole move
+  to per-view floors. If `cmp` with the old template (`git show
+  24d1acd:docs/plans/CLEANROOM-SAGA/support/media/kit/floors.template.json`
+  in the plan's repo) says it differs, merge by hand.
+- Do not copy `init.js`, `cdp.mjs`, `serve.mjs`, `trailer/` or any
+  `*.template.*` file: they are unchanged, or are templates the room
+  has already filled in.
+- Then `cmp` each copied file against the kit. The commit that brings
+  them in is `Media: the kit shoots every still in three views`.
+
+**Edit by hand in the room:**
+
+- `shots.js`: drop every `views` field that limits a still to fewer
+  than three (`node tools/media/shoot.mjs list` marks them `NEEDS
+  single`; `shoot.mjs` refuses to shoot them). Add `lens: { l: {...},
+  d: {...} }` overrides where a take frames badly, or `p`/`l`/`d` keys
+  on a helper's options (the kit's `shots.template.js` shows `vista`
+  doing this). Keep `single` for a still the game cannot show in some
+  layout.
+- `adapter.js`: `camera(hold, snap)` now gets the hold already
+  resolved for the view, with no `p`, `l` or `d` keys. Make sure it
+  honours every key an override may set (zoom, pitch, pos, at, fov),
+  or the override does nothing. A hold with no per-view keys is passed
+  through as the same object, as before.
+- `docs/media/README.md`: add "## Single-view shots" when there is
+  one (the kit's `media-readme.template.md` shows the format). Rewrite
+  the **Stills** bullet under "How it was shot" from the template.
+  Update the commit, the date, the counts line (shots and takes) and
+  the size cap, now 120 MB.
+
+**Shoot by section and view**, in runs under 40 shots:
+`node tools/media/shoot.mjs --view l zone/`. Look at every take with
+the Read tool. A wide take that shows the map's edge or loses its
+subject gets a lens override and a re-shoot. Delete each old one-view
+`<name>.jpg` once its three takes exist; `check.mjs` fails on any
+left behind. Then `node tools/media/readme.mjs` and
+`node tools/media/check.mjs`, and commit the section by pathspec
+(`Media: three views for the zone, 50 stills`). `check.mjs` lists
+every still that is missing a take, so a stopped lane resumes from that
+list.
+
+**Where each room starts.** The new checker, run read-only on each
+room on 2026-12-01, named this many stills missing a take: Nalati
+115, Sky Reach 128, Signal Dunes 134, Pine Hollow 109, Nine Dragon
+122, Driftwood 137, Mossgate 139, Brasscap 121. Two notes:
+
+- **Pine Hollow:** features has 19 shots against a floor of 20; add
+  one, or lower it with a reason. Its clone also has three zone stills
+  (`greyjaw-den`, `the-foundry`, `whisper-landing`) modified and not
+  committed, at 2464x1328. They are not the lane's: leave them, and
+  ask Jake before shooting over them.
+- **Cratefall (MV9)** predates the kit. Its `tools/media/` has its
+  own `lib.js` (the runner, the camera hold is `G._hold`),
+  `shoot.mjs` and `readme.mjs`, its golden frames come from
+  `tools/golden/` (`golden.mjs`), and it has no `check.mjs` or
+  `floors.json`. Port the three changes by hand:
+  - **`shoot.mjs`:** stills default to `['p', 'l', 'd']` (its lines
+    with `s.views || ['p']`), refuse a still with fewer and no
+    `single`, and take `--view`.
+  - **`lib.js`:** resolve per-view lens overrides where the hold is
+    set, as the kit's `runner.js` `M.lens` does.
+  - **`readme.mjs`:** the kit's one-row renderer, for the shot loop
+    and the elites block that writes `![..](..)` by hand.
+  - **The checker:** copy the kit's `check.mjs` and the floors
+    template as `floors.json`. Run it with `--allow-name` and the
+    game's own name, which is on its word list.
+  - **Golden:** golden frames shot outside `shots.js` need `-p`, `-l`
+    and `-d` takes too. A golden frame in one view only must be listed
+    under "Single-view shots".
+
+**Report back** also: per section, shots and takes per view; every
+single-view shot and its reason; every lens override you added and
+why; and the final `check.mjs` lines.
+
 ## Read first, in this order
 
 1. Your room's `README.md`, `ZONE-DESCRIPTION.md` and `docs/NEXT.md`
@@ -162,8 +272,9 @@ From the Nine Dragon lane (also finished:
 - Make contact sheets of every recorded clip and trailer shot before
   choosing in-points; that lane's `strip.mjs`/`tstrip.mjs` are worth
   copying.
-- Watch the total: clips plus ~42 MB of trailers can pass 80 MB; drop
-  a weak clip or an extra view rather than go over.
+- Watch the total: clips plus ~42 MB of trailers can pass the cap
+  (80 MB then; 120 MB with three-view stills). Drop a weak clip rather
+  than go over; never a still's view.
 - Re-aim the camera after any travel or fade-to-black.
 - The hooks block `pkill`; kill by pid.
 

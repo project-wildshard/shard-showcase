@@ -25,7 +25,11 @@ window.MEDIA_ADAPTER = {
    */
   query(item, view) { return 'q=medium'; }, // FILL IN
 
-  /** viewport per view: [css width, css height, device pixel ratio] */
+  /**
+   * viewport per view: [css width, css height, device pixel ratio]. Every
+   * still is shot in all three (shoot.mjs); keep these sizes, which
+   * floors.json and check.mjs expect.
+   */
   views: { p: [402, 874, 2], l: [874, 402, 2], d: [1440, 900, 1] },
 
   /** options for init.js (touch, seed, fresh, virtualNow) */
@@ -81,8 +85,15 @@ window.MEDIA_ADAPTER = {
 
   /**
    * Hold the camera. `hold` is the room's own shape (for an orbit camera
-   * { yaw, pitch, zoom }). Called once with snap = true when a shot calls
-   * M.cam(hold), then before every frame with snap = false.
+   * { yaw, pitch, zoom }; for a fixed lens { pos, at, fov }). Called once
+   * with snap = true when a shot calls M.cam(hold), then before every frame
+   * with snap = false.
+   * Every still is shot in three views, so a shot may give a hold per-view
+   * overrides ({ zoom: 1.2, d: { zoom: 1.7 }, l: { fov: 55 } }) and the item
+   * its own `lens: { d: {...} }`. The runner resolves both for the view
+   * being shot (M.lens) before this is called: `hold` never has p, l or d
+   * keys here. Honour every key a lens may carry (camera place, aim, fov),
+   * so an override can fix a take that frames badly on a wide screen.
    */
   camera(hold, snap) { /* FILL IN */ },
   /** optional: let the camera go again after M.camFree() */

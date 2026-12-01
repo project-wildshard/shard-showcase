@@ -29,3 +29,30 @@ Later the same day the CM plan closed. t24 handed it over once
 Brasscap's library landed. The site's pin bump moved Brasscap onto
 6bb9a5f, its two stand-in frames came out of showcase.wildshard.io
 (CM12), and the plan went to project/archive/ with its links fixed.
+
+MV1, the kit side. A still with no `views` is now shot as p, l and d
+(`-p`, `-l`, `-d`), and fewer views need `single: '<reason>'` plus the
+same reason under "Single-view shots" in the room's media README.
+shoot.mjs refuses a still that limits its views without saying why,
+and takes `--view` so a lane can shoot a section one view at a time
+under the 40-shot stall. The runner grew `M.v` and `M.lens`: any lens
+object may carry p/l/d overrides, and a shot may carry its own `lens`,
+so a bad desktop take is fixed in shots.js, not passed.
+
+The floors had to change unit. HUD was "40 stills" split by view, but
+the rooms have only 18 to 26 HUD shots, so counting files would have
+been meaningless with three takes each. A still floor now counts
+shots, and each view's floor counts takes. HUD went to 15 shots (45
+takes). Pine Hollow's features land one short (19 of 20), which its
+lane has to settle.
+
+The checker found its own gap through the fixture. A shot naming
+`views: ['p']` with all three files still on disk passed, though the
+next shoot would refuse it. It now fails that too. Running it on
+Mossgate from a scratch copy under this repo's tmp/ tripped the
+foreign-name scan on the scratch path itself (it contains this repo's
+name), so room runs go from `$TMPDIR`.
+
+GitHub's renderer turns `height="180"` into `height:auto;
+max-height:180px`. The aspect holds, so all three takes come out 180
+px high: a 770 px row in an 804 px README column.
