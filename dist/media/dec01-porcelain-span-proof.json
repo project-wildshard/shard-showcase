@@ -1,0 +1,462 @@
+{
+  "scope": "Round 5 Band 6 art fit. Original cover poses and model bytes; approximate yard edges and dressing. No native steering, encounters, or device performance.",
+  "pins": {
+    "./archive-e6.json": "9b5b1709dd5e389afa86ffa19a2200b1bf0aab608432634996a568da0cccfa9f",
+    "./asset-proof.json": "b63bbe3d42474637a11fad63a4cf731506d37790045d07b6a3a2d3972a393436",
+    "../../project/layouts/e6-duel-cover.json": "82721c7c93df73db4c2bd663616dbf59b4d860ff48e2ff103a13097cf71cc315",
+    "../../public/assets/wildshard-art/e6-sight-screen.glb": "102faeea77538d07423be1a4104c4b9260d39e35a84236157104b11da546db4e",
+    "../../public/assets/wildshard-art/e6-low-cover-return.glb": "93588fe078bae7b87546d439ef007c6645c04aada40ebc79f48ff324ce68cc99"
+  },
+  "frames": {
+    "approach-desktop": {
+      "viewport": [
+        1320,
+        800
+      ],
+      "view": "approach",
+      "origin": [
+        115.5,
+        76
+      ],
+      "bounds": [
+        112.1710000038147,
+        72.5699999332428,
+        118.14499998092651,
+        79.4300000667572
+      ],
+      "height": 9.190657356262207,
+      "margins": [
+        {
+          "kind": "pack-floors",
+          "count": 12,
+          "min": 6.333
+        },
+        {
+          "kind": "cover-bounds",
+          "count": 51,
+          "min": 4.884
+        },
+        {
+          "kind": "chests",
+          "count": 2,
+          "min": 24.001
+        },
+        {
+          "kind": "crates",
+          "count": 6,
+          "min": 30.318
+        },
+        {
+          "kind": "quests",
+          "count": 3,
+          "min": 50.025
+        }
+      ],
+      "fit": {
+        "total": 400,
+        "clear": 400
+      },
+      "support": 6,
+      "donorTest": {
+        "0.85": [
+          37,
+          37
+        ],
+        "1.7": [
+          37,
+          0
+        ],
+        "3.1": [
+          0,
+          0
+        ]
+      },
+      "coverInstances": 45,
+      "screen": [
+        37,
+        28.626933041054
+      ],
+      "low": [
+        24.475540832838,
+        20.414777505405
+      ],
+      "draws": 199,
+      "triangles": 103070
+    },
+    "approach-portrait": {
+      "viewport": [
+        402,
+        874
+      ],
+      "view": "approach",
+      "origin": [
+        115.5,
+        76
+      ],
+      "bounds": [
+        112.1710000038147,
+        72.5699999332428,
+        118.14499998092651,
+        79.4300000667572
+      ],
+      "height": 9.190657356262207,
+      "margins": [
+        {
+          "kind": "pack-floors",
+          "count": 12,
+          "min": 6.333
+        },
+        {
+          "kind": "cover-bounds",
+          "count": 51,
+          "min": 4.884
+        },
+        {
+          "kind": "chests",
+          "count": 2,
+          "min": 24.001
+        },
+        {
+          "kind": "crates",
+          "count": 6,
+          "min": 30.318
+        },
+        {
+          "kind": "quests",
+          "count": 3,
+          "min": 50.025
+        }
+      ],
+      "fit": {
+        "total": 400,
+        "clear": 400
+      },
+      "support": 6,
+      "donorTest": {
+        "0.85": [
+          37,
+          37
+        ],
+        "1.7": [
+          37,
+          0
+        ],
+        "3.1": [
+          0,
+          0
+        ]
+      },
+      "coverInstances": 45,
+      "screen": [
+        37,
+        28.626933041054
+      ],
+      "low": [
+        24.475540832838,
+        20.414777505405
+      ],
+      "draws": 177,
+      "triangles": 99158
+    },
+    "parapet-desktop": {
+      "viewport": [
+        1320,
+        800
+      ],
+      "view": "parapet",
+      "origin": [
+        115.5,
+        76
+      ],
+      "bounds": [
+        112.1710000038147,
+        72.5699999332428,
+        118.14499998092651,
+        79.4300000667572
+      ],
+      "height": 9.190657356262207,
+      "margins": [
+        {
+          "kind": "pack-floors",
+          "count": 12,
+          "min": 6.333
+        },
+        {
+          "kind": "cover-bounds",
+          "count": 51,
+          "min": 4.884
+        },
+        {
+          "kind": "chests",
+          "count": 2,
+          "min": 24.001
+        },
+        {
+          "kind": "crates",
+          "count": 6,
+          "min": 30.318
+        },
+        {
+          "kind": "quests",
+          "count": 3,
+          "min": 50.025
+        }
+      ],
+      "fit": {
+        "total": 400,
+        "clear": 400
+      },
+      "support": 6,
+      "donorTest": {
+        "0.85": [
+          37,
+          37
+        ],
+        "1.7": [
+          37,
+          0
+        ],
+        "3.1": [
+          0,
+          0
+        ]
+      },
+      "coverInstances": 45,
+      "screen": [
+        37,
+        28.626933041054
+      ],
+      "low": [
+        24.475540832838,
+        20.414777505405
+      ],
+      "draws": 191,
+      "triangles": 101750
+    },
+    "parapet-portrait": {
+      "viewport": [
+        402,
+        874
+      ],
+      "view": "parapet",
+      "origin": [
+        115.5,
+        76
+      ],
+      "bounds": [
+        112.1710000038147,
+        72.5699999332428,
+        118.14499998092651,
+        79.4300000667572
+      ],
+      "height": 9.190657356262207,
+      "margins": [
+        {
+          "kind": "pack-floors",
+          "count": 12,
+          "min": 6.333
+        },
+        {
+          "kind": "cover-bounds",
+          "count": 51,
+          "min": 4.884
+        },
+        {
+          "kind": "chests",
+          "count": 2,
+          "min": 24.001
+        },
+        {
+          "kind": "crates",
+          "count": 6,
+          "min": 30.318
+        },
+        {
+          "kind": "quests",
+          "count": 3,
+          "min": 50.025
+        }
+      ],
+      "fit": {
+        "total": 400,
+        "clear": 400
+      },
+      "support": 6,
+      "donorTest": {
+        "0.85": [
+          37,
+          37
+        ],
+        "1.7": [
+          37,
+          0
+        ],
+        "3.1": [
+          0,
+          0
+        ]
+      },
+      "coverInstances": 45,
+      "screen": [
+        37,
+        28.626933041054
+      ],
+      "low": [
+        24.475540832838,
+        20.414777505405
+      ],
+      "draws": 180,
+      "triangles": 99422
+    },
+    "ceramic-desktop": {
+      "viewport": [
+        1320,
+        800
+      ],
+      "view": "ceramic",
+      "origin": [
+        115.5,
+        76
+      ],
+      "bounds": [
+        112.1710000038147,
+        72.5699999332428,
+        118.14499998092651,
+        79.4300000667572
+      ],
+      "height": 9.190657356262207,
+      "margins": [
+        {
+          "kind": "pack-floors",
+          "count": 12,
+          "min": 6.333
+        },
+        {
+          "kind": "cover-bounds",
+          "count": 51,
+          "min": 4.884
+        },
+        {
+          "kind": "chests",
+          "count": 2,
+          "min": 24.001
+        },
+        {
+          "kind": "crates",
+          "count": 6,
+          "min": 30.318
+        },
+        {
+          "kind": "quests",
+          "count": 3,
+          "min": 50.025
+        }
+      ],
+      "fit": {
+        "total": 400,
+        "clear": 400
+      },
+      "support": 6,
+      "donorTest": {
+        "0.85": [
+          37,
+          37
+        ],
+        "1.7": [
+          37,
+          0
+        ],
+        "3.1": [
+          0,
+          0
+        ]
+      },
+      "coverInstances": 45,
+      "screen": [
+        37,
+        28.626933041054
+      ],
+      "low": [
+        24.475540832838,
+        20.414777505405
+      ],
+      "draws": 174,
+      "triangles": 98410
+    },
+    "ceramic-portrait": {
+      "viewport": [
+        402,
+        874
+      ],
+      "view": "ceramic",
+      "origin": [
+        115.5,
+        76
+      ],
+      "bounds": [
+        112.1710000038147,
+        72.5699999332428,
+        118.14499998092651,
+        79.4300000667572
+      ],
+      "height": 9.190657356262207,
+      "margins": [
+        {
+          "kind": "pack-floors",
+          "count": 12,
+          "min": 6.333
+        },
+        {
+          "kind": "cover-bounds",
+          "count": 51,
+          "min": 4.884
+        },
+        {
+          "kind": "chests",
+          "count": 2,
+          "min": 24.001
+        },
+        {
+          "kind": "crates",
+          "count": 6,
+          "min": 30.318
+        },
+        {
+          "kind": "quests",
+          "count": 3,
+          "min": 50.025
+        }
+      ],
+      "fit": {
+        "total": 400,
+        "clear": 400
+      },
+      "support": 6,
+      "donorTest": {
+        "0.85": [
+          37,
+          37
+        ],
+        "1.7": [
+          37,
+          0
+        ],
+        "3.1": [
+          0,
+          0
+        ]
+      },
+      "coverInstances": 45,
+      "screen": [
+        37,
+        28.626933041054
+      ],
+      "low": [
+        24.475540832838,
+        20.414777505405
+      ],
+      "draws": 173,
+      "triangles": 97862
+    }
+  }
+}
