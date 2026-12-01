@@ -156,3 +156,6 @@ same gaps the board showed in every room.
 Driftwood (projected 6.56) and Pine Hollow (6.16) merged next. Pine
 Hollow stays the weakest room even after its brief, because its
 animation (A) starts at 4.25.
+
+Mossgate merged at a projected 6.50; its merger gave the fifth slot
+to the quiet HUD because U is its weakest category.
