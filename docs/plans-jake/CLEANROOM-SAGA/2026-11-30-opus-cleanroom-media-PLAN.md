@@ -171,7 +171,7 @@ Each row's full brief is in its section below.
 | CM11 | The kit's Vite config redirects tmp | done `9620fdb`              |
 | CM12 | Brasscap's interim frames leave the site | open: after CM9 is pinned |
 | CM13 | A 45 s hype cut of all nine rooms       | done `0de454d`, `ba55cf9` |
-| CM14 | Recut the hype trailer with Brasscap footage | open: after CM9's trailer |
+| CM14 | Recut the hype trailer with Brasscap footage | done `ab8a814` |
 
 ### Run 2: CM3–CM7 (Jake's go, 2026-11-30)
 
