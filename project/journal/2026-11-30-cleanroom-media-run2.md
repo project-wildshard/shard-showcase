@@ -74,3 +74,13 @@ weak clip, not a strong one, to stay under.
 Mossgate took the free lane at `cd66428`. Its brief tells it to
 re-read what is wired now; the review was written before combat and
 the windows landed.
+
+## Mossgate landed
+
+Mossgate finished in about 70 minutes, before Signal Dunes, which had
+started earlier. The review had called it "after wiring". By
+`cd66428` everything was wired, and like the other four it needed no
+source hooks. Its lane amended an unpushed commit after chaining two
+commits with `;` instead of `&&`; nothing pushed was rewritten. Only
+Signal Dunes is still running. Brasscap is the one room without a
+go, so the second lane sits idle.

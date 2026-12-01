@@ -163,7 +163,7 @@ Each row's full brief is in its section below.
 | CM5  | Pine Hollow                         | done `fee2e86`–`3602db8`    |
 | CM6  | Nine Dragon                         | done `5941a89`–`344f9b5`    |
 | CM7  | Driftwood                           | done `6a84d13`–`8e44c79`    |
-| CM8  | Mossgate                            | running (lane 1)            |
+| CM8  | Mossgate                            | done `6fc90cb`–`3fa7f64`    |
 | CM9  | Brasscap                            | held: Fable still building  |
 | CM10 | The index, one line per landed room | open: grows with each room  |
 
@@ -382,7 +382,19 @@ Same as CM2–CM7. Starts when Jake says its Fable session is idle and
 its combat world and windows are wired into the game. Jake,
 2026-11-30: *"mossgate is ready for media"*. The mini's checkout is
 clean and level with `origin` at `cd66428`; it was cloned to the
-MacBook and takes the next free lane. Mossgate is the
+MacBook and takes the next free lane.
+
+**CM8 Mossgate: done** 2026-11-30, `6fc90cb`–`3fa7f64` in the room,
+on its `origin/main` (mini fast-forwarded); `check.mjs` passes here
+too. 50 zone, 18 golden, 54 HUD (25/14/15), 34 combat, 23 features,
+17 clips, 4 trailers (about 73 MB). No source hooks: combat, windows,
+the hour clock and weather were all wired by then, and `__mg` with
+the game's own `?title` and `?hud` flags covered the rest. Nothing
+below the floor. Dropped: the kiln and Great Oak zone stills, a
+Snuffer Raid, the Stampede and drifting spirits (they need long play
+to set up), and a death screen (the game has none). Weakest: three
+zone stills, the Sleeper King and two clips. About 70 minutes of
+agent time. Mossgate is the
 best fit for full parity: its brief is the closest to Cratefall's.
 
 ### CM9 Brasscap
