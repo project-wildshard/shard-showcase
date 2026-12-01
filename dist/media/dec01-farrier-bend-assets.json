@@ -1,0 +1,27 @@
+{
+  "scope": "Standalone and exact browser reimports; no level transforms, donors or navigation.",
+  "models": [
+    {
+      "file": "wsc-module-069-farrier-bank.glb",
+      "size": [
+        6.78301,
+        0.71229,
+        2.38907
+      ],
+      "triangles": 5260,
+      "bytes": 332764,
+      "sha256": "54567c9d1cd89f251317576d46e8592cb87126c23e18311ec29e91a3f75a26f0"
+    },
+    {
+      "file": "wsc-prop-119-horse-vane.glb",
+      "size": [
+        2.21279,
+        3.36485,
+        0.934
+      ],
+      "triangles": 1248,
+      "bytes": 77424,
+      "sha256": "dfba0c9a261c623e8237a976044551196779e55b319e093ef4cbe84a47bf5b94"
+    }
+  ]
+}
