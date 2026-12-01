@@ -106,3 +106,11 @@ The lane brief that grew through the run (read order, standalone
 rule, one block of lessons per lane) was a scratchpad file. Its
 lessons are folded into the plan's per-room notes, so nothing is lost
 when the scratchpad goes.
+
+Correction: only Sky Reach's and Pine Hollow's lessons had made it
+into the plan. The whole brief now lives at
+`support/media/lane-brief.md`, with its paths moved to
+`docs/plans-jake/`, and CM9 points at it. While I was finishing, the
+plans moved to `docs/plans-jake/` (`02a42f1`). My rebased CM8 commit
+followed the rename, but my next edits went to the old paths and had
+to be redone.

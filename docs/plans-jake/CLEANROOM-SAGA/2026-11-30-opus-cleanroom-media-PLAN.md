@@ -414,7 +414,10 @@ best fit for full parity: its brief is the closest to Cratefall's.
 ### CM9 Brasscap
 
 Starts when Jake says its session is idle and the build has a player,
-a HUD and combat. Before shooting, re-run the capability review on the
+a HUD and combat. Brief its lane with
+[support/media/lane-brief.md](support/media/lane-brief.md): the
+read order, the standalone rule and every lane's lessons from Run 2,
+plus a port block (27370) and an agent-browser session of its own. Before shooting, re-run the capability review on the
 new code and add Brasscap's special work to this table. Sunset is
 fixed and the dust storm is the only weather.
 
