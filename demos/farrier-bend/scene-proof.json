@@ -1,0 +1,214 @@
+{
+  "scope": "W10b infield static fit. Original 12 m riding geometry, archived checkpoint poses and original fence donors. No riding physics, course triggers, or physical iPhone.",
+  "pins": {
+    "../../project/layouts/w10b-riding-course-study.json": "2e5470d81f6a525194da2c143720c5d245cfb871dcc609a46e747ae2403c868f",
+    "../../public/assets/wildshard-art/wsc-prop-043-riding-ring.glb": "55b6d449492bcdff75631b7c55e8b6a8211986552dd050e37c4a147758668813",
+    "../../public/assets/wildshard-art/wsc-module-011-riding-fence.glb": "4b080d634287a167eba8cc4690b7fbedd0323244154a7bb96402262b71c4afe0"
+  },
+  "frames": {
+    "ride-desktop": {
+      "viewport": [
+        1320,
+        800
+      ],
+      "view": "ride",
+      "origin": [
+        -62,
+        0,
+        -186
+      ],
+      "radius": 38,
+      "width": 12,
+      "slots": [
+        [
+          -28.01471,
+          169,
+          0.69791
+        ],
+        [
+          -28.01471,
+          203,
+          0.69791
+        ]
+      ],
+      "samples": 1869,
+      "trackFloor": 1869,
+      "trackAddonsClear": 1869,
+      "verts": 20128,
+      "minMargin": 2.10855,
+      "fenceCount": 116,
+      "draws": 110,
+      "triangles": 379552
+    },
+    "ride-portrait": {
+      "viewport": [
+        402,
+        874
+      ],
+      "view": "ride",
+      "origin": [
+        -62,
+        0,
+        -186
+      ],
+      "radius": 38,
+      "width": 12,
+      "slots": [
+        [
+          -28.01471,
+          169,
+          0.69791
+        ],
+        [
+          -28.01471,
+          203,
+          0.69791
+        ]
+      ],
+      "samples": 1869,
+      "trackFloor": 1869,
+      "trackAddonsClear": 1869,
+      "verts": 20128,
+      "minMargin": 2.10855,
+      "fenceCount": 116,
+      "draws": 110,
+      "triangles": 379552
+    },
+    "curve-desktop": {
+      "viewport": [
+        1320,
+        800
+      ],
+      "view": "curve",
+      "origin": [
+        -62,
+        0,
+        -186
+      ],
+      "radius": 38,
+      "width": 12,
+      "slots": [
+        [
+          -28.01471,
+          169,
+          0.69791
+        ],
+        [
+          -28.01471,
+          203,
+          0.69791
+        ]
+      ],
+      "samples": 1869,
+      "trackFloor": 1869,
+      "trackAddonsClear": 1869,
+      "verts": 20128,
+      "minMargin": 2.10855,
+      "fenceCount": 116,
+      "draws": 110,
+      "triangles": 379552
+    },
+    "curve-portrait": {
+      "viewport": [
+        402,
+        874
+      ],
+      "view": "curve",
+      "origin": [
+        -62,
+        0,
+        -186
+      ],
+      "radius": 38,
+      "width": 12,
+      "slots": [
+        [
+          -28.01471,
+          169,
+          0.69791
+        ],
+        [
+          -28.01471,
+          203,
+          0.69791
+        ]
+      ],
+      "samples": 1869,
+      "trackFloor": 1869,
+      "trackAddonsClear": 1869,
+      "verts": 20128,
+      "minMargin": 2.10855,
+      "fenceCount": 116,
+      "draws": 102,
+      "triangles": 364192
+    },
+    "detail-desktop": {
+      "viewport": [
+        1320,
+        800
+      ],
+      "view": "detail",
+      "origin": [
+        -62,
+        0,
+        -186
+      ],
+      "radius": 38,
+      "width": 12,
+      "slots": [
+        [
+          -28.01471,
+          169,
+          0.69791
+        ],
+        [
+          -28.01471,
+          203,
+          0.69791
+        ]
+      ],
+      "samples": 1869,
+      "trackFloor": 1869,
+      "trackAddonsClear": 1869,
+      "verts": 20128,
+      "minMargin": 2.10855,
+      "fenceCount": 116,
+      "draws": 102,
+      "triangles": 364192
+    },
+    "detail-portrait": {
+      "viewport": [
+        402,
+        874
+      ],
+      "view": "detail",
+      "origin": [
+        -62,
+        0,
+        -186
+      ],
+      "radius": 38,
+      "width": 12,
+      "slots": [
+        [
+          -28.01471,
+          169,
+          0.69791
+        ],
+        [
+          -28.01471,
+          203,
+          0.69791
+        ]
+      ],
+      "samples": 1869,
+      "trackFloor": 1869,
+      "trackAddonsClear": 1869,
+      "verts": 20128,
+      "minMargin": 2.10855,
+      "fenceCount": 116,
+      "draws": 102,
+      "triangles": 364192
+    }
+  }
+}
