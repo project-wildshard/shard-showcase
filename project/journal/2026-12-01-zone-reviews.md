@@ -110,3 +110,10 @@ from its own scratch. Its draft scores `6bb9a5f` at 6.08 with three
 
 The Codex lane scored the same SHA 6.77 with two `?` rows, so the
 two drafts sit 0.7 apart overall; the merge goes next.
+
+## Brasscap merged (ZR12)
+
+The merge settled Brasscap at 6.17 with two `?` rows. It orbited
+seven places itself to settle P3 (6), and confirmed that Save and Quit
+to Title is broken: the confirm button is invisible. The board now
+holds 13 zones.
