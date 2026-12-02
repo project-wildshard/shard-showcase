@@ -23,7 +23,18 @@ function shell(g,x,z,w,d,h,coal=green){
    const p=box(g,i%4===0?silver:iron,x+s*w*.251,h+.746,z-d*.48+i*.65,w*.502,.043,.062);p.rotation.z=-s*Math.atan2(e,w*.5);
   }
  }
- for(const a of [-1,1])for(const b of [-1,1])box(g,iron,x+a*(w*.5-.115),h*.5+.3,z+b*(d*.5+.067),.218,h,.16);
+ for(const a of [-1,1]){
+  for(const b of [-1,1])box(g,iron,x+a*(w*.5-.115),h*.5+.3,z+b*(d*.5+.067),.218,h,.16);
+  for(let i=0;i<Math.round(d/.39);i++){
+   const b=z-d*.5+.20+i*.40;if(b>z+d*.5-.07)continue;
+   box(g,i%9===4?rust:coal,x+a*(w*.5+.055),.39+h*.5,b,.109,h,.30);
+  }
+  for(const b of [-.33,.16]){
+   box(g,iron,x+a*(w*.5+.122),h*.675,z+b*d,.13,.78,1.18);
+   box(g,coal===rust?warm:cool,x+a*(w*.5+.195),h*.675,z+b*d,.031,.47,.91);
+   for(let j=0;j<4;j++)box(g,iron,x+a*(w*.5+.224),h*.675,z+b*d+(j-1.5)*.27,.052,.51,.027);
+  }
+ }
 }
 function stack(g,x,z,h,R){
  rod(g,concrete,[x,0,z],[x,.63,z],R*1.52,R*1.40,14);
@@ -72,7 +83,7 @@ function station(key){
  if(key==='B1'){
   shell(g,0,-2.3,11.2,6.8,3.38,rust);
   for(const x of [-2.20,2.20]){
-   const top=stack(g,x,-.25,x<0?6.55:5.93,.62);
+   stack(g,x,-.25,x<0?6.55:5.93,.62);
    box(g,iron,x,1.45,1.32,1.85,2.15,.66);
    box(g,warm,x,1.78,1.67,1.36,.09,.055);
   }
@@ -119,11 +130,11 @@ export const bankHeight=(x,z)=>Math.sin(Math.PI*x/38)**2*Math.sin(Math.PI*z/23)*
 export function ridge(){
  const g=new T.Group();g.name='WSC-MODULE-083 | Cinder-bank terrain';
  const c=[],p=[],uv=[],ix=[],H=48,W=76;
- const shades=['#77654d','#876e4f','#685e4c','#b09b72','#645d45'].map(t=>new T.Color(t));
+ const lo=new T.Color('#625649'), hi=new T.Color('#958166'),soil=new T.Color('#705f4b');
  for(let j=0;j<=H;j++)for(let i=0;i<=W;i++){
   const x=i/W*38,z=j/H*23,y=bankHeight(x,z),u=seed(i*2.98+j*11.2);
-  const a=.5+.26*Math.sin(x*.52+z*.19)+.13*Math.cos(z*.88-x*.25);
-  const k=Math.floor(a*shades.length),C=shades[Math.min(k,4)].clone().lerp(shades[(k+2)%5],.23).multiplyScalar(.86+.25*u);
+  const a=.48+.18*Math.sin(x*.32+z*.165)+.13*Math.cos(y*4.6+x*.065)+.055*Math.sin(z*.81-x*.32);
+  const C=lo.clone().lerp(hi,a).lerp(soil,.47*(1-Math.min(1,y*.82))).multiplyScalar(.965+.072*u);
   p.push(x,y,z);c.push(C.r,C.g,C.b);uv.push(i/W,j/H);
   const q=j*(W+1)+i;if(j<H&&i<W)ix.push(q,q+W+1,q+1,q+1,q+W+1,q+W+2);
  }

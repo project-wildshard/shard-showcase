@@ -1,0 +1,27 @@
+{
+  "scope": "Standalone and exact browser reimports; no level transforms, donors or navigation.",
+  "models": [
+    {
+      "file": "wsc-module-082-foundry-landmarks.glb",
+      "size": [
+        103.49,
+        11.96,
+        12.46
+      ],
+      "triangles": 21400,
+      "bytes": 1161548,
+      "sha256": "61fef2f64535539cbf7bf97c599c7db5c39ea53ffd500f3340fa85f6d54bd1d4"
+    },
+    {
+      "file": "wsc-module-083-cinder-bank.glb",
+      "size": [
+        38,
+        3.54303,
+        23
+      ],
+      "triangles": 7296,
+      "bytes": 211384,
+      "sha256": "ee976c305496d02ad6b61823405d5886e0862df3edd7a31c51e4fad5fd9d4217"
+    }
+  ]
+}
