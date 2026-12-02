@@ -1,0 +1,650 @@
+{
+  "transfer-desktop": {
+    "original": {
+      "view": "transfer",
+      "routeRays": 357,
+      "bridgeRays": 93,
+      "minGround": 0,
+      "maxGround": 0.0161,
+      "coverClearance": 4.39,
+      "bridgeDimensions": [
+        3.6,
+        8.4
+      ],
+      "archivedCover": 3,
+      "roadWidth": 17,
+      "triangles": 383663,
+      "draws": 256,
+      "screenshotOnly": true
+    },
+    "added": {
+      "before": false,
+      "anchor": [
+        20.55,
+        0,
+        -23.7
+      ],
+      "roadWidth": 17,
+      "coverCenters": [
+        [
+          14.541375793768733,
+          -17.097034128893654,
+          4.562775715809269
+        ],
+        [
+          28.88962516230048,
+          -16.06989721584594,
+          1.6687352259077335
+        ],
+        [
+          42.56928091802135,
+          -16.095610815144894,
+          0.013657211588536033
+        ]
+      ],
+      "nearestOriginalCoverM": 1.642868,
+      "preservedRoadSamples": 725,
+      "roadDeltaM": 0,
+      "apronClearanceRays": 441,
+      "railBearingRays": 4,
+      "newModels": [
+        {
+          "min": [
+            14.323,
+            -0.26,
+            -26.6
+          ],
+          "max": [
+            26.43,
+            5.0365,
+            -20.6375
+          ],
+          "triangles": 22332,
+          "draws": 33
+        },
+        {
+          "min": [
+            17.4593,
+            0.0755,
+            -24.453534
+          ],
+          "max": [
+            19.9607,
+            1.1725,
+            -22.946466
+          ],
+          "triangles": 5072,
+          "draws": 12
+        }
+      ],
+      "caveat": "Art-only placement. Geometry samples are not traversal or performance tests."
+    }
+  },
+  "trolley-desktop": {
+    "original": {
+      "view": "trolley",
+      "routeRays": 357,
+      "bridgeRays": 93,
+      "minGround": 0,
+      "maxGround": 0.0161,
+      "coverClearance": 4.39,
+      "bridgeDimensions": [
+        3.6,
+        8.4
+      ],
+      "archivedCover": 3,
+      "roadWidth": 17,
+      "triangles": 442014,
+      "draws": 281,
+      "screenshotOnly": true
+    },
+    "added": {
+      "before": false,
+      "anchor": [
+        20.55,
+        0,
+        -23.7
+      ],
+      "roadWidth": 17,
+      "coverCenters": [
+        [
+          14.541375793768733,
+          -17.097034128893654,
+          4.562775715809269
+        ],
+        [
+          28.88962516230048,
+          -16.06989721584594,
+          1.6687352259077335
+        ],
+        [
+          42.56928091802135,
+          -16.095610815144894,
+          0.013657211588536033
+        ]
+      ],
+      "nearestOriginalCoverM": 1.642868,
+      "preservedRoadSamples": 725,
+      "roadDeltaM": 0,
+      "apronClearanceRays": 441,
+      "railBearingRays": 4,
+      "newModels": [
+        {
+          "min": [
+            14.323,
+            -0.26,
+            -26.6
+          ],
+          "max": [
+            26.43,
+            5.0365,
+            -20.6375
+          ],
+          "triangles": 22332,
+          "draws": 33
+        },
+        {
+          "min": [
+            17.4593,
+            0.0755,
+            -24.453534
+          ],
+          "max": [
+            19.9607,
+            1.1725,
+            -22.946466
+          ],
+          "triangles": 5072,
+          "draws": 12
+        }
+      ],
+      "caveat": "Art-only placement. Geometry samples are not traversal or performance tests."
+    }
+  },
+  "tracking-desktop": {
+    "original": {
+      "view": "tracking",
+      "routeRays": 357,
+      "bridgeRays": 93,
+      "minGround": 0,
+      "maxGround": 0.0161,
+      "coverClearance": 4.39,
+      "bridgeDimensions": [
+        3.6,
+        8.4
+      ],
+      "archivedCover": 3,
+      "roadWidth": 17,
+      "triangles": 455140,
+      "draws": 307,
+      "screenshotOnly": true
+    },
+    "added": {
+      "before": false,
+      "anchor": [
+        20.55,
+        0,
+        -23.7
+      ],
+      "roadWidth": 17,
+      "coverCenters": [
+        [
+          14.541375793768733,
+          -17.097034128893654,
+          4.562775715809269
+        ],
+        [
+          28.88962516230048,
+          -16.06989721584594,
+          1.6687352259077335
+        ],
+        [
+          42.56928091802135,
+          -16.095610815144894,
+          0.013657211588536033
+        ]
+      ],
+      "nearestOriginalCoverM": 1.642868,
+      "preservedRoadSamples": 725,
+      "roadDeltaM": 0,
+      "apronClearanceRays": 441,
+      "railBearingRays": 4,
+      "newModels": [
+        {
+          "min": [
+            14.323,
+            -0.26,
+            -26.6
+          ],
+          "max": [
+            26.43,
+            5.0365,
+            -20.6375
+          ],
+          "triangles": 22332,
+          "draws": 33
+        },
+        {
+          "min": [
+            17.4593,
+            0.0755,
+            -24.453534
+          ],
+          "max": [
+            19.9607,
+            1.1725,
+            -22.946466
+          ],
+          "triangles": 5072,
+          "draws": 12
+        }
+      ],
+      "caveat": "Art-only placement. Geometry samples are not traversal or performance tests."
+    }
+  },
+  "before-desktop": {
+    "original": {
+      "view": "transfer",
+      "routeRays": 357,
+      "bridgeRays": 93,
+      "minGround": 0,
+      "maxGround": 0.0161,
+      "coverClearance": 4.39,
+      "bridgeDimensions": [
+        3.6,
+        8.4
+      ],
+      "archivedCover": 3,
+      "roadWidth": 17,
+      "triangles": 360359,
+      "draws": 212,
+      "screenshotOnly": true
+    },
+    "added": {
+      "before": true,
+      "anchor": [
+        20.55,
+        0,
+        -23.7
+      ],
+      "roadWidth": 17,
+      "coverCenters": [
+        [
+          14.541375793768733,
+          -17.097034128893654,
+          4.562775715809269
+        ],
+        [
+          28.88962516230048,
+          -16.06989721584594,
+          1.6687352259077335
+        ],
+        [
+          42.56928091802135,
+          -16.095610815144894,
+          0.013657211588536033
+        ]
+      ],
+      "nearestOriginalCoverM": 1.642868,
+      "preservedRoadSamples": 725,
+      "roadDeltaM": 0,
+      "apronClearanceRays": 441,
+      "railBearingRays": 4,
+      "newModels": [
+        {
+          "min": [
+            14.323,
+            -0.26,
+            -26.6
+          ],
+          "max": [
+            26.43,
+            5.0365,
+            -20.6375
+          ],
+          "triangles": 22332,
+          "draws": 33
+        },
+        {
+          "min": [
+            17.4593,
+            0.0755,
+            -24.453534
+          ],
+          "max": [
+            19.9607,
+            1.1725,
+            -22.946466
+          ],
+          "triangles": 5072,
+          "draws": 12
+        }
+      ],
+      "caveat": "Art-only placement. Geometry samples are not traversal or performance tests."
+    }
+  },
+  "transfer-portrait": {
+    "original": {
+      "view": "transfer",
+      "routeRays": 357,
+      "bridgeRays": 93,
+      "minGround": 0,
+      "maxGround": 0.0161,
+      "coverClearance": 4.39,
+      "bridgeDimensions": [
+        3.6,
+        8.4
+      ],
+      "archivedCover": 3,
+      "roadWidth": 17,
+      "triangles": 454303,
+      "draws": 299,
+      "screenshotOnly": true
+    },
+    "added": {
+      "before": false,
+      "anchor": [
+        20.55,
+        0,
+        -23.7
+      ],
+      "roadWidth": 17,
+      "coverCenters": [
+        [
+          14.541375793768733,
+          -17.097034128893654,
+          4.562775715809269
+        ],
+        [
+          28.88962516230048,
+          -16.06989721584594,
+          1.6687352259077335
+        ],
+        [
+          42.56928091802135,
+          -16.095610815144894,
+          0.013657211588536033
+        ]
+      ],
+      "nearestOriginalCoverM": 1.642868,
+      "preservedRoadSamples": 725,
+      "roadDeltaM": 0,
+      "apronClearanceRays": 441,
+      "railBearingRays": 4,
+      "newModels": [
+        {
+          "min": [
+            14.323,
+            -0.26,
+            -26.6
+          ],
+          "max": [
+            26.43,
+            5.0365,
+            -20.6375
+          ],
+          "triangles": 22332,
+          "draws": 33
+        },
+        {
+          "min": [
+            17.4593,
+            0.0755,
+            -24.453534
+          ],
+          "max": [
+            19.9607,
+            1.1725,
+            -22.946466
+          ],
+          "triangles": 5072,
+          "draws": 12
+        }
+      ],
+      "caveat": "Art-only placement. Geometry samples are not traversal or performance tests."
+    }
+  },
+  "trolley-portrait": {
+    "original": {
+      "view": "trolley",
+      "routeRays": 357,
+      "bridgeRays": 93,
+      "minGround": 0,
+      "maxGround": 0.0161,
+      "coverClearance": 4.39,
+      "bridgeDimensions": [
+        3.6,
+        8.4
+      ],
+      "archivedCover": 3,
+      "roadWidth": 17,
+      "triangles": 444003,
+      "draws": 279,
+      "screenshotOnly": true
+    },
+    "added": {
+      "before": false,
+      "anchor": [
+        20.55,
+        0,
+        -23.7
+      ],
+      "roadWidth": 17,
+      "coverCenters": [
+        [
+          14.541375793768733,
+          -17.097034128893654,
+          4.562775715809269
+        ],
+        [
+          28.88962516230048,
+          -16.06989721584594,
+          1.6687352259077335
+        ],
+        [
+          42.56928091802135,
+          -16.095610815144894,
+          0.013657211588536033
+        ]
+      ],
+      "nearestOriginalCoverM": 1.642868,
+      "preservedRoadSamples": 725,
+      "roadDeltaM": 0,
+      "apronClearanceRays": 441,
+      "railBearingRays": 4,
+      "newModels": [
+        {
+          "min": [
+            14.323,
+            -0.26,
+            -26.6
+          ],
+          "max": [
+            26.43,
+            5.0365,
+            -20.6375
+          ],
+          "triangles": 22332,
+          "draws": 33
+        },
+        {
+          "min": [
+            17.4593,
+            0.0755,
+            -24.453534
+          ],
+          "max": [
+            19.9607,
+            1.1725,
+            -22.946466
+          ],
+          "triangles": 5072,
+          "draws": 12
+        }
+      ],
+      "caveat": "Art-only placement. Geometry samples are not traversal or performance tests."
+    }
+  },
+  "tracking-portrait": {
+    "original": {
+      "view": "tracking",
+      "routeRays": 357,
+      "bridgeRays": 93,
+      "minGround": 0,
+      "maxGround": 0.0161,
+      "coverClearance": 4.39,
+      "bridgeDimensions": [
+        3.6,
+        8.4
+      ],
+      "archivedCover": 3,
+      "roadWidth": 17,
+      "triangles": 451978,
+      "draws": 291,
+      "screenshotOnly": true
+    },
+    "added": {
+      "before": false,
+      "anchor": [
+        20.55,
+        0,
+        -23.7
+      ],
+      "roadWidth": 17,
+      "coverCenters": [
+        [
+          14.541375793768733,
+          -17.097034128893654,
+          4.562775715809269
+        ],
+        [
+          28.88962516230048,
+          -16.06989721584594,
+          1.6687352259077335
+        ],
+        [
+          42.56928091802135,
+          -16.095610815144894,
+          0.013657211588536033
+        ]
+      ],
+      "nearestOriginalCoverM": 1.642868,
+      "preservedRoadSamples": 725,
+      "roadDeltaM": 0,
+      "apronClearanceRays": 441,
+      "railBearingRays": 4,
+      "newModels": [
+        {
+          "min": [
+            14.323,
+            -0.26,
+            -26.6
+          ],
+          "max": [
+            26.43,
+            5.0365,
+            -20.6375
+          ],
+          "triangles": 22332,
+          "draws": 33
+        },
+        {
+          "min": [
+            17.4593,
+            0.0755,
+            -24.453534
+          ],
+          "max": [
+            19.9607,
+            1.1725,
+            -22.946466
+          ],
+          "triangles": 5072,
+          "draws": 12
+        }
+      ],
+      "caveat": "Art-only placement. Geometry samples are not traversal or performance tests."
+    }
+  },
+  "before-portrait": {
+    "original": {
+      "view": "transfer",
+      "routeRays": 357,
+      "bridgeRays": 93,
+      "minGround": 0,
+      "maxGround": 0.0161,
+      "coverClearance": 4.39,
+      "bridgeDimensions": [
+        3.6,
+        8.4
+      ],
+      "archivedCover": 3,
+      "roadWidth": 17,
+      "triangles": 404631,
+      "draws": 210,
+      "screenshotOnly": true
+    },
+    "added": {
+      "before": true,
+      "anchor": [
+        20.55,
+        0,
+        -23.7
+      ],
+      "roadWidth": 17,
+      "coverCenters": [
+        [
+          14.541375793768733,
+          -17.097034128893654,
+          4.562775715809269
+        ],
+        [
+          28.88962516230048,
+          -16.06989721584594,
+          1.6687352259077335
+        ],
+        [
+          42.56928091802135,
+          -16.095610815144894,
+          0.013657211588536033
+        ]
+      ],
+      "nearestOriginalCoverM": 1.642868,
+      "preservedRoadSamples": 725,
+      "roadDeltaM": 0,
+      "apronClearanceRays": 441,
+      "railBearingRays": 4,
+      "newModels": [
+        {
+          "min": [
+            14.323,
+            -0.26,
+            -26.6
+          ],
+          "max": [
+            26.43,
+            5.0365,
+            -20.6375
+          ],
+          "triangles": 22332,
+          "draws": 33
+        },
+        {
+          "min": [
+            17.4593,
+            0.0755,
+            -24.453534
+          ],
+          "max": [
+            19.9607,
+            1.1725,
+            -22.946466
+          ],
+          "triangles": 5072,
+          "draws": 12
+        }
+      ],
+      "caveat": "Art-only placement. Geometry samples are not traversal or performance tests."
+    }
+  }
+}

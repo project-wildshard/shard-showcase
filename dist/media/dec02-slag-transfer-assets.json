@@ -1,0 +1,40 @@
+{
+  "generatedIn": "Blender 4.3.2",
+  "bounds": "World space in First Freight study, Y up",
+  "models": [
+    {
+      "file": "slag-transfer-module.glb",
+      "sha256": "25a27776b3a265a1aed40ca091e8a701698de368de4e9e2621eef047248607ea",
+      "bytes": 1096008,
+      "min": [
+        14.323,
+        -0.26,
+        -26.6
+      ],
+      "max": [
+        26.43,
+        5.0365,
+        -20.6375
+      ],
+      "triangles": 22332,
+      "draws": 33
+    },
+    {
+      "file": "clinker-pan-trolley.glb",
+      "sha256": "9f5e1fe5f52a4c6c371ecb5a73e6f659878f32f6c68311b1b711bcb8822b8bac",
+      "bytes": 254904,
+      "min": [
+        17.4593,
+        0.0755,
+        -24.453534
+      ],
+      "max": [
+        19.9607,
+        1.1725,
+        -22.946466
+      ],
+      "triangles": 5072,
+      "draws": 12
+    }
+  ]
+}
