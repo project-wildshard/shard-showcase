@@ -1,0 +1,428 @@
+{
+  "scope": "Vellum Bindery browser art over a Blender-regenerated West Town shell. No native or phone playtest claims.",
+  "pins": {
+    "town-source.glb": "8aaedb7cf08216755e06c6894b1cb9ec4fe26ad4c3e4b23532feabb4b2c4b799",
+    "town-parity.json": "a32341dc66f1f1755113a7653e5bc4cbc7228c3172a803f7ed1a3ee882dfca74",
+    "../../scripts/blender/west-town/expected.json": "86bf0b16e81d2c063077350c821daee64caaf8e2f8cba89e1bf70886da8e07f1",
+    "../../scripts/blender/west-town/layout.mjs": "d19e8e08c91eae8a0d45562e1877a554e147f3d4303bf15925565835581860dc",
+    "../../scripts/blender/west-town/assemble.py": "546fadcb4bc1e8b8ad070ab5536f12b61fae5a1a30efd682c1b442005840b8c7",
+    "asset-proof.json": "db422ca5b17e0f69a3451c327b1aa7bb14b034397758009d979b3e844ce41f5d",
+    "scene.mjs": "8d002fbc7faba0c67e2f96ff3e403012a168cfe0cfd46073e72997bb6f192b4b",
+    "kit.mjs": "727fe2a4a1822eefae400674725984103109afc8041c7aa8beabf3f034647275"
+  },
+  "frames": {
+    "street-desktop": {
+      "viewport": [
+        1320,
+        800
+      ],
+      "view": "street",
+      "baseline": false,
+      "lot": [
+        -89,
+        -75,
+        6,
+        18
+      ],
+      "mappedLot": [
+        -89,
+        -75,
+        6,
+        18
+      ],
+      "baselineMasked": [
+        [
+          "TOWN_|_LOT_04_tolet",
+          true
+        ],
+        [
+          "TOWN_|_TO_LET_fascia_4",
+          true
+        ]
+      ],
+      "street": {
+        "nominalWidth_m": 12,
+        "nominalLength_m": 72,
+        "clear": 180,
+        "heightsHash": "9d9d1144d8170e65abf42c2517fddc73017c7aff468e286ada74b4ed265e02a2"
+      },
+      "doorClear": 20,
+      "controls": [
+        7,
+        7,
+        5
+      ],
+      "building": [
+        [
+          -88.83812999725342,
+          0.021000001132488216,
+          6.090778976678848
+        ],
+        [
+          -75.16187000274658,
+          8.69299993133545,
+          17.66849994659424
+        ]
+      ],
+      "press": [
+        [
+          -78.77619905151934,
+          0.804800003632903,
+          6.922198035600731
+        ],
+        [
+          -77.60380094848065,
+          1.796559962272644,
+          7.6778019643992685
+        ]
+      ],
+      "draws": 456,
+      "triangles": 120904
+    },
+    "street-portrait": {
+      "viewport": [
+        402,
+        874
+      ],
+      "view": "street",
+      "baseline": false,
+      "lot": [
+        -89,
+        -75,
+        6,
+        18
+      ],
+      "mappedLot": [
+        -89,
+        -75,
+        6,
+        18
+      ],
+      "baselineMasked": [
+        [
+          "TOWN_|_LOT_04_tolet",
+          true
+        ],
+        [
+          "TOWN_|_TO_LET_fascia_4",
+          true
+        ]
+      ],
+      "street": {
+        "nominalWidth_m": 12,
+        "nominalLength_m": 72,
+        "clear": 180,
+        "heightsHash": "9d9d1144d8170e65abf42c2517fddc73017c7aff468e286ada74b4ed265e02a2"
+      },
+      "doorClear": 20,
+      "controls": [
+        7,
+        7,
+        5
+      ],
+      "building": [
+        [
+          -88.83812999725342,
+          0.021000001132488216,
+          6.090778976678848
+        ],
+        [
+          -75.16187000274658,
+          8.69299993133545,
+          17.66849994659424
+        ]
+      ],
+      "press": [
+        [
+          -78.77619905151934,
+          0.804800003632903,
+          6.922198035600731
+        ],
+        [
+          -77.60380094848065,
+          1.796559962272644,
+          7.6778019643992685
+        ]
+      ],
+      "draws": 401,
+      "triangles": 104728
+    },
+    "front-desktop": {
+      "viewport": [
+        1320,
+        800
+      ],
+      "view": "front",
+      "baseline": false,
+      "lot": [
+        -89,
+        -75,
+        6,
+        18
+      ],
+      "mappedLot": [
+        -89,
+        -75,
+        6,
+        18
+      ],
+      "baselineMasked": [
+        [
+          "TOWN_|_LOT_04_tolet",
+          true
+        ],
+        [
+          "TOWN_|_TO_LET_fascia_4",
+          true
+        ]
+      ],
+      "street": {
+        "nominalWidth_m": 12,
+        "nominalLength_m": 72,
+        "clear": 180,
+        "heightsHash": "9d9d1144d8170e65abf42c2517fddc73017c7aff468e286ada74b4ed265e02a2"
+      },
+      "doorClear": 20,
+      "controls": [
+        7,
+        7,
+        5
+      ],
+      "building": [
+        [
+          -88.83812999725342,
+          0.021000001132488216,
+          6.090778976678848
+        ],
+        [
+          -75.16187000274658,
+          8.69299993133545,
+          17.66849994659424
+        ]
+      ],
+      "press": [
+        [
+          -78.77619905151934,
+          0.804800003632903,
+          6.922198035600731
+        ],
+        [
+          -77.60380094848065,
+          1.796559962272644,
+          7.6778019643992685
+        ]
+      ],
+      "draws": 457,
+      "triangles": 117120
+    },
+    "front-portrait": {
+      "viewport": [
+        402,
+        874
+      ],
+      "view": "front",
+      "baseline": false,
+      "lot": [
+        -89,
+        -75,
+        6,
+        18
+      ],
+      "mappedLot": [
+        -89,
+        -75,
+        6,
+        18
+      ],
+      "baselineMasked": [
+        [
+          "TOWN_|_LOT_04_tolet",
+          true
+        ],
+        [
+          "TOWN_|_TO_LET_fascia_4",
+          true
+        ]
+      ],
+      "street": {
+        "nominalWidth_m": 12,
+        "nominalLength_m": 72,
+        "clear": 180,
+        "heightsHash": "9d9d1144d8170e65abf42c2517fddc73017c7aff468e286ada74b4ed265e02a2"
+      },
+      "doorClear": 20,
+      "controls": [
+        7,
+        7,
+        5
+      ],
+      "building": [
+        [
+          -88.83812999725342,
+          0.021000001132488216,
+          6.090778976678848
+        ],
+        [
+          -75.16187000274658,
+          8.69299993133545,
+          17.66849994659424
+        ]
+      ],
+      "press": [
+        [
+          -78.77619905151934,
+          0.804800003632903,
+          6.922198035600731
+        ],
+        [
+          -77.60380094848065,
+          1.796559962272644,
+          7.6778019643992685
+        ]
+      ],
+      "draws": 386,
+      "triangles": 99224
+    },
+    "press-desktop": {
+      "viewport": [
+        1320,
+        800
+      ],
+      "view": "press",
+      "baseline": false,
+      "lot": [
+        -89,
+        -75,
+        6,
+        18
+      ],
+      "mappedLot": [
+        -89,
+        -75,
+        6,
+        18
+      ],
+      "baselineMasked": [
+        [
+          "TOWN_|_LOT_04_tolet",
+          true
+        ],
+        [
+          "TOWN_|_TO_LET_fascia_4",
+          true
+        ]
+      ],
+      "street": {
+        "nominalWidth_m": 12,
+        "nominalLength_m": 72,
+        "clear": 180,
+        "heightsHash": "9d9d1144d8170e65abf42c2517fddc73017c7aff468e286ada74b4ed265e02a2"
+      },
+      "doorClear": 20,
+      "controls": [
+        7,
+        7,
+        5
+      ],
+      "building": [
+        [
+          -88.83812999725342,
+          0.021000001132488216,
+          6.090778976678848
+        ],
+        [
+          -75.16187000274658,
+          8.69299993133545,
+          17.66849994659424
+        ]
+      ],
+      "press": [
+        [
+          -78.77619905151934,
+          0.804800003632903,
+          6.922198035600731
+        ],
+        [
+          -77.60380094848065,
+          1.796559962272644,
+          7.6778019643992685
+        ]
+      ],
+      "draws": 413,
+      "triangles": 103696
+    },
+    "press-portrait": {
+      "viewport": [
+        402,
+        874
+      ],
+      "view": "press",
+      "baseline": false,
+      "lot": [
+        -89,
+        -75,
+        6,
+        18
+      ],
+      "mappedLot": [
+        -89,
+        -75,
+        6,
+        18
+      ],
+      "baselineMasked": [
+        [
+          "TOWN_|_LOT_04_tolet",
+          true
+        ],
+        [
+          "TOWN_|_TO_LET_fascia_4",
+          true
+        ]
+      ],
+      "street": {
+        "nominalWidth_m": 12,
+        "nominalLength_m": 72,
+        "clear": 180,
+        "heightsHash": "9d9d1144d8170e65abf42c2517fddc73017c7aff468e286ada74b4ed265e02a2"
+      },
+      "doorClear": 20,
+      "controls": [
+        7,
+        7,
+        5
+      ],
+      "building": [
+        [
+          -88.83812999725342,
+          0.021000001132488216,
+          6.090778976678848
+        ],
+        [
+          -75.16187000274658,
+          8.69299993133545,
+          17.66849994659424
+        ]
+      ],
+      "press": [
+        [
+          -78.77619905151934,
+          0.804800003632903,
+          6.922198035600731
+        ],
+        [
+          -77.60380094848065,
+          1.796559962272644,
+          7.6778019643992685
+        ]
+      ],
+      "draws": 371,
+      "triangles": 96080
+    }
+  },
+  "sameCamera": {
+    "streetSupportUnchanged": true,
+    "controlsUnchanged": true,
+    "differentBytes": true
+  }
+}
