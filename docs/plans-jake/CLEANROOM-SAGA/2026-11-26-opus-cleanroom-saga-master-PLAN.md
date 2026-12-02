@@ -103,8 +103,10 @@ clean room proved, in the zone's own art direction.
   [2026-11-30-opus-cleanroom-media-PLAN.md](../../../project/archive/2026-11-30-opus-cleanroom-media-PLAN.md):
   a Cratefall-sized `docs/media/` package in each room (done, archived
   2026-12-01). Its follow-up,
-  [2026-12-01-opus-cleanroom-media-three-views-PLAN.md](2026-12-01-opus-cleanroom-media-three-views-PLAN.md)
-  (MV, A30), re-shoots every still in portrait, landscape and desktop.
+  [2026-12-01-opus-cleanroom-media-three-views-PLAN.md](../../../project/archive/2026-12-01-opus-cleanroom-media-three-views-PLAN.md)
+  (MV, A30), re-shot every still in portrait, landscape and desktop
+  (done, archived 2026-12-01; Cratefall's HUD, combat and features
+  stay one view, at Jake's word).
 - **Beside phase 1:**
   [2026-11-30-opus-zone-review-PLAN.md](2026-11-30-opus-zone-review-PLAN.md),
   a draft: one rubric (Kitchen Sink goal, a fun zone, the expected

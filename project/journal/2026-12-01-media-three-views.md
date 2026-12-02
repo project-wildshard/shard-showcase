@@ -186,3 +186,13 @@ the 13 elite tell sheets (any size, not shots), and the art
 register's packager read the one-view stills by path, so it now reads
 them from history. Fetches of that room pull big packs and took eight
 minutes; a short timeout killed one and looked like a failed pull.
+
+Wrapped up. Two pin-bump runs on showcase.wildshard.io moved every
+room to its three-view commit (ba9101c for seven rooms, then
+1fc554d for Cratefall), each a clean headless boot. The plan went to
+project/archive/ with its links rewritten, the saga master and the
+lane brief point there, and A30 is closed. What is left is not this
+plan's: Cratefall's library is ~131 MB against a 120 MB cap (clips
+and trailers are 85 MB of it), two weak wide takes are named in its
+README, and the mini's Codex session will meet the deleted one-view
+zone and golden files on its next rebase.

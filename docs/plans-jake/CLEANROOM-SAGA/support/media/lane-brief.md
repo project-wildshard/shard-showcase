@@ -15,7 +15,7 @@ It says what changes; the rest of this brief still holds.
 ## Three-view re-shoot (MV2 to MV10)
 
 The plan, read-only:
-`/Users/raynos/projects/games/wildshard/shard-showcase/docs/plans-jake/CLEANROOM-SAGA/2026-12-01-opus-cleanroom-media-three-views-PLAN.md`.
+`/Users/raynos/projects/games/wildshard/shard-showcase/project/archive/2026-12-01-opus-cleanroom-media-three-views-PLAN.md`.
 Read its MV2 to MV10 section and your row's special work. Then read
 "Three views" in `PARITY.md` and in `kit/README.md`.
 

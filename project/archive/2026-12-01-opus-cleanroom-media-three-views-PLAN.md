@@ -2,19 +2,20 @@
 
 > Written by: Claude
 
-> **State:** done, 2026-12-01: every row is done, ready to archive.
+> **State:** done, 2026-12-01: every row is done; archived the same
+> day.
 > Jake: *"hey brasscap media is ready right ?"*, *"so that means you
 > can use a subagent to run the media in 3 viewports plan to
 > completion ?"*. MV9 closed on his ruling: Cratefall's zone and golden
 > in three views, its HUD, combat and features as round two shot
 > them. Ask: A30.
 
-Saga: [cleanroom saga](2026-11-26-opus-cleanroom-saga-master-PLAN.md),
+Saga: [cleanroom saga](../../docs/plans-jake/CLEANROOM-SAGA/2026-11-26-opus-cleanroom-saga-master-PLAN.md),
 phase 1. It follows the
-[cleanroom media plan](../../../project/archive/2026-11-30-opus-cleanroom-media-PLAN.md) (CM),
+[cleanroom media plan](2026-11-30-opus-cleanroom-media-PLAN.md) (CM),
 which made every room's `docs/media/`. Surveyed 2026-12-01, read-only,
 against the rooms' checkouts in `~/projects/game-demos/` and the kit
-in [support/media/kit/](support/media/kit/README.md).
+in [support/media/kit/](../../docs/plans-jake/CLEANROOM-SAGA/support/media/kit/README.md).
 
 ## Why
 
@@ -61,7 +62,7 @@ Read in this order:
    Run 2: the same rules hold here, above all the **standalone rule**
    (nothing in a room names or links this repo, Wildshard, or a plan
    or ask id).
-2. [support/media/lane-brief.md](support/media/lane-brief.md), as
+2. [support/media/lane-brief.md](../../docs/plans-jake/CLEANROOM-SAGA/support/media/lane-brief.md), as
    MV1 leaves it.
 3. The room's `tools/media/README.md`, `shots.js` and adapter: how its
    shots are staged.
@@ -95,7 +96,7 @@ the commit body has the evidence.
   139 stills each.
 - **The fixture passes.** It also fails on seven breaks, each named.
   The fixture is
-  [three-view-fixture.mjs](support/media/three-view-fixture.mjs), to
+  [three-view-fixture.mjs](../../docs/plans-jake/CLEANROOM-SAGA/support/media/three-view-fixture.mjs), to
   re-run after any checker change.
 - **One row on GitHub.** The GitHub render shows each shot as one row
   of three takes 180 px high, 770 px wide.
@@ -108,7 +109,7 @@ What a room lane needs to know:
 - **`views` keeps its shape** (an array) but needs `single`. A shot may
   add `lens: { d: {...} }`; the runner has `M.v` and `M.lens`.
 - **The copy list** and per-room notes are in
-  [lane-brief.md](support/media/lane-brief.md), "Three-view re-shoot".
+  [lane-brief.md](../../docs/plans-jake/CLEANROOM-SAGA/support/media/lane-brief.md), "Three-view re-shoot".
   Pine Hollow's features are 19 shots against 20, and its clone has
   three dirty zone stills.
 
@@ -167,7 +168,7 @@ no ssh, no fast-forward (Jake, 2026-12-01). In the room:
    when it passes. Captions stay per shot; when a take differs (say a
    window that docks in landscape), say so under **Where**.
 5. Update the room's line in this repo's
-   [support/media/README.md](support/media/README.md) (the CM10 index):
+   [support/media/README.md](../../docs/plans-jake/CLEANROOM-SAGA/support/media/README.md) (the CM10 index):
    the new commit and the counts.
 
 | Row  | Room         | Special work                                  |
