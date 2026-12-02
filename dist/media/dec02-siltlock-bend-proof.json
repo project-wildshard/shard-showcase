@@ -1,0 +1,297 @@
+{
+  "scope": "Siltlock Bend browser study. Exact archived forecourt, G3 junction and Titan surface arch donors; no native gameplay claims.",
+  "pins": {
+    "../../project/layouts/wsc-scene-007-forecourt.json": "3604ddcef706db70b5df093db577d1d34a5cffdd0e8489743da553cc9ee3a117",
+    "../../public/assets/wildshard-art/wsc-scene-007-forecourt.glb": "496698e86f76e0bc5c9834eb0fc648bf1edeea4fc15d5eee85264c238edfa41a",
+    "../../public/assets/wildshard-art/g3-titan-lane-junction.glb": "d8d061f6f206b886971c245e97b0d5692a21daba339011fa7fc5791c8c75de62",
+    "../../public/assets/wildshard-art/wsc-arch-008-titan-surface-gate.glb": "d52c233e077aa4f8178482b16ea44210464d077b5cb4c28b759ec1e7b2a2c73c",
+    "../../project/layouts/g3-titan-junction-proof.json": "902392e407545fd36900b78f8677ff67cad5b5a734fd22c1f1670ba72b6a5322",
+    "../../project/layouts/titan-crown-gold.json": "363d2e7daaa2fd770cea53fc990a962ec29a517dac3193d941d14d438d0d542f",
+    "../../project/layouts/wsc-scene-009-round5-atlas.json": "ad92fa0d9ea4bdbae57d7c53ab7ed310a863a9916dfcd34d5cb0cdaef3df296d",
+    "asset-proof.json": "24fd7142e924f279072939e24c2da002c9c4582c43e4aabf269eff5694216fe2"
+  },
+  "frames": {
+    "approach-desktop": {
+      "viewport": [
+        1320,
+        800
+      ],
+      "view": "approach",
+      "newEastRoad_m": 70,
+      "newSouthRoad_m": 33,
+      "roadWidths_m": [
+        12,
+        14
+      ],
+      "archiveOrigins": {
+        "forecourt": [
+          80,
+          0,
+          132
+        ],
+        "g3": [
+          198,
+          0,
+          186
+        ],
+        "gate": [
+          216,
+          0,
+          229
+        ]
+      },
+      "support": 2288,
+      "seams": [
+        {
+          "pairs": 11,
+          "max_mm": 0.0016
+        },
+        {
+          "pairs": 11,
+          "max_mm": 0.0805
+        },
+        {
+          "pairs": 11,
+          "max_mm": 0.0033
+        }
+      ],
+      "cleared": 468,
+      "interceptorSetbackFromSouthRoad_m": 2.715
+    },
+    "approach-portrait": {
+      "viewport": [
+        402,
+        874
+      ],
+      "view": "approach",
+      "newEastRoad_m": 70,
+      "newSouthRoad_m": 33,
+      "roadWidths_m": [
+        12,
+        14
+      ],
+      "archiveOrigins": {
+        "forecourt": [
+          80,
+          0,
+          132
+        ],
+        "g3": [
+          198,
+          0,
+          186
+        ],
+        "gate": [
+          216,
+          0,
+          229
+        ]
+      },
+      "support": 2288,
+      "seams": [
+        {
+          "pairs": 11,
+          "max_mm": 0.0016
+        },
+        {
+          "pairs": 11,
+          "max_mm": 0.0805
+        },
+        {
+          "pairs": 11,
+          "max_mm": 0.0033
+        }
+      ],
+      "cleared": 468,
+      "interceptorSetbackFromSouthRoad_m": 2.715
+    },
+    "split-desktop": {
+      "viewport": [
+        1320,
+        800
+      ],
+      "view": "split",
+      "newEastRoad_m": 70,
+      "newSouthRoad_m": 33,
+      "roadWidths_m": [
+        12,
+        14
+      ],
+      "archiveOrigins": {
+        "forecourt": [
+          80,
+          0,
+          132
+        ],
+        "g3": [
+          198,
+          0,
+          186
+        ],
+        "gate": [
+          216,
+          0,
+          229
+        ]
+      },
+      "support": 2288,
+      "seams": [
+        {
+          "pairs": 11,
+          "max_mm": 0.0016
+        },
+        {
+          "pairs": 11,
+          "max_mm": 0.0805
+        },
+        {
+          "pairs": 11,
+          "max_mm": 0.0033
+        }
+      ],
+      "cleared": 468,
+      "interceptorSetbackFromSouthRoad_m": 2.715
+    },
+    "split-portrait": {
+      "viewport": [
+        402,
+        874
+      ],
+      "view": "split",
+      "newEastRoad_m": 70,
+      "newSouthRoad_m": 33,
+      "roadWidths_m": [
+        12,
+        14
+      ],
+      "archiveOrigins": {
+        "forecourt": [
+          80,
+          0,
+          132
+        ],
+        "g3": [
+          198,
+          0,
+          186
+        ],
+        "gate": [
+          216,
+          0,
+          229
+        ]
+      },
+      "support": 2288,
+      "seams": [
+        {
+          "pairs": 11,
+          "max_mm": 0.0016
+        },
+        {
+          "pairs": 11,
+          "max_mm": 0.0805
+        },
+        {
+          "pairs": 11,
+          "max_mm": 0.0033
+        }
+      ],
+      "cleared": 468,
+      "interceptorSetbackFromSouthRoad_m": 2.715
+    },
+    "enamel-desktop": {
+      "viewport": [
+        1320,
+        800
+      ],
+      "view": "enamel",
+      "newEastRoad_m": 70,
+      "newSouthRoad_m": 33,
+      "roadWidths_m": [
+        12,
+        14
+      ],
+      "archiveOrigins": {
+        "forecourt": [
+          80,
+          0,
+          132
+        ],
+        "g3": [
+          198,
+          0,
+          186
+        ],
+        "gate": [
+          216,
+          0,
+          229
+        ]
+      },
+      "support": 2288,
+      "seams": [
+        {
+          "pairs": 11,
+          "max_mm": 0.0016
+        },
+        {
+          "pairs": 11,
+          "max_mm": 0.0805
+        },
+        {
+          "pairs": 11,
+          "max_mm": 0.0033
+        }
+      ],
+      "cleared": 468,
+      "interceptorSetbackFromSouthRoad_m": 2.715
+    },
+    "enamel-portrait": {
+      "viewport": [
+        402,
+        874
+      ],
+      "view": "enamel",
+      "newEastRoad_m": 70,
+      "newSouthRoad_m": 33,
+      "roadWidths_m": [
+        12,
+        14
+      ],
+      "archiveOrigins": {
+        "forecourt": [
+          80,
+          0,
+          132
+        ],
+        "g3": [
+          198,
+          0,
+          186
+        ],
+        "gate": [
+          216,
+          0,
+          229
+        ]
+      },
+      "support": 2288,
+      "seams": [
+        {
+          "pairs": 11,
+          "max_mm": 0.0016
+        },
+        {
+          "pairs": 11,
+          "max_mm": 0.0805
+        },
+        {
+          "pairs": 11,
+          "max_mm": 0.0033
+        }
+      ],
+      "cleared": 468,
+      "interceptorSetbackFromSouthRoad_m": 2.715
+    }
+  }
+}
