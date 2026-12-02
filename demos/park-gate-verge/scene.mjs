@@ -4,7 +4,8 @@ import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
 import {batch,box,mat,rainCell,rod,seed,wayfinder} from './kit.mjs';
 import {at,tangent,basis,length,buildGateWalk} from './gate-walk.mjs';
 import {buildOverlook,distantOak} from './overlook.mjs';
-const query=new URLSearchParams(location.search),crossing=query.has('crossing'),overlook=query.has('overlook');
+import {isInHollow,mountHollow,pose as hollowPose} from '../foxglove-hollow/hollow.mjs';
+const query=new URLSearchParams(location.search),hollow=query.get('hollow'),oldHollow=hollow==='before',crossing=query.has('crossing')||Boolean(hollow),overlook=query.has('overlook');
 
 const scene=new T.Scene(),camera=new T.PerspectiveCamera(54,1,.05,210);
 const renderer=new T.WebGLRenderer({antialias:true});
@@ -40,6 +41,13 @@ if(overlook){
  sun.position.set(-39,23,38);sun.target.position.set(-27,0,55);
  Object.assign(sun.shadow.camera,{left:-34,right:34,top:32,bottom:-30,far:92});
  renderer.shadowMap.autoUpdate=false;renderer.shadowMap.needsUpdate=true;
+}
+if(hollow){
+ renderer.toneMappingExposure=1.11;
+ hemi.intensity=.88;
+ sun.color.set('#ffdfae');sun.intensity=2.56;
+ sun.position.set(-95,22,-5);sun.target.position.set(-50,0,-29);
+ Object.assign(sun.shadow.camera,{left:-37,right:37,top:24,bottom:-24,far:89});
 }
 sun.shadow.mapSize.set(2048,2048);sun.shadow.normalBias=.04;sun.shadow.bias=-.00015;scene.add(hemi,sun,sun.target);
 
@@ -192,9 +200,11 @@ const cells=[[-3.9,-6.25,.24],[7.65,-4.4,-.14],[8.65,-9.5,-.26],[-1.9,-13.8,.21]
 const fixtures=cells.map(([x,z,r])=>add(rain,x,.014,z,r,1));
 fixtures.push(add(sign,-3.05,0,-7.45,Math.PI-.2));
 fixtures.push(add(sign,10.68,0,-16.9,Math.PI-.1));
-const newRoute=crossing?buildGateWalk({scene,pathT,forest,add,green:{
+const newRoute=crossing?buildGateWalk({scene,pathT,forest,add,omitScenery:hollow&&!oldHollow?isInHollow:undefined,green:{
  broad:donors[names[5]],pine:donors[names[6]],flower:donors[names[7]],rock:donors[names[8]]
 }}):null;
+const mounted=hollow?mountHollow({scene,walk:newRoute.walk,forest,trees:donors[names[5]],before:oldHollow}):null;
+if(mounted){window.hollowProof=mounted.proof;window.hollowAssets={bank:mounted.bank,plant:mounted.plant};}
 const groundRay=new T.Raycaster(),p=new T.Vector3(),down=new T.Vector3(0,-1,0);
 scene.updateMatrixWorld(true);
 const bounds=fixtures.map(mb);
@@ -236,7 +246,7 @@ if(newRoute){
  crossingProof={basis,length,surfaceHits,checked,clearanceChecks,blocked,benches:newRoute.benchCount,
   trees:newRoute.treeCount,pathJoin:groundRay.intersectObjects(paving,false).length};
 }
-const view=overlook?overlookView:query.get('view')??(crossing?'grove':'trail');
+const view=overlook?overlookView:query.get('view')??(hollow?'bank':crossing?'grove':'trail');
 const preset=views[view]??views.trail;
 let travel=.43;
 if(newRoute&&view==='grove'){
@@ -262,7 +272,8 @@ function render(){
   :{from:[p.x,1.79,p.z],to:[p.x+d.x*12,1.72,p.z+d.z*12]};
  camera.fov=overlook?(phone?64:54):newRoute?(phone?69:56):54;camera.updateProjectionMatrix();
  camera.position.set(...shot.from);camera.lookAt(...shot.to);
- const [x,y,z]=shot.from;sky.position.set(x,0,z);
+ if(hollow){hollowPose(camera,view,phone);camera.updateProjectionMatrix()}
+ sky.position.set(camera.position.x,0,camera.position.z);
  if(pw!==innerWidth||ph!==innerHeight){pw=innerWidth;ph=innerHeight;renderer.setSize(pw,ph);}
  renderer.render(scene,camera);
 }

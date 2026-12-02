@@ -75,7 +75,7 @@ function hill(x,z,rx,rz,height,i){
  const o=new T.Mesh(geo,new T.MeshStandardMaterial({vertexColors:true,roughness:.93}));o.receiveShadow=true;return o;
 }
 const c=new T.Color();
-export function buildGateWalk({scene,pathT,green,forest,add}){
+export function buildGateWalk({scene,pathT,green,forest,add,omitScenery=()=>false}){
  const walk=ribbon(pathT);scene.add(walk);
  const details=new T.Group();
  const galleryStone=[light,lime].map(material=>{
@@ -147,7 +147,10 @@ export function buildGateWalk({scene,pathT,green,forest,add}){
   flowerRows.push([x,vergeGround(x,z)+.01,z,seed(i*79+2)*6.28,.68+seed(i*41+9)*.62]);
   if(i%3===0)rockRows.push([x+.89,vergeGround(x+.89,z-.44)-.016,z-.44,seed(i*54)*6.28,.53+seed(i*17)*.64]);
  }
- forest(green.broad,treeRows[0]);forest(green.pine,treeRows[1]);forest(green.flower,flowerRows);forest(green.rock,rockRows);
+ const visible=rows=>rows.filter(([x,y,z])=>!omitScenery(x,z));
+ for(const [model,rows] of [[green.broad,treeRows[0]],[green.pine,treeRows[1]],[green.flower,flowerRows],[green.rock,rockRows]]){
+  const kept=visible(rows); if(kept.length)forest(model,kept);
+ }
  for(const [i,q] of shaping.entries())scene.add(hill(...q,i));
- return {walk,groundFixtures,benchCount:rests.length,treeCount:treeRows[0].length+treeRows[1].length,treeRows};
+ return {walk,groundFixtures,benchCount:rests.length,treeCount:visible(treeRows[0]).length+visible(treeRows[1]).length,treeRows};
 }
