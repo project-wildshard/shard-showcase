@@ -1,0 +1,41 @@
+{
+  "coordinateSystem": "glTF Y-up, metres; local ground origins; exact positions in proof",
+  "assets": [
+    {
+      "filename": "wsc-module-095-marigold-glasshouse.glb",
+      "bytes": 803044,
+      "triangles": 15832,
+      "meshes": 15,
+      "blended": 2,
+      "min": [
+        -3.559999942779541,
+        1.6093254506799326e-09,
+        -3.109999895095825
+      ],
+      "max": [
+        3.859999895095825,
+        5.090879917144775,
+        3.109999895095825
+      ],
+      "sha256": "d699f6cb0929c3d753488c5859db1886ce28fc59b488214d6231223bd00b4817"
+    },
+    {
+      "filename": "wsc-prop-154-seed-exchange-cabinet.glb",
+      "bytes": 157432,
+      "triangles": 3120,
+      "meshes": 11,
+      "blended": 0,
+      "min": [
+        -1.0149999856948853,
+        -3.5762786065873797e-09,
+        -0.3799999952316284
+      ],
+      "max": [
+        1.0149999856948853,
+        1.9249999523162842,
+        0.39800000190734863
+      ],
+      "sha256": "a4b8edd95cc2dd9ca15ff5123ae7e507175cb1dc0d8a1913dbfad9df4162af61"
+    }
+  ]
+}
