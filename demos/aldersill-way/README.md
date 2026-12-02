@@ -1,0 +1,4 @@
+# Aldersill Way · West Gate to Hover Park approach study
+An art-only extension of the archived West Gate apron toward the West district. The authored trail is not surveyed and does not claim to reach the Hover Park launch, pass the six-gate route or replace native navigation. Original West Gate, curtain, Main Street, outer apron and Zip House mass are extracted unchanged from the archived Blender rebuild. The terrain, drystone rest, amber lantern and landscaping are independent illustrations.
+
+Run scripts/blender/west-zip/build.py and then use extract.py on the resulting west-zip-route-editable.blend to extract zip-west-gate.glb. Kit.mjs is the editable asset recipe; scene.mjs stages the brow, trail, gate and landscape. Serve repository root locally with Three in /__brasswick_deps__/ and run bake.mjs and capture.mjs with the demo URL and configured Playwright Chromium.
