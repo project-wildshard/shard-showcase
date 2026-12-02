@@ -4,6 +4,10 @@ import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
 import {Reflector} from 'three/addons/objects/Reflector.js';
 import {batch,box,mat,rod} from '../park-gate-verge/kit.mjs';
 import {serviceLamp,drain,random as q} from './fixtures.mjs';
+import {rainprintWater,footprint} from './rainprint.mjs';
+const opts=new URLSearchParams(location.search),rainprint=opts.has('rainprint'),rawTime=Number(opts.get('t'));
+const pinned=opts.has('t')&&Number.isFinite(rawTime),reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const frameTime=pinned?Math.max(0,Math.min(300,rawTime)):.90;
 
 const scene=new T.Scene(),camera=new T.PerspectiveCamera(55,1,.04,260);
 scene.background=new T.Color('#222c45');scene.fog=new T.FogExp2('#525a72',.0105);
@@ -59,10 +63,15 @@ function canvasMap(){
 }
 const yard=new T.Mesh(new T.PlaneGeometry(185,185),new T.MeshStandardMaterial({map:canvasMap(),roughness:.69,metalness:.18}));
 yard.rotation.x=-Math.PI/2;scene.add(yard);
+let rainfall;
+if(rainprint){
+ rainfall=rainprintWater(local);rainfall.material.uniforms.time.value=frameTime;scene.add(rainfall);
+}else{
 const reflector=new Reflector(new T.CircleGeometry(1,64).scale(4.65,8.5,1),{color:0x70829a,textureWidth:384,textureHeight:384,clipBias:.002});
 reflector.rotation.x=-Math.PI/2;reflector.position.set(...local(139,.006,26.3));scene.add(reflector);
 const opacity=new T.Mesh(new T.CircleGeometry(1,64).scale(4.65,8.5,1),new T.MeshStandardMaterial({color:'#4c515a',map:canvasMap(),opacity:.76,transparent:true,roughness:.42,metalness:.28,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-2}));
 opacity.material.map.repeat.set(2,3.3);opacity.rotation.x=-Math.PI/2;opacity.position.copy(reflector.position);opacity.position.y+=.002;opacity.renderOrder=2;scene.add(opacity);
+}
 
 const walls=[[126,14,140,14],[156,14,232,14],[232,14,232,118],[126,118,232,118],[126,14,126,58],[126,74,126,118]];
 function wall(x,z,u,v){
@@ -291,7 +300,11 @@ function go(){
  camera.aspect=innerWidth/innerHeight;
  const mobile=camera.aspect<.65;
  let from,to;
- if(view==='switch'){
+ if(view==='waterline'){
+  from=mobile?[140.5,.87,31.6]:[142.1,.94,32.22];to=[137.92,.75,25.0];
+ }else if(view==='lip'){
+  from=mobile?[138.7,3.3,31.3]:[140.6,3.62,31.4];to=[138.37,-.14,27.9];
+ }else if(view==='switch'){
   from=mobile?[128.46,1.85,18.36]:[129.21,2.02,18.92];to=[127.10,1.50,16.2];
  }else if(view==='runoff'){
   from=mobile?[137.57,1.51,31.68]:[141.16,1.62,32.18];to=[133.28,2.90,18.55];
@@ -305,8 +318,12 @@ function go(){
  renderer.setSize(innerWidth,innerHeight);renderer.render(scene,camera);
 }
 window.addEventListener('resize',go);go();
+if(rainfall&&!pinned&&!reduced&&opts.has('motion'))renderer.setAnimationLoop(t=>{
+ rainfall.material.uniforms.time.value=.90+t*.001;
+ renderer.render(scene,camera);
+});
 window.stormProof=()=>({view,origin:[ox,oz],entries,wallSegments:walls,serviceLamps:lamps.length,drains:9,route,checked,hit,clearance,blocked,blockedAt,maxStep,
- activeLenses:lenses.map(o=>o.material.emissiveIntensity),camera:camera.position.toArray(),draws:renderer.info.render.calls,triangles:renderer.info.render.triangles});
+ effect:rainfall?{footprint,actualTime:rainfall.material.uniforms.time.value,pinned,reduced,animated:!pinned&&!reduced&&opts.has('motion')}:null,activeLenses:lenses.map(o=>o.material.emissiveIntensity),camera:camera.position.toArray(),draws:renderer.info.render.calls,triangles:renderer.info.render.triangles});
 document.documentElement.dataset.ready='true';
 
 // Optional editorial overlays can reuse this exact stage without cloning its geometry.
