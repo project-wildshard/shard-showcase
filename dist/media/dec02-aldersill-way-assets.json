@@ -1,0 +1,27 @@
+{
+  "scope": "Standalone and exact browser reimports; no level transforms, donors or navigation.",
+  "models": [
+    {
+      "file": "wsc-module-085-aldersill-trail.glb",
+      "size": [
+        25.65865,
+        2.0264,
+        62.80853
+      ],
+      "triangles": 15936,
+      "bytes": 1351588,
+      "sha256": "4dad5e36928767367486241bcb3fbeae4dfa754de28179cfe5def827ecb5c4af"
+    },
+    {
+      "file": "wsc-prop-140-aldersill-rest.glb",
+      "size": [
+        5.27204,
+        2.575,
+        0.94378
+      ],
+      "triangles": 5756,
+      "bytes": 543528,
+      "sha256": "60f03bcb42430720ff7c3a7685a161380b80f29069c7b3051dd8368bfb41c4c7"
+    }
+  ]
+}
