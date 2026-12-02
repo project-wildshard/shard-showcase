@@ -1,0 +1,319 @@
+{
+  "scope": "W7b Cedar Landing staged art only; original reconstructed W08 donor mesh unchanged.",
+  "pins": {
+    "../../project/layouts/w7b-zipline-driver-fit.json": "6e8e27fc2de65d8f5145c3d99d4e4ce2724682a3dd023e1245a80752f2f5220c",
+    "../../project/layouts/w7b-zipline-handoff-proof.json": "4a70de7b9a539c09f676beb468262aa26be4fc8d519e4bac71aa14e64d493e80",
+    "../../scripts/blender/west-zip/expected.json": "01a8a171db5120aa2cf2a6e62540a927f177c4d9a700fde218b6bf0295fb690b",
+    "w08-landing-pinned.glb": "b2a80d99914838634080c7c5d52a436c0362be98512356ed698bc9c188059d78",
+    "w08-parity.json": "cf96002d18fafe8d94900abd5613fed3e3a4ad89ea813c1d6a7df509507f5792",
+    "asset-proof.json": "eee9d715a7eeb534efed561e02dc8e6868f780948d2f5e0bc8b2374a85c0e7a3"
+  },
+  "frames": {
+    "arrival-desktop": {
+      "viewport": [
+        1320,
+        800
+      ],
+      "view": "arrival",
+      "archiveRail": false,
+      "padOrigin": [
+        -115,
+        12.4200000763,
+        -16.5
+      ],
+      "terminal": {
+        "x": -115,
+        "y": 14,
+        "z": -16.5
+      },
+      "rampAt": [
+        -111.98526776563774,
+        12.015,
+        -16.454015708147963
+      ],
+      "rise": 0.43,
+      "run": 5.28,
+      "padSamples": 441,
+      "padChanged": 0,
+      "padPathRays": 51,
+      "padPathIntersections": 0,
+      "rampSamples": 288,
+      "rampMisses": 0,
+      "maxDeckError": 0.006,
+      "roofAtExit": [
+        12.000000005960464,
+        12.000000005960464,
+        12.000000005960464,
+        12.000000005960464,
+        12.000000005960464
+      ],
+      "closedRays": 11,
+      "clearRays": 35,
+      "apertureSamples": 35,
+      "junction": [
+        0.0475,
+        0.0475,
+        0.0475,
+        0.0475,
+        0.0475
+      ],
+      "railTrianglesRetained": 3712,
+      "railTrianglesOmittedInStudy": 1456
+    },
+    "arrival-portrait": {
+      "viewport": [
+        402,
+        874
+      ],
+      "view": "arrival",
+      "archiveRail": false,
+      "padOrigin": [
+        -115,
+        12.4200000763,
+        -16.5
+      ],
+      "terminal": {
+        "x": -115,
+        "y": 14,
+        "z": -16.5
+      },
+      "rampAt": [
+        -111.98526776563774,
+        12.015,
+        -16.454015708147963
+      ],
+      "rise": 0.43,
+      "run": 5.28,
+      "padSamples": 441,
+      "padChanged": 0,
+      "padPathRays": 51,
+      "padPathIntersections": 0,
+      "rampSamples": 288,
+      "rampMisses": 0,
+      "maxDeckError": 0.006,
+      "roofAtExit": [
+        12.000000005960464,
+        12.000000005960464,
+        12.000000005960464,
+        12.000000005960464,
+        12.000000005960464
+      ],
+      "closedRays": 11,
+      "clearRays": 35,
+      "apertureSamples": 35,
+      "junction": [
+        0.0475,
+        0.0475,
+        0.0475,
+        0.0475,
+        0.0475
+      ],
+      "railTrianglesRetained": 3712,
+      "railTrianglesOmittedInStudy": 1456
+    },
+    "route-desktop": {
+      "viewport": [
+        1320,
+        800
+      ],
+      "view": "route",
+      "archiveRail": false,
+      "padOrigin": [
+        -115,
+        12.4200000763,
+        -16.5
+      ],
+      "terminal": {
+        "x": -115,
+        "y": 14,
+        "z": -16.5
+      },
+      "rampAt": [
+        -111.98526776563774,
+        12.015,
+        -16.454015708147963
+      ],
+      "rise": 0.43,
+      "run": 5.28,
+      "padSamples": 441,
+      "padChanged": 0,
+      "padPathRays": 51,
+      "padPathIntersections": 0,
+      "rampSamples": 288,
+      "rampMisses": 0,
+      "maxDeckError": 0.006,
+      "roofAtExit": [
+        12.000000005960464,
+        12.000000005960464,
+        12.000000005960464,
+        12.000000005960464,
+        12.000000005960464
+      ],
+      "closedRays": 11,
+      "clearRays": 35,
+      "apertureSamples": 35,
+      "junction": [
+        0.0475,
+        0.0475,
+        0.0475,
+        0.0475,
+        0.0475
+      ],
+      "railTrianglesRetained": 3712,
+      "railTrianglesOmittedInStudy": 1456
+    },
+    "route-portrait": {
+      "viewport": [
+        402,
+        874
+      ],
+      "view": "route",
+      "archiveRail": false,
+      "padOrigin": [
+        -115,
+        12.4200000763,
+        -16.5
+      ],
+      "terminal": {
+        "x": -115,
+        "y": 14,
+        "z": -16.5
+      },
+      "rampAt": [
+        -111.98526776563774,
+        12.015,
+        -16.454015708147963
+      ],
+      "rise": 0.43,
+      "run": 5.28,
+      "padSamples": 441,
+      "padChanged": 0,
+      "padPathRays": 51,
+      "padPathIntersections": 0,
+      "rampSamples": 288,
+      "rampMisses": 0,
+      "maxDeckError": 0.006,
+      "roofAtExit": [
+        12.000000005960464,
+        12.000000005960464,
+        12.000000005960464,
+        12.000000005960464,
+        12.000000005960464
+      ],
+      "closedRays": 11,
+      "clearRays": 35,
+      "apertureSamples": 35,
+      "junction": [
+        0.0475,
+        0.0475,
+        0.0475,
+        0.0475,
+        0.0475
+      ],
+      "railTrianglesRetained": 3712,
+      "railTrianglesOmittedInStudy": 1456
+    },
+    "fins-desktop": {
+      "viewport": [
+        1320,
+        800
+      ],
+      "view": "fins",
+      "archiveRail": false,
+      "padOrigin": [
+        -115,
+        12.4200000763,
+        -16.5
+      ],
+      "terminal": {
+        "x": -115,
+        "y": 14,
+        "z": -16.5
+      },
+      "rampAt": [
+        -111.98526776563774,
+        12.015,
+        -16.454015708147963
+      ],
+      "rise": 0.43,
+      "run": 5.28,
+      "padSamples": 441,
+      "padChanged": 0,
+      "padPathRays": 51,
+      "padPathIntersections": 0,
+      "rampSamples": 288,
+      "rampMisses": 0,
+      "maxDeckError": 0.006,
+      "roofAtExit": [
+        12.000000005960464,
+        12.000000005960464,
+        12.000000005960464,
+        12.000000005960464,
+        12.000000005960464
+      ],
+      "closedRays": 11,
+      "clearRays": 35,
+      "apertureSamples": 35,
+      "junction": [
+        0.0475,
+        0.0475,
+        0.0475,
+        0.0475,
+        0.0475
+      ],
+      "railTrianglesRetained": 3712,
+      "railTrianglesOmittedInStudy": 1456
+    },
+    "fins-portrait": {
+      "viewport": [
+        402,
+        874
+      ],
+      "view": "fins",
+      "archiveRail": false,
+      "padOrigin": [
+        -115,
+        12.4200000763,
+        -16.5
+      ],
+      "terminal": {
+        "x": -115,
+        "y": 14,
+        "z": -16.5
+      },
+      "rampAt": [
+        -111.98526776563774,
+        12.015,
+        -16.454015708147963
+      ],
+      "rise": 0.43,
+      "run": 5.28,
+      "padSamples": 441,
+      "padChanged": 0,
+      "padPathRays": 51,
+      "padPathIntersections": 0,
+      "rampSamples": 288,
+      "rampMisses": 0,
+      "maxDeckError": 0.006,
+      "roofAtExit": [
+        12.000000005960464,
+        12.000000005960464,
+        12.000000005960464,
+        12.000000005960464,
+        12.000000005960464
+      ],
+      "closedRays": 11,
+      "clearRays": 35,
+      "apertureSamples": 35,
+      "junction": [
+        0.0475,
+        0.0475,
+        0.0475,
+        0.0475,
+        0.0475
+      ],
+      "railTrianglesRetained": 3712,
+      "railTrianglesOmittedInStudy": 1456
+    }
+  }
+}
