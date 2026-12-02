@@ -8,7 +8,7 @@ spec is [PARITY.md](PARITY.md) and the shared kit is [kit/](kit/).
 
 | Room     | Shot at   | zone | gold | hud | cmbt | feat | clip | trl |
 |----------|-----------|-----:|-----:|----:|-----:|-----:|-----:|----:|
-| Cratefall| `851f7c8` |   42 |   25 |  59 |   27 |   29 |   18 |   4 |
+| Cratefall| `8aab767` |   41 |   25 |  36 |   27 |   29 |   18 |   4 |
 | Nalati   | `62b9bfe` |   44 |   17 |  21 |   25 |   21 |   15 |   4 |
 | Sky Reach| `7dfbbcf` |   53 |   18 |  19 |   31 |   23 |   21 |   4 |
 | PineHollw| `8f0c51c` |   47 |   16 |  18 |   27 |   20 |   17 |   4 |
@@ -21,6 +21,12 @@ spec is [PARITY.md](PARITY.md) and the shared kit is [kit/](kit/).
 - **Cratefall** (the Showcase room, the reference package):
   `~/projects/game-demos/showcase-zone-clean-room/docs/media/`,
   <https://github.com/Raynos/showcase-zone-clean-room/tree/main/docs/media>.
+  Three views `8aab767`–`4a343a0`, for zone and golden only (66 shots,
+  198 takes, from `511d70c`). HUD, combat and features stay as the
+  round-two remaster shot them on `49dccb9`, by Jake's ruling: one view
+  (the HUD's contexts in the layouts where it differs), so its HUD
+  count is shots, in 59 files. Clips and trailers are from `49dccb9`
+  too. About 131 MB, over the 120 MB cap.
 - **Nalati:** `~/projects/game-demos/nalati-clean-room/docs/media/`,
   <https://github.com/Raynos/nalati-clean-room/tree/main/docs/media>.
   Media commits `029ef24`–`62b9bfe`; three views `d00a931`–`67c24b9`.

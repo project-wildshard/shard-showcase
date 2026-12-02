@@ -2,10 +2,12 @@
 
 > Written by: Claude
 
-> **State:** in progress, 2026-12-01. Jake: *"hey brasscap media is
-> ready right ?"*, *"so that means you can use a subagent to run the
-> media in 3 viewports plan to completion ?"*. MV1 is done
-> (`063d178`); next the rooms two at a time, then MV11. Ask: A30.
+> **State:** done, 2026-12-01: every row is done, ready to archive.
+> Jake: *"hey brasscap media is ready right ?"*, *"so that means you
+> can use a subagent to run the media in 3 viewports plan to
+> completion ?"*. MV9 closed on his ruling: Cratefall's zone and golden
+> in three views, its HUD, combat and features as round two shot
+> them. Ask: A30.
 
 Saga: [cleanroom saga](2026-11-26-opus-cleanroom-saga-master-PLAN.md),
 phase 1. It follows the
@@ -78,7 +80,7 @@ Read in this order:
 | MV6  | Nine Dragon                        | done `6a309fb`–`5aba34b` |
 | MV7  | Driftwood                          | done `809b6b8`–`1df6973` |
 | MV8  | Mossgate                           | done `6614527`–`4891818` |
-| MV9  | Cratefall (the Showcase room)               | open, after MV1 |
+| MV9  | Cratefall (the Showcase room)      | done `8aab767`–`4a343a0` |
 | MV10 | Brasscap                           | done `f110873`–`549e32a` |
 | MV11 | The showcase site shows the three together  | done `4a609d7`  |
 
@@ -427,6 +429,46 @@ are green. Left for Jake: one row per shot makes a zone section much
 longer than the old portrait grid; two rows across start only past
 about 1560 px.
 
+**MV9 Cratefall: done** 2026-12-01, `8aab767`–`4a343a0` in the room,
+on its `origin/main`; the mini was not touched. `check.mjs` passes.
+Jake's ruling, relayed by the coordinator: *"Your pushing new photos
+right in new layouts landscape and desktop so I say push those and
+then call it done ?"* So only zone and golden are in three views: 41
+zone and 25 golden shots, 198 takes, shot from `511d70c`, round two's
+Highland Foundry look. HUD (36 shots in 59 files), combat (27) and
+features (29) stay one view as round two shot them on `49dccb9` (the
+HUD's contexts in the layouts where it differs). The room's
+`floors.json` marks those three `asShot`, with the reason "three views
+for zone and golden only; HUD, combat and features stay one view
+(round two)", and its checker (the kit's, plus that rule and a
+`sheetDirs` list for the 13 elite tell sheets) asks one file per shot
+of them. Two shoots were dropped on the way. Round one was shot in
+full from `7b216f4` on *"Shoot now anyway"*, but round two landed on
+origin first and it would have shipped stale (tag `mv9-round1` in the
+MacBook clone). A round-two pass from `511d70c` stopped after zone and
+golden when the mini kept re-shooting the library; those two sections
+are what was pushed (tag `mv9-r2-511d70c` marks the pre-rebase
+commits). The port: `shoot.mjs` shoots three views by default, takes
+`--view` and refuses a short shot without `single`; `lib.js` lays
+per-view lenses over the camera hold (`G._hold`, `G.per`);
+`readme.mjs` puts a shot's takes in one row and shows what is on disk.
+`golden.mjs` is gone (`shoot.mjs golden/` shoots the now row) and no
+README names it. The goldens keep the HUD on, against the no-HUD pick
+above: Cratefall's are compared with HUD-on November start frames and
+Highland concepts. Single-view shots: `hud/quick-wheel` and
+`hud/lefty`, touch only, inside the as-shot HUD. Round two's look
+needed no lenses; the round-one fixes (Warden hall, golden 21, the
+skyline) fell away and the physics yard keeps its wide-take spot.
+Weak, noted in the room's README and not fixed: the riding course
+(zone and golden 19), a dark post over the left fifth of the wide
+takes; the Rock lookout (zone and golden 18), foliage on the right of
+the wide takes. One change outside `tools/media/`:
+`tools/highland/package-review.py` reads the one-view stills the art
+register names from `8aab767` (`9ffdbc2`). About 131 MB (125 MiB),
+over the 120 MB cap: clips and trailers are about 85 MB, and a desktop
+take averages about 280 KB. HUD, combat and features in three views,
+and the two weak takes, wait for a pass once round two settles.
+
 ## Seams
 
 - **Owns:** `support/media/kit/`, `PARITY.md`, `lane-brief.md` and the
@@ -484,4 +526,7 @@ Jake's picks, 2026-12-01 (question tool):
   MV10 had fast-forwarded idle mini checkouts before that word.
 - **Cratefall (MV9):** a round-two rework was open on the mini.
   Jake's pick (question tool): *"Shoot now anyway"*, from `7b216f4`,
-  the round-one look, on the MacBook.
+  the round-one look, on the MacBook. Round two then landed, and his
+  ruling (relayed): *"Your pushing new photos right in new layouts
+  landscape and desktop so I say push those and then call it done ?"*:
+  zone and golden in three views from round two, the rest as shot.

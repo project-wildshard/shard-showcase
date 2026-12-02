@@ -170,3 +170,19 @@ somewhere else in each take, and the old portrait lens lost it.
 Jake then said lanes work on the MacBook only, never the mini: the
 fast-forward step is gone from the plan. Cratefall is shot from round
 one on his word, while a round-two rework sits open on the mini.
+
+MV9, Cratefall, took three shoots to land one. Round one was shot in
+full from 7b216f4, but round two's remaster landed on origin before
+the push, so those stills would have shipped stale. A second pass
+from round two (511d70c) got zone and golden done, and then the mini
+re-shot the whole one-view library on newer builds every few minutes,
+so every rebase was a fresh pile of modify/delete clashes. Jake cut
+it: push the landscape and desktop takes there are, call it done. So
+Cratefall has zone and golden in three views and the rest as round
+two shot it, and the room's checker says so instead of pretending:
+`asShot` sections need one file per shot, with the reason in
+floors.json. Two snags on the way: the kit's checker could not hold
+the 13 elite tell sheets (any size, not shots), and the art
+register's packager read the one-view stills by path, so it now reads
+them from history. Fetches of that room pull big packs and took eight
+minutes; a short timeout killed one and looked like a failed pull.
