@@ -18,3 +18,6 @@ names until someone moves them.
 
 The module has no imports so the same file can go into repo-kit and
 meta unchanged.
+
+A31 now points at the repo-kit rows (F11, F12) that hold its two
+unreached repos, so its receipt is not the queue.
