@@ -1,0 +1,39 @@
+{
+  "coordinateSystem": "glTF Y-up, metres; bank pivot pinned to trail at fraction 0.384",
+  "assets": [
+    {
+      "filename": "wsc-module-093-foxglove-bank.glb",
+      "bytes": 488524,
+      "triangles": 10891,
+      "meshes": 2,
+      "min": [
+        -23.52842903137207,
+        -0.3707525134086609,
+        -22.510583877563477
+      ],
+      "max": [
+        13.283853530883789,
+        2.716249704360962,
+        3.1929731369018555
+      ],
+      "sha256": "702d2a68858bd7559aa28a5c4a1b98b42cc18dbabdeb9346af412af61d7db1fe"
+    },
+    {
+      "filename": "wsc-prop-152-foxglove-clump.glb",
+      "bytes": 524420,
+      "triangles": 13332,
+      "meshes": 6,
+      "min": [
+        -0.5460490584373474,
+        -0.00024065955949481577,
+        -0.3978748917579651
+      ],
+      "max": [
+        0.4889042377471924,
+        0.960231363773346,
+        0.4202418327331543
+      ],
+      "sha256": "b4257ee637a68a593c822887fc0a532d3d2f6b7bfe40dcc400cdc3dbe12c6b41"
+    }
+  ]
+}

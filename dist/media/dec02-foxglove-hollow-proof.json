@@ -1,0 +1,886 @@
+{
+  "bank-desktop": {
+    "bank": {
+      "baseline": false,
+      "range": {
+        "t0": 0.24,
+        "t1": 0.524,
+        "v0": 3.75,
+        "v1": 17.25
+      },
+      "origin": [
+        -43.90919212068781,
+        0,
+        -27.753336445707475
+      ],
+      "parkGateTrailM": 122.68388845688993,
+      "original": 1674,
+      "clearances": 744,
+      "blocked": 0,
+      "maxRoadDelta": 0,
+      "meadow": 564,
+      "peak": 1.4199834098049735,
+      "rooted": 56,
+      "rootError": 0.018219198651024254,
+      "treeComposedCount": 5
+    },
+    "park": {
+      "view": "bank",
+      "lanes": [
+        {
+          "x": -11,
+          "span": [
+            0,
+            45
+          ],
+          "width": 3.900000095367435,
+          "toe": 45,
+          "crest": 2.4000000953674316
+        },
+        {
+          "x": 0,
+          "span": [
+            0,
+            45
+          ],
+          "width": 3.9000000953674365,
+          "toe": 45,
+          "crest": 3.5999999046325684
+        },
+        {
+          "x": 11,
+          "span": [
+            0,
+            45
+          ],
+          "width": 3.900000095367435,
+          "toe": 45,
+          "crest": 4.800000190734863
+        }
+      ],
+      "wallSize": [
+        9.0556640625,
+        4.547785207629204,
+        45
+      ],
+      "wallAxis": "z",
+      "cellCount": 6,
+      "wayfinders": 2,
+      "trailProbeCount": 865,
+      "trailHits": 865,
+      "trailFixtureClearance": 1.546,
+      "maxTrailStep": 0.026,
+      "crossingProof": {
+        "basis": {
+          "mapGate": [
+            -95,
+            60
+          ],
+          "localGate": [
+            -83,
+            -17
+          ],
+          "mapOutsideGoal": [
+            -95,
+            63
+          ],
+          "gateJambSpan": 12
+        },
+        "length": 122.68388845688993,
+        "surfaceHits": 1267,
+        "checked": 1267,
+        "clearanceChecks": 543,
+        "blocked": 0,
+        "benches": 2,
+        "trees": 62,
+        "pathJoin": 1
+      },
+      "overlookProof": null,
+      "camera": [
+        -56.880349567149935,
+        1.64,
+        -21.76986338242507
+      ],
+      "draws": 183,
+      "triangles": 4252885
+    }
+  },
+  "spires-desktop": {
+    "bank": {
+      "baseline": false,
+      "range": {
+        "t0": 0.24,
+        "t1": 0.524,
+        "v0": 3.75,
+        "v1": 17.25
+      },
+      "origin": [
+        -43.90919212068781,
+        0,
+        -27.753336445707475
+      ],
+      "parkGateTrailM": 122.68388845688993,
+      "original": 1674,
+      "clearances": 744,
+      "blocked": 0,
+      "maxRoadDelta": 0,
+      "meadow": 564,
+      "peak": 1.4199834098049735,
+      "rooted": 56,
+      "rootError": 0.018219198651024254,
+      "treeComposedCount": 5
+    },
+    "park": {
+      "view": "spires",
+      "lanes": [
+        {
+          "x": -11,
+          "span": [
+            0,
+            45
+          ],
+          "width": 3.900000095367435,
+          "toe": 45,
+          "crest": 2.4000000953674316
+        },
+        {
+          "x": 0,
+          "span": [
+            0,
+            45
+          ],
+          "width": 3.9000000953674365,
+          "toe": 45,
+          "crest": 3.5999999046325684
+        },
+        {
+          "x": 11,
+          "span": [
+            0,
+            45
+          ],
+          "width": 3.900000095367435,
+          "toe": 45,
+          "crest": 4.800000190734863
+        }
+      ],
+      "wallSize": [
+        9.0556640625,
+        4.547785207629204,
+        45
+      ],
+      "wallAxis": "z",
+      "cellCount": 6,
+      "wayfinders": 2,
+      "trailProbeCount": 865,
+      "trailHits": 865,
+      "trailFixtureClearance": 1.546,
+      "maxTrailStep": 0.026,
+      "crossingProof": {
+        "basis": {
+          "mapGate": [
+            -95,
+            60
+          ],
+          "localGate": [
+            -83,
+            -17
+          ],
+          "mapOutsideGoal": [
+            -95,
+            63
+          ],
+          "gateJambSpan": 12
+        },
+        "length": 122.68388845688993,
+        "surfaceHits": 1267,
+        "checked": 1267,
+        "clearanceChecks": 543,
+        "blocked": 0,
+        "benches": 2,
+        "trees": 62,
+        "pathJoin": 1
+      },
+      "overlookProof": null,
+      "camera": [
+        -46.36103423895641,
+        1.47,
+        -29.37760869346841
+      ],
+      "draws": 174,
+      "triangles": 4248727
+    }
+  },
+  "trail-desktop": {
+    "bank": {
+      "baseline": false,
+      "range": {
+        "t0": 0.24,
+        "t1": 0.524,
+        "v0": 3.75,
+        "v1": 17.25
+      },
+      "origin": [
+        -43.90919212068781,
+        0,
+        -27.753336445707475
+      ],
+      "parkGateTrailM": 122.68388845688993,
+      "original": 1674,
+      "clearances": 744,
+      "blocked": 0,
+      "maxRoadDelta": 0,
+      "meadow": 564,
+      "peak": 1.4199834098049735,
+      "rooted": 56,
+      "rootError": 0.018219198651024254,
+      "treeComposedCount": 5
+    },
+    "park": {
+      "view": "trail",
+      "lanes": [
+        {
+          "x": -11,
+          "span": [
+            0,
+            45
+          ],
+          "width": 3.900000095367435,
+          "toe": 45,
+          "crest": 2.4000000953674316
+        },
+        {
+          "x": 0,
+          "span": [
+            0,
+            45
+          ],
+          "width": 3.9000000953674365,
+          "toe": 45,
+          "crest": 3.5999999046325684
+        },
+        {
+          "x": 11,
+          "span": [
+            0,
+            45
+          ],
+          "width": 3.900000095367435,
+          "toe": 45,
+          "crest": 4.800000190734863
+        }
+      ],
+      "wallSize": [
+        9.0556640625,
+        4.547785207629204,
+        45
+      ],
+      "wallAxis": "z",
+      "cellCount": 6,
+      "wayfinders": 2,
+      "trailProbeCount": 865,
+      "trailHits": 865,
+      "trailFixtureClearance": 1.546,
+      "maxTrailStep": 0.026,
+      "crossingProof": {
+        "basis": {
+          "mapGate": [
+            -95,
+            60
+          ],
+          "localGate": [
+            -83,
+            -17
+          ],
+          "mapOutsideGoal": [
+            -95,
+            63
+          ],
+          "gateJambSpan": 12
+        },
+        "length": 122.68388845688993,
+        "surfaceHits": 1267,
+        "checked": 1267,
+        "clearanceChecks": 543,
+        "blocked": 0,
+        "benches": 2,
+        "trees": 62,
+        "pathJoin": 1
+      },
+      "overlookProof": null,
+      "camera": [
+        -65.90729823531645,
+        2.65,
+        -19.455387280807937
+      ],
+      "draws": 236,
+      "triangles": 4312278
+    }
+  },
+  "before-desktop": {
+    "bank": {
+      "baseline": true,
+      "range": {
+        "t0": 0.24,
+        "t1": 0.524,
+        "v0": 3.75,
+        "v1": 17.25
+      },
+      "origin": [
+        -43.90919212068781,
+        0,
+        -27.753336445707475
+      ],
+      "parkGateTrailM": 122.68388845688993,
+      "original": 1674,
+      "clearances": 0,
+      "blocked": 0,
+      "maxRoadDelta": 0,
+      "meadow": 564,
+      "peak": 1.4199834098049735,
+      "rooted": 0,
+      "rootError": 0,
+      "treeComposedCount": 0
+    },
+    "park": {
+      "view": "bank",
+      "lanes": [
+        {
+          "x": -11,
+          "span": [
+            0,
+            45
+          ],
+          "width": 3.900000095367435,
+          "toe": 45,
+          "crest": 2.4000000953674316
+        },
+        {
+          "x": 0,
+          "span": [
+            0,
+            45
+          ],
+          "width": 3.9000000953674365,
+          "toe": 45,
+          "crest": 3.5999999046325684
+        },
+        {
+          "x": 11,
+          "span": [
+            0,
+            45
+          ],
+          "width": 3.900000095367435,
+          "toe": 45,
+          "crest": 4.800000190734863
+        }
+      ],
+      "wallSize": [
+        9.0556640625,
+        4.547785207629204,
+        45
+      ],
+      "wallAxis": "z",
+      "cellCount": 6,
+      "wayfinders": 2,
+      "trailProbeCount": 865,
+      "trailHits": 865,
+      "trailFixtureClearance": 1.546,
+      "maxTrailStep": 0.026,
+      "crossingProof": {
+        "basis": {
+          "mapGate": [
+            -95,
+            60
+          ],
+          "localGate": [
+            -83,
+            -17
+          ],
+          "mapOutsideGoal": [
+            -95,
+            63
+          ],
+          "gateJambSpan": 12
+        },
+        "length": 122.68388845688993,
+        "surfaceHits": 1267,
+        "checked": 1267,
+        "clearanceChecks": 543,
+        "blocked": 0,
+        "benches": 2,
+        "trees": 70,
+        "pathJoin": 1
+      },
+      "overlookProof": null,
+      "camera": [
+        -56.880349567149935,
+        1.64,
+        -21.76986338242507
+      ],
+      "draws": 135,
+      "triangles": 3045441
+    }
+  },
+  "assets": [
+    {
+      "filename": "wsc-module-093-foxglove-bank.glb",
+      "bytes": 488524,
+      "triangles": 10891,
+      "meshes": 2,
+      "min": [
+        -23.52842903137207,
+        -0.3707525134086609,
+        -22.510583877563477
+      ],
+      "max": [
+        13.283853530883789,
+        2.716249704360962,
+        3.1929731369018555
+      ],
+      "sha256": "702d2a68858bd7559aa28a5c4a1b98b42cc18dbabdeb9346af412af61d7db1fe"
+    },
+    {
+      "filename": "wsc-prop-152-foxglove-clump.glb",
+      "bytes": 524420,
+      "triangles": 13332,
+      "meshes": 6,
+      "min": [
+        -0.5460490584373474,
+        -0.00024065955949481577,
+        -0.3978748917579651
+      ],
+      "max": [
+        0.4889042377471924,
+        0.960231363773346,
+        0.4202418327331543
+      ],
+      "sha256": "b4257ee637a68a593c822887fc0a532d3d2f6b7bfe40dcc400cdc3dbe12c6b41"
+    }
+  ],
+  "bank-portrait": {
+    "bank": {
+      "baseline": false,
+      "range": {
+        "t0": 0.24,
+        "t1": 0.524,
+        "v0": 3.75,
+        "v1": 17.25
+      },
+      "origin": [
+        -43.90919212068781,
+        0,
+        -27.753336445707475
+      ],
+      "parkGateTrailM": 122.68388845688993,
+      "original": 1674,
+      "clearances": 744,
+      "blocked": 0,
+      "maxRoadDelta": 0,
+      "meadow": 564,
+      "peak": 1.4199834098049735,
+      "rooted": 56,
+      "rootError": 0.018219198651024254,
+      "treeComposedCount": 5
+    },
+    "park": {
+      "view": "bank",
+      "lanes": [
+        {
+          "x": -11,
+          "span": [
+            0,
+            45
+          ],
+          "width": 3.900000095367435,
+          "toe": 45,
+          "crest": 2.4000000953674316
+        },
+        {
+          "x": 0,
+          "span": [
+            0,
+            45
+          ],
+          "width": 3.9000000953674365,
+          "toe": 45,
+          "crest": 3.5999999046325684
+        },
+        {
+          "x": 11,
+          "span": [
+            0,
+            45
+          ],
+          "width": 3.900000095367435,
+          "toe": 45,
+          "crest": 4.800000190734863
+        }
+      ],
+      "wallSize": [
+        9.0556640625,
+        4.547785207629204,
+        45
+      ],
+      "wallAxis": "z",
+      "cellCount": 6,
+      "wayfinders": 2,
+      "trailProbeCount": 865,
+      "trailHits": 865,
+      "trailFixtureClearance": 1.546,
+      "maxTrailStep": 0.026,
+      "crossingProof": {
+        "basis": {
+          "mapGate": [
+            -95,
+            60
+          ],
+          "localGate": [
+            -83,
+            -17
+          ],
+          "mapOutsideGoal": [
+            -95,
+            63
+          ],
+          "gateJambSpan": 12
+        },
+        "length": 122.68388845688993,
+        "surfaceHits": 1267,
+        "checked": 1267,
+        "clearanceChecks": 543,
+        "blocked": 0,
+        "benches": 2,
+        "trees": 62,
+        "pathJoin": 1
+      },
+      "overlookProof": null,
+      "camera": [
+        -55.75715104494193,
+        1.88,
+        -22.538603971551154
+      ],
+      "draws": 159,
+      "triangles": 4176877
+    }
+  },
+  "spires-portrait": {
+    "bank": {
+      "baseline": false,
+      "range": {
+        "t0": 0.24,
+        "t1": 0.524,
+        "v0": 3.75,
+        "v1": 17.25
+      },
+      "origin": [
+        -43.90919212068781,
+        0,
+        -27.753336445707475
+      ],
+      "parkGateTrailM": 122.68388845688993,
+      "original": 1674,
+      "clearances": 744,
+      "blocked": 0,
+      "maxRoadDelta": 0,
+      "meadow": 564,
+      "peak": 1.4199834098049735,
+      "rooted": 56,
+      "rootError": 0.018219198651024254,
+      "treeComposedCount": 5
+    },
+    "park": {
+      "view": "spires",
+      "lanes": [
+        {
+          "x": -11,
+          "span": [
+            0,
+            45
+          ],
+          "width": 3.900000095367435,
+          "toe": 45,
+          "crest": 2.4000000953674316
+        },
+        {
+          "x": 0,
+          "span": [
+            0,
+            45
+          ],
+          "width": 3.9000000953674365,
+          "toe": 45,
+          "crest": 3.5999999046325684
+        },
+        {
+          "x": 11,
+          "span": [
+            0,
+            45
+          ],
+          "width": 3.900000095367435,
+          "toe": 45,
+          "crest": 4.800000190734863
+        }
+      ],
+      "wallSize": [
+        9.0556640625,
+        4.547785207629204,
+        45
+      ],
+      "wallAxis": "z",
+      "cellCount": 6,
+      "wayfinders": 2,
+      "trailProbeCount": 865,
+      "trailHits": 865,
+      "trailFixtureClearance": 1.546,
+      "maxTrailStep": 0.026,
+      "crossingProof": {
+        "basis": {
+          "mapGate": [
+            -95,
+            60
+          ],
+          "localGate": [
+            -83,
+            -17
+          ],
+          "mapOutsideGoal": [
+            -95,
+            63
+          ],
+          "gateJambSpan": 12
+        },
+        "length": 122.68388845688993,
+        "surfaceHits": 1267,
+        "checked": 1267,
+        "clearanceChecks": 543,
+        "blocked": 0,
+        "benches": 2,
+        "trees": 62,
+        "pathJoin": 1
+      },
+      "overlookProof": null,
+      "camera": [
+        -46.38846041604494,
+        1.55,
+        -29.463328030903483
+      ],
+      "draws": 173,
+      "triangles": 4245839
+    }
+  },
+  "trail-portrait": {
+    "bank": {
+      "baseline": false,
+      "range": {
+        "t0": 0.24,
+        "t1": 0.524,
+        "v0": 3.75,
+        "v1": 17.25
+      },
+      "origin": [
+        -43.90919212068781,
+        0,
+        -27.753336445707475
+      ],
+      "parkGateTrailM": 122.68388845688993,
+      "original": 1674,
+      "clearances": 744,
+      "blocked": 0,
+      "maxRoadDelta": 0,
+      "meadow": 564,
+      "peak": 1.4199834098049735,
+      "rooted": 56,
+      "rootError": 0.018219198651024254,
+      "treeComposedCount": 5
+    },
+    "park": {
+      "view": "trail",
+      "lanes": [
+        {
+          "x": -11,
+          "span": [
+            0,
+            45
+          ],
+          "width": 3.900000095367435,
+          "toe": 45,
+          "crest": 2.4000000953674316
+        },
+        {
+          "x": 0,
+          "span": [
+            0,
+            45
+          ],
+          "width": 3.9000000953674365,
+          "toe": 45,
+          "crest": 3.5999999046325684
+        },
+        {
+          "x": 11,
+          "span": [
+            0,
+            45
+          ],
+          "width": 3.900000095367435,
+          "toe": 45,
+          "crest": 4.800000190734863
+        }
+      ],
+      "wallSize": [
+        9.0556640625,
+        4.547785207629204,
+        45
+      ],
+      "wallAxis": "z",
+      "cellCount": 6,
+      "wayfinders": 2,
+      "trailProbeCount": 865,
+      "trailHits": 865,
+      "trailFixtureClearance": 1.546,
+      "maxTrailStep": 0.026,
+      "crossingProof": {
+        "basis": {
+          "mapGate": [
+            -95,
+            60
+          ],
+          "localGate": [
+            -83,
+            -17
+          ],
+          "mapOutsideGoal": [
+            -95,
+            63
+          ],
+          "gateJambSpan": 12
+        },
+        "length": 122.68388845688993,
+        "surfaceHits": 1267,
+        "checked": 1267,
+        "clearanceChecks": 543,
+        "blocked": 0,
+        "benches": 2,
+        "trees": 62,
+        "pathJoin": 1
+      },
+      "overlookProof": null,
+      "camera": [
+        -62.88070687277627,
+        2.24,
+        -20.441161917365633
+      ],
+      "draws": 164,
+      "triangles": 4177353
+    }
+  },
+  "before-portrait": {
+    "bank": {
+      "baseline": true,
+      "range": {
+        "t0": 0.24,
+        "t1": 0.524,
+        "v0": 3.75,
+        "v1": 17.25
+      },
+      "origin": [
+        -43.90919212068781,
+        0,
+        -27.753336445707475
+      ],
+      "parkGateTrailM": 122.68388845688993,
+      "original": 1674,
+      "clearances": 0,
+      "blocked": 0,
+      "maxRoadDelta": 0,
+      "meadow": 564,
+      "peak": 1.4199834098049735,
+      "rooted": 0,
+      "rootError": 0,
+      "treeComposedCount": 0
+    },
+    "park": {
+      "view": "bank",
+      "lanes": [
+        {
+          "x": -11,
+          "span": [
+            0,
+            45
+          ],
+          "width": 3.900000095367435,
+          "toe": 45,
+          "crest": 2.4000000953674316
+        },
+        {
+          "x": 0,
+          "span": [
+            0,
+            45
+          ],
+          "width": 3.9000000953674365,
+          "toe": 45,
+          "crest": 3.5999999046325684
+        },
+        {
+          "x": 11,
+          "span": [
+            0,
+            45
+          ],
+          "width": 3.900000095367435,
+          "toe": 45,
+          "crest": 4.800000190734863
+        }
+      ],
+      "wallSize": [
+        9.0556640625,
+        4.547785207629204,
+        45
+      ],
+      "wallAxis": "z",
+      "cellCount": 6,
+      "wayfinders": 2,
+      "trailProbeCount": 865,
+      "trailHits": 865,
+      "trailFixtureClearance": 1.546,
+      "maxTrailStep": 0.026,
+      "crossingProof": {
+        "basis": {
+          "mapGate": [
+            -95,
+            60
+          ],
+          "localGate": [
+            -83,
+            -17
+          ],
+          "mapOutsideGoal": [
+            -95,
+            63
+          ],
+          "gateJambSpan": 12
+        },
+        "length": 122.68388845688993,
+        "surfaceHits": 1267,
+        "checked": 1267,
+        "clearanceChecks": 543,
+        "blocked": 0,
+        "benches": 2,
+        "trees": 70,
+        "pathJoin": 1
+      },
+      "overlookProof": null,
+      "camera": [
+        -55.75715104494193,
+        1.88,
+        -22.538603971551154
+      ],
+      "draws": 111,
+      "triangles": 2969433
+    }
+  }
+}
