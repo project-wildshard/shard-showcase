@@ -1,0 +1,200 @@
+{
+  "scope": "Aldersill Way browser art staging. Archived West Gate plus illustrative trail, no native zone or gameplay changes.",
+  "pins": {
+    "../../project/layouts/w0b-north-west-gate-fit.json": "575b01f18a47e5e06de1d9cdff53d2173769ac00d25cda7eae5cfc88619a4e06",
+    "../../public/assets/wildshard-art/w0b-town-gate-nameplates.glb": "2daf80f5fa5f5bcdf22aeec26d2113a72d36250c864064fdb403d9a50718e480",
+    "zip-west-gate.glb": "8c99310078ea9d3c4c7781125dcc5dadca437404e73d5d4d26c81956e39c8795",
+    "w08-parity.json": "0d03fb21d9eeb6d3371c5dc4a80b79a251a7d4b6032af1f3957d693babb31021",
+    "../../scripts/blender/west-zip/assemble.py": "66073153838fcd6d5e3988444ae4084cbb1ea796b627598e2797c15b81fddbcc",
+    "../../project/layouts/wsc-scene-009-round5-atlas.json": "ad92fa0d9ea4bdbae57d7c53ab7ed310a863a9916dfcd34d5cb0cdaef3df296d",
+    "asset-proof.json": "b460657c1e4d2d024dcb58ad4b5832718efac8b2d152568b854ed4e25cd40cc8"
+  },
+  "frames": {
+    "gateway-desktop": {
+      "viewport": [
+        1320,
+        800
+      ],
+      "view": "gateway",
+      "trail_m": 69.1147,
+      "gate_opening_m": 12,
+      "trail_min_width_m": 4.6,
+      "original_anchor_world": [
+        -128,
+        0,
+        0
+      ],
+      "last_point_world": [
+        -173,
+        1.7200000000000002,
+        56
+      ],
+      "landHits": 896,
+      "opening": 63,
+      "walkClear": 384,
+      "seam_checks": 21,
+      "maxSeamLip_mm": 0.2261,
+      "maxSampledGrade_pct": 5.742,
+      "rest_anchor": [
+        -165.44878615405716,
+        0.7929036060573061,
+        21.39883418865711
+      ]
+    },
+    "gateway-portrait": {
+      "viewport": [
+        402,
+        874
+      ],
+      "view": "gateway",
+      "trail_m": 69.1147,
+      "gate_opening_m": 12,
+      "trail_min_width_m": 4.6,
+      "original_anchor_world": [
+        -128,
+        0,
+        0
+      ],
+      "last_point_world": [
+        -173,
+        1.7200000000000002,
+        56
+      ],
+      "landHits": 896,
+      "opening": 63,
+      "walkClear": 384,
+      "seam_checks": 21,
+      "maxSeamLip_mm": 0.2261,
+      "maxSampledGrade_pct": 5.742,
+      "rest_anchor": [
+        -165.44878615405716,
+        0.7929036060573061,
+        21.39883418865711
+      ]
+    },
+    "bend-desktop": {
+      "viewport": [
+        1320,
+        800
+      ],
+      "view": "bend",
+      "trail_m": 69.1147,
+      "gate_opening_m": 12,
+      "trail_min_width_m": 4.6,
+      "original_anchor_world": [
+        -128,
+        0,
+        0
+      ],
+      "last_point_world": [
+        -173,
+        1.7200000000000002,
+        56
+      ],
+      "landHits": 896,
+      "opening": 63,
+      "walkClear": 384,
+      "seam_checks": 21,
+      "maxSeamLip_mm": 0.2261,
+      "maxSampledGrade_pct": 5.742,
+      "rest_anchor": [
+        -165.44878615405716,
+        0.7929036060573061,
+        21.39883418865711
+      ]
+    },
+    "bend-portrait": {
+      "viewport": [
+        402,
+        874
+      ],
+      "view": "bend",
+      "trail_m": 69.1147,
+      "gate_opening_m": 12,
+      "trail_min_width_m": 4.6,
+      "original_anchor_world": [
+        -128,
+        0,
+        0
+      ],
+      "last_point_world": [
+        -173,
+        1.7200000000000002,
+        56
+      ],
+      "landHits": 896,
+      "opening": 63,
+      "walkClear": 384,
+      "seam_checks": 21,
+      "maxSeamLip_mm": 0.2261,
+      "maxSampledGrade_pct": 5.742,
+      "rest_anchor": [
+        -165.44878615405716,
+        0.7929036060573061,
+        21.39883418865711
+      ]
+    },
+    "rest-desktop": {
+      "viewport": [
+        1320,
+        800
+      ],
+      "view": "rest",
+      "trail_m": 69.1147,
+      "gate_opening_m": 12,
+      "trail_min_width_m": 4.6,
+      "original_anchor_world": [
+        -128,
+        0,
+        0
+      ],
+      "last_point_world": [
+        -173,
+        1.7200000000000002,
+        56
+      ],
+      "landHits": 896,
+      "opening": 63,
+      "walkClear": 384,
+      "seam_checks": 21,
+      "maxSeamLip_mm": 0.2261,
+      "maxSampledGrade_pct": 5.742,
+      "rest_anchor": [
+        -165.44878615405716,
+        0.7929036060573061,
+        21.39883418865711
+      ]
+    },
+    "rest-portrait": {
+      "viewport": [
+        402,
+        874
+      ],
+      "view": "rest",
+      "trail_m": 69.1147,
+      "gate_opening_m": 12,
+      "trail_min_width_m": 4.6,
+      "original_anchor_world": [
+        -128,
+        0,
+        0
+      ],
+      "last_point_world": [
+        -173,
+        1.7200000000000002,
+        56
+      ],
+      "landHits": 896,
+      "opening": 63,
+      "walkClear": 384,
+      "seam_checks": 21,
+      "maxSeamLip_mm": 0.2261,
+      "maxSampledGrade_pct": 5.742,
+      "rest_anchor": [
+        -165.44878615405716,
+        0.7929036060573061,
+        21.39883418865711
+      ]
+    }
+  }
+}

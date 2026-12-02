@@ -2,7 +2,7 @@ import * as T from 'three';
 import {batch,box,mat,mesh,rod,seed,extrude} from '../bracken-deck/kit.mjs';
 const V=(x,y,z)=>new T.Vector3(x,y,z);
 export const origin=[-150,0,0];
-export const spine=new T.CatmullRomCurve3([V(0,.056,0),V(-6,.056,.55),V(-15,.22,4.2),V(-23,.59,11),V(-29,.94,21),V(-36,1.38,31),V(-45,1.72,39)],false,'centripetal');
+export const spine=new T.CatmullRomCurve3([V(0,.056,0),V(-6,.056,0),V(-15,.22,4.2),V(-18,.59,12),V(-19,.94,23),V(-19,1.38,39),V(-23,1.72,56)],false,'centripetal');
 export const length=spine.getLength();
 export function station(u){
  const p=spine.getPointAt(u),t=spine.getTangentAt(u);t.y=0;t.normalize();
