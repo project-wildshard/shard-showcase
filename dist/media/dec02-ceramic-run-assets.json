@@ -1,0 +1,39 @@
+{
+  "coordinateSystem": "glTF Y-up, metres; local base; fitted positions in proof",
+  "assets": [
+    {
+      "filename": "wsc-module-098-ceramic-run-raceway.glb",
+      "bytes": 376236,
+      "triangles": 5544,
+      "meshes": 13,
+      "min": [
+        -0.8286142945289612,
+        -0.01744963973760605,
+        -3.6875
+      ],
+      "max": [
+        0.8760647177696228,
+        0.2019999921321869,
+        3.6875
+      ],
+      "sha256": "f08ef7c3a5bd1005ebed3406f251b24132d0c363eecd7307d4821cc0650c1ccb"
+    },
+    {
+      "filename": "wsc-prop-157-porcelain-terminal.glb",
+      "bytes": 174476,
+      "triangles": 5724,
+      "meshes": 10,
+      "min": [
+        -0.7015740871429443,
+        0.0010000003967434168,
+        -0.3799999952316284
+      ],
+      "max": [
+        0.6449999809265137,
+        1.7465327978134155,
+        0.3799999952316284
+      ],
+      "sha256": "09c27d2899ead2320173a4cd789d9bf79d10f381c58cf96e8118c2318c0353af"
+    }
+  ]
+}
