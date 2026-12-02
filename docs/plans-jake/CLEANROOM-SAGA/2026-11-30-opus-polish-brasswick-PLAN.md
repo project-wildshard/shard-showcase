@@ -49,6 +49,29 @@ with done-when lines, once Jake reviews it.
 | PB2 | Improve the graphics                     | set at review   |
 | PB3 | Improve the gameplay loop                | set at review   |
 | PB4 | Improve the art style and graphics theme | set at review   |
+| PB5 | Cratefall media: what the three-view     | see below       |
+|     | re-shoot (MV9) left                      |                 |
+
+PB5 holds what the MV plan's Cratefall row
+([archived](../../../project/archive/2026-12-01-opus-cleanroom-media-three-views-PLAN.md))
+left when Jake called it done on 2026-12-01: *"push those and then
+call it done"*. Shoot from the MacBook clone only, never the mini.
+
+- **The title frame:** golden 01's landscape take was shot from
+  `511d70c`, where "ENTER BRASSWICK" overlaps the CRATEFALL title.
+  Round two's `9e5f0c9` looks like the fix. Done when the landscape
+  take is re-shot from a newer HEAD, the overlap is gone and the site
+  pin carries it.
+- **Two weak wide takes:** a dark post covers the left fifth of the
+  riding course (zone and golden 19, landscape and desktop), and
+  foliage fills the right of the rock lookout (zone and golden 18).
+  Done when both have a clear landscape and desktop take.
+- **One-view sections:** HUD, combat and features are one view
+  (`asShot` in `floors.json`). Done when they are shot in three views
+  and `asShot` is gone, or Jake keeps them one view.
+- **Size:** the library is about 131 MB, over the 120 MB cap; clips
+  and trailers are about 85 MB of it. Done when `docs/media/` is
+  under 120 MB.
 
 ## Seams
 

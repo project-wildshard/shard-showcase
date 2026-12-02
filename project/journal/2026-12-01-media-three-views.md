@@ -196,3 +196,9 @@ plan's: Cratefall's library is ~131 MB against a 120 MB cap (clips
 and trailers are 85 MB of it), two weak wide takes are named in its
 README, and the mini's Codex session will meet the deleted one-view
 zone and golden files on its next rebase.
+
+On the way out, the leftovers got queues instead of living in chat:
+Cratefall's re-take of the landscape title frame (shot before the
+layout fix), its two weak wide takes, its one-view sections and its
+size are row PB5 of the Polish Brasswick plan; the A31 linter's two
+unreached repos and two consumer gaps are repo-kit F11 and F12.
