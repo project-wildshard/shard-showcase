@@ -1,0 +1,27 @@
+{
+  "scope": "Standalone and exact browser reimports; no level transforms, donors or navigation.",
+  "models": [
+    {
+      "file": "wsc-module-091-vellum-bindery.glb",
+      "size": [
+        13.67626,
+        8.672,
+        11.57772
+      ],
+      "triangles": 15024,
+      "bytes": 1054288,
+      "sha256": "2d642bb4e917caa3ad75133659e977458aa38eb921ea484a65a7279c1b97f44e"
+    },
+    {
+      "file": "wsc-prop-150-handpress.glb",
+      "size": [
+        1.215,
+        1.078,
+        0.715
+      ],
+      "triangles": 1348,
+      "bytes": 69288,
+      "sha256": "ad26aeec4b120b5c2f8350f13b79e3b01d2ab0dc5005e452756ec433f52aba12"
+    }
+  ]
+}

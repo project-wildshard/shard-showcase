@@ -16,7 +16,7 @@ try{
   ]);
   const out=[];
   for(const [file,object] of [['wsc-module-091-vellum-bindery.glb',bindery()],['wsc-prop-150-handpress.glb',handpress()]]){
-   const ab=await new GLTFExporter().parseAsync(object,{binary:true,maxTextureSize:256});
+   const ab=await new GLTFExporter().parseAsync(object,{binary:true,maxTextureSize:1024});
    const scene=(await new GLTFLoader().parseAsync(ab,'')).scene;
    const ext=o=>new T.Box3().setFromObject(o,true).getSize(new T.Vector3()).toArray();
    const [before,after]=[ext(object),ext(scene)];

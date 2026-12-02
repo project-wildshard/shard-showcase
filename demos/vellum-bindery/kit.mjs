@@ -1,12 +1,12 @@
 import * as T from 'three';
 import {batch,box,mat,mesh,rod,extrude,seed} from '../bracken-deck/kit.mjs';
-const lime=['#c0a582','#b29a7a','#bea78d','#a88b73'].map(c=>mat(c,.94));
+const lime=['#c0a582','#b29a7a','#bea78d','#a88b73'].map((c,i)=>{const m=mat(c,.94);m.name='Vellum limestone '+i;return m});
 const oak=['#442c25','#694632','#8f6144','#ac7753'].map(c=>mat(c,.80));
 const blue=['#21605e','#366b64','#4f8074'].map(c=>mat(c,.78));
 const slate=['#374e50','#41595c','#526968','#485d5b'].map(c=>mat(c,.82));
 const copper=mat('#a16a40',.64,.52), brass=mat('#be9c5c',.56,.54),
  wine=mat('#853e38',.84),ink=mat('#302d32'),parch=mat('#c8ac78',.88);
-const glass=new T.MeshStandardMaterial({color:'#465e55',roughness:.18,metalness:.09,transparent:true,opacity:.32,depthWrite:false});
+const glass=new T.MeshStandardMaterial({color:'#67817b',roughness:.21,metalness:.05,transparent:true,opacity:.16,depthWrite:false});
 const warm=new T.MeshStandardMaterial({color:'#b79362',emissive:'#845130',emissiveIntensity:.26,roughness:.84});
 export const lot=Object.freeze([-89,-75,6,18]);
 export const placement=Object.freeze([-82,.021,6]);
@@ -23,9 +23,9 @@ function masonry(g,y0,y1,x0,x1,z){
   }
  }
 }
-function pane(g,x,y,z,w,h){
- box(g,ink,x,y,z+.144,w+.13,h+.14,.147);
- box(g,warm,x,y,z+.056,w-.04,h-.03,.018);
+function pane(g,x,y,z,w,h,backed=true){
+ if(backed)box(g,ink,x,y,z+.144,w+.13,h+.14,.147);
+ if(backed)box(g,warm,x,y,z+.056,w-.04,h-.03,.018);
  for(const u of [-1,1])box(g,oak[2],x+u*w*.5,y,z,.068,h+.084,.103);
  for(const u of [-1,1])box(g,oak[2],x,y+u*h*.5,z,w+.087,.068,.103);
  box(g,glass,x,y,z-.055,w-.082,h-.087,.033);
@@ -97,8 +97,8 @@ export function bindery(){
     book(g,x-1.23+j*.236,.924+i*.66+h/2,1.91,w,h,.315,j+i);
    }
   }
-  pane(g,x,1.99,.885,2.89,2.12);
-  for(const u of [-.95,0,.95])box(g,oak[1],x+u,2.0,.778,.082,2.19,.12);
+  pane(g,x,1.99,.885,2.89,2.12,false);
+  for(const u of (x>0?[-.95,.95]:[-.95,0,.95]))box(g,oak[1],x+u,2.0,.778,.082,2.19,.12);
   box(g,oak[1],x,2.68,.769,3.03,.075,.128);
   box(g,oak[2],x,.765,.79,3.13,.137,.394);
   box(g,blue[0],x,.431,.94,3.11,.521,.258);
@@ -130,7 +130,7 @@ export function bindery(){
  // Hipped roof: four pitches meet at a short ridge. The slate courses are kinked at each hip.
  const top=(x,z)=>6.63+Math.min((6.78-Math.abs(x))*.464,(5.43-Math.abs(z-6.15))*.356);
  function roofStrip(side,row){
-  const near=.72+row*.34,far=near+.365,z0=side===1?near:12.30-near,z1=side===1?far:12.30-far;
+  const near=.72+row*.34,far=near+.334,z0=side===1?near:12.30-near,z1=side===1?far:12.30-far;
   const cap=z=>Math.min(6.78,(6.63+6.78*.464-top(0,z))/.464);
   for(let j=0;j<37;j++){
    const x=-6.76+j*.366+(row%2)*.17,x1=x+.347;const lo=Math.max(-cap(z0),x),hi=Math.min(cap(z0),x1);
@@ -142,13 +142,19 @@ export function bindery(){
    geo.setIndex(side===1?[0,2,1,0,3,2]:[0,1,2,0,2,3]);geo.computeVertexNormals();mesh(g,geo,pick(slate,j*3+row));
   }
  }
- for(const side of [-1,1])for(let row=0;row<16;row++)roofStrip(side,row);
+ for(const side of [-1,1]){
+  const z=side===1?.72:11.58,p=[-6.78,6.63,z,6.78,6.63,z,2.60,8.56,6.15,-2.60,8.56,6.15];
+  const geom=new T.BufferGeometry().setAttribute('position',new T.Float32BufferAttribute(p,3));
+  geom.setAttribute('uv',new T.Float32BufferAttribute([0,0,1,0,.7,1,.3,1],2));
+  geom.setIndex(side===1?[0,2,1,0,3,2]:[0,1,2,0,2,3]);geom.computeVertexNormals();mesh(g,geom,slate[0]);
+  for(let row=0;row<16;row++)roofStrip(side,row);
+ }
  for(const s of [-1,1]){
   // Close both hip slopes with actual sloped faces from eave to ridge.
   const p=[s*6.78,6.63,.72,s*6.78,6.63,11.58,s*2.60,8.56,6.15];
   const geom=new T.BufferGeometry().setAttribute('position',new T.Float32BufferAttribute(p,3));
   geom.setAttribute('uv',new T.Float32BufferAttribute([0,0,1,0,.5,1],2));
-  geom.setIndex(s>0?[0,1,2]:[0,2,1]);geom.computeVertexNormals();mesh(g,geom,slate[2]);
+  geom.setIndex(s>0?[0,2,1]:[0,1,2]);geom.computeVertexNormals();mesh(g,geom,slate[2]);
   for(const z of [.72,11.58])rod(g,slate[0],[s*6.78,6.655,z],[s*2.60,8.59,6.15],.072,.064,9);
  }
  rod(g,slate[0],[-2.6,8.584,6.15],[2.6,8.584,6.15],.088,.083,12);
@@ -160,7 +166,7 @@ export function shopSign(){
  const c=document.createElement('canvas');c.width=1024;c.height=96;
  const x=c.getContext('2d');x.fillStyle='#1d514b';x.fillRect(0,0,1024,96);
  x.fillStyle='#f3d6a0';x.font='bold 64px Georgia, serif';x.textAlign='center';x.textBaseline='middle';
- x.fillText('V E L L U M   B I N D E R Y',512,50);
+ x.fillText('VELLUM BINDERY',512,50);
  x.strokeStyle='#b99561';x.lineWidth=2;x.strokeRect(8,8,1008,80);
  const tex=new T.CanvasTexture(c);tex.colorSpace=T.SRGBColorSpace;tex.anisotropy=8;
  const g=new T.Group(),m=new T.MeshStandardMaterial({map:tex,roughness:.78,side:T.DoubleSide});
