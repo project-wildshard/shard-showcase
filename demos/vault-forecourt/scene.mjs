@@ -191,13 +191,13 @@ const built=batch(masonry);scene.add(built);
 const causeway=options.has('route')?await stageCauseway({scene,loader,place,brick,mortar,texture:tex}):null;
 const newKit=options.has('skyline')?[place(signalMast(),...mount),place(signalLamp(),...mount)]:null;
 scene.updateMatrixWorld(true);
-const signalTargets=crowns.map(([x,y,z])=>new T.Vector3(x+mount[0],y+mount[1],z+mount[2]+.035));
+const signalTargets=crowns.map(([x,y,z])=>new T.Vector3(x+mount[0]+.019,y+mount[1],z+mount[2]+.105));
 const signals=(from)=>{
- const ray=new T.Raycaster(),fixtures=[built,...staged, ...(causeway?.roots??[]),...newKit.slice(0,1)];
+ const ray=new T.Raycaster(),fixtures=[built,...staged, ...(causeway?.roots??[]),...newKit];
  return signalTargets.map(t=>{
   const eye=new T.Vector3(...from),d=t.clone().sub(eye);ray.set(eye,d.clone().normalize());ray.far=d.length();
   const blocker=ray.intersectObjects(fixtures,true)[0];
-  return {distance:+d.length().toFixed(3),clear:!blocker,blockAt:blocker?.point.toArray().map(n=>+n.toFixed(2))??null};
+  return {distance:+d.length().toFixed(3),clear:!!blocker?.object.material.emissiveIntensity && blocker.object.material.emissiveIntensity===.74,hit: blocker?.object.material.color.getHexString()??null};
  });
 };
 const mountProof=()=>{
@@ -231,8 +231,8 @@ for(let i=-4;i<=4;i++)for(let j=0;j<=10;j++){
 const bounds=new T.Box3().setFromObject(archObj,true);
 const views={
  'signal-route':{from:[-.60,1.74,17.42],to:[1.61,4.65,-1.06]},
- 'signal-step':{from:[-.86,1.74,9.38],to:[1.39,4.62,-.45]},
- 'signal-detail':{from:[6.83,7.06,2.36],to:[4.01,7.27,-3.05]},
+ 'signal-step':{from:[-.52,1.74,10.18],to:[1.20,4.52,-.45]},
+ 'signal-detail':{from:[4.72,7.13,2.74],to:[4.01,7.27,-3.05]},
  arrival:{from:[.44,1.78,9.17],to:[.01,3.05,.08]},
  threshold:{from:[-3.78,2.04,6.72],to:[-.24,2.82,.24]},
  flue:{from:[5.31,5.83,4.93],to:[2.09,6.30,-1.81]},

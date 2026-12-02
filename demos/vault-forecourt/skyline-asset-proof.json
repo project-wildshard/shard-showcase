@@ -1,0 +1,27 @@
+{
+  "scope": "Standalone and exact browser reimports; no level transforms, donors or navigation.",
+  "models": [
+    {
+      "file": "wsc-module-090-vault-signal-mast.glb",
+      "size": [
+        1.63316,
+        5.182,
+        1.02
+      ],
+      "triangles": 4116,
+      "bytes": 182832,
+      "sha256": "14824178501f6316c0dfebd1e52420c9767040625cf440312a848e2f4e506cbf"
+    },
+    {
+      "file": "wsc-prop-147-vault-signal-heads.glb",
+      "size": [
+        2.36,
+        0.91,
+        0.88234
+      ],
+      "triangles": 1392,
+      "bytes": 73992,
+      "sha256": "f80c3af88bb8ca5048e5d219ae51648d9222d53179ae81713c1cdede984309d8"
+    }
+  ]
+}

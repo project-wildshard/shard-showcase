@@ -4,8 +4,8 @@ import {batch,box,mat,pipe,rod,seed} from './kit.mjs';
 const bronze=mat('#9c5d33',.57,.67), iron=mat('#303f43',.65,.57),
   teal=mat('#36635d',.67,.48), brass=mat('#c1a565',.42,.68),
   clay=[mat('#a4583b'),mat('#91553e'),mat('#b37150')], stone=mat('#a08a6c');
-const lens=(color,e)=>new T.MeshStandardMaterial({color,emissive:e,emissiveIntensity:1.45,metalness:.08,roughness:.25});
-const amber=lens('#f2bb5d','#d47a22'), cyan=lens('#7defdc','#118f78');
+const lens=(color,e)=>new T.MeshStandardMaterial({color,emissive:e,emissiveIntensity:.74,metalness:.08,roughness:.25});
+const amber=lens('#f4ad43','#e17818'), cyan=lens('#24ccb0','#07917d');
 export const mount=Object.freeze([3.98,4.60,-3.22]);
 export const crowns=Object.freeze([[-.78,4.48,.283],[.78,4.48,.283]]);
 
@@ -25,7 +25,7 @@ export function signalMast(){
    }
   }
  }
- for(const [y,a,b] of [[.30,.47,.44],[1.12,.38,.37],[2.06,.26,.30],[2.18,.30,.22],[2.36,.22,.17],[3.81,.15,.18],[4.95,.16,.085],[5.18,.083,.012]]){
+ for(const [y,a,b] of [[.30,.47,.44],[1.12,.38,.37],[2.06,.26,.30],[2.18,.30,.22],[2.36,.22,.17],[3.81,.15,.18],[4.95,.16,.085],[5.063,.083,.012]]){
   rod(g,y===1.12||y===4.95?bronze:iron,[0,y,0],[0,y+.119,0],a,b,12);
  }
  rod(g,teal,[0,2.29,0],[0,5.02,0],.165,.100,12);
@@ -45,10 +45,10 @@ export function signalLamp(){
   rod(g,teal,[x,y+.23,0],[x,y+.40,0],.40,.22,8);
   rod(g,bronze,[x,y+.40,0],[x,y+.49,0],.20,.13,8);
   for(const s of [-1,1]){
-   rod(g,bronze,[x,y,s*.248],[x,y,s*.283],.232,.225,16);
-   rod(g,i===0?amber:cyan,[x,y,s*.286],[x,y,s*.304],.188,.174,20);
-   for(let j=-3;j<=3;j++)box(g,brass,x+j*.043,y,s*(.309+(.004*(3-Math.abs(j)))),.009,.323-Math.abs(j)*.036,.014);
-   for(const d of [-1,1])rod(g,iron,[x+d*.264,y+.143,s*.165],[x+d*.224,y+.183,s*.354],.023,.021,7);
+   rod(g,bronze,[x,y,s*.310],[x,y,s*.374],.232,.225,16);
+   rod(g,i===0?amber:cyan,[x,y,s*.375],[x,y,s*.395],.188,.174,20);
+   for(let j=-3;j<=3;j++)box(g,brass,x+j*.043,y,s*(.400+(.004*(3-Math.abs(j)))),.009,.323-Math.abs(j)*.036,.014);
+   for(const d of [-1,1])rod(g,iron,[x+d*.264,y+.143,s*.165],[x+d*.224,y+.183,s*.437],.023,.021,7);
   }
  }
  return batch(g);
