@@ -1,0 +1,27 @@
+{
+  "scope": "Standalone and exact browser reimports; no level transforms, donors or navigation.",
+  "models": [
+    {
+      "file": "wsc-module-089-inkstone-arcade.glb",
+      "size": [
+        15.41,
+        5.884,
+        4.434
+      ],
+      "triangles": 12724,
+      "bytes": 1019516,
+      "sha256": "a7d994af14e6386c128ddf271fc0a960afe52c5c768d9eabbe91db4de228e851"
+    },
+    {
+      "file": "wsc-prop-145-glazed-civic-directory.glb",
+      "size": [
+        1.69,
+        1.76297,
+        0.54
+      ],
+      "triangles": 258,
+      "bytes": 40728,
+      "sha256": "2220a4705bb394e369b4059e8e9b13ea6079cac7e3034b0b69a8788e9b985826"
+    }
+  ]
+}

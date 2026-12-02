@@ -1,0 +1,139 @@
+{
+  "scope": "Inkstone Arcade browser art over a Blender-regenerated West Town shell. No native or phone playtest claims.",
+  "pins": {
+    "town-source.glb": "2e60af22c9218535c61b60bf1336c9254882ae91ada93d774bf515453cbe7f69",
+    "town-parity.json": "363f0c67895ab2d613ccc39243117f1b747b5d84abb9e40fec9cc9f2b2de3489",
+    "../../scripts/blender/west-town/expected.json": "86bf0b16e81d2c063077350c821daee64caaf8e2f8cba89e1bf70886da8e07f1",
+    "../../scripts/blender/west-town/layout.mjs": "d19e8e08c91eae8a0d45562e1877a554e147f3d4303bf15925565835581860dc",
+    "../../scripts/blender/west-town/assemble.py": "546fadcb4bc1e8b8ad070ab5536f12b61fae5a1a30efd682c1b442005840b8c7",
+    "asset-proof.json": "38db4f3ed574d0e99b45b71319696e5a370cc07fa474ed13d852c404dc417aed"
+  },
+  "frames": {
+    "approach-desktop": {
+      "viewport": [
+        1320,
+        800
+      ],
+      "view": "approach",
+      "plazaArchive_m": [
+        40,
+        40
+      ],
+      "mainStreetArchive_m": 72,
+      "plazaSamples": 1600,
+      "civicLaneRays": 42,
+      "arcadeOpeningRays": 132,
+      "trophyFaceProbes": 57,
+      "arcadeWidth_m": 15.41,
+      "nearestArcadeEdgeToSouthLane_m": 5.372,
+      "overlayStep_mm": 7,
+      "directoryTop_m": 1.869,
+      "originalLandmarkMeshes": 5
+    },
+    "approach-portrait": {
+      "viewport": [
+        402,
+        874
+      ],
+      "view": "approach",
+      "plazaArchive_m": [
+        40,
+        40
+      ],
+      "mainStreetArchive_m": 72,
+      "plazaSamples": 1600,
+      "civicLaneRays": 42,
+      "arcadeOpeningRays": 132,
+      "trophyFaceProbes": 57,
+      "arcadeWidth_m": 15.41,
+      "nearestArcadeEdgeToSouthLane_m": 5.372,
+      "overlayStep_mm": 7,
+      "directoryTop_m": 1.869,
+      "originalLandmarkMeshes": 5
+    },
+    "split-desktop": {
+      "viewport": [
+        1320,
+        800
+      ],
+      "view": "split",
+      "plazaArchive_m": [
+        40,
+        40
+      ],
+      "mainStreetArchive_m": 72,
+      "plazaSamples": 1600,
+      "civicLaneRays": 42,
+      "arcadeOpeningRays": 132,
+      "trophyFaceProbes": 57,
+      "arcadeWidth_m": 15.41,
+      "nearestArcadeEdgeToSouthLane_m": 5.372,
+      "overlayStep_mm": 7,
+      "directoryTop_m": 1.869,
+      "originalLandmarkMeshes": 5
+    },
+    "split-portrait": {
+      "viewport": [
+        402,
+        874
+      ],
+      "view": "split",
+      "plazaArchive_m": [
+        40,
+        40
+      ],
+      "mainStreetArchive_m": 72,
+      "plazaSamples": 1600,
+      "civicLaneRays": 42,
+      "arcadeOpeningRays": 132,
+      "trophyFaceProbes": 57,
+      "arcadeWidth_m": 15.41,
+      "nearestArcadeEdgeToSouthLane_m": 5.372,
+      "overlayStep_mm": 7,
+      "directoryTop_m": 1.869,
+      "originalLandmarkMeshes": 5
+    },
+    "enamel-desktop": {
+      "viewport": [
+        1320,
+        800
+      ],
+      "view": "enamel",
+      "plazaArchive_m": [
+        40,
+        40
+      ],
+      "mainStreetArchive_m": 72,
+      "plazaSamples": 1600,
+      "civicLaneRays": 42,
+      "arcadeOpeningRays": 132,
+      "trophyFaceProbes": 57,
+      "arcadeWidth_m": 15.41,
+      "nearestArcadeEdgeToSouthLane_m": 5.372,
+      "overlayStep_mm": 7,
+      "directoryTop_m": 1.869,
+      "originalLandmarkMeshes": 5
+    },
+    "enamel-portrait": {
+      "viewport": [
+        402,
+        874
+      ],
+      "view": "enamel",
+      "plazaArchive_m": [
+        40,
+        40
+      ],
+      "mainStreetArchive_m": 72,
+      "plazaSamples": 1600,
+      "civicLaneRays": 42,
+      "arcadeOpeningRays": 132,
+      "trophyFaceProbes": 57,
+      "arcadeWidth_m": 15.41,
+      "nearestArcadeEdgeToSouthLane_m": 5.372,
+      "overlayStep_mm": 7,
+      "directoryTop_m": 1.869,
+      "originalLandmarkMeshes": 5
+    }
+  }
+}
