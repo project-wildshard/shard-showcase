@@ -1,0 +1,199 @@
+{
+  "scope": "Cinderline Channel material-only browser art over the Blender W5a park. No native riding or physical phone test.",
+  "pins": {
+    "park-source.glb": "cfc7ce8b3368b976cc5441b6dbbdaff92ab7a2f2b9653d8783b78630eb3e956e",
+    "park-parity.json": "276f055de0c3224393be89cb7298b4f4f8aafd563c930bfbfa45e96f525db129",
+    "../../scripts/blender/west-hover/expected.json": "120a162fd89544bc77dbdc2dd6e80bc0db49af7cf785a9ac2b3b2bc520f53498",
+    "../aldersill-crossing/w5a-launch-pinned.glb": "a6ae5c6966816273fc2cc6b6847c9d9389761a3fa18cf7b63e75beb2455fe2ad",
+    "../../project/layouts/w5a-launch-channel-inlay.json": "2337e39859630665aca9583cdebe9a79cd3f92f40edf15de145021e6fc37fd2c",
+    "../../public/assets/wildshard-art/w5a-channel-release-inlays.glb": "91549928d870f206301010e85f05477fee24ab6386ca2d4dcfe7fd6390c844e7",
+    "../../public/assets/wildshard-art/wsc-prop-046-conifer-tree-far.glb": "43362bfe9c1673367c0065eef2eb88759564a69df379feb2f27dc140e9a699a6",
+    "finish.mjs": "c43c49723623f3718629f1687992f4f8b847a41b053505b70ee7e33563e006e1",
+    "scene.mjs": "33118a3ddf1faa0332aeb246e78987bfc5627b8d423714f177756f3a1df2afd7",
+    "asset-proof.json": "649d374e12a80ecfd67582e1177a3db60acf2279e99f57dc2d6cdac2a5094c1c"
+  },
+  "frames": {
+    "approach-desktop": {
+      "viewport": [
+        1320,
+        800
+      ],
+      "view": "approach",
+      "finishEnabled": true,
+      "matchedSurfaceSamples": 3741,
+      "maxSurfaceDelta_m": 0,
+      "unchangedMeshBuffers": 9,
+      "treatedPrimitives": 5,
+      "centerHeight_m": 0.0235,
+      "crestProbe_m": [
+        4.526,
+        4.526
+      ],
+      "inlayOrigin": [
+        -220,
+        0,
+        142.5
+      ],
+      "geometryBounds_m": [
+        26.11,
+        4.5478,
+        45
+      ],
+      "approachChecks": 99,
+      "signClearFromChannelFlat_m": 1.119
+    },
+    "approach-portrait": {
+      "viewport": [
+        402,
+        874
+      ],
+      "view": "approach",
+      "finishEnabled": true,
+      "matchedSurfaceSamples": 3741,
+      "maxSurfaceDelta_m": 0,
+      "unchangedMeshBuffers": 9,
+      "treatedPrimitives": 5,
+      "centerHeight_m": 0.0235,
+      "crestProbe_m": [
+        4.526,
+        4.526
+      ],
+      "inlayOrigin": [
+        -220,
+        0,
+        142.5
+      ],
+      "geometryBounds_m": [
+        26.11,
+        4.5478,
+        45
+      ],
+      "approachChecks": 99,
+      "signClearFromChannelFlat_m": 1.119
+    },
+    "split-desktop": {
+      "viewport": [
+        1320,
+        800
+      ],
+      "view": "split",
+      "finishEnabled": true,
+      "matchedSurfaceSamples": 3741,
+      "maxSurfaceDelta_m": 0,
+      "unchangedMeshBuffers": 9,
+      "treatedPrimitives": 5,
+      "centerHeight_m": 0.0235,
+      "crestProbe_m": [
+        4.526,
+        4.526
+      ],
+      "inlayOrigin": [
+        -220,
+        0,
+        142.5
+      ],
+      "geometryBounds_m": [
+        26.11,
+        4.5478,
+        45
+      ],
+      "approachChecks": 99,
+      "signClearFromChannelFlat_m": 1.119
+    },
+    "split-portrait": {
+      "viewport": [
+        402,
+        874
+      ],
+      "view": "split",
+      "finishEnabled": true,
+      "matchedSurfaceSamples": 3741,
+      "maxSurfaceDelta_m": 0,
+      "unchangedMeshBuffers": 9,
+      "treatedPrimitives": 5,
+      "centerHeight_m": 0.0235,
+      "crestProbe_m": [
+        4.526,
+        4.526
+      ],
+      "inlayOrigin": [
+        -220,
+        0,
+        142.5
+      ],
+      "geometryBounds_m": [
+        26.11,
+        4.5478,
+        45
+      ],
+      "approachChecks": 99,
+      "signClearFromChannelFlat_m": 1.119
+    },
+    "enamel-desktop": {
+      "viewport": [
+        1320,
+        800
+      ],
+      "view": "enamel",
+      "finishEnabled": true,
+      "matchedSurfaceSamples": 3741,
+      "maxSurfaceDelta_m": 0,
+      "unchangedMeshBuffers": 9,
+      "treatedPrimitives": 5,
+      "centerHeight_m": 0.0235,
+      "crestProbe_m": [
+        4.526,
+        4.526
+      ],
+      "inlayOrigin": [
+        -220,
+        0,
+        142.5
+      ],
+      "geometryBounds_m": [
+        26.11,
+        4.5478,
+        45
+      ],
+      "approachChecks": 99,
+      "signClearFromChannelFlat_m": 1.119
+    },
+    "enamel-portrait": {
+      "viewport": [
+        402,
+        874
+      ],
+      "view": "enamel",
+      "finishEnabled": true,
+      "matchedSurfaceSamples": 3741,
+      "maxSurfaceDelta_m": 0,
+      "unchangedMeshBuffers": 9,
+      "treatedPrimitives": 5,
+      "centerHeight_m": 0.0235,
+      "crestProbe_m": [
+        4.526,
+        4.526
+      ],
+      "inlayOrigin": [
+        -220,
+        0,
+        142.5
+      ],
+      "geometryBounds_m": [
+        26.11,
+        4.5478,
+        45
+      ],
+      "approachChecks": 99,
+      "signClearFromChannelFlat_m": 1.119
+    }
+  },
+  "abComparison": {
+    "sameGeometry": true,
+    "differentImage": true,
+    "comparisonFrames": [
+      "old-desktop",
+      "approach-desktop"
+    ]
+  }
+}

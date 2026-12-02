@@ -1,0 +1,16 @@
+{
+  "scope": "Standalone and exact browser reimports; no level transforms, donors or navigation.",
+  "models": [
+    {
+      "file": "wsc-prop-146-hover-channel-board.glb",
+      "size": [
+        2.65,
+        2.2285,
+        0.66
+      ],
+      "triangles": 290,
+      "bytes": 45184,
+      "sha256": "2fc18e9c3bee82a75d3b975e473fd96856eebc0a7ff20e268d36ed9c5c23cd02"
+    }
+  ]
+}
