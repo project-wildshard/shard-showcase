@@ -1,0 +1,470 @@
+{
+  "scope": "W9b Foundry Horizon browser art. Pinned gate parts and roof pose, original band center coordinates; proposed industrial scenes and terrain only.",
+  "pins": {
+    "../../public/assets/wildshard-art/east-gate-central-span.glb": "a0694bf433bcd12e14d0f41334f374f005b9b72a6c36f984a870f6b3ef8a97e3",
+    "../../public/assets/wildshard-art/wsc-module-005-east-gate-tower.glb": "251b2e5913a394c07dce4f4399706fe3a66894e4b150a8ba8a74ec8bb55b09e5",
+    "../../public/assets/wildshard-art/wsc-arch-002-industrial-wall-bay.glb": "24f3a7736d111033d724f0f6244c4d10f757fe3066ea1b8b12d5ef60a5a6f625",
+    "../../public/assets/wildshard-art/wsc-prop-044-lookout-bench.glb": "9109111c13a27c81981839237b9f1880c9e964930f5888e24c1054ac819bfeb1",
+    "../../public/assets/wildshard-art/wsc-prop-054-yard-shed.glb": "fd3f5e9c0964375df9e54cf342fa9707ce2fba4e8d7df763ab258c33c195d291",
+    "../../public/assets/wildshard-art/wsc-prop-041-industrial-tank.glb": "d23b541afae7415a170f00782047fd1761558df7148fd396e2495d7544e5feed",
+    "../../public/assets/wildshard-art/wsc-prop-058-shipping-container.glb": "8bd1c2bca075256315a8bf5a76b5da489b3e42fca0def63d06088031695232af",
+    "../../public/assets/wildshard-art/wsc-prop-046-conifer-tree-far.glb": "43362bfe9c1673367c0065eef2eb88759564a69df379feb2f27dc140e9a699a6",
+    "../../project/layouts/w0a-east-gate-boundary-donors.json": "c592bc1ad84a5c6adf89f6f638e1694960e2696a6c913dd6c575e832a804e91c",
+    "../../project/layouts/w9b-east-gate-vista.json": "80fec1f6717541d3d17f1892fc6e32f74d9bf37e9e06aba245b3e658f8a0b6f4",
+    "../../project/layouts/w9b-east-gate-vista-proof.json": "de0ccbeb5e3c2909241dbe7fe1c912fbcfeedf823a1b1cfb8aaf7c07d37ff98b",
+    "../../scripts/blender/showcase-studies/east_gate_vista.py": "0e78a3d0d0b06a43d531955515e28c50dda5cde78382103cd2c3a48658fb074a",
+    "asset-proof.json": "8506108f2e1ed0c9c8be20c6a26eebae8ef970d89401a907d6be6549fd88bd95"
+  },
+  "frames": {
+    "east-desktop": {
+      "viewport": [
+        1320,
+        800
+      ],
+      "view": "east",
+      "seat": [
+        -8,
+        7.6095452308654785,
+        -4.699999809265137
+      ],
+      "eye": [
+        -7.862112045288086,
+        9.039545059204102,
+        -4.815701484680176
+      ],
+      "bandCenters": {
+        "B1": [
+          65,
+          -65
+        ],
+        "B2": [
+          65,
+          -179.5
+        ],
+        "B3": [
+          179.5,
+          -179.5
+        ],
+        "B4": [
+          179.5,
+          -65
+        ]
+      },
+      "tops": {
+        "B1": 6.43,
+        "B2": 10.825,
+        "B3": 11.96,
+        "B4": 8.71
+      },
+      "centerRays": {
+        "B1": true,
+        "B2": true,
+        "B3": true,
+        "B4": true
+      },
+      "imageUV": {
+        "B1": [
+          0.3399,
+          0.43139
+        ],
+        "B2": [
+          -0.16881,
+          0.38275
+        ],
+        "B3": [
+          0.28686,
+          0.38461
+        ],
+        "B4": [
+          0.66035,
+          0.40137
+        ]
+      },
+      "landmarkMeshRays": {
+        "B1": 15,
+        "B2": 7,
+        "B3": 13,
+        "B4": 20
+      },
+      "padSamples": 20,
+      "seatMin": 7.609155,
+      "seatMax": 7.60996,
+      "spanLower": 6.245
+    },
+    "east-portrait": {
+      "viewport": [
+        402,
+        874
+      ],
+      "view": "east",
+      "seat": [
+        -8,
+        7.6095452308654785,
+        -4.699999809265137
+      ],
+      "eye": [
+        -7.862112045288086,
+        9.039545059204102,
+        -4.815701484680176
+      ],
+      "bandCenters": {
+        "B1": [
+          65,
+          -65
+        ],
+        "B2": [
+          65,
+          -179.5
+        ],
+        "B3": [
+          179.5,
+          -179.5
+        ],
+        "B4": [
+          179.5,
+          -65
+        ]
+      },
+      "tops": {
+        "B1": 6.43,
+        "B2": 10.825,
+        "B3": 11.96,
+        "B4": 8.71
+      },
+      "centerRays": {
+        "B1": true,
+        "B2": true,
+        "B3": true,
+        "B4": true
+      },
+      "imageUV": {
+        "B1": [
+          0.24777,
+          0.40089
+        ],
+        "B2": [
+          -0.55803,
+          0.37917
+        ],
+        "B3": [
+          0.16288,
+          0.38
+        ],
+        "B4": [
+          0.75327,
+          0.38751
+        ]
+      },
+      "landmarkMeshRays": {
+        "B1": 15,
+        "B2": 7,
+        "B3": 13,
+        "B4": 20
+      },
+      "padSamples": 20,
+      "seatMin": 7.609155,
+      "seatMax": 7.60996,
+      "spanLower": 6.245
+    },
+    "north-desktop": {
+      "viewport": [
+        1320,
+        800
+      ],
+      "view": "north",
+      "seat": [
+        -8,
+        7.6095452308654785,
+        -4.699999809265137
+      ],
+      "eye": [
+        -7.862112045288086,
+        9.039545059204102,
+        -4.815701484680176
+      ],
+      "bandCenters": {
+        "B1": [
+          65,
+          -65
+        ],
+        "B2": [
+          65,
+          -179.5
+        ],
+        "B3": [
+          179.5,
+          -179.5
+        ],
+        "B4": [
+          179.5,
+          -65
+        ]
+      },
+      "tops": {
+        "B1": 6.43,
+        "B2": 10.825,
+        "B3": 11.96,
+        "B4": 8.71
+      },
+      "centerRays": {
+        "B1": true,
+        "B2": true,
+        "B3": true,
+        "B4": true
+      },
+      "imageUV": {
+        "B1": [
+          0.73299,
+          0.43198
+        ],
+        "B2": [
+          0.31966,
+          0.38645
+        ],
+        "B3": [
+          0.68035,
+          0.38475
+        ],
+        "B4": [
+          1.13746,
+          0.40144
+        ]
+      },
+      "landmarkMeshRays": {
+        "B1": 15,
+        "B2": 7,
+        "B3": 13,
+        "B4": 20
+      },
+      "padSamples": 20,
+      "seatMin": 7.609155,
+      "seatMax": 7.60996,
+      "spanLower": 6.245
+    },
+    "north-portrait": {
+      "viewport": [
+        402,
+        874
+      ],
+      "view": "north",
+      "seat": [
+        -8,
+        7.6095452308654785,
+        -4.699999809265137
+      ],
+      "eye": [
+        -7.862112045288086,
+        9.039545059204102,
+        -4.815701484680176
+      ],
+      "bandCenters": {
+        "B1": [
+          65,
+          -65
+        ],
+        "B2": [
+          65,
+          -179.5
+        ],
+        "B3": [
+          179.5,
+          -179.5
+        ],
+        "B4": [
+          179.5,
+          -65
+        ]
+      },
+      "tops": {
+        "B1": 6.43,
+        "B2": 10.825,
+        "B3": 11.96,
+        "B4": 8.71
+      },
+      "centerRays": {
+        "B1": true,
+        "B2": true,
+        "B3": true,
+        "B4": true
+      },
+      "imageUV": {
+        "B1": [
+          0.86705,
+          0.40115
+        ],
+        "B2": [
+          0.2148,
+          0.38083
+        ],
+        "B3": [
+          0.78526,
+          0.38007
+        ],
+        "B4": [
+          1.50684,
+          0.38754
+        ]
+      },
+      "landmarkMeshRays": {
+        "B1": 15,
+        "B2": 7,
+        "B3": 13,
+        "B4": 20
+      },
+      "padSamples": 20,
+      "seatMin": 7.609155,
+      "seatMax": 7.60996,
+      "spanLower": 6.245
+    },
+    "works-desktop": {
+      "viewport": [
+        1320,
+        800
+      ],
+      "view": "works",
+      "seat": [
+        -8,
+        7.6095452308654785,
+        -4.699999809265137
+      ],
+      "eye": [
+        -7.862112045288086,
+        9.039545059204102,
+        -4.815701484680176
+      ],
+      "bandCenters": {
+        "B1": [
+          65,
+          -65
+        ],
+        "B2": [
+          65,
+          -179.5
+        ],
+        "B3": [
+          179.5,
+          -179.5
+        ],
+        "B4": [
+          179.5,
+          -65
+        ]
+      },
+      "tops": {
+        "B1": 6.43,
+        "B2": 10.825,
+        "B3": 11.96,
+        "B4": 8.71
+      },
+      "centerRays": {
+        "B1": true,
+        "B2": true,
+        "B3": true,
+        "B4": true
+      },
+      "imageUV": {
+        "B1": [
+          -0.13375,
+          0.2577
+        ],
+        "B2": [
+          0.43499,
+          0.19555
+        ],
+        "B3": [
+          0.95346,
+          0.19452
+        ],
+        "B4": [
+          0.50684,
+          0.34384
+        ]
+      },
+      "landmarkMeshRays": {
+        "B1": 15,
+        "B2": 7,
+        "B3": 13,
+        "B4": 20
+      },
+      "padSamples": 20,
+      "seatMin": 7.609155,
+      "seatMax": 7.60996,
+      "spanLower": 6.245
+    },
+    "works-portrait": {
+      "viewport": [
+        402,
+        874
+      ],
+      "view": "works",
+      "seat": [
+        -8,
+        7.6095452308654785,
+        -4.699999809265137
+      ],
+      "eye": [
+        -7.862112045288086,
+        9.039545059204102,
+        -4.815701484680176
+      ],
+      "bandCenters": {
+        "B1": [
+          65,
+          -65
+        ],
+        "B2": [
+          65,
+          -179.5
+        ],
+        "B3": [
+          179.5,
+          -179.5
+        ],
+        "B4": [
+          179.5,
+          -65
+        ]
+      },
+      "tops": {
+        "B1": 6.43,
+        "B2": 10.825,
+        "B3": 11.96,
+        "B4": 8.71
+      },
+      "centerRays": {
+        "B1": true,
+        "B2": true,
+        "B3": true,
+        "B4": true
+      },
+      "imageUV": {
+        "B1": [
+          -1.72664,
+          0.33901
+        ],
+        "B2": [
+          0.1122,
+          0.29591
+        ],
+        "B3": [
+          1.57442,
+          0.28757
+        ],
+        "B4": [
+          0.51898,
+          0.35881
+        ]
+      },
+      "landmarkMeshRays": {
+        "B1": 15,
+        "B2": 7,
+        "B3": 13,
+        "B4": 20
+      },
+      "padSamples": 20,
+      "seatMin": 7.609155,
+      "seatMax": 7.60996,
+      "spanLower": 6.245
+    }
+  }
+}
