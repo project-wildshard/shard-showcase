@@ -1,0 +1,27 @@
+{
+  "scope": "Standalone and exact browser reimports; no level transforms, donors or navigation.",
+  "models": [
+    {
+      "file": "wsc-module-086-aldersill-footbridge.glb",
+      "size": [
+        6.74777,
+        2.88028,
+        15.19526
+      ],
+      "triangles": 12272,
+      "bytes": 930364,
+      "sha256": "9b8a59e940546f4dc19b5362f9b7c039ff52b6eec39edd4ab86a71a7fedfb2b6"
+    },
+    {
+      "file": "wsc-prop-141-hover-park-milepost.glb",
+      "size": [
+        1.09865,
+        2.98275,
+        0.7055
+      ],
+      "triangles": 1050,
+      "bytes": 146032,
+      "sha256": "7e175f73546e55c89f6931d09a28c6f078d38be9421abf4ca31bfbee08367e9e"
+    }
+  ]
+}
