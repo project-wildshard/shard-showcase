@@ -14,8 +14,9 @@ const poses={
  deck:portrait?[[-176.8,3.48,75.9],[-182.05,2.81,98.1],62]:[[-174.9,3.75,74.46],[-182.75,2.45,98.2],46],
  park:portrait?[[-183.1,2.35,105.2],[-184.8,1.8,114.8],58]:[[-178.2,2.35,105.8],[-188.65,1.85,114.1],53]
 };
-const [eye,target,fov]=poses[view];const camera=new T.PerspectiveCamera(fov,innerWidth/innerHeight,.095,368);
-camera.position.set(...eye);camera.lookAt(...target);
+const initialPose=poses[view];
+const camera=new T.PerspectiveCamera(initialPose[2],innerWidth/innerHeight,.095,368);
+camera.position.set(...initialPose[0]);camera.lookAt(...initialPose[1]);
 const renderer=new T.WebGLRenderer({antialias:true,preserveDrawingBuffer:true});
 renderer.setSize(innerWidth,innerHeight);renderer.toneMapping=T.ACESFilmicToneMapping;renderer.toneMappingExposure=1.13;
 renderer.shadowMap.enabled=true;renderer.shadowMap.type=T.PCFShadowMap;
@@ -43,7 +44,7 @@ const sky=new T.Mesh(new T.SphereGeometry(339,38,18),new T.ShaderMaterial({side:
  #include <tonemapping_fragment>
  #include <colorspace_fragment>
  }`}));
-sky.position.set(eye[0],0,eye[2]);sky.renderOrder=-100;scene.add(sky);
+sky.position.set(initialPose[0][0],0,initialPose[0][2]);sky.renderOrder=-100;scene.add(sky);
 
 const worldPath=[...Array.from({length:115},(_,i)=>at(0,i/114).p),...Array.from({length:70},(_,i)=>north.clone().lerp(south,i/69)),...Array.from({length:136},(_,i)=>at(1,i/135).p)];
 for(let i=0;i<=34;i++)worldPath.push(W(station(.69+i/34*.31).p));
@@ -149,12 +150,13 @@ function plus(o,x,y,z,a=0,k=1,shadow=true){
  scene.add(o);o.updateMatrixWorld(true);return o;
 }
 const e='../../public/assets/wildshard-art/';
+const here=new URL('./',import.meta.url);
 const old='../aldersill-way/';
 const f=val=>+val.toFixed(5);
-async function main(){
+export async function mountCrossing(extend){
  const [park,oldTrail,b,m,o,p,atlas]=await Promise.all([
-  load('./w5a-launch-pinned.glb'),load(old+'wsc-module-085-aldersill-trail.glb'),load('./wsc-module-086-aldersill-footbridge.glb'),
-  load('./wsc-prop-141-hover-park-milepost.glb'),load(e+'wsc-prop-012-deciduous-tree-far.glb'),
+  load(new URL('w5a-launch-pinned.glb',here).href),load(old+'wsc-module-085-aldersill-trail.glb'),load(new URL('wsc-module-086-aldersill-footbridge.glb',here).href),
+  load(new URL('wsc-prop-141-hover-park-milepost.glb',here).href),load(e+'wsc-prop-012-deciduous-tree-far.glb'),
   load(e+'wsc-prop-046-conifer-tree-far.glb'),
   fetch('../../project/layouts/wsc-scene-009-round5-atlas.json').then(r=>r.json())
  ]);
@@ -218,6 +220,7 @@ async function main(){
    routeLength_m:f([0,1].reduce((sum,which)=>sum+Array.from({length:180},(_,i)=>at(which,i/180).p.distanceTo(at(which,(i+1)/180).p)).reduce((s,v)=>s+v,0),span)),
    archivedLaunchBounds:new T.Box3().setFromObject(park,true).getSize(V(0,0,0)).toArray()};
  if(proof.floorHits!==proof.sampleCount||proof.seamHits!==63||proof.maxSeamLip_mm>18||!proof.lastInsidePark||Math.abs(proof.archivedLaunchBounds[2]-45)>.28)throw Error(JSON.stringify(proof));
+ if(extend)await extend({scene,camera,renderer,grade,creek,waterY,view,portrait,sun,back,sky,plus,bridge,at,north,south,across,proof});
  renderer.render(scene,camera);window.crossingProof=()=>proof;document.documentElement.dataset.ready='true';
 }
-main().catch(e=>{document.querySelector('#error').textContent=e.stack;console.error(e);});
+if(!document.documentElement.hasAttribute('data-crossing-manual'))mountCrossing().catch(e=>{document.querySelector('#error').textContent=e.stack;console.error(e);});
