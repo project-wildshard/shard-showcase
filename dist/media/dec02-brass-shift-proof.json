@@ -1,0 +1,104 @@
+{
+  "source": {
+    "origin": [
+      198,
+      0,
+      186
+    ],
+    "donor": "g3-titan-lane-junction.glb",
+    "sha256": "d8d061f6f206b886971c245e97b0d5692a21daba339011fa7fc5791c8c75de62"
+  },
+  "scope": "Static art addition preserving the exact reimported donor; no native movement, gate or encounter change.",
+  "floorSamples": 537,
+  "sweeps": 792,
+  "maximumOriginalStep": 0.05000000074505806,
+  "mount": [
+    [
+      -6.85,
+      4.000000074505806,
+      -4
+    ],
+    [
+      -6.85,
+      4.000000074505806,
+      4
+    ],
+    [
+      -4.5,
+      4.000000074505806,
+      -4
+    ],
+    [
+      -4.5,
+      4.000000074505806,
+      4
+    ],
+    [
+      -2.15,
+      4.000000074505806,
+      -4
+    ],
+    [
+      -2.15,
+      4.000000074505806,
+      4
+    ]
+  ],
+  "clockUnderside": 4.16599995136261,
+  "canopyPivot": [
+    -4.5,
+    4,
+    0
+  ],
+  "clockPivot": [
+    -7.33,
+    5.19,
+    0
+  ],
+  "legacyWidth": 7.2,
+  "assets": [
+    {
+      "filename": "wsc-module-096-brass-shift-canopy.glb",
+      "bytes": 449004,
+      "triangles": 8776,
+      "meshes": 10,
+      "min": [
+        -2.995422124862671,
+        -1.788139358804841e-10,
+        -4.701658248901367
+      ],
+      "max": [
+        2.995422124862671,
+        2.539978265762329,
+        4.701658248901367
+      ],
+      "sha256": "ec31419367054c1744cc90e21e6db488ddbac64383fbbefe826a5cfaaff786f2"
+    },
+    {
+      "filename": "wsc-prop-155-shift-clock.glb",
+      "bytes": 199444,
+      "triangles": 5568,
+      "meshes": 9,
+      "min": [
+        -0.27250000834465027,
+        -1.0240000486373901,
+        -1.0240000486373901
+      ],
+      "max": [
+        0.2750000059604645,
+        1.184999942779541,
+        1.0240000486373901
+      ],
+      "sha256": "81750bf51c48e1d4538723d38e118d40afca8c952ec14d1483ea814ee3208609"
+    }
+  ],
+  "reviewViews": [
+    "approach-desktop",
+    "clock-desktop",
+    "junction-desktop",
+    "before-desktop",
+    "approach-portrait",
+    "clock-portrait",
+    "junction-portrait"
+  ]
+}

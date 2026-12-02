@@ -1,0 +1,39 @@
+{
+  "coordinateSystem": "glTF Y-up, metres; local base or clock centre; fitted positions in proof",
+  "assets": [
+    {
+      "filename": "wsc-module-096-brass-shift-canopy.glb",
+      "bytes": 449004,
+      "triangles": 8776,
+      "meshes": 10,
+      "min": [
+        -2.995422124862671,
+        -1.788139358804841e-10,
+        -4.701658248901367
+      ],
+      "max": [
+        2.995422124862671,
+        2.539978265762329,
+        4.701658248901367
+      ],
+      "sha256": "ec31419367054c1744cc90e21e6db488ddbac64383fbbefe826a5cfaaff786f2"
+    },
+    {
+      "filename": "wsc-prop-155-shift-clock.glb",
+      "bytes": 199444,
+      "triangles": 5568,
+      "meshes": 9,
+      "min": [
+        -0.27250000834465027,
+        -1.0240000486373901,
+        -1.0240000486373901
+      ],
+      "max": [
+        0.2750000059604645,
+        1.184999942779541,
+        1.0240000486373901
+      ],
+      "sha256": "81750bf51c48e1d4538723d38e118d40afca8c952ec14d1483ea814ee3208609"
+    }
+  ]
+}
