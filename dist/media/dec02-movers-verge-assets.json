@@ -1,0 +1,39 @@
+{
+  "coordinateSystem": "glTF Y-up, metres; local base; fitted positions in proof",
+  "assets": [
+    {
+      "filename": "wsc-module-097-movers-verge.glb",
+      "bytes": 1482324,
+      "triangles": 19776,
+      "meshes": 13,
+      "min": [
+        -3.210505247116089,
+        -0.02877473644912243,
+        -1.6062203645706177
+      ],
+      "max": [
+        3.232529640197754,
+        0.8668044805526733,
+        1.5954275131225586
+      ],
+      "sha256": "e274a721a80676f8d4ba1d084dc95f2b6cd19007cc941b22aff5b0937380858c"
+    },
+    {
+      "filename": "wsc-prop-156-course-calibrator.glb",
+      "bytes": 160648,
+      "triangles": 5208,
+      "meshes": 6,
+      "min": [
+        -0.6580043435096741,
+        1.6689301052252858e-09,
+        -0.525061845779419
+      ],
+      "max": [
+        0.659484326839447,
+        2.127082586288452,
+        0.5248816609382629
+      ],
+      "sha256": "5990673b55a6ec8004067436620b9af6e26efad1c60975fa71dfdbc1ba2194c0"
+    }
+  ]
+}

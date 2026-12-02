@@ -1,0 +1,83 @@
+{
+  "scope": "Static art fit study. Exact legacy start pad and board GLBs at archived XY locations and orientations; terrain, fence and distant trees are reference-based staging, not the full course. No runtime timing, collision, station, or deployment change.",
+  "origin": [
+    -74,
+    0,
+    -90
+  ],
+  "board": [
+    -66,
+    0,
+    -96
+  ],
+  "legacyAnchorSeparation": 10,
+  "padRadius": 3,
+  "launchAxis": [
+    -0.6097107608496923,
+    0,
+    -0.7926239891046
+  ],
+  "sources": {
+    "w6d-movers-start-pad.glb": "8407a0ba51d66b9395183902559bfd05f2a2a3da17bafbaec355229346b4b806",
+    "w6d-movers-record-board.glb": "b2f95b7f313e8be33e50898e5f2a739e2a5b8beed4fdaf04e37b01c6f5191097"
+  },
+  "floorSamples": 605,
+  "clearanceSweeps": 357,
+  "sightlineSamples": 9,
+  "minPadEdgeToVergeBounds": 2.669494752883912,
+  "vergeLocalPosition": [
+    8.88,
+    0,
+    1.04
+  ],
+  "instrumentLocalPosition": [
+    9.01,
+    0.07,
+    1.22
+  ],
+  "assets": [
+    {
+      "filename": "wsc-module-097-movers-verge.glb",
+      "bytes": 1482324,
+      "triangles": 19776,
+      "meshes": 13,
+      "min": [
+        -3.210505247116089,
+        -0.02877473644912243,
+        -1.6062203645706177
+      ],
+      "max": [
+        3.232529640197754,
+        0.8668044805526733,
+        1.5954275131225586
+      ],
+      "sha256": "e274a721a80676f8d4ba1d084dc95f2b6cd19007cc941b22aff5b0937380858c"
+    },
+    {
+      "filename": "wsc-prop-156-course-calibrator.glb",
+      "bytes": 160648,
+      "triangles": 5208,
+      "meshes": 6,
+      "min": [
+        -0.6580043435096741,
+        1.6689301052252858e-9,
+        -0.525061845779419
+      ],
+      "max": [
+        0.659484326839447,
+        2.127082586288452,
+        0.5248816609382629
+      ],
+      "sha256": "5990673b55a6ec8004067436620b9af6e26efad1c60975fa71dfdbc1ba2194c0"
+    }
+  ],
+  "reviewViews": [
+    "approach-desktop",
+    "gimbal-desktop",
+    "layout-desktop",
+    "before-desktop",
+    "approach-portrait",
+    "gimbal-portrait",
+    "layout-portrait"
+  ]
+}
