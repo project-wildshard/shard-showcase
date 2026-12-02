@@ -29,3 +29,13 @@ node demos/rock-lookout/capture.mjs \
 the cliff from outside. Both views are rendered at desktop and portrait
 widths. The trail's 123 sampled rock-surface ray hits are not a native
 collision test or a check of every prop's clearance.
+
+### Windward Shelf foliage study
+
+Use `?windward&view=path`, `vista`, or `sprays` for the W9b overlay.
+Six golden gorse clumps and nine copperhead fescue clumps are placed on
+the existing shelf. Their swept branch and folded blade meshes are
+editable in `windward.mjs`; the two standalone GLBs use the root at ground
+height. The existing shelf, bench and terrain are unmodified. Rebuild
+with `bake-windward.mjs` and run `capture-windward.mjs URL OUTPUT_DIR`.
+No native collision, procedural world generation, or physical device test.

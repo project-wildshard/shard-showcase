@@ -48,12 +48,12 @@ function resize(){
   r.setSize(w,h);
   if(view==='sprays'){
     camera.fov=phone?53:41;
-    camera.position.set(phone?-9.85:-10.0,phone?17.12:17.18,phone?5.88:6.14);
-    camera.lookAt(-8.02,16.16,trailZ(-8.02)+2.61);
+    camera.position.set(phone?-9.75:-10.0,phone?17.16:17.18,phone?6.60:6.14);
+    camera.lookAt(phone?-7.58:-8.02,phone?16.53:16.46,trailZ(-8.02)+2.61);
   }else if(view==='path'){
     camera.fov=phone?62:48;
     camera.position.set(-12.83,17.36,trailZ(-12.83)+.40);
-    camera.lookAt(-2.40,16.93,trailZ(-2.40)+.33);
+    camera.lookAt(-2.40,phone?16.81:16.93,trailZ(-2.40)+(phone?2.25:.33));
   }else if(view==='vista'){
     camera.position.set(phone?-9.3:-10.5,phone?18.63:18.81,phone?1.95:3.14);
     camera.lookAt(phone?24:32,phone?13.7:13.4,-5.5);
@@ -160,7 +160,7 @@ try{
     bulk('w9b-lookout-bearberry-far',foliage),
     bulk('town-gate-merchant-house',houses),
   ]);
-  const overlay=windward?dressShelf({scene,shelf}):null;
+  const overlay=windward||options.has('measure')?dressShelf({scene,shelf,enabled:windward}):null;
   // Draw the far town through the gap between trees. No collision or FINDS pickup.
   function frame(){ r.render(scene,camera); }
   frame();addEventListener('resize',frame);

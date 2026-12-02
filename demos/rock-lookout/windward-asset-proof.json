@@ -1,0 +1,27 @@
+{
+  "scope": "Standalone and exact browser reimports; no level transforms, donors or navigation.",
+  "models": [
+    {
+      "file": "wsc-prop-148-windward-gorse.glb",
+      "size": [
+        1.1245,
+        0.92596,
+        1.13264
+      ],
+      "triangles": 19380,
+      "bytes": 753668,
+      "sha256": "e4fac3d7c317114c3743836e138ffa1f0621a1fc315cb847d4e2e1d1c99f101b"
+    },
+    {
+      "file": "wsc-prop-149-copperhead-fescue.glb",
+      "size": [
+        0.66809,
+        0.85524,
+        0.69853
+      ],
+      "triangles": 3464,
+      "bytes": 144680,
+      "sha256": "123a7fb3999529e18b6f3b55947fc2a5ebf319c8ca1b11b21a517413d41ce977"
+    }
+  ]
+}

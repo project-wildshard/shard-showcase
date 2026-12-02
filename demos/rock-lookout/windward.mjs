@@ -2,7 +2,6 @@ import * as T from 'three';
 import {mergeGeometries,mergeVertices} from 'three/addons/utils/BufferGeometryUtils.js';
 import {seed,trailZ,site} from './rock.mjs';
 
-const clamp=T.MathUtils.clamp;
 const point=(x,y,z)=>new T.Vector3(x,y,z);
 function make(name){
  const batches={stem:[],leaf:[],petal:[],grain:[]};
@@ -61,6 +60,15 @@ export function windGorse(){
   const p=point(Math.cos(a)*r+.23,.45+seed(j*81)*.35,Math.sin(a)*r);
   m.branch(foot,k,.018,.013,j%3?'#62543a':'#514938');
   m.branch(k,p,.013,.005,'#675d3e');
+  for(let n=0;n<4;n++){
+   const stem=foot.clone().lerp(k,.28+n*.15),q=a+.87*(n%2?1:-1);
+   const end=stem.clone().add(point(Math.cos(q)*.124+.031,.125,Math.sin(q)*.127));
+   m.branch(stem,end,.0048,.0018,'#717b49');
+   for(let c=0;c<3;c++){
+    const u=stem.clone().lerp(end,.25+c*.29),rad=q+(c%2?1:-1)*1.1;
+    m.blade('leaf',u,u.clone().add(point(Math.cos(rad)*.078,.059,Math.sin(rad)*.078)),.011,greens[(n+j+c)%greens.length]);
+   }
+  }
   for(let n=0;n<9;n++){
    const s=k.clone().lerp(p,.095+n*.099),q=a+n*1.79;
    const b=s.clone().add(point(Math.cos(q)*.10+.033,.11,Math.sin(q)*.10));
@@ -106,19 +114,19 @@ export const posePlan=[
  [-5.6,1,3.40,.93],[-4.1,1,2.81,1.02],[-2.6,-1,2.71,.68],[-.79,1,2.82,.89]
 ];
 // Check actual rendered top triangles under each foot, and keep the complete bounds outside the trail.
-export function dressShelf({scene,shelf}){
+export function dressShelf({scene,shelf,enabled=true}){
  const V=point,ray=new T.Raycaster(),down=V(0,-1,0),rayFrom=V(0,0,0);
  const ground=(x,z)=>{ray.set(rayFrom.set(x,23,z),down);ray.far=14;return ray.intersectObject(shelf.children[0],false)[0]?.point.y??null};
- const sets=[windGorse(),windGrass()],group=new T.Group(),placements=[];
+ const sets=enabled?[windGorse(),windGrass()]:[],group=new T.Group(),placements=[];
  const footspace=(p)=>Math.abs(p.z-trailZ(p.x))-site.footHalf;
- for(const [i,[x,side,offset,k]] of posePlan.entries()){
+ for(const [i,[x,side,offset,k]] of (enabled?posePlan:[]).entries()){
   const z=trailZ(x)+side*offset,y=ground(x,z);if(y===null)throw Error('Unsupported placement '+i);
   const o=sets[+(i>=6)].clone(true);
   o.position.set(x,y-.011,z);o.scale.setScalar(k);o.rotation.y=(seed(i*123)-.5)*.57;
   group.add(o);o.updateMatrixWorld(true);
   const b=new T.Box3().setFromObject(o,true);
-  let gap=Infinity;for(let c=0;c<=32;c++)for(const z of [b.min.z,b.max.z]){
-   const x=T.MathUtils.lerp(b.min.x,b.max.x,c/32);
+  let gap=Infinity;for(let c=0;c<=32;c++){
+   const x=T.MathUtils.lerp(b.min.x,b.max.x,c/32),z=T.MathUtils.clamp(trailZ(x),b.min.z,b.max.z);
    gap=Math.min(gap,footspace({x,z}));
   }
   placements.push({asset:i<6?'gorse':'fescue',x,z,y,gap:+gap.toFixed(5)});
