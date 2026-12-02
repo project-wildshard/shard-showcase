@@ -1,0 +1,16 @@
+{
+  "scope": "Standalone and exact browser reimports; no level transforms, donors or navigation.",
+  "models": [
+    {
+      "file": "wsc-prop-144-alder-flag-iris.glb",
+      "size": [
+        1.66122,
+        1.439,
+        1.47721
+      ],
+      "triangles": 4956,
+      "bytes": 141016,
+      "sha256": "447b718930cfa2fbfee35632f6190bf06b8cd6cd61c674e6e11f3eca122e1ee9"
+    }
+  ]
+}

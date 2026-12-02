@@ -1,0 +1,132 @@
+{
+  "scope": "Aldersill First Light, browser atmosphere and bank dressing over the original Aldersill Crossing art scene; no native traversal, iPhone or gameplay claims.",
+  "pins": {
+    "../aldersill-crossing/w5a-launch-pinned.glb": "a6ae5c6966816273fc2cc6b6847c9d9389761a3fa18cf7b63e75beb2455fe2ad",
+    "../aldersill-crossing/wsc-module-086-aldersill-footbridge.glb": "9b8a59e940546f4dc19b5362f9b7c039ff52b6eec39edd4ab86a71a7fedfb2b6",
+    "../aldersill-crossing/wsc-prop-141-hover-park-milepost.glb": "7e175f73546e55c89f6931d09a28c6f078d38be9421abf4ca31bfbee08367e9e",
+    "../aldersill-crossing/scene-proof.json": "2eec368a4ea6f8fe7e01faadde621a40a46c26ec01c69c5a8b0efd99470bd661",
+    "../aldersill-crossing/hover-parity.json": "f15721fee04b30c54c4144e454ee5520b0ef5ea2b6c40726bef7b8cfc8390fe7",
+    "../aldersill-way/wsc-module-085-aldersill-trail.glb": "4dad5e36928767367486241bcb3fbeae4dfa754de28179cfe5def827ecb5c4af",
+    "effects.mjs": "c5f3882cb8f80a0e23e9119dcbd36ac6f4cafedd6906f869f783e53fafc3be21",
+    "asset-proof.json": "d55bd5ca29f9d7db9aaa00bdc707c82d12cac697ed3aa89177299e367784d7ef"
+  },
+  "frames": {
+    "stream-desktop": {
+      "viewport": [
+        1320,
+        800
+      ],
+      "view": "stream",
+      "irisClumps": 32,
+      "nearestCanopyToSampledPath_m": 2.752,
+      "plantClearanceRays": 360,
+      "mistLayers": 6,
+      "seedMotes": 100,
+      "sampledTime_s": 1.56,
+      "frozen": true,
+      "reducedMotion": false,
+      "priorSupportHits": 1890,
+      "priorSeamHits": 63,
+      "priorMaxSeamLip_mm": 0.50854
+    },
+    "stream-portrait": {
+      "viewport": [
+        402,
+        874
+      ],
+      "view": "stream",
+      "irisClumps": 32,
+      "nearestCanopyToSampledPath_m": 2.752,
+      "plantClearanceRays": 360,
+      "mistLayers": 6,
+      "seedMotes": 100,
+      "sampledTime_s": 1.56,
+      "frozen": true,
+      "reducedMotion": false,
+      "priorSupportHits": 1890,
+      "priorSeamHits": 63,
+      "priorMaxSeamLip_mm": 0.50854
+    },
+    "deck-desktop": {
+      "viewport": [
+        1320,
+        800
+      ],
+      "view": "deck",
+      "irisClumps": 32,
+      "nearestCanopyToSampledPath_m": 2.752,
+      "plantClearanceRays": 360,
+      "mistLayers": 6,
+      "seedMotes": 100,
+      "sampledTime_s": 1.56,
+      "frozen": true,
+      "reducedMotion": false,
+      "priorSupportHits": 1890,
+      "priorSeamHits": 63,
+      "priorMaxSeamLip_mm": 0.50854
+    },
+    "deck-portrait": {
+      "viewport": [
+        402,
+        874
+      ],
+      "view": "deck",
+      "irisClumps": 32,
+      "nearestCanopyToSampledPath_m": 2.752,
+      "plantClearanceRays": 360,
+      "mistLayers": 6,
+      "seedMotes": 100,
+      "sampledTime_s": 1.56,
+      "frozen": true,
+      "reducedMotion": false,
+      "priorSupportHits": 1890,
+      "priorSeamHits": 63,
+      "priorMaxSeamLip_mm": 0.50854
+    },
+    "park-desktop": {
+      "viewport": [
+        1320,
+        800
+      ],
+      "view": "park",
+      "irisClumps": 32,
+      "nearestCanopyToSampledPath_m": 2.752,
+      "plantClearanceRays": 360,
+      "mistLayers": 6,
+      "seedMotes": 100,
+      "sampledTime_s": 1.56,
+      "frozen": true,
+      "reducedMotion": false,
+      "priorSupportHits": 1890,
+      "priorSeamHits": 63,
+      "priorMaxSeamLip_mm": 0.50854
+    },
+    "park-portrait": {
+      "viewport": [
+        402,
+        874
+      ],
+      "view": "park",
+      "irisClumps": 32,
+      "nearestCanopyToSampledPath_m": 2.752,
+      "plantClearanceRays": 360,
+      "mistLayers": 6,
+      "seedMotes": 100,
+      "sampledTime_s": 1.56,
+      "frozen": true,
+      "reducedMotion": false,
+      "priorSupportHits": 1890,
+      "priorSeamHits": 63,
+      "priorMaxSeamLip_mm": 0.50854
+    }
+  },
+  "motion": {
+    "firstTime_s": 1.56,
+    "secondTime_s": 5.2,
+    "framesDifferWithTime": true,
+    "repeatedFrameIsExact": true,
+    "activeClockAdvances": true,
+    "reducedMotionKeepsTimeFixed": true
+  },
+  "unchangedOriginalEntrypoint": true
+}
