@@ -201,3 +201,12 @@ Jake found the room brief "ridiculously huge" and asked for at most
 numbers that set a bar, and what done means. The per-item Checks, score
 tables and flavour stay in `BRIEF.md` as the record; ZR11 scores the
 room on the rubric either way.
+
+## Short briefs in the rooms
+
+A subagent cut the other seven briefs to Nalati's shape (396 to 410 by
+wc), merging or dropping some fix-first items to fit. Signal Dunes has
+no ending card yet, so its done line says the last main-quest step.
+`review_copy.py` now handles every review's header shape. All eight
+rooms hold `docs/REVIEW-R1.md` and `docs/BORROW-R1.md`, uncommitted.
+Cratefall is being re-reviewed at `5b8326f` first.

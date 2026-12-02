@@ -10,9 +10,9 @@
 > and brief (Brasscap). The board
 > (https://claude.ai/artifact/AVcxtEdv2KaU95gMEZ8VYD) holds 13 zones,
 > the catalogue and all nine briefs. Cratefall's review is in its room
-> (`docs/REVIEW-R1.md`, `7b216f4`). Open: ZR9 is held on Jake
-> (2026-12-01, question tool: Hold; *"I will read the briefs first"*),
-> then ZR11 after his Fable runs.
+> (`docs/REVIEW-R1.md`, `7b216f4`). Open: ZR9 (all but Cratefall placed, uncommitted, 2026-12-02;
+> Nalati goes first), Cratefall's round-2 review, then ZR11 after
+> each Fable run.
 > Ask: A28.
 
 Saga: [cleanroom saga](2026-11-26-opus-cleanroom-saga-master-PLAN.md),
@@ -174,6 +174,13 @@ merged `REVIEW.md`; briefs as `support/zone-review/briefs/<room>-r1/`
   that"*): its review went in as `docs/REVIEW-R1.md`, committed and
   pushed (`7b216f4`), scrubbed to the standalone rule (no evidence
   key, decision ids or calibration section pointing back here).
+  2026-12-02: Jake found the long briefs "ridiculously huge" and asked
+  for at most 400 words for a Fable 5.2 builder. Each room now gets
+  `briefs/<room>-r1/ROOM.md` as `docs/BORROW-R1.md` and a scrubbed
+  review (`board/review_copy.py`) as `docs/REVIEW-R1.md`, both
+  uncommitted in the MacBook checkouts of the eight rooms other than
+  Cratefall. Cratefall moved 382 commits past its review, so it gets
+  a round-2 review (`cleanroom-cratefall-r2/`, at `5b8326f`) first.
 - [x] **ZR10 The board.** One artifact: a 12-zone by 56-criteria
   heatmap, each cell opening its strength, weakness and evidence; the
   catalogue; links to the briefs. Done when it is published and
