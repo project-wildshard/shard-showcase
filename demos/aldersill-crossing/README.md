@@ -1,0 +1,4 @@
+# Aldersill Crossing · north approach to Hover Park
+Art-only extension from the exact Aldersill Way endpoint to the documented north zone boundary of Hover Park. This is not a survey, native walking route, six-gate result or new gameplay. The creek, bridge, wayfinding and route are original staging. The 45 m W5a walls and launch channel are extracted without moving the archive meshes: rebuild scripts/blender/west-hover/build.py, take its parity.json, and run extract.py against hover-park-editable.blend in Blender. Only the small extract is shipped.
+
+Serve the repository root with /__brasswick_deps__/ pointing to the pinned Three installation. Use bake.mjs to export and reimport the two editable assets authored in kit.mjs; use capture.mjs for standalone Chromium desktop and portrait validation. The bridge deck datum is local y=0 and local +z is the walking direction.
