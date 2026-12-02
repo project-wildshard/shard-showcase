@@ -219,3 +219,6 @@ commit, by the same process. Both lanes scored `5b8326f` blind (Opus
 UI (+0.60) and MMO (+0.33) rose; graphics fell 0.50 on plain interiors,
 walls in the camera and photo faces on low-poly bodies. The merger
 reproduced the gauntlet door snag at the court II to III pier.
+
+The board shows Cratefall R2 as its own row beside R1 (14 rows); the
+catalogue still counts Cratefall once, from R1.

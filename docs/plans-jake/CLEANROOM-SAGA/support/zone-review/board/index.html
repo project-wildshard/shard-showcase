@@ -64,7 +64,7 @@ tr.overall td{border-bottom:2px solid var(--ink)}
 <section class="band">
 <div class="wrap">
 <div class="tab">Zone review · round 0</div>
-<h1 id="headline">Thirteen zones scored on 56 criteria</h1>
+<h1 id="headline">Thirteen zones scored on 56 criteria, and Cratefall rescored</h1>
 <p class="lede" id="lede">Each zone was reviewed twice, blind, by an Opus 5.5 and a Codex GPT 6.2 sol, and the two reviews were merged by a third Opus. Scores are out of 10; the round-1 floor is 7.</p>
 <div class="figs" id="figs"></div>
 <div class="notes">
@@ -114,7 +114,7 @@ const ink=v=>v==null?'':((v<2.5||v>=8.5)?'#fff':'#121212');
 const avg=a=>{const n=a.filter(x=>x!=null);return n.length?n.reduce((s,x)=>s+x,0)/n.length:null};
 const f1=v=>v==null?'?':(Math.round(v*10)/10).toFixed(1);
 const short=t=>String(t).split(/[:;(]/)[0];
-const label=z=>{const n={cratefall:'Cratefall','signal-dunes':'Signal Dunes',nalati:'Nalati','sky-reach':'Sky Reach',driftwood:'Driftwood','pine-hollow':'Pine Hollow','nine-dragon':'Nine Dragon',mossgate:'Mossgate',brasscap:'Brasscap'};const slug=z.folder.replace(/^(cleanroom|wildshard)-/,'');return n[slug]||z.zone||slug};
+const label=z=>{const n={cratefall:'Cratefall R1','cratefall-r2':'Cratefall R2','signal-dunes':'Signal Dunes',nalati:'Nalati','sky-reach':'Sky Reach',driftwood:'Driftwood','pine-hollow':'Pine Hollow','nine-dragon':'Nine Dragon',mossgate:'Mossgate',brasscap:'Brasscap'};const slug=z.folder.replace(/^(cleanroom|wildshard)-/,'');return n[slug]||z.zone||slug};
 document.getElementById('ramp').innerHTML=[...warm,...cool].map(c=>'<i style="background:'+c+'"></i>').join('');
 const panel=document.getElementById('panel'),detail=document.getElementById('detail');
 const narrow=()=>matchMedia('(max-width:1000px)').matches;
