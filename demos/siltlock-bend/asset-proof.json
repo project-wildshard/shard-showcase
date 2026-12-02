@@ -1,0 +1,27 @@
+{
+  "scope": "Standalone and exact browser reimports; no level transforms, donors or navigation.",
+  "models": [
+    {
+      "file": "wsc-module-088-siltlock-interceptor.glb",
+      "size": [
+        5.93,
+        2.63946,
+        10.6013
+      ],
+      "triangles": 8528,
+      "bytes": 327396,
+      "sha256": "d2ec3d715424d4a89e294ed6e85255a88e371a6ebe97f8766e6467a2956444bb"
+    },
+    {
+      "file": "wsc-prop-143-porcelain-chainage.glb",
+      "size": [
+        0.75,
+        1.8655,
+        0.70837
+      ],
+      "triangles": 322,
+      "bytes": 45840,
+      "sha256": "f4777ecfc4068de6bb67a51d4d4345eeb30b0d0eddf59d01bf3bd6e350d8c1e1"
+    }
+  ]
+}
