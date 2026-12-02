@@ -3,7 +3,9 @@ import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 import {site,seed,trailZ,topY,buildLookout,valleyY,buildValley,erosionRibs,distantFirGeometry} from './rock.mjs';
 
-const view=new URLSearchParams(location.search).get('view')==='shelf'?'shelf':'vista';
+import {dressShelf} from './windward.mjs';
+const options=new URLSearchParams(location.search),windward=options.has('windward');
+const view=['shelf','path','sprays'].includes(options.get('view'))?options.get('view'):'vista';
 const r=new T.WebGLRenderer({antialias:true});
 r.setPixelRatio(Math.min(1.5,devicePixelRatio));
 r.toneMapping=T.ACESFilmicToneMapping;r.toneMappingExposure=1.09;
@@ -44,7 +46,15 @@ function resize(){
   const w=innerWidth,h=innerHeight, phone=w/h<.86;
   camera.aspect=w/h;camera.fov=phone?(view==='vista'?72:71):51;
   r.setSize(w,h);
-  if(view==='vista'){
+  if(view==='sprays'){
+    camera.fov=phone?53:41;
+    camera.position.set(phone?-9.85:-10.0,phone?17.12:17.18,phone?5.88:6.14);
+    camera.lookAt(-8.02,16.16,trailZ(-8.02)+2.61);
+  }else if(view==='path'){
+    camera.fov=phone?62:48;
+    camera.position.set(-12.83,17.36,trailZ(-12.83)+.40);
+    camera.lookAt(-2.40,16.93,trailZ(-2.40)+.33);
+  }else if(view==='vista'){
     camera.position.set(phone?-9.3:-10.5,phone?18.63:18.81,phone?1.95:3.14);
     camera.lookAt(phone?24:32,phone?13.7:13.4,-5.5);
   }else{
@@ -150,12 +160,13 @@ try{
     bulk('w9b-lookout-bearberry-far',foliage),
     bulk('town-gate-merchant-house',houses),
   ]);
+  const overlay=windward?dressShelf({scene,shelf}):null;
   // Draw the far town through the gap between trees. No collision or FINDS pickup.
   function frame(){ r.render(scene,camera); }
   frame();addEventListener('resize',frame);
   const b=new T.Box3().setFromObject(bench);
   window.rockLookoutProof=()=>({view,calls:r.info.render.calls,triangles:r.info.render.triangles,
-    shelfY:site.bench[1],benchBounds:b.min.toArray().concat(b.max.toArray()),treeInstances:p1.length+2, distantFirInstances:farFirs.length,
+    windward:overlay,shelfY:site.bench[1],benchBounds:b.min.toArray().concat(b.max.toArray()),treeInstances:p1.length+2, distantFirInstances:farFirs.length,
     terrainPlants:p2.length+p3.length+foliage.length,houseInstances:houses.length, modelFiles:cache.size});
   document.documentElement.dataset.ready='true';
 }catch(e){document.getElementById('error').textContent=e.message;console.error(e)}
