@@ -1,0 +1,1152 @@
+{
+  "scope": "Stormglass Rainprint: deterministic browser shader study on the existing reflective patch. No weather, quest, game physics or physical phone test.",
+  "pins": {
+    "wsc-kit-007-storm-beacon.glb": "3a525f2637d5150a1e5a85c04640d6a57772c842731f063aa429142810239833",
+    "wsc-kit-007-storm-beacon-seat.glb": "4a63489abed860eabd4a736b6c9732d0e75233953b523b7705ea5b9f1b8af2b3",
+    "wsc-kit-007-storm-beacon-charged-lamp.glb": "ab7445a6977c9af5cea7a31618a9c660f539e1026e23e61b1bbc2b3426b77a5d",
+    "wsc-kit-007-storm-beacon-control.glb": "e58bbc6b7dddc85c5d0b8512925b20d701a8eb37a6602280f719075d478cceb5",
+    "scene.mjs": "169c71070a08bbfe4d0650cb76275a1126fd77bf0e10938df701620c4edeb58a",
+    "rainprint.mjs": "870649b2da745e606294f186feda1dd72ab4deea53d25a9ba1130b859553a4fa"
+  },
+  "frames": {
+    "court-desktop": {
+      "viewport": [
+        1320,
+        800
+      ],
+      "view": "court",
+      "origin": [
+        179,
+        66
+      ],
+      "entries": [
+        {
+          "corner": 1,
+          "control": [
+            127,
+            1.32,
+            16
+          ],
+          "yaw": 0,
+          "pedestal": [
+            126,
+            14
+          ],
+          "lit": true
+        },
+        {
+          "corner": 2,
+          "control": [
+            231,
+            1.32,
+            16
+          ],
+          "yaw": 0,
+          "pedestal": [
+            232,
+            14
+          ],
+          "lit": false
+        },
+        {
+          "corner": 3,
+          "control": [
+            231,
+            1.32,
+            116
+          ],
+          "yaw": 180,
+          "pedestal": [
+            232,
+            118
+          ],
+          "lit": true
+        },
+        {
+          "corner": 4,
+          "control": [
+            127,
+            1.32,
+            116
+          ],
+          "yaw": 180,
+          "pedestal": [
+            126,
+            118
+          ],
+          "lit": false
+        }
+      ],
+      "wallSegments": [
+        [
+          126,
+          14,
+          140,
+          14
+        ],
+        [
+          156,
+          14,
+          232,
+          14
+        ],
+        [
+          232,
+          14,
+          232,
+          118
+        ],
+        [
+          126,
+          118,
+          232,
+          118
+        ],
+        [
+          126,
+          14,
+          126,
+          58
+        ],
+        [
+          126,
+          74,
+          126,
+          118
+        ]
+      ],
+      "serviceLamps": 8,
+      "drains": 9,
+      "route": [
+        [
+          148,
+          8
+        ],
+        [
+          148,
+          20
+        ],
+        [
+          127,
+          20
+        ],
+        [
+          231,
+          20
+        ],
+        [
+          231,
+          112
+        ],
+        [
+          127,
+          112
+        ],
+        [
+          132,
+          107
+        ],
+        [
+          132,
+          66
+        ],
+        [
+          122,
+          66
+        ]
+      ],
+      "checked": 2736,
+      "hit": 2736,
+      "clearance": 1824,
+      "blocked": 0,
+      "blockedAt": [],
+      "maxStep": 1.3053050703807197E-14,
+      "effect": {
+        "footprint": {
+          "center": [
+            139,
+            0.008,
+            26.3
+          ],
+          "halfAxes": [
+            4.65,
+            8.5
+          ],
+          "target": [
+            384,
+            384
+          ]
+        },
+        "actualTime": 0.9,
+        "pinned": true,
+        "reduced": false,
+        "animated": false
+      },
+      "activeLenses": [
+        1.65,
+        0.35,
+        1.65,
+        0.35
+      ],
+      "camera": [
+        -35.22999999999999,
+        2.53,
+        -36.8
+      ],
+      "draws": 81,
+      "triangles": 24263
+    },
+    "court-portrait": {
+      "viewport": [
+        402,
+        874
+      ],
+      "view": "court",
+      "origin": [
+        179,
+        66
+      ],
+      "entries": [
+        {
+          "corner": 1,
+          "control": [
+            127,
+            1.32,
+            16
+          ],
+          "yaw": 0,
+          "pedestal": [
+            126,
+            14
+          ],
+          "lit": true
+        },
+        {
+          "corner": 2,
+          "control": [
+            231,
+            1.32,
+            16
+          ],
+          "yaw": 0,
+          "pedestal": [
+            232,
+            14
+          ],
+          "lit": false
+        },
+        {
+          "corner": 3,
+          "control": [
+            231,
+            1.32,
+            116
+          ],
+          "yaw": 180,
+          "pedestal": [
+            232,
+            118
+          ],
+          "lit": true
+        },
+        {
+          "corner": 4,
+          "control": [
+            127,
+            1.32,
+            116
+          ],
+          "yaw": 180,
+          "pedestal": [
+            126,
+            118
+          ],
+          "lit": false
+        }
+      ],
+      "wallSegments": [
+        [
+          126,
+          14,
+          140,
+          14
+        ],
+        [
+          156,
+          14,
+          232,
+          14
+        ],
+        [
+          232,
+          14,
+          232,
+          118
+        ],
+        [
+          126,
+          118,
+          232,
+          118
+        ],
+        [
+          126,
+          14,
+          126,
+          58
+        ],
+        [
+          126,
+          74,
+          126,
+          118
+        ]
+      ],
+      "serviceLamps": 8,
+      "drains": 9,
+      "route": [
+        [
+          148,
+          8
+        ],
+        [
+          148,
+          20
+        ],
+        [
+          127,
+          20
+        ],
+        [
+          231,
+          20
+        ],
+        [
+          231,
+          112
+        ],
+        [
+          127,
+          112
+        ],
+        [
+          132,
+          107
+        ],
+        [
+          132,
+          66
+        ],
+        [
+          122,
+          66
+        ]
+      ],
+      "checked": 2736,
+      "hit": 2736,
+      "clearance": 1824,
+      "blocked": 0,
+      "blockedAt": [],
+      "maxStep": 1.3053050703807197E-14,
+      "effect": {
+        "footprint": {
+          "center": [
+            139,
+            0.008,
+            26.3
+          ],
+          "halfAxes": [
+            4.65,
+            8.5
+          ],
+          "target": [
+            384,
+            384
+          ]
+        },
+        "actualTime": 0.9,
+        "pinned": true,
+        "reduced": false,
+        "animated": false
+      },
+      "activeLenses": [
+        1.65,
+        0.35,
+        1.65,
+        0.35
+      ],
+      "camera": [
+        -40.69999999999999,
+        2.09,
+        -37.93
+      ],
+      "draws": 55,
+      "triangles": 21707
+    },
+    "waterline-desktop": {
+      "viewport": [
+        1320,
+        800
+      ],
+      "view": "waterline",
+      "origin": [
+        179,
+        66
+      ],
+      "entries": [
+        {
+          "corner": 1,
+          "control": [
+            127,
+            1.32,
+            16
+          ],
+          "yaw": 0,
+          "pedestal": [
+            126,
+            14
+          ],
+          "lit": true
+        },
+        {
+          "corner": 2,
+          "control": [
+            231,
+            1.32,
+            16
+          ],
+          "yaw": 0,
+          "pedestal": [
+            232,
+            14
+          ],
+          "lit": false
+        },
+        {
+          "corner": 3,
+          "control": [
+            231,
+            1.32,
+            116
+          ],
+          "yaw": 180,
+          "pedestal": [
+            232,
+            118
+          ],
+          "lit": true
+        },
+        {
+          "corner": 4,
+          "control": [
+            127,
+            1.32,
+            116
+          ],
+          "yaw": 180,
+          "pedestal": [
+            126,
+            118
+          ],
+          "lit": false
+        }
+      ],
+      "wallSegments": [
+        [
+          126,
+          14,
+          140,
+          14
+        ],
+        [
+          156,
+          14,
+          232,
+          14
+        ],
+        [
+          232,
+          14,
+          232,
+          118
+        ],
+        [
+          126,
+          118,
+          232,
+          118
+        ],
+        [
+          126,
+          14,
+          126,
+          58
+        ],
+        [
+          126,
+          74,
+          126,
+          118
+        ]
+      ],
+      "serviceLamps": 8,
+      "drains": 9,
+      "route": [
+        [
+          148,
+          8
+        ],
+        [
+          148,
+          20
+        ],
+        [
+          127,
+          20
+        ],
+        [
+          231,
+          20
+        ],
+        [
+          231,
+          112
+        ],
+        [
+          127,
+          112
+        ],
+        [
+          132,
+          107
+        ],
+        [
+          132,
+          66
+        ],
+        [
+          122,
+          66
+        ]
+      ],
+      "checked": 2736,
+      "hit": 2736,
+      "clearance": 1824,
+      "blocked": 0,
+      "blockedAt": [],
+      "maxStep": 1.3053050703807197E-14,
+      "effect": {
+        "footprint": {
+          "center": [
+            139,
+            0.008,
+            26.3
+          ],
+          "halfAxes": [
+            4.65,
+            8.5
+          ],
+          "target": [
+            384,
+            384
+          ]
+        },
+        "actualTime": 0.9,
+        "pinned": true,
+        "reduced": false,
+        "animated": false
+      },
+      "activeLenses": [
+        1.65,
+        0.35,
+        1.65,
+        0.35
+      ],
+      "camera": [
+        -36.900000000000006,
+        0.94,
+        -33.78
+      ],
+      "draws": 101,
+      "triangles": 25593
+    },
+    "waterline-portrait": {
+      "viewport": [
+        402,
+        874
+      ],
+      "view": "waterline",
+      "origin": [
+        179,
+        66
+      ],
+      "entries": [
+        {
+          "corner": 1,
+          "control": [
+            127,
+            1.32,
+            16
+          ],
+          "yaw": 0,
+          "pedestal": [
+            126,
+            14
+          ],
+          "lit": true
+        },
+        {
+          "corner": 2,
+          "control": [
+            231,
+            1.32,
+            16
+          ],
+          "yaw": 0,
+          "pedestal": [
+            232,
+            14
+          ],
+          "lit": false
+        },
+        {
+          "corner": 3,
+          "control": [
+            231,
+            1.32,
+            116
+          ],
+          "yaw": 180,
+          "pedestal": [
+            232,
+            118
+          ],
+          "lit": true
+        },
+        {
+          "corner": 4,
+          "control": [
+            127,
+            1.32,
+            116
+          ],
+          "yaw": 180,
+          "pedestal": [
+            126,
+            118
+          ],
+          "lit": false
+        }
+      ],
+      "wallSegments": [
+        [
+          126,
+          14,
+          140,
+          14
+        ],
+        [
+          156,
+          14,
+          232,
+          14
+        ],
+        [
+          232,
+          14,
+          232,
+          118
+        ],
+        [
+          126,
+          118,
+          232,
+          118
+        ],
+        [
+          126,
+          14,
+          126,
+          58
+        ],
+        [
+          126,
+          74,
+          126,
+          118
+        ]
+      ],
+      "serviceLamps": 8,
+      "drains": 9,
+      "route": [
+        [
+          148,
+          8
+        ],
+        [
+          148,
+          20
+        ],
+        [
+          127,
+          20
+        ],
+        [
+          231,
+          20
+        ],
+        [
+          231,
+          112
+        ],
+        [
+          127,
+          112
+        ],
+        [
+          132,
+          107
+        ],
+        [
+          132,
+          66
+        ],
+        [
+          122,
+          66
+        ]
+      ],
+      "checked": 2736,
+      "hit": 2736,
+      "clearance": 1824,
+      "blocked": 0,
+      "blockedAt": [],
+      "maxStep": 1.3053050703807197E-14,
+      "effect": {
+        "footprint": {
+          "center": [
+            139,
+            0.008,
+            26.3
+          ],
+          "halfAxes": [
+            4.65,
+            8.5
+          ],
+          "target": [
+            384,
+            384
+          ]
+        },
+        "actualTime": 0.9,
+        "pinned": true,
+        "reduced": false,
+        "animated": false
+      },
+      "activeLenses": [
+        1.65,
+        0.35,
+        1.65,
+        0.35
+      ],
+      "camera": [
+        -38.5,
+        0.87,
+        -34.4
+      ],
+      "draws": 83,
+      "triangles": 26982
+    },
+    "lip-desktop": {
+      "viewport": [
+        1320,
+        800
+      ],
+      "view": "lip",
+      "origin": [
+        179,
+        66
+      ],
+      "entries": [
+        {
+          "corner": 1,
+          "control": [
+            127,
+            1.32,
+            16
+          ],
+          "yaw": 0,
+          "pedestal": [
+            126,
+            14
+          ],
+          "lit": true
+        },
+        {
+          "corner": 2,
+          "control": [
+            231,
+            1.32,
+            16
+          ],
+          "yaw": 0,
+          "pedestal": [
+            232,
+            14
+          ],
+          "lit": false
+        },
+        {
+          "corner": 3,
+          "control": [
+            231,
+            1.32,
+            116
+          ],
+          "yaw": 180,
+          "pedestal": [
+            232,
+            118
+          ],
+          "lit": true
+        },
+        {
+          "corner": 4,
+          "control": [
+            127,
+            1.32,
+            116
+          ],
+          "yaw": 180,
+          "pedestal": [
+            126,
+            118
+          ],
+          "lit": false
+        }
+      ],
+      "wallSegments": [
+        [
+          126,
+          14,
+          140,
+          14
+        ],
+        [
+          156,
+          14,
+          232,
+          14
+        ],
+        [
+          232,
+          14,
+          232,
+          118
+        ],
+        [
+          126,
+          118,
+          232,
+          118
+        ],
+        [
+          126,
+          14,
+          126,
+          58
+        ],
+        [
+          126,
+          74,
+          126,
+          118
+        ]
+      ],
+      "serviceLamps": 8,
+      "drains": 9,
+      "route": [
+        [
+          148,
+          8
+        ],
+        [
+          148,
+          20
+        ],
+        [
+          127,
+          20
+        ],
+        [
+          231,
+          20
+        ],
+        [
+          231,
+          112
+        ],
+        [
+          127,
+          112
+        ],
+        [
+          132,
+          107
+        ],
+        [
+          132,
+          66
+        ],
+        [
+          122,
+          66
+        ]
+      ],
+      "checked": 2736,
+      "hit": 2736,
+      "clearance": 1824,
+      "blocked": 0,
+      "blockedAt": [],
+      "maxStep": 1.3053050703807197E-14,
+      "effect": {
+        "footprint": {
+          "center": [
+            139,
+            0.008,
+            26.3
+          ],
+          "halfAxes": [
+            4.65,
+            8.5
+          ],
+          "target": [
+            384,
+            384
+          ]
+        },
+        "actualTime": 0.9,
+        "pinned": true,
+        "reduced": false,
+        "animated": false
+      },
+      "activeLenses": [
+        1.65,
+        0.35,
+        1.65,
+        0.35
+      ],
+      "camera": [
+        -38.400000000000006,
+        3.62,
+        -34.6
+      ],
+      "draws": 115,
+      "triangles": 31228
+    },
+    "lip-portrait": {
+      "viewport": [
+        402,
+        874
+      ],
+      "view": "lip",
+      "origin": [
+        179,
+        66
+      ],
+      "entries": [
+        {
+          "corner": 1,
+          "control": [
+            127,
+            1.32,
+            16
+          ],
+          "yaw": 0,
+          "pedestal": [
+            126,
+            14
+          ],
+          "lit": true
+        },
+        {
+          "corner": 2,
+          "control": [
+            231,
+            1.32,
+            16
+          ],
+          "yaw": 0,
+          "pedestal": [
+            232,
+            14
+          ],
+          "lit": false
+        },
+        {
+          "corner": 3,
+          "control": [
+            231,
+            1.32,
+            116
+          ],
+          "yaw": 180,
+          "pedestal": [
+            232,
+            118
+          ],
+          "lit": true
+        },
+        {
+          "corner": 4,
+          "control": [
+            127,
+            1.32,
+            116
+          ],
+          "yaw": 180,
+          "pedestal": [
+            126,
+            118
+          ],
+          "lit": false
+        }
+      ],
+      "wallSegments": [
+        [
+          126,
+          14,
+          140,
+          14
+        ],
+        [
+          156,
+          14,
+          232,
+          14
+        ],
+        [
+          232,
+          14,
+          232,
+          118
+        ],
+        [
+          126,
+          118,
+          232,
+          118
+        ],
+        [
+          126,
+          14,
+          126,
+          58
+        ],
+        [
+          126,
+          74,
+          126,
+          118
+        ]
+      ],
+      "serviceLamps": 8,
+      "drains": 9,
+      "route": [
+        [
+          148,
+          8
+        ],
+        [
+          148,
+          20
+        ],
+        [
+          127,
+          20
+        ],
+        [
+          231,
+          20
+        ],
+        [
+          231,
+          112
+        ],
+        [
+          127,
+          112
+        ],
+        [
+          132,
+          107
+        ],
+        [
+          132,
+          66
+        ],
+        [
+          122,
+          66
+        ]
+      ],
+      "checked": 2736,
+      "hit": 2736,
+      "clearance": 1824,
+      "blocked": 0,
+      "blockedAt": [],
+      "maxStep": 1.3053050703807197E-14,
+      "effect": {
+        "footprint": {
+          "center": [
+            139,
+            0.008,
+            26.3
+          ],
+          "halfAxes": [
+            4.65,
+            8.5
+          ],
+          "target": [
+            384,
+            384
+          ]
+        },
+        "actualTime": 0.9,
+        "pinned": true,
+        "reduced": false,
+        "animated": false
+      },
+      "activeLenses": [
+        1.65,
+        0.35,
+        1.65,
+        0.35
+      ],
+      "camera": [
+        -40.30000000000001,
+        3.3,
+        -34.7
+      ],
+      "draws": 65,
+      "triangles": 24330
+    }
+  },
+  "comparison": {
+    "sameRouteAndBeacons": true,
+    "oldFinishDifferent": true,
+    "alternateTimeChangedPixels": true,
+    "sameTimePixelIdentical": true,
+    "reducedMotionFrozen": true
+  },
+  "motion": {
+    "frames": 36,
+    "differentFrames": 36,
+    "width": 864,
+    "height": 520,
+    "fps": 12,
+    "seconds": 3,
+    "codec": "h264",
+    "sha256": "9059dad964c16a3d1cbda4d68d445aada0237a55084bdba3c0a28130f72dd64a"
+  }
+}

@@ -37,3 +37,16 @@ clearance at two heights on the authored inspection route linking north,
 four near-control points and the west exit. It checks asset placement and
 lens state; it does not validate player-controller physics, part activation,
 combat, physical phone, or synchronized storm behavior.
+
+### Stormglass Rainprint
+
+WSC-VFX-003 replaces only the old reflective puddle in this local study:
+the procedural silhouette and feathered lip reveal the original paving,
+one 384 × 384 reflection is distorted by wind and raindrop rings, and the
+beacons, drain grates and terrain are unchanged. The puddle isn't an added
+collider or simulated water. Its editable source is `rainprint.mjs`.
+Use `?rainprint&view=waterline`, `court` or `lip`, with optional `&t=.90`
+for a fixed phase or `&motion` for animation that respects reduced motion.
+Use `capture-rainprint.mjs` for same-camera comparisons, finite phase checks
+and geometric proof; `capture-rainprint-motion.mjs URL FRAMES_DIR` produces
+36 actual browser frames, encodable as 12 fps H.264.

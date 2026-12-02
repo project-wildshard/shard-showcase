@@ -322,6 +322,10 @@ if(rainfall&&!pinned&&!reduced&&opts.has('motion'))renderer.setAnimationLoop(t=>
  rainfall.material.uniforms.time.value=.90+t*.001;
  renderer.render(scene,camera);
 });
+if(rainfall&&pinned)window.rainprintSeek=value=>{
+ if(!Number.isFinite(value)||value<0||value>300)throw RangeError('Rainprint time');
+ rainfall.material.uniforms.time.value=value;renderer.render(scene,camera);
+};
 window.stormProof=()=>({view,origin:[ox,oz],entries,wallSegments:walls,serviceLamps:lamps.length,drains:9,route,checked,hit,clearance,blocked,blockedAt,maxStep,
  effect:rainfall?{footprint,actualTime:rainfall.material.uniforms.time.value,pinned,reduced,animated:!pinned&&!reduced&&opts.has('motion')}:null,activeLenses:lenses.map(o=>o.material.emissiveIntensity),camera:camera.position.toArray(),draws:renderer.info.render.calls,triangles:renderer.info.render.triangles});
 document.documentElement.dataset.ready='true';
