@@ -1,0 +1,103 @@
+{
+  "scope": "Static north shoulder artwork on the exact archived E8b pit and shoulder lanterns. Surroundings staged for review only. No playable placement, traversal, encounters or runtime wind.",
+  "origin": [
+    96,
+    0,
+    -206
+  ],
+  "donors": {
+    "pit": "37816bad3b38f8b8d72b8fe87af478488ee1243c9f6cfed9b92f5d7336ce799f",
+    "lantern": "687d40bf813a923400695aec3a0ed7af68fb6090ce69063abd81d9fbe5476f76"
+  },
+  "lanterns": [
+    [
+      -3.55,
+      0,
+      -15.6
+    ],
+    [
+      -3.55,
+      0,
+      15.6
+    ],
+    [
+      3.55,
+      0,
+      -15.6
+    ],
+    [
+      3.55,
+      0,
+      15.6
+    ]
+  ],
+  "wornPassageWidth": 5.6,
+  "floorSamples": 705,
+  "clearanceChecks": 371,
+  "previewBaseChecks": 3,
+  "nearestNewGeometryX": 5.351999921798706,
+  "windbreakLocal": [
+    8.92,
+    -0.032,
+    -18.57
+  ],
+  "plantersLocal": [
+    [
+      6.03,
+      -0.032,
+      -20.55
+    ],
+    [
+      11.3,
+      -0.032,
+      -20.18
+    ]
+  ],
+  "assets": [
+    {
+      "filename": "wsc-module-100-bottlewind-windbreak.glb",
+      "bytes": 190004,
+      "triangles": 3064,
+      "meshes": 12,
+      "glass": 4,
+      "min": [
+        -3.568000078201294,
+        -0.003000002121552825,
+        -0.8036729693412781
+      ],
+      "max": [
+        3.581726551055908,
+        2.907505989074707,
+        0.9141249060630798
+      ],
+      "sha256": "c522dec665e101ff5028647405731045a4971d57f62236e6caaaad030866764a"
+    },
+    {
+      "filename": "wsc-prop-159-bottlewind-planter.glb",
+      "bytes": 201124,
+      "triangles": 3888,
+      "meshes": 9,
+      "glass": 0,
+      "min": [
+        -0.6082943081855774,
+        0,
+        -0.6847394108772278
+      ],
+      "max": [
+        0.6387794613838196,
+        1.461586594581604,
+        0.656762957572937
+      ],
+      "sha256": "5a37795b0fd557a16a763934880278e897cbd5be32e4fbcd1ee8d6c6d3e70a76"
+    }
+  ],
+  "reviewViews": [
+    "approach-desktop",
+    "glass-desktop",
+    "threshold-desktop",
+    "before-desktop",
+    "approach-portrait",
+    "glass-portrait",
+    "threshold-portrait"
+  ]
+}
