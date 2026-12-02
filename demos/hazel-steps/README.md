@@ -1,0 +1,7 @@
+# Hazel Steps · W4b Physics Yard
+
+A new two-level limestone spectator terrace and a reusable steam-bent oak bench. The modules are original, editable in `kit.mjs`, and exported separately with the stage geometry excluded. The study places four copies of the same bench on the terrace beyond the existing promenade, opposite the skittle line. The piece does not replace the ramp, release lever, scoreboard, pin pivots or moving parts.
+
+The stage is the exact prior Millstone Run review geometry and placements, not the live game. Use the five source files listed in `prepare.py` at art commit `adee35c81625ef41f6910fb7f086fb71f363f18c` and eight original catalogue GLBs at their original paths (pinned in `prepare.py`). Run `python demos/hazel-steps/prepare.py` from the preview root. It checks the source identities and donor hashes, and writes a local-only `baseline.mjs` that calls the additive art study instead of the archived render calls. This file is generated, not tracked; it leaves the donor source and meshes unchanged.
+
+Serve with Three.js 0.187 at `/__brasswick_deps__/three`. Use `node capture.mjs http://127.0.0.1:8053/demos/hazel-steps/ /absolute/output` with Playwright and optional CHROMIUM_BINARY and CHROMIUM_EXTRA_ARGS. The new GLBs are reimported to verify their bounds before writing. Local origin maps to (-42,0,196) in the zone; see proof.json for fitted positions and exact tests. This is art proof, not a native simulation or traversal check.
