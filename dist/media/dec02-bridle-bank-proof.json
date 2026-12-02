@@ -1,0 +1,95 @@
+{
+  "scope": "Static art placement with original five cue/route GLBs at recorded placements, surrounding ground, trees and fences are review staging; no live navigation, timers, collision, mounts or native placement.",
+  "source": "project/layouts/w10b-riding-start-cues.json at 9e7359d1d640306e2d81f81949b606fb6232fda4",
+  "origin": [
+    -80,
+    0,
+    -148
+  ],
+  "timer": [
+    -80.71,
+    5.25,
+    -148
+  ],
+  "board": [
+    -80,
+    0,
+    -137
+  ],
+  "arrow": [
+    -75.6,
+    0,
+    -141.1
+  ],
+  "firstRing": [
+    -105,
+    0.69791,
+    -148
+  ],
+  "secondStagedRing": [
+    -145,
+    0.69791,
+    -148
+  ],
+  "laneWidth": 12,
+  "laneFloor": 1330,
+  "laneSweeps": 413,
+  "boardLines": 9,
+  "archivedSight": 3,
+  "clearFromLane": 5.478541085720062,
+  "bank": [
+    -7.1,
+    0,
+    14.1
+  ],
+  "rack": [
+    -7.1,
+    0,
+    11.76
+  ],
+  "assets": [
+    {
+      "filename": "wsc-module-101-bridle-bank-flax-border.glb",
+      "bytes": 875608,
+      "triangles": 11110,
+      "meshes": 10,
+      "min": [
+        -4.214994430541992,
+        -0.018200624734163284,
+        -1.5594308376312256
+      ],
+      "max": [
+        4.225295066833496,
+        1.3255892992019653,
+        1.4002273082733154
+      ],
+      "sha256": "6af880bd1e2b5cedb170816379719edb0cd6301a8b73648a45649aaa5aa0023d"
+    },
+    {
+      "filename": "wsc-prop-160-bridle-bank-tack-rack.glb",
+      "bytes": 362128,
+      "triangles": 5156,
+      "meshes": 11,
+      "min": [
+        -1.8799973726272583,
+        4.1723252630632146e-10,
+        -0.28145891427993774
+      ],
+      "max": [
+        1.8799973726272583,
+        1.528868556022644,
+        0.2800000011920929
+      ],
+      "sha256": "8db6749cc5215d83dfa30209b0d06d79eab4765cb37d1b7a69e2d0a131067c8e"
+    }
+  ],
+  "reviewViews": [
+    "approach-desktop",
+    "tack-desktop",
+    "oval-desktop",
+    "before-desktop",
+    "approach-portrait",
+    "tack-portrait",
+    "oval-portrait"
+  ]
+}
