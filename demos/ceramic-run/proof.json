@@ -1,0 +1,75 @@
+{
+  "scope": "E03 static art fit study with exact original pillar GLB and pale apron staging. Not live course geometry, collision, electricity or an encounter update.",
+  "donor": {
+    "file": "e03-pillar-frame.glb",
+    "bytes": 119388,
+    "sha256": "f1a533ecd4413258e67f9a0e387b41e007b462e7a3aa6a81c05ee57ce1a3ae44",
+    "archiveFrameCenterXZ": [
+      138.638,
+      -221.816
+    ],
+    "archiveYawRadians": 3.28656,
+    "approachFrame": "Coordinates and cameras in the donor local frame; no native placement."
+  },
+  "clearStripWidth": 5.92,
+  "checkHeight": 2.08,
+  "floorSamples": 625,
+  "stripChecks": 378,
+  "railChecks": 42,
+  "nearestOutside": 2.5913857054710387,
+  "racewayPosition": [
+    6.38,
+    0,
+    3.78
+  ],
+  "terminalPosition": [
+    7.46,
+    0,
+    2.76
+  ],
+  "assets": [
+    {
+      "filename": "wsc-module-098-ceramic-run-raceway.glb",
+      "bytes": 376236,
+      "triangles": 5544,
+      "meshes": 13,
+      "min": [
+        -0.8286142945289612,
+        -0.01744963973760605,
+        -3.6875
+      ],
+      "max": [
+        0.8760647177696228,
+        0.2019999921321869,
+        3.6875
+      ],
+      "sha256": "f08ef7c3a5bd1005ebed3406f251b24132d0c363eecd7307d4821cc0650c1ccb"
+    },
+    {
+      "filename": "wsc-prop-157-porcelain-terminal.glb",
+      "bytes": 174476,
+      "triangles": 5724,
+      "meshes": 10,
+      "min": [
+        -0.7015740871429443,
+        0.0010000003967434168,
+        -0.3799999952316284
+      ],
+      "max": [
+        0.6449999809265137,
+        1.7465327978134155,
+        0.3799999952316284
+      ],
+      "sha256": "09c27d2899ead2320173a4cd789d9bf79d10f381c58cf96e8118c2318c0353af"
+    }
+  ],
+  "reviewViews": [
+    "approach-desktop",
+    "terminal-desktop",
+    "raceway-desktop",
+    "before-desktop",
+    "approach-portrait",
+    "terminal-portrait",
+    "raceway-portrait"
+  ]
+}
