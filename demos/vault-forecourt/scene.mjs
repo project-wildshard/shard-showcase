@@ -3,6 +3,7 @@ import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
 import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
 import {batch,box,mat,pipe,rod,flue,flight,stair,seed} from './kit.mjs';
 import {stageCauseway} from './causeway.mjs';
+import {mount,crowns,signalMast,signalLamp} from './skyline.mjs';
 const options=new URLSearchParams(location.search);
 
 const scene=new T.Scene(),camera=new T.PerspectiveCamera(62,1,.026,100);
@@ -188,7 +189,27 @@ for(let i=0;i<22;i++){
 }
 const built=batch(masonry);scene.add(built);
 const causeway=options.has('route')?await stageCauseway({scene,loader,place,brick,mortar,texture:tex}):null;
+const newKit=options.has('skyline')?[place(signalMast(),...mount),place(signalLamp(),...mount)]:null;
 scene.updateMatrixWorld(true);
+const signalTargets=crowns.map(([x,y,z])=>new T.Vector3(x+mount[0],y+mount[1],z+mount[2]+.035));
+const signals=(from)=>{
+ const ray=new T.Raycaster(),fixtures=[built,...staged, ...(causeway?.roots??[]),...newKit.slice(0,1)];
+ return signalTargets.map(t=>{
+  const eye=new T.Vector3(...from),d=t.clone().sub(eye);ray.set(eye,d.clone().normalize());ray.far=d.length();
+  const blocker=ray.intersectObjects(fixtures,true)[0];
+  return {distance:+d.length().toFixed(3),clear:!blocker,blockAt:blocker?.point.toArray().map(n=>+n.toFixed(2))??null};
+ });
+};
+const mountProof=()=>{
+ const ray=new T.Raycaster(),landing=[];
+ for(const x of [-.40,0,.40])for(const z of [-.32,0,.32]){
+  ray.set(new T.Vector3(mount[0]+x,mount[1]+.03,mount[2]+z),new T.Vector3(0,-1,0));ray.far=.15;
+  landing.push(ray.intersectObject(built,true)[0]?.point.y??null);
+ }
+ const full=new T.Box3().setFromObject(newKit[0],true).union(new T.Box3().setFromObject(newKit[1],true));
+ return {mount,footSupport:landing,top:+full.max.y.toFixed(3),bounds:full.getSize(new T.Vector3()).toArray().map(n=>+n.toFixed(3))};
+};
+
 
 const q=new T.Raycaster(),down=new T.Vector3(0,-1,0);
 let floor=0,total=0;
@@ -209,6 +230,9 @@ for(let i=-4;i<=4;i++)for(let j=0;j<=10;j++){
 }
 const bounds=new T.Box3().setFromObject(archObj,true);
 const views={
+ 'signal-route':{from:[-.60,1.74,17.42],to:[1.61,4.65,-1.06]},
+ 'signal-step':{from:[-.86,1.74,9.38],to:[1.39,4.62,-.45]},
+ 'signal-detail':{from:[6.83,7.06,2.36],to:[4.01,7.27,-3.05]},
  arrival:{from:[.44,1.78,9.17],to:[.01,3.05,.08]},
  threshold:{from:[-3.78,2.04,6.72],to:[-.24,2.82,.24]},
  flue:{from:[5.31,5.83,4.93],to:[2.09,6.30,-1.81]},
@@ -222,7 +246,7 @@ let routeT=0;
 const routeEffect=causeway?(()=>{
  const {path,routeBase,roots,bay,mouth,localToWorld,layout}=causeway;
  const ray=new T.Raycaster(),down=new T.Vector3(0,-1,0),floorMeshes=[soil,paving,routeBase];
- const fixtures=[...roots,...staged,built,floorStair,archObj];
+ const fixtures=[...roots,...staged,built,floorStair,archObj,...(newKit??[])];
  let samples=0,supports=0,clearanceSamples=0,obstacles=0,min=Infinity,max=-Infinity;
  const sides=[-.99,-.66,-.33,0,.33,.66,.99],heights=[.27,.93,1.72];
  for(let i=0;i<=80;i++){
@@ -276,5 +300,5 @@ if(!still)r.setAnimationLoop(t=>{
  r.render(scene,camera);
 });
 window.galleryProof=()=>({view,still,visualPhase:shield.uniforms.phase.value,total,floor,treads,apertureHits,apertureSamples:99,archSurfaceXZ:[224,-122],archSill:archObj.position.y,
- archBounds:bounds.getSize(new T.Vector3()).toArray(),draws:r.info.render.calls,triangles:r.info.render.triangles,route:routeEffect,routeT,camera:camera.position.toArray()});
+ archBounds:bounds.getSize(new T.Vector3()).toArray(),draws:r.info.render.calls,triangles:r.info.render.triangles,route:routeEffect,routeT,camera:camera.position.toArray(),skyline:newKit?{...mountProof(),sightlines:signals(camera.position.toArray()),frame:signalTargets.map(p=>p.clone().project(camera).toArray())}:null});
 document.documentElement.dataset.ready='true';

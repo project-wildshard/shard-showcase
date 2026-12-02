@@ -27,3 +27,7 @@ node demos/vault-forecourt/capture-causeway.mjs http://127.0.0.1:5357/demos/vaul
 ```
 
 The camera goes from the bay mouth to the foot of the steps, not between the centers of the two landmarks. Sampled geometry, fixed eye height and the scrubber are not a player controller, native collision validation or evidence of a live encounter.
+
+### Vault Signal Crown (E04 → E08 art study)
+
+`?route&skyline&view=signal-route`, `signal-step`, or `signal-detail` overlays an editable terracotta/forged-iron mast and two signal heads on the existing forecourt roof. The underlying gate, seven treads and route are unmodified. Amber and teal are a two-part silhouette cue for the blue Vault portal, not gameplay signals. Build sources are `skyline.mjs`; local asset coordinates use the assembly foot as origin. The light heads export as one module sharing the mast origin. Browser cameras and clearance tests are local, not a physical-device or full-zone playtest.
