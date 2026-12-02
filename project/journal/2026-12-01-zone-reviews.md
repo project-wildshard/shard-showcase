@@ -194,3 +194,10 @@ Jake asked for the Nalati prompt, so Nalati goes first of the eight
 already). `board/review_copy.py` makes the standalone review: header
 and evidence key naming only the room, a room-only launch, D35 spelled
 out. Both files sit uncommitted in the MacBook checkout of the room.
+
+Jake found the room brief "ridiculously huge" and asked for at most
+400 words for a Fable 5.2 builder. The room now gets the short cut
+(`briefs/nalati-r1/ROOM.md`): problems, the five borrows with only the
+numbers that set a bar, and what done means. The per-item Checks, score
+tables and flavour stay in `BRIEF.md` as the record; ZR11 scores the
+room on the rubric either way.
