@@ -222,3 +222,8 @@ reproduced the gauntlet door snag at the court II to III pier.
 
 The board shows Cratefall R2 as its own row beside R1 (14 rows); the
 catalogue still counts Cratefall once, from R1.
+
+Cratefall's round-2 short brief (408 words) targets graphics, polish and
+animation from the R2 review; it and a scrubbed review sit in the room
+as docs/BORROW-R2.md and docs/REVIEW-R2.md, uncommitted. All nine rooms
+now hold a short brief.
