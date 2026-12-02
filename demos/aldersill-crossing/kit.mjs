@@ -9,12 +9,24 @@ export const axis=south.clone().sub(north).normalize();
 export const across=V(axis.z,0,-axis.x),span=south.distanceTo(north),center=north.clone().lerp(south,.5);
 export const angle=Math.atan2(axis.x,axis.z);
 const deriv=V(-.25,0,.968).normalize();
-const wood=['#a3744c','#866348','#946d4d','#9a775c','#a37d55','#795d49','#886b52'].map(c=>mat(c,.85));
+const wood=['#a78261','#957456','#a07d60','#9e7d61','#ab845f','#8e6c54','#997a5d'].map(c=>mat(c,.85));
 const stone=['#7a7869','#91866a','#6b6e63','#8f8270','#777564'].map(c=>mat(c,.94));
 const iron=mat('#374e4c',.7,.52),bronze=mat('#92724c',.63,.59),arch=mat('#5b6054',.76,.48);
 const yellow=mat('#e5aa5a',.42,.14);yellow.emissive.set('#ffb567');yellow.emissiveIntensity=.33;
 const rest=mat('#8a8774',.88);
+function grain(){
+ const a=document.createElement('canvas');a.width=256;a.height=128;
+ const c=a.getContext('2d');c.fillStyle='#c0afa1';c.fillRect(0,0,256,128);
+ for(let i=0;i<1200;i++){
+  const x=seed(i*61+29)*256,y=seed(i*53+6)*128,r=seed(i*97);
+  c.globalAlpha=.045+r*.26;c.strokeStyle=i%3?'#77523e':'#e8c7a2';c.lineWidth=.5+r*1.23;
+  c.beginPath();c.moveTo(x,y);c.quadraticCurveTo(x+64,y+Math.sin(i*2.4)*6,x+17+r*163,y+1.9*Math.cos(i));c.stroke();
+ }
+ const t=new T.CanvasTexture(a);t.colorSpace=T.SRGBColorSpace;t.anisotropy=8;return t;
+}
 export function bridge(){
+ const tex=grain();
+ for(const w of wood){w.map=tex;w.roughness=.88;}
  const g=new T.Group();g.name='WSC-MODULE-086 Aldersill creek footbridge';
  // Asset-local deck datum is y=0. Origin is midspan and local z aligns to the span.
  const count=61,step=span/count;

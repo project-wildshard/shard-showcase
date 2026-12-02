@@ -1,0 +1,13 @@
+{
+  "matched_signature": [
+    "d36af392fb7ca79b057357fbcfc08e307bee465ef4431f33e39daa3f248e1267",
+    2880
+  ],
+  "raw_signature": [
+    "d36af392fb7ca79b057357fbcfc08e307bee465ef4431f33e39daa3f248e1267",
+    2880
+  ],
+  "inherited_arm_uv_writes": 0,
+  "rebuilt_sha256": "3092dbd1615338f567bde068e51d0537380bfe893dd22da95b0d263c4711874e",
+  "bytes": 18993164
+}
