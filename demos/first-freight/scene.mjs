@@ -4,7 +4,9 @@ import { Reflector } from 'three/addons/objects/Reflector.js';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 import { deck,cabinet,deckAt,cabinetAt,deckSpec,seed,box,beam } from './kit.mjs';
-const view=new URLSearchParams(location.search).get('view')??'arrival';
+import { cameraPose, mountTransfer } from '../slag-transfer/install.mjs';
+const query=new URLSearchParams(location.search);
+const view=query.get('view')??'arrival',transfer=query.get('slag'),restore=transfer==='before';
 const scene=new T.Scene(),camera=new T.PerspectiveCamera(55,1,.06,170);
 const r=new T.WebGLRenderer({antialias:true});r.toneMapping=T.ACESFilmicToneMapping;r.toneMappingExposure=1.03;
 r.setPixelRatio(Math.min(1.5,devicePixelRatio));r.shadowMap.enabled=true;r.shadowMap.type=T.PCFShadowMap;
@@ -185,7 +187,9 @@ function paint(x,z,w,d,ry=0,shadow='#c49648'){
 function resize(){
  const phone=innerWidth/innerHeight<.8;camera.aspect=innerWidth/innerHeight;
  camera.fov=phone?65:52;
- if(view==='scale'){
+ if(transfer){
+  cameraPose(camera,view,phone);
+ }else if(view==='scale'){
   camera.position.set(phone?41.55:42.60,1.72,phone?-24.25:-23.7);
   camera.lookAt(38.21,phone?1.14:1.03,-30.30);
  }else if(view==='deck'){
@@ -229,9 +233,9 @@ try{
  for(const [x,z,sx,sz] of [[30.3,-16.4,2.35,.48],[39.8,-19.2,1.51,.87],[30.3,-33.4,1.37,.52],[44.2,-32.0,2.58,1.21],[25.2,-25.4,.95,.45],[38.0,-38.5,1.25,.93]])puddle(x,z,sx,sz,x+z);
  for(const [x,z,w,d,k] of [[23.7,-46.2,18.6,7.2,1],[46.5,-47.2,14.2,8.6,2],[66.5,-43,15.7,8.4,3]])wallShed(x,z,w,d,k);
  repeated(pallets,[[25,-34,-.13,1.04],[17,-32,.2,1.0],[47,-34,.13,1],[47,-19,.08,.87],[53,-26,.17,1.17],[57,-41,-.16,1.1]].map(([x,z,yaw,s])=>[x,0,z,yaw,s]));
- repeated(crate,[[20,-27,.12,.91],[25,-32,.19,1.2],[45,-28,.07,1.17],[55,-19,.43,.96],[48,-37,-.09,1.17]].map(([x,z,yaw,s])=>[x,0,z,yaw,s]));
+ repeated(crate,[[20,-27,.12,.91],[25,-32,.19,1.2],[45,-28,.07,1.17],[55,-19,.43,.96],[48,-37,-.09,1.17]].filter(([x])=>!transfer||restore||x!==20).map(([x,z,yaw,s])=>[x,0,z,yaw,s]));
  place(gantry,35.65,0,-40,0,.96);place(dock,46,0,-34,.64,1.03);
- place(tower,54.8,0,-37,.27,.94);place(lamp,24.3,0,-22,0,.91);
+ place(tower,54.8,0,-37,.27,.94);place(lamp,transfer&&!restore?26.9:24.3,0,transfer&&!restore?-20.60:-22,0,.91);
  place(shed,12.9,0,-32,.28,.92);
  repeated(rail,Array.from({length:4},(_,j)=>[61.9,0,-13.5-j*4.1,Math.PI/2,1]));
  repeated(container,[[57,-28,1],[62,-37,.87],[57,-32,1]].map(([x,z,k])=>[x,0,z,Math.PI/2,k]));
@@ -261,6 +265,7 @@ try{
    if(z<deckAt[2]-0.1+3.93&&z>deckAt[2]+0.1-3.93&&hit.object.parent===bridge)deckRays++;
   }
  }
+ if(transfer)window.transferProof=await mountTransfer({T,scene,loader,plan,coverBounds,ground:deckCandidates,before:restore});
  const coverClearance=Math.min(...coverBounds.map(b=>Math.max(deckAt[0]-b.max.x,b.min.x-deckAt[0])))-.65;
  window.freightProof=()=>({view,routeRays:rays,bridgeRays:deckRays,
   minGround:+minY.toFixed(4),maxGround:+maxY.toFixed(4),coverClearance:+coverClearance.toFixed(3),
