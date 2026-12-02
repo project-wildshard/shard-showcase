@@ -1,0 +1,27 @@
+{
+  "scope": "Standalone and exact browser reimports; no level transforms, donors or navigation.",
+  "models": [
+    {
+      "file": "wsc-module-084-cedar-landing-ramp.glb",
+      "size": [
+        5.28,
+        1.72276,
+        3.137
+      ],
+      "triangles": 4396,
+      "bytes": 222652,
+      "sha256": "2c893309f89c0176daa18dabab7e1a53f31312aa80ebaae292f8b02b9776acdf"
+    },
+    {
+      "file": "wsc-prop-139-amber-cedar-windscreen.glb",
+      "size": [
+        2.98,
+        2.1505,
+        0.49
+      ],
+      "triangles": 1028,
+      "bytes": 79380,
+      "sha256": "fac5246be57644ffcb67f093f600cf8fa601a84dfb73eae0bd0e7f6c31402e20"
+    }
+  ]
+}
