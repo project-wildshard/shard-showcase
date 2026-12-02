@@ -210,3 +210,12 @@ no ending card yet, so its done line says the last main-quest step.
 `review_copy.py` now handles every review's header shape. All eight
 rooms hold `docs/REVIEW-R1.md` and `docs/BORROW-R1.md`, uncommitted.
 Cratefall is being re-reviewed at `5b8326f` first.
+
+## Cratefall round 2
+
+Jake asked for a rescore of the showcase clean room at its latest
+commit, by the same process. Both lanes scored `5b8326f` blind (Opus
+6.82, Codex 7.59), and the merge settled on 7.14 against R1's 7.07.
+UI (+0.60) and MMO (+0.33) rose; graphics fell 0.50 on plain interiors,
+walls in the camera and photo faces on low-poly bodies. The merger
+reproduced the gauntlet door snag at the court II to III pier.
