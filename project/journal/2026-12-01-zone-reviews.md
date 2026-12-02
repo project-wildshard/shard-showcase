@@ -186,3 +186,11 @@ Jake chose Hold for ZR9: he reads the briefs before any room gets
 them. tmp/zone-review went from 14 GB to 6.8 GB by deleting the 25
 reviewer source copies (git archive of pinned SHAs, rebuildable);
 every capture and log the reviews cite is kept.
+
+## Nalati first
+
+Jake asked for the Nalati prompt, so Nalati goes first of the eight
+(Cratefall has 270 game commits since its review and is being built
+already). `board/review_copy.py` makes the standalone review: header
+and evidence key naming only the room, a room-only launch, D35 spelled
+out. Both files sit uncommitted in the MacBook checkout of the room.
