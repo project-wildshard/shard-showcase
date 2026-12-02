@@ -1,0 +1,132 @@
+{
+  "scope": "Static terrace and bench art in the original published Millstone Run review scene; no physics, walk, scoring, controls or release change.",
+  "original": "adee35c81625ef41f6910fb7f086fb71f363f18c",
+  "frame": {
+    "zoneOrigin": [
+      -42,
+      0,
+      196
+    ],
+    "ramp": {
+      "toe": -42,
+      "crest": -18,
+      "rise": 6,
+      "width": 4,
+      "laneZ": 196
+    },
+    "stand": {
+      "x": -30,
+      "y": 0.04,
+      "z": 200.55
+    }
+  },
+  "rollingFloorSamples": 755,
+  "spectatorFloorSamples": 520,
+  "spectatorClearanceChecks": 2080,
+  "benchFootSupports": 16,
+  "originalBodyAnchors": 14,
+  "approachMidline": [
+    {
+      "x": -10.7,
+      "z": 8.62,
+      "base": 0.09049999713897705,
+      "next": 0.09049999713897705
+    },
+    {
+      "x": -10.7,
+      "z": 8.89,
+      "base": -0.03500000000000242,
+      "next": 0.1679999977350235
+    },
+    {
+      "x": -10.7,
+      "z": 9.19,
+      "base": -0.03500000000000204,
+      "next": 0.30000001192092896
+    },
+    {
+      "x": -10.7,
+      "z": 9.49,
+      "base": -0.03500000000000211,
+      "next": 0.40500000119209245
+    },
+    {
+      "x": -10.7,
+      "z": 10,
+      "base": -0.035000000000002224,
+      "next": 0.40500000119209245
+    }
+  ],
+  "terrace": [
+    -10.7,
+    0,
+    11.04
+  ],
+  "seats": [
+    [
+      -12.67,
+      0.405,
+      11.04
+    ],
+    [
+      -8.71,
+      0.405,
+      11.04
+    ],
+    [
+      -12.67,
+      0.88,
+      12.46
+    ],
+    [
+      -8.71,
+      0.88,
+      12.46
+    ]
+  ],
+  "assets": [
+    {
+      "filename": "wsc-module-099-hazel-steps-terrace.glb",
+      "bytes": 682828,
+      "triangles": 8616,
+      "meshes": 12,
+      "min": [
+        -4.079999923706055,
+        -0.125,
+        -2.2850000858306885
+      ],
+      "max": [
+        4.079999923706055,
+        1.8268038034439087,
+        3.367000102996826
+      ],
+      "sha256": "0abe5f56857dfa85b91af349d09e3540e0c95c8031e223b3dfb7d7f17ce265e2"
+    },
+    {
+      "filename": "wsc-prop-158-hazel-oak-bench.glb",
+      "bytes": 94948,
+      "triangles": 1424,
+      "meshes": 7,
+      "min": [
+        -1.2799999713897705,
+        0.008499998599290848,
+        -0.25850000977516174
+      ],
+      "max": [
+        1.2799999713897705,
+        0.9625964164733887,
+        0.472649484872818
+      ],
+      "sha256": "51f67c46dff053373bc7c757b329a77e68abe96bb2c1c9243cc9be196e58233b"
+    }
+  ],
+  "reviewViews": [
+    "approach-desktop",
+    "seat-desktop",
+    "slope-desktop",
+    "before-desktop",
+    "approach-portrait",
+    "seat-portrait",
+    "slope-portrait"
+  ]
+}

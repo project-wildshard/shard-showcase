@@ -1,0 +1,39 @@
+{
+  "coordinateSystem": "glTF Y-up, metres; local base; fitted positions in proof",
+  "assets": [
+    {
+      "filename": "wsc-module-099-hazel-steps-terrace.glb",
+      "bytes": 682828,
+      "triangles": 8616,
+      "meshes": 12,
+      "min": [
+        -4.079999923706055,
+        -0.125,
+        -2.2850000858306885
+      ],
+      "max": [
+        4.079999923706055,
+        1.8268038034439087,
+        3.367000102996826
+      ],
+      "sha256": "0abe5f56857dfa85b91af349d09e3540e0c95c8031e223b3dfb7d7f17ce265e2"
+    },
+    {
+      "filename": "wsc-prop-158-hazel-oak-bench.glb",
+      "bytes": 94948,
+      "triangles": 1424,
+      "meshes": 7,
+      "min": [
+        -1.2799999713897705,
+        0.008499998599290848,
+        -0.25850000977516174
+      ],
+      "max": [
+        1.2799999713897705,
+        0.9625964164733887,
+        0.472649484872818
+      ],
+      "sha256": "51f67c46dff053373bc7c757b329a77e68abe96bb2c1c9243cc9be196e58233b"
+    }
+  ]
+}
