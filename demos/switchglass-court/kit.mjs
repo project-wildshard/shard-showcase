@@ -75,7 +75,8 @@ function signCanvas(flip){
  ctx.strokeStyle=flip?'#d6a768':'#9bb9a1';ctx.lineWidth=6;ctx.strokeRect(17,17,478,222);
  ctx.fillStyle='#efdbb6';ctx.textAlign='center';ctx.font='bold 53px Arial';ctx.fillText(flip?'TITAN ROAD':'C1 LOADING',256,104);
  ctx.font='bold 24px Arial';ctx.fillText(flip?'EAST CUT':'WEST CUT',256,150);
- const q=flip?1:-1;ctx.beginPath();ctx.moveTo(256+q*71,195);ctx.lineTo(256+q*26,169);ctx.lineTo(256+q*26,183);ctx.lineTo(256-q*63,183);ctx.lineTo(256-q*63,207);ctx.lineTo(256+q*26,207);ctx.lineTo(256+q*26,221);ctx.closePath();ctx.fill();
+ const q=flip?-1:1; // Looking south from the approach: east projects to screen-left.
+ ctx.beginPath();ctx.moveTo(256+q*71,195);ctx.lineTo(256+q*26,169);ctx.lineTo(256+q*26,183);ctx.lineTo(256-q*63,183);ctx.lineTo(256-q*63,207);ctx.lineTo(256+q*26,207);ctx.lineTo(256+q*26,221);ctx.closePath();ctx.fill();
  for(let i=0;i<1100;i++){
   const x=seed(i*57+19)*512,y=seed(i*149+73)*256,d=seed(i*41);
   ctx.globalAlpha=.05+d*.18;ctx.fillStyle=i%2?'#ddc7a4':'#252c24';ctx.fillRect(x,y,.4+d*3.2,.51+d*.93);

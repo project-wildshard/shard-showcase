@@ -1,0 +1,286 @@
+{
+  "scope": "Switchglass Court browser study. Exact archived forecourt and C1 donors; no native route or gameplay claims.",
+  "pins": {
+    "../../project/layouts/wsc-scene-007-forecourt.json": "3604ddcef706db70b5df093db577d1d34a5cffdd0e8489743da553cc9ee3a117",
+    "../../public/assets/wildshard-art/wsc-scene-007-forecourt.glb": "496698e86f76e0bc5c9834eb0fc648bf1edeea4fc15d5eee85264c238edfa41a",
+    "../../public/assets/wildshard-art/wsc-scene-007-c1-loading-yard.glb": "77cdcd7033f3c03a8fcf1c8e38b024adfca2470f53cd4af76b5b901a90431394",
+    "../../project/layouts/wsc-scene-007-c1-loading.json": "3dd193ed068d08191460efbcfb8705b16e7ce0a2844edd07c739c2057b853ca0",
+    "../../project/layouts/wsc-scene-009-round5-atlas.json": "ad92fa0d9ea4bdbae57d7c53ab7ed310a863a9916dfcd34d5cb0cdaef3df296d",
+    "../../public/assets/wildshard-art/haul-crate.glb": "d7a5f8fcb2b835d0c0c77c3051ebd950ed449dc2c563e10779fdc5f01cc6bb44",
+    "../../public/assets/wildshard-art/wsc-prop-058-shipping-container-far.glb": "f2d163313ebc85e80d139f310b9595253a56b82c4579d7e80e56708b581d851b",
+    "../../public/assets/wildshard-art/wsc-prop-054-yard-shed.glb": "fd3f5e9c0964375df9e54cf342fa9707ce2fba4e8d7df763ab258c33c195d291",
+    "asset-proof.json": "0df7f8dd5d15a13eed6c727df7308708e052eb3df2226781d53c8e56194767c2"
+  },
+  "frames": {
+    "approach-desktop": {
+      "viewport": [
+        1320,
+        800
+      ],
+      "view": "approach",
+      "sceneOrigin": [
+        80,
+        0,
+        132
+      ],
+      "gauntletOpeningRays": [
+        {
+          "archived": [
+            54,
+            70
+          ],
+          "samples": 155
+        },
+        {
+          "archived": [
+            100,
+            116
+          ],
+          "samples": 155
+        }
+      ],
+      "c1FloorSamples": 14,
+      "c1SeamMax_mm": 1.5,
+      "c1Entrance": 62,
+      "wayfindingSouthFacing": {
+        "screenLeft": "Titan Road / east",
+        "screenRight": "C1 Loading / west"
+      },
+      "runBoardUnchanged": [
+        86,
+        130
+      ],
+      "roofSize_m": [
+        14.56,
+        6.084,
+        8.116
+      ],
+      "roofClearFromEitherLane_m": 6.706
+    },
+    "approach-portrait": {
+      "viewport": [
+        402,
+        874
+      ],
+      "view": "approach",
+      "sceneOrigin": [
+        80,
+        0,
+        132
+      ],
+      "gauntletOpeningRays": [
+        {
+          "archived": [
+            54,
+            70
+          ],
+          "samples": 155
+        },
+        {
+          "archived": [
+            100,
+            116
+          ],
+          "samples": 155
+        }
+      ],
+      "c1FloorSamples": 14,
+      "c1SeamMax_mm": 1.5,
+      "c1Entrance": 62,
+      "wayfindingSouthFacing": {
+        "screenLeft": "Titan Road / east",
+        "screenRight": "C1 Loading / west"
+      },
+      "runBoardUnchanged": [
+        86,
+        130
+      ],
+      "roofSize_m": [
+        14.56,
+        6.084,
+        8.116
+      ],
+      "roofClearFromEitherLane_m": 6.706
+    },
+    "split-desktop": {
+      "viewport": [
+        1320,
+        800
+      ],
+      "view": "split",
+      "sceneOrigin": [
+        80,
+        0,
+        132
+      ],
+      "gauntletOpeningRays": [
+        {
+          "archived": [
+            54,
+            70
+          ],
+          "samples": 155
+        },
+        {
+          "archived": [
+            100,
+            116
+          ],
+          "samples": 155
+        }
+      ],
+      "c1FloorSamples": 14,
+      "c1SeamMax_mm": 1.5,
+      "c1Entrance": 62,
+      "wayfindingSouthFacing": {
+        "screenLeft": "Titan Road / east",
+        "screenRight": "C1 Loading / west"
+      },
+      "runBoardUnchanged": [
+        86,
+        130
+      ],
+      "roofSize_m": [
+        14.56,
+        6.084,
+        8.116
+      ],
+      "roofClearFromEitherLane_m": 6.706
+    },
+    "split-portrait": {
+      "viewport": [
+        402,
+        874
+      ],
+      "view": "split",
+      "sceneOrigin": [
+        80,
+        0,
+        132
+      ],
+      "gauntletOpeningRays": [
+        {
+          "archived": [
+            54,
+            70
+          ],
+          "samples": 155
+        },
+        {
+          "archived": [
+            100,
+            116
+          ],
+          "samples": 155
+        }
+      ],
+      "c1FloorSamples": 14,
+      "c1SeamMax_mm": 1.5,
+      "c1Entrance": 62,
+      "wayfindingSouthFacing": {
+        "screenLeft": "Titan Road / east",
+        "screenRight": "C1 Loading / west"
+      },
+      "runBoardUnchanged": [
+        86,
+        130
+      ],
+      "roofSize_m": [
+        14.56,
+        6.084,
+        8.116
+      ],
+      "roofClearFromEitherLane_m": 6.706
+    },
+    "enamel-desktop": {
+      "viewport": [
+        1320,
+        800
+      ],
+      "view": "enamel",
+      "sceneOrigin": [
+        80,
+        0,
+        132
+      ],
+      "gauntletOpeningRays": [
+        {
+          "archived": [
+            54,
+            70
+          ],
+          "samples": 155
+        },
+        {
+          "archived": [
+            100,
+            116
+          ],
+          "samples": 155
+        }
+      ],
+      "c1FloorSamples": 14,
+      "c1SeamMax_mm": 1.5,
+      "c1Entrance": 62,
+      "wayfindingSouthFacing": {
+        "screenLeft": "Titan Road / east",
+        "screenRight": "C1 Loading / west"
+      },
+      "runBoardUnchanged": [
+        86,
+        130
+      ],
+      "roofSize_m": [
+        14.56,
+        6.084,
+        8.116
+      ],
+      "roofClearFromEitherLane_m": 6.706
+    },
+    "enamel-portrait": {
+      "viewport": [
+        402,
+        874
+      ],
+      "view": "enamel",
+      "sceneOrigin": [
+        80,
+        0,
+        132
+      ],
+      "gauntletOpeningRays": [
+        {
+          "archived": [
+            54,
+            70
+          ],
+          "samples": 155
+        },
+        {
+          "archived": [
+            100,
+            116
+          ],
+          "samples": 155
+        }
+      ],
+      "c1FloorSamples": 14,
+      "c1SeamMax_mm": 1.5,
+      "c1Entrance": 62,
+      "wayfindingSouthFacing": {
+        "screenLeft": "Titan Road / east",
+        "screenRight": "C1 Loading / west"
+      },
+      "runBoardUnchanged": [
+        86,
+        130
+      ],
+      "roofSize_m": [
+        14.56,
+        6.084,
+        8.116
+      ],
+      "roofClearFromEitherLane_m": 6.706
+    }
+  }
+}

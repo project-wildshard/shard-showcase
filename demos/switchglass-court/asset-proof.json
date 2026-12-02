@@ -1,0 +1,27 @@
+{
+  "scope": "Standalone and exact browser reimports; no level transforms, donors or navigation.",
+  "models": [
+    {
+      "file": "wsc-module-087-switchglass-canopy.glb",
+      "size": [
+        14.56025,
+        6.08408,
+        8.11638
+      ],
+      "triangles": 10440,
+      "bytes": 515576,
+      "sha256": "5c00fb8fc0a6c4e646d4c323d172f7dd148e84a34c2e5fcd4ddc0d8c68b20669"
+    },
+    {
+      "file": "wsc-prop-142-split-lane-wayfinder.glb",
+      "size": [
+        4.136,
+        2.1805,
+        0.64
+      ],
+      "triangles": 508,
+      "bytes": 93876,
+      "sha256": "f06283eeb9690ccd911493fe90954e4e40a0ab6e19e461fcef313c226e4adf5a"
+    }
+  ]
+}
