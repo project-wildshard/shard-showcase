@@ -18,3 +18,10 @@
   stand-alone manual (links to the audit and notes become plain text,
   the State line says where they are) and a room edition of the skill.
   One source here; rooms never edit their copy.
+- The room copy was not enough. The builders run on the Mac mini,
+  whose shard-showcase checkout was 30 commits old, so the notes the
+  manual names were "not on this disk". `room-copy.mjs` now copies the
+  audit and every note into the room (`docs/`, `docs/reference/`) with
+  their links intact. The manual also gave the phone queue's old path;
+  it is `src/scripts/memory/iphone/phone-queue.mjs` in engine, and the
+  manual now says what to do on a machine that has no phone queue.

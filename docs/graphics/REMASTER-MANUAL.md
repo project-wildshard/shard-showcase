@@ -98,9 +98,15 @@ make everything obey it at full strength.
   (*Governors and warm-up*). Where tiers differ a technique says
   **Full** and **Phone**; with no tier line it is the same on every
   tier.
-- **Phone numbers** come through the engine's phone queue
-  (`node scripts/memory/iphone/phone-queue.mjs submit --
-  <script>`, meta `AGENTS.md`), with the device named beside every number. Jake is never asked to measure.
+- **Phone numbers** come through the engine's phone queue, run from
+  the engine checkout (`~/projects/games/wildshard/engine`) on the Mac
+  that holds the test phone: `node
+  src/scripts/memory/iphone/phone-queue.mjs submit -- <script>`. Name
+  the device beside every number. Jake is never asked to measure. A
+  session that cannot reach that checkout measures a 402×874 desktop
+  viewport instead, labels every such number "desktop viewport", and
+  leaves the phone fit (§6 step 7) open with one line in the look doc
+  saying a phone run is owed.
 - **Two names.** *The look doc* is the room's `docs/LOOK.md`. *The media
   set* is the room's `docs/media/`, shot by its own capture script.
 - **Jake's standing rules for looks:** *"Every seen m², full polish."*

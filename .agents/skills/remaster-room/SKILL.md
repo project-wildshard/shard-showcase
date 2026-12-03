@@ -51,8 +51,10 @@ hero view, before any code changes.
   here, so the room gets its own copy before work starts: write
   `docs/graphics/room/rooms/<room>.md` (the room's starting point, 400
   words at most), then run `node docs/graphics/room/room-copy.mjs <room>
-  <room checkout>`. It writes the room's `docs/REMASTER.md`, a
-  stand-alone `docs/REMASTER-MANUAL.md` and this skill's room edition.
+  <room checkout>`. It writes the room's `docs/REMASTER.md`,
+  `docs/REMASTER-MANUAL.md`, the audit, every note under
+  `docs/reference/` and this skill's room edition, so a room session on
+  any machine has all of it.
   `docs/graphics/` here stays the one source: after any change to the
   manual, re-run the copy for every room that has one (Brasscap and
   Cratefall today).
