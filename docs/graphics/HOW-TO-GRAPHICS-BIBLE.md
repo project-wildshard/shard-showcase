@@ -3961,8 +3961,8 @@ k *= k; col += uLift.rgb * (uLift.a * k * k);
   display values. A shader falloff on an emitter above 1.0 vanishes
   once the tone map clips it: scale the falloff with luminance, or
   apply it after exposure (Cratefall L11, the drum glass).
-- **Source**: `reference/max-ladders.md` §16 rung 2;
-  `techniques-cratefall.md` §0 piece 4.
+- **Source**: `reference/max-ladders.md` §16 rung 2; Cratefall's
+  ledger, §0 piece 4.
 
 ### 10.4 Exposure: a light meter underground, a constant per key outdoors
 

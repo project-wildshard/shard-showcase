@@ -51,3 +51,7 @@
 - GB14 commit: skill pointers, the standalone room copy, the manual,
   redline and audit report moved to project/archive/graphics/, D43.
 - (GB15 notes committed after GB14.)
+- Room copy run into Brasscap (455b2d7) and Cratefall (02217f6). Its
+  first real run dropped links between notes inside the room too; it now
+  drops only links that leave what the room gets. One ledger file name
+  left the bible.

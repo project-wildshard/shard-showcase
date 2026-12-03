@@ -51,11 +51,19 @@ const ROOMS = [
 ]
 if (!ROOMS.some(([slug]) => slug === room)) fail(`unknown room: ${room}`)
 
-/** Make one text stand alone in this room. */
-const standalone = (text, name) => {
+/** Make one text stand alone in this room. `from` is its source path
+ *  under docs/graphics/ (null: its links are already the room's). */
+const standalone = (text, name, from = null) => {
   let t = text
-  // links that leave docs/: keep the words, drop the link
-  t = t.replace(/\[([^\]]+)\]\((?:\.\.\/)+[^)]*\)/gu, '$1')
+  // a link that leaves what the room gets: keep the words, drop the link
+  if (from) {
+    t = t.replace(/\[([^\]]+)\]\(([^)\s#]+)(#[^)]*)?\)/gu, (whole, label, link) => {
+      if (/^[a-z]+:/iu.test(link)) return whole
+      const to = relative(graphics, resolve(dirname(join(graphics, from)), link))
+      const kept = to === 'HOW-TO-GRAPHICS-BIBLE.md' || to === 'reference' || to.startsWith('reference/')
+      return kept ? whole : label
+    })
+  }
   for (const [slug, names, label] of ROOMS) {
     if (slug === room) continue
     for (const n of names) {
@@ -95,15 +103,16 @@ bible = bible.replace(/Their ledgers, with\nevery entry's full text, are[\s\S]*?
 
 // Build every copy in memory first, so a failure writes nothing.
 const files = new Map()
-files.set(join(out, 'docs', 'REMASTER.md'), standalone(readFileSync(roomFile, 'utf8'), `rooms/${room}.md`))
-files.set(join(out, 'docs', 'HOW-TO-GRAPHICS-BIBLE.md'), standalone(bible, 'the bible'))
+files.set(join(out, 'docs', 'REMASTER.md'), standalone(readFileSync(roomFile, 'utf8'), `rooms/${room}.md`, `room/rooms/${room}.md`))
+files.set(join(out, 'docs', 'HOW-TO-GRAPHICS-BIBLE.md'), standalone(bible, 'the bible', 'HOW-TO-GRAPHICS-BIBLE.md'))
 files.set(join(out, '.claude', 'skills', 'remaster-room', 'SKILL.md'), standalone(readFileSync(join(here, 'room-skill.md'), 'utf8'), 'room-skill.md'))
 const walk = (dir) => readdirSync(dir).flatMap((f) => (statSync(join(dir, f)).isDirectory() ? walk(join(dir, f)) : [join(dir, f)]))
 const notes = walk(join(graphics, 'reference'))
 const binaries = []
 for (const f of notes) {
   const to = join(out, 'docs', 'reference', relative(join(graphics, 'reference'), f))
-  if (f.endsWith('.md')) files.set(to, standalone(readFileSync(f, 'utf8'), `reference/${relative(join(graphics, 'reference'), f)}`))
+  const rel = relative(graphics, f)
+  if (f.endsWith('.md')) files.set(to, standalone(readFileSync(f, 'utf8'), rel, rel))
   else binaries.push([f, to])
 }
 
