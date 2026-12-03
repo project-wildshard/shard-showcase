@@ -23,9 +23,9 @@
     "agents:sync": "node src/scripts/.kit/agent-sync.mjs"
   },
   "dependencies": {
-    "@wildshard/cli": "0.9.13",
+    "@wildshard/cli": "0.9.14",
     "@wildshard/format": "npm:@wildshard/shard-format@0.82.12",
-    "@wildshard/sdk": "0.9.13",
+    "@wildshard/sdk": "0.9.14",
     "three": "0.186.0",
     "valibot": "1.5.0"
   },
@@ -44,7 +44,7 @@
   "binDependenciesInstaller": "pnpm",
   "binDependenciesProjectSettings": false,
   "wildshard": {
-    "migrated": "0.9.13",
+    "migrated": "0.9.14",
     "guide": "docs/GUIDE.md"
   }
 }
