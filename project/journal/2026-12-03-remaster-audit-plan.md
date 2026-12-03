@@ -25,3 +25,12 @@
   metadata), 50 Codex sessions in Brasscap. My first quick reading
   of the reviews said graphics rose in both rooms; Cratefall's stayed
   at 7.17 (`result.md`).
+- The report is out: `docs/graphics/REMASTER-AUDIT.md`, a private page
+  with drag-to-compare golden frames, and a twelve-item redline that
+  waits for Jake. Short version: the manual pointed the right way but
+  could not finish a night (an unreachable done test, stage 0 written
+  as a step, no phone, no stop). Brasscap's graphics rose a third of a
+  point; Cratefall's stayed flat after 38 critic rounds on one face.
+  RA3 said Cratefall never re-shot its goldens; the zone review's
+  media pass did, on the run's head build, so the page uses those.
+  The lanes' scripts moved from `tmp/` into the support folder.

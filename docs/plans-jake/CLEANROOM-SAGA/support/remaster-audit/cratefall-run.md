@@ -5,9 +5,9 @@
 The run: one Fable 5.2 coordinator, session `d068dd7f` (trailer
 `01RWPv9M1B…`), 2026-12-03 00:55Z to 15:29Z, in the room
 `showcase-zone-clean-room` from `0386cf2` to `f565b75` (134 commits,
-merges left out). Read only: git in the room, and the 375 MB log and
-its 11 subagent logs (22 files with their `.meta.json`) through the
-scripts in `tmp/remaster-audit/ra2/` (`extract.py`, `rounds.py`).
+merges left out). Read only: git in the room, and the 375 MB log and its
+11 subagent logs (22 files with their `.meta.json`) through the scripts
+in `scripts/` beside this file (`ra2-extract.py`, `ra2-rounds.py`).
 
 How to read the citations:
 

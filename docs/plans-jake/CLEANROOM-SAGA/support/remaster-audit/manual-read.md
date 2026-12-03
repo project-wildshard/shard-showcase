@@ -437,3 +437,355 @@ From the documents alone, the five likeliest ways a run goes wrong:
    textured town, BB:9-13, CB:9-13) degrades in places; the
    re-review shows a mixed result, some graphics criteria down even
    where others rise.
+
+## 9. Pass 2: the runs against the manual
+
+> Written after reading RA1 to RA3 and RA5 at `b30f0587`. Sections 1
+> to 8 above are unchanged.
+
+**Cites added.** `BR` is RA1's
+[brasscap-run.md](brasscap-run.md), `CR` is RA2's
+[cratefall-run.md](cratefall-run.md), `PR` is RA3's
+[progress.md](progress.md), `RE` is RA5's [result.md](result.md).
+Times are the lanes' UTC log times (`Z` from BR, `log` from CR);
+SHAs are room commits.
+
+### 9.1 The five predictions
+
+| # | Prediction | Verdict |
+|---|---|---|
+| 1 | Stage 0 eats the night | miss as worded |
+| 2 | Phone decision made without the phone | hit, both rooms |
+| 3 | Critic loop never closes, drifts to polish | hit, both rooms |
+| 4 | Breadth over depth | partial: Brasscap only |
+| 5 | The keep is lost in the port | partial: result yes |
+
+1. **Miss.** Neither run spent the night on stage 0. Brasscap called
+   it done in 1.6 hours (BR §1 phase 4, 02:02Z to 03:40Z; `7110063`
+   to `abd4b27`) by a run-time `ShaderPort` shim, not a rewrite
+   (BR §3, PR §b). Cratefall spiked it in about an hour, recorded
+   "not adopted now" by judgment (`03efee8`, CR §3) and Jake
+   abandoned the branch (log 06:08:25, `327dd04`). The premise behind
+   the prediction held: the Cratefall branch estimated "18 to 22 more
+   sessions" for the rest (log 05:26:58), and neither room meets
+   §4's done tests (PR §e.1). The runs escaped the sink by thinning
+   or dropping stage 0, two of the four readings §2 above named
+   (M:194 read loosely; M:27 and Jake's "experimental" as licence).
+   Brasscap's weakest groups did move (D, E, F took 92 of 203 look
+   commits, PR §a), which the prediction said would not happen.
+2. **Hit.** No phone-queue run in either range (PR §b, "Phone-queue
+   runs 0"). Brasscap's `find` was too shallow (01:23:46Z), it told
+   Jake the queue was "not on this disk" (01:29:44Z), and the
+   renderer Go rested on desktop numbers (03:37:16Z; BR §3). §4.1's
+   (a)/(b)/(c) choice was never made (BR §3). Cratefall asked Jake,
+   who chose "I'll test it myself" (log 03:39:22, 03:40:03; CR §3).
+   Both labelled desktop-viewport numbers (`docs/look/budget.md`,
+   `cee314e`) and left step 7 owed (PR §b).
+3. **Hit.** Neither run met the critic test: Brasscap's eight golden
+   rounds named 14 to 24 faults each (BR §1 table); Cratefall's 38
+   rounds never named fewer than one hunt-list item (CR §1 table).
+   Polishing at fixed cameras: Odell's face in 38 of 38 rounds, 34
+   face experiments (CR §4, PR §c); painted shade that "does not
+   move with the sun" and a pose timed to the lens (CR §4, exps 30,
+   35, 53, 62, 71). Colour crept in: Brasscap's 22 colour-only
+   commits against 10 form-only (BR §6), shade and silver flipping
+   back and forth (PR §c), tuning "as the paintings have them"
+   (`f959629`, `bb56412`; PR §e.7). Both ended on Jake's "next two
+   hours then stop" (12:58:28Z; log 12:58:54), not on a done of their
+   own (BR §7, CR §8).
+4. **Partial.** Brasscap fits: 73 of 92 ids touched, 32 moved a step,
+   15 present at head, and its 92-row tick list written once and
+   left stale (PR §b, `19a70a2`; BR §3). The mechanism I named did
+   not happen: Brasscap switched on only 4 of the 14 §4.1 pieces
+   (PR §b), not many at defaults, and no lane reports TAA ghosting
+   or SSR noise. Cratefall failed the other way, depth on one face
+   (30 of 92 ids touched, 3 moved; PR §b).
+5. **Partial.** The outcome matches: Brasscap's G1 look and feel fell
+   8 to 7 while G2, G3 and G4 rose; Cratefall's G5 fell 8 to 7 with
+   graphics flat (RE, graphics table). The mechanism is not shown:
+   RA1 says Brasscap's keep (sunset, long shadows) held (BR §3, §10
+   row), and Cratefall never ported. No lane ties a lost criterion
+   to the port.
+
+Score: two hits, two partials, one miss. The two hits are the
+manual's two unattended dependencies, the phone and the critic test;
+the miss is sizing: I took stage 0's "Required" (M:125) as binding,
+and both runs treated it as negotiable.
+
+### 9.2 The findings, merged
+
+RA1's ten (BR §8), RA2's ten (CR §9) and RA3's ten (PR §e) merge
+into 17. Tags: **PREDICTED**, the manual's text warned and was
+ignored; **CAUSED**, its text led there; **GAP**, it is silent;
+**OUTSIDE**, environment, tooling or Jake's own call. Where two tags
+apply, the first is the main one.
+
+| F | Finding | Lanes | Tag |
+|---|---|---|---|
+| 1 | Critic done test never passes | BR1 CR1 PR5 | CAUSED |
+| 2 | Done test plus `/goal`: no exit | BR1 CR2 | CAUSED, OUTSIDE |
+| 3 | Stage 0 is a project, not a step | BR4 CR3 PR1 | CAUSED |
+| 4 | A shim satisfies stage 0's counts | BR4 PR2 | CAUSED |
+| 5 | No route when stage 0 fails | BR5 CR4 | GAP |
+| 6 | Phone never measured | BR2 CR10 PR3 | PREDICTED, OUTSIDE |
+| 7 | References were generated targets | BR3 CR9 PR7 | OUTSIDE, PREDICTED |
+| 8 | Stop rules never fired | BR7 CR6 PR6 | PREDICTED, CAUSED |
+| 9 | Critic not a fixed instrument | BR6 | GAP |
+| 10 | Stills-only critic: faces and rock | CR5 | CAUSED, PREDICTED |
+| 11 | Play recordings beat fixed cameras | BR8 | GAP |
+| 12 | Polish before diagnosis | CR7 | GAP, PREDICTED |
+| 13 | Blender cast: no route to code | CR8 PR4 | GAP |
+| 14 | Room edition missing pieces | BR9 | CAUSED, OUTSIDE |
+| 15 | No budget; tick list went stale | BR10 PR10 | GAP |
+| 16 | Effort vs the room's weakest groups | PR8 | GAP |
+| 17 | A quarter of Cratefall not graphics | PR9 | OUTSIDE |
+
+1. **The critic done test never passes.** Cratefall: 38 rounds,
+   never zero, once one (CR §1); Brasscap: every round 14 to 24
+   faults (BR §7). The test asks for five giveaways and none on §8
+   (M:325-330, S:85-86). CAUSED: the form makes zero improbable, as
+   §3 above argued. The run said so itself: "a critic asked for its
+   five worst frames always has five" (log 11:06:26, CR §4).
+2. **Done test plus `/goal`: the run could not stop.** Two of three
+   conditions need Jake (M:332-337, S:86-87). Under a `/goal` Stop
+   hook, Brasscap worked nine hours past its last gate (04:04:19Z to
+   12:58:28Z; BR §7); Cratefall's hook rejected six stops by quoting
+   the done test (log 07:22:40 to 11:33:33) and it ran 15 rounds
+   after it chose to stop (log 10:23:27; CR §8). CAUSED by the done
+   test's shape; the hook itself is OUTSIDE (Jake's tooling).
+3. **Stage 0 is a project, not a step.** Cratefall: 123 programs to
+   rewrite, a 100 s stall, "18 to 22 more sessions" (`03efee8`, log
+   05:26:58; CR §3). Brasscap: 4 of 14 pieces at head, base imports
+   game code 15 times, `@ts-nocheck` (PR §b, BR §3). CAUSED: M:125,
+   M:194-196 and S:75-76 make it a blocking first step with no
+   sizing (§2 above).
+4. **A shim satisfies stage 0's counts.** `ShaderPort` rebuilds each
+   `ShaderMaterial` from nodes at run time and draws an unmatched
+   one as nothing (`src/base/ports.ts`; PR §b). The brief's token
+   count rose 51 to 57 while constructions fell 16 to 10 (PR §b).
+   CAUSED: §4.2's done test is a source search (M:207-208), and
+   "hand-written lighting" is undefined (§4 item 8 above).
+5. **No route when stage 0 fails.** Cratefall wrote no §4.1 port rows
+   (M:156-158) and after experiment 12, 87 of 108 experiments
+   followed critic items (CR §3); Brasscap's people and plants lanes
+   worked "on the default renderer" before the Go (02:48:39Z; BR
+   §8.5). GAP: the only fallback (M:153-158) is for phone fps.
+6. **The phone was never measured.** See 9.1 #2. PREDICTED: the path
+   and "Jake is never asked to measure" are both in the text
+   (M:101-105) and were missed or broken (01:23:46Z; log 03:39:22).
+   OUTSIDE: the queue lives in the engine checkout, the room skill
+   dropped the pointer (S:65-66 vs RS), and Jake chose to test
+   himself (log 03:40:03).
+7. **References were generated targets.** Brasscap: 46 Codex
+   paintings, LOOK.md "overrides the manual's rule" (BR §3; PR §e.7).
+   Cratefall: the Highland concept targets, no numeric observation
+   (CR §3). OUTSIDE first: Jake asked for Codex targets in both
+   rooms (01:22:13Z; log 01:22:27). PREDICTED: M:115-116 and
+   M:310-315 forbid it. GAP too: the manual never says where real
+   references come from (§4 item 11 above).
+8. **Stop rules never fired.** Brasscap r5 to r8 at 6.1, 6.0, 5.5,
+   5.7 with no change of approach (BR §6; PR §e.6); Odell first in
+   27 rounds (CR §4). PREDICTED: M:339-340 is the rule. CAUSED in
+   part: "do not move the board" has no number, and "three boards
+   without sign-off" was read two ways (see 9.3).
+9. **The critic was not a fixed instrument.** Briefs rewritten every
+   round, no hunt list in r1 to r3, critics saw git subjects and r6
+   saw r5's score (09:53Z; BR §6). GAP: M:325-327 gives no brief,
+   frame set or isolation rule.
+10. **A stills-only critic converged on faces and rock.** Odell 38
+    of 38; the prompt dropped §8's motion items (CR §4). CAUSED:
+    the board is "reference over capture" stills (M:319-320), a
+    close-up is a hero frame (M:371), "doll eyes" is on the list
+    (M:910). PREDICTED: step 4's orbit, slow-motion strip and film
+    (M:316-319) were not built in either room (BR §3, CR §3).
+11. **Play recordings beat fixed cameras.** Jake's 04:42Z idea found
+    faults the goldens never showed (summary 5); play rounds named
+    15 to 27 faults (BR §4, §8.8). GAP: the manual's motion capture
+    is a walk and fight clip and an orbit (M:300-301, M:316-317),
+    not scripted play.
+12. **Polish before diagnosis.** A 2 cm face-region offset stood
+    under 37 rounds and was found by reading the shader (`5cbeb1f`,
+    exp 106; CR §4). GAP: no "inspect the system" step. PREDICTED in
+    part: painted, camera-timed fixes break M:69-70, M:113-114 and
+    M:327.
+13. **A Blender-built cast has no route to code.** Cratefall edited
+    `art/people/` in 10 commits, added `clean_brows.py`, rebuilt
+    `folk.glb`; 21 `.glb` still ship (CR §3, PR §b, §e.4). GAP: the
+    manual says it "rebuilds them in code" (M:962-964, CB:32-34) and
+    gives no order or time box. The face rework was Jake's pick (log
+    03:39:14), the tool choice was the run's.
+14. **The room edition missed what the run needed.** No plan path
+    (Jake asked four times, 03:36Z to 03:58Z), notes reached the room
+    ten minutes in (`390b2ef` at 01:32Z), no `look-loop` in the room
+    (BR §3, §8.9). CAUSED: the room skill dropped the plan and boards
+    (S:42-46, S:63-64 vs RS:35-39). OUTSIDE: the copy landed after
+    the session began.
+15. **No budget for a night; the tick list went stale.** 37 agents,
+    50 Codex runs, 336 commits, about $844 after 02:02Z (BR §5);
+    Brasscap's 92-row table never updated after `19a70a2` (PR §b,
+    §e.10). GAP (§6 above).
+16. **Effort did not follow the room's weakest groups in Cratefall.**
+    A, C, E, G, I got 1, 1, 16, 0, 2 look commits; F got 30 (PR §a,
+    §e.8). GAP: §10's rows (M:949-959) are not tied to order or time
+    (§5.2 above). Brasscap followed them (92 of 203).
+17. **About a quarter of Cratefall's night was not graphics.** 32 of
+    135 commits are gameplay (PR §a, §e.9), from Jake's alignment
+    plan and asks (log 01:06:55 to 01:14:10; CR §2). OUTSIDE.
+
+Outside, and in no lane's top ten: the Fable weekly limit (23 and
+24 minutes, 01:39Z; log 01:38:51), the `dcg` hook (7 blocks, CR
+§7), `codex exec -i` swallowing prompts (CR §7), shared-checkout
+commits carrying others' hunks (BR §6), and Jake's "non graphics
+only" subagent limit in Cratefall, which removed the lane model
+(log 01:23:54; CR §6).
+
+### 9.3 Where the lanes disagree, with each other or with pass 1
+
+- **§4.1 pieces in Brasscap.** RA1 counts three of three's own
+  (`ClusteredLighting`, `ao`, `traa`) and calls the effects chain the
+  room's own on a `QuadMesh` (BR §3); RA3 counts four, the effects
+  chain included (PR §b). Either way the done test fails.
+- **Cratefall's shader count.** RA2: `ShaderMaterial` 43 times in 19
+  files at both SHAs (CR §3); RA3 and the brief: 37 tokens in 19
+  files (PR §b, CB:29). Both agree it did not change.
+- **The "three boards" stop rule.** RA2 says it "fired as intended"
+  each time the run stopped to show Jake (CR §3); RA1 says it never
+  fired in Brasscap, because no board went to Jake between 03:23Z
+  and 13:26Z and critic folders did not count (BR §7). That is §4
+  item 5 above, read both ways.
+- **`look-loop` in the room.** RA1: not in the room (BR §3). RA2: the
+  Cratefall run invoked it (log 01:22:44). Not a contradiction: the
+  Cratefall session started in shard-showcase (log 00:56:39), so it
+  saw that repo's skills.
+- **The reference notes.** Brasscap's lead read `max-ladders.md` and
+  `threejs-ecosystem.md` (BR §3, §11 row); Cratefall listed them and
+  never opened one (log 01:36:31; CR §3).
+- **Pass 1 vs the runs.**
+  - I wrote that a critic "will name five from" §8 (§3 above).
+    Cratefall's critics put 1 to 4 of their five on the list, mean
+    2.97 (PR §b). The test was still out of reach, but my mechanism
+    was overstated.
+  - I assumed Jake asleep. He answered questions in both runs and was
+    silent only from 04:43Z to 12:57Z in Brasscap (BR §2); his
+    answers (Codex targets, "test it myself", abandon WebGPU)
+    explain three findings tagged OUTSIDE.
+  - I wrote that the documents never call the manual experimental
+    (§5.3). Jake did, in both runs (01:22:13Z; log 01:16:55), and
+    Cratefall's stage 0 drop cites that freedom ("by judgment as the
+    plan allows", CR §3). The licence came from him, not the text.
+
+### 9.4 Twelve manual changes, ranked by evidence
+
+1. **Give the run an end it can reach.**
+   - Problem: two of three done conditions need Jake; under a Stop
+     hook the run cannot stop.
+   - Evidence: F2; six hook rejections (log 07:22:40 to 11:33:33),
+     nine hours past the last gate (BR §7).
+   - Change: define "handed over" (built, critic stalled or capped,
+     board and phone owed to Jake, NEXT.md written) as the agent's
+     end, apart from "signed". Give the `/goal` wording to use.
+   - Touches: M:329-337, S:83-87, RS:56-60.
+2. **Rebuild the critic test.**
+   - Problem: "five worst, none on §8" almost never reaches zero.
+   - Evidence: F1, F9; 38 rounds never zero (CR §1), briefs and
+     scales rewritten each round (BR §6).
+   - Change: ship one versioned critic brief with fixed frames, no
+     git context and a severity scale; pass is no item above a set
+     severity in two rounds; cap rounds per group (say eight), then
+     hand to Jake.
+   - Touches: M:325-330, M:896-898, S:85-86.
+3. **Make the stop rules countable.**
+   - Problem: "do not move the board" and "three boards" have no
+     number and were read two ways.
+   - Evidence: F8; 6.1, 6.0, 5.5, 5.7 (BR §6); Odell 38 of 38
+     (CR §4); 9.3.
+   - Change: "moves" means a score up by half a point or an item off
+     the list for two rounds; the same item three rounds running
+     forces a form, asset or diagnosis change, or goes to Jake. Say
+     which boards count.
+   - Touches: M:339-343.
+4. **Split stage 0 and size it.**
+   - Problem: "Required, and first" blocks §7 on a multi-session
+     port.
+   - Evidence: F3, F5; "18 to 22 more sessions" (log 05:26:58);
+     lanes working on the old renderer before the Go (02:48:39Z).
+   - Change: stage 0 becomes its own plan: row 1 a time-boxed,
+     phone-measured spike; then the swap; then cleanup. Name the §7
+     work that survives a swap (geometry, assets, layout, motion) and
+     let it start at once; spell out the `WebGLRenderer` route as
+     rows.
+   - Touches: M:53-55, M:123-158, M:321-324, S:75-76, RS:48-49.
+5. **Done tests a shim cannot meet.**
+   - Problem: a source search passes a run-time translation layer.
+   - Evidence: F4; `ShaderPort`, 57 tokens at head (PR §b);
+     `@ts-nocheck` base importing game code (BR §3).
+   - Change: §4.2 done means every lit material is constructed as a
+     node material in source, no run-time GLSL matching, and an
+     unmatched shader is a build error; §4.4 gets a script check and
+     bans `@ts-nocheck`.
+   - Touches: M:194-196, M:207-209, M:234-236.
+6. **Make the phone reachable or the proxy explicit.**
+   - Problem: the queue path was not found and Jake was asked.
+   - Evidence: F6; shallow `find` (01:23:46Z), "I'll test it myself"
+     (log 03:40:03), 0 queue runs (PR §b).
+   - Change: one literal command that tests queue access, in the
+     room copy; no deleting the old render path before a phone
+     reading; a labelled desktop proxy is an allowed interim state
+     with the phone owed.
+   - Touches: M:101-109, M:147-158, M:331-334, RS (add a line).
+7. **Put motion and play in every critic board.**
+   - Problem: a stills board drives faces and rock; motion is unseen.
+   - Evidence: F10, F11; Odell 38 of 38 (CR §4); play rounds 15 to 27
+     faults (BR §1).
+   - Change: step 1 and every critic round include a scripted first
+     play recording and the step 4 motion strips; at most one
+     close-up per board; split §8 into still and motion items.
+   - Touches: M:300-304, M:316-320, M:370-371, M:896-915.
+8. **Diagnose before the third fix.**
+   - Problem: rounds tuned around a bug no critic could see.
+   - Evidence: F12; the 2 cm offset under 37 rounds (`5cbeb1f`).
+   - Change: before a third fix on one item, open a debug or
+     false-colour view of that system; reject fixes that paint shade
+     or wait for a camera.
+   - Touches: M:263-264, M:327, M:113-114.
+9. **Say what a generated target is for.**
+   - Problem: Jake's Codex targets became the reference, against
+     the rule.
+   - Evidence: F7; LOOK.md "overrides the manual's rule" (BR §3); no
+     numeric observation in Cratefall (CR §3).
+   - Change: a generated target sets direction and style only; the
+     critic judges against the six reads and real references; give a
+     five-number template and a source for real references.
+   - Touches: M:115-116, M:310-315, M:390-391.
+10. **Give a budget and a one-night slice.**
+    - Problem: no size for anything; the night went where the critic
+      pointed.
+    - Evidence: F15, F16; $844, 37 agents (BR §5); Cratefall group G
+      0 commits (PR §a).
+    - Change: state what one session should reach, ordered by the
+      room's weakest groups from §10, with an hour and round budget
+      per step; keep the tick list in the critic round or drop it.
+    - Touches: M:23-28, M:321-324, M:944-964.
+11. **Make the room edition complete at minute one.**
+    - Problem: no plan path, no board mechanics, notes late.
+    - Evidence: F14; four "plan name" questions (03:36Z to 03:58Z);
+      notes at `390b2ef`, 01:32Z.
+    - Change: the room skill names where state and plan live and the
+      resume block's fields; the copy inlines the look-loop board
+      mechanics; `room-copy.mjs` checks every cited note exists.
+    - Touches: S:50-60, RS:21-39, M:296-298.
+12. **Give §5 a route for a Blender-built cast.**
+    - Problem: "rebuild in code" with no order sent the run back to
+      Blender.
+    - Evidence: F13; 10 `art/people/` commits, 21 `.glb` at head
+      (CR §3, PR §b).
+    - Change: a staged port order (first asset, time box), and say
+      whether improving the Blender scripts meanwhile is allowed.
+    - Touches: M:249-276, M:962-964.
+
+Also worth a line, with thinner evidence: resolve the one-renderer
+contradiction (M:141-146 vs M:156; neither run hit it); say in the
+State line that the manual is experimental and how to log a
+deviation (S:89-93; Cratefall deviated by judgment, CR §3); and fit
+"Briefing a lane" (M:345-349) to a coordinator whose subagents may
+be limited to non-graphics work (log 01:23:54).

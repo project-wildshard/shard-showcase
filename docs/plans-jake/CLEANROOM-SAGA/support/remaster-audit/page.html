@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Remaster manual audit</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,500;6..72,600&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a review read by the person who wrote the manual
+   IDEA a critic's review board: before over after, scores pinned beside
+   PICTURE score dumbbells for both rooms, then drag-to-compare golden frames
+   COLOUR white ground, ink, Brasscap terracotta, Cratefall night slate
+   TYPE Newsreader titles + Inter text
+   LAYOUT finding + verdicts left, dumbbells right; pairs full width; findings in two columns */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121417);--ink:light-dark(#16181b,#e9e7e3);--mute:light-dark(#5b6068,#a3a7ad);--rule:light-dark(#e3e1dc,#2a2e34);--b:light-dark(#c4522b,#ef7d50);--c:light-dark(#34507a,#8fb0e0);--panel:light-dark(#f6f4f0,#1a1d21)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Newsreader,Georgia,serif;font-weight:600;letter-spacing:-.02em;line-height:1.08;text-wrap:balance;margin:0}
+h1{font-size:clamp(32px,4.4vw,50px)}
+h2{font-size:clamp(24px,2.8vw,32px);margin-bottom:14px}
+h3{font-size:20px;margin-bottom:6px}
+p{margin:0 0 12px;max-width:68ch}
+a{color:inherit}
+.band{padding:clamp(28px,4vw,60px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.top{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start}
+.lede{font-size:18px;color:var(--mute);margin-top:14px}
+.verdicts{list-style:none;padding:0;margin:22px 0 0;display:grid;gap:14px}
+.verdicts li{border-top:1px solid var(--rule);padding-top:12px}
+.verdicts b{display:block;font-size:15px}
+.tag{display:inline-block;font-size:13px;font-weight:600;padding:2px 8px;border-radius:4px;margin-right:6px;background:var(--panel)}
+.fig{position:relative;min-height:360px;background:var(--panel);border-radius:10px}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.legend{display:flex;gap:18px;flex-wrap:wrap;font-size:14px;color:var(--mute);margin-top:10px}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:6px;vertical-align:-1px}
+.note{font-size:13px;color:var(--mute)}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+.tabs button{font:600 15px Inter,sans-serif;min-height:44px;padding:0 16px;border-radius:8px;border:1px solid var(--rule);background:var(--bg);color:var(--ink);cursor:pointer}
+.tabs button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.tabs button:focus-visible,.cmp input:focus-visible{outline:3px solid var(--c);outline-offset:2px}
+.pairs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,520px),1fr));gap:22px}
+.cmp{margin:0}
+.cmp .frame{position:relative;aspect-ratio:8/5;overflow:hidden;border-radius:8px;background:#000;touch-action:pan-y}
+.cmp img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.cmp .after{clip-path:inset(0 0 0 var(--x,50%))}
+.cmp .line{position:absolute;top:0;bottom:0;left:var(--x,50%);width:2px;background:#fff;box-shadow:0 0 0 1px rgba(0,0,0,.35);pointer-events:none}
+.cmp .lab{position:absolute;top:8px;font:600 13px Inter,sans-serif;color:#fff;background:rgba(0,0,0,.55);padding:2px 8px;border-radius:4px;pointer-events:none}
+.cmp .l{left:8px}.cmp .r{right:8px}
+.cmp input{width:100%;margin:10px 0 2px;accent-color:var(--ink);height:28px}
+.cmp figcaption{font-size:14px;color:var(--mute)}
+.cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(20px,3vw,44px)}
+.list{margin:0;padding-left:20px}
+.list li{margin-bottom:10px}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--rule);vertical-align:top}
+th{font-size:13px;color:var(--mute);font-weight:600}
+td.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.hit{color:var(--b);font-weight:600}
+.changes{counter-reset:c;list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:14px}
+.changes li{counter-increment:c;background:var(--panel);border-radius:8px;padding:14px 16px 12px 48px;position:relative}
+.changes li::before{content:counter(c);position:absolute;left:14px;top:12px;font:600 22px Newsreader,serif;color:var(--b)}
+.changes b{display:block}
+.foot{border-top:1px solid var(--rule);font-size:14px;color:var(--mute)}
+code{font-size:.92em;overflow-wrap:anywhere}
+@media(max-width:860px){.top,.cols{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){table{font-size:13px}th,td{padding:6px 4px}}
+</style>
+</head>
+<body>
+<header class="band">
+<div class="wrap top">
+<div>
+<h1>The remaster manual pointed the right way but could not finish a night</h1>
+<p class="lede">Two Fable runs took the experimental manual into Brasscap and Cratefall overnight, 2026-12-02 to 03. Brasscap changed visibly; Cratefall barely did. Both failed at the same places in the manual.</p>
+<ul class="verdicts">
+<li><b>Was the manual good?</b>As a catalogue of what "maximum look" means, yes. As instructions for one agent and one night, no: the done test could not pass, stage 0 was weeks of work written as a step, the phone was out of reach, and nothing let a run stop on its own.</li>
+<li><b>Was the result good?</b>Mixed. Brasscap's graphics rose 6.67 to 7.00 on a new renderer with textured cliffs and ground. Cratefall's stayed at 7.17 after 38 critic rounds, mostly on one face. Neither reached the manual's finish line.</li>
+<li><b>What changes?</b>Twelve edits, led by an end the agent can reach, a critic that can pass, stage 0 split with a fallback, and motion and play on every board.</li>
+</ul>
+</div>
+<div>
+<div class="fig" id="dumb" role="img" aria-label="Review scores before and after for both rooms"><svg id="ds"></svg></div>
+<div class="legend"><span><i style="background:var(--b)"></i>Brasscap, R1 to R2</span><span><i style="background:var(--c)"></i>Cratefall, R2 to R3</span><span>hollow = before</span></div>
+<p class="note">Merged blind re-reviews by the zone review, out of 10. The two reviewers differ by about a point on graphics, so a third of a point is inside their spread.</p>
+</div>
+</div>
+</header>
+
+<section class="band" style="background:var(--panel)">
+<div class="wrap">
+<h2>Drag to compare the golden frames</h2>
+<p>Same camera, before the run and after it. Brasscap's after is its own re-shoot at <code>55cc218</code>; Cratefall's is the zone review's re-shoot of the run's head build <code>f565b75</code>.</p>
+<div class="tabs" role="group" aria-label="Room">
+<button id="tb" aria-pressed="true">Brasscap (7)</button>
+<button id="tc" aria-pressed="false">Cratefall (6)</button>
+</div>
+<div class="pairs" id="pairs"></div>
+</div>
+</section>
+
+<section class="band">
+<div class="wrap">
+<h2>The two runs side by side</h2>
+<div class="scroll">
+<table>
+<thead><tr><th></th><th>Brasscap</th><th>Cratefall</th></tr></thead>
+<tbody id="side"></tbody>
+</table>
+</div>
+<p class="note" style="margin-top:10px">Brasscap's spend counts from 02:02Z only. Cratefall's earlier review predates the run's base, so its change is not the remaster alone.</p>
+</div>
+</section>
+
+<section class="band" style="background:var(--panel)">
+<div class="wrap cols">
+<div>
+<h2>Where the manual failed, in both rooms</h2>
+<ul class="list" id="fails"></ul>
+</div>
+<div>
+<h2>What worked</h2>
+<ul class="list" id="works"></ul>
+<h3 style="margin-top:22px">Predicted before the evidence was read</h3>
+<p class="note">A fresh agent read only the manual and wrote five predictions, then scored them against the runs.</p>
+<div class="scroll">
+<table><thead><tr><th>Prediction</th><th>Verdict</th></tr></thead><tbody id="pred"></tbody></table>
+</div>
+</div>
+</div>
+</section>
+
+<section class="band">
+<div class="wrap">
+<h2>Twelve changes to the manual, ranked by evidence</h2>
+<p>Proposals only. Each one is written out with the current and the new text in <code>docs/graphics/REMASTER-MANUAL-REDLINE.md</code>; nothing is applied until Jake picks.</p>
+<ol class="changes" id="changes"></ol>
+</div>
+</section>
+
+<footer class="band foot">
+<div class="wrap">
+<p>Sources in shard-showcase: <code>docs/graphics/REMASTER-AUDIT.md</code>, and the lane files in <code>docs/plans-jake/CLEANROOM-SAGA/support/remaster-audit/</code> (session logs, commit census by script, the manual read cold, the re-review scores). Ten claims were re-checked against git and the logs; all held. Ask A34, 2026-12-03.</p>
+</div>
+</footer>
+
+<script>
+{
+const scores=[
+ {k:'Graphics',b:[6.67,7.00],c:[7.17,7.17]},
+ {k:'Zone, content',b:[6.92,7.42],c:[7.58,7.42]},
+ {k:'Fun MMO',b:[5.92,6.83],c:[7.50,7.17]},
+ {k:'Animation',b:[6.12,6.62],c:[6.88,6.75]},
+ {k:'UI and HUD',b:[5.40,6.70],c:[7.40,7.10]},
+ {k:'Polish',b:[6.00,6.33],c:[6.33,6.50]},
+ {k:'Overall',b:[6.17,6.82],c:[7.14,7.02]}];
+const pairs={
+ b:[['main-street-d','Main Street'],['high-rim-d','High Rim'],['canyon-d','The canyon'],['mission-d','The mission'],['lazy-k-d','Lazy K'],['mother-lode-d','Mother Lode'],['storm-d','The dust storm']],
+ c:[['02-first-frame-d','First frame'],['03-town-square-morning-d','Town square, morning'],['05-dialogue-closeup-d','Dialogue close-up'],['06-town-night-d','Town at night'],['08-crate-fields-fight-d','Crate Fields fight'],['10-pallet-docks-d','Pallet Docks']]};
+const side=[
+ ['Coordinator wall time','14.1 h','14.6 h'],['Commits in range','336','135'],['Graphics commits','208 (62%)','70 (52%)'],['Gameplay commits','28 (8%)','32 (24%)'],
+ ['Subagents','37 (24 Fable, 13 Opus)','11 Opus, gameplay only'],['Codex image sessions','50','0'],['Critic rounds','8 golden, 3 play','38'],
+ ['Stage 0','swapped, by a shim','tried, dropped'],['Phone measured','no','no'],['Model files at head','0','21 .glb'],
+ ['Techniques in place (of 92)','6 → 15','13 → 14'],['Spend','about $844','not split out']];
+const fails=[
+ ['The done test could not pass.','A critic asked for "five worst" always names something: 38 Cratefall rounds, never zero; Brasscap sat at 6.1, 6.0, 5.5, 5.7.'],
+ ['Nothing let the run stop.','Two of three done conditions need Jake. Cratefall\'s Stop hook refused six stops; Brasscap ran nine hours past its last gate.'],
+ ['Stage 0 is a project written as a step.','Cratefall\'s spike stalled at "18 to 22 more sessions". Brasscap passed the source checks with a run-time shim that draws unknown shaders as nothing.'],
+ ['No route when stage 0 stalls.','In Cratefall the critic took over: 87 of 108 experiments chased critic items, none touched motion or the image.'],
+ ['The phone was out of reach.','No phone-queue run in either room. Brasscap deleted its old renderer on desktop numbers.'],
+ ['The critic was not an instrument.','Briefs rewritten each round, git context leaked, stills only: Odell\'s face named 38 of 38 times.'],
+ ['References and Blender.','Generated paintings became colour targets; Cratefall\'s faces were tuned in Blender, against §5.'],
+ ['No budget, a thin room copy.','No size for one night; no plan path, no look-loop skill and late notes in the room.']];
+const works=[
+ ['Direction first.','Brasscap\'s style pick from painted targets took Jake three minutes and set the night\'s look.'],
+ ['The renderer swap is doable.','Brasscap ran the whole game on WebGPURenderer by default about two hours in.'],
+ ['The room notes aimed the effort.','Brasscap\'s weakest groups got 92 of its 203 look commits.'],
+ ['Play recordings, Jake\'s idea.','Scripted first-play sheets found 15 to 27 faults a round that fixed cameras never showed.']];
+const pred=[['Stage 0 eats the night','miss'],['Phone decided without the phone','hit, both'],['Critic never closes, drifts into polish','hit, both'],['Breadth over depth','partial'],['The keep is lost in the port','partial']];
+const changes=[
+ ['An end the run can reach','"Handed over" is the agent\'s end; "signed" is Jake\'s. /goal names the hand-over.'],
+ ['A critic that can pass','One versioned brief, no git context, severity 1 to 3, pass on no severity 3 twice, eight rounds at most.'],
+ ['Stop rules with numbers','Define "moves the board"; the third round on one item forces a new method.'],
+ ['Stage 0 split and sized','A two-hour phone spike, then swap, then cleanup; swap-proof work starts at once; an ordered WebGL route.'],
+ ['Done tests a shim cannot pass','Node materials in source; an unknown shader is a build error; a script checks the base.'],
+ ['The phone, or an explicit proxy','An access check in step 1; no deleting the old path first; a labelled desktop proxy for the hand-over.'],
+ ['Motion and play on every board','The scripted first-play recording, the orbit walk and the slow strip; one close-up at most.'],
+ ['Diagnose before the third fix','A debug view and a written cause before fixing one item a third time.'],
+ ['What a generated target is for','Direction and style only, never the reference or a colour target.'],
+ ['A budget and a one-night slice','What one session reaches, in weakest-group order, with hours and agents capped.'],
+ ['A room copy complete at minute one','Plan path, board mechanics inlined, a copy that fails on a missing note.'],
+ ['A route from Blender to code','A port order with time boxes; no looks work on Blender scripts meanwhile.']];
+const esc=s=>String(s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+document.getElementById('side').innerHTML=side.map(r=>`<tr><td>${esc(r[0])}</td><td>${esc(r[1])}</td><td>${esc(r[2])}</td></tr>`).join('');
+const li=a=>a.map(r=>`<li><b>${esc(r[0])}</b> ${esc(r[1])}</li>`).join('');
+document.getElementById('fails').innerHTML=li(fails);
+document.getElementById('works').innerHTML=li(works);
+document.getElementById('pred').innerHTML=pred.map(r=>`<tr><td>${esc(r[0])}</td><td class="${r[1].startsWith('hit')?'hit':''}">${esc(r[1])}</td></tr>`).join('');
+document.getElementById('changes').innerHTML=changes.map(r=>`<li><b>${esc(r[0])}</b>${esc(r[1])}</li>`).join('');
+
+const s=document.getElementById('ds');
+const draw=()=>{
+ const W=s.clientWidth,H=s.clientHeight,cs=getComputedStyle(document.documentElement);
+ const nar=W<520,L=nar?96:122,R=18,T=34,B=30,lo=5,hi=8;
+ const x=v=>L+(v-lo)/(hi-lo)*(W-L-R);
+ const rowH=(H-T-B)/scores.length;
+ let o='';
+ for(let v=lo;v<=hi;v+=nar?1:0.5){o+=`<line x1="${x(v)}" x2="${x(v)}" y1="${T-8}" y2="${H-B}" stroke="var(--rule)"/>`;o+=`<text x="${x(v)}" y="${H-10}" font-size="13" text-anchor="middle" fill="var(--mute)">${v%1?v.toFixed(1):v}</text>`;}
+ scores.forEach((r,i)=>{
+  const yc=T+rowH*i+rowH/2,yb=yc-7,ycc=yc+7,bold=r.k==='Graphics'||r.k==='Overall';
+  o+=`<text x="${L-10}" y="${yc+5}" font-size="14" text-anchor="end" fill="var(--ink)" font-weight="${bold?600:400}">${r.k}</text>`;
+  [[r.b,yb,'var(--b)'],[r.c,ycc,'var(--c)']].forEach(([v,y,c])=>{
+   o+=`<line x1="${x(v[0])}" x2="${x(v[1])}" y1="${y}" y2="${y}" stroke="${c}" stroke-width="4" stroke-linecap="round" opacity=".55"/>`;
+   o+=`<circle cx="${x(v[0])}" cy="${y}" r="5.5" fill="var(--panel)" stroke="${c}" stroke-width="2.5"/>`;
+   o+=`<circle cx="${x(v[1])}" cy="${y}" r="5.5" fill="${c}"/>`;
+  });
+ });
+ o+=`<text x="${L}" y="18" font-size="13" fill="var(--mute)">Category score, before → after</text>`;
+ s.innerHTML=o;
+};
+const ro=new ResizeObserver(draw);ro.observe(s);
+
+const box=document.getElementById('pairs');
+const show=room=>{
+ const pre=room==='b'?'b':'c';
+ box.innerHTML=pairs[room].map(([f,n],i)=>`<figure class="cmp"><div class="frame" id="f-${pre}-${i}"><img src="img/${pre}-${f}-before.jpg" alt="${esc(n)}, before" loading="lazy"><img class="after" src="img/${pre}-${f}-after.jpg" alt="${esc(n)}, after" loading="lazy"><span class="line"></span><span class="lab l">Before</span><span class="lab r">After</span></div><input type="range" min="0" max="100" value="50" aria-label="${esc(n)}: drag to compare" id="r-${pre}-${i}"><figcaption>${esc(n)}</figcaption></figure>`).join('');
+ box.querySelectorAll('.cmp').forEach(fig=>{
+  const fr=fig.querySelector('.frame'),rg=fig.querySelector('input');
+  const set=v=>{fr.style.setProperty('--x',v+'%');rg.value=v;};
+  rg.addEventListener('input',()=>set(rg.value));
+  const mv=e=>{const r=fr.getBoundingClientRect();set(Math.max(0,Math.min(100,(e.clientX-r.left)/r.width*100)));};
+  fr.addEventListener('pointerdown',e=>{mv(e);fr.setPointerCapture(e.pointerId);});
+  fr.addEventListener('pointermove',e=>{if(fr.hasPointerCapture(e.pointerId))mv(e);});
+ });
+ document.getElementById('tb').setAttribute('aria-pressed',room==='b');
+ document.getElementById('tc').setAttribute('aria-pressed',room==='c');
+};
+document.getElementById('tb').addEventListener('click',()=>show('b'));
+document.getElementById('tc').addEventListener('click',()=>show('c'));
+show('b');
+}
+</script>
+</body>
+</html>

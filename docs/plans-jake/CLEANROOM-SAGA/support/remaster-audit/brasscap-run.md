@@ -24,11 +24,11 @@ Sources, all read only:
   is missing from most because the coordinator told its lanes at
   02:03:48Z to "Drop the `Claude-Session:` line".
 
-All times are UTC. Git times were converted from -0500. The scripts
-that produced every count here are in
-`tmp/remaster-audit/ra1/` of shard-showcase (`ext.py`, `subs.py`,
-`commits.py`, `codex.py`, `pairs.py`). "Inference" marks a reading
-that the logs suggest but do not state.
+All times are UTC. Git times were converted from -0500. The scripts that
+produced every count here are in `scripts/` beside this file (kept from
+`tmp/remaster-audit/ra1/`) (`ext.py`, `subs.py`, `commits.py`,
+`codex.py`, `pairs.py`). "Inference" marks a reading that the logs
+suggest but do not state.
 
 ## 1. Timeline
 

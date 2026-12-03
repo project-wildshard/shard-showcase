@@ -2,10 +2,11 @@
 
 > Written by: Claude
 
-> **State:** in progress, 2026-12-03. Jake: *"all of it approved do
-> it"*. ZR11 landed (Brasscap R2 6.82, Cratefall R3 7.02), so nothing
-> is held. Open: RA1–RA4 (four Opus lanes), then RA5–RA7 (this
-> session). Ask: A34.
+> **State:** in progress, 2026-12-03. RA1–RA6 done: the report is
+> `docs/graphics/REMASTER-AUDIT.md`, the page
+> https://claude.ai/artifact/69wnSfkPxpv9hBaWvD8CzZ. Open: RA7, the
+> redline `docs/graphics/REMASTER-MANUAL-REDLINE.md`, waiting on Jake
+> to pick its items. Ask: A34.
 
 Saga: [cleanroom saga](2026-11-26-opus-cleanroom-saga-master-PLAN.md),
 beside the zone review. Surveyed 2026-12-03 against this repo at
@@ -88,13 +89,13 @@ RA4 does not see RA1–RA3's findings until it has written its own.
 
 | Row | Work | Done when | State |
 |---|---|---|---|
-| RA1 | Brasscap run | lane file, all cited | open |
-| RA2 | Cratefall run | lane file, all cited | open |
-| RA3 | Commits, progress | counts by script | open |
-| RA4 | Manual, read cold | lane file, all cited | open |
-| RA5 | Result: ZR11 | both deltas in report | open |
-| RA6 | Report and page | doc + page live | open |
-| RA7 | Manual redline | Jake has it | open |
+| RA1 | Brasscap run | lane file, all cited | done b30f0587 |
+| RA2 | Cratefall run | lane file, all cited | done b30f0587 |
+| RA3 | Commits, progress | counts by script | done b30f0587 |
+| RA4 | Manual, read cold | lane file, all cited | done b30f0587 |
+| RA5 | Result: ZR11 | both deltas in report | done b30f0587 |
+| RA6 | Report and page | doc + page live | done 2026-12-03 |
+| RA7 | Manual redline | Jake has it | waiting on Jake |
 
 Outputs go in `support/remaster-audit/` next to this plan.
 
@@ -176,4 +177,4 @@ Outputs go in `support/remaster-audit/` next to this plan.
 
 ## Open decisions for Jake
 
-- None until RA7's redline.
+- Which of the redline's twelve changes go into the manual (RA7).
