@@ -12,3 +12,8 @@
   untried techniques, the read receipt as a written rule. GB1 landed:
   the bible's skeleton, ten laws each from the rooms' evidence, the
   entry template, the index.
+- GB2: section 1 of the bible, the render base. Brasscap's real code
+  at 55cc218 (the renderer and pipeline, the tier picker, the material
+  factory swap, meshopt far LOD, the warm-up override, the ShaderPort
+  bridge), the porting traps from both rooms, and Cratefall's WebGL
+  route with its port order. Numbers checked against the ledgers.
