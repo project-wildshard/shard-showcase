@@ -3,19 +3,16 @@
 > Written by: Claude
 
 > **State:** in progress, 2026-12-03. Jake approved the plan
-> (*"Approved"*), said go on the reviews (*"Go and run zone review for
-> all the zones. I want to see the artifact board the heatmap upon
-> completion"*), then on the roll-out (question tool, 2026-12-01:
-> ZR6 and ZR7, then ZR8). Done: ZR1–ZR10 and ZR12. 2026-12-03, Jake:
-> Brasscap and the showcase room (Cratefall) finished their remasters,
-> so ZR11 re-reviews them first. Brasscap R2 is merged at 6.82
-> (`55cc218`); Cratefall's media is being re-shot at `f565b75`, then
-> its R3 triple runs. Then, on his word, ZR14 (the catalogue from each
-> room's latest review), ZR15 (their new briefs) and ZR16 (all seven
-> other R1 briefs redone against it, a full triple each). The board is
-> now https://claude.ai/artifact/Ck2ZtXLyRhUrKh2rXGvotG (15 rows; the
-> old link was published from another account and can't be updated
-> from this one). Open: ZR11, ZR13–ZR16. Ask: A28.
+> (*"Approved"*) and each step after it. Done: ZR1, ZR3–ZR10, ZR12–ZR16
+> (ZR2 dropped). Today: Brasscap R2 merged at 6.82 and Cratefall R3 at
+> 7.02 (both remastered); the catalogue rebuilt from each zone's newest
+> round; all nine rooms hold a fresh brief (`docs/BORROW-R<n>.md`) and
+> the two re-reviewed rooms their new review; the scratch emptied on
+> Jake's word. Board: https://claude.ai/artifact/Ck2ZtXLyRhUrKh2rXGvotG;
+> Cratefall pages: https://claude.ai/artifact/H72Ph986RdRHLKrqcWF5zQ (R3)
+> and https://claude.ai/artifact/3i8zZDydsPWdFCxjhiNqoT (R2 against R3).
+> Open: ZR11 (re-review each room after it builds its brief) and ZR17
+> (waiting on Jake). Ask: A28.
 
 Saga: [cleanroom saga](2026-11-26-opus-cleanroom-saga-master-PLAN.md),
 beside phase 1. Surveyed 2026-11-30 against this repo at `c2d1d85`.
@@ -133,6 +130,7 @@ merged `REVIEW.md`; briefs as `support/zone-review/briefs/<room>-r1/`
 | ZR14 | **The catalogue from each room's latest review.** `board/rollup.py` counts one review per zone, the newest round (Brasscap R2, Cratefall R3), and `CATALOGUE.md` and `board/catalogue.json` are rebuilt. The board keeps every round as its own row. Jake, 2026-12-03: the follows *"should reflect the state of the 9 clean rooms"*. | the catalogue names no superseded review as a source, and the board is re-published. | done 2026-12-03: `board/rollup.py` keeps each zone's newest round (Brasscap R2, Cratefall R3; R1s and Cratefall R2 left out), `CATALOGUE.md` and `board/catalogue.json` rebuilt, the board re-published. G4 and P2 lost their 7 (only old Cratefall R1 had it), so both now point to an outside bar (new in `rollup_hand.py`); W9, M7 and U3 gained a room that reaches them. |
 | ZR15 | **Brasscap R2 and Cratefall R3 briefs.** A triple each (ZR8's way) from the room's new review and ZR14's catalogue, plus the short `ROOM.md`; each room gets `docs/REVIEW-R<n>.md` and `docs/BORROW-R<n>.md` as one pathspec commit pushed to its main (ZR9's way). Waits on both reviews. | both rooms hold both files on origin main, and the board shows the briefs. | done 2026-12-03: triples merged; Brasscap R2 projects 6.82 to 7.15, Cratefall R3 7.02 to 7.23. In the rooms: brasscap `21a5cc2` (REVIEW-R2) and `b644898` (BORROW-R2), cratefall `8f0fa5f` (REVIEW-R3) and `c8c7242` (BORROW-R3). `review_copy.py` takes a round. |
 | ZR16 | **Redo the seven other R1 briefs.** Their reviews still hold (no game change since), but their borrows lean on the old Cratefall (4–12 mentions each) and Brasscap (0–3). A full triple per room against ZR14's catalogue (Jake, question tool 2026-12-03: *"Full redo for all 7"*); `BORROW-R1.md` replaced in each room by a pushed pathspec commit. At most 5 Codex and 5 Opus at once. | all seven rooms' `BORROW-R1.md` on origin main come from the new catalogue. | done 2026-12-03: a fresh triple per room against ZR14's catalogue; `BORROW-R1.md` replaced and pushed: nalati `5a89c8c` (6.16 to 6.81), signal-dunes `787c5c1` (5.94 to 6.45), sky-reach `aef23c4` (5.84 to 6.61), nine-dragon `34f227f` (6.14 to 6.58), pine-hollow `2c8352d` (5.40 to 6.02), driftwood `f23759d` (5.80 to 6.58), mossgate `f386b5a` (5.76 to 6.57). Every `ROOM.md` is 400 words or fewer and names no other room. |
+| ZR17 | **Curb the reviewer gap.** Codex scores higher mostly by citing curated media frames (586 citations against Opus's 79), widest on G and A. A rule in `REVIEWER-BRIEF.md` for the next full round: a score of 8 or more needs a played shot, not only a library frame. Offered to Jake 2026-12-03, not yet answered. | Jake says yes or no; on yes, the brief carries the rule before ZR11's next re-review. | waiting on Jake |
 | ZR13 | **Empty the scratch.** `tmp/zone-review/` (8.3 GB on 2026-12-02) holds the captures the reviews cite as `O/` and `C/`. After ZR11's last re-review, delete the reviewers' folders, keeping only what a committed review still cites. | `tmp/zone-review/` is gone or under 1 GB and its `.keep` is removed. | done 2026-12-03, on Jake's word ("empty scratch folder please"): `tmp/zone-review/` deleted whole (11 GB), so the `O/` and `C/` shots the reviews cite are gone; the reviews' text and the rooms' `docs/media/` remain. |
 
 Later rounds (round 2 on toward best-in-class) start only on Jake's

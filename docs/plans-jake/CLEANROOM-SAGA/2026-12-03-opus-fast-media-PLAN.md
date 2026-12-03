@@ -3,9 +3,12 @@
 > Written by: Claude
 
 > **State:** in progress, 2026-12-03. Jake answered the four open
-> decisions (all as recommended, below). Done: FM1–FM3, FM5, FM6, FM9 (a whole
-> library in 5.5 min on Nalati, from 61 min for stills alone). Open:
-> FM4, FM7, FM8 (with Cratefall's re-copy), FM10. Ask: A35.
+> decisions (all as recommended, below) and set the pool at 3 browsers
+> after his MacBook load rule. Done: FM1–FM6, FM8–FM10: a whole library
+> from one command, the checks, the two opt-in staging options, and the
+> kit in all nine rooms (re-copied at `f11d1aad`). Open: FM7 (lane brief
+> rewrite and its 15-minute Nalati test), FM11–FM13 (found while
+> building). Ask: A35.
 
 Saga: [cleanroom saga](2026-11-26-opus-cleanroom-saga-master-PLAN.md),
 beside phase 1. It speeds up the kit the [media
@@ -68,6 +71,9 @@ faster than one browser, a third of the load of 8. Lanes use at most
 | FM8 | **Roll out to the eight kit rooms.** Copy the kit's changed files into each room's `tools/media/`, `cmp` them, one pathspec commit each, pushed to the room's main, while the room is idle. | all eight rooms' `tools/media/` match the kit on origin main and `check.mjs` passes in each. | done 2026-12-03: the kit at `2dc22718` in all nine rooms, one `tools/media` commit each: nalati `3a6c45a`, signal-dunes `46b58bb`, sky-reach `500dfac`, driftwood `776bf22`, pine-hollow `6fcb65b`, nine-dragon `c9aa71f`, mossgate `f07722e`, brasscap `e844597`, cratefall `0751d99` (keeps its `check.mjs`, `trailer/card.js`). `check.mjs` passes everywhere; a 4-still, 1-clip smoke per room matched the committed framing. Kept as the rooms' own: `trailer/vite.audio.config.ts` (the kit's imports a script no room has). Open: the kit README's "Why 8: on Nalati" was changed to "on one game" in eight rooms; the kit should drop the name too. `qa.mjs` flags old takes in Driftwood, Pine Hollow, Nine Dragon and Mossgate for the next re-shoot. |
 | FM9 | **Cratefall onto the kit.** An adapter, shot lists, clips and trailer files for the kit, replacing its pre-kit `lib.js` and shooter (Jake's pick). | Cratefall's full library shoots in one command within the target. | done 2026-12-03, room `8be6593`: `adapter.js`, ported `shots.js` and `clips.js` (same ids and counts), the kit's trailer files; `lib.js` gone. Static takes match the old ones (SSIM 0.98+); live fights and the intro differ run to run with either tool. Zone (123 takes) in 176 s on 6 browsers, so ~15-17 min for the whole library. For FM8: keep this room's `check.mjs` (sheet folders, sections kept as shot) and `trailer/card.js` (its own logo), or fold them into the kit; `tools/trailer/` can go once `docs/media/trailer/README.md` points at the kit. |
 | FM10 | **Fast pump.** Step staging frames on a message channel instead of `requestAnimationFrame` (3.75 s a take to 1.38 s on Nalati), with a few real rendered frames after every layout change so landscape and desktop frame right (the first try broke them). Opt-in per room like FM4. | FM6's diff passes on every room that turns it on, and FM1 shows the drop. | done 2026-12-03, off in every room: `adapter.fastPump` (and `--fast-pump`), staging frames back to back with real frames after every layout change and before the freeze; CSS animations and delayed timers follow the game clock (`init.js`). Nalati: 7.8 to 1.2 s a take, passes. Sky Reach: 6.5 to 1.5 s, fails on one shot (a HUD card still up in `features/mossback-sings`); a per-shot `fastPump: false` exists, untested. |
+| FM11 | **Nalati's stretched views.** The room's camera calls `setViewOffset(1, 1, …)`, which sets the camera's aspect to 1, so landscape and desktop takes come out stretched sideways (the library's too); found by FM4. Fix it in the room, then re-shoot its l and d takes. | A Nalati desktop take shows round things round, and the room's `qa.mjs` passes on the re-shot views. | open |
+| FM12 | **The 60 fps opt-in reaches the browser.** The kit's `cdp.mjs` drops `AGENT_BROWSER_INIT_SCRIPTS`, so Jake's 60 fps opt-in (`/Users/Shared/agent-browser/fps-60.js`) never applies and every take runs at 30 fps. Pass it through, copy to the nine rooms. | A shoot with the variable set measures 60 frames a second in the page; without it, 30. | open |
+| FM13 | **Re-shoot what `qa.mjs` flags, and turn fast pump on where it passes.** Stale takes flagged at FM8: Driftwood's `diving-bell` clip, Pine Hollow's nine panels (maybe false alarms: tune the check if so), Nine Dragon's `hud/shop` and its `dragon-line` clip, Mossgate's `golden/01-title`. Then `adapter.fastPump` in each room whose `bench.mjs --diff` passes (Nalati passed; Sky Reach needs `fastPump: false` on `features/mossback-sings`). | `qa.mjs` has no hard flag in the four rooms, and each room's adapter says whether fast pump is on, with its diff result. | open |
 
 ## Seams
 

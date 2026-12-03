@@ -69,3 +69,9 @@ its aspect to 1, so its landscape and desktop shots are stretched,
 in the library too. And the kit's browser launcher strips
 `AGENT_BROWSER_INIT_SCRIPTS`, so takes now run at 30 fps; the fixed
 clock keeps the frames the same, only slower.
+
+## Exit
+
+Plans and asks set true for the night; the leftovers (Nalati's
+stretched views, the 60 fps opt-in, the flagged takes) are rows
+FM11-FM13, and the reviewer-gap rule is ZR17, waiting on Jake.
