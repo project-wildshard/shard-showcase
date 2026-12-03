@@ -1,0 +1,6 @@
+# Rainchain Court · W11a West Plaza
+A verge-side drainage detail: formed copper bell cups and forged bracket, with a shaped sandstone catch and leaf grate. Ten droplets follow a visible three-second artwork loop. This is not a water simulation, a change to player collision, or a proposed claim that the native roof already drains here.
+
+`kit.mjs` is the editable asset source, including materials and runoff animation. `study.mjs` stages the archived wet paving kit, merchant house, quest board and lanterns with their recorded transforms, plus the original four-pool overlay. `reference.py` is the unmodified reference from art commit `3b74753ed19250de7e33baacc57a6c6f8387bfa0` and informs assembly only; do not run it from this folder. `pins.json` lists the five reference donors and the existing published catalogue pool overlay. Place all six at `public/assets/wildshard-art/` locally; the overlay is available in the existing art catalogue as `media/w11a-plaza-pool-overlay.glb`. Donors are not duplicated in this commit.
+
+Serve the repository root over HTTP with Three.js 0.187.0 mounted at `/__brasswick_deps__/three/`; use `capture.mjs <demo URL> <output dir>` with Playwright to verify donor hashes, capture the same-camera baseline and portrait/desktop views, and export and reimport both GLBs. Coordinates are metres, glTF Y-up.

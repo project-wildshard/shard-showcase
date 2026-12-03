@@ -1,0 +1,90 @@
+{
+  "scope": "W11a art study derived from exact wet/dry plaza staging; no native map, collision, rainfall simulation or friction edits.",
+  "reference": "3b74753ed19250de7e33baacc57a6c6f8387bfa0",
+  "fit": {
+    "x": -2.08,
+    "z": -3.5039910159111,
+    "y": -0.024000012218952177,
+    "h": 2.73,
+    "support": [
+      -3.8929910159111016,
+      -3.8929910159111003,
+      -3.8929910159111016,
+      -3.8929910159111016,
+      -3.8929910159111003,
+      -3.8929910159111016,
+      -3.8929910159111016,
+      -3.8929910159111016,
+      -3.8929910159111016
+    ],
+    "supported": 16,
+    "supportGap": 0.0010000007748618422,
+    "poolClearance": 4.173686155317239
+  },
+  "floorModules": 9,
+  "overlayMeshCount": 4,
+  "laneRays": 555,
+  "catchFootprintProbes": 16,
+  "clipSeconds": 3,
+  "droplets": 10,
+  "pins": {
+    "wsc-arch-005-plaza-paving-kit.glb": "85b9ddb3f5c13a5168325fd4b6c34ccf0fde319a5c3511d67232ce6d762f97ea",
+    "town-gate-merchant-house.glb": "266fc52858b80847add0627c536c1421d1305e3092c846625937d1d6d80017fe",
+    "wsc-prop-004-lantern-post.glb": "fbaa76a0606141fcac37d45553b26072025586ac0f53be41d57daaf3beeb405b",
+    "wall-lantern.glb": "bdbdce040eee6e60693e110cdcdb25e1abc93d80ed4f79f7d2e72fc5490ecc09",
+    "quest-board.glb": "84b82ec701da4529f5d9403e137d10a28ea370b87ada4ba28f837dc0ba1472aa",
+    "w11a-plaza-pool-overlay.glb": "eb7034fbccd891fe6ab501c8dc38b24b8fb1818f2473e9afb7f705d1bf151a7e",
+    "../../demos/rainchain-court/reference.py": "dfcbce49d0b24f09c9bdb8381d32fa576aeba842a402b7a5c48c7d42845c8bbe"
+  },
+  "assets": [
+    {
+      "filename": "wsc-module-107-rainchain-sandstone-catch.glb",
+      "triangles": 2128,
+      "meshes": 25,
+      "min": [
+        -0.4231368298550302,
+        0.003000000026077032,
+        -0.4674999986886978
+      ],
+      "max": [
+        0.42313682985503015,
+        0.16233999984711409,
+        0.4231368298550302
+      ],
+      "bytes": 187472,
+      "sha256": "9c7ce3dfe11129e3b0a86ba49cbd3b4cb3a3fb7576b845d5371469998942ddaa"
+    },
+    {
+      "filename": "wsc-prop-166-brasswick-copper-rainchain.glb",
+      "triangles": 19560,
+      "meshes": 56,
+      "min": [
+        -0.14923989254491588,
+        0.2629981114442009,
+        -0.41501740324696745
+      ],
+      "max": [
+        0.14923989254491588,
+        2.9718301422195896,
+        0.1630821562477135
+      ],
+      "bytes": 174772,
+      "animation": {
+        "name": "Runoff | 3 s loop",
+        "loopSeconds": 3,
+        "tracks": 20,
+        "measuredDropletMovementM": 0.035598506661030274
+      },
+      "sha256": "077556b0435630b236505db702d77e24c22f06663f4db01bc48ce0d1668afe25"
+    }
+  ],
+  "reviewViews": [
+    "approach-desktop",
+    "detail-desktop",
+    "wide-desktop",
+    "before-desktop",
+    "approach-portrait",
+    "detail-portrait",
+    "wide-portrait"
+  ]
+}
