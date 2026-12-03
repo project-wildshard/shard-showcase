@@ -1,0 +1,39 @@
+{
+  "coordinateSystem": "glTF Y-up, metres; original centered pivots with fitted positions in proof",
+  "assets": [
+    {
+      "filename": "wsc-module-113-cairnlight-arcade.glb",
+      "bytes": 1143316,
+      "triangles": 15572,
+      "meshes": 3,
+      "min": [
+        -2.35945200920105,
+        -0.16857604682445526,
+        -1.1030000448226929
+      ],
+      "max": [
+        2.3556580543518066,
+        2.7413856983184814,
+        1.034538745880127
+      ],
+      "sha256": "8946a2910c9d22aec72191e38014382a826d130020ff08a014dde4f412445a6d"
+    },
+    {
+      "filename": "wsc-prop-172-cairnlight-relief-table.glb",
+      "bytes": 448160,
+      "triangles": 15116,
+      "meshes": 4,
+      "min": [
+        -0.8657171130180359,
+        -0.013387123122811317,
+        -0.5070000290870667
+      ],
+      "max": [
+        0.8633391261100769,
+        1.0908361673355103,
+        0.5069999694824219
+      ],
+      "sha256": "f0b0520eac5c67e6990fe2c4f9f3b2f2a58022691559a974dac4f60dab00ae0a"
+    }
+  ]
+}
