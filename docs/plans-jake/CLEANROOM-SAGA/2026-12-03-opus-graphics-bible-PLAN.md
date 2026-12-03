@@ -78,7 +78,7 @@ graphics doc an agent needs:
 | Row | Work | Done when | State |
 |---|---|---|---|
 | GB1 | Skeleton, laws, index | file + template | done 323190c8 |
-| GB2 | Render base, budget | section + code | done (next commit) |
+| GB2 | Render base, budget | section + code | done 09c7a564 |
 | GB3 | Light | section + code | open |
 | GB4 | Atmosphere and sky | section + code | open |
 | GB5 | Surfaces | section + code | open |
