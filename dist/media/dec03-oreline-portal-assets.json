@@ -1,0 +1,39 @@
+{
+  "coordinateSystem": "glTF Y-up, metres; original centered pivots with fitted positions in proof",
+  "assets": [
+    {
+      "filename": "wsc-module-114-oreline-transfer-portal.glb",
+      "bytes": 613272,
+      "triangles": 11078,
+      "meshes": 11,
+      "min": [
+        -13.84000015258789,
+        1.7881393032936899e-09,
+        -1.6100000143051147
+      ],
+      "max": [
+        13.84000015258789,
+        8.433937072753906,
+        1.6100000143051147
+      ],
+      "sha256": "330ed5c82b5ed9459e7d3cea3c28a5925a6889c3e1710357e76e8c2f4efd1fc4"
+    },
+    {
+      "filename": "wsc-prop-173-oreline-retired-drive.glb",
+      "bytes": 234996,
+      "triangles": 5118,
+      "meshes": 10,
+      "min": [
+        -0.8265931010246277,
+        0.002000001724809408,
+        -0.6299999952316284
+      ],
+      "max": [
+        0.8619999885559082,
+        1.1375000476837158,
+        0.6299999952316284
+      ],
+      "sha256": "bc12ea00302f18e55eb99604544522b8506f122b5a5136e37a58f5e13d8aff6c"
+    }
+  ]
+}
