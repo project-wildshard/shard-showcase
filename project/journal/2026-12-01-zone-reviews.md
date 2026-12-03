@@ -227,3 +227,13 @@ Cratefall's round-2 short brief (408 words) targets graphics, polish and
 animation from the R2 review; it and a scrubbed review sit in the room
 as docs/BORROW-R2.md and docs/REVIEW-R2.md, uncommitted. All nine rooms
 now hold a short brief.
+
+## Pushed to the rooms
+
+Jake: "ok all borrow and review must be committed and pushed", since
+the mac mini only sees what is on origin. Each room got one commit of
+its two files by pathspec, pushed to main: Pine Hollow 8bf41dd,
+Mossgate 874c8b5, Driftwood 95453a3, Sky Reach d50f8a3, Signal Dunes
+4963f2d, Nine Dragon e086975, Nalati 4f917d9, Brasscap 662149c,
+Cratefall (R2) ca38f48. Cratefall had moved 71 commits past 5b8326f by
+then; the R2 review stays as is.

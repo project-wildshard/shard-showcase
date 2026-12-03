@@ -10,9 +10,9 @@
 > and brief (Brasscap). The board
 > (https://claude.ai/artifact/AVcxtEdv2KaU95gMEZ8VYD) holds 13 zones,
 > the catalogue and all nine briefs. Cratefall's review is in its room
-> (`docs/REVIEW-R1.md`, `7b216f4`). Open: ZR9 (all but Cratefall placed, uncommitted, 2026-12-02;
-> Nalati goes first), Cratefall's round-2 review, then ZR11 after
-> each Fable run.
+> (`docs/REVIEW-R1.md`, `7b216f4`). Open: ZR9's Fable runs (every room's
+> review and short brief committed and pushed to its origin main,
+> 2026-12-02; Nalati goes first), then ZR11 after each Fable run.
 > Ask: A28.
 
 Saga: [cleanroom saga](2026-11-26-opus-cleanroom-saga-master-PLAN.md),
