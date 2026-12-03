@@ -3,661 +3,608 @@
 > Written by: Claude (Opus 5.5, merger). Drafts by Claude (Opus 5.5)
 > and Codex (GPT 6.2 sol), each blind.
 
-- **Room:** Mossgate Hollow (`mossgate`), repo
-  `~/projects/game-demos/mossgate-clean-room`
-- **Review:** `ZR/cleanroom-mossgate/REVIEW.md`, at room SHA
-  `3fa7f64919a847b1077499d4aa4972a02abca252`
-- **Overall:** 5.76 (two `?`: U4, P6)
-- **Categories:** G 5.67, W 6.17, M 6.33, A 6.12, U 5.10, P 5.17
-- **Weakest:** U (5.10), P (5.17), G (5.67); every category is under
-  7. Lowest rows: U2 0, W10 4, M1 4, U3 4, U10 4.
+- **Room:** Mossgate Hollow (`mossgate`,
+  `~/projects/game-demos/mossgate-clean-room`)
+- **Review:** `cleanroom-mossgate/REVIEW.md`, at SHA
+  `3fa7f64919a847b1077499d4aa4972a02abca252` (the room is unchanged
+  since; later commits are media and docs)
+- **Catalogue:** `CATALOGUE.md` as rebuilt from each zone's newest
+  round (Brasscap R2, Cratefall R3)
 - **Author:** merged (from `opus.md` and `codex.md`)
-- **Date:** 2026-12-01
+- **Date:** 2026-12-03
 
-The heart is there: the lamplighter pillar, the meadow's toys, the
-second land below, the parchment windows. What holds the zone back is
-where the player loses the next decision (waypoints, the Millrace
-exit, the camera, dead hub services, the finale's order), a world with
-no one else in it, a busy HUD, and thin ground between the landmarks.
-Fix the broken first, then spend the five borrows on the roads and
-ground, the fight camera, other folk, the HUD and the finale.
+| Category                | Score | ? |
+|-------------------------|------:|--:|
+| G Graphics              |  5.67 | 0 |
+| W Zone, content, world  |  6.17 | 0 |
+| M Good and fun MMO      |  6.33 | 0 |
+| A Animated and detailed |  6.12 | 0 |
+| U UI and HUD            |  5.10 | 1 |
+| P Polished, no slop     |  5.17 | 1 |
+| **Overall**             |  5.76 | 2 |
 
-## Fix first
+**Weakest categories:** U (5.10), P (5.17) and G (5.67); every
+category is under 7. The low rows: U2 (0), W10, M1, U3 and U10 (4),
+then G2, G4, W5, W6, A7, U11 and P1 to P4, P7 (5).
 
-Everything broken, before any new work. Words only; each item stands
-alone.
+**Best, to keep:** the lamplighter pillar (lit fires wake the ground,
+the staff's flame is a timer, First Light teaches it in four minutes);
+a meadow of different toys (barrel, butts, boar, shrine spirit,
+Thornring); the warm writing and finished parchment windows.
 
-**F1. A loading screen, and no upside-down first frame.** A cold start
-shows a blank page, a flat sky, then a frame of the terrain and the
-pond seen from below, then the title: no art, no words, no progress.
-Build a loading screen in the storybook look on the very first painted
-frame: a painted Hollow at first light (the pond and its lanterns);
-progress drawn as the lamplighter's flame creeping along a wick, with
-three or four named stages in the zone's voice that each report a real
-step ("Waking the hills", "Calling the folk home", "Finding your
-place", "Lighting the braziers"); one line of lamplighter lore or a
-tip, changing every 5 s; and a small thing to do while waiting (tap
-the lanterns on a string and each one catches). Reveal the title only
-after its dawn camera has drawn a correctly framed frame. Don't stretch
-the load to show the screen off. Check: record three cold starts (one
-throttled to a slow phone) and a warm Continue at phone portrait size,
-a frame every 50 ms from first paint to the title; every frame is
-loading art or a correctly framed scene, none has the camera under the
-ground or the water, and on the throttled start every stage name shows
-in order and at least two lines rotate.
+## 1. Fix first
 
-**F2. Waypoints point at the next reachable objective.** First Light's
-marker can lead to the pond brazier before Wren, and into the yard
-wall rather than through the gate; an area goal points at the middle
-of the pond, not the brazier. The Meadow Wakes' waypoint and map pin
-send a level-1 hero to the South Gate, about 200 m off in the level
-16-18 Barrow Downs, instead of the four meadow braziers. Point every
-goal at the nearest reachable unfinished objective by walking
-distance, never at a gate or region beyond the quest's band; the
-tracker names the target and the count left; at a blocked sightline
-the marker points through the next gate or path junction; after the
-last objective it leads back to the giver. Map pin, minimap and
-tracker name the same place at every step. Check: on a fresh save the
-marker leads to Wren, then to each of the three yard braziers through
-the gate. Just after First Light the waypoint, minimap and map all
-point at a meadow brazier within 150 m; following it from each of the
-four in turn, and again after a reload, never shows a region banner
-above levels 1-3, and after the fourth it leads to Granny Teasel.
+Everything here is broken or missing today. Do all of it before the
+borrows, and confirm each is still broken before fixing it.
 
-**F3. The ford and the Millrace finish out of Old Gulper's reach.** The
-chapter-two Ford Brazier, a level-1 objective, sits on a ledge under a
-cliff inside the reach of Old Gulper, a level-10 elite, who kills a
-level-1 hero on the approach. The barrel's gold finish drops a level-3
-hero into his attack radius, the medal card and Gulper's name and bar
-draw on top of each other, and the ravine has no visible way back up.
-Move the Ford Brazier onto the walkable meadow bank with a ramp from
-the road. Give Gulper a marked den in a side pool, reached by a signed
-spur off the road, his red level showing from 40 m. Give the barrel a
-flat landing shelf on the safe side of the pool, keeping the medal
-timing line before the dismount, and a path, steps or rope lift, seen
-from the pool, up to the mill road. Show the medal card on its own.
-Check: at level 1 light the Ford Brazier and walk back; at level 3
-finish the Millrace at gold pace (about 22 s) and once slower. In all
-three runs the hero stays at least 10 m outside Gulper's aggro and
-pursuit range, no foe above level 5 turns on the hero, the walk back
-to the mill road takes under 20 s, and no two HUD panels overlap. At
-level 10, walk the signed spur: Gulper can still be fought.
+1. **Cover the cold boot.** There is no loading screen (a blank page,
+   a flat sky), and every boot shows the terrain and the pond from
+   below before the title settles. Build a loading screen worth
+   looking at: a painted view of the Hollow at first light, the
+   zone's name, one line of the Hollow's lore, a practical tip that
+   changes each load, and progress by part (the land, the folk, the
+   creatures, the fires) that advances with real readiness. It stays
+   until the title camera can draw its intended view, then fades into
+   the title in about half a second. *Check:* a normal and a slowed
+   cold boot in portrait, landscape and desktop: the loading screen
+   from first paint, then the upright title, with no blank, sky-only
+   or underside frame between (step the first two seconds frame by
+   frame); three loads show three tips; Start and Continue each work
+   with one tap.
+2. **Point every waypoint at the current objective, by a walkable
+   route.** The Meadow Wakes points at the South Gate, about 200 m off
+   in the level 16-18 Barrow Downs, not at the meadow braziers; First
+   Light's first arrow leads to the pond brazier before Wren, and into
+   the yard wall rather than through the gate; an area goal points at
+   the middle of the pond, not its brazier. *Check:* from a fresh save,
+   follow the marker from the spawn to Wren, then to each open
+   objective of the first three chapters in turn: the arrow and the
+   map pin sit on a brazier or a person inside the chapter's own
+   country, move on as each is done, and walking straight at the arrow
+   never meets a wall.
+3. **Get the Ford Brazier and the Millrace out of Old Gulper's reach.**
+   The Ford Brazier, a level-1 objective, sits on an awkward ledge
+   inside the leash of a level-10 elite, who kills a level-1 hero on
+   the way in. The Millrace's gold finish drops a level-3 rider into
+   the same elite, its medal card and his title draw on top of each
+   other, and the bank out takes over a minute with no way back in
+   sight. Put the brazier and its respawn on a dry path outside the
+   leash, land the barrel in a pool away from any elite, and give a
+   player who wants Gulper a separate, readable approach. *Check:* a
+   level-1 hero lights every fire the chapter asks for and respawns at
+   the Ford with Gulper never turning to them; finishing the Millrace
+   at gold, silver and bronze on a level-3 save, no foe above level 5
+   is within 40 m of the landing, the result card is alone on screen,
+   and the mill path is regained on foot in under 30 s.
+4. **No snag on a marked route, and a way out of every drop.** A
+   straight walk stops dead on the Hollow yard wall, Fennick's props
+   on the east road, the bank under the Archery Green and the cliff
+   under the Ford Brazier; the Long Stair's top pitch is 51°; the
+   ravine below the weir and the ford cost over a minute with no way
+   back in sight. Open gaps or ramps at those four places, re-cut the
+   Long Stair to 35° or less (or give it steps and landings), and give
+   every place a player can drop into (the pool below the weir, the
+   ford ravine, the quarry pit, the barrow cutting) a visible way out
+   (steps, roots, a rope, a ramp) within 30 m of the landing. In talk,
+   the hero stops at arm's length and never stands inside the
+   speaker. *Check:* walk the yard exit, the east road, the Green
+   approach and the Long Stair both ways with ordinary movement: no
+   stall over 1 s. From each drop, back on a road within 30 s by hand.
+   Talk to Wren twice: the bodies never intersect.
+5. **Keep activity readouts apart.** In portrait the toasts run into
+   the tracker, the archery clock and the tracker overlap by about 60
+   x 61 px, and the Millrace result overlaps the elite's title; in
+   landscape the extra fire button covers part of the tracker.
+   *Check:* reproduce each state at 402 x 874 and 874 x 402 and
+   measure: no two boxes intersect; a snuffer raid reports each
+   changed fire once.
+6. **Open the bounty board.** The board by the gate gives no prompt,
+   even with wanted rewards waiting, and nothing opens the bounty
+   window. *Check:* walk up, open it from its prompt, track a hunt and
+   see progress after a kill; claim a finished elite bounty, see the
+   acorns and the title or trophy update, and reopen it after Continue
+   to see the claim kept and not payable twice.
+7. **Make the stable and the root lift work.** Bryony's "Visit the
+   stable" loops back to her greeting and Burdock's "Ride the root
+   lift" does nothing. *Check:* the stable offers the loaner boar (and
+   the owned boar once won over), and the loaner reaches the first
+   Boar Run pennant; the lift carries you between the Lantern Market
+   and the Hollow, stepping off on safe ground; both work again after
+   walking away and back.
+8. **Make Lamp Oil relight the flame.** It is used up but never
+   relights, though it says "re-lights your flame anywhere". *Check:*
+   let the flame go out away from any fire and use one bottle: the
+   stack drops by one, the flame and its timer return, and the next
+   brazier takes that flame.
+9. **Put the finale in order, and end on a card.** Lighting the Cold
+   Hearth plays "Morning, all the way down" while Old Hush still has
+   most of his health, and there is no zone-complete card, only a
+   chapter line and an epilogue talk. Play the banner once, when Old
+   Hush falls; after the hand-in, show one zone-complete card with
+   level, time played, fires lit, places found, course medals and
+   keepsakes, from the save. *Check:* light the hearth with Old Hush
+   alive, then die and return: nothing celebrates and the quest still
+   asks for him; beat him: the banner, then the card, each once; the
+   card can be seen again from the journal, and Continue keeps the
+   cleared state.
+10. **Restore the desktop aim toggle.** Right-click is the heavy attack
+    and charge, not first-person aim. *Check:* with the bow and the
+    sling, right-click and release stays in first person with the
+    reticle, a second click returns to third person, switching to
+    melee returns too; heavy works from its own key, and its key badge
+    and Controls entry match.
+11. **Let the staff reach a wisp.** Marsh wisps float outside melee
+    reach with no lock or assist. Give wisps a visible dip into reach
+    after they attack, and let a staff swing at a wisp within real
+    reach lift to meet it. *Check:* at the intended level, bait a
+    wisp's attack, dodge and land a staff hit in the dip, three times
+    on ordinary ground; the assist never pulls toward a foe beyond the
+    staff's reach.
 
-**F4. The bounty board opens.** The board by the Hollow gate is
-discovered and named, but gives no prompt, and no talk or menu opens
-the bounties, so ready rewards can never be claimed. Check: walk up
-and a "Read the bounties" prompt shows within 3 m; the bounty window
-opens; accept a posted hunt, see its progress, and claim it at the
-board; an already-earned elite reward pays its acorns and its trophy
-hangs on the inn wall; each is credited exactly once across closing,
-reopening and reloading.
+## 2. Five borrows
 
-**F5. Bryony's stable works.** "Visit the stable" just re-enters her
-greeting. Check: choosing it opens the stable within 2 s, with the
-loaner boar, the sty for a boar you have won and the way to the first
-pennant; take a loaner, mount, pass the first pennant, return it and
-take it out again; reload mid-loan and the stable offers the right
-next action.
+### Borrow 1: A camera that frames the hero, the foe and the speaker
 
-**F6. Burdock's root lift works.** "Ride the root lift" in the Lantern
-Market does nothing. Check: it carries the hero between the Lantern
-Market and the Hollow in a short ride, both ways and again after a
-reload, and sets them down on solid ground facing the way out at each
-end; when the lift is locked, the offer says why.
+Lifts G4 5 → 6, M7 6 → 7, A3 6 → 7, A5 6 → 7, P3 5 → 6, P4 5 → 6
+(with fix 4), A7 (with borrow 2).
 
-**F7. Lamp Oil relights the flame.** The item says it relights your
-flame anywhere; it is used up and does nothing. Check: let the staff's
-flame go out in Dewfall Meadow away from any brazier, use one Lamp Oil,
-and the flame, a full flame timer and the flame HUD come back together,
-then count down; repeat with a ranged weapon drawn; a use that can't
-restore a flame leaves the bottle in the pack.
+**Build:** Today the portrait camera sits so close that the hero's hood
+fills the middle and hides whoever you talk to or fight; it tucks into
+walls, roofs and trunks on ordinary routes; hits land from off screen
+with no warning; and small foes all wind up, flinch and die alike.
 
-**F8. The ending waits for Old Hush.** "Morning, all the way down"
-fires when the Cold Hearth is lit, with Old Hush still at most of his
-health. Lighting the hearth may advance the fight, but the ending beat
-fires only once the hearth is lit and Old Hush is down. Check: light
-it at high boss health and no ending shows; die and retry; win, and
-the ending plays exactly once; reload, and it doesn't play again.
+- **Follow camera.** Pull the boom back and up until, in portrait, the
+  hero stands in the lower third and is no taller than about a fifth
+  of the screen, with the road and the next landmark above; offset
+  enough to see a small foe's feet and the staff's swing. Landscape
+  and desktop keep the same framing, scaled. Free orbit stays outside
+  fights.
+- **Fights.** The camera eases (never snaps) so the hero and the foe
+  you are hitting are both in frame and the foe is never behind the
+  hood. A foe winding up on you from outside the view shows an ember
+  mark at that screen edge, pointing at it, at least 0.6 s before the
+  blow lands. Count every foe releasing an attack, ranged ones too,
+  against a limit of two attackers in ordinary fights.
+- **Read the blow.** Mosslings crouch before they leap and wisps dip
+  and flare before they lunge; both show a readable recovery after.
+  A staff hit holds a brief contact pause and knocks the foe back in
+  the hit's direction, in place of the full-body red flash. A mossling
+  and a wisp each die their own way.
+- **Talk.** When you talk to anyone the camera moves to a close-up
+  over the hero's shoulder: the speaker's face and hands in the upper
+  half, the words below. Leaving returns to the follow camera in under
+  half a second.
+- **Collision.** The camera pulls in front of walls, roofs, trunks and
+  cliff faces rather than passing through them, and thin things
+  between it and the hero (a trunk, a lamp post) fade out instead of
+  filling the screen.
 
-**F9. Desktop right-click is aim.** On desktop right-click is the heavy
-attack and its held charge. With a bow or sling drawn, one right-click
-enters first-person aim and stays there with no button held, and a
-second returns to third person; a setting offers hold instead. The
-heavy attack, tap and held charge, moves to its own key shown on the
-action bar; melee stays in third person. Check: with mouse and
-keyboard, the longbow and the sling each toggle aim; the heavy attack
-works from its new key; the prompts, key badges and Controls screen
-match the actions that fire.
+*Check:* a fixed board of eight portrait frames (the yard wall at the
+gate, the inn porch, the Ford respawn, the Archery Green bank, a
+thicket trunk, a Lantern Market stall, a talk with Wren, Old Hush's
+first exchange): no frame has the camera inside anything, each talk
+shows the speaker's face, each fight shows hero and foe together. In a
+pack fight with two foes placed behind the hero, the blows landed from
+out of view and the edge marks shown before them are equal in number.
+Run a mossling pack and a mixed marsh fight once with light attacks
+only and once with dodges and punishes: the second takes fewer hits.
+With damage numbers hidden, a viewer tells the two deaths apart.
 
-**F10. The camera and the hero keep out of solid things.** The camera
-passes into the yard wall, the inn roof, the cottages, tree trunks and
-the rock face by the ford (and sits against it after a Ford respawn),
-losing the hero or the view; the hero stands inside Wren in talk. Pull
-the camera in before it passes into a wall, roof, trunk or rock and
-ease it back out in the clear; stop the hero at least 1.2 m from
-whoever they talk to. Check: walk the yard's west wall, the gate, an
-inn corner, the cottages, the drover's east approach and a thicket
-trunk, and respawn at the ford, in portrait, landscape and desktop,
-capturing every 0.25 s: no frame has the view inside a mesh and the
-hero is never hidden for more than 0.3 s; talk to Wren from both sides
-and the two never overlap.
+**Source:** The outside bar for G4 and P4 (catalogue: the play camera
+never inside a wall or porch, a fight keeps foe and hero in frame, a
+spring arm that pulls in rather than clipping). Cratefall R3 for the
+pieces that exist in a room: its M7 note ("a red edge arc warns of
+off-screen hits"; at most two outdoor attackers, never more than one
+measured at level 1), its A5 note (the mite's gather and leap, a
+recovery window, deaths that break apart), and its seven-case framing
+sheet at
+`~/projects/game-demos/showcase-zone-clean-room/docs/media/alignment/camera-framing-after.jpg`.
+Brasscap R2's A3 note (impacts hold a short beat) and A7 note (turns
+and hand gestures read "once the talk camera pulls in").
 
-**F11. No overlapping HUD, one toast at a time, a minimap over the
-downs, a hint that retires.** In portrait the archery clock crosses
-the quest tracker, the toast stack runs into the tracker, and the
-Millrace result overlaps the elite's stat group; in landscape the extra
-flame button covers the tracker; snuffer toasts stack three deep, two
-of them identical; the minimap greys out over the Barrow Downs; the
-desktop log keeps "Find Wren Tallow by the hearth. WASD walk..." into
-chapter five. Let a course clock take the objective slot until the
-attempt ends; give the flame button a fixed slot of its own; show one
-toast at a time, 2.5 s each, queued, with identical lines merged into
-one with a count ("Snuffers at the Gate Brazier ×3"); draw terrain,
-the hero and nearby pins on the minimap over the downs; retire the
-opening hint once Wren is met. Check: one archery attempt, one flame
-use, one Millrace finish and one snuffer raid in portrait, landscape
-and desktop: measured panel rectangles overlap nowhere, no frame shows
-two toasts, and the tracker returns when play resumes; in the downs the
-minimap shows terrain, position and pins; after meeting Wren the
-opening hint shows nowhere.
+### Borrow 2: Travellers on the roads, folk on their rounds, word in the Hollow
 
-## Five borrows
+Lifts M1 4 → 6, M4 6 → 7, U10 4 → 6, A7 5 → 6, M3 6 → 7 (with fixes
+6 and 7), U5 (with borrow 3).
 
-### 1. Roads that lead, and ground that says where you are
+**Build:** The Hollow's roads run on to the rest of the world, but
+nobody else comes down them, its folk stand on one spot all day, and
+there is no talk beyond conversations.
 
-Lifts W10 4 → 6 (with F3), W9 6 → 7 (with F2, F3), G2 5 → 6,
-G5 6 → 7, P1 5 → 6, P3 5 → 6.
+- **Travellers.** At least eight named travellers in the zone at once:
+  other lamplighters, pilgrims and drovers, each with a name, a level,
+  a light-hearted title over their head ("Mostly Dry", "Friend to
+  Boars") and a look of their own (hood colour, hat, staff or bow).
+  They come in by the gate roads, head for the country that fits their
+  level, fight its foes, light their own lanterns, rest at the Kettle
+  and Wick and leave again. They never join your fights, take your
+  kills or loot, or touch your braziers. At least two are in sight in
+  the Hollow or on the meadow road in the first five minutes.
+- **They turn up.** When rain comes to the shrine, snuffers put a fire
+  out, the Thornring closes or the Walking Hill passes, one or two
+  travellers in that country arrive within a minute and say so; after
+  a snuffer raid one walks to the fire that went out.
+- **Word in the Hollow.** A chat icon with a count badge in a corner;
+  an unread badge marks a line addressed to you. It opens to tabs
+  (All, Hollow, Trade, System) with lines from travellers about what
+  is going on, naming the real place (a raid at the Stile, a rare seen
+  on the bog), and quick replies and emotes (a wave, "Morning!",
+  "Thanks!", "Where did it go out?"). You cannot type. The traveller
+  you answer replies within a few seconds. Out in the hills, about one
+  line every 30 to 90 s; loot and level lines go to System, not the
+  toast lane. On desktop it is a small dock, bottom left, that folds
+  back to the icon. Buying and selling stay in Marigold's two tabs.
+- **Folk on their rounds.** At least four of the Hollow's named folk
+  walk a round of two to four stops over the day (Bryony feeding the
+  boars and checking the stable latch, Wren going round the yard lamps
+  at dusk and lighting each by hand, a neighbour carrying water from
+  the pond to the inn), each with an idle and a speaking gesture that
+  fit the work, plus three or four folk and soot sprites who give no
+  quests doing small jobs. A quest giver keeps one post through their
+  working hours, their map pin follows them, and they stop, face you
+  for the talk, then finish their task.
 
-**Build:** The sites are dressed; the walk between them is bare green
-slope, plain tan block walls and banded slab cliffs, and a straight
-line snags.
+*Check:* a 15-minute walk from a fresh save sees at least six named
+travellers, receives at least ten chat lines, gets an answer from the
+same traveller to every quick reply, and sees one traveller go to a
+fire a snuffer put out. Five minutes watched from the yard without
+input sees four folk at two different stops; at dusk the yard lamps
+are lit by a person walking between them. Opening the drawer clears
+the badge.
 
-- **The first road walks clean:** one continuous waymarked walk from
-  the Pondside Brazier through the yard's gate to the Stile, the Mill
-  Pond, the ford and the Archery Green, with a direction cue at each
-  fork and the next landmark in sight (a coppiced willow by the mill
-  road, the Green's pennants above its bank). Move the drover's kit out
-  of the east approach; cut a ramp or steps into the Archery Green's
-  bank; replace the Long Stair's 51° top pitch with two switchback
-  flights of dressed steps and a waymarked landing, no steeper than 30°
-  on the main line. Leave 2 m clear on foot routes and 3 m where a
-  rider goes.
-- **Edges that hold:** a drystone wall, hedge or split-wood rail beside
-  every abrupt drop on a road, with visible openings at the places
-  meant for going down; every course finish has a way back to its
-  start that you can see from within 30 m of the finish.
-- **A landmark always in view:** from any point on a waymarked road,
-  one of the beacon towers, the quarry giant, the mill wheel or the
-  Hollow's smoke is in sight.
-- **Made things along the way:** drystone walls with mossy tops and
-  through-stones in place of the plain block walls, the yard's
-  included; along the roads, stiles and field gates, waymark stones
-  carved with a flame that glow once their region wakes, hay ricks,
-  sheepfolds, log benches, wayside shrines with small offerings,
-  hedgerows, peat stacks in the bog and rope-and-post rails on the
-  quarry rim. Finish each round the back and down to its footing.
-- **Each region its own ground:** meadow a warm gold-green with daisies
-  and buttercups; thicket deep moss, ferns, leaf litter and low roots;
-  bog ochre sedge, reeds, cotton grass and black pools; quarry pale
-  chippings, fractured shelves, spoil heaps and hoist ropes; ridge
-  short wind-combed grass, heather and bent thorn trees; downs pale
-  chalk turf, barrow mounds and leaning stones. Waking a region warms
-  its own colours, never one shared lime. At one junction players
-  actually cross in each of the six, dress a 25-40 m approach fully in
-  that ground with the region's landmark outline.
-- **Rock and caves:** break the banded cliffs seen from the roads into
-  stepped ledges with moss, grass tufts and scree at the foot; give
-  cave floors roots, stones, puddles and glowing moss; carve and
-  lichen the Thornring's stones.
+**Source:** Cratefall R3, the only room with M1 at 7: "Simulated
+adventurers chat about what is happening, turn up at the supply drop
+by name ... and answer quick replies"; its U10 note (a chat icon with
+a count badge, channels, quick replies and emotes) and U5 note (a chat
+window with tabs on desktop). Media:
+`~/projects/game-demos/showcase-zone-clean-room/docs/media/features/adventurers-p.jpg`
+(a named level-4 adventurer with a title; they "never join the
+player's party or touch their fights or loot") and
+`features/zone-chat-p.jpg` (five tabs, four quick replies and emotes).
+Folk rounds come from the A7 outside bar (NPCs on routines, an idle
+and a talk loop each, ambient townsfolk who are not givers); its
+weakness, "no NPC routines were seen", is why Cratefall is not the
+source for that half. Brasscap R2's M1 and A7 notes show townsfolk
+crossing the street on routines.
 
-Check: a bot walks every waymarked leg both ways at run speed, and the
-rider route on the loaner boar, and logs any stop over 1 s against
-geometry and any jump or scramble needed: zero. Sample a point every
-50 m along every road: two or more made things within 20 m of each,
-and a landmark in view. Six phone-size shots of the six dressed
-approaches, in daylight and in mist, HUD and region names hidden: a
-first-time viewer names all six by ground and outline. Orbit each
-dressed approach: no bare block backs, gaps or snags. On a fresh save,
-time the first 15 minutes on the game clock: no stretch over 60 s
-without something new to see, the meadow and the Millrace return
-checked on their own.
+### Borrow 3: A HUD that rests
 
-**Source:** The outside bar for the roads (W10 and W9: no zone above
-6). The catalogue's W10 bar: Wind Waker's landmark always in view,
-Jake's "not … a low texture, blurry cliff" from the road, a railed
-edge wherever a path runs beside a drop, no snag on a waymarked route;
-W9's GW2 density (a notice every 20-40 s) timed on a fresh save.
-Closest today, Nalati (clean room), W10 6: "the river road, bridge and
-switchback carry the big climbs". Cratefall for the dressing and the
-ground: G2 7, "The fields carry crates, outpost stalls, derricks,
-smelters, signal towers and pallet racking that look like things
-people use"; G5 8, "Each band reads at a glance by silhouette before
-its label". Media:
-`~/projects/game-demos/showcase-zone-clean-room/docs/media/zone/brasswick-market.jpg`
-(dense props at walking pace) and `.../zone/crate-fields.jpg` (a band
-read by its ground, a landmark on the road).
+Lifts U3 4 → 6, U11 5 → 7, U5 6 → 7 (with borrow 2), P2 5 → 6 (U4's
+measured layout too; it stays unscored until a real phone).
 
-### 2. A camera that shows the fight, the threat and the speaker
+**Build:** Today health, XP, acorns, five menu buttons, the minimap
+and the tracker all stay up on a quiet walk; toasts stack two or three
+deep with repeats; a course clock is a separate readout; and the
+desktop log keeps the opening instruction for good.
 
-Lifts G4 5 → 6 (with F10), M7 6 → 7 (with F3), M9 6 → 7 (with F9),
-A7 5 → 6 (with borrow 3).
+- **At rest** (no foe within about 20 m, full health): only the
+  minimap, the tracked step as one chip under it, the waypoint, one
+  menu button and the thumb buttons. Health and the target come up
+  when a fight starts or health is below full and fade 4 s after; XP
+  and acorns show for 2.5 s when they change, and in a shop. The five
+  menu buttons fold into one. The flame timer shows only while you
+  carry a flame.
+- **One chip, one notice lane.** A course or archery clock takes over
+  the tracker chip and gives it back when the course ends. One toast
+  at a time, 2.5 s each, queued; repeats merge into one line with a
+  count ("Snuffers put out 3 fires"); older lines go to the event log.
+  A course result, a level-up and an elite's name never draw at once:
+  the result goes first at the finish, the later one waits its turn.
+- **The middle is the game's.** Between 30 % and 70 % of the width
+  and 22 % and 75 % of the height, nothing but prompts, damage
+  numbers, the reticle and the waypoint.
+- **Thumbs that never move.** Near-fire, riding, aiming and talk
+  actions share fixed right-thumb positions within each orientation;
+  at most seven touch buttons in a fight, the primary about 18 % of
+  the landscape screen's height, every other at least 44 pt; less-used
+  actions go in the menu.
+- **Desktop.** The key bar gets readable labels, a target frame shows
+  in a fight, the tracker sits in the right column, and the chat dock
+  folds to its icon.
+- **Hints once.** A short list of first-time tips (moving and looking,
+  your flame and its timer, refuelling at a fire, dodging, drawing a
+  ranged weapon, mounting the boar, catching thistledown, the map),
+  each shown once, the first time it matters, in words for the device
+  in hand (taps on a phone, keys on desktop), then kept in Controls.
+  The desktop log drops the opening instruction once Wren is found.
 
-**Build:** In portrait the hero fills the middle and hides whoever you
-talk to or fight, foes drop out of the view, and hits land from off
-screen with no warning.
+*Check:* in portrait, landscape and desktop, capture eight states
+(rest, a pack fight, an elite, a course clock, the archery butts, the
+barrel's finish, riding, a talk) and measure every HUD box: no two
+overlap, the rest frame holds no more than five elements, and the
+thumb buttons sit in the same place in every state of one
+orientation. Trigger two alerts during a course: one toast at a time,
+the clock still readable. In a 15-minute fresh run, log every toast
+and tip: never two toasts on screen together, no tip shown twice, and
+none again after Continue.
 
-- **Pull the boom out:** in portrait, about a fifth farther back and
-  half a metre higher, with the lamplighter in the lower third,
-  slightly left of centre, and about 12-18 % of the screen's height;
-  the ground ahead shows. Landscape and desktop keep the proportion.
-- **Frame the fight:** the foe attacking the hero and the ground
-  between them stay in view; the camera turns up to about 20° to keep
-  a second attacker on screen.
-- **Two at a time:** at most two foes, melee and ranged together, are
-  committed to an attack on the hero at once; a slot stays taken until
-  its attack can no longer hurt.
-- **The tell is in the pose:** every damaging attack shows a pose and a
-  ground footprint at least 0.45 s before it lands. Three common tells
-  read from the pose alone: the mossling dips its cap before lunging,
-  the burrback tucks its head before rolling, the marsh wisp gathers
-  its glow before firing.
-- **Warn from off screen:** one arrow at the screen's edge per
-  off-screen committed attacker, in its level colour, from the start
-  of the wind-up to the hit or the cancel.
-- **Reach the floaters:** a soft lock (tap a foe, or the nearest foe
-  ahead within 8 m is taken); after firing, a marsh wisp dips into the
-  staff's reach for a full second and a locked swing turns to meet
-  it; a wisp out of reach shows a small "too high" mark.
-- **Frame the speaker:** on talk, the camera moves within 0.5 s to an
-  over-the-shoulder shot: the speaker's head and shoulders fill about a
-  third of the portrait height, the hero is at most a shoulder at the
-  frame's edge, and the speaker's talk gestures show. Leaving talk
-  returns the camera.
+**Source:** The outside bar for U3 (Jake's HUD rulings: nothing
+permanent and busy, one chip an activity takes over, one toast slot
+for 2.5 s, HP only in combat, right-thumb buttons that never move;
+Genshin and Where Winds Meet for how little shows at rest). Cratefall
+R3 is the closest room: its U3 note ("HP is hidden until a fight
+brings the target"), its U4 note (a landscape primary at about 18 %
+of height, other buttons 44 to 50 px), its U5 note (hotbar with key
+badges, tracker on the right, chat with tabs) and its U11 note ("each
+tip ... appeared once, near the action that needed it, in player
+terms"; six tips). Media:
+`~/projects/game-demos/showcase-zone-clean-room/docs/media/alignment/hud-budget-portrait.jpg`.
 
-Check: at the intended levels, record one live fight in each band and
-one exchange with Old Hush in portrait. In a five-foe pull of melee and
-ranged foes, never more than two are committed at once and every hit
-from off screen was preceded by an edge arrow. Dodge each of the three
-tells by its pose alone; land a staff hit on a wisp in its dip; repeat
-the pull with the bow drawn at eye level. Talk to Wren, Granny Teasel,
-Bryony and Marigold in portrait: each face is in frame and clear of the
-hero.
+### Borrow 4: Every country its own ground, and roads that lead
 
-**Source:** The outside bar for the fight (M7: no zone above 6): GW2's
-fair fight, at most two attackers, every hit telegraphed, a warning
-for an attacker off screen. Closest today, Cratefall (M7 6):
-"off-screen attacker arrows at the screen edge"; its own weakness,
-"Tight portrait framing and stacked sparks lose the threatening bodies
-even with edge arrows", is why the boom moves first. Cratefall for the
-talk shot (M3 8): each conversation is a framed close-up. Media:
-`~/projects/game-demos/showcase-zone-clean-room/docs/media/hud/conversation-p.jpg`
-(speaker in close-up, line and replies over the scene).
+Lifts G1 6 → 7, G2 5 → 6, G5 6 → 7, P1 5 → 6, P3 (with borrow 1),
+W10 5 → 6 (after fixes 3 and 4), U7 6 → 7.
 
-### 3. Other folk on the roads, chat, and a Hollow that keeps hours
+**Build:** Today the surface countries share one green and one grass,
+lit ground goes a flat acid lime, and between the dressed places the
+view is bare slope with round trees; walls, the Thornring's stones and
+the quarry steps are plain blocks; a fork gives no hint which way to
+go or how dangerous it is.
 
-Lifts M1 4 → 6, M4 6 → 7, U10 4 → 6, A7 5 → 6, U5 6 → 7 (with
-borrow 4).
+- **Six grounds.** Give each surface country its own ground colour,
+  grass, tree shapes, small props and light, so a portrait frame of
+  bare ground tells you where you are:
+  - Dewfall Meadow (1-3): dewy gold-green grass, buttercups and
+    clover, hay ricks and hurdles, birches and lone oaks, warm low sun.
+  - Oldoak Thicket (4-6): a dark moss floor, bracken and ferns, fallen
+    logs with shelf fungus, huge crowns, dappled blue-green shade.
+  - Sedgemere Bog (7-9): olive and peat-brown, reeds and cotton grass,
+    peat stacks, plank walks, dead snags, dark wet stone, low fog.
+  - Giant's Quarry (10-12): pale cut stone, screes of rubble, chisel
+    marks, hoists and spoil carts, moss only in the cracks.
+  - Hob's Crag (13-15): heather purple and lichen grey, wind-bent
+    thorns, cairns, a cold bright sky.
+  - Barrow Downs (16-18): short pale turf and straw, standing stones,
+    long mounds, silver-grey light low on the horizon.
+- **The waking keeps the dawn.** A woken country warms toward its own
+  colours with dew and opening flowers, never one lime; an asleep one
+  is cool blue-grey mist with depth, not a beige wash.
+- **Dress the walk.** Along every road, a dressed group of at least
+  three things with a purpose (a shepherd's hut, a wayside shrine, a
+  peat stack and spade, a fallen cart, a cairn with a lantern) every
+  40 to 60 m, and at least three tree shapes per country, two of them
+  seen in no neighbour. Carry each country's dressing onto the view
+  beyond the road, so the silhouettes change as you cross over.
+- **No plain blocks.** Yard walls become dry-stone with capstones and
+  moss; the Thornring's stones become weathered menhirs with lichen
+  and carving; the quarry steps get cut edges and wear; bare banded
+  cliffs get ledges, roots and ivy. Dress the yard wall and the Ford
+  bank from path height as well as from above.
+- **Roads that lead.** At every fork, one landmark you can see from
+  the fork (a gate lantern, the mill wheel, the Green's pennants) and
+  a fingerpost naming where each way goes and its levels ("Sedgemere
+  Bog, 7-9"). Drops of 4 m or more beside a road get a dry-stone
+  wall, a hedge or a fence that reads from boar-back height. On the
+  parchment map, label each surface country with its name and level
+  band, and draw a dotted route to the tracked step through the same
+  landmarks.
 
-**Build:** Folk stand at their work all visit, no one else travels the
-hills, and there is no chat. Make the hills feel shared.
+*Check:* (a) six frames, one per country, same hour and lens, cropped
+to ground only and shuffled: a person matches all six to their
+country. (b) Walk the pond-to-Stile lane, the Ford and Millrace
+return, and the climb to the Archery Green, by day and at dusk, a
+frame every 20 m: no frame shows only bare slope and trees, and at
+each junction a player can name the next landmark and follow its
+route on the map. (c) A close 360° orbit of a yard wall, a Thornring
+stone, the quarry steps and a cliff face by the ford: every face shows
+stone, cracks, moss or roots, none a flat colour.
 
-- **The Hollow keeps hours:** at least six of the Hollow's folk walk a
-  short job route of two or more stops (Wren checks the hearth and the
-  gate lamp; the basket weaver carries reeds from the pond to her
-  bench; Bryony walks between the trough and the stable), and over the
-  26-minute day the routes shift: work at morning, the pond or the
-  cart at midday, the Kettle and Wick at dusk, a lit window at night.
-  Each has a walk, a task motion, an idle and a talk loop. Their
-  prompts stay on them while they walk, and they pick the route back
-  up after talk. Add two or more townsfolk who give no quests
-  (children chasing soot sprites, a drover with his sheep).
-- **Wayfarers:** about eight named travellers in the hills at a time,
-  each with a two-part folk name, a level and a joke title in the
-  bounty board's style ("Pip Dunnock, level 5, Bane of Burrbacks").
-  Each works the band that matches its level: fights its foes,
-  relights fires the snuffers put out, runs its courses, rests at its
-  fires and shelters at a shrine in rain. They use their own routes and
-  never take the hero's kills, quest targets or loot. At least two are
-  in or by the Hollow in the first two minutes of a new save; three or
-  more gather at a happening (a snuffer raid, Mistfall's beacons, the
-  Walking Hill).
-- **Chat:** an icon with an unread badge that opens a compact drawer
-  with two tabs, Hills and Notices, and three to five one-tap replies
-  and emotes (wave, cheer, thank, "on my way", "need a light?"), at
-  least one fitting the moment; the player can't type. Ambient lines
-  run one to two a minute, never more than three, and most answer
-  something real: the rain starting, a raid at a brazier, the Walking
-  Hill striding past, your level-up ("Look at that glow! Well lit!"). A
-  reply or emote from you is answered within 10 s. The badge counts
-  only lines that name you or a happening, so it is empty most of the
-  time. On desktop chat is a dock at the bottom left with the same
-  tabs.
+**Source:** Brasscap R2 (G5, 8): "Each world reads at a glance by
+shape, colour and light", and its weakness is the trap to avoid (the
+mesa-top regions "share one red-orange ground"); its U7 note (a
+parchment map with "a dotted route to the tracked step"). Cratefall
+R3 (G2, 7): "each band carries its own dressing: pallets in Crate
+Fields, containers and cranes on the docks, survey poles and plumb
+rigs"; media, one frame per band:
+`~/projects/game-demos/showcase-zone-clean-room/docs/media/zone/README.md`.
+The fingerposts, landmarks and walled edges are the W10 outside bar
+(a landmark always in view, a railed or blocked lethal edge wherever a
+path runs beside it, the level band rising with distance from the
+hub); Cratefall R3's M2 note adds "bands are labelled on gates and
+map".
 
-Check: stand at the pond for five minutes of game time: four or more
-folk walk to a new spot, two or more wayfarers pass through, and chat
-shows 3 to 10 lines. Talk to someone mid-route and they walk on after.
-Level up, and a wayfarer answers in chat within 10 s. A snuffer raid
-draws three or more wayfarers. Open chat, tap a reply: it posts, is
-answered, and the badge clears. Buy and sell one item at the cart on
-touch: the chat icon and drawer never cover the shop.
+### Borrow 5: Old Hush, a fight you choose and finish
 
-**Source:** Cratefall (M1 8, U10 7). M1: "38 town and outpost NPCs,
-porters on routes, named simulated adventurers with levels and titles
-who fight beside you and gather at the drop, zone/trade/group chat
-with LFG, 'ding! grats' on a level". Its weaknesses, chat at "about
-seven lines a minute, too busy to read as people" and a badge that
-"sits at '9+' all the time", are why this brief caps the rate and the
-badge. A7's outside bar (no zone above 6): a WoW or GW2 hub, NPCs on
-routines with an idle and a talk loop each, and a few townsfolk who
-aren't quest givers. Media:
-`~/projects/game-demos/showcase-zone-clean-room/docs/media/clips/town-life.mp4`
-(townsfolk walking their routes), `.../features/zone-chat.jpg` (tabs,
-quick replies, emotes), `.../features/adventurers.jpg`.
+Lifts W5 6 → 7 (after fix 3), M12 6 → 7 (with fix 9), P7 6 → 7 (with
+fix 9 and a fresh run).
 
-### 4. A quiet HUD that changes with what you're doing, and hints once
+**Build:** Today Old Hush is a proper final boss whose fire-and-cloak
+idea uses the opening's mechanic, but the Cold Hearth reads as a flat
+grey cave, the fight's tells and openings are hard to read on a phone,
+and nobody has finished it by hand from a fresh start.
 
-Lifts U3 4 → 6 (with F11), U11 5 → 7 (with F11), U5 6 → 7 (with
-borrow 3), U6 6 → 7 (with F11), U9 6 → 7 (with F2), P2 5 → 6 (with
-F11).
+- **A deliberate entrance.** A quiet approach to the Cold Hearth with
+  a rest brazier, roots framing the entrance and a clear prompt to
+  enter Old Hush's ring; walking past it never starts the fight.
+- **An arena that reads.** A dark flagstone floor with ash, roots and
+  puddles in place of the flat plane, glowing roots and one visible
+  hearth, readable at phone size.
+- **Tell, answer, opening.** Signal the dark wave at least 1.4 s
+  before it lands, with a clear safe lane. When the hearth catches,
+  the cloak peels back into a visible opening of at least 3 s; only
+  hits in the opening do full damage.
+- **Two parts.** First the wave-and-flame exchange alone; then add one
+  round of snuffers that visibly go for the hearth, so the fire must
+  be kept as well as used.
+- **The morning, then the card.** On the win, the morning spreads
+  through the root hall before the epilogue, then the zone-complete
+  card.
 
-**Build:** In peaceful travel the HUD keeps HP, XP, acorns, five menu
-buttons, the minimap and the tracker up all the time; cold braziers and
-offers repeat their prompts; there is no first-use hint for the bow,
-the dodge or the touch zones.
+*Check:* at level 20, walk past the approach without starting the
+fight, then enter. Try one exchange attacking through the cloak and
+one dodging and using the flame: only the exposed opening pays full
+damage. Die once on purpose and retry from the rest brazier. Then from
+a fresh level-1 save, with ordinary play and no boosts, play all 13
+chapters, win, read the card, and Continue from the title: the totals
+match the journey and the defeat and hand-in are kept.
 
-- **Exploring:** the minimap; one chip under it with the tracked step
-  and its distance; the flame timer as a ring round the weapon button
-  while you carry a flame; one menu button that opens the pack,
-  quests, map, character and settings. HP and XP hide at full health
-  out of a fight; acorns show in the pack and the shop, and for 2.5 s
-  after they change.
-- **Fighting:** HP shows on the first hit or aggro, with a target frame
-  (name, level in its colour, health); both fade 3 s after the last foe
-  drops.
-- **Activities:** a course, the archery butts or the Thornring take
-  over the chip with their clock; nothing else is added.
-- **Talking:** everything but the conversation hides.
-- **Loot:** goes to a badge on the menu button, not a stream of lines.
-- **The middle is the game's:** between 30 and 70 % of the width and 22
-  and 75 % of the height, only prompts, damage numbers, the crosshair
-  and the waypoint.
-- **Minimap:** the next goal sits as a pip on the rim when it is off
-  the disc; nearby marks are cut to the four kinds that matter (the
-  goal, fires lit and cold, folk with a "!", foes).
-- **Hints once:** each hint shows once, in context, in the device's
-  words ("drag left to walk" on a phone, "WASD to walk" on desktop),
-  and is retired the first time you do the thing. Add first-use hints
-  for drawing the bow, the dodge and the touch zones. A repeated
-  prompt (a cold brazier, an offer) shrinks to its icon after you have
-  used it three times.
-- **Desktop:** the target frame, the chat dock, and body text at 14 px
-  or more at 1440 x 900.
+**Source:** Cratefall R3 (W5, 8): "taken deliberately through a
+portal", "a shield broken by overloading a lit pylon, an
+exposed-core window and adds", and "every killing blow on screen with
+a 1.4 to 2.2 s tell". Nalati (clean room) (P7, 8): both reviewers
+reached the end from a fresh level-1 save with no forged state, got
+the completion card with level, tales, places and keepsakes, and
+Continue restored the finished save.
 
-Check: an idle exploring frame in portrait (10 s, nothing changing)
-shows four HUD items or fewer besides the thumb controls. In five
-states, exploring, a fight, archery with its clock, a course result
-with an elite nearby, and talk, in portrait, landscape and desktop,
-measured rectangles overlap nowhere and nothing but the four allowed
-kinds sits in the middle box. On a fresh save each first-use hint shows
-once and never again after the action; no keyboard words show on a
-phone and no touch words on desktop. Walk away from the goal until it
-leaves the disc: its pip sits on the rim.
+## 3. Projected scores
 
-**Source:** The outside bar (U3: no zone above 5): Jake's HUD rulings
-(UIP 2026-11-03, HUDG 2026-11-19), nothing permanent and busy, one chip
-under the minimap that an activity takes over, one toast slot for
-2.5 s, HP only in combat; and the rubric's sharper anchors for U3-U5
-(context decides, the middle box, anything used less than once a
-minute in a menu). Closest today, Driftwood (engine), U3 5: "Exploring
-shows a minimap, one quest chip and a coin count; VITALS appears only
-in combat". Brasscap for the hints (U11 7): "Hints come once, in
-context, and match the device". Media:
-`~/projects/game-demos/showcase-zone-clean-room/docs/media/hud/README.md`,
-"The quick wheel" (rare actions in one wheel, not on screen).
+After the fix-first list and the five borrows. Rows not listed keep
+their merged score.
 
-### 5. Old Hush as a set piece, and a "morning came" card
+| Id  | Now | After | By                                     |
+|-----|----:|------:|----------------------------------------|
+| G1  |   6 |     7 | B4 grounds and waking; fix 1           |
+| G2  |   5 |     6 | B4 dressing, no plain blocks           |
+| G4  |   5 |     6 | B1 camera                              |
+| G5  |   6 |     7 | B4 six grounds                         |
+| W1  |   6 |     7 | fixes 2, 3                             |
+| W5  |   5 |     7 | fix 3 (no elite by accident); B5       |
+| W6  |   5 |     6 | fix 6 bounty board                     |
+| W9  |   6 |     7 | fixes 2-4 (the troughs); B2 arrivals   |
+| W10 |   4 |     6 | fixes 3, 4; B4 roads that lead         |
+| M1  |   4 |     6 | B2 travellers, chat, rounds            |
+| M3  |   6 |     7 | fixes 6, 7; B2 rounds                  |
+| M4  |   6 |     7 | B2 chat                                |
+| M7  |   6 |     7 | B1 framing, edge marks; fix 11         |
+| M9  |   6 |     7 | fix 10 aim toggle                      |
+| M12 |   6 |     7 | fix 9; B5                              |
+| A3  |   6 |     7 | B1 contact pause, recoil, visible swing|
+| A5  |   6 |     7 | B1 wind-ups and deaths; B5             |
+| A7  |   5 |     6 | B2 rounds; B1 talk close-up            |
+| U2  |   0 |     6 | fix 1 loading screen                   |
+| U3  |   4 |     6 | B3                                     |
+| U5  |   6 |     7 | B3 desktop; B2 chat dock               |
+| U7  |   6 |     7 | B4 names, bands, dotted route          |
+| U9  |   6 |     7 | fix 2 waypoints                        |
+| U10 |   4 |     6 | B2 chat icon, badge, quick replies     |
+| U11 |   5 |     7 | B3 hints once                          |
+| P1  |   5 |     6 | B4 no plain blocks; fix 1              |
+| P2  |   5 |     6 | B3 one lane; B4 grade                  |
+| P3  |   5 |     6 | B4 dressed faces; B1 collision         |
+| P4  |   5 |     6 | fix 4 snags; B1 collision              |
+| P5  |   6 |     7 | fixes 1, 3 (boot frame, ravine)        |
+| P7  |   5 |     7 | fix 9 card; B5 and the fresh run       |
 
-Lifts W5 5 → 7 (with F3, F8), M12 6 → 7, P7 5 → 7 (with F8); helps P1
-(the Cold Hearth's floor).
+| Category                | Now  | After |
+|-------------------------|-----:|------:|
+| G Graphics              | 5.67 |  6.33 |
+| W Zone, content, world  | 6.17 |  6.75 |
+| M Good and fun MMO      | 6.33 |  6.92 |
+| A Animated and detailed | 6.12 |  6.50 |
+| U UI and HUD            | 5.10 |  6.60 |
+| P Polished, no slop     | 5.17 |  6.33 |
+| **Overall**             | 5.76 |  6.57 |
 
-**Build:** Old Hush is a proper boss, but the Cold Hearth reads as a
-flat grey cave, nobody has beaten him by hand, and the zone ends on a
-chapter line and a talk, with no card.
+Held back on purpose: G4 and A7 stop at 6 (no zone reaches 7 on
+either); G2 stops at 6 (the caves and the quarry keep their kit
+until a later pass); A6 stays 6 (the close-up shows faces but does
+not remodel them); M5 stays 6 (Lamp Oil works, but late acorns still
+have little to buy); W8 stays 6 (secrets still unhinted); U4 and P6
+stay `?` until a real phone. P7 reaches 7 only if the fresh level-1
+run to the card passes without boosts; without it, 6 (P 6.17,
+overall 6.54).
 
-- **A deliberate way in:** at the end of the last chapter's road, a
-  curtain of cold mist across the Cold Hearth's mouth that parts only
-  when the chapter is ready and you hold your flame to it ("Old Hush
-  waits beyond"); before then it says what is still to do. A lit
-  brazier just outside is where you wake if you fall.
-- **Dress the Cold Hearth:** an arch of braided roots round the great
-  hearth, a ring of six dead fire-stones, hanging curtains of old
-  candle wax, Old Hush's cloak draped from the roof, frost on the
-  stones; amber cinders pick out two safe routes across a floor of
-  stone, ash and roots; each fire-stone throws a warm pool of light
-  once lit.
-- **An entrance:** a letterboxed 3-6 s intro: the candles gutter, Old
-  Hush rises out of the hearth ash, his name card ("Old Hush, the Last
-  Snuffer, level 20"), then control. On a retry it is cut short.
-- **Three named phases on the fire and the cloak, each with a tell and
-  an answer:** "Hush" (to two thirds): a sweep of his cloak snuffs the
-  ring's stones one by one; relight them with your flame or the burning
-  arc, and with three or more lit his cloak burns away and he takes
-  more harm. "Smother" (to one third): hushlings come from the dark and
-  he gathers for a wave over a telegraph floor; after each wave he
-  stands glowing and open for about 2.5 s. "Last Ember": the cavern
-  goes dark but for your flame and the stones you hold; the flame
-  timer matters, and he falls. His silhouette and the warm pools on the
-  floor show each change.
-- **The real ending:** with Old Hush down, light the Cold Hearth, and
-  morning climbs the roots and the stair in a 6-10 s reveal that reads
-  in portrait, with "Morning, all the way down" once.
-- **The card:** after the closing talk, a storybook card with the
-  tale's tally: level, chapters 13 of 13, fires lit of 55, courses with
-  a medal of 13, coffers found, bounties claimed, time played. "Carry
-  on" returns you to a walkable, woken Hollow that is celebrating
-  (lanterns over the pond, folk gathered), chapters and trophies
-  intact; the title then shows the tale as complete.
-- **Fair length:** at level 20 with the pedlar's and the kiln's best,
-  the fight takes 3 to 6 minutes by hand and can be won on a first or
-  second try.
+## 4. Not this round
 
-Check: play a fresh level-1 save to level 20 with normal inputs, no
-invulnerability, no boosts and no struck-dead boss. Try the mist before
-the chapter is ready: it holds and says why. Once it opens: the intro
-plays; die once, wake at the brazier outside and walk back; the three
-phase names show in order; win by hand. Record the reveal and the card
-in portrait: every tally is above zero and matches the save. Dismiss
-the card and reload through the title: the fight stays won, the tale
-shows complete, and the ending has played exactly once.
+- Hinted secrets: small clues toward finds, map hints, a finds page
+  with silhouettes and a count (W8).
+- Side play pointed at the five chapter gates where quest-only play
+  arrives a level short (M2, M6).
+- A late acorn sink, rare loot and late-game shop stock (M5).
+- Combat activities beyond the bounty board: camp clears with a
+  payoff, rolling contracts (W6).
+- The next goal on the minimap's rim, and its grey-out over the downs
+  (U6).
+- The hero's hood from behind, a gear doll on the character screen
+  (A1, U8).
+- Under-hill kin that are more than recolours (A4).
+- Thicker rain, contact shadows or AO to seat props, and an art pass
+  on the caves, quarry floors and dusk light (G3, G6).
+- Fall damage, so the quarry jump is not the quickest way down (P4).
+- A balance pass on boar times, dungeon bosses and Thornring waves.
+- Player accounts, live chat and networked ghosts.
+- A real-iPhone pass: touch feel, both orientations, frame rate, and
+  a listening pass on the audio mix (U4, P6, M10).
 
-**Source:** Cratefall for the set piece (W5 8): "The Crate Titan is
-entered by a deliberate portal, assembles from crates in a letterboxed
-intro and fights in three named phases (Stacked, Unpacked, Core
-Exposed) with a planted-fist window"; its fist stays planted about
-2.6 s, hence this window. Nalati (clean room) for the gate and the
-card: W5 8, "all gated by quest and never met by accident"; P7 8,
-"Both reached the end from a fresh level-1 save with no forged state
-... and got the 'The steppe is quiet' card with level, tales, places
-and keepsakes". Media:
-`~/projects/game-demos/showcase-zone-clean-room/docs/media/clips/titan-fist.mp4`
-(the punish window) and
-`~/projects/game-demos/nalati-clean-room/docs/media/hud/ending-p.jpg`
-(the ending card with its tally).
+## 5. Where the drafts differed
 
-## Projected scores
-
-After F1-F11 and the five borrows. Criteria not named stay at the
-review's score. No row moves more than two points.
-
-| Id  | Now | After | By                                       |
-|-----|----:|------:|------------------------------------------|
-| G2  |   5 |     6 | B1 made things along roads, cliffs, caves|
-| G4  |   5 |     6 | B2 boom out, fight and speaker framed    |
-| G5  |   6 |     7 | B1 a ground and palette per region       |
-| W1  |   6 |     7 | F2, F3 the way stays clear past 4 min    |
-| W5  |   5 |     7 | F3, F8, B5 gate, phases, ending in order |
-| W6  |   5 |     6 | F4 the bounty board's hunts open         |
-| W9  |   6 |     7 | F2, F3, B1 no Millrace or meadow trough  |
-| W10 |   4 |     6 | F3, B1 clean roads, rails, landmarks     |
-| M1  |   4 |     6 | B3 routines, wayfarers, chat             |
-| M3  |   6 |     7 | F4, F5, F6 board, stable, root lift      |
-| M4  |   6 |     7 | B3 chat as a working system              |
-| M7  |   6 |     7 | F3, B2 two slots, pose tells, arrows     |
-| M9  |   6 |     7 | F9 aim toggle, B2 boom                   |
-| M12 |   6 |     7 | B5 a winnable finale and a card          |
-| A7  |   5 |     6 | B3 routines, B2 talk gestures seen       |
-| U2  |   0 |     6 | F1 a painted loading screen with stages  |
-| U3  |   4 |     6 | F11, B4 HUD by context, one toast slot   |
-| U5  |   6 |     7 | B3 chat dock, B4 target frame, type size |
-| U6  |   6 |     7 | F11 downs, B4 goal pip, fewer marks      |
-| U9  |   6 |     7 | F2 right waypoint, B4 goal pip           |
-| U10 |   4 |     6 | B3 chat with icon, badge, replies        |
-| U11 |   5 |     7 | F11, B4 hints once, in device words      |
-| P1  |   5 |     6 | B1, B5 no block walls, flat cave floors  |
-| P2  |   5 |     6 | F11, B4 no stacked toasts or overlaps    |
-| P3  |   5 |     6 | F10, B1 dressed cliffs, no camera clips  |
-| P4  |   5 |     6 | F10 camera pulls in, no clipping in talk |
-| P5  |   6 |     7 | F1, F3 no bad boot frame, no ravine trap |
-| P7  |   5 |     7 | F8, B5 real run, ending in order, card   |
-
-| Category | Now  | After |
-|----------|-----:|------:|
-| G        | 5.67 |  6.17 |
-| W        | 6.17 |  6.75 |
-| M        | 6.33 |  6.92 |
-| A        | 6.12 |  6.25 |
-| U        | 5.10 |  6.60 |
-| P        | 5.17 |  6.33 |
-| Overall  | 5.76 |  6.50 |
-
-U4 and P6 stay `?` until Jake plays on a phone. U2 at 6, not 8: a
-painted screen with stages, lines and a small toy is decent; a
-loading screen that is itself a show is a later round. The least sure
-rows are W9 (it rests on a re-timed 15 minutes with the troughs gone)
-and M7 (the fight becomes fair, but a button-masher may still beat the
-normal bands). A5 stays 6: the pose tells help, but every small foe
-still dies with the same squash and fade.
-
-## Not this round
-
-- Hinted secrets: a clue seen from the road for each coffer and a
-  per-region hint line in the treasure list (W8 6).
-- Five chapter gates where quest-only play arrives a level short:
-  point an under-levelled hero at a nearby hunt or course, or raise
-  chapter XP (W3, M2, M6 are already 7).
-- Wayfarers' best times on each course's board (M11 is already 7).
-- Combat depth: distinct deaths per kind and hit reactions with weight
-  instead of a full-body red tint (A3, A5).
-- A hero who reads less like an orange gourd from behind, and gear that
-  shows on the outfit (A1).
-- Light: soft contact shadows, less milky fog (G1, G3).
-- Thicker rain under a darker sky, and a signal from afar (smoke, a
-  bell) for each happening (G6, W11).
-- The acorn pile in late play: a long sink such as kiln tiers or
-  dressing your own cottage (M5).
-- Under-hill kin that are palette swaps of surface foes (A4, W4).
-- Region names and level bands on the zone map (U7).
-- Fall damage, so the quarry jump stops being the quick way down (P4).
-- Courses that reset or rotate for return play (M11).
-- Desktop action-bar customisation (U5).
-
-## Where the drafts differed
-
-Fix first:
-
-- **Camera clipping and talk overlap (F10)** and **overlaps, toasts,
-  the downs minimap and the stale hint (F11):** Codex's as fixes; Opus
-  had the camera's collision inside its camera borrow and the toast
-  slot and hint retirement inside its HUD borrow, and left the
-  greyed-out downs minimap out. Kept as fixes: the review names each as
-  a defect (camera into walls, roofs, trunks and the ford's rock; the
-  hero inside Wren; overlaps measured in pixels; the downs minimap
-  greying out; the hint still there at chapter five). The borrows build
-  on them.
-- **First Light's marker into the yard wall (F2):** Codex's; Opus
-  covered only chapter two. Kept: the review records it under W1 and
-  U9.
-- **Loading screen and boot frame:** Opus split them, Codex joined
-  them; joined as F1, with Opus's stages and toy and Codex's warm
-  Continue and every-frame check.
-- **Stable and root lift:** Opus joined them, Codex split them; kept
-  split (F5, F6) with Codex's reload checks and Opus's 2 s.
-- **Millrace walk back:** Opus said 40 s to the mill pond, Codex 20 s
-  to the mill road; kept Codex's 20 s and its level-10 check that
-  Gulper can still be fought. Codex's text cited the review for the
-  gold time; reworded so the fix stands alone. No fix in either draft
-  lacked the review's support, so none was dropped.
-
-Borrows:
-
-- **Both drafts proposed** other folk and chat, the fight camera, the
-  roads, and the finale; all four are in, joined.
-- **Other folk (B3):** Opus asked for about 10 wayfarers and eight
-  folk on routines, Codex for three of each. Took about eight
-  wayfarers and six folk: three would not read as a population in a
-  five-minute stand, and Cratefall's own 8 rests on numbers; took
-  Codex's lower chat rate (Cratefall's seven lines a minute is its
-  noted flaw) and its "prompt stays on the walker" rule.
-- **Fight camera (B2):** took Codex's shared attack slots for melee and
-  ranged and its three pose tells, Opus's soft lock and speaker framing;
-  the collision moved to F10.
-- **Roads (B1):** joined Codex's road (switchbacks at 30° or less,
-  clear widths, rails with openings, the drover's kit, the Green's
-  ramp, a timed 15-minute pass) with Opus's landmark in view, way back
-  from each finish, dressing and ground per region. The dressing amount
-  sits between the two: Opus's every-30 m rule, eased to two things per
-  50 m sample, plus Codex's fully dressed approach in each region.
-- **Finale (B5):** three named phases (Opus, the stronger source
-  shape) over Codex's two beats; took Codex's quest-gated crossing that
-  says why it holds, the 6-10 s morning reveal and the reload check;
-  kept Opus's 2.5 s open window over Codex's 5 s.
-- **Fifth slot:** Opus's quiet HUD (B4) over Codex's waysides borrow.
-  U is the weakest category and U3 the lowest scored row after U2; the
-  waysides' ground and dressing went into B1, and their hinted clues
-  (W8, at 6) went to Not this round.
-- **Codex's level-gate pointers** (inside its roads borrow) moved to Not
-  this round: W3, M2 and M6 are already 7.
-- **Opus's wayfarer times on the course boards** moved to Not this
-  round: M11 is already 7.
-
-Scores:
-
-- The drafts misread two baselines: W5 is 5 (Codex had 6) and W10 is 4
-  (Opus's borrow line had 5); recomputed from the review.
-- W9 6 → 7 is Codex's call, taken with the timed check written into
-  B1; Opus held it at 6. A5 6 → 7 (Codex) not taken: deaths stay
-  alike.
+- **Roads that lead (opus borrow 5) vs Old Hush (codex borrow 3).**
+  Kept Old Hush as borrow 5: W5, M12 and P7 sit in weak categories and
+  the review's gap 5 asks for the Cold Hearth staged as a set piece.
+  Opus's roads borrow is split: its snag removal and ways out of drops
+  became fix 4 (the review names each spot under W10 and P4), its
+  fingerposts and walled edges joined borrow 4.
+- **Six grounds (opus borrow 4) vs meadow lanes (codex borrow 4).**
+  Joined: opus's six grounds, dressing cadence and no plain blocks
+  (they lift G, the third-weakest category, hardest), with codex's
+  landmark at each fork, map bands and dotted route, and its three
+  named stretches as the check. Codex's hinted secrets (W8) went to
+  Not this round, as opus had them, to keep the borrow to one job.
+  Codex's W9 timing targets were dropped from it: the troughs it
+  measured come from fixes 2 to 4.
+- **Camera (both borrow 1).** Joined: opus's framing numbers, talk
+  close-up and collision, with codex's readable wind-ups, contact
+  pause, directional recoil, distinct deaths and the two-attacker
+  count including ranged foes. Codex had camera collision in a
+  fix-first item; it lives here. Opus's soft-target lift for wisps
+  became fix 11.
+- **Travellers and folk (both borrow 2).** Opus's amounts (eight or
+  more named travellers, chat tabs, a line every 30 to 90 s) are kept
+  as they match the source's shape; codex's resident routines with
+  work gestures, the traveller who walks to a snuffed fire and the
+  unread badge for a line to you are folded in. Opus's six folk on
+  rounds were cut to four, plus ambient folk, nearer codex's three.
+- **HUD (both borrow 3).** Joined: opus's at-rest list, one lane,
+  clear middle and hints once, with codex's course clock taking the
+  tracker chip, fixed thumb slots and button sizes, and the desktop
+  labels and target frame.
+- **Boot.** Opus split the loading screen and the upside-down frame;
+  codex joined them. Joined as fix 1, with opus's frame-by-frame check.
+- **Ford and Millrace.** Opus had two items, codex one; joined as
+  fix 3 with opus's numbers (40 m, level 5, 30 s) and codex's separate
+  approach to Gulper.
+- **Activity readouts (codex fix 5).** Kept as fix 5: the overlaps
+  are measured in the review's U4 notes; opus had them only inside
+  its HUD borrow.
+- **Wisps (codex fix 11).** Kept: the review's M7 note names it.
+- **Chapter gates (inside codex fix 2).** Dropped from fix first: the
+  review lists it as a gap (10), not a broken step; moved to Not this
+  round.
+- **Zone-complete card.** Opus put it in fix 9, codex in its Old Hush
+  borrow. Kept in fix 9: the review names the missing card as part of
+  P7's failure, so it is a fix, and borrow 5 builds on it.
+- **Projections.** Opus 6.53, codex 6.53; recomputed for these five:
+  6.57.
 
 ```json
 {"room": "Mossgate", "slug": "mossgate", "author": "merged",
  "review_sha": "3fa7f64919a847b1077499d4aa4972a02abca252",
- "fix_first": ["Loading screen and no upside-down first frame",
-               "Waypoints point at the next reachable objective",
-               "Ford Brazier and Millrace finish out of Old Gulper's reach",
-               "Bounty board opens",
-               "Bryony's stable works",
-               "Burdock's root lift works",
+ "fix_first": ["Cover the cold boot",
+               "Waypoints point at the current objective",
+               "Ford Brazier and Millrace out of Old Gulper's reach",
+               "No snag on a marked route, a way out of every drop",
+               "Activity readouts never overlap",
+               "Bounty board opens and pays",
+               "Stable and root lift work",
                "Lamp Oil relights the flame",
-               "Ending waits for Old Hush",
-               "Desktop right-click is an aim toggle",
-               "Camera and hero keep out of solid things",
-               "No HUD overlaps, one toast, downs minimap, hint retires"],
- "borrows": [
-   {"title": "Roads that lead, and ground that says where you are",
-    "criteria": ["W10", "W9", "G2", "G5", "P1", "P3"],
-    "source": "outside (built-well roads, GW2 density); Cratefall"},
-   {"title": "A camera that shows the fight, the threat and the speaker",
-    "criteria": ["G4", "M7", "M9", "A7"],
-    "source": "outside (GW2 fair fight); Cratefall"},
-   {"title": "Other folk on the roads, chat, and a Hollow that keeps hours",
-    "criteria": ["M1", "M4", "U10", "A7", "U5"],
-    "source": "Cratefall"},
-   {"title": "A quiet HUD by context, and hints once",
-    "criteria": ["U3", "U11", "U5", "U6", "U9", "P2"],
-    "source": "outside (Jake's HUD rulings); Driftwood (engine); Brasscap"},
-   {"title": "Old Hush as a set piece, and a morning-came card",
-    "criteria": ["W5", "M12", "P7"],
-    "source": "Cratefall; Nalati (clean room)"}],
- "projected": {"G": 6.17, "W": 6.75, "M": 6.92, "A": 6.25, "U": 6.6,
+               "Finale on Old Hush's defeat, then a zone-complete card",
+               "Desktop right-click aim toggle",
+               "Staff can reach a wisp"],
+ "borrows": [{"title": "A camera that frames the hero, the foe and the speaker",
+              "criteria": ["G4", "M7", "A3", "A5", "P3", "P4"],
+              "source": "outside (G4, P4 bar); Cratefall R3; Brasscap R2"},
+             {"title": "Travellers on the roads, folk on their rounds, word in the Hollow",
+              "criteria": ["M1", "M4", "U10", "A7", "M3", "U5"],
+              "source": "Cratefall R3; outside (A7 bar); Brasscap R2"},
+             {"title": "A HUD that rests",
+              "criteria": ["U3", "U11", "U5", "P2"],
+              "source": "outside (U3 bar); Cratefall R3"},
+             {"title": "Every country its own ground, and roads that lead",
+              "criteria": ["G1", "G2", "G5", "P1", "P3", "W10", "U7"],
+              "source": "Brasscap R2; Cratefall R3; outside (W10 bar)"},
+             {"title": "Old Hush, a fight you choose and finish",
+              "criteria": ["W5", "M12", "P7"],
+              "source": "Cratefall R3; Nalati (clean room)"}],
+ "projected": {"G": 6.33, "W": 6.75, "M": 6.92, "A": 6.5, "U": 6.6,
                "P": 6.33}}
 ```

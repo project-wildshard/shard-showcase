@@ -294,3 +294,15 @@ their rooms as `docs/REVIEW-R2.md` and `docs/REVIEW-R3.md`, made by
 `review_copy.py`, which now takes a round. The blind brief drafts that
 are finished (Brasscap R2, Cratefall R3, Nalati, Signal Dunes, and
 Sky Reach's Codex draft) are committed as they land; the merges follow.
+
+## ZR15, ZR16: nine fresh briefs
+
+All nine rooms got a brief written against the rebuilt catalogue: an
+Opus and a Codex draft each, blind, then a merge cut to 400 words.
+The writers took five to seven minutes each, far faster than the
+reviews, because they read rather than play. The briefs converge:
+nearly every room borrows Cratefall R3's two-attacker cap and other
+adventurers with a chat icon, and the outside bar for a camera that
+stays out of walls and a quiet HUD. That is the engine-candidate
+list showing through. Projected lifts run from +0.2 (Cratefall) to
++0.8 (Sky Reach, Driftwood, Mossgate).

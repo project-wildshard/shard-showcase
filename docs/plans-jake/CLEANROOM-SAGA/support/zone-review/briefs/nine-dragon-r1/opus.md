@@ -1,499 +1,451 @@
-# Round-1 brief: Nine Dragon Stack (opus draft)
+# Nine Dragon Stack: round-1 brief (opus draft)
 
-> Written by: Claude (opus, round-1 brief writer)
+> Written by: Claude (Opus 5.5, brief writer `opus`)
 
-- **Room:** Nine Dragon Stack (九龍疊城), slug `nine-dragon`, clean room
-- **Review SHA:** `344f9b5a3eadb1b6d6299730e476e523cfd19308`
-- **Author tag:** opus
-- **Date:** 2026-12-01
-- **Review scores:** overall **6.14**
+- **Room:** Nine Dragon Stack (九龍疊城), slug `nine-dragon`
+- **Repo:** `~/projects/game-demos/nine-dragon-clean-room`
+- **Review:** the merged round-1 review at SHA
+  `344f9b5a3eadb1b6d6299730e476e523cfd19308` (since then the room has
+  changed only in docs and media)
+- **Scores:** overall **6.14**; G 6.50, W 6.92, M 6.25, A 6.00,
+  U 5.70 (U4 `?`), P 5.50 (P6 `?`)
+- **Weakest categories:** P (5.50), U (5.70), A (6.00), M (6.25).
+  Every category is under 7; W is closest.
+- **Author:** opus
+- **Date:** 2026-12-03 (R1 redo against the catalogue rebuilt by
+  ZR14)
 
-| Category                       | Score | ? |
-|--------------------------------|------:|--:|
-| G Graphics                     |  6.50 | 0 |
-| W Good zone, content, world    |  6.92 | 0 |
-| M Good and fun MMO             |  6.25 | 0 |
-| A Well animated, well detailed |  6.00 | 0 |
-| U UI and HUD                   |  5.70 | 1 |
-| P Polished, no slop            |  5.50 | 1 |
-
-- **Weakest categories:** P (5.5), U (5.7), A (6.0), M (6.25). All six
-  are under 7. The lowest rows: W10 4, U3 4, U10 4, P4 4, then M1, M7,
-  W8, G4, U2, U7, U11, A6, A7, P2, P3 at 5.
-
-The art and the content are already there (22 main quests, nine
-levels, the dive, the dragon). What holds the room down is how it plays
-between set pieces: where the waypoint sends you, what the camera
-shows, how many enemies swing at once, how busy the HUD is, and how
-empty the city feels of other people. The fix-first list and the five
-borrows aim there.
+The room's art, breadth and signature run are already there: the
+dive down the Throat, nine levels that read at a glance, 22 main
+quests and a three-phase dragon. What holds it back is how it plays
+between the set pieces: a guide line that walks you off ledges, a
+camera inside walls, ranged packs that pile on, a HUD that never goes
+quiet, a map that is only a list, and a city with nobody else in it.
+The fix-first list and the five borrows aim there.
 
 ## 1. Fix first
 
-Nothing scored 0–2. These are the broken mechanics the review names,
-its fix-first list, plus three smaller broken things from its notes
-and the room's own list of loose ends. Do all of these before any
-borrow.
+No criterion scored 0 to 2. These are the broken mechanics found in
+play or confirmed in the code, in the order a player meets them.
 
-### F1. The waypoint walks the Courier off ledges and into walls
+1. **The guide line walks you off ledges and into walls.** The world
+   waypoint points in a straight line at the objective, ignoring drops,
+   water and buildings. A player meets it on the first errand: it
+   points across buildings at Rat Alley and at the pawnshop's solid
+   front, then walks you off the Coin Well's edge, off the Throat's rim
+   from the Lantern Market down to the Sump, and into the Sump's black
+   water. Make the waypoint follow walkable ground: streets, stairs,
+   bridges, lifts and docks, naming the stair or lift when the target
+   is on another level. **Check:** a bot that only follows the waypoint
+   from the Taiping Ward spawn to each of the first eight main-quest
+   objectives, the pawnshop and every vendor on the square arrives at
+   each with zero falls of more than 3 m, zero entries into the black
+   water and never more than 3 s pressed against a wall.
 
-- **Wrong:** the quest waypoint is a straight bearing. It leads off the
-  rim of the Coin Well and the Dragon's Throat, into the Sump's black
-  water, and at solid shopfronts.
-- **Where a player meets it:** the first quarter hour. The route to
-  the Heart Pavilion drops you down the Coin Well into the Ghost
-  Alleys; the route to the Rain Well stair and to the Seer goes over
-  the Throat's rim; the routes to Rat Alley and to the Taiping
-  pawnshop point into closed frontage; in the Sump it walks you into
-  the water.
-- **Fix:** route the waypoint, the world arrow and the route marks
-  along walkable ground: streets, bridges, stairs, lifts and rides.
-  When the target is on another level, point at the stair, lift or
-  ride that gets there first, and say so ("↓ Lantern Market · Rain
-  Well stair"). Where a path runs beside a lethal drop or the black
-  water, add a rail, a balustrade or a lantern line so the edge reads.
-- **Check:** a bot that steers only by the waypoint, never by warps,
-  walks main quests 1 to 6 from a fresh save at Taiping Ward. Pass:
-  zero unplanned drops of more than 3 m, zero entries into the black
-  water, and no stretch of more than 3 s pressed against a wall.
+2. **A death on the Crown heals the dragon to full but keeps its
+   phase.** While the Courier lies dead the dragon keeps healing,
+   because it re-engages a dead player every frame; it ends at full
+   health still in phase two. The revived Courier then lands about
+   19 m below the Crown checkpoint. Make a death reset the fight one
+   way, every time: the dragon back to full health and phase one, its
+   adds cleared, and the Courier on solid floor at the checkpoint.
+   **Check:** die three times in phase two at about 40 % of the
+   dragon's health; each retry starts with the dragon at 100 % in
+   phase one, and the Courier stands within 2 m of the checkpoint on
+   the floor, with no drop.
 
-### F2. A death on the Crown heals the dragon but keeps phase two
+3. **A required wall tap in Rat Alley is buried in a wall.** The
+   "Cut the Taps" step asks you to rip out wire taps, and one sits
+   inside a solid facade with no grapple point in view from the alley
+   floor. Players fumble for a minute or more. Put every tap on a face
+   a player can reach, and hang two or three grapple points on the
+   alley's fire escapes. **Check:** from the alley floor at least two
+   grapple markers light up; a fresh player reaches and rips each tap
+   in under 30 s; a bot standing at each tap's interact spot never
+   finds a wall between itself and the tap.
 
-- **Wrong:** when the Courier dies in the Dragon of Nine Coils fight,
-  the dragon heals 15 % on every frame the Courier lies dead, because
-  it re-engages a dead player at once. It returns to full HP while
-  keeping phase two. The revived Courier then lands 19 m below the
-  stored checkpoint.
-- **Where:** any death on the Crown during the boss.
-- **Fix:** the dragon disengages while the Courier is dead and
-  re-engages only once they are alive and back on the ring. Reset its
-  HP and its phase together, never one without the other. Respawn the
-  Courier on solid ground at the Crown checkpoint.
-- **Check:** die in phase two with the dragon near 50 % HP, three times
-  in a row. Each time, on return, the bar and the phase agree (both
-  reset, or both kept), and the Courier stands within 1 m of the
-  checkpoint's height.
+4. **The Fort Breach door loses its button to a Dragon Line dock.**
+   At the drowned fort's breach the interact button calls the Dragon
+   Line instead of opening the quest door, and flies the Courier about
+   270 m away. Give the door and the dock their own spots, at least
+   4 m apart, and when both are in reach the active quest's door wins.
+   **Check:** with the fort quest active, pressing interact at the
+   breach ten times opens the door ten times; the dock's prompt shows
+   only when you stand at the dock.
 
-### F3. A required wall tap is buried in a facade
+5. **Mr. Ho the pawnbroker is behind his own shopfront.** His
+   nameplate shows through solid frontage from both approaches, and
+   his interact spot is behind it. Open his counter onto the street.
+   **Check:** from either end of his street, a player walks up to Mr.
+   Ho, sees his face and gets the prompt within 2 m, with nothing
+   solid between them.
 
-- **Wrong:** one of the Rat Alley wire taps, a required main-quest
-  step, sits inside a solid box with no grapple anchor in view from the
-  alley. Both reviewers fumbled it for about a minute.
-- **Where:** "Cut the Taps", about three minutes into a fresh game.
-- **Fix:** move the tap onto the alley's open face, reachable from the
-  ground or one grapple from it. Add two anchors on the alley's fire
-  escapes. During the hook lesson with Granny Mei, light the first
-  usable anchor so the player sees what a grapple point looks like.
-- **Check:** from the alley mouth, a fresh player cuts all three taps
-  in under 60 s, with no camera or body inside a wall. The grapple
-  reticle lights on at least two anchors from inside the alley.
+6. **Kills and experience pay while you only climb or fall.** Enemies
+   that drop off a level die as falls and pay their experience to the
+   Courier, so a player climbing stairs or diving a well levels up
+   without a fight. Pay a kill only when the Courier caused it: a hit,
+   a guandao throw over the rail or a grapple yank in the last few
+   seconds. **Check:** five minutes of climbing stairs and diving wells
+   with no attack pressed gives 0 kills and 0 experience; a guandao
+   throw over a rail still pays the kill.
 
-### F4. The Fort Breach door loses its interact to a Dragon Line dock
+7. **Right-click aim on desktop is a hold, not a toggle.** With the
+   crossbow drawn, holding the right button aims and releasing it
+   drops the aim. Make the right button a toggle: one click aims, the
+   next drops it, and holstering or a melee swap drops it too.
+   **Check:** click and release the right button: still aimed after
+   5 s; click again: back to third person.
 
-- **Wrong:** at the drowned fort's breach, the interact key takes the
-  Dragon Line dock beside it, not the quest door, and flies the
-  Courier 270 m away.
-- **Where:** the Sump, the first mini dungeon's entrance.
-- **Fix:** move the dock at least 5 m off the door, or let the door win
-  while its quest step is active, and show which one the prompt means
-  by name.
-- **Check:** stand at the door and press interact ten times from
-  different angles: the door opens every time, and no prompt names the
-  Dragon Line there.
-
-### F5. Mr. Ho stands behind solid frontage
-
-- **Wrong:** the pawnbroker's nameplate shows through a closed
-  shopfront, and neither approach reaches him.
-- **Where:** the pawnshop on Nine Dragon Square, met on the first
-  walk to Rat Alley.
-- **Fix:** open his shopfront (a counter with a raised shutter) or
-  move him onto the street. Hide any nameplate whose owner is behind
-  solid geometry.
-- **Check:** from both the north and the south approach, the interact
-  prompt for Mr. Ho appears from walkable ground and opens his shop.
-
-### F6. Kills and XP land while the Courier only climbs or falls
-
-- **Wrong:** kills and XP are credited while the Courier is on a stair
-  or in freefall, likely enemies on a level being left that die as
-  falls. It inflates early levels (level 6 before the fourth main
-  quest).
-- **Where:** stair flights and dives down the Throat.
-- **Fix:** an enemy that dies by falling, or by its level unloading,
-  pays no XP and no kill credit unless the Courier hit it in the last
-  5 s.
-- **Check:** climb one full stair flight, then dive from The Leap to
-  the Sump, without swinging a weapon. The XP bar and every kill
-  counter (quests, bounties, the ending card's kills) are unchanged.
-
-### F7. Desktop right-click aim is a hold, not a toggle
-
-- **Wrong:** on desktop, aiming the crossbow holds only while the
-  right button is held.
-- **Fix:** right-click toggles aim by default (click: stays aimed;
-  click again: back to the hip). Hold-to-aim stays as a setting.
-- **Check:** with the crossbow drawn, one right-click and release
-  leaves first-person aim on; a second click turns it off; the setting
-  switches it back to a hold.
-
-### F8. Damage with no attacker on screen
-
-- **Wrong:** HP fell from 66 to 12 on the Rain Well stair with no
-  enemy on screen and no warning.
-- **Where:** the Rain Well stair between the Lantern Market and
-  Taiping Ward.
-- **Fix:** find what hit (most likely a gunner or caster off screen
-  through a gap), and either move it out of reach of the stair or give
-  it a line of sight the player can see. Borrow 1 adds the general
-  off-screen warning.
-- **Check:** climb the stair three times at level 4. No damage lands
-  unless its source is on screen or marked at the screen edge first.
-
-### F9. Dialogue and radio calls stop the Courier mid-walk
-
-- **Wrong:** dialogue pops up mid-walk and blocks movement until
-  dismissed, and some turn-ins fire before the player reaches the
-  choice in the talk.
-- **Fix:** a radio call shows as one line the player can open or
-  ignore, never a modal while walking. A turn-in pays only once the
-  player picks its line.
-- **Check:** walk from the square to Rat Alley while a giver calls:
-  the Courier never stops. Talk to a giver with a turn-in and a choice:
-  the reward line appears only after the choice.
-
-### F10. Two dead prompts
-
-- **Wrong:** "Call the Dragon Line" shows while the line is still
-  asleep, and the bounty board ignores taps while the ending card is
-  up.
-- **Fix:** show the call prompt only once the line is woken. Close the
-  ending card before the board can open, or let the board take taps
-  over it.
-- **Check:** on a fresh save, no "Call the Dragon Line" prompt shows
-  before the quest that wakes it. After the ending, the board opens on
-  the first tap.
+8. **Smaller broken things met on the way.** Fix each and check it in
+   one line:
+   - The shop sits behind a vendor's dialogue branch that a quest can
+     replace, so a vendor with a quest to give can hide the shop.
+     **Check:** every vendor shows a Shop choice in every state of
+     every quest.
+   - A conversation can pop up mid-walk and lock movement until it is
+     dismissed. **Check:** talk starts only on the interact button or
+     a deliberate stop beside the speaker.
+   - "Call the Dragon Line" shows at docks before the line is awake.
+     **Check:** before the line is unlocked, no dock shows the button.
+   - "The black water bites" stacked three times on screen. **Check:**
+     a repeated message shows once, with a count.
 
 ## 2. Five borrows, ranked
 
-### Borrow 1. Fair fights: every attacker waits its turn, and is seen
+### Borrow 1: Fair fights, every attacker on one budget
 
-**Lifts:** M7 5 → 7, A5 6 → 7 (and steadies W5 and M12 at 7).
+**Lifts:** M7 5 → 7, A5 6 → 7 (W5 and M12 hold their 7s more surely)
 
-**Build.** Ordinary melee is already held to two swinging at once. Put
-every attacker under the same budget: gunners, crossbowmen, talisman
-casters, elites, rares and the dragon's adds. An enemy needs one of two
-attack tokens before it starts a wind-up; without one it circles,
-reloads, re-aims or takes cover at 6 m or more. The dragon holds its
-own slot, so a boss moment is the dragon plus at most one add.
+**Build:** The Stack already holds ordinary melee to two swinging at
+once. Put every attacker on that one budget: melee, Neon Visor
+gunners, casters, storm monks and elites all share it, so at most two
+enemies are attacking the Courier at any moment outside the dragon's
+arena (inside it, the dragon plus at most one add). The rest circle,
+reload, shout and wait their turn. Make a pull wake a pack, not a
+street: arriving on the Crown or at the Red Pole Den wakes the
+nearest pack only.
 
-- **Pulls:** one pull wakes at most four enemies. Space the Crown's
-  landing and the Storm Temple's casters so walking into one pack
-  never wakes a second; ranged packs (the Red Pole Den gunners, the
-  storm monks) fire one at a time, at least 0.6 s apart.
-- **Wind-ups:** every attack that deals damage has a wind-up you can
-  see: at least 0.5 s for street enemies and 0.8 s for elite and boss
-  big hits. Each gets its own pose (the rat lifts its club, the gunner
-  shoulders the rifle, the monk raises its talisman) and, for heavy or
-  area hits, a cinnabar brush-stroke on the paving where it will land.
-  Red on the ground means leave.
-- **Off-screen warning:** when an enemy outside the view starts a
-  wind-up at the Courier, a small cinnabar ink arrow at that screen
-  edge points at it, at least 0.5 s before the hit, and pulses once on
-  release. One arrow per attacker, never more than two.
-- **Elites read as elites:** Rat King Lo and the other named elites
-  open with their own wind-up and a name card even when they stand in
-  a pack, so their first hit is never the first sign of them.
+Then make every hit readable before it lands:
 
-**Check:** the autopilot (godmode off) and one hand fight in each of
-the six bands, plus the Crown landing and the dragon, log every attack
-start. Pass: at most two enemies in a wind-up on the Courier at any
-moment (dragon plus one add on the Crown); no more than four enemies
-aggroed within 10 s of stepping off the crown lift; zero hits from an
-enemy that was off screen without an edge arrow at least 0.5 s before;
-every damaging attack has a logged wind-up of at least 0.5 s.
+- Each attack that can take more than a tenth of the Courier's health
+  shows a wind-up of at least 0.6 s; an elite's or a named boss's big
+  hit at least 1 s. Use the city's own marks: an ink-red circle
+  painted on the paving under a slam, a gunner's visor throwing a thin
+  neon sight line before the shot, a caster's talisman glyph burning
+  on the ground where the lightning will fall, the Rat King lifting
+  his club with a glow on it.
+- When an enemy out of view starts an attack, a red ink brush-stroke
+  arc lights on that edge of the screen, at least 0.5 s before the
+  hit.
+- Elites ask a question: each named elite has one tell a player
+  learns (a charge you dodge sideways, a guard you break with the
+  heavy, a pack call you answer by downing the caller first).
 
-**Source.** The outside bar for fair fights (no room scores above 6):
-at most two attackers, every hit telegraphed, a warning for an
-attacker off screen. Cratefall is closest: "Telegraph rings and cones,
-off-screen attacker arrows at the screen edge" (its merged review,
-M7), with the red floor shape and a 0.5 s shortest wind-up in its media
-(`showcase-zone-clean-room/docs/media/combat/telegraph.jpg`, "Red
-floor shapes mean leave"). Borrow its arrows and its wind-up floor, not
-its pulls: its own review faults it for three to four attackers at a
-camp.
+**How to check:** a bot standing still for 30 s in the Red Pole Den,
+the Storm Temple and the Crown landing logs never more than two
+enemies starting attacks in any 2 s window. In a 5-minute bot fight
+log, 100 % of hits larger than a tenth of the Courier's health follow
+a wind-up mark of 0.6 s or more, and 100 % of hits from off screen
+follow an edge arc. Standing still on the Crown landing no longer
+takes the Courier from full health to zero in 3 s.
 
-### Borrow 2. A camera that pulls in, never through
+**Source:** Cratefall R3 (M7 7, A5 7). Its game lets at most two
+outdoor robots attack at once (bosses aside), and its merge measured
+never more than one attacker at level 1. Orange and red ground rings
+telegraph attacks, a red edge arc warns of off-screen hits, and the
+boss gives a 1.4 to 2.2 s tell before every killing blow
+(`cleanroom-cratefall-r3/REVIEW.md`, M7 and W5;
+`showcase-zone-clean-room/docs/media/features/long-shift-wave-p.jpg`,
+red markers at the screen's edges pointing to robots out of view).
 
-**Lifts:** P4 4 → 6, G4 5 → 6, P2 5 → 6 (and helps M7 and A3 read).
+### Borrow 2: A camera that never sits in a wall
 
-**Build.** In a city of narrow lanes the chase camera must never sit
-inside masonry.
+**Lifts:** G4 5 → 6, P4 4 → 6 (with fixes 3 and 5), P2 5 → 6
 
-- **Spring arm:** each frame, sweep from the Courier's shoulder to
-  where the camera wants to be, and stop the camera in front of the
-  first solid hit: walls, awnings, roofs, signboards, pavilion eaves.
-  It pulls in fast (within one frame) and eases back out over about
-  0.3 s once the way is clear.
-- **Thin things fade:** poles, lamp posts, wires, station lamps and
-  balustrade posts between the camera and the Courier fade to their
-  ink outline instead of blocking the view or pulling the camera in.
-- **Tight fights:** in a lane under about 4 m wide with an enemy
-  targeted, the camera rises and pitches down over the shoulder so the
-  Courier and the target are both in frame.
-- **Near fade:** an enemy too close to the lens fades out cleanly, or
-  the camera steps back from it. No white ghost over the lower frame,
-  and no speckles where an enemy's legs sit in the fade band.
-- **No snags:** the Courier steps up and slides along low street
-  props (barrels, stools, crates, kerbs up to knee height) instead of
-  stopping on them, and a lunge among low awnings stays on its line.
+**Build:** A city of narrow lanes, awnings and poles needs a camera
+that gives way. Build a spring arm: when anything solid comes between
+the camera and the Courier, the camera pulls in toward the Courier
+before it can enter the wall, and eases back out over about 0.3 s once
+the way is clear. Thin things (lamp posts, poles, wires, awning edges,
+station lamps) fade to a clean outline instead of pushing the camera
+in. In a lane too narrow for the chase distance, the camera rises to a
+high over-the-shoulder angle that looks down the lane rather than
+backing into a facade.
 
-**Check:** walk a fixed route (the Taiping lanes, Rat Alley, the Heart
-Pavilion under its roof, a Lantern Market backstreet, the monorail
-station) and fight Rat King Lo, saving a frame every 0.5 s. Pass: the
-Courier is visible in every frame; no frame where one wall surface
-within 1 m of the lens covers more than a third of the view; Rat King
-Lo and the Courier are both on screen in at least 95 % of the elite
-fight's frames. On ten waymarked lanes, no stop of more than 0.5 s
-against a prop under knee height.
+In a fight, the camera frames the Courier and the current target
+together, turning to keep both in view; an elite or a boss is never
+lost behind a shopfront. Enemies between the camera and the Courier
+fade evenly, with no white ghosts or speckles at the foot of the
+frame. In dialogue, the camera tries a few angles and picks one with a
+clear view of the speaker's face, never one behind a pole or under a
+roof.
 
-**Source.** The outside bar for physics and camera (no room scores
-above 6): the PS5-feel plan's first order, "a camera spring arm that
-never ends up inside rock", with Breath of the Wild's camera that
-pulls in rather than clipping through. Every room fails this; even
-Cratefall, the closest at 6, "crams itself into geometry" (its merged
-review, G4 and P4), so take the shape from the bar, not from a room.
+**How to check:** a bot walks Rat Alley, the Rain Well stair, the
+Heart Pavilion, the monorail station and three of the narrowest
+backstreets, and fights Rat King Lo: 0 frames with the camera inside
+geometry; during the Rat King fight the Courier and the Rat King are
+both on screen in at least 95 % of frames. Every conversation's first
+frame shows the speaker's face with nothing in front of it. A 360°
+turn on the spot in each lane never shows the inside of a wall.
 
-### Borrow 3. A quiet HUD that changes with what you are doing
+**Source:** the outside bar (no zone scores 7 on composition or
+physics). The PS5-feel plan's first motion gap is a camera spring arm
+that never ends up inside rock; Breath of the Wild's camera pulls in
+rather than clipping; and the composition bar asks that the play
+camera never sits inside a wall, porch or tent and that a fight keeps
+the foe and the hero in frame (`CATALOGUE.md`, G4 and P4). Closest
+today, Cratefall R3 (G4 6, P4 6), still lets the camera dig into
+slopes and lose the attacker behind the frame
+(`cleanroom-cratefall-r3/REVIEW.md`, G4 and P4).
 
-**Lifts:** U3 4 → 6, U5 6 → 7 (U4 stays `?` until a real phone).
+### Borrow 3: Other runners in the Stack, on the ward radio
 
-**Build.** Three contexts, each showing only what it needs, over the
-same slots in portrait, landscape and desktop.
+**Lifts:** M1 5 → 7, U10 4 → 6, M4 6 → 7 (with fix 8), A7 5 → 6
 
-- **Exploring:** the minimap with the level name, one quest line (the
-  quest and its current step on one line, at most about 8 % of the
-  portrait height), the thumb cluster at rest. HP, XP and level are
-  hidden. XP shows for 3 s when it changes.
-- **Fighting:** the quest line goes; HP comes in with the first hit
-  taken or dealt and fades 3 s after the last enemy drops; a target
-  frame shows the target's name, level, HP and a wind-up bar.
-- **Happenings:** the event's timer and counter take over the quest
-  line's slot. There is one counter, not an event counter beside a
-  quest counter for the same job.
-- **One notice lane:** banners (level-up, place cards, happenings) show
-  one at a time, queued, 2.5 s each, high in the frame. The loot feed
-  shows at most two lines, merges repeats ("Scrap Iron ×3") and never
-  enters the middle of the screen. The same warning ("The black water
-  bites") shows at most once per 10 s.
-- **The middle belongs to the city:** nothing in the box from 30 to
-  70 % of the width and 22 to 75 % of the height but prompts, damage
-  numbers, the crosshair and the waypoint.
-- **Crossbow drawn:** at most seven thumb buttons. Fold reload into
-  fire (it reloads when empty) or drop the off-hand fire button.
-- **Desktop:** add the target frame above and a buff row beside the
-  hotbar (charms, tonics, the umbrella while open). Slots used less
-  than once a minute move into the menu bar.
+**Build:** The Stack is the biggest city ever built, yet the Courier
+is the only one in it with a job. Add three things.
 
-**Check:** screenshots in portrait, landscape and desktop. At rest on
-Nine Dragon Square: no HP, XP or level shown, and at most five HUD
-elements outside the thumb cluster. Mid-Blackout fight: at most one
-banner and two loot lines at any frame, and nothing in the middle box
-but numbers and prompts. Crossbow drawn on a phone layout: seven
-buttons or fewer. Thirty seconds after the last kill: no HP bar.
+- **Other runners.** Ten to twelve named runners (couriers, hook
+  hands, swords for hire, a debt collector or two) live in the Stack,
+  each with a two-language name, a level, a one-line title under it
+  ("Still Owes the Teahouse") and a look of their own (a hat, a
+  coloured scarf, a weapon on the back). They walk the levels on
+  routes that suit their level band, fight packs in their own band,
+  hook and glide where the Courier would, and turn up at happenings by
+  name when one starts near them. They never join the Courier's fight
+  or take its kills or loot. On any level the player is on, at least
+  one runner passes within view every two minutes.
+- **The ward radio.** The givers already call the Courier on the
+  radio; make it a chat. A radio icon sits in one corner with a count
+  badge for unread lines. It opens to channels (All, This Level,
+  Trade, Runners, System) where the runners talk about what is
+  happening: a raid starting two levels down, a rare sighted in the
+  Ghost Alleys, the typhoon signal going up, someone selling a
+  crossbow. The Courier cannot type; it answers with quick replies
+  ("收到 Copy", "On my way", "Thanks", "Careful down there") and a few
+  emotes (a fist-to-palm salute, a bow, a wave), and runners nearby
+  answer back. Radio lines are paced: at most one every 30 s at rest,
+  more during a happening. System lines (loot, quests) go to the
+  System channel, not onto the screen.
+- **Hub routines.** Six named people on Nine Dragon Square leave their
+  marks: Sergeant Lam walks the arch and back, Granny Mei pours tea
+  between two tables, Clerk Wong pins a new notice on the wall, Keeper
+  Tam sweeps the shrine steps. Each keeps a route of two or three stops
+  and goes back to their interaction point when the Courier comes near.
+  Each has a talk loop of at least three gestures that cycles with the
+  lines, and steps back or flinches when a fight breaks out within
+  10 m.
 
-**Source.** The outside bar for a quiet HUD (no room above 5): Jake's
-rulings of 2026-11-03 and 2026-11-19, nothing permanent and busy, one
-chip, one toast slot for 2.5 s, HP only in combat. Closest is the
-Wildshard Driftwood zone: "Exploring shows a minimap, one quest chip
-and a coin count; VITALS appears only in combat" (its merged review,
-U3). Cratefall's notice lane shows the one-banner, two-line-feed shape
-(`showcase-zone-clean-room/docs/media/hud/busy-fight.jpg`, "The notice
-lane shows one thing at a time and the feed two") and its desktop
-target frame (`hud/fighting-d.jpg`).
+**How to check:** in a 15-minute session from a fresh save, the
+player sees at least six different named runners and at least one at
+a happening; the radio badge rises at least ten times, with no two
+lines in a row the same; a quick reply gets an answer from a runner
+within 10 s. On the square, six named NPCs move between stops within
+any 60 s window, and every conversation shows at least three
+different gestures.
 
-### Borrow 4. A map of every level you can plan a route on
+**Source:** Cratefall R3 (M1 7, U10 7, M4 7). Simulated adventurers
+chat about what is happening, turn up at the supply drop by name and
+answer quick replies; chat is an icon with a count badge on the phone,
+opening to channels with quick replies and emotes; adventurers fight,
+travel and chat in the open world but never touch the player's fights
+or loot (`cleanroom-cratefall-r3/REVIEW.md`, M1 and U10;
+`showcase-zone-clean-room/docs/media/features/README.md`, "Simulated
+adventurers" and "Zone chat": tabs all, zone, trade, group, system).
+The hub routines borrow from Brasscap R2 (A7 6, the best there is):
+townsfolk move about town on routines and named NPCs get hand gestures
+once the talk camera pulls in (`cleanroom-brasscap-r2/REVIEW.md`,
+A7), and from the outside bar for NPC animation (`CATALOGUE.md`, A7).
 
-**Lifts:** U7 5 → 7, W10 5 → 6 (after F1 takes it from 4 to 5).
+### Borrow 4: A HUD that goes quiet at rest
 
-**Build.** Keep the stack of nine levels as the map's first page. Tap
-a level to open its plan: a top-down survey drawn in the city's own
-ink, like a ward map brushed on silk.
+**Lifts:** U3 4 → 6, U5 6 → 7, U11 5 → 6
 
-- **On every plan:** streets and bridges in pale wash, buildings as ink
-  blocks, the wells as open circles with a hatched lethal rim, black
-  water hatched, stairs, lifts, cable car and monorail stations and
-  Dragon Line docks as glyphs, and each named place by name.
-- **Fog:** streets stay washed out until the Courier has walked within
-  about 25 m of them; a fresh save shows only the square and its
-  arch.
-- **Pins:** "!" and "?" givers, the bounty wall, vendors, happenings
-  while live, found seals and caches ticked off, and the tracked
-  objective as a labelled pin with a dotted route along walkable
-  ground, the same route the waypoint follows.
-- **Between levels:** when the target is on another level, the plan
-  draws the route to the stair, lift or ride, labelled with where it
-  goes ("↓ to the Lantern Market"), and the target's level glows on
-  the stack page.
-- **Legend:** one strip of at most ten glyphs that folds away. Zoom,
-  pan and recentre work by touch and mouse.
-- **Minimap:** draw the same well rims and black water hatching on the
-  minimap, so a lethal edge shows before you step off it.
+**Build:** The art is the best thing on the screen; let it have the
+screen. Context decides what shows:
 
-**Check:** all nine levels have a plan. On a fresh save, Taiping Ward
-is at most a fifth revealed. With a quest tracked on another level,
-the plan shows a dotted route from the Courier to the right stair or
-lift. A player who opens the map at the square, plans a way to Rat
-Alley and to the Heart Pavilion from the plan alone, and walks it,
-reaches both with no dead end and no fall.
+- **At rest:** the minimap, a one-line tracker under it (the step and
+  its distance, no more than two lines in portrait), the waypoint and
+  the thumb cluster. Health, experience and level are hidden; they
+  slide in when the Courier takes or deals damage, levels up or eats,
+  and fade 4 s after the fight ends.
+- **One toast slot:** one line at a time, 2.5 s each; repeats merge
+  with a count; loot goes to a single line that sums a fight's drops
+  ("+3 items, +120 文") rather than six lines.
+- **One chip under the minimap:** a happening's name and countdown
+  takes it over, then gives it back; the happening and its quest share
+  one counter.
+- **The middle stays clear:** between 30 and 70 % of the width and
+  22 and 75 % of the height, only prompts, damage numbers, the
+  crossbow's sight and the waypoint.
+- **The action budget:** at most seven thumb buttons in any context,
+  one large attack button; the potion and weapon swap move to a quick
+  wheel, so drawing the crossbow swaps buttons rather than adding
+  three.
+- **Hints once:** each first-time hint shows once, the first time it
+  matters, and points at a real thing: the hook lesson rings the
+  first grapple point in view; the umbrella hint shows the first time
+  the Courier falls for more than 2 s; then they never show again.
+- **Desktop:** the full MMO set on top of this: a target frame with
+  the foe's name, level, health and cast bar; cooldown sweeps on the
+  hotbar; a row for charm and remedy effects; the ward radio as a
+  small window that collapses to its icon; rarely used actions in a
+  menu, not on the bar.
 
-**Source.** Sky Reach: "A parchment map with fog, "!" and "?" pins,
-shrines, a legend by altitude, Road, Underglow and Heights filters,
-zoom and recenter... so you can plan a route through the cube" (its
-merged review, U7 7; `sky-reach-clean-room/docs/media/hud/map-p.jpg`).
-Brasscap adds the tracked objective "as a labelled pin with a dotted
-route" (its merged review, U7 7). Both are vertical rooms; the room's
-stack page already does the altitude legend's job.
+**How to check:** a portrait capture on the square after 10 s at rest
+shows no more than five HUD groups and no health bar, and in the
+middle box only the waypoint. During the Blackout no more than one
+toast line and one event chip show at any moment. With the crossbow
+drawn on the phone, the cluster counts seven buttons or fewer. Each
+first-time hint appears exactly once in a fresh 15-minute run. On
+desktop, attacking a foe shows its target frame at once.
 
-### Borrow 5. The Stack talks back: other couriers, a radio, givers with hours
+**Source:** Cratefall R3 (U3 6, the best there is; U5 8; U11 7).
+Exploring, its portrait HUD is small: tracker top left, minimap top
+right, a waypoint and the thumb cluster; HP is hidden until a fight
+brings the target; context swaps the action; chat collapses to a
+badge. Its desktop HUD has a hotbar with keybinds, a chat window with
+tabs, a minimap with a clock and a micro-menu, and each tip appears
+once, near the action that needs it
+(`cleanroom-cratefall-r3/REVIEW.md`, U3, U5 and U11;
+`showcase-zone-clean-room/docs/media/hud/README.md`, the quick wheel
+that holds the actions not needed every second). The outside bar sets
+the rest: nothing permanent and busy, one chip under the minimap, one
+toast slot for 2.5 s, HP only in combat (`CATALOGUE.md`, U3).
 
-**Lifts:** M1 5 → 6, U10 4 → 6, M4 6 → 7, A7 5 → 6.
+### Borrow 5: The Stack map, a plan for every level
 
-**Build.** The city should feel full of other people with jobs, not
-only the Courier.
+**Lifts:** U7 5 → 7, W10 5 → 6 (after fix 1), W8 5 → 6
 
-- **Other couriers:** eight to ten named runners of the Stack, each
-  with a level and a title on their nameplate ("Lv 9 · Ah Fai ·
-  Rooftop Runner"), working the band that fits their level. They take
-  the stairs and the rides between levels, fight packs on their own,
-  rest at the teahouse and the noodle stall, and two or three converge
-  on a live happening (a Neon Visor Raid, the Blackout). They never
-  join the Courier's fights or take loot.
-- **The ward radio:** an icon with an unread badge in the corner. The
-  badge counts only lines that matter to the player (a happening
-  starting, a giver calling, a reply to them) and clears when opened.
-  It opens to tabs (Ward, Trade, Happenings, System) with the other
-  couriers' lines. The player cannot type: four to six quick replies
-  and emotes ("收到 Copy that", "Thanks", "On my way", "Need a hand?"),
-  and someone answers within about 10 s. At rest, at most two or three
-  lines a minute; more during a happening. Lines never print on the
-  HUD itself. On a level-up, a couple of couriers congratulate you.
-- **Givers keep hours:** each named giver on the square has a routine
-  of two or three stops (Granny Mei carries tea out to the banyan,
-  Clerk Wong pins new notices on the wall, Keeper Tam lights incense),
-  and returns to their post when the Courier walks up. In a talk, the
-  close-up cycles at least three gestures (a nod, a pointed hand, a
-  bow). Townsfolk within 10 m of a fight flinch, step back or duck into
-  a doorway.
+**Build:** Keep the stack of nine levels as the map's first page: it
+reads well as the city's spine. Tap a level and it opens to a top-down
+plan in the zone's own ink style:
 
-**Check:** on a fresh 15-minute session: at least three different
-named couriers are seen in Taiping Ward, and at least one at the first
-happening; the radio badge lights for the first happening; one quick
-reply posts and gets an answer within 10 s; at rest, three or fewer
-radio lines a minute. Each square giver is seen at two or more places
-over 10 minutes, and a five-line talk shows at least two different
-gestures. During the Blackout fight, Priest Shek reacts.
+- streets and building blocks, the wells drawn as drops with their
+  rails, the black water marked as danger;
+- pins for every stair, helix, lift, cable car stop, monorail station
+  and Dragon Line dock, labelled with where they lead ("↑ Taiping Ward
+  via Coin Well stair");
+- givers' "!" and "?", vendors, the smith, the bounty wall, dungeon
+  doors and the tracked step;
+- a "?" for each named place not yet found, and a light ink wash of
+  fog over streets not yet walked;
+- a dotted route to the tracked step along walkable streets, through
+  the stair or lift when it is on another level;
+- a small count per level of what is left to find there (dragon seal,
+  caches, scrolls, chests: "Caches 1 / 4"), so a player knows a level
+  still holds something;
+- a legend, zoom and recentre; the level below can show as a faint
+  outline under the current one, to see where a well drops to.
 
-**Source.** Cratefall, the only room above 5 on feeling alive: "38
-town and outpost NPCs, porters on routes, named simulated adventurers
-with levels and titles who fight beside you and gather at the drop,
-zone/trade/group chat" (its merged review, M1 8), and chat that is "an
-icon with a badge that opens to tabs and one-tap replies and emotes"
-(U10 7). Media: `showcase-zone-clean-room/docs/media/features/
-zone-chat.jpg`, `features/adventurers.jpg`, `clips/town-life.mp4`. Its
-review faults its chat at seven lines a minute and a badge stuck at
-"9+", hence the caps here. The giver routines come from the outside bar
-for NPC animation (a WoW or GW2 hub: routines, an idle and a talk loop
-each), where no room scores above 6.
+**How to check:** all nine levels have a plan with a legend. From the
+map alone, a player plans the route from the spawn to Rat Alley, and
+the dotted line never crosses a building or a well. Walking the
+dotted route by hand to five objectives on three different levels
+arrives at each with no fall. Every named place in the zone shows as a
+"?" before it is found and by name after.
+
+**Source:** Sky Reach (U7 7): a parchment map with fog, "!" and "?"
+pins, a legend by altitude and filters for its stacked layers, so you
+can plan a route through the cube (`cleanroom-sky-reach/REVIEW.md`,
+U7; `sky-reach-clean-room/docs/media/hud/README.md`, "The map": layer
+filters All, Underglow, Road, Heights). Brasscap R2 (U7 7, W8 7): a
+dotted route to the tracked step, unexplored "?" marks, a full legend,
+and a records page that tracks finds
+(`cleanroom-brasscap-r2/REVIEW.md`, U7 and W8;
+`brasscap-clean-room/docs/media/hud/README.md`, "The map").
 
 ## 3. Projected scores
 
-After the fix-first list and the five borrows. Only changed rows are
-listed; every other criterion keeps its review score. U4 and P6 stay
-`?` until a real phone.
+After the fix-first list and the five borrows. Rows not listed keep
+their review score.
 
-| Id  | Now | After | Why                                         |
-|-----|----:|------:|---------------------------------------------|
-| G4  |   5 |     6 | B2: no camera in walls; framed tight fights |
-| W10 |   4 |     6 | F1 routed waypoint, F3–F5; B4 route plans   |
-| M1  |   5 |     6 | B5 other couriers, radio, giver routines    |
-| M4  |   6 |     7 | F9 no blocking talk; B5 chat as a system    |
-| M7  |   5 |     7 | B1 budget for all attackers, edge arrows    |
-| M9  |   6 |     7 | F7 right-click aim toggles                  |
-| A5  |   6 |     7 | B1 a wind-up pose for every attack          |
-| A7  |   5 |     6 | B5 routines, talk gestures, fight reactions |
-| U3  |   4 |     6 | B3 context HUD, one notice lane             |
-| U5  |   6 |     7 | B3 desktop target frame and buff row        |
-| U7  |   5 |     7 | B4 nine level plans, fog, pins, route       |
-| U10 |   4 |     6 | B5 radio icon, badge, quick replies         |
-| U11 |   5 |     6 | F3 lit first anchor; F10 no dead prompts    |
-| P2  |   5 |     6 | B2 camera and near fade; B3 no overlaps     |
-| P4  |   4 |     6 | B2 spring arm, no snags; F3–F5 colliders    |
-| P5  |   6 |     7 | F2 Crown retry; F4 door; F1 no water falls  |
+| Id  | Now | After | Why                                       |
+|-----|----:|------:|-------------------------------------------|
+| G4  |   5 |     6 | B2: camera out of walls, fights framed    |
+| W8  |   5 |     6 | B5: "?" places, finds left per level      |
+| W10 |   4 |     6 | Fix 1 (routed waypoint), B5 (map route)   |
+| M1  |   5 |     7 | B3: runners, radio, hub routines          |
+| M4  |   6 |     7 | Fix 8 (shop always open), B3 (chat)       |
+| M7  |   5 |     7 | B1: one budget, wind-ups, edge arcs       |
+| M9  |   6 |     7 | Fix 7: right-click toggle                 |
+| A5  |   6 |     7 | B1: readable wind-ups, elite tells        |
+| A7  |   5 |     6 | B3: hub routines, talk gestures           |
+| U3  |   4 |     6 | B4: quiet at rest, one toast, budget      |
+| U5  |   6 |     7 | B4: target frame, cooldowns, radio window |
+| U7  |   5 |     7 | B5: a plan per level, pins, fog, route    |
+| U10 |   4 |     6 | B3: radio icon, badge, quick replies      |
+| U11 |   5 |     6 | B4, fix 8: hints once, no dead button     |
+| P2  |   5 |     6 | B2: no ghosting, nothing behind poles     |
+| P4  |   4 |     6 | Fixes 3 and 5, B2 (camera collision)      |
+| P5  |   6 |     7 | Fixes 2 and 4: Crown retry, breach door   |
 
-| Category | Now  | After |
-|----------|-----:|------:|
-| G        | 6.50 |  6.67 |
-| W        | 6.92 |  7.08 |
-| M        | 6.25 |  6.67 |
-| A        | 6.00 |  6.25 |
-| U        | 5.70 |  6.50 |
-| P        | 5.50 |  6.17 |
-| Overall  | 6.14 |  6.56 |
+| Category | Now  | After | ? count |
+|----------|-----:|------:|--------:|
+| G        | 6.50 |  6.67 |       0 |
+| W        | 6.92 |  7.17 |       0 |
+| M        | 6.25 |  6.75 |       0 |
+| A        | 6.00 |  6.25 |       0 |
+| U        | 5.70 |  6.50 |       1 |
+| P        | 5.50 |  6.17 |       1 |
+| Overall  | 6.14 |  6.58 |       2 |
 
-Held back on purpose: M6 and M12 should rise once navigation and fights
-stop costing momentum, but that is for a played review to say; W9 and
-W1 stay until a fresh 15-minute run is timed again.
+Honest limits: U4 and P6 stay `?` until a real phone. P stays under 7
+because nothing here touches the box-built backs and undersides seen
+close (P3 5) or the bare slabs (P1 6). A stays near 6 because the
+hero, enemy and NPC models are still blocky shared rigs. M5 and M6
+stay at 6: the cash glut is not fixed this round. W9 stays at 6
+although fix 1 removes two accidental falls from the opening, because
+the quiet backstreets are untouched.
 
 ## 4. Not this round
 
-- **Cast shadows (G3 6):** there is no shadow pass, so the Courier and
-  enemies float on the paving; a cheap, large visual win for the next
-  round.
-- **A detailed loading screen (U2 5):** a title on black; Cratefall's
-  playable toy with lore tips is the shape to borrow next.
-- **Secrets that announce themselves (W8 5):** 36 caches, 20 scrolls
-  and 16 chests nobody finds; a collection book with hints and a glow
-  seen from the street, plus a reachability pass (the room's own
-  list).
-- **A money sink (M5 6):** runs end on 75k to 137k 文 against about 35k
-  of upgrades; tiered gear by level with finite stock.
-- **Con colours and grey givers (M2 7):** already 7, but cheap and
-  asked for by name.
-- **Happenings with a fail branch and a beacon seen from afar (W11 7):**
-  already 7; the review wants consequence and a signal across the
-  wells.
-- **NPC and hero models (A1 6, A6 5):** blocky shared rigs and dark
-  block faces; a model pass, not a borrow.
-- **Stair pace:** 14 to 22 s per flight; the room's own open question.
-- **Play it on the iPhone 17 Pro (U4, P6):** frame rate, memory (about
-  560 MB steady), safe areas and touch feel are all unmeasured.
-- **A real 360° orbit (P3 5):** box towers and flat walls seen close.
+- **Loading screen (U2 5):** a title on black; a screen worth watching
+  (a toy, lore, tips, a landmark) is a cheap +2 but lifts one row.
+- **Economy sink (M5 6, M6 6):** upgrades cost about 35k 文 while runs
+  end on 75k to 137k; it needs a long sink and smaller elite payouts.
+- **Con colours, grey givers, levelling pace (M2 7):** already 7;
+  level 6 before the fourth main quest is fast.
+- **Finds hinted in the world (W8):** glints, a riddle per level, a
+  chime near a cache; the map borrow only counts them.
+- **Cast shadows (G3 6):** there are none; a contact shadow under the
+  Courier and enemies would seat them on the paving.
+- **Model detail (A1, A4, A6):** blocky shared rigs and recoloured
+  variants; a large art job for its own round.
+- **Building backs and undersides (P3 5, P1 6):** a 360° orbit pass on
+  every level.
+- **Happenings with a fail branch and a beacon from afar (W11 7):**
+  already 7.
+- **Music by place (M10 7):** moods only, and nobody has listened.
+- **Stair pace (M8 7):** 14 to 22 s per flight; a stair sprint or
+  more lifts.
+- **The phone (U4, P6):** a heap of up to 1.2 GB is a Safari risk;
+  measure on the iPhone first.
 
 ```json
 {"room": "Nine Dragon", "slug": "nine-dragon", "author": "opus",
  "review_sha": "344f9b5a3eadb1b6d6299730e476e523cfd19308",
- "fix_first": ["Waypoint routes along walkable ground",
-               "Crown retry resets dragon HP and phase together",
-               "Rat Alley wall tap out of the facade, anchors in view",
-               "Fort Breach door wins its interact over the dock",
-               "Mr. Ho reachable, no nameplate through walls",
-               "No XP or kills from falls while climbing or diving",
+ "fix_first": ["Waypoint follows walkable ground",
+               "Crown death resets the dragon, respawn on the floor",
+               "Rat Alley wall tap reachable, anchors in the alley",
+               "Fort Breach door wins over the Dragon Line dock",
+               "Mr. Ho reachable from the street",
+               "No kills or XP from falls the Courier did not cause",
                "Desktop right-click aim is a toggle",
-               "No damage from unseen attackers on the Rain Well stair",
-               "Dialogue and radio calls never block movement",
-               "No dead Dragon Line prompt or ending-card board tap"],
- "borrows": [{"title": "Fair fights: every attacker waits its turn",
-              "criteria": ["M7", "A5"], "source": "outside"},
-             {"title": "A camera that pulls in, never through",
-              "criteria": ["P4", "G4", "P2"], "source": "outside"},
-             {"title": "A quiet HUD by context",
-              "criteria": ["U3", "U5"], "source": "outside"},
-             {"title": "A map of every level you can plan a route on",
-              "criteria": ["U7", "W10"], "source": "Sky Reach"},
-             {"title": "The Stack talks back: couriers, radio, hours",
+               "Shop always reachable, no mid-walk talk, no dead dock button"],
+ "borrows": [{"title": "Fair fights, every attacker on one budget",
+              "criteria": ["M7", "A5"], "source": "Cratefall R3"},
+             {"title": "A camera that never sits in a wall",
+              "criteria": ["G4", "P4", "P2"], "source": "outside"},
+             {"title": "Other runners in the Stack, on the ward radio",
               "criteria": ["M1", "U10", "M4", "A7"],
-              "source": "Cratefall"}],
- "projected": {"G": 6.67, "W": 7.08, "M": 6.67, "A": 6.25, "U": 6.5,
+              "source": "Cratefall R3; Brasscap R2 and outside (A7)"},
+             {"title": "A HUD that goes quiet at rest",
+              "criteria": ["U3", "U5", "U11"],
+              "source": "Cratefall R3 and outside"},
+             {"title": "The Stack map, a plan for every level",
+              "criteria": ["U7", "W10", "W8"],
+              "source": "Sky Reach and Brasscap R2"}],
+ "projected": {"G": 6.67, "W": 7.17, "M": 6.75, "A": 6.25, "U": 6.5,
                "P": 6.17}}
 ```

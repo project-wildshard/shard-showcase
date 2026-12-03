@@ -4,705 +4,604 @@
 > and Codex (GPT 6.2 sol), each blind.
 
 - **Room:** Driftwood Isle (clean room), slug `driftwood`
-- **Review:** `cleanroom-driftwood/REVIEW.md`, merged 2026-12-01, scored
-  at room SHA `8e44c79f7d6ca7f9954bc94d54827b458733c680`
-- **Scores:** overall **5.80**; G 6.67, W 6.25, M 5.42, A 6.25,
-  U 4.90 (U4 `?`), P 5.33 (P6 `?`)
-- **Weakest categories:** U (4.90), P (5.33), M (5.42); W and A tie at
-  6.25 and G is 6.67, so all six are under 7. The worst rows: U2 0,
-  U10 2, W10 3, then M1, M4, M5, A7, U3, P4 and P5 at 4.
-- **Author:** merged (from `opus.md` and `codex.md`). **Date:**
-  2026-12-01.
+- **Repo:** `~/projects/game-demos/driftwood-clean-room`
+- **Review:** `ZR/cleanroom-driftwood/REVIEW.md`, at SHA
+  `8e44c79f7d6ca7f9954bc94d54827b458733c680` (the room has not changed
+  since)
+- **Catalogue:** `ZR/CATALOGUE.md`, rebuilt from each zone's newest
+  round (Cratefall R3, Brasscap R2)
+- **Author:** merged (from `opus.md` and `codex.md`, both 2026-12-03)
+- **Date:** 2026-12-03
 
-The zone has its content and its pillar: a sea held up over a glowing
-Dry Deep, a boat, two real bosses and a finale. What holds it back is
-friction and a missing MMO layer. So the order is: make every mechanic
-work and every main-quest step reachable on foot, then add what an MMO
-zone has and this one lacks: other people and chat, fair fights, a
-quiet HUD, things worth buying, and happenings you can see and join.
+| Category                               | Score | `?` |
+|----------------------------------------|------:|----:|
+| G: Graphics                            |  6.67 |   0 |
+| W: Good zone, good content, good world |  6.25 |   0 |
+| M: Good and fun MMO                    |  5.42 |   0 |
+| A: Well animated, well detailed        |  6.25 |   0 |
+| U: UI and HUD well designed            |  4.90 |   1 |
+| P: Polished and detailed, no slop      |  5.33 |   1 |
+| **Overall**                            |  5.80 |   2 |
+
+**Weakest categories:** U (4.90), P (5.33) and M (5.42); all six are
+under 7. The lowest rows: U2 0, U10 2, W10 3, then M1, M4, M5, A7, U3,
+P4 and P5 at 4.
+
+**The read.** The review's verdict is "friction, not content". The
+world is big, distinct and charming (W2 8, W12 8, G5 8), but the shop
+never opens, menus and talk let you die in a hub that isn't safe, the
+first quest and two main-quest climbs can't be walked cleanly, and it
+plays as a single-player adventure. So the repairs come first, and the
+five borrows go to the MMO half: fair fights, other people and chat,
+happenings you can see, a reason to spend, and a quiet HUD.
 
 ## 1. Fix first
 
-All of this is broken today and comes before any new work. Each item
-says what is wrong, where a player meets it, and the check that shows
-it is fixed.
+Everything below is broken now and comes before any new work.
 
-### F1. The shop never opens
+1. **Vendors never open their shop.** At Nana Koa in Castaway Camp,
+   Odessa in Port Barnacle and Granny Wren in Stiltwick, "Let me see
+   your wares" shows one line and a "Done" button, and the shop panel
+   never opens. Buying and selling are impossible, so sand dollars have
+   no use. Fix it for every vendor. **Check:** at each vendor, on touch
+   and on desktop, a level-1 hero with 30 sand dollars reaches the shop
+   in one tap after the greeting, buys a coconut (coins fall by its
+   price, the bag gains one) and sells it back (coins rise by the sell
+   price); close, reopen and reload, and both changes hold. No vendor's
+   wares option ends on "Done".
 
-Choosing "Let me see your wares" at a vendor shows one line and a
-"Done" button, and the shop panel never appears. It happens at Nana
-Koa in Castaway Camp in the first two minutes, then at Odessa in Port
-Barnacle and Granny Wren in Stiltwick, and so at every vendor that
-opens its shop from talk (Tully the boatwright, the Lanternroot trader
-and the forge smith too). The panel itself works when forced open (a
-coconut bought for 12 sand dollars sells back for 6), so the break is
-between the talk choice and the panel.
+2. **Menus and talk let you die, the camp isn't safe, and a dead
+   hero's dialogue blocks the living one.** Dialogue, the shop, the
+   map, the bag, the journal and settings neither pause the game nor
+   shield the hero. Jellies, gulls and the Feeding Frenzy swarm chase
+   the hero into camp, lightning strikes the camp for 20 HP a hit, a
+   death screen opens over a live dialogue, and a dialogue that
+   survives the respawn blocks movement until dismissed. Fix: choose
+   one rule and apply it to every panel and conversation (the world
+   pauses, or the hero takes no damage and foes break off). Give each
+   settlement (the camp, Stiltwick, Port Barnacle, Lanternroot) a safe
+   ring: foes that chase the hero to its edge give up and walk home,
+   and no swarm spawn, lightning or happening damage lands inside it.
+   Death closes every panel and conversation; the death screen shows
+   alone. **Check:** with a foe winding up, open each panel for 60 s:
+   HP and the fight are unchanged. Lead three foes to the camp: all
+   turn back at the ring within 3 s. Stand in camp through a full
+   Feeding Frenzy and a night storm: no damage. Die with a dialogue
+   open: you wake with no panel up, the first movement input works,
+   and the bag and quest state are intact.
 
-**Check:** at every vendor, from an ordinary save at the level the
-vendor is first met, the wares choice opens the shop in one tap. At
-Nana, buy one coconut: the purse drops by 12 and the bag gains one;
-sell it back: the purse rises by 6. Trying to buy what the hero can't
-afford leaves purse and bag unchanged. A purchase survives a reload.
-At Tully, buy and fit one boat fitting and see its effect from the
-boat. Closing the shop clears the dialogue and the hero moves at
-once. Do the round trip by touch in portrait and by mouse on desktop,
-and once with a bot that uses no debug calls.
+3. **The camp is walled off from the first quest.** A cliff stands
+   between Castaway Camp and the crab meadow, the only way down is an
+   unmarked ramp to the east, and the first waypoint points uphill
+   through a bank. Fix: a way down that reads as a way from Nana's
+   counter (worn sand, planks, steps or a ramp with a rope rail, a sign
+   or landmark at its mouth), a waypoint that follows the walkable
+   route, and no snag on the counter. **Check:** a walker that never
+   jumps follows the waypoint from Nana to the first crab in under
+   30 s with no stall longer than 1 s, and walks back past the counter
+   both ways.
 
-### F2. Chat doesn't exist
+4. **The lookout's first step is 1.6 m above the slope.** Walkers end
+   up under the deck and need an aligned, held double jump nobody
+   teaches. Fix: the stair meets the ground, every step climbs without
+   a jump, and the space under the deck is closed off. **Check:** from
+   three approach angles, walk from the slope to the nest and back
+   with the movement stick alone; no spot under the deck is reachable.
 
-There is no chat at all: no icon, no badge, no log, and Enter does
-nothing. Add the entry point now; the people who fill it come in
-borrow 1.
+5. **Keeper Fitch can't be reached on foot, and says Nana's line.** No
+   walk route was found to his cottage on the Lighthouse Rock summit,
+   and he is a main-quest step, so a walker is soft-locked. On the rock
+   his idle line is Nana's ("Lighthouse Rock is north of here...").
+   Fix: a landing marked from the water, a walkable, visible route up
+   (a path, stair, rope ladder or railed switchback) that the waypoint
+   follows turn by turn, and a line of his own about his lamp or the
+   reef. **Check:** a walker that never teleports goes from the landing
+   to Fitch in under 90 s, three times in three with no fall, advances
+   the objective, and walks back down. No NPC's idle line is another's.
 
-**Check:** a speech-shell icon with an unread badge sits at the screen
-edge on touch and desktop, and Enter opens it on desktop. It opens a
-local log with system lines from the world (the tide turning, a storm
-coming in) and quick replies that post under the hero's name. One tap
-posts one line, opening the log clears the badge, and closing it gives
-touch and keys straight back to play.
+6. **Two story steps only complete when forced, and one boss starts by
+   accident.** Escaping the Marigold and boarding Captain Scuttle's
+   ship have only been finished by forcing the step, and walking into
+   the Marigold before its quest starts the wreck boss. Fix all three.
+   **Check:** on a fresh save, a level-3 hero walks into the Marigold
+   before the quest and out again with no boss bar. On the step, start
+   the fight, win, take the exit through the returning tide and see
+   the objective change. Sail alongside Scuttle's ship, climb aboard by
+   a visible way, and fight him. A missed boarding or a death allows a
+   fresh attempt.
 
-### F3. No loading screen
+7. **The new boat runs aground with no way out.** At low tide the
+   Sandpiper grounds on the sandbars off the camp jetty, and freeing it
+   took four headings, with no sign of the deep channel. Fix: the
+   channel marked at every tide (buoys, stakes or darker water) from
+   the berth to open water, and a push-off (one button, or reversing
+   frees the keel). **Check:** launch at the lowest and highest tide
+   and follow the markers to open water with no grounding; aground
+   anywhere, the push-off frees the boat within 2 s.
 
-While the game loads, the page is a flat dark-blue fill with no logo,
-art or progress. Every player meets it on every cold start, and on a
-phone over a slow link it lasts many seconds.
+8. **The camera hides the hero, the foe or the way.** It jams under
+   camp awnings, into palm fronds on the zipline, behind the sail on
+   boarding, into the Marigold's hull and the banks by the lookout and
+   Old Pincer, and frames a wall in dialogue; after dark the wreck is
+   a black mass. Fix: the camera pulls in or slides aside past
+   obstacles instead of sitting in them, the talk camera frames the
+   speaker, and the wreck keeps enough light and timber separation at
+   night to navigate. **Check:** in phone portrait, walk the camp
+   turns, talk at the counter, ride the zipline, board, and fight Old
+   Pincer and the wreck boss, with the camera turned toward the nearest
+   obstacle: the hero, the foe and its warning stay in view every
+   second.
 
-**Build:** a loading screen in the zone's own look, painted before any
-3D is ready: the gold Driftwood Isle logo over a still of the toy isles
-on the bright sea under the ringed planet, with a glimpse of the
-glowing world below the water. A progress bar backed by real readiness,
-with at least three named stages in the zone's voice ("Raising the
-planet", "Filling the sea", "Waking the Dry Deep", or the like). One
-tip at a time from a pool of at least 12, each shown for 5 to 6 s. A
-small toy to pass the wait: tap the water to skip a stone, with a count
-of skips.
+9. **Right-click on desktop swings instead of aiming.** With a ranged
+   weapon drawn, right-click plays a heavy swing. Fix: with a ranged
+   weapon drawn, right-click turns first-person aim on and the next
+   turns it off; the heavy attack moves to a key shown on the action
+   bar. **Check:** draw the harpoon, right-click and release: still
+   aiming; right-click again: back to third person. Melee still has a
+   working heavy, and the touch draw and holster still work.
 
-**Check:** on a throttled cold load (a slow phone profile, cache
-empty), in portrait, landscape and desktop, the first frame the page
-paints is the loading screen, not a plain fill; the bar moves through
-at least two stage changes and reaches full as the title becomes
-ready; at least two tips show; the stone skip works. The title takes
-over with no flash, and a warm load may go straight through.
+10. **Things cover the controls and the waypoint.** On the phone a NEW
+    QUEST banner drew over the menu buttons, and in the world below the
+    sea the waypoint sat behind the whistle button. Fix: no banner over
+    a control, and the waypoint never behind one. **Check:** reproduce
+    both in portrait and landscape; the waypoint stays readable and
+    every control stays tappable.
 
-### F4. Menus and talk don't pause; death and dialogue stack
+11. **There is no loading screen.** While the game loads the page is a
+    plain dark-blue fill. Fix: the ringed planet over the sea, the
+    title, a line of the island's lore, a play tip that changes every
+    4 s, and progress by stage in the world's own words (raising the
+    islands, filling the sea, waking the world below). A small toy to
+    play while waiting is welcome. **Check:** on a throttled network
+    the screen is up within 0.5 s of the first paint, its progress
+    moves through at least four stages, the tips change, and there is
+    no blank frame between it and the title; on a warm launch it hands
+    over as soon as the title is ready.
 
-The map, the bag, the journal, settings and dialogue all leave the
-world running, so the hero dies while reading. A death screen drew
-over an open dialogue, and a conversation with Nana survived death and
-respawn and blocked movement until dismissed. A player meets it in
-Castaway Camp in the first five minutes.
+12. **No chat.** There is no chat icon, badge or panel, and Enter does
+    nothing. Borrow 2 builds it. **Check:** as in borrow 2.
 
-**Check:** next to a foe mid wind-up outside a town, open in turn the
-map, the bag, the journal, settings, a shop and a dialogue, and wait
-10 s in each: health, the tide and every happening's clock hold, and
-the wind-up resumes where it stopped on close. Kill the hero just as a
-conversation opens: on respawn at Castaway Camp and at Port Barnacle,
-no panel or dialogue is open, and the first stick input walks and the
-first tap talks.
-
-### F5. The hubs aren't safe
-
-Jellies and gulls chase a fresh hero back into Castaway Camp, local
-lightning hits for 20 health a strike, and the Feeding Frenzy swarm
-kills players at the bounty board and mid-talk. Both test runs died in
-camp in the opening minutes.
-
-**Build:** a protected core of about 25 m round each town's fire,
-stalls, board, givers and respawn point (Castaway Camp, Port Barnacle,
-Stiltwick, Lanternroot). Foes give up the chase at its edge and walk
-home; lightning doesn't strike inside it. A happening that comes to a
-town (the gull frenzy, a raid) plays at the town's edge, the beach or
-the dock, announces itself first, and never interrupts talk or trade
-in the core.
-
-**Check:** lure a gull and a jelly to the camp edge three times each:
-neither crosses into the core. Stand 10 minutes at the camp fire and
-at the board through a live frenzy and a storm: no damage.
-
-### F6. The camp is walled off, and the lookout's first step is 1.6 m
-
-Castaway Camp sits on a cliff above the crab meadow where Nana's first
-task is; the only way down is a ramp to the east, and the first
-waypoint pulls straight through the bank and up steep facets. The hero
-also catches on the stall counter. Then the lookout's first stair step
-sits 1.6 m above the slope, so a walker ends up under the deck and
-needs a lined-up, held double jump nobody teaches. Every player meets
-both in the first ten minutes.
-
-**Build:** make the east ramp the plain way out (a worn path, shell
-posts, a rope rail), and point the waypoint at the ramp until the turn
-is made. Clear counter corners out of the walking line. Run one
-continuous stair from the slope to the lookout's nest, every step
-0.4 m or lower; close off the space under the deck, or make it
-walkable with a clear way back out.
-
-**Check:** a walker that never jumps, never teleports and follows only
-the waypoint goes from Nana to the first crab in 30 s or less, ten
-fresh walks in a row. The same walker climbs from the slope to the
-nest with no jump from three different approaches, feet on every
-tread, then takes the zipline. Walk Nana to the crabs and back past
-the stall without a snag.
-
-### F7. Keeper Fitch can't be reached on foot, and speaks Nana's line
-
-No walk route to Keeper Fitch on the Lighthouse Rock summit was found,
-and he is a main-quest giver; the quest helper teleports up and the
-zone's own pictures stop below the summit. A player meets it around
-minute 11 to 15, just after getting the boat. When reached, his idle
-line is Nana's ("Lighthouse Rock is north of here..."), said on
-Lighthouse Rock.
-
-**Build:** one continuous route from the landing to his cottage, seen
-from the landing (a path, steps, a rope or a line of lit lamps), that
-stays walkable round its bends, with its drop edges railed. Give Fitch
-his own lines, about his lamp and the waters off the rock.
-
-**Check:** from the landing, the non-jumping walker reaches Fitch in
-60 s or less, from a swim approach and from a boat approach, advances
-the quest and walks back down. A pass over every NPC's idle and
-greeting lines finds none spoken by the wrong person or pointing at
-the place the NPC stands on.
-
-### F8. The new boat runs aground with no way off, and the slopes stall
-
-On the first launch at low tide the Sandpiper grounds on sandbars and
-needed four headings to free, with no sign of the deep channel. A
-player meets it at about minute 9, the moment the zone opens up. On
-the Mossback slopes a melee fighter stalled against the hill and
-couldn't reach its foe.
-
-**Build:** keep a deep channel out from the camp jetty at both tides,
-marked on the water (darker blue, paired floats or stakes), and give a
-grounded boat a plain "push off" (steering away works too).
-
-**Check:** ground the boat on purpose on two different banks at low
-tide: it frees within 3 s every time and sails out. At Mossback, walk
-and roll across the slope that stalled, approach a foe of the band
-across it and land a hit.
-
-### F9. The chase camera jams at pinch points
-
-The camera squeezes under the camp awnings, into palm fronds on the
-zipline, against the Marigold's hull, behind the sail on boarding, and
-frames a wall in dialogue; in the Rustjaw fight inside the wreck the
-boss fills the screen. At night the Marigold reads as a black mass.
-
-**Build:** pull the camera in before solid things rather than through
-them, fade fronds and the sail when they hide the hero, give close
-dialogue a clear angle, and light the wreck's walking line and the
-boss's attack surface enough to read at night.
-
-**Check:** in portrait and landscape, orbit at the camp awning, ride
-the zipline, board the Sandpiper and circle Rustjaw along the wall:
-the camera never sits inside a solid surface, and the hero, the next
-step and any attack warning stay readable. Talk to Nana, Fitch and
-Odessa: each frames the speaker, not a wall.
-
-### F10. Right-click doesn't aim on desktop
-
-On desktop, right-click plays the heavy swing and never aims.
-
-**Check:** with the harpoon drawn, one right-click goes to first
-person with the crosshair and stays there with the button released;
-a second returns to third person. Three cycles with the harpoon and
-three with the flintlock, firing once on each draw. The browser's
-menu never opens, the heavy swing still works from its own key, hold
-to aim is a setting (off by default), and the touch draw and holster
-still work in both phone layouts.
-
-### F11. The wreck escape and the pirate boarding only work forced
-
-A test run had to force two main-quest steps: escaping the Marigold
-and boarding the pirate ship. Walking into the Marigold before its
-quest step starts the Rustjaw fight by accident. Captain Scuttle has
-never been fought by a player or a fair bot.
-
-**Check:** walking into the wreck before its step lets the player
-explore the open hull and leave with no boss. On the step, walk in at
-low tide, beat Rustjaw, swim out as the hold floods, and see the
-objective advance once. Sail alongside the pirate ship, climb aboard
-from the Sandpiper at a boarding point you can see, advance the quest
-on reaching the deck and fight Scuttle by hand. Both still work after
-a failed try and after a reload.
-
-### F12. Fights that kill unfairly
-
-Five foes aggro at once on the Lighthouse Rock climb; packs pile on at
-Anglers' Hollow; band-level ash hawks at Emberpeak landed 18 hits in
-nine seconds; Admiral Maw's bubbles hide its tells; Old Hunger's first
-warnings land while its opening fills the screen, its flood flashes
-hide the hero in portrait, and a fair bot needed 16 coconuts to win.
-(The general fix is borrow 3's two-attacker rule; this item is the
-places it must hold and the boss tuning.)
-
-**Check:** clear foes off the main-quest stair on Lighthouse Rock and
-space the first groups in Anglers' Hollow and at Emberpeak so no more
-than two can attack at once; in a 30 s fight at each, with a hero at
-the band's level, at most two attack and every hit had a warning. At
-Maw, no bubble or ring covers a tell. At Old Hunger, camera and
-controls return before the first wind-up and the flood never hides the
-hero; with earned level-20 kit and eight coconuts a try, a player or a
-bot dodging about 60 % of warned hits wins at least two of three tries
-in 1 to 2 minutes each, and one that never dodges loses.
-
-### F13. The whole chain, from the beach, unassisted
-
-Every late step so far was finished with help: teleports, level
-boosts, forced steps, a debug-opened shop or an imported save.
-
-**Check:** after the fixes, a fresh level-1 save reaches the ending
-with ordinary input, earned levels and the ordinary shops, at phone
-size by touch (and on a real phone when one is to hand), with no
-teleport, forced step, boost or imported save. Along the way: at least
-one death and respawn, the wreck escape, the boarding, every boss on
-the main quest and Old Hunger. The ending card shows, "Keep exploring"
-works, and after a reload the quest stays done and the world is open.
-Spot-check landscape and desktop on the same build for combat and
-heals. Any failure is logged with what triggered it and fixed before
-the chain is called clear.
+13. **The whole quest, walked.** No one has played from level 1 to Old
+    Hunger without teleports, forced steps, level boosts or saved
+    games. After items 3 to 7, run a walker on ordinary inputs from a
+    fresh save through Fitch, the wreck, Scuttle and Old Hunger, and
+    fix each snag it hits (the counter, the step edges, the Mossback
+    slopes). Include one death and restart. **Check:** the run reaches
+    "The Tide Crown is whole", picks "Keep exploring", and the finished
+    state holds after a reload; record its time, deaths and coconuts
+    used.
 
 ## 2. Five borrows
 
-Ranked by how much each lifts the weakest categories (U, P, M) and the
-W and M scores. Arrows start from the score after the fix-first list
-where a fix already moved the row.
+### Borrow 1: Fair fights, two at a time, with warnings from out of view
 
-### B1. Other adventurers on the water, and a light chat
+**Lifts:** M7 5 → 7, M12 6 → 7 (with the fix-first list), W1 5 → 6
+(shared with fix-first items 2 and 3 and borrow 3).
 
-Lifts: M1 4 → 6, M4 6 → 7, U10 5 → 6, U5 5 → 6.
+**Build.** Fights should be won by reading and dodging, never lost to a
+pile-on.
 
-**Build.** The isles are one zone of a bigger world, joined to it by
-the roads off the four edge islands, so other adventurers come and go.
-Simulate them: 8 to 12 named adventurers live in the zone at once,
-each with a level inside the band of the place they work, a joke title
-from the bounty board under their name, and their own small boat with
-a pennant. They walk in off the edge-island roads, sail between isles,
-fight their own foes in their own bands, fish, haul lines and rest at
-Castaway Camp, Port Barnacle and Stiltwick, and drift towards a live
-happening, then back to their round. They never join the hero's
-fights, take a kill, touch loot or finish the hero's quest.
+- **Two at a time.** Outdoors, at most two foes may wind up or strike at
+  the hero at once, and only one at levels 1 to 3; an attack counts
+  until it lands or misses. The rest hold at 5 to 7 m, circle and
+  posture (crabs clack, pirates rattle blades, gulls wheel overhead)
+  until a place frees. Bosses are exempt, but a boss's adds never
+  strike in the same moment as the boss.
+- **Small pulls.** A group answers in threes at most; walking past at
+  10 m or more doesn't pull it; a foe that hasn't landed a hit in 12 s,
+  or is led 30 m from home, gives up and walks back.
+- **Warnings from out of view.** A foe winding up off screen or behind
+  the camera puts a red arc at the screen edge on its side at least
+  0.5 s before the hit. Divers (gulls, ash hawks) and shooters get the
+  same arc.
+- **Readable wind-ups.** Every attack winds up for 0.5 s or more, and
+  its red ground shape draws over banks and walls, so it shows when a
+  slope or hull stands between the camera and the foe.
+- **Bosses you can read.** Old Hunger's first warning comes only after
+  control returns from its opening; the hero and the safe floor stay
+  visible through the flood flashes; Admiral Maw's warnings stay
+  visible through its bubbles and rings.
+- **Band tuning.** A hero at the band's level and full HP, doing
+  nothing, survives at least 12 s against two foes of that band. A fair
+  player beats Maw and Old Hunger in one to two minutes each, with
+  ordinary gear and 8 coconuts or fewer.
 
-- **How many you meet:** two to four are in view at Castaway Camp in
-  the first five minutes; on the surface by day, one passes within
-  30 m at least every two minutes; at least one sails by while the
-  hero is on the open sea. Fewer in the Dry Deep, none in boss arenas.
-- **Chat:** lines run one or two a minute on average, three at most,
-  and no line repeats within 15 minutes. At least half react to
-  something real: the hero's level-up, a new title on the board, a
-  happening starting or lost, a storm coming in, low tide baring the
-  shoals, a boss beaten, a rare golden crab seen. Asked about the
-  tide, an adventurer answers from the real tide.
-- **Quiet on screen:** on the phone, chat is only the shell icon and
-  its badge; no lines print on the HUD. On desktop a small dock shows
-  the last four lines, each fading after 10 s. The badge counts only
-  lines that speak to or about the hero, so it means something, and
-  clears when the log opens.
-- **Talking back:** the player can't type. Four quick replies in the
-  zone's voice ("Ahoy!", "Thanks, mate", "Sailing over", "How's the
-  tide?") and two emotes (a wave, a cheer). An adventurer within 20 m
-  answers a reply or a wave within 3 s, about half the time.
-- **On the map:** adventurers show as small pale dots on the minimap
-  within 40 m, never on the zone map.
+**Check:** a bot logs, ten times a second, how many foes are winding up
+or striking at the hero. Over a 10-minute sweep of every band,
+including the Lighthouse Rock climb and Anglers' Hollow, the most is 2
+(1 at levels 1 to 3). In 50 hits from behind the camera, every one
+shows the edge arc first, while a dodge is still possible. A fair boss
+bot that dodges 60 % of warned hits beats Maw and Old Hunger at their
+intended levels with no more than 8 coconuts each.
 
-**Check:** on a fresh save, 15 minutes of play, never starting a
-conversation, logs at least six named adventurers seen, two moving
-between different places, 15 to 30 chat lines, at least two reacting
-to the hero, one correct tide answer and one answered quick reply.
-Post a reply by touch and by keys. The badge clears on open. In a
-30-minute bot run, no adventurer takes a kill, an item or a reward
-(logged). Buy, sell, accept, track, turn in and chat all work from the
-HUD.
+**Source:** Cratefall R3 (M7 7, the only zone at 7): "The fairness
+rules are built in and hold: the game lets one band-1 camp robot and at
+most two outdoor robots attack at once (bosses aside) ... a red edge arc
+warns of off-screen hits." Its media: shortest wind-up 0.5 s and "Red
+floor shapes mean leave"
+(`showcase-zone-clean-room/docs/media/combat/telegraph-p.jpg`).
+Driftwood's own review (M7, W5, G6): five foes on the Lighthouse Rock
+climb, ash hawks landing 18 hits in nine seconds, Old Hunger on 16
+coconuts, Maw's tells hidden by bubbles, and no off-screen warning.
 
-**Source.** Cratefall (clean room), the best at feeling alive (M1 8)
-and at chat (U10 7, M4 7): named simulated adventurers with levels and
-titles who gather at the live drop, chat with one-tap replies and
-emotes, "ding! grats" on a level. Its weaknesses set the amounts lower
-here: "Chat runs at about seven lines a minute, too busy to read as
-people", "The badge sits at '9+' all the time, so it stops meaning
-anything" (`cleanroom-cratefall/REVIEW.md`, M4 and U10). Media:
-`showcase-zone-clean-room/docs/media/features/README.md` ("Simulated
-adventurers", "Zone chat", "An emote") and `clips/town-life.mp4`.
+### Borrow 2: Other sailors on the isles, a chat you glance at, townsfolk with a day
 
-### B2. One quiet HUD, fixed thumbs, and hints once
+**Lifts:** M1 4 → 6, U10 2 → 7 (with the shop fixed and borrow 4), M4
+4 → 7 (with the shop fixed), A7 4 → 5, W9 5 → 6 (shared with borrow 3).
 
-Lifts: U3 4 → 6, U11 5 → 7, W1 6 → 7 (U4 stays unscored).
+**Build.** The isles are one stretch of a bigger world, joined to it by
+the roads off the edge islands. Make them feel visited.
 
-**Build.** Show what changed, then get out of the way; teach each
-thing once, at the moment it is needed.
+- **Eight named adventurers**, each with a level inside a band, a look
+  of their own (hat, coat, weapon) and a title from the bounty board's
+  joke titles. They come in by the roads off the edge islands and in
+  little boats of their own. Outside the world below and the final
+  fight, two to four are within 150 m of the player. They fight the
+  band's creatures (never the player's target, never the player's
+  loot), sail between isles, moor at the docks, sit at the campfire at
+  night, run for cover in a storm, and turn up at happenings (two or
+  three at each), fighting beside the player but never for them.
+- **Chat as an icon with a badge**, in a corner on the phone, with no
+  chat box on screen; Enter opens it on desktop. It opens to tabs (All,
+  Zone, System), with loot and rewards on their own tab, apart from
+  talk. The player can't type: four quick replies (for example "Ahoy!",
+  "Thanks!", "Where to?", "Nice one") and four emotes (wave, cheer, bow,
+  point), which nearby adventurers answer within 5 s; "Where to?" gets
+  real directions. Lines name what the speaker actually saw and did: a
+  storm coming in, a ghost tide sighted, a rare golden crab seen, a
+  level-up, the player's first boss. About one line every 30 to 60 s;
+  reading clears the badge; chat never takes the notice slot.
+- **Townsfolk with a day.** In each of the four settlements, at least
+  two NPCs move between two work spots with a hand motion for each task,
+  an idle and a talk gesture: Nana tends the fire at dawn and wraps
+  stock at her counter by day; Teo checks a mooring line and carries
+  floats across the Stiltwick planks; dockhands carry crates on the
+  Port Barnacle quay; Elder Lumen tends a lamp and checks a glowing
+  root in Lanternroot. At dusk they finish by lamplight; in a storm
+  they duck under eaves. A player can talk to and trade with any of
+  them at either spot, and they go back to the task afterwards.
 
-- **One chip** under the minimap carries the tracked objective in one
-  line (the full text a tap away); a live happening takes the seat
-  while it runs and hands it back when it ends.
-- **One toast slot:** one line at a time at the edge, 2.5 s each,
-  queued, with repeats folded ("+3 shells"); XP and loot that land
-  together fold into one line.
-- **Banners:** level up and quest complete show one at a time for 2 s
-  in the top band. The full "Discovered" banner shows only on a
-  place's first discovery; later arrivals put the name in the chip
-  for 2 s.
-- **At rest:** health and the level ring show in a fight, for 4 s
-  after, and whenever health is below full; sand dollars show when
-  they change and in the shop and bag.
-- **The middle is the game's:** nothing is drawn between 30 and 70 %
-  of the width and 22 and 75 % of the height but prompts, combat
-  numbers, the crosshair and the waypoint. The waypoint moves to a
-  free edge when a control would cover it.
-- **Thumbs that don't move:** attack and fire share one fixed primary
-  seat, with roll and coconut in fixed seats beside it; sailing and
-  diving swap the other seats by context. The whistle and rare actions
-  sit behind one secondary button. On a phone, at most seven thumb
-  buttons in a fight, ranged mode and a live context action included;
-  in landscape the primary is about 18 % of the height; every other
-  target is at least 44 pt in both layouts (the weapon swap is short
-  of that today); all inside the safe areas.
-- **Hints, once each per save, in the device's words, nine words or
-  fewer, held 4 s in the toast slot,** at their trigger: the first foe
-  in range (attack); the first ground warning (roll); health first
-  under half (coconut); the first swim over a dive spot (look down to
-  dive); the boat first more than 60 m off while the hero is ashore
-  (whistle); the first grounding (push off); the first ranged weapon
-  (draw to aim); the first happening chip (go and join). A "Replay
-  hints" switch sits in settings. On desktop the pointer prompt shows
-  once, small, and never over the hero.
+**Check:** in a fresh 15-minute run, the player meets at least three
+adventurers by name and sees at least one at a happening; the chat
+badge lights at least five times with lines about what is happening,
+each matching something the speaker was seen doing; a quick reply gets
+an answer within 5 s. Compare noon and dusk: in every settlement at
+least two NPCs stand in different places, and each resumes its task
+after a conversation away from its first spot.
 
-**Check:** a screenshot a second over the first 15 minutes of a fresh
-save, in portrait (402 × 874) and landscape (874 × 402): no frame with
-two toasts, health hidden in at least 80 % of out-of-fight frames,
-nothing in the middle band but the allowed four, and attack, roll and
-coconut in the same place in every frame of each layout. Fire a
-level-up, a discovery and loot at once: one toast at a time, each
-2.5 s. Capture camp at rest, a melee fight, aimed fire, sailing, a
-happening and Old Hunger's flood: no clipped or overlapping targets,
-no fight with more than seven buttons. Each hint fires exactly once
-per save (logged), survives a reload as seen, with touch words on the
-phone and key names on desktop.
+**Source:** Cratefall R3 (M1 7, U10 7): "Simulated adventurers chat
+about what is happening, turn up at the supply drop by name ... and
+answer quick replies"; "Chat is an icon with a count badge on the phone,
+opening to channels with quick replies and emotes." Its media: "Other
+adventurers fight, travel and chat in the open world as ambient life;
+they never join the player's party or touch their fights or loot" and
+"The player cannot type"
+(`showcase-zone-clean-room/docs/media/features/adventurers-p.jpg`,
+`.../features/zone-chat-p.jpg`, `.../features/emote-p.jpg`). Brasscap
+R2 (U10 7, M4 8): a separate loot ledger and a "News?" reply.
+Routines: the catalogue's outside bar for A7 (no zone reaches 7: "open
+the shop, walk to the well, sit at night"), Brasscap R2 closest at 6
+("Townsfolk walk, chat in poses and move about town on routines").
 
-**Source.** Outside bar (no room scores over 5 on U3): Jake's HUD
-rulings (UIP 2026-11-03, HUDG 2026-11-19) — nothing permanent and busy,
-one chip under the minimap that an activity takes over, one toast slot
-for 2.5 s, HP only in combat, chat as an icon with a badge, right-thumb
-buttons that never move — and the measured phone budget of seven
-buttons and 44 pt targets (catalogue U3, rubric U). For the hints,
-Brasscap (U11 7): "Hints come once, in context, and match the device
-('Left thumb walks. Right thumb looks around.', 'Hurt: tap the bottle
-to drink a tonic.')" (`cleanroom-brasscap/REVIEW.md`, U11).
+### Borrow 3: Happenings you can see from afar, with a clock on screen
 
-### B3. Fair fights: two attackers, a clear tell
+**Lifts:** W11 6 → 8 (with borrow 2's adventurers), W9 5 → 6, W6 6 → 7
+(shared with borrow 4), W1 5 → 6 (shared).
 
-Lifts: M7 6 → 7, M12 6 → 7 (with the fix-first list).
+**Build.** The isles already have seven happenings, each with a timer
+and a way to fail: Storm Front, Ghost Tide, Raid, Feeding Frenzy,
+Low-Tide Treasure, the Flying-Fish Race and Whale Song. They happen,
+but a player can't see them coming, can't see the clock, and mostly
+meets them as a toast. Give every one of them the same four parts.
 
-**Build.** You lose a fight because you misread a warning, never
-because a fifth foe joined.
+- **A signal from afar.** Something rises at least 40 m and shows from
+  250 m: the ghost tide's green glow on the horizon, smoke and a ringing
+  bell over a raided village, a wheeling cloud of gulls, a reef bell
+  and a lantern on the bared treasure shelf, whale spouts, a ring of
+  spray where the race starts, the storm wall. The minimap's edge
+  points to it.
+- **A headline** when it starts, naming the place and the distance.
+- **A clock in the tracker** in minutes and seconds, with "N left" for
+  waves, live for as long as it runs. Low-Tide Treasure runs about
+  120 s: the shelf is dug before the water takes it back.
+- **An ending both ways.** A win pays at once (a chest with sand
+  dollars and a material, and a toast); a loss plays its own line and
+  the signal collapses (the ghost tide drains out, the gulls scatter,
+  the tide takes the shelf), and the next window is offered.
 
-- **Two at a time:** at most two foes wind up or strike at the hero at
-  once, on land, in the water and in a happening, even when two groups
-  meet. The rest hold at 5 to 8 m, circle or feint with their way in
-  in view, and step in when a slot frees. A boss counts as two and its
-  adds wait; a many-part attack (tentacles, a volley) has at most two
-  sources of damage live at once and always a lane out.
-- **Pull sizes:** on any main-quest route, no group of more than three
-  foes stands within 10 m of each other at its band.
-- **Tells:** every attack draws its shape on the ground, or a readable
-  volume in the water, from wind-up to impact: at least 0.65 s for an
-  ordinary hit and 1.0 s for a heavy one.
-- **Edge warnings:** when a foe out of view, or hidden by a bank,
-  starts a wind-up, a red marker at the screen edge points at it until
-  the hit lands or is cancelled.
-- **Leash:** foes give up 30 m from home and walk back.
-- **Answers:** each family keeps its own punish window: Old Pincer's
-  guard opens after a missed claw, the ash hawk shows its line before
-  the dive, the Hollow Stalker's web marks a lane you can roll out of
-  sideways.
-- **Tuning:** a hero at the band's level who never rolls lives at
-  least 15 s against a full pull.
+Add one rescue for the first band, out on band-1 ground: as the tide
+drains, a giant sea turtle is left stranded on the bared sand; gulls
+and crabs mob it in two waves; drive them off inside two minutes and it
+swims you to a hidden find, or it limps off hurt and pays nothing.
 
-**Check:** in portrait and landscape, pull five foes across two
-neighbouring groups and fight 30 s each on land, under the sea and in
-a happening, while a bot logs once a second how many foes are winding
-up or striking the hero: the maximum is 2. Every damage event matches
-an earlier tell or edge marker; turn away before one attack in each
-test to see the marker. Roll the three signature attacks above and
-land a hit in each punish window. Repeat once with the sound muted and
-once with every effect on.
+Pace them: the first happening of a fresh save starts between 1:30 and
+3:00 of play, 60 to 150 m out from camp and outside its safe ring;
+after that, one every 4 to 6 minutes near where the player is heading,
+never the same one twice in a row. A raid lands at a settlement's dock
+or gate, never among its vendors and its board.
 
-**Source.** Outside bar: the fair fight from Jake's fun-zone plan (GW2
-§7.2, RPG): at most two attackers, every hit telegraphed, a warning
-for an attacker off screen; no room scores 7 on M7 (catalogue, M7).
-Closest is Cratefall (clean room) at 6, with off-screen attacker
-arrows at the screen edge but "three attack slots on the first gate
-road (downed seconds later)" (`cleanroom-cratefall/REVIEW.md`, M7).
+**Check:** in a fresh 15-minute run at least three happenings start,
+the first by 3:00 and outside the camp. From 250 m, facing it, its
+signal is in frame. The tracker's clock counts down every second the
+happening runs. One happening won and one let expire each show their
+own ending, through normal play. Timed by the game clock, the run's
+notices (new places, sights, people, happenings) come every 20 to 40 s
+on average, with no gap over 90 s.
 
-### B4. Gear worth buying, at every hub
+**Source:** Cratefall R3 (W11 8): "a freighter crosses the sky, a
+headline, a light beam seen across the zone, a countdown in the
+tracker, 'Guarded, N left', named adventurers arriving ... Seen from
+the west, it pulled a player back across the map to open it with 25 s
+left" (`showcase-zone-clean-room/docs/media/features/zone-event-p.jpg`).
+Brasscap R2 (W11 8, W9 7) for the amounts: timers of 1:51 and 2:25, an
+"out of time" fail, a light pillar over the target
+(`brasscap-clean-room/docs/media/features/stranded-p.jpg`), a happening
+met by 2:40, and a notice every 30 to 31 s. Driftwood's own review:
+Feeding Frenzy failed at 100 s with no visible countdown, and the early
+draw kept repeating the camp swarm.
 
-Lifts: M5 5 → 6, M6 5 → 6, M3 6 → 7, U8 5 → 6.
+### Borrow 4: Earn and spend, a ladder in the shops and jobs on the board
 
-**Build.** Sand dollars pile up (about 930 by level 13 and 2,800 by
-level 19) with little but coconuts and a few charms to spend them on.
-Give every vendor real stock.
+**Lifts:** M5 4 → 6, M3 5 → 7 (with the shop fixed and the safe ring),
+M6 5 → 6, W6 6 → 7 (shared with borrow 3), U10 (shared with borrow 2).
 
-- **Who sells what:** Nana Koa at Castaway Camp (levels 1 to 6), Granny
-  Wren at Stiltwick and Odessa at Port Barnacle (the middle bands), the
-  Lanternroot trader and the forge smith (the high bands), and Tully's
-  boat fittings. Besides food, each sells four to six things worth
-  having: charms (more damage against a family, more breath, faster
-  coconut heals, less melee damage taken), two or three wearable
-  pieces that show on the hero (a shell vest, coral greaves, a
-  captain's coat) and a weapon finish or two. Later items show greyed
-  with the level that opens them.
-- **Prices:** from about 40 sand dollars at level 2 to about 900 in
-  the late bands. The first real upgrade, about 60, is affordable
-  around the first launch, so it competes with coconuts for the same
-  purse. The whole stock costs about one and a half times what a
-  player earns by level 19, so buying is a choice, not a sweep.
-- **Drops that sell:** foes drop materials with a sell price (crab
-  shell, gull quill, sailor's brass); a vendor buys one or all in one
-  tap and buys back the last sale.
-- **A compare card:** every wearable, charm and boat fitting, in the
-  shop and the bag, shows its change against what is worn or fitted,
-  in green or red ("+12 % damage to crabs", "+20 % boat speed"),
-  before the player pays.
+**Build.** Once the shops open, give the sand dollars somewhere to go
+and a reason to earn them.
 
-**Check:** on a fresh save, the player buys and wears an upgrade by
-level 5, and it makes a measured difference (a band 4 to 6 foe dies
-in one fewer swing, or the same ordinary hit does a set share less
-damage with it on than off). Buy a boat fitting and see its effect
-from the boat. By level 19 an all-buying bot still can't afford the
-whole stock. A buy, a sell and a buy-back each take three taps or
-fewer.
+- **A ladder by band.** Each vendor sells to its own part of the isles.
+  Across the zone there are six tiers of things that change a number in
+  the bag (charms, a shell vest and other armour, a sword grip that
+  shortens swing recovery, fittings that make the Sandpiper turn
+  tighter), at about 30, 100, 250, 600, 1,200 and 2,000 sand dollars,
+  opening at levels 1, 4, 7, 10, 13 and 16. A row not yet open shows
+  the level it needs, never a padlock. Each vendor has 6 to 10 lines:
+  two everyday goods (coconuts, bait), three to five upgrades, and one
+  for the boat or travel. The top item has two or three in stock per
+  visit.
+- **A card before you buy.** Tapping an item shows its price, its exact
+  effect and the gear it would replace, side by side; the player
+  chooses when to equip what they bought.
+- **Things worth selling.** Every creature drops a material of its own
+  (shell, feather, fin, scale) that sells for 1 to 8. Every rare drops
+  one named piece (a charm or trinket) worth wearing, or 100 or more to
+  sell. The Sell tab has "sell all materials", and a Buy back tab holds
+  the last five things sold.
+- **Jobs you take on.** The bounty board at the camp, and a second at
+  Port Barnacle, offer three jobs at a time: one counts foes in a place
+  ("six foes on the Stepping Sands"), one asks for a way of fighting
+  ("finish five foes with the heavy swing") and one is a hunt (a rare
+  or a named elite). Accepting one puts it in the tracker with a
+  counter; handing it in pays sand dollars and a material, worth about
+  five kills; a fresh job takes its place.
 
-**Source.** Signal Dunes (clean room), level with the best on loot and
-economy (M5 7): "shops have tiered weapons from 60 to 3375 marks gated
-by level, bigger waterskins, charms, a saddle and a whistle, with
-finite stock" (catalogue M5). Media:
-`signal-dunes-clean-room/docs/media/hud/README.md`, "A shop: Brask's
-Arms & Edge" (a card compared with the equipped weapon, Buy, Sell and
-Buy back). Cratefall (M5 7) shows the effect: "a 60 scrip bow changed
-how the game plays".
+**Check:** on a fresh save, before the first sail, the player fights,
+sells, buys and equips one upgrade and feels it in the next fight. By
+level 7 the player wants two upgrades and can afford only one. Every
+vendor lists at least six lines, two or more showing the level they
+need. The board shows three jobs; accept one, see its counter in the
+tracker, hand it in, get paid, and see a new one in its place. A
+bought upgrade and a rare's charm survive a reload.
 
-### B5. Happenings you see from afar and join
+**Source:** Signal Dunes (M5 7, the only zone at 7): "Marks and
+materials ... drop and sell; rares drop fine items ...; shops have
+tiered weapons from 60 to 3375 marks gated by level, bigger waterskins,
+charms, a saddle and a whistle, with finite stock"; Buy, Sell and Buy
+back tabs with a compare card
+(`signal-dunes-clean-room/docs/media/hud/shop-p.jpg`). The board:
+Cratefall R3 (W6 8, M3 8), "three rolling bounties, a break-count board
+job" (`showcase-zone-clean-room/docs/media/features/contracts-p.jpg`).
+Driftwood's own review: 2,793 sand dollars by level 19 with nothing to
+spend them on, and bounties that are passive claims, not jobs.
 
-Lifts: W11 6 → 8, W6 6 → 7, W9 5 → 6.
+### Borrow 5: A quiet HUD with one notice at a time, hints once, and a full desktop HUD
 
-**Build.** The zone already has seven timed happenings with a fail
-line (Storm Front, Ghost Tide, Raid, Feeding Frenzy, Low-Tide
-Treasure, the Flying-Fish Race and Whale Song). Make each one a thing
-you see, join, win or lose.
+**Lifts:** U3 4 → 6, U5 5 → 7, U11 5 → 7.
 
-- **A sign from afar:** each has a marker seen from at least 150 m and
-  from the boat, in its own look: a spiral of gulls over the frenzy, a
-  raider sloop with smoke over the raided dock, green ghost-lights on
-  the water for the Ghost Tide, a glitter of spray for the flying
-  fish, spouts for the whales, a glint on the bared reef at low tide.
-- **One clock:** the nearest live happening takes the chip under the
-  minimap with its name, the time left and the distance. It replaces,
-  never stacks.
-- **A pin:** a live happening has a pin on the zone map and the
-  minimap.
-- **Win and lose:** a win ends on a short card with the payout (sand
-  dollars, a material, a shot at a rare title). A loss changes
-  something you can see until the next one: the raiders sail off with
-  the dock's crates and the rack stands empty, the gulls strip the
-  camp's coconut palms, the treasure is under water again. Chat and
-  the adventurers react either way, and nearby adventurers drift over
-  to join.
-- **Schedule:** on a fresh save the first happening starts between
-  minute 2 and minute 5, 60 to 120 m from the hero and in view, and
-  not the camp swarm, to pull the player outward. After that one
-  starts every four to six minutes, never the same one twice in a row
-  and never in the same place within ten minutes. A happening that
-  comes to a town plays at its edge, never in its safe core.
+**Build.** The screen belongs to the sea. Show what matters now and let
+the rest fade.
 
-**Check:** in 15 minutes of fresh-save play by hand, at least three
-happenings start, each with its far marker, the chip and a pin. A test
-run wins one and loses one, and the loss's change is visible at the
-place afterwards. The first starts outside camp before minute 5. The
-same 15 minutes logs at least 22 new sights, places or events (loot,
-chat and repeated toasts not counted).
+- **At rest** (no foe within 20 m, health full), the phone shows only
+  the minimap with the place name, one chip under it for the tracked
+  step, the waypoint, the menu button, the chat icon and the thumb
+  buttons. Health, the level ring and sand dollars fade 3 s after they
+  last changed and come back on damage, when a foe targets the hero, or
+  when they change. A running happening takes the chip for its clock
+  and gives it back when done.
+- **In a fight** the tracked step steps aside and a target frame (name,
+  level coloured by how hard the foe is for you, health) shows for any
+  foe you target, not only bosses.
+- **One notice at a time.** A single banner slot sits high, above the
+  middle; banners queue and show one at a time for 2.5 s each. Loot and
+  XP go to a two-line feed at the side that fades. "Discovered" is full
+  size the first time you reach a place and a small line after.
+- **A clear middle.** Between 30 and 70 % of the width and 22 and 75 %
+  of the height there are only prompts, combat numbers, the crosshair
+  and the waypoint.
+- **A thumb budget.** At most seven buttons in a fight, one large
+  primary (at least 18 % of the screen height in landscape), every
+  other at least 44 pt. Every button keeps one place, anchored to the
+  same safe-area edges in portrait and landscape. Drawing a ranged
+  weapon puts its fire in the primary's place rather than adding a
+  second fire button on the left; nothing locked is drawn.
+- **Hints once.** One line, once per save, at the moment it matters:
+  the lookout stairs, diving (look down while swimming forward), a boat
+  aground (push off), a boat far away (whistle), the harpoon near a
+  cliff (it pulls you), the first happening (follow the signal). The
+  "Click to play" badge becomes a one-time line.
+- **Desktop: a full MMO HUD** on the same slots: an action bar along the
+  bottom with key captions, health and XP bars, a chat window at the
+  bottom left that folds away (the tabs from borrow 2), the target
+  frame, a row of effects and buffs, the minimap with a clock and the
+  tide gauge, and a small menu bar.
 
-**Source.** Cratefall (clean room), the best at happenings (W11 8):
-its supply drop has "a countdown, a gold beam seen across the zone,
-three guards, a channel, a payout, other adventurers converging, and
-a fail branch ('The freighter reclaimed the supply drop') with a chat
-reaction" (catalogue W11). Its own weakness, ticking event cards that
-shared the HUD with other timers, is why this one owns a single chip.
-Media: `showcase-zone-clean-room/docs/media/features/README.md`, "Zone
-event: a cratefall" (a countdown and distance in the tracker).
+**Check:** shots in portrait, landscape and desktop at rest show
+nothing beyond the list above. Raise five notices in one second: one
+shows at a time, and all five have shown within 15 s. At rest nothing
+sits in the middle box. Targeting a common crab shows a target frame.
+In a fight, count at most seven buttons, measure each, and see none
+move between holstered and drawn. In a fresh run each hint shows once
+and never again after a reload.
+
+**Source:** Cratefall R3 (U3 6, the best; U5 8; U11 7). Its media: "Out
+of a fight the HUD is nearly empty"
+(`showcase-zone-clean-room/docs/media/hud/exploring-p.jpg`), "In a
+fight the quest line goes, the target frame ... comes"
+(`.../hud/fighting-d.jpg`), "The notice lane shows one thing at a time
+and the feed two" (`.../hud/busy-fight-p.jpg`), "nothing locked is
+drawn" (`.../hud/level-1-p.jpg`); desktop "hotbar with keybinds ... HP,
+energy and XP bars, a chat window with tabs ... a minimap with clock
+and a micro-menu". U3's outside bar (no zone reaches 7): Jake's own
+rulings, one chip under the minimap that an activity takes over, one
+toast slot for 2.5 s, HP only in combat, chat as an icon with a badge,
+right-thumb buttons that never move. Brasscap R2 (U11 7): coach hints
+once, at first use.
 
 ## 3. Projected scores
 
-After the fix-first list and the five borrows, recomputed for this
-merge. Only changed criteria are listed; every other row keeps its
-review score. U4 and P6 stay `?` (they need a real phone) and are left
-out of their category means.
+After the fix-first list and the five borrows. Unchanged rows keep the
+review's score; U4 and P6 stay `?` and out of their means.
 
-| Id  | Now | After | Why                                      |
-|-----|----:|------:|------------------------------------------|
-| G4  |   5 |     6 | F9 camera at the pinch points            |
-| W1  |   5 |     7 | F4, F5, F6; B2 hints; B5 early pull      |
-| W6  |   6 |     7 | B5 happenings you join, win or lose      |
-| W9  |   5 |     6 | Opening stalls gone; B5 by minute 5      |
-| W10 |   3 |     5 | F6, F7, F8 routes, rails, channel        |
-| W11 |   6 |     8 | B5 far sign, one clock, pin, loss scar   |
-| M1  |   4 |     6 | B1 adventurers and chat                  |
-| M3  |   5 |     7 | F1 vendors; F5 safe hubs; B4 stock       |
-| M4  |   4 |     7 | F1 shop; F2 and B1 chat                  |
-| M5  |   4 |     6 | F1 sink; B4 stock, drops that sell       |
-| M6  |   5 |     6 | B4 gear in the loop; F6 no bottleneck    |
-| M7  |   5 |     7 | F4, F12; B3 two attackers, edge markers  |
-| M8  |   6 |     7 | F6 steps; F8 push off, slopes            |
-| M9  |   6 |     7 | F10 right-click aim toggle               |
-| M12 |   6 |     7 | Friction gone before the boat            |
-| U2  |   0 |     6 | F3 loading screen                        |
-| U3  |   4 |     6 | B2 quiet HUD                             |
-| U5  |   5 |     6 | B1 chat dock on desktop                  |
-| U8  |   5 |     6 | B4 compare card                          |
-| U10 |   2 |     6 | F1 shop; F2 and B1 chat                  |
-| U11 |   5 |     7 | B2 hints once, banners once              |
-| P2  |   6 |     7 | F4, F6, F7, F9                           |
-| P4  |   4 |     5 | F6, F7, F8, F9 (new snags likely)        |
-| P5  |   4 |     6 | F1, F4, F7, F11                          |
-| P7  |   6 |     7 | F13 fresh unassisted run to the end      |
+| Id  | Now | Then | By                                        |
+|-----|----:|-----:|-------------------------------------------|
+| G4  |   5 |    6 | Fix 8                                     |
+| W1  |   5 |    6 | Fix 2, 3; borrows 1, 3, 5                 |
+| W6  |   6 |    7 | Borrows 3, 4                              |
+| W9  |   5 |    6 | Borrows 2, 3                              |
+| W10 |   3 |    5 | Fix 3, 4, 5, 7, 13                        |
+| W11 |   6 |    8 | Borrows 2, 3                              |
+| M1  |   4 |    6 | Borrow 2                                  |
+| M3  |   5 |    7 | Fix 1, 2; borrow 4                        |
+| M4  |   4 |    7 | Fix 1; borrow 2                           |
+| M5  |   4 |    6 | Fix 1; borrow 4                           |
+| M6  |   5 |    6 | Borrow 4                                  |
+| M7  |   5 |    7 | Fix 2; borrow 1                           |
+| M8  |   6 |    7 | Fix 4, 5, 7; borrow 5 (diving hint)       |
+| M9  |   6 |    7 | Fix 9                                     |
+| M12 |   6 |    7 | Fix-first list; borrow 1                  |
+| A7  |   4 |    5 | Borrow 2                                  |
+| U2  |   0 |    6 | Fix 11                                    |
+| U3  |   4 |    6 | Fix 10; borrow 5                          |
+| U5  |   5 |    7 | Borrow 5                                  |
+| U10 |   2 |    7 | Fix 1; borrows 2, 4                       |
+| U11 |   5 |    7 | Borrow 5                                  |
+| P4  |   4 |    6 | Fix 3, 4, 5, 7, 8, 13                     |
+| P5  |   4 |    6 | Fix 1, 2, 5, 6                            |
+| P7  |   6 |    7 | Fix 6, 13                                 |
 
-| Category | Now  | After |
-|----------|-----:|------:|
-| G        | 6.67 |  6.83 |
-| W        | 6.25 |  6.92 |
-| M        | 5.42 |  6.67 |
-| A        | 6.25 |  6.25 |
-| U        | 4.90 |  6.50 |
-| P        | 5.33 |  6.17 |
-| Overall  | 5.80 |  6.56 |
+| Category |  Now | Then | Sum then           |
+|----------|-----:|-----:|--------------------|
+| G        | 6.67 | 6.83 | 41 / 6             |
+| W        | 6.25 | 6.83 | 82 / 12            |
+| M        | 5.42 | 6.67 | 80 / 12            |
+| A        | 6.25 | 6.38 | 51 / 8             |
+| U        | 4.90 | 6.60 | 66 / 10 (U4 `?`)   |
+| P        | 5.33 | 6.17 | 37 / 6 (P6 `?`)    |
+| Overall  | 5.80 | 6.58 | mean of the six    |
 
-A doesn't move: nothing here touches how the hero, foes or NPCs move
-(NPC routines, A7 4, wait for a later round). The overall lands near
-6.5, not 7, because the bare cliffs (G2, P3), NPC routines (A7), the
-zone map (U7) and con colours (M2) are left for later, and P4 will
-likely turn up new snags beyond the named ones.
+Where it stays short of 7: P (bare faceted cliffs at eye level, seams
+up close, no real-phone frame rate), A (NPC and hero models; routines
+are only part of a borrow), M (no real other players, levels partly
+from discovery, weak con colours) and U (the zone map and the character
+screen). M4, U10 and U2 jump furthest because they are repairs of a
+dead or missing system, not borrows alone.
 
 ## 4. Not this round
 
-- NPC routines and reactions (A7 4): Nana, Wren and the port folk stand
-  at their marks; next round, once B1 brings people.
-- Opt-in jobs on the bounty board with a place, level, payoff and
-  turn-in, and a timed job that can fail (W6, M3).
-- A first-five-minutes sea reveal: the foam drawing back off a shallow
-  shelf to show the glowing world below, so the signature shows before
-  the boat (W12, W9).
-- Waymarks on every opening leg readable at night and in rain, beyond
-  the fixed routes (W10).
-- Con colours and grey or yellow "!" givers by level, and elites that
-  gate (M2; W4 is already 7).
-- Zone map: names for undiscovered places, fog, a legend, vendor and
-  bounty pins, free pan (U7 6).
-- Bare, untextured cliff planes at Lighthouse Rock, Skull Cove and the
-  Mossback slopes, and reverse views (G2 6, P1, P3 5).
-- Music by place: Emberpeak, Mossback and Skull Cove share the day
-  theme (M10 is already 7).
-- Hinted secrets and rumours that point at finds (W8 6).
-- A paperdoll or hero preview on the character screen (U8).
-- Daily rotations, and a look at the level-20 boss echoes (M11 is
-  already 7).
-- A Continue and New game choice on the first title (U1 is already 8).
+- **G2 6 and P3 5:** bare faceted cliffs at Lighthouse Rock, Skull Cove
+  and Mossback, and the empty sea between isles.
+- **W8 6 and U7 6:** a zone map with "?" marks for unfound places, a
+  legend, fog and pins for vendors, boards and landings.
+- **U8 5:** a paper doll and a hero preview.
+- **M2 6:** con colours on nameplates, grey givers for trivial quests,
+  and levels from kills rather than discovery.
+- **W4 7:** elites that gate (Greatmaw folding to an out-levelled hero),
+  and another combat arena.
+- **W12 8 already:** show the world below the sea earlier, a glimpse
+  through a reef cleft or tide pool in the first ten minutes.
+- **W7 7 already:** a camera beat for vistas and a longer zipline.
+- **M10 7:** music by place (Emberpeak, Mossback and Skull Cove share
+  the day theme); unheard, so left to Jake's ear.
+- **A1 6, A6 6:** a hero face and gear that changes the silhouette;
+  human NPCs that don't share the hero's body and face.
+- **U4 and P6:** real-phone touch, thumb reach, Safari's bars and frame
+  rate wait for Jake's iPhone.
+- **The room's own list:** the level-20 boss echoes never looked at.
 
-## 5. Where the drafts differed
+## Where the drafts differed
 
-Fix first:
-
-- **Chat entry (F2):** Codex put a working chat icon, badge and log in
-  fix-first; Opus left chat to its borrow. Kept in fix-first: U10
-  scored 2, and the writer brief puts every 0–2 row there.
-- **Safe hubs (F5):** Opus had the safe camp inside its fair-fight
-  borrow; Codex in fix-first. Moved to fix-first: deaths at the hub are
-  the unfair deaths the review names (W1, M3, top gap 2). Opus's rule
-  that town happenings play at the edge settles a clash in Codex's
-  draft, which blocked the Feeding Frenzy from camp outright.
-- **Camera pinch points (F9):** Codex only; Opus left the camera for a
-  later round. Kept: the review supports it (G4 5, P4 4, top gap 10,
-  the Marigold at night under G1 and G3).
-- **Unfair deaths at named places (F12):** Codex only as a fix; Opus
-  folded them into its fair-fight borrow. Kept as a fix (the review's
-  top gap 5 and M7 name the places), with the borrow as the general
-  rule.
-- **The whole chain (F13):** Codex only as its own item; Opus had it
-  inside its forced-steps item. Kept separate. Codex's "on an iPhone in
-  Safari" is softened to phone size by touch, with a real phone when
-  one is to hand.
-- **Mossback slope (in F8):** Codex only. Kept: the review names it
-  (W10, M8, P4).
-- **Dropped from Codex:** sinking feet on Gull Rock's stair and a
-  one-off invalid geometry error. Neither is in the review; both come
-  from the room's own to-do list, the first marked unconfirmed. Also
-  dropped: its specific heal-cooldown and Pearl Warden notes, for the
-  same reason.
-- **Corrected:** Codex had Odessa selling boat upgrades; the boat
-  fittings belong to Tully the boatwright. Opus counted four vendors;
-  the review confirmed three, so F1 names every vendor and checks all.
-- **Joined:** the camp path and lookout (Opus F4, F5; Codex 5); Fitch's
-  route and line (Opus F6, F7; Codex 6).
-
-Borrows:
-
-- **Both had** other adventurers and chat, fair fights, and a quiet HUD.
-  Adventurers take Opus's amounts (8 to 12, sightings every two
-  minutes), which match the review's M1 "no other adventurers" better
-  than Codex's three sailors on fixed rounds, plus Codex's no-repeat
-  rule, real tide answers and pennants. The badge counts only lines
-  to or about the hero, from the source's stuck-badge weakness. The
-  HUD joins Opus's toast, banner and hint rules with Codex's fixed
-  thumb seats and seven-button budget (the review's U4 notes measured
-  8 to 9 buttons and a 40–42 px swap).
-- **Economy:** Opus's gear stock at every hub (kept) against Codex's
-  two board jobs and one 60-dollar charm. Kept the stock: M5 is the
-  room's lowest M row at 4, and with about 2,800 sand dollars by level
-  19 one charm doesn't make a sink. From Codex: the first buy priced
-  near 60 around the first launch, a damage-taken charm, and the boat
-  fittings' benefit shown before buying. The board jobs go to Not this
-  round.
-- **Happenings (kept, Opus) against a tide-marked first voyage
-  (dropped, Codex).** The voyage's route cues and rails overlap F6–F8,
-  its hints overlap B2, and much of its W9 aim falls out of removing
-  the opening stalls (the review's Codex run already averaged a notice
-  every 35 s). Happenings were the review's named gap on W11 and W6
-  (no visible countdown, toast-only, the camp swarm repeating), feed
-  B1's chat and adventurers, and add set pieces to W9. Its sea reveal
-  in the first five minutes goes to Not this round.
-
-Projected overall: Opus 6.53, Codex 6.49; this merge recomputes to
-6.56 (Codex's G4 lift from the camera fix, Opus's W11, U2 and U11
-rows, W9 and W10 one lower than Codex's because its voyage borrow is
-not in).
+- **Fair fights: a fix or a borrow.** Codex put the attacker cap and the
+  edge warning in fix-first; Opus made it borrow 1. Kept as borrow 1,
+  joined with Codex's boss-legibility checks (Old Hunger's first tell
+  after control returns, the flood flashes, Maw's bubbles) and its
+  "an attack counts until it lands": the review names it a top gap, not
+  a broken mechanic, and it is a shape taken from the only zone at M7 7.
+- **Codex's "The first tide" (W1, W9, U11), dropped as a borrow.** W1 is
+  lifted by fix-first items 2 and 3 and the first happening by 3:00;
+  its hints went into borrow 5, and its notice pacing (20 to 40 s) into
+  borrow 3's check. Its reef glimpse of the world below goes to "Not
+  this round": W12 is already 8.
+- **Codex's "A day at the docks" (A7), joined into borrow 2.** Opus had
+  routines inside its people borrow; Codex gave them a whole borrow.
+  A7 is in A (6.25), not one of the three weakest categories, so it
+  rides with the adventurers, taking Codex's two work spots, task
+  motions and "resume after talk". Projected 4 → 5, not Codex's 6.
+- **Codex's "Reef lanterns and harbor voices".** Its adventurers and
+  chat joined borrow 2 (the loot tab, "Where to?" directions, lines
+  that match what the speaker did); its low-tide window (reef bell,
+  lantern on the shelf, about 120 s) joined borrow 3, which keeps
+  Opus's wider frame of all seven happenings.
+- **Economy.** Opus's six-tier ladder and board jobs kept; Codex's
+  sword grip and boat fitting became ladder items, and its "buy, equip
+  and feel it before the first sail" became the check. Codex had board
+  contracts in "Not this round"; kept, since the review says bounties
+  are passive claims and they lift M3 and W6. Added a compare card
+  (the source has one) so U10 can reach 7.
+- **HUD.** Opus's borrow kept, with Codex's chip under the minimap,
+  fixed anchors in both orientations and the 18 % landscape primary.
+  Codex left the desktop HUD out; kept, since U is the weakest
+  category and U5 is in it.
+- **Fix-first only in Codex:** the camera (item 8) is kept; the review
+  backs it (G4 5, P4, P2, top gap 10), where Opus had left it to a later
+  round. The covered controls (item 10) are kept (U3). Codex's "Gull
+  Rock treads" in the lookout item is dropped: the review names no such
+  place or snag. Its iPhone recording of the full run is left to Jake.
+- **Fix-first joined:** Fitch's route and his idle line are one item, as
+  Codex had them; chat points to borrow 2, as Opus had it.
+- **Projection.** Recomputed for this set: 6.58 overall, against Opus's
+  6.46 and Codex's 6.59. Higher than Opus on G4 (the camera fix), M4,
+  M8, U10 and U11; lower than Codex on W1, W9, W10, M6, A7 and U3.
 
 ```json
 {"room": "Driftwood", "slug": "driftwood", "author": "merged",
  "review_sha": "8e44c79f7d6ca7f9954bc94d54827b458733c680",
- "fix_first": ["Shop never opens from talk",
-               "No chat entry point",
+ "fix_first": ["Vendors never open their shop",
+               "Menus and talk let you die; the camp isn't safe; respawn blocked",
+               "Camp walled off from the first quest",
+               "Lookout first step 1.6 m high",
+               "No walk route to Keeper Fitch; Fitch says Nana's line",
+               "Forced story steps and an accidental wreck boss",
+               "New boat runs aground with no way out",
+               "Camera hides the hero, the foe or the way",
+               "Desktop right-click swings instead of aiming",
+               "Banners and the waypoint behind controls",
                "No loading screen",
-               "Menus and talk don't pause; death over dialogue",
-               "Hubs aren't safe",
-               "Camp walled from first quest; lookout step 1.6 m",
-               "No walk route to Keeper Fitch; Fitch speaks Nana's line",
-               "Boat runs aground with no way off; Mossback slope",
-               "Chase camera jams at pinch points",
-               "Desktop right-click isn't an aim toggle",
-               "Marigold escape and ship boarding need forcing",
-               "Unfair fights at named places and bosses",
-               "Whole chain unassisted from a fresh save"],
- "borrows": [{"title": "Other adventurers on the water, and a light chat",
-              "criteria": ["M1", "M4", "U10", "U5"],
-              "source": "Cratefall (clean room)"},
-             {"title": "One quiet HUD, fixed thumbs, and hints once",
-              "criteria": ["U3", "U11", "W1"],
-              "source": "outside (Jake's HUD rulings); Brasscap for hints"},
-             {"title": "Fair fights: two attackers, a clear tell",
-              "criteria": ["M7", "M12"],
-              "source": "outside (GW2 fair fight); Cratefall closest"},
-             {"title": "Gear worth buying, at every hub",
-              "criteria": ["M5", "M6", "M3", "U8"],
-              "source": "Signal Dunes (clean room)"},
-             {"title": "Happenings you see from afar and join",
-              "criteria": ["W11", "W6", "W9"],
-              "source": "Cratefall (clean room)"}],
- "projected": {"G": 6.83, "W": 6.92, "M": 6.67, "A": 6.25, "U": 6.5,
+               "No chat (see borrow 2)",
+               "Walk the whole quest with no teleports"],
+ "borrows": [{"title": "Fair fights, two at a time, with warnings from out of view",
+              "criteria": ["M7", "M12", "W1"],
+              "source": "Cratefall R3"},
+             {"title": "Other sailors on the isles, a chat you glance at, townsfolk with a day",
+              "criteria": ["M1", "U10", "M4", "A7", "W9"],
+              "source": "Cratefall R3, Brasscap R2; outside bar for routines"},
+             {"title": "Happenings you can see from afar, with a clock on screen",
+              "criteria": ["W11", "W9", "W6", "W1"],
+              "source": "Cratefall R3, Brasscap R2"},
+             {"title": "Earn and spend, a ladder in the shops and jobs on the board",
+              "criteria": ["M5", "M3", "M6", "W6", "U10"],
+              "source": "Signal Dunes, Cratefall R3"},
+             {"title": "A quiet HUD with one notice at a time, hints once, and a full desktop HUD",
+              "criteria": ["U3", "U5", "U11"],
+              "source": "Cratefall R3, Brasscap R2; outside bar for U3"}],
+ "projected": {"G": 6.83, "W": 6.83, "M": 6.67, "A": 6.38, "U": 6.6,
                "P": 6.17}}
 ```
