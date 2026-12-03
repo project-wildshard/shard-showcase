@@ -1,0 +1,39 @@
+{
+  "coordinateSystem": "glTF Y-up, metres; original centered pivots with fitted positions in proof",
+  "assets": [
+    {
+      "filename": "wsc-module-116-rounded-freight-cradle.glb",
+      "bytes": 234352,
+      "triangles": 5956,
+      "meshes": 5,
+      "min": [
+        -2.180000066757202,
+        -2.8610229740877458e-09,
+        -0.8550000190734863
+      ],
+      "max": [
+        2.180000066757202,
+        1.921048879623413,
+        0.8550000190734863
+      ],
+      "sha256": "39639adbf2c41acaec79fe46bc4aac25a8c7417f4487974e75fc2939b43f95e3"
+    },
+    {
+      "filename": "wsc-prop-175-open-salvage-pan.glb",
+      "bytes": 275212,
+      "triangles": 3892,
+      "meshes": 7,
+      "min": [
+        -2.180000066757202,
+        -2.8610229740877458e-09,
+        -0.9319999814033508
+      ],
+      "max": [
+        2.180000066757202,
+        1.3398680686950684,
+        0.9319999814033508
+      ],
+      "sha256": "e0f94dc1e5e2fbb64a0ae7761e24ddb2dbdf0a1e4182721bad6d74ef9bb2f5f9"
+    }
+  ]
+}
