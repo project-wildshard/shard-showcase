@@ -58,3 +58,11 @@
 - Done: every GB row has its SHA; both 12-03 plans (the audit and the
   bible) archived to project/archive/ with their links repointed; A34
   done; the saga master points at the bible.
+- Jake: "remaster the other 7", "LFG mega build". Copied the bible,
+  notes and skill into the seven other rooms and pushed each by
+  pathspec. Signal Dunes had a week-old uncommitted brief edit; Jake
+  said discard, and by the time dcg blocked my restore someone had
+  already dropped it. Sky Reach hid `.claude/` in its local
+  `.git/info/exclude`, not `.gitignore`; narrowed to
+  `.claude/worktrees/` and pushed the skill. The runs themselves are
+  Jake's (he runs Fable in the rooms); budget flagged to him.
