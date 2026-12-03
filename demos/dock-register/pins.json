@@ -1,0 +1,10 @@
+{
+  "wsc-scene-007-c1-loading-yard.glb": "77cdcd7033f3c03a8fcf1c8e38b024adfca2470f53cd4af76b5b901a90431394",
+  "e11c-c1-dock-shutter-leaf.glb": "444e796844a2557a421ac69c86ca5d18be98595dc1607c7430aa323b4e924fec",
+  "e11c-c1-dock-relay-strip.glb": "851d34af7ebb765da8d7a129ddac454c71d568848997b129425e9d10ea95e424",
+  "e11c-c1-dock-drain-cap.glb": "c6e939569521952450068688717395d95c3752de8ade63c11525f232803e13df",
+  "e11c-c1-dock-side-mark.glb": "fc36de9cb75de089123d97d2e7b2384d9ab5451035639cf3a64cdb74acb489ca",
+  "../../demos/dock-register/wsc-scene-007-c1-loading.json": "3dd193ed068d08191460efbcfb8705b16e7ce0a2844edd07c739c2057b853ca0",
+  "../../demos/dock-register/e11c-c1-dock-shutters.json": "5138599d3d116e82f83d03eb2cea4af3ec6dd2f0de9c7d77afc2a2b969d61a40",
+  "../../demos/dock-register/e11c-c1-dock-apron.json": "fdec20f524c6f3cd59170e6498e945afa4c62500b4706fd07415e27d20f94f0b"
+}

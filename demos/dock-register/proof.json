@@ -1,0 +1,176 @@
+{
+  "scope": "C1 visual fit of decorative enamel identification and side-bay vents, exact prior static shutter states; no door, waves, map or runtime edits.",
+  "references": [
+    "6540883f4581199dab73d91563f0a245e4ee7fc8",
+    "7d992fe0f54d70d81e16fbc911bd784e4eef2165"
+  ],
+  "worldOrigin": [
+    55,
+    0,
+    163
+  ],
+  "apronOverlays": 8,
+  "docks": [
+    {
+      "id": "D1",
+      "apertureOpen": 30,
+      "apertureClosed": 30,
+      "approachFloorSamples": 204,
+      "placard": {
+        "center": [
+          -40.16499923706055,
+          4.78,
+          4
+        ],
+        "span": 0.04000091552734375,
+        "probes": 18,
+        "surface": -40.17499923706055,
+        "shoeCount": 2,
+        "bounds": [
+          [
+            -40.247999236762524,
+            4.144500002861023,
+            2.816999998986721
+          ],
+          [
+            -40.03699923744798,
+            5.032999991178513,
+            5.183000001013279
+          ]
+        ]
+      },
+      "exhaust": {
+        "center": [
+          -40.31599969482422,
+          3.77,
+          0.2799999999999998
+        ],
+        "span": 0,
+        "probes": 9,
+        "surface": -40.31999969482422,
+        "shoeCount": 4,
+        "bounds": [
+          [
+            -40.34149969489873,
+            3.266999979019165,
+            -0.22300002098083516
+          ],
+          [
+            -39.87454626661194,
+            4.315190010849454,
+            0.7830000209808348
+          ]
+        ]
+      }
+    },
+    {
+      "id": "D2",
+      "apertureOpen": 30,
+      "apertureClosed": 30,
+      "approachFloorSamples": 204,
+      "placard": {
+        "center": [
+          40.16499923706055,
+          4.78,
+          4
+        ],
+        "span": 0.04000091552734375,
+        "probes": 18,
+        "surface": 40.17499923706055,
+        "shoeCount": 2,
+        "bounds": [
+          [
+            40.03699923744798,
+            4.144500002861023,
+            2.816999998986721
+          ],
+          [
+            40.247999236762524,
+            5.032999991178513,
+            5.183000001013279
+          ]
+        ]
+      },
+      "exhaust": {
+        "center": [
+          40.31599969482422,
+          3.77,
+          7.720000000000001
+        ],
+        "span": 0,
+        "probes": 9,
+        "surface": 40.31999969482422,
+        "shoeCount": 4,
+        "bounds": [
+          [
+            39.87454626661194,
+            3.266999979019165,
+            7.216999979019166
+          ],
+          [
+            40.34149969489873,
+            4.315190010849454,
+            8.223000020980836
+          ]
+        ]
+      }
+    }
+  ],
+  "pins": {
+    "wsc-scene-007-c1-loading-yard.glb": "77cdcd7033f3c03a8fcf1c8e38b024adfca2470f53cd4af76b5b901a90431394",
+    "e11c-c1-dock-shutter-leaf.glb": "444e796844a2557a421ac69c86ca5d18be98595dc1607c7430aa323b4e924fec",
+    "e11c-c1-dock-relay-strip.glb": "851d34af7ebb765da8d7a129ddac454c71d568848997b129425e9d10ea95e424",
+    "e11c-c1-dock-drain-cap.glb": "c6e939569521952450068688717395d95c3752de8ade63c11525f232803e13df",
+    "e11c-c1-dock-side-mark.glb": "fc36de9cb75de089123d97d2e7b2384d9ab5451035639cf3a64cdb74acb489ca",
+    "../../demos/dock-register/wsc-scene-007-c1-loading.json": "3dd193ed068d08191460efbcfb8705b16e7ce0a2844edd07c739c2057b853ca0",
+    "../../demos/dock-register/e11c-c1-dock-shutters.json": "5138599d3d116e82f83d03eb2cea4af3ec6dd2f0de9c7d77afc2a2b969d61a40",
+    "../../demos/dock-register/e11c-c1-dock-apron.json": "fdec20f524c6f3cd59170e6498e945afa4c62500b4706fd07415e27d20f94f0b"
+  },
+  "assets": [
+    {
+      "filename": "wsc-module-108-c1-louvered-exhaust.glb",
+      "triangles": 3904,
+      "meshes": 44,
+      "textureFaces": 0,
+      "min": [
+        -0.503000020980835,
+        -0.503000020980835,
+        -0.025500000074505806
+      ],
+      "max": [
+        0.503000020980835,
+        0.5451900108494535,
+        0.4414534282122804
+      ],
+      "bytes": 158716,
+      "sha256": "a0e3d777cf8ba0d2b153307409c875752b3bd7cd1ab54a8e170520b0f3b556d1"
+    },
+    {
+      "filename": "wsc-prop-167-c1-enamel-dock-register.glb",
+      "triangles": 1860,
+      "meshes": 34,
+      "textureFaces": 2,
+      "min": [
+        -1.183000001013279,
+        -0.6354999971389771,
+        -0.08299999970197677
+      ],
+      "max": [
+        3.533000001013279,
+        0.2529999911785126,
+        0.1279999996125698
+      ],
+      "bytes": 263224,
+      "sha256": "3c7a6b701ff96bd0fcd210378713d62171ee8bffabcf2f0cb9ea138892dc8090"
+    }
+  ],
+  "reviewViews": [
+    "approach-desktop",
+    "detail-desktop",
+    "wide-desktop",
+    "before-desktop",
+    "approach-portrait",
+    "detail-portrait",
+    "wide-portrait"
+  ]
+}
