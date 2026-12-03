@@ -1,0 +1,98 @@
+{
+  "scope": "Tinted local art study of the pinned Ferncut Mouth. Path, marker, side runnel and four liner stations retained. Moths and shelf outside travel; no native interaction, item, collision or phone playthrough.",
+  "reference": "b0eec2f37a9874364f659553289f0f957eb3edc0",
+  "mouthWorld": [
+    -200,
+    0,
+    74
+  ],
+  "linerStations": [
+    43,
+    53,
+    58,
+    60
+  ],
+  "floors": 598,
+  "slit": 99,
+  "ramp": 51,
+  "flightChecks": 435,
+  "envelope": [
+    [
+      -5.1069634473537855,
+      0.1640960342404866,
+      5.135670701983536
+    ],
+    [
+      -2.6511783551316324,
+      1.7861693764293356,
+      6.45033549735232
+    ]
+  ],
+  "shelfWorldOffset": [
+    -3.88,
+    0.1622960315938541,
+    5.74
+  ],
+  "period": 4,
+  "actors": 3,
+  "pins": {
+    "../../demos/ferncut-mouth/kit.mjs": "126a17526590aaaf70ce2bd62cd932488357a8fcdf58657fc1bfe618f1d44c53",
+    "../../demos/ferncut-mouth/scene.mjs": "2f261ea446a4f7ecbd5085fb3b247188c3fd21a00f725bc9503d01f7f6617a7d",
+    "../../demos/bracken-deck/kit.mjs": "b476ba31e8b9f934fb32dfc241f669fe30e0aff4827eed28a059d35a371bede1",
+    "../../demos/ferncut-mouth/strata.mjs": "c761cc58f45b3ea6e34d1f38f12568c9f48a0f0f5a8d3309382916c57391951d",
+    "../../project/layouts/w9a-rock-squeeze-study.json": "e0f7aefe417cb554be390bb1fa8044648a939b821014e0f68c385533d296a508"
+  },
+  "assets": [
+    {
+      "filename": "wsc-module-105-siltlight-lichen-shelf.glb",
+      "triangles": 6354,
+      "meshes": 7,
+      "min": [
+        -0.980335533618927,
+        0.0018000026466324925,
+        -0.5891351699829102
+      ],
+      "max": [
+        0.9512510895729065,
+        0.49880972504615784,
+        0.6122233867645264
+      ],
+      "bytes": 500800,
+      "sha256": "50d60a17e0ab31cfab27e0ddad9c676412e418195d126b4bcc5a366fe22790c4"
+    },
+    {
+      "filename": "wsc-prop-164-siltlight-moth-cluster.glb",
+      "triangles": 438,
+      "meshes": 15,
+      "min": [
+        -0.8180026504579326,
+        0.4849999900907278,
+        -0.250617185478687
+      ],
+      "max": [
+        0.5457907667209362,
+        0.9514086484771753,
+        0.2912797196978659
+      ],
+      "bytes": 150556,
+      "animation": {
+        "name": "Siltlight four-second flight loop",
+        "duration": 4,
+        "tracks": 12,
+        "verifiedShift": 0.3249118692376989,
+        "verifiedWingRad": 0.9526008655082095,
+        "closed": true
+      },
+      "sha256": "dca58405edb33ab4f32d24049367a9951f8fe8fc24854a8449a36fe7152d2877"
+    }
+  ],
+  "reviewViews": [
+    "approach-desktop",
+    "detail-desktop",
+    "wide-desktop",
+    "before-desktop",
+    "approach-portrait",
+    "detail-portrait",
+    "wide-portrait"
+  ]
+}
