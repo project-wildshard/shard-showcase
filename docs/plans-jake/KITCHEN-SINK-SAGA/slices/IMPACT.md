@@ -156,7 +156,7 @@ can move; one in-game look otherwise; an old-save fixture when saved ids or stat
 | T, BT, IC, PP | `template-*`, `test/scripts/_template-boss.test.ts`, `wildshard validate` | none (OP plots: 8 views each) | none |
 
 - **Goldens:** the `goldens` skill (`.claude/skills/goldens/SKILL.md`, `docs/process/GOLDENS.md`): serve the candidate,
-  capture `cameras24.json` through `scripts/browser-lane.sh`, board it, read every panel; WebKit too for shaders,
+  capture `cameras24.json` through `wildshard lane browser`, board it, read every panel; WebKit too for shaders,
   textures, culling or perf cuts. An engine-wide move is all six shards, two lanes of three, about 10 min a shard.
 - **Replays** (exact): mover poses per tick (`test/mover-mechanic.test.ts`), seeded weather logs, cue logs per tick,
   scripted course laps (`test/course-differential.test.ts`), quest step traces. Saves and replays are exact; looks are
