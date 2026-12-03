@@ -42,3 +42,11 @@ five minutes. A ping a minute fixed it. Eight workers is the default:
 twelve is a little faster but saturates the Mac and the takes drift.
 Caching barely mattered; staging at 60 Hz is the floor, and stepping
 frames off the animation clock (FM10) is the next big cut.
+
+## FM8: the kit in all nine rooms
+
+Every room now shoots with the pool, the idle ping, the bench and the
+checks. The copy turned up stale takes that `qa.mjs` flags in four
+rooms, which the next re-shoot fixes. Then Jake's load rule arrived
+(one browser per agent, no parallel pools): the pool stays in the
+kit, but runs at one worker on this MacBook unless he says otherwise.
