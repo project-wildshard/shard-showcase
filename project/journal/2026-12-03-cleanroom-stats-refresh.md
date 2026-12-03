@@ -16,3 +16,10 @@
   so its rooms CSV was regenerated but not uploaded.
 - highland-builders in ~/projects/game-demos isn't a clean room and
   the scripts skip it.
+- Later: one wide HTML table of every column, opened on Jake's
+  MacBook (~/Downloads/cleanroom-data.html), since no 80-column table
+  holds 22 columns. Next remasters by the review's weakest-first rule:
+  Mossgate (graphics 5.7) and Pine Hollow (overall 5.40). All nine
+  rooms have the bible, REMASTER.md, the skill, REVIEW and BORROW
+  briefs; rerunning room-copy.mjs into scratch clones changed nothing
+  but the source stamp in Brasscap's and Cratefall's bible.

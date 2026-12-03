@@ -10,7 +10,9 @@
 > `--csv` prints every column, one row per room: the data behind
 > the Clean Room Stats dashboard
 > (https://claude.ai/artifact/1t9grTKtPKg3B52me6XnBz, private to
-> Jake), uploaded there as its rooms file.
+> Jake), uploaded there as its rooms file. The dashboard still shows
+> the 12-01 snapshot: it belongs to a Claude account that Claude Code
+> on the Mac mini can't reach, so Jake uploads the new CSV himself.
 
 Jake, 2026-11-30: *"lets start gathering some stats & data on each
 cleanroom loc, files, commits, fable, opus etc"*, then *"Fable hours
