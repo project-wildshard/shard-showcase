@@ -1,7 +1,7 @@
 # How well did the remaster manual work
 
 > Written by: Claude (Opus), 2026-12-03, from the
-> [remaster audit plan](../plans-jake/CLEANROOM-SAGA/2026-12-03-opus-remaster-audit-PLAN.md)
+> [remaster audit plan](../../../docs/plans-jake/CLEANROOM-SAGA/2026-12-03-opus-remaster-audit-PLAN.md)
 > (A34).
 
 > **State:** done, 2026-12-03. The page with the before and after
@@ -16,17 +16,17 @@ night of 2026-12-02 and ran until about 10:30 the next morning:
 Brasscap Mesa and Cratefall (the showcase-zone room). This report
 answers Jake's three questions from four lanes of evidence:
 
-- [brasscap-run.md](../plans-jake/CLEANROOM-SAGA/support/remaster-audit/brasscap-run.md)
+- [brasscap-run.md](../../../docs/plans-jake/CLEANROOM-SAGA/support/remaster-audit/brasscap-run.md)
   and
-  [cratefall-run.md](../plans-jake/CLEANROOM-SAGA/support/remaster-audit/cratefall-run.md):
+  [cratefall-run.md](../../../docs/plans-jake/CLEANROOM-SAGA/support/remaster-audit/cratefall-run.md):
   the session logs (RA1, RA2);
-- [progress.md](../plans-jake/CLEANROOM-SAGA/support/remaster-audit/progress.md):
+- [progress.md](../../../docs/plans-jake/CLEANROOM-SAGA/support/remaster-audit/progress.md):
   every commit sorted and the manual's finish line measured by script
   (RA3);
-- [manual-read.md](../plans-jake/CLEANROOM-SAGA/support/remaster-audit/manual-read.md):
+- [manual-read.md](../../../docs/plans-jake/CLEANROOM-SAGA/support/remaster-audit/manual-read.md):
   the manual read cold, with five predictions written before the runs
   were seen (RA4);
-- [result.md](../plans-jake/CLEANROOM-SAGA/support/remaster-audit/result.md):
+- [result.md](../../../docs/plans-jake/CLEANROOM-SAGA/support/remaster-audit/result.md):
   the zone review's blind re-reviews (RA5).
 
 ## The answer

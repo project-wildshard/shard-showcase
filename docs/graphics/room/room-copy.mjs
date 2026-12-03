@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// room-copy.mjs: give one clean room its copy of the remaster manual.
+// room-copy.mjs: give one clean room its copy of the graphics bible.
 //
 //   node docs/graphics/room/room-copy.mjs <room> <room checkout>
 //   node docs/graphics/room/room-copy.mjs brasscap ~/projects/game-demos/brasscap-clean-room
@@ -7,16 +7,19 @@
 // docs/graphics/ here is the one source. A room session may run on a
 // machine that cannot see this checkout, so the room gets all of it, and
 // nothing is committed for it:
-//   docs/REMASTER.md                         rooms/<room>.md, as it is
-//   docs/REMASTER-MANUAL.md                  the manual
-//   docs/2026-12-02-graphics-audit.md        the audit, as it is
-//   docs/reference/**                        every research note, as it is
-//   .claude/skills/remaster-room/SKILL.md    room-skill.md, as it is
-// The files sit in the room as they sit here, so their links to each
-// other hold. Re-run after any of them changes; never edit a room's copy.
+//   docs/REMASTER.md                         rooms/<room>.md
+//   docs/HOW-TO-GRAPHICS-BIBLE.md            the bible
+//   docs/reference/**                        every research note the bible cites
+//   .claude/skills/remaster-room/SKILL.md    room-skill.md
+// Clean rooms stand alone: every copied text names no other room, no
+// link leaves the room, and this repo is never named. Other rooms become
+// a plain description ("the Western room"). The old manual and audit
+// copies are removed. It fails, and writes nothing, if the bible cites a
+// reference note that does not exist or a copy still points outside.
+// Re-run after any of these files changes; never edit a room's copy.
 import { execFileSync } from 'node:child_process'
-import { cpSync, existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
-import { dirname, join, resolve } from 'node:path'
+import { existsSync, mkdirSync, readFileSync, readdirSync, rmSync, statSync, writeFileSync } from 'node:fs'
+import { dirname, join, relative, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
 const here = dirname(fileURLToPath(import.meta.url))
@@ -34,44 +37,96 @@ if (!existsSync(join(out, 'package.json'))) fail(`not a room checkout: ${out}`)
 
 const sha = execFileSync('git', ['-C', graphics, 'log', '-1', '--format=%h', '--', '.'], { encoding: 'utf8' }).trim()
 
-/** Swap exactly one occurrence, so a reworded source fails loudly. */
-const swap = (text, from, to) => {
-  if (text.split(from).length !== 2) fail(`expected one "${from.slice(0, 40)}" in the manual`)
-  return text.replace(from, to)
+// The nine rooms, by slug, and what another room calls each one.
+const ROOMS = [
+  ['brasscap', ['Brasscap Mesa', 'Brasscap'], 'the Western room'],
+  ['cratefall', ['Cratefall'], 'the industrial town room'],
+  ['signal-dunes', ['Signal Dunes'], 'the dunes room'],
+  ['driftwood', ['Driftwood'], 'the coast room'],
+  ['mossgate', ['Mossgate'], 'the moss room'],
+  ['nalati', ['Nalati'], 'the steppe room'],
+  ['nine-dragon', ['Nine Dragon'], 'the neon city room'],
+  ['pine-hollow', ['Pine Hollow'], 'the pine forest room'],
+  ['sky-reach', ['Sky Reach'], 'the sky room'],
+]
+if (!ROOMS.some(([slug]) => slug === room)) fail(`unknown room: ${room}`)
+
+/** Make one text stand alone in this room. */
+const standalone = (text, name) => {
+  let t = text
+  // links that leave docs/: keep the words, drop the link
+  t = t.replace(/\[([^\]]+)\]\((?:\.\.\/)+[^)]*\)/gu, '$1')
+  for (const [slug, names, label] of ROOMS) {
+    if (slug === room) continue
+    for (const n of names) {
+      t = t.replace(new RegExp(`${n}'s`, 'gu'), `${label}'s`)
+      t = t.replace(new RegExp(`\\b${n}\\b`, 'gu'), label)
+    }
+  }
+  // "the the Western room" after an article in the source
+  t = t.replace(/\b([Tt])he the /gu, '$1he ')
+  t = t.replace(/(^|[.!?]\s+|^- |\*\*)the (\w+ (?:\w+ )?room)/gmu, (_m, pre, rest) => `${pre}The ${rest}`)
+  for (const bad of [/shard-showcase/iu, /Wildshard/u, /Kitchen Sink/iu, /plans-jake/u]) {
+    const at = t.search(bad)
+    if (at >= 0) fail(`${name} still names ${bad} near: ${t.slice(Math.max(0, at - 60), at + 60).replace(/\n/gu, ' ')}`)
+  }
+  return t
 }
 
-let manual = readFileSync(join(graphics, 'REMASTER-MANUAL.md'), 'utf8')
-const state = /^> \*\*State:\*\*[^\n]*(?:\n> [^\n]*)*/mu
-if (!state.test(manual)) fail('the manual has no State line')
-manual = manual.replace(
-  state,
+let bible = readFileSync(join(graphics, 'HOW-TO-GRAPHICS-BIBLE.md'), 'utf8')
+// every reference note the bible cites must exist
+for (const [, note] of bible.matchAll(/`reference\/([\w./-]+?\.md)`/gu)) {
+  if (!existsSync(join(graphics, 'reference', note))) fail(`the bible cites reference/${note}, which does not exist`)
+}
+const header = /^> Written by:[^\n]*(?:\n> [^\n]*)*\n\n> \*\*State:\*\*[^\n]*(?:\n> [^\n]*)*/mu
+if (!header.test(bible)) fail('the bible has no Written by / State header')
+bible = bible.replace(
+  header,
   [
-    `> **State:** a copy for this room, made from \`docs/graphics/\` on`,
-    `> shard-showcase's main at \`${sha}\`. Never edit it here: fix the`,
-    `> source and re-run its \`room/room-copy.mjs\`. This room's starting`,
-    `> point is \`docs/REMASTER.md\`. The audit and every research note`,
-    `> this manual names are copied beside it, in \`docs/\` and`,
-    `> \`docs/reference/\`.`,
+    `> **State:** this room's copy, made at \`${sha}\` of its source. Never`,
+    `> edit it here; when it is wrong, say what failed in \`NEXT.md\`.`,
+    `> This room's starting point is \`docs/REMASTER.md\`; the notes it`,
+    `> cites are beside it in \`docs/reference/\`.`,
   ].join('\n'),
 )
-manual = swap(manual, '[docs/decisions.md](../decisions.md)', 'shard-showcase `docs/decisions.md`')
-manual = swap(manual, 'The `look-loop` skill has', "Shard-showcase's `look-loop` skill has")
-if (/\]\(\.\.\//u.test(manual)) fail('the manual links above docs/')
+// the paragraph that points at the ledgers kept with the source
+bible = bible.replace(/Their ledgers, with\nevery entry's full text, are[\s\S]*?technique-audit\.md\]\([^)]*\)\.\n/u,
+  'Their full ledgers are kept with the source.\n')
 
-const write = (path, text) => {
+// Build every copy in memory first, so a failure writes nothing.
+const files = new Map()
+files.set(join(out, 'docs', 'REMASTER.md'), standalone(readFileSync(roomFile, 'utf8'), `rooms/${room}.md`))
+files.set(join(out, 'docs', 'HOW-TO-GRAPHICS-BIBLE.md'), standalone(bible, 'the bible'))
+files.set(join(out, '.claude', 'skills', 'remaster-room', 'SKILL.md'), standalone(readFileSync(join(here, 'room-skill.md'), 'utf8'), 'room-skill.md'))
+const walk = (dir) => readdirSync(dir).flatMap((f) => (statSync(join(dir, f)).isDirectory() ? walk(join(dir, f)) : [join(dir, f)]))
+const notes = walk(join(graphics, 'reference'))
+const binaries = []
+for (const f of notes) {
+  const to = join(out, 'docs', 'reference', relative(join(graphics, 'reference'), f))
+  if (f.endsWith('.md')) files.set(to, standalone(readFileSync(f, 'utf8'), `reference/${relative(join(graphics, 'reference'), f)}`))
+  else binaries.push([f, to])
+}
+
+rmSync(join(out, 'docs', 'reference'), { recursive: true, force: true })
+for (const old of ['REMASTER-MANUAL.md', '2026-12-02-graphics-audit.md']) {
+  if (existsSync(join(out, 'docs', old))) {
+    rmSync(join(out, 'docs', old))
+    console.log(`removed ${join(out, 'docs', old)}`)
+  }
+}
+for (const [path, text] of files) {
   mkdirSync(dirname(path), { recursive: true })
   writeFileSync(path, text)
   console.log(`wrote ${path}`)
 }
-write(join(out, 'docs', 'REMASTER.md'), readFileSync(roomFile, 'utf8'))
-write(join(out, 'docs', 'REMASTER-MANUAL.md'), manual)
-// The two swaps lengthen a line each: reflow to this repo's 72 columns.
-execFileSync('node', [resolve(graphics, '../../src/scripts/.kit/md-wrap.mjs'), join(out, 'docs', 'REMASTER-MANUAL.md')])
-for (const name of ['2026-12-02-graphics-audit.md']) {
-  write(join(out, 'docs', name), readFileSync(join(graphics, name), 'utf8'))
+for (const [from, to] of binaries) {
+  mkdirSync(dirname(to), { recursive: true })
+  writeFileSync(to, readFileSync(from))
 }
-// The notes: replace the room's folder whole, so a note removed here goes there too.
-rmSync(join(out, 'docs', 'reference'), { recursive: true, force: true })
-cpSync(join(graphics, 'reference'), join(out, 'docs', 'reference'), { recursive: true })
-console.log(`wrote ${join(out, 'docs', 'reference')}/`)
-write(join(out, '.claude', 'skills', 'remaster-room', 'SKILL.md'), readFileSync(join(here, 'room-skill.md'), 'utf8'))
+if (binaries.length) console.log(`wrote ${binaries.length} more files under ${join(out, 'docs', 'reference')}/`)
+// the room's own line width
+for (const path of files.keys()) {
+  if (path.endsWith('.md') && !path.includes('.claude')) {
+    execFileSync('node', [resolve(graphics, '../../src/scripts/.kit/md-wrap.mjs'), path])
+  }
+}

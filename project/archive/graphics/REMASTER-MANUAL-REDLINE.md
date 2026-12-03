@@ -10,7 +10,7 @@
 
 Each change comes from [the audit](REMASTER-AUDIT.md) and is ranked by
 the evidence behind it (RA4's merge, [manual-read.md
-§9.4](../plans-jake/CLEANROOM-SAGA/support/remaster-audit/manual-read.md)).
+§9.4](../../../docs/plans-jake/CLEANROOM-SAGA/support/remaster-audit/manual-read.md)).
 `M:` is a line of the manual, `S:` of the canonical skill. "Now" quotes
 the current text; "New" is the proposed text.
 

@@ -44,3 +44,9 @@
   if a cited note is missing or a copy names this repo. It caught
   "Wildshard" in a reference note on its first run. Manual, redline
   and audit report archived. D43 records it.
+- GB15: starting notes for the seven other rooms (look to keep in its
+  own words, weakest areas, first five bible entries, traps, one night
+  in order), and Brasscap's and Cratefall's notes rewritten to start
+  where their remasters left off.
+- GB14 commit: skill pointers, the standalone room copy, the manual,
+  redline and audit report moved to project/archive/graphics/, D43.

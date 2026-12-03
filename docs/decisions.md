@@ -14,9 +14,10 @@ the shard itself.
   unused disable directives are errors; strict `tsc`.
 - **D29**: 2026-11-24: many agents on `main` only: no worktrees, no
   `plan/*` branches, no `land`. Replaces D27 and its 2026-11-12
-  relaxation (Jake's decisions of 2026-11-10 and 2026-11-12). Jake: "put this repo into 'many agents
-  on main only, no worktrees, no landing' mode". The pre-push gate runs
-  the same `pnpm check` as CI, so landing's CI wait bought little.
+  relaxation (Jake's decisions of 2026-11-10 and 2026-11-12). Jake: "put
+  this repo into 'many agents on main only, no worktrees, no landing'
+  mode". The pre-push gate runs the same `pnpm check` as CI, so
+  landing's CI wait bought little.
 - **D30**: 2026-11-26 (A19): the cleanroom saga lives in this repo,
   in `docs/plans-jake/CLEANROOM-SAGA/`, after meta's multi-repo saga. It
   covers Fable clean rooms of all nine zones, then the path that gets
@@ -138,3 +139,12 @@ the shard itself.
   fresh context per agent: no agent sees the other draft, and only
   the merger reads both. Supersedes D41's "Codex lanes play and
   score; the Opus coordinator writes the briefs".
+- **D43**: 2026-12-03: one graphics document. Jake: *"Its one fucking
+  document bro, combine them"*, *"maybe it should be one fucking
+  HOW-TO-GRAPHICS-BIBLE.md file"*.
+  `docs/graphics/HOW-TO-GRAPHICS-BIBLE.md` replaces the remaster manual
+  and its redline (archived in `project/archive/graphics/`): proven
+  three.js code with values, costs and verdicts from the rooms, no code
+  for untried techniques, `reference/` kept as cited sources, the read
+  receipt as a written rule (not a hook). A room gets it through
+  `room-copy.mjs`, which names no other room and no back link.

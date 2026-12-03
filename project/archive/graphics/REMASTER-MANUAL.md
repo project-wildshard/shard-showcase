@@ -31,7 +31,7 @@ source when you build it.
 
 1. **Climb every ladder.** Each area of the look has a ladder from its
    cheap form to the form shipped console games use
-   ([reference/max-ladders.md](reference/max-ladders.md)). Build the top
+   ([reference/max-ladders.md](../../../docs/graphics/reference/max-ladders.md)). Build the top
    rung a browser can reach. Stop below it only for a measured cost on
    the Full tier, in milliseconds, written in the room's look doc. Four
    things are out of reach in a browser today and are not attempted:
@@ -113,7 +113,7 @@ make everything obey it at full strength.
   The HUD is *"too fucking busy"*. A look holds in a 360° orbit and on a
   walk; a fix that only works from the fixed cameras is a cheat.
   References are real game screenshots and photographs, never generated
-  concept images ([docs/decisions.md](../decisions.md) D40). Colour is
+  concept images ([docs/decisions.md](../../../docs/decisions.md) D40). Colour is
   fixed with light and materials, never by fitting a grade to a target
   (Jake, 2026-11-13). Cratefall's quality is the bar; its art direction is not
   (D36).
@@ -187,7 +187,7 @@ per-pass timers on iOS and wide-range output. The rest of the left
 column also runs on that renderer's WebGL2 backend.
 
 Every name is a file in the installed `node_modules/three/examples/jsm/`
-([reference/threejs-ecosystem.md](reference/threejs-ecosystem.md) §1.5).
+([reference/threejs-ecosystem.md](../../../docs/graphics/reference/threejs-ecosystem.md) §1.5).
 "Port" means read that node file as the reference and write the pass
 yourself; Nacre proves a hand-written WebGL2 engine reaches those rungs.
 
@@ -212,7 +212,7 @@ environment map light every one of them; and the room still plays.
 
 List every pass of the Full frame and of the Phone frame in order, with
 each target's size and format
-([reference/max-ladders.md](reference/max-ladders.md) ends with both
+([reference/max-ladders.md](../../../docs/graphics/reference/max-ladders.md) ends with both
 lists). On a phone the cost is mostly the number of full-screen passes:
 merge them.
 
@@ -244,7 +244,7 @@ paints its bark at load; Zero Point Zero's grime is about 25 formulas; a
 tank was modelled part by part in code against photographs; Horizon
 Drive ships no model, texture or sound file at all. The toolbox, with
 formulas and starting values:
-[reference/procedural-authoring.md](reference/procedural-authoring.md).
+[reference/procedural-authoring.md](../../../docs/graphics/reference/procedural-authoring.md).
 
 **The asset loop.** For every asset, hero or scatter:
 
@@ -353,10 +353,10 @@ atmosphere model) to the strongest model.
 Each entry: the idea; where tiers differ, **Full**, the top rung, and
 **Phone**, the rung the phone holds; the check. Brackets point to
 evidence: *max* and *proc* are
-[reference/max-ladders.md](reference/max-ladders.md) and
-[reference/procedural-authoring.md](reference/procedural-authoring.md)
+[reference/max-ladders.md](../../../docs/graphics/reference/max-ladders.md) and
+[reference/procedural-authoring.md](../../../docs/graphics/reference/procedural-authoring.md)
 by section; a lowercase name is a file in
-[reference/posts/](reference/posts/); *games* and *three* are the other
+[reference/posts/](../../../docs/graphics/reference/posts/); *games* and *three* are the other
 two reference files.
 
 ### A. Direction: decide before building
@@ -965,21 +965,21 @@ remaster rebuilds them in code (§5).
 
 ## 11. Sources
 
-- *audit*: [2026-12-02-graphics-audit.md](2026-12-02-graphics-audit.md).
+- *audit*: [2026-12-02-graphics-audit.md](../../../docs/graphics/2026-12-02-graphics-audit.md).
   The rooms, the posts, the games, the gaps.
-- *max*: [reference/max-ladders.md](reference/max-ladders.md). Twenty
+- *max*: [reference/max-ladders.md](../../../docs/graphics/reference/max-ladders.md). Twenty
   ladders from cheap to maximum, the renderer question, and a full frame
   pass by pass.
 - *proc*:
-  [reference/procedural-authoring.md](reference/procedural-authoring.md).
+  [reference/procedural-authoring.md](../../../docs/graphics/reference/procedural-authoring.md).
   Every kind of asset made in code: formulas, starting values, costs,
   failure looks.
-- *posts*: [reference/x-demos.md](reference/x-demos.md) indexes the 22
+- *posts*: [reference/x-demos.md](../../../docs/graphics/reference/x-demos.md) indexes the 22
   post files in `reference/posts/`.
-- *games*: [reference/reference-games.md](reference/reference-games.md).
+- *games*: [reference/reference-games.md](../../../docs/graphics/reference/reference-games.md).
   The seven games and the craft talks.
 - *three*:
-  [reference/threejs-ecosystem.md](reference/threejs-ecosystem.md). What
+  [reference/threejs-ecosystem.md](../../../docs/graphics/reference/threejs-ecosystem.md). What
   three 0.187 ships, the libraries, measured phone numbers.
 
 Outside sources worth reading in full before the matching group:
