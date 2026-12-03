@@ -1,0 +1,39 @@
+{
+  "coordinateSystem": "glTF Y-up, metres; original centered pivots with fitted positions in proof",
+  "assets": [
+    {
+      "filename": "wsc-module-109-copperwing-slate-shelf.glb",
+      "triangles": 1672,
+      "meshes": 1,
+      "min": [
+        -1.779687762260437,
+        -0.22396843135356903,
+        -1.16454017162323
+      ],
+      "max": [
+        1.6005058288574219,
+        0.8181999921798706,
+        0.8616329431533813
+      ],
+      "bytes": 43520,
+      "sha256": "79a267807de6057b0d5a246f5bb05ee5cb0d8c5a0da0019c4a7455e730078e41"
+    },
+    {
+      "filename": "wsc-prop-168-copperwing-seed-clusters.glb",
+      "triangles": 4524,
+      "meshes": 3,
+      "min": [
+        -0.37292519211769104,
+        -0.008999999612569809,
+        -0.4845193028450012
+      ],
+      "max": [
+        2.9879678463935853,
+        1.0177209377288818,
+        0.5135052800178528
+      ],
+      "bytes": 185136,
+      "sha256": "c7e9914d8b730c9d403f3f5442629613e49c1909751bb12dde66f38663209c04"
+    }
+  ]
+}

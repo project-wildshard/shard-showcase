@@ -1,0 +1,180 @@
+{
+  "scope": "Local W5a copperwing scene with exact archived geometry and a new meadow on the west berm. No native collision or physical-device claim.",
+  "reference": "10db18c265310b1c6e0ff1b8d4764de5db9c4ce5",
+  "lanes": [
+    {
+      "x": -11,
+      "width": 3.900000095367435,
+      "span": [
+        0,
+        45
+      ]
+    },
+    {
+      "x": 0,
+      "width": 3.9000000953674365,
+      "span": [
+        0,
+        45
+      ]
+    },
+    {
+      "x": 11,
+      "width": 3.900000095367435,
+      "span": [
+        0,
+        45
+      ]
+    }
+  ],
+  "apronSamples": 185,
+  "runUpCrossSamples": 186,
+  "rootSeats": 157,
+  "tuftsByType": [
+    61,
+    59,
+    37
+  ],
+  "slateClusters": [
+    [
+      -37.45,
+      0.5286659703961547,
+      57.8,
+      1.16,
+      0.12
+    ],
+    [
+      -40.15,
+      2.6152897188704385,
+      53.58,
+      0.94,
+      -0.44
+    ],
+    [
+      -35.9,
+      0.7839883796929925,
+      50.57,
+      0.77,
+      0.68
+    ],
+    [
+      -39.35,
+      1.1711575684820597,
+      48.8,
+      0.55,
+      -0.14
+    ]
+  ],
+  "previousStructures": [
+    [
+      [
+        -31.782999954223634,
+        0.10699999284744278,
+        51.7976393032074
+      ],
+      [
+        -24.137000045776368,
+        4.269960052490235,
+        57.570000104904175
+      ]
+    ],
+    [
+      [
+        -33.476000022888186,
+        0.0025000010989606383,
+        43.626319885253906
+      ],
+      [
+        -30.723999989032745,
+        1.8320000267028809,
+        49.375179052352905
+      ]
+    ]
+  ],
+  "newFootprints": [
+    [
+      [
+        -41.66834082461674,
+        0.21686259002601466,
+        48.19278968048055
+      ],
+      [
+        -34.82824461988545,
+        3.332397711519517,
+        58.76988989593256
+      ]
+    ],
+    [
+      [
+        -44.39122009277344,
+        0.0016291564097627997,
+        47.60532760620117
+      ],
+      [
+        -33.974395751953125,
+        3.907207727432251,
+        60.56291580200195
+      ]
+    ]
+  ],
+  "pins": {
+    "../../demos/park-gate-verge/gate-walk.mjs": "7ff822170c0740b447dab53865df366dc3a02adc061154f08d58b9b98ae1d963",
+    "../../demos/park-gate-verge/kit.mjs": "7bc765747dc083439ecad111b583fb86dfb44d60f8fd0e40ddd6711c891ffcb3",
+    "../../demos/park-gate-verge/overlook.mjs": "ad4aacacaf24cb28fba9ac65a97ef59e51177ff31f7871355873acfd6f6dc108",
+    "../../demos/park-gate-verge/scene.mjs": "e5a814f30c727eca14a4220eb7511f6aaaf2871088584e2eb83e220b413b28af",
+    "wsc-kit-003-d7-launch-wall.glb": "d1f43ef2751d732c448bb5be70359984878bf69242d1adb50b0d3e69808dcf55",
+    "wsc-module-007-hover-kicker-36.glb": "52770613ca0fe5abb228cc2c81d9871daa8c7fa04f8ee4513365a8286c84e5df",
+    "wsc-module-007-hover-kicker-48.glb": "d782bce43db8f5825afdd0d46c25831153be27397dbd44cf47559f88718a741b",
+    "wsc-module-007-hover-kicker.glb": "4978ce9326d41cf13e153069504867e855e3737bdc32755898dab14634c3fe1e",
+    "wsc-prop-012-deciduous-tree.glb": "83685e45bd4ef2af08941de87909aaf0f7078dbecfe784bc06a9fc8fc4d8a355",
+    "wsc-prop-031-hover-run-up-strip.glb": "68e8862105d501e547d176f9e91ccd97632d64e5c96511dab5a5b10800e44502",
+    "wsc-prop-036-landscape-boulder.glb": "d03ed70f69d230fa82c474770eb65a991189cbf4848db4fc750ec1cb6f812750",
+    "wsc-prop-046-conifer-tree-far.glb": "43362bfe9c1673367c0065eef2eb88759564a69df379feb2f27dc140e9a699a6",
+    "wsc-prop-047-wildflower-clump.glb": "cb0c801b26ec3cb24412cbcffdd5950cb3cce629a8dd667c3bb0f5855717f696"
+  },
+  "assets": [
+    {
+      "filename": "wsc-module-109-copperwing-slate-shelf.glb",
+      "triangles": 1672,
+      "meshes": 1,
+      "min": [
+        -1.779687762260437,
+        -0.22396843135356903,
+        -1.16454017162323
+      ],
+      "max": [
+        1.6005058288574219,
+        0.8181999921798706,
+        0.8616329431533813
+      ],
+      "bytes": 43520,
+      "sha256": "79a267807de6057b0d5a246f5bb05ee5cb0d8c5a0da0019c4a7455e730078e41"
+    },
+    {
+      "filename": "wsc-prop-168-copperwing-seed-clusters.glb",
+      "triangles": 4524,
+      "meshes": 3,
+      "min": [
+        -0.37292519211769104,
+        -0.008999999612569809,
+        -0.4845193028450012
+      ],
+      "max": [
+        2.9879678463935853,
+        1.0177209377288818,
+        0.5135052800178528
+      ],
+      "bytes": 185136,
+      "sha256": "c7e9914d8b730c9d403f3f5442629613e49c1909751bb12dde66f38663209c04"
+    }
+  ],
+  "reviewViews": [
+    "approach-desktop",
+    "detail-desktop",
+    "wide-desktop",
+    "before-desktop",
+    "approach-portrait",
+    "detail-portrait",
+    "wide-portrait"
+  ]
+}
