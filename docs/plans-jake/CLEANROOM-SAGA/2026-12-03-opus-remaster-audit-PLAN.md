@@ -2,12 +2,10 @@
 
 > Written by: Claude
 
-> **State:** in progress, 2026-12-03. RA1–RA6 done: the report is
-> `docs/graphics/REMASTER-AUDIT.md`, the page
-> https://claude.ai/artifact/69wnSfkPxpv9hBaWvD8CzZ. Open: RA8 (the technique
-> ledger, Jake's follow-up) and RA7, the
-> redline `docs/graphics/REMASTER-MANUAL-REDLINE.md`, waiting on Jake
-> to pick its items. Ask: A34.
+> **State:** done, 2026-12-03. Report `docs/graphics/REMASTER-AUDIT.md`,
+> page https://claude.ai/artifact/69wnSfkPxpv9hBaWvD8CzZ, technique
+> ledgers and the 92-technique audit in `support/remaster-audit/`. The
+> redline (RA7) moved to the graphics bible plan as GB12. Ask: A34.
 
 Saga: [cleanroom saga](2026-11-26-opus-cleanroom-saga-master-PLAN.md),
 beside the zone review. Surveyed 2026-12-03 against this repo at
@@ -96,8 +94,8 @@ RA4 does not see RA1–RA3's findings until it has written its own.
 | RA4 | Manual, read cold | lane file, all cited | done b30f0587 |
 | RA5 | Result: ZR11 | both deltas in report | done b30f0587 |
 | RA6 | Report and page | doc + page live | done 631185e5 |
-| RA7 | Manual redline | Jake has it | waiting on Jake |
-| RA8 | Technique ledger | doc + page lead | open |
+| RA7 | Manual redline | Jake has it | moved to 2026-12-03-opus-graphics-bible-PLAN.md GB12 |
+| RA8 | Technique ledger | doc + page lead | done 9507f824 |
 
 Outputs go in `support/remaster-audit/` next to this plan.
 
@@ -192,4 +190,4 @@ Outputs go in `support/remaster-audit/` next to this plan.
 
 ## Open decisions for Jake
 
-- Which of the redline's twelve changes go into the manual (RA7).
+- None; the follow-up is the graphics bible plan.
