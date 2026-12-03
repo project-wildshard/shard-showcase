@@ -306,3 +306,8 @@ adventurers with a chat icon, and the outside bar for a camera that
 stays out of walls and a quiet HUD. That is the engine-candidate
 list showing through. Projected lifts run from +0.2 (Cratefall) to
 +0.8 (Sky Reach, Driftwood, Mossgate).
+
+## ZR13: scratch emptied
+
+On Jake's word the whole review scratch went, 11 GB with the
+reviewers' own shots; the fast-media scratch (1.3 GB) went too.
