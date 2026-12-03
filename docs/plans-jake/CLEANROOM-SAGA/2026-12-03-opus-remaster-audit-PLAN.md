@@ -2,10 +2,10 @@
 
 > Written by: Claude
 
-> **State:** held, 2026-12-03: waits on the zone review's ZR11
-> re-reviews of Brasscap (R2) and Cratefall (R3). Jake: *"we should
-> wait for the other agent to do R2 and R3 review"*. RA1–RA4 do not
-> need them and can start on his word. Ask: A34.
+> **State:** in progress, 2026-12-03. Jake: *"all of it approved do
+> it"*. ZR11 landed (Brasscap R2 6.82, Cratefall R3 7.02), so nothing
+> is held. Open: RA1–RA4 (four Opus lanes), then RA5–RA7 (this
+> session). Ask: A34.
 
 Saga: [cleanroom saga](2026-11-26-opus-cleanroom-saga-master-PLAN.md),
 beside the zone review. Surveyed 2026-12-03 against this repo at
@@ -88,13 +88,13 @@ RA4 does not see RA1–RA3's findings until it has written its own.
 
 | Row | Work | Done when | State |
 |---|---|---|---|
-| RA1 | Brasscap run | lane file, all cited | waiting on Jake |
-| RA2 | Cratefall run | lane file, all cited | waiting on Jake |
-| RA3 | Commits, progress | counts by script | waiting on Jake |
-| RA4 | Manual, read cold | lane file, all cited | waiting on Jake |
-| RA5 | Result: ZR11 | both deltas in report | held: ZR11 |
-| RA6 | Report and page | doc + page live | waiting on Jake |
-| RA7 | Manual redline | Jake has it | waiting on Jake |
+| RA1 | Brasscap run | lane file, all cited | open |
+| RA2 | Cratefall run | lane file, all cited | open |
+| RA3 | Commits, progress | counts by script | open |
+| RA4 | Manual, read cold | lane file, all cited | open |
+| RA5 | Result: ZR11 | both deltas in report | open |
+| RA6 | Report and page | doc + page live | open |
+| RA7 | Manual redline | Jake has it | open |
 
 Outputs go in `support/remaster-audit/` next to this plan.
 
@@ -176,5 +176,4 @@ Outputs go in `support/remaster-audit/` next to this plan.
 
 ## Open decisions for Jake
 
-- When ZR11 lands for both rooms: go on all rows. Or earlier: go on
-  RA1–RA4, with RA5 waiting.
+- None until RA7's redline.

@@ -13,3 +13,7 @@
   report is a doc plus a private page.
 - Held: Jake would rather wait for the other agent's R2/R3 re-reviews
   before starting.
+- Later the same day: both re-reviews landed (Brasscap R2 6.82 from
+  6.17, Cratefall R3 7.02 from 7.14; graphics up about a third of a
+  point in each). Jake: "all of it approved do it". Four Opus lanes
+  start on RA1–RA4.
