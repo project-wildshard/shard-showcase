@@ -1,0 +1,39 @@
+{
+  "coordinateSystem": "glTF Y-up, metres; original centered pivots with fitted positions in proof",
+  "assets": [
+    {
+      "filename": "wsc-module-112-alderglass-basin.glb",
+      "bytes": 1453320,
+      "triangles": 40948,
+      "meshes": 3,
+      "min": [
+        -7.400000095367432,
+        -1.0221214294433594,
+        -8.199999809265137
+      ],
+      "max": [
+        7.400000095367432,
+        0.5104703903198242,
+        8.199999809265137
+      ],
+      "sha256": "e374c5d387e4406cdd02749b0cd5f1a6090174646ebae389c9ee3e3bebd0437d"
+    },
+    {
+      "filename": "wsc-prop-171-alderglass-riparian-set.glb",
+      "bytes": 1433168,
+      "triangles": 12520,
+      "meshes": 6,
+      "min": [
+        -0.4384540319442749,
+        -0.04234931245446205,
+        -1.2489506006240845
+      ],
+      "max": [
+        7.365738778114319,
+        3.378059148788452,
+        1.156673789024353
+      ],
+      "sha256": "1f9e1c9a5a88bc551af7ce6d3c8dd6f860d5b3207591bc177d47cb971320685c"
+    }
+  ]
+}
