@@ -7,7 +7,7 @@
 > ledgers and the 92-technique audit in `support/remaster-audit/`. The
 > redline (RA7) moved to the graphics bible plan as GB12. Ask: A34.
 
-Saga: [cleanroom saga](2026-11-26-opus-cleanroom-saga-master-PLAN.md),
+Saga: [cleanroom saga](../../docs/plans-jake/CLEANROOM-SAGA/2026-11-26-opus-cleanroom-saga-master-PLAN.md),
 beside the zone review. Surveyed 2026-12-03 against this repo at
 `7af215a5`, Brasscap at `55cc218`, Cratefall at `f565b75`.
 
@@ -39,12 +39,12 @@ Three questions, kept apart in the report:
 
 Read in this order:
 
-1. [docs/graphics/REMASTER-MANUAL.md](../../graphics/REMASTER-MANUAL.md)
+1. [docs/graphics/REMASTER-MANUAL.md](../../docs/graphics/REMASTER-MANUAL.md)
    (1001 lines, landed `a369236d`, room copies `ad9d168e`, `7af215a5`),
    the skill
-   [.agents/skills/remaster-room/SKILL.md](../../../.agents/skills/remaster-room/SKILL.md)
+   [.agents/skills/remaster-room/SKILL.md](../../.agents/skills/remaster-room/SKILL.md)
    and
-   [docs/graphics/2026-12-02-graphics-audit.md](../../graphics/2026-12-02-graphics-audit.md).
+   [docs/graphics/2026-12-02-graphics-audit.md](../../docs/graphics/2026-12-02-graphics-audit.md).
 2. Each room's brief, `docs/REMASTER.md`, and its handover:
    Brasscap `NEXT.md` (top section "The remaster: what is left"),
    Cratefall `docs/NEXT.md`, `docs/ALIGNMENT-PLAN.md`, `ROUND-2.md`.

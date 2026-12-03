@@ -1,7 +1,7 @@
 # How well did the remaster manual work
 
 > Written by: Claude (Opus), 2026-12-03, from the
-> [remaster audit plan](../../../docs/plans-jake/CLEANROOM-SAGA/2026-12-03-opus-remaster-audit-PLAN.md)
+> [remaster audit plan](../2026-12-03-opus-remaster-audit-PLAN.md)
 > (A34).
 
 > **State:** done, 2026-12-03. The page with the before and after

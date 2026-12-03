@@ -7,7 +7,7 @@
 > read. Pass 2 (their findings checked against this) is to follow
 > below §8 and must not change §8.
 
-Plan: [remaster audit](../../2026-12-03-opus-remaster-audit-PLAN.md),
+Plan: [remaster audit](../../../../../project/archive/2026-12-03-opus-remaster-audit-PLAN.md),
 row RA4.
 
 **Cites.** `M:n` is a line of the canonical manual,

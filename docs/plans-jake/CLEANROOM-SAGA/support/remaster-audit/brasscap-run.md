@@ -1,7 +1,7 @@
 # The Brasscap remaster run, read from its logs
 
 > Written by: Claude (Opus, lane RA1 of the
-> [remaster audit](../../2026-12-03-opus-remaster-audit-PLAN.md)),
+> [remaster audit](../../../../../project/archive/2026-12-03-opus-remaster-audit-PLAN.md)),
 > 2026-12-03.
 
 What one Fable 5.2 coordinator did overnight with the remaster manual

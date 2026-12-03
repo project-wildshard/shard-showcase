@@ -55,3 +55,6 @@
   first real run dropped links between notes inside the room too; it now
   drops only links that leave what the room gets. One ledger file name
   left the bible.
+- Done: every GB row has its SHA; both 12-03 plans (the audit and the
+  bible) archived to project/archive/ with their links repointed; A34
+  done; the saga master points at the bible.
