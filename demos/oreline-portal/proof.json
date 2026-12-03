@@ -1,0 +1,108 @@
+{
+  "scope": "Static E02 yard art study at threshold of archived Copperline scene. No canonical map, vehicle, runtime collision, or working machinery changes.",
+  "source": "91a7c64ecc0a1d11f0ab96692d47fc535de5bbca",
+  "priorLaneHits": 810,
+  "dividerBays": 20,
+  "originalFixtureEnvelopes": 46,
+  "unchangedLaneFloors": 3030,
+  "minimumDeckHeadroom": 5.45364703063965,
+  "overheadSamples": 754,
+  "footingSamples": 100,
+  "motorPadSamples": 81,
+  "drainClearanceSamples": 160,
+  "poses": [
+    [
+      0,
+      -0.051,
+      4.48,
+      0
+    ],
+    [
+      11.24,
+      0.017999999999998486,
+      3.8,
+      0.19
+    ]
+  ],
+  "bounds": [
+    [
+      [
+        -13.84000015258789,
+        -0.05099999821186069,
+        2.8699999856948857
+      ],
+      [
+        13.84000015258789,
+        8.382937072753906,
+        6.090000014305115
+      ]
+    ],
+    [
+      [
+        10.31086541480001,
+        0.020000001724807894,
+        3.0255287504544413
+      ],
+      [
+        12.169134585199991,
+        1.1555000476837143,
+        4.574471249545558
+      ]
+    ]
+  ],
+  "pins": {
+    "../../demos/copperline-yard/scene.mjs": "150bff5022952edab1055a6e885f4ed0b63a37644b4f3e3e6f2cb1a4d2d92b40",
+    "../../demos/copperline-yard/kit.mjs": "74da552abe94edd9b44b2b64825d5f3f18ea097bc0fb8fa32bca3867ceaa16eb",
+    "wsc-prop-053-e02-dock-face.glb": "ba9c879941f7e8f3fd87dd35aa50f2fed934cf50961b85bc7a27d8ee517c32bd",
+    "wsc-prop-054-yard-shed.glb": "fd3f5e9c0964375df9e54cf342fa9707ce2fba4e8d7df763ab258c33c195d291",
+    "wsc-prop-058-shipping-container.glb": "8bd1c2bca075256315a8bf5a76b5da489b3e42fca0def63d06088031695232af",
+    "wsc-prop-046-conifer-tree-far.glb": "43362bfe9c1673367c0065eef2eb88759564a69df379feb2f27dc140e9a699a6",
+    "wsc-prop-009-stacked-pallets.glb": "65c4445da8e7b3faf5f860b3280fb191646fb6951deeb9a950aea9eaa87e2ace",
+    "wsc-prop-020-cable-spool.glb": "f6aee08b1e445990bf6b5334c62966567f59008f8298b9db11bd9ab2fdcb2210"
+  },
+  "assets": [
+    {
+      "filename": "wsc-module-114-oreline-transfer-portal.glb",
+      "bytes": 613272,
+      "triangles": 11078,
+      "meshes": 11,
+      "min": [
+        -13.84000015258789,
+        1.7881393032936899e-9,
+        -1.6100000143051147
+      ],
+      "max": [
+        13.84000015258789,
+        8.433937072753906,
+        1.6100000143051147
+      ],
+      "sha256": "330ed5c82b5ed9459e7d3cea3c28a5925a6889c3e1710357e76e8c2f4efd1fc4"
+    },
+    {
+      "filename": "wsc-prop-173-oreline-retired-drive.glb",
+      "bytes": 234996,
+      "triangles": 5118,
+      "meshes": 10,
+      "min": [
+        -0.8265931010246277,
+        0.002000001724809408,
+        -0.6299999952316284
+      ],
+      "max": [
+        0.8619999885559082,
+        1.1375000476837158,
+        0.6299999952316284
+      ],
+      "sha256": "bc12ea00302f18e55eb99604544522b8506f122b5a5136e37a58f5e13d8aff6c"
+    }
+  ],
+  "reviewViews": [
+    "approach-desktop",
+    "detail-desktop",
+    "wide-desktop",
+    "before-desktop",
+    "approach-portrait",
+    "detail-portrait",
+    "wide-portrait"
+  ]
+}
