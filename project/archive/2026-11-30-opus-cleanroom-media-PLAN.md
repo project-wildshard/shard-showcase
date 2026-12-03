@@ -13,7 +13,7 @@
 
 Saga: [cleanroom saga](../../docs/plans-jake/CLEANROOM-SAGA/2026-11-26-opus-cleanroom-saga-master-PLAN.md),
 phase 1, beside the
-[zone clean rooms plan](../../docs/plans-jake/CLEANROOM-SAGA/2026-11-26-opus-zone-cleanrooms-PLAN.md).
+[zone clean rooms plan](2026-12-03-opus-zone-cleanrooms-PLAN.md).
 Surveyed 2026-11-30, read-only, against the rooms in
 `~/projects/game-demos/`: Cratefall `3afcd88`, Signal Dunes `aa92536`,
 Nalati `d3f733e`, Sky Reach `2b9ea44`, Driftwood `42ac110`, Pine

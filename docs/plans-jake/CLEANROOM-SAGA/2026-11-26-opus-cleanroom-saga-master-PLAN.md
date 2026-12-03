@@ -8,9 +8,9 @@
 > (D30–D39 in `docs/decisions.md`). Where it stands:
 > - phase 0: the showcase cleanroom plan closed 2026-11-30 (A27);
 >   Polish Brasswick, a placeholder draft, takes its place;
-> - phase 1: almost done (Jake, 2026-11-30, A27). Its done-when is now
->   "implemented" (D33). Seven zone rooms play to their final boss, and
->   Brasscap is almost done;
+> - phase 1: done, 2026-12-03 (A33). Its done-when was "implemented"
+>   (D33): all eight zone rooms play to their final boss. Its plan is
+>   archived;
 > - phase 2: the format docs site is live at `format.wildshard.io`
 >   (shard-format `661430f`–`f47ccda`), deployed by hand. Jake,
 >   2026-11-29: *"format site is fine for now"*;
@@ -86,7 +86,7 @@ clean room proved, in the zone's own art direction.
 | Phase | Member plan                            | State             |
 |-------|----------------------------------------|-------------------|
 | 0     | Polish Brasswick                       | draft             |
-| 1     | Implement eight zone clean rooms       | almost done       |
+| 1     | Implement eight zone clean rooms       | done, archived    |
 | 2     | Shard format docs site and artifacts   | in progress       |
 | 3     | Upload: the moved meta plans, then one | moved, parked     |
 |       | plan per piece                         |                   |
@@ -98,8 +98,9 @@ clean room proved, in the zone's own art direction.
   plan, closed 2026-11-30 (A27) and archived at
   [project/archive/](../../../project/archive/2026-11-26-opus-showcase-cleanroom-PLAN.md).
 - **Phase 1:**
-  [2026-11-26-opus-zone-cleanrooms-PLAN.md](2026-11-26-opus-zone-cleanrooms-PLAN.md).
-  Starter packs, then each zone's one-shot, built to V1. Beside it,
+  [2026-12-03-opus-zone-cleanrooms-PLAN.md](../../../project/archive/2026-12-03-opus-zone-cleanrooms-PLAN.md)
+  (done, archived 2026-12-03, A33). Starter packs, then each zone's
+  one-shot, built to V1. Beside it,
   [2026-11-30-opus-cleanroom-media-PLAN.md](../../../project/archive/2026-11-30-opus-cleanroom-media-PLAN.md):
   a Cratefall-sized `docs/media/` package in each room (done, archived
   2026-12-01). Its follow-up,
@@ -114,7 +115,8 @@ clean room proved, in the zone's own art direction.
   clean rooms (A28).
 - **Phase 2:** the docs site lives in the shard-format repo, under its
   own commits (D37). Explainer artifacts for Jake are published from
-  this saga. Plan row: ZC-F in the phase 1 plan tracks the link back.
+  this saga. The site is linked above; no explainer artifact was made
+  (ZC-F's half, dropped 2026-12-03, A33).
 - **Phase 3:** the five meta plans moved in (D38). How mechanics get
   in, a host each or primitives, is decided after phase 2:
   - [PROTOTYPE-TO-MMO](2026-11-22-fable-prototype-to-mmo-PLAN.md):

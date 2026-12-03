@@ -2,15 +2,16 @@
 
 > Written by: Claude
 
-> **State:** in progress, almost done, 2026-12-01. Jake (A27): this
-> plan is *"implement zone cleanroom"*. All eight zone rooms are
-> implemented: each plays from level 1 to its final boss, Brasscap
-> last (ZC5 closed 2026-12-01). With Cratefall that makes nine. Open:
-> ZC-F, half done. The real-phone playthrough, the audit and the
-> golden frames are no longer this plan's done-when (D33, amended
-> 11-30). Ask: A19, A27.
+> **State:** done, 2026-12-03, archived on Jake's word (A33: *"Do
+> you think zone cleanroom is done ?"*, then *"Yes, archive"*). All
+> eight zone rooms are implemented: each plays from level 1 to its
+> final boss, Brasscap last (ZC5, 2026-12-01); with Cratefall that
+> makes nine. ZC-F's site half landed (`format.wildshard.io` is
+> named in the master plan); its explainer-artifact half is dropped.
+> The `support/` paths below are under
+> `docs/plans-jake/CLEANROOM-SAGA/`. Ask: A19, A27, A33.
 
-Saga: [cleanroom saga](2026-11-26-opus-cleanroom-saga-master-PLAN.md),
+Saga: [cleanroom saga](../../docs/plans-jake/CLEANROOM-SAGA/2026-11-26-opus-cleanroom-saga-master-PLAN.md),
 phase 1. Rules: D31–D36 in `docs/decisions.md`. Research §5 lists
 each zone's sources.
 
@@ -31,7 +32,7 @@ cleanrooms + the art refresh of brashwick"*.
 | ZC2 | **One shared brief.** No concept images (D40). All eight `README.md` files are the same brief, `support/zones/BRIEF.md`, under a `# <zone name>` title, stamped by `support/zones/stamp-briefs.py` (`--check` says if any drifted). Anything zone-specific lives in `ZONE-DESCRIPTION.md`: the brief says "the main quest's final boss" and points its art bullet at the description's Look section. Jake, 2026-11-26: *"make the README.md the same in all 8 repos ( minus the title line )"*. |  | done (no sha recorded) |
 | ZC4 | **Signal Dunes one-shot (pilot).** Jake runs Fable in the folder. | it is implemented (D33, amended 11-30): the room's own `NEXT.md` says it plays from level 1 to the main boss the description names, and a bot has shown it. | done (no sha recorded) |
 | ZC5 | **The other seven.** Same done-when as ZC4, for each of Nalati, Sky Reach, Driftwood, Pine Hollow, Nine Dragon, Mossgate and Brasscap. | Brasscap's `NEXT.md` says it plays to its final boss. **Done** 2026-12-01: Brasscap's `NEXT.md` (`61b5ae6`) plays from level 1 to the Silver Queen at level 20, its media landed (`6bb9a5f`) and its zone review scored it 6.17. | done 6bb9a5f |
-| ZC-F | **Phase 2 link.** The shard-format docs site at `format.wildshard.io` and the explainer artifacts are linked from the master plan. | both URLs resolve. Half done, 2026-11-30: the site answers 200 and the master plan's State names it. No explainer artifact is linked yet. | open |
+| ZC-F | **Phase 2 link.** The shard-format docs site at `format.wildshard.io` and the explainer artifacts are linked from the master plan. | both URLs resolve. Half done, 2026-11-30: the site answers 200 and the master plan's State names it. No explainer artifact is linked yet. | done (site); explainer half dropped (A33, 2026-12-03) |
 
 ### ZC1 Starter packs for all eight
 
@@ -99,7 +100,7 @@ on GitHub.
 - **Owns:** `support/zones/` here and the eight game-demos folders,
   until Jake takes each one over for its Fable run.
 - **Media packages** ([CM
-  plan](../../../project/archive/2026-11-30-opus-cleanroom-media-PLAN.md))
+  plan](2026-11-30-opus-cleanroom-media-PLAN.md))
   add `tools/media/` and `docs/media/` to each room while it is idle. A
   room's `golden/` from there counts toward ZC4/ZC5 only once Jake has
   called that build done.
