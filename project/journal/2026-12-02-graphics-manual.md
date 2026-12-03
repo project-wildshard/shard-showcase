@@ -11,3 +11,10 @@
 - Three small edits for the new home: the D40 cite is now a local link,
   `look-loop` is no longer "the meta" skill, and the State lines say
   where the docs came from.
+- Room copies. Jake: give Brasscap and the showcase clean room
+  (Cratefall) the skill and the manual. A room session can't see this
+  repo, so `docs/graphics/room/room-copy.mjs` writes three files into a
+  room: its starting point (`rooms/<room>.md`, under 400 words), a
+  stand-alone manual (links to the audit and notes become plain text,
+  the State line says where they are) and a room edition of the skill.
+  One source here; rooms never edit their copy.
