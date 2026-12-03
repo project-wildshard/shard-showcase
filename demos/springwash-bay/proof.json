@@ -1,0 +1,149 @@
+{
+  "scope": "Static world-art washbay beside W10b with five pinned original course cues. Surroundings and washbay are review staging, not native mount, navigation, timing or water simulation.",
+  "origin": [
+    -80,
+    0,
+    -148
+  ],
+  "laneWidth": 12,
+  "timingBoard": [
+    0,
+    0,
+    11
+  ],
+  "firstRing": [
+    -25,
+    0.69791,
+    0
+  ],
+  "secondStagedRing": [
+    -65,
+    0.69791,
+    0
+  ],
+  "laneFloor": 980,
+  "laneSweeps": 413,
+  "boardLines": 9,
+  "archivedSight": 3,
+  "approachWalk": 160,
+  "sources": [
+    "project/layouts/w10b-riding-start-cues.json",
+    "project/layouts/w10b-riding-course-study.json"
+  ],
+  "placements": [
+    {
+      "name": "Springwash canopy · open front, slate slopes and low splashwall",
+      "local": [
+        7.25,
+        0.09,
+        13.25
+      ],
+      "bounds": [
+        [
+          3.724132537841797,
+          0.014305565655231472,
+          11.125
+        ],
+        [
+          10.776422262191772,
+          3.6789999866485594,
+          15.375
+        ]
+      ]
+    },
+    {
+      "name": "Springwash trough · coursed stone, copper spout and shallow water",
+      "local": [
+        7.7,
+        0.19,
+        14
+      ],
+      "bounds": [
+        [
+          5.732432436943054,
+          0.1599920117855072,
+          13.350000023841858
+        ],
+        [
+          9.68011016845703,
+          1.3405786180496215,
+          14.650000035762787
+        ]
+      ]
+    },
+    {
+      "name": "Fitted review apron · pitched slabs and runoff edge",
+      "local": [
+        7.2,
+        0.002,
+        9.88
+      ],
+      "bounds": [
+        [
+          5.559102249145508,
+          -0.06214191424846649,
+          8.271354560852052
+        ],
+        [
+          8.838140320777892,
+          0.09300377559661865,
+          11.486730699539185
+        ]
+      ]
+    }
+  ],
+  "pins": {
+    "../../project/w10b-first-ring-ahead.glb": "09433657315b4ea83550751d8769db15273a3be037ecd8e7fa3e1f71b3fdfd5a",
+    "../../project/w10b-riding-lap-board.glb": "7ecf9a3fb54edc8102e70cc31b8a9dd0a29b258ad1b7f6179f2f9d42c102b1ea",
+    "../../project/wsc-module-010-riding-start-gantry.glb": "784738b070cdf0d5b400355249d0b3f12697369064274433857b9793b5786774",
+    "../../project/wsc-prop-012-deciduous-tree-far.glb": "33f381e232b215c9fa21e81ceb020212f092b8ca669b2fe76d9f1627a910ada9",
+    "../../project/wsc-prop-042-riding-timer-display.glb": "d2cb7dd20b0ece91c20c08bf2ac735a0400ac7fffc985a479181e3f65accd5f9",
+    "../../project/wsc-prop-043-riding-ring.glb": "55b6d449492bcdff75631b7c55e8b6a8211986552dd050e37c4a147758668813",
+    "../../project/wsc-prop-046-conifer-tree-far.glb": "43362bfe9c1673367c0065eef2eb88759564a69df379feb2f27dc140e9a699a6"
+  },
+  "assets": [
+    {
+      "filename": "wsc-module-111-springwash-canopy.glb",
+      "bytes": 1384564,
+      "triangles": 20628,
+      "meshes": 3,
+      "min": [
+        -3.525867462158203,
+        -0.07569443434476852,
+        -2.125
+      ],
+      "max": [
+        3.5264222621917725,
+        3.5889999866485596,
+        2.125
+      ],
+      "sha256": "df3344329341e74766d7dcfd970919a503e8f47847181b561a460633d91bcd77"
+    },
+    {
+      "filename": "wsc-prop-170-springwash-trough.glb",
+      "bytes": 763456,
+      "triangles": 12836,
+      "meshes": 4,
+      "min": [
+        -1.9675675630569458,
+        -0.030007988214492798,
+        -0.6499999761581421
+      ],
+      "max": [
+        1.9801101684570312,
+        1.1505786180496216,
+        0.6500000357627869
+      ],
+      "sha256": "a9f78f516b85e8ee4a84f3fc4a8ccd9ad435a48cde1a602fdc158c131d103980"
+    }
+  ],
+  "reviewViews": [
+    "approach-desktop",
+    "detail-desktop",
+    "wide-desktop",
+    "before-desktop",
+    "approach-portrait",
+    "detail-portrait",
+    "wide-portrait"
+  ]
+}
