@@ -1,0 +1,49 @@
+{
+  "coordinateSystem": "glTF Y-up, metres; original centered pivots with fitted positions in proof",
+  "assets": [
+    {
+      "filename": "wsc-module-103-selvedge-ash-drape-display.glb",
+      "bytes": 515592,
+      "triangles": 14976,
+      "meshes": 8,
+      "min": [
+        -1.3249999284744263,
+        0,
+        -0.28999999165534973
+      ],
+      "max": [
+        1.3249999284744263,
+        2.2269999980926514,
+        0.28999999165534973
+      ],
+      "size": [
+        2.6499998569488525,
+        2.2269999980926514,
+        0.5799999833106995
+      ],
+      "sha256": "8eafe8037b6cbcfa9812769c87e06377755656cd39cd62e60fbcb12901ec12f4"
+    },
+    {
+      "filename": "wsc-prop-162-selvedge-textile-handcart.glb",
+      "bytes": 708616,
+      "triangles": 23020,
+      "meshes": 14,
+      "min": [
+        -0.7699999809265137,
+        0.0010000169277191162,
+        -0.9760000109672546
+      ],
+      "max": [
+        0.7699999809265137,
+        1.003000020980835,
+        0.6549999713897705
+      ],
+      "size": [
+        1.5399999618530273,
+        1.0020000040531158,
+        1.6309999823570251
+      ],
+      "sha256": "187a79d3b17170634f6bc325f650e2aeee3e74f7829aa1990d3b144ff27e715b"
+    }
+  ]
+}
