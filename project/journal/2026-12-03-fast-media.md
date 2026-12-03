@@ -23,3 +23,10 @@ section, and clips that go black, freeze or carry the wrong poster.
 Every planted fault was caught on Nalati and Sky Reach, with no hard
 false flag on either clean library. It runs in about 7 s and draws
 one contact sheet per section, so the agent reads sheets, not takes.
+
+## FM9: Cratefall on the kit
+
+Cratefall's pre-kit tooling is gone; it has an adapter and the same
+shot lists in the kit's format, and its trailer runs on the kit too.
+Static takes match the old ones; live fights and the intro don't even
+repeat with the old tool, so take-match checks must use static shots.
