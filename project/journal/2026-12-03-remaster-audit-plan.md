@@ -17,3 +17,11 @@
   6.17, Cratefall R3 7.02 from 7.14; graphics up about a third of a
   point in each). Jake: "all of it approved do it". Four Opus lanes
   start on RA1–RA4.
+- The four lanes are in. RA1 (Brasscap) and RA2 (Cratefall) read the
+  session logs; RA3 sorted 471 commits and measured the manual's
+  finish line by script (`progress.py`); RA4 read the manual cold and
+  wrote five predictions before seeing any of it. Lane counts
+  corrected the plan: 37 and 11 subagents (the rest of the files are
+  metadata), 50 Codex sessions in Brasscap. My first quick reading
+  of the reviews said graphics rose in both rooms; Cratefall's stayed
+  at 7.17 (`result.md`).
