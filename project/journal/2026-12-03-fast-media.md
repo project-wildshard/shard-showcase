@@ -30,3 +30,15 @@ Cratefall's pre-kit tooling is gone; it has an adapter and the same
 shot lists in the kit's format, and its trailer runs on the kit too.
 Static takes match the old ones; live fights and the intro don't even
 repeat with the old tool, so take-match checks must use static shots.
+
+## FM1-FM3, FM5: the pool
+
+A whole Nalati library in 5.5 minutes from one command, where the old
+kit took an hour for the stills alone. Half of that hour was a stall
+nobody had named: agent-browser closes a browser after five minutes
+without a CLI call, and the shooter only speaks CDP, so every few
+dozen shots the browser died and the shooter polled a dead page for
+five minutes. A ping a minute fixed it. Eight workers is the default:
+twelve is a little faster but saturates the Mac and the takes drift.
+Caching barely mattered; staging at 60 Hz is the floor, and stepping
+frames off the animation clock (FM10) is the next big cut.

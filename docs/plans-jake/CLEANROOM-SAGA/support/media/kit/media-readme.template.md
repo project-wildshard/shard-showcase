@@ -91,11 +91,11 @@ ln -s "$PWD/node_modules" "$TMPDIR/media-build/node_modules"
 node tools/media/serve.mjs --dir "$TMPDIR/media-build/dist" \
   --out "$TMPDIR/media-frames" --port 5211 &
 
-# 2. shoot (one agent-browser session, closed at the end)
+# 2. shoot (--workers N browsers, default 8, closed at the end)
 node tools/media/shoot.mjs list            # every id
 node tools/media/shoot.mjs zone/ hud/bag   # sections and/or ids
 node tools/media/shoot.mjs --view d zone/  # one view of a section
-node tools/media/shoot.mjs all             # everything
+node tools/media/shoot.mjs all             # everything, trailer cut too
 
 # 3. captions: edit shots.js / clips.js after looking, then
 node tools/media/readme.mjs
