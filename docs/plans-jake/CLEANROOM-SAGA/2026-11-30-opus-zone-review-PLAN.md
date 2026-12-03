@@ -2,18 +2,20 @@
 
 > Written by: Claude
 
-> **State:** in progress, 2026-12-01. Jake approved the plan
+> **State:** in progress, 2026-12-03. Jake approved the plan
 > (*"Approved"*), said go on the reviews (*"Go and run zone review for
 > all the zones. I want to see the artifact board the heatmap upon
 > completion"*), then on the roll-out (question tool, 2026-12-01:
-> ZR6 and ZR7, then ZR8). Done: ZR1–ZR8 and ZR10, and ZR12's review
-> and brief (Brasscap). The board
-> (https://claude.ai/artifact/AVcxtEdv2KaU95gMEZ8VYD) holds 13 zones,
-> the catalogue and all nine briefs. Cratefall's review is in its room
-> (`docs/REVIEW-R1.md`, `7b216f4`). Open: ZR11 after each Fable run (Jake
-> runs the rooms from the mini, Nalati first; every room's review and
-> short brief are on its origin main since 2026-12-02), then ZR13.
-> Ask: A28.
+> ZR6 and ZR7, then ZR8). Done: ZR1–ZR10 and ZR12. 2026-12-03, Jake:
+> Brasscap and the showcase room (Cratefall) finished their remasters,
+> so ZR11 re-reviews them first. Brasscap R2 is merged at 6.82
+> (`55cc218`); Cratefall's media is being re-shot at `f565b75`, then
+> its R3 triple runs. Then, on his word, ZR14 (the catalogue from each
+> room's latest review), ZR15 (their new briefs) and ZR16 (all seven
+> other R1 briefs redone against it, a full triple each). The board is
+> now https://claude.ai/artifact/Ck2ZtXLyRhUrKh2rXGvotG (15 rows; the
+> old link was published from another account and can't be updated
+> from this one). Open: ZR11, ZR13–ZR16. Ask: A28.
 
 Saga: [cleanroom saga](2026-11-26-opus-cleanroom-saga-master-PLAN.md),
 beside phase 1. Surveyed 2026-11-30 against this repo at `c2d1d85`.
@@ -125,9 +127,12 @@ merged `REVIEW.md`; briefs as `support/zone-review/briefs/<room>-r1/`
 | ZR7 | **The strengths catalogue.** The Opus coordinator rolls the 12 reviews up into `support/zone-review/CATALOGUE.md`: per criterion, the best zone and why; "no room does this well" with the outside bar from Jake's references where none is good; and an "engine candidate" tag on techniques the engine should own one day. | every criterion has an entry. **Done** 2026-12-01: [CATALOGUE.md](support/zone-review/CATALOGUE.md), all 56, and on the board in every cell's panel (`board/catalogue.json`). No zone reaches 7 on W9, W10, M7, A7, U3 or P4; those point to an outside bar. Rebuilt by `board/build.py` then `board/rollup.py`. | done 2026-12-01 |
 | ZR8 | **Round-1 briefs.** One per clean room, by a triple: an Opus and a Codex brief written blind from the room's merged review and the catalogue, merged by a third Opus into `support/zone-review/briefs/<room>-r1/BRIEF.md`: a fix-first list (P scored 0–2, broken mechanics), then the five borrows that most lift its weakest categories toward 7. Content borrows the shape and amount, never the content. Words and media only, no code paths. | all eight exist. **Done** 2026-12-01, nine with Brasscap: `support/zone-review/briefs/<room>-r1/` (`opus.md`, `codex.md`, `BRIEF.md`), written to [BRIEF-WRITER.md](support/zone-review/BRIEF-WRITER.md) and merged to [BRIEF-MERGER.md](support/zone-review/BRIEF-MERGER.md). Each borrow has a standalone Build part and a Source part that `board/room_copy.py` strips for the room. Projected: Cratefall 7.44 (every category 7 or more), Nalati 6.83, Brasscap 6.72, Nine Dragon 6.57, Driftwood 6.56, Sky Reach 6.55, Mossgate 6.50, Signal Dunes 6.48, Pine Hollow 6.16. | done 2026-12-01 |
 | ZR9 | **Drop into the rooms.** Each clean room gets its review and its brief, uncommitted, as `REVIEW-R1.md` and `BORROW-R1.md`. | all eight rooms hold both and nothing in them is committed by an agent. Jake changed this for Cratefall (2026-12-01, *"drop the review report ... in the ... repo and push that"*): its review went in as `docs/REVIEW-R1.md`, committed and pushed (`7b216f4`), scrubbed to the standalone rule (no evidence key, decision ids or calibration section pointing back here). 2026-12-02: Jake found the long briefs "ridiculously huge" and asked for at most 400 words for a Fable 5.2 builder. Each room now gets `briefs/<room>-r1/ROOM.md` as `docs/BORROW-R1.md` and a scrubbed review (`board/review_copy.py`) as `docs/REVIEW-R1.md`, both uncommitted in the MacBook checkouts of the eight rooms other than Cratefall. Cratefall moved 382 commits past its review, so it gets a round-2 review (`cleanroom-cratefall-r2/`, at `5b8326f`) first. **Done** 2026-12-02, changed again by Jake (*"ok all borrow and review must be committed and pushed"*, so the mac mini sees them): each room's two files are one pathspec commit on its origin main (Pine Hollow `8bf41dd`, Mossgate `874c8b5`, Driftwood `95453a3`, Sky Reach `d50f8a3`, Signal Dunes `4963f2d`, Nine Dragon `e086975`, Nalati `4f917d9`, Brasscap `662149c`, Cratefall R2 `ca38f48`). | done 7b216f4 |
-| ZR10 | **The board.** One artifact: a 12-zone by 56-criteria heatmap, each cell opening its strength, weakness and evidence; the catalogue; links to the briefs. | it is published and linked from this plan. **Done** 2026-12-01: https://claude.ai/artifact/AVcxtEdv2KaU95gMEZ8VYD, 13 zones, the catalogue in every cell and each room's brief in its zone panel. | done 2026-12-01 |
-| ZR11 | **Re-review after each Fable run.** Jake runs the rooms weakest first. When a room's run ends, a new triple re-reviews all 56 criteria at the new SHA, and the board is re-published. | every room has a round-1 re-review. | open |
+| ZR10 | **The board.** One artifact: a 12-zone by 56-criteria heatmap, each cell opening its strength, weakness and evidence; the catalogue; links to the briefs. | it is published and linked from this plan. **Done** 2026-12-01: https://claude.ai/artifact/AVcxtEdv2KaU95gMEZ8VYD (from 2026-12-03, https://claude.ai/artifact/Ck2ZtXLyRhUrKh2rXGvotG), 13 zones, the catalogue in every cell and each room's brief in its zone panel. | done 2026-12-01 |
+| ZR11 | **Re-review after each Fable run.** Jake runs the rooms weakest first. When a room's run ends, a new triple re-reviews all 56 criteria at the new SHA, and the board is re-published. 2026-12-03: Brasscap R2 at `55cc218` merged 6.82 (Opus 6.52, Codex 7.17; R1 6.17), on the board. Cratefall R3 waits on its media re-shoot (its `docs/media/` was 50–100 game commits stale; Jake: *"Yes, recapture first"*), then runs at the pushed SHA. | every room has a round-1 re-review. | open |
 | ZR12 | **Brasscap.** Reviewed, briefed (each by a triple) and dropped the same way when its `NEXT.md` says it plays to its boss. | it has a review, a brief and a place on the board. Review and board done 2026-12-01 (`0bd6c91f`, 6.17), and its brief with ZR8; it drops into its room with the others at ZR9. **Done** 2026-12-02 (`662149c` in its room). | done 0bd6c91f |
+| ZR14 | **The catalogue from each room's latest review.** `board/rollup.py` counts one review per zone, the newest round (Brasscap R2, Cratefall R3), and `CATALOGUE.md` and `board/catalogue.json` are rebuilt. The board keeps every round as its own row. Jake, 2026-12-03: the follows *"should reflect the state of the 9 clean rooms"*. | the catalogue names no superseded review as a source, and the board is re-published. | open |
+| ZR15 | **Brasscap R2 and Cratefall R3 briefs.** A triple each (ZR8's way) from the room's new review and ZR14's catalogue, plus the short `ROOM.md`; each room gets `docs/REVIEW-R<n>.md` and `docs/BORROW-R<n>.md` as one pathspec commit pushed to its main (ZR9's way). Waits on both reviews. | both rooms hold both files on origin main, and the board shows the briefs. | open |
+| ZR16 | **Redo the seven other R1 briefs.** Their reviews still hold (no game change since), but their borrows lean on the old Cratefall (4–12 mentions each) and Brasscap (0–3). A full triple per room against ZR14's catalogue (Jake, question tool 2026-12-03: *"Full redo for all 7"*); `BORROW-R1.md` replaced in each room by a pushed pathspec commit. At most 5 Codex and 5 Opus at once. | all seven rooms' `BORROW-R1.md` on origin main come from the new catalogue. | open |
 | ZR13 | **Empty the scratch.** `tmp/zone-review/` (8.3 GB on 2026-12-02) holds the captures the reviews cite as `O/` and `C/`. After ZR11's last re-review, delete the reviewers' folders, keeping only what a committed review still cites. | `tmp/zone-review/` is gone or under 1 GB and its `.keep` is removed. | open |
 
 Later rounds (round 2 on toward best-in-class) start only on Jake's

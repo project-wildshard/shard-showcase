@@ -241,3 +241,23 @@ then; the R2 review stays as is.
 Exit: ticked ZR9 and ZR12, and added ZR13 for the 8.3 GB of review
 scratch, kept with a .keep until the re-reviews are done because the
 reviews cite it. What's left is Jake's Fable runs and ZR11 after each.
+
+## Brasscap round 2
+
+Jake said Brasscap and the showcase room finished their remasters, so
+both get a fresh triple. Brasscap's media had been re-shot on the
+remastered look, so its review went straight on at `55cc218`: Opus
+6.52, Codex 7.17, merged 6.82 with no disagreement of 3 or more (R1
+was 6.17). The camera inside tents and porches, fence snags and an
+11-to-13-button phone layout are what hold it back; the Longrope and
+the Silver Queen on the train are what lift it. The lock file had
+moved past the room's installed node_modules, so every lane ran
+`npm ci` in its scratch copy instead of linking.
+
+Cratefall's media was 50 to 100 game commits stale, so a media lane
+is re-shooting it before its R3 review. The briefs wait on both: Jake
+wants them, and a full redo of the other seven rooms' R1 briefs, to
+borrow from a catalogue rebuilt from each room's latest review.
+
+The old board link belongs to another account and can't be updated
+from here, so the board is republished as a new artifact.
