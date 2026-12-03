@@ -8,3 +8,7 @@
   two rooms; process on one page; a starting note per room; the old
   manual, redline and notes archived.
 - The audit plan is done; its redline row moved to this plan (GB12).
+- Jake's picks: keep `reference/` as cited sources, no code for
+  untried techniques, the read receipt as a written rule. GB1 landed:
+  the bible's skeleton, ten laws each from the rooms' evidence, the
+  entry template, the index.

@@ -2,8 +2,9 @@
 
 > Written by: Claude
 
-> **State:** ready for review, 2026-12-03. Ask: A34 (follow-up of the
-> remaster audit).
+> **State:** in progress, 2026-12-03. Jake: "Go" (question tool), with
+> his picks below. Open: GB1–GB15, this session, in order. Ask: A34
+> (follow-up of the remaster audit).
 
 Saga: [cleanroom saga](2026-11-26-opus-cleanroom-saga-master-PLAN.md).
 Surveyed 2026-12-03 against this repo at `9507f824`, Brasscap at
@@ -61,7 +62,7 @@ graphics doc an agent needs:
    - the look it buys, in one line;
    - the three.js 0.187 API (`WebGPURenderer` and its WebGL2 path);
    - **code**: TypeScript/TSL that compiles, taken from a room when
-     proven, marked *sketch* when not;
+     proven; none for untried techniques (Jake's pick);
    - the values that make it look right;
    - cost on desktop and phone (measured, or marked estimate);
    - **status**: worked / failed / untried in our rooms, with the
@@ -76,7 +77,7 @@ graphics doc an agent needs:
 
 | Row | Work | Done when | State |
 |---|---|---|---|
-| GB1 | Skeleton, laws, index | file + template | open |
+| GB1 | Skeleton, laws, index | file + template | done (this commit) |
 | GB2 | Render base, budget | section + code | open |
 | GB3 | Light | section + code | open |
 | GB4 | Atmosphere and sky | section + code | open |
@@ -161,11 +162,15 @@ graphics doc an agent needs:
 - AGENTS.md agent section: none.
 - Saga master: one line pointing here.
 
+## Jake's picks (question tool, 2026-12-03)
+
+- `reference/` stays, as sources the bible cites; it is not archived.
+  GB14 archives only the manual and the redline.
+- Untried techniques get no code until a room proves them: API, rung
+  and cost only. GB13 compiles the proven code.
+- Reading is a written rule in the skill and the bible (the read
+  receipt in `LOOK.md`), not a git hook.
+
 ## Open decisions for Jake
 
-- Archive `reference/` once its rungs are in the bible, or keep it as
-  sources the bible cites?
-- Untried techniques: give each a *sketch* that compiles, or list them
-  without code until a room proves them?
-- Read receipts: a written rule in the skill only, or a check script
-  the room copy installs as a git hook?
+- None now.
