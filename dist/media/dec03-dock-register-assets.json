@@ -1,0 +1,41 @@
+{
+  "coordinateSystem": "glTF Y-up, metres; original centered pivots with fitted positions in proof",
+  "assets": [
+    {
+      "filename": "wsc-module-108-c1-louvered-exhaust.glb",
+      "triangles": 3904,
+      "meshes": 44,
+      "textureFaces": 0,
+      "min": [
+        -0.503000020980835,
+        -0.503000020980835,
+        -0.025500000074505806
+      ],
+      "max": [
+        0.503000020980835,
+        0.5451900108494535,
+        0.4414534282122804
+      ],
+      "bytes": 158716,
+      "sha256": "a0e3d777cf8ba0d2b153307409c875752b3bd7cd1ab54a8e170520b0f3b556d1"
+    },
+    {
+      "filename": "wsc-prop-167-c1-enamel-dock-register.glb",
+      "triangles": 1860,
+      "meshes": 34,
+      "textureFaces": 2,
+      "min": [
+        -1.183000001013279,
+        -0.6354999971389771,
+        -0.08299999970197677
+      ],
+      "max": [
+        3.533000001013279,
+        0.2529999911785126,
+        0.1279999996125698
+      ],
+      "bytes": 263224,
+      "sha256": "3c7a6b701ff96bd0fcd210378713d62171ee8bffabcf2f0cb9ea138892dc8090"
+    }
+  ]
+}
