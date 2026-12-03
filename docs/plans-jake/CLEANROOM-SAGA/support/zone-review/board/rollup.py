@@ -2,12 +2,29 @@
 
 Hand-written parts (TAKES, OUTSIDE, ENGINE) live in rollup_hand.py. Run after build.py.
 """
-import json, pathlib, sys
+import json, pathlib, re, sys
 sys.path.insert(0, str(pathlib.Path(__file__).parent))
 from rollup_hand import TAKES, OUTSIDE, ENGINE, CAT_NOTES
 
 ZR = pathlib.Path('/Users/raynos/projects/games/wildshard/shard-showcase/docs/plans-jake/CLEANROOM-SAGA/support/zone-review')
 d = json.loads((ZR / 'board/data.json').read_text())
+
+
+def base(folder):
+    """'cleanroom-cratefall-r3' -> ('cleanroom-cratefall', 3); no suffix is round 1."""
+    m = re.match(r'^(.*?)(?:-r(\d+))?$', folder)
+    return m.group(1), int(m.group(2) or 1)
+
+
+# ZR14: the catalogue and pairs count one review per zone, its newest round;
+# the board keeps every round as its own row
+_latest = {}
+for _z in d['zones']:
+    _b, _r = base(_z['folder'])
+    if _b not in _latest or _r > base(_latest[_b]['folder'])[1]:
+        _latest[_b] = _z
+SUPERSEDED = sorted(z['folder'] for z in d['zones'] if _latest[base(z['folder'])[0]] is not z)
+d['zones'] = list(_latest.values())
 Z = {z['folder']: z for z in d['zones']}
 NAME = {'cratefall': 'Cratefall', 'nalati': 'Nalati', 'nine-dragon': 'Nine Dragon',
         'signal-dunes': 'Signal Dunes', 'sky-reach': 'Sky Reach', 'driftwood': 'Driftwood',
@@ -15,8 +32,9 @@ NAME = {'cratefall': 'Cratefall', 'nalati': 'Nalati', 'nine-dragon': 'Nine Drago
 
 
 def label(folder):
-    side, slug = folder.split('-', 1)
-    n = NAME[slug]
+    b, r = base(folder)
+    side, slug = b.split('-', 1)
+    n = NAME[slug] + (f' R{r}' if r > 1 else '')
     if slug in ('nalati', 'nine-dragon', 'driftwood', 'pine-hollow'):
         return n + (' (engine)' if side == 'wildshard' else ' (clean room)')
     return n
@@ -109,10 +127,12 @@ order = sorted(Z.values(), key=lambda z: -cat_scores(z)['all'])
 L = ['# The strengths catalogue', '', HEAD.rstrip(), '',
      'ZR7 of the [zone review plan](../../2026-11-30-opus-zone-review-PLAN.md):',
      'for each of the 56 criteria, the zone that does it best and why, from',
-     'the 13 merged reviews (2026-12-01). The round-1 briefs (ZR8) borrow',
-     'from here. Borrow the shape and the amount, never the content: a',
-     'room takes how Cratefall paces its happenings, not its supply drop.', '',
-     '- **Best** is the highest merged score across all 13 zones; ties are',
+     f'the newest merged review of each of the {len(d["zones"])} zones (rebuilt by ZR14;',
+     'superseded rounds left out: ' + ', '.join(SUPERSEDED) + ').',
+     'The briefs borrow from here. Borrow the shape and the amount, never',
+     'the content: a room takes how Cratefall paces its happenings, not its',
+     'supply drop.', '',
+     f'- **Best** is the highest merged score across all {len(d["zones"])} zones; ties are',
      '  listed, and the "why" quotes the merged review of the first one or two',
      '  (ordered by the two reviewers\' raw scores).',
      '- **No room does this well** marks a criterion where no zone reaches 7.',

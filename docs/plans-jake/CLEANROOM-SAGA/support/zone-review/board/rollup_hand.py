@@ -31,30 +31,44 @@ HUD is quieter (U3). The clean room's brief should borrow that light.''',
 
 CAT_NOTES = {
     'G': '''Graphics is the strongest category: every clean room is at 5.7 or
-more, and Cratefall leads at 7.7. Brasscap and Cratefall share the best
-look (G1). The weak rows are composition from the road (G4) and detail
-(G2), where most rooms sit at 5 or 6.''',
-    'W': '''Content is plentiful: Nalati (7.1) and Cratefall (7.4) clear 7,
-and four more rooms are at 6.9. What is short is pacing and building:
-no room reaches 7 on density (W9) or on paths and edges (W10).''',
-    'M': '''Only Cratefall clears 7. The shared gaps are fair fights (M7: no
-room above 6; camps pull 3 to 9 attackers) and feeling alive (M1: only
-Cratefall above 5, because most rooms have no chat and no other
-adventurers).''',
-    'A': '''No zone reaches 7; Cratefall is closest at 6.9. Enemy models
-are the strong row (A4, Cratefall 8). NPC animation is the weakest row
-in the whole rubric (A7: best 6), and Pine Hollow's clean room is the
-low point (4.2).''',
-    'U': '''No clean room reaches 7; Cratefall is highest at 6.8. Two rows
-pull every room down: loading screens (U2: five clean rooms have none)
-and a HUD that is never quiet (U3: best 5 anywhere). The screens
-themselves (map, quest log, character) are mostly fine.''',
-    'P': '''No zone reaches 7; Cratefall leads at 6.5. Physics and camera
-collision (P4) are the common fault, and frame rate (P6) waits on a
-real phone.''',
+more, and Cratefall R3 (7.2) and Brasscap R2 (7.0) clear 7. Cratefall
+alone has the best look (G1, 8). Composition from the road (G4) is now
+the weak row: no zone reaches 7 (best 6), because both remastered rooms
+put the camera inside the scenery and show seams up close.''',
+    'W': '''Content is plentiful: Cratefall R3 and Brasscap R2 (both 7.4)
+and Nalati (7.1) clear 7. The two remastered rooms are the first to
+reach 7 on density (W9); paths and edges (W10) still top out at 6.''',
+    'M': '''Only Cratefall R3 clears 7 (7.2); Brasscap R2 is next (6.8).
+Fair fights (M7) and feeling alive (M1) each reach 7 only in Cratefall
+R3; elsewhere camps still pull many attackers and most rooms have no
+chat or other adventurers.''',
+    'A': '''No zone reaches 7; Cratefall R3 is closest at 6.8, then
+Brasscap R2 at 6.6. Enemy models are the strong row (A4, Cratefall 8).
+NPC animation is the weakest row in the rubric (A7: best 6), and Pine
+Hollow's clean room is the low point (4.2).''',
+    'U': '''Cratefall R3 is the first clean room to clear 7 (7.1);
+Brasscap R2 follows at 6.7 and the rest sit under 6. Two rows still pull
+rooms down: loading screens (U2: five clean rooms have none) and a HUD
+that is never quiet (U3: best 6, Cratefall only).''',
+    'P': '''No zone reaches 7; Cratefall R3 leads at 6.5. Physics and camera
+collision (P4) are the common fault, slop up close (P2) now tops out at
+6, and frame rate (P6) waits on a real phone.''',
 }
 
 OUTSIDE = {
+    'G4': '''Wind Waker's framing, which Jake names for a zone (*"squeeze
+all of Wind Waker into a 500 meter square"*, VN): from every road and
+edge a framed view with a landmark in it, and *"not … a low texture,
+blurry cliff"* (OB13). Concretely: the play camera never sits inside a
+wall, porch or tent; a fight keeps the foe and the hero in frame; and
+the far country reads as shapes with light and shade, not stacked
+boxes. No screenshot cheats: it holds in a 360° orbit (JK).''',
+    'P2': '''Jake's slop rule (WC D39, D40): *"things that don't sit right,
+no composition, style drift"*, and no *"placeholder shit"*: no size
+stencils, grid floors, plain blocks or a course still labelled "TEST"
+(KS 19ab). One style from the wide shot to the close-up: a first-person
+weapon, a talk-camera face and a rock face up close are made to the
+same bar as the hero shot.''',
     'W9': '''GW2's density, from Jake's own fun-zone plan (GW2 §4.4): a
 notice every 20–40 s, an interaction every 1–2 min and a set piece every
 5–15 min, timed on a fresh save. A notice is a new place, NPC, event,

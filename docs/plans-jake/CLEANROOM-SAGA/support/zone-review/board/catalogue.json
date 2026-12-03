@@ -1,8 +1,7 @@
 {
  "G1": {
   "best": [
-   "Brasscap",
-   "Cratefall"
+   "Cratefall R3"
   ],
   "max": 8,
   "nobody": false,
@@ -11,7 +10,8 @@
  },
  "G2": {
   "best": [
-   "Cratefall",
+   "Brasscap R2",
+   "Cratefall R3",
    "Driftwood (engine)"
   ],
   "max": 7,
@@ -21,7 +21,8 @@
  },
  "G3": {
   "best": [
-   "Cratefall"
+   "Brasscap R2",
+   "Cratefall R3"
   ],
   "max": 8,
   "nobody": false,
@@ -30,17 +31,20 @@
  },
  "G4": {
   "best": [
-   "Cratefall"
+   "Brasscap R2",
+   "Cratefall R3",
+   "Nalati (clean room)",
+   "Sky Reach",
+   "Driftwood (engine)"
   ],
-  "max": 7,
-  "nobody": false,
-  "outside": "",
+  "max": 6,
+  "nobody": true,
+  "outside": "Wind Waker's framing, which Jake names for a zone (*\"squeeze\nall of Wind Waker into a 500 meter square\"*, VN): from every road and\nedge a framed view with a landmark in it, and *\"not \u2026 a low texture,\nblurry cliff\"* (OB13). Concretely: the play camera never sits inside a\nwall, porch or tent; a fight keeps the foe and the hero in frame; and\nthe far country reads as shapes with light and shade, not stacked\nboxes. No screenshot cheats: it holds in a 360\u00b0 orbit (JK).",
   "engine": ""
  },
  "G5": {
   "best": [
-   "Brasscap",
-   "Cratefall",
+   "Brasscap R2",
    "Driftwood (clean room)",
    "Nine Dragon (clean room)",
    "Signal Dunes"
@@ -52,26 +56,30 @@
  },
  "G6": {
   "best": [
-   "Cratefall"
+   "Cratefall R3",
+   "Driftwood (clean room)",
+   "Nine Dragon (clean room)"
   ],
-  "max": 8,
+  "max": 7,
   "nobody": false,
   "outside": "",
   "engine": "a shared hit, spark and weather effect library, so every zone gets readable impacts."
  },
  "W1": {
   "best": [
-   "Cratefall"
+   "Brasscap R2",
+   "Cratefall R3",
+   "Nine Dragon (clean room)"
   ],
-  "max": 8,
+  "max": 7,
   "nobody": false,
   "outside": "",
   "engine": ""
  },
  "W2": {
   "best": [
-   "Brasscap",
-   "Cratefall",
+   "Brasscap R2",
+   "Cratefall R3",
    "Driftwood (clean room)",
    "Nalati (clean room)",
    "Nine Dragon (clean room)",
@@ -85,7 +93,7 @@
  },
  "W3": {
   "best": [
-   "Cratefall",
+   "Brasscap R2",
    "Nalati (clean room)",
    "Nine Dragon (clean room)",
    "Signal Dunes"
@@ -97,6 +105,8 @@
  },
  "W4": {
   "best": [
+   "Brasscap R2",
+   "Cratefall R3",
    "Nalati (clean room)",
    "Nine Dragon (clean room)",
    "Signal Dunes"
@@ -108,7 +118,7 @@
  },
  "W5": {
   "best": [
-   "Cratefall",
+   "Cratefall R3",
    "Nalati (clean room)"
   ],
   "max": 8,
@@ -118,19 +128,16 @@
  },
  "W6": {
   "best": [
-   "Brasscap",
-   "Cratefall",
-   "Nalati (clean room)",
-   "Nine Dragon (clean room)"
+   "Cratefall R3"
   ],
-  "max": 7,
+  "max": 8,
   "nobody": false,
   "outside": "",
   "engine": ""
  },
  "W7": {
   "best": [
-   "Brasscap",
+   "Brasscap R2",
    "Nine Dragon (clean room)",
    "Sky Reach",
    "Driftwood (engine)"
@@ -142,30 +149,31 @@
  },
  "W8": {
   "best": [
-   "Cratefall"
+   "Brasscap R2",
+   "Cratefall R3",
+   "Nalati (clean room)",
+   "Signal Dunes",
+   "Driftwood (engine)"
   ],
-  "max": 8,
+  "max": 7,
   "nobody": false,
   "outside": "",
   "engine": ""
  },
  "W9": {
   "best": [
-   "Brasscap",
-   "Cratefall",
-   "Mossgate",
-   "Nalati (clean room)",
-   "Nine Dragon (clean room)",
-   "Signal Dunes"
+   "Brasscap R2",
+   "Cratefall R3"
   ],
-  "max": 6,
-  "nobody": true,
-  "outside": "GW2's density, from Jake's own fun-zone plan (GW2 \u00a74.4): a\nnotice every 20\u201340 s, an interaction every 1\u20132 min and a set piece every\n5\u201315 min, timed on a fresh save. A notice is a new place, NPC, event,\nsighting or reveal; loot lines, chat and repeated toasts are noise\n(rubric anchor, W9).",
+  "max": 7,
+  "nobody": false,
+  "outside": "",
   "engine": ""
  },
  "W10": {
   "best": [
-   "Cratefall",
+   "Brasscap R2",
+   "Cratefall R3",
    "Nalati (clean room)"
   ],
   "max": 6,
@@ -175,7 +183,8 @@
  },
  "W11": {
   "best": [
-   "Cratefall"
+   "Brasscap R2",
+   "Cratefall R3"
   ],
   "max": 8,
   "nobody": false,
@@ -184,8 +193,8 @@
  },
  "W12": {
   "best": [
-   "Brasscap",
-   "Cratefall",
+   "Brasscap R2",
+   "Cratefall R3",
    "Driftwood (clean room)",
    "Nalati (clean room)",
    "Nine Dragon (clean room)",
@@ -200,16 +209,17 @@
  },
  "M1": {
   "best": [
-   "Cratefall"
+   "Cratefall R3"
   ],
-  "max": 8,
+  "max": 7,
   "nobody": false,
   "outside": "",
   "engine": "presence: async ghosts, leaderboards and notes first, then chat and other players (GW2 \u00a77)."
  },
  "M2": {
   "best": [
-   "Brasscap",
+   "Brasscap R2",
+   "Cratefall R3",
    "Mossgate",
    "Nine Dragon (clean room)"
   ],
@@ -220,8 +230,8 @@
  },
  "M3": {
   "best": [
-   "Brasscap",
-   "Cratefall",
+   "Brasscap R2",
+   "Cratefall R3",
    "Nalati (clean room)",
    "Signal Dunes",
    "Sky Reach"
@@ -233,16 +243,15 @@
  },
  "M4": {
   "best": [
-   "Cratefall"
+   "Brasscap R2"
   ],
-  "max": 7,
+  "max": 8,
   "nobody": false,
   "outside": "",
   "engine": "quests, chat and shops as engine systems with one data shape, not rebuilt per zone."
  },
  "M5": {
   "best": [
-   "Cratefall",
    "Signal Dunes"
   ],
   "max": 7,
@@ -252,7 +261,8 @@
  },
  "M6": {
   "best": [
-   "Cratefall",
+   "Brasscap R2",
+   "Cratefall R3",
    "Mossgate",
    "Signal Dunes"
   ],
@@ -263,17 +273,17 @@
  },
  "M7": {
   "best": [
-   "Cratefall",
-   "Mossgate"
+   "Cratefall R3"
   ],
-  "max": 6,
-  "nobody": true,
-  "outside": "GW2's fair fight (GW2 \u00a77.2, RPG): at most two attackers on the\nhero at once, every hit telegraphed before it lands, and a warning for an\nattacker off screen. The reference feel is a Monster Hunter or Zelda\ntelegraph: you lose because you misread it, not because a fourth robot\njoined.",
+  "max": 7,
+  "nobody": false,
+  "outside": "",
   "engine": "an attack-slot cap (at most two attackers) and off-screen warnings in the combat core."
  },
  "M8": {
   "best": [
-   "Cratefall",
+   "Brasscap R2",
+   "Cratefall R3",
    "Mossgate",
    "Nalati (clean room)",
    "Nine Dragon (clean room)",
@@ -286,7 +296,8 @@
  },
  "M9": {
   "best": [
-   "Cratefall"
+   "Brasscap R2",
+   "Cratefall R3"
   ],
   "max": 7,
   "nobody": false,
@@ -295,7 +306,7 @@
  },
  "M10": {
   "best": [
-   "Cratefall",
+   "Cratefall R3",
    "Mossgate",
    "Nalati (clean room)"
   ],
@@ -306,7 +317,7 @@
  },
  "M11": {
   "best": [
-   "Cratefall"
+   "Cratefall R3"
   ],
   "max": 8,
   "nobody": false,
@@ -315,7 +326,8 @@
  },
  "M12": {
   "best": [
-   "Cratefall",
+   "Brasscap R2",
+   "Cratefall R3",
    "Nalati (clean room)",
    "Nine Dragon (clean room)",
    "Driftwood (engine)"
@@ -327,7 +339,8 @@
  },
  "A1": {
   "best": [
-   "Cratefall"
+   "Brasscap R2",
+   "Cratefall R3"
   ],
   "max": 7,
   "nobody": false,
@@ -336,6 +349,7 @@
  },
  "A2": {
   "best": [
+   "Cratefall R3",
    "Nine Dragon (clean room)"
   ],
   "max": 7,
@@ -345,7 +359,7 @@
  },
  "A3": {
   "best": [
-   "Cratefall",
+   "Brasscap R2",
    "Driftwood (clean room)",
    "Nine Dragon (clean room)"
   ],
@@ -356,7 +370,7 @@
  },
  "A4": {
   "best": [
-   "Cratefall"
+   "Cratefall R3"
   ],
   "max": 8,
   "nobody": false,
@@ -365,8 +379,8 @@
  },
  "A5": {
   "best": [
-   "Brasscap",
-   "Cratefall",
+   "Brasscap R2",
+   "Cratefall R3",
    "Driftwood (clean room)",
    "Nalati (clean room)"
   ],
@@ -377,7 +391,7 @@
  },
  "A6": {
   "best": [
-   "Cratefall",
+   "Brasscap R2",
    "Driftwood (engine)",
    "Nalati (engine)"
   ],
@@ -388,7 +402,8 @@
  },
  "A7": {
   "best": [
-   "Cratefall"
+   "Brasscap R2",
+   "Cratefall R3"
   ],
   "max": 6,
   "nobody": true,
@@ -397,8 +412,7 @@
  },
  "A8": {
   "best": [
-   "Brasscap",
-   "Cratefall",
+   "Cratefall R3",
    "Driftwood (clean room)",
    "Mossgate",
    "Sky Reach"
@@ -410,7 +424,8 @@
  },
  "U1": {
   "best": [
-   "Cratefall",
+   "Brasscap R2",
+   "Cratefall R3",
    "Driftwood (clean room)",
    "Nalati (clean room)",
    "Signal Dunes",
@@ -423,7 +438,7 @@
  },
  "U2": {
   "best": [
-   "Cratefall"
+   "Cratefall R3"
   ],
   "max": 8,
   "nobody": false,
@@ -432,14 +447,9 @@
  },
  "U3": {
   "best": [
-   "Cratefall",
-   "Pine Hollow (clean room)",
-   "Driftwood (engine)",
-   "Nalati (engine)",
-   "Nine Dragon (engine)",
-   "Pine Hollow (engine)"
+   "Cratefall R3"
   ],
-  "max": 5,
+  "max": 6,
   "nobody": true,
   "outside": "Jake's own HUD rulings (UIP 2026-11-03, HUDG 2026-11-19):\nnothing permanent and busy, one chip under the minimap that an activity\ntakes over, one toast slot for 2.5 s, HP only in combat, chat as an icon\nwith a badge, and right-thumb buttons that never move. Genshin's and\nWhere Winds Meet's phone HUDs are his references for how little shows at\nrest.",
   "engine": "one HUD spec for every zone (FL M3), with Jake's rules built in."
@@ -453,16 +463,17 @@
  },
  "U5": {
   "best": [
-   "Cratefall"
+   "Cratefall R3"
   ],
-  "max": 7,
+  "max": 8,
   "nobody": false,
   "outside": "",
   "engine": "the desktop MMO HUD from that same spec."
  },
  "U6": {
   "best": [
-   "Brasscap",
+   "Brasscap R2",
+   "Cratefall R3",
    "Driftwood (clean room)",
    "Nine Dragon (clean room)",
    "Signal Dunes",
@@ -475,8 +486,8 @@
  },
  "U7": {
   "best": [
-   "Brasscap",
-   "Cratefall",
+   "Brasscap R2",
+   "Cratefall R3",
    "Signal Dunes",
    "Sky Reach",
    "Driftwood (engine)"
@@ -488,17 +499,21 @@
  },
  "U8": {
   "best": [
-   "Cratefall"
+   "Brasscap R2",
+   "Cratefall R3",
+   "Mossgate",
+   "Nine Dragon (clean room)",
+   "Pine Hollow (clean room)",
+   "Sky Reach"
   ],
-  "max": 8,
+  "max": 7,
   "nobody": false,
   "outside": "",
   "engine": "character and inventory screens."
  },
  "U9": {
   "best": [
-   "Brasscap",
-   "Cratefall",
+   "Brasscap R2",
    "Driftwood (clean room)",
    "Nalati (clean room)",
    "Nine Dragon (clean room)",
@@ -513,7 +528,8 @@
  },
  "U10": {
   "best": [
-   "Cratefall"
+   "Brasscap R2",
+   "Cratefall R3"
   ],
   "max": 7,
   "nobody": false,
@@ -522,7 +538,8 @@
  },
  "U11": {
   "best": [
-   "Brasscap"
+   "Brasscap R2",
+   "Cratefall R3"
   ],
   "max": 7,
   "nobody": false,
@@ -531,8 +548,8 @@
  },
  "P1": {
   "best": [
-   "Brasscap",
-   "Cratefall",
+   "Brasscap R2",
+   "Cratefall R3",
    "Driftwood (clean room)"
   ],
   "max": 7,
@@ -542,11 +559,16 @@
  },
  "P2": {
   "best": [
-   "Cratefall"
+   "Brasscap R2",
+   "Cratefall R3",
+   "Driftwood (clean room)",
+   "Nalati (clean room)",
+   "Signal Dunes",
+   "Sky Reach"
   ],
-  "max": 7,
-  "nobody": false,
-  "outside": "",
+  "max": 6,
+  "nobody": true,
+  "outside": "Jake's slop rule (WC D39, D40): *\"things that don't sit right,\nno composition, style drift\"*, and no *\"placeholder shit\"*: no size\nstencils, grid floors, plain blocks or a course still labelled \"TEST\"\n(KS 19ab). One style from the wide shot to the close-up: a first-person\nweapon, a talk-camera face and a rock face up close are made to the\nsame bar as the hero shot.",
   "engine": ""
  },
  "P3": {
@@ -560,7 +582,7 @@
  },
  "P4": {
   "best": [
-   "Cratefall"
+   "Cratefall R3"
   ],
   "max": 6,
   "nobody": true,
@@ -569,7 +591,8 @@
  },
  "P5": {
   "best": [
-   "Cratefall",
+   "Brasscap R2",
+   "Cratefall R3",
    "Nalati (clean room)"
   ],
   "max": 7,

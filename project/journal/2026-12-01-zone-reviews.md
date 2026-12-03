@@ -276,3 +276,13 @@ found one CSS rule that pins every quest-log bar near empty
 (`src/ui/panels.css:188`) and dropped Opus's wrong-waypoint finding.
 Codex had seen part of an old playtest before scoring; the merger
 weighed that.
+
+## ZR14: the catalogue from the newest rounds
+
+The rollup now counts one review per zone, its newest round, so the
+briefs borrow from the remastered Brasscap and Cratefall rather than
+from what they were. Composition (G4) and no slop (P2) no longer have
+a room at 7, because the 7 was Cratefall R1's: both get an outside bar
+written from Jake's own words. Density (W9), fair fights (M7) and a
+quiet HUD (U3) moved up a step. The category notes were rewritten to
+the new numbers.
