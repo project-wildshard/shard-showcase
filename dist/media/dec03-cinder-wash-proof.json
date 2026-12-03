@@ -1,0 +1,82 @@
+{
+  "scope": "Exact archive shed, desk and keycard; decorative off-axis alcove, with stored containers and fence as context. Static study only. No native map, runtime movement, pickup or phone playtest.",
+  "archiveRef": "ce84783dc9633a548b199a528f724e6937beeca0",
+  "desk": [
+    -0.7,
+    0.2145,
+    -0.46
+  ],
+  "card": [
+    -0.38,
+    1.128,
+    -0.36
+  ],
+  "bench": [
+    -4.49,
+    0,
+    3.85
+  ],
+  "stand": [
+    -1.49,
+    0,
+    2.92
+  ],
+  "archivedOpeningWidth": 1.25,
+  "clearOfApproach": 1.1212637482477914,
+  "approachFloorSamples": 1053,
+  "openingSweeps": 186,
+  "archivedCardEyelines": 6,
+  "pins": {
+    "e5b-keycard-shed-open.glb": "d45a05124a2ee29d575b884bb76fa37d645580252868ffb6d9ba2974240beb05",
+    "wsc-kit-006-foreman-desk.glb": "bcaa8a98a7c2522f7d8553fcd60d70d14582d440ad79855cfedd63ce50ff7ff7",
+    "wsc-kit-006-vault-keycard.glb": "53258729cc9e8ec16ea0d7bb08a14c80d9696be1f91374c4fa51e6e9062382cc",
+    "wsc-prop-058-shipping-container.glb": "8bd1c2bca075256315a8bf5a76b5da489b3e42fca0def63d06088031695232af",
+    "wsc-module-023-corrugated-yard-fence.glb": "7adef24ac76e756865ec8ddc7ab8c054375759334d0861ce93036791f098d020",
+    "e5b-keycard-shed-walk.json": "2b9d81d0f643e67cea3faf78a1e8f69439c47af64b20e39ac6c0753d7e309cd3"
+  },
+  "assets": [
+    {
+      "filename": "wsc-module-102-cinder-wash-clinker-bench.glb",
+      "bytes": 492604,
+      "triangles": 6384,
+      "meshes": 15,
+      "min": [
+        -2.323193311691284,
+        1.19209286886246e-9,
+        -1.1503304243087769
+      ],
+      "max": [
+        2.323193311691284,
+        0.43140000104904175,
+        0.39839741587638855
+      ],
+      "sha256": "6df2b18d78a537a2058cf9292ea6fbed51289032f8728c461bfa8395fd974121"
+    },
+    {
+      "filename": "wsc-prop-161-cinder-wash-enamel-washstand.glb",
+      "bytes": 197092,
+      "triangles": 4880,
+      "meshes": 12,
+      "min": [
+        -0.5304229259490967,
+        4.4703482582342247e-10,
+        -0.3365168869495392
+      ],
+      "max": [
+        0.4505000114440918,
+        1.3447139263153076,
+        0.3075000047683716
+      ],
+      "sha256": "d7714cb54f416854beeeaa18d9bd3185467cad0a53635c9a1392a22678b0c9cb"
+    }
+  ],
+  "reviewViews": [
+    "approach-desktop",
+    "detail-desktop",
+    "wide-desktop",
+    "before-desktop",
+    "approach-portrait",
+    "detail-portrait",
+    "wide-portrait"
+  ]
+}
