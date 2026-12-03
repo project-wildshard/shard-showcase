@@ -1,0 +1,47 @@
+{
+  "coordinateSystem": "glTF Y-up, metres; original centered pivots with fitted positions in proof",
+  "assets": [
+    {
+      "filename": "wsc-module-105-siltlight-lichen-shelf.glb",
+      "triangles": 6354,
+      "meshes": 7,
+      "min": [
+        -0.980335533618927,
+        0.0018000026466324925,
+        -0.5891351699829102
+      ],
+      "max": [
+        0.9512510895729065,
+        0.49880972504615784,
+        0.6122233867645264
+      ],
+      "bytes": 500800,
+      "sha256": "50d60a17e0ab31cfab27e0ddad9c676412e418195d126b4bcc5a366fe22790c4"
+    },
+    {
+      "filename": "wsc-prop-164-siltlight-moth-cluster.glb",
+      "triangles": 438,
+      "meshes": 15,
+      "min": [
+        -0.8180026504579326,
+        0.4849999900907278,
+        -0.250617185478687
+      ],
+      "max": [
+        0.5457907667209362,
+        0.9514086484771753,
+        0.2912797196978659
+      ],
+      "bytes": 150556,
+      "animation": {
+        "name": "Siltlight four-second flight loop",
+        "duration": 4,
+        "tracks": 12,
+        "verifiedShift": 0.3249118692376989,
+        "verifiedWingRad": 0.9526008655082095,
+        "closed": true
+      },
+      "sha256": "dca58405edb33ab4f32d24049367a9951f8fe8fc24854a8449a36fe7152d2877"
+    }
+  ]
+}
