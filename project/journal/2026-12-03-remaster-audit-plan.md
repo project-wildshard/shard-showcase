@@ -34,3 +34,10 @@
   RA3 said Cratefall never re-shot its goldens; the zone review's
   media pass did, on the run's head build, so the page uses those.
   The lanes' scripts moved from `tmp/` into the support folder.
+- Jake on the report: it was all process; he wanted which three.js
+  techniques worked and failed. Two Opus lanes wrote technique
+  ledgers from the code, the experiments and the golden frames (48
+  entries Brasscap, 42 Cratefall), each with code at head, values,
+  cost and a verdict. Then his calls: no new cookbook (the manual was
+  meant to be it, and the Fable week is spent), one document not
+  several, each room keeps its own look, and I do it myself.
