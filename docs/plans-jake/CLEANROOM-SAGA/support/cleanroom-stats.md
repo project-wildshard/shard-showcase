@@ -1,7 +1,10 @@
 # Clean-room stats
 
-> Written by: Claude. Snapshot taken 2026-12-01 16:01 UTC: every
-> room is finished, Brasscap last. To refresh it, run
+> Written by: Claude. Snapshot taken 2026-12-03 22:30 UTC. Every
+> room was built by 12-01; since then Brasscap's remaster (paused)
+> and the Showcase took more Fable, and every room got the shared
+> media kit, zone reviews and graphics-bible docs, so all rooms
+> gained files, code and commits. To refresh it, run
 > `python3 -I cleanroom-stats.py` (it's in this folder) on the Mac
 > mini and paste the tables in.
 > `--csv` prints every column, one row per room: the data behind
@@ -18,38 +21,38 @@ is fun, fable turns is fun too. total agent hous is fun too"* and
 
 | Clean room   |    Code |  Tests |  Files |  Shots | Commits |
 |--------------|--------:|-------:|-------:|-------:|--------:|
-| showcase     |  70,497 |      0 |    854 | 12,652 |     368 |
-| brasscap     |  79,510 |      0 |    257 |      0 |     210 |
-| nalati       |  48,693 |  5,210 |    350 |      0 |     234 |
-| signal-dunes |  48,655 |      0 |    176 |    301 |     116 |
-| sky-reach    |  49,889 |  9,830 |    443 |      0 |     155 |
-| mossgate     |  41,866 |      0 |    418 |    190 |     114 |
-| driftwood    |  34,618 |  6,141 |    418 |    315 |      95 |
-| pine-hollow  |  25,862 |      0 |    412 |      0 |      74 |
-| nine-dragon  |  27,029 |  1,999 |    341 |      0 |      56 |
-| **total**    | 426,619 | 23,180 |  3,669 | 13,458 |   1,422 |
+| showcase     |  99,902 |      0 |  2,008 | 12,779 |     996 |
+| brasscap     | 102,972 |      0 |  1,622 |      0 |     571 |
+| nalati       |  49,805 |  5,210 |    615 |      0 |     246 |
+| signal-dunes |  51,658 |      0 |    743 |    301 |     137 |
+| sky-reach    |  51,000 |  9,830 |    726 |      0 |     168 |
+| mossgate     |  42,987 |      0 |    728 |    190 |     126 |
+| driftwood    |  35,735 |  6,141 |    726 |    315 |     107 |
+| pine-hollow  |  26,991 |      0 |    666 |      0 |      86 |
+| nine-dragon  |  28,154 |  1,999 |    615 |      0 |      68 |
+| **total**    | 489,204 | 23,180 |  8,449 | 13,585 |   2,505 |
 
 ## Spend
 
 | Clean room   | Fable $ | Opus $ | $ per kLOC | First commit | Last commit |
 |--------------|--------:|-------:|-----------:|--------------|-------------|
-| showcase     |   1,099 |    583 |       15.6 | 11-25 02:41  | 11-26 13:01 |
-| brasscap     |     487 |    135 |        6.1 | 11-30 12:39  | 12-01 11:01 |
-| nalati       |     301 |    152 |        6.2 | 11-26 23:06  | 11-30 14:56 |
-| signal-dunes |     244 |    111 |        5.0 | 11-26 22:46  | 11-30 10:09 |
-| sky-reach    |     211 |    104 |        4.2 | 11-26 23:30  | 11-30 16:49 |
-| mossgate     |     193 |    117 |        4.6 | 11-30 12:10  | 11-30 19:21 |
-| driftwood    |     152 |     91 |        4.4 | 11-26 23:58  | 11-30 18:07 |
-| pine-hollow  |     118 |     86 |        4.6 | 11-27 00:18  | 11-30 16:59 |
-| nine-dragon  |      86 |     30 |        3.2 | 11-29 22:02  | 11-30 18:13 |
-| **total**    |   2,891 |  1,409 |        6.8 |              |             |
+| showcase     |   1,174 |    583 |       11.8 | 11-25 02:41  | 12-03 16:36 |
+| brasscap     |   1,101 |    378 |       10.7 | 11-30 12:39  | 12-03 16:34 |
+| nalati       |     301 |    152 |        6.0 | 11-26 23:06  | 12-03 17:10 |
+| signal-dunes |     244 |    111 |        4.7 | 11-26 22:46  | 12-03 17:24 |
+| sky-reach    |     211 |    104 |        4.1 | 11-26 23:30  | 12-03 17:26 |
+| mossgate     |     193 |    117 |        4.5 | 11-30 12:10  | 12-03 17:05 |
+| driftwood    |     152 |     91 |        4.3 | 11-26 23:58  | 12-03 17:05 |
+| pine-hollow  |     118 |     86 |        4.4 | 11-27 00:18  | 12-03 17:10 |
+| nine-dragon  |      86 |     30 |        3.0 | 11-29 22:02  | 12-03 17:10 |
+| **total**    |   3,581 |  1,652 |        7.3 |              |             |
 
 ## Time
 
 | Clean room   | Wallclock h | Agent h | Fable agent h | Fable turns | Prompts |
 |--------------|------------:|--------:|--------------:|------------:|--------:|
-| showcase     |        23.2 |    95.2 |          55.2 |       7,503 |      43 |
-| brasscap     |        12.5 |    32.9 |          25.8 |       3,274 |      20 |
+| showcase     |        25.8 |    97.7 |          57.7 |       7,862 |      49 |
+| brasscap     |        25.7 |    76.2 |          53.5 |       7,590 |      26 |
 | nalati       |        12.9 |    22.1 |          11.8 |       2,184 |      26 |
 | signal-dunes |        15.9 |    23.9 |          17.4 |       1,566 |      28 |
 | sky-reach    |        13.3 |    19.2 |          13.3 |       1,449 |      18 |
@@ -57,7 +60,7 @@ is fun, fable turns is fun too. total agent hous is fun too"* and
 | driftwood    |         7.3 |    11.9 |           7.3 |         984 |      13 |
 | pine-hollow  |         6.9 |    12.1 |           6.9 |         767 |      10 |
 | nine-dragon  |         3.5 |     5.4 |           3.5 |         442 |       9 |
-| **total**    |       101.5 |   235.4 |         147.0 |      19,461 |     183 |
+| **total**    |       117.2 |   281.2 |         177.3 |      24,136 |     195 |
 
 ## How it's counted
 
