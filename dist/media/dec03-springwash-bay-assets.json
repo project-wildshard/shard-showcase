@@ -1,0 +1,39 @@
+{
+  "coordinateSystem": "glTF Y-up, metres; original centered pivots with fitted positions in proof",
+  "assets": [
+    {
+      "filename": "wsc-module-111-springwash-canopy.glb",
+      "bytes": 1384564,
+      "triangles": 20628,
+      "meshes": 3,
+      "min": [
+        -3.525867462158203,
+        -0.07569443434476852,
+        -2.125
+      ],
+      "max": [
+        3.5264222621917725,
+        3.5889999866485596,
+        2.125
+      ],
+      "sha256": "df3344329341e74766d7dcfd970919a503e8f47847181b561a460633d91bcd77"
+    },
+    {
+      "filename": "wsc-prop-170-springwash-trough.glb",
+      "bytes": 763456,
+      "triangles": 12836,
+      "meshes": 4,
+      "min": [
+        -1.9675675630569458,
+        -0.030007988214492798,
+        -0.6499999761581421
+      ],
+      "max": [
+        1.9801101684570312,
+        1.1505786180496216,
+        0.6500000357627869
+      ],
+      "sha256": "a9f78f516b85e8ee4a84f3fc4a8ccd9ad435a48cde1a602fdc158c131d103980"
+    }
+  ]
+}
