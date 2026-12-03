@@ -1,0 +1,15 @@
+# A plan to audit the remaster manual's first two runs (2026-12-03)
+
+- Jake (A34): how well did the experimental remaster manual work in
+  Brasscap and Cratefall? Audit the sessions, commits, progress and
+  the manual, report, and say how to improve it.
+- Finding the logs took a while. Brasscap's run is under its room in
+  `~/.claude/projects/`; Cratefall's (`d068dd7f`) started in this repo
+  and moved into the room, so its log is filed under shard-showcase.
+  Commit trailers confirm both (`01RWPv9PEG…`, `01RWPv9M1B…`). Both
+  coordinators were Fable 5.2, not Opus as I first said.
+- Jake's picks: four Opus lanes read, the zone review's re-reviews
+  judge the result, a redline of the manual waits for his yes, and the
+  report is a doc plus a private page.
+- Held: Jake would rather wait for the other agent's R2/R3 re-reviews
+  before starting.

@@ -113,6 +113,10 @@ clean room proved, in the zone's own art direction.
   a draft: one rubric (Kitchen Sink goal, a fun zone, the expected
   standards) and a review of the four Wildshard zones and the eight
   clean rooms (A28).
+- **Beside the zone review:**
+  [2026-12-03-opus-remaster-audit-PLAN.md](2026-12-03-opus-remaster-audit-PLAN.md),
+  how well the remaster manual worked in Brasscap and Cratefall, and
+  a redline of the manual (A34).
 - **Phase 2:** the docs site lives in the shard-format repo, under its
   own commits (D37). Explainer artifacts for Jake are published from
   this saga. The site is linked above; no explainer artifact was made
