@@ -1,0 +1,39 @@
+{
+  "coordinateSystem": "glTF Y-up, metres; original centered pivots with fitted positions in proof",
+  "assets": [
+    {
+      "filename": "wsc-module-115-rook-limestone-washstand.glb",
+      "bytes": 215948,
+      "triangles": 4496,
+      "meshes": 8,
+      "min": [
+        -0.9769999980926514,
+        5.662441071585533e-10,
+        -0.4180000126361847
+      ],
+      "max": [
+        0.9769999980926514,
+        0.824999988079071,
+        0.4180000126361847
+      ],
+      "sha256": "f29875d8685a54fbb7f69bb17dd48bf36c924776339bfcb5d5957b9b919d2a90"
+    },
+    {
+      "filename": "wsc-prop-174-rook-public-tap.glb",
+      "bytes": 176316,
+      "triangles": 2706,
+      "meshes": 3,
+      "min": [
+        -0.26100000739097595,
+        0.5849999785423279,
+        -0.4345000088214874
+      ],
+      "max": [
+        0.26100000739097595,
+        1.5884132385253906,
+        0.032999999821186066
+      ],
+      "sha256": "df272e72deb4d9fc52b1efc02d66d61351dd832d9f78cb2e4157d126dcd0c10d"
+    }
+  ]
+}

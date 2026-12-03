@@ -1,0 +1,124 @@
+{
+  "scope": "Static placement on the archived Rook Parade art slice. Flow is an animated effect only, not a map, collision, plumbing or game interaction change.",
+  "archive": "5a0c37ecdda79b60b48501430566b54f895632ce",
+  "originalLaneSamples": 729,
+  "originalOakCounter": [
+    -66.15,
+    0.056,
+    4.7
+  ],
+  "unchangedStreetFloors": 2331,
+  "curbAisleSweeps": 168,
+  "foundationSamples": 50,
+  "stoneContactByFoot": [
+    20,
+    19
+  ],
+  "keeperSightlines": 30,
+  "flowPhaseChecks": 64,
+  "visualFlowPeriod": 1.6,
+  "maxSplashDepthFromBowlCenter": 0.15095055012028202,
+  "minFlowY": 0.718,
+  "maxFlowY": 0.916937500065,
+  "placement": [
+    -3.26,
+    0.056,
+    -4.99
+  ],
+  "bounds": [
+    [
+      [
+        -4.236999998092651,
+        0.05600000056624411,
+        -5.408000012636185
+      ],
+      [
+        -2.2830000019073484,
+        0.8809999880790711,
+        -4.5719999873638155
+      ]
+    ],
+    [
+      [
+        -3.5210000073909757,
+        0.6409999785423279,
+        -5.424500008821488
+      ],
+      [
+        -2.998999992609024,
+        1.6444132385253907,
+        -4.957000000178814
+      ]
+    ]
+  ],
+  "pins": {
+    "town-gate-merchant-house.glb": "266fc52858b80847add0627c536c1421d1305e3092c846625937d1d6d80017fe",
+    "w0b-closed-front-14m.glb": "ceb49b2e80321bcc91b7641dc5a484f2ef05c58df94aa43bc5ddd2daaed19312",
+    "w2b-rook-forge-tray.glb": "aac5b540c25f59fc04867dcaaa4f7b2d2a437cbb9518407bcad224dcf30596e0",
+    "w2b-stock-wall.glb": "6814c70fb358bc9bcec80938c4c01ec305f2f79b464f319c1a1baa86d408bfb0",
+    "wsc-arch-006-shop-interior-kit.glb": "e2266b8e5bdc43a5399b70baac0f8a53c702618b7c7606062c1483d008ea670a",
+    "wsc-prop-006-west-flower-tub.glb": "b3e4edc0ee2522f017593106f6b1a751213fc3e771b269b7ca9f93e9ac507eb5",
+    "wsc-prop-012-deciduous-tree-far.glb": "33f381e232b215c9fa21e81ceb020212f092b8ca669b2fe76d9f1627a910ada9",
+    "wsc-prop-021-timber-barrel.glb": "29a14a74d50ebd5c7b05a23fae9b85e762193681cebcb2d8da85ac14ca17664f",
+    "wsc-prop-046-conifer-tree-far.glb": "43362bfe9c1673367c0065eef2eb88759564a69df379feb2f27dc140e9a699a6",
+    "../../demos/rook-parade/scene.mjs": "46912a750a1fa9add12015ec6369592844e9fd802766a0467b53c536379981c2",
+    "../../demos/rook-parade/kit.mjs": "1d6a2edff0acc0e14f89c7310f34ef13620534246e9b4e37e0737017acd2e092"
+  },
+  "assets": [
+    {
+      "filename": "wsc-module-115-rook-limestone-washstand.glb",
+      "bytes": 215948,
+      "triangles": 4496,
+      "meshes": 8,
+      "min": [
+        -0.9769999980926514,
+        5.662441071585533e-10,
+        -0.4180000126361847
+      ],
+      "max": [
+        0.9769999980926514,
+        0.824999988079071,
+        0.4180000126361847
+      ],
+      "sha256": "f29875d8685a54fbb7f69bb17dd48bf36c924776339bfcb5d5957b9b919d2a90"
+    },
+    {
+      "filename": "wsc-prop-174-rook-public-tap.glb",
+      "bytes": 176316,
+      "triangles": 2706,
+      "meshes": 3,
+      "min": [
+        -0.26100000739097595,
+        0.5849999785423279,
+        -0.4345000088214874
+      ],
+      "max": [
+        0.26100000739097595,
+        1.5884132385253906,
+        0.032999999821186066
+      ],
+      "sha256": "df272e72deb4d9fc52b1efc02d66d61351dd832d9f78cb2e4157d126dcd0c10d"
+    }
+  ],
+  "flowPreview": {
+    "frames": 16,
+    "frameInterval": 0.1,
+    "uniqueFrames": 16,
+    "phaseBoundaryMatches": true,
+    "clip": {
+      "x": 448,
+      "y": 176,
+      "width": 424,
+      "height": 492
+    }
+  },
+  "reviewViews": [
+    "approach-desktop",
+    "detail-desktop",
+    "wide-desktop",
+    "before-desktop",
+    "approach-portrait",
+    "detail-portrait",
+    "wide-portrait"
+  ]
+}
