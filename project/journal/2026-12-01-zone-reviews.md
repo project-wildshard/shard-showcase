@@ -286,3 +286,11 @@ a room at 7, because the 7 was Cratefall R1's: both get an outside bar
 written from Jake's own words. Density (W9), fair fights (M7) and a
 quiet HUD (U3) moved up a step. The category notes were rewritten to
 the new numbers.
+
+## Round-2 and round-3 reviews in the rooms; first brief drafts
+
+Brasscap's round-2 review and Cratefall's round-3 review went into
+their rooms as `docs/REVIEW-R2.md` and `docs/REVIEW-R3.md`, made by
+`review_copy.py`, which now takes a round. The blind brief drafts that
+are finished (Brasscap R2, Cratefall R3, Nalati, Signal Dunes, and
+Sky Reach's Codex draft) are committed as they land; the merges follow.

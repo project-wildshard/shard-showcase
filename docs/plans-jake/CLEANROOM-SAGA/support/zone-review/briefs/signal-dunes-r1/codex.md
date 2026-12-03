@@ -1,326 +1,350 @@
-# Signal Dunes · Round 1
+# Signal Dunes — R1 brief
 
-**Author** codex · **Date** 2026-12-01
-**Reviewed SHA** `5c253924807a27d7f932311493db604990b2aacf`
-**Overall** 5.94/10
+> Written by: codex
+> **State:** draft, 2026-12-03. R1 redo against the ZR14 catalogue.
+> **Review SHA:** `5c253924807a27d7f932311493db604990b2aacf`
 
-| G · Graphics | W · World | M · MMO | A · Animation | U · UI and HUD | P · Polish |
-|---:|---:|---:|---:|---:|---:|
-| 6.00 | 6.92 | 6.25 | 5.50 | 5.50 | 5.50 |
-
-A, U and P are tied for weakest. All six categories are below 7.
-Real-phone HUD feel (U4) and frame pacing (P6) are unscored.
+Reviewed scores out of 10. Overall **5.94**. G **6.00**, W **6.92**,
+M **6.25**, A **5.50**, U **5.50**, P **5.50**. A, U and P are tied
+for weakest. G, M and W also sit below 7. U4 and P6 are unmeasured.
 
 ## Fix first
 
-1. **Safe start and first controls.** Skitterers kill an idle level-1
-   hero beside the wreck in about 40 seconds. Keep the wreck, Imra and
-   the first walk to her clear of hostile pursuit. Teach move, attack
-   and dodge once in a safe space before the first fight, lock before a
-   second target joins, and drink when the waterskin is ready and the
-   hero is hurt. Mark the first usable whip lip visibly from its
-   approach and explain the mark once when the lash is equipped. Check a
-   fresh save idle for 90 seconds, then walk to Imra and take the first
-   fight. The hero takes zero damage until they leave the safe approach,
-   the hints are readable before each action is needed, and the whip
-   lesson works without searching the cliff.
-2. **Stop the road and Singer ambushes.** Four level-3 jackals and a
-   rare can swarm the level-1 Salt Road route. Move the pack and Pale
-   Howler off the marked road beyond pursuit distance and keep the
-   required lane at opening-band difficulty. Keep finbacks out of the
-   required Singer hook, climb and landing lane while that step is
-   active. Keep both optional encounters reachable. Walk the road at
-   level 1 and ride the Singer through the full objective three times
-   each. No optional pack pursues into either lane and no finback
-   damages an attached rider or hits the player during the scripted
-   landing.
-3. **Make named fights deliberate and retryable.** Old Clatter
-   disappears after killing the hero, and Captain Rusk can join a nearby
-   Redwall fight before the player seeks him out. Let a loss reset
-   Clatter to his original encounter with no kill credit. Give Rusk a
-   visible boundary and a deliberate entry cue. Die to Clatter, respawn,
-   return and kill him for credit once. Clear Rusk's neighboring pack
-   without pulling him, then cross his marked approach and start the
-   fight deliberately.
-4. **Make Uzur-Tor answer ranged fire and show the ascent.** A ranged
-   position can bypass pressure through all four leg cores and both
-   heart cores, while the rear cores and initial whip holds disappear
-   against the body. Make an existing warned attack in each ground phase
-   reach any stationary spot from which its cores can be hit. Expose the
-   rear cores from outside the leg's sweep and give the first crown hold
-   a distinct cloth streamer visible from the ground. In one ordinary
-   attempt, standing still to shoot in each phase draws a readable
-   attack that would land. A moving player can dodge it, break all six
-   cores and find the first hold from ground level without teleporting.
-5. **Keep the camera outside geometry.** At the wreck cart, Nettle's
-   awning, the Rock's whip landing, close to a Glassling, in the
-   Undercroft and at Uzur-Tor's fall, foreground geometry fills or clips
-   through the view. Shorten the third-person camera against solid
-   obstacles and fade only the foreground piece that hides the hero. Set
-   the finale camera clear of the boss's swept volume through the entire
-   fall. Sweep the camera at each trouble spot in portrait, including
-   the saddle reveal on the Salt Road, and rewatch the fall in portrait
-   and landscape. Check that the relevant subject stays visible and the
-   lens never enters a solid surface.
-6. **Separate talk, trade and approach prompts.** At Nettle's stall the
-   shop masks the required talk, and the direct well-to-stall pin leads
-   into a wall. Put the interaction on the public side of the counter
-   with two distinct actions when both are in range. Face Imra toward
-   the player before her wreck conversation starts. Make the approach
-   side of the bounty board obvious. From both sides of the well, walk
-   to Nettle, take the main step, then open her shop. Talk to Imra from
-   two sides and use the board on the first approach from the plaza.
-7. **Repair Patience's footing and exit.** Patience stalls at roughly 0
-   to 0.5 m/s for 4–10 seconds on open sand and can throw the rider.
-   Open the pen's east exit to at least two camel widths and smooth its
-   lip. Aim for a normal travel trot of about 7.5 m/s on level ground,
-   above the hero's 6.4 m/s run. Preserve a slow turn through the gate
-   and check that the first steer after a camera turn follows the
-   visible heading. Ride out and back through the pen, then run the full
-   Dry Run course three times. With forward held on open sand and no
-   deliberate stop, there should be no stall below 1 m/s for over half a
-   second and no throw. Recheck any race thresholds against the working
-   mount.
-8. **Correct Hask's offer and Dry Run recovery.** Hask claims a trip has
-   happened when the saddle is first unlocked. Before a completed Erg
-   return, have him offer it as a ride still to take. Death during the
-   race must end the attempt once and clear its timer and gates. Check
-   the offer immediately after unlock, then after the first Erg return.
-   Die midway through a race and idle for 10 seconds at the respawn
-   pool. The countdown stays off until the player deliberately starts
-   again, mounted at the start line, and the new time starts from zero.
-9. **Toggle desktop bow aim.** Right-click currently requires a hold.
-   Click and release once to stay in first person with the bow drawn,
-   click and release again to restore third person. Check a shot after
-   the first release and a swap to melee while aimed. Melee restores
-   third person and a later bow draw works normally. Repeat the two-tap
-   sequence on touch.
-10. **Make tracking and overlapping cues work.** Main-quest Stop
-    tracking leaves the same objective active. Make it clear the tracked
-    state and its HUD pin while keeping quest progress, and allow
-    retracking from the journal. Merge coincident objective labels into
-    one distance and give the tracked objective priority. Keep discovery
-    and chapter banners clear of the reticle and tracker, and prevent
-    toasts from painting over open panels. Test Stop tracking, then
-    Track again on the same step. Track two jobs that share a target,
-    trigger a chapter change during combat, and trigger a toast while
-    the pack is open. Check one distance, a readable reticle and
-    tracker, and an unobstructed pack. On desktop the Chart must open
-    with all four zone edges reachable by pan or Centre and zoom.
-11. **Restore the boss roar.** Two boss beats call for a sound that
-    never plays. Trigger each beat after enabling sound with the first
-    input. Hear one roar at each and confirm the log is free of
-    unknown-sound warnings.
-12. **Keep the cape clear at gameplay distance.** The cape cuts through
-    limbs and the saddle and can sweep across the lower-left view. Check
-    a tight left and right turn on foot, a whip pull and landing, and a
-    mounted turn in portrait. The cloth follows each move without
-    passing through the torso or saddle or veiling the stick area.
-13. **Show a loading screen.** The first 4–8 seconds on a cold load can
-    be a flat brown frame. Show a finished blue-and-ochre caravan chart
-    in the initial view, with the wreck, well and Sleeper picked out,
-    one short story line, and three loading stages that advance with
-    actual readiness. Transition as soon as the title is ready. Test
-    cold, warm and throttled loads in both phone orientations and on
-    desktop. The chart appears before the 3D scene, shows real progress
-    during a long load, and adds no timed wait once ready.
+- **Safe first steps and fair aggro.** Skitterers killed an idle
+  newcomer at the wreck in about 40 seconds. The Salt Road then
+  pulled four level-3 jackals and a rare onto a level-1 player.
+  Keep Imra and the starting pocket safe. Show move, strike and
+  dodge once before the player steps out to fight, with a waterskin
+  hint when healing becomes available. Keep higher-band packs away
+  from the level-1 road. Let one enemy attack at a time in the
+  opening and at most two elsewhere, counting adds during a boss
+  fight. Give each attack a readable windup, with a directional
+  cue before an offscreen hit, and let pursuers peel off when the
+  player retreats. From New Game, idle 60 seconds, talk to Imra,
+  then take the normal road to Lastwater. Check zero idle damage,
+  one taught fight and no forced higher-band pull. Count concurrent
+  attackers on the road, Rib Walk and in Rusk's approach fight.
+- **Clear the view in the fights and finale.** Walls, awnings,
+  wreck carts and Glasslings hide the hero or fill the view. The
+  finale puts the lens inside Uzur-Tor. Bring the third-person
+  camera in ahead of solid surfaces, fade intervening foreground
+  props when needed and keep the final shot outside the falling
+  body. Reproduce the wreck fight beside the cart, a full turn at
+  Nettle's stall, the whip pull against Lastwater Rock, a close
+  Glassling fight and the dungeon approach. In portrait and
+  landscape, the lens should stay outside surfaces and the hero
+  and close attacker should remain readable. Finish the crown
+  strike from each side and see the boss fall in both takes.
+- **Reach the person or passage the marker promises.** At the well
+  the marker sends you through the stall wall, and the camel
+  marker points through pen rails. Lead via the actual entrances
+  and leave a clear space to interact at the street side of the
+  stalls and bounty board. Give the board a visible approach
+  prompt. With the lash step active, make Talk and Shop separately
+  selectable from one standing spot at Old Nettle's. Follow the
+  marker from both sides of the well on the first try, advance
+  the story by talking and open the shop from that same spot.
+  Follow the camel exit marker without backing out of the fence
+  and use the board from its marked approach.
+- **Make Patience reliable.** The 5.5 m/s trot loses to the 6.4 m/s
+  run, and on an open race leg Patience crawled or stopped for
+  4–10 seconds and threw the rider. Target at least 7.5 m/s for
+  the normal trot on firm sand and retain a stamina-limited
+  gallop. Let the rider's first stick input steer through a
+  turn without the camera yaw pulling it off course. Time
+  30 m at steady trot in four seconds or less. Ride out of the
+  pen and finish three Dry Run laps, including the dune bend,
+  with no forced dismount or terrain stall while holding
+  forward on the marked course.
+- **Put The Dry Run in order.** Hask credits a ride at unlock,
+  before you have ridden, and dying restarts the countdown on
+  foot at the pool. Check four states in one save. An unlocked
+  but unridden camel gets first-ride dialogue. The introductory
+  ride to the Erg and back earns Hask's acknowledgement and
+  opens the race. Death mid-race cancels that attempt. Returning
+  to the start mounted and explicitly retrying starts one fresh
+  countdown.
+- **Keep the Singer ride playable.** A Gilt Finback killed a rider
+  during this required step. Keep the hook, mount and intended
+  ride line clear of outside attacks through the dismount. Make
+  the next steering target readable from the saddle. Take the
+  step with the rare alive nearby and steer to the required
+  dismount under ordinary input, with no incoming hit from it.
+- **Restore Old Clatter and contain Rusk.** Old Clatter vanished
+  after killing the player. Rusk joined a nearby fight before
+  the player sought him out. Show Clatter's emergence tell in
+  time to retreat, then verify that a death and return to his
+  site restores an engageable encounter. Clear the nearby
+  Redwall pack with Rusk out of combat, then enter his marked
+  encounter deliberately and verify it starts.
+- **Make Uzur-Tor's existing phases read and respond.** An archer
+  could clear legs and heart unhurt by standing at range. Make
+  the current stomp or sweep patterns reach the firing ground
+  with a readable warning and a clear escape. Reveal each rear
+  core from a reachable firing angle and cue the first whip
+  anchor from the ground and the next from each ledge. Give the
+  climb shrug a visible tell and a readable place to hold on.
+  Check both beats that should play the roar on an audio-enabled
+  run. With ordinary quest gear, verify that stationary fire
+  draws a response in both ranged phases, moving on the tell
+  avoids it, and the crown is reachable in one unbroken fight.
+- **Toggle desktop aim.** Right mouse currently drops aim on
+  release. With the bow out, click and release to stay in first
+  person, click again to exit, then verify that holstering or
+  switching to the blade restores third person. Repeat with the
+  rifle and check that touch still enters and exits aim.
+- **Make tracking and dialogue choices stick.** Stop tracking on
+  the main quest currently leaves it Tracked. Stop and re-track
+  it, reopen the Journal after each action and verify the marker
+  and tracker agree. With the main quest tracked, trigger Caravan
+  Under Attack and verify the next story step stays accessible.
+  At a multi-choice main-quest conversation, check that asking a
+  question returns to the choice list once and that agreeing to
+  proceed advances the step once.
+- **Resolve overlapping or clipped UI.** Two objectives at one
+  target print both distances on top of each other. Some
+  discovery and chapter text covers aiming or the tracker,
+  toasts cover open panels, and the desktop Chart can open
+  clipped at the zone edge. Co-locate objectives without stacking
+  labels and reserve distinct space for text and controls. At a
+  shared target during a level-up and a discovery, check one
+  legible distance and a clear crosshair. Open the Pack during
+  the notices, then open and recenter the Chart from a zone
+  edge. Check all three layouts for visible panel controls and
+  a readable tracker when it returns.
+- **Repair ledge and cloth contact.** Feet float on slopes, the
+  whip mantle snaps over the lip, the cape crosses limbs and
+  props, and a straight 25 m fall from Lastwater Rock can land
+  for free. Plant the feet before handing back control on a
+  mantle, keep the cape clear in turns, and give a straight rock
+  drop a readable fall consequence. Check a run across the
+  slope, a whip mantle and a quick about-face beside the awning.
+  Compare the rock drop with the intended slide descent, which
+  should still carry the player safely down.
+- **Show the trip into the dunes.** Cold load currently shows a
+  flat brown page for several seconds. In the first visible
+  frame, show a Salt Road illustration with the Sleeper far
+  off, a short caravan line and progress tied to actual loading
+  stages. Rotate three practical travel hints, including how
+  to read a whip lip. On throttled cold boot, verify the art,
+  readable hints and advancing stages before the title. On a
+  warm boot, verify the title opens as soon as it is ready.
+
+**Done when** these checks pass and a fresh level-1 save reaches
+the epilogue using ordinary play and earned gear, including the
+whip, Singer and slide steps. Take one deliberate death and use
+Continue after the epilogue. Verify progress at each restart.
 
 ## Five borrows, ranked
 
-### 1. Give every attack a turn
+### 1. Two waves at the cistern
 
-**Expected lift** M7 5 → 7, A5 6 → 7.
-
-**Build**
-
-Across the dunes, at most two attackers can commit to the hero at once,
-including attacks already in flight. Others circle, reposition or hold
-at range until there is an opening. Keep at least 0.65 seconds between
-the first readable tell and damage on ordinary attacks. A skitterer
-sinks low then lunges through a short wedge on the sand. A raider marks
-a longer, narrow shot lane with a raised rifle and a sand streak before
-it can hit. Give both a visible recovery the player can punish. An
-attacker outside the frame gets a directional edge cue from the start of
-its tell, including in first-person bow aim. If two tells overlap, give
-the player a clear way out of both.
-
-Record 20 seconds each at the wreck-side pack, Rib Walk, Redwall camp
-and a caravan defence with four or more hostiles nearby. Count attackers
-from windup through impact, including live projectiles. Check that the
-count never exceeds two, every damaging attack has a prior tell, and the
-edge cue moves with the threat. In portrait, dodge each of the two
-ordinary attacks and land a hit during its recovery. Repeat with the
-attacker starting off screen.
-
-**Source**
-
-Outside bar for combat (catalogue M7, GW2 §7.2) sets two attackers,
-advance telegraphs and an off-screen warning. Cratefall's A5 review
-describes small foes coiling and lunging, and a charger that winds up
-before a marked ram. [Cratefall merged review,
-A5](../../cleanroom-cratefall/REVIEW.md)
-
-### 2. Follow the road by its next landmark
-
-**Expected lift** W10 5 → 7, G4 5 → 7, P3 5 → 6, P4 5 → 6.
+**Lift** — W6 6 → 7, W9 6 → 7, M7 6 → 7 after repairs, A5 6 → 7.
 
 **Build**
 
-Give four routes a visible next bend or opening before the current one
-falls out of view. Lead the Salt Road approach into Lastwater with a low
-cloth waymark and a view of the gate. Skirt the well to Nettle's public
-counter through a gap between two low water jars. Lead Patience out
-through the east rails toward a split windpost on the Erg approach. Mark
-the Undercroft stair behind the Red Gate with a recessed blue lamp and
-keep the high edge bounded by broken stone wherever the path runs
-alongside it. On each route, keep the next guide point on walkable
-ground and advance it past the bend once the player clears it. Use low
-dressing and setbacks so the guides, the lane and the landmark all read
-from eye level. Keep the shoulder camera clear while the player follows
-these bends at a run or on the camel.
+Put a short, optional water watch at a cistern on the way from
+Brask's range to the bounty board. Show a drover drawing up the
+bucket and a signal cloth the player can raise to start. Across
+two waves, show skitterers crouch before their leap, then a
+jackal dig in before a straight rush. A sidestep exposes the
+jackal for a clear counter. Give each tell at least 0.8 seconds
+and the counter window at least 1.2 seconds. Carry the readable
+poses and recovery beats into encounters with those enemies on
+the Salt Road and at Rib Walk. Keep the first wave to one active
+attacker and the second to at most two. Show wave and enemies
+left. After the second wave, the drover draws a waterskin refill
+and pays a small purse on the first clear. Death or walking out
+visibly ends the watch and lets the player restart from the
+cloth.
 
-Follow each route three times, including one pass with the Chart closed
-and the objective marker hidden. Ride Patience's leg at travel speed.
-Each approach should lead to the actual opening on the first try with
-zero jumps over trim, snags, wall-pointing cues or guesswork at a blind
-split. Turn back and sweep the camera at each opening. Each landmark
-should still read and the foreground should leave a clear view of the
-hero and route.
+Check both waves with sound off in portrait. Raise the cloth,
+read the tells and win with a blade. Run it again with the bow,
+and check for a clear fail and reset on a separate attempt.
+Target 45–75 seconds for a clear. Time two fresh 15-minute runs,
+one taking the watch and one passing it, by the game clock.
+Look for new sights every 20–40 seconds on average, interactions
+roughly every 1–2 minutes, two or three set pieces and a payoff
+before the stop. On the watch route, replace the long stretch of
+uninterrupted talks with the fight and a quiet walk to the next
+hand-in. Count first sightings of places, people and events as
+notices.
 
 **Source**
 
-Outside bar for W10 takes the landmark-always-in-view rule from Wind
-Waker and spells out snag-free marked routes and guarded edges. The
-outside bar for P4 calls for the camera to pull in at a nearby obstacle.
-[Catalogue W10 and P4](../../CATALOGUE.md)
+Cratefall R3 (`f565b754b7a8`). W6 describes a sealed court with
+waves and a visible clear, M7 and A5 describe attack slots and
+pose-led counters, and W9 records active legs alternating with
+short traversal and payoffs. The media records four enemies
+left in a wave and shows a charge that can be dodged and
+countered. [Merged review](../../cleanroom-cratefall-r3/REVIEW.md) ·
+`showcase-zone-clean-room@17710a1:docs/media/features/long-shift-wave-p.jpg` ·
+`showcase-zone-clean-room@17710a1:docs/media/clips/dodge-counter.mp4`
 
-### 3. Put Lastwater to work
+### 2. Keep the desert in frame
 
-**Expected lift** A7 4 → 6, M1 5 → 6.
+**Lift** — G4 6 → 7 after repairs, P3 5 → 6.
 
 **Build**
 
-Animate three existing workers at their posts with one job action and
-one talk loop apiece. Fenn leans into filling and corking a skin, Nettle
-braces a lash against her knee and draws it taut, and Hask checks the
-saddle strap with both hands. Each turns to speak, then returns to the
-interrupted task. Add two named trail hands with their own circuits. One
-carries sealed skins from the well to the east gate and rests on a low
-sill. The other checks the road stakes outside that gate and stops at
-the trail edge to watch a passing caravan. Offset the circuits so there
-is a change in the plaza or at the gate within 30 seconds of arrival.
-Keep the trail hands out of player combat and keep quest interactions
-available.
+Give each of the four road entrances a normal walking view that
+points toward one recognisable destination. Use the Sleeper or
+a signal spire in the far layer where the route has a long view.
+At the Narrows, use a turn, shadow and a visible opening to frame
+the way forward. In Wormgrave, carry the rib shadows and sand
+detail around the back of the arches so the return view reads as
+a place. Keep these compositions visible when the player
+approaches, turns and leaves. Carry the same camera clearance
+through mantle, camel, Singer and boss transitions, with the
+rider, usable lip or next climb anchor visible in its turn.
 
-Watch the plaza and gate for 90 seconds on a fresh arrival without
-taking a quest. See both walkers take different routes and all three
-jobs play. Interrupt each worker mid-task once. The worker faces the
-hero during the conversation, stays available for the quest or trade,
-then resumes within five seconds after closing dialogue.
+Walk in from all four roads and hold at the entrance and first
+bend. Find a landmark and a clear way toward it in each road's
+two views. Turn a full circle at the Narrows bend and on each
+side of the Wormgrave ribs. Check for a clean horizon, visible
+path and textured ground, including the shadowed backs. In both
+phone layouts, ride the Singer through a crest and finish the
+crown climb. The camera should clear terrain and bodies and
+settle on the next landing or target without a snap into rock.
 
 **Source**
 
-The outside bar for A7 calls for job routines, idle and talk loops, and
-townsfolk with their own work. Cratefall supplies the M1 example of
-porters on routes and named travelers who move through the hub under
-their own schedule. Its nine-second portrait market walk shows people in
-motion during a normal crossing. [Cratefall merged review, M1 and
-A7](../../cleanroom-cratefall/REVIEW.md) ·
-`docs/media/clips/town-life.mp4` (Cratefall)
+Outside bar. The catalogue's G4 uses Wind Waker-style road and
+edge framing with a landmark and a view that holds as you turn.
+Its P4 calls for the camera to pull in ahead of solid surfaces,
+as in Breath of the Wild. [Catalogue](../../CATALOGUE.md#g4-composition)
 
-### 4. Clear the view for the dunes
+### 3. Hear from the drovers
 
-**Expected lift** U3 4 → 6.
+**Lift** — M1 5 → 6, M4 6 → 7, U10 5 → 7.
 
 **Build**
 
-Use one objective chip under the compass. The quest owns it on the road,
-the caravan countdown or Dry Run timer takes it during that activity,
-and the quest returns when the activity ends. Reserve one edge slot for
-a one-line toast of 2.5 seconds. Keep HP visible during combat only and
-group Pack, Journal and rarely used actions behind one menu. Keep the
-water action at its regular thumb position when it is needed in a fight.
-Use the same button positions across exploration, combat, bow aim and
-camel travel within each orientation. Leave unused slots empty and bring
-up the interact prompt only at something the player can use. Cap combat
-at seven thumb buttons plus the movement stick, with one primary about
-18% of landscape safe-area height and all other buttons at least 44 pt.
+Give Lastwater two named independent drovers who walk between
+the well and the Salt Road and turn up on the shoulder during
+Caravan Under Attack. Let one report the trouble before it ends
+and the other give a different follow-up for a saved or lost
+caravan. Their own tasks should run while the player is
+elsewhere. Open a small signal drawer from one icon with an
+unread count. Give it a Road tab for those exchanges and a
+separate Notices tab. Offer two quick replies, a request for a
+route and a thank-you, and have the addressed speaker answer in
+character. Store the last exchange across Continue.
 
-Check exploration, melee, bow aim, mounted travel, the Dry Run and
-dialogue in portrait and landscape. Compare shared button centres before
-and after each transition. Trigger two discoveries during a fight and
-start and finish a timed activity. Verify a single toast slot, a single
-chip that returns to the quest, and a clear middle 40% of the view
-between 22% and 75% of screen height except for the prompt, reticle,
-waypoint and combat text. Check the desktop reticle and toast slots at
-1440p and ultrawide.
+Watch one event expire while staying in town and save the
+caravan on another. Verify that the same named figures can be
+seen on the road and heard in the drawer, the outcomes differ,
+and either reply produces its answer. Close and reopen the
+drawer in portrait and check the unread count clears on reading.
+Buy a waterskin upgrade and sell a Skitterer plate, then check
+the item count and marks.
 
 **Source**
 
-Outside bar for U3 from Jake's HUD rulings. It specifies health in
-combat, one chip owned by the current activity, one 2.5-second toast and
-fixed right-thumb positions. [Catalogue U3](../../CATALOGUE.md#u3-hud)
+Cratefall R3 (`f565b754b7a8`). M1 records two named simulated
+adventurers at the drop and brief replies tied to play. M4 and
+U10 record channel tabs, quick replies and a collapsed phone
+badge. The media shows named traffic in the field and the open
+chat panel. [Merged review](../../cleanroom-cratefall-r3/REVIEW.md) ·
+`showcase-zone-clean-room@17710a1:docs/media/features/zone-chat-p.jpg`
 
-### 5. Give the Long Signal a finish
+### 4. Give Lastwater a working shift
 
-**Expected lift** P7 5 → 7.
+**Lift** — A7 4 → 6, M1 6 → 7 after the drovers.
 
 **Build**
 
-When the player makes the final report in Lastwater after Uzur-Tor
-falls, open one completion card over the well in evening light. Show the
-earned level, chapters completed out of 10, vistas out of 8, and
-recovered echo tablets out of 12. Give the card one action, “Stay in
-Lastwater,” to return to the well with The Lost String and the remaining
-pursuits available. Record completion at the final report so the
-finished quest and earned counts survive closing the game at the card or
-after returning to play.
+Give Fenn and Old Nettle one work loop and one talk gesture
+each. Fenn draws and caps a skin, with a hand on the stopper
+when speaking. Nettle braces leather and braids a lash, setting
+it down to answer. Have two well carriers walk between the
+shade and the pool on staggered 45–75 second loops, set their
+jars down and trade a brief greeting on passing. Turn each
+speaker toward the player, including Imra at the wreck, and
+resume their task or route on closing dialogue. Keep the
+vendors within easy reach of their interaction spots.
 
-Play one fresh level-1 save through the final report using earned gear
-and levels, with no skips or debug boosts. Do the lash climb, dune slide
-and Singer ride in that same run. Take a deliberate death before the
-final boss, resume from the pool or camp, then finish all three boss
-phases in one attempt. Check the card against the journal, Continue from
-the title, and confirm the completed story, gear and follow-up quest are
-still available without replaying the fall or final report. Check the
-card fits in portrait and landscape.
+Watch one full cycle from the plaza with the HUD closed. See
+both work loops and a carrier complete a trip. Talk to Fenn
+and Nettle mid-task, once from each side, trade, and see them
+resume. Approach Imra from behind and see her turn before her
+first line. No carrier should block the route round the well.
 
 **Source**
 
-Nalati's P7 review logged two fresh-save runs ending at level 15, a
-death and recovery at the fire, and Continue restoring the finished
-quest. Its ending card appears after the last conversation and shows
-four earned totals. [Nalati merged review,
-P7](../../cleanroom-nalati/REVIEW.md) · `docs/media/hud/ending-p.jpg`
-(Nalati)
+Outside bar. A7 calls for an MMO hub with readable idle and
+talk loops, small routines between work and the well, and
+ambient townsfolk with no quest to offer. Use the duration of
+one short plaza visit as the scale.
+[Catalogue](../../CATALOGUE.md#a7-npc-animations)
+
+### 5. Leave the sand visible
+
+**Lift** — U3 4 → 6.
+
+**Build**
+
+Give the minimap one chip. It shows the next story step while
+travelling and the current timer or wave while an activity is
+engaged. Keep the next story step a tap away while it is
+borrowed. Show HP and target state during combat, then fade
+them. Give new tips, discoveries and level-ups one edge toast
+slot for 2.5 seconds each. Keep marks, the Pack and the
+Journal in one menu. Use stable right-thumb slots with icons
+for exploring, melee, aiming, riding and the boss. Show at most
+seven actions in a fight, with a primary around 18 percent of
+landscape height and other visible touch targets at least
+44 pt. Hide unavailable actions. Keep desktop's keyed hotbar
+and use the same chip and toast priority there.
+
+In portrait and landscape, go from walking to riding, bow aim,
+melee and a level-up while fighting. Check the slot positions
+against the safe area in each orientation. Count the actions,
+measure the smallest target, and verify HP returns with the
+fight and fades afterward. Trigger an event and a discovery
+while aiming and check one toast at a time. Keep the middle
+30–70 percent of screen width and 22–75 percent of height
+clear except for prompts, combat text, crosshair and waypoint.
+Check the same toast behaviour at desktop width.
+
+**Source**
+
+Outside bar. U3 records Jake's one chip, 2.5-second single
+toast, combat-only HP, icon-and-badge chat and fixed right-thumb
+positions. The rubric gives the touch action budget and clear
+centre. [Catalogue](../../CATALOGUE.md#u3-hud) ·
+[HUD anchors](../../RUBRIC.md#u-ui-and-hud-well-designed)
 
 ## Projected scores
 
-| Category | Review | After round 1 | Changed criteria |
-|---|---:|---:|---|
-| G · Graphics | 6.00 | 6.33 | G4 5 → 7 |
-| W · World | 6.92 | 7.17 | W1 6 → 7, W10 5 → 7 |
-| M · MMO | 6.25 | 6.67 | M1 5 → 6, M7 5 → 7, M8 6 → 7, M9 6 → 7 |
-| A · Animation | 5.50 | 5.88 | A5 6 → 7, A7 4 → 6 |
-| U · UI and HUD | 5.50 | 6.40 | U2 0 → 6, U3 4 → 6, U11 6 → 7 |
-| P · Polish | 5.50 | 6.33 | P3 5 → 6, P4 5 → 6, P5 6 → 7, P7 5 → 7 |
-| **Overall** | **5.94** | **6.46** | Mean of six category scores before rounding |
+Estimates from the merged scores, conditional on the checks
+passing. Each category averages its measured criteria. The
+overall score averages the six unrounded category scores.
 
-The loading-screen gain comes from filling a missing screen. U4 and P6
-stay unscored pending real-phone play. P5 and P7 depend on the fresh run
-and recovery checks passing.
+| Category | Fix first | Five borrows | Projected |
+| --- | --- | --- | ---: |
+| G | G4 5 → 6 | G4 6 → 7 | 6.33 |
+| W | W1 6 → 7, W10 5 → 6 | W6 6 → 7, W9 6 → 7 | 7.25 |
+| M | M7 5 → 6, M8 6 → 7, M9 6 → 7 | M1 5 → 6 → 7, M4 6 → 7, M7 6 → 7 | 6.83 |
+| A | A2 5 → 6 | A5 6 → 7, A7 4 → 6 | 6.00 |
+| U | U2 0 → 6, U11 6 → 7 | U3 4 → 6, U10 5 → 7 | 6.60 |
+| P | P4 5 → 6, P5 6 → 7, P7 5 → 6 | P3 5 → 6 | 6.17 |
+
+**Projected overall** — **6.53/10**. U4 and P6 stay `?` until
+measured on a real phone. P7 gets credit for the fresh run and
+restarts. The slot and layout checks are emulation targets.
 
 ## Not this round
 
-- Retiming the six-minute stretch of town dialogue and measuring the
-  full opening at 15 minutes.
-- Chat, a day/night clock, caravan smoke visibility and wagon-state
-  feedback.
-- Five-colour level cons, new combat activities and a character sheet.
-- A close-up art pass for the Glass Flats, Marrow Spire, Cantor's
-  chamber and town façades.
-- Hero foot planting and weight transfer, Singer silhouette and breach
-  effects, and zone-wide fall physics.
+- Rebuild the Glass Flats, Marrow Spire, Lastwater facades and
+  the Cantor's chamber as environments.
+- Remake the golems, wardens and Singer models or the hero's
+  close-up face and hands.
+- Add a running day/night clock, level-con expansion or new
+  postgame reward tracks.
+- Redesign the caravan's distance signal and wagon-state display.
+- Add a character sheet and a dedicated zone-complete card.
+- Tune the full audio mix and measure sustained phone framerate.
 
 ```json
 {
@@ -329,27 +353,54 @@ and recovery checks passing.
   "author": "codex",
   "review_sha": "5c253924807a27d7f932311493db604990b2aacf",
   "fix_first": [
-    "Safe start and first controls",
-    "Stop the road and Singer ambushes",
-    "Make named fights deliberate and retryable",
-    "Make Uzur-Tor answer ranged fire and show the ascent",
-    "Keep the camera outside geometry",
-    "Separate talk, trade and approach prompts",
-    "Repair Patience's footing and exit",
-    "Correct Hask's offer and Dry Run recovery",
-    "Toggle desktop bow aim",
-    "Make tracking and overlapping cues work",
-    "Restore the boss roar",
-    "Keep the cape clear at gameplay distance",
-    "Show a loading screen"
+    "Safe first steps and fair aggro",
+    "Clear the view in the fights and finale",
+    "Reach the person or passage the marker promises",
+    "Make Patience reliable",
+    "Put The Dry Run in order",
+    "Keep the Singer ride playable",
+    "Restore Old Clatter and contain Rusk",
+    "Make Uzur-Tor's existing phases read and respond",
+    "Toggle desktop aim",
+    "Make tracking and dialogue choices stick",
+    "Resolve overlapping or clipped UI",
+    "Repair ledge and cloth contact",
+    "Show the trip into the dunes"
   ],
   "borrows": [
-    {"title": "Give every attack a turn", "criteria": ["M7", "A5"], "source": "outside"},
-    {"title": "Follow the road by its next landmark", "criteria": ["W10", "G4", "P3", "P4"], "source": "outside"},
-    {"title": "Put Lastwater to work", "criteria": ["A7", "M1"], "source": "Cratefall"},
-    {"title": "Clear the view for the dunes", "criteria": ["U3"], "source": "outside"},
-    {"title": "Give the Long Signal a finish", "criteria": ["P7"], "source": "Nalati"}
+    {
+      "title": "Two waves at the cistern",
+      "criteria": ["W6", "W9", "M7", "A5"],
+      "source": "Cratefall R3"
+    },
+    {
+      "title": "Keep the desert in frame",
+      "criteria": ["G4", "P3"],
+      "source": "outside"
+    },
+    {
+      "title": "Hear from the drovers",
+      "criteria": ["M1", "M4", "U10"],
+      "source": "Cratefall R3"
+    },
+    {
+      "title": "Give Lastwater a working shift",
+      "criteria": ["A7", "M1"],
+      "source": "outside"
+    },
+    {
+      "title": "Leave the sand visible",
+      "criteria": ["U3"],
+      "source": "outside"
+    }
   ],
-  "projected": {"G": 6.33, "W": 7.17, "M": 6.67, "A": 5.88, "U": 6.40, "P": 6.33}
+  "projected": {
+    "G": 6.33,
+    "W": 7.25,
+    "M": 6.83,
+    "A": 6.00,
+    "U": 6.60,
+    "P": 6.17
+  }
 }
 ```
