@@ -13,3 +13,13 @@ opt-in stage-once-three-views, clips and trailers in the pool, and a
 QA script with contact sheets so the agent reads ~10 sheets, not ~500
 takes. Jake took all four recommendations, including moving Cratefall
 onto the shared kit.
+
+## FM6: the checks
+
+`kit/qa.mjs` decodes every take small with ffmpeg (16 at once) and
+flags black, flat, loading and title-card frames, a take that is
+another shot's, takes that changed a lot or not at all in a re-shot
+section, and clips that go black, freeze or carry the wrong poster.
+Every planted fault was caught on Nalati and Sky Reach, with no hard
+false flag on either clean library. It runs in about 7 s and draws
+one contact sheet per section, so the agent reads sheets, not takes.
