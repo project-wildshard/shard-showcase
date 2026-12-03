@@ -1,0 +1,105 @@
+{
+  "scope": "Static East E02 art fit in archived Copperline Yard study. Donors and procedural divider/reels retain archive poses. Original lanes preserved. Not a canonical map update or a runtime loading or interaction test.",
+  "source": "91a7c64ecc0a1d11f0ab96692d47fc535de5bbca",
+  "priorLaneHits": 810,
+  "dividerBays": 20,
+  "cargoGroundSamples": 98,
+  "unchangedLaneFloors": 2366,
+  "edgeDrainClearanceSweeps": 276,
+  "positiveLaneReserve": 3.80264978132762,
+  "poses": [
+    [
+      12.86,
+      -0.04899999925494311,
+      27.33,
+      -0.105
+    ],
+    [
+      14.13,
+      -0.050109034870751065,
+      23.42,
+      2.45
+    ]
+  ],
+  "bounds": [
+    [
+      [
+        11.22264978132762,
+        -0.04900000000000118,
+        26.351016928283453
+      ],
+      [
+        14.497350218672379,
+        0.8676629321873176,
+        28.308983071716543
+      ]
+    ],
+    [
+      [
+        13.108769694998134,
+        -0.04899999999999986,
+        22.562078620451505
+      ],
+      [
+        14.971292533691345,
+        1.23061525216233,
+        24.476267710888393
+      ]
+    ]
+  ],
+  "pins": {
+    "../../demos/copperline-yard/scene.mjs": "150bff5022952edab1055a6e885f4ed0b63a37644b4f3e3e6f2cb1a4d2d92b40",
+    "../../demos/copperline-yard/kit.mjs": "74da552abe94edd9b44b2b64825d5f3f18ea097bc0fb8fa32bca3867ceaa16eb",
+    "wsc-prop-053-e02-dock-face.glb": "ba9c879941f7e8f3fd87dd35aa50f2fed934cf50961b85bc7a27d8ee517c32bd",
+    "wsc-prop-054-yard-shed.glb": "fd3f5e9c0964375df9e54cf342fa9707ce2fba4e8d7df763ab258c33c195d291",
+    "wsc-prop-058-shipping-container.glb": "8bd1c2bca075256315a8bf5a76b5da489b3e42fca0def63d06088031695232af",
+    "wsc-prop-046-conifer-tree-far.glb": "43362bfe9c1673367c0065eef2eb88759564a69df379feb2f27dc140e9a699a6",
+    "wsc-prop-009-stacked-pallets.glb": "65c4445da8e7b3faf5f860b3280fb191646fb6951deeb9a950aea9eaa87e2ace",
+    "wsc-prop-020-cable-spool.glb": "f6aee08b1e445990bf6b5334c62966567f59008f8298b9db11bd9ab2fdcb2210"
+  },
+  "assets": [
+    {
+      "filename": "wsc-module-104-kiln-cradle-ceramic-cargo.glb",
+      "bytes": 698864,
+      "triangles": 19752,
+      "meshes": 14,
+      "min": [
+        -1.565000057220459,
+        -7.450580707946131e-10,
+        -0.8199999928474426
+      ],
+      "max": [
+        1.565000057220459,
+        0.9166629314422607,
+        0.8199999928474426
+      ],
+      "sha256": "0993cb95a21416dc218a9b3997be082010f350b9e34d5796dcb6e1e3e527adf2"
+    },
+    {
+      "filename": "wsc-prop-163-kiln-cradle-transfer-trolley.glb",
+      "bytes": 168044,
+      "triangles": 2724,
+      "meshes": 9,
+      "min": [
+        -0.6265000104904175,
+        0.001109034870751202,
+        -0.8700000047683716
+      ],
+      "max": [
+        0.6449999809265137,
+        1.280724287033081,
+        0.6887341737747192
+      ],
+      "sha256": "e5d3a30b6c4584959f5427c74b326fc5c3b5f59f8e7e416d630dd3a03749b71a"
+    }
+  ],
+  "reviewViews": [
+    "approach-desktop",
+    "detail-desktop",
+    "wide-desktop",
+    "before-desktop",
+    "approach-portrait",
+    "detail-portrait",
+    "wide-portrait"
+  ]
+}
