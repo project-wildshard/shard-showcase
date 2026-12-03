@@ -94,7 +94,7 @@ RA4 does not see RA1–RA3's findings until it has written its own.
 | RA3 | Commits, progress | counts by script | done b30f0587 |
 | RA4 | Manual, read cold | lane file, all cited | done b30f0587 |
 | RA5 | Result: ZR11 | both deltas in report | done b30f0587 |
-| RA6 | Report and page | doc + page live | done 2026-12-03 |
+| RA6 | Report and page | doc + page live | done 631185e5 |
 | RA7 | Manual redline | Jake has it | waiting on Jake |
 
 Outputs go in `support/remaster-audit/` next to this plan.
