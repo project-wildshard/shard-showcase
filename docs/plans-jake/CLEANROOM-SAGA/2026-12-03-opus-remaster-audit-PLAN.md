@@ -4,7 +4,8 @@
 
 > **State:** in progress, 2026-12-03. RA1–RA6 done: the report is
 > `docs/graphics/REMASTER-AUDIT.md`, the page
-> https://claude.ai/artifact/69wnSfkPxpv9hBaWvD8CzZ. Open: RA7, the
+> https://claude.ai/artifact/69wnSfkPxpv9hBaWvD8CzZ. Open: RA8 (the technique
+> ledger, Jake's follow-up) and RA7, the
 > redline `docs/graphics/REMASTER-MANUAL-REDLINE.md`, waiting on Jake
 > to pick its items. Ask: A34.
 
@@ -96,8 +97,22 @@ RA4 does not see RA1–RA3's findings until it has written its own.
 | RA5 | Result: ZR11 | both deltas in report | done b30f0587 |
 | RA6 | Report and page | doc + page live | done 631185e5 |
 | RA7 | Manual redline | Jake has it | waiting on Jake |
+| RA8 | Technique ledger | doc + page lead | open |
 
 Outputs go in `support/remaster-audit/` next to this plan.
+
+- **RA8: the technique ledger** (Jake, 2026-12-03, on the report:
+  *"nothing talks about 'what AAA graphics three.js techniques worked
+  and failed'"*, *"Its supposed to be a list of technical threejs
+  typescript techniques"*). One Opus lane per room writes
+  `techniques-brasscap.md` and `techniques-cratefall.md`: every look
+  technique the run tried, with the three.js API and code at head,
+  the parameters, the visible effect, the cost, and a verdict
+  (worked, failed, neutral) backed by frames, critic rounds and the
+  re-review. The coordinator merges both into
+  `docs/graphics/TECHNIQUES-THAT-WORKED.md` and leads the page with
+  it. Done when every verdict cites a SHA, a frame or a critic round,
+  and the merged doc ranks what to build first in the next room.
 
 - **RA1, RA2 (one per run): `brasscap-run.md`, `cratefall-run.md`.**
   A timeline in phases (start, plan, each loop, handover) with
