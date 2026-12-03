@@ -24,3 +24,23 @@
   sun, wrap light, additive spill for one hero prop; failures and the
   untried rungs. Jake then asked to fan out: GB4–GB11 and GB15 go to
   eight subagents in parallel, gathered here.
+- Fanout, ~30 minutes: eight Opus subagents wrote sections 3–10 and
+  the seven room notes into scratch from the ledgers and the rooms'
+  code; this session wrote §11 (one page of process, the redline's
+  essentials), spliced, and checked: every THREE.* and three.js
+  class name in the bible exists in 0.187 (a checker over all of
+  three's src and addons exports), all 92 old ids appear, no table
+  over 80 columns, no code line over 90. Fixed the agents' loose
+  cross-references and 1.9's claim that no governor exists (Cratefall
+  and Sky Reach have one). The bible is 4,400 lines, 121 entries.
+- GB13 as planned (tsc over every block) does not fit: blocks are
+  room excerpts that lean on their files; the API-name check against
+  three 0.187 is the check that goes red on a wrong name, and each
+  block names its file and SHA.
+- GB14: the skill and the room skill are pointers to the bible;
+  room-copy.mjs copies the bible, notes and skill, removes the old
+  manual and audit copies, and makes every copy stand alone (other
+  rooms become "the Western room" etc., links out dropped) and fails
+  if a cited note is missing or a copy names this repo. It caught
+  "Wildshard" in a reference note on its first run. Manual, redline
+  and audit report archived. D43 records it.

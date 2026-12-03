@@ -2,7 +2,7 @@
 
 > Written by: Claude (lane fable-gfx-refs)
 
-> **State:** research notes, 2026-12-02, behind [REMASTER-MANUAL.md](../REMASTER-MANUAL.md) and the
+> **State:** research notes, 2026-12-02, behind [HOW-TO-GRAPHICS-BIBLE.md](../HOW-TO-GRAPHICS-BIBLE.md) (first written for the old remaster manual) and the
 > [audit](../2026-12-02-graphics-audit.md). Not maintained after that date.
 
 Web sources only. `(unverified)` means no source confirmed it. Without

@@ -3,7 +3,7 @@
 > Written by: Claude
 
 > **State:** current, 2026-12-02. A point-in-time audit. The manual it feeds, now in its second edition, is
-> [REMASTER-MANUAL.md](REMASTER-MANUAL.md); the research behind it is in [reference/](reference/). Moved here from
+> [REMASTER-MANUAL.md](../../project/archive/graphics/REMASTER-MANUAL.md) (archived; replaced by [HOW-TO-GRAPHICS-BIBLE.md](HOW-TO-GRAPHICS-BIBLE.md)); the research behind it is in [reference/](reference/). Moved here from
 > meta `docs/graphics/` at `7dc63601` on Jake's word.
 
 Jake, 2026-12-02: *"Why is the showcase demo looking better then all the
