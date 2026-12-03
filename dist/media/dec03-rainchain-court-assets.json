@@ -1,0 +1,45 @@
+{
+  "coordinateSystem": "glTF Y-up, metres; original centered pivots with fitted positions in proof",
+  "assets": [
+    {
+      "filename": "wsc-module-107-rainchain-sandstone-catch.glb",
+      "triangles": 2128,
+      "meshes": 25,
+      "min": [
+        -0.4231368298550302,
+        0.003000000026077032,
+        -0.4674999986886978
+      ],
+      "max": [
+        0.42313682985503015,
+        0.16233999984711409,
+        0.4231368298550302
+      ],
+      "bytes": 187472,
+      "sha256": "9c7ce3dfe11129e3b0a86ba49cbd3b4cb3a3fb7576b845d5371469998942ddaa"
+    },
+    {
+      "filename": "wsc-prop-166-brasswick-copper-rainchain.glb",
+      "triangles": 19560,
+      "meshes": 56,
+      "min": [
+        -0.14923989254491588,
+        0.2629981114442009,
+        -0.41501740324696745
+      ],
+      "max": [
+        0.14923989254491588,
+        2.9718301422195896,
+        0.1630821562477135
+      ],
+      "bytes": 174772,
+      "animation": {
+        "name": "Runoff | 3 s loop",
+        "loopSeconds": 3,
+        "tracks": 20,
+        "measuredDropletMovementM": 0.035598506661030274
+      },
+      "sha256": "077556b0435630b236505db702d77e24c22f06663f4db01bc48ce0d1668afe25"
+    }
+  ]
+}
