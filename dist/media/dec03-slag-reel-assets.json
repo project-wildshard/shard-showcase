@@ -1,0 +1,39 @@
+{
+  "coordinateSystem": "glTF Y-up, metres; original centered pivots with fitted positions in proof",
+  "assets": [
+    {
+      "filename": "wsc-module-110-slag-reel-footing.glb",
+      "bytes": 99500,
+      "triangles": 1096,
+      "meshes": 2,
+      "min": [
+        -1.9462376832962036,
+        -0.029999999329447746,
+        -1.0429861545562744
+      ],
+      "max": [
+        1.9574172496795654,
+        0.4399999976158142,
+        1.0496729612350464
+      ],
+      "sha256": "f5eedfd0d17fed7517aa67864d13e74f87d4a6693c7123ed788d5a8c7d6b0630"
+    },
+    {
+      "filename": "wsc-prop-169-slag-salvage-reel.glb",
+      "bytes": 511276,
+      "triangles": 18240,
+      "meshes": 3,
+      "min": [
+        -1.4950000047683716,
+        -0.1019105538725853,
+        -0.6499999761581421
+      ],
+      "max": [
+        1.4950000047683716,
+        1.559999942779541,
+        0.6499999761581421
+      ],
+      "sha256": "b78b79df342ca327e6a1b3b40e12816b9ff006ad7e0ca94a87b8bc0bcd2e7662"
+    }
+  ]
+}
