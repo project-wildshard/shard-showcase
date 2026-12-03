@@ -112,7 +112,7 @@ Each technique has these parts, in this order:
 
 | Area | Section | Old ids |
 |---|---|---|
-| Render base, budget, phone | [1](#1-render-base-budget-and-the-phone) | L, §4 |
+| Render base, phone | [1](#1-render-base-budget-and-the-phone) | L |
 | Light | [2](#2-light) | B |
 | Atmosphere and sky | [3](#3-atmosphere-and-sky) | C |
 | Surfaces | [4](#4-surfaces) | D |
@@ -412,7 +412,373 @@ Each cost a room hours; each has a fix.
 
 ## 2. Light
 
-*To write (GB3).*
+Light made the best screenshots in both rooms. Cratefall's two frames
+that every critic called best (the gate at night, the storm beacon)
+are baked lamps, wet streaks and god rays; Brasscap's light score rose
+7 to 8 on the tiers and the evening glow below. Build light before any
+surface work, and set it as light, not as paint.
+
+### 2.1 Sun shadows in tiers, redrawn only when needed
+
+- **Look**: long raking shadows near and far, without the cost of
+  cascades redrawn every frame.
+- **API**: a `THREE.ShadowBaseNode` subclass holding several
+  `DirectionalLight` shadow cameras, `shadow.autoUpdate = false`,
+  `shadow.needsUpdate` on a cadence; on the WebGL path,
+  `DirectionalLight.shadow` the same way. (three's `CSMShadowNode` is
+  the stock alternative; neither room used it.)
+- **Code** (Brasscap `src/base/light.ts:197`):
+
+```ts
+const moved = t.at.distanceTo(this.focus) > t.def.radius * 0.22;
+const due = (this.tick + i * 3) % t.def.every === 0;
+if (moved || due || !t.drawn) this.place(t, this.focus, t.def.radius, 560);
+// snap the centre to whole texels in light space so it does not swim
+const texel = (2 * r) / t.def.size;
+_c.copy(centre).applyMatrix4(_oi);
+_c.x = Math.round(_c.x / texel) * texel;
+_c.y = Math.round(_c.y / texel) * texel;
+```
+
+- **Values**: desktop 24 m at 2048 every frame (bias -0.0003, normal
+  bias 0.04), 100 m at 2048 every 5th frame (-0.0004, 0.14), the whole
+  zone at 4096 drawn once (-0.0006, 0.45); phone 40 m every 2nd frame
+  and the zone at 2048. Redraw when the focus moves 22% of a tier's
+  radius. Blend tiers with `smoothstep(0.84, 0.98)` at each edge.
+- **Cost**: four cascades every frame were 4,810 draws and 27 ms; the
+  tiers 944 draws and 9.0 ms (Main Street, desktop).
+- **Status**: proven (Brasscap; r4 measured lit-to-shadow 0.70 against
+  the target's 0.68; re-review: "long raking late sun throws long
+  shadows down the street").
+- **Trap**: a static sun is what makes "draw the zone map once"
+  legal. With a moving sun, redraw the far tier on a slow cadence.
+- **Source**: `reference/max-ladders.md` §1.
+
+### 2.2 A near map that holds only near casters
+
+- **Look**: the same picture at a third of the triangles in the sun
+  pass; and it lets 2.3 tell a post's shadow from a cliff's.
+- **API**: a `THREE.ShadowNode` subclass sharing the zone map's render
+  target, sampling it at the receiver slid toward the sun.
+- **Code** (Brasscap `src/base/light.ts:161`):
+
+```ts
+class SharedMapShadow extends THREE.ShadowNode {
+  setupRenderTarget(sh, builder) {
+    return (this.pool.rt ??= super.setupRenderTarget(sh, builder));
+  }
+  setupShadowPosition({ context, material }) {
+    const p = material.receivedShadowPositionNode
+      || context.shadowPositionWorld || positionWorld;
+    shadowPositionWorld.assign(this.slide ? this.slide(p) : p);
+  }
+  updateBefore(frame) { if (!this.slide) super.updateBefore(frame); }
+}
+```
+
+- **Values**: casters within 40 m toward the sun and 60 m behind; 2 m
+  overlap.
+- **Cost**: phone, Main Street 392 → 311 draws and 2.59M → 1.26M
+  triangles; the sun pass at camp 1.26M → 0.27M triangles.
+- **Status**: proven (Brasscap `5c81364`; RMSE 0.008 to 0.018 against
+  the full map, no visible change).
+- **Trap**: `builder.addSequentialNode(this)` in `build()` is what
+  makes `updateBefore` run before the maps are drawn.
+
+### 2.3 A lit side in cliff shade (the evening glow)
+
+- **Look**: posts, riders and stakes inside a mesa's shadow still
+  have a lit side and cast a shadow, so shade is not a flat wash.
+- **API**: in the shadow node's `setup`, where the near maps say lit
+  and the far maps say shadowed, add part of the sun back.
+- **Code** (Brasscap `src/base/light.ts:270`):
+
+```ts
+lit.assign(mix(lit, near.mul(far), inside(t.mat, true)));
+local.assign(mix(local, near, inside(t.mat, true)));
+// ...
+const glow = vec4(2.8, 3.0, 3.7, 0);
+lit.addAssign(float(1).sub(lit).mul(local).mul(glow));
+return lit.mul(smoothstep(0, 0.03, skyVis)).mul(cloudShade(positionWorld));
+```
+
+- **Values**: shadow factor (2.8, 3.0, 3.7) where only far casters
+  shade: brighter and bluer than the sun, which grazes at 14°.
+  Reached in three steps: (1.05, 1.05, 2.15), (2.1, 2.1, 3.4), then
+  these.
+- **Cost**: none; it reads maps already drawn.
+- **Status**: proven (Brasscap `653a65f`, `57ba07b`; r7: "every figure
+  and post has a dark line at the ground").
+- **Trap**: a factor over 1 works only at a low sun, where N·L is
+  small; at a high sun the shade would outshine the sun. It needs 2.2.
+
+### 2.4 Contact: GTAO, and a disc under every figure
+
+- **Look**: feet, crates and posts sit on the ground.
+- **API**: `ao()` from `three/addons/tsl/display/GTAONode.js` at half
+  resolution, fed from the scene pass's MRT; one `InstancedMesh` of
+  `CircleGeometry` discs with a `MeshBasicNodeMaterial`. On the WebGL
+  path, `GTAOPass` or Cratefall's half-res obscurance.
+- **Code** (Brasscap `src/base/gfx.ts:145`, `:340`):
+
+```ts
+// occlusion over the lit picture, fading out of bright pixels and haze
+const targets = mrt({ output, normal: veiledNormal(normalView), velocity });
+targets.setBlendMode('normal', new THREE.BlendMode(THREE.MaterialBlending));
+scenePass.setMRT(targets);
+const occ = ao(depth, normal, camera);
+occ.resolutionScale = 0.5; occ.radius.value = 1.2; occ.thickness.value = 1.5;
+const luma = dot(lit.rgb, vec3(0.3, 0.5, 0.2));
+hdr = vec4(lit.rgb.mul(mix(occ, float(1),
+  max(smoothstep(0.35, 1.6, luma).mul(0.75), nrm.a))), lit.a);
+
+// the disc: one draw for 16 bodies
+m.colorNode = vec3(0.05, 0.02, 0.05);
+m.opacityNode = float(1).sub(smoothstep(0.05, 1,
+  length(positionGeometry.xz))).mul(attribute('k', 'float'));
+k.setX(n, 0.78 * (1 - 0.55 * skyAtPoint(_footP.set(x, fy + 1, z))));
+```
+
+- **Values**: GTAO radius 1.2, thickness 1.5, half resolution,
+  temporal filter on; fades out between luma 0.35 and 1.6. Disc radius
+  `clamp(half * 1.3 + 0.2, 0.42, 1.8)` m, opacity 0.78 under rock and
+  0.35 under open sky, gone by 2.5 m off the ground.
+- **Cost**: GTAO in the one scene pass: 944 against 1,674 draws for a
+  prepass (9.0 against 15.8 ms). The discs: one draw.
+- **Status**: proven on desktop (r8 measured lum 0.203 under the boots
+  against 0.335 beside). **Failed on the phone**: no GTAO, and a 35%
+  disc under open sky is invisible (lum 0.346 against 0.340).
+- **Trap**: the rock fed its tilted normal to GTAO and got soot on
+  every cliff; feed the flat normal. Haze, dust and water must write
+  coverage into the normal's alpha (the "veil") or GTAO blackens them.
+  `positionLocal` on an instanced mesh already includes the instance
+  matrix; the first disc was invisible until it used
+  `positionGeometry`. On the phone, make the disc stronger or use
+  capsule shadows (untried).
+- **Source**: `reference/max-ladders.md` §3.
+
+### 2.5 Fill light as a light, not a pile of terms
+
+- **Look**: shade with colour and direction; warm stone bounce, a
+  lavender sky.
+- **API**: a custom `THREE.Light` whose `AnalyticLightNode` adds to
+  `builder.context.irradiance` (`registerNode`), so every node
+  material gets it. Stock alternatives: `HemisphereLight`,
+  `LightProbe`, `LightProbeGrid` (none tried).
+- **Code** (Brasscap `src/base/light.ts:60`):
+
+```ts
+const up = n.y.mul(0.5).add(0.5);
+const a = mix(air.groundCol, vec3(0.62, 0.41, 0.54),
+  up.mul(up).mul(up.mul(-2).add(3))).toVar();
+// canyon fill, gated by baked sky visibility, stronger on walls
+const fillK = ground ? pow(float(1).sub(skyVis), 3).mul(30)
+                     : pow(float(1).sub(skyVis), 1.5).mul(5.2);
+a.addAssign(mix(air.groundCol.mul(0.92).add(air.skyCol.mul(0.3)),
+  fill, 0.85).mul(open).mul(fillK).mul(sideways).mul(relief));
+builder.context.irradiance.addAssign(a.mul(skyEff)
+  .add(vec3(0.01, 0.009, 0.016)).add(cave).mul(Math.PI * 1.8));
+```
+
+- **Values**: sky (0.62, 0.41, 0.54), canyon fill (0.85, 0.66, 0.42),
+  the whole ambient ×1.8π. Measured: shaded walls within about 10 of
+  the target's RGB.
+- **Status**: proven, by churn: eight commits swung the shade violet
+  to warm, because the ambient grew to eleven special cases, each
+  fixing one frame.
+- **Trap**: law 3. Build one sky term (from a probe or
+  `LightProbeGrid`) and one bounce term (baked), and tune two numbers,
+  not eleven. Never tune shade to a painting's RGB frame by frame.
+- **Source**: `reference/max-ladders.md` §2.
+
+### 2.6 Baked sky visibility: one switch for "underground"
+
+- **Look**: caves, mines and interiors light differently from the
+  open air, with no seams.
+- **API**: a bake of hemisphere rays per vertex (vertex AO in an
+  attribute, read as `aoNode`) and a 3D grid of sky visibility at
+  10 m, read with `texture3D`.
+- **Code** (Brasscap `src/base/light.ts:17`):
+
+```ts
+const probe = texture3D(blank);
+const probeAt = positionWorld.sub(probeO).mul(probeInv);
+const probeIn = smoothstep(-0.02, 0.0, min(min(probeAt.x,
+  float(1).sub(probeAt.x)), min(probeAt.z, float(1).sub(probeAt.z))));
+export const skyVis = mix(float(1), probe.sample(probeAt).r, probeIn);
+```
+
+- **Values**: 10 hemisphere rays out 15 m per vertex; 10 m grid cells.
+  Brasscap reads `skyVis` in 23 places: sun off, cave fill on, varnish
+  off, exposure up.
+- **Status**: proven (Brasscap, from its bake).
+- **Trap**: fade to 1 outside the grid, or the edge draws a black
+  tower. A cave fill with direction (violet, stronger from below and
+  one side) let lamps read; a warm cave fill made every mine one
+  orange.
+
+### 2.7 Many lamps: a fixed pool, clustered
+
+- **Look**: warm, small lamps with a visible source, many at once.
+- **API**: a fixed set of `THREE.PointLight`s made once and assigned
+  to the nearest lamps each frame; `renderer.lighting = new
+  ClusteredLighting(256, 32, 24, 32)` on desktop.
+- **Code** (Brasscap `src/base/light.ts:383`):
+
+```ts
+const LAMP_GAIN = 2.4, LAMP_DECAY = 1.6;
+p.intensity = 0.44 * (l.radius / 3) ** 2 * Math.PI * 2.2 * k
+  * LAMP_GAIN * Math.pow(Math.max(l.radius, 2) / 2, LAMP_DECAY - 2);
+// a far lamp fades in over 50 m, not at a line
+let k = l.intensity * (1 - smoothstep(sc[i].d - l.radius, 100, 150));
+```
+
+- **Values**: 48 desktop, 12 phone; decay 1.6, not 2; fade between
+  100 and 150 m; flicker from two sines at 11 and 23.7 rad/s.
+- **Cost**: every slot in use in every frame shot; not timed alone.
+- **Status**: proven (Brasscap `3cb0848`; r8: "warm, small, with a
+  visible source").
+- **Trap**: a constant light count means no shader recompiles; never
+  add and remove lights. Decay 2 burned out the lamp's own post and
+  reached nowhere. Lamps cast no shadows; the pump house reads
+  "evenly lit".
+
+### 2.8 Fixed lamps baked into a map: zero draws
+
+- **Look**: hundreds of lamp pools, each yard its own colour, for the
+  cost of one texture read.
+- **API**: a `THREE.DataArrayTexture` over the zone (top-down), baked
+  on the CPU, read per fragment as irradiance. Cratefall uses it on
+  WebGL through a chunk patch; Brasscap on the phone through its fill
+  light.
+- **Code** (Cratefall `src/gfx/lighting.ts:474`; Brasscap
+  `src/base/pools.ts:25`):
+
+```ts
+// Cratefall: a pool with no visible source, into the same bake as lamps
+export function addPool(x, y, z, r, g, b, power, reach) {
+  const k = power / (Math.max(r, g, b, 1e-4) * 1.12);
+  pools.push(x, y, z, r * k, g * k, b * k, reach);
+}
+// Brasscap bake: per lamp, per texel in its radius
+const d = Math.sqrt(dx * dx + dz * dz + hang * hang);
+const win = 1 - (d / r) ** 4;
+const e = ((l.power * win * win) / Math.pow(Math.max(d, 1), l.decay)) * (hang / d);
+// Brasscap read (TSL): floor height in alpha, layers by height band
+const t = texture(map, wp.xz.div(ZONE)).depth(band(wp.y.add(0.4)));
+const dy = wp.y.sub(t.a.mul(512));
+const near = float(1).div(dy.mul(dy).mul(0.012).add(1));
+const facing = mix(0.4, 1, smoothstep(-0.7, 0.7, normalWorld.y));
+return t.rgb.mul(near).mul(facing).mul(poolsOn).mul(inside);
+```
+
+- **Values**: Cratefall 512² × 6 layers over 500 m; one hue per yard
+  (amber `0xffb866`, cold white `0xd6ecff`, teal `0x7fe3cf`, warm
+  `0xffd49a`); a flood mast as three tight pools (radius 13 from 9 m
+  up), not one wide one. Brasscap 250² at 2 m, 4 layers, half float.
+- **Cost**: no draws, no programs ("thirteen more baked pools; no
+  frame cost").
+- **Status**: proven (Cratefall: 7 of 8 experiments "yes", yards told
+  apart at night, the vault's four rooms each nameable from one frame;
+  the furnace glow in the re-review). Brasscap's phone use is unjudged.
+- **Trap**: the map is a plan of the ground, so walls get nothing from
+  it; Cratefall's wall bounce from it (two taps 11 and 24 m out along
+  the normal) was barely visible. Pools wider than about twice their
+  height read as a wash: more, smaller pools. Warm pools against a
+  blue moon; white pools drowned.
+
+### 2.9 The sun desaturated, the colour put in the sky
+
+- **Look**: paint keeps its hue at sunset: red, mustard, green and
+  blue fronts, not one orange.
+- **Code** (Brasscap `src/base/light.ts:359`):
+
+```ts
+const c = new THREE.Color(5.4, 3.0, 1.25);
+const grey = c.r * 0.3 + c.g * 0.5 + c.b * 0.2;
+return c.lerp(new THREE.Color(grey, grey, grey), 0.35);
+```
+
+- **Values**: the sun 35% toward its own grey; pale albedos drawn in
+  above luma 0.3 (`1 / ((pale - 0.3) * 2 + 1)`), so whitewash stops
+  glowing in shade; real paint is rarely over 0.6.
+- **Status**: proven (Brasscap `8187d8d`, `45a962b`; the palette is in
+  every "holding up" list r3 to r8; re-review colour 7 → 8).
+- **Trap**: a "correct" deep-gold sun turns every albedo the same
+  orange. Lowering Cratefall's midday sun from 59° to 41° changed
+  nothing but put more of the frame in one shade (reverted).
+
+### 2.10 Wrap light and a grey fill for leaves, cloth, skin
+
+- **Look**: a cactus or a cloak in full sun is green or red, not
+  black.
+- **Code** (Brasscap `src/base/mat.ts:224`):
+
+```ts
+const round = clamp(ndl.add(u.uWrap).div(u.uWrap.add(1)), 0, 1).sub(max(ndl, 0));
+const fill0 = air.skyCol.mul(0.55).add(air.groundCol.mul(0.6));
+const fill = mix(fill0, vec3(dot(fill0, LUMA)), 0.5).mul(u.uWrap).mul(1.7);
+const lift = mix(base, sqrt(base), 0.5);
+glow = glow.add(base.mul(air.sunCol.mul(round).mul(0.35)
+  .mul(smoothstep(0.5, 0.9, skyVis))).add(lift.mul(fill).mul(open)));
+```
+
+- **Status**: proven (Brasscap `4f37697`; the black saguaro, lum
+  0.128, left the fault list).
+- **Trap**: a saturated complementary fill (violet on green) has
+  nothing to multiply and gives black. Grey the fill.
+
+### 2.11 Hero light for one prop: additive spill meshes
+
+- **Look**: a glowing machine lights its plinth, floor and rims.
+- **API**: open cylinders and rings with `MeshBasicMaterial({
+  vertexColors: true, blending: THREE.AdditiveBlending, depthWrite:
+  false, toneMapped: false })`, falloff in vertex colour, colour set
+  each frame.
+- **Code** (Cratefall `src/world/vault.ts:523`):
+
+```ts
+const floor = new THREE.Mesh(fade(new THREE.RingGeometry(1.86, 4.4, 40, 4)
+  .rotateX(-Math.PI / 2), (v) => 0.8 * clamp(1 -
+  (Math.hypot(v.x, v.z) - 1.86) / 2.54, 0, 1)), this.bounce);
+// per frame: nearest band most, then roll off so it never burns out
+c.setRGB(c.r / (1 + c.r), c.g / (1 + c.g), c.b / (1 + c.b));
+```
+
+- **Values**: band weights 0.6/0.3/0.17/0.1; falloff squared;
+  `c / (1 + c)` roll-off.
+- **Cost**: 16 small meshes.
+- **Status**: proven for one hero prop (Cratefall, 3 experiments; the
+  regulator left the critic's list).
+- **Trap**: it lights shadowed and lit parts alike. A tool for one
+  prop, not a lighting system.
+
+### 2.12 Failed or unproven here
+
+- **A face reflector light** (F54, Brasscap): a point light held to
+  the speaker's face blew a white shirt out under auto exposure.
+  Unproven; see 10.4 on exposure.
+- **Cloud shadows** (B15, Brasscap): drifting patches on mesa tops,
+  invisible in stills; past 1.2 km they turn into stripes. Fade them
+  out with distance.
+- **A global night lamp gain** (Cratefall): 0.85 → 1.5 moved nothing
+  visible; the target wanted more lamps, not brighter ones.
+
+### 2.13 Untried here
+
+- **Reflections** (B13). API: `ssr()` from
+  `three/addons/tsl/display/SSRNode.js` on desktop; a cubemap from
+  `CubeCamera` refreshed rarely; planar `Reflector` for one water
+  plane. Cost: SSR is a full-screen pass. Both rooms' wet and river
+  surfaces ask for it.
+- **Lamp shadows**: one to three shadowed `PointLight`s near the
+  camera in caves (Brasscap's pump house).
+- **Probe light** (B10, the stock way): `LightProbeGrid` or
+  `ssgi()` for bounce; would replace 2.5's special cases.
+- **Light on vertical surfaces from baked lamps**: a low-res 3D
+  irradiance grid next to 2.8's map (Cratefall's lit cliffs).
+- **Source**: `reference/max-ladders.md` §1–4,
+  `reference/threejs-ecosystem.md` §2.2–2.6.
 
 ## 3. Atmosphere and sky
 

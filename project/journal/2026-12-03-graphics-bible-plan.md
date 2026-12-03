@@ -17,3 +17,10 @@
   factory swap, meshopt far LOD, the warm-up override, the ShaderPort
   bridge), the porting traps from both rooms, and Cratefall's WebGL
   route with its port order. Numbers checked against the ledgers.
+- GB3: section 2, light: tiered cached sun shadows, the near map
+  that borrows the zone map, the evening glow, GTAO plus contact
+  discs, the fill light as a light node, baked sky visibility, the
+  clustered lamp pool, Cratefall's baked lamp pools, the desaturated
+  sun, wrap light, additive spill for one hero prop; failures and the
+  untried rungs. Jake then asked to fan out: GB4–GB11 and GB15 go to
+  eight subagents in parallel, gathered here.

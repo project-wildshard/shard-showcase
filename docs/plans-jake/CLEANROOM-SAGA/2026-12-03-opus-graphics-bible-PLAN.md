@@ -2,9 +2,10 @@
 
 > Written by: Claude
 
-> **State:** in progress, 2026-12-03. Jake: "Go" (question tool), with
-> his picks below. Open: GB1–GB15, this session, in order. Ask: A34
-> (follow-up of the remaster audit).
+> **State:** in progress, 2026-12-03. Jake: "Go", then "use subagents
+> to write sections in parallel" and "fanout" (about 30 minutes): GB4–GB11
+> and GB15 by eight Opus subagents into scratch, assembled and checked
+> by this session; GB12–GB14 by this session. Ask: A34.
 
 Saga: [cleanroom saga](2026-11-26-opus-cleanroom-saga-master-PLAN.md).
 Surveyed 2026-12-03 against this repo at `9507f824`, Brasscap at
@@ -78,8 +79,8 @@ graphics doc an agent needs:
 | Row | Work | Done when | State |
 |---|---|---|---|
 | GB1 | Skeleton, laws, index | file + template | done 323190c8 |
-| GB2 | Render base, budget | section + code | done 09c7a564 |
-| GB3 | Light | section + code | open |
+| GB2 | Render base, budget | section + code | done 15d1859e |
+| GB3 | Light | section + code | done (next commit) |
 | GB4 | Atmosphere and sky | section + code | open |
 | GB5 | Surfaces | section + code | open |
 | GB6 | Form, terrain, far | section + code | open |
