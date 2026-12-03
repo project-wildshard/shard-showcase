@@ -43,13 +43,13 @@ review and it's mostly just a placeholder"*, with four points:
 Placeholders, one per point. Each is split into lane-sized rows,
 with done-when lines, once Jake reviews it.
 
-| Row | Work                                     | Done when       |
-|-----|------------------------------------------|-----------------|
-| PB1 | Improve the HUD                          | set at review   |
-| PB2 | Improve the graphics                     | set at review   |
-| PB3 | Improve the gameplay loop                | set at review   |
-| PB4 | Improve the art style and graphics theme | set at review   |
-| PB5 | Cratefall media: what the three-view     | see below       |
+| Row | Work | Done when | State |
+|---|---|---|---|
+| PB1 | Improve the HUD | set at review | open |
+| PB2 | Improve the graphics | set at review | open |
+| PB3 | Improve the gameplay loop | set at review | open |
+| PB4 | Improve the art style and graphics theme | set at review | open |
+| PB5 | Cratefall media: what the three-view | see below | open |
 |     | re-shoot (MV9) left                      |                 |
 
 PB5 holds what the MV plan's Cratefall row

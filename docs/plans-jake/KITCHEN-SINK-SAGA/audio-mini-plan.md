@@ -107,14 +107,14 @@ The cutscene's cue track is IN-GAME-CUTSCENES IC4 (W12). Estimate: W19 grows fro
 
 ## 7. Wave 2 rows
 
-| Row | What | Effort |
-|---|---|---|
-| AU1 | Briefs: 11 cues, 8 stings, the Titan intro, in the `orchestral.json` form | 0.25 d |
-| AU2 | Music: two seeds a cue, the pick, demucs stems, bar-exact loops, Titan layers (`stems.py --set showcase-template`) | 1 d |
-| AU3 | Stings and the Titan intro cue cut on onsets | 0.25 d |
-| AU4 | SFX: ~95 sounds through both engines, CLAP rank plus an ear check, `sfx_merge.py` | 1 d |
-| AU5 | Rows: music selection, zones and beds, positional loops, the cue map, robot calls | 0.5 d |
-| AU6 | Mix pass and the memory read (with K10) | 0.25 d |
+| Row | Work | Done when | Effort | State |
+|---|---|---|---|---|
+| AU1 | Briefs: 11 cues, 8 stings, the Titan intro, in the `orchestral.json` form |  | 0.25 d | open |
+| AU2 | Music: two seeds a cue, the pick, demucs stems, bar-exact loops, Titan layers (`stems.py --set showcase-template`) |  | 1 d | open |
+| AU3 | Stings and the Titan intro cue cut on onsets |  | 0.25 d | open |
+| AU4 | SFX: ~95 sounds through both engines, CLAP rank plus an ear check, `sfx_merge.py` |  | 1 d | open |
+| AU5 | Rows: music selection, zones and beds, positional loops, the cue map, robot calls |  | 0.5 d | open |
+| AU6 | Mix pass and the memory read (with K10) |  | 0.25 d | open |
 | | **Total** | **~3.25 d** (parent K9 holds 2 d) |
 
 All model runs under the model lock, batches under 30 minutes.

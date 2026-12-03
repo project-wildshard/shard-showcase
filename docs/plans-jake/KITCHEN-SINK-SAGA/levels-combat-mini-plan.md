@@ -169,44 +169,44 @@ Host bar: Kitchen Sink is the first real user (flat shards don't count): each ne
 naming the future rollout and Jake's G595 approval, tests 2–6 scored. Rows and ids only, server-safe except UI. The
 engine says `grade`, never "level" (its word for a map).
 
-| Row | What | Files | h |
-|---|---|---|---|
-| LV1 | Progression rows: range, attributes, growth, cap, XP, kill and gap tables, ranks, dice, death | `format/progression.ts` (new), `shardSchema.ts` | 4 |
-| LV2 | Pure formula module; golden tests (the three examples, the gap table) | `game/combat/levelMath.ts` (new) | 4 |
-| LV3 | Engine: `DamageRequest.damageType`, `.outcome`; a miss emits `damage.missed`, applies nothing; regen an attribute (default 4); `combat` rng stream | `engine/shared/combat/pipeline.ts`, `health.ts`, `engine/client/events/maps.ts`, `game/shared/rng.merge.d.ts` | 4 |
-| LV4 | Stat stage: one `damage.modify` answer (order 30): roll, S, G, A, Q, streak guard; levelled shards only (needs W6) | `game/combat/statStage.ts` (new), `game/client/session/play.ts` | 5 |
-| LV5 | Actor stats: player max HP via `setMaxHealth`; grade and the eight on each `AttributeSet`; strike `damage` → multiplier when levelled; boss phases as attribute effects (needs W11) | `game/combat/actorStats.ts` (new), `format/creatures.ts`, `bossProfiles.ts`, `eliteFeature.ts`, `engine/shared/entities/AnimalSim.ts` | 8 |
-| LV6 | Experience host: XP on `actor.died`, level-up with automatic growth, death XP loss, killer heal and reset, save keyed by shard (road = flat), achievements | `game/progression/experience.ts` (new), `game/shared/saves.ts`, `Progress.ts` | 6 |
-| LV7 | `scaling`, `tier`, `requirement`, `damageType`, `pierce` on W6's weapon and ammo rows (×0.6, no crit under requirement); parry stays W6 | `format/weaponProfiles.ts`, `heldEquipment.ts`, `engine/shared/combat/ammo.ts` | 4 |
-| LV8 | `pays: false` zones (no XP, no coins, with LE); quest `minLevel`; unlock-only rewards | `format/quests.ts`, `questSteps.ts`, `game/server/loot/Bounty.ts` | 4 |
-| LV9 | AS queries for grade and attributes (the Arc Sentry parries by PRE) | `format/scriptQueriesV2.ts`, `engine/server/script/queriesV2.ts` | 3 |
-| LV10 | 90 s band respawn; night-shift variant rows (L+1, XP ×1.25) | `format/populationRespawn.ts`, `eliteFeature.ts` | 3 |
-| LV11 | The whole system behind Developer until Jake plays it (E451) | `game/progression/experience.ts` | 1 |
-| LV12 | Flat-profile admission and the parity test (§5) | `test/levels-flat-parity.test.ts` (new) | 4 |
+| Row | Work | Done when | Files | h | State |
+|---|---|---|---|---|---|
+| LV1 | Progression rows: range, attributes, growth, cap, XP, kill and gap tables, ranks, dice, death |  | `format/progression.ts` (new), `shardSchema.ts` | 4 | open |
+| LV2 | Pure formula module; golden tests (the three examples, the gap table) |  | `game/combat/levelMath.ts` (new) | 4 | open |
+| LV3 | Engine: `DamageRequest.damageType`, `.outcome`; a miss emits `damage.missed`, applies nothing; regen an attribute (default 4); `combat` rng stream |  | `engine/shared/combat/pipeline.ts`, `health.ts`, `engine/client/events/maps.ts`, `game/shared/rng.merge.d.ts` | 4 | open |
+| LV4 | Stat stage: one `damage.modify` answer (order 30): roll, S, G, A, Q, streak guard; levelled shards only (needs W6) |  | `game/combat/statStage.ts` (new), `game/client/session/play.ts` | 5 | open |
+| LV5 | Actor stats: player max HP via `setMaxHealth`; grade and the eight on each `AttributeSet`; strike `damage` → multiplier when levelled; boss phases as attribute effects (needs W11) |  | `game/combat/actorStats.ts` (new), `format/creatures.ts`, `bossProfiles.ts`, `eliteFeature.ts`, `engine/shared/entities/AnimalSim.ts` | 8 | open |
+| LV6 | Experience host: XP on `actor.died`, level-up with automatic growth, death XP loss, killer heal and reset, save keyed by shard (road = flat), achievements |  | `game/progression/experience.ts` (new), `game/shared/saves.ts`, `Progress.ts` | 6 | open |
+| LV7 | `scaling`, `tier`, `requirement`, `damageType`, `pierce` on W6's weapon and ammo rows (×0.6, no crit under requirement); parry stays W6 |  | `format/weaponProfiles.ts`, `heldEquipment.ts`, `engine/shared/combat/ammo.ts` | 4 | open |
+| LV8 | `pays: false` zones (no XP, no coins, with LE); quest `minLevel`; unlock-only rewards |  | `format/quests.ts`, `questSteps.ts`, `game/server/loot/Bounty.ts` | 4 | open |
+| LV9 | AS queries for grade and attributes (the Arc Sentry parries by PRE) |  | `format/scriptQueriesV2.ts`, `engine/server/script/queriesV2.ts` | 3 | open |
+| LV10 | 90 s band respawn; night-shift variant rows (L+1, XP ×1.25) |  | `format/populationRespawn.ts`, `eliteFeature.ts` | 3 | open |
+| LV11 | The whole system behind Developer until Jake plays it (E451) |  | `game/progression/experience.ts` | 1 | open |
+| LV12 | Flat-profile admission and the parity test (§5) |  | `test/levels-flat-parity.test.ts` (new) | 4 | open |
 | | **Subtotal** | | **50** |
 
 **HUD rows** (E332 herdr notice before, SHA after; Jake's pick on a labelled board first; hidden on flat shards):
 
-| Row | What | Files | h |
-|---|---|---|---|
-| LVH1 | Level badge and XP bar | `engine/client/ui/HUD.ts`, `hudSlots.ts`, `styles/game.css` | 3 |
-| LVH2 | Lock-on nameplate: level in its con colour | `engine/client/ui/LockOn.ts`, `Combat.ts` | 2 |
-| LVH3 | Outcome numbers: MISS, grey glance, orange crit | `engine/client/ui/Combat.ts` | 2 |
-| LVH4 | Character tab in pause: level, XP and the eight values, read-only | `engine/client/ui/Menu.ts`, `tabs.ts`, `game/client/ui/panels.ts` | 4 |
-| LVH5 | Level-up banner; "−XP" on the death card | `engine/client/ui/HUD.ts`, `playerDeath.ts` | 2 |
+| Row | Work | Done when | Files | h | State |
+|---|---|---|---|---|---|
+| LVH1 | Level badge and XP bar |  | `engine/client/ui/HUD.ts`, `hudSlots.ts`, `styles/game.css` | 3 | open |
+| LVH2 | Lock-on nameplate: level in its con colour |  | `engine/client/ui/LockOn.ts`, `Combat.ts` | 2 | open |
+| LVH3 | Outcome numbers: MISS, grey glance, orange crit |  | `engine/client/ui/Combat.ts` | 2 | open |
+| LVH4 | Character tab in pause: level, XP and the eight values, read-only |  | `engine/client/ui/Menu.ts`, `tabs.ts`, `game/client/ui/panels.ts` | 4 | open |
+| LVH5 | Level-up banner; "−XP" on the death card |  | `engine/client/ui/HUD.ts`, `playerDeath.ts` | 2 | open |
 | | **Subtotal** | | **13** |
 
 ## 7. Wave 2 showcase rows (data only)
 
-| Row | What | h |
-|---|---|---|
-| LS1 | `progression` rows for `showcase-template`: range 1–20 and every number in §2 | 2 |
-| LS2 | Six band species with Mk I / II / III levels, leans, ranks; night-shift variants | 6 |
-| LS3 | Big Pallet, Vault Warden (in the vault), Foreman Unit 7, Crate Titan (three phases as attribute effects) | 6 |
-| LS4 | East band strips with respawn; the west half `pays: false` | 2 |
-| LS5 | Quest `minLevel` rows and giver markers; one kill contract per band (coins; a trophy and a joke title the first time) | 3 |
-| LS6 | Weapon tiers Scrap to Titan-forged with requirements (vendor stock with LE) | 2 |
-| LS7 | Arc Sentry parry (AS, by PRE); "Level 10" and "Level 20" achievements | 3 |
+| Row | Work | Done when | h | State |
+|---|---|---|---|---|
+| LS1 | `progression` rows for `showcase-template`: range 1–20 and every number in §2 |  | 2 | open |
+| LS2 | Six band species with Mk I / II / III levels, leans, ranks; night-shift variants |  | 6 | open |
+| LS3 | Big Pallet, Vault Warden (in the vault), Foreman Unit 7, Crate Titan (three phases as attribute effects) |  | 6 | open |
+| LS4 | East band strips with respawn; the west half `pays: false` |  | 2 | open |
+| LS5 | Quest `minLevel` rows and giver markers; one kill contract per band (coins; a trophy and a joke title the first time) |  | 3 | open |
+| LS6 | Weapon tiers Scrap to Titan-forged with requirements (vendor stock with LE) |  | 2 | open |
+| LS7 | Arc Sentry parry (AS, by PRE); "Level 10" and "Level 20" achievements |  | 3 | open |
 | | **Subtotal** | **24** |
 
 ## 8. Open questions for Jake
@@ -226,14 +226,14 @@ failures if it owns a parry; dodge share `AGI/(AGI+TGH or RES) − 0.1·max(0,g)
 Even foe: +8 = 9 % dodge, 81 % deflect. DEFLECT silver sparks, clang, 45 ms stop, blade recoil; DODGE pale-blue slip,
 whoosh, no stop; PARRY gold ring. Hits wordless: glance grey, clean white, crit orange.
 
-| Row | What | Files | h |
-|---|---|---|---|
-| LVF1 | Slip: push, no stun | `engine/shared/entities/AnimalSim.ts` | 3 |
-| LVF2 | Deflect: clang path, recoil | `engine/client/combat/view/SweptMelee.ts` | 3 |
-| LVF3 | Words and colours (+LVH3) | `engine/client/ui/Combat.ts` | 2 |
-| LVF4 | Clang, whoosh, ring, thud, crack | `public/assets/sfx/best/` | 3 |
-| LVF5 | On you: silver arc, word | `engine/client/ui/HurtArc.ts` | 2 |
-| LVF6 | One-time DEFLECT hint | `engine/client/ui/FirstHints.ts` | 1 |
+| Row | Work | Done when | Files | h | State |
+|---|---|---|---|---|---|
+| LVF1 | Slip: push, no stun |  | `engine/shared/entities/AnimalSim.ts` | 3 | open |
+| LVF2 | Deflect: clang path, recoil |  | `engine/client/combat/view/SweptMelee.ts` | 3 | open |
+| LVF3 | Words and colours (+LVH3) |  | `engine/client/ui/Combat.ts` | 2 | open |
+| LVF4 | Clang, whoosh, ring, thud, crack |  | `public/assets/sfx/best/` | 3 | open |
+| LVF5 | On you: silver arc, word |  | `engine/client/ui/HurtArc.ts` | 2 | open |
+| LVF6 | One-time DEFLECT hint |  | `engine/client/ui/FirstHints.ts` | 1 | open |
 
 ## 10. Later rulings (Jake, 2026-11-02 late)
 

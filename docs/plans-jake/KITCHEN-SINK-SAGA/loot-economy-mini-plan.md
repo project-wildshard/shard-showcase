@@ -123,34 +123,34 @@ trophies), *Graveyard Shift* (6 elites), *Cube Collector* (20 Gold 1×1s), *Patc
 Joins the Wave 1 order at step 5. W5 (vendor, generic `Owned` kinds), W2 (chests) and W16 (finds → perks, elite
 finish grants) stay where they are; these rows are the rest.
 
-| Row | Work | h |
-|---|---|---|
-| LE1 | Currency row (id, name, icon, chip) replaces `loot.coins: true`; `game/shared/loot/Purse.ts`, `coins.ts` | 6 |
-| LE2 | Kill payouts: coin rows by kind and variant, night ×, LV gap factor, `cap: per-enemy \| none` (`Bounty.ts`; Driftwood keeps its cap) | 10 |
-| LE3 | Salvage rows out of `game/server/Inventory.ts` (E405): match → drops, mode `auto` (walk-in) or `harvest` (Pine's kneel); Driftwood and Pine parity | 14 |
-| LE4 | Pack catalogue rows: label, icon, stack cap, "used for" line from the exchange, 20 slots, silhouettes (`inventoryLaw.ts`, bag schema, `Menu.ts`) | 10 |
-| LE5 | Exchange: `requires.level`, coin + part costs on one good, repeatable goods with a carry cap, open icon set, two tabs (`format/exchange.ts`, `ShopPanel.ts`) | 14 |
-| LE6 | Upgrade effect rows: weapon base tier, max HP %, dodge, parry window (W6), energy armour (LV), ammo capacity, board, grapple | 12 |
-| LE7 | Fixed reward rows `{ first, repeat }` for elites, bosses, chests, contracts (Scrip, items, owned ids, titles, flags); contract `bolts` → grants | 14 |
-| LE8 | Contract board fixed mode: a level-locked list, accept and claim, no draws (Pine keeps its draws) | 10 |
-| LE9 | One trophy wall row (frames, model, perk line, silhouettes); Driftwood's plaques and Pine's wall become rows | 10 |
-| LE10 | Economy golden test: Scrip per hour per band and the level each upgrade is affordable, from the rows | 4 |
+| Row | Work | Done when | h | State |
+|---|---|---|---|---|
+| LE1 | Currency row (id, name, icon, chip) replaces `loot.coins: true`; `game/shared/loot/Purse.ts`, `coins.ts` |  | 6 | open |
+| LE2 | Kill payouts: coin rows by kind and variant, night ×, LV gap factor, `cap: per-enemy \| none` (`Bounty.ts`; Driftwood keeps its cap) |  | 10 | open |
+| LE3 | Salvage rows out of `game/server/Inventory.ts` (E405): match → drops, mode `auto` (walk-in) or `harvest` (Pine's kneel); Driftwood and Pine parity |  | 14 | open |
+| LE4 | Pack catalogue rows: label, icon, stack cap, "used for" line from the exchange, 20 slots, silhouettes (`inventoryLaw.ts`, bag schema, `Menu.ts`) |  | 10 | open |
+| LE5 | Exchange: `requires.level`, coin + part costs on one good, repeatable goods with a carry cap, open icon set, two tabs (`format/exchange.ts`, `ShopPanel.ts`) |  | 14 | open |
+| LE6 | Upgrade effect rows: weapon base tier, max HP %, dodge, parry window (W6), energy armour (LV), ammo capacity, board, grapple |  | 12 | open |
+| LE7 | Fixed reward rows `{ first, repeat }` for elites, bosses, chests, contracts (Scrip, items, owned ids, titles, flags); contract `bolts` → grants |  | 14 | open |
+| LE8 | Contract board fixed mode: a level-locked list, accept and claim, no draws (Pine keeps its draws) |  | 10 | open |
+| LE9 | One trophy wall row (frames, model, perk line, silhouettes); Driftwood's plaques and Pine's wall become rows |  | 10 | open |
+| LE10 | Economy golden test: Scrip per hour per band and the level each upgrade is affordable, from the rows |  | 4 | open |
 | | **Total** | **~104** |
 
 ## Wave 2 rows (the showcase, data and AS only)
 
-| Row | Work |
-|---|---|
-| LW1 | Scrip; payouts for 6 types and their night shift |
-| LW2 | 6 parts, 3 cores, salvage rows, the pack catalogue |
-| LW3 | Tinker Rook: 15 upgrades, 3 cosmetics, 4 bench recipes |
-| LW4 | Contract board: 6 count, 6 elite, 3 mini-boss, the Titan |
-| LW5 | 12 chests (2 per band) and the Vault chest |
-| LW6 | 6 named night elites with finishes and trophies (Opus, visual) |
-| LW7 | Mini-boss and Titan rewards; the Titan Cleaver (Opus, visual) |
-| LW8 | Trophy wall; 20 Gold 1×1s and 4 Calibration Chips |
-| LW9 | 7 loot feats and titles |
-| LW10 | One playthrough balance pass; prices move ± 30 %, numbers in the commit |
+| Row | Work | Done when | State |
+|---|---|---|---|
+| LW1 | Scrip; payouts for 6 types and their night shift |  | open |
+| LW2 | 6 parts, 3 cores, salvage rows, the pack catalogue |  | open |
+| LW3 | Tinker Rook: 15 upgrades, 3 cosmetics, 4 bench recipes |  | open |
+| LW4 | Contract board: 6 count, 6 elite, 3 mini-boss, the Titan |  | open |
+| LW5 | 12 chests (2 per band) and the Vault chest |  | open |
+| LW6 | 6 named night elites with finishes and trophies (Opus, visual) |  | open |
+| LW7 | Mini-boss and Titan rewards; the Titan Cleaver (Opus, visual) |  | open |
+| LW8 | Trophy wall; 20 Gold 1×1s and 4 Calibration Chips |  | open |
+| LW9 | 7 loot feats and titles |  | open |
+| LW10 | One playthrough balance pass; prices move ± 30 %, numbers in the commit |  | open |
 
 ## Later: Driftwood and Pine Hollow (no edits now)
 

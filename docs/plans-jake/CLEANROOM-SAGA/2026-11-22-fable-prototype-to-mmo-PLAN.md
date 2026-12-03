@@ -8,8 +8,6 @@
 > to a lane. The thinking is in [docs/prototype-to-mmo/](support/prototype-to-mmo/README.md). Every row waits for Jake to
 > promote it. It is its own saga, not part of MULTI-REPO-SAGA (Jake, 2026-11-16).
 
-> **Progress:** 0 of 7.
-
 ## Why
 
 Jake, 2026-11-22: *"This prototype to mmo concept and all its files, can we add a draft parked plan in ./docs/plans-jake to
@@ -65,15 +63,15 @@ sagas. Row PTM2 re-checks the numbers before anyone leans on them.
 The rows are coarse on purpose. They are the proofs and decisions that come before any build, and each would be split
 into lane-sized rows when promoted. The code they name lives in the engine, shard-format and sharddev repos.
 
-| Row | Work | Done when |
-|---|---|---|
-| PTM1 | **Jake reviews the strategy.** He reads the one-page summary in STRATEGY.md and answers the five questions in its section 12 | His answers are written under "Open decisions for Jake" below with the date, and this State line names which rows he promoted, or says the idea is dropped |
-| PTM2 | **Refresh the facts and settle the overlap.** Re-count sections, page kinds, server hosts and one-shard hosts at today's heads; re-read ONE-FORMAT and WASM-HOST; say for each whether this strategy re-aims it or leaves it alone | STRATEGY.md's section 2.2 carries today's counts with the commits they were read at, and section 11 says how this relates to ONE-FORMAT and WASM-HOST on Jake's word |
-| PTM3 | **Measure 30 Hz scripts on a phone.** Run the script-host benchmark that WASM-HOST's row H0 built, at 20 and 40 active scripts | The reading (p99 script time per frame) is saved in `project/evidence/prototype-to-mmo/`, with a yes or no against the 1 ms target and what it means for the primitive list |
-| PTM4 | **The smallest proof: one mechanic leaves the engine.** Rewrite the ladder and the zipline as shared-library AssemblyScript in sharddev and delete the engine's `ladder.ts` and `cableTraversal.ts` | The engine's ladder and zipline tests pass with those two files gone, a shard that uses them still plays, and no count in shard-format `docs/ONE-WAY.md` rose |
-| PTM5 | **One rules file, two compilers.** Try AssemblyScript's portable library: the same fixed-step rules file compiled by the TypeScript compiler for a clean-room page and by the AssemblyScript compiler for a shard | A sample in sharddev gives the same outputs for the same inputs both ways, or a note says why it can't and what the prototype conventions should be |
-| PTM6 | **One idea by the two-hour loop, timed.** Pick an idea from IDEAS.md, build the clean-room prototype, then upload it | The prototype and the shard both exist, and a note records the hours spent and every place the engine or the format had to change to take it |
-| PTM7 | **Ship and verify end to end** | Staging shows a zone made by the two-hour loop, with two players in it and playable on the phone, whose mechanics are library or shard AssemblyScript and which added no section, host or mechanic-named script operation |
+| Row | Work | Done when | State |
+|---|---|---|---|
+| PTM1 | **Jake reviews the strategy.** He reads the one-page summary in STRATEGY.md and answers the five questions in its section 12 | His answers are written under "Open decisions for Jake" below with the date, and this State line names which rows he promoted, or says the idea is dropped | open |
+| PTM2 | **Refresh the facts and settle the overlap.** Re-count sections, page kinds, server hosts and one-shard hosts at today's heads; re-read ONE-FORMAT and WASM-HOST; say for each whether this strategy re-aims it or leaves it alone | STRATEGY.md's section 2.2 carries today's counts with the commits they were read at, and section 11 says how this relates to ONE-FORMAT and WASM-HOST on Jake's word | open |
+| PTM3 | **Measure 30 Hz scripts on a phone.** Run the script-host benchmark that WASM-HOST's row H0 built, at 20 and 40 active scripts | The reading (p99 script time per frame) is saved in `project/evidence/prototype-to-mmo/`, with a yes or no against the 1 ms target and what it means for the primitive list | open |
+| PTM4 | **The smallest proof: one mechanic leaves the engine.** Rewrite the ladder and the zipline as shared-library AssemblyScript in sharddev and delete the engine's `ladder.ts` and `cableTraversal.ts` | The engine's ladder and zipline tests pass with those two files gone, a shard that uses them still plays, and no count in shard-format `docs/ONE-WAY.md` rose | open |
+| PTM5 | **One rules file, two compilers.** Try AssemblyScript's portable library: the same fixed-step rules file compiled by the TypeScript compiler for a clean-room page and by the AssemblyScript compiler for a shard | A sample in sharddev gives the same outputs for the same inputs both ways, or a note says why it can't and what the prototype conventions should be | open |
+| PTM6 | **One idea by the two-hour loop, timed.** Pick an idea from IDEAS.md, build the clean-room prototype, then upload it | The prototype and the shard both exist, and a note records the hours spent and every place the engine or the format had to change to take it | open |
+| PTM7 | **Ship and verify end to end** | Staging shows a zone made by the two-hour loop, with two players in it and playable on the phone, whose mechanics are library or shard AssemblyScript and which added no section, host or mechanic-named script operation | open |
 
 **Later, not rows yet.** STRATEGY.md's section 9.4 gives an order of generalising, each step pulled by an idea: (A) the
 script interface and the shared library, (B) entities with parents, (C) movement modes as predicted scripts, (D)

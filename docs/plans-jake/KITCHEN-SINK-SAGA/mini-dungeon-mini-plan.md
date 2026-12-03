@@ -58,14 +58,14 @@ Rows: `shrine` (name, entrance, exit, par time) · `rooms` (volume, checkpoint, 
 
 ## Rows
 
-| Row | What | h |
-|---|---|---|
-| DG1 | Sealed room: doors lock on entry, a wave counter, unlock on the last kill (rows + commons AS) | 10 |
-| DG2 | Room checkpoints: a room volume becomes the respawn point; a death resets that room's fight, keeps puzzle flags | 12 |
-| DG3 | Shrine completion card + best time, reusing the shard-complete card's layout and the course timer | 8 |
-| DG4 | The `shrine` composition rows tying portal, rooms, doors, plates, waves, mini-boss, reward and card together; a template example | 8 |
-| DG5 | Second user: Driftwood's sea cave as a shrine (with Jake's OK, G595) | 6 |
-| K5 | Wave 2: the Training Vault built on DG1–DG4 | 2 d |
+| Row | Work | Done when | h | State |
+|---|---|---|---|---|
+| DG1 | Sealed room: doors lock on entry, a wave counter, unlock on the last kill (rows + commons AS) |  | 10 | open |
+| DG2 | Room checkpoints: a room volume becomes the respawn point; a death resets that room's fight, keeps puzzle flags |  | 12 | open |
+| DG3 | Shrine completion card + best time, reusing the shard-complete card's layout and the course timer |  | 8 | open |
+| DG4 | The `shrine` composition rows tying portal, rooms, doors, plates, waves, mini-boss, reward and card together; a template example |  | 8 | open |
+| DG5 | Second user: Driftwood's sea cave as a shrine (with Jake's OK, G595) |  | 6 | open |
+| K5 | Wave 2: the Training Vault built on DG1–DG4 |  | 2 d | open |
 
 ## Open
 

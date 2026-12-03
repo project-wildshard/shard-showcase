@@ -67,29 +67,29 @@ and particles in compute). PF4 measures whether those wins are real on our scene
 One lane each, under an hour. Every visual row ends with a before/after **board** (screenshots, same camera, same time of
 day), because Jake judges looks from images. FPS rows report Mac and Jake's iPhone 17 Pro.
 
-| Row | Work | Done when |
-|---|---|---|
-| PF1 | Tear down playgta5.com from its shipped sources | Done: [ps5-feel/PLAYGTA5-TEARDOWN.md](support/ps5-feel/PLAYGTA5-TEARDOWN.md) |
-| PF2 | **The gap board.** Six matched scenes, GTA V (playgta5.com in headless system Chrome, J148) against Wildshard: street at noon, golden hour, night, character close-up walking, running on a slope, camera in motion. Each pair annotated with what differs | A published board in JAKE-READ-LIST; every difference maps to a row below or a new one |
-| PF3 | Cross-origin isolation (COOP/COEP) on preview, then play (J268) | `crossOriginIsolated === true` on preview, all e2e green, anything that broke listed and fixed |
-| PF4 | WebGPU test: Driftwood on three's WebGPU renderer behind a flag (J269) | One table: CPU ms per frame, GPU ms, draw count, and a 200-light night scene, WebGL against WebGPU, Mac and iPhone |
-| PF5 | 60 fps budget: profile Driftwood and Nine Dragon at an uncapped 60 on iPhone and Mac; name the top five costs | A table of the five costs with ms each, and the cap lifted behind a setting |
-| PF6 | Temporal AA with upscaling: render at 1× (or below) and reconstruct, replacing FXAA and 2× density | Board: sharper than today's 2× at lower GPU ms |
-| PF7 | One HDR image: filmic tone map and eye adaptation, the same on every level | Board of all seven shards before and after; no level left with no tone mapping |
-| PF8 | Ambient occlusion (half-resolution GTAO) in the post chain | Board: props and characters grounded; GPU ms under 2 on iPhone |
-| PF9 | Soft shadows: cascades with soft filtering plus screen-space contact shadows, kept on at 60 fps | Board: soft penumbra, characters' feet touch the ground |
-| PF10 | Sky, atmosphere and volumetric fog with a full day/night cycle | Board: the same street at dawn, noon, dusk and night |
-| PF11 | Reflections: screen-space plus reflection probes for water, wet ground and glass | Board: water and a wet road reflect the scene |
-| PF12 | Camera image: motion blur and depth of field (cutscenes and menus) | A clip of a fast camera turn, before and after |
-| PF13 | Night with many lights: clustered lighting (WebGPU if PF4 says so) | Board: a street with 100+ lamps at 60 fps |
-| PF14 | Locomotion: starts, stops, turn-in-place, lean, foot IK on slopes, look-at | Side-by-side clip of the player walking a slope and turning, before and after |
-| PF15 | Hit reactions: physics-blended ragdoll for people, not only animals | Clip: a hit staggers, a death falls with physics |
-| PF16 | Third-person camera: spring arm with collision, lag, speed FOV, small shake | Clip of a run through a doorway and a sprint, before and after |
-| PF17 | Driving: one car on Rapier's ray-cast vehicle controller, chase camera, engine sound (needs Jake's go: a new feature) | Jake drives a lap of a shard on his phone at 60 fps |
-| PF18 | Content audit: texel density, PBR values and scale of every asset in one shard, worst offenders listed | A table per asset and a fix list; the shard's worst ten fixed |
-| PF19 | Decals and set dressing: grime, wear, road markings, litter, on one street | Board: the same street, before and after |
-| PF20 | Foliage wind and water shading | Clip: grass and trees move in wind, water has depth and foam |
-| PF21 | Audio: reverb zones, occlusion, surface footsteps | A clip walking from a street into a building |
+| Row | Work | Done when | State |
+|---|---|---|---|
+| PF1 | Tear down playgta5.com from its shipped sources |  | done [ps5-feel/PLAYGTA5-TEARDOWN.md](support/ps5-feel/PLAYGTA5-TEARDOWN.md) |
+| PF2 | **The gap board.** Six matched scenes, GTA V (playgta5.com in headless system Chrome, J148) against Wildshard: street at noon, golden hour, night, character close-up walking, running on a slope, camera in motion. Each pair annotated with what differs | A published board in JAKE-READ-LIST; every difference maps to a row below or a new one | open |
+| PF3 | Cross-origin isolation (COOP/COEP) on preview, then play (J268) | `crossOriginIsolated === true` on preview, all e2e green, anything that broke listed and fixed | open |
+| PF4 | WebGPU test: Driftwood on three's WebGPU renderer behind a flag (J269) | One table: CPU ms per frame, GPU ms, draw count, and a 200-light night scene, WebGL against WebGPU, Mac and iPhone | open |
+| PF5 | 60 fps budget: profile Driftwood and Nine Dragon at an uncapped 60 on iPhone and Mac; name the top five costs | A table of the five costs with ms each, and the cap lifted behind a setting | open |
+| PF6 | Temporal AA with upscaling: render at 1× (or below) and reconstruct, replacing FXAA and 2× density | Board: sharper than today's 2× at lower GPU ms | open |
+| PF7 | One HDR image: filmic tone map and eye adaptation, the same on every level | Board of all seven shards before and after; no level left with no tone mapping | open |
+| PF8 | Ambient occlusion (half-resolution GTAO) in the post chain | Board: props and characters grounded; GPU ms under 2 on iPhone | open |
+| PF9 | Soft shadows: cascades with soft filtering plus screen-space contact shadows, kept on at 60 fps | Board: soft penumbra, characters' feet touch the ground | open |
+| PF10 | Sky, atmosphere and volumetric fog with a full day/night cycle | Board: the same street at dawn, noon, dusk and night | open |
+| PF11 | Reflections: screen-space plus reflection probes for water, wet ground and glass | Board: water and a wet road reflect the scene | open |
+| PF12 | Camera image: motion blur and depth of field (cutscenes and menus) | A clip of a fast camera turn, before and after | open |
+| PF13 | Night with many lights: clustered lighting (WebGPU if PF4 says so) | Board: a street with 100+ lamps at 60 fps | open |
+| PF14 | Locomotion: starts, stops, turn-in-place, lean, foot IK on slopes, look-at | Side-by-side clip of the player walking a slope and turning, before and after | open |
+| PF15 | Hit reactions: physics-blended ragdoll for people, not only animals | Clip: a hit staggers, a death falls with physics | open |
+| PF16 | Third-person camera: spring arm with collision, lag, speed FOV, small shake | Clip of a run through a doorway and a sprint, before and after | open |
+| PF17 | Driving: one car on Rapier's ray-cast vehicle controller, chase camera, engine sound (needs Jake's go: a new feature) | Jake drives a lap of a shard on his phone at 60 fps | open |
+| PF18 | Content audit: texel density, PBR values and scale of every asset in one shard, worst offenders listed | A table per asset and a fix list; the shard's worst ten fixed | open |
+| PF19 | Decals and set dressing: grime, wear, road markings, litter, on one street | Board: the same street, before and after | open |
+| PF20 | Foliage wind and water shading | Clip: grass and trees move in wind, water has depth and foam | open |
+| PF21 | Audio: reverb zones, occlusion, surface footsteps | A clip walking from a street into a building | open |
 
 **Recommended order:** PF2 first (it is the yardstick, and it may reorder everything), PF3 and PF5 alongside it, then the
 image rows in the order that changes the most pixels: PF6, PF7, PF8, PF9; then motion (PF16, PF14); then the rest.

@@ -82,8 +82,8 @@ and bands 1–6 unchanged to the number. The parent §3 holds the numbers.
 
 ## Rows
 
-| Row | What | Effort |
-|---|---|---|
-| ML1 | Round 2 blockout (the list above) | done |
-| ML3 | Re-label the night-elite lairs to Jake's names (the L19 gap stays, Jake 11-02) | in K1 |
-| ML2 | The round 2 layout becomes K1's skeleton data (`layout.js` → shard rows) | in K1 |
+| Row | Work | Done when | Effort | State |
+|---|---|---|---|---|
+| ML1 | Round 2 blockout (the list above) |  | done | done, no sha in the row before PLAN-FORMAT |
+| ML3 | Re-label the night-elite lairs to Jake's names (the L19 gap stays, Jake 11-02) |  | in K1 | open |
+| ML2 | The round 2 layout becomes K1's skeleton data (`layout.js` → shard rows) |  | in K1 | open |

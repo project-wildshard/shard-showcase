@@ -23,63 +23,46 @@ cleanrooms + the art refresh of brashwick"*.
 
 ## Rows
 
-- [x] **ZC1 Starter packs for all eight.** Each zone gets a folder,
-  `~/projects/game-demos/<slug>-clean-room`, after `git init` and
-  with no GitHub. It holds:
-  - `README.md`, the shared brief;
-  - `ZONE-DESCRIPTION.md`, at the D32 bar, in the zone's own look and
-    identity, naming nothing from Wildshard;
-  - `concept/`, dropped by D40.
+| Row | Work | Done when | State |
+|---|---|---|---|
+| ZC1 | **Starter packs for all eight.** Each zone gets a folder, `~/projects/game-demos/<slug>-clean-room`, after `git init` and with no GitHub. It holds: |  | done (no sha recorded) |
+| ZC2 | **Concept candidates** |  | dropped: by D40, 2026-11-26 |
+| ZC3 | **Jake's review page** |  | dropped: by D40, 2026-11-26 |
+| ZC2 | **One shared brief.** No concept images (D40). All eight `README.md` files are the same brief, `support/zones/BRIEF.md`, under a `# <zone name>` title, stamped by `support/zones/stamp-briefs.py` (`--check` says if any drifted). Anything zone-specific lives in `ZONE-DESCRIPTION.md`: the brief says "the main quest's final boss" and points its art bullet at the description's Look section. Jake, 2026-11-26: *"make the README.md the same in all 8 repos ( minus the title line )"*. |  | done (no sha recorded) |
+| ZC4 | **Signal Dunes one-shot (pilot).** Jake runs Fable in the folder. | it is implemented (D33, amended 11-30): the room's own `NEXT.md` says it plays from level 1 to the main boss the description names, and a bot has shown it. | done (no sha recorded) |
+| ZC5 | **The other seven.** Same done-when as ZC4, for each of Nalati, Sky Reach, Driftwood, Pine Hollow, Nine Dragon, Mossgate and Brasscap. | Brasscap's `NEXT.md` says it plays to its final boss. **Done** 2026-12-01: Brasscap's `NEXT.md` (`61b5ae6`) plays from level 1 to the Silver Queen at level 20, its media landed (`6bb9a5f`) and its zone review scored it 6.17. | done 6bb9a5f |
+| ZC-F | **Phase 2 link.** The shard-format docs site at `format.wildshard.io` and the explainer artifacts are linked from the master plan. | both URLs resolve. Half done, 2026-11-30: the site answers 200 and the master plan's State names it. No explainer artifact is linked yet. | open |
 
-  Copies live in `support/zones/<slug>/` here, with a `SOURCES.md`
-  that the clean room never sees. The slugs are `signal-dunes`,
-  `sky-reach`, `mossgate`, `brasscap`, `driftwood`, `pine-hollow`,
-  `nalati` and `nine-dragon`. Done when all eight folders and copies
-  exist, and each description has a main-quest boss, a level range
-  and elites.
+### ZC1 Starter packs for all eight
 
-  Since then (checked 2026-11-30): every room now has a GitHub repo,
-  `Raynos/<slug>-clean-room` (D34, amended 2026-11-30). The
-  descriptions were renovated in passes at Jake's steer, the last
-  ones (Mossgate, Brasscap) on 11-30; journals
-  `2026-11-27-pine-nine-second-pass.md` and
-  `2026-11-30-brasscap-mossgate-go-big.md`. Each copy here matches its
-  room's `ZONE-DESCRIPTION.md` on disk, and
-  `stamp-briefs.py --check` passes.
-- [x] ~~**ZC2 Concept candidates.**~~ ~~**ZC3 Jake's review page.**~~
-  Dropped by D40, 2026-11-26. 81 candidates were made and put on a
-  review page (`7b08cd6`); Jake: *"they just dont look like real game
-  screenshots, its all that openai sloppy vibe"*. The candidates were
-  removed from the tree; the scripts stay in
-  `support/concept-art/` as a record.
-- [x] **ZC2 One shared brief.** No concept images (D40). All eight
-  `README.md` files are the same brief, `support/zones/BRIEF.md`,
-  under a `# <zone name>` title, stamped by
-  `support/zones/stamp-briefs.py` (`--check` says if any drifted).
-  Anything zone-specific lives in `ZONE-DESCRIPTION.md`: the brief
-  says "the main quest's final boss" and points its art bullet at
-  the description's Look section. Jake, 2026-11-26: *"make the
-  README.md the same in all 8 repos ( minus the title line )"*.
-- [x] **ZC4 Signal Dunes one-shot (pilot).** Jake runs Fable in the
-  folder. Done when it is implemented (D33, amended 11-30): the
-  room's own `NEXT.md` says it plays from level 1 to the main boss
-  the description names, and a bot has shown it.
-  - Done, 2026-11-30: V1 at `aa92536`, now `5c25392`. A bot finishes
-    the main quest, and a fair-fight bot beats all three bosses.
-  - The pilot order was overtaken: Jake started the other rooms
-    side by side before it finished, so its lessons never went into
-    the other briefs (D33, amended 2026-11-30).
-- [x] **ZC5 The other seven.** Same done-when as ZC4, for each of
-  Nalati, Sky Reach, Driftwood, Pine Hollow, Nine Dragon, Mossgate
-  and Brasscap. Done when Brasscap's `NEXT.md` says it plays to its
-  final boss. **Done** 2026-12-01: Brasscap's `NEXT.md` (`61b5ae6`)
-  plays from level 1 to the Silver Queen at level 20, its media
-  landed (`6bb9a5f`) and its zone review scored it 6.17.
-- [ ] **ZC-F Phase 2 link.** The shard-format docs site at
-  `format.wildshard.io` and the explainer artifacts are linked from
-  the master plan. Done when both URLs resolve. Half done,
-  2026-11-30: the site answers 200 and the master plan's State names
-  it. No explainer artifact is linked yet.
+- `README.md`, the shared brief;
+- `ZONE-DESCRIPTION.md`, at the D32 bar, in the zone's own look and
+  identity, naming nothing from Wildshard;
+- `concept/`, dropped by D40.
+
+Copies live in `support/zones/<slug>/` here, with a `SOURCES.md`
+that the clean room never sees. The slugs are `signal-dunes`,
+`sky-reach`, `mossgate`, `brasscap`, `driftwood`, `pine-hollow`,
+`nalati` and `nine-dragon`. Done when all eight folders and copies
+exist, and each description has a main-quest boss, a level range
+and elites.
+
+Since then (checked 2026-11-30): every room now has a GitHub repo,
+`Raynos/<slug>-clean-room` (D34, amended 2026-11-30). The
+descriptions were renovated in passes at Jake's steer, the last
+ones (Mossgate, Brasscap) on 11-30; journals
+`2026-11-27-pine-nine-second-pass.md` and
+`2026-11-30-brasscap-mossgate-go-big.md`. Each copy here matches its
+room's `ZONE-DESCRIPTION.md` on disk, and
+`stamp-briefs.py --check` passes.
+
+### ZC4 Signal Dunes one-shot (pilot)
+
+- Done, 2026-11-30: V1 at `aa92536`, now `5c25392`. A bot finishes
+  the main quest, and a fair-fight bot beats all three bosses.
+- The pilot order was overtaken: Jake started the other rooms
+  side by side before it finished, so its lessons never went into
+  the other briefs (D33, amended 2026-11-30).
 
 ### Where each room stands (2026-11-30)
 

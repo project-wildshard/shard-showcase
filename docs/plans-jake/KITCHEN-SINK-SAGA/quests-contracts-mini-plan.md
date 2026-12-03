@@ -62,15 +62,15 @@ quest rewards never give XP.
 | Storm hour trigger | weather host | W13 (a quest step that forces a weather state until a flag) |
 | Set pieces | stealth, shrine, waves, boss | W10, DG, W3/W4, W11–W12 |
 
-| Row | What | h |
-|---|---|---|
-| QC1 | Quest `level` field; giver marker state (grey / yellow / done) | 6 |
-| QC2 | Parallel freeform quests on the single author quest path | 10 |
-| QC3 | Counter steps: kill N of type, hold N of an item | 6 |
-| QC4 | Discover-N-places step | 3 |
-| QC5 | Generic contract board rows | 10 |
-| QC6 | Checkpoint card | 6 |
-| QK1 (Wave 2) | Author the 12 quests, the board, the NPC lines | 2 d |
+| Row | Work | Done when | h | State |
+|---|---|---|---|---|
+| QC1 | Quest `level` field; giver marker state (grey / yellow / done) |  | 6 | open |
+| QC2 | Parallel freeform quests on the single author quest path |  | 10 | open |
+| QC3 | Counter steps: kill N of type, hold N of an item |  | 6 | open |
+| QC4 | Discover-N-places step |  | 3 | open |
+| QC5 | Generic contract board rows |  | 10 | open |
+| QC6 | Checkpoint card |  | 6 | open |
+| QK1 | (Wave 2) Author the 12 quests, the board, the NPC lines |  | 2 d | open |
 
 ## Open
 

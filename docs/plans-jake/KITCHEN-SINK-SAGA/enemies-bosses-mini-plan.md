@@ -139,32 +139,32 @@ until Jake has seen a portrait clip (D3).
 
 Covered: the elite host, W2–W4, W6, W10–W13, W16, W17, LE7, DG1–DG3, LV3, LV5, LV9, LV10. New for Wave 1 (each dropped if a W row covers it):
 
-| Row | Need | h |
-|---|---|---|
-| EBW1 | Frontal-arc block on a creature (Riveter plate ×0.2, knocked aside by a heavy or parry) | 4 |
-| EBW2 | Creature projectile strikes (nails, rivets, arc bolts) on W6's projectile rows, rolling the dice | 6 |
-| EBW3 | Interruptible wind-up: damage in a window cancels an elite action (the whistle) | 3 |
-| EBW4 | Variant look on one GLB (palette, emissive eyes, a part toggled) for night and rarity | 4 |
-| EBW5 | No respawn in view (anchor distance) | 2 |
-| EBW6 | The shared rarity row: species `variants` plus level, Scrip, trophy, look, on any creature | 6 |
-| EBW7 | An elite spawned by a wave-director stage (the Foreman), not only from its lair | 3 |
+| Row | Work | Done when | h | State |
+|---|---|---|---|---|
+| EBW1 | Frontal-arc block on a creature (Riveter plate ×0.2, knocked aside by a heavy or parry) |  | 4 | open |
+| EBW2 | Creature projectile strikes (nails, rivets, arc bolts) on W6's projectile rows, rolling the dice |  | 6 | open |
+| EBW3 | Interruptible wind-up: damage in a window cancels an elite action (the whistle) |  | 3 | open |
+| EBW4 | Variant look on one GLB (palette, emissive eyes, a part toggled) for night and rarity |  | 4 | open |
+| EBW5 | No respawn in view (anchor distance) |  | 2 | open |
+| EBW6 | The shared rarity row: species `variants` plus level, Scrip, trophy, look, on any creature |  | 6 | open |
+| EBW7 | An elite spawned by a wave-director stage (the Foreman), not only from its lair |  | 3 | open |
 
 ## 7. Wave 2 rows
 
 The model and fight part of parent K3, K4, K5 (the Warden) and K6. Opus for anything seen (G848).
 
-| Row | What | Effort |
-|---|---|---|
-| EB1 | Reference sheets and detail lists: 6 robots, 6 elites, the Titan | 0.5 d |
-| EB2 | `devmap_robot.py`: parts, stencils, AO, joints, clips, LOD and phone export | 1 d |
-| EB3 | Six band robots: models, clips, LODs, boards, spin clips | 2 d |
-| EB4 | Band rows: species, brains, strikes, decals, packs, anchors (with LS2, LS4) | 1 d |
-| EB5 | Night shift and rare variants: palettes, parts, rarity rows | 0.5 d |
-| EB6 | Band-gate elites: Big Pallet, the Vault Warden (with K5), Foreman Unit 7 (wave 5) | 1.5 d |
-| EB7 | Night elites: Sir Nibbles, Hot Mess, Riveting Rita (with LW6) | 1 d |
-| EB8 | The Crate Titan: model, assemble clip, arena, three phases | 1.5 d |
-| EB9 | The Titan intro as cutscene data; a portrait clip for Jake | 0.5 d |
-| EB10 | Tuning: contacts per kill, telegraphs at 30 fps, soft-gate feel (with K11) | 0.5 d |
+| Row | Work | Done when | Effort | State |
+|---|---|---|---|---|
+| EB1 | Reference sheets and detail lists: 6 robots, 6 elites, the Titan |  | 0.5 d | open |
+| EB2 | `devmap_robot.py`: parts, stencils, AO, joints, clips, LOD and phone export |  | 1 d | open |
+| EB3 | Six band robots: models, clips, LODs, boards, spin clips |  | 2 d | open |
+| EB4 | Band rows: species, brains, strikes, decals, packs, anchors (with LS2, LS4) |  | 1 d | open |
+| EB5 | Night shift and rare variants: palettes, parts, rarity rows |  | 0.5 d | open |
+| EB6 | Band-gate elites: Big Pallet, the Vault Warden (with K5), Foreman Unit 7 (wave 5) |  | 1.5 d | open |
+| EB7 | Night elites: Sir Nibbles, Hot Mess, Riveting Rita (with LW6) |  | 1 d | open |
+| EB8 | The Crate Titan: model, assemble clip, arena, three phases |  | 1.5 d | open |
+| EB9 | The Titan intro as cutscene data; a portrait clip for Jake |  | 0.5 d | open |
+| EB10 | Tuning: contacts per kill, telegraphs at 30 fps, soft-gate feel (with K11) |  | 0.5 d | open |
 | | **Total** | **~10 d** (parent K3 + K4 + K6: ~7 d) |
 
 ## 8. Open questions for Jake

@@ -109,106 +109,26 @@ merged `REVIEW.md`; briefs as `support/zone-review/briefs/<room>-r1/`
 
 **Part 1: review**
 
-- [x] **ZR1 Freeze the rubric.** Jake says go on RUBRIC.md, after a
-  read of Cratefall's `docs/HUD-STUDY.md`, `HUD.md` and
-  `AAA-PLAN.md`. Done when he approves and its State says frozen.
-- [x] **ZR2 Launch lines.** Folded into the reviews (2026-11-30): each
-      reviewer records the commands it used, and each merged `REVIEW.md`
-      has a "Launch" section. For each of the 12 zones, one verified
-      command that serves it and one that plays it to the boss. Done
-      when each line has run once and its output is noted in
-      `support/zone-review/LAUNCH.md`.
-- [x] **ZR3 Pilot on Cratefall.** The full triple (Opus review,
-  Codex review, Opus merge) on Cratefall first. Done when the merged
-  review exists, every criterion where the two differ by 3 or more
-  has a sharper anchor in RUBRIC.md, and each agent's time is noted
-  (over an hour splits ZR4 and ZR5 by category).
-- [x] **ZR4 Review the four Wildshard zones,** a triple each, as a
-  source only (D41). Done when four merged reviews exist here, each
-  pinned to a SHA, every score with evidence or `?`.
-- [x] **ZR5 Review the eight clean rooms,** a triple each. Done when
-  eight merged reviews exist, same bar.
-- [x] **ZR6 Paired comparisons.** Pine Hollow, Driftwood, Nalati and
-  Nine Dragon, Wildshard against clean room. Done when each pair has
-  one page: where each side wins, criterion by criterion. **Done**
-  2026-12-01: [support/zone-review/pairs/](support/zone-review/pairs/)
-  (`pine-hollow.md`, `driftwood.md`, `nalati.md`, `nine-dragon.md`).
-  The clean room wins every pair overall; the engine zones win on
-  made things (Pine Hollow's NPCs and elk, Driftwood's puzzles and
-  shop) and on loaders and quiet HUDs.
+| Row | Work | Done when | State |
+|---|---|---|---|
+| ZR1 | **Freeze the rubric.** Jake says go on RUBRIC.md, after a read of Cratefall's `docs/HUD-STUDY.md`, `HUD.md` and `AAA-PLAN.md`. | he approves and its State says frozen. | done (no sha recorded) |
+| ZR2 | **Launch lines.** Folded into the reviews (2026-11-30): each reviewer records the commands it used, and each merged `REVIEW.md` has a "Launch" section. For each of the 12 zones, one verified command that serves it and one that plays it to the boss. | each line has run once and its output is noted in `support/zone-review/LAUNCH.md`. | dropped: folded into the reviews (2026-11-30) |
+| ZR3 | **Pilot on Cratefall.** The full triple (Opus review, Codex review, Opus merge) on Cratefall first. | the merged review exists, every criterion where the two differ by 3 or more has a sharper anchor in RUBRIC.md, and each agent's time is noted (over an hour splits ZR4 and ZR5 by category). | done (no sha recorded) |
+| ZR4 | **Review the four Wildshard zones,** a triple each, as a source only (D41). | four merged reviews exist here, each pinned to a SHA, every score with evidence or `?`. | done (no sha recorded) |
+| ZR5 | **Review the eight clean rooms,** a triple each. | eight merged reviews exist, same bar. | done (no sha recorded) |
+| ZR6 | **Paired comparisons.** Pine Hollow, Driftwood, Nalati and Nine Dragon, Wildshard against clean room. | each pair has one page: where each side wins, criterion by criterion. **Done** 2026-12-01: [support/zone-review/pairs/](support/zone-review/pairs/) (`pine-hollow.md`, `driftwood.md`, `nalati.md`, `nine-dragon.md`). The clean room wins every pair overall; the engine zones win on made things (Pine Hollow's NPCs and elk, Driftwood's puzzles and shop) and on loaders and quiet HUDs. | done 2026-12-01 |
 
 **Part 2: roll out, round 1**
 
-- [x] **ZR7 The strengths catalogue.** The Opus coordinator rolls the
-  12 reviews up into `support/zone-review/CATALOGUE.md`: per
-  criterion, the best zone and why; "no room does this well" with
-  the outside bar from Jake's references where none is good; and an
-  "engine candidate" tag on techniques the engine should own one day.
-  Done when every criterion has an entry. **Done** 2026-12-01:
-  [CATALOGUE.md](support/zone-review/CATALOGUE.md), all 56, and on
-  the board in every cell's panel (`board/catalogue.json`). No zone
-  reaches 7 on W9, W10, M7, A7, U3 or P4; those point to an outside
-  bar. Rebuilt by `board/build.py` then `board/rollup.py`.
-- [x] **ZR8 Round-1 briefs.** One per clean room, by a triple: an Opus
-      and a Codex brief written blind from the room's merged review and
-      the catalogue, merged by a third Opus into
-      `support/zone-review/briefs/<room>-r1/BRIEF.md`: a fix-first list
-      (P scored 0–2, broken mechanics), then the five borrows that most
-      lift its weakest categories toward 7. Content borrows the shape
-      and amount, never the content. Words and media only, no code
-      paths. Done when all eight exist. **Done** 2026-12-01, nine with
-      Brasscap: `support/zone-review/briefs/<room>-r1/` (`opus.md`,
-      `codex.md`, `BRIEF.md`), written to
-      [BRIEF-WRITER.md](support/zone-review/BRIEF-WRITER.md) and merged
-      to [BRIEF-MERGER.md](support/zone-review/BRIEF-MERGER.md). Each
-      borrow has a standalone Build part and a Source part that
-      `board/room_copy.py` strips for the room. Projected: Cratefall
-      7.44 (every category 7 or more), Nalati 6.83, Brasscap 6.72, Nine
-      Dragon 6.57, Driftwood 6.56, Sky Reach 6.55, Mossgate 6.50, Signal
-      Dunes 6.48, Pine Hollow 6.16.
-- [x] **ZR9 Drop into the rooms.** Each clean room gets its review
-  and its brief, uncommitted, as `REVIEW-R1.md` and `BORROW-R1.md`.
-  Done when all eight rooms hold both and nothing in them is
-  committed by an agent. Jake changed this for Cratefall
-  (2026-12-01, *"drop the review report ... in the ... repo and push
-  that"*): its review went in as `docs/REVIEW-R1.md`, committed and
-  pushed (`7b216f4`), scrubbed to the standalone rule (no evidence
-  key, decision ids or calibration section pointing back here).
-  2026-12-02: Jake found the long briefs "ridiculously huge" and asked
-  for at most 400 words for a Fable 5.2 builder. Each room now gets
-  `briefs/<room>-r1/ROOM.md` as `docs/BORROW-R1.md` and a scrubbed
-  review (`board/review_copy.py`) as `docs/REVIEW-R1.md`, both
-  uncommitted in the MacBook checkouts of the eight rooms other than
-  Cratefall. Cratefall moved 382 commits past its review, so it gets
-  a round-2 review (`cleanroom-cratefall-r2/`, at `5b8326f`) first.
-  **Done** 2026-12-02, changed again by Jake (*"ok all borrow and
-  review must be committed and pushed"*, so the mac mini sees them):
-  each room's two files are one pathspec commit on its origin main
-  (Pine Hollow `8bf41dd`, Mossgate `874c8b5`, Driftwood `95453a3`, Sky
-  Reach `d50f8a3`, Signal Dunes `4963f2d`, Nine Dragon `e086975`,
-  Nalati `4f917d9`, Brasscap `662149c`, Cratefall R2 `ca38f48`).
-- [x] **ZR10 The board.** One artifact: a 12-zone by 56-criteria
-  heatmap, each cell opening its strength, weakness and evidence; the
-  catalogue; links to the briefs. Done when it is published and
-  linked from this plan. **Done** 2026-12-01:
-  https://claude.ai/artifact/AVcxtEdv2KaU95gMEZ8VYD, 13 zones, the
-  catalogue in every cell and each room's brief in its zone panel.
-- [ ] **ZR11 Re-review after each Fable run.** Jake runs the rooms
-  weakest first. When a room's run ends, a new triple re-reviews all 56
-  criteria at the new SHA, and the board is re-published. Done when
-  every room has a round-1 re-review.
-- [x] **ZR12 Brasscap.** Reviewed, briefed (each by a triple) and
-  dropped the same way
-  when its `NEXT.md` says it plays to its boss. Done when it has a
-  review, a brief and a place on the board. Review and board done
-  2026-12-01 (`0bd6c91f`, 6.17), and its brief with ZR8; it drops
-  into its room with the others at ZR9. **Done** 2026-12-02
-  (`662149c` in its room).
-- [ ] **ZR13 Empty the scratch.** `tmp/zone-review/` (8.3 GB on
-  2026-12-02) holds the captures the reviews cite as `O/` and `C/`.
-  After ZR11's last re-review, delete the reviewers' folders, keeping
-  only what a committed review still cites. Done when
-  `tmp/zone-review/` is gone or under 1 GB and its `.keep` is removed.
+| Row | Work | Done when | State |
+|---|---|---|---|
+| ZR7 | **The strengths catalogue.** The Opus coordinator rolls the 12 reviews up into `support/zone-review/CATALOGUE.md`: per criterion, the best zone and why; "no room does this well" with the outside bar from Jake's references where none is good; and an "engine candidate" tag on techniques the engine should own one day. | every criterion has an entry. **Done** 2026-12-01: [CATALOGUE.md](support/zone-review/CATALOGUE.md), all 56, and on the board in every cell's panel (`board/catalogue.json`). No zone reaches 7 on W9, W10, M7, A7, U3 or P4; those point to an outside bar. Rebuilt by `board/build.py` then `board/rollup.py`. | done 2026-12-01 |
+| ZR8 | **Round-1 briefs.** One per clean room, by a triple: an Opus and a Codex brief written blind from the room's merged review and the catalogue, merged by a third Opus into `support/zone-review/briefs/<room>-r1/BRIEF.md`: a fix-first list (P scored 0–2, broken mechanics), then the five borrows that most lift its weakest categories toward 7. Content borrows the shape and amount, never the content. Words and media only, no code paths. | all eight exist. **Done** 2026-12-01, nine with Brasscap: `support/zone-review/briefs/<room>-r1/` (`opus.md`, `codex.md`, `BRIEF.md`), written to [BRIEF-WRITER.md](support/zone-review/BRIEF-WRITER.md) and merged to [BRIEF-MERGER.md](support/zone-review/BRIEF-MERGER.md). Each borrow has a standalone Build part and a Source part that `board/room_copy.py` strips for the room. Projected: Cratefall 7.44 (every category 7 or more), Nalati 6.83, Brasscap 6.72, Nine Dragon 6.57, Driftwood 6.56, Sky Reach 6.55, Mossgate 6.50, Signal Dunes 6.48, Pine Hollow 6.16. | done 2026-12-01 |
+| ZR9 | **Drop into the rooms.** Each clean room gets its review and its brief, uncommitted, as `REVIEW-R1.md` and `BORROW-R1.md`. | all eight rooms hold both and nothing in them is committed by an agent. Jake changed this for Cratefall (2026-12-01, *"drop the review report ... in the ... repo and push that"*): its review went in as `docs/REVIEW-R1.md`, committed and pushed (`7b216f4`), scrubbed to the standalone rule (no evidence key, decision ids or calibration section pointing back here). 2026-12-02: Jake found the long briefs "ridiculously huge" and asked for at most 400 words for a Fable 5.2 builder. Each room now gets `briefs/<room>-r1/ROOM.md` as `docs/BORROW-R1.md` and a scrubbed review (`board/review_copy.py`) as `docs/REVIEW-R1.md`, both uncommitted in the MacBook checkouts of the eight rooms other than Cratefall. Cratefall moved 382 commits past its review, so it gets a round-2 review (`cleanroom-cratefall-r2/`, at `5b8326f`) first. **Done** 2026-12-02, changed again by Jake (*"ok all borrow and review must be committed and pushed"*, so the mac mini sees them): each room's two files are one pathspec commit on its origin main (Pine Hollow `8bf41dd`, Mossgate `874c8b5`, Driftwood `95453a3`, Sky Reach `d50f8a3`, Signal Dunes `4963f2d`, Nine Dragon `e086975`, Nalati `4f917d9`, Brasscap `662149c`, Cratefall R2 `ca38f48`). | done 7b216f4 |
+| ZR10 | **The board.** One artifact: a 12-zone by 56-criteria heatmap, each cell opening its strength, weakness and evidence; the catalogue; links to the briefs. | it is published and linked from this plan. **Done** 2026-12-01: https://claude.ai/artifact/AVcxtEdv2KaU95gMEZ8VYD, 13 zones, the catalogue in every cell and each room's brief in its zone panel. | done 2026-12-01 |
+| ZR11 | **Re-review after each Fable run.** Jake runs the rooms weakest first. When a room's run ends, a new triple re-reviews all 56 criteria at the new SHA, and the board is re-published. | every room has a round-1 re-review. | open |
+| ZR12 | **Brasscap.** Reviewed, briefed (each by a triple) and dropped the same way when its `NEXT.md` says it plays to its boss. | it has a review, a brief and a place on the board. Review and board done 2026-12-01 (`0bd6c91f`, 6.17), and its brief with ZR8; it drops into its room with the others at ZR9. **Done** 2026-12-02 (`662149c` in its room). | done 0bd6c91f |
+| ZR13 | **Empty the scratch.** `tmp/zone-review/` (8.3 GB on 2026-12-02) holds the captures the reviews cite as `O/` and `C/`. After ZR11's last re-review, delete the reviewers' folders, keeping only what a committed review still cites. | `tmp/zone-review/` is gone or under 1 GB and its `.keep` is removed. | open |
 
 Later rounds (round 2 on toward best-in-class) start only on Jake's
 word, as new rows.
