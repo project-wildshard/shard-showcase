@@ -1,0 +1,127 @@
+{
+  "scope": "Static south service verge review staged against the exact archived E8b pit and threshold lanterns. No new playable collision, traversal, encounter or physical-device test.",
+  "origin": [
+    96,
+    0,
+    -206
+  ],
+  "pitDimensions": [
+    28,
+    2.8999998569488525,
+    27.129547119140625
+  ],
+  "lanterns": [
+    [
+      -3.55,
+      0,
+      -15.6
+    ],
+    [
+      -3.55,
+      0,
+      15.6
+    ],
+    [
+      3.55,
+      0,
+      -15.6
+    ],
+    [
+      3.55,
+      0,
+      15.6
+    ]
+  ],
+  "passageWidth": 5.6,
+  "floorSamples": 640,
+  "clearanceChecks": 330,
+  "footingStations": [
+    {
+      "position": [
+        6.55,
+        -0.035,
+        18.18
+      ],
+      "bounds": [
+        [
+          4.444391204795401,
+          -0.06499999932944775,
+          16.735595793941275
+        ],
+        [
+          8.583644789955997,
+          1.960999942779541,
+          19.62396765305547
+        ]
+      ]
+    },
+    {
+      "position": [
+        8.75,
+        -0.035,
+        20.02
+      ],
+      "bounds": [
+        [
+          7.172337430887426,
+          -0.05779999949038029,
+          18.75686174949644
+        ],
+        [
+          10.314313144582135,
+          0.29939999818801877,
+          21.28108603314816
+        ]
+      ]
+    }
+  ],
+  "pins": {
+    "../../project/e8b-big-pallet-pit.glb": "37816bad3b38f8b8d72b8fe87af478488ee1243c9f6cfed9b92f5d7336ce799f",
+    "../../project/e8b-pit-shoulder-lantern.glb": "687d40bf813a923400695aec3a0ed7af68fb6090ce69063abd81d9fbe5476f76"
+  },
+  "assets": [
+    {
+      "filename": "wsc-module-110-slag-reel-footing.glb",
+      "bytes": 99500,
+      "triangles": 1096,
+      "meshes": 2,
+      "min": [
+        -1.9462376832962036,
+        -0.029999999329447746,
+        -1.0429861545562744
+      ],
+      "max": [
+        1.9574172496795654,
+        0.4399999976158142,
+        1.0496729612350464
+      ],
+      "sha256": "f5eedfd0d17fed7517aa67864d13e74f87d4a6693c7123ed788d5a8c7d6b0630"
+    },
+    {
+      "filename": "wsc-prop-169-slag-salvage-reel.glb",
+      "bytes": 511276,
+      "triangles": 18240,
+      "meshes": 3,
+      "min": [
+        -1.4950000047683716,
+        -0.1019105538725853,
+        -0.6499999761581421
+      ],
+      "max": [
+        1.4950000047683716,
+        1.559999942779541,
+        0.6499999761581421
+      ],
+      "sha256": "b78b79df342ca327e6a1b3b40e12816b9ff006ad7e0ca94a87b8bc0bcd2e7662"
+    }
+  ],
+  "reviewViews": [
+    "approach-desktop",
+    "detail-desktop",
+    "wide-desktop",
+    "before-desktop",
+    "approach-portrait",
+    "detail-portrait",
+    "wide-portrait"
+  ]
+}
