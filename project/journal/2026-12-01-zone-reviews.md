@@ -237,3 +237,7 @@ Mossgate 874c8b5, Driftwood 95453a3, Sky Reach d50f8a3, Signal Dunes
 4963f2d, Nine Dragon e086975, Nalati 4f917d9, Brasscap 662149c,
 Cratefall (R2) ca38f48. Cratefall had moved 71 commits past 5b8326f by
 then; the R2 review stays as is.
+
+Exit: ticked ZR9 and ZR12, and added ZR13 for the 8.3 GB of review
+scratch, kept with a .keep until the re-reviews are done because the
+reviews cite it. What's left is Jake's Fable runs and ZR11 after each.

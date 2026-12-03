@@ -10,9 +10,9 @@
 > and brief (Brasscap). The board
 > (https://claude.ai/artifact/AVcxtEdv2KaU95gMEZ8VYD) holds 13 zones,
 > the catalogue and all nine briefs. Cratefall's review is in its room
-> (`docs/REVIEW-R1.md`, `7b216f4`). Open: ZR9's Fable runs (every room's
-> review and short brief committed and pushed to its origin main,
-> 2026-12-02; Nalati goes first), then ZR11 after each Fable run.
+> (`docs/REVIEW-R1.md`, `7b216f4`). Open: ZR11 after each Fable run (Jake
+> runs the rooms from the mini, Nalati first; every room's review and
+> short brief are on its origin main since 2026-12-02), then ZR13.
 > Ask: A28.
 
 Saga: [cleanroom saga](2026-11-26-opus-cleanroom-saga-master-PLAN.md),
@@ -166,7 +166,7 @@ merged `REVIEW.md`; briefs as `support/zone-review/briefs/<room>-r1/`
       7.44 (every category 7 or more), Nalati 6.83, Brasscap 6.72, Nine
       Dragon 6.57, Driftwood 6.56, Sky Reach 6.55, Mossgate 6.50, Signal
       Dunes 6.48, Pine Hollow 6.16.
-- [ ] **ZR9 Drop into the rooms.** Each clean room gets its review
+- [x] **ZR9 Drop into the rooms.** Each clean room gets its review
   and its brief, uncommitted, as `REVIEW-R1.md` and `BORROW-R1.md`.
   Done when all eight rooms hold both and nothing in them is
   committed by an agent. Jake changed this for Cratefall
@@ -181,6 +181,12 @@ merged `REVIEW.md`; briefs as `support/zone-review/briefs/<room>-r1/`
   uncommitted in the MacBook checkouts of the eight rooms other than
   Cratefall. Cratefall moved 382 commits past its review, so it gets
   a round-2 review (`cleanroom-cratefall-r2/`, at `5b8326f`) first.
+  **Done** 2026-12-02, changed again by Jake (*"ok all borrow and
+  review must be committed and pushed"*, so the mac mini sees them):
+  each room's two files are one pathspec commit on its origin main
+  (Pine Hollow `8bf41dd`, Mossgate `874c8b5`, Driftwood `95453a3`, Sky
+  Reach `d50f8a3`, Signal Dunes `4963f2d`, Nine Dragon `e086975`,
+  Nalati `4f917d9`, Brasscap `662149c`, Cratefall R2 `ca38f48`).
 - [x] **ZR10 The board.** One artifact: a 12-zone by 56-criteria
   heatmap, each cell opening its strength, weakness and evidence; the
   catalogue; links to the briefs. Done when it is published and
@@ -191,12 +197,18 @@ merged `REVIEW.md`; briefs as `support/zone-review/briefs/<room>-r1/`
   weakest first. When a room's run ends, a new triple re-reviews all 56
   criteria at the new SHA, and the board is re-published. Done when
   every room has a round-1 re-review.
-- [ ] **ZR12 Brasscap.** Reviewed, briefed (each by a triple) and
+- [x] **ZR12 Brasscap.** Reviewed, briefed (each by a triple) and
   dropped the same way
   when its `NEXT.md` says it plays to its boss. Done when it has a
   review, a brief and a place on the board. Review and board done
   2026-12-01 (`0bd6c91f`, 6.17), and its brief with ZR8; it drops
-  into its room with the others at ZR9.
+  into its room with the others at ZR9. **Done** 2026-12-02
+  (`662149c` in its room).
+- [ ] **ZR13 Empty the scratch.** `tmp/zone-review/` (8.3 GB on
+  2026-12-02) holds the captures the reviews cite as `O/` and `C/`.
+  After ZR11's last re-review, delete the reviewers' folders, keeping
+  only what a committed review still cites. Done when
+  `tmp/zone-review/` is gone or under 1 GB and its `.keep` is removed.
 
 Later rounds (round 2 on toward best-in-class) start only on Jake's
 word, as new rows.
@@ -208,8 +220,8 @@ word, as new rows.
   `support/zone-review/`. This plan owns both.
 - **Clean rooms** belong to Jake's Fable sessions (D34). A lane only
   runs a room that is idle and level with origin, and pins that SHA.
-  Agents add only the uncommitted `REVIEW-R1.md` and `BORROW-R1.md`
-  (ZR9). Brasscap waits for ZC5.
+  Agents add only `docs/REVIEW-R<n>.md` and `docs/BORROW-R<n>.md`,
+  each a pathspec commit pushed to the room's main (ZR9). Brasscap waits for ZC5.
 - **Wildshard shards** have their own agents. Before ZR4, run `hc ls`
   for each repo and don't review one that is mid-change.
 - **Ports:** each lane serves on its own port, so lanes never share a
