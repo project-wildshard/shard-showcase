@@ -56,3 +56,16 @@ kit, but runs at one worker on this MacBook unless he says otherwise.
 Jake picked three browsers as the default after his load rule: a
 library in roughly ten minutes instead of five, at a third of the
 load. The FM4 lane, which holds the kit files, makes the change.
+
+## FM4, FM10: the staging options
+
+Stepping frames back to back (FM10) is the real win: a take drops
+from about seven seconds to about one and a half, and Nalati's takes
+still match. Staging once for three views (FM4) is faster still but
+breaks on anything that moves or eases its camera, so it stays off
+until a room writes its own reframe hook. Both are opt-in; no room
+has turned either on. The lane also found that Nalati's camera sets
+its aspect to 1, so its landscape and desktop shots are stretched,
+in the library too. And the kit's browser launcher strips
+`AGENT_BROWSER_INIT_SCRIPTS`, so takes now run at 30 fps; the fixed
+clock keeps the frames the same, only slower.
