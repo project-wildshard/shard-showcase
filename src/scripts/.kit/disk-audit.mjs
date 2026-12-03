@@ -7,7 +7,7 @@ import { oldKeepCopies } from './keep-copy.mjs';
 const args = process.argv.slice(2);
 const roots = [];
 for (let index = 0; index < args.length; index += 2) {
-  if (args[index] !== '--root' || !args[index + 1]) throw new Error('usage: node scripts/disk-audit.mjs [--root <repo>]...');
+  if (args[index] !== '--root' || !args[index + 1]) throw new Error('usage: node src/scripts/.kit/disk-audit.mjs [--root <repo>]...');
   roots.push(resolve(args[index + 1]));
 }
 if (roots.length === 0) roots.push(resolve(import.meta.dirname, '../../..'));
