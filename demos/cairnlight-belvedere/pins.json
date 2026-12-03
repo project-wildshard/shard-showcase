@@ -1,0 +1,16 @@
+{
+  "town-gate-merchant-house.glb": "266fc52858b80847add0627c536c1421d1305e3092c846625937d1d6d80017fe",
+  "w11-lookout-fern.glb": "b1b0079071ca92d1299431e87ca565bcdae62d4c200901a39c9efe957c90f295",
+  "w9b-lookout-bearberry-far.glb": "ccca9b622e7e4b59eb6b98e1bc2186566bae4dc2e4012bd71217557c731081bc",
+  "w9b-lookout-heather-far.glb": "46cf893431ea7e38e3a8e3d85a8c332d2bef34bdfd7a048c9e476ddfe899ef2b",
+  "wsc-arch-004-obelisk.glb": "19ac342e2615609121bf69a2e3fa4c43dfa5932775e0004f43aafaa3a8e7dc6d",
+  "wsc-module-001-west-grapple-tower.glb": "03847b8bd925d8cb7cf840e132b9b88e22f188d893c8621c1c7434afa81f54e4",
+  "wsc-prop-036-landscape-boulder.glb": "d03ed70f69d230fa82c474770eb65a991189cbf4848db4fc750ec1cb6f812750",
+  "wsc-prop-044-lookout-bench.glb": "9109111c13a27c81981839237b9f1880c9e964930f5888e24c1054ac819bfeb1",
+  "wsc-prop-045-lookout-timber-guardrail.glb": "5d3b70e33595a470e07595546dc6320369e0d125544e138e9941d4c2c6cbedb1",
+  "wsc-prop-046-conifer-tree-far.glb": "43362bfe9c1673367c0065eef2eb88759564a69df379feb2f27dc140e9a699a6",
+  "wsc-prop-050-rock-handrail-rope.glb": "48eae37fd80b1e2d15f6b098caa3aecb3cba5502e8a611f4ae16d8b0e3fb343e",
+  "../../demos/rock-lookout/lookout.mjs": "c95aaaf8f0ee9e12cd760bd9f7eb64aa5767956d33b9cb18349d605cce6e1490",
+  "../../demos/rock-lookout/windward.mjs": "6a2a111d524a866a6973150f1f4f2ffba75a7b25e7ad5ff9084e21a4d70b2333",
+  "../../demos/rock-lookout/rock.mjs": "c73b78220225201dd853ee4629807baad7a5bf4db9afa1ac4cef66c383eae238"
+}

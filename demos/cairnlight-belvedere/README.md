@@ -1,0 +1,7 @@
+# Cairnlight Belvedere · W9b Rock Lookout
+
+An open three-bay stone arcade and relief table beside the archived Heather Shelf. The solid pavers, individual voussoirs, dressed limestone piers and small bronze-tinted survey table are standalone editable builds in `kit.mjs`. The survey model is an original decorative terrain relief, not a map of unverified native terrain. The fitted spur flags and support blocks are scene dressing only.
+
+Use the exact `demos/rock-lookout/{lookout,rock,windward}.mjs` at art checkpoint `08d8760f881a7bcb5445299d1b472c2b8cbdc676`, and the 11 pinned GLBs from the same checkout under `public/assets/wildshard-art/`. The adjacent catalogue fixture keeps the original W9b bench, shelf, trail and Windward roots. Pin hashes are recorded in `pins.json`; none of these originals are bundled in the new build. `python demos/cairnlight-belvedere/prepare.py` verifies them, then injects a scene export into a separate generated preview file without modifying the original. Install Three.js 0.187.0 at `/__brasswick_deps__/three` and Playwright 1.65.0 externally.
+
+Serve the repo root and run `node demos/cairnlight-belvedere/capture.mjs http://127.0.0.1:8061/demos/cairnlight-belvedere/ /absolute/output`. Output includes seven Chromium images, both reimported GLBs and `proof.json` with geometry samples. This is a local art fixture, not a playable build or native movement test.
