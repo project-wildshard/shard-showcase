@@ -261,3 +261,18 @@ borrow from a catalogue rebuilt from each room's latest review.
 
 The old board link belongs to another account and can't be updated
 from here, so the board is republished as a new artifact.
+
+## Cratefall round 3
+
+Cratefall's media was re-shot on `f565b75` first (room `17710a1`), and
+on Jake's word the two reviews started alongside it. Opus 6.75, Codex
+7.40, merged 7.02, a shade under R2's 7.14: 15 criteria down a point
+(combat animation two), 7 up. The remaster made ranged weapons first
+person, and the first-person bow is crude; gear is weapons only; the
+first band punishes standing still but not fighting. The merger played
+it out: a careless bot took no deaths to level 3 but died five times
+to the Titan at level 18, so "too easy after" was wrong at the top. It
+found one CSS rule that pins every quest-log bar near empty
+(`src/ui/panels.css:188`) and dropped Opus's wrong-waypoint finding.
+Codex had seen part of an old playtest before scoring; the merger
+weighed that.
