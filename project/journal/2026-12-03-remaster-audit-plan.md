@@ -41,3 +41,10 @@
   cost and a verdict. Then his calls: no new cookbook (the manual was
   meant to be it, and the Fable week is spent), one document not
   several, each room keeps its own look, and I do it myself.
+- Jake: "audit the techniques, maybe it's all trash". Not trash at the
+  root: all 83 three.js names the docs cite are real. Against the two
+  rooms, the 92 split 32 worked, 13 mixed, 8 unproven, 4 failed, 35
+  never tried. The failures share a cause: form and distance faked in
+  shaders (tilted normals for relief, far mesas in the sky, scrub in
+  the ground shader); the wins are light, air, the image, and real
+  geometry. Next: one HOW-TO-GRAPHICS-BIBLE.md, at Jake's word.
