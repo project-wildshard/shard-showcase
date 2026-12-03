@@ -50,3 +50,4 @@
   where their remasters left off.
 - GB14 commit: skill pointers, the standalone room copy, the manual,
   redline and audit report moved to project/archive/graphics/, D43.
+- (GB15 notes committed after GB14.)
