@@ -47,6 +47,13 @@ benchmaxx fast af like sonic"*.
 **Target:** a full library (stills, clips, trailers, checks) in **≤ 15
 min wall clock** for one room, with the agent's own time under 10 min.
 
+
+**Pool size (Jake, 2026-12-03, question tool: "Small pool, 3
+browsers").** After his MacBook load rule (one browser per agent, no
+parallel pools) the kit defaults to 3 workers, not 8: about 2.5 times
+faster than one browser, a third of the load of 8. Lanes use at most
+3 browsers.
+
 ## Rows
 
 | Row | Work | Done when | State |

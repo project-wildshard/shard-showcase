@@ -50,3 +50,9 @@ checks. The copy turned up stale takes that `qa.mjs` flags in four
 rooms, which the next re-shoot fixes. Then Jake's load rule arrived
 (one browser per agent, no parallel pools): the pool stays in the
 kit, but runs at one worker on this MacBook unless he says otherwise.
+
+## The pool goes to three
+
+Jake picked three browsers as the default after his load rule: a
+library in roughly ten minutes instead of five, at a third of the
+load. The FM4 lane, which holds the kit files, makes the change.
