@@ -1,0 +1,106 @@
+# Fast media: a whole room's library in minutes, not hours
+
+> Written by: Claude
+
+> **State:** in progress, 2026-12-03. Jake answered the four open
+> decisions (all as recommended, below). Building: FM1–FM3 and FM5 (the
+> shooter) and FM6 (the checks) by two lanes at once; FM4, FM7, FM8
+> after them; FM9 after Cratefall's running re-shoot pushes. Ask: A35.
+
+Saga: [cleanroom saga](2026-11-26-opus-cleanroom-saga-master-PLAN.md),
+beside phase 1. It speeds up the kit the [media
+plan](../../../project/archive/2026-11-30-opus-cleanroom-media-PLAN.md)
+built and the [three-view
+plan](../../../project/archive/2026-12-01-opus-cleanroom-media-three-views-PLAN.md)
+extended.
+
+## Why
+
+Jake, 2026-12-03 (A35), watching Cratefall's re-shoot crawl: *"lol how
+can we massively parallel take the media super fast ?"*, *"i think we
+can benchmaxx and make it faster. fix it all make it fast"*, *"make it
+fast for all 9 cleanrooms"*, *"make a fucking mini plan on media
+benchmaxx fast af like sonic"*.
+
+## Where the time goes (measured 2026-12-03)
+
+- **Machine time is small.** The kit's `shoot.mjs` on Nalati
+  (`4f917d9`, scratch build, M5 Max): 18 takes in 74 s, **~4 s a
+  take**, one after another. A ~170-shot library is ~500 takes, so
+  ~35 min of shooting done serially.
+- **Agent time is the rest.** A lane takes 1.5–2 h (MV plan: "likely
+  1.5 hours"): it opens every take with the Read tool (~500 reads),
+  restarts the shooter every ~40 shots (it stalls), and records clips
+  and trailers by hand, one after another.
+- **Per take, the kit reloads the game** (`shoot.mjs` `stage()`:
+  `Page.navigate`, inject, `MEDIA.start`, polled every 250 ms), and
+  `serve.mjs` sends every file with `Cache-Control: no-store`, so each
+  reload fetches every asset again.
+- **One browser.** `cdp.mjs` drives one agent-browser session's page;
+  everything is serial.
+- **Same code in eight rooms.** Every kit room's `tools/media/`
+  `shoot.mjs`, `cdp.mjs`, `runner.js`, `init.js`, `serve.mjs` and
+  `trailer/shoot.mjs` match the kit byte for byte (checked 2026-12-03),
+  so a kit change copies over whole. Cratefall's tooling predates the
+  kit (its own `lib.js`, `shoot.mjs`).
+
+**Target:** a full library (stills, clips, trailers, checks) in **≤ 15
+min wall clock** for one room, with the agent's own time under 10 min.
+
+## Rows
+
+| Row | Work | Done when | State |
+|---|---|---|---|
+| FM1 | **Bench.** `kit/bench.mjs`: times each take's phases (load, ready, stage, shot) over a fixed set, and the whole run. Baseline on Nalati. | a table of the old kit on Nalati's stills and 3 clips, in this plan. | open |
+| FM2 | **Worker pool.** `shoot.mjs --workers N`: N agent-browser sessions (`<session>-1..N`), one queue of (shot, view) jobs, one server; a dead browser is restarted and its job retried. Find the knee (4, 8, 12, 16). | Nalati's stills shoot with N workers; FM1 shows the speed-up and the chosen default N; takes match the serial ones (FM6's diff). | open |
+| FM3 | **Fast reload.** `serve.mjs` caches hashed `assets/` (`immutable`), `no-store` only on HTML; `open()` waits on the load event, not 100 ms polls; `MEDIA.start` resolves a promise instead of 250 ms polling. | FM1 shows the per-take load and stage time drop; no take changes. | open |
+| FM4 | **Stage once, three views** (opt-in per room, `adapter.sameStage`). Stage in one view, then resize, `layout(v)`, re-apply the view's lens, settle a few frames and shoot the next view. | on 10 shots per room, the takes match a full reload by FM6's diff; rooms that pass turn it on. | open |
+| FM5 | **Clips and trailers in the pool.** Each clip, and each trailer shot, is a job; the soundtrack renders beside them; `cut.mjs` runs once at the end. | Nalati's clips and both trailers come out of one `shoot.mjs all --workers N` run. | open |
+| FM6 | **Checks without the agent.** `kit/qa.mjs`: flags black, flat or loading frames, a take that differs a lot from the one it replaces, and (where the adapter gives `heroBox()`) a hero out of frame; writes one contact sheet per section with the flags marked. | a planted black frame and a planted wrong take are flagged on Nalati; sheets render. | open |
+| FM7 | **The lane, rewritten.** `lane-brief.md` and the kit README: one command shoots everything; the agent reads the sheets and opens only flagged takes; captions change only where a take changed. | a fresh agent re-shoots Nalati from the brief alone in ≤ 15 min wall clock (FM1 timing). | open |
+| FM8 | **Roll out to the eight kit rooms.** Copy the kit's changed files into each room's `tools/media/`, `cmp` them, one pathspec commit each, pushed to the room's main, while the room is idle. | all eight rooms' `tools/media/` match the kit on origin main and `check.mjs` passes in each. | open |
+| FM9 | **Cratefall onto the kit.** An adapter, shot lists, clips and trailer files for the kit, replacing its pre-kit `lib.js` and shooter (Jake's pick). | Cratefall's full library shoots in one command within the target. | open |
+
+## Seams
+
+- **Owns:** `docs/plans-jake/CLEANROOM-SAGA/support/media/kit/` and
+  `lane-brief.md` here, and `tools/media/` in the nine rooms (only
+  while a room is idle, as CM and MV did). Scratch in
+  `tmp/media-fast/`.
+- **Running now (2026-12-03):** Cratefall's media re-shoot (main lane
+  plus clips and trailer helpers) uses the room's old tooling; FM9
+  starts after it pushes. Cratefall's R3 review lanes play `f565b75`
+  and don't touch `tools/media/`.
+- **Rooms** belong to Jake's Fable sessions (D34). Media lanes work
+  from the MacBook clones, never the mini.
+- **Load:** reviews and shoots share this Mac; FM2's default N must
+  leave room for two review lanes.
+
+## Verification
+
+FM1's bench is the check: the same shot set, old kit against new, on
+the same build, with the takes compared by FM6's diff (a take that
+differs is a bug, not a speed-up). FM7's fresh-agent run is the end
+check. Every row's numbers go in this plan.
+
+## Sync
+
+- `docs/prd.md`: none, because media tooling isn't the product.
+- `docs/decisions.md`: none unless Jake rules on the open decisions;
+  then a D entry for the QA change (agents stop opening every take).
+- `AGENTS.md`: none.
+- `support/media/lane-brief.md` and `kit/README.md`: rewritten in FM7.
+
+## Open decisions for Jake
+
+None open. Jake answered by the question tool on 2026-12-03:
+
+- **QA:** *"Yes, sheets + flags"*: agents stop opening every take
+  (FM6, FM7).
+- **Three views:** *"Yes, opt-in per room"*: FM4 turns on only where
+  10 shots match a full reload.
+- **Cratefall:** *"Move it onto the kit"*: FM9 writes it an adapter and
+  shot lists rather than porting its own tools.
+- **Rollout:** *"Yes, push to all nine"*: FM8 and FM9 push
+  `tools/media/` to each room's main, from the MacBook clones, while
+  the room is idle.
