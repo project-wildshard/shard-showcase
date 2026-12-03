@@ -14,7 +14,7 @@ the shard itself.
   unused disable directives are errors; strict `tsc`.
 - **D29**: 2026-11-24: many agents on `main` only: no worktrees, no
   `plan/*` branches, no `land`. Replaces D27 and its 2026-11-12
-  relaxation (meta J240, J290). Jake: "put this repo into 'many agents
+  relaxation (Jake's decisions of 2026-11-10 and 2026-11-12). Jake: "put this repo into 'many agents
   on main only, no worktrees, no landing' mode". The pre-push gate runs
   the same `pnpm check` as CI, so landing's CI wait bought little.
 - **D30**: 2026-11-26 (A19): the cleanroom saga lives in this repo,
