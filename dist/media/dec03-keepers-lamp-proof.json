@@ -1,0 +1,117 @@
+{
+  "scope": "Detached art assembly of the original E8d wall fit; paving is a local review fixture. No progression, trophy display transforms, map traversal or production changes.",
+  "wallReference": "0d2844980c2ae12b4696ed97fa9d147a3c6e0d6d",
+  "originGLTF": [
+    -42,
+    0,
+    18
+  ],
+  "fixtureYaw": 3.141592653589793,
+  "anchors": 12,
+  "displayed": 9,
+  "reserved": 3,
+  "floors": 961,
+  "sightlines": 180,
+  "clearStripX": [
+    -3.85,
+    3.85
+  ],
+  "placements": [
+    {
+      "position": [
+        -4.87,
+        0,
+        1.16
+      ],
+      "yaw": 0.18,
+      "bounds": [
+        [
+          -5.42519996267394,
+          0,
+          0.6048000373260605
+        ],
+        [
+          -4.31480003732606,
+          1.2259254277392964,
+          1.7151999626739394
+        ]
+      ]
+    },
+    {
+      "position": [
+        -5.53,
+        0,
+        0.58
+      ],
+      "yaw": 0.08,
+      "bounds": [
+        [
+          -5.691790197937295,
+          0,
+          0.29002176516420775
+        ],
+        [
+          -4.657798512332469,
+          2.1471869945526123,
+          0.768486573494943
+        ]
+      ]
+    }
+  ],
+  "pins": {
+    "west-plaza-empty-mounts.glb": "3e7e28863742ebcdd2f494d97d98574d263d876dac01f03e21a2b0fd5b4a54c7",
+    "wsc-module-017-trophy-wall-backing.glb": "bfda7b2120a07b78d154f95698759032c58b604c28749b2c72d90e435335a7cb",
+    "wsc-prop-052-big-pallet-trophy.glb": "ea4bd4b80135019f0b0bdd03aab3f21f5870cd3e60515e133d55034e598114fc",
+    "cache-trophy-marks.glb": "32a35c5324974601cc8f6639e43f547f515d09bc993c8b25154f2a853544551e",
+    "e8d-night-elite-reliefs.glb": "aa67b5fe77d99e3f70e56f25f4805a88eee49e04f75c6cf7880bf0238dd6a9a5",
+    "e8d-wardens-plate-relief.glb": "5912935d78baff24bd3d966a5b703bc16a2337b0b57e3ecde95ee716d5dfbfee",
+    "e8d-titans-core-relief.glb": "16905f9282e3f16891b58b94ffa90e6b876433a9c92e0e1c1c5bfe1921799e09",
+    "e11d-foreman-whistle.glb": "8bce460baaf4fd596c70c4d34c63b3b7a63f520e319fdd0a7b6a49e6eb923d79",
+    "../../demos/keepers-lamp/wall-fit.json": "8ccd2e55f405b67cfc44825ae09d4eea8203f089950a5723c4bb9e332537feb9"
+  },
+  "assets": [
+    {
+      "filename": "wsc-module-106-keepers-plaza-marker.glb",
+      "triangles": 794,
+      "meshes": 10,
+      "min": [
+        -0.5247635916474744,
+        0,
+        -0.5247635916474744
+      ],
+      "max": [
+        0.5247635916474744,
+        1.2259254277392964,
+        0.5247635916474744
+      ],
+      "bytes": 190016,
+      "sha256": "a2a642c37b777192c6f4f932e6807a3841fd9058e673a2657b6cf9fcab4496ab"
+    },
+    {
+      "filename": "wsc-prop-165-keepers-swan-lamp.glb",
+      "triangles": 8216,
+      "meshes": 26,
+      "min": [
+        -0.16200000047683716,
+        0,
+        -0.23999999463558197
+      ],
+      "max": [
+        0.874999994635582,
+        2.1471869945526123,
+        0.23999999463558197
+      ],
+      "bytes": 238244,
+      "sha256": "bf7ef50ce80aaa7a910e1035a4a30842ca45c8fe00568182400d6253f90c0b3d"
+    }
+  ],
+  "reviewViews": [
+    "approach-desktop",
+    "detail-desktop",
+    "wide-desktop",
+    "before-desktop",
+    "approach-portrait",
+    "detail-portrait",
+    "wide-portrait"
+  ]
+}
