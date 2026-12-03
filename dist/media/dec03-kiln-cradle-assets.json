@@ -1,0 +1,39 @@
+{
+  "coordinateSystem": "glTF Y-up, metres; original centered pivots with fitted positions in proof",
+  "assets": [
+    {
+      "filename": "wsc-module-104-kiln-cradle-ceramic-cargo.glb",
+      "bytes": 698864,
+      "triangles": 19752,
+      "meshes": 14,
+      "min": [
+        -1.565000057220459,
+        -7.450580707946131e-10,
+        -0.8199999928474426
+      ],
+      "max": [
+        1.565000057220459,
+        0.9166629314422607,
+        0.8199999928474426
+      ],
+      "sha256": "0993cb95a21416dc218a9b3997be082010f350b9e34d5796dcb6e1e3e527adf2"
+    },
+    {
+      "filename": "wsc-prop-163-kiln-cradle-transfer-trolley.glb",
+      "bytes": 168044,
+      "triangles": 2724,
+      "meshes": 9,
+      "min": [
+        -0.6265000104904175,
+        0.001109034870751202,
+        -0.8700000047683716
+      ],
+      "max": [
+        0.6449999809265137,
+        1.280724287033081,
+        0.6887341737747192
+      ],
+      "sha256": "e5d3a30b6c4584959f5427c74b326fc5c3b5f59f8e7e416d630dd3a03749b71a"
+    }
+  ]
+}
