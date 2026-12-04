@@ -108,3 +108,13 @@ intensity in this case, so the warm workshop opening and washstand hold
 attention. Their positions, street and workshop lighting, camera and route
 are unchanged. The switch is visual only. Omit it or use `&sign=legacy` to
 recover the K11 sign and its lamp setting. No external fonts or graphics.
+
+### K13: plaster and a fitted upper-storey frame
+
+Add `&upper=frame` to the K12 daylight scene. The upper storey gets a
+less saturated mineral plaster finish, eight fitted oak uprights, diagonals
+with non-repeating joints, two rails and peened fixings. Grain follows the
+direction of each beam. The two archived clerestory windows, smaller fascia,
+lower storefront, route and scene light are not moved or relit. This switch
+replaces the old decorative diagonals only in the proof scene. Omit it or use
+`&upper=legacy` for the K12 finish. No downloaded textures or mesh imports.

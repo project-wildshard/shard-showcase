@@ -102,11 +102,11 @@ function glass(){
  map.set('pane',g);
  return g;
 }
-export function addClerestory(rook){
+export function addClerestory(rook,keepBraces=true){
  const bin=new Map();
  casement(bin,-5.05,2.99,1.63,.91,true);
  casement(bin,4.91,2.995,1.38,1.11,false);
- for(const [x0,x1,yp] of [[-7.11,-6.13,3.81],[-4.05,-3.21,2.98],[6.02,7.11,2.98],[3.24,4.15,3.88]]){
+ if(keepBraces)for(const [x0,x1,yp] of [[-7.11,-6.13,3.81],[-4.05,-3.21,2.98],[6.02,7.11,2.98],[3.24,4.15,3.88]]){
   const p=V(x0,2.74+(yp<3.2?.92:0),.060),q=V(x1,yp,.060);
   solid(bin,p,q,.105,.071,oak);
   for(const t of [.103,.89]){

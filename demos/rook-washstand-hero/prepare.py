@@ -107,6 +107,18 @@ ctx=ctx.replace(sign_start,"if(smallFascia){const p=fittedFascia();p.position.se
 light="const p=new T.PointLight('#ffad65',5.7,3.6,2);"
 assert ctx.count(light)==1
 ctx=ctx.replace(light,"const p=new T.PointLight('#ffad65',smallFascia?3.30:5.7,3.6,2);")
+ctx="import {newUpperTimber} from './wall-frame.mjs';\n"+ctx
+trades="g.add(counter);continue;"
+cleres="if(rook&&new URLSearchParams(location.search).get('frontage')==='clerestory')addClerestory(g);"
+assert ctx.count(cleres)==1
+ctx=ctx.replace(cleres,cleres+"if(rook&&new URLSearchParams(location.search).get('upper')==='frame')g.add(newUpperTimber());")
+top="tile(detail,upper,0,h*.50+1.31,-.32,15,h/2,.64);"
+assert ctx.count(top)==1
+ctx=ctx.replace(top,"""const upperFrame=rook&&new URLSearchParams(location.search).get('upper')==='frame';
+ const upperRender=upperFrame?rookRender('#706351','#9a8e78','frame-upper'):upper;
+ tile(detail,upperRender,0,h*.50+1.31,-.32,15,h/2,.64);""")
+ctx=ctx.replace("addClerestory(g);if(rook&&new URLSearchParams(location.search).get('upper')==='frame')g.add(newUpperTimber());",
+                "addClerestory(g,!upperFrame);if(upperFrame)g.add(newUpperTimber());")
 (p/'baseline.generated.mjs').write_text(ctx)
 s=(p/'../rook-after-rain/study.generated.mjs').read_text()
 def patch(a,b):
