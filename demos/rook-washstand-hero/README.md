@@ -54,3 +54,19 @@ Remove any one of the last three switches for its same-lighting control.
 These are original procedural studies in the same street. The default archive,
 building exterior bounds, collision and navigation are not widened or rerouted.
 They are not a public release or an independent quality pass.
+
+### K9: small stone courses and internal bellows
+
+Add `&courses=worn` to the K8 daylight URL for authored pedestrian setts
+(~17×15 cm) and wider street setts (~20×19 cm). Separate color and relief maps
+follow the offset beds, broken corners and narrow joints rather than scaling
+the old polygons. The same mesh heights, drainage, corridor and archived
+fixtures remain in use. Removing the switch restores K8 paving.
+
+Add `&bellows=motion` with `&workshop=depth` for a small hinged oak-and-leather
+bellows on the inner side of the bay. It operates on a fixed 2.65-second loop
+linked to a modest rise and fall in the forge bed light. The player cannot use
+it, and no new gameplay state, access, collision or flame particles are added.
+Add `&play` for the guided walk and motion, or use the deterministic capture script.
+The whole 32-pose sweep is checked within its internal rack. Either feature
+can be disabled independently to isolate the visual change.

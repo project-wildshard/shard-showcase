@@ -54,7 +54,7 @@ ctx=ctx.replace(shell,"""
   tile(detail,base,0,.57,-3.65,2.20,.9328,5.95);
   tile(detail,base,0,3.9543,-3.65,2.20,2.6586,5.95);
   tile(detail,base,0,1.8307,-4.3925,2.20,1.5886,4.465);
-  g.add(buildWorkshop());
+  g.add(buildWorkshop(new URLSearchParams(location.search).get('bellows')==='motion'));
  }else """+shell)
 ctx=ctx.replace(back,"if(!workBay){"+back+"}")
 ctx=ctx.replace(seal,"if(!workBay)"+seal)
@@ -66,9 +66,10 @@ def patch(a,b):
     s=s.replace(a,b)
 patch("import {relight} from './after-rain.mjs';","import {relight} from '../rook-after-rain/after-rain.mjs';\nimport {assembleStudy} from './study.mjs';")
 patch("import {assembleStudy} from './study.mjs';","import {assembleStudy} from './study.mjs';\nimport {settMaps,copingMaps} from './setts.mjs';")
-patch("const t=texture(T,kind);const bump=t.clone();bump.colorSpace=T.NoColorSpace;bump.needsUpdate=true;","const sets=new URLSearchParams(location.search).get('ground')!=='legacy'&&settMaps(kind);const t=sets?sets.color:texture(T,kind);const bump=sets?sets.height:t.clone();bump.colorSpace=T.NoColorSpace;bump.needsUpdate=true;")
+patch("import {settMaps,copingMaps} from './setts.mjs';","import {settMaps,copingMaps} from './setts.mjs';\nimport {courseMaps} from './courses.mjs';")
+patch("const t=texture(T,kind);const bump=t.clone();bump.colorSpace=T.NoColorSpace;bump.needsUpdate=true;","const sets=new URLSearchParams(location.search).get('ground')!=='legacy'&&(new URLSearchParams(location.search).get('courses')==='worn'?courseMaps(kind):settMaps(kind));const t=sets?sets.color:texture(T,kind);const bump=sets?sets.height:t.clone();bump.colorSpace=T.NoColorSpace;bump.needsUpdate=true;")
 patch("(kind==='street'?4.65:3.25),(z-ps.getY(i))/(kind==='street'?3.65:2.65)","(sets?sets.repeat[0]:kind==='street'?4.65:3.25),(z-ps.getY(i))/(sets?sets.repeat[1]:kind==='street'?3.65:2.65)")
-patch("bumpScale:kind==='street'?.035:.026","bumpScale:sets ? .020 : kind==='street' ? .035 : .026")
+patch("bumpScale:kind==='street'?.035:.026","bumpScale:sets ? (new URLSearchParams(location.search).get('courses')==='worn'?.011:.020) : kind==='street' ? .035 : .026")
 patch("const verge=new T.Group(),edgeTex=texture(T,'sandstone');",
       "const verge=new T.Group(),coping=opt.get('ground')!=='legacy'&&copingMaps(),edgeTex=coping?coping.color:texture(T,'sandstone');")
 patch("color:'#e1d5bb',map:edgeTex,roughness:.91",
@@ -85,11 +86,12 @@ patch("const weather=opt.has('dusk')?relight({scene,sky,sun,layers}):null;",
  "const blue=opt.get('light')==='rain';\n const runoff=blue&&opt.get('runoff')!=='legacy';\n const weather=opt.has('dusk')||blue?relight({scene,sky,sun,layers:runoff?{children:[]}:layers}):null;\n if(runoff){weather.runoff=compileRunoff({layers});weather.groundMaterials=1;weather.wetLook='bounded south pavement wetness and projected facade proxy';}\n const lantern=opt.get('light')!=='legacy'?serviceLamp():null;\n let reducedLamps=0;\n if(blue)reducedLamps=applyBlueHour({scene,sky,sun});\n if(lantern){scene.add(lantern.root);if(!blue){lantern.light.intensity=1.18;lantern.fill.intensity=.83;lantern.bulb.emissiveIntensity=.14;}}")
 patch(" const hit=new T.Raycaster(),down=new T.Vector3(0,-1,0);"," const hero=assembleStudy({scene,camera,paved,layers,blocked,dress,r,curve:C,opt});\n const hit=new T.Raycaster(),down=new T.Vector3(0,-1,0);")
 patch("if(bb.some(b=>p.x>=b.min.x&&p.x<=b.max.x&&p.z+j*.15>=b.min.z&&p.z+j*.15<=b.max.z))objectOverlap++;","if(bb.some(b=>p.x>=b.min.x&&p.x<=b.max.x&&p.z+j*.15>=b.min.z&&p.z+j*.15<=b.max.z))objectOverlap++;\n    hero.checkRoute(p.x,p.z+j*.15);")
-patch("camera.position.copy(p);camera.lookAt(a);","camera.position.copy(p);camera.lookAt(hero.lookAt(p,a,t));hero.setTime(t*8);")
+patch(" const hero=assembleStudy"," const liveBay=scene.getObjectByName('Non-walkable Rook work bay');\n const animateBay=liveBay?.userData.animateBellows;\n const hero=assembleStudy")
+patch("camera.position.copy(p);camera.lookAt(a);","camera.position.copy(p);camera.lookAt(hero.lookAt(p,a,t));hero.setTime(t*8);animateBay?.(t*9.2);")
 patch(" window.galleryProof=()=>",""" const bayRoot=scene.getObjectByName('Non-walkable Rook work bay');
  const worldBox=bayRoot?new T.Box3().setFromObject(bayRoot,true):null;
- const bay=worldBox?{bounds:[worldBox.min.toArray(),worldBox.max.toArray()],meshes:bayRoot.children.filter(o=>o.isMesh).length,nonWalkable:true}:null;
+ const bay=worldBox?{bounds:[worldBox.min.toArray(),worldBox.max.toArray()],meshes:bayRoot.children.filter(o=>o.isMesh).length,nonWalkable:true,bellows:bayRoot.userData.bellows??null}:null;
  window.galleryProof=()=>""")
-patch("exposure:r.toneMappingExposure,pathM:","exposure:r.toneMappingExposure,hero:hero.proof,serviceLight:{active:!!lantern,blue,reducedLamps},workBay:bay,quarry:opt.get('quarry')==='beds',clerestory:opt.get('frontage')==='clerestory',pathM:")
-patch(" window.measureAtLowRasterScale="," window.setBankDetail=()=>hero.detail();\n window.setHeroTime=(t)=>{hero.setTime(t);r.render(scene,camera);};\n window.measureAtLowRasterScale=")
+patch("exposure:r.toneMappingExposure,pathM:","exposure:r.toneMappingExposure,hero:hero.proof,serviceLight:{active:!!lantern,blue,reducedLamps},workBay:bay,quarry:opt.get('quarry')==='beds',clerestory:opt.get('frontage')==='clerestory',courses:opt.get('courses')==='worn',pathM:")
+patch(" window.measureAtLowRasterScale="," window.setBankDetail=()=>hero.detail();\n window.setHeroTime=(t)=>{hero.setTime(t);animateBay?.(t);r.render(scene,camera);};\n window.measureAtLowRasterScale=")
 (p/'study.generated.mjs').write_text(s)

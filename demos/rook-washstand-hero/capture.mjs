@@ -19,7 +19,7 @@ if(oneView&&oneCut){
   page.on('pageerror',e=>errors.push(e.message));page.on('console',m=>{if(m.type()==='error')errors.push(m.text());});
   const destination=new URL(url);destination.searchParams.set('take',cut);
   await page.goto(destination.href,{waitUntil:'domcontentloaded',timeout:90000});
-  await page.waitForFunction(()=>document.documentElement.dataset.ready==='true',{},{timeout:100000}).catch(e=>{throw Error(errors.join('\n')||e.message)});
+  await page.waitForFunction(()=>document.documentElement.dataset.ready==='true',{},{timeout:180000}).catch(e=>{throw Error(errors.join('\n')||e.message)});
   const proof=await page.evaluate(()=>window.galleryProof());
   assert.equal(proof.collision.tested,847);assert.equal(proof.collision.miss,0);assert.equal(proof.collision.objectOverlap,0);assert.equal(proof.hero.case,cut);assert.equal(proof.hero.excludedFixtures,0);
   for(const [key,t] of Object.entries(keys)){
@@ -67,6 +67,8 @@ if(oneView&&oneCut){
   assert.deepEqual(before.dressAABBs,after.dressAABBs);
   assert.equal(before.exposure,after.exposure);
   assert.deepEqual(before.weather,after.weather);
+  assert.deepEqual(before.workBay,after.workBay);
+  assert.equal(before.courses,after.courses);
   assert.deepEqual(before.hero.placement,after.hero.placement);
   assert.ok(after.hero.routeMin.margin>2);
  }

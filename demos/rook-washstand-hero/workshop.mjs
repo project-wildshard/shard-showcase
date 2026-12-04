@@ -1,4 +1,5 @@
 import * as T from 'three';
+import {pumpAtHearth} from './bellows.mjs';
 import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js';
 
 const V=(x,y,z)=>new T.Vector3(x,y,z);
@@ -118,7 +119,7 @@ function groups(){
   }
  };
 }
-export function buildWorkshop(){
+export function buildWorkshop(withBellows=false){
  const q=groups(),add=(...a)=>q.add(...a),b=(m,x,y,z,w,h,d,j=0,e=.012)=>add(buildBox(w,h,d,x,y,z,e),m,j);
  const hoop=(m,x,y,z,r,d,angle=0)=>add(new T.TorusGeometry(r,d,6,16).rotateY(angle).translate(x,y,z),m,54+x);
  const cyl=(m,x,y,z,ra,rb,h,rx=0,rz=0,j=0)=>add(new T.CylinderGeometry(ra,rb,h,12).rotateX(rx).rotateZ(rz).translate(x,y,z),m,j);
@@ -196,6 +197,16 @@ export function buildWorkshop(){
  add(new T.LatheGeometry(rims.map(([r,y])=>new T.Vector2(r,y)),20).translate(-.875,1.34,-1.467),bronze,55);
  for(let j=0;j<3;j++)cyl(iron,.03+.067*j,1.349,-1.511+(j%2)*.047,.023,.024,.023,.29,0,91+j);
  const root=q.seal();root.name='Non-walkable Rook work bay';root.add(glow);
+ if(withBellows){
+  // Keep the shared static test material untouched when the optional bay is off.
+  const liveCoal=fire.clone();
+  const embers=root.children.find(o=>o.material===fire);
+  embers.material=liveCoal;
+  const bellows=pumpAtHearth({glow,heatMaterial:liveCoal});
+  root.add(bellows.root);
+  root.userData.bellows=bellows.proof;
+  root.userData.animateBellows=bellows.move;
+ }
  const box=new T.Box3().setFromObject(root,true);
  if(box.min.x< -1.16||box.max.x>1.16||box.max.y>2.72||box.max.z>-.30||box.min.z< -2.25)throw Error('Rook workshop exceeds its interior envelope');
  return root;
