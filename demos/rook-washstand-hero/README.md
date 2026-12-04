@@ -157,3 +157,18 @@ This is an optional in-game art study, not a catalogue publication.
 off-state render matches. The original route passed all 847 clearance
 rays in both layouts with the niche on. The physical rear seat is
 approximately one metre behind the front jamb by the included rays.
+
+### Hand-laid courtyard pavement (K16)
+
+Add `&courtstone=flags` to the K15 daylight query for an original, physically
+beveled flagstone apron below the basin and forge. The stones are procedurally
+clipped to a 14.03 m by 2.36 m region, with uneven faces, mitred edges and a
+separate lime grit bed. The new dry gutter material uses the original mesh
+cuts, leaving its grille openings. The apron stops at the existing gutter.
+It is visual-only; no route or collision surface is changed. Dusk and rain
+keep their previous pavement and reflection options.
+
+`flags-proof.json` records the geometry bounds, original route and 29 poses
+per layout. The apron and new gutter add three peak draws. Only the old
+collision mesh is used by the walker. The optional pavement is not part of
+the public catalogue.

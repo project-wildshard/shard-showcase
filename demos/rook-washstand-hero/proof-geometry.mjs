@@ -7,6 +7,7 @@ import {compileRunoff} from './runoff.mjs';
 import {addClerestory} from './frontage.mjs';
 import {buildWorkshop} from './workshop.mjs';
 import {buildWashArch,washOpening} from './wash-arch.mjs';
+import {courtStoneGeometry} from './court-stone.mjs';
 const {root:lamp}=serviceLamp();lamp.updateMatrixWorld(true);
 const b=new T.Box3().setFromObject(lamp,true);
 // All new lamp geometry remains behind the wall and out of pedestrian eye-height.
@@ -83,5 +84,20 @@ const crown=seatAt(washOpening.x,2.51);
 assert.ok(back<-.65&&back>-.83);
 assert.ok(jamb>.19&&crown>.19);
 assert.ok(jamb-back>.90);
+const flags=courtStoneGeometry();
+const pos=flags.g.attributes.position,norm=flags.g.attributes.normal;
+assert.ok(flags.stones>=375&&flags.stones<=425&&flags.g.index.count/3<24500);
+let upward=0,faces=0;
+for(let i=0;i<pos.count;i++){
+ assert.ok(Number.isFinite(pos.getX(i))&&Number.isFinite(pos.getZ(i)));
+ assert.ok(pos.getY(i)>.058&&pos.getY(i)<.081);
+ assert.ok(norm.getY(i)>-.01);
+ if(pos.getY(i)>.066){faces++;if(norm.getY(i)>.70)upward++;}
+}
+assert.ok(faces>4000&&upward>=faces*.96);
+// The new stone mesh is a low visual overlay. None of its points
+// enter the location of any of the original drain grille openings.
+assert.ok(flags.g.boundingBox.max.z< -3.120);
+assert.ok(flags.g.boundingBox.min.x>=-10.65&&flags.g.boundingBox.max.x<=3.38);
 const volume=x=>[x.min.toArray(),x.max.toArray()];
-console.log(JSON.stringify({blocks,lampBounds:volume(b),herbTests,runoff,upper:volume(upperBox),room:volume(roomBox),stroke,washNiche:{...niche,rays:{back,jamb,crown}}}));
+console.log(JSON.stringify({blocks,lampBounds:volume(b),herbTests,runoff,upper:volume(upperBox),room:volume(roomBox),stroke,washNiche:{...niche,rays:{back,jamb,crown}},flags:{stones:flags.stones,triangles:flags.g.index.count/3,bounds:volume(flags.g.boundingBox),upward}}));

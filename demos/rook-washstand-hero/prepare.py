@@ -190,4 +190,15 @@ patch("hero.setTime(t);animateBay?.(t);r.render(scene,camera);",
 patch("weather.wetLook='bounded south pavement wetness and projected facade proxy'","weather.wetLook=mirror?'broken runoff with clipped local reflections':'bounded south pavement wetness and projected facade proxy'")
 patch(" const bay=worldBox?", " const wash=scene.getObjectByName('Rook washstand — recessed draw-water niche');\n const bay=worldBox?")
 patch("workBay:bay,quarry:", "workBay:bay,...(wash?{washArch:wash.userData.washArch}:{}),quarry:")
+patch("import {planarPuddles} from './planar-puddles.mjs';",
+      "import {planarPuddles} from './planar-puddles.mjs';\nimport {installCourtStone,dryDrainCourse} from './court-stone.mjs';")
+patch("const blue=opt.get('light')==='rain';",
+      "const blue=opt.get('light')==='rain';\n const flags=!blue&&!opt.has('dusk')&&opt.get('courtstone')==='flags'?installCourtStone(scene):null;")
+patch("workBay:bay,...(wash?", "workBay:bay,...(flags?{courtFlags:flags}:{}),...(wash?")
+patch("const layers=new T.Group(),dress=[];",
+      "const layers=new T.Group(),dress=[];\n const flagCourt=opt.get('light')!=='rain'&&!opt.has('dusk')&&opt.get('courtstone')==='flags';")
+patch("const rim=(a,end,lo,hi,sign)=>{", "const drainRim=flagCourt?dryDrainCourse():null;\n const rim=(a,end,lo,hi,sign)=>{")
+patch("const q=new T.Mesh(g,edgeMat);","const q=new T.Mesh(g,drainRim&&sign===-1?drainRim:edgeMat);")
+patch("const flags=!blue&&!opt.has('dusk')&&opt.get('courtstone')==='flags'?installCourtStone(scene):null;",
+      "const flags=flagCourt?{...installCourtStone(scene),drainCourse:'preserves original grille cutouts'}:null;")
 (p/'study.generated.mjs').write_text(s)
