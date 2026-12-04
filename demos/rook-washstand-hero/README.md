@@ -70,3 +70,19 @@ it, and no new gameplay state, access, collision or flame particles are added.
 Add `&play` for the guided walk and motion, or use the deterministic capture script.
 The whole 32-pose sweep is checked within its internal rack. Either feature
 can be disabled independently to isolate the visual change.
+
+### K10: fitted, worn oak workshop counter
+
+Add `&counter=joinery` to the full K9 daylight URL with
+`&frontage=clerestory&quarry=beds&workshop=depth&courses=worn&bellows=motion`.
+Seven hand-fit boards, a three-plank top, rails and tapered iron straps sit
+inside the original counter's visual footprint. Grain follows each board;
+knots bend the grain, the foot has a dampening band, and small bevels catch the
+light. The original backing, counter center, room access and collision remain
+fixed. Omit the option or use `&counter=legacy` for the exact K9 face.
+
+The original procedural source is `counter.mjs`, installed in the archived
+street only by `prepare.py`. No texture files, external models or generated
+bridge files are needed for this overlay. It adds two batched visual meshes;
+standalone geometry is 2,608 triangles. This is an unpublished prototype,
+not a quality pass or a native phone performance result.

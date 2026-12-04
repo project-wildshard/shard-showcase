@@ -58,6 +58,10 @@ ctx=ctx.replace(shell,"""
  }else """+shell)
 ctx=ctx.replace(back,"if(!workBay){"+back+"}")
 ctx=ctx.replace(seal,"if(!workBay)"+seal)
+ctx="import {joinersCounter} from './counter.mjs';\n"+ctx
+board="tile(detail,walnut,0,.93,.293,2.25,.102,.85);\n tile(detail,walnut,0,.47,.181,2.15,.864,.46);\n for(let k=0;k<9;k++)tile(detail,k%2?walnut:(rook?verm:teal),-.952+k*.238,.49,.425,.187,.775,.061);"
+assert ctx.count(board)==1
+ctx=ctx.replace(board,"if(rook&&new URLSearchParams(location.search).get('counter')==='joinery'){tile(detail,walnut,0,.47,.181,2.15,.864,.46);g.add(joinersCounter());}else{"+board+"}")
 (p/'baseline.generated.mjs').write_text(ctx)
 s=(p/'../rook-after-rain/study.generated.mjs').read_text()
 def patch(a,b):
