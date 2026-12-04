@@ -323,3 +323,8 @@ re-shoots the library while the two blind reviewers start beside it,
 as Cratefall R3 did. The reviewers are told the library is stale and
 to cite their own frames, and kept off the room's own interim
 reviews (R2i to R4i) and the V2 plan, which carry scores.
+
+The Pine Hollow re-shoot landed in the room (139 stills, 17 clips, 4
+trailers, 42 min of shooting on 3 browsers), and both blind drafts are
+in: Opus 6.18, Codex 6.98. Brasscap needs nothing: Jake named it only
+as the precedent. Mossgate is ready too, so it goes the same way.
