@@ -328,3 +328,16 @@ The Pine Hollow re-shoot landed in the room (139 stills, 17 clips, 4
 trailers, 42 min of shooting on 3 browsers), and both blind drafts are
 in: Opus 6.18, Codex 6.98. Brasscap needs nothing: Jake named it only
 as the precedent. Mossgate is ready too, so it goes the same way.
+
+## Pine Hollow round 2: 6.42
+
+Merged at 6.42, up from R1's 5.40, the biggest jump of any room so
+far. The merger settled its four wide gaps from the captures and the
+fresh library without playing. What holds it back is no longer
+content: crowded fights where legends wander into each other,
+traversal snags at banks and abutments, and close-up finish (flat
+gun sights, a box for a wagon, cloned faces). The board labels now
+say R1 and R2 for Pine Hollow and Mossgate, and a Wildshard zone
+keeps its plain name. Jake's next ask: the R2 briefs, then the five
+other rooms' R1 briefs redone to borrow from the four rebuilt rooms,
+once Mossgate's review is in.

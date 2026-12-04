@@ -5079,6 +5079,499 @@
    "folder": "cleanroom-pine-hollow"
   },
   {
+   "zone": "Pine Hollow",
+   "side": "cleanroom",
+   "sha": "035c546319348579e0e05c5d80d17a75182313fe",
+   "author": "merged",
+   "scores": {
+    "G1": 7,
+    "G2": 7,
+    "G3": 7,
+    "G4": 6,
+    "G5": 8,
+    "G6": 6,
+    "W1": 6,
+    "W2": 8,
+    "W3": 7,
+    "W4": 7,
+    "W5": 7,
+    "W6": 7,
+    "W7": 7,
+    "W8": 8,
+    "W9": 7,
+    "W10": 5,
+    "W11": 8,
+    "W12": 7,
+    "M1": 7,
+    "M2": 7,
+    "M3": 8,
+    "M4": 7,
+    "M5": 7,
+    "M6": 6,
+    "M7": 6,
+    "M8": 6,
+    "M9": 8,
+    "M10": 8,
+    "M11": 6,
+    "M12": 7,
+    "A1": 6,
+    "A2": 6,
+    "A3": 6,
+    "A4": 6,
+    "A5": 6,
+    "A6": 5,
+    "A7": 6,
+    "A8": 6,
+    "U1": 7,
+    "U2": 7,
+    "U3": 5,
+    "U4": null,
+    "U5": 5,
+    "U6": 7,
+    "U7": 7,
+    "U8": 7,
+    "U9": 7,
+    "U10": 6,
+    "U11": 6,
+    "P1": 5,
+    "P2": 5,
+    "P3": 5,
+    "P4": 5,
+    "P5": 6,
+    "P6": null,
+    "P7": 7
+   },
+   "opus": {
+    "G1": 6,
+    "G2": 6,
+    "G3": 7,
+    "G4": 6,
+    "G5": 7,
+    "G6": 6,
+    "W1": 6,
+    "W2": 8,
+    "W3": 7,
+    "W4": 7,
+    "W5": 6,
+    "W6": 7,
+    "W7": 6,
+    "W8": 6,
+    "W9": 7,
+    "W10": 6,
+    "W11": 8,
+    "W12": 7,
+    "M1": 7,
+    "M2": 7,
+    "M3": 8,
+    "M4": 7,
+    "M5": 6,
+    "M6": 7,
+    "M7": 6,
+    "M8": 6,
+    "M9": 8,
+    "M10": 8,
+    "M11": 6,
+    "M12": 6,
+    "A1": 6,
+    "A2": null,
+    "A3": 5,
+    "A4": 6,
+    "A5": 6,
+    "A6": 4,
+    "A7": 5,
+    "A8": 5,
+    "U1": 7,
+    "U2": 6,
+    "U3": 6,
+    "U4": null,
+    "U5": 4,
+    "U6": 7,
+    "U7": 7,
+    "U8": 7,
+    "U9": 8,
+    "U10": 6,
+    "U11": 6,
+    "P1": 4,
+    "P2": 5,
+    "P3": 5,
+    "P4": 6,
+    "P5": 6,
+    "P6": null,
+    "P7": 7
+   },
+   "codex": {
+    "G1": 8,
+    "G2": 8,
+    "G3": 7,
+    "G4": 6,
+    "G5": 8,
+    "G6": 7,
+    "W1": 6,
+    "W2": 8,
+    "W3": 7,
+    "W4": 7,
+    "W5": 8,
+    "W6": 7,
+    "W7": 8,
+    "W8": 8,
+    "W9": 6,
+    "W10": 5,
+    "W11": 7,
+    "W12": 8,
+    "M1": 7,
+    "M2": 7,
+    "M3": 8,
+    "M4": 7,
+    "M5": 8,
+    "M6": 6,
+    "M7": 6,
+    "M8": 7,
+    "M9": 8,
+    "M10": 8,
+    "M11": 7,
+    "M12": 7,
+    "A1": 6,
+    "A2": 7,
+    "A3": 8,
+    "A4": 7,
+    "A5": 7,
+    "A6": 6,
+    "A7": 7,
+    "A8": 7,
+    "U1": 8,
+    "U2": 8,
+    "U3": 5,
+    "U4": null,
+    "U5": 7,
+    "U6": 7,
+    "U7": 8,
+    "U8": 8,
+    "U9": 6,
+    "U10": 7,
+    "U11": 7,
+    "P1": 7,
+    "P2": 6,
+    "P3": 6,
+    "P4": 5,
+    "P5": 7,
+    "P6": null,
+    "P7": 7
+   },
+   "notes": {
+    "G1": {
+     "s": "It has a real mood from the first frame: the cream serif title over the live pond and lodge, then the South Track's tall red-barked pines, birches and fern floor under fog and low gold shafts. The Whisper Lift keeps the same trunks as the supports of a city above the branches, and the canopy wardpost's spiral stair round a trunk is a picture.",
+     "w": "The spell breaks when a model comes close: the lever rifle's and Thunderbore's aimed views are flat blocks, faces are simple, Duskmantle has stepped-plank wings, the Hollow King flat neon-green antlers and Glimmerdeep untextured crystal prisms. Fine foliage and shadows lose definition in motion at phone tier.",
+     "e": "OS/02, OS/74, OS/75, OS/80, OB/s-19, OB/s-25, OB/s-35, C/04, C/11, C/119, C/127, C/148, C/150"
+    },
+    "G2": {
+     "s": "The hubs are dressed: the lodge's stacked logs, lamp glass, mossy roof and workyard; Tanner's Camp with drying racks, pegged canvas and a working fire; the sawmill's stacked boards; the Brakkenhold market hall in wet stone with strung lamps, stocked stalls, cloth awnings, braziers and embers. Ferns and grass are dense on the forest floor.",
+     "w": "Up close some materials smear (a fallen log's stretched bark) and some slopes turn to stretched grass and bark where the camera closes in; the market's brick courses and repeated stall fronts tile from wide angles. Stand-in props sit in played scenes: the Wounded Carter's wagon is a red box, the Great Forge has a plain red cube and the thane's table a flat glowing slab.",
+     "e": "OS/14, OS/47, OS/48, OB/s-1, OB/s-12, OB/s-17, OB/s-28, C/11, C/54, C/80, C/113, C/114-market-south, C/115"
+    },
+    "G3": {
+     "s": "Light does the most work: fog depth and low dawn shafts in the forest, warm lodge lamps on the porch, torch and brazier pools and reflections in the dwarven halls, a pale cool sky over Silverbough and sap-gold rings on the crown. Rain on the bridge scene is convincing.",
+     "w": "The sun is fixed in the morning, so there is no day and night to vary it. The deep mine galleries and the market's dark ceiling fall into murk, and the Reed Turn smoke can swallow the centre of the frame as a flat sheet.",
+     "e": "OS/39, OS/74, OS/76, OB/s-6, OB/s-12, OB/s-30, OB/s-35, C/04, C/11, C/42, C/114-market-east, C/143"
+    },
+    "G4": {
+     "s": "Set views are framed: the lodge entrance, the water-level dock, the bridge onto the canopy wardpost, Garrick Vane under a lantern on the lookout deck and Silverbough's plaza with rope bridges behind. The Whisper Lift reveals the platforms in stages, and a dithered hole keeps the hunter visible behind a trunk.",
+     "w": "The angles a player finds while moving vary sharply: a dead branch, bank or close stippled pine frond often crosses much of the portrait frame, near occluders render as pale flat slabs, and in dense foliage the camera ends up in branches with a dark, muddy frame.",
+     "e": "OS/29, OS/34, OS/37, OS/43, OS/65, OS/76, OB/s-3, OB/s-25, C/08, C/12, C/40, C/80, C/91, C/127"
+    },
+    "G5": {
+     "s": "The stacked realms read at a glance by shape, colour and light: Stillwater's misty fern forest, Brakkenhold's warm stone market, Glimmer Drift's violet and cyan crystal, Silverbough's pale suspended decks, the orange ribbed Heartchamber and the sky-open Crown, all in played shots. Every band also has its own banner and level range.",
+     "w": "At ground level the forest bands blur: Stillwater, Ashridge and the Greywood share fern-and-pine ground and tree silhouettes between landmarks, so only the realm changes give a hard break. The crystal cave turns to saturated prisms with less material detail than the tunnels round it.",
+     "e": "OS/74, OS/76, OS/83, OB/s-2, OB/s-6, OB/s-14, OB/s-35, C/04, C/110, C/114-market-east, C/119, C/130, C/140, C/143"
+    },
+    "G6": {
+     "s": "Rain streaks and wet light, embers over braziers and the forge, water that reflects cliffs and the hunter, and amber pulse lines in the chambers. Damage numbers, a x2 weak-point pop and orange ground telegraph rings read in fights; kills come apart into light, which fits the fiction, and the Crown's anticipation rings separate a threat from the dressing.",
+     "w": "The Hollow King's attack washes the whole screen flat green, and the Reed Turn smoke column hides much of the view where it meets the ground. Muzzle and impact effects are small next to the oversized view model, and bright crystals and weapon flashes read as flat colour beside the detailed world.",
+     "e": "OS/39, OS/83, OB/s-5, OB/s-12, OB/s-17, OB/s-36, C/13, C/46, C/123, C/149"
+    },
+    "W1": {
+     "s": "The way is clear: a start sign, a \"Stillwater Woods, Levels 1-3\" banner, a lit signpost and a waypoint with a route line to the lodge, found at 61 s, with Maren talking at 87 s. She gives the strange wolves a reason, and the first fight at 178 s ends on the hook \"They came apart into light. Not blood. Light.\"",
+     "w": "The road bends before the lodge and the waypoint draws a line across rough ground; in the crowded lodge a talk prompt on Maren took fiddling. The first hunt then spreads into shoreline approaches and fleeing, resetting wolves before the rifle loop settles. On desktop, closing Settings on the title leaves the pointer locked, so NEW JOURNEY can't be clicked until Esc.",
+     "e": "OS/02, OS/03, OS/10, OS/11, OS/17, OW9 0-193, C/04, C/09, C/11, C/17, C/22"
+    },
+    "W2": {
+     "s": "Five level bands across a surface forest of camps and industry, the Brakkenhold mines with a real underground market, the Silverbough canopy and the Heartpine to its crown. Dozens of named places each carry an area name and band, with 19 regular enemy types, 10 legends and 6 bosses, and the bands change the physical plan as well as the enemies: a cramped cave fight, an exposed canopy fight.",
+     "w": "Some forest stretches separate sites with a long rough traverse, and both lanes travelled the later bands by teleport or staged travel, so the walk between places past band 1-3 was not felt. Some main-path places are a room and a count (\"Clear the crawlers 0/5\").",
+     "e": "OB/s-1 to s-37, C/54, C/104, C/113, C/117, C/130, C/143, C/148, C/desktop-play.json"
+    },
+    "W3": {
+     "s": "A nine-quest main arc (Amber in the Tracks to The Hollow King) with 11 side quests besides. Steps carry reveals (\"Root as thick as my arm, running north\", \"Somewhere far below, a bell answers\") and physical payoffs: the root sample, the lanterns, the planted heart-seed. Every main quest pays a new weapon (Marshal's Six, Vane's Windlass Crossbow, Starstring), and Aldo's tanner lead and the board share the same geography.",
+     "w": "The steps lean on kill counts and talk-to, and the wolf and boar counts form long stretches between the opening's other verbs. Story state leaks: Willem talks of his mending leg at his camp before Aldo has asked you to find him. Only the first chapter and a half was played by hand in either lane.",
+     "e": "OS/41, OS/43, OB/s-5, OB/s-28, OW9 61-908, C/11, C/55, C/67, C/70, C/72, C/78, C/145"
+    },
+    "W4": {
+     "s": "Three to five types a band (wolf, boar, stag; hound, poacher, trapper, bear; crawler, bat, automaton; gloomwing, sentinel, wisp; stalker, treant, heartwisp), each with a rare variant; a rare Ironbristle Boar became a lodge trophy. Named legends stand as soft gates (Old Whitemuzzle, Garrick Vane, Duskmantle, Old Greybark), and the automaton, sentinels and treant give later bands different matchups.",
+     "w": "The opening and its first event use several groups of the same wolf behaviour before the later types arrive, and some rare reads rest on a nameplate, glow or size rather than a new attack. Legends roam close enough to stack: the Amber Hart walked into the Old Greybark fight with both bars up.",
+     "e": "OS/66, OS/67, OS/83, OB/s-3, OB/s-17, OB/s-19, OB/s-30, OW9 908, C/47, C/57, C/86, C/108, C/122, C/131, C/141"
+    },
+    "W5": {
+     "s": "Old Whitemuzzle waits in a named den with a title bar, Garrick Vane taunts at the top of the Cinder Lookout (\"Up all those stairs, just to die at the top\") and the Taproot Engine has its own round arena with adds. The Hollow King is fought on the crown with his own story step, title bar and opening line, a readable charge, stomp, antler and root sequence and adds as his health falls. Legends get an entrance, a trick and a trophy.",
+     "w": "The King is a stump body with flat neon antlers, short of a final-boss set piece, and his later phases fill a narrow view with summons; Whitemuzzle leans on ordinary wolf attacks. Two legends were fought at once by accident (Greybark and the Amber Hart), which this criterion rules out. The room's bot fought some or all of the three bosses in both lanes.",
+     "e": "OS/83, OS/84, OB/s-3, OB/s-32, OB/s-35, OB/s-36, C/57, C/148, C/149, C/150, C/153, C/158, C/crown-proof.json"
+    },
+    "W6": {
+     "s": "The fights differ in kind: the Reed Turn defense on a 150 s timer with answering hunters, two-wave road ambushes, a three-wave Tanner's Camp raid, the Barrow Sawmill waves, \"hold the forge while it comes up to heat\", the Cart Station Siege, camp clears with NPC assists, board contracts and bounties, a claimable cache contract, and legend hunts.",
+     "w": "The wave fights mostly ask the same shoot-and-clear loop, with the setting supplying the variety, and much of the rest is \"kill N here\". The Wounded Carter is a 54 m walk beside a box with no threat, and terrain and retreat behaviour can turn the last target into prolonged cleanup.",
+     "e": "OS/33-39, OS/47, OS/52, OS/53, OS/72, OS/73, OB/s-17, OB/s-30, C/47, C/57, C/72, C/74, C/108, C/149"
+    },
+    "W7": {
+     "s": "Codex played most of it: swimming the pond, a rumour-led crate, the lodge horse, the Glimmerdeep cart, the Whisper Lift, and the five Night Lanterns solved from their songleaf clue for a recipe and a chest. A canoe, a zipline, herb, resin and ore gathering, bench crafting, weapon work and 27 lore pieces exist besides.",
+     "w": "The cart and lift do the moving once boarded and there are no races. Overland exploration off the rides hits slopes and ledges with very specific escape angles, and Opus tried only the horse and the crafting sheet by hand.",
+     "e": "OS/58, OS/62-64, OB/s-23, C/13, C/40, C/94, C/111, C/117, C/127, C/134, C/136"
+    },
+    "W8": {
+     "s": "The hints point at real places: Bess's rumour names one, the journal records it, and the Smuggler's Crate has its own prompt above the pond. The find paid 40 silver, a recipe and a level, then counted for a daily contract at the board, so it paid twice. The journal tracks lore 0/27, caches 0/24 and trophies 0/35, and recipes say where they are hidden.",
+     "w": "The last stretch to the crate crosses an awkward bank from below, and the minimap shows the stash at short range, so the written clue does less work once you are near. Only one cache was found by hand across both lanes.",
+     "e": "OS/58, OB/s-23, OW9 61, 634, 698, C/34, C/40, C/41, C/74"
+    },
+    "W9": {
+     "s": "Both hand-played 15 minutes land in band. Opus: 29 notices in about 930 s (one every 32 s), an interaction every one to two minutes and four set pieces. Codex: 24 notices (mean 38 s), 14 interactions (mean 64 s) and two set pieces (mean 7:30), with a first story payoff, a cache diversion, a defense and an elite.",
+     "w": "Events bunch around the lodge and the Reed Turn. Opus had two dead stretches (a 105 s walk back to Maren, an 89 s ride to Tanner's Camp) and a 73 s quiet escort; Codex's longest notice gap was 1:57, and its last eight minutes, slowed by terrain snags, had no set piece.",
+     "e": "OW9, OS/10-73, C/w9-events.tsv, C/hand-play.json, C/46, C/58, C/70, C/80"
+    },
+    "W10": {
+     "s": "Roads, signposts, the bridge and a dotted route line lead everywhere either lane walked, and the test suite checks walkable town paths and road band bleed. A hunter who lands in the river can swim west and climb out at a shallower bank.",
+     "w": "Southbound near the bridge edge the hunter drops off the deck into the river and against the abutment, where forward and jump make almost no progress (seen in the clip); Castor Wood and the Amber Shore need repeated heading changes or a sideways jump. The gate-hall camp never spawns while you stand in its 20 m radius (spawns need 26 m), the archive bench 1.6 m from Caelith takes his E prompt, and the packed lodge makes talk fiddly.",
+     "e": "OS/16, OS/17, OB/s-6 to s-11, OB/s-23, C/60, C/65, C/79, C/80, C/82, C/94"
+    },
+    "W11": {
+     "s": "Timer, fail branch and far signal are all there: a herald with distance and countdown (\"Horn to the east, 110 m: Wolves at the Reed Turn in 30 s, 3 hunters on their way\"), a map mark and a tall smoke column, a Join prompt, answering NPC hunters, waves and a 150 s timer. The fail branches are real: Codex timed out the Reed Turn and later met replacement wolves at the crossing, and Opus saw Howl over Stillwater and The Greywood Stirs fail.",
+     "w": "At ground level the smoke becomes a nearly flat screen that hides the approach. The tracker counts one wave ahead of the toast (\"Wave 2 of 2\" against \"Wave 1 of 2\"; the sawmill does the same), so the player gets two reads of the threat. The Wounded Carter has no stakes.",
+     "e": "OS/33-39, OS/72, OS/73, OW9 209-332, 437-540, 648-791, 898-928, C/42, C/46, C/47, C/50, C/61, C/107"
+    },
+    "W12": {
+     "s": "The stacked realms are the signature: down the Cinder Lookout, under Brakkenhold to the Taproot Engine, up the Whisper Lift as ground fog gives way to inhabited decks among the same trunks, then planting the heart-seed, riding the waking sap and reaching the crown. The closing card \"The Heartpine Wakes / Sap runs gold again\" lands it, and the writing has charm.",
+     "w": "The signature moments are mostly visual set-ups delivered on a prescribed ride, and the crown fight is stand-and-shoot against a weak boss model. Rough approaches between landmarks and low-detail faces weaken the journey between reveals.",
+     "e": "OS/77, OB/s-3, OB/s-6, OB/s-25, OB/s-32, OB/s-35, C/127, C/129, C/130, C/145, C/147, C/148"
+    },
+    "M1": {
+     "s": "About 43 named townsfolk walk between posts, and Maren, Aldo and Bess change places as you return. NPC hunters radio sightings (\"Saw Bears round Cinder Scree\"), mark leads, run in to assist at camps and come to defenses, and happenings start and fail without you. The lodge crowd at the board looks like a busy hub.",
+     "w": "The \"other adventurers\" are mostly lines in a card that fires every 30-90 s with fixed replies and reads as spam, rarely bodies met in the field. Some NPCs run ahead of the story, like Willem and his mended leg.",
+     "e": "OS/24, OS/33, OS/49, OW9, C/11, C/42, C/46, C/55, C/77"
+    },
+    "M2": {
+     "s": "Level 1 to 15 across five banded zones with banners (\"Ashridge, Levels 4-6\"), the level on every nameplate (\"9 Cave Crawler\"), a level-up card and \"Next: ..., from Aldo Fenn\" givers. Kills give XP, and the Hunter sheet shows the next threshold, health growth and damage changes.",
+     "w": "Quest turn-ins and discoveries outweigh kill XP (+4800 for Above the Boughs). There is no grey or yellow \"!\" by level, and the board took a level-3 hunt at level 2 and offers a level-14 bounty with little warning.",
+     "e": "OS/24, OS/83, OB/s-2, OB/s-12, OB/s-28, C/32, C/41, C/58, C/72, C/104, C/140, C/hand-play.json"
+    },
+    "M3": {
+     "s": "Hollow Lodge puts a warden, huntmaster, vendor and stablehand in one yard, with a hunting board of daily claims, named bounties and story-locked notices, a trophy wall and a horse paddock; Maren and others talk with reply choices. The Brakkenhold Market Hall and the Silverbough plaza are second hubs.",
+     "w": "The lodge is crowded enough that ranging for a talk prompt picks the wrong person, and the NPCs look alike, so finding the one you want is by nameplate. The board's cards need a stronger danger signal.",
+     "e": "OS/49-56, OS/76, OB/s-12, C/09, C/11, C/28, C/72, C/74, C/78"
+    },
+    "M4": {
+     "s": "Accept, track and turn in all work (Maren's hand-in, Aldo's next chapter, the Whitemuzzle bounty), and board contracts auto-accept and report \"claim it at the board\". Buy, sell and buy back ran at Bess (a pelt sold and bought back, a charm bought), and the horn's quick replies work.",
+     "w": "Sell \"ALL\" sold the tonics with the junk, and Opus later died without them. Contract-done toasts repeat three at a time. The horn is a few authored replies that take the centre, and a nearby event's Join prompt took the first press on Maren's porch.",
+     "e": "OS/52-56, OB/s-2, OW9 808-908, C/28, C/30, C/69, C/70, C/74, C/75, C/77"
+    },
+    "M5": {
+     "s": "Pelts, silver, tonics and weapons link combat and quests: Codex bought a 100-silver Sage Sachet from play earnings, raising max health from 112 to 122 with a move bonus. A crafting sheet makes tonics and draughts and does weapon work for 60 silver plus resin and ore, and rares and legends give trophies.",
+     "w": "Early kills give little spending power (the first tonic costs 20 silver; the quickest upgrade came from the cache and a daily). Late, the sink runs dry: the bot had 2,144 silver by the canopy with nothing pressing to buy. Gear beyond weapons is charms only, and drops don't change a build.",
+     "e": "OS/55-57, OB/s-23, C/29, C/30, C/41, C/70, C/74, C/76"
+    },
+    "M6": {
+     "s": "The loop is visible: fight, level, get a new weapon at each main quest, then a harder band. Opus's 15 minutes ended on a payoff (a rare boar trophy, a deed, the Tanner's Camp Raid starting); Codex's brought wolf loot, a root sample, the revolver and a bought charm, and the two guns have different reload and attack rhythms.",
+     "w": "The first quest keeps you on the starting rifle while wounded wolves flee and reset along the pond, so the starter reward came at about ten active minutes. Weapon unlocks come from quests, not from fighting well, and the next chapter returns to counts on uneven ground with long walks between payoffs.",
+     "e": "OW9 443, 908, OB/s-5, OB/s-28, C/17, C/64, C/67, C/70, C/76, C/85, C/hand-play.json"
+    },
+    "M7": {
+     "s": "Ground telegraph rings and arcs, x2 weak points, stagger, recover and flee states, and camp assists. The charge, lunge, thorns and heavy attacks ask for different timing, the dodge changes the angle, and the guns differ (bolt, lever, revolver, bow, crossbow, charge drum); on clear ground, aiming for weak spots is satisfying.",
+     "w": "More than two attackers is normal: a wolf joined the boars and killed Opus, at L15 four stalkers, a treant and two legends engaged at once, and hounds wind up together. No off-screen warning was seen. Reeds and slopes hide targets or hold the hunter, and animals flee and heal before the exchange ends.",
+     "e": "OS/24-28, OS/66-70, OS/80, OS/83, OS/84, OW9 834, C/17, C/47, C/85, C/108, C/131, C/149"
+    },
+    "M8": {
+     "s": "Run, hop, swim and dodge have distinct speeds and silhouettes, and sprint pace is fine. The horse comes on a whistle, shows mounted buttons and covered about 49 m on open ground across a trot and a faster sprint with visible gait changes; lifts, a cart, a canoe and a zipline join the realms.",
+     "w": "The bridge shoulder and several forest banks bring forward motion almost to a stop until you turn or jump across the slope, seen in two clips. The paddock is cramped, climbing went untested, and once at L15 the hunter would not move for some seconds while attacked.",
+     "e": "OS/62-65, C/13, C/79, C/94, C/102, C/111, C/horse-play.json"
+    },
+    "M9": {
+     "s": "Third person when holstered; drawing any ranged weapon goes smoothly to first person, as D35 asks. Right-click toggles the sights by default (hold is a setting) and the next right-click lowers them; over-the-shoulder is an option, and the talk camera frames the speaker cleanly.",
+     "w": "The first-person view model is very large, about 40 % of a portrait screen and more when aimed in landscape. The first right-click after a panel can be eaten reacquiring pointer lock.",
+     "e": "OS/03, OS/23, OS/24, OS/75, OB/s-1, C/15, C/109, C/138, C/desktop-camera.json"
+    },
+    "M10": {
+     "s": "Generative calm themes by place (lodge, Stillwater, Ashridge, the east, the Hush, the Heartpine, elven, dwarven) with tension, combat, boss and victory cues; a live Web Audio trace switched into combat, dwarven and elven music. Four-layer shots with bolt and reload sounds, voices for 14 creature archetypes, wind-ups timed to the telegraph, surface impacts and footsteps, ride and mechanism cues, and ambience beds with weather and positioned loops.",
+     "w": "Everything is synthesised in code with no samples, and some layered requests are culled by distance or cooldown; whether it sounds rich is `?` until Jake listens. A dodge sound waits for an event that does not exist yet.",
+     "e": "src/audio/*.ts and docs/AUDIO.md at 035c546, C/desktop-play.json, C/landscape-play.json, C/horse-play.json, C/117, C/122, C/127"
+    },
+    "M11": {
+     "s": "Rain cycles over the forest and the mist clears in stretches. Daily contracts with a streak, 10 legends that still roam after the ending, 35 trophies, 27 lore pieces, 24 caches, puzzles, recipes and named bounties give returns; \"Keep Wandering\" continues the save, and a failed happening changes the crossing you pass later.",
+     "w": "There is no day and night: the sun stays at its morning angle. The reasons to return are mostly checklists, with more repetition between goals than in the first finds.",
+     "e": "OS/39, OS/58, OS/77, OB/s-5, C/04, C/33, C/61, C/72, C/74, C/136, C/159, C/160"
+    },
+    "M12": {
+     "s": "Both lanes would play another zone like it: the climb from local places to a larger realm and a specific boss arena is complete, the happenings make the forest busy, and the move from rifle to bow and from docks to decks makes you want the next area.",
+     "w": "Neither eagerly: the long opening wolf wrangle, crowded later fights and models that undersell the big moments drag on it. It wants a cleaner first hunt and better escape routes before another long start.",
+     "e": "OB/s-1 to s-37, C/17, C/70, C/127, C/151, C/158, C/crown-proof.json"
+    },
+    "A1": {
+     "s": "A hooded green-cloaked hunter with a quiver, belt pouches, wrist guards, boots and a slung weapon that changes with the loadout, on style and readable from behind. The Lodge Rifle's first-person gloves and stock are finished.",
+     "w": "The face is plain and doll-like, and fingers and lower outfit are simple at talk distance. Gear doesn't show: a charm changes the stats only, and it is the same cloak at L15.",
+     "e": "OS/65, OB/s-1, OB/s-6, C/10, C/15, C/76, C/91, C/114-market-south"
+    },
+    "A2": {
+     "s": "Codex's clips show readable short turns, a run cycle, a jump and landing, swimming strokes and the dodge, with the coat and held gear following the body as the hunter settles onto slopes.",
+     "w": "Near banks the stride runs on the spot against a hunter who isn't moving, and steep slope recoveries put the camera and body in unstable poses. Climbing and feet on slopes were not seen closely, and Opus captured none of it.",
+     "e": "C/13, C/47, C/79, C/94"
+    },
+    "A3": {
+     "s": "The Lodge Rifle has a sharp kick and a visible bolt, the revolver its own rhythm, and the lever and carbine their own cadences, with reloads that play. Enemies flinch and stagger, kills dissolve into light and damage numbers pop.",
+     "w": "Two aimed views are flat blocks over the target, the lever rifle a brass-and-red block and the Thunderbore a black one, in both lanes' play and in the re-shot media; NEXT.md owns the lever problem and it is in this build. Gloved hands are blocky, no hit-stop was seen, and dissolving deaths behind the big view model can hide where a shot landed.",
+     "e": "OS/24, OS/78, OS/80, OB/s-19, OB/s-30, C/15, C/17, C/85, C/108, C/122, C/141, M/hud/aiming-d.jpg"
+    },
+    "A4": {
+     "s": "Several models are good and distinct by silhouette: a bristly boar with amber cracks, Old Greybark's green-veined bark, riveted green-lit automatons, a clear spider-shaped crawler, the sentinels and the treant. The King's bright antlers find him across the Crown.",
+     "w": "Duskmantle's wings are stepped planks, the Amber Hart's body is a fuzzy blob, the King is a stump body with flat neon antlers and Whitemuzzle is mostly a bigger, brighter wolf. Heads and limbs are simple near the camera.",
+     "e": "OS/66, OS/67, OS/80, OS/83, OB/s-17, OB/s-19, OB/s-32, OB/s-35, C/58, C/122, C/132, C/140, C/148, C/150"
+    },
+    "A5": {
+     "s": "Windup, attack, recover (a punish window), stagger, flee and return all show; wolves crouch and lunge, boars charge and gore, and the constructs and King have their own anticipation shapes with ground arcs and rings. Flinches and a collapse or dissolve end the exchange, and legends have tricks such as a frenzy.",
+     "w": "Animals slide visibly when backing away on a slope, and short windups at low angles are hard to read with several targets close. The fliers read as rigid shapes, not wingbeats, and idle and move cycles weren't studied closely.",
+     "e": "OS/66, OS/67, OS/83, OB/s-19, C/17, C/85, C/108, C/122, C/131, C/149"
+    },
+    "A6": {
+     "s": "Roles and races read: Maren's hood and cloak, the camp workers' plain clothes, bearded dwarves in gold (Halvra, the thane), pale robed elves (Ilenne), and traders and workers who suit the market.",
+     "w": "Humans are crude at talk distance, with simple faces and hands and the same body and outfit again and again, so lodge workers are told apart by nameplate. Beside the dressed hubs they read close to placeholder.",
+     "e": "OS/17, OS/50, OS/76, OB/s-1, OB/s-12, C/11, C/55, C/71, C/114-market-south, C/115"
+    },
+    "A7": {
+     "s": "Townsfolk walk between posts and change places in the lodge; talkers face you and gesture with a raised hand in a staged two-shot, and answering hunters leave their posts to help.",
+     "w": "The gesture is one stiff pose and the faces carry none of the text's emotion. Crowds share idle poses, and no NPC reacted when a fight passed through the lodge or a camp.",
+     "e": "OS/49, OS/76, OB/s-1, OB/s-12, C/11, C/42, C/47, C/78, C/114-market-east"
+    },
+    "A8": {
+     "s": "The lodge horse has saddle and reins, comes on a whistle, boards in the world and shows readable steps at two speeds; wolves, boars and stags are recognisable and carry different weight.",
+     "w": "The horse is a blocky low-poly model whose head fills the ending card, and paddock turns are cramped with foot motion against little travel. Owls and birds are flat shapes, and animal legs and surfaces are simpler than the world round them.",
+     "e": "OS/62-64, OS/77, OB/s-25, C/57, C/85, C/101, C/102, C/111"
+    },
+    "U1": {
+     "s": "\"A forest of three realms / Pine Hollow / Something is hollowing out the old wood\" in a cream serif over the live pond, giant trees and lodge, with New Journey and Settings legible at portrait size. Settings is rich: sensitivity, toggle or hold, aim help, fight view, minimap turn, graphics tier, sound and touch help.",
+     "w": "On desktop, closing Settings leaves the pointer locked, so NEW JOURNEY can't be clicked until Esc. The frame sells the woodland more than the three realms, and its upper half is soft.",
+     "e": "OS/02, OS/03, OS/04, C/01, C/02"
+    },
+    "U2": {
+     "s": "The live title scene builds behind a progress bar with changing in-world captions (\"Waking the animals\", \"Hollowing the Heartpine\") and a controls tip, steady and readable at phone size.",
+     "w": "There is no map, art or lore page to look at while it loads, some captions describe construction rather than arrival, and the tip uses keyboard and mouse wording on a touch layout.",
+     "e": "OS/01, C/01, C/02"
+    },
+    "U3": {
+     "s": "HP shows only in combat; exploring is the minimap, tracker and weapon bar, and the centre usually belongs to the hunter, crosshair or interaction. The quest and ending cards are clean, and ammo sits by the weapon bar.",
+     "w": "The Hunters' Horn card opens itself mid-left over the play area (and over the landscape stick) every 30-90 s, toasts stack three deep on a kill, quest cards land mid-screen in combat, and the main quest block, location and action icons are permanent. In a fight the event text, horn, toasts and tracker all ask for attention at once.",
+     "e": "OS/24, OS/33, OS/37, OB/s-2, OB/s-5, OB/s-6, OB/s-17, C/04, C/12, C/46, C/100, C/104, C/107"
+    },
+    "U4": {
+     "s": "Emulated only: portrait puts the minimap top right and landscape top left, with the fire rail roughly fixed; the primaries measured 84 and 82 CSS px and the smaller controls at least 44.",
+     "w": "Drawn, portrait showed ten action buttons plus the stick and landscape eleven with the mount (Opus counted 8-9 in landscape's right cluster), over the seven-button budget. The open horn covers part of the landscape stick, the level diamond and HP bar overlap the waypoint near top right, keyboard hints show in portrait, and the view model fills about 40 % of portrait height. Touch feel stays `?` until Jake plays it on a phone.",
+     "e": "OS/24, OS/71, OS/72, C/46, C/100, C/109, C/portrait-drawn.json, C/landscape-drawn.json"
+    },
+    "U5": {
+     "s": "Desktop is clean with the essentials at its edges: a minimap with area and band, three menu buttons, a tracker, four numbered weapon slots with ammo, HP and level in combat, a boss bar with name and title, and a centre left free for shooting and travel.",
+     "w": "It is the phone HUD spread out, not a full GW2 or Black Desert HUD: no chat window, no target or party frames, no buff row, and four slots hold only part of the ranged set. The horn and quest notices still intrude on the play area.",
+     "e": "OS/74, OS/75, OB/s-17, C/113, C/121, C/123, C/124, C/148, C/150, M/hud/in-a-fight-d.jpg"
+    },
+    "U6": {
+     "s": "A round parchment minimap with north, a dotted route line, quest diamonds, friendly and red threat dots, and the area name and band under it; it switches to floor plans underground and stays useful under combat pressure.",
+     "w": "The icons are small and crowd in the hub and round a quest destination. The dotted line gives a bearing while the walkable lane can be across a bank or above on a bridge.",
+     "e": "OB/s-2, OB/s-6, OB/s-17, OB/s-30, C/04, C/40, C/50, C/60, C/80"
+    },
+    "U7": {
+     "s": "Fog of war, a route line, a legend, zoom and find-me; realm tabs (forest, mines, canopy, heartwood) solve the stacked layers, and the mine plan and canopy bridges show the links inside each realm.",
+     "w": "One map position can be ground, deck or tunnel, so a cross-realm route means reading the tabs one by one, and distant branch markers need interpreting at local junctions. Pins don't say which are open and which are done.",
+     "e": "OS/59, C/05, C/124, C/125"
+    },
+    "U8": {
+     "s": "A 40-slot bag with Loadout and Hunter tabs; the Hunter page shows health, rested state, XP, body and weak-spot damage per gun and time played, and the bag previews a charm's exact changes before you equip it. The crafting sheet shows owned against needed, and locked recipes say where they are.",
+     "w": "There are few stats and no gear beyond weapons and charms, so the Hunter tab has little to show. The grid relies on icon recognition, split tabs add taps to compare a weapon, and some bag controls lack accessible names.",
+     "e": "OS/57, OB/s-23, C/31, C/32, C/75, C/76"
+    },
+    "U9": {
+     "s": "The tracker always shows a real verb and its count (\"Clear the first landing 1/4\", \"Break the swarm 5/8\") and updates through the wolf count, root and hand-in. The journal has seven tabs (story, hunts, lore, caches, puzzles, recipes, trophies) and resurfaces the cache clue.",
+     "w": "The event counter runs one wave ahead of the toast (\"Wave 2 of 2\" against \"Wave 1 of 2\" at the Reed Turn, \"Wave 2 of 4\" against \"Wave 1 of 4\" at the sawmill). Main block, event block and horn compete in fights, some steps run two lines on the right edge, the post-ending \"Next:\" line is easy to miss and the route can lead into the river.",
+     "e": "OS/58, OS/83, OB/s-2, OB/s-14, OB/s-17, C/33, C/34, C/46, C/67, C/70, C/107"
+    },
+    "U10": {
+     "s": "Bess's shop is quick and clean: Buy, Sell and Buy Back tabs with prices, stock and bag space, and a pelt recovered in a few taps. The horn's reply buttons are easy to find and marking a lead works.",
+     "w": "Chat is not an icon and a badge: the horn card opens itself over the world every 30-90 s. Sell \"ALL\" takes consumables with no warning, and on a narrow screen the vendor list runs long with labels repeated per row.",
+     "e": "OS/24, OS/33, OS/55, OS/56, OB/s-2, C/28, C/29, C/30, C/75, C/77"
+    },
+    "U11": {
+     "s": "No debug overlays reach the player. The first walk, draw, fire, aim and reload get contextual prompts that recede as you act, and hints speak in the world's voice (\"Something is hidden near here\").",
+     "w": "Keyboard hints (M, J, I, \"Click to fire\", \"R to reload\") sit mid-screen on the portrait touch layout, and the first kill cycle stacks instructions against the horn. Whether they show only once was not confirmed, and some trail the action.",
+     "e": "OS/10-12, C/01, C/04, C/14, C/15, C/22"
+    },
+    "P1": {
+     "s": "The forest, lodge, camps, bridge, stalls, lift and vehicles are built from finished, textured pieces, down to the hangers and small lanterns on the lift.",
+     "w": "Stand-ins sit on the played path: the Wounded Carter's wagon is a plain red box with a lantern stick and no wheels, horse or carter; the Great Forge has a plain red cube; the lever rifle's and Thunderbore's aimed views are flat blocks; Glimmerdeep's crystals are untextured prisms and the thane's table a glowing slab.",
+     "e": "OS/47, OS/48, OS/78, OS/80, OB/s-17, C/115, C/119, C/141, M/hud/aiming-d.jpg"
+    },
+    "P2": {
+     "s": "One palette and one direction hold from the lodge to the tree interior: wood, metal, big silhouettes and amber, with the cloak, lanterns and tools legible in distant views.",
+     "w": "Finish swings within a frame: a detailed boar beside a crude human, plank wings under a lovely canopy, neon antlers in a gold-lit arena, lumpy near foliage and bright geometric crystals. Stippled near-camera silhouettes and hard smoke edges show on common approaches.",
+     "e": "OS/17, OS/66, OB/s-19, OB/s-25, OB/s-35, C/08, C/11, C/40, C/42, C/119, C/143"
+    },
+    "P3": {
+     "s": "The hubs and hero views hold up: the market stays a furnished hall through four facing angles, and the lift's vista shows real decks and links.",
+     "w": "A fallen log's texture is stretched and smeared, near geometry shows pale flat slabs, and deep galleries are dark voids with lights. The market roof and outer edges are plain, and under the bridge and on steep forest edges the close camera finds broad textures, clipping and little dressing.",
+     "e": "OS/14, OS/34, OS/37, OS/43, OB/s-12, OB/s-25, OB/s-28, OB/s-30, C/80, C/113, C/114-market-east, C/114-market-south, C/114-market-west, C/127"
+    },
+    "P4": {
+     "s": "Nothing was seen jitter, float or fall through in about 75 minutes; doors, transport landings, mounting and the dithered occluders behaved, water gives a real swim state, and poor terrain could be escaped without a reload.",
+     "w": "Southbound, the hunter slips off the bridge deck into the river and sticks against the abutment; at Castor Wood several headings barely move him until a deliberate sideways jump frees him. Once at L15 the hunter would not move for some seconds.",
+     "e": "OS/62-65, C/13, C/79, C/80, C/82, C/94, C/111, C/117"
+    },
+    "P5": {
+     "s": "No errors or crashes across both hand sessions, a 1728 s bot run and the post-game fights, and the browser error logs are empty. Deaths recover, the cart, lift, sapway and ending transitions held, and 349 of 349 tests pass.",
+     "w": "There are traps a new player can hit: the title pointer lock after Settings; the gate-hall camp with nothing to kill for over four minutes when you stand at its centre; the archive bench stealing Caelith's E prompt (the bot looped); the bridge and Castor snags that look like stuck movement.",
+     "e": "OS/03, OB/s-6 to s-11, OB/s-23, C/23, C/82, C/94, C/159, C/portrait-errors.txt, C/landscape-errors.txt, C/desktop-errors.txt"
+    },
+    "P6": {
+     "s": "Headless only. Desktop 1440x900 in the late Greywood: 26 fps, worst frame 57 ms in 120, 345 draw calls, 1.23 M triangles, 2,317 geometries, 549 textures, about 909 MB JS heap. Phone-tier landscape probe: 240 draw calls, about 845,000 triangles with shadows, a 50 ms median frame at 0.55 render ratio, about 546 MB heap.",
+     "w": "Both were measured on a Mac under shared load, not a phone, and NEXT.md admits the lodge at 677 draw calls. The phone frame rate stays `?` until Jake plays it.",
+     "e": "C/landscape-perf.json, C/109, C/110, Opus draft P6 notes"
+    },
+    "P7": {
+     "s": "Fresh run to the boss: the room's own bot, with teleport travel, took a new game from L1 to the Hollow King and \"The Heartpine Wakes\" at L15 with 0 deaths in 1728 s; Codex's staged run fought the King by hand, let the bot finish, reported to Maren and returned to free play. Death and restart work (a 4 s respawn at Tanner's Camp, another at the Whisper Lift), and the ending card lists level, tales done and legends left.",
+     "w": "Both end-game runs were boosted (teleports and two hand nudges; staged checkpoints), and no walked, human-paced run to the boss exists; NEXT.md records a fresh-to-ending bot route.",
+     "e": "OS/77, OB/s-1 to s-37, OW9 834-838, C/23, C/70, C/149, C/157, C/158, C/159, C/hand-play.json, C/crown-proof.json"
+    }
+   },
+   "verdict": "Pine Hollow round 2 is a whole MMO zone, not a demo: five bands across three stacked realms, a nine-quest arc to a boss on the crown, GW2-style happenings with real fail branches, a busy lodge hub with a board, a shop and crafting, and an ending card the zone's own bot reaches from level 1 with no deaths. Both reviewers would play another zone like it. What stops it at the bar is finish and fairness, not content. The opening hunt scatters across a shoreline, bridge and bank traps stall the hunter, fights stack four to eight enemies and two legends on one player, the horn card and toasts crowd the screen, and close up the guns, the King, several legends and the human NPCs read as blocks or stand-ins. Fix the fights, the traversal traps, the HUD noise and the view models, and this decent 6.4 becomes a solid 7.",
+   "top_strengths": [
+    "A complete stacked zone: forest, mines, canopy and Heartpine crown read at a glance, the lift and cart make height matter, and one L1-15 arc ends on a real zone-complete card.",
+    "Happenings at GW2's level: heralds with distance and countdown, a smoke column, answering NPC hunters, timed waves and fail branches that change the world.",
+    "A lodge with reasons to come back: board contracts, bounties and dailies, a vendor with buy back, trophies, crafting, and two more hubs.",
+    "Physical quests with clear UI: root, lanterns and heart-seed as real props; a tracker with step and count, a seven-tab journal, a fogged map with realm tabs.",
+    "Weapon identity and mood: guns that ask for different timing, under fog, light shafts, rain, warm mine light and a generative score by place."
+   ],
+   "top_gaps": [
+    "Crowded fights: packs of four to six and legends stacking break the two-attacker rule with no off-screen warning (M7, W5, M12).",
+    "The opening hunt: fleeing, resetting wolves on the shoreline eat the first ten minutes (W1, W9, M6, M7).",
+    "Traversal and interaction traps: bridge abutment, Castor Wood and Amber Shore banks, gate-hall camp radius, Caelith's bench, lodge talk prompts, title pointer lock (W10, M8, W1).",
+    "Chat and toast noise: the horn card pops over play every 30-90 s and toasts stack three deep (U3, U10, M1, M4).",
+    "Event readability: flat smoke at the foot, wave count off by one, Join stealing a hand-in press (W11, M4, U9).",
+    "Set pieces without stakes: the Wounded Carter is a box on a safe walk; wave events share one win condition (W6, W9, M6).",
+    "First-person guns: lever and Thunderbore aimed views are flat blocks; the view model fills 40 % of portrait (M7, A3, P1).",
+    "Boss, legend and human models: neon King antlers, plank wings, blob Hart, cloned humans (W5, W12, M1, A4, A6).",
+    "Story state, cons and late economy: Willem ahead of the story, high bounties with no warning, silver with no sink (W3, M2, M3, M5).",
+    "Returns beyond checklists: no day and night; revisits need new conditions and routes (M11, W2)."
+   ],
+   "fix_first": [
+    "Wave count: the tracker runs one wave ahead of the toast at the Reed Turn and the sawmill.",
+    "Bridge abutment and Castor Wood: the hunter drops off the deck and sticks, and only a sideways jump frees him at Castor Wood.",
+    "Gate-hall camp: 20 m radius but no spawn within 26 m of the hunter, so the count can have nothing to kill.",
+    "Caelith and the archive bench: the bench takes the E prompt and opens crafting instead of the talk.",
+    "Title: after Settings, the pointer stays locked and NEW JOURNEY cannot be clicked until Esc.",
+    "Willem: his recovery dialogue plays before the rescue.",
+    "Sell ALL sells tonics with the junk.",
+    "Stand-ins: the Carter's box wagon, the forge's red cube, and the lever rifle and Thunderbore block sights."
+   ],
+   "folder": "cleanroom-pine-hollow-r2"
+  },
+  {
    "zone": "Signal Dunes",
    "side": "cleanroom",
    "sha": "5c253924807a27d7f932311493db604990b2aacf",
