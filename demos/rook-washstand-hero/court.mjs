@@ -142,8 +142,10 @@ export function setCourt({scene,datum,opt,hero}){
  if(opt.get('context')==='legacy')return {paneCount:0,groundProjection:false};
  // The archived timber framing strips stay in front; the pane replaces only the opaque blue surface.
  const extras=opt.get('awning')!=='legacy';
- scene.add(workshopPane(-2.70,1.746,-5.7945,0),workshopPane(-4.73,1.746,-5.7945,1));
+ const trade=opt.get('workshop')==='depth'&&opt.get('recess')==='trade';
+ scene.add(workshopPane(-2.70,1.746,-5.7945,0));
+ if(!trade)scene.add(workshopPane(-4.73,1.746,-5.7945,1));
  if(extras)scene.add(workshopPane(-6.71,1.746,-5.7945,2),workshopPane(3.73,1.746,-5.7945,3));
  if(hero)scene.add(drainage(datum.x,.0638,datum.z+.09));
- return {paneCount:extras?4:2,groundProjection:hero};
+ return {paneCount:(extras?4:2)-(trade?1:0),groundProjection:hero};
 }

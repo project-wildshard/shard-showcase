@@ -62,6 +62,39 @@ ctx="import {joinersCounter} from './counter.mjs';\n"+ctx
 board="tile(detail,walnut,0,.93,.293,2.25,.102,.85);\n tile(detail,walnut,0,.47,.181,2.15,.864,.46);\n for(let k=0;k<9;k++)tile(detail,k%2?walnut:(rook?verm:teal),-.952+k*.238,.49,.425,.187,.775,.061);"
 assert ctx.count(board)==1
 ctx=ctx.replace(board,"if(rook&&new URLSearchParams(location.search).get('counter')==='joinery'){tile(detail,walnut,0,.47,.181,2.15,.864,.46);g.add(joinersCounter());}else{"+board+"}")
+ctx="import {buildTradeWindow} from './trade-window.mjs';\n"+ctx
+trade="const workBay=rook&&new URLSearchParams(location.search).get('workshop')==='depth';"
+assert ctx.count(trade)==1
+ctx=ctx.replace(trade,trade+'''
+ const trade=workBay&&new URLSearchParams(location.search).get('recess')==='trade';
+ const tradeX=-4.23, tx0=tradeX-.875, tx1=tradeX+.875, ty0=.900, ty1=2.433;
+ const westCut=(mat,y0,y1,z,depth)=>{
+  const y=(y0+y1)/2,h=y1-y0;
+  for(const pair of [[-7.5,tx0],[tx1,-1.10]])tile(detail,mat,(pair[0]+pair[1])/2,y,z,pair[1]-pair[0],h,depth);
+  tile(detail,mat,tradeX,(y0+ty0)/2,z,tx1-tx0,ty0-y0,depth);
+  tile(detail,mat,tradeX,(ty1+y1)/2,z,tx1-tx0,y1-ty1,depth);
+ };''')
+solid="for(const s of [-1,1])tile(detail,base,s*4.30,h*.52,-3.65,6.40,h,5.95);"
+assert ctx.count(solid)==1
+ctx=ctx.replace(solid,"""for(const s of [-1,1]){
+   if(trade&&s===-1){westCut(base,h*.02,h*1.02,-3.65,5.95);tile(detail,base,tradeX,h*.52,-3.979,1.75,h,5.292);}
+   else tile(detail,base,s*4.30,h*.52,-3.65,6.40,h,5.95);
+  }""")
+clad="for(const side of [-1,1])tile(detail,rook?verm:dark,side*4.30,1.35,-.319,6.4,2.60,.53);"
+assert ctx.count(clad)==1
+ctx=ctx.replace(clad,"""for(const side of [-1,1]){
+  if(trade&&side===-1)westCut(verm,.05,2.65,-.319,.53);
+  else tile(detail,rook?verm:dark,side*4.30,1.35,-.319,6.4,2.60,.53);
+ }""")
+tradeWindow="if(variant&&rook&&x===2.2){display(detail,x);continue;}"
+assert ctx.count(tradeWindow)==1
+ctx=ctx.replace(tradeWindow,"""if(trade&&x===tradeX){
+   for(const border of [-.878,.878])tile(detail,walnut,x+border,1.667,.167,.105,1.60,.22);
+   tile(detail,walnut,x,2.438,.145,1.85,.14,.255);
+   tile(detail,antique,x,.893,.262,1.924,.095,.259);
+   const counter=buildTradeWindow();counter.position.x=x;g.add(counter);continue;
+  }
+  """+tradeWindow)
 (p/'baseline.generated.mjs').write_text(ctx)
 s=(p/'../rook-after-rain/study.generated.mjs').read_text()
 def patch(a,b):

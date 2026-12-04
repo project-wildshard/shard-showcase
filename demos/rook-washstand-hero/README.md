@@ -86,3 +86,14 @@ street only by `prepare.py`. No texture files, external models or generated
 bridge files are needed for this overlay. It adds two batched visual meshes;
 standalone geometry is 2,608 triangles. This is an unpublished prototype,
 not a quality pass or a native phone performance result.
+
+### K11: recessed western display
+
+Add `&recess=trade` to the full K10 daylight URL. One flat placeholder pane
+becomes a non-walkable, 1.35 m-deep trade recess. Its segmented stone arch,
+beveled cut returns, parked green shutter, cloth and lathed ceramics are
+procedural Three.js source. Original casing/sill datum, shop extremities,
+exposure, camera, adjacent panes and the route stay fixed. An open serving
+recess replaces one of the four decorative panes; it does not add gameplay.
+Remove the option or use `&recess=legacy` to recover the old window.
+No borrowed assets or baked textures are required for this module.
