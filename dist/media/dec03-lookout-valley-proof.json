@@ -1,0 +1,882 @@
+{
+  "desktop": {
+    "original": {
+      "proof": {
+        "scope": "Static additions to the pinned Heather Shelf reference scene; original town, geometry, plants, bench and props retained. No native traversal, viewpoint interaction, deployment of playable content or terrain changes.",
+        "origin": [
+          -210,
+          0,
+          40
+        ],
+        "archivedShelfCommit": "08d8760f881a7bcb5445299d1b472c2b8cbdc676",
+        "walkWidth": 2.28,
+        "walkSurfaceSamples": 580,
+        "clearanceRays": 464,
+        "vistaRays": 4,
+        "terraceSupportSamples": 35,
+        "foots": 8,
+        "windwardRootsChecked": 15,
+        "benchBounds": [
+          [
+            -0.31650002300739305,
+            16,
+            -0.9549999833106995
+          ],
+          [
+            0.31650000065565126,
+            16.60450007021427,
+            0.9549999833106995
+          ]
+        ],
+        "terraceLocal": [
+          -14.63,
+          15.953958728006688,
+          -4.22
+        ],
+        "metres": 18.765928682381276,
+        "samples": 1089,
+        "minMarginM": 0.632544291531494,
+        "terrainSamples": 10035,
+        "gradeCrosschecks": 44,
+        "minFieldLaneGap": 0.24490794391455784,
+        "fields": 4,
+        "terrainLiftMaxM": 0.1549999982425918,
+        "triangleDelta": 20192,
+        "cut": "original"
+      },
+      "frames": [
+        {
+          "t": 0,
+          "draws": 262,
+          "triangles": 900866
+        },
+        {
+          "t": 0.041666666666666664,
+          "draws": 260,
+          "triangles": 900650
+        },
+        {
+          "t": 0.08333333333333333,
+          "draws": 256,
+          "triangles": 900090
+        },
+        {
+          "t": 0.11,
+          "draws": 251,
+          "triangles": 877950
+        },
+        {
+          "t": 0.125,
+          "draws": 247,
+          "triangles": 846906
+        },
+        {
+          "t": 0.16666666666666666,
+          "draws": 247,
+          "triangles": 846906
+        },
+        {
+          "t": 0.20833333333333334,
+          "draws": 247,
+          "triangles": 846906
+        },
+        {
+          "t": 0.25,
+          "draws": 244,
+          "triangles": 843442
+        },
+        {
+          "t": 0.2916666666666667,
+          "draws": 242,
+          "triangles": 835973
+        },
+        {
+          "t": 0.3333333333333333,
+          "draws": 242,
+          "triangles": 835973
+        },
+        {
+          "t": 0.375,
+          "draws": 237,
+          "triangles": 806939
+        },
+        {
+          "t": 0.38,
+          "draws": 237,
+          "triangles": 806939
+        },
+        {
+          "t": 0.4166666666666667,
+          "draws": 234,
+          "triangles": 803475
+        },
+        {
+          "t": 0.4583333333333333,
+          "draws": 233,
+          "triangles": 800979
+        },
+        {
+          "t": 0.5,
+          "draws": 226,
+          "triangles": 787775
+        },
+        {
+          "t": 0.5416666666666666,
+          "draws": 223,
+          "triangles": 767513
+        },
+        {
+          "t": 0.5833333333333334,
+          "draws": 214,
+          "triangles": 734961
+        },
+        {
+          "t": 0.625,
+          "draws": 205,
+          "triangles": 718007
+        },
+        {
+          "t": 0.6666666666666666,
+          "draws": 204,
+          "triangles": 715511
+        },
+        {
+          "t": 0.7083333333333334,
+          "draws": 196,
+          "triangles": 675783
+        },
+        {
+          "t": 0.75,
+          "draws": 196,
+          "triangles": 675783
+        },
+        {
+          "t": 0.76,
+          "draws": 194,
+          "triangles": 670791
+        },
+        {
+          "t": 0.7916666666666666,
+          "draws": 190,
+          "triangles": 668855
+        },
+        {
+          "t": 0.8333333333333334,
+          "draws": 186,
+          "triangles": 658643
+        },
+        {
+          "t": 0.875,
+          "draws": 182,
+          "triangles": 657131
+        },
+        {
+          "t": 0.9166666666666666,
+          "draws": 182,
+          "triangles": 657131
+        },
+        {
+          "t": 0.9583333333333334,
+          "draws": 182,
+          "triangles": 657131
+        },
+        {
+          "t": 0.96,
+          "draws": 182,
+          "triangles": 657131
+        },
+        {
+          "t": 1,
+          "draws": 182,
+          "triangles": 657131
+        }
+      ],
+      "keyframes": {
+        "approach": {
+          "t": 0.11,
+          "draws": 251,
+          "triangles": 877950
+        },
+        "basin": {
+          "t": 0.96,
+          "draws": 182,
+          "triangles": 657131
+        },
+        "departure": {
+          "t": 0.76,
+          "draws": 194,
+          "triangles": 670791
+        }
+      },
+      "peakCalls": {
+        "t": 0,
+        "draws": 262,
+        "triangles": 900866
+      },
+      "peakTris": {
+        "t": 0,
+        "draws": 262,
+        "triangles": 900866
+      }
+    },
+    "yard": {
+      "proof": {
+        "scope": "Static additions to the pinned Heather Shelf reference scene; original town, geometry, plants, bench and props retained. No native traversal, viewpoint interaction, deployment of playable content or terrain changes.",
+        "origin": [
+          -210,
+          0,
+          40
+        ],
+        "archivedShelfCommit": "08d8760f881a7bcb5445299d1b472c2b8cbdc676",
+        "walkWidth": 2.28,
+        "walkSurfaceSamples": 580,
+        "clearanceRays": 464,
+        "vistaRays": 4,
+        "terraceSupportSamples": 35,
+        "foots": 8,
+        "windwardRootsChecked": 15,
+        "benchBounds": [
+          [
+            -0.31650002300739305,
+            16,
+            -0.9549999833106995
+          ],
+          [
+            0.31650000065565126,
+            16.60450007021427,
+            0.9549999833106995
+          ]
+        ],
+        "terraceLocal": [
+          -14.63,
+          15.953958728006688,
+          -4.22
+        ],
+        "metres": 18.765928682381276,
+        "samples": 1089,
+        "minMarginM": 0.632544291531494,
+        "terrainSamples": 10035,
+        "gradeCrosschecks": 44,
+        "minFieldLaneGap": 0.24490794391455784,
+        "fields": 4,
+        "terrainLiftMaxM": 0.1549999982425918,
+        "triangleDelta": 20192,
+        "cut": "yard"
+      },
+      "frames": [
+        {
+          "t": 0,
+          "draws": 264,
+          "triangles": 921058
+        },
+        {
+          "t": 0.041666666666666664,
+          "draws": 262,
+          "triangles": 920842
+        },
+        {
+          "t": 0.08333333333333333,
+          "draws": 258,
+          "triangles": 920282
+        },
+        {
+          "t": 0.11,
+          "draws": 253,
+          "triangles": 898142
+        },
+        {
+          "t": 0.125,
+          "draws": 249,
+          "triangles": 867098
+        },
+        {
+          "t": 0.16666666666666666,
+          "draws": 249,
+          "triangles": 867098
+        },
+        {
+          "t": 0.20833333333333334,
+          "draws": 249,
+          "triangles": 867098
+        },
+        {
+          "t": 0.25,
+          "draws": 246,
+          "triangles": 863634
+        },
+        {
+          "t": 0.2916666666666667,
+          "draws": 244,
+          "triangles": 856165
+        },
+        {
+          "t": 0.3333333333333333,
+          "draws": 244,
+          "triangles": 856165
+        },
+        {
+          "t": 0.375,
+          "draws": 239,
+          "triangles": 827131
+        },
+        {
+          "t": 0.38,
+          "draws": 239,
+          "triangles": 827131
+        },
+        {
+          "t": 0.4166666666666667,
+          "draws": 236,
+          "triangles": 823667
+        },
+        {
+          "t": 0.4583333333333333,
+          "draws": 235,
+          "triangles": 821171
+        },
+        {
+          "t": 0.5,
+          "draws": 228,
+          "triangles": 807967
+        },
+        {
+          "t": 0.5416666666666666,
+          "draws": 225,
+          "triangles": 787705
+        },
+        {
+          "t": 0.5833333333333334,
+          "draws": 216,
+          "triangles": 755153
+        },
+        {
+          "t": 0.625,
+          "draws": 207,
+          "triangles": 738199
+        },
+        {
+          "t": 0.6666666666666666,
+          "draws": 206,
+          "triangles": 735703
+        },
+        {
+          "t": 0.7083333333333334,
+          "draws": 198,
+          "triangles": 695975
+        },
+        {
+          "t": 0.75,
+          "draws": 198,
+          "triangles": 695975
+        },
+        {
+          "t": 0.76,
+          "draws": 196,
+          "triangles": 690983
+        },
+        {
+          "t": 0.7916666666666666,
+          "draws": 192,
+          "triangles": 689047
+        },
+        {
+          "t": 0.8333333333333334,
+          "draws": 188,
+          "triangles": 678835
+        },
+        {
+          "t": 0.875,
+          "draws": 184,
+          "triangles": 677323
+        },
+        {
+          "t": 0.9166666666666666,
+          "draws": 184,
+          "triangles": 677323
+        },
+        {
+          "t": 0.9583333333333334,
+          "draws": 184,
+          "triangles": 677323
+        },
+        {
+          "t": 0.96,
+          "draws": 184,
+          "triangles": 677323
+        },
+        {
+          "t": 1,
+          "draws": 184,
+          "triangles": 677323
+        }
+      ],
+      "keyframes": {
+        "approach": {
+          "t": 0.11,
+          "draws": 253,
+          "triangles": 898142
+        },
+        "basin": {
+          "t": 0.96,
+          "draws": 184,
+          "triangles": 677323
+        },
+        "departure": {
+          "t": 0.76,
+          "draws": 196,
+          "triangles": 690983
+        }
+      },
+      "peakCalls": {
+        "t": 0,
+        "draws": 264,
+        "triangles": 921058
+      },
+      "peakTris": {
+        "t": 0,
+        "draws": 264,
+        "triangles": 921058
+      }
+    }
+  },
+  "portrait": {
+    "original": {
+      "proof": {
+        "scope": "Static additions to the pinned Heather Shelf reference scene; original town, geometry, plants, bench and props retained. No native traversal, viewpoint interaction, deployment of playable content or terrain changes.",
+        "origin": [
+          -210,
+          0,
+          40
+        ],
+        "archivedShelfCommit": "08d8760f881a7bcb5445299d1b472c2b8cbdc676",
+        "walkWidth": 2.28,
+        "walkSurfaceSamples": 580,
+        "clearanceRays": 464,
+        "vistaRays": 4,
+        "terraceSupportSamples": 35,
+        "foots": 8,
+        "windwardRootsChecked": 15,
+        "benchBounds": [
+          [
+            -0.31650002300739305,
+            16,
+            -0.9549999833106995
+          ],
+          [
+            0.31650000065565126,
+            16.60450007021427,
+            0.9549999833106995
+          ]
+        ],
+        "terraceLocal": [
+          -14.63,
+          15.953958728006688,
+          -4.22
+        ],
+        "metres": 18.765928682381276,
+        "samples": 1089,
+        "minMarginM": 0.632544291531494,
+        "terrainSamples": 10035,
+        "gradeCrosschecks": 44,
+        "minFieldLaneGap": 0.24490794391455784,
+        "fields": 4,
+        "terrainLiftMaxM": 0.1549999982425918,
+        "triangleDelta": 20192,
+        "cut": "original"
+      },
+      "frames": [
+        {
+          "t": 0,
+          "draws": 248,
+          "triangles": 843874
+        },
+        {
+          "t": 0.041666666666666664,
+          "draws": 246,
+          "triangles": 843658
+        },
+        {
+          "t": 0.08333333333333333,
+          "draws": 242,
+          "triangles": 835973
+        },
+        {
+          "t": 0.11,
+          "draws": 241,
+          "triangles": 833477
+        },
+        {
+          "t": 0.125,
+          "draws": 239,
+          "triangles": 832509
+        },
+        {
+          "t": 0.16666666666666666,
+          "draws": 239,
+          "triangles": 832509
+        },
+        {
+          "t": 0.20833333333333334,
+          "draws": 232,
+          "triangles": 807169
+        },
+        {
+          "t": 0.25,
+          "draws": 223,
+          "triangles": 788056
+        },
+        {
+          "t": 0.2916666666666667,
+          "draws": 214,
+          "triangles": 755478
+        },
+        {
+          "t": 0.3333333333333333,
+          "draws": 212,
+          "triangles": 754510
+        },
+        {
+          "t": 0.375,
+          "draws": 210,
+          "triangles": 744856
+        },
+        {
+          "t": 0.38,
+          "draws": 210,
+          "triangles": 744856
+        },
+        {
+          "t": 0.4166666666666667,
+          "draws": 206,
+          "triangles": 722980
+        },
+        {
+          "t": 0.4583333333333333,
+          "draws": 199,
+          "triangles": 695163
+        },
+        {
+          "t": 0.5,
+          "draws": 196,
+          "triangles": 685455
+        },
+        {
+          "t": 0.5416666666666666,
+          "draws": 193,
+          "triangles": 666075
+        },
+        {
+          "t": 0.5833333333333334,
+          "draws": 187,
+          "triangles": 659147
+        },
+        {
+          "t": 0.625,
+          "draws": 182,
+          "triangles": 658139
+        },
+        {
+          "t": 0.6666666666666666,
+          "draws": 182,
+          "triangles": 658139
+        },
+        {
+          "t": 0.7083333333333334,
+          "draws": 182,
+          "triangles": 658139
+        },
+        {
+          "t": 0.75,
+          "draws": 182,
+          "triangles": 658139
+        },
+        {
+          "t": 0.76,
+          "draws": 182,
+          "triangles": 658139
+        },
+        {
+          "t": 0.7916666666666666,
+          "draws": 179,
+          "triangles": 657091
+        },
+        {
+          "t": 0.8333333333333334,
+          "draws": 179,
+          "triangles": 657091
+        },
+        {
+          "t": 0.875,
+          "draws": 179,
+          "triangles": 657091
+        },
+        {
+          "t": 0.9166666666666666,
+          "draws": 179,
+          "triangles": 657091
+        },
+        {
+          "t": 0.9583333333333334,
+          "draws": 179,
+          "triangles": 657091
+        },
+        {
+          "t": 0.96,
+          "draws": 179,
+          "triangles": 657091
+        },
+        {
+          "t": 1,
+          "draws": 179,
+          "triangles": 657091
+        }
+      ],
+      "keyframes": {
+        "approach": {
+          "t": 0.11,
+          "draws": 241,
+          "triangles": 833477
+        },
+        "basin": {
+          "t": 0.96,
+          "draws": 179,
+          "triangles": 657091
+        },
+        "departure": {
+          "t": 0.76,
+          "draws": 182,
+          "triangles": 658139
+        }
+      },
+      "peakCalls": {
+        "t": 0,
+        "draws": 248,
+        "triangles": 843874
+      },
+      "peakTris": {
+        "t": 0,
+        "draws": 248,
+        "triangles": 843874
+      }
+    },
+    "yard": {
+      "proof": {
+        "scope": "Static additions to the pinned Heather Shelf reference scene; original town, geometry, plants, bench and props retained. No native traversal, viewpoint interaction, deployment of playable content or terrain changes.",
+        "origin": [
+          -210,
+          0,
+          40
+        ],
+        "archivedShelfCommit": "08d8760f881a7bcb5445299d1b472c2b8cbdc676",
+        "walkWidth": 2.28,
+        "walkSurfaceSamples": 580,
+        "clearanceRays": 464,
+        "vistaRays": 4,
+        "terraceSupportSamples": 35,
+        "foots": 8,
+        "windwardRootsChecked": 15,
+        "benchBounds": [
+          [
+            -0.31650002300739305,
+            16,
+            -0.9549999833106995
+          ],
+          [
+            0.31650000065565126,
+            16.60450007021427,
+            0.9549999833106995
+          ]
+        ],
+        "terraceLocal": [
+          -14.63,
+          15.953958728006688,
+          -4.22
+        ],
+        "metres": 18.765928682381276,
+        "samples": 1089,
+        "minMarginM": 0.632544291531494,
+        "terrainSamples": 10035,
+        "gradeCrosschecks": 44,
+        "minFieldLaneGap": 0.24490794391455784,
+        "fields": 4,
+        "terrainLiftMaxM": 0.1549999982425918,
+        "triangleDelta": 20192,
+        "cut": "yard"
+      },
+      "frames": [
+        {
+          "t": 0,
+          "draws": 250,
+          "triangles": 864066
+        },
+        {
+          "t": 0.041666666666666664,
+          "draws": 248,
+          "triangles": 863850
+        },
+        {
+          "t": 0.08333333333333333,
+          "draws": 244,
+          "triangles": 856165
+        },
+        {
+          "t": 0.11,
+          "draws": 243,
+          "triangles": 853669
+        },
+        {
+          "t": 0.125,
+          "draws": 241,
+          "triangles": 852701
+        },
+        {
+          "t": 0.16666666666666666,
+          "draws": 241,
+          "triangles": 852701
+        },
+        {
+          "t": 0.20833333333333334,
+          "draws": 234,
+          "triangles": 827361
+        },
+        {
+          "t": 0.25,
+          "draws": 225,
+          "triangles": 808248
+        },
+        {
+          "t": 0.2916666666666667,
+          "draws": 216,
+          "triangles": 775670
+        },
+        {
+          "t": 0.3333333333333333,
+          "draws": 214,
+          "triangles": 774702
+        },
+        {
+          "t": 0.375,
+          "draws": 212,
+          "triangles": 765048
+        },
+        {
+          "t": 0.38,
+          "draws": 212,
+          "triangles": 765048
+        },
+        {
+          "t": 0.4166666666666667,
+          "draws": 208,
+          "triangles": 743172
+        },
+        {
+          "t": 0.4583333333333333,
+          "draws": 201,
+          "triangles": 715355
+        },
+        {
+          "t": 0.5,
+          "draws": 198,
+          "triangles": 705647
+        },
+        {
+          "t": 0.5416666666666666,
+          "draws": 195,
+          "triangles": 686267
+        },
+        {
+          "t": 0.5833333333333334,
+          "draws": 189,
+          "triangles": 679339
+        },
+        {
+          "t": 0.625,
+          "draws": 184,
+          "triangles": 678331
+        },
+        {
+          "t": 0.6666666666666666,
+          "draws": 184,
+          "triangles": 678331
+        },
+        {
+          "t": 0.7083333333333334,
+          "draws": 184,
+          "triangles": 678331
+        },
+        {
+          "t": 0.75,
+          "draws": 184,
+          "triangles": 678331
+        },
+        {
+          "t": 0.76,
+          "draws": 184,
+          "triangles": 678331
+        },
+        {
+          "t": 0.7916666666666666,
+          "draws": 181,
+          "triangles": 677283
+        },
+        {
+          "t": 0.8333333333333334,
+          "draws": 181,
+          "triangles": 677283
+        },
+        {
+          "t": 0.875,
+          "draws": 181,
+          "triangles": 677283
+        },
+        {
+          "t": 0.9166666666666666,
+          "draws": 181,
+          "triangles": 677283
+        },
+        {
+          "t": 0.9583333333333334,
+          "draws": 181,
+          "triangles": 677283
+        },
+        {
+          "t": 0.96,
+          "draws": 181,
+          "triangles": 677283
+        },
+        {
+          "t": 1,
+          "draws": 181,
+          "triangles": 677283
+        }
+      ],
+      "keyframes": {
+        "approach": {
+          "t": 0.11,
+          "draws": 243,
+          "triangles": 853669
+        },
+        "basin": {
+          "t": 0.96,
+          "draws": 181,
+          "triangles": 677283
+        },
+        "departure": {
+          "t": 0.76,
+          "draws": 184,
+          "triangles": 678331
+        }
+      },
+      "peakCalls": {
+        "t": 0,
+        "draws": 250,
+        "triangles": 864066
+      },
+      "peakTris": {
+        "t": 0,
+        "draws": 250,
+        "triangles": 864066
+      }
+    }
+  }
+}
