@@ -6,6 +6,8 @@ import assert from 'node:assert/strict';
 import path from 'node:path';
 const [url,out,fast,oneView,oneCut]=process.argv.slice(2);
 await mkdir(out,{recursive:true});
+const filmFPS=Number(process.env.ROOK_FILM_FPS??4);
+assert.ok([4,12,24].includes(filmFPS),'Use 4, 12 or 24 fixed captures per second');
 const keys={approach:.24,basin:.46,departure:.63}, viewportSizes={desktop:{width:1280,height:740},portrait:{width:390,height:760}};
 const times=[...new Set([...Array.from({length:25},(_,i)=>i/24),...Object.values(keys),.38])].sort((a,b)=>a-b);
 const receipt=(view,cut)=>path.join(out,'sample-'+view+'-'+cut+'.json');
@@ -26,8 +28,12 @@ if(oneView&&oneCut){
   }
   await page.evaluate(()=>window.setBankDetail());
   await page.screenshot({timeout:90000,path:path.join(out,cut+'-'+view+'-detail.png')});
-  if(fast==='film'&&view==='portrait')for(let j=0;j<24;j++){
-   await page.evaluate(j=>{if(j<17)window.setRouteTime(.08+.75*j/16);else{window.setBankDetail();window.setHeroTime((j-17)/4);}},j);
+  if(fast==='film'&&view==='portrait')for(let j=0;j<6*filmFPS;j++){
+   await page.evaluate(([j,fps])=>{
+    const t=j/fps;
+    if(t<4.25)window.setRouteTime(.08+.75*Math.min(1,t/4));
+    else{window.setBankDetail();window.setHeroTime(t-4.25);}
+   },[j,filmFPS]);
    await page.screenshot({timeout:90000,path:path.join(out,(cut==='hero'?'walk-':'walk-original-')+String(j).padStart(2,'0')+'.png')});
   }
   await page.evaluate(()=>window.measureAtLowRasterScale());
@@ -47,7 +53,7 @@ if(oneView&&oneCut){
   const typ=report[view]={};
   for(const cut of ['original','hero']){
    if(fast!=='combine'){
-    const s=spawnSync(process.execPath,[fileURLToPath(import.meta.url),url,out,fast==='fast'?'fast':'film',view,cut],{stdio:'inherit',timeout:360000});
+    const s=spawnSync(process.execPath,[fileURLToPath(import.meta.url),url,out,fast==='fast'?'fast':'film',view,cut],{stdio:'inherit',timeout:filmFPS===24?900000:filmFPS===12?600000:360000});
     if(s.status!==0)throw Error(s.error?.message??view+' '+cut+' browser process failed');
    }
    typ[cut]=JSON.parse(await readFile(receipt(view,cut),'utf8'));

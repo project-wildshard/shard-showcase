@@ -26,6 +26,13 @@ assert ctx.count("if(rook)place(shopMarquee(),0,2.95,.19,0,g);")==1
 ctx="import {canvasAwning} from './canopy.mjs';\n"+ctx.replace("if(rook)place(shopMarquee(),0,2.95,.19,0,g);","if(rook)place(new URLSearchParams(location.search).get('awning')==='legacy'?shopMarquee():canvasAwning(),0,2.95,.19,0,g);")
 assert ctx.count("rook?'#4b2a24':'#d8af73',rook?'#c38e5a':'#244644'")==1
 ctx=ctx.replace("rook?'#4b2a24':'#d8af73',rook?'#c38e5a':'#244644'","rook?(new URLSearchParams(location.search).get('awning')==='legacy'?'#4b2a24':'#d4bc88'):'#d8af73',rook?(new URLSearchParams(location.search).get('awning')==='legacy'?'#c38e5a':'#253c35'):'#244644'")
+stone_marker="for(let row=0;row<2;row++)for(let j=0;j<24;j++){"
+assert ctx.count(stone_marker)==1 and ctx.count("tile(detail,m,-7.188+j*.62,.151+row*.27,.059,.600,.244,.235);")==1
+ctx="import {bedding,faceStone} from './footing.mjs';\n"+ctx
+ctx=ctx.replace(stone_marker,"const roughFoot=rook&&new URLSearchParams(location.search).get('footing')!=='legacy';\n if(roughFoot)bedding(detail);\n "+stone_marker)
+ctx=ctx.replace("tile(detail,m,-7.188+j*.62,.151+row*.27,.059,.600,.244,.235);",
+"""if(roughFoot)faceStone(detail,.600,.244,.235,-7.188+j*.62,.151+row*.27,.059,row*149+j);
+   else tile(detail,m,-7.188+j*.62,.151+row*.27,.059,.600,.244,.235);""")
 (p/'baseline.generated.mjs').write_text(ctx)
 s=(p/'../rook-after-rain/study.generated.mjs').read_text()
 def patch(a,b):
@@ -44,10 +51,13 @@ patch("color:'#e1d5bb',map:edgeTex,roughness:.91",
 patch("v.setXY(0,a/5,lo*.4);v.setXY(1,end/5,lo*.4);v.setXY(2,a/5,hi*.4);v.setXY(3,end/5,hi*.4);",
       "const U=x=>x/(coping?7.4:5),V=z=>coping?1-(z-2.04)/1.08:z*.4;v.setXY(0,U(a),V(lo));v.setXY(1,U(end),V(lo));v.setXY(2,U(a),V(hi));v.setXY(3,U(end),V(hi));")
 patch("scene.environmentIntensity=.52;r.toneMappingExposure=.99;scene.fog.color.set('#b3b9ad');","scene.environmentIntensity=.52;r.toneMappingExposure=.99;scene.fog.color.set('#b3b9ad');\n if(opt.get('ground')!=='legacy'){sun.position.set(-14.4,9.7,8.1);sun.color.set('#ffdfb4');sun.intensity=3.3;sun.shadow.normalBias=.019;scene.environmentIntensity=.37;for(const light of scene.children)if(light.isHemisphereLight){light.color.set('#acbecd');light.intensity=.48;}}")
+patch("import {settMaps,copingMaps} from './setts.mjs';","import {settMaps,copingMaps} from './setts.mjs';\nimport {applyBlueHour,serviceLamp} from './lantern.mjs';")
 patch("const weather=opt.get(\"mode\")===\"v501\"?null:relight({scene,sky,sun,layers});","const weather=opt.has('dusk')?relight({scene,sky,sun,layers}):null;")
+patch("const weather=opt.has('dusk')?relight({scene,sky,sun,layers}):null;",
+ "const blue=opt.get('light')==='rain';\n const weather=opt.has('dusk')||blue?relight({scene,sky,sun,layers}):null;\n const lantern=opt.get('light')!=='legacy'?serviceLamp():null;\n let reducedLamps=0;\n if(blue)reducedLamps=applyBlueHour({scene,sky,sun});\n if(lantern){scene.add(lantern.root);if(!blue){lantern.light.intensity=1.18;lantern.fill.intensity=.83;lantern.bulb.emissiveIntensity=.14;}}")
 patch(" const hit=new T.Raycaster(),down=new T.Vector3(0,-1,0);"," const hero=assembleStudy({scene,camera,paved,layers,blocked,dress,r,curve:C,opt});\n const hit=new T.Raycaster(),down=new T.Vector3(0,-1,0);")
 patch("if(bb.some(b=>p.x>=b.min.x&&p.x<=b.max.x&&p.z+j*.15>=b.min.z&&p.z+j*.15<=b.max.z))objectOverlap++;","if(bb.some(b=>p.x>=b.min.x&&p.x<=b.max.x&&p.z+j*.15>=b.min.z&&p.z+j*.15<=b.max.z))objectOverlap++;\n    hero.checkRoute(p.x,p.z+j*.15);")
 patch("camera.position.copy(p);camera.lookAt(a);","camera.position.copy(p);camera.lookAt(hero.lookAt(p,a,t));hero.setTime(t*8);")
-patch("exposure:r.toneMappingExposure,pathM:","exposure:r.toneMappingExposure,hero:hero.proof,pathM:")
+patch("exposure:r.toneMappingExposure,pathM:","exposure:r.toneMappingExposure,hero:hero.proof,serviceLight:{active:!!lantern,blue,reducedLamps},pathM:")
 patch(" window.measureAtLowRasterScale="," window.setBankDetail=()=>hero.detail();\n window.setHeroTime=(t)=>{hero.setTime(t);r.render(scene,camera);};\n window.measureAtLowRasterScale=")
 (p/'study.generated.mjs').write_text(s)
