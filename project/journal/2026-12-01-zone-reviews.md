@@ -371,3 +371,13 @@ the pairs script still read Pine Hollow's R1 and crashed once the R2
 existed, so it now takes each side's newest round. The regenerated
 markdown has to go through md-wrap, or the diff looks like the
 catalogue lost half its text.
+
+## Paused mid-briefs
+
+Jake had to close the laptop, so the brief lanes were stopped. Ten
+blind drafts were complete and are committed: both for Pine Hollow
+R2, Mossgate R2, Nalati and Signal Dunes, and the Codex drafts for
+Sky Reach and Nine Dragon. The two mergers and four writers were
+killed before they wrote anything, so no half-file is left. ZR18 and
+ZR19 say where to pick up. The board is back on this account's copy
+(AVcxt...), since the newer one belongs to the other account.
