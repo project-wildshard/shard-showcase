@@ -36,13 +36,32 @@ void main(){
  float h=wave(p),d=length(p-hit),r=length(p-drainPosition);
  float dx=wave(p+vec2(.004,0))-h,dz=wave(p+vec2(0,.004))-h;
  vec3 N=normalize(vec3(-dx,.004,-dz)),V=normalize(cameraDir),L=normalize(vec3(-.441,.771,.451));
- float fresnel=.034+.65*pow(1.-max(.01,dot(V,N)),4.);
+ float fresnel=.039+.85*pow(1.-max(.01,dot(V,N)),4.);
+ // Directional hint of the near sill and awning in the moving surface.
+ // It is bounded analytic reflection, not a screen-space color sample.
+ vec3 bounced=reflect(-V,N);
+ // Ray against a bounded local reflection proxy of the shop bay behind
+ // the bowl. Small moving ripples break the reflected wood strips.
+ float hitTime=(-.515-p.y)/min(-.001,bounced.z);
+ vec2 w=vec2(p.x,0.)+max(0.,hitTime)*bounced.xy;
+ float fwidthX=clamp(fwidth(w.x)*.50,.004,.060);
+ float stiles=smoothstep(.149-fwidthX,.149+fwidthX,abs(fract(w.x/.515+.7)-.5)*.515);
+ float sash=smoothstep(.024,.052,abs(w.y-.049));
+ float frame=(1.-stiles)*sash*(1.-smoothstep(.47,.61,w.y));
+ float sky=smoothstep(.025,.43,bounced.y);
+ vec3 glass=mix(vec3(.082,.126,.110),vec3(.327,.424,.452),sky*.88);
+ vec3 skyRef=mix(glass,vec3(.088,.072,.042),frame*(1.-step(0.,bounced.z))*.76);
+ float impacted=exp(-length(p-hit)*9.8);
+ float rim=smoothstep(.0024,.0048,abs(dx)+abs(dz));
+ skyRef+=vec3(.21,.25,.225)*rim*impacted*.48;
  float sheen=pow(max(0.,dot(normalize(V+L),N)),31.);
  float gold=pow(max(0.,dot(normalize(V+vec3(.19,.63,-.75)),N)),48.)*.17;
- float foam=exp(-d*52.)*(.17+.14*cos(secs*12.566))+exp(-r*42.)*.10;
- vec3 col=mix(vec3(.083,.134,.105),vec3(.27,.38,.39),fresnel)+vec3(.55,.60,.49)*sheen*.19+vec3(.53,.32,.15)*gold;
+ float foam=exp(-d*47.)*(.21+.12*cos(secs*12.566))+exp(-r*42.)*.10;
+ vec3 basin=vec3(.067,.106,.093)+exp(-p.y*p.y*23.)*.013;
+ vec3 col=mix(basin,skyRef,fresnel)+vec3(.64,.65,.53)*sheen*.27+vec3(.53,.32,.15)*gold;
+ col+=vec3(.083,.115,.104)*clamp(abs(dx)+abs(dz),0.,.004)*46.;
  col+=vec3(.45,.55,.46)*foam;
- gl_FragColor=vec4(col,clamp(.50+fresnel*.68+foam*.20,.50,.89));
+ gl_FragColor=vec4(col,clamp(.45+fresnel*.71+foam*.20,.45,.88));
  #include <tonemapping_fragment>
  #include <colorspace_fragment>
 }

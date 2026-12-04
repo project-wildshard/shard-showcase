@@ -63,27 +63,32 @@ function leg(kit,x,serial){
  const g=new T.BufferGeometry().setAttribute('position',new T.Float32BufferAttribute(ps,3));g.setIndex(ix);g.computeVertexNormals();kit.add(g,palette.foot);
 }
 // Smooth carve with distinct lip, rolled edges, stepped interior and shallow slip into drain.
+// Lower silhouette is asymmetric and heavy; rolled corners recover into broad
+// hewn faces rather than an inflated symmetric pillow.
 const rings=[
- [.801,.284,.452],[.855,.310,.483],[.876,.320,.517],[.887,.332,.578],
- [.922,.357,.617],[.958,.389,.699],[.973,.400,.750],[.966,.396,.783],
- [.945,.377,.798],[.886,.329,.796],[.852,.301,.758],[.820,.279,.695],
- [.761,.230,.613],[.665,.173,.570],[.001,.001,.555]
+ [.804,.272,.452],[.850,.289,.470],[.871,.305,.488],[.882,.315,.527],
+ [.887,.320,.628],[.891,.322,.715],[.897,.326,.738],[.958,.378,.752],
+ [.966,.389,.767],[.963,.389,.785],[.948,.378,.798],[.920,.355,.804],
+ [.888,.331,.798],[.865,.310,.782],[.841,.294,.745],[.805,.275,.699],
+ [.746,.219,.612],[.666,.169,.566],[.001,.001,.555]
 ];
 export const waterY=.685,impact=[.082,waterY,.024],mouth=[.055,1.082,-.011],drain=[.487,.569,.108];
 function washBowl(kit){
  const n=112;const pos=[],indices=[];
  for(let j=0;j<rings.length;j++)for(let i=0;i<=n;i++){
   const [w,d,y]=rings[j], a=(i%n)*2*Math.PI/n;
-  const cornerChip=Math.pow(Math.max(0,Math.cos(a*3.0+.45)),34.)*.011*Math.exp(-((j-8.25)**2)/9);
-  const noisy=.0049*Math.sin(a*9+1.2)+.003*Math.cos(a*21-.4);
-  const [x,z]=R(w-(cornerChip+noisy)*Math.min(1,w*10),d-(cornerChip*.82-noisy)*Math.min(1,d*12),a);
+  const chip=(c,w)=>Math.exp(-((Math.atan2(Math.sin(a-c),Math.cos(a-c))/w)**2));
+  const cornerChip=(.015*chip(.63,.072)+.023*chip(1.72,.055)+.026*chip(2.32,.047)+
+    .012*chip(3.94,.061)+.009*chip(5.2,.050))*Math.exp(-((j-10.25)**2)/17);
+  const noisy=.0049*Math.sin(a*9+1.2)+.003*Math.cos(a*21-.4)+.0023*Math.cos(a*31+j*.52);
+  const [x,z]=R(w-(cornerChip+noisy)*Math.min(1,w*10),d-(cornerChip*.82-noisy)*Math.min(1,d*12),a,.58);
   const undulate=(.0016*Math.sin(a*13)+.0011*Math.cos(a*27))*Math.min(1,w*12);
-  pos.push(x,y+undulate+(j>=13?-.009*x:0),z);
+  pos.push(x,y+undulate*1.25-cornerChip*.59+(j>=16?-.014*x:.006*x),z);
   if(j&&i){const k=j*(n+1)+i,a=k-n-2,b=a+1,c=k-1;
    indices.push([a,c,b,b,c,k]);}
  }
  const full=new T.BufferGeometry().setAttribute('position',new T.Float32BufferAttribute(pos,3));full.setIndex(indices.flat());full.computeVertexNormals();
- for(const [lo,hi,mat] of [[0,9,palette.stone],[9,14,palette.bowl]]){
+ for(const [lo,hi,mat] of [[0,12,palette.stone],[12,18,palette.bowl]]){
   const o=full.clone(), from=lo*n*6,to=hi*n*6;
   o.setIndex(indices.flat().slice(from,to));kit.add(o,mat);
  }
@@ -143,6 +148,7 @@ export function buildHero(){
  }
  // Back plate makes the public fitting look like one wall-mounted system.
  k.slab(-.126,1.043,-.460,.801,.636,.070,palette.foot,209);
+ k.slab(-.126,1.393,-.437,.857,.051,.125,palette.stone,232);
  // Sandstone tails key under the archived sill. No fixtures move.
  for(const x of [-.393,.218]){
    k.slab(x,.810,-.542,.128,.155,.151,palette.foot,x<0?23:67);

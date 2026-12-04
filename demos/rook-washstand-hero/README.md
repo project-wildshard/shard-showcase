@@ -16,8 +16,6 @@ Work-in-progress procedural Three.js rebuild. This candidate is not a review pas
 
 If a cold software renderer needs time to compile, wait for document readiness (the capture allows up to 100 seconds after navigation). Run hardware and native traversal checks separately. This is still a draft, not part of the ten-piece total.
 
-## K4 frontage and linen
+## K5 basin and water
 
-The same browser study now uses a continuous sagging canvas awning on bent iron supports, with woven seams and pinstripes rather than separate blocks. Four existing workshop panes keep their original frames but use view-dependent depth: jars and suspended cloth in the centre, hanging tools and a partial inner shutter in the outside bays. `linen.mjs` models the folded basin cloth with a pinned top and no more than 4 mm of motion at the free hem. The cloth is contained inside the original placement envelope and evaluated at 16 phases. `&awning=legacy` restores the previous context and removes the new linen while leaving the basin unchanged. `&ground=legacy` still independently restores K2 paving and light. Both current fixture cuts share the canopy, lettering and four new pane views. The daylight capture is the review control; dusk remains a secondary appearance test.
-
-No new production art ID, collision changes or deployment. Confirm the preserved route and paired frame counts before replaying or evaluating this checkpoint.
+The candidate's apron has been reprofiled as a dressed stone surface with a continuous rolled lip, small chipped breaks and a more legible wall mount. Broad mineral bedding, asymmetric iron staining and a localized wet tide line replace uniform stippling. The same water volume and fixed inlet, impact and drain now use a local two-dimensional sill-and-mullion reflection proxy, disturbed by animated ripples. It's an authored optical approximation; it does not render a second scene or assert true fluid dynamics. Existing cloth, shop, lights, paving, archive controls and review camera are unchanged from K4. This is still a procedural candidate, not a published gameplay asset or a quality-gate pass.
