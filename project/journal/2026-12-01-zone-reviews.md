@@ -311,3 +311,15 @@ list showing through. Projected lifts run from +0.2 (Cratefall) to
 
 On Jake's word the whole review scratch went, 11 GB with the
 reviewers' own shots; the fast-media scratch (1.3 GB) went too.
+
+## Pine Hollow round 2 started
+
+Pine Hollow's V2 build session closed at `035c546`, 474 commits past
+the R1 brief. I checked it before anything else: typecheck clean, the
+build passes, 349 of 349 tests, the title and a new game boot. Its
+media is from `8f0c51c`, before V2, and the kit's check fails on four
+V2 shots never taken and on V2's own review folders, so a media lane
+re-shoots the library while the two blind reviewers start beside it,
+as Cratefall R3 did. The reviewers are told the library is stale and
+to cite their own frames, and kept off the room's own interim
+reviews (R2i to R4i) and the V2 plan, which carry scores.
