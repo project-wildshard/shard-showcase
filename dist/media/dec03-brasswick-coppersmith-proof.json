@@ -1,0 +1,2018 @@
+{
+  "desktop": {
+    "original": {
+      "proof": {
+        "pathM": 19.932641877223528,
+        "positions": [
+          [
+            20.03,
+            0,
+            8.26
+          ],
+          [
+            20.082001268334544,
+            0,
+            7.550033661597875
+          ],
+          [
+            20.13295785101505,
+            0,
+            6.839967986171223
+          ],
+          [
+            20.183937140787602,
+            0,
+            6.129906536795251
+          ],
+          [
+            20.23601103545594,
+            0,
+            5.419922553184721
+          ],
+          [
+            20.290362032720772,
+            0,
+            4.7101074047875775
+          ],
+          [
+            20.348633558876664,
+            0,
+            4.00059520987765
+          ],
+          [
+            20.42279408000181,
+            0,
+            3.2926676121224867
+          ],
+          [
+            20.508106449728032,
+            0,
+            2.5859186607539653
+          ],
+          [
+            20.585753666648802,
+            0,
+            1.8783082363310741
+          ],
+          [
+            20.637553781340074,
+            0,
+            1.1684200797889237
+          ],
+          [
+            20.652231198492093,
+            0,
+            0.45674097217133547
+          ],
+          [
+            20.633367313439322,
+            0,
+            -0.2548216699371911
+          ],
+          [
+            20.59214102396879,
+            0,
+            -0.9655014246941082
+          ],
+          [
+            20.539308019862467,
+            0,
+            -1.6754130502782583
+          ],
+          [
+            20.484177787292943,
+            0,
+            -2.3851099971955656
+          ],
+          [
+            20.434203465665693,
+            0,
+            -3.095290764537186
+          ],
+          [
+            20.394880114483193,
+            0,
+            -3.8059255743897076
+          ],
+          [
+            20.361700900007275,
+            0,
+            -4.517061846250193
+          ],
+          [
+            20.330165401866118,
+            0,
+            -5.2282160799758275
+          ],
+          [
+            20.299814629567017,
+            0,
+            -5.939535634287206
+          ],
+          [
+            20.27032855115801,
+            0,
+            -6.650781868232479
+          ],
+          [
+            20.241441177005218,
+            0,
+            -7.36216114668617
+          ],
+          [
+            20.21294867092011,
+            0,
+            -8.073443066517818
+          ],
+          [
+            20.184657330491305,
+            0,
+            -8.784784454738265
+          ],
+          [
+            20.156395195006226,
+            0,
+            -9.496116138729613
+          ],
+          [
+            20.127988510759305,
+            0,
+            -10.207457279476262
+          ],
+          [
+            20.099255676106722,
+            0,
+            -10.918801598340751
+          ],
+          [
+            20.069999999999997,
+            0,
+            -11.629999999999999
+          ]
+        ],
+        "exposure": 1.05,
+        "collision": {
+          "tested": 1089,
+          "miss": 0,
+          "fixtureMargin": 3.266000000000002,
+          "originalLaneWidth": 5.1
+        },
+        "geometry": {
+          "retainedBays": 3,
+          "glassPocket": [
+            [
+              16.444,
+              1.109999988079071,
+              0.42500003814697296
+            ],
+            [
+              16.444,
+              2.210000011920929,
+              2.7549999618530276
+            ]
+          ],
+          "originalStreet": {
+            "x": 20,
+            "groundWidth": 15,
+            "zNear": 10,
+            "zFar": -40,
+            "pavingFar": -26,
+            "laneHalf": 2.55,
+            "fixtureHalf": 2.81,
+            "buildingCenters": [
+              -6.75,
+              6.75
+            ],
+            "gableWidth": 7.74,
+            "gableDepth": 6.44,
+            "minimumHeadroom": 2.44
+          },
+          "projectiveError": 4.440892098500626e-16,
+          "parallaxSpan": 1.086339807969742
+        },
+        "note": "One editable 3D shop interior through original glass. Baseline and build have the same lights, street run, exterior fixtures, canopy and masonry, with separate studio surface only. No native map or device frame-rate claim."
+      },
+      "frames": [
+        {
+          "t": 0,
+          "draws": 302,
+          "triangles": 291189,
+          "studioDraws": 0,
+          "studioTriangles": 0,
+          "totalDraws": 302,
+          "totalTriangles": 291189
+        },
+        {
+          "t": 0.041666666666666664,
+          "draws": 302,
+          "triangles": 291189,
+          "studioDraws": 0,
+          "studioTriangles": 0,
+          "totalDraws": 302,
+          "totalTriangles": 291189
+        },
+        {
+          "t": 0.08333333333333333,
+          "draws": 264,
+          "triangles": 285413,
+          "studioDraws": 0,
+          "studioTriangles": 0,
+          "totalDraws": 264,
+          "totalTriangles": 285413
+        },
+        {
+          "t": 0.125,
+          "draws": 260,
+          "triangles": 284373,
+          "studioDraws": 0,
+          "studioTriangles": 0,
+          "totalDraws": 260,
+          "totalTriangles": 284373
+        },
+        {
+          "t": 0.13,
+          "draws": 255,
+          "triangles": 284253,
+          "studioDraws": 0,
+          "studioTriangles": 0,
+          "totalDraws": 255,
+          "totalTriangles": 284253
+        },
+        {
+          "t": 0.16666666666666666,
+          "draws": 227,
+          "triangles": 239101,
+          "studioDraws": 0,
+          "studioTriangles": 0,
+          "totalDraws": 227,
+          "totalTriangles": 239101
+        },
+        {
+          "t": 0.20833333333333334,
+          "draws": 194,
+          "triangles": 215495,
+          "studioDraws": 0,
+          "studioTriangles": 0,
+          "totalDraws": 194,
+          "totalTriangles": 215495
+        },
+        {
+          "t": 0.245,
+          "draws": 177,
+          "triangles": 203232,
+          "studioDraws": 0,
+          "studioTriangles": 0,
+          "totalDraws": 177,
+          "totalTriangles": 203232
+        },
+        {
+          "t": 0.25,
+          "draws": 177,
+          "triangles": 203232,
+          "studioDraws": 0,
+          "studioTriangles": 0,
+          "totalDraws": 177,
+          "totalTriangles": 203232
+        },
+        {
+          "t": 0.2916666666666667,
+          "draws": 131,
+          "triangles": 184492,
+          "studioDraws": 0,
+          "studioTriangles": 0,
+          "totalDraws": 131,
+          "totalTriangles": 184492
+        },
+        {
+          "t": 0.3333333333333333,
+          "draws": 130,
+          "triangles": 174352,
+          "studioDraws": 0,
+          "studioTriangles": 0,
+          "totalDraws": 130,
+          "totalTriangles": 174352
+        },
+        {
+          "t": 0.375,
+          "draws": 127,
+          "triangles": 167132,
+          "studioDraws": 0,
+          "studioTriangles": 0,
+          "totalDraws": 127,
+          "totalTriangles": 167132
+        },
+        {
+          "t": 0.38,
+          "draws": 127,
+          "triangles": 167132,
+          "studioDraws": 0,
+          "studioTriangles": 0,
+          "totalDraws": 127,
+          "totalTriangles": 167132
+        },
+        {
+          "t": 0.4166666666666667,
+          "draws": 168,
+          "triangles": 190180,
+          "studioDraws": 0,
+          "studioTriangles": 0,
+          "totalDraws": 168,
+          "totalTriangles": 190180
+        },
+        {
+          "t": 0.4583333333333333,
+          "draws": 219,
+          "triangles": 240091,
+          "studioDraws": 0,
+          "studioTriangles": 0,
+          "totalDraws": 219,
+          "totalTriangles": 240091
+        },
+        {
+          "t": 0.5,
+          "draws": 213,
+          "triangles": 256725,
+          "studioDraws": 0,
+          "studioTriangles": 0,
+          "totalDraws": 213,
+          "totalTriangles": 256725
+        },
+        {
+          "t": 0.5416666666666666,
+          "draws": 203,
+          "triangles": 254569,
+          "studioDraws": 0,
+          "studioTriangles": 0,
+          "totalDraws": 203,
+          "totalTriangles": 254569
+        },
+        {
+          "t": 0.5833333333333334,
+          "draws": 203,
+          "triangles": 254569,
+          "studioDraws": 0,
+          "studioTriangles": 0,
+          "totalDraws": 203,
+          "totalTriangles": 254569
+        },
+        {
+          "t": 0.625,
+          "draws": 199,
+          "triangles": 252625,
+          "studioDraws": 0,
+          "studioTriangles": 0,
+          "totalDraws": 199,
+          "totalTriangles": 252625
+        },
+        {
+          "t": 0.6666666666666666,
+          "draws": 191,
+          "triangles": 241885,
+          "studioDraws": 0,
+          "studioTriangles": 0,
+          "totalDraws": 191,
+          "totalTriangles": 241885
+        },
+        {
+          "t": 0.7083333333333334,
+          "draws": 183,
+          "triangles": 228540,
+          "studioDraws": 0,
+          "studioTriangles": 0,
+          "totalDraws": 183,
+          "totalTriangles": 228540
+        },
+        {
+          "t": 0.75,
+          "draws": 178,
+          "triangles": 211962,
+          "studioDraws": 0,
+          "studioTriangles": 0,
+          "totalDraws": 178,
+          "totalTriangles": 211962
+        },
+        {
+          "t": 0.7916666666666666,
+          "draws": 176,
+          "triangles": 211370,
+          "studioDraws": 0,
+          "studioTriangles": 0,
+          "totalDraws": 176,
+          "totalTriangles": 211370
+        },
+        {
+          "t": 0.8333333333333334,
+          "draws": 176,
+          "triangles": 211370,
+          "studioDraws": 0,
+          "studioTriangles": 0,
+          "totalDraws": 176,
+          "totalTriangles": 211370
+        },
+        {
+          "t": 0.86,
+          "draws": 176,
+          "triangles": 211370,
+          "studioDraws": 0,
+          "studioTriangles": 0,
+          "totalDraws": 176,
+          "totalTriangles": 211370
+        },
+        {
+          "t": 0.875,
+          "draws": 175,
+          "triangles": 210890,
+          "studioDraws": 0,
+          "studioTriangles": 0,
+          "totalDraws": 175,
+          "totalTriangles": 210890
+        },
+        {
+          "t": 0.9166666666666666,
+          "draws": 174,
+          "triangles": 210802,
+          "studioDraws": 0,
+          "studioTriangles": 0,
+          "totalDraws": 174,
+          "totalTriangles": 210802
+        },
+        {
+          "t": 0.9583333333333334,
+          "draws": 173,
+          "triangles": 210362,
+          "studioDraws": 0,
+          "studioTriangles": 0,
+          "totalDraws": 173,
+          "totalTriangles": 210362
+        },
+        {
+          "t": 1,
+          "draws": 173,
+          "triangles": 210362,
+          "studioDraws": 0,
+          "studioTriangles": 0,
+          "totalDraws": 173,
+          "totalTriangles": 210362
+        }
+      ],
+      "keyframes": {
+        "approach": {
+          "t": 0.13,
+          "draws": 255,
+          "triangles": 284253,
+          "studioDraws": 0,
+          "studioTriangles": 0,
+          "totalDraws": 255,
+          "totalTriangles": 284253
+        },
+        "basin": {
+          "t": 0.245,
+          "draws": 177,
+          "triangles": 203232,
+          "studioDraws": 0,
+          "studioTriangles": 0,
+          "totalDraws": 177,
+          "totalTriangles": 203232
+        },
+        "departure": {
+          "t": 0.86,
+          "draws": 176,
+          "triangles": 211370,
+          "studioDraws": 0,
+          "studioTriangles": 0,
+          "totalDraws": 176,
+          "totalTriangles": 211370
+        }
+      },
+      "peakCalls": {
+        "t": 0,
+        "draws": 302,
+        "triangles": 291189,
+        "studioDraws": 0,
+        "studioTriangles": 0,
+        "totalDraws": 302,
+        "totalTriangles": 291189
+      },
+      "peakTris": {
+        "t": 0,
+        "draws": 302,
+        "triangles": 291189,
+        "studioDraws": 0,
+        "studioTriangles": 0,
+        "totalDraws": 302,
+        "totalTriangles": 291189
+      }
+    },
+    "yard": {
+      "proof": {
+        "pathM": 19.932641877223528,
+        "positions": [
+          [
+            20.03,
+            0,
+            8.26
+          ],
+          [
+            20.082001268334544,
+            0,
+            7.550033661597875
+          ],
+          [
+            20.13295785101505,
+            0,
+            6.839967986171223
+          ],
+          [
+            20.183937140787602,
+            0,
+            6.129906536795251
+          ],
+          [
+            20.23601103545594,
+            0,
+            5.419922553184721
+          ],
+          [
+            20.290362032720772,
+            0,
+            4.7101074047875775
+          ],
+          [
+            20.348633558876664,
+            0,
+            4.00059520987765
+          ],
+          [
+            20.42279408000181,
+            0,
+            3.2926676121224867
+          ],
+          [
+            20.508106449728032,
+            0,
+            2.5859186607539653
+          ],
+          [
+            20.585753666648802,
+            0,
+            1.8783082363310741
+          ],
+          [
+            20.637553781340074,
+            0,
+            1.1684200797889237
+          ],
+          [
+            20.652231198492093,
+            0,
+            0.45674097217133547
+          ],
+          [
+            20.633367313439322,
+            0,
+            -0.2548216699371911
+          ],
+          [
+            20.59214102396879,
+            0,
+            -0.9655014246941082
+          ],
+          [
+            20.539308019862467,
+            0,
+            -1.6754130502782583
+          ],
+          [
+            20.484177787292943,
+            0,
+            -2.3851099971955656
+          ],
+          [
+            20.434203465665693,
+            0,
+            -3.095290764537186
+          ],
+          [
+            20.394880114483193,
+            0,
+            -3.8059255743897076
+          ],
+          [
+            20.361700900007275,
+            0,
+            -4.517061846250193
+          ],
+          [
+            20.330165401866118,
+            0,
+            -5.2282160799758275
+          ],
+          [
+            20.299814629567017,
+            0,
+            -5.939535634287206
+          ],
+          [
+            20.27032855115801,
+            0,
+            -6.650781868232479
+          ],
+          [
+            20.241441177005218,
+            0,
+            -7.36216114668617
+          ],
+          [
+            20.21294867092011,
+            0,
+            -8.073443066517818
+          ],
+          [
+            20.184657330491305,
+            0,
+            -8.784784454738265
+          ],
+          [
+            20.156395195006226,
+            0,
+            -9.496116138729613
+          ],
+          [
+            20.127988510759305,
+            0,
+            -10.207457279476262
+          ],
+          [
+            20.099255676106722,
+            0,
+            -10.918801598340751
+          ],
+          [
+            20.069999999999997,
+            0,
+            -11.629999999999999
+          ]
+        ],
+        "exposure": 1.05,
+        "collision": {
+          "tested": 1089,
+          "miss": 0,
+          "fixtureMargin": 3.266000000000002,
+          "originalLaneWidth": 5.1
+        },
+        "geometry": {
+          "retainedBays": 3,
+          "glassPocket": [
+            [
+              16.444,
+              1.109999988079071,
+              0.42500003814697296
+            ],
+            [
+              16.444,
+              2.210000011920929,
+              2.7549999618530276
+            ]
+          ],
+          "originalStreet": {
+            "x": 20,
+            "groundWidth": 15,
+            "zNear": 10,
+            "zFar": -40,
+            "pavingFar": -26,
+            "laneHalf": 2.55,
+            "fixtureHalf": 2.81,
+            "buildingCenters": [
+              -6.75,
+              6.75
+            ],
+            "gableWidth": 7.74,
+            "gableDepth": 6.44,
+            "minimumHeadroom": 2.44
+          },
+          "projectiveError": 4.440892098500626e-16,
+          "parallaxSpan": 1.086339807969742
+        },
+        "note": "One editable 3D shop interior through original glass. Baseline and build have the same lights, street run, exterior fixtures, canopy and masonry, with separate studio surface only. No native map or device frame-rate claim."
+      },
+      "frames": [
+        {
+          "t": 0,
+          "draws": 301,
+          "triangles": 291167,
+          "studioDraws": 13,
+          "studioTriangles": 20412,
+          "totalDraws": 314,
+          "totalTriangles": 311579
+        },
+        {
+          "t": 0.041666666666666664,
+          "draws": 301,
+          "triangles": 291167,
+          "studioDraws": 13,
+          "studioTriangles": 20412,
+          "totalDraws": 314,
+          "totalTriangles": 311579
+        },
+        {
+          "t": 0.08333333333333333,
+          "draws": 263,
+          "triangles": 285391,
+          "studioDraws": 13,
+          "studioTriangles": 20412,
+          "totalDraws": 276,
+          "totalTriangles": 305803
+        },
+        {
+          "t": 0.125,
+          "draws": 259,
+          "triangles": 284351,
+          "studioDraws": 13,
+          "studioTriangles": 20412,
+          "totalDraws": 272,
+          "totalTriangles": 304763
+        },
+        {
+          "t": 0.13,
+          "draws": 254,
+          "triangles": 284231,
+          "studioDraws": 13,
+          "studioTriangles": 20412,
+          "totalDraws": 267,
+          "totalTriangles": 304643
+        },
+        {
+          "t": 0.16666666666666666,
+          "draws": 226,
+          "triangles": 239079,
+          "studioDraws": 14,
+          "studioTriangles": 20476,
+          "totalDraws": 240,
+          "totalTriangles": 259555
+        },
+        {
+          "t": 0.20833333333333334,
+          "draws": 193,
+          "triangles": 215473,
+          "studioDraws": 14,
+          "studioTriangles": 20476,
+          "totalDraws": 207,
+          "totalTriangles": 235949
+        },
+        {
+          "t": 0.245,
+          "draws": 176,
+          "triangles": 203210,
+          "studioDraws": 14,
+          "studioTriangles": 20476,
+          "totalDraws": 190,
+          "totalTriangles": 223686
+        },
+        {
+          "t": 0.25,
+          "draws": 176,
+          "triangles": 203210,
+          "studioDraws": 14,
+          "studioTriangles": 20476,
+          "totalDraws": 190,
+          "totalTriangles": 223686
+        },
+        {
+          "t": 0.2916666666666667,
+          "draws": 130,
+          "triangles": 184470,
+          "studioDraws": 14,
+          "studioTriangles": 20476,
+          "totalDraws": 144,
+          "totalTriangles": 204946
+        },
+        {
+          "t": 0.3333333333333333,
+          "draws": 129,
+          "triangles": 174330,
+          "studioDraws": 13,
+          "studioTriangles": 20404,
+          "totalDraws": 142,
+          "totalTriangles": 194734
+        },
+        {
+          "t": 0.375,
+          "draws": 126,
+          "triangles": 167110,
+          "studioDraws": 13,
+          "studioTriangles": 20404,
+          "totalDraws": 139,
+          "totalTriangles": 187514
+        },
+        {
+          "t": 0.38,
+          "draws": 126,
+          "triangles": 167110,
+          "studioDraws": 13,
+          "studioTriangles": 20404,
+          "totalDraws": 139,
+          "totalTriangles": 187514
+        },
+        {
+          "t": 0.4166666666666667,
+          "draws": 167,
+          "triangles": 190158,
+          "studioDraws": 13,
+          "studioTriangles": 20404,
+          "totalDraws": 180,
+          "totalTriangles": 210562
+        },
+        {
+          "t": 0.4583333333333333,
+          "draws": 218,
+          "triangles": 240079,
+          "studioDraws": 13,
+          "studioTriangles": 20404,
+          "totalDraws": 231,
+          "totalTriangles": 260483
+        },
+        {
+          "t": 0.5,
+          "draws": 212,
+          "triangles": 256713,
+          "studioDraws": 13,
+          "studioTriangles": 20404,
+          "totalDraws": 225,
+          "totalTriangles": 277117
+        },
+        {
+          "t": 0.5416666666666666,
+          "draws": 202,
+          "triangles": 254557,
+          "studioDraws": 13,
+          "studioTriangles": 20404,
+          "totalDraws": 215,
+          "totalTriangles": 274961
+        },
+        {
+          "t": 0.5833333333333334,
+          "draws": 202,
+          "triangles": 254557,
+          "studioDraws": 13,
+          "studioTriangles": 20404,
+          "totalDraws": 215,
+          "totalTriangles": 274961
+        },
+        {
+          "t": 0.625,
+          "draws": 198,
+          "triangles": 252613,
+          "studioDraws": 12,
+          "studioTriangles": 20356,
+          "totalDraws": 210,
+          "totalTriangles": 272969
+        },
+        {
+          "t": 0.6666666666666666,
+          "draws": 190,
+          "triangles": 241873,
+          "studioDraws": 11,
+          "studioTriangles": 20344,
+          "totalDraws": 201,
+          "totalTriangles": 262217
+        },
+        {
+          "t": 0.7083333333333334,
+          "draws": 182,
+          "triangles": 228528,
+          "studioDraws": 10,
+          "studioTriangles": 20280,
+          "totalDraws": 192,
+          "totalTriangles": 248808
+        },
+        {
+          "t": 0.75,
+          "draws": 177,
+          "triangles": 211950,
+          "studioDraws": 10,
+          "studioTriangles": 20280,
+          "totalDraws": 187,
+          "totalTriangles": 232230
+        },
+        {
+          "t": 0.7916666666666666,
+          "draws": 175,
+          "triangles": 211358,
+          "studioDraws": 9,
+          "studioTriangles": 17532,
+          "totalDraws": 184,
+          "totalTriangles": 228890
+        },
+        {
+          "t": 0.8333333333333334,
+          "draws": 175,
+          "triangles": 211358,
+          "studioDraws": 9,
+          "studioTriangles": 17532,
+          "totalDraws": 184,
+          "totalTriangles": 228890
+        },
+        {
+          "t": 0.86,
+          "draws": 175,
+          "triangles": 211358,
+          "studioDraws": 9,
+          "studioTriangles": 17532,
+          "totalDraws": 184,
+          "totalTriangles": 228890
+        },
+        {
+          "t": 0.875,
+          "draws": 174,
+          "triangles": 210878,
+          "studioDraws": 9,
+          "studioTriangles": 17532,
+          "totalDraws": 183,
+          "totalTriangles": 228410
+        },
+        {
+          "t": 0.9166666666666666,
+          "draws": 173,
+          "triangles": 210790,
+          "studioDraws": 9,
+          "studioTriangles": 17532,
+          "totalDraws": 182,
+          "totalTriangles": 228322
+        },
+        {
+          "t": 0.9583333333333334,
+          "draws": 172,
+          "triangles": 210350,
+          "studioDraws": 9,
+          "studioTriangles": 17532,
+          "totalDraws": 181,
+          "totalTriangles": 227882
+        },
+        {
+          "t": 1,
+          "draws": 172,
+          "triangles": 210350,
+          "studioDraws": 9,
+          "studioTriangles": 17532,
+          "totalDraws": 181,
+          "totalTriangles": 227882
+        }
+      ],
+      "keyframes": {
+        "approach": {
+          "t": 0.13,
+          "draws": 254,
+          "triangles": 284231,
+          "studioDraws": 13,
+          "studioTriangles": 20412,
+          "totalDraws": 267,
+          "totalTriangles": 304643
+        },
+        "basin": {
+          "t": 0.245,
+          "draws": 176,
+          "triangles": 203210,
+          "studioDraws": 14,
+          "studioTriangles": 20476,
+          "totalDraws": 190,
+          "totalTriangles": 223686
+        },
+        "departure": {
+          "t": 0.86,
+          "draws": 175,
+          "triangles": 211358,
+          "studioDraws": 9,
+          "studioTriangles": 17532,
+          "totalDraws": 184,
+          "totalTriangles": 228890
+        }
+      },
+      "peakCalls": {
+        "t": 0,
+        "draws": 301,
+        "triangles": 291167,
+        "studioDraws": 13,
+        "studioTriangles": 20412,
+        "totalDraws": 314,
+        "totalTriangles": 311579
+      },
+      "peakTris": {
+        "t": 0,
+        "draws": 301,
+        "triangles": 291167,
+        "studioDraws": 13,
+        "studioTriangles": 20412,
+        "totalDraws": 314,
+        "totalTriangles": 311579
+      }
+    }
+  },
+  "portrait": {
+    "original": {
+      "proof": {
+        "pathM": 19.932641877223528,
+        "positions": [
+          [
+            20.03,
+            0,
+            8.26
+          ],
+          [
+            20.082001268334544,
+            0,
+            7.550033661597875
+          ],
+          [
+            20.13295785101505,
+            0,
+            6.839967986171223
+          ],
+          [
+            20.183937140787602,
+            0,
+            6.129906536795251
+          ],
+          [
+            20.23601103545594,
+            0,
+            5.419922553184721
+          ],
+          [
+            20.290362032720772,
+            0,
+            4.7101074047875775
+          ],
+          [
+            20.348633558876664,
+            0,
+            4.00059520987765
+          ],
+          [
+            20.42279408000181,
+            0,
+            3.2926676121224867
+          ],
+          [
+            20.508106449728032,
+            0,
+            2.5859186607539653
+          ],
+          [
+            20.585753666648802,
+            0,
+            1.8783082363310741
+          ],
+          [
+            20.637553781340074,
+            0,
+            1.1684200797889237
+          ],
+          [
+            20.652231198492093,
+            0,
+            0.45674097217133547
+          ],
+          [
+            20.633367313439322,
+            0,
+            -0.2548216699371911
+          ],
+          [
+            20.59214102396879,
+            0,
+            -0.9655014246941082
+          ],
+          [
+            20.539308019862467,
+            0,
+            -1.6754130502782583
+          ],
+          [
+            20.484177787292943,
+            0,
+            -2.3851099971955656
+          ],
+          [
+            20.434203465665693,
+            0,
+            -3.095290764537186
+          ],
+          [
+            20.394880114483193,
+            0,
+            -3.8059255743897076
+          ],
+          [
+            20.361700900007275,
+            0,
+            -4.517061846250193
+          ],
+          [
+            20.330165401866118,
+            0,
+            -5.2282160799758275
+          ],
+          [
+            20.299814629567017,
+            0,
+            -5.939535634287206
+          ],
+          [
+            20.27032855115801,
+            0,
+            -6.650781868232479
+          ],
+          [
+            20.241441177005218,
+            0,
+            -7.36216114668617
+          ],
+          [
+            20.21294867092011,
+            0,
+            -8.073443066517818
+          ],
+          [
+            20.184657330491305,
+            0,
+            -8.784784454738265
+          ],
+          [
+            20.156395195006226,
+            0,
+            -9.496116138729613
+          ],
+          [
+            20.127988510759305,
+            0,
+            -10.207457279476262
+          ],
+          [
+            20.099255676106722,
+            0,
+            -10.918801598340751
+          ],
+          [
+            20.069999999999997,
+            0,
+            -11.629999999999999
+          ]
+        ],
+        "exposure": 1.05,
+        "collision": {
+          "tested": 1089,
+          "miss": 0,
+          "fixtureMargin": 3.266000000000002,
+          "originalLaneWidth": 5.1
+        },
+        "geometry": {
+          "retainedBays": 3,
+          "glassPocket": [
+            [
+              16.444,
+              1.109999988079071,
+              0.42500003814697296
+            ],
+            [
+              16.444,
+              2.210000011920929,
+              2.7549999618530276
+            ]
+          ],
+          "originalStreet": {
+            "x": 20,
+            "groundWidth": 15,
+            "zNear": 10,
+            "zFar": -40,
+            "pavingFar": -26,
+            "laneHalf": 2.55,
+            "fixtureHalf": 2.81,
+            "buildingCenters": [
+              -6.75,
+              6.75
+            ],
+            "gableWidth": 7.74,
+            "gableDepth": 6.44,
+            "minimumHeadroom": 2.44
+          },
+          "projectiveError": 4.440892098500626e-16,
+          "parallaxSpan": 1.086339807969742
+        },
+        "note": "One editable 3D shop interior through original glass. Baseline and build have the same lights, street run, exterior fixtures, canopy and masonry, with separate studio surface only. No native map or device frame-rate claim."
+      },
+      "frames": [
+        {
+          "t": 0,
+          "draws": 263,
+          "triangles": 285325,
+          "studioDraws": 0,
+          "studioTriangles": 0,
+          "totalDraws": 263,
+          "totalTriangles": 285325
+        },
+        {
+          "t": 0.041666666666666664,
+          "draws": 261,
+          "triangles": 284797,
+          "studioDraws": 0,
+          "studioTriangles": 0,
+          "totalDraws": 261,
+          "totalTriangles": 284797
+        },
+        {
+          "t": 0.08333333333333333,
+          "draws": 249,
+          "triangles": 272433,
+          "studioDraws": 0,
+          "studioTriangles": 0,
+          "totalDraws": 249,
+          "totalTriangles": 272433
+        },
+        {
+          "t": 0.125,
+          "draws": 202,
+          "triangles": 216623,
+          "studioDraws": 0,
+          "studioTriangles": 0,
+          "totalDraws": 202,
+          "totalTriangles": 216623
+        },
+        {
+          "t": 0.13,
+          "draws": 183,
+          "triangles": 209706,
+          "studioDraws": 0,
+          "studioTriangles": 0,
+          "totalDraws": 183,
+          "totalTriangles": 209706
+        },
+        {
+          "t": 0.16666666666666666,
+          "draws": 132,
+          "triangles": 184580,
+          "studioDraws": 0,
+          "studioTriangles": 0,
+          "totalDraws": 132,
+          "totalTriangles": 184580
+        },
+        {
+          "t": 0.20833333333333334,
+          "draws": 130,
+          "triangles": 183968,
+          "studioDraws": 0,
+          "studioTriangles": 0,
+          "totalDraws": 130,
+          "totalTriangles": 183968
+        },
+        {
+          "t": 0.245,
+          "draws": 126,
+          "triangles": 166980,
+          "studioDraws": 0,
+          "studioTriangles": 0,
+          "totalDraws": 126,
+          "totalTriangles": 166980
+        },
+        {
+          "t": 0.25,
+          "draws": 126,
+          "triangles": 166980,
+          "studioDraws": 0,
+          "studioTriangles": 0,
+          "totalDraws": 126,
+          "totalTriangles": 166980
+        },
+        {
+          "t": 0.2916666666666667,
+          "draws": 126,
+          "triangles": 166980,
+          "studioDraws": 0,
+          "studioTriangles": 0,
+          "totalDraws": 126,
+          "totalTriangles": 166980
+        },
+        {
+          "t": 0.3333333333333333,
+          "draws": 126,
+          "triangles": 166980,
+          "studioDraws": 0,
+          "studioTriangles": 0,
+          "totalDraws": 126,
+          "totalTriangles": 166980
+        },
+        {
+          "t": 0.375,
+          "draws": 127,
+          "triangles": 167420,
+          "studioDraws": 0,
+          "studioTriangles": 0,
+          "totalDraws": 127,
+          "totalTriangles": 167420
+        },
+        {
+          "t": 0.38,
+          "draws": 127,
+          "triangles": 167420,
+          "studioDraws": 0,
+          "studioTriangles": 0,
+          "totalDraws": 127,
+          "totalTriangles": 167420
+        },
+        {
+          "t": 0.4166666666666667,
+          "draws": 128,
+          "triangles": 173782,
+          "studioDraws": 0,
+          "studioTriangles": 0,
+          "totalDraws": 128,
+          "totalTriangles": 173782
+        },
+        {
+          "t": 0.4583333333333333,
+          "draws": 165,
+          "triangles": 189487,
+          "studioDraws": 0,
+          "studioTriangles": 0,
+          "totalDraws": 165,
+          "totalTriangles": 189487
+        },
+        {
+          "t": 0.5,
+          "draws": 191,
+          "triangles": 242909,
+          "studioDraws": 0,
+          "studioTriangles": 0,
+          "totalDraws": 191,
+          "totalTriangles": 242909
+        },
+        {
+          "t": 0.5416666666666666,
+          "draws": 193,
+          "triangles": 243701,
+          "studioDraws": 0,
+          "studioTriangles": 0,
+          "totalDraws": 193,
+          "totalTriangles": 243701
+        },
+        {
+          "t": 0.5833333333333334,
+          "draws": 189,
+          "triangles": 241927,
+          "studioDraws": 0,
+          "studioTriangles": 0,
+          "totalDraws": 189,
+          "totalTriangles": 241927
+        },
+        {
+          "t": 0.625,
+          "draws": 186,
+          "triangles": 236347,
+          "studioDraws": 0,
+          "studioTriangles": 0,
+          "totalDraws": 186,
+          "totalTriangles": 236347
+        },
+        {
+          "t": 0.6666666666666666,
+          "draws": 181,
+          "triangles": 230009,
+          "studioDraws": 0,
+          "studioTriangles": 0,
+          "totalDraws": 181,
+          "totalTriangles": 230009
+        },
+        {
+          "t": 0.7083333333333334,
+          "draws": 178,
+          "triangles": 222630,
+          "studioDraws": 0,
+          "studioTriangles": 0,
+          "totalDraws": 178,
+          "totalTriangles": 222630
+        },
+        {
+          "t": 0.75,
+          "draws": 174,
+          "triangles": 210842,
+          "studioDraws": 0,
+          "studioTriangles": 0,
+          "totalDraws": 174,
+          "totalTriangles": 210842
+        },
+        {
+          "t": 0.7916666666666666,
+          "draws": 174,
+          "triangles": 210842,
+          "studioDraws": 0,
+          "studioTriangles": 0,
+          "totalDraws": 174,
+          "totalTriangles": 210842
+        },
+        {
+          "t": 0.8333333333333334,
+          "draws": 172,
+          "triangles": 210818,
+          "studioDraws": 0,
+          "studioTriangles": 0,
+          "totalDraws": 172,
+          "totalTriangles": 210818
+        },
+        {
+          "t": 0.86,
+          "draws": 169,
+          "triangles": 210410,
+          "studioDraws": 0,
+          "studioTriangles": 0,
+          "totalDraws": 169,
+          "totalTriangles": 210410
+        },
+        {
+          "t": 0.875,
+          "draws": 168,
+          "triangles": 210258,
+          "studioDraws": 0,
+          "studioTriangles": 0,
+          "totalDraws": 168,
+          "totalTriangles": 210258
+        },
+        {
+          "t": 0.9166666666666666,
+          "draws": 163,
+          "triangles": 199590,
+          "studioDraws": 0,
+          "studioTriangles": 0,
+          "totalDraws": 163,
+          "totalTriangles": 199590
+        },
+        {
+          "t": 0.9583333333333334,
+          "draws": 160,
+          "triangles": 197972,
+          "studioDraws": 0,
+          "studioTriangles": 0,
+          "totalDraws": 160,
+          "totalTriangles": 197972
+        },
+        {
+          "t": 1,
+          "draws": 157,
+          "triangles": 196684,
+          "studioDraws": 0,
+          "studioTriangles": 0,
+          "totalDraws": 157,
+          "totalTriangles": 196684
+        }
+      ],
+      "keyframes": {
+        "approach": {
+          "t": 0.13,
+          "draws": 183,
+          "triangles": 209706,
+          "studioDraws": 0,
+          "studioTriangles": 0,
+          "totalDraws": 183,
+          "totalTriangles": 209706
+        },
+        "basin": {
+          "t": 0.245,
+          "draws": 126,
+          "triangles": 166980,
+          "studioDraws": 0,
+          "studioTriangles": 0,
+          "totalDraws": 126,
+          "totalTriangles": 166980
+        },
+        "departure": {
+          "t": 0.86,
+          "draws": 169,
+          "triangles": 210410,
+          "studioDraws": 0,
+          "studioTriangles": 0,
+          "totalDraws": 169,
+          "totalTriangles": 210410
+        }
+      },
+      "peakCalls": {
+        "t": 0,
+        "draws": 263,
+        "triangles": 285325,
+        "studioDraws": 0,
+        "studioTriangles": 0,
+        "totalDraws": 263,
+        "totalTriangles": 285325
+      },
+      "peakTris": {
+        "t": 0,
+        "draws": 263,
+        "triangles": 285325,
+        "studioDraws": 0,
+        "studioTriangles": 0,
+        "totalDraws": 263,
+        "totalTriangles": 285325
+      }
+    },
+    "yard": {
+      "proof": {
+        "pathM": 19.932641877223528,
+        "positions": [
+          [
+            20.03,
+            0,
+            8.26
+          ],
+          [
+            20.082001268334544,
+            0,
+            7.550033661597875
+          ],
+          [
+            20.13295785101505,
+            0,
+            6.839967986171223
+          ],
+          [
+            20.183937140787602,
+            0,
+            6.129906536795251
+          ],
+          [
+            20.23601103545594,
+            0,
+            5.419922553184721
+          ],
+          [
+            20.290362032720772,
+            0,
+            4.7101074047875775
+          ],
+          [
+            20.348633558876664,
+            0,
+            4.00059520987765
+          ],
+          [
+            20.42279408000181,
+            0,
+            3.2926676121224867
+          ],
+          [
+            20.508106449728032,
+            0,
+            2.5859186607539653
+          ],
+          [
+            20.585753666648802,
+            0,
+            1.8783082363310741
+          ],
+          [
+            20.637553781340074,
+            0,
+            1.1684200797889237
+          ],
+          [
+            20.652231198492093,
+            0,
+            0.45674097217133547
+          ],
+          [
+            20.633367313439322,
+            0,
+            -0.2548216699371911
+          ],
+          [
+            20.59214102396879,
+            0,
+            -0.9655014246941082
+          ],
+          [
+            20.539308019862467,
+            0,
+            -1.6754130502782583
+          ],
+          [
+            20.484177787292943,
+            0,
+            -2.3851099971955656
+          ],
+          [
+            20.434203465665693,
+            0,
+            -3.095290764537186
+          ],
+          [
+            20.394880114483193,
+            0,
+            -3.8059255743897076
+          ],
+          [
+            20.361700900007275,
+            0,
+            -4.517061846250193
+          ],
+          [
+            20.330165401866118,
+            0,
+            -5.2282160799758275
+          ],
+          [
+            20.299814629567017,
+            0,
+            -5.939535634287206
+          ],
+          [
+            20.27032855115801,
+            0,
+            -6.650781868232479
+          ],
+          [
+            20.241441177005218,
+            0,
+            -7.36216114668617
+          ],
+          [
+            20.21294867092011,
+            0,
+            -8.073443066517818
+          ],
+          [
+            20.184657330491305,
+            0,
+            -8.784784454738265
+          ],
+          [
+            20.156395195006226,
+            0,
+            -9.496116138729613
+          ],
+          [
+            20.127988510759305,
+            0,
+            -10.207457279476262
+          ],
+          [
+            20.099255676106722,
+            0,
+            -10.918801598340751
+          ],
+          [
+            20.069999999999997,
+            0,
+            -11.629999999999999
+          ]
+        ],
+        "exposure": 1.05,
+        "collision": {
+          "tested": 1089,
+          "miss": 0,
+          "fixtureMargin": 3.266000000000002,
+          "originalLaneWidth": 5.1
+        },
+        "geometry": {
+          "retainedBays": 3,
+          "glassPocket": [
+            [
+              16.444,
+              1.109999988079071,
+              0.42500003814697296
+            ],
+            [
+              16.444,
+              2.210000011920929,
+              2.7549999618530276
+            ]
+          ],
+          "originalStreet": {
+            "x": 20,
+            "groundWidth": 15,
+            "zNear": 10,
+            "zFar": -40,
+            "pavingFar": -26,
+            "laneHalf": 2.55,
+            "fixtureHalf": 2.81,
+            "buildingCenters": [
+              -6.75,
+              6.75
+            ],
+            "gableWidth": 7.74,
+            "gableDepth": 6.44,
+            "minimumHeadroom": 2.44
+          },
+          "projectiveError": 4.440892098500626e-16,
+          "parallaxSpan": 1.086339807969742
+        },
+        "note": "One editable 3D shop interior through original glass. Baseline and build have the same lights, street run, exterior fixtures, canopy and masonry, with separate studio surface only. No native map or device frame-rate claim."
+      },
+      "frames": [
+        {
+          "t": 0,
+          "draws": 262,
+          "triangles": 285303,
+          "studioDraws": 13,
+          "studioTriangles": 20412,
+          "totalDraws": 275,
+          "totalTriangles": 305715
+        },
+        {
+          "t": 0.041666666666666664,
+          "draws": 260,
+          "triangles": 284775,
+          "studioDraws": 13,
+          "studioTriangles": 20412,
+          "totalDraws": 273,
+          "totalTriangles": 305187
+        },
+        {
+          "t": 0.08333333333333333,
+          "draws": 248,
+          "triangles": 272411,
+          "studioDraws": 13,
+          "studioTriangles": 20412,
+          "totalDraws": 261,
+          "totalTriangles": 292823
+        },
+        {
+          "t": 0.125,
+          "draws": 201,
+          "triangles": 216601,
+          "studioDraws": 13,
+          "studioTriangles": 20412,
+          "totalDraws": 214,
+          "totalTriangles": 237013
+        },
+        {
+          "t": 0.13,
+          "draws": 182,
+          "triangles": 209684,
+          "studioDraws": 13,
+          "studioTriangles": 20412,
+          "totalDraws": 195,
+          "totalTriangles": 230096
+        },
+        {
+          "t": 0.16666666666666666,
+          "draws": 131,
+          "triangles": 184558,
+          "studioDraws": 14,
+          "studioTriangles": 20476,
+          "totalDraws": 145,
+          "totalTriangles": 205034
+        },
+        {
+          "t": 0.20833333333333334,
+          "draws": 129,
+          "triangles": 183946,
+          "studioDraws": 14,
+          "studioTriangles": 20476,
+          "totalDraws": 143,
+          "totalTriangles": 204422
+        },
+        {
+          "t": 0.245,
+          "draws": 125,
+          "triangles": 166958,
+          "studioDraws": 14,
+          "studioTriangles": 20476,
+          "totalDraws": 139,
+          "totalTriangles": 187434
+        },
+        {
+          "t": 0.25,
+          "draws": 125,
+          "triangles": 166958,
+          "studioDraws": 14,
+          "studioTriangles": 20476,
+          "totalDraws": 139,
+          "totalTriangles": 187434
+        },
+        {
+          "t": 0.2916666666666667,
+          "draws": 125,
+          "triangles": 166958,
+          "studioDraws": 14,
+          "studioTriangles": 20476,
+          "totalDraws": 139,
+          "totalTriangles": 187434
+        },
+        {
+          "t": 0.3333333333333333,
+          "draws": 125,
+          "triangles": 166958,
+          "studioDraws": 13,
+          "studioTriangles": 20404,
+          "totalDraws": 138,
+          "totalTriangles": 187362
+        },
+        {
+          "t": 0.375,
+          "draws": 126,
+          "triangles": 167398,
+          "studioDraws": 13,
+          "studioTriangles": 20404,
+          "totalDraws": 139,
+          "totalTriangles": 187802
+        },
+        {
+          "t": 0.38,
+          "draws": 126,
+          "triangles": 167398,
+          "studioDraws": 13,
+          "studioTriangles": 20404,
+          "totalDraws": 139,
+          "totalTriangles": 187802
+        },
+        {
+          "t": 0.4166666666666667,
+          "draws": 127,
+          "triangles": 173760,
+          "studioDraws": 13,
+          "studioTriangles": 20404,
+          "totalDraws": 140,
+          "totalTriangles": 194164
+        },
+        {
+          "t": 0.4583333333333333,
+          "draws": 164,
+          "triangles": 189475,
+          "studioDraws": 13,
+          "studioTriangles": 20404,
+          "totalDraws": 177,
+          "totalTriangles": 209879
+        },
+        {
+          "t": 0.5,
+          "draws": 190,
+          "triangles": 242897,
+          "studioDraws": 13,
+          "studioTriangles": 20404,
+          "totalDraws": 203,
+          "totalTriangles": 263301
+        },
+        {
+          "t": 0.5416666666666666,
+          "draws": 192,
+          "triangles": 243689,
+          "studioDraws": 13,
+          "studioTriangles": 20404,
+          "totalDraws": 205,
+          "totalTriangles": 264093
+        },
+        {
+          "t": 0.5833333333333334,
+          "draws": 188,
+          "triangles": 241915,
+          "studioDraws": 13,
+          "studioTriangles": 20404,
+          "totalDraws": 201,
+          "totalTriangles": 262319
+        },
+        {
+          "t": 0.625,
+          "draws": 185,
+          "triangles": 236335,
+          "studioDraws": 12,
+          "studioTriangles": 20356,
+          "totalDraws": 197,
+          "totalTriangles": 256691
+        },
+        {
+          "t": 0.6666666666666666,
+          "draws": 180,
+          "triangles": 229997,
+          "studioDraws": 11,
+          "studioTriangles": 20344,
+          "totalDraws": 191,
+          "totalTriangles": 250341
+        },
+        {
+          "t": 0.7083333333333334,
+          "draws": 177,
+          "triangles": 222618,
+          "studioDraws": 10,
+          "studioTriangles": 20280,
+          "totalDraws": 187,
+          "totalTriangles": 242898
+        },
+        {
+          "t": 0.75,
+          "draws": 173,
+          "triangles": 210830,
+          "studioDraws": 10,
+          "studioTriangles": 20280,
+          "totalDraws": 183,
+          "totalTriangles": 231110
+        },
+        {
+          "t": 0.7916666666666666,
+          "draws": 173,
+          "triangles": 210830,
+          "studioDraws": 9,
+          "studioTriangles": 17532,
+          "totalDraws": 182,
+          "totalTriangles": 228362
+        },
+        {
+          "t": 0.8333333333333334,
+          "draws": 171,
+          "triangles": 210806,
+          "studioDraws": 9,
+          "studioTriangles": 17532,
+          "totalDraws": 180,
+          "totalTriangles": 228338
+        },
+        {
+          "t": 0.86,
+          "draws": 168,
+          "triangles": 210398,
+          "studioDraws": 9,
+          "studioTriangles": 17532,
+          "totalDraws": 177,
+          "totalTriangles": 227930
+        },
+        {
+          "t": 0.875,
+          "draws": 167,
+          "triangles": 210246,
+          "studioDraws": 9,
+          "studioTriangles": 17532,
+          "totalDraws": 176,
+          "totalTriangles": 227778
+        },
+        {
+          "t": 0.9166666666666666,
+          "draws": 162,
+          "triangles": 199578,
+          "studioDraws": 9,
+          "studioTriangles": 17532,
+          "totalDraws": 171,
+          "totalTriangles": 217110
+        },
+        {
+          "t": 0.9583333333333334,
+          "draws": 159,
+          "triangles": 197960,
+          "studioDraws": 9,
+          "studioTriangles": 17532,
+          "totalDraws": 168,
+          "totalTriangles": 215492
+        },
+        {
+          "t": 1,
+          "draws": 156,
+          "triangles": 196672,
+          "studioDraws": 9,
+          "studioTriangles": 17532,
+          "totalDraws": 165,
+          "totalTriangles": 214204
+        }
+      ],
+      "keyframes": {
+        "approach": {
+          "t": 0.13,
+          "draws": 182,
+          "triangles": 209684,
+          "studioDraws": 13,
+          "studioTriangles": 20412,
+          "totalDraws": 195,
+          "totalTriangles": 230096
+        },
+        "basin": {
+          "t": 0.245,
+          "draws": 125,
+          "triangles": 166958,
+          "studioDraws": 14,
+          "studioTriangles": 20476,
+          "totalDraws": 139,
+          "totalTriangles": 187434
+        },
+        "departure": {
+          "t": 0.86,
+          "draws": 168,
+          "triangles": 210398,
+          "studioDraws": 9,
+          "studioTriangles": 17532,
+          "totalDraws": 177,
+          "totalTriangles": 227930
+        }
+      },
+      "peakCalls": {
+        "t": 0,
+        "draws": 262,
+        "triangles": 285303,
+        "studioDraws": 13,
+        "studioTriangles": 20412,
+        "totalDraws": 275,
+        "totalTriangles": 305715
+      },
+      "peakTris": {
+        "t": 0,
+        "draws": 262,
+        "triangles": 285303,
+        "studioDraws": 13,
+        "studioTriangles": 20412,
+        "totalDraws": 275,
+        "totalTriangles": 305715
+      }
+    }
+  }
+}
