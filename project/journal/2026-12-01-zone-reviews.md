@@ -353,3 +353,8 @@ whether fast media works: the pool does (one command, no stalls,
 crashes retried), but 36-42 min is not the 15-min target while fast
 pump is off in every room. Codex scored Mossgate R2 7.27; the Opus
 draft is still playing.
+
+Mossgate's Opus draft came in at 6.95 against Codex's 7.27, the
+closest pair yet. Opus fell into the level 18-20 Long Stair from the
+well-house at level 1, twice, and needed a debug HP floor to beat
+Old Hush; the merger is told to check the first.
