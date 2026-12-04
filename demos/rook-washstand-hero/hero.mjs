@@ -49,12 +49,13 @@ class Kit{
 }
 // One continuous turned shaft, not stacked cubes. Tread is at y=.00.
 function leg(kit,x,serial){
- const n=44, ring=[[.00,.238,.311],[.03,.242,.313],[.062,.226,.297],[.081,.212,.276],
- [.121,.167,.210],[.148,.156,.192],[.191,.143,.176],[.280,.133,.167],
- [.345,.144,.178],[.392,.165,.194],[.428,.184,.216],[.448,.214,.244],[.47,.223,.256]];
+ const n=48, ring=[[.00,.215,.287],[.012,.228,.298],[.037,.228,.303],[.047,.214,.284],
+ [.073,.202,.273],[.088,.206,.275],[.103,.193,.252],[.125,.174,.227],[.155,.151,.204],
+ [.178,.148,.197],[.209,.141,.188],[.277,.145,.196],[.338,.160,.210],
+ [.373,.171,.220],[.395,.183,.232],[.413,.192,.248],[.426,.214,.263],[.456,.213,.264],[.47,.220,.270]];
  const ps=[],ix=[];
  for(let j=0;j<ring.length;j++)for(let i=0;i<=n;i++){
-  const a=2*Math.PI*i/n,[y,w,d]=ring[j],f=.008*Math.sin(12*a+serial*1.15)+.0025*Math.cos(23*a+j*.60);
+  const a=2*Math.PI*i/n,[y,w,d]=ring[j],f=.008*Math.sin(12*a+serial*1.15)*T.MathUtils.smoothstep(y,.10,.20)*(1-T.MathUtils.smoothstep(y,.32,.44))+.0017*Math.cos(23*a+j*.36);
   const [u,v]=R(w+f,d+f,a,.74);
   ps.push(x+u,y,v);
   if(j&&i){const k=j*(n+1)+i,a=k-n-2,b=a+1,c=k-1;ix.push(a,c,b,b,c,k);}
@@ -76,7 +77,7 @@ function washBowl(kit){
   const cornerChip=Math.pow(Math.max(0,Math.cos(a*3.0+.45)),34.)*.011*Math.exp(-((j-8.25)**2)/9);
   const noisy=.0049*Math.sin(a*9+1.2)+.003*Math.cos(a*21-.4);
   const [x,z]=R(w-(cornerChip+noisy)*Math.min(1,w*10),d-(cornerChip*.82-noisy)*Math.min(1,d*12),a);
-  const undulate=(.0024*Math.sin(a*13)+.0016*Math.cos(a*27))*Math.min(1,w*12);
+  const undulate=(.0016*Math.sin(a*13)+.0011*Math.cos(a*27))*Math.min(1,w*12);
   pos.push(x,y+undulate+(j>=13?-.009*x:0),z);
   if(j&&i){const k=j*(n+1)+i,a=k-n-2,b=a+1,c=k-1;
    indices.push([a,c,b,b,c,k]);}
@@ -142,6 +143,11 @@ export function buildHero(){
  }
  // Back plate makes the public fitting look like one wall-mounted system.
  k.slab(-.126,1.043,-.460,.801,.636,.070,palette.foot,209);
+ // Sandstone tails key under the archived sill. No fixtures move.
+ for(const x of [-.393,.218]){
+   k.slab(x,.810,-.542,.128,.155,.151,palette.foot,x<0?23:67);
+   k.slab(x,.739,-.541,.092,.017,.155,I,x<0?47:72);
+ }
  k.slab(-.126,.847,-.418,.721,.042,.046,H,34);
  for(const x of [-.464,.211])for(const y of [.834,1.386]){
   k.cylinder(x,y,-.414,.025,.020,I,8,'z');
@@ -149,6 +155,12 @@ export function buildHero(){
  }
  for(const [x,y] of [[-.39,.727],[.39,.727]]){
   k.cylinder(x,y,.374,.0094,.01,H,12,'z');
+ }
+ // An old crack was pinned using forged butterfly staples sunk across the visible apron.
+ for(const [x,y,z,a] of [[-.407,.723,.356,.27],[-.432,.692,.335,.40]]){
+  const g=new T.BoxGeometry(.058,.009,.006).rotateZ(a).translate(x,y,z);
+  k.add(g,I);
+  for(const dx of [-.023,.023])k.cylinder(x+dx,y+a*dx,z+.003,.006,.004,H,8,'z');
  }
  const plaqueX=-.175;
  const rounded=new T.Shape().moveTo(-.325,-.109).lineTo(.325,-.109).quadraticCurveTo(.35,-.109,.35,-.08).lineTo(.35,.156)

@@ -10,7 +10,10 @@ subprocess.run([sys.executable,str(p/'../rook-after-rain/prepare.py')],check=Tru
 ctx=(p/'../rook-after-rain/context.generated.mjs').read_text()
 a="from './study.generated.mjs'"
 assert ctx.count(a)==1,a
-(p/'baseline.generated.mjs').write_text(ctx.replace(a,a))
+window_marker="if(Math.abs(x)<5.5)tile(detail,rook?amber:brass"
+assert ctx.count(window_marker)==1
+ctx=ctx.replace(window_marker, "if(Math.abs(x)<5.5&&!(rook&&(x===-2.20||x===-4.23)&&new URLSearchParams(location.search).get('context')!=='legacy'))tile(detail,rook?amber:brass")
+(p/'baseline.generated.mjs').write_text(ctx)
 s=(p/'../rook-after-rain/study.generated.mjs').read_text()
 def patch(a,b):
     global s

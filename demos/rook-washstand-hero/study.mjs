@@ -3,12 +3,14 @@ import {basin,tap} from '../rook-washstand/kit.mjs';
 import {washWater} from '../rook-washstand/water.mjs';
 import {buildHero,waterY,mouth,impact,drain} from './hero.mjs';
 import {flow} from './flow.mjs';
+import {setCourt} from './court.mjs';
 export function assembleStudy({scene,camera,paved,layers,blocked,dress,r,curve,opt}){
  const yard=opt.get('take')==='hero';
  const V=(...v)=>new T.Vector3(...v),target=V(-3.26,1.01,-4.96),datum=V(-3.26,.056,-4.99);
  const control=new T.Group();control.add(basin(),tap());
  const o=yard?buildHero():control,fx=yard?flow():washWater();
  o.position.copy(datum);fx.root.position.copy(datum);
+ const court=setCourt({scene,datum,opt,hero:yard});
  scene.add(o,fx.root);scene.updateMatrixWorld(true);
  const bounds=new T.Box3().setFromObject(o,true);
  if(bounds.min.z< -5.64||bounds.max.z> -4.35||bounds.min.x<-4.28||bounds.max.x>-2.24)throw Error('Washstand out of original placement envelope: '+JSON.stringify([bounds.min,bounds.max]));
@@ -38,7 +40,7 @@ export function assembleStudy({scene,camera,paved,layers,blocked,dress,r,curve,o
  fx.setTime(.45);
  const focus=V(-3.26,1.045,-4.94);
  const proof={case:yard?'hero':'original',draft:true,placement:datum.toArray(),
-  bounds:[bounds.min.toArray(),bounds.max.toArray()],excludedFixtures:exclusions.length,footSamples:roots,flowPhases:pulses,maximumSplashRadiusM:yard?maxSplash:null,
+  court,bounds:[bounds.min.toArray(),bounds.max.toArray()],excludedFixtures:exclusions.length,footSamples:roots,flowPhases:pulses,maximumSplashRadiusM:yard?maxSplash:null,
   fluid:yard?{waterY,mouth,impact,drain,mouthToWaterM:mouth[1]-waterY}:null,routeMin,artSource:'d6bc4facdc0a3dec64236a002dbafbdde5aeaf64',streetSource:'ec595165edeef9ccf84dd9a84cfdcb751241f56b'};
  return {proof,checkRoute:verify,setTime:t=>fx.setTime(t),lookAt(p,a,u){
    const linger=T.MathUtils.smoothstep(u,.055,.29)*(1-T.MathUtils.smoothstep(u,.57,.87));

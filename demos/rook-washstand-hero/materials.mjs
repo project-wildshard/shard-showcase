@@ -20,7 +20,7 @@ export function finish(kind){
  const metal=kind==='bronze'||kind==='iron';
  const m=new T.MeshStandardMaterial({name:kind,roughness:stone?.86:metal?.53:.38,
    metalness:stone?0:metal?.72:.11,side:T.FrontSide});
- m.customProgramCacheKey=()=>`rookhero-m5-${kind}`;
+ m.customProgramCacheKey=()=>`rookhero-m6-${kind}`;
  m.onBeforeCompile=s=>{
   s.vertexShader='varying vec3 vRookAsset;\n'+s.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\nvRookAsset=position;');
   s.fragmentShader=noise+s.fragmentShader;
@@ -35,17 +35,21 @@ export function finish(kind){
    float damp=0.,surfaceHeight=0.;
    ${stone?`
     float cutBed=(p.y+cloud*.115+p.x*.048)*13.+rough*.32;
+    float chisel=(1.-smoothstep(.13,.30,abs(fract(p.x*38.+p.y*8.+cloud*.92)-.48)))*smoothstep(.34,.68,cut)*detail;
+    float overflow=exp(-pow((p.x+.445+.39*(.73-p.y)+(cloud-.5)*.095)/.107,2.))*smoothstep(.23,.40,p.z);
+    float calc=smoothstep(.34,.59,overflow)*smoothstep(.48,.75,rough);
     float fossils=smoothstep(.54,.78,rookNoise(p*vec3(49.,26.,51.)));
     float faceBand=1.-smoothstep(.06,.23,abs(fract(cutBed)-.51));
     float run=exp(-pow((p.x-.08+cloud*.06)*6.2,2.));
     damp=${bowl?`(1.-smoothstep(.693,.784,p.y+(rough-.5)*.024))*(.73+.27*cloud)+.25*run`:`run*smoothstep(.50,.78,p.y)*smoothstep(.232,.382,p.z)*(.16+.39*cloud)+${base?'.24*(1.-smoothstep(.03,.28,p.y))':'.0'}`};
-    damp=clamp(damp,0.,1.);
+    damp=clamp(damp+overflow*.52*(1.-smoothstep(.70,.79,p.y)),0.,1.);
     vec3 tone=mix(vec3(.193,.176,.143),vec3(.398,.366,.295),.59*cloud+.41*rough);
     tone=mix(tone,vec3(.243,.213,.163),fossils*.24);
-    tone*=.94+.13*rough-.059*faceBand-.19*pore;
+    tone*=.91+.12*rough-.059*faceBand-.19*pore-.17*chisel;
+    tone=mix(tone,vec3(.423,.392,.309),calc*.40);
     tone=mix(tone,tone*vec3(.50,.53,.46),damp);
     diffuseColor.rgb=tone*vec3(${base?'.69,.70,.67':'1.,1.,1.'});
-    surfaceHeight=(rough*.00065+pore*-.00045+cut*.00019*detail+faceBand*-.00045)*(1.-.37*damp);
+    surfaceHeight=(rough*.00065+pore*-.00045+cut*.00019*detail+faceBand*-.00045-chisel*.0008+calc*.0009)*(1.-.37*damp);
    `:`
     float oxidation=smoothstep(.37,.77,cloud*.70+rough*.30);
     float scrape=smoothstep(.67,.92,cut)*detail;
