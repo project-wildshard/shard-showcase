@@ -67,8 +67,10 @@ const standalone = (text, name, from = null) => {
   for (const [slug, names, label] of ROOMS) {
     if (slug === room) continue
     for (const n of names) {
-      t = t.replace(new RegExp(`${n}'s`, 'gu'), `${label}'s`)
-      t = t.replace(new RegExp(`\\b${n}\\b`, 'gu'), label)
+      // a two-word name may be wrapped across a line ("Pine\n  Hollow")
+      const p = n.split(' ').join('\\s+')
+      t = t.replace(new RegExp(`${p}'s`, 'gu'), `${label}'s`)
+      t = t.replace(new RegExp(`\\b${p}\\b`, 'gu'), label)
     }
   }
   // "the the Western room" after an article in the source

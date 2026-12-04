@@ -1,6 +1,6 @@
 ---
 name: remaster-room
-description: Remaster one clean room's graphics to a top-tier look by building from docs/graphics/HOW-TO-GRAPHICS-BIBLE.md, the one graphics document - proven three.js techniques with code, values, costs and traps, and a one-page process. Use for "remaster <room>", "max the graphics of <room>", "make <room> look AAA", "PS5 graphics for <room>", or a question about which graphics techniques work. Not for an engine zone or a mockup match (look-loop), or a HUD reskin.
+description: Remaster one clean room's graphics to a top-tier look by building from docs/graphics/HOW-TO-GRAPHICS-BIBLE.md, the one graphics document - proven three.js techniques with code, values, costs and traps, and the process. Use for "remaster <room>", "max the graphics of <room>", "make <room> look AAA", "PS5 graphics for <room>", or a question about which graphics techniques work. Not for an engine zone or a mockup match (look-loop), or a HUD reskin.
 ---
 
 # Remaster a clean room
@@ -23,14 +23,22 @@ build nothing. One room at a time.
 1. The room's starting note,
    [docs/graphics/room/rooms/](../../../docs/graphics/room/rooms/)`<room>.md`.
 2. The bible's top screen: the ten laws, how to read it, the index.
-3. The bible's §11, running a remaster (one page).
-4. Before building an area: that area's section, whole. Then write
-   the read receipt at the top of the room's `docs/LOOK.md` (entry,
-   API, starting values). No receipt, no build.
+   The bible is longer than one `Read`: find sections with
+   `grep -n '^## \|^### '` and read by offset; cite § numbers.
+3. The bible's §11, running a remaster: the staffing, the spikes, the
+   critic, the target loop (§11.9) and the Codex worker (§11.10).
+4. Before an area's first commit: that area's section, whole. Then add
+   one line per technique to the read receipt at the top of
+   the room's `docs/LOOK.md` (`§2.8 | API | starting values`). No receipt, no
+   build. Every look commit names its entry: `look(§6.11): …`, or
+   `look(no entry): …`.
 5. A note in `docs/graphics/reference/` when an entry's *Source* line
    sends you there.
 
-A lane brief carries its area's section pasted in, not a link.
+A lane brief names its entries by § and heading and pastes only the
+laws and those entries' *Values* and *Trap* lines, never a whole
+section. Engine lanes that change what is drawn, culled or seen
+through the lens get their entries too (§11.3).
 
 ## The room's copy
 
