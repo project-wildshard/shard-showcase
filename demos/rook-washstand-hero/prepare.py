@@ -95,6 +95,18 @@ ctx=ctx.replace(tradeWindow,"""if(trade&&x===tradeX){
    const counter=buildTradeWindow();counter.position.x=x;g.add(counter);continue;
   }
   """+tradeWindow)
+ctx="import {fittedFascia} from './fascia.mjs';\n"+ctx
+header="const fasciaY=rook?3.85:3.79;"
+oldboard="tile(detail,rook?antique:ink,0,fasciaY,.144,5.92,1.16,.090);"
+assert ctx.count(header)==ctx.count(oldboard)==1
+ctx=ctx.replace(header,header+"\n const smallFascia=rook&&new URLSearchParams(location.search).get('sign')==='handpainted';")
+ctx=ctx.replace(oldboard,"if(!smallFascia)"+oldboard)
+sign_start="label(rook?'TINKER ROOK':'OUTFITTER',"
+assert ctx.count(sign_start)==1
+ctx=ctx.replace(sign_start,"if(smallFascia){const p=fittedFascia();p.position.set(.35,fasciaY,.223);g.add(p);}\n else "+sign_start)
+light="const p=new T.PointLight('#ffad65',5.7,3.6,2);"
+assert ctx.count(light)==1
+ctx=ctx.replace(light,"const p=new T.PointLight('#ffad65',smallFascia?3.30:5.7,3.6,2);")
 (p/'baseline.generated.mjs').write_text(ctx)
 s=(p/'../rook-after-rain/study.generated.mjs').read_text()
 def patch(a,b):

@@ -97,3 +97,14 @@ exposure, camera, adjacent panes and the route stay fixed. An open serving
 recess replaces one of the four decorative panes; it does not add gameplay.
 Remove the option or use `&recess=legacy` to recover the old window.
 No borrowed assets or baked textures are required for this module.
+
+### K12: a smaller hand-painted shop sign
+
+Add `&sign=handpainted` to the full K11 daylight URL. The large fascia is
+replaced by three fitted painted boards, a hook-and-feather trade mark and
+plank-mounted rivets. The visible face is roughly 3.54 × 0.76 m rather than
+5.92 × 1.16 m. The three existing sign-wash fixtures above it have lower
+intensity in this case, so the warm workshop opening and washstand hold
+attention. Their positions, street and workshop lighting, camera and route
+are unchanged. The switch is visual only. Omit it or use `&sign=legacy` to
+recover the K11 sign and its lamp setting. No external fonts or graphics.

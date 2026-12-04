@@ -87,7 +87,7 @@ export function buildTradeWindow(){
    mat.onBeforeCompile=shader=>{
     shader.vertexShader='varying vec3 vTradeLocal;\n'+shader.vertexShader
      .replace('#include <begin_vertex>','#include <begin_vertex>\nvTradeLocal=position;');
-    const base=`vec3 p=vTradeLocal; 
+    const base=`vec3 p=vTradeLocal;
      float fade=1.-smoothstep(.008,.026,max(length(dFdx(p)),length(dFdy(p))));
      float w=sin(p.y*39.2+1.9*sin(p.x*12.1+p.z*18.3))*.5+.5;
      float pock=sin(p.x*41.+2.7*sin(p.z*41.+p.y*21.))*cos(p.y*34.1+sin(p.z*22.7));
