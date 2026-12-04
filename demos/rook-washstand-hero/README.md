@@ -202,3 +202,9 @@ public release. In dusk and rain the daylight flag has no effect.
 per Chrome layout, 847 checks in each, and the four pixel-exact
 default renders. The lighting and contact shader changes add no draw
 calls or triangles in those samples.
+
+### Working textile recess (K19, opt-in)
+
+Add `outfit=cloth` to the K18 daylight query. The western faux pane gives way to a closed-back stock recess: woven runner on a round rail, irregular knotted fringe, five rolled bolts, and a half-unfurled remnant. Pattern and folds are procedural Three.js geometry and vertex colors; no image textures or borrowed assets. All cloth, frame and shelf parameters live in `cloth-stores.mjs`. `prepare.py` cuts the render shell; `court.mjs` omits the redundant pane only in this mode. The original exterior collision, 18.073 m route and washstand fixtures stay in place. This is a recessed serving/display window, not a new walkable room.
+
+`cloth-proof.json` records the identical walking route and clearance checks, the one-pane visual removal and desktop/portrait draw-count samples, plus pixel-matched frames with the option off. The portrait capture is software Chrome, not a performance measurement on an iPhone. This is not a catalogue qualification or a deployment.

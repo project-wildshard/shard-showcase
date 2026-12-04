@@ -149,6 +149,20 @@ ctx="import {dressedLime} from './dressed-lime.mjs';\n"+ctx
 old="const upperRender=upperFrame?rookRender('#706351','#9a8e78','frame-upper'):upper;"
 assert ctx.count(old)==1
 ctx=ctx.replace(old,"const upperRender=upperFrame?(new URLSearchParams(location.search).get('plaster')==='lime'?dressedLime():rookRender('#706351','#9a8e78','frame-upper')):upper;")
+ctx="import {buildClothStores,storesOpening} from './cloth-stores.mjs';\n"+ctx
+f=" if(washArch)g.add(buildWashArch());"
+assert ctx.count(f)==1
+ctx=ctx.replace(f,f+"\n const stores=washArch&&new URLSearchParams(location.search).get('outfit')==='cloth';\n if(stores)g.add(buildClothStores());")
+f="   for(const [x0,x1,lo,hi] of bands)"
+assert ctx.count(f)==1
+ctx=ctx.replace(f,"""   if(stores){
+    const q=storesOpening;
+    bands.splice(0,1,[-7.5,q.left,y0,y1],[q.left,q.right,y0,q.low],[q.left,q.right,q.high,y1],[q.right,tx0,y0,y1]);
+   }
+"""+f)
+f="  if(washArch&&x===-2.20)continue;"
+assert ctx.count(f)==1
+ctx=ctx.replace(f,f+"\n  if(stores&&x===storesOpening.x)continue;")
 (p/'baseline.generated.mjs').write_text(ctx)
 s=(p/'../rook-after-rain/study.generated.mjs').read_text()
 def patch(a,b):
