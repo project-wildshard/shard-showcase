@@ -60,4 +60,8 @@ prose, short tool calls, errors, lane results).
   staffing is his rule plus up to two Fable look lanes (§11.3).
 
 Neither room's look has Jake's own verdict yet; the reviews and
-critics quoted in the bible are agents.
+critics quoted in the bible are agents. Pine Hollow's round-2 zone
+review landed later the same day (`5454287`, `docs/REVIEW-R2.md`):
+overall 5.40 → 6.42, graphics 5.8 → 6.83 (G1 form 7, G3 light 7, G4
+composition 6, G6 effects 6: "models break it", "foliage-cam and pale
+slabs", "fixed sun, murk").
