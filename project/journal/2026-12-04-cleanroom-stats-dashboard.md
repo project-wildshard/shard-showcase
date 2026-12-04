@@ -18,7 +18,12 @@
 - The dashboard is a new artifact from the Data type, since the 12-01
   one belongs to an account Claude Code here can't reach. Its page
   source is kept beside the scripts (cleanroom-dashboard.html), so
-  the next refresh only re-uploads two CSVs. It shows a 24h / 48h /
-  7 day / all-time toggle on the totals, a rooms × hours heatmap of
-  the last 48 hours, stacked per-hour bars over the whole saga, and
-  the running Fable burn with a dashed line at each $600 week.
+  the next refresh only re-uploads two CSVs.
+- The first cut led with the last 24/48 hours (a window toggle, a
+  48-hour heatmap). Jake: *"the artifact must be for the last 3 weeks
+  all the total work on the 9 cleanrooms ... not for 24/48 hours of
+  work"*. The "24–48hr" was about refreshing the numbers, not the
+  window. Now it shows the whole saga: all-time totals, a room-by-day
+  heatmap of agent hours, spend per room against its code, stacked
+  bars for every hour, and the running Fable burn with a dashed line
+  at each $600 week.

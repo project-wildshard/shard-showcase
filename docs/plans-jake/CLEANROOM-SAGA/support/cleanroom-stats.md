@@ -8,8 +8,9 @@
 > mini and paste the tables in.
 > The Clean Room Stats dashboard
 > (https://claude.ai/artifact/4Q2cgSZtvm8uLR9BrNDkrt, private to
-> Jake) shows these numbers by the hour: the last 24 h, 48 h and 7
-> days next to all time. Its data is two CSVs,
+> Jake) shows the whole saga, all nine rooms: totals, a room-by-day
+> heatmap, spend per room, every hour, and the Fable burn. Its data
+> is two CSVs,
 > `python3 -I cleanroom-stats.py --csv` (one row per room) and
 > `python3 -I cleanroom-hourly.py` (one row per room per hour), and
 > its page is [cleanroom-dashboard.html](cleanroom-dashboard.html).
