@@ -1,7 +1,8 @@
 {
  "G1": {
   "best": [
-   "Cratefall R3"
+   "Cratefall R3",
+   "Mossgate R2"
   ],
   "max": 8,
   "nobody": false,
@@ -12,6 +13,8 @@
   "best": [
    "Brasscap R2",
    "Cratefall R3",
+   "Mossgate R2",
+   "Pine Hollow R2 (clean room)",
    "Driftwood (engine)"
   ],
   "max": 7,
@@ -33,7 +36,9 @@
   "best": [
    "Brasscap R2",
    "Cratefall R3",
+   "Mossgate R2",
    "Nalati (clean room)",
+   "Pine Hollow R2 (clean room)",
    "Sky Reach",
    "Driftwood (engine)"
   ],
@@ -46,7 +51,9 @@
   "best": [
    "Brasscap R2",
    "Driftwood (clean room)",
+   "Mossgate R2",
    "Nine Dragon (clean room)",
+   "Pine Hollow R2 (clean room)",
    "Signal Dunes"
   ],
   "max": 8,
@@ -58,6 +65,7 @@
   "best": [
    "Cratefall R3",
    "Driftwood (clean room)",
+   "Mossgate R2",
    "Nine Dragon (clean room)"
   ],
   "max": 7,
@@ -69,6 +77,7 @@
   "best": [
    "Brasscap R2",
    "Cratefall R3",
+   "Mossgate R2",
    "Nine Dragon (clean room)"
   ],
   "max": 7,
@@ -81,8 +90,10 @@
    "Brasscap R2",
    "Cratefall R3",
    "Driftwood (clean room)",
+   "Mossgate R2",
    "Nalati (clean room)",
    "Nine Dragon (clean room)",
+   "Pine Hollow R2 (clean room)",
    "Signal Dunes",
    "Sky Reach"
   ],
@@ -107,6 +118,7 @@
   "best": [
    "Brasscap R2",
    "Cratefall R3",
+   "Mossgate R2",
    "Nalati (clean room)",
    "Nine Dragon (clean room)",
    "Signal Dunes"
@@ -128,7 +140,8 @@
  },
  "W6": {
   "best": [
-   "Cratefall R3"
+   "Cratefall R3",
+   "Mossgate R2"
   ],
   "max": 8,
   "nobody": false,
@@ -138,6 +151,7 @@
  "W7": {
   "best": [
    "Brasscap R2",
+   "Mossgate R2",
    "Nine Dragon (clean room)",
    "Sky Reach",
    "Driftwood (engine)"
@@ -149,23 +163,18 @@
  },
  "W8": {
   "best": [
-   "Brasscap R2",
-   "Cratefall R3",
-   "Nalati (clean room)",
-   "Signal Dunes",
-   "Driftwood (engine)"
+   "Pine Hollow R2 (clean room)"
   ],
-  "max": 7,
+  "max": 8,
   "nobody": false,
   "outside": "",
   "engine": ""
  },
  "W9": {
   "best": [
-   "Brasscap R2",
-   "Cratefall R3"
+   "Mossgate R2"
   ],
-  "max": 7,
+  "max": 8,
   "nobody": false,
   "outside": "",
   "engine": ""
@@ -184,7 +193,8 @@
  "W11": {
   "best": [
    "Brasscap R2",
-   "Cratefall R3"
+   "Cratefall R3",
+   "Pine Hollow R2 (clean room)"
   ],
   "max": 8,
   "nobody": false,
@@ -196,6 +206,7 @@
    "Brasscap R2",
    "Cratefall R3",
    "Driftwood (clean room)",
+   "Mossgate R2",
    "Nalati (clean room)",
    "Nine Dragon (clean room)",
    "Signal Dunes",
@@ -209,7 +220,9 @@
  },
  "M1": {
   "best": [
-   "Cratefall R3"
+   "Cratefall R3",
+   "Mossgate R2",
+   "Pine Hollow R2 (clean room)"
   ],
   "max": 7,
   "nobody": false,
@@ -220,8 +233,9 @@
   "best": [
    "Brasscap R2",
    "Cratefall R3",
-   "Mossgate",
-   "Nine Dragon (clean room)"
+   "Mossgate R2",
+   "Nine Dragon (clean room)",
+   "Pine Hollow R2 (clean room)"
   ],
   "max": 7,
   "nobody": false,
@@ -232,7 +246,9 @@
   "best": [
    "Brasscap R2",
    "Cratefall R3",
+   "Mossgate R2",
    "Nalati (clean room)",
+   "Pine Hollow R2 (clean room)",
    "Signal Dunes",
    "Sky Reach"
   ],
@@ -252,6 +268,8 @@
  },
  "M5": {
   "best": [
+   "Mossgate R2",
+   "Pine Hollow R2 (clean room)",
    "Signal Dunes"
   ],
   "max": 7,
@@ -263,7 +281,7 @@
   "best": [
    "Brasscap R2",
    "Cratefall R3",
-   "Mossgate",
+   "Mossgate R2",
    "Signal Dunes"
   ],
   "max": 7,
@@ -282,24 +300,18 @@
  },
  "M8": {
   "best": [
-   "Brasscap R2",
-   "Cratefall R3",
-   "Mossgate",
-   "Nalati (clean room)",
-   "Nine Dragon (clean room)",
-   "Sky Reach"
+   "Mossgate R2"
   ],
-  "max": 7,
+  "max": 8,
   "nobody": false,
   "outside": "",
   "engine": "a movement kit (sprint, jump, roll, climb, mounts) with one tuned feel."
  },
  "M9": {
   "best": [
-   "Brasscap R2",
-   "Cratefall R3"
+   "Pine Hollow R2 (clean room)"
   ],
-  "max": 7,
+  "max": 8,
   "nobody": false,
   "outside": "",
   "engine": "the D35 camera rig: over the shoulder, first person on aim, and a spring arm with collision."
@@ -307,8 +319,9 @@
  "M10": {
   "best": [
    "Cratefall R3",
-   "Mossgate",
-   "Nalati (clean room)"
+   "Mossgate R2",
+   "Nalati (clean room)",
+   "Pine Hollow R2 (clean room)"
   ],
   "max": 8,
   "nobody": false,
@@ -317,7 +330,8 @@
  },
  "M11": {
   "best": [
-   "Cratefall R3"
+   "Cratefall R3",
+   "Mossgate R2"
   ],
   "max": 8,
   "nobody": false,
@@ -328,8 +342,10 @@
   "best": [
    "Brasscap R2",
    "Cratefall R3",
+   "Mossgate R2",
    "Nalati (clean room)",
    "Nine Dragon (clean room)",
+   "Pine Hollow R2 (clean room)",
    "Driftwood (engine)"
   ],
   "max": 7,
@@ -340,7 +356,8 @@
  "A1": {
   "best": [
    "Brasscap R2",
-   "Cratefall R3"
+   "Cratefall R3",
+   "Mossgate R2"
   ],
   "max": 7,
   "nobody": false,
@@ -350,6 +367,7 @@
  "A2": {
   "best": [
    "Cratefall R3",
+   "Mossgate R2",
    "Nine Dragon (clean room)"
   ],
   "max": 7,
@@ -361,6 +379,7 @@
   "best": [
    "Brasscap R2",
    "Driftwood (clean room)",
+   "Mossgate R2",
    "Nine Dragon (clean room)"
   ],
   "max": 7,
@@ -370,7 +389,8 @@
  },
  "A4": {
   "best": [
-   "Cratefall R3"
+   "Cratefall R3",
+   "Mossgate R2"
   ],
   "max": 8,
   "nobody": false,
@@ -382,6 +402,7 @@
    "Brasscap R2",
    "Cratefall R3",
    "Driftwood (clean room)",
+   "Mossgate R2",
    "Nalati (clean room)"
   ],
   "max": 7,
@@ -403,7 +424,8 @@
  "A7": {
   "best": [
    "Brasscap R2",
-   "Cratefall R3"
+   "Cratefall R3",
+   "Pine Hollow R2 (clean room)"
   ],
   "max": 6,
   "nobody": true,
@@ -412,12 +434,9 @@
  },
  "A8": {
   "best": [
-   "Cratefall R3",
-   "Driftwood (clean room)",
-   "Mossgate",
-   "Sky Reach"
+   "Mossgate R2"
   ],
-  "max": 7,
+  "max": 8,
   "nobody": false,
   "outside": "",
   "engine": ""
@@ -427,6 +446,7 @@
    "Brasscap R2",
    "Cratefall R3",
    "Driftwood (clean room)",
+   "Mossgate R2",
    "Nalati (clean room)",
    "Signal Dunes",
    "Sky Reach"
@@ -438,7 +458,8 @@
  },
  "U2": {
   "best": [
-   "Cratefall R3"
+   "Cratefall R3",
+   "Mossgate R2"
   ],
   "max": 8,
   "nobody": false,
@@ -447,7 +468,8 @@
  },
  "U3": {
   "best": [
-   "Cratefall R3"
+   "Cratefall R3",
+   "Mossgate R2"
   ],
   "max": 6,
   "nobody": true,
@@ -472,27 +494,18 @@
  },
  "U6": {
   "best": [
-   "Brasscap R2",
-   "Cratefall R3",
-   "Driftwood (clean room)",
-   "Nine Dragon (clean room)",
-   "Signal Dunes",
-   "Driftwood (engine)"
+   "Mossgate R2"
   ],
-  "max": 7,
+  "max": 8,
   "nobody": false,
   "outside": "",
   "engine": "the minimap."
  },
  "U7": {
   "best": [
-   "Brasscap R2",
-   "Cratefall R3",
-   "Signal Dunes",
-   "Sky Reach",
-   "Driftwood (engine)"
+   "Mossgate R2"
   ],
-  "max": 7,
+  "max": 8,
   "nobody": false,
   "outside": "",
   "engine": "the zone and world map."
@@ -501,9 +514,9 @@
   "best": [
    "Brasscap R2",
    "Cratefall R3",
-   "Mossgate",
+   "Mossgate R2",
    "Nine Dragon (clean room)",
-   "Pine Hollow (clean room)",
+   "Pine Hollow R2 (clean room)",
    "Sky Reach"
   ],
   "max": 7,
@@ -515,9 +528,10 @@
   "best": [
    "Brasscap R2",
    "Driftwood (clean room)",
+   "Mossgate R2",
    "Nalati (clean room)",
    "Nine Dragon (clean room)",
-   "Pine Hollow (clean room)",
+   "Pine Hollow R2 (clean room)",
    "Signal Dunes",
    "Sky Reach"
   ],
@@ -529,7 +543,8 @@
  "U10": {
   "best": [
    "Brasscap R2",
-   "Cratefall R3"
+   "Cratefall R3",
+   "Mossgate R2"
   ],
   "max": 7,
   "nobody": false,
@@ -548,27 +563,20 @@
  },
  "P1": {
   "best": [
-   "Brasscap R2",
-   "Cratefall R3",
-   "Driftwood (clean room)"
+   "Mossgate R2"
   ],
-  "max": 7,
+  "max": 8,
   "nobody": false,
   "outside": "",
   "engine": ""
  },
  "P2": {
   "best": [
-   "Brasscap R2",
-   "Cratefall R3",
-   "Driftwood (clean room)",
-   "Nalati (clean room)",
-   "Signal Dunes",
-   "Sky Reach"
+   "Mossgate R2"
   ],
-  "max": 6,
-  "nobody": true,
-  "outside": "Jake's slop rule (WC D39, D40): *\"things that don't sit right,\nno composition, style drift\"*, and no *\"placeholder shit\"*: no size\nstencils, grid floors, plain blocks or a course still labelled \"TEST\"\n(KS 19ab). One style from the wide shot to the close-up: a first-person\nweapon, a talk-camera face and a rock face up close are made to the\nsame bar as the hero shot.",
+  "max": 7,
+  "nobody": false,
+  "outside": "",
   "engine": ""
  },
  "P3": {
@@ -582,7 +590,8 @@
  },
  "P4": {
   "best": [
-   "Cratefall R3"
+   "Cratefall R3",
+   "Mossgate R2"
   ],
   "max": 6,
   "nobody": true,

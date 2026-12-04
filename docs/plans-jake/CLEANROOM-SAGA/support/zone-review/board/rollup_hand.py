@@ -1,11 +1,11 @@
 TAKES = {
-    'pine-hollow': '''**The clean room wins overall, 5.40 to 4.59, but this is the closest
-pair on craft.** The engine zone's lead is in the made things: its elk,
-its NPCs (Brandt, Hale), its dressed cabins and its loader all beat the
-clean room, whose weakest category is animation (4.25). The clean room
-wins on being a game: a quest chain that plays, polish, and the HUD.
-For the round-1 brief, Pine Hollow's clean room should borrow its own
-engine zone's NPC and creature bar, not only other rooms'.''',
+    'pine-hollow': '''**The clean room wins overall, 6.42 to 4.59, now by the widest margin
+of the four pairs.** After its V2 build (round 2) the clean room leads
+on 47 criteria, with banded levels, a camera that goes to the sights,
+and happenings with heralds and fail branches. The engine zone keeps
+one row: its NPC models (A6), Brandt and Hale, beat the clean room's
+look-alike humans. The clean room's weak spots are still animation
+(5.9) and polish (5.5).''',
     'driftwood': '''**The clean room wins overall, 5.80 to 5.24, and the engine
 zone wins the most criteria of any pair (13).** The engine zone's three
 hand-made puzzles, sea-glass trail and Sea Chart make its non-combat
@@ -30,29 +30,35 @@ HUD is quieter (U3). The clean room's brief should borrow that light.''',
 }
 
 CAT_NOTES = {
-    'G': '''Graphics is the strongest category: every clean room is at 5.7 or
-more, and Cratefall R3 (7.2) and Brasscap R2 (7.0) clear 7. Cratefall
-alone has the best look (G1, 8). Composition from the road (G4) is now
-the weak row: no zone reaches 7 (best 6), because both remastered rooms
-put the camera inside the scenery and show seams up close.''',
-    'W': '''Content is plentiful: Cratefall R3 and Brasscap R2 (both 7.4)
-and Nalati (7.1) clear 7. The two remastered rooms are the first to
-reach 7 on density (W9); paths and edges (W10) still top out at 6.''',
-    'M': '''Only Cratefall R3 clears 7 (7.2); Brasscap R2 is next (6.8).
-Fair fights (M7) and feeling alive (M1) each reach 7 only in Cratefall
-R3; elsewhere camps still pull many attackers and most rooms have no
-chat or other adventurers.''',
-    'A': '''No zone reaches 7; Cratefall R3 is closest at 6.8, then
-Brasscap R2 at 6.6. Enemy models are the strong row (A4, Cratefall 8).
-NPC animation is the weakest row in the rubric (A7: best 6), and Pine
-Hollow's clean room is the low point (4.2).''',
-    'U': '''Cratefall R3 is the first clean room to clear 7 (7.1);
-Brasscap R2 follows at 6.7 and the rest sit under 6. Two rows still pull
-rooms down: loading screens (U2: five clean rooms have none) and a HUD
-that is never quiet (U3: best 6, Cratefall only).''',
-    'P': '''No zone reaches 7; Cratefall R3 leads at 6.5. Physics and camera
-collision (P4) are the common fault, slop up close (P2) now tops out at
-6, and frame rate (P6) waits on a real phone.''',
+    'G': '''Graphics is the strongest category: every clean room is at 6.0 or
+more, and Mossgate R2 and Cratefall R3 (both 7.2) and Brasscap R2 (7.0)
+clear 7. Mossgate and Cratefall share the best look (G1, 8).
+Composition from the road (G4) is still the weak row: no zone reaches
+7 (best 6), because the rebuilt rooms put the camera inside the
+scenery and show seams up close.''',
+    'W': '''Content is plentiful: Cratefall R3 and Brasscap R2 (7.4), Mossgate R2
+(7.3), Nalati (7.1) and Pine Hollow R2 (7.0) clear 7. Density (W9)
+reaches 8 in Mossgate; built well (W10: paths, edges, snags) still
+tops out under 7, and both new round-2 reviews name a traversal trap.''',
+    'M': '''Mossgate R2 (7.3) and Cratefall R3 (7.2) clear 7; Pine Hollow R2
+(6.9) and Brasscap R2 (6.8) are close. Feeling alive (M1) now reaches 7
+in Cratefall, Mossgate and Pine Hollow. Fair fights (M7) reach 7 only
+in Cratefall R3: both new round-2 reviews put packs past the
+two-attacker rule at the top of their gaps.''',
+    'A': '''No zone reaches 7; Mossgate R2 is closest at 6.9, then Cratefall R3 at
+6.8. Enemy models (A4) reach 8 in Cratefall and Mossgate, and Mossgate
+alone reaches 8 on mounts and creatures (A8). NPC animation (A7) is
+still the weakest row in the rubric (best 6). Pine Hollow's clean room
+rose from 4.2 to 5.9 but its look-alike humans stay the low point.''',
+    'U': '''Mossgate R2 and Cratefall R3 clear 7 (7.1); Brasscap R2 follows at
+6.7, Pine Hollow R2 at 6.4, and the rest sit under 6. Mossgate alone
+reaches 8 on the minimap and the maps (U6, U7). Loading screens (U2)
+reach 8 only in Cratefall and Mossgate, and a HUD that is never quiet
+(U3: best 6) still pulls every room down.''',
+    'P': '''No zone reaches 7; Mossgate R2 leads at 6.7, then Cratefall R3 at 6.5.
+Mossgate is the first room at 7 or more on no placeholder (P1, 8) and
+no slop (P2, 7). Physics and camera collision (P4, best 6) are the
+common fault, and frame rate (P6) waits on a real phone.''',
 }
 
 OUTSIDE = {

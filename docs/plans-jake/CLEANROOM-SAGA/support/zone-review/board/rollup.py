@@ -71,13 +71,13 @@ HEAD = '> Written by: Claude\n\n'
 pairs_dir = ZR / 'pairs'
 pairs_dir.mkdir(exist_ok=True)
 for slug in ['pine-hollow', 'driftwood', 'nalati', 'nine-dragon']:
-    cr, ws = Z['cleanroom-' + slug], Z['wildshard-' + slug]
+    cr, ws = _latest['cleanroom-' + slug], _latest['wildshard-' + slug]
     cc, wc = cat_scores(cr), cat_scores(ws)
     n = NAME[slug]
     lines = [f'# {n}: engine zone against clean room', '', HEAD.rstrip(), '',
              f'ZR6 of the [zone review plan](../../../2026-11-30-opus-zone-review-PLAN.md).',
              f'Both sides from their merged reviews: the clean room at `{cr["sha"][:7]}`',
-             f'([review](../cleanroom-{slug}/REVIEW.md)), the engine zone at `{ws["sha"][:7]}`',
+             f'([review](../{cr["folder"]}/REVIEW.md)), the engine zone at `{ws["sha"][:7]}`',
              f'([review](../wildshard-{slug}/REVIEW.md)). A lead is a gap of 1 or more.',
              '', TAKES[slug].strip(), '',
              '## By category', '',

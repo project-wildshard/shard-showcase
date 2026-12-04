@@ -6,10 +6,10 @@ ZR7 of the [zone review
 plan](../../2026-11-30-opus-zone-review-PLAN.md): for each of the 56
 criteria, the zone that does it best and why, from the newest merged
 review of each of the 13 zones (rebuilt by ZR14; superseded rounds left
-out: cleanroom-brasscap, cleanroom-cratefall, cleanroom-cratefall-r2).
-The briefs borrow from here. Borrow the shape and the amount, never the
-content: a room takes how Cratefall paces its happenings, not its supply
-drop.
+out: cleanroom-brasscap, cleanroom-cratefall, cleanroom-cratefall-r2,
+cleanroom-mossgate, cleanroom-pine-hollow). The briefs borrow from here.
+Borrow the shape and the amount, never the content: a room takes how
+Cratefall paces its happenings, not its supply drop.
 
 - **Best** is the highest merged score across all 13 zones; ties are
   listed, and the "why" quotes the merged review of the first one or two
@@ -24,15 +24,15 @@ drop.
 
 | Zone                        |  All |    G |    W |    M |    A |    U |    P |
 |-----------------------------|-----:|-----:|-----:|-----:|-----:|-----:|-----:|
+| Mossgate R2                 | 7.07 |  7.2 |  7.3 |  7.2 |  6.9 |  7.1 |  6.7 |
 | Cratefall R3                | 7.02 |  7.2 |  7.4 |  7.2 |  6.8 |  7.1 |  6.5 |
 | Brasscap R2                 | 6.82 |  7.0 |  7.4 |  6.8 |  6.6 |  6.7 |  6.3 |
+| Pine Hollow R2 (clean room) | 6.42 |  6.8 |  7.0 |  6.9 |  5.9 |  6.4 |  5.5 |
 | Nalati (clean room)         | 6.16 |  6.3 |  7.1 |  6.4 |  5.9 |  4.9 |  6.3 |
 | Nine Dragon (clean room)    | 6.14 |  6.5 |  6.9 |  6.2 |  6.0 |  5.7 |  5.5 |
 | Signal Dunes                | 5.94 |  6.0 |  6.9 |  6.2 |  5.5 |  5.5 |  5.5 |
 | Sky Reach                   | 5.84 |  6.3 |  6.5 |  5.5 |  5.9 |  5.5 |  5.3 |
 | Driftwood (clean room)      | 5.80 |  6.7 |  6.2 |  5.4 |  6.2 |  4.9 |  5.3 |
-| Mossgate                    | 5.76 |  5.7 |  6.2 |  6.3 |  6.1 |  5.1 |  5.2 |
-| Pine Hollow (clean room)    | 5.40 |  5.8 |  6.1 |  5.4 |  4.2 |  5.5 |  5.3 |
 | Driftwood (engine)          | 5.24 |  6.3 |  5.5 |  4.6 |  5.4 |  5.3 |  4.3 |
 | Nalati (engine)             | 4.88 |  5.7 |  5.6 |  4.2 |  5.4 |  4.6 |  3.8 |
 | Pine Hollow (engine)        | 4.59 |  5.5 |  4.8 |  4.2 |  4.7 |  4.8 |  3.5 |
@@ -44,16 +44,22 @@ one is level with it, to spread the borrowing.
 
 ## G Graphics
 
-Graphics is the strongest category: every clean room is at 5.7 or
-more, and Cratefall R3 (7.2) and Brasscap R2 (7.0) clear 7. Cratefall
-alone has the best look (G1, 8). Composition from the road (G4) is now
-the weak row: no zone reaches 7 (best 6), because both remastered rooms
-put the camera inside the scenery and show seams up close.
+Graphics is the strongest category: every clean room is at 6.0 or
+more, and Mossgate R2 and Cratefall R3 (both 7.2) and Brasscap R2 (7.0)
+clear 7. Mossgate and Cratefall share the best look (G1, 8).
+Composition from the road (G4) is still the weak row: no zone reaches
+7 (best 6), because the rebuilt rooms put the camera inside the
+scenery and show seams up close.
 
 ### G1 Look and feel
 
-**Best 8:** Cratefall R3.
+**Best 8:** Mossgate R2, Cratefall R3.
 
+- *Mossgate R2:* The style is its own: a pencil-sketch Hollow under ink
+  outlines that wakes into watercolour as each brazier is lit, with
+  painted clouds and soft turf-roofed cottages. Both reviewers saw the
+  first lit fires sweep colour across the yard in play, so the look is
+  the quest, not a filter.
 - *Cratefall R3:* One painted "highland foundry" style holds across the
   zone: slate gables, the brass clocktower, golden grass, crate-bodied
   robots in hazard stripes. The opening flyover over the freighters and
@@ -62,7 +68,8 @@ put the camera inside the scenery and show seams up close.
 
 ### G2 Detail of the zone
 
-**Best 7:** Cratefall R3, Driftwood (engine), Brasscap R2.
+**Best 7:** Cratefall R3, Mossgate R2, Driftwood (engine), Pine Hollow
+R2 (clean room), Brasscap R2.
 
 - *Cratefall R3:* Brasswick is dense (market stalls, gear fountain,
   trophy wall, stable, Voss's counter, signage) and each band carries
@@ -70,12 +77,11 @@ put the camera inside the scenery and show seams up close.
   the docks, survey poles and plumb rigs at Plumb Heights. Timber rails,
   fasteners and stone courses have clear purpose and scale, and the
   climb bridges stay detailed at play distance.
-- *Driftwood (engine):* Set dressing is dense at the authored sites. The
-  hut has shelves of jars, a map table, a candle, trophy plaques and a
-  chest; Maren's counter has rolled maps, cloth and crockery. The wreck
-  has seaweed fringes, rigging, rope ladders, a torn sail, a bilge, a
-  winch, barrels and crates, and the beach carries shells, starfish,
-  tide pools and driftwood.
+- *Mossgate R2:* Dense where it counts: the Lantern Market's string
+  lights, mushroom houses and stalls; the Archery Green's butts and
+  bunting; the quarry scaffold and crane; turf roofs, sash windows, mill
+  sails, reed clumps and a hedge coffer; flowers and stones of mixed
+  shapes along the trails.
 
 ### G3 Light and image
 
@@ -98,8 +104,9 @@ as one shared lighting stack (the PS5-feel plan's first gap).
 
 ### G4 Composition
 
-**No room does this well.** Best 6: Sky Reach, Driftwood (engine),
-Brasscap R2, Cratefall R3, Nalati (clean room).
+**No room does this well.** Best 6: Mossgate R2, Sky Reach, Driftwood
+(engine), Brasscap R2, Cratefall R3, Nalati (clean room), Pine Hollow R2
+(clean room).
 
 **Outside bar:** Wind Waker's framing, which Jake names for a zone
 (*"squeeze all of Wind Waker into a 500 meter square"*, VN): from every
@@ -109,15 +116,15 @@ inside a wall, porch or tent; a fight keeps the foe and the hero in
 frame; and the far country reads as shapes with light and shade, not
 stacked boxes. No screenshot cheats: it holds in a 360° orbit (JK).
 
-Closest today (Sky Reach): The composed views are lovely: the title, the
-west road pointing through two bridges at roofs under an overhanging
-isle, Goatfell's view back to Kitewick, Mossback crossing the sky, and a
-fall camera that frames the hero with the island undersides.
+Closest today (Mossgate R2): Many views are framed like postcards: the
+pond framing a sweep of roofs, the Hollow from the boar road, the market
+approach, the glide over the Hollow and the archery line. The open-road
+angles round the Hollow held through a full night orbit.
 
 ### G5 Biomes look distinct
 
-**Best 8:** Brasscap R2, Driftwood (clean room), Nine Dragon (clean
-room), Signal Dunes.
+**Best 8:** Brasscap R2, Driftwood (clean room), Mossgate R2, Nine
+Dragon (clean room), Signal Dunes, Pine Hollow R2 (clean room).
 
 - *Brasscap R2:* Each world reads at a glance by shape, colour and
   light: the sunlit mesa town on its broad dusty street, the red canyon
@@ -135,7 +142,7 @@ room), Signal Dunes.
 ### G6 Effects
 
 **Best 7:** Driftwood (clean room), Nine Dragon (clean room), Cratefall
-R3.
+R3, Mossgate R2.
 
 - *Driftwood (clean room):* The effects are on style and plentiful: a
   cyan slash arc, whirl and heavy-finisher swooshes, sword trails,
@@ -155,13 +162,15 @@ every zone gets readable impacts.
 
 ## W Good zone, content, world
 
-Content is plentiful: Cratefall R3 and Brasscap R2 (both 7.4)
-and Nalati (7.1) clear 7. The two remastered rooms are the first to
-reach 7 on density (W9); paths and edges (W10) still top out at 6.
+Content is plentiful: Cratefall R3 and Brasscap R2 (7.4), Mossgate R2
+(7.3), Nalati (7.1) and Pine Hollow R2 (7.0) clear 7. Density (W9)
+reaches 8 in Mossgate; built well (W10: paths, edges, snags) still
+tops out under 7, and both new round-2 reviews name a traversal trap.
 
 ### W1 First five minutes
 
-**Best 7:** Brasscap R2, Cratefall R3, Nine Dragon (clean room).
+**Best 7:** Brasscap R2, Cratefall R3, Mossgate R2, Nine Dragon (clean
+room).
 
 - *Brasscap R2:* New Game rides you onto Main Street, the quest is
   accepted and a waypoint is up within seconds, and a cinematic close-up
@@ -179,8 +188,9 @@ reach 7 on density (W9); paths and edges (W10) still top out at 6.
 
 ### W2 Zone depth
 
-**Best 8:** Brasscap R2, Cratefall R3, Driftwood (clean room), Nalati
-(clean room), Nine Dragon (clean room), Signal Dunes, Sky Reach.
+**Best 8:** Brasscap R2, Cratefall R3, Driftwood (clean room), Mossgate
+R2, Nalati (clean room), Nine Dragon (clean room), Pine Hollow R2 (clean
+room), Signal Dunes, Sky Reach.
 
 - *Brasscap R2:* Three stacked worlds (mesa tops, canyon, mines) with
   about 30 named places, 246 open-world spawns in camps across five
@@ -217,8 +227,8 @@ Brasscap R2.
 
 ### W4 Zone enemies
 
-**Best 8:** Brasscap R2, Cratefall R3, Nalati (clean room), Nine Dragon
-(clean room), Signal Dunes.
+**Best 8:** Brasscap R2, Cratefall R3, Mossgate R2, Nalati (clean room),
+Nine Dragon (clean room), Signal Dunes.
 
 - *Brasscap R2:* Several types per band (coyotes, rattlers, rustlers;
   Tin Hand cutthroats, gunhands, riders, bruisers; dust wyrms, cougars,
@@ -257,59 +267,57 @@ Brasscap R2.
 
 ### W6 Combat activities
 
-**Best 8:** Cratefall R3.
+**Best 8:** Cratefall R3, Mossgate R2.
 
 - *Cratefall R3:* Each activity has its own rule: camps with a "camp
   cleared" payoff, three rolling bounties, a break-count board job, a
   roaming rare, the guarded timed supply drop, the gauntlet's sealed
   multi-wave court (its first wave played), the vault, the Titan with
   Overtime and double-time reruns, and the Storm Hour beacons.
+- *Mossgate R2:* The bounty board has Hunts and Wanted tabs with titles;
+  the Thornring grew its hedge and started wave one when its heart was
+  lit; the Snuffer Raid contested the yard lamp and has a fail branch
+  (Wren relights it after you leave). Codex played the arena and the
+  raid; Opus only accepted the raid.
 
 ### W7 Non-combat activities
 
-**Best 8:** Nine Dragon (clean room), Sky Reach, Brasscap R2, Driftwood
-(engine).
+**Best 8:** Mossgate R2, Nine Dragon (clean room), Sky Reach, Brasscap
+R2, Driftwood (engine).
 
+- *Mossgate R2:* Real toys, each in its own place and asking different
+  inputs: the thistledown glide (about 6 m/s at 6:1), boar taming by
+  standing your ground through three charges and riding at 16.5 m/s, the
+  root lift, the Millrace barrel run (run twice, silver with splits),
+  the Boar Run, the Stepping Stones and the Archery Green, of 13 timed
+  courses.
 - *Nine Dragon (clean room):* The brief's toys work by hand for both
   lanes: grapple any sign, a freefall of 45 to 108 m through level after
   level from The Leap, the red umbrella glide (about 2.7 m/s sink),
   helix stairs and the vein lift, plus a monorail, a cable car and
   Dragon Line fast travel. The dive is the best thing in the zone.
-- *Sky Reach:* The zone's best part: a hoverboard, wind rivers at about
-  25 m/s, updrafts, gust vents (the Kitewick vent lands on Goatfell the
-  same way every time), blowholes, glow bridges, ferries, a windskiff,
-  riding Old Mossback, and a dive you catch on the board. Off the road
-  there is a spyglass vista quest, 30 wind chimes and Starfall catching.
 
 ### W8 Exploring pays
 
-**Best 7:** Driftwood (engine), Brasscap R2, Nalati (clean room), Signal
-Dunes, Cratefall R3.
+**Best 8:** Pine Hollow R2 (clean room).
 
-- *Driftwood (engine):* Sea glass glints on the climbs and pays charms
-  at 5, 10 and 15. The map has "?" pins and a PLACES count, a
-  "DISCOVERED" toast lands on arrival, FINDS shows trophy silhouettes,
-  Maren's Sea Chart changes the live map, and the completion card points
-  at the reef, the vista and the missing glass.
-- *Brasscap R2:* Twenty brass survey caps (both reviewers found some on
-  the way, each with a toast), 28 chests, a rim vista on the course, an
-  epitaph past the bridge, discoveries that add hitching posts, and a
-  records page that tracks finds. They reward taking the route through
-  their setting.
+- *Pine Hollow R2 (clean room):* The hints point at real places: Bess's
+  rumour names one, the journal records it, and the Smuggler's Crate has
+  its own prompt above the pond. The find paid 40 silver, a recipe and a
+  level, then counted for a daily contract at the board, so it paid
+  twice. The journal tracks lore 0/27, caches 0/24 and trophies 0/35,
+  and recipes say where they are hidden.
 
 ### W9 Density and flow, timed over 15 min of play
 
-**Best 7:** Cratefall R3, Brasscap R2.
+**Best 8:** Mossgate R2.
 
-- *Cratefall R3:* Both 15-minute fresh runs had real ebb and flow: two
-  to five set pieces (opening flyover, CRATEFALL drop, summit bell,
-  riding lap, Gatecrasher with its Gate Open cut), an interaction every
-  one to two minutes, and the timed route ended at the next band. The
-  west route ran a notice about every 39 s, inside the target.
-- *Brasscap R2:* Both timed by the game clock. Opus: a notice about
-  every 30 s, an interaction every 60 to 90 s, four set pieces in 12
-  minutes. Codex: 29 notices (31 s each, median 25 s), 21 interactions
-  (43 s each) and 3 set pieces in 15 adjusted minutes.
+- *Mossgate R2:* Both timed runs meet the anchors: Opus logged 27
+  notices in 15 minutes (one per 33 s), a talk about every 90 s and a
+  set piece every 2 to 4 minutes; Codex logged 38 notices (median gap 19
+  s), 41 interactions and 4 set pieces (the Hollow waking at 0:59, the
+  Millrace at 5:08, the meadow's four-light reveal at 7:59, Burrbeard at
+  11:10).
 
 ### W10 Built well
 
@@ -332,7 +340,7 @@ character home.
 
 ### W11 Happenings
 
-**Best 8:** Brasscap R2, Cratefall R3.
+**Best 8:** Brasscap R2, Cratefall R3, Pine Hollow R2 (clean room).
 
 - *Brasscap R2:* Both reviewers saw all three parts in play: a timer
   (Stranded Stage 1:51, Wanted Man 2:25), a fail branch (Stranded Stage
@@ -352,10 +360,15 @@ beacon seen across the zone, and a payout.
 
 ### W12 Its own pillars, a signature moment, the original zone's charm
 
-**Best 8:** Brasscap R2, Cratefall R3, Driftwood (clean room), Nalati
-(clean room), Nine Dragon (clean room), Signal Dunes, Sky Reach,
-Driftwood (engine).
+**Best 8:** Mossgate R2, Brasscap R2, Cratefall R3, Driftwood (clean
+room), Nalati (clean room), Nine Dragon (clean room), Signal Dunes, Sky
+Reach, Driftwood (engine).
 
+- *Mossgate R2:* The pillars hold in play: carry a flame, light the
+  fires and wake a sketched world into colour, from the first brazier to
+  the end card ('Morning, all the way down.'). The flame is also a
+  weapon buff and a key (it wakes the root lift and bares Old Hush), and
+  the Millrace makes the mill usable ground.
 - *Brasscap R2:* The brief's pillars are real and played: the train that
   never stops, the Queen fight on its roofs, mines inside the mesa,
   canyon height, horses, quick-draw duels and a sunset that never ends.
@@ -363,36 +376,37 @@ Driftwood (engine).
   the train runs along the walls, then seeing her rise beside a stopped
   trestle. The voice ("Gone to Boot Hill: the mesa keeps what it takes")
   is consistent and charming.
-- *Cratefall R3:* Everything hangs on crates: a loading screen where you
-  stack falling crates, crate-bodied robots, crates falling from the sky
-  as the zone event, and a fifteen-metre Titan assembled from crates,
-  closed with "Fifteen metres of crates, broken". The foundry premise
-  also carries the work orders, races and weighted machinery.
 
 ## M Good and fun MMO
 
-Only Cratefall R3 clears 7 (7.2); Brasscap R2 is next (6.8).
-Fair fights (M7) and feeling alive (M1) each reach 7 only in Cratefall
-R3; elsewhere camps still pull many attackers and most rooms have no
-chat or other adventurers.
+Mossgate R2 (7.3) and Cratefall R3 (7.2) clear 7; Pine Hollow R2
+(6.9) and Brasscap R2 (6.8) are close. Feeling alive (M1) now reaches 7
+in Cratefall, Mossgate and Pine Hollow. Fair fights (M7) reach 7 only
+in Cratefall R3: both new round-2 reviews put packs past the
+two-attacker rule at the top of their gaps.
 
 ### M1 Feels alive like an MMO
 
-**Best 7:** Cratefall R3.
+**Best 7:** Cratefall R3, Mossgate R2, Pine Hollow R2 (clean room).
 
 - *Cratefall R3:* Simulated adventurers chat about what is happening,
   turn up at the supply drop by name (Dace Morrow, Hollis Brae) and
   answer quick replies; Kestrel reacted to a level-up; residents and
   adventurers pass through the square; rares are called out; night
   shifts, storms and supply traffic run without you.
+- *Mossgate R2:* Named adventurers with levels (Lightfoot 1, Juniper
+  Quickthorn 12, Hazel Thimble 4) cross the yard and thicket, bark
+  overhead and react in chat to the braziers you lit. Zone chat answers
+  you, Snuffers raid fires while you are elsewhere, and rain and a
+  spirit arrive unbidden.
 
 **Engine candidate:** presence: async ghosts, leaderboards and notes
 first, then chat and other players (GW2 §7).
 
 ### M2 Levels from kills across clear bands; con colours; grey or yellow "!" givers by level
 
-**Best 7:** Brasscap R2, Cratefall R3, Mossgate, Nine Dragon (clean
-room).
+**Best 7:** Brasscap R2, Cratefall R3, Mossgate R2, Nine Dragon (clean
+room), Pine Hollow R2 (clean room).
 
 - *Brasscap R2:* Levels came from kills and hand-ins, 1 to 4 in the
   first 11 to 15 minutes for both; plates show each foe's level with con
@@ -406,8 +420,8 @@ room).
 
 ### M3 A hub
 
-**Best 8:** Brasscap R2, Cratefall R3, Signal Dunes, Sky Reach, Nalati
-(clean room).
+**Best 8:** Brasscap R2, Cratefall R3, Mossgate R2, Pine Hollow R2
+(clean room), Signal Dunes, Sky Reach, Nalati (clean room).
 
 - *Brasscap R2:* Brasscap is one walkable street with a sheriff, a
   gunsmith, a mercantile, a doctor, a saloon, a livery, a hitching post
@@ -436,16 +450,21 @@ data shape, not rebuilt per zone.
 
 ### M5 Loot and economy
 
-**Best 7:** Signal Dunes.
+**Best 7:** Mossgate R2, Pine Hollow R2 (clean room), Signal Dunes.
 
-- *Signal Dunes:* Marks and materials (Skitterer plates) drop and sell;
-  rares drop fine items (Pale Pelt, a Saltsteel Scimitar); shops have
-  tiered weapons from 60 to 3375 marks gated by level, bigger
-  waterskins, charms, a saddle and a whistle, with finite stock.
+- *Mossgate R2:* Brass acorns have real sinks: kiln upgrades (acorns
+  plus oddments; a +12% staff was bought early), level-unlocked weapons,
+  a bag upgrade and mending after death (5 to 182 acorns). Tuft's
+  trinkets give collectibles a second use.
+- *Pine Hollow R2 (clean room):* Pelts, silver, tonics and weapons link
+  combat and quests: Codex bought a 100-silver Sage Sachet from play
+  earnings, raising max health from 112 to 122 with a move bonus. A
+  crafting sheet makes tonics and draughts and does weapon work for 60
+  silver plus resin and ore, and rares and legends give trophies.
 
 ### M6 Core loop
 
-**Best 7:** Brasscap R2, Cratefall R3, Signal Dunes, Mossgate.
+**Best 7:** Brasscap R2, Cratefall R3, Mossgate R2, Signal Dunes.
 
 - *Brasscap R2:* Fight, reward, buy, go harder worked in one session for
   both: a knife hunt to a payout and a borrowed gun, the gun on a fence
@@ -475,61 +494,54 @@ off-screen warnings in the combat core.
 
 ### M8 Movement and mounts
 
-**Best 7:** Nine Dragon (clean room), Brasscap R2, Cratefall R3, Sky
-Reach, Mossgate, Nalati (clean room).
+**Best 8:** Mossgate R2.
 
-- *Nine Dragon (clean room):* Sprint, double jump, dodge, grapple zip,
-  glide, freefall and a pile of rides (monorail, cable car, vein lift,
-  Dragon Line) make the vertical city fun to cross. Starts are clean,
-  the jump and grapple respond, and the glide sinks at a slow, steerable
-  2.7 m/s.
-- *Brasscap R2:* Run 5.4 m/s, sprint 7.9 and a 6 m roll feel quick, and
-  the gate course and fence jump use the same moves as everyday travel.
-  The horse comes when called, mounts cleanly, gallops at 13 m/s and
-  lets you fire in first person from the saddle; the zone adds a train,
-  handcar, carts, cage lifts and ziplines.
+- *Mossgate R2:* Movement is quick and varied: sprint, a double-jump
+  thistledown glide, swimming, stone hops, the boar at 16.5 m/s whistled
+  from anywhere, the root lift and the Millrace barrel. The barrel and
+  the boar turn differently, and a hold stops the boar.
 
 **Engine candidate:** a movement kit (sprint, jump, roll, climb, mounts)
 with one tuned feel.
 
 ### M9 Camera controls
 
-**Best 7:** Brasscap R2, Cratefall R3.
+**Best 8:** Pine Hollow R2 (clean room).
 
-- *Brasscap R2:* D35 is met: a drawn gun goes to first person, melee and
-  holster go back to third, and on desktop the right click is a toggle
-  (Codex logged it staying aimed after release and dropping on the next
-  click).
-- *Cratefall R3:* D35 is met: the blade stays third person, and drawing
-  the bow switches to first person with a crosshair and a ranged HUD,
-  then back out on release. On desktop a released right-click kept ADS
-  on until a second click turned it off, so right-click aim is a toggle.
+- *Pine Hollow R2 (clean room):* Third person when holstered; drawing
+  any ranged weapon goes smoothly to first person, as D35 asks.
+  Right-click toggles the sights by default (hold is a setting) and the
+  next right-click lowers them; over-the-shoulder is an option, and the
+  talk camera frames the speaker cleanly.
 
 **Engine candidate:** the D35 camera rig: over the shoulder, first
 person on aim, and a spring arm with collision.
 
 ### M10 Audio
 
-**Best 8:** Mossgate, Nalati (clean room), Cratefall R3.
+**Best 8:** Mossgate R2, Pine Hollow R2 (clean room), Nalati (clean
+room), Cratefall R3.
 
-- *Mossgate:* A generative folk score with keys or modes for all 14
-  areas and separate hub, cave, night, mist, combat and boss
-  arrangements; ambience beds (rain, surface wind, birds, owls, frogs,
-  cave drips, water); and about 86 SFX and stingers across weapons,
-  enemies, UI and events.
-- *Nalati (clean room):* Coverage is broad: a generative score with
-  states for title, camp, day, dusk, night, combat, boss, dungeon,
-  storm, gallop and victory on Kazakh instruments (dombra, kobyz, jaw
-  harp, dauyl); 113 SFX including weapons, hooves and impacts; 17
-  ambience loops (wind, river, waterfall, rain, crickets, stampede),
-  with positional water, thunder and wildlife.
+- *Mossgate R2:* Coverage is broad: a generative folk score with pieces
+  for all 14 zones plus combat, boss, night, mist, hub, explore and
+  under; about 79 SFX across action, creature and world; ambience beds
+  with timed events (birds, owls, frogs, hammers, drips); discovery and
+  victory stingers; four volume sliders.
+- *Pine Hollow R2 (clean room):* Generative calm themes by place (lodge,
+  Stillwater, Ashridge, the east, the Hush, the Heartpine, elven,
+  dwarven) with tension, combat, boss and victory cues; a live Web Audio
+  trace switched into combat, dwarven and elven music. Four-layer shots
+  with bolt and reload sounds, voices for 14 creature archetypes,
+  wind-ups timed to the telegraph, surface impacts and footsteps, ride
+  and mechanism cues, and ambience beds with weather and positioned
+  loops.
 
 **Engine candidate:** an audio director: music by place and fight state,
 with one mix.
 
 ### M11 World systems and return
 
-**Best 8:** Cratefall R3.
+**Best 8:** Cratefall R3, Mossgate R2.
 
 - *Cratefall R3:* Day and night (night fell about 11 minutes in, with
   night-shift enemies), morning rain and storms with a Storm Hour event,
@@ -537,14 +549,19 @@ with one mix.
   course medals and records, the Tally Book, bounties, contracts,
   Overtime and double-time reruns, the Long Shift, and After Hours,
   which Brask opened on the completion save.
+- *Mossgate R2:* Day turned to night with rain inside one run. Reasons
+  to return: 13 course medals and personal bests, 33 bounties, 106
+  secrets, 30 treasures, kiln upgrades, endgame quests (every fire, gold
+  medals, bounties) on the end card, and Keep playing.
 
 **Engine candidate:** world clocks: day and night, weather, resets and
 return reasons.
 
 ### M12 Verdict
 
-**Best 7:** Brasscap R2, Cratefall R3, Nine Dragon (clean room), Nalati
-(clean room), Driftwood (engine).
+**Best 7:** Brasscap R2, Cratefall R3, Mossgate R2, Nine Dragon (clean
+room), Nalati (clean room), Pine Hollow R2 (clean room), Driftwood
+(engine).
 
 - *Brasscap R2:* Both would play another zone like this: the ridge
   travel and the final train fight feel made for this place, the town
@@ -557,44 +574,45 @@ return reasons.
 
 ## A Well animated, well detailed
 
-No zone reaches 7; Cratefall R3 is closest at 6.8, then
-Brasscap R2 at 6.6. Enemy models are the strong row (A4, Cratefall 8).
-NPC animation is the weakest row in the rubric (A7: best 6), and Pine
-Hollow's clean room is the low point (4.2).
+No zone reaches 7; Mossgate R2 is closest at 6.9, then Cratefall R3 at
+6.8. Enemy models (A4) reach 8 in Cratefall and Mossgate, and Mossgate
+alone reaches 8 on mounts and creatures (A8). NPC animation (A7) is
+still the weakest row in the rubric (best 6). Pine Hollow's clean room
+rose from 4.2 to 5.9 but its look-alike humans stay the low point.
 
 ### A1 Main character model
 
-**Best 7:** Cratefall R3, Brasscap R2.
+**Best 7:** Cratefall R3, Mossgate R2, Brasscap R2.
 
 - *Cratefall R3:* Rook has layered blue armour, shoulder plates, a red
   cape and scarf, pouches, straps and worn boots, so the silhouette
   reads front and back; the equipped blade, spear or bow shows on the
   back and in the character panel.
-- *Brasscap R2:* A faceted drifter with a readable profile: a long split
-  duster, broad hat, scarf, a bandolier of dynamite, gun belt and paired
-  holsters. Gear shows (a bowler and canvas duster with better gear; a
-  higher-tier rider looks different), and weapon changes show in the
-  hands.
+- *Mossgate R2:* A gnome-hatted lamplighter with a red scarf and long
+  coat reads on paper white and on green. Every weapon shows on his back
+  and in his hand, and the bow and sling give coherent first-person
+  arms.
 
 ### A2 Main character motion
 
-**Best 7:** Cratefall R3, Nine Dragon (clean room).
+**Best 7:** Cratefall R3, Mossgate R2, Nine Dragon (clean room).
 
 - *Cratefall R3:* Starts and stops show acceleration, turns read cleanly
   in third person, the cape and scarf trail a run, and the mantle onto
   the climb deck, the ladder ascent, the swaying-bridge run, the grapple
   pull and the horse mount are each distinct motions.
-- *Nine Dragon (clean room):* Clear starts and stops on the square, a
-  scarf that follows turns and acceleration, and legible states for the
-  run, dodge, landing, zip, fall pose and arms-out umbrella glide.
+- *Mossgate R2:* Walk and run show clear stride changes, the swim and
+  ledge jump read their contact, and there are distinct glide (arms up
+  on the seed head), riding, swinging and kindling poses. On the boar
+  the rider banks and compresses over changes in grade (Codex's clip).
 
 **Engine candidate:** locomotion with starts, stops and turns, shared by
 every hero.
 
 ### A3 Combat animations
 
-**Best 7:** Brasscap R2, Driftwood (clean room), Nine Dragon (clean
-room).
+**Best 7:** Brasscap R2, Driftwood (clean room), Mossgate R2, Nine
+Dragon (clean room).
 
 - *Brasscap R2:* Knife swings lunge to close distance, impacts hold a
   short beat (the code calls hit-stop from combat, mobs, the lariat,
@@ -609,18 +627,22 @@ room).
 
 ### A4 Enemy models
 
-**Best 8:** Cratefall R3.
+**Best 8:** Cratefall R3, Mossgate R2.
 
 - *Cratefall R3:* Every family has its own silhouette and story: a crate
   on legs, a tracked pallet jack with forks, a quadcopter drone, a
   masked welder, a riveter biped, a tesla sentry tripod; the Gatecrasher
   is a spiked hazard-striped crate with a drill, and the Titan a
   fifteen-metre stack of crates.
+- *Mossgate R2:* Every type has its own on-style silhouette: the round
+  bogtoad, the stacked-stone Cobble, the rune-menhir Stone Warden, the
+  woolly Tor Ram, the glowmoth, the sheet-ghost bogles and the
+  candle-crowned Old Hush. Burrbeard's scale reads before his name does.
 
 ### A5 Enemy animations
 
-**Best 7:** Cratefall R3, Brasscap R2, Driftwood (clean room), Nalati
-(clean room).
+**Best 7:** Cratefall R3, Brasscap R2, Driftwood (clean room), Mossgate
+R2, Nalati (clean room).
 
 - *Cratefall R3:* Movement families read in play: the mite's gather and
   leap, the drone's hover and dive, the pallet jack's angular attack.
@@ -647,7 +669,8 @@ room).
 
 ### A7 NPC animations
 
-**No room does this well.** Best 6: Brasscap R2, Cratefall R3.
+**No room does this well.** Best 6: Brasscap R2, Pine Hollow R2 (clean
+room), Cratefall R3.
 
 **Outside bar:** A WoW or GW2 hub: NPCs on routines (open the shop, walk
 to the well, sit at night), an idle and a talk loop each, and a few
@@ -661,56 +684,55 @@ the close-up.
 
 ### A8 Mounts and creatures
 
-**Best 7:** Cratefall R3, Driftwood (clean room), Mossgate, Sky Reach.
+**Best 8:** Mossgate R2.
 
-- *Cratefall R3:* Biscuit has a recognisable head, saddle and tack, an
-  articulated gallop, and landing motion over fences; the riding lap
-  showed acceleration, cornering and jump recovery. The freighter drone
-  and the brood larvae fill sky and ground.
-- *Driftwood (clean room):* The boat rocks, heels and pitches and its
-  sail fills, Skimmer flaps and banks into turns, the dolphin and gulls
-  move naturally, the zipline carry pose reads in motion, and the
-  Maelstrom spiral and the waterspout animate well.
+- *Mossgate R2:* The boar is the best-animated thing in the zone: it
+  grazes, notices, backs off, paws, charges, skids, sniffs and shows
+  hearts, and wears a saddle and packs once tamed. Ridden, it banks into
+  curves, and the wild and loaner boars read as kin.
 
 ## U UI and HUD
 
-Cratefall R3 is the first clean room to clear 7 (7.1);
-Brasscap R2 follows at 6.7 and the rest sit under 6. Two rows still pull
-rooms down: loading screens (U2: five clean rooms have none) and a HUD
-that is never quiet (U3: best 6, Cratefall only).
+Mossgate R2 and Cratefall R3 clear 7 (7.1); Brasscap R2 follows at
+6.7, Pine Hollow R2 at 6.4, and the rest sit under 6. Mossgate alone
+reaches 8 on the minimap and the maps (U6, U7). Loading screens (U2)
+reach 8 only in Cratefall and Mossgate, and a HUD that is never quiet
+(U3: best 6) still pulls every room down.
 
 ### U1 Title screen
 
-**Best 8:** Driftwood (clean room), Nalati (clean room), Sky Reach,
-Brasscap R2, Cratefall R3, Signal Dunes.
+**Best 8:** Driftwood (clean room), Mossgate R2, Nalati (clean room),
+Sky Reach, Brasscap R2, Cratefall R3, Signal Dunes.
 
 - *Driftwood (clean room):* A live 3D camp under the ringed planet,
   large rounded gold lettering, the tagline "The sea is held up. Go and
   see what is under it." and one "Wash ashore" button, then a
   five-second sail-in with a Skip button. It sets the tone at once.
-- *Nalati (clean room):* The title sits over the live scene (the rider
-  at the bridge under poplars and peaks) in a fitting serif, with the
-  line "A herder, a horse and an eagle. A king who sleeps in gold under
-  the hill" and one Ride Out button.
+- *Mossgate R2:* 'A Lamplighter's Morning - Mossgate Hollow' over the
+  sleeping pencil Hollow, with a drifting camera, sets the tone at once.
+  One input takes the camera behind the hero with Wren's bearing ready.
 
 **Engine candidate:** a title screen frame each zone dresses with its
 own art.
 
 ### U2 Loading screen
 
-**Best 8:** Cratefall R3.
+**Best 8:** Cratefall R3, Mossgate R2.
 
 - *Cratefall R3:* Worth watching: a crate-stacking mini-game, zone lore,
   rotating practical tips, a landmark from the opening behind it, and
   per-part progress (engine, cast and robots, surfaces, building the
   zone).
+- *Mossgate R2:* A parchment card with a lore line, painted pond art
+  that matches the title camera, and a 'Lighting the lamps' bar with
+  stages ('Setting the stones').
 
 **Engine candidate:** the detailed loading screen (OB8: *"the detailed
 loading screen is the only loading screen we want"*).
 
 ### U3 HUD
 
-**No room does this well.** Best 6: Cratefall R3.
+**No room does this well.** Best 6: Cratefall R3, Mossgate R2.
 
 **Outside bar:** Jake's own HUD rulings (UIP 2026-11-03, HUDG
 2026-11-19): nothing permanent and busy, one chip under the minimap that
@@ -751,83 +773,72 @@ same HUD spec.
 
 ### U6 Minimap
 
-**Best 7:** Brasscap R2, Cratefall R3, Driftwood (clean room), Nine
-Dragon (clean room), Signal Dunes, Driftwood (engine).
+**Best 8:** Mossgate R2.
 
-- *Brasscap R2:* A round parchment minimap with a facing cone, "!" and
-  "?" givers, posts, camps and the place name beneath; the river and
-  caves change its colour, it reads at a glance, and on the phone it
-  doubles as the map button.
-- *Cratefall R3:* Round, north-marked and readable at a glance, with
-  roads, walls, gates, quest pins, enemy dots and the player arrow, plus
-  a clock on desktop; it sits in the corner without taking the fight
-  centre.
+- *Mossgate R2:* A painted parchment disc with paths, lit and cold
+  fires, red foe dots, the hero's heading, a level badge for the band,
+  the goal ring, edge arrows and water edges.
 
 **Engine candidate:** the minimap.
 
 ### U7 World map and zone map
 
-**Best 7:** Sky Reach, Brasscap R2, Cratefall R3, Signal Dunes,
-Driftwood (engine).
+**Best 8:** Mossgate R2.
 
-- *Sky Reach:* A parchment map with fog, "!" and "?" pins, shrines, a
-  legend by altitude, Road, Underglow and Heights filters, zoom and
-  recenter; desktop adds a shrine list with distances, so you can plan a
-  route through the cube.
-- *Brasscap R2:* A parchment zone map with contour shading, unexplored
-  "?" marks, pins, a dotted route to the tracked step, zoom and centre,
-  a full legend ("your business", "the country", "your marks") and
-  hitching-post pins that Codex used to travel. A single-zone room, so
-  capped at 8.
+- *Mossgate R2:* Two tabs (the hills, and under the hills), a zone index
+  with level bands and fire counts, fog ('not yet walked'), pins, a
+  legend, zoom and re-centre. Both reviewers planned routes from it.
+  Capped at 8 for a single-zone room.
 
 **Engine candidate:** the zone and world map.
 
 ### U8 Character and inventory screens
 
-**Best 7:** Brasscap R2, Sky Reach, Cratefall R3, Mossgate, Nine Dragon
-(clean room), Pine Hollow (clean room).
+**Best 7:** Brasscap R2, Pine Hollow R2 (clean room), Sky Reach,
+Cratefall R3, Mossgate R2, Nine Dragon (clean room).
 
 - *Brasscap R2:* Rider and Saddlebags have slots by body and weapon,
   item cards with flavour text and green stat deltas against what you
   wear, a sort button, a compare layout in the vendor and a records page
   that is a pleasure to read; pelt and tonic changes trace back to bag
   counts.
-- *Sky Reach:* Clear equip slots, a filtered pack, stat comparisons with
-  up and down arrows, flavour text and one-tap equip; the character
-  sheet lists gear, XP, offence, defence, travel and journey plainly.
+- *Pine Hollow R2 (clean room):* A 40-slot bag with Loadout and Hunter
+  tabs; the Hunter page shows health, rested state, XP, body and
+  weak-spot damage per gun and time played, and the bag previews a
+  charm's exact changes before you equip it. The crafting sheet shows
+  owned against needed, and locked recipes say where they are.
 
 **Engine candidate:** character and inventory screens.
 
 ### U9 Quest HUD and quest log
 
-**Best 7:** Pine Hollow (clean room), Signal Dunes, Brasscap R2,
-Driftwood (clean room), Nalati (clean room), Nine Dragon (clean room),
-Sky Reach.
+**Best 7:** Signal Dunes, Brasscap R2, Driftwood (clean room), Mossgate
+R2, Nalati (clean room), Nine Dragon (clean room), Pine Hollow R2 (clean
+room), Sky Reach.
 
-- *Pine Hollow (clean room):* The next step is always one line on screen
-  with a distance diamond in the world; the journal groups main, side,
-  hunts and lore with steps, giver, rewards, counters and a track
-  button, and tracking changes the HUD at once.
 - *Signal Dunes:* The tracker shows chapter, step and objectives with
   counts and timers and updates promptly; the journal has Active,
   Finished and Discoveries, a story blurb per step, level and region,
   and Track.
+- *Brasscap R2:* The tracker always named the next step with a live
+  count and the world waypoint matched it, switching from hunt to
+  return; the journal splits Active, Available and Done with main and
+  side marked, and offers show their steps and reward before you commit.
 
 **Engine candidate:** the quest tracker and log.
 
 ### U10 Chat and shop UI
 
-**Best 7:** Brasscap R2, Cratefall R3.
+**Best 7:** Mossgate R2, Brasscap R2, Cratefall R3.
 
+- *Mossgate R2:* Chat is light: a badge opens a readable sheet of six
+  quick replies on number keys, Esc closes and Wave posts at once. The
+  shop's buy and sell tabs keep price and purse in view, grey out
+  level-locked weapons, and sell one in a tap.
 - *Brasscap R2:* Chat is an icon with a "1 for you" badge; Talk has
   quick replies (Howdy, News?, Where to?, Tip hat) and a separate loot
   ledger; the shop is two tabs, one tap to an item card with compare,
   price and quantity, and a big buy button.
-- *Cratefall R3:* Chat is an icon with a count badge on the phone,
-  opening to channels with quick replies and emotes; the shop sells fast
-  (sell one, sell all, sell all salvage), the weapons tab shows power
-  deltas and level locks, and buying a kit or bow completed through the
-  visible controls.
 
 **Engine candidate:** chat and shop UI.
 
@@ -848,36 +859,27 @@ Sky Reach.
 
 ## P Polished, no slop
 
-No zone reaches 7; Cratefall R3 leads at 6.5. Physics and camera
-collision (P4) are the common fault, slop up close (P2) now tops out at
-6, and frame rate (P6) waits on a real phone.
+No zone reaches 7; Mossgate R2 leads at 6.7, then Cratefall R3 at 6.5.
+Mossgate is the first room at 7 or more on no placeholder (P1, 8) and
+no slop (P2, 7). Physics and camera collision (P4, best 6) are the
+common fault, and frame rate (P6) waits on a real phone.
 
 ### P1 No placeholder
 
-**Best 7:** Cratefall R3, Brasscap R2, Driftwood (clean room).
+**Best 8:** Mossgate R2.
 
-- *Cratefall R3:* No grey boxes, grid floors or stand-ins in anything
-  played or in the media: rooms, courses, roads, the riding track and
-  the arena all have finished materials and purpose-built dressing.
-- *Brasscap R2:* No grid floors, stencils or grey stand-ins anywhere
-  either reviewer went; road signs, rail ties, mine supports and every
-  player panel read as finished and meant.
+- *Mossgate R2:* No grey blocks, grid floors or stand-ins anywhere
+  either reviewer walked or fought; it is authored down to posts, roofs,
+  little fires and course flags, and even unwoken land has an intended
+  paper look.
 
 ### P2 No slop
 
-**No room does this well.** Best 6: Cratefall R3, Brasscap R2, Driftwood
-(clean room), Nalati (clean room), Signal Dunes, Sky Reach.
+**Best 7:** Mossgate R2.
 
-**Outside bar:** Jake's slop rule (WC D39, D40): *"things that don't sit
-right, no composition, style drift"*, and no *"placeholder shit"*: no
-size stencils, grid floors, plain blocks or a course still labelled
-"TEST" (KS 19ab). One style from the wide shot to the close-up: a
-first-person weapon, a talk-camera face and a rock face up close are
-made to the same bar as the hero shot.
-
-Closest today (Cratefall R3): One style everywhere, with the foundry
-materials recurring at the right scales in town, camps and machines; the
-remaster cleaned up faces, cliffs and haze.
+- *Mossgate R2:* One style from title to gear (ink, parchment panels,
+  flame colours), writing on tone throughout, and scenery that sits on
+  its paths.
 
 ### P3 Every seen m² polished; holds up in a 360° orbit
 
@@ -890,7 +892,7 @@ remaster cleaned up faces, cliffs and haze.
 
 ### P4 Physics works
 
-**No room does this well.** Best 6: Cratefall R3.
+**No room does this well.** Best 6: Cratefall R3, Mossgate R2.
 
 **Outside bar:** The PS5-feel plan's order (PS5, 2026-11-11): a camera
 spring arm that never ends up inside rock, then props and bodies that
@@ -941,5 +943,5 @@ browser"*.
 
 ## No room does this well, in one list
 
-G4, W10, A7, U3, U4, P2, P4, P6. These are where a round-1 brief borrows
+G4, W10, A7, U3, U4, P4, P6. These are where a round-1 brief borrows
 from the outside bar rather than from another room.

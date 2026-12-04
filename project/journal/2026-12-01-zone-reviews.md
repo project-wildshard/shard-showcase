@@ -358,3 +358,16 @@ Mossgate's Opus draft came in at 6.95 against Codex's 7.27, the
 closest pair yet. Opus fell into the level 18-20 Long Stair from the
 well-house at level 1, twice, and needed a debug HP floor to beat
 Old Hush; the merger is told to check the first.
+
+## Mossgate round 2: 7.07, top of the board
+
+Merged at 7.07 (R1 5.76) with no criterion 3 apart, so the first R2
+with nothing to settle. The merger played the stair hole: a fresh
+level-1 hero drops into the level 18-20 Long Stair by keys alone, but
+can walk back out, so it is a trap and not a soft lock. Mossgate now
+edges Cratefall R3 (7.02) for first and is the first room at 7 on no
+slop (P2). The catalogue counts the four rebuilt rooms' newest rounds;
+the pairs script still read Pine Hollow's R1 and crashed once the R2
+existed, so it now takes each side's newest round. The regenerated
+markdown has to go through md-wrap, or the diff looks like the
+catalogue lost half its text.
