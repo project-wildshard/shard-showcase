@@ -1,0 +1,9 @@
+# Alderglass Shoreline
+A material-only pass on the archived Alderglass Band 3 slice, without new meshes or modifications to the game. Both comparison cuts preserve the v504 screen treatment, v503 terrain and woodland, the 20 m walk, water geometry and the encounter layout. The wetness calculation uses the basin's −0.26 m design waterline. The terrain and stone surfaces use basin coordinates so the shale split, clay, oxidation and wetness remain tied to the shore. Detail is suppressed when it becomes smaller than a pixel. No added maps.
+
+## Reproduce
+Use Git to restore the exact directories `demos/alderglass-screens` from art commit `19900d3475e0c87a5af1476e9f93895a1d312bc2`, `demos/alderglass-framed` from `f7ab4a7ab35a10f69093c2586bcde0c51c6a74b4`, and the historical `project/layouts` inputs identified in that donor's `pins.json`. Copy only the donor directories/inputs into a disposable preview, next to this demo in the same hierarchy. Run `python demos/alderglass-shore/prepare.py` there. The nested prepare step independently verifies the v503 geometry and source. The generated module is intentionally not tracked.
+
+Use Three.js 0.187.0 and Playwright 1.65.0. Link preview root `__brasswick_deps__` and this demo's `node_modules` to the dependency directory, then serve the preview root over local HTTP. Open `demos/alderglass-shore/?mode=original` and `?mode=shore`. Use Chromium with WebGL2. `capture.mjs <url> <output>` generates the matched desktop/portrait cuts and 24 film frames; set `CHROMIUM_BINARY` if supplying your own executable. Browser draw counts are not physical-phone benchmarks.
+
+To iterate, edit `shore.mjs` and rerun the matched captures. Preserve the final clip and proof in the catalogue, not the art source folder. Proof tests are preview checks, not evidence of native runtime collision.
