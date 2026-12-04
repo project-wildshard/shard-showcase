@@ -15,8 +15,9 @@ if(oneView&&oneCut){
  try{
   const page=await browser.newPage({viewport,deviceScaleFactor:1}),errors=[];
   page.on('pageerror',e=>errors.push(e.message));page.on('console',m=>{if(m.type()==='error')errors.push(m.text());});
-  await page.goto(url+'?take='+cut,{waitUntil:'domcontentloaded',timeout:90000});
-  await page.waitForFunction(()=>document.documentElement.dataset.ready==='true',{},{timeout:30000}).catch(e=>{throw Error(errors.join('\n')||e.message)});
+  const destination=new URL(url);destination.searchParams.set('take',cut);
+  await page.goto(destination.href,{waitUntil:'domcontentloaded',timeout:90000});
+  await page.waitForFunction(()=>document.documentElement.dataset.ready==='true',{},{timeout:100000}).catch(e=>{throw Error(errors.join('\n')||e.message)});
   const proof=await page.evaluate(()=>window.galleryProof());
   assert.equal(proof.collision.tested,847);assert.equal(proof.collision.miss,0);assert.equal(proof.collision.objectOverlap,0);assert.equal(proof.hero.case,cut);assert.equal(proof.hero.excludedFixtures,0);
   for(const [key,t] of Object.entries(keys)){
@@ -25,9 +26,9 @@ if(oneView&&oneCut){
   }
   await page.evaluate(()=>window.setBankDetail());
   await page.screenshot({timeout:90000,path:path.join(out,cut+'-'+view+'-detail.png')});
-  if(fast==='film'&&cut==='hero'&&view==='portrait')for(let j=0;j<24;j++){
+  if(fast==='film'&&view==='portrait')for(let j=0;j<24;j++){
    await page.evaluate(j=>{if(j<17)window.setRouteTime(.08+.75*j/16);else{window.setBankDetail();window.setHeroTime((j-17)/4);}},j);
-   await page.screenshot({timeout:90000,path:path.join(out,'walk-'+String(j).padStart(2,'0')+'.png')});
+   await page.screenshot({timeout:90000,path:path.join(out,(cut==='hero'?'walk-':'walk-original-')+String(j).padStart(2,'0')+'.png')});
   }
   await page.evaluate(()=>window.measureAtLowRasterScale());
   const frames=await page.evaluate(async ts=>{const result=[];for(const t of ts){window.setRouteTime(t);result.push({t,...window.rendererStats()});await new Promise(r=>requestAnimationFrame(r));}return result;},fast==='fast'?Object.values(keys):times);
@@ -46,7 +47,7 @@ if(oneView&&oneCut){
   const typ=report[view]={};
   for(const cut of ['original','hero']){
    if(fast!=='combine'){
-    const s=spawnSync(process.execPath,[fileURLToPath(import.meta.url),url,out,fast==='fast'?'fast':'film',view,cut],{stdio:'inherit',timeout:240000});
+    const s=spawnSync(process.execPath,[fileURLToPath(import.meta.url),url,out,fast==='fast'?'fast':'film',view,cut],{stdio:'inherit',timeout:360000});
     if(s.status!==0)throw Error(s.error?.message??view+' '+cut+' browser process failed');
    }
    typ[cut]=JSON.parse(await readFile(receipt(view,cut),'utf8'));
@@ -54,6 +55,8 @@ if(oneView&&oneCut){
   const before=typ.original.proof,after=typ.hero.proof;
   assert.equal(before.pathM,after.pathM);
   assert.deepEqual(before.collision,after.collision);
+  assert.deepEqual(before.visual,after.visual);
+  assert.deepEqual(before.hero.court.paneCount,after.hero.court.paneCount);
   assert.deepEqual(before.positions,after.positions);
   assert.deepEqual(before.dressAABBs,after.dressAABBs);
   assert.equal(before.exposure,after.exposure);

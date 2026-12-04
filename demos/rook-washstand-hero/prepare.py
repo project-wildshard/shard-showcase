@@ -12,6 +12,15 @@ a="from './study.generated.mjs'"
 assert ctx.count(a)==1,a
 window_marker="if(Math.abs(x)<5.5)tile(detail,rook?amber:brass"
 assert ctx.count(window_marker)==1
+old_palette="const ochre=mat('#b97544',.84), verm=mat('#985539',.86), antique=mat('#b9a081',.91);"
+assert ctx.count(old_palette)==1 and ctx.count("...pavers,ochre,verm,antique,")==1
+ctx="import {rookRender} from './limewash.mjs';\n"+ctx
+ctx=ctx.replace(old_palette,
+"""const terrainLook=new URLSearchParams(location.search).get('ground')!=='legacy';
+const oldOchre=mat('#b97544',.84),oldVerm=mat('#985539',.86),antique=mat('#b9a081',.91);
+const ochre=terrainLook?rookRender('#80513d','#a98564','base'):oldOchre;
+const verm=terrainLook?rookRender('#674130','#896046','upper'):oldVerm;""")
+ctx=ctx.replace("...pavers,ochre,verm,antique,","...pavers,oldOchre,oldVerm,antique,")
 ctx=ctx.replace(window_marker, "if(Math.abs(x)<5.5&&!(rook&&(x===-2.20||x===-4.23)&&new URLSearchParams(location.search).get('context')!=='legacy'))tile(detail,rook?amber:brass")
 (p/'baseline.generated.mjs').write_text(ctx)
 s=(p/'../rook-after-rain/study.generated.mjs').read_text()
@@ -20,6 +29,17 @@ def patch(a,b):
     if s.count(a)!=1:raise ValueError(a)
     s=s.replace(a,b)
 patch("import {relight} from './after-rain.mjs';","import {relight} from '../rook-after-rain/after-rain.mjs';\nimport {assembleStudy} from './study.mjs';")
+patch("import {assembleStudy} from './study.mjs';","import {assembleStudy} from './study.mjs';\nimport {settMaps,copingMaps} from './setts.mjs';")
+patch("const t=texture(T,kind);const bump=t.clone();bump.colorSpace=T.NoColorSpace;bump.needsUpdate=true;","const sets=new URLSearchParams(location.search).get('ground')!=='legacy'&&settMaps(kind);const t=sets?sets.color:texture(T,kind);const bump=sets?sets.height:t.clone();bump.colorSpace=T.NoColorSpace;bump.needsUpdate=true;")
+patch("(kind==='street'?4.65:3.25),(z-ps.getY(i))/(kind==='street'?3.65:2.65)","(sets?sets.repeat[0]:kind==='street'?4.65:3.25),(z-ps.getY(i))/(sets?sets.repeat[1]:kind==='street'?3.65:2.65)")
+patch("bumpScale:kind==='street'?.035:.026","bumpScale:sets ? .020 : kind==='street' ? .035 : .026")
+patch("const verge=new T.Group(),edgeTex=texture(T,'sandstone');",
+      "const verge=new T.Group(),coping=opt.get('ground')!=='legacy'&&copingMaps(),edgeTex=coping?coping.color:texture(T,'sandstone');")
+patch("color:'#e1d5bb',map:edgeTex,roughness:.91",
+      "color:coping?'#d4d4cc':'#e1d5bb',map:edgeTex,bumpMap:coping?coping.height:null,bumpScale:.014,roughness:.91")
+patch("v.setXY(0,a/5,lo*.4);v.setXY(1,end/5,lo*.4);v.setXY(2,a/5,hi*.4);v.setXY(3,end/5,hi*.4);",
+      "const U=x=>x/(coping?7.4:5),V=z=>coping?1-(z-2.04)/1.08:z*.4;v.setXY(0,U(a),V(lo));v.setXY(1,U(end),V(lo));v.setXY(2,U(a),V(hi));v.setXY(3,U(end),V(hi));")
+patch("scene.environmentIntensity=.52;r.toneMappingExposure=.99;scene.fog.color.set('#b3b9ad');","scene.environmentIntensity=.52;r.toneMappingExposure=.99;scene.fog.color.set('#b3b9ad');\n if(opt.get('ground')!=='legacy'){sun.position.set(-14.4,9.7,8.1);sun.color.set('#ffdfb4');sun.intensity=3.3;sun.shadow.normalBias=.019;scene.environmentIntensity=.37;for(const light of scene.children)if(light.isHemisphereLight){light.color.set('#acbecd');light.intensity=.48;}}")
 patch("const weather=opt.get(\"mode\")===\"v501\"?null:relight({scene,sky,sun,layers});","const weather=opt.has('dusk')?relight({scene,sky,sun,layers}):null;")
 patch(" const hit=new T.Raycaster(),down=new T.Vector3(0,-1,0);"," const hero=assembleStudy({scene,camera,paved,layers,blocked,dress,r,curve:C,opt});\n const hit=new T.Raycaster(),down=new T.Vector3(0,-1,0);")
 patch("if(bb.some(b=>p.x>=b.min.x&&p.x<=b.max.x&&p.z+j*.15>=b.min.z&&p.z+j*.15<=b.max.z))objectOverlap++;","if(bb.some(b=>p.x>=b.min.x&&p.x<=b.max.x&&p.z+j*.15>=b.min.z&&p.z+j*.15<=b.max.z))objectOverlap++;\n    hero.checkRoute(p.x,p.z+j*.15);")
