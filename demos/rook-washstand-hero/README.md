@@ -142,3 +142,18 @@ camera poses each. Against the full reflected pass, all four checked desktop
 views are pixel-identical with the local cull, while peak reflected calls
 drop from 332 to 246. Portrait adds up to 212 reflected calls. Keep this
 off by default; the visual and runtime tests do not clear the release gate.
+
+### Masonry wash niche (K15)
+
+Add `&washbay=arch` to the K13 query. The absent window pane and two
+rectangular cutouts leave a measured recess behind the existing basin;
+this is a closed public wash bay, not a walk-through door. The adjacent
+forge, clearance route, washstand, footprints, flow and surrounding fixtures
+remain unchanged. The source module makes the cut stone, inlet seat,
+backing courses, local iron fitting and masonry transition procedurally.
+This is an optional in-game art study, not a catalogue publication.
+
+`niche-proof.json` records the 29 poses per layout and the four exact
+off-state render matches. The original route passed all 847 clearance
+rays in both layouts with the niche on. The physical rear seat is
+approximately one metre behind the front jamb by the included rays.

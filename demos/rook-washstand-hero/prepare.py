@@ -119,6 +119,28 @@ ctx=ctx.replace(top,"""const upperFrame=rook&&new URLSearchParams(location.searc
  tile(detail,upperRender,0,h*.50+1.31,-.32,15,h/2,.64);""")
 ctx=ctx.replace("addClerestory(g);if(rook&&new URLSearchParams(location.search).get('upper')==='frame')g.add(newUpperTimber());",
                 "addClerestory(g,!upperFrame);if(upperFrame)g.add(newUpperTimber());")
+ctx="import {buildWashArch,washOpening} from './wash-arch.mjs';\n"+ctx
+a="const trade=workBay&&new URLSearchParams(location.search).get('recess')==='trade';"
+assert ctx.count(a)==1
+ctx=ctx.replace(a,a+"""
+ const washArch=trade&&new URLSearchParams(location.search).get('washbay')==='arch'&&new URLSearchParams(location.search).get('context')!=='legacy';
+ if(washArch)g.add(buildWashArch());
+""")
+a="""  for(const pair of [[-7.5,tx0],[tx1,-1.10]])tile(detail,mat,(pair[0]+pair[1])/2,y,z,pair[1]-pair[0],h,depth);
+  tile(detail,mat,tradeX,(y0+ty0)/2,z,tx1-tx0,ty0-y0,depth);
+  tile(detail,mat,tradeX,(ty1+y1)/2,z,tx1-tx0,y1-ty1,depth);"""
+assert ctx.count(a)==1
+ctx=ctx.replace(a,"""  if(washArch){
+   const q=washOpening;
+   const bands=[[-7.5,tx0,y0,y1],[tx0,tx1,y0,ty0],[tx0,tx1,ty1,y1],[tx1,q.left,y0,y1],
+                [q.left,q.right,y0,q.base],[q.left,q.right,q.top,y1],[q.right,-1.10,y0,y1]];
+   for(const [x0,x1,lo,hi] of bands)if(x1>x0&&hi>lo)tile(detail,mat,(x0+x1)/2,(lo+hi)/2,z,x1-x0,hi-lo,depth);
+  }else{
+   """+a+"""
+  }""")
+a="  if(trade&&x===tradeX){"
+assert ctx.count(a)==1
+ctx=ctx.replace(a,"  if(washArch&&x===-2.20)continue;\n"+a)
 (p/'baseline.generated.mjs').write_text(ctx)
 s=(p/'../rook-after-rain/study.generated.mjs').read_text()
 def patch(a,b):
@@ -166,4 +188,6 @@ patch("triangles:r.info.render.triangles});\n const bayRoot", "triangles:r.info.
 patch("hero.setTime(t);animateBay?.(t);r.render(scene,camera);",
       "hero.setTime(t);animateBay?.(t);mirror?.render(r,scene,camera,t);r.render(scene,camera);")
 patch("weather.wetLook='bounded south pavement wetness and projected facade proxy'","weather.wetLook=mirror?'broken runoff with clipped local reflections':'bounded south pavement wetness and projected facade proxy'")
+patch(" const bay=worldBox?", " const wash=scene.getObjectByName('Rook washstand — recessed draw-water niche');\n const bay=worldBox?")
+patch("workBay:bay,quarry:", "workBay:bay,...(wash?{washArch:wash.userData.washArch}:{}),quarry:")
 (p/'study.generated.mjs').write_text(s)

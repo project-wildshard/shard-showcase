@@ -6,6 +6,7 @@ import {planterFoliage} from './leaves.mjs';
 import {compileRunoff} from './runoff.mjs';
 import {addClerestory} from './frontage.mjs';
 import {buildWorkshop} from './workshop.mjs';
+import {buildWashArch,washOpening} from './wash-arch.mjs';
 const {root:lamp}=serviceLamp();lamp.updateMatrixWorld(true);
 const b=new T.Box3().setFromObject(lamp,true);
 // All new lamp geometry remains behind the wall and out of pedestrian eye-height.
@@ -63,5 +64,24 @@ assert.equal(stroke.poses,32);
 assert.ok(stroke.angleSpan[1]-stroke.angleSpan[0]>.21);
 assert.ok(stroke.swept.maxY<1.57&&stroke.swept.minZ> -1.73&&stroke.swept.maxZ<-.69);
 assert.ok(Math.abs(animate(.33)-animate(.33+stroke.period))<1e-12);
+const arch=buildWashArch();arch.updateMatrixWorld(true);
+const niche=arch.userData.washArch;
+assert.equal(niche.dressed,19);
+assert.equal(niche.walkable,false);
+assert.ok(niche.bounds[0][0]>=-3.41&&niche.bounds[1][0]<-1.19);
+assert.ok(niche.bounds[0][2]>-.98&&niche.bounds[1][2]<.41);
+const ray=new T.Raycaster(),forward=new T.Vector3(0,0,-1);
+function seatAt(x,y){
+ ray.set(new T.Vector3(x,y,.70),forward);
+ const [hit]=ray.intersectObject(arch,true);
+ assert.ok(hit);
+ return hit.point.z;
+}
+const back=seatAt(washOpening.x,1.4);
+const jamb=seatAt(washOpening.x+.69,1.4);
+const crown=seatAt(washOpening.x,2.51);
+assert.ok(back<-.65&&back>-.83);
+assert.ok(jamb>.19&&crown>.19);
+assert.ok(jamb-back>.90);
 const volume=x=>[x.min.toArray(),x.max.toArray()];
-console.log(JSON.stringify({blocks,lampBounds:volume(b),herbTests,runoff,upper:volume(upperBox),room:volume(roomBox),stroke}));
+console.log(JSON.stringify({blocks,lampBounds:volume(b),herbTests,runoff,upper:volume(upperBox),room:volume(roomBox),stroke,washNiche:{...niche,rays:{back,jamb,crown}}}));
