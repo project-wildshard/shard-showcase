@@ -1,8 +1,8 @@
 # Fable usage per clean room
 
-> Written by: Claude. Snapshot taken 2026-12-03 22:30 UTC. Since
-> the 12-01 snapshot only Brasscap (its remaster, now paused) and the
-> Showcase used more Fable. To refresh
+> Written by: Claude. Snapshot taken 2026-12-04 17:30 UTC. Since
+> the 12-03 snapshot only Mossgate and Pine Hollow (their round-2
+> re-shoots) used more Fable: $693 between them. To refresh
 > it, run `python3 -I fable-usage.py` (it's in this folder) on the
 > Mac mini and paste the table in. Every new agent session on the Mac mini
 > prints the running total as one line
@@ -19,14 +19,14 @@ Fable dollars.
 |--------------|---------|-------------|--------|---------------------|
 | showcase     |   1,174 |        196% |    583 | 11-25 → 12-03       |
 | brasscap     |   1,101 |        183% |    378 | 11-30 → 12-03       |
+| mossgate     |     533 |         89% |    597 | 11-30 → 12-04       |
+| pine-hollow  |     471 |         79% |    551 | 11-30 → 12-04       |
 | nalati       |     301 |         50% |    152 | 11-27 → 11-30       |
 | signal-dunes |     244 |         41% |    111 | 11-27 → 11-30       |
 | sky-reach    |     211 |         35% |    104 | 11-27 → 11-30       |
-| mossgate     |     193 |         32% |    117 | 11-30 → 11-30       |
 | driftwood    |     152 |         25% |     91 | 11-27 → 11-30       |
-| pine-hollow  |     118 |         20% |     86 | 11-30 → 11-30       |
 | nine-dragon  |      86 |         14% |     30 | 11-30 → 11-30       |
-| **total**    |   3,581 |        597% |  1,652 |                     |
+| **total**    |   4,273 |        712% |  2,596 |                     |
 
 One weekly Fable allowance taken as $600 at list price (Jake,
 2026-11-30: *"lets assume its like 600$"*).

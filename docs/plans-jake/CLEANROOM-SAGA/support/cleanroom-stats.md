@@ -1,18 +1,22 @@
 # Clean-room stats
 
-> Written by: Claude. Snapshot taken 2026-12-03 22:30 UTC. Every
-> room was built by 12-01; since then Brasscap's remaster (paused)
-> and the Showcase took more Fable, and every room got the shared
-> media kit, zone reviews and graphics-bible docs, so all rooms
-> gained files, code and commits. To refresh it, run
+> Written by: Claude. Snapshot taken 2026-12-04 17:30 UTC. Since
+> 12-03 only Mossgate and Pine Hollow did new work (their round-2
+> re-shoots: $693 of Fable, 95 agent hours, about 900 commits); every
+> room also got a small docs commit. To refresh it, run
 > `python3 -I cleanroom-stats.py` (it's in this folder) on the Mac
 > mini and paste the tables in.
-> `--csv` prints every column, one row per room: the data behind
-> the Clean Room Stats dashboard
-> (https://claude.ai/artifact/1t9grTKtPKg3B52me6XnBz, private to
-> Jake), uploaded there as its rooms file. The dashboard still shows
-> the 12-01 snapshot: it belongs to a Claude account that Claude Code
-> on the Mac mini can't reach, so Jake uploads the new CSV himself.
+> The Clean Room Stats dashboard
+> (https://claude.ai/artifact/4Q2cgSZtvm8uLR9BrNDkrt, private to
+> Jake) shows these numbers by the hour: the last 24 h, 48 h and 7
+> days next to all time. Its data is two CSVs,
+> `python3 -I cleanroom-stats.py --csv` (one row per room) and
+> `python3 -I cleanroom-hourly.py` (one row per room per hour), and
+> its page is [cleanroom-dashboard.html](cleanroom-dashboard.html).
+> To refresh it, re-upload both CSVs as its rooms and hourly files.
+> The older 12-01 dashboard
+> (https://claude.ai/artifact/1t9grTKtPKg3B52me6XnBz) belongs to an
+> account Claude Code here can't reach.
 
 Jake, 2026-11-30: *"lets start gathering some stats & data on each
 cleanroom loc, files, commits, fable, opus etc"*, then *"Fable hours
@@ -23,31 +27,31 @@ is fun, fable turns is fun too. total agent hous is fun too"* and
 
 | Clean room   |    Code |  Tests |  Files |  Shots | Commits |
 |--------------|--------:|-------:|-------:|-------:|--------:|
-| showcase     |  99,902 |      0 |  2,008 | 12,779 |     996 |
-| brasscap     | 102,972 |      0 |  1,622 |      0 |     571 |
-| nalati       |  49,805 |  5,210 |    615 |      0 |     246 |
-| signal-dunes |  51,658 |      0 |    743 |    301 |     137 |
-| sky-reach    |  51,000 |  9,830 |    726 |      0 |     168 |
-| mossgate     |  42,987 |      0 |    728 |    190 |     126 |
-| driftwood    |  35,735 |  6,141 |    726 |    315 |     107 |
-| pine-hollow  |  26,991 |      0 |    666 |      0 |      86 |
-| nine-dragon  |  28,154 |  1,999 |    615 |      0 |      68 |
-| **total**    | 489,204 | 23,180 |  8,449 | 13,585 |   2,505 |
+| showcase     |  99,902 |      0 |  2,008 | 12,779 |     997 |
+| brasscap     | 102,972 |      0 |  1,622 |      0 |     572 |
+| mossgate     |  58,849 |      0 |  1,353 |    222 |     533 |
+| pine-hollow  |  59,180 |  6,809 |  1,332 |      0 |     570 |
+| nalati       |  49,805 |  5,210 |    615 |      0 |     247 |
+| signal-dunes |  51,658 |      0 |    743 |    301 |     138 |
+| sky-reach    |  51,000 |  9,830 |    726 |      0 |     169 |
+| driftwood    |  35,735 |  6,141 |    726 |    315 |     108 |
+| nine-dragon  |  28,154 |  1,999 |    615 |      0 |      69 |
+| **total**    | 537,255 | 29,989 |  9,740 | 13,617 |   3,403 |
 
 ## Spend
 
 | Clean room   | Fable $ | Opus $ | $ per kLOC | First commit | Last commit |
 |--------------|--------:|-------:|-----------:|--------------|-------------|
-| showcase     |   1,174 |    583 |       11.8 | 11-25 02:41  | 12-03 16:36 |
-| brasscap     |   1,101 |    378 |       10.7 | 11-30 12:39  | 12-03 16:34 |
-| nalati       |     301 |    152 |        6.0 | 11-26 23:06  | 12-03 17:10 |
-| signal-dunes |     244 |    111 |        4.7 | 11-26 22:46  | 12-03 17:24 |
-| sky-reach    |     211 |    104 |        4.1 | 11-26 23:30  | 12-03 17:26 |
-| mossgate     |     193 |    117 |        4.5 | 11-30 12:10  | 12-03 17:05 |
-| driftwood    |     152 |     91 |        4.3 | 11-26 23:58  | 12-03 17:05 |
-| pine-hollow  |     118 |     86 |        4.4 | 11-27 00:18  | 12-03 17:10 |
-| nine-dragon  |      86 |     30 |        3.0 | 11-29 22:02  | 12-03 17:10 |
-| **total**    |   3,581 |  1,652 |        7.3 |              |             |
+| showcase     |   1,174 |    583 |       11.8 | 11-25 02:41  | 12-04 11:45 |
+| brasscap     |   1,101 |    378 |       10.7 | 11-30 12:39  | 12-04 11:45 |
+| mossgate     |     533 |    597 |        9.0 | 11-30 12:10  | 12-04 11:45 |
+| pine-hollow  |     471 |    551 |        8.0 | 11-27 00:18  | 12-04 11:46 |
+| nalati       |     301 |    152 |        6.0 | 11-26 23:06  | 12-04 11:45 |
+| signal-dunes |     244 |    111 |        4.7 | 11-26 22:46  | 12-04 11:45 |
+| sky-reach    |     211 |    104 |        4.1 | 11-26 23:30  | 12-04 11:45 |
+| driftwood    |     152 |     91 |        4.3 | 11-26 23:58  | 12-04 11:45 |
+| nine-dragon  |      86 |     30 |        3.0 | 11-29 22:02  | 12-04 11:45 |
+| **total**    |   4,273 |  2,596 |        8.0 |              |             |
 
 ## Time
 
@@ -55,14 +59,14 @@ is fun, fable turns is fun too. total agent hous is fun too"* and
 |--------------|------------:|--------:|--------------:|------------:|--------:|
 | showcase     |        25.8 |    97.7 |          57.7 |       7,862 |      49 |
 | brasscap     |        25.7 |    76.2 |          53.5 |       7,590 |      26 |
+| mossgate     |        19.5 |    62.7 |          20.1 |       4,025 |      23 |
+| pine-hollow  |        20.4 |    56.7 |          22.0 |       3,276 |      21 |
 | nalati       |        12.9 |    22.1 |          11.8 |       2,184 |      26 |
 | signal-dunes |        15.9 |    23.9 |          17.4 |       1,566 |      28 |
 | sky-reach    |        13.3 |    19.2 |          13.3 |       1,449 |      18 |
-| mossgate     |         5.9 |    12.8 |           5.9 |       1,292 |      16 |
 | driftwood    |         7.3 |    11.9 |           7.3 |         984 |      13 |
-| pine-hollow  |         6.9 |    12.1 |           6.9 |         767 |      10 |
 | nine-dragon  |         3.5 |     5.4 |           3.5 |         442 |       9 |
-| **total**    |       117.2 |   281.2 |         177.3 |      24,136 |     195 |
+| **total**    |       144.3 |   375.7 |         206.6 |      29,378 |     213 |
 
 ## How it's counted
 

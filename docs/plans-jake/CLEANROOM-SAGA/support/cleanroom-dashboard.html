@@ -1,0 +1,563 @@
+<meta name="dash-one-writer">
+<meta name="dash-form" content="dashboard">
+<style>
+  .cr { display: flex; flex-direction: column; gap: var(--cds-gap-xl); font-family: var(--font-anthropic-sans); color: var(--color-fg); }
+  .cr-head { display: flex; flex-direction: column; gap: var(--cds-gap-sm); }
+  .cr-kicker { margin: 0; font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); letter-spacing: .08em; text-transform: uppercase; }
+  .cr-title { margin: 0; font-family: var(--font-anthropic-serif); font-weight: 400; font-size: clamp(2rem, 5vw, 3.2rem); line-height: 1.05; }
+  .cr-lede { margin: 0; max-width: 62ch; font-size: var(--cds-font-size-heading); line-height: 1.45; }
+  .cr-lede b { font-weight: var(--cds-font-weight-medium); font-variant-numeric: tabular-nums; }
+  .cr-asof { margin: 0; font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); }
+  .cr-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--cds-gap-md); }
+  .cr-h2 { margin: 0; font-size: var(--cds-font-size-title); font-weight: var(--cds-font-weight-medium); }
+  .cr-note { margin: 0; font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); max-width: 70ch; }
+  .cr-seg { display: inline-flex; border: 1px solid var(--color-border-line); border-radius: 999px; padding: 2px; gap: 2px; }
+  .cr-seg button { font: inherit; font-size: var(--cds-font-size-caption); border: 0; background: transparent; color: var(--color-fg-muted); padding: 4px 12px; border-radius: 999px; cursor: pointer; }
+  .cr-seg button[aria-pressed="true"] { background: var(--color-fg); color: var(--color-bg); }
+  .cr-tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: var(--cds-gap-md); }
+  .cr-tile { background: var(--color-panel); border: 1px solid var(--color-border-line); border-radius: var(--cds-radius); padding: var(--cds-pad-lg); display: flex; flex-direction: column; gap: var(--cds-gap-xs); min-width: 0; }
+  .cr-tile-label { font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); }
+  .cr-tile-value { font-family: var(--font-anthropic-serif); font-weight: 400; font-size: var(--cds-font-size-title); font-variant-numeric: tabular-nums; white-space: nowrap; min-height: 1.3em; }
+  .cr-tile-sub { font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); font-variant-numeric: tabular-nums; min-height: 1.2em; }
+  .cr-card { background: var(--color-panel); border: 1px solid var(--color-border-line); border-radius: var(--cds-radius); padding: var(--cds-pad-lg); display: flex; flex-direction: column; gap: var(--cds-gap-md); min-width: 0; }
+  .cr-chart { position: relative; width: 100%; min-height: 260px; }
+  .cr-chart.cr-tall { min-height: 340px; }
+  .cr-chart svg { display: block; width: 100%; overflow: visible; }
+  .cr-chart .tick text, .cr-chart .cr-label { fill: var(--cds-text-secondary); font-size: var(--cds-font-size-caption); font-family: var(--font-anthropic-sans); }
+  .cr-chart .domain { stroke: var(--cds-chart-axis); }
+  .cr-chart .tick line { stroke: var(--cds-chart-grid); }
+  .cr-chart .cr-ref { stroke: var(--cds-chart-reference); stroke-dasharray: 3 4; }
+  .cr-chart .cr-band { fill: var(--color-fg); opacity: .06; }
+  .cr-chart .cr-fail { color: var(--color-bad); font-size: var(--cds-font-size-caption); }
+  .cr-tip { position: absolute; pointer-events: none; z-index: 2; background: var(--cds-surface-popover); border: 1px solid var(--cds-border); box-shadow: var(--cds-shadow-popover); border-radius: var(--cds-radius); padding: var(--cds-pad-sm) var(--cds-pad-md); font-size: var(--cds-font-size-caption); font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .cr-tip-title { font-weight: var(--cds-font-weight-medium); margin-bottom: 2px; }
+  .cr-tip-row { color: var(--cds-text-secondary); }
+  .cr-legend { display: flex; flex-wrap: wrap; gap: var(--cds-gap-xs) var(--cds-gap-md); font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); min-height: 1.2em; }
+  .cr-legend span { display: inline-flex; align-items: center; gap: 6px; }
+  .cr-legend i { width: 10px; height: 10px; border-radius: 2px; display: inline-block; }
+  .cr-grid2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: var(--cds-gap-lg); }
+  .cr-tablewrap { overflow-x: auto; }
+  .cr-table { width: 100%; border-collapse: collapse; font-size: var(--cds-font-size-body); font-variant-numeric: tabular-nums; }
+  .cr-table th { text-align: right; font-weight: var(--cds-font-weight-medium); font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); padding: var(--cds-pad-xs) var(--cds-pad-sm); border-bottom: 1px solid var(--color-border-line); white-space: nowrap; }
+  .cr-table td { text-align: right; padding: var(--cds-pad-xs) var(--cds-pad-sm); border-bottom: 1px solid var(--color-border-line); white-space: nowrap; }
+  .cr-table th:first-child, .cr-table td:first-child { text-align: left; }
+  .cr-table .cr-sw { display: inline-block; width: 8px; height: 8px; border-radius: 2px; margin-right: 8px; }
+  .cr-table .cr-hot { color: var(--color-fg); font-weight: var(--cds-font-weight-medium); }
+  .cr-table .cr-cold { color: var(--color-fg-muted); }
+  .cr details { font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); }
+  .cr details summary { cursor: pointer; color: var(--color-fg); }
+  .cr details li { margin: 4px 0; max-width: 75ch; }
+  @media (prefers-reduced-motion: no-preference) {
+    .cr-chart svg .cr-grow { transition: opacity var(--cds-dur-slow) var(--cds-ease-out); }
+  }
+</style>
+
+<div class="cr">
+  <header class="cr-head" id="top">
+    <p class="cr-kicker">Wildshard · clean-room saga</p>
+    <h1 class="cr-title">Clean Room Stats</h1>
+    <p class="cr-lede">In the last 48 hours the clean rooms spent <b data-draw="lede" data-metric="fable_usd" class="dash-skeleton">—</b> of Fable, <b data-draw="lede" data-metric="week_pct" class="dash-skeleton">—</b> of a weekly allowance, over <b data-draw="lede" data-metric="agent_h" class="dash-skeleton">—</b> agent hours and <b data-draw="lede" data-metric="commits" class="dash-skeleton">—</b> commits. <b data-draw="lede-top" class="dash-skeleton">—</b> spent the most.</p>
+    <p class="cr-asof">Every room's transcripts and git history on the Mac mini, up to <span data-draw="asof" data-source="hourly" data-field="hour">—</span>. Dollars are API list price; one weekly Fable allowance is taken as $600.</p>
+  </header>
+
+  <section id="totals" class="cr-head">
+    <div class="cr-bar">
+      <h2 class="cr-h2">Totals</h2>
+      <div class="cr-seg" role="group" aria-label="Time window">
+        <button type="button" data-win="24h" aria-pressed="false">24h</button>
+        <button type="button" data-win="48h" aria-pressed="true">48h</button>
+        <button type="button" data-win="7d" aria-pressed="false">7 days</button>
+        <button type="button" data-win="all" aria-pressed="false">All time</button>
+      </div>
+    </div>
+    <div class="cr-tiles">
+      <div class="cr-tile" id="tile-fable"><span class="cr-tile-label">Fable spend</span><span class="cr-tile-value dash-skeleton" data-draw="tile" data-metric="fable_usd">—</span><span class="cr-tile-sub" data-draw="tile-sub" data-metric="fable_usd">—</span></div>
+      <div class="cr-tile" id="tile-week"><span class="cr-tile-label">Weekly Fable allowances</span><span class="cr-tile-value dash-skeleton" data-draw="tile" data-metric="week_pct">—</span><span class="cr-tile-sub" data-draw="tile-sub" data-metric="week_pct">—</span></div>
+      <div class="cr-tile" id="tile-opus"><span class="cr-tile-label">Opus spend</span><span class="cr-tile-value dash-skeleton" data-draw="tile" data-metric="opus_usd">—</span><span class="cr-tile-sub" data-draw="tile-sub" data-metric="opus_usd">—</span></div>
+      <div class="cr-tile" id="tile-agent"><span class="cr-tile-label">Agent hours</span><span class="cr-tile-value dash-skeleton" data-draw="tile" data-metric="agent_h">—</span><span class="cr-tile-sub" data-draw="tile-sub" data-metric="agent_h">—</span></div>
+      <div class="cr-tile" id="tile-turns"><span class="cr-tile-label">Fable turns</span><span class="cr-tile-value dash-skeleton" data-draw="tile" data-metric="fable_turns">—</span><span class="cr-tile-sub" data-draw="tile-sub" data-metric="fable_turns">—</span></div>
+      <div class="cr-tile" id="tile-commits"><span class="cr-tile-label">Commits</span><span class="cr-tile-value dash-skeleton" data-draw="tile" data-metric="commits">—</span><span class="cr-tile-sub" data-draw="tile-sub" data-metric="commits">—</span></div>
+      <div class="cr-tile" id="tile-prompts"><span class="cr-tile-label">Prompts you typed</span><span class="cr-tile-value dash-skeleton" data-draw="tile" data-metric="prompts">—</span><span class="cr-tile-sub" data-draw="tile-sub" data-metric="prompts">—</span></div>
+    </div>
+  </section>
+
+  <section class="cr-card" id="last48">
+    <h2 class="cr-h2">The last 48 hours, room by room</h2>
+    <p class="cr-note">Each cell is one hour. The darker it is, the more agents were working in that room at once (agent hours in that hour). The number on the right is the room's Fable spend over the 48 hours.</p>
+    <div class="cr-chart" data-draw="heat" data-source="hourly"></div>
+  </section>
+
+  <section class="cr-card" id="hours">
+    <div class="cr-bar">
+      <h2 class="cr-h2">Every hour of the saga</h2>
+      <select class="dash-select" id="hour-metric" aria-label="What each bar shows">
+        <option value="fable_usd">Fable $ per hour</option>
+        <option value="agent_h">Agents at work</option>
+        <option value="commits">Commits per hour</option>
+        <option value="opus_usd">Opus $ per hour</option>
+      </select>
+    </div>
+    <div class="cr-legend" data-draw="legend"></div>
+    <div class="cr-chart cr-tall" data-draw="hours" data-source="hourly"></div>
+    <p class="cr-note">The shaded band is the last 48 hours.</p>
+  </section>
+
+  <section class="cr-card" id="burn">
+    <h2 class="cr-h2">Fable burn, stacked by room</h2>
+    <p class="cr-note">Running Fable spend since the first room opened. Each dashed line is another $600 weekly allowance used up.</p>
+    <div class="cr-chart cr-tall" data-draw="burn" data-source="hourly"></div>
+  </section>
+
+  <section class="cr-card" id="rooms">
+    <h2 class="cr-h2">Rooms</h2>
+    <p class="cr-note">All time, sorted by Fable spend. The last two columns are the last 48 hours.</p>
+    <div class="cr-tablewrap">
+      <table class="cr-table" data-source="room_table" data-row-key="room">
+        <thead>
+          <tr>
+            <th data-field="room">Room</th>
+            <th data-field="code">Code lines</th>
+            <th data-field="commits">Commits</th>
+            <th data-field="fable_usd">Fable $</th>
+            <th data-field="week_pct">% of a week</th>
+            <th data-field="usd_per_kloc">$ per kLOC</th>
+            <th data-field="agent_h">Agent h</th>
+            <th data-field="fable_agent_h">Fable agent h</th>
+            <th data-field="fable_turns">Fable turns</th>
+            <th data-field="fable_48h">Fable $ 48h</th>
+            <th data-field="commits_48h">Commits 48h</th>
+          </tr>
+        </thead>
+        <tbody data-draw="table"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <details id="method">
+    <summary>How it's counted</summary>
+    <ul>
+      <li><b>Source.</b> The Claude Code transcripts of each clean room on the Mac mini (main session and every subagent) and each room's git history. Refreshed by running cleanroom-hourly.py and cleanroom-stats.py --csv in docs/plans-jake/CLEANROOM-SAGA/support.</li>
+      <li><b>Fable $ and Opus $</b> are API list price for each message, each message counted once. They are list-price equivalents, not what the subscription bills.</li>
+      <li><b>Weekly allowances</b> are Fable $ divided by $600, the value Jake settled on for one week.</li>
+      <li><b>Agent hours</b> add up the active time of every transcript: a gap of up to 10 minutes between two events counts as work. Agents side by side each count, so an hour can hold more than one agent hour.</li>
+      <li><b>Fable turns</b> are Fable API calls. <b>Prompts</b> are messages a person typed into a room's main session.</li>
+      <li><b>Code lines</b> are cloc's code lines in git-tracked files, without data and prose. <b>$ per kLOC</b> is Fable $ per 1,000 of them.</li>
+      <li><b>Windows</b> (24h, 48h, 7 days) end at the last hour in the data, not at the moment you open the page.</li>
+    </ul>
+  </details>
+</div>
+
+<script>
+  // Shared helpers. A fixed reference: one weekly Fable allowance = $600 (Jake, 2026-11-30).
+  window.CR = (() => {
+    const WEEK = 600;
+    const HOUR = 3600e3;
+    const n = (v) => (v === null || v === undefined || v === '') ? 0 : +v;
+    let cache = null, cacheKey = null;
+    function hourly() {
+      const d = dash.data('hourly');
+      if (d.status !== 'ok') return null;
+      if (cacheKey === d.data) return cache;
+      const rows = d.data.map((r) => ({
+        t: Date.parse(r.hour), room: r.room,
+        fable_usd: n(r.fable_usd), opus_usd: n(r.opus_usd), fable_turns: n(r.fable_turns),
+        agent_h: n(r.agent_h), fable_agent_h: n(r.fable_agent_h), wall_h: n(r.wall_h),
+        prompts: n(r.prompts), commits: n(r.commits),
+      }));
+      const byRoom = d3.rollup(rows, (v) => d3.sum(v, (r) => r.fable_usd), (r) => r.room);
+      const rooms = [...byRoom.keys()].sort((a, b) => byRoom.get(b) - byRoom.get(a));
+      const start = d3.min(rows, (r) => r.t), end = d3.max(rows, (r) => r.t) + HOUR;
+      cache = { rows, rooms, start, end };
+      cacheKey = d.data;
+      return cache;
+    }
+    const color = (rooms, room) => dash.colors[rooms.indexOf(room) % dash.colors.length];
+    const usd = (v) => '$' + d3.format(',.0f')(v);
+    const fmt = {
+      fable_usd: usd, opus_usd: usd,
+      week_pct: (v) => d3.format(',.0f')(v) + '%',
+      agent_h: (v) => d3.format(',.1f')(v),
+      fable_agent_h: (v) => d3.format(',.1f')(v),
+      fable_turns: (v) => d3.format(',')(Math.round(v)),
+      commits: (v) => d3.format(',')(Math.round(v)),
+      prompts: (v) => d3.format(',')(Math.round(v)),
+    };
+    const winLabel = { '24h': 'last 24 hours', '48h': 'last 48 hours', '7d': 'last 7 days', all: 'all time' };
+    function tip(el) {
+      const t = document.createElement('div');
+      t.className = 'cr-tip';
+      t.hidden = true;
+      el.appendChild(t);
+      return {
+        show(title, lines, x, y) {
+          const head = document.createElement('div');
+          head.className = 'cr-tip-title';
+          head.textContent = title;
+          const rows = lines.map((s) => { const r = document.createElement('div'); r.className = 'cr-tip-row'; r.textContent = s; return r; });
+          t.replaceChildren(head, ...rows);
+          t.hidden = false;
+          const w = t.offsetWidth, h = t.offsetHeight, W = el.clientWidth;
+          t.style.left = Math.max(0, Math.min(W - w, x + 12)) + 'px';
+          t.style.top = Math.max(0, y - h - 8) + 'px';
+        },
+        hide() { t.hidden = true; },
+      };
+    }
+    function failed(el, status, what) {
+      if (status === 'loading' || status === 'connect' || status === 'declined') { el.replaceChildren(); return; }
+      const p = document.createElement('p');
+      p.className = 'cr-fail';
+      p.textContent = `Couldn't load ${what}.`;
+      el.replaceChildren(p);
+    }
+    const motion = () => window.matchMedia('(prefers-reduced-motion: no-preference)').matches;
+    return { WEEK, HOUR, hourly, color, fmt, usd, winLabel, tip, failed, motion, win: '48h', metric: 'fable_usd', drawn: {} };
+  })();
+</script>
+
+<script>
+  dash.calc('window_totals', {
+    title: 'Totals by time window',
+    description: 'Hourly activity summed per room and for all rooms over the last 24 hours, 48 hours, 7 days and all time, ending at the last hour in the data.',
+    inputs: ['hourly'],
+    fn: (hourly) => {
+      const cols = ['fable_usd', 'opus_usd', 'fable_turns', 'agent_h', 'fable_agent_h', 'prompts', 'commits'];
+      const t = hourly.map((r) => Date.parse(r.hour));
+      const end = Math.max(...t) + 3600e3;
+      const rooms = [...new Set(hourly.map((r) => r.room)), 'all'];
+      const out = [];
+      for (const [window, hours] of [['24h', 24], ['48h', 48], ['7d', 168], ['all', Infinity]]) {
+        const from = end - hours * 3600e3;
+        for (const room of rooms) {
+          const o = { window, room };
+          for (const k of cols) o[k] = 0;
+          hourly.forEach((r, i) => {
+            if (t[i] < from || (room !== 'all' && r.room !== room)) return;
+            for (const k of cols) o[k] += +(r[k] || 0);
+          });
+          for (const k of cols) o[k] = Math.round(o[k] * 100) / 100;
+          o.week_pct = Math.round(o.fable_usd / 600 * 1000) / 10; // one weekly Fable allowance = $600
+          out.push(o);
+        }
+      }
+      return out;
+    },
+  });
+
+  dash.calc('room_table', {
+    title: 'Rooms, all time and last 48 hours',
+    description: 'Build and spend totals per room, with Fable $ per 1,000 code lines, share of a $600 week, and the last 48 hours.',
+    inputs: ['rooms', 'hourly'],
+    fn: (rooms, hourly) => {
+      const t = hourly.map((r) => Date.parse(r.hour));
+      const from = Math.max(...t) + 3600e3 - 48 * 3600e3;
+      const recent = (room, k) => hourly.reduce((s, r, i) => s + (t[i] >= from && r.room === room ? +(r[k] || 0) : 0), 0);
+      return rooms.map((r) => {
+        const code = +r.code, fable = +r.fable_usd;
+        return {
+          room: r.room, code, commits: +r.commits,
+          fable_usd: Math.round(fable), opus_usd: Math.round(+r.opus_usd),
+          week_pct: Math.round(fable / 600 * 100), // one weekly Fable allowance = $600
+          usd_per_kloc: code ? Math.round(fable / code * 10000) / 10 : null,
+          agent_h: Math.round(+r.agent_h * 10) / 10, fable_agent_h: Math.round(+r.fable_agent_h * 10) / 10,
+          fable_turns: +r.fable_turns,
+          fable_48h: Math.round(recent(r.room, 'fable_usd')),
+          commits_48h: recent(r.room, 'commits'),
+        };
+      }).sort((a, b) => b.fable_usd - a.fable_usd);
+    },
+  });
+</script>
+
+<script>
+  // Window toggle and chart metric: page state only.
+  document.querySelectorAll('.cr-seg button').forEach((b) => b.addEventListener('click', () => {
+    CR.win = b.dataset.win;
+    document.querySelectorAll('.cr-seg button').forEach((o) => o.setAttribute('aria-pressed', String(o === b)));
+    dash.draw('tile');
+    dash.draw('tile-sub');
+  }));
+  document.querySelectorAll('#hour-metric').forEach((s) => s.addEventListener('change', () => {
+    CR.metric = s.value;
+    dash.draw('hours');
+  }));
+
+  function markedNumber(source, where, field, text) {
+    const s = document.createElement('span');
+    s.dataset.source = source;
+    s.dataset.where = where;
+    s.dataset.field = field;
+    s.textContent = text;
+    return s;
+  }
+
+  dash.draw('lede', (el) => {
+    const d = dash.data('window_totals');
+    if (d.status !== 'ok') { el.textContent = '—'; if (d.status !== 'loading') el.classList.remove('dash-skeleton'); return; }
+    el.classList.remove('dash-skeleton');
+    const k = el.dataset.metric;
+    const row = d.data.find((r) => r.window === '48h' && r.room === 'all');
+    el.replaceChildren(markedNumber('window_totals', 'window=48h&room=all', k, CR.fmt[k](row[k])));
+  });
+
+  dash.draw('lede-top', (el) => {
+    const d = dash.data('window_totals');
+    if (d.status !== 'ok') { el.textContent = '—'; if (d.status !== 'loading') el.classList.remove('dash-skeleton'); return; }
+    el.classList.remove('dash-skeleton');
+    const top = d.data.filter((r) => r.window === '48h' && r.room !== 'all').sort((a, b) => b.fable_usd - a.fable_usd)[0];
+    const name = document.createElement('span');
+    name.textContent = top.room[0].toUpperCase() + top.room.slice(1) + ', at ';
+    el.replaceChildren(name, markedNumber('window_totals', `window=48h&room=${encodeURIComponent(top.room)}`, 'fable_usd', CR.fmt.fable_usd(top.fable_usd)) );
+    el.append(',');
+  });
+
+  dash.draw('asof', (el) => {
+    const h = CR.hourly();
+    el.textContent = h ? d3.timeFormat('%a %b %-d, %-I %p')(new Date(h.end)) : '—';
+  });
+
+  dash.draw('tile', (el) => {
+    const d = dash.data('window_totals');
+    if (d.status !== 'ok') { el.textContent = '—'; if (d.status !== 'loading') el.classList.remove('dash-skeleton'); return; }
+    el.classList.remove('dash-skeleton');
+    const k = el.dataset.metric;
+    const row = d.data.find((r) => r.window === CR.win && r.room === 'all');
+    el.replaceChildren(markedNumber('window_totals', `window=${CR.win}&room=all`, k, CR.fmt[k](row[k])));
+  });
+
+  dash.draw('tile-sub', (el) => {
+    const d = dash.data('window_totals');
+    if (d.status !== 'ok') { el.textContent = '—'; return; }
+    const k = el.dataset.metric;
+    if (CR.win === 'all') {
+      const busiest = d.data.filter((r) => r.window === 'all' && r.room !== 'all').sort((a, b) => b[k] - a[k])[0];
+      el.textContent = `most: ${busiest.room}`;
+      return;
+    }
+    const all = d.data.find((r) => r.window === 'all' && r.room === 'all');
+    const lead = document.createElement('span');
+    lead.textContent = `${CR.winLabel[CR.win]} · of `;
+    const tail = document.createElement('span');
+    tail.textContent = ' all time';
+    el.replaceChildren(lead, markedNumber('window_totals', 'window=all&room=all', k, CR.fmt[k](all[k])), tail);
+  });
+
+  dash.draw('legend', (el) => {
+    const h = CR.hourly();
+    if (!h) { el.replaceChildren(); return; }
+    el.replaceChildren(...h.rooms.map((room) => {
+      const s = document.createElement('span');
+      const i = document.createElement('i');
+      i.style.background = CR.color(h.rooms, room);
+      const t = document.createElement('span');
+      t.textContent = room;
+      s.append(i, t);
+      return s;
+    }));
+  });
+</script>
+
+<script>
+  // Heatmap: rooms x the last 48 hours, cell darkness = agents at work.
+  dash.draw('heat', (el) => {
+    const d = dash.data('hourly');
+    const h = CR.hourly();
+    if (!h) return CR.failed(el, d.status, 'the hourly data');
+    const W = el.clientWidth;
+    if (!W) return;
+    const from = h.end - 48 * CR.HOUR;
+    const hours = d3.range(48).map((i) => from + i * CR.HOUR);
+    const cell = new Map(h.rows.filter((r) => r.t >= from).map((r) => [r.room + '|' + r.t, r]));
+    const sum48 = (room, k) => d3.sum(hours, (t) => (cell.get(room + '|' + t) || {})[k] || 0);
+    const rooms = h.rooms.slice().sort((a, b) => sum48(b, 'agent_h') - sum48(a, 'agent_h'));
+    const maxA = d3.max([...cell.values()], (r) => r.agent_h) || 1;
+
+    el.replaceChildren();
+    const svg = d3.select(el).append('svg').attr('role', 'img')
+      .attr('aria-label', 'Heatmap of agent activity per room for each of the last 48 hours');
+    const probe = svg.append('g');
+    const lw = d3.max(rooms, (r) => probe.append('text').attr('class', 'cr-label').text(r).node().getComputedTextLength()) || 60;
+    const rw = d3.max(rooms, (r) => probe.append('text').attr('class', 'cr-label').text(CR.usd(sum48(r, 'fable_usd'))).node().getComputedTextLength()) || 40;
+    probe.remove();
+    const m = { top: 22, left: lw + 10, right: rw + 12, bottom: 4 };
+    const rowH = 26, gap = 2;
+    const cw = Math.max(2, (W - m.left - m.right) / 48);
+    const H = m.top + rooms.length * rowH + m.bottom;
+    svg.attr('height', H).attr('viewBox', `0 0 ${W} ${H}`);
+
+    const fmtTick = d3.timeFormat('%a %-I%p');
+    svg.append('g').selectAll('text').data(hours.filter((t, i) => i % (cw > 9 ? 6 : 12) === 0)).join('text')
+      .attr('class', 'cr-label').attr('x', (t) => m.left + hours.indexOf(t) * cw).attr('y', 12).text((t) => fmtTick(new Date(t)));
+
+    const tt = CR.tip(el);
+    const row = svg.append('g').selectAll('g').data(rooms).join('g')
+      .attr('transform', (r, i) => `translate(0,${m.top + i * rowH})`);
+    row.append('text').attr('class', 'cr-label').attr('x', m.left - 8).attr('y', rowH / 2 + 4).attr('text-anchor', 'end').text((r) => r);
+    row.append('text').attr('class', 'cr-label').attr('x', W - m.right + 8).attr('y', rowH / 2 + 4).text((r) => CR.usd(sum48(r, 'fable_usd')));
+    row.each(function (room) {
+      const color = CR.color(h.rooms, room);
+      d3.select(this).selectAll('rect').data(hours).join('rect')
+        .attr('x', (t, i) => m.left + i * cw + 0.5).attr('y', 0)
+        .attr('width', Math.max(1, cw - gap)).attr('height', rowH - gap).attr('rx', 2)
+        .style('fill', color)
+        .style('fill-opacity', (t) => { const r = cell.get(room + '|' + t); return r && r.agent_h > 0 ? 0.15 + 0.85 * Math.min(1, r.agent_h / maxA) : 0.04; })
+        .on('pointermove', (ev, t) => {
+          const r = cell.get(room + '|' + t) || {};
+          const [x, y] = d3.pointer(ev, el);
+          tt.show(`${room} · ${d3.timeFormat('%a %b %-d, %-I %p')(new Date(t))}`, [
+            `${d3.format('.1f')(r.agent_h || 0)} agents at work`,
+            `${CR.usd(r.fable_usd || 0)} Fable · ${CR.usd(r.opus_usd || 0)} Opus`,
+            `${r.fable_turns || 0} Fable turns · ${r.commits || 0} commits`,
+          ], x, y);
+        })
+        .on('pointerleave', () => tt.hide());
+    });
+  });
+</script>
+
+<script>
+  // Stacked bars, one per hour of the whole saga, by room.
+  dash.draw('hours', (el) => {
+    const d = dash.data('hourly');
+    const h = CR.hourly();
+    if (!h) return CR.failed(el, d.status, 'the hourly data');
+    const W = el.clientWidth;
+    if (!W) return;
+    const k = CR.metric;
+    const label = { fable_usd: 'Fable $', agent_h: 'agents at work', commits: 'commits', opus_usd: 'Opus $' }[k];
+    const fmtV = { fable_usd: CR.usd, opus_usd: CR.usd, agent_h: d3.format('.1f'), commits: d3.format(',') }[k];
+    const hours = d3.range(h.start, h.end, CR.HOUR);
+    const idx = new Map(h.rows.map((r) => [r.room + '|' + r.t, r]));
+    const stackRows = hours.map((t) => { const o = { t }; h.rooms.forEach((room) => { o[room] = (idx.get(room + '|' + t) || {})[k] || 0; }); return o; });
+    const series = d3.stack().keys(h.rooms)(stackRows);
+    const ymax = d3.max(series, (s) => d3.max(s, (p) => p[1])) || 1;
+
+    el.replaceChildren();
+    const svg = d3.select(el).append('svg').attr('role', 'img').attr('aria-label', `Stacked bars of ${label} per hour for each room across the whole clean-room saga`);
+    const y = d3.scaleLinear().domain([0, ymax]).nice();
+    const probe = svg.append('text').attr('class', 'cr-label').text(fmtV(y.domain()[1]));
+    const left = probe.node().getComputedTextLength() + 10;
+    probe.remove();
+    const m = { top: 8, right: 8, bottom: 24, left };
+    const H = 320;
+    svg.attr('height', H).attr('viewBox', `0 0 ${W} ${H}`);
+    const x = d3.scaleTime().domain([h.start, h.end]).range([m.left, W - m.right]);
+    y.range([H - m.bottom, m.top]);
+    const bw = Math.max(1, x(h.start + CR.HOUR) - x(h.start) - (W > 700 ? 1 : 0));
+
+    svg.append('rect').attr('class', 'cr-band').attr('x', x(h.end - 48 * CR.HOUR)).attr('y', m.top).attr('width', x(h.end) - x(h.end - 48 * CR.HOUR)).attr('height', H - m.top - m.bottom);
+    svg.append('g').attr('transform', `translate(${m.left},0)`).call(d3.axisLeft(y).ticks(5).tickSize(-(W - m.left - m.right)).tickFormat(fmtV))
+      .call((g) => g.select('.domain').remove());
+    svg.append('g').attr('transform', `translate(0,${H - m.bottom})`).call(d3.axisBottom(x).ticks(Math.max(2, Math.floor(W / 110))).tickFormat(d3.timeFormat('%b %-d')));
+
+    svg.append('g').selectAll('g').data(series).join('g').style('fill', (s) => CR.color(h.rooms, s.key))
+      .selectAll('rect').data((s) => s).join('rect')
+      .attr('x', (p) => x(p.data.t)).attr('width', bw)
+      .attr('y', (p) => y(p[1])).attr('height', (p) => Math.max(0, y(p[0]) - y(p[1])));
+
+    const tt = CR.tip(el);
+    svg.append('rect').attr('x', m.left).attr('y', m.top).attr('width', W - m.left - m.right).attr('height', H - m.top - m.bottom)
+      .style('fill', 'transparent')
+      .on('pointermove', (ev) => {
+        const [px, py] = d3.pointer(ev, el);
+        const t = Math.floor(x.invert(px) / CR.HOUR) * CR.HOUR;
+        const row = stackRows[Math.round((t - h.start) / CR.HOUR)];
+        if (!row) return tt.hide();
+        const busy = h.rooms.filter((r) => row[r] > 0).sort((a, b) => row[b] - row[a]);
+        const total = d3.sum(h.rooms, (r) => row[r]);
+        tt.show(d3.timeFormat('%a %b %-d, %-I %p')(new Date(t)), [`${fmtV(total)} ${label} in all`, ...busy.slice(0, 6).map((r) => `${r}: ${fmtV(row[r])}`)], px, py);
+      })
+      .on('pointerleave', () => tt.hide());
+  });
+</script>
+
+<script>
+  // Cumulative Fable $, stacked by room, with a dashed line per $600 week.
+  dash.draw('burn', (el) => {
+    const d = dash.data('hourly');
+    const h = CR.hourly();
+    if (!h) return CR.failed(el, d.status, 'the hourly data');
+    const W = el.clientWidth;
+    if (!W) return;
+    const hours = d3.range(h.start, h.end + CR.HOUR, CR.HOUR);
+    const idx = new Map(h.rows.map((r) => [r.room + '|' + r.t, r.fable_usd]));
+    const run = Object.fromEntries(h.rooms.map((r) => [r, 0]));
+    const rows = hours.map((t) => { const o = { t }; h.rooms.forEach((room) => { run[room] += idx.get(room + '|' + (t - CR.HOUR)) || 0; o[room] = run[room]; }); return o; });
+    const series = d3.stack().keys(h.rooms.slice().reverse())(rows);
+    const total = d3.sum(h.rooms, (r) => run[r]);
+
+    el.replaceChildren();
+    const svg = d3.select(el).append('svg').attr('role', 'img').attr('aria-label', 'Stacked area of running Fable spend by room, with a line for each $600 weekly allowance');
+    const y = d3.scaleLinear().domain([0, total * 1.04]);
+    const probe = svg.append('text').attr('class', 'cr-label').text(CR.usd(total));
+    const left = probe.node().getComputedTextLength() + 10;
+    probe.remove();
+    const right = 54;
+    const m = { top: 10, right, bottom: 24, left };
+    const H = 320;
+    svg.attr('height', H).attr('viewBox', `0 0 ${W} ${H}`);
+    const x = d3.scaleTime().domain([h.start, h.end]).range([m.left, W - m.right]);
+    y.range([H - m.bottom, m.top]);
+
+    svg.append('g').attr('transform', `translate(${m.left},0)`).call(d3.axisLeft(y).ticks(5).tickFormat(CR.usd)).call((g) => g.select('.domain').remove());
+    svg.append('g').attr('transform', `translate(0,${H - m.bottom})`).call(d3.axisBottom(x).ticks(Math.max(2, Math.floor(W / 110))).tickFormat(d3.timeFormat('%b %-d')));
+
+    const area = d3.area().x((p) => x(p.data.t)).y0((p) => y(p[0])).y1((p) => y(p[1])).curve(d3.curveLinear);
+    svg.append('g').selectAll('path').data(series).join('path').attr('d', area).style('fill', (s) => CR.color(h.rooms, s.key)).style('fill-opacity', 0.85);
+
+    const weeks = d3.range(1, Math.floor(total / CR.WEEK) + 1);
+    const ref = svg.append('g').selectAll('g').data(weeks).join('g').attr('transform', (k) => `translate(0,${y(k * CR.WEEK)})`);
+    ref.append('line').attr('class', 'cr-ref').attr('x1', m.left).attr('x2', W - m.right);
+    ref.append('text').attr('class', 'cr-label').attr('x', W - m.right + 6).attr('y', 4).text((k) => (k === 1 ? '1 week' : `${k} weeks`));
+
+    const tt = CR.tip(el);
+    svg.append('rect').attr('x', m.left).attr('y', m.top).attr('width', W - m.left - m.right).attr('height', H - m.top - m.bottom)
+      .style('fill', 'transparent')
+      .on('pointermove', (ev) => {
+        const [px, py] = d3.pointer(ev, el);
+        const i = Math.max(0, Math.min(rows.length - 1, Math.round((x.invert(px) - h.start) / CR.HOUR)));
+        const row = rows[i];
+        const sum = d3.sum(h.rooms, (r) => row[r]);
+        const lead = h.rooms.slice().sort((a, b) => row[b] - row[a]).slice(0, 4);
+        tt.show(d3.timeFormat('%a %b %-d, %-I %p')(new Date(row.t)), [`${CR.usd(sum)} Fable so far · ${d3.format('.1f')(sum / CR.WEEK)} weeks`, ...lead.map((r) => `${r}: ${CR.usd(row[r])}`)], px, py);
+      })
+      .on('pointerleave', () => tt.hide());
+  });
+</script>
+
+<script>
+  dash.draw('table', (tbody) => {
+    const d = dash.data('room_table');
+    const h = CR.hourly();
+    if (d.status !== 'ok') {
+      tbody.replaceChildren();
+      if (d.status === 'error') { const tr = tbody.insertRow(); const td = tr.insertCell(); td.colSpan = 11; td.className = 'cr-fail'; td.textContent = "Couldn't load the rooms."; }
+      return;
+    }
+    const rooms = h ? h.rooms : d.data.map((r) => r.room);
+    const k = d3.format(',');
+    const cols = [
+      ['code', k], ['commits', k], ['fable_usd', CR.usd], ['week_pct', (v) => v + '%'],
+      ['usd_per_kloc', (v) => (v == null ? '–' : d3.format('.1f')(v))], ['agent_h', d3.format(',.1f')], ['fable_agent_h', d3.format(',.1f')],
+      ['fable_turns', k], ['fable_48h', CR.usd], ['commits_48h', k],
+    ];
+    tbody.replaceChildren(...d.data.map((r) => {
+      const tr = document.createElement('tr');
+      const name = document.createElement('td');
+      const sw = document.createElement('span');
+      sw.className = 'cr-sw';
+      sw.style.background = CR.color(rooms, r.room);
+      const label = document.createElement('span');
+      label.textContent = r.room;
+      name.append(sw, label);
+      tr.append(name);
+      for (const [c, f] of cols) {
+        const td = document.createElement('td');
+        td.textContent = f(r[c]);
+        if (c === 'fable_48h' || c === 'commits_48h') td.className = r[c] > 0 ? 'cr-hot' : 'cr-cold';
+        tr.append(td);
+      }
+      return tr;
+    }));
+  });
+</script>
