@@ -1,0 +1,63 @@
+import {chromium} from 'playwright';
+import {mkdir,writeFile,readFile} from 'node:fs/promises';
+import {spawnSync} from 'node:child_process';
+import {fileURLToPath} from 'node:url';
+import assert from 'node:assert/strict';
+import path from 'node:path';
+const [url,out,fast,oneView,oneCut]=process.argv.slice(2);
+await mkdir(out,{recursive:true});
+const keys={approach:.14,basin:.37,departure:.82}, viewportSizes={desktop:{width:1280,height:740},portrait:{width:390,height:760}};
+const times=[...new Set([...Array.from({length:25},(_,i)=>i/24),...Object.values(keys),.38])].sort((a,b)=>a-b);
+const receipt=(view,cut)=>path.join(out,'sample-'+view+'-'+cut+'.json');
+if(oneView&&oneCut){
+ const view=oneView,cut=oneCut,viewport=viewportSizes[view];
+ const browser=await chromium.launch({executablePath:process.env.CHROMIUM_BINARY,args:[...JSON.parse(process.env.CHROMIUM_EXTRA_ARGS||'[]'),'--enable-unsafe-swiftshader']});
+ try{
+  const page=await browser.newPage({viewport,deviceScaleFactor:1}),errors=[];
+  page.on('pageerror',e=>errors.push(e.message));page.on('console',m=>{if(m.type()==='error')errors.push(m.text());});
+  await page.goto(url+'?mode='+cut,{waitUntil:'domcontentloaded',timeout:90000});
+  await page.waitForFunction(()=>document.documentElement.dataset.ready==='true',{},{timeout:30000}).catch(e=>{throw Error(errors.join('\n')||e.message)});
+  const proof=await page.evaluate(()=>window.galleryProof());
+  assert.equal(proof.routeM,16.7);assert.equal(proof.routeProbes,1089);assert.equal(proof.unobstructedSeatedSightlines,120);assert.equal(proof.coveredBenchSamples,24);
+  for(const [key,t] of Object.entries(keys)){
+   await page.evaluate(q=>window.setRouteTime(q),t);
+   await page.screenshot({timeout:90000,path:path.join(out,cut+'-'+view+'-'+key+'.png')});
+  }
+  await page.evaluate(()=>window.setBankDetail());
+  await page.screenshot({timeout:90000,path:path.join(out,cut+'-'+view+'-detail.png')});
+  if(fast==='film'&&cut==='yard'&&view==='portrait')for(let j=0;j<24;j++){
+   await page.evaluate(j=>j<17?window.setRouteTime(j/16):window.setBankDetail((j-17)/6),j);
+   await page.screenshot({timeout:90000,path:path.join(out,'walk-'+String(j).padStart(2,'0')+'.png')});
+  }
+  await page.evaluate(()=>window.measureAtLowRasterScale());
+  const frames=await page.evaluate(async ts=>{const result=[];for(const t of ts){window.setRouteTime(t);result.push({t,...window.rendererStats()});await new Promise(r=>requestAnimationFrame(r));}return result;},fast==='fast'?Object.values(keys):times);
+  assert.deepEqual(errors,[]);
+  const by=(k)=>frames.reduce((s,f)=>s[k]>=f[k]?s:f);
+  const r={proof,frames,keyframes:Object.fromEntries(Object.entries(keys).map(([k,t])=>[k,frames.find(f=>f.t===t)])),peakCalls:by('draws'),peakTris:by('triangles')};
+  await writeFile(receipt(view,cut),JSON.stringify(r,null,2)+'\n');console.log(view,cut,r.peakCalls,r.peakTris);
+ }finally{
+   // Closing a software Chromium after a render burst can enter a long GPU drain.
+   // Results and errors above are already recorded before this cleanup boundary.
+   let timer;await Promise.race([browser.close().catch(()=>{}),new Promise(r=>timer=setTimeout(r,6000))]);clearTimeout(timer);
+ }
+}else{
+ const report={};
+ for(const view of fast==='fast'?['portrait']:Object.keys(viewportSizes)){
+  const typ=report[view]={};
+  for(const cut of ['original','yard']){
+   if(fast!=='combine'){
+    const s=spawnSync(process.execPath,[fileURLToPath(import.meta.url),url,out,fast==='fast'?'fast':'film',view,cut],{stdio:'inherit',timeout:240000});
+    if(s.status!==0)throw Error(s.error?.message??view+' '+cut+' browser process failed');
+   }
+   typ[cut]=JSON.parse(await readFile(receipt(view,cut),'utf8'));
+  }
+  const {cut:_1,...before}=typ.original.proof,{cut:_2,...after}=typ.yard.proof;
+  assert.deepEqual(before,after);
+  for(const [i,o] of typ.original.frames.entries()){
+   const n=typ.yard.frames[i];assert.equal(o.t,n.t);
+   assert.ok(n.draws-o.draws>=0 && n.draws-o.draws<=8,[view,o.t,o.draws,n.draws]);
+   assert.ok(n.triangles-o.triangles>=0 && n.triangles-o.triangles<=after.roofTriangles*2,[view,o.t]);
+  }
+ }
+ await writeFile(path.join(out,'proof.json'),JSON.stringify(report,null,2)+'\n');
+}
