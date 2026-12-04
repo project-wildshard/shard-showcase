@@ -25,3 +25,14 @@ The candidate's apron has been reprofiled as a dressed stone surface with a cont
 The two shop foundation courses use 48 irregular stone faces with slightly chipped edges, face relief and damp joints, staying inside their archived placement. The original wall remains available with `&footing=legacy`. A small caged municipal lamp is fixed to the existing bay. Its daylight fill is deliberately faint; `&light=rain` selects the blue-hour lighting study and anchors the brightest pool near the washstand rather than the neighbouring counter. `&light=legacy` restores K5 lighting; combine with `&footing=legacy` for the exact K5 daytime context. The new light has a visible screen and bulb, no halo sprite. No change to navigation, grading or collision.
 
 Run `node --preserve-symlinks demos/rook-washstand-hero/proof-geometry.mjs` (Three.js installed in the preview root) to verify the narrow service-lamp bounding box and all 48 stone faces. Captures default to 4 fps for small hourly progress clips; set `ROOK_FILM_FPS=12` or `24` for fixed, usable portrait comparison footage with longer timeouts. These are rendered comparison settings, not measured runtime FPS.
+
+### K7: localized wet pavement and planted tubs
+
+`?light=rain&herbs=study` is the K7 study. Add `&runoff=legacy` for the same
+lighting and foliage but the older broad dusk ground treatment. K7 changes the
+south pavement shader in place: no decal planes, moved floors, new occluders or
+reflection camera. Four damp areas and broken curb runoff use a tinted projection
+of the nearby windows and lantern rather than a scene reflection. The two existing
+tubs can use original Three.js foliage/stems in place of their old filler;
+`&herbs=legacy` retains the old planting. Interior paving, structures and route
+are still pinned.

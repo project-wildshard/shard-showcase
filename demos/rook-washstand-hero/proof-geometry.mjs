@@ -2,6 +2,8 @@ import * as T from 'three';
 import assert from 'node:assert/strict';
 import {faceStone} from './footing.mjs';
 import {serviceLamp} from './lantern.mjs';
+import {planterFoliage} from './leaves.mjs';
+import {compileRunoff} from './runoff.mjs';
 const {root:lamp}=serviceLamp();lamp.updateMatrixWorld(true);
 const b=new T.Box3().setFromObject(lamp,true);
 // All new lamp geometry remains behind the wall and out of pedestrian eye-height.
@@ -18,4 +20,29 @@ for(let row=0;row<2;row++)for(let i=0;i<24;i++){
  assert.ok(a.min.z>=z-.1175-e&&a.max.z<=z+.1175+e);
  blocks++;
 }
-console.log(JSON.stringify({blocks,lampBounds:[b.min.toArray(),b.max.toArray()]}));
+const herbTests=[];
+for(const seed of [0,763]){
+ const leaf=planterFoliage(seed),g=leaf.geometry;g.computeBoundingBox();
+ const leafBox=g.boundingBox,expected=97*32+(seed===0?25:24)*40;
+ assert.equal(g.index.count,expected*3);
+ assert.equal(g.attributes.position.count,g.attributes.normal.count);
+ assert.equal(g.attributes.position.count,g.attributes.color.count);
+ assert.ok(leafBox.min.x>=-.43&&leafBox.max.x<=.43&&leafBox.min.z>=-.43&&leafBox.max.z<=.43);
+ assert.ok(leafBox.min.y>=-.021&&leafBox.max.y<.31);
+ herbTests.push({seed,triangles:expected,bounds:[leafBox.min.toArray(),leafBox.max.toArray()]});
+}
+const layers=new T.Group();
+for(const z of [0,-4.26,4.26]){
+ const p=new T.Mesh(new T.PlaneGeometry(45.6,2.53),new T.MeshStandardMaterial());
+ p.position.set(.6,.06,z);layers.add(p);
+}
+const original=layers.children.map(o=>({position:o.position.clone(),geometry:o.geometry,shader:o.material.onBeforeCompile}));
+const runoff=compileRunoff({layers});
+assert.equal(runoff.additionalDraws,0);
+assert.equal(layers.children.length,3);
+for(const [i,o] of layers.children.entries()){
+ assert.ok(o.position.equals(original[i].position));
+ assert.equal(o.geometry,original[i].geometry);
+ assert.equal(o.material.onBeforeCompile===original[i].shader,i!==1);
+}
+console.log(JSON.stringify({blocks,lampBounds:[b.min.toArray(),b.max.toArray()],herbTests,runoff}));

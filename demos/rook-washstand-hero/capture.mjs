@@ -66,7 +66,7 @@ if(oneView&&oneCut){
   assert.deepEqual(before.positions,after.positions);
   assert.deepEqual(before.dressAABBs,after.dressAABBs);
   assert.equal(before.exposure,after.exposure);
-  assert.equal(before.weather,after.weather);
+  assert.deepEqual(before.weather,after.weather);
   assert.deepEqual(before.hero.placement,after.hero.placement);
   assert.ok(after.hero.routeMin.margin>2);
  }
