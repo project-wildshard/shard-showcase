@@ -29,7 +29,7 @@ const glsl=`
    float seam=smoothstep(.958,.997,fract(at.x*6.9+at.z*8.4));
    col*=.83-.25*seam;
   }
-  for(int row=0;row<3;row++){
+  if(uBay<1.5)for(int row=0;row<3;row++){
    float h=float(row)*(.329+.025*uBay)-.40+.041*uBay;
    float shelf=hitBox(p,i,vec3(0.,h,-.97),vec3(.78,.024,.33));
    if(shelf<t){
@@ -59,7 +59,7 @@ const glsl=`
    }
   }
   // Linen offcut hanging under the left bay shelf and two rough storage boxes.
-  if(uBay>.5){
+  if(uBay>.5&&uBay<1.5){
    float u=(-.625-p.z)*i.z;vec3 a=p+u*d;
    float cloth=a.x+.45+.012*sin(a.y*16.);
    if(u>0.&&u<t&&abs(cloth)<.152&&a.y<.308&&a.y>-.164+.015*sin(cloth*37.)){
@@ -73,13 +73,30 @@ const glsl=`
     col=vec3(.122,.079,.047)*(.91+.09*sin(a.y*99.+a.x*6.)-.37*gap);
    }
   }
+  if(uBay>=1.5){
+   // Two ancillary bays are mostly closed, not copies of the shelf display.
+   bool toolBay=uBay<2.5;
+   float b=hitBox(p,i,vec3(0.,-.48,-.90),vec3(.793,.082,.295));
+   if(b<t){t=b;col=vec3(.128,.088,.048);}
+   if(toolBay){
+    for(int j=0;j<6;j++){
+     float ff=float(j),u=hitBox(p,i,vec3(-.51+ff*.199,.20+.03*sin(ff*2.),-.88),vec3(.011,.205,.018));
+     if(u<t){t=u;col=mix(vec3(.065,.056,.043),vec3(.157,.085,.034),mod(ff,2.));}
+     float cap=hitBox(p,i,vec3(-.51+ff*.199,.414+.03*sin(ff*2.),-.88),vec3(.046,.027,.027));
+     if(cap<t){t=cap;col=vec3(.121,.112,.089);}
+    }
+   }else{
+    float shutter=hitBox(p,i,vec3(.14,.16,-.57),vec3(.62,.54,.026));
+    if(shutter<t){t=shutter;at=p+t*d;float slit=smoothstep(.80,.99,fract(15.*at.y));col=vec3(.104,.082,.054)*(.83-.43*slit);}
+   }
+  }
   at=p+t*d;
   // Outdoor light through the near window, not an emissive shelf display.
   col *= .54+.42*exp(-2.3*abs(at.x+.26)-.9*abs(at.y-.25))+.09*sin(8.*at.x+3.*at.y);
   vec3 refl=reflect(d,vec3(0.,0.,1.));
   float sky=smoothstep(.00,.49,refl.y+.15+.09*sin(refl.x*8.));
   float ledge=1.-smoothstep(.035,.09,abs(refl.y+.13+.10*sin(refl.x*3.)));
-  float fres=.12+.37*pow(1.-abs(d.z),3.);
+  float fres=(uBay>1.5?.22:.12)+.37*pow(1.-abs(d.z),3.);
   float streak=smoothstep(.95,1.,sin(p.x*410.+sin(p.y*8.)))*.09;
   vec3 glazing=vec3(.095,.123,.127)*sky+vec3(.125,.115,.10)*ledge;
   col=mix(col,glazing,fres)+glazing*.23+vec3(streak*.07);
@@ -124,7 +141,9 @@ function drainage(x,y,z){
 export function setCourt({scene,datum,opt,hero}){
  if(opt.get('context')==='legacy')return {paneCount:0,groundProjection:false};
  // The archived timber framing strips stay in front; the pane replaces only the opaque blue surface.
+ const extras=opt.get('awning')!=='legacy';
  scene.add(workshopPane(-2.70,1.746,-5.7945,0),workshopPane(-4.73,1.746,-5.7945,1));
+ if(extras)scene.add(workshopPane(-6.71,1.746,-5.7945,2),workshopPane(3.73,1.746,-5.7945,3));
  if(hero)scene.add(drainage(datum.x,.0638,datum.z+.09));
- return {paneCount:2,groundProjection:hero};
+ return {paneCount:extras?4:2,groundProjection:hero};
 }

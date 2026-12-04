@@ -21,7 +21,11 @@ const oldOchre=mat('#b97544',.84),oldVerm=mat('#985539',.86),antique=mat('#b9a08
 const ochre=terrainLook?rookRender('#80513d','#a98564','base'):oldOchre;
 const verm=terrainLook?rookRender('#674130','#896046','upper'):oldVerm;""")
 ctx=ctx.replace("...pavers,ochre,verm,antique,","...pavers,oldOchre,oldVerm,antique,")
-ctx=ctx.replace(window_marker, "if(Math.abs(x)<5.5&&!(rook&&(x===-2.20||x===-4.23)&&new URLSearchParams(location.search).get('context')!=='legacy'))tile(detail,rook?amber:brass")
+ctx=ctx.replace(window_marker, "if(Math.abs(x)<5.5&&!(rook&&(x===-2.20||x===-4.23||(new URLSearchParams(location.search).get('awning')!=='legacy'&&x===4.23))&&new URLSearchParams(location.search).get('context')!=='legacy'))tile(detail,rook?amber:brass")
+assert ctx.count("if(rook)place(shopMarquee(),0,2.95,.19,0,g);")==1
+ctx="import {canvasAwning} from './canopy.mjs';\n"+ctx.replace("if(rook)place(shopMarquee(),0,2.95,.19,0,g);","if(rook)place(new URLSearchParams(location.search).get('awning')==='legacy'?shopMarquee():canvasAwning(),0,2.95,.19,0,g);")
+assert ctx.count("rook?'#4b2a24':'#d8af73',rook?'#c38e5a':'#244644'")==1
+ctx=ctx.replace("rook?'#4b2a24':'#d8af73',rook?'#c38e5a':'#244644'","rook?(new URLSearchParams(location.search).get('awning')==='legacy'?'#4b2a24':'#d4bc88'):'#d8af73',rook?(new URLSearchParams(location.search).get('awning')==='legacy'?'#c38e5a':'#253c35'):'#244644'")
 (p/'baseline.generated.mjs').write_text(ctx)
 s=(p/'../rook-after-rain/study.generated.mjs').read_text()
 def patch(a,b):
