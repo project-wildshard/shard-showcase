@@ -23,3 +23,5 @@
   culling (1.4b, 1.8d). Restored those, plus up-to-five gaps, copying
   critic frames before committing, the tester/scorer split, phone-tier
   labels, and light fixes allowed when real references confirm them.
+- Exit check: every § pointer in the nine room notes and both skills
+  still resolves to a heading in the halved bible; no stale wording.
