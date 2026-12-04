@@ -16,3 +16,10 @@
   tails went. Some long code blocks became prose (§1's culling sweep,
   warm-up and governor). The full versions stay in `fe0b3e7f` if a
   room needs one back.
+- Asked the two Codex clean-room agents (Mossgate, Pine Hollow) to judge
+  the revised and halved bible against the version their rooms used.
+  Both: give the next lead HEAD. Both independently named the same
+  cuts: the flip-check on targets (11.9) and the per-cut evidence for
+  culling (1.4b, 1.8d). Restored those, plus up-to-five gaps, copying
+  critic frames before committing, the tester/scorer split, phone-tier
+  labels, and light fixes allowed when real references confirm them.
