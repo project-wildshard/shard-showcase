@@ -118,3 +118,27 @@ direction of each beam. The two archived clerestory windows, smaller fascia,
 lower storefront, route and scene light are not moved or relit. This switch
 replaces the old decorative diagonals only in the proof scene. Omit it or use
 `&upper=legacy` for the K12 finish. No downloaded textures or mesh imports.
+
+### After-rain reflection trial (K14)
+
+Extend the K13 query with `&light=rain&pool=planar`. Use the same query without
+`pool=planar` for the old painted reflection, or omit both flags for the dry
+K13 route. This is an opt-in study, not a change to the catalogue or traversal.
+
+`planar-puddles.mjs` renders the reflected world once into a clipped 512×320
+target, only when the southern puddle bounds are in the camera frustum. The
+reflected camera excludes distant geometry and keeps nearby lights and meshes
+which overlap the shop frontage. No
+decorative reflection plane is added to the scene. The standard pavement
+material samples the reflection inside four irregular, shallow depressions;
+animated ripple distortion breaks up the image near the drain.
+The real pavement is hidden from the reflection pass to avoid feedback.
+`rendererStats()` reports the main and reflected draw counts separately; those
+counts and the captured phone layout are not measurements on a physical iPhone.
+
+Recorded in `rain-proof.json`: 29 poses per layout, 847 unobstructed clearance
+rays each, and pixel-identical dry and legacy-rain opt-outs at four desktop
+camera poses each. Against the full reflected pass, all four checked desktop
+views are pixel-identical with the local cull, while peak reflected calls
+drop from 332 to 246. Portrait adds up to 212 reflected calls. Keep this
+off by default; the visual and runtime tests do not clear the release gate.

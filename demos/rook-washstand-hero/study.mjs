@@ -5,7 +5,7 @@ import {buildHero,waterY,mouth,impact,drain} from './hero.mjs';
 import {flow} from './flow.mjs';
 import {setCourt} from './court.mjs';
 import {drapedLinen} from './linen.mjs';
-export function assembleStudy({scene,camera,paved,layers,blocked,dress,r,curve,opt}){
+export function assembleStudy({scene,camera,paved,layers,blocked,dress,r,curve,opt,reflectDetail=null}){
  const yard=opt.get('take')==='hero';
  const V=(...v)=>new T.Vector3(...v),target=V(-3.26,1.01,-4.96),datum=V(-3.26,.056,-4.99);
  const control=new T.Group();control.add(basin(),tap());
@@ -55,6 +55,6 @@ export function assembleStudy({scene,camera,paved,layers,blocked,dress,r,curve,o
    const phone=innerWidth<600;
    camera.position.set(-2.08,1.51,-3.18);camera.lookAt(target);
    camera.fov=phone?54:45;camera.updateProjectionMatrix();
-   r.render(scene,camera);
+   reflectDetail?.();r.render(scene,camera);
  }};
 }

@@ -155,4 +155,15 @@ patch(" window.galleryProof=()=>",""" const bayRoot=scene.getObjectByName('Non-w
  window.galleryProof=()=>""")
 patch("exposure:r.toneMappingExposure,pathM:","exposure:r.toneMappingExposure,hero:hero.proof,serviceLight:{active:!!lantern,blue,reducedLamps},workBay:bay,quarry:opt.get('quarry')==='beds',clerestory:opt.get('frontage')==='clerestory',courses:opt.get('courses')==='worn',pathM:")
 patch(" window.measureAtLowRasterScale="," window.setBankDetail=()=>hero.detail();\n window.setHeroTime=(t)=>{hero.setTime(t);animateBay?.(t);r.render(scene,camera);};\n window.measureAtLowRasterScale=")
+patch("import {compileRunoff} from './runoff.mjs';",
+      "import {compileRunoff} from './runoff.mjs';\nimport {planarPuddles} from './planar-puddles.mjs';")
+patch("if(runoff){weather.runoff=compileRunoff({layers});",
+      "const mirror=runoff&&opt.get('pool')==='planar'?planarPuddles(layers.children[1]):null;\n if(mirror){weather.mirror=mirror.proof;}\n if(runoff){weather.runoff=compileRunoff({layers,mirror});")
+patch("r.setSize(innerWidth,innerHeight,false);r.render(scene,camera);",
+      "r.setSize(innerWidth,innerHeight,false);mirror?.render(r,scene,camera,t*8);r.render(scene,camera);")
+patch("curve:C,opt});","curve:C,opt,reflectDetail:mirror?()=>mirror.render(r,scene,camera,.24):null});")
+patch("triangles:r.info.render.triangles});\n const bayRoot", "triangles:r.info.render.triangles,...(mirror?{reflection:{...mirror.proof}}:{})});\n const bayRoot")
+patch("hero.setTime(t);animateBay?.(t);r.render(scene,camera);",
+      "hero.setTime(t);animateBay?.(t);mirror?.render(r,scene,camera,t);r.render(scene,camera);")
+patch("weather.wetLook='bounded south pavement wetness and projected facade proxy'","weather.wetLook=mirror?'broken runoff with clipped local reflections':'bounded south pavement wetness and projected facade proxy'")
 (p/'study.generated.mjs').write_text(s)
