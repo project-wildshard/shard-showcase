@@ -2,18 +2,19 @@
 
 > Written by: Claude
 
-> **State:** in progress, 2026-12-03. Jake approved the plan
+> **State:** in progress, 2026-12-04. Jake approved the plan
 > (*"Approved"*) and each step after it. Done: ZR1, ZR3–ZR10, ZR12–ZR16
-> (ZR2 dropped). Today: Brasscap R2 merged at 6.82 and Cratefall R3 at
-> 7.02 (both remastered); the catalogue rebuilt from each zone's newest
-> round; all nine rooms hold a fresh brief (`docs/BORROW-R<n>.md`) and
-> the two re-reviewed rooms their new review; the scratch emptied on
-> Jake's word. Board: https://claude.ai/artifact/Ck2ZtXLyRhUrKh2rXGvotG;
-> Cratefall pages: https://claude.ai/artifact/H72Ph986RdRHLKrqcWF5zQ (R3)
-> and https://claude.ai/artifact/3i8zZDydsPWdFCxjhiNqoT (R2 against R3).
-> Open: ZR11 (re-review each room after it builds its brief; Pine
-> Hollow R2 merged at 6.42, Mossgate R2 and its re-shoot running, 2026-12-04) and ZR17
-> (waiting on Jake). Ask: A28.
+> (ZR2 dropped). 2026-12-03: Brasscap R2 merged at 6.82 and Cratefall
+> R3 at 7.02; the catalogue rebuilt from each zone's newest round; all
+> nine rooms got a fresh brief; the scratch emptied on Jake's word.
+> 2026-12-04: Pine Hollow R2 merged at 6.42 (R1 5.40) after its media
+> was re-shot; Mossgate R2 and its re-shoot running. Board:
+> https://claude.ai/artifact/Ck2ZtXLyRhUrKh2rXGvotG; Cratefall pages:
+> https://claude.ai/artifact/H72Ph986RdRHLKrqcWF5zQ (R3) and
+> https://claude.ai/artifact/3i8zZDydsPWdFCxjhiNqoT (R2 against R3).
+> Open: ZR11 (re-review each room after its run), ZR18 (Pine Hollow
+> and Mossgate R2 briefs), ZR19 (the five other R1 briefs redone) and
+> ZR17 (waiting on Jake). Ask: A28.
 
 Saga: [cleanroom saga](2026-11-26-opus-cleanroom-saga-master-PLAN.md),
 beside phase 1. Surveyed 2026-11-30 against this repo at `c2d1d85`.
@@ -132,6 +133,8 @@ merged `REVIEW.md`; briefs as `support/zone-review/briefs/<room>-r1/`
 | ZR15 | **Brasscap R2 and Cratefall R3 briefs.** A triple each (ZR8's way) from the room's new review and ZR14's catalogue, plus the short `ROOM.md`; each room gets `docs/REVIEW-R<n>.md` and `docs/BORROW-R<n>.md` as one pathspec commit pushed to its main (ZR9's way). Waits on both reviews. | both rooms hold both files on origin main, and the board shows the briefs. | done 2026-12-03: triples merged; Brasscap R2 projects 6.82 to 7.15, Cratefall R3 7.02 to 7.23. In the rooms: brasscap `21a5cc2` (REVIEW-R2) and `b644898` (BORROW-R2), cratefall `8f0fa5f` (REVIEW-R3) and `c8c7242` (BORROW-R3). `review_copy.py` takes a round. |
 | ZR16 | **Redo the seven other R1 briefs.** Their reviews still hold (no game change since), but their borrows lean on the old Cratefall (4–12 mentions each) and Brasscap (0–3). A full triple per room against ZR14's catalogue (Jake, question tool 2026-12-03: *"Full redo for all 7"*); `BORROW-R1.md` replaced in each room by a pushed pathspec commit. At most 5 Codex and 5 Opus at once. | all seven rooms' `BORROW-R1.md` on origin main come from the new catalogue. | done 2026-12-03: a fresh triple per room against ZR14's catalogue; `BORROW-R1.md` replaced and pushed: nalati `5a89c8c` (6.16 to 6.81), signal-dunes `787c5c1` (5.94 to 6.45), sky-reach `aef23c4` (5.84 to 6.61), nine-dragon `34f227f` (6.14 to 6.58), pine-hollow `2c8352d` (5.40 to 6.02), driftwood `f23759d` (5.80 to 6.58), mossgate `f386b5a` (5.76 to 6.57). Every `ROOM.md` is 400 words or fewer and names no other room. |
 | ZR17 | **Curb the reviewer gap.** Codex scores higher mostly by citing curated media frames (586 citations against Opus's 79), widest on G and A. A rule in `REVIEWER-BRIEF.md` for the next full round: a score of 8 or more needs a played shot, not only a library frame. Offered to Jake 2026-12-03, not yet answered. | Jake says yes or no; on yes, the brief carries the rule before ZR11's next re-review. | waiting on Jake |
+| ZR18 | **Pine Hollow and Mossgate R2 briefs.** After both R2 reviews merge: rebuild the catalogue from each zone's newest round (ZR14's way: Brasscap R2, Cratefall R3, Pine Hollow R2, Mossgate R2) and re-publish the board; then a triple per room (ZR15's way) and the short `ROOM.md`; each room gets `docs/REVIEW-R2.md` and `docs/BORROW-R2.md` by pushed pathspec commits. Jake, 2026-12-04: *"ok so you will be able to get the new reviews of the two zones and push them ? update all the documents"*. | both rooms hold both files on origin main, and the board shows the new rows and briefs. | open: Pine Hollow's review is in its room (`5454287`); Mossgate's is being reviewed |
+| ZR19 | **Redo the five other R1 briefs again.** Nalati, Signal Dunes, Sky Reach, Nine Dragon and Driftwood: a full triple per room against ZR18's catalogue (ZR16's way), so they borrow from the four rebuilt rooms. Jake, 2026-12-04: *"The BORROW-R1 in the other 5 clean rooms can be updated to BORROW from the now 4 clean rooms at v3/v2 of each of those 4"*. Writers read only (no browser); at most 5 Codex and 5 Opus at once. | all five rooms' `BORROW-R1.md` on origin main come from ZR18's catalogue. | open: waits on ZR18's catalogue |
 | ZR13 | **Empty the scratch.** `tmp/zone-review/` (8.3 GB on 2026-12-02) holds the captures the reviews cite as `O/` and `C/`. After ZR11's last re-review, delete the reviewers' folders, keeping only what a committed review still cites. | `tmp/zone-review/` is gone or under 1 GB and its `.keep` is removed. | done 2026-12-03, on Jake's word ("empty scratch folder please"): `tmp/zone-review/` deleted whole (11 GB), so the `O/` and `C/` shots the reviews cite are gone; the reviews' text and the rooms' `docs/media/` remain. |
 
 Later rounds (round 2 on toward best-in-class) start only on Jake's
