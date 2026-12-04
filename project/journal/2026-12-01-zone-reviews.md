@@ -341,3 +341,15 @@ say R1 and R2 for Pine Hollow and Mossgate, and a Wildshard zone
 keeps its plain name. Jake's next ask: the R2 briefs, then the five
 other rooms' R1 briefs redone to borrow from the four rebuilt rooms,
 once Mossgate's review is in.
+
+## Mossgate re-shot; fast media in practice
+
+Mossgate's library is one build now (`f985a3c`), 36 min on the pool
+with nothing failed. Its first run froze every page a few frames in:
+the browser's 30 fps cap delays a frame with setTimeout, and the
+room's adapter had moved setTimeout onto the game clock, so each
+waited on the other. The gotcha is in the kit README now. Jake asked
+whether fast media works: the pool does (one command, no stalls,
+crashes retried), but 36-42 min is not the 15-min target while fast
+pump is off in every room. Codex scored Mossgate R2 7.27; the Opus
+draft is still playing.
