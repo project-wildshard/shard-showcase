@@ -1,4 +1,5 @@
 import * as T from 'three';
+import {seatShade} from './court-daylight.mjs';
 
 const limits=[-10.65,3.38,-5.48,-3.120];
 const choose=n=>{const t=Math.sin(n*63.269+2.18)*43323.631;return t-Math.floor(t)};
@@ -99,13 +100,13 @@ vec3 flagRefine(vec3 p,vec3 n,float h){
  float t=dot(x,a);return normalize(abs(t)*n-sign(t)*(dFdx(h)*a+dFdy(h)*b));
 }
 `;
-function materialBed(bed=false){
+function materialBed(bed=false,court=false){
  const m=new T.MeshStandardMaterial({name:bed?'Rook grit-filled joints':'Rook cut flagstone faces and bevels',
  color:bed?'#625e53':'#ffffff',vertexColors:!bed,roughness:.88});
- m.customProgramCacheKey=()=>bed?'rook-flag-bed/1':'rook-flag-face/1';
+ m.customProgramCacheKey=()=> (bed?'rook-flag-bed/1':'rook-flag-face/1')+(court?'/stone-seat':'');
  m.onBeforeCompile=s=>{
   s.vertexShader='varying vec3 rookFlag;\n'+s.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\n rookFlag=(modelMatrix*vec4(position,1.)).xyz;');
-  s.fragmentShader=grit+s.fragmentShader.replace('#include <color_fragment>',`
+  s.fragmentShader=grit+(court?seatShade:'')+s.fragmentShader.replace('#include <color_fragment>',`
    #include <color_fragment>
    vec3 p=rookFlag;
    float layer=granular(vec3((p.x+.37*p.z)*23.,(p.y+.22*p.x)*51.,p.z*24.));
@@ -117,16 +118,22 @@ function materialBed(bed=false){
    float h=(layer-.5)*.00188+(pits-.5)*.0015+(salt-.5)*.00045;
    h*=1.-smoothstep(.002,.018,max(length(dFdx(p)),length(dFdy(p))));
   `).replace('#include <normal_fragment_maps>','#include <normal_fragment_maps>\n normal=flagRefine(-vViewPosition,normal,h);');
+  if(court)s.fragmentShader=s.fragmentShader.replace('#include <aomap_fragment>',`#include <aomap_fragment>
+   float seat=stoneContact(rookFlag);
+   reflectedLight.indirectDiffuse*=1.-.62*seat;
+   reflectedLight.indirectSpecular*=1.-.49*seat;
+   reflectedLight.directDiffuse*=1.-.075*seat;
+  `);
  };
  return m;
 }
-export function installCourtStone(scene){
+export function installCourtStone(scene,court=false){
  const parsed=courtStoneGeometry(),[x0,x1,z0,z1]=limits;
  const root=new T.Group();
  root.name='South washstand paving apron';
- const bed=new T.Mesh(new T.PlaneGeometry(x1-x0,z1-z0),materialBed(true));
+ const bed=new T.Mesh(new T.PlaneGeometry(x1-x0,z1-z0),materialBed(true,court));
  bed.rotation.x=-Math.PI/2;bed.position.set((x0+x1)/2,.0611,(z0+z1)/2);bed.receiveShadow=true;
- const stones=new T.Mesh(parsed.g,materialBed());
+ const stones=new T.Mesh(parsed.g,materialBed(false,court));
  stones.receiveShadow=true;root.add(bed,stones);scene.add(root);
  const bounds=parsed.g.boundingBox;
  return {stones:parsed.stones,edgeStones:parsed.edgeStones,draws:2,

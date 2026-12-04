@@ -187,3 +187,18 @@ layouts, 847 unchanged route checks in each, unchanged existing placements,
 and four pixel-identical desktop views with the study off. Thin slates
 do not cast a duplicate shadow over the underlying roof. The full cut
 profile remains visible from the walking route.
+
+### Clear daylight and hand-troweled lime (K18)
+
+Add `&grade=clear&plaster=lime` to the K17 outdoor route. This uses a new
+sun position, cooler sky fill, lower daytime sign lamps, and more legible
+plaster without changing the scene layout. Plaster wear follows the oak
+joints and places water would run. Existing flagstone and lime-grit
+materials receive mapped contact shading under the basin feet and pots;
+it adds no geometry or draw passes. This is an optional proof, not a
+public release. In dusk and rain the daylight flag has no effect.
+
+`daylight-proof.json` records preserved route placement, the 29 poses
+per Chrome layout, 847 checks in each, and the four pixel-exact
+default renders. The lighting and contact shader changes add no draw
+calls or triangles in those samples.

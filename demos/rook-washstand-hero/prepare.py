@@ -145,6 +145,10 @@ ctx="import {rookSlateRoof} from './roof-slate.mjs';\n"+ctx
 a=" for(let j=0;j<36;j++){"
 assert ctx.count(a)==1
 ctx=ctx.replace(a," if(rook&&new URLSearchParams(location.search).get('roof')==='slate')g.add(rookSlateRoof());\n else"+a)
+ctx="import {dressedLime} from './dressed-lime.mjs';\n"+ctx
+old="const upperRender=upperFrame?rookRender('#706351','#9a8e78','frame-upper'):upper;"
+assert ctx.count(old)==1
+ctx=ctx.replace(old,"const upperRender=upperFrame?(new URLSearchParams(location.search).get('plaster')==='lime'?dressedLime():rookRender('#706351','#9a8e78','frame-upper')):upper;")
 (p/'baseline.generated.mjs').write_text(ctx)
 s=(p/'../rook-after-rain/study.generated.mjs').read_text()
 def patch(a,b):
@@ -208,4 +212,9 @@ patch("const flags=!blue&&!opt.has('dusk')&&opt.get('courtstone')==='flags'?inst
 patch(" const wash=scene.getObjectByName('Rook washstand — recessed draw-water niche');",
       " const wash=scene.getObjectByName('Rook washstand — recessed draw-water niche');\n const roof=scene.getObjectByName('Rook hand-cut slate eaves');")
 patch("workBay:bay,...(flags?", "workBay:bay,...(roof?{slateRoof:roof.userData.slateRoof}:{}),...(flags?")
+patch("import {installCourtStone,dryDrainCourse} from './court-stone.mjs';",
+      "import {installCourtStone,dryDrainCourse} from './court-stone.mjs';\nimport {courtDaylight} from './court-daylight.mjs';")
+patch("const flags=flagCourt?{...installCourtStone(scene),","const gradeName=opt.get('grade');\n const gradeActive=flagCourt&&!blue&&!opt.has('dusk')&&gradeName==='clear';\n const flags=flagCourt?{...installCourtStone(scene,gradeActive),")
+patch(" scene.updateMatrixWorld(true);\n const C=new", " const grade=gradeActive?courtDaylight({scene,sky,sun,r,lantern,name:gradeName}):null;\n scene.updateMatrixWorld(true);\n const C=new")
+patch("workBay:bay,...(roof?", "workBay:bay,...(grade?{courtDaylight:grade}:{}),...(roof?")
 (p/'study.generated.mjs').write_text(s)
