@@ -1,0 +1,19 @@
+{
+  "demos/east-gate-verge/gate.mjs": "fd2f165df80bdcfa52f1fdbe3e3624a206b6e9a61ea09ada57567a6a64709798",
+  "demos/east-gate-verge/terrain.mjs": "f9d510d575129db33656a998b070d08d3243644717b3911b8008b3b31f9313d1",
+  "public/assets/wildshard-art/east-gate-central-span.glb": "a0694bf433bcd12e14d0f41334f374f005b9b72a6c36f984a870f6b3ef8a97e3",
+  "public/assets/wildshard-art/haul-crate.glb": "d7a5f8fcb2b835d0c0c77c3051ebd950ed449dc2c563e10779fdc5f01cc6bb44",
+  "public/assets/wildshard-art/market-awning-stall.glb": "b240fd8056db68d9b1caeaefc61459de4171f1345782726b0da40d0a1c614f04",
+  "public/assets/wildshard-art/wall-lantern.glb": "bdbdce040eee6e60693e110cdcdb25e1abc93d80ed4f79f7d2e72fc5490ecc09",
+  "public/assets/wildshard-art/wsc-arch-002-industrial-wall-bay.glb": "24f3a7736d111033d724f0f6244c4d10f757fe3066ea1b8b12d5ef60a5a6f625",
+  "public/assets/wildshard-art/wsc-module-003-seam-gate-post.glb": "dce22d88b123d62ad5df6b1a360a2032ab88a6b55d6c0e3e60a299d9f1d40670",
+  "public/assets/wildshard-art/wsc-module-005-east-gate-tower.glb": "251b2e5913a394c07dce4f4399706fe3a66894e4b150a8ba8a74ec8bb55b09e5",
+  "public/assets/wildshard-art/wsc-module-031-x-braced-seam-gate.glb": "94d7324d6d2434b0585128b950158340f3c53ed11dfee8e6769f2644d81ebe97",
+  "public/assets/wildshard-art/wsc-prop-012-deciduous-tree-far.glb": "33f381e232b215c9fa21e81ceb020212f092b8ca669b2fe76d9f1627a910ada9",
+  "public/assets/wildshard-art/wsc-prop-014-planter-bed.glb": "ac39cc51273c0d25c3b5c4cb957b4c71e4d427992b9d219152f89195332da7d7",
+  "public/assets/wildshard-art/wsc-prop-015-pennant-string.glb": "eddeb06d8d0a2f62925aba6c288fb801671b3555c2d4f42bfd1cec320a9d3825",
+  "public/assets/wildshard-art/wsc-prop-016-town-banner.glb": "2dc88fdd381683bd89ac331f5c35971babce7aaf6a24df647e9edb3f30f0ddfc",
+  "public/assets/wildshard-art/wsc-prop-046-conifer-tree-far.glb": "43362bfe9c1673367c0065eef2eb88759564a69df379feb2f27dc140e9a699a6",
+  "public/assets/wildshard-art/wsc-prop-054-yard-shed.glb": "fd3f5e9c0964375df9e54cf342fa9707ce2fba4e8d7df763ab258c33c195d291",
+  "public/assets/wildshard-art/wsc-prop-057-foundry-furnace.glb": "0c47183c8f38699661f527d01b8e85a4891e03ec898cabd028b07568e32b8530"
+}
