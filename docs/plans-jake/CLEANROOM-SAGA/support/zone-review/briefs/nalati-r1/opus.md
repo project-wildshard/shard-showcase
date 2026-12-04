@@ -1,505 +1,541 @@
 # Round-1 brief: Nalati Grasslands (opus draft)
 
-> Written by: Claude (Opus 5.5, brief writer lane `opus`)
+> Written by: Claude (Opus 5.5, brief writer, a clean room)
 
-- **Room:** Nalati Grasslands (`nalati`), clean room
-- **Review:** the merged round-1 review at SHA
-  `62b9bfea7c548ab644e59092f26b5676d31e89f7` (the room has changed only
-  in its media and docs since)
-- **Round:** R1, a redo against the catalogue rebuilt on 2026-12-03
+- **Room:** Nalati Grasslands (`nalati`), repo
+  `~/projects/game-demos/nalati-clean-room`
+- **Review SHA:** `62b9bfea7c548ab644e59092f26b5676d31e89f7` (merged
+  review of 2026-12-01). The room's head today, `723f679`, adds only
+  media and docs on top of it; the game is unchanged.
+- **Scores (merged):** overall **6.16**; G 6.33, W 7.08, M 6.42,
+  A 5.88, U 4.90, P 6.33 (U4 and P6 `?`).
+- **Weakest categories:** U (4.90) by a distance, then A (5.88). G, P
+  and M sit between 6.3 and 6.5; W already clears 7.
 - **Author:** opus
-- **Date:** 2026-12-03
+- **Date:** 2026-12-04
+- **Round:** 1 (redo against the catalogue rebuilt 2026-12-04)
 
-| Category                              | Score | `?` |
-|---------------------------------------|------:|----:|
-| G Graphics                            |  6.33 |   0 |
-| W Good zone, good content, good world |  7.08 |   0 |
-| M Good and fun MMO                    |  6.42 |   0 |
-| A Well animated, well detailed        |  5.88 |   0 |
-| U UI and HUD well designed            |  4.90 |   1 |
-| P Polished and detailed, no slop      |  6.33 |   1 |
-| **Overall**                           |  6.16 |   2 |
-
-**Weakest categories:** U (4.90), then A (5.88), then G and P (6.33)
-and M (6.42). W is the only category at 7 or more. The lowest rows
-are U2 (0), U3, U10 and U11 (4), and M1, M7, A1, A7 and P4 (5).
+The aim: U and A up toward 7, and M across it, without touching what
+already works (the eleven-chapter story, the hub, the day cycle, the
+three bosses, the ending). The first fights, the empty-feeling steppe
+and the busy HUD are the three things that cost this zone the most.
 
 ## 1. Fix first
 
-Everything here is broken or near broken, and comes before any new
-work. Each entry stands alone.
+Broken or near-broken things, before any new work. The first fight's
+fairness (both players died at level 1 inside five minutes) is the
+first borrow below; it is not repeated here.
 
-### 1.1 There is no loading screen
+1. **There is no loading screen.** From opening the page to the title,
+   the player sees a blank dark-navy page with nothing on it: no art,
+   no words, no progress. Build a real loading card in the zone's own
+   look: a painted plate of the valley (river, yurts, the snow range),
+   one line of steppe lore, one practical tip in player words, and a
+   progress bar that moves through named stages in the world's voice
+   (for example "Pitching the yurts", "Driving the herd up", "Hanging
+   the sky"). It hands straight to the live title. **Check:** on a cold
+   load with an empty cache at 402x874, the card is up within 0.5 s of
+   the first paint, shows art, a lore line, a tip and a bar that passes
+   at least three named stages; at no moment is the page blank for more
+   than 0.3 s. Same in landscape and on desktop.
 
-- **Wrong:** from the first paint until the title appears, the page is
-  a plain dark fill with nothing on it: no art, no words, no progress.
-- **Where a player meets it:** every cold start, on every device; on a
-  phone on a slow connection it is the first thing they see.
-- **Fix:** a loading screen drawn from the very first paint, before
-  the game's code arrives. Behind it, a painted view of the valley
-  with the snow range under a warm low sun. Over it: the zone's name,
-  a short lore line that rotates (the herd, the storms, the king who
-  sleeps in gold, the stone men who wake at dusk; eight to twelve
-  lines), and a practical tip that rotates every five to six seconds
-  (written for touch on a phone, for keys on a desktop). Progress in
-  three to five named parts, in the world's words rather than file
-  sizes ("the valley", "the people of Aq Bulaq", "the herd", "the
-  sky"), each with its own bar. And a small one-thumb toy to play while
-  it loads: a game of asyk, flicking a knucklebone at a row of bones
-  and counting the ones knocked out of the ring.
-- **Check:** on a throttled first load, the painted screen shows
-  within half a second of opening the page; every part's bar moves to
-  full; the tip changes at least once; a tap on the toy flicks a bone
-  and the count goes up; the screen hands to the live title with no
-  blank frame between.
-- **Source:** Cratefall R3, U2 8: a crate-stacking toy, zone lore,
-  rotating tips, a landmark behind and per-part progress (its review's
-  U2 note; `docs/media/features/loading-p.jpg` in
-  `showcase-zone-clean-room` at `17710a1`). Its weakness, a parts list
-  in megabytes and file counts, is left out on purpose.
+2. **The night host kills a level-3 player on the horse step.** The
+   main quest sends a level-3 player up to the Horse-Master's yurt on
+   the Sky Meadow; at night the level-9 ghost riders of the host ride
+   right there, kill on arrival, and the player wakes 275 m back at the
+   camp fire, and dies again on the next night return. Move the host's
+   ride well away from the yurt and from the road that leads to it, or
+   hold the host back from that meadow until the chapter that sends the
+   player against it. Make it a rule for the whole main quest: no foe
+   more than three levels above a step's intended level spawns within
+   50 m of that step's path, by day or by night. **Check:** a level-3
+   save sent to the Horse-Master at 23:00 game time, three nights in a
+   row, arrives and talks with no ghost rider coming within 40 m; a
+   script walks every main-quest step's path at noon and at midnight and
+   lists no foe band over the three-level margin within 50 m.
 
-### 1.2 The night host waits at the horse step
+3. **The way back up to the Sky Meadow can wall a player, and the
+   camp snags.** From a camp-fire respawn the zone's own bot stood
+   blocked at the cliff foot below the Sky Meadow for 900 game-seconds.
+   In the camp, the hero wedged on the corral fence and a cart for
+   about ten seconds, and fights wedged among trees and between balbal
+   stones. Give the climb from camp to the meadow one clear, readable
+   way up (a herders' track or switchback a thumb can hold), and clear
+   the collision around the corral, carts, trees and standing stones so
+   that nothing on or beside a route stops the hero. **Check:** from a
+   camp-fire respawn, ten bot runs and one run by hand on touch reach
+   the Horse-Master in under two minutes on foot with no block; walking
+   a lap of the corral and the camp carts with the stick held never
+   stalls the hero for more than one second; a fight among the balbals
+   never pins the hero for more than one second.
 
-- **Wrong:** the level-9 riders of the night host ride past the
-  Horse-Master's yurt, which is exactly where the story sends a
-  level-3 player for the horse. Arriving there at night kills them,
-  and they wake 275 m back at camp, so every night return repeats it.
-- **Where:** the Horse-Master's yurt and the running ground beside it,
-  after dark, at the step that sends you there.
-- **Fix:** the yurt and its approach are safe ground. Move the host's
-  ride so it never comes within 80 m of the yurt or the road up to it,
-  or hold it off that ground until the player is level 8.
-- **Check:** a level-3 hero arrives at the yurt three times at night
-  (22:00, 00:00, 03:00 by the game clock) and meets no foe above level
-  5 within 80 m; the step is finished without a fight.
+4. **The camera goes inside things.** Three places: after dismounting
+   and drawing the bow on the crags, the first-person view sat inside
+   rock until the crosshair was buried; in conversation the camera sits
+   inside the hero's hat or quiver; in a close fight it clipped into a
+   wolf. The camera must pull in in front of whatever is behind it
+   rather than pass through it, the first-person eye must always start
+   in open air, and the talk camera must frame the speaker's face over
+   the hero's shoulder with the hero's head clear of the lens.
+   **Check:** dismount and draw the bow at twenty spots on the crags:
+   the crosshair is over open view every time, with no frame inside
+   geometry after the swap; talk to every named person in the camp: in
+   each shot the speaker's face is unobstructed and no part of the hero
+   is cut by the near edge of the view; a staged fight with a wolf at
+   point-blank range shows no frame with the camera inside the wolf.
 
-### 1.3 Walled at the cliff below the Sky Meadow
+5. **Desktop aim is a hold, not a toggle.** With a ranged weapon drawn,
+   right-click raises the aim only while the button is held and drops
+   it on release. Make one right-click raise the aim and the next one
+   lower it, with "hold to aim" as a setting. **Check:** on desktop with
+   the bow drawn, press and release right-click once: the view stays in
+   aim; press and release again: it leaves aim. With the setting
+   switched to hold, the old behaviour returns.
 
-- **Wrong:** waking at the camp fire after a death, the way back up to
-  the Sky Meadow is not clear: a thumb-driven run stood at the cliff
-  foot for fifteen minutes of game time and never got up. Separately,
-  the hero wedges for about ten seconds between the corral fence and a
-  cart in camp.
-- **Where:** the cliff foot below the Sky Meadow, with the quest
-  marker above it; the corral corner in Aq Bulaq.
-- **Fix:** a clear way up that a player can see from the cliff foot (a
-  marked path, a cairn line or a switchback), and a tracker that leads
-  to the way up rather than the straight line to the marker. Clear the
-  gap at the corral so the hero slides along the fence and the cart.
-- **Check:** from a camp respawn, five runs reach the Sky Meadow in
-  under three minutes each, by hand on touch and by the game's own
-  bot; walking the corral fence end to end never stops the hero.
+6. **Escape does not close panels cleanly on desktop.** From the map,
+   Escape reopens the pause panel instead of returning to play; from
+   pause, Escape does nothing. Escape closes the top panel and returns
+   to play; from play with nothing open it opens pause; from pause it
+   closes pause. **Check:** open map, Escape: play, no panel. Open
+   pause, Escape: play. Open bag, then map from it, Escape twice: play.
 
-### 1.4 The camera goes inside things
+7. **Bought armour never shows on the hero.** The felt coat (a white
+   felt coat in the shop and the bag) changes the stats, but the hero
+   stays in the blue coat; only weapons show on the body. Every worn
+   item (coat, hat, boots, belt or sash, whatever the slots are) must
+   change the hero's model, in the world and in the bag's preview.
+   **Check:** buy and equip the 20-tenge felt coat: the hero's coat is
+   white felt in third person, in first-person sleeves where the bow
+   shows them, and in the bag; equip each armour item in the game in
+   turn: every one changes the look.
 
-- **Wrong:** the play camera ends up inside the scenery or the hero:
-  after a dismount and a bow draw at the crag, first person sits
-  inside the rock and buries the crosshair; the talk camera sits inside
-  the hero's hat or quiver; the camera clipped into a wolf in a fight;
-  and the Rim of the Sky look-out, a main-quest beat, framed a dark
-  slope of grass and a warning strip at night.
-- **Where:** the leopard crags, any conversation, close fights in
-  camp, and the Rim of the Sky.
-- **Fix:** the third-person camera pulls in rather than passing
-  through rock, wood, felt, the hero or a foe. First person always sits
-  at the hero's eyes with the near plane clear of the face of a cliff.
-  The talk camera frames the speaker over the hero's shoulder from a
-  spot that is checked clear. The look-out sets its own view down the
-  valley to the camp, by day or night, lit well enough to read.
-- **Check:** ten dismount-and-draw swaps against the crag face with
-  the crosshair in clear view every time; every named person talked to
-  in camp with no frame showing the inside of the hero; the look-out
-  at noon and at midnight both show the valley, the roads and the camp.
+8. **Lost lambs need the hero within a metre to pick up.** Finding a
+   lamb by its column of light and then circling it to touch it is
+   fiddly. Pick a lamb up from about 2.5 m, or show a prompt from 4 m.
+   **Check:** walking past a lamb at 2 m on foot, and riding past at
+   3 m, picks it up without stopping.
 
-### 1.5 Right-click aim is a hold on desktop
+## 2. Five borrows, ranked
 
-- **Wrong:** on a desktop, aiming the bow lasts only while the right
-  button is held; letting go drops the aim.
-- **Where:** any bow or javelin aim with a mouse.
-- **Fix:** right-click is a toggle: one click raises the aim and it
-  stays up after the release; the next right-click, a holster or a
-  melee swing lowers it.
-- **Check:** press and release the right button: still aimed after
-  two seconds; click again: back in third person.
+### Borrow 1. The first hunt teaches, and fights stay fair
 
-### 1.6 Escape fights the panels
+**Lifts:** M7 5 → 7, W1 6 → 7, U11 4 → 6, G6 6 → 7.
 
-- **Wrong:** on a desktop, Escape from the map reopens the pause
-  panel, and Escape does not close the pause panel.
-- **Where:** any open panel on a desktop.
-- **Fix:** Escape closes the topmost panel; with nothing open it opens
-  pause; in pause it closes pause.
-- **Check:** map, Escape (map shut, play); pause, Escape (pause shut,
-  play); bag over map, Escape twice (both shut, play).
+**Build:**
 
-### 1.7 Bought armour never shows on the hero
+The opening teaches a herder to fight wolves before it tests them.
 
-- **Wrong:** the Felt Shapan is a white coat in the shop and the bag,
-  and it adds its armour, but the hero stays in the blue chapan. Only
-  weapons show on the body.
-- **Where:** after buying and wearing any coat, hat or boots.
-- **Fix:** every worn clothing slot changes the hero's model.
-- **Check:** buy and wear the Felt Shapan: the hero is in a white coat
-  in play, in the dialogue close-up and after a reload from the title.
+- **One wolf at a time at the start.** While the player is level 1 or
+  2, at most one wolf attacks at once and at most three know the player
+  is there; the others circle at 6 to 10 m, howl and wait their turn,
+  which is how a pack hunts anyway. From level 3, at most two attack at
+  once, on foot and in the saddle alike (bosses aside). The first
+  hunt's wolves sit in groups of two or three, at least 30 m apart, so
+  one pull never drags in the next group. The wolves of the corral raid
+  near camp are levels 1 to 2 and obey the same cap.
+- **One lone yearling first.** On the way from the camp to the first
+  hunt, one yearling dozes alone by the road. The first time the
+  player meets it, the game teaches the fight on it: guard on its
+  windup, dodge its leap, then cut.
+- **A reason to guard.** A guard timed in the last moments of a wolf's
+  windup knocks the wolf down and open for about 1.5 s, and every blow
+  in that window lands double, with a short line the first time ("He's
+  down: strike!"). The first skill is taught the first time it can be
+  used, on a target that makes it worth using.
+- **Attacks you can see in the grass.** Replace the flat orange strip
+  under a charging foe with a painted ground mark in the zone's palette
+  (a brushed ochre crescent or lane that fills toward the moment of the
+  hit and flares red at the strike). Wolf windups at levels 1 to 4 last
+  at least 0.6 s. Tall grass within about 4 m of a foe that is fighting
+  the player bows down, so the foe and its mark always show; out of a
+  fight the grass still hides you and them.
+- **Warnings from behind.** A red arc at the edge of the screen points
+  at any foe winding up an attack outside the view, at least 0.5 s
+  before it lands.
+- **Hints once, in thumb words.** Six short hints, each shown once, the
+  first time it matters, one at a time in the toast slot: getting
+  around (stick, sprint at the rim), guard on the windup, dodge, tall
+  grass (crouch to hide, and the wolves hide too), the bow (draw, drag
+  to aim), and the horse (whistle, gallop). On a phone they speak of
+  thumbs and buttons; on desktop of keys. The pause panel on a phone
+  shows the touch controls, not the keyboard legend.
 
-### 1.8 The opening wolves kill a level-1 player
+**How to check:**
 
-- **Wrong:** a new player is killed inside five minutes: the raid on
-  the flock and the roaming yearling packs overlap, so the first fight
-  can be five wolves at once, before guard or dodge has been taught.
-- **Where:** the corral and the meadow edge near camp, from minute 3.
-- **Fix:** the quest's wolves and the raid stand apart from the roaming
-  packs (at least 40 m between groups at level 1 to 3), and no group
-  near camp is larger than three.
-- **Check:** from a fresh save, an attack-only run (it never guards or
-  dodges) finishes the raid and the six-wolf step with no death and
-  never below a quarter of its health.
+- Ten fresh level-1 saves run by a bot that only presses the main
+  attack: the combat log never shows more than one wolf attacking at
+  once before level 3, never more than two after, and at least eight of
+  the ten runs finish the first hunt and the corral raid with no death.
+- The same fights run by a bot that guards on windups take at most half
+  the damage of the attack-only bot.
+- A fresh run by hand on touch reaches level 2 inside five minutes with
+  no death.
+- A frame capture of every wolf windup in the first hunt shows the
+  ground mark and the wolf in view through the grass; a wolf attacking
+  from behind shows the edge arc before the hit.
+- Each of the six hints fires exactly once in a 15-minute opening and
+  never again on a second run of the same save.
 
-### 1.9 The lambs are hard to pick up
+**Source:** Cratefall R3 (M7 7, the only zone at 7; U11 7). Its merged
+review: "the game lets one band-1 camp robot and at most two outdoor
+robots attack at once (bosses aside) ... Orange and red ground rings
+telegraph attacks, a red edge arc warns of off-screen hits"; and for
+hints, "Each tip (Getting around, Fighting, Skills, Night shift, Two
+weapons, Ranged weapons) appeared once, near the action that needed
+it". Shape and amount: six tips, a cap of one attacker at the first
+band, two after. Its own weakness says the cap alone is not enough
+(walking through camps woke a dozen mites that queued up), hence the
+"at most three aware" rule here. The edge markers show in
+`showcase-zone-clean-room/docs/media/features/long-shift-wave-p.jpg`
+("red markers at the screen's edges pointing to robots out of view").
+The guard-into-counter window is Mossgate R2's shape ("It missed and
+is open: every blow lands double").
 
-- **Wrong:** a lost lamb is picked up only within about a metre, so
-  finding one means circling it.
-- **Where:** the Five Lost Lambs side quest.
-- **Fix:** the pick-up prompt shows within three metres.
-- **Check:** walk past each lamb at two and a half metres: the prompt
-  shows and the lamb is taken in one tap.
+### Borrow 2. Other riders on the steppe, and a light chat
 
-## 2. Five borrows
+**Lifts:** M1 5 → 7 (with borrow 4), U10 4 → 6, M4 6 → 7,
+W11 6 → 7 (with borrow 3), W9 6 → 7 (with borrows 1 and 4).
 
-### Borrow 1: Fair fights you can read through the grass
+**Build:**
 
-**Lifts:** M7 5 → 7, W1 6 → 7, G6 6 → 7, M2 6 → 7.
+The steppe is not empty: other herders, hunters and travellers ride
+it, and they talk.
 
-**Build:** Make every fight fair, readable in tall grass, and a
-question the sabre alone cannot answer.
+- **Named riders.** Six to eight named riders of the steppe, each with
+  a level (spread from 2 to 14 across the bands), a title under the
+  name in the zone's own voice (a horse trader from a lower aul, two
+  young eagle hunters, a kokpar rider, a pilgrim to the stone warriors,
+  a wolf-hunter), their own look and horse. They ride the roads, fight
+  wolves and boars at their own level in the distance, rest at the
+  camp fire, water their horses at the river and race on the race
+  grounds. They never join the player's fights or take the player's
+  kills or loot.
+- **A light chat.** Chat is one icon with a count badge, never an open
+  window on a phone. It opens to a sheet with an all, a zone and a
+  system tab and six quick replies plus a few emotes (a greeting,
+  thanks, "on my way", "well ridden", a wave, a bow from the saddle).
+  The player cannot type; riders answer a reply within about five
+  seconds. On desktop the same sheet can stay as a small pane in the
+  lower left that fades when quiet.
+- **They talk about the world.** Riders' lines react to what is going
+  on: dusk coming and the stones waking, a storm building over the
+  Table, the herd running, a happening starting, the player's level-up
+  or a race medal, and later the Khan's fall. Write enough lines that
+  none repeats within a 15-minute session.
+- **Happenings you can see from afar, and that leave a mark.** Each of
+  the five happenings raises a signal visible from at least 200 m (a
+  shepherd's horn and a column of dust over the flock for the wolf
+  raid, a dust wall for the stampede, pale lights along the ridge for
+  the ghost procession, smoke for the caravan ambush; the storm already
+  shows). At least one named rider rides to each happening within a
+  minute of its start and fights beside it at a distance. On success,
+  riders cheer in chat and the reward lands; on expiry something stays
+  changed until the next dawn (a lamb missing from the corral and the
+  shepherd's line about it, a burnt cart on the caravan road).
+- **Race boards.** Each race lists the riders' best times beside the
+  player's, so a medal is beaten against people.
 
-- **One at a time at first.** At levels 1 to 4, one foe attacks at a
-  time; the rest of the pack circles at five to eight metres, growls
-  and feints, and steps in only when the first falls back. Above that,
-  at most two attack at once on foot and two at the gallop, bosses
-  aside.
-- **Warnings drawn in the world's own paint.** Each attack's warning
-  is a brushed shape on the ground in the warm palette (an amber lane
-  for a charge, a ring for a pounce) that fills toward red at the
-  moment of the hit, at least half a second before it. It sits above
-  the grass so tall grass never hides it, and the grass bends flat
-  within three metres of a fight so the foe's wind-up pose shows.
-- **Warnings from behind.** Any attacker winding up outside the view
-  draws a red arc at the screen edge on its side, from the start of
-  the wind-up to the hit.
-- **Know what you face.** Each name plate's level takes the colour of
-  the gap to yours: grey three or more below, green one or two below,
-  gold level, orange one or two above, red three or more above, with a
-  skull at five above.
-- **An answer for each family.** Each foe family has one move the
-  attack button does not solve. A boar's charge knocks you down unless
-  you sidestep it, and a sidestep leaves its flank open for a stagger.
-  A leopard's pounce from above is caught on a guard and answered with
-  a counter. A raider at the gallop is unseated by a javelin or a
-  levelled spear. A stone warrior's hide cracks only to the axe's
-  heavy blow. A guard timed on the glow staggers any foe for a beat.
+**How to check:**
 
-**Check:** in ten fights at levels 1 to 4, never more than one foe
-swinging at once; a portrait capture in Wolf Meadows grass shows a
-wolf's warning shape and wind-up at ten metres; every wind-up from
-outside the view draws the edge arc; a level-3 hero sees a red plate
-on a level-9 foe; for each family, a fight that uses its answer ends
-in at most half the time of a fight that only presses attack.
+- In a 15-minute fresh opening by hand: at least five times a named
+  rider is within 40 m of the player; the chat badge lights at least
+  six times; at least two lines refer to something the player did or
+  saw; no line repeats.
+- A quick reply gets a rider's answer within five seconds, every time
+  in ten tries.
+- From the camp, the wolf raid's signal is visible in a capture taken
+  200 m away; a named rider is at the raid within 60 s of its start.
+- Letting the raid expire leaves a lamb missing from the corral until
+  the next dawn; winning it shows the riders' cheer in chat.
+- Every race board lists at least five rider times.
 
-**Source:** Cratefall R3, M7 7 (its catalogue "Best"): one band-1
-attacker and at most two outdoors, orange and red ground rings, a red
-edge arc for off-screen hits, and elites that each ask for a specific
-answer ("sweep the brood, overload the pylon, strike the planted
-fist"); the media caption "A telegraph: red means leave" in
-`docs/media/combat/README.md` (`showcase-zone-clean-room`, `17710a1`)
-says the shortest wind-up is 0.5 s. Con colours from Brasscap R2, M2
-7: "plates show each foe's level with con colours".
+**Source:** Cratefall R3 (M1 7, M4 7, U10 7, W11 8). Merged review, M1:
+"Simulated adventurers chat about what is happening, turn up at the
+supply drop by name (Dace Morrow, Hollis Brae) and answer quick
+replies; Kestrel reacted to a level-up". U10: "Chat is an icon with a
+count badge on the phone, opening to channels with quick replies and
+emotes". W11: the supply drop's "light beam seen across the zone, a
+countdown ... named adventurers arriving". Media:
+`showcase-zone-clean-room/docs/media/features/adventurers-p.jpg` and
+`features/zone-chat-p.jpg` (tabs, adventurers' lines, four quick
+replies and emotes; "the zone's adventurers answer"). Its weaknesses
+("the chat replies become recognisable as authored", and Mossgate R2's
+"few walk the roads, and their lines repeat") set the no-repeat and
+on-the-road rules here. Mossgate R2's chat sheet (six quick replies on
+number keys) sets the reply count.
 
-### Borrow 2: Riders of other auls, and a valley chat
+### Borrow 3. A HUD that rests, one timer chip, a minimap that tells
 
-**Lifts:** M1 5 → 7, M4 6 → 7, U10 4 → 6, U5 6 → 7, A7 5 → 6 (with
-borrow 5).
+**Lifts:** U3 4 → 6, U6 6 → 7, W11 6 → 7 (with borrow 2); the phone
+layout (U4) stays unscored until it is played on an iPhone.
 
-**Build:** Make the valley feel shared with other people.
+**Build:**
 
-- **The riders.** Five to eight named riders from other auls and the
-  road, each with a name and a short title under it, a level that
-  fits the band where they ride, their own horse and their own look.
-  They travel between the camp, the roads and the places that fit
-  their level, fight their own foes in the open, rest at the fire at
-  night, and turn up at a happening while it runs (borrow 5). They
-  never join the player's fight, take a kill the player's quest
-  counts, or touch the player's loot.
-- **The chat.** One small chat icon in a bottom corner with a count
-  badge; nothing else on the screen. It opens a drawer with tabs (all,
-  valley, trade, system). The riders talk about what is really going
-  on: wolves at the flock now, a storm building over the high table,
-  the host on the ridge tonight, kokpar at the running ground, a
-  rare boar seen at the shallows. At most one line a minute while
-  nothing happens, more during a happening. The player cannot type:
-  four quick replies (a greeting, thanks, on my way, well ridden) and
-  three emotes (a wave, a hand on the heart, a raised whip), and
-  nearby riders answer within a few seconds.
-- **On a desktop,** a small chat pane bottom left with the same tabs,
-  folded by default to one line.
-- **Loot and XP lines** go to the system tab, not the screen.
+When nothing is happening, the steppe fills the screen.
 
-**Check:** in the first five minutes from a fresh save, at least two
-named riders seen in the open; a chat line names a happening within
-30 s of its start; a quick reply is answered inside ten seconds; at
-least one rider arrives at every happening seen; the chat badge counts
-up while the drawer is shut and clears when it opens.
+- **At rest** (exploring at full health, not sprinting): only the
+  minimap with its clock, one quest line beside it, one menu glyph,
+  the chat icon, and on a phone the stick and the pad. Health and
+  stamina appear when hurt, in a fight, while sprinting or galloping,
+  or when they change, and fade three seconds after. The level badge
+  shows when it changes and in the character screen.
+- **One menu glyph.** The four small menu buttons become one glyph of
+  at least 44 pt that opens a sheet with the bag, the quest log, the
+  map and the pause panel.
+- **One toast slot.** One notice at a time, 2.5 s each, in a band at
+  the top of the screen; loot of the same kind merges into one line
+  ("+3 wolf pelts"). "Discovered" and "Quest updated" are one-line
+  notices in that band, never a banner across the middle. Nothing is
+  drawn between 30 % and 70 % of the width and 22 % and 75 % of the
+  height except prompts, combat numbers, the crosshair and the
+  waypoint.
+- **One timer chip under the minimap.** Any timed thing (a happening,
+  a race, the courier ride) takes over one chip under the minimap:
+  its name, time left, an arrow and the metres to it. It shows even
+  while the main quest is tracked. If two timers run, the nearer one
+  shows and the chip counts the other.
+- **A pad inside the thumb budget.** At most seven thumb buttons in any
+  state, the mounted boss fight in landscape and a stocked potion
+  included; one large primary (about 18 % of a landscape phone's
+  height), every other button at least 44 pt, icons only. Things used
+  less than once a minute (potion, whistle, eagle, emotes) live in a
+  quick wheel off one button. No floating name plate draws under a
+  pad button in landscape.
+- **A minimap that tells you what is near.** At least 100 px on a
+  phone. Marks for a yellow "!" giver and a "?" turn-in, the bounty
+  board, the camp fire, a running happening, and found hoards and
+  petroglyph stones; an edge arrow when the goal is off the disc; the
+  level band of the ground you stand on as a small badge.
 
-**Source:** Cratefall R3, M1 7 (the only 7): "simulated adventurers
-chat about what is happening, turn up at the supply drop by name …
-and answer quick replies"; U10 7: "chat is an icon with a count badge
-on the phone, opening to channels with quick replies and emotes"; U5
-8 has a chat window with tabs on desktop. Media:
-`docs/media/features/zone-chat-p.jpg` and `adventurers-p.jpg` in
-`showcase-zone-clean-room` at `17710a1` (four named adventurers, five
-tabs, four quick replies). Brasscap R2 U10 7 is the second shape: an
-icon with a "1 for you" badge and Talk quick replies.
+**How to check:**
 
-### Borrow 3: A quiet HUD that teaches each thing once
+- Captures at rest at 402x874, 874x402 and 1440x900: at most four HUD
+  items outside the thumb area, and no health bar.
+- A 15-minute opening with a frame grab every two seconds: nothing in
+  the middle box but prompts, combat numbers, the crosshair and the
+  waypoint; never more than one toast on screen.
+- The largest pad count over every state (on foot, bow drawn, mounted,
+  boss, potion stocked) in portrait and landscape is seven or fewer;
+  every menu and pad button measures at least 44 pt.
+- With the main quest tracked, the wolf raid's time left and direction
+  show in the chip for its whole run.
+- Standing in the camp, the minimap shows every giver with a quest for
+  the player, the board and the fire.
 
-**Lifts:** U3 4 → 6, U11 4 → 6, and the phone layout (unscored until
-it is played on the phone).
+**Source:** the outside bar (no zone reaches 7 on U3; best 6). Jake's
+own HUD rulings: nothing permanent and busy, one chip under the minimap
+that an activity takes over, one toast slot for 2.5 s, HP only in
+combat, chat as an icon with a badge, right-thumb buttons that never
+move; the rubric's anchors for a 7 (seven thumb buttons, an 18 %
+primary, 44 pt, the middle box, rare actions in a menu). Closest today,
+Mossgate R2's resting HUD:
+`mossgate-clean-room/docs/media/hud/exploring-p.jpg` ("the menu glyph,
+the minimap, one objective line and the waypoint ... health,
+experience and acorns come up only in a fight or when they change");
+Cratefall R3's notice lane, `hud/busy-fight-p.jpg` ("The notice lane
+shows one thing at a time"), and its quick wheel for rare actions. The
+minimap marks follow Mossgate R2 (U6 8): "lit and cold fires, red foe
+dots, the hero's heading, a level badge for the band, the goal ring,
+edge arrows".
 
-**Build:** Show only what the moment needs, and teach touch play the
-first time it matters.
+### Borrow 4. Aq Bulaq keeps its day
 
-- **At rest** (no foe near, full health), the screen holds: the
-  tracked step top left, the minimap top right with one chip slot under
-  it, one menu glyph (the four menu buttons fold into it), the chat
-  icon, the stick, and the attack button with at most three others.
-  Health and stamina show when a foe turns on you, when you are hurt
-  or when stamina is spent, and fade three seconds after both are full
-  and quiet.
-- **One toast slot:** one line at a time, two and a half seconds each,
-  queued; "Discovered" and "Quest updated" become a line near the top,
-  not a banner across the middle. A level-up may be big, for two
-  seconds.
-- **The middle is the game's:** between 30 and 70 % of the width and
-  22 and 75 % of the height, nothing but prompts, damage numbers, the
-  crosshair and the waypoint.
-- **A seven-button fight.** In any fight, on foot or mounted, at most
-  seven thumb buttons: one large attack (about 18 % of a landscape
-  phone's height), every other at least 44 points; the potion, the
-  whistle and the eagle come from a context slot or a small wheel. The
-  buttons never move. Menu buttons are at least 44 points.
-- **Hints once.** Six to eight short tips over the first twenty
-  minutes, each shown once, beside the control it means, the first
-  time it matters: move and look, guard on the glow, dodge, the grass
-  hides you, draw the bow, cast the eagle, whistle for your horse.
-  Words follow the device: touch words on a phone, keys on a desktop.
-  The pause panel shows the touch controls on a phone.
+**Lifts:** A7 5 → 7, M1 5 → 7 (with borrow 2).
 
-**Check:** a portrait capture exploring at full health counts at most
-eight HUD items; a capture in a fight counts at most seven thumb
-buttons, the same in landscape and mounted; two toasts never show at
-once; the middle box is empty in a capture of a discovery; each tip
-appears once in a fresh run and not again after a reload.
+**Build:**
 
-**Source:** the outside bar, since no zone reaches 7 on U3: Jake's
-own HUD rulings (one chip under the minimap, one toast slot for 2.5 s,
-HP only in combat, chat as an icon with a badge, thumb buttons that
-never move) and the rubric's U3–U5 anchors (seven buttons, an 18 %
-primary, 44 pt, the middle box). Closest room: Cratefall R3 U3 6
-("HP is hidden until a fight brings the target … chat collapses to a
-badge"). Hints: Cratefall R3 and Brasscap R2, U11 7 ("each tip …
-appeared once, near the action that needed it, in player terms").
-Room's own capture for the gap: `docs/media/hud/explore-p.jpg` (full
-bars, four menu buttons and eleven pad buttons at rest).
+The camp lives by the sun, like a real summer aul. The day already
+runs 24 minutes; give the people of Aq Bulaq a routine across it.
 
-### Borrow 4: A rider's sheet, and gear you can see
+- **Each named person has at least three places across the day** and
+  walks between them, never jumps. Dawn: mares milked at the tether
+  line, the shepherd leads the sheep out, smoke from every yurt. Day:
+  the smith at the forge, the trader's rugs out, the children run to
+  the river and back, the tack maker stitches in the shade. Dusk: the
+  herd and the flock come in, people gather at the fire, the bard
+  plays. Night: most go into their yurts and the door flaps drop; one
+  night-watch walks the corral with a torch.
+- **Four to six camp folk who are not quest givers** go about errands:
+  carrying water from the river, beating felt, hanging meat to dry,
+  riding in from the herd, sitting with an elder.
+- **An idle and a talk loop each.** Every named person has their own
+  idle at each place and a talk loop with at least three gestures, not
+  one raised hand; they turn their head to the player within about
+  5 m.
+- **They react.** When wolves raid the corral, the children run into a
+  yurt, the hunter takes up his bow and shoots, the elder calls out,
+  and afterwards they come back and talk about it. When the player
+  rides in on the tamed horse for the first time, people turn to look.
+- **Givers stay findable.** A person the tracked step needs keeps to a
+  spot the tracker and minimap point at, and at night sits by the fire
+  rather than vanishing behind a closed flap.
 
-**Lifts:** A1 5 → 6, U8 5 → 7, M5 6 → 7.
+**How to check:**
 
-**Build:** Make what you wear show, and make it worth buying.
+- Captures of the camp from the same spot at 06:00, 12:00, 18:00 and
+  00:00 game time: at least nine of the thirteen named people stand in
+  a different place in each one.
+- Over one full game day, at least twenty walks between places by
+  named people, and the camp folk visible on errands in every capture.
+- During the corral raid, at least three camp people change what they
+  are doing within three seconds of it starting.
+- From entering the camp at any hour, the giver for the tracked step is
+  reached in under fifteen seconds.
+- A conversation with each named person shows at least three distinct
+  gestures.
 
-- **It shows.** Every coat, hat, boots and belt changes the hero, and
-  saddle cloth and bridle change the horse. Across the levels there
-  are at least three clearly different coats and three hats (a felt
-  herder's coat, a quilted rider's chapan, a festival coat with gold
-  braid; a fur kalpak, a fox-fur hat, a snow-leopard hat), each with
-  its own outline and colour, not a tint.
-- **The rider's sheet.** The bag splits into two pages. The Rider
-  page has the hero's own figure in the middle, turning slowly, with
-  the clothing slots down one side and the weapon and tack slots down
-  the other. The Saddlebags page keeps the item grid. Each item card
-  has a name, a line of flavour, and green or red changes against what
-  you wear; the shop shows the same comparison. A third page keeps the
-  records: places found, petroglyphs, hoards, race medals, kokpar
-  rank, bounties.
-- **Something to save for.** Goods in tiers from about 50 to about
-  3,000 tenge, unlocked by level and in short stock, so the tenge you
-  hold at levels 6, 10 and 14 each has a coat, hat or piece of tack
-  worth buying that also shows.
+**Source:** the outside bar (no zone reaches 7 on A7; best 6): a WoW or
+GW2 hub, with NPCs on routines (open the shop, walk to the well, sit at
+night), an idle and a talk loop each, and a few ambient townsfolk who
+aren't quest givers. Closest today, Brasscap R2 (A7 6): "Townsfolk
+walk, chat in poses and move about town on routines"; its weakness
+("Larkin walked off between visits so the waypoint chased her") is why
+givers stay findable here. The room's own `docs/media/features/
+camp-life-p.jpg` caption names the gap: "each at a fixed place with a
+job".
 
-**Check:** buy and wear a coat and a hat: both show on the hero in
-play, in the Rider page and after a reload; every item card shows its
-changes against what you wear; at levels 6, 10 and 14 the shops each
-hold at least one visible upgrade the player can afford and has not
-yet bought.
+### Borrow 5. Tulpar and the herd come alive
 
-**Source:** Brasscap R2, A1 7 ("gear shows: a bowler and canvas
-duster with better gear; a higher-tier rider looks different") and U8
-7 ("slots by body and weapon, item cards with flavour text and green
-stat deltas against what you wear … a compare layout in the vendor
-and a records page"); its own weakness was a flat silhouette for the
-figure, so this borrow asks for the hero's own model. Media:
-`docs/media/hud/character-p.jpg` in `brasscap-clean-room` at
-`origin/main` (`55cc218`). The tiered sink is Signal Dunes, M5 7:
-"tiered weapons from 60 to 3375 marks gated by level … with finite
-stock".
+**Lifts:** A8 6 → 7 (8 if the head holds in a close orbit); keeps the
+signature (W12 8) from being undercut up close.
 
-### Borrow 5: Happenings you see from across the valley
+**Build:**
 
-**Lifts:** W11 6 → 8, W9 6 → 7, M1 (with borrow 2), A7 5 → 6 (with
-borrow 2).
+The horse is the heart of the zone, so he must be the best-made and
+best-moving thing in it.
 
-**Build:** The five happenings (the raid on the flock, the stampede,
-the caravan ambush, the storm front, the ghost procession) each get a
-signal, a clock, a fail branch and a result you can see.
+- **His form.** A real horse's head and neck: a tapering muzzle with
+  nostrils, a jaw and cheek, eyes, and ears that turn; the blaze
+  painted with soft edges, not a hard rectangle. Mane and tail in locks
+  that sway with the gait. Legs with joints and hooves, not boxes. The
+  herd shares the body with at least six coats and three mane or size
+  variants.
+- **Reins and tack that follow.** The reins run from the bit to the
+  rider's hands at every gait; with no rider they hang over the neck,
+  never folding into a V. Tack won from races and kokpar ranks shows on
+  him: saddle cloth, bridle tassels, a breastplate, ribbons in the mane,
+  in the world and in the bag's preview.
+- **Life standing still.** Tulpar cycles at least six idles: grazing,
+  lifting his head to look at the rider within 10 m, ear flicks, tail
+  swishes, a shake and snort, pawing, shifting weight, nosing the
+  rider's shoulder when the rider stands at his head. He answers the
+  whistle with his head up and a call before he sets off.
+- **Life in motion.** At a gallop he banks into turns and his head
+  nods with the stride, with dust from the hooves; he side-steps and
+  snorts when a wolf comes close; the rearing at brinks stays.
+- **The herd as a herd.** Horses graze in loose groups with a lead mare
+  and a stallion, never in step with each other; heads come up when a
+  wolf or a galloping rider comes near, and the group moves off
+  together.
 
-- **A signal from afar,** before any words, seen from 250 m or more
-  on the valley floor: crows wheeling over the flock and the shepherd's
-  horn; a wall of dust for the stampede; black smoke from a burning
-  cart for the ambush; the storm as it already builds; pale lights
-  strung along the ridge for the procession.
-- **One headline line,** then the chip under the minimap: the
-  happening's name, a countdown of two to three minutes, an arrow and
-  the distance, and how many are left. It takes over the chip slot and
-  stays while the main quest stays tracked.
-- **A result you can see,** until the next dawn: fail the flock and
-  one lamb is gone from the corral and the shepherd says so; fail the
-  ambush and the burnt cart stays on the road; save the caravan and
-  its trader sets up at the camp for a day with stock of his own.
-- **The camp reacts:** in a raid the shepherd runs for the corral and
-  the children run into a yurt; after it they come back out.
-- **Cadence:** outside the camp, a happening starts every five to
-  eight minutes of play, never two at once, so a fifteen-minute
-  session meets at least two.
+**How to check:**
 
-**Check:** in a fresh fifteen-minute run, at least two happenings
-start; a capture from 250 m shows the signal before the headline; the
-chip shows a counting clock while the main quest stays tracked; one
-happening is won and one left to expire, and both results are visible
-at the place afterwards.
+- A 20-second orbit of a standing, riderless Tulpar at 3 m shows at
+  least four different idles, no flat slab faces on the head from the
+  front, and reins that never pass through the neck.
+- A figure-eight at a gallop shows a visible bank in each turn.
+- Every piece of tack in the game, once won, shows on him.
+- A capture of twenty herd horses shows no two in the same pose; a
+  gallop past at 15 m lifts the nearest heads and moves the group.
 
-**Source:** Cratefall R3, W11 8: "a freighter crosses the sky, a
-headline, a light beam seen across the zone, a countdown in the
-tracker, 'Guarded, N left', named adventurers arriving … it pulled a
-player back across the map to open it with 25 s left"; its own
-weakness, a muted end, is why this borrow asks for a visible result.
-Media: `docs/media/features/zone-event-p.jpg` in
-`showcase-zone-clean-room` at `17710a1` (a 2:30 countdown chip under
-the bounty line). Brasscap R2, W11 8, adds a fail branch on expiry and
-a light pillar over the target, with timers of 1:51 and 2:25.
+**Source:** Mossgate R2 (A8 8, the best in the catalogue). Merged
+review: "The boar is the best-animated thing in the zone: it grazes,
+notices, backs off, paws, charges, skids, sniffs and shows hearts, and
+wears a saddle and packs once tamed. Ridden, it banks into curves, and
+the wild and loaner boars read as kin." Shape and amount: about seven
+behaviours standing, tack that shows, banking ridden.
+`mossgate-clean-room/docs/media/clips/boar.mp4` (7 s, the mount flat
+out up the meadow, bending into a turn) and `features/boar-ride-p.jpg`.
+The room's own NEXT.md names the head, blaze and reins.
 
 ## 3. Projected scores
 
-After the fix-first list and the five borrows. Rows not listed keep
-their review score.
+After the fix-first list and the five borrows. A borrow seldom adds
+more than two points, and a played fun score is Jake's to give.
 
-| Id  | Now | After | Why                                          |
-|-----|----:|------:|----------------------------------------------|
-| G4  |   6 |     7 | 1.4: no camera inside things; framed look-out|
-| G6  |   6 |     7 | B1: warnings in the world's paint            |
-| W1  |   6 |     7 | 1.8, B1, B3: a fair first fight, taught      |
-| W9  |   6 |     7 | B5 cadence and B2 riders add notices         |
-| W10 |   6 |     7 | 1.2, 1.3: safe horse step, a way up, no wedge|
-| W11 |   6 |     8 | B5: signal, clock, fail branch, result       |
-| M1  |   5 |     7 | B2 riders and chat, B5 arrivals              |
-| M2  |   6 |     7 | B1 con colours                               |
-| M4  |   6 |     7 | B2: chat exists as a system                  |
-| M5  |   6 |     7 | B4: visible goods and a tiered sink          |
-| M7  |   5 |     7 | B1: one attacker, warnings, answers          |
-| M9  |   6 |     7 | 1.4, 1.5: toggle aim, no clip on the swap    |
-| A1  |   5 |     6 | 1.7, B4: gear shows; faces and hands remain  |
-| A7  |   5 |     6 | B2 riders on routes, B5 camp reactions       |
-| U2  |   0 |     7 | 1.1: a loading screen to the shape above     |
-| U3  |   4 |     6 | B3: quiet at rest, one toast slot            |
-| U5  |   6 |     7 | B2: chat pane on desktop                     |
-| U8  |   5 |     7 | B4: rider page, deltas, records              |
-| U10 |   4 |     6 | B2: chat icon, badge, quick replies          |
-| U11 |   4 |     6 | B3: hints once, in touch words               |
-| P4  |   5 |     6 | 1.3, 1.4: no wedge, no camera clip           |
-| P5  |   7 |     8 | 1.2, 1.3, 1.6: no death trap, no wall, Escape|
+| Cat | Now  | After | Criteria changed                         |
+|-----|-----:|------:|------------------------------------------|
+| G   | 6.33 |  6.50 | G6 6→7 (b1)                              |
+| W   | 7.08 |  7.42 | W1 6→7 (b1), W9 6→7 (b1, b2, b4),        |
+|     |      |       | W10 6→7 (fix 2, 3), W11 6→7 (b2, b3)     |
+| M   | 6.42 |  6.92 | M1 5→7 (b2, b4), M4 6→7 (b2),            |
+|     |      |       | M7 5→7 (b1), M9 6→7 (fix 4, 5)           |
+| A   | 5.88 |  6.38 | A1 5→6 (fix 7), A7 5→7 (b4), A8 6→7 (b5) |
+| U   | 4.90 |  6.20 | U2 0→6 (fix 1), U3 4→6 (b3),             |
+|     |      |       | U6 6→7 (b3), U10 4→6 (b2), U11 4→6 (b1)  |
+| P   | 6.33 |  6.67 | P2 6→7 (fix 4, 7; b1), P4 5→6 (fix 3, 4) |
+| All | 6.16 |  6.68 |                                          |
 
-| Category | Now  | After | `?` |
-|----------|-----:|------:|----:|
-| G        | 6.33 |  6.67 |   0 |
-| W        | 7.08 |  7.50 |   0 |
-| M        | 6.42 |  7.08 |   0 |
-| A        | 5.88 |  6.13 |   0 |
-| U        | 4.90 |  6.50 |   1 |
-| P        | 6.33 |  6.67 |   1 |
-| Overall  | 6.16 |  6.76 |   2 |
+U4 and P6 stay `?` until the zone is played on an iPhone. Every other
+criterion keeps its merged score.
 
-A stays the weakest-but-one category: none of the borrows rebuilds the
-horse, the herd, the giants or the faces, so A4, A6 and A8 stay at 6.
-U4 and P6 stay `?` until the game is played on a real phone.
+Why these and not more:
+
+- **G6** rises for the readable telegraph and grass; water and the
+  waterfall are still simple sheets.
+- **W10** reaches 7 only if the three-level margin rule holds for every
+  main-quest step; the camp turn's facing cues are still missing.
+- **M9** reaches 7 because all three faults (hold aim, talk camera,
+  crag swap) are on the fix list; the D35 swap itself already works.
+- **U2** at 6: a decent painted card with stages; it needs a reason to
+  watch to reach 8.
+- **U8** stays 5 even with armour showing: there is still no figure,
+  no side-by-side compare.
+- **P2** rises because three of its four named bad corners (the orange
+  strip, the talk camera, armour that never shows) are fixed; the night
+  vista stays.
 
 ## 4. Not this round
 
-- The horse arrives late: a led ride or a run beside the herd in the
-  first session would lift the signature early (W12, W1, M6).
-- The signature horse and the herd are the blockiest models, with a
-  boxy head and reins that do not follow the hands (A8).
-- The Captain and Altyn Khan are slab giants and the barrow is brick
-  boxes and red stripes (A4, W5, G2, P1).
-- Faces, mitt hands and close-ups of the hero and NPCs fall below the
-  landscape shots (A1, A6, P2).
-- NPC errands and day-and-night routines in camp, beyond the reactions
-  in borrow 5 (A7, M1).
-- The minimap has no icons for givers, hoards or the board, and the
-  phone minimap is small (U6).
-- The zone map has no fog, no route to the tracked step, and
-  overlapping labels (U7).
-- XP leans on quests (23 to 44 per kill against 160 to 260 per step),
-  so levels do not come from kills (M2).
-- Nothing resets on a clock, so once complete there is little pull
-  back (M11).
-- Bounties are mostly "kill N", and the first counts the same wolves
-  as the story (W6).
-- The elder's opening talk takes about 40 s before any play (W1, W3).
-- Deep night is too dark on a phone and the sunset grade very
-  saturated (G3).
-- Painted cliff stripes, flat grass cards and bare slopes away from
-  the camp (G2, P3).
-- Nearby people and use-spots fight for one prompt when circling a
-  yurt (M4).
-- Frame rate, touch feel and safe areas on the real iPhone, and
-  1.4 to 2 M triangles at phone size (P6, U4).
+- The horse arrives late: a led ride or the herd up close before the
+  foot hunt, bow drill and climb chain would lift W9 and M6; it is a
+  quest-order change with no source to borrow.
+- Zone map: no fog, no custom pins, labels overlapping, small in
+  landscape (U7 5).
+- Con colours relative to the player and more of a level from kills
+  (M2 6).
+- A currency sink: 3,205 tenge late with nothing worth buying (M5 6).
+- Bounties beyond "kill N" (W6 7, already at the bar).
+- The barrow's brick tiles and square pillars, the slab Captain and the
+  boxy Altyn Khan (G2, A4, P1, W5).
+- The Rim of the Sky vista landing on a dark grass slope at night (G4).
+- A character figure and side-by-side compare in the bag (U8 5).
+- A desktop target frame and buff row (U5 6).
+- The elder's 40 s of typed dialogue before any play (W1, W3).
+- Deep night (23:00 to 02:00) too dark on a phone; a very saturated
+  sunset (G3 7).
+- Close-up hero and NPC faces and mitt hands (A1, A6).
+- The graphics setting applying grass, herd and tree density only on
+  the next start.
+- A headless pointer-lock error when switching viewports (seen only in
+  a test browser).
 
 ```json
 {"room": "Nalati", "slug": "nalati", "author": "opus",
  "review_sha": "62b9bfea7c548ab644e59092f26b5676d31e89f7",
- "fix_first": ["No loading screen",
-               "Night host at the level-3 horse step",
-               "Walled at the Sky Meadow cliff; corral wedge",
-               "Camera inside rock, the hero and foes; look-out frame",
-               "Right-click aim is a hold on desktop",
-               "Escape fights the panels",
-               "Bought armour never shows on the hero",
-               "Opening wolves kill a level-1 player",
-               "Lamb pick-up needs a metre"],
- "borrows": [{"title": "Fair fights you can read through the grass",
-              "criteria": ["M7", "W1", "G6", "M2"],
-              "source": "Cratefall R3 (M7); Brasscap R2 (M2)"},
-             {"title": "Riders of other auls, and a valley chat",
-              "criteria": ["M1", "M4", "U10", "U5", "A7"],
-              "source": "Cratefall R3 (M1, U10, U5); Brasscap R2 (U10)"},
-             {"title": "A quiet HUD that teaches each thing once",
-              "criteria": ["U3", "U11", "U4"],
-              "source": "outside bar (U3); Cratefall R3, Brasscap R2 (U11)"},
-             {"title": "A rider's sheet, and gear you can see",
-              "criteria": ["A1", "U8", "M5"],
-              "source": "Brasscap R2 (A1, U8); Signal Dunes (M5)"},
-             {"title": "Happenings you see from across the valley",
-              "criteria": ["W11", "W9", "M1", "A7"],
-              "source": "Cratefall R3 (W11); Brasscap R2 (W11)"}],
- "projected": {"G": 6.67, "W": 7.5, "M": 7.08, "A": 6.13, "U": 6.5,
+ "fix_first": ["A real loading screen",
+               "Night host off the level-3 horse step",
+               "Clear way up to the Sky Meadow; camp snags",
+               "Camera never inside geometry",
+               "Desktop right-click aim toggles",
+               "Escape closes panels cleanly",
+               "Worn armour shows on the hero",
+               "Lamb pick-up from 2.5 m"],
+ "borrows": [{"title": "The first hunt teaches, and fights stay fair",
+              "criteria": ["M7", "W1", "U11", "G6"],
+              "source": "Cratefall R3"},
+             {"title": "Other riders on the steppe, and a light chat",
+              "criteria": ["M1", "U10", "M4", "W11", "W9"],
+              "source": "Cratefall R3"},
+             {"title": "A HUD that rests, one timer chip, a minimap that tells",
+              "criteria": ["U3", "U6", "W11"],
+              "source": "outside"},
+             {"title": "Aq Bulaq keeps its day",
+              "criteria": ["A7", "M1"],
+              "source": "outside"},
+             {"title": "Tulpar and the herd come alive",
+              "criteria": ["A8"],
+              "source": "Mossgate R2"}],
+ "projected": {"G": 6.5, "W": 7.42, "M": 6.92, "A": 6.38, "U": 6.2,
                "P": 6.67}}
 ```
