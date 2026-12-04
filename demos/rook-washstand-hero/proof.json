@@ -4,21 +4,7 @@
       "proof": {
         "variant": true,
         "after": true,
-        "weather": {
-          "relit": true,
-          "groundMaterials": 1,
-          "fixtureSources": 6,
-          "sameExposure": true,
-          "sky": "procedural dusk overcast",
-          "wetLook": "bounded south pavement wetness and projected facade proxy",
-          "runoff": {
-            "depressions": 4,
-            "curbFilm": 1,
-            "additionalDraws": 0,
-            "reflection": "projected facade proxy",
-            "floorChanges": 0
-          }
-        },
+        "weather": null,
         "exposure": 0.99,
         "hero": {
           "case": "original",
@@ -59,9 +45,27 @@
         },
         "serviceLight": {
           "active": true,
-          "blue": true,
-          "reducedLamps": 4
+          "blue": false,
+          "reducedLamps": 0
         },
+        "workBay": {
+          "bounds": [
+            [
+              -1.6349999904632568,
+              0.7640000042915345,
+              -8.221999883651733
+            ],
+            [
+              0.6349999904632568,
+              2.7579999027252198,
+              -6.307999968528748
+            ]
+          ],
+          "meshes": 7,
+          "nonWalkable": true
+        },
+        "quarry": true,
+        "clerestory": true,
         "pathM": 18.07276245958135,
         "cameraY": 1.66,
         "collision": {
@@ -158,203 +162,189 @@
             -0.9800000000000003
           ]
         ],
-        "draws": 465,
-        "triangles": 566792
+        "draws": 483,
+        "triangles": 577595
       },
       "frames": [
         {
           "t": 0,
-          "draws": 576,
-          "triangles": 653910
+          "draws": 594,
+          "triangles": 664713
         },
         {
           "t": 0.041666666666666664,
-          "draws": 565,
-          "triangles": 651906
+          "draws": 583,
+          "triangles": 662709
         },
         {
           "t": 0.08333333333333333,
-          "draws": 547,
-          "triangles": 649386
+          "draws": 565,
+          "triangles": 660189
         },
         {
           "t": 0.125,
-          "draws": 518,
-          "triangles": 639176
+          "draws": 536,
+          "triangles": 649979
         },
         {
           "t": 0.16666666666666666,
-          "draws": 510,
-          "triangles": 633930
+          "draws": 528,
+          "triangles": 644733
         },
         {
           "t": 0.20833333333333334,
-          "draws": 509,
-          "triangles": 633929
+          "draws": 527,
+          "triangles": 644732
         },
         {
           "t": 0.24,
-          "draws": 508,
-          "triangles": 633928
+          "draws": 526,
+          "triangles": 644731
         },
         {
           "t": 0.25,
-          "draws": 507,
-          "triangles": 633927
+          "draws": 525,
+          "triangles": 644730
         },
         {
           "t": 0.2916666666666667,
-          "draws": 503,
-          "triangles": 631454
+          "draws": 521,
+          "triangles": 642257
         },
         {
           "t": 0.3333333333333333,
-          "draws": 495,
-          "triangles": 628555
+          "draws": 513,
+          "triangles": 639358
         },
         {
           "t": 0.375,
-          "draws": 468,
-          "triangles": 567688
+          "draws": 486,
+          "triangles": 578491
         },
         {
           "t": 0.38,
-          "draws": 465,
-          "triangles": 566792
+          "draws": 483,
+          "triangles": 577595
         },
         {
           "t": 0.4166666666666667,
-          "draws": 423,
-          "triangles": 560876
+          "draws": 441,
+          "triangles": 571679
         },
         {
           "t": 0.4583333333333333,
-          "draws": 414,
-          "triangles": 552126
+          "draws": 432,
+          "triangles": 562929
         },
         {
           "t": 0.46,
-          "draws": 415,
-          "triangles": 552254
+          "draws": 433,
+          "triangles": 563057
         },
         {
           "t": 0.5,
-          "draws": 431,
-          "triangles": 558808
+          "draws": 449,
+          "triangles": 569611
         },
         {
           "t": 0.5416666666666666,
-          "draws": 435,
-          "triangles": 568112
+          "draws": 453,
+          "triangles": 578915
         },
         {
           "t": 0.5833333333333334,
-          "draws": 441,
-          "triangles": 572076
+          "draws": 459,
+          "triangles": 582879
         },
         {
           "t": 0.625,
-          "draws": 445,
-          "triangles": 572288
+          "draws": 463,
+          "triangles": 583091
         },
         {
           "t": 0.63,
-          "draws": 445,
-          "triangles": 572288
+          "draws": 463,
+          "triangles": 583091
         },
         {
           "t": 0.6666666666666666,
-          "draws": 408,
-          "triangles": 557738
+          "draws": 426,
+          "triangles": 568541
         },
         {
           "t": 0.7083333333333334,
-          "draws": 428,
-          "triangles": 552846
+          "draws": 445,
+          "triangles": 563445
         },
         {
           "t": 0.75,
-          "draws": 433,
-          "triangles": 609428
+          "draws": 443,
+          "triangles": 611643
         },
         {
           "t": 0.7916666666666666,
-          "draws": 403,
-          "triangles": 589088
+          "draws": 413,
+          "triangles": 591303
         },
         {
           "t": 0.8333333333333334,
-          "draws": 389,
-          "triangles": 580670
+          "draws": 399,
+          "triangles": 583029
         },
         {
           "t": 0.875,
-          "draws": 374,
-          "triangles": 576131
+          "draws": 381,
+          "triangles": 578023
         },
         {
           "t": 0.9166666666666666,
-          "draws": 347,
-          "triangles": 571810
+          "draws": 354,
+          "triangles": 573702
         },
         {
           "t": 0.9583333333333334,
-          "draws": 343,
-          "triangles": 560698
+          "draws": 348,
+          "triangles": 561930
         },
         {
           "t": 1,
-          "draws": 335,
-          "triangles": 558076
+          "draws": 340,
+          "triangles": 559272
         }
       ],
       "keyframes": {
         "approach": {
           "t": 0.24,
-          "draws": 508,
-          "triangles": 633928
+          "draws": 526,
+          "triangles": 644731
         },
         "basin": {
           "t": 0.46,
-          "draws": 415,
-          "triangles": 552254
+          "draws": 433,
+          "triangles": 563057
         },
         "departure": {
           "t": 0.63,
-          "draws": 445,
-          "triangles": 572288
+          "draws": 463,
+          "triangles": 583091
         }
       },
       "peakCalls": {
         "t": 0,
-        "draws": 576,
-        "triangles": 653910
+        "draws": 594,
+        "triangles": 664713
       },
       "peakTris": {
         "t": 0,
-        "draws": 576,
-        "triangles": 653910
+        "draws": 594,
+        "triangles": 664713
       }
     },
     "hero": {
       "proof": {
         "variant": true,
         "after": true,
-        "weather": {
-          "relit": true,
-          "groundMaterials": 1,
-          "fixtureSources": 6,
-          "sameExposure": true,
-          "sky": "procedural dusk overcast",
-          "wetLook": "bounded south pavement wetness and projected facade proxy",
-          "runoff": {
-            "depressions": 4,
-            "curbFilm": 1,
-            "additionalDraws": 0,
-            "reflection": "projected facade proxy",
-            "floorChanges": 0
-          }
-        },
+        "weather": null,
         "exposure": 0.99,
         "hero": {
           "case": "hero",
@@ -413,9 +403,27 @@
         },
         "serviceLight": {
           "active": true,
-          "blue": true,
-          "reducedLamps": 4
+          "blue": false,
+          "reducedLamps": 0
         },
+        "workBay": {
+          "bounds": [
+            [
+              -1.6349999904632568,
+              0.7640000042915345,
+              -8.221999883651733
+            ],
+            [
+              0.6349999904632568,
+              2.7579999027252198,
+              -6.307999968528748
+            ]
+          ],
+          "meshes": 7,
+          "nonWalkable": true
+        },
+        "quarry": true,
+        "clerestory": true,
         "pathM": 18.07276245958135,
         "cameraY": 1.66,
         "collision": {
@@ -512,182 +520,182 @@
             -0.9800000000000003
           ]
         ],
-        "draws": 461,
-        "triangles": 600836
+        "draws": 479,
+        "triangles": 611639
       },
       "frames": [
         {
           "t": 0,
-          "draws": 572,
-          "triangles": 687954
+          "draws": 590,
+          "triangles": 698757
         },
         {
           "t": 0.041666666666666664,
-          "draws": 561,
-          "triangles": 685950
+          "draws": 579,
+          "triangles": 696753
         },
         {
           "t": 0.08333333333333333,
-          "draws": 543,
-          "triangles": 683430
+          "draws": 561,
+          "triangles": 694233
         },
         {
           "t": 0.125,
-          "draws": 514,
-          "triangles": 673220
+          "draws": 532,
+          "triangles": 684023
         },
         {
           "t": 0.16666666666666666,
-          "draws": 506,
-          "triangles": 667974
+          "draws": 524,
+          "triangles": 678777
         },
         {
           "t": 0.20833333333333334,
-          "draws": 505,
-          "triangles": 667973
+          "draws": 523,
+          "triangles": 678776
         },
         {
           "t": 0.24,
-          "draws": 504,
-          "triangles": 667972
+          "draws": 522,
+          "triangles": 678775
         },
         {
           "t": 0.25,
-          "draws": 503,
-          "triangles": 667971
+          "draws": 521,
+          "triangles": 678774
         },
         {
           "t": 0.2916666666666667,
-          "draws": 499,
-          "triangles": 665498
+          "draws": 517,
+          "triangles": 676301
         },
         {
           "t": 0.3333333333333333,
-          "draws": 491,
-          "triangles": 662599
+          "draws": 509,
+          "triangles": 673402
         },
         {
           "t": 0.375,
-          "draws": 464,
-          "triangles": 601732
+          "draws": 482,
+          "triangles": 612535
         },
         {
           "t": 0.38,
-          "draws": 461,
-          "triangles": 600836
+          "draws": 479,
+          "triangles": 611639
         },
         {
           "t": 0.4166666666666667,
-          "draws": 419,
-          "triangles": 594920
+          "draws": 437,
+          "triangles": 605723
         },
         {
           "t": 0.4583333333333333,
-          "draws": 410,
-          "triangles": 586170
+          "draws": 428,
+          "triangles": 596973
         },
         {
           "t": 0.46,
-          "draws": 411,
-          "triangles": 586298
+          "draws": 429,
+          "triangles": 597101
         },
         {
           "t": 0.5,
-          "draws": 427,
-          "triangles": 592852
+          "draws": 445,
+          "triangles": 603655
         },
         {
           "t": 0.5416666666666666,
-          "draws": 431,
-          "triangles": 602156
+          "draws": 449,
+          "triangles": 612959
         },
         {
           "t": 0.5833333333333334,
-          "draws": 437,
-          "triangles": 606120
+          "draws": 455,
+          "triangles": 616923
         },
         {
           "t": 0.625,
-          "draws": 441,
-          "triangles": 606332
+          "draws": 459,
+          "triangles": 617135
         },
         {
           "t": 0.63,
-          "draws": 441,
-          "triangles": 606332
+          "draws": 459,
+          "triangles": 617135
         },
         {
           "t": 0.6666666666666666,
-          "draws": 404,
-          "triangles": 591782
+          "draws": 422,
+          "triangles": 602585
         },
         {
           "t": 0.7083333333333334,
-          "draws": 426,
-          "triangles": 571764
+          "draws": 443,
+          "triangles": 582363
         },
         {
           "t": 0.75,
-          "draws": 431,
-          "triangles": 628346
+          "draws": 441,
+          "triangles": 630561
         },
         {
           "t": 0.7916666666666666,
-          "draws": 401,
-          "triangles": 608006
+          "draws": 411,
+          "triangles": 610221
         },
         {
           "t": 0.8333333333333334,
-          "draws": 387,
-          "triangles": 599588
+          "draws": 397,
+          "triangles": 601947
         },
         {
           "t": 0.875,
-          "draws": 372,
-          "triangles": 595049
+          "draws": 379,
+          "triangles": 596941
         },
         {
           "t": 0.9166666666666666,
-          "draws": 345,
-          "triangles": 590728
+          "draws": 352,
+          "triangles": 592620
         },
         {
           "t": 0.9583333333333334,
-          "draws": 341,
-          "triangles": 579616
+          "draws": 346,
+          "triangles": 580848
         },
         {
           "t": 1,
-          "draws": 333,
-          "triangles": 576994
+          "draws": 338,
+          "triangles": 578190
         }
       ],
       "keyframes": {
         "approach": {
           "t": 0.24,
-          "draws": 504,
-          "triangles": 667972
+          "draws": 522,
+          "triangles": 678775
         },
         "basin": {
           "t": 0.46,
-          "draws": 411,
-          "triangles": 586298
+          "draws": 429,
+          "triangles": 597101
         },
         "departure": {
           "t": 0.63,
-          "draws": 441,
-          "triangles": 606332
+          "draws": 459,
+          "triangles": 617135
         }
       },
       "peakCalls": {
         "t": 0,
-        "draws": 572,
-        "triangles": 687954
+        "draws": 590,
+        "triangles": 698757
       },
       "peakTris": {
         "t": 0,
-        "draws": 572,
-        "triangles": 687954
+        "draws": 590,
+        "triangles": 698757
       }
     }
   },
@@ -696,21 +704,7 @@
       "proof": {
         "variant": true,
         "after": true,
-        "weather": {
-          "relit": true,
-          "groundMaterials": 1,
-          "fixtureSources": 6,
-          "sameExposure": true,
-          "sky": "procedural dusk overcast",
-          "wetLook": "bounded south pavement wetness and projected facade proxy",
-          "runoff": {
-            "depressions": 4,
-            "curbFilm": 1,
-            "additionalDraws": 0,
-            "reflection": "projected facade proxy",
-            "floorChanges": 0
-          }
-        },
+        "weather": null,
         "exposure": 0.99,
         "hero": {
           "case": "original",
@@ -751,9 +745,27 @@
         },
         "serviceLight": {
           "active": true,
-          "blue": true,
-          "reducedLamps": 4
+          "blue": false,
+          "reducedLamps": 0
         },
+        "workBay": {
+          "bounds": [
+            [
+              -1.6349999904632568,
+              0.7640000042915345,
+              -8.221999883651733
+            ],
+            [
+              0.6349999904632568,
+              2.7579999027252198,
+              -6.307999968528748
+            ]
+          ],
+          "meshes": 7,
+          "nonWalkable": true
+        },
+        "quarry": true,
+        "clerestory": true,
         "pathM": 18.07276245958135,
         "cameraY": 1.66,
         "collision": {
@@ -850,203 +862,189 @@
             -0.9800000000000003
           ]
         ],
-        "draws": 378,
-        "triangles": 542236
+        "draws": 395,
+        "triangles": 552835
       },
       "frames": [
         {
           "t": 0,
-          "draws": 487,
-          "triangles": 627555
+          "draws": 505,
+          "triangles": 638358
         },
         {
           "t": 0.041666666666666664,
-          "draws": 486,
-          "triangles": 627554
+          "draws": 504,
+          "triangles": 638357
         },
         {
           "t": 0.08333333333333333,
-          "draws": 485,
-          "triangles": 627553
+          "draws": 503,
+          "triangles": 638356
         },
         {
           "t": 0.125,
-          "draws": 481,
-          "triangles": 625080
+          "draws": 499,
+          "triangles": 635883
         },
         {
           "t": 0.16666666666666666,
-          "draws": 472,
-          "triangles": 621589
+          "draws": 490,
+          "triangles": 632392
         },
         {
           "t": 0.20833333333333334,
-          "draws": 464,
-          "triangles": 613476
+          "draws": 482,
+          "triangles": 624279
         },
         {
           "t": 0.24,
-          "draws": 420,
-          "triangles": 558434
+          "draws": 438,
+          "triangles": 569237
         },
         {
           "t": 0.25,
-          "draws": 419,
-          "triangles": 558306
+          "draws": 437,
+          "triangles": 569109
         },
         {
           "t": 0.2916666666666667,
-          "draws": 395,
-          "triangles": 542530
+          "draws": 413,
+          "triangles": 553333
         },
         {
           "t": 0.3333333333333333,
-          "draws": 378,
-          "triangles": 540252
+          "draws": 395,
+          "triangles": 550851
         },
         {
           "t": 0.375,
-          "draws": 376,
-          "triangles": 540088
+          "draws": 393,
+          "triangles": 550687
         },
         {
           "t": 0.38,
-          "draws": 378,
-          "triangles": 542236
+          "draws": 395,
+          "triangles": 552835
         },
         {
           "t": 0.4166666666666667,
-          "draws": 379,
-          "triangles": 543534
+          "draws": 396,
+          "triangles": 554133
         },
         {
           "t": 0.4583333333333333,
-          "draws": 374,
-          "triangles": 543222
+          "draws": 391,
+          "triangles": 553821
         },
         {
           "t": 0.46,
-          "draws": 374,
-          "triangles": 543222
+          "draws": 391,
+          "triangles": 553821
         },
         {
           "t": 0.5,
-          "draws": 373,
-          "triangles": 542934
+          "draws": 389,
+          "triangles": 553281
         },
         {
           "t": 0.5416666666666666,
-          "draws": 372,
-          "triangles": 541278
+          "draws": 389,
+          "triangles": 551829
         },
         {
           "t": 0.5833333333333334,
-          "draws": 373,
-          "triangles": 542934
+          "draws": 390,
+          "triangles": 553485
         },
         {
           "t": 0.625,
-          "draws": 379,
-          "triangles": 545026
+          "draws": 396,
+          "triangles": 555577
         },
         {
           "t": 0.63,
-          "draws": 380,
-          "triangles": 545190
+          "draws": 397,
+          "triangles": 555741
         },
         {
           "t": 0.6666666666666666,
-          "draws": 365,
-          "triangles": 535826
+          "draws": 382,
+          "triangles": 546425
         },
         {
           "t": 0.7083333333333334,
-          "draws": 380,
-          "triangles": 543946
+          "draws": 397,
+          "triangles": 554545
         },
         {
           "t": 0.75,
-          "draws": 408,
-          "triangles": 541105
+          "draws": 418,
+          "triangles": 543320
         },
         {
           "t": 0.7916666666666666,
-          "draws": 396,
-          "triangles": 583263
+          "draws": 406,
+          "triangles": 585622
         },
         {
           "t": 0.8333333333333334,
-          "draws": 358,
-          "triangles": 577131
+          "draws": 366,
+          "triangles": 579159
         },
         {
           "t": 0.875,
-          "draws": 355,
-          "triangles": 577128
+          "draws": 362,
+          "triangles": 578972
         },
         {
           "t": 0.9166666666666666,
-          "draws": 352,
-          "triangles": 574942
+          "draws": 359,
+          "triangles": 576786
         },
         {
           "t": 0.9583333333333334,
-          "draws": 341,
-          "triangles": 560252
+          "draws": 346,
+          "triangles": 561436
         },
         {
           "t": 1,
-          "draws": 335,
-          "triangles": 558076
+          "draws": 340,
+          "triangles": 559272
         }
       ],
       "keyframes": {
         "approach": {
           "t": 0.24,
-          "draws": 420,
-          "triangles": 558434
+          "draws": 438,
+          "triangles": 569237
         },
         "basin": {
           "t": 0.46,
-          "draws": 374,
-          "triangles": 543222
+          "draws": 391,
+          "triangles": 553821
         },
         "departure": {
           "t": 0.63,
-          "draws": 380,
-          "triangles": 545190
+          "draws": 397,
+          "triangles": 555741
         }
       },
       "peakCalls": {
         "t": 0,
-        "draws": 487,
-        "triangles": 627555
+        "draws": 505,
+        "triangles": 638358
       },
       "peakTris": {
         "t": 0,
-        "draws": 487,
-        "triangles": 627555
+        "draws": 505,
+        "triangles": 638358
       }
     },
     "hero": {
       "proof": {
         "variant": true,
         "after": true,
-        "weather": {
-          "relit": true,
-          "groundMaterials": 1,
-          "fixtureSources": 6,
-          "sameExposure": true,
-          "sky": "procedural dusk overcast",
-          "wetLook": "bounded south pavement wetness and projected facade proxy",
-          "runoff": {
-            "depressions": 4,
-            "curbFilm": 1,
-            "additionalDraws": 0,
-            "reflection": "projected facade proxy",
-            "floorChanges": 0
-          }
-        },
+        "weather": null,
         "exposure": 0.99,
         "hero": {
           "case": "hero",
@@ -1105,9 +1103,27 @@
         },
         "serviceLight": {
           "active": true,
-          "blue": true,
-          "reducedLamps": 4
+          "blue": false,
+          "reducedLamps": 0
         },
+        "workBay": {
+          "bounds": [
+            [
+              -1.6349999904632568,
+              0.7640000042915345,
+              -8.221999883651733
+            ],
+            [
+              0.6349999904632568,
+              2.7579999027252198,
+              -6.307999968528748
+            ]
+          ],
+          "meshes": 7,
+          "nonWalkable": true
+        },
+        "quarry": true,
+        "clerestory": true,
         "pathM": 18.07276245958135,
         "cameraY": 1.66,
         "collision": {
@@ -1204,182 +1220,182 @@
             -0.9800000000000003
           ]
         ],
-        "draws": 374,
-        "triangles": 576280
+        "draws": 391,
+        "triangles": 586879
       },
       "frames": [
         {
           "t": 0,
-          "draws": 483,
-          "triangles": 661599
+          "draws": 501,
+          "triangles": 672402
         },
         {
           "t": 0.041666666666666664,
-          "draws": 482,
-          "triangles": 661598
+          "draws": 500,
+          "triangles": 672401
         },
         {
           "t": 0.08333333333333333,
-          "draws": 481,
-          "triangles": 661597
+          "draws": 499,
+          "triangles": 672400
         },
         {
           "t": 0.125,
-          "draws": 477,
-          "triangles": 659124
+          "draws": 495,
+          "triangles": 669927
         },
         {
           "t": 0.16666666666666666,
-          "draws": 468,
-          "triangles": 655633
+          "draws": 486,
+          "triangles": 666436
         },
         {
           "t": 0.20833333333333334,
-          "draws": 460,
-          "triangles": 647520
+          "draws": 478,
+          "triangles": 658323
         },
         {
           "t": 0.24,
-          "draws": 416,
-          "triangles": 592478
+          "draws": 434,
+          "triangles": 603281
         },
         {
           "t": 0.25,
-          "draws": 415,
-          "triangles": 592350
+          "draws": 433,
+          "triangles": 603153
         },
         {
           "t": 0.2916666666666667,
-          "draws": 391,
-          "triangles": 576574
+          "draws": 409,
+          "triangles": 587377
         },
         {
           "t": 0.3333333333333333,
-          "draws": 374,
-          "triangles": 574296
+          "draws": 391,
+          "triangles": 584895
         },
         {
           "t": 0.375,
-          "draws": 372,
-          "triangles": 574132
+          "draws": 389,
+          "triangles": 584731
         },
         {
           "t": 0.38,
-          "draws": 374,
-          "triangles": 576280
+          "draws": 391,
+          "triangles": 586879
         },
         {
           "t": 0.4166666666666667,
-          "draws": 375,
-          "triangles": 577578
+          "draws": 392,
+          "triangles": 588177
         },
         {
           "t": 0.4583333333333333,
-          "draws": 370,
-          "triangles": 577266
+          "draws": 387,
+          "triangles": 587865
         },
         {
           "t": 0.46,
-          "draws": 370,
-          "triangles": 577266
+          "draws": 387,
+          "triangles": 587865
         },
         {
           "t": 0.5,
-          "draws": 369,
-          "triangles": 576978
+          "draws": 385,
+          "triangles": 587325
         },
         {
           "t": 0.5416666666666666,
-          "draws": 368,
-          "triangles": 575322
+          "draws": 385,
+          "triangles": 585873
         },
         {
           "t": 0.5833333333333334,
-          "draws": 369,
-          "triangles": 576978
+          "draws": 386,
+          "triangles": 587529
         },
         {
           "t": 0.625,
-          "draws": 374,
-          "triangles": 577406
+          "draws": 391,
+          "triangles": 587957
         },
         {
           "t": 0.63,
-          "draws": 375,
-          "triangles": 577570
+          "draws": 392,
+          "triangles": 588121
         },
         {
           "t": 0.6666666666666666,
-          "draws": 365,
-          "triangles": 558698
+          "draws": 382,
+          "triangles": 569297
         },
         {
           "t": 0.7083333333333334,
-          "draws": 378,
-          "triangles": 562864
+          "draws": 395,
+          "triangles": 573463
         },
         {
           "t": 0.75,
-          "draws": 406,
-          "triangles": 560023
+          "draws": 416,
+          "triangles": 562238
         },
         {
           "t": 0.7916666666666666,
-          "draws": 394,
-          "triangles": 602181
+          "draws": 404,
+          "triangles": 604540
         },
         {
           "t": 0.8333333333333334,
-          "draws": 356,
-          "triangles": 596049
+          "draws": 364,
+          "triangles": 598077
         },
         {
           "t": 0.875,
-          "draws": 353,
-          "triangles": 596046
+          "draws": 360,
+          "triangles": 597890
         },
         {
           "t": 0.9166666666666666,
-          "draws": 350,
-          "triangles": 593860
+          "draws": 357,
+          "triangles": 595704
         },
         {
           "t": 0.9583333333333334,
-          "draws": 339,
-          "triangles": 579170
+          "draws": 344,
+          "triangles": 580354
         },
         {
           "t": 1,
-          "draws": 333,
-          "triangles": 576994
+          "draws": 338,
+          "triangles": 578190
         }
       ],
       "keyframes": {
         "approach": {
           "t": 0.24,
-          "draws": 416,
-          "triangles": 592478
+          "draws": 434,
+          "triangles": 603281
         },
         "basin": {
           "t": 0.46,
-          "draws": 370,
-          "triangles": 577266
+          "draws": 387,
+          "triangles": 587865
         },
         "departure": {
           "t": 0.63,
-          "draws": 375,
-          "triangles": 577570
+          "draws": 392,
+          "triangles": 588121
         }
       },
       "peakCalls": {
         "t": 0,
-        "draws": 483,
-        "triangles": 661599
+        "draws": 501,
+        "triangles": 672402
       },
       "peakTris": {
         "t": 0,
-        "draws": 483,
-        "triangles": 661599
+        "draws": 501,
+        "triangles": 672402
       }
     }
   }

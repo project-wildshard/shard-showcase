@@ -36,6 +36,28 @@ ctx=ctx.replace("tile(detail,m,-7.188+j*.62,.151+row*.27,.059,.600,.244,.235);",
 potted_marker="for(const [o,x,z,a] of props)blocked.push(placeAligned(o,x,.056,z,a));"
 assert ctx.count(potted_marker)==1
 ctx="import {dressHerbTub} from './leaves.mjs';\n"+ctx.replace(potted_marker,"for(const [o,x,z,a] of props){const p=placeAligned(o,x,.056,z,a);blocked.push(p);if(x===-5.5&&new URLSearchParams(location.search).get('herbs')==='study')dressHerbTub(p,763);}")
+ctx="import {addClerestory} from './frontage.mjs';\n"+ctx
+tag="g.remove(detail);g.add(batch(detail));scene.add(g);roots.push(g);"
+assert ctx.count(tag)==1
+ctx=ctx.replace(tag,"g.remove(detail);g.add(batch(detail));if(rook&&new URLSearchParams(location.search).get('frontage')==='clerestory')addClerestory(g);scene.add(g);roots.push(g);")
+
+ctx="import {buildWorkshop} from './workshop.mjs';\n"+ctx
+shell="tile(detail,base,0,h*.52,-3.65,15,h,5.95);"
+back="tile(detail,walnut,0,1.41,-.64,2.22,2.64,.055);\n for(let k=0;k<11;k++)tile(detail,ink,(k-5)*.193,1.655,-.607,.019,2.33,.025);"
+seal="tile(detail,ink,0,1.77,-.553,2.18,.069,.17);"
+assert all(ctx.count(k)==1 for k in (shell,back,seal))
+ctx=ctx.replace(shell,"""
+ const workBay=rook&&new URLSearchParams(location.search).get('workshop')==='depth';
+ if(workBay){
+  // Changing only the visual shell. Its extremities remain anchored.
+  for(const s of [-1,1])tile(detail,base,s*4.30,h*.52,-3.65,6.40,h,5.95);
+  tile(detail,base,0,.57,-3.65,2.20,.9328,5.95);
+  tile(detail,base,0,3.9543,-3.65,2.20,2.6586,5.95);
+  tile(detail,base,0,1.8307,-4.3925,2.20,1.5886,4.465);
+  g.add(buildWorkshop());
+ }else """+shell)
+ctx=ctx.replace(back,"if(!workBay){"+back+"}")
+ctx=ctx.replace(seal,"if(!workBay)"+seal)
 (p/'baseline.generated.mjs').write_text(ctx)
 s=(p/'../rook-after-rain/study.generated.mjs').read_text()
 def patch(a,b):
@@ -64,6 +86,10 @@ patch("const weather=opt.has('dusk')?relight({scene,sky,sun,layers}):null;",
 patch(" const hit=new T.Raycaster(),down=new T.Vector3(0,-1,0);"," const hero=assembleStudy({scene,camera,paved,layers,blocked,dress,r,curve:C,opt});\n const hit=new T.Raycaster(),down=new T.Vector3(0,-1,0);")
 patch("if(bb.some(b=>p.x>=b.min.x&&p.x<=b.max.x&&p.z+j*.15>=b.min.z&&p.z+j*.15<=b.max.z))objectOverlap++;","if(bb.some(b=>p.x>=b.min.x&&p.x<=b.max.x&&p.z+j*.15>=b.min.z&&p.z+j*.15<=b.max.z))objectOverlap++;\n    hero.checkRoute(p.x,p.z+j*.15);")
 patch("camera.position.copy(p);camera.lookAt(a);","camera.position.copy(p);camera.lookAt(hero.lookAt(p,a,t));hero.setTime(t*8);")
-patch("exposure:r.toneMappingExposure,pathM:","exposure:r.toneMappingExposure,hero:hero.proof,serviceLight:{active:!!lantern,blue,reducedLamps},pathM:")
+patch(" window.galleryProof=()=>",""" const bayRoot=scene.getObjectByName('Non-walkable Rook work bay');
+ const worldBox=bayRoot?new T.Box3().setFromObject(bayRoot,true):null;
+ const bay=worldBox?{bounds:[worldBox.min.toArray(),worldBox.max.toArray()],meshes:bayRoot.children.filter(o=>o.isMesh).length,nonWalkable:true}:null;
+ window.galleryProof=()=>""")
+patch("exposure:r.toneMappingExposure,pathM:","exposure:r.toneMappingExposure,hero:hero.proof,serviceLight:{active:!!lantern,blue,reducedLamps},workBay:bay,quarry:opt.get('quarry')==='beds',clerestory:opt.get('frontage')==='clerestory',pathM:")
 patch(" window.measureAtLowRasterScale="," window.setBankDetail=()=>hero.detail();\n window.setHeroTime=(t)=>{hero.setTime(t);r.render(scene,camera);};\n window.measureAtLowRasterScale=")
 (p/'study.generated.mjs').write_text(s)

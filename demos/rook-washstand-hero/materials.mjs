@@ -18,9 +18,10 @@ vec3 rookRelief(vec3 p,vec3 n,float h){
 export function finish(kind){
  const stone=kind==='stone'||kind==='bowl'||kind==='foot',bowl=kind==='bowl',base=kind==='foot';
  const metal=kind==='bronze'||kind==='iron';
+ const quarry=stone&&typeof location!=='undefined'&&new URLSearchParams(location.search).get('quarry')==='beds';
  const m=new T.MeshStandardMaterial({name:kind,roughness:stone?.86:metal?.53:.38,
    metalness:stone?0:metal?.72:.11,side:T.FrontSide});
- m.customProgramCacheKey=()=>`rookhero-m9-${kind}`;
+ m.customProgramCacheKey=()=>`rookhero-m10-${kind}-${quarry?'quarry':'legacy'}`;
  m.onBeforeCompile=s=>{
   s.vertexShader='varying vec3 vRookAsset;\n'+s.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\nvRookAsset=position;');
   s.fragmentShader=noise+s.fragmentShader;
@@ -66,6 +67,31 @@ export function finish(kind){
     tone=mix(tone,tone*vec3(.45,.51,.40),damp);
     diffuseColor.rgb=tone*vec3(${base?'.69,.70,.67':'1.,1.,1.'});
     surfaceHeight=(rough*.00065+pore*-.00045+cut*.00019*detail+faceBand*-.00045-chisel*.0008+calc*.0009-mineralBand*.00048+bedding*.00065-seams*.00045)*(1.-.37*damp);
+    ${quarry?`
+      // Riven strata are tilted through the entire carved stone, not a projected face pattern.
+      // Roughness and relief use the same seams; quartz catches light only in sparse inclusions.
+      vec3 u=p;u.y+=.083*u.x-.053*u.z+.027*(rookNoise(p*vec3(2.1,3.6,2.1))-.5);
+      float low=rookNoise(u*vec3(2.8,31.,2.8)+5.98);
+      float high=rookNoise(u*vec3(10.6,82.,7.3)+.80);
+      float alloy=rookNoise(u*vec3(12.,45.7,15.9)+vec3(2.,4.,7.));
+      float layer=low*.82+high*.18;
+      float beds=1.-smoothstep(.037,.106,abs(layer-.475));
+      float crumble=smoothstep(.44,.64,rookNoise(u*vec3(12.1,16.9,13.2)));
+      float seam=pow(beds,2.4)*(1.-crumble*.64);
+      float tooth=smoothstep(.55,.82,rookNoise(u*vec3(97.,89.,123.)));
+      float grains=smoothstep(.68,.80,alloy)*smoothstep(.62,.86,rookNoise(p*117.))*detail;
+      float clay=smoothstep(.49,.72,low)*(1.-.52*seam);
+      float colorChange=smoothstep(.18,.82,baseEarth*.81+cloud*.19);
+      vec3 ochre=mix(vec3(.216,.185,.146),vec3(.415,.360,.288),colorChange);
+      vec3 neutral=mix(vec3(.181,.178,.155),vec3(.301,.296,.254),colorChange);
+      vec3 layered=mix(neutral,ochre,clay);
+      layered*=1.-seam*.20-tooth*.105*detail;
+      layered+=vec3(.11,.12,.12)*grains;
+      layered=mix(layered,layered*vec3(.56,.61,.53),damp*.84);
+      layered+=vec3(.081,.072,.044)*calc*.67;
+      diffuseColor.rgb=mix(diffuseColor.rgb,layered,${base?'.67':'.84'});
+      surfaceHeight+=((low-.50)*.0039-seam*.00158+(high-.50)*.00076+grains*.0014-tooth*.0007)*(1.-.31*damp);
+    `:``}
    `:`
     float oxidation=smoothstep(.37,.77,cloud*.70+rough*.30);
     float scrape=smoothstep(.67,.92,cut)*detail;
@@ -75,7 +101,7 @@ export function finish(kind){
     surfaceHeight=pore*-.0003+rough*.0007+scrape*.0004;
    `}`);
   s.fragmentShader=s.fragmentShader.replace('#include <roughnessmap_fragment>',`#include <roughnessmap_fragment>
-   roughnessFactor=${stone?'mix(.86,.47,damp)':'mix(.34,.68,oxidation)'}+.05*(rough-.5);
+   roughnessFactor=${stone?(quarry?'mix(.86,.39,damp)-seam*.025-grains*.16':'mix(.86,.47,damp)'):'mix(.34,.68,oxidation)'}+.05*(rough-.5);
   `);
   s.fragmentShader=s.fragmentShader.replace('#include <normal_fragment_maps>',`#include <normal_fragment_maps>
    normal=rookRelief(-vViewPosition,normal,surfaceHeight);

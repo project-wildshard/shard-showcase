@@ -36,3 +36,21 @@ of the nearby windows and lantern rather than a scene reflection. The two existi
 tubs can use original Three.js foliage/stems in place of their old filler;
 `&herbs=legacy` retains the old planting. Interior paving, structures and route
 are still pinned.
+
+### K8: daylight stone, clerestory, and recessed work bay
+
+Use `?take=hero&herbs=study&quarry=beds&frontage=clerestory&workshop=depth`.
+Remove any one of the last three switches for its same-lighting control.
+
+- `quarry=beds` adds procedurally tilted limestone bedding through the carved
+  washstand, with matching colour, grain relief, and roughness.
+- `frontage=clerestory` adds two unequal upstairs openings, shaped sills and
+  brackets above the existing sign and route.
+- `workshop=depth` replaces the flat backing behind the counter with a local
+  cut in the visual shell. The bay includes real opaque rear and side walls,
+  an anvil and tool silhouettes, a banked rivet forge, and one warm interior
+  light. The existing front counter stays fixed and the opening is not walkable.
+
+These are original procedural studies in the same street. The default archive,
+building exterior bounds, collision and navigation are not widened or rerouted.
+They are not a public release or an independent quality pass.

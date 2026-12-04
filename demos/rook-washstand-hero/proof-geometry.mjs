@@ -4,6 +4,8 @@ import {faceStone} from './footing.mjs';
 import {serviceLamp} from './lantern.mjs';
 import {planterFoliage} from './leaves.mjs';
 import {compileRunoff} from './runoff.mjs';
+import {addClerestory} from './frontage.mjs';
+import {buildWorkshop} from './workshop.mjs';
 const {root:lamp}=serviceLamp();lamp.updateMatrixWorld(true);
 const b=new T.Box3().setFromObject(lamp,true);
 // All new lamp geometry remains behind the wall and out of pedestrian eye-height.
@@ -45,4 +47,16 @@ for(const [i,o] of layers.children.entries()){
  assert.equal(o.geometry,original[i].geometry);
  assert.equal(o.material.onBeforeCompile===original[i].shader,i!==1);
 }
-console.log(JSON.stringify({blocks,lampBounds:[b.min.toArray(),b.max.toArray()],herbTests,runoff}));
+const upper=new T.Group();addClerestory(upper);
+const upperBox=new T.Box3().setFromObject(upper,true);
+assert.ok(upperBox.min.x>=-7.16&&upperBox.max.x<=7.16);
+assert.ok(upperBox.min.y>=2.68&&upperBox.max.y<=4.24);
+assert.ok(upperBox.min.z>=.017&&upperBox.max.z<=.326);
+const room=buildWorkshop(),roomBox=new T.Box3().setFromObject(room,true);
+assert.ok(roomBox.min.x>=-1.16&&roomBox.max.x<=1.16);
+assert.ok(roomBox.min.z>=-2.25&&roomBox.max.z<=-.30);
+assert.ok(roomBox.min.y>=.68&&roomBox.max.y<=2.71);
+assert.equal(room.children.filter(x=>x.isMesh).length,7);
+assert.equal(room.children.filter(x=>x.isPointLight).length,1);
+const volume=x=>[x.min.toArray(),x.max.toArray()];
+console.log(JSON.stringify({blocks,lampBounds:volume(b),herbTests,runoff,upper:volume(upperBox),room:volume(roomBox)}));
