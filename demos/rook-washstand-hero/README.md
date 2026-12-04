@@ -172,3 +172,18 @@ keep their previous pavement and reflection options.
 per layout. The apron and new gutter add three peak draws. Only the old
 collision mesh is used by the walker. The optional pavement is not part of
 the public catalogue.
+
+### Slate roof and deep eaves (K17)
+
+Add `&roof=slate` to the dry K16 query. This swaps the old trim strip for a
+pitched roof with individually cut slates, fitted lead caps, deeper oak eaves
+and two differently sized front dormers. The offset chimney connects the
+silhouette to the working forge below. No camera, collision, door or fixture
+moves. The existing roof remains when the query is off; the new one is a
+preview study, not a catalogue or scene release.
+
+`roof-proof.json` records the roof envelope, 29 view poses in both Chrome
+layouts, 847 unchanged route checks in each, unchanged existing placements,
+and four pixel-identical desktop views with the study off. Thin slates
+do not cast a duplicate shadow over the underlying roof. The full cut
+profile remains visible from the walking route.

@@ -8,6 +8,7 @@ import {addClerestory} from './frontage.mjs';
 import {buildWorkshop} from './workshop.mjs';
 import {buildWashArch,washOpening} from './wash-arch.mjs';
 import {courtStoneGeometry} from './court-stone.mjs';
+import {rookSlateRoof} from './roof-slate.mjs';
 const {root:lamp}=serviceLamp();lamp.updateMatrixWorld(true);
 const b=new T.Box3().setFromObject(lamp,true);
 // All new lamp geometry remains behind the wall and out of pedestrian eye-height.
@@ -99,5 +100,17 @@ assert.ok(faces>4000&&upward>=faces*.96);
 // enter the location of any of the original drain grille openings.
 assert.ok(flags.g.boundingBox.max.z< -3.120);
 assert.ok(flags.g.boundingBox.min.x>=-10.65&&flags.g.boundingBox.max.x<=3.38);
+const roof=rookSlateRoof(), roofProof=roof.userData.slateRoof;
+assert.ok(roofProof.slates>=875&&roofProof.slates<=885);
+assert.equal(roofProof.dormers,2);
+assert.equal(roofProof.chimneys,1);
+assert.ok(roofProof.bounds[0][0]>-7.85&&roofProof.bounds[1][0]<7.85&&roofProof.bounds[0][1]>4.84);
+assert.ok(roofProof.bounds[0][2]>-7.02&&roofProof.bounds[1][2]<.90);
+assert.ok(roofProof.bounds[1][1]>=7.4&&roofProof.bounds[1][1]<7.47);
+assert.equal(roof.children.length,6);
+assert.equal(roof.children.find(o=>o.material.name==='Rook roof: slate').castShadow,false);
+assert.equal(roof.children.find(o=>o.material.name==='Rook roof: oak').castShadow,true);
+const roofTriangles=roof.children.reduce((n,o)=>n+o.geometry.attributes.position.count/3,0);
+assert.ok(roofTriangles<=22800);
 const volume=x=>[x.min.toArray(),x.max.toArray()];
-console.log(JSON.stringify({blocks,lampBounds:volume(b),herbTests,runoff,upper:volume(upperBox),room:volume(roomBox),stroke,washNiche:{...niche,rays:{back,jamb,crown}},flags:{stones:flags.stones,triangles:flags.g.index.count/3,bounds:volume(flags.g.boundingBox),upward}}));
+console.log(JSON.stringify({blocks,lampBounds:volume(b),herbTests,runoff,upper:volume(upperBox),room:volume(roomBox),stroke,washNiche:{...niche,rays:{back,jamb,crown}},flags:{stones:flags.stones,triangles:flags.g.index.count/3,bounds:volume(flags.g.boundingBox),upward},roof:{...roofProof,triangles:roofTriangles}}));

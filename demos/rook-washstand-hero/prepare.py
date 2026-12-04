@@ -141,6 +141,10 @@ ctx=ctx.replace(a,"""  if(washArch){
 a="  if(trade&&x===tradeX){"
 assert ctx.count(a)==1
 ctx=ctx.replace(a,"  if(washArch&&x===-2.20)continue;\n"+a)
+ctx="import {rookSlateRoof} from './roof-slate.mjs';\n"+ctx
+a=" for(let j=0;j<36;j++){"
+assert ctx.count(a)==1
+ctx=ctx.replace(a," if(rook&&new URLSearchParams(location.search).get('roof')==='slate')g.add(rookSlateRoof());\n else"+a)
 (p/'baseline.generated.mjs').write_text(ctx)
 s=(p/'../rook-after-rain/study.generated.mjs').read_text()
 def patch(a,b):
@@ -201,4 +205,7 @@ patch("const rim=(a,end,lo,hi,sign)=>{", "const drainRim=flagCourt?dryDrainCours
 patch("const q=new T.Mesh(g,edgeMat);","const q=new T.Mesh(g,drainRim&&sign===-1?drainRim:edgeMat);")
 patch("const flags=!blue&&!opt.has('dusk')&&opt.get('courtstone')==='flags'?installCourtStone(scene):null;",
       "const flags=flagCourt?{...installCourtStone(scene),drainCourse:'preserves original grille cutouts'}:null;")
+patch(" const wash=scene.getObjectByName('Rook washstand — recessed draw-water niche');",
+      " const wash=scene.getObjectByName('Rook washstand — recessed draw-water niche');\n const roof=scene.getObjectByName('Rook hand-cut slate eaves');")
+patch("workBay:bay,...(flags?", "workBay:bay,...(roof?{slateRoof:roof.userData.slateRoof}:{}),...(flags?")
 (p/'study.generated.mjs').write_text(s)
