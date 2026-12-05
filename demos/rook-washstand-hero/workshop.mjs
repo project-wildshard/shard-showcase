@@ -1,5 +1,6 @@
 import * as T from 'three';
 import {linkedWallBands,shopLink} from './shop-link.mjs';
+import {addBenchUse,benchShift,quenchRest} from './repair-bench.mjs';
 import {buildForgeVault} from './forge-vault.mjs';
 import {pumpAtHearth} from './bellows.mjs';
 import {tagAshlar,quarryMaterial} from './quarried-stone.mjs';
@@ -123,8 +124,9 @@ function groups(quarried=false){
   }
  };
 }
-export function buildWorkshop(withBellows=false,openRoom=false,linked=false,quarried=false,vault=false){
+export function buildWorkshop(withBellows=false,openRoom=false,linked=false,quarried=false,vault=false,bench=false){
  vault=vault&&openRoom;
+ bench=bench&&vault;
  const q=groups(quarried);
  let workingDepth=false;
  const add=(g,m,k)=>{
@@ -193,7 +195,7 @@ export function buildWorkshop(withBellows=false,openRoom=false,linked=false,quar
      b(iron,x,.495,-.266,.018,.52,.024,60+x,.003);
    }
    // Low stave quench tub reads as a distinct circular work object.
-   const tx=-.29,tz=-1.04;
+   const [tx,tz]=bench?quenchRest:[-.29,-1.04];
    cyl(ash,tx,.178,tz,.196,.190,.047,0,0,70);
    for(let j=0;j<18;j++){
      const a=j*2*Math.PI/18;
@@ -258,11 +260,12 @@ export function buildWorkshop(withBellows=false,openRoom=false,linked=false,quar
  const glow = new T.PointLight('#ff8b41',1.19,1.09,2);
  glow.position.set(X-.038,1.446-(openRoom?.16:0),Z+.02-(openRoom?.65:0));
  // Left drift bench and anvil. Forged tools are hung in silhouette against stone.
- b(wood,-.50,1.28,-1.55,1.08,.106,.39,6,.014);
- for(const x of [-.94,-.16]) b(wood,x,1.12,-1.57,.07,.42,.30,x);
+ const bx=bench?benchShift.dx:0,bz=bench?benchShift.dz:0;
+ b(wood,-.50+bx,1.28,-1.55+bz,1.08,.106,.39,6,.014);
+ if(!bench)for(const x of [-.94,-.16]) b(wood,x,1.12,-1.57,.07,.42,.30,x);
  const a=closed(new T.Shape(),[[-.31,.08],[-.29,.13],[.07,.13],[.30,.102],[.46,.071],[.29,.049],[.13,.042],[.02,-.02],[.052,-.105],[-.16,-.105],[-.139,-.018],[-.249,.034],[-.31,.042]]);
- add(new T.ExtrudeGeometry(a,{depth:.104,bevelEnabled:true,bevelSegments:2,bevelThickness:.011,bevelSize:.015}).translate(-.48,1.459,-1.56),iron,61);
- b(wood,-.54,1.336,-1.512,.23,.087,.217,63);
+ add(new T.ExtrudeGeometry(a,{depth:.104,bevelEnabled:true,bevelSegments:2,bevelThickness:.011,bevelSize:.015}).translate(-.48+bx,1.459,-1.56+bz),iron,61);
+ b(wood,-.54+bx,1.336,-1.512+bz,.23,.087,.217,63);
  b(wood,-.45,1.885,-1.961,1.14,.071,.065,25);
  for(let i=0;i<4;i++){
   const x=-.94+i*.247,sy=1.85+.025*Math.sin(i*1.9);
@@ -280,12 +283,14 @@ export function buildWorkshop(withBellows=false,openRoom=false,linked=false,quar
  add(new T.LatheGeometry(rims.map(([r,y])=>new T.Vector2(r,y)),20).translate(-.875,1.34,-1.467),bronze,55);
  for(let j=0;j<3;j++)cyl(iron,.03+.067*j,1.349,-1.511+(j%2)*.047,.023,.024,.023,.29,0,91+j);
  workingDepth=false;
+ const nearBench=bench?addBenchUse({add,b,cyl,tube,m:{wood,iron,bronze,ash}}):null;
  if(openRoom){
-   b(wood,-.51,.583,-2.185,.961,.744,.073,24,.014);
-   for(const x of [-.91,-.111])b(wood,x,.568,-2.16,.105,.83,.31,x,.015);
+   if(!bench)b(wood,-.51,.583,-2.185,.961,.744,.073,24,.014);
+   if(!bench)for(const x of [-.91,-.111])b(wood,x,.568,-2.16,.105,.83,.31,x,.015);
    b(stone,X,.604,Z-.65,.714,.775,.521,57,.023);
  }
  const root=q.seal();root.name='Non-walkable Rook work bay';root.add(glow);
+ if(nearBench)root.userData.nearBench=nearBench;
  const oven=vault?buildForgeVault():null;
  if(oven){root.add(oven);root.userData.vault=oven.userData.vault;}
  if(withBellows){

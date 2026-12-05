@@ -1,0 +1,143 @@
+{
+  "parent": "89a2512100bbd2a57fba8a66f23ae33214450daf",
+  "scope": "Threshold bench and water-fitting staging within existing shop. No traversal, light, climate or forge changes.",
+  "geometry": {
+    "bench": {
+      "forwardM": 1.32,
+      "topY": 1.184,
+      "anvilPoint": [
+        -0.39999999999999997,
+        1.37,
+        -0.8399999999999999
+      ],
+      "floorContacts": [
+        [
+          -0.813,
+          0.151,
+          -1.003
+        ],
+        [
+          -0.813,
+          0.151,
+          -0.743
+        ],
+        [
+          0.008,
+          0.151,
+          -1.003
+        ],
+        [
+          0.008,
+          0.151,
+          -0.743
+        ]
+      ],
+      "quenchRest": [
+        -0.55,
+        -2.57
+      ],
+      "workPieces": 3,
+      "visualOnly": true
+    },
+    "visibleFrom": [
+      -3.1,
+      -2.7,
+      -2.3,
+      -1.9,
+      -1.5,
+      -1.05,
+      -0.62,
+      -0.13,
+      0.4,
+      0.8
+    ],
+    "oldVisibleFrom": [
+      -1.9,
+      -1.5,
+      -1.05,
+      -0.62,
+      -0.13,
+      0.4,
+      0.8
+    ],
+    "visibleSurfaceZ": [
+      -0.774999976158143,
+      -0.7749999761581412
+    ],
+    "legFloorY": [
+      0.14120549896731077,
+      0.15299999713897705,
+      0.13007275121636505,
+      0.1213492740106194
+    ],
+    "sameWorkshopBounds": true,
+    "sameVault": true,
+    "sameBellows": true
+  },
+  "layouts": {
+    "desktop": {
+      "pathM": 18.07276245958135,
+      "collision": {
+        "tested": 847,
+        "miss": 0,
+        "min": -0.056999996304512246,
+        "max": 1.4603143139169106e-09,
+        "objectOverlap": 0
+      },
+      "samples": 30,
+      "drawDelta": [
+        0,
+        0
+      ],
+      "triangleDelta": [
+        0,
+        1600
+      ],
+      "peakDraws": {
+        "t": 0,
+        "draws": 648,
+        "triangles": 858544
+      },
+      "peakTriangles": {
+        "t": 0,
+        "draws": 648,
+        "triangles": 858544
+      }
+    },
+    "portrait": {
+      "pathM": 18.07276245958135,
+      "collision": {
+        "tested": 847,
+        "miss": 0,
+        "min": -0.056999996304512246,
+        "max": 1.4603143139169106e-09,
+        "objectOverlap": 0
+      },
+      "samples": 29,
+      "drawDelta": [
+        0,
+        0
+      ],
+      "triangleDelta": [
+        0,
+        1600
+      ],
+      "peakDraws": {
+        "t": 0,
+        "draws": 524,
+        "triangles": 802309
+      },
+      "peakTriangles": {
+        "t": 0,
+        "draws": 524,
+        "triangles": 802309
+      }
+    }
+  },
+  "disabledExactSHA256": {
+    "approach": "24442109fc9f53c93febb7794de2fb36a95eaa7d8df85a8d22967d5948fa95cc",
+    "basin": "9b42265e0f6a4a888a007d74ba5f5508e291b2dcc26c848380e7ffea3b53c618",
+    "departure": "291bdef8f8c27205b370318fdd935c3e52c719b7d437dbe020dbab90f2501cf6",
+    "detail": "38c63e91227493e08f5c7b9bbe4aead1d83d7755867bf36c0a1254b87e7064ba"
+  }
+}

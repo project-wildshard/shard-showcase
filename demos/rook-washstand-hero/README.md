@@ -360,3 +360,14 @@ than a new shadow map or additional geometry.
 Omit the option for K30. Run
 `node demos/rook-washstand-hero/shop-daylight-test.mjs` to verify falloff,
 local fixture selection, and the untouched coal rig.
+
+### K32: bench in the threshold light
+
+On the K31 route, add `&workBench=threshold` to bring the existing bench
+and its anvil 1.32 m forward inside the workshop. Four iron-shod legs
+plant it on the original paving, with copper water fittings in progress
+on the top. The quench tub shifts back within the same room. The shop
+rail, lighting, forge, bellows, camera rail and collision do not move.
+Omit the option for K31. Run
+`node demos/rook-washstand-hero/repair-bench-test.mjs` to verify sightlines
+from ten street positions, the old workshop footprint, and four leg seats.
