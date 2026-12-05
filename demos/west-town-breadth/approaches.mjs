@@ -18,6 +18,11 @@ const civicSections=[
  {id:'civic-plaza',axis:'x',fixed:0,lo:-55.92,hi:-16.08,width:36.32,palette:'#9a907e',accent:'#a47c59',stone:[.92,.65],plaza:true},
  {id:'east-gate-lane',axis:'x',fixed:0,lo:-16.55,hi:-7.8,width:5.34,palette:'#8d8570',accent:'#a98262',stone:[.57,.39]},
 ];
+const vergeLinks=[
+ {id:'west-verge-continuation',axis:'x',fixed:0,lo:-150.0,hi:-134.2,width:5.65,palette:'#898675',accent:'#9c815f',stone:[.49,.32]},
+ {id:'movers-verge-continuation',axis:'z',fixed:-95,lo:-76.2,hi:-70.4,width:4.85,palette:'#79817a',accent:'#a88461',stone:[.44,.31]},
+ {id:'range-verge-continuation',axis:'z',fixed:-36,lo:69.9,hi:77.5,width:5.0,palette:'#91867a',accent:'#a98164',stone:[.43,.32]},
+];
 const rng=k=>{const f=Math.sin(k*39.347+1.28)*78179.461;return f-Math.floor(f);};
 const shader=`
  float apronHash(vec2 p){p=fract(p*vec2(.1031,.11369));p+=dot(p,p.yx+21.23);return fract((p.x+p.y)*p.x);}
@@ -186,8 +191,8 @@ function plantVerge(T,root,floorY){
  mesh.name='Low verge planting outside the gate approaches';mesh.castShadow=false;mesh.receiveShadow=true;root.add(mesh);
  return planted;
 }
-export function renovateApproaches({T,scene,base,floorY,civic=false}){
- const layout=civic?[...sections,...civicSections]:sections;
+export function renovateApproaches({T,scene,base,floorY,civic=false,outer=false}){
+ const layout=outer?[...sections,...civicSections,...vergeLinks]:civic?[...sections,...civicSections]:sections;
  const root=new T.Group();root.name='Breadth wave 1: three gate approaches and two rear lanes';
  const proof={surfaceOnly:true,sections:[],geometryOverlayM:0,routeSamples:0,gaps:0};
  for(const s of layout){

@@ -1,0 +1,559 @@
+{
+  "baselineArt": "62e60bd1d7a4dae7f22287ac1fe087de3b3c36d2",
+  "scope": "Original-ground visual treatment and six planted pockets. Ground probes are not collision, running gameplay or native mobile performance checks.",
+  "sourceGLBSHA256": "75a7b7de3b847d7913a930ad6b69fe8eaf83eefebe0f79ef8806677e110b0cb2",
+  "landscape": {
+    "visualOnly": true,
+    "pockets": [
+      {
+        "gate": "Movers",
+        "limits": [
+          -111,
+          -100,
+          -72.8,
+          -64.5
+        ],
+        "trees": 4,
+        "herbs": 112,
+        "minimumCentreOffset": 4.6
+      },
+      {
+        "gate": "Movers",
+        "limits": [
+          -89.7,
+          -81.8,
+          -70.8,
+          -64.6
+        ],
+        "trees": 3,
+        "herbs": 112,
+        "minimumCentreOffset": 4.6
+      },
+      {
+        "gate": "West",
+        "limits": [
+          -153,
+          -133.8,
+          -16.5,
+          -6.4
+        ],
+        "trees": 4,
+        "herbs": 112,
+        "minimumCentreOffset": 5.8
+      },
+      {
+        "gate": "West",
+        "limits": [
+          -156,
+          -134.9,
+          6.8,
+          18.1
+        ],
+        "trees": 4,
+        "herbs": 112,
+        "minimumCentreOffset": 5.8
+      },
+      {
+        "gate": "Range",
+        "limits": [
+          -53.8,
+          -42.1,
+          68.7,
+          79
+        ],
+        "trees": 4,
+        "herbs": 103,
+        "minimumCentreOffset": 5.5
+      },
+      {
+        "gate": "Range",
+        "limits": [
+          -29.5,
+          -19.2,
+          70.2,
+          83.1
+        ],
+        "trees": 4,
+        "herbs": 109,
+        "minimumCentreOffset": 5.5
+      }
+    ],
+    "trees": [
+      {
+        "gate": "Movers",
+        "center": [
+          -102.58438535378191,
+          0,
+          -65.84579554331376
+        ],
+        "laneOffset": 7.5843853537819115,
+        "height": 4.149593724840088
+      },
+      {
+        "gate": "Movers",
+        "center": [
+          -101.05503819494818,
+          0,
+          -71.3664012563834
+        ],
+        "laneOffset": 6.055038194948182,
+        "height": 5.23275182171783
+      },
+      {
+        "gate": "Movers",
+        "center": [
+          -108.45789998276551,
+          0,
+          -67.73963441789616
+        ],
+        "laneOffset": 13.457899982765511,
+        "height": 3.849707085946284
+      },
+      {
+        "gate": "Movers",
+        "center": [
+          -109.65581359946124,
+          0,
+          -71.28084825385245
+        ],
+        "laneOffset": 14.65581359946124,
+        "height": 4.343276328989305
+      },
+      {
+        "gate": "Movers",
+        "center": [
+          -84.76823160588741,
+          0,
+          -67.6419581149693
+        ],
+        "laneOffset": 10.231768394112592,
+        "height": 5.038367626581749
+      },
+      {
+        "gate": "Movers",
+        "center": [
+          -88.62049042062833,
+          -1.1102230246251565e-16,
+          -68.94228059429274
+        ],
+        "laneOffset": 6.379509579371671,
+        "height": 4.911039785310277
+      },
+      {
+        "gate": "Movers",
+        "center": [
+          -87.82818511676976,
+          0,
+          -65.344097208214
+        ],
+        "laneOffset": 7.17181488323024,
+        "height": 4.600138151505962
+      },
+      {
+        "gate": "West",
+        "center": [
+          -147.2271814635826,
+          -1.1102230246251565e-16,
+          -8.792894970844792
+        ],
+        "laneOffset": 8.792894970844792,
+        "height": 3.7635783032104886
+      },
+      {
+        "gate": "West",
+        "center": [
+          -150.2835371865803,
+          0,
+          -15.66142608968832
+        ],
+        "laneOffset": 15.66142608968832,
+        "height": 5.18947888505063
+      },
+      {
+        "gate": "West",
+        "center": [
+          -137.73926926111236,
+          0,
+          -12.326980103325624
+        ],
+        "laneOffset": 12.326980103325624,
+        "height": 3.195199400529964
+      },
+      {
+        "gate": "West",
+        "center": [
+          -139.87330800231686,
+          0,
+          -14.75684365259949
+        ],
+        "laneOffset": 14.75684365259949,
+        "height": 3.5473407167737605
+      },
+      {
+        "gate": "West",
+        "center": [
+          -136.80958249991306,
+          0.0274999998509885,
+          14.931025552002538
+        ],
+        "laneOffset": 14.931025552002538,
+        "height": 4.503116577012588
+      },
+      {
+        "gate": "West",
+        "center": [
+          -142.35491972276242,
+          0.0274999998509885,
+          15.397649391087615
+        ],
+        "laneOffset": 15.397649391087615,
+        "height": 4.7617343688645635
+      },
+      {
+        "gate": "West",
+        "center": [
+          -147.14940266395453,
+          0.027499999850988388,
+          15.748802244399267
+        ],
+        "laneOffset": 15.748802244399267,
+        "height": 5.329194596235174
+      },
+      {
+        "gate": "West",
+        "center": [
+          -136.39603000985383,
+          0,
+          11.770962746812147
+        ],
+        "laneOffset": 11.770962746812147,
+        "height": 3.6392055952288502
+      },
+      {
+        "gate": "Range",
+        "center": [
+          -46.3391114113311,
+          0.012000000104308128,
+          75.143803400849
+        ],
+        "laneOffset": 10.339111411331103,
+        "height": 3.0088943419686984
+      },
+      {
+        "gate": "Range",
+        "center": [
+          -52.62919332668127,
+          0.027499999850988388,
+          78.16781685879454
+        ],
+        "laneOffset": 16.629193326681268,
+        "height": 4.833821199192608
+      },
+      {
+        "gate": "Range",
+        "center": [
+          -45.28244923421065,
+          0.027499999850988388,
+          78.30306268258019
+        ],
+        "laneOffset": 9.282449234210652,
+        "height": 3.1542602328670912
+      },
+      {
+        "gate": "Range",
+        "center": [
+          -43.36303039539169,
+          0.012000000104308017,
+          74.32631480439159
+        ],
+        "laneOffset": 7.363030395391689,
+        "height": 5.026422177493805
+      },
+      {
+        "gate": "Range",
+        "center": [
+          -20.55933238574304,
+          0.012000000104308128,
+          76.92653508327989
+        ],
+        "laneOffset": 15.44066761425696,
+        "height": 3.1175948672229428
+      },
+      {
+        "gate": "Range",
+        "center": [
+          -22.344628595565446,
+          0.02800000086426735,
+          80.85213130591441
+        ],
+        "laneOffset": 13.655371404434554,
+        "height": 4.474423627153738
+      },
+      {
+        "gate": "Range",
+        "center": [
+          -22.362233110843228,
+          0.012000000104308017,
+          71.2845703684191
+        ],
+        "laneOffset": 13.637766889156772,
+        "height": 5.073936212045373
+      },
+      {
+        "gate": "Range",
+        "center": [
+          -27.111168280541897,
+          0.027499999850988388,
+          79.75571358978955
+        ],
+        "laneOffset": 8.888831719458103,
+        "height": 4.194860355125274
+      }
+    ],
+    "relief": [
+      {
+        "kind": "north wooded rim",
+        "rect": [
+          -161,
+          -50,
+          -226,
+          -142
+        ],
+        "bounds": [
+          [
+            -161,
+            -0.8442167043685913,
+            -226
+          ],
+          [
+            -50,
+            10.25655746459961,
+            -142
+          ]
+        ],
+        "triangles": 4800
+      },
+      {
+        "kind": "western ridge margin",
+        "rect": [
+          -246,
+          -230,
+          -26,
+          59
+        ],
+        "bounds": [
+          [
+            -246,
+            -0.2541889250278473,
+            -26
+          ],
+          [
+            -230,
+            8.145549774169922,
+            59
+          ]
+        ],
+        "triangles": 4800
+      }
+    ],
+    "soilTreatment": {
+      "applied": 4,
+      "variants": 1
+    },
+    "treeTriangles": 41324,
+    "draws": 4
+  },
+  "addedPavingSections": [
+    {
+      "id": "west-verge-continuation",
+      "axis": "x",
+      "center": 0,
+      "span": [
+        -150,
+        -134.2
+      ],
+      "width": 5.65,
+      "baseY": [
+        0.05600000172853459,
+        0.05600000172853481
+      ],
+      "gaps": 0
+    },
+    {
+      "id": "movers-verge-continuation",
+      "axis": "z",
+      "center": -95,
+      "span": [
+        -76.2,
+        -70.4
+      ],
+      "width": 4.85,
+      "baseY": [
+        0.09000000357627858,
+        0.0900000035762788
+      ],
+      "gaps": 0
+    },
+    {
+      "id": "range-verge-continuation",
+      "axis": "z",
+      "center": -36,
+      "span": [
+        69.9,
+        77.5
+      ],
+      "width": 5,
+      "baseY": [
+        0.027499999850988277,
+        0.0274999998509885
+      ],
+      "gaps": 0
+    }
+  ],
+  "layouts": {
+    "desktop": {
+      "matchedPoses": [
+        {
+          "pose": "movers-out",
+          "deltaBox": [
+            258,
+            240,
+            1022,
+            512
+          ],
+          "addedDraws": 3,
+          "addedTriangles": 46124
+        },
+        {
+          "pose": "movers-verge",
+          "deltaBox": [
+            0,
+            0,
+            1280,
+            717
+          ],
+          "addedDraws": 3,
+          "addedTriangles": 46124
+        },
+        {
+          "pose": "west-out",
+          "deltaBox": [
+            199,
+            298,
+            1081,
+            497
+          ],
+          "addedDraws": 3,
+          "addedTriangles": 46124
+        },
+        {
+          "pose": "west-verge",
+          "deltaBox": [
+            0,
+            271,
+            1280,
+            740
+          ],
+          "addedDraws": 3,
+          "addedTriangles": 46124
+        },
+        {
+          "pose": "range-out",
+          "deltaBox": [
+            41,
+            252,
+            1246,
+            491
+          ],
+          "addedDraws": 2,
+          "addedTriangles": 41324
+        },
+        {
+          "pose": "range-verge",
+          "deltaBox": [
+            0,
+            7,
+            1280,
+            740
+          ],
+          "addedDraws": 2,
+          "addedTriangles": 41324
+        }
+      ],
+      "groundSamples": 1584,
+      "groundMisses": 0
+    },
+    "portrait": {
+      "matchedPoses": [
+        {
+          "pose": "movers-out",
+          "deltaBox": [
+            0,
+            278,
+            390,
+            496
+          ],
+          "addedDraws": 3,
+          "addedTriangles": 46124
+        },
+        {
+          "pose": "movers-verge",
+          "deltaBox": [
+            0,
+            365,
+            390,
+            676
+          ],
+          "addedDraws": 3,
+          "addedTriangles": 46124
+        },
+        {
+          "pose": "west-out",
+          "deltaBox": [
+            0,
+            358,
+            390,
+            490
+          ],
+          "addedDraws": 3,
+          "addedTriangles": 46124
+        },
+        {
+          "pose": "west-verge",
+          "deltaBox": [
+            0,
+            374,
+            390,
+            760
+          ],
+          "addedDraws": 3,
+          "addedTriangles": 46124
+        },
+        {
+          "pose": "range-out",
+          "deltaBox": [
+            0,
+            286,
+            390,
+            496
+          ],
+          "addedDraws": 2,
+          "addedTriangles": 41324
+        },
+        {
+          "pose": "range-verge",
+          "deltaBox": [
+            0,
+            524,
+            390,
+            760
+          ],
+          "addedDraws": 2,
+          "addedTriangles": 41324
+        }
+      ],
+      "groundSamples": 1584,
+      "groundMisses": 0
+    }
+  }
+}

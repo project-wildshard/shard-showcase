@@ -100,3 +100,14 @@ than a native traversal replay. The landed camera ray checks only
 the original roof support, not the cable. The source route and deck
 stay unchanged. Run `node preview/envelope-test.mjs` after staging;
 envelope-proof.json records the matched mobile and desktop captures.
+
+## Wave 05: three outside approaches
+
+Compare `?batch=west-landscape` with `?batch=west-envelopes`.
+Movers, West and Range get bounded plant clusters, local soil
+variation and continuous paving on original support. Two visual
+relief strips sit beyond the authored ground extents. They are not
+new playable terrain. The existing gates and routes remain intact.
+Run `node preview/outer-verges-test.mjs`. The paired captures and
+all 1,584 original-ground ray checks are in outer-verges-proof.json;
+they are not a native traversal or mobile performance result.

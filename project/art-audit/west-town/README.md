@@ -113,3 +113,13 @@ landed view uses original rooftop-plane height. Westbound north
 and south alley shots now supplement the earlier eastbound views.
 Nineteen sampled rows remain below 5/10, no full area passes. Keep
 the blind-corner rows open until checked from a reachable camera.
+
+## Wave 05: outside approaches
+
+The outward views at Movers, West and Range now show continuous
+paving against planted shoulders. The new tree clumps and distant
+relief give the verges depth without moving the gates. Exposed
+outer walls and long empty backgrounds still read as blockout.
+The three verge shots in the proof are supplements to the outward
+reviews, not new passes or duplicate coverage. Of 401 candidate
+views, 21 are sampled and below 5/10. No complete area passes.

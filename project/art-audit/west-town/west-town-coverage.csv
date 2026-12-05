@@ -364,11 +364,11 @@ W0b-GATE-STABLE,Stable Gate,gate,-36,1.7,-60,outside looking onward,to verify,,,
 W0b-GATE-MOVERS,Movers Gate,gate,-95,1.7,-60,inside approach,sampled staged player-height view,west-town-breadth/poses.mjs:movers-out desktop,west-town-breadth/poses.mjs:movers-out portrait,3.0,5,"sampled, below tier"
 W0b-GATE-MOVERS,Movers Gate,gate,-95,1.7,-60,arch and threshold,to verify,,,,5,unreviewed
 W0b-GATE-MOVERS,Movers Gate,gate,-95,1.7,-60,outside looking in,to verify,,,,5,unreviewed
-W0b-GATE-MOVERS,Movers Gate,gate,-95,1.7,-60,outside looking onward,to verify,,,,5,unreviewed
+W0b-GATE-MOVERS,Movers Gate,gate,-95,1.7,-60,outside looking onward,sampled staged player-height view,west-town-breadth/outer-verges-proof.json:movers-out desktop,west-town-breadth/outer-verges-proof.json:movers-out portrait,3.5,5,"sampled, below tier"
 W0b-GATE-WEST,West Gate,gate,-128,1.7,0,inside approach,to verify,,,,5,unreviewed
 W0b-GATE-WEST,West Gate,gate,-128,1.7,0,arch and threshold,to verify,,,,5,unreviewed
 W0b-GATE-WEST,West Gate,gate,-128,1.7,0,outside looking in,sampled staged player-height view,west-town-breadth/frontage-proof.json:west-in desktop,west-town-breadth/frontage-proof.json:west-in portrait,4.0,5,"sampled, below tier"
-W0b-GATE-WEST,West Gate,gate,-128,1.7,0,outside looking onward,to verify,,,,5,unreviewed
+W0b-GATE-WEST,West Gate,gate,-128,1.7,0,outside looking onward,sampled staged player-height view,west-town-breadth/outer-verges-proof.json:west-out desktop,west-town-breadth/outer-verges-proof.json:west-out portrait,4,5,"sampled, below tier"
 W0b-GATE-PARK,Park Gate,gate,-95,1.7,60,inside approach,to verify,,,,5,unreviewed
 W0b-GATE-PARK,Park Gate,gate,-95,1.7,60,arch and threshold,to verify,,,,5,unreviewed
 W0b-GATE-PARK,Park Gate,gate,-95,1.7,60,outside looking in,to verify,,,,5,unreviewed
@@ -376,7 +376,7 @@ W0b-GATE-PARK,Park Gate,gate,-95,1.7,60,outside looking onward,to verify,,,,5,un
 W0b-GATE-RANGE,Range Gate,gate,-36,1.7,60,inside approach,to verify,,,,5,unreviewed
 W0b-GATE-RANGE,Range Gate,gate,-36,1.7,60,arch and threshold,to verify,,,,5,unreviewed
 W0b-GATE-RANGE,Range Gate,gate,-36,1.7,60,outside looking in,sampled staged player-height view,west-town-breadth/frontage-proof.json:range-in desktop,west-town-breadth/frontage-proof.json:range-in portrait,4.0,5,"sampled, below tier"
-W0b-GATE-RANGE,Range Gate,gate,-36,1.7,60,outside looking onward,sampled staged player-height view,west-town-breadth/envelope-proof.json:range-out desktop,west-town-breadth/envelope-proof.json:range-out portrait,3.5,5,"sampled, below tier"
+W0b-GATE-RANGE,Range Gate,gate,-36,1.7,60,outside looking onward,sampled staged player-height view,west-town-breadth/outer-verges-proof.json:range-out desktop,west-town-breadth/outer-verges-proof.json:range-out portrait,4,5,"sampled, below tier"
 W0b-PLAZA,Civic plaza,district,-36,1.7,0,arrival,sampled staged player-height view,west-town-breadth/civic-proof.json:civic-entry desktop,west-town-breadth/civic-proof.json:civic-entry portrait,4.0,5,"sampled, below tier"
 W0b-PLAZA,Civic plaza,district,-36,1.7,0,center,to verify,,,,5,unreviewed
 W0b-PLAZA,Civic plaza,district,-36,1.7,0,north perimeter,sampled staged player-height view,west-town-breadth/civic-proof.json:civic-quest desktop,west-town-breadth/civic-proof.json:civic-quest portrait,4.0,5,"sampled, below tier"
