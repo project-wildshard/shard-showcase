@@ -157,3 +157,13 @@ W9b gatehouse decks are sampled from their original roof support:
 looking back over the plaza and looking along each edge. These are
 staged looks, not a native climb or proof of the outdoor East scene.
 See roofline-proof.json for the eight matched poses in each layout.
+
+## Wave 10: blank side-wall returns
+
+Compare `?batch=west-street-returns` with `?batch=west-roofline`
+using `&corner-audit` and the proof's 12 paired corners. Solid
+workroom shutters, low fieldstone and timber surrounds dress 15
+faces across 11 exact lots. Nothing projects past the lot lines
+or highest lower-edge band. Existing window positions, doors,
+collision and town geometry are retained. These are staged
+views of closed shutters, not new playable shop interiors.

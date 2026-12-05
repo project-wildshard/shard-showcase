@@ -167,3 +167,14 @@ stone rather than cyan tile. Other roofs are skyline context,
 not new walks. Four W9b roof views are added to the ledger, with
 only staged support verified. There are 405 candidate views
 and 42 preliminarily graded below 5/10. No complete area passes.
+
+## Wave 10: inhabited street elevations
+
+Add shallow structural detail to fifteen blank side elevations on
+eleven lots. Rook and the weapons shop use timber workroom
+surrounds, the closed western shop has a boarded return, the two
+gatehouse returns are buttressed with a low ashlar band, and
+selected housing alleys use smaller shutter and lintel combinations.
+No new entrances. Twelve corners are paired in both layouts.
+The scores remain preliminary; 48 of 405 marked below tier, no
+complete area at 5/10.

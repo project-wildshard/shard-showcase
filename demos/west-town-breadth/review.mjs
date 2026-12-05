@@ -1,3 +1,4 @@
+import {dressStreetReturns} from './street-returns.mjs';
 import {finishRoofline} from './roofline.mjs';
 import {finishStreetWalls} from './street-walls.mjs';
 import {lotSweep} from './lot-sweep.mjs';
@@ -42,7 +43,8 @@ const floorY=(x,z)=>{
 };
 const b0=new T.Box3().setFromObject(base,true);
 const opt=new URLSearchParams(location.search);
-const roofline=opt.get('batch')==='west-roofline';
+const streetReturns=opt.get('batch')==='west-street-returns';
+const roofline=streetReturns||opt.get('batch')==='west-roofline';
 const passages=roofline||opt.get('batch')==='west-cross-passages';
 const walls=passages||opt.get('batch')==='west-street-walls';
 const batch=walls?'west-gate-links':opt.get('batch');
@@ -60,6 +62,7 @@ const landscapeProof=['west-landscape','west-gate-links'].includes(batch)?dressO
 const gateLinkProof=batch==='west-gate-links'?dressGateLinks({scene,floorY}):null;
 const wallFinish=walls?finishStreetWalls({base}):null;
 const rooflineProof=roofline?finishRoofline({base,lots:townLots}):null;
+const streetReturnProof=streetReturns?dressStreetReturns({scene,base,lots:townLots}):null;
 const footprints=[],viewSeats=new Map();
 for(const [name,p] of Object.entries(poses)){
  const [x,y,z]=p.eye;
@@ -89,5 +92,5 @@ window.reviewAt=key=>{
  renderer.render(scene,camera);
  return {key,draws:renderer.info.render.calls,triangles:renderer.info.render.triangles};
 };
-window.reviewReceipt=()=>({bounds:[b0.min.toArray(),b0.max.toArray()],footprints,approaches:caseProof,frontages:frontageProof,civic:plazaProof,envelopes:envelopeProof,landscape:landscapeProof,gateLinks:gateLinkProof,wallFinish,roofline:rooflineProof,source:'Exact tracked Range Gate predecessor'});
+window.reviewReceipt=()=>({bounds:[b0.min.toArray(),b0.max.toArray()],footprints,approaches:caseProof,frontages:frontageProof,civic:plazaProof,envelopes:envelopeProof,landscape:landscapeProof,gateLinks:gateLinkProof,wallFinish,roofline:rooflineProof,returns:streetReturnProof,source:'Exact tracked Range Gate predecessor'});
 window.reviewAt('range-in');document.documentElement.dataset.ready='true';

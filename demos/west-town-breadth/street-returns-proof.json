@@ -1,0 +1,560 @@
+{
+  "parentArt": "c1b5969bf5da0e7c7db0716fa3cd10ee5f32f9a6",
+  "sourceGLBSHA256": "75a7b7de3b847d7913a930ad6b69fe8eaf83eefebe0f79ef8806677e110b0cb2",
+  "scope": "Original faces retained. Fitted low window surrounds, stone bands, trim and closed shutters stay within the authored lot footprints. No new entries, paths, gameplay collider or native movement verification.",
+  "returns": {
+    "originalLots": [
+      {
+        "lot": 1,
+        "side": "E",
+        "style": "oak",
+        "pieces": 21,
+        "bounds": [
+          [
+            -57.4010009765625,
+            0.16999998688697815,
+            -19.459999084472656
+          ],
+          [
+            -57.20000076293945,
+            2.994999885559082,
+            -6.539999961853027
+          ]
+        ]
+      },
+      {
+        "lot": 1,
+        "side": "N",
+        "style": "oak",
+        "pieces": 21,
+        "bounds": [
+          [
+            -71.45999908447266,
+            0.16999998688697815,
+            -19.799999237060547
+          ],
+          [
+            -57.540000915527344,
+            2.994999885559082,
+            -19.599000930786133
+          ]
+        ]
+      },
+      {
+        "lot": 2,
+        "side": "E",
+        "style": "oak",
+        "pieces": 21,
+        "bounds": [
+          [
+            -57.4010009765625,
+            0.16999998688697815,
+            6.539999961853027
+          ],
+          [
+            -57.20000076293945,
+            2.994999885559082,
+            19.459999084472656
+          ]
+        ]
+      },
+      {
+        "lot": 2,
+        "side": "S",
+        "style": "oak",
+        "pieces": 21,
+        "bounds": [
+          [
+            -71.45999908447266,
+            0.16999998688697815,
+            19.599000930786133
+          ],
+          [
+            -57.540000915527344,
+            2.994999885559082,
+            19.799999237060547
+          ]
+        ]
+      },
+      {
+        "lot": 5,
+        "side": "W",
+        "style": "store",
+        "pieces": 25,
+        "bounds": [
+          [
+            -119.79100036621094,
+            0.16999998688697815,
+            6.539999961853027
+          ],
+          [
+            -119.5989990234375,
+            2.994999885559082,
+            17.459999084472656
+          ]
+        ]
+      },
+      {
+        "lot": 5,
+        "side": "E",
+        "style": "store",
+        "pieces": 25,
+        "bounds": [
+          [
+            -104.4010009765625,
+            0.16999998688697815,
+            6.539999961853027
+          ],
+          [
+            -104.20899963378906,
+            2.994999885559082,
+            17.459999084472656
+          ]
+        ]
+      },
+      {
+        "lot": 5,
+        "side": "S",
+        "style": "store",
+        "pieces": 25,
+        "bounds": [
+          [
+            -119.45999908447266,
+            0.16999998688697815,
+            17.599000930786133
+          ],
+          [
+            -104.54000091552734,
+            2.994999885559082,
+            17.791000366210938
+          ]
+        ]
+      },
+      {
+        "lot": 8,
+        "side": "W",
+        "style": "stone",
+        "pieces": 65,
+        "bounds": [
+          [
+            -15.774999618530273,
+            0.05499996989965439,
+            -17.639999389648438
+          ],
+          [
+            -15.597000122070312,
+            2.809999942779541,
+            -7.360000133514404
+          ]
+        ]
+      },
+      {
+        "lot": 9,
+        "side": "W",
+        "style": "stone",
+        "pieces": 65,
+        "bounds": [
+          [
+            -15.774999618530273,
+            0.05499996989965439,
+            7.360000133514404
+          ],
+          [
+            -15.597000122070312,
+            2.809999942779541,
+            17.639999389648438
+          ]
+        ]
+      },
+      {
+        "lot": 10,
+        "side": "S",
+        "style": "domestic",
+        "pieces": 20,
+        "bounds": [
+          [
+            -125.6729965209961,
+            0.6805999875068665,
+            -48.9010009765625
+          ],
+          [
+            -119.3270034790039,
+            2.4872000217437744,
+            -48.70899963378906
+          ]
+        ]
+      },
+      {
+        "lot": 11,
+        "side": "S",
+        "style": "domestic",
+        "pieces": 20,
+        "bounds": [
+          [
+            -115.88400268554688,
+            0.6805999875068665,
+            -47.9010009765625
+          ],
+          [
+            -108.11599731445312,
+            2.4872000217437744,
+            -47.70899963378906
+          ]
+        ]
+      },
+      {
+        "lot": 12,
+        "side": "S",
+        "style": "domestic",
+        "pieces": 20,
+        "bounds": [
+          [
+            -105.13400268554688,
+            0.6805999875068665,
+            -48.9010009765625
+          ],
+          [
+            -99.86599731445312,
+            2.4872000217437744,
+            -48.70899963378906
+          ]
+        ]
+      },
+      {
+        "lot": 28,
+        "side": "N",
+        "style": "domestic",
+        "pieces": 20,
+        "bounds": [
+          [
+            -109.62100219726562,
+            0.6805999875068665,
+            19.208999633789062
+          ],
+          [
+            -101.37899780273438,
+            2.4872000217437744,
+            19.400999069213867
+          ]
+        ]
+      },
+      {
+        "lot": 30,
+        "side": "S",
+        "style": "domestic",
+        "pieces": 20,
+        "bounds": [
+          [
+            -111.09500122070312,
+            0.6805999875068665,
+            47.0989990234375
+          ],
+          [
+            -101.90499877929688,
+            2.4872000217437744,
+            47.29100036621094
+          ]
+        ]
+      },
+      {
+        "lot": 32,
+        "side": "N",
+        "style": "domestic",
+        "pieces": 20,
+        "bounds": [
+          [
+            -109.62100219726562,
+            0.6805999875068665,
+            49.70899963378906
+          ],
+          [
+            -101.37899780273438,
+            2.4872000217437744,
+            49.9010009765625
+          ]
+        ]
+      }
+    ],
+    "sharedMeshes": 2,
+    "addedTriangles": 11452,
+    "visualOnly": true
+  },
+  "layouts": {
+    "desktop": {
+      "shots": [
+        {
+          "pose": "lot-01-north-west",
+          "changedPixels": [
+            230,
+            391,
+            617,
+            586
+          ],
+          "addedDraws": 4,
+          "addedTriangles": 22904
+        },
+        {
+          "pose": "lot-01-south-east",
+          "changedPixels": [
+            647,
+            385,
+            930,
+            539
+          ],
+          "addedDraws": 4,
+          "addedTriangles": 22904
+        },
+        {
+          "pose": "lot-05-north-east",
+          "changedPixels": [
+            243,
+            369,
+            633,
+            523
+          ],
+          "addedDraws": 4,
+          "addedTriangles": 22904
+        },
+        {
+          "pose": "lot-05-south-east",
+          "changedPixels": [
+            0,
+            136,
+            1280,
+            740
+          ],
+          "addedDraws": 4,
+          "addedTriangles": 22904
+        },
+        {
+          "pose": "lot-05-south-west",
+          "changedPixels": [
+            0,
+            379,
+            793,
+            727
+          ],
+          "addedDraws": 4,
+          "addedTriangles": 22904
+        },
+        {
+          "pose": "lot-08-south-west",
+          "changedPixels": [
+            379,
+            395,
+            643,
+            567
+          ],
+          "addedDraws": 3,
+          "addedTriangles": 16016
+        },
+        {
+          "pose": "lot-09-north-west",
+          "changedPixels": [
+            515,
+            395,
+            901,
+            568
+          ],
+          "addedDraws": 3,
+          "addedTriangles": 16016
+        },
+        {
+          "pose": "lot-11-south-east",
+          "changedPixels": [
+            550,
+            348,
+            1280,
+            740
+          ],
+          "addedDraws": 4,
+          "addedTriangles": 22904
+        },
+        {
+          "pose": "lot-12-south-east",
+          "changedPixels": [
+            459,
+            416,
+            621,
+            523
+          ],
+          "addedDraws": 4,
+          "addedTriangles": 22904
+        },
+        {
+          "pose": "lot-28-north-west",
+          "changedPixels": [
+            0,
+            0,
+            719,
+            740
+          ],
+          "addedDraws": 4,
+          "addedTriangles": 22904
+        },
+        {
+          "pose": "lot-30-south-east",
+          "changedPixels": [
+            491,
+            421,
+            549,
+            515
+          ],
+          "addedDraws": 4,
+          "addedTriangles": 22904
+        },
+        {
+          "pose": "lot-32-north-east",
+          "changedPixels": [
+            714,
+            417,
+            782,
+            514
+          ],
+          "addedDraws": 4,
+          "addedTriangles": 22904
+        }
+      ],
+      "groundSamples": 2673,
+      "misses": 0
+    },
+    "portrait": {
+      "shots": [
+        {
+          "pose": "lot-01-north-west",
+          "changedPixels": [
+            0,
+            402,
+            171,
+            621
+          ],
+          "addedDraws": 4,
+          "addedTriangles": 22904
+        },
+        {
+          "pose": "lot-01-south-east",
+          "changedPixels": [
+            202,
+            395,
+            390,
+            569
+          ],
+          "addedDraws": 4,
+          "addedTriangles": 22904
+        },
+        {
+          "pose": "lot-05-north-east",
+          "changedPixels": [
+            0,
+            379,
+            188,
+            537
+          ],
+          "addedDraws": 4,
+          "addedTriangles": 22904
+        },
+        {
+          "pose": "lot-05-south-east",
+          "changedPixels": [
+            71,
+            391,
+            390,
+            760
+          ],
+          "addedDraws": 4,
+          "addedTriangles": 22904
+        },
+        {
+          "pose": "lot-05-south-west",
+          "changedPixels": [
+            0,
+            389,
+            352,
+            747
+          ],
+          "addedDraws": 4,
+          "addedTriangles": 22904
+        },
+        {
+          "pose": "lot-08-south-west",
+          "changedPixels": [
+            0,
+            406,
+            198,
+            583
+          ],
+          "addedDraws": 3,
+          "addedTriangles": 16016
+        },
+        {
+          "pose": "lot-09-north-west",
+          "changedPixels": [
+            67,
+            406,
+            390,
+            584
+          ],
+          "addedDraws": 3,
+          "addedTriangles": 16016
+        },
+        {
+          "pose": "lot-11-south-east",
+          "changedPixels": [
+            103,
+            516,
+            204,
+            710
+          ],
+          "addedDraws": 4,
+          "addedTriangles": 22904
+        },
+        {
+          "pose": "lot-12-south-east",
+          "changedPixels": [
+            9,
+            427,
+            175,
+            537
+          ],
+          "addedDraws": 4,
+          "addedTriangles": 22904
+        },
+        {
+          "pose": "lot-28-north-west",
+          "changedPixels": [
+            0,
+            367,
+            276,
+            760
+          ],
+          "addedDraws": 4,
+          "addedTriangles": 22904
+        },
+        {
+          "pose": "lot-30-south-east",
+          "changedPixels": [
+            42,
+            432,
+            102,
+            529
+          ],
+          "addedDraws": 4,
+          "addedTriangles": 22904
+        },
+        {
+          "pose": "lot-32-north-east",
+          "changedPixels": [
+            271,
+            428,
+            341,
+            528
+          ],
+          "addedDraws": 4,
+          "addedTriangles": 22904
+        }
+      ],
+      "groundSamples": 2673,
+      "misses": 0
+    }
+  }
+}
