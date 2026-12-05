@@ -119,14 +119,78 @@ function groups(){
   }
  };
 }
-export function buildWorkshop(withBellows=false){
- const q=groups(),add=(...a)=>q.add(...a),b=(m,x,y,z,w,h,d,j=0,e=.012)=>add(buildBox(w,h,d,x,y,z,e),m,j);
+export function buildWorkshop(withBellows=false,openRoom=false){
+ const q=groups();
+ let workingDepth=false;
+ const add=(g,m,k)=>{
+   if(openRoom&&workingDepth){g.translate(0,-.16,-.65);}
+   q.add(g,m,k);
+ };
+ const b=(m,x,y,z,w,h,d,j=0,e=.012)=>add(buildBox(w,h,d,x,y,z,e),m,j);
  const hoop=(m,x,y,z,r,d,angle=0)=>add(new T.TorusGeometry(r,d,6,16).rotateY(angle).translate(x,y,z),m,54+x);
  const cyl=(m,x,y,z,ra,rb,h,rx=0,rz=0,j=0)=>add(new T.CylinderGeometry(ra,rb,h,12).rotateX(rx).rotateZ(rz).translate(x,y,z),m,j);
  const tube=(m,pts,r,j)=>add(new T.TubeGeometry(new T.CatmullRomCurve3(pts.map(p=>V(...p))),13,r,6,false),m,j);
 
  // Actual occluding depth: front frame is still at z=.12, rear wall at -2.08.
  // Timber and plaster liners close the cut from all visible oblique angles.
+ if(openRoom){
+   // Real depth past the street threshold: oak joinery, flank walls, floored
+   // workroom and end masonry. The visible route outside stays the same.
+   b(ash,0,1.32,-3.321,2.22,2.53,.16,18,.008);
+   for(const x of [-1.063,1.063]){
+     b(plaster,x,1.36,-1.64,.105,2.50,3.28,14+x);
+     b(stone,x, .348,-1.63,.135,.58,3.26,31+x);
+     for(const z of [-.42,-1.48,-2.58]){
+       b(wood,x-(x>0?.102:-.102),1.319,z,.129,2.49,.147,59+z,.016);
+     }
+     b(wood,x-(x>0?.08:-.08),2.492,-1.585,.11,.13,3.26,20+x);
+   }
+   for(let j=0;j<7;j++){
+     const z=-.189-j*.469;
+     b(wood,0,2.548,z,2.17,.132,.122,55+j);
+     for(const x of [-.83,.83]){
+       tube(wood,[[x,2.43,z],[x*.75,2.54,z]],.044,69+j);
+     }
+   }
+   for(let j=0;j<8;j++){
+     const z=.061-j*.417;
+     for(let i=0;i<4;i++){
+       const x=(i-1.5)*.506,t=j*19+i,r=rand(t+4);
+       b(stone,x+(r-.5)*.045,.095,z+(rand(t+9)-.5)*.040,.476,.08,.388,t,.018);
+     }
+   }
+   b(stone,0,.083,.239,2.14,.11,.22,88,.023);
+   for(let row=0;row<8;row++){
+     const widths=row%2?[.27,.44,.31,.47,.39,.30]:[.42,.40,.44,.49,.43];
+     let x=-1.09;
+     for(const [j,w] of widths.entries()){
+       const k=100+row*9+j;
+       b(stone,x+w/2,.24+row*.295+(rand(k)-.5)*.025,-3.195+(rand(k+72)-.5)*.025,w-.018,.269,.18,k,.023+rand(k)*.023);
+       x+=w;
+     }
+   }
+   // Low permanent side barriers read as working fixtures while preserving
+   // the existing non-walkable exterior proof (no implied player doorway).
+   for(const x of [-.955,.955])b(wood,x,.48,-.27,.163,.76,.21,43+x);
+   b(wood,0,.765,-.266,1.91,.071,.071,97,.009);
+   b(wood,0,.227,-.275,1.85,.058,.058,98,.008);
+   for(const x of [-.85,-.56,-.28,0,.29,.56,.84]){
+     b(iron,x,.495,-.266,.018,.52,.024,60+x,.003);
+   }
+   // Low stave quench tub reads as a distinct circular work object.
+   const tx=-.29,tz=-1.04;
+   cyl(ash,tx,.178,tz,.196,.190,.047,0,0,70);
+   for(let j=0;j<18;j++){
+     const a=j*2*Math.PI/18;
+     const geo=buildBox(.062,.358+(rand(j+9)-.5)*.026,.034,0,0,0,.007)
+         .rotateY(a).translate(tx+.198*Math.sin(a),.34,tz+.198*Math.cos(a));
+     add(geo,wood,j+77);
+   }
+   for(const y of [.234,.453]){
+     add(new T.TorusGeometry(.215,.015,6,30).rotateX(Math.PI/2).translate(tx,y,tz),iron,82+y);
+   }
+   cyl(iron,tx,.451,tz,.182,.177,.009,0,0,87);
+ }else{
  for(const x of [-1.07,1.07]){
   b(plaster,x,1.68,-1.28,.106,1.84,1.80,10+x);
   for(const y of [1.12,2.43])b(wood,x+(x>0?-.069:.069),y,-1.25,.105,.11,1.76,y);
@@ -144,6 +208,8 @@ export function buildWorkshop(withBellows=false){
   }
  }
  for(const x of [-.75,-.25,.25,.75]) b(wood,x,2.548,-1.21,.109,.115,1.75,15+x,.009);
+ }
+ workingDepth=openRoom;
  // On the right, a soot-dark rivet forge with a bank of coal below eye height.
  const X=.62,Z=-1.71;
  b(stone,X,1.145,Z,.78,.29,.59,51,.017);
@@ -173,7 +239,7 @@ export function buildWorkshop(withBellows=false){
   add(g,(i%7===4||i%11===1)?fire:ash,i);
  }
  const glow = new T.PointLight('#ff8b41',1.19,1.09,2);
- glow.position.set(X-.038,1.446,Z+.02);
+ glow.position.set(X-.038,1.446-(openRoom?.16:0),Z+.02-(openRoom?.65:0));
  // Left drift bench and anvil. Forged tools are hung in silhouette against stone.
  b(wood,-.50,1.28,-1.55,1.08,.106,.39,6,.014);
  for(const x of [-.94,-.16]) b(wood,x,1.12,-1.57,.07,.42,.30,x);
@@ -196,6 +262,12 @@ export function buildWorkshop(withBellows=false){
  const rims=[[.022,.014],[.077,.018],[.085,.034],[.081,.043],[.072,.042],[.069,.029],[.021,.022]];
  add(new T.LatheGeometry(rims.map(([r,y])=>new T.Vector2(r,y)),20).translate(-.875,1.34,-1.467),bronze,55);
  for(let j=0;j<3;j++)cyl(iron,.03+.067*j,1.349,-1.511+(j%2)*.047,.023,.024,.023,.29,0,91+j);
+ workingDepth=false;
+ if(openRoom){
+   b(wood,-.51,.583,-2.185,.961,.744,.073,24,.014);
+   for(const x of [-.91,-.111])b(wood,x,.568,-2.16,.105,.83,.31,x,.015);
+   b(stone,X,.604,Z-.65,.714,.775,.521,57,.023);
+ }
  const root=q.seal();root.name='Non-walkable Rook work bay';root.add(glow);
  if(withBellows){
   // Keep the shared static test material untouched when the optional bay is off.
@@ -203,11 +275,18 @@ export function buildWorkshop(withBellows=false){
   const embers=root.children.find(o=>o.material===fire);
   embers.material=liveCoal;
   const bellows=pumpAtHearth({glow,heatMaterial:liveCoal});
+  if(openRoom)bellows.root.position.add(V(0,-.16,-.65));
   root.add(bellows.root);
-  root.userData.bellows=bellows.proof;
+  root.userData.bellows=openRoom?{
+    ...bellows.proof,
+    swept:{...bellows.proof.swept,
+      minY:bellows.proof.swept.minY-.16,maxY:bellows.proof.swept.maxY-.16,
+      minZ:bellows.proof.swept.minZ-.65,maxZ:bellows.proof.swept.maxZ-.65}
+  }:bellows.proof;
   root.userData.animateBellows=bellows.move;
  }
  const box=new T.Box3().setFromObject(root,true);
- if(box.min.x< -1.16||box.max.x>1.16||box.max.y>2.72||box.max.z>-.30||box.min.z< -2.25)throw Error('Rook workshop exceeds its interior envelope');
+ if(openRoom)root.userData.openRoom={style:'threshold',bounds:[box.min.toArray(),box.max.toArray()],streetOnly:true};
+ if(box.min.x< (openRoom?-1.19:-1.16)||box.max.x>(openRoom?1.19:1.16)||box.max.y>2.72||box.max.z>(openRoom?.39:-.30)||box.min.z<(openRoom?-3.45:-2.25))throw Error('Rook workshop exceeds its interior envelope: '+ JSON.stringify([box.min.toArray(),box.max.toArray()]));
  return root;
 }

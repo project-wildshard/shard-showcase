@@ -208,3 +208,9 @@ calls or triangles in those samples.
 Add `outfit=cloth` to the K18 daylight query. The western faux pane gives way to a closed-back stock recess: woven runner on a round rail, irregular knotted fringe, five rolled bolts, and a half-unfurled remnant. Pattern and folds are procedural Three.js geometry and vertex colors; no image textures or borrowed assets. All cloth, frame and shelf parameters live in `cloth-stores.mjs`. `prepare.py` cuts the render shell; `court.mjs` omits the redundant pane only in this mode. The original exterior collision, 18.073 m route and washstand fixtures stay in place. This is a recessed serving/display window, not a new walkable room.
 
 `cloth-proof.json` records the identical walking route and clearance checks, the one-pane visual removal and desktop/portrait draw-count samples, plus pixel-matched frames with the option off. The portrait capture is software Chrome, not a performance measurement on an iPhone. This is not a catalogue qualification or a deployment.
+
+### Stone-floored forge threshold (K20, opt-in)
+
+Add `forgeRoom=threshold` to the existing `workshop=depth` route (the K19 textile recess is independent). The original specimen counter becomes a working forge room with a fitted stone floor, oak rafters, a quarry-stone rear wall about 3.2 m inside the façade, a stave quench tub, and deeper stations. The rail signals that the public route remains on the street. The old tray remains in the exterior clearance bookkeeping but is not rendered in this variant. No walk-in interaction, traversal edit, or game deployment is implied.
+
+Run `node workroom-geometry.mjs` after dependency setup for the floor, rear closure and relocated bellows checks. The associated Chrome proof measures the same 18.073 m street-height camera route in desktop and portrait; it is not a mobile performance benchmark or a catalogue approval.

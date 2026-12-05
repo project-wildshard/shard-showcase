@@ -163,6 +163,22 @@ ctx=ctx.replace(f,"""   if(stores){
 f="  if(washArch&&x===-2.20)continue;"
 assert ctx.count(f)==1
 ctx=ctx.replace(f,f+"\n  if(stores&&x===storesOpening.x)continue;")
+# Guard the architectural experiment independently from the textile recess.
+def arcade(a,b):
+    global ctx
+    assert ctx.count(a)==1, a
+    ctx=ctx.replace(a,b)
+arcade(" const trade=workBay", " const openRoom=workBay&&new URLSearchParams(location.search).get('forgeRoom')==='threshold';\n const trade=workBay")
+arcade("  tile(detail,base,0,.57,-3.65,2.20,.9328,5.95);","  if(!openRoom)tile(detail,base,0,.57,-3.65,2.20,.9328,5.95);")
+arcade("  tile(detail,base,0,1.8307,-4.3925,2.20,1.5886,4.465);","  if(!openRoom)tile(detail,base,0,1.8307,-4.3925,2.20,1.5886,4.465);")
+arcade("buildWorkshop(new URLSearchParams(location.search).get('bellows')==='motion')","buildWorkshop(new URLSearchParams(location.search).get('bellows')==='motion',openRoom)")
+arcade(" if(rook&&new URLSearchParams(location.search).get('counter')"," if(!openRoom){\n if(rook&&new URLSearchParams(location.search).get('counter')")
+arcade(" tile(detail,base,0,h*.52,-10.09"," }\n tile(detail,base,0,h*.52,-10.09")
+arcade(" if(roughFoot)bedding(detail);"," if(roughFoot)bedding(detail,openRoom?1.10:0);")
+arcade("  const m=(row+j)%3?stone:cream;","  if(openRoom&&Math.abs(-7.188+j*.62)<1.25)continue;\n  const m=(row+j)%3?stone:cream;")
+arcade("blocked.push(fitForge);","blocked.push(fitForge);\nif(new URLSearchParams(location.search).get('workshop')==='depth'&&new URLSearchParams(location.search).get('forgeRoom')==='threshold')fitForge.visible=false;")
+arcade("smallFascia?3.30:5.7","openRoom?1.65:smallFascia?3.30:5.7")
+arcade("new T.PointLight('#ffbc77',4.5,2.9,2)","new T.PointLight('#ffbc77',openRoom?1.35:4.5,2.9,2)")
 (p/'baseline.generated.mjs').write_text(ctx)
 s=(p/'../rook-after-rain/study.generated.mjs').read_text()
 def patch(a,b):
@@ -231,4 +247,8 @@ patch("import {installCourtStone,dryDrainCourse} from './court-stone.mjs';",
 patch("const flags=flagCourt?{...installCourtStone(scene),","const gradeName=opt.get('grade');\n const gradeActive=flagCourt&&!blue&&!opt.has('dusk')&&gradeName==='clear';\n const flags=flagCourt?{...installCourtStone(scene,gradeActive),")
 patch(" scene.updateMatrixWorld(true);\n const C=new", " const grade=gradeActive?courtDaylight({scene,sky,sun,r,lantern,name:gradeName}):null;\n scene.updateMatrixWorld(true);\n const C=new")
 patch("workBay:bay,...(roof?", "workBay:bay,...(grade?{courtDaylight:grade}:{}),...(roof?")
+patch("  const warm=new T.PointLight('#ffac60',6.2,3.2,2);warm.position.set(-.4,1.99,-5.40);scene.add(warm);",
+      "  const room=opt.get('forgeRoom')==='threshold'&&opt.get('workshop')==='depth';\n  const warm=new T.PointLight('#ffac60',room?3.16:6.2,3.2,2);warm.position.set(-.4,room?2.09:1.99,room?-6.88:-5.40);scene.add(warm);")
+patch("nonWalkable:true,bellows:bayRoot.userData.bellows??null",
+      "nonWalkable:true,bellows:bayRoot.userData.bellows??null,...(bayRoot.userData.openRoom?{threshold:bayRoot.userData.openRoom}:{})")
 (p/'study.generated.mjs').write_text(s)

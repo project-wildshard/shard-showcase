@@ -30,8 +30,16 @@ slate.onBeforeCompile=s=>{
 };
 const stones=['#787466','#8e8069','#9b927b','#7d806d','#8f8a74'].map(c=>new T.Color(c));
 const joint=new T.MeshStandardMaterial({color:'#4a493b',roughness:.94});
-export function bedding(group){
+export function bedding(group,gap=0){
  // The joint backing has the same lower bounds as the old stone curtain.
+ if(gap>0){
+  const width=(14.99-2*gap)/2;
+  for(const side of [-1,1]){
+   const a=new T.Mesh(new T.BoxGeometry(width,.515,.190),joint);
+   a.position.set(side*(gap+width/2),.292,.018);a.receiveShadow=true;group.add(a);
+  }
+  return;
+ }
  const a=new T.Mesh(new T.BoxGeometry(14.99,.515,.190),joint);
  a.position.set(0,.292,.018);a.receiveShadow=true;group.add(a);
 }
