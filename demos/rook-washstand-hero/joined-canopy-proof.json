@@ -1,0 +1,113 @@
+{
+  "parent": "4a5bf835d89e7fad0639c3bd265ac499362b71f3",
+  "scope": "One continuous visual canopy spans both work bays. No collision, traversal, or room placement changes.",
+  "geometry": {
+    "canopy": {
+      "spanM": 7.04,
+      "boltStays": 4,
+      "panels": 11,
+      "cover": [
+        [
+          -1.1,
+          1.1
+        ],
+        [
+          1.1,
+          3.36
+        ]
+      ],
+      "visualOnly": true
+    },
+    "roofRays": 72,
+    "clearance": [
+      2.936751477936249,
+      3.3904580119202885
+    ],
+    "bounds": [
+      [
+        -3.549999952316284,
+        2.5479999876022337,
+        0.22500000014901161
+      ],
+      [
+        3.549999952316284,
+        3.4206641113758085,
+        1.5566573762893676
+      ]
+    ],
+    "joinedHemVertices": 111,
+    "triangles": 5720
+  },
+  "layouts": {
+    "desktop": {
+      "pathM": 18.07276245958135,
+      "collision": {
+        "tested": 847,
+        "miss": 0,
+        "min": -0.056999996304512246,
+        "max": 1.4603143139169106e-09,
+        "objectOverlap": 0
+      },
+      "samples": 30,
+      "drawDelta": [
+        0,
+        0
+      ],
+      "triangleDelta": [
+        -3520,
+        -1760
+      ],
+      "newVisibilityPoses": [],
+      "peakDraws": {
+        "t": 0,
+        "draws": 651,
+        "triangles": 857092
+      },
+      "peakTriangles": {
+        "t": 0,
+        "draws": 651,
+        "triangles": 857092
+      }
+    },
+    "portrait": {
+      "pathM": 18.07276245958135,
+      "collision": {
+        "tested": 847,
+        "miss": 0,
+        "min": -0.056999996304512246,
+        "max": 1.4603143139169106e-09,
+        "objectOverlap": 0
+      },
+      "samples": 29,
+      "drawDelta": [
+        0,
+        4
+      ],
+      "triangleDelta": [
+        -3520,
+        6544
+      ],
+      "newVisibilityPoses": [
+        0.75
+      ],
+      "peakDraws": {
+        "t": 0,
+        "draws": 527,
+        "triangles": 800857
+      },
+      "peakTriangles": {
+        "t": 0,
+        "draws": 527,
+        "triangles": 800857
+      }
+    }
+  },
+  "disabledExactSHA256": {
+    "approach": "06c4b5c5664b8b98f6a33f4afcad2145e58e9a556ab757721c09ae3fba4eb3d2",
+    "basin": "7bd70178f8c545f6354382c003bf440125d32f1950df10666207ebda11232517",
+    "departure": "8170668b7fcfe90ab5eee3e81c05dc085cbb77cc99a037cc51d007d77bf48836",
+    "detail": "9ee6f8c91bee4360d5dfcc487ea55c77e08b678da8231d2a1f21b2210a43ae4d",
+    "service": "f98d33d61963500687c50d86caac1fb0450decd00eba568f9ca73eb98412375f"
+  },
+  "control": "K33 source recovered independently from exact pushed blobs; recorded K33 peak counts reproduced."
+}

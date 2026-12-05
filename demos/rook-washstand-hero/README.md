@@ -383,3 +383,14 @@ No walkability change. Omit the option for K32.
 Run `node demos/rook-washstand-hero/forge-portal-test.mjs` for jamb
 surface and opening rays, original room-space checks, and anvil
 sightlines through the new frame.
+
+### K34: shared canopy over the working bays
+
+On the K33 route, add `&shopCanopy=shared` to replace the short forge
+awning with a continuous 7.04 m oilcloth roof over the forge and repair
+bay. Eleven shallow sags share a continuous sewn hem; four metal stays
+rise from the masonry rather than dangling over the openings. The hanging
+sign, shop rail, interior, camera rail and collision remain in place.
+Omit the option for K33.
+Run `node demos/rook-washstand-hero/joined-canopy-test.mjs` to check 72
+coverage rays, roof clearances, and the 111 common cloth/hem vertices.

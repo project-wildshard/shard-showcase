@@ -232,6 +232,12 @@ arcade(" for(const x of [-1.02,1.02])tile(detail,walnut,x,1.55,.028,.145,2.69,.2
   for(const x of [-1.02,1.02])tile(detail,walnut,x,1.55,.028,.145,2.69,.248);
   tile(detail,walnut,0,2.83,.108,2.41,.169,.255);
  }""")
+ctx="import {buildJoinedCanopy} from './joined-canopy.mjs';\n"+ctx
+arcade(" if(rook)place(new URLSearchParams(location.search).get('awning')==='legacy'?shopMarquee():canvasAwning(),0,2.95,.19,0,g);", """ if(rook){
+  if(openRoom&&service&&new URLSearchParams(location.search).get('shopCanopy')==='shared'){
+   const cover=buildJoinedCanopy();cover.position.set(0,3.01,.19);g.add(cover);
+  }else place(new URLSearchParams(location.search).get('awning')==='legacy'?shopMarquee():canvasAwning(),0,2.95,.19,0,g);
+ }""")
 (p/'baseline.generated.mjs').write_text(ctx)
 s=(p/'../rook-after-rain/study.generated.mjs').read_text()
 def patch(a,b):
@@ -341,4 +347,6 @@ patch(" const hit=new T.Raycaster(),down=new T.Vector3(0,-1,0);"," const shopDay
 patch("workBay:bay,", "workBay:bay,...(shopDay?{shopDay}:{}),")
 patch("const arcadeRoot=scene.getObjectByName", "const portal=scene.getObjectByName('Rook cut-stone forge portal');\n const arcadeRoot=scene.getObjectByName")
 patch("workBay:bay,", "workBay:bay,...(portal?{forgePortal:portal.userData.portal}:{}),")
+patch("const arcadeRoot=scene.getObjectByName", "const sharedCanopy=scene.getObjectByName('Rook shared forge-and-repair canopy');\n const arcadeRoot=scene.getObjectByName")
+patch("workBay:bay,", "workBay:bay,...(sharedCanopy?{sharedCanopy:sharedCanopy.userData.canopy}:{}),")
 (p/'study.generated.mjs').write_text(s)
