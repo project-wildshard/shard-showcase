@@ -347,3 +347,16 @@ walkability are not changed. The study is visual only.
 Omit `hearth` to return to the K29 render. Run
 `node demos/rook-washstand-hero/forge-vault-test.mjs` to check the
 actual front and rear surfaces, old interior bounds and bellows sweep.
+
+### K31: daylight through the workshop opening
+
+With K30 active, add `&shopLight=aperture` to compare the same workshop at
+the same exposure and camera. The visible size of the street opening
+gives the near working surfaces a cool-neutral daylight bounce that
+falls off toward the back. Two local fill fixtures and Rook's decorative
+glass are toned down; the hearth's own warm coals and animation stay
+unchanged. The effect is a local indirect-light approximation rather
+than a new shadow map or additional geometry.
+Omit the option for K30. Run
+`node demos/rook-washstand-hero/shop-daylight-test.mjs` to verify falloff,
+local fixture selection, and the untouched coal rig.

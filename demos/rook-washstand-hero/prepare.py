@@ -329,4 +329,7 @@ patch("const arcadeRoot=scene.getObjectByName","const washRill=spillClock?verify
 patch("hero.setTime(t*8);animateBay?.(t*9.2);","hero.setTime(t*8);animateBay?.(t*9.2);scupper?.setTime(t*8);")
 patch("hero.setTime(t);animateBay?.(t);","hero.setTime(t);animateBay?.(t);scupper?.setTime(t);")
 patch("workBay:bay,", "workBay:bay,...(washRill?{washRill}:{}),...(stoneRill?{stoneRill}:{}),")
+patch("import {crosslight} from './crosslight.mjs';","import {crosslight} from './crosslight.mjs';\nimport {applyShopDaylight} from './shop-daylight.mjs';")
+patch(" const hit=new T.Raycaster(),down=new T.Vector3(0,-1,0);"," const shopDay=daylightStudy&&opt.get('shopLight')==='aperture'?applyShopDaylight({scene,workshop:liveBay}):null;\n const hit=new T.Raycaster(),down=new T.Vector3(0,-1,0);")
+patch("workBay:bay,", "workBay:bay,...(shopDay?{shopDay}:{}),")
 (p/'study.generated.mjs').write_text(s)

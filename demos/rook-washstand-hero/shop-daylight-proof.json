@@ -1,0 +1,180 @@
+{
+  "parent": "2caff27b79df3639e90f228bc29daa2507165989",
+  "matchedCropLuma": {
+    "scope": "Matched desktop basin crops; display luma only, not physical radiometry or scores.",
+    "rects": {
+      "workshopWall": [
+        935,
+        225,
+        1011,
+        286
+      ],
+      "firebox": [
+        821,
+        266,
+        870,
+        295
+      ],
+      "ceiling": [
+        845,
+        156,
+        966,
+        187
+      ],
+      "washstand": [
+        369,
+        421,
+        728,
+        461
+      ]
+    },
+    "before": {
+      "workshopWall": 87.762,
+      "firebox": 99.448,
+      "ceiling": 80.69,
+      "washstand": 92.129
+    },
+    "after": {
+      "workshopWall": 54.904,
+      "firebox": 95.994,
+      "ceiling": 35.058,
+      "washstand": 92.129
+    },
+    "fireboxOverWall": [
+      1.133,
+      1.748
+    ]
+  },
+  "scope": "Local opening-based light approximation only. No change to sun, total exposure, route, geometry, coals, or existing firelight.",
+  "geometryAndFixtures": {
+    "mode": "threshold-aperture",
+    "pointPractical": [
+      {
+        "position": [
+          -0.5,
+          2.426,
+          -5.88
+        ],
+        "before": 1.35,
+        "after": 0.07425000000000001
+      },
+      {
+        "position": [
+          -0.4,
+          2.09,
+          -6.88
+        ],
+        "before": 3.16,
+        "after": 0.3792
+      }
+    ],
+    "materials": 6,
+    "unlitLensBatches": 1,
+    "samples": [
+      0.4774,
+      0.1135,
+      0.0359
+    ],
+    "unmodifiedCoal": true,
+    "threeStageExposure": [
+      0.49858533699673374,
+      0.11352682274437954,
+      0.036340182604474684
+    ],
+    "sideFalloff": 0.08047418584568283
+  },
+  "capturedLighting": {
+    "mode": "threshold-aperture",
+    "pointPractical": [
+      {
+        "position": [
+          -0.5,
+          2.426,
+          -5.88
+        ],
+        "before": 0.5670000000000001,
+        "after": 0.031185000000000004
+      },
+      {
+        "position": [
+          -0.4,
+          2.09,
+          -6.88
+        ],
+        "before": 3.16,
+        "after": 0.3792
+      }
+    ],
+    "materials": 6,
+    "unlitLensBatches": 1,
+    "samples": [
+      0.4774,
+      0.1135,
+      0.0359
+    ]
+  },
+  "layouts": {
+    "desktop": {
+      "pathM": 18.07276245958135,
+      "collision": {
+        "tested": 847,
+        "miss": 0,
+        "min": -0.056999996304512246,
+        "max": 1.4603143139169106e-09,
+        "objectOverlap": 0
+      },
+      "samples": 30,
+      "drawAndTriangleCountsExact": true,
+      "changedBasinBox": [
+        517,
+        0,
+        1280,
+        587
+      ],
+      "peakDraws": {
+        "t": 0,
+        "draws": 648,
+        "triangles": 856944
+      },
+      "peakTriangles": {
+        "t": 0,
+        "draws": 648,
+        "triangles": 856944
+      }
+    },
+    "portrait": {
+      "pathM": 18.07276245958135,
+      "collision": {
+        "tested": 847,
+        "miss": 0,
+        "min": -0.056999996304512246,
+        "max": 1.4603143139169106e-09,
+        "objectOverlap": 0
+      },
+      "samples": 29,
+      "drawAndTriangleCountsExact": true,
+      "changedBasinBox": [
+        101,
+        0,
+        390,
+        531
+      ],
+      "peakDraws": {
+        "t": 0,
+        "draws": 524,
+        "triangles": 800709
+      },
+      "peakTriangles": {
+        "t": 0,
+        "draws": 524,
+        "triangles": 800709
+      }
+    }
+  },
+  "disabledExactSHA256": {
+    "approach": "ea470c7c0ccb68eb26e44c67a4cb93dc8c65ce0688003cf1ece6f88d3cfb4232",
+    "basin": "47d4d4aefcc4a74eb0215fee5e0225cce227ad0d52539c1fa6ec0a550f5fed20",
+    "departure": "c5b5057461fbf2b79093563c44cbc81edbe170f661448484ce0abc65024a36b2",
+    "detail": "eec61c2be505844409f171b19928606c6ac81a9bb7d3b485eec3dc68f32f731b"
+  }
+}
