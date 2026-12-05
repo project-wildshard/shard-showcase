@@ -1,0 +1,128 @@
+{
+  "parent": "77b6e1908bc120bcc6102d4c8794f61710cf6ca4",
+  "scope": "Authored water and wet channel. No physical excavation, collider or live navigation change.",
+  "runoff": {
+    "course": [
+      [
+        -2.949,
+        -4.71
+      ],
+      [
+        -2.89,
+        -4.435
+      ],
+      [
+        -2.997,
+        -4.065
+      ],
+      [
+        -3.435,
+        -3.69
+      ],
+      [
+        -3.81,
+        -3.35
+      ],
+      [
+        -4.22,
+        -3.085
+      ],
+      [
+        -4.54,
+        -2.83
+      ]
+    ],
+    "courseM": 2.6466,
+    "groundRays": 49,
+    "drainCenter": [
+      -4.54,
+      -2.83
+    ],
+    "heightRange": [
+      0.06,
+      0.084
+    ],
+    "routeMarginM": 0.7324,
+    "visualOnly": true
+  },
+  "geometry": {
+    "minimum": [
+      -3.006000001400709,
+      0.07267820835113525,
+      -5.499042510986328
+    ],
+    "maximum": [
+      -2.7392325401306152,
+      0.3544289469718933,
+      -4.704485893249512
+    ],
+    "courseM": 2.6465682840586955,
+    "scupperPulse": true
+  },
+  "layouts": {
+    "desktop": {
+      "pathM": 18.07276245958135,
+      "collision": {
+        "tested": 847,
+        "miss": 0,
+        "min": -0.056999996304512246,
+        "max": 1.4603143139169106e-09,
+        "objectOverlap": 0
+      },
+      "samples": 29,
+      "drawDelta": [
+        0,
+        5
+      ],
+      "triangleDelta": [
+        0,
+        912
+      ],
+      "peakDraws": {
+        "t": 0,
+        "draws": 645,
+        "triangles": 849424
+      },
+      "peakTriangles": {
+        "t": 0,
+        "draws": 645,
+        "triangles": 849424
+      }
+    },
+    "portrait": {
+      "pathM": 18.07276245958135,
+      "collision": {
+        "tested": 847,
+        "miss": 0,
+        "min": -0.056999996304512246,
+        "max": 1.4603143139169106e-09,
+        "objectOverlap": 0
+      },
+      "samples": 29,
+      "drawDelta": [
+        0,
+        5
+      ],
+      "triangleDelta": [
+        0,
+        912
+      ],
+      "peakDraws": {
+        "t": 0,
+        "draws": 521,
+        "triangles": 793189
+      },
+      "peakTriangles": {
+        "t": 0,
+        "draws": 521,
+        "triangles": 793189
+      }
+    }
+  },
+  "disabledExactSHA256": {
+    "approach": "feb5544606888964a96a7b44c815cff126296857443af76d95cb8311d3fd4c38",
+    "basin": "eb9686741d23b906c7aa2577c2bd22173223f44efb51e6ea4ccde5e66b4a9e6b",
+    "departure": "93b970e2bc5c0a7315067cb4afdd1ff736f6808c820baddb35c9b6728ead3ecf",
+    "detail": "6c71508348839f8a223a8173dd12dee0636f6442408686bd49577ced94396452"
+  }
+}

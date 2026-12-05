@@ -305,3 +305,20 @@ boxes, their support rays, and separation from the camera route and nearby
 stock. This is a visual study, not a deployed navigation edit.
 `node demos/rook-washstand-hero/street-composition-test.mjs` also exercises the
 reversible stock placement and fixture checks in isolation.
+
+### K28: washstand water to the street grate
+
+With `&take=hero&courtstone=flags` on the K27 setup, add
+`&washRunoff=grate`. A small low scupper continues from the basin's existing
+drain side. Its visible drop feeds a 2.65 m wet course across the stone apron
+and header stones into the existing south grate. The two floor materials
+share one time-driven reflection pattern. The effect is authored on the
+original surfaces: no playable grade cut, excavated channel, floor
+replacement, second reflection camera, or fluid simulation. The original
+grate slots, nav footprint, route and lighting are kept.
+
+The preview checks 49 floor-height samples and conservative clearance to
+the original review rail. Run
+`node demos/rook-washstand-hero/wash-runoff-test.mjs` to check the channel
+endpoints and animated scupper envelope independently. Omit `washRunoff`
+for the K27 context.

@@ -1,4 +1,5 @@
 import * as T from 'three';
+import {applyRunoffShader} from './wash-runoff.mjs';
 import {seatShade} from './court-daylight.mjs';
 
 const limits=[-10.65,3.38,-5.48,-3.120];
@@ -100,10 +101,10 @@ vec3 flagRefine(vec3 p,vec3 n,float h){
  float t=dot(x,a);return normalize(abs(t)*n-sign(t)*(dFdx(h)*a+dFdy(h)*b));
 }
 `;
-function materialBed(bed=false,court=false,clearForecourt=false){
+function materialBed(bed=false,court=false,clearForecourt=false,spillClock=null){
  const m=new T.MeshStandardMaterial({name:bed?'Rook grit-filled joints':'Rook cut flagstone faces and bevels',
  color:bed?'#625e53':'#ffffff',vertexColors:!bed,roughness:.88});
- m.customProgramCacheKey=()=> (bed?'rook-flag-bed/1':'rook-flag-face/1')+(court?'/stone-seat':'')+(clearForecourt?'/north-storage':'');
+ m.customProgramCacheKey=()=> (bed?'rook-flag-bed/1':'rook-flag-face/1')+(court?'/stone-seat':'')+(clearForecourt?'/north-storage':'')+(spillClock?'/wash-rill':'');
  m.onBeforeCompile=s=>{
   s.vertexShader='varying vec3 rookFlag;\n'+s.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\n rookFlag=(modelMatrix*vec4(position,1.)).xyz;');
   const contact=clearForecourt?seatShade.split('\n').filter(line=>!line.includes('vec2(2.34,-4.51)')&&!line.includes('vec2(3.04,-4.88)')).join('\n'):seatShade;
@@ -125,25 +126,26 @@ function materialBed(bed=false,court=false,clearForecourt=false){
    reflectedLight.indirectSpecular*=1.-.49*seat;
    reflectedLight.directDiffuse*=1.-.075*seat;
   `);
+  if(spillClock)applyRunoffShader(s,spillClock);
  };
  return m;
 }
-export function installCourtStone(scene,court=false,clearForecourt=false){
+export function installCourtStone(scene,court=false,clearForecourt=false,spillClock=null){
  const parsed=courtStoneGeometry(),[x0,x1,z0,z1]=limits;
  const root=new T.Group();
  root.name='South washstand paving apron';
- const bed=new T.Mesh(new T.PlaneGeometry(x1-x0,z1-z0),materialBed(true,court,clearForecourt));
+ const bed=new T.Mesh(new T.PlaneGeometry(x1-x0,z1-z0),materialBed(true,court,clearForecourt,spillClock));
  bed.rotation.x=-Math.PI/2;bed.position.set((x0+x1)/2,.0611,(z0+z1)/2);bed.receiveShadow=true;
- const stones=new T.Mesh(parsed.g,materialBed(false,court,clearForecourt));
+ const stones=new T.Mesh(parsed.g,materialBed(false,court,clearForecourt,spillClock));
  stones.receiveShadow=true;root.add(bed,stones);scene.add(root);
  const bounds=parsed.g.boundingBox;
  return {stones:parsed.stones,edgeStones:parsed.edgeStones,draws:2,
   triangles:parsed.g.index.count/3+2,visualOnly:true,limits,bounds:[bounds.min.toArray(),bounds.max.toArray()]};
 }
 
-export function dryDrainCourse(tieRoad=false){
+export function dryDrainCourse(tieRoad=false,spillClock=null){
  const mat=new T.MeshStandardMaterial({name:'Hand-laid gutter headers of the Rook court',color:'#ffffff',roughness:.91});
- mat.customProgramCacheKey=()=> tieRoad?'rook-flag-drain/road-1':'rook-flag-drain/1';
+ mat.customProgramCacheKey=()=> (tieRoad?'rook-flag-drain/road-1':'rook-flag-drain/1')+(spillClock?'/wash-rill':'');
  mat.onBeforeCompile=s=>{
   s.vertexShader='varying vec3 rookFlag;\n'+s.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\n rookFlag=(modelMatrix*vec4(position,1.)).xyz;');
   s.fragmentShader=grit+s.fragmentShader.replace('#include <color_fragment>',`
@@ -175,6 +177,7 @@ export function dryDrainCourse(tieRoad=false){
    float h=.0032*face+(scale-.5)*.0011+(mica-.5)*.00026;
    h*=1.-smoothstep(.003,.014,max(length(dFdx(p)),length(dFdy(p))));
   `).replace('#include <normal_fragment_maps>','#include <normal_fragment_maps>\n normal=flagRefine(-vViewPosition,normal,h);');
+  if(spillClock)applyRunoffShader(s,spillClock);
  };
  return mat;
 }
