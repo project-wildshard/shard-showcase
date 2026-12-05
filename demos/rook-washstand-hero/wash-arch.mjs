@@ -1,4 +1,5 @@
 import * as T from 'three';
+import {tagAshlar,quarryMaterial} from './quarried-stone.mjs';
 import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js';
 
 export const washOpening={x:-2.49,left:-3.352,right:-1.628,base:.72,top:2.61};
@@ -59,7 +60,7 @@ function segment(a,b,inWidth,inHeight,outerWidth,outerHeight,spring,depth,z,seed
  for(let i=3;i>=0;i--)points.push(p(inWidth,inHeight,T.MathUtils.lerp(a,b,i/3)));
  return section(points,depth,z,.012+.008*rnd(seed+17));
 }
-export function buildWashArch(){
+export function buildWashArch(quarried=false){
  const groups=new Map(),counts={dressed:0,layers:0};
  const root=new T.Group();
  root.name='Rook washstand — recessed draw-water niche';
@@ -74,6 +75,7 @@ export function buildWashArch(){
   }
   if(!g.hasAttribute('uv'))g.setAttribute('uv',new T.BufferAttribute(new Float32Array(a.count*2),2));
   g.setAttribute('color',new T.Float32BufferAttribute(rgb,3));
+  if(quarried&&m!==coreMat)tagAshlar(g,k,m===blue?2:m===sideMat?1:0);
   if(!groups.has(m))groups.set(m,[]);
   groups.get(m).push(g);
  }
@@ -127,7 +129,7 @@ export function buildWashArch(){
  for(const [m,gs] of groups){
   const g=mergeGeometries(gs);
   if(!g)throw Error('Failed to merge original wash niche geometry');
-  const o=new T.Mesh(g,m);o.name=m.name;o.receiveShadow=true;o.castShadow=true;root.add(o);
+  const o=new T.Mesh(g,quarried&&m!==coreMat?quarryMaterial(m,'wash-'+m.name):m);o.name=m.name;o.receiveShadow=true;o.castShadow=true;root.add(o);
   gs.forEach(i=>i.dispose());
  }
  const bounds=new T.Box3().setFromObject(root,true);

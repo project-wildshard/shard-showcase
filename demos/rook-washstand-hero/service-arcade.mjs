@@ -1,5 +1,6 @@
 import * as T from 'three';
 import {linkedWallBands,shopLink} from './shop-link.mjs';
+import {tagAshlar,quarryMaterial} from './quarried-stone.mjs';
 import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js';
 
 // Local Rook building coordinates. This is an interior visual cut, not a door
@@ -46,7 +47,7 @@ function block(w,h,d,x,y,z,e){
  const s=new T.Shape(pts.map(([i,j])=>new T.Vector2(i,j)));
  return new T.ExtrudeGeometry(s,{depth:d,bevelEnabled:true,bevelThickness:q*.45,bevelSize:q*.36,bevelSegments:1,steps:1}).translate(x,y,z-d/2);
 }
-export function buildServiceArcade(linked=false){
+export function buildServiceArcade(linked=false,quarried=false){
  const g=new T.Group(),mats=new Map(),{left,right,bottom,top,back}=serviceOpening;
  g.name='Rook stone service arcade';
  const add=(geo,m,k=5,variation=.1)=>{
@@ -55,6 +56,7 @@ export function buildServiceArcade(linked=false){
   const t=.98+(rand(k)-.5)*variation, a=[];
   for(let j=0;j<geo.attributes.position.count;j++)a.push(t,t*(.99+.026*rand(k+187)),t*(.98+.03*rand(k+197)));
   geo.setAttribute('color',new T.Float32BufferAttribute(a,3));
+  if(quarried&&m===lime)tagAshlar(geo,k,1);
   if(!mats.has(m))mats.set(m,[]);
   mats.get(m).push(geo);
  };
@@ -171,7 +173,7 @@ export function buildServiceArcade(linked=false){
    b(iron,1.773,1.044,-2.686,.056,.049,.14,76,.012);
  }
  for(const [m,geos] of mats){
-   const merged=mergeGeometries(geos),mesh=new T.Mesh(merged,m);
+   const merged=mergeGeometries(geos),mesh=new T.Mesh(merged,quarried&&m===lime?quarryMaterial(m,'arcade-cut'):m);
    mesh.name=m.name;
    for(const q of geos)q.dispose();
    mesh.receiveShadow=true;mesh.castShadow=[lime,oak].includes(m);

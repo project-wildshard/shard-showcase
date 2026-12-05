@@ -200,6 +200,9 @@ arcade(" const upperFrame=rook", " if(service)g.add(buildServiceArcade());\n con
 arcade(" const east=(m,y0", " const linked=service&&new URLSearchParams(location.search).get('shopLink')==='passage';\n const east=(m,y0")
 arcade("buildWorkshop(new URLSearchParams(location.search).get('bellows')==='motion',openRoom)", "buildWorkshop(new URLSearchParams(location.search).get('bellows')==='motion',openRoom,linked)")
 arcade("if(service)g.add(buildServiceArcade());","if(service)g.add(buildServiceArcade(linked));")
+arcade(" if(washArch)g.add(buildWashArch());"," const dressedMasonry=washArch&&new URLSearchParams(location.search).get('masonry')==='quarried';\n if(washArch)g.add(buildWashArch(dressedMasonry));")
+arcade("buildWorkshop(new URLSearchParams(location.search).get('bellows')==='motion',openRoom,linked)","buildWorkshop(new URLSearchParams(location.search).get('bellows')==='motion',openRoom,linked,dressedMasonry)")
+arcade("if(service)g.add(buildServiceArcade(linked));","if(service)g.add(buildServiceArcade(linked,dressedMasonry));")
 (p/'baseline.generated.mjs').write_text(ctx)
 s=(p/'../rook-after-rain/study.generated.mjs').read_text()
 def patch(a,b):

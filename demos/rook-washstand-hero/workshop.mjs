@@ -1,6 +1,7 @@
 import * as T from 'three';
 import {linkedWallBands,shopLink} from './shop-link.mjs';
 import {pumpAtHearth} from './bellows.mjs';
+import {tagAshlar,quarryMaterial} from './quarried-stone.mjs';
 import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js';
 
 const V=(x,y,z)=>new T.Vector3(x,y,z);
@@ -90,7 +91,7 @@ function chimney(x,z){
  const g=new T.BufferGeometry().setAttribute('position',new T.Float32BufferAttribute(p,3));
  g.setIndex(i);g.computeVertexNormals();return g;
 }
-function groups(){
+function groups(quarried=false){
  const mats=new Map();
  return {
   seal(){
@@ -98,7 +99,7 @@ function groups(){
    for(const [mat,bin] of mats){
     const joined=mergeGeometries(bin); if(!joined)throw Error('Rook bay material merge mismatch');
     for (const b of bin)b.dispose();
-    const o=new T.Mesh(joined,mat);o.name=mat.name;o.receiveShadow=true;
+    const o=new T.Mesh(joined,quarried&&mat===stone?quarryMaterial(mat,'forge-cut'):mat);o.name=mat.name;o.receiveShadow=true;
     // Opaque solid rear and two room sides. Ceiling and the wall already occlude the bay.
     o.castShadow=false;g.add(o);
    }
@@ -116,12 +117,13 @@ function groups(){
    }
    if(!geom.hasAttribute('uv'))geom.setAttribute('uv',new T.Float32BufferAttribute(new Float32Array(p.count*2),2));
    geom.setAttribute('color',new T.Float32BufferAttribute(rgb,3));
+   if(quarried&&m===stone)tagAshlar(geom,k,2);
    if(!mats.has(m))mats.set(m,[]);mats.get(m).push(geom);
   }
  };
 }
-export function buildWorkshop(withBellows=false,openRoom=false,linked=false){
- const q=groups();
+export function buildWorkshop(withBellows=false,openRoom=false,linked=false,quarried=false){
+ const q=groups(quarried);
  let workingDepth=false;
  const add=(g,m,k)=>{
    if(openRoom&&workingDepth){g.translate(0,-.16,-.65);}

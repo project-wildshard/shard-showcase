@@ -274,3 +274,18 @@ The existing forge and bellows animation are preserved.
 The connection is visual only and adds no navigable interior. Omit
 `shopLink` for K24. `node demos/rook-washstand-hero/shop-link-test.mjs`
 checks the clear opening, intact piers and shared bellows motion data.
+
+### K26: dressed, weathered sandstone
+
+Add `&masonry=quarried` to the full K25 study. Rather than tinting a wall
+uniformly, each stone carries its own mineral phase, bedding direction and
+distance to the dressed edges. The washstand niche, forge stone and repair
+arcade use this shared original procedural shader; the wet stones at the
+niche and forge get a darker finish. Coarse mineral tone is visible at
+walking distance and high-frequency chisel relief tapers as it shrinks
+on screen. This changes no triangles, normals in the source meshes,
+collision or fixture positions. It adds per-vertex material attributes
+and shader work, so matched render counts are not an FPS claim.
+
+Omit `masonry` for the K25 control. The geometry and tag check is
+`node demos/rook-washstand-hero/quarried-stone-test.mjs`.

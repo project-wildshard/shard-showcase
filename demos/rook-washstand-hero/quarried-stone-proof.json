@@ -1,0 +1,107 @@
+{
+  "parent": "f24c1d3d378948b785655d40b3591cca77c4f0c2",
+  "scope": "Material-only study. Native frame rate untested.",
+  "geometry": {
+    "wash": [
+      {
+        "mesh": "Hand-dressed gray sandstone",
+        "vertices": 9378,
+        "stonePhases": 34
+      },
+      {
+        "mesh": "Older split ashlar spandrel",
+        "vertices": 2208,
+        "stonePhases": 8
+      },
+      {
+        "mesh": "Mineral sweep marks on damp sandstone",
+        "vertices": 2484,
+        "stonePhases": 9
+      }
+    ],
+    "repair": [
+      {
+        "mesh": "Sluice carved sandstone",
+        "vertices": 19344,
+        "stonePhases": 100
+      }
+    ],
+    "forge": [
+      {
+        "mesh": "Rook bay: soot-darkened rubble",
+        "vertices": 14940,
+        "stonePhases": 78
+      }
+    ]
+  },
+  "layouts": {
+    "desktop": {
+      "pathM": 18.07276245958135,
+      "collision": {
+        "tested": 847,
+        "miss": 0,
+        "min": -0.056999996304512246,
+        "max": 1.4603143139169106e-09,
+        "objectOverlap": 0
+      },
+      "identicalRenderSamples": 29,
+      "peakDraws": {
+        "t": 0,
+        "draws": 640,
+        "triangles": 847648
+      },
+      "peakTriangles": {
+        "t": 0,
+        "draws": 640,
+        "triangles": 847648
+      }
+    },
+    "portrait": {
+      "pathM": 18.07276245958135,
+      "collision": {
+        "tested": 847,
+        "miss": 0,
+        "min": -0.056999996304512246,
+        "max": 1.4603143139169106e-09,
+        "objectOverlap": 0
+      },
+      "identicalRenderSamples": 29,
+      "peakDraws": {
+        "t": 0,
+        "draws": 536,
+        "triangles": 803101
+      },
+      "peakTriangles": {
+        "t": 0,
+        "draws": 536,
+        "triangles": 803101
+      }
+    }
+  },
+  "changedDesktopPixelBounds": {
+    "approach": [
+      469,
+      214,
+      866,
+      474
+    ],
+    "departure": [
+      412,
+      52,
+      1280,
+      618
+    ],
+    "service": [
+      0,
+      133,
+      530,
+      714
+    ]
+  },
+  "disabledExactSHA256": {
+    "approach": "4439d4f0883bf7c1c6c84e3e956e3557b5db479e71b0a8934d11480fb5c38e72",
+    "basin": "7375b110ea3be2517ed785229cf3c397868d2e9298dbf4c470591ab119fe4f29",
+    "departure": "ed284549359c78b8d6c91d4b859130a2126ec28405ab10fbecf08116115e85b7",
+    "detail": "f1462a2750d2378ad2ec75bab0a0a8e81afb5a7c79c00c9baff5cca55be48de7"
+  }
+}
