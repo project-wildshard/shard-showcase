@@ -1,0 +1,103 @@
+{
+  "parent": "ba68eedcd4b01fa6939e4f851b1318f824f3d309",
+  "scope": "A recessed refractory forge, within the old workshop envelope. Visual only; existing route, controls, washstand and bellows stroke are untouched.",
+  "geometry": {
+    "archStones": 13,
+    "chamberDepthM": 0.645,
+    "openingM": [
+      0.842,
+      0.754
+    ],
+    "lightAnimated": true,
+    "legacyBoundsEqual": true,
+    "legacyBellowsEqual": true,
+    "raySamples": [
+      9,
+      3
+    ],
+    "rearZ": [
+      -2.946000099182129,
+      -2.946000099182129
+    ],
+    "rimZ": [
+      -2.302513599395752,
+      -2.291738510131836
+    ],
+    "light": [
+      [
+        1.4694388838993577,
+        0.6184748495994592
+      ],
+      [
+        1.1909971626309868,
+        0.3839976106366204
+      ]
+    ]
+  },
+  "layouts": {
+    "desktop": {
+      "pathM": 18.07276245958135,
+      "collision": {
+        "tested": 847,
+        "miss": 0,
+        "min": -0.056999996304512246,
+        "max": 1.4603143139169106e-09,
+        "objectOverlap": 0
+      },
+      "samples": 30,
+      "drawDelta": [
+        0,
+        2
+      ],
+      "triangleDelta": [
+        0,
+        5840
+      ],
+      "peakDraws": {
+        "t": 0,
+        "draws": 648,
+        "triangles": 856944
+      },
+      "peakTriangles": {
+        "t": 0,
+        "draws": 648,
+        "triangles": 856944
+      }
+    },
+    "portrait": {
+      "pathM": 18.07276245958135,
+      "collision": {
+        "tested": 847,
+        "miss": 0,
+        "min": -0.056999996304512246,
+        "max": 1.4603143139169106e-09,
+        "objectOverlap": 0
+      },
+      "samples": 29,
+      "drawDelta": [
+        0,
+        2
+      ],
+      "triangleDelta": [
+        -456,
+        5840
+      ],
+      "peakDraws": {
+        "t": 0,
+        "draws": 524,
+        "triangles": 800709
+      },
+      "peakTriangles": {
+        "t": 0,
+        "draws": 524,
+        "triangles": 800709
+      }
+    }
+  },
+  "disabledExactSHA256": {
+    "approach": "ea470c7c0ccb68eb26e44c67a4cb93dc8c65ce0688003cf1ece6f88d3cfb4232",
+    "basin": "89fdb7ce69507fe88bb3ae201148587d58d86a0b893019f5f7e1eac17fcd1b00",
+    "departure": "d213276fcbc519cd5b97e6a86a8389270ce1dab6dc5e2e4cc90b70a8dc472cb7",
+    "detail": "eec61c2be505844409f171b19928606c6ac81a9bb7d3b485eec3dc68f32f731b"
+  }
+}

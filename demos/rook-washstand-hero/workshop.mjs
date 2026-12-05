@@ -1,5 +1,6 @@
 import * as T from 'three';
 import {linkedWallBands,shopLink} from './shop-link.mjs';
+import {buildForgeVault} from './forge-vault.mjs';
 import {pumpAtHearth} from './bellows.mjs';
 import {tagAshlar,quarryMaterial} from './quarried-stone.mjs';
 import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js';
@@ -122,7 +123,8 @@ function groups(quarried=false){
   }
  };
 }
-export function buildWorkshop(withBellows=false,openRoom=false,linked=false,quarried=false){
+export function buildWorkshop(withBellows=false,openRoom=false,linked=false,quarried=false,vault=false){
+ vault=vault&&openRoom;
  const q=groups(quarried);
  let workingDepth=false;
  const add=(g,m,k)=>{
@@ -229,10 +231,12 @@ export function buildWorkshop(withBellows=false,openRoom=false,linked=false,quar
  b(iron,X,1.317,Z,.76,.065,.582,52,.013);
  for(const s of [-1,1])b(iron,X+s*.353,1.383,Z,.075,.085,.570,53+s);
  for(const z of [Z-.257,Z+.257])b(iron,X,1.382,z,.627,.068,.058,z);
+ if(!vault){
  add(chimney(X,Z-.076),iron,83);
  cyl(iron,X,2.32,Z-.076,.086,.111,.242);
  for(const [z,s] of [[Z+.145,1],[Z-.295,-1]])b(iron,X,1.818,z,.625,.042,.023,s,.006);
  for(const x of [X-.269,X-.15,X+.15,X+.269])cyl(bronze,x,1.820,Z+.162,.009,.011,.014,Math.PI*.5,0,x);
+ }
  // The near side is visible on the oblique approach; keep tools inside the opening.
  b(wood,.992,1.815,-1.132,.079,.083,1.13,28,.014);
  for(const [j,z] of [-.75,-.93,-1.27,-1.48].entries()){
@@ -282,6 +286,8 @@ export function buildWorkshop(withBellows=false,openRoom=false,linked=false,quar
    b(stone,X,.604,Z-.65,.714,.775,.521,57,.023);
  }
  const root=q.seal();root.name='Non-walkable Rook work bay';root.add(glow);
+ const oven=vault?buildForgeVault():null;
+ if(oven){root.add(oven);root.userData.vault=oven.userData.vault;}
  if(withBellows){
   // Keep the shared static test material untouched when the optional bay is off.
   const liveCoal=fire.clone();
@@ -296,8 +302,9 @@ export function buildWorkshop(withBellows=false,openRoom=false,linked=false,quar
       minY:bellows.proof.swept.minY-.16,maxY:bellows.proof.swept.maxY-.16,
       minZ:bellows.proof.swept.minZ-.65,maxZ:bellows.proof.swept.maxZ-.65}
   }:bellows.proof;
-  root.userData.animateBellows=bellows.move;
+  root.userData.animateBellows=oven?t=>{bellows.move(t);oven.userData.move(t);}:bellows.move;
  }
+ if(oven&&!withBellows)root.userData.animateBellows=oven.userData.move;
  const box=new T.Box3().setFromObject(root,true);
  if(openRoom)root.userData.openRoom={style:'threshold',bounds:[box.min.toArray(),box.max.toArray()],streetOnly:true};
  if(box.min.x< (openRoom?-1.19:-1.16)||box.max.x>(openRoom?1.19:1.16)||box.max.y>2.72||box.max.z>(openRoom?.39:-.30)||box.min.z<(openRoom?-3.45:-2.25))throw Error('Rook workshop exceeds its interior envelope: '+ JSON.stringify([box.min.toArray(),box.max.toArray()]));

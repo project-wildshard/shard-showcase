@@ -335,3 +335,15 @@ floor rays, 847 clearance checks and camera path remain unchanged.
 Omit the flag to return to K28. Run
 `node demos/rook-washstand-hero/stone-rill-test.mjs` to test the geometry
 and measure both shoulders at seven points.
+
+### K30: recessed forge firebox
+
+Add `&hearth=vault` to the K29 route with its threshold workshop.
+The old sheet-iron canopy gives way to a thirteen-stone arch around
+a real chamber roughly 65 cm deep. A visible bank of warm coals and
+localized flicker give the room a reason to be lit from within.
+The existing bellows, washstand, drain, gallery rail, facade and
+walkability are not changed. The study is visual only.
+Omit `hearth` to return to the K29 render. Run
+`node demos/rook-washstand-hero/forge-vault-test.mjs` to check the
+actual front and rear surfaces, old interior bounds and bellows sweep.

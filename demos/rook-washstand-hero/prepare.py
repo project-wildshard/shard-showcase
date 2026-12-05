@@ -201,7 +201,7 @@ arcade(" const east=(m,y0", " const linked=service&&new URLSearchParams(location
 arcade("buildWorkshop(new URLSearchParams(location.search).get('bellows')==='motion',openRoom)", "buildWorkshop(new URLSearchParams(location.search).get('bellows')==='motion',openRoom,linked)")
 arcade("if(service)g.add(buildServiceArcade());","if(service)g.add(buildServiceArcade(linked));")
 arcade(" if(washArch)g.add(buildWashArch());"," const dressedMasonry=washArch&&new URLSearchParams(location.search).get('masonry')==='quarried';\n if(washArch)g.add(buildWashArch(dressedMasonry));")
-arcade("buildWorkshop(new URLSearchParams(location.search).get('bellows')==='motion',openRoom,linked)","buildWorkshop(new URLSearchParams(location.search).get('bellows')==='motion',openRoom,linked,dressedMasonry)")
+arcade("buildWorkshop(new URLSearchParams(location.search).get('bellows')==='motion',openRoom,linked)","buildWorkshop(new URLSearchParams(location.search).get('bellows')==='motion',openRoom,linked,dressedMasonry,new URLSearchParams(location.search).get('hearth')==='vault')")
 arcade("if(service)g.add(buildServiceArcade(linked));","if(service)g.add(buildServiceArcade(linked,dressedMasonry));")
 ctx="import {composeYardProps} from './street-composition.mjs';\n"+ctx
 arcade("const props=[", "const openForecourt=new URLSearchParams(location.search).get('composition')==='open';\nconst archivedProps=[")
@@ -296,7 +296,7 @@ patch("workBay:bay,...(roof?", "workBay:bay,...(grade?{courtDaylight:grade}:{}),
 patch("  const warm=new T.PointLight('#ffac60',6.2,3.2,2);warm.position.set(-.4,1.99,-5.40);scene.add(warm);",
       "  const room=opt.get('forgeRoom')==='threshold'&&opt.get('workshop')==='depth';\n  const warm=new T.PointLight('#ffac60',room?3.16:6.2,3.2,2);warm.position.set(-.4,room?2.09:1.99,room?-6.88:-5.40);scene.add(warm);")
 patch("nonWalkable:true,bellows:bayRoot.userData.bellows??null",
-      "nonWalkable:true,bellows:bayRoot.userData.bellows??null,...(bayRoot.userData.openRoom?{threshold:bayRoot.userData.openRoom}:{})")
+      "nonWalkable:true,bellows:bayRoot.userData.bellows??null,...(bayRoot.userData.openRoom?{threshold:bayRoot.userData.openRoom}:{}),...(bayRoot.userData.vault?{vault:bayRoot.userData.vault}:{})")
 patch("import {buildLandmark,instanceBarrelPair} from '../rook-sluice/sluice.mjs';",
       "import {buildLandmark,instanceBarrelPair} from '../rook-sluice/sluice.mjs';\nimport {buildSluiceTerrace} from './sluice-terrace.mjs';")
 patch(" if(variant){instanceBarrelPair(scene,dress[1],dress[2]);dress.push(buildLandmark(scene));}",
