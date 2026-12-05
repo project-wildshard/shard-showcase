@@ -225,3 +225,8 @@ layout are untouched. Lots 16 and 31 now have explicit partial
 external roofline evidence, not a lower-face grade. Four wall runs
 are graded. Ledger: 88 preliminary grades below 5/10 of 411 targets,
 no complete area passes.
+
+The public-footways checkpoint adds the north and south sides of Main
+Street and both directions plus the junction of the Movers/Park cross
+lane to the visual ledger. The six staged views remain below tier 5.
+Coverage is now 94 of 411 scored angles; no complete area passes.

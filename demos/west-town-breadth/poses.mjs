@@ -1,4 +1,11 @@
 export const poses={
+ 'main-north-footway':{eye:[-112.5,1.7,-5.24],aim:[-76.0,2.06,-5.24],f:65},
+ 'main-south-footway':{eye:[-76.5,1.7,5.33],aim:[-112.5,2.06,5.33],f:65},
+ 'main-west-pedestrian':{eye:[-72.2,1.7,.17],aim:[-112.5,2.15,.17],f:64},
+ 'cross-north-footway':{eye:[-95.0,1.7,-7.1],aim:[-95.0,2.07,-35.1],f:65},
+ 'cross-south-footway':{eye:[-95.1,1.7,7.0],aim:[-95.1,2.13,37.0],f:65},
+ 'cross-town-junction':{eye:[-96.35,1.7,-2.8],aim:[-94.9,2.05,22.0],f:65},
+
  'range-in':{eye:[-36,1.7,64],aim:[-36,2.7,46],f:60},
  'range-out':{eye:[-36,1.7,54.5],aim:[-36,2.6,73],f:60},
  'movers-out':{eye:[-95,1.7,-52],aim:[-95,2.8,-72],f:59},

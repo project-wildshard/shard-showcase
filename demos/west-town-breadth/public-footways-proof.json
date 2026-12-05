@@ -1,0 +1,417 @@
+{
+  "parentArt": "194e4ae97f415191b42fc7fbf0e29857ed9bde2d",
+  "sourceGLBSHA256": "75a7b7de3b847d7913a930ad6b69fe8eaf83eefebe0f79ef8806677e110b0cb2",
+  "scope": "Both Main Street footways and the north and south cross-lane gaps on existing ground; no geometry, collision or native traversal claim. New shots are staged at supported street height.",
+  "sections": [
+    {
+      "id": "main-north-footway",
+      "axis": "x",
+      "center": -5.35,
+      "span": [
+        -126,
+        -55.35
+      ],
+      "width": 1.56,
+      "baseY": [
+        0.0560000017285347,
+        0.09000000357627869
+      ],
+      "gaps": 0
+    },
+    {
+      "id": "main-south-footway",
+      "axis": "x",
+      "center": 5.35,
+      "span": [
+        -126,
+        -55.35
+      ],
+      "width": 1.56,
+      "baseY": [
+        0.05600000172853459,
+        0.09000000357627869
+      ],
+      "gaps": 0
+    },
+    {
+      "id": "movers-cross-north",
+      "axis": "z",
+      "center": -95,
+      "span": [
+        -33.7,
+        -6.06
+      ],
+      "width": 4.6,
+      "baseY": [
+        0.07000000029802311,
+        0.07000000029802333
+      ],
+      "gaps": 0
+    },
+    {
+      "id": "park-cross-south",
+      "axis": "z",
+      "center": -95,
+      "span": [
+        6.06,
+        32.25
+      ],
+      "width": 4.72,
+      "baseY": [
+        0.07000000029802311,
+        0.07000000029802333
+      ],
+      "gaps": 0
+    }
+  ],
+  "layouts": {
+    "desktop": {
+      "pairs": {
+        "main-north-footway": {
+          "camera": {
+            "name": "main-north-footway",
+            "eye": [
+              -112.5,
+              1.7,
+              -5.24
+            ],
+            "target": [
+              -76,
+              2.06,
+              -5.24
+            ],
+            "ground": 0.08950000256299973
+          },
+          "draws": 809,
+          "triangles": 417714,
+          "changedBBox": [
+            413,
+            392,
+            1280,
+            740
+          ],
+          "digests": [
+            "1edc990c2463b3b5bf719995023971d8fe3b6f8106dce0de8a510ce28c91c559",
+            "a8d501162753df4e4059152b214eed1e05e049c501f98bde8c509fc4ddf1b501"
+          ]
+        },
+        "main-south-footway": {
+          "camera": {
+            "name": "main-south-footway",
+            "eye": [
+              -76.5,
+              1.7,
+              5.33
+            ],
+            "target": [
+              -112.5,
+              2.06,
+              5.33
+            ],
+            "ground": 0.08950000256299973
+          },
+          "draws": 1357,
+          "triangles": 326224,
+          "changedBBox": [
+            433,
+            395,
+            1280,
+            740
+          ],
+          "digests": [
+            "48f83a4cbd3371b0e1e60ab09f56d1f8788eaaf46d9cb41e83e74648d6a651a4",
+            "297a39ba711fc97de88bd233064b33078b94f16e08402dd613e1dd74499839a7"
+          ]
+        },
+        "main-west-pedestrian": {
+          "camera": {
+            "name": "main-west-pedestrian",
+            "eye": [
+              -72.2,
+              1.7,
+              0.17
+            ],
+            "target": [
+              -112.5,
+              2.15,
+              0.17
+            ],
+            "ground": 0.0560000017285347
+          },
+          "draws": 1477,
+          "triangles": 408528,
+          "changedBBox": [
+            0,
+            394,
+            1280,
+            625
+          ],
+          "digests": [
+            "e8dd41235d1e465139675790002295dc9390acabf5a01ddb313dc4549b733e5c",
+            "a61340ae6b27cfb23f7cf1e53bfd4d5c12cf01a90edb12121183e3e51063f8a5"
+          ]
+        },
+        "cross-north-footway": {
+          "camera": {
+            "name": "cross-north-footway",
+            "eye": [
+              -95,
+              1.7,
+              -7.1
+            ],
+            "target": [
+              -95,
+              2.07,
+              -35.1
+            ],
+            "ground": 0.07000000029802322
+          },
+          "draws": 1982,
+          "triangles": 1414718,
+          "changedBBox": [
+            12,
+            413,
+            1266,
+            740
+          ],
+          "digests": [
+            "bcbe9f25d186bbe42f85bdc53dc95f6421803c65de676654d6214cca87bf55bc",
+            "0877c48d0689f1ecc0cc86d464daef19e28c98604cea52849ed845acd9263b8c"
+          ]
+        },
+        "cross-south-footway": {
+          "camera": {
+            "name": "cross-south-footway",
+            "eye": [
+              -95.1,
+              1.7,
+              7
+            ],
+            "target": [
+              -95.1,
+              2.13,
+              37
+            ],
+            "ground": 0.07000000029802322
+          },
+          "draws": 565,
+          "triangles": 376196,
+          "changedBBox": [
+            0,
+            416,
+            1256,
+            740
+          ],
+          "digests": [
+            "6940ed353b980bec0f882ab49423524f7685b21b215fef263c6683ffc77507b4",
+            "564f5e86735a32148655b3f1580cbd6ad0c18a664fca1f33dedcdc95890fe853"
+          ]
+        },
+        "cross-town-junction": {
+          "camera": {
+            "name": "cross-town-junction",
+            "eye": [
+              -96.35,
+              1.7,
+              -2.8
+            ],
+            "target": [
+              -94.9,
+              2.05,
+              22
+            ],
+            "ground": 0.0560000017285347
+          },
+          "draws": 605,
+          "triangles": 397222,
+          "changedBBox": [
+            0,
+            405,
+            1280,
+            520
+          ],
+          "digests": [
+            "9a6542d70d3278a71c5b4ab8c3c7082a40e94e06bb11413e96d3f9d49b610b34",
+            "e516d92702e3d7ee3e4b2ff1ced9f1924d0de580e286569f520830dbd975817c"
+          ]
+        }
+      },
+      "groundProbes": 3267,
+      "misses": 0
+    },
+    "portrait": {
+      "pairs": {
+        "main-north-footway": {
+          "camera": {
+            "name": "main-north-footway",
+            "eye": [
+              -112.5,
+              1.7,
+              -5.24
+            ],
+            "target": [
+              -76,
+              2.06,
+              -5.24
+            ],
+            "ground": 0.08950000256299973
+          },
+          "draws": 335,
+          "triangles": 273411,
+          "changedBBox": [
+            0,
+            403,
+            390,
+            760
+          ],
+          "digests": [
+            "b797fdf588490ab6e38d707e057da1b271c9f7b6fa4ce24ad30eb0fcf8936fd0",
+            "d8b2d33c9ac0c4d3f3c828c713c5b9f3a883c0fb28e19410c9b8e4b3f6c45fef"
+          ]
+        },
+        "main-south-footway": {
+          "camera": {
+            "name": "main-south-footway",
+            "eye": [
+              -76.5,
+              1.7,
+              5.33
+            ],
+            "target": [
+              -112.5,
+              2.06,
+              5.33
+            ],
+            "ground": 0.08950000256299973
+          },
+          "draws": 343,
+          "triangles": 266826,
+          "changedBBox": [
+            0,
+            405,
+            390,
+            760
+          ],
+          "digests": [
+            "b525ea34b40e94669b9bdca38f1c014c7ba8f49b85fb30ecde4fcc887cd67f08",
+            "df350518cfb9dc7cd2a269dea500338755e810000ae98ed01cacfa74bcc0537e"
+          ]
+        },
+        "main-west-pedestrian": {
+          "camera": {
+            "name": "main-west-pedestrian",
+            "eye": [
+              -72.2,
+              1.7,
+              0.17
+            ],
+            "target": [
+              -112.5,
+              2.15,
+              0.17
+            ],
+            "ground": 0.0560000017285347
+          },
+          "draws": 356,
+          "triangles": 268622,
+          "changedBBox": [
+            0,
+            405,
+            390,
+            462
+          ],
+          "digests": [
+            "40691011cfd89de07192713e299289ad1ef91eb6da54c862bcf59337e5f840e1",
+            "a6e35f7bd10ce393caee1cc7c4ed5a727ddd7c81e69851dc4946eae8661d8c86"
+          ]
+        },
+        "cross-north-footway": {
+          "camera": {
+            "name": "cross-north-footway",
+            "eye": [
+              -95,
+              1.7,
+              -7.1
+            ],
+            "target": [
+              -95,
+              2.07,
+              -35.1
+            ],
+            "ground": 0.07000000029802322
+          },
+          "draws": 727,
+          "triangles": 847886,
+          "changedBBox": [
+            0,
+            424,
+            390,
+            760
+          ],
+          "digests": [
+            "fab93d9070ce8ad30383976147cc05fab7ff1421fd2d671e07e874ac9bdc1814",
+            "d20249a96b8919986b3edf7d2f6faa2c6a73e6464d6684282f67b8c489800e93"
+          ]
+        },
+        "cross-south-footway": {
+          "camera": {
+            "name": "cross-south-footway",
+            "eye": [
+              -95.1,
+              1.7,
+              7
+            ],
+            "target": [
+              -95.1,
+              2.13,
+              37
+            ],
+            "ground": 0.07000000029802322
+          },
+          "draws": 430,
+          "triangles": 307738,
+          "changedBBox": [
+            0,
+            427,
+            390,
+            760
+          ],
+          "digests": [
+            "fe32de8fd9c8b04e8e8fbb42336ba844f3acc65e8c1be608a6c248117bc8c6e2",
+            "e72a278e77fb1e04ab7381eb513cb4337aa726ea8525bf9df72037036ee9361e"
+          ]
+        },
+        "cross-town-junction": {
+          "camera": {
+            "name": "cross-town-junction",
+            "eye": [
+              -96.35,
+              1.7,
+              -2.8
+            ],
+            "target": [
+              -94.9,
+              2.05,
+              22
+            ],
+            "ground": 0.0560000017285347
+          },
+          "draws": 476,
+          "triangles": 329316,
+          "changedBBox": [
+            0,
+            416,
+            390,
+            527
+          ],
+          "digests": [
+            "4f7fe0dd1d013c71b52bdac43518f3db83078eb66f08f823ca0a4e76d80e3b80",
+            "9942015dfadef58d787c50d636f8efa8ccf2b475064cb56c40711044eb1bc503"
+          ]
+        }
+      },
+      "groundProbes": 3267,
+      "misses": 0
+    }
+  }
+}

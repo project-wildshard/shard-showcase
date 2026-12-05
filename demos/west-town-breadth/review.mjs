@@ -47,7 +47,8 @@ const floorY=(x,z)=>{
 };
 const b0=new T.Box3().setFromObject(base,true);
 const opt=new URLSearchParams(location.search);
-const curtains=opt.get('batch')==='west-curtain-walls';
+const footways=opt.get('batch')==='west-public-footways';
+const curtains=footways||opt.get('batch')==='west-curtain-walls';
 const housing=curtains||opt.get('batch')==='west-housing-corners';
 const parkLawns=housing||opt.get('batch')==='west-park-lawns';
 const stableCourt=parkLawns||opt.get('batch')==='west-stable-court';
@@ -56,7 +57,7 @@ const roofline=streetReturns||opt.get('batch')==='west-roofline';
 const passages=roofline||opt.get('batch')==='west-cross-passages';
 const walls=passages||opt.get('batch')==='west-street-walls';
 const batch=walls?'west-gate-links':opt.get('batch');
-const caseProof=['west-gates','west-frontages','west-civic','west-envelopes','west-landscape','west-gate-links'].includes(batch)?renovateApproaches({T,scene,base,floorY,civic:['west-civic','west-envelopes','west-landscape','west-gate-links'].includes(batch),outer:['west-landscape','west-gate-links'].includes(batch),remaining:batch==='west-gate-links',passages,stableCourt,parkLawns}):null;
+const caseProof=['west-gates','west-frontages','west-civic','west-envelopes','west-landscape','west-gate-links'].includes(batch)?renovateApproaches({T,scene,base,floorY,civic:['west-civic','west-envelopes','west-landscape','west-gate-links'].includes(batch),outer:['west-landscape','west-gate-links'].includes(batch),remaining:batch==='west-gate-links',passages,stableCourt,parkLawns,footways}):null;
 let frontageProof=null, townLots=null;
 if(['west-frontages','west-civic','west-envelopes','west-landscape','west-gate-links'].includes(batch)){
  const r=await fetch('../baseline/town-lots.json');

@@ -392,13 +392,13 @@ W0b-PLAZA,Civic plaza,district,-36,1.7,0,center,to verify,,,,5,unreviewed
 W0b-PLAZA,Civic plaza,district,-36,1.7,0,north perimeter,sampled staged player-height view,west-town-breadth/civic-proof.json:civic-quest desktop,west-town-breadth/civic-proof.json:civic-quest portrait,4.0,5,"sampled, below tier"
 W0b-PLAZA,Civic plaza,district,-36,1.7,0,south perimeter,sampled staged player-height view,west-town-breadth/civic-proof.json:range-join desktop,west-town-breadth/civic-proof.json:range-join portrait,4.0,5,"sampled, below tier"
 W0b-PLAZA,Civic plaza,district,-36,1.7,0,civic assets,sampled staged player-height view,west-town-breadth/civic-proof.json:civic-vendors desktop,west-town-breadth/civic-proof.json:civic-vendors portrait,4.5,5,"sampled, below tier"
-W0b-MAIN,Main Street,district,-89,1.7,0,westbound,to verify,,,,5,unreviewed
+W0b-MAIN,Main Street,district,-89,1.7,0,westbound,staged supported player-height view,west-town-breadth/public-footways-proof.json:main-west-pedestrian desktop,west-town-breadth/public-footways-proof.json:main-west-pedestrian portrait,4.0,5,"sampled, below tier"
 W0b-MAIN,Main Street,district,-89,1.7,0,eastbound,sampled staged player-height view,west-town-breadth/civic-proof.json:street-06 desktop,west-town-breadth/civic-proof.json:street-06 portrait,4.0,5,"sampled, below tier"
-W0b-MAIN,Main Street,district,-89,1.7,0,north footway,to verify,,,,5,unreviewed
-W0b-MAIN,Main Street,district,-89,1.7,0,south footway,to verify,,,,5,unreviewed
-W0b-CROSS,Cross lane,district,-95,1.7,0,northbound,to verify,,,,5,unreviewed
-W0b-CROSS,Cross lane,district,-95,1.7,0,southbound,to verify,,,,5,unreviewed
-W0b-CROSS,Cross lane,district,-95,1.7,0,street junction,to verify,,,,5,unreviewed
+W0b-MAIN,Main Street,district,-89,1.7,0,north footway,staged supported player-height view,west-town-breadth/public-footways-proof.json:main-north-footway desktop,west-town-breadth/public-footways-proof.json:main-north-footway portrait,4.0,5,"sampled, below tier"
+W0b-MAIN,Main Street,district,-89,1.7,0,south footway,staged supported player-height view,west-town-breadth/public-footways-proof.json:main-south-footway desktop,west-town-breadth/public-footways-proof.json:main-south-footway portrait,4.0,5,"sampled, below tier"
+W0b-CROSS,Cross lane,district,-95,1.7,0,northbound,staged supported player-height view,west-town-breadth/public-footways-proof.json:cross-north-footway desktop,west-town-breadth/public-footways-proof.json:cross-north-footway portrait,4.0,5,"sampled, below tier"
+W0b-CROSS,Cross lane,district,-95,1.7,0,southbound,staged supported player-height view,west-town-breadth/public-footways-proof.json:cross-south-footway desktop,west-town-breadth/public-footways-proof.json:cross-south-footway portrait,4.0,5,"sampled, below tier"
+W0b-CROSS,Cross lane,district,-95,1.7,0,street junction,staged supported player-height view,west-town-breadth/public-footways-proof.json:cross-town-junction desktop,west-town-breadth/public-footways-proof.json:cross-town-junction portrait,4.0,5,"sampled, below tier"
 W0b-ALLEY-N,North back alley,district,-95,1.7,-34,westbound,sampled staged player-height view,west-town-breadth/envelope-proof.json:alley-n-reverse desktop,west-town-breadth/envelope-proof.json:alley-n-reverse portrait,4.0,5,"sampled, below tier"
 W0b-ALLEY-N,North back alley,district,-95,1.7,-34,eastbound,sampled staged player-height view,west-town-breadth/frontage-proof.json:alley-n desktop,west-town-breadth/frontage-proof.json:alley-n portrait,4.0,5,"sampled, below tier"
 W0b-ALLEY-N,North back alley,district,-95,1.7,-34,blind corners,to verify,,,,5,unreviewed

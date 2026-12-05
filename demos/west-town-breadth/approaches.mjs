@@ -47,6 +47,15 @@ const stableArcade=[
 const parkLawnLink=[
  {id:'park-lawn-walk',axis:'z',fixed:-95,lo:83.6,hi:96.45,width:4.55,palette:'#888677',accent:'#a09678',stone:[.64,.40]},
 ];
+// Link the existing gate finishes to both public sides of Main Street.
+// The cross lane stays open end to end; at the middle, Main Street remains
+// the priority surface. All treatment stays on original floor triangles.
+const publicFootways=[
+ {id:'main-north-footway',axis:'x',fixed:-5.35,lo:-126.0,hi:-55.35,width:1.56,palette:'#999384',accent:'#8b7c63',stone:[.79,.48],shoulder:.17},
+ {id:'main-south-footway',axis:'x',fixed:5.35,lo:-126.0,hi:-55.35,width:1.56,palette:'#9c9280',accent:'#8f7d66',stone:[.79,.48],shoulder:.17},
+ {id:'movers-cross-north',axis:'z',fixed:-95,lo:-33.7,hi:-6.06,width:4.60,palette:'#838275',accent:'#987f68',stone:[.49,.33],shoulder:.53},
+ {id:'park-cross-south',axis:'z',fixed:-95,lo:6.06,hi:32.25,width:4.72,palette:'#878676',accent:'#998368',stone:[.49,.33],shoulder:.53},
+];
 const rng=k=>{const f=Math.sin(k*39.347+1.28)*78179.461;return f-Math.floor(f);};
 const shader=`
  float apronHash(vec2 p){p=fract(p*vec2(.1031,.11369));p+=dot(p,p.yx+21.23);return fract((p.x+p.y)*p.x);}
@@ -215,8 +224,8 @@ function plantVerge(T,root,floorY){
  mesh.name='Low verge planting outside the gate approaches';mesh.castShadow=false;mesh.receiveShadow=true;root.add(mesh);
  return planted;
 }
-export function renovateApproaches({T,scene,base,floorY,civic=false,outer=false,remaining=false,passages=false,stableCourt=false,parkLawns=false}){
- const layout=outer?[...sections,...civicSections,...vergeLinks,...(remaining?remainingLinks:[]),...(passages?crossPassages:[]),...(stableCourt?stableArcade:[]),...(parkLawns?parkLawnLink:[])]:civic?[...sections,...civicSections]:sections;
+export function renovateApproaches({T,scene,base,floorY,civic=false,outer=false,remaining=false,passages=false,stableCourt=false,parkLawns=false,footways=false}){
+ const layout=outer?[...sections,...civicSections,...vergeLinks,...(remaining?remainingLinks:[]),...(passages?crossPassages:[]),...(stableCourt?stableArcade:[]),...(parkLawns?parkLawnLink:[]),...(footways?publicFootways:[])]:civic?[...sections,...civicSections]:sections;
  const root=new T.Group();root.name='Breadth wave 1: three gate approaches and two rear lanes';
  const proof={surfaceOnly:true,sections:[],geometryOverlayM:0,routeSamples:0,gaps:0};
  for(const s of layout){

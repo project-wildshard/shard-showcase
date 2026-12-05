@@ -218,3 +218,13 @@ coping. Gates, cut lines, collision and town extent remain unchanged.
 The six paired views include two partial upper views of lots 16/31
 from outside the curtain wall. The actual foreground hit was checked;
 their obscured lower faces are not graded or assumed reachable.
+
+## Continuous public footways
+
+Use `?batch=west-public-footways` to compare both Main Street footways
+and the two missing cross-lane links between Movers and Park. The four
+runs extend the floor treatment, not the geometry. The central crossing
+retains the Main Street road surface and the preceding alley treatments.
+Compare against `?batch=west-curtain-walls` using the six fixed poses in
+`public-footways-proof.json`. The source floor has no misses in the
+3,267 probes; this is not native path or device-performance evidence.
