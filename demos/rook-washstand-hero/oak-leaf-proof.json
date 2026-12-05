@@ -1,0 +1,116 @@
+{
+  "parent": "cc53d0a98bd59fd86c30a224c229705a25e52e5d",
+  "scope": "Leaf and crown geometry only; original anchors, terrace shell, street route and workroom still unchanged.",
+  "geometry": {
+    "leaves": 1848,
+    "oldCrownTriangles": 11088,
+    "crownTriangles": 29568,
+    "oldTerrace": {
+      "bounds": [
+        [
+          7.997425537109375,
+          -0.03328323736786842,
+          -11.760000381469727
+        ],
+        [
+          15.458996582031249,
+          5.452805519104004,
+          -2.1782757377624513
+        ]
+      ],
+      "streetOnly": true,
+      "wallLegs": 4,
+      "arcadeBays": 3,
+      "espalier": true
+    },
+    "refinedTerrace": {
+      "bounds": [
+        [
+          7.997425537109375,
+          -0.03328323736786842,
+          -11.760000381469727
+        ],
+        [
+          15.458996582031249,
+          5.478811264038086,
+          -2.0602084732055665
+        ]
+      ],
+      "streetOnly": true,
+      "wallLegs": 4,
+      "arcadeBays": 3,
+      "espalier": true
+    },
+    "preservedShell": true,
+    "coreNodes": 1,
+    "coreMeshes": 4
+  },
+  "layouts": {
+    "desktop": {
+      "pathM": 18.07276245958135,
+      "collision": {
+        "tested": 847,
+        "miss": 0,
+        "min": -0.056999996304512246,
+        "max": 1.4603143139169106e-09,
+        "objectOverlap": 0
+      },
+      "samples": 30,
+      "drawDelta": [
+        0,
+        0
+      ],
+      "triangleDelta": [
+        14640,
+        33120
+      ],
+      "peakDraws": {
+        "t": 0,
+        "draws": 651,
+        "triangles": 890212
+      },
+      "peakTriangles": {
+        "t": 0,
+        "draws": 651,
+        "triangles": 890212
+      }
+    },
+    "portrait": {
+      "pathM": 18.07276245958135,
+      "collision": {
+        "tested": 847,
+        "miss": 0,
+        "min": -0.056999996304512246,
+        "max": 1.4603143139169106e-09,
+        "objectOverlap": 0
+      },
+      "samples": 29,
+      "drawDelta": [
+        0,
+        0
+      ],
+      "triangleDelta": [
+        14640,
+        33120
+      ],
+      "peakDraws": {
+        "t": 0,
+        "draws": 527,
+        "triangles": 833977
+      },
+      "peakTriangles": {
+        "t": 0,
+        "draws": 527,
+        "triangles": 833977
+      }
+    }
+  },
+  "disabledExactSHA256": {
+    "approach": "c8f5a0705bc4ca79734a14148c7370e453cd18b8fda630fb00461d3e7a6b026a",
+    "basin": "e269a854e63fe59f667b61fc698b0c3963a3cac8ba89fd76d24add1ab592c94d",
+    "departure": "773e2949a65446d05278c3720893dd3a2243d469aa6f976f811dbd522e2454d0",
+    "detail": "96a10e90ee7f7b1dc843eb600a604ecd6eb05fbaaa0bfb5e2bce736848f16aa0",
+    "service": "abb4562fa01ba9490895b5b66b8b2ce5aab9e19b11ddec3d83b18f440b152eac"
+  },
+  "control": "K34 described source restored from exact pushed Git blobs; recorded K34 peak counts reproduced."
+}

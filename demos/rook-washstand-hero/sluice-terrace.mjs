@@ -1,4 +1,5 @@
 import * as T from 'three';
+import {terraceLeaf} from './oak-leaf.mjs';
 import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js';
 
 const seed=i=>{const x=Math.sin(i*84.215+.37)*43758.5453;return x-Math.floor(x)};
@@ -44,7 +45,8 @@ function cloth(x,y,z,w,d,nonce){
  const g=new T.BufferGeometry().setAttribute('position',new T.Float32BufferAttribute(p,3));
  g.setIndex(idx);g.computeVertexNormals();return g;
 }
-export function buildSluiceTerrace(){
+export function buildSluiceTerrace(refined=false){
+ let leaves=0;
  const g=new T.Group();g.name='Sluice raised garden return';
  const bins=new Map();
  const add=(geo,type,k)=>{
@@ -125,6 +127,15 @@ export function buildSluiceTerrace(){
   for(let i=0;i<count;i++){
    const k=key+i*19,a=seed(k)*Math.PI*2,r=rise*(.19+seed(k+1));
    const w=.048+.060*seed(k+2),h=.12+.13*seed(k+3);
+   if(refined&&type==='crown'){
+    if(i%3===2)continue;
+    const angle=a+(seed(k+4)-.5)*.46;
+    const px=x+Math.cos(a)*r*.58,pz=z+Math.sin(a)*r*.58;
+    const blade=(.162+.129*seed(k+5)),wy=.034+.033*seed(k+2);
+    const geo=terraceLeaf([px,y+h*.38,pz],angle,blade,wy,k);
+    add(geo,type,k);leaves++;
+    continue;
+   }
    const ux=Math.cos(a),uz=Math.sin(a);
    const p=[x,y,z,x+ux*r*.38+uz*w,y+h*.43,z+uz*r*.38-ux*w,
     x+ux*r*.87,y+h*.72,z+uz*r*.87,x+ux*r*.43-uz*w,y+h*.43,z+uz*r*.43+ux*w,
@@ -191,6 +202,7 @@ export function buildSluiceTerrace(){
  g.updateMatrixWorld(true);
  const bounds=new T.Box3().setFromObject(g,true);
  if(bounds.min.x<7.55 || bounds.max.z> -1.30)throw Error('Terrace overlaps original clearance envelope');
+ if(refined)g.userData.oakLeaves=leaves;
  g.userData.terrace={bounds:[bounds.min.toArray(),bounds.max.toArray()],streetOnly:true,wallLegs:4,arcadeBays:3,espalier:true};
  return g;
 }

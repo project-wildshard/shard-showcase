@@ -394,3 +394,15 @@ sign, shop rail, interior, camera rail and collision remain in place.
 Omit the option for K33.
 Run `node demos/rook-washstand-hero/joined-canopy-test.mjs` to check 72
 coverage rays, roof clearances, and the 111 common cloth/hem vertices.
+
+### K35: open oak crowns on the street approach
+
+On the K34 route, add `&streetTrees=leaves` to leave out the opaque crown
+fill on two existing oaks, keeping their original limbs and folded
+leaves and all tree transforms. The closest terrace tree uses individual
+rounded leaves with a curved keel instead of the former angular sprays.
+It keeps its old trunk, branches, planters, hillside and stonework.
+No changes to the walking route. Omit the option to reproduce K34.
+Run `node demos/rook-washstand-hero/oak-leaf-test.mjs` to test leaf geometry,
+the unchanged terrace shell, and stripping only crown fill from the
+actual original oak GLB.
