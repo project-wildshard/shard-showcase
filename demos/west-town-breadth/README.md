@@ -228,3 +228,13 @@ retains the Main Street road surface and the preceding alley treatments.
 Compare against `?batch=west-curtain-walls` using the six fixed poses in
 `public-footways-proof.json`. The source floor has no misses in the
 3,267 probes; this is not native path or device-performance evidence.
+
+## Street sightline audit
+
+Add `&street-sightlines` to the public-footways preview and run
+`capture-lots.mjs URL OUTPUT desktop sightlines` and again with portrait.
+Both layouts test the same 80 candidate sides from original ground.
+For each pose, direct first-hit rays to the named lot avoid mistaking
+a foreground building for the target. The two image layouts still
+need a visual review; supported camera position does not prove an
+in-game route or that a whole facade is visible.

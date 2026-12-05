@@ -1,0 +1,1037 @@
+{
+  "parentArt": "b8247d729a8e0d1fc75672a812090a3f4a39b695",
+  "sourceGLBSHA256": "75a7b7de3b847d7913a930ad6b69fe8eaf83eefebe0f79ef8806677e110b0cb2",
+  "scope": "Coverage only. Farther supported street seats for twenty residential lots, classified by direct first hit on the original authored facade. Marginal captures are not graded. No geometry or runtime change.",
+  "targetedLots": 20,
+  "attempts": [
+    {
+      "lot": 10,
+      "face": "north",
+      "key": "street-lot-10-north",
+      "pose": null
+    },
+    {
+      "lot": 10,
+      "face": "east",
+      "key": "street-lot-10-east",
+      "pose": null
+    },
+    {
+      "lot": 10,
+      "face": "south",
+      "key": "street-lot-10-south",
+      "pose": null
+    },
+    {
+      "lot": 10,
+      "face": "west",
+      "key": "street-lot-10-west",
+      "pose": null
+    },
+    {
+      "lot": 11,
+      "face": "north",
+      "key": "street-lot-11-north",
+      "pose": null
+    },
+    {
+      "lot": 11,
+      "face": "east",
+      "key": "street-lot-11-east",
+      "pose": null
+    },
+    {
+      "lot": 11,
+      "face": "south",
+      "key": "street-lot-11-south",
+      "pose": null
+    },
+    {
+      "lot": 11,
+      "face": "west",
+      "key": "street-lot-11-west",
+      "pose": null
+    },
+    {
+      "lot": 13,
+      "face": "north",
+      "key": "street-lot-13-north",
+      "pose": null
+    },
+    {
+      "lot": 13,
+      "face": "east",
+      "key": "street-lot-13-east",
+      "pose": null
+    },
+    {
+      "lot": 13,
+      "face": "south",
+      "key": "street-lot-13-south",
+      "pose": {
+        "eye": [
+          -126.6,
+          1.712000000104308,
+          -25.5
+        ],
+        "aim": [
+          -122.65,
+          2.85,
+          -36
+        ],
+        "f": 66,
+        "support": 0.012000000104308128,
+        "reach": 10.5,
+        "skew": 7.1,
+        "lowerRays": 5,
+        "upperRays": 5
+      }
+    },
+    {
+      "lot": 13,
+      "face": "west",
+      "key": "street-lot-13-west",
+      "pose": null
+    },
+    {
+      "lot": 14,
+      "face": "north",
+      "key": "street-lot-14-north",
+      "pose": {
+        "eye": [
+          -95,
+          1.7700000002980232,
+          -50.6
+        ],
+        "aim": [
+          -105.5,
+          3.22,
+          -45.5
+        ],
+        "f": 72,
+        "support": 0.07000000029802322,
+        "reach": 5.1,
+        "skew": 10.5,
+        "lowerRays": 4,
+        "upperRays": 4
+      }
+    },
+    {
+      "lot": 14,
+      "face": "east",
+      "key": "street-lot-14-east",
+      "pose": {
+        "eye": [
+          -88.5,
+          1.7700000002980234,
+          -33.65
+        ],
+        "aim": [
+          -99,
+          3.22,
+          -40.75
+        ],
+        "f": 66,
+        "support": 0.07000000029802333,
+        "reach": 10.5,
+        "skew": 7.1,
+        "lowerRays": 5,
+        "upperRays": 5
+      }
+    },
+    {
+      "lot": 14,
+      "face": "south",
+      "key": "street-lot-14-south",
+      "pose": {
+        "eye": [
+          -101.7,
+          1.712000000104308,
+          -20
+        ],
+        "aim": [
+          -102.77,
+          3.22,
+          -36
+        ],
+        "f": 66,
+        "support": 0.012000000104308128,
+        "reach": 16,
+        "skew": -3.8,
+        "lowerRays": 5,
+        "upperRays": 5
+      }
+    },
+    {
+      "lot": 14,
+      "face": "west",
+      "key": "street-lot-14-west",
+      "pose": null
+    },
+    {
+      "lot": 17,
+      "face": "north",
+      "key": "street-lot-17-north",
+      "pose": null
+    },
+    {
+      "lot": 17,
+      "face": "east",
+      "key": "street-lot-17-east",
+      "pose": null
+    },
+    {
+      "lot": 17,
+      "face": "south",
+      "key": "street-lot-17-south",
+      "pose": null
+    },
+    {
+      "lot": 17,
+      "face": "west",
+      "key": "street-lot-17-west",
+      "pose": null
+    },
+    {
+      "lot": 19,
+      "face": "north",
+      "key": "street-lot-19-north",
+      "pose": {
+        "eye": [
+          -96,
+          1.7700000002980232,
+          -50.6
+        ],
+        "aim": [
+          -85.5,
+          2.85,
+          -45.5
+        ],
+        "f": 72,
+        "support": 0.07000000029802322,
+        "reach": 5.1,
+        "skew": -10.5,
+        "lowerRays": 3,
+        "upperRays": 3
+      }
+    },
+    {
+      "lot": 19,
+      "face": "east",
+      "key": "street-lot-19-east",
+      "pose": null
+    },
+    {
+      "lot": 19,
+      "face": "south",
+      "key": "street-lot-19-south",
+      "pose": {
+        "eye": [
+          -96,
+          1.7700000002980232,
+          -29.4
+        ],
+        "aim": [
+          -85.5,
+          2.85,
+          -36
+        ],
+        "f": 72,
+        "support": 0.07000000029802322,
+        "reach": 6.6,
+        "skew": 10.5,
+        "lowerRays": 5,
+        "upperRays": 5
+      }
+    },
+    {
+      "lot": 19,
+      "face": "west",
+      "key": "street-lot-19-west",
+      "pose": {
+        "eye": [
+          -104,
+          1.712000000104308,
+          -30.25
+        ],
+        "aim": [
+          -91,
+          2.85,
+          -40.75
+        ],
+        "f": 66,
+        "support": 0.012000000104308128,
+        "reach": 13,
+        "skew": -10.5,
+        "lowerRays": 5,
+        "upperRays": 5
+      }
+    },
+    {
+      "lot": 20,
+      "face": "north",
+      "key": "street-lot-20-north",
+      "pose": null
+    },
+    {
+      "lot": 20,
+      "face": "east",
+      "key": "street-lot-20-east",
+      "pose": null
+    },
+    {
+      "lot": 20,
+      "face": "south",
+      "key": "street-lot-20-south",
+      "pose": {
+        "eye": [
+          -72.5,
+          1.712000000104308,
+          -20
+        ],
+        "aim": [
+          -72.5,
+          3.22,
+          -36
+        ],
+        "f": 66,
+        "support": 0.012000000104308128,
+        "reach": 16,
+        "skew": 0,
+        "lowerRays": 5,
+        "upperRays": 5
+      }
+    },
+    {
+      "lot": 20,
+      "face": "west",
+      "key": "street-lot-20-west",
+      "pose": null
+    },
+    {
+      "lot": 21,
+      "face": "north",
+      "key": "street-lot-21-north",
+      "pose": null
+    },
+    {
+      "lot": 21,
+      "face": "east",
+      "key": "street-lot-21-east",
+      "pose": null
+    },
+    {
+      "lot": 21,
+      "face": "south",
+      "key": "street-lot-21-south",
+      "pose": {
+        "eye": [
+          -70.5,
+          1.712000000104308,
+          -29.4
+        ],
+        "aim": [
+          -60,
+          3.22,
+          -36
+        ],
+        "f": 72,
+        "support": 0.012000000104308128,
+        "reach": 6.6,
+        "skew": 10.5,
+        "lowerRays": 5,
+        "upperRays": 5
+      }
+    },
+    {
+      "lot": 21,
+      "face": "west",
+      "key": "street-lot-21-west",
+      "pose": null
+    },
+    {
+      "lot": 27,
+      "face": "north",
+      "key": "street-lot-27-north",
+      "pose": {
+        "eye": [
+          -126.6,
+          1.712000000104308,
+          14.9
+        ],
+        "aim": [
+          -122.65,
+          2.85,
+          20
+        ],
+        "f": 72,
+        "support": 0.012000000104308128,
+        "reach": 5.1,
+        "skew": -7.1,
+        "lowerRays": 5,
+        "upperRays": 5
+      }
+    },
+    {
+      "lot": 27,
+      "face": "east",
+      "key": "street-lot-27-east",
+      "pose": null
+    },
+    {
+      "lot": 27,
+      "face": "south",
+      "key": "street-lot-27-south",
+      "pose": null
+    },
+    {
+      "lot": 27,
+      "face": "west",
+      "key": "street-lot-27-west",
+      "pose": null
+    },
+    {
+      "lot": 28,
+      "face": "north",
+      "key": "street-lot-28-north",
+      "pose": {
+        "eye": [
+          -95,
+          1.7560000017285347,
+          3
+        ],
+        "aim": [
+          -105.5,
+          3.22,
+          19
+        ],
+        "f": 66,
+        "support": 0.0560000017285347,
+        "reach": 16,
+        "skew": 10.5,
+        "lowerRays": 3,
+        "upperRays": 3
+      }
+    },
+    {
+      "lot": 28,
+      "face": "east",
+      "key": "street-lot-28-east",
+      "pose": {
+        "eye": [
+          -92.4,
+          1.7700000002980232,
+          25.5
+        ],
+        "aim": [
+          -99,
+          3.22,
+          25.5
+        ],
+        "f": 72,
+        "support": 0.07000000029802322,
+        "reach": 6.6,
+        "skew": 0,
+        "lowerRays": 5,
+        "upperRays": 5
+      }
+    },
+    {
+      "lot": 28,
+      "face": "south",
+      "key": "street-lot-28-south",
+      "pose": {
+        "eye": [
+          -95,
+          1.7700000002980232,
+          37.1
+        ],
+        "aim": [
+          -105.5,
+          3.22,
+          32
+        ],
+        "f": 72,
+        "support": 0.07000000029802322,
+        "reach": 5.1,
+        "skew": -10.5,
+        "lowerRays": 5,
+        "upperRays": 5
+      }
+    },
+    {
+      "lot": 28,
+      "face": "west",
+      "key": "street-lot-28-west",
+      "pose": null
+    },
+    {
+      "lot": 29,
+      "face": "north",
+      "key": "street-lot-29-north",
+      "pose": null
+    },
+    {
+      "lot": 29,
+      "face": "east",
+      "key": "street-lot-29-east",
+      "pose": null
+    },
+    {
+      "lot": 29,
+      "face": "south",
+      "key": "street-lot-29-south",
+      "pose": null
+    },
+    {
+      "lot": 29,
+      "face": "west",
+      "key": "street-lot-29-west",
+      "pose": null
+    },
+    {
+      "lot": 30,
+      "face": "north",
+      "key": "street-lot-30-north",
+      "pose": {
+        "eye": [
+          -96,
+          1.7700000002980232,
+          30.9
+        ],
+        "aim": [
+          -106.5,
+          3.22,
+          36
+        ],
+        "f": 72,
+        "support": 0.07000000029802322,
+        "reach": 5.1,
+        "skew": 10.5,
+        "lowerRays": 5,
+        "upperRays": 5
+      }
+    },
+    {
+      "lot": 30,
+      "face": "east",
+      "key": "street-lot-30-east",
+      "pose": {
+        "eye": [
+          -88.5,
+          1.712000000104308,
+          48.85
+        ],
+        "aim": [
+          -99,
+          3.22,
+          44.165
+        ],
+        "f": 66,
+        "support": 0.012000000104308128,
+        "reach": 10.5,
+        "skew": 7.1,
+        "lowerRays": 5,
+        "upperRays": 5
+      }
+    },
+    {
+      "lot": 30,
+      "face": "south",
+      "key": "street-lot-30-south",
+      "pose": null
+    },
+    {
+      "lot": 30,
+      "face": "west",
+      "key": "street-lot-30-west",
+      "pose": null
+    },
+    {
+      "lot": 32,
+      "face": "north",
+      "key": "street-lot-32-north",
+      "pose": null
+    },
+    {
+      "lot": 32,
+      "face": "east",
+      "key": "street-lot-32-east",
+      "pose": {
+        "eye": [
+          -88.5,
+          1.712000000104308,
+          47.15
+        ],
+        "aim": [
+          -99,
+          2.85,
+          54.25
+        ],
+        "f": 66,
+        "support": 0.012000000104308128,
+        "reach": 10.5,
+        "skew": -7.1,
+        "lowerRays": 5,
+        "upperRays": 5
+      }
+    },
+    {
+      "lot": 32,
+      "face": "south",
+      "key": "street-lot-32-south",
+      "pose": null
+    },
+    {
+      "lot": 32,
+      "face": "west",
+      "key": "street-lot-32-west",
+      "pose": null
+    },
+    {
+      "lot": 35,
+      "face": "north",
+      "key": "street-lot-35-north",
+      "pose": {
+        "eye": [
+          -74,
+          1.712000000104308,
+          28
+        ],
+        "aim": [
+          -84.5,
+          3.22,
+          36
+        ],
+        "f": 66,
+        "support": 0.012000000104308128,
+        "reach": 8,
+        "skew": 10.5,
+        "lowerRays": 5,
+        "upperRays": 5
+      }
+    },
+    {
+      "lot": 35,
+      "face": "east",
+      "key": "street-lot-35-east",
+      "pose": null
+    },
+    {
+      "lot": 35,
+      "face": "south",
+      "key": "street-lot-35-south",
+      "pose": {
+        "eye": [
+          -95,
+          1.7700000002980234,
+          51.6
+        ],
+        "aim": [
+          -84.5,
+          3.22,
+          46.5
+        ],
+        "f": 72,
+        "support": 0.07000000029802333,
+        "reach": 5.1,
+        "skew": 10.5,
+        "lowerRays": 4,
+        "upperRays": 4
+      }
+    },
+    {
+      "lot": 35,
+      "face": "west",
+      "key": "street-lot-35-west",
+      "pose": {
+        "eye": [
+          -101.5,
+          1.7719999969005584,
+          34.15
+        ],
+        "aim": [
+          -91,
+          3.22,
+          41.25
+        ],
+        "f": 66,
+        "support": 0.07199999690055847,
+        "reach": 10.5,
+        "skew": 7.1,
+        "lowerRays": 5,
+        "upperRays": 5
+      }
+    },
+    {
+      "lot": 36,
+      "face": "north",
+      "key": "street-lot-36-north",
+      "pose": {
+        "eye": [
+          -71.5,
+          1.712000000104308,
+          23
+        ],
+        "aim": [
+          -71.5,
+          3.22,
+          36
+        ],
+        "f": 66,
+        "support": 0.012000000104308128,
+        "reach": 13,
+        "skew": 0,
+        "lowerRays": 5,
+        "upperRays": 5
+      }
+    },
+    {
+      "lot": 36,
+      "face": "east",
+      "key": "street-lot-36-east",
+      "pose": null
+    },
+    {
+      "lot": 36,
+      "face": "south",
+      "key": "street-lot-36-south",
+      "pose": null
+    },
+    {
+      "lot": 36,
+      "face": "west",
+      "key": "street-lot-36-west",
+      "pose": null
+    },
+    {
+      "lot": 37,
+      "face": "north",
+      "key": "street-lot-37-north",
+      "pose": {
+        "eye": [
+          -62.3,
+          1.712000000104308,
+          23
+        ],
+        "aim": [
+          -61.23,
+          3.22,
+          36
+        ],
+        "f": 66,
+        "support": 0.012000000104308128,
+        "reach": 13,
+        "skew": -3.8,
+        "lowerRays": 5,
+        "upperRays": 5
+      }
+    },
+    {
+      "lot": 37,
+      "face": "east",
+      "key": "street-lot-37-east",
+      "pose": null
+    },
+    {
+      "lot": 37,
+      "face": "south",
+      "key": "street-lot-37-south",
+      "pose": {
+        "eye": [
+          -62.3,
+          1.712000000104308,
+          53.5
+        ],
+        "aim": [
+          -61.23,
+          3.22,
+          45.5
+        ],
+        "f": 66,
+        "support": 0.012000000104308128,
+        "reach": 8,
+        "skew": 3.8,
+        "lowerRays": 3,
+        "upperRays": 3
+      }
+    },
+    {
+      "lot": 37,
+      "face": "west",
+      "key": "street-lot-37-west",
+      "pose": null
+    },
+    {
+      "lot": 38,
+      "face": "north",
+      "key": "street-lot-38-north",
+      "pose": {
+        "eye": [
+          -36.5,
+          1.770000000298023,
+          29.4
+        ],
+        "aim": [
+          -47,
+          3.22,
+          36
+        ],
+        "f": 72,
+        "support": 0.07000000029802311,
+        "reach": 6.6,
+        "skew": 10.5,
+        "lowerRays": 5,
+        "upperRays": 5
+      }
+    },
+    {
+      "lot": 38,
+      "face": "east",
+      "key": "street-lot-38-east",
+      "pose": {
+        "eye": [
+          -31.5,
+          1.770000000298023,
+          41.75
+        ],
+        "aim": [
+          -42,
+          3.22,
+          41.75
+        ],
+        "f": 66,
+        "support": 0.07000000029802311,
+        "reach": 10.5,
+        "skew": 0,
+        "lowerRays": 5,
+        "upperRays": 5
+      }
+    },
+    {
+      "lot": 38,
+      "face": "south",
+      "key": "street-lot-38-south",
+      "pose": null
+    },
+    {
+      "lot": 38,
+      "face": "west",
+      "key": "street-lot-38-west",
+      "pose": null
+    },
+    {
+      "lot": 41,
+      "face": "north",
+      "key": "street-lot-41-north",
+      "pose": null
+    },
+    {
+      "lot": 41,
+      "face": "east",
+      "key": "street-lot-41-east",
+      "pose": {
+        "eye": [
+          -31.5,
+          1.770000000298023,
+          53.25
+        ],
+        "aim": [
+          -42,
+          3.22,
+          53.25
+        ],
+        "f": 66,
+        "support": 0.07000000029802311,
+        "reach": 10.5,
+        "skew": 0,
+        "lowerRays": 5,
+        "upperRays": 5
+      }
+    },
+    {
+      "lot": 41,
+      "face": "south",
+      "key": "street-lot-41-south",
+      "pose": null
+    },
+    {
+      "lot": 41,
+      "face": "west",
+      "key": "street-lot-41-west",
+      "pose": null
+    },
+    {
+      "lot": 43,
+      "face": "north",
+      "key": "street-lot-43-north",
+      "pose": null
+    },
+    {
+      "lot": 43,
+      "face": "east",
+      "key": "street-lot-43-east",
+      "pose": null
+    },
+    {
+      "lot": 43,
+      "face": "south",
+      "key": "street-lot-43-south",
+      "pose": null
+    },
+    {
+      "lot": 43,
+      "face": "west",
+      "key": "street-lot-43-west",
+      "pose": {
+        "eye": [
+          -40.5,
+          1.7700000002980234,
+          42
+        ],
+        "aim": [
+          -30,
+          3.22,
+          42
+        ],
+        "f": 66,
+        "support": 0.07000000029802333,
+        "reach": 10.5,
+        "skew": 0,
+        "lowerRays": 5,
+        "upperRays": 5
+      }
+    },
+    {
+      "lot": 44,
+      "face": "north",
+      "key": "street-lot-44-north",
+      "pose": null
+    },
+    {
+      "lot": 44,
+      "face": "east",
+      "key": "street-lot-44-east",
+      "pose": null
+    },
+    {
+      "lot": 44,
+      "face": "south",
+      "key": "street-lot-44-south",
+      "pose": null
+    },
+    {
+      "lot": 44,
+      "face": "west",
+      "key": "street-lot-44-west",
+      "pose": {
+        "eye": [
+          -40.5,
+          1.7700000002980234,
+          54
+        ],
+        "aim": [
+          -30,
+          3.22,
+          54
+        ],
+        "f": 66,
+        "support": 0.07000000029802333,
+        "reach": 10.5,
+        "skew": 0,
+        "lowerRays": 5,
+        "upperRays": 5
+      }
+    }
+  ],
+  "newGrades": {
+    "street-lot-13-south": 3.5,
+    "street-lot-14-north": 3.5,
+    "street-lot-14-east": 3.5,
+    "street-lot-14-south": 3.5,
+    "street-lot-19-south": 3.5,
+    "street-lot-19-west": 3.8,
+    "street-lot-27-north": 3.0,
+    "street-lot-28-east": 3.0,
+    "street-lot-28-south": 3.8,
+    "street-lot-30-north": 3.8,
+    "street-lot-30-east": 3.0,
+    "street-lot-32-east": 3.5,
+    "street-lot-35-north": 3.5,
+    "street-lot-35-west": 3.5,
+    "street-lot-36-north": 3.0,
+    "street-lot-37-north": 3.0,
+    "street-lot-38-north": 3.5,
+    "street-lot-38-east": 3.3,
+    "street-lot-41-east": 3.7,
+    "street-lot-44-west": 3.5
+  },
+  "visuallyMarginal": {
+    "19-north": "Foreground gable covers too much of the lower side in portrait.",
+    "21-south": "The viewing angle is too raked to score the full ground-floor side.",
+    "28-north": "Detached foreground storefront intrudes on the subject in both layouts.",
+    "35-south": "Foreground building masks much of the portrait facade.",
+    "37-south": "Only the central strip and one section of ground floor read between the flanks."
+  },
+  "finding": "Lots 13, 14, 20, 36 and 37 show long bare setback planes. Lots 27 and 28 now have usable facade evidence. Lots 10, 17, and 29 still need a sightline before an entire face can be graded.",
+  "renders": {
+    "desktop": {
+      "street-lot-13-south": "0ef56080a64e9be8150fb59b7ae638f13e643dd033f89ae6a33907661b92573e",
+      "street-lot-14-north": "9f12a9c412085faab89a238b9ba1af7498f94bf4b9175a4190d749ae9c2d7e77",
+      "street-lot-14-east": "18d2789c8947686041d88bb8c8132e21b6500ff7a8e1858f40cc32cfcf000a36",
+      "street-lot-14-south": "28938385a3cdaad6623958c453ac4a693e289ebd4805c1a8ccd1027a710e445d",
+      "street-lot-19-north": "306b9ec110e806ca5f9fb7dd9dcb0fd2b90f6614e830716d74b9fee72fc522de",
+      "street-lot-19-south": "2e4192002567c703359fdd5ba59d62b200d73da4a1a1ebd32de929a51b55003f",
+      "street-lot-19-west": "03d141d6d05d07e1d77686033d04726064c7715745fb04085ccb7a4853efc5e9",
+      "street-lot-20-south": "22e6496526f065fa74edf254e991fb96aa30957dc12bab8c06efdb48acc4fdbd",
+      "street-lot-21-south": "07808d5ee654f1e6df0b4cfcddf7640d6555e1689cb3c6ca48b00849d11a6200",
+      "street-lot-27-north": "1770130ce092ca5b0f2e10405d57171fdc3ab957a0a511eb6538c4892da9bcb8",
+      "street-lot-28-north": "f297d4859a517719c344531c8986507f8a3501fe882b377e51dbf4162a49835f",
+      "street-lot-28-east": "e46a2f3c7079ec0d882243e7b3d94eaa0742d76919ca641062fd8ebf5f529393",
+      "street-lot-28-south": "136caa18312dfb096ad1818c478fb172bcf812b50660f902bb931e90e2cd28d5",
+      "street-lot-30-north": "06e7f71ef2745dec2102525847798b21f240ff4cedffd5ce5a844a06fc7720c1",
+      "street-lot-30-east": "a8b30846e221a3962ca08bc002dd548715960cbe645ff5b919b7918a6a61a304",
+      "street-lot-32-east": "7a0ed23e930e2518a57ce841675f1b884cecd7aa2a6bc032f79d57b99f533b83",
+      "street-lot-35-north": "69ce382cfbc8a6aefa62b9c9a3ff0403cf1e721094583096bf75908d67b61cd7",
+      "street-lot-35-south": "cf505f685bce3580a4c90d78610260545a3652a913e9a93d09fd7b2a93f8ae82",
+      "street-lot-35-west": "2d6655716affd3e0868373030487825caec2a9a3685be8ed02398215d2b64a84",
+      "street-lot-36-north": "53f2cd03797dcde2ebe90c69a9d4d24d8d0023d56f12692beb96ace87bd3ea7c",
+      "street-lot-37-north": "635b5b9724eb7ee99d57fdc4763640a001465be9094d4f2cf2dcd0197ae47b94",
+      "street-lot-37-south": "e21aeecf30306904ff00c986544b06c05bea3f1cad090d7c8854147eafec9209",
+      "street-lot-38-north": "14d0668f9c39e591ffd6f29cd7f7965cf12b588c93cf85c8d92f60b21812422c",
+      "street-lot-38-east": "5424a7effd7261722aa251fee317905d22adf2e2dbcfdee8c2ef7fa885b7071a",
+      "street-lot-41-east": "8809d8a4be78f41ed75d3fd43f1462b94ae0c3e6987aef7fc067b2609a9fcc62",
+      "street-lot-43-west": "885e6a2565bba9d32d1d29d3efb07ee4564b3b281d59fde88cb7ee68df871002",
+      "street-lot-44-west": "91db8bc766ea05b887df399f3a5cb03e8fff766fad28ae7265b72d4f35e8413e"
+    },
+    "portrait": {
+      "street-lot-13-south": "60ad6ddc80c2802cf7946044075f083f13b8e525bf832c2d152ff78356035811",
+      "street-lot-14-north": "56cabbfb256c5d1acf03924f55544e437d9628a780d21778c44be5f75271a0c4",
+      "street-lot-14-east": "423d57ee957697986fcc403e6d232f3d5ad6cf8b4f088cecc80cccc91a829a99",
+      "street-lot-14-south": "cd6d669fa0aec2eb4a65c71f98c303fd59311b50e05e0ab646284e4f477123e6",
+      "street-lot-19-north": "0f74aa2234817dbb02119e95c81d803b094bc15b6f43254481f707fbd005de28",
+      "street-lot-19-south": "cd2b9109c0f1565d0778a0ab7e8f344b1b91ba8d6a41fef687f8d6028fb676a0",
+      "street-lot-19-west": "562d97171d55a2af2e42944966ec4048e78ed1ead8b507c066779945f027a598",
+      "street-lot-20-south": "f88ff4e43fd14684fb799afa72b37a147b3668d18c5b7ec9008b2a4275a3c4c7",
+      "street-lot-21-south": "03a949875c9b2803fb7b7a70d0bb81fddb5c4772abd205e9838f13ea7206dcb0",
+      "street-lot-27-north": "b071fa965363c0e0cc1f82e6c079126d5ccb6cf86968c374f6dea87399e3abb8",
+      "street-lot-28-north": "61dfcf316617d6451cddcbc8f40109f9c3bd130a93c1051b717aa70e1306d2e1",
+      "street-lot-28-east": "6a9b5094b8ba80abafa7e830262c43a75c95270061bf76e567b38c204acd2c1f",
+      "street-lot-28-south": "2179e7778f53eae786beb18788bc932bdaa42d75c7000bf0b89ca00f753a4a0c",
+      "street-lot-30-north": "5e52f18c276c38ab85be6129a0bbd7fed3f60fd197818bc09578963cb1fffde0",
+      "street-lot-30-east": "dd96d990041cc171ec4f3634fea8c87cc63f7ac87d5f4b02cfd4e6c83d01ade2",
+      "street-lot-32-east": "89e7141cbb3dc7d893075946f9eff724aa957091e6feba341536aaf4f99b2cd0",
+      "street-lot-35-north": "a076620a3a0efbb966d602ba527b35fd505319a04732c47989646affea3486fd",
+      "street-lot-35-south": "ef0adc1d19a7658d96a55958901634b57b29024d6928aeb41892819614fb0573",
+      "street-lot-35-west": "1019f6c8b1c290c19c5a8b196607c4fca6d995883c0bfb5e1f4293e4fec4bea0",
+      "street-lot-36-north": "ebeb0b49c598cc285ec95c5dba4fb1e012e1ac2d32b0250d4ecd2884a731845a",
+      "street-lot-37-north": "6c756525411ae0e3826f5ec5a02080fcac726af4949bb9849e4f9e0fa045d22c",
+      "street-lot-37-south": "9b57b2786d23e8cd0d9a561323bb9ed09784adf5284f8a8a292df8b169ff6466",
+      "street-lot-38-north": "7a49bb3632d61e8e69f396b9c747dd9479d728ffb84cdc98a2b21fc3f73dfb23",
+      "street-lot-38-east": "61608b9f8f672dcc0a93a4b2b023c58020ee8042e7e2d3acecd89fe2c15787f3",
+      "street-lot-41-east": "9c1d0aa2f5278a157f272e423b93e5847f74f782d5edb7a2dc59ac77cebc3089",
+      "street-lot-43-west": "e71d551fff1dfe9d60736013a822786748c1015588cb1677089fc8bf41987e63",
+      "street-lot-44-west": "1a352895c3e177c113a8f77d7df7d33fdea2bd557cc421e98e0df1ae2d42ccb1"
+    }
+  }
+}

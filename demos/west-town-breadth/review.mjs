@@ -5,6 +5,7 @@ import {dressStableCourt} from './stable-court.mjs';
 import {dressStreetReturns} from './street-returns.mjs';
 import {finishRoofline} from './roofline.mjs';
 import {finishStreetWalls} from './street-walls.mjs';
+import {streetSightlines} from './street-sightlines.mjs';
 import {lotSweep} from './lot-sweep.mjs';
 import * as T from 'three';
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
@@ -111,6 +112,9 @@ const lotAudit=opt.has('lot-audit'), cornerAudit=opt.has('corner-audit'), survey
 const sweptFaces=townLots&&(lotAudit||survey)?lotSweep({lots:townLots,base,floorY}):null;
 const sweptCorners=townLots&&(cornerAudit||survey)?lotSweep({lots:townLots,base,floorY,corners:true}):null;
 const allAudit={...sweptFaces?.all,...sweptCorners?.all};
+const wide=townLots&&opt.has('street-sightlines')?streetSightlines({lots:townLots,base,floorY}):null;
+Object.assign(allAudit,wide?.shots);
+window.streetSightlines=()=>wide?.summary??[];
 const choices=[...(sweptFaces?.choices??[]),...(sweptCorners?.choices??[])];
 const front={1:'south',2:'north',3:'south',4:'north',5:'north',6:'south-east',7:'west',8:'south-west',9:'north-west'};
 function representative(){

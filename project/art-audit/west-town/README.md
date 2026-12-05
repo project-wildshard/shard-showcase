@@ -230,3 +230,10 @@ The public-footways checkpoint adds the north and south sides of Main
 Street and both directions plus the junction of the Movers/Park cross
 lane to the visual ledger. The six staged views remain below tier 5.
 Coverage is now 94 of 411 scored angles; no complete area passes.
+
+The second street survey paired 27 street-level poses in both layouts
+after direct hit checks. Five views were too obstructed to grade;
+two usable angles already had grades. The 20 new grades bring the
+ledger to 114 of 411. Some full-height and rear views are still
+occluded. The broad unfinished setbacks at Lots 13, 14, 20, 36 and 37
+are more visible in these captures than finer facade details.
