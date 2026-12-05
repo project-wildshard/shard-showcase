@@ -121,3 +121,16 @@ East paving reaches the edge of this West donor at x=2.78; the
 separate outdoor East scene is not included or graded. No route
 or collider was moved. Nine before/after camera pairs in both
 layouts and the original-ground checks are in gate-links-proof.json.
+
+## Wave 07: street-level walls and repeatable face audit
+
+Compare `?batch=west-street-walls` with `?batch=west-gate-links`.
+Shared wall finishes add an ashlar plinth and change the opaque cyan
+panes to muted, view-dependent glazing. This stays on the original
+primitives. It does not open new rooms or move any buildings.
+Append `&lot-audit` to calculate ground-supported eye points from
+the town plan. `capture-lots.mjs URL OUT desktop sample` captures the
+first inspected lot group; use `portrait` or explicit pose IDs to
+repeat. A clear ray is not proof of public walkability. Failure to
+find a pose is not proof of inaccessibility. Keep unsampled and
+occluded facades open for on-foot and corner reviews.

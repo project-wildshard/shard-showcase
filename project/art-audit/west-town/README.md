@@ -133,3 +133,17 @@ still needs its own scene donor and is not graded. Four Stable/Park
 outward and inward views, plus the East westward return, add five
 new scored rows: 26 of 401 sampled below 5/10. No complete area
 passes. The arch close reads and reachable blind corners are open.
+
+## Wave 07: direct building face sampling
+
+Material-only glazing and plinth pass across the original mesh lots.
+The camera tool makes 176 face proposals from the 44 lot envelopes.
+Ground and clear centerline checks yield 95 candidate seats across
+town, not 95 reviewed views or proof of a route to each seat.
+Thirty-six face views were rendered in both layouts. The ledger
+records separately which views were preliminarily graded, which
+need review, and which had tight portrait framing. Thirty-two of
+401 views have now been graded below 5/10. No complete area passes.
+The new footage exposes blank lower walls, narrow slot views and
+opaque shop windows. Several shop frontage silhouettes still read
+as signs and panels; they need depth before passing.

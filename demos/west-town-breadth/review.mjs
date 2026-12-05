@@ -1,3 +1,5 @@
+import {finishStreetWalls} from './street-walls.mjs';
+import {lotSweep} from './lot-sweep.mjs';
 import * as T from 'three';
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
 import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
@@ -39,18 +41,21 @@ const floorY=(x,z)=>{
 };
 const b0=new T.Box3().setFromObject(base,true);
 const opt=new URLSearchParams(location.search);
-const batch=opt.get('batch');
+const walls=opt.get('batch')==='west-street-walls';
+const batch=walls?'west-gate-links':opt.get('batch');
 const caseProof=['west-gates','west-frontages','west-civic','west-envelopes','west-landscape','west-gate-links'].includes(batch)?renovateApproaches({T,scene,base,floorY,civic:['west-civic','west-envelopes','west-landscape','west-gate-links'].includes(batch),outer:['west-landscape','west-gate-links'].includes(batch),remaining:batch==='west-gate-links'}):null;
-let frontageProof=null;
+let frontageProof=null, townLots=null;
 if(['west-frontages','west-civic','west-envelopes','west-landscape','west-gate-links'].includes(batch)){
  const r=await fetch('../baseline/town-lots.json');
  if(!r.ok)throw Error('Missing tracked seed-31 lot build');
- frontageProof=dressFrontages({scene,base,lots:await r.json()});
+ townLots=await r.json();
+ frontageProof=dressFrontages({scene,base,lots:townLots});
 }
 const plazaProof=['west-civic','west-envelopes','west-landscape','west-gate-links'].includes(batch)?furnishCivicCourt({scene}):null;
 const envelopeProof=['west-envelopes','west-landscape','west-gate-links'].includes(batch)?finishTownEnvelopes({scene,base,sun,renderer}):null;
 const landscapeProof=['west-landscape','west-gate-links'].includes(batch)?dressOuterVerges({scene,base,floorY}):null;
 const gateLinkProof=batch==='west-gate-links'?dressGateLinks({scene,floorY}):null;
+const wallFinish=walls?finishStreetWalls({base}):null;
 const footprints=[],viewSeats=new Map();
 for(const [name,p] of Object.entries(poses)){
  const [x,y,z]=p.eye;
@@ -64,12 +69,14 @@ for(const [name,p] of Object.entries(poses)){
   footprints.push({name,eye:p.eye,target:p.aim,ground:null,stage:'staged cable arrival'});
  }else footprints.push({name,eye:p.eye,target:p.aim,ground:floorY(x,z)});
 }
+const sweep=opt.has('lot-audit')&&townLots?lotSweep({lots:townLots,base,floorY}):null;
+window.lotAudit=()=>sweep?.choices??[];
 window.reviewAt=key=>{
- const p=poses[key];if(!p)throw Error('Unknown review key '+key);
+ const p=poses[key]??sweep?.all[key];if(!p)throw Error('Unknown review key '+key);
  const eye=viewSeats.get(key)??p.eye;camera.position.fromArray(eye);camera.fov=p.f;camera.updateProjectionMatrix();camera.lookAt(...p.aim);
  const a=eye[0],b=eye[2];sun.target.position.set(a,0,b);sun.position.set(a-25,44,b+23);scene.updateMatrixWorld(true);
  renderer.render(scene,camera);
  return {key,draws:renderer.info.render.calls,triangles:renderer.info.render.triangles};
 };
-window.reviewReceipt=()=>({bounds:[b0.min.toArray(),b0.max.toArray()],footprints,approaches:caseProof,frontages:frontageProof,civic:plazaProof,envelopes:envelopeProof,landscape:landscapeProof,gateLinks:gateLinkProof,source:'Exact tracked Range Gate predecessor'});
+window.reviewReceipt=()=>({bounds:[b0.min.toArray(),b0.max.toArray()],footprints,approaches:caseProof,frontages:frontageProof,civic:plazaProof,envelopes:envelopeProof,landscape:landscapeProof,gateLinks:gateLinkProof,wallFinish,source:'Exact tracked Range Gate predecessor'});
 window.reviewAt('range-in');document.documentElement.dataset.ready='true';

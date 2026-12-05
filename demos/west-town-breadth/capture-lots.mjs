@@ -1,0 +1,26 @@
+import {chromium} from 'playwright';
+import {mkdir,writeFile} from 'node:fs/promises';
+import {poses} from './poses.mjs';
+const [url,out,view='desktop',keys='all']=process.argv.slice(2),dims=view==='portrait'?[390,760]:[1280,740];
+await mkdir(out,{recursive:true});
+const browser=await chromium.launch({executablePath:process.env.CHROMIUM_BINARY,args:[...JSON.parse(process.env.CHROMIUM_EXTRA_ARGS??'[]'),'--enable-unsafe-swiftshader']});
+try{
+ const page=await browser.newPage({viewport:{width:dims[0],height:dims[1]},deviceScaleFactor:1});
+ const errors=[];
+ page.on('pageerror',e=>{errors.push(e.message);console.error(e.message)});
+ page.on('console',m=>{if(m.type()==='error'){errors.push(m.text());console.error(m.text());}});
+ await page.goto(url,{waitUntil:'domcontentloaded',timeout:120000});
+ await page.waitForFunction(()=>document.documentElement.dataset.ready==='true',{},{timeout:140000});
+ const check=await page.evaluate(()=>window.reviewReceipt());
+ const candidates=await page.evaluate(()=>window.lotAudit());
+ const result={view,check,candidates,shots:[]};
+ const selection=keys==='sample'?candidates.filter(c=>c.chosen&&c.lot<=14&&(c.lot<10||c.lot%2===0)).map(c=>c.key):keys.split(',');
+ for(const key of selection){
+  const metrics=await page.evaluate(k=>window.reviewAt(k),key);
+  await page.screenshot({path:out+'/'+view+'-'+key+'.png',timeout:90000});result.shots.push(metrics);
+ }
+ if(errors.length)throw Error(errors.join('\n'));
+ await writeFile(out+'/'+view+'-receipt.json',JSON.stringify(result,null,2)+'\n');
+}finally{
+ let timer;await Promise.race([browser.close().catch(()=>{}),new Promise(r=>timer=setTimeout(r,6000))]);clearTimeout(timer);
+}

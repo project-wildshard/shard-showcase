@@ -1,81 +1,81 @@
 area_id,name,kind,target_x,target_y,target_z,facet,visibility,desktop_evidence,portrait_evidence,score,tier,status
-W0b-LOT-01,TINKER ROOK,shop,-64.5,1.7,-13.0,north,to verify,,,,5,unreviewed
-W0b-LOT-01,TINKER ROOK,shop,-64.5,1.7,-13.0,east,to verify,,,,5,unreviewed
-W0b-LOT-01,TINKER ROOK,shop,-64.5,1.7,-13.0,south,to verify,,,,5,unreviewed
-W0b-LOT-01,TINKER ROOK,shop,-64.5,1.7,-13.0,west,to verify,,,,5,unreviewed
+W0b-LOT-01,TINKER ROOK,shop,-64.5,1.7,-13.0,north,paired images captured; visual grade pending,west-town-breadth/street-walls-proof.json:lot-01-north desktop,west-town-breadth/street-walls-proof.json:lot-01-north portrait,,5,unreviewed
+W0b-LOT-01,TINKER ROOK,shop,-64.5,1.7,-13.0,east,sampled staged player-height view,west-town-breadth/street-walls-proof.json:lot-01-east desktop,west-town-breadth/street-walls-proof.json:lot-01-east portrait,3.0,5,"sampled, below tier"
+W0b-LOT-01,TINKER ROOK,shop,-64.5,1.7,-13.0,south,sampled staged player-height view,west-town-breadth/street-walls-proof.json:lot-01-south desktop,west-town-breadth/street-walls-proof.json:lot-01-south portrait,4.0,5,"sampled, below tier"
+W0b-LOT-01,TINKER ROOK,shop,-64.5,1.7,-13.0,west,paired images captured; visual grade pending,west-town-breadth/street-walls-proof.json:lot-01-west desktop,west-town-breadth/street-walls-proof.json:lot-01-west portrait,,5,unreviewed
 W0b-LOT-01,TINKER ROOK,shop,-64.5,1.7,-13.0,north-east,to verify,,,,5,unreviewed
 W0b-LOT-01,TINKER ROOK,shop,-64.5,1.7,-13.0,south-east,to verify,,,,5,unreviewed
 W0b-LOT-01,TINKER ROOK,shop,-64.5,1.7,-13.0,south-west,to verify,,,,5,unreviewed
 W0b-LOT-01,TINKER ROOK,shop,-64.5,1.7,-13.0,north-west,to verify,,,,5,unreviewed
-W0b-LOT-02,WEAPONS,shop,-64.5,1.7,13.0,north,to verify,,,,5,unreviewed
-W0b-LOT-02,WEAPONS,shop,-64.5,1.7,13.0,east,to verify,,,,5,unreviewed
-W0b-LOT-02,WEAPONS,shop,-64.5,1.7,13.0,south,to verify,,,,5,unreviewed
-W0b-LOT-02,WEAPONS,shop,-64.5,1.7,13.0,west,to verify,,,,5,unreviewed
+W0b-LOT-02,WEAPONS,shop,-64.5,1.7,13.0,north,sampled staged player-height view,west-town-breadth/street-walls-proof.json:lot-02-north desktop,west-town-breadth/street-walls-proof.json:lot-02-north portrait,3.5,5,"sampled, below tier"
+W0b-LOT-02,WEAPONS,shop,-64.5,1.7,13.0,east,paired images captured; visual grade pending,west-town-breadth/street-walls-proof.json:lot-02-east desktop,west-town-breadth/street-walls-proof.json:lot-02-east portrait,,5,unreviewed
+W0b-LOT-02,WEAPONS,shop,-64.5,1.7,13.0,south,paired images captured; visual grade pending,west-town-breadth/street-walls-proof.json:lot-02-south desktop,west-town-breadth/street-walls-proof.json:lot-02-south portrait,,5,unreviewed
+W0b-LOT-02,WEAPONS,shop,-64.5,1.7,13.0,west,paired images captured; visual grade pending,west-town-breadth/street-walls-proof.json:lot-02-west desktop,west-town-breadth/street-walls-proof.json:lot-02-west portrait,,5,unreviewed
 W0b-LOT-02,WEAPONS,shop,-64.5,1.7,13.0,north-east,to verify,,,,5,unreviewed
 W0b-LOT-02,WEAPONS,shop,-64.5,1.7,13.0,south-east,to verify,,,,5,unreviewed
 W0b-LOT-02,WEAPONS,shop,-64.5,1.7,13.0,south-west,to verify,,,,5,unreviewed
 W0b-LOT-02,WEAPONS,shop,-64.5,1.7,13.0,north-west,to verify,,,,5,unreviewed
 W0b-LOT-03,TO LET,tolet,-82.0,1.7,-12.0,north,to verify,,,,5,unreviewed
-W0b-LOT-03,TO LET,tolet,-82.0,1.7,-12.0,east,to verify,,,,5,unreviewed
-W0b-LOT-03,TO LET,tolet,-82.0,1.7,-12.0,south,to verify,,,,5,unreviewed
-W0b-LOT-03,TO LET,tolet,-82.0,1.7,-12.0,west,to verify,,,,5,unreviewed
+W0b-LOT-03,TO LET,tolet,-82.0,1.7,-12.0,east,paired images captured; visual grade pending,west-town-breadth/street-walls-proof.json:lot-03-east desktop,west-town-breadth/street-walls-proof.json:lot-03-east portrait,,5,unreviewed
+W0b-LOT-03,TO LET,tolet,-82.0,1.7,-12.0,south,sampled staged player-height view,west-town-breadth/street-walls-proof.json:lot-03-south desktop,west-town-breadth/street-walls-proof.json:lot-03-south portrait,3.5,5,"sampled, below tier"
+W0b-LOT-03,TO LET,tolet,-82.0,1.7,-12.0,west,paired images captured; visual grade pending,west-town-breadth/street-walls-proof.json:lot-03-west desktop,west-town-breadth/street-walls-proof.json:lot-03-west portrait,,5,unreviewed
 W0b-LOT-03,TO LET,tolet,-82.0,1.7,-12.0,north-east,to verify,,,,5,unreviewed
 W0b-LOT-03,TO LET,tolet,-82.0,1.7,-12.0,south-east,to verify,,,,5,unreviewed
 W0b-LOT-03,TO LET,tolet,-82.0,1.7,-12.0,south-west,to verify,,,,5,unreviewed
 W0b-LOT-03,TO LET,tolet,-82.0,1.7,-12.0,north-west,to verify,,,,5,unreviewed
-W0b-LOT-04,TO LET,tolet,-82.0,1.7,12.0,north,sampled staged player-height view,west-town-breadth/frontage-proof.json:shutters-closed desktop,west-town-breadth/frontage-proof.json:shutters-closed portrait,3.5,5,"sampled, below tier"
-W0b-LOT-04,TO LET,tolet,-82.0,1.7,12.0,east,to verify,,,,5,unreviewed
-W0b-LOT-04,TO LET,tolet,-82.0,1.7,12.0,south,to verify,,,,5,unreviewed
-W0b-LOT-04,TO LET,tolet,-82.0,1.7,12.0,west,to verify,,,,5,unreviewed
+W0b-LOT-04,TO LET,tolet,-82.0,1.7,12.0,north,sampled staged player-height view,west-town-breadth/street-walls-proof.json:lot-04-north desktop,west-town-breadth/street-walls-proof.json:lot-04-north portrait,3.5,5,"sampled, below tier"
+W0b-LOT-04,TO LET,tolet,-82.0,1.7,12.0,east,paired images captured; visual grade pending,west-town-breadth/street-walls-proof.json:lot-04-east desktop,west-town-breadth/street-walls-proof.json:lot-04-east portrait,,5,unreviewed
+W0b-LOT-04,TO LET,tolet,-82.0,1.7,12.0,south,paired images captured; visual grade pending,west-town-breadth/street-walls-proof.json:lot-04-south desktop,west-town-breadth/street-walls-proof.json:lot-04-south portrait,,5,unreviewed
+W0b-LOT-04,TO LET,tolet,-82.0,1.7,12.0,west,paired images captured; visual grade pending,west-town-breadth/street-walls-proof.json:lot-04-west desktop,west-town-breadth/street-walls-proof.json:lot-04-west portrait,,5,unreviewed
 W0b-LOT-04,TO LET,tolet,-82.0,1.7,12.0,north-east,to verify,,,,5,unreviewed
 W0b-LOT-04,TO LET,tolet,-82.0,1.7,12.0,south-east,to verify,,,,5,unreviewed
 W0b-LOT-04,TO LET,tolet,-82.0,1.7,12.0,south-west,to verify,,,,5,unreviewed
 W0b-LOT-04,TO LET,tolet,-82.0,1.7,12.0,north-west,to verify,,,,5,unreviewed
-W0b-LOT-05,TO LET,tolet,-112.0,1.7,12.0,north,to verify,,,,5,unreviewed
-W0b-LOT-05,TO LET,tolet,-112.0,1.7,12.0,east,to verify,,,,5,unreviewed
+W0b-LOT-05,TO LET,tolet,-112.0,1.7,12.0,north,sampled staged player-height view,west-town-breadth/street-walls-proof.json:lot-05-north desktop,west-town-breadth/street-walls-proof.json:lot-05-north portrait,3.5,5,"sampled, below tier"
+W0b-LOT-05,TO LET,tolet,-112.0,1.7,12.0,east,paired images captured; visual grade pending,west-town-breadth/street-walls-proof.json:lot-05-east desktop,west-town-breadth/street-walls-proof.json:lot-05-east portrait,,5,unreviewed
 W0b-LOT-05,TO LET,tolet,-112.0,1.7,12.0,south,to verify,,,,5,unreviewed
-W0b-LOT-05,TO LET,tolet,-112.0,1.7,12.0,west,to verify,,,,5,unreviewed
+W0b-LOT-05,TO LET,tolet,-112.0,1.7,12.0,west,paired images captured; visual grade pending,west-town-breadth/street-walls-proof.json:lot-05-west desktop,west-town-breadth/street-walls-proof.json:lot-05-west portrait,,5,unreviewed
 W0b-LOT-05,TO LET,tolet,-112.0,1.7,12.0,north-east,to verify,,,,5,unreviewed
 W0b-LOT-05,TO LET,tolet,-112.0,1.7,12.0,south-east,to verify,,,,5,unreviewed
 W0b-LOT-05,TO LET,tolet,-112.0,1.7,12.0,south-west,to verify,,,,5,unreviewed
 W0b-LOT-05,TO LET,tolet,-112.0,1.7,12.0,north-west,to verify,,,,5,unreviewed
-W0b-LOT-06,ZIP HOUSE,zip,-115.0,1.7,-16.5,north,to verify,,,,5,unreviewed
-W0b-LOT-06,ZIP HOUSE,zip,-115.0,1.7,-16.5,east,to verify,,,,5,unreviewed
-W0b-LOT-06,ZIP HOUSE,zip,-115.0,1.7,-16.5,south,to verify,,,,5,unreviewed
-W0b-LOT-06,ZIP HOUSE,zip,-115.0,1.7,-16.5,west,to verify,,,,5,unreviewed
+W0b-LOT-06,ZIP HOUSE,zip,-115.0,1.7,-16.5,north,paired images captured; visual grade pending,west-town-breadth/street-walls-proof.json:lot-06-north desktop,west-town-breadth/street-walls-proof.json:lot-06-north portrait,,5,unreviewed
+W0b-LOT-06,ZIP HOUSE,zip,-115.0,1.7,-16.5,east,paired images captured; visual grade pending,west-town-breadth/street-walls-proof.json:lot-06-east desktop,west-town-breadth/street-walls-proof.json:lot-06-east portrait,,5,unreviewed
+W0b-LOT-06,ZIP HOUSE,zip,-115.0,1.7,-16.5,south,paired images captured; visual grade pending,west-town-breadth/street-walls-proof.json:lot-06-south desktop,west-town-breadth/street-walls-proof.json:lot-06-south portrait,,5,unreviewed
+W0b-LOT-06,ZIP HOUSE,zip,-115.0,1.7,-16.5,west,paired images captured; visual grade pending,west-town-breadth/street-walls-proof.json:lot-06-west desktop,west-town-breadth/street-walls-proof.json:lot-06-west portrait,,5,unreviewed
 W0b-LOT-06,ZIP HOUSE,zip,-115.0,1.7,-16.5,north-east,to verify,,,,5,unreviewed
 W0b-LOT-06,ZIP HOUSE,zip,-115.0,1.7,-16.5,south-east,to verify,,,,5,unreviewed
 W0b-LOT-06,ZIP HOUSE,zip,-115.0,1.7,-16.5,south-west,to verify,,,,5,unreviewed
 W0b-LOT-06,ZIP HOUSE,zip,-115.0,1.7,-16.5,north-west,to verify,,,,5,unreviewed
 W0b-LOT-06,ZIP HOUSE,zip,-124.6,16.15,-18.13,roof arrival,sampled staged midair view,west-town-breadth/envelope-proof.json:zip-arrival desktop,west-town-breadth/envelope-proof.json:zip-arrival portrait,4.0,5,"sampled, below tier"
 W0b-LOT-06,ZIP HOUSE,zip,-111.8,13.7,-13.4,landed roof outlook,sampled staged roof eye-height,west-town-breadth/envelope-proof.json:zip-landed desktop,west-town-breadth/envelope-proof.json:zip-landed portrait,4.5,5,"sampled, below tier"
-W0b-LOT-07,STABLE,stable,-19.0,1.7,-47.0,north,to verify,,,,5,unreviewed
+W0b-LOT-07,STABLE,stable,-19.0,1.7,-47.0,north,paired images captured; visual grade pending,west-town-breadth/street-walls-proof.json:lot-07-north desktop,west-town-breadth/street-walls-proof.json:lot-07-north portrait,,5,unreviewed
 W0b-LOT-07,STABLE,stable,-19.0,1.7,-47.0,east,to verify,,,,5,unreviewed
-W0b-LOT-07,STABLE,stable,-19.0,1.7,-47.0,south,to verify,,,,5,unreviewed
-W0b-LOT-07,STABLE,stable,-19.0,1.7,-47.0,west,to verify,,,,5,unreviewed
+W0b-LOT-07,STABLE,stable,-19.0,1.7,-47.0,south,paired images captured; visual grade pending,west-town-breadth/street-walls-proof.json:lot-07-south desktop,west-town-breadth/street-walls-proof.json:lot-07-south portrait,,5,unreviewed
+W0b-LOT-07,STABLE,stable,-19.0,1.7,-47.0,west,paired images captured; visual grade pending,west-town-breadth/street-walls-proof.json:lot-07-west desktop,west-town-breadth/street-walls-proof.json:lot-07-west portrait,,5,unreviewed
 W0b-LOT-07,STABLE,stable,-19.0,1.7,-47.0,north-east,to verify,,,,5,unreviewed
 W0b-LOT-07,STABLE,stable,-19.0,1.7,-47.0,south-east,to verify,,,,5,unreviewed
 W0b-LOT-07,STABLE,stable,-19.0,1.7,-47.0,south-west,to verify,,,,5,unreviewed
 W0b-LOT-07,STABLE,stable,-19.0,1.7,-47.0,north-west,to verify,,,,5,unreviewed
 W0b-LOT-08,gatehouse 08,gatehouse,-12.5,1.7,-12.5,north,to verify,,,,5,unreviewed
 W0b-LOT-08,gatehouse 08,gatehouse,-12.5,1.7,-12.5,east,to verify,,,,5,unreviewed
-W0b-LOT-08,gatehouse 08,gatehouse,-12.5,1.7,-12.5,south,to verify,,,,5,unreviewed
-W0b-LOT-08,gatehouse 08,gatehouse,-12.5,1.7,-12.5,west,to verify,,,,5,unreviewed
+W0b-LOT-08,gatehouse 08,gatehouse,-12.5,1.7,-12.5,south,paired images captured; visual grade pending,west-town-breadth/street-walls-proof.json:lot-08-south desktop,west-town-breadth/street-walls-proof.json:lot-08-south portrait,,5,unreviewed
+W0b-LOT-08,gatehouse 08,gatehouse,-12.5,1.7,-12.5,west,sampled staged player-height view,west-town-breadth/street-walls-proof.json:lot-08-west desktop,west-town-breadth/street-walls-proof.json:lot-08-west portrait,3.5,5,"sampled, below tier"
 W0b-LOT-08,gatehouse 08,gatehouse,-12.5,1.7,-12.5,north-east,to verify,,,,5,unreviewed
 W0b-LOT-08,gatehouse 08,gatehouse,-12.5,1.7,-12.5,south-east,to verify,,,,5,unreviewed
 W0b-LOT-08,gatehouse 08,gatehouse,-12.5,1.7,-12.5,south-west,to verify,,,,5,unreviewed
 W0b-LOT-08,gatehouse 08,gatehouse,-12.5,1.7,-12.5,north-west,to verify,,,,5,unreviewed
-W0b-LOT-09,gatehouse 09,gatehouse,-12.5,1.7,12.5,north,to verify,,,,5,unreviewed
+W0b-LOT-09,gatehouse 09,gatehouse,-12.5,1.7,12.5,north,paired images captured; visual grade pending,west-town-breadth/street-walls-proof.json:lot-09-north desktop,west-town-breadth/street-walls-proof.json:lot-09-north portrait,,5,unreviewed
 W0b-LOT-09,gatehouse 09,gatehouse,-12.5,1.7,12.5,east,to verify,,,,5,unreviewed
-W0b-LOT-09,gatehouse 09,gatehouse,-12.5,1.7,12.5,south,to verify,,,,5,unreviewed
-W0b-LOT-09,gatehouse 09,gatehouse,-12.5,1.7,12.5,west,to verify,,,,5,unreviewed
+W0b-LOT-09,gatehouse 09,gatehouse,-12.5,1.7,12.5,south,paired images captured; visual grade pending,west-town-breadth/street-walls-proof.json:lot-09-south desktop,west-town-breadth/street-walls-proof.json:lot-09-south portrait,,5,unreviewed
+W0b-LOT-09,gatehouse 09,gatehouse,-12.5,1.7,12.5,west,paired images captured; visual grade pending,west-town-breadth/street-walls-proof.json:lot-09-west desktop,west-town-breadth/street-walls-proof.json:lot-09-west portrait,,5,unreviewed
 W0b-LOT-09,gatehouse 09,gatehouse,-12.5,1.7,12.5,north-east,to verify,,,,5,unreviewed
 W0b-LOT-09,gatehouse 09,gatehouse,-12.5,1.7,12.5,south-east,to verify,,,,5,unreviewed
 W0b-LOT-09,gatehouse 09,gatehouse,-12.5,1.7,12.5,south-west,to verify,,,,5,unreviewed
 W0b-LOT-09,gatehouse 09,gatehouse,-12.5,1.7,12.5,north-west,to verify,,,,5,unreviewed
 W0b-LOT-10,house 10,house,-122.5,1.7,-53.75,north,to verify,,,,5,unreviewed
 W0b-LOT-10,house 10,house,-122.5,1.7,-53.75,east,to verify,,,,5,unreviewed
-W0b-LOT-10,house 10,house,-122.5,1.7,-53.75,south,to verify,,,,5,unreviewed
+W0b-LOT-10,house 10,house,-122.5,1.7,-53.75,south,portrait crop too tight; reposition camera,west-town-breadth/street-walls-proof.json:lot-10-south desktop,west-town-breadth/street-walls-proof.json:lot-10-south portrait,,5,unreviewed
 W0b-LOT-10,house 10,house,-122.5,1.7,-53.75,west,to verify,,,,5,unreviewed
 W0b-LOT-10,house 10,house,-122.5,1.7,-53.75,north-east,to verify,,,,5,unreviewed
 W0b-LOT-10,house 10,house,-122.5,1.7,-53.75,south-east,to verify,,,,5,unreviewed
@@ -90,8 +90,8 @@ W0b-LOT-11,house 11,house,-112.0,1.7,-53.25,south-east,to verify,,,,5,unreviewed
 W0b-LOT-11,house 11,house,-112.0,1.7,-53.25,south-west,to verify,,,,5,unreviewed
 W0b-LOT-11,house 11,house,-112.0,1.7,-53.25,north-west,to verify,,,,5,unreviewed
 W0b-LOT-12,house 12,house,-102.5,1.7,-53.75,north,to verify,,,,5,unreviewed
-W0b-LOT-12,house 12,house,-102.5,1.7,-53.75,east,to verify,,,,5,unreviewed
-W0b-LOT-12,house 12,house,-102.5,1.7,-53.75,south,to verify,,,,5,unreviewed
+W0b-LOT-12,house 12,house,-102.5,1.7,-53.75,east,paired images captured; visual grade pending,west-town-breadth/street-walls-proof.json:lot-12-east desktop,west-town-breadth/street-walls-proof.json:lot-12-east portrait,,5,unreviewed
+W0b-LOT-12,house 12,house,-102.5,1.7,-53.75,south,portrait crop too tight; reposition camera,west-town-breadth/street-walls-proof.json:lot-12-south desktop,west-town-breadth/street-walls-proof.json:lot-12-south portrait,,5,unreviewed
 W0b-LOT-12,house 12,house,-102.5,1.7,-53.75,west,to verify,,,,5,unreviewed
 W0b-LOT-12,house 12,house,-102.5,1.7,-53.75,north-east,to verify,,,,5,unreviewed
 W0b-LOT-12,house 12,house,-102.5,1.7,-53.75,south-east,to verify,,,,5,unreviewed
@@ -105,9 +105,9 @@ W0b-LOT-13,house 13,house,-119.5,1.7,-40.75,north-east,to verify,,,,5,unreviewed
 W0b-LOT-13,house 13,house,-119.5,1.7,-40.75,south-east,to verify,,,,5,unreviewed
 W0b-LOT-13,house 13,house,-119.5,1.7,-40.75,south-west,to verify,,,,5,unreviewed
 W0b-LOT-13,house 13,house,-119.5,1.7,-40.75,north-west,to verify,,,,5,unreviewed
-W0b-LOT-14,house 14,house,-105.5,1.7,-40.75,north,to verify,,,,5,unreviewed
-W0b-LOT-14,house 14,house,-105.5,1.7,-40.75,east,to verify,,,,5,unreviewed
-W0b-LOT-14,house 14,house,-105.5,1.7,-40.75,south,to verify,,,,5,unreviewed
+W0b-LOT-14,house 14,house,-105.5,1.7,-40.75,north,paired images captured; visual grade pending,west-town-breadth/street-walls-proof.json:lot-14-north desktop,west-town-breadth/street-walls-proof.json:lot-14-north portrait,,5,unreviewed
+W0b-LOT-14,house 14,house,-105.5,1.7,-40.75,east,paired images captured; visual grade pending,west-town-breadth/street-walls-proof.json:lot-14-east desktop,west-town-breadth/street-walls-proof.json:lot-14-east portrait,,5,unreviewed
+W0b-LOT-14,house 14,house,-105.5,1.7,-40.75,south,paired images captured; visual grade pending,west-town-breadth/street-walls-proof.json:lot-14-south desktop,west-town-breadth/street-walls-proof.json:lot-14-south portrait,,5,unreviewed
 W0b-LOT-14,house 14,house,-105.5,1.7,-40.75,west,to verify,,,,5,unreviewed
 W0b-LOT-14,house 14,house,-105.5,1.7,-40.75,north-east,to verify,,,,5,unreviewed
 W0b-LOT-14,house 14,house,-105.5,1.7,-40.75,south-east,to verify,,,,5,unreviewed
