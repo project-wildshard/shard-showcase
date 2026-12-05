@@ -260,3 +260,17 @@ the existing collision and route, exterior washstand, flow, and left forge.
 Omit `forgeside` for the exact K23 control. Run
 `node demos/rook-washstand-hero/service-arcade-test.mjs` in the preview root
 with Three.js linked to check the arch depth, jamb occlusion and bounds.
+
+### K25: shared forge and repair room
+
+Add `&shopLink=passage` to the fully enabled K24 arcade and lane study. Both
+interior wall liners now share one 1.70 m wide opening beneath a timber head,
+with the stone piers, outer arches and street barriers intact. A low stone
+sill connects the room floors. A small warm bounce near the passage reads
+as light from the adjacent forge. The service bench holds a hand-shaped
+copper wash pan on a repair stake, a separate peened patch and repair tools.
+The existing forge and bellows animation are preserved.
+
+The connection is visual only and adds no navigable interior. Omit
+`shopLink` for K24. `node demos/rook-washstand-hero/shop-link-test.mjs`
+checks the clear opening, intact piers and shared bellows motion data.

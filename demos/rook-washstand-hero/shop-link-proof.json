@@ -1,0 +1,85 @@
+{
+  "parent": "22df90d7acdc9750be49df3c185690770d34e983",
+  "scope": "Connected visual service bays; no navigation change or catalogue promotion",
+  "geometry": {
+    "sharedPassage": {
+      "near": -1.18,
+      "far": -2.88,
+      "head": 2.055,
+      "sill": 0.132
+    },
+    "sightRays": 20,
+    "solidControlRays": 4,
+    "workpiece": "hand-repaired wash pan"
+  },
+  "layouts": {
+    "desktop": {
+      "routeM": 18.07276245958135,
+      "cameraY": 1.66,
+      "collision": {
+        "tested": 847,
+        "miss": 0,
+        "min": -0.056999996304512246,
+        "max": 1.4603143139169106e-09,
+        "objectOverlap": 0
+      },
+      "poseCount": 29,
+      "leftBayMaxXShrinkM": 0.006000041961669922,
+      "drawDeltaRange": [
+        0,
+        2
+      ],
+      "triangleDeltaRange": [
+        -1512,
+        220
+      ],
+      "peakDraws": {
+        "t": 0,
+        "draws": 640,
+        "triangles": 847648
+      },
+      "peakTriangles": {
+        "t": 0,
+        "draws": 640,
+        "triangles": 847648
+      }
+    },
+    "portrait": {
+      "routeM": 18.07276245958135,
+      "cameraY": 1.66,
+      "collision": {
+        "tested": 847,
+        "miss": 0,
+        "min": -0.056999996304512246,
+        "max": 1.4603143139169106e-09,
+        "objectOverlap": 0
+      },
+      "poseCount": 29,
+      "leftBayMaxXShrinkM": 0.006000041961669922,
+      "drawDeltaRange": [
+        0,
+        2
+      ],
+      "triangleDeltaRange": [
+        -1404,
+        220
+      ],
+      "peakDraws": {
+        "t": 0,
+        "draws": 536,
+        "triangles": 803101
+      },
+      "peakTriangles": {
+        "t": 0,
+        "draws": 536,
+        "triangles": 803101
+      }
+    }
+  },
+  "disabledExactSHA256": {
+    "approach": "5c39e1b46a4fedaaf8b10ea9dbd6cef5019a37f0f6bc144d32f0f486e159c8bb",
+    "basin": "91fc8bcd72e115fab941d110315c38f9b2cedafe6cc1a14ce1997eae1cef1e23",
+    "departure": "0f274b3c9803d101b88de2231d38fafe38bbe8a159660c1cd05c850d2135ed75",
+    "detail": "f1462a2750d2378ad2ec75bab0a0a8e81afb5a7c79c00c9baff5cca55be48de7"
+  }
+}

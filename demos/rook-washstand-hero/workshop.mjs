@@ -1,4 +1,5 @@
 import * as T from 'three';
+import {linkedWallBands,shopLink} from './shop-link.mjs';
 import {pumpAtHearth} from './bellows.mjs';
 import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js';
 
@@ -119,7 +120,7 @@ function groups(){
   }
  };
 }
-export function buildWorkshop(withBellows=false,openRoom=false){
+export function buildWorkshop(withBellows=false,openRoom=false,linked=false){
  const q=groups();
  let workingDepth=false;
  const add=(g,m,k)=>{
@@ -138,9 +139,19 @@ export function buildWorkshop(withBellows=false,openRoom=false){
    // workroom and end masonry. The visible route outside stays the same.
    b(ash,0,1.32,-3.321,2.22,2.53,.16,18,.008);
    for(const x of [-1.063,1.063]){
-     b(plaster,x,1.36,-1.64,.105,2.50,3.28,14+x);
-     b(stone,x, .348,-1.63,.135,.58,3.26,31+x);
-     for(const z of [-.42,-1.48,-2.58]){
+     if(linked&&x>0){
+       for(const [a,c,lo,hi] of linkedWallBands(0,-3.28,.11,2.61))
+         b(plaster,x,(lo+hi)/2,(a+c)/2,.105,hi-lo,c-a,14+x);
+       for(const [a,c,lo,hi] of linkedWallBands(0,-3.26,.058,.638))
+         b(stone,x,(lo+hi)/2,(a+c)/2,.135,hi-lo,c-a,31+x,.006);
+       const {near,far,head}=shopLink;
+       b(wood,x-.039,head+.048,(near+far)/2,.198,.094,near-far,59,.012);
+       for(const z of [near+.036,far-.036])b(wood,x-.033,1.08,z,.138,1.95,.101,83,.014);
+     }else{
+       b(plaster,x,1.36,-1.64,.105,2.50,3.28,14+x);
+       b(stone,x, .348,-1.63,.135,.58,3.26,31+x);
+     }
+     for(const z of linked&&x>0?[-.42,-3.035]:[-.42,-1.48,-2.58]){
        b(wood,x-(x>0?.102:-.102),1.319,z,.129,2.49,.147,59+z,.016);
      }
      b(wood,x-(x>0?.08:-.08),2.492,-1.585,.11,.13,3.26,20+x);

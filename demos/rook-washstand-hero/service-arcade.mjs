@@ -1,10 +1,12 @@
 import * as T from 'three';
+import {linkedWallBands,shopLink} from './shop-link.mjs';
 import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js';
 
 // Local Rook building coordinates. This is an interior visual cut, not a door
 // into the navigation mesh. The original wash recess and forge stay to its left.
 export const serviceOpening={left:1.10,right:3.36,bottom:.075,top:2.65,back:-3.54};
 const C=2.23, span=.884, rise=.647, spring=1.64;
+const copper=finish('Worked copper','#a87447',.68,.61), strap=finish('Scraped brass','#9b8056',.62,.49);
 const rand=i=>{const x=Math.sin(i*377.41+.182)*61737.99;return x-Math.floor(x)};
 const noise=`
 float arHash(vec3 x){x=fract(x*.1031);x+=dot(x,x.yzx+33.33);return fract((x.x+x.y)*x.z);}
@@ -44,7 +46,7 @@ function block(w,h,d,x,y,z,e){
  const s=new T.Shape(pts.map(([i,j])=>new T.Vector2(i,j)));
  return new T.ExtrudeGeometry(s,{depth:d,bevelEnabled:true,bevelThickness:q*.45,bevelSize:q*.36,bevelSegments:1,steps:1}).translate(x,y,z-d/2);
 }
-export function buildServiceArcade(){
+export function buildServiceArcade(linked=false){
  const g=new T.Group(),mats=new Map(),{left,right,bottom,top,back}=serviceOpening;
  g.name='Rook stone service arcade';
  const add=(geo,m,k=5,variation=.1)=>{
@@ -77,9 +79,17 @@ export function buildServiceArcade(){
    }
  }
  for(const x of [left+.029,right-.029]){
-   b(ash,x,1.38,-1.70,.104,2.57,3.57,73+x);
+   const openingSide=linked&&x<2;
+   if(openingSide){
+     for(const [a,z,lo,hi] of linkedWallBands(.085,-3.485,.095,2.665))
+       b(ash,x,(hi+lo)/2,(a+z)/2,.104,hi-lo,z-a,73+x,.006);
+     const {near,far,sill}=shopLink;
+     b(lime,1.08,sill-.028,(near+far)/2,.183,.046,near-far-.016,48,.012);
+   }else b(ash,x,1.38,-1.70,.104,2.57,3.57,73+x);
    b(lime,x,1.30,-.57,.14,2.36,.51,34+x);
    for(let row=0;row<4;row++)for(let j=0;j<6;j++){
+     const z0=-.35-j*.51;
+     if(openingSide&&z0-.249<shopLink.near&&z0+.249>shopLink.far)continue;
      const k=(x>2?200:500)+row*8+j;
      b(lime,x, .275+row*.274,-.35-j*.51,.133,.25,.478,k,.027);
    }
@@ -138,6 +148,28 @@ export function buildServiceArcade(){
  b(iron,2.56,1.114,-2.465,.038,.069,.111,113,.010);
  add(new T.CylinderGeometry(.011,.011,.142,12).rotateZ(Math.PI/2).translate(2.507,1.09,-2.465),iron,99);
  for(let j=0;j<5;j++)b(oak,1.71+j*.052,.984,-2.55+j*.04,.67-.033*j,.035,.041,129+j,.007);
+ if(linked){
+   // A dented wash pan is held against a low wooden repair stake. The bright
+   // exposed edge and patch are separate geometry, not emissive decoration.
+   const p=[[0,.018],[.091,.016],[.175,.028],[.237,.065],[.268,.143],[.274,.176],
+     [.269,.184],[.256,.179],[.253,.148],[.224,.079],[.162,.046],[.083,.033],[0,.031]];
+   const g=new T.LatheGeometry(p.map(([x,y])=>new T.Vector2(x,y)),40);
+   const v=g.attributes.position;
+   for(let i=0;i<v.count;i++){
+     const x=v.getX(i),y=v.getY(i),z=v.getZ(i),a=Math.atan2(x,z);
+     const dent=1-.077*Math.pow(Math.max(0,Math.cos(a+.83)),11)*T.MathUtils.smoothstep(y,.035,.16);
+     v.setXYZ(i,x*dent,y+(.005*Math.sin(a*3)+.004*Math.cos(a*7))*T.MathUtils.smoothstep(y,.045,.17),z*dent);
+   }
+   g.computeVertexNormals();g.rotateX(.16).rotateZ(-.08).translate(2.167,1.075,-2.62);
+   add(g,copper,341,.21);
+   // Thin peened patch beside the bowl, with a small row of partially set pins.
+   b(strap,2.51,1.025,-2.77,.164,.009,.111,88,.018);
+   for(let k=0;k<4;k++)
+     add(new T.CylinderGeometry(.012,.015,.014,8).translate(2.456+.036*k,1.039,-2.773),copper,k,.18);
+   b(oak,2.155,1.038,-2.605,.39,.088,.25,90,.024);
+   add(new T.CylinderGeometry(.015,.018,.265,12).rotateZ(1.18).rotateY(.30).translate(1.86,1.047,-2.73),oak,78,.31);
+   b(iron,1.773,1.044,-2.686,.056,.049,.14,76,.012);
+ }
  for(const [m,geos] of mats){
    const merged=mergeGeometries(geos),mesh=new T.Mesh(merged,m);
    mesh.name=m.name;
@@ -145,6 +177,13 @@ export function buildServiceArcade(){
    mesh.receiveShadow=true;mesh.castShadow=[lime,oak].includes(m);
    g.add(mesh);
  }
- g.userData.arcade={opening:serviceOpening,columns:2,archStones:13,flagstones:28,roomDepth:3.54,visualOnly:true};
+ if(linked){
+   // Soft indirect spill across the open pier, not another visible lamp.
+   const spill=new T.PointLight('#eeb584',.85,2.3,2);
+   spill.name='Borrowed hearth bounce';
+   spill.position.set(1.31,1.37,-2.07);
+   g.add(spill);
+ }
+ g.userData.arcade={opening:serviceOpening,columns:2,archStones:13,flagstones:28,roomDepth:3.54,visualOnly:true,...(linked?{sharedPassage:shopLink,workpiece:"hand-repaired wash pan"}:{})};
  return g;
 }

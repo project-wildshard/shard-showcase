@@ -197,6 +197,9 @@ arcade("  if(openRoom&&Math.abs(-7.188+j*.62)<1.25)continue;",
 arcade("  if(stores&&x===storesOpening.x)continue;",
        "  if(stores&&x===storesOpening.x)continue;\n  if(service&&x===2.2)continue;")
 arcade(" const upperFrame=rook", " if(service)g.add(buildServiceArcade());\n const upperFrame=rook")
+arcade(" const east=(m,y0", " const linked=service&&new URLSearchParams(location.search).get('shopLink')==='passage';\n const east=(m,y0")
+arcade("buildWorkshop(new URLSearchParams(location.search).get('bellows')==='motion',openRoom)", "buildWorkshop(new URLSearchParams(location.search).get('bellows')==='motion',openRoom,linked)")
+arcade("if(service)g.add(buildServiceArcade());","if(service)g.add(buildServiceArcade(linked));")
 (p/'baseline.generated.mjs').write_text(ctx)
 s=(p/'../rook-after-rain/study.generated.mjs').read_text()
 def patch(a,b):
