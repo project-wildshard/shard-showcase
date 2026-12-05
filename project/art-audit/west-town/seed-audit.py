@@ -26,7 +26,7 @@ for s in [
  ]:
  areas.append({'id':'W0b-'+s[0],'name':s[1],'kind':'district','xyz':s[2],'facets':s[3]})
 with (args.output/'west-town-coverage.csv').open('x',newline='') as f:
- w=csv.writer(f);w.writerow(['area_id','name','kind','target_x','target_y','target_z','facet','visibility','desktop_evidence','portrait_evidence','score','tier','status'])
+ w=csv.writer(f,lineterminator="\n");w.writerow(['area_id','name','kind','target_x','target_y','target_z','facet','visibility','desktop_evidence','portrait_evidence','score','tier','status'])
  for area in areas:
   for facet in area['facets']:
    w.writerow([area['id'],area['name'],area['kind'],*area['xyz'],facet,'to verify','','','','5','unreviewed'])

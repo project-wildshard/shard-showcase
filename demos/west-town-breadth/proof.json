@@ -1,0 +1,458 @@
+{
+  "baseLoadSHA256": "75a7b7de3b847d7913a930ad6b69fe8eaf83eefebe0f79ef8806677e110b0cb2",
+  "baselineSemantic": [
+    "b492323858d35c975e9cf6c283401bda2028a085bf84b4729d387a7d8864122f",
+    3025
+  ],
+  "layouts": {
+    "desktop": {
+      "maxAddedDraws": 1,
+      "maxAddedTriangles": 2124,
+      "cameraKeysMatch": true,
+      "poses": [
+        {
+          "id": "range-approach",
+          "axis": "z",
+          "center": -36,
+          "span": [
+            41.5,
+            70.5
+          ],
+          "width": 5.5,
+          "baseY": [
+            0.012000000104308017,
+            0.07000000029802333
+          ],
+          "gaps": 0
+        },
+        {
+          "id": "movers-approach",
+          "axis": "z",
+          "center": -95,
+          "span": [
+            -71,
+            -44
+          ],
+          "width": 4.85,
+          "baseY": [
+            0.012000000104308128,
+            0.09000000357627869
+          ],
+          "gaps": 0
+        },
+        {
+          "id": "west-approach",
+          "axis": "x",
+          "center": 0,
+          "span": [
+            -135.5,
+            -104
+          ],
+          "width": 6.15,
+          "baseY": [
+            0.0560000017285347,
+            0.0560000017285347
+          ],
+          "gaps": 0
+        },
+        {
+          "id": "north-alley-west",
+          "axis": "x",
+          "center": -34,
+          "span": [
+            -124,
+            -99.2
+          ],
+          "width": 2.85,
+          "baseY": [
+            0.07000000029802311,
+            0.07000000029802322
+          ],
+          "gaps": 0
+        },
+        {
+          "id": "north-alley-east",
+          "axis": "x",
+          "center": -34,
+          "span": [
+            -90.8,
+            -44
+          ],
+          "width": 2.85,
+          "baseY": [
+            0.07000000029802311,
+            0.07000000029802333
+          ],
+          "gaps": 0
+        },
+        {
+          "id": "south-alley-west",
+          "axis": "x",
+          "center": 34,
+          "span": [
+            -124,
+            -99.2
+          ],
+          "width": 2.85,
+          "baseY": [
+            0.07199999690055836,
+            0.07199999690055847
+          ],
+          "gaps": 0
+        },
+        {
+          "id": "south-alley-east",
+          "axis": "x",
+          "center": 34,
+          "span": [
+            -90.8,
+            -44
+          ],
+          "width": 2.85,
+          "baseY": [
+            0.07199999690055836,
+            0.07199999690055858
+          ],
+          "gaps": 0
+        }
+      ],
+      "samples": 693,
+      "gaps": 0,
+      "tintedMeshParts": {
+        "changed": 78,
+        "clones": 6
+      },
+      "streetMaterials": {
+        "applied": 182,
+        "clones": 52,
+        "nodeCount": 162
+      },
+      "vergePatches": [
+        {
+          "gate": "west",
+          "ground": [
+            -134.1,
+            0.0560000017285347,
+            -5
+          ],
+          "radius": 1.03,
+          "blades": 118,
+          "offsetFromCenter": 5
+        },
+        {
+          "gate": "west",
+          "ground": [
+            -135.6,
+            0.0560000017285347,
+            5.2
+          ],
+          "radius": 0.92,
+          "blades": 118,
+          "offsetFromCenter": 5.2
+        },
+        {
+          "gate": "west",
+          "ground": [
+            -138,
+            0,
+            -6.3
+          ],
+          "radius": 1.2,
+          "blades": 118,
+          "offsetFromCenter": 6.3
+        },
+        {
+          "gate": "movers",
+          "ground": [
+            -99.75,
+            0,
+            -66.3
+          ],
+          "radius": 1.21,
+          "blades": 118,
+          "offsetFromCenter": 4.75
+        },
+        {
+          "gate": "movers",
+          "ground": [
+            -90.1,
+            0,
+            -69.8
+          ],
+          "radius": 1.15,
+          "blades": 118,
+          "offsetFromCenter": 4.9
+        },
+        {
+          "gate": "movers",
+          "ground": [
+            -101,
+            0,
+            -70.8
+          ],
+          "radius": 1.01,
+          "blades": 118,
+          "offsetFromCenter": 6
+        },
+        {
+          "gate": "range",
+          "ground": [
+            -40.75,
+            0,
+            63.8
+          ],
+          "radius": 1.31,
+          "blades": 118,
+          "offsetFromCenter": 4.75
+        },
+        {
+          "gate": "range",
+          "ground": [
+            -31.25,
+            0,
+            65.8
+          ],
+          "radius": 1.14,
+          "blades": 118,
+          "offsetFromCenter": 4.75
+        },
+        {
+          "gate": "range",
+          "ground": [
+            -32.1,
+            0.027499999850988388,
+            69.38
+          ],
+          "radius": 0.8,
+          "blades": 118,
+          "offsetFromCenter": 3.9
+        }
+      ]
+    },
+    "portrait": {
+      "maxAddedDraws": 1,
+      "maxAddedTriangles": 2124,
+      "cameraKeysMatch": true,
+      "poses": [
+        {
+          "id": "range-approach",
+          "axis": "z",
+          "center": -36,
+          "span": [
+            41.5,
+            70.5
+          ],
+          "width": 5.5,
+          "baseY": [
+            0.012000000104308017,
+            0.07000000029802333
+          ],
+          "gaps": 0
+        },
+        {
+          "id": "movers-approach",
+          "axis": "z",
+          "center": -95,
+          "span": [
+            -71,
+            -44
+          ],
+          "width": 4.85,
+          "baseY": [
+            0.012000000104308128,
+            0.09000000357627869
+          ],
+          "gaps": 0
+        },
+        {
+          "id": "west-approach",
+          "axis": "x",
+          "center": 0,
+          "span": [
+            -135.5,
+            -104
+          ],
+          "width": 6.15,
+          "baseY": [
+            0.0560000017285347,
+            0.0560000017285347
+          ],
+          "gaps": 0
+        },
+        {
+          "id": "north-alley-west",
+          "axis": "x",
+          "center": -34,
+          "span": [
+            -124,
+            -99.2
+          ],
+          "width": 2.85,
+          "baseY": [
+            0.07000000029802311,
+            0.07000000029802322
+          ],
+          "gaps": 0
+        },
+        {
+          "id": "north-alley-east",
+          "axis": "x",
+          "center": -34,
+          "span": [
+            -90.8,
+            -44
+          ],
+          "width": 2.85,
+          "baseY": [
+            0.07000000029802311,
+            0.07000000029802333
+          ],
+          "gaps": 0
+        },
+        {
+          "id": "south-alley-west",
+          "axis": "x",
+          "center": 34,
+          "span": [
+            -124,
+            -99.2
+          ],
+          "width": 2.85,
+          "baseY": [
+            0.07199999690055836,
+            0.07199999690055847
+          ],
+          "gaps": 0
+        },
+        {
+          "id": "south-alley-east",
+          "axis": "x",
+          "center": 34,
+          "span": [
+            -90.8,
+            -44
+          ],
+          "width": 2.85,
+          "baseY": [
+            0.07199999690055836,
+            0.07199999690055858
+          ],
+          "gaps": 0
+        }
+      ],
+      "samples": 693,
+      "gaps": 0,
+      "tintedMeshParts": {
+        "changed": 78,
+        "clones": 6
+      },
+      "streetMaterials": {
+        "applied": 182,
+        "clones": 52,
+        "nodeCount": 162
+      },
+      "vergePatches": [
+        {
+          "gate": "west",
+          "ground": [
+            -134.1,
+            0.0560000017285347,
+            -5
+          ],
+          "radius": 1.03,
+          "blades": 118,
+          "offsetFromCenter": 5
+        },
+        {
+          "gate": "west",
+          "ground": [
+            -135.6,
+            0.0560000017285347,
+            5.2
+          ],
+          "radius": 0.92,
+          "blades": 118,
+          "offsetFromCenter": 5.2
+        },
+        {
+          "gate": "west",
+          "ground": [
+            -138,
+            0,
+            -6.3
+          ],
+          "radius": 1.2,
+          "blades": 118,
+          "offsetFromCenter": 6.3
+        },
+        {
+          "gate": "movers",
+          "ground": [
+            -99.75,
+            0,
+            -66.3
+          ],
+          "radius": 1.21,
+          "blades": 118,
+          "offsetFromCenter": 4.75
+        },
+        {
+          "gate": "movers",
+          "ground": [
+            -90.1,
+            0,
+            -69.8
+          ],
+          "radius": 1.15,
+          "blades": 118,
+          "offsetFromCenter": 4.9
+        },
+        {
+          "gate": "movers",
+          "ground": [
+            -101,
+            0,
+            -70.8
+          ],
+          "radius": 1.01,
+          "blades": 118,
+          "offsetFromCenter": 6
+        },
+        {
+          "gate": "range",
+          "ground": [
+            -40.75,
+            0,
+            63.8
+          ],
+          "radius": 1.31,
+          "blades": 118,
+          "offsetFromCenter": 4.75
+        },
+        {
+          "gate": "range",
+          "ground": [
+            -31.25,
+            0,
+            65.8
+          ],
+          "radius": 1.14,
+          "blades": 118,
+          "offsetFromCenter": 4.75
+        },
+        {
+          "gate": "range",
+          "ground": [
+            -32.1,
+            0.027499999850988388,
+            69.38
+          ],
+          "radius": 0.8,
+          "blades": 118,
+          "offsetFromCenter": 3.9
+        }
+      ]
+    }
+  },
+  "status": "Static art and source-ground continuity only. No shipped runtime or traversal rerun."
+}

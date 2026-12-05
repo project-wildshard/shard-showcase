@@ -1,0 +1,190 @@
+// A single editable street kit, reused across the three lowest-scoring gate
+// approaches and two back lanes. Geometry conforms to the verified visual
+// donor before rendering; it is not a new collider or game install.
+const sections=[
+ {id:'range-approach',axis:'z',fixed:-36,lo:41.5,hi:70.5,width:5.5,palette:'#91867a',accent:'#a98164',stone:[.43,.32]},
+ {id:'movers-approach',axis:'z',fixed:-95,lo:-71,hi:-44,width:4.85,palette:'#79817a',accent:'#a88461',stone:[.44,.31]},
+ {id:'west-approach',axis:'x',fixed:0,lo:-135.5,hi:-104,width:6.15,palette:'#898675',accent:'#9c815f',stone:[.49,.32]},
+ {id:'north-alley-west',axis:'x',fixed:-34,lo:-124,hi:-99.2,width:2.85,palette:'#888673',accent:'#9f876d',stone:[.36,.28]},
+ {id:'north-alley-east',axis:'x',fixed:-34,lo:-90.8,hi:-44,width:2.85,palette:'#888673',accent:'#9f876d',stone:[.36,.28]},
+ {id:'south-alley-west',axis:'x',fixed:34,lo:-124,hi:-99.2,width:2.85,palette:'#8d8370',accent:'#a98260',stone:[.36,.28]},
+ {id:'south-alley-east',axis:'x',fixed:34,lo:-90.8,hi:-44,width:2.85,palette:'#8d8370',accent:'#a98260',stone:[.36,.28]}
+];
+const rng=k=>{const f=Math.sin(k*39.347+1.28)*78179.461;return f-Math.floor(f);};
+const shader=`
+ float apronHash(vec2 p){p=fract(p*vec2(.1031,.11369));p+=dot(p,p.yx+21.23);return fract((p.x+p.y)*p.x);}
+ float apronNoise(vec2 p){
+  vec2 b=floor(p),f=fract(p),u=f*f*(3.-2.*f);
+  return mix(mix(apronHash(b),apronHash(b+vec2(1,0)),u.x),mix(apronHash(b+vec2(0,1)),apronHash(b+1.),u.x),u.y);
+ }
+`;
+function finishStreetSurfaces(T,base){
+ const memo=new Map(),seen=new Set();
+ let applied=0;
+ const asColor=c=>'vec3('+new T.Color(c).toArray().map(x=>x.toFixed(5)).join(',')+')';
+ const plans=sections.map((f,i)=>{
+  const u=f.axis==='x'?'wp.x':'wp.z',v=f.axis==='x'?'wp.z':'wp.x';
+  return `
+  if(${u}>${f.lo.toFixed(3)}&&${u}<${f.hi.toFixed(3)}&&abs(${v}-(${f.fixed.toFixed(3)}))<${(f.width*.5+(f.width<3?.45:1.03)).toFixed(4)}){
+   apronAt=vec2(${u}-(${f.lo.toFixed(3)}),${v}-(${f.fixed.toFixed(3)}));
+   walkEnd=${(f.hi-f.lo).toFixed(3)};
+   roadWidth=${f.width.toFixed(3)};
+   shoulder=${(f.width<3?.45:1.03).toFixed(3)};
+   pitch=vec2(${f.stone[0].toFixed(3)},${f.stone[1].toFixed(3)});
+   paint=${asColor(f.palette)};
+   headerPaint=${asColor(f.accent)};
+   apronOn=1.;
+  }
+  `;
+ }).join('\n');
+ base.traverse(o=>{
+  if(!o.isMesh||!o.material||Array.isArray(o.material)||!o.geometry)return;
+  o.geometry.computeBoundingBox();
+  const bb=o.geometry.boundingBox.clone().applyMatrix4(o.matrixWorld);
+  const b=bb.getSize(new T.Vector3());
+  if(bb.min.y<-.78||bb.max.y>.43||Math.min(b.x,b.z)<.16||Math.max(b.x,b.z)<1.35)return;
+  const m=o.material;
+  if(!memo.has(m)){
+   const c=m.clone();c.name=m.name+' · Continuous gate paving';
+   c.customProgramCacheKey=()=> 'w0b-gate-sett-ground-v2';
+   c.onBeforeCompile=s=>{
+    s.vertexShader='varying vec3 vWestPave;\n'+s.vertexShader.replace('#include <worldpos_vertex>','#include <worldpos_vertex>\n vWestPave=(modelMatrix*vec4(transformed,1.)).xyz;');
+    s.fragmentShader='varying vec3 vWestPave;\n'+shader+s.fragmentShader.replace('#include <color_fragment>',`
+    #include <color_fragment>
+    vec3 wp=vWestPave;
+    vec2 apronAt=vec2(0.),pitch=vec2(.48,.31);
+    float apronOn=0.,roadWidth=1.,shoulder=.5,walkEnd=1.;
+    vec3 paint=vec3(.24),headerPaint=vec3(.24,.19,.12);
+    ${plans}
+    vec2 p=apronAt,st=p;
+    vec3 u=dFdx(wp),v=dFdy(wp);
+    float pix=max(length(u),length(v));
+    float up=abs(normalize(cross(u,v))).y;
+    float edge=roadWidth*.5-abs(p.y);
+    st.x+=.015*sin(p.y*11.3+p.x*.9)+.014*sin(p.y*36.0+p.x*1.7);
+    st.y+=.015*sin(p.x*8.1+p.y*.9)+.010*sin(p.x*21.2-p.y*3.7);
+    vec2 grid=st/pitch;grid.x+=.47*mod(floor(grid.y),2.);
+    vec2 c=floor(grid),f=fract(grid);
+    vec2 dist=min(f,1.-f)*pitch;
+    float side=min(dist.x,dist.y);
+    float joint=smoothstep(.009,.028+min(.029,pix*.37),side);
+    float grain=(apronNoise(p*136.4)-.5)*.15*(1.-smoothstep(.015,.048,pix));
+    vec3 stone=paint*(.76+.41*apronHash(c)+grain)*(.92+.16*apronNoise(p*1.82))*(1.+.15*(1.-smoothstep(.024,.048,side)));
+    vec3 grout=mix(stone*.54,vec3(.12,.13,.082),.20*apronNoise(st*22.));
+    vec3 body=mix(grout,stone,joint);
+    float roadEdge=smoothstep(.025,.049,edge)*(1.-smoothstep(.185,.225,edge));
+    float band=(1.-smoothstep(.245,.281,edge))*smoothstep(.171,.20,edge);
+    float stoneLip=1.-smoothstep(.442,.49,abs(fract((p.x+.004*sin(p.y*36.))/.62)-.5));
+    vec3 trim=headerPaint*(.65+.31*stoneLip+.06*apronNoise(p*28.));
+    vec3 road=mix(mix(body,stone*.59,band*.49),trim,roadEdge);
+    vec2 flags=st/vec2(.94,.61);flags.x+=.5*mod(floor(flags.y),2.);
+    vec2 fs=fract(flags);
+    float flagsJoint=smoothstep(.011,.031+min(.023,pix*.28),min(min(fs.x,1.-fs.x)*.94,min(fs.y,1.-fs.y)*.61));
+    vec3 flagTint=mix(vec3(.16,.145,.115),vec3(.29,.255,.202),apronHash(floor(flags)));
+    vec3 walk=mix(flagTint*.54,flagTint,flagsJoint)*(.84+.19*apronNoise(p*7.7));
+    vec3 paved=mix(road,walk,1.-smoothstep(.023,.045,edge));
+    float pavingFade=smoothstep(.0,.12,edge+shoulder)*smoothstep(.02,.47,p.x)*smoothstep(.02,.47,walkEnd-p.x);
+    diffuseColor.rgb=mix(diffuseColor.rgb,paved,apronOn*pavingFade*smoothstep(.69,.98,up));
+    `);
+   };memo.set(m,c);
+  }
+  o.material=memo.get(m);applied++;seen.add(o.name);
+ });
+ return {applied,clones:memo.size,nodeCount:seen.size};
+}
+const coords=(s,u,v)=>s.axis==='x'?[u,s.fixed+v]:[s.fixed+v,u];
+function finishGateEdges(T,base){
+ const memo=new Map();
+ let changed=0;
+ base.traverse(o=>{
+  if(!o.isMesh)return;
+  let a=o,tag='';
+  while(a&&a!==base){tag+=' '+a.name.replace(/_/g,' ');a=a.parent;}
+  if(!/West.Gate.pier|Town.north.wall|east.south.walls.and.three.gates|LOT.\d+/i.test(tag))return;
+  const m=o.material;
+  if(!m||Array.isArray(m)||!/stone|sand|lime|plaster|clay/i.test(m.name))return;
+  if(!memo.has(m)){
+   const c=m.clone();
+   c.name=m.name+' · Apron weathering';
+   c.customProgramCacheKey=()=> 'west-town-threshold-stone-v1';
+   c.onBeforeCompile=s=>{
+    s.vertexShader='varying vec3 vApronWallPos;\n'+s.vertexShader.replace('#include <worldpos_vertex>',
+     '#include <worldpos_vertex>\n vApronWallPos=(modelMatrix*vec4(transformed,1.)).xyz;');
+    s.fragmentShader='varying vec3 vApronWallPos;\n'+shader+s.fragmentShader.replace('#include <color_fragment>',`
+     #include <color_fragment>
+     vec3 wp=vApronWallPos;
+     vec2 plan=wp.xz;
+     float gate=max(max(1.-smoothstep(8.,12.,length(plan-vec2(-36.,60.))),1.-smoothstep(8.,12.,length(plan-vec2(-95.,-60.)))),
+                        1.-smoothstep(8.,12.,length(plan-vec2(-128.,0.))));
+     float alley=(1.-smoothstep(2.1,4.1,abs(abs(wp.z)-34.)))*smoothstep(-125.,-118.,wp.x)*(1.-smoothstep(-50.,-42.,wp.x));
+     float scope=max(gate,alley)*(1.-smoothstep(2.7,4.4,wp.y));
+     vec3 dx=dFdx(wp),dy=dFdy(wp);
+     vec3 normalA=abs(normalize(cross(dx,dy)));
+     vec2 work=vec2(normalA.x>normalA.z?wp.z:wp.x,wp.y);
+     float noise=apronNoise(work*4.3)*.19+apronNoise(work*22.)*.12;
+     float low=1.-smoothstep(.18,1.51,wp.y+noise);
+     float bands=1.-smoothstep(.024,.077,abs(sin((wp.y+noise*.10)*20.9)));
+     float flicker=apronNoise(work*113.)*(1.-smoothstep(.013,.042,max(length(dx),length(dy))));
+     vec3 worn=diffuseColor.rgb*vec3(.87,.91,.83)*(1.-.34*low+.14*noise-.12*bands*low-.16*flicker);
+     diffuseColor.rgb=mix(diffuseColor.rgb,worn,scope*(1.-normalA.y));
+     `);
+   };
+   memo.set(m,c);
+  }
+  o.material=memo.get(m);changed++;
+ });
+ return {changed,clones:memo.size};
+}
+function plantVerge(T,root,floorY){
+ const sites=[
+  {gate:'west',x:-134.1,z:-5.0,w:1.03},{gate:'west',x:-135.6,z:5.2,w:.92},{gate:'west',x:-138.0,z:-6.3,w:1.2},
+  {gate:'movers',x:-99.75,z:-66.3,w:1.21},{gate:'movers',x:-90.1,z:-69.8,w:1.15},{gate:'movers',x:-101,z:-70.8,w:1.01},
+  {gate:'range',x:-40.75,z:63.8,w:1.31},{gate:'range',x:-31.25,z:65.8,w:1.14},{gate:'range',x:-32.1,z:69.38,w:.8},
+ ];
+ const leaves=['#626b49','#767952','#7c7850','#5d6a4a','#8a8057'].map(c=>new T.Color(c));
+ const geom=[],colors=[],planted=[];
+ const add=(c,...v)=>{for(const p of v){geom.push(...p);colors.push(c.r,c.g,c.b);}};
+ for(const [i,l] of sites.entries()){
+  const {x,z,w}=l,gy=floorY(x,z);
+  if(gy===null||gy>.25||gy<-.09)continue;
+  const safe=l.gate==='west'?Math.abs(z):Math.abs(x-(l.gate==='movers'?-95:-36));
+  if(safe-w<3.06)continue;
+  let leavesCount=0;
+  for(let j=0;j<118;j++){
+   const k=177+i*1907+j*79,t=j*2.39996,d=Math.sqrt(rng(k))*w;
+   const xd=x+Math.cos(t)*d,zd=z+Math.sin(t)*d;
+   const y=floorY(xd,zd);if(y===null||y>.29||y<-.095||Math.abs(gy-y)>.14)continue;
+   const h=(.035+.40*rng(k+1))*(1.-.55*(d/w)),a=rng(k+2)*Math.PI*2;
+   const e=.018+.048*rng(k+3),dx=Math.sin(a)*e,dz=Math.cos(a)*e;
+   const trail=[xd+Math.sin(t)*h*.37,y+h*.64,zd+Math.cos(t)*h*.37],tip=[xd+Math.sin(t)*h*.68,y+h,zd+Math.cos(t)*h*.68];
+   const L=[trail[0]+dx,trail[1],trail[2]+dz],R=[trail[0]-dx,trail[1],trail[2]-dz];
+   const pick=leaves[Math.floor(rng(k+5)*leaves.length)];
+   add(pick,[xd,y-.012,zd],L,R,L,tip,R);leavesCount++;
+  }
+  if(leavesCount)planted.push({gate:l.gate,ground:[x,gy,z],radius:w,blades:leavesCount,offsetFromCenter:+safe.toFixed(3)});
+ }
+ const g=new T.BufferGeometry().setAttribute('position',new T.Float32BufferAttribute(geom,3))
+  .setAttribute('color',new T.Float32BufferAttribute(colors,3));g.computeVertexNormals();
+ const mesh=new T.Mesh(g,new T.MeshStandardMaterial({vertexColors:true,side:T.DoubleSide,roughness:.99}));
+ mesh.name='Low verge planting outside the gate approaches';mesh.castShadow=false;mesh.receiveShadow=true;root.add(mesh);
+ return planted;
+}
+export function renovateApproaches({T,scene,base,floorY}){
+ const root=new T.Group();root.name='Breadth wave 1: three gate approaches and two rear lanes';
+ const proof={surfaceOnly:true,sections:[],geometryOverlayM:0,routeSamples:0,gaps:0};
+ for(const s of sections){
+  let gaps=0,min=Infinity,max=-Infinity;
+  for(let k=0;k<33;k++)for(const drift of [-.42,0,.42]){
+   const [x,z]=coords(s,T.MathUtils.lerp(s.lo,s.hi,k/32),drift);
+   proof.routeSamples++;
+   const g=floorY(x,z);
+   if(g===null)gaps++;else{min=Math.min(min,g);max=Math.max(max,g);}
+  }
+  proof.gaps+=gaps;
+  proof.sections.push({id:s.id,axis:s.axis,center:s.fixed,span:[s.lo,s.hi],width:s.width,baseY:[min,max],gaps});
+ }
+ if(base)proof.streetMaterials=finishStreetSurfaces(T,base);
+ if(base)proof.thresholdStone=finishGateEdges(T,base);
+ proof.verge=plantVerge(T,root,floorY);
+ scene.add(root);return proof;
+}

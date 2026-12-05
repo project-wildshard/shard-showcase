@@ -54,3 +54,18 @@ nov29-east-gate-verge-west-desktop.webp,
 nov29-stable-route-threshold-desktop.webp, nov25-w0b-movers-gate.webp,
 nov25-w0b-west-gate.webp, nov30-park-gate-crossing-gatewalk-desktop.webp,
 and nov25-w12-range-gate-eye.webp.
+
+## Wave 01: first connected route pass
+
+The static Three.js study under demos/west-town-breadth uses the
+verified full Range scenery predecessor, not a fresh blockout. The
+setts, flagstone shoulders, damp masonry and verge planting improve
+three gate approaches and two rear lanes. Desktop and phone-layout
+views match before and after. The five sampled angles in the CSV
+remain below 5/10: the exposed lower building faces and surrounding
+plazas still read as broad blank planes. Other angles remain
+unreviewed. No complete area passes the first tier.
+
+Next, dress the ground floors and street-facing corners together;
+carry the wider sidewalk/site approach into the civic plaza and
+Main Street. Keep whole-lot checks and all gate apertures.

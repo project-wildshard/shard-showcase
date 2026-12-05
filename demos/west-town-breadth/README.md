@@ -1,0 +1,46 @@
+# West Town breadth wave 01
+
+A visual renovation of the Range, Movers and West Gate approaches and
+the north and south back lanes. Seven continuous runs share the fitted
+setts projected into the existing ground material, warmer flagstone shoulders and drain bands; the existing masonry
+gets local, ground-level weathering. Small patches of sedge outside the
+clear central lanes are drawn from the same scene floor. No second paving mesh is added. All of the
+original buildings, roofs, walls, signs, gate apertures and collider
+data are untouched.
+
+The preview is not a native shard or a deployable game build. This is
+the first breadth pass; it is not a 5/10 pass for every building face
+or evidence of device performance.
+
+## Rebuild
+
+With Blender 4.3.2 and Node, start in the art checkout:
+
+```sh
+S="$(mktemp -d)"
+blender -b -t 6 --python-exit-code 1 \
+  --python scripts/blender/west-range-scenery/build.py -- --output "$S/baseline"
+cp -R demos/west-town-breadth "$S/preview"
+npm --prefix "$S" install --no-audit --no-fund three@0.187.0 playwright@1.65.0
+cd "$S"
+python3 -m http.server 8182 --bind 127.0.0.1
+```
+
+Open the local preview with no parameters to see the verified W0b
+Range scenery predecessor; add `?batch=west-gates` for Wave 01.
+The same browser cameras are in poses.mjs. Use capture.mjs from another
+terminal to capture matching desktop and phone-layout PNGs. Set
+CHROMIUM_BINARY to a working local Chromium or use Playwright's
+Chromium installation.
+
+```sh
+node preview/capture.mjs http://127.0.0.1:8182/preview/ before desktop
+node preview/capture.mjs 'http://127.0.0.1:8182/preview/?batch=west-gates' after desktop
+node preview/capture.mjs http://127.0.0.1:8182/preview/ before portrait
+node preview/capture.mjs 'http://127.0.0.1:8182/preview/?batch=west-gates' after portrait
+```
+
+The original static build recreates the tracked 3,025-part semantic
+signature. Scope and geometry receipts are in proof.json. The native
+18-route proof from November 27 remains separate; this art pass does
+not change the source collision input or claim a new native test.
