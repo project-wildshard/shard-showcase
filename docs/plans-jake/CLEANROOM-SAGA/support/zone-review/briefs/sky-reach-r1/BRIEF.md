@@ -3,546 +3,571 @@
 > Written by: Claude (Opus 5.5, merger). Drafts by Claude (Opus 5.5)
 > and Codex (GPT 6.2 sol), each blind.
 
-- **Room:** Sky Reach, slug `sky-reach`,
+- **Room:** Sky Reach (clean room), slug `sky-reach`, repo
   `~/projects/game-demos/sky-reach-clean-room`
-- **Review SHA:** `7dfbbcf8ca594e8c840821921ae095557d98b773` (merged
-  review `ZR/cleanroom-sky-reach/REVIEW.md`). The room has not changed
-  in play since; this is a redo of round 1 against the catalogue
-  rebuilt today from each zone's newest review (Cratefall R3,
-  Brasscap R2).
-- **Scores:** overall **5.84**. G 6.3, W 6.5, M 5.5, A 5.9, U 5.5
-  (1 `?`), P 5.3 (1 `?`).
-- **Weakest categories:** all six are under 7. In order: P 5.3, M 5.5,
-  U 5.5, A 5.9, G 6.3, W 6.5. Lowest rows: U2 0; M1, M7, M11, A7, U3,
-  U10, P4, P7 at 4; W1, W9, W10, M2, M6, M9, M12, P5 at 5.
-- **Best, to keep:** traversal (board, wind rivers, vents, the dive
-  and catch, riding Old Mossback); the golden-hour sky look; Kitewick
-  as a hub, with menus near shipping quality.
+- **Review:** the merged round-1 review at room SHA
+  `7dfbbcf8ca594e8c840821921ae095557d98b773` (the room has not changed
+  since)
+- **Scores:** overall 5.8 (5.84). G 6.3, W 6.5, M 5.5, A 5.9, U 5.5,
+  P 5.3 (U4 and P6 `?`)
+- **Weakest categories:** P 5.3, then M 5.5 and U 5.5, then A 5.9.
+  Lowest rows: U2 0; M1, M7, M11, A7, U3, U10, P4, P7 at 4.
 - **Author:** merged
-- **Date:** 2026-12-03
+- **Date:** 2026-12-05
+
+Sky Reach's strength is its traversal and its sky: the board, wind
+rivers, vents, the dive you catch, riding Old Mossback, a storybook
+golden hour, and a Kitewick hub with near-shipping menus. Its problem
+is that a fresh player rarely gets there: the opening is hostile and
+ends on a grind short of the board, the edges punish, fights can't be
+read, the town stands still and the HUD is busy. The fix-first list
+clears what is broken; the five borrows put flight in the first
+minutes, make fights fair and readable, wake Kitewick up, make edges
+and the camera hold, and quiet the HUD.
 
 ## 1. Fix first
 
-Everything below is broken or missing today and comes before any new
-work. Each says what is wrong, where a player meets it, and the check
-that shows it is fixed. Confirm each is still broken before fixing.
+Everything here is broken or unfair today. Do it before new work and
+check each on a fresh save with no dev help.
 
-1. **There is no loading screen.** Opening the game shows a flat
-   peach fill, with no picture, progress or words, until the title.
-   Build one worth watching: a painted view of the Reach at golden
-   hour (islands over the cloud sea, Kitewick's roofs, a wind ribbon)
-   that drifts slowly; the zone's name; progress in named stages in
-   the world's own words ("Raising the islands", "Waking Kitewick",
-   "Loosing the wind") that track the real work; a lore line or
-   practical tip that changes every 5 s; and one small toy, such as
-   keeping a paper kite up in the gusts with taps. The title takes
-   over as soon as it is ready. *Check:* on a throttled cold load in
-   portrait and desktop, the painted frame shows within 1 s, the flat
-   fill never shows for more than 0.5 s, the stages visibly advance,
-   at least three tips or lore lines show, and the toy answers a tap.
-2. **The starter road kills a new hero.** Four Cragrams pile onto a
-   level-1 hero at Westgate, and Zephyrlings blow her off the Orchard
-   Steps rope bridges. No hostile within 40 m of where a new hero
-   stands; stage the first pulls one or two at a time; keep flyers and
-   their knock-back off the two mandatory crossings at levels 1 and 2
-   (Zephyrlings first appear over an island with ground under them);
-   and put every ledge gunner within a line of fire the hero can reach
-   from cover, with a visible way up. *Check:* a level-1 bot that only
-   follows the marker and attacks reaches Kitewick with no death and
-   its lowest health above 60 %, and crosses both bridges both ways
-   without being knocked off.
-3. **The "gather windglass" step stalls the main quest.** Right after
-   the first hand-in at Maren's, a new hero must collect windglass from
-   flyers she can barely reach with the fan, and drops fall into the
-   void. Both review runs stood at 2 of 5 after fifteen minutes; it
-   gates the board. Point the marker at the nearest reachable flyers
-   (Orchard Steps, not back to Goatfell); credit a piece for each of
-   the first five eligible kills even when the flyer dies over the
-   void (or let the piece drift to the nearest ground or to her);
-   teach the jump strike on level ground the first time a flyer is out
-   of reach, in one line; and make the tracker and the journal count
-   the same five. *Check:* from a fresh save at the step, a melee-only
-   bot following the marker finishes it in 4 minutes or less in 5 of
-   5 runs, and so does a hand run; the tracker and the journal agree
-   at every count.
-4. **The sell list offers quest windglass.** Selling it would undo
-   quest progress. *Check:* holding partly gathered windglass, the
-   shop's Sell tab lists none; sell a horn, and the windglass count in
-   the bag and the journal is unchanged while the horn pays out.
-5. **The tracker loses the main quest and keeps stale prompts.**
-   Taking a side quest replaces the main step until it is re-tracked;
-   the tracker's count once disagreed with the journal; the "Talk"
-   prompt stayed mid-screen in a fight; long tracker lines thin out
-   over bright sky. *Check:* take Ora's quest and the main step still
-   shows, with the side quest under it; walk from a talk prompt into a
-   fight and the prompt clears; a long objective with its count reads
-   whole against bright sky in landscape.
-6. **An elite stands on the level-2 route.** Old Butterhorn (elite,
-   level 4) waits at the Goatfell vent landing on the main quest's path
-   and kills a level-2 hero who follows the marker. Move him at least
-   40 m from the marked line and out of sight of the landing, where a
-   player chooses to meet him. *Check:* land twice and walk to the
-   next marker at level 2 without pulling him; approach him
-   deliberately from the meadow and he is there.
-7. **Snags and broken legs on the route.** The balloon basket blocks
-   Bartleby, so he can be reached only from the side; the hero snags on
-   stalls, clips into villagers and overlaps foes on knock-back; slopes
-   drop her to half speed; the Gale Road passes through an island along
-   its flight line; and there is no way home from the Storm Crown but
-   an improvised glide. Clear every prop from the approach to its
-   prompt, keep bodies and held gear apart, bend the wind lane clear of
-   the rock, and mark a safe descent from the Crown to a shrine.
-   *Check:* walking straight at Bartleby from the dock path, the talk
-   prompt shows at 2 m or more and nothing stops her; ride the whole
-   Gale Road twice without touching rock; follow the marked descent
-   from the Crown to a shrine; an ordinary uphill road keeps at least
-   80 % of flat speed; run the Cinder Gull's decks and rigging and back
-   with no snag over 1 s.
-8. **A save made on Old Mossback loads the hero under the world.**
-   Loading a save taken at the shrine on his back drops her below the
-   islands into a dive and charges a fall fee. *Check:* save on
-   Mossback's back, then Continue at five different points of his
-   path, from two save spots; every time she stands on his back or at
-   the nearest still shrine, no dive starts, and her marks, bag and
-   quests are unchanged.
-9. **A floor seam on the Storm Crown stops the walk to the
-   Windheart.** A flat-looking floor stops a straight walk, legs still
-   cycling, until she jumps. *Check:* a bot walking straight lines
-   across the Crown floor on a 2 m grid, both ways, never stops for
-   more than 0.2 s without a wall in front of it.
-10. **Happenings fire during the final boss and cover the screen.**
-    "Mossback Sings" started mid-fight and put its card in the middle
-    of the frame. *Check:* force every happening's start while any
-    boss bar is up or inside a dungeon; none starts until the fight
-    ends.
-11. **"Free Zephra" says optional but blocks the boss.** The step to
-    shoot the three chain-locks is tagged optional, yet Vane stays out
-    of reach until it is done. *Check:* when Vane withdraws, the
-    tracker shows the chain-locks as the required next step with a
-    route line, each lock counts once, the journal agrees, and the
-    third hit restores targeting on him.
-12. **The final fight resets on a fall and its first phase is a
-    wall.** Captain Vane Harrow had 9,066 of 9,438 health left after a
-    full first exchange, and a fall off the unrailed Crown resets the
-    whole fight. Tune phase one to end in 60 to 90 s for a level-12
-    hero with gear earned on the main route who dodges and counters;
-    put a recovery perch or shrine on the arena approach; a fall keeps
-    the boss's health and phase. *Check:* a level-12 bot with shop gear
-    breaks phase one in 2 minutes or less; after a forced fall in the
-    chain-lock phase she is back in the arena within 10 s, pays the
-    normal fee, and the boss bar has not refilled.
-13. **Desktop right-click aim is a hold.** Releasing the button drops
-    out of first-person aim. *Check:* with the crossbow drawn, click
-    and release; the view stays first person until the second click,
-    then holstering eases back to third person. Repeat beside a
-    pillar.
-14. **No clean run from level 1 to victory exists.** The only run was
-    a bot that died about ten times, took five granted tonics and a
-    hand-repaired save, and it stalls about 90 s at the Sunken Belfry
-    glide. Make the glide's take-off cue, landing and retry clear
-    enough for normal inputs. After fixes 2 to 13, *check:* a fresh
-    save played to the "The winds return" card with no granted items,
-    no save edits and no debug moves, including a death or fall, a
-    save and Continue, the Belfry glide and the Crown arrival, its
-    deaths and time logged.
+1. **There is no loading screen.** A cold open shows a flat peach page
+   until the title. Build a loading card: a painted view of a Reach
+   landmark (Kitewick under the overhanging isle, or Westgate through
+   the bridge ropes) in the game's palette, the Sky Reach name, one
+   lore line, a rotating tip (at least 6, one every 4 s, in player
+   words) and a progress bar with 3 to 5 named stages tied to real
+   loading work, in the zone's voice ("Raising the islands",
+   "Stringing the bridges", "Waking the wind"). It hands straight to
+   the title camera. **Check:** on a throttled cold load, portrait and
+   landscape, the card is up within 0.3 s of first paint and stays
+   until the title; the bar moves through every stage; on a fast load
+   the title takes over as soon as it is ready.
+2. **The first road kills a level-1 hero.** Four Cragrams converge at
+   the Westgate gate, and Zephyrlings blow a melee-only hero off the
+   rope bridges to Orchard Steps and Kitewick. Give the spawn and each
+   bridge approach safe ground; make the first ram a single-foe fight
+   with room to dodge; on the road isles let only one foe attack at
+   once and no pack exceed two; keep flyers' attacks clear of both
+   bridge decks. **Check:** a careless attack-only bot, five fresh
+   runs from Begin to Kitewick with the starter fan: no deaths, no
+   falls from a bridge, never more than one attacker at once.
+3. **The windglass step stalls.** Gathering 5 windglass from flyers
+   ended at 2 of 5 after about 15 minutes in every run: flyers are hard
+   to hit at level 2 and often die over the void. A shard from a flyer
+   killed over open sky drifts to the nearest ground (or straight to
+   the hero within 15 m); 5 come from at most 8 kills; some also lie on
+   the hunting shelf as glinting pickups. Teach the jump strike once on
+   safe ground at the step's start; put the gust lesson where the gust
+   works; point the marker at the nearest good shelf, not back across
+   the sky. **Check:** three fresh runs finish the step in 5 minutes or
+   less from the moment it is given, with the starter fan and no dev
+   grants.
+4. **An elite waits on the level-2 route.** Old Butterhorn (elite,
+   level 4) stands at the Goatfell landing of the Kitewick gust vent
+   and kills a level-2 player who follows the marker. Move him at
+   least 40 m off the marked route to a visible spur with its own
+   approach, and keep 20 m of the landing clear. **Check:** take the
+   vent three times at level 2 and reach the next leg with no elite
+   pull; walk onto the spur on purpose and he still engages.
+5. **Ledge gunners shoot from out of reach.** Gull gunners and the
+   Deadeye rare on high ledges in the Gale Heights killed a level-10
+   hero who had neither a shot nor a way up. Give each such ledge cover
+   on the approach and either a walkable flank or a clear firing angle
+   from that cover, or have the gunner glide down to fight after 5 s.
+   **Check:** at each gunner ledge, show one melee flank and one ranged
+   answer from cover with level-appropriate gear.
+6. **A save on Old Mossback loads below the world.** Loading a save on
+   the whale's moving shrine dropped the hero under the world in a dive
+   and charged 113 marks. A save on anything that moves (Mossback, the
+   ferry, the Cinder Gull) restores the hero on it at its current
+   place, or at the nearest fixed shrine, with no fee. **Check:** save
+   on Mossback's back and reload at five points of his route: each time
+   the hero stands on solid ground with marks, bag and quest unchanged.
+7. **Routes that stop a player or the bot.** A flat-looking seam on
+   the Storm Crown stops a straight walk to the Windheart, feet still
+   running; the bot stalls about 90 s at the Sunken Belfry glide; the
+   Gale Road's wind river runs through the meadow island; there is no
+   marked way home from the Crown. Clear the seam, give the Belfry
+   glide and the Gale Road's end a reachable landing, route the river
+   clear, and mark a descent from the Crown (a down-river or glide
+   chain to a broad shelf near the Gale Heights shrine). **Check:**
+   walk across the Crown arena from each entry and in eight directions
+   through its centre without a stop; take the Belfry glide, the Gale
+   Road and the Crown descent three times each by normal inputs with no
+   stall and no unmarked drop.
+8. **Snags and bodies that pass through each other.** The balloon
+   basket blocks Bartleby's front, the board snags on Kitewick's
+   stalls, the hero clips into Tam and overlaps foes on knock-back, a
+   Cragram stood on a pillar top mid-fight, and the sheathed glaive
+   passes through the hero's head. **Check:** walk from Kitewick's dock
+   to Bartleby along the marker and the talk prompt shows with no
+   sidestep; ride a board-width path past the stalls; talk to Tam and
+   trade hits beside a Cragram without bodies crossing; no foe stands
+   on a pillar top; the glaive clears the head through run, jump and
+   board turns.
+9. **The Crown finale resets and drags.** The Crown has no rim, so one
+   knock-back resets Captain Vane Harrow to full and costs the climb
+   back; his first phase had 9,066 of 9,438 health after a full
+   exchange; "Free Zephra" is tagged optional though Harrow stays
+   untargetable until the three chain-locks break; Zephra and his
+   hits wash out in light. Give the fighting floor a rim (low wall,
+   rope rail or a wind curtain that throws her back once); a fall
+   returns the hero to the arena in one updraft and the fight resumes
+   in its current phase, never at full health; tune phase one to 60 to
+   90 s for a level-12 hero with the shop's best gear; make the
+   chain-lock step required, named in the tracker with a 0/3 count the
+   moment Harrow withdraws. **Check:** a level-12 bot takes phase one
+   in 60 to 90 s; a forced fall returns within 15 s with the phase
+   kept; all three locks register and Harrow returns on the third;
+   no "optional" tag shows.
+10. **Pop-ups during fights.** Mossback Sings started during the Harrow
+    fight and put its card mid-screen; the Talk prompt stayed
+    mid-screen in a fight. No happening starts during a boss or elite
+    fight (a due one waits until 30 s after it ends); Talk clears on
+    leaving range or entering a fight. **Check:** start each boss fight
+    with each happening due and none starts until it ends; pull a foe
+    while Talk shows and the prompt clears.
+11. **Desktop right-click aim is a hold.** Make it a toggle by default:
+    one click raises the crossbow into first person and the sights
+    stay up; the next lowers them. Keep hold as a setting. **Check:**
+    click and release, still aimed after 5 s; click again, back to
+    third person; the same after a menu closes; the setting switches
+    to hold.
+12. **The tracker loses the main quest and quest items are sellable.**
+    Accepting a side quest drops the main step until re-tracked; the
+    tracker once said "0/5" against the journal's "2/4"; the marker
+    can jump to a far leg during a fall; the shop's Sell tab offers
+    quest windglass. The main step keeps the tracker's top line, a side
+    quest shows under it only when tracked, and tracker, waypoint and
+    journal always agree; quest items never appear in a sell list.
+    **Check:** accept three side quests in a row, fall and Continue:
+    the main step stays on top and every count matches the journal;
+    with windglass held, it is absent from every Sell tab and horns
+    still sell.
+13. **Landscape HUD overlaps.** In landscape the waypoint sits over the
+    health bar and a crowded fight puts names over the tracker; long
+    tracker lines thin out over bright sky. **Check:** the longest
+    tracked line over a bright-sky bridge view and a crowded landscape
+    fight: every line readable on a soft backing, nothing over the
+    vitals.
+14. **No clean run from level 1 to victory.** The only full run died
+    about ten times, needed five dev tonics and a hand-repaired save.
+    After the items above, play a new game to "The winds return" with
+    no dev grants and no save edits, earning all gear and healing in
+    play, and write down its deaths and time; any place needing more
+    than two tries is a balance fix before you finish. **Check:** one
+    recorded run, new game to the victory card, zero grants and zero
+    save edits; Continue works from a checkpoint and from victory.
+    Repeat it after the five borrows.
 
-## 2. Five borrows, ranked
+## 2. Five borrows
 
-### 1. A first fifteen minutes that climbs to the board
+Ranked by how much each lifts the weakest categories (P, M, U) and the
+W and M rows. Build text stands alone; Source is for the record.
 
-Lifts **W1 5 → 7, W9 5 → 7, M6 5 → 7, M12 5 → 6** (with fixes
-2, 3 and 6).
+### Borrow 1. The sky in your hands by minute six
 
-**Build.** The first fifteen minutes rise from a calm start to the
-first ride on the board, with something new every half minute, a set
-piece every few minutes and a payoff at the end. Today the opening is
-hostile at once and ends on a grind short of the board.
+**Lifts:** W1 5 → 7, W9 5 → 7, M6 5 → 7, M12 5 → 6.
 
-- *A first job and a first payoff inside five minutes:* meet Oda, win
-  the fan fight, cross to Kitewick, hand in at Maren's and reach
-  level 2.
-- *A ranged lesson at that hand-in:* Tam lends the bellows crossbow,
-  and a scrap of loose sailcloth in front of a backstop at the dock
-  teaches pump, aim and fire in one practice shot before she meets
-  another flyer.
-- *A set piece every three to six minutes,* each a moment the player
-  sees, not a menu: the title crane into Westgate (as now); around
-  minute 2 or 3, Old Mossback passing close under the first rope
-  bridge, the camera easing round to him for two seconds; around
-  minute 5, the merchant balloon drifting in over the dock as she hands
-  in, so she meets a timed happening before minute 6; around minute 8
-  to 10, a short board trial over a cyan bridge reached through a gust
-  vent, with a wide landing and Kitewick's roofs in view; by minute
-  12 to 15, the permanent board from Tam and the first launch down the
-  Kite Run wind river, the camera pulling wide.
-- *The board in hand by minute 12* for a player who follows the
-  marker; with the gather step fixed it is three to five pieces and
-  about three minutes.
-- *A notice every 20 to 40 s* on the marked route: a place banner, a
-  vista, a villager calling a sighting ("Mossback's turning toward the
-  dock!"), a kite or the ferry crossing close. Loot lines, chat and
-  repeated toasts don't count.
-- *A clean stop at fifteen minutes:* level 3 or 4, the board under her
-  feet, a marked glide back to Kitewick and a hand-in with Tam.
+**Build:** Re-pace the first fifteen minutes around the zone's promise
+so flight comes early and the session ends on a payoff: a set piece in
+the first minute, another around minutes 5 to 7 and a third around
+minutes 10 to 13; something new to see or hear every 20 to 40 s on the
+marked route; a payoff at the end.
 
-*Check:* time two fresh-save portrait runs by the game clock, one by
-hand and one by a bot that only follows the marker and attacks:
-first hand-in and level 2 by 5:00; board in hand by 12:00; at least
-three set pieces by 15:00, none more than six minutes apart; at least
-22 notices in 15 minutes (median gap 40 s or less); an interaction
-every 1 to 2 minutes; the run ends at level 3 or more, on the board,
-after a hand-in.
+- **First minute: the wind is a road.** Before the first fight, Oda
+  sends the hero over one short gap on a warm updraft she triggers and
+  steers, along a visible run of streamers to a broad landing, with the
+  cloud sea far below.
+- **The board by minute six.** At the first hand-in in Kitewick, Tam
+  lends a scuffed loaner board that rides wind rivers and updrafts.
+  Its one new input is taught on a short cyan wind lane through two
+  kite ribbons: a ten-second ride with Kitewick dropping away below
+  and the next landing framed ahead. The windglass hunt then tunes the
+  board to carry her on glow bridges, so glow bridges still gate the
+  wider sky, but she has the zone's signature before any hunt.
+- **Second set piece: catch the whale.** The first Mossback Sings
+  starts within three minutes of the first board ride, with Old
+  Mossback passing close behind Kitewick, so a fresh player can catch
+  and ride him before minute 13.
+- **Notices on the road.** Fill Westgate to Kitewick to Goatfell with
+  small new things 20 to 40 s apart: a kite flock crossing, the
+  ferry's horn, a glinting chime on a side rock, a fisher waving from a
+  rim, a place banner, the balloon far off.
+- **End on a payoff.** By 15 minutes the session reaches a hand-in, a
+  level or a new verb (the glow-bridge tune, the first glow bridge),
+  with a safe place to stop, never the middle of a hunt.
 
-**Source.** Brasscap R2 (W1 7, W9 7, M6 7) and Cratefall R3 (W1 7,
-W9 7, M6 7). Brasscap pairs an early job and level-up with a borrowed
-gun and a safe practice target ("a knife hunt to a payout and a
-borrowed gun, the gun on a fence before facing shooters"), met a timed
-happening by 2:40, logged 29 notices at 31 s each and three to four
-set pieces, and ended the session at level 4 on a hand-in
-(`ZR/cleanroom-brasscap-r2/REVIEW.md`, W1, W9, M6). Cratefall: "Odell
-ten metres off with a yellow '!' ... First Day is clear and pays at
-once", an attack-only level-1 bot with lowest HP 93 %, two to five
-set pieces in 15 minutes (`ZR/CATALOGUE.md`, W1 and W9).
+**Check:** three fresh runs by hand on a portrait phone screen, timed
+on the game clock: first board ride at 6:00 or sooner; median gap
+between new things 40 s or less, none over 90 s (count places,
+characters and reveals; leave out tips, chat, loot lines and pauses);
+an interaction every one to two minutes; at least three set pieces by
+15:00; each run ends by 15:00 on a hand-in, a level or a new verb; at
+most one death in the first five minutes.
 
-### 2. Fights you can read and survive
+**Source:** Mossgate R2 (W9 8, W1 7, M6 7), with Cratefall R3 (W1 7,
+M6 7). Mossgate puts its signature verb in the hand in the first
+minute and paces set pieces every 3 to 4 minutes: "Codex logged 38
+notices (median gap 19 s), 41 interactions and 4 set pieces (the
+Hollow waking at 0:59, the Millrace at 5:08, the meadow's four-light
+reveal at 7:59, Burrbeard at 11:10)". Cratefall's first job "is clear
+and pays at once" and "both 15-minute sessions ended on a payoff".
+Media:
+`~/projects/game-demos/mossgate-clean-room/docs/media/clips/README.md`
+("Lighting a brazier", a 6 s clip).
 
-Lifts **M7 4 → 6, M2 5 → 7, G6 6 → 7, A3 6 → 7, A5 6 → 7**.
+### Borrow 2. Fights you can read before they hit
 
-**Build.** Keep fights tense but fair and readable, and let a player
-judge a foe before she starts.
+**Lifts:** M7 4 → 6, M2 5 → 7, G6 6 → 7, A3 6 → 7, A5 6 → 7.
 
-- *At most two attackers at once,* ground and air counted together; on
-  the road isles (levels 1 to 3), at most one. The rest circle, hop,
-  posture or hold, visibly waiting their turn. A boss's own adds are
-  the only exception.
-- *Each foe its own tell,* drawn at least 0.5 s before contact (0.7 s
-  for the starter foes): a Cragram lowers its horns over a marked
-  charge lane; a Zephyrling draws in air above a marked gust footprint
-  and drops briefly into reach after firing; a Gull Gunner shoulders
-  its weapon along a visible line before it reloads. Every shot or
-  gust leaves a visible trail.
-- *An off-screen warning:* a coloured arc at the screen edge, on the
-  attacker's side, whenever something out of view winds up, in third
-  person and in first-person aim.
-- *A hit you can see through:* replace the white bloom with a short
-  tint (0.1 s or less) that keeps the foe's outline and head readable;
-  keep sparks close to the point of contact; cap dust and puffs so the
-  target stays visible through a combo, Grask and Zephra included.
-- *Level colours:* every nameplate's level is coloured against the
-  hero's (grey far below, green below, yellow even, orange above, red
-  far above), and quest givers' "!" is yellow at her level and grey
-  when far below it, on the world, the minimap and the map.
+**Build:** Make every fight fair and readable, and let the player
+judge a foe before she pulls it.
 
-*Check:* a bot logs the number of foes in an attack each frame through
-the first 15 minutes and one fight in each band: never more than two
-(one on the road isles); every enemy attack in the log has a drawn
-shape at least 0.5 s before contact. In portrait recordings of a
-Westgate pull, a mixed Orchard fight and a Cinder Gull fight, a viewer
-can point to the attacker and its tell before every hit, walk out of
-each marked attack once and land a counter in its recovery; in a
-frame-by-frame capture of a three-hit combo the target's outline shows
-in every frame. One capture shows all five plate colours, and one
-shows a grey "!".
+- **Two attackers at most.** No more than two foes attack at once,
+  counting melee, flyers, gunners and a boss's adds together (the boss
+  itself does not count); the rest circle, posture or hang back. On
+  the road isles and starter camps (levels 1 to 3) the cap is one.
+- **Every attack has a tell and a recovery.** Each wind-up lasts at
+  least 0.5 s with its own pose and a ground or lane shape; an attack
+  that can knock her off an edge gets its own pale gust shape and at
+  least 0.8 s. A Cragram ram, a Zephyrling puff and a gunner's shot
+  look different from each other, and so do Harrow's dash, sweep and
+  chain phase. After each attack the foe holds a visible recovery in
+  which she can close or counter.
+- **Warnings from off screen.** A foe winding up outside the view or
+  behind her shows a red arc on the screen edge in its direction for
+  the whole wind-up.
+- **Hits you can see through.** Replace the white bloom on a hit with
+  a short rim tint (80 ms or less) and a squash; the foe's outline
+  stays readable on every frame and the next tell stays visible in sun
+  glare; death dust lasts 0.4 s or less and stays below the body's
+  mid-height.
+- **Con colours and levelled givers.** Nameplate levels take a colour
+  by the gap to her level: grey (3 or more below), green (1 or 2
+  below), yellow (even), orange (1 or 2 above), red (3 or more above).
+  A giver's "!" is yellow when the quest suits her level and grey when
+  well below, on the map, the minimap and overhead; a quest above her
+  level shows its level and is not offered yet.
 
-**Source.** Cratefall R3, M7 7 and A5 7: "the game lets one band-1
-camp robot and at most two outdoor robots attack at once (bosses
-aside) ... Orange and red ground rings telegraph attacks, a red edge
-arc warns of off-screen hits"; attacks wind up behind ground rings with
-recovery windows (`ZR/CATALOGUE.md`, M7 and A5;
-`showcase-zone-clean-room/docs/media/combat/README.md`, "A telegraph:
-red means leave", the shortest wind-up 0.5 s). Brasscap R2, M2 7 and
-A3 7: "plates show each foe's level with con colours, the minimap and
-map show yellow '!' givers"; hit flashes and falls "easy to follow"
-(`ZR/cleanroom-brasscap-r2/REVIEW.md`, M2, A3).
+**Check:** a bot logs attackers at once through 20 fights across all
+four altitude bands: never more than two, never more than one at
+levels 1 to 3. Time one tell of each type (none under 0.5 s); dodge an
+off-screen shot by its arc; a missed attack of each type leaves a
+visible counter window. In ten captured hits the foe's outline shows in
+every frame. A level-2 hero sees Old Butterhorn's plate in orange or
+red; the map shows grey and yellow "!" for one level-5 hero.
 
-### 3. Kitewick comes alive
+**Source:** Cratefall R3, M7 7 (the only zone at 7): "the game lets
+one band-1 camp robot and at most two outdoor robots attack at once
+(bosses aside) ... Orange and red ground rings telegraph attacks, a red
+edge arc warns of off-screen hits". Its media,
+`~/projects/game-demos/showcase-zone-clean-room/docs/media/combat/README.md`,
+"A telegraph: red means leave": "each attack has its own wind-up pose;
+the shortest is 0.5 s". A5 from Cratefall R3: "Attacks wind up behind
+ground rings ... with a recovery window". Con colours from Brasscap R2,
+M2 7: "plates show each foe's level with con colours, the minimap and
+map show yellow '!' givers and '?' turn-ins".
 
-Lifts **M1 4 → 6, A7 4 → 6, U10 4 → 6, M4 6 → 7**.
+### Borrow 3. Kitewick wakes up
 
-**Build.** Kitewick is a fine hub that stands still. Make it a village
-that goes about its day, and put other Reachwardens on the sky roads.
+**Lifts:** M1 4 → 6, A7 4 → 6, U10 4 → 6, M4 6 → 7.
 
-- *Work without a clock:* the sun never moves, so the village keeps
-  time by the ferry and a village bell, on a loop of six to ten
-  minutes. At least six named villagers have two or three places each
-  and walk between them: Ilse turns between her bench and the fan rack
-  to flex a new rib; Corwin walks from the dock bell to the mooring to
-  check the line; Tam carries a board out to test at the Kite Run
-  edge; Maren crosses the square; Wick pins a fresh card when bounties
-  refresh. Each has an idle at each work spot, a turn and a talk
-  gesture, and goes back to the task after talking. Shop and quest
-  prompts follow them within their stall or the dock.
-- *Townsfolk:* 8 to 12 unnamed folk (a sailcloth carrier, two hauling
-  a crate who stop to talk, children chasing a kite, fishers on the
-  dock) who walk set paths, sit on benches, and look up and point when
-  Mossback passes, the balloon comes into view or a happening starts;
-  during a kite raid they run indoors.
-- *Other Reachwardens:* 4 to 6 named adventurers, each with a level
-  and a title, who ride boards along the wind rivers, fight Cragrams
-  on Goatfell, turn up at happenings by name, and never touch the
-  hero's fights or loot.
-- *Chat:* an icon with an unread badge, never an open panel. It opens
-  to tabs (zone, trade, system) with lines from those adventurers and
-  villagers about what is happening: a happening starting, a rare
-  sighted, her level-up. She answers with four to six quick replies and
-  a few emotes, and someone nearby answers back.
+**Build:** Make Kitewick a town that goes on without the player, with
+other sky-farers in it and a light chat to hear them by.
 
-*Check:* stand in Kitewick square for 3 minutes with no quest open: at
-least six named villagers change place and at least eight townsfolk
-move; talk to Ilse at each of her two spots and the shop opens both
-times; when the balloon or a happening starts, at least three turn
-toward it and one calls it out before anyone speaks to the hero. In a
-15-minute run the badge lights at least five times with lines about
-things on screen, a quick reply is answered within 10 s, and at least
-two named adventurers are seen on the road isles.
+- **Routines.** At least six named Kitewick NPCs walk a loop of 2 or 3
+  stops on a cycle of about ten minutes: Ilse tests a fan at the rim,
+  Tam carries a finished board to the dock, Corwin meets the ferry,
+  Maren walks the square. A giver with something for the player is
+  back at her post when the player comes near, so the marker never
+  chases her. Each has an idle, a talk and at least one reaction:
+  cheering a level, ducking as the balloon passes low, turning to
+  watch Old Mossback when he sings.
+- **Townsfolk.** Six to ten folk who give no quests: kite flyers on
+  the rim, children chasing a kite, porters with crates, a fisher with
+  a line over the edge. Each says a one-liner when passed.
+- **Sky-farers.** Four named sky-farers with a level and a title (for
+  example "level 7, Twice Fallen") on their plates: a kite courier, a
+  spare-sail trader, a rookie board rider and a veteran. They travel
+  between the dock, the stalls and the bounty board, ride the wind
+  rivers, fight on the road isles and turn up at happenings; they
+  never take the player's kills or loot.
+- **Light chat.** A chat icon with an unread badge, never an open
+  window. It opens a sheet of the sky-farers' lines, which react to
+  what happens (a happening starting, a rare spotted, the player
+  earning her board, Harrow beaten), four to six quick replies (wave,
+  ask about the wind, ask where a merchant is, call for the raid) and
+  three emotes. No typing. A reply never goes into an open shop or
+  quest conversation.
 
-**Source.** Cratefall R3, M1 7 and U10 7: "Simulated adventurers chat
-about what is happening, turn up at the supply drop by name ... and
-answer quick replies; Kestrel reacted to a level-up; residents and
-adventurers pass through the square"
-(`showcase-zone-clean-room/docs/media/features/README.md`, "Simulated
-adventurers" and "Zone chat"). Brasscap R2, U10 7: chat "an icon with
-a '1 for you' badge" and quick replies. Outside bar for A7 (no zone
-reaches 7): a WoW or GW2 hub, NPCs on routines with an idle and a talk
-loop each, and ambient townsfolk who aren't givers (`ZR/CATALOGUE.md`,
-A7).
+**Check:** ten minutes watched from Kitewick square without starting a
+quest: at least six NPCs in two or more places, at least six
+townsfolk, two sky-farers travelling and one exchange on its own. In a
+fifteen-minute session at least three sky-farers are seen, two at a
+happening. Force a balloon arrival and the chat line names it; open the
+badge by touch and on desktop, send two replies and get named answers
+within 5 s; close it and the badge clears.
 
-### 4. Edges that hold, and a camera that stays out of the rock
+**Source:** Mossgate R2, M1 7 and U10 7: "Named adventurers with
+levels ... cross the yard and thicket, bark overhead and react in chat
+to the braziers you lit", and "a badge opens a readable sheet of six
+quick replies". Cratefall R3, M1 7: "Simulated adventurers chat about
+what is happening, turn up at the supply drop by name ... and answer
+quick replies"; media
+`~/projects/game-demos/showcase-zone-clean-room/docs/media/features/adventurers-p.jpg`
+and `zone-chat-p.jpg`. Routines are the outside bar for A7 (best 6):
+"NPCs on routines ..., an idle and a talk loop each, and a few ambient
+townsfolk who aren't quest givers"; closest, Brasscap R2, whose trap
+("Larkin walked off between visits so the waypoint chased her") is why
+the back-at-post rule is here.
 
-Lifts **W10 5 → 6, P4 4 → 6, G4 6 → 7, M9 5 → 7** (with fixes
-7, 9 and 13).
+### Borrow 4. Edges that hold and a camera that stays out of the wall
 
-**Build.** Falling is the danger, but one the player chooses, not one
-a goat or a wisp chooses for her, and the camera never sits inside the
-scenery.
+**Lifts:** P4 4 → 6, W10 5 → 6, G4 6 → 7, M9 5 → 7 (with the aim
+toggle fix).
 
-- *Rails where the road runs:* rope handrails or nets at hip height
-  along both Westgate to Kitewick spans and every rope bridge and
-  plank walk on a marked route (the board still flies over them); a
-  low stone lip or a wind-wall along the Crown's fighting rim and
-  every arena rim; a lip, fence or hedge on any edge within 2 m of a
-  marked path. Set rails back at the turns so foot and board can
-  steer. Off the road the sky stays open, and the Crown keeps a wide,
-  marked opening for a deliberate dive and catch.
-- *Knock-offs by choice:* foes can knock her off an open edge, never
-  off a marked bridge or an arena.
-- *A short way back:* after a fall that isn't caught, she is back on
-  the route within 10 s and within about 60 m of where she fell (a
-  shrine or catch-post at each bridge end); the fee stays.
-- *A landmark ahead on every leg:* Kitewick's roofs, the Goatfell vent
-  vane, the Windheart, framed where each leg opens.
-- *A camera on a spring arm:* it pulls in before a wall, pillar,
-  eave, mast or net fills the view and eases back after; thin things
-  between camera and hero fade; in a fight it keeps the hero and her
-  target both in frame; first-person aim never opens facing a wall.
+**Build:** Falling stays the danger where the player chooses it,
+never where she is just following the road, and the camera never
+hides the fight inside the scenery.
 
-*Check:* cross both starter bridges both ways on foot and run the
-Crown rim during a knock-back attack: no fall from a marked bridge or
-arena; a bot walks every marked leg from a new game to the Crown and
-never stops for more than 1 s; after a forced fall she is back on the
-route within 10 s; a full camera orbit at the bridge turns, the
-Goatfell landing and the Crown rim keeps near geometry out of the lens;
-of 100 random play frames in Kitewick, on Goatfell and on the Cinder
-Gull's decks, none has near geometry over more than a quarter of the
-screen.
+- **Hand-lines and rims.** Every rope bridge on a marked route gets
+  side ropes at hip height that stop a knock-back (a jump still clears
+  them). Every fighting floor at an edge (shrine arenas, the Crown, the
+  Cinder Gull's decks, the Rootvault galleries) gets a low wall, a rope
+  rail or a cyan wind curtain that throws her back once. Deliberate
+  jump and dive launches show as a break in the rail with a wind
+  ribbon to the landing; off the marked routes edges stay open.
+- **The next landing in view.** At each choice on the main path, from
+  normal player height, the next crossing and its landing show
+  together: rope pennants on walking bridges, cyan streamers on
+  board-only spans.
+- **A quick way back.** After a fall from a marked route she can be
+  back where she fell in 60 s or less: each wind shrine she wakes at
+  has an updraft or gust vent up to its own island's road.
+- **No snags.** Along every marked route she slides along props
+  instead of stopping; NPCs nudge her aside instead of overlapping.
+- **The camera pulls in, never through.** The follow camera pulls in
+  before a wall, pillar, eave or rope net rather than sitting inside
+  it, and thin things between it and the hero (masts, posts, lanterns)
+  fade to see-through. In a fight it keeps the hero and her target
+  both in frame.
 
-**Source.** Outside bars; no zone reaches 7 on W10, G4 or P4. W10:
-"a railed or blocked lethal edge wherever a path runs beside it, no
-snag on a waymarked route" and Wind Waker's landmark always in view.
-G4: "the play camera never sits inside a wall, porch or tent; a fight
-keeps the foe and the hero in frame". P4: "a camera spring arm that
-never ends up inside rock ... the camera pulls in rather than clipping
-through" (Breath of the Wild) (`ZR/CATALOGUE.md`, W10, G4, P4).
-Closest: Brasscap R2, W10 6 (the Longrope deck crossed end to end
-without a fall); Cratefall R3's
-`showcase-zone-clean-room/docs/media/alignment/camera-framing-before.jpg`
-and `camera-framing-after.jpg`.
+**Check:** the bot walks every main-quest leg with no stop against
+geometry longer than 1 s. On six rope bridges, ten forced knock-backs
+each toward the drop never push her off, and a dive from a marked
+launch still works. At each main-path choice the next landing is named
+before moving. After a fall from any marked route the way back takes
+60 s or less. Fifty frames from fights in Kitewick, on the Cinder Gull
+and on the Crown: no frame has the camera inside geometry or a near
+object over more than a quarter of the frame, and the target is in
+every one.
 
-### 5. A quiet HUD
+**Source:** the outside bar (W10, G4 and P4 all best 6). W10: "a
+railed or blocked lethal edge wherever a path runs beside it, no snag
+on a waymarked route". P4: "a camera spring arm that never ends up
+inside rock ... the camera pulls in rather than clipping through"
+(Breath of the Wild). G4: "the play camera never sits inside a wall,
+porch or tent; a fight keeps the foe and the hero in frame". Closest,
+Brasscap R2, W10 6: "Roads, telegraph lines and pennants lead to
+places ... the Longrope deck was crossed end to end without a fall".
+The aim toggle is Pine Hollow R2, M9 8: "Right-click toggles the
+sights by default (hold is a setting)".
 
-Lifts **U3 4 → 6, U11 6 → 7** (U4 stays `?` until a real phone).
+### Borrow 5. A HUD that stays quiet
 
-**Build.** Show what changes, when it changes, and keep the middle for
-the sky.
+**Lifts:** U3 4 → 6, U11 6 → 7 (U4 stays `?`).
 
-- *Health only in a fight:* health hides 5 s after the last foe and
-  damage and comes back the moment either returns; stamina shows only
-  while it changes.
-- *One toast slot:* one line at a time, 2.5 s each, queued, off the
-  middle, repeated pickups grouped; never a pile. Hints use the same
-  line, once each, the first time they matter.
-- *One chip under the minimap:* it shows the tracked leg while
-  exploring; a live activity takes it over (a happening's timer and
-  tier, a gather count, a race clock) and hands it back at exit or
-  expiry. A happening announces itself with a 2 s line at the top,
-  never a card in the middle.
-- *Banners at the top, never in a fight:* level-up, discovery and
-  quest-complete banners run 2.5 s or less at the top and wait until a
-  fight ends.
-- *A clear middle:* between 30 and 70 % of the width and 22 and 75 %
-  of the height, only prompts, combat numbers, the crosshair and the
-  waypoint.
-- *Buttons that never move:* the right-thumb cluster has fixed slots
-  whose icons change with context (board, aim, swap) but whose centres
-  don't, in each orientation; at most seven in a fight; an empty tonic
-  leaves the cluster; rare actions go in the menu. Text keeps a
-  backing that reads against sunlit cloud.
+**Build:** At rest the screen shows the sky, the tracker, the minimap
+and the thumbs; everything else appears when it changes and fades when
+it doesn't.
 
-*Check:* in portrait and landscape, ride into Kitewick, swap from
-board to crossbow, take a discovery and a loot payout while the
-balloon timer runs, then enter a fight: one chip, at most one toast,
-seven or fewer fight buttons, the leg back when the timer ends, health
-gone 5 s after the fight. A capture at rest in Kitewick shows no
-health bar; a frame census over a 15-minute run never finds two toasts
-at once or anything but prompts, numbers, crosshair and waypoint
-inside the middle box; an overlay of button positions across
-exploring, fighting, aiming and riding shows every button in one of at
-most seven fixed places.
+- **Health only when it matters.** Health shows in a fight or when
+  hurt, stamina while spent or recovering; both fade 3 s after they are
+  full and the fight ends.
+- **One notice at a time.** One notice slot high on the screen shows
+  one thing for 2.5 s: level, place, quest done, a happening starting.
+  Others queue. Loot lines go to a small feed at most two lines deep,
+  away from the centre.
+- **One chip under the minimap.** A joined happening or a timed board
+  run takes a single chip there, with its name and timer, then the
+  tracked route returns. No happening card mid-screen.
+- **The middle belongs to the game.** Between 30 and 70 % of the width
+  and 22 and 75 % of the height show only prompts, damage numbers, the
+  crosshair and the waypoint.
+- **Thumb buttons never move.** Board, swap, boost and aim fill fixed
+  slots anchored from the safe area in each orientation; a context
+  action swaps in its own slot without shifting the others; at most
+  seven fight buttons, each at least 44 pt; an empty tonic slot hides.
+- **Hints once.** Each hint (board, gust, hitting a flyer) shows once,
+  at its first usable moment, in the notice slot for 4 s, and never
+  repeats, even after Continue.
 
-**Source.** Outside bar for U3 (no zone reaches 7): Jake's HUD rulings
-(UIP 2026-11-03, HUDG 2026-11-19), "nothing permanent and busy, one
-chip under the minimap that an activity takes over, one toast slot for
-2.5 s, HP only in combat ... right-thumb buttons that never move";
-Genshin and Where Winds Meet for how little shows at rest
-(`ZR/CATALOGUE.md`, U3). Closest: Cratefall R3, U3 6 ("HP is hidden
-until a fight brings the target"), media
-`showcase-zone-clean-room/docs/media/alignment/hud-budget-portrait.jpg`
-and `hud-budget-landscape.jpg` (thumb-button count never over seven).
+**Check:** a capture at rest while exploring shows only the tracker,
+the minimap, the stick and the thumb cluster. Ten staged busy moments
+(loot, a discovery and a level at once; a happening mid-fight) never
+show more than one notice and nothing but the allowed items in the
+centre box. The thumb buttons sit at the same pixels on foot, in a
+fight, on the board and aiming, in portrait and landscape. Each hint
+appears once in a fresh fifteen-minute run and not again after
+Continue.
+
+**Source:** the outside bar (U3 best 6): Jake's HUD rulings, "nothing
+permanent and busy, one chip under the minimap that an activity takes
+over, one toast slot for 2.5 s, HP only in combat, chat as an icon with
+a badge, and right-thumb buttons that never move". Closest, Cratefall
+R3, U3 6, media
+`~/projects/game-demos/showcase-zone-clean-room/docs/media/hud/README.md`,
+"A busy fight": "The notice lane shows one thing at a time and the
+feed two". Hints once: Cratefall R3, U11 7, "Each tip ... appeared
+once, near the action that needed it, in player terms".
 
 ## 3. Projected scores
 
-After the fix-first list and the five borrows, assuming every check
-passes. Only changed rows are listed; every other row keeps its merged
-score.
+After the fix-first list and the five borrows. Only changed rows; every
+other row keeps its review score.
 
-| Row | Now | After | Why                                         |
+| Id  | Now | After | Why                                         |
 |-----|----:|------:|---------------------------------------------|
-| G4  |   6 |     7 | Borrow 4: spring-arm camera, framed legs    |
-| G6  |   6 |     7 | Borrow 2: tint not bloom, sparks at contact |
-| W1  |   5 |     7 | Fixes 2, 3, 6; borrow 1                     |
-| W5  |   6 |     7 | Fixes 10 to 12: a fair, beatable finale     |
-| W9  |   5 |     7 | Borrow 1: notices and set pieces on a clock |
-| W10 |   5 |     6 | Fix 7; borrow 4 rails and a short way back  |
-| M1  |   4 |     6 | Borrow 3: routines, adventurers, chat       |
-| M2  |   5 |     7 | Borrow 2: level colours, grey and yellow !  |
-| M4  |   6 |     7 | Borrow 3 chat; fixes 4, 5                   |
-| M6  |   5 |     7 | Borrow 1: loaned crossbow, ends on board    |
-| M7  |   4 |     6 | Fix 2; borrow 2: two attackers, tells, arcs |
-| M9  |   5 |     7 | Fix 13 toggle; borrow 4 camera; edge arcs   |
-| M12 |   5 |     6 | Borrow 1; fix 12                            |
-| A3  |   6 |     7 | Borrow 2: hit tint keeps the outline        |
-| A5  |   6 |     7 | Borrow 2: a tell and recovery per foe       |
-| A7  |   4 |     6 | Borrow 3: work loops, talk turns, reactions |
-| U2  |   0 |     6 | Fix 1: a detailed loading screen            |
-| U3  |   4 |     6 | Borrow 5                                    |
-| U10 |   4 |     6 | Borrow 3: chat icon and badge; shop as now  |
-| U11 |   6 |     7 | Borrow 5 hint line; fix 3 and the practice  |
-| P4  |   4 |     6 | Fixes 7, 9; borrow 4                        |
-| P5  |   5 |     7 | Fix 8 and fix 14's long clean run           |
-| P7  |   4 |     7 | Fix 14: a clean level 1 to victory run      |
+| G4  |   6 |     7 | Camera pulls in, fights in frame (B4)       |
+| G6  |   6 |     7 | Hits readable, no white-out (B2)            |
+| W1  |   5 |     7 | Safe first road, flight early (F2, F4, B1)  |
+| W5  |   6 |     7 | Crown rim, no reset, tuned phase one (F9)   |
+| W9  |   5 |     7 | Notices 20-40 s, three set pieces (B1)      |
+| W10 |   5 |     6 | Rails, landings, way back (F7, B4)          |
+| M1  |   4 |     6 | Routines, townsfolk, sky-farers (B3)        |
+| M2  |   5 |     7 | Con colours, grey and yellow "!" (B2)       |
+| M4  |   6 |     7 | Tracker keeps main quest, chat (F12, B3)    |
+| M6  |   5 |     7 | Windglass fixed, ends on a payoff (F3, B1)  |
+| M7  |   4 |     6 | Attacker cap, tells, gunners fixed (F5, B2) |
+| M9  |   5 |     7 | Toggle aim, camera out of walls (F11, B4)   |
+| M12 |   5 |     6 | Opening and finale stop wearing (B1, F9)    |
+| A3  |   6 |     7 | Rim tint and squash instead of bloom (B2)   |
+| A5  |   6 |     7 | Distinct tells and recoveries (B2)          |
+| A7  |   4 |     6 | Routines, idles, reactions (B3)             |
+| U2  |   0 |     7 | A staged, painted loading card (F1)         |
+| U3  |   4 |     6 | One notice, one chip, HP in fights (B5)     |
+| U10 |   4 |     6 | Chat icon, badge, quick replies (B3)        |
+| U11 |   6 |     7 | Hints once, at the moment of need (B5)      |
+| P4  |   4 |     6 | Seam, snags, clipping, rails (F7, F8, B4)   |
+| P5  |   5 |     7 | Mossback save, Belfry stall fixed (F6, F7)  |
+| P7  |   4 |     7 | A clean level 1 to victory run (F14)        |
 
-| Category | Now  | After | Sum     |
-|----------|-----:|------:|---------|
-| G        | 6.3  | 6.7   | 40 / 6  |
-| W        | 6.5  | 7.0   | 84 / 12 |
-| M        | 5.5  | 6.5   | 78 / 12 |
-| A        | 5.9  | 6.4   | 51 / 8  |
-| U        | 5.5  | 6.6   | 66 / 10 |
-| P        | 5.3  | 6.5   | 39 / 6  |
-| Overall  | 5.84 | 6.61  | mean    |
+| Category | Now |   After |
+|----------|----:|--------:|
+| G        | 6.3 |     6.7 |
+| W        | 6.5 |     7.0 |
+| M        | 5.5 |     6.5 |
+| A        | 5.9 |     6.4 |
+| U        | 5.5 |     6.7 |
+| P        | 5.3 |     6.5 |
+| Overall  | 5.8 | **6.6** |
 
-U4 and P6 stay `?` until a real iPhone. M11 stays at 4: nothing here
-gives the world a rhythm of its own. P7 at 7 assumes fix 14's clean
-run needs no help; if it does, P7 is 5 and P 6.2. W9 at 7 and M6 at 7
-assume borrow 1's timed check passes in both runs; with one run short,
-each is 6 and the overall is about 6.58.
+U4 and P6 stay `?` until a real phone. P7 reaches 7 only if the clean
+run is recorded and a reviewer can repeat it; without that, 6. The
+rows left furthest under 7 are M11 4 and the A and P rows at 6.
 
 ## 4. Not this round
 
-- M11 4: weather that keeps the fixed sun (squalls, a wind shift that
-  reroutes the rivers) and a longer return clock.
-- G2 and P1 6: plain block props (balloon basket, glow-bridge pylons,
-  Crown pillars, the box crossbow) and bare house walls up close.
-- G5 6: altitude bands told apart by light and palette, not props.
-- A1 6: gear that shows on the outfit; the glaive through her head.
-- A6 6: one shared NPC body and face; trades read from signs.
-- W6 6 and W8 6: no arena or multi-wave fight, no extra dungeons;
-  caches that pay more than materials.
-- M5 6: a long sink for marks (2,152 idle at level 10).
-- U10's shop half: sell-all-loot, stats on the first tap.
-- U6 6: altitude cues and giver icons on the minimap.
-- U8: a paper-doll view of the hero.
-- P6 `?`: 1.9 M triangles and 420 draw calls at Goatfell need a phone;
-  the real-phone run should still log frame pacing and heat at
-  Goatfell and the Crown, but no tuning pass this round.
+- No day, night or weather (M11 4): passing squalls or a wind that
+  turns on a cycle would fit the fixed golden hour; next round.
+- Thin loot and an idle long sink (M5 6): caches give generic
+  materials, 2,152 marks sat idle at level 10, the balloon's "rare
+  goods" is one tonic; selling is one item per tap.
+- Secrets are tallies found by position readout (W8 6).
+- No arena or wave fight beyond bounties and the Kite Raid (W6 6).
+- Plain block props (P1, G2 6): balloon basket, glow-bridge pylons,
+  Crown pillars, the box-built crossbow.
+- One warm grade from road to summit (G5 6).
+- One body for all 16 NPCs, simple faces (A6 6); the hero's outfit
+  never changes with gear (A1 6).
+- Minimap without an altitude cue, givers as dots (U6 6); lean desktop
+  HUD with no target frame or buffs (U5 6).
+- Slopes halve running speed (M8, A2).
+- Real-phone frame rate and heat (P6): 1.9 to 2.2 M triangles and up
+  to 460 draw calls at Goatfell need a budget.
 
-## 5. Where the drafts differed
+## Where the drafts differed
 
-- **Starter road (fix 2): Codex only, kept.** The review names four
-  Cragrams at the gate and flyers blowing a level-1 hero off bridges
-  as the opening's first gap (top gap 1, M7); an unfair early death is
-  fix-first by the writer brief. Opus had the calm start inside its
-  first borrow; its numbers (40 m, lowest health 60 %) went into the
-  fix's check.
-- **Snags and broken route legs (fix 7): Codex only, kept and joined
-  with Opus's Bartleby fix.** The Gale Road through an island, no way
-  home from the Crown and half-speed slopes are in the review (W10,
-  M8, from the room's own notes) and in the hero's path; Opus had them
-  under "not this round".
-- **Stale Talk prompt and tracker wrap (in fix 5): Codex only, kept.**
-  Both are in the review (U3, U9).
-- **Camera pull-in: Codex had it as a fix, Opus as a borrow.** Kept in
-  borrow 4, where it lifts G4 and P4 with the rails; desktop aim stays
-  a fix (13).
-- **Borrow 1: joined.** Opus's clock (set pieces, notices, board by a
-  set minute) with Codex's loaned crossbow, practice target, board
-  trial and return glide, which also answer the windglass flyer
-  problem. Board by 12:00, between Opus's 10 and Codex's 15.
-- **Borrow 2: joined.** Opus's level colours and grey "!" (M2 5:
-  the review found neither) with Codex's per-foe tells and recoveries
-  (A5).
-- **Borrow 3: Opus's fuller version kept.** Codex put chat and
-  adventurers under "not this round"; but M1 reaches 7 only in a zone
-  with simulated adventurers and chat, and U10 at 4 is one of the
-  room's lowest rows. Codex's work routes for Ilse and Corwin and the
-  balloon reaction went into the Build text.
-- **Borrow 5: joined;** Codex's toast grouping, chip hand-back and
-  text backing added to Opus's list.
-- **Projections:** recomputed for the merged five. Higher than both
-  drafts (Opus 6.56, Codex 6.4) because the joined borrows carry both
-  drafts' lifts: W9 and M6 to 7 (Codex), M2, M9, U2 6 and P5 7 (Opus),
-  A5 7 (Codex). U2 is 6, not Codex's 5, because the loading screen
-  now has the toy and stages of the best one.
-- **Fixes both drafts had:** all others; none was dropped, each is in
-  the review's fix-first list or its notes.
+- **Board timing (B1).** Opus put a loaner board in hand by minute 6
+  and made windglass a glow-bridge tune; Codex kept windglass as the
+  board's gate and set the board at minute 10. Kept Opus's: both
+  review runs reached Kitewick inside five minutes, so a board at the
+  first hand-in is in reach, and it puts the zone's signature in the
+  hand before any hunt (the source's own shape). Took Codex's first
+  ride (a ten-second cyan lane through two kite ribbons) and its rule
+  for what counts as a notice.
+- **Con colours (B2).** Opus had them in B2; Codex left them for next
+  round. Kept: M2 5 → 7 is a cheap lift in a weak category and five
+  zones show the shape.
+- **NPC routines and townsfolk (B3).** Opus had routines for every NPC
+  plus townsfolk; Codex had three sky-farers only and left routines
+  out. Kept routines (A7 4 is one of the lowest rows) but for at least
+  six NPCs, not all sixteen; four sky-farers, a middle count.
+- **Next-landing markers and Crown descent (B4).** Codex only. Kept
+  the pennants and streamers in B4 and the Crown descent in fix
+  first 7; both answer W10 notes. Opus's 60 s way back and rails
+  stayed.
+- **A5 recoveries (B2).** Codex only. Kept: same borrow, same source,
+  and A5 is one of the A rows to lift.
+- **Ledge gunners.** Codex had a fix-first item; Opus folded it into
+  B2. Kept as fix first 5: the review names an unfair death.
+- **Collisions and clipping (F8).** Codex had a fuller list (Tam, foes
+  on knock-back, pillar tops, glaive through the head); Opus had only
+  the basket and put snags in B3. Joined into one fix-first item; the
+  review backs each one (A1, A5, P2, P4).
+- **Talk prompt and marker jump on a fall.** Codex only; both are in
+  the review (U3, U9). Joined into fix first 10 and 12.
+- **Landscape HUD overlaps.** Codex only; kept as fix first 13, minus
+  its "orphaned word", which the review does not record.
+- **Kite Raid holding its ground.** Codex had it as fix first; Opus
+  noted it as not this round. Dropped: the review never played the
+  raid (it saw it in the media package) and names no fault in it.
+- **The Cinder Gull gangway walk.** Codex only, inside a routes item.
+  Dropped: the review records no fault there; the Gull's camera trouble
+  is covered by B4.
+- **Camera clearance.** Codex had it in fix first; Opus in B3. Kept in
+  B4, where its check sits with the rails.
+- **Crown fall rule.** Opus kept Harrow's damage; Codex retried from
+  the phase start. Merged as "resumes in its current phase, never at
+  full health".
+- **Projections.** Recomputed for this five, not averaged: P7 7 if the
+  clean run is recorded (Opus held 6, Codex 7), U2 7 for a staged
+  painted card (Opus 7, Codex 6), M7 and U3 held at 6 (Codex 7) as a
+  borrow seldom adds more than two.
 
 ```json
 {"room": "Sky Reach", "slug": "sky-reach", "author": "merged",
  "review_sha": "7dfbbcf8ca594e8c840821921ae095557d98b773",
- "fix_first": ["Detailed loading screen", "Survivable starter road",
-  "Windglass step finishable", "Quest windglass not sellable",
-  "Tracker keeps main quest, prompts clear",
-  "Elite off the level-2 route", "Snags and broken route legs",
-  "Mossback save loads under the world", "Storm Crown floor seam",
-  "No happenings during a boss", "Free Zephra marked required",
-  "Final fight: fall keeps progress, phase one tuned",
-  "Desktop right-click aim toggle", "Clean level 1 to victory run"],
- "borrows": [
-  {"title": "A first fifteen minutes that climbs to the board",
-   "criteria": ["W1", "W9", "M6", "M12"],
-   "source": "Brasscap R2, Cratefall R3"},
-  {"title": "Fights you can read and survive",
-   "criteria": ["M7", "M2", "G6", "A3", "A5"],
-   "source": "Cratefall R3, Brasscap R2"},
-  {"title": "Kitewick comes alive",
-   "criteria": ["M1", "A7", "U10", "M4"],
-   "source": "Cratefall R3, Brasscap R2, outside (A7)"},
-  {"title": "Edges that hold, and a camera that stays out of the rock",
-   "criteria": ["W10", "P4", "G4", "M9"],
-   "source": "outside (W10, G4, P4)"},
-  {"title": "A quiet HUD",
-   "criteria": ["U3", "U11"],
-   "source": "outside (U3), Cratefall R3"}],
- "projected": {"G": 6.7, "W": 7.0, "M": 6.5, "A": 6.4, "U": 6.6,
+ "fix_first": ["No loading screen",
+               "First road kills a level-1 hero",
+               "Windglass step stalls",
+               "Elite Old Butterhorn on the level-2 route",
+               "Ledge gunners shoot from out of reach",
+               "Save on Old Mossback loads below the world",
+               "Crown seam, Belfry glide, Gale Road and Crown descent",
+               "Snags and clipping bodies",
+               "Crown finale resets on a fall and drags; Free Zephra optional",
+               "Happenings and Talk prompt during fights",
+               "Desktop right-click aim is a hold",
+               "Tracker loses the main quest; quest items sellable",
+               "Landscape HUD overlaps",
+               "No clean level 1 to victory run"],
+ "borrows": [{"title": "The sky in your hands by minute six",
+              "criteria": ["W1", "W9", "M6", "M12"],
+              "source": "Mossgate R2 (W9, W1, M6), Cratefall R3 (W1, M6)"},
+             {"title": "Fights you can read before they hit",
+              "criteria": ["M7", "M2", "G6", "A3", "A5"],
+              "source": "Cratefall R3 (M7, A5), Brasscap R2 (M2)"},
+             {"title": "Kitewick wakes up",
+              "criteria": ["M1", "A7", "U10", "M4"],
+              "source": "Mossgate R2 and Cratefall R3 (M1, U10); outside (A7)"},
+             {"title": "Edges that hold and a camera that stays out of the wall",
+              "criteria": ["P4", "W10", "G4", "M9"],
+              "source": "outside (W10, P4, G4); Pine Hollow R2 (M9)"},
+             {"title": "A HUD that stays quiet",
+              "criteria": ["U3", "U11"],
+              "source": "outside (U3); Cratefall R3 (U3, U11)"}],
+ "projected": {"G": 6.7, "W": 7.0, "M": 6.5, "A": 6.4, "U": 6.7,
                "P": 6.5}}
 ```

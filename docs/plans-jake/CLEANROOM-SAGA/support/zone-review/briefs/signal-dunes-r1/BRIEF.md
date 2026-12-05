@@ -3,541 +3,639 @@
 > Written by: Claude (Opus 5.5, merger). Drafts by Claude (Opus 5.5)
 > and Codex (GPT 6.2 sol), each blind.
 
-| Field      | Value                                              |
-|------------|----------------------------------------------------|
-| Room       | Signal Dunes (`signal-dunes`)                      |
-| Repo       | `~/projects/game-demos/signal-dunes-clean-room`    |
-| Review SHA | `5c253924807a27d7f932311493db604990b2aacf`         |
-| Author     | merged (from `opus.md` and `codex.md`)             |
-| Round      | R1, redo against the catalogue rebuilt by ZR14     |
-| Date       | 2026-12-03                                         |
+| Field      | Value                                                 |
+|------------|-------------------------------------------------------|
+| Room       | Signal Dunes (`signal-dunes`)                         |
+| Repo       | `~/projects/game-demos/signal-dunes-clean-room`       |
+| Review SHA | `5c253924807a27d7f932311493db604990b2aacf`            |
+| Overall    | 5.94 (2 `?`: U4, P6)                                  |
+| Categories | G 6.00, W 6.92, M 6.25, A 5.50, U 5.50, P 5.50        |
+| Weakest    | A, U and P (5.50 each), then G (6.00) and M (6.25)    |
+| Round      | 1 (a redo against the catalogue rebuilt 2026-12-04)   |
+| Merged     | 2026-12-05, from `opus.md` and `codex.md`             |
 
-| Category                      | Score | `?` |
-|-------------------------------|------:|----:|
-| G Graphics                    |  6.00 |   0 |
-| W Zone, content, world        |  6.92 |   0 |
-| M Good and fun MMO            |  6.25 |   0 |
-| A Animated and detailed       |  5.50 |   0 |
-| U UI and HUD                  |  5.50 |   1 |
-| P Polished, no slop           |  5.50 |   1 |
-| **Overall**                   |  5.94 |   2 |
+The review's verdict: close on content, short on feel. The ten-chapter
+quest, the Lastwater hub, the biomes and the walking mountain are
+there; the minute-to-minute is not. Fights throw four to six foes at a
+hero before she is taught to fight, the camera hides her behind walls
+and monsters, the camel is slower than her feet, pins point through
+walls, the phone HUD is busy, there is no loading screen and nobody
+else is out on the sand. This brief fixes the broken things first,
+then spends its five borrows on fair fights, the camera, other
+travellers, a town at work and a quiet HUD.
 
-**Weakest:** A, U and P (5.50 each), then G (6.00) and M (6.25); every
-category is under 7. The lowest rows are U2 0, U3 4 and A7 4, then a
-row of 5s the player meets every minute: M7 fair fights, G4, P3 and P4
-camera, W10 routes, M1 and U10 the missing other people.
-
-The review in one line: the content is there (a written ten-chapter
-quest, a real hub, biomes that read, a mountain that walks); the
-minute-to-minute is not (unfair fights before you are taught to fight,
-a camera that hides the hero, a slow camel, pins through walls, a busy
-HUD, no loading screen). Fairness and the camera first.
+Keep: the main quest and its walking-mountain ending, the traversal
+kit (whip, camel race, dune slide, Singer ride, first-person bow),
+Lastwater's warden, shops, board and archivist, and the shop and
+journal UI.
 
 ## 1. Fix first
 
-Everything here is broken or missing today; confirm each is still
-broken before fixing it. Words only; each item stands alone.
+Everything broken, before any new work. Each item: what is wrong,
+where a player meets it, and the check that shows it is fixed. Confirm
+each is still broken before fixing it.
 
-1. **There is no loading screen.** From a cold start the player stares
-   at a flat dark brown page for 4 to 8 seconds before the title fades
-   in. Build one worth looking at, from the first painted frame: the
-   Sleeper on the skyline over the Salt Road at dawn with a short
-   caravan line, the zone's name, one line of Lastwater lore that
-   changes each visit, a practical tip that rotates every 4 to 5 s
-   (drink from the waterskin, crack the lash at a rock lip, draw the
-   bow to aim, dodge out of red), progress named in player words and
-   tied to the real load stages (the sand, the town, the people, the
-   creatures, the Sleeper), and a small toy to touch while it loads (a
-   dune you drag a finger through, or a lash to crack at a paper kite).
-   Check: on a throttled cold load at phone size, no frame of bare
-   background after the first 200 ms, the tip changes at least twice
-   and the progress passes every named stage; a warm load opens the
-   title as soon as it is ready.
-2. **The spawn is not safe.** At the Broken Caravan, skitterers reach
-   and kill an idle level-1 hero in about 40 s, before any control has
-   been taught. Keep Imra and the starting pocket safe. Check: from New
-   Game, idle 120 s at the wreck and take no damage; the wreck's
-   skitterers attack only after the player has moved and been shown
-   the attack.
-3. **A level-1 hero dies on the main road.** Between the wreck and
-   Lastwater, four level-3 jackals and a rare Pale Howler meet a
-   level-1 hero (a death at about 2:04). Check: no pack above level 2
-   and no rare within 30 m of the Salt Road between the wreck and the
-   gate; a careless attack-only bot at level 1 walks the road to the
-   gate without dying in five runs.
-4. **The Singer ride can kill you.** A Gilt Finback killed the hero
-   during the required Singer ride. Keep the hook, the mount and the
-   ride line clear of outside attacks through the dismount. Check: five
-   rides with the rare alive nearby end with the hero alive and no
-   incoming hit from hooking to dismount.
-5. **Old Clatter kills unseen, then vanishes; Rusk joins by accident.**
-   Old Clatter killed a full level-6 hero in about 10 s and was gone
-   from the world after the death; Captain Rusk joined a nearby
-   Redwall fight before the player sought him out. Show Clatter's
-   emergence with a tell long enough to back off, bring him back after
-   a death, and keep Rusk out of nearby fights until his marked
-   encounter. Check: return to Clatter's lair after a death and he is
-   there within a minute; clear the Redwall pack near Rusk with Rusk
-   out of combat, then enter his encounter on purpose and it starts.
-6. **The camel is slower than your feet, stalls and throws you.** The
-   trot (5.5 m/s) loses to the run (6.4 m/s); on open dunes the camel
-   drops to 0 to 0.5 m/s for 4 to 10 s (five times on one race leg) and
-   throws the rider. The first thumb move after a straight road can be
-   pulled off course by the camera's own yaw. Make the trot at least
-   7.5 m/s on firm sand, keep a stamina gallop, and let the first stick
-   input steer. Check: 30 m at a steady trot in 4 s or less; over five
-   race legs the camel never stays under 2 m/s for more than 1 s and
-   never throws the rider; ride out of the pen and finish three laps
-   including the dune bend, holding forward on the marked course.
-7. **The Dry Run is out of order.** Hask says "You rode Patience to the
-   Erg and back" before the hero has ever mounted her, and after a
-   death in the race "Go!" fires while she stands on foot at the
-   respawn pool. Check in one save: an unlocked but unridden camel gets
-   first-ride lines; the ride to the Erg and back earns Hask's line and
-   opens the race; a death mid-race ends that attempt with a fail line;
-   a retry starts one fresh countdown, mounted, at the start.
-8. **Old Nettle's shop hides his talk; the board answers only when
-   faced.** With the step "Talk to Old Nettle" active, the player gets
-   the shop and cannot find the talk. Check: at his stall, while a step
-   needs him, Talk and Shop are both selectable from one standing spot
-   with Talk first; the board's prompt shows from any side within 3 m
-   of its marked approach.
-9. **Gold pins point through walls.** The waypoint to Old Nettle runs
-   across the well into his stall wall (four tries to reach him), and
-   the line out of Patience's pen runs into the rails. Lead pins
-   through real entrances and leave room to stand at the street side
-   of stalls. Check: a bot that only follows the arrow reaches Nettle
-   from both sides of the well and leaves the pen with no stop over 1 s
-   and no backtrack.
-10. **Desktop aim is a hold, not a toggle.** Right-click aim drops when
-    the button is released. Check: with the bow or rifle out, one
-    right click enters first-person aim and it stays after release; a
-    second click leaves it; holstering or switching to the blade
-    restores third person; touch aim still enters and exits.
-11. **Tracking and dialogue choices don't stick.** "Stop tracking" on
-    the main quest leaves it Tracked; a Caravan Under Attack can push
-    the main step out of the capped tracker; some dialogue choices
-    loop back or advance the step anyway. Check: stop and re-track the
-    main quest and the journal, tracker and marker agree each time; with
-    the main quest tracked, trigger the caravan event and the next
-    story step stays shown; at a multi-choice main-quest talk, a
-    question returns to the choices once and agreeing advances once.
-12. **Labels and panels overprint or clip.** Two quests at one target
-    draw two distance labels on top of each other; toasts stack over
-    open panels; a chapter title overprints the tracker; the desktop
-    Chart can open clipped at the zone edge. Check: one label per
-    target, listing both quests; open the Pack during a level-up and a
-    discovery and every panel control stays visible; open and recentre
-    the Chart from a zone edge in all three layouts.
-13. **The finale camera sits inside the boss.** The last shot of the
-    Uzur-Tor fight is taken from inside its body. Check: finish the
-    crown strike from each side; every frame of the finale shows the
-    hero and the falling boss from outside.
-14. **The boss roar is silent.** Uzur-Tor asks for a sound the game
-    does not have, at two moments, and a warning lands in the console.
-    Check: a full boss fight logs no unknown-sound warning and the roar
-    is heard at both moments.
-15. **Uzur-Tor is safe at range.** A bot broke all four leg cores and
-    both heart cores from range taking zero damage, and the rear cores
-    and the climb are hard to read from close to a leg. Make the
-    existing stomp and sweep reach the firing ground with a readable
-    warning and a clear escape; show each rear core from a reachable
-    firing angle; cue the first whip anchor from the ground and the next
-    from each ledge; give the climb shrug a visible tell. Check: with
-    ordinary quest gear, standing still and firing draws a hit in both
-    ranged phases, moving on the tell avoids it, and the crown is
-    reached in one unbroken fight.
-16. **Ledges, cape and falls.** The whip mantle snaps the pelvis over
-    the lip before the legs plant, the cape cuts through limbs and
-    props, and a straight 25 m drop off Lastwater Rock costs nothing.
-    Plant the feet before handing back control, keep the cape clear in
-    turns, and give the straight drop a consequence. Check: a whip
-    mantle, a quick about-face beside an awning, and the rock drop
-    against the intended slide descent, which still carries the player
-    down safely.
+1. **The start is not safe.** A fresh hero who stands still at the
+   Broken Caravan is reached and killed by Skitterers in about 40
+   seconds, before any control is taught. Keep the wreck's attackers
+   in the scene, but they hold off (circling the far carts, picking at
+   the cargo) until the hero steps out toward them or attacks. Check:
+   a fresh save left idle at the wreck for 90 seconds, then through
+   Imra's whole talk, takes no damage and sees no attack wind up.
 
-**Done when** each check passes and a fresh level-1 save reaches the
-epilogue with ordinary play and earned gear, through the whip, Singer
-and slide steps, with one deliberate death on the way and Continue
-after the epilogue.
+2. **The Salt Road kills a level-1 hero.** On the road to Lastwater a
+   pack of four level-3 jackals with the rare Pale Howler killed a
+   level-1 hero at about two minutes. Everything within 30 m of the
+   road on the way to Lastwater is level 1 or 2, packs are two at
+   most, and the Howler keeps to its own signposted ground off the
+   road until the hero is level 3. Check: a fresh hero who walks the
+   road from the wreck to the Lastwater gate and fights back only when
+   hit arrives above half health.
 
-## 2. Five borrows, ranked
+3. **A death inside the Singer ride.** A Gilt Finback killed the hero
+   inside the ride the main quest makes her take. Nothing hostile may
+   attack a hero who is hooking, riding or leaving the Singer, and no
+   rare spawns within 40 m of the ride's start. Check: ten rides
+   through the main-quest step end with no damage taken.
 
-### Borrow 1: At most two at your throat, and every blow told
+4. **Old Clatter is gone after he kills you.** After the elite kills
+   the hero he is missing from the world. On a death he resets to full
+   health at his own spot. Check: die to him, rise, walk back, and
+   again after Continue; he is there, at full health.
 
-Lifts **M7 5 → 7, W1 6 → 7, U11 6 → 7, M12 6 → 7** (with borrow 2).
+5. **Captain Rusk joins fights he was not pulled into.** He walked
+   into a nearby Redwall camp fight. Named elites keep to their own
+   ground and are fought only on purpose, across a visible boundary.
+   Check: clear the camp next to Rusk from its marked approach; he
+   never engages.
 
-**Build:** Make fights fair by rule, not by placement.
+6. **The camel stalls, throws the rider and is slower than walking.**
+   On open dunes Patience drops to 0 to 0.5 m/s for 4 to 10 seconds
+   (five times on one leg of The Dry Run) and throws the rider; her
+   trot (5.5 m/s) is slower than the hero's run (6.4 m/s); the pen
+   rails make leaving slow; and off a straight road the first short
+   thumb turn can swing past the waypoint. Her trot is at least 8 m/s,
+   her gallop at least 12 m/s and holds across a 75 m open stretch,
+   she climbs any dune face the hero can walk up, and she turns where
+   the thumb steers. Check: three scripted rides of the pen-to-Erg leg
+   never drop under 3 m/s for more than one second outside the pen,
+   never throw the rider, and leave the pen with no jump, reverse or
+   dismount; on a timed 75 m road leg the trot beats the run and the
+   gallop beats the sprint.
 
-- An attack-slot cap: outdoors, at most two hostiles may attack the
-  hero at once, and only one in the level 1 to 3 country (the Salt
-  Road, the Open Sand round Lastwater and the near Erg). The others
-  circle at 6 to 10 m, hiss, posture, kick sand and wait their turn.
-  Bosses and their own adds are exempt; an elite counts as two. Enemies
-  that chase a retreating hero peel off once she leaves their ground.
-- Every attack that can land has a tell: its own wind-up pose and a red
-  ground shape for at least 0.5 s (at least 1 s for elites and named
-  foes), and a red edge arc for any attacker off screen.
-- Teach the fight before the first fight: at the wreck, one-line hints,
-  each shown once, in player words, near the moment that needs them
-  (move, attack, dodge out of red, lock on, then drink from the
-  waterskin once healing is available), and only then do the
-  skitterers come. A locked skill is never shown as a padlock.
-- An elite is a soft gate, not an ambush: Old Clatter and the other
-  named elites take at least 20 s to kill a full-health hero of their
-  band's level who stands still, and each killing blow is one the
-  player saw coming.
+7. **The race restarts on foot.** After a death during The Dry Run,
+   "Go!" plays while the hero stands on foot at the respawn pool. A
+   death or a time-out fails the race with a clear line, and the retry
+   puts the hero on Patience at the start before the countdown. Check:
+   die mid-race, and let a second try time out; each next "Go!" finds
+   the hero mounted at the start.
 
-Check: a bot logs the number of hostiles attacking each second over a
-fresh 15-minute run, the Rib Walk and Captain Rusk's approach; it never
-reads more than two outdoors, or more than one in the level 1 to 3
-country. Every hit in that log has a tell that started at least 0.5 s
-before it. A careless attack-only bot gets from New Game to Lastwater
-with no death in five runs. The move, attack and dodge hints show
-before the first skitterer attacks.
+8. **The Dry Run is offered too early.** Hask offers it with "You rode
+   Patience to the Erg and back" before the hero has ever mounted her.
+   Offer it only after that first ride, or make the line true when
+   first said. Check: on a fresh save, talk to Hask right after the
+   camel unlock; his offer claims no ride that has not happened.
 
-**Source:** Cratefall R3, M7 7: "the game lets one band-1 camp robot
-and at most two outdoor robots attack at once (bosses aside), and this
-merge measured never more than one attacker at level 1. Orange and red
-ground rings telegraph attacks, a red edge arc warns of off-screen
-hits" (`ZR/cleanroom-cratefall-r3/REVIEW.md`, M7). Its shortest tell
-is 0.5 s
-(`~/projects/game-demos/showcase-zone-clean-room/docs/media/combat/README.md`,
-"A telegraph: red means leave"). Hints once, near the action, in player
-terms: Cratefall R3 U11 7 and Brasscap R2 U11 7 ("Under fire, keep
-moving"). Both drafts asked for this; codex put it in fix-first.
+9. **Old Nettle's shop hides his talk, and the board wants a guessed
+   facing.** At his stall the shop prompt wins over "Talk to Old
+   Nettle", which the main quest needs; the bounty board answers only
+   when faced just so. When a quest step needs a talk, talk wins;
+   otherwise both choices show. The board answers from its marked
+   approach. Check: at the lash step one press of interact opens his
+   talk and the shop is still one choice away; the board opens from
+   where its marker leads.
+
+10. **Pins point through walls.** The gold pin draws a straight line,
+    so the walk from the well to Old Nettle took four tries, and so did
+    the way out of Patience's pen. The waypoint leads along a walkable
+    route, round the well, counters, walls and pen rails, to the
+    customer side of a stall. Check: a bot that only steers at the
+    waypoint reaches every main-quest talk target in Lastwater, and
+    the Erg road from the pen, with no stall over two seconds.
+
+11. **Right-click aim is a hold on desktop.** On a mouse, one right
+    click raises the bow to the sights and keeps it there with the
+    button released; the next right click lowers it. Hold can stay as
+    a setting. Check: click, release, wait three seconds: still aimed;
+    also after closing the Pack with the cursor free; click again, or
+    switch to melee: lowered.
+
+12. **Tracking and the Chart disagree with play.** The journal's
+    "Stop tracking" on the main quest leaves it tracked; two quests
+    that share a target print two distance labels on top of each
+    other; the desktop Chart opens clipped at the zone edge. Make Stop
+    tracking work (or hide it on the main quest), show one label with
+    both quest marks, and centre the Chart with its frame and controls
+    inside the screen. Check: stop and resume tracking and the
+    journal, tracker and world marker agree; two quests on one NPC
+    show one readable label; with the hero at each map edge, the
+    desktop Chart fits.
+
+13. **Messages land on top of play.** "Discovered" and "Level"
+    banners land over the crosshair mid-fight, toasts stack three deep
+    over open panels, a chapter title prints over the tracker, and a
+    happening can push the main step out of the tracker. Check: while
+    aiming at a kite, force a level-up, a discovery and a chapter
+    title, then open the journal; the crosshair stays clear, each
+    message shows once in its own place, and the main step stays one
+    tap away.
+
+14. **Uzur-Tor's roar is silent and his weak points hide.** The boss
+    calls for a roar sound the game does not have, so it is silent and
+    warns in the console twice. Close to a leg the rear cores and the
+    whip holds up to the crown cannot be read. Check: the roar plays at
+    the wake and in the fight with no unknown-sound warning; from
+    ground level a player can point out the rear cores and the first
+    two whip holds by sight, and climbs to the crown without a skip.
+
+15. **The finale is shot from inside the mountain.** The last camera
+    of the boss fight ends inside the boss's body, and the saddle
+    banner can fire facing a side wall. Every scripted shot (the talk
+    camera, the saddle banner, the wake, the finale, the fall, the
+    epilogue) sits outside all geometry, with the hero and the subject
+    in frame. Check: finish the boss twice from different crown
+    headings and step the finale frame by frame; no frame is shot from
+    inside a mesh, and the fall and the hero share the frame.
+
+16. **Imra talks with her back turned.** At the wreck she can deliver
+    her talk facing away. Every speaker turns to face the hero before
+    the first line and holds a two-shot with her. Check: start Imra's
+    talk from either side of the wreck and the required Lastwater
+    talks; each speaker faces the hero.
+
+17. **The whip climb does not land.** At Lastwater Rock the hero snaps
+    above the lip before her feet land, the cape cuts through her body,
+    and a straight 25 m drop off the high edge costs nothing. Show the
+    feet touching before control returns, keep the cape clear of the
+    limbs, and give the high edge a visible warning and a hard landing
+    the hero can recover from. Check: watch three ascents and the
+    marked descent in profile; feet land, cape stays outside the body,
+    and a drop off the edge plays a hard landing.
+
+18. **There is no loading screen.** From opening the page to the title
+    the player sees a flat dark-brown page for 4 to 8 seconds. Build a
+    loading screen worth looking at, in the zone's own voice: painted
+    art of the Sleeper on the skyline over the Salt Road wreck, the
+    title, one lore line about the lost caravan, a tip in player words
+    that changes about every four seconds, and a progress bar through
+    four to six real loading stages named in the world's words
+    ("Raising the dunes", "Filling the well", "Waking the caravans").
+    A small toy is welcome (sand that streams off a crest under the
+    finger). Check: a cold load filmed at 10 fps in portrait,
+    landscape and desktop shows no flat frame after the first 0.3 s,
+    and the bar passes at least four named stages before the title.
+
+19. **Nobody has played the whole journey on one save.** Earlier runs
+    reached the boss on forged levels, gear or jumps. After the work
+    below, from New Game, play all ten chapters with earned levels and
+    gear, through the whip climb, the Singer ride, the dune slide and
+    all three boss phases, taking one death and one Continue on the
+    way, to the epilogue. Check: the run is logged with its times and
+    shots, and a second Continue restores the recorded chapter and
+    rewards.
+
+## 2. Five borrows
+
+### Borrow 1: Never more than two blades at once, and taught first
+
+Lifts M7 5 → 7, W1 6 → 7, A5 6 → 7, U11 6 → 7, M12 6 → 7 (with
+borrow 2).
+
+**Build.** Make every fight fair by rule, and teach it before the
+first one.
+
+- At most two hostiles attack the hero at once across every pack in
+  reach, and only one while she is level 1 to 3. The rest circle at
+  6 to 10 m, hiss, feint and paw the sand, and step in only when a
+  place opens. Bosses count their adds inside the same two.
+- Keep the pull small: walking past a camp wakes the two or three
+  nearest, not the whole camp. A pack never wakes another pack.
+- Turn Imra's wreck into a short handoff from shelter to fight: move
+  and look in cover, then one Skitterer seen to gather and spring on
+  the far side of a wheel rut. Teach once each, in player words, as
+  each is first needed: attack, lock and dodge at that first
+  Skitterer, the waterskin the first time health drops under half,
+  and how to spot a whip-ready lip at the first pull. A seen hint
+  stays dismissed after Continue.
+- Each foe's attack has a wind-up the eye can read apart from its
+  release and recovery: the Skitterer's low gather, the jackal's
+  shoulder dip. A ground shape marks the hit. An attacker out of
+  frame shows an edge arrow on its side from the start of its
+  wind-up, at least 0.6 s before the blow; the first lunge of the
+  game gets at least 0.8 s.
+- The Sleeper bites at range: in the legs phase and the heart phase
+  one blow reaches a hero standing off (a dust sweep from a lit seam,
+  the heart beam), with a tell of at least 1.4 s, then a clear window
+  to shoot. Standing far and shooting costs health unless she moves.
+
+How to check: a bot that logs which hostiles are in an attack state
+over the first 15 minutes, a Rib Walk pack, a Redwall camp and the
+caravan defence never records more than two at once, or more than one
+before level 4, and logs every wind-up's warning-to-hit time. A fresh
+hero who only attacks back reaches Lastwater with no death and sees
+First Sight within five minutes of play. A bot standing 40 m off
+Uzur-Tor and shooting takes damage in both the legs and heart phases;
+one that moves at each tell clears them. Each first-time hint shows
+once and never again on that save.
+
+**Source.** Cratefall R3, the only zone at 7 on fair fights. It lets
+one first-band camp foe and at most two outdoor foes attack at once,
+bosses aside, and its merge measured never more than one attacker at
+level 1; ground rings telegraph attacks and a red edge arc warns of
+off-screen hits; its Titan plants a fist behind a long tell and opens
+a punish window. Its first-time tips appeared once each, near the
+action that needed them. Its weakness to avoid: walking through a camp
+woke a dozen foes that queued up.
+
+- Cratefall R3, M7 (best 7): "the game lets one band-1 camp robot and
+  at most two outdoor robots attack at once (bosses aside), and this
+  merge measured never more than one attacker at level 1".
+- Cratefall R3, U11 (best 7): "Each tip ... appeared once, near the
+  action that needed it".
+- Media, in `~/projects/game-demos/showcase-zone-clean-room`:
+  `docs/media/combat/README.md`, `docs/media/combat/telegraph-p.jpg`,
+  `docs/media/clips/titan-fist.mp4` (tell, strike and punish window in
+  one portrait clip).
 
 ### Borrow 2: A camera that never hides the hero
 
-Lifts **G4 5 → 6, P3 5 → 6, P4 5 → 6, M12 6 → 7** (with borrow 1).
+Lifts G4 5 → 6, P3 5 → 6, P4 5 → 6, W10 5 → 6 (with fixes 6, 9, 10
+and 17), M12 (shared with borrow 1).
 
-**Build:** A camera arm that pulls in rather than clipping, thin things
-that fade rather than block, and framings chosen from outside the
-nearest geometry.
+**Build.** The play camera rides a spring arm that never ends up
+inside anything.
 
-- When rock, a wall, a cart or a stall stands between the camera and
-  the hero, the camera slides in along its arm to just in front of it
-  within one frame, then eases back out over about 0.4 s once it
-  clears; it never ends a frame inside a mesh.
-- Thin, light things fade instead: Lastwater's awnings, shade sails,
-  bunting, lantern strings, palm fronds, cart canopies and stall cloth
-  drop to about 30 % opacity while they cover the hero and come back as
-  she leaves. Large foes (golems, Glasslings, Old Clatter, Uzur-Tor's
-  legs) fade the same way when they fill more than half the frame.
-- In a fight the camera keeps the locked target and the hero in frame
-  together; if the target is behind her it swings round over about
-  0.5 s rather than leaving it off screen.
-- The same clearance holds through every hand-off: the whip mantle,
-  mounting Patience, the Singer crest and the crown climb settle on the
-  rider, the usable lip or the next anchor, never on a rock face. Talk
-  shots, the saddle banner and every cutscene pick their angle from
-  outside the nearest geometry; at the Narrows bend the default view
-  looks down the passage, not into a cliff.
+- When a wall, awning, cart, rock, rib bone or creature comes between
+  the camera and the hero, the arm pulls in in front of it at once and
+  eases back out over about 0.3 s when the way clears.
+- Thin things (lantern strings, bunting, shade sails, palm fronds,
+  poles, banner staffs) never push the camera: they fade to about a
+  fifth of their opacity while they are in the way.
+- In a fight the camera keeps the hero and her locked target both in
+  frame, through a dodge. Against big bodies (Old Clatter, the golems,
+  the Wardens, the Sleeper's legs) it rises and widens instead of
+  entering the body.
+- On the Singer the forward horizon and the next grip stay in view in
+  portrait.
+- Where a road runs beside a lethal drop, the edge shows: a rail,
+  stones or a marked lip.
 
-Check: a scripted walk and orbit through Lastwater's stalls, Old
-Nettle's corner, the first cart fight at the wreck, the whip pull up
-Lastwater Rock, a close Glassling fight, the Undercroft halls and the
-whole Uzur-Tor fight records, per frame, whether the line from camera
-to hero is clear or crosses only faded geometry: no frame with the
-camera inside a mesh, and under 2 % of frames with a solid wall over
-the hero. With lock on, the locked target is on screen at least 90 %
-of a recorded fight. In both phone layouts, ride the Singer through a
-crest and finish the crown climb with no snap into rock.
+How to check: orbit the play camera a full 360° at play height at
+eight spots (Old Nettle's stall, the plaza under the sails, a cart at
+the wreck fight, the Rock's lip during the whip pull, an Undercroft
+hall, a Glassling fight on the Glass Flats, beside one of the
+Sleeper's legs, the pen gate); the hero is in every frame and no frame
+is shot from inside a mesh. Lock on to a foe beside the cart and dodge;
+both stay readable. A bot that logs each frame whether the camera is
+inside a collider records zero over 15 minutes of play and a full boss
+fight.
 
-**Source:** Outside bar; no room does G4 or P4 well (best 6). The
-catalogue's P4: "a camera spring arm that never ends up inside rock …
-The reference is Breath of the Wild: … the camera pulls in rather than
-clipping through"; its G4: "the play camera never sits inside a wall,
-porch or tent; a fight keeps the foe and the hero in frame"
-(`ZR/CATALOGUE.md`, G4 and P4). Closest today, Cratefall R3 P4 6,
-still shows the miss ("the grapple camera clipped into a beam"),
-`ZR/cleanroom-cratefall-r3/REVIEW.md`, P4. Both drafts asked for this;
-the transitions and the Narrows line are codex's.
+**Source.** The outside bar; no zone reaches 7 on composition or
+physics, because every rebuilt room puts the camera inside the scenery
+in its biggest moments. The catalogue's bar: the play camera never
+sits inside a wall, porch or tent; a fight keeps the foe and the hero
+in frame; the camera pulls in rather than clipping, as in Breath of the
+Wild; the world holds in a 360° orbit; and lethal edges beside a path
+are railed or blocked. Closest today is Mossgate R2 (G4 6), whose
+open-road angles held through a full night orbit, yet whose boss
+fights still framed a canopy or the inside of a boss.
 
-### Borrow 3: Other signal-chasers, and a chat that answers
+- Catalogue, G4, P4 and W10 outside bars.
+- Mossgate R2, G4: "Framing breaks in the moments that matter: the
+  thicket canopy fills 60% of the Mother Brindle fight, the camera
+  sits inside Old Hush's skirt".
 
-Lifts **M1 5 → 7, M4 6 → 7, U10 5 → 7**.
+### Borrow 3: Other travellers on the sand, and a word with them
 
-**Build:** The desert is not empty of other people who came for the
-signal. Add simulated wanderers and a light chat, in the zone's voice.
+Lifts M1 5 → 7 (with borrow 4), M4 6 → 7, U10 5 → 7, U5 6 → 7 (with
+borrow 5).
 
-- Eight named wanderers, each with a level, a title line under the
-  name in the zone's dry voice (for example "Twice Buried" or "Owes
-  Dalia Water"), robes and wraps from the town's own wardrobe, and a
-  band they work in. Two to four are in sight on the Salt Road and in
-  Lastwater at most times. They walk between Lastwater and their band,
-  drink at the well, fight skitterers and jackals in their own bands,
-  rest in the shade, and run their own errands while the player is
-  elsewhere. They never join the hero's fights, take her kills or touch
-  her loot.
-- They turn up by name at happenings. At a Caravan Under Attack, at
-  least one is on the road before it ends and says so in chat; after
-  it, a different named wanderer gives a different line for a saved
-  caravan and for a lost one.
-- Chat on the phone is an icon with an unread count, never an open
-  window at rest. Tapped, it opens a drawer with tabs (All, Zone,
-  Trade, System). Wanderers talk about what is going on (a Singer
-  breach seen from the Erg, the caravan being hit, a rare Pale Howler,
-  a level-up they notice: "Water to you, sand-walker"), about one line
-  every 30 to 90 s and never more. The player cannot type: quick
-  replies ("Water and shade", "On my way", "Thanks", "Sand take it")
-  and a few emotes (a bow, a wave, a shrug), and the wanderer addressed
-  answers in character. The last exchange survives Continue.
-- On desktop, the same chat is a small tabbed window over the combat
-  log at the bottom left, collapsible to its icon.
+**Build.** Put other travellers in the desert and give the player a
+light way to talk to them.
 
-Check: in 10 minutes in Lastwater and on the Salt Road, at least three
-different named wanderers are seen. Let one caravan event expire from
-town and save another: a wanderer arrives by name, a chat line names
-the event, and the two outcomes get different lines. The count clears
-on reading. A quick reply gets an answer within 5 s at least half the
-time. No chat text is drawn in the middle of the screen at rest.
+- Six to eight named travellers, each with a level and a short title
+  under the name (salt-cutters, a scavenger, a kite hunter, a pilgrim
+  bound for the Sleeper). Three walk set circuits through Lastwater
+  that cross the player's route: a cistern runner past the well and
+  water stall, a signal scout between the kite range and the gate, a
+  drover who looks in on the pen before heading out with a caravan.
+  The rest are out in the zone: walking the Salt Road, riding camels
+  between gates, fighting Skitterers and jackals within sight. They
+  never join the player's fight or take her loot. One or two ride in
+  during a caravan defence.
+- Chat on the phone is an icon with a count badge, never a standing
+  window. It opens to a sheet with Zone and System tabs. Travellers
+  post about what is happening: a caravan leaving, under attack or
+  lost while the player is elsewhere, a storm front, the Singer
+  breaching, a rare seen near a named place, the player's first climb
+  or kite shot, her level-up. She answers with six quick replies (a
+  greeting, a question about the road, where the caravan went, and
+  so on) and a wave; a traveller nearby answers at least three of
+  them in kind.
+- On desktop chat is a small collapsible window in a lower corner with
+  the same tabs and the replies on number keys.
+- Amount: a chat line every 45 to 90 seconds of play, at most one per
+  happening, and no line repeated within 15 minutes.
 
-**Source:** Cratefall R3, M1 7: "Simulated adventurers chat about what
-is happening, turn up at the supply drop by name … and answer quick
-replies; Kestrel reacted to a level-up"; U10 7: "Chat is an icon with a
-count badge on the phone, opening to channels with quick replies and
-emotes" (`ZR/cleanroom-cratefall-r3/REVIEW.md`, M1 and U10). Media:
-`~/projects/game-demos/showcase-zone-clean-room/docs/media/features/README.md`,
-"Simulated adventurers" (a named level-4 adventurer with a title on the
-field road; "they never join the player's party or touch their fights
-or loot") and "Zone chat" (tabs all, zone, trade, group, system; quick
-replies and emotes). Both drafts asked for this; the saved-or-lost
-follow-up and the reply surviving Continue are codex's.
+How to check: in 15 minutes from a fresh save the player passes at
+least three named travellers in the world and the sheet holds at least
+eight lines, four of them about something that just happened within
+sight or on the HUD. Wait one circuit each at the well, the gate and
+the pen and see its traveller pass. A quick reply gets an answer within
+five seconds. On the phone, closed, chat is one icon with a badge.
 
-### Borrow 4: Lastwater at work
+**Source.** Two rooms make a single-player zone feel inhabited this
+way. In one, simulated adventurers chat about what is happening, turn
+up at the zone's happening by name and answer quick replies, and
+residents pass through the square. In the other, three named
+adventurers with levels cross the opening route, bark overhead and
+react in chat to what the player lit, and chat is a badge that opens a
+sheet of six quick replies with a wave. The weakness both name: lines
+become recognisable as authored, so the no-repeat rule matters.
 
-Lifts **A7 4 → 6** (and supports M1).
+- Cratefall R3, M1 (best 7): "Simulated adventurers chat about what is
+  happening, turn up at the supply drop by name ... and answer quick
+  replies".
+- Mossgate R2, U10 (best 7): "Chat is light: a badge opens a readable
+  sheet of six quick replies on number keys, Esc closes and Wave posts
+  at once."
+- Media, in `~/projects/game-demos/showcase-zone-clean-room`:
+  `docs/media/features/adventurers-p.jpg` and `zone-chat-p.jpg`.
 
-**Build:** The town's people stop standing at their posts.
+### Borrow 4: Lastwater keeps its hours
 
-- Each named NPC gets a work loop at their post and one gesture they
-  use to talk: Dalia Fenn draws and caps a skin and rests a hand on the
-  stopper to speak; Old Nettle soaks hide at a vat, then braids a lash
-  at his bench and sets it down to answer; Hask checks a camel's feet;
-  Brask works his grindstone; Per walks to the tablet wall and back
-  with a rubbing; Tamsin walks the gate and the wall. Each has one
-  short walk away from the post and back on a loop of 3 to 5 minutes.
-  When the sky mood is night, lanterns are lit and people sit at
-  braziers.
-- Every NPC has an idle loop and a talk loop: they turn to face the
-  hero within 0.5 s of a conversation starting (Imra Voss at the wreck
-  included, who today talks with her back turned), use at least two
-  gestures across a three-line exchange (a point toward the place
-  named, a hand to the chest, a shrug, a nod), and go back to their
-  task when it closes.
-- Six to ten townsfolk who give no quest do a task on a loop: two well
-  carriers walk between the shade and the pool on staggered 45 to 75 s
-  trips, set their jars down and greet each other in passing; a child
-  chases a paper kite; two traders haggle at a stall; a sweeper clears
-  sand off the plaza; a rider unloads a caravan.
-- A routine never hides a giver: an NPC with a step for the hero stops
-  and waits when she comes within 15 m, and the pin follows them. No
-  carrier blocks the route round the well.
+Lifts A7 4 → 6, W9 6 → 7 (with borrow 3), M1 (shared with borrow 3).
 
-Check: over 5 minutes in the plaza with the HUD closed, every named NPC
-leaves and returns to their post at least once and both carriers finish
-a trip; each conversation starts with the speaker facing the hero
-within 0.5 s (approach Imra from behind) and shows at least two
-distinct gestures in three lines, and the speaker resumes the task
-after; at least six non-giver townsfolk are seen at a task; a bot with
-a pending step finds the giver on the first try.
+**Build.** Make the town a place where people work, walk and turn to
+talk, and break the long chain of talks with one thing to do.
 
-**Source:** Outside bar; no room does A7 well (best 6). The catalogue:
-"A WoW or GW2 hub: NPCs on routines (open the shop, walk to the well,
-sit at night), an idle and a talk loop each, and a few ambient
-townsfolk who aren't quest givers" (`ZR/CATALOGUE.md`, A7). Closest
-today, Brasscap R2 A7 6: "Townsfolk walk, chat in poses and move about
-town on routines", with the warning that "Larkin walked off between
-visits so the waypoint chased her"
-(`ZR/cleanroom-brasscap-r2/REVIEW.md`, A7). Both drafts asked for this;
-the work loops and the carriers' timing are codex's, the routines,
-gestures and the stop-for-a-giver rule opus's.
+- Every named NPC in Lastwater gets a work loop at their post: Old
+  Nettle plaits a lash at his bench, Brask hammers at the forge, Dalia
+  Fenn fills skins at the well, Hask brushes and waters Patience, Per
+  copies a rubbing, Tamsin walks the wall and looks out at the
+  Sleeper.
+- Every two to four minutes each walks a short errand (to the well, a
+  stall, the shade sails, the gate) and back. The pin and the minimap
+  follow them and talk works anywhere on the walk; no errand takes
+  longer than 40 seconds, so the waypoint never chases a giver across
+  town.
+- Eight to twelve townsfolk with jobs and paths: water carriers from
+  the well to the houses, a child chasing paper kites, two traders who
+  argue with their hands, porters who unload a caravan when one comes
+  in.
+- The town follows the sky mood: under the night mood the stalls
+  close, lanterns are lit and people sit by the well; under the
+  sandstorm they shelter under the sails with scarves up.
+- Talking: the speaker plays at least one gesture per line (a nod, a
+  point down the road, a shrug, a hand to the chest) and shifts weight
+  between lines. A giver who sends the hero somewhere points that way.
+  Townsfolk step aside when she runs at them, and the plaza turns to
+  look when a spire's beam goes up or a caravan comes home.
+- Between the stalls and the stable, one optional 30 to 45 second
+  job: at the kite range the signal scout points out a wind-twisted
+  signal pennant; the hero frees it with the lash from the ground and
+  the cloth snaps out toward the Erg. A passing traveller or a caravan
+  leaving sits on either side of that beat.
 
-### Borrow 5: A quiet HUD that speaks when something changes
+How to check: a three-minute watch from the plaza shows at least five
+figures walking somewhere with purpose and every named NPC at their
+work loop at least once. Every main-quest talk shows the speaker
+facing the hero with at least one gesture per line. The plaza under
+the night mood holds people in different places than at noon. Timed
+over 15 minutes from a fresh save, counting things seen and done (not
+popups), new sights come at a median of 20 to 40 seconds and a
+player action every one to two minutes through the town stretch, with
+no gap over 90 seconds.
 
-Lifts **U3 4 → 6** (and supports U5 and U11).
+**Source.** The outside bar; no zone reaches 7 on NPC animation. The
+catalogue's bar is a WoW or GW2 hub: NPCs on routines (open the shop,
+walk to the well, sit at night), an idle and a talk loop each, and a
+few ambient townsfolk who are not quest givers; "feels alive like an
+MMO" starts here. Closest today is Brasscap R2 (A7 6): townsfolk walk,
+chat in poses and move about town on routines, and the givers get
+readable turns and hand gestures in the talk close-up. Its weakness to
+avoid: a giver walked off between visits so the waypoint chased her,
+hence short errands and a pin that follows. The pacing bar is
+Mossgate R2 (W9 8): 27 and 38 notices in its two 15-minute runs, with
+real activities between conversations.
 
-**Build:** At rest the screen belongs to the desert.
+- Catalogue, A7 outside bar; Mossgate R2, W9 (best 8).
+- Brasscap R2, A7: "Townsfolk walk, chat in poses and move about town
+  on routines; Larkin and Fitch get readable turns and hand gestures
+  once the talk camera pulls in".
+- Media, in `~/projects/game-demos/brasscap-clean-room`:
+  `docs/media/clips/main-street.mp4`, `docs/media/hud/talk-p.jpg`.
 
-- At rest, show only: the tracked step (one line; a second only while
-  a happening is live), the minimap with one chip under it that the
-  next story step holds while travelling and a happening, the race or a
-  timer takes over while engaged (the story step stays a tap away), the
-  waypoint, the stick and the action cluster. Health, water and marks
-  show when they change and in a fight, and fade 3 s after.
-- The four menu buttons fold into one menu holding pack, journal,
-  chart, chat and settings; anything used less than once a minute
-  lives there.
-- In a fight, at most seven thumb buttons in fixed slots that never
-  move: one primary about 18 % of landscape height and the rest at
-  least 44 pt; no padlocks (a skill appears when it is learned).
-  Riding shows the ride's buttons, not the fight cluster; aiming and
-  the boss keep the same slots.
-- One toast slot, 2.5 s each, queued; discovery, level and chapter
-  banners go in a top band and wait until a fight ends, never between
-  30 % and 70 % of the width and 22 % and 75 % of the height, which
-  belongs to prompts, combat numbers, the crosshair and the waypoint.
-- Desktop keeps its keyed hotbar and uses the same chip and toast
-  rules.
+### Borrow 5: A HUD that comes and goes
 
-Check: a capture at rest in Lastwater in portrait shows no health bar,
-no marks and one menu button. In portrait and landscape, go from
-walking to riding, bow aim, melee and a level-up mid-fight: count at
-most seven thumb buttons, none under 44 pt, no padlock, slots inside
-the safe area and unmoved. Forcing a level-up, a discovery and three
-loot lines in one second shows them one at a time, none in the middle
-box, at phone and desktop sizes. A capture riding Patience shows no
-blade or skill buttons.
+Lifts U3 4 → 6, U5 6 → 7 (with borrow 3); U4 stays `?` but its
+measured layout meets the budget.
 
-**Source:** Outside bar; no room does U3 well (best 6). Jake's
-rulings: "nothing permanent and busy, one chip under the minimap that
-an activity takes over, one toast slot for 2.5 s, HP only in combat,
-chat as an icon with a badge, and right-thumb buttons that never move"
-(`ZR/CATALOGUE.md`, U3), with the rubric's U3 to U5 anchors
-(`ZR/RUBRIC.md`). Closest today, Cratefall R3 U3 6: "HP is hidden
-until a fight brings the target … chat collapses to a badge"
-(`~/projects/game-demos/showcase-zone-clean-room/docs/media/hud/README.md`,
-"A busy fight" and the quick wheel). Both drafts asked for this.
+**Build.** Show only what the moment needs, and keep the middle of the
+screen for the game.
+
+- At rest (exploring, no foe awake, health full) the screen shows the
+  minimap with the area name, one quest line, the waypoint, the chat
+  badge at the edge and the thumb controls. Health, water and coin
+  appear in a fight or when they change, and fade three seconds after.
+- The four menu buttons become one glyph that opens a tray (Pack,
+  Journal, Chart, Settings) with level, XP and coin in its header.
+- In a fight, at most seven thumb buttons, one large primary (about
+  18% of the safe landscape height or more), every other at least
+  44 pt. Locked skills are not drawn; no padlocks. Things used less
+  than once a minute (the camel whistle, mount, swap weapon, wave)
+  live in one quick wheel.
+- Each context shows only its own controls: exploring, fighting,
+  aiming in first person, the whip, on Patience, on the Singer,
+  talking, the boss. On a mount the fight cluster goes, except the
+  lash. The right thumb's buttons keep their seats in every context;
+  in first person fire takes attack's seat.
+- One notice lane, high on the screen, one notice at a time for about
+  2.5 s, queued, and held while a full panel is open. Nothing is drawn
+  between 30 and 70% of the width and 22 and 75% of the height but
+  prompts, combat numbers, the crosshair and the waypoint. Discovery,
+  level and chapter banners wait until the fight ends.
+- A happening's timer (the caravan, the race) takes over the one chip
+  under the minimap, with the main step one tap away and back on exit.
+- Desktop: the same rules on the keyed hotbar, which dims at rest; a
+  buff row and a target-of-target line in a fight; notices at the same
+  quiet edge.
+
+How to check: a portrait shot at rest on the Erg shows no health bar,
+one quest line and no more than five HUD pieces. Portrait and
+landscape shots mid-fight show seven thumb buttons or fewer, none under
+44 pt and no padlock. A level-up during a fight shows its banner only
+after the last foe falls. Laid out at 402 × 874, 874 × 402 and
+1440 × 900, no two HUD pieces overlap, and the right-thumb slot centres
+match before and after aiming and mounting.
+
+**Source.** The outside bar; no zone reaches 7 on a quiet HUD. Jake's
+own rulings: nothing permanent and busy, one chip under the minimap
+that an activity takes over, one toast slot for 2.5 s, HP only in
+combat, chat as an icon with a badge, and right-thumb buttons that
+never move. Closest today is Cratefall R3 (U3 6, U5 8): exploring, its
+portrait HUD is small, HP hides until a fight, context swaps the
+action, and its media shows nothing locked drawn, one notice at a
+time, rare actions in a quick wheel and five panels behind one glyph.
+
+- Catalogue, U3 outside bar.
+- Cratefall R3, U3: "HP is hidden until a fight brings the target,
+  health and break state; context swaps the action (GRAPPLE, mount);
+  chat collapses to a badge."
+- Media, in `~/projects/game-demos/showcase-zone-clean-room`:
+  `docs/media/hud/README.md`, `level-1-p.jpg`, `busy-fight-p.jpg`,
+  `quick-wheel-p.jpg`, `menu-tray-p.jpg`.
 
 ## 3. Projected scores
 
-After the fix-first list and the five borrows, conditional on the
-checks passing. Unchanged criteria keep their review score.
+After the fix-first list and the five borrows. Only changed criteria
+are listed; every other criterion keeps its review score. The
+projections assume every check passes.
 
-| Id  | Now | After | Why                                             |
-|-----|----:|------:|-------------------------------------------------|
-| G4  |   5 |     6 | Borrow 2: no camera in walls; target in frame   |
-| W1  |   6 |     7 | Fixes 2, 3; borrow 1 teaches the fight first    |
-| W10 |   5 |     6 | Fixes 6, 8, 9: pins, prompts, no camel stalls   |
-| M1  |   5 |     7 | Borrow 3 wanderers and chat; borrow 4 routines  |
-| M4  |   6 |     7 | Borrow 3 chat; fix 11 tracking and choices      |
-| M7  |   5 |     7 | Borrow 1 cap, tells, elite floor; fixes 4, 5    |
-| M8  |   6 |     7 | Fix 6: camel faster than a run, no stalls       |
-| M9  |   6 |     7 | Fix 10: desktop right-click aim toggles         |
-| M12 |   6 |     7 | Fairer fights and a camera that shows the hero  |
-| A2  |   5 |     6 | Fix 16: mantle plants, cape clear; slopes stay  |
-| A7  |   4 |     6 | Borrow 4: routines, turn to face, gestures      |
-| U2  |   0 |     6 | Fix 1; held at 6 because a 4-8 s load is brief  |
-| U3  |   4 |     6 | Borrow 5: quiet at rest, one toast, no padlocks |
-| U10 |   5 |     7 | Borrow 3: chat icon, count, tabs, replies       |
-| U11 |   6 |     7 | Borrow 1: the fight taught once, at the wreck   |
-| P3  |   5 |     6 | Borrow 2: camera never ends inside geometry     |
-| P4  |   5 |     6 | Borrow 2; fixes 6 and 16                        |
-| P5  |   6 |     7 | Fixes 5, 7, 8, 11, 14: the six small bugs       |
-| P7  |   5 |     6 | Done-when: a fresh level-1 run to the epilogue  |
+| Id  | Now | After | Why                                         |
+|-----|----:|------:|---------------------------------------------|
+| G4  |   5 |     6 | Camera never inside walls or bodies (B2)    |
+| W1  |   6 |     7 | Safe start, gentle road, taught (F1-2, B1)  |
+| W9  |   6 |     7 | Travellers, town life, pennant job (B3-4)   |
+| W10 |   5 |     6 | Pins route, camel holds, edges show (F, B2) |
+| M1  |   5 |     7 | Travellers, chat, town at work (B3-4)       |
+| M4  |   6 |     7 | Chat exists; Stop tracking works (B3, F12)  |
+| M7  |   5 |     7 | Two-attacker cap, tells, boss bite (B1)     |
+| M8  |   6 |     7 | Camel faster than feet, no stalls (F6)      |
+| M9  |   6 |     7 | Desktop aim toggles (F11)                   |
+| M12 |   6 |     7 | Fair fights, a camera that shows (B1-2)     |
+| A2  |   5 |     6 | Feet land on the lip, cape clear (F17)      |
+| A5  |   6 |     7 | Wind-up apart from release (B1)             |
+| A7  |   4 |     6 | Work loops, errands, facing, gestures (B4)  |
+| U2  |   0 |     6 | Loading screen: art, lore, tips, stages     |
+| U3  |   4 |     6 | Context HUD, one lane, budget (B5, F13)     |
+| U5  |   6 |     7 | Chat window, buff row, quiet edge (B3, B5)  |
+| U10 |   5 |     7 | Chat as icon, badge, quick replies (B3)     |
+| U11 |   6 |     7 | Controls taught once, as needed (B1)        |
+| P3  |   5 |     6 | No shot from inside geometry (B2, F15)      |
+| P4  |   5 |     6 | Camera collision; camel holds (B2, F6)      |
+| P5  |   6 |     7 | The small bugs fixed (F4, F7-8, F12, F14)   |
+| P7  |   5 |     6 | One fresh-save run to the epilogue (F19)    |
 
-| Category                      |  Now | After | `?` |
-|-------------------------------|-----:|------:|----:|
-| G Graphics                    | 6.00 |  6.17 |   0 |
-| W Zone, content, world        | 6.92 |  7.00 |   0 |
-| M Good and fun MMO            | 6.25 |  6.92 |   0 |
-| A Animated and detailed       | 5.50 |  5.88 |   0 |
-| U UI and HUD                  | 5.50 |  6.60 |   1 |
-| P Polished, no slop           | 5.50 |  6.17 |   1 |
-| **Overall**                   | 5.94 |  6.45 |   2 |
+| Category | Now  | After | `?` |
+|----------|-----:|------:|----:|
+| G        | 6.00 |  6.17 |   0 |
+| W        | 6.92 |  7.17 |   0 |
+| M        | 6.25 |  6.92 |   0 |
+| A        | 5.50 |  6.00 |   0 |
+| U        | 5.50 |  6.70 |   1 |
+| P        | 5.50 |  6.17 |   1 |
+| Overall  | 5.94 |  6.52 |   2 |
 
-A stays weakest: the borrows lift only A7, and the bodies, faces and
-foot placement on slopes are a modelling round of their own. U5 and U9
-are held at 6 and 7 although the chat window and fix 11 touch them,
-and W5 at 7 although fix 15 adds threat, until a run shows it. U4 and
-P6 stay `?` until the room is played on a phone.
+Honest notes: A stays the weakest category; the NPC bodies, faces and
+the Singer up close need their own round. U2 goes to 6, not 7: the
+best loading screens carry a small game, which this one only welcomes.
+W5 is held at 7 though fix 14 and borrow 1 answer its named weakness;
+recount it after a fresh run. P7 stays under 7 until the end has a
+"zone complete" card. U4 and P6 stay `?` until Jake plays on the
+phone.
 
 ## 4. Not this round
 
-- Town pacing: minutes 6 to 12 are back-to-back talks; a short optional
-  fight or find between them (W9 6).
-- An arena, wave mode or repeatable contract that changes the fight;
-  the caravan defence's wave and wagon state (W6 6).
-- The caravan smoke you can't see from town (W11 7).
-- A "zone complete" card with time, level, kills, finds and deaths
-  (P7).
-- A character sheet with the hero's model and stat totals, and an item
-  glyph per weapon type (U8 5).
-- Con colours as a hue scale and grey or yellow "!" givers by level
-  (M2 6).
-- A day and night clock under the chapter moods (M11 6).
-- Foot placement on slopes; NPC and hero faces and hands; one
-  parametric body for everyone (A2, A6 5, A1 6).
-- Textured golems and wardens, and rares with their own shape, not a
-  tint (A4 6).
-- The thin Glass Flats, the boxy Wormgrave spire base, the flat Cantor
-  mural room, box houses with black-slab windows (G2, P1, P2).
-- Lightning over the Glass Flats and the Glassfall barely read (G6 6).
-- The full audio mix and sustained phone frame rate (M10, P6).
+- A "zone complete" card after the epilogue (P7).
+- A day and night clock in place of moods picked per chapter (M11).
+- Con colours as a scale and grey or yellow "!" givers by level (M2).
+- A character sheet with stat totals and a view of the hero (U8).
+- A wave arena or repeatable contract, wagon health in the caravan
+  defence and a taller distress signal (W6, W11).
+- Hinted secrets that pull the player off the road (W8).
+- NPC faces, hands and bodies beyond one parametric figure (A6).
+- Thin corners: the Glass Flats, the Marrow Spire base, box houses
+  with black-slab windows, the flat Cantor room (G2, P1, P2).
+- Ambient occlusion and shadow values; lightning and the Singer breach
+  that barely read (G3, G6).
+- The Singer up close as a smear; the camel rider stiff through turns
+  (A8).
+- Minimap foe dots with rank, the Chart's blocky fog (U6, U7).
+- Auto-equip and materials with no use beyond selling (M5).
+- Split times and a best time on The Dry Run (M8, W7).
 
-## Where the drafts differed
+## 5. Where the drafts differed
 
-- **Fair fights, borrow or fix.** Codex put the attack cap, tells and
-  teaching in fix-first and spent a borrow on a two-wave cistern watch
-  (W6, W9, M7, A5). Opus made fair fights borrow 1. Kept opus's: the
-  cap is a whole system with its own numbers, taken from the one room
-  that scores M7 7, and M is a weakest category; the cistern mostly
-  lifts W, which is already 6.92. Codex's safe spawn and road went into
-  fixes 2 and 3; its "pursuers peel off" joined borrow 1. The cistern
-  moved to Not this round (town pacing and wave mode).
-- **Camera, borrow or fix.** Codex split it: fight and finale clearance
-  in fix-first, road framing toward landmarks as a borrow. Opus made
-  the spring arm and fades borrow 2. Kept opus's borrow, since the
-  review puts G4's loss on the play camera, not on the designed views;
-  added codex's hand-off clearance (mantle, mount, Singer, crown) and
-  the Narrows line, and kept only the finale as a fix (13).
-- **Chat amount.** Opus: eight to ten wanderers and a tabbed chat;
-  codex: two named drovers and a two-tab drawer. Kept opus's amount
-  (eight, two to four in sight), which matches the source's shape of
-  several named adventurers seen across the zone; joined codex's
-  saved-or-lost follow-up and the exchange surviving Continue.
-- **Lastwater at work.** Joined: opus's routines, facing, gestures and
-  the wait-for-the-player rule; codex's per-NPC work loops, resume
-  after talk and the carriers' 45 to 75 s trips.
-- **HUD.** Joined: codex's chip that holds the story step, the 18 %
-  primary and fixed slots, opus's one menu, padlock rule and ride
-  cluster.
-- **Loading screen.** Both had it; joined opus's toy, lore and named
-  stages with codex's caravan line, stages tied to the real load and
-  the warm-boot check.
-- **Fixes only one draft had, all kept, all backed by the review:**
-  codex's boss safe at range (fix 15; review top gap 5, opus had it in
-  Not this round), mantle, cape and free fall (fix 16; A2 and P4 notes),
-  Rusk joining by accident and Clatter's tell (fix 5; W5 and M7),
-  the happening pushing the main step and dialogue loops (fix 11; U9
-  and W3), the clipped Chart and toasts over panels (fix 12; U7 and
-  U3), and the camel's first-input yaw (fix 6; M8). No item was dropped.
-- **Camel speed.** Opus: trot at least the run (6.4 m/s); codex:
-  7.5 m/s. Kept codex's, so the mount clearly beats the feet.
-- **Projections.** Recomputed for this set: W loses codex's W6 and W9
-  lifts (no cistern); A gains A2 from fix 16; P gains P7 from the
-  fresh-run done-when. Overall 6.45.
+- **Fifth borrow: town life (opus) over the camel (codex).** Kept
+  opus's "Lastwater keeps its hours". Codex's camel borrow (trot 8 m/s,
+  gallop 12 m/s, banking, rider weight) mostly repairs a broken
+  mechanic both drafts already list as fix-first; its speed numbers
+  moved into fix 6, its rider motion and race splits went to "Not this
+  round". A7 at 4 is the room's lowest scored criterion after U2, A is
+  the weakest category, and the catalogue says M1 starts with A7.
+- **Town job beat (codex).** Codex's 30 to 45 s pennant job to break
+  the talk chain, aimed at W9 (review gap 7), moved from its traveller
+  borrow into borrow 4; the W9 timing check is codex's.
+- **Travellers (both).** Opus wanted six to ten roaming travellers,
+  codex three on circuits through town. Joined: six to eight, three on
+  town circuits. Codex's six quick replies (the Mossgate count) beat
+  opus's four to six.
+- **Fairness (both).** Opus's two-attacker rule, small pulls and boss
+  bite joined to codex's wreck handoff, wind-up reads (A5) and timings;
+  first lunge 0.8 s (codex), off-screen warning 0.6 s (opus), boss
+  tells at least 1.4 s (codex's figure, which the source measured).
+- **Camera (both).** Opus's spring-arm and fade text kept; codex's
+  Singer horizon and protected edges added; codex's landmark and
+  pennant route cues were dropped as a borrow item, since fix 10
+  (routed pins) covers the snags the review names.
+- **HUD (both).** Opus's text kept; codex's 18% primary, toast hold
+  under a panel, whip context and three layout sizes added.
+- **Fix-first only in codex:** Rusk joining fights (5), the board's
+  facing (9), the Chart clipping at the edge (12), messages on top of
+  play (13), the boss's unreadable cores and holds (14), Imra facing
+  away (16), the whip landing and the 25 m drop (17), and the
+  whole-journey run (19). All are in the review; all kept. Codex's
+  "a loss to Old Clatter grants no kill credit" was dropped: the review
+  does not say it.
+- **Fix-first only in opus:** a separate Dry Run offer item, the
+  overprinting labels and the boss roar were their own items; joined
+  with codex's into 8, 12 and 14.
+- **Boss at range:** codex put it in fix-first, opus in borrow 1. The
+  ranged threat stays in borrow 1 (it is how fights are shaped); the
+  readability and the roar are fix 14.
+- **Projections:** recomputed, not averaged. Below opus on U2 (6, not
+  7); below codex on G4 (6, not 7), W10 (6, not 7) and P4 (6, not 7),
+  because nothing here adds a landmark pass or prop physics; A2 and A5
+  rise from codex's fixes; A8 is not raised with the camel borrow gone.
 
 ```json
 {"room": "Signal Dunes", "slug": "signal-dunes", "author": "merged",
  "review_sha": "5c253924807a27d7f932311493db604990b2aacf",
- "fix_first": ["No loading screen", "Spawn not safe",
-               "Level-1 death to a level-3 pack on the Salt Road",
-               "Death inside the Singer ride",
-               "Old Clatter unseen and gone; Rusk joins by accident",
-               "Camel slower than a run, stalls and throws",
-               "Dry Run out of order",
-               "Nettle's shop hides his talk; board only when faced",
-               "Pins point through walls",
-               "Desktop aim is a hold, not a toggle",
-               "Tracking and dialogue choices don't stick",
-               "Labels and panels overprint or clip",
-               "Finale camera inside the boss",
-               "Boss roar silent",
-               "Uzur-Tor safe at range",
-               "Mantle snap, cape clipping, free 25 m drop"],
- "borrows": [
-  {"title": "At most two at your throat, and every blow told",
-   "criteria": ["M7", "W1", "U11", "M12"], "source": "Cratefall R3"},
-  {"title": "A camera that never hides the hero",
-   "criteria": ["G4", "P3", "P4", "M12"], "source": "outside"},
-  {"title": "Other signal-chasers, and a chat that answers",
-   "criteria": ["M1", "M4", "U10"], "source": "Cratefall R3"},
-  {"title": "Lastwater at work",
-   "criteria": ["A7", "M1"], "source": "outside"},
-  {"title": "A quiet HUD that speaks when something changes",
-   "criteria": ["U3", "U5", "U11"], "source": "outside"}],
- "projected": {"G": 6.17, "W": 7.0, "M": 6.92, "A": 5.88, "U": 6.6,
+ "fix_first": ["Safe start at the Broken Caravan",
+               "Salt Road gentle to level 2; Howler off the road",
+               "No attacks during the Singer ride",
+               "Old Clatter resets after a death",
+               "Captain Rusk never joins a nearby fight",
+               "Camel: no stalls or throws, trot 8, gallop 12",
+               "Race retry starts mounted",
+               "Dry Run offered only after the first ride",
+               "Talk wins over shop at Old Nettle's; board approach",
+               "Waypoints route round walls",
+               "Desktop right-click aim toggles",
+               "Stop tracking, one distance label, Chart fits",
+               "Banners and toasts off the crosshair and tracker",
+               "Boss roar plays; cores and holds read from the ground",
+               "Every scripted shot outside geometry",
+               "Speakers face the hero",
+               "Whip climb lands; high edge warns",
+               "A loading screen",
+               "One fresh-save run to the epilogue"],
+ "borrows": [{"title": "Never more than two blades at once, and taught first",
+              "criteria": ["M7", "W1", "A5", "U11", "M12"],
+              "source": "Cratefall R3"},
+             {"title": "A camera that never hides the hero",
+              "criteria": ["G4", "P3", "P4", "W10", "M12"],
+              "source": "outside"},
+             {"title": "Other travellers on the sand, and a word with them",
+              "criteria": ["M1", "M4", "U10", "U5"],
+              "source": "Cratefall R3, Mossgate R2"},
+             {"title": "Lastwater keeps its hours",
+              "criteria": ["A7", "W9", "M1"],
+              "source": "outside (closest Brasscap R2; pacing Mossgate R2)"},
+             {"title": "A HUD that comes and goes",
+              "criteria": ["U3", "U5", "U4"],
+              "source": "outside"}],
+ "projected": {"G": 6.17, "W": 7.17, "M": 6.92, "A": 6.0, "U": 6.7,
                "P": 6.17}}
 ```

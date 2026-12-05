@@ -1,5 +1,6 @@
 {
  "cleanroom-brasscap": {
+  "round": 1,
   "fix_first": [
    "No title screen; dead Save & Quit",
    "More than two attackers; no off-screen warning",
@@ -22,7 +23,8 @@
      "M1",
      "A7",
      "W9"
-    ]
+    ],
+    "source": "Cratefall"
    },
    {
     "title": "The wire (chat as an icon and a badge)",
@@ -30,28 +32,32 @@
      "U10",
      "M4",
      "M1"
-    ]
+    ],
+    "source": "Cratefall"
    },
    {
     "title": "Reasons to ride back",
     "criteria": [
      "M11",
      "M5"
-    ]
+    ],
+    "source": "Cratefall, Signal Dunes"
    },
    {
     "title": "A quiet HUD that grows in a fight",
     "criteria": [
      "U3",
      "U5"
-    ]
+    ],
+    "source": "outside (Jake's HUD rules), Cratefall"
    },
    {
     "title": "The front door",
     "criteria": [
      "U1",
      "U2"
-    ]
+    ],
+    "source": "Cratefall, Driftwood (clean room)"
    }
   ],
   "projected": {
@@ -63,7 +69,77 @@
    "P": 6.5
   }
  },
+ "cleanroom-brasscap-r2": {
+  "round": 2,
+  "fix_first": [
+   "Talk shot misses its speaker",
+   "Phone shop eats taps",
+   "Prompt under reload, guns off the aim mark",
+   "The Deacon is a wall",
+   "Happening fights and wyrms with no read",
+   "Story stalls at Rosa and Wen",
+   "Opening hunts and the level-4 gate point poorly",
+   "Touch players read keyboard words",
+   "Snags and the mission-door drop",
+   "Queen roof falls and tail-car read, confirm",
+   "Small breaks: chest, map label, focus ring",
+   "Dev side: unbaked loader, debug start in rock"
+  ],
+  "borrows": [
+   {
+    "title": "A lens that stays out of the scenery, a body that slides",
+    "criteria": [
+     "P4",
+     "G4",
+     "W10"
+    ],
+    "source": "outside"
+   },
+   {
+    "title": "Fights you can read: two guns on you, a tell before every blow",
+    "criteria": [
+     "M7",
+     "W5"
+    ],
+    "source": "Cratefall R3"
+   },
+   {
+    "title": "Townsfolk and drifters on the station bell",
+    "criteria": [
+     "M1",
+     "A7",
+     "M11"
+    ],
+    "source": "Cratefall R3; outside"
+   },
+   {
+    "title": "A quiet phone fight HUD, a full desktop HUD",
+    "criteria": [
+     "U3",
+     "U5"
+    ],
+    "source": "outside; Cratefall R3"
+   },
+   {
+    "title": "Weight on boots and hooves",
+    "criteria": [
+     "A2",
+     "A8"
+    ],
+    "source": "Cratefall R3"
+   }
+  ],
+  "projected": {
+   "G": 7.17,
+   "W": 7.58,
+   "M": 7.17,
+   "A": 7.0,
+   "U": 7.0,
+   "P": 7.0
+  }
+ },
  "cleanroom-cratefall": {
+  "round": 1,
   "fix_first": [
    "Camera inside rock loses the hero",
    "Split frame on desktop aim (re-check)",
@@ -88,7 +164,8 @@
      "U11",
      "U10",
      "W9"
-    ]
+    ],
+    "source": "outside; Driftwood (engine), Brasscap"
    },
    {
     "title": "A guide that follows the road",
@@ -96,25 +173,29 @@
      "W10",
      "U6",
      "U9"
-    ]
+    ],
+    "source": "outside; Nalati (clean room), Brasscap"
    },
    {
     "title": "Clocking off, a finish worth reaching",
     "criteria": [
      "P7"
-    ]
+    ],
+    "source": "Nalati (clean room)"
    },
    {
     "title": "Levelled by fighting, read at a glance",
     "criteria": [
      "M2"
-    ]
+    ],
+    "source": "Mossgate"
    },
    {
     "title": "Brasswick on a clock",
     "criteria": [
      "A7"
-    ]
+    ],
+    "source": "outside (WoW/GW2 hub)"
    }
   ],
   "projected": {
@@ -126,497 +207,749 @@
    "P": 7.17
   }
  },
- "cleanroom-driftwood": {
+ "cleanroom-cratefall-r3": {
+  "round": 3,
   "fix_first": [
-   "Shop never opens from talk",
-   "No chat entry point",
-   "No loading screen",
-   "Menus and talk don't pause; death over dialogue",
-   "Hubs aren't safe",
-   "Camp walled from first quest; lookout step 1.6 m",
-   "No walk route to Keeper Fitch; Fitch speaks Nana's line",
-   "Boat runs aground with no way off; Mossback slope",
-   "Chase camera jams at pinch points",
-   "Desktop right-click isn't an aim toggle",
-   "Marigold escape and ship boarding need forcing",
-   "Unfair fights at named places and bosses",
-   "Whole chain unassisted from a fresh save"
+   "Lock-up gate stays shut at 4/3",
+   "Scope lookout blocks the bow swap it asks for",
+   "Gatecrasher north/south gate conflict",
+   "Quest-log objective bars read empty",
+   "Odell's marker over a bench and holes at his cuffs",
+   "Banners over panels and faces; waypoint over tracker",
+   "No way back from under the Rock boardwalk",
+   "Snags at the stable corner and shop fronts",
+   "Unexplained 85 HP loss riding to Plumb Heights",
+   "Pull chains across camps and a stray drop guard",
+   "TEST COURSE, loose slab, click on touch",
+   "Summit-bell cut opens on a sign's back",
+   "Re-check old vault and dock stalls"
   ],
   "borrows": [
    {
-    "title": "Other adventurers on the water, and a light chat",
+    "title": "Close-ups and back sides made to the wide-shot bar",
+    "criteria": [
+     "A6",
+     "P3",
+     "P2"
+    ],
+    "source": "Brasscap R2, Sky Reach, outside"
+   },
+   {
+    "title": "A camera that keeps the way and the fight in frame",
+    "criteria": [
+     "P4",
+     "G4",
+     "W10"
+    ],
+    "source": "outside (Wind Waker, PS5 spring arm, BotW)"
+   },
+   {
+    "title": "Weight in Rook's hands",
+    "criteria": [
+     "A3"
+    ],
+    "source": "Driftwood (clean room), Brasscap R2"
+   },
+   {
+    "title": "Brasswick on the clock",
+    "criteria": [
+     "A7"
+    ],
+    "source": "outside (WoW/GW2 hub), Brasscap R2"
+   },
+   {
+    "title": "Wear what you earn",
+    "criteria": [
+     "M5"
+    ],
+    "source": "Signal Dunes, Brasscap R2"
+   }
+  ],
+  "projected": {
+   "G": 7.33,
+   "W": 7.5,
+   "M": 7.25,
+   "A": 7.13,
+   "U": 7.2,
+   "P": 7.0
+  }
+ },
+ "cleanroom-driftwood": {
+  "round": 1,
+  "fix_first": [
+   "The shop never opens",
+   "There is no loading screen",
+   "Menus and talk let you die; death leaves talk open",
+   "The camp kills you in the opening",
+   "The camp is walled off from its first quest",
+   "The lookout's first step is 1.6 m high",
+   "Nobody can walk to Keeper Fitch, and he says Nana's line",
+   "The wreck and the pirate ship only work when forced",
+   "Right-click swings instead of aiming on desktop",
+   "There is no chat at all",
+   "Prove the run"
+  ],
+  "borrows": [
+   {
+    "title": "Fair fights: two attackers at most, a warning from off screen",
+    "criteria": [
+     "M7",
+     "M2",
+     "W1",
+     "M12"
+    ],
+    "source": "Cratefall R3 (M7), Brasscap R2 (M2)"
+   },
+   {
+    "title": "Sailors on the sea, and happenings that call you out",
     "criteria": [
      "M1",
      "M4",
      "U10",
-     "U5"
-    ]
+     "W11",
+     "W9"
+    ],
+    "source": "Cratefall R3 (M1, W11), Mossgate R2 (M1, U10)"
    },
    {
-    "title": "One quiet HUD, fixed thumbs, and hints once",
+    "title": "Routes that lead, a camera that stays out of the scenery",
+    "criteria": [
+     "P4",
+     "P3",
+     "G4",
+     "M8",
+     "W10",
+     "P2"
+    ],
+    "source": "outside (Breath of the Wild, Wind Waker); closest Cratefall R3 (P4)"
+   },
+   {
+    "title": "A quiet phone HUD, and a full HUD on desktop",
     "criteria": [
      "U3",
-     "U11",
-     "W1"
-    ]
+     "U5",
+     "U11"
+    ],
+    "source": "outside (Jake's HUD rulings); Cratefall R3 (U5, U11)"
    },
    {
-    "title": "Fair fights: two attackers, a clear tell",
-    "criteria": [
-     "M7",
-     "M12"
-    ]
-   },
-   {
-    "title": "Gear worth buying, at every hub",
+    "title": "Fit out the Sandpiper: things worth buying",
     "criteria": [
      "M5",
      "M6",
-     "M3",
      "U8"
-    ]
-   },
-   {
-    "title": "Happenings you see from afar and join",
-    "criteria": [
-     "W11",
-     "W6",
-     "W9"
-    ]
+    ],
+    "source": "Mossgate R2 (M5), Brasscap R2 (U8)"
    }
   ],
   "projected": {
    "G": 6.83,
-   "W": 6.92,
-   "M": 6.67,
+   "W": 6.83,
+   "M": 6.75,
    "A": 6.25,
    "U": 6.5,
-   "P": 6.17
+   "P": 6.5
   }
  },
  "cleanroom-mossgate": {
+  "round": 1,
   "fix_first": [
-   "Loading screen and no upside-down first frame",
-   "Waypoints point at the next reachable objective",
-   "Ford Brazier and Millrace finish out of Old Gulper's reach",
-   "Bounty board opens",
-   "Bryony's stable works",
-   "Burdock's root lift works",
+   "Cover the cold boot",
+   "Waypoints point at the current objective",
+   "Ford Brazier and Millrace out of Old Gulper's reach",
+   "No snag on a marked route, a way out of every drop",
+   "Activity readouts never overlap",
+   "Bounty board opens and pays",
+   "Stable and root lift work",
    "Lamp Oil relights the flame",
-   "Ending waits for Old Hush",
-   "Desktop right-click is an aim toggle",
-   "Camera and hero keep out of solid things",
-   "No HUD overlaps, one toast, downs minimap, hint retires"
+   "Finale on Old Hush's defeat, then a zone-complete card",
+   "Desktop right-click aim toggle",
+   "Staff can reach a wisp"
   ],
   "borrows": [
    {
-    "title": "Roads that lead, and ground that says where you are",
-    "criteria": [
-     "W10",
-     "W9",
-     "G2",
-     "G5",
-     "P1",
-     "P3"
-    ]
-   },
-   {
-    "title": "A camera that shows the fight, the threat and the speaker",
+    "title": "A camera that frames the hero, the foe and the speaker",
     "criteria": [
      "G4",
      "M7",
-     "M9",
-     "A7"
-    ]
+     "A3",
+     "A5",
+     "P3",
+     "P4"
+    ],
+    "source": "outside (G4, P4 bar); Cratefall R3; Brasscap R2"
    },
    {
-    "title": "Other folk on the roads, chat, and a Hollow that keeps hours",
+    "title": "Travellers on the roads, folk on their rounds, word in the Hollow",
     "criteria": [
      "M1",
      "M4",
      "U10",
      "A7",
+     "M3",
      "U5"
-    ]
+    ],
+    "source": "Cratefall R3; outside (A7 bar); Brasscap R2"
    },
    {
-    "title": "A quiet HUD by context, and hints once",
+    "title": "A HUD that rests",
     "criteria": [
      "U3",
      "U11",
      "U5",
-     "U6",
-     "U9",
      "P2"
-    ]
+    ],
+    "source": "outside (U3 bar); Cratefall R3"
    },
    {
-    "title": "Old Hush as a set piece, and a morning-came card",
+    "title": "Every country its own ground, and roads that lead",
+    "criteria": [
+     "G1",
+     "G2",
+     "G5",
+     "P1",
+     "P3",
+     "W10",
+     "U7"
+    ],
+    "source": "Brasscap R2; Cratefall R3; outside (W10 bar)"
+   },
+   {
+    "title": "Old Hush, a fight you choose and finish",
     "criteria": [
      "W5",
      "M12",
      "P7"
-    ]
+    ],
+    "source": "Cratefall R3; Nalati (clean room)"
    }
   ],
   "projected": {
-   "G": 6.17,
+   "G": 6.33,
    "W": 6.75,
    "M": 6.92,
-   "A": 6.25,
+   "A": 6.5,
    "U": 6.6,
    "P": 6.33
   }
  },
- "cleanroom-nalati": {
+ "cleanroom-mossgate-r2": {
+  "round": 2,
   "fix_first": [
-   "No loading screen",
-   "Opening fights kill a level-1 hero",
-   "Night host at the horse step",
-   "The climb back to the Sky Meadow",
-   "Snags at camp and in the field",
-   "Camera inside geometry and the vista frame",
-   "Right-click aim is a hold",
-   "Escape across panels",
-   "Armour never shows",
-   "Lamb pick-up reach",
-   "Raid clock hidden behind the main quest"
+   "The hole by the well-house into the Long Stair",
+   "A side quest steals the main tracker",
+   "The wick step waits on a random drop",
+   "Old Hush can't be beaten by hand; rule in one toast",
+   "Millrace retry beats the Ford brazier",
+   "Burrbeard's defeat talk while his adds fight",
+   "Mother Brindle's swear-word title",
+   "Courses and the lift: green's bow, Boar Run gate, lift",
+   "Keys go to a closed talk before chat",
+   "Bodies and the aim swap: solid folk, one right click",
+   "Teasel's floating boots; epilogue speaker cuts",
+   "Small breaks: chip text, counters, device words, arrow"
   ],
   "borrows": [
    {
-    "title": "Riders on the summer pasture, and the alarms they answer",
+    "title": "Two at a time",
+    "criteria": [
+     "M7",
+     "M6",
+     "M12"
+    ],
+    "source": "Cratefall R3"
+   },
+   {
+    "title": "Edges that hold, grades that read",
+    "criteria": [
+     "W10",
+     "P4"
+    ],
+    "source": "outside (W10 bar); Brasscap R2 closest"
+   },
+   {
+    "title": "The lens and the screen keep the fight",
+    "criteria": [
+     "G4",
+     "U3",
+     "P4",
+     "W5"
+    ],
+    "source": "outside (G4, P4, U3 bars); Cratefall R3 shape"
+   },
+   {
+    "title": "A Hollow that keeps its day",
+    "criteria": [
+     "A7",
+     "A6"
+    ],
+    "source": "Brasscap R2; outside (A7 bar)"
+   },
+   {
+    "title": "Every metre where the player stands",
+    "criteria": [
+     "P3"
+    ],
+    "source": "Sky Reach"
+   }
+  ],
+  "projected": {
+   "G": 7.33,
+   "W": 7.75,
+   "M": 7.58,
+   "A": 7.25,
+   "U": 7.4,
+   "P": 7.33
+  }
+ },
+ "cleanroom-nalati": {
+  "round": 1,
+  "fix_first": [
+   "A real loading screen",
+   "Separate the first wolf pulls",
+   "Night host off the level-3 horse step",
+   "A clear way back up to the Sky Meadow",
+   "Clear snags and competing prompts",
+   "Camera never inside things; frame the vista",
+   "Desktop right-click aim toggles",
+   "Escape closes panels cleanly",
+   "Worn armour shows on the hero",
+   "Lost lambs easy to find and pick up"
+  ],
+  "borrows": [
+   {
+    "title": "The first hunt teaches, and fights stay fair",
+    "criteria": [
+     "M7",
+     "W1",
+     "U11",
+     "G6"
+    ],
+    "source": "Cratefall R3"
+   },
+   {
+    "title": "Other riders on the steppe, and a light chat",
     "criteria": [
      "M1",
      "M4",
-     "U10",
-     "W11",
-     "A7",
-     "U5"
-    ]
+     "U10"
+    ],
+    "source": "Cratefall R3, Mossgate R2"
    },
    {
-    "title": "A fair fight you can read before it lands",
-    "criteria": [
-     "M7",
-     "M2",
-     "G6",
-     "A3"
-    ]
-   },
-   {
-    "title": "A HUD that goes quiet and teaches the thumb once",
+    "title": "A quiet HUD, one timer chip, and a raid you see coming",
     "criteria": [
      "U3",
-     "U11",
+     "W11",
      "U6"
-    ]
+    ],
+    "source": "outside, Pine Hollow R2, Mossgate R2"
    },
    {
-    "title": "The horse in the first session",
+    "title": "Aq Bulaq keeps its day",
     "criteria": [
-     "W1",
-     "W9",
-     "M6"
-    ]
+     "A7",
+     "M1"
+    ],
+    "source": "outside"
    },
    {
-    "title": "The gold barrow and its defenders in their own forms",
+    "title": "A horse in the first session, and a horse worth the close-up",
     "criteria": [
-     "A4",
-     "P1",
-     "G2"
-    ]
+     "A8",
+     "M6",
+     "W9"
+    ],
+    "source": "Mossgate R2"
    }
   ],
   "projected": {
    "G": 6.67,
    "W": 7.42,
-   "M": 7.08,
+   "M": 7.0,
    "A": 6.38,
-   "U": 6.4,
-   "P": 7.0
+   "U": 6.3,
+   "P": 6.67
   }
  },
  "cleanroom-nine-dragon": {
+  "round": 1,
   "fix_first": [
-   "Waypoint routes along walkable ground, first pin on Lam",
-   "Crown retry resets dragon HP and phase together",
-   "Rat Alley wall tap out of the facade, anchors in view",
-   "Fort Breach door wins its interact over the dock",
-   "Mr. Ho reachable, no nameplate through walls",
-   "No XP or kills from falls while climbing or diving",
-   "Desktop right-click aim is a toggle",
-   "No damage from unseen attackers on the Rain Well stair",
-   "Dialogue never blocks walking; quests never hide shops",
-   "No Dragon Line prompt while the line is asleep",
-   "Enemies detour walls; lunges stay on the street",
-   "Messages never overlap or slide under controls"
+   "Waypoint routed along walkable ground",
+   "Crown death resets dragon HP and phase together",
+   "Rat Alley wall tap reachable, anchors in the alley",
+   "Fort Breach door and Dragon Line prompts separated",
+   "Mr. Ho reachable at a counter",
+   "No kills or XP from falling enemies",
+   "No damage without a visible attacker",
+   "Camera pulls in instead of sitting in walls",
+   "No snags on marked routes",
+   "Dialogue never grabs the player",
+   "Desktop right-click aim is a toggle"
   ],
   "borrows": [
    {
-    "title": "Fair fights: every attacker waits its turn",
+    "title": "One budget for every attacker, with warnings",
     "criteria": [
      "M7",
      "A5"
-    ]
+    ],
+    "source": "Cratefall R3"
    },
    {
-    "title": "A map of every level you can plan a route on",
+    "title": "A plan of every level, a minimap that shows the drops",
     "criteria": [
      "U7",
      "W10"
-    ]
+    ],
+    "source": "Mossgate R2; outside (W10 bar)"
    },
    {
-    "title": "A camera that pulls in, never through",
-    "criteria": [
-     "P4",
-     "G4",
-     "P2"
-    ]
-   },
-   {
-    "title": "The Stack talks back: couriers, radio, hours",
+    "title": "Other couriers, a light radio, people with a day",
     "criteria": [
      "M1",
-     "U10",
      "M4",
+     "U10",
      "A7"
-    ]
+    ],
+    "source": "Cratefall R3; Mossgate R2; outside (A7 bar)"
    },
    {
-    "title": "A quiet HUD that changes with what you do",
+    "title": "A HUD that rests, and hints that come once",
     "criteria": [
      "U3",
-     "U5",
      "U11"
-    ]
+    ],
+    "source": "outside (U3 bar); Brasscap R2; Cratefall R3"
+   },
+   {
+    "title": "Secrets that point at themselves",
+    "criteria": [
+     "W8",
+     "W9"
+    ],
+    "source": "Pine Hollow R2"
    }
   ],
   "projected": {
    "G": 6.67,
-   "W": 7.08,
+   "W": 7.33,
    "M": 6.75,
    "A": 6.25,
-   "U": 6.5,
+   "U": 6.4,
    "P": 6.17
   }
  },
  "cleanroom-pine-hollow": {
+  "round": 1,
   "fix_first": [
    "Respawn on the lodge roof",
-   "Wolves hover, stick and pile on slopes",
-   "More than two attackers; legends kill unread",
-   "Wolves at the lodge; talk camera misses Maren",
-   "Ride exits drop you into a live pack",
-   "Waypoint into water, and snags",
-   "Camera inside rocks and walls",
-   "Dock and mill objectives can't be acted on",
-   "Bosses won by dying",
+   "Creatures off the ground and piled on one point",
+   "Snags at the dock boulders, the pond, the mill and the cabin",
+   "More than two attackers, and hits with no warning",
+   "Wolves at the lodge, high-band hunters near the hub",
+   "Ride exits into an active pack",
+   "A waypoint that leads into the water",
+   "The camera buried in rocks and walls",
    "Desktop right-click aim is a hold",
-   "Prompts and hints don't match the device",
-   "Continue offered on a fresh profile"
+   "Keyboard letters on touch, a cluttered landscape view",
+   "Continue on a fresh profile, and a fragile save"
   ],
   "borrows": [
    {
-    "title": "Fights you lose by misreading them",
+    "title": "Fights you can read: tells, a trick per legend, bosses in phases",
     "criteria": [
      "M7",
      "W5",
-     "G6",
-     "A3",
-     "A5",
-     "M6"
-    ]
-   },
-   {
-    "title": "A lodge that lives, and hunters on the roads",
-    "criteria": [
-     "M1",
-     "A7",
-     "U10",
-     "M4",
-     "U5"
-    ]
-   },
-   {
-    "title": "Creatures and people that hold up at arm's length",
-    "criteria": [
-     "A4",
-     "A6",
-     "A1",
-     "P2",
+     "M12",
      "A5"
-    ]
+    ],
+    "source": "Cratefall R3"
    },
    {
-    "title": "A first circuit that pays, and happenings seen from afar",
+    "title": "A first fifteen minutes that pays",
     "criteria": [
      "W1",
      "W9",
-     "W11",
-     "W8",
-     "M5",
-     "M6"
-    ]
+     "M6",
+     "U11"
+    ],
+    "source": "Brasscap R2"
    },
    {
-    "title": "A horse for the forest floor",
+    "title": "Hunters on the trails, a Howl you can see, chat as an icon",
     "criteria": [
-     "M8",
-     "A8",
-     "W7"
-    ]
+     "M1",
+     "W11",
+     "U10",
+     "M4",
+     "W9"
+    ],
+    "source": "Cratefall R3, Brasscap R2"
+   },
+   {
+    "title": "Creatures that are animals, with the hollowing in their shape",
+    "criteria": [
+     "A4",
+     "A5",
+     "G1",
+     "P2"
+    ],
+    "source": "Cratefall R3"
+   },
+   {
+    "title": "The lodge's people: their own look, work rounds, a talk camera",
+    "criteria": [
+     "A6",
+     "A7",
+     "W1"
+    ],
+    "source": "Brasscap R2, outside"
    }
   ],
   "projected": {
    "G": 6.17,
-   "W": 6.67,
-   "M": 6.33,
-   "A": 5.63,
-   "U": 6.0,
+   "W": 6.58,
+   "M": 6.17,
+   "A": 5.13,
+   "U": 5.9,
    "P": 6.17
   }
  },
- "cleanroom-signal-dunes": {
+ "cleanroom-pine-hollow-r2": {
+  "round": 2,
   "fix_first": [
-   "Detailed loading screen",
-   "Safe spawn",
-   "Safe opening road",
-   "No foe deaths in the Singer step",
-   "Named fights deliberate and retryable",
-   "Uzur-Tor answers ranged play; climb readable",
-   "Camel faster than a run, no stalls, pen exit",
-   "Dry Run offer order and mounted retry",
-   "Waypoints route round walls; board from any side",
-   "Talk and shop prompts; speakers face the hero",
-   "Desktop aim toggles",
-   "Stop tracking, one label, desktop Chart edges",
-   "Boss roar plays",
-   "Scripted cameras outside geometry",
-   "Cape clear of body and stick"
+   "Title and aim lose the mouse",
+   "Wave count one ahead",
+   "Bridge and bank traps",
+   "Hunter freezes under attack",
+   "Gate-hall camp can't spawn",
+   "Use prompts pick the wrong target",
+   "Willem ahead of the story",
+   "Sell ALL sells tonics",
+   "Stand-ins: wagon, forge, table, crystals",
+   "Two aimed guns are blocks",
+   "Threats hidden by smoke and green wash",
+   "Silent dodge and unnamed bag buttons"
   ],
   "borrows": [
    {
-    "title": "The desert takes turns",
+    "title": "Two at a time, and a warning from behind",
     "criteria": [
      "M7",
      "A5",
+     "W5"
+    ],
+    "source": "Cratefall R3"
+   },
+   {
+    "title": "Edges that hold, banks you can climb, a camera that pulls in",
+    "criteria": [
+     "W10",
+     "M8",
+     "A2",
+     "P4",
+     "P3"
+    ],
+    "source": "outside (W10, P4); Cratefall R3 (A2)"
+   },
+   {
+    "title": "One HUD, quiet on the phone, a full bar on desktop",
+    "criteria": [
+     "U3",
+     "U5",
+     "U10",
+     "U11"
+    ],
+    "source": "outside (U3); Cratefall R3 (U5, U11); Mossgate R2 (U10)"
+   },
+   {
+    "title": "Faces you know without the nameplate",
+    "criteria": [
+     "A6",
+     "A7",
+     "P2"
+    ],
+    "source": "Brasscap R2 (A6); outside (A7)"
+   },
+   {
+    "title": "A first hunt that pays by five minutes",
+    "criteria": [
      "W1",
+     "M6"
+    ],
+    "source": "Cratefall R3, Brasscap R2"
+   }
+  ],
+  "projected": {
+   "G": 7.0,
+   "W": 7.25,
+   "M": 7.17,
+   "A": 6.63,
+   "U": 7.0,
+   "P": 6.5
+  }
+ },
+ "cleanroom-signal-dunes": {
+  "round": 1,
+  "fix_first": [
+   "Safe start at the Broken Caravan",
+   "Salt Road gentle to level 2; Howler off the road",
+   "No attacks during the Singer ride",
+   "Old Clatter resets after a death",
+   "Captain Rusk never joins a nearby fight",
+   "Camel: no stalls or throws, trot 8, gallop 12",
+   "Race retry starts mounted",
+   "Dry Run offered only after the first ride",
+   "Talk wins over shop at Old Nettle's; board approach",
+   "Waypoints route round walls",
+   "Desktop right-click aim toggles",
+   "Stop tracking, one distance label, Chart fits",
+   "Banners and toasts off the crosshair and tracker",
+   "Boss roar plays; cores and holds read from the ground",
+   "Every scripted shot outside geometry",
+   "Speakers face the hero",
+   "Whip climb lands; high edge warns",
+   "A loading screen",
+   "One fresh-save run to the epilogue"
+  ],
+  "borrows": [
+   {
+    "title": "Never more than two blades at once, and taught first",
+    "criteria": [
+     "M7",
+     "W1",
+     "A5",
+     "U11",
      "M12"
-    ]
+    ],
+    "source": "Cratefall R3"
    },
    {
     "title": "A camera that never hides the hero",
     "criteria": [
      "G4",
      "P3",
-     "P4"
-    ]
+     "P4",
+     "W10",
+     "M12"
+    ],
+    "source": "outside"
    },
    {
-    "title": "A HUD that rests, a first fight that is taught",
-    "criteria": [
-     "U3",
-     "U11"
-    ]
-   },
-   {
-    "title": "Other riders on the Salt Road, a quiet chat",
+    "title": "Other travellers on the sand, and a word with them",
     "criteria": [
      "M1",
      "M4",
      "U10",
      "U5"
-    ]
+    ],
+    "source": "Cratefall R3, Mossgate R2"
    },
    {
-    "title": "Lastwater at work",
+    "title": "Lastwater keeps its hours",
     "criteria": [
      "A7",
+     "W9",
      "M1"
-    ]
+    ],
+    "source": "outside (closest Brasscap R2; pacing Mossgate R2)"
+   },
+   {
+    "title": "A HUD that comes and goes",
+    "criteria": [
+     "U3",
+     "U5",
+     "U4"
+    ],
+    "source": "outside"
    }
   ],
   "projected": {
-   "G": 6.33,
-   "W": 7.08,
+   "G": 6.17,
+   "W": 7.17,
    "M": 6.92,
-   "A": 5.88,
+   "A": 6.0,
    "U": 6.7,
-   "P": 6.0
+   "P": 6.17
   }
  },
  "cleanroom-sky-reach": {
+  "round": 1,
   "fix_first": [
-   "A real loading screen",
-   "A safe opening to Kitewick",
-   "The windglass step finishes",
-   "Old Butterhorn off the level 2 route",
-   "Ledge gunners can be answered",
-   "A Mossback save loads on solid ground",
-   "The Storm Crown floor seam",
-   "Harrow beatable, a fall keeps the fight",
-   "Free Zephra shows as required",
-   "No happening during a boss",
-   "Snags and bodies that overlap",
-   "Heights routes and a way home from the Crown",
-   "The camera stays out of the scenery",
-   "Desktop right-click aim toggles",
-   "Main quest stays tracked, prompts current",
-   "Quest items off the sell list",
-   "A clean run from level 1 to victory"
+   "No loading screen",
+   "First road kills a level-1 hero",
+   "Windglass step stalls",
+   "Elite Old Butterhorn on the level-2 route",
+   "Ledge gunners shoot from out of reach",
+   "Save on Old Mossback loads below the world",
+   "Crown seam, Belfry glide, Gale Road and Crown descent",
+   "Snags and clipping bodies",
+   "Crown finale resets on a fall and drags; Free Zephra optional",
+   "Happenings and Talk prompt during fights",
+   "Desktop right-click aim is a hold",
+   "Tracker loses the main quest; quest items sellable",
+   "Landscape HUD overlaps",
+   "No clean level 1 to victory run"
   ],
   "borrows": [
    {
-    "title": "A first fifteen minutes that builds to the board",
+    "title": "The sky in your hands by minute six",
     "criteria": [
      "W1",
-     "M6",
      "W9",
+     "M6",
      "M12"
-    ]
+    ],
+    "source": "Mossgate R2 (W9, W1, M6), Cratefall R3 (W1, M6)"
    },
    {
-    "title": "Fair fights: two at a time, warned, and readable",
+    "title": "Fights you can read before they hit",
     "criteria": [
      "M7",
+     "M2",
      "G6",
      "A3",
      "A5"
-    ]
+    ],
+    "source": "Cratefall R3 (M7, A5), Brasscap R2 (M2)"
    },
    {
-    "title": "Kitewick lives without you",
+    "title": "Kitewick wakes up",
     "criteria": [
      "M1",
      "A7",
      "U10",
      "M4"
-    ]
+    ],
+    "source": "Mossgate R2 and Cratefall R3 (M1, U10); outside (A7)"
    },
    {
-    "title": "Edges that hold, and a fall that costs seconds",
+    "title": "Edges that hold and a camera that stays out of the wall",
     "criteria": [
+     "P4",
      "W10",
-     "P4"
-    ]
+     "G4",
+     "M9"
+    ],
+    "source": "outside (W10, P4, G4); Pine Hollow R2 (M9)"
    },
    {
-    "title": "A quiet HUD with one of everything",
+    "title": "A HUD that stays quiet",
     "criteria": [
      "U3",
      "U11"
-    ]
+    ],
+    "source": "outside (U3); Cratefall R3 (U3, U11)"
    }
   ],
   "projected": {
-   "G": 6.67,
+   "G": 6.7,
    "W": 7.0,
-   "M": 6.33,
-   "A": 6.38,
-   "U": 6.6,
-   "P": 6.33
+   "M": 6.5,
+   "A": 6.4,
+   "U": 6.7,
+   "P": 6.5
   }
  }
 }

@@ -155,7 +155,7 @@ Promise.all([fetch('data.json').then(r=>r.json()),fetch('catalogue.json').then(r
   const grid=document.getElementById('grid');
   grid.innerHTML=h+'</tbody>';
   const briefHtml=z=>{const b=BR[z.folder];if(!b)return '';const p=b.projected||{};const po=avg(cats.map(c=>p[c.id]));
-    return '<h4>Round-1 brief: '+f1(z.overall)+' → '+f1(po)+' projected</h4><p class="empty">'+cats.map(c=>c.id+' '+f1(p[c.id])).join(' · ')+'. '+(b.fix_first||[]).length+' fixes first, then five borrows:</p><ol>'+(b.borrows||[]).map(x=>'<li>'+esc(x.title)+' <span class="empty">('+esc((x.criteria||[]).join(', '))+')</span></li>').join('')+'</ol><p class="empty">Full brief: <code>support/zone-review/briefs/'+esc(z.folder.replace(/^cleanroom-/,''))+'-r1/BRIEF.md</code></p>'};
+    const rn=b.round||1;return '<h4>Round-'+rn+' brief: '+f1(z.overall)+' → '+f1(po)+' projected</h4><p class="empty">'+cats.map(c=>c.id+' '+f1(p[c.id])).join(' · ')+'. '+(b.fix_first||[]).length+' fixes first, then five borrows:</p><ol>'+(b.borrows||[]).map(x=>'<li>'+esc(x.title)+' <span class="empty">('+esc((x.criteria||[]).join(', '))+')</span></li>').join('')+'</ol><p class="empty">Full brief: <code>support/zone-review/briefs/'+esc(z.folder.replace(/^cleanroom-/,'').replace(/-r\d+$/,''))+'-r'+rn+'/BRIEF.md</code></p>'};
   const showZone=z=>{
     const list=a=>a&&a.length?'<ul>'+a.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul>':'<p class="empty">none listed</p>';
     detail.innerHTML='<h2>'+esc(z.name)+'</h2><p class="empty">'+(z.ws?'Wildshard engine zone':'Clean room')+' · <code>'+esc((z.sha||'').slice(0,8))+'</code></p>'+

@@ -381,3 +381,16 @@ Sky Reach and Nine Dragon. The two mergers and four writers were
 killed before they wrote anything, so no half-file is left. ZR18 and
 ZR19 say where to pick up. The board is back on this account's copy
 (AVcxt...), since the newer one belongs to the other account.
+
+## ZR18, ZR19: seven briefs in their rooms
+
+Picked up after the pause: the four missing drafts, then a merge per
+room. Pine Hollow R2 projects 6.42 to 6.92 and Mossgate R2 7.07 to
+7.44, every category over 7 on paper. The five redone R1 briefs land
+between 6.5 and 6.7. Every room borrows the same two things first:
+Cratefall R3's two-attacker cap and other adventurers with a chat
+badge, and Mossgate is now a source for minimaps, mounts and chat.
+The board's brief panel was hardwired to round 1, and its
+briefs.json had never taken the R2/R3 briefs or the ZR16 redo, so
+board/briefs_json.py now builds it from every merged brief. Jake made
+ZR17 optional, so it is dropped as a rule.
