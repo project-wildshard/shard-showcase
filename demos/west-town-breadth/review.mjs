@@ -1,6 +1,7 @@
 import * as T from 'three';
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
 import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
+import {furnishCivicCourt} from './civic.mjs';
 import {dressFrontages} from './frontages.mjs';
 import {poses} from './poses.mjs';
 import {renovateApproaches} from './approaches.mjs';
@@ -36,13 +37,14 @@ const floorY=(x,z)=>{
 const b0=new T.Box3().setFromObject(base,true);
 const opt=new URLSearchParams(location.search);
 const batch=opt.get('batch');
-const caseProof=['west-gates','west-frontages'].includes(batch)?renovateApproaches({T,scene,base,floorY}):null;
+const caseProof=['west-gates','west-frontages','west-civic'].includes(batch)?renovateApproaches({T,scene,base,floorY,civic:batch==='west-civic'}):null;
 let frontageProof=null;
-if(batch==='west-frontages'){
+if(['west-frontages','west-civic'].includes(batch)){
  const r=await fetch('../baseline/town-lots.json');
  if(!r.ok)throw Error('Missing tracked seed-31 lot build');
  frontageProof=dressFrontages({scene,base,lots:await r.json()});
 }
+const plazaProof=batch==='west-civic'?furnishCivicCourt({scene}):null;
 const footprints=[];
 for(const [name,p] of Object.entries(poses)){
  const [x,y,z]=p.eye;
@@ -55,5 +57,5 @@ window.reviewAt=key=>{
  renderer.render(scene,camera);
  return {key,draws:renderer.info.render.calls,triangles:renderer.info.render.triangles};
 };
-window.reviewReceipt=()=>({bounds:[b0.min.toArray(),b0.max.toArray()],footprints,approaches:caseProof,frontages:frontageProof,source:'Exact tracked Range Gate predecessor'});
+window.reviewReceipt=()=>({bounds:[b0.min.toArray(),b0.max.toArray()],footprints,approaches:caseProof,frontages:frontageProof,civic:plazaProof,source:'Exact tracked Range Gate predecessor'});
 window.reviewAt('range-in');document.documentElement.dataset.ready='true';

@@ -85,3 +85,16 @@ Next: pave the joins, make the civic plaza read as a real destination,
 and improve the flat verge outside Movers. Add physical corners and
 detail on any ground-level fronts still blank; one polished facade
 never stands for the building.
+
+## Wave 03: civic square and approach joins
+
+The second surface pass continues Main Street to the plaza and
+connects the Range, Movers, Stable and East Gate approaches.
+Three existing stalls gained canopies and stocked pottery counters,
+and the four civic stands gained framing. No changes to the original
+obelisk, twelve trophy slots or building and gate placements. Main
+Street and civic corner photos are reading more coherently, but
+flat exterior views and repetitive upper wall finishes remain.
+Fourteen individual views are now recorded below tier; no full
+area qualifies. Continue across the whole shell before embellishing
+one plaza prop.

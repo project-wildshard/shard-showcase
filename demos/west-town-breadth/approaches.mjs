@@ -10,6 +10,14 @@ const sections=[
  {id:'south-alley-west',axis:'x',fixed:34,lo:-124,hi:-99.2,width:2.85,palette:'#8d8370',accent:'#a98260',stone:[.36,.28]},
  {id:'south-alley-east',axis:'x',fixed:34,lo:-90.8,hi:-44,width:2.85,palette:'#8d8370',accent:'#a98260',stone:[.36,.28]}
 ];
+const civicSections=[
+ {id:'main-street-full',axis:'x',fixed:0,lo:-128,hi:-55.2,width:8.6,palette:'#918775',accent:'#a98060',stone:[.52,.40]},
+ {id:'range-to-plaza-link',axis:'z',fixed:-36,lo:19.9,hi:42.2,width:6.2,palette:'#91867a',accent:'#a98164',stone:[.43,.32]},
+ {id:'movers-to-cross-lane',axis:'z',fixed:-95,lo:-45.0,hi:-33.0,width:4.85,palette:'#79817a',accent:'#a88461',stone:[.44,.31]},
+ {id:'stable-plaza-approach',axis:'z',fixed:-36,lo:-58.5,hi:-19.9,width:6.2,palette:'#898574',accent:'#a38969',stone:[.43,.33]},
+ {id:'civic-plaza',axis:'x',fixed:0,lo:-55.92,hi:-16.08,width:36.32,palette:'#9a907e',accent:'#a47c59',stone:[.92,.65],plaza:true},
+ {id:'east-gate-lane',axis:'x',fixed:0,lo:-16.55,hi:-7.8,width:5.34,palette:'#8d8570',accent:'#a98262',stone:[.57,.39]},
+];
 const rng=k=>{const f=Math.sin(k*39.347+1.28)*78179.461;return f-Math.floor(f);};
 const shader=`
  float apronHash(vec2 p){p=fract(p*vec2(.1031,.11369));p+=dot(p,p.yx+21.23);return fract((p.x+p.y)*p.x);}
@@ -18,11 +26,11 @@ const shader=`
   return mix(mix(apronHash(b),apronHash(b+vec2(1,0)),u.x),mix(apronHash(b+vec2(0,1)),apronHash(b+1.),u.x),u.y);
  }
 `;
-function finishStreetSurfaces(T,base){
+function finishStreetSurfaces(T,base,layout){
  const memo=new Map(),seen=new Set();
  let applied=0;
  const asColor=c=>'vec3('+new T.Color(c).toArray().map(x=>x.toFixed(5)).join(',')+')';
- const plans=sections.map((f,i)=>{
+ const plans=layout.map(f=>{
   const u=f.axis==='x'?'wp.x':'wp.z',v=f.axis==='x'?'wp.z':'wp.x';
   return `
   if(${u}>${f.lo.toFixed(3)}&&${u}<${f.hi.toFixed(3)}&&abs(${v}-(${f.fixed.toFixed(3)}))<${(f.width*.5+(f.width<3?.45:1.03)).toFixed(4)}){
@@ -33,7 +41,7 @@ function finishStreetSurfaces(T,base){
    pitch=vec2(${f.stone[0].toFixed(3)},${f.stone[1].toFixed(3)});
    paint=${asColor(f.palette)};
    headerPaint=${asColor(f.accent)};
-   apronOn=1.;
+   apronOn=1.; plaz= ${f.plaza?'1.':'0.'};
   }
   `;
  }).join('\n');
@@ -53,7 +61,7 @@ function finishStreetSurfaces(T,base){
     #include <color_fragment>
     vec3 wp=vWestPave;
     vec2 apronAt=vec2(0.),pitch=vec2(.48,.31);
-    float apronOn=0.,roadWidth=1.,shoulder=.5,walkEnd=1.;
+    float apronOn=0.,roadWidth=1.,shoulder=.5,walkEnd=1.,plaz=0.;
     vec3 paint=vec3(.24),headerPaint=vec3(.24,.19,.12);
     ${plans}
     vec2 p=apronAt,st=p;
@@ -83,6 +91,15 @@ function finishStreetSurfaces(T,base){
     vec3 flagTint=mix(vec3(.16,.145,.115),vec3(.29,.255,.202),apronHash(floor(flags)));
     vec3 walk=mix(flagTint*.54,flagTint,flagsJoint)*(.84+.19*apronNoise(p*7.7));
     vec3 paved=mix(road,walk,1.-smoothstep(.023,.045,edge));
+    // Civic square: a worn ring around the true shaft anchor, not a sticker
+    // filling the entire slab. The ordinary flag joints read through it.
+    float r=length(wp.xz-vec2(-34.,0.));
+    float ring=(1.-smoothstep(.22,.32,abs(r-5.25)))*.63+(1.-smoothstep(.13,.22,abs(r-8.45)))*.43;
+    float axis=1.-smoothstep(.16,.23,min(abs(wp.z),abs(wp.x+34.)));
+    float step=1.-smoothstep(.58,.74,abs(wp.z));
+    vec3 civic=paved*(.92+.13*apronNoise(wp.xz*.72));
+    civic=mix(civic,headerPaint*(.66+.19*apronNoise(st*18.))*mix(.69,1.,joint),clamp(ring+.15*axis+.11*step,0.,.81));
+    paved=mix(paved,civic,plaz);
     float pavingFade=smoothstep(.0,.12,edge+shoulder)*smoothstep(.02,.47,p.x)*smoothstep(.02,.47,walkEnd-p.x);
     diffuseColor.rgb=mix(diffuseColor.rgb,paved,apronOn*pavingFade*smoothstep(.69,.98,up));
     `);
@@ -169,10 +186,11 @@ function plantVerge(T,root,floorY){
  mesh.name='Low verge planting outside the gate approaches';mesh.castShadow=false;mesh.receiveShadow=true;root.add(mesh);
  return planted;
 }
-export function renovateApproaches({T,scene,base,floorY}){
+export function renovateApproaches({T,scene,base,floorY,civic=false}){
+ const layout=civic?[...sections,...civicSections]:sections;
  const root=new T.Group();root.name='Breadth wave 1: three gate approaches and two rear lanes';
  const proof={surfaceOnly:true,sections:[],geometryOverlayM:0,routeSamples:0,gaps:0};
- for(const s of sections){
+ for(const s of layout){
   let gaps=0,min=Infinity,max=-Infinity;
   for(let k=0;k<33;k++)for(const drift of [-.42,0,.42]){
    const [x,z]=coords(s,T.MathUtils.lerp(s.lo,s.hi,k/32),drift);
@@ -183,7 +201,7 @@ export function renovateApproaches({T,scene,base,floorY}){
   proof.gaps+=gaps;
   proof.sections.push({id:s.id,axis:s.axis,center:s.fixed,span:[s.lo,s.hi],width:s.width,baseY:[min,max],gaps});
  }
- if(base)proof.streetMaterials=finishStreetSurfaces(T,base);
+ if(base)proof.streetMaterials=finishStreetSurfaces(T,base,layout);
  if(base)proof.thresholdStone=finishGateEdges(T,base);
  proof.verge=plantVerge(T,root,floorY);
  scene.add(root);return proof;

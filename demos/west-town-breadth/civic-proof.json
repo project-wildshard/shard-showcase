@@ -1,0 +1,545 @@
+{
+  "scope": "Static renovation of Main Street, approach links, civic plaza and original market fixtures. No change to underlying town or original colliders.",
+  "sourceGLBSHA256": "75a7b7de3b847d7913a930ad6b69fe8eaf83eefebe0f79ef8806677e110b0cb2",
+  "geometry": {
+    "visualOnly": true,
+    "plaza": [
+      -56,
+      -16,
+      -20,
+      20
+    ],
+    "landmark": [
+      -34,
+      0
+    ],
+    "stalls": [
+      {
+        "id": "east south stall",
+        "canopyRuns": 7,
+        "pots": 10
+      },
+      {
+        "id": "east north stall",
+        "canopyRuns": 7,
+        "pots": 10
+      },
+      {
+        "id": "west south stall",
+        "canopyRuns": 7,
+        "pots": 8
+      }
+    ],
+    "boards": 4,
+    "trophyFramesUnchanged": 12,
+    "dimensions": [
+      {
+        "kind": "stall",
+        "anchor": [
+          -24,
+          7
+        ],
+        "originalFootprint": [
+          3.72,
+          2.56
+        ],
+        "bounds": [
+          [
+            -25.809999465942383,
+            0.07850000262260437,
+            5.734000205993652
+          ],
+          [
+            -22.190000534057617,
+            3.355999708175659,
+            8.265999794006348
+          ]
+        ]
+      },
+      {
+        "kind": "stall",
+        "anchor": [
+          -24,
+          -7
+        ],
+        "originalFootprint": [
+          3.72,
+          2.56
+        ],
+        "bounds": [
+          [
+            -25.809999465942383,
+            0.07850000262260437,
+            -8.265999794006348
+          ],
+          [
+            -22.190000534057617,
+            3.3559999465942383,
+            -5.734000205993652
+          ]
+        ]
+      },
+      {
+        "kind": "stall",
+        "anchor": [
+          -48,
+          7
+        ],
+        "originalFootprint": [
+          3.72,
+          2.56
+        ],
+        "bounds": [
+          [
+            -49.810001373291016,
+            0.07850000262260437,
+            5.734000205993652
+          ],
+          [
+            -46.189998626708984,
+            3.3559908866882324,
+            8.265999794006348
+          ]
+        ]
+      },
+      {
+        "kind": "service board",
+        "name": "Quest Board",
+        "anchor": [
+          -36,
+          -17
+        ],
+        "width": 6,
+        "bounds": [
+          [
+            -38.98500061035156,
+            1,
+            -16.816999435424805
+          ],
+          [
+            -33.01499938964844,
+            3.2750000953674316,
+            -16.722000122070312
+          ]
+        ]
+      },
+      {
+        "kind": "service board",
+        "name": "Contracts",
+        "anchor": [
+          -26,
+          17
+        ],
+        "width": 6,
+        "bounds": [
+          [
+            -28.985000610351562,
+            1,
+            16.722000122070312
+          ],
+          [
+            -23.014999389648438,
+            3.2750000953674316,
+            16.816999435424805
+          ]
+        ]
+      },
+      {
+        "kind": "service board",
+        "name": "Trophies",
+        "anchor": [
+          -42,
+          18
+        ],
+        "width": 10,
+        "bounds": [
+          [
+            -46.98500061035156,
+            1,
+            17.726999282836914
+          ],
+          [
+            -37.01499938964844,
+            3.2750000953674316,
+            17.816999435424805
+          ]
+        ]
+      },
+      {
+        "kind": "service board",
+        "name": "Feats",
+        "anchor": [
+          -54,
+          12
+        ],
+        "width": 4,
+        "bounds": [
+          [
+            -55.98500061035156,
+            1,
+            11.722000122070312
+          ],
+          [
+            -52.01499938964844,
+            3.2750000953674316,
+            11.817000389099121
+          ]
+        ]
+      }
+    ],
+    "triangles": 12812,
+    "draws": 3
+  },
+  "layouts": {
+    "desktop": {
+      "matchedPoses": [
+        {
+          "key": "street-06",
+          "changedBox": [
+            0,
+            373,
+            1280,
+            740
+          ],
+          "addedDraws": 3,
+          "addedTriangles": 12812
+        },
+        {
+          "key": "civic-entry",
+          "changedBox": [
+            0,
+            263,
+            1280,
+            740
+          ],
+          "addedDraws": 4,
+          "addedTriangles": 18692
+        },
+        {
+          "key": "plaza-05",
+          "changedBox": [
+            0,
+            294,
+            1264,
+            740
+          ],
+          "addedDraws": 4,
+          "addedTriangles": 18692
+        },
+        {
+          "key": "civic-vendors",
+          "changedBox": [
+            0,
+            0,
+            1280,
+            740
+          ],
+          "addedDraws": 4,
+          "addedTriangles": 18692
+        },
+        {
+          "key": "civic-quest",
+          "changedBox": [
+            0,
+            294,
+            1280,
+            740
+          ],
+          "addedDraws": 4,
+          "addedTriangles": 18692
+        },
+        {
+          "key": "range-join",
+          "changedBox": [
+            0,
+            292,
+            1280,
+            740
+          ],
+          "addedDraws": 4,
+          "addedTriangles": 18692
+        },
+        {
+          "key": "east-join",
+          "changedBox": [
+            0,
+            510,
+            837,
+            740
+          ],
+          "addedDraws": 2,
+          "addedTriangles": 7572
+        }
+      ],
+      "groundSamples": 1287,
+      "groundMisses": 0,
+      "newRuns": [
+        {
+          "id": "main-street-full",
+          "axis": "x",
+          "center": 0,
+          "span": [
+            -128,
+            -55.2
+          ],
+          "width": 8.6,
+          "baseY": [
+            0.05600000172853459,
+            0.09000000357627869
+          ],
+          "gaps": 0
+        },
+        {
+          "id": "range-to-plaza-link",
+          "axis": "z",
+          "center": -36,
+          "span": [
+            19.9,
+            42.2
+          ],
+          "width": 6.2,
+          "baseY": [
+            0.07000000029802311,
+            0.09000000357627869
+          ],
+          "gaps": 0
+        },
+        {
+          "id": "movers-to-cross-lane",
+          "axis": "z",
+          "center": -95,
+          "span": [
+            -45,
+            -33
+          ],
+          "width": 4.85,
+          "baseY": [
+            0.07000000029802311,
+            0.07000000029802333
+          ],
+          "gaps": 0
+        },
+        {
+          "id": "stable-plaza-approach",
+          "axis": "z",
+          "center": -36,
+          "span": [
+            -58.5,
+            -19.9
+          ],
+          "width": 6.2,
+          "baseY": [
+            0.05000000074505795,
+            0.09000000357627869
+          ],
+          "gaps": 0
+        },
+        {
+          "id": "civic-plaza",
+          "axis": "x",
+          "center": 0,
+          "span": [
+            -55.92,
+            -16.08
+          ],
+          "width": 36.32,
+          "baseY": [
+            0.09000000357627858,
+            0.0900000035762788
+          ],
+          "gaps": 0
+        },
+        {
+          "id": "east-gate-lane",
+          "axis": "x",
+          "center": 0,
+          "span": [
+            -16.55,
+            -7.8
+          ],
+          "width": 5.34,
+          "baseY": [
+            0,
+            0.09000000357627869
+          ],
+          "gaps": 0
+        }
+      ]
+    },
+    "portrait": {
+      "matchedPoses": [
+        {
+          "key": "street-06",
+          "changedBox": [
+            0,
+            383,
+            390,
+            760
+          ],
+          "addedDraws": 3,
+          "addedTriangles": 12812
+        },
+        {
+          "key": "civic-entry",
+          "changedBox": [
+            0,
+            400,
+            390,
+            760
+          ],
+          "addedDraws": 4,
+          "addedTriangles": 18692
+        },
+        {
+          "key": "plaza-05",
+          "changedBox": [
+            0,
+            302,
+            390,
+            760
+          ],
+          "addedDraws": 4,
+          "addedTriangles": 18692
+        },
+        {
+          "key": "civic-vendors",
+          "changedBox": [
+            0,
+            365,
+            390,
+            760
+          ],
+          "addedDraws": 4,
+          "addedTriangles": 18692
+        },
+        {
+          "key": "civic-quest",
+          "changedBox": [
+            0,
+            305,
+            390,
+            760
+          ],
+          "addedDraws": 4,
+          "addedTriangles": 18692
+        },
+        {
+          "key": "range-join",
+          "changedBox": [
+            0,
+            377,
+            390,
+            760
+          ],
+          "addedDraws": 4,
+          "addedTriangles": 18692
+        },
+        {
+          "key": "east-join",
+          "changedBox": [
+            0,
+            525,
+            390,
+            760
+          ],
+          "addedDraws": 3,
+          "addedTriangles": 13452
+        }
+      ],
+      "groundSamples": 1287,
+      "groundMisses": 0,
+      "newRuns": [
+        {
+          "id": "main-street-full",
+          "axis": "x",
+          "center": 0,
+          "span": [
+            -128,
+            -55.2
+          ],
+          "width": 8.6,
+          "baseY": [
+            0.05600000172853459,
+            0.09000000357627869
+          ],
+          "gaps": 0
+        },
+        {
+          "id": "range-to-plaza-link",
+          "axis": "z",
+          "center": -36,
+          "span": [
+            19.9,
+            42.2
+          ],
+          "width": 6.2,
+          "baseY": [
+            0.07000000029802311,
+            0.09000000357627869
+          ],
+          "gaps": 0
+        },
+        {
+          "id": "movers-to-cross-lane",
+          "axis": "z",
+          "center": -95,
+          "span": [
+            -45,
+            -33
+          ],
+          "width": 4.85,
+          "baseY": [
+            0.07000000029802311,
+            0.07000000029802333
+          ],
+          "gaps": 0
+        },
+        {
+          "id": "stable-plaza-approach",
+          "axis": "z",
+          "center": -36,
+          "span": [
+            -58.5,
+            -19.9
+          ],
+          "width": 6.2,
+          "baseY": [
+            0.05000000074505795,
+            0.09000000357627869
+          ],
+          "gaps": 0
+        },
+        {
+          "id": "civic-plaza",
+          "axis": "x",
+          "center": 0,
+          "span": [
+            -55.92,
+            -16.08
+          ],
+          "width": 36.32,
+          "baseY": [
+            0.09000000357627858,
+            0.0900000035762788
+          ],
+          "gaps": 0
+        },
+        {
+          "id": "east-gate-lane",
+          "axis": "x",
+          "center": 0,
+          "span": [
+            -16.55,
+            -7.8
+          ],
+          "width": 5.34,
+          "baseY": [
+            0,
+            0.09000000357627869
+          ],
+          "gaps": 0
+        }
+      ]
+    }
+  }
+}

@@ -64,3 +64,21 @@ bounds of its lot. No new door, room, service or collider is added.
 After staging, run `node preview/frontages-test.mjs`. The Chromium
 comparison is in frontage-proof.json. Do not count one side of a house
 or an unseen section as qualified for 5/10.
+
+## Wave 03: civic square and continuous streets
+
+Use `?batch=west-civic` against `?batch=west-frontages` with the
+same camera and lighting. Main Street's nominal 72 m paving now
+continues to the civic square. Range, Movers/cross-lane, Stable and
+East Gate links connect visually to it without an added floor mesh.
+Six new surface runs reuse the existing low ground material.
+The plaza has a worn double stone ring around its original obelisk.
+
+The three existing market stalls get a fitted draped canopy, timber
+counters and small arrays of ceramics. The four original civic
+stands retain their anchors, board positions, signs and all twelve
+trophy recesses. Seven fixture footprints were checked with
+`node preview/civic-test.mjs`. Scope and matched pose records are in
+civic-proof.json. All route readings check original visible ground,
+not new nav meshes, movement or a mobile device. The original town
+still needs additional art passes before any complete area qualifies.
