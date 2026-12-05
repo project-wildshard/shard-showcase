@@ -23,6 +23,13 @@ const vergeLinks=[
  {id:'movers-verge-continuation',axis:'z',fixed:-95,lo:-76.2,hi:-70.4,width:4.85,palette:'#79817a',accent:'#a88461',stone:[.44,.31]},
  {id:'range-verge-continuation',axis:'z',fixed:-36,lo:69.9,hi:77.5,width:5.0,palette:'#91867a',accent:'#a98164',stone:[.43,.32]},
 ];
+// The authored West scene ends at x=3. Do not project paving onto the
+// separate East scene before its native context has been loaded.
+const remainingLinks=[
+ {id:'stable-riding-lane',axis:'z',fixed:-36,lo:-83,hi:-57.5,width:5.6,palette:'#8e8171',accent:'#956d52',stone:[.58,.36]},
+ {id:'park-promenade',axis:'z',fixed:-95,lo:31.6,hi:84,width:5.15,palette:'#828579',accent:'#a49976',stone:[.64,.40]},
+ {id:'east-threshold-link',axis:'x',fixed:0,lo:-8.1,hi:2.78,width:5.34,palette:'#8d8570',accent:'#a98262',stone:[.57,.39]},
+];
 const rng=k=>{const f=Math.sin(k*39.347+1.28)*78179.461;return f-Math.floor(f);};
 const shader=`
  float apronHash(vec2 p){p=fract(p*vec2(.1031,.11369));p+=dot(p,p.yx+21.23);return fract((p.x+p.y)*p.x);}
@@ -191,8 +198,8 @@ function plantVerge(T,root,floorY){
  mesh.name='Low verge planting outside the gate approaches';mesh.castShadow=false;mesh.receiveShadow=true;root.add(mesh);
  return planted;
 }
-export function renovateApproaches({T,scene,base,floorY,civic=false,outer=false}){
- const layout=outer?[...sections,...civicSections,...vergeLinks]:civic?[...sections,...civicSections]:sections;
+export function renovateApproaches({T,scene,base,floorY,civic=false,outer=false,remaining=false}){
+ const layout=outer?[...sections,...civicSections,...vergeLinks,...(remaining?remainingLinks:[])]:civic?[...sections,...civicSections]:sections;
  const root=new T.Group();root.name='Breadth wave 1: three gate approaches and two rear lanes';
  const proof={surfaceOnly:true,sections:[],geometryOverlayM:0,routeSamples:0,gaps:0};
  for(const s of layout){

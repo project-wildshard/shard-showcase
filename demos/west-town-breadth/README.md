@@ -111,3 +111,13 @@ new playable terrain. The existing gates and routes remain intact.
 Run `node preview/outer-verges-test.mjs`. The paired captures and
 all 1,584 original-ground ray checks are in outer-verges-proof.json;
 they are not a native traversal or mobile performance result.
+
+## Wave 06: Stable, Park, and East links
+
+Compare `?batch=west-gate-links` with `?batch=west-landscape`.
+The Stable approach gets riding-lane stone and low fieldstone
+shoulders. Park gets a continuous promenade and verge planting.
+East paving reaches the edge of this West donor at x=2.78; the
+separate outdoor East scene is not included or graded. No route
+or collider was moved. Nine before/after camera pairs in both
+layouts and the original-ground checks are in gate-links-proof.json.

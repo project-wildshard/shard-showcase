@@ -1,0 +1,338 @@
+{
+  "parentArt": "a05174db2e135576d5d7b97578b239b45393e520",
+  "bounds": [
+    [
+      -247,
+      -0.699999988079071,
+      -245
+    ],
+    [
+      3,
+      50.41999816894531,
+      248
+    ]
+  ],
+  "scope": "Three paving continuations; Stable and Park shoulders. East threshold on West donor only, no claim about the separate East exterior zone. Staged Chrome views and original ground probes, not a native game or device test.",
+  "newGroundSections": [
+    {
+      "id": "stable-riding-lane",
+      "axis": "z",
+      "center": -36,
+      "span": [
+        -83,
+        -57.5
+      ],
+      "width": 5.6,
+      "baseY": [
+        0.012000000104308128,
+        0.059999998658895604
+      ],
+      "gaps": 0
+    },
+    {
+      "id": "park-promenade",
+      "axis": "z",
+      "center": -95,
+      "span": [
+        31.6,
+        84
+      ],
+      "width": 5.15,
+      "baseY": [
+        0,
+        0.07000000029802333
+      ],
+      "gaps": 0
+    },
+    {
+      "id": "east-threshold-link",
+      "axis": "x",
+      "center": 0,
+      "span": [
+        -8.1,
+        2.78
+      ],
+      "width": 5.34,
+      "baseY": [
+        -1.1102230246251565e-16,
+        0.0820000022649765
+      ],
+      "gaps": 0
+    }
+  ],
+  "visualShoulders": {
+    "visualOnly": true,
+    "runs": [
+      {
+        "gate": "Stable",
+        "kind": "fieldstone",
+        "minCentreOffset": 4.56,
+        "span": [
+          -76.2,
+          -67
+        ],
+        "count": 19,
+        "baseY": [
+          0.05000000074505795,
+          0.05999999865889549
+        ]
+      },
+      {
+        "gate": "Stable",
+        "kind": "fieldstone",
+        "minCentreOffset": 4.76,
+        "span": [
+          -77,
+          -68
+        ],
+        "count": 19,
+        "baseY": [
+          -1.1102230246251565e-16,
+          0.059999998658895604
+        ]
+      },
+      {
+        "gate": "Park",
+        "kind": "herbs",
+        "minCentreOffset": 4.36,
+        "span": [
+          69,
+          82
+        ],
+        "count": 27,
+        "baseY": [
+          -1.1102230246251565e-16,
+          0.030000001192093007
+        ]
+      },
+      {
+        "gate": "Park",
+        "kind": "herbs",
+        "minCentreOffset": 4.46,
+        "span": [
+          69.3,
+          80.5
+        ],
+        "count": 23,
+        "baseY": [
+          0.012000000104308017,
+          0.01200000010430824
+        ]
+      }
+    ],
+    "triangles": 8290,
+    "draws": 2
+  },
+  "capture": {
+    "desktop": {
+      "groundProbes": 1881,
+      "groundMisses": 0,
+      "poses": [
+        {
+          "pose": "stable-in",
+          "changedBounds": [
+            0,
+            509,
+            1280,
+            740
+          ],
+          "drawDelta": 2,
+          "triDelta": 8290
+        },
+        {
+          "pose": "stable-out",
+          "changedBounds": [
+            17,
+            421,
+            1280,
+            690
+          ],
+          "drawDelta": 1,
+          "triDelta": 7640
+        },
+        {
+          "pose": "stable-verge",
+          "changedBounds": [
+            0,
+            443,
+            1280,
+            740
+          ],
+          "drawDelta": 1,
+          "triDelta": 7640
+        },
+        {
+          "pose": "park-in",
+          "changedBounds": [
+            0,
+            418,
+            1280,
+            740
+          ],
+          "drawDelta": 1,
+          "triDelta": 7640
+        },
+        {
+          "pose": "park-out",
+          "changedBounds": [
+            0,
+            408,
+            1280,
+            740
+          ],
+          "drawDelta": 2,
+          "triDelta": 8290
+        },
+        {
+          "pose": "park-verge",
+          "changedBounds": [
+            0,
+            428,
+            1280,
+            740
+          ],
+          "drawDelta": 2,
+          "triDelta": 8290
+        },
+        {
+          "pose": "east-in",
+          "changedBounds": [
+            0,
+            554,
+            1280,
+            740
+          ],
+          "drawDelta": 2,
+          "triDelta": 8290
+        },
+        {
+          "pose": "east-out",
+          "changedBounds": [
+            219,
+            448,
+            975,
+            555
+          ],
+          "drawDelta": 1,
+          "triDelta": 7640
+        },
+        {
+          "pose": "east-verge",
+          "changedBounds": [
+            0,
+            561,
+            1280,
+            740
+          ],
+          "drawDelta": 1,
+          "triDelta": 7640
+        }
+      ]
+    },
+    "portrait": {
+      "groundProbes": 1881,
+      "groundMisses": 0,
+      "poses": [
+        {
+          "pose": "stable-in",
+          "changedBounds": [
+            0,
+            523,
+            390,
+            760
+          ],
+          "drawDelta": 1,
+          "triDelta": 7640
+        },
+        {
+          "pose": "stable-out",
+          "changedBounds": [
+            0,
+            433,
+            390,
+            704
+          ],
+          "drawDelta": 1,
+          "triDelta": 7640
+        },
+        {
+          "pose": "stable-verge",
+          "changedBounds": [
+            0,
+            455,
+            390,
+            760
+          ],
+          "drawDelta": 1,
+          "triDelta": 7640
+        },
+        {
+          "pose": "park-in",
+          "changedBounds": [
+            0,
+            430,
+            390,
+            760
+          ],
+          "drawDelta": 1,
+          "triDelta": 7640
+        },
+        {
+          "pose": "park-out",
+          "changedBounds": [
+            0,
+            417,
+            390,
+            760
+          ],
+          "drawDelta": 2,
+          "triDelta": 8290
+        },
+        {
+          "pose": "park-verge",
+          "changedBounds": [
+            0,
+            445,
+            390,
+            760
+          ],
+          "drawDelta": 2,
+          "triDelta": 8290
+        },
+        {
+          "pose": "east-in",
+          "changedBounds": [
+            0,
+            571,
+            390,
+            760
+          ],
+          "drawDelta": 1,
+          "triDelta": 7640
+        },
+        {
+          "pose": "east-out",
+          "changedBounds": [
+            0,
+            460,
+            390,
+            570
+          ],
+          "drawDelta": 1,
+          "triDelta": 7640
+        },
+        {
+          "pose": "east-verge",
+          "changedBounds": [
+            0,
+            584,
+            390,
+            760
+          ],
+          "drawDelta": 1,
+          "triDelta": 7640
+        }
+      ]
+    }
+  }
+}

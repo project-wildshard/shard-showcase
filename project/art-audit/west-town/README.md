@@ -123,3 +123,13 @@ outer walls and long empty backgrounds still read as blockout.
 The three verge shots in the proof are supplements to the outward
 reviews, not new passes or duplicate coverage. Of 401 candidate
 views, 21 are sampled and below 5/10. No complete area passes.
+
+## Wave 06: Stable, Park, and East links
+
+Stable and Park streets now reach their outside shoulders, with
+different planting and stone treatments. The East threshold now
+connects to the edge of the West Town donor. The East exterior
+still needs its own scene donor and is not graded. Four Stable/Park
+outward and inward views, plus the East westward return, add five
+new scored rows: 26 of 401 sampled below 5/10. No complete area
+passes. The arch close reads and reachable blind corners are open.
