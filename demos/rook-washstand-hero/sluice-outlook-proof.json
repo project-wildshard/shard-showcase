@@ -1,0 +1,197 @@
+{
+  "parent": "63efb20191d614bdc0242009d6146ceda92eb76b",
+  "scope": "Visual meadow beyond the original landmark. No changes to the tested route or any original collision.",
+  "geometry": {
+    "outlook": {
+      "bounds": [
+        [
+          24.5,
+          -0.09862199425697327,
+          -27
+        ],
+        [
+          68,
+          10.884160995483398,
+          29
+        ]
+      ],
+      "trees": [
+        [
+          31.4,
+          0.02898718172685122,
+          4.12
+        ],
+        [
+          35.4,
+          0.21438552992632864,
+          -4.9
+        ],
+        [
+          37.8,
+          0.6782353762620144,
+          5.1
+        ],
+        [
+          41.2,
+          1.5344766317460454,
+          -7.7
+        ],
+        [
+          43.4,
+          2.1120135062149217,
+          8.1
+        ],
+        [
+          46.3,
+          2.3302013886607558,
+          -11.3
+        ],
+        [
+          47.9,
+          1.8055056861446328,
+          6.12
+        ],
+        [
+          49.3,
+          4.949645795102263,
+          14.1
+        ],
+        [
+          53.2,
+          3.034020577668951,
+          -14.3
+        ],
+        [
+          54.5,
+          5.546584315010262,
+          9.7
+        ],
+        [
+          59,
+          7.067407045790166,
+          3.5
+        ],
+        [
+          60,
+          2.7663296867778957,
+          -11.1
+        ],
+        [
+          63.4,
+          6.5157769918977975,
+          13.1
+        ],
+        [
+          51.2,
+          3.0004364240744703,
+          0.98
+        ],
+        [
+          55.4,
+          6.07720916057189,
+          0.24
+        ],
+        [
+          58.71,
+          7.154331887882861,
+          0.92
+        ],
+        [
+          61.6,
+          7.307527932775715,
+          4.73
+        ]
+      ],
+      "blades": 3590,
+      "triangles": 41290,
+      "visualOnly": true,
+      "originalRouteEndX": 6.28,
+      "originalGateEndX": 23.684
+    },
+    "checkedTreeFootings": 17,
+    "checkedCottagePads": 12,
+    "lanewayVisibleAndClear": true,
+    "deterministicVertexCount": 91662
+  },
+  "layouts": {
+    "desktop": {
+      "pathM": 18.07276245958135,
+      "collision": {
+        "tested": 847,
+        "miss": 0,
+        "min": -0.056999996304512246,
+        "max": 1.4603143139169106e-09,
+        "objectOverlap": 0
+      },
+      "rillGroundRays": 49,
+      "samples": 31,
+      "drawDelta": [
+        0,
+        4
+      ],
+      "triangleDelta": [
+        -15856,
+        32414
+      ],
+      "peakDraws": {
+        "t": 0,
+        "draws": 653,
+        "triangles": 872932
+      },
+      "peakTriangles": {
+        "t": 0,
+        "draws": 653,
+        "triangles": 872932
+      },
+      "diffBox": [
+        818,
+        237,
+        1280,
+        471
+      ]
+    },
+    "portrait": {
+      "pathM": 18.07276245958135,
+      "collision": {
+        "tested": 847,
+        "miss": 0,
+        "min": -0.056999996304512246,
+        "max": 1.4603143139169106e-09,
+        "objectOverlap": 0
+      },
+      "rillGroundRays": 49,
+      "samples": 29,
+      "drawDelta": [
+        0,
+        3
+      ],
+      "triangleDelta": [
+        -15856,
+        28334
+      ],
+      "peakDraws": {
+        "t": 0,
+        "draws": 529,
+        "triangles": 816697
+      },
+      "peakTriangles": {
+        "t": 0,
+        "draws": 529,
+        "triangles": 816697
+      },
+      "diffBox": [
+        295,
+        314,
+        390,
+        449
+      ]
+    }
+  },
+  "disabledExactSHA256": {
+    "approach": "c3f79854498934706e786ce779df8f83cbea9879a0033bfba1acb74536465794",
+    "basin": "e269a854e63fe59f667b61fc698b0c3963a3cac8ba89fd76d24add1ab592c94d",
+    "departure": "773e2949a65446d05278c3720893dd3a2243d469aa6f976f811dbd522e2454d0",
+    "service": "89ae3a252de357704b2d9e3edc8e724e2dd2250bfd460a23ef4e6f6bf43fe5b3",
+    "detail": "96a10e90ee7f7b1dc843eb600a604ecd6eb05fbaaa0bfb5e2bce736848f16aa0"
+  }
+}

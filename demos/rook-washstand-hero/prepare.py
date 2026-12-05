@@ -247,6 +247,12 @@ arcade("instance(tree,[[-10.3,0,-7.5,.2,.81],[7.95,0,-7.7,1.4,.9],[10.34,0,7.43,
  }else instance(tree,grove);""")
 arcade("function instance(src,placements,cast=true){","function instance(src,placements,cast=true,select=null){")
 arcade("const m=new T.InstancedMesh(o.geometry,o.material,placements.length);\n  ts.forEach((tr,i)=>m.setMatrixAt(i,new T.Matrix4().multiplyMatrices(tr,o.matrixWorld)));","const matrices=select?ts.filter((_,i)=>select(o,placements[i])):ts;\n  if(!matrices.length)return;\n  const m=new T.InstancedMesh(o.geometry,o.material,matrices.length);\n  matrices.forEach((tr,i)=>m.setMatrixAt(i,new T.Matrix4().multiplyMatrices(tr,o.matrixWorld)));")
+outlook_key = "const grove=[[-10.3,0,-7.5,.2,.81],[7.95,0,-7.7,1.4,.9],[10.34,0,7.43,1.1,.86],[24.6,0,-5.65,1.17],[23.8,0,6.65,.1],[34.4,0,-3.1,1,.92],[39.4,0,4.9,.2,1.05]];"
+assert ctx.count(outlook_key)==1
+ctx=ctx.replace(outlook_key, "const slopeOutlook=variant&&new URLSearchParams(location.search).get('outlook')==='hills';\n"+outlook_key[:-1]+".filter(lot=>!slopeOutlook||lot[0]<34.4);")
+pine_key="instance(pine,[[36,0,-7,0,1.2],[37,0,8,.8],[44,0,-2,.2],[43,0,7,1.76],[47,0,-9,1.2]],false);"
+assert ctx.count(pine_key)==1
+ctx=ctx.replace(pine_key, "if(!slopeOutlook)"+pine_key)
 (p/'baseline.generated.mjs').write_text(ctx)
 s=(p/'../rook-after-rain/study.generated.mjs').read_text()
 def patch(a,b):
@@ -361,4 +367,7 @@ patch("workBay:bay,", "workBay:bay,...(sharedCanopy?{sharedCanopy:sharedCanopy.u
 patch("?buildSluiceTerrace():null;","?buildSluiceTerrace(opt.get('streetTrees')==='leaves',opt.get('treeSeat')==='rooted',opt.get('terraceWall')==='coursed'):null;")
 patch("workBay:bay,", "workBay:bay,...(scene.userData.openCrowns?{openCrowns:{...scene.userData.openCrowns,terraceLeaves:terrace?.userData.oakLeaves??0}}:{}),")
 patch("workBay:bay,", "workBay:bay,...(terrace?.userData.terraceWall?{terraceWall:terrace.userData.terraceWall}:{}),...(terrace?.userData.oakFooting?{oakFooting:terrace.userData.oakFooting}:{}),")
+patch("import {buildSluiceTerrace} from './sluice-terrace.mjs';", "import {buildSluiceTerrace} from './sluice-terrace.mjs';\nimport {buildSluiceOutlook} from './sluice-outlook.mjs';")
+patch(" if(terrace)scene.add(terrace);", " if(terrace)scene.add(terrace);\n const outlook=variant&&opt.get('outlook')==='hills'?buildSluiceOutlook():null;\n if(outlook)scene.add(outlook);")
+patch("workBay:bay,", "workBay:bay,...(outlook?{sluiceOutlook:outlook.userData.outlook}:{}),")
 (p/'study.generated.mjs').write_text(s)

@@ -429,3 +429,15 @@ Omit the option for the unchanged K36 version. Run
 `node demos/rook-washstand-hero/terrace-coursing-test.mjs` for the
 mesh and clearance checks. See `terrace-coursing-proof.json` for
 the desktop and phone-layout traversal comparisons.
+
+### K38: meadow outlook beyond the sluice gate
+
+On the K37 route add `&outlook=hills`. The empty lot beyond the
+gate now has two uneven meadow shoulders, a recessed dirt cart lane,
+and a grove with seventeen rooted trees continuing up a rounded headland. Existing cottage pads stay
+flat. Distant donor trees in the new lot are replaced by this original
+procedural grove; the close oaks remain. The outlook is visual-only
+and starts past the original landmark, not on the tested route.
+Omit the option for K37. Run
+`node demos/rook-washstand-hero/sluice-outlook-test.mjs`; see
+`sluice-outlook-proof.json` for layout and traversal checks.
