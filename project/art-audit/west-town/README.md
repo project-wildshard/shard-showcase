@@ -237,3 +237,8 @@ two usable angles already had grades. The 20 new grades bring the
 ledger to 114 of 411. Some full-height and rear views are still
 occluded. The broad unfinished setbacks at Lots 13, 14, 20, 36 and 37
 are more visible in these captures than finer facade details.
+
+The street-fabric batch adds two Zip House flank views and updates
+three housing views. No grade at tier 5. Other views of the renovated
+walls are recorded as material comparisons only when the cameras
+remain too tight to score. The ledger has 116 of 411 graded angles.

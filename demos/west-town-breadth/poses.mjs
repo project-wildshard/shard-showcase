@@ -1,4 +1,7 @@
 export const poses={
+ 'zip-east-flank':{eye:[-101.29,1.7,-15.57],aim:[-106.2,2.91,-18.34],f:67},
+ 'zip-rear-flank':{eye:[-105.24,1.7,-32.78],aim:[-113.4,2.9,-25.98],f:65},
+
  'main-north-footway':{eye:[-112.5,1.7,-5.24],aim:[-76.0,2.06,-5.24],f:65},
  'main-south-footway':{eye:[-76.5,1.7,5.33],aim:[-112.5,2.06,5.33],f:65},
  'main-west-pedestrian':{eye:[-72.2,1.7,.17],aim:[-112.5,2.15,.17],f:64},

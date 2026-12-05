@@ -1,0 +1,425 @@
+{
+  "parentArt": "b7c441f5cd79bd99dd74ab247d47193b3286300d",
+  "sourceGLBSHA256": "75a7b7de3b847d7913a930ad6b69fe8eaf83eefebe0f79ef8806677e110b0cb2",
+  "scope": "Continuous lower street elevations across seven residences, plus the original Zip House outer flanks; geometry, facade openings and historic affordances kept. Cropped views are comparisons of material only and do not imply full coverage.",
+  "layouts": {
+    "desktop": {
+      "pairs": {
+        "zip-east-flank": {
+          "frameDigests": [
+            "18e931ef3d3c07d4d88e10bb0cc5ae74ebb833efa53334a4a691abc0234eda60",
+            "4d136a53bc8450a99a2ddc19ca68c61a544b8d37821b66351b4752b637e4474a"
+          ],
+          "metrics": {
+            "key": "zip-east-flank",
+            "draws": 1603,
+            "triangles": 814768
+          },
+          "changedBounds": [
+            0,
+            93,
+            1077,
+            740
+          ],
+          "visibleChangeRatio": 0.51255384
+        },
+        "zip-rear-flank": {
+          "frameDigests": [
+            "f24d7986eca19f00794e1b090bdbc1b7786503cfdbfc461b2831985c1f4971bb",
+            "d566d5490f2795cabba1a78b0d5c3a5763987c2e52035d28f63a3cafff3ce8de"
+          ],
+          "metrics": {
+            "key": "zip-rear-flank",
+            "draws": 586,
+            "triangles": 387432
+          },
+          "changedBounds": [
+            0,
+            0,
+            855,
+            646
+          ],
+          "visibleChangeRatio": 0.27525866
+        },
+        "main-north-footway": {
+          "frameDigests": [
+            "a8d501162753df4e4059152b214eed1e05e049c501f98bde8c509fc4ddf1b501",
+            "b4a42dd3b194c1307f70b93732fc8cc0cba86f2a9f214ddd65057d16b8ae62d0"
+          ],
+          "metrics": {
+            "key": "main-north-footway",
+            "draws": 809,
+            "triangles": 417714
+          },
+          "changedBounds": [
+            317,
+            424,
+            336,
+            686
+          ],
+          "visibleChangeRatio": 1.06e-06
+        },
+        "lot-10-south": {
+          "frameDigests": [
+            "acb12aa8df3a882cb7f94e10b50e9b8ec28d6fffa4521dee9ab0393a67510ac4",
+            "c5e7d8babef0de5de5df354bfd9611ca5f7788a277a58ec21258c20ace221313"
+          ],
+          "metrics": {
+            "key": "lot-10-south",
+            "draws": 302,
+            "triangles": 360752
+          },
+          "changedBounds": [
+            0,
+            383,
+            1280,
+            740
+          ],
+          "visibleChangeRatio": 0.37684966
+        },
+        "lot-17-north-east": {
+          "frameDigests": [
+            "a5b30ee3670306946c411a062a727f434b6b94ede59935a1a9cdceb9f62c7277",
+            "0031f105dee6a3d94ed6e426d647ef5ac34abb8f676710a0b4a1cf6619658fbb"
+          ],
+          "metrics": {
+            "key": "lot-17-north-east",
+            "draws": 1920,
+            "triangles": 754399
+          },
+          "changedBounds": [
+            0,
+            15,
+            669,
+            740
+          ],
+          "visibleChangeRatio": 0.24699747
+        },
+        "street-lot-27-north": {
+          "frameDigests": [
+            "1770130ce092ca5b0f2e10405d57171fdc3ab957a0a511eb6538c4892da9bcb8",
+            "679c88847521cd0802665f2c947826a9a4813164a3fbe41d894731cdf836bfdf"
+          ],
+          "metrics": {
+            "key": "street-lot-27-north",
+            "draws": 543,
+            "triangles": 357798
+          },
+          "changedBounds": [
+            323,
+            21,
+            1060,
+            600
+          ],
+          "visibleChangeRatio": 0.14005279
+        },
+        "street-lot-28-east": {
+          "frameDigests": [
+            "e46a2f3c7079ec0d882243e7b3d94eaa0742d76919ca641062fd8ebf5f529393",
+            "a673914333e6aeab0790cd1b355249798139ce6ec4a148fa0abb7a6493bff7ad"
+          ],
+          "metrics": {
+            "key": "street-lot-28-east",
+            "draws": 935,
+            "triangles": 324486
+          },
+          "changedBounds": [
+            0,
+            1,
+            1101,
+            565
+          ],
+          "visibleChangeRatio": 0.202519
+        },
+        "lot-29-north-east": {
+          "frameDigests": [
+            "f041da4304554aaab174ad732f0d90c6d87cfc1694361819673d643b2abc0d98",
+            "1f8bb43d30edeb6e9b8cc062ed922f6ec53cc86f1d5c069d54affc7460de5263"
+          ],
+          "metrics": {
+            "key": "lot-29-north-east",
+            "draws": 414,
+            "triangles": 382846
+          },
+          "changedBounds": [
+            0,
+            20,
+            1280,
+            727
+          ],
+          "visibleChangeRatio": 0.28808171
+        },
+        "street-lot-30-east": {
+          "frameDigests": [
+            "a8b30846e221a3962ca08bc002dd548715960cbe645ff5b919b7918a6a61a304",
+            "e40a10fa045b7fe773bb6d4723d49bb826dfd36a0e61f96ce25b4b40c58da2e2"
+          ],
+          "metrics": {
+            "key": "street-lot-30-east",
+            "draws": 1587,
+            "triangles": 700660
+          },
+          "changedBounds": [
+            431,
+            13,
+            956,
+            499
+          ],
+          "visibleChangeRatio": 0.05925781
+        },
+        "lot-11-south-east": {
+          "frameDigests": [
+            "f7c1be3c904d38181c4c16d5d2167c06c00f7cb5197c50f51201b1fdb6b599e5",
+            "c30ef992e705d8263db60a09699c8cd4309de8b0dcf34b044d3402e9b6f0490a"
+          ],
+          "metrics": {
+            "key": "lot-11-south-east",
+            "draws": 1433,
+            "triangles": 566804
+          },
+          "changedBounds": [
+            554,
+            121,
+            901,
+            726
+          ],
+          "visibleChangeRatio": 0.09613492
+        }
+      },
+      "groundProbes": 3267,
+      "misses": 0
+    },
+    "portrait": {
+      "pairs": {
+        "lot-11-south-east": {
+          "frameDigests": [
+            "311611be813c146991638dda5279fcd0a6b4e81a7931e923692acaf950d999ca",
+            "8328f78d6818cb5abad665bf9a977f98537319f55cda821bd46066702c503123"
+          ],
+          "metrics": {
+            "key": "lot-11-south-east",
+            "draws": 737,
+            "triangles": 261402
+          },
+          "changedBounds": [
+            107,
+            136,
+            390,
+            746
+          ],
+          "visibleChangeRatio": 0.26206815
+        },
+        "zip-east-flank": {
+          "frameDigests": [
+            "4f7cfaa99b65e757f63da5cfd650fded55569f1063144bfd36d46ebe43ccf8e0",
+            "ea7183fa9641b7124b70574bc3d9a2103cd245d48bb3d1e554e21158176c5ea1"
+          ],
+          "metrics": {
+            "key": "zip-east-flank",
+            "draws": 1110,
+            "triangles": 282444
+          },
+          "changedBounds": [
+            0,
+            204,
+            390,
+            742
+          ],
+          "visibleChangeRatio": 0.56789811
+        },
+        "zip-rear-flank": {
+          "frameDigests": [
+            "b4f5e9807073c3f7a68e189ddeed56769a9cd4663a5f15568d25c69de57d633d",
+            "cd87ced28e929ad42b16f3b8ffc800e49463d6777a7876188d41b16410dc8add"
+          ],
+          "metrics": {
+            "key": "zip-rear-flank",
+            "draws": 398,
+            "triangles": 288936
+          },
+          "changedBounds": [
+            0,
+            0,
+            390,
+            584
+          ],
+          "visibleChangeRatio": 0.30525304
+        },
+        "main-north-footway": {
+          "frameDigests": [
+            "d8b2d33c9ac0c4d3f3c828c713c5b9f3a883c0fb28e19410c9b8e4b3f6c45fef",
+            "442d45b05f82cf81d7c9ab0d6f16ee53f4ac447e944e57d57deb166fd4fcedd6"
+          ],
+          "metrics": {
+            "key": "main-north-footway",
+            "draws": 335,
+            "triangles": 273411
+          },
+          "changedBounds": [
+            9,
+            140,
+            10,
+            141
+          ],
+          "visibleChangeRatio": 3.37e-06
+        },
+        "lot-10-south": {
+          "frameDigests": [
+            "a7abdf297e34196ddf9fdea8f930e6d6a847a15258cafa7108da3d220b36d728",
+            "e8054930e7e09560bc039410f02b91fd78f7623f51baab6c03944078aa986f03"
+          ],
+          "metrics": {
+            "key": "lot-10-south",
+            "draws": 166,
+            "triangles": 231368
+          },
+          "changedBounds": [
+            0,
+            493,
+            390,
+            760
+          ],
+          "visibleChangeRatio": 0.35131579
+        },
+        "lot-17-north-east": {
+          "frameDigests": [
+            "6ee3e36c4e1a3b432894f363074f3f0c54174dc7ae50c145c30f37d67443d731",
+            "9b64ab129fb0669c9e1a892ed4a60a29eb65a07dcfee088002ec8b139957e31a"
+          ],
+          "metrics": {
+            "key": "lot-17-north-east",
+            "draws": 764,
+            "triangles": 343855
+          },
+          "changedBounds": [
+            0,
+            60,
+            225,
+            760
+          ],
+          "visibleChangeRatio": 0.22383266
+        },
+        "street-lot-27-north": {
+          "frameDigests": [
+            "b071fa965363c0e0cc1f82e6c079126d5ccb6cf86968c374f6dea87399e3abb8",
+            "0a25bd8048400388da84ac428adc9e077a3b523d8a0a20a6626e6a927b627188"
+          ],
+          "metrics": {
+            "key": "street-lot-27-north",
+            "draws": 384,
+            "triangles": 297186
+          },
+          "changedBounds": [
+            0,
+            14,
+            390,
+            573
+          ],
+          "visibleChangeRatio": 0.22766869
+        },
+        "street-lot-28-east": {
+          "frameDigests": [
+            "6a9b5094b8ba80abafa7e830262c43a75c95270061bf76e567b38c204acd2c1f",
+            "89097ae0be5cdb47ed9318360d6151ca99c25ace1301786e41c73e03fbf14665"
+          ],
+          "metrics": {
+            "key": "street-lot-28-east",
+            "draws": 304,
+            "triangles": 300208
+          },
+          "changedBounds": [
+            0,
+            139,
+            390,
+            580
+          ],
+          "visibleChangeRatio": 0.27078947
+        },
+        "lot-29-north-east": {
+          "frameDigests": [
+            "3b5702b70f41e2ecfc4a5ebbb02951b5f1aa35241931a5571d9286a972d3ac09",
+            "826bbb728dd4fd14acc0cb1b825d2dbcf8e73f2c716213faf970e4f96e4f4027"
+          ],
+          "metrics": {
+            "key": "lot-29-north-east",
+            "draws": 276,
+            "triangles": 308292
+          },
+          "changedBounds": [
+            0,
+            29,
+            390,
+            684
+          ],
+          "visibleChangeRatio": 0.37834683
+        },
+        "street-lot-30-east": {
+          "frameDigests": [
+            "dd96d990041cc171ec4f3634fea8c87cc63f7ac87d5f4b02cfd4e6c83d01ade2",
+            "f5686247b381b1ed553244d48d072cbf6717adb7a7a5d70045d0e633e3b75a1f"
+          ],
+          "metrics": {
+            "key": "street-lot-30-east",
+            "draws": 302,
+            "triangles": 299242
+          },
+          "changedBounds": [
+            0,
+            4,
+            390,
+            513
+          ],
+          "visibleChangeRatio": 0.16453104
+        }
+      },
+      "groundProbes": 3267,
+      "misses": 0
+    }
+  },
+  "fabric": {
+    "changed": [
+      {
+        "lot": 6,
+        "node": "ZIP_|_Zip_House_full_measured_mass",
+        "kind": "Zip flanks only"
+      },
+      {
+        "lot": 10,
+        "node": "LOT_10_house",
+        "kind": "chalk"
+      },
+      {
+        "lot": 11,
+        "node": "LOT_11_house",
+        "kind": "chalk"
+      },
+      {
+        "lot": 17,
+        "node": "LOT_17_house",
+        "kind": "quarry"
+      },
+      {
+        "lot": 27,
+        "node": "LOT_27_house",
+        "kind": "brick"
+      },
+      {
+        "lot": 28,
+        "node": "LOT_28_house",
+        "kind": "brick"
+      },
+      {
+        "lot": 29,
+        "node": "LOT_29_house",
+        "kind": "brick"
+      },
+      {
+        "lot": 30,
+        "node": "LOT_30_house",
+        "kind": "brick"
+      }
+    ],
+    "overlayMeshes": 0,
+    "originalOpenings": true
+  }
+}

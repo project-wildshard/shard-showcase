@@ -238,3 +238,13 @@ For each pose, direct first-hit rays to the named lot avoid mistaking
 a foreground building for the target. The two image layouts still
 need a visual review; supported camera position does not prove an
 in-game route or that a whole facade is visible.
+
+## Shared lower street elevations
+
+Use `?batch=west-street-fabric` to see the eight-address batch.
+The ground-level materials distinguish the north stone bases from
+the south brick bases without moving any window or door. The Zip
+House exterior uses the new stone only on its side and rear walls.
+See `street-fabric-proof.json` for nine affected pairs in each layout
+and one nearby control. Some tight sample views show the new finish
+but cannot support whole-face scores.
