@@ -1,0 +1,96 @@
+{
+  "parent": "d162f5643dce7979195ace4df1d76e5952121d6a",
+  "scope": "Shallow fitted stone drainage insert. Visual geometry only; K28 underlying runoff floor and playable collision remain untouched.",
+  "geometry": {
+    "blocks": 7,
+    "triangles": 1680,
+    "drainApproach": [
+      -4.459278813801282,
+      -2.894324695252103
+    ],
+    "bounds": [
+      [
+        -4.527400970458984,
+        0.053721312433481216,
+        -4.747358322143555
+      ],
+      [
+        -2.714421033859253,
+        0.09416887164115906,
+        -2.805501699447632
+      ]
+    ],
+    "visualOnly": true,
+    "sections": 7,
+    "depthM": [
+      0.0084,
+      0.0106
+    ]
+  },
+  "layouts": {
+    "desktop": {
+      "pathM": 18.07276245958135,
+      "collision": {
+        "tested": 847,
+        "miss": 0,
+        "min": -0.056999996304512246,
+        "max": 1.4603143139169106e-09,
+        "objectOverlap": 0
+      },
+      "samples": 30,
+      "drawDelta": [
+        0,
+        1
+      ],
+      "triangleDelta": [
+        0,
+        1680
+      ],
+      "peakDraws": {
+        "t": 0,
+        "draws": 646,
+        "triangles": 851104
+      },
+      "peakTriangles": {
+        "t": 0,
+        "draws": 646,
+        "triangles": 851104
+      }
+    },
+    "portrait": {
+      "pathM": 18.07276245958135,
+      "collision": {
+        "tested": 847,
+        "miss": 0,
+        "min": -0.056999996304512246,
+        "max": 1.4603143139169106e-09,
+        "objectOverlap": 0
+      },
+      "samples": 29,
+      "drawDelta": [
+        0,
+        1
+      ],
+      "triangleDelta": [
+        0,
+        1680
+      ],
+      "peakDraws": {
+        "t": 0,
+        "draws": 522,
+        "triangles": 794869
+      },
+      "peakTriangles": {
+        "t": 0,
+        "draws": 522,
+        "triangles": 794869
+      }
+    }
+  },
+  "disabledExactSHA256": {
+    "approach": "457979d3cd0cca454280a7f62046543fc685b746d630f36c1aad55ab3178bfba",
+    "basin": "ccb6001f4a51a0984089965267694b7ba8446c4d0fef6a4ab70939df61a0b1f3",
+    "departure": "f357a763d91c7128b0cea1c05ef04630b33813633631cd4e9fc7cc3bcdf489b2",
+    "detail": "eec61c2be505844409f171b19928606c6ac81a9bb7d3b485eec3dc68f32f731b"
+  }
+}

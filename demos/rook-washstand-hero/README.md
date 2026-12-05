@@ -322,3 +322,16 @@ the original review rail. Run
 `node demos/rook-washstand-hero/wash-runoff-test.mjs` to check the channel
 endpoints and animated scupper envelope independently. Omit `washRunoff`
 for the K27 context.
+
+### K29: fitted stone rill
+
+On the K28 route, add `&rill=stone` to compare seven chisel-dressed
+drain stones with the previous wet trace. The new surface has a real
+concave cross-section and catches highlights at the rounded shoulders,
+not from increased water brightness. The hand-cut pieces follow the
+original flow and stop short of the original grate. Their edges disappear
+into the apron. This is visual geometry only: the baseline ground, 49
+floor rays, 847 clearance checks and camera path remain unchanged.
+Omit the flag to return to K28. Run
+`node demos/rook-washstand-hero/stone-rill-test.mjs` to test the geometry
+and measure both shoulders at seven points.
