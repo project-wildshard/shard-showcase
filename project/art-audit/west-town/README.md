@@ -1,0 +1,56 @@
+# West Town breadth audit
+
+Start from main's W0b town plan and the exact seed-31 lot placements
+on art, not the separate Rook walking study. There is one planned West
+Town in this shard. Named studies around the west yards and gates are
+districts or approaches, not proof of separate towns. Keep the six
+combat bands and unrelated shards out of this renovation.
+
+Use the reconstructed west-town shell on art, with the native six-gate
+predecessor for route comparisons. Main currently has a flat
+terrain/spawn scaffold. The historical native run passed 18 gate-route
+probes on its fixture, not the release build or an art-quality audit.
+
+## First sweep: 5/10
+
+Eight archived views provide triage only. Scores apply to those
+images, not the newest state of every separate study.
+
+| Area / view | Baseline | Weakness to correct in the assembled town |
+|---|---:|---|
+| West Gate, outward | 2.5 | Frame opens onto featureless ground. Reuse the Mossline footpath language and connect it to the street. |
+| Movers Gate, outward | 2.5 | Abrupt street cutoff and blank facades. Continue its curb, service path and roof/trim language into the verge. |
+| Range Gate, inward | 2.5 | Flat run through repeated walls. Connect established garden approach to a fully resolved town-side street. |
+| Main Street, toward plaza | 3.0 | Broad plain paving, mirrored shop bases. Use curb/drain rhythm and address the three vacant lots as a batch. |
+| Civic plaza, eye height | 3.0 | Large bare slab and box booths. Integrate civic/market work while preserving obelisk and route. |
+| Park Gate, outward | 4.5 | Stronger landscape beyond; posts, canopy and near threshold need cohesion. |
+| Stable Gate, outward | 4.5 | Existing approach is legible, but the flat pad beyond and portal mass are weak. |
+| East Gate, outward | 5.5 | Stronger landmark in this shot. Verify wall returns, inside approaches and roof view before it passes. |
+
+Start with Range, Movers and West approaches, plus adjacent back
+alleys, rather than further work on the Rook facade. Integrate existing
+district work into the same shell instead of resetting quality. If
+findings from matched walks disagree, update the order.
+
+The CSV starts with nominal facade and corner targets for all 44
+placements, six gates and six shared street/wall areas. Verify each
+target against actual floor and occlusion, then store matched cameras.
+A hidden party wall needs evidence for exclusion, not an automatic pass.
+Revisit roofs that players can reach. Count an area at a tier only if
+its lowest public-facing view meets it. Finish all 5s before the
+6 sweep, and all 6s before the 7 sweep. An unreviewed angle does not
+count. Test gate and alley clearances alongside the art.
+
+## Reproduce the unreviewed target list without overwriting scores
+
+```sh
+node scripts/blender/west-town/town-plan.mjs > /tmp/w0b-town-lots.json
+python3 project/art-audit/west-town/seed-audit.py /tmp/w0b-town-lots.json /tmp/w0b-new-audit
+```
+
+The baseline views used for triage are listed on the website branch:
+nov27-west-town-plaza-05.webp, nov27-west-town-street-06.webp,
+nov29-east-gate-verge-west-desktop.webp,
+nov29-stable-route-threshold-desktop.webp, nov25-w0b-movers-gate.webp,
+nov25-w0b-west-gate.webp, nov30-park-gate-crossing-gatewalk-desktop.webp,
+and nov25-w12-range-gate-eye.webp.

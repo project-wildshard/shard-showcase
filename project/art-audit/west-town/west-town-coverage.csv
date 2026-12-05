@@ -1,0 +1,400 @@
+area_id,name,kind,target_x,target_y,target_z,facet,visibility,desktop_evidence,portrait_evidence,score,tier,status
+W0b-LOT-01,TINKER ROOK,shop,-64.5,1.7,-13.0,north,to verify,,,,5,unreviewed
+W0b-LOT-01,TINKER ROOK,shop,-64.5,1.7,-13.0,east,to verify,,,,5,unreviewed
+W0b-LOT-01,TINKER ROOK,shop,-64.5,1.7,-13.0,south,to verify,,,,5,unreviewed
+W0b-LOT-01,TINKER ROOK,shop,-64.5,1.7,-13.0,west,to verify,,,,5,unreviewed
+W0b-LOT-01,TINKER ROOK,shop,-64.5,1.7,-13.0,north-east,to verify,,,,5,unreviewed
+W0b-LOT-01,TINKER ROOK,shop,-64.5,1.7,-13.0,south-east,to verify,,,,5,unreviewed
+W0b-LOT-01,TINKER ROOK,shop,-64.5,1.7,-13.0,south-west,to verify,,,,5,unreviewed
+W0b-LOT-01,TINKER ROOK,shop,-64.5,1.7,-13.0,north-west,to verify,,,,5,unreviewed
+W0b-LOT-02,WEAPONS,shop,-64.5,1.7,13.0,north,to verify,,,,5,unreviewed
+W0b-LOT-02,WEAPONS,shop,-64.5,1.7,13.0,east,to verify,,,,5,unreviewed
+W0b-LOT-02,WEAPONS,shop,-64.5,1.7,13.0,south,to verify,,,,5,unreviewed
+W0b-LOT-02,WEAPONS,shop,-64.5,1.7,13.0,west,to verify,,,,5,unreviewed
+W0b-LOT-02,WEAPONS,shop,-64.5,1.7,13.0,north-east,to verify,,,,5,unreviewed
+W0b-LOT-02,WEAPONS,shop,-64.5,1.7,13.0,south-east,to verify,,,,5,unreviewed
+W0b-LOT-02,WEAPONS,shop,-64.5,1.7,13.0,south-west,to verify,,,,5,unreviewed
+W0b-LOT-02,WEAPONS,shop,-64.5,1.7,13.0,north-west,to verify,,,,5,unreviewed
+W0b-LOT-03,TO LET,tolet,-82.0,1.7,-12.0,north,to verify,,,,5,unreviewed
+W0b-LOT-03,TO LET,tolet,-82.0,1.7,-12.0,east,to verify,,,,5,unreviewed
+W0b-LOT-03,TO LET,tolet,-82.0,1.7,-12.0,south,to verify,,,,5,unreviewed
+W0b-LOT-03,TO LET,tolet,-82.0,1.7,-12.0,west,to verify,,,,5,unreviewed
+W0b-LOT-03,TO LET,tolet,-82.0,1.7,-12.0,north-east,to verify,,,,5,unreviewed
+W0b-LOT-03,TO LET,tolet,-82.0,1.7,-12.0,south-east,to verify,,,,5,unreviewed
+W0b-LOT-03,TO LET,tolet,-82.0,1.7,-12.0,south-west,to verify,,,,5,unreviewed
+W0b-LOT-03,TO LET,tolet,-82.0,1.7,-12.0,north-west,to verify,,,,5,unreviewed
+W0b-LOT-04,TO LET,tolet,-82.0,1.7,12.0,north,to verify,,,,5,unreviewed
+W0b-LOT-04,TO LET,tolet,-82.0,1.7,12.0,east,to verify,,,,5,unreviewed
+W0b-LOT-04,TO LET,tolet,-82.0,1.7,12.0,south,to verify,,,,5,unreviewed
+W0b-LOT-04,TO LET,tolet,-82.0,1.7,12.0,west,to verify,,,,5,unreviewed
+W0b-LOT-04,TO LET,tolet,-82.0,1.7,12.0,north-east,to verify,,,,5,unreviewed
+W0b-LOT-04,TO LET,tolet,-82.0,1.7,12.0,south-east,to verify,,,,5,unreviewed
+W0b-LOT-04,TO LET,tolet,-82.0,1.7,12.0,south-west,to verify,,,,5,unreviewed
+W0b-LOT-04,TO LET,tolet,-82.0,1.7,12.0,north-west,to verify,,,,5,unreviewed
+W0b-LOT-05,TO LET,tolet,-112.0,1.7,12.0,north,to verify,,,,5,unreviewed
+W0b-LOT-05,TO LET,tolet,-112.0,1.7,12.0,east,to verify,,,,5,unreviewed
+W0b-LOT-05,TO LET,tolet,-112.0,1.7,12.0,south,to verify,,,,5,unreviewed
+W0b-LOT-05,TO LET,tolet,-112.0,1.7,12.0,west,to verify,,,,5,unreviewed
+W0b-LOT-05,TO LET,tolet,-112.0,1.7,12.0,north-east,to verify,,,,5,unreviewed
+W0b-LOT-05,TO LET,tolet,-112.0,1.7,12.0,south-east,to verify,,,,5,unreviewed
+W0b-LOT-05,TO LET,tolet,-112.0,1.7,12.0,south-west,to verify,,,,5,unreviewed
+W0b-LOT-05,TO LET,tolet,-112.0,1.7,12.0,north-west,to verify,,,,5,unreviewed
+W0b-LOT-06,ZIP HOUSE,zip,-115.0,1.7,-16.5,north,to verify,,,,5,unreviewed
+W0b-LOT-06,ZIP HOUSE,zip,-115.0,1.7,-16.5,east,to verify,,,,5,unreviewed
+W0b-LOT-06,ZIP HOUSE,zip,-115.0,1.7,-16.5,south,to verify,,,,5,unreviewed
+W0b-LOT-06,ZIP HOUSE,zip,-115.0,1.7,-16.5,west,to verify,,,,5,unreviewed
+W0b-LOT-06,ZIP HOUSE,zip,-115.0,1.7,-16.5,north-east,to verify,,,,5,unreviewed
+W0b-LOT-06,ZIP HOUSE,zip,-115.0,1.7,-16.5,south-east,to verify,,,,5,unreviewed
+W0b-LOT-06,ZIP HOUSE,zip,-115.0,1.7,-16.5,south-west,to verify,,,,5,unreviewed
+W0b-LOT-06,ZIP HOUSE,zip,-115.0,1.7,-16.5,north-west,to verify,,,,5,unreviewed
+W0b-LOT-07,STABLE,stable,-19.0,1.7,-47.0,north,to verify,,,,5,unreviewed
+W0b-LOT-07,STABLE,stable,-19.0,1.7,-47.0,east,to verify,,,,5,unreviewed
+W0b-LOT-07,STABLE,stable,-19.0,1.7,-47.0,south,to verify,,,,5,unreviewed
+W0b-LOT-07,STABLE,stable,-19.0,1.7,-47.0,west,to verify,,,,5,unreviewed
+W0b-LOT-07,STABLE,stable,-19.0,1.7,-47.0,north-east,to verify,,,,5,unreviewed
+W0b-LOT-07,STABLE,stable,-19.0,1.7,-47.0,south-east,to verify,,,,5,unreviewed
+W0b-LOT-07,STABLE,stable,-19.0,1.7,-47.0,south-west,to verify,,,,5,unreviewed
+W0b-LOT-07,STABLE,stable,-19.0,1.7,-47.0,north-west,to verify,,,,5,unreviewed
+W0b-LOT-08,gatehouse 08,gatehouse,-12.5,1.7,-12.5,north,to verify,,,,5,unreviewed
+W0b-LOT-08,gatehouse 08,gatehouse,-12.5,1.7,-12.5,east,to verify,,,,5,unreviewed
+W0b-LOT-08,gatehouse 08,gatehouse,-12.5,1.7,-12.5,south,to verify,,,,5,unreviewed
+W0b-LOT-08,gatehouse 08,gatehouse,-12.5,1.7,-12.5,west,to verify,,,,5,unreviewed
+W0b-LOT-08,gatehouse 08,gatehouse,-12.5,1.7,-12.5,north-east,to verify,,,,5,unreviewed
+W0b-LOT-08,gatehouse 08,gatehouse,-12.5,1.7,-12.5,south-east,to verify,,,,5,unreviewed
+W0b-LOT-08,gatehouse 08,gatehouse,-12.5,1.7,-12.5,south-west,to verify,,,,5,unreviewed
+W0b-LOT-08,gatehouse 08,gatehouse,-12.5,1.7,-12.5,north-west,to verify,,,,5,unreviewed
+W0b-LOT-09,gatehouse 09,gatehouse,-12.5,1.7,12.5,north,to verify,,,,5,unreviewed
+W0b-LOT-09,gatehouse 09,gatehouse,-12.5,1.7,12.5,east,to verify,,,,5,unreviewed
+W0b-LOT-09,gatehouse 09,gatehouse,-12.5,1.7,12.5,south,to verify,,,,5,unreviewed
+W0b-LOT-09,gatehouse 09,gatehouse,-12.5,1.7,12.5,west,to verify,,,,5,unreviewed
+W0b-LOT-09,gatehouse 09,gatehouse,-12.5,1.7,12.5,north-east,to verify,,,,5,unreviewed
+W0b-LOT-09,gatehouse 09,gatehouse,-12.5,1.7,12.5,south-east,to verify,,,,5,unreviewed
+W0b-LOT-09,gatehouse 09,gatehouse,-12.5,1.7,12.5,south-west,to verify,,,,5,unreviewed
+W0b-LOT-09,gatehouse 09,gatehouse,-12.5,1.7,12.5,north-west,to verify,,,,5,unreviewed
+W0b-LOT-10,house 10,house,-122.5,1.7,-53.75,north,to verify,,,,5,unreviewed
+W0b-LOT-10,house 10,house,-122.5,1.7,-53.75,east,to verify,,,,5,unreviewed
+W0b-LOT-10,house 10,house,-122.5,1.7,-53.75,south,to verify,,,,5,unreviewed
+W0b-LOT-10,house 10,house,-122.5,1.7,-53.75,west,to verify,,,,5,unreviewed
+W0b-LOT-10,house 10,house,-122.5,1.7,-53.75,north-east,to verify,,,,5,unreviewed
+W0b-LOT-10,house 10,house,-122.5,1.7,-53.75,south-east,to verify,,,,5,unreviewed
+W0b-LOT-10,house 10,house,-122.5,1.7,-53.75,south-west,to verify,,,,5,unreviewed
+W0b-LOT-10,house 10,house,-122.5,1.7,-53.75,north-west,to verify,,,,5,unreviewed
+W0b-LOT-11,house 11,house,-112.0,1.7,-53.25,north,to verify,,,,5,unreviewed
+W0b-LOT-11,house 11,house,-112.0,1.7,-53.25,east,to verify,,,,5,unreviewed
+W0b-LOT-11,house 11,house,-112.0,1.7,-53.25,south,to verify,,,,5,unreviewed
+W0b-LOT-11,house 11,house,-112.0,1.7,-53.25,west,to verify,,,,5,unreviewed
+W0b-LOT-11,house 11,house,-112.0,1.7,-53.25,north-east,to verify,,,,5,unreviewed
+W0b-LOT-11,house 11,house,-112.0,1.7,-53.25,south-east,to verify,,,,5,unreviewed
+W0b-LOT-11,house 11,house,-112.0,1.7,-53.25,south-west,to verify,,,,5,unreviewed
+W0b-LOT-11,house 11,house,-112.0,1.7,-53.25,north-west,to verify,,,,5,unreviewed
+W0b-LOT-12,house 12,house,-102.5,1.7,-53.75,north,to verify,,,,5,unreviewed
+W0b-LOT-12,house 12,house,-102.5,1.7,-53.75,east,to verify,,,,5,unreviewed
+W0b-LOT-12,house 12,house,-102.5,1.7,-53.75,south,to verify,,,,5,unreviewed
+W0b-LOT-12,house 12,house,-102.5,1.7,-53.75,west,to verify,,,,5,unreviewed
+W0b-LOT-12,house 12,house,-102.5,1.7,-53.75,north-east,to verify,,,,5,unreviewed
+W0b-LOT-12,house 12,house,-102.5,1.7,-53.75,south-east,to verify,,,,5,unreviewed
+W0b-LOT-12,house 12,house,-102.5,1.7,-53.75,south-west,to verify,,,,5,unreviewed
+W0b-LOT-12,house 12,house,-102.5,1.7,-53.75,north-west,to verify,,,,5,unreviewed
+W0b-LOT-13,house 13,house,-119.5,1.7,-40.75,north,to verify,,,,5,unreviewed
+W0b-LOT-13,house 13,house,-119.5,1.7,-40.75,east,to verify,,,,5,unreviewed
+W0b-LOT-13,house 13,house,-119.5,1.7,-40.75,south,to verify,,,,5,unreviewed
+W0b-LOT-13,house 13,house,-119.5,1.7,-40.75,west,to verify,,,,5,unreviewed
+W0b-LOT-13,house 13,house,-119.5,1.7,-40.75,north-east,to verify,,,,5,unreviewed
+W0b-LOT-13,house 13,house,-119.5,1.7,-40.75,south-east,to verify,,,,5,unreviewed
+W0b-LOT-13,house 13,house,-119.5,1.7,-40.75,south-west,to verify,,,,5,unreviewed
+W0b-LOT-13,house 13,house,-119.5,1.7,-40.75,north-west,to verify,,,,5,unreviewed
+W0b-LOT-14,house 14,house,-105.5,1.7,-40.75,north,to verify,,,,5,unreviewed
+W0b-LOT-14,house 14,house,-105.5,1.7,-40.75,east,to verify,,,,5,unreviewed
+W0b-LOT-14,house 14,house,-105.5,1.7,-40.75,south,to verify,,,,5,unreviewed
+W0b-LOT-14,house 14,house,-105.5,1.7,-40.75,west,to verify,,,,5,unreviewed
+W0b-LOT-14,house 14,house,-105.5,1.7,-40.75,north-east,to verify,,,,5,unreviewed
+W0b-LOT-14,house 14,house,-105.5,1.7,-40.75,south-east,to verify,,,,5,unreviewed
+W0b-LOT-14,house 14,house,-105.5,1.7,-40.75,south-west,to verify,,,,5,unreviewed
+W0b-LOT-14,house 14,house,-105.5,1.7,-40.75,north-west,to verify,,,,5,unreviewed
+W0b-LOT-15,house 15,house,-85.5,1.7,-53.25,north,to verify,,,,5,unreviewed
+W0b-LOT-15,house 15,house,-85.5,1.7,-53.25,east,to verify,,,,5,unreviewed
+W0b-LOT-15,house 15,house,-85.5,1.7,-53.25,south,to verify,,,,5,unreviewed
+W0b-LOT-15,house 15,house,-85.5,1.7,-53.25,west,to verify,,,,5,unreviewed
+W0b-LOT-15,house 15,house,-85.5,1.7,-53.25,north-east,to verify,,,,5,unreviewed
+W0b-LOT-15,house 15,house,-85.5,1.7,-53.25,south-east,to verify,,,,5,unreviewed
+W0b-LOT-15,house 15,house,-85.5,1.7,-53.25,south-west,to verify,,,,5,unreviewed
+W0b-LOT-15,house 15,house,-85.5,1.7,-53.25,north-west,to verify,,,,5,unreviewed
+W0b-LOT-16,house 16,house,-74.0,1.7,-53.25,north,to verify,,,,5,unreviewed
+W0b-LOT-16,house 16,house,-74.0,1.7,-53.25,east,to verify,,,,5,unreviewed
+W0b-LOT-16,house 16,house,-74.0,1.7,-53.25,south,to verify,,,,5,unreviewed
+W0b-LOT-16,house 16,house,-74.0,1.7,-53.25,west,to verify,,,,5,unreviewed
+W0b-LOT-16,house 16,house,-74.0,1.7,-53.25,north-east,to verify,,,,5,unreviewed
+W0b-LOT-16,house 16,house,-74.0,1.7,-53.25,south-east,to verify,,,,5,unreviewed
+W0b-LOT-16,house 16,house,-74.0,1.7,-53.25,south-west,to verify,,,,5,unreviewed
+W0b-LOT-16,house 16,house,-74.0,1.7,-53.25,north-west,to verify,,,,5,unreviewed
+W0b-LOT-17,house 17,house,-62.0,1.7,-53.25,north,to verify,,,,5,unreviewed
+W0b-LOT-17,house 17,house,-62.0,1.7,-53.25,east,to verify,,,,5,unreviewed
+W0b-LOT-17,house 17,house,-62.0,1.7,-53.25,south,to verify,,,,5,unreviewed
+W0b-LOT-17,house 17,house,-62.0,1.7,-53.25,west,to verify,,,,5,unreviewed
+W0b-LOT-17,house 17,house,-62.0,1.7,-53.25,north-east,to verify,,,,5,unreviewed
+W0b-LOT-17,house 17,house,-62.0,1.7,-53.25,south-east,to verify,,,,5,unreviewed
+W0b-LOT-17,house 17,house,-62.0,1.7,-53.25,south-west,to verify,,,,5,unreviewed
+W0b-LOT-17,house 17,house,-62.0,1.7,-53.25,north-west,to verify,,,,5,unreviewed
+W0b-LOT-18,house 18,house,-47.0,1.7,-53.75,north,to verify,,,,5,unreviewed
+W0b-LOT-18,house 18,house,-47.0,1.7,-53.75,east,to verify,,,,5,unreviewed
+W0b-LOT-18,house 18,house,-47.0,1.7,-53.75,south,to verify,,,,5,unreviewed
+W0b-LOT-18,house 18,house,-47.0,1.7,-53.75,west,to verify,,,,5,unreviewed
+W0b-LOT-18,house 18,house,-47.0,1.7,-53.75,north-east,to verify,,,,5,unreviewed
+W0b-LOT-18,house 18,house,-47.0,1.7,-53.75,south-east,to verify,,,,5,unreviewed
+W0b-LOT-18,house 18,house,-47.0,1.7,-53.75,south-west,to verify,,,,5,unreviewed
+W0b-LOT-18,house 18,house,-47.0,1.7,-53.75,north-west,to verify,,,,5,unreviewed
+W0b-LOT-19,house 19,house,-85.5,1.7,-40.75,north,to verify,,,,5,unreviewed
+W0b-LOT-19,house 19,house,-85.5,1.7,-40.75,east,to verify,,,,5,unreviewed
+W0b-LOT-19,house 19,house,-85.5,1.7,-40.75,south,to verify,,,,5,unreviewed
+W0b-LOT-19,house 19,house,-85.5,1.7,-40.75,west,to verify,,,,5,unreviewed
+W0b-LOT-19,house 19,house,-85.5,1.7,-40.75,north-east,to verify,,,,5,unreviewed
+W0b-LOT-19,house 19,house,-85.5,1.7,-40.75,south-east,to verify,,,,5,unreviewed
+W0b-LOT-19,house 19,house,-85.5,1.7,-40.75,south-west,to verify,,,,5,unreviewed
+W0b-LOT-19,house 19,house,-85.5,1.7,-40.75,north-west,to verify,,,,5,unreviewed
+W0b-LOT-20,house 20,house,-72.5,1.7,-41.75,north,to verify,,,,5,unreviewed
+W0b-LOT-20,house 20,house,-72.5,1.7,-41.75,east,to verify,,,,5,unreviewed
+W0b-LOT-20,house 20,house,-72.5,1.7,-41.75,south,to verify,,,,5,unreviewed
+W0b-LOT-20,house 20,house,-72.5,1.7,-41.75,west,to verify,,,,5,unreviewed
+W0b-LOT-20,house 20,house,-72.5,1.7,-41.75,north-east,to verify,,,,5,unreviewed
+W0b-LOT-20,house 20,house,-72.5,1.7,-41.75,south-east,to verify,,,,5,unreviewed
+W0b-LOT-20,house 20,house,-72.5,1.7,-41.75,south-west,to verify,,,,5,unreviewed
+W0b-LOT-20,house 20,house,-72.5,1.7,-41.75,north-west,to verify,,,,5,unreviewed
+W0b-LOT-21,house 21,house,-60.0,1.7,-41.75,north,to verify,,,,5,unreviewed
+W0b-LOT-21,house 21,house,-60.0,1.7,-41.75,east,to verify,,,,5,unreviewed
+W0b-LOT-21,house 21,house,-60.0,1.7,-41.75,south,to verify,,,,5,unreviewed
+W0b-LOT-21,house 21,house,-60.0,1.7,-41.75,west,to verify,,,,5,unreviewed
+W0b-LOT-21,house 21,house,-60.0,1.7,-41.75,north-east,to verify,,,,5,unreviewed
+W0b-LOT-21,house 21,house,-60.0,1.7,-41.75,south-east,to verify,,,,5,unreviewed
+W0b-LOT-21,house 21,house,-60.0,1.7,-41.75,south-west,to verify,,,,5,unreviewed
+W0b-LOT-21,house 21,house,-60.0,1.7,-41.75,north-west,to verify,,,,5,unreviewed
+W0b-LOT-22,house 22,house,-48.5,1.7,-41.75,north,to verify,,,,5,unreviewed
+W0b-LOT-22,house 22,house,-48.5,1.7,-41.75,east,to verify,,,,5,unreviewed
+W0b-LOT-22,house 22,house,-48.5,1.7,-41.75,south,to verify,,,,5,unreviewed
+W0b-LOT-22,house 22,house,-48.5,1.7,-41.75,west,to verify,,,,5,unreviewed
+W0b-LOT-22,house 22,house,-48.5,1.7,-41.75,north-east,to verify,,,,5,unreviewed
+W0b-LOT-22,house 22,house,-48.5,1.7,-41.75,south-east,to verify,,,,5,unreviewed
+W0b-LOT-22,house 22,house,-48.5,1.7,-41.75,south-west,to verify,,,,5,unreviewed
+W0b-LOT-22,house 22,house,-48.5,1.7,-41.75,north-west,to verify,,,,5,unreviewed
+W0b-LOT-23,house 23,house,-84.0,1.7,-25.5,north,to verify,,,,5,unreviewed
+W0b-LOT-23,house 23,house,-84.0,1.7,-25.5,east,to verify,,,,5,unreviewed
+W0b-LOT-23,house 23,house,-84.0,1.7,-25.5,south,to verify,,,,5,unreviewed
+W0b-LOT-23,house 23,house,-84.0,1.7,-25.5,west,to verify,,,,5,unreviewed
+W0b-LOT-23,house 23,house,-84.0,1.7,-25.5,north-east,to verify,,,,5,unreviewed
+W0b-LOT-23,house 23,house,-84.0,1.7,-25.5,south-east,to verify,,,,5,unreviewed
+W0b-LOT-23,house 23,house,-84.0,1.7,-25.5,south-west,to verify,,,,5,unreviewed
+W0b-LOT-23,house 23,house,-84.0,1.7,-25.5,north-west,to verify,,,,5,unreviewed
+W0b-LOT-24,house 24,house,-60.5,1.7,-26.5,north,to verify,,,,5,unreviewed
+W0b-LOT-24,house 24,house,-60.5,1.7,-26.5,east,to verify,,,,5,unreviewed
+W0b-LOT-24,house 24,house,-60.5,1.7,-26.5,south,to verify,,,,5,unreviewed
+W0b-LOT-24,house 24,house,-60.5,1.7,-26.5,west,to verify,,,,5,unreviewed
+W0b-LOT-24,house 24,house,-60.5,1.7,-26.5,north-east,to verify,,,,5,unreviewed
+W0b-LOT-24,house 24,house,-60.5,1.7,-26.5,south-east,to verify,,,,5,unreviewed
+W0b-LOT-24,house 24,house,-60.5,1.7,-26.5,south-west,to verify,,,,5,unreviewed
+W0b-LOT-24,house 24,house,-60.5,1.7,-26.5,north-west,to verify,,,,5,unreviewed
+W0b-LOT-25,house 25,house,-49.0,1.7,-26.0,north,to verify,,,,5,unreviewed
+W0b-LOT-25,house 25,house,-49.0,1.7,-26.0,east,to verify,,,,5,unreviewed
+W0b-LOT-25,house 25,house,-49.0,1.7,-26.0,south,to verify,,,,5,unreviewed
+W0b-LOT-25,house 25,house,-49.0,1.7,-26.0,west,to verify,,,,5,unreviewed
+W0b-LOT-25,house 25,house,-49.0,1.7,-26.0,north-east,to verify,,,,5,unreviewed
+W0b-LOT-25,house 25,house,-49.0,1.7,-26.0,south-east,to verify,,,,5,unreviewed
+W0b-LOT-25,house 25,house,-49.0,1.7,-26.0,south-west,to verify,,,,5,unreviewed
+W0b-LOT-25,house 25,house,-49.0,1.7,-26.0,north-west,to verify,,,,5,unreviewed
+W0b-LOT-26,house 26,house,-19.5,1.7,-25.5,north,to verify,,,,5,unreviewed
+W0b-LOT-26,house 26,house,-19.5,1.7,-25.5,east,to verify,,,,5,unreviewed
+W0b-LOT-26,house 26,house,-19.5,1.7,-25.5,south,to verify,,,,5,unreviewed
+W0b-LOT-26,house 26,house,-19.5,1.7,-25.5,west,to verify,,,,5,unreviewed
+W0b-LOT-26,house 26,house,-19.5,1.7,-25.5,north-east,to verify,,,,5,unreviewed
+W0b-LOT-26,house 26,house,-19.5,1.7,-25.5,south-east,to verify,,,,5,unreviewed
+W0b-LOT-26,house 26,house,-19.5,1.7,-25.5,south-west,to verify,,,,5,unreviewed
+W0b-LOT-26,house 26,house,-19.5,1.7,-25.5,north-west,to verify,,,,5,unreviewed
+W0b-LOT-27,house 27,house,-119.5,1.7,26.0,north,to verify,,,,5,unreviewed
+W0b-LOT-27,house 27,house,-119.5,1.7,26.0,east,to verify,,,,5,unreviewed
+W0b-LOT-27,house 27,house,-119.5,1.7,26.0,south,to verify,,,,5,unreviewed
+W0b-LOT-27,house 27,house,-119.5,1.7,26.0,west,to verify,,,,5,unreviewed
+W0b-LOT-27,house 27,house,-119.5,1.7,26.0,north-east,to verify,,,,5,unreviewed
+W0b-LOT-27,house 27,house,-119.5,1.7,26.0,south-east,to verify,,,,5,unreviewed
+W0b-LOT-27,house 27,house,-119.5,1.7,26.0,south-west,to verify,,,,5,unreviewed
+W0b-LOT-27,house 27,house,-119.5,1.7,26.0,north-west,to verify,,,,5,unreviewed
+W0b-LOT-28,house 28,house,-105.5,1.7,25.5,north,to verify,,,,5,unreviewed
+W0b-LOT-28,house 28,house,-105.5,1.7,25.5,east,to verify,,,,5,unreviewed
+W0b-LOT-28,house 28,house,-105.5,1.7,25.5,south,to verify,,,,5,unreviewed
+W0b-LOT-28,house 28,house,-105.5,1.7,25.5,west,to verify,,,,5,unreviewed
+W0b-LOT-28,house 28,house,-105.5,1.7,25.5,north-east,to verify,,,,5,unreviewed
+W0b-LOT-28,house 28,house,-105.5,1.7,25.5,south-east,to verify,,,,5,unreviewed
+W0b-LOT-28,house 28,house,-105.5,1.7,25.5,south-west,to verify,,,,5,unreviewed
+W0b-LOT-28,house 28,house,-105.5,1.7,25.5,north-west,to verify,,,,5,unreviewed
+W0b-LOT-29,house 29,house,-120.5,1.7,41.25,north,to verify,,,,5,unreviewed
+W0b-LOT-29,house 29,house,-120.5,1.7,41.25,east,to verify,,,,5,unreviewed
+W0b-LOT-29,house 29,house,-120.5,1.7,41.25,south,to verify,,,,5,unreviewed
+W0b-LOT-29,house 29,house,-120.5,1.7,41.25,west,to verify,,,,5,unreviewed
+W0b-LOT-29,house 29,house,-120.5,1.7,41.25,north-east,to verify,,,,5,unreviewed
+W0b-LOT-29,house 29,house,-120.5,1.7,41.25,south-east,to verify,,,,5,unreviewed
+W0b-LOT-29,house 29,house,-120.5,1.7,41.25,south-west,to verify,,,,5,unreviewed
+W0b-LOT-29,house 29,house,-120.5,1.7,41.25,north-west,to verify,,,,5,unreviewed
+W0b-LOT-30,house 30,house,-106.5,1.7,41.75,north,to verify,,,,5,unreviewed
+W0b-LOT-30,house 30,house,-106.5,1.7,41.75,east,to verify,,,,5,unreviewed
+W0b-LOT-30,house 30,house,-106.5,1.7,41.75,south,to verify,,,,5,unreviewed
+W0b-LOT-30,house 30,house,-106.5,1.7,41.75,west,to verify,,,,5,unreviewed
+W0b-LOT-30,house 30,house,-106.5,1.7,41.75,north-east,to verify,,,,5,unreviewed
+W0b-LOT-30,house 30,house,-106.5,1.7,41.75,south-east,to verify,,,,5,unreviewed
+W0b-LOT-30,house 30,house,-106.5,1.7,41.75,south-west,to verify,,,,5,unreviewed
+W0b-LOT-30,house 30,house,-106.5,1.7,41.75,north-west,to verify,,,,5,unreviewed
+W0b-LOT-31,house 31,house,-119.5,1.7,53.25,north,to verify,,,,5,unreviewed
+W0b-LOT-31,house 31,house,-119.5,1.7,53.25,east,to verify,,,,5,unreviewed
+W0b-LOT-31,house 31,house,-119.5,1.7,53.25,south,to verify,,,,5,unreviewed
+W0b-LOT-31,house 31,house,-119.5,1.7,53.25,west,to verify,,,,5,unreviewed
+W0b-LOT-31,house 31,house,-119.5,1.7,53.25,north-east,to verify,,,,5,unreviewed
+W0b-LOT-31,house 31,house,-119.5,1.7,53.25,south-east,to verify,,,,5,unreviewed
+W0b-LOT-31,house 31,house,-119.5,1.7,53.25,south-west,to verify,,,,5,unreviewed
+W0b-LOT-31,house 31,house,-119.5,1.7,53.25,north-west,to verify,,,,5,unreviewed
+W0b-LOT-32,house 32,house,-105.5,1.7,54.25,north,to verify,,,,5,unreviewed
+W0b-LOT-32,house 32,house,-105.5,1.7,54.25,east,to verify,,,,5,unreviewed
+W0b-LOT-32,house 32,house,-105.5,1.7,54.25,south,to verify,,,,5,unreviewed
+W0b-LOT-32,house 32,house,-105.5,1.7,54.25,west,to verify,,,,5,unreviewed
+W0b-LOT-32,house 32,house,-105.5,1.7,54.25,north-east,to verify,,,,5,unreviewed
+W0b-LOT-32,house 32,house,-105.5,1.7,54.25,south-east,to verify,,,,5,unreviewed
+W0b-LOT-32,house 32,house,-105.5,1.7,54.25,south-west,to verify,,,,5,unreviewed
+W0b-LOT-32,house 32,house,-105.5,1.7,54.25,north-west,to verify,,,,5,unreviewed
+W0b-LOT-33,house 33,house,-86.0,1.7,26.5,north,to verify,,,,5,unreviewed
+W0b-LOT-33,house 33,house,-86.0,1.7,26.5,east,to verify,,,,5,unreviewed
+W0b-LOT-33,house 33,house,-86.0,1.7,26.5,south,to verify,,,,5,unreviewed
+W0b-LOT-33,house 33,house,-86.0,1.7,26.5,west,to verify,,,,5,unreviewed
+W0b-LOT-33,house 33,house,-86.0,1.7,26.5,north-east,to verify,,,,5,unreviewed
+W0b-LOT-33,house 33,house,-86.0,1.7,26.5,south-east,to verify,,,,5,unreviewed
+W0b-LOT-33,house 33,house,-86.0,1.7,26.5,south-west,to verify,,,,5,unreviewed
+W0b-LOT-33,house 33,house,-86.0,1.7,26.5,north-west,to verify,,,,5,unreviewed
+W0b-LOT-34,house 34,house,-49.0,1.7,26.0,north,to verify,,,,5,unreviewed
+W0b-LOT-34,house 34,house,-49.0,1.7,26.0,east,to verify,,,,5,unreviewed
+W0b-LOT-34,house 34,house,-49.0,1.7,26.0,south,to verify,,,,5,unreviewed
+W0b-LOT-34,house 34,house,-49.0,1.7,26.0,west,to verify,,,,5,unreviewed
+W0b-LOT-34,house 34,house,-49.0,1.7,26.0,north-east,to verify,,,,5,unreviewed
+W0b-LOT-34,house 34,house,-49.0,1.7,26.0,south-east,to verify,,,,5,unreviewed
+W0b-LOT-34,house 34,house,-49.0,1.7,26.0,south-west,to verify,,,,5,unreviewed
+W0b-LOT-34,house 34,house,-49.0,1.7,26.0,north-west,to verify,,,,5,unreviewed
+W0b-LOT-35,house 35,house,-84.5,1.7,41.25,north,to verify,,,,5,unreviewed
+W0b-LOT-35,house 35,house,-84.5,1.7,41.25,east,to verify,,,,5,unreviewed
+W0b-LOT-35,house 35,house,-84.5,1.7,41.25,south,to verify,,,,5,unreviewed
+W0b-LOT-35,house 35,house,-84.5,1.7,41.25,west,to verify,,,,5,unreviewed
+W0b-LOT-35,house 35,house,-84.5,1.7,41.25,north-east,to verify,,,,5,unreviewed
+W0b-LOT-35,house 35,house,-84.5,1.7,41.25,south-east,to verify,,,,5,unreviewed
+W0b-LOT-35,house 35,house,-84.5,1.7,41.25,south-west,to verify,,,,5,unreviewed
+W0b-LOT-35,house 35,house,-84.5,1.7,41.25,north-west,to verify,,,,5,unreviewed
+W0b-LOT-36,house 36,house,-71.5,1.7,41.75,north,to verify,,,,5,unreviewed
+W0b-LOT-36,house 36,house,-71.5,1.7,41.75,east,to verify,,,,5,unreviewed
+W0b-LOT-36,house 36,house,-71.5,1.7,41.75,south,to verify,,,,5,unreviewed
+W0b-LOT-36,house 36,house,-71.5,1.7,41.75,west,to verify,,,,5,unreviewed
+W0b-LOT-36,house 36,house,-71.5,1.7,41.75,north-east,to verify,,,,5,unreviewed
+W0b-LOT-36,house 36,house,-71.5,1.7,41.75,south-east,to verify,,,,5,unreviewed
+W0b-LOT-36,house 36,house,-71.5,1.7,41.75,south-west,to verify,,,,5,unreviewed
+W0b-LOT-36,house 36,house,-71.5,1.7,41.75,north-west,to verify,,,,5,unreviewed
+W0b-LOT-37,house 37,house,-58.5,1.7,40.75,north,to verify,,,,5,unreviewed
+W0b-LOT-37,house 37,house,-58.5,1.7,40.75,east,to verify,,,,5,unreviewed
+W0b-LOT-37,house 37,house,-58.5,1.7,40.75,south,to verify,,,,5,unreviewed
+W0b-LOT-37,house 37,house,-58.5,1.7,40.75,west,to verify,,,,5,unreviewed
+W0b-LOT-37,house 37,house,-58.5,1.7,40.75,north-east,to verify,,,,5,unreviewed
+W0b-LOT-37,house 37,house,-58.5,1.7,40.75,south-east,to verify,,,,5,unreviewed
+W0b-LOT-37,house 37,house,-58.5,1.7,40.75,south-west,to verify,,,,5,unreviewed
+W0b-LOT-37,house 37,house,-58.5,1.7,40.75,north-west,to verify,,,,5,unreviewed
+W0b-LOT-38,house 38,house,-47.0,1.7,41.75,north,to verify,,,,5,unreviewed
+W0b-LOT-38,house 38,house,-47.0,1.7,41.75,east,to verify,,,,5,unreviewed
+W0b-LOT-38,house 38,house,-47.0,1.7,41.75,south,to verify,,,,5,unreviewed
+W0b-LOT-38,house 38,house,-47.0,1.7,41.75,west,to verify,,,,5,unreviewed
+W0b-LOT-38,house 38,house,-47.0,1.7,41.75,north-east,to verify,,,,5,unreviewed
+W0b-LOT-38,house 38,house,-47.0,1.7,41.75,south-east,to verify,,,,5,unreviewed
+W0b-LOT-38,house 38,house,-47.0,1.7,41.75,south-west,to verify,,,,5,unreviewed
+W0b-LOT-38,house 38,house,-47.0,1.7,41.75,north-west,to verify,,,,5,unreviewed
+W0b-LOT-39,house 39,house,-83.5,1.7,54.25,north,to verify,,,,5,unreviewed
+W0b-LOT-39,house 39,house,-83.5,1.7,54.25,east,to verify,,,,5,unreviewed
+W0b-LOT-39,house 39,house,-83.5,1.7,54.25,south,to verify,,,,5,unreviewed
+W0b-LOT-39,house 39,house,-83.5,1.7,54.25,west,to verify,,,,5,unreviewed
+W0b-LOT-39,house 39,house,-83.5,1.7,54.25,north-east,to verify,,,,5,unreviewed
+W0b-LOT-39,house 39,house,-83.5,1.7,54.25,south-east,to verify,,,,5,unreviewed
+W0b-LOT-39,house 39,house,-83.5,1.7,54.25,south-west,to verify,,,,5,unreviewed
+W0b-LOT-39,house 39,house,-83.5,1.7,54.25,north-west,to verify,,,,5,unreviewed
+W0b-LOT-40,house 40,house,-70.0,1.7,53.75,north,to verify,,,,5,unreviewed
+W0b-LOT-40,house 40,house,-70.0,1.7,53.75,east,to verify,,,,5,unreviewed
+W0b-LOT-40,house 40,house,-70.0,1.7,53.75,south,to verify,,,,5,unreviewed
+W0b-LOT-40,house 40,house,-70.0,1.7,53.75,west,to verify,,,,5,unreviewed
+W0b-LOT-40,house 40,house,-70.0,1.7,53.75,north-east,to verify,,,,5,unreviewed
+W0b-LOT-40,house 40,house,-70.0,1.7,53.75,south-east,to verify,,,,5,unreviewed
+W0b-LOT-40,house 40,house,-70.0,1.7,53.75,south-west,to verify,,,,5,unreviewed
+W0b-LOT-40,house 40,house,-70.0,1.7,53.75,north-west,to verify,,,,5,unreviewed
+W0b-LOT-41,house 41,house,-51.0,1.7,53.25,north,to verify,,,,5,unreviewed
+W0b-LOT-41,house 41,house,-51.0,1.7,53.25,east,to verify,,,,5,unreviewed
+W0b-LOT-41,house 41,house,-51.0,1.7,53.25,south,to verify,,,,5,unreviewed
+W0b-LOT-41,house 41,house,-51.0,1.7,53.25,west,to verify,,,,5,unreviewed
+W0b-LOT-41,house 41,house,-51.0,1.7,53.25,north-east,to verify,,,,5,unreviewed
+W0b-LOT-41,house 41,house,-51.0,1.7,53.25,south-east,to verify,,,,5,unreviewed
+W0b-LOT-41,house 41,house,-51.0,1.7,53.25,south-west,to verify,,,,5,unreviewed
+W0b-LOT-41,house 41,house,-51.0,1.7,53.25,north-west,to verify,,,,5,unreviewed
+W0b-LOT-42,house 42,house,-20.5,1.7,27.5,north,to verify,,,,5,unreviewed
+W0b-LOT-42,house 42,house,-20.5,1.7,27.5,east,to verify,,,,5,unreviewed
+W0b-LOT-42,house 42,house,-20.5,1.7,27.5,south,to verify,,,,5,unreviewed
+W0b-LOT-42,house 42,house,-20.5,1.7,27.5,west,to verify,,,,5,unreviewed
+W0b-LOT-42,house 42,house,-20.5,1.7,27.5,north-east,to verify,,,,5,unreviewed
+W0b-LOT-42,house 42,house,-20.5,1.7,27.5,south-east,to verify,,,,5,unreviewed
+W0b-LOT-42,house 42,house,-20.5,1.7,27.5,south-west,to verify,,,,5,unreviewed
+W0b-LOT-42,house 42,house,-20.5,1.7,27.5,north-west,to verify,,,,5,unreviewed
+W0b-LOT-43,house 43,house,-19.5,1.7,42.0,north,to verify,,,,5,unreviewed
+W0b-LOT-43,house 43,house,-19.5,1.7,42.0,east,to verify,,,,5,unreviewed
+W0b-LOT-43,house 43,house,-19.5,1.7,42.0,south,to verify,,,,5,unreviewed
+W0b-LOT-43,house 43,house,-19.5,1.7,42.0,west,to verify,,,,5,unreviewed
+W0b-LOT-43,house 43,house,-19.5,1.7,42.0,north-east,to verify,,,,5,unreviewed
+W0b-LOT-43,house 43,house,-19.5,1.7,42.0,south-east,to verify,,,,5,unreviewed
+W0b-LOT-43,house 43,house,-19.5,1.7,42.0,south-west,to verify,,,,5,unreviewed
+W0b-LOT-43,house 43,house,-19.5,1.7,42.0,north-west,to verify,,,,5,unreviewed
+W0b-LOT-44,house 44,house,-20.0,1.7,54.0,north,to verify,,,,5,unreviewed
+W0b-LOT-44,house 44,house,-20.0,1.7,54.0,east,to verify,,,,5,unreviewed
+W0b-LOT-44,house 44,house,-20.0,1.7,54.0,south,to verify,,,,5,unreviewed
+W0b-LOT-44,house 44,house,-20.0,1.7,54.0,west,to verify,,,,5,unreviewed
+W0b-LOT-44,house 44,house,-20.0,1.7,54.0,north-east,to verify,,,,5,unreviewed
+W0b-LOT-44,house 44,house,-20.0,1.7,54.0,south-east,to verify,,,,5,unreviewed
+W0b-LOT-44,house 44,house,-20.0,1.7,54.0,south-west,to verify,,,,5,unreviewed
+W0b-LOT-44,house 44,house,-20.0,1.7,54.0,north-west,to verify,,,,5,unreviewed
+W0b-GATE-EAST,East Gate,gate,-8,1.7,0,inside approach,to verify,,,,5,unreviewed
+W0b-GATE-EAST,East Gate,gate,-8,1.7,0,arch and threshold,to verify,,,,5,unreviewed
+W0b-GATE-EAST,East Gate,gate,-8,1.7,0,outside looking in,to verify,,,,5,unreviewed
+W0b-GATE-EAST,East Gate,gate,-8,1.7,0,outside looking onward,to verify,,,,5,unreviewed
+W0b-GATE-STABLE,Stable Gate,gate,-36,1.7,-60,inside approach,to verify,,,,5,unreviewed
+W0b-GATE-STABLE,Stable Gate,gate,-36,1.7,-60,arch and threshold,to verify,,,,5,unreviewed
+W0b-GATE-STABLE,Stable Gate,gate,-36,1.7,-60,outside looking in,to verify,,,,5,unreviewed
+W0b-GATE-STABLE,Stable Gate,gate,-36,1.7,-60,outside looking onward,to verify,,,,5,unreviewed
+W0b-GATE-MOVERS,Movers Gate,gate,-95,1.7,-60,inside approach,to verify,,,,5,unreviewed
+W0b-GATE-MOVERS,Movers Gate,gate,-95,1.7,-60,arch and threshold,to verify,,,,5,unreviewed
+W0b-GATE-MOVERS,Movers Gate,gate,-95,1.7,-60,outside looking in,to verify,,,,5,unreviewed
+W0b-GATE-MOVERS,Movers Gate,gate,-95,1.7,-60,outside looking onward,to verify,,,,5,unreviewed
+W0b-GATE-WEST,West Gate,gate,-128,1.7,0,inside approach,to verify,,,,5,unreviewed
+W0b-GATE-WEST,West Gate,gate,-128,1.7,0,arch and threshold,to verify,,,,5,unreviewed
+W0b-GATE-WEST,West Gate,gate,-128,1.7,0,outside looking in,to verify,,,,5,unreviewed
+W0b-GATE-WEST,West Gate,gate,-128,1.7,0,outside looking onward,to verify,,,,5,unreviewed
+W0b-GATE-PARK,Park Gate,gate,-95,1.7,60,inside approach,to verify,,,,5,unreviewed
+W0b-GATE-PARK,Park Gate,gate,-95,1.7,60,arch and threshold,to verify,,,,5,unreviewed
+W0b-GATE-PARK,Park Gate,gate,-95,1.7,60,outside looking in,to verify,,,,5,unreviewed
+W0b-GATE-PARK,Park Gate,gate,-95,1.7,60,outside looking onward,to verify,,,,5,unreviewed
+W0b-GATE-RANGE,Range Gate,gate,-36,1.7,60,inside approach,to verify,,,,5,unreviewed
+W0b-GATE-RANGE,Range Gate,gate,-36,1.7,60,arch and threshold,to verify,,,,5,unreviewed
+W0b-GATE-RANGE,Range Gate,gate,-36,1.7,60,outside looking in,to verify,,,,5,unreviewed
+W0b-GATE-RANGE,Range Gate,gate,-36,1.7,60,outside looking onward,to verify,,,,5,unreviewed
+W0b-PLAZA,Civic plaza,district,-36,1.7,0,arrival,to verify,,,,5,unreviewed
+W0b-PLAZA,Civic plaza,district,-36,1.7,0,center,to verify,,,,5,unreviewed
+W0b-PLAZA,Civic plaza,district,-36,1.7,0,north perimeter,to verify,,,,5,unreviewed
+W0b-PLAZA,Civic plaza,district,-36,1.7,0,south perimeter,to verify,,,,5,unreviewed
+W0b-PLAZA,Civic plaza,district,-36,1.7,0,civic assets,to verify,,,,5,unreviewed
+W0b-MAIN,Main Street,district,-89,1.7,0,westbound,to verify,,,,5,unreviewed
+W0b-MAIN,Main Street,district,-89,1.7,0,eastbound,to verify,,,,5,unreviewed
+W0b-MAIN,Main Street,district,-89,1.7,0,north footway,to verify,,,,5,unreviewed
+W0b-MAIN,Main Street,district,-89,1.7,0,south footway,to verify,,,,5,unreviewed
+W0b-CROSS,Cross lane,district,-95,1.7,0,northbound,to verify,,,,5,unreviewed
+W0b-CROSS,Cross lane,district,-95,1.7,0,southbound,to verify,,,,5,unreviewed
+W0b-CROSS,Cross lane,district,-95,1.7,0,street junction,to verify,,,,5,unreviewed
+W0b-ALLEY-N,North back alley,district,-95,1.7,-34,westbound,to verify,,,,5,unreviewed
+W0b-ALLEY-N,North back alley,district,-95,1.7,-34,eastbound,to verify,,,,5,unreviewed
+W0b-ALLEY-N,North back alley,district,-95,1.7,-34,blind corners,to verify,,,,5,unreviewed
+W0b-ALLEY-S,South back alley,district,-95,1.7,34,westbound,to verify,,,,5,unreviewed
+W0b-ALLEY-S,South back alley,district,-95,1.7,34,eastbound,to verify,,,,5,unreviewed
+W0b-ALLEY-S,South back alley,district,-95,1.7,34,blind corners,to verify,,,,5,unreviewed
+W0b-WALL,Town wall,district,-68,1.7,0,north runs,to verify,,,,5,unreviewed
+W0b-WALL,Town wall,district,-68,1.7,0,east runs,to verify,,,,5,unreviewed
+W0b-WALL,Town wall,district,-68,1.7,0,south runs,to verify,,,,5,unreviewed
+W0b-WALL,Town wall,district,-68,1.7,0,west runs,to verify,,,,5,unreviewed
+W0b-WALL,Town wall,district,-68,1.7,0,walkable connections,to verify,,,,5,unreviewed
