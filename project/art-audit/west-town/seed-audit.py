@@ -15,7 +15,7 @@ gate_roof_targets={
  8:{'roof plaza outlook':[-12.55,13.0,-12.35],'roof edge':[-12.43,13.0,-12.65]},
  9:{'roof plaza outlook':[-12.5,13.0,12.4],'roof edge':[-12.57,13.0,12.65]},
 }
-special_targets={6:roof_targets,7:{'stable arcade':[-25.2,1.7,-54.3]},**gate_roof_targets}
+special_targets={6:roof_targets,7:{'stable arcade':[-25.2,1.7,-54.3]},16:{'north upper exterior':[-75,1.79,-74.2]},31:{'south upper exterior':[-120.4,1.7,72.8]},**gate_roof_targets}
 park_targets={
  'outside garden west':[-96.2,1.7,81.6],
  'outside garden east':[-92.2,1.7,87.5],

@@ -209,3 +209,12 @@ footprints and retain original window positions and ground.
 Compare `?batch=west-housing-corners&corner-audit` against
 the W13 survey poses listed in residential-corners-proof.json.
 No new access, gameplay collision or native traversal is claimed.
+
+## Wave 15: wall runs and occluded residential faces
+
+Compare `?batch=west-curtain-walls` against `?batch=west-housing-corners`.
+Ten original wall and trim primitives receive fitted ashlar and
+coping. Gates, cut lines, collision and town extent remain unchanged.
+The six paired views include two partial upper views of lots 16/31
+from outside the curtain wall. The actual foreground hit was checked;
+their obscured lower faces are not graded or assumed reachable.

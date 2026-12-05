@@ -216,3 +216,12 @@ approach groups. The audit pairs re-use the exact old eyes and
 centerlines. These are shared street improvements, not a new
 neighbourhood or a fresh count of surveyed views. The same 84
 of 409 candidates remain graded below tier. No area passes 5.
+
+## Wave 15: four curtain-wall runs
+
+Move from flat perimeter slabs to weathered masonry across the
+north, south, west and east wall surfaces. Wood gate signs and
+layout are untouched. Lots 16 and 31 now have explicit partial
+external roofline evidence, not a lower-face grade. Four wall runs
+are graded. Ledger: 88 preliminary grades below 5/10 of 411 targets,
+no complete area passes.

@@ -1,3 +1,4 @@
+import {finishCurtains} from './curtain-walls.mjs';
 import {refitHousingCorners} from './residential-corners.mjs';
 import {landscapeParkLawns} from './park-lawns.mjs';
 import {dressStableCourt} from './stable-court.mjs';
@@ -46,7 +47,8 @@ const floorY=(x,z)=>{
 };
 const b0=new T.Box3().setFromObject(base,true);
 const opt=new URLSearchParams(location.search);
-const housing=opt.get('batch')==='west-housing-corners';
+const curtains=opt.get('batch')==='west-curtain-walls';
+const housing=curtains||opt.get('batch')==='west-housing-corners';
 const parkLawns=housing||opt.get('batch')==='west-park-lawns';
 const stableCourt=parkLawns||opt.get('batch')==='west-stable-court';
 const streetReturns=stableCourt||opt.get('batch')==='west-street-returns';
@@ -72,6 +74,7 @@ const streetReturnProof=streetReturns?dressStreetReturns({scene,base,lots:townLo
 const stableCourtProof=stableCourt?dressStableCourt({scene,base,lots:townLots}):null;
 const parkLawnsProof=parkLawns?landscapeParkLawns({scene,floorY}):null;
 const housingProof=housing?refitHousingCorners({scene,base,lots:townLots}):null;
+const curtainProof=curtains?finishCurtains({base}):null;
 const footprints=[],viewSeats=new Map();
 for(const [name,p] of Object.entries(poses)){
  const [x,y,z]=p.eye;
@@ -90,6 +93,17 @@ for(const [name,p] of Object.entries(poses)){
   footprints.push({name,eye:seat,target:p.aim,ground:roof.point.y,support:roof.object.name,stage:p.roofLot?'staged W9b gatehouse roof':'landed roof look'});
  }else if(p.surface==='air'){
   footprints.push({name,eye:p.eye,target:p.aim,ground:null,stage:'staged cable arrival'});
+ }else if(p.targetLot){
+  const ground=floorY(x,z);
+  if(ground===null)throw Error('No original exterior ground for '+name);
+  const seat=[x,ground+1.7,z],from=new T.Vector3(...seat);
+  const look=new T.Vector3(...p.aim).sub(from);
+  ray.set(from,look.clone().normalize());ray.far=look.length()+.2;
+  const hit=ray.intersectObjects(floor,false)[0];
+  let tag=null;
+  for(let o=hit?.object;o&&o!==base;o=o.parent){const m=o.name.match(/LOT[^0-9]*([0-9]+)/i);if(m){tag=Number(m[1]);break;}}
+  viewSeats.set(name,seat);
+  footprints.push({name,eye:seat,target:p.aim,ground,stage:'outer sightline; upper partial only',requestedLot:p.targetLot,visibleLot:tag,hit:hit?.object?.name??null,hitHeight:hit?.point?.y??null});
  }else footprints.push({name,eye:p.eye,target:p.aim,ground:floorY(x,z)});
 }
 const lotAudit=opt.has('lot-audit'), cornerAudit=opt.has('corner-audit'), survey=opt.has('lot-survey');
@@ -121,5 +135,5 @@ window.reviewAt=key=>{
  renderer.render(scene,camera);
  return {key,draws:renderer.info.render.calls,triangles:renderer.info.render.triangles};
 };
-window.reviewReceipt=()=>({bounds:[b0.min.toArray(),b0.max.toArray()],footprints,approaches:caseProof,frontages:frontageProof,civic:plazaProof,envelopes:envelopeProof,landscape:landscapeProof,gateLinks:gateLinkProof,wallFinish,roofline:rooflineProof,returns:streetReturnProof,stableCourt:stableCourtProof,parkLawns:parkLawnsProof,housingCorners:housingProof,source:'Exact tracked Range Gate predecessor'});
+window.reviewReceipt=()=>({bounds:[b0.min.toArray(),b0.max.toArray()],footprints,approaches:caseProof,frontages:frontageProof,civic:plazaProof,envelopes:envelopeProof,landscape:landscapeProof,gateLinks:gateLinkProof,wallFinish,roofline:rooflineProof,returns:streetReturnProof,stableCourt:stableCourtProof,parkLawns:parkLawnsProof,housingCorners:housingProof,curtainWalls:curtainProof,source:'Exact tracked Range Gate predecessor'});
 window.reviewAt('range-in');document.documentElement.dataset.ready='true';

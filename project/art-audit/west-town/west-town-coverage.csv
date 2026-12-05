@@ -134,6 +134,7 @@ W0b-LOT-16,house 16,house,-74.0,1.7,-53.25,north-east,to verify,,,,5,unreviewed
 W0b-LOT-16,house 16,house,-74.0,1.7,-53.25,south-east,to verify,,,,5,unreviewed
 W0b-LOT-16,house 16,house,-74.0,1.7,-53.25,south-west,to verify,,,,5,unreviewed
 W0b-LOT-16,house 16,house,-74.0,1.7,-53.25,north-west,to verify,,,,5,unreviewed
+W0b-LOT-16,house 16,house,-75,1.79,-74.2,north upper exterior,partial upper elevation only; lower face occluded,west-town-breadth/curtain-walls-proof.json:lot16-roofline-outside desktop,west-town-breadth/curtain-walls-proof.json:lot16-roofline-outside portrait,,5,unreviewed
 W0b-LOT-17,house 17,house,-62.0,1.7,-53.25,north,to verify,,,,5,unreviewed
 W0b-LOT-17,house 17,house,-62.0,1.7,-53.25,east,to verify,,,,5,unreviewed
 W0b-LOT-17,house 17,house,-62.0,1.7,-53.25,south,to verify,,,,5,unreviewed
@@ -254,6 +255,7 @@ W0b-LOT-31,house 31,house,-119.5,1.7,53.25,north-east,to verify,,,,5,unreviewed
 W0b-LOT-31,house 31,house,-119.5,1.7,53.25,south-east,to verify,,,,5,unreviewed
 W0b-LOT-31,house 31,house,-119.5,1.7,53.25,south-west,to verify,,,,5,unreviewed
 W0b-LOT-31,house 31,house,-119.5,1.7,53.25,north-west,to verify,,,,5,unreviewed
+W0b-LOT-31,house 31,house,-120.4,1.7,72.8,south upper exterior,partial upper elevation only; lower face occluded,west-town-breadth/curtain-walls-proof.json:lot31-roofline-outside desktop,west-town-breadth/curtain-walls-proof.json:lot31-roofline-outside portrait,,5,unreviewed
 W0b-LOT-32,house 32,house,-105.5,1.7,54.25,north,to verify,,,,5,unreviewed
 W0b-LOT-32,house 32,house,-105.5,1.7,54.25,east,to verify,,,,5,unreviewed
 W0b-LOT-32,house 32,house,-105.5,1.7,54.25,south,to verify,,,,5,unreviewed
@@ -403,8 +405,8 @@ W0b-ALLEY-N,North back alley,district,-95,1.7,-34,blind corners,to verify,,,,5,u
 W0b-ALLEY-S,South back alley,district,-95,1.7,34,westbound,sampled staged player-height view,west-town-breadth/envelope-proof.json:alley-s-reverse desktop,west-town-breadth/envelope-proof.json:alley-s-reverse portrait,4.0,5,"sampled, below tier"
 W0b-ALLEY-S,South back alley,district,-95,1.7,34,eastbound,sampled staged player-height view,west-town-breadth/frontage-proof.json:alley-s desktop,west-town-breadth/frontage-proof.json:alley-s portrait,4.0,5,"sampled, below tier"
 W0b-ALLEY-S,South back alley,district,-95,1.7,34,blind corners,to verify,,,,5,unreviewed
-W0b-WALL,Town wall,district,-68,1.7,0,north runs,to verify,,,,5,unreviewed
-W0b-WALL,Town wall,district,-68,1.7,0,east runs,to verify,,,,5,unreviewed
-W0b-WALL,Town wall,district,-68,1.7,0,south runs,to verify,,,,5,unreviewed
-W0b-WALL,Town wall,district,-68,1.7,0,west runs,to verify,,,,5,unreviewed
+W0b-WALL,Town wall,district,-68,1.7,0,north runs,staged exterior ground-supported view,west-town-breadth/curtain-walls-proof.json:wall-north-run desktop,west-town-breadth/curtain-walls-proof.json:wall-north-run portrait,4.5,5,"sampled, below tier"
+W0b-WALL,Town wall,district,-68,1.7,0,east runs,staged exterior ground-supported view,west-town-breadth/curtain-walls-proof.json:wall-east-run desktop,west-town-breadth/curtain-walls-proof.json:wall-east-run portrait,4.0,5,"sampled, below tier"
+W0b-WALL,Town wall,district,-68,1.7,0,south runs,staged exterior ground-supported view,west-town-breadth/curtain-walls-proof.json:wall-south-run desktop,west-town-breadth/curtain-walls-proof.json:wall-south-run portrait,4.5,5,"sampled, below tier"
+W0b-WALL,Town wall,district,-68,1.7,0,west runs,staged exterior ground-supported view,west-town-breadth/curtain-walls-proof.json:wall-west-run desktop,west-town-breadth/curtain-walls-proof.json:wall-west-run portrait,4.0,5,"sampled, below tier"
 W0b-WALL,Town wall,district,-68,1.7,0,walkable connections,to verify,,,,5,unreviewed

@@ -1,0 +1,255 @@
+{
+  "parentArt": "78cb92fc97b29dcb1e2ff028620b4fc70a296f7a",
+  "sourceGLBSHA256": "75a7b7de3b847d7913a930ad6b69fe8eaf83eefebe0f79ef8806677e110b0cb2",
+  "scope": "Four original wall runs treated only on their existing meshes; no new wall gaps, geometry or motion. Lots 16 and 31 have partial upper views from supported exterior ground. Lower faces remain ungraded and occluded. East exterior zone is not part of this donor.",
+  "curtainWalls": {
+    "originalMeshes": {
+      "north": [
+        "Town_north_wall",
+        "Town_north_wall001",
+        "Town_north_wall002"
+      ],
+      "west": [
+        "ZIP_|_West_curtain_wall",
+        "ZIP_|_West_curtain_wall001"
+      ],
+      "joined": [
+        "east_south_walls_and_three_gates"
+      ],
+      "coping": [
+        "Wall_coping",
+        "Wall_coping001",
+        "Wall_coping002",
+        "east_south_walls_and_three_gates_1"
+      ]
+    },
+    "visualOnly": true,
+    "addedMeshes": 0
+  },
+  "layouts": {
+    "desktop": {
+      "matched": [
+        {
+          "key": "wall-north-run",
+          "changedPixels": [
+            0,
+            231,
+            1280,
+            588
+          ],
+          "draws": 941,
+          "triangles": 491639
+        },
+        {
+          "key": "wall-south-run",
+          "changedPixels": [
+            85,
+            199,
+            1280,
+            602
+          ],
+          "draws": 2532,
+          "triangles": 1497481
+        },
+        {
+          "key": "wall-west-run",
+          "changedPixels": [
+            416,
+            1,
+            1280,
+            669
+          ],
+          "draws": 1484,
+          "triangles": 1243873
+        },
+        {
+          "key": "wall-east-run",
+          "changedPixels": [
+            0,
+            0,
+            1280,
+            740
+          ],
+          "draws": 2453,
+          "triangles": 1315864
+        },
+        {
+          "key": "lot16-roofline-outside",
+          "changedPixels": [
+            0,
+            388,
+            1280,
+            650
+          ],
+          "draws": 995,
+          "triangles": 529764
+        },
+        {
+          "key": "lot31-roofline-outside",
+          "changedPixels": [
+            126,
+            326,
+            1280,
+            654
+          ],
+          "draws": 2764,
+          "triangles": 1567888
+        }
+      ],
+      "partialExteriorEvidence": [
+        {
+          "name": "lot16-roofline-outside",
+          "eye": [
+            -75,
+            1.7900000035762786,
+            -74.2
+          ],
+          "target": [
+            -74.2,
+            7.3,
+            -55.8
+          ],
+          "ground": 0.09000000357627869,
+          "stage": "outer sightline; upper partial only",
+          "requestedLot": 16,
+          "visibleLot": 16,
+          "hit": "LOT_16_house_5",
+          "hitHeight": 6.4010320797825635
+        },
+        {
+          "name": "lot31-roofline-outside",
+          "eye": [
+            -120.4,
+            1.7,
+            72.8
+          ],
+          "target": [
+            -119,
+            6.7,
+            55.8
+          ],
+          "ground": 0,
+          "stage": "outer sightline; upper partial only",
+          "requestedLot": 31,
+          "visibleLot": 31,
+          "hit": "LOT_31_house",
+          "hitHeight": 5.876471037023208
+        }
+      ],
+      "groundSamples": 2871,
+      "groundMisses": 0
+    },
+    "portrait": {
+      "matched": [
+        {
+          "key": "wall-north-run",
+          "changedPixels": [
+            0,
+            256,
+            390,
+            594
+          ],
+          "draws": 640,
+          "triangles": 383622
+        },
+        {
+          "key": "wall-south-run",
+          "changedPixels": [
+            0,
+            242,
+            390,
+            599
+          ],
+          "draws": 1430,
+          "triangles": 1028492
+        },
+        {
+          "key": "wall-west-run",
+          "changedPixels": [
+            0,
+            204,
+            390,
+            578
+          ],
+          "draws": 655,
+          "triangles": 642388
+        },
+        {
+          "key": "wall-east-run",
+          "changedPixels": [
+            0,
+            106,
+            390,
+            760
+          ],
+          "draws": 1462,
+          "triangles": 562066
+        },
+        {
+          "key": "lot16-roofline-outside",
+          "changedPixels": [
+            0,
+            404,
+            390,
+            664
+          ],
+          "draws": 693,
+          "triangles": 419702
+        },
+        {
+          "key": "lot31-roofline-outside",
+          "changedPixels": [
+            0,
+            377,
+            390,
+            668
+          ],
+          "draws": 1007,
+          "triangles": 1098465
+        }
+      ],
+      "partialExteriorEvidence": [
+        {
+          "name": "lot16-roofline-outside",
+          "eye": [
+            -75,
+            1.7900000035762786,
+            -74.2
+          ],
+          "target": [
+            -74.2,
+            7.3,
+            -55.8
+          ],
+          "ground": 0.09000000357627869,
+          "stage": "outer sightline; upper partial only",
+          "requestedLot": 16,
+          "visibleLot": 16,
+          "hit": "LOT_16_house_5",
+          "hitHeight": 6.4010320797825635
+        },
+        {
+          "name": "lot31-roofline-outside",
+          "eye": [
+            -120.4,
+            1.7,
+            72.8
+          ],
+          "target": [
+            -119,
+            6.7,
+            55.8
+          ],
+          "ground": 0,
+          "stage": "outer sightline; upper partial only",
+          "requestedLot": 31,
+          "visibleLot": 31,
+          "hit": "LOT_31_house",
+          "hitHeight": 5.876471037023208
+        }
+      ],
+      "groundSamples": 2871,
+      "groundMisses": 0
+    }
+  }
+}

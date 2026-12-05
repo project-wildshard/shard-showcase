@@ -427,7 +427,8 @@
         "north-east",
         "south-east",
         "south-west",
-        "north-west"
+        "north-west",
+        "north upper exterior"
       ]
     },
     {
@@ -817,7 +818,8 @@
         "north-east",
         "south-east",
         "south-west",
-        "north-west"
+        "north-west",
+        "south upper exterior"
       ]
     },
     {
