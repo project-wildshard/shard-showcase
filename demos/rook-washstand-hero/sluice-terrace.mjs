@@ -1,5 +1,6 @@
 import * as T from 'three';
 import {plantingDirt,seatOakRootGeometry} from './oak-footing.mjs';
+import {fitTerraceWall} from './terrace-coursing.mjs';
 import {terraceLeaf} from './oak-leaf.mjs';
 import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js';
 
@@ -46,15 +47,15 @@ function cloth(x,y,z,w,d,nonce){
  const g=new T.BufferGeometry().setAttribute('position',new T.Float32BufferAttribute(p,3));
  g.setIndex(idx);g.computeVertexNormals();return g;
 }
-export function buildSluiceTerrace(refined=false,rooted=false){
+export function buildSluiceTerrace(refined=false,rooted=false,coursed=false){
  let leaves=0;
  const g=new T.Group();g.name='Sluice raised garden return';
  const bins=new Map();
- const add=(geo,type,k)=>{
+ const add=(geo,type,k,tint)=>{
   if(geo.index){const n=geo.toNonIndexed();geo.dispose();geo=n;}
   const p=geo.attributes.position;
   if(!geo.getAttribute('uv'))geo.setAttribute('uv',new T.Float32BufferAttribute(new Float32Array(p.count*2),2));
-  const c=new T.Color(palette[type][Math.floor(seed(k)*palette[type].length)]);
+  const c=new T.Color(tint??palette[type][Math.floor(seed(k)*palette[type].length)]);
   const rgb=new Float32Array(p.count*3);
   for(let i=0;i<p.count;i++){
    const slope=.93+.065*Math.sin(p.getX(i)*5.3+p.getY(i)*7.9+.23*k);
@@ -87,10 +88,10 @@ export function buildSluiceTerrace(refined=false,rooted=false){
  }
  // A low facing wall swings away from the road. It doesn't fill the road
  // axis or imply that collision/terrain in the original demo moved.
- wall([23.89,-4.08],[26.53,-3.66],.42,31);
- wall([26.53,-3.66],[30.12,-4.30],.67,71);
- wall([30.12,-4.30],[34.13,-6.01],.93,121);
- wall([34.13,-6.01],[35.18,-9.78],1.04,171);
+ const returns=[[23.89,-4.08],[26.53,-3.66],[30.12,-4.30],[34.13,-6.01],[35.18,-9.78]];
+ const heights=[.42,.67,.93,1.04];
+ const wallProof=coursed?fitTerraceWall(returns,heights,add):null;
+ if(!coursed) heights.forEach((h,i)=>wall(returns[i],returns[i+1],h,[31,71,121,171][i]));
  const bed=[
   [23.9,.47,-4.22],[26.53,.48,-3.82],[30.12,.73,-4.48],[34.15,.99,-6.19],[35.06,1.1,-9.78],
   [34.05,.88,-12.1],[25.06,.37,-9.18]
@@ -206,6 +207,7 @@ export function buildSluiceTerrace(refined=false,rooted=false){
  g.updateMatrixWorld(true);
  const bounds=new T.Box3().setFromObject(g,true);
  if(bounds.min.x<7.55 || bounds.max.z> -1.30)throw Error('Terrace overlaps original clearance envelope');
+ if(wallProof)g.userData.terraceWall=wallProof;
  if(refined)g.userData.oakLeaves=leaves;
  if(rooted)g.userData.oakFooting={exposedRoots:roots.length,stations:roots.reduce((n,r)=>n+r.stations.length,0),visualOnly:true};
  g.userData.terrace={bounds:[bounds.min.toArray(),bounds.max.toArray()],streetOnly:true,wallLegs:4,arcadeBays:3,espalier:true};

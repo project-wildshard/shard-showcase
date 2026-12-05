@@ -417,3 +417,15 @@ the roots. Leaves, trunks, retaining wall, planter limits, collision
 and walking route are unchanged. Omit the option for K35.
 Run `node demos/rook-washstand-hero/oak-footing-test.mjs` to verify the
 root skin, taper, buried tips and the untouched old ground geometry.
+
+### K37: coursed wall at the garden return
+
+On the K36 route add `&terraceWall=coursed`. The four-leg retaining
+wall now uses staggered courses of cut stone, recessed mortar and a
+shallower weathered coping. Faces, core, and coping turn at bisected
+corners. The rebuilt wall fits within the previous terrace envelope;
+planting, tree footing, drying arcade, route and collision did not move.
+Omit the option for the unchanged K36 version. Run
+`node demos/rook-washstand-hero/terrace-coursing-test.mjs` for the
+mesh and clearance checks. See `terrace-coursing-proof.json` for
+the desktop and phone-layout traversal comparisons.
