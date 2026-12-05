@@ -1,0 +1,4705 @@
+{
+  "baseArt": "d701999abc83625f2aa5c60a7d00da6a2befa4cf",
+  "scope": "Staged corner views and original ground rays. No geometry, traversal, public access or collision change.",
+  "rectangles": [
+    {
+      "id": "north-service-cut",
+      "bounds": [
+        -126.65,
+        -99.22,
+        -47.47,
+        -45.510000000000005
+      ]
+    },
+    {
+      "id": "north-movers-short-link",
+      "bounds": [
+        -90.6,
+        -80.25,
+        -47.445,
+        -45.51499999999999
+      ]
+    },
+    {
+      "id": "west-vacant-side-west",
+      "bounds": [
+        -123.905,
+        -120.935,
+        7.6,
+        19.24
+      ]
+    },
+    {
+      "id": "west-vacant-side-east",
+      "bounds": [
+        -103.07499999999999,
+        -100.125,
+        5.72,
+        18.75
+      ]
+    },
+    {
+      "id": "east-north-gatehouse-return",
+      "bounds": [
+        -20.05,
+        -16.73,
+        -18.83,
+        -6.58
+      ]
+    },
+    {
+      "id": "east-south-gatehouse-return",
+      "bounds": [
+        -20.05,
+        -16.73,
+        6.58,
+        18.83
+      ]
+    },
+    {
+      "id": "south-west-rear-cut",
+      "bounds": [
+        -126.72,
+        -114.3,
+        46.559999999999995,
+        47.46
+      ]
+    },
+    {
+      "id": "park-row-rear-cut",
+      "bounds": [
+        -111.96,
+        -99.2,
+        47.525,
+        49.455000000000005
+      ]
+    }
+  ],
+  "candidates": [
+    {
+      "key": "lot-01-north-east",
+      "lot": 1,
+      "face": "north-east",
+      "chosen": false,
+      "pose": null,
+      "fail": {
+        "insideLot": 25,
+        "noGround": 0,
+        "blockedLine": 0
+      }
+    },
+    {
+      "key": "lot-01-south-east",
+      "lot": 1,
+      "face": "south-east",
+      "chosen": true,
+      "pose": {
+        "eye": [
+          -50.2824855787278,
+          1.7900000035762786,
+          0.7175144212722016
+        ],
+        "aim": [
+          -56.73,
+          3.12,
+          -5.73
+        ],
+        "f": 64,
+        "support": 0.09000000357627869,
+        "reach": 9.5,
+        "offset": 0
+      },
+      "fail": {
+        "insideLot": 0,
+        "noGround": 0,
+        "blockedLine": 0
+      }
+    },
+    {
+      "key": "lot-01-south-west",
+      "lot": 1,
+      "face": "south-west",
+      "chosen": true,
+      "pose": {
+        "eye": [
+          -78.7175144212722,
+          1.7560000017285347,
+          0.7175144212722016
+        ],
+        "aim": [
+          -72.27,
+          3.12,
+          -5.73
+        ],
+        "f": 64,
+        "support": 0.0560000017285347,
+        "reach": 9.5,
+        "offset": 0
+      },
+      "fail": {
+        "insideLot": 0,
+        "noGround": 0,
+        "blockedLine": 0
+      }
+    },
+    {
+      "key": "lot-01-north-west",
+      "lot": 1,
+      "face": "north-west",
+      "chosen": true,
+      "pose": {
+        "eye": [
+          -76.24264068711929,
+          1.712000000104308,
+          -26.22253967444162
+        ],
+        "aim": [
+          -72.27,
+          3.12,
+          -20.27
+        ],
+        "f": 64,
+        "support": 0.012000000104308128,
+        "reach": 7.4,
+        "offset": 1.4000000000000001
+      },
+      "fail": {
+        "insideLot": 7,
+        "noGround": 0,
+        "blockedLine": 0
+      }
+    },
+    {
+      "key": "lot-02-north-east",
+      "lot": 2,
+      "face": "north-east",
+      "chosen": true,
+      "pose": {
+        "eye": [
+          -50.2824855787278,
+          1.7900000035762786,
+          -0.7175144212722016
+        ],
+        "aim": [
+          -56.73,
+          3.12,
+          5.73
+        ],
+        "f": 64,
+        "support": 0.09000000357627869,
+        "reach": 9.5,
+        "offset": 0
+      },
+      "fail": {
+        "insideLot": 0,
+        "noGround": 0,
+        "blockedLine": 0
+      }
+    },
+    {
+      "key": "lot-02-south-east",
+      "lot": 2,
+      "face": "south-east",
+      "chosen": true,
+      "pose": {
+        "eye": [
+          -56.87272077938642,
+          1.712000000104308,
+          23.69109739779378
+        ],
+        "aim": [
+          -56.73,
+          3.12,
+          20.27
+        ],
+        "f": 64,
+        "support": 0.012000000104308128,
+        "reach": 2.7,
+        "offset": 2.52
+      },
+      "fail": {
+        "insideLot": 24,
+        "noGround": 0,
+        "blockedLine": 0
+      }
+    },
+    {
+      "key": "lot-02-south-west",
+      "lot": 2,
+      "face": "south-west",
+      "chosen": true,
+      "pose": {
+        "eye": [
+          -78.7175144212722,
+          1.712000000104308,
+          26.717514421272202
+        ],
+        "aim": [
+          -72.27,
+          3.12,
+          20.27
+        ],
+        "f": 64,
+        "support": 0.012000000104308128,
+        "reach": 9.5,
+        "offset": 0
+      },
+      "fail": {
+        "insideLot": 0,
+        "noGround": 0,
+        "blockedLine": 0
+      }
+    },
+    {
+      "key": "lot-02-north-west",
+      "lot": 2,
+      "face": "north-west",
+      "chosen": true,
+      "pose": {
+        "eye": [
+          -78.7175144212722,
+          1.7560000017285347,
+          -0.7175144212722016
+        ],
+        "aim": [
+          -72.27,
+          3.12,
+          5.73
+        ],
+        "f": 64,
+        "support": 0.0560000017285347,
+        "reach": 9.5,
+        "offset": 0
+      },
+      "fail": {
+        "insideLot": 0,
+        "noGround": 0,
+        "blockedLine": 0
+      }
+    },
+    {
+      "key": "lot-03-north-east",
+      "lot": 3,
+      "face": "north-east",
+      "chosen": true,
+      "pose": {
+        "eye": [
+          -68.2824855787278,
+          1.712000000104308,
+          -24.717514421272202
+        ],
+        "aim": [
+          -74.73,
+          2.8699999999999997,
+          -18.27
+        ],
+        "f": 64,
+        "support": 0.012000000104308128,
+        "reach": 9.5,
+        "offset": 0
+      },
+      "fail": {
+        "insideLot": 0,
+        "noGround": 0,
+        "blockedLine": 0
+      }
+    },
+    {
+      "key": "lot-03-south-east",
+      "lot": 3,
+      "face": "south-east",
+      "chosen": true,
+      "pose": {
+        "eye": [
+          -68.2824855787278,
+          1.7560000017285347,
+          0.7175144212722016
+        ],
+        "aim": [
+          -74.73,
+          2.8699999999999997,
+          -5.73
+        ],
+        "f": 64,
+        "support": 0.0560000017285347,
+        "reach": 9.5,
+        "offset": 0
+      },
+      "fail": {
+        "insideLot": 0,
+        "noGround": 0,
+        "blockedLine": 0
+      }
+    },
+    {
+      "key": "lot-03-south-west",
+      "lot": 3,
+      "face": "south-west",
+      "chosen": true,
+      "pose": {
+        "eye": [
+          -95.7175144212722,
+          1.7560000017285347,
+          0.7175144212722016
+        ],
+        "aim": [
+          -89.27,
+          2.8699999999999997,
+          -5.73
+        ],
+        "f": 64,
+        "support": 0.0560000017285347,
+        "reach": 9.5,
+        "offset": 0
+      },
+      "fail": {
+        "insideLot": 0,
+        "noGround": 0,
+        "blockedLine": 0
+      }
+    },
+    {
+      "key": "lot-03-north-west",
+      "lot": 3,
+      "face": "north-west",
+      "chosen": true,
+      "pose": {
+        "eye": [
+          -95.7599408281434,
+          1.7700000002980234,
+          -21.705239533417508
+        ],
+        "aim": [
+          -89.27,
+          2.8699999999999997,
+          -18.27
+        ],
+        "f": 64,
+        "support": 0.07000000029802333,
+        "reach": 7.4,
+        "offset": -2.16
+      },
+      "fail": {
+        "insideLot": 0,
+        "noGround": 0,
+        "blockedLine": 8
+      }
+    },
+    {
+      "key": "lot-04-north-east",
+      "lot": 4,
+      "face": "north-east",
+      "chosen": true,
+      "pose": {
+        "eye": [
+          -68.2824855787278,
+          1.7560000017285347,
+          -0.7175144212722016
+        ],
+        "aim": [
+          -74.73,
+          2.8699999999999997,
+          5.73
+        ],
+        "f": 64,
+        "support": 0.0560000017285347,
+        "reach": 9.5,
+        "offset": 0
+      },
+      "fail": {
+        "insideLot": 0,
+        "noGround": 0,
+        "blockedLine": 0
+      }
+    },
+    {
+      "key": "lot-04-south-east",
+      "lot": 4,
+      "face": "south-east",
+      "chosen": true,
+      "pose": {
+        "eye": [
+          -68.2824855787278,
+          1.712000000104308,
+          24.717514421272202
+        ],
+        "aim": [
+          -74.73,
+          2.8699999999999997,
+          18.27
+        ],
+        "f": 64,
+        "support": 0.012000000104308128,
+        "reach": 9.5,
+        "offset": 0
+      },
+      "fail": {
+        "insideLot": 0,
+        "noGround": 0,
+        "blockedLine": 0
+      }
+    },
+    {
+      "key": "lot-04-south-west",
+      "lot": 4,
+      "face": "south-west",
+      "chosen": true,
+      "pose": {
+        "eye": [
+          -95.7175144212722,
+          1.770000000298023,
+          24.717514421272202
+        ],
+        "aim": [
+          -89.27,
+          2.8699999999999997,
+          18.27
+        ],
+        "f": 64,
+        "support": 0.07000000029802311,
+        "reach": 9.5,
+        "offset": 0
+      },
+      "fail": {
+        "insideLot": 0,
+        "noGround": 0,
+        "blockedLine": 0
+      }
+    },
+    {
+      "key": "lot-04-north-west",
+      "lot": 4,
+      "face": "north-west",
+      "chosen": true,
+      "pose": {
+        "eye": [
+          -95.7175144212722,
+          1.7560000017285347,
+          -0.7175144212722016
+        ],
+        "aim": [
+          -89.27,
+          2.8699999999999997,
+          5.73
+        ],
+        "f": 64,
+        "support": 0.0560000017285347,
+        "reach": 9.5,
+        "offset": 0
+      },
+      "fail": {
+        "insideLot": 0,
+        "noGround": 0,
+        "blockedLine": 0
+      }
+    },
+    {
+      "key": "lot-05-north-east",
+      "lot": 5,
+      "face": "north-east",
+      "chosen": true,
+      "pose": {
+        "eye": [
+          -97.2824855787278,
+          1.7560000017285347,
+          -0.7175144212722016
+        ],
+        "aim": [
+          -103.73,
+          2.8699999999999997,
+          5.73
+        ],
+        "f": 64,
+        "support": 0.0560000017285347,
+        "reach": 9.5,
+        "offset": 0
+      },
+      "fail": {
+        "insideLot": 0,
+        "noGround": 0,
+        "blockedLine": 0
+      }
+    },
+    {
+      "key": "lot-05-south-east",
+      "lot": 5,
+      "face": "south-east",
+      "chosen": true,
+      "pose": {
+        "eye": [
+          -100.56346104343338,
+          1.712000000104308,
+          18.381837661840734
+        ],
+        "aim": [
+          -103.73,
+          2.8699999999999997,
+          18.27
+        ],
+        "f": 64,
+        "support": 0.012000000104308128,
+        "reach": 2.7,
+        "offset": -2.16
+      },
+      "fail": {
+        "insideLot": 17,
+        "noGround": 0,
+        "blockedLine": 6
+      }
+    },
+    {
+      "key": "lot-05-south-west",
+      "lot": 5,
+      "face": "south-west",
+      "chosen": true,
+      "pose": {
+        "eye": [
+          -124.21435641587182,
+          1.712000000104308,
+          19.15965512114594
+        ],
+        "aim": [
+          -120.27,
+          2.8699999999999997,
+          18.27
+        ],
+        "f": 64,
+        "support": 0.012000000104308128,
+        "reach": 3.8,
+        "offset": 2.16
+      },
+      "fail": {
+        "insideLot": 17,
+        "noGround": 0,
+        "blockedLine": 2
+      }
+    },
+    {
+      "key": "lot-05-north-west",
+      "lot": 5,
+      "face": "north-west",
+      "chosen": true,
+      "pose": {
+        "eye": [
+          -126.7175144212722,
+          1.7560000017285347,
+          -0.7175144212722016
+        ],
+        "aim": [
+          -120.27,
+          2.8699999999999997,
+          5.73
+        ],
+        "f": 64,
+        "support": 0.0560000017285347,
+        "reach": 9.5,
+        "offset": 0
+      },
+      "fail": {
+        "insideLot": 0,
+        "noGround": 0,
+        "blockedLine": 0
+      }
+    },
+    {
+      "key": "lot-06-north-east",
+      "lot": 6,
+      "face": "north-east",
+      "chosen": true,
+      "pose": {
+        "eye": [
+          -99.2824855787278,
+          1.7700000002980232,
+          -32.7175144212722
+        ],
+        "aim": [
+          -105.73,
+          3.12,
+          -26.27
+        ],
+        "f": 64,
+        "support": 0.07000000029802322,
+        "reach": 9.5,
+        "offset": 0
+      },
+      "fail": {
+        "insideLot": 0,
+        "noGround": 0,
+        "blockedLine": 0
+      }
+    },
+    {
+      "key": "lot-06-south-east",
+      "lot": 6,
+      "face": "south-east",
+      "chosen": true,
+      "pose": {
+        "eye": [
+          -99.2824855787278,
+          1.7560000017285349,
+          -0.28248557872779845
+        ],
+        "aim": [
+          -105.73,
+          3.12,
+          -6.73
+        ],
+        "f": 64,
+        "support": 0.05600000172853481,
+        "reach": 9.5,
+        "offset": 0
+      },
+      "fail": {
+        "insideLot": 0,
+        "noGround": 0,
+        "blockedLine": 0
+      }
+    },
+    {
+      "key": "lot-06-south-west",
+      "lot": 6,
+      "face": "south-west",
+      "chosen": true,
+      "pose": {
+        "eye": [
+          -130.7175144212722,
+          1.7560000017285347,
+          -0.28248557872779845
+        ],
+        "aim": [
+          -124.27,
+          3.12,
+          -6.73
+        ],
+        "f": 64,
+        "support": 0.0560000017285347,
+        "reach": 9.5,
+        "offset": 0
+      },
+      "fail": {
+        "insideLot": 0,
+        "noGround": 0,
+        "blockedLine": 0
+      }
+    },
+    {
+      "key": "lot-06-north-west",
+      "lot": 6,
+      "face": "north-west",
+      "chosen": true,
+      "pose": {
+        "eye": [
+          -126.81428498912246,
+          1.7700000002980232,
+          -33.65089537243844
+        ],
+        "aim": [
+          -124.27,
+          3.12,
+          -26.27
+        ],
+        "f": 64,
+        "support": 0.07000000029802322,
+        "reach": 7.4,
+        "offset": 3.42
+      },
+      "fail": {
+        "insideLot": 0,
+        "noGround": 0,
+        "blockedLine": 9
+      }
+    },
+    {
+      "key": "lot-07-north-east",
+      "lot": 7,
+      "face": "north-east",
+      "chosen": true,
+      "pose": {
+        "eye": [
+          -9.363603896932107,
+          1.712000000104308,
+          -59.18198051533946
+        ],
+        "aim": [
+          -9.73,
+          2.8699999999999997,
+          -56.27
+        ],
+        "f": 64,
+        "support": 0.012000000104308128,
+        "reach": 2.7,
+        "offset": -1.8
+      },
+      "fail": {
+        "insideLot": 0,
+        "noGround": 0,
+        "blockedLine": 21
+      }
+    },
+    {
+      "key": "lot-07-south-east",
+      "lot": 7,
+      "face": "south-east",
+      "chosen": true,
+      "pose": {
+        "eye": [
+          -9.604020202535533,
+          1.712000000104308,
+          -33.021968260446705
+        ],
+        "aim": [
+          -9.73,
+          2.8699999999999997,
+          -37.73
+        ],
+        "f": 64,
+        "support": 0.012000000104308128,
+        "reach": 3.8,
+        "offset": 3.2399999999999998
+      },
+      "fail": {
+        "insideLot": 0,
+        "noGround": 0,
+        "blockedLine": 19
+      }
+    },
+    {
+      "key": "lot-07-south-west",
+      "lot": 7,
+      "face": "south-west",
+      "chosen": true,
+      "pose": {
+        "eye": [
+          -34.7175144212722,
+          1.7500000007450578,
+          -31.282485578727798
+        ],
+        "aim": [
+          -28.27,
+          2.8699999999999997,
+          -37.73
+        ],
+        "f": 64,
+        "support": 0.05000000074505795,
+        "reach": 9.5,
+        "offset": 0
+      },
+      "fail": {
+        "insideLot": 0,
+        "noGround": 0,
+        "blockedLine": 0
+      }
+    },
+    {
+      "key": "lot-07-north-west",
+      "lot": 7,
+      "face": "north-west",
+      "chosen": true,
+      "pose": {
+        "eye": [
+          -34.7175144212722,
+          1.7599999986588954,
+          -62.7175144212722
+        ],
+        "aim": [
+          -28.27,
+          2.8699999999999997,
+          -56.27
+        ],
+        "f": 64,
+        "support": 0.05999999865889549,
+        "reach": 9.5,
+        "offset": 0
+      },
+      "fail": {
+        "insideLot": 0,
+        "noGround": 0,
+        "blockedLine": 0
+      }
+    },
+    {
+      "key": "lot-08-north-east",
+      "lot": 8,
+      "face": "north-east",
+      "chosen": false,
+      "pose": null,
+      "fail": {
+        "insideLot": 1,
+        "noGround": 0,
+        "blockedLine": 24
+      }
+    },
+    {
+      "key": "lot-08-south-east",
+      "lot": 8,
+      "face": "south-east",
+      "chosen": false,
+      "pose": null,
+      "fail": {
+        "insideLot": 0,
+        "noGround": 0,
+        "blockedLine": 25
+      }
+    },
+    {
+      "key": "lot-08-south-west",
+      "lot": 8,
+      "face": "south-west",
+      "chosen": true,
+      "pose": {
+        "eye": [
+          -22.717514421272202,
+          1.7900000035762784,
+          -0.28248557872779845
+        ],
+        "aim": [
+          -16.27,
+          3.12,
+          -6.73
+        ],
+        "f": 64,
+        "support": 0.09000000357627858,
+        "reach": 9.5,
+        "offset": 0
+      },
+      "fail": {
+        "insideLot": 0,
+        "noGround": 0,
+        "blockedLine": 0
+      }
+    },
+    {
+      "key": "lot-08-north-west",
+      "lot": 8,
+      "face": "north-west",
+      "chosen": true,
+      "pose": {
+        "eye": [
+          -20.087077195258246,
+          1.7900000035762786,
+          -19.286934341759515
+        ],
+        "aim": [
+          -16.27,
+          3.12,
+          -18.27
+        ],
+        "f": 64,
+        "support": 0.09000000357627869,
+        "reach": 3.8,
+        "offset": -1.98
+      },
+      "fail": {
+        "insideLot": 18,
+        "noGround": 0,
+        "blockedLine": 0
+      }
+    },
+    {
+      "key": "lot-09-north-east",
+      "lot": 9,
+      "face": "north-east",
+      "chosen": false,
+      "pose": null,
+      "fail": {
+        "insideLot": 0,
+        "noGround": 0,
+        "blockedLine": 25
+      }
+    },
+    {
+      "key": "lot-09-south-east",
+      "lot": 9,
+      "face": "south-east",
+      "chosen": false,
+      "pose": null,
+      "fail": {
+        "insideLot": 0,
+        "noGround": 0,
+        "blockedLine": 25
+      }
+    },
+    {
+      "key": "lot-09-south-west",
+      "lot": 9,
+      "face": "south-west",
+      "chosen": true,
+      "pose": {
+        "eye": [
+          -20.087077195258246,
+          1.7900000035762786,
+          19.286934341759515
+        ],
+        "aim": [
+          -16.27,
+          3.12,
+          18.27
+        ],
+        "f": 64,
+        "support": 0.09000000357627869,
+        "reach": 3.8,
+        "offset": 1.98
+      },
+      "fail": {
+        "insideLot": 19,
+        "noGround": 0,
+        "blockedLine": 0
+      }
+    },
+    {
+      "key": "lot-09-north-west",
+      "lot": 9,
+      "face": "north-west",
+      "chosen": true,
+      "pose": {
+        "eye": [
+          -22.717514421272202,
+          1.7900000035762784,
+          0.28248557872779845
+        ],
+        "aim": [
+          -16.27,
+          3.12,
+          6.73
+        ],
+        "f": 64,
+        "support": 0.09000000357627858,
+        "reach": 9.5,
+        "offset": 0
+      },
+      "fail": {
+        "insideLot": 0,
+        "noGround": 0,
+        "blockedLine": 0
+      }
+    },
+    {
+      "key": "lot-10-north-east",
+      "lot": 10,
+      "face": "north-east",
+      "chosen": false,
+      "pose": null,
+      "fail": {
+        "insideLot": 0,
+        "noGround": 0,
+        "blockedLine": 25
+      }
+    },
+    {
+      "key": "lot-10-south-east",
+      "lot": 10,
+      "face": "south-east",
+      "chosen": false,
+      "pose": null,
+      "fail": {
+        "insideLot": 23,
+        "noGround": 0,
+        "blockedLine": 2
+      }
+    },
+    {
+      "key": "lot-10-south-west",
+      "lot": 10,
+      "face": "south-west",
+      "chosen": false,
+      "pose": null,
+      "fail": {
+        "insideLot": 0,
+        "noGround": 0,
+        "blockedLine": 25
+      }
+    },
+    {
+      "key": "lot-10-north-west",
+      "lot": 10,
+      "face": "north-west",
+      "chosen": false,
+      "pose": null,
+      "fail": {
+        "insideLot": 0,
+        "noGround": 0,
+        "blockedLine": 25
+      }
+    },
+    {
+      "key": "lot-11-north-east",
+      "lot": 11,
+      "face": "north-east",
+      "chosen": false,
+      "pose": null,
+      "fail": {
+        "insideLot": 1,
+        "noGround": 0,
+        "blockedLine": 24
+      }
+    },
+    {
+      "key": "lot-11-south-east",
+      "lot": 11,
+      "face": "south-east",
+      "chosen": true,
+      "pose": {
+        "eye": [
+          -101.84928319443496,
+          1.712000000104308,
+          -46.276705268547275
+        ],
+        "aim": [
+          -105.73,
+          3.12,
+          -47.23
+        ],
+        "f": 64,
+        "support": 0.012000000104308128,
+        "reach": 3.8,
+        "offset": -2.07
+      },
+      "fail": {
+        "insideLot": 16,
+        "noGround": 0,
+        "blockedLine": 2
+      }
+    },
+    {
+      "key": "lot-11-south-west",
+      "lot": 11,
+      "face": "south-west",
+      "chosen": true,
+      "pose": {
+        "eye": [
+          -122.15071680556504,
+          1.712000000104308,
+          -46.276705268547275
+        ],
+        "aim": [
+          -118.27,
+          3.12,
+          -47.23
+        ],
+        "f": 64,
+        "support": 0.012000000104308128,
+        "reach": 3.8,
+        "offset": 2.07
+      },
+      "fail": {
+        "insideLot": 19,
+        "noGround": 0,
+        "blockedLine": 0
+      }
+    },
+    {
+      "key": "lot-11-north-west",
+      "lot": 11,
+      "face": "north-west",
+      "chosen": false,
+      "pose": null,
+      "fail": {
+        "insideLot": 1,
+        "noGround": 0,
+        "blockedLine": 24
+      }
+    },
+    {
+      "key": "lot-12-north-east",
+      "lot": 12,
+      "face": "north-east",
+      "chosen": true,
+      "pose": {
+        "eye": [
+          -92.2824855787278,
+          1.7900000035762786,
+          -65.7175144212722
+        ],
+        "aim": [
+          -98.73,
+          3.12,
+          -59.27
+        ],
+        "f": 64,
+        "support": 0.09000000357627869,
+        "reach": 9.5,
+        "offset": 0
+      },
+      "fail": {
+        "insideLot": 0,
+        "noGround": 0,
+        "blockedLine": 0
+      }
+    },
+    {
+      "key": "lot-12-south-east",
+      "lot": 12,
+      "face": "south-east",
+      "chosen": true,
+      "pose": {
+        "eye": [
+          -92.2824855787278,
+          1.7700000002980232,
+          -41.7824855787278
+        ],
+        "aim": [
+          -98.73,
+          3.12,
+          -48.23
+        ],
+        "f": 64,
+        "support": 0.07000000029802322,
+        "reach": 9.5,
+        "offset": 0
+      },
+      "fail": {
+        "insideLot": 0,
+        "noGround": 0,
+        "blockedLine": 0
+      }
+    },
+    {
+      "key": "lot-12-south-west",
+      "lot": 12,
+      "face": "south-west",
+      "chosen": false,
+      "pose": null,
+      "fail": {
+        "insideLot": 23,
+        "noGround": 0,
+        "blockedLine": 2
+      }
+    },
+    {
+      "key": "lot-12-north-west",
+      "lot": 12,
+      "face": "north-west",
+      "chosen": false,
+      "pose": null,
+      "fail": {
+        "insideLot": 0,
+        "noGround": 0,
+        "blockedLine": 25
+      }
+    },
+    {
+      "key": "lot-13-north-east",
+      "lot": 13,
+      "face": "north-east",
+      "chosen": false,
+      "pose": null,
+      "fail": {
+        "insideLot": 22,
+        "noGround": 0,
+        "blockedLine": 3
+      }
+    },
+    {
+      "key": "lot-13-south-east",
+      "lot": 13,
+      "face": "south-east",
+      "chosen": true,
+      "pose": {
+        "eye": [
+          -106.4916381745568,
+          1.712000000104308,
+          -28.0733329828988
+        ],
+        "aim": [
+          -111.73,
+          3.0749999999999997,
+          -35.73
+        ],
+        "f": 64,
+        "support": 0.012000000104308128,
+        "reach": 9.5,
+        "offset": 1.71
+      },
+      "fail": {
+        "insideLot": 0,
+        "noGround": 0,
+        "blockedLine": 4
+      }
+    },
+    {
+      "key": "lot-13-south-west",
+      "lot": 13,
+      "face": "south-west",
+      "chosen": false,
+      "pose": null,
+      "fail": {
+        "insideLot": 0,
+        "noGround": 0,
+        "blockedLine": 25
+      }
+    },
+    {
+      "key": "lot-13-north-west",
+      "lot": 13,
+      "face": "north-west",
+      "chosen": false,
+      "pose": null,
+      "fail": {
+        "insideLot": 0,
+        "noGround": 0,
+        "blockedLine": 25
+      }
+    },
+    {
+      "key": "lot-14-north-east",
+      "lot": 14,
+      "face": "north-east",
+      "chosen": true,
+      "pose": {
+        "eye": [
+          -92.2824855787278,
+          1.7700000002980232,
+          -52.2175144212722
+        ],
+        "aim": [
+          -98.73,
+          3.12,
+          -45.77
+        ],
+        "f": 64,
+        "support": 0.07000000029802322,
+        "reach": 9.5,
+        "offset": 0
+      },
+      "fail": {
+        "insideLot": 0,
+        "noGround": 0,
+        "blockedLine": 0
+      }
+    },
+    {
+      "key": "lot-14-south-east",
+      "lot": 14,
+      "face": "south-east",
+      "chosen": true,
+      "pose": {
+        "eye": [
+          -92.2824855787278,
+          1.7700000002980232,
+          -29.282485578727798
+        ],
+        "aim": [
+          -98.73,
+          3.12,
+          -35.73
+        ],
+        "f": 64,
+        "support": 0.07000000029802322,
+        "reach": 9.5,
+        "offset": 0
+      },
+      "fail": {
+        "insideLot": 0,
+        "noGround": 0,
+        "blockedLine": 0
+      }
+    },
+    {
+      "key": "lot-14-south-west",
+      "lot": 14,
+      "face": "south-west",
+      "chosen": true,
+      "pose": {
+        "eye": [
+          -117.5083618254432,
+          1.712000000104308,
+          -28.0733329828988
+        ],
+        "aim": [
+          -112.27,
+          3.12,
+          -35.73
+        ],
+        "f": 64,
+        "support": 0.012000000104308128,
+        "reach": 9.5,
+        "offset": -1.71
+      },
+      "fail": {
+        "insideLot": 0,
+        "noGround": 0,
+        "blockedLine": 3
+      }
+    },
+    {
+      "key": "lot-14-north-west",
+      "lot": 14,
+      "face": "north-west",
+      "chosen": false,
+      "pose": null,
+      "fail": {
+        "insideLot": 22,
+        "noGround": 0,
+        "blockedLine": 3
+      }
+    },
+    {
+      "key": "lot-15-north-east",
+      "lot": 15,
+      "face": "north-east",
+      "chosen": false,
+      "pose": null,
+      "fail": {
+        "insideLot": 1,
+        "noGround": 0,
+        "blockedLine": 24
+      }
+    },
+    {
+      "key": "lot-15-south-east",
+      "lot": 15,
+      "face": "south-east",
+      "chosen": false,
+      "pose": null,
+      "fail": {
+        "insideLot": 25,
+        "noGround": 0,
+        "blockedLine": 0
+      }
+    },
+    {
+      "key": "lot-15-south-west",
+      "lot": 15,
+      "face": "south-west",
+      "chosen": true,
+      "pose": {
+        "eye": [
+          -97.7175144212722,
+          1.7700000002980232,
+          -40.7824855787278
+        ],
+        "aim": [
+          -91.27,
+          3.12,
+          -47.23
+        ],
+        "f": 64,
+        "support": 0.07000000029802322,
+        "reach": 9.5,
+        "offset": 0
+      },
+      "fail": {
+        "insideLot": 0,
+        "noGround": 0,
+        "blockedLine": 0
+      }
+    },
+    {
+      "key": "lot-15-north-west",
+      "lot": 15,
+      "face": "north-west",
+      "chosen": true,
+      "pose": {
+        "eye": [
+          -97.7175144212722,
+          1.7900000035762786,
+          -65.7175144212722
+        ],
+        "aim": [
+          -91.27,
+          3.12,
+          -59.27
+        ],
+        "f": 64,
+        "support": 0.09000000357627869,
+        "reach": 9.5,
+        "offset": 0
+      },
+      "fail": {
+        "insideLot": 0,
+        "noGround": 0,
+        "blockedLine": 0
+      }
+    },
+    {
+      "key": "lot-16-north-east",
+      "lot": 16,
+      "face": "north-east",
+      "chosen": false,
+      "pose": null,
+      "fail": {
+        "insideLot": 1,
+        "noGround": 0,
+        "blockedLine": 24
+      }
+    },
+    {
+      "key": "lot-16-south-east",
+      "lot": 16,
+      "face": "south-east",
+      "chosen": false,
+      "pose": null,
+      "fail": {
+        "insideLot": 25,
+        "noGround": 0,
+        "blockedLine": 0
+      }
+    },
+    {
+      "key": "lot-16-south-west",
+      "lot": 16,
+      "face": "south-west",
+      "chosen": false,
+      "pose": null,
+      "fail": {
+        "insideLot": 23,
+        "noGround": 0,
+        "blockedLine": 2
+      }
+    },
+    {
+      "key": "lot-16-north-west",
+      "lot": 16,
+      "face": "north-west",
+      "chosen": false,
+      "pose": null,
+      "fail": {
+        "insideLot": 1,
+        "noGround": 0,
+        "blockedLine": 24
+      }
+    },
+    {
+      "key": "lot-17-north-east",
+      "lot": 17,
+      "face": "north-east",
+      "chosen": true,
+      "pose": {
+        "eye": [
+          -52.62710065374017,
+          1.712000000104308,
+          -59.44547727214753
+        ],
+        "aim": [
+          -55.73,
+          3.12,
+          -59.27
+        ],
+        "f": 64,
+        "support": 0.012000000104308128,
+        "reach": 2.7,
+        "offset": 2.07
+      },
+      "fail": {
+        "insideLot": 0,
+        "noGround": 1,
+        "blockedLine": 23
+      }
+    },
+    {
+      "key": "lot-17-south-east",
+      "lot": 17,
+      "face": "south-east",
+      "chosen": false,
+      "pose": null,
+      "fail": {
+        "insideLot": 25,
+        "noGround": 0,
+        "blockedLine": 0
+      }
+    },
+    {
+      "key": "lot-17-south-west",
+      "lot": 17,
+      "face": "south-west",
+      "chosen": false,
+      "pose": null,
+      "fail": {
+        "insideLot": 25,
+        "noGround": 0,
+        "blockedLine": 0
+      }
+    },
+    {
+      "key": "lot-17-north-west",
+      "lot": 17,
+      "face": "north-west",
+      "chosen": false,
+      "pose": null,
+      "fail": {
+        "insideLot": 1,
+        "noGround": 0,
+        "blockedLine": 24
+      }
+    },
+    {
+      "key": "lot-18-north-east",
+      "lot": 18,
+      "face": "north-east",
+      "chosen": false,
+      "pose": null,
+      "fail": {
+        "insideLot": 0,
+        "noGround": 0,
+        "blockedLine": 25
+      }
+    },
+    {
+      "key": "lot-18-south-east",
+      "lot": 18,
+      "face": "south-east",
+      "chosen": true,
+      "pose": {
+        "eye": [
+          -35.2824855787278,
+          1.7500000007450578,
+          -41.7824855787278
+        ],
+        "aim": [
+          -41.73,
+          3.12,
+          -48.23
+        ],
+        "f": 64,
+        "support": 0.05000000074505795,
+        "reach": 9.5,
+        "offset": 0
+      },
+      "fail": {
+        "insideLot": 0,
+        "noGround": 0,
+        "blockedLine": 0
+      }
+    },
+    {
+      "key": "lot-18-south-west",
+      "lot": 18,
+      "face": "south-west",
+      "chosen": false,
+      "pose": null,
+      "fail": {
+        "insideLot": 25,
+        "noGround": 0,
+        "blockedLine": 0
+      }
+    },
+    {
+      "key": "lot-18-north-west",
+      "lot": 18,
+      "face": "north-west",
+      "chosen": false,
+      "pose": null,
+      "fail": {
+        "insideLot": 0,
+        "noGround": 0,
+        "blockedLine": 25
+      }
+    },
+    {
+      "key": "lot-19-north-east",
+      "lot": 19,
+      "face": "north-east",
+      "chosen": false,
+      "pose": null,
+      "fail": {
+        "insideLot": 25,
+        "noGround": 0,
+        "blockedLine": 0
+      }
+    },
+    {
+      "key": "lot-19-south-east",
+      "lot": 19,
+      "face": "south-east",
+      "chosen": true,
+      "pose": {
+        "eye": [
+          -74.4916381745568,
+          1.712000000104308,
+          -28.0733329828988
+        ],
+        "aim": [
+          -79.73,
+          3.0749999999999997,
+          -35.73
+        ],
+        "f": 64,
+        "support": 0.012000000104308128,
+        "reach": 9.5,
+        "offset": 1.71
+      },
+      "fail": {
+        "insideLot": 0,
+        "noGround": 0,
+        "blockedLine": 4
+      }
+    },
+    {
+      "key": "lot-19-south-west",
+      "lot": 19,
+      "face": "south-west",
+      "chosen": true,
+      "pose": {
+        "eye": [
+          -97.7175144212722,
+          1.7700000002980232,
+          -29.282485578727798
+        ],
+        "aim": [
+          -91.27,
+          3.0749999999999997,
+          -35.73
+        ],
+        "f": 64,
+        "support": 0.07000000029802322,
+        "reach": 9.5,
+        "offset": 0
+      },
+      "fail": {
+        "insideLot": 0,
+        "noGround": 0,
+        "blockedLine": 0
+      }
+    },
+    {
+      "key": "lot-19-north-west",
+      "lot": 19,
+      "face": "north-west",
+      "chosen": true,
+      "pose": {
+        "eye": [
+          -97.7175144212722,
+          1.7700000002980232,
+          -52.2175144212722
+        ],
+        "aim": [
+          -91.27,
+          3.0749999999999997,
+          -45.77
+        ],
+        "f": 64,
+        "support": 0.07000000029802322,
+        "reach": 9.5,
+        "offset": 0
+      },
+      "fail": {
+        "insideLot": 0,
+        "noGround": 0,
+        "blockedLine": 0
+      }
+    },
+    {
+      "key": "lot-20-north-east",
+      "lot": 20,
+      "face": "north-east",
+      "chosen": false,
+      "pose": null,
+      "fail": {
+        "insideLot": 25,
+        "noGround": 0,
+        "blockedLine": 0
+      }
+    },
+    {
+      "key": "lot-20-south-east",
+      "lot": 20,
+      "face": "south-east",
+      "chosen": true,
+      "pose": {
+        "eye": [
+          -63.09081169079632,
+          1.7700000002980232,
+          -34.09081169079632
+        ],
+        "aim": [
+          -64.73,
+          3.12,
+          -35.73
+        ],
+        "f": 64,
+        "support": 0.07000000029802322,
+        "reach": 2.7,
+        "offset": 0
+      },
+      "fail": {
+        "insideLot": 15,
+        "noGround": 0,
+        "blockedLine": 5
+      }
+    },
+    {
+      "key": "lot-20-south-west",
+      "lot": 20,
+      "face": "south-west",
+      "chosen": true,
+      "pose": {
+        "eye": [
+          -81.90918830920369,
+          1.7700000002980234,
+          -34.09081169079632
+        ],
+        "aim": [
+          -80.27,
+          3.12,
+          -35.73
+        ],
+        "f": 64,
+        "support": 0.07000000029802333,
+        "reach": 2.7,
+        "offset": 0
+      },
+      "fail": {
+        "insideLot": 15,
+        "noGround": 0,
+        "blockedLine": 5
+      }
+    },
+    {
+      "key": "lot-20-north-west",
+      "lot": 20,
+      "face": "north-west",
+      "chosen": false,
+      "pose": null,
+      "fail": {
+        "insideLot": 25,
+        "noGround": 0,
+        "blockedLine": 0
+      }
+    },
+    {
+      "key": "lot-21-north-east",
+      "lot": 21,
+      "face": "north-east",
+      "chosen": true,
+      "pose": {
+        "eye": [
+          -52.57462374053014,
+          1.712000000104308,
+          -52.852798333582165
+        ],
+        "aim": [
+          -54.73,
+          3.12,
+          -47.77
+        ],
+        "f": 64,
+        "support": 0.012000000104308128,
+        "reach": 5.5,
+        "offset": -2.07
+      },
+      "fail": {
+        "insideLot": 13,
+        "noGround": 0,
+        "blockedLine": 0
+      }
+    },
+    {
+      "key": "lot-21-south-east",
+      "lot": 21,
+      "face": "south-east",
+      "chosen": true,
+      "pose": {
+        "eye": [
+          -53.09081169079632,
+          1.7700000002980234,
+          -34.09081169079632
+        ],
+        "aim": [
+          -54.73,
+          3.12,
+          -35.73
+        ],
+        "f": 64,
+        "support": 0.07000000029802333,
+        "reach": 2.7,
+        "offset": 0
+      },
+      "fail": {
+        "insideLot": 15,
+        "noGround": 0,
+        "blockedLine": 5
+      }
+    },
+    {
+      "key": "lot-21-south-west",
+      "lot": 21,
+      "face": "south-west",
+      "chosen": true,
+      "pose": {
+        "eye": [
+          -70.25380338421604,
+          1.712000000104308,
+          -27.818774541671644
+        ],
+        "aim": [
+          -65.27,
+          3.12,
+          -35.73
+        ],
+        "f": 64,
+        "support": 0.012000000104308128,
+        "reach": 9.5,
+        "offset": -2.07
+      },
+      "fail": {
+        "insideLot": 0,
+        "noGround": 0,
+        "blockedLine": 3
+      }
+    },
+    {
+      "key": "lot-21-north-west",
+      "lot": 21,
+      "face": "north-west",
+      "chosen": false,
+      "pose": null,
+      "fail": {
+        "insideLot": 25,
+        "noGround": 0,
+        "blockedLine": 0
+      }
+    },
+    {
+      "key": "lot-22-north-east",
+      "lot": 22,
+      "face": "north-east",
+      "chosen": true,
+      "pose": {
+        "eye": [
+          -35.2824855787278,
+          1.7500000007450582,
+          -54.2175144212722
+        ],
+        "aim": [
+          -41.73,
+          3.12,
+          -47.77
+        ],
+        "f": 64,
+        "support": 0.05000000074505817,
+        "reach": 9.5,
+        "offset": 0
+      },
+      "fail": {
+        "insideLot": 0,
+        "noGround": 0,
+        "blockedLine": 0
+      }
+    },
+    {
+      "key": "lot-22-south-east",
+      "lot": 22,
+      "face": "south-east",
+      "chosen": true,
+      "pose": {
+        "eye": [
+          -35.2824855787278,
+          1.7500000007450578,
+          -29.282485578727798
+        ],
+        "aim": [
+          -41.73,
+          3.12,
+          -35.73
+        ],
+        "f": 64,
+        "support": 0.05000000074505795,
+        "reach": 9.5,
+        "offset": 0
+      },
+      "fail": {
+        "insideLot": 0,
+        "noGround": 0,
+        "blockedLine": 0
+      }
+    },
+    {
+      "key": "lot-22-south-west",
+      "lot": 22,
+      "face": "south-west",
+      "chosen": true,
+      "pose": {
+        "eye": [
+          -56.90918830920368,
+          1.7700000002980234,
+          -34.09081169079632
+        ],
+        "aim": [
+          -55.27,
+          3.12,
+          -35.73
+        ],
+        "f": 64,
+        "support": 0.07000000029802333,
+        "reach": 2.7,
+        "offset": 0
+      },
+      "fail": {
+        "insideLot": 15,
+        "noGround": 0,
+        "blockedLine": 5
+      }
+    },
+    {
+      "key": "lot-22-north-west",
+      "lot": 22,
+      "face": "north-west",
+      "chosen": true,
+      "pose": {
+        "eye": [
+          -55.44547727214753,
+          1.712000000104308,
+          -50.87289934625983
+        ],
+        "aim": [
+          -55.27,
+          3.12,
+          -47.77
+        ],
+        "f": 64,
+        "support": 0.012000000104308128,
+        "reach": 2.7,
+        "offset": 2.07
+      },
+      "fail": {
+        "insideLot": 24,
+        "noGround": 0,
+        "blockedLine": 0
+      }
+    },
+    {
+      "key": "lot-23-north-east",
+      "lot": 23,
+      "face": "north-east",
+      "chosen": true,
+      "pose": {
+        "eye": [
+          -72.19167388793147,
+          1.770000000298023,
+          -34.9698484809835
+        ],
+        "aim": [
+          -76.73,
+          3.12,
+          -32.27
+        ],
+        "f": 64,
+        "support": 0.07000000029802311,
+        "reach": 5.5,
+        "offset": 1.3
+      },
+      "fail": {
+        "insideLot": 12,
+        "noGround": 0,
+        "blockedLine": 0
+      }
+    },
+    {
+      "key": "lot-23-south-east",
+      "lot": 23,
+      "face": "south-east",
+      "chosen": true,
+      "pose": {
+        "eye": [
+          -73.3937554159486,
+          1.712000000104308,
+          -17.23223304703363
+        ],
+        "aim": [
+          -76.73,
+          3.12,
+          -18.73
+        ],
+        "f": 64,
+        "support": 0.012000000104308128,
+        "reach": 3.8,
+        "offset": -1.3
+      },
+      "fail": {
+        "insideLot": 11,
+        "noGround": 0,
+        "blockedLine": 5
+      }
+    },
+    {
+      "key": "lot-23-south-west",
+      "lot": 23,
+      "face": "south-west",
+      "chosen": true,
+      "pose": {
+        "eye": [
+          -97.7175144212722,
+          1.7700000002980232,
+          -12.282485578727798
+        ],
+        "aim": [
+          -91.27,
+          3.12,
+          -18.73
+        ],
+        "f": 64,
+        "support": 0.07000000029802322,
+        "reach": 9.5,
+        "offset": 0
+      },
+      "fail": {
+        "insideLot": 0,
+        "noGround": 0,
+        "blockedLine": 0
+      }
+    },
+    {
+      "key": "lot-23-north-west",
+      "lot": 23,
+      "face": "north-west",
+      "chosen": true,
+      "pose": {
+        "eye": [
+          -97.7175144212722,
+          1.7700000002980232,
+          -38.7175144212722
+        ],
+        "aim": [
+          -91.27,
+          3.12,
+          -32.27
+        ],
+        "f": 64,
+        "support": 0.07000000029802322,
+        "reach": 9.5,
+        "offset": 0
+      },
+      "fail": {
+        "insideLot": 0,
+        "noGround": 0,
+        "blockedLine": 0
+      }
+    },
+    {
+      "key": "lot-24-north-east",
+      "lot": 24,
+      "face": "north-east",
+      "chosen": true,
+      "pose": {
+        "eye": [
+          -54.09081169079632,
+          1.7700000002980232,
+          -35.46482322781408
+        ],
+        "aim": [
+          -55.73,
+          3.12,
+          -32.27
+        ],
+        "f": 64,
+        "support": 0.07000000029802322,
+        "reach": 3.8,
+        "offset": -1.1
+      },
+      "fail": {
+        "insideLot": 13,
+        "noGround": 0,
+        "blockedLine": 3
+      }
+    },
+    {
+      "key": "lot-24-south-east",
+      "lot": 24,
+      "face": "south-east",
+      "chosen": true,
+      "pose": {
+        "eye": [
+          -55.490883117545685,
+          1.7900000035762789,
+          -17.69074026404696
+        ],
+        "aim": [
+          -55.73,
+          3.12,
+          -20.73
+        ],
+        "f": 64,
+        "support": 0.0900000035762788,
+        "reach": 2.7,
+        "offset": 1.98
+      },
+      "fail": {
+        "insideLot": 3,
+        "noGround": 0,
+        "blockedLine": 21
+      }
+    },
+    {
+      "key": "lot-24-south-west",
+      "lot": 24,
+      "face": "south-west",
+      "chosen": false,
+      "pose": null,
+      "fail": {
+        "insideLot": 24,
+        "noGround": 0,
+        "blockedLine": 1
+      }
+    },
+    {
+      "key": "lot-24-north-west",
+      "lot": 24,
+      "face": "north-west",
+      "chosen": true,
+      "pose": {
+        "eye": [
+          -69.66690475583121,
+          1.7700000002980232,
+          -35.11126983722081
+        ],
+        "aim": [
+          -65.27,
+          3.12,
+          -32.27
+        ],
+        "f": 64,
+        "support": 0.07000000029802322,
+        "reach": 5.5,
+        "offset": -1.1
+      },
+      "fail": {
+        "insideLot": 11,
+        "noGround": 0,
+        "blockedLine": 0
+      }
+    },
+    {
+      "key": "lot-25-north-east",
+      "lot": 25,
+      "face": "north-east",
+      "chosen": true,
+      "pose": {
+        "eye": [
+          -35.2824855787278,
+          1.7500000007450578,
+          -38.7175144212722
+        ],
+        "aim": [
+          -41.73,
+          3.12,
+          -32.27
+        ],
+        "f": 64,
+        "support": 0.05000000074505795,
+        "reach": 9.5,
+        "offset": 0
+      },
+      "fail": {
+        "insideLot": 0,
+        "noGround": 0,
+        "blockedLine": 0
+      }
+    },
+    {
+      "key": "lot-25-south-east",
+      "lot": 25,
+      "face": "south-east",
+      "chosen": true,
+      "pose": {
+        "eye": [
+          -36.13101371615166,
+          1.7900000035762786,
+          -12.433957441303942
+        ],
+        "aim": [
+          -41.73,
+          3.12,
+          -19.73
+        ],
+        "f": 64,
+        "support": 0.09000000357627869,
+        "reach": 9.5,
+        "offset": 1.2000000000000002
+      },
+      "fail": {
+        "insideLot": 0,
+        "noGround": 0,
+        "blockedLine": 2
+      }
+    },
+    {
+      "key": "lot-25-south-west",
+      "lot": 25,
+      "face": "south-west",
+      "chosen": true,
+      "pose": {
+        "eye": [
+          -56.381837661840734,
+          1.712000000104308,
+          -16.563461043433378
+        ],
+        "aim": [
+          -56.27,
+          3.12,
+          -19.73
+        ],
+        "f": 64,
+        "support": 0.012000000104308128,
+        "reach": 2.7,
+        "offset": -2.16
+      },
+      "fail": {
+        "insideLot": 23,
+        "noGround": 0,
+        "blockedLine": 0
+      }
+    },
+    {
+      "key": "lot-25-north-west",
+      "lot": 25,
+      "face": "north-west",
+      "chosen": true,
+      "pose": {
+        "eye": [
+          -57.90918830920368,
+          1.7700000002980232,
+          -33.90918830920368
+        ],
+        "aim": [
+          -56.27,
+          3.12,
+          -32.27
+        ],
+        "f": 64,
+        "support": 0.07000000029802322,
+        "reach": 2.7,
+        "offset": 0
+      },
+      "fail": {
+        "insideLot": 15,
+        "noGround": 0,
+        "blockedLine": 5
+      }
+    },
+    {
+      "key": "lot-26-north-east",
+      "lot": 26,
+      "face": "north-east",
+      "chosen": false,
+      "pose": null,
+      "fail": {
+        "insideLot": 0,
+        "noGround": 0,
+        "blockedLine": 25
+      }
+    },
+    {
+      "key": "lot-26-south-east",
+      "lot": 26,
+      "face": "south-east",
+      "chosen": false,
+      "pose": null,
+      "fail": {
+        "insideLot": 1,
+        "noGround": 0,
+        "blockedLine": 24
+      }
+    },
+    {
+      "key": "lot-26-south-west",
+      "lot": 26,
+      "face": "south-west",
+      "chosen": true,
+      "pose": {
+        "eye": [
+          -35.939696961967,
+          1.7900000035762786,
+          -12.504668119422597
+        ],
+        "aim": [
+          -30.27,
+          2.46,
+          -19.73
+        ],
+        "f": 64,
+        "support": 0.09000000357627869,
+        "reach": 9.5,
+        "offset": -1.1
+      },
+      "fail": {
+        "insideLot": 0,
+        "noGround": 0,
+        "blockedLine": 1
+      }
+    },
+    {
+      "key": "lot-26-north-west",
+      "lot": 26,
+      "face": "north-west",
+      "chosen": true,
+      "pose": {
+        "eye": [
+          -36.7175144212722,
+          1.7500000007450578,
+          -37.7175144212722
+        ],
+        "aim": [
+          -30.27,
+          2.46,
+          -31.27
+        ],
+        "f": 64,
+        "support": 0.05000000074505795,
+        "reach": 9.5,
+        "offset": 0
+      },
+      "fail": {
+        "insideLot": 0,
+        "noGround": 0,
+        "blockedLine": 0
+      }
+    },
+    {
+      "key": "lot-27-north-east",
+      "lot": 27,
+      "face": "north-east",
+      "chosen": false,
+      "pose": null,
+      "fail": {
+        "insideLot": 25,
+        "noGround": 0,
+        "blockedLine": 0
+      }
+    },
+    {
+      "key": "lot-27-south-east",
+      "lot": 27,
+      "face": "south-east",
+      "chosen": true,
+      "pose": {
+        "eye": [
+          -110.09081169079631,
+          1.7719999969005584,
+          33.90918830920368
+        ],
+        "aim": [
+          -111.73,
+          3.0749999999999997,
+          32.27
+        ],
+        "f": 64,
+        "support": 0.07199999690055847,
+        "reach": 2.7,
+        "offset": 0
+      },
+      "fail": {
+        "insideLot": 15,
+        "noGround": 0,
+        "blockedLine": 5
+      }
+    },
+    {
+      "key": "lot-27-south-west",
+      "lot": 27,
+      "face": "south-west",
+      "chosen": false,
+      "pose": null,
+      "fail": {
+        "insideLot": 0,
+        "noGround": 0,
+        "blockedLine": 25
+      }
+    },
+    {
+      "key": "lot-27-north-west",
+      "lot": 27,
+      "face": "north-west",
+      "chosen": false,
+      "pose": null,
+      "fail": {
+        "insideLot": 0,
+        "noGround": 0,
+        "blockedLine": 25
+      }
+    },
+    {
+      "key": "lot-28-north-east",
+      "lot": 28,
+      "face": "north-east",
+      "chosen": true,
+      "pose": {
+        "eye": [
+          -92.2824855787278,
+          1.7700000002980232,
+          12.282485578727798
+        ],
+        "aim": [
+          -98.73,
+          3.12,
+          18.73
+        ],
+        "f": 64,
+        "support": 0.07000000029802322,
+        "reach": 9.5,
+        "offset": 0
+      },
+      "fail": {
+        "insideLot": 0,
+        "noGround": 0,
+        "blockedLine": 0
+      }
+    },
+    {
+      "key": "lot-28-south-east",
+      "lot": 28,
+      "face": "south-east",
+      "chosen": true,
+      "pose": {
+        "eye": [
+          -92.2824855787278,
+          1.7700000002980232,
+          38.7175144212722
+        ],
+        "aim": [
+          -98.73,
+          3.12,
+          32.27
+        ],
+        "f": 64,
+        "support": 0.07000000029802322,
+        "reach": 9.5,
+        "offset": 0
+      },
+      "fail": {
+        "insideLot": 0,
+        "noGround": 0,
+        "blockedLine": 0
+      }
+    },
+    {
+      "key": "lot-28-south-west",
+      "lot": 28,
+      "face": "south-west",
+      "chosen": true,
+      "pose": {
+        "eye": [
+          -113.90918830920369,
+          1.7719999969005584,
+          33.90918830920368
+        ],
+        "aim": [
+          -112.27,
+          3.12,
+          32.27
+        ],
+        "f": 64,
+        "support": 0.07199999690055847,
+        "reach": 2.7,
+        "offset": 0
+      },
+      "fail": {
+        "insideLot": 15,
+        "noGround": 0,
+        "blockedLine": 5
+      }
+    },
+    {
+      "key": "lot-28-north-west",
+      "lot": 28,
+      "face": "north-west",
+      "chosen": true,
+      "pose": {
+        "eye": [
+          -115.5638181771802,
+          1.712000000104308,
+          18.745441558772843
+        ],
+        "aim": [
+          -112.27,
+          3.12,
+          18.73
+        ],
+        "f": 64,
+        "support": 0.012000000104308128,
+        "reach": 2.7,
+        "offset": -2.34
+      },
+      "fail": {
+        "insideLot": 23,
+        "noGround": 0,
+        "blockedLine": 0
+      }
+    },
+    {
+      "key": "lot-29-north-east",
+      "lot": 29,
+      "face": "north-east",
+      "chosen": true,
+      "pose": {
+        "eye": [
+          -112.05545635173699,
+          1.7719999969005584,
+          32.57053211124524
+        ],
+        "aim": [
+          -113.73,
+          2.46,
+          35.73
+        ],
+        "f": 64,
+        "support": 0.07199999690055847,
+        "reach": 3.8,
+        "offset": -1.05
+      },
+      "fail": {
+        "insideLot": 13,
+        "noGround": 0,
+        "blockedLine": 3
+      }
+    },
+    {
+      "key": "lot-29-south-east",
+      "lot": 29,
+      "face": "south-east",
+      "chosen": false,
+      "pose": null,
+      "fail": {
+        "insideLot": 24,
+        "noGround": 0,
+        "blockedLine": 1
+      }
+    },
+    {
+      "key": "lot-29-south-west",
+      "lot": 29,
+      "face": "south-west",
+      "chosen": false,
+      "pose": null,
+      "fail": {
+        "insideLot": 0,
+        "noGround": 0,
+        "blockedLine": 25
+      }
+    },
+    {
+      "key": "lot-29-north-west",
+      "lot": 29,
+      "face": "north-west",
+      "chosen": false,
+      "pose": null,
+      "fail": {
+        "insideLot": 0,
+        "noGround": 0,
+        "blockedLine": 25
+      }
+    },
+    {
+      "key": "lot-30-north-east",
+      "lot": 30,
+      "face": "north-east",
+      "chosen": true,
+      "pose": {
+        "eye": [
+          -92.2824855787278,
+          1.7700000002980232,
+          29.282485578727798
+        ],
+        "aim": [
+          -98.73,
+          3.12,
+          35.73
+        ],
+        "f": 64,
+        "support": 0.07000000029802322,
+        "reach": 9.5,
+        "offset": 0
+      },
+      "fail": {
+        "insideLot": 0,
+        "noGround": 0,
+        "blockedLine": 0
+      }
+    },
+    {
+      "key": "lot-30-south-east",
+      "lot": 30,
+      "face": "south-east",
+      "chosen": true,
+      "pose": {
+        "eye": [
+          -92.2824855787278,
+          1.7700000002980234,
+          54.2175144212722
+        ],
+        "aim": [
+          -98.73,
+          3.12,
+          47.77
+        ],
+        "f": 64,
+        "support": 0.07000000029802333,
+        "reach": 9.5,
+        "offset": 0
+      },
+      "fail": {
+        "insideLot": 0,
+        "noGround": 0,
+        "blockedLine": 0
+      }
+    },
+    {
+      "key": "lot-30-south-west",
+      "lot": 30,
+      "face": "south-west",
+      "chosen": false,
+      "pose": null,
+      "fail": {
+        "insideLot": 25,
+        "noGround": 0,
+        "blockedLine": 0
+      }
+    },
+    {
+      "key": "lot-30-north-west",
+      "lot": 30,
+      "face": "north-west",
+      "chosen": true,
+      "pose": {
+        "eye": [
+          -115.90918830920369,
+          1.7719999969005584,
+          34.09081169079632
+        ],
+        "aim": [
+          -114.27,
+          3.12,
+          35.73
+        ],
+        "f": 64,
+        "support": 0.07199999690055847,
+        "reach": 2.7,
+        "offset": 0
+      },
+      "fail": {
+        "insideLot": 15,
+        "noGround": 0,
+        "blockedLine": 5
+      }
+    },
+    {
+      "key": "lot-31-north-east",
+      "lot": 31,
+      "face": "north-east",
+      "chosen": false,
+      "pose": null,
+      "fail": {
+        "insideLot": 25,
+        "noGround": 0,
+        "blockedLine": 0
+      }
+    },
+    {
+      "key": "lot-31-south-east",
+      "lot": 31,
+      "face": "south-east",
+      "chosen": false,
+      "pose": null,
+      "fail": {
+        "insideLot": 1,
+        "noGround": 0,
+        "blockedLine": 24
+      }
+    },
+    {
+      "key": "lot-31-south-west",
+      "lot": 31,
+      "face": "south-west",
+      "chosen": false,
+      "pose": null,
+      "fail": {
+        "insideLot": 0,
+        "noGround": 0,
+        "blockedLine": 25
+      }
+    },
+    {
+      "key": "lot-31-north-west",
+      "lot": 31,
+      "face": "north-west",
+      "chosen": false,
+      "pose": null,
+      "fail": {
+        "insideLot": 1,
+        "noGround": 0,
+        "blockedLine": 24
+      }
+    },
+    {
+      "key": "lot-32-north-east",
+      "lot": 32,
+      "face": "north-east",
+      "chosen": true,
+      "pose": {
+        "eye": [
+          -92.2824855787278,
+          1.7700000002980232,
+          42.7824855787278
+        ],
+        "aim": [
+          -98.73,
+          3.0749999999999997,
+          49.23
+        ],
+        "f": 64,
+        "support": 0.07000000029802322,
+        "reach": 9.5,
+        "offset": 0
+      },
+      "fail": {
+        "insideLot": 0,
+        "noGround": 0,
+        "blockedLine": 0
+      }
+    },
+    {
+      "key": "lot-32-south-east",
+      "lot": 32,
+      "face": "south-east",
+      "chosen": true,
+      "pose": {
+        "eye": [
+          -92.2824855787278,
+          1.6999999999999997,
+          65.7175144212722
+        ],
+        "aim": [
+          -98.73,
+          3.0749999999999997,
+          59.27
+        ],
+        "f": 64,
+        "support": -1.1102230246251565e-16,
+        "reach": 9.5,
+        "offset": 0
+      },
+      "fail": {
+        "insideLot": 0,
+        "noGround": 0,
+        "blockedLine": 0
+      }
+    },
+    {
+      "key": "lot-32-south-west",
+      "lot": 32,
+      "face": "south-west",
+      "chosen": false,
+      "pose": null,
+      "fail": {
+        "insideLot": 0,
+        "noGround": 0,
+        "blockedLine": 25
+      }
+    },
+    {
+      "key": "lot-32-north-west",
+      "lot": 32,
+      "face": "north-west",
+      "chosen": false,
+      "pose": null,
+      "fail": {
+        "insideLot": 25,
+        "noGround": 0,
+        "blockedLine": 0
+      }
+    },
+    {
+      "key": "lot-33-north-east",
+      "lot": 33,
+      "face": "north-east",
+      "chosen": true,
+      "pose": {
+        "eye": [
+          -74.36733839247019,
+          1.712000000104308,
+          17.16748124596891
+        ],
+        "aim": [
+          -80.73,
+          3.0749999999999997,
+          20.73
+        ],
+        "f": 64,
+        "support": 0.012000000104308128,
+        "reach": 7.4,
+        "offset": 1.98
+      },
+      "fail": {
+        "insideLot": 6,
+        "noGround": 0,
+        "blockedLine": 3
+      }
+    },
+    {
+      "key": "lot-33-south-east",
+      "lot": 33,
+      "face": "south-east",
+      "chosen": true,
+      "pose": {
+        "eye": [
+          -76.33309524416879,
+          1.7719999969005584,
+          35.11126983722081
+        ],
+        "aim": [
+          -80.73,
+          3.0749999999999997,
+          32.27
+        ],
+        "f": 64,
+        "support": 0.07199999690055847,
+        "reach": 5.5,
+        "offset": -1.1
+      },
+      "fail": {
+        "insideLot": 11,
+        "noGround": 0,
+        "blockedLine": 0
+      }
+    },
+    {
+      "key": "lot-33-south-west",
+      "lot": 33,
+      "face": "south-west",
+      "chosen": true,
+      "pose": {
+        "eye": [
+          -97.7175144212722,
+          1.7700000002980232,
+          38.7175144212722
+        ],
+        "aim": [
+          -91.27,
+          3.0749999999999997,
+          32.27
+        ],
+        "f": 64,
+        "support": 0.07000000029802322,
+        "reach": 9.5,
+        "offset": 0
+      },
+      "fail": {
+        "insideLot": 0,
+        "noGround": 0,
+        "blockedLine": 0
+      }
+    },
+    {
+      "key": "lot-33-north-west",
+      "lot": 33,
+      "face": "north-west",
+      "chosen": true,
+      "pose": {
+        "eye": [
+          -97.7175144212722,
+          1.7700000002980232,
+          14.282485578727798
+        ],
+        "aim": [
+          -91.27,
+          3.0749999999999997,
+          20.73
+        ],
+        "f": 64,
+        "support": 0.07000000029802322,
+        "reach": 9.5,
+        "offset": 0
+      },
+      "fail": {
+        "insideLot": 0,
+        "noGround": 0,
+        "blockedLine": 0
+      }
+    },
+    {
+      "key": "lot-34-north-east",
+      "lot": 34,
+      "face": "north-east",
+      "chosen": true,
+      "pose": {
+        "eye": [
+          -37.785643584128174,
+          1.7900000035762784,
+          18.84034487885406
+        ],
+        "aim": [
+          -41.73,
+          3.12,
+          19.73
+        ],
+        "f": 64,
+        "support": 0.09000000357627858,
+        "reach": 3.8,
+        "offset": 2.16
+      },
+      "fail": {
+        "insideLot": 0,
+        "noGround": 0,
+        "blockedLine": 19
+      }
+    },
+    {
+      "key": "lot-34-south-east",
+      "lot": 34,
+      "face": "south-east",
+      "chosen": true,
+      "pose": {
+        "eye": [
+          -35.2824855787278,
+          1.770000000298023,
+          38.7175144212722
+        ],
+        "aim": [
+          -41.73,
+          3.12,
+          32.27
+        ],
+        "f": 64,
+        "support": 0.07000000029802311,
+        "reach": 9.5,
+        "offset": 0
+      },
+      "fail": {
+        "insideLot": 0,
+        "noGround": 0,
+        "blockedLine": 0
+      }
+    },
+    {
+      "key": "lot-34-south-west",
+      "lot": 34,
+      "face": "south-west",
+      "chosen": true,
+      "pose": {
+        "eye": [
+          -60.73761543394987,
+          1.7719999969005586,
+          35.04055915910215
+        ],
+        "aim": [
+          -56.27,
+          3.12,
+          32.27
+        ],
+        "f": 64,
+        "support": 0.07199999690055858,
+        "reach": 5.5,
+        "offset": 1.2000000000000002
+      },
+      "fail": {
+        "insideLot": 12,
+        "noGround": 0,
+        "blockedLine": 0
+      }
+    },
+    {
+      "key": "lot-34-north-west",
+      "lot": 34,
+      "face": "north-west",
+      "chosen": true,
+      "pose": {
+        "eye": [
+          -56.381837661840734,
+          1.712000000104308,
+          16.563461043433378
+        ],
+        "aim": [
+          -56.27,
+          3.12,
+          19.73
+        ],
+        "f": 64,
+        "support": 0.012000000104308128,
+        "reach": 2.7,
+        "offset": 2.16
+      },
+      "fail": {
+        "insideLot": 24,
+        "noGround": 0,
+        "blockedLine": 0
+      }
+    },
+    {
+      "key": "lot-35-north-east",
+      "lot": 35,
+      "face": "north-east",
+      "chosen": true,
+      "pose": {
+        "eye": [
+          -72.61891739517037,
+          1.712000000104308,
+          27.946053762285224
+        ],
+        "aim": [
+          -77.73,
+          3.12,
+          35.73
+        ],
+        "f": 64,
+        "support": 0.012000000104308128,
+        "reach": 9.5,
+        "offset": -1.89
+      },
+      "fail": {
+        "insideLot": 0,
+        "noGround": 0,
+        "blockedLine": 3
+      }
+    },
+    {
+      "key": "lot-35-south-east",
+      "lot": 35,
+      "face": "south-east",
+      "chosen": false,
+      "pose": null,
+      "fail": {
+        "insideLot": 25,
+        "noGround": 0,
+        "blockedLine": 0
+      }
+    },
+    {
+      "key": "lot-35-south-west",
+      "lot": 35,
+      "face": "south-west",
+      "chosen": true,
+      "pose": {
+        "eye": [
+          -97.7175144212722,
+          1.770000000298023,
+          53.2175144212722
+        ],
+        "aim": [
+          -91.27,
+          3.12,
+          46.77
+        ],
+        "f": 64,
+        "support": 0.07000000029802311,
+        "reach": 9.5,
+        "offset": 0
+      },
+      "fail": {
+        "insideLot": 0,
+        "noGround": 0,
+        "blockedLine": 0
+      }
+    },
+    {
+      "key": "lot-35-north-west",
+      "lot": 35,
+      "face": "north-west",
+      "chosen": true,
+      "pose": {
+        "eye": [
+          -97.7175144212722,
+          1.7700000002980232,
+          29.282485578727798
+        ],
+        "aim": [
+          -91.27,
+          3.12,
+          35.73
+        ],
+        "f": 64,
+        "support": 0.07000000029802322,
+        "reach": 9.5,
+        "offset": 0
+      },
+      "fail": {
+        "insideLot": 0,
+        "noGround": 0,
+        "blockedLine": 0
+      }
+    },
+    {
+      "key": "lot-36-north-east",
+      "lot": 36,
+      "face": "north-east",
+      "chosen": true,
+      "pose": {
+        "eye": [
+          -59.74619661578395,
+          1.712000000104308,
+          27.818774541671644
+        ],
+        "aim": [
+          -64.73,
+          3.12,
+          35.73
+        ],
+        "f": 64,
+        "support": 0.012000000104308128,
+        "reach": 9.5,
+        "offset": -2.07
+      },
+      "fail": {
+        "insideLot": 0,
+        "noGround": 0,
+        "blockedLine": 3
+      }
+    },
+    {
+      "key": "lot-36-south-east",
+      "lot": 36,
+      "face": "south-east",
+      "chosen": true,
+      "pose": {
+        "eye": [
+          -61.110912703473986,
+          1.712000000104308,
+          51.389087296526014
+        ],
+        "aim": [
+          -64.73,
+          3.12,
+          47.77
+        ],
+        "f": 64,
+        "support": 0.012000000104308128,
+        "reach": 5.5,
+        "offset": 0
+      },
+      "fail": {
+        "insideLot": 8,
+        "noGround": 0,
+        "blockedLine": 2
+      }
+    },
+    {
+      "key": "lot-36-south-west",
+      "lot": 36,
+      "face": "south-west",
+      "chosen": true,
+      "pose": {
+        "eye": [
+          -82.15071680556504,
+          1.712000000104308,
+          48.723294731452725
+        ],
+        "aim": [
+          -78.27,
+          3.12,
+          47.77
+        ],
+        "f": 64,
+        "support": 0.012000000104308128,
+        "reach": 3.8,
+        "offset": 2.07
+      },
+      "fail": {
+        "insideLot": 19,
+        "noGround": 0,
+        "blockedLine": 0
+      }
+    },
+    {
+      "key": "lot-36-north-west",
+      "lot": 36,
+      "face": "north-west",
+      "chosen": true,
+      "pose": {
+        "eye": [
+          -80.42537625946986,
+          1.712000000104308,
+          30.647201666417835
+        ],
+        "aim": [
+          -78.27,
+          3.12,
+          35.73
+        ],
+        "f": 64,
+        "support": 0.012000000104308128,
+        "reach": 5.5,
+        "offset": 2.07
+      },
+      "fail": {
+        "insideLot": 12,
+        "noGround": 0,
+        "blockedLine": 2
+      }
+    },
+    {
+      "key": "lot-37-north-east",
+      "lot": 37,
+      "face": "north-east",
+      "chosen": true,
+      "pose": {
+        "eye": [
+          -49.98474567361834,
+          1.7719999969005586,
+          32.6412427893639
+        ],
+        "aim": [
+          -51.73,
+          3.12,
+          35.73
+        ],
+        "f": 64,
+        "support": 0.07199999690055858,
+        "reach": 3.8,
+        "offset": -0.9500000000000001
+      },
+      "fail": {
+        "insideLot": 13,
+        "noGround": 0,
+        "blockedLine": 3
+      }
+    },
+    {
+      "key": "lot-37-south-east",
+      "lot": 37,
+      "face": "south-east",
+      "chosen": false,
+      "pose": null,
+      "fail": {
+        "insideLot": 25,
+        "noGround": 0,
+        "blockedLine": 0
+      }
+    },
+    {
+      "key": "lot-37-south-west",
+      "lot": 37,
+      "face": "south-west",
+      "chosen": false,
+      "pose": null,
+      "fail": {
+        "insideLot": 25,
+        "noGround": 0,
+        "blockedLine": 0
+      }
+    },
+    {
+      "key": "lot-37-north-west",
+      "lot": 37,
+      "face": "north-west",
+      "chosen": true,
+      "pose": {
+        "eye": [
+          -70.5083618254432,
+          1.712000000104308,
+          28.0733329828988
+        ],
+        "aim": [
+          -65.27,
+          3.12,
+          35.73
+        ],
+        "f": 64,
+        "support": 0.012000000104308128,
+        "reach": 9.5,
+        "offset": 1.71
+      },
+      "fail": {
+        "insideLot": 0,
+        "noGround": 0,
+        "blockedLine": 4
+      }
+    },
+    {
+      "key": "lot-38-north-east",
+      "lot": 38,
+      "face": "north-east",
+      "chosen": true,
+      "pose": {
+        "eye": [
+          -35.2824855787278,
+          1.770000000298023,
+          29.282485578727798
+        ],
+        "aim": [
+          -41.73,
+          3.12,
+          35.73
+        ],
+        "f": 64,
+        "support": 0.07000000029802311,
+        "reach": 9.5,
+        "offset": 0
+      },
+      "fail": {
+        "insideLot": 0,
+        "noGround": 0,
+        "blockedLine": 0
+      }
+    },
+    {
+      "key": "lot-38-south-east",
+      "lot": 38,
+      "face": "south-east",
+      "chosen": true,
+      "pose": {
+        "eye": [
+          -33.818774541671644,
+          1.770000000298023,
+          52.75380338421605
+        ],
+        "aim": [
+          -41.73,
+          3.12,
+          47.77
+        ],
+        "f": 64,
+        "support": 0.07000000029802311,
+        "reach": 9.5,
+        "offset": -2.07
+      },
+      "fail": {
+        "insideLot": 0,
+        "noGround": 0,
+        "blockedLine": 3
+      }
+    },
+    {
+      "key": "lot-38-south-west",
+      "lot": 38,
+      "face": "south-west",
+      "chosen": false,
+      "pose": null,
+      "fail": {
+        "insideLot": 25,
+        "noGround": 0,
+        "blockedLine": 0
+      }
+    },
+    {
+      "key": "lot-38-north-west",
+      "lot": 38,
+      "face": "north-west",
+      "chosen": true,
+      "pose": {
+        "eye": [
+          -53.90918830920368,
+          1.7719999969005586,
+          34.09081169079632
+        ],
+        "aim": [
+          -52.27,
+          3.12,
+          35.73
+        ],
+        "f": 64,
+        "support": 0.07199999690055858,
+        "reach": 2.7,
+        "offset": 0
+      },
+      "fail": {
+        "insideLot": 7,
+        "noGround": 0,
+        "blockedLine": 13
+      }
+    },
+    {
+      "key": "lot-39-north-east",
+      "lot": 39,
+      "face": "north-east",
+      "chosen": false,
+      "pose": null,
+      "fail": {
+        "insideLot": 25,
+        "noGround": 0,
+        "blockedLine": 0
+      }
+    },
+    {
+      "key": "lot-39-south-east",
+      "lot": 39,
+      "face": "south-east",
+      "chosen": false,
+      "pose": null,
+      "fail": {
+        "insideLot": 0,
+        "noGround": 0,
+        "blockedLine": 25
+      }
+    },
+    {
+      "key": "lot-39-south-west",
+      "lot": 39,
+      "face": "south-west",
+      "chosen": true,
+      "pose": {
+        "eye": [
+          -97.7175144212722,
+          1.7300000011920929,
+          65.7175144212722
+        ],
+        "aim": [
+          -91.27,
+          3.12,
+          59.27
+        ],
+        "f": 64,
+        "support": 0.030000001192092896,
+        "reach": 9.5,
+        "offset": 0
+      },
+      "fail": {
+        "insideLot": 0,
+        "noGround": 0,
+        "blockedLine": 0
+      }
+    },
+    {
+      "key": "lot-39-north-west",
+      "lot": 39,
+      "face": "north-west",
+      "chosen": true,
+      "pose": {
+        "eye": [
+          -97.7175144212722,
+          1.7700000002980234,
+          42.7824855787278
+        ],
+        "aim": [
+          -91.27,
+          3.12,
+          49.23
+        ],
+        "f": 64,
+        "support": 0.07000000029802333,
+        "reach": 9.5,
+        "offset": 0
+      },
+      "fail": {
+        "insideLot": 0,
+        "noGround": 0,
+        "blockedLine": 0
+      }
+    },
+    {
+      "key": "lot-40-north-east",
+      "lot": 40,
+      "face": "north-east",
+      "chosen": true,
+      "pose": {
+        "eye": [
+          -60.57053211124524,
+          1.712000000104308,
+          46.55545635173699
+        ],
+        "aim": [
+          -63.73,
+          2.46,
+          48.23
+        ],
+        "f": 64,
+        "support": 0.012000000104308128,
+        "reach": 3.8,
+        "offset": 1.05
+      },
+      "fail": {
+        "insideLot": 17,
+        "noGround": 0,
+        "blockedLine": 0
+      }
+    },
+    {
+      "key": "lot-40-south-east",
+      "lot": 40,
+      "face": "south-east",
+      "chosen": false,
+      "pose": null,
+      "fail": {
+        "insideLot": 0,
+        "noGround": 0,
+        "blockedLine": 25
+      }
+    },
+    {
+      "key": "lot-40-south-west",
+      "lot": 40,
+      "face": "south-west",
+      "chosen": false,
+      "pose": null,
+      "fail": {
+        "insideLot": 0,
+        "noGround": 0,
+        "blockedLine": 25
+      }
+    },
+    {
+      "key": "lot-40-north-west",
+      "lot": 40,
+      "face": "north-west",
+      "chosen": true,
+      "pose": {
+        "eye": [
+          -80.02343758495145,
+          1.712000000104308,
+          47.149426047933694
+        ],
+        "aim": [
+          -76.27,
+          2.46,
+          48.23
+        ],
+        "f": 64,
+        "support": 0.012000000104308128,
+        "reach": 3.8,
+        "offset": -1.89
+      },
+      "fail": {
+        "insideLot": 18,
+        "noGround": 0,
+        "blockedLine": 0
+      }
+    },
+    {
+      "key": "lot-41-north-east",
+      "lot": 41,
+      "face": "north-east",
+      "chosen": true,
+      "pose": {
+        "eye": [
+          -33.818774541671644,
+          1.7700000002980234,
+          42.24619661578395
+        ],
+        "aim": [
+          -41.73,
+          3.12,
+          47.23
+        ],
+        "f": 64,
+        "support": 0.07000000029802333,
+        "reach": 9.5,
+        "offset": 2.07
+      },
+      "fail": {
+        "insideLot": 0,
+        "noGround": 0,
+        "blockedLine": 4
+      }
+    },
+    {
+      "key": "lot-41-south-east",
+      "lot": 41,
+      "face": "south-east",
+      "chosen": false,
+      "pose": null,
+      "fail": {
+        "insideLot": 0,
+        "noGround": 0,
+        "blockedLine": 25
+      }
+    },
+    {
+      "key": "lot-41-south-west",
+      "lot": 41,
+      "face": "south-west",
+      "chosen": false,
+      "pose": null,
+      "fail": {
+        "insideLot": 0,
+        "noGround": 0,
+        "blockedLine": 25
+      }
+    },
+    {
+      "key": "lot-41-north-west",
+      "lot": 41,
+      "face": "north-west",
+      "chosen": true,
+      "pose": {
+        "eye": [
+          -64.15071680556504,
+          1.712000000104308,
+          46.276705268547275
+        ],
+        "aim": [
+          -60.27,
+          3.12,
+          47.23
+        ],
+        "f": 64,
+        "support": 0.012000000104308128,
+        "reach": 3.8,
+        "offset": -2.07
+      },
+      "fail": {
+        "insideLot": 18,
+        "noGround": 0,
+        "blockedLine": 0
+      }
+    },
+    {
+      "key": "lot-42-north-east",
+      "lot": 42,
+      "face": "north-east",
+      "chosen": false,
+      "pose": null,
+      "fail": {
+        "insideLot": 6,
+        "noGround": 0,
+        "blockedLine": 19
+      }
+    },
+    {
+      "key": "lot-42-south-east",
+      "lot": 42,
+      "face": "south-east",
+      "chosen": false,
+      "pose": null,
+      "fail": {
+        "insideLot": 6,
+        "noGround": 0,
+        "blockedLine": 19
+      }
+    },
+    {
+      "key": "lot-42-south-west",
+      "lot": 42,
+      "face": "south-west",
+      "chosen": true,
+      "pose": {
+        "eye": [
+          -37.77817459305202,
+          1.770000000298023,
+          40.65685424949238
+        ],
+        "aim": [
+          -30.27,
+          3.12,
+          35.27
+        ],
+        "f": 64,
+        "support": 0.07000000029802311,
+        "reach": 9.5,
+        "offset": 1.5
+      },
+      "fail": {
+        "insideLot": 0,
+        "noGround": 0,
+        "blockedLine": 2
+      }
+    },
+    {
+      "key": "lot-42-north-west",
+      "lot": 42,
+      "face": "north-west",
+      "chosen": true,
+      "pose": {
+        "eye": [
+          -36.7175144212722,
+          1.7900000035762784,
+          13.282485578727798
+        ],
+        "aim": [
+          -30.27,
+          3.12,
+          19.73
+        ],
+        "f": 64,
+        "support": 0.09000000357627858,
+        "reach": 9.5,
+        "offset": 0
+      },
+      "fail": {
+        "insideLot": 0,
+        "noGround": 0,
+        "blockedLine": 0
+      }
+    },
+    {
+      "key": "lot-43-north-east",
+      "lot": 43,
+      "face": "north-east",
+      "chosen": true,
+      "pose": {
+        "eye": [
+          -8.872720779386421,
+          1.712000000104308,
+          31.30890260220622
+        ],
+        "aim": [
+          -8.73,
+          3.12,
+          34.73
+        ],
+        "f": 64,
+        "support": 0.012000000104308128,
+        "reach": 2.7,
+        "offset": -2.52
+      },
+      "fail": {
+        "insideLot": 0,
+        "noGround": 0,
+        "blockedLine": 23
+      }
+    },
+    {
+      "key": "lot-43-south-east",
+      "lot": 43,
+      "face": "south-east",
+      "chosen": true,
+      "pose": {
+        "eye": [
+          -8.872720779386421,
+          1.712000000104308,
+          52.691097397793776
+        ],
+        "aim": [
+          -8.73,
+          3.12,
+          49.27
+        ],
+        "f": 64,
+        "support": 0.012000000104308128,
+        "reach": 2.7,
+        "offset": 2.52
+      },
+      "fail": {
+        "insideLot": 0,
+        "noGround": 0,
+        "blockedLine": 24
+      }
+    },
+    {
+      "key": "lot-43-south-west",
+      "lot": 43,
+      "face": "south-west",
+      "chosen": true,
+      "pose": {
+        "eye": [
+          -37.70746391493337,
+          1.770000000298023,
+          54.727564927611034
+        ],
+        "aim": [
+          -30.27,
+          3.12,
+          49.27
+        ],
+        "f": 64,
+        "support": 0.07000000029802311,
+        "reach": 9.5,
+        "offset": 1.4000000000000001
+      },
+      "fail": {
+        "insideLot": 0,
+        "noGround": 0,
+        "blockedLine": 2
+      }
+    },
+    {
+      "key": "lot-43-north-west",
+      "lot": 43,
+      "face": "north-west",
+      "chosen": true,
+      "pose": {
+        "eye": [
+          -37.70746391493337,
+          1.770000000298023,
+          29.272435072388966
+        ],
+        "aim": [
+          -30.27,
+          3.12,
+          34.73
+        ],
+        "f": 64,
+        "support": 0.07000000029802311,
+        "reach": 9.5,
+        "offset": -1.4000000000000001
+      },
+      "fail": {
+        "insideLot": 0,
+        "noGround": 0,
+        "blockedLine": 1
+      }
+    },
+    {
+      "key": "lot-44-north-east",
+      "lot": 44,
+      "face": "north-east",
+      "chosen": false,
+      "pose": null,
+      "fail": {
+        "insideLot": 3,
+        "noGround": 0,
+        "blockedLine": 22
+      }
+    },
+    {
+      "key": "lot-44-south-east",
+      "lot": 44,
+      "face": "south-east",
+      "chosen": false,
+      "pose": null,
+      "fail": {
+        "insideLot": 0,
+        "noGround": 0,
+        "blockedLine": 25
+      }
+    },
+    {
+      "key": "lot-44-south-west",
+      "lot": 44,
+      "face": "south-west",
+      "chosen": false,
+      "pose": null,
+      "fail": {
+        "insideLot": 0,
+        "noGround": 0,
+        "blockedLine": 25
+      }
+    },
+    {
+      "key": "lot-44-north-west",
+      "lot": 44,
+      "face": "north-west",
+      "chosen": true,
+      "pose": {
+        "eye": [
+          -37.99030662740799,
+          1.770000000298023,
+          43.555277784863584
+        ],
+        "aim": [
+          -30.27,
+          3.12,
+          48.73
+        ],
+        "f": 64,
+        "support": 0.07000000029802311,
+        "reach": 9.5,
+        "offset": -1.7999999999999998
+      },
+      "fail": {
+        "insideLot": 0,
+        "noGround": 0,
+        "blockedLine": 3
+      }
+    }
+  ],
+  "pavingSpans": [
+    {
+      "id": "north-service-cut",
+      "axis": "x",
+      "center": -46.49,
+      "span": [
+        -126.65,
+        -99.22
+      ],
+      "width": 1.06,
+      "baseY": [
+        0.012000000104308017,
+        0.01200000010430824
+      ],
+      "gaps": 0
+    },
+    {
+      "id": "north-movers-short-link",
+      "axis": "x",
+      "center": -46.48,
+      "span": [
+        -90.6,
+        -80.25
+      ],
+      "width": 1.03,
+      "baseY": [
+        0.012000000104308017,
+        0.01200000010430824
+      ],
+      "gaps": 0
+    },
+    {
+      "id": "west-vacant-side-west",
+      "axis": "z",
+      "center": -122.42,
+      "span": [
+        7.6,
+        19.24
+      ],
+      "width": 2.07,
+      "baseY": [
+        0.012000000104308017,
+        0.01200000010430824
+      ],
+      "gaps": 0
+    },
+    {
+      "id": "west-vacant-side-east",
+      "axis": "z",
+      "center": -101.6,
+      "span": [
+        5.72,
+        18.75
+      ],
+      "width": 2.05,
+      "baseY": [
+        0.012000000104308017,
+        0.08950000256299973
+      ],
+      "gaps": 0
+    },
+    {
+      "id": "east-north-gatehouse-return",
+      "axis": "z",
+      "center": -18.39,
+      "span": [
+        -18.83,
+        -6.58
+      ],
+      "width": 2.42,
+      "baseY": [
+        0.09000000357627858,
+        0.0900000035762788
+      ],
+      "gaps": 0
+    },
+    {
+      "id": "east-south-gatehouse-return",
+      "axis": "z",
+      "center": -18.39,
+      "span": [
+        6.58,
+        18.83
+      ],
+      "width": 2.42,
+      "baseY": [
+        0.09000000357627858,
+        0.09849999845027935
+      ],
+      "gaps": 0
+    },
+    {
+      "id": "south-west-rear-cut",
+      "axis": "x",
+      "center": 47.01,
+      "span": [
+        -126.72,
+        -114.3
+      ],
+      "width": 0.56,
+      "baseY": [
+        0.012000000104308017,
+        0.01200000010430824
+      ],
+      "gaps": 0
+    },
+    {
+      "id": "park-row-rear-cut",
+      "axis": "x",
+      "center": 48.49,
+      "span": [
+        -111.96,
+        -99.2
+      ],
+      "width": 1.03,
+      "baseY": [
+        0.012000000104308017,
+        0.01200000010430824
+      ],
+      "gaps": 0
+    }
+  ],
+  "groundProbesEachLayout": 2673,
+  "missesEachLayout": 0,
+  "cornerLooks": {
+    "desktop": [
+      {
+        "pose": "lot-01-south-east",
+        "changedPixelBounds": null
+      },
+      {
+        "pose": "lot-01-south-west",
+        "changedPixelBounds": [
+          945,
+          476,
+          1114,
+          480
+        ]
+      },
+      {
+        "pose": "lot-01-north-west",
+        "changedPixelBounds": null
+      },
+      {
+        "pose": "lot-05-north-east",
+        "changedPixelBounds": [
+          86,
+          471,
+          603,
+          598
+        ]
+      },
+      {
+        "pose": "lot-05-south-east",
+        "changedPixelBounds": [
+          591,
+          637,
+          641,
+          644
+        ]
+      },
+      {
+        "pose": "lot-05-south-west",
+        "changedPixelBounds": [
+          733,
+          586,
+          770,
+          593
+        ]
+      },
+      {
+        "pose": "lot-05-north-west",
+        "changedPixelBounds": [
+          276,
+          485,
+          1094,
+          578
+        ]
+      },
+      {
+        "pose": "lot-08-south-west",
+        "changedPixelBounds": [
+          185,
+          517,
+          623,
+          625
+        ]
+      },
+      {
+        "pose": "lot-08-north-west",
+        "changedPixelBounds": null
+      },
+      {
+        "pose": "lot-09-south-west",
+        "changedPixelBounds": null
+      },
+      {
+        "pose": "lot-09-north-west",
+        "changedPixelBounds": [
+          657,
+          517,
+          1095,
+          625
+        ]
+      },
+      {
+        "pose": "lot-11-south-east",
+        "changedPixelBounds": [
+          403,
+          626,
+          582,
+          740
+        ]
+      },
+      {
+        "pose": "lot-11-south-west",
+        "changedPixelBounds": [
+          698,
+          607,
+          878,
+          740
+        ]
+      },
+      {
+        "pose": "lot-12-north-east",
+        "changedPixelBounds": [
+          145,
+          472,
+          390,
+          517
+        ]
+      },
+      {
+        "pose": "lot-12-south-east",
+        "changedPixelBounds": [
+          425,
+          546,
+          573,
+          602
+        ]
+      },
+      {
+        "pose": "lot-13-south-east",
+        "changedPixelBounds": null
+      },
+      {
+        "pose": "lot-14-north-east",
+        "changedPixelBounds": [
+          162,
+          476,
+          863,
+          589
+        ]
+      },
+      {
+        "pose": "lot-14-south-east",
+        "changedPixelBounds": [
+          874,
+          516,
+          910,
+          523
+        ]
+      },
+      {
+        "pose": "lot-14-south-west",
+        "changedPixelBounds": null
+      },
+      {
+        "pose": "lot-15-south-west",
+        "changedPixelBounds": [
+          665,
+          547,
+          782,
+          587
+        ]
+      },
+      {
+        "pose": "lot-15-north-west",
+        "changedPixelBounds": [
+          904,
+          475,
+          1280,
+          517
+        ]
+      },
+      {
+        "pose": "lot-28-north-east",
+        "changedPixelBounds": [
+          230,
+          492,
+          1280,
+          661
+        ]
+      },
+      {
+        "pose": "lot-28-south-east",
+        "changedPixelBounds": [
+          922,
+          491,
+          1009,
+          509
+        ]
+      },
+      {
+        "pose": "lot-28-south-west",
+        "changedPixelBounds": null
+      },
+      {
+        "pose": "lot-28-north-west",
+        "changedPixelBounds": [
+          578,
+          704,
+          642,
+          724
+        ]
+      },
+      {
+        "pose": "lot-29-north-east",
+        "changedPixelBounds": null
+      },
+      {
+        "pose": "lot-30-north-east",
+        "changedPixelBounds": [
+          348,
+          512,
+          376,
+          518
+        ]
+      },
+      {
+        "pose": "lot-30-south-east",
+        "changedPixelBounds": [
+          498,
+          483,
+          1073,
+          590
+        ]
+      },
+      {
+        "pose": "lot-30-north-west",
+        "changedPixelBounds": null
+      },
+      {
+        "pose": "lot-32-north-east",
+        "changedPixelBounds": [
+          656,
+          543,
+          782,
+          586
+        ]
+      },
+      {
+        "pose": "lot-32-south-east",
+        "changedPixelBounds": [
+          874,
+          471,
+          1170,
+          522
+        ]
+      }
+    ],
+    "portrait": [
+      {
+        "pose": "lot-01-south-east",
+        "changedPixelBounds": null
+      },
+      {
+        "pose": "lot-01-south-west",
+        "changedPixelBounds": null
+      },
+      {
+        "pose": "lot-01-north-west",
+        "changedPixelBounds": null
+      },
+      {
+        "pose": "lot-05-north-east",
+        "changedPixelBounds": [
+          0,
+          546,
+          157,
+          605
+        ]
+      },
+      {
+        "pose": "lot-05-south-east",
+        "changedPixelBounds": [
+          144,
+          654,
+          196,
+          662
+        ]
+      },
+      {
+        "pose": "lot-05-south-west",
+        "changedPixelBounds": [
+          291,
+          602,
+          328,
+          609
+        ]
+      },
+      {
+        "pose": "lot-05-north-west",
+        "changedPixelBounds": [
+          313,
+          547,
+          390,
+          577
+        ]
+      },
+      {
+        "pose": "lot-08-south-west",
+        "changedPixelBounds": [
+          0,
+          557,
+          178,
+          629
+        ]
+      },
+      {
+        "pose": "lot-08-north-west",
+        "changedPixelBounds": null
+      },
+      {
+        "pose": "lot-09-south-west",
+        "changedPixelBounds": null
+      },
+      {
+        "pose": "lot-09-north-west",
+        "changedPixelBounds": [
+          213,
+          557,
+          390,
+          629
+        ]
+      },
+      {
+        "pose": "lot-11-south-east",
+        "changedPixelBounds": [
+          0,
+          643,
+          135,
+          760
+        ]
+      },
+      {
+        "pose": "lot-11-south-west",
+        "changedPixelBounds": [
+          254,
+          623,
+          390,
+          760
+        ]
+      },
+      {
+        "pose": "lot-12-north-east",
+        "changedPixelBounds": null
+      },
+      {
+        "pose": "lot-12-south-east",
+        "changedPixelBounds": [
+          0,
+          566,
+          127,
+          619
+        ]
+      },
+      {
+        "pose": "lot-13-south-east",
+        "changedPixelBounds": null
+      },
+      {
+        "pose": "lot-14-north-east",
+        "changedPixelBounds": [
+          210,
+          551,
+          390,
+          605
+        ]
+      },
+      {
+        "pose": "lot-14-south-east",
+        "changedPixelBounds": null
+      },
+      {
+        "pose": "lot-14-south-west",
+        "changedPixelBounds": null
+      },
+      {
+        "pose": "lot-15-south-west",
+        "changedPixelBounds": [
+          222,
+          561,
+          341,
+          604
+        ]
+      },
+      {
+        "pose": "lot-15-north-west",
+        "changedPixelBounds": null
+      },
+      {
+        "pose": "lot-28-north-east",
+        "changedPixelBounds": [
+          262,
+          562,
+          390,
+          603
+        ]
+      },
+      {
+        "pose": "lot-28-south-east",
+        "changedPixelBounds": null
+      },
+      {
+        "pose": "lot-28-south-west",
+        "changedPixelBounds": null
+      },
+      {
+        "pose": "lot-28-north-west",
+        "changedPixelBounds": [
+          132,
+          723,
+          197,
+          744
+        ]
+      },
+      {
+        "pose": "lot-29-north-east",
+        "changedPixelBounds": null
+      },
+      {
+        "pose": "lot-30-north-east",
+        "changedPixelBounds": null
+      },
+      {
+        "pose": "lot-30-south-east",
+        "changedPixelBounds": [
+          49,
+          561,
+          180,
+          606
+        ]
+      },
+      {
+        "pose": "lot-30-north-west",
+        "changedPixelBounds": null
+      },
+      {
+        "pose": "lot-32-north-east",
+        "changedPixelBounds": [
+          211,
+          558,
+          341,
+          602
+        ]
+      },
+      {
+        "pose": "lot-32-south-east",
+        "changedPixelBounds": null
+      }
+    ]
+  },
+  "alleyLooks": {
+    "desktop": [
+      {
+        "pose": {
+          "name": "alley-narrow-north",
+          "eye": [
+            -123.25,
+            1.712,
+            -46.48
+          ],
+          "target": [
+            -102.6,
+            1.9,
+            -46.48
+          ],
+          "ground": 0.012000000104308128
+        },
+        "changedPixelBounds": [
+          429,
+          400,
+          847,
+          740
+        ]
+      },
+      {
+        "pose": {
+          "name": "alley-vacant-west",
+          "eye": [
+            -122.42,
+            1.712,
+            17.66
+          ],
+          "target": [
+            -122.42,
+            1.87,
+            6.18
+          ],
+          "ground": 0.01200000010430824
+        },
+        "changedPixelBounds": [
+          326,
+          485,
+          954,
+          740
+        ]
+      },
+      {
+        "pose": {
+          "name": "alley-vacant-east",
+          "eye": [
+            -101.6,
+            1.712,
+            17.46
+          ],
+          "target": [
+            -101.6,
+            1.81,
+            6.12
+          ],
+          "ground": 0.012000000104308128
+        },
+        "changedPixelBounds": [
+          326,
+          463,
+          955,
+          740
+        ]
+      },
+      {
+        "pose": {
+          "name": "gatehouse-inner-north",
+          "eye": [
+            -18.39,
+            1.79,
+            -18.52
+          ],
+          "target": [
+            -18.39,
+            1.98,
+            -6.4
+          ],
+          "ground": 0.0900000035762788
+        },
+        "changedPixelBounds": [
+          376,
+          407,
+          992,
+          740
+        ]
+      },
+      {
+        "pose": {
+          "name": "gatehouse-inner-south",
+          "eye": [
+            -18.39,
+            1.79,
+            18.54
+          ],
+          "target": [
+            -18.39,
+            1.98,
+            6.4
+          ],
+          "ground": 0.09000000357627869
+        },
+        "changedPixelBounds": [
+          289,
+          407,
+          896,
+          740
+        ]
+      },
+      {
+        "pose": {
+          "name": "park-inter-row-gap",
+          "eye": [
+            -110.8,
+            1.712,
+            48.49
+          ],
+          "target": [
+            -100.4,
+            1.86,
+            48.49
+          ],
+          "ground": 0.012000000104308128
+        },
+        "changedPixelBounds": [
+          437,
+          471,
+          844,
+          740
+        ]
+      }
+    ],
+    "portrait": [
+      {
+        "pose": {
+          "name": "alley-narrow-north",
+          "eye": [
+            -123.25,
+            1.712,
+            -46.48
+          ],
+          "target": [
+            -102.6,
+            1.9,
+            -46.48
+          ],
+          "ground": 0.012000000104308128
+        },
+        "changedPixelBounds": [
+          0,
+          411,
+          390,
+          760
+        ]
+      },
+      {
+        "pose": {
+          "name": "alley-vacant-west",
+          "eye": [
+            -122.42,
+            1.712,
+            17.66
+          ],
+          "target": [
+            -122.42,
+            1.87,
+            6.18
+          ],
+          "ground": 0.01200000010430824
+        },
+        "changedPixelBounds": [
+          0,
+          498,
+          390,
+          760
+        ]
+      },
+      {
+        "pose": {
+          "name": "alley-vacant-east",
+          "eye": [
+            -101.6,
+            1.712,
+            17.46
+          ],
+          "target": [
+            -101.6,
+            1.81,
+            6.12
+          ],
+          "ground": 0.012000000104308128
+        },
+        "changedPixelBounds": [
+          0,
+          402,
+          390,
+          760
+        ]
+      },
+      {
+        "pose": {
+          "name": "gatehouse-inner-north",
+          "eye": [
+            -18.39,
+            1.79,
+            -18.52
+          ],
+          "target": [
+            -18.39,
+            1.98,
+            -6.4
+          ],
+          "ground": 0.0900000035762788
+        },
+        "changedPixelBounds": [
+          0,
+          418,
+          390,
+          760
+        ]
+      },
+      {
+        "pose": {
+          "name": "gatehouse-inner-south",
+          "eye": [
+            -18.39,
+            1.79,
+            18.54
+          ],
+          "target": [
+            -18.39,
+            1.98,
+            6.4
+          ],
+          "ground": 0.09000000357627869
+        },
+        "changedPixelBounds": [
+          0,
+          418,
+          390,
+          760
+        ]
+      },
+      {
+        "pose": {
+          "name": "park-inter-row-gap",
+          "eye": [
+            -110.8,
+            1.712,
+            48.49
+          ],
+          "target": [
+            -100.4,
+            1.86,
+            48.49
+          ],
+          "ground": 0.012000000104308128
+        },
+        "changedPixelBounds": [
+          0,
+          484,
+          390,
+          760
+        ]
+      }
+    ]
+  }
+}

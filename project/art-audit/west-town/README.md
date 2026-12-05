@@ -147,3 +147,13 @@ need review, and which had tight portrait framing. Thirty-two of
 The new footage exposes blank lower walls, narrow slot views and
 opaque shop windows. Several shop frontage silhouettes still read
 as signs and panels; they need depth before passing.
+
+## Wave 08: narrow links and corner looks
+
+Eight bare gaps receive ground treatments without overlap of the
+canonical building footprints. Thirty-one new corners have paired
+captures, and six along-gap cameras show the edited ground. Reused
+flat upper walls and incomplete street furniture remain. Six
+preliminary corner grades bring the ledger to 38 of 401 views below
+5/10. No complete area passes. The other corner pairs stay ungraded;
+ray support and line of sight do not prove public access.

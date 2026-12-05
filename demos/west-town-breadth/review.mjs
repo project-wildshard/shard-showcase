@@ -41,9 +41,10 @@ const floorY=(x,z)=>{
 };
 const b0=new T.Box3().setFromObject(base,true);
 const opt=new URLSearchParams(location.search);
-const walls=opt.get('batch')==='west-street-walls';
+const passages=opt.get('batch')==='west-cross-passages';
+const walls=passages||opt.get('batch')==='west-street-walls';
 const batch=walls?'west-gate-links':opt.get('batch');
-const caseProof=['west-gates','west-frontages','west-civic','west-envelopes','west-landscape','west-gate-links'].includes(batch)?renovateApproaches({T,scene,base,floorY,civic:['west-civic','west-envelopes','west-landscape','west-gate-links'].includes(batch),outer:['west-landscape','west-gate-links'].includes(batch),remaining:batch==='west-gate-links'}):null;
+const caseProof=['west-gates','west-frontages','west-civic','west-envelopes','west-landscape','west-gate-links'].includes(batch)?renovateApproaches({T,scene,base,floorY,civic:['west-civic','west-envelopes','west-landscape','west-gate-links'].includes(batch),outer:['west-landscape','west-gate-links'].includes(batch),remaining:batch==='west-gate-links',passages}):null;
 let frontageProof=null, townLots=null;
 if(['west-frontages','west-civic','west-envelopes','west-landscape','west-gate-links'].includes(batch)){
  const r=await fetch('../baseline/town-lots.json');
@@ -69,7 +70,7 @@ for(const [name,p] of Object.entries(poses)){
   footprints.push({name,eye:p.eye,target:p.aim,ground:null,stage:'staged cable arrival'});
  }else footprints.push({name,eye:p.eye,target:p.aim,ground:floorY(x,z)});
 }
-const sweep=opt.has('lot-audit')&&townLots?lotSweep({lots:townLots,base,floorY}):null;
+const sweep=(opt.has('lot-audit')||opt.has('corner-audit'))&&townLots?lotSweep({lots:townLots,base,floorY,corners:opt.has('corner-audit')}):null;
 window.lotAudit=()=>sweep?.choices??[];
 window.reviewAt=key=>{
  const p=poses[key]??sweep?.all[key];if(!p)throw Error('Unknown review key '+key);

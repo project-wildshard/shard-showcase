@@ -30,6 +30,17 @@ const remainingLinks=[
  {id:'park-promenade',axis:'z',fixed:-95,lo:31.6,hi:84,width:5.15,palette:'#828579',accent:'#a49976',stone:[.64,.40]},
  {id:'east-threshold-link',axis:'x',fixed:0,lo:-8.1,hi:2.78,width:5.34,palette:'#8d8570',accent:'#a98262',stone:[.57,.39]},
 ];
+// Narrow links stay inside the existing gaps in the seed-31 lot plan.
+const crossPassages=[
+ {id:'north-service-cut',axis:'x',fixed:-46.49,lo:-126.65,hi:-99.22,width:1.06,palette:'#898271',accent:'#7d7568',stone:[.385,.31]},
+ {id:'north-movers-short-link',axis:'x',fixed:-46.48,lo:-90.6,hi:-80.25,width:1.03,palette:'#868677',accent:'#7e7565',stone:[.40,.29]},
+ {id:'west-vacant-side-west',axis:'z',fixed:-122.42,lo:7.6,hi:19.24,width:2.07,palette:'#8e8270',accent:'#855d42',stone:[.40,.32]},
+ {id:'west-vacant-side-east',axis:'z',fixed:-101.6,lo:5.72,hi:18.75,width:2.05,palette:'#8e8270',accent:'#855d42',stone:[.40,.32]},
+ {id:'east-north-gatehouse-return',axis:'z',fixed:-18.39,lo:-18.83,hi:-6.58,width:2.42,palette:'#979184',accent:'#8c765a',stone:[.50,.32]},
+ {id:'east-south-gatehouse-return',axis:'z',fixed:-18.39,lo:6.58,hi:18.83,width:2.42,palette:'#979184',accent:'#8c765a',stone:[.50,.32]},
+ {id:'south-west-rear-cut',axis:'x',fixed:47.01,lo:-126.72,hi:-114.3,width:.56,palette:'#837768',accent:'#7d6a53',stone:[.32,.26],shoulder:.17},
+ {id:'park-row-rear-cut',axis:'x',fixed:48.49,lo:-111.96,hi:-99.2,width:1.03,palette:'#8d8270',accent:'#88795b',stone:[.37,.31]},
+];
 const rng=k=>{const f=Math.sin(k*39.347+1.28)*78179.461;return f-Math.floor(f);};
 const shader=`
  float apronHash(vec2 p){p=fract(p*vec2(.1031,.11369));p+=dot(p,p.yx+21.23);return fract((p.x+p.y)*p.x);}
@@ -45,11 +56,11 @@ function finishStreetSurfaces(T,base,layout){
  const plans=layout.map(f=>{
   const u=f.axis==='x'?'wp.x':'wp.z',v=f.axis==='x'?'wp.z':'wp.x';
   return `
-  if(${u}>${f.lo.toFixed(3)}&&${u}<${f.hi.toFixed(3)}&&abs(${v}-(${f.fixed.toFixed(3)}))<${(f.width*.5+(f.width<3?.45:1.03)).toFixed(4)}){
+  if(${u}>${f.lo.toFixed(3)}&&${u}<${f.hi.toFixed(3)}&&abs(${v}-(${f.fixed.toFixed(3)}))<${(f.width*.5+(f.shoulder??(f.width<3?.45:1.03))).toFixed(4)}){
    apronAt=vec2(${u}-(${f.lo.toFixed(3)}),${v}-(${f.fixed.toFixed(3)}));
    walkEnd=${(f.hi-f.lo).toFixed(3)};
    roadWidth=${f.width.toFixed(3)};
-   shoulder=${(f.width<3?.45:1.03).toFixed(3)};
+   shoulder=${(f.shoulder??(f.width<3?.45:1.03)).toFixed(3)};
    pitch=vec2(${f.stone[0].toFixed(3)},${f.stone[1].toFixed(3)});
    paint=${asColor(f.palette)};
    headerPaint=${asColor(f.accent)};
@@ -198,8 +209,8 @@ function plantVerge(T,root,floorY){
  mesh.name='Low verge planting outside the gate approaches';mesh.castShadow=false;mesh.receiveShadow=true;root.add(mesh);
  return planted;
 }
-export function renovateApproaches({T,scene,base,floorY,civic=false,outer=false,remaining=false}){
- const layout=outer?[...sections,...civicSections,...vergeLinks,...(remaining?remainingLinks:[])]:civic?[...sections,...civicSections]:sections;
+export function renovateApproaches({T,scene,base,floorY,civic=false,outer=false,remaining=false,passages=false}){
+ const layout=outer?[...sections,...civicSections,...vergeLinks,...(remaining?remainingLinks:[]),...(passages?crossPassages:[])]:civic?[...sections,...civicSections]:sections;
  const root=new T.Group();root.name='Breadth wave 1: three gate approaches and two rear lanes';
  const proof={surfaceOnly:true,sections:[],geometryOverlayM:0,routeSamples:0,gaps:0};
  for(const s of layout){

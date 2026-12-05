@@ -134,3 +134,15 @@ first inspected lot group; use `portrait` or explicit pose IDs to
 repeat. A clear ray is not proof of public walkability. Failure to
 find a pose is not proof of inaccessibility. Keep unsampled and
 occluded facades open for on-foot and corner reviews.
+
+## Wave 08: corner views and narrow alley surfaces
+
+Compare `?batch=west-cross-passages` versus `?batch=west-street-walls`.
+Eight small paving masks dress bare links at the north service cut,
+west storefront returns, east gatehouse and Park rows. They respect
+the lot envelopes and leave original geometry alone. The narrow
+cuts are not asserted to be public traversal routes. Use
+`&corner-audit` with `capture-lots.mjs URL OUT portrait corners`
+for the corner pairs. This tests both adjacent wall rays at a
+ground-supported staged eye. The six named down-lane poses can
+also be captured with the original capture script.
