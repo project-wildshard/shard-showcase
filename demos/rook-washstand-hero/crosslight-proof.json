@@ -1,0 +1,87 @@
+{
+  "purpose": "Matched camera, whole-street optical study. Not an independent art score.",
+  "parent": "944baa48d4fbd6ff8c4327406c5877bcfaabb7eb",
+  "selected": "lane",
+  "lighting": {
+    "profile": "lane",
+    "sun": [
+      -15,
+      11,
+      -1.5
+    ],
+    "power": 3.5,
+    "fill": 0.68,
+    "roomFixtures": 1,
+    "daytimeGlass": 1,
+    "probe": true
+  },
+  "cases": {
+    "desktop": {
+      "exactRenderCounts": 29,
+      "matchingK22SceneFields": 24,
+      "pathM": 18.07276245958135,
+      "cameraY": 1.66,
+      "collision": {
+        "tested": 847,
+        "miss": 0,
+        "min": -0.056999996304512246,
+        "max": 1.4603143139169106e-09,
+        "objectOverlap": 0
+      },
+      "visual": {
+        "visualMiss": 0,
+        "visualMin": 0.0049999999999997624,
+        "visualMax": 0.0050000000000006446
+      },
+      "peakDraws": {
+        "t": 0,
+        "draws": 644,
+        "triangles": 830564
+      },
+      "peakTriangles": {
+        "t": 0,
+        "draws": 644,
+        "triangles": 830564
+      },
+      "exposure": 1.025
+    },
+    "portrait": {
+      "exactRenderCounts": 29,
+      "matchingK22SceneFields": 24,
+      "pathM": 18.07276245958135,
+      "cameraY": 1.66,
+      "collision": {
+        "tested": 847,
+        "miss": 0,
+        "min": -0.056999996304512246,
+        "max": 1.4603143139169106e-09,
+        "objectOverlap": 0
+      },
+      "visual": {
+        "visualMiss": 0,
+        "visualMin": 0.0049999999999997624,
+        "visualMax": 0.0050000000000006446
+      },
+      "peakDraws": {
+        "t": 0,
+        "draws": 540,
+        "triangles": 786017
+      },
+      "peakTriangles": {
+        "t": 0,
+        "draws": 540,
+        "triangles": 786017
+      },
+      "exposure": 1.025
+    }
+  },
+  "disabled": {
+    "identicalSamples": 3,
+    "identicalStillsSHA256": {
+      "approach": "fdb616f1156bf153c15dc93174fdee37fd4d3fd32560f4cff95a62efdeb0c628",
+      "basin": "0771aab8bbf8f71a5cd651f6bf6caf526b7e58a5c57f32aadd65c2c78d2f38ac",
+      "departure": "fc954f1dc7ddb1a187ab1a5b39e62fe0077b78638954cb15c17afd0eef4354c1",
+      "detail": "14725cdd9eec859103886ddd1b620efac739efbf0f8df35c7d33c5aa44c97e1b"
+    }
+  }
+}

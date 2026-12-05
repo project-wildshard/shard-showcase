@@ -264,4 +264,9 @@ patch("  addLayer(T,layers,'street',.6,0,45.6,5.00,.005);",
 patch("workBay:bay,", "workBay:bay,...(roadProof?{sluiceRoad:roadProof}:{}),")
 patch("const drainRim=flagCourt?dryDrainCourse():null;",
       "const drainRim=flagCourt?dryDrainCourse(!!roadProof):null;")
+patch("import {fitSluiceRoad} from './sluice-road.mjs';",
+      "import {fitSluiceRoad} from './sluice-road.mjs';\nimport {crosslight} from './crosslight.mjs';")
+patch("const hit=new T.Raycaster(),down=new T.Vector3(0,-1,0);",
+      "const daylightStudy=gradeActive?crosslight({scene,sky,sun,r,lantern,name:opt.get('daylight')}):null;\n const hit=new T.Raycaster(),down=new T.Vector3(0,-1,0);")
+patch("workBay:bay,", "workBay:bay,...(daylightStudy?{daylightStudy}:{}),")
 (p/'study.generated.mjs').write_text(s)

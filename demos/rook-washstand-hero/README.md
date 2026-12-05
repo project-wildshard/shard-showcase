@@ -226,3 +226,21 @@ Add `vista=terrace` to the Rook walk. An angled stone terrace, shallow drying ar
 Add `street=fitted` to the dry walk. The existing street plane receives non-repeating stone courses with uneven widths, chipped edges, softened wheel wear, and earth accumulating at the verge. The road and existing south drain course share a silt transition near the terrace. It's a matched visual option, not a change to paving height, grille openings, lane width, camera path, or collision. Rain and dusk keep their existing surfaces.
 
 `sluice-road.mjs` is the editable source for the generated 2,048 × 1,024 colour and relief maps. Both replace existing maps; no source texture is checked into Git. The shader adds local mineral variation. `fitted-road-proof.json` records set counts, desktop and portrait samples, and the exact disabled view comparison. Chrome results establish route and render-count invariance, not runtime or memory performance on a physical phone.
+
+### K23: whole-street lighting comparison
+
+Keep the K22 fixture and street options. With `&grade=clear`, add
+`&daylight=lane` for the lower cross-street key and a procedural exterior
+reflection probe. It replaces the indoor reflection setup with soft sky and
+warm stone-ground bounce. The prefiltered probe is built at page load; there is
+no extra per-frame view, texture download, or geometric change. Source lighting
+keeps one shadow-casting key, reduces decorative daylight fixture glare, and
+leaves the forge fire, water motion, floor, and route in place.
+
+`&daylight=cross` and `&daylight=shade` reproduce the two direction-only
+alternatives. The first gives the basin a brighter edge but reveals more
+flatness on the surrounding set; the second moves the direct sun to the far
+side and flattens the main frontage. The lane profile is the stronger test:
+it separates the sunlit paving and basin lip from the shaded storefront.
+Omit `daylight` for the exact K22 visual control. None of these profiles is
+an independent quality pass or a catalogue change.
