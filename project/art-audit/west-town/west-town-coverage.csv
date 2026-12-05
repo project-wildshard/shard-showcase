@@ -49,14 +49,15 @@ W0b-LOT-06,ZIP HOUSE,zip,-115.0,1.7,-16.5,south-west,to verify,,,,5,unreviewed
 W0b-LOT-06,ZIP HOUSE,zip,-115.0,1.7,-16.5,north-west,to verify,,,,5,unreviewed
 W0b-LOT-06,ZIP HOUSE,zip,-124.6,16.15,-18.13,roof arrival,sampled staged midair view,west-town-breadth/envelope-proof.json:zip-arrival desktop,west-town-breadth/envelope-proof.json:zip-arrival portrait,4.0,5,"sampled, below tier"
 W0b-LOT-06,ZIP HOUSE,zip,-111.8,13.7,-13.4,landed roof outlook,sampled staged roof eye-height,west-town-breadth/envelope-proof.json:zip-landed desktop,west-town-breadth/envelope-proof.json:zip-landed portrait,4.5,5,"sampled, below tier"
-W0b-LOT-07,STABLE,stable,-19.0,1.7,-47.0,north,paired images captured; visual grade pending,west-town-breadth/street-walls-proof.json:lot-07-north desktop,west-town-breadth/street-walls-proof.json:lot-07-north portrait,,5,unreviewed
+W0b-LOT-07,STABLE,stable,-19.0,1.7,-47.0,north,staged player-height; original ground supported,west-town-breadth/stable-court-proof.json:stable-outside-north desktop,west-town-breadth/stable-court-proof.json:stable-outside-north portrait,4.0,5,"sampled, below tier"
 W0b-LOT-07,STABLE,stable,-19.0,1.7,-47.0,east,to verify,,,,5,unreviewed
-W0b-LOT-07,STABLE,stable,-19.0,1.7,-47.0,south,paired images captured; visual grade pending,west-town-breadth/street-walls-proof.json:lot-07-south desktop,west-town-breadth/street-walls-proof.json:lot-07-south portrait,,5,unreviewed
-W0b-LOT-07,STABLE,stable,-19.0,1.7,-47.0,west,paired images captured; visual grade pending,west-town-breadth/street-walls-proof.json:lot-07-west desktop,west-town-breadth/street-walls-proof.json:lot-07-west portrait,,5,unreviewed
+W0b-LOT-07,STABLE,stable,-19.0,1.7,-47.0,south,staged player-height; original ground supported,west-town-breadth/stable-court-proof.json:stable-rear-face desktop,west-town-breadth/stable-court-proof.json:stable-rear-face portrait,3.5,5,"sampled, below tier"
+W0b-LOT-07,STABLE,stable,-19.0,1.7,-47.0,west,staged player-height; original ground supported,west-town-breadth/stable-court-proof.json:stable-west-face desktop,west-town-breadth/stable-court-proof.json:stable-west-face portrait,3.8,5,"sampled, below tier"
 W0b-LOT-07,STABLE,stable,-19.0,1.7,-47.0,north-east,to verify,,,,5,unreviewed
 W0b-LOT-07,STABLE,stable,-19.0,1.7,-47.0,south-east,to verify,,,,5,unreviewed
-W0b-LOT-07,STABLE,stable,-19.0,1.7,-47.0,south-west,to verify,,,,5,unreviewed
-W0b-LOT-07,STABLE,stable,-19.0,1.7,-47.0,north-west,to verify,,,,5,unreviewed
+W0b-LOT-07,STABLE,stable,-19.0,1.7,-47.0,south-west,staged player-height; original ground supported,west-town-breadth/stable-court-proof.json:stable-rear-corner desktop,west-town-breadth/stable-court-proof.json:stable-rear-corner portrait,3.5,5,"sampled, below tier"
+W0b-LOT-07,STABLE,stable,-19.0,1.7,-47.0,north-west,staged player-height; original ground supported,west-town-breadth/stable-court-proof.json:stable-west-corner desktop,west-town-breadth/stable-court-proof.json:stable-west-corner portrait,4.0,5,"sampled, below tier"
+W0b-LOT-07,STABLE,stable,-25.2,1.7,-54.3,stable arcade,staged player-height; original ground supported,west-town-breadth/stable-court-proof.json:stable-arcade desktop,west-town-breadth/stable-court-proof.json:stable-arcade portrait,4.5,5,"sampled, below tier"
 W0b-LOT-08,gatehouse 08,gatehouse,-12.5,1.7,-12.5,north,to verify,,,,5,unreviewed
 W0b-LOT-08,gatehouse 08,gatehouse,-12.5,1.7,-12.5,east,to verify,,,,5,unreviewed
 W0b-LOT-08,gatehouse 08,gatehouse,-12.5,1.7,-12.5,south,paired images captured; visual grade pending,west-town-breadth/street-walls-proof.json:lot-08-south desktop,west-town-breadth/street-walls-proof.json:lot-08-south portrait,,5,unreviewed

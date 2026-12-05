@@ -178,3 +178,12 @@ selected housing alleys use smaller shutter and lintel combinations.
 No new entrances. Twelve corners are paired in both layouts.
 The scores remain preliminary; 48 of 405 marked below tier, no
 complete area at 5/10.
+
+## Wave 11: stable and arcade
+
+Renovate the existing arcade, exterior walls and roof, not a new
+stable. North, south, west and two west corners are recorded with
+the arcade as one newly tracked view. The doorway is unchanged.
+Rows now total 406; 54 staged views are graded below 5/10. The
+other Stable angles remain open, including the exterior seam
+side. No complete area passes.

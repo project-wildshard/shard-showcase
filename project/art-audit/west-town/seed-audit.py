@@ -15,11 +15,11 @@ gate_roof_targets={
  8:{'roof plaza outlook':[-12.55,13.0,-12.35],'roof edge':[-12.43,13.0,-12.65]},
  9:{'roof plaza outlook':[-12.5,13.0,12.4],'roof edge':[-12.57,13.0,12.65]},
 }
-roof_by_lot={6:roof_targets,**gate_roof_targets}
+special_targets={6:roof_targets,7:{'stable arcade':[-25.2,1.7,-54.3]},**gate_roof_targets}
 areas=[]
 for i,lot in enumerate(lots,1):
  x=(lot['x0']+lot['x1'])/2;z=(lot['z0']+lot['z1'])/2
- areas.append({'id':f'W0b-LOT-{i:02d}','name':lot.get('label') or f'{lot["kind"]} {i:02d}','kind':lot['kind'],'xyz':[x,1.7,z],'extentXZ':[lot['x0'],lot['x1'],lot['z0'],lot['z1']], 'facets':facets+list(roof_by_lot.get(i,{}))})
+ areas.append({'id':f'W0b-LOT-{i:02d}','name':lot.get('label') or f'{lot["kind"]} {i:02d}','kind':lot['kind'],'xyz':[x,1.7,z],'extentXZ':[lot['x0'],lot['x1'],lot['z0'],lot['z1']], 'facets':facets+list(special_targets.get(i,{}))})
 for name,x,z in [('East',-8,0),('Stable',-36,-60),('Movers',-95,-60),('West',-128,0),('Park',-95,60),('Range',-36,60)]:
  areas.append({'id':'W0b-GATE-'+name.upper(),'name':name+' Gate','kind':'gate','xyz':[x,1.7,z],'facets':['inside approach','arch and threshold','outside looking in','outside looking onward']})
 for s in [
@@ -35,7 +35,7 @@ with (args.output/'west-town-coverage.csv').open('x',newline='') as f:
  w=csv.writer(f,lineterminator="\n");w.writerow(['area_id','name','kind','target_x','target_y','target_z','facet','visibility','desktop_evidence','portrait_evidence','score','tier','status'])
  for area in areas:
   for facet in area['facets']:
-   target=roof_by_lot.get(int(area['id'][-2:]),{}).get(facet,area['xyz']) if area['id'].startswith('W0b-LOT-') else area['xyz']
+   target=special_targets.get(int(area['id'][-2:]),{}).get(facet,area['xyz']) if area['id'].startswith('W0b-LOT-') else area['xyz']
    w.writerow([area['id'],area['name'],area['kind'],*target,facet,'to verify','','','','5','unreviewed'])
 (args.output/'west-town-scope.json').write_text(json.dumps({
  'scope':'West Town plan W0b. Packed data and art studies are not a released town.',

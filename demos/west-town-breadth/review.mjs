@@ -1,3 +1,4 @@
+import {dressStableCourt} from './stable-court.mjs';
 import {dressStreetReturns} from './street-returns.mjs';
 import {finishRoofline} from './roofline.mjs';
 import {finishStreetWalls} from './street-walls.mjs';
@@ -43,12 +44,13 @@ const floorY=(x,z)=>{
 };
 const b0=new T.Box3().setFromObject(base,true);
 const opt=new URLSearchParams(location.search);
-const streetReturns=opt.get('batch')==='west-street-returns';
+const stableCourt=opt.get('batch')==='west-stable-court';
+const streetReturns=stableCourt||opt.get('batch')==='west-street-returns';
 const roofline=streetReturns||opt.get('batch')==='west-roofline';
 const passages=roofline||opt.get('batch')==='west-cross-passages';
 const walls=passages||opt.get('batch')==='west-street-walls';
 const batch=walls?'west-gate-links':opt.get('batch');
-const caseProof=['west-gates','west-frontages','west-civic','west-envelopes','west-landscape','west-gate-links'].includes(batch)?renovateApproaches({T,scene,base,floorY,civic:['west-civic','west-envelopes','west-landscape','west-gate-links'].includes(batch),outer:['west-landscape','west-gate-links'].includes(batch),remaining:batch==='west-gate-links',passages}):null;
+const caseProof=['west-gates','west-frontages','west-civic','west-envelopes','west-landscape','west-gate-links'].includes(batch)?renovateApproaches({T,scene,base,floorY,civic:['west-civic','west-envelopes','west-landscape','west-gate-links'].includes(batch),outer:['west-landscape','west-gate-links'].includes(batch),remaining:batch==='west-gate-links',passages,stableCourt}):null;
 let frontageProof=null, townLots=null;
 if(['west-frontages','west-civic','west-envelopes','west-landscape','west-gate-links'].includes(batch)){
  const r=await fetch('../baseline/town-lots.json');
@@ -63,6 +65,7 @@ const gateLinkProof=batch==='west-gate-links'?dressGateLinks({scene,floorY}):nul
 const wallFinish=walls?finishStreetWalls({base}):null;
 const rooflineProof=roofline?finishRoofline({base,lots:townLots}):null;
 const streetReturnProof=streetReturns?dressStreetReturns({scene,base,lots:townLots}):null;
+const stableCourtProof=stableCourt?dressStableCourt({scene,base,lots:townLots}):null;
 const footprints=[],viewSeats=new Map();
 for(const [name,p] of Object.entries(poses)){
  const [x,y,z]=p.eye;
@@ -92,5 +95,5 @@ window.reviewAt=key=>{
  renderer.render(scene,camera);
  return {key,draws:renderer.info.render.calls,triangles:renderer.info.render.triangles};
 };
-window.reviewReceipt=()=>({bounds:[b0.min.toArray(),b0.max.toArray()],footprints,approaches:caseProof,frontages:frontageProof,civic:plazaProof,envelopes:envelopeProof,landscape:landscapeProof,gateLinks:gateLinkProof,wallFinish,roofline:rooflineProof,returns:streetReturnProof,source:'Exact tracked Range Gate predecessor'});
+window.reviewReceipt=()=>({bounds:[b0.min.toArray(),b0.max.toArray()],footprints,approaches:caseProof,frontages:frontageProof,civic:plazaProof,envelopes:envelopeProof,landscape:landscapeProof,gateLinks:gateLinkProof,wallFinish,roofline:rooflineProof,returns:streetReturnProof,stableCourt:stableCourtProof,source:'Exact tracked Range Gate predecessor'});
 window.reviewAt('range-in');document.documentElement.dataset.ready='true';

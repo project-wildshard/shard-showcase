@@ -167,3 +167,12 @@ faces across 11 exact lots. Nothing projects past the lot lines
 or highest lower-edge band. Existing window positions, doors,
 collision and town geometry are retained. These are staged
 views of closed shutters, not new playable shop interiors.
+
+## Wave 11: Stable arcade and rear elevations
+
+Compare `?batch=west-stable-court` with `?batch=west-street-returns`.
+The three existing stall fronts, Stable Gate and riding routes
+stay in place. Stone plinths, loft louvres, aged standing seams,
+high amber lanterns and paving change how the court reads from
+all sides without moving original supports. Six staged views in
+both layouts and checks of the original ground are in the proof.

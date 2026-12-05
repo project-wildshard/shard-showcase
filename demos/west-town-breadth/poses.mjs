@@ -43,4 +43,11 @@ export const poses={
  'gatehouse-s-roof-plaza':{eye:[-12.5,13.9,12.4],aim:[-33.3,3.10,.18],f:60,surface:'roof',roofLot:9},
  'gatehouse-n-roof-edge':{eye:[-12.43,13.9,-12.65],aim:[-10.0,11.3,-7.90],f:63,surface:'roof',roofLot:8},
  'gatehouse-s-roof-edge':{eye:[-12.57,13.9,12.65],aim:[-10.0,11.3,7.94],f:63,surface:'roof',roofLot:9},
+
+ 'stable-west-face':{eye:[-34,1.7,-44.7],aim:[-27.50,2.7,-47.1],f:64},
+ 'stable-west-corner':{eye:[-32,1.7,-57.9],aim:[-26,2.65,-53],f:65},
+ 'stable-arcade':{eye:[-25.2,1.7,-54.3],aim:[-14,2.72,-52],f:66},
+ 'stable-outside-north':{eye:[-22.4,1.7,-56.65],aim:[-18.6,2.86,-52.9],f:64},
+ 'stable-rear-face':{eye:[-22.2,1.7,-35.35],aim:[-19.8,2.84,-38.7],f:64},
+ 'stable-rear-corner':{eye:[-31.7,1.7,-35.9],aim:[-25.3,2.65,-39.8],f:65},
 };

@@ -1,0 +1,363 @@
+{
+  "parentArt": "52a8f225d690e21f2c7a5810877e32137a8686fc",
+  "sourceGLBSHA256": "75a7b7de3b847d7913a930ad6b69fe8eaf83eefebe0f79ef8806677e110b0cb2",
+  "scope": "Finishes preserve the existing stable stalls, doorways, paths, and gate geometry. Paving uses the original ground. Lantern and louvre overlays are visual only, fitted above supported walking height as applicable. No mounted play or collision simulation.",
+  "stableCourt": {
+    "materialMeshCounts": {
+      "stone": 4,
+      "roof": 39,
+      "wood": 48,
+      "wall": 5
+    },
+    "gateGeometryUntouched": true,
+    "existingStallLocations": true,
+    "bounds": [
+      [
+        -25.530000686645508,
+        2.1050000190734863,
+        -55.11000061035156
+      ],
+      [
+        -12.470000267028809,
+        4.355000019073486,
+        -37.94499969482422
+      ]
+    ],
+    "visualOnly": true,
+    "newMeshes": 4,
+    "triangles": 720
+  },
+  "arcadeFloor": {
+    "id": "stable-arcade-floor",
+    "axis": "x",
+    "center": -53.14,
+    "span": [
+      -27.6,
+      -10.38
+    ],
+    "width": 3.57,
+    "baseY": [
+      0.012000000104308017,
+      0.01200000010430835
+    ],
+    "gaps": 0
+  },
+  "layouts": {
+    "desktop": {
+      "shots": [
+        {
+          "pose": "stable-west-face",
+          "pixelBounds": [
+            138,
+            0,
+            1280,
+            677
+          ],
+          "addedDraws": 7,
+          "addedTriangles": 1404
+        },
+        {
+          "pose": "stable-west-corner",
+          "pixelBounds": [
+            250,
+            0,
+            1122,
+            639
+          ],
+          "addedDraws": 7,
+          "addedTriangles": 1404
+        },
+        {
+          "pose": "stable-arcade",
+          "pixelBounds": [
+            302,
+            0,
+            1280,
+            740
+          ],
+          "addedDraws": 7,
+          "addedTriangles": 1404
+        },
+        {
+          "pose": "stable-outside-north",
+          "pixelBounds": [
+            145,
+            0,
+            1280,
+            740
+          ],
+          "addedDraws": 7,
+          "addedTriangles": 1404
+        },
+        {
+          "pose": "stable-rear-face",
+          "pixelBounds": [
+            0,
+            0,
+            1223,
+            740
+          ],
+          "addedDraws": 7,
+          "addedTriangles": 1404
+        },
+        {
+          "pose": "stable-rear-corner",
+          "pixelBounds": [
+            0,
+            0,
+            926,
+            684
+          ],
+          "addedDraws": 7,
+          "addedTriangles": 1404
+        }
+      ],
+      "supportedEyes": [
+        {
+          "name": "stable-west-face",
+          "eye": [
+            -34,
+            1.7,
+            -44.7
+          ],
+          "target": [
+            -27.5,
+            2.7,
+            -47.1
+          ],
+          "ground": 0.05000000074505817
+        },
+        {
+          "name": "stable-west-corner",
+          "eye": [
+            -32,
+            1.7,
+            -57.9
+          ],
+          "target": [
+            -26,
+            2.65,
+            -53
+          ],
+          "ground": 0.05000000074505817
+        },
+        {
+          "name": "stable-arcade",
+          "eye": [
+            -25.2,
+            1.7,
+            -54.3
+          ],
+          "target": [
+            -14,
+            2.72,
+            -52
+          ],
+          "ground": 0.012000000104308128
+        },
+        {
+          "name": "stable-outside-north",
+          "eye": [
+            -22.4,
+            1.7,
+            -56.65
+          ],
+          "target": [
+            -18.6,
+            2.86,
+            -52.9
+          ],
+          "ground": 0.07999999821186077
+        },
+        {
+          "name": "stable-rear-face",
+          "eye": [
+            -22.2,
+            1.7,
+            -35.35
+          ],
+          "target": [
+            -19.8,
+            2.84,
+            -38.7
+          ],
+          "ground": 0.012000000104308128
+        },
+        {
+          "name": "stable-rear-corner",
+          "eye": [
+            -31.7,
+            1.7,
+            -35.9
+          ],
+          "target": [
+            -25.3,
+            2.65,
+            -39.8
+          ],
+          "ground": 0.05000000074505806
+        }
+      ],
+      "floorSamples": 2772,
+      "floorMisses": 0
+    },
+    "portrait": {
+      "shots": [
+        {
+          "pose": "stable-west-face",
+          "pixelBounds": [
+            0,
+            73,
+            390,
+            650
+          ],
+          "addedDraws": 5,
+          "addedTriangles": 972
+        },
+        {
+          "pose": "stable-west-corner",
+          "pixelBounds": [
+            0,
+            0,
+            390,
+            656
+          ],
+          "addedDraws": 7,
+          "addedTriangles": 1404
+        },
+        {
+          "pose": "stable-arcade",
+          "pixelBounds": [
+            0,
+            0,
+            390,
+            760
+          ],
+          "addedDraws": 5,
+          "addedTriangles": 972
+        },
+        {
+          "pose": "stable-outside-north",
+          "pixelBounds": [
+            0,
+            0,
+            390,
+            760
+          ],
+          "addedDraws": 7,
+          "addedTriangles": 1404
+        },
+        {
+          "pose": "stable-rear-face",
+          "pixelBounds": [
+            0,
+            0,
+            390,
+            760
+          ],
+          "addedDraws": 7,
+          "addedTriangles": 1404
+        },
+        {
+          "pose": "stable-rear-corner",
+          "pixelBounds": [
+            0,
+            0,
+            390,
+            703
+          ],
+          "addedDraws": 7,
+          "addedTriangles": 1404
+        }
+      ],
+      "supportedEyes": [
+        {
+          "name": "stable-west-face",
+          "eye": [
+            -34,
+            1.7,
+            -44.7
+          ],
+          "target": [
+            -27.5,
+            2.7,
+            -47.1
+          ],
+          "ground": 0.05000000074505817
+        },
+        {
+          "name": "stable-west-corner",
+          "eye": [
+            -32,
+            1.7,
+            -57.9
+          ],
+          "target": [
+            -26,
+            2.65,
+            -53
+          ],
+          "ground": 0.05000000074505817
+        },
+        {
+          "name": "stable-arcade",
+          "eye": [
+            -25.2,
+            1.7,
+            -54.3
+          ],
+          "target": [
+            -14,
+            2.72,
+            -52
+          ],
+          "ground": 0.012000000104308128
+        },
+        {
+          "name": "stable-outside-north",
+          "eye": [
+            -22.4,
+            1.7,
+            -56.65
+          ],
+          "target": [
+            -18.6,
+            2.86,
+            -52.9
+          ],
+          "ground": 0.07999999821186077
+        },
+        {
+          "name": "stable-rear-face",
+          "eye": [
+            -22.2,
+            1.7,
+            -35.35
+          ],
+          "target": [
+            -19.8,
+            2.84,
+            -38.7
+          ],
+          "ground": 0.012000000104308128
+        },
+        {
+          "name": "stable-rear-corner",
+          "eye": [
+            -31.7,
+            1.7,
+            -35.9
+          ],
+          "target": [
+            -25.3,
+            2.65,
+            -39.8
+          ],
+          "ground": 0.05000000074505806
+        }
+      ],
+      "floorSamples": 2772,
+      "floorMisses": 0
+    }
+  }
+}
