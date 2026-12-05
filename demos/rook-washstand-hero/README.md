@@ -220,3 +220,9 @@ Run `node workroom-geometry.mjs` after dependency setup for the floor, rear clos
 Add `vista=terrace` to the Rook walk. An angled stone terrace, shallow drying arcade and tapered garden tree separate the near shopfront from the distant gate. Plant bases sample the actual terrace soil; the crown uses individual leaf surfaces and casts shade without drawing all the planting a second time. All six existing route controls are unchanged, and the feature is outside the tested 18.073 m walk. It is an environment visibility experiment, not a walkable extension to the town or a replacement for the gate.
 
 `sluice-terrace.mjs` is the editable source; run `node terrace-geometry.mjs` to check its bounds and shadow batching. `terrace-proof.json` compares the exact route and the render counts across both Chrome layouts; disabled desktop images are pixel-matched to K20. This is not a native phone test, catalogue release or an art-score qualification.
+
+### Fitted stone road (K22, opt-in)
+
+Add `street=fitted` to the dry walk. The existing street plane receives non-repeating stone courses with uneven widths, chipped edges, softened wheel wear, and earth accumulating at the verge. The road and existing south drain course share a silt transition near the terrace. It's a matched visual option, not a change to paving height, grille openings, lane width, camera path, or collision. Rain and dusk keep their existing surfaces.
+
+`sluice-road.mjs` is the editable source for the generated 2,048 × 1,024 colour and relief maps. Both replace existing maps; no source texture is checked into Git. The shader adds local mineral variation. `fitted-road-proof.json` records set counts, desktop and portrait samples, and the exact disabled view comparison. Chrome results establish route and render-count invariance, not runtime or memory performance on a physical phone.

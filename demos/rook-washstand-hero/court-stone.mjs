@@ -140,9 +140,9 @@ export function installCourtStone(scene,court=false){
   triangles:parsed.g.index.count/3+2,visualOnly:true,limits,bounds:[bounds.min.toArray(),bounds.max.toArray()]};
 }
 
-export function dryDrainCourse(){
+export function dryDrainCourse(tieRoad=false){
  const mat=new T.MeshStandardMaterial({name:'Hand-laid gutter headers of the Rook court',color:'#ffffff',roughness:.91});
- mat.customProgramCacheKey=()=> 'rook-flag-drain/1';
+ mat.customProgramCacheKey=()=> tieRoad?'rook-flag-drain/road-1':'rook-flag-drain/1';
  mat.onBeforeCompile=s=>{
   s.vertexShader='varying vec3 rookFlag;\n'+s.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\n rookFlag=(modelMatrix*vec4(position,1.)).xyz;');
   s.fragmentShader=grit+s.fragmentShader.replace('#include <color_fragment>',`
@@ -165,6 +165,12 @@ export function dryDrainCourse(){
    vec3 mortar=vec3(.074,.065,.051)*(.74+.25*scale+.18*mica);
    float finish=(.75+.27*scale+.16*mica);
    diffuseColor.rgb*=mix(mortar,tint*finish,face);
+   ${tieRoad?`float cf=(p.x-9.96)/3.1;
+     float soil=(.48+.52*granular(vec3(p.x*6.7,z*12.5,19.4)))*exp(-cf*cf);
+     float wash=1.-smoothstep(2.08,2.38,z);
+     float retained=soil*(.31*wash+.13*(1.-face));
+     diffuseColor.rgb=mix(diffuseColor.rgb,diffuseColor.rgb*vec3(.85,.86,.68)+vec3(.029,.025,.006),retained);
+   `:''}
    float h=.0032*face+(scale-.5)*.0011+(mica-.5)*.00026;
    h*=1.-smoothstep(.003,.014,max(length(dFdx(p)),length(dFdy(p))));
   `).replace('#include <normal_fragment_maps>','#include <normal_fragment_maps>\n normal=flagRefine(-vViewPosition,normal,h);');

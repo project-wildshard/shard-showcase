@@ -256,4 +256,12 @@ patch("import {buildLandmark,instanceBarrelPair} from '../rook-sluice/sluice.mjs
 patch(" if(variant){instanceBarrelPair(scene,dress[1],dress[2]);dress.push(buildLandmark(scene));}",
       " if(variant){instanceBarrelPair(scene,dress[1],dress[2]);dress.push(buildLandmark(scene));}\n const terrace=variant&&opt.get('vista')==='terrace'?buildSluiceTerrace():null;\n if(terrace)scene.add(terrace);")
 patch("workBay:bay,", "workBay:bay,...(terrace?{sluiceTerrace:terrace.userData.terrace}:{}),")
+patch("import {buildSluiceTerrace} from './sluice-terrace.mjs';",
+      "import {buildSluiceTerrace} from './sluice-terrace.mjs';\nimport {fitSluiceRoad} from './sluice-road.mjs';")
+patch(" if(after){\n  // Long strips", " let roadProof=null;\n if(after){\n  // Long strips")
+patch("  addLayer(T,layers,'street',.6,0,45.6,5.00,.005);",
+      "  const street=addLayer(T,layers,'street',.6,0,45.6,5.00,.005);\n  if(opt.get('street')==='fitted'&&opt.get('light')!=='rain'&&!opt.has('dusk'))roadProof=fitSluiceRoad(street);")
+patch("workBay:bay,", "workBay:bay,...(roadProof?{sluiceRoad:roadProof}:{}),")
+patch("const drainRim=flagCourt?dryDrainCourse():null;",
+      "const drainRim=flagCourt?dryDrainCourse(!!roadProof):null;")
 (p/'study.generated.mjs').write_text(s)
