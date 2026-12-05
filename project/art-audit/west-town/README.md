@@ -69,3 +69,19 @@ unreviewed. No complete area passes the first tier.
 Next, dress the ground floors and street-facing corners together;
 carry the wider sidewalk/site approach into the civic plaza and
 Main Street. Keep whole-lot checks and all gate apertures.
+
+## Wave 02: doors, frames and masonry bases
+
+Thirty exposed frontages on 27 lots now share fitted lower and
+upper timber windows, dark doors, weathered masonry bases and
+shutters on the three vacant fronts. Six separate street/approach
+groups were treated from canonical placements without changing the
+lots. Eight eye-level comparisons per layout, with visible changes
+in all desktop views and seven portrait views. The outward Movers
+phone framing misses the new frontages; it is not a false pass.
+The ledger now records eight below-tier samples and no full area at 5.
+
+Next: pave the joins, make the civic plaza read as a real destination,
+and improve the flat verge outside Movers. Add physical corners and
+detail on any ground-level fronts still blank; one polished facade
+never stands for the building.

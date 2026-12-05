@@ -44,3 +44,23 @@ The original static build recreates the tracked 3,025-part semantic
 signature. Scope and geometry receipts are in proof.json. The native
 18-route proof from November 27 remains separate; this art pass does
 not change the source collision input or claim a new native test.
+
+## Wave 02: connected building fronts
+
+Run the exact seed-31 layout generator into the same baseline output:
+
+```sh
+node scripts/blender/west-town/town-plan.mjs > "$S/baseline/town-lots.json"
+```
+
+Compare `?batch=west-frontages` against `?batch=west-gates` at
+the same pose, using the same camera and lighting. The new cut stone
+bases, fitted doorway skins, glazed lower work windows, timber-framed
+upper panes and vacant-shop shutters cover the Range and Movers
+approaches, both back lanes, West entry and three existing closed
+Main Street frontages. All visible geometry is inside the canonical
+bounds of its lot. No new door, room, service or collider is added.
+
+After staging, run `node preview/frontages-test.mjs`. The Chromium
+comparison is in frontage-proof.json. Do not count one side of a house
+or an unseen section as qualified for 5/10.

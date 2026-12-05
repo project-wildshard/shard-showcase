@@ -1,0 +1,1188 @@
+{
+  "base": "abf33cba61c86d708a05ef2850253120eba54f85",
+  "sourceGLB": "75a7b7de3b847d7913a930ad6b69fe8eaf83eefebe0f79ef8806677e110b0cb2",
+  "originalLotsSHA256": "4d6a89bea6ee246169407d48bb14dfc44ecda6e5ccdcf23f5cc2ef494437d61d",
+  "geometry": {
+    "visualOnly": true,
+    "updatedLots": [
+      13,
+      14,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      27,
+      28,
+      33,
+      34,
+      29,
+      30,
+      35,
+      36,
+      37,
+      38,
+      12,
+      15,
+      41,
+      43,
+      44,
+      5,
+      3,
+      4
+    ],
+    "frontages": 30,
+    "faces": [
+      {
+        "lot": 13,
+        "face": "S",
+        "section": "north alley",
+        "kind": "house",
+        "laid": 50,
+        "door": true,
+        "windows": 2,
+        "upper": 4,
+        "edge": {
+          "x": -119.5,
+          "z": -36.4
+        },
+        "boundsXZ": [
+          -127,
+          -112,
+          -45.5,
+          -36
+        ],
+        "assetBounds": [
+          [
+            -126.54499816894531,
+            0.06799998879432678,
+            -36.37200164794922
+          ],
+          [
+            -112.45500183105469,
+            4.667999744415283,
+            -36.04399871826172
+          ]
+        ]
+      },
+      {
+        "lot": 14,
+        "face": "S",
+        "section": "north alley",
+        "kind": "house",
+        "laid": 42,
+        "door": true,
+        "windows": 2,
+        "upper": 12,
+        "edge": {
+          "x": -105.5,
+          "z": -36.4
+        },
+        "boundsXZ": [
+          -112,
+          -99,
+          -45.5,
+          -36
+        ],
+        "assetBounds": [
+          [
+            -111.54499816894531,
+            0.06799998879432678,
+            -36.37200164794922
+          ],
+          [
+            -99.45500183105469,
+            10.04800033569336,
+            -36.04399871826172
+          ]
+        ]
+      },
+      {
+        "lot": 19,
+        "face": "S",
+        "section": "north alley",
+        "kind": "house",
+        "laid": 36,
+        "door": true,
+        "windows": 2,
+        "upper": 3,
+        "edge": {
+          "x": -85.5,
+          "z": -36.4
+        },
+        "boundsXZ": [
+          -91,
+          -80,
+          -45.5,
+          -36
+        ],
+        "assetBounds": [
+          [
+            -90.54499816894531,
+            0.06799998879432678,
+            -36.37200164794922
+          ],
+          [
+            -80.45500183105469,
+            4.667999744415283,
+            -36.04399871826172
+          ]
+        ]
+      },
+      {
+        "lot": 20,
+        "face": "S",
+        "section": "north alley",
+        "kind": "house",
+        "laid": 50,
+        "door": true,
+        "windows": 2,
+        "upper": 8,
+        "edge": {
+          "x": -72.5,
+          "z": -36.4
+        },
+        "boundsXZ": [
+          -80,
+          -65,
+          -47.5,
+          -36
+        ],
+        "assetBounds": [
+          [
+            -79.54499816894531,
+            0.06799998879432678,
+            -36.37200164794922
+          ],
+          [
+            -65.45500183105469,
+            7.357999801635742,
+            -36.04399871826172
+          ]
+        ]
+      },
+      {
+        "lot": 21,
+        "face": "S",
+        "section": "north alley",
+        "kind": "house",
+        "laid": 31,
+        "door": true,
+        "windows": 2,
+        "upper": 9,
+        "edge": {
+          "x": -60,
+          "z": -36.4
+        },
+        "boundsXZ": [
+          -65,
+          -55,
+          -47.5,
+          -36
+        ],
+        "assetBounds": [
+          [
+            -64.54499816894531,
+            0.06799998879432678,
+            -36.37200164794922
+          ],
+          [
+            -55.45500183105469,
+            10.04800033569336,
+            -36.04399871826172
+          ]
+        ]
+      },
+      {
+        "lot": 22,
+        "face": "S",
+        "section": "north alley",
+        "kind": "house",
+        "laid": 42,
+        "door": true,
+        "windows": 2,
+        "upper": 12,
+        "edge": {
+          "x": -48.5,
+          "z": -36.4
+        },
+        "boundsXZ": [
+          -55,
+          -42,
+          -47.5,
+          -36
+        ],
+        "assetBounds": [
+          [
+            -54.54499816894531,
+            0.06799998879432678,
+            -36.37200164794922
+          ],
+          [
+            -42.45500183105469,
+            10.04800033569336,
+            -36.04399871826172
+          ]
+        ]
+      },
+      {
+        "lot": 23,
+        "face": "N",
+        "section": "north alley",
+        "kind": "house",
+        "laid": 45,
+        "door": true,
+        "windows": 2,
+        "upper": 8,
+        "edge": {
+          "x": -84,
+          "z": -31.6
+        },
+        "boundsXZ": [
+          -91,
+          -77,
+          -32,
+          -19
+        ],
+        "assetBounds": [
+          [
+            -90.54499816894531,
+            0.06799998879432678,
+            -31.95599937438965
+          ],
+          [
+            -77.45500183105469,
+            7.357999801635742,
+            -31.628000259399414
+          ]
+        ]
+      },
+      {
+        "lot": 24,
+        "face": "N",
+        "section": "north alley",
+        "kind": "house",
+        "laid": 30,
+        "door": true,
+        "windows": 2,
+        "upper": 6,
+        "edge": {
+          "x": -60.5,
+          "z": -31.6
+        },
+        "boundsXZ": [
+          -65,
+          -56,
+          -32,
+          -21
+        ],
+        "assetBounds": [
+          [
+            -64.54499816894531,
+            0.06799998879432678,
+            -31.95599937438965
+          ],
+          [
+            -56.45500183105469,
+            7.357999801635742,
+            -31.628000259399414
+          ]
+        ]
+      },
+      {
+        "lot": 25,
+        "face": "N",
+        "section": "north alley",
+        "kind": "house",
+        "laid": 46,
+        "door": true,
+        "windows": 2,
+        "upper": 8,
+        "edge": {
+          "x": -49,
+          "z": -31.6
+        },
+        "boundsXZ": [
+          -56,
+          -42,
+          -32,
+          -20
+        ],
+        "assetBounds": [
+          [
+            -55.54499816894531,
+            0.06799998879432678,
+            -31.95599937438965
+          ],
+          [
+            -42.45500183105469,
+            7.357999801635742,
+            -31.628000259399414
+          ]
+        ]
+      },
+      {
+        "lot": 27,
+        "face": "S",
+        "section": "south alley",
+        "kind": "house",
+        "laid": 50,
+        "door": true,
+        "windows": 2,
+        "upper": 4,
+        "edge": {
+          "x": -119.5,
+          "z": 31.6
+        },
+        "boundsXZ": [
+          -127,
+          -112,
+          20,
+          32
+        ],
+        "assetBounds": [
+          [
+            -126.54499816894531,
+            0.06799998879432678,
+            31.628000259399414
+          ],
+          [
+            -112.45500183105469,
+            4.667999744415283,
+            31.95599937438965
+          ]
+        ]
+      },
+      {
+        "lot": 28,
+        "face": "S",
+        "section": "south alley",
+        "kind": "house",
+        "laid": 42,
+        "door": true,
+        "windows": 2,
+        "upper": 8,
+        "edge": {
+          "x": -105.5,
+          "z": 31.6
+        },
+        "boundsXZ": [
+          -112,
+          -99,
+          19,
+          32
+        ],
+        "assetBounds": [
+          [
+            -111.54499816894531,
+            0.06799998879432678,
+            31.628000259399414
+          ],
+          [
+            -99.45500183105469,
+            7.357999801635742,
+            31.95599937438965
+          ]
+        ]
+      },
+      {
+        "lot": 33,
+        "face": "S",
+        "section": "south alley",
+        "kind": "house",
+        "laid": 32,
+        "door": true,
+        "windows": 2,
+        "upper": 3,
+        "edge": {
+          "x": -86,
+          "z": 31.6
+        },
+        "boundsXZ": [
+          -91,
+          -81,
+          21,
+          32
+        ],
+        "assetBounds": [
+          [
+            -90.54499816894531,
+            0.06799998879432678,
+            31.628000259399414
+          ],
+          [
+            -81.45500183105469,
+            4.667999744415283,
+            31.95599937438965
+          ]
+        ]
+      },
+      {
+        "lot": 34,
+        "face": "S",
+        "section": "south alley",
+        "kind": "house",
+        "laid": 45,
+        "door": true,
+        "windows": 2,
+        "upper": 8,
+        "edge": {
+          "x": -49,
+          "z": 31.6
+        },
+        "boundsXZ": [
+          -56,
+          -42,
+          20,
+          32
+        ],
+        "assetBounds": [
+          [
+            -55.54499816894531,
+            0.06799998879432678,
+            31.628000259399414
+          ],
+          [
+            -42.45500183105469,
+            7.357999801635742,
+            31.95599937438965
+          ]
+        ]
+      },
+      {
+        "lot": 29,
+        "face": "N",
+        "section": "south alley",
+        "kind": "house",
+        "laid": 42,
+        "door": true,
+        "windows": 2,
+        "upper": 4,
+        "edge": {
+          "x": -120.5,
+          "z": 36.4
+        },
+        "boundsXZ": [
+          -127,
+          -114,
+          36,
+          46.5
+        ],
+        "assetBounds": [
+          [
+            -126.54499816894531,
+            0.06799998879432678,
+            36.04399871826172
+          ],
+          [
+            -114.45500183105469,
+            4.667999744415283,
+            36.37200164794922
+          ]
+        ]
+      },
+      {
+        "lot": 30,
+        "face": "N",
+        "section": "south alley",
+        "kind": "house",
+        "laid": 49,
+        "door": true,
+        "windows": 2,
+        "upper": 12,
+        "edge": {
+          "x": -106.5,
+          "z": 36.4
+        },
+        "boundsXZ": [
+          -114,
+          -99,
+          36,
+          47.5
+        ],
+        "assetBounds": [
+          [
+            -113.54499816894531,
+            0.06799998879432678,
+            36.04399871826172
+          ],
+          [
+            -99.45500183105469,
+            10.04800033569336,
+            36.37200164794922
+          ]
+        ]
+      },
+      {
+        "lot": 35,
+        "face": "N",
+        "section": "south alley",
+        "kind": "house",
+        "laid": 42,
+        "door": true,
+        "windows": 2,
+        "upper": 8,
+        "edge": {
+          "x": -84.5,
+          "z": 36.4
+        },
+        "boundsXZ": [
+          -91,
+          -78,
+          36,
+          46.5
+        ],
+        "assetBounds": [
+          [
+            -90.54499816894531,
+            0.06799998879432678,
+            36.04399871826172
+          ],
+          [
+            -78.45500183105469,
+            7.357999801635742,
+            36.37200164794922
+          ]
+        ]
+      },
+      {
+        "lot": 36,
+        "face": "N",
+        "section": "south alley",
+        "kind": "house",
+        "laid": 42,
+        "door": true,
+        "windows": 2,
+        "upper": 8,
+        "edge": {
+          "x": -71.5,
+          "z": 36.4
+        },
+        "boundsXZ": [
+          -78,
+          -65,
+          36,
+          47.5
+        ],
+        "assetBounds": [
+          [
+            -77.54499816894531,
+            0.06799998879432678,
+            36.04399871826172
+          ],
+          [
+            -65.45500183105469,
+            7.357999801635742,
+            36.37200164794922
+          ]
+        ]
+      },
+      {
+        "lot": 37,
+        "face": "N",
+        "section": "south alley",
+        "kind": "house",
+        "laid": 43,
+        "door": true,
+        "windows": 2,
+        "upper": 12,
+        "edge": {
+          "x": -58.5,
+          "z": 36.4
+        },
+        "boundsXZ": [
+          -65,
+          -52,
+          36,
+          45.5
+        ],
+        "assetBounds": [
+          [
+            -64.54499816894531,
+            0.06799998879432678,
+            36.04399871826172
+          ],
+          [
+            -52.45500183105469,
+            10.04800033569336,
+            36.37200164794922
+          ]
+        ]
+      },
+      {
+        "lot": 38,
+        "face": "N",
+        "section": "south alley",
+        "kind": "house",
+        "laid": 32,
+        "door": true,
+        "windows": 2,
+        "upper": 6,
+        "edge": {
+          "x": -47,
+          "z": 36.4
+        },
+        "boundsXZ": [
+          -52,
+          -42,
+          36,
+          47.5
+        ],
+        "assetBounds": [
+          [
+            -51.54499816894531,
+            0.06799998879432678,
+            36.04399871826172
+          ],
+          [
+            -42.45500183105469,
+            7.357999801635742,
+            36.37200164794922
+          ]
+        ]
+      },
+      {
+        "lot": 12,
+        "face": "E",
+        "section": "Movers approach",
+        "kind": "house",
+        "laid": 35,
+        "door": false,
+        "windows": 2,
+        "upper": 6,
+        "edge": {
+          "x": -99.4,
+          "z": -53.75
+        },
+        "boundsXZ": [
+          -106,
+          -99,
+          -59,
+          -48.5
+        ],
+        "assetBounds": [
+          [
+            -99.37200164794922,
+            0.171999990940094,
+            -58.54499816894531
+          ],
+          [
+            -99.07150268554688,
+            10.057999610900879,
+            -48.95500183105469
+          ]
+        ]
+      },
+      {
+        "lot": 14,
+        "face": "E",
+        "section": "Movers approach",
+        "kind": "house",
+        "laid": 31,
+        "door": false,
+        "windows": 2,
+        "upper": 6,
+        "edge": {
+          "x": -99.4,
+          "z": -40.75
+        },
+        "boundsXZ": [
+          -112,
+          -99,
+          -45.5,
+          -36
+        ],
+        "assetBounds": [
+          [
+            -99.37200164794922,
+            0.171999990940094,
+            -45.04499816894531
+          ],
+          [
+            -99.07150268554688,
+            10.057999610900879,
+            -36.45500183105469
+          ]
+        ]
+      },
+      {
+        "lot": 15,
+        "face": "W",
+        "section": "Movers approach",
+        "kind": "house",
+        "laid": 38,
+        "door": false,
+        "windows": 2,
+        "upper": 4,
+        "edge": {
+          "x": -90.6,
+          "z": -53.25
+        },
+        "boundsXZ": [
+          -91,
+          -80,
+          -59,
+          -47.5
+        ],
+        "assetBounds": [
+          [
+            -90.92849731445312,
+            0.171999990940094,
+            -58.54499816894531
+          ],
+          [
+            -90.62799835205078,
+            7.357999801635742,
+            -47.95500183105469
+          ]
+        ]
+      },
+      {
+        "lot": 19,
+        "face": "W",
+        "section": "Movers approach",
+        "kind": "house",
+        "laid": 32,
+        "door": false,
+        "windows": 2,
+        "upper": 2,
+        "edge": {
+          "x": -90.6,
+          "z": -40.75
+        },
+        "boundsXZ": [
+          -91,
+          -80,
+          -45.5,
+          -36
+        ],
+        "assetBounds": [
+          [
+            -90.92849731445312,
+            0.171999990940094,
+            -45.04499816894531
+          ],
+          [
+            -90.62799835205078,
+            4.6579999923706055,
+            -36.45500183105469
+          ]
+        ]
+      },
+      {
+        "lot": 38,
+        "face": "E",
+        "section": "Range approach",
+        "kind": "house",
+        "laid": 38,
+        "door": false,
+        "windows": 2,
+        "upper": 4,
+        "edge": {
+          "x": -42.4,
+          "z": 41.75
+        },
+        "boundsXZ": [
+          -52,
+          -42,
+          36,
+          47.5
+        ],
+        "assetBounds": [
+          [
+            -42.37200164794922,
+            0.171999990940094,
+            36.45500183105469
+          ],
+          [
+            -42.07149887084961,
+            7.357999801635742,
+            47.04499816894531
+          ]
+        ]
+      },
+      {
+        "lot": 41,
+        "face": "E",
+        "section": "Range approach",
+        "kind": "house",
+        "laid": 38,
+        "door": false,
+        "windows": 2,
+        "upper": 6,
+        "edge": {
+          "x": -42.4,
+          "z": 53.25
+        },
+        "boundsXZ": [
+          -60,
+          -42,
+          47.5,
+          59
+        ],
+        "assetBounds": [
+          [
+            -42.37200164794922,
+            0.171999990940094,
+            47.95500183105469
+          ],
+          [
+            -42.07149887084961,
+            10.057999610900879,
+            58.54499816894531
+          ]
+        ]
+      },
+      {
+        "lot": 43,
+        "face": "W",
+        "section": "Range approach",
+        "kind": "house",
+        "laid": 46,
+        "door": false,
+        "windows": 2,
+        "upper": 4,
+        "edge": {
+          "x": -29.6,
+          "z": 42
+        },
+        "boundsXZ": [
+          -30,
+          -9,
+          35,
+          49
+        ],
+        "assetBounds": [
+          [
+            -29.928499221801758,
+            0.171999990940094,
+            35.45500183105469
+          ],
+          [
+            -29.628000259399414,
+            7.357999801635742,
+            48.54499816894531
+          ]
+        ]
+      },
+      {
+        "lot": 44,
+        "face": "W",
+        "section": "Range approach",
+        "kind": "house",
+        "laid": 31,
+        "door": false,
+        "windows": 2,
+        "upper": 6,
+        "edge": {
+          "x": -29.6,
+          "z": 54
+        },
+        "boundsXZ": [
+          -30,
+          -10,
+          49,
+          59
+        ],
+        "assetBounds": [
+          [
+            -29.928499221801758,
+            0.171999990940094,
+            49.45500183105469
+          ],
+          [
+            -29.628000259399414,
+            10.057999610900879,
+            58.54499816894531
+          ]
+        ]
+      },
+      {
+        "lot": 5,
+        "face": "N",
+        "section": "West approach",
+        "kind": "tolet",
+        "laid": 53,
+        "door": false,
+        "windows": 0,
+        "upper": 0,
+        "edge": {
+          "x": -112,
+          "z": 6.4
+        },
+        "boundsXZ": [
+          -120,
+          -104,
+          6,
+          18
+        ],
+        "assetBounds": [
+          [
+            -119.54499816894531,
+            0.171999990940094,
+            6.078000068664551
+          ],
+          [
+            -104.45500183105469,
+            2.4800000190734863,
+            6.349999904632568
+          ]
+        ]
+      },
+      {
+        "lot": 3,
+        "face": "S",
+        "section": "Main Street",
+        "kind": "tolet",
+        "laid": 46,
+        "door": false,
+        "windows": 0,
+        "upper": 0,
+        "edge": {
+          "x": -82,
+          "z": -6.4
+        },
+        "boundsXZ": [
+          -89,
+          -75,
+          -18,
+          -6
+        ],
+        "assetBounds": [
+          [
+            -88.54499816894531,
+            0.171999990940094,
+            -6.349999904632568
+          ],
+          [
+            -75.45500183105469,
+            2.4800000190734863,
+            -6.078000068664551
+          ]
+        ]
+      },
+      {
+        "lot": 4,
+        "face": "N",
+        "section": "Main Street",
+        "kind": "tolet",
+        "laid": 47,
+        "door": false,
+        "windows": 0,
+        "upper": 0,
+        "edge": {
+          "x": -82,
+          "z": 6.4
+        },
+        "boundsXZ": [
+          -89,
+          -75,
+          6,
+          18
+        ],
+        "assetBounds": [
+          [
+            -88.54499816894531,
+            0.171999990940094,
+            6.078000068664551
+          ],
+          [
+            -75.45500183105469,
+            2.4800000190734863,
+            6.349999904632568
+          ]
+        ]
+      }
+    ],
+    "newDraws": 3,
+    "triangles": 75688
+  },
+  "layouts": {
+    "desktop": {
+      "shots": [
+        {
+          "key": "range-in",
+          "visualChangeBounds": [
+            0,
+            0,
+            1280,
+            563
+          ],
+          "drawDelta": 4,
+          "triangleDelta": 110856
+        },
+        {
+          "key": "range-town",
+          "visualChangeBounds": [
+            0,
+            0,
+            1280,
+            614
+          ],
+          "drawDelta": 4,
+          "triangleDelta": 110856
+        },
+        {
+          "key": "movers-out",
+          "visualChangeBounds": [
+            0,
+            0,
+            1280,
+            637
+          ],
+          "drawDelta": 4,
+          "triangleDelta": 110856
+        },
+        {
+          "key": "mov-frontage",
+          "visualChangeBounds": [
+            481,
+            0,
+            930,
+            705
+          ],
+          "drawDelta": 4,
+          "triangleDelta": 110856
+        },
+        {
+          "key": "west-in",
+          "visualChangeBounds": [
+            562,
+            362,
+            978,
+            480
+          ],
+          "drawDelta": 4,
+          "triangleDelta": 110856
+        },
+        {
+          "key": "alley-n",
+          "visualChangeBounds": [
+            64,
+            0,
+            700,
+            740
+          ],
+          "drawDelta": 4,
+          "triangleDelta": 110856
+        },
+        {
+          "key": "alley-s",
+          "visualChangeBounds": [
+            64,
+            0,
+            1280,
+            740
+          ],
+          "drawDelta": 4,
+          "triangleDelta": 110856
+        },
+        {
+          "key": "shutters-closed",
+          "visualChangeBounds": [
+            397,
+            258,
+            1280,
+            497
+          ],
+          "drawDelta": 4,
+          "triangleDelta": 110856
+        }
+      ],
+      "routeSurfaceProbes": 693,
+      "missingSurface": 0
+    },
+    "portrait": {
+      "shots": [
+        {
+          "key": "range-in",
+          "visualChangeBounds": [
+            0,
+            236,
+            390,
+            465
+          ],
+          "drawDelta": 4,
+          "triangleDelta": 110856
+        },
+        {
+          "key": "range-town",
+          "visualChangeBounds": [
+            247,
+            11,
+            390,
+            516
+          ],
+          "drawDelta": 4,
+          "triangleDelta": 110856
+        },
+        {
+          "key": "movers-out",
+          "visualChangeBounds": null,
+          "drawDelta": 4,
+          "triangleDelta": 110856
+        },
+        {
+          "key": "mov-frontage",
+          "visualChangeBounds": [
+            32,
+            0,
+            390,
+            685
+          ],
+          "drawDelta": 4,
+          "triangleDelta": 110856
+        },
+        {
+          "key": "west-in",
+          "visualChangeBounds": [
+            116,
+            382,
+            390,
+            452
+          ],
+          "drawDelta": 4,
+          "triangleDelta": 110856
+        },
+        {
+          "key": "alley-n",
+          "visualChangeBounds": [
+            0,
+            0,
+            256,
+            535
+          ],
+          "drawDelta": 4,
+          "triangleDelta": 110856
+        },
+        {
+          "key": "alley-s",
+          "visualChangeBounds": [
+            0,
+            0,
+            390,
+            553
+          ],
+          "drawDelta": 4,
+          "triangleDelta": 110856
+        },
+        {
+          "key": "shutters-closed",
+          "visualChangeBounds": [
+            0,
+            368,
+            177,
+            511
+          ],
+          "drawDelta": 4,
+          "triangleDelta": 110856
+        }
+      ],
+      "routeSurfaceProbes": 693,
+      "missingSurface": 0
+    }
+  },
+  "status": "Staged visual comparison only. No native movement or shipped build."
+}
