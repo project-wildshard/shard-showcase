@@ -65,6 +65,8 @@ W0b-LOT-08,gatehouse 08,gatehouse,-12.5,1.7,-12.5,north-east,to verify,,,,5,unre
 W0b-LOT-08,gatehouse 08,gatehouse,-12.5,1.7,-12.5,south-east,to verify,,,,5,unreviewed
 W0b-LOT-08,gatehouse 08,gatehouse,-12.5,1.7,-12.5,south-west,sampled staged player-height view,west-town-breadth/cross-passages-proof.json:lot-08-south-west desktop,west-town-breadth/cross-passages-proof.json:lot-08-south-west portrait,4.0,5,"sampled, below tier"
 W0b-LOT-08,gatehouse 08,gatehouse,-12.5,1.7,-12.5,north-west,paired corner captures; visual grade pending,west-town-breadth/cross-passages-proof.json:lot-08-north-west desktop,west-town-breadth/cross-passages-proof.json:lot-08-north-west portrait,,5,unreviewed
+W0b-LOT-08,gatehouse 08,gatehouse,-12.55,13,-12.35,roof plaza outlook,staged roof eye-height; native access pending,west-town-breadth/roofline-proof.json:gatehouse-n-roof-plaza desktop,west-town-breadth/roofline-proof.json:gatehouse-n-roof-plaza portrait,4.5,5,"sampled, below tier"
+W0b-LOT-08,gatehouse 08,gatehouse,-12.43,13,-12.65,roof edge,staged roof eye-height; native access pending,west-town-breadth/roofline-proof.json:gatehouse-n-roof-edge desktop,west-town-breadth/roofline-proof.json:gatehouse-n-roof-edge portrait,3.5,5,"sampled, below tier"
 W0b-LOT-09,gatehouse 09,gatehouse,-12.5,1.7,12.5,north,paired images captured; visual grade pending,west-town-breadth/street-walls-proof.json:lot-09-north desktop,west-town-breadth/street-walls-proof.json:lot-09-north portrait,,5,unreviewed
 W0b-LOT-09,gatehouse 09,gatehouse,-12.5,1.7,12.5,east,to verify,,,,5,unreviewed
 W0b-LOT-09,gatehouse 09,gatehouse,-12.5,1.7,12.5,south,paired images captured; visual grade pending,west-town-breadth/street-walls-proof.json:lot-09-south desktop,west-town-breadth/street-walls-proof.json:lot-09-south portrait,,5,unreviewed
@@ -73,6 +75,8 @@ W0b-LOT-09,gatehouse 09,gatehouse,-12.5,1.7,12.5,north-east,to verify,,,,5,unrev
 W0b-LOT-09,gatehouse 09,gatehouse,-12.5,1.7,12.5,south-east,to verify,,,,5,unreviewed
 W0b-LOT-09,gatehouse 09,gatehouse,-12.5,1.7,12.5,south-west,paired corner captures; visual grade pending,west-town-breadth/cross-passages-proof.json:lot-09-south-west desktop,west-town-breadth/cross-passages-proof.json:lot-09-south-west portrait,,5,unreviewed
 W0b-LOT-09,gatehouse 09,gatehouse,-12.5,1.7,12.5,north-west,sampled staged player-height view,west-town-breadth/cross-passages-proof.json:lot-09-north-west desktop,west-town-breadth/cross-passages-proof.json:lot-09-north-west portrait,4.0,5,"sampled, below tier"
+W0b-LOT-09,gatehouse 09,gatehouse,-12.5,13,12.4,roof plaza outlook,staged roof eye-height; native access pending,west-town-breadth/roofline-proof.json:gatehouse-s-roof-plaza desktop,west-town-breadth/roofline-proof.json:gatehouse-s-roof-plaza portrait,4.5,5,"sampled, below tier"
+W0b-LOT-09,gatehouse 09,gatehouse,-12.57,13,12.65,roof edge,staged roof eye-height; native access pending,west-town-breadth/roofline-proof.json:gatehouse-s-roof-edge desktop,west-town-breadth/roofline-proof.json:gatehouse-s-roof-edge portrait,3.5,5,"sampled, below tier"
 W0b-LOT-10,house 10,house,-122.5,1.7,-53.75,north,to verify,,,,5,unreviewed
 W0b-LOT-10,house 10,house,-122.5,1.7,-53.75,east,to verify,,,,5,unreviewed
 W0b-LOT-10,house 10,house,-122.5,1.7,-53.75,south,portrait crop too tight; reposition camera,west-town-breadth/street-walls-proof.json:lot-10-south desktop,west-town-breadth/street-walls-proof.json:lot-10-south portrait,,5,unreviewed

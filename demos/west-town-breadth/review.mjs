@@ -1,3 +1,4 @@
+import {finishRoofline} from './roofline.mjs';
 import {finishStreetWalls} from './street-walls.mjs';
 import {lotSweep} from './lot-sweep.mjs';
 import * as T from 'three';
@@ -41,7 +42,8 @@ const floorY=(x,z)=>{
 };
 const b0=new T.Box3().setFromObject(base,true);
 const opt=new URLSearchParams(location.search);
-const passages=opt.get('batch')==='west-cross-passages';
+const roofline=opt.get('batch')==='west-roofline';
+const passages=roofline||opt.get('batch')==='west-cross-passages';
 const walls=passages||opt.get('batch')==='west-street-walls';
 const batch=walls?'west-gate-links':opt.get('batch');
 const caseProof=['west-gates','west-frontages','west-civic','west-envelopes','west-landscape','west-gate-links'].includes(batch)?renovateApproaches({T,scene,base,floorY,civic:['west-civic','west-envelopes','west-landscape','west-gate-links'].includes(batch),outer:['west-landscape','west-gate-links'].includes(batch),remaining:batch==='west-gate-links',passages}):null;
@@ -57,15 +59,23 @@ const envelopeProof=['west-envelopes','west-landscape','west-gate-links'].includ
 const landscapeProof=['west-landscape','west-gate-links'].includes(batch)?dressOuterVerges({scene,base,floorY}):null;
 const gateLinkProof=batch==='west-gate-links'?dressGateLinks({scene,floorY}):null;
 const wallFinish=walls?finishStreetWalls({base}):null;
+const rooflineProof=roofline?finishRoofline({base,lots:townLots}):null;
 const footprints=[],viewSeats=new Map();
 for(const [name,p] of Object.entries(poses)){
  const [x,y,z]=p.eye;
  if(p.surface==='roof'){
   ray.set(top.set(x,y-.04,z),down);ray.far=3.4;
-  const roof=ray.intersectObjects(floor,false).find(h=>/Zip.?House.*(rooftop.?plane|flat.?cyan.?shell)|Landing.?pad|roof.?deck/i.test(h.object.name));
+  const roof=ray.intersectObjects(floor,false).find(h=>{
+   if(p.roofLot){
+    if(!/w0b roof2/i.test(h.object.material?.name??''))return false;
+    for(let o=h.object;o&&o!==base;o=o.parent){const m=o.name.match(/LOT[^0-9]*([0-9]+)/i);if(m&&Number(m[1])===p.roofLot)return true;}
+    return false;
+   }
+   return /Zip.?House.*(rooftop.?plane|flat.?cyan.?shell)|Landing.?pad|roof.?deck/i.test(h.object.name);
+  });
   if(!roof)throw Error('No supported rooftop deck at the sampled eye point');
   const seat=[x,roof.point.y+1.7,z];viewSeats.set(name,seat);
-  footprints.push({name,eye:seat,target:p.aim,ground:roof.point.y,support:roof.object.name,stage:'landed roof look'});
+  footprints.push({name,eye:seat,target:p.aim,ground:roof.point.y,support:roof.object.name,stage:p.roofLot?'staged W9b gatehouse roof':'landed roof look'});
  }else if(p.surface==='air'){
   footprints.push({name,eye:p.eye,target:p.aim,ground:null,stage:'staged cable arrival'});
  }else footprints.push({name,eye:p.eye,target:p.aim,ground:floorY(x,z)});
@@ -79,5 +89,5 @@ window.reviewAt=key=>{
  renderer.render(scene,camera);
  return {key,draws:renderer.info.render.calls,triangles:renderer.info.render.triangles};
 };
-window.reviewReceipt=()=>({bounds:[b0.min.toArray(),b0.max.toArray()],footprints,approaches:caseProof,frontages:frontageProof,civic:plazaProof,envelopes:envelopeProof,landscape:landscapeProof,gateLinks:gateLinkProof,wallFinish,source:'Exact tracked Range Gate predecessor'});
+window.reviewReceipt=()=>({bounds:[b0.min.toArray(),b0.max.toArray()],footprints,approaches:caseProof,frontages:frontageProof,civic:plazaProof,envelopes:envelopeProof,landscape:landscapeProof,gateLinks:gateLinkProof,wallFinish,roofline:rooflineProof,source:'Exact tracked Range Gate predecessor'});
 window.reviewAt('range-in');document.documentElement.dataset.ready='true';

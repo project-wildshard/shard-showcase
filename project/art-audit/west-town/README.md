@@ -157,3 +157,13 @@ flat upper walls and incomplete street furniture remain. Six
 preliminary corner grades bring the ledger to 38 of 401 views below
 5/10. No complete area passes. The other corner pairs stay ungraded;
 ray support and line of sight do not prove public access.
+
+## Wave 09: rooflines and two East Gatehouse decks
+
+Finish 42 lot coping primitives and 35 selected roof primitives
+in building-specific materials, without moving the skyline or
+adding route geometry. The gatehouse decks now use weathered
+stone rather than cyan tile. Other roofs are skyline context,
+not new walks. Four W9b roof views are added to the ledger, with
+only staged support verified. There are 405 candidate views
+and 42 preliminarily graded below 5/10. No complete area passes.

@@ -146,3 +146,14 @@ cuts are not asserted to be public traversal routes. Use
 for the corner pairs. This tests both adjacent wall rays at a
 ground-supported staged eye. The six named down-lane poses can
 also be captured with the original capture script.
+
+## Wave 09: roofline material families and East Gatehouse views
+
+Compare `?batch=west-roofline` with `?batch=west-cross-passages`.
+Existing coping and selected roof primitives now distinguish the
+stone gatehouse, tiled market and residential groups. The Zip House,
+landings, town bounds and route geometry are unchanged. The two
+W9b gatehouse decks are sampled from their original roof support:
+looking back over the plaza and looking along each edge. These are
+staged looks, not a native climb or proof of the outdoor East scene.
+See roofline-proof.json for the eight matched poses in each layout.

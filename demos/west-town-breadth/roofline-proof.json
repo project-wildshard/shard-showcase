@@ -1,0 +1,389 @@
+{
+  "parentArt": "3580d89260c242aef7490ac60de778c7ff4e0083",
+  "sourceGLBSHA256": "75a7b7de3b847d7913a930ad6b69fe8eaf83eefebe0f79ef8806677e110b0cb2",
+  "scope": "Existing roof decks and trim only. Ordinary house roofs are skyline context, not new playable decks. East gatehouse views are staged on the verified roof mesh and do not prove player access, collision or the separate East exterior.",
+  "roofline": {
+    "scope": {
+      "gate": [
+        8,
+        9
+      ],
+      "market": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "village": [
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44
+      ]
+    },
+    "meshCount": {
+      "deck": 35,
+      "coping": 42
+    },
+    "preservedGateRoofMesh": [
+      "LOT_08_gatehouse_3",
+      "LOT_09_gatehouse_3"
+    ],
+    "visualOnly": true,
+    "addedMeshes": 0
+  },
+  "layouts": {
+    "desktop": {
+      "support": [
+        {
+          "name": "gatehouse-n-roof-plaza",
+          "eye": [
+            -12.55,
+            13.000000190734863,
+            -12.35
+          ],
+          "target": [
+            -33.3,
+            3.3,
+            -0.8
+          ],
+          "ground": 11.300000190734863,
+          "support": "LOT_08_gatehouse_3",
+          "stage": "staged W9b gatehouse roof"
+        },
+        {
+          "name": "gatehouse-s-roof-plaza",
+          "eye": [
+            -12.5,
+            13.000000190734863,
+            12.4
+          ],
+          "target": [
+            -33.3,
+            3.1,
+            0.18
+          ],
+          "ground": 11.300000190734863,
+          "support": "LOT_09_gatehouse_3",
+          "stage": "staged W9b gatehouse roof"
+        },
+        {
+          "name": "gatehouse-n-roof-edge",
+          "eye": [
+            -12.43,
+            13.000000190734863,
+            -12.65
+          ],
+          "target": [
+            -10,
+            11.3,
+            -7.9
+          ],
+          "ground": 11.300000190734863,
+          "support": "LOT_08_gatehouse_3",
+          "stage": "staged W9b gatehouse roof"
+        },
+        {
+          "name": "gatehouse-s-roof-edge",
+          "eye": [
+            -12.57,
+            13.000000190734863,
+            12.65
+          ],
+          "target": [
+            -10,
+            11.3,
+            7.94
+          ],
+          "ground": 11.300000190734863,
+          "support": "LOT_09_gatehouse_3",
+          "stage": "staged W9b gatehouse roof"
+        }
+      ],
+      "shots": [
+        {
+          "pose": "gatehouse-n-roof-plaza",
+          "changedPixels": [
+            0,
+            85,
+            1280,
+            740
+          ],
+          "draws": 742,
+          "triangles": 393157
+        },
+        {
+          "pose": "gatehouse-s-roof-plaza",
+          "changedPixels": [
+            0,
+            82,
+            1280,
+            740
+          ],
+          "draws": 2308,
+          "triangles": 1263017
+        },
+        {
+          "pose": "gatehouse-n-roof-edge",
+          "changedPixels": [
+            0,
+            194,
+            1280,
+            740
+          ],
+          "draws": 340,
+          "triangles": 247127
+        },
+        {
+          "pose": "gatehouse-s-roof-edge",
+          "changedPixels": [
+            0,
+            208,
+            1280,
+            740
+          ],
+          "draws": 752,
+          "triangles": 547726
+        },
+        {
+          "pose": "zip-landed",
+          "changedPixels": [
+            0,
+            259,
+            1280,
+            478
+          ],
+          "draws": 622,
+          "triangles": 323666
+        },
+        {
+          "pose": "stable-in",
+          "changedPixels": [
+            397,
+            66,
+            1021,
+            355
+          ],
+          "draws": 1147,
+          "triangles": 516658
+        },
+        {
+          "pose": "east-in",
+          "changedPixels": [
+            290,
+            0,
+            999,
+            366
+          ],
+          "draws": 1911,
+          "triangles": 884002
+        },
+        {
+          "pose": "range-town",
+          "changedPixels": [
+            0,
+            0,
+            760,
+            361
+          ],
+          "draws": 1297,
+          "triangles": 974884
+        }
+      ],
+      "groundSamples": 2673,
+      "misses": 0
+    },
+    "portrait": {
+      "support": [
+        {
+          "name": "gatehouse-n-roof-plaza",
+          "eye": [
+            -12.55,
+            13.000000190734863,
+            -12.35
+          ],
+          "target": [
+            -33.3,
+            3.3,
+            -0.8
+          ],
+          "ground": 11.300000190734863,
+          "support": "LOT_08_gatehouse_3",
+          "stage": "staged W9b gatehouse roof"
+        },
+        {
+          "name": "gatehouse-s-roof-plaza",
+          "eye": [
+            -12.5,
+            13.000000190734863,
+            12.4
+          ],
+          "target": [
+            -33.3,
+            3.1,
+            0.18
+          ],
+          "ground": 11.300000190734863,
+          "support": "LOT_09_gatehouse_3",
+          "stage": "staged W9b gatehouse roof"
+        },
+        {
+          "name": "gatehouse-n-roof-edge",
+          "eye": [
+            -12.43,
+            13.000000190734863,
+            -12.65
+          ],
+          "target": [
+            -10,
+            11.3,
+            -7.9
+          ],
+          "ground": 11.300000190734863,
+          "support": "LOT_08_gatehouse_3",
+          "stage": "staged W9b gatehouse roof"
+        },
+        {
+          "name": "gatehouse-s-roof-edge",
+          "eye": [
+            -12.57,
+            13.000000190734863,
+            12.65
+          ],
+          "target": [
+            -10,
+            11.3,
+            7.94
+          ],
+          "ground": 11.300000190734863,
+          "support": "LOT_09_gatehouse_3",
+          "stage": "staged W9b gatehouse roof"
+        }
+      ],
+      "shots": [
+        {
+          "pose": "gatehouse-n-roof-plaza",
+          "changedPixels": [
+            0,
+            96,
+            390,
+            760
+          ],
+          "draws": 400,
+          "triangles": 282947
+        },
+        {
+          "pose": "gatehouse-s-roof-plaza",
+          "changedPixels": [
+            0,
+            98,
+            390,
+            760
+          ],
+          "draws": 1418,
+          "triangles": 567488
+        },
+        {
+          "pose": "gatehouse-n-roof-edge",
+          "changedPixels": [
+            0,
+            310,
+            390,
+            760
+          ],
+          "draws": 167,
+          "triangles": 198525
+        },
+        {
+          "pose": "gatehouse-s-roof-edge",
+          "changedPixels": [
+            0,
+            310,
+            390,
+            760
+          ],
+          "draws": 134,
+          "triangles": 197594
+        },
+        {
+          "pose": "zip-landed",
+          "changedPixels": [
+            0,
+            291,
+            390,
+            474
+          ],
+          "draws": 313,
+          "triangles": 241662
+        },
+        {
+          "pose": "stable-in",
+          "changedPixels": [
+            0,
+            69,
+            390,
+            364
+          ],
+          "draws": 813,
+          "triangles": 403097
+        },
+        {
+          "pose": "east-in",
+          "changedPixels": [
+            0,
+            313,
+            390,
+            375
+          ],
+          "draws": 404,
+          "triangles": 280928
+        },
+        {
+          "pose": "range-town",
+          "changedPixels": [
+            0,
+            0,
+            319,
+            372
+          ],
+          "draws": 552,
+          "triangles": 332426
+        }
+      ],
+      "groundSamples": 2673,
+      "misses": 0
+    }
+  }
+}

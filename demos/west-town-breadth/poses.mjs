@@ -39,4 +39,8 @@ export const poses={
  'gatehouse-inner-north':{eye:[-18.39,1.790,-18.52],aim:[-18.39,1.98,-6.40],f:63},
  'gatehouse-inner-south':{eye:[-18.39,1.790,18.54],aim:[-18.39,1.98,6.40],f:63},
  'park-inter-row-gap':{eye:[-110.8,1.712,48.49],aim:[-100.4,1.86,48.49],f:61},
+ 'gatehouse-n-roof-plaza':{eye:[-12.55,13.9,-12.35],aim:[-33.3,3.30,-.8],f:60,surface:'roof',roofLot:8},
+ 'gatehouse-s-roof-plaza':{eye:[-12.5,13.9,12.4],aim:[-33.3,3.10,.18],f:60,surface:'roof',roofLot:9},
+ 'gatehouse-n-roof-edge':{eye:[-12.43,13.9,-12.65],aim:[-10.0,11.3,-7.90],f:63,surface:'roof',roofLot:8},
+ 'gatehouse-s-roof-edge':{eye:[-12.57,13.9,12.65],aim:[-10.0,11.3,7.94],f:63,surface:'roof',roofLot:9},
 };
