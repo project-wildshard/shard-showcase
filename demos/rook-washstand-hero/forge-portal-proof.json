@@ -1,0 +1,107 @@
+{
+  "parent": "e561a0c6dc27f56687f3f82a48bdd549740eea94",
+  "scope": "Cut-stone jambs and waned oak head over the existing non-walkable forge opening. No traversal, light or shop interior changes.",
+  "geometry": {
+    "portal": {
+      "jambUnits": 16,
+      "openSpanM": 1.82,
+      "visualOnly": true
+    },
+    "bounds": [
+      [
+        -1.3378634452819824,
+        0.005928719416260719,
+        -0.30687999725341797
+      ],
+      [
+        1.3446128368377686,
+        2.911013603210449,
+        0.2880000174045563
+      ]
+    ],
+    "fronts": [
+      0.23608164489269257,
+      0.25438728928566
+    ],
+    "jambFaceRays": 14,
+    "openingRays": 35,
+    "anvilReach": [
+      -3.1,
+      -2.7,
+      -2.3,
+      -1.9,
+      -1.5,
+      -1.05,
+      -0.62,
+      -0.13,
+      0.4,
+      0.8
+    ]
+  },
+  "layouts": {
+    "desktop": {
+      "pathM": 18.07276245958135,
+      "collision": {
+        "tested": 847,
+        "miss": 0,
+        "min": -0.056999996304512246,
+        "max": 1.4603143139169106e-09,
+        "objectOverlap": 0
+      },
+      "samples": 30,
+      "drawDelta": [
+        0,
+        3
+      ],
+      "triangleDelta": [
+        -72,
+        2068
+      ],
+      "peakDraws": {
+        "t": 0,
+        "draws": 651,
+        "triangles": 860612
+      },
+      "peakTriangles": {
+        "t": 0,
+        "draws": 651,
+        "triangles": 860612
+      }
+    },
+    "portrait": {
+      "pathM": 18.07276245958135,
+      "collision": {
+        "tested": 847,
+        "miss": 0,
+        "min": -0.056999996304512246,
+        "max": 1.4603143139169106e-09,
+        "objectOverlap": 0
+      },
+      "samples": 29,
+      "drawDelta": [
+        0,
+        3
+      ],
+      "triangleDelta": [
+        -72,
+        2068
+      ],
+      "peakDraws": {
+        "t": 0,
+        "draws": 527,
+        "triangles": 804377
+      },
+      "peakTriangles": {
+        "t": 0,
+        "draws": 527,
+        "triangles": 804377
+      }
+    }
+  },
+  "disabledExactSHA256": {
+    "approach": "c8dc0075ca7d71a9202f7425db7f389bc9cb95be62406dfd050ab47960916283",
+    "basin": "68dbf63637581dd4a909263e8ea273a2db594dcd1ea329ce42f8265effea7623",
+    "departure": "55b212da28d935f995eb8b9f56901211ddc69e78e30df9881bc4f986eb0cd07c",
+    "detail": "38c63e91227493e08f5c7b9bbe4aead1d83d7755867bf36c0a1254b87e7064ba"
+  }
+}

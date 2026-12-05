@@ -225,6 +225,13 @@ arcade(" for(const x of [-6.21,-4.23,-2.20,2.2,4.23,6.21]){",
   for(let r=0;r<2;r++)faceStone(detail,.293,.244,.235,3.512,.151+r*.27,.059,440+r);
  }
  for(const x of [-6.21,-4.23,-2.20,2.2,4.23,6.21]){""")
+ctx="import {buildForgePortal} from './forge-portal.mjs';\n"+ctx
+arcade(" for(const x of [-1.02,1.02])tile(detail,walnut,x,1.55,.028,.145,2.69,.248);\n tile(detail,walnut,0,2.83,.108,2.41,.169,.255);", """ const stoneForge=openRoom&&new URLSearchParams(location.search).get('forgeFront')==='quoin';
+ if(stoneForge)g.add(buildForgePortal());
+ else{
+  for(const x of [-1.02,1.02])tile(detail,walnut,x,1.55,.028,.145,2.69,.248);
+  tile(detail,walnut,0,2.83,.108,2.41,.169,.255);
+ }""")
 (p/'baseline.generated.mjs').write_text(ctx)
 s=(p/'../rook-after-rain/study.generated.mjs').read_text()
 def patch(a,b):
@@ -332,4 +339,6 @@ patch("workBay:bay,", "workBay:bay,...(washRill?{washRill}:{}),...(stoneRill?{st
 patch("import {crosslight} from './crosslight.mjs';","import {crosslight} from './crosslight.mjs';\nimport {applyShopDaylight} from './shop-daylight.mjs';")
 patch(" const hit=new T.Raycaster(),down=new T.Vector3(0,-1,0);"," const shopDay=daylightStudy&&opt.get('shopLight')==='aperture'?applyShopDaylight({scene,workshop:liveBay}):null;\n const hit=new T.Raycaster(),down=new T.Vector3(0,-1,0);")
 patch("workBay:bay,", "workBay:bay,...(shopDay?{shopDay}:{}),")
+patch("const arcadeRoot=scene.getObjectByName", "const portal=scene.getObjectByName('Rook cut-stone forge portal');\n const arcadeRoot=scene.getObjectByName")
+patch("workBay:bay,", "workBay:bay,...(portal?{forgePortal:portal.userData.portal}:{}),")
 (p/'study.generated.mjs').write_text(s)

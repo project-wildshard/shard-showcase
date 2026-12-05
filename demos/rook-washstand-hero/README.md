@@ -371,3 +371,15 @@ rail, lighting, forge, bellows, camera rail and collision do not move.
 Omit the option for K31. Run
 `node demos/rook-washstand-hero/repair-bench-test.mjs` to verify sightlines
 from ten street positions, the old workshop footprint, and four leg seats.
+
+### K33: cut-stone forge frame
+
+On the K32 route, add `&forgeFront=quoin` to replace the forge opening's
+straight timber trim with two battered stone jambs and a shaped oak
+lintel. The cooler, heavier stone holds the shape of the doorway while
+the wood and iron straps stay closer in value to the roof structure.
+The view into the forge and the existing rail stay open and unmoved.
+No walkability change. Omit the option for K32.
+Run `node demos/rook-washstand-hero/forge-portal-test.mjs` for jamb
+surface and opening rays, original room-space checks, and anvil
+sightlines through the new frame.
