@@ -208,3 +208,11 @@ where the survey overlaps. There are now 84 separately graded
 views of 409, all below 5/10. Prioritize Stable-adjacent houses,
 the West-to-Park turn and Range corners. These staged looks do
 not verify legal or gameplay access to an alley.
+
+## Wave 14: low-scoring residential corners
+
+The survey led to eight exterior corner treatments across three
+approach groups. The audit pairs re-use the exact old eyes and
+centerlines. These are shared street improvements, not a new
+neighbourhood or a fresh count of surveyed views. The same 84
+of 409 candidates remain graded below tier. No area passes 5.

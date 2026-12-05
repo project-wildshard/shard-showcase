@@ -199,3 +199,13 @@ to access a gap. There are 44 expected lots: 42 pictured, of
 which four need wider framing; two did not yield a usable seat
 under the original audit constraints. The survey records grades
 for individual views only, not whole areas. No visual change.
+
+## Wave 14: residential wall corners
+
+Turn eight surveyed blank corners, using separate north oak,
+stable stone, Park muted timber and Range oak finishes. The
+fitted corners and beam brackets stay in their existing lot
+footprints and retain original window positions and ground.
+Compare `?batch=west-housing-corners&corner-audit` against
+the W13 survey poses listed in residential-corners-proof.json.
+No new access, gameplay collision or native traversal is claimed.

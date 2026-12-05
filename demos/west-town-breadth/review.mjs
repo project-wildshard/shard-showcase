@@ -1,3 +1,4 @@
+import {refitHousingCorners} from './residential-corners.mjs';
 import {landscapeParkLawns} from './park-lawns.mjs';
 import {dressStableCourt} from './stable-court.mjs';
 import {dressStreetReturns} from './street-returns.mjs';
@@ -45,7 +46,8 @@ const floorY=(x,z)=>{
 };
 const b0=new T.Box3().setFromObject(base,true);
 const opt=new URLSearchParams(location.search);
-const parkLawns=opt.get('batch')==='west-park-lawns';
+const housing=opt.get('batch')==='west-housing-corners';
+const parkLawns=housing||opt.get('batch')==='west-park-lawns';
 const stableCourt=parkLawns||opt.get('batch')==='west-stable-court';
 const streetReturns=stableCourt||opt.get('batch')==='west-street-returns';
 const roofline=streetReturns||opt.get('batch')==='west-roofline';
@@ -69,6 +71,7 @@ const rooflineProof=roofline?finishRoofline({base,lots:townLots}):null;
 const streetReturnProof=streetReturns?dressStreetReturns({scene,base,lots:townLots}):null;
 const stableCourtProof=stableCourt?dressStableCourt({scene,base,lots:townLots}):null;
 const parkLawnsProof=parkLawns?landscapeParkLawns({scene,floorY}):null;
+const housingProof=housing?refitHousingCorners({scene,base,lots:townLots}):null;
 const footprints=[],viewSeats=new Map();
 for(const [name,p] of Object.entries(poses)){
  const [x,y,z]=p.eye;
@@ -118,5 +121,5 @@ window.reviewAt=key=>{
  renderer.render(scene,camera);
  return {key,draws:renderer.info.render.calls,triangles:renderer.info.render.triangles};
 };
-window.reviewReceipt=()=>({bounds:[b0.min.toArray(),b0.max.toArray()],footprints,approaches:caseProof,frontages:frontageProof,civic:plazaProof,envelopes:envelopeProof,landscape:landscapeProof,gateLinks:gateLinkProof,wallFinish,roofline:rooflineProof,returns:streetReturnProof,stableCourt:stableCourtProof,parkLawns:parkLawnsProof,source:'Exact tracked Range Gate predecessor'});
+window.reviewReceipt=()=>({bounds:[b0.min.toArray(),b0.max.toArray()],footprints,approaches:caseProof,frontages:frontageProof,civic:plazaProof,envelopes:envelopeProof,landscape:landscapeProof,gateLinks:gateLinkProof,wallFinish,roofline:rooflineProof,returns:streetReturnProof,stableCourt:stableCourtProof,parkLawns:parkLawnsProof,housingCorners:housingProof,source:'Exact tracked Range Gate predecessor'});
 window.reviewAt('range-in');document.documentElement.dataset.ready='true';
