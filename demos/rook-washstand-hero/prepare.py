@@ -370,4 +370,25 @@ patch("workBay:bay,", "workBay:bay,...(terrace?.userData.terraceWall?{terraceWal
 patch("import {buildSluiceTerrace} from './sluice-terrace.mjs';", "import {buildSluiceTerrace} from './sluice-terrace.mjs';\nimport {buildSluiceOutlook} from './sluice-outlook.mjs';")
 patch(" if(terrace)scene.add(terrace);", " if(terrace)scene.add(terrace);\n const outlook=variant&&opt.get('outlook')==='hills'?buildSluiceOutlook():null;\n if(outlook)scene.add(outlook);")
 patch("workBay:bay,", "workBay:bay,...(outlook?{sluiceOutlook:outlook.userData.outlook}:{}),")
+patch("import {buildSluiceTerrace} from './sluice-terrace.mjs';",
+      "import {buildSluiceTerrace} from './sluice-terrace.mjs';\nimport {buildLandmark as buildSlateGate} from './sluice-slate.generated.mjs';")
+patch("dress.push(buildLandmark(scene));", "dress.push(opt.get('gatehouse')==='slate'?buildSlateGate(scene,true):buildLandmark(scene));")
+patch("workBay:bay,", "workBay:bay,...(dress[3]?.userData.gateDressing?{gateDressing:dress[3].userData.gateDressing}:{}),")
 (p/'study.generated.mjs').write_text(s)
+
+# Keep the pinned upstream donor byte-identical. Author only this opt-in facade patch.
+gate=(p/'../rook-sluice/sluice.mjs').read_text()
+def gate_patch(a,b):
+    global gate
+    assert gate.count(a)==1,a
+    gate=gate.replace(a,b)
+gate_patch("import * as T from 'three';","import * as T from 'three';\nimport {gateMasonry,seatWatchLouvers,layRoofCourses} from './sluice-dressing.mjs';")
+gate_patch("function buildLandmark(scene){","function buildLandmark(scene,crafted=false){")
+gate_patch("  box(g,walnut,0,towerBase+.96,-.71+s*.98,2.47,1.96,.13);",
+   "  if(!crafted)box(g,walnut,0,towerBase+.96,-.71+s*.98,2.47,1.96,.13);\n  if(crafted)seatWatchLouvers(g,s);")
+gate_patch("    else for(let j=-6;j<=6;j++){","    else if(!crafted)for(let j=-6;j<=6;j++){")
+gate_patch(" const roof=mesh(g,new T.LatheGeometry",
+   " const roofCourses=crafted?layRoofCourses(g,prof,roofY,centerZ):0;\n const roof=mesh(g,new T.LatheGeometry")
+gate_patch(" const baked=batch(g);for(const o of baked.children){o.castShadow=false;o.receiveShadow=false}",
+   " const baked=batch(g);for(const o of baked.children){o.castShadow=false;o.receiveShadow=false}\n if(crafted){\n  const o=baked.children.find(m=>m.material===vertexStone);o.material=gateMasonry(vertexStone);\n  root.userData.gateDressing={slatePanels:roofCourses,louverOpenings:2,slatsPerOpening:8,depthM:.19,visualOnly:true};\n }")
+(p/'sluice-slate.generated.mjs').write_text(gate)

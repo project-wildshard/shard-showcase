@@ -441,3 +441,13 @@ and starts past the original landmark, not on the tested route.
 Omit the option for K37. Run
 `node demos/rook-washstand-hero/sluice-outlook-test.mjs`; see
 `sluice-outlook-proof.json` for layout and traversal checks.
+
+### K39: slate and recessed timber at the sluice gate
+
+On the K38 route add `&gatehouse=slate`. The gate gets weathered stone,
+two recessed timber louver openings and 152 lapped slate panels and a timber soffit on the
+existing octagonal roof. Neither the landmark bounds nor the arch
+and tested walking route change. The original pinned gate donor remains
+untouched. Omit the option for K38. After running `prepare.py`, run
+`node demos/rook-washstand-hero/sluice-dressing-test.mjs`. See
+`sluice-dressing-proof.json` for geometry and layout checks.

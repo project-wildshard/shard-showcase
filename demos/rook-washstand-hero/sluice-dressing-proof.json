@@ -1,0 +1,111 @@
+{
+  "parent": "3e07e7afb18d1b2e8c346bc38e70834eeccc9837",
+  "scope": "Gatehouse stone, recessed louvers and slate. Original gate bounds, arch clearance and route retained.",
+  "geometry": {
+    "gateDressing": {
+      "slatePanels": 152,
+      "louverOpenings": 2,
+      "slatsPerOpening": 8,
+      "depthM": 0.19,
+      "visualOnly": true
+    },
+    "bounds": [
+      [
+        17.838633052037565,
+        0.004969445988535881,
+        -8.177706424984589
+      ],
+      [
+        23.683955366958266,
+        8.630000114440918,
+        -1.7490052630362865
+      ]
+    ],
+    "clearSampleCount": 20,
+    "firstLouverDepth": [
+      -0.3110714278140927,
+      0.31107142746310057
+    ]
+  },
+  "layouts": {
+    "desktop": {
+      "pathM": 18.07276245958135,
+      "collision": {
+        "tested": 847,
+        "miss": 0,
+        "min": -0.056999996304512246,
+        "max": 1.4603143139169106e-09,
+        "objectOverlap": 0
+      },
+      "rillGroundRays": 49,
+      "samples": 31,
+      "drawDelta": [
+        0,
+        4
+      ],
+      "triangleDelta": [
+        -1896,
+        0
+      ],
+      "peakDraws": {
+        "t": 0,
+        "draws": 657,
+        "triangles": 871708
+      },
+      "peakTriangles": {
+        "t": 0,
+        "draws": 657,
+        "triangles": 871708
+      },
+      "diffBox": [
+        763,
+        156,
+        1006,
+        474
+      ]
+    },
+    "portrait": {
+      "pathM": 18.07276245958135,
+      "collision": {
+        "tested": 847,
+        "miss": 0,
+        "min": -0.056999996304512246,
+        "max": 1.4603143139169106e-09,
+        "objectOverlap": 0
+      },
+      "rillGroundRays": 49,
+      "samples": 29,
+      "drawDelta": [
+        0,
+        4
+      ],
+      "triangleDelta": [
+        -1896,
+        0
+      ],
+      "peakDraws": {
+        "t": 0,
+        "draws": 533,
+        "triangles": 815473
+      },
+      "peakTriangles": {
+        "t": 0,
+        "draws": 533,
+        "triangles": 815473
+      },
+      "diffBox": [
+        255,
+        214,
+        390,
+        459
+      ]
+    }
+  },
+  "disabledExactSHA256": {
+    "approach": "42609862c33d5d6add6cbdbd702035d7e8f77ed9582a5b61b1a62355b0de9833",
+    "basin": "e269a854e63fe59f667b61fc698b0c3963a3cac8ba89fd76d24add1ab592c94d",
+    "departure": "773e2949a65446d05278c3720893dd3a2243d469aa6f976f811dbd522e2454d0",
+    "service": "86fa181fe6f7e8a6210699fe9e918361d7ce7193bc616349d604ebcc0b31fa2b",
+    "detail": "96a10e90ee7f7b1dc843eb600a604ecd6eb05fbaaa0bfb5e2bce736848f16aa0"
+  }
+}
