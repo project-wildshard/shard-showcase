@@ -214,3 +214,9 @@ Add `outfit=cloth` to the K18 daylight query. The western faux pane gives way to
 Add `forgeRoom=threshold` to the existing `workshop=depth` route (the K19 textile recess is independent). The original specimen counter becomes a working forge room with a fitted stone floor, oak rafters, a quarry-stone rear wall about 3.2 m inside the façade, a stave quench tub, and deeper stations. The rail signals that the public route remains on the street. The old tray remains in the exterior clearance bookkeeping but is not rendered in this variant. No walk-in interaction, traversal edit, or game deployment is implied.
 
 Run `node workroom-geometry.mjs` after dependency setup for the floor, rear closure and relocated bellows checks. The associated Chrome proof measures the same 18.073 m street-height camera route in desktop and portrait; it is not a mobile performance benchmark or a catalogue approval.
+
+### Planted street return (K21, opt-in)
+
+Add `vista=terrace` to the Rook walk. An angled stone terrace, shallow drying arcade and tapered garden tree separate the near shopfront from the distant gate. Plant bases sample the actual terrace soil; the crown uses individual leaf surfaces and casts shade without drawing all the planting a second time. All six existing route controls are unchanged, and the feature is outside the tested 18.073 m walk. It is an environment visibility experiment, not a walkable extension to the town or a replacement for the gate.
+
+`sluice-terrace.mjs` is the editable source; run `node terrace-geometry.mjs` to check its bounds and shadow batching. `terrace-proof.json` compares the exact route and the render counts across both Chrome layouts; disabled desktop images are pixel-matched to K20. This is not a native phone test, catalogue release or an art-score qualification.

@@ -251,4 +251,9 @@ patch("  const warm=new T.PointLight('#ffac60',6.2,3.2,2);warm.position.set(-.4,
       "  const room=opt.get('forgeRoom')==='threshold'&&opt.get('workshop')==='depth';\n  const warm=new T.PointLight('#ffac60',room?3.16:6.2,3.2,2);warm.position.set(-.4,room?2.09:1.99,room?-6.88:-5.40);scene.add(warm);")
 patch("nonWalkable:true,bellows:bayRoot.userData.bellows??null",
       "nonWalkable:true,bellows:bayRoot.userData.bellows??null,...(bayRoot.userData.openRoom?{threshold:bayRoot.userData.openRoom}:{})")
+patch("import {buildLandmark,instanceBarrelPair} from '../rook-sluice/sluice.mjs';",
+      "import {buildLandmark,instanceBarrelPair} from '../rook-sluice/sluice.mjs';\nimport {buildSluiceTerrace} from './sluice-terrace.mjs';")
+patch(" if(variant){instanceBarrelPair(scene,dress[1],dress[2]);dress.push(buildLandmark(scene));}",
+      " if(variant){instanceBarrelPair(scene,dress[1],dress[2]);dress.push(buildLandmark(scene));}\n const terrace=variant&&opt.get('vista')==='terrace'?buildSluiceTerrace():null;\n if(terrace)scene.add(terrace);")
+patch("workBay:bay,", "workBay:bay,...(terrace?{sluiceTerrace:terrace.userData.terrace}:{}),")
 (p/'study.generated.mjs').write_text(s)
