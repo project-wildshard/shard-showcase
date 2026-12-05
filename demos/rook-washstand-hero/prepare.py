@@ -179,6 +179,24 @@ arcade("  const m=(row+j)%3?stone:cream;","  if(openRoom&&Math.abs(-7.188+j*.62)
 arcade("blocked.push(fitForge);","blocked.push(fitForge);\nif(new URLSearchParams(location.search).get('workshop')==='depth'&&new URLSearchParams(location.search).get('forgeRoom')==='threshold')fitForge.visible=false;")
 arcade("smallFascia?3.30:5.7","openRoom?1.65:smallFascia?3.30:5.7")
 arcade("new T.PointLight('#ffbc77',4.5,2.9,2)","new T.PointLight('#ffbc77',openRoom?1.35:4.5,2.9,2)")
+ctx="import {buildServiceArcade,serviceOpening} from './service-arcade.mjs';\n"+ctx
+arcade(" const trade=workBay", " const service=openRoom&&new URLSearchParams(location.search).get('forgeside')==='arcade';\n const east=(m,y0,y1,z,d)=>{const x=serviceOpening.right,w=7.5-x;tile(detail,m,x+w/2,(y0+y1)/2,z,w,y1-y0,d);};\n const trade=workBay")
+arcade("   else tile(detail,base,s*4.30,h*.52,-3.65,6.40,h,5.95);",
+"""   else if(service&&s===1){
+    const o=serviceOpening,w=o.right-o.left,c=(o.left+o.right)/2;
+    east(base,h*.02,h*1.02,-3.65,5.95);
+    tile(detail,base,c,(o.top+h*1.02)/2,-3.65,w,h*1.02-o.top,5.95);
+    tile(detail,base,c,h*.52,-5.11,w,h,3.04);
+   }else tile(detail,base,s*4.30,h*.52,-3.65,6.40,h,5.95);""")
+arcade("  else tile(detail,rook?verm:dark,side*4.30,1.35,-.319,6.4,2.60,.53);",
+       "  else if(service&&side===1)east(verm,.05,2.65,-.319,.53);\n  else tile(detail,rook?verm:dark,side*4.30,1.35,-.319,6.4,2.60,.53);")
+arcade(" if(roughFoot)bedding(detail,openRoom?1.10:0);",
+       " if(roughFoot)bedding(detail,openRoom?1.10:0,service?serviceOpening.right:null);")
+arcade("  if(openRoom&&Math.abs(-7.188+j*.62)<1.25)continue;",
+       "  const footX=-7.188+j*.62;\n  if(openRoom&&Math.abs(footX)<1.25)continue;\n  if(service&&footX+.30>serviceOpening.left&&footX-.30<serviceOpening.right)continue;")
+arcade("  if(stores&&x===storesOpening.x)continue;",
+       "  if(stores&&x===storesOpening.x)continue;\n  if(service&&x===2.2)continue;")
+arcade(" const upperFrame=rook", " if(service)g.add(buildServiceArcade());\n const upperFrame=rook")
 (p/'baseline.generated.mjs').write_text(ctx)
 s=(p/'../rook-after-rain/study.generated.mjs').read_text()
 def patch(a,b):
@@ -269,4 +287,6 @@ patch("import {fitSluiceRoad} from './sluice-road.mjs';",
 patch("const hit=new T.Raycaster(),down=new T.Vector3(0,-1,0);",
       "const daylightStudy=gradeActive?crosslight({scene,sky,sun,r,lantern,name:opt.get('daylight')}):null;\n const hit=new T.Raycaster(),down=new T.Vector3(0,-1,0);")
 patch("workBay:bay,", "workBay:bay,...(daylightStudy?{daylightStudy}:{}),")
+patch("const daylightStudy=gradeActive", "const arcadeRoot=scene.getObjectByName('Rook stone service arcade');\n const daylightStudy=gradeActive")
+patch("workBay:bay,", "workBay:bay,...(arcadeRoot?{serviceArcade:arcadeRoot.userData.arcade}:{}),")
 (p/'study.generated.mjs').write_text(s)

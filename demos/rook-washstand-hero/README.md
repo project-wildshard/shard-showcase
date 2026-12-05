@@ -244,3 +244,19 @@ side and flattens the main frontage. The lane profile is the stronger test:
 it separates the sunlit paving and basin lip from the shaded storefront.
 Omit `daylight` for the exact K22 visual control. None of these profiles is
 an independent quality pass or a catalogue change.
+
+### K24: working service arcade
+
+Add `&forgeside=arcade` to the K23 lane daylight setup. It requires
+`&workshop=depth&forgeRoom=threshold`. The former display to the right of the
+forge instead opens onto a 3.54 m deep repair bay. Thirteen cut sandstone arch
+blocks sit on uneven jamb courses. Under the opening are fitted flags, a
+recessed fence, working depth, shelves and a backed repair bench. Material
+relief and grain are generated from model space; no new textures or external
+asset files are required.
+
+This is a visual-only opening: it does not create a walkable interior. Keep
+the existing collision and route, exterior washstand, flow, and left forge.
+Omit `forgeside` for the exact K23 control. Run
+`node demos/rook-washstand-hero/service-arcade-test.mjs` in the preview root
+with Three.js linked to check the arch depth, jamb occlusion and bounds.

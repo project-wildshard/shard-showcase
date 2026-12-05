@@ -1,0 +1,123 @@
+{
+  "parent": "9c5e31d0b760550ba26537f640f7b1ac2e1cf2b2",
+  "scope": "Opt-in street-facing room; no new walkable door, path, floor collision, or catalogue entry",
+  "geometry": {
+    "opening": {
+      "left": 1.1,
+      "right": 3.36,
+      "bottom": 0.075,
+      "top": 2.65,
+      "back": -3.54
+    },
+    "low": [
+      1.0514400005340576,
+      0.01089200098067522,
+      -3.546950101852417
+    ],
+    "high": [
+      3.408560037612915,
+      2.6780600547790527,
+      0.44171008467674255
+    ],
+    "deep": 99,
+    "materials": [
+      {
+        "name": "Arcade lime mortar",
+        "triangles": 1080,
+        "casts": false
+      },
+      {
+        "name": "Shop flag floor",
+        "triangles": 1680,
+        "casts": false
+      },
+      {
+        "name": "Sluice carved sandstone",
+        "triangles": 7348,
+        "casts": true
+      },
+      {
+        "name": "Checked oak",
+        "triangles": 1380,
+        "casts": true
+      },
+      {
+        "name": "Blackened brackets",
+        "triangles": 1128,
+        "casts": false
+      },
+      {
+        "name": "Workshop clay",
+        "triangles": 896,
+        "casts": false
+      }
+    ]
+  },
+  "layouts": {
+    "desktop": {
+      "routeM": 18.07276245958135,
+      "cameraY": 1.66,
+      "collision": {
+        "tested": 847,
+        "miss": 0,
+        "min": -0.056999996304512246,
+        "max": 1.4603143139169106e-09,
+        "objectOverlap": 0
+      },
+      "frames": 29,
+      "drawDeltaRange": [
+        -6,
+        -1
+      ],
+      "triangleDeltaRange": [
+        4336,
+        17668
+      ],
+      "peakDraws": {
+        "t": 0,
+        "draws": 638,
+        "triangles": 847428
+      },
+      "peakTriangles": {
+        "t": 0,
+        "draws": 638,
+        "triangles": 847428
+      }
+    },
+    "portrait": {
+      "routeM": 18.07276245958135,
+      "cameraY": 1.66,
+      "collision": {
+        "tested": 847,
+        "miss": 0,
+        "min": -0.056999996304512246,
+        "max": 1.4603143139169106e-09,
+        "objectOverlap": 0
+      },
+      "frames": 29,
+      "drawDeltaRange": [
+        -6,
+        1
+      ],
+      "triangleDeltaRange": [
+        4312,
+        17848
+      ],
+      "peakDraws": {
+        "t": 0,
+        "draws": 534,
+        "triangles": 802881
+      },
+      "peakTriangles": {
+        "t": 0,
+        "draws": 534,
+        "triangles": 802881
+      }
+    }
+  },
+  "disabledExactSHA256": {
+    "approach": "52744c69a219a5d7e8d8e41d791d3a1e02886c6e7c9308027daac7d59fed478a",
+    "basin": "6c41ed89c0a0d3849c61c7e04a8923a03147b61d303c89495f090b6783dabf7e",
+    "departure": "513f8177ed567faa72331ce9835bdc8ccf3541bbb1e20dce2cc7a8c0a0325d38"
+  }
+}
