@@ -394,3 +394,22 @@ The board's brief panel was hardwired to round 1, and its
 briefs.json had never taken the R2/R3 briefs or the ZR16 redo, so
 board/briefs_json.py now builds it from every merged brief. Jake made
 ZR17 optional, so it is dropped as a rule.
+
+## Fast pump on in nine rooms, and two round reports
+
+FM13 ran one room at a time: two plain shoots and a fast one, diffed.
+Fast staging cut each take's staging from 5–8 s to 1–3 s and halved
+clip times. The surprise was that plain staging is the noisy one now:
+under the 30 fps cap, CSS fades and timers run on wall time, so the
+library, shot before the cap, often agrees with fast over plain. Nine
+shots opted out, mostly fights that wobble at any pace. Driftwood had
+Mossgate's frame-timer deadlock too, and nothing shot until its
+adapter learned the exception.
+
+Jake asked how Pine Hollow and Mossgate actually used their round-1
+briefs; two Opus audits against the R2 reviews became two pages. Both
+beat their projections mostly on work the brief never asked for (a
+loading screen, a horse, Mossgate's ink-and-wash look), and both
+skipped the brief's top fix, the two-attacker cap, which is still a
+top gap in each. Pine Hollow: https://claude.ai/artifact/24aWF5FyeWHqVz1kWkdQ1t,
+Mossgate: https://claude.ai/artifact/PesAmDgSeiDKGtftYiuozJ.

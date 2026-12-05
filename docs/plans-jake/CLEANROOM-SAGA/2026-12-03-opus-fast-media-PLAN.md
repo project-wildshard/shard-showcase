@@ -2,13 +2,15 @@
 
 > Written by: Claude
 
-> **State:** in progress, 2026-12-03. Jake answered the four open
+> **State:** in progress, 2026-12-05. Jake answered the four open
 > decisions (all as recommended, below) and set the pool at 3 browsers
-> after his MacBook load rule. Done: FM1–FM6, FM8–FM10: a whole library
-> from one command, the checks, the two opt-in staging options, and the
-> kit in all nine rooms (re-copied at `f11d1aad`). Open: FM7 (lane brief
-> rewrite and its 15-minute Nalati test), FM11–FM13 (found while
-> building). Ask: A35.
+> after his MacBook load rule. Done: FM1–FM6, FM8–FM10, FM13, FM14: one
+> command shoots a whole library, the checks, the kit in all nine rooms,
+> and fast pump on in all nine (staging per take down to 0.8–2.9 s from
+> 4.9–8.3 s). No whole room has been re-shot with fast pump on yet, so
+> the 15-minute target is still unmeasured. Open: FM7 (the lane brief and
+> its timed 15-minute Nalati test), FM11, FM12, FM15 (FM13's lessons into
+> the kit). Ask: A35.
 
 Saga: [cleanroom saga](2026-11-26-opus-cleanroom-saga-master-PLAN.md),
 beside phase 1. It speeds up the kit the [media
@@ -73,8 +75,9 @@ faster than one browser, a third of the load of 8. Lanes use at most
 | FM10 | **Fast pump.** Step staging frames on a message channel instead of `requestAnimationFrame` (3.75 s a take to 1.38 s on Nalati), with a few real rendered frames after every layout change so landscape and desktop frame right (the first try broke them). Opt-in per room like FM4. | FM6's diff passes on every room that turns it on, and FM1 shows the drop. | done 2026-12-03, off in every room: `adapter.fastPump` (and `--fast-pump`), staging frames back to back with real frames after every layout change and before the freeze; CSS animations and delayed timers follow the game clock (`init.js`). Nalati: 7.8 to 1.2 s a take, passes. Sky Reach: 6.5 to 1.5 s, fails on one shot (a HUD card still up in `features/mossback-sings`); a per-shot `fastPump: false` exists, untested. |
 | FM11 | **Nalati's stretched views.** The room's camera calls `setViewOffset(1, 1, …)`, which sets the camera's aspect to 1, so landscape and desktop takes come out stretched sideways (the library's too); found by FM4. Fix it in the room, then re-shoot its l and d takes. | A Nalati desktop take shows round things round, and the room's `qa.mjs` passes on the re-shot views. | open |
 | FM12 | **The 60 fps opt-in reaches the browser.** The kit's `cdp.mjs` drops `AGENT_BROWSER_INIT_SCRIPTS`, so Jake's 60 fps opt-in (`/Users/Shared/agent-browser/fps-60.js`) never applies and every take runs at 30 fps. Pass it through, copy to the nine rooms. | A shoot with the variable set measures 60 frames a second in the page; without it, 30. | open |
-| FM13 | **Re-shoot what `qa.mjs` flags, and turn fast pump on where it passes.** Stale takes flagged at FM8: Driftwood's `diving-bell` clip, Pine Hollow's nine panels (maybe false alarms: tune the check if so), Nine Dragon's `hud/shop` and its `dragon-line` clip, Mossgate's `golden/01-title`. Then `adapter.fastPump` in each room whose `bench.mjs --diff` passes (Nalati passed; Sky Reach needs `fastPump: false` on `features/mossback-sings`). | `qa.mjs` has no hard flag in the four rooms, and each room's adapter says whether fast pump is on, with its diff result. | open: started 2026-12-05 (Jake: *"approved go and do it"*), one lane, room by room, at most 3 browsers; Pine Hollow and Mossgate were re-shot whole on 2026-12-04 (FM14), so their stale-take flags are gone |
+| FM13 | **Re-shoot what `qa.mjs` flags, and turn fast pump on where it passes.** Stale takes flagged at FM8: Driftwood's `diving-bell` clip, Pine Hollow's nine panels (maybe false alarms: tune the check if so), Nine Dragon's `hud/shop` and its `dragon-line` clip, Mossgate's `golden/01-title`. Then `adapter.fastPump` in each room whose `bench.mjs --diff` passes (Nalati passed; Sky Reach needs `fastPump: false` on `features/mossback-sings`). | `qa.mjs` has no hard flag in the four rooms, and each room's adapter says whether fast pump is on, with its diff result. | done 0da5f8c: fast pump on in all nine rooms, each checked with `bench.mjs --diff` against two plain runs (room commits: nalati `85e5194`, sky-reach `4306939`, mossgate `550e4fc`, pine-hollow `df2df63`, signal-dunes `3568c8c`, driftwood `33547ea`, nine-dragon `0131533`, brasscap `afcb50d`, cratefall `0da5f8c`). Staging fell from 4.9–8.3 s a take to 0.8–2.9 s; clips shoot in about half the time (Mossgate staff-fight 35.8 to 20.2 s). Nine shots opted out (`fastPump: false`), most of them flaky in plain runs too (fights, flyers, happenings); Cratefall's two dialogue shots frame closer under fast staging. Re-shot: Driftwood `diving-bell` (`7b39715`, now opens at sea); Nine Dragon `hud/shop` and `dragon-line` (`928a0e7`, same pictures: qa's dark-panel and travel-fade flags are false alarms). Driftwood's adapter stalled every take under the 30 fps cap (the Mossgate deadlock again), fixed in `33547ea`. |
 | FM14 | **First real re-shoots on the pool.** Pine Hollow (V2, `035c546`) and Mossgate (`f985a3c`) re-shot whole by a lane each, 3 browsers, beside two review lanes. | each room's library passes `check.mjs` on origin main, with times noted here. | done 2026-12-04: Pine Hollow 417 takes in 1487 s, ~42 min of shooting in all, no stall (room `6f403ce..d7ff4cb`; `check.mjs` still fails only on V2's own `v2/` and `review-r*i/` folders). Mossgate 498 jobs in 2161 s (36 min), none failed (room `a7251bd..15b1dba`, check passes); its first run froze every page ~21 frames in: the 30 fps cap's `setTimeout` was moved onto the fixed clock by the room's adapter and deadlocked (fixed in the adapter, gotcha added to the kit README). Takes ran 7-12 s each per browser with fast pump off, so the 15-minute target needs FM13's fast pump. Also: `qa.mjs` hung twice at 0% CPU when piped; dark UI panels read as loading. |
+| FM15 | **The FM13 lessons into the kit.** In the kit README: under the 30 fps cap plain staging drifts (CSS fades and timers on wall time), so when fast and plain disagree compare both with the library; `bench.mjs --diff` takes the whole reference folder, so copy only the shots to compare; any adapter that moves `setTimeout` onto the fixed clock must exempt the cap's frame timer; qa reads dark panels as loading and a game's own fades as black. | the master kit README carries all four and is byte-identical in the nine rooms. | open |
 
 ## Seams
 
