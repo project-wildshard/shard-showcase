@@ -1,0 +1,275 @@
+{
+  "parentArt": "0791019617716171c44a80d6ce9ba51907f609b1",
+  "sourceGLBSHA256": "75a7b7de3b847d7913a930ad6b69fe8eaf83eefebe0f79ef8806677e110b0cb2",
+  "scope": "Planted shoulders outside the existing promenade, and a paving extension on original supported ground. Existing path, board and gate geometry remain unchanged. No movement or collider validation; staged stills only.",
+  "parkLawns": {
+    "pockets": [
+      {
+        "name": "West orchard inlet",
+        "center": [
+          -105.3,
+          74.55
+        ],
+        "extent": [
+          4.05,
+          3.65
+        ],
+        "edgeStones": 36,
+        "trees": [
+          {
+            "x": -105.75,
+            "z": 75.1,
+            "height": 4.19,
+            "support": 0,
+            "rootOffset": 10.75
+          }
+        ],
+        "excludedCentreHalfWidth": 5.9
+      },
+      {
+        "name": "West windbreak",
+        "center": [
+          -106.65,
+          87.5
+        ],
+        "extent": [
+          5.5,
+          4.03
+        ],
+        "edgeStones": 36,
+        "trees": [
+          {
+            "x": -110.28,
+            "z": 87.43,
+            "height": 4.6,
+            "support": -1.1102230246251565e-16,
+            "rootOffset": 15.280000000000001
+          },
+          {
+            "x": -104.49,
+            "z": 88.51,
+            "height": 5.19,
+            "support": -1.1102230246251565e-16,
+            "rootOffset": 9.489999999999995
+          }
+        ],
+        "excludedCentreHalfWidth": 5.9
+      },
+      {
+        "name": "East entry garden",
+        "center": [
+          -83.39,
+          69.4
+        ],
+        "extent": [
+          4.44,
+          2.53
+        ],
+        "edgeStones": 36,
+        "trees": [
+          {
+            "x": -82.3,
+            "z": 69.6,
+            "height": 3.7,
+            "support": 0.012000000104308128,
+            "rootOffset": 12.700000000000003
+          }
+        ],
+        "excludedCentreHalfWidth": 5.9
+      },
+      {
+        "name": "Range-side rest garden",
+        "center": [
+          -82.53,
+          89.01
+        ],
+        "extent": [
+          5.32,
+          3.75
+        ],
+        "edgeStones": 36,
+        "trees": [
+          {
+            "x": -83.7,
+            "z": 90.25,
+            "height": 4.66,
+            "support": 0.03199999779462814,
+            "rootOffset": 11.299999999999997
+          },
+          {
+            "x": -79.7,
+            "z": 88.25,
+            "height": 4.05,
+            "support": 0.012000000104308017,
+            "rootOffset": 15.299999999999997
+          }
+        ],
+        "excludedCentreHalfWidth": 5.9
+      }
+    ],
+    "triangles": 35352,
+    "addedMeshes": 4,
+    "visualOnly": true
+  },
+  "lawnWalk": {
+    "id": "park-lawn-walk",
+    "axis": "z",
+    "center": -95,
+    "span": [
+      83.6,
+      96.45
+    ],
+    "width": 4.55,
+    "baseY": [
+      -1.1102230246251565e-16,
+      0.030000001192092896
+    ],
+    "gaps": 0
+  },
+  "layouts": {
+    "desktop": {
+      "shots": [
+        {
+          "pose": "park-out",
+          "pixelBounds": [
+            159,
+            299,
+            1133,
+            466
+          ],
+          "addedDraws": 7,
+          "addedTriangles": 69696
+        },
+        {
+          "pose": "park-verge",
+          "pixelBounds": [
+            0,
+            260,
+            1280,
+            552
+          ],
+          "addedDraws": 7,
+          "addedTriangles": 69696
+        },
+        {
+          "pose": "park-bent-lawn",
+          "pixelBounds": [
+            0,
+            189,
+            1280,
+            567
+          ],
+          "addedDraws": 7,
+          "addedTriangles": 69696
+        },
+        {
+          "pose": "park-lawn-return",
+          "pixelBounds": [
+            0,
+            245,
+            1274,
+            740
+          ],
+          "addedDraws": 7,
+          "addedTriangles": 69696
+        },
+        {
+          "pose": "park-to-range",
+          "pixelBounds": [
+            124,
+            91,
+            828,
+            669
+          ],
+          "addedDraws": 7,
+          "addedTriangles": 69696
+        },
+        {
+          "pose": "park-outside-west",
+          "pixelBounds": [
+            0,
+            44,
+            1280,
+            735
+          ],
+          "addedDraws": 7,
+          "addedTriangles": 69696
+        }
+      ],
+      "groundSamples": 2871,
+      "groundMisses": 0
+    },
+    "portrait": {
+      "shots": [
+        {
+          "pose": "park-out",
+          "pixelBounds": [
+            0,
+            328,
+            390,
+            434
+          ],
+          "addedDraws": 7,
+          "addedTriangles": 69696
+        },
+        {
+          "pose": "park-verge",
+          "pixelBounds": [
+            0,
+            315,
+            390,
+            460
+          ],
+          "addedDraws": 7,
+          "addedTriangles": 69696
+        },
+        {
+          "pose": "park-bent-lawn",
+          "pixelBounds": [
+            0,
+            464,
+            390,
+            574
+          ],
+          "addedDraws": 7,
+          "addedTriangles": 69696
+        },
+        {
+          "pose": "park-lawn-return",
+          "pixelBounds": [
+            0,
+            618,
+            390,
+            760
+          ],
+          "addedDraws": 7,
+          "addedTriangles": 69696
+        },
+        {
+          "pose": "park-to-range",
+          "pixelBounds": [
+            0,
+            93,
+            388,
+            678
+          ],
+          "addedDraws": 7,
+          "addedTriangles": 69696
+        },
+        {
+          "pose": "park-outside-west",
+          "pixelBounds": [
+            0,
+            120,
+            307,
+            663
+          ],
+          "addedDraws": 7,
+          "addedTriangles": 69696
+        }
+      ],
+      "groundSamples": 2871,
+      "groundMisses": 0
+    }
+  }
+}

@@ -16,12 +16,17 @@ gate_roof_targets={
  9:{'roof plaza outlook':[-12.5,13.0,12.4],'roof edge':[-12.57,13.0,12.65]},
 }
 special_targets={6:roof_targets,7:{'stable arcade':[-25.2,1.7,-54.3]},**gate_roof_targets}
+park_targets={
+ 'outside garden west':[-96.2,1.7,81.6],
+ 'outside garden east':[-92.2,1.7,87.5],
+ 'outside return promenade':[-94.7,1.7,88.5],
+}
 areas=[]
 for i,lot in enumerate(lots,1):
  x=(lot['x0']+lot['x1'])/2;z=(lot['z0']+lot['z1'])/2
  areas.append({'id':f'W0b-LOT-{i:02d}','name':lot.get('label') or f'{lot["kind"]} {i:02d}','kind':lot['kind'],'xyz':[x,1.7,z],'extentXZ':[lot['x0'],lot['x1'],lot['z0'],lot['z1']], 'facets':facets+list(special_targets.get(i,{}))})
 for name,x,z in [('East',-8,0),('Stable',-36,-60),('Movers',-95,-60),('West',-128,0),('Park',-95,60),('Range',-36,60)]:
- areas.append({'id':'W0b-GATE-'+name.upper(),'name':name+' Gate','kind':'gate','xyz':[x,1.7,z],'facets':['inside approach','arch and threshold','outside looking in','outside looking onward']})
+ areas.append({'id':'W0b-GATE-'+name.upper(),'name':name+' Gate','kind':'gate','xyz':[x,1.7,z],'facets':['inside approach','arch and threshold','outside looking in','outside looking onward']+(list(park_targets) if name=='Park' else [])})
 for s in [
  ('PLAZA','Civic plaza',[-36,1.7,0],['arrival','center','north perimeter','south perimeter','civic assets']),
  ('MAIN','Main Street',[-89,1.7,0],['westbound','eastbound','north footway','south footway']),
@@ -36,6 +41,7 @@ with (args.output/'west-town-coverage.csv').open('x',newline='') as f:
  for area in areas:
   for facet in area['facets']:
    target=special_targets.get(int(area['id'][-2:]),{}).get(facet,area['xyz']) if area['id'].startswith('W0b-LOT-') else area['xyz']
+   if area['id']=='W0b-GATE-PARK':target=park_targets.get(facet,target)
    w.writerow([area['id'],area['name'],area['kind'],*target,facet,'to verify','','','','5','unreviewed'])
 (args.output/'west-town-scope.json').write_text(json.dumps({
  'scope':'West Town plan W0b. Packed data and art studies are not a released town.',

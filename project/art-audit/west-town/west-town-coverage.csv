@@ -377,7 +377,10 @@ W0b-GATE-WEST,West Gate,gate,-128,1.7,0,outside looking onward,sampled staged pl
 W0b-GATE-PARK,Park Gate,gate,-95,1.7,60,inside approach,to verify,,,,5,unreviewed
 W0b-GATE-PARK,Park Gate,gate,-95,1.7,60,arch and threshold,to verify,,,,5,unreviewed
 W0b-GATE-PARK,Park Gate,gate,-95,1.7,60,outside looking in,sampled staged player-height view,west-town-breadth/gate-links-proof.json:park-in desktop,west-town-breadth/gate-links-proof.json:park-in portrait,4,5,"sampled, below tier"
-W0b-GATE-PARK,Park Gate,gate,-95,1.7,60,outside looking onward,sampled staged player-height view,west-town-breadth/gate-links-proof.json:park-out desktop,west-town-breadth/gate-links-proof.json:park-out portrait,4,5,"sampled, below tier"
+W0b-GATE-PARK,Park Gate,gate,-95,1.7,60,outside looking onward,sampled staged player-height view,west-town-breadth/park-lawns-proof.json:park-out desktop,west-town-breadth/park-lawns-proof.json:park-out portrait,4.5,5,"sampled, below tier"
+W0b-GATE-PARK,Park Gate,gate,-96.2,1.7,81.6,outside garden west,sampled staged player-height view,west-town-breadth/park-lawns-proof.json:park-outside-west desktop,west-town-breadth/park-lawns-proof.json:park-outside-west portrait,4,5,"sampled, below tier"
+W0b-GATE-PARK,Park Gate,gate,-92.2,1.7,87.5,outside garden east,sampled staged player-height view,west-town-breadth/park-lawns-proof.json:park-to-range desktop,west-town-breadth/park-lawns-proof.json:park-to-range portrait,4,5,"sampled, below tier"
+W0b-GATE-PARK,Park Gate,gate,-94.7,1.7,88.5,outside return promenade,sampled staged player-height view,west-town-breadth/park-lawns-proof.json:park-lawn-return desktop,west-town-breadth/park-lawns-proof.json:park-lawn-return portrait,4.5,5,"sampled, below tier"
 W0b-GATE-RANGE,Range Gate,gate,-36,1.7,60,inside approach,to verify,,,,5,unreviewed
 W0b-GATE-RANGE,Range Gate,gate,-36,1.7,60,arch and threshold,to verify,,,,5,unreviewed
 W0b-GATE-RANGE,Range Gate,gate,-36,1.7,60,outside looking in,sampled staged player-height view,west-town-breadth/frontage-proof.json:range-in desktop,west-town-breadth/frontage-proof.json:range-in portrait,4.0,5,"sampled, below tier"

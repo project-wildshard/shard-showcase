@@ -187,3 +187,12 @@ the arcade as one newly tracked view. The doorway is unchanged.
 Rows now total 406; 54 staged views are graded below 5/10. The
 other Stable angles remain open, including the exterior seam
 side. No complete area passes.
+
+## Wave 12: Park Gate outside promenade
+
+The narrow garden pockets stay away from the original gate
+opening, road centre and Range direction board. Four beds and a
+paving link improve distinct side gardens and the walk back to
+the gate. Three nearby staged looks enter the ledger, for 409
+candidates and 57 preliminary grades below tier. None count as
+a complete pass or a native traversal check.

@@ -50,4 +50,8 @@ export const poses={
  'stable-outside-north':{eye:[-22.4,1.7,-56.65],aim:[-18.6,2.86,-52.9],f:64},
  'stable-rear-face':{eye:[-22.2,1.7,-35.35],aim:[-19.8,2.84,-38.7],f:64},
  'stable-rear-corner':{eye:[-31.7,1.7,-35.9],aim:[-25.3,2.65,-39.8],f:65},
+ 'park-bent-lawn':{eye:[-95.3,1.7,76.7],aim:[-97.8,2.6,95.0],f:62},
+ 'park-lawn-return':{eye:[-94.7,1.7,88.5],aim:[-95.2,2.4,68.1],f:62},
+ 'park-to-range':{eye:[-92.2,1.7,87.5],aim:[-83.8,2.4,90.7],f:62},
+ 'park-outside-west':{eye:[-96.2,1.7,81.6],aim:[-116,2.0,86.1],f:62},
 };

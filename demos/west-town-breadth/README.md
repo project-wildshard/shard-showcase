@@ -176,3 +176,13 @@ stay in place. Stone plinths, loft louvres, aged standing seams,
 high amber lanterns and paving change how the court reads from
 all sides without moving original supports. Six staged views in
 both layouts and checks of the original ground are in the proof.
+
+## Wave 12: Park Gate approach gardens
+
+Compare `?batch=west-park-lawns` with `?batch=west-stable-court`.
+Four garden pockets, six broadleaf trees, ground cover and low
+stone edges frame the existing approach. The paving continues
+over original supported ground. Beds keep a clear separation
+from the centre run and the existing Range board. Geometry of
+the gate, base ground and routes does not move. Six matched
+views in each layout are in park-lawns-proof.json.

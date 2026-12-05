@@ -44,6 +44,9 @@ const crossPassages=[
 const stableArcade=[
  {id:'stable-arcade-floor',axis:'x',fixed:-53.14,lo:-27.60,hi:-10.38,width:3.57,palette:'#857565',accent:'#8e7357',stone:[.48,.37],shoulder:.25},
 ];
+const parkLawnLink=[
+ {id:'park-lawn-walk',axis:'z',fixed:-95,lo:83.6,hi:96.45,width:4.55,palette:'#888677',accent:'#a09678',stone:[.64,.40]},
+];
 const rng=k=>{const f=Math.sin(k*39.347+1.28)*78179.461;return f-Math.floor(f);};
 const shader=`
  float apronHash(vec2 p){p=fract(p*vec2(.1031,.11369));p+=dot(p,p.yx+21.23);return fract((p.x+p.y)*p.x);}
@@ -212,8 +215,8 @@ function plantVerge(T,root,floorY){
  mesh.name='Low verge planting outside the gate approaches';mesh.castShadow=false;mesh.receiveShadow=true;root.add(mesh);
  return planted;
 }
-export function renovateApproaches({T,scene,base,floorY,civic=false,outer=false,remaining=false,passages=false,stableCourt=false}){
- const layout=outer?[...sections,...civicSections,...vergeLinks,...(remaining?remainingLinks:[]),...(passages?crossPassages:[]),...(stableCourt?stableArcade:[])]:civic?[...sections,...civicSections]:sections;
+export function renovateApproaches({T,scene,base,floorY,civic=false,outer=false,remaining=false,passages=false,stableCourt=false,parkLawns=false}){
+ const layout=outer?[...sections,...civicSections,...vergeLinks,...(remaining?remainingLinks:[]),...(passages?crossPassages:[]),...(stableCourt?stableArcade:[]),...(parkLawns?parkLawnLink:[])]:civic?[...sections,...civicSections]:sections;
  const root=new T.Group();root.name='Breadth wave 1: three gate approaches and two rear lanes';
  const proof={surfaceOnly:true,sections:[],geometryOverlayM:0,routeSamples:0,gaps:0};
  for(const s of layout){
