@@ -289,3 +289,19 @@ and shader work, so matched render counts are not an FPS claim.
 
 Omit `masonry` for the K25 control. The geometry and tag check is
 `node demos/rook-washstand-hero/quarried-stone-test.mjs`.
+
+### K27: clear approach to the repair bay
+
+Add `&composition=open` to the K26 setup. The two large barrels in front of
+the repair bay are re-sited to the opposite stock frontage, with their tracked
+fixture bounds moving with them. The old baked contact under the two barrels
+is gone. A missing end course right of the arch is fitted into the gap the
+barrels formerly hid. The hanging guild sign sits higher, closer to the
+timbers, and at two thirds of its original scale. The shop fascia, washstand,
+lighting and matched review camera remain pinned.
+
+Omit `composition` for K26. The active preview verifies the two actual asset
+boxes, their support rays, and separation from the camera route and nearby
+stock. This is a visual study, not a deployed navigation edit.
+`node demos/rook-washstand-hero/street-composition-test.mjs` also exercises the
+reversible stock placement and fixture checks in isolation.

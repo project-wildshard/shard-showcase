@@ -1,0 +1,24 @@
+import assert from 'node:assert/strict';
+import * as T from 'three';
+import {composeYardProps,verifyComposition} from './street-composition.mjs';
+const barrel=new T.Mesh(new T.BoxGeometry(.72,.9,.72));
+const pot=new T.Mesh(new T.BoxGeometry(.7,.50,.9));
+const source=[[pot,4.33,4.8,.24],[barrel,2.34,-4.51,.10],[barrel,3.04,-4.88,-.26]];
+const moved=composeYardProps(source,barrel);
+assert.deepEqual(source[1].slice(1),[2.34,-4.51,.1]);
+assert.deepEqual(moved[0],source[0]);
+assert.deepEqual(moved.slice(1).map(o=>o.slice(1)),[[2.12,4.79,.10],[3.03,5.04,-.26]]);
+const floor=new T.Mesh(new T.PlaneGeometry(20,20),new T.MeshBasicMaterial());
+floor.rotation.x=-Math.PI/2;floor.position.y=.056;
+const boundary=new T.Group();
+const blockers=moved.map(([obj,x,z],i)=>{
+ const o=obj.clone();o.position.set(x,.056+o.geometry.parameters.height/2,z);
+ if(i)o.name='North stock barrel '+i;
+ boundary.add(o);return o;
+});
+boundary.add(floor);boundary.updateMatrixWorld(true);
+const curve=new T.CatmullRomCurve3([[-11.7,1.66,-.30],[-3.65,1.66,-1.16],[6.28,1.66,-.98]].map(p=>new T.Vector3(...p)));
+const p=verifyComposition({paved:floor,layers:new T.Group(),blocked:blockers,revise:true,curve});
+assert.equal(p.stock.reduce((a,o)=>a+o.pavementRays,0),10);
+assert.throws(()=>verifyComposition({paved:floor,layers:new T.Group(),blocked:blockers.slice(0,2),revise:true,curve}));
+console.log(JSON.stringify(p));

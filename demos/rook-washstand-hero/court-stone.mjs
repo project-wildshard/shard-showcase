@@ -100,13 +100,14 @@ vec3 flagRefine(vec3 p,vec3 n,float h){
  float t=dot(x,a);return normalize(abs(t)*n-sign(t)*(dFdx(h)*a+dFdy(h)*b));
 }
 `;
-function materialBed(bed=false,court=false){
+function materialBed(bed=false,court=false,clearForecourt=false){
  const m=new T.MeshStandardMaterial({name:bed?'Rook grit-filled joints':'Rook cut flagstone faces and bevels',
  color:bed?'#625e53':'#ffffff',vertexColors:!bed,roughness:.88});
- m.customProgramCacheKey=()=> (bed?'rook-flag-bed/1':'rook-flag-face/1')+(court?'/stone-seat':'');
+ m.customProgramCacheKey=()=> (bed?'rook-flag-bed/1':'rook-flag-face/1')+(court?'/stone-seat':'')+(clearForecourt?'/north-storage':'');
  m.onBeforeCompile=s=>{
   s.vertexShader='varying vec3 rookFlag;\n'+s.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\n rookFlag=(modelMatrix*vec4(position,1.)).xyz;');
-  s.fragmentShader=grit+(court?seatShade:'')+s.fragmentShader.replace('#include <color_fragment>',`
+  const contact=clearForecourt?seatShade.split('\n').filter(line=>!line.includes('vec2(2.34,-4.51)')&&!line.includes('vec2(3.04,-4.88)')).join('\n'):seatShade;
+  s.fragmentShader=grit+(court?contact:'')+s.fragmentShader.replace('#include <color_fragment>',`
    #include <color_fragment>
    vec3 p=rookFlag;
    float layer=granular(vec3((p.x+.37*p.z)*23.,(p.y+.22*p.x)*51.,p.z*24.));
@@ -127,13 +128,13 @@ function materialBed(bed=false,court=false){
  };
  return m;
 }
-export function installCourtStone(scene,court=false){
+export function installCourtStone(scene,court=false,clearForecourt=false){
  const parsed=courtStoneGeometry(),[x0,x1,z0,z1]=limits;
  const root=new T.Group();
  root.name='South washstand paving apron';
- const bed=new T.Mesh(new T.PlaneGeometry(x1-x0,z1-z0),materialBed(true,court));
+ const bed=new T.Mesh(new T.PlaneGeometry(x1-x0,z1-z0),materialBed(true,court,clearForecourt));
  bed.rotation.x=-Math.PI/2;bed.position.set((x0+x1)/2,.0611,(z0+z1)/2);bed.receiveShadow=true;
- const stones=new T.Mesh(parsed.g,materialBed(false,court));
+ const stones=new T.Mesh(parsed.g,materialBed(false,court,clearForecourt));
  stones.receiveShadow=true;root.add(bed,stones);scene.add(root);
  const bounds=parsed.g.boundingBox;
  return {stones:parsed.stones,edgeStones:parsed.edgeStones,draws:2,

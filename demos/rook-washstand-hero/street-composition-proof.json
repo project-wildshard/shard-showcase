@@ -1,0 +1,110 @@
+{
+  "parent": "9cc8aa70d1cf415bfd365a26b978553fbcade49e",
+  "scope": "Fixed-camera foreground and sign study in Chrome. Not a live navigation or catalogue release.",
+  "composition": {
+    "stock": [
+      {
+        "id": "North stock barrel 1",
+        "bounds": [
+          [
+            1.7308461064475504,
+            0.056,
+            4.400846106447551
+          ],
+          [
+            2.5091538935524498,
+            0.9849999733446166,
+            5.179153893552449
+          ]
+        ],
+        "pavementRays": 5,
+        "nearestM": 4.2508
+      },
+      {
+        "id": "North stock barrel 2",
+        "bounds": [
+          [
+            2.641022875972743,
+            0.056,
+            4.651022875972743
+          ],
+          [
+            3.4189771240272564,
+            0.9849999733446166,
+            5.428977124027257
+          ]
+        ],
+        "pavementRays": 5,
+        "nearestM": 4.501
+      }
+    ],
+    "clearedRepairEntrance": true,
+    "secondarySign": "raised and reduced"
+  },
+  "layouts": {
+    "desktop": {
+      "pathM": 18.07276245958135,
+      "collision": {
+        "tested": 847,
+        "miss": 0,
+        "min": -0.056999996304512246,
+        "max": 1.4603143139169106e-09,
+        "objectOverlap": 0
+      },
+      "samples": 29,
+      "drawDelta": [
+        -20,
+        0
+      ],
+      "triangleDelta": [
+        -10824,
+        864
+      ],
+      "peakDraws": {
+        "t": 0,
+        "draws": 640,
+        "triangles": 848512
+      },
+      "peakTriangles": {
+        "t": 0,
+        "draws": 640,
+        "triangles": 848512
+      }
+    },
+    "portrait": {
+      "pathM": 18.07276245958135,
+      "collision": {
+        "tested": 847,
+        "miss": 0,
+        "min": -0.056999996304512246,
+        "max": 1.4603143139169106e-09,
+        "objectOverlap": 0
+      },
+      "samples": 29,
+      "drawDelta": [
+        -21,
+        0
+      ],
+      "triangleDelta": [
+        -10952,
+        864
+      ],
+      "peakDraws": {
+        "t": 0,
+        "draws": 516,
+        "triangles": 792277
+      },
+      "peakTriangles": {
+        "t": 0,
+        "draws": 516,
+        "triangles": 792277
+      }
+    }
+  },
+  "disabledExactSHA256": {
+    "approach": "ecdfc2f9ebe565f5ce9832961416ef15e0475558c72080439c09d98d4b7435f0",
+    "basin": "eb9686741d23b906c7aa2577c2bd22173223f44efb51e6ea4ccde5e66b4a9e6b",
+    "departure": "93b970e2bc5c0a7315067cb4afdd1ff736f6808c820baddb35c9b6728ead3ecf",
+    "detail": "6c71508348839f8a223a8173dd12dee0636f6442408686bd49577ced94396452"
+  }
+}

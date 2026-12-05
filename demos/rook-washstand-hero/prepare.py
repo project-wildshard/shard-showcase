@@ -203,6 +203,28 @@ arcade("if(service)g.add(buildServiceArcade());","if(service)g.add(buildServiceA
 arcade(" if(washArch)g.add(buildWashArch());"," const dressedMasonry=washArch&&new URLSearchParams(location.search).get('masonry')==='quarried';\n if(washArch)g.add(buildWashArch(dressedMasonry));")
 arcade("buildWorkshop(new URLSearchParams(location.search).get('bellows')==='motion',openRoom,linked)","buildWorkshop(new URLSearchParams(location.search).get('bellows')==='motion',openRoom,linked,dressedMasonry)")
 arcade("if(service)g.add(buildServiceArcade(linked));","if(service)g.add(buildServiceArcade(linked,dressedMasonry));")
+ctx="import {composeYardProps} from './street-composition.mjs';\n"+ctx
+arcade("const props=[", "const openForecourt=new URLSearchParams(location.search).get('composition')==='open';\nconst archivedProps=[")
+arcade("for(const [o,x,z,a] of props){const p=placeAligned(o,x,.056,z,a);blocked.push(p);",
+"""let northStock=0;
+const props=openForecourt?composeYardProps(archivedProps,barrel):archivedProps;
+for(const [o,x,z,a] of props){const p=placeAligned(o,x,.056,z,a);if(openForecourt&&o===barrel)p.name='North stock barrel '+(++northStock);blocked.push(p);""")
+arcade("  place(rookSign(),4.45,2.97,1.12,.64,g);",
+"""  const openSight=new URLSearchParams(location.search).get('composition')==='open';
+  if(openSight){
+    const tucked=place(rookSign(),4.60,3.42,.66,.37,g);tucked.scale.setScalar(.66);
+    pipe(detail,ink,[[4.24,4.08,.14],[4.45,4.11,.38],[4.63,3.99,.79]],.030);
+    for(const x of [4.47,4.67])rod(detail,ink,[x,3.82,.68],[x,4.0,.71],.010,.010,7);
+  }else{
+    place(rookSign(),4.45,2.97,1.12,.64,g);""")
+arcade("rod(detail,brass,[x,3.60,1.13],[x,3.84,1.02],.013,.013,7);\n }",
+       "rod(detail,brass,[x,3.60,1.13],[x,3.84,1.02],.013,.013,7);\n  }\n }")
+arcade(" for(const x of [-6.21,-4.23,-2.20,2.2,4.23,6.21]){",
+""" if(service&&roughFoot&&new URLSearchParams(location.search).get('composition')==='open'){
+  // The formerly barrel-obscured end course must meet the cut arch jamb.
+  for(let r=0;r<2;r++)faceStone(detail,.293,.244,.235,3.512,.151+r*.27,.059,440+r);
+ }
+ for(const x of [-6.21,-4.23,-2.20,2.2,4.23,6.21]){""")
 (p/'baseline.generated.mjs').write_text(ctx)
 s=(p/'../rook-after-rain/study.generated.mjs').read_text()
 def patch(a,b):
@@ -295,4 +317,8 @@ patch("const hit=new T.Raycaster(),down=new T.Vector3(0,-1,0);",
 patch("workBay:bay,", "workBay:bay,...(daylightStudy?{daylightStudy}:{}),")
 patch("const daylightStudy=gradeActive", "const arcadeRoot=scene.getObjectByName('Rook stone service arcade');\n const daylightStudy=gradeActive")
 patch("workBay:bay,", "workBay:bay,...(arcadeRoot?{serviceArcade:arcadeRoot.userData.arcade}:{}),")
+patch("import {crosslight} from './crosslight.mjs';","import {crosslight} from './crosslight.mjs';\nimport {verifyComposition} from './street-composition.mjs';")
+patch("const arcadeRoot=scene.getObjectByName", "const frontageComposition=verifyComposition({paved,layers,blocked,revise:opt.get('composition')==='open',curve:C});\n const arcadeRoot=scene.getObjectByName")
+patch("workBay:bay,", "workBay:bay,...(frontageComposition?{frontageComposition}:{}),")
+patch("installCourtStone(scene,gradeActive)","installCourtStone(scene,gradeActive,opt.get('composition')==='open')")
 (p/'study.generated.mjs').write_text(s)
