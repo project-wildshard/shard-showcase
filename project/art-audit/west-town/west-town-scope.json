@@ -160,7 +160,9 @@
         "north-east",
         "south-east",
         "south-west",
-        "north-west"
+        "north-west",
+        "roof arrival",
+        "landed roof outlook"
       ]
     },
     {

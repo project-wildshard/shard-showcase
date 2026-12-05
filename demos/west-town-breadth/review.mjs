@@ -1,6 +1,7 @@
 import * as T from 'three';
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
 import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
+import {finishTownEnvelopes} from './envelopes.mjs';
 import {furnishCivicCourt} from './civic.mjs';
 import {dressFrontages} from './frontages.mjs';
 import {poses} from './poses.mjs';
@@ -37,25 +38,34 @@ const floorY=(x,z)=>{
 const b0=new T.Box3().setFromObject(base,true);
 const opt=new URLSearchParams(location.search);
 const batch=opt.get('batch');
-const caseProof=['west-gates','west-frontages','west-civic'].includes(batch)?renovateApproaches({T,scene,base,floorY,civic:batch==='west-civic'}):null;
+const caseProof=['west-gates','west-frontages','west-civic','west-envelopes'].includes(batch)?renovateApproaches({T,scene,base,floorY,civic:['west-civic','west-envelopes'].includes(batch)}):null;
 let frontageProof=null;
-if(['west-frontages','west-civic'].includes(batch)){
+if(['west-frontages','west-civic','west-envelopes'].includes(batch)){
  const r=await fetch('../baseline/town-lots.json');
  if(!r.ok)throw Error('Missing tracked seed-31 lot build');
  frontageProof=dressFrontages({scene,base,lots:await r.json()});
 }
-const plazaProof=batch==='west-civic'?furnishCivicCourt({scene}):null;
-const footprints=[];
+const plazaProof=['west-civic','west-envelopes'].includes(batch)?furnishCivicCourt({scene}):null;
+const envelopeProof=batch==='west-envelopes'?finishTownEnvelopes({scene,base,sun,renderer}):null;
+const footprints=[],viewSeats=new Map();
 for(const [name,p] of Object.entries(poses)){
  const [x,y,z]=p.eye;
- footprints.push({name,eye:p.eye,target:p.aim,ground:floorY(x,z)});
+ if(p.surface==='roof'){
+  ray.set(top.set(x,y-.04,z),down);ray.far=3.4;
+  const roof=ray.intersectObjects(floor,false).find(h=>/Zip.?House.*(rooftop.?plane|flat.?cyan.?shell)|Landing.?pad|roof.?deck/i.test(h.object.name));
+  if(!roof)throw Error('No supported rooftop deck at the sampled eye point');
+  const seat=[x,roof.point.y+1.7,z];viewSeats.set(name,seat);
+  footprints.push({name,eye:seat,target:p.aim,ground:roof.point.y,support:roof.object.name,stage:'landed roof look'});
+ }else if(p.surface==='air'){
+  footprints.push({name,eye:p.eye,target:p.aim,ground:null,stage:'staged cable arrival'});
+ }else footprints.push({name,eye:p.eye,target:p.aim,ground:floorY(x,z)});
 }
 window.reviewAt=key=>{
  const p=poses[key];if(!p)throw Error('Unknown review key '+key);
- camera.position.fromArray(p.eye);camera.fov=p.f;camera.updateProjectionMatrix();camera.lookAt(...p.aim);
- const a=p.eye[0],b=p.eye[2];sun.target.position.set(a,0,b);sun.position.set(a-25,44,b+23);scene.updateMatrixWorld(true);
+ const eye=viewSeats.get(key)??p.eye;camera.position.fromArray(eye);camera.fov=p.f;camera.updateProjectionMatrix();camera.lookAt(...p.aim);
+ const a=eye[0],b=eye[2];sun.target.position.set(a,0,b);sun.position.set(a-25,44,b+23);scene.updateMatrixWorld(true);
  renderer.render(scene,camera);
  return {key,draws:renderer.info.render.calls,triangles:renderer.info.render.triangles};
 };
-window.reviewReceipt=()=>({bounds:[b0.min.toArray(),b0.max.toArray()],footprints,approaches:caseProof,frontages:frontageProof,civic:plazaProof,source:'Exact tracked Range Gate predecessor'});
+window.reviewReceipt=()=>({bounds:[b0.min.toArray(),b0.max.toArray()],footprints,approaches:caseProof,frontages:frontageProof,civic:plazaProof,envelopes:envelopeProof,source:'Exact tracked Range Gate predecessor'});
 window.reviewAt('range-in');document.documentElement.dataset.ready='true';

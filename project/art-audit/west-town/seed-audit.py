@@ -10,10 +10,11 @@ expected='4d6a89bea6ee246169407d48bb14dfc44ecda6e5ccdcf23f5cc2ef494437d61d'
 assert hashlib.sha256(src.read_bytes()).hexdigest()==expected
 lots=json.loads(src.read_text()); assert len(lots)==44
 facets=['north','east','south','west','north-east','south-east','south-west','north-west']
+roof_targets={'roof arrival':[ -124.6,16.15,-18.13],'landed roof outlook':[-111.8,13.7,-13.4]}
 areas=[]
 for i,lot in enumerate(lots,1):
  x=(lot['x0']+lot['x1'])/2;z=(lot['z0']+lot['z1'])/2
- areas.append({'id':f'W0b-LOT-{i:02d}','name':lot.get('label') or f'{lot["kind"]} {i:02d}','kind':lot['kind'],'xyz':[x,1.7,z],'extentXZ':[lot['x0'],lot['x1'],lot['z0'],lot['z1']], 'facets':facets})
+ areas.append({'id':f'W0b-LOT-{i:02d}','name':lot.get('label') or f'{lot["kind"]} {i:02d}','kind':lot['kind'],'xyz':[x,1.7,z],'extentXZ':[lot['x0'],lot['x1'],lot['z0'],lot['z1']], 'facets':facets+(list(roof_targets) if i==6 else [])})
 for name,x,z in [('East',-8,0),('Stable',-36,-60),('Movers',-95,-60),('West',-128,0),('Park',-95,60),('Range',-36,60)]:
  areas.append({'id':'W0b-GATE-'+name.upper(),'name':name+' Gate','kind':'gate','xyz':[x,1.7,z],'facets':['inside approach','arch and threshold','outside looking in','outside looking onward']})
 for s in [
@@ -29,7 +30,8 @@ with (args.output/'west-town-coverage.csv').open('x',newline='') as f:
  w=csv.writer(f,lineterminator="\n");w.writerow(['area_id','name','kind','target_x','target_y','target_z','facet','visibility','desktop_evidence','portrait_evidence','score','tier','status'])
  for area in areas:
   for facet in area['facets']:
-   w.writerow([area['id'],area['name'],area['kind'],*area['xyz'],facet,'to verify','','','','5','unreviewed'])
+   target=roof_targets.get(facet,area['xyz']) if area['id']=='W0b-LOT-06' else area['xyz']
+   w.writerow([area['id'],area['name'],area['kind'],*target,facet,'to verify','','','','5','unreviewed'])
 (args.output/'west-town-scope.json').write_text(json.dumps({
  'scope':'West Town plan W0b. Packed data and art studies are not a released town.',
  'sources':{'lotJsonSHA256':expected,'townPlanGitBlob':'b2781a24bb52a99abbdf400b1e3243c3b1d028ae','gateProofGitBlob':'125ce0a06e87cf310ff221664baa53406d73ab29','planGitBlob':'9c977b4830fd697f4e2edde0e482f7768ccffeaf'},

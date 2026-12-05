@@ -98,3 +98,18 @@ flat exterior views and repetitive upper wall finishes remain.
 Fourteen individual views are now recorded below tier; no full
 area qualifies. Continue across the whole shell before embellishing
 one plaza prop.
+
+## Wave 04: roof and wall envelope sweep
+
+Limewash and tile shading now target the visible original mesh
+materials on 42 canonical building lots, plus the inherited Zip House
+deck. The canopy lighting matches the town's weathering. There were
+no shell moves or new landing collision. This is one shared change,
+not 42 individual building passes.
+
+The ledger adds two reachable Zip House roof views to the inventory,
+for 401 candidate rows. The staged arrival has no ground probe; the
+landed view uses original rooftop-plane height. Westbound north
+and south alley shots now supplement the earlier eastbound views.
+Nineteen sampled rows remain below 5/10, no full area passes. Keep
+the blind-corner rows open until checked from a reachable camera.

@@ -82,3 +82,21 @@ trophy recesses. Seven fixture footprints were checked with
 civic-proof.json. All route readings check original visible ground,
 not new nav meshes, movement or a mobile device. The original town
 still needs additional art passes before any complete area qualifies.
+
+## Wave 04: town envelopes and reachable roof coverage
+
+Compare `?batch=west-envelopes` against `?batch=west-civic`. The
+existing roofs and wall faces on 42 canonical lots use authored
+world-space tile/limewash shading under a warm directional day and
+broken-cloud sky. The original Zip House deck gets fitted visual
+setts; the original cable, pad and rail geometries are unchanged.
+Treat this as visual source treatment, not a native engine shader
+port or a released world.
+
+The same audit now looks west through both alleys, toward the Zip
+House roof along the documented arrival line, and from eye height
+on its actual deck. The arrival is a staged midair camera rather
+than a native traversal replay. The landed camera ray checks only
+the original roof support, not the cable. The source route and deck
+stay unchanged. Run `node preview/envelope-test.mjs` after staging;
+envelope-proof.json records the matched mobile and desktop captures.

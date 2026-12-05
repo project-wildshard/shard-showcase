@@ -47,6 +47,8 @@ W0b-LOT-06,ZIP HOUSE,zip,-115.0,1.7,-16.5,north-east,to verify,,,,5,unreviewed
 W0b-LOT-06,ZIP HOUSE,zip,-115.0,1.7,-16.5,south-east,to verify,,,,5,unreviewed
 W0b-LOT-06,ZIP HOUSE,zip,-115.0,1.7,-16.5,south-west,to verify,,,,5,unreviewed
 W0b-LOT-06,ZIP HOUSE,zip,-115.0,1.7,-16.5,north-west,to verify,,,,5,unreviewed
+W0b-LOT-06,ZIP HOUSE,zip,-124.6,16.15,-18.13,roof arrival,sampled staged midair view,west-town-breadth/envelope-proof.json:zip-arrival desktop,west-town-breadth/envelope-proof.json:zip-arrival portrait,4.0,5,"sampled, below tier"
+W0b-LOT-06,ZIP HOUSE,zip,-111.8,13.7,-13.4,landed roof outlook,sampled staged roof eye-height,west-town-breadth/envelope-proof.json:zip-landed desktop,west-town-breadth/envelope-proof.json:zip-landed portrait,4.5,5,"sampled, below tier"
 W0b-LOT-07,STABLE,stable,-19.0,1.7,-47.0,north,to verify,,,,5,unreviewed
 W0b-LOT-07,STABLE,stable,-19.0,1.7,-47.0,east,to verify,,,,5,unreviewed
 W0b-LOT-07,STABLE,stable,-19.0,1.7,-47.0,south,to verify,,,,5,unreviewed
@@ -374,7 +376,7 @@ W0b-GATE-PARK,Park Gate,gate,-95,1.7,60,outside looking onward,to verify,,,,5,un
 W0b-GATE-RANGE,Range Gate,gate,-36,1.7,60,inside approach,to verify,,,,5,unreviewed
 W0b-GATE-RANGE,Range Gate,gate,-36,1.7,60,arch and threshold,to verify,,,,5,unreviewed
 W0b-GATE-RANGE,Range Gate,gate,-36,1.7,60,outside looking in,sampled staged player-height view,west-town-breadth/frontage-proof.json:range-in desktop,west-town-breadth/frontage-proof.json:range-in portrait,4.0,5,"sampled, below tier"
-W0b-GATE-RANGE,Range Gate,gate,-36,1.7,60,outside looking onward,to verify,,,,5,unreviewed
+W0b-GATE-RANGE,Range Gate,gate,-36,1.7,60,outside looking onward,sampled staged player-height view,west-town-breadth/envelope-proof.json:range-out desktop,west-town-breadth/envelope-proof.json:range-out portrait,3.5,5,"sampled, below tier"
 W0b-PLAZA,Civic plaza,district,-36,1.7,0,arrival,sampled staged player-height view,west-town-breadth/civic-proof.json:civic-entry desktop,west-town-breadth/civic-proof.json:civic-entry portrait,4.0,5,"sampled, below tier"
 W0b-PLAZA,Civic plaza,district,-36,1.7,0,center,to verify,,,,5,unreviewed
 W0b-PLAZA,Civic plaza,district,-36,1.7,0,north perimeter,sampled staged player-height view,west-town-breadth/civic-proof.json:civic-quest desktop,west-town-breadth/civic-proof.json:civic-quest portrait,4.0,5,"sampled, below tier"
@@ -387,10 +389,10 @@ W0b-MAIN,Main Street,district,-89,1.7,0,south footway,to verify,,,,5,unreviewed
 W0b-CROSS,Cross lane,district,-95,1.7,0,northbound,to verify,,,,5,unreviewed
 W0b-CROSS,Cross lane,district,-95,1.7,0,southbound,to verify,,,,5,unreviewed
 W0b-CROSS,Cross lane,district,-95,1.7,0,street junction,to verify,,,,5,unreviewed
-W0b-ALLEY-N,North back alley,district,-95,1.7,-34,westbound,to verify,,,,5,unreviewed
+W0b-ALLEY-N,North back alley,district,-95,1.7,-34,westbound,sampled staged player-height view,west-town-breadth/envelope-proof.json:alley-n-reverse desktop,west-town-breadth/envelope-proof.json:alley-n-reverse portrait,4.0,5,"sampled, below tier"
 W0b-ALLEY-N,North back alley,district,-95,1.7,-34,eastbound,sampled staged player-height view,west-town-breadth/frontage-proof.json:alley-n desktop,west-town-breadth/frontage-proof.json:alley-n portrait,4.0,5,"sampled, below tier"
 W0b-ALLEY-N,North back alley,district,-95,1.7,-34,blind corners,to verify,,,,5,unreviewed
-W0b-ALLEY-S,South back alley,district,-95,1.7,34,westbound,to verify,,,,5,unreviewed
+W0b-ALLEY-S,South back alley,district,-95,1.7,34,westbound,sampled staged player-height view,west-town-breadth/envelope-proof.json:alley-s-reverse desktop,west-town-breadth/envelope-proof.json:alley-s-reverse portrait,4.0,5,"sampled, below tier"
 W0b-ALLEY-S,South back alley,district,-95,1.7,34,eastbound,sampled staged player-height view,west-town-breadth/frontage-proof.json:alley-s desktop,west-town-breadth/frontage-proof.json:alley-s portrait,4.0,5,"sampled, below tier"
 W0b-ALLEY-S,South back alley,district,-95,1.7,34,blind corners,to verify,,,,5,unreviewed
 W0b-WALL,Town wall,district,-68,1.7,0,north runs,to verify,,,,5,unreviewed
