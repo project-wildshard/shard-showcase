@@ -1,4 +1,5 @@
 import * as T from 'three';
+import {plantingDirt,seatOakRootGeometry} from './oak-footing.mjs';
 import {terraceLeaf} from './oak-leaf.mjs';
 import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js';
 
@@ -45,7 +46,7 @@ function cloth(x,y,z,w,d,nonce){
  const g=new T.BufferGeometry().setAttribute('position',new T.Float32BufferAttribute(p,3));
  g.setIndex(idx);g.computeVertexNormals();return g;
 }
-export function buildSluiceTerrace(refined=false){
+export function buildSluiceTerrace(refined=false,rooted=false){
  let leaves=0;
  const g=new T.Group();g.name='Sluice raised garden return';
  const bins=new Map();
@@ -104,6 +105,9 @@ export function buildSluiceTerrace(refined=false){
  };
  const earthGround=ground.clone();
  add(earthGround,'earth',18);
+ const roots=rooted?seatOakRootGeometry(rootHeight):[];
+ for(const [i,r] of roots.entries())add(r.g,'bark',914+i*63);
+
  // Layer behind the retaining wall: a slender drying arcade, two washed
  // fabric spans and empty thirds of sky. Set back from the gate silhouette.
  for(const x of [27.54,29.33,31.12,32.91])for(const z of [-6.40,-8.42]){
@@ -189,7 +193,7 @@ export function buildSluiceTerrace(refined=false){
  for(const [type,batch] of bins){
   const m=mergeGeometries(batch);if(!m)throw Error('Sluice terrace attribute mismatch');
   batch.forEach(geo=>geo.dispose());
-  const mesh=new T.Mesh(m,mats[type]);
+  const mesh=new T.Mesh(m,rooted&&type==='earth'?plantingDirt(mats[type]):mats[type]);
   mesh.receiveShadow=true;
   // Only the crown casts here; skip a second draw of ground-cover and bark.
   mesh.castShadow=type==='crown';
@@ -203,6 +207,7 @@ export function buildSluiceTerrace(refined=false){
  const bounds=new T.Box3().setFromObject(g,true);
  if(bounds.min.x<7.55 || bounds.max.z> -1.30)throw Error('Terrace overlaps original clearance envelope');
  if(refined)g.userData.oakLeaves=leaves;
+ if(rooted)g.userData.oakFooting={exposedRoots:roots.length,stations:roots.reduce((n,r)=>n+r.stations.length,0),visualOnly:true};
  g.userData.terrace={bounds:[bounds.min.toArray(),bounds.max.toArray()],streetOnly:true,wallLegs:4,arcadeBays:3,espalier:true};
  return g;
 }

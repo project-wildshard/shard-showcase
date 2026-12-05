@@ -358,6 +358,7 @@ patch("const arcadeRoot=scene.getObjectByName", "const portal=scene.getObjectByN
 patch("workBay:bay,", "workBay:bay,...(portal?{forgePortal:portal.userData.portal}:{}),")
 patch("const arcadeRoot=scene.getObjectByName", "const sharedCanopy=scene.getObjectByName('Rook shared forge-and-repair canopy');\n const arcadeRoot=scene.getObjectByName")
 patch("workBay:bay,", "workBay:bay,...(sharedCanopy?{sharedCanopy:sharedCanopy.userData.canopy}:{}),")
-patch("?buildSluiceTerrace():null;","?buildSluiceTerrace(opt.get('streetTrees')==='leaves'):null;")
+patch("?buildSluiceTerrace():null;","?buildSluiceTerrace(opt.get('streetTrees')==='leaves',opt.get('treeSeat')==='rooted'):null;")
 patch("workBay:bay,", "workBay:bay,...(scene.userData.openCrowns?{openCrowns:{...scene.userData.openCrowns,terraceLeaves:terrace?.userData.oakLeaves??0}}:{}),")
+patch("workBay:bay,", "workBay:bay,...(terrace?.userData.oakFooting?{oakFooting:terrace.userData.oakFooting}:{}),")
 (p/'study.generated.mjs').write_text(s)

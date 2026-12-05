@@ -1,0 +1,94 @@
+{
+  "parent": "74959b772283ad6c79c833d632928ef5efb3b6d1",
+  "scope": "Root meshes and a new soil material inside the original planting bed. No traversal or canopy changes.",
+  "geometry": {
+    "oakFooting": {
+      "exposedRoots": 6,
+      "stations": 54,
+      "visualOnly": true
+    },
+    "addedRootTriangles": 864,
+    "unchangedStructure": true,
+    "retainedTrunk": true,
+    "terrainBounds": [
+      [
+        7.997425537109375,
+        -0.03328323736786842,
+        -11.760000381469727
+      ],
+      [
+        15.458996582031249,
+        5.478811264038086,
+        -2.0602084732055665
+      ]
+    ]
+  },
+  "layouts": {
+    "desktop": {
+      "pathM": 18.07276245958135,
+      "collision": {
+        "tested": 847,
+        "miss": 0,
+        "min": -0.056999996304512246,
+        "max": 1.4603143139169106e-09,
+        "objectOverlap": 0
+      },
+      "samples": 30,
+      "drawDelta": [
+        0,
+        0
+      ],
+      "triangleDelta": [
+        0,
+        864
+      ],
+      "peakDraws": {
+        "t": 0,
+        "draws": 651,
+        "triangles": 891076
+      },
+      "peakTriangles": {
+        "t": 0,
+        "draws": 651,
+        "triangles": 891076
+      }
+    },
+    "portrait": {
+      "pathM": 18.07276245958135,
+      "collision": {
+        "tested": 847,
+        "miss": 0,
+        "min": -0.056999996304512246,
+        "max": 1.4603143139169106e-09,
+        "objectOverlap": 0
+      },
+      "samples": 29,
+      "drawDelta": [
+        0,
+        0
+      ],
+      "triangleDelta": [
+        0,
+        864
+      ],
+      "peakDraws": {
+        "t": 0,
+        "draws": 527,
+        "triangles": 834841
+      },
+      "peakTriangles": {
+        "t": 0,
+        "draws": 527,
+        "triangles": 834841
+      }
+    }
+  },
+  "disabledExactSHA256": {
+    "approach": "9f8f3607b6b0c0131e9cc50e9e00bd3248ca6428548df5434884f843b02e192c",
+    "basin": "e269a854e63fe59f667b61fc698b0c3963a3cac8ba89fd76d24add1ab592c94d",
+    "departure": "773e2949a65446d05278c3720893dd3a2243d469aa6f976f811dbd522e2454d0",
+    "detail": "96a10e90ee7f7b1dc843eb600a604ecd6eb05fbaaa0bfb5e2bce736848f16aa0",
+    "service": "b762d291c6ee468a91a73cb1e9ee007fdec5d4140b0c9cdaaa14cbf75f91684b"
+  },
+  "control": "K35 independently reconstructed from exact pushed Git blobs; recorded K35 peak counts reproduced."
+}

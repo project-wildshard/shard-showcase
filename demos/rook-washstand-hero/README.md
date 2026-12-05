@@ -406,3 +406,14 @@ No changes to the walking route. Omit the option to reproduce K34.
 Run `node demos/rook-washstand-hero/oak-leaf-test.mjs` to test leaf geometry,
 the unchanged terrace shell, and stripping only crown fill from the
 actual original oak GLB.
+
+### K36: planted footing at the street bend
+
+On the K35 route add `&treeSeat=rooted`. Six tapered surface
+roots intersect the existing trunk and follow sampled bed elevations.
+Their far ends disappear back into the same bed. The original ground
+vertices take a loam and moss finish with localized darkening around
+the roots. Leaves, trunks, retaining wall, planter limits, collision
+and walking route are unchanged. Omit the option for K35.
+Run `node demos/rook-washstand-hero/oak-footing-test.mjs` to verify the
+root skin, taper, buried tips and the untouched old ground geometry.
