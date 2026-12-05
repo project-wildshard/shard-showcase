@@ -13,8 +13,9 @@ try{
  await page.waitForFunction(()=>document.documentElement.dataset.ready==='true',{},{timeout:140000});
  const check=await page.evaluate(()=>window.reviewReceipt());
  const candidates=await page.evaluate(()=>window.lotAudit());
- const result={view,check,candidates,shots:[]};
- const selection=keys==='corners'?candidates.filter(c=>c.chosen&&((c.lot>=10&&c.lot<=16)||(c.lot>=28&&c.lot<=32)||[1,5,8,9].includes(c.lot))).map(c=>c.key):keys==='sample'?candidates.filter(c=>c.chosen&&c.lot<=14&&(c.lot<10||c.lot%2===0)).map(c=>c.key):keys.split(',');
+ const survey=keys==='survey'?await page.evaluate(()=>window.lotSurvey()):null;
+ const result={view,check,candidates,survey,shots:[]};
+ const selection=keys==='survey'?survey.flatMap(v=>v.choice?[v.choice.key]:[]):keys==='corners'?candidates.filter(c=>c.chosen&&((c.lot>=10&&c.lot<=16)||(c.lot>=28&&c.lot<=32)||[1,5,8,9].includes(c.lot))).map(c=>c.key):keys==='sample'?candidates.filter(c=>c.chosen&&c.lot<=14&&(c.lot<10||c.lot%2===0)).map(c=>c.key):keys.split(',');
  for(const key of selection){
   const metrics=await page.evaluate(k=>window.reviewAt(k),key);
   await page.screenshot({path:out+'/'+view+'-'+key+'.png',timeout:90000});result.shots.push(metrics);

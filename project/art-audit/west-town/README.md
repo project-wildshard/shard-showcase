@@ -196,3 +196,15 @@ paving link improve distinct side gardens and the walk back to
 the gate. Three nearby staged looks enter the ledger, for 409
 candidates and 57 preliminary grades below tier. None count as
 a complete pass or a native traversal check.
+
+## Wave 13: representative lot survey, no visual changes
+
+The audits cover 44 lots. Forty-two have paired desktop and
+portrait images for a representative angle; 38 are usable as
+preliminary reviews. Lots 10, 17, 27 and 29 need reframing. Lots
+16 and 31 have no supported candidate seat in this pass, so
+manual camera paths are still open. Existing grades are retained
+where the survey overlaps. There are now 84 separately graded
+views of 409, all below 5/10. Prioritize Stable-adjacent houses,
+the West-to-Park turn and Range corners. These staged looks do
+not verify legal or gameplay access to an alley.

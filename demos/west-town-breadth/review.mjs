@@ -89,10 +89,30 @@ for(const [name,p] of Object.entries(poses)){
   footprints.push({name,eye:p.eye,target:p.aim,ground:null,stage:'staged cable arrival'});
  }else footprints.push({name,eye:p.eye,target:p.aim,ground:floorY(x,z)});
 }
-const sweep=(opt.has('lot-audit')||opt.has('corner-audit'))&&townLots?lotSweep({lots:townLots,base,floorY,corners:opt.has('corner-audit')}):null;
-window.lotAudit=()=>sweep?.choices??[];
+const lotAudit=opt.has('lot-audit'), cornerAudit=opt.has('corner-audit'), survey=opt.has('lot-survey');
+const sweptFaces=townLots&&(lotAudit||survey)?lotSweep({lots:townLots,base,floorY}):null;
+const sweptCorners=townLots&&(cornerAudit||survey)?lotSweep({lots:townLots,base,floorY,corners:true}):null;
+const allAudit={...sweptFaces?.all,...sweptCorners?.all};
+const choices=[...(sweptFaces?.choices??[]),...(sweptCorners?.choices??[])];
+const front={1:'south',2:'north',3:'south',4:'north',5:'north',6:'south-east',7:'west',8:'south-west',9:'north-west'};
+function representative(){
+ if(!survey)return [];
+ return townLots.map((_,i)=>{
+  const id=i+1;
+  const available=choices.filter(c=>c.lot===id&&c.chosen);
+  const grade=c=>{
+   const [x,,z]=c.pose.eye;
+   const inside=x>=-127.9&&x<=-8.1&&z>=-59.9&&z<=59.9;
+   return (c.face===front[id]?30:0)+(inside?6:0)+(c.face.includes('-')?3:0)+c.pose.reach-1.2*Math.abs(c.pose.offset);
+  };
+  available.sort((a,b)=>grade(b)-grade(a)||a.key.localeCompare(b.key));
+  return {lot:id,choice:available[0]??null};
+ });
+}
+window.lotAudit=()=>choices;
+window.lotSurvey=()=>representative();
 window.reviewAt=key=>{
- const p=poses[key]??sweep?.all[key];if(!p)throw Error('Unknown review key '+key);
+ const p=poses[key]??allAudit[key];if(!p)throw Error('Unknown review key '+key);
  const eye=viewSeats.get(key)??p.eye;camera.position.fromArray(eye);camera.fov=p.f;camera.updateProjectionMatrix();camera.lookAt(...p.aim);
  const a=eye[0],b=eye[2];sun.target.position.set(a,0,b);sun.position.set(a-25,44,b+23);scene.updateMatrixWorld(true);
  renderer.render(scene,camera);

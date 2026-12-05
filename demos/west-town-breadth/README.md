@@ -186,3 +186,16 @@ over original supported ground. Beds keep a clear separation
 from the centre run and the existing Range board. Geometry of
 the gate, base ground and routes does not move. Six matched
 views in each layout are in park-lawns-proof.json.
+
+## Wave 13: representative town-wide lot survey
+
+Use `?batch=west-park-lawns&lot-survey` and
+`capture-lots.mjs URL OUT desktop survey` or the portrait form.
+One staged representative seat is selected per lot from the
+two original-ground audit modes. Preference goes to the known
+shop front, then a public-side-looking corner with a longer
+view. Clear center rays do not prove movement or permission
+to access a gap. There are 44 expected lots: 42 pictured, of
+which four need wider framing; two did not yield a usable seat
+under the original audit constraints. The survey records grades
+for individual views only, not whole areas. No visual change.
