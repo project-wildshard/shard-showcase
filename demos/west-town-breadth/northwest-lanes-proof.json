@@ -1,0 +1,358 @@
+{
+ "baseArt": "24c17fe139dc58d3ff18d7078a5d2c21a02c82a4",
+ "sceneOnly": true,
+ "recorded": {
+  "out": [
+   {
+    "id": 10,
+    "character": "lime render and oak sash",
+    "roof": "stepped",
+    "faces": [
+     {
+      "face": "north",
+      "holes": 5,
+      "stones": 81
+     },
+     {
+      "face": "south",
+      "holes": 7,
+      "stones": 60
+     },
+     {
+      "face": "east",
+      "holes": 5,
+      "stones": 99
+     },
+     {
+      "face": "west",
+      "holes": 5,
+      "stones": 99
+     }
+    ],
+    "replaced": 7
+   },
+   {
+    "id": 11,
+    "character": "pale flint stair house",
+    "roof": "slate-hipped",
+    "faces": [
+     {
+      "face": "north",
+      "holes": 7,
+      "stones": 190
+     },
+     {
+      "face": "south",
+      "holes": 9,
+      "stones": 137
+     },
+     {
+      "face": "east",
+      "holes": 7,
+      "stones": 183
+     },
+     {
+      "face": "west",
+      "holes": 7,
+      "stones": 181
+     }
+    ],
+    "replaced": 7
+   },
+   {
+    "id": 13,
+    "character": "long ochre weavers row",
+    "roof": "shallow-lean",
+    "faces": [
+     {
+      "face": "north",
+      "holes": 7,
+      "stones": 114
+     },
+     {
+      "face": "south",
+      "holes": 5,
+      "stones": 113
+     },
+     {
+      "face": "east",
+      "holes": 3,
+      "stones": 91
+     },
+     {
+      "face": "west",
+      "holes": 3,
+      "stones": 91
+     }
+    ],
+    "replaced": 7
+   }
+  ],
+  "pavement": {
+   "bands": [
+    [
+     -126.38,
+     -118,
+     -48.16,
+     -45.56
+    ],
+    [
+     -117.99,
+     -108.75,
+     -47.65,
+     -45.58
+    ],
+    [
+     -127.5,
+     -125.36,
+     -45.72,
+     -36.2
+    ],
+    [
+     -111.78,
+     -108.81,
+     -45.77,
+     -44.87
+    ]
+   ],
+   "laid": 638,
+   "sourceRays": 6504,
+   "maxHeight": 0.026
+  },
+  "triangles": {
+   "plaster": 3186,
+   "limestone": 31708,
+   "glass": 792,
+   "oak": 5352,
+   "iron": 1704,
+   "tile": 1740,
+   "road": 14036
+  },
+  "protectedLaneSupports": 207,
+  "nativeNavigationTested": false
+ },
+ "fixedViews": {
+  "desktop": {
+   "west-lane-house10": {
+    "name": "west-lane-house10",
+    "eye": [
+     -115.1,
+     1.712,
+     -45.75
+    ],
+    "target": [
+     -122.5,
+     2.65,
+     -48.955
+    ],
+    "ground": 0.012000000104308128
+   },
+   "west-lane-house11": {
+    "name": "west-lane-house11",
+    "eye": [
+     -101.84928319443496,
+     1.712,
+     -46.276705268547275
+    ],
+    "target": [
+     -105.73,
+     3.12,
+     -47.23
+    ],
+    "ground": 0.012000000104308128
+   },
+   "northwest-alley-west": {
+    "name": "northwest-alley-west",
+    "eye": [
+     -112.95,
+     1.712,
+     -46.81
+    ],
+    "target": [
+     -123,
+     2.15,
+     -47.88
+    ],
+    "ground": 0.012000000104308128
+   },
+   "northwest-alley-east": {
+    "name": "northwest-alley-east",
+    "eye": [
+     -126.12,
+     1.712,
+     -47.1
+    ],
+    "target": [
+     -111,
+     2.25,
+     -46.72
+    ],
+    "ground": 0.012000000104308017
+   },
+   "northwest-house13-back": {
+    "name": "northwest-house13-back",
+    "eye": [
+     -124.7,
+     1.712,
+     -34.73
+    ],
+    "target": [
+     -119.2,
+     2.28,
+     -40.94
+    ],
+    "ground": 0.07000000029802322
+   },
+   "northwest-house13-end": {
+    "name": "northwest-house13-end",
+    "eye": [
+     -108.65,
+     1.712,
+     -46.94
+    ],
+    "target": [
+     -115.88,
+     2.22,
+     -43.64
+    ],
+    "ground": 0.012000000104308128
+   },
+   "northwest-house11-end": {
+    "name": "northwest-house11-end",
+    "eye": [
+     -101.55,
+     1.712,
+     -47.33
+    ],
+    "target": [
+     -109.53,
+     4,
+     -52.55
+    ],
+    "ground": 0.012000000104308128
+   }
+  },
+  "portrait": {
+   "west-lane-house10": {
+    "name": "west-lane-house10",
+    "eye": [
+     -115.1,
+     1.712,
+     -45.75
+    ],
+    "target": [
+     -122.5,
+     2.65,
+     -48.955
+    ],
+    "ground": 0.012000000104308128
+   },
+   "west-lane-house11": {
+    "name": "west-lane-house11",
+    "eye": [
+     -101.84928319443496,
+     1.712,
+     -46.276705268547275
+    ],
+    "target": [
+     -105.73,
+     3.12,
+     -47.23
+    ],
+    "ground": 0.012000000104308128
+   },
+   "northwest-alley-west": {
+    "name": "northwest-alley-west",
+    "eye": [
+     -112.95,
+     1.712,
+     -46.81
+    ],
+    "target": [
+     -123,
+     2.15,
+     -47.88
+    ],
+    "ground": 0.012000000104308128
+   },
+   "northwest-alley-east": {
+    "name": "northwest-alley-east",
+    "eye": [
+     -126.12,
+     1.712,
+     -47.1
+    ],
+    "target": [
+     -111,
+     2.25,
+     -46.72
+    ],
+    "ground": 0.012000000104308017
+   },
+   "northwest-house13-back": {
+    "name": "northwest-house13-back",
+    "eye": [
+     -124.7,
+     1.712,
+     -34.73
+    ],
+    "target": [
+     -119.2,
+     2.28,
+     -40.94
+    ],
+    "ground": 0.07000000029802322
+   },
+   "northwest-house13-end": {
+    "name": "northwest-house13-end",
+    "eye": [
+     -108.65,
+     1.712,
+     -46.94
+    ],
+    "target": [
+     -115.88,
+     2.22,
+     -43.64
+    ],
+    "ground": 0.012000000104308128
+   },
+   "northwest-house11-end": {
+    "name": "northwest-house11-end",
+    "eye": [
+     -101.55,
+     1.712,
+     -47.33
+    ],
+    "target": [
+     -109.53,
+     4,
+     -52.55
+    ],
+    "ground": 0.012000000104308128
+   }
+  }
+ },
+ "selfReviewBelowTier": [
+  [
+   "W0b-LOT-10",
+   "south",
+   "3.7",
+   4.2
+  ],
+  [
+   "W0b-LOT-11",
+   "south-east",
+   "3.7",
+   4.2
+  ],
+  [
+   "W0b-LOT-13",
+   "north-east",
+   null,
+   4.1
+  ]
+ ],
+ "townRailUnchanged": 1929,
+ "cohesionLimit": "Most alley walls still have repetitive materials; blind-side views without supported sightlines are not graded. No native movement or performance tested."
+}

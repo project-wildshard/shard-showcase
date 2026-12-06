@@ -624,3 +624,14 @@ deck, landing pad and cable assembly remain in place. Three bands of
 small stonework are sampled off the original ground along the street
 and service walls. `west-arrival-proof.json` shows desktop and
 phone-layout views and the unchanged roof seat. Preview only.
+
+### Northwest residential lanes
+
+Add `&northwest-lanes` to the joined review and keep the other flags
+identical for the before image. Lots 10, 11 and 13 now have three roof
+and frontage types, real window cuts, and dressed side and rear walls.
+The existing south-facing street door of lot 13 is represented in the
+review in addition to its north service face. The lane floor study
+fits low stonework to original samples; there is no new above-ground
+obstacle in its center. See `northwest-lanes-proof.json` for both
+walking directions and staged side/rear views. Still visual-only.
