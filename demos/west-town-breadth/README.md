@@ -248,3 +248,12 @@ House exterior uses the new stone only on its side and rear walls.
 See `street-fabric-proof.json` for nine affected pairs in each layout
 and one nearby control. Some tight sample views show the new finish
 but cannot support whole-face scores.
+
+## Interior courts
+
+Use `?batch=west-inner-courts&street-sightlines`. Five blank
+sets of open space get fitted paths and planting on existing
+West Town floor. No new raised floor or wall, and the only new
+geometry is a single batch of low planted shoulders. Matched
+views of six routes into the courts are recorded in
+`inner-courts-proof.json`; these checks do not test native gameplay.

@@ -1,0 +1,210 @@
+{
+  "parentArt": "a009730760168d8cc5fa74b11b6d677d4dbddc64",
+  "sourceGLBSHA256": "75a7b7de3b847d7913a930ad6b69fe8eaf83eefebe0f79ef8806677e110b0cb2",
+  "scope": "Five observed blank setbacks. All pavers and ground color use the authored floor. One batched low foliage overlay outside protected centers, no collider changes or native walking claim.",
+  "layouts": {
+    "desktop": {
+      "matchedPairs": {
+        "street-lot-13-south": {
+          "visiblyChangedRatio": 0.15325,
+          "drawDelta": 1,
+          "trianglesDelta": 1183,
+          "sha256": [
+            "e9aa9137d5224a09cc38d04c7fe568db8bd131d7ffbb0d7cf26746dcd9a828d3",
+            "927446ab2c3263b1ac8377661aa44d410e49167c17e250eedadf0ec0c10c41d7"
+          ]
+        },
+        "street-lot-14-south": {
+          "visiblyChangedRatio": 0.19316,
+          "drawDelta": 1,
+          "trianglesDelta": 1183,
+          "sha256": [
+            "398c389462f8deb14e67a5931894286512d33c60790612fe0ab6ffd45ce94979",
+            "3d08c157af2575e08f28f6a122f5e47f4cbf3d51e0303365f192d2cda76c961d"
+          ]
+        },
+        "street-lot-20-south": {
+          "visiblyChangedRatio": 0.26163,
+          "drawDelta": 1,
+          "trianglesDelta": 1183,
+          "sha256": [
+            "22e6496526f065fa74edf254e991fb96aa30957dc12bab8c06efdb48acc4fdbd",
+            "5fe775be02096daad21b8653161bc960f3ee8102fc0781bfea6d07efd2391fa4"
+          ]
+        },
+        "street-lot-36-north": {
+          "visiblyChangedRatio": 0.21561,
+          "drawDelta": 1,
+          "trianglesDelta": 1183,
+          "sha256": [
+            "53f2cd03797dcde2ebe90c69a9d4d24d8d0023d56f12692beb96ace87bd3ea7c",
+            "f2987ee653cdc335a7163168fd55e6c3084bb34586422bdd29f6f76b73d30116"
+          ]
+        },
+        "street-lot-37-north": {
+          "visiblyChangedRatio": 0.18895,
+          "drawDelta": 1,
+          "trianglesDelta": 1183,
+          "sha256": [
+            "635b5b9724eb7ee99d57fdc4763640a001465be9094d4f2cf2dcd0197ae47b94",
+            "99cea0a5a2bc5ec4f38ff12cea90e01fc286c0187b4e9db186634f3f04bc9584"
+          ]
+        },
+        "zip-rear-flank": {
+          "visiblyChangedRatio": 0.19064,
+          "drawDelta": 1,
+          "trianglesDelta": 1183,
+          "sha256": [
+            "d566d5490f2795cabba1a78b0d5c3a5763987c2e52035d28f63a3cafff3ce8de",
+            "2ba69aa7b7629227cf5d4e031c74d0c3e627bf97bcf0d85b42a741f06eefe253"
+          ]
+        }
+      },
+      "preservedRouteProbes": 3267,
+      "newCourtProbes": 465,
+      "groundMisses": 0
+    },
+    "portrait": {
+      "matchedPairs": {
+        "street-lot-13-south": {
+          "visiblyChangedRatio": 0.17835,
+          "drawDelta": 1,
+          "trianglesDelta": 1183,
+          "sha256": [
+            "60ad6ddc80c2802cf7946044075f083f13b8e525bf832c2d152ff78356035811",
+            "736940b115b80e5fe55e53e10321ca49c83d73734c87d72611f423f76cb6f58a"
+          ]
+        },
+        "street-lot-14-south": {
+          "visiblyChangedRatio": 0.3163,
+          "drawDelta": 1,
+          "trianglesDelta": 1183,
+          "sha256": [
+            "cd6d669fa0aec2eb4a65c71f98c303fd59311b50e05e0ab646284e4f477123e6",
+            "bf24612170ddda22d263d008247aff41a8d57640c7f12558b9188a375097ec61"
+          ]
+        },
+        "street-lot-20-south": {
+          "visiblyChangedRatio": 0.31592,
+          "drawDelta": 1,
+          "trianglesDelta": 1183,
+          "sha256": [
+            "f88ff4e43fd14684fb799afa72b37a147b3668d18c5b7ec9008b2a4275a3c4c7",
+            "f3042db77e8eb4b294530bfb49e779231b812bf1a2e06cc99f6aed5e71d48147"
+          ]
+        },
+        "street-lot-36-north": {
+          "visiblyChangedRatio": 0.24894,
+          "drawDelta": 1,
+          "trianglesDelta": 1183,
+          "sha256": [
+            "ebeb0b49c598cc285ec95c5dba4fb1e012e1ac2d32b0250d4ecd2884a731845a",
+            "476cbfa13933eedfb5aa3b6390621f72d1b69c60728e3e01048841cf72271e53"
+          ]
+        },
+        "street-lot-37-north": {
+          "visiblyChangedRatio": 0.25705,
+          "drawDelta": 1,
+          "trianglesDelta": 1183,
+          "sha256": [
+            "6c756525411ae0e3826f5ec5a02080fcac726af4949bb9849e4f9e0fa045d22c",
+            "5e5fb5db9306b37e293aec93736d16efe63628b9e6109451215646b3be412469"
+          ]
+        },
+        "zip-rear-flank": {
+          "visiblyChangedRatio": 0.27615,
+          "drawDelta": 1,
+          "trianglesDelta": 1183,
+          "sha256": [
+            "cd87ced28e929ad42b16f3b8ffc800e49463d6777a7876188d41b16410dc8add",
+            "b74bad604f0c2ee140988d108293e28e1e8cbaa2d4a0a3d7d1bd15dee45d9726"
+          ]
+        }
+      },
+      "preservedRouteProbes": 3267,
+      "newCourtProbes": 465,
+      "groundMisses": 0
+    }
+  },
+  "addedMeshes": 1,
+  "addedTriangles": 1183,
+  "courtPlan": {
+    "courts": [
+      {
+        "id": "movers-west-yard",
+        "center": [
+          -102.75,
+          -26.5
+        ],
+        "surface": [
+          6.8,
+          11.95
+        ],
+        "plantClusters": 25,
+        "leafTriangles": 175,
+        "protectedCenterWidth": 2.1
+      },
+      {
+        "id": "zip-rear-yard",
+        "center": [
+          -116.12,
+          -29.27
+        ],
+        "surface": [
+          19.34,
+          6.15
+        ],
+        "plantClusters": 47,
+        "leafTriangles": 329,
+        "protectedCenterWidth": 2.1
+      },
+      {
+        "id": "north-residential-court",
+        "center": [
+          -72.12,
+          -26.96
+        ],
+        "surface": [
+          10.57,
+          10.25
+        ],
+        "plantClusters": 37,
+        "leafTriangles": 259,
+        "protectedCenterWidth": 2.1
+      },
+      {
+        "id": "south-west-court",
+        "center": [
+          -71.1,
+          27.3
+        ],
+        "surface": [
+          9.6,
+          8.45
+        ],
+        "plantClusters": 28,
+        "leafTriangles": 196,
+        "protectedCenterWidth": 2.1
+      },
+      {
+        "id": "south-east-court",
+        "center": [
+          -61.35,
+          27.6
+        ],
+        "surface": [
+          7.3,
+          8.6
+        ],
+        "plantClusters": 32,
+        "leafTriangles": 224,
+        "protectedCenterWidth": 2.1
+      }
+    ],
+    "routeProbes": 465,
+    "gaps": 0,
+    "floorMaterials": 4,
+    "overlayMeshes": 1,
+    "arrangement": "grass is a visual overlay only, not a collider"
+  }
+}

@@ -242,3 +242,7 @@ The street-fabric batch adds two Zip House flank views and updates
 three housing views. No grade at tier 5. Other views of the renovated
 walls are recorded as material comparisons only when the cameras
 remain too tight to score. The ledger has 116 of 411 graded angles.
+
+Interior court photos update six earlier grades, not six new
+coverage entries. The floor finishes are more legible, with
+facade massing and materials still below tier 5 in these views.
