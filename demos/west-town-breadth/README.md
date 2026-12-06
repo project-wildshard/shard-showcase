@@ -612,3 +612,15 @@ on an invisible planar base. All meshes and overlays are review art.
 The original terrain is unchanged, and this is not a native route test.
 See `east-transition-proof.json` for matched desktop and phone-layout
 captures and the source-floor checks.
+
+### West Gate and Zip House frontage
+
+Add `&west-arrival` to the joined town preview. Toggle it off for the
+matched earlier town. The source West portal span and header remain,
+with fitted split-stone cheeks and a slate roof above the original beam.
+Zip House now has distinct street, side and rear elevations with real
+cuts in the plaster and timber frame. Its original street door, roof
+deck, landing pad and cable assembly remain in place. Three bands of
+small stonework are sampled off the original ground along the street
+and service walls. `west-arrival-proof.json` shows desktop and
+phone-layout views and the unchanged roof seat. Preview only.

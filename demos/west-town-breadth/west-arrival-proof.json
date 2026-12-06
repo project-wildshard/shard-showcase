@@ -1,0 +1,348 @@
+{
+ "baseArt": "1709d749e1a64849fa810945c7fb1729f74ee6fe",
+ "scope": "Preview only. Four warehouse elevations and West portal cheeks; roof/cable/landing pad as tracked.",
+ "pairedSeats": {
+  "desktop": {
+   "west-threshold-arch": {
+    "name": "west-threshold-arch",
+    "eye": [
+     -111.5,
+     1.72,
+     0
+    ],
+    "target": [
+     -128,
+     3.14,
+     0
+    ],
+    "ground": 0.0560000017285347
+   },
+   "west-in": {
+    "name": "west-in",
+    "eye": [
+     -132,
+     1.7,
+     0.8
+    ],
+    "target": [
+     -111,
+     2.5,
+     -0.2
+    ],
+    "ground": 0.0560000017285347
+   },
+   "west-out": {
+    "name": "west-out",
+    "eye": [
+     -120,
+     1.7,
+     0
+    ],
+    "target": [
+     -138,
+     2.5,
+     0
+    ],
+    "ground": 0.0560000017285347
+   },
+   "west-zip-street": {
+    "name": "west-zip-street",
+    "eye": [
+     -112.6,
+     1.79,
+     1.57
+    ],
+    "target": [
+     -115,
+     4.48,
+     -10.5
+    ],
+    "ground": 0.0560000017285347
+   },
+   "west-zip-alley": {
+    "name": "west-zip-alley",
+    "eye": [
+     -100.1,
+     1.71,
+     -20.45
+    ],
+    "target": [
+     -107.3,
+     3.1,
+     -17
+    ],
+    "ground": 0.012000000104308017
+   },
+   "west-zip-rear": {
+    "name": "west-zip-rear",
+    "eye": [
+     -115.1,
+     1.71,
+     -33.52
+    ],
+    "target": [
+     -115,
+     4.02,
+     -26.1
+    ],
+    "ground": 0.07000000029802322
+   },
+   "west-zip-west": {
+    "name": "west-zip-west",
+    "eye": [
+     -127,
+     1.7,
+     -21.2
+    ],
+    "target": [
+     -121,
+     3.6,
+     -17.3
+    ],
+    "ground": 0.01200000010430824
+   },
+   "zip-landed": {
+    "name": "zip-landed",
+    "eye": [
+     -111.8,
+     13.7,
+     -13.4
+    ],
+    "target": [
+     -78,
+     8.15,
+     -1.1
+    ],
+    "ground": 12,
+    "support": "ZIP_|_Zip_House_rooftop_plane",
+    "stage": "landed roof look"
+   }
+  },
+  "portrait": {
+   "west-threshold-arch": {
+    "name": "west-threshold-arch",
+    "eye": [
+     -111.5,
+     1.72,
+     0
+    ],
+    "target": [
+     -128,
+     3.14,
+     0
+    ],
+    "ground": 0.0560000017285347
+   },
+   "west-in": {
+    "name": "west-in",
+    "eye": [
+     -132,
+     1.7,
+     0.8
+    ],
+    "target": [
+     -111,
+     2.5,
+     -0.2
+    ],
+    "ground": 0.0560000017285347
+   },
+   "west-out": {
+    "name": "west-out",
+    "eye": [
+     -120,
+     1.7,
+     0
+    ],
+    "target": [
+     -138,
+     2.5,
+     0
+    ],
+    "ground": 0.0560000017285347
+   },
+   "west-zip-street": {
+    "name": "west-zip-street",
+    "eye": [
+     -112.6,
+     1.79,
+     1.57
+    ],
+    "target": [
+     -115,
+     4.48,
+     -10.5
+    ],
+    "ground": 0.0560000017285347
+   },
+   "west-zip-alley": {
+    "name": "west-zip-alley",
+    "eye": [
+     -100.1,
+     1.71,
+     -20.45
+    ],
+    "target": [
+     -107.3,
+     3.1,
+     -17
+    ],
+    "ground": 0.012000000104308017
+   },
+   "west-zip-rear": {
+    "name": "west-zip-rear",
+    "eye": [
+     -115.1,
+     1.71,
+     -33.52
+    ],
+    "target": [
+     -115,
+     4.02,
+     -26.1
+    ],
+    "ground": 0.07000000029802322
+   },
+   "west-zip-west": {
+    "name": "west-zip-west",
+    "eye": [
+     -127,
+     1.7,
+     -21.2
+    ],
+    "target": [
+     -121,
+     3.6,
+     -17.3
+    ],
+    "ground": 0.01200000010430824
+   },
+   "zip-landed": {
+    "name": "zip-landed",
+    "eye": [
+     -111.8,
+     13.7,
+     -13.4
+    ],
+    "target": [
+     -78,
+     8.15,
+     -1.1
+    ],
+    "ground": 12,
+    "support": "ZIP_|_Zip_House_rooftop_plane",
+    "stage": "landed roof look"
+   }
+  }
+ },
+ "materialBuild": {
+  "gate": {
+   "pierFacingBlocks": 140,
+   "minimumNewOverheadHeight": 5.612,
+   "sourceOpeningWidth": 12,
+   "originalHeaderUnderside": 5.505
+  },
+  "walk": {
+   "placed": 259,
+   "areas": [
+    [
+     -127.4,
+     -105.75,
+     -6.94,
+     -6.29
+    ],
+    [
+     -105.83,
+     -104.96,
+     -25.85,
+     -7.4
+    ],
+    [
+     -123.1,
+     -106.9,
+     -27.01,
+     -26.18
+    ]
+   ]
+  },
+  "faces": [
+   {
+    "edge": "south",
+    "kind": "Main Street loading entrance",
+    "realOpenings": 13,
+    "blocks": 133
+   },
+   {
+    "edge": "north",
+    "kind": "rear barred lofts and receiving bay",
+    "realOpenings": 8,
+    "blocks": 173
+   },
+   {
+    "edge": "east",
+    "kind": "east stair lights and alley intake",
+    "realOpenings": 8,
+    "blocks": 231
+   },
+   {
+    "edge": "west",
+    "kind": "west return and loading shutters",
+    "realOpenings": 8,
+    "blocks": 219
+   }
+  ],
+  "triangles": {
+   "plaster": 724,
+   "limestone": 19396,
+   "oak": 3518,
+   "glass": 396,
+   "iron": 432,
+   "tile": 460,
+   "road": 4921
+  },
+  "retained": [
+   "ZIP_|_West_Gate_beam",
+   "ZIP_|_Zip_House_rooftop_plane",
+   "ZIP_|_Zip_House_street_doorway"
+  ],
+  "countReplaced": 42,
+  "sourceGroundChecks": 468,
+  "nativeTraversalTested": false
+ },
+ "unchangedEastReview": 975,
+ "roofSeatUnchanged": true,
+ "selfReviewBelowTier": [
+  [
+   "W0b-LOT-06",
+   "north",
+   "4.0",
+   "4.2"
+  ],
+  [
+   "W0b-LOT-06",
+   "east",
+   "3.5",
+   "4.3"
+  ],
+  [
+   "W0b-LOT-06",
+   "south",
+   null,
+   "4.3"
+  ],
+  [
+   "W0b-LOT-06",
+   "west",
+   null,
+   "4.1"
+  ],
+  [
+   "W0b-GATE-WEST",
+   "arch and threshold",
+   "3.5",
+   "3.9"
+  ]
+ ],
+ "notApprovedForRelease": true,
+ "limit": "West landscape and the original beam still read as blockout in key outside views. Only original source ground samples checked, no playable traversal or real phone performance measurement."
+}
