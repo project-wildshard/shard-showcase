@@ -635,3 +635,15 @@ review in addition to its north service face. The lane floor study
 fits low stonework to original samples; there is no new above-ground
 obstacle in its center. See `northwest-lanes-proof.json` for both
 walking directions and staged side/rear views. Still visual-only.
+
+### Whole-town contact-light comparison
+
+Append `&contact-light` to the joined preview. Without the flag, the
+renderer and preset are unchanged. This variation tests shorter
+contact shadows under booths and door reveals, with a lower warm
+directional source. It uses a denoised view-space pass; no baked
+painting, altered object coordinates or asset imports. Seven areas
+have matched walking-height desktop and portrait captures. The wide
+Main Street views still read flat; no scoring or release promotion.
+See `town-contact-light-proof.json`. This preview is not a phone
+performance test or a gameplay lighting change.

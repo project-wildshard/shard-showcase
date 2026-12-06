@@ -1,0 +1,362 @@
+{
+ "baseArt": "48b3a798e435472b4ed3f113bbc9af4e1de183db",
+ "optIn": true,
+ "unchangedLedger": true,
+ "beforeFlagExcluded": "contact-light",
+ "views": {
+  "desktop": {
+   "exactFixedCameras": {
+    "town-civic-west": {
+     "name": "town-civic-west",
+     "eye": [
+      -107,
+      1.7560000017285347,
+      0.42
+     ],
+     "target": [
+      -75,
+      2.42,
+      0
+     ],
+     "ground": 0.0560000017285347,
+     "stage": "staged; original floor support"
+    },
+    "town-cloth": {
+     "name": "town-cloth",
+     "eye": [
+      -99.6,
+      1.7719999969005584,
+      34.2
+     ],
+     "target": [
+      -111.87,
+      2.53,
+      34.32
+     ],
+     "ground": 0.07199999690055847,
+     "stage": "staged; original floor support"
+    },
+    "town-stable": {
+     "name": "town-stable",
+     "eye": [
+      -36,
+      1.7500000007450582,
+      -57
+     ],
+     "target": [
+      -35.4,
+      2.79,
+      -39
+     ],
+     "ground": 0.05000000074505817,
+     "stage": "staged; original floor support"
+    },
+    "town-movers": {
+     "name": "town-movers",
+     "eye": [
+      -95,
+      1.7700000002980232,
+      -53.5
+     ],
+     "target": [
+      -95,
+      2.41,
+      -37.5
+     ],
+     "ground": 0.07000000029802322,
+     "stage": "staged; original floor support"
+    },
+    "town-range": {
+     "name": "town-range",
+     "eye": [
+      -36.25,
+      1.7700000002980234,
+      32.7
+     ],
+     "target": [
+      -36.23,
+      2.58,
+      49.25
+     ],
+     "ground": 0.07000000029802333,
+     "stage": "staged; original floor support"
+    },
+    "town-park": {
+     "name": "town-park",
+     "eye": [
+      -95.12,
+      1.7700000002980232,
+      46.55
+     ],
+     "target": [
+      -95.05,
+      4.13,
+      60
+     ],
+     "ground": 0.07000000029802322,
+     "stage": "staged; original floor support"
+    },
+    "northwest-alley-east": {
+     "name": "northwest-alley-east",
+     "eye": [
+      -126.12,
+      1.712,
+      -47.1
+     ],
+     "target": [
+      -111,
+      2.25,
+      -46.72
+     ],
+     "ground": 0.012000000104308017
+    }
+   },
+   "pixelEvidenceNotQualityScore": {
+    "town-civic-west": {
+     "afterMeanLuma": 136.701,
+     "absoluteMeanLumaDelta": 11.24,
+     "shareChangedAtLeast12Of255": 0.2389
+    },
+    "town-cloth": {
+     "afterMeanLuma": 73.373,
+     "absoluteMeanLumaDelta": 8.022,
+     "shareChangedAtLeast12Of255": 0.1519
+    },
+    "town-stable": {
+     "afterMeanLuma": 124.008,
+     "absoluteMeanLumaDelta": 9.338,
+     "shareChangedAtLeast12Of255": 0.2679
+    },
+    "town-movers": {
+     "afterMeanLuma": 105.976,
+     "absoluteMeanLumaDelta": 9.202,
+     "shareChangedAtLeast12Of255": 0.1989
+    },
+    "town-range": {
+     "afterMeanLuma": 121.502,
+     "absoluteMeanLumaDelta": 11.294,
+     "shareChangedAtLeast12Of255": 0.3551
+    },
+    "town-park": {
+     "afterMeanLuma": 103.279,
+     "absoluteMeanLumaDelta": 11.701,
+     "shareChangedAtLeast12Of255": 0.2306
+    },
+    "northwest-alley-east": {
+     "afterMeanLuma": 93.465,
+     "absoluteMeanLumaDelta": 8.226,
+     "shareChangedAtLeast12Of255": 0.1937
+    }
+   },
+   "settings": {
+    "technique": "view-space ground-truth ambient occlusion, denoised",
+    "artPreviewOnly": true,
+    "sunOffset": [
+     17.4,
+     15.4,
+     29
+    ],
+    "radiusMeters": 0.81,
+    "aoSamples": 12,
+    "blend": 0.89,
+    "denoise": 10,
+    "previous": {
+     "fill": 0.81,
+     "environment": 0.238,
+     "sun": 3.25,
+     "exposure": 0.991
+    },
+    "after": {
+     "fill": 0.85,
+     "environment": 0.29,
+     "sun": 3.13,
+     "exposure": 0.98
+    },
+    "explicitTarget": [
+     1280,
+     740
+    ],
+    "nativePerformanceMeasured": false,
+    "nativeMaterialsChanged": false
+   }
+  },
+  "portrait": {
+   "exactFixedCameras": {
+    "town-civic-west": {
+     "name": "town-civic-west",
+     "eye": [
+      -107,
+      1.7560000017285347,
+      0.42
+     ],
+     "target": [
+      -75,
+      2.42,
+      0
+     ],
+     "ground": 0.0560000017285347,
+     "stage": "staged; original floor support"
+    },
+    "town-cloth": {
+     "name": "town-cloth",
+     "eye": [
+      -99.6,
+      1.7719999969005584,
+      34.2
+     ],
+     "target": [
+      -111.87,
+      2.53,
+      34.32
+     ],
+     "ground": 0.07199999690055847,
+     "stage": "staged; original floor support"
+    },
+    "town-stable": {
+     "name": "town-stable",
+     "eye": [
+      -36,
+      1.7500000007450582,
+      -57
+     ],
+     "target": [
+      -35.4,
+      2.79,
+      -39
+     ],
+     "ground": 0.05000000074505817,
+     "stage": "staged; original floor support"
+    },
+    "town-movers": {
+     "name": "town-movers",
+     "eye": [
+      -95,
+      1.7700000002980232,
+      -53.5
+     ],
+     "target": [
+      -95,
+      2.41,
+      -37.5
+     ],
+     "ground": 0.07000000029802322,
+     "stage": "staged; original floor support"
+    },
+    "town-range": {
+     "name": "town-range",
+     "eye": [
+      -36.25,
+      1.7700000002980234,
+      32.7
+     ],
+     "target": [
+      -36.23,
+      2.58,
+      49.25
+     ],
+     "ground": 0.07000000029802333,
+     "stage": "staged; original floor support"
+    },
+    "town-park": {
+     "name": "town-park",
+     "eye": [
+      -95.12,
+      1.7700000002980232,
+      46.55
+     ],
+     "target": [
+      -95.05,
+      4.13,
+      60
+     ],
+     "ground": 0.07000000029802322,
+     "stage": "staged; original floor support"
+    },
+    "northwest-alley-east": {
+     "name": "northwest-alley-east",
+     "eye": [
+      -126.12,
+      1.712,
+      -47.1
+     ],
+     "target": [
+      -111,
+      2.25,
+      -46.72
+     ],
+     "ground": 0.012000000104308017
+    }
+   },
+   "pixelEvidenceNotQualityScore": {
+    "town-civic-west": {
+     "afterMeanLuma": 152.191,
+     "absoluteMeanLumaDelta": 9.777,
+     "shareChangedAtLeast12Of255": 0.2954
+    },
+    "town-cloth": {
+     "afterMeanLuma": 102.087,
+     "absoluteMeanLumaDelta": 8.31,
+     "shareChangedAtLeast12Of255": 0.1649
+    },
+    "town-stable": {
+     "afterMeanLuma": 142.777,
+     "absoluteMeanLumaDelta": 11.977,
+     "shareChangedAtLeast12Of255": 0.2524
+    },
+    "town-movers": {
+     "afterMeanLuma": 125.268,
+     "absoluteMeanLumaDelta": 7.25,
+     "shareChangedAtLeast12Of255": 0.1609
+    },
+    "town-range": {
+     "afterMeanLuma": 135.636,
+     "absoluteMeanLumaDelta": 8.368,
+     "shareChangedAtLeast12Of255": 0.2546
+    },
+    "town-park": {
+     "afterMeanLuma": 135.97,
+     "absoluteMeanLumaDelta": 10.935,
+     "shareChangedAtLeast12Of255": 0.2524
+    },
+    "northwest-alley-east": {
+     "afterMeanLuma": 100.444,
+     "absoluteMeanLumaDelta": 8.392,
+     "shareChangedAtLeast12Of255": 0.1869
+    }
+   },
+   "settings": {
+    "technique": "view-space ground-truth ambient occlusion, denoised",
+    "artPreviewOnly": true,
+    "sunOffset": [
+     17.4,
+     15.4,
+     29
+    ],
+    "radiusMeters": 0.81,
+    "aoSamples": 12,
+    "blend": 0.89,
+    "denoise": 10,
+    "previous": {
+     "fill": 0.81,
+     "environment": 0.238,
+     "sun": 3.25,
+     "exposure": 0.991
+    },
+    "after": {
+     "fill": 0.85,
+     "environment": 0.29,
+     "sun": 3.13,
+     "exposure": 0.98
+    },
+    "explicitTarget": [
+     390,
+     760
+    ],
+    "nativePerformanceMeasured": false,
+    "nativeMaterialsChanged": false
+   }
+  }
+ },
+ "interpretation": "Most obvious under railings, eaves and porch edges. The open plaza and Main Street still need form and terrain work; light options do not turn placeholder art into final quality.",
+ "testedNativeLightingOrPerformance": false
+}

@@ -1,3 +1,4 @@
+import {makeTownContactLight} from './town-contact-light.mjs';
 import {rebuildNorthwestLanes} from './northwest-lanes.mjs';
 import {renovateWestArrival} from './west-arrival.mjs';
 import {renovateCivicGatehouses} from './civic-gatehouses.mjs';
@@ -165,13 +166,15 @@ const anchorProof=['anchored','cloth-court','linked-ward','town-walk'].includes(
 const parkCrown=(blockLook==='linked-ward'&&opt.has('park-threshold')||joinedWalk)?crownParkThreshold({scene,base,floorY}):null;
 const moversYard=(blockLook==='movers-yard'||joinedWalk)?rebuildMoversYard({scene,base,lots:townLots,floorY}):null;
 const watercourt=(blockLook==='range-watercourt'||joinedWalk)?rebuildRangeWatercourt({scene,base,lots:townLots,floorY}):null;
-if(watercourt&&opt.has('animate-watercourt')){const ripple=(t)=>{watercourt.waterClock.value=t*.001;renderer.render(scene,camera);requestAnimationFrame(ripple);};requestAnimationFrame(ripple);}
 const rebuiltStable=stableYard?renovateStableYard({scene,base,lots:townLots,floorY}):null;
 const mainStreet=mainRenovation?renovateMainStreet({scene,base,lots:townLots,floorY}):null;
 const civicGatehouses=civicEast?renovateCivicGatehouses({scene,base,lots:townLots,floorY}):null;
 const westArrivalProof=westArrival?renovateWestArrival({scene,base,floorY}):null;
 const northwestProof=northwestLanes?rebuildNorthwestLanes({scene,lots:townLots,base,floorY}):null;
 const wardLighting=blockMorning?tuneWardLight({T,scene,sun,renderer}):null;
+const townContact=joinedWalk&&opt.has('contact-light')?makeTownContactLight({T,scene,camera,sun,renderer}):null;
+const renderReview=()=>townContact?townContact.render():renderer.render(scene,camera);
+if(watercourt&&opt.has('animate-watercourt')){const ripple=(t)=>{watercourt.waterClock.value=t*.001;renderReview();requestAnimationFrame(ripple);};requestAnimationFrame(ripple);}
 const joinedProof=joinedSurvey?checkTownWalk(floorY):null;
 const footprints=[],viewSeats=new Map();
 for(const stop of townWalkStops)if(joinedSurvey){
@@ -257,8 +260,8 @@ window.lotAudit=()=>choices;
 window.lotSurvey=()=>representative();
 const wardView=(key,eye,aim,f)=>{
  camera.position.fromArray(eye);camera.fov=f;camera.updateProjectionMatrix();camera.lookAt(...aim);
- const a=eye[0],b=eye[2];sun.target.position.set(a,0,b);const [sx,sy,sz]=wardLighting?.sunOffset??[-25,44,23];sun.position.set(a+sx,sy,b+sz);scene.updateMatrixWorld(true);
- renderer.render(scene,camera);
+ const a=eye[0],b=eye[2];sun.target.position.set(a,0,b);const [sx,sy,sz]=townContact?.sunOffset??wardLighting?.sunOffset??[-25,44,23];sun.position.set(a+sx,sy,b+sz);scene.updateMatrixWorld(true);
+ renderReview();
  return {key,draws:renderer.info.render.calls,triangles:renderer.info.render.triangles};
 };
 window.reviewAt=key=>{
@@ -279,7 +282,7 @@ window.walkWard=t=>{
  const aim=[Math.max(-127.38,x-7.8),2.5+.28*Math.sin(4.37*u),34.09+1.16*Math.sin(6.4*u)];
  return {...wardView('walk-ward',[x,y+1.7,z],aim,63),u,eye:[x,y+1.7,z],aim,sourceFloor:y};
 };
-window.reviewReceipt=()=>({bounds:[b0.min.toArray(),b0.max.toArray()],footprints,approaches:caseProof,frontages:frontageProof,civic:plazaProof,envelopes:envelopeProof,landscape:landscapeProof,gateLinks:gateLinkProof,wallFinish,roofline:rooflineProof,returns:streetReturnProof,stableCourt:stableCourtProof,parkLawns:parkLawnsProof,housingCorners:housingProof,curtainWalls:curtainProof,streetFabric:fabricProof,innerCourts:courtProof,residentialRoofs:profileProof,thresholds:thresholdProof,plazaShelters:sheltersProof,gateJambs:jambsProof,eastOutside:eastProof?.receipt??null,recessedBays:recessProof,courtTrees:pocketProof,districtPlaster:plasterProof,yardFronts:yardFrontsProof,vergeTerraces:vergeTerraceProof,wallSupports:supportsProof,exteriorAprons:apronsProof,moversPorches:moversPorchesProof,perimeterHouses:perimeterHouseProof,serviceSetts:serviceSettProof,blockStudy:blockStudyProof,parkGate:parkGateProof,parkThreshold:parkCrown,moversYard,watercourt,rebuiltStable,mainStreet,civicGatehouses,westArrivalProof,northwestProof,joinedProof,blockAnchors:anchorProof,wardLighting,routeVisualReview:routeProof?.receipts??null,source:'Exact tracked Range Gate predecessor'});
+window.reviewReceipt=()=>({bounds:[b0.min.toArray(),b0.max.toArray()],footprints,approaches:caseProof,frontages:frontageProof,civic:plazaProof,envelopes:envelopeProof,landscape:landscapeProof,gateLinks:gateLinkProof,wallFinish,roofline:rooflineProof,returns:streetReturnProof,stableCourt:stableCourtProof,parkLawns:parkLawnsProof,housingCorners:housingProof,curtainWalls:curtainProof,streetFabric:fabricProof,innerCourts:courtProof,residentialRoofs:profileProof,thresholds:thresholdProof,plazaShelters:sheltersProof,gateJambs:jambsProof,eastOutside:eastProof?.receipt??null,recessedBays:recessProof,courtTrees:pocketProof,districtPlaster:plasterProof,yardFronts:yardFrontsProof,vergeTerraces:vergeTerraceProof,wallSupports:supportsProof,exteriorAprons:apronsProof,moversPorches:moversPorchesProof,perimeterHouses:perimeterHouseProof,serviceSetts:serviceSettProof,blockStudy:blockStudyProof,parkGate:parkGateProof,parkThreshold:parkCrown,moversYard,watercourt,rebuiltStable,mainStreet,civicGatehouses,westArrivalProof,northwestProof,townContactLight:townContact?.receipt??null,joinedProof,blockAnchors:anchorProof,wardLighting,routeVisualReview:routeProof?.receipts??null,source:'Exact tracked Range Gate predecessor'});
 window.reviewAt('range-in');
 if(joinedSurvey&&opt.has('review-controls'))mountTownWalkReview({reviewAt:window.reviewAt,walkTown:window.walkTown,joined:joinedWalk});
 document.documentElement.dataset.ready='true';
