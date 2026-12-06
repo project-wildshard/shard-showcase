@@ -667,3 +667,24 @@ records actual staged Chromium views and bounded height/probe checks,
 not real-device performance or a playable delivery. Other sections
 of the square still have plain frontage and visually abrupt paving
 joins; no view is treated as having passed the 5/10 tier.
+
+### W65 west market shops
+
+On the joined town-walk review, add `&market-roofs` for the shop
+silhouette and frontage comparison. Tinker Rook gets two offset
+clay gables; the shop opposite uses a lower hipped slate roof.
+The two non-interactive show windows use recessed display backing
+and fitted timber in place of bright blank cyan strips. Both shops
+get stone skirting, shallower muted awnings, and visual-only closed
+receiving doors at the back. The original labels and interactions
+are not moved. Meshes remain within the canonical lot envelopes
+(two decorative roof heights change); road and door collision are
+not changed by this review overlay.
+
+Use `market-roofs-proof.json` for the six fixed desktop and portrait
+Chromium comparisons. Captures leave the civic square and alternate
+lighting flags off so the framing and lighting match. Twelve original
+ground support probes around both buildings and 1,929 existing route
+samples still resolve. Still visibly unfinished: blank upper plaster,
+repetitive shutters, and alley floor transitions. No 5/10 promotions
+and no changes to the playable release or public catalogue.

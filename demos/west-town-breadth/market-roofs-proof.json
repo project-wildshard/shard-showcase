@@ -1,0 +1,340 @@
+{
+  "scope": "Opt-in, staged Chromium art comparison. Not a native gameplay or phone performance test.",
+  "market": {
+    "visualOnly": true,
+    "shopIdentityAndInteractionsKept": true,
+    "shops": [
+      {
+        "id": 1,
+        "label": "Tinker Rook",
+        "form": "twin asymmetric clay gables",
+        "laidTiles": 1656,
+        "tri": {
+          "tile": 6682,
+          "oak": 1680,
+          "plaster": 92,
+          "limestone": 3664,
+          "glass": 48,
+          "iron": 72
+        },
+        "bounds": [
+          [
+            -71.85099792480469,
+            0.019999999552965164,
+            -19.94499969482422
+          ],
+          [
+            -57.14900207519531,
+            13.789999961853027,
+            -6
+          ]
+        ]
+      },
+      {
+        "id": 2,
+        "label": "Weapons shop",
+        "form": "low hipped charcoal slate",
+        "laidTiles": 2544,
+        "tri": {
+          "tile": 10222,
+          "oak": 864,
+          "plaster": 60,
+          "limestone": 3588,
+          "glass": 48,
+          "iron": 72
+        },
+        "bounds": [
+          [
+            -71.8949966430664,
+            0.019999999552965164,
+            6
+          ],
+          [
+            -57.10499954223633,
+            12.890000343322754,
+            19.94499969482422
+          ]
+        ]
+      }
+    ],
+    "support": [
+      [
+        -71,
+        -21.4,
+        0.012000000104308128
+      ],
+      [
+        -64.5,
+        -21.4,
+        0.5550000071525574
+      ],
+      [
+        -58,
+        -21.4,
+        0.5550000071525574
+      ],
+      [
+        -71,
+        -4.6,
+        0.0560000017285347
+      ],
+      [
+        -64.5,
+        -4.6,
+        0.0560000017285347
+      ],
+      [
+        -58,
+        -4.6,
+        0.0560000017285347
+      ],
+      [
+        -71,
+        4.6,
+        0.0560000017285347
+      ],
+      [
+        -64.5,
+        4.6,
+        0.06350000202655803
+      ],
+      [
+        -58,
+        4.6,
+        0.0560000017285347
+      ],
+      [
+        -71,
+        21.4,
+        0.012000000104308128
+      ],
+      [
+        -64.5,
+        21.4,
+        0.012000000104308128
+      ],
+      [
+        -58,
+        21.4,
+        0.012000000104308128
+      ]
+    ]
+  },
+  "baselineRoutes": {
+    "routes": [
+      {
+        "key": "moversPark",
+        "length": 142,
+        "samples": 693,
+        "supportRange": [
+          0.012000000104308017,
+          0.09000000357627869
+        ],
+        "missing": 0
+      },
+      {
+        "key": "stableRange",
+        "length": 117,
+        "samples": 570,
+        "supportRange": [
+          0.012000000104308128,
+          0.09849999845027935
+        ],
+        "missing": 0
+      },
+      {
+        "key": "civic",
+        "length": 106,
+        "samples": 516,
+        "supportRange": [
+          0.05600000172853459,
+          0.0900000035762788
+        ],
+        "missing": 0
+      },
+      {
+        "key": "cloth",
+        "length": 30,
+        "samples": 150,
+        "supportRange": [
+          0.07000000029802311,
+          0.07199999690055858
+        ],
+        "missing": 0
+      }
+    ],
+    "totalSamples": 1929,
+    "missing": 0,
+    "navigationCertified": false
+  },
+  "viewports": {
+    "desktop": {
+      "matched": [
+        {
+          "key": "market-rook-front",
+          "viewport": [
+            1280,
+            740
+          ],
+          "changedPixelBounds": [
+            12,
+            66,
+            965,
+            596
+          ]
+        },
+        {
+          "key": "market-rook-north",
+          "viewport": [
+            1280,
+            740
+          ],
+          "changedPixelBounds": [
+            448,
+            0,
+            1277,
+            740
+          ]
+        },
+        {
+          "key": "market-smith-front",
+          "viewport": [
+            1280,
+            740
+          ],
+          "changedPixelBounds": [
+            319,
+            37,
+            1280,
+            607
+          ]
+        },
+        {
+          "key": "market-smith-south",
+          "viewport": [
+            1280,
+            740
+          ],
+          "changedPixelBounds": [
+            0,
+            0,
+            917,
+            740
+          ]
+        },
+        {
+          "key": "market-shared-axis",
+          "viewport": [
+            1280,
+            740
+          ],
+          "changedPixelBounds": [
+            0,
+            46,
+            1280,
+            482
+          ]
+        },
+        {
+          "key": "main-street-rook-approach",
+          "viewport": [
+            1280,
+            740
+          ],
+          "changedPixelBounds": [
+            563,
+            123,
+            1149,
+            519
+          ]
+        }
+      ],
+      "priorReviewReceiptMatch": true,
+      "baselineCandidateListUnchanged": true
+    },
+    "portrait": {
+      "matched": [
+        {
+          "key": "market-rook-front",
+          "viewport": [
+            390,
+            760
+          ],
+          "changedPixelBounds": [
+            0,
+            68,
+            390,
+            604
+          ]
+        },
+        {
+          "key": "market-rook-north",
+          "viewport": [
+            390,
+            760
+          ],
+          "changedPixelBounds": [
+            0,
+            0,
+            390,
+            750
+          ]
+        },
+        {
+          "key": "market-smith-front",
+          "viewport": [
+            390,
+            760
+          ],
+          "changedPixelBounds": [
+            0,
+            38,
+            390,
+            623
+          ]
+        },
+        {
+          "key": "market-smith-south",
+          "viewport": [
+            390,
+            760
+          ],
+          "changedPixelBounds": [
+            0,
+            0,
+            390,
+            760
+          ]
+        },
+        {
+          "key": "market-shared-axis",
+          "viewport": [
+            390,
+            760
+          ],
+          "changedPixelBounds": [
+            0,
+            160,
+            390,
+            478
+          ]
+        },
+        {
+          "key": "main-street-rook-approach",
+          "viewport": [
+            390,
+            760
+          ],
+          "changedPixelBounds": [
+            117,
+            158,
+            390,
+            497
+          ]
+        }
+      ],
+      "priorReviewReceiptMatch": true,
+      "baselineCandidateListUnchanged": true
+    }
+  }
+}
