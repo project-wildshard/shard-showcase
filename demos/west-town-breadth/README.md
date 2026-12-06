@@ -520,3 +520,19 @@ The four matched Chrome poses are `movers-in`, `movers-out`,
 `movers-threshold-arch`, and `movers-return-facing-town`.
 The original floor and doors are still the reference; visual work
 does not change collision or certify native navigation.
+
+## Range Gate watercourt
+
+Use `?batch=west-envelopes&block-study=range-watercourt&ward-morning`.
+Five Range-side lots (34, 38, 41, 42 and 43) are rebuilt around a fitted
+limestone wall fountain, with set-back shutters, a pump-house frontage and
+opposing reservoir rooms. Add `&animate-watercourt` to run the fountain's
+procedural reflection ripples. The original north/south door lines remain.
+Curb flags and fitted paving follow the existing ground; colliders and
+native movement are left unchanged.
+
+Use `?batch=west-perimeter-setts&block-study=current&ward-morning` for
+the prior wider town staging comparison. Captures use identical supported
+seats in desktop and phone layout. Neither capture is an iPhone performance
+test or confirmation of native traversal. `&street-sightlines` supplies
+the original east and north facade audit views for lot 38.

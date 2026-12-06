@@ -1,4 +1,8 @@
 export const poses={
+ 'range-watercourt-eye':{eye:[-34.16,1.77,43.25],aim:[-42.33,2.24,41.75],f:56},
+ 'range-watercourt-plaza':{eye:[-36.05,1.77,47.81],aim:[-35.83,2.64,27.7],f:61},
+ 'range-watercourt-gate':{eye:[-36.02,1.77,31.4],aim:[-36.78,2.35,52.0],f:62},
+ 'range-watercourt-returns':{eye:[-38.17,1.77,52.46],aim:[-42.28,2.44,43.95],f:62},
  'movers-wheelwright-crossing':{eye:[-93.13,1.77,-43.87],aim:[-99.25,2.05,-40.37],f:58},
  'movers-sailmaker-crossing':{eye:[-96.72,1.77,-42.30],aim:[-90.68,2.34,-39.47],f:60},
  'park-crown-inward':{eye:[-95.2,1.77,73.4],aim:[-95.05,4.2,60.05],f:54},

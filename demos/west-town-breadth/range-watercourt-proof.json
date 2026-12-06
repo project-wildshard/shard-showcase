@@ -1,0 +1,364 @@
+{
+  "stage": "Opt-in visual comparison; not navigation or iPhone testing",
+  "control": "?batch=west-perimeter-setts&block-study=current&ward-morning",
+  "preview": "?batch=west-envelopes&block-study=range-watercourt&ward-morning",
+  "views": {
+    "desktop": {
+      "seats": [
+        {
+          "name": "range-watercourt-eye",
+          "eye": [
+            -34.16,
+            1.77,
+            43.25
+          ],
+          "target": [
+            -42.33,
+            2.24,
+            41.75
+          ],
+          "ground": 0.07000000029802311
+        },
+        {
+          "name": "range-watercourt-plaza",
+          "eye": [
+            -36.05,
+            1.77,
+            47.81
+          ],
+          "target": [
+            -35.83,
+            2.64,
+            27.7
+          ],
+          "ground": 0.07000000029802333
+        },
+        {
+          "name": "range-watercourt-gate",
+          "eye": [
+            -36.02,
+            1.77,
+            31.4
+          ],
+          "target": [
+            -36.78,
+            2.35,
+            52
+          ],
+          "ground": 0.07000000029802311
+        },
+        {
+          "name": "range-watercourt-returns",
+          "eye": [
+            -38.17,
+            1.77,
+            52.46
+          ],
+          "target": [
+            -42.28,
+            2.44,
+            43.95
+          ],
+          "ground": 0.07000000029802311
+        }
+      ],
+      "control": [
+        {
+          "key": "range-watercourt-eye",
+          "draws": 1696,
+          "triangles": 672268
+        },
+        {
+          "key": "range-watercourt-plaza",
+          "draws": 2115,
+          "triangles": 1614126
+        },
+        {
+          "key": "range-watercourt-gate",
+          "draws": 465,
+          "triangles": 447719
+        },
+        {
+          "key": "range-watercourt-returns",
+          "draws": 2831,
+          "triangles": 1585762
+        }
+      ],
+      "preview": [
+        {
+          "key": "range-watercourt-eye",
+          "draws": 1592,
+          "triangles": 617120
+        },
+        {
+          "key": "range-watercourt-plaza",
+          "draws": 1995,
+          "triangles": 1586362
+        },
+        {
+          "key": "range-watercourt-gate",
+          "draws": 368,
+          "triangles": 397054
+        },
+        {
+          "key": "range-watercourt-returns",
+          "draws": 2716,
+          "triangles": 1561580
+        }
+      ],
+      "originalLedgerAngles": [
+        {
+          "key": "street-lot-38-east",
+          "sha256": [
+            "c7ff07a95d1022a4ff3779563859c41e1140a1c75438171df6f31eb5209cfa86",
+            "e26d85108c90ba3c8fc10a4732fdbc571a4f347e77d60f85eefafadef39733a2"
+          ]
+        },
+        {
+          "key": "street-lot-38-north",
+          "sha256": [
+            "56fa88e7de4106713076461f068cef7e1737468bf9b48ff50fc74a48c68bbf45",
+            "fa9939f1e739f49de83e74e6882f11a8d7a009f8ebf11d0395ffbc35345ff41c"
+          ]
+        }
+      ]
+    },
+    "portrait": {
+      "seats": [
+        {
+          "name": "range-watercourt-eye",
+          "eye": [
+            -34.16,
+            1.77,
+            43.25
+          ],
+          "target": [
+            -42.33,
+            2.24,
+            41.75
+          ],
+          "ground": 0.07000000029802311
+        },
+        {
+          "name": "range-watercourt-plaza",
+          "eye": [
+            -36.05,
+            1.77,
+            47.81
+          ],
+          "target": [
+            -35.83,
+            2.64,
+            27.7
+          ],
+          "ground": 0.07000000029802333
+        },
+        {
+          "name": "range-watercourt-gate",
+          "eye": [
+            -36.02,
+            1.77,
+            31.4
+          ],
+          "target": [
+            -36.78,
+            2.35,
+            52
+          ],
+          "ground": 0.07000000029802311
+        },
+        {
+          "name": "range-watercourt-returns",
+          "eye": [
+            -38.17,
+            1.77,
+            52.46
+          ],
+          "target": [
+            -42.28,
+            2.44,
+            43.95
+          ],
+          "ground": 0.07000000029802311
+        }
+      ],
+      "control": [
+        {
+          "key": "range-watercourt-eye",
+          "draws": 435,
+          "triangles": 399952
+        },
+        {
+          "key": "range-watercourt-plaza",
+          "draws": 1229,
+          "triangles": 865570
+        },
+        {
+          "key": "range-watercourt-gate",
+          "draws": 380,
+          "triangles": 364213
+        },
+        {
+          "key": "range-watercourt-returns",
+          "draws": 1210,
+          "triangles": 1180584
+        }
+      ],
+      "preview": [
+        {
+          "key": "range-watercourt-eye",
+          "draws": 337,
+          "triangles": 381208
+        },
+        {
+          "key": "range-watercourt-plaza",
+          "draws": 1122,
+          "triangles": 842576
+        },
+        {
+          "key": "range-watercourt-gate",
+          "draws": 289,
+          "triangles": 357844
+        },
+        {
+          "key": "range-watercourt-returns",
+          "draws": 1107,
+          "triangles": 1159478
+        }
+      ],
+      "originalLedgerAngles": [
+        {
+          "key": "street-lot-38-east",
+          "sha256": [
+            "bb123359a00a33f3fd41b39cf1203d8469231347dc4a7ff4039698a9c525c16a",
+            "24ee6ad7f5029bd077cc5399d7584f86a9a5601652140106ea40b9294066caeb"
+          ]
+        },
+        {
+          "key": "street-lot-38-north",
+          "sha256": [
+            "eabc578c17964fbfa06d87430ef36c74ec848b7f2904dc9344c1976888b82df8",
+            "fb3e4020fff0bc7c5b0e8608f6e5257af76481e855a3066bbd1f2662f54f187d"
+          ]
+        }
+      ]
+    }
+  },
+  "waterShaderSmoke": {
+    "frames": 4,
+    "timeFrom": 3.4181999999999997,
+    "timeTo": 10.418000000000001,
+    "shaderErrors": 0
+  },
+  "build": {
+    "build": [
+      {
+        "id": 34,
+        "use": "pump house",
+        "front": "east",
+        "originalMeshes": 7,
+        "doorAxes": [
+          [
+            -49,
+            20.4
+          ],
+          [
+            -49,
+            31.6
+          ]
+        ]
+      },
+      {
+        "id": 38,
+        "use": "wall fountain",
+        "front": "east",
+        "originalMeshes": 7,
+        "doorAxes": [
+          [
+            -47,
+            36.4
+          ],
+          [
+            -47,
+            47.1
+          ]
+        ]
+      },
+      {
+        "id": 41,
+        "use": "garden loft",
+        "front": "east",
+        "originalMeshes": 7,
+        "doorAxes": [
+          [
+            -51,
+            47.9
+          ],
+          [
+            -51,
+            58.6
+          ]
+        ]
+      },
+      {
+        "id": 42,
+        "use": "measuring hall",
+        "front": "west",
+        "originalMeshes": 7,
+        "doorAxes": [
+          [
+            -20.5,
+            20.4
+          ],
+          [
+            -20.5,
+            34.6
+          ]
+        ]
+      },
+      {
+        "id": 43,
+        "use": "reservoir rooms",
+        "front": "west",
+        "originalMeshes": 7,
+        "doorAxes": [
+          [
+            -19.5,
+            35.4
+          ],
+          [
+            -19.5,
+            48.6
+          ]
+        ]
+      }
+    ],
+    "cartway": {
+      "stones": 2041,
+      "footing": 936,
+      "bounds": [
+        -40.26,
+        20.11,
+        -31.74,
+        59.14
+      ],
+      "maxRaise": 0.03
+    },
+    "triangles": {
+      "plaster": 3960,
+      "limestone": 54124,
+      "oak": 19588,
+      "iron": 1740,
+      "glass": 1440,
+      "tile": 15546,
+      "road": 47366,
+      "bed": 1872
+    },
+    "waterMeshes": 7,
+    "originalMeshes": 35,
+    "nativeGeometryChanged": false,
+    "collidersChanged": false,
+    "originalGroundProbes": 240,
+    "shoulderSupportProbes": 112
+  }
+}
