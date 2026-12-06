@@ -415,3 +415,38 @@ direct low/mid/high geometry hits. Six matched captures were supported,
 four graded as genuine site views. The nearly vertical 31 north and
 the very oblique 40 north remain ungraded. An original floor hit at
 a camera position does not establish a navigable route to that seat.
+
+## Rebuilt South Ward pilot
+
+This is a procedural clean rebuild of lots 27–30 as a single composition,
+not another material overlay. It retains the eight original
+north/south entrance axes and the original street outline. The
+original geometry is still present for current game and route proof;
+only the 27 corresponding render meshes are hidden in this opt-in
+preview. No native movement, collision, yard access or deployment
+
+was changed. The whole town and its 5/10 review are still open.
+
+Open the original day comparison with
+`?batch=west-envelopes&block-study=original&ward-morning`.
+Compare the same lighting and eye height with
+`?batch=west-envelopes&block-study=anchored&ward-morning`.
+Add `&animate-ward` to either URL for a 6.5 second forward viewing
+rail, or run `capture-ward-walk.mjs URL OUTPUT` with the installed
+Playwright/Chromium setup. The rail follows previously supported
+ground, not the native player controller. Camera previews use the
+same source and footprint in each browser layout.
+
+Editable shell geometry includes real window and door cuts,
+constructed roofs and ledger-matched feet, 1,621 independent stone
+shapes, two cantilevered window bays and a worked blind west wall.
+There are no generated bitmap textures or baked model blobs. The
+shared original GLB remains the read-only source for constraints
+and unmodified scenery. The adjacent unsolved neighbourhood is
+intentionally not hidden, and the default gallery remains unchanged.
+
+For an additional like-for-like camera against the last West Town
+renovation checkpoint, use
+`?batch=west-perimeter-setts&block-study=current&ward-morning`.
+These are receipts and camera comparisons, not a runtime performance
+test or a new scored release.

@@ -1,3 +1,6 @@
+import {tuneWardLight} from './ward-light.mjs';
+import {anchorWardLandmarks} from './ward-landmarks.mjs';
+import {rebuildSouthWard} from './rebuilt-block.mjs';
 import {scoutWeakLaneViews} from './weak-lanes-audit.mjs';
 import {relayServiceSetts} from './service-setts.mjs';
 import {refitPerimeterHouses} from './perimeter-houses.mjs';
@@ -71,6 +74,10 @@ const floorY=(x,z)=>{
 const b0=new T.Box3().setFromObject(base,true);
 const opt=new URLSearchParams(location.search);
 const eastOutside=opt.has('east-outside');
+const blockStudy=opt.has('block-study');
+const blockLook=opt.get('block-study');
+const blockMorning=blockStudy&&opt.has('ward-morning');
+const blockRebuild=['rebuild','anchored'].includes(blockLook);
 const serviceSetts=opt.get('batch')==='west-perimeter-setts';
 const perimeterHouses=serviceSetts||opt.get('batch')==='west-perimeter-houses';
 const moversPorches=perimeterHouses||opt.get('batch')==='west-movers-porches';
@@ -104,7 +111,7 @@ if(['west-frontages','west-civic','west-envelopes','west-landscape','west-gate-l
  const r=await fetch('../baseline/town-lots.json');
  if(!r.ok)throw Error('Missing tracked seed-31 lot build');
  townLots=await r.json();
- frontageProof=dressFrontages({scene,base,lots:townLots});
+ frontageProof=blockStudy&&blockLook!=='current'?null:dressFrontages({scene,base,lots:townLots});
 }
 const plazaProof=['west-civic','west-envelopes','west-landscape','west-gate-links'].includes(batch)?furnishCivicCourt({scene}):null;
 const envelopeProof=['west-envelopes','west-landscape','west-gate-links'].includes(batch)?finishTownEnvelopes({scene,base,sun,renderer}):null;
@@ -134,6 +141,9 @@ const apronsProof=exteriorAprons?weatherExteriorAprons({base}):null;
 const moversPorchesProof=moversPorches?fitMoversPorches({scene,base,floorY}):null;
 const perimeterHouseProof=perimeterHouses?refitPerimeterHouses({base,lots:townLots}):null;
 const serviceSettProof=serviceSetts?relayServiceSetts({base,floorY}):null;
+const blockStudyProof=blockRebuild?rebuildSouthWard({scene,base,lots:townLots,floorY}):null;
+const anchorProof=blockLook==='anchored'?anchorWardLandmarks({scene,base,lots:townLots,floorY}):null;
+const wardLighting=blockMorning?tuneWardLight({T,scene,sun,renderer}):null;
 const footprints=[],viewSeats=new Map();
 for(const [name,p] of Object.entries(poses)){
  const [x,y,z]=p.eye;
@@ -210,12 +220,29 @@ Object.assign(allAudit,routeProof?.photos);
 window.routeReview=()=>routeProof;
 window.lotAudit=()=>choices;
 window.lotSurvey=()=>representative();
-window.reviewAt=key=>{
- const p=poses[key]??allAudit[key];if(!p)throw Error('Unknown review key '+key);
- const eye=viewSeats.get(key)??p.eye;camera.position.fromArray(eye);camera.fov=p.f;camera.updateProjectionMatrix();camera.lookAt(...p.aim);
- const a=eye[0],b=eye[2];sun.target.position.set(a,0,b);sun.position.set(a-25,44,b+23);scene.updateMatrixWorld(true);
+const wardView=(key,eye,aim,f)=>{
+ camera.position.fromArray(eye);camera.fov=f;camera.updateProjectionMatrix();camera.lookAt(...aim);
+ const a=eye[0],b=eye[2];sun.target.position.set(a,0,b);const [sx,sy,sz]=wardLighting?.sunOffset??[-25,44,23];sun.position.set(a+sx,sy,b+sz);scene.updateMatrixWorld(true);
  renderer.render(scene,camera);
  return {key,draws:renderer.info.render.calls,triangles:renderer.info.render.triangles};
 };
-window.reviewReceipt=()=>({bounds:[b0.min.toArray(),b0.max.toArray()],footprints,approaches:caseProof,frontages:frontageProof,civic:plazaProof,envelopes:envelopeProof,landscape:landscapeProof,gateLinks:gateLinkProof,wallFinish,roofline:rooflineProof,returns:streetReturnProof,stableCourt:stableCourtProof,parkLawns:parkLawnsProof,housingCorners:housingProof,curtainWalls:curtainProof,streetFabric:fabricProof,innerCourts:courtProof,residentialRoofs:profileProof,thresholds:thresholdProof,plazaShelters:sheltersProof,gateJambs:jambsProof,eastOutside:eastProof?.receipt??null,recessedBays:recessProof,courtTrees:pocketProof,districtPlaster:plasterProof,yardFronts:yardFrontsProof,vergeTerraces:vergeTerraceProof,wallSupports:supportsProof,exteriorAprons:apronsProof,moversPorches:moversPorchesProof,perimeterHouses:perimeterHouseProof,serviceSetts:serviceSettProof,routeVisualReview:routeProof?.receipts??null,source:'Exact tracked Range Gate predecessor'});
+window.reviewAt=key=>{
+ const p=poses[key]??allAudit[key];if(!p)throw Error('Unknown review key '+key);
+ return wardView(key,viewSeats.get(key)??p.eye,p.aim,p.f);
+};
+window.walkWard=t=>{
+ if(!blockStudy)throw Error('Ward walk is only available in the comparison preview');
+ const u=T.MathUtils.clamp(Number(t),0,1);
+ const x=-98.35-26.13*u,z=34.05+.23*Math.sin(u*3.6);
+ const y=floorY(x,z);
+ if(y===null||y<-.07||y>.23)throw Error('No original support under ward comparison camera');
+ const aim=[Math.max(-127.38,x-7.8),2.5+.28*Math.sin(4.37*u),34.09+1.16*Math.sin(6.4*u)];
+ return {...wardView('walk-ward',[x,y+1.7,z],aim,63),u,eye:[x,y+1.7,z],aim,sourceFloor:y};
+};
+window.reviewReceipt=()=>({bounds:[b0.min.toArray(),b0.max.toArray()],footprints,approaches:caseProof,frontages:frontageProof,civic:plazaProof,envelopes:envelopeProof,landscape:landscapeProof,gateLinks:gateLinkProof,wallFinish,roofline:rooflineProof,returns:streetReturnProof,stableCourt:stableCourtProof,parkLawns:parkLawnsProof,housingCorners:housingProof,curtainWalls:curtainProof,streetFabric:fabricProof,innerCourts:courtProof,residentialRoofs:profileProof,thresholds:thresholdProof,plazaShelters:sheltersProof,gateJambs:jambsProof,eastOutside:eastProof?.receipt??null,recessedBays:recessProof,courtTrees:pocketProof,districtPlaster:plasterProof,yardFronts:yardFrontsProof,vergeTerraces:vergeTerraceProof,wallSupports:supportsProof,exteriorAprons:apronsProof,moversPorches:moversPorchesProof,perimeterHouses:perimeterHouseProof,serviceSetts:serviceSettProof,blockStudy:blockStudyProof,blockAnchors:anchorProof,wardLighting,routeVisualReview:routeProof?.receipts??null,source:'Exact tracked Range Gate predecessor'});
 window.reviewAt('range-in');document.documentElement.dataset.ready='true';
+if(blockStudy&&opt.has('animate-ward')){
+ const begin=performance.now();
+ const tick=now=>{window.walkWard(Math.min(1.,(now-begin)/6500));if(now-begin<6500)requestAnimationFrame(tick);};
+ requestAnimationFrame(tick);
+}

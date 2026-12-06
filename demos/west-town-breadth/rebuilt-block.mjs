@@ -1,0 +1,344 @@
+import * as T from 'three';
+import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js';
+
+// A south ward block rebuilt rather than dressed over. The original
+// four GLB house lots still exist for proof and native collision; only
+// those render nodes are replaced here. No assets are imported.
+const block=[
+ {id:27,front:1,wall:'#b6a788',base:'#938978',oak:'#514735',roof:'#5f6760',trim:'#9d8980',door:'#704f39',hips:.13,roofH:2.56,sets:[4.28],bay:4},
+ {id:28,front:1,wall:'#ae9b80',base:'#8e8272',oak:'#494940',roof:'#806051',trim:'#9b9380',door:'#575848',hips:.27,roofH:2.92,sets:[4.12,6.62],bay:3},
+ {id:29,front:-1,wall:'#b9ab8e',base:'#9f8d75',oak:'#554539',roof:'#66695d',trim:'#b0a184',door:'#605543',hips:.0,roofH:1.91,sets:[3.85],bay:3},
+ {id:30,front:-1,wall:'#9d9d86',base:'#8a8877',oak:'#45483a',roof:'#675b51',trim:'#a99b87',door:'#6b5442',hips:.21,roofH:2.76,sets:[4.11,6.66,9.12],bay:4}
+];
+const ids=new Set(block.map(b=>b.id)), C=x=>new T.Color(x), V=(a,b,c)=>new T.Vector3(a,b,c);
+const R=k=>{const x=Math.sin(k*127.731+.31)*43758.5453123;return x-Math.floor(x);};
+const tag=(o,base)=>{for(let p=o;p&&p!==base;p=p.parent){const m=p.name.match(/LOT[^0-9]*([0-9]+)/i);if(m)return Number(m[1]);}return null;};
+const modes={
+ plaster:{rough:.93,bump:.013,shade:.16,freq:[3.1,38.]},
+ limestone:{rough:.82,bump:.010,shade:.24,freq:[4.5,33.]},
+ oak:{rough:.76,bump:.0048,shade:.22,freq:[5.5,29.]},
+ tile:{rough:.85,bump:.008,shade:.24,freq:[6.6,42.]},
+ iron:{rough:.42,bump:.0026,shade:.16,freq:[5.5,49.]},
+ glass:{rough:.29,bump:.0014,shade:.11,freq:[4.0,27.]},
+ road:{rough:.81,bump:.013,shade:.29,freq:[7.0,52.]},
+ bed:{rough:.94,bump:.005,shade:.20,freq:[6.0,42.]},
+};
+const noise=`
+float a48Hash(vec2 p){ p=fract(p*vec2(.1093,.1237));p+=dot(p,p.yx+23.17);return fract((p.x+p.y)*p.x); }
+float a48Noise(vec2 p){
+ vec2 i=floor(p),f=fract(p),u=f*f*(3.-2.*f);
+ return mix(mix(a48Hash(i),a48Hash(i+vec2(1.,0.)),u.x),mix(a48Hash(i+vec2(0.,1.)),a48Hash(i+vec2(1.)),u.x),u.y);
+}
+`;
+function material(mode){
+ const cfg=modes[mode];
+ const mat=new T.MeshStandardMaterial({vertexColors:true,roughness:cfg.rough,metalness:mode==='iron'?.36:mode==='glass'?.12:0});
+ mat.customProgramCacheKey=()=> 'rebuilt-block-v1/'+mode;
+ mat.onBeforeCompile=s=>{
+  s.vertexShader='varying vec3 vRebuiltWorld;\n'+s.vertexShader.replace('#include <worldpos_vertex>','#include <worldpos_vertex>\n vRebuiltWorld=(modelMatrix*vec4(transformed,1.)).xyz;');
+  s.fragmentShader='varying vec3 vRebuiltWorld;\n'+noise+s.fragmentShader.replace('#include <roughnessmap_fragment>',`
+   vec3 w48=vRebuiltWorld,wx48=dFdx(w48),wy48=dFdy(w48);
+   vec3 nn48=abs(normalize(cross(wx48,wy48)));
+   vec2 p48=nn48.y>.65?w48.xz:vec2(nn48.x>nn48.z?w48.z:w48.x,w48.y);
+   float dx48=max(length(wx48),length(wy48));
+   float broad48=a48Noise(p48*.74+vec2(1.8,8.8));
+   float mid48=a48Noise(p48*${cfg.freq[0].toFixed(3)}+7.3);
+   vec2 str48=p48*${cfg.freq[1].toFixed(3)};
+   ${mode==='oak'?'str48*=vec2(1.8,.097);':''}
+   float fine48=(a48Noise(str48)-.5)*(1.-smoothstep(.012,.077,dx48));
+   float weather48=a48Noise(p48*vec2(4.29,.52));
+   float cap48=(1.-smoothstep(.24,1.32,w48.y+.28*(mid48-.5)))*(1.-smoothstep(.18,.6,nn48.y));
+   float a48Bump=${cfg.bump.toFixed(5)}*(.47*mid48+.26*broad48+.46*fine48)*(1.-smoothstep(.10,.30,dx48));
+   float a48Tint=1.+${cfg.shade.toFixed(4)}*(.62*(broad48-.5)+.47*(mid48-.5)+.5*fine48)+.10*(weather48-.5);
+   diffuseColor.rgb*=a48Tint;
+   diffuseColor.rgb*=mix(vec3(1.),vec3(.68,.70,.67),cap48*${mode==='plaster'?'.63':mode==='limestone'?'.36':'.08'});
+   #include <roughnessmap_fragment>
+   roughnessFactor=clamp(roughnessFactor+.17*(mid48-.5)+.12*fine48,.21,.98);
+  `).replace('#include <normal_fragment_maps>',`
+   #include <normal_fragment_maps>
+   vec3 dxg48=dFdx(-vViewPosition),dyg48=dFdy(-vViewPosition);
+   vec3 r148=cross(dyg48,normal),r248=cross(normal,dxg48);
+   float a48Det=dot(dxg48,r148);
+   vec3 gg48=sign(a48Det)*(dFdx(a48Bump)*r148+dFdy(a48Bump)*r248);
+   if(abs(a48Det)>1e-7)normal=normalize(abs(a48Det)*normal-gg48);
+  `);
+ };
+ return mat;
+}
+function prism(poly,back,front){
+ const ps=[],is=[],n=poly.length;
+ for(const z of [back,front])for(const p of poly)ps.push(p[0],p[1],z);
+ const points=poly.map(([x,y])=>new T.Vector2(x,y));
+ for(const f of T.ShapeUtils.triangulateShape(points,[])){
+  const [a,b,c]=f;is.push(a,c,b,a+n,b+n,c+n);
+ }
+ for(let i=0;i<n;i++){const j=(i+1)%n;is.push(i,j,j+n,i,j+n,i+n);}
+ const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(ps,3));g.setIndex(is);g.computeVertexNormals();
+ return g;
+}
+function surf(ps,indices,uv){
+ const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(ps,3));g.setIndex(indices);if(uv)g.setAttribute('uv',new T.Float32BufferAttribute(uv,2));g.computeVertexNormals();return g;
+}
+function drafter(){
+ const bins={};let seq=0;
+ const add=(mode,g,c,t=null,spread=.06)=>{
+  if(t)g.applyMatrix4(t);
+  const h=g.index?g.toNonIndexed():g;if(h!==g)g.dispose();
+  const p=h.getAttribute('position').count;
+  if(!h.getAttribute('uv'))h.setAttribute('uv',new T.Float32BufferAttribute(new Float32Array(p*2),2));
+  const vals=new Float32Array(p*3),seed=seq++*8.81;
+  for(let j=0;j<p;j++){
+   const f=1+spread*(2*R(seed+Math.floor(j/3)*.123)-1);vals[j*3]=c.r*f;vals[j*3+1]=c.g*f;vals[j*3+2]=c.b*f;
+  }
+  h.setAttribute('color',new T.Float32BufferAttribute(vals,3));(bins[mode]??=[]).push(h);
+ };
+ const box=(m,w,h,d,x,y,z,c,t)=>add(m,new T.BoxGeometry(w,h,d).translate(x,y,z),c,t);
+ const bar=(m,a,b,h,d,c,t)=>{
+  const p=V(...a),q=V(...b),dir=q.clone().sub(p),mid=p.clone().add(q).multiplyScalar(.5);
+  const g=new T.BoxGeometry(h,dir.length(),d);g.applyQuaternion(new T.Quaternion().setFromUnitVectors(V(0,1,0),dir.normalize()));g.translate(...mid.toArray());add(m,g,c,t);
+ };
+ const attach=group=>{
+  const stats={};
+  for(const [key,list] of Object.entries(bins)){
+   const geo=mergeGeometries(list);list.forEach(o=>o.dispose());const m=new T.Mesh(geo,material(key));
+   m.name='Rebuilt block '+key;m.receiveShadow=true;m.castShadow=key!=='bed'&&key!=='road'&&key!=='glass';group.add(m);
+   stats[key]=geo.getAttribute('position').count/3;
+  }
+  return stats;
+ };
+ return {add,box,bar,attach};
+}
+function archRing(d,center,foot,r,body,t,baseTone,seed){
+ const rim=r+.21,nb=15,blocks=8;
+ for(const side of [-1,1])for(let j=0;j<blocks;j++){
+  const h=foot/blocks,y=(j+.5)*h,w=.205+.018*R(seed+j*5.4);
+  const tone=baseTone.clone().multiplyScalar(.81+.30*R(seed+j*18.1+side));
+  const x=center+side*(r+w*.5);
+  d.add('limestone',prism([[x-w/2,y-h*.48],[x+w/2,y-h*.47],[x+w/2,y+h*.48],[x-w/2,y+h*.46]],-.065,.102+.017*R(seed+j*66)),tone,t);
+ }
+ for(let i=0;i<nb;i++){
+  const a=Math.PI*i/nb+.009,b=Math.PI*(i+1)/nb-.012;
+  const outer=rim+(i===7?.053:.023*R(seed+i*31.9));
+  const path=[[center+r*Math.cos(a),foot+r*Math.sin(a)],[center+outer*Math.cos(a),foot+outer*Math.sin(a)],[center+outer*Math.cos(b),foot+outer*Math.sin(b)],[center+r*Math.cos(b),foot+r*Math.sin(b)]];
+  d.add('limestone',prism(path,-.06,i===7?.146:.108+.017*R(seed+i*11)),baseTone.clone().multiplyScalar(.84+.29*R(seed+i*12)),t);
+ }
+}
+function frontWall(d,w,h,t,s,{doors=true,back=false,short=false}={}){
+ const plaster=C(s.wall),base=C(s.base),oak=C(s.oak),trim=C(s.trim),door=C(s.door),dim=C('#242a25');
+ const windowW=short?1.09:1.15,windowH=1.62,doorR=.90,doorFoot=1.74;
+ const windows=[];
+ for(const [fi,cy] of s.sets.entries()){
+  const num=short?2:s.bay;
+  for(let i=0;i<num;i++){
+   let u=(i/(num-1)-.5)*(w-(short?2.18:3.74));
+   if(back)u+=((i%2)?-.14:.11);
+   windows.push({u,cy,fi,side:i});
+  }
+ }
+ const frameBox=(m,w,h,d0,x,y,z,c)=>d.box(m,w,h,d0,x,y,z,c,t);
+ // A true aperture in an extruded polygon, not a dark decal. Exact old
+ // central door line, same approach and zero change to native action.
+ const outline=[[-w*.5,0],[w*.5,0],[w*.5,h],[-w*.5,h]].map(([x,y])=>new T.Vector2(x,y));
+ const holes=windows.map(p=>[
+  [p.u-windowW*.5,p.cy-windowH*.5],[p.u-windowW*.5,p.cy+windowH*.5],
+  [p.u+windowW*.5,p.cy+windowH*.5],[p.u+windowW*.5,p.cy-windowH*.5]
+ ].map(([x,y])=>new T.Vector2(x,y)));
+ let doorPoly=null;
+ if(doors){
+  doorPoly=[[-doorR,.048],[-doorR,doorFoot]];
+  for(let j=1;j<=32;j++){const q=Math.PI-j/32*Math.PI;doorPoly.push([Math.cos(q)*doorR,doorFoot+Math.sin(q)*doorR]);}
+  doorPoly.push([doorR,.048]);
+  holes.unshift(doorPoly.map(([x,y])=>new T.Vector2(x,y)));
+ }
+ // Build the facade around the entrance and window cuts.
+ const shape=new T.Shape(outline);for(const hole of holes)shape.holes.push(new T.Path(hole));
+ const shell=new T.ExtrudeGeometry(shape,{depth:.30,bevelEnabled:false,steps:1,curveSegments:5});
+ shell.translate(0,0,-.306);d.add('plaster',shell,plaster,t,.011);
+ // Irregular dressed foundation stones stop at the real doors.
+ for(let row=0;row<4;row++){
+  const stH=.213,baseY=.054+row*stH;
+  let x=-w/2+.012+(row%2?.18:0),j=0;
+  while(x<w/2-.15){
+   const a=.34+.43*R(s.id*29+j*9.61+row*4.9),right=Math.min(x+a,w/2-.013);
+   if(!doors||right< -doorR-.25||x>doorR+.24){
+    const y=baseY,lo=x,hi=right-.018,chip=.016+.018*R(s.id+j*289+row*97);
+    const poly=[[lo+.021,y+.018],[hi-.024,y+.013],[hi,y+.072],[hi-.019,y+stH-.026],[lo+.017,y+stH-.022],[lo,y+stH-.076]];
+    d.add('limestone',prism(poly,-.07,.028+.040*R(s.id*44+j*9.86+row*77)),base.clone().multiplyScalar(.76+.32*R(j*53+row*19+s.id)),t);
+   }
+   x=right;j++;
+  }
+ }
+ if(doors){
+  d.add('oak',prism(doorPoly,-.344,-.208),door,t);
+  archRing(d,0,doorFoot,doorR,.30,t,base.clone().lerp(trim,.39),s.id*10);
+  const n=13,panel=doorR*2/n;
+  for(let i=0;i<n;i++){
+   const x=(i+.5)*panel-doorR,arc=doorFoot+Math.sqrt(Math.max(.01,doorR*doorR-x*x))-.036;
+   frameBox('oak',panel-.014,arc-.081,.056,x,(arc+.081)/2,-.163,door.clone().multiplyScalar(.81+.30*R(s.id*19+i*24)));
+  }
+  for(const y of [.73,1.26])frameBox('iron',1.75,.058,.033,0,y,-.112,C('#4b483c'));
+  frameBox('iron',.063,.11,.071,.31,1.10,-.095,C('#a48a61'));
+  frameBox('limestone',2.23,.078,.530,0,.049,-.015,base.clone().lerp(trim,.4));
+ }
+ for(const p of windows){
+  const {u,cy,fi,side}=p, seed=s.id*111+fi*30+side*91;
+  frameBox('glass',windowW+.006,windowH+.006,.053,u,cy,-.282,dim.clone().lerp(C('#70624a'),R(seed)*.36));
+  frameBox('oak',windowW+.027,.042,.076,u,cy+.123,-.207,oak);
+  frameBox('oak',.065,windowH+.024,.085,u,cy,-.204,oak);
+  for(const k of [-1,1]){
+   frameBox('limestone',.153,windowH+.18,.22,u+k*(windowW*.5+.055),cy,.025,trim.clone().multiplyScalar(.83+.19*R(seed+k)));
+   frameBox('oak',.055,windowH,.19,u+k*(windowW*.5-.020),cy,-.082,oak);
+  }
+  const upper=[[u-windowW*.69,cy+windowH*.50],[u+windowW*.69,cy+windowH*.50],[u+windowW*.54,cy+windowH*.62],[u-windowW*.54,cy+windowH*.62]];
+  d.add('limestone',prism(upper,-.05,.132),trim,t);
+  frameBox('limestone',windowW+.43,.122,.37,u,cy-windowH*.5-.045,.021,base.clone().lerp(trim,.46));
+  const lifted=s.id===27||s.id===29||fi===0;
+  if(lifted)for(const k of [-1,1]){
+   const sideU=u+k*(windowW*.5+.337),tone=door.clone().lerp(plaster,.19);
+   frameBox('oak',.365,windowH*.893,.109,sideU,cy-.029,.067,tone.clone().multiplyScalar(.82+.18*R(seed+k*421)));
+   for(let j=0;j<6;j++)frameBox('oak',.036,windowH*.84,.024,sideU+(.065*(j-2.5)),cy-.03,.128,tone.clone().multiplyScalar(.73+.35*R(seed+j*179+k)));
+   frameBox('iron',.349,.041,.042,sideU,cy-.445,.134,C('#595a4b'));
+  }
+ }
+ // Visible sill baselines and hand-cut corner stones are real geometry.
+ for(const ht of s.sets.slice(0,-1))frameBox('oak',w+.012,.105,.114,0,ht-1.12,.017,oak.clone().multiplyScalar(.93));
+ frameBox('oak',w+.033,.21,.18,0,h-.081,.043,oak);
+ for(const side of [-1,1])for(let k=0;k<Math.ceil(h/.47);k++){
+  if(k>2&&k%4===3)continue;
+  const h0=.15+k*.42;if(h0+.38>=h)continue;
+  const w0=.19+.14*R(s.id+k*717.31+side);
+  frameBox('limestone',w0,.31,.059,side*(w*.5-w0*.50),h0+.156,.015,base.clone().multiplyScalar(.78+.29*R(k*81+s.id+side)));
+ }
+}
+function roof(d,s,y,w,k,t){
+ const roof=C(s.roof),oak=C(s.oak),stone=C(s.base),lo=-(k+.32)*.5,hi=(k+.32)*.5,z0=(lo+hi)*.5;
+ const radius=(w+.42)/2,hip=s.hips*w,ridgeY=y+s.roofH,ridgeX=-.15+R(s.id*17)*.31;
+ // Stepped roof structure is skirted by four separate eaves and formed
+ // slate with imperfect spans and edging. No solid rectangular roof cap.
+ const shape=[-radius,y,lo,radius,y,lo, radius,y,hi,-radius,y,hi,-radius+hip,ridgeY,z0+ridgeX,radius-hip,ridgeY,z0+ridgeX];
+ d.add('tile',surf(shape,[0,4,1,4,5,1,1,5,2,2,5,3,3,5,4,3,4,0]),roof.clone().multiplyScalar(.72),t);
+ const wU=w+.34;
+ for(let side of [-1,1]){
+  const start=side<0?lo:hi,end=z0+ridgeX;
+  const cut=Math.abs(start-end),rise=ridgeY-y,n=Math.ceil(cut/.286);
+  for(let j=0;j<n;j++){
+   const v0=j/n,v1=(j+1.09)/n,xSpan=(wU*.5-hip*v0*.94),sn=Math.max(4,Math.floor(xSpan*2/.47));
+   for(let row=0;row<sn;row++){
+    const a=(row/sn-.5)*xSpan*2,b=((row+.965)/sn-.5)*xSpan*2;
+    const s1=.012*(R(s.id+j*233+row)-.5),s2=.012*(R(s.id+j*233+row+11)-.5);
+    const l0=start+(end-start)*v0,l1=start+(end-start)*Math.min(1,v1);
+    const y0=y+rise*v0+.039,y1=y+rise*Math.min(1,v1)+.028;
+    const inset=hip*.065/n;
+    const v=[a+s1,y0+.013,l0,b+s2,y0+.008,l0,a+inset,y1,l1,b-inset,y1,l1];
+    const sel=side<0?[0,2,1,1,2,3]:[0,1,2,1,3,2];
+    const tone=roof.clone().multiplyScalar(.76+.36*R(s.id+j*91+row*173+side));
+    d.add('tile',surf(v,sel),tone,t,.042);
+   }
+  }
+  d.box('oak',w+.49,.173,.123,0,y-.041,start,oak,t);
+ }
+ for(let i=0;i<Math.ceil(w/.44);i++){
+  const x=(i/Math.ceil(w/.44)-.5)*(w-.52);
+  d.box('tile',.467,.148,.211,x,ridgeY+.036,z0+ridgeX,roof.clone().multiplyScalar(.86+.18*R(i*378+s.id)),t);
+ }
+ if(s.hips===0)for(const side of [-1,1]){
+  const g=surf([side*radius,y,lo,side*radius,y,hi,side*radius,ridgeY,z0+ridgeX],side<0?[0,1,2]:[0,2,1]);
+  d.add('plaster',g,C(s.wall),t);
+ }
+ const chx=(s.id%2===0?.21:-.16)*w,chz=z0+(s.id%2===0?.31:-.28)*k;
+ const chBase=ridgeY-.58,baseHeight=1.71;
+ d.box('limestone',.79,baseHeight,.64,chx,chBase+.5*baseHeight,chz,stone.clone().multiplyScalar(.79),t);
+ for(let i=0;i<8;i++){
+  const z=chz+(i%2?-.049:.049);
+  d.box('limestone',.82,.163,.664,chx,chBase+.095+i*.201,z,stone.clone().multiplyScalar(.83+.18*R(s.id+i*137)),t);
+ }
+ d.box('limestone',1.01,.152,.829,chx,chBase+baseHeight+.049,chz,stone.clone().multiplyScalar(.81),t);
+ for(const x of [-.23,.23])d.box('iron',.237,.37,.24,chx+x,chBase+baseHeight+.252,chz,C('#65574c'),t);
+}
+
+function fittingGround(d,floorY){
+ const from=-126.56,to=-99.32,edge=34,cut=2.32,proof=[];
+ const bedding=C('#5d594d'), darker=C('#53544b');
+ const ring=[[-126.65,31.67],[-99.23,31.67],[-99.23,36.33],[-126.65,36.33]];
+ const n=58,m=12;
+ const ps=[],ix=[];
+ for(let i=0;i<=n;i++)for(let j=0;j<=m;j++){
+  const x=T.MathUtils.lerp(ring[0][0],ring[1][0],i/n),z=T.MathUtils.lerp(ring[0][1],ring[2][1],j/m),h=floorY(x,z);
+  if(h===null||h<-.07||h>.23)throw Error('Rebuild street lost original support '+[x,z,h]);
+  ps.push(x,h+.008,z);if(i>0&&j>0){const q=i*(m+1)+j;ix.push(q,q-1,q-m-1,q-1,q-m-2,q-m-1);}
+ }
+ d.add('bed',surf(ps,ix),bedding,null,.033);
+ let stones=0;
+ for(let row=0;row<19;row++){
+  const f0=(row+.5)/19,z=edge+(f0-.5)*(cut*2-.09),cross=z-edge;
+  const unit=Math.abs(cross)>1.58?.43:.282;
+  const seed=row*998.414;let x=from+.05+unit*.11*(row%3),step=0;
+  while(x<to-.11){
+   const r=R(step*945.44+seed),u0=x,l=unit*(.77+.45*r),u1=Math.min(to,x+l);
+   const zJ=.014*(R(step*145.05+seed)-.5)+.038*Math.sin(x*.36+row*.8);
+   const dy=.112-.008*R(step+seed),g=.009+.006*R(step*741+row);
+   const z0=z+zJ-dy,z1=z+zJ+dy,v0=u0+.007,v1=u1-.009;
+   const y=floorY((v0+v1)*.5,z+zJ);
+   if(y===null||y<-.07||y>.23)throw Error('No original stone footing');
+   const cp=.019+.030*R(step*812.2+row);
+   const poly=[[v0+cp,z0],[v1-cp*.62,z0+.006],[v1,z0+cp*.68],[v1-.004,z1-cp*.43],[v1-cp,z1],[v0+cp*.49,z1-.009],[v0,z1-cp],[v0+.006,z0+cp]];
+   const p=[],index=[],height=y+.020+g+R(step*33+seed)*.006;
+   for(const dz of [0,1])for(const [px,pz] of poly){
+    const px0=dz?px*.89+((v0+v1)*.5)*.11:px,pz0=dz?pz*.927+(z+zJ)*.073:pz;
+    p.push(px0,dz?height:y+.008,pz0);
+   }
+   for(let j=1;j<7;j++)index.push(8,8+j+1,8+j);
+   for(let j=0;j<8;j++){const q=(j+1)%8;index.push(j,j+8,q,q,j+8,q+8);}
+   const palette=Math.abs(cross)>1.86?['#ad9d84','#968b77','#a59882']:['#857e6f','#918671','#827e70','#9a8c72','#756e61','#a19981'];
+   const tone=C(palette[Math.floor(r*palette.length)]).multiplyScalar(.83+.26*R(step*853+seed));
+   tone.lerp(darker,Math.abs(cross)>1.6&&Math.abs(cross)<1.91?.25:0);
+   d.add('road',surf(p,index),tone,null,.04);stones++;
+   if(step%12===0)proof.push([((v0+v1)*.5),y,z+zJ]);
+   x=u1+.004;step++;
+  }
+ }
+ return {bounds:[from,to,31.67,36.33],stones,gradeSamples:proof,authoredMaxRaise:.048,sourceBedGrid:[n,m]};
+}
+
+export function rebuildSouthWard({scene,base,lots,floorY}){
+ const residents=new Map(),selected=[];
+ base.traverse(o=>{if(!o.isMesh)return;const lot=tag(o,base);if(ids.has(lot)){selected.push(o);residents.set(lot,(residents.get(lot)??0)+1);}});
+ if(residents.size!==4)throw Error('Exact original four lots not found');
+ const q=drafter(),receipts=[];
+ for(const s of block){
+  const z=lots[s.id-1],w=z.x1-z.x0-.80,k=z.z1-z.z0-.80,cx=(z.x0+z.x1)/2,cz=(z.z0+z.z1)/2;
+  for(const [side,yaw,x0,z0,width] of [
+   ['north',Math.PI,cx,z.z0+.4,w],['south',0,cx,z.z1-.4,w],['east',Math.PI*.5,z.x1-.4,cz,k],['west',-Math.PI*.5,z.x0+.4,cz,k]
+  ]){
+   const T0=new T.Matrix4().makeRotationY(yaw).setPosition(x0,0,z0);
+   frontWall(q,width,z.h,T0,s,{doors:side==='north'||side==='south',back:(s.front===1?side==='north':side==='south'),short:side==='east'||side==='west'});
+  }
+  const T0=new T.Matrix4().makeTranslation(cx,0,cz);
+  roof(q,s,z.h,w,k,T0);
+  const curtain=s.front===1?z.z1-.4:z.z0+.4,dir=s.front,gutter=curtain+dir*.215;
+  for(const hand of [-1,1]){
+   const v=cx+hand*(w*.5-.19),rise=z.h-.15;
+   q.bar('iron',[v,.26,gutter-.08*dir],[v,rise-.14,gutter],.080,.083,C('#5d6056'));
+   q.bar('iron',[v,rise-.14,gutter],[v,rise,gutter+dir*.11],.084,.09,C('#5d6056'));
+  }
+  receipts.push({id:s.id,lotEnvelope:[z.x0,z.x1,z.z0,z.z1],visibleOriginalMeshes:residents.get(s.id),streetFacingDoor:[cx,0,curtain],rearDoor:[cx,0,s.front===1?z.z0+.4:z.z1-.4]});
+ }
+ const preFooting=[],footRay=new T.Raycaster(),footFrom=V(0,0,0),down=V(0,-1,0);
+ base.traverse(o=>{if(o.isMesh&&!ids.has(tag(o,base)))preFooting.push(o);});
+ const originalStreetY=(x,z)=>{
+  footRay.set(footFrom.set(x,.63,z),down);footRay.far=1.;
+  return footRay.intersectObjects(preFooting,false)[0]?.point.y??null;
+ };
+ const walk=fittingGround(q,originalStreetY);
+ const centralSupports=[];
+ for(let i=0;i<=36;i++)for(const a of [-.67,0,.67]){
+  const x=-126.1+i*(26.34/36),z=34+a,source=floorY(x,z),withoutWall=originalStreetY(x,z);
+  if(source===null||withoutWall===null||Math.abs(source-withoutWall)>.014)throw Error('Rebuild floor disagrees on original center strip');
+  centralSupports.push([x,source,z]);
+ }
+ walk.centralSupports=centralSupports;
+ const group=new T.Group();group.name='Four re-authored houses and fitted street floor';const built=q.attach(group);
+ for(const o of selected)o.visible=false;
+ scene.add(group);
+ return {lots:receipts,street:walk,triangleCounts:built,newDraws:Object.keys(built).length,originalMeshesHidden:selected.map(o=>o.name),nativeGeometryChanged:false,collidersChanged:false};
+}
