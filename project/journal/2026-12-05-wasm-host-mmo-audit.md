@@ -18,4 +18,4 @@
 - Rows H20 to H24 added (players and edges, server budget, outputs to the
   page, script parity guard, module isolation, H24 first); H7, H8, H13,
   H17, H18, H19 corrected; Questions 8 to 10 for Jake. W1 to W13 untouched.
-- Evidence: `docs/plans-jake/CLEANROOM-SAGA/support/wasm-host/MMO-AUDIT-2026-12-05.md`.
+- Evidence: meta `docs/plans-jake/support/wasm-host/MMO-AUDIT-2026-12-05.md` (moved 12-05).

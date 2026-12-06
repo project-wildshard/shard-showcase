@@ -136,7 +136,7 @@ clean room proved, in the zone's own art direction.
     primitives and the upload loop;
   - [PS5-feel](2026-11-11-opus-ps5-feel-PLAN.md): look, feel, 60 fps,
     PF16 third-person;
-  - [WASM-HOST](2026-10-20-opus-wasm-host-PLAN.md): the script host;
+  - [WASM-HOST](https://github.com/project-wildshard/project-wildshard-meta/blob/main/docs/plans-jake/0review-2026-10-20-opus-wasm-host-PLAN.md): the script host, in meta since 12-05;
   - [HOST-AUDIT](2026-10-22-opus-host-audit-PLAN.md): one-shard
     hosts;
   - [RPG lessons](2026-11-24-opus-procedural-rpg-lessons-PLAN.md):

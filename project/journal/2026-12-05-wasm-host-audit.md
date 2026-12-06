@@ -15,4 +15,4 @@
 - Rows: ten marked done with sp shas, H2b/H18/H19 added, H7/H8/H13/H17
   re-aimed. W1-W13 untouched; seven questions for Jake. Added a "What shard
   WASM can host" section for the HOST-AUDIT rewrite to cite.
-- Evidence: `docs/plans-jake/CLEANROOM-SAGA/support/wasm-host/AUDIT-2026-12-05.md`.
+- Evidence: meta `docs/plans-jake/support/wasm-host/AUDIT-2026-12-05.md` (moved 12-05).

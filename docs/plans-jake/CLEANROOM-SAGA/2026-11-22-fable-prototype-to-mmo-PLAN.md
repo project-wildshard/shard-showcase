@@ -80,7 +80,7 @@ animation with events, (G) space fields. They become rows only if Jake promotes 
 
 ## Seams
 
-- **WASM-HOST** ([MULTI-REPO-SAGA/SHARD-SAGA/WASM-HOST.md](2026-10-20-opus-wasm-host-PLAN.md)): draft, parked.
+- **WASM-HOST** ([meta WASM-HOST](https://github.com/project-wildshard/project-wildshard-meta/blob/main/docs/plans-jake/0review-2026-10-20-opus-wasm-host-PLAN.md)): moved to meta 12-05, a draft waiting on Jake to review.
   The strategy's first move is to take it off the shelf with a changed aim (operations about entities and state, not
   taming). That is Jake's call in PTM1; this plan starts nothing there.
 - **ONE-FORMAT** ([MULTI-REPO-SAGA/SHARD-SAGA/ONE-FORMAT-PLAN.md](https://github.com/Raynos/project-wildshard-meta/blob/main/project/archive/ONE-FORMAT-PLAN.md)): live.
