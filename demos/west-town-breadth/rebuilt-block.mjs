@@ -447,9 +447,9 @@ function gateFace(d,s,w,h,t){
   d.add('limestone',prism([[u-b/2,y+.014],[u+b/2-.018,y+.006],[u+b/2,y+.365],[u-b/2+.012,y+.397]],-.056,.063),stone.clone().lerp(tint,.49).multiplyScalar(.77+.22*R(s.id+j*43+side)),t);
  }
 }
-function parkSetts(d,floorY){
- const x0=-98.22,x1=-91.77,z0=26.15,z1=59.10;
- const width=x1-x0,rows=35,road=C('#7d7665'),stone=C('#b2a590'),damp=C('#545751');
+function parkSetts(d,floorY,threshold=false){
+ const x0=threshold?-97.27:-98.22,x1=threshold?-92.73:-91.77,z0=threshold?59.15:26.15,z1=threshold?78.25:59.10;
+ const width=x1-x0,rows=threshold?15:35,road=C('#7d7665'),stone=C('#b2a590'),damp=C('#545751');
  let count=0;
  // Larger shoulder slabs and a narrower worn cartway; all follow the
  // exact original pavement and sit at most 3.4cm above the source.
@@ -458,7 +458,7 @@ function parkSetts(d,floorY){
   const widthRow=width/rows;
   let z=z0+(row%3)*.149,i=0;
   while(z<z1-.14){
-   const seed=row*919.17+i*37.97,v=R(seed),len=(.76+.45*v)*(edge?.66:.365);
+   const seed=row*919.17+i*37.97,v=R(seed),len=(.76+.45*v)*(threshold?(edge?.73:.57):edge?.66:.365);
    const start=z,end=Math.min(z1,z+len),mid=(start+end)*.5;
    const x=x0+(row+.5)*widthRow+.021*Math.sin(mid*.71+row*.71),r=widthRow*.46;
    const crop=.016+.023*R(seed+21),y=floorY(x,mid);
@@ -505,4 +505,102 @@ export function rebuildParkGate({scene,base,lots,floorY}){
  const g=new T.Group();g.name='Park Gate: four civic loggias';const triangles=d.attach(g);
  hidden.forEach(o=>o.visible=false);scene.add(g);
  return {lots:receipts,road,paving,triangles,nativeGeometryChanged:false,collidersChanged:false};
+}
+
+// Park threshold: the long brown lintel stays, but becomes the fitted
+// underside of an actual roofed crossing. No authored part may enter the
+// protected original opening, and the original Town wall stays visible.
+export function crownParkThreshold({scene,base,floorY}){
+ const x=-95,z=60, mouthHalf=6.1, headerTop=6.99,d=drafter(),bounds=[];
+ const curtain=base.getObjectByName('TOWNeast_south_walls_and_three_gates')||
+   (()=>{let found=null;base.traverse(o=>{if(o.isMesh&&/east.*south.*walls.*three.*gates/i.test(o.name))found=o;});return found;})();
+ if(!curtain)throw new Error('Park Gate source curtain not found');
+ const yRay=new T.Raycaster();
+ for(const u of [-5.6,-4,-2,0,2,4,5.6]){
+  yRay.set(V(x+u,8.1,z),V(0,-1,0));yRay.far=1.55;
+  const p=yRay.intersectObject(curtain,false)[0];
+  if(!p||Math.abs(p.point.y-headerTop)>.15)throw new Error('Park Gate has no matching overhead header');
+  bounds.push([u,p.point.y]);
+ }
+ function add(kind,geo,col,safe){
+  geo.computeBoundingBox();const box=geo.boundingBox;
+  if(safe?box.min.y<headerTop-.004:
+    box.min.x<x+mouthHalf-.001&&box.max.x>x-mouthHalf+.001)throw new Error('Park Gate work overlaps the original mouth');
+  d.add(kind,geo,C(col),null,.035);
+ }
+ const box=(kind,w,h,k,u,y,a,c,safe)=>add(kind,new T.BoxGeometry(w,h,k).translate(x+u,y,z+a),c,safe);
+ const stoneA=['#807c6e','#939080','#989081','#857e6e','#9b9383'];
+ const cap='#a39882',edge='#5c6459',eaveY=7.31,ridgeY=8.51;
+ // Complete capped wall above the source header, capped by a slate walk.
+ for(let j=0;j<2;j++)for(let i=0;i<17;i++){
+  const u=(i-8)*.696,dx=.020+(i%2)*.012,ex=(i===0||i===16)?.034:0;
+  const ge=prism([[u-.337+dx,j*.19+headerTop+.014],[u+.341-dx,j*.19+headerTop+.009],[u+.342-ex,j*.19+headerTop+.181],[u-.34,j*.19+headerTop+.176]],-.96,.96).translate(x,0,z);
+  add('limestone',ge,stoneA[(i*3+j*2)%stoneA.length],true);
+ }
+ for(const end of [-1,1])box('oak',12.52,.16,.143,0,eaveY+.02,1.27*end,'#44483d',true);
+ for(const a of [-1,1]){
+  for(let j=0;j<7;j++){
+   const lo=j/7,hi=(j+1.10)/7,k0=a*(1.29*(1-lo)),k1=a*(1.29*(1-Math.min(1,hi)));
+   const y0=eaveY+(ridgeY-eaveY)*lo,y1=eaveY+(ridgeY-eaveY)*Math.min(1,hi);
+   for(let i=0;i<30;i++){
+    const left=x-6.18+i*.413+.020*(j%2),right=left+.423;
+    const ge=surf([left,y0,z+k0,right,y0,z+k0,left,y1,z+k1,right,y1,z+k1],a>0?[0,1,2,1,3,2]:[0,2,1,1,2,3]);
+    add('tile',ge,new T.Color(edge).multiplyScalar(.82+.30*R(i*19+j*53)),true);
+   }
+  }
+ }
+ for(let i=0;i<26;i++)box('tile',.47,.117,.293,(i-12.5)*.474,ridgeY+.041,0,'#636f62',true);
+ // A cross gable gives the route an address at player height; the entire
+ // shape remains above the original gate header and keeps the sign below.
+ const gable=[[-2.03,7.17],[-2.03,7.56],[0,9.59],[2.03,7.56],[2.03,7.17]];
+ const vent=new T.Path(arc(0,8.02,8.55,.47).map(q=>new T.Vector2(...q)));
+ const panel=new T.Shape(gable.map(q=>new T.Vector2(...q)));panel.holes.push(vent);
+ for(const end of [-1,1]){
+  const zz=z+(end>0?1.18:-1.42);
+  add('plaster',new T.ExtrudeGeometry(panel,{depth:.24,bevelEnabled:false,steps:1}).translate(x,0,zz),'#a99b82',true);
+  const t=new T.Matrix4().makeRotationY(end>0?0:Math.PI).setPosition(x,0,z+end*1.43);
+  surround(d,0,8.02,8.55,.47,t,C('#8d816b'),95+end);
+  add('oak',prism(arc(0,8.02,8.55,.47),-.035,.035).translate(x,0,z+end*1.18),'#474a3f',true);
+  for(let j=0;j<5;j++)box('iron',.045,.60,.058,(j-2)*.14,8.33,end*1.43,'#696457',true);
+ }
+ for(const side of [-1,1]){
+  const a=x+side*2.09,b=x+side*.04,u0=z-1.58,u1=z+1.58;
+  add('tile',surf([a,7.56,u0,b,9.64,u0,a,7.56,u1,b,9.64,u1],side>0?[0,2,1,1,2,3]:[0,1,2,1,3,2]),'#595e52',true);
+  for(const end of [-1,1]){
+   const g=new T.BoxGeometry(2.99,.183,.142).rotateZ(-side*Math.PI/4).translate(x+side*1.055,8.62,z+end*1.49);
+   add('oak',g,'#505045',true);
+  }
+ }
+ // Gate heraldry and rain sheds live wholly outside x ± 6.1 m.
+ for(const sign of [-1,1]){
+  const u=sign*6.88;
+  for(const end of [-1,1]){
+   for(let j=0;j<11;j++){
+    const h=.5,w=(j<2?1.32:1.18)-(j%2?.09:0),q=j*.51+.27;
+    box('limestone',w,h,.213,u,q,end*1.015,stoneA[(j*2+2*sign+2)%stoneA.length],false);
+   }
+   box('limestone',1.33,.144,.43,u,5.91,end*1.016,cap,false);
+  }
+  box('limestone',1.42,.27,2.51,u,6.19,0,cap,false);
+  box('limestone',1.26,1.02,2.05,u,6.82,0,stoneA[sign===1?2:4],false);
+  box('limestone',1.39,.128,2.28,u,7.45,0,cap,false);
+  for(const end of [-1,1]){
+   const tx=x+u,az=z+end*1.12;
+   // Broad hanging shield, not laser-cut text or a floating banner.
+   add('oak',prism([[-.41,3.86],[-.41,5.39],[.41,5.39],[.41,3.86],[.31,3.69],[0,3.51],[-.31,3.69]],-.052,.052).translate(tx,0,az),'#565846',false);
+   const c=V(tx,4.49,az+end*.060);
+   add('iron',new T.TorusGeometry(.242,.019,6,22).translate(...c.toArray()),'#a08a58',false);
+   box('iron',.053,.32,.044,u,4.49,end*1.20,'#ad965d',false);
+   box('iron',.28,.054,.044,u,4.49,end*1.20,'#ad965d',false);
+  }
+ }
+ const points=[];
+ for(let k=0;k<=24;k++)for(const u of [-2.2,0,2.2]){
+  const a=54+.55*k,y=floorY(x+u,a);
+  if(y===null||y<-.07||y>.27)throw new Error('Protected Park Gate floor probe missing');
+  points.push([x+u,y,a]);
+ }
+ const thresholdPaving=parkSetts(d,floorY,true);
+ const g=new T.Group();g.name='Park Gate covered crossing above original clearance';const triangles=d.attach(g);
+ scene.add(g);return {originalHeader:bounds,protectedHalfMouth:mouthHalf,toppedAbove:headerTop,groundProbes:points,thresholdPaving,triangles,nativeGeometryChanged:false,collidersChanged:false};
 }

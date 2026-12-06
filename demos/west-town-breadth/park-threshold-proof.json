@@ -1,0 +1,409 @@
+{
+  "stage": "Opt-in visual mode only, not native traversal or performance proof",
+  "loggiasControl": "?batch=west-envelopes&block-study=park-loggias&ward-morning",
+  "fullTownControl": "?batch=west-perimeter-setts&block-study=current&ward-morning",
+  "preview": "?batch=west-envelopes&block-study=linked-ward&park-threshold&ward-morning",
+  "originalSupportProbes": 75,
+  "gate": {
+    "originalHeader": [
+      [
+        -5.6,
+        6.994999885559082
+      ],
+      [
+        -4,
+        6.994999885559082
+      ],
+      [
+        -2,
+        6.994999885559082
+      ],
+      [
+        0,
+        6.994999885559082
+      ],
+      [
+        2,
+        6.994999885559082
+      ],
+      [
+        4,
+        6.994999885559082
+      ],
+      [
+        5.6,
+        6.994999885559082
+      ]
+    ],
+    "protectedHalfMouth": 6.1,
+    "toppedAbove": 6.99,
+    "thresholdPaving": {
+      "bounds": [
+        -97.27,
+        59.15,
+        -92.73,
+        78.25
+      ],
+      "count": 457,
+      "maxRaise": 0.033
+    },
+    "triangles": {
+      "limestone": 1464,
+      "oak": 376,
+      "tile": 1156,
+      "plaster": 256,
+      "iron": 1272,
+      "road": 10054
+    },
+    "nativeGeometryChanged": false,
+    "collidersChanged": false
+  },
+  "orchard": [
+    {
+      "name": "West orchard inlet",
+      "center": [
+        -105.3,
+        74.55
+      ],
+      "extent": [
+        4.05,
+        3.65
+      ],
+      "edgeStones": 36,
+      "trees": [
+        {
+          "x": -105.75,
+          "z": 75.1,
+          "height": 4.19,
+          "support": 0,
+          "rootOffset": 10.75
+        }
+      ],
+      "excludedCentreHalfWidth": 5.9
+    },
+    {
+      "name": "West windbreak",
+      "center": [
+        -106.65,
+        87.5
+      ],
+      "extent": [
+        5.5,
+        4.03
+      ],
+      "edgeStones": 36,
+      "trees": [
+        {
+          "x": -110.28,
+          "z": 87.43,
+          "height": 4.6,
+          "support": -1.1102230246251565e-16,
+          "rootOffset": 15.280000000000001
+        },
+        {
+          "x": -104.49,
+          "z": 88.51,
+          "height": 5.19,
+          "support": -1.1102230246251565e-16,
+          "rootOffset": 9.489999999999995
+        }
+      ],
+      "excludedCentreHalfWidth": 5.9
+    },
+    {
+      "name": "East entry garden",
+      "center": [
+        -83.39,
+        69.4
+      ],
+      "extent": [
+        4.44,
+        2.53
+      ],
+      "edgeStones": 36,
+      "trees": [
+        {
+          "x": -82.3,
+          "z": 69.6,
+          "height": 3.7,
+          "support": 0.012000000104308128,
+          "rootOffset": 12.700000000000003
+        }
+      ],
+      "excludedCentreHalfWidth": 5.9
+    },
+    {
+      "name": "Range-side rest garden",
+      "center": [
+        -82.53,
+        89.01
+      ],
+      "extent": [
+        5.32,
+        3.75
+      ],
+      "edgeStones": 36,
+      "trees": [
+        {
+          "x": -83.7,
+          "z": 90.25,
+          "height": 4.66,
+          "support": 0.03199999779462814,
+          "rootOffset": 11.299999999999997
+        },
+        {
+          "x": -79.7,
+          "z": 88.25,
+          "height": 4.05,
+          "support": 0.012000000104308017,
+          "rootOffset": 15.299999999999997
+        }
+      ],
+      "excludedCentreHalfWidth": 5.9
+    }
+  ],
+  "views": {
+    "desktop": {
+      "seats": [
+        {
+          "name": "park-crown-inward",
+          "eye": [
+            -95.2,
+            1.77,
+            73.4
+          ],
+          "target": [
+            -95.05,
+            4.2,
+            60.05
+          ],
+          "ground": 0.030000001192092896
+        },
+        {
+          "name": "park-crown-outward",
+          "eye": [
+            -95.23,
+            1.77,
+            46.72
+          ],
+          "target": [
+            -95.05,
+            4.36,
+            60
+          ],
+          "ground": 0.07000000029802333
+        },
+        {
+          "name": "park-crown-crossing",
+          "eye": [
+            -95.38,
+            1.77,
+            56.3
+          ],
+          "target": [
+            -94.97,
+            2.12,
+            72
+          ],
+          "ground": 0.07000000029802322
+        },
+        {
+          "name": "park-crown-orchard",
+          "eye": [
+            -94.08,
+            1.77,
+            66.1
+          ],
+          "target": [
+            -85.95,
+            1.89,
+            70.1
+          ],
+          "ground": 0.030000001192092896
+        }
+      ],
+      "loggiasControl": [
+        {
+          "key": "park-crown-inward",
+          "draws": 2721,
+          "triangles": 1546232
+        },
+        {
+          "key": "park-crown-outward",
+          "draws": 373,
+          "triangles": 323422
+        },
+        {
+          "key": "park-crown-crossing",
+          "draws": 357,
+          "triangles": 315160
+        },
+        {
+          "key": "park-crown-orchard",
+          "draws": 250,
+          "triangles": 202940
+        }
+      ],
+      "fullTownControl": [
+        {
+          "key": "park-crown-inward",
+          "draws": 2832,
+          "triangles": 1692392
+        },
+        {
+          "key": "park-crown-outward",
+          "draws": 464,
+          "triangles": 458977
+        },
+        {
+          "key": "park-crown-crossing",
+          "draws": 429,
+          "triangles": 428281
+        }
+      ],
+      "preview": [
+        {
+          "key": "park-crown-inward",
+          "draws": 2718,
+          "triangles": 1859756
+        },
+        {
+          "key": "park-crown-outward",
+          "draws": 376,
+          "triangles": 503838
+        },
+        {
+          "key": "park-crown-crossing",
+          "draws": 359,
+          "triangles": 495320
+        },
+        {
+          "key": "park-crown-orchard",
+          "draws": 250,
+          "triangles": 381920
+        }
+      ]
+    },
+    "portrait": {
+      "seats": [
+        {
+          "name": "park-crown-inward",
+          "eye": [
+            -95.2,
+            1.77,
+            73.4
+          ],
+          "target": [
+            -95.05,
+            4.2,
+            60.05
+          ],
+          "ground": 0.030000001192092896
+        },
+        {
+          "name": "park-crown-outward",
+          "eye": [
+            -95.23,
+            1.77,
+            46.72
+          ],
+          "target": [
+            -95.05,
+            4.36,
+            60
+          ],
+          "ground": 0.07000000029802333
+        },
+        {
+          "name": "park-crown-crossing",
+          "eye": [
+            -95.38,
+            1.77,
+            56.3
+          ],
+          "target": [
+            -94.97,
+            2.12,
+            72
+          ],
+          "ground": 0.07000000029802322
+        },
+        {
+          "name": "park-crown-orchard",
+          "eye": [
+            -94.08,
+            1.77,
+            66.1
+          ],
+          "target": [
+            -85.95,
+            1.89,
+            70.1
+          ],
+          "ground": 0.030000001192092896
+        }
+      ],
+      "loggiasControl": [
+        {
+          "key": "park-crown-inward",
+          "draws": 966,
+          "triangles": 1030138
+        },
+        {
+          "key": "park-crown-outward",
+          "draws": 288,
+          "triangles": 272336
+        },
+        {
+          "key": "park-crown-crossing",
+          "draws": 284,
+          "triangles": 267232
+        },
+        {
+          "key": "park-crown-orchard",
+          "draws": 141,
+          "triangles": 172780
+        }
+      ],
+      "fullTownControl": [
+        {
+          "key": "park-crown-inward",
+          "draws": 1069,
+          "triangles": 1171152
+        },
+        {
+          "key": "park-crown-outward",
+          "draws": 375,
+          "triangles": 406895
+        },
+        {
+          "key": "park-crown-crossing",
+          "draws": 354,
+          "triangles": 382047
+        }
+      ],
+      "preview": [
+        {
+          "key": "park-crown-inward",
+          "draws": 974,
+          "triangles": 1343414
+        },
+        {
+          "key": "park-crown-outward",
+          "draws": 293,
+          "triangles": 509672
+        },
+        {
+          "key": "park-crown-crossing",
+          "draws": 286,
+          "triangles": 447392
+        },
+        {
+          "key": "park-crown-orchard",
+          "draws": 141,
+          "triangles": 351760
+        }
+      ]
+    }
+  }
+}

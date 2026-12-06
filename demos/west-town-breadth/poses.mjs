@@ -1,4 +1,9 @@
 export const poses={
+ 'park-crown-inward':{eye:[-95.2,1.77,73.4],aim:[-95.05,4.2,60.05],f:54},
+ 'park-crown-outward':{eye:[-95.23,1.77,46.72],aim:[-95.05,4.36,60.0],f:57},
+ 'park-crown-crossing':{eye:[-95.38,1.77,56.3],aim:[-94.97,2.12,72],f:61},
+ 'park-crown-orchard':{eye:[-94.08,1.77,66.1],aim:[-85.95,1.89,70.1],f:62},
+
  'park-loggias-north':{eye:[-95.1,1.7,26.4],aim:[-94.8,2.73,41.1],f:63},
  'park-loggias-east':{eye:[-96.6,1.7,42.85],aim:[-87.9,2.62,40.1],f:65},
  'park-loggias-south':{eye:[-95,1.7,57.15],aim:[-94.4,2.68,43.1],f:63},

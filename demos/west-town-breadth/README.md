@@ -480,3 +480,25 @@ The original road supports and the eight north/south door axes are
 unchanged. The camera comparison is not a native walkability or
 iPhone performance test. This preview does not advance the coverage
 ledger or replace the public catalogue.
+
+### Joined Park Gate walk-up and orchard
+
+Use `?batch=west-envelopes&block-study=linked-ward&park-threshold&ward-morning`.
+This brings the Park loggias and Clothworkers’ Court into the same view,
+adds a roofed cross-gable over the existing Park header, connects the
+cartway across the threshold, and summons the tracked orchard plots
+rather than duplicating their generator. Both gate faces stay open; the
+original wall, sign and running surface stay visible, and collisions are
+not changed. Seven measured header hits bound the new work overhead.
+The occupied shoulder pieces sit completely outside the protected mouth.
+The gate threshold has 75 original support probes, not a new nav test.
+
+Use `block-study=park-loggias` without `park-threshold` as the control.
+The `park-crown-{inward,outward,crossing,orchard}` capture poses are
+matched views from the original ground in both variants. This work plays
+only in the opt-in development preview, not the catalogue or native zone.
+
+For the broader prior town dressing use
+`?batch=west-perimeter-setts&block-study=current&ward-morning`.
+The comparison includes the existing orchard in both captures; only the
+control against Park loggias alone shows the orchard being enabled.
