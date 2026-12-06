@@ -87,7 +87,8 @@ the shard itself.
 - **D38**: 2026-11-26: five meta plans move into the saga:
   PROTOTYPE-TO-MMO, PS5-feel, WASM-HOST, HOST-AUDIT and Procedural RPG
   lessons. How clean-room mechanics get into Wildshard (a host per
-  mechanic, or primitives) is decided after phase 2.
+  mechanic, or primitives) is decided after phase 2. Settled by D44:
+  a generic host per mechanic, plus shard WASM for one zone's quirks.
 - **D39**: 2026-11-26: plans are named
   `<date>-<model>-<title>-PLAN.md`, with the date and model of the
   plan's first commit, as in meta's `a80a03d8`.
@@ -148,3 +149,23 @@ the shard itself.
   for untried techniques, `reference/` kept as cited sources, the read
   receipt as a written rule (not a hook). A room gets it through
   `room-copy.mjs`, which names no other room and no back link.
+- **D44**: 2026-12-05: HOST-AUDIT's build decisions, from Jake's grill
+  (`project/brainstorms/2026-12-05-host-audit-build.md`, Q1–Q28; the
+  plan's HD1–HD27, in meta
+  `docs/plans-jake/0review-2026-10-22-opus-host-audit-PLAN.md`):
+  - nothing is built until Jake says approved (*"All on my word"*);
+    the read-only coverage audit (HA0) runs now;
+  - mechanics enter Wildshard as a generic host per mechanic, named
+    for the mechanic, plus shard WASM for one zone's quirks
+    (*"1+3"*); zone nouns are banned in engine and format code,
+    comments included. Settles D38;
+  - each generic feature is designed against the clean rooms, the
+    Kitchen Sink and the six old zones (*"might as well audit all the
+    ktichensink & cleanroom implementations"*); hosts are built only
+    to replace silly code; the old zones migrate and stay playable;
+  - new zone logic is written on WASM v2 only, after WASM-HOST H13;
+    stealth becomes a generic senses host; the register and ruler
+    stay, Jake approves only one-user KEEP verdicts;
+  - three Opus lanes on the MacBook, in parallel with WASM-HOST,
+    coordinating over hc; fewest releases, staging and production
+    together; the plan lives in meta.

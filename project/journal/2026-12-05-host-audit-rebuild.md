@@ -20,3 +20,12 @@
 - Review page published (https://claude.ai/artifact/J9jngGnEqpjfNi7kHWo69M), built from SILLY-LIST.md
   by a throwaway script; source kept at `support/host-audit/review/index.html`.
   A42 closes; the fix itself is the plan's rows, on Jake's picks.
+- Grilled Jake on every build decision (28 answers,
+  `project/brainstorms/2026-12-05-host-audit-build.md`). Big turns
+  from the draft: a host per mechanic is fine (zone nouns are the
+  sin), the register and ruler stay, stealth becomes a generic host,
+  Phase C waits for WASM v2, and each feature is designed against the
+  clean rooms and the Kitchen Sink too. D44; D38 settled.
+- Plan, SILLY-LIST and review page moved to meta (HD14) beside
+  WASM-HOST; stubs here; the three old support files archived to
+  `project/archive/host-audit/`. HA0's coverage audit is running.
