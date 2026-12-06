@@ -80,7 +80,7 @@ W0b-LOT-09,gatehouse 09,gatehouse,-12.5,13,12.4,roof plaza outlook,staged roof e
 W0b-LOT-09,gatehouse 09,gatehouse,-12.57,13,12.65,roof edge,staged roof eye-height; native access pending,west-town-breadth/roofline-proof.json:gatehouse-s-roof-edge desktop,west-town-breadth/roofline-proof.json:gatehouse-s-roof-edge portrait,3.5,5,"sampled, below tier"
 W0b-LOT-10,house 10,house,-122.5,1.7,-53.75,north,new staged sightline too oblique or tight to grade,west-town-breadth/narrow-sightlines-proof.json:narrow-10-north desktop,west-town-breadth/narrow-sightlines-proof.json:narrow-10-north portrait,,5,unreviewed
 W0b-LOT-10,house 10,house,-122.5,1.7,-53.75,east,new staged sightline too oblique or tight to grade,west-town-breadth/narrow-sightlines-proof.json:narrow-10-east desktop,west-town-breadth/narrow-sightlines-proof.json:narrow-10-east portrait,,5,unreviewed
-W0b-LOT-10,house 10,house,-122.5,1.7,-53.75,south,usable staged look down a narrow side; not native walkthrough,west-town-breadth/narrow-sightlines-proof.json:narrow-10-south desktop,west-town-breadth/narrow-sightlines-proof.json:narrow-10-south portrait,3.5,5,"sampled, below tier"
+W0b-LOT-10,house 10,house,-122.5,1.7,-53.75,south,paired staged original return; modeled openings unchanged,west-town-breadth/perimeter-houses-proof.json:west-lane-house10 desktop,west-town-breadth/perimeter-houses-proof.json:west-lane-house10 portrait,3.7,5,"sampled, below tier"
 W0b-LOT-10,house 10,house,-122.5,1.7,-53.75,west,new staged sightline too oblique or tight to grade,west-town-breadth/narrow-sightlines-proof.json:narrow-10-west desktop,west-town-breadth/narrow-sightlines-proof.json:narrow-10-west portrait,,5,unreviewed
 W0b-LOT-10,house 10,house,-122.5,1.7,-53.75,north-east,to verify,,,,5,unreviewed
 W0b-LOT-10,house 10,house,-122.5,1.7,-53.75,south-east,to verify,,,,5,unreviewed
@@ -91,7 +91,7 @@ W0b-LOT-11,house 11,house,-112.0,1.7,-53.25,east,to verify,,,,5,unreviewed
 W0b-LOT-11,house 11,house,-112.0,1.7,-53.25,south,to verify,,,,5,unreviewed
 W0b-LOT-11,house 11,house,-112.0,1.7,-53.25,west,to verify,,,,5,unreviewed
 W0b-LOT-11,house 11,house,-112.0,1.7,-53.25,north-east,to verify,,,,5,unreviewed
-W0b-LOT-11,house 11,house,-112.0,1.7,-53.25,south-east,sampled staged player-height view,west-town-breadth/street-returns-proof.json:lot-11-south-east desktop,west-town-breadth/street-returns-proof.json:lot-11-south-east portrait,3.5,5,"sampled, below tier"
+W0b-LOT-11,house 11,house,-112.0,1.7,-53.25,south-east,paired staged original return; modeled openings unchanged,west-town-breadth/perimeter-houses-proof.json:west-lane-house11 desktop,west-town-breadth/perimeter-houses-proof.json:west-lane-house11 portrait,3.7,5,"sampled, below tier"
 W0b-LOT-11,house 11,house,-112.0,1.7,-53.25,south-west,paired corner captures; visual grade pending,west-town-breadth/cross-passages-proof.json:lot-11-south-west desktop,west-town-breadth/cross-passages-proof.json:lot-11-south-west portrait,,5,unreviewed
 W0b-LOT-11,house 11,house,-112.0,1.7,-53.25,north-west,to verify,,,,5,unreviewed
 W0b-LOT-12,house 12,house,-102.5,1.7,-53.75,north,to verify,,,,5,unreviewed
@@ -231,7 +231,7 @@ W0b-LOT-28,house 28,house,-105.5,1.7,25.5,north-east,staged matched survey viewp
 W0b-LOT-28,house 28,house,-105.5,1.7,25.5,south-east,supported staged corner with both elevations,west-town-breadth/corner-sightlines-proof.json:corner-lot-28-south-east desktop,west-town-breadth/corner-sightlines-proof.json:corner-lot-28-south-east portrait,4,5,"sampled, below tier"
 W0b-LOT-28,house 28,house,-105.5,1.7,25.5,south-west,paired corner captures; visual grade pending,west-town-breadth/cross-passages-proof.json:lot-28-south-west desktop,west-town-breadth/cross-passages-proof.json:lot-28-south-west portrait,,5,unreviewed
 W0b-LOT-28,house 28,house,-105.5,1.7,25.5,north-west,sampled staged player-height view,west-town-breadth/street-returns-proof.json:lot-28-north-west desktop,west-town-breadth/street-returns-proof.json:lot-28-north-west portrait,3.8,5,"sampled, below tier"
-W0b-LOT-29,house 29,house,-120.5,1.7,41.25,north,usable staged look down a narrow side; not native walkthrough,west-town-breadth/narrow-sightlines-proof.json:narrow-29-north desktop,west-town-breadth/narrow-sightlines-proof.json:narrow-29-north portrait,3.5,5,"sampled, below tier"
+W0b-LOT-29,house 29,house,-120.5,1.7,41.25,north,paired staged original return; modeled openings unchanged,west-town-breadth/perimeter-houses-proof.json:west-lane-house29 desktop,west-town-breadth/perimeter-houses-proof.json:west-lane-house29 portrait,3.6,5,"sampled, below tier"
 W0b-LOT-29,house 29,house,-120.5,1.7,41.25,east,new staged sightline too oblique or tight to grade,west-town-breadth/narrow-sightlines-proof.json:narrow-29-east desktop,west-town-breadth/narrow-sightlines-proof.json:narrow-29-east portrait,,5,unreviewed
 W0b-LOT-29,house 29,house,-120.5,1.7,41.25,south,new staged sightline too oblique or tight to grade,west-town-breadth/narrow-sightlines-proof.json:narrow-29-south desktop,west-town-breadth/narrow-sightlines-proof.json:narrow-29-south portrait,,5,unreviewed
 W0b-LOT-29,house 29,house,-120.5,1.7,41.25,west,new staged sightline too oblique or tight to grade,west-town-breadth/narrow-sightlines-proof.json:narrow-29-west desktop,west-town-breadth/narrow-sightlines-proof.json:narrow-29-west portrait,,5,unreviewed
@@ -324,7 +324,7 @@ W0b-LOT-40,house 40,house,-70.0,1.7,53.75,north,to verify,,,,5,unreviewed
 W0b-LOT-40,house 40,house,-70.0,1.7,53.75,east,staged sightline still too crowded or obstructed for grade,west-town-breadth/remaining-faces-proof.json:street-lot-40-east desktop,west-town-breadth/remaining-faces-proof.json:street-lot-40-east portrait,,5,unreviewed
 W0b-LOT-40,house 40,house,-70.0,1.7,53.75,south,to verify,,,,5,unreviewed
 W0b-LOT-40,house 40,house,-70.0,1.7,53.75,west,to verify,,,,5,unreviewed
-W0b-LOT-40,house 40,house,-70.0,1.7,53.75,north-east,staged player-height; one survey angle,west-town-breadth/lot-survey-proof.json:lot-40-north-east desktop,west-town-breadth/lot-survey-proof.json:lot-40-north-east portrait,3.5,5,"sampled, below tier"
+W0b-LOT-40,house 40,house,-70.0,1.7,53.75,north-east,paired staged original return; modeled openings unchanged,west-town-breadth/perimeter-houses-proof.json:west-lane-house40 desktop,west-town-breadth/perimeter-houses-proof.json:west-lane-house40 portrait,3.7,5,"sampled, below tier"
 W0b-LOT-40,house 40,house,-70.0,1.7,53.75,south-east,to verify,,,,5,unreviewed
 W0b-LOT-40,house 40,house,-70.0,1.7,53.75,south-west,to verify,,,,5,unreviewed
 W0b-LOT-40,house 40,house,-70.0,1.7,53.75,north-west,to verify,,,,5,unreviewed

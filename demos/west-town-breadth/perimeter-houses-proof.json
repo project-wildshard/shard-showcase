@@ -1,0 +1,370 @@
+{
+  "parentArt": "6fc4def555a79adc096e8c15fe48bcb0bc197946",
+  "layouts": {
+    "desktop": {
+      "west-lane-house10": {
+        "pose": {
+          "name": "west-lane-house10",
+          "eye": [
+            -115.1,
+            1.712,
+            -45.75
+          ],
+          "target": [
+            -122.5,
+            2.65,
+            -48.955
+          ],
+          "ground": 0.012000000104308128
+        },
+        "sameOriginalGeometry": true,
+        "receivingSurfaceOnly": true,
+        "control": false,
+        "pixelChange": 0.136171,
+        "drawDelta": 0,
+        "triangleDelta": 0,
+        "sha256": [
+          "10c588a030a361fc76fe96799b8b2bac895a4fbcbbdfde2539833aafcae04de6",
+          "c99517b403db25c909f90bafe40d2b98dbfde5e9b49c7cde8deda5dbcec32292"
+        ]
+      },
+      "west-lane-house11": {
+        "pose": {
+          "name": "west-lane-house11",
+          "eye": [
+            -101.84928319443496,
+            1.712,
+            -46.276705268547275
+          ],
+          "target": [
+            -105.73,
+            3.12,
+            -47.23
+          ],
+          "ground": 0.012000000104308128
+        },
+        "sameOriginalGeometry": true,
+        "receivingSurfaceOnly": true,
+        "control": false,
+        "pixelChange": 0.106025,
+        "drawDelta": 0,
+        "triangleDelta": 0,
+        "sha256": [
+          "850cc993a1f4d97c9aadeb3010f83c36e97c184b0b34409a4ce0675942b1372e",
+          "3f4b7a4c65c1867d21d2cb1897ccabac2e7eee5c06e3ea293ab920727ba6254b"
+        ]
+      },
+      "west-lane-house29": {
+        "pose": {
+          "name": "west-lane-house29",
+          "eye": [
+            -104.5,
+            1.772,
+            32.3
+          ],
+          "target": [
+            -120.5,
+            2.52,
+            36.455
+          ],
+          "ground": 0.07199999690055847
+        },
+        "sameOriginalGeometry": true,
+        "receivingSurfaceOnly": true,
+        "control": false,
+        "pixelChange": 0.007079,
+        "drawDelta": 0,
+        "triangleDelta": 0,
+        "sha256": [
+          "c184ca0e499b10f6edf1addd09e9e81ec339a66acdf66759c9a008cb2d026b42",
+          "83a9db3461b1d3c7752242a0d3b29005b3e9568cbb1754fd455615bedfe0f0a4"
+        ]
+      },
+      "west-lane-house31-n": {
+        "pose": {
+          "name": "west-lane-house31-n",
+          "eye": [
+            -126.9,
+            1.712,
+            46.86
+          ],
+          "target": [
+            -119.5,
+            2.65,
+            47.955
+          ],
+          "ground": 0.01200000010430824
+        },
+        "sameOriginalGeometry": true,
+        "receivingSurfaceOnly": true,
+        "control": false,
+        "pixelChange": 0.078025,
+        "drawDelta": 0,
+        "triangleDelta": 0,
+        "sha256": [
+          "5a8535399462ab9a71c2509ebe51daef8e86787492cc10aa16ab0c7d55bb962e",
+          "5314cf6f46822ff4a9cb5f0fa9555ea321a13936ed85ca0f32ab2d2cd329b320"
+        ]
+      },
+      "west-lane-house31-e": {
+        "pose": {
+          "name": "west-lane-house31-e",
+          "eye": [
+            -111.36,
+            1.712,
+            47.55
+          ],
+          "target": [
+            -112.455,
+            2.65,
+            53.25
+          ],
+          "ground": 0.012000000104308128
+        },
+        "sameOriginalGeometry": true,
+        "receivingSurfaceOnly": true,
+        "control": false,
+        "pixelChange": 0.08863,
+        "drawDelta": 0,
+        "triangleDelta": 0,
+        "sha256": [
+          "f1308ad9ca29ae1e523bd83e7384cb8c8988dfe7dc46496354b1a9d45aa1f561",
+          "c995e528de5f97dbb571cefc7436cab58219bdd71f39213d3ae5d0abce018bd3"
+        ]
+      },
+      "west-lane-house40": {
+        "pose": {
+          "name": "west-lane-house40",
+          "eye": [
+            -60.57053211124524,
+            1.712,
+            46.55545635173699
+          ],
+          "target": [
+            -63.73,
+            2.46,
+            48.23
+          ],
+          "ground": 0.012000000104308128
+        },
+        "sameOriginalGeometry": true,
+        "receivingSurfaceOnly": true,
+        "control": false,
+        "pixelChange": 0.166113,
+        "drawDelta": 0,
+        "triangleDelta": 0,
+        "sha256": [
+          "912aaf1bd383d8e02fa7029514412ff6d1c5c202e4096a22eeb0d4b30f8172cb",
+          "76a9e9b8e5351e9e1a120fa9593ee18efd0f96fb82d852298b6760b97f60a1dc"
+        ]
+      }
+    },
+    "portrait": {
+      "west-lane-house10": {
+        "pose": {
+          "name": "west-lane-house10",
+          "eye": [
+            -115.1,
+            1.712,
+            -45.75
+          ],
+          "target": [
+            -122.5,
+            2.65,
+            -48.955
+          ],
+          "ground": 0.012000000104308128
+        },
+        "sameOriginalGeometry": true,
+        "receivingSurfaceOnly": true,
+        "control": false,
+        "pixelChange": 0.156269,
+        "drawDelta": 0,
+        "triangleDelta": 0,
+        "sha256": [
+          "d6b747722b4d46491a61369119f5d38af8a63588fc624c328fbd475cd5ba4cbc",
+          "21efc506a2190a5b0425d41ee80b84951eac22d54e236e498d020b0d4d2ae69f"
+        ]
+      },
+      "west-lane-house11": {
+        "pose": {
+          "name": "west-lane-house11",
+          "eye": [
+            -101.84928319443496,
+            1.712,
+            -46.276705268547275
+          ],
+          "target": [
+            -105.73,
+            3.12,
+            -47.23
+          ],
+          "ground": 0.012000000104308128
+        },
+        "sameOriginalGeometry": true,
+        "receivingSurfaceOnly": true,
+        "control": false,
+        "pixelChange": 0.328161,
+        "drawDelta": 0,
+        "triangleDelta": 0,
+        "sha256": [
+          "2c69e2b027c301f768bff6b844120a162026e0dd18601df8fc94a6d1ee85694f",
+          "b822241b514b28cc586690c123394dc17c7df1398766be7356b8ffc69bdeba6c"
+        ]
+      },
+      "west-lane-house29": {
+        "pose": {
+          "name": "west-lane-house29",
+          "eye": [
+            -104.5,
+            1.772,
+            32.3
+          ],
+          "target": [
+            -120.5,
+            2.52,
+            36.455
+          ],
+          "ground": 0.07199999690055847
+        },
+        "sameOriginalGeometry": true,
+        "receivingSurfaceOnly": true,
+        "control": false,
+        "pixelChange": 0.023806,
+        "drawDelta": 0,
+        "triangleDelta": 0,
+        "sha256": [
+          "76b7e4d738b946cb912d89770ca620370758348d4e838e08bb14329486bb6b31",
+          "e1228b31f99a1f481d2339a6305060fc23beca89dc43bea761926aed9f9d22cf"
+        ]
+      },
+      "west-lane-house31-n": {
+        "pose": {
+          "name": "west-lane-house31-n",
+          "eye": [
+            -126.9,
+            1.712,
+            46.86
+          ],
+          "target": [
+            -119.5,
+            2.65,
+            47.955
+          ],
+          "ground": 0.01200000010430824
+        },
+        "sameOriginalGeometry": true,
+        "receivingSurfaceOnly": true,
+        "control": false,
+        "pixelChange": 0.159774,
+        "drawDelta": 0,
+        "triangleDelta": 0,
+        "sha256": [
+          "03be4935040e229978b1b4b785c56ac26a42fbff520d7265e362e73ed885ea56",
+          "3c75f60fe629625a28630c9a6968f847a54e4db2b11713381d6013853675bed5"
+        ]
+      },
+      "west-lane-house31-e": {
+        "pose": {
+          "name": "west-lane-house31-e",
+          "eye": [
+            -111.36,
+            1.712,
+            47.55
+          ],
+          "target": [
+            -112.455,
+            2.65,
+            53.25
+          ],
+          "ground": 0.012000000104308128
+        },
+        "sameOriginalGeometry": true,
+        "receivingSurfaceOnly": true,
+        "control": false,
+        "pixelChange": 0.204372,
+        "drawDelta": 0,
+        "triangleDelta": 0,
+        "sha256": [
+          "2abdcffb89dbfef5e8a7cb104ff73b88a9af0763daf42d4afce3712d19efd805",
+          "30d0408e0212e37a8736c5653e14d8f43ff222f6368ca23abf22139b6dde8af9"
+        ]
+      },
+      "west-lane-house40": {
+        "pose": {
+          "name": "west-lane-house40",
+          "eye": [
+            -60.57053211124524,
+            1.712,
+            46.55545635173699
+          ],
+          "target": [
+            -63.73,
+            2.46,
+            48.23
+          ],
+          "ground": 0.012000000104308128
+        },
+        "sameOriginalGeometry": true,
+        "receivingSurfaceOnly": true,
+        "control": false,
+        "pixelChange": 0.300061,
+        "drawDelta": 0,
+        "triangleDelta": 0,
+        "sha256": [
+          "2299d035988b6e117ef20e7a4bd1fce8d9c83850f521abdb4a788b4ceafdf826",
+          "c4f1a67f53d92b72c0eb77e8b5bdecbb08f5d8af6e816b646f2aa1baa5079f01"
+        ]
+      }
+    }
+  },
+  "checks": "Matched staged original source and camera. Direct native collision and performance were not exercised.",
+  "perimeterHouses": {
+    "changes": [
+      {
+        "id": 10,
+        "faces": "s",
+        "node": "LOT_10_house",
+        "sourceMaterial": "W0b clay \u00b7 Apron weathering \u00b7 chalk street wall \u00b7 regional limewash",
+        "exactGeometry": true
+      },
+      {
+        "id": 11,
+        "faces": "se",
+        "node": "LOT_11_house",
+        "sourceMaterial": "W0b sage \u00b7 chalk street wall \u00b7 regional limewash",
+        "exactGeometry": true
+      },
+      {
+        "id": 29,
+        "faces": "n",
+        "node": "LOT_29_house",
+        "sourceMaterial": "W0b sand \u00b7 Apron weathering \u00b7 brick street wall \u00b7 regional limewash",
+        "exactGeometry": true
+      },
+      {
+        "id": 31,
+        "faces": "ne",
+        "node": "LOT_31_house",
+        "sourceMaterial": "W0b sage \u00b7 regional limewash",
+        "exactGeometry": true
+      },
+      {
+        "id": 40,
+        "faces": "ne",
+        "node": "LOT_40_house",
+        "sourceMaterial": "W0b lime \u00b7 Apron weathering \u00b7 regional limewash",
+        "exactGeometry": true
+      }
+    ],
+    "unique": [
+      10,
+      11,
+      29,
+      31,
+      40
+    ],
+    "newGeometry": false,
+    "collidersChanged": false
+  }
+}

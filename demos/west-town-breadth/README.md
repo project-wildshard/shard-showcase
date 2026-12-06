@@ -388,3 +388,20 @@ side houses. Eight original wall hits and ten original ground
 samples per wing; no lintel crosses the lane. The portrait view
 from directly beside one return crops both edges, so it is
 an unchanged control and does not raise the approach grade.
+
+## Northwest and southwest lane houses
+
+Use `?batch=west-perimeter-houses&east-outside` to review the five
+reworked original house bodies: 10, 11, 29, 31 and 40. Painted
+timber rhythm and mineral plinth shading change the shape read
+without changing the authored windows, doors, roofs, wall limits
+or walking surface. Lots 31 north/east remain too confined to
+grade at full face; retain the earlier narrow-view evidence.
+
+## Hand-laid service lane stones
+
+Use `?batch=west-perimeter-setts&east-outside` for uneven setts in five
+service routes, 195 original support samples. Only color, roughness
+and shading normals change. There is no authored floor-height or collision
+change. The lot 31 east camera sees none of the treated floor, a deliberate
+control. The proof includes that control and four active matched pairs.
