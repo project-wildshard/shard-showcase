@@ -1,0 +1,320 @@
+{
+  "scope": "Opt-in visual comparison in desktop and portrait Chromium. Not a new route, live release, or native device performance test.",
+  "verge": {
+    "visualOnly": true,
+    "originalRangeLookoutPath": true,
+    "vergeBounds": [
+      -56,
+      -16,
+      61.2,
+      89.5
+    ],
+    "vegetatedStrips": [
+      [
+        -48.9,
+        -42.35,
+        62.5,
+        86.8
+      ],
+      [
+        -29.65,
+        -23.15,
+        62.6,
+        86.7
+      ]
+    ],
+    "trees": [
+      {
+        "center": [
+          -46.9,
+          0.012000000104308184,
+          68.15
+        ],
+        "height": 4.5,
+        "spread": 3.05
+      },
+      {
+        "center": [
+          -50.2,
+          0.012000000104308184,
+          74.3
+        ],
+        "height": 5.6,
+        "spread": 3.25
+      },
+      {
+        "center": [
+          -47,
+          0.012000000104308128,
+          84.5
+        ],
+        "height": 5.1,
+        "spread": 2.63
+      },
+      {
+        "center": [
+          -25.3,
+          0,
+          67.9
+        ],
+        "height": 4.7,
+        "spread": 2.92
+      },
+      {
+        "center": [
+          -21.8,
+          0.012000000104308073,
+          75.4
+        ],
+        "height": 5.9,
+        "spread": 3.34
+      },
+      {
+        "center": [
+          -25.6,
+          0.012000000104308073,
+          84.5
+        ],
+        "height": 4.4,
+        "spread": 2.72
+      }
+    ],
+    "leafCount": 10164,
+    "tufts": 1031,
+    "draws": [
+      {
+        "key": "wood",
+        "triangles": 2520
+      },
+      {
+        "key": "canopy",
+        "triangles": 40656
+      },
+      {
+        "key": "grass",
+        "triangles": 12372
+      }
+    ],
+    "routeSupport": 150,
+    "materialMeshes": [
+      "WIP_precinct_ground",
+      "ZIP_|_West_ground_extension_(seam_y15)",
+      "CLIMB_|_southern_ground_extension_y_-60_to_-128",
+      "HOVER_|_ground_extension_y_-128_to_-248",
+      "green_footprint_with_pedestrian_square_and_curbs",
+      "south_landscape_berm_measured_78_by_12m_crown_10m",
+      "south_landscape_berm_measured_78_by_12m_crown_10m_1",
+      "south_landscape_berm_measured_78_by_12m_crown_10m_4",
+      "inferred_garden_loop_and_three_planted_meadow_islands",
+      "inferred_garden_loop_and_three_planted_meadow_islands_1",
+      "five_sculpted_shade_trees_and_seat_blocks_3"
+    ]
+  },
+  "baselineRoutes": {
+    "routes": [
+      {
+        "key": "moversPark",
+        "length": 142,
+        "samples": 693,
+        "supportRange": [
+          0.012000000104308017,
+          0.09000000357627869
+        ],
+        "missing": 0
+      },
+      {
+        "key": "stableRange",
+        "length": 117,
+        "samples": 570,
+        "supportRange": [
+          0.012000000104308128,
+          0.09849999845027935
+        ],
+        "missing": 0
+      },
+      {
+        "key": "civic",
+        "length": 106,
+        "samples": 516,
+        "supportRange": [
+          0.05600000172853459,
+          0.0900000035762788
+        ],
+        "missing": 0
+      },
+      {
+        "key": "cloth",
+        "length": 30,
+        "samples": 150,
+        "supportRange": [
+          0.07000000029802311,
+          0.07199999690055858
+        ],
+        "missing": 0
+      }
+    ],
+    "totalSamples": 1929,
+    "missing": 0,
+    "navigationCertified": false
+  },
+  "viewports": {
+    "desktop": {
+      "matched": [
+        {
+          "key": "range-threshold-arch",
+          "viewport": [
+            1280,
+            740
+          ],
+          "changedPixelBounds": [
+            461,
+            336,
+            825,
+            468
+          ]
+        },
+        {
+          "key": "range-in",
+          "viewport": [
+            1280,
+            740
+          ],
+          "changedPixelBounds": null
+        },
+        {
+          "key": "range-out",
+          "viewport": [
+            1280,
+            740
+          ],
+          "changedPixelBounds": [
+            34,
+            199,
+            1249,
+            571
+          ]
+        },
+        {
+          "key": "range-verge-west",
+          "viewport": [
+            1280,
+            740
+          ],
+          "changedPixelBounds": [
+            0,
+            0,
+            1280,
+            740
+          ]
+        },
+        {
+          "key": "range-verge-east",
+          "viewport": [
+            1280,
+            740
+          ],
+          "changedPixelBounds": [
+            0,
+            0,
+            1280,
+            740
+          ]
+        },
+        {
+          "key": "range-verge-seat",
+          "viewport": [
+            1280,
+            740
+          ],
+          "changedPixelBounds": [
+            0,
+            0,
+            1168,
+            740
+          ]
+        }
+      ],
+      "unrelatedSceneReceiptsExact": true,
+      "priorRouteSamplesIdentical": true
+    },
+    "portrait": {
+      "matched": [
+        {
+          "key": "range-threshold-arch",
+          "viewport": [
+            390,
+            760
+          ],
+          "changedPixelBounds": [
+            11,
+            345,
+            379,
+            478
+          ]
+        },
+        {
+          "key": "range-in",
+          "viewport": [
+            390,
+            760
+          ],
+          "changedPixelBounds": null
+        },
+        {
+          "key": "range-out",
+          "viewport": [
+            390,
+            760
+          ],
+          "changedPixelBounds": [
+            0,
+            286,
+            390,
+            539
+          ]
+        },
+        {
+          "key": "range-verge-west",
+          "viewport": [
+            390,
+            760
+          ],
+          "changedPixelBounds": [
+            0,
+            3,
+            390,
+            760
+          ]
+        },
+        {
+          "key": "range-verge-east",
+          "viewport": [
+            390,
+            760
+          ],
+          "changedPixelBounds": [
+            0,
+            31,
+            390,
+            760
+          ]
+        },
+        {
+          "key": "range-verge-seat",
+          "viewport": [
+            390,
+            760
+          ],
+          "changedPixelBounds": [
+            0,
+            0,
+            390,
+            760
+          ]
+        }
+      ],
+      "unrelatedSceneReceiptsExact": true,
+      "priorRouteSamplesIdentical": true
+    }
+  }
+}

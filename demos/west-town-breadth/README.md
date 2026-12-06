@@ -688,3 +688,20 @@ ground support probes around both buildings and 1,929 existing route
 samples still resolve. Still visibly unfinished: blank upper plaster,
 repetitive shutters, and alley floor transitions. No 5/10 promotions
 and no changes to the playable release or public catalogue.
+
+### W66 Range Gate outer verges
+
+On the joined town-walk review, add `&range-verge`. Replace the two
+old sparse exterior Range pockets with individually shaped foliage,
+fuller low tree crowns, softer ground colour and clustered sedges on
+both sides of the road. The colour overlay ends before the far Range
+meadow and does not paint over the stone route. Placement excludes
+the original twelve-metre mouth, pedestrian crosswalk and east
+return. Original signage, playable route and collision are unchanged.
+
+See `range-verge-proof.json` for six matched player-height Chromium
+views in desktop and phone portrait layouts, 150 original road
+support checks and unchanged prior route samples. These are staged
+art receipts, not a playable build or on-device check. The tall
+teal signs, the distant flat embankment and asphalt-like crosswalk
+edges remain obvious weaknesses. No view was promoted past 5/10.

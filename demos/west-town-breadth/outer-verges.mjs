@@ -85,7 +85,7 @@ function groundColors(base,pockets){
  return {applied,variants:cache.size};
 }
 
-export function dressOuterVerges({scene,base,floorY}){
+export function dressOuterVerges({scene,base,floorY,excludeGates=new Set()}){
  const g=new T.Group();g.name='Batched West verge groves and hedge beds';
  const wood=[],pos=[],rgb=[],batches=[];
  function polygon(tone,...pts){
@@ -101,7 +101,8 @@ export function dressOuterVerges({scene,base,floorY}){
   wood.push(g);
  };
  const kept=[];
- for(const p of pockets){
+ const active=pockets.filter(p=>!excludeGates.has(p.gate));
+ for(const p of active){
   const [l,r,b,t]=p.limits,local=[];let fine=0;
   const ground=(x,z)=>{
    const a=floorY(x,z);
@@ -160,5 +161,5 @@ export function dressOuterVerges({scene,base,floorY}){
  const wgeo=mergeGeometries(wood);if(!wgeo)throw Error('No original ground for verge trees');
  wood.forEach(a=>a.dispose());product(wgeo,'Tapered limbs');
  scene.add(g);
- return {visualOnly:true,pockets:batches,trees:kept,relief:curtainSlopes(scene),soilTreatment:groundColors(base,pockets),treeTriangles:lgeo.attributes.position.count/3+wgeo.attributes.position.count/3,draws:4};
+ return {visualOnly:true,pockets:batches,trees:kept,relief:curtainSlopes(scene),soilTreatment:groundColors(base,active),treeTriangles:lgeo.attributes.position.count/3+wgeo.attributes.position.count/3,draws:4};
 }
