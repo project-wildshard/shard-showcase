@@ -6,8 +6,10 @@
 > in meta (J446, J447) it holds no rows of its own: each member plan
 > counts its own. Jake answered the open decisions in a grill
 > (D30–D39 in `docs/decisions.md`). Where it stands:
-> - phase 0: the showcase cleanroom plan closed 2026-11-30 (A27);
->   Polish Brasswick, a placeholder draft, takes its place;
+> - phase 0: the showcase cleanroom plan closed 2026-11-30 (A27).
+>   Polish Brasswick, the placeholder draft that replaced it, was
+>   archived 2026-12-05 as overtaken (A41): Cratefall's own sessions
+>   did its four headings;
 > - phase 1: done, 2026-12-03 (A33). Its done-when was "implemented"
 >   (D33): all eight zone rooms play to their final boss. Its plan is
 >   archived;
@@ -85,16 +87,19 @@ clean room proved, in the zone's own art direction.
 
 | Phase | Member plan                            | State             |
 |-------|----------------------------------------|-------------------|
-| 0     | Polish Brasswick                       | draft             |
+| 0     | Polish Brasswick                       | dropped, archived |
 | 1     | Implement eight zone clean rooms       | done, archived    |
 | 2     | Shard format docs site and artifacts   | in progress       |
 | 3     | Upload: the moved meta plans, then one | moved, parked     |
 |       | plan per piece                         |                   |
 
 - **Phase 0:**
-  [2026-11-30-opus-polish-brasswick-PLAN.md](2026-11-30-opus-polish-brasswick-PLAN.md),
-  a placeholder for review: improve the HUD, the graphics, the
-  gameplay loop and the art style. It replaces the showcase cleanroom
+  [2026-12-05-opus-polish-brasswick-PLAN.md](../../../project/archive/2026-12-05-opus-polish-brasswick-PLAN.md)
+  (overtaken, archived 2026-12-05, A41), a placeholder that was never
+  reviewed: improve the HUD, the graphics, the gameplay loop and the
+  art style. Cratefall's own sessions did all four in its repo; what
+  is left lives in its `docs/NEXT.md` and `docs/BORROW-R3.md`. It
+  replaced the showcase cleanroom
   plan, closed 2026-11-30 (A27) and archived at
   [project/archive/](../../../project/archive/2026-11-26-opus-showcase-cleanroom-PLAN.md).
 - **Phase 1:**

@@ -2,13 +2,21 @@
 
 > Written by: Claude
 
-> **State:** draft, for review, 2026-11-30. A placeholder: four
-> headings from Jake, with no rows sized and nothing built until he
-> reviews it. Ask: A27.
+> **State:** overtaken, archived 2026-12-05 on Jake's word (A41:
+> *"do you think it's still relevant, brasswick had 3 major versions
+> now"*, then *"ok archive it"*). Never reviewed and no row was ever
+> split. Cratefall's own sessions did all four headings in its repo
+> from 12-01 to 12-03: the Highland Foundry art direction (PB4), the
+> round-two alignment rows (PB1, PB3) and the graphics remaster (PB2).
+> PB5's media items are stale: the stills were re-shot on 12-03 and
+> `docs/media/` is now 153 MB. The open work is in Cratefall's own
+> `docs/NEXT.md`, `docs/REVIEW-R3.md` and `docs/BORROW-R3.md`. The
+> open decision answered itself: the polish landed in Cratefall.
+> Ask: A27, A41.
 
-Saga: [cleanroom saga](2026-11-26-opus-cleanroom-saga-master-PLAN.md),
+Saga: [cleanroom saga](../../docs/plans-jake/CLEANROOM-SAGA/2026-11-26-opus-cleanroom-saga-master-PLAN.md),
 phase 0. It replaces the [showcase cleanroom
-plan](../../../project/archive/2026-11-26-opus-showcase-cleanroom-PLAN.md),
+plan](2026-11-26-opus-showcase-cleanroom-PLAN.md),
 closed the same day.
 
 ## Why
@@ -53,7 +61,7 @@ with done-when lines, once Jake reviews it.
 |     | re-shoot (MV9) left                      |                 |
 
 PB5 holds what the MV plan's Cratefall row
-([archived](../../../project/archive/2026-12-01-opus-cleanroom-media-three-views-PLAN.md))
+([archived](2026-12-01-opus-cleanroom-media-three-views-PLAN.md))
 left when Jake called it done on 2026-12-01: *"push those and then
 call it done"*. Shoot from the MacBook clone only, never the mini.
 

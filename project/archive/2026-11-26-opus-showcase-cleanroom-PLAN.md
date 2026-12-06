@@ -7,7 +7,8 @@
 > itself (live, `3afcd88`, then `26d30fc` on 11-30) and its media
 > library. CR4 was dropped by D40. CR1, CR2, CR3 and CR5 were never
 > picked and are dropped here. Brasswick's polish goes on in
-> [Polish Brasswick](../../docs/plans-jake/CLEANROOM-SAGA/2026-11-30-opus-polish-brasswick-PLAN.md).
+> [Polish Brasswick](2026-12-05-opus-polish-brasswick-PLAN.md)
+> (itself archived 2026-12-05, A41).
 > Ask: A18 (the prompt itself was A16).
 
 Saga: [cleanroom

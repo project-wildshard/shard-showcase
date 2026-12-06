@@ -155,9 +155,9 @@ word, as new rows.
 - **Ports:** each lane serves on its own port, so lanes never share a
   dev server.
 - **Polish Brasswick**
-  ([plan](2026-11-30-opus-polish-brasswick-PLAN.md)) stays a
-  separate, later pass. Cratefall gets a round-1 brief like every
-  room (D41).
+  ([plan](../../../project/archive/2026-12-05-opus-polish-brasswick-PLAN.md))
+  was a separate, later pass; it was archived 2026-12-05 as overtaken
+  (A41). Cratefall gets a round-1 brief like every room (D41).
 - **Not read yet:** Cratefall's `docs/HUD-STUDY.md`, `HUD.md` and
   `AAA-PLAN.md`. ZR1 reads them before the rubric is frozen.
 
