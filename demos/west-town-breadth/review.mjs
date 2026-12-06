@@ -1,3 +1,4 @@
+import {checkTownWalk,mountTownWalkReview,townWalkSeat,townWalkStops} from './town-walk.mjs';
 import {renovateStableYard} from './stable-yard-renovation.mjs';
 import {rebuildRangeWatercourt} from './range-watercourt.mjs';
 import {rebuildMoversYard} from './movers-yard.mjs';
@@ -79,8 +80,12 @@ const opt=new URLSearchParams(location.search);
 const eastOutside=opt.has('east-outside');
 const blockStudy=opt.has('block-study');
 const blockLook=opt.get('block-study');
+const joinedWalk=blockLook==='town-walk';
+const joinedSurvey=joinedWalk||opt.has('town-walk-views');
+const stableYard=blockLook==='stable-yard'||joinedWalk;
+const replacedInWalk=new Set([12,14,15,18,19,22,26,27,28,29,30,32,33,34,35,38,39,41,42,43]);
 const blockMorning=blockStudy&&opt.has('ward-morning');
-const blockRebuild=['rebuild','anchored','cloth-court','linked-ward'].includes(blockLook);
+const blockRebuild=['rebuild','anchored','cloth-court','linked-ward','town-walk'].includes(blockLook);
 const serviceSetts=opt.get('batch')==='west-perimeter-setts';
 const perimeterHouses=serviceSetts||opt.get('batch')==='west-perimeter-houses';
 const moversPorches=perimeterHouses||opt.get('batch')==='west-movers-porches';
@@ -108,31 +113,31 @@ const roofline=streetReturns||opt.get('batch')==='west-roofline';
 const passages=roofline||opt.get('batch')==='west-cross-passages';
 const walls=passages||opt.get('batch')==='west-street-walls';
 const batch=walls?'west-gate-links':opt.get('batch');
-const caseProof=['west-gates','west-frontages','west-civic','west-envelopes','west-landscape','west-gate-links'].includes(batch)?renovateApproaches({T,scene,base,floorY,civic:['west-civic','west-envelopes','west-landscape','west-gate-links'].includes(batch),outer:['west-landscape','west-gate-links'].includes(batch)||blockLook==='stable-yard',remaining:batch==='west-gate-links'||blockLook==='stable-yard',passages,stableCourt:stableCourt||blockLook==='stable-yard',parkLawns,footways,serviceRoutes}):null;
+const caseProof=['west-gates','west-frontages','west-civic','west-envelopes','west-landscape','west-gate-links'].includes(batch)?renovateApproaches({T,scene,base,floorY,civic:['west-civic','west-envelopes','west-landscape','west-gate-links'].includes(batch),outer:['west-landscape','west-gate-links'].includes(batch)||stableYard,remaining:batch==='west-gate-links'||stableYard,passages,stableCourt:stableCourt||stableYard,parkLawns,footways,serviceRoutes}):null;
 let frontageProof=null, townLots=null;
 if(['west-frontages','west-civic','west-envelopes','west-landscape','west-gate-links'].includes(batch)){
  const r=await fetch('../baseline/town-lots.json');
  if(!r.ok)throw Error('Missing tracked seed-31 lot build');
  townLots=await r.json();
- frontageProof=blockStudy&&blockLook!=='current'?null:dressFrontages({scene,base,lots:townLots});
+ frontageProof=blockStudy&&blockLook!=='current'&&!joinedWalk?null:dressFrontages({scene,base,lots:townLots,excludeLots:joinedWalk?replacedInWalk:new Set()});
 }
 const plazaProof=['west-civic','west-envelopes','west-landscape','west-gate-links'].includes(batch)?furnishCivicCourt({scene}):null;
 const envelopeProof=['west-envelopes','west-landscape','west-gate-links'].includes(batch)?finishTownEnvelopes({scene,base,sun,renderer}):null;
-const landscapeProof=(['west-landscape','west-gate-links'].includes(batch)||['movers-yard','range-watercourt','stable-yard'].includes(blockLook))?dressOuterVerges({scene,base,floorY}):null;
+const landscapeProof=(['west-landscape','west-gate-links'].includes(batch)||['movers-yard','range-watercourt','stable-yard','town-walk'].includes(blockLook))?dressOuterVerges({scene,base,floorY}):null;
 const gateLinkProof=batch==='west-gate-links'?dressGateLinks({scene,floorY}):null;
 const wallFinish=walls?finishStreetWalls({base}):null;
 const rooflineProof=roofline?finishRoofline({base,lots:townLots}):null;
 const streetReturnProof=streetReturns?dressStreetReturns({scene,base,lots:townLots}):null;
-const stableCourtProof=(stableCourt||blockLook==='stable-yard')?dressStableCourt({scene,base,lots:townLots,skipRear:blockLook==='stable-yard'}):null;
-const parkLawnsProof=(parkLawns||(blockLook==='linked-ward'&&opt.has('park-threshold')))?landscapeParkLawns({scene,floorY}):null;
+const stableCourtProof=(stableCourt||stableYard)?dressStableCourt({scene,base,lots:townLots,skipRear:stableYard}):null;
+const parkLawnsProof=(parkLawns||(blockLook==='linked-ward'&&opt.has('park-threshold'))||joinedWalk)?landscapeParkLawns({scene,floorY}):null;
 const housingProof=housing?refitHousingCorners({scene,base,lots:townLots}):null;
-const curtainProof=(curtains||['linked-ward','movers-yard','range-watercourt','stable-yard'].includes(blockLook))?finishCurtains({base}):null;
+const curtainProof=(curtains||['linked-ward','movers-yard','range-watercourt','stable-yard','town-walk'].includes(blockLook))?finishCurtains({base}):null;
 const courtProof=courts?dressInnerCourts({scene,base,floorY,lots:townLots}):null;
 const profileProof=profile?articulateResidentialRoofs({scene,base,lots:townLots}):null;
 const fabricProof=fabric?finishStreetFabric({base}):null;
 const thresholdProof=thresholds?fitTownThresholds({scene,base,lots:townLots,floorY}):null;
-const sheltersProof=plazaShelters?dressPlazaEdges({scene,floorY}):null;
-const jambsProof=gateJambs?dressGateJambs({scene,base,floorY}):null;
+const sheltersProof=(plazaShelters||joinedWalk)?dressPlazaEdges({scene,floorY}):null;
+const jambsProof=(gateJambs||joinedWalk)?dressGateJambs({scene,base,floorY,excludeGates:joinedWalk?new Set(['Park']):new Set()}):null;
 const eastProof=eastOutside?await stageEastOutside({scene,floorY}):null;
 const recessProof=recessedBays?buildRecessedBays({scene,base,lots:townLots,floorY}):null;
 const pocketProof=plannedPockets?seedCourtTrees({scene,lots:townLots,floorY}):null;
@@ -144,16 +149,23 @@ const apronsProof=exteriorAprons?weatherExteriorAprons({base}):null;
 const moversPorchesProof=moversPorches?fitMoversPorches({scene,base,floorY}):null;
 const perimeterHouseProof=perimeterHouses?refitPerimeterHouses({base,lots:townLots}):null;
 const serviceSettProof=serviceSetts?relayServiceSetts({base,floorY}):null;
-const parkGateProof=['park-loggias','linked-ward'].includes(blockLook)?rebuildParkGate({scene,base,lots:townLots,floorY}):null;
-const blockStudyProof=blockRebuild?rebuildSouthWard({scene,base,lots:townLots,floorY,clothCourt:['cloth-court','linked-ward'].includes(blockLook)}):null;
-const anchorProof=['anchored','cloth-court','linked-ward'].includes(blockLook)?anchorWardLandmarks({scene,base,lots:townLots,floorY}):null;
-const parkCrown=blockLook==='linked-ward'&&opt.has('park-threshold')?crownParkThreshold({scene,base,floorY}):null;
-const moversYard=blockLook==='movers-yard'?rebuildMoversYard({scene,base,lots:townLots,floorY}):null;
-const watercourt=blockLook==='range-watercourt'?rebuildRangeWatercourt({scene,base,lots:townLots,floorY}):null;
+const parkGateProof=['park-loggias','linked-ward','town-walk'].includes(blockLook)?rebuildParkGate({scene,base,lots:townLots,floorY}):null;
+const blockStudyProof=blockRebuild?rebuildSouthWard({scene,base,lots:townLots,floorY,clothCourt:['cloth-court','linked-ward','town-walk'].includes(blockLook)}):null;
+const anchorProof=['anchored','cloth-court','linked-ward','town-walk'].includes(blockLook)?anchorWardLandmarks({scene,base,lots:townLots,floorY}):null;
+const parkCrown=(blockLook==='linked-ward'&&opt.has('park-threshold')||joinedWalk)?crownParkThreshold({scene,base,floorY}):null;
+const moversYard=(blockLook==='movers-yard'||joinedWalk)?rebuildMoversYard({scene,base,lots:townLots,floorY}):null;
+const watercourt=(blockLook==='range-watercourt'||joinedWalk)?rebuildRangeWatercourt({scene,base,lots:townLots,floorY}):null;
 if(watercourt&&opt.has('animate-watercourt')){const ripple=(t)=>{watercourt.waterClock.value=t*.001;renderer.render(scene,camera);requestAnimationFrame(ripple);};requestAnimationFrame(ripple);}
-const rebuiltStable=blockLook==='stable-yard'?renovateStableYard({scene,base,lots:townLots,floorY}):null;
+const rebuiltStable=stableYard?renovateStableYard({scene,base,lots:townLots,floorY}):null;
 const wardLighting=blockMorning?tuneWardLight({T,scene,sun,renderer}):null;
+const joinedProof=joinedSurvey?checkTownWalk(floorY):null;
 const footprints=[],viewSeats=new Map();
+for(const stop of townWalkStops)if(joinedSurvey){
+ const y=floorY(stop.eye[0],stop.eye[2]);
+ if(y===null)throw Error('Town walk station has no original floor: '+stop.key);
+ viewSeats.set(stop.key,[stop.eye[0],y+1.7,stop.eye[2]]);
+ footprints.push({name:stop.key,eye:[stop.eye[0],y+1.7,stop.eye[2]],target:stop.aim,ground:y,stage:'staged; original floor support'});
+}
 for(const [name,p] of Object.entries(poses)){
  const [x,y,z]=p.eye;
  if(p.surface==='east'){
@@ -236,8 +248,13 @@ const wardView=(key,eye,aim,f)=>{
  return {key,draws:renderer.info.render.calls,triangles:renderer.info.render.triangles};
 };
 window.reviewAt=key=>{
- const p=poses[key]??allAudit[key];if(!p)throw Error('Unknown review key '+key);
+ const p=(joinedSurvey?townWalkStops.find(s=>s.key===key):null)??poses[key]??allAudit[key];if(!p)throw Error('Unknown review key '+key);
  return wardView(key,viewSeats.get(key)??p.eye,p.aim,p.f);
+};
+window.walkTown=(route,u)=>{
+ if(!joinedSurvey)throw Error('Town walk camera is only available in the town comparison');
+ const q=townWalkSeat(route,Number(u),floorY);
+ return {...wardView(route,q.eye,q.aim,61),...q};
 };
 window.walkWard=t=>{
  if(!blockStudy)throw Error('Ward walk is only available in the comparison preview');
@@ -248,8 +265,10 @@ window.walkWard=t=>{
  const aim=[Math.max(-127.38,x-7.8),2.5+.28*Math.sin(4.37*u),34.09+1.16*Math.sin(6.4*u)];
  return {...wardView('walk-ward',[x,y+1.7,z],aim,63),u,eye:[x,y+1.7,z],aim,sourceFloor:y};
 };
-window.reviewReceipt=()=>({bounds:[b0.min.toArray(),b0.max.toArray()],footprints,approaches:caseProof,frontages:frontageProof,civic:plazaProof,envelopes:envelopeProof,landscape:landscapeProof,gateLinks:gateLinkProof,wallFinish,roofline:rooflineProof,returns:streetReturnProof,stableCourt:stableCourtProof,parkLawns:parkLawnsProof,housingCorners:housingProof,curtainWalls:curtainProof,streetFabric:fabricProof,innerCourts:courtProof,residentialRoofs:profileProof,thresholds:thresholdProof,plazaShelters:sheltersProof,gateJambs:jambsProof,eastOutside:eastProof?.receipt??null,recessedBays:recessProof,courtTrees:pocketProof,districtPlaster:plasterProof,yardFronts:yardFrontsProof,vergeTerraces:vergeTerraceProof,wallSupports:supportsProof,exteriorAprons:apronsProof,moversPorches:moversPorchesProof,perimeterHouses:perimeterHouseProof,serviceSetts:serviceSettProof,blockStudy:blockStudyProof,parkGate:parkGateProof,parkThreshold:parkCrown,moversYard,watercourt,rebuiltStable,blockAnchors:anchorProof,wardLighting,routeVisualReview:routeProof?.receipts??null,source:'Exact tracked Range Gate predecessor'});
-window.reviewAt('range-in');document.documentElement.dataset.ready='true';
+window.reviewReceipt=()=>({bounds:[b0.min.toArray(),b0.max.toArray()],footprints,approaches:caseProof,frontages:frontageProof,civic:plazaProof,envelopes:envelopeProof,landscape:landscapeProof,gateLinks:gateLinkProof,wallFinish,roofline:rooflineProof,returns:streetReturnProof,stableCourt:stableCourtProof,parkLawns:parkLawnsProof,housingCorners:housingProof,curtainWalls:curtainProof,streetFabric:fabricProof,innerCourts:courtProof,residentialRoofs:profileProof,thresholds:thresholdProof,plazaShelters:sheltersProof,gateJambs:jambsProof,eastOutside:eastProof?.receipt??null,recessedBays:recessProof,courtTrees:pocketProof,districtPlaster:plasterProof,yardFronts:yardFrontsProof,vergeTerraces:vergeTerraceProof,wallSupports:supportsProof,exteriorAprons:apronsProof,moversPorches:moversPorchesProof,perimeterHouses:perimeterHouseProof,serviceSetts:serviceSettProof,blockStudy:blockStudyProof,parkGate:parkGateProof,parkThreshold:parkCrown,moversYard,watercourt,rebuiltStable,joinedProof,blockAnchors:anchorProof,wardLighting,routeVisualReview:routeProof?.receipts??null,source:'Exact tracked Range Gate predecessor'});
+window.reviewAt('range-in');
+if(joinedSurvey&&opt.has('review-controls'))mountTownWalkReview({reviewAt:window.reviewAt,walkTown:window.walkTown,joined:joinedWalk});
+document.documentElement.dataset.ready='true';
 if(blockStudy&&opt.has('animate-ward')){
  const begin=performance.now();
  const tick=now=>{window.walkWard(Math.min(1.,(now-begin)/6500));if(now-begin<6500)requestAnimationFrame(tick);};

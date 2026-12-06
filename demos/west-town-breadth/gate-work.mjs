@@ -19,11 +19,12 @@ function profile(w,h,depth,corner){
  [[-x+corner,-y],[x-corner,-y],[x,-y+corner],[x,y-corner],[x-corner,y],[-x+corner,y],[-x,y-corner],[-x,-y+corner]].forEach(([a,b],i)=>i?q.lineTo(a,b):q.moveTo(a,b));
  q.closePath();return new T.ExtrudeGeometry(q,{depth,bevelEnabled:false,steps:1});
 }
-export function dressGateJambs({scene,base,floorY}){
+export function dressGateJambs({scene,base,floorY,excludeGates=new Set()}){
  const solids=[];base.traverse(o=>{if(o.isMesh)solids.push(o);});
  const bins={stone:[],timber:[]}, gateEvidence=[];
  const ray=new T.Raycaster();
  for(const [id,e] of works.entries()){
+  if(excludeGates.has(e.id))continue;
   const M=new T.Matrix4().makeRotationY(e.rot).setPosition(e.x,0,e.z);
   const Inv=M.clone().invert(),P=(x,y,z)=>new T.Vector3(x,y,z).applyMatrix4(M);
   const records=[];

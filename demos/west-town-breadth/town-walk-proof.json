@@ -1,0 +1,545 @@
+{
+  "stage": "Opt-in camera and art mode; not player movement, native navmesh, frame-rate benchmark or website release",
+  "preview": "?batch=west-envelopes&block-study=town-walk&ward-morning&review-controls",
+  "control": "?batch=west-perimeter-setts&block-study=current&ward-morning&town-walk-views&review-controls",
+  "sourceGround": {
+    "routes": [
+      {
+        "key": "moversPark",
+        "length": 142,
+        "samples": 693,
+        "supportRange": [
+          0.012000000104308017,
+          0.09000000357627869
+        ],
+        "missing": 0
+      },
+      {
+        "key": "stableRange",
+        "length": 117,
+        "samples": 570,
+        "supportRange": [
+          0.012000000104308128,
+          0.09849999845027935
+        ],
+        "missing": 0
+      },
+      {
+        "key": "civic",
+        "length": 106,
+        "samples": 516,
+        "supportRange": [
+          0.05600000172853459,
+          0.0900000035762788
+        ],
+        "missing": 0
+      },
+      {
+        "key": "cloth",
+        "length": 30,
+        "samples": 150,
+        "supportRange": [
+          0.07000000029802311,
+          0.07199999690055858
+        ],
+        "missing": 0
+      }
+    ],
+    "totalSamples": 1929,
+    "missing": 0,
+    "navigationCertified": false
+  },
+  "layoutEvidence": {
+    "desktop": {
+      "seats": [
+        {
+          "name": "town-movers",
+          "eye": [
+            -95,
+            1.7700000002980232,
+            -53.5
+          ],
+          "target": [
+            -95,
+            2.41,
+            -37.5
+          ],
+          "ground": 0.07000000029802322,
+          "stage": "staged; original floor support"
+        },
+        {
+          "name": "town-stable",
+          "eye": [
+            -36,
+            1.7500000007450582,
+            -57
+          ],
+          "target": [
+            -35.4,
+            2.79,
+            -39
+          ],
+          "ground": 0.05000000074505817,
+          "stage": "staged; original floor support"
+        },
+        {
+          "name": "town-civic-west",
+          "eye": [
+            -107,
+            1.7560000017285347,
+            0.42
+          ],
+          "target": [
+            -75,
+            2.42,
+            0
+          ],
+          "ground": 0.0560000017285347,
+          "stage": "staged; original floor support"
+        },
+        {
+          "name": "town-civic-east",
+          "eye": [
+            -57.5,
+            1.7560000017285347,
+            -0.1
+          ],
+          "target": [
+            -31,
+            2.47,
+            0.1
+          ],
+          "ground": 0.0560000017285347,
+          "stage": "staged; original floor support"
+        },
+        {
+          "name": "town-range",
+          "eye": [
+            -36.25,
+            1.7700000002980234,
+            32.7
+          ],
+          "target": [
+            -36.23,
+            2.58,
+            49.25
+          ],
+          "ground": 0.07000000029802333,
+          "stage": "staged; original floor support"
+        },
+        {
+          "name": "town-park",
+          "eye": [
+            -95.12,
+            1.7700000002980232,
+            46.55
+          ],
+          "target": [
+            -95.05,
+            4.13,
+            60
+          ],
+          "ground": 0.07000000029802322,
+          "stage": "staged; original floor support"
+        },
+        {
+          "name": "town-cloth",
+          "eye": [
+            -99.6,
+            1.7719999969005584,
+            34.2
+          ],
+          "target": [
+            -111.87,
+            2.53,
+            34.32
+          ],
+          "ground": 0.07199999690055847,
+          "stage": "staged; original floor support"
+        }
+      ],
+      "baseline": [
+        {
+          "key": "town-movers",
+          "draws": 884,
+          "triangles": 558689
+        },
+        {
+          "key": "town-stable",
+          "draws": 1089,
+          "triangles": 639819
+        },
+        {
+          "key": "town-civic-west",
+          "draws": 822,
+          "triangles": 513744
+        },
+        {
+          "key": "town-civic-east",
+          "draws": 355,
+          "triangles": 374611
+        },
+        {
+          "key": "town-range",
+          "draws": 441,
+          "triangles": 426939
+        },
+        {
+          "key": "town-park",
+          "draws": 465,
+          "triangles": 459445
+        },
+        {
+          "key": "town-cloth",
+          "draws": 470,
+          "triangles": 399802
+        }
+      ],
+      "joined": [
+        {
+          "key": "town-movers",
+          "draws": 731,
+          "triangles": 987945
+        },
+        {
+          "key": "town-stable",
+          "draws": 949,
+          "triangles": 1053153
+        },
+        {
+          "key": "town-civic-west",
+          "draws": 710,
+          "triangles": 820232
+        },
+        {
+          "key": "town-civic-east",
+          "draws": 268,
+          "triangles": 680133
+        },
+        {
+          "key": "town-range",
+          "draws": 357,
+          "triangles": 616586
+        },
+        {
+          "key": "town-park",
+          "draws": 378,
+          "triangles": 696028
+        },
+        {
+          "key": "town-cloth",
+          "draws": 374,
+          "triangles": 754368
+        }
+      ],
+      "captures": [
+        {
+          "key": "town-movers",
+          "sha256": [
+            "fd5d8634e658b4b5c7fce838226c17744161a54f19b2f2f42a6f3b14bd6159a2",
+            "1778167981634899c1c147fdd7d4d78ebf3d01810ba826148d721a067b7c7fbf"
+          ]
+        },
+        {
+          "key": "town-stable",
+          "sha256": [
+            "3ac23e276f253066a893db7fec4835e3a788eb19b7de2f6a90c447f417882cb2",
+            "6746dc3ecc754830b0b1df4f60db5a5a4bff7dee531955cad3af83487ea60911"
+          ]
+        },
+        {
+          "key": "town-civic-west",
+          "sha256": [
+            "fcd392adcb9c2b7dfd48770fa3dec0b81322c131574c499ca48afa7a80e0c902",
+            "af2fdfd2403454129ee6894cc9df0c009e67c5d6dd1fcd49e04c078337177bd7"
+          ]
+        },
+        {
+          "key": "town-civic-east",
+          "sha256": [
+            "14627a9d40c9784212480989b5c01fe94e2ccaa8d19c1ba817a3efff8c56857e",
+            "1649b2a361c22916c5ef7b37d297ce147c97a4fdca49d393c372e872e951fe5d"
+          ]
+        },
+        {
+          "key": "town-range",
+          "sha256": [
+            "9d6258d5491c5b588d3336cd3ab191e23313ca6887f91d7945677f6e39a640a4",
+            "88d3e8ebf5ea49a2ebcd72a054266136242b8d4f20a3c3dc7243491337269ee1"
+          ]
+        },
+        {
+          "key": "town-park",
+          "sha256": [
+            "a173a77f031e5f15dbaf7b2327c31c566f88dae33d5de66afcd38862290ee0b6",
+            "3380d67f828fc36232381cb2b87cde2a993ea823096d1c2957821ae7c25540e4"
+          ]
+        },
+        {
+          "key": "town-cloth",
+          "sha256": [
+            "da4cd104587cb065741444b15a662993c7ef189f4b0540b39ae444457772d385",
+            "27eb3f721551640dd961511c375b5b5ea8b186df28d9907fec20371b551194d3"
+          ]
+        }
+      ]
+    },
+    "portrait": {
+      "seats": [
+        {
+          "name": "town-movers",
+          "eye": [
+            -95,
+            1.7700000002980232,
+            -53.5
+          ],
+          "target": [
+            -95,
+            2.41,
+            -37.5
+          ],
+          "ground": 0.07000000029802322,
+          "stage": "staged; original floor support"
+        },
+        {
+          "name": "town-stable",
+          "eye": [
+            -36,
+            1.7500000007450582,
+            -57
+          ],
+          "target": [
+            -35.4,
+            2.79,
+            -39
+          ],
+          "ground": 0.05000000074505817,
+          "stage": "staged; original floor support"
+        },
+        {
+          "name": "town-civic-west",
+          "eye": [
+            -107,
+            1.7560000017285347,
+            0.42
+          ],
+          "target": [
+            -75,
+            2.42,
+            0
+          ],
+          "ground": 0.0560000017285347,
+          "stage": "staged; original floor support"
+        },
+        {
+          "name": "town-civic-east",
+          "eye": [
+            -57.5,
+            1.7560000017285347,
+            -0.1
+          ],
+          "target": [
+            -31,
+            2.47,
+            0.1
+          ],
+          "ground": 0.0560000017285347,
+          "stage": "staged; original floor support"
+        },
+        {
+          "name": "town-range",
+          "eye": [
+            -36.25,
+            1.7700000002980234,
+            32.7
+          ],
+          "target": [
+            -36.23,
+            2.58,
+            49.25
+          ],
+          "ground": 0.07000000029802333,
+          "stage": "staged; original floor support"
+        },
+        {
+          "name": "town-park",
+          "eye": [
+            -95.12,
+            1.7700000002980232,
+            46.55
+          ],
+          "target": [
+            -95.05,
+            4.13,
+            60
+          ],
+          "ground": 0.07000000029802322,
+          "stage": "staged; original floor support"
+        },
+        {
+          "name": "town-cloth",
+          "eye": [
+            -99.6,
+            1.7719999969005584,
+            34.2
+          ],
+          "target": [
+            -111.87,
+            2.53,
+            34.32
+          ],
+          "ground": 0.07199999690055847,
+          "stage": "staged; original floor support"
+        }
+      ],
+      "baseline": [
+        {
+          "key": "town-movers",
+          "draws": 615,
+          "triangles": 442441
+        },
+        {
+          "key": "town-stable",
+          "draws": 825,
+          "triangles": 507042
+        },
+        {
+          "key": "town-civic-west",
+          "draws": 391,
+          "triangles": 382842
+        },
+        {
+          "key": "town-civic-east",
+          "draws": 283,
+          "triangles": 357882
+        },
+        {
+          "key": "town-range",
+          "draws": 377,
+          "triangles": 365639
+        },
+        {
+          "key": "town-park",
+          "draws": 390,
+          "triangles": 409247
+        },
+        {
+          "key": "town-cloth",
+          "draws": 377,
+          "triangles": 381368
+        }
+      ],
+      "joined": [
+        {
+          "key": "town-movers",
+          "draws": 491,
+          "triangles": 829641
+        },
+        {
+          "key": "town-stable",
+          "draws": 721,
+          "triangles": 641920
+        },
+        {
+          "key": "town-civic-west",
+          "draws": 314,
+          "triangles": 626792
+        },
+        {
+          "key": "town-civic-east",
+          "draws": 211,
+          "triangles": 536660
+        },
+        {
+          "key": "town-range",
+          "draws": 296,
+          "triangles": 557232
+        },
+        {
+          "key": "town-park",
+          "draws": 304,
+          "triangles": 684110
+        },
+        {
+          "key": "town-cloth",
+          "draws": 281,
+          "triangles": 735934
+        }
+      ],
+      "captures": [
+        {
+          "key": "town-movers",
+          "sha256": [
+            "9fb0dc0bc816ef88e8044c1d942a2917ac222043ece341ae847096c09b0699a1",
+            "d2b8522c8709f9dfdf29e1fbc0b24e49f2aab119b4db0118dfa7ff1531fe70d0"
+          ]
+        },
+        {
+          "key": "town-stable",
+          "sha256": [
+            "740e7692bc54f16de555248cf8250703c296bd9b64688bb619a3343ab5452e08",
+            "495efbb583856d9d3fd0c2e132cc36ee5c9ed386544a41574cd2d4551c83e670"
+          ]
+        },
+        {
+          "key": "town-civic-west",
+          "sha256": [
+            "950820442f68c368ec34b7193347f5275db5014393349dda3d2c3d32461a4fb0",
+            "ffce9a61ea94f05b8d00fccf050f85bb3e21ef69a7f2717c418297597072bbbd"
+          ]
+        },
+        {
+          "key": "town-civic-east",
+          "sha256": [
+            "0af93b3df9f99ba3b2e44025edb16a55b55f33290a9f3054fc1180974a08eaaa",
+            "9713fc0ed5fbf4e8a32f7d890f68c6920744e50800042cdb83f2a4eee79c7110"
+          ]
+        },
+        {
+          "key": "town-range",
+          "sha256": [
+            "7f44ff0eb9c342683671eab6bed48adafd1415d6f464f012e327d19d7f8a855f",
+            "2012bb3ad76d3904553349128e79c93712c10bb5235a60e1931e64f04004dc58"
+          ]
+        },
+        {
+          "key": "town-park",
+          "sha256": [
+            "87f187495ae0ef4364bfc72ff64622c2a27a99587c3440ad2cfa3f024ad62781",
+            "96c51cf0e54c795c223b7c568cb7963fbc10ffe658a8b1c9fbdaea385086dcd4"
+          ]
+        },
+        {
+          "key": "town-cloth",
+          "sha256": [
+            "ff65b68d41680bf08aa80a84e8a031a6e713cfd7f6146eb1deda948eee007ced",
+            "15b3ada9ed4aa2d8629696b954053fc7727d2ef92cf1ac2ce99383a9766150ee"
+          ]
+        }
+      ]
+    }
+  },
+  "switchEvidence": {
+    "testedViewport": [
+      390,
+      760
+    ],
+    "stop": "town-range",
+    "replayed": "stableRange:380",
+    "eye": [
+      -36,
+      1.7900000035762786,
+      -9.54
+    ],
+    "lookAt": [
+      -36,
+      2.53,
+      -0.5399999999999991
+    ],
+    "sameCamera": true,
+    "groundSamples": 1929,
+    "missingGround": 0,
+    "browserErrors": 0
+  },
+  "ledgerChanged": false
+}

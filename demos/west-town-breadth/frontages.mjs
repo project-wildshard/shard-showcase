@@ -57,7 +57,7 @@ function skewedBoard(w,h,d,k,e=.012){
  c.closePath();
  return new T.ExtrudeGeometry(c,{depth:d,steps:1,bevelEnabled:false}).translate(0,0,-d/2);
 }
-export function dressFrontages({scene,lots,base}){
+export function dressFrontages({scene,lots,base,excludeLots=new Set()}){
  if(lots.length!==44)throw Error('Exact seed-31 lot count mismatch');
  const root=new T.Group();root.name='W0b connected facade renovation';
  const batches=new Map();
@@ -70,6 +70,7 @@ export function dressFrontages({scene,lots,base}){
  const done=new Set();
  for(const [key,section] of Object.entries(lotsByFace)){
   const [id,face]=key.split(':'),i=Number(id),l=lots[i-1];
+  if(excludeLots.has(i))continue;
   if(!l||!['house','tolet'].includes(l.kind)||!namedLots.has(i))throw Error('Missing exact donor lot '+key);
   const w=l.x1-l.x0,d=l.z1-l.z0,cx=(l.x1+l.x0)/2,cz=(l.z1+l.z0)/2;
   const [dx,dz]=directions[face];

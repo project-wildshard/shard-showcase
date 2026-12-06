@@ -553,3 +553,22 @@ collision remain unchanged. Use the current broader staging control
 `?batch=west-perimeter-setts&block-study=current&ward-morning` and the
 same named `stable-*` cameras for review. A headless portrait capture
 is not an iPhone benchmark or proof of player movement.
+
+## Joined town street review
+
+Use `?batch=west-envelopes&block-study=town-walk&ward-morning&review-controls`.
+This stages the Stable and Movers yards, Range watercourt, Park Gate and
+Clothworkers’ Court together. Untouched lot trims and existing gate trims
+are retained where they do not overlap a rebuilt facade or the new Park
+Gate crown. This is not the native game or a town release.
+
+The lower-left panel selects a camera or lets you scrub a supported camera
+rail. **Same camera** flips between the rebuild and the previous staging
+at the selected stop or the same distance on the rail; it does not move
+the player. The reference URL is
+`?batch=west-perimeter-setts&block-study=current&ward-morning&town-walk-views&review-controls`.
+Leave `review-controls` off for unobstructed screenshots. Camera keys
+are `town-movers`, `town-stable`, `town-civic-west`, `town-civic-east`,
+`town-range`, `town-park` and `town-cloth`. Four rails cover 395 m of
+staged camera path and 1,929 original ground samples, not AI navigation
+or an iPhone performance test.
