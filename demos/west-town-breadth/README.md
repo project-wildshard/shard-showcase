@@ -502,3 +502,21 @@ For the broader prior town dressing use
 `?batch=west-perimeter-setts&block-study=current&ward-morning`.
 The comparison includes the existing orchard in both captures; only the
 control against Park loggias alone shows the orchard being enabled.
+
+## Movers Gate trade yard
+
+Use `?batch=west-envelopes&block-study=movers-yard&ward-morning`.
+Four Movers-side lots (12, 14, 15, 19) are rebuilt as a rope loft,
+wheelwright, caravan office and sailmaker. These are cut openings with
+recessed counters, not decals; the lofts and cloth covers project from
+their own buildings. The original open gate remains open to the sky.
+The cartway is fitted to the original floor and uses larger shoulder
+flags. The mode includes the existing verge planting used in the wider
+town reference, not newly authored foliage.
+
+For the wider prior dressing use
+`?batch=west-perimeter-setts&block-study=current&ward-morning`.
+The four matched Chrome poses are `movers-in`, `movers-out`,
+`movers-threshold-arch`, and `movers-return-facing-town`.
+The original floor and doors are still the reference; visual work
+does not change collision or certify native navigation.

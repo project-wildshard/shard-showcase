@@ -252,7 +252,9 @@ function roof(d,s,y,w,k,t){
   d.add('plaster',g,C(s.wall),t);
  }
  const chx=(s.id%2===0?.21:-.16)*w,chz=z0+(s.id%2===0?.31:-.28)*k;
- const chBase=ridgeY-.58,baseHeight=1.71;
+ const roofSpan=chz<=z0+ridgeX?z0+ridgeX-lo:hi-z0-ridgeX;
+ const fit=Math.min(1-Math.abs(chz-z0-ridgeX)/roofSpan,hip>0?(radius-Math.abs(chx))/hip:1);
+ const chBase=s.seatChimney?y+s.roofH*fit-.23:ridgeY-.58,baseHeight=1.71;
  d.box('limestone',.79,baseHeight,.64,chx,chBase+.5*baseHeight,chz,stone.clone().multiplyScalar(.79),t);
  for(let i=0;i<8;i++){
   const z=chz+(i%2?-.049:.049);
@@ -604,3 +606,6 @@ export function crownParkThreshold({scene,base,floorY}){
  const g=new T.Group();g.name='Park Gate covered crossing above original clearance';const triangles=d.attach(g);
  scene.add(g);return {originalHeader:bounds,protectedHalfMouth:mouthHalf,toppedAbove:headerTop,groundProbes:points,thresholdPaving,triangles,nativeGeometryChanged:false,collidersChanged:false};
 }
+
+// Shared procedural geometry / batched materials for neighboring blocks.
+export {drafter,frontWall,prism,roof,surf,tag};

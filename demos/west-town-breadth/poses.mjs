@@ -1,4 +1,6 @@
 export const poses={
+ 'movers-wheelwright-crossing':{eye:[-93.13,1.77,-43.87],aim:[-99.25,2.05,-40.37],f:58},
+ 'movers-sailmaker-crossing':{eye:[-96.72,1.77,-42.30],aim:[-90.68,2.34,-39.47],f:60},
  'park-crown-inward':{eye:[-95.2,1.77,73.4],aim:[-95.05,4.2,60.05],f:54},
  'park-crown-outward':{eye:[-95.23,1.77,46.72],aim:[-95.05,4.36,60.0],f:57},
  'park-crown-crossing':{eye:[-95.38,1.77,56.3],aim:[-94.97,2.12,72],f:61},
