@@ -17,3 +17,6 @@
   J365 (5) decides every verdict; nothing here waits on WASM v2.
 - Borrowed SHARD-PLATFORM-NEXT N2/N4/N5/N6 and SHARDFILE-NEXT's tags
   (row E); BURN-DAMAGE-LIST is singleplayer CI and gives only D59.
+- Review page published (https://claude.ai/artifact/J9jngGnEqpjfNi7kHWo69M), built from SILLY-LIST.md
+  by a throwaway script; source kept at `support/host-audit/review/index.html`.
+  A42 closes; the fix itself is the plan's rows, on Jake's picks.

@@ -8,7 +8,9 @@
 
 > **State:** draft, for Jake's review, 2026-12-05. Ask: A42. Nothing
 > is built from it until Jake says go, and the saga's gate may hold it
-> (pick 1).
+> (pick 1). Review page:
+> [Host Audit review](https://claude.ai/artifact/J9jngGnEqpjfNi7kHWo69M)
+> (source `support/host-audit/review/index.html`).
 
 ## Why
 
