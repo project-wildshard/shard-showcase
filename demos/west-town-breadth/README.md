@@ -450,3 +450,15 @@ renovation checkpoint, use
 `?batch=west-perimeter-setts&block-study=current&ward-morning`.
 These are receipts and camera comparisons, not a runtime performance
 test or a new scored release.
+
+### Clothworkers’ Court
+
+Open `?batch=west-envelopes&block-study=cloth-court&ward-morning` to walk
+the four-house dye court. Use `block-study=anchored` with the same batch
+and light for the W50 comparison. Both modes use the five existing
+`rebuild-ward-*` camera poses and the same `walkWard(u)` rail.
+
+The street-facing walls open into four shallow workrooms. Jettied loom
+lofts, drying lengths and a water bell mark the approach to the cistern.
+The shop apertures are display bays. The eight original doorway lines
+and the native floor still supply the comparison geometry.

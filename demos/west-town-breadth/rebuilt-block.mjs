@@ -1,3 +1,4 @@
+import {buildClothCourt,shopOpening} from './cloth-court.mjs';
 import * as T from 'three';
 import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js';
 
@@ -14,6 +15,7 @@ const ids=new Set(block.map(b=>b.id)), C=x=>new T.Color(x), V=(a,b,c)=>new T.Vec
 const R=k=>{const x=Math.sin(k*127.731+.31)*43758.5453123;return x-Math.floor(x);};
 const tag=(o,base)=>{for(let p=o;p&&p!==base;p=p.parent){const m=p.name.match(/LOT[^0-9]*([0-9]+)/i);if(m)return Number(m[1]);}return null;};
 const modes={
+ linen:{rough:.96,bump:.0018,shade:.095,freq:[3.0,58.]},
  plaster:{rough:.93,bump:.013,shade:.16,freq:[3.1,38.]},
  limestone:{rough:.82,bump:.010,shade:.24,freq:[4.5,33.]},
  oak:{rough:.76,bump:.0048,shade:.22,freq:[5.5,29.]},
@@ -123,7 +125,7 @@ function archRing(d,center,foot,r,body,t,baseTone,seed){
   d.add('limestone',prism(path,-.06,i===7?.146:.108+.017*R(seed+i*11)),baseTone.clone().multiplyScalar(.84+.29*R(seed+i*12)),t);
  }
 }
-function frontWall(d,w,h,t,s,{doors=true,back=false,short=false}={}){
+function frontWall(d,w,h,t,s,{doors=true,back=false,short=false,shop=null}={}){
  const plaster=C(s.wall),base=C(s.base),oak=C(s.oak),trim=C(s.trim),door=C(s.door),dim=C('#242a25');
  const windowW=short?1.09:1.15,windowH=1.62,doorR=.90,doorFoot=1.74;
  const windows=[];
@@ -143,6 +145,10 @@ function frontWall(d,w,h,t,s,{doors=true,back=false,short=false}={}){
   [p.u-windowW*.5,p.cy-windowH*.5],[p.u-windowW*.5,p.cy+windowH*.5],
   [p.u+windowW*.5,p.cy+windowH*.5],[p.u+windowW*.5,p.cy-windowH*.5]
  ].map(([x,y])=>new T.Vector2(x,y)));
+ if(shop){
+  const left=shop.center-shop.width/2,right=shop.center+shop.width/2;
+  holes.push([[left,shop.sill],[left,shop.head],[right,shop.head],[right,shop.sill]].map(([x,y])=>new T.Vector2(x,y)));
+ }
  let doorPoly=null;
  if(doors){
   doorPoly=[[-doorR,.048],[-doorR,doorFoot]];
@@ -256,7 +262,7 @@ function roof(d,s,y,w,k,t){
  for(const x of [-.23,.23])d.box('iron',.237,.37,.24,chx+x,chBase+baseHeight+.252,chz,C('#65574c'),t);
 }
 
-function fittingGround(d,floorY){
+function fittingGround(d,floorY,clothCourt){
  const from=-126.56,to=-99.32,edge=34,cut=2.32,proof=[];
  const bedding=C('#5d594d'), darker=C('#53544b');
  const ring=[[-126.65,31.67],[-99.23,31.67],[-99.23,36.33],[-126.65,36.33]];
@@ -291,6 +297,11 @@ function fittingGround(d,floorY){
    for(let j=0;j<8;j++){const q=(j+1)%8;index.push(j,j+8,q,q,j+8,q+8);}
    const palette=Math.abs(cross)>1.86?['#ad9d84','#968b77','#a59882']:['#857e6f','#918671','#827e70','#9a8c72','#756e61','#a19981'];
    const tone=C(palette[Math.floor(r*palette.length)]).multiplyScalar(.83+.26*R(step*853+seed));
+   if(clothCourt){
+    // Traffic polishes a broad continuous band; adjacent setts share a mineral tone.
+    const band=.5+.5*Math.cos(cross*2.6+Math.sin(x*.43)*.30);
+    tone.lerp(C('#918977'),.66).multiplyScalar(.91+.14*band);
+   }
    tone.lerp(darker,Math.abs(cross)>1.6&&Math.abs(cross)<1.91?.25:0);
    d.add('road',surf(p,index),tone,null,.04);stones++;
    if(step%12===0)proof.push([((v0+v1)*.5),y,z+zJ]);
@@ -300,7 +311,7 @@ function fittingGround(d,floorY){
  return {bounds:[from,to,31.67,36.33],stones,gradeSamples:proof,authoredMaxRaise:.048,sourceBedGrid:[n,m]};
 }
 
-export function rebuildSouthWard({scene,base,lots,floorY}){
+export function rebuildSouthWard({scene,base,lots,floorY,clothCourt=false}){
  const residents=new Map(),selected=[];
  base.traverse(o=>{if(!o.isMesh)return;const lot=tag(o,base);if(ids.has(lot)){selected.push(o);residents.set(lot,(residents.get(lot)??0)+1);}});
  if(residents.size!==4)throw Error('Exact original four lots not found');
@@ -311,7 +322,7 @@ export function rebuildSouthWard({scene,base,lots,floorY}){
    ['north',Math.PI,cx,z.z0+.4,w],['south',0,cx,z.z1-.4,w],['east',Math.PI*.5,z.x1-.4,cz,k],['west',-Math.PI*.5,z.x0+.4,cz,k]
   ]){
    const T0=new T.Matrix4().makeRotationY(yaw).setPosition(x0,0,z0);
-   frontWall(q,width,z.h,T0,s,{doors:side==='north'||side==='south',back:(s.front===1?side==='north':side==='south'),short:side==='east'||side==='west'});
+   frontWall(q,width,z.h,T0,s,{doors:side==='north'||side==='south',back:(s.front===1?side==='north':side==='south'),short:side==='east'||side==='west',shop:clothCourt&&side===(s.front===1?'south':'north')?shopOpening(s.id):null});
   }
   const T0=new T.Matrix4().makeTranslation(cx,0,cz);
   roof(q,s,z.h,w,k,T0);
@@ -323,13 +334,14 @@ export function rebuildSouthWard({scene,base,lots,floorY}){
   }
   receipts.push({id:s.id,lotEnvelope:[z.x0,z.x1,z.z0,z.z1],visibleOriginalMeshes:residents.get(s.id),streetFacingDoor:[cx,0,curtain],rearDoor:[cx,0,s.front===1?z.z0+.4:z.z1-.4]});
  }
+ if(clothCourt) buildClothCourt(q,lots);
  const preFooting=[],footRay=new T.Raycaster(),footFrom=V(0,0,0),down=V(0,-1,0);
  base.traverse(o=>{if(o.isMesh&&!ids.has(tag(o,base)))preFooting.push(o);});
  const originalStreetY=(x,z)=>{
   footRay.set(footFrom.set(x,.63,z),down);footRay.far=1.;
   return footRay.intersectObjects(preFooting,false)[0]?.point.y??null;
  };
- const walk=fittingGround(q,originalStreetY);
+ const walk=fittingGround(q,originalStreetY,clothCourt);
  const centralSupports=[];
  for(let i=0;i<=36;i++)for(const a of [-.67,0,.67]){
   const x=-126.1+i*(26.34/36),z=34+a,source=floorY(x,z),withoutWall=originalStreetY(x,z);
