@@ -1,0 +1,255 @@
+{
+  "cameraStage": "west-residential-roofs, newer threshold details intentionally disabled",
+  "scope": "Observed arch, jamb and approach framing from supported street-height fixed cameras across all six West Town gates. Current East opening only, not a grade of the missing outside East combat-scene donor. The Movers opening reads as a gap, not a covered gateway. Also two alley blind corners and civic center. No geometry changes, no native navigation evidence. Portrait crops some approach jambs.",
+  "streetSamples": {
+    "east-threshold-arch": {
+      "name": "east-threshold-arch",
+      "eye": [
+        -22,
+        1.78,
+        0
+      ],
+      "target": [
+        -7.9,
+        3.03,
+        0
+      ],
+      "ground": 0.0989999994635582
+    },
+    "stable-threshold-arch": {
+      "name": "stable-threshold-arch",
+      "eye": [
+        -36,
+        1.72,
+        -43.6
+      ],
+      "target": [
+        -36,
+        3.14,
+        -60
+      ],
+      "ground": 0.05000000074505817
+    },
+    "movers-threshold-arch": {
+      "name": "movers-threshold-arch",
+      "eye": [
+        -95,
+        1.72,
+        -43.6
+      ],
+      "target": [
+        -95,
+        3.14,
+        -60
+      ],
+      "ground": 0.07000000029802322
+    },
+    "west-threshold-arch": {
+      "name": "west-threshold-arch",
+      "eye": [
+        -111.5,
+        1.72,
+        0
+      ],
+      "target": [
+        -128,
+        3.14,
+        0
+      ],
+      "ground": 0.0560000017285347
+    },
+    "park-threshold-arch": {
+      "name": "park-threshold-arch",
+      "eye": [
+        -95,
+        1.72,
+        43.6
+      ],
+      "target": [
+        -95,
+        3.14,
+        60
+      ],
+      "ground": 0.07000000029802322
+    },
+    "range-threshold-arch": {
+      "name": "range-threshold-arch",
+      "eye": [
+        -36,
+        1.72,
+        43.6
+      ],
+      "target": [
+        -36,
+        3.14,
+        60
+      ],
+      "ground": 0.07000000029802311
+    },
+    "movers-return-facing-town": {
+      "name": "movers-return-facing-town",
+      "eye": [
+        -95.12,
+        1.7,
+        -76.4
+      ],
+      "target": [
+        -95,
+        3.01,
+        -59.7
+      ],
+      "ground": 0.09000000357627869
+    },
+    "north-blind-turn": {
+      "name": "north-blind-turn",
+      "eye": [
+        -65.2,
+        1.712,
+        -34.52
+      ],
+      "target": [
+        -57,
+        2.05,
+        -34.35
+      ],
+      "ground": 0.07000000029802333
+    },
+    "south-blind-turn": {
+      "name": "south-blind-turn",
+      "eye": [
+        -108.4,
+        1.712,
+        33.8
+      ],
+      "target": [
+        -100.5,
+        2.12,
+        34.25
+      ],
+      "ground": 0.07199999690055847
+    },
+    "plaza-center-ground": {
+      "name": "plaza-center-ground",
+      "eye": [
+        -39.3,
+        1.78,
+        3.8
+      ],
+      "target": [
+        -32,
+        2.64,
+        0.74
+      ],
+      "ground": 0.09000000357627858
+    },
+    "stable-out": {
+      "name": "stable-out",
+      "eye": [
+        -36.2,
+        1.7,
+        -54.2
+      ],
+      "target": [
+        -36.6,
+        2.35,
+        -75
+      ],
+      "ground": 0.05000000074505795
+    },
+    "west-out": {
+      "name": "west-out",
+      "eye": [
+        -120,
+        1.7,
+        0
+      ],
+      "target": [
+        -138,
+        2.5,
+        0
+      ],
+      "ground": 0.0560000017285347
+    },
+    "park-out": {
+      "name": "park-out",
+      "eye": [
+        -95.2,
+        1.7,
+        54.2
+      ],
+      "target": [
+        -94,
+        2.35,
+        75
+      ],
+      "ground": 0.07000000029802322
+    },
+    "range-out": {
+      "name": "range-out",
+      "eye": [
+        -36,
+        1.7,
+        54.5
+      ],
+      "target": [
+        -36,
+        2.6,
+        73
+      ],
+      "ground": 0.07000000029802333
+    }
+  },
+  "newGrades": {
+    "east-threshold-arch": 3.5,
+    "stable-threshold-arch": 4,
+    "movers-threshold-arch": 3,
+    "west-threshold-arch": 3.5,
+    "park-threshold-arch": 3.5,
+    "range-threshold-arch": 3.5,
+    "movers-return-facing-town": 4,
+    "north-blind-turn": 4,
+    "south-blind-turn": 4,
+    "plaza-center-ground": 3.5,
+    "stable-out": 4,
+    "west-out": 3.5,
+    "park-out": 4,
+    "range-out": 3.5
+  },
+  "gradedLedgerTotal": 154,
+  "layouts": {
+    "desktop": {
+      "east-threshold-arch": "6209d27ae6cf7f0c1437dcee485f55ade16b1510e626fbb5be7868237221aa9e",
+      "stable-threshold-arch": "a55d9c5fcb31d8b445472620757f38c5b2b1dd59372005fc354bd79ac2cb2cab",
+      "movers-threshold-arch": "b32adc4dfc46dfd40875de98369c5a2864b86299b7b7636cd8036efe61f9cfeb",
+      "west-threshold-arch": "98842a83cf9bd18176d9b0dc68e8be1998d28d661f78bd7192349c2c05f9ef30",
+      "park-threshold-arch": "f7c41593293009f21d528fc6c1157c6f0894735a1cfb512d3f714a3cb5d6446a",
+      "range-threshold-arch": "c55f4b7dbffc5c0d0d8a5dd4db47093ef034b6a4f23e546507c057c107e168de",
+      "movers-return-facing-town": "31778fe94dc69021e87f6dae4b523c7c03fc6bb34496d436544e1700143bfc35",
+      "north-blind-turn": "3bd12edad734402e2e44f11f4b567192a05afd5f1547834da5ad9c389a62a145",
+      "south-blind-turn": "b31f3b8bba78815418a2dc80186cfa8fa534a9527a76ab57086df766916dfb42",
+      "plaza-center-ground": "6a87e4eb79468e3bd3fe4aa9ed20727084766cbd014abf43bc41854e8f42440f",
+      "stable-out": "f8f84f3f7456e50535ae2e213bd3b8021dfb9ca5c5ed3ddaf5ff69057d6066e8",
+      "west-out": "82fe3260e8edd1e6741276a6283ae626cc2269194a3496a9ce0e9926b60cbfea",
+      "park-out": "e0577168af65f107147874ffea75a61570ac43024ac90fc99dde2beae68b7d30",
+      "range-out": "bbccd9f4766ec1432f6d44f4b6c0dca895da2f6fd9cec99141ba0e72fc7496a5"
+    },
+    "portrait": {
+      "east-threshold-arch": "88ace2fc252f21347db32b8eefbd0092162024e9ee98d358588112e13f1e4d75",
+      "stable-threshold-arch": "df86611d3ba6fd6b9d475185d9d56b04403bb0351737b42903c890fc15c94ae3",
+      "movers-threshold-arch": "12c007ef63eb48719e2aed1ed1fb813e0cc7031a957f9a979ef495156cfa274f",
+      "west-threshold-arch": "76ae689b3b83940c500f0761599f14b0f0ff84ea020c694570b6325eaba4bcb4",
+      "park-threshold-arch": "4e9638c537baea16e8964641f1a6bb126549e52e6e37fe999441ce8be5389102",
+      "range-threshold-arch": "8650fa2597f1486423171749b639567fd5187740f0267b4af9ccc26a5b2f8bc7",
+      "movers-return-facing-town": "49aa4f8836b5e129f62d969ee8cacf28f7572872ac7fb350efe9fc92ac7c0734",
+      "north-blind-turn": "9bbd935c9db0d65048f51f7bba2662e0f6137152106349b2d0c8aafc4e046dbb",
+      "south-blind-turn": "2c6dfa376cee4cc0c2372f05b76872a518970c6a977d01b487c571afe8684b84",
+      "plaza-center-ground": "b5262c78e105b29407f212844b2b45fff8dc41fc788392ad8651b92101cbe806",
+      "stable-out": "d884a7ce608c0c831ac0723c5384d430bcc415df8216fd0c00b04af622394ea4",
+      "west-out": "b019f9f809de06bbd08e546c518c2a858954b553e0f8966b06743826b3f30613",
+      "park-out": "ff8dee826e9653e16e95effe2e66d1b3766692dca21ca8c4700f412889cefbc5",
+      "range-out": "b38fbe7392289929319e53412e93cb9c0bb8cad7f72677caf7d1c33670f378cb"
+    }
+  },
+  "recoveryGitBase": "a009730760168d8cc5fa74b11b6d677d4dbddc64",
+  "priorLocalPreview": "w24"
+}

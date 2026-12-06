@@ -1,0 +1,582 @@
+{
+  "cameraStages": [
+    "west-gate-jambs&east-outside",
+    "west-recessed-bays&east-outside"
+  ],
+  "scope": "Rebuild exactly one original blank side surface into a shallow closed bay on each selected elevation. Two sides of one lot. Old lot footprint and all native colliders are unchanged. Fixed Chrome layouts are image evidence, not actual gameplay or device benchmarks.",
+  "layouts": {
+    "desktop": {
+      "bay-01-east": {
+        "camera": {
+          "name": "bay-01-east",
+          "eye": [
+            -51.93,
+            1.712,
+            -14.9
+          ],
+          "target": [
+            -57,
+            2.25,
+            -13
+          ],
+          "ground": 0.09000000357627858
+        },
+        "fractionChanged": 0.04069,
+        "trianglesDelta": 7416,
+        "drawDelta": 6,
+        "sha256": [
+          "5cc5a33239f5d6b3295e73a4d5c716d012d72c91ca2f671ca6f3adc2ad307e8d",
+          "822ab1b099139c564d79ac80e79d5f734ecfd0f2ebf2f079b74c6a89430c6035"
+        ]
+      },
+      "bay-04-west": {
+        "camera": {
+          "name": "bay-04-west",
+          "eye": [
+            -102,
+            1.712000000104308,
+            12
+          ],
+          "target": [
+            -89,
+            2.66,
+            12
+          ],
+          "ground": 0.012000000104308128
+        },
+        "fractionChanged": 0.02363,
+        "trianglesDelta": 7392,
+        "drawDelta": 6,
+        "sha256": [
+          "1833b26136dba2f8867303a4fa8917ad3d8be5113275433768ec5fcf35e3656f",
+          "17e481a7f43a211f8740bd24751cfe359cb87dd8c4fb3aef2bc5fed2d5b67989"
+        ]
+      },
+      "bay-12-east": {
+        "camera": {
+          "name": "bay-12-east",
+          "eye": [
+            -92.4,
+            1.7700000002980234,
+            -53.75
+          ],
+          "target": [
+            -99,
+            3.22,
+            -53.75
+          ],
+          "ground": 0.07000000029802333
+        },
+        "fractionChanged": 0.03943,
+        "trianglesDelta": 7368,
+        "drawDelta": 6,
+        "sha256": [
+          "65a273eaa05d684bfe89d0604c28ce6fc1135c84dd7609137dc5d8cf7e3c13ec",
+          "1c28fbab945580e5d02a65ea9130cd2beb2a001562b5b8517f49975f6911b911"
+        ]
+      },
+      "bay-18-east": {
+        "camera": {
+          "name": "bay-18-east",
+          "eye": [
+            -29,
+            1.7799999982118606,
+            -53.75
+          ],
+          "target": [
+            -42,
+            3.22,
+            -53.75
+          ],
+          "ground": 0.07999999821186066
+        },
+        "fractionChanged": 0.01865,
+        "trianglesDelta": 7392,
+        "drawDelta": 6,
+        "sha256": [
+          "dc109bbbee4c61d6f2418f59f957f3facd9e9ac2713d93863ee2d3439bb67976",
+          "79bbf6ceaea0ac3fea096618767c1b9b80d11439119ec52c384434d30f48d9cd"
+        ]
+      },
+      "bay-23-east": {
+        "camera": {
+          "name": "bay-23-east",
+          "eye": [
+            -66.5,
+            1.712000000104308,
+            -25.5
+          ],
+          "target": [
+            -77,
+            3.22,
+            -25.5
+          ],
+          "ground": 0.012000000104308128
+        },
+        "fractionChanged": 0.03123,
+        "trianglesDelta": 7398,
+        "drawDelta": 6,
+        "sha256": [
+          "6dec99e08189bdcff4d818631e0f6672a3927ad67b3fed6d9d35c890545a1cd3",
+          "5af021ee8ad6747653bf5e9e5936906d359a53dbeb36269382e70ba282d0fee0"
+        ]
+      },
+      "bay-24-west": {
+        "camera": {
+          "name": "bay-24-west",
+          "eye": [
+            -75.5,
+            1.712000000104308,
+            -26.5
+          ],
+          "target": [
+            -65,
+            3.22,
+            -26.5
+          ],
+          "ground": 0.012000000104308128
+        },
+        "fractionChanged": 0.03064,
+        "trianglesDelta": 7398,
+        "drawDelta": 6,
+        "sha256": [
+          "a17f50b253afd00f3651206cdf50b1e3cd2ebbad68aae2fdd21ed19a7a94c2bd",
+          "e06f89383a3ab98a239690d53a9c27abe35ca3d1c0d13a5b13db191edd346dbe"
+        ]
+      },
+      "bay-34-east": {
+        "camera": {
+          "name": "bay-34-east",
+          "eye": [
+            -31.5,
+            1.7700000002980234,
+            26
+          ],
+          "target": [
+            -42,
+            3.22,
+            26
+          ],
+          "ground": 0.07000000029802333
+        },
+        "fractionChanged": 0.03061,
+        "trianglesDelta": 7398,
+        "drawDelta": 6,
+        "sha256": [
+          "59af88476b589c4b94a0cf175d87b2152e9e749e895b6d6cacbaf357662b6a11",
+          "d0c54efebf0b108f855770011d8e7fa01975df1f37ba860db0bfa16d8b73caed"
+        ]
+      },
+      "bay-34-west": {
+        "camera": {
+          "name": "bay-34-west",
+          "eye": [
+            -72,
+            1.712000000104308,
+            26
+          ],
+          "target": [
+            -56,
+            3.22,
+            26
+          ],
+          "ground": 0.012000000104308128
+        },
+        "fractionChanged": 0.01498,
+        "trianglesDelta": 7386,
+        "drawDelta": 6,
+        "sha256": [
+          "4d67526f74fa7c4a866cb4e9e735b3701d53c8ef58434dbf44a9ae6cae1df9a8",
+          "b18d97a4e18058dbb515be0c2c2970c58249f6c3d91eee159e9575293b541d7e"
+        ]
+      },
+      "bay-39-west": {
+        "camera": {
+          "name": "bay-39-west",
+          "eye": [
+            -97.6,
+            1.770000000298023,
+            54.25
+          ],
+          "target": [
+            -91,
+            3.22,
+            54.25
+          ],
+          "ground": 0.07000000029802311
+        },
+        "fractionChanged": 0.06145,
+        "trianglesDelta": 7374,
+        "drawDelta": 6,
+        "sha256": [
+          "4bb8cb7dea0fdc9df729a8d23c7c15a9a46ce35ce11b1843b5ff633d39d5c65f",
+          "9447fb95da661606e436452727e49acf00a0c376a9f38ad076cb283978fae3c0"
+        ]
+      }
+    },
+    "portrait": {
+      "bay-01-east": {
+        "camera": {
+          "name": "bay-01-east",
+          "eye": [
+            -51.93,
+            1.712,
+            -14.9
+          ],
+          "target": [
+            -57,
+            2.25,
+            -13
+          ],
+          "ground": 0.09000000357627858
+        },
+        "fractionChanged": 0.11893,
+        "trianglesDelta": 7398,
+        "drawDelta": 6,
+        "sha256": [
+          "8eafd46412028f3a4c6aeeb08c6f79cb98ea90be2821f75ad0967cabee0063dd",
+          "2103b3d697d04cedb46183fead6976794b3e30d81345bbf14c05ca213b640f43"
+        ]
+      },
+      "bay-04-west": {
+        "camera": {
+          "name": "bay-04-west",
+          "eye": [
+            -102,
+            1.712000000104308,
+            12
+          ],
+          "target": [
+            -89,
+            2.66,
+            12
+          ],
+          "ground": 0.012000000104308128
+        },
+        "fractionChanged": 0.07791,
+        "trianglesDelta": 7374,
+        "drawDelta": 6,
+        "sha256": [
+          "997adcb86aaecfdb30c7d66a6cbb920a8f39c506b4574b909233a3947247f02d",
+          "7134d92916bbac01560cadfddc3e1b7559851f87cc7aa9180a7468cf75379a09"
+        ]
+      },
+      "bay-12-east": {
+        "camera": {
+          "name": "bay-12-east",
+          "eye": [
+            -92.4,
+            1.7700000002980234,
+            -53.75
+          ],
+          "target": [
+            -99,
+            3.22,
+            -53.75
+          ],
+          "ground": 0.07000000029802333
+        },
+        "fractionChanged": 0.1327,
+        "trianglesDelta": 7368,
+        "drawDelta": 6,
+        "sha256": [
+          "e4cfa8c6f00abea04af1f3bf191d84bd9c5700988bc206f8235daa44f0ab6eb2",
+          "f2cfebdb05cc6b4ff836cc8cd462994fece31e5cd0c33c8803882e05f7cff633"
+        ]
+      },
+      "bay-18-east": {
+        "camera": {
+          "name": "bay-18-east",
+          "eye": [
+            -29,
+            1.7799999982118606,
+            -53.75
+          ],
+          "target": [
+            -42,
+            3.22,
+            -53.75
+          ],
+          "ground": 0.07999999821186066
+        },
+        "fractionChanged": 0.0632,
+        "trianglesDelta": 7374,
+        "drawDelta": 6,
+        "sha256": [
+          "208ca3d0972bd41194a6d55ba707e059a86322910ba99a4eda50923c91470ea4",
+          "d6ef6ca389c983283f9ea7f7d3bbce90eb315e7a117bc5722603dc6957627097"
+        ]
+      },
+      "bay-23-east": {
+        "camera": {
+          "name": "bay-23-east",
+          "eye": [
+            -66.5,
+            1.712000000104308,
+            -25.5
+          ],
+          "target": [
+            -77,
+            3.22,
+            -25.5
+          ],
+          "ground": 0.012000000104308128
+        },
+        "fractionChanged": 0.1057,
+        "trianglesDelta": 7386,
+        "drawDelta": 6,
+        "sha256": [
+          "4014439f4098af53295f230e389032cf0b9955197580472338f2b2229e324124",
+          "baa035e936f3509598abc66aaa0409d2529cf98e623feea831ea8f3012eeb9df"
+        ]
+      },
+      "bay-24-west": {
+        "camera": {
+          "name": "bay-24-west",
+          "eye": [
+            -75.5,
+            1.712000000104308,
+            -26.5
+          ],
+          "target": [
+            -65,
+            3.22,
+            -26.5
+          ],
+          "ground": 0.012000000104308128
+        },
+        "fractionChanged": 0.10415,
+        "trianglesDelta": 7392,
+        "drawDelta": 6,
+        "sha256": [
+          "b1e48c8cbf168bd00130bf209fc53e9ce196a4a3a2c02bf414a5d0b6d9799036",
+          "188211a96afd4f50f1c3c1a40950fa74325df81f36cd1f0d6a34c74fff86efb6"
+        ]
+      },
+      "bay-34-east": {
+        "camera": {
+          "name": "bay-34-east",
+          "eye": [
+            -31.5,
+            1.7700000002980234,
+            26
+          ],
+          "target": [
+            -42,
+            3.22,
+            26
+          ],
+          "ground": 0.07000000029802333
+        },
+        "fractionChanged": 0.10283,
+        "trianglesDelta": 7374,
+        "drawDelta": 6,
+        "sha256": [
+          "5fb88cd4d9152c342b8f15e559a28da91350cbf64829ea2aae929280cb7b7986",
+          "2466fe6493f845426b15444ba92dd7f167b0353e148979423493cfbb99bdc4cf"
+        ]
+      },
+      "bay-34-west": {
+        "camera": {
+          "name": "bay-34-west",
+          "eye": [
+            -72,
+            1.712000000104308,
+            26
+          ],
+          "target": [
+            -56,
+            3.22,
+            26
+          ],
+          "ground": 0.012000000104308128
+        },
+        "fractionChanged": 0.04939,
+        "trianglesDelta": 7386,
+        "drawDelta": 6,
+        "sha256": [
+          "133ede14874cf8d393d19eca324609cab26952ecc57f58aacf765426ab9c7ff8",
+          "e19cbbf9ee3308fc20a569e3ff0e4d8ddc6cabff3d176e866b23e290fe2759d0"
+        ]
+      },
+      "bay-39-west": {
+        "camera": {
+          "name": "bay-39-west",
+          "eye": [
+            -97.6,
+            1.770000000298023,
+            54.25
+          ],
+          "target": [
+            -91,
+            3.22,
+            54.25
+          ],
+          "ground": 0.07000000029802311
+        },
+        "fractionChanged": 0.19356,
+        "trianglesDelta": 7374,
+        "drawDelta": 6,
+        "sha256": [
+          "6d5342e5622790d3fb181a5ebf6fc3462bf364315081517f463231f7382d16e0",
+          "e187f93b3cf031dd437a89d5a3258d212c45f589fe479f3bac000eb523647fe5"
+        ]
+      }
+    }
+  },
+  "bays": {
+    "bays": [
+      {
+        "id": 1,
+        "face": "east",
+        "finish": "oak",
+        "insideDepth": 0.37,
+        "aperture": {
+          "z0": -15.26,
+          "z1": -11.44,
+          "bottom": 0.705,
+          "top": 2.94
+        },
+        "originalApproachY": 0.012000000104308128,
+        "removed": 2,
+        "newFaceTriangles": 8,
+        "sourceVertices": 24
+      },
+      {
+        "id": 4,
+        "face": "west",
+        "finish": "brick",
+        "insideDepth": 0.37,
+        "aperture": {
+          "z0": 9.89,
+          "z1": 14.11,
+          "bottom": 0.705,
+          "top": 2.775
+        },
+        "originalApproachY": 0.012000000104308128,
+        "removed": 2,
+        "newFaceTriangles": 8,
+        "sourceVertices": 24
+      },
+      {
+        "id": 12,
+        "face": "east",
+        "finish": "lime",
+        "insideDepth": 0.37,
+        "aperture": {
+          "z0": -55.275,
+          "z1": -52.065000000000005,
+          "bottom": 0.705,
+          "top": 2.775
+        },
+        "originalApproachY": 0.07000000029802322,
+        "removed": 2,
+        "newFaceTriangles": 8,
+        "sourceVertices": 24
+      },
+      {
+        "id": 18,
+        "face": "east",
+        "finish": "oak",
+        "insideDepth": 0.37,
+        "aperture": {
+          "z0": -55.82,
+          "z1": -52.38,
+          "bottom": 0.705,
+          "top": 2.94
+        },
+        "originalApproachY": 0.05000000074505817,
+        "removed": 2,
+        "newFaceTriangles": 8,
+        "sourceVertices": 24
+      },
+      {
+        "id": 23,
+        "face": "east",
+        "finish": "lime",
+        "insideDepth": 0.37,
+        "aperture": {
+          "z0": -27.285,
+          "z1": -23.175,
+          "bottom": 0.705,
+          "top": 2.775
+        },
+        "originalApproachY": 0.012000000104308128,
+        "removed": 2,
+        "newFaceTriangles": 8,
+        "sourceVertices": 24
+      },
+      {
+        "id": 24,
+        "face": "west",
+        "finish": "brick",
+        "insideDepth": 0.37,
+        "aperture": {
+          "z0": -28.5,
+          "z1": -24.78,
+          "bottom": 0.705,
+          "top": 2.775
+        },
+        "originalApproachY": 0.012000000104308128,
+        "removed": 2,
+        "newFaceTriangles": 8,
+        "sourceVertices": 24
+      },
+      {
+        "id": 34,
+        "face": "east",
+        "finish": "brick",
+        "insideDepth": 0.37,
+        "aperture": {
+          "z0": 24.130000000000003,
+          "z1": 28.11,
+          "bottom": 0.705,
+          "top": 2.775
+        },
+        "originalApproachY": 0.07000000029802322,
+        "removed": 2,
+        "newFaceTriangles": 8,
+        "sourceVertices": 24
+      },
+      {
+        "id": 34,
+        "face": "west",
+        "finish": "oak",
+        "insideDepth": 0.37,
+        "aperture": {
+          "z0": 24.33,
+          "z1": 28.07,
+          "bottom": 0.705,
+          "top": 2.94
+        },
+        "originalApproachY": 0.012000000104308128,
+        "removed": 2,
+        "newFaceTriangles": 8,
+        "sourceVertices": 40
+      },
+      {
+        "id": 39,
+        "face": "west",
+        "finish": "lime",
+        "insideDepth": 0.37,
+        "aperture": {
+          "z0": 52.265,
+          "z1": 55.815,
+          "bottom": 0.705,
+          "top": 2.775
+        },
+        "originalApproachY": 0.07000000029802333,
+        "removed": 2,
+        "newFaceTriangles": 8,
+        "sourceVertices": 24
+      }
+    ],
+    "neverOpen": true,
+    "collidersChanged": false,
+    "sourceFacesRebuilt": 9,
+    "addedMeshes": 3,
+    "addedTriangles": 3726
+  },
+  "recoveryGitBase": "a009730760168d8cc5fa74b11b6d677d4dbddc64",
+  "priorLocalPreview": "w29"
+}

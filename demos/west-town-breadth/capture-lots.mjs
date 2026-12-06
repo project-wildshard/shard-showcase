@@ -15,8 +15,10 @@ try{
  const candidates=await page.evaluate(()=>window.lotAudit());
  const survey=keys==='survey'?await page.evaluate(()=>window.lotSurvey()):null;
  const sightlines=keys==='sightlines'?await page.evaluate(()=>window.streetSightlines()):null;
- const result={view,check,candidates,survey,sightlines,shots:[]};
- const selection=keys==='sightlines'?sightlines.filter(v=>v.pose).map(v=>v.key):keys==='survey'?survey.flatMap(v=>v.choice?[v.choice.key]:[]):keys==='corners'?candidates.filter(c=>c.chosen&&((c.lot>=10&&c.lot<=16)||(c.lot>=28&&c.lot<=32)||[1,5,8,9].includes(c.lot))).map(c=>c.key):keys==='sample'?candidates.filter(c=>c.chosen&&c.lot<=14&&(c.lot<10||c.lot%2===0)).map(c=>c.key):keys.split(',');
+ const cornerSightlines=keys==='corner-sightlines'?await page.evaluate(()=>window.cornerSightlines()):null;
+ const narrow=keys==='narrow-sightlines'?await page.evaluate(()=>window.narrowSightlines()):null;
+ const result={view,check,candidates,survey,sightlines,cornerSightlines,narrow,shots:[]};
+ const selection=keys==='narrow-sightlines'?narrow.filter(x=>x.pose).map(x=>x.key):keys==='corner-sightlines'?cornerSightlines.filter(v=>v.pose).map(v=>v.key):keys==='sightlines'?sightlines.filter(v=>v.pose).map(v=>v.key):keys==='survey'?survey.flatMap(v=>v.choice?[v.choice.key]:[]):keys==='corners'?candidates.filter(c=>c.chosen&&((c.lot>=10&&c.lot<=16)||(c.lot>=28&&c.lot<=32)||[1,5,8,9].includes(c.lot))).map(c=>c.key):keys==='sample'?candidates.filter(c=>c.chosen&&c.lot<=14&&(c.lot<10||c.lot%2===0)).map(c=>c.key):keys.split(',');
  for(const key of selection){
   const metrics=await page.evaluate(k=>window.reviewAt(k),key);
   await page.screenshot({path:out+'/'+view+'-'+key+'.png',timeout:90000});result.shots.push(metrics);

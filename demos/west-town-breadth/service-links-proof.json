@@ -1,0 +1,386 @@
+{
+  "cameraStages": [
+    "west-recessed-bays",
+    "west-service-links"
+  ],
+  "scope": "Six actual supported service strips receive paving and drainage-color finishes on existing floor triangles. These are not new walkways, collisions, traversal claims or access into the tight north party wall.",
+  "layouts": {
+    "desktop": {
+      "north-house-turn": {
+        "camera": {
+          "name": "north-house-turn",
+          "eye": [
+            -54.03,
+            1.71,
+            -51.9
+          ],
+          "target": [
+            -54.02,
+            2.13,
+            -56.8
+          ],
+          "ground": 0.012000000104308128
+        },
+        "fractionChanged": 0.054054,
+        "drawDelta": 0,
+        "trianglesDelta": 0,
+        "sha256": [
+          "ce69195a445952538149c95f7f1ce705470251ef19ea0adf1668bddd86112f76",
+          "02b83d99370cf29d1d5ee1cbfce9969a5ba5278a2a1900385721cd15365abca1"
+        ]
+      },
+      "south-rear-range": {
+        "camera": {
+          "name": "south-rear-range",
+          "eye": [
+            -89.5,
+            1.71,
+            48.32
+          ],
+          "target": [
+            -77.5,
+            2.11,
+            48.46
+          ],
+          "ground": 0.012000000104308128
+        },
+        "fractionChanged": 0.06119,
+        "drawDelta": 0,
+        "trianglesDelta": 0,
+        "sha256": [
+          "3306aef987d3cd7d35201dcbf77d6febca039bfb68a53f253aa5b8e68aca24ff",
+          "f43eb214b174a7c6d49e040a7843f01576db608a069d9c5615d428bb2c5cf879"
+        ]
+      },
+      "south-cross-court": {
+        "camera": {
+          "name": "south-cross-court",
+          "eye": [
+            -62,
+            1.71,
+            46.95
+          ],
+          "target": [
+            -62.12,
+            2.15,
+            58.02
+          ],
+          "ground": 0.012000000104308128
+        },
+        "fractionChanged": 0.097592,
+        "drawDelta": 0,
+        "trianglesDelta": 0,
+        "sha256": [
+          "971d460f491676693e67fee6fd1ae6bac2a87e8513730d677e12cf4e2ad04b07",
+          "a578e5a2efe6203d1879a547ec91adb03e224e0f51dc513d066b63d5dcf2e97c"
+        ]
+      },
+      "east-backwalk-south": {
+        "camera": {
+          "name": "east-backwalk-south",
+          "eye": [
+            -31.7,
+            1.71,
+            19.06
+          ],
+          "target": [
+            -17.3,
+            2.19,
+            19.02
+          ],
+          "ground": 0.09000000357627869
+        },
+        "fractionChanged": 0.062668,
+        "drawDelta": 0,
+        "trianglesDelta": 0,
+        "sha256": [
+          "3b5b4cccdcf32bdcd262bc1fe3496b8340c804c5ec0eb9c2880b563ae0f8c60b",
+          "4b796944882c78ce9223a2c8c84d222643f2037bd8d0c5dbc67cf176fbbf5468"
+        ]
+      },
+      "east-backwalk-north": {
+        "camera": {
+          "name": "east-backwalk-north",
+          "eye": [
+            -29.5,
+            1.71,
+            -19
+          ],
+          "target": [
+            -17.4,
+            2.27,
+            -19.08
+          ],
+          "ground": 0.09849999845027924
+        },
+        "fractionChanged": 0.059777,
+        "drawDelta": 0,
+        "trianglesDelta": 0,
+        "sha256": [
+          "47ae95c2027c076bd68f51e9e99d9b3012e347e7c31115ac71c388df903df434",
+          "3fbeba35408739a5a4e484d045c1f0a47ad499ab5bfcbcc25eaa5837d00cf444"
+        ]
+      },
+      "stable-back-link": {
+        "camera": {
+          "name": "stable-back-link",
+          "eye": [
+            -31.3,
+            1.71,
+            -34.24
+          ],
+          "target": [
+            -14.6,
+            2.19,
+            -34.48
+          ],
+          "ground": 0.05000000074505795
+        },
+        "fractionChanged": 0.09923,
+        "drawDelta": 0,
+        "trianglesDelta": 0,
+        "sha256": [
+          "78f0296dd179003a6291e4fe43b9f41b9760f5d35ec19afba5c5ff2808fcfdf9",
+          "9a47c43ced9ce80f066410a200ce2b1994bee701e1340472eac426ac1514be0f"
+        ]
+      }
+    },
+    "portrait": {
+      "north-house-turn": {
+        "camera": {
+          "name": "north-house-turn",
+          "eye": [
+            -54.03,
+            1.71,
+            -51.9
+          ],
+          "target": [
+            -54.02,
+            2.13,
+            -56.8
+          ],
+          "ground": 0.012000000104308128
+        },
+        "fractionChanged": 0.168036,
+        "drawDelta": 0,
+        "trianglesDelta": 0,
+        "sha256": [
+          "12c8a82fdc8864c9b56151d0dad3d053e9d9ec72aa3312f09f53cc19df057435",
+          "976335bb6f6bf7dc4a73ceb37e11b3361135262313c2c9ab7ffa7589fc665d50"
+        ]
+      },
+      "south-rear-range": {
+        "camera": {
+          "name": "south-rear-range",
+          "eye": [
+            -89.5,
+            1.71,
+            48.32
+          ],
+          "target": [
+            -77.5,
+            2.11,
+            48.46
+          ],
+          "ground": 0.012000000104308128
+        },
+        "fractionChanged": 0.206032,
+        "drawDelta": 0,
+        "trianglesDelta": 0,
+        "sha256": [
+          "b8696823b18e477b0f6226bab1930ef1224d9f2b9f91ccd7c9731226354eb13e",
+          "6f8b8b8694749eb941ab0ac426dbf4bec78b6751a60f71f4b8c79633326da63b"
+        ]
+      },
+      "south-cross-court": {
+        "camera": {
+          "name": "south-cross-court",
+          "eye": [
+            -62,
+            1.71,
+            46.95
+          ],
+          "target": [
+            -62.12,
+            2.15,
+            58.02
+          ],
+          "ground": 0.012000000104308128
+        },
+        "fractionChanged": 0.290914,
+        "drawDelta": 0,
+        "trianglesDelta": 0,
+        "sha256": [
+          "7fbd7c212a4e4474577323d958b2d77e20af8465723e0645bc9e18482418a2a5",
+          "c167bd29d54e5a38a13ee73e83f562abb8c09942b15469d1a3996898ae3f86ae"
+        ]
+      },
+      "east-backwalk-south": {
+        "camera": {
+          "name": "east-backwalk-south",
+          "eye": [
+            -31.7,
+            1.71,
+            19.06
+          ],
+          "target": [
+            -17.3,
+            2.19,
+            19.02
+          ],
+          "ground": 0.09000000357627869
+        },
+        "fractionChanged": 0.210854,
+        "drawDelta": 0,
+        "trianglesDelta": 0,
+        "sha256": [
+          "f1804ff4f5904da09d17df67d64750ed012307d59960270de1f058f8fd388e7c",
+          "f412a24b526e2ef2b1f5effdfbf6710af3dcd3198e7a7e94504975939b01be15"
+        ]
+      },
+      "east-backwalk-north": {
+        "camera": {
+          "name": "east-backwalk-north",
+          "eye": [
+            -29.5,
+            1.71,
+            -19
+          ],
+          "target": [
+            -17.4,
+            2.27,
+            -19.08
+          ],
+          "ground": 0.09849999845027924
+        },
+        "fractionChanged": 0.201282,
+        "drawDelta": 0,
+        "trianglesDelta": 0,
+        "sha256": [
+          "fcb922f4ea535cad8fb95a37403e8ba6f7269478ef84abe4442677038d8f5b90",
+          "428c0e034cb40000ff586712276167376381211790938439dfaedac092df502d"
+        ]
+      },
+      "stable-back-link": {
+        "camera": {
+          "name": "stable-back-link",
+          "eye": [
+            -31.3,
+            1.71,
+            -34.24
+          ],
+          "target": [
+            -14.6,
+            2.19,
+            -34.48
+          ],
+          "ground": 0.05000000074505795
+        },
+        "fractionChanged": 0.302642,
+        "drawDelta": 0,
+        "trianglesDelta": 0,
+        "sha256": [
+          "3f0506c5c9e77ad285d27295697ff9f388794facf5b8f9961e0993e40178f0e5",
+          "208394c93e0ccf8b62994155bc59a9f5d550da1807352ad970579eb303e48c8a"
+        ]
+      }
+    }
+  },
+  "newServiceSpans": [
+    {
+      "id": "north-house-turn",
+      "axis": "z",
+      "center": -54.1,
+      "span": [
+        -57.45,
+        -47.72
+      ],
+      "width": 2.26,
+      "baseY": [
+        0.012000000104308017,
+        0.01200000010430824
+      ],
+      "gaps": 0
+    },
+    {
+      "id": "south-rear-range",
+      "axis": "x",
+      "center": 48.45,
+      "span": [
+        -90.6,
+        -76.32
+      ],
+      "width": 1.38,
+      "baseY": [
+        0.012000000104308017,
+        0.01200000010430824
+      ],
+      "gaps": 0
+    },
+    {
+      "id": "south-cross-court",
+      "axis": "z",
+      "center": -62,
+      "span": [
+        47.74,
+        58.93
+      ],
+      "width": 2.38,
+      "baseY": [
+        0.012000000104308017,
+        0.01200000010430824
+      ],
+      "gaps": 0
+    },
+    {
+      "id": "east-backwalk-south",
+      "axis": "x",
+      "center": 19,
+      "span": [
+        -33.42,
+        -9.34
+      ],
+      "width": 1.33,
+      "baseY": [
+        0.012000000104308017,
+        0.09849999845027924
+      ],
+      "gaps": 0
+    },
+    {
+      "id": "east-backwalk-north",
+      "axis": "x",
+      "center": -19,
+      "span": [
+        -29.68,
+        -9.34
+      ],
+      "width": 1.33,
+      "baseY": [
+        0.012000000104308128,
+        0.09849999845027924
+      ],
+      "gaps": 0
+    },
+    {
+      "id": "stable-back-link",
+      "axis": "x",
+      "center": -34.39,
+      "span": [
+        -35.15,
+        -11.62
+      ],
+      "width": 2.24,
+      "baseY": [
+        0.012000000104308017,
+        0.05000000074505817
+      ],
+      "gaps": 0
+    }
+  ],
+  "totalSourceGroundProbes": 3861,
+  "newGroundProbes": 594,
+  "totalRunM": 103.15,
+  "recoveryGitBase": "a009730760168d8cc5fa74b11b6d677d4dbddc64",
+  "priorLocalPreview": "w31"
+}

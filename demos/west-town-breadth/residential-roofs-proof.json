@@ -1,0 +1,203 @@
+{
+  "sourceGLBSHA256": "75a7b7de3b847d7913a930ad6b69fe8eaf83eefebe0f79ef8806677e110b0cb2",
+  "scope": "Two distinct clay roof profiles over five originally flat residential shells, never over gameplay roof decks. Original art meshes remain. Added profiles change the skyline, not native routes or collision.",
+  "knownPartial": "Lot 10 is an upper silhouette seen from beyond the wall; the obscured street facade is not graded.",
+  "profileEvidence": {
+    "lots": [
+      {
+        "id": 10,
+        "profile": "half-hip",
+        "material": "weathered clay",
+        "roofBaseY": 9.305,
+        "peakY": 11.905,
+        "registeredFootprint": [
+          -126.66,
+          -118.34,
+          -58.66,
+          -48.84
+        ],
+        "originalSupportSamples": 9
+      },
+      {
+        "id": 13,
+        "profile": "saltbox",
+        "material": "burnished clay",
+        "roofBaseY": 7.805,
+        "peakY": 10.705,
+        "registeredFootprint": [
+          -126.66,
+          -112.34,
+          -45.16,
+          -36.34
+        ],
+        "originalSupportSamples": 9
+      },
+      {
+        "id": 14,
+        "profile": "half-hip",
+        "material": "weathered clay",
+        "roofBaseY": 12.305,
+        "peakY": 15.405,
+        "registeredFootprint": [
+          -111.66,
+          -99.34,
+          -45.16,
+          -36.34
+        ],
+        "originalSupportSamples": 9
+      },
+      {
+        "id": 36,
+        "profile": "saltbox",
+        "material": "weathered clay",
+        "roofBaseY": 10.805,
+        "peakY": 13.885,
+        "registeredFootprint": [
+          -77.66,
+          -65.34,
+          36.34,
+          47.16
+        ],
+        "originalSupportSamples": 9
+      },
+      {
+        "id": 38,
+        "profile": "half-hip",
+        "material": "burnished clay",
+        "roofBaseY": 9.305,
+        "peakY": 12.155,
+        "registeredFootprint": [
+          -51.66,
+          -42.34,
+          36.34,
+          47.16
+        ],
+        "originalSupportSamples": 9
+      }
+    ],
+    "addedMeshes": 4,
+    "addedTriangles": 80,
+    "unchangedOriginalShells": true
+  },
+  "layouts": {
+    "desktop": {
+      "lot10-west-roof-over-wall": {
+        "affectedPixels": 0.01403,
+        "drawDelta": 8,
+        "triangleDelta": 160,
+        "digests": [
+          "a96264b500d4d7ae37050f23dd5806cc78d05899194af2271162abd8f371913d",
+          "7649834559618d6730d2e59dcafeb77cd7631af9336b83e6bd4b64c55da36a7a"
+        ]
+      },
+      "street-lot-13-south": {
+        "affectedPixels": 0.02631,
+        "drawDelta": 8,
+        "triangleDelta": 160,
+        "digests": [
+          "927446ab2c3263b1ac8377661aa44d410e49167c17e250eedadf0ec0c10c41d7",
+          "8df334518860e829cf7c2a3ebdaaba95b630d93f584d57d0cd552b777ffa25dc"
+        ]
+      },
+      "street-lot-14-south": {
+        "affectedPixels": 0.01348,
+        "drawDelta": 8,
+        "triangleDelta": 160,
+        "digests": [
+          "3d08c157af2575e08f28f6a122f5e47f4cbf3d51e0303365f192d2cda76c961d",
+          "b819fbf2dcc80a44169c923b15bab44ceae76308235c6109e7fc69b4613651ea"
+        ]
+      },
+      "street-lot-36-north": {
+        "affectedPixels": 0.01197,
+        "drawDelta": 8,
+        "triangleDelta": 160,
+        "digests": [
+          "f2987ee653cdc335a7163168fd55e6c3084bb34586422bdd29f6f76b73d30116",
+          "8d733a179a0397b43937e8e3a46f87a7ce6d220da25f97937660d0ca8a151607"
+        ]
+      },
+      "street-lot-38-east": {
+        "affectedPixels": 0.00898,
+        "drawDelta": 8,
+        "triangleDelta": 160,
+        "digests": [
+          "5424a7effd7261722aa251fee317905d22adf2e2dbcfdee8c2ef7fa885b7071a",
+          "c5b54802fe882bd5a202d317532a376ceca74bfb6c967d3b96d1a0627bbbec30"
+        ]
+      },
+      "main-north-footway": {
+        "affectedPixels": 0.00063,
+        "drawDelta": 8,
+        "triangleDelta": 160,
+        "digests": [
+          "90616d266e14c2472344779591aacc3d18eaa83e6c87e18c384d2f56c07c7a15",
+          "9a96b8f1b437a5765b3aa6438e1877f2ca811c6539b4db6dffd546fcd32711e6"
+        ]
+      }
+    },
+    "portrait": {
+      "lot10-west-roof-over-wall": {
+        "affectedPixels": 0.01489,
+        "drawDelta": 8,
+        "triangleDelta": 160,
+        "digests": [
+          "f09cc2336fd003b823b7f99090c8eed934c3aa57d8462a6f27b07f3dadda7cbb",
+          "3d944f3e0c1ebf9d7a43b54a909fb0e432ecc9010822ab0a173f62a284bd2735"
+        ]
+      },
+      "street-lot-13-south": {
+        "affectedPixels": 0.05677,
+        "drawDelta": 8,
+        "triangleDelta": 160,
+        "digests": [
+          "736940b115b80e5fe55e53e10321ca49c83d73734c87d72611f423f76cb6f58a",
+          "fdbb7b7276a404910192a70363a22ca81cf9b212f511ba09835682aa437f6a29"
+        ]
+      },
+      "street-lot-14-south": {
+        "affectedPixels": 0.03193,
+        "drawDelta": 8,
+        "triangleDelta": 160,
+        "digests": [
+          "bf24612170ddda22d263d008247aff41a8d57640c7f12558b9188a375097ec61",
+          "87b2045e9979420b9340ab87170806b683c4f1d0cf5074cc1103636d9cde5259"
+        ]
+      },
+      "street-lot-36-north": {
+        "affectedPixels": 0.03289,
+        "drawDelta": 8,
+        "triangleDelta": 160,
+        "digests": [
+          "476cbfa13933eedfb5aa3b6390621f72d1b69c60728e3e01048841cf72271e53",
+          "5a082bf8f0973e744fca76326e4137b470defaa1230add498586d441bc911d09"
+        ]
+      },
+      "street-lot-38-east": {
+        "affectedPixels": 0.02928,
+        "drawDelta": 8,
+        "triangleDelta": 160,
+        "digests": [
+          "61608b9f8f672dcc0a93a4b2b023c58020ee8042e7e2d3acecd89fe2c15787f3",
+          "69ca37f7ba374dec96ea7b167c22725588b76c5a6922c5d5c3921c7d9bdfa2e6"
+        ]
+      },
+      "main-north-footway": {
+        "affectedPixels": 0.0,
+        "drawDelta": 8,
+        "triangleDelta": 160,
+        "digests": [
+          "442d45b05f82cf81d7c9ab0d6f16ee53f4ac447e944e57d57deb166fd4fcedd6",
+          "442d45b05f82cf81d7c9ab0d6f16ee53f4ac447e944e57d57deb166fd4fcedd6"
+        ]
+      }
+    }
+  },
+  "groundVisualSupport": {
+    "previousGroundProbes": 3267,
+    "courtProbes": 465,
+    "misses": 0
+  },
+  "recoveryGitBase": "a009730760168d8cc5fa74b11b6d677d4dbddc64",
+  "priorLocalPreview": "w20"
+}

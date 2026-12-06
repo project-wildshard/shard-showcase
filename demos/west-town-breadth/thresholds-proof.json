@@ -1,0 +1,491 @@
+{
+  "cameraStage": "west-residential-roofs to west-closed-thresholds",
+  "originalGLBSHA256": "75a7b7de3b847d7913a930ad6b69fe8eaf83eefebe0f79ef8806677e110b0cb2",
+  "scope": "Seven fitted surrounds at original closed entrances and three closed maintenance shutters in sampled street-facing blank walls. All pieces stay inside the authored lot footprint. Existing actors, entrances, meshes and colliders are unchanged. Chrome camera pairs are not native gameplay assertions.",
+  "layouts": {
+    "desktop": {
+      "street-lot-13-south": {
+        "meaningfullyChangedFraction": 0.02068,
+        "drawDelta": 6,
+        "triangleDelta": 10848,
+        "sha256": [
+          "8df334518860e829cf7c2a3ebdaaba95b630d93f584d57d0cd552b777ffa25dc",
+          "fe99013139bc95278f047b8b87b5205bba637aeef67280c4a6ad374c7d4e61be"
+        ]
+      },
+      "street-lot-14-south": {
+        "meaningfullyChangedFraction": 0.01074,
+        "drawDelta": 6,
+        "triangleDelta": 10848,
+        "sha256": [
+          "b819fbf2dcc80a44169c923b15bab44ceae76308235c6109e7fc69b4613651ea",
+          "00e99d78486855b1998952891a047ee2716a153ab28dd318356479512e7057ea"
+        ]
+      },
+      "street-lot-20-south": {
+        "meaningfullyChangedFraction": 0.01034,
+        "drawDelta": 6,
+        "triangleDelta": 10848,
+        "sha256": [
+          "5fe775be02096daad21b8653161bc960f3ee8102fc0781bfea6d07efd2391fa4",
+          "88942929050adc8468092a80014c0a4c00154cb990dbb309cec33b22681b318b"
+        ]
+      },
+      "street-lot-27-north": {
+        "meaningfullyChangedFraction": 0.02362,
+        "drawDelta": 6,
+        "triangleDelta": 10848,
+        "sha256": [
+          "ff22051f8d2cc09f0da897476d234fb015997786ee44ea1b37e3484eb8f642aa",
+          "abf09b296e6f8604026fa735652f54fcffba412c27c8471c95124fc19ef2dffb"
+        ]
+      },
+      "street-lot-35-north": {
+        "meaningfullyChangedFraction": 0.06474,
+        "drawDelta": 6,
+        "triangleDelta": 10848,
+        "sha256": [
+          "8551e35a14f08833a798e946a3f1c6cf48a51f4d5905b5e13f00cbc1df7e09c2",
+          "da4ba9f6156d296c074b7958dfb5d75c7433ba13e06125c08b6681885f99ca19"
+        ]
+      },
+      "street-lot-36-north": {
+        "meaningfullyChangedFraction": 0.0431,
+        "drawDelta": 6,
+        "triangleDelta": 10848,
+        "sha256": [
+          "8d733a179a0397b43937e8e3a46f87a7ce6d220da25f97937660d0ca8a151607",
+          "3c961b6034032867fff73794f42887b899ff5a37eecb9e7d657b26a6d39aac08"
+        ]
+      },
+      "street-lot-37-north": {
+        "meaningfullyChangedFraction": 0.03034,
+        "drawDelta": 6,
+        "triangleDelta": 10848,
+        "sha256": [
+          "4d37b0a7677638b1624d37513d1e6d6ecadc08a5a9cc794e0854c1c7b4ccd1dd",
+          "8d48892fc484e8de073c7e42fd22f176a7e85ac6c480f5b493b320ca2b1d630e"
+        ]
+      },
+      "street-lot-28-east": {
+        "meaningfullyChangedFraction": 0.04742,
+        "drawDelta": 6,
+        "triangleDelta": 10848,
+        "sha256": [
+          "a673914333e6aeab0790cd1b355249798139ce6ec4a148fa0abb7a6493bff7ad",
+          "dc5b9aebf9cb5f079e5ca1337d7b95e17f886b892f93bb2d2537d7ca0479764e"
+        ]
+      },
+      "corner-lot-33-north-east": {
+        "meaningfullyChangedFraction": 0.01673,
+        "drawDelta": 6,
+        "triangleDelta": 10848,
+        "sha256": [
+          "38a9c8e97a56e28bbfeb590844018296c30e699357ea5a3d8369fdff50cbcadb",
+          "82e4504aee130edfc012937d3e89ce6d0ae2ce742b76e6ec9b76337e57b4f0cd"
+        ]
+      },
+      "street-lot-43-west": {
+        "meaningfullyChangedFraction": 0.02753,
+        "drawDelta": 5,
+        "triangleDelta": 10764,
+        "sha256": [
+          "e86153a0d8f75b92cfb0c571853d045efacb97288719c5a244bf83e2677b5733",
+          "f8e4ed1b97f33c530fb379b5ec25da6ac7bbec4eb66a70404fe0747c0a05815a"
+        ]
+      }
+    },
+    "portrait": {
+      "street-lot-13-south": {
+        "meaningfullyChangedFraction": 0.04825,
+        "drawDelta": 6,
+        "triangleDelta": 10848,
+        "sha256": [
+          "fdbb7b7276a404910192a70363a22ca81cf9b212f511ba09835682aa437f6a29",
+          "68a46a97a217be3e3c17a64ea8e7a0817831be78d82307f2617cbf993a11762a"
+        ]
+      },
+      "street-lot-14-south": {
+        "meaningfullyChangedFraction": 0.036,
+        "drawDelta": 6,
+        "triangleDelta": 10848,
+        "sha256": [
+          "87b2045e9979420b9340ab87170806b683c4f1d0cf5074cc1103636d9cde5259",
+          "544655015c3e289a663109163ca490e46ead1f37383a271eaee170699c85b798"
+        ]
+      },
+      "street-lot-20-south": {
+        "meaningfullyChangedFraction": 0.03426,
+        "drawDelta": 6,
+        "triangleDelta": 10848,
+        "sha256": [
+          "f3042db77e8eb4b294530bfb49e779231b812bf1a2e06cc99f6aed5e71d48147",
+          "fddbf6910f281a1d263bf424f3b2d51a3bd3fecb035c27dcbe5d2e29df11b6aa"
+        ]
+      },
+      "street-lot-27-north": {
+        "meaningfullyChangedFraction": 0.07409,
+        "drawDelta": 6,
+        "triangleDelta": 10848,
+        "sha256": [
+          "0a25bd8048400388da84ac428adc9e077a3b523d8a0a20a6626e6a927b627188",
+          "5c16a729a7c8ca9e9823ec22923c8afd40fb3f767aa66f5547349b2539342c1d"
+        ]
+      },
+      "street-lot-35-north": {
+        "meaningfullyChangedFraction": 0.03214,
+        "drawDelta": 6,
+        "triangleDelta": 10848,
+        "sha256": [
+          "1a8cd766ea3eb15257b593e10d40926018f7bf200a31c411c5920d6b8bb62387",
+          "837464a891a301fface549c9fd1e237761de6f27f70a0b5ed4b101d0758fb7b3"
+        ]
+      },
+      "street-lot-36-north": {
+        "meaningfullyChangedFraction": 0.04586,
+        "drawDelta": 6,
+        "triangleDelta": 10848,
+        "sha256": [
+          "5a082bf8f0973e744fca76326e4137b470defaa1230add498586d441bc911d09",
+          "4cf6934c3e12542bfcbb0835e9ab0e7034f04d88ba8edfd5247366288e928a72"
+        ]
+      },
+      "street-lot-37-north": {
+        "meaningfullyChangedFraction": 0.04513,
+        "drawDelta": 6,
+        "triangleDelta": 10848,
+        "sha256": [
+          "ae12717217eedb0ecfb15bce4cd2b24c937bdb493b2c15bc1d96808e645b05c4",
+          "c6ebf54de1543461ddb797fb0f8b0fa46827866111e934da5d342329a3d9a108"
+        ]
+      },
+      "street-lot-28-east": {
+        "meaningfullyChangedFraction": 0.16088,
+        "drawDelta": 6,
+        "triangleDelta": 10848,
+        "sha256": [
+          "89097ae0be5cdb47ed9318360d6151ca99c25ace1301786e41c73e03fbf14665",
+          "6656170d60820cce3c89d967992a9b0da2cc7f3713fab8b61ef3a1d0bf2f0b2d"
+        ]
+      },
+      "corner-lot-33-north-east": {
+        "meaningfullyChangedFraction": 0.01215,
+        "drawDelta": 6,
+        "triangleDelta": 10848,
+        "sha256": [
+          "82d8e7493a8760dcc15b81d37e255661a0afc629fc9b52196379173b5c79a840",
+          "7ab6b36389c6f81cffebd3c9e6dde76939440ffda27902cac3694f224eca76ee"
+        ]
+      },
+      "street-lot-43-west": {
+        "meaningfullyChangedFraction": 0.09334,
+        "drawDelta": 5,
+        "triangleDelta": 10764,
+        "sha256": [
+          "e71d551fff1dfe9d60736013a822786748c1015588cb1677089fc8bf41987e63",
+          "cff784d10eb1b91e989c46a74fc2415c01dc135138bdc6bce3c26cb830b1ab9b"
+        ]
+      }
+    }
+  },
+  "thresholds": {
+    "entries": [
+      {
+        "id": 13,
+        "face": "south",
+        "style": "arch",
+        "originalSamples": [
+          {
+            "y": 0.84,
+            "donor": "LOT_13_house_4",
+            "recessBacking": 0.12
+          },
+          {
+            "y": 1.42,
+            "donor": "LOT_13_house_4",
+            "recessBacking": 0.12
+          },
+          {
+            "y": 2.05,
+            "donor": "LOT_13_house_4",
+            "recessBacking": 0.12
+          }
+        ],
+        "outsideGroundY": 0.07000000029802322,
+        "addedFootprint": [
+          -120.9749984741211,
+          -118.0250015258789,
+          -36.30799865722656,
+          -36.034000396728516
+        ]
+      },
+      {
+        "id": 14,
+        "face": "south",
+        "style": "timber",
+        "originalSamples": [
+          {
+            "y": 0.84,
+            "donor": "LOT_14_house_4",
+            "recessBacking": 0.12
+          },
+          {
+            "y": 1.42,
+            "donor": "LOT_14_house_4",
+            "recessBacking": 0.12
+          },
+          {
+            "y": 2.05,
+            "donor": "LOT_14_house_4",
+            "recessBacking": 0.12
+          }
+        ],
+        "outsideGroundY": 0.07000000029802322,
+        "addedFootprint": [
+          -107.06999969482422,
+          -103.93000030517578,
+          -36.30799865722656,
+          -36.03049850463867
+        ]
+      },
+      {
+        "id": 20,
+        "face": "south",
+        "style": "arch",
+        "originalSamples": [
+          {
+            "y": 0.84,
+            "donor": "LOT_20_house_4",
+            "recessBacking": 0.12
+          },
+          {
+            "y": 1.42,
+            "donor": "LOT_20_house_4",
+            "recessBacking": 0.12
+          },
+          {
+            "y": 2.05,
+            "donor": "LOT_20_house_4",
+            "recessBacking": 0.12
+          }
+        ],
+        "outsideGroundY": 0.07000000029802322,
+        "addedFootprint": [
+          -73.9749984741211,
+          -71.0250015258789,
+          -36.30799865722656,
+          -36.034000396728516
+        ]
+      },
+      {
+        "id": 27,
+        "face": "north",
+        "style": "brick",
+        "originalSamples": [
+          {
+            "y": 0.84,
+            "donor": "LOT_27_house_4",
+            "recessBacking": 0.12
+          },
+          {
+            "y": 1.42,
+            "donor": "LOT_27_house_4",
+            "recessBacking": 0.12
+          },
+          {
+            "y": 2.05,
+            "donor": "LOT_27_house_4",
+            "recessBacking": 0.12
+          }
+        ],
+        "outsideGroundY": 0.012000000104308128,
+        "addedFootprint": [
+          -120.94499969482422,
+          -118.05500030517578,
+          20.034000396728516,
+          20.308000564575195
+        ]
+      },
+      {
+        "id": 35,
+        "face": "north",
+        "style": "timber",
+        "originalSamples": [
+          {
+            "y": 0.84,
+            "donor": "LOT_35_house_4",
+            "recessBacking": 0.12
+          },
+          {
+            "y": 1.42,
+            "donor": "LOT_35_house_4",
+            "recessBacking": 0.12
+          },
+          {
+            "y": 2.05,
+            "donor": "LOT_35_house_4",
+            "recessBacking": 0.12
+          }
+        ],
+        "outsideGroundY": 0.07199999690055858,
+        "addedFootprint": [
+          -86.06999969482422,
+          -82.93000030517578,
+          36.03049850463867,
+          36.30799865722656
+        ]
+      },
+      {
+        "id": 36,
+        "face": "north",
+        "style": "brick",
+        "originalSamples": [
+          {
+            "y": 0.84,
+            "donor": "LOT_36_house_4",
+            "recessBacking": 0.12
+          },
+          {
+            "y": 1.42,
+            "donor": "LOT_36_house_4",
+            "recessBacking": 0.12
+          },
+          {
+            "y": 2.05,
+            "donor": "LOT_36_house_4",
+            "recessBacking": 0.12
+          }
+        ],
+        "outsideGroundY": 0.07199999690055847,
+        "addedFootprint": [
+          -72.94499969482422,
+          -70.05500030517578,
+          36.034000396728516,
+          36.30799865722656
+        ]
+      },
+      {
+        "id": 37,
+        "face": "north",
+        "style": "arch",
+        "originalSamples": [
+          {
+            "y": 0.84,
+            "donor": "LOT_37_house_4",
+            "recessBacking": 0.12
+          },
+          {
+            "y": 1.42,
+            "donor": "LOT_37_house_4",
+            "recessBacking": 0.12
+          },
+          {
+            "y": 2.05,
+            "donor": "LOT_37_house_4",
+            "recessBacking": 0.12
+          }
+        ],
+        "outsideGroundY": 0.07199999690055847,
+        "addedFootprint": [
+          -59.974998474121094,
+          -57.025001525878906,
+          36.034000396728516,
+          36.30799865722656
+        ]
+      },
+      {
+        "id": 28,
+        "face": "east",
+        "style": "shutter",
+        "originalSamples": [
+          {
+            "y": 0.84,
+            "donor": "LOT_28_house",
+            "recessBacking": 0
+          },
+          {
+            "y": 1.42,
+            "donor": "LOT_28_house",
+            "recessBacking": 0
+          },
+          {
+            "y": 2.05,
+            "donor": "LOT_28_house",
+            "recessBacking": 0
+          }
+        ],
+        "outsideGroundY": 0.07000000029802322,
+        "addedFootprint": [
+          -99.30799865722656,
+          -99.03050231933594,
+          23.899999618530273,
+          27.100000381469727
+        ]
+      },
+      {
+        "id": 33,
+        "face": "east",
+        "style": "shutter",
+        "originalSamples": [
+          {
+            "y": 0.84,
+            "donor": "LOT_33_house",
+            "recessBacking": 0
+          },
+          {
+            "y": 1.42,
+            "donor": "LOT_33_house",
+            "recessBacking": 0
+          },
+          {
+            "y": 2.05,
+            "donor": "LOT_33_house",
+            "recessBacking": 0
+          }
+        ],
+        "outsideGroundY": 0.012000000104308128,
+        "addedFootprint": [
+          -81.30799865722656,
+          -81.03050231933594,
+          24.899999618530273,
+          28.100000381469727
+        ]
+      },
+      {
+        "id": 43,
+        "face": "west",
+        "style": "shutter",
+        "originalSamples": [
+          {
+            "y": 0.84,
+            "donor": "LOT_43_house",
+            "recessBacking": 0
+          },
+          {
+            "y": 1.42,
+            "donor": "LOT_43_house",
+            "recessBacking": 0
+          },
+          {
+            "y": 2.05,
+            "donor": "LOT_43_house",
+            "recessBacking": 0
+          }
+        ],
+        "outsideGroundY": 0.07000000029802311,
+        "addedFootprint": [
+          -29.969499588012695,
+          -29.691999435424805,
+          40.400001525878906,
+          43.599998474121094
+        ]
+      }
+    ],
+    "addedMeshes": 3,
+    "addedTriangles": 5424,
+    "colliderChange": false,
+    "allPanelsClosed": true
+  },
+  "recoveryGitBase": "a009730760168d8cc5fa74b11b6d677d4dbddc64",
+  "priorLocalPreview": "w22"
+}

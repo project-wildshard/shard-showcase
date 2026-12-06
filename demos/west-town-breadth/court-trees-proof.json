@@ -1,0 +1,121 @@
+{
+  "cameraStages": [
+    "west-service-links",
+    "west-court-trees"
+  ],
+  "scope": "Three hand-placed and distinct tree beds in measured optional preview courts. Ground footprints provably stay outside previously established visual lanes; no collider changes or native movement or device performance claims.",
+  "layouts": {
+    "desktop": {
+      "north-court-tree": {
+        "fractionChanged": 0.07036,
+        "netDraws": 6,
+        "netDisplayedTriangles": 28024,
+        "sha256": [
+          "c5afbb729a61cd5ad612a53ef5f31abaa5e16a57047e7be5c1549d0a22f8682d",
+          "44b5059c9308833162e90e7deea84492916bc6e54adc326fa1c6460de651bf22"
+        ]
+      },
+      "south-court-tree": {
+        "fractionChanged": 0.09414,
+        "netDraws": 6,
+        "netDisplayedTriangles": 28024,
+        "sha256": [
+          "95e9090a3af83c342b8f68eb1ef3868db2ded7eab2bec0b5fca51874018e728e",
+          "5e1746aeb1b4f3dd3ace284a9400283172c8bd953db312464001c6c3226c94ff"
+        ]
+      },
+      "stable-court-tree": {
+        "fractionChanged": 0.01774,
+        "netDraws": 6,
+        "netDisplayedTriangles": 28024,
+        "sha256": [
+          "a031e20b4d4e38f8fb958e1ee62c241d0cc08435ecbcc9f728c209ce8708a81c",
+          "1cff37d93e4e4727ce79d4e4ba2025d67e519a4f9071087b7d4f8ef80a545d66"
+        ]
+      }
+    },
+    "portrait": {
+      "north-court-tree": {
+        "fractionChanged": 0.10654,
+        "netDraws": 6,
+        "netDisplayedTriangles": 28024,
+        "sha256": [
+          "6942006b24adbc6011fa20dac0ffdcfd2c25a808534d4675dcff8546398d3ff2",
+          "6d6172e43818a47fcc710070e0539011bbe3e14b427b6b541ebf925262c0c599"
+        ]
+      },
+      "south-court-tree": {
+        "fractionChanged": 0.19075,
+        "netDraws": 6,
+        "netDisplayedTriangles": 28024,
+        "sha256": [
+          "8cb28c9f96dd05a03054a895bc784a4645bd2aae94df50bd737750eae7416efc",
+          "41b4c42f22f49b97c24760fb8d77fa93b94e7351c997de31caa91c5276b9adb5"
+        ]
+      },
+      "stable-court-tree": {
+        "fractionChanged": 0.05983,
+        "netDraws": 6,
+        "netDisplayedTriangles": 28024,
+        "sha256": [
+          "b478631bce8b9e9c9168e7553656ec021b4c0abdbd31d8e90614abb1178fd23f",
+          "00c0b11ed680e0bfb1a2942dc7a1a724ed1108debd2680e493c9726e1932b9ff"
+        ]
+      }
+    }
+  },
+  "courtTrees": {
+    "pockets": [
+      {
+        "id": "north lime tree",
+        "pocketXZ": [
+          -75.57,
+          -27.02
+        ],
+        "bedExtents": [
+          0.99,
+          1.11
+        ],
+        "agedStructuralHeight": 4.22,
+        "sourceGroundSamples": 33,
+        "rootY": 0.012000000104308128,
+        "protectedGroundBands": true
+      },
+      {
+        "id": "south rowan",
+        "pocketXZ": [
+          -74.24,
+          27.67
+        ],
+        "bedExtents": [
+          1.18,
+          1.11
+        ],
+        "agedStructuralHeight": 3.63,
+        "sourceGroundSamples": 33,
+        "rootY": 0.012000000104308128,
+        "protectedGroundBands": true
+      },
+      {
+        "id": "stable service pear",
+        "pocketXZ": [
+          -24.49,
+          -32.06
+        ],
+        "bedExtents": [
+          1.08,
+          0.74
+        ],
+        "agedStructuralHeight": 3.54,
+        "sourceGroundSamples": 33,
+        "rootY": 0.012000000104308128,
+        "protectedGroundBands": true
+      }
+    ],
+    "addedMeshes": 3,
+    "triangles": 14012,
+    "collidersChanged": false
+  },
+  "recoveryGitBase": "a009730760168d8cc5fa74b11b6d677d4dbddc64",
+  "priorLocalPreview": "w32"
+}

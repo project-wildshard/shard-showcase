@@ -1,0 +1,805 @@
+{
+  "cameraStage": "west-plaza-shelters to west-gate-jambs",
+  "scope": "Outboard ashlar gate fronts across all six authored gates, four roof caps mounted above existing headers, and two side markers at the unspanned Movers opening. Original geometry, signs and colliders stay intact. Geometry limited to footprint outside the protected clear mouth or above an existing header. Poses are matched visual evidence, not actual game movement.",
+  "layouts": {
+    "desktop": {
+      "east-threshold-arch": {
+        "visibleChangeRatio": 0.034873,
+        "sha256": [
+          "6209d27ae6cf7f0c1437dcee485f55ade16b1510e626fbb5be7868237221aa9e",
+          "3d03c4c37f8e832b783e40305f8f0ba49182caaf9b745f1c45c6ae2816324bcd"
+        ],
+        "drawDelta": 4,
+        "triangleDelta": 18544
+      },
+      "stable-threshold-arch": {
+        "visibleChangeRatio": 0.009494,
+        "sha256": [
+          "a55d9c5fcb31d8b445472620757f38c5b2b1dd59372005fc354bd79ac2cb2cab",
+          "941834eff1df530e53b6915349fa85e6319a6a2f06ec4849c0d716503677aee4"
+        ],
+        "drawDelta": 4,
+        "triangleDelta": 18544
+      },
+      "movers-threshold-arch": {
+        "visibleChangeRatio": 3.1e-05,
+        "sha256": [
+          "b32adc4dfc46dfd40875de98369c5a2864b86299b7b7636cd8036efe61f9cfeb",
+          "f28dd19af99a67dcb59597d417e5224f01f5d36c82013f7bbca92b386367aa03"
+        ],
+        "drawDelta": 4,
+        "triangleDelta": 18544
+      },
+      "west-threshold-arch": {
+        "visibleChangeRatio": 0.025675,
+        "sha256": [
+          "98842a83cf9bd18176d9b0dc68e8be1998d28d661f78bd7192349c2c05f9ef30",
+          "65e642300979ff7a8fa00f5acb35ce4b31a4b55923feb28d5655ce261aaf5e40"
+        ],
+        "drawDelta": 4,
+        "triangleDelta": 18544
+      },
+      "park-threshold-arch": {
+        "visibleChangeRatio": 0.01088,
+        "sha256": [
+          "f7c41593293009f21d528fc6c1157c6f0894735a1cfb512d3f714a3cb5d6446a",
+          "b9c7fb73a35b7b616b1d7a46a9eeb4997ea04ec4677cab63853c0acf8f8c95ae"
+        ],
+        "drawDelta": 4,
+        "triangleDelta": 18544
+      },
+      "range-threshold-arch": {
+        "visibleChangeRatio": 0.015587,
+        "sha256": [
+          "c55f4b7dbffc5c0d0d8a5dd4db47093ef034b6a4f23e546507c057c107e168de",
+          "6eb820ee9e8af53071664935de9a84d559d9239e0e8588a0ce37883cdd1285bf"
+        ],
+        "drawDelta": 4,
+        "triangleDelta": 18544
+      },
+      "movers-return-facing-town": {
+        "visibleChangeRatio": 0.012947,
+        "sha256": [
+          "ad18bd1f3a1b10fc1db83e54749a8100f4af380f5f631276560ad5f20b000ec4",
+          "68a89d5572ce49a8910dbdd6dae86b7b95d4a86c03fedb9a3a21a98d64177dbc"
+        ],
+        "drawDelta": 4,
+        "triangleDelta": 18544
+      }
+    },
+    "portrait": {
+      "east-threshold-arch": {
+        "visibleChangeRatio": 0.04723,
+        "sha256": [
+          "88ace2fc252f21347db32b8eefbd0092162024e9ee98d358588112e13f1e4d75",
+          "c36121e3271901e35cbbba033cc0a07e69dac916d2eb6747d233ace0e1055988"
+        ],
+        "drawDelta": 4,
+        "triangleDelta": 18544
+      },
+      "stable-threshold-arch": {
+        "visibleChangeRatio": 0.0,
+        "sha256": [
+          "df86611d3ba6fd6b9d475185d9d56b04403bb0351737b42903c890fc15c94ae3",
+          "df86611d3ba6fd6b9d475185d9d56b04403bb0351737b42903c890fc15c94ae3"
+        ],
+        "drawDelta": 4,
+        "triangleDelta": 18544
+      },
+      "movers-threshold-arch": {
+        "visibleChangeRatio": 0.000101,
+        "sha256": [
+          "12c007ef63eb48719e2aed1ed1fb813e0cc7031a957f9a979ef495156cfa274f",
+          "afce7b909babdc8777c187b9ed5065ec9afcce89c932a38592bb45590af2c4bb"
+        ],
+        "drawDelta": 4,
+        "triangleDelta": 18544
+      },
+      "west-threshold-arch": {
+        "visibleChangeRatio": 0.046174,
+        "sha256": [
+          "76ae689b3b83940c500f0761599f14b0f0ff84ea020c694570b6325eaba4bcb4",
+          "68854a6693d6fb7355c7a6d92e4605e02cef736865c6aae0c4c7723fe457411d"
+        ],
+        "drawDelta": 4,
+        "triangleDelta": 18544
+      },
+      "park-threshold-arch": {
+        "visibleChangeRatio": 0.036603,
+        "sha256": [
+          "4e9638c537baea16e8964641f1a6bb126549e52e6e37fe999441ce8be5389102",
+          "df13959f5fb0453c58d01b5e0c54315681aa4d9da65610d90428d000eaa46c38"
+        ],
+        "drawDelta": 4,
+        "triangleDelta": 18544
+      },
+      "range-threshold-arch": {
+        "visibleChangeRatio": 0.035965,
+        "sha256": [
+          "8650fa2597f1486423171749b639567fd5187740f0267b4af9ccc26a5b2f8bc7",
+          "f880d341a9d16803627bf358c29549fc4747cf4a4be55cde3c54e4d42931e482"
+        ],
+        "drawDelta": 4,
+        "triangleDelta": 18544
+      },
+      "movers-return-facing-town": {
+        "visibleChangeRatio": 0.001457,
+        "sha256": [
+          "436b4af53884c327e5e1bd8693b18e445d8994b2ad1dc73f8d4ccec18ed5b005",
+          "72bd32d0ba7bf3e12a0d29d9142222f7fb400fe66e516d44ac43b2093e893ffd"
+        ],
+        "drawDelta": 4,
+        "triangleDelta": 18544
+      }
+    }
+  },
+  "gateWorks": {
+    "gates": [
+      {
+        "gate": "East",
+        "finish": "cut stone",
+        "preservedClearWidth": 12,
+        "originalFaces": [
+          {
+            "u": -6.8,
+            "end": -1,
+            "originalFaces": [
+              {
+                "y": 1.05,
+                "originalMesh": "east_south_walls_and_three_gates",
+                "depth": 0.8999996185302734
+              },
+              {
+                "y": 2.45,
+                "originalMesh": "east_south_walls_and_three_gates",
+                "depth": 0.8999996185302734
+              },
+              {
+                "y": 3.8,
+                "originalMesh": "east_south_walls_and_three_gates",
+                "depth": 0.8999996185302734
+              }
+            ],
+            "originalApproachGround": 0.0820000022649765
+          },
+          {
+            "u": -6.8,
+            "end": 1,
+            "originalFaces": [
+              {
+                "y": 1.05,
+                "originalMesh": "east_south_walls_and_three_gates",
+                "depth": 0.9000000953674316
+              },
+              {
+                "y": 2.45,
+                "originalMesh": "east_south_walls_and_three_gates",
+                "depth": 0.9000000953674316
+              },
+              {
+                "y": 3.8,
+                "originalMesh": "east_south_walls_and_three_gates",
+                "depth": 0.9000000953674316
+              }
+            ],
+            "originalApproachGround": 0
+          },
+          {
+            "u": 6.8,
+            "end": -1,
+            "originalFaces": [
+              {
+                "y": 1.05,
+                "originalMesh": "east_south_walls_and_three_gates",
+                "depth": 0.8999996185302734
+              },
+              {
+                "y": 2.45,
+                "originalMesh": "east_south_walls_and_three_gates",
+                "depth": 0.8999996185302734
+              },
+              {
+                "y": 3.8,
+                "originalMesh": "east_south_walls_and_three_gates",
+                "depth": 0.8999996185302734
+              }
+            ],
+            "originalApproachGround": 0.0820000022649765
+          },
+          {
+            "u": 6.8,
+            "end": 1,
+            "originalFaces": [
+              {
+                "y": 1.05,
+                "originalMesh": "east_south_walls_and_three_gates",
+                "depth": 0.9000000953674316
+              },
+              {
+                "y": 2.45,
+                "originalMesh": "east_south_walls_and_three_gates",
+                "depth": 0.9000000953674316
+              },
+              {
+                "y": 3.8,
+                "originalMesh": "east_south_walls_and_three_gates",
+                "depth": 0.9000000953674316
+              }
+            ],
+            "originalApproachGround": 0
+          },
+          {
+            "originalHeader": [
+              {
+                "u": -4.8,
+                "originalMesh": "east_south_walls_and_three_gates_2",
+                "originalTop": 6.994999885559082
+              },
+              {
+                "u": 0,
+                "originalMesh": "east_south_walls_and_three_gates_2",
+                "originalTop": 6.994999885559082
+              },
+              {
+                "u": 4.8,
+                "originalMesh": "east_south_walls_and_three_gates_2",
+                "originalTop": 6.994999885559082
+              }
+            ],
+            "minimumCapY": 6.994
+          }
+        ]
+      },
+      {
+        "gate": "West",
+        "finish": "split ashlar",
+        "preservedClearWidth": 12,
+        "originalFaces": [
+          {
+            "u": -6.8,
+            "end": -1,
+            "originalFaces": [
+              {
+                "y": 1.05,
+                "originalMesh": "ZIP_|_West_Gate_pier001",
+                "depth": 1.1500015258789062
+              },
+              {
+                "y": 2.45,
+                "originalMesh": "ZIP_|_West_Gate_pier001",
+                "depth": 1.1500015258789062
+              },
+              {
+                "y": 3.8,
+                "originalMesh": "ZIP_|_West_Gate_pier001",
+                "depth": 1.1500015258789062
+              }
+            ],
+            "originalApproachGround": 0.0560000017285347
+          },
+          {
+            "u": -6.8,
+            "end": 1,
+            "originalFaces": [
+              {
+                "y": 1.05,
+                "originalMesh": "ZIP_|_West_Gate_pier001",
+                "depth": 1.149993896484375
+              },
+              {
+                "y": 2.45,
+                "originalMesh": "ZIP_|_West_Gate_pier001",
+                "depth": 1.149993896484375
+              },
+              {
+                "y": 3.8,
+                "originalMesh": "ZIP_|_West_Gate_pier001",
+                "depth": 1.149993896484375
+              }
+            ],
+            "originalApproachGround": 0.0560000017285347
+          },
+          {
+            "u": 6.8,
+            "end": -1,
+            "originalFaces": [
+              {
+                "y": 1.05,
+                "originalMesh": "ZIP_|_West_Gate_pier",
+                "depth": 1.1500015258789062
+              },
+              {
+                "y": 2.45,
+                "originalMesh": "ZIP_|_West_Gate_pier",
+                "depth": 1.1500015258789062
+              },
+              {
+                "y": 3.8,
+                "originalMesh": "ZIP_|_West_Gate_pier",
+                "depth": 1.1500015258789062
+              }
+            ],
+            "originalApproachGround": 0.0560000017285347
+          },
+          {
+            "u": 6.8,
+            "end": 1,
+            "originalFaces": [
+              {
+                "y": 1.05,
+                "originalMesh": "ZIP_|_West_Gate_pier",
+                "depth": 1.149993896484375
+              },
+              {
+                "y": 2.45,
+                "originalMesh": "ZIP_|_West_Gate_pier",
+                "depth": 1.149993896484375
+              },
+              {
+                "y": 3.8,
+                "originalMesh": "ZIP_|_West_Gate_pier",
+                "depth": 1.149993896484375
+              }
+            ],
+            "originalApproachGround": 0.0560000017285347
+          },
+          {
+            "originalHeader": [
+              {
+                "u": -4.8,
+                "originalMesh": "ZIP_|_West_Gate_beam",
+                "originalTop": 6.15500020980835
+              },
+              {
+                "u": 0,
+                "originalMesh": "ZIP_|_West_Gate_beam",
+                "originalTop": 6.15500020980835
+              },
+              {
+                "u": 4.8,
+                "originalMesh": "ZIP_|_West_Gate_beam",
+                "originalTop": 6.15500020980835
+              }
+            ],
+            "minimumCapY": 6.155
+          }
+        ]
+      },
+      {
+        "gate": "Stable",
+        "finish": "cut stone",
+        "preservedClearWidth": 12,
+        "originalFaces": [
+          {
+            "u": -6.8,
+            "end": -1,
+            "originalFaces": [
+              {
+                "y": 1.05,
+                "originalMesh": "New_Stable_Gate_stone_pier001",
+                "depth": 1
+              },
+              {
+                "y": 2.45,
+                "originalMesh": "New_Stable_Gate_stone_pier001",
+                "depth": 1
+              },
+              {
+                "y": 3.8,
+                "originalMesh": "New_Stable_Gate_stone_pier001",
+                "depth": 1
+              }
+            ],
+            "originalApproachGround": 0.05000000074505795
+          },
+          {
+            "u": -6.8,
+            "end": 1,
+            "originalFaces": [
+              {
+                "y": 1.05,
+                "originalMesh": "New_Stable_Gate_stone_pier001",
+                "depth": 1
+              },
+              {
+                "y": 2.45,
+                "originalMesh": "New_Stable_Gate_stone_pier001",
+                "depth": 1
+              },
+              {
+                "y": 3.8,
+                "originalMesh": "New_Stable_Gate_stone_pier001",
+                "depth": 1
+              }
+            ],
+            "originalApproachGround": 0.05999999865889549
+          },
+          {
+            "u": 6.8,
+            "end": -1,
+            "originalFaces": [
+              {
+                "y": 1.05,
+                "originalMesh": "New_Stable_Gate_stone_pier",
+                "depth": 1
+              },
+              {
+                "y": 2.45,
+                "originalMesh": "New_Stable_Gate_stone_pier",
+                "depth": 1
+              },
+              {
+                "y": 3.8,
+                "originalMesh": "LOT_18_house_2",
+                "depth": 1.2319984436035156
+              }
+            ],
+            "originalApproachGround": 0.05000000074505795
+          },
+          {
+            "u": 6.8,
+            "end": 1,
+            "originalFaces": [
+              {
+                "y": 1.05,
+                "originalMesh": "New_Stable_Gate_stone_pier",
+                "depth": 1
+              },
+              {
+                "y": 2.45,
+                "originalMesh": "New_Stable_Gate_stone_pier",
+                "depth": 1
+              },
+              {
+                "y": 3.8,
+                "originalMesh": "New_Stable_Gate_stone_pier",
+                "depth": 1
+              }
+            ],
+            "originalApproachGround": 0.05999999865889549
+          }
+        ]
+      },
+      {
+        "gate": "Movers",
+        "finish": "shallow ashlar",
+        "preservedClearWidth": 12,
+        "originalFaces": [
+          {
+            "u": -6.8,
+            "end": -1,
+            "originalFaces": [
+              {
+                "y": 1.05,
+                "originalMesh": "Gate_pier003",
+                "depth": 1
+              },
+              {
+                "y": 2.45,
+                "originalMesh": "Gate_pier003",
+                "depth": 1
+              },
+              {
+                "y": 3.8,
+                "originalMesh": "Gate_pier003",
+                "depth": 1
+              }
+            ],
+            "originalApproachGround": 0.07000000029802311
+          },
+          {
+            "u": -6.8,
+            "end": 1,
+            "originalFaces": [
+              {
+                "y": 1.05,
+                "originalMesh": "Gate_pier003",
+                "depth": 1
+              },
+              {
+                "y": 2.45,
+                "originalMesh": "Gate_pier003",
+                "depth": 1
+              },
+              {
+                "y": 3.8,
+                "originalMesh": "Gate_pier003",
+                "depth": 1
+              }
+            ],
+            "originalApproachGround": 0.09000000357627869
+          },
+          {
+            "u": 6.8,
+            "end": -1,
+            "originalFaces": [
+              {
+                "y": 1.05,
+                "originalMesh": "LOT_12_house_4",
+                "depth": 1.279998779296875
+              },
+              {
+                "y": 2.45,
+                "originalMesh": "Gate_pier002",
+                "depth": 1
+              },
+              {
+                "y": 3.8,
+                "originalMesh": "Gate_pier002",
+                "depth": 1
+              }
+            ],
+            "originalApproachGround": 0.07000000029802311
+          },
+          {
+            "u": 6.8,
+            "end": 1,
+            "originalFaces": [
+              {
+                "y": 1.05,
+                "originalMesh": "Gate_pier002",
+                "depth": 1
+              },
+              {
+                "y": 2.45,
+                "originalMesh": "Gate_pier002",
+                "depth": 1
+              },
+              {
+                "y": 3.8,
+                "originalMesh": "Gate_pier002",
+                "depth": 1
+              }
+            ],
+            "originalApproachGround": 0.09000000357627869
+          },
+          {
+            "originalMoversTop": 6.399999812245369,
+            "originalMoversMesh": "Pier_crown003",
+            "capU": -6.77
+          },
+          {
+            "originalMoversTop": 6.399999812245369,
+            "originalMoversMesh": "Pier_crown002",
+            "capU": 6.77
+          }
+        ]
+      },
+      {
+        "gate": "Park",
+        "finish": "split ashlar",
+        "preservedClearWidth": 12,
+        "originalFaces": [
+          {
+            "u": -6.8,
+            "end": -1,
+            "originalFaces": [
+              {
+                "y": 1.05,
+                "originalMesh": "east_south_walls_and_three_gates",
+                "depth": 0.9000015258789062
+              },
+              {
+                "y": 2.45,
+                "originalMesh": "east_south_walls_and_three_gates",
+                "depth": 0.9000015258789062
+              },
+              {
+                "y": 3.8,
+                "originalMesh": "LOT_32_house_4",
+                "depth": 1.2299995422363281
+              }
+            ],
+            "originalApproachGround": 0.07000000029802311
+          },
+          {
+            "u": -6.8,
+            "end": 1,
+            "originalFaces": [
+              {
+                "y": 1.05,
+                "originalMesh": "east_south_walls_and_three_gates",
+                "depth": 0.9000015258789062
+              },
+              {
+                "y": 2.45,
+                "originalMesh": "east_south_walls_and_three_gates",
+                "depth": 0.9000015258789062
+              },
+              {
+                "y": 3.8,
+                "originalMesh": "east_south_walls_and_three_gates",
+                "depth": 0.9000015258789062
+              }
+            ],
+            "originalApproachGround": 0.030000001192092896
+          },
+          {
+            "u": 6.8,
+            "end": -1,
+            "originalFaces": [
+              {
+                "y": 1.05,
+                "originalMesh": "east_south_walls_and_three_gates",
+                "depth": 0.9000015258789062
+              },
+              {
+                "y": 2.45,
+                "originalMesh": "east_south_walls_and_three_gates",
+                "depth": 0.9000015258789062
+              },
+              {
+                "y": 3.8,
+                "originalMesh": "east_south_walls_and_three_gates",
+                "depth": 0.9000015258789062
+              }
+            ],
+            "originalApproachGround": 0.07000000029802311
+          },
+          {
+            "u": 6.8,
+            "end": 1,
+            "originalFaces": [
+              {
+                "y": 1.05,
+                "originalMesh": "east_south_walls_and_three_gates",
+                "depth": 0.9000015258789062
+              },
+              {
+                "y": 2.45,
+                "originalMesh": "east_south_walls_and_three_gates",
+                "depth": 0.9000015258789062
+              },
+              {
+                "y": 3.8,
+                "originalMesh": "east_south_walls_and_three_gates",
+                "depth": 0.9000015258789062
+              }
+            ],
+            "originalApproachGround": 0.030000001192092896
+          },
+          {
+            "originalHeader": [
+              {
+                "u": -4.8,
+                "originalMesh": "east_south_walls_and_three_gates_2",
+                "originalTop": 6.994999885559082
+              },
+              {
+                "u": 0,
+                "originalMesh": "east_south_walls_and_three_gates_2",
+                "originalTop": 6.994999885559082
+              },
+              {
+                "u": 4.8,
+                "originalMesh": "east_south_walls_and_three_gates_2",
+                "originalTop": 6.994999885559082
+              }
+            ],
+            "minimumCapY": 6.994
+          }
+        ]
+      },
+      {
+        "gate": "Range",
+        "finish": "cut stone",
+        "preservedClearWidth": 12,
+        "originalFaces": [
+          {
+            "u": -6.8,
+            "end": -1,
+            "originalFaces": [
+              {
+                "y": 1.05,
+                "originalMesh": "east_south_walls_and_three_gates",
+                "depth": 0.9000015258789062
+              },
+              {
+                "y": 2.45,
+                "originalMesh": "east_south_walls_and_three_gates",
+                "depth": 0.9000015258789062
+              },
+              {
+                "y": 3.8,
+                "originalMesh": "LOT_41_house_2",
+                "depth": 1.2319984436035156
+              }
+            ],
+            "originalApproachGround": 0.07000000029802333
+          },
+          {
+            "u": -6.8,
+            "end": 1,
+            "originalFaces": [
+              {
+                "y": 1.05,
+                "originalMesh": "east_south_walls_and_three_gates",
+                "depth": 0.9000015258789062
+              },
+              {
+                "y": 2.45,
+                "originalMesh": "east_south_walls_and_three_gates",
+                "depth": 0.9000015258789062
+              },
+              {
+                "y": 3.8,
+                "originalMesh": "east_south_walls_and_three_gates",
+                "depth": 0.9000015258789062
+              }
+            ],
+            "originalApproachGround": 0.04100000113248825
+          },
+          {
+            "u": 6.8,
+            "end": -1,
+            "originalFaces": [
+              {
+                "y": 1.05,
+                "originalMesh": "east_south_walls_and_three_gates",
+                "depth": 0.9000015258789062
+              },
+              {
+                "y": 2.45,
+                "originalMesh": "east_south_walls_and_three_gates",
+                "depth": 0.9000015258789062
+              },
+              {
+                "y": 3.8,
+                "originalMesh": "LOT_44_house_2",
+                "depth": 1.2319984436035156
+              }
+            ],
+            "originalApproachGround": 0.07000000029802333
+          },
+          {
+            "u": 6.8,
+            "end": 1,
+            "originalFaces": [
+              {
+                "y": 1.05,
+                "originalMesh": "east_south_walls_and_three_gates",
+                "depth": 0.9000015258789062
+              },
+              {
+                "y": 2.45,
+                "originalMesh": "east_south_walls_and_three_gates",
+                "depth": 0.9000015258789062
+              },
+              {
+                "y": 3.8,
+                "originalMesh": "east_south_walls_and_three_gates",
+                "depth": 0.9000015258789062
+              }
+            ],
+            "originalApproachGround": 0.04100000113248825
+          },
+          {
+            "originalHeader": [
+              {
+                "u": -4.8,
+                "originalMesh": "east_south_walls_and_three_gates_2",
+                "originalTop": 6.994999885559082
+              },
+              {
+                "u": 0,
+                "originalMesh": "east_south_walls_and_three_gates_2",
+                "originalTop": 6.994999885559082
+              },
+              {
+                "u": 4.8,
+                "originalMesh": "east_south_walls_and_three_gates_2",
+                "originalTop": 6.994999885559082
+              }
+            ],
+            "minimumCapY": 6.994
+          }
+        ]
+      }
+    ],
+    "addedMeshes": 2,
+    "addedTriangles": 9272,
+    "preservesOriginalColliders": true
+  },
+  "recoveryGitBase": "a009730760168d8cc5fa74b11b6d677d4dbddc64",
+  "priorLocalPreview": "w26"
+}

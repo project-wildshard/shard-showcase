@@ -1,0 +1,412 @@
+{
+  "cameraStages": [
+    "west-court-trees",
+    "west-district-plaster"
+  ],
+  "scope": "Regional low-contrast limewash and weather patterns on the authored facade body meshes. Existing lower finishes, sign, window, roof and route geometry preserved. This is a fixed eye-height Chrome comparison, not native gameplay.",
+  "layouts": {
+    "desktop": {
+      "civic-entry": {
+        "fractionChanged": 0.04276,
+        "drawDelta": 0,
+        "trianglesDelta": 0,
+        "imageSHA256": [
+          "a8d87b7ed4418462ed4017783e463f7d54e83b296f75bf40a0ae4dc10da3ff4c",
+          "b08d71e54be677151e43c8ff5fef724f8a91ffc757015e865d0ca11b1d154aa0"
+        ]
+      },
+      "north-court-tree": {
+        "fractionChanged": 0.14405,
+        "drawDelta": 0,
+        "trianglesDelta": 0,
+        "imageSHA256": [
+          "44b5059c9308833162e90e7deea84492916bc6e54adc326fa1c6460de651bf22",
+          "0f1f3f1abc90f4d87838e7d6c259e794b601be36210908a81c66667e5b20e8d0"
+        ]
+      },
+      "south-court-tree": {
+        "fractionChanged": 0.1255,
+        "drawDelta": 0,
+        "trianglesDelta": 0,
+        "imageSHA256": [
+          "5e1746aeb1b4f3dd3ace284a9400283172c8bd953db312464001c6c3226c94ff",
+          "cd3fd696e588754e9a5c09876fc83fc9152ada5b09e65f07af05fbc5336a0cf5"
+        ]
+      },
+      "stable-back-link": {
+        "fractionChanged": 0.04744,
+        "drawDelta": 0,
+        "trianglesDelta": 0,
+        "imageSHA256": [
+          "02feb3a830de80460e869dc089efef58c2a3c4eda26a4f780f5c88c4b8a5f91e",
+          "31396668957c0c04aa717bd12481650288bb8777583519ddfcfc83c1b6e95d70"
+        ]
+      },
+      "bay-01-east": {
+        "fractionChanged": 0.08497,
+        "drawDelta": 0,
+        "trianglesDelta": 0,
+        "imageSHA256": [
+          "822ab1b099139c564d79ac80e79d5f734ecfd0f2ebf2f079b74c6a89430c6035",
+          "5a2ee32c1807a4ffa741897c48e1a6b03df1b7a3606ad660b4b66364c8a8ccac"
+        ]
+      },
+      "bay-18-east": {
+        "fractionChanged": 0.22569,
+        "drawDelta": 0,
+        "trianglesDelta": 0,
+        "imageSHA256": [
+          "79bbf6ceaea0ac3fea096618767c1b9b80d11439119ec52c384434d30f48d9cd",
+          "d10bde934b7dc0a428fbcbb653db6b949ef393dfae8a198f06a90dd6b02bae27"
+        ]
+      },
+      "bay-34-east": {
+        "fractionChanged": 0.19685,
+        "drawDelta": 0,
+        "trianglesDelta": 0,
+        "imageSHA256": [
+          "d0c54efebf0b108f855770011d8e7fa01975df1f37ba860db0bfa16d8b73caed",
+          "0a03a442bb518ec560d83e44ab4bf51c6c7abfbf033a7ef9e55ff38499c47006"
+        ]
+      },
+      "east-threshold-arch": {
+        "fractionChanged": 0.0,
+        "drawDelta": 0,
+        "trianglesDelta": 0,
+        "imageSHA256": [
+          "3d03c4c37f8e832b783e40305f8f0ba49182caaf9b745f1c45c6ae2816324bcd",
+          "3d03c4c37f8e832b783e40305f8f0ba49182caaf9b745f1c45c6ae2816324bcd"
+        ]
+      }
+    },
+    "portrait": {
+      "civic-entry": {
+        "fractionChanged": 0.0,
+        "drawDelta": 0,
+        "trianglesDelta": 0,
+        "imageSHA256": [
+          "feb008e632903e999738ee3de1478f7beb1937de694f6ddeafee8ccbc3989fa6",
+          "feb008e632903e999738ee3de1478f7beb1937de694f6ddeafee8ccbc3989fa6"
+        ]
+      },
+      "north-court-tree": {
+        "fractionChanged": 0.09224,
+        "drawDelta": 0,
+        "trianglesDelta": 0,
+        "imageSHA256": [
+          "6d6172e43818a47fcc710070e0539011bbe3e14b427b6b541ebf925262c0c599",
+          "c65196c8076ecd4e964d68ecc1ff864a2a692204bed9a5b121a6c6224d2330cb"
+        ]
+      },
+      "south-court-tree": {
+        "fractionChanged": 0.13164,
+        "drawDelta": 0,
+        "trianglesDelta": 0,
+        "imageSHA256": [
+          "41b4c42f22f49b97c24760fb8d77fa93b94e7351c997de31caa91c5276b9adb5",
+          "311eb400eb3fcdaa8139d08c2553a811b9d3ba17f71a2fa903964ac31d2a81d8"
+        ]
+      },
+      "stable-back-link": {
+        "fractionChanged": 0.01107,
+        "drawDelta": 0,
+        "trianglesDelta": 0,
+        "imageSHA256": [
+          "fee63c8752590eab9e2297488a9205bf970dbb328237404427e630f4b659b075",
+          "359460ccf365c49cc0c02862ed908ef9c7cfb4a0e72590bc93222708501d233d"
+        ]
+      },
+      "bay-01-east": {
+        "fractionChanged": 0.0949,
+        "drawDelta": 0,
+        "trianglesDelta": 0,
+        "imageSHA256": [
+          "2103b3d697d04cedb46183fead6976794b3e30d81345bbf14c05ca213b640f43",
+          "ae3bffdf5c8c61886a8f6e47028eb0430d9247859d1756d85cc5658fbaca9622"
+        ]
+      },
+      "bay-18-east": {
+        "fractionChanged": 0.36457,
+        "drawDelta": 0,
+        "trianglesDelta": 0,
+        "imageSHA256": [
+          "d6ef6ca389c983283f9ea7f7d3bbce90eb315e7a117bc5722603dc6957627097",
+          "76a5cc220263f69913089da75830a9fd94a9cdc1fdacf67b1406d6ae85694d4f"
+        ]
+      },
+      "bay-34-east": {
+        "fractionChanged": 0.27564,
+        "drawDelta": 0,
+        "trianglesDelta": 0,
+        "imageSHA256": [
+          "2466fe6493f845426b15444ba92dd7f167b0353e148979423493cfbb99bdc4cf",
+          "862772f62fb1473b5b32a8ba290c2353fb9dc4c60522913118ed251772173a6c"
+        ]
+      },
+      "east-threshold-arch": {
+        "fractionChanged": 0.0,
+        "drawDelta": 0,
+        "trianglesDelta": 0,
+        "imageSHA256": [
+          "c36121e3271901e35cbbba033cc0a07e69dac916d2eb6747d233ace0e1055988",
+          "c36121e3271901e35cbbba033cc0a07e69dac916d2eb6747d233ace0e1055988"
+        ]
+      }
+    }
+  },
+  "plaster": {
+    "districts": {
+      "civic": 5,
+      "north": 17,
+      "south": 13,
+      "range": 5
+    },
+    "meshes": [
+      {
+        "id": 1,
+        "style": "civic",
+        "mesh": "LOT_01_shop",
+        "exactGeometry": true
+      },
+      {
+        "id": 2,
+        "style": "civic",
+        "mesh": "LOT_02_shop",
+        "exactGeometry": true
+      },
+      {
+        "id": 3,
+        "style": "civic",
+        "mesh": "LOT_03_tolet",
+        "exactGeometry": true
+      },
+      {
+        "id": 4,
+        "style": "civic",
+        "mesh": "LOT_04_tolet",
+        "exactGeometry": true
+      },
+      {
+        "id": 5,
+        "style": "civic",
+        "mesh": "LOT_05_tolet",
+        "exactGeometry": true
+      },
+      {
+        "id": 10,
+        "style": "north",
+        "mesh": "LOT_10_house",
+        "exactGeometry": true
+      },
+      {
+        "id": 11,
+        "style": "north",
+        "mesh": "LOT_11_house",
+        "exactGeometry": true
+      },
+      {
+        "id": 12,
+        "style": "north",
+        "mesh": "LOT_12_house",
+        "exactGeometry": true
+      },
+      {
+        "id": 13,
+        "style": "north",
+        "mesh": "LOT_13_house",
+        "exactGeometry": true
+      },
+      {
+        "id": 14,
+        "style": "north",
+        "mesh": "LOT_14_house",
+        "exactGeometry": true
+      },
+      {
+        "id": 15,
+        "style": "north",
+        "mesh": "LOT_15_house",
+        "exactGeometry": true
+      },
+      {
+        "id": 16,
+        "style": "north",
+        "mesh": "LOT_16_house",
+        "exactGeometry": true
+      },
+      {
+        "id": 17,
+        "style": "north",
+        "mesh": "LOT_17_house",
+        "exactGeometry": true
+      },
+      {
+        "id": 18,
+        "style": "north",
+        "mesh": "LOT_18_house",
+        "exactGeometry": true
+      },
+      {
+        "id": 19,
+        "style": "north",
+        "mesh": "LOT_19_house",
+        "exactGeometry": true
+      },
+      {
+        "id": 20,
+        "style": "north",
+        "mesh": "LOT_20_house",
+        "exactGeometry": true
+      },
+      {
+        "id": 21,
+        "style": "north",
+        "mesh": "LOT_21_house",
+        "exactGeometry": true
+      },
+      {
+        "id": 22,
+        "style": "north",
+        "mesh": "LOT_22_house",
+        "exactGeometry": true
+      },
+      {
+        "id": 23,
+        "style": "north",
+        "mesh": "LOT_23_house",
+        "exactGeometry": true
+      },
+      {
+        "id": 24,
+        "style": "north",
+        "mesh": "LOT_24_house",
+        "exactGeometry": true
+      },
+      {
+        "id": 25,
+        "style": "north",
+        "mesh": "LOT_25_house",
+        "exactGeometry": true
+      },
+      {
+        "id": 26,
+        "style": "north",
+        "mesh": "LOT_26_house",
+        "exactGeometry": true
+      },
+      {
+        "id": 27,
+        "style": "south",
+        "mesh": "LOT_27_house",
+        "exactGeometry": true
+      },
+      {
+        "id": 28,
+        "style": "south",
+        "mesh": "LOT_28_house",
+        "exactGeometry": true
+      },
+      {
+        "id": 29,
+        "style": "south",
+        "mesh": "LOT_29_house",
+        "exactGeometry": true
+      },
+      {
+        "id": 30,
+        "style": "south",
+        "mesh": "LOT_30_house",
+        "exactGeometry": true
+      },
+      {
+        "id": 31,
+        "style": "south",
+        "mesh": "LOT_31_house",
+        "exactGeometry": true
+      },
+      {
+        "id": 32,
+        "style": "south",
+        "mesh": "LOT_32_house",
+        "exactGeometry": true
+      },
+      {
+        "id": 33,
+        "style": "south",
+        "mesh": "LOT_33_house",
+        "exactGeometry": true
+      },
+      {
+        "id": 34,
+        "style": "range",
+        "mesh": "LOT_34_house",
+        "exactGeometry": true
+      },
+      {
+        "id": 35,
+        "style": "south",
+        "mesh": "LOT_35_house",
+        "exactGeometry": true
+      },
+      {
+        "id": 36,
+        "style": "south",
+        "mesh": "LOT_36_house",
+        "exactGeometry": true
+      },
+      {
+        "id": 37,
+        "style": "south",
+        "mesh": "LOT_37_house",
+        "exactGeometry": true
+      },
+      {
+        "id": 38,
+        "style": "range",
+        "mesh": "LOT_38_house",
+        "exactGeometry": true
+      },
+      {
+        "id": 39,
+        "style": "south",
+        "mesh": "LOT_39_house",
+        "exactGeometry": true
+      },
+      {
+        "id": 40,
+        "style": "south",
+        "mesh": "LOT_40_house",
+        "exactGeometry": true
+      },
+      {
+        "id": 41,
+        "style": "south",
+        "mesh": "LOT_41_house",
+        "exactGeometry": true
+      },
+      {
+        "id": 42,
+        "style": "range",
+        "mesh": "LOT_42_house",
+        "exactGeometry": true
+      },
+      {
+        "id": 43,
+        "style": "range",
+        "mesh": "LOT_43_house",
+        "exactGeometry": true
+      },
+      {
+        "id": 44,
+        "style": "range",
+        "mesh": "LOT_44_house",
+        "exactGeometry": true
+      }
+    ],
+    "collidersChanged": false,
+    "addedMeshes": 0,
+    "addedTriangles": 0
+  },
+  "recoveryGitBase": "a009730760168d8cc5fa74b11b6d677d4dbddc64",
+  "priorLocalPreview": "w33"
+}

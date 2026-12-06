@@ -257,3 +257,102 @@ West Town floor. No new raised floor or wall, and the only new
 geometry is a single batch of low planted shoulders. Matched
 views of six routes into the courts are recorded in
 `inner-courts-proof.json`; these checks do not test native gameplay.
+
+## Varied residential skyline
+
+Use `?batch=west-residential-roofs&street-sightlines` for the five
+residence roof profiles. Two differing clay forms sit above the
+original flat roof plates. All five have nine verified authored
+support points. Zip House and both gatehouse decks are excluded.
+Four street views and one exterior skyline partial demonstrate
+the silhouettes. An exterior look across the curtain wall is
+not a grade of Lot 10's hidden facade.
+
+## Corners from supported street seats
+
+Use `?batch=west-inner-courts&corner-sightlines` for the audited
+snapshot. Run `capture-lots.mjs URL OUTPUT desktop corner-sightlines`
+and again with portrait. The snapshot uses the courts stage so
+corner evidence has a fixed source, independent of the optional
+roof experiment. All 176 candidate corners are checked in the
+script; only photos with usable visibility contribute new grades.
+
+## Closed thresholds
+
+Use `?batch=west-closed-thresholds` for fitted jambs and timber at seven
+house doorways and three closed service shutters. Ten matched street
+views preserve registered lot bounds and all original collision.
+
+## Gate and blind-corner survey
+
+Run the 14 fixed shade-compatible gate, alley and plaza views at
+`?batch=west-residential-roofs`. The West sample contains the East gate
+opening, not the outdoor East scene. Phone-sized shots can crop jambs.
+
+## Civic shelters
+
+Use `?batch=west-plaza-shelters` for three open shaded shelters at civic
+plaza edges. The original floor, landmark, boards and central walking
+bands stay intact. Six paired Chrome poses per layout include two
+portrait control views in which canopies are outside the crop.
+
+## Dressed gate silhouettes
+
+Use `?batch=west-gate-jambs`. New outboard ashlar and weather caps
+keep the original source beam heights and signage. The Movers gap
+remains open, with only side markers. Matched fixed views disclose
+when the gate dressing falls behind a cropped portrait frame.
+
+## Remaining building faces audit
+
+Use `?batch=west-plaza-shelters&street-sightlines=ungraded` to reproduce
+the 138 candidate sweep with the exact checked-in manifest. Twenty-five
+of the 50 paired shots are usable additional grades and 25 stay on hold.
+
+## East outdoor visual join
+
+Add `&east-outside` to the current preview. This clips the existing W0a
+terrain to the part east of x=3, introduces a graded limestone-to-asphalt
+finish, and reuses tracked scenery and the West Town gate. It is not a
+native East combat scene or collision installation.
+
+## Recessed street-facing bays
+
+Use `?batch=west-recessed-bays&east-outside`. Nine selected blank
+elevations gain shallow cut-back closed shutters and relief on the
+original lot faces. These are not new entrances or collider changes.
+
+## Narrow-alley audit
+
+Use `?batch=west-gate-jambs&narrow-sightlines` and the `narrow-sightlines`
+camera list with capture-lots.mjs to repeat the original audit. Four
+usable new grades, fifteen paired holds, one missing suitable seat.
+Roof-only or impossibly tight angles do not qualify.
+
+## Service strips and backwalks
+
+Use `?batch=west-service-links` for six repaired surface routes, with
+original floor and geometry untouched. Six supported camera pairs in
+each layout; this does not make the narrower passages navigable.
+
+## Planted court pockets
+
+Use `?batch=west-court-trees` for the stable service pear, north lime,
+and south rowan. All three beds stay outside the measured visual floor
+bands. Photos illustrate shadows and composition, not device speed or
+changes to native gameplay.
+
+## Four regional wall finishes
+
+Use `?batch=west-district-plaster` for weathered limewash and subtle
+exposed substrate on 40 original facade bodies, keeping source
+geometry, doors, windows and roofs. Across both layouts, thirteen
+photographs changed and three are controls, with
+no additional geometry or draw calls in the preview.
+
+## Continuous staged route review
+
+Use `?batch=west-district-plaster&east-outside&route-review` for the
+three source-supported review paths. The receipt separates floor probes
+from visual horizontal ray checks and ignores instanced decoration.
+It does not run the player, game collision, or a native route test.

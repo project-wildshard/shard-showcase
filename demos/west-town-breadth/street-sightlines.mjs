@@ -6,7 +6,7 @@ const idOf=(node,base)=>{
  return null;
 };
 const distances=[16,13,10.5,8,6.6,5.1];
-export function streetSightlines({lots,base,floorY}){
+export function streetSightlines({lots,base,floorY,targets=null}){
  const shells=[],lotId=new Map();base.traverse(o=>{if(o.isMesh){shells.push(o);lotId.set(o,idOf(o,base));}});
  const cast=new T.Raycaster(),v=new T.Vector3(),origin=new T.Vector3();
  const targetHit=(from,to,id)=>{
@@ -16,7 +16,9 @@ export function streetSightlines({lots,base,floorY}){
  };
  const occupied=(x,z)=>lots.some(l=>x>l.x0-.46&&x<l.x1+.46&&z>l.z0-.46&&z<l.z1+.46);
  const shots={},summary=[];
- for(const id of select)for(const [face,[dx,dz]] of Object.entries(dir)){
+ const entries=targets??select.flatMap(lot=>Object.keys(dir).map(face=>({lot,face})));
+ for(const {lot:id,face} of entries){
+  const [dx,dz]=dir[face];
   const l=lots[id-1],fx=dx?(dx<0?l.x0:l.x1):(l.x0+l.x1)/2,fz=dz?(dz<0?l.z0:l.z1):(l.z0+l.z1)/2;
   const width=dx?l.z1-l.z0:l.x1-l.x0;
   let best=null, merit=-Infinity;

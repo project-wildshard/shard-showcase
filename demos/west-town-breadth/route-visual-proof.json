@@ -1,0 +1,83 @@
+{
+  "stage": "?batch=west-district-plaster&east-outside&route-review",
+  "scope": "Three sampled camera routes through six gates in the staged preview. Original ground hit, sampled horizontal intersections on visible non-instanced geometry, no native player, gameplay input, controller, armature, or physics. The rays do not establish collision geometry or passability on device.",
+  "routes": [
+    {
+      "id": "west-to-east",
+      "length": 161.0186073306639,
+      "gates": [
+        "West",
+        "East"
+      ],
+      "sourceGroundSamples": 675,
+      "visualClearanceRays": 2016,
+      "worstStep": 0.0820000022649765,
+      "issues": [],
+      "ignoresInstancedMeshes": true,
+      "pathSampler": "Ground rays every .72 m or closer, plus three height rays at each of three offsets. This is not an actor, physics, controller or collision simulation."
+    },
+    {
+      "id": "range-to-park",
+      "length": 133,
+      "gates": [
+        "Range",
+        "Park"
+      ],
+      "sourceGroundSamples": 558,
+      "visualClearanceRays": 1665,
+      "worstStep": 0.05800000019371521,
+      "issues": [],
+      "ignoresInstancedMeshes": true,
+      "pathSampler": "Ground rays every .72 m or closer, plus three height rays at each of three offsets. This is not an actor, physics, controller or collision simulation."
+    },
+    {
+      "id": "movers-to-stable",
+      "length": 122,
+      "gates": [
+        "Movers",
+        "Stable"
+      ],
+      "sourceGroundSamples": 513,
+      "visualClearanceRays": 1530,
+      "worstStep": 0.13000000640749948,
+      "issues": [],
+      "ignoresInstancedMeshes": true,
+      "pathSampler": "Ground rays every .72 m or closer, plus three height rays at each of three offsets. This is not an actor, physics, controller or collision simulation."
+    }
+  ],
+  "totalDistanceM": 416.019,
+  "floorProbes": 1746,
+  "visibleClearanceProbes": 5211,
+  "imageSHA256": {
+    "desktop": {
+      "walk-west-to-east-1": "1ee34ed3d1543eddec5d89e4d4b9114c9ed3a8c304364159595bd2cd1164f6ba",
+      "walk-west-to-east-2": "149084581887c665853496101eacb88f17fc9efdba6086f6b08612010b6b0b86",
+      "walk-west-to-east-3": "3edb28cd96da414378533c31d936aac49e74a33fc38f43a95ca4e0be65042424",
+      "walk-west-to-east-4": "1be490804c2ba9738715c1ca641a4199d7d0018311ad85f328842acc4753e44e",
+      "walk-range-to-park-1": "af927dd14961de7c1bc1a84e24fcbd606f4a3dd516733ba4196e532c002ab662",
+      "walk-range-to-park-2": "1856d162042f05210b4bb3ec7325b30b729c9f113a77ef742e9e3bbbbd9c48e1",
+      "walk-range-to-park-3": "906cfae3e545ae9dff0561f41599d5ef140956c952caa9de8926be6e111e46c5",
+      "walk-range-to-park-4": "7646b5d03279530828e92d7ae07e265386d4e452a603df6158de5f96c9a7d25b",
+      "walk-movers-to-stable-1": "45616ef63cca751cac428f1b18dd61b70bc00013355e57229ec17f5f022f7d36",
+      "walk-movers-to-stable-2": "1952cef1a5adcc1cd0ea860a661f4b679dad6380d2530bfa0ae14fc8ec7bc90b",
+      "walk-movers-to-stable-3": "cbe233467c3ad3043bd0cf8a906e5ae4217881e42c92b058ee2f12bf774caa8b",
+      "walk-movers-to-stable-4": "effa6b98151b13e142aa326a4a5426d9e72d68525f366f049e997ddc5df6e4b0"
+    },
+    "portrait": {
+      "walk-west-to-east-1": "4249d857a4d53b67cde6df67dc3cbb67e09573ba19120265e1667a042551cc8f",
+      "walk-west-to-east-2": "3c58ad32b2a36c24938eb996d3d831f4804f906ed69b5530239f626a1b9f2ee9",
+      "walk-west-to-east-3": "97025f020ee378b86d657f8f622da3bcd906c2746de33f3110a37558769145a6",
+      "walk-west-to-east-4": "1ea1a85abfa78b0b1c20a456359a16b1dc54029dc30cc06c7ecdd8d2d1bce286",
+      "walk-range-to-park-1": "a07b5ae922020bbb3987db52b03bb4b0dd59d9d557739ffe781f3ebe46f4d63d",
+      "walk-range-to-park-2": "549f1455730f5d438022ef767fc2428a8437bce1024df6beb1020911347a6082",
+      "walk-range-to-park-3": "8dd2bc9ed2853d5e4ddbccb83e0ce319a3256dc18a782d8b35572634f70f25cd",
+      "walk-range-to-park-4": "09c693614bb013d160ef4e5b1be2e2bfa76d692c7c65cdda96fe14fa82cb1eec",
+      "walk-movers-to-stable-1": "6cb6df73aae6df53505e45ce142995093c43d13abde54844442a96e7f0ba0ea9",
+      "walk-movers-to-stable-2": "fac11cb7f5ce961de8c1f32317753b1003662e339c8a19928feaa3172ef9554c",
+      "walk-movers-to-stable-3": "9d4bc803b02233a46558b020fc0f54eb41fa70da5aec0f02161f32fd755e5b22",
+      "walk-movers-to-stable-4": "15b0df826f0a21c29bc72dbfd5bff942aa9c37c86961a70a9a4e51154a77c7e0"
+    }
+  },
+  "recoveryGitBase": "a009730760168d8cc5fa74b11b6d677d4dbddc64",
+  "priorLocalPreview": "w34"
+}

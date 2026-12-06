@@ -1,0 +1,249 @@
+{
+  "cameraStage": "west-closed-thresholds to west-plaza-shelters",
+  "scope": "Three open canopy shelters with seats at the outer north, south, and east portions of the plaza. No geometry replacing the 40 m square, original civic fixtures, walking bands, or interaction markers. Local support tests, not actual native navigation or device performance.",
+  "layouts": {
+    "desktop": {
+      "plaza-north-shelters": {
+        "sha256": [
+          "82b91f685b0e48e05d8dae0ac9da3a90291c0d19c70fc9145d7a92e9f049c8b2",
+          "8e1e84291c8bd82c1bf250a2e190a5201bc1896b88611fb4ddba6ed695609432"
+        ],
+        "fractionChanged": 0.053407,
+        "drawDelta": 6,
+        "triangleDelta": 7920
+      },
+      "plaza-south-shelters": {
+        "sha256": [
+          "17e46a5f8d6a06eb1c476f59d262f646a86f8aaf6f2e602943715a998bb2508f",
+          "d5db48bf66098aad7a042f196323e20e4faceddc682b0b155a1fa4219c0cf9a7"
+        ],
+        "fractionChanged": 0.086915,
+        "drawDelta": 6,
+        "triangleDelta": 7920
+      },
+      "plaza-east-shelter": {
+        "sha256": [
+          "bf7740f3c780e4b801fb81c22dfeea4bdc38583e2fecae9aa05ecc8f1260933b",
+          "5e33c83b51b6be7eef653b8ae8d585eea26d7e4a00efd3946e7f16bbc765bbc1"
+        ],
+        "fractionChanged": 0.059382,
+        "drawDelta": 6,
+        "triangleDelta": 7920
+      },
+      "civic-entry": {
+        "sha256": [
+          "01a212f937261d050df75baa0ea95a1729eb0f1a03b542934ed4830b23697f99",
+          "e0510cc03ff43b90af05cff2469aa4c763a3fd58bd60533a93513fb02f3b2045"
+        ],
+        "fractionChanged": 0.037985,
+        "drawDelta": 6,
+        "triangleDelta": 7920
+      },
+      "civic-vendors": {
+        "sha256": [
+          "99c9e17615ac9c3d4566546aa567c89b632ff5c309a9f98e083067767a72a434",
+          "0dc919e049dbfb5561a97307d2ba9a0aef0f112812b9bc1c5d9862a550a97e23"
+        ],
+        "fractionChanged": 0.095913,
+        "drawDelta": 6,
+        "triangleDelta": 7920
+      },
+      "plaza-center-ground": {
+        "sha256": [
+          "6a87e4eb79468e3bd3fe4aa9ed20727084766cbd014abf43bc41854e8f42440f",
+          "502da0e78b0ccf144a121c07826c9a62c9682f907057cfddffd9c13f715c198b"
+        ],
+        "fractionChanged": 0.014908,
+        "drawDelta": 6,
+        "triangleDelta": 7920
+      }
+    },
+    "portrait": {
+      "plaza-north-shelters": {
+        "sha256": [
+          "4ed7dfb9d134d6be1986b33506269d871c04fd12a8cfa57e710323bfc84fc420",
+          "8d19f5a6e0d537b18fce6aabf3d4d1f7ad9180bb5f0028bdeedd3c81aab3af66"
+        ],
+        "fractionChanged": 0.135263,
+        "drawDelta": 6,
+        "triangleDelta": 7920
+      },
+      "plaza-south-shelters": {
+        "sha256": [
+          "3d58689f35ab0d1ee54029e165bcceda5156464f7af4e4a4d3c0a208622ed1c1",
+          "e10ca71342136984ae1f2f22432f91c3de652c4073a21472d2fb5dd0c2449b85"
+        ],
+        "fractionChanged": 0.152679,
+        "drawDelta": 6,
+        "triangleDelta": 7920
+      },
+      "plaza-east-shelter": {
+        "sha256": [
+          "2958e812ebfe45725bcc33c1698bdbd0444988742cf3c79be4287b04ae09d809",
+          "18967bc123ddf86d1d6c9928876b2e5b169612a1c5197710f72238420f20626d"
+        ],
+        "fractionChanged": 0.153367,
+        "drawDelta": 6,
+        "triangleDelta": 7920
+      },
+      "civic-entry": {
+        "sha256": [
+          "4075f8295c2882f17f25da9a4abab55c764bd635251122e728c07f00ae85ef7a",
+          "4075f8295c2882f17f25da9a4abab55c764bd635251122e728c07f00ae85ef7a"
+        ],
+        "fractionChanged": 0.0,
+        "drawDelta": 6,
+        "triangleDelta": 7920
+      },
+      "civic-vendors": {
+        "sha256": [
+          "b5d29a1ff4077726ad9e002f3d37032dfcdc0bafbe7cd7a9d2c35945e5b90eaf",
+          "97801e35d80e745e15749d273618400f00cae9386e4defc270d5b37f90d97606"
+        ],
+        "fractionChanged": 0.070928,
+        "drawDelta": 6,
+        "triangleDelta": 7920
+      },
+      "plaza-center-ground": {
+        "sha256": [
+          "b5262c78e105b29407f212844b2b45fff8dc41fc788392ad8651b92101cbe806",
+          "b5262c78e105b29407f212844b2b45fff8dc41fc788392ad8651b92101cbe806"
+        ],
+        "fractionChanged": 0.0,
+        "drawDelta": 6,
+        "triangleDelta": 7920
+      }
+    }
+  },
+  "shelterPlan": {
+    "shelters": [
+      {
+        "id": "north civic shelter",
+        "centre": [
+          -42.5,
+          -12.87
+        ],
+        "footprint": [
+          -45.45,
+          -39.55,
+          -14.549999999999999,
+          -11.19
+        ],
+        "originalPostGround": [
+          [
+            -45.01,
+            0.09000000357627869,
+            -14.16
+          ],
+          [
+            -45.01,
+            0.09000000357627869,
+            -11.579999999999998
+          ],
+          [
+            -39.99,
+            0.09000000357627869,
+            -14.16
+          ],
+          [
+            -39.99,
+            0.09000000357627869,
+            -11.579999999999998
+          ]
+        ],
+        "centreGroundProbes": 63,
+        "originalGroundY": [
+          0.09000000357627858,
+          0.0900000035762788
+        ]
+      },
+      {
+        "id": "south civic shelter",
+        "centre": [
+          -39.1,
+          12.28
+        ],
+        "footprint": [
+          -42.425000000000004,
+          -35.775,
+          10.54,
+          14.02
+        ],
+        "originalPostGround": [
+          [
+            -41.985,
+            0.0989999994635582,
+            10.93
+          ],
+          [
+            -41.985,
+            0.0989999994635582,
+            13.629999999999999
+          ],
+          [
+            -36.215,
+            0.09000000357627869,
+            10.93
+          ],
+          [
+            -36.215,
+            0.09000000357627858,
+            13.629999999999999
+          ]
+        ],
+        "centreGroundProbes": 63,
+        "originalGroundY": [
+          0.09000000357627858,
+          0.0900000035762788
+        ]
+      },
+      {
+        "id": "east waiting shelter",
+        "centre": [
+          -20.03,
+          12.67
+        ],
+        "footprint": [
+          -21.575000000000003,
+          -18.485,
+          10.215,
+          15.125
+        ],
+        "originalPostGround": [
+          [
+            -21.185000000000002,
+            0.09000000357627869,
+            14.685
+          ],
+          [
+            -18.875,
+            0.09000000357627869,
+            14.685
+          ],
+          [
+            -21.185000000000002,
+            0.09000000357627858,
+            10.655
+          ],
+          [
+            -18.875,
+            0.09000000357627858,
+            10.655
+          ]
+        ],
+        "centreGroundProbes": 63,
+        "originalGroundY": [
+          0.09000000357627858,
+          0.0900000035762788
+        ]
+      }
+    ],
+    "originalGroundChecks": 201,
+    "addedMeshes": 3,
+    "addedTriangles": 3960,
+    "centralPathsUnchanged": true,
+    "collidersChanged": false
+  },
+  "recoveryGitBase": "a009730760168d8cc5fa74b11b6d677d4dbddc64",
+  "priorLocalPreview": "w25"
+}

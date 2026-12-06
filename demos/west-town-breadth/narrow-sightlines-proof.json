@@ -1,0 +1,925 @@
+{
+  "cameraStage": "west-gate-jambs, newer bay and links intentionally disabled",
+  "scope": "20 directional street-side candidates across 5 lots that had no earlier usable grades. Searches short offsets and oblique along-alley seats, both lower and upper first-hit tags and multiple supported nearby eye seats. Does not establish access in native gameplay. 19 image pairs; four grades; 15 overly tight or oblique held; one without a plausible seat. Lot 31 still has no complete usable face grade.",
+  "grades": {
+    "narrow-10-south": 3.5,
+    "narrow-16-south": 3.5,
+    "narrow-17-east": 3.0,
+    "narrow-29-north": 3.5
+  },
+  "candidatePoses": [
+    {
+      "id": 10,
+      "side": "north",
+      "key": "narrow-10-north",
+      "pose": {
+        "eye": [
+          -110.5,
+          1.712000000104308,
+          -59.440000000000005
+        ],
+        "aim": [
+          -123.04,
+          2.65,
+          -58.545
+        ],
+        "f": 68,
+        "support": 0.012000000104308128,
+        "normalReach": 0.84,
+        "alongOffset": 12,
+        "matchedLower": [
+          -0.37,
+          -0.25,
+          -0.125,
+          0,
+          0.125,
+          0.25,
+          0.37
+        ],
+        "matchedUpper": [
+          -0.37,
+          -0.25,
+          -0.125,
+          0,
+          0.125,
+          0.25
+        ],
+        "localSupportedSeatOffsets": [
+          -0.3,
+          -0.12,
+          0,
+          0.12,
+          0.3
+        ]
+      }
+    },
+    {
+      "id": 10,
+      "side": "east",
+      "key": "narrow-10-east",
+      "pose": {
+        "eye": [
+          -117.56,
+          1.712000000104308,
+          -46.35
+        ],
+        "aim": [
+          -118.45500000000001,
+          2.65,
+          -53.75
+        ],
+        "f": 68,
+        "support": 0.012000000104308128,
+        "normalReach": 0.84,
+        "alongOffset": 7.4,
+        "matchedLower": [
+          -0.37,
+          -0.25,
+          -0.125,
+          0,
+          0.125,
+          0.25,
+          0.37
+        ],
+        "matchedUpper": [
+          -0.37,
+          -0.25,
+          -0.125,
+          0,
+          0.125,
+          0.25,
+          0.37
+        ],
+        "localSupportedSeatOffsets": [
+          -0.3,
+          -0.12,
+          0,
+          0.12,
+          0.3
+        ]
+      }
+    },
+    {
+      "id": 10,
+      "side": "south",
+      "key": "narrow-10-south",
+      "pose": {
+        "eye": [
+          -115.1,
+          1.712000000104308,
+          -45.75
+        ],
+        "aim": [
+          -122.5,
+          2.65,
+          -48.955
+        ],
+        "f": 68,
+        "support": 0.012000000104308128,
+        "normalReach": 3.15,
+        "alongOffset": -7.4,
+        "matchedLower": [
+          -0.37,
+          -0.25,
+          -0.125,
+          0,
+          0.125,
+          0.25,
+          0.37
+        ],
+        "matchedUpper": [
+          -0.37,
+          -0.25,
+          -0.125,
+          0,
+          0.125,
+          0.25,
+          0.37
+        ],
+        "localSupportedSeatOffsets": [
+          -0.3,
+          -0.12,
+          0,
+          0.12,
+          0.3
+        ]
+      }
+    },
+    {
+      "id": 10,
+      "side": "west",
+      "key": "narrow-10-west",
+      "pose": {
+        "eye": [
+          -127.25999999999999,
+          1.712000000104308,
+          -37.75
+        ],
+        "aim": [
+          -126.54499999999999,
+          2.65,
+          -53.75
+        ],
+        "f": 68,
+        "support": 0.012000000104308128,
+        "normalReach": 0.66,
+        "alongOffset": -16,
+        "matchedLower": [
+          -0.37,
+          -0.25,
+          -0.125,
+          0,
+          0.125,
+          0.25,
+          0.37
+        ],
+        "matchedUpper": [
+          -0.37,
+          -0.25,
+          -0.125,
+          0,
+          0.125,
+          0.25,
+          0.37
+        ],
+        "localSupportedSeatOffsets": [
+          -0.3,
+          -0.12,
+          0,
+          0.12,
+          0.3
+        ]
+      }
+    },
+    {
+      "id": 16,
+      "side": "north",
+      "key": "narrow-16-north",
+      "pose": {
+        "eye": [
+          -58,
+          1.7120000001043079,
+          -59.440000000000005
+        ],
+        "aim": [
+          -75.47,
+          2.65,
+          -58.545
+        ],
+        "f": 68,
+        "support": 0.012000000104308017,
+        "normalReach": 0.84,
+        "alongOffset": 16,
+        "matchedLower": [
+          -0.37,
+          -0.25,
+          -0.125,
+          0,
+          0.125,
+          0.25,
+          0.37
+        ],
+        "matchedUpper": [
+          -0.37,
+          -0.25,
+          -0.125,
+          0,
+          0.125
+        ],
+        "localSupportedSeatOffsets": [
+          -0.3,
+          -0.12,
+          0,
+          0.12,
+          0.3
+        ]
+      }
+    },
+    {
+      "id": 16,
+      "side": "east",
+      "key": "narrow-16-east",
+      "pose": {
+        "eye": [
+          -67.74000000000001,
+          1.712000000104308,
+          -58.95
+        ],
+        "aim": [
+          -68.45500000000001,
+          2.65,
+          -53.25
+        ],
+        "f": 74,
+        "support": 0.012000000104308128,
+        "normalReach": 0.66,
+        "alongOffset": -5.7,
+        "matchedLower": [
+          -0.37,
+          -0.25,
+          -0.125,
+          0,
+          0.125,
+          0.25,
+          0.37
+        ],
+        "matchedUpper": [
+          -0.37,
+          -0.25,
+          -0.125,
+          0,
+          0.125,
+          0.25,
+          0.37
+        ],
+        "localSupportedSeatOffsets": [
+          -0.3,
+          -0.12,
+          0
+        ]
+      }
+    },
+    {
+      "id": 16,
+      "side": "south",
+      "key": "narrow-16-south",
+      "pose": {
+        "eye": [
+          -90,
+          1.712000000104308,
+          -46.86
+        ],
+        "aim": [
+          -73.28,
+          2.65,
+          -47.955
+        ],
+        "f": 68,
+        "support": 0.012000000104308128,
+        "normalReach": 1.04,
+        "alongOffset": 16,
+        "matchedLower": [
+          -0.37,
+          -0.25,
+          -0.125,
+          0,
+          0.125,
+          0.25,
+          0.37
+        ],
+        "matchedUpper": [
+          -0.37,
+          -0.25,
+          -0.125,
+          0,
+          0.125,
+          0.25
+        ],
+        "localSupportedSeatOffsets": [
+          -0.3,
+          -0.12,
+          0,
+          0.12,
+          0.3
+        ]
+      }
+    },
+    {
+      "id": 16,
+      "side": "west",
+      "key": "narrow-16-west",
+      "pose": {
+        "eye": [
+          -80.44,
+          1.712000000104308,
+          -45.85
+        ],
+        "aim": [
+          -79.54499999999999,
+          2.65,
+          -53.25
+        ],
+        "f": 68,
+        "support": 0.012000000104308128,
+        "normalReach": 0.84,
+        "alongOffset": -7.4,
+        "matchedLower": [
+          -0.37,
+          -0.25,
+          -0.125,
+          0,
+          0.125,
+          0.25,
+          0.37
+        ],
+        "matchedUpper": [
+          -0.37,
+          -0.25,
+          -0.125,
+          0,
+          0.125,
+          0.25,
+          0.37
+        ],
+        "localSupportedSeatOffsets": [
+          -0.3,
+          -0.12,
+          0,
+          0.12,
+          0.3
+        ]
+      }
+    },
+    {
+      "id": 17,
+      "side": "north",
+      "key": "narrow-17-north",
+      "pose": {
+        "eye": [
+          -46,
+          1.712000000104308,
+          -59.440000000000005
+        ],
+        "aim": [
+          -62,
+          2.65,
+          -58.545
+        ],
+        "f": 68,
+        "support": 0.012000000104308128,
+        "normalReach": 0.84,
+        "alongOffset": 16,
+        "matchedLower": [
+          -0.37,
+          -0.25,
+          -0.125,
+          0,
+          0.125,
+          0.25,
+          0.37
+        ],
+        "matchedUpper": [
+          -0.37,
+          -0.25,
+          -0.125,
+          0,
+          0.125,
+          0.25,
+          0.37
+        ],
+        "localSupportedSeatOffsets": [
+          -0.3,
+          -0.12,
+          0,
+          0.12,
+          0.3
+        ]
+      }
+    },
+    {
+      "id": 17,
+      "side": "east",
+      "key": "narrow-17-east",
+      "pose": {
+        "eye": [
+          -51.35,
+          1.712000000104308,
+          -47.55
+        ],
+        "aim": [
+          -56.455,
+          2.65,
+          -53.25
+        ],
+        "f": 68,
+        "support": 0.012000000104308128,
+        "normalReach": 5.05,
+        "alongOffset": 5.7,
+        "matchedLower": [
+          -0.37,
+          -0.25,
+          -0.125,
+          0,
+          0.125,
+          0.25,
+          0.37
+        ],
+        "matchedUpper": [
+          -0.37,
+          -0.25,
+          -0.125,
+          0,
+          0.125,
+          0.25,
+          0.37
+        ],
+        "localSupportedSeatOffsets": [
+          -0.3,
+          -0.12,
+          0
+        ]
+      }
+    },
+    {
+      "id": 17,
+      "side": "south",
+      "key": "narrow-17-south",
+      "pose": null
+    },
+    {
+      "id": 17,
+      "side": "west",
+      "key": "narrow-17-west",
+      "pose": {
+        "eye": [
+          -68.25999999999999,
+          1.712000000104308,
+          -58.95
+        ],
+        "aim": [
+          -67.54499999999999,
+          2.65,
+          -53.25
+        ],
+        "f": 74,
+        "support": 0.012000000104308128,
+        "normalReach": 0.66,
+        "alongOffset": 5.7,
+        "matchedLower": [
+          -0.37,
+          -0.25,
+          -0.125,
+          0,
+          0.125,
+          0.25,
+          0.37
+        ],
+        "matchedUpper": [
+          -0.37,
+          -0.25,
+          -0.125,
+          0,
+          0.125,
+          0.25,
+          0.37
+        ],
+        "localSupportedSeatOffsets": [
+          0,
+          0.12,
+          0.3
+        ]
+      }
+    },
+    {
+      "id": 29,
+      "side": "north",
+      "key": "narrow-29-north",
+      "pose": {
+        "eye": [
+          -104.5,
+          1.7719999969005584,
+          32.3
+        ],
+        "aim": [
+          -120.5,
+          2.52,
+          36.455
+        ],
+        "f": 68,
+        "support": 0.07199999690055847,
+        "normalReach": 4.1,
+        "alongOffset": 16,
+        "matchedLower": [
+          -0.37,
+          -0.25,
+          -0.125,
+          0,
+          0.125,
+          0.25,
+          0.37
+        ],
+        "matchedUpper": [
+          -0.37,
+          -0.25,
+          -0.125,
+          0,
+          0.125,
+          0.25,
+          0.37
+        ],
+        "localSupportedSeatOffsets": [
+          -0.3,
+          -0.12,
+          0,
+          0.12,
+          0.3
+        ]
+      }
+    },
+    {
+      "id": 29,
+      "side": "east",
+      "key": "narrow-29-east",
+      "pose": {
+        "eye": [
+          -113.36,
+          1.7719999969005584,
+          33.85
+        ],
+        "aim": [
+          -114.45500000000001,
+          2.52,
+          41.25
+        ],
+        "f": 68,
+        "support": 0.07199999690055847,
+        "normalReach": 1.04,
+        "alongOffset": -7.4,
+        "matchedLower": [
+          -0.37,
+          -0.25,
+          -0.125,
+          0,
+          0.125,
+          0.25,
+          0.37
+        ],
+        "matchedUpper": [
+          -0.37,
+          -0.25,
+          -0.125,
+          0,
+          0.125,
+          0.25,
+          0.37
+        ],
+        "localSupportedSeatOffsets": [
+          -0.3,
+          -0.12,
+          0,
+          0.12,
+          0.3
+        ]
+      }
+    },
+    {
+      "id": 29,
+      "side": "south",
+      "key": "narrow-29-south",
+      "pose": {
+        "eye": [
+          -114.8,
+          1.712000000104308,
+          47.14
+        ],
+        "aim": [
+          -120.5,
+          2.52,
+          46.045
+        ],
+        "f": 74,
+        "support": 0.012000000104308128,
+        "normalReach": 1.04,
+        "alongOffset": -5.7,
+        "matchedLower": [
+          -0.37,
+          -0.25,
+          -0.125,
+          0,
+          0.125,
+          0.25,
+          0.37
+        ],
+        "matchedUpper": [
+          -0.37,
+          -0.25,
+          -0.125,
+          0,
+          0.125,
+          0.25,
+          0.37
+        ],
+        "localSupportedSeatOffsets": [
+          -0.3,
+          -0.12,
+          0,
+          0.12,
+          0.3
+        ]
+      }
+    },
+    {
+      "id": 29,
+      "side": "west",
+      "key": "narrow-29-west",
+      "pose": {
+        "eye": [
+          -127.25999999999999,
+          1.712000000104308,
+          57.25
+        ],
+        "aim": [
+          -126.54499999999999,
+          2.52,
+          41.25
+        ],
+        "f": 68,
+        "support": 0.012000000104308128,
+        "normalReach": 0.66,
+        "alongOffset": -16,
+        "matchedLower": [
+          -0.37,
+          -0.25,
+          -0.125,
+          0,
+          0.125,
+          0.25,
+          0.37
+        ],
+        "matchedUpper": [
+          -0.37,
+          -0.25,
+          -0.125,
+          0,
+          0.125,
+          0.25,
+          0.37
+        ],
+        "localSupportedSeatOffsets": [
+          -0.3,
+          -0.12,
+          0,
+          0.12,
+          0.3
+        ]
+      }
+    },
+    {
+      "id": 31,
+      "side": "north",
+      "key": "narrow-31-north",
+      "pose": {
+        "eye": [
+          -126.9,
+          1.7120000001043083,
+          46.86
+        ],
+        "aim": [
+          -119.5,
+          2.65,
+          47.955
+        ],
+        "f": 68,
+        "support": 0.01200000010430824,
+        "normalReach": 1.04,
+        "alongOffset": -7.4,
+        "matchedLower": [
+          -0.37,
+          -0.25,
+          -0.125,
+          0,
+          0.125,
+          0.25,
+          0.37
+        ],
+        "matchedUpper": [
+          -0.37,
+          -0.25,
+          -0.125,
+          0,
+          0.125,
+          0.25,
+          0.37
+        ],
+        "localSupportedSeatOffsets": [
+          -0.3,
+          -0.12,
+          0,
+          0.12,
+          0.3
+        ]
+      }
+    },
+    {
+      "id": 31,
+      "side": "east",
+      "key": "narrow-31-east",
+      "pose": {
+        "eye": [
+          -111.36,
+          1.712000000104308,
+          47.55
+        ],
+        "aim": [
+          -112.45500000000001,
+          2.65,
+          53.25
+        ],
+        "f": 74,
+        "support": 0.012000000104308128,
+        "normalReach": 1.04,
+        "alongOffset": -5.7,
+        "matchedLower": [
+          -0.37,
+          -0.25,
+          -0.125,
+          0,
+          0.125,
+          0.25,
+          0.37
+        ],
+        "matchedUpper": [
+          -0.37,
+          -0.25,
+          -0.125,
+          0,
+          0.125,
+          0.25,
+          0.37
+        ],
+        "localSupportedSeatOffsets": [
+          0,
+          0.12,
+          0.3
+        ]
+      }
+    },
+    {
+      "id": 31,
+      "side": "south",
+      "key": "narrow-31-south",
+      "pose": {
+        "eye": [
+          -107.5,
+          1.7120000001043083,
+          59.26
+        ],
+        "aim": [
+          -120.4,
+          2.65,
+          58.545
+        ],
+        "f": 68,
+        "support": 0.01200000010430824,
+        "normalReach": 0.66,
+        "alongOffset": -12,
+        "matchedLower": [
+          -0.37,
+          -0.25,
+          -0.125,
+          0,
+          0.125,
+          0.25,
+          0.37
+        ],
+        "matchedUpper": [
+          -0.25,
+          -0.125,
+          0,
+          0.125,
+          0.25,
+          0.37
+        ],
+        "localSupportedSeatOffsets": [
+          -0.3,
+          -0.12,
+          0,
+          0.12,
+          0.3
+        ]
+      }
+    },
+    {
+      "id": 31,
+      "side": "west",
+      "key": "narrow-31-west",
+      "pose": {
+        "eye": [
+          -127.25999999999999,
+          1.712000000104308,
+          37.25
+        ],
+        "aim": [
+          -126.54499999999999,
+          2.65,
+          53.25
+        ],
+        "f": 68,
+        "support": 0.012000000104308128,
+        "normalReach": 0.66,
+        "alongOffset": 16,
+        "matchedLower": [
+          -0.37,
+          -0.25,
+          -0.125,
+          0,
+          0.125,
+          0.25,
+          0.37
+        ],
+        "matchedUpper": [
+          -0.37,
+          -0.25,
+          -0.125,
+          0,
+          0.125,
+          0.25,
+          0.37
+        ],
+        "localSupportedSeatOffsets": [
+          -0.3,
+          -0.12,
+          0,
+          0.12,
+          0.3
+        ]
+      }
+    }
+  ],
+  "layoutImageHash": {
+    "desktop": {
+      "narrow-10-north": "c0062c88210ce80aef1bab61ab816f35f230e6ba07364b0cd5463dc9dde7d76d",
+      "narrow-10-east": "ddeed52176e495b90fbe9dd5e5cae542f63f852ba80677c982c5553105381c72",
+      "narrow-10-south": "3eb9f700fca0e739d16761375f3c6709b7e9c68a14a2a53c27a8ff1c90329684",
+      "narrow-10-west": "8a5a5826a6cc483332e50405b0e5896acfd92add33a5eeb658a5251b9666f6e8",
+      "narrow-16-north": "462c8da6a9244494cc6bb21c89e08b8cc36f1e3012001d476fd3277ae3be8db6",
+      "narrow-16-east": "c920d9fbbc2dee9e55f38bdc92619abd7038f99bb17c94b0e949dd8d59adc6a1",
+      "narrow-16-south": "749396190d2d83e032a74870a166cfbde1ca612a03fd4502d3b5fa5bd692072a",
+      "narrow-16-west": "7dc62c661bf13c54fd2b3d1924d02c879cbe6bc02e4c0d7283942a39548b4315",
+      "narrow-17-north": "b23bc1eaa2f0fc3be9bc7261d8bff402e991c63e3810381c5935eb13f842ae01",
+      "narrow-17-east": "0094ed0541962b6f163f9ff4fbb75900969ad51f23f3ae1565f4875b3a8da2c5",
+      "narrow-17-west": "1e05d36b2346444917024125556ac0de5a1c7b1101beaa27039fc77e39c70d23",
+      "narrow-29-north": "55b435770db0f5625c3597dc59dbc926687fd628b5c7e341c9415a97444345c7",
+      "narrow-29-east": "5760513be01cf2ba62c8e1cefef25975026030c6c8214502f6bbebbb1edf3008",
+      "narrow-29-south": "db280dd2ae60f0c3e5bfe382c56f953f560d0254a4e08579493d2a35dea97c48",
+      "narrow-29-west": "0f44fb22e444cf7140fa30d48e119fc61b90fb8b13a85bcd5cded809bcfc66ef",
+      "narrow-31-north": "3f60f26006bef8aeee3ff884a061870db5fe7e0b6940c23325519c50e4a177d5",
+      "narrow-31-east": "de8407399fd6d1626c31fe158e9a3baacf6cbf39744d587e3d44b0988d5567fc",
+      "narrow-31-south": "cd6216dafe6d67a230514700c1403db22958a12b996485206b92618145db5194",
+      "narrow-31-west": "b777063c9eec86aa6a20a57975549bc7495019748fb0e983da5179c688a64589"
+    },
+    "portrait": {
+      "narrow-10-north": "6ad59f91813aac5189bf567e20d095359a74bc9f357950507977baf9f74f8e7f",
+      "narrow-10-east": "a2960c1e27bea99c0c96f787b85b7068ca0bc2786b892875c6b10788eeee38c1",
+      "narrow-10-south": "6386b6e4d1e1cc7d260ea779b0c0d2490354ef23e1adc3336939d574ff7096c0",
+      "narrow-10-west": "ab5f423c5d870c909318514840fb957c94939af63ff4dc4fa6cabde06a60702b",
+      "narrow-16-north": "9f5d3bad72e6524709da7364b9b270070a34876f2e9a06926c485f6d9eba2b44",
+      "narrow-16-east": "814e36a45cb053b2d374f23a1ab09b508fe2a6c5064217fd83a1b9a95df419eb",
+      "narrow-16-south": "491cf90a3139ade26e037661eda8025858ca19b0f53bb61870dc5890c9a4aa7f",
+      "narrow-16-west": "b34562a5549fbfc994999cb8e700ff7d5acead46ac7b9045482c9edba1b217ed",
+      "narrow-17-north": "3a670edbf5e152c203090a1f61860586aa523767554799d1cd13c87f9c62efc6",
+      "narrow-17-east": "0b6f7be4d6b9d2c2b02c88a5efbb4d703b800f33fd2757960bd901a4ebcc4896",
+      "narrow-17-west": "a94936ab0ab0c884b99196f6a4e38ba310f1d7afa76648c13951c2949aef3250",
+      "narrow-29-north": "ce7b982be305c0ccce45625ab534f41b20579b06f3347e2069388204e0635c3a",
+      "narrow-29-east": "d24f8663fb14644ba1269b6ba237b9029248462f6209142c8590adfbb1afd629",
+      "narrow-29-south": "ab6c4eb90217756290f7b3c7f59adc6530196b6f17ee879abc54fa0644d652ed",
+      "narrow-29-west": "2c97608ec1ca8c9f77efdb579420a261be9fb7ee23a88eb2c216a1593752db37",
+      "narrow-31-north": "4061c2f4bc4fb6ab2ce4fafbcc55e7004859e81afb887653313e55e07316033c",
+      "narrow-31-east": "29fe119a83c14d5eaa525a401a53c3643301c1af189e4a4d7fe3da827f5b6e9e",
+      "narrow-31-south": "0470371ad7ffa6523a8d3be717b305d558106fb95f9ae2232ea63bc7a6d5b424",
+      "narrow-31-west": "dbaf0b6e4588773815212d01da4a03ce8de25d650058c581169d9ddae33145e3"
+    }
+  },
+  "recoveryGitBase": "a009730760168d8cc5fa74b11b6d677d4dbddc64",
+  "priorLocalPreview": "w30"
+}

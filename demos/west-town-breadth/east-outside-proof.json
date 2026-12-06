@@ -1,0 +1,386 @@
+{
+  "source": "Own W0a/M07 East Gate outdoor study, using original East road, verge and three already tracked prop assets. West scene and its authoritative gate stay as-is. World mapping x=-study.z and z=study.x. Source starts strictly on the East side of the x=3 world seam.",
+  "scope": "Chrome visual join, not a native game extension, simulated traversal, combat, gameplay or measured device performance. Before outdoor images have no floor and are evidence of the absent terrain, not playable origin.",
+  "layouts": {
+    "desktop": {
+      "east-join-approach": {
+        "visibleChangeRatio": 0.063666,
+        "camera": {
+          "name": "east-join-approach",
+          "eye": [
+            -15.3,
+            1.79,
+            0.38
+          ],
+          "target": [
+            20.8,
+            2.5,
+            0.25
+          ],
+          "ground": 0.0820000022649765
+        },
+        "drawDelta": 74,
+        "triangleDelta": 153074,
+        "sha256": [
+          "ed3d0b0d5ac441224ccc62e70831fd5d7ab1d8ebfd716a096fa486c9a9023166",
+          "618712cdd1ec92278428beff1f76c3e32157371807a51b4b32932a01103f35b9"
+        ]
+      },
+      "east-road-onward": {
+        "visibleChangeRatio": 0.522232,
+        "camera": {
+          "name": "east-road-onward",
+          "eye": [
+            15.4,
+            1.685999999567866,
+            -0.42
+          ],
+          "target": [
+            50,
+            2.8,
+            0.58
+          ],
+          "ground": -0.014000000432133786,
+          "stage": "staged East art only"
+        },
+        "drawDelta": 62,
+        "triangleDelta": 140753,
+        "sha256": [
+          "e0c327b0afad2a04a67ee104e24b8218d16e17396298ea39c5e95807a38256d7",
+          "e33c82e89faed89fb84e2990bafc73afad6328b3a5c764ceb548d5deb74a0616"
+        ]
+      },
+      "east-road-return": {
+        "visibleChangeRatio": 0.401131,
+        "camera": {
+          "name": "east-road-return",
+          "eye": [
+            15.8,
+            1.685999999567866,
+            0.42
+          ],
+          "target": [
+            -8,
+            2.69,
+            0
+          ],
+          "ground": -0.014000000432133786,
+          "stage": "staged East art only"
+        },
+        "drawDelta": 2,
+        "triangleDelta": 56908,
+        "sha256": [
+          "c903dcf4077849de94423479280dadca15b33a863dde372fe9fde25213917ccb",
+          "3a5b186e56ef92c1b868c06cbcdc00e316b571ab5ace8589b3ed215436200504"
+        ]
+      }
+    },
+    "portrait": {
+      "east-join-approach": {
+        "visibleChangeRatio": 0.091592,
+        "camera": {
+          "name": "east-join-approach",
+          "eye": [
+            -15.3,
+            1.79,
+            0.38
+          ],
+          "target": [
+            20.8,
+            2.5,
+            0.25
+          ],
+          "ground": 0.0820000022649765
+        },
+        "drawDelta": 34,
+        "triangleDelta": 132764,
+        "sha256": [
+          "71427a6c30f7185e3821650ab743a953ebc923db5f32148268e92b2f6e7f6144",
+          "f89984f318199ca72646622c5e242bee20f375343291b0fda8afc0faf0f3e2be"
+        ]
+      },
+      "east-road-onward": {
+        "visibleChangeRatio": 0.472132,
+        "camera": {
+          "name": "east-road-onward",
+          "eye": [
+            15.4,
+            1.685999999567866,
+            -0.42
+          ],
+          "target": [
+            50,
+            2.8,
+            0.58
+          ],
+          "ground": -0.014000000432133786,
+          "stage": "staged East art only"
+        },
+        "drawDelta": 8,
+        "triangleDelta": 85870,
+        "sha256": [
+          "918656e1c683573cbea2b2f7dda938fcd737dcbce9db60e27f83c005ce021ac8",
+          "cfbea33a5fdbed756b2ef1291ae333ced38043a42b5e673b448918081cfc25d5"
+        ]
+      },
+      "east-road-return": {
+        "visibleChangeRatio": 0.42392,
+        "camera": {
+          "name": "east-road-return",
+          "eye": [
+            15.8,
+            1.685999999567866,
+            0.42
+          ],
+          "target": [
+            -8,
+            2.69,
+            0
+          ],
+          "ground": -0.014000000432133786,
+          "stage": "staged East art only"
+        },
+        "drawDelta": 2,
+        "triangleDelta": 56908,
+        "sha256": [
+          "1f3dd1afa672dc9294e2064149b932db1395f5b6d77b46650e02d92cec2367fb",
+          "17ce3535db4686c0154d12ff19e2cb565db90ebce1d96e632b822e5cc9f489fa"
+        ]
+      }
+    }
+  },
+  "join": {
+    "westLimit": 3,
+    "roadWidth": 12.5,
+    "noDuplicateGate": true,
+    "artOnly": true,
+    "westEdge": [
+      {
+        "z": -5.8,
+        "y": 0,
+        "east": -1.3466109246573765e-06
+      },
+      {
+        "z": -3,
+        "y": 0,
+        "east": -1.3466109245463542e-06
+      },
+      {
+        "z": 0,
+        "y": 0,
+        "east": -1.3466109246573765e-06
+      },
+      {
+        "z": 3,
+        "y": 1.1102230246251565e-16,
+        "east": -1.3466109246573765e-06
+      },
+      {
+        "z": 5.8,
+        "y": -1.1102230246251565e-16,
+        "east": -1.3466109246573765e-06
+      }
+    ],
+    "eastRoadGroundProbes": 240,
+    "eastRoadRange": [
+      -0.014000000432133897,
+      -6.731326088305067e-06
+    ],
+    "terrainTriangles": 48800,
+    "vergeTriangles": 8108,
+    "trackedProps": [
+      {
+        "id": "wsc-prop-046-conifer-tree-far",
+        "centreXZ": [
+          37,
+          -19
+        ],
+        "bbox": [
+          [
+            34.51496276511134,
+            0.41964978158856014,
+            -21.39183235400008
+          ],
+          [
+            39.860466352105384,
+            7.629449939135556,
+            -16.123936290972456
+          ]
+        ]
+      },
+      {
+        "id": "wsc-prop-046-conifer-tree-far",
+        "centreXZ": [
+          37,
+          20.3
+        ],
+        "bbox": [
+          [
+            34.020931760450786,
+            1.600154663325132,
+            17.660856615810637
+          ],
+          [
+            39.366435347444835,
+            8.809954820872129,
+            22.92875267883826
+          ]
+        ]
+      },
+      {
+        "id": "wsc-prop-046-conifer-tree-far",
+        "centreXZ": [
+          60,
+          -18
+        ],
+        "bbox": [
+          [
+            57.408161204694046,
+            2.4145215842065255,
+            -21.096123519433245
+          ],
+          [
+            62.77015886322184,
+            10.724121765786116,
+            -15.587178695679292
+          ]
+        ]
+      },
+      {
+        "id": "wsc-prop-046-conifer-tree-far",
+        "centreXZ": [
+          60,
+          19.3
+        ],
+        "bbox": [
+          [
+            57.53909034125454,
+            0.5481624156041335,
+            16.269419370262135
+          ],
+          [
+            62.90108799978233,
+            8.857762597183724,
+            21.77836419401609
+          ]
+        ]
+      },
+      {
+        "id": "wsc-prop-046-conifer-tree-far",
+        "centreXZ": [
+          72,
+          -25
+        ],
+        "bbox": [
+          [
+            69.36405191359441,
+            3.4380011030737836,
+            -27.682316054130652
+          ],
+          [
+            75.37618600566265,
+            13.51950132337255,
+            -21.886286000565526
+          ]
+        ]
+      },
+      {
+        "id": "wsc-prop-046-conifer-tree-far",
+        "centreXZ": [
+          72,
+          26.3
+        ],
+        "bbox": [
+          [
+            68.59946207045945,
+            0.19705302316005666,
+            23.234931648960597
+          ],
+          [
+            74.61159616252769,
+            10.278553243458823,
+            29.030961702525726
+          ]
+        ]
+      },
+      {
+        "id": "wsc-prop-054-yard-shed",
+        "centreXZ": [
+          26,
+          -18
+        ],
+        "bbox": [
+          [
+            23.55242155711405,
+            0.09003753911783642,
+            -20.697888673070057
+          ],
+          [
+            28.373698021476116,
+            3.9766345049076315,
+            -15.302111326929957
+          ]
+        ]
+      },
+      {
+        "id": "wsc-prop-054-yard-shed",
+        "centreXZ": [
+          33,
+          18
+        ],
+        "bbox": [
+          [
+            30.556480755835526,
+            1.2829118468370184,
+            15.302111326929941
+          ],
+          [
+            35.37369802147613,
+            5.169508812626813,
+            20.697888673070043
+          ]
+        ]
+      },
+      {
+        "id": "wsc-prop-057-foundry-furnace",
+        "centreXZ": [
+          46,
+          -24
+        ],
+        "bbox": [
+          [
+            44.04373626221281,
+            0.5502621701810076,
+            -25.9629077168281
+          ],
+          [
+            47.73510161240997,
+            4.090862098083229,
+            -21.96642835518395
+          ]
+        ]
+      },
+      {
+        "id": "wsc-prop-057-foundry-furnace",
+        "centreXZ": [
+          53,
+          24
+        ],
+        "bbox": [
+          [
+            51.043736262212825,
+            0.2589264285700324,
+            21.96642835518393
+          ],
+          [
+            54.73510164665305,
+            3.799526356472254,
+            25.962907716828077
+          ]
+        ]
+      }
+    ]
+  },
+  "recoveryGitBase": "a009730760168d8cc5fa74b11b6d677d4dbddc64",
+  "priorLocalPreview": "w28"
+}

@@ -56,6 +56,16 @@ const publicFootways=[
  {id:'movers-cross-north',axis:'z',fixed:-95,lo:-33.7,hi:-6.06,width:4.60,palette:'#838275',accent:'#987f68',stone:[.49,.33],shoulder:.53},
  {id:'park-cross-south',axis:'z',fixed:-95,lo:6.06,hi:32.25,width:4.72,palette:'#878676',accent:'#998368',stone:[.49,.33],shoulder:.53},
 ];
+// Connect original service-ground strips, not guessed building interiors.
+// The two narrow ribbons only change the visible floor finish.
+const serviceLinks=[
+ {id:'north-house-turn',axis:'z',fixed:-54.1,lo:-57.45,hi:-47.72,width:2.26,palette:'#8e8270',accent:'#8d775e',stone:[.46,.31],shoulder:.19},
+ {id:'south-rear-range',axis:'x',fixed:48.45,lo:-90.6,hi:-76.32,width:1.38,palette:'#887c6a',accent:'#85735c',stone:[.39,.29],shoulder:.17},
+ {id:'south-cross-court',axis:'z',fixed:-62,lo:47.74,hi:58.93,width:2.38,palette:'#8c8473',accent:'#8d795d',stone:[.49,.32],shoulder:.22},
+ {id:'east-backwalk-south',axis:'x',fixed:19,lo:-33.42,hi:-9.34,width:1.33,palette:'#8c8a7b',accent:'#8a775c',stone:[.38,.29],shoulder:.16},
+ {id:'east-backwalk-north',axis:'x',fixed:-19,lo:-29.68,hi:-9.34,width:1.33,palette:'#8c8a7b',accent:'#8a775c',stone:[.38,.29],shoulder:.16},
+ {id:'stable-back-link',axis:'x',fixed:-34.39,lo:-35.15,hi:-11.62,width:2.24,palette:'#8b8274',accent:'#85755d',stone:[.45,.31],shoulder:.21},
+];
 const rng=k=>{const f=Math.sin(k*39.347+1.28)*78179.461;return f-Math.floor(f);};
 const shader=`
  float apronHash(vec2 p){p=fract(p*vec2(.1031,.11369));p+=dot(p,p.yx+21.23);return fract((p.x+p.y)*p.x);}
@@ -224,8 +234,8 @@ function plantVerge(T,root,floorY){
  mesh.name='Low verge planting outside the gate approaches';mesh.castShadow=false;mesh.receiveShadow=true;root.add(mesh);
  return planted;
 }
-export function renovateApproaches({T,scene,base,floorY,civic=false,outer=false,remaining=false,passages=false,stableCourt=false,parkLawns=false,footways=false}){
- const layout=outer?[...sections,...civicSections,...vergeLinks,...(remaining?remainingLinks:[]),...(passages?crossPassages:[]),...(stableCourt?stableArcade:[]),...(parkLawns?parkLawnLink:[]),...(footways?publicFootways:[])]:civic?[...sections,...civicSections]:sections;
+export function renovateApproaches({T,scene,base,floorY,civic=false,outer=false,remaining=false,passages=false,stableCourt=false,parkLawns=false,footways=false,serviceRoutes=false}){
+ const layout=outer?[...sections,...civicSections,...vergeLinks,...(remaining?remainingLinks:[]),...(passages?crossPassages:[]),...(stableCourt?stableArcade:[]),...(parkLawns?parkLawnLink:[]),...(footways?publicFootways:[]),...(serviceRoutes?serviceLinks:[])]:civic?[...sections,...civicSections]:sections;
  const root=new T.Group();root.name='Breadth wave 1: three gate approaches and two rear lanes';
  const proof={surfaceOnly:true,sections:[],geometryOverlayM:0,routeSamples:0,gaps:0};
  for(const s of layout){

@@ -246,3 +246,33 @@ remain too tight to score. The ledger has 116 of 411 graded angles.
 Interior court photos update six earlier grades, not six new
 coverage entries. The floor finishes are more legible, with
 facade massing and materials still below tier 5 in these views.
+
+The corner survey checked 176 candidates, found 71 paired supported
+seats, and held 16 obscured or crowded views ungraded. Of the 55
+usable views, 31 already had a score. The 24 new grades are all
+below tier 5. Coverage is now 140 of 411 views. The screenshot
+basis is the inner-courts revision, with the roof preview disabled.
+
+Service walls and closed entrances updated ten sampled angles,
+without adding any new passing grades. Count remains 140 of 411.
+
+The staged gate and alley survey records 14 new grades; 154 of
+411 checked, all below tier 5. The separate East exterior is ungraded.
+
+Three graded plaza edge views were updated within tier 4 after
+adding shelters. No collision or native travel assertions.
+
+Gate audit shots updated in place; no new grades or native clearance claims.
+
+A second cardinal-face survey produced 25 additional usable grades.
+179 of 411 angles are now reviewed, all below tier 5.
+
+The East gate road-onward art angle is now graded in the joined
+preview from the original W0a terrain. Native travel and combat
+remain untested. 180 of 411 grades, all below 5.
+
+Nine existing side grades refreshed after the recessed-bay preview;
+total coverage remains 180 of 411.
+
+The narrow-seat check adds four usable views and holds the other
+angles. Lot 31 still lacks a usable full-face view. 184 of 411.

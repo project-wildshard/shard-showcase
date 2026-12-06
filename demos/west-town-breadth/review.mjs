@@ -1,3 +1,14 @@
+import {reviewRouteContinuity} from './review-routes.mjs';
+import {weatherDistrictPlaster} from './plaster-districts.mjs';
+import {seedCourtTrees} from './court-trees.mjs';
+import {traceNarrowAlleyFaces} from './alley-sightlines.mjs';
+import {buildRecessedBays} from './recessed-bays.mjs';
+import {stageEastOutside} from './east-outside.mjs';
+import {dressGateJambs} from './gate-work.mjs';
+import {dressPlazaEdges} from './plaza-shelters.mjs';
+import {fitTownThresholds} from './thresholds.mjs';
+import {cornerSightlines} from './corner-sightlines.mjs';
+import {articulateResidentialRoofs} from './residential-roofs.mjs';
 import {dressInnerCourts} from './inner-courts.mjs';
 import {finishStreetFabric} from './street-fabric.mjs';
 import {finishCurtains} from './curtain-walls.mjs';
@@ -50,7 +61,16 @@ const floorY=(x,z)=>{
 };
 const b0=new T.Box3().setFromObject(base,true);
 const opt=new URLSearchParams(location.search);
-const courts=opt.get('batch')==='west-inner-courts';
+const eastOutside=opt.has('east-outside');
+const districtPlaster=opt.get('batch')==='west-district-plaster';
+const plannedPockets=districtPlaster||opt.get('batch')==='west-court-trees';
+const serviceRoutes=plannedPockets||opt.get('batch')==='west-service-links';
+const recessedBays=serviceRoutes||opt.get('batch')==='west-recessed-bays';
+const gateJambs=recessedBays||opt.get('batch')==='west-gate-jambs';
+const plazaShelters=gateJambs||opt.get('batch')==='west-plaza-shelters';
+const thresholds=plazaShelters||opt.get('batch')==='west-closed-thresholds';
+const profile=thresholds||opt.get('batch')==='west-residential-roofs';
+const courts=profile||opt.get('batch')==='west-inner-courts';
 const fabric=courts||opt.get('batch')==='west-street-fabric';
 const footways=fabric||opt.get('batch')==='west-public-footways';
 const curtains=footways||opt.get('batch')==='west-curtain-walls';
@@ -62,7 +82,7 @@ const roofline=streetReturns||opt.get('batch')==='west-roofline';
 const passages=roofline||opt.get('batch')==='west-cross-passages';
 const walls=passages||opt.get('batch')==='west-street-walls';
 const batch=walls?'west-gate-links':opt.get('batch');
-const caseProof=['west-gates','west-frontages','west-civic','west-envelopes','west-landscape','west-gate-links'].includes(batch)?renovateApproaches({T,scene,base,floorY,civic:['west-civic','west-envelopes','west-landscape','west-gate-links'].includes(batch),outer:['west-landscape','west-gate-links'].includes(batch),remaining:batch==='west-gate-links',passages,stableCourt,parkLawns,footways}):null;
+const caseProof=['west-gates','west-frontages','west-civic','west-envelopes','west-landscape','west-gate-links'].includes(batch)?renovateApproaches({T,scene,base,floorY,civic:['west-civic','west-envelopes','west-landscape','west-gate-links'].includes(batch),outer:['west-landscape','west-gate-links'].includes(batch),remaining:batch==='west-gate-links',passages,stableCourt,parkLawns,footways,serviceRoutes}):null;
 let frontageProof=null, townLots=null;
 if(['west-frontages','west-civic','west-envelopes','west-landscape','west-gate-links'].includes(batch)){
  const r=await fetch('../baseline/town-lots.json');
@@ -82,11 +102,23 @@ const parkLawnsProof=parkLawns?landscapeParkLawns({scene,floorY}):null;
 const housingProof=housing?refitHousingCorners({scene,base,lots:townLots}):null;
 const curtainProof=curtains?finishCurtains({base}):null;
 const courtProof=courts?dressInnerCourts({scene,base,floorY,lots:townLots}):null;
+const profileProof=profile?articulateResidentialRoofs({scene,base,lots:townLots}):null;
 const fabricProof=fabric?finishStreetFabric({base}):null;
+const thresholdProof=thresholds?fitTownThresholds({scene,base,lots:townLots,floorY}):null;
+const sheltersProof=plazaShelters?dressPlazaEdges({scene,floorY}):null;
+const jambsProof=gateJambs?dressGateJambs({scene,base,floorY}):null;
+const eastProof=eastOutside?await stageEastOutside({scene,floorY}):null;
+const recessProof=recessedBays?buildRecessedBays({scene,base,lots:townLots,floorY}):null;
+const pocketProof=plannedPockets?seedCourtTrees({scene,lots:townLots,floorY}):null;
+const plasterProof=districtPlaster?weatherDistrictPlaster({scene,base,lots:townLots}):null;
 const footprints=[],viewSeats=new Map();
 for(const [name,p] of Object.entries(poses)){
  const [x,y,z]=p.eye;
- if(p.surface==='roof'){
+ if(p.surface==='east'){
+  const ground=eastProof?.floorEast(x,z)??null;
+  if(ground!==null)viewSeats.set(name,[x,ground+1.7,z]);
+  footprints.push({name,eye:ground===null?p.eye:[x,ground+1.7,z],target:p.aim,ground,stage:'staged East art only'});
+ }else if(p.surface==='roof'){
   ray.set(top.set(x,y-.04,z),down);ray.far=3.4;
   const roof=ray.intersectObjects(floor,false).find(h=>{
    if(p.roofLot){
@@ -118,8 +150,15 @@ const lotAudit=opt.has('lot-audit'), cornerAudit=opt.has('corner-audit'), survey
 const sweptFaces=townLots&&(lotAudit||survey)?lotSweep({lots:townLots,base,floorY}):null;
 const sweptCorners=townLots&&(cornerAudit||survey)?lotSweep({lots:townLots,base,floorY,corners:true}):null;
 const allAudit={...sweptFaces?.all,...sweptCorners?.all};
-const wide=townLots&&opt.has('street-sightlines')?streetSightlines({lots:townLots,base,floorY}):null;
-Object.assign(allAudit,wide?.shots);
+const streetTargets=opt.get('street-sightlines')==='ungraded'?
+ await fetch('./ungraded-faces.json').then(r=>{if(!r.ok)throw Error('Missing ungraded face manifest');return r.json();}):null;
+const wide=townLots&&opt.has('street-sightlines')?streetSightlines({lots:townLots,base,floorY,targets:streetTargets}):null;
+const corners=townLots&&opt.has('corner-sightlines')?cornerSightlines({lots:townLots,base,floorY}):null;
+Object.assign(allAudit,wide?.shots,corners?.shots);
+window.cornerSightlines=()=>corners?.summary??[];
+const narrow=townLots&&opt.has('narrow-sightlines')?traceNarrowAlleyFaces({lots:townLots,base,floorY}):[];
+for(const q of narrow)if(q.pose)allAudit[q.key]=q.pose;
+window.narrowSightlines=()=>narrow;
 window.streetSightlines=()=>wide?.summary??[];
 const choices=[...(sweptFaces?.choices??[]),...(sweptCorners?.choices??[])];
 const front={1:'south',2:'north',3:'south',4:'north',5:'north',6:'south-east',7:'west',8:'south-west',9:'north-west'};
@@ -137,6 +176,9 @@ function representative(){
   return {lot:id,choice:available[0]??null};
  });
 }
+const routeProof=opt.has('route-review')?reviewRouteContinuity({scene,base,floorWest:floorY,floorEast:eastProof?.floorEast}):null;
+Object.assign(allAudit,routeProof?.photos);
+window.routeReview=()=>routeProof;
 window.lotAudit=()=>choices;
 window.lotSurvey=()=>representative();
 window.reviewAt=key=>{
@@ -146,5 +188,5 @@ window.reviewAt=key=>{
  renderer.render(scene,camera);
  return {key,draws:renderer.info.render.calls,triangles:renderer.info.render.triangles};
 };
-window.reviewReceipt=()=>({bounds:[b0.min.toArray(),b0.max.toArray()],footprints,approaches:caseProof,frontages:frontageProof,civic:plazaProof,envelopes:envelopeProof,landscape:landscapeProof,gateLinks:gateLinkProof,wallFinish,roofline:rooflineProof,returns:streetReturnProof,stableCourt:stableCourtProof,parkLawns:parkLawnsProof,housingCorners:housingProof,curtainWalls:curtainProof,streetFabric:fabricProof,innerCourts:courtProof,source:'Exact tracked Range Gate predecessor'});
+window.reviewReceipt=()=>({bounds:[b0.min.toArray(),b0.max.toArray()],footprints,approaches:caseProof,frontages:frontageProof,civic:plazaProof,envelopes:envelopeProof,landscape:landscapeProof,gateLinks:gateLinkProof,wallFinish,roofline:rooflineProof,returns:streetReturnProof,stableCourt:stableCourtProof,parkLawns:parkLawnsProof,housingCorners:housingProof,curtainWalls:curtainProof,streetFabric:fabricProof,innerCourts:courtProof,residentialRoofs:profileProof,thresholds:thresholdProof,plazaShelters:sheltersProof,gateJambs:jambsProof,eastOutside:eastProof?.receipt??null,recessedBays:recessProof,courtTrees:pocketProof,districtPlaster:plasterProof,routeVisualReview:routeProof?.receipts??null,source:'Exact tracked Range Gate predecessor'});
 window.reviewAt('range-in');document.documentElement.dataset.ready='true';

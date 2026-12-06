@@ -1,44 +1,44 @@
 area_id,name,kind,target_x,target_y,target_z,facet,visibility,desktop_evidence,portrait_evidence,score,tier,status
-W0b-LOT-01,TINKER ROOK,shop,-64.5,1.7,-13.0,north,paired images captured; visual grade pending,west-town-breadth/street-walls-proof.json:lot-01-north desktop,west-town-breadth/street-walls-proof.json:lot-01-north portrait,,5,unreviewed
-W0b-LOT-01,TINKER ROOK,shop,-64.5,1.7,-13.0,east,sampled staged player-height view,west-town-breadth/street-walls-proof.json:lot-01-east desktop,west-town-breadth/street-walls-proof.json:lot-01-east portrait,3.0,5,"sampled, below tier"
+W0b-LOT-01,TINKER ROOK,shop,-64.5,1.7,-13.0,north,staged supported street view with direct facade first hits,west-town-breadth/remaining-faces-proof.json:street-lot-01-north desktop,west-town-breadth/remaining-faces-proof.json:street-lot-01-north portrait,3.5,5,"sampled, below tier"
+W0b-LOT-01,TINKER ROOK,shop,-64.5,1.7,-13.0,east,staged matched eye-level recessed closed bay,west-town-breadth/recessed-bays-proof.json:bay-01-east desktop,west-town-breadth/recessed-bays-proof.json:bay-01-east portrait,3.5,5,"sampled, below tier"
 W0b-LOT-01,TINKER ROOK,shop,-64.5,1.7,-13.0,south,sampled staged player-height view,west-town-breadth/street-walls-proof.json:lot-01-south desktop,west-town-breadth/street-walls-proof.json:lot-01-south portrait,4.0,5,"sampled, below tier"
-W0b-LOT-01,TINKER ROOK,shop,-64.5,1.7,-13.0,west,paired images captured; visual grade pending,west-town-breadth/street-walls-proof.json:lot-01-west desktop,west-town-breadth/street-walls-proof.json:lot-01-west portrait,,5,unreviewed
+W0b-LOT-01,TINKER ROOK,shop,-64.5,1.7,-13.0,west,staged sightline still too crowded or obstructed for grade,west-town-breadth/remaining-faces-proof.json:street-lot-01-west desktop,west-town-breadth/remaining-faces-proof.json:street-lot-01-west portrait,,5,unreviewed
 W0b-LOT-01,TINKER ROOK,shop,-64.5,1.7,-13.0,north-east,to verify,,,,5,unreviewed
 W0b-LOT-01,TINKER ROOK,shop,-64.5,1.7,-13.0,south-east,sampled staged player-height view,west-town-breadth/street-returns-proof.json:lot-01-south-east desktop,west-town-breadth/street-returns-proof.json:lot-01-south-east portrait,4.0,5,"sampled, below tier"
-W0b-LOT-01,TINKER ROOK,shop,-64.5,1.7,-13.0,south-west,paired corner captures; visual grade pending,west-town-breadth/cross-passages-proof.json:lot-01-south-west desktop,west-town-breadth/cross-passages-proof.json:lot-01-south-west portrait,,5,unreviewed
+W0b-LOT-01,TINKER ROOK,shop,-64.5,1.7,-13.0,south-west,supported staged corner with both elevations,west-town-breadth/corner-sightlines-proof.json:corner-lot-01-south-west desktop,west-town-breadth/corner-sightlines-proof.json:corner-lot-01-south-west portrait,4,5,"sampled, below tier"
 W0b-LOT-01,TINKER ROOK,shop,-64.5,1.7,-13.0,north-west,sampled staged player-height view,west-town-breadth/street-returns-proof.json:lot-01-north-west desktop,west-town-breadth/street-returns-proof.json:lot-01-north-west portrait,3.5,5,"sampled, below tier"
 W0b-LOT-02,WEAPONS,shop,-64.5,1.7,13.0,north,sampled staged player-height view,west-town-breadth/street-walls-proof.json:lot-02-north desktop,west-town-breadth/street-walls-proof.json:lot-02-north portrait,3.5,5,"sampled, below tier"
-W0b-LOT-02,WEAPONS,shop,-64.5,1.7,13.0,east,paired images captured; visual grade pending,west-town-breadth/street-walls-proof.json:lot-02-east desktop,west-town-breadth/street-walls-proof.json:lot-02-east portrait,,5,unreviewed
-W0b-LOT-02,WEAPONS,shop,-64.5,1.7,13.0,south,paired images captured; visual grade pending,west-town-breadth/street-walls-proof.json:lot-02-south desktop,west-town-breadth/street-walls-proof.json:lot-02-south portrait,,5,unreviewed
-W0b-LOT-02,WEAPONS,shop,-64.5,1.7,13.0,west,paired images captured; visual grade pending,west-town-breadth/street-walls-proof.json:lot-02-west desktop,west-town-breadth/street-walls-proof.json:lot-02-west portrait,,5,unreviewed
-W0b-LOT-02,WEAPONS,shop,-64.5,1.7,13.0,north-east,to verify,,,,5,unreviewed
+W0b-LOT-02,WEAPONS,shop,-64.5,1.7,13.0,east,staged sightline still too crowded or obstructed for grade,west-town-breadth/remaining-faces-proof.json:street-lot-02-east desktop,west-town-breadth/remaining-faces-proof.json:street-lot-02-east portrait,,5,unreviewed
+W0b-LOT-02,WEAPONS,shop,-64.5,1.7,13.0,south,staged supported street view with direct facade first hits,west-town-breadth/remaining-faces-proof.json:street-lot-02-south desktop,west-town-breadth/remaining-faces-proof.json:street-lot-02-south portrait,4,5,"sampled, below tier"
+W0b-LOT-02,WEAPONS,shop,-64.5,1.7,13.0,west,staged supported street view with direct facade first hits,west-town-breadth/remaining-faces-proof.json:street-lot-02-west desktop,west-town-breadth/remaining-faces-proof.json:street-lot-02-west portrait,3.5,5,"sampled, below tier"
+W0b-LOT-02,WEAPONS,shop,-64.5,1.7,13.0,north-east,supported staged corner with both elevations,west-town-breadth/corner-sightlines-proof.json:corner-lot-02-north-east desktop,west-town-breadth/corner-sightlines-proof.json:corner-lot-02-north-east portrait,4,5,"sampled, below tier"
 W0b-LOT-02,WEAPONS,shop,-64.5,1.7,13.0,south-east,to verify,,,,5,unreviewed
-W0b-LOT-02,WEAPONS,shop,-64.5,1.7,13.0,south-west,to verify,,,,5,unreviewed
-W0b-LOT-02,WEAPONS,shop,-64.5,1.7,13.0,north-west,to verify,,,,5,unreviewed
+W0b-LOT-02,WEAPONS,shop,-64.5,1.7,13.0,south-west,supported staged corner with both elevations,west-town-breadth/corner-sightlines-proof.json:corner-lot-02-south-west desktop,west-town-breadth/corner-sightlines-proof.json:corner-lot-02-south-west portrait,3,5,"sampled, below tier"
+W0b-LOT-02,WEAPONS,shop,-64.5,1.7,13.0,north-west,supported staged corner with both elevations,west-town-breadth/corner-sightlines-proof.json:corner-lot-02-north-west desktop,west-town-breadth/corner-sightlines-proof.json:corner-lot-02-north-west portrait,4,5,"sampled, below tier"
 W0b-LOT-03,TO LET,tolet,-82.0,1.7,-12.0,north,to verify,,,,5,unreviewed
-W0b-LOT-03,TO LET,tolet,-82.0,1.7,-12.0,east,paired images captured; visual grade pending,west-town-breadth/street-walls-proof.json:lot-03-east desktop,west-town-breadth/street-walls-proof.json:lot-03-east portrait,,5,unreviewed
+W0b-LOT-03,TO LET,tolet,-82.0,1.7,-12.0,east,staged sightline still too crowded or obstructed for grade,west-town-breadth/remaining-faces-proof.json:street-lot-03-east desktop,west-town-breadth/remaining-faces-proof.json:street-lot-03-east portrait,,5,unreviewed
 W0b-LOT-03,TO LET,tolet,-82.0,1.7,-12.0,south,sampled staged player-height view,west-town-breadth/street-walls-proof.json:lot-03-south desktop,west-town-breadth/street-walls-proof.json:lot-03-south portrait,3.5,5,"sampled, below tier"
-W0b-LOT-03,TO LET,tolet,-82.0,1.7,-12.0,west,paired images captured; visual grade pending,west-town-breadth/street-walls-proof.json:lot-03-west desktop,west-town-breadth/street-walls-proof.json:lot-03-west portrait,,5,unreviewed
-W0b-LOT-03,TO LET,tolet,-82.0,1.7,-12.0,north-east,to verify,,,,5,unreviewed
-W0b-LOT-03,TO LET,tolet,-82.0,1.7,-12.0,south-east,to verify,,,,5,unreviewed
-W0b-LOT-03,TO LET,tolet,-82.0,1.7,-12.0,south-west,to verify,,,,5,unreviewed
-W0b-LOT-03,TO LET,tolet,-82.0,1.7,-12.0,north-west,to verify,,,,5,unreviewed
+W0b-LOT-03,TO LET,tolet,-82.0,1.7,-12.0,west,staged supported street view with direct facade first hits,west-town-breadth/remaining-faces-proof.json:street-lot-03-west desktop,west-town-breadth/remaining-faces-proof.json:street-lot-03-west portrait,3.5,5,"sampled, below tier"
+W0b-LOT-03,TO LET,tolet,-82.0,1.7,-12.0,north-east,paired street snapshots too confined to grade,west-town-breadth/corner-sightlines-proof.json:corner-lot-03-north-east desktop,west-town-breadth/corner-sightlines-proof.json:corner-lot-03-north-east portrait,,5,unreviewed
+W0b-LOT-03,TO LET,tolet,-82.0,1.7,-12.0,south-east,supported staged corner with both elevations,west-town-breadth/corner-sightlines-proof.json:corner-lot-03-south-east desktop,west-town-breadth/corner-sightlines-proof.json:corner-lot-03-south-east portrait,4,5,"sampled, below tier"
+W0b-LOT-03,TO LET,tolet,-82.0,1.7,-12.0,south-west,supported staged corner with both elevations,west-town-breadth/corner-sightlines-proof.json:corner-lot-03-south-west desktop,west-town-breadth/corner-sightlines-proof.json:corner-lot-03-south-west portrait,4,5,"sampled, below tier"
+W0b-LOT-03,TO LET,tolet,-82.0,1.7,-12.0,north-west,paired street snapshots too confined to grade,west-town-breadth/corner-sightlines-proof.json:corner-lot-03-north-west desktop,west-town-breadth/corner-sightlines-proof.json:corner-lot-03-north-west portrait,,5,unreviewed
 W0b-LOT-04,TO LET,tolet,-82.0,1.7,12.0,north,sampled staged player-height view,west-town-breadth/street-walls-proof.json:lot-04-north desktop,west-town-breadth/street-walls-proof.json:lot-04-north portrait,3.5,5,"sampled, below tier"
-W0b-LOT-04,TO LET,tolet,-82.0,1.7,12.0,east,paired images captured; visual grade pending,west-town-breadth/street-walls-proof.json:lot-04-east desktop,west-town-breadth/street-walls-proof.json:lot-04-east portrait,,5,unreviewed
-W0b-LOT-04,TO LET,tolet,-82.0,1.7,12.0,south,paired images captured; visual grade pending,west-town-breadth/street-walls-proof.json:lot-04-south desktop,west-town-breadth/street-walls-proof.json:lot-04-south portrait,,5,unreviewed
-W0b-LOT-04,TO LET,tolet,-82.0,1.7,12.0,west,paired images captured; visual grade pending,west-town-breadth/street-walls-proof.json:lot-04-west desktop,west-town-breadth/street-walls-proof.json:lot-04-west portrait,,5,unreviewed
-W0b-LOT-04,TO LET,tolet,-82.0,1.7,12.0,north-east,to verify,,,,5,unreviewed
-W0b-LOT-04,TO LET,tolet,-82.0,1.7,12.0,south-east,to verify,,,,5,unreviewed
-W0b-LOT-04,TO LET,tolet,-82.0,1.7,12.0,south-west,to verify,,,,5,unreviewed
-W0b-LOT-04,TO LET,tolet,-82.0,1.7,12.0,north-west,to verify,,,,5,unreviewed
+W0b-LOT-04,TO LET,tolet,-82.0,1.7,12.0,east,staged sightline still too crowded or obstructed for grade,west-town-breadth/remaining-faces-proof.json:street-lot-04-east desktop,west-town-breadth/remaining-faces-proof.json:street-lot-04-east portrait,,5,unreviewed
+W0b-LOT-04,TO LET,tolet,-82.0,1.7,12.0,south,staged sightline still too crowded or obstructed for grade,west-town-breadth/remaining-faces-proof.json:street-lot-04-south desktop,west-town-breadth/remaining-faces-proof.json:street-lot-04-south portrait,,5,unreviewed
+W0b-LOT-04,TO LET,tolet,-82.0,1.7,12.0,west,staged matched eye-level recessed closed bay,west-town-breadth/recessed-bays-proof.json:bay-04-west desktop,west-town-breadth/recessed-bays-proof.json:bay-04-west portrait,4.0,5,"sampled, below tier"
+W0b-LOT-04,TO LET,tolet,-82.0,1.7,12.0,north-east,supported staged corner with both elevations,west-town-breadth/corner-sightlines-proof.json:corner-lot-04-north-east desktop,west-town-breadth/corner-sightlines-proof.json:corner-lot-04-north-east portrait,3.5,5,"sampled, below tier"
+W0b-LOT-04,TO LET,tolet,-82.0,1.7,12.0,south-east,paired street snapshots too confined to grade,west-town-breadth/corner-sightlines-proof.json:corner-lot-04-south-east desktop,west-town-breadth/corner-sightlines-proof.json:corner-lot-04-south-east portrait,,5,unreviewed
+W0b-LOT-04,TO LET,tolet,-82.0,1.7,12.0,south-west,paired street snapshots too confined to grade,west-town-breadth/corner-sightlines-proof.json:corner-lot-04-south-west desktop,west-town-breadth/corner-sightlines-proof.json:corner-lot-04-south-west portrait,,5,unreviewed
+W0b-LOT-04,TO LET,tolet,-82.0,1.7,12.0,north-west,supported staged corner with both elevations,west-town-breadth/corner-sightlines-proof.json:corner-lot-04-north-west desktop,west-town-breadth/corner-sightlines-proof.json:corner-lot-04-north-west portrait,4,5,"sampled, below tier"
 W0b-LOT-05,TO LET,tolet,-112.0,1.7,12.0,north,sampled staged player-height view,west-town-breadth/street-walls-proof.json:lot-05-north desktop,west-town-breadth/street-walls-proof.json:lot-05-north portrait,3.5,5,"sampled, below tier"
-W0b-LOT-05,TO LET,tolet,-112.0,1.7,12.0,east,paired images captured; visual grade pending,west-town-breadth/street-walls-proof.json:lot-05-east desktop,west-town-breadth/street-walls-proof.json:lot-05-east portrait,,5,unreviewed
+W0b-LOT-05,TO LET,tolet,-112.0,1.7,12.0,east,staged supported street view with direct facade first hits,west-town-breadth/remaining-faces-proof.json:street-lot-05-east desktop,west-town-breadth/remaining-faces-proof.json:street-lot-05-east portrait,3.5,5,"sampled, below tier"
 W0b-LOT-05,TO LET,tolet,-112.0,1.7,12.0,south,to verify,,,,5,unreviewed
-W0b-LOT-05,TO LET,tolet,-112.0,1.7,12.0,west,paired images captured; visual grade pending,west-town-breadth/street-walls-proof.json:lot-05-west desktop,west-town-breadth/street-walls-proof.json:lot-05-west portrait,,5,unreviewed
+W0b-LOT-05,TO LET,tolet,-112.0,1.7,12.0,west,staged supported street view with direct facade first hits,west-town-breadth/remaining-faces-proof.json:street-lot-05-west desktop,west-town-breadth/remaining-faces-proof.json:street-lot-05-west portrait,4,5,"sampled, below tier"
 W0b-LOT-05,TO LET,tolet,-112.0,1.7,12.0,north-east,sampled staged player-height view,west-town-breadth/street-returns-proof.json:lot-05-north-east desktop,west-town-breadth/street-returns-proof.json:lot-05-north-east portrait,4.0,5,"sampled, below tier"
 W0b-LOT-05,TO LET,tolet,-112.0,1.7,12.0,south-east,sampled staged player-height view,west-town-breadth/street-returns-proof.json:lot-05-south-east desktop,west-town-breadth/street-returns-proof.json:lot-05-south-east portrait,3.8,5,"sampled, below tier"
 W0b-LOT-05,TO LET,tolet,-112.0,1.7,12.0,south-west,sampled staged player-height view,west-town-breadth/street-returns-proof.json:lot-05-south-west desktop,west-town-breadth/street-returns-proof.json:lot-05-south-west portrait,3.8,5,"sampled, below tier"
-W0b-LOT-05,TO LET,tolet,-112.0,1.7,12.0,north-west,paired corner captures; visual grade pending,west-town-breadth/cross-passages-proof.json:lot-05-north-west desktop,west-town-breadth/cross-passages-proof.json:lot-05-north-west portrait,,5,unreviewed
+W0b-LOT-05,TO LET,tolet,-112.0,1.7,12.0,north-west,supported staged corner with both elevations,west-town-breadth/corner-sightlines-proof.json:corner-lot-05-north-west desktop,west-town-breadth/corner-sightlines-proof.json:corner-lot-05-north-west portrait,4,5,"sampled, below tier"
 W0b-LOT-06,ZIP HOUSE,zip,-115.0,1.7,-16.5,north,staged supported player-height view,west-town-breadth/inner-courts-proof.json:zip-rear-flank desktop,west-town-breadth/inner-courts-proof.json:zip-rear-flank portrait,4.0,5,"sampled, below tier"
 W0b-LOT-06,ZIP HOUSE,zip,-115.0,1.7,-16.5,east,staged supported player-height view,west-town-breadth/street-fabric-proof.json:zip-east-flank desktop,west-town-breadth/street-fabric-proof.json:zip-east-flank portrait,3.5,5,"sampled, below tier"
 W0b-LOT-06,ZIP HOUSE,zip,-115.0,1.7,-16.5,south,paired images captured; visual grade pending,west-town-breadth/street-walls-proof.json:lot-06-south desktop,west-town-breadth/street-walls-proof.json:lot-06-south portrait,,5,unreviewed
@@ -60,7 +60,7 @@ W0b-LOT-07,STABLE,stable,-19.0,1.7,-47.0,north-west,staged player-height; origin
 W0b-LOT-07,STABLE,stable,-25.2,1.7,-54.3,stable arcade,staged player-height; original ground supported,west-town-breadth/stable-court-proof.json:stable-arcade desktop,west-town-breadth/stable-court-proof.json:stable-arcade portrait,4.5,5,"sampled, below tier"
 W0b-LOT-08,gatehouse 08,gatehouse,-12.5,1.7,-12.5,north,to verify,,,,5,unreviewed
 W0b-LOT-08,gatehouse 08,gatehouse,-12.5,1.7,-12.5,east,to verify,,,,5,unreviewed
-W0b-LOT-08,gatehouse 08,gatehouse,-12.5,1.7,-12.5,south,paired images captured; visual grade pending,west-town-breadth/street-walls-proof.json:lot-08-south desktop,west-town-breadth/street-walls-proof.json:lot-08-south portrait,,5,unreviewed
+W0b-LOT-08,gatehouse 08,gatehouse,-12.5,1.7,-12.5,south,staged supported street view with direct facade first hits,west-town-breadth/remaining-faces-proof.json:street-lot-08-south desktop,west-town-breadth/remaining-faces-proof.json:street-lot-08-south portrait,4,5,"sampled, below tier"
 W0b-LOT-08,gatehouse 08,gatehouse,-12.5,1.7,-12.5,west,sampled staged player-height view,west-town-breadth/street-walls-proof.json:lot-08-west desktop,west-town-breadth/street-walls-proof.json:lot-08-west portrait,3.5,5,"sampled, below tier"
 W0b-LOT-08,gatehouse 08,gatehouse,-12.5,1.7,-12.5,north-east,to verify,,,,5,unreviewed
 W0b-LOT-08,gatehouse 08,gatehouse,-12.5,1.7,-12.5,south-east,to verify,,,,5,unreviewed
@@ -68,20 +68,20 @@ W0b-LOT-08,gatehouse 08,gatehouse,-12.5,1.7,-12.5,south-west,sampled staged play
 W0b-LOT-08,gatehouse 08,gatehouse,-12.5,1.7,-12.5,north-west,paired corner captures; visual grade pending,west-town-breadth/cross-passages-proof.json:lot-08-north-west desktop,west-town-breadth/cross-passages-proof.json:lot-08-north-west portrait,,5,unreviewed
 W0b-LOT-08,gatehouse 08,gatehouse,-12.55,13,-12.35,roof plaza outlook,staged roof eye-height; native access pending,west-town-breadth/roofline-proof.json:gatehouse-n-roof-plaza desktop,west-town-breadth/roofline-proof.json:gatehouse-n-roof-plaza portrait,4.5,5,"sampled, below tier"
 W0b-LOT-08,gatehouse 08,gatehouse,-12.43,13,-12.65,roof edge,staged roof eye-height; native access pending,west-town-breadth/roofline-proof.json:gatehouse-n-roof-edge desktop,west-town-breadth/roofline-proof.json:gatehouse-n-roof-edge portrait,3.5,5,"sampled, below tier"
-W0b-LOT-09,gatehouse 09,gatehouse,-12.5,1.7,12.5,north,paired images captured; visual grade pending,west-town-breadth/street-walls-proof.json:lot-09-north desktop,west-town-breadth/street-walls-proof.json:lot-09-north portrait,,5,unreviewed
+W0b-LOT-09,gatehouse 09,gatehouse,-12.5,1.7,12.5,north,staged supported street view with direct facade first hits,west-town-breadth/remaining-faces-proof.json:street-lot-09-north desktop,west-town-breadth/remaining-faces-proof.json:street-lot-09-north portrait,4,5,"sampled, below tier"
 W0b-LOT-09,gatehouse 09,gatehouse,-12.5,1.7,12.5,east,to verify,,,,5,unreviewed
-W0b-LOT-09,gatehouse 09,gatehouse,-12.5,1.7,12.5,south,paired images captured; visual grade pending,west-town-breadth/street-walls-proof.json:lot-09-south desktop,west-town-breadth/street-walls-proof.json:lot-09-south portrait,,5,unreviewed
-W0b-LOT-09,gatehouse 09,gatehouse,-12.5,1.7,12.5,west,paired images captured; visual grade pending,west-town-breadth/street-walls-proof.json:lot-09-west desktop,west-town-breadth/street-walls-proof.json:lot-09-west portrait,,5,unreviewed
+W0b-LOT-09,gatehouse 09,gatehouse,-12.5,1.7,12.5,south,staged sightline still too crowded or obstructed for grade,west-town-breadth/remaining-faces-proof.json:street-lot-09-south desktop,west-town-breadth/remaining-faces-proof.json:street-lot-09-south portrait,,5,unreviewed
+W0b-LOT-09,gatehouse 09,gatehouse,-12.5,1.7,12.5,west,staged supported street view with direct facade first hits,west-town-breadth/remaining-faces-proof.json:street-lot-09-west desktop,west-town-breadth/remaining-faces-proof.json:street-lot-09-west portrait,3.5,5,"sampled, below tier"
 W0b-LOT-09,gatehouse 09,gatehouse,-12.5,1.7,12.5,north-east,to verify,,,,5,unreviewed
 W0b-LOT-09,gatehouse 09,gatehouse,-12.5,1.7,12.5,south-east,to verify,,,,5,unreviewed
 W0b-LOT-09,gatehouse 09,gatehouse,-12.5,1.7,12.5,south-west,paired corner captures; visual grade pending,west-town-breadth/cross-passages-proof.json:lot-09-south-west desktop,west-town-breadth/cross-passages-proof.json:lot-09-south-west portrait,,5,unreviewed
 W0b-LOT-09,gatehouse 09,gatehouse,-12.5,1.7,12.5,north-west,sampled staged player-height view,west-town-breadth/street-returns-proof.json:lot-09-north-west desktop,west-town-breadth/street-returns-proof.json:lot-09-north-west portrait,4.0,5,"sampled, below tier"
 W0b-LOT-09,gatehouse 09,gatehouse,-12.5,13,12.4,roof plaza outlook,staged roof eye-height; native access pending,west-town-breadth/roofline-proof.json:gatehouse-s-roof-plaza desktop,west-town-breadth/roofline-proof.json:gatehouse-s-roof-plaza portrait,4.5,5,"sampled, below tier"
 W0b-LOT-09,gatehouse 09,gatehouse,-12.57,13,12.65,roof edge,staged roof eye-height; native access pending,west-town-breadth/roofline-proof.json:gatehouse-s-roof-edge desktop,west-town-breadth/roofline-proof.json:gatehouse-s-roof-edge portrait,3.5,5,"sampled, below tier"
-W0b-LOT-10,house 10,house,-122.5,1.7,-53.75,north,to verify,,,,5,unreviewed
-W0b-LOT-10,house 10,house,-122.5,1.7,-53.75,east,to verify,,,,5,unreviewed
-W0b-LOT-10,house 10,house,-122.5,1.7,-53.75,south,staged survey too tight; needs a new camera,west-town-breadth/lot-survey-proof.json:lot-10-south desktop,west-town-breadth/lot-survey-proof.json:lot-10-south portrait,,5,unreviewed
-W0b-LOT-10,house 10,house,-122.5,1.7,-53.75,west,to verify,,,,5,unreviewed
+W0b-LOT-10,house 10,house,-122.5,1.7,-53.75,north,new staged sightline too oblique or tight to grade,west-town-breadth/narrow-sightlines-proof.json:narrow-10-north desktop,west-town-breadth/narrow-sightlines-proof.json:narrow-10-north portrait,,5,unreviewed
+W0b-LOT-10,house 10,house,-122.5,1.7,-53.75,east,new staged sightline too oblique or tight to grade,west-town-breadth/narrow-sightlines-proof.json:narrow-10-east desktop,west-town-breadth/narrow-sightlines-proof.json:narrow-10-east portrait,,5,unreviewed
+W0b-LOT-10,house 10,house,-122.5,1.7,-53.75,south,usable staged look down a narrow side; not native walkthrough,west-town-breadth/narrow-sightlines-proof.json:narrow-10-south desktop,west-town-breadth/narrow-sightlines-proof.json:narrow-10-south portrait,3.5,5,"sampled, below tier"
+W0b-LOT-10,house 10,house,-122.5,1.7,-53.75,west,new staged sightline too oblique or tight to grade,west-town-breadth/narrow-sightlines-proof.json:narrow-10-west desktop,west-town-breadth/narrow-sightlines-proof.json:narrow-10-west portrait,,5,unreviewed
 W0b-LOT-10,house 10,house,-122.5,1.7,-53.75,north-east,to verify,,,,5,unreviewed
 W0b-LOT-10,house 10,house,-122.5,1.7,-53.75,south-east,to verify,,,,5,unreviewed
 W0b-LOT-10,house 10,house,-122.5,1.7,-53.75,south-west,to verify,,,,5,unreviewed
@@ -95,8 +95,8 @@ W0b-LOT-11,house 11,house,-112.0,1.7,-53.25,south-east,sampled staged player-hei
 W0b-LOT-11,house 11,house,-112.0,1.7,-53.25,south-west,paired corner captures; visual grade pending,west-town-breadth/cross-passages-proof.json:lot-11-south-west desktop,west-town-breadth/cross-passages-proof.json:lot-11-south-west portrait,,5,unreviewed
 W0b-LOT-11,house 11,house,-112.0,1.7,-53.25,north-west,to verify,,,,5,unreviewed
 W0b-LOT-12,house 12,house,-102.5,1.7,-53.75,north,to verify,,,,5,unreviewed
-W0b-LOT-12,house 12,house,-102.5,1.7,-53.75,east,paired images captured; visual grade pending,west-town-breadth/street-walls-proof.json:lot-12-east desktop,west-town-breadth/street-walls-proof.json:lot-12-east portrait,,5,unreviewed
-W0b-LOT-12,house 12,house,-102.5,1.7,-53.75,south,portrait crop too tight; reposition camera,west-town-breadth/street-walls-proof.json:lot-12-south desktop,west-town-breadth/street-walls-proof.json:lot-12-south portrait,,5,unreviewed
+W0b-LOT-12,house 12,house,-102.5,1.7,-53.75,east,staged matched eye-level recessed closed bay,west-town-breadth/recessed-bays-proof.json:bay-12-east desktop,west-town-breadth/recessed-bays-proof.json:bay-12-east portrait,3.5,5,"sampled, below tier"
+W0b-LOT-12,house 12,house,-102.5,1.7,-53.75,south,staged sightline still too crowded or obstructed for grade,west-town-breadth/remaining-faces-proof.json:street-lot-12-south desktop,west-town-breadth/remaining-faces-proof.json:street-lot-12-south portrait,,5,unreviewed
 W0b-LOT-12,house 12,house,-102.5,1.7,-53.75,west,to verify,,,,5,unreviewed
 W0b-LOT-12,house 12,house,-102.5,1.7,-53.75,north-east,paired corner captures; visual grade pending,west-town-breadth/cross-passages-proof.json:lot-12-north-east desktop,west-town-breadth/cross-passages-proof.json:lot-12-north-east portrait,,5,unreviewed
 W0b-LOT-12,house 12,house,-102.5,1.7,-53.75,south-east,sampled staged player-height view,west-town-breadth/street-returns-proof.json:lot-12-south-east desktop,west-town-breadth/street-returns-proof.json:lot-12-south-east portrait,3.8,5,"sampled, below tier"
@@ -104,7 +104,7 @@ W0b-LOT-12,house 12,house,-102.5,1.7,-53.75,south-west,to verify,,,,5,unreviewed
 W0b-LOT-12,house 12,house,-102.5,1.7,-53.75,north-west,to verify,,,,5,unreviewed
 W0b-LOT-13,house 13,house,-119.5,1.7,-40.75,north,to verify,,,,5,unreviewed
 W0b-LOT-13,house 13,house,-119.5,1.7,-40.75,east,to verify,,,,5,unreviewed
-W0b-LOT-13,house 13,house,-119.5,1.7,-40.75,south,staged supported player-height view,west-town-breadth/inner-courts-proof.json:street-lot-13-south desktop,west-town-breadth/inner-courts-proof.json:street-lot-13-south portrait,4.0,5,"sampled, below tier"
+W0b-LOT-13,house 13,house,-119.5,1.7,-40.75,south,staged view of closed renovated wall and surround,west-town-breadth/thresholds-proof.json:street-lot-13-south desktop,west-town-breadth/thresholds-proof.json:street-lot-13-south portrait,4.0,5,"sampled, below tier"
 W0b-LOT-13,house 13,house,-119.5,1.7,-40.75,west,to verify,,,,5,unreviewed
 W0b-LOT-13,house 13,house,-119.5,1.7,-40.75,north-east,to verify,,,,5,unreviewed
 W0b-LOT-13,house 13,house,-119.5,1.7,-40.75,south-east,staged player-height; one survey angle,west-town-breadth/lot-survey-proof.json:lot-13-south-east desktop,west-town-breadth/lot-survey-proof.json:lot-13-south-east portrait,4,5,"sampled, below tier"
@@ -112,56 +112,56 @@ W0b-LOT-13,house 13,house,-119.5,1.7,-40.75,south-west,to verify,,,,5,unreviewed
 W0b-LOT-13,house 13,house,-119.5,1.7,-40.75,north-west,to verify,,,,5,unreviewed
 W0b-LOT-14,house 14,house,-105.5,1.7,-40.75,north,staged supported street-level view; direct facade ray,west-town-breadth/street-sightlines-proof.json:street-lot-14-north desktop,west-town-breadth/street-sightlines-proof.json:street-lot-14-north portrait,3.5,5,"sampled, below tier"
 W0b-LOT-14,house 14,house,-105.5,1.7,-40.75,east,staged supported street-level view; direct facade ray,west-town-breadth/street-sightlines-proof.json:street-lot-14-east desktop,west-town-breadth/street-sightlines-proof.json:street-lot-14-east portrait,3.5,5,"sampled, below tier"
-W0b-LOT-14,house 14,house,-105.5,1.7,-40.75,south,staged supported player-height view,west-town-breadth/inner-courts-proof.json:street-lot-14-south desktop,west-town-breadth/inner-courts-proof.json:street-lot-14-south portrait,4.0,5,"sampled, below tier"
+W0b-LOT-14,house 14,house,-105.5,1.7,-40.75,south,staged view of closed renovated wall and surround,west-town-breadth/thresholds-proof.json:street-lot-14-south desktop,west-town-breadth/thresholds-proof.json:street-lot-14-south portrait,4.0,5,"sampled, below tier"
 W0b-LOT-14,house 14,house,-105.5,1.7,-40.75,west,to verify,,,,5,unreviewed
 W0b-LOT-14,house 14,house,-105.5,1.7,-40.75,north-east,staged player-height; one survey angle,west-town-breadth/lot-survey-proof.json:lot-14-north-east desktop,west-town-breadth/lot-survey-proof.json:lot-14-north-east portrait,3.5,5,"sampled, below tier"
-W0b-LOT-14,house 14,house,-105.5,1.7,-40.75,south-east,paired corner captures; visual grade pending,west-town-breadth/cross-passages-proof.json:lot-14-south-east desktop,west-town-breadth/cross-passages-proof.json:lot-14-south-east portrait,,5,unreviewed
-W0b-LOT-14,house 14,house,-105.5,1.7,-40.75,south-west,paired corner captures; visual grade pending,west-town-breadth/cross-passages-proof.json:lot-14-south-west desktop,west-town-breadth/cross-passages-proof.json:lot-14-south-west portrait,,5,unreviewed
+W0b-LOT-14,house 14,house,-105.5,1.7,-40.75,south-east,supported staged corner with both elevations,west-town-breadth/corner-sightlines-proof.json:corner-lot-14-south-east desktop,west-town-breadth/corner-sightlines-proof.json:corner-lot-14-south-east portrait,4,5,"sampled, below tier"
+W0b-LOT-14,house 14,house,-105.5,1.7,-40.75,south-west,paired street snapshots too confined to grade,west-town-breadth/corner-sightlines-proof.json:corner-lot-14-south-west desktop,west-town-breadth/corner-sightlines-proof.json:corner-lot-14-south-west portrait,,5,unreviewed
 W0b-LOT-14,house 14,house,-105.5,1.7,-40.75,north-west,to verify,,,,5,unreviewed
 W0b-LOT-15,house 15,house,-85.5,1.7,-53.25,north,to verify,,,,5,unreviewed
 W0b-LOT-15,house 15,house,-85.5,1.7,-53.25,east,to verify,,,,5,unreviewed
-W0b-LOT-15,house 15,house,-85.5,1.7,-53.25,south,to verify,,,,5,unreviewed
+W0b-LOT-15,house 15,house,-85.5,1.7,-53.25,south,staged sightline still too crowded or obstructed for grade,west-town-breadth/remaining-faces-proof.json:street-lot-15-south desktop,west-town-breadth/remaining-faces-proof.json:street-lot-15-south portrait,,5,unreviewed
 W0b-LOT-15,house 15,house,-85.5,1.7,-53.25,west,sampled staged player-height view,west-town-breadth/frontage-proof.json:mov-frontage desktop,west-town-breadth/frontage-proof.json:mov-frontage portrait,4.0,5,"sampled, below tier"
 W0b-LOT-15,house 15,house,-85.5,1.7,-53.25,north-east,to verify,,,,5,unreviewed
 W0b-LOT-15,house 15,house,-85.5,1.7,-53.25,south-east,to verify,,,,5,unreviewed
 W0b-LOT-15,house 15,house,-85.5,1.7,-53.25,south-west,staged player-height; one survey angle,west-town-breadth/lot-survey-proof.json:lot-15-south-west desktop,west-town-breadth/lot-survey-proof.json:lot-15-south-west portrait,3.5,5,"sampled, below tier"
 W0b-LOT-15,house 15,house,-85.5,1.7,-53.25,north-west,paired corner captures; visual grade pending,west-town-breadth/cross-passages-proof.json:lot-15-north-west desktop,west-town-breadth/cross-passages-proof.json:lot-15-north-west portrait,,5,unreviewed
-W0b-LOT-16,house 16,house,-74.0,1.7,-53.25,north,to verify,,,,5,unreviewed
-W0b-LOT-16,house 16,house,-74.0,1.7,-53.25,east,to verify,,,,5,unreviewed
-W0b-LOT-16,house 16,house,-74.0,1.7,-53.25,south,to verify,,,,5,unreviewed
-W0b-LOT-16,house 16,house,-74.0,1.7,-53.25,west,to verify,,,,5,unreviewed
+W0b-LOT-16,house 16,house,-74.0,1.7,-53.25,north,new staged sightline too oblique or tight to grade,west-town-breadth/narrow-sightlines-proof.json:narrow-16-north desktop,west-town-breadth/narrow-sightlines-proof.json:narrow-16-north portrait,,5,unreviewed
+W0b-LOT-16,house 16,house,-74.0,1.7,-53.25,east,new staged sightline too oblique or tight to grade,west-town-breadth/narrow-sightlines-proof.json:narrow-16-east desktop,west-town-breadth/narrow-sightlines-proof.json:narrow-16-east portrait,,5,unreviewed
+W0b-LOT-16,house 16,house,-74.0,1.7,-53.25,south,usable staged look down a narrow side; not native walkthrough,west-town-breadth/narrow-sightlines-proof.json:narrow-16-south desktop,west-town-breadth/narrow-sightlines-proof.json:narrow-16-south portrait,3.5,5,"sampled, below tier"
+W0b-LOT-16,house 16,house,-74.0,1.7,-53.25,west,new staged sightline too oblique or tight to grade,west-town-breadth/narrow-sightlines-proof.json:narrow-16-west desktop,west-town-breadth/narrow-sightlines-proof.json:narrow-16-west portrait,,5,unreviewed
 W0b-LOT-16,house 16,house,-74.0,1.7,-53.25,north-east,to verify,,,,5,unreviewed
 W0b-LOT-16,house 16,house,-74.0,1.7,-53.25,south-east,to verify,,,,5,unreviewed
 W0b-LOT-16,house 16,house,-74.0,1.7,-53.25,south-west,to verify,,,,5,unreviewed
 W0b-LOT-16,house 16,house,-74.0,1.7,-53.25,north-west,to verify,,,,5,unreviewed
 W0b-LOT-16,house 16,house,-75,1.79,-74.2,north upper exterior,partial upper elevation only; lower face occluded,west-town-breadth/curtain-walls-proof.json:lot16-roofline-outside desktop,west-town-breadth/curtain-walls-proof.json:lot16-roofline-outside portrait,,5,unreviewed
-W0b-LOT-17,house 17,house,-62.0,1.7,-53.25,north,to verify,,,,5,unreviewed
-W0b-LOT-17,house 17,house,-62.0,1.7,-53.25,east,to verify,,,,5,unreviewed
+W0b-LOT-17,house 17,house,-62.0,1.7,-53.25,north,new staged sightline too oblique or tight to grade,west-town-breadth/narrow-sightlines-proof.json:narrow-17-north desktop,west-town-breadth/narrow-sightlines-proof.json:narrow-17-north portrait,,5,unreviewed
+W0b-LOT-17,house 17,house,-62.0,1.7,-53.25,east,usable staged look down a narrow side; not native walkthrough,west-town-breadth/narrow-sightlines-proof.json:narrow-17-east desktop,west-town-breadth/narrow-sightlines-proof.json:narrow-17-east portrait,3.0,5,"sampled, below tier"
 W0b-LOT-17,house 17,house,-62.0,1.7,-53.25,south,to verify,,,,5,unreviewed
-W0b-LOT-17,house 17,house,-62.0,1.7,-53.25,west,to verify,,,,5,unreviewed
+W0b-LOT-17,house 17,house,-62.0,1.7,-53.25,west,new staged sightline too oblique or tight to grade,west-town-breadth/narrow-sightlines-proof.json:narrow-17-west desktop,west-town-breadth/narrow-sightlines-proof.json:narrow-17-west portrait,,5,unreviewed
 W0b-LOT-17,house 17,house,-62.0,1.7,-53.25,north-east,staged survey too tight; needs a new camera,west-town-breadth/lot-survey-proof.json:lot-17-north-east desktop,west-town-breadth/lot-survey-proof.json:lot-17-north-east portrait,,5,unreviewed
 W0b-LOT-17,house 17,house,-62.0,1.7,-53.25,south-east,to verify,,,,5,unreviewed
 W0b-LOT-17,house 17,house,-62.0,1.7,-53.25,south-west,to verify,,,,5,unreviewed
 W0b-LOT-17,house 17,house,-62.0,1.7,-53.25,north-west,to verify,,,,5,unreviewed
 W0b-LOT-18,house 18,house,-47.0,1.7,-53.75,north,to verify,,,,5,unreviewed
-W0b-LOT-18,house 18,house,-47.0,1.7,-53.75,east,to verify,,,,5,unreviewed
+W0b-LOT-18,house 18,house,-47.0,1.7,-53.75,east,staged matched eye-level recessed closed bay,west-town-breadth/recessed-bays-proof.json:bay-18-east desktop,west-town-breadth/recessed-bays-proof.json:bay-18-east portrait,3.5,5,"sampled, below tier"
 W0b-LOT-18,house 18,house,-47.0,1.7,-53.75,south,to verify,,,,5,unreviewed
 W0b-LOT-18,house 18,house,-47.0,1.7,-53.75,west,to verify,,,,5,unreviewed
 W0b-LOT-18,house 18,house,-47.0,1.7,-53.75,north-east,to verify,,,,5,unreviewed
 W0b-LOT-18,house 18,house,-47.0,1.7,-53.75,south-east,staged matched survey viewpoint,west-town-breadth/residential-corners-proof.json:lot-18-south-east desktop,west-town-breadth/residential-corners-proof.json:lot-18-south-east portrait,4,5,"sampled, below tier"
 W0b-LOT-18,house 18,house,-47.0,1.7,-53.75,south-west,to verify,,,,5,unreviewed
 W0b-LOT-18,house 18,house,-47.0,1.7,-53.75,north-west,to verify,,,,5,unreviewed
-W0b-LOT-19,house 19,house,-85.5,1.7,-40.75,north,paired approach captures too confined to grade,west-town-breadth/street-sightlines-proof.json:street-lot-19-north desktop,west-town-breadth/street-sightlines-proof.json:street-lot-19-north portrait,,5,unreviewed
+W0b-LOT-19,house 19,house,-85.5,1.7,-40.75,north,staged sightline still too crowded or obstructed for grade,west-town-breadth/remaining-faces-proof.json:street-lot-19-north desktop,west-town-breadth/remaining-faces-proof.json:street-lot-19-north portrait,,5,unreviewed
 W0b-LOT-19,house 19,house,-85.5,1.7,-40.75,east,to verify,,,,5,unreviewed
 W0b-LOT-19,house 19,house,-85.5,1.7,-40.75,south,staged supported street-level view; direct facade ray,west-town-breadth/street-sightlines-proof.json:street-lot-19-south desktop,west-town-breadth/street-sightlines-proof.json:street-lot-19-south portrait,3.5,5,"sampled, below tier"
 W0b-LOT-19,house 19,house,-85.5,1.7,-40.75,west,staged supported street-level view; direct facade ray,west-town-breadth/street-sightlines-proof.json:street-lot-19-west desktop,west-town-breadth/street-sightlines-proof.json:street-lot-19-west portrait,3.8,5,"sampled, below tier"
 W0b-LOT-19,house 19,house,-85.5,1.7,-40.75,north-east,to verify,,,,5,unreviewed
 W0b-LOT-19,house 19,house,-85.5,1.7,-40.75,south-east,to verify,,,,5,unreviewed
-W0b-LOT-19,house 19,house,-85.5,1.7,-40.75,south-west,to verify,,,,5,unreviewed
+W0b-LOT-19,house 19,house,-85.5,1.7,-40.75,south-west,supported staged corner with both elevations,west-town-breadth/corner-sightlines-proof.json:corner-lot-19-south-west desktop,west-town-breadth/corner-sightlines-proof.json:corner-lot-19-south-west portrait,3,5,"sampled, below tier"
 W0b-LOT-19,house 19,house,-85.5,1.7,-40.75,north-west,staged player-height; one survey angle,west-town-breadth/lot-survey-proof.json:lot-19-north-west desktop,west-town-breadth/lot-survey-proof.json:lot-19-north-west portrait,4,5,"sampled, below tier"
 W0b-LOT-20,house 20,house,-72.5,1.7,-41.75,north,to verify,,,,5,unreviewed
 W0b-LOT-20,house 20,house,-72.5,1.7,-41.75,east,to verify,,,,5,unreviewed
-W0b-LOT-20,house 20,house,-72.5,1.7,-41.75,south,staged supported player-height view,west-town-breadth/inner-courts-proof.json:street-lot-20-south desktop,west-town-breadth/inner-courts-proof.json:street-lot-20-south portrait,4.0,5,"sampled, below tier"
+W0b-LOT-20,house 20,house,-72.5,1.7,-41.75,south,staged view of closed renovated wall and surround,west-town-breadth/thresholds-proof.json:street-lot-20-south desktop,west-town-breadth/thresholds-proof.json:street-lot-20-south portrait,4.0,5,"sampled, below tier"
 W0b-LOT-20,house 20,house,-72.5,1.7,-41.75,west,to verify,,,,5,unreviewed
 W0b-LOT-20,house 20,house,-72.5,1.7,-41.75,north-east,to verify,,,,5,unreviewed
 W0b-LOT-20,house 20,house,-72.5,1.7,-41.75,south-east,to verify,,,,5,unreviewed
@@ -169,53 +169,53 @@ W0b-LOT-20,house 20,house,-72.5,1.7,-41.75,south-west,to verify,,,,5,unreviewed
 W0b-LOT-20,house 20,house,-72.5,1.7,-41.75,north-west,to verify,,,,5,unreviewed
 W0b-LOT-21,house 21,house,-60.0,1.7,-41.75,north,to verify,,,,5,unreviewed
 W0b-LOT-21,house 21,house,-60.0,1.7,-41.75,east,to verify,,,,5,unreviewed
-W0b-LOT-21,house 21,house,-60.0,1.7,-41.75,south,paired approach captures too confined to grade,west-town-breadth/street-sightlines-proof.json:street-lot-21-south desktop,west-town-breadth/street-sightlines-proof.json:street-lot-21-south portrait,,5,unreviewed
+W0b-LOT-21,house 21,house,-60.0,1.7,-41.75,south,staged sightline still too crowded or obstructed for grade,west-town-breadth/remaining-faces-proof.json:street-lot-21-south desktop,west-town-breadth/remaining-faces-proof.json:street-lot-21-south portrait,,5,unreviewed
 W0b-LOT-21,house 21,house,-60.0,1.7,-41.75,west,to verify,,,,5,unreviewed
 W0b-LOT-21,house 21,house,-60.0,1.7,-41.75,north-east,to verify,,,,5,unreviewed
 W0b-LOT-21,house 21,house,-60.0,1.7,-41.75,south-east,to verify,,,,5,unreviewed
 W0b-LOT-21,house 21,house,-60.0,1.7,-41.75,south-west,staged player-height; one survey angle,west-town-breadth/lot-survey-proof.json:lot-21-south-west desktop,west-town-breadth/lot-survey-proof.json:lot-21-south-west portrait,4,5,"sampled, below tier"
 W0b-LOT-21,house 21,house,-60.0,1.7,-41.75,north-west,to verify,,,,5,unreviewed
 W0b-LOT-22,house 22,house,-48.5,1.7,-41.75,north,to verify,,,,5,unreviewed
-W0b-LOT-22,house 22,house,-48.5,1.7,-41.75,east,to verify,,,,5,unreviewed
-W0b-LOT-22,house 22,house,-48.5,1.7,-41.75,south,to verify,,,,5,unreviewed
+W0b-LOT-22,house 22,house,-48.5,1.7,-41.75,east,staged supported street view with direct facade first hits,west-town-breadth/remaining-faces-proof.json:street-lot-22-east desktop,west-town-breadth/remaining-faces-proof.json:street-lot-22-east portrait,3.5,5,"sampled, below tier"
+W0b-LOT-22,house 22,house,-48.5,1.7,-41.75,south,staged sightline still too crowded or obstructed for grade,west-town-breadth/remaining-faces-proof.json:street-lot-22-south desktop,west-town-breadth/remaining-faces-proof.json:street-lot-22-south portrait,,5,unreviewed
 W0b-LOT-22,house 22,house,-48.5,1.7,-41.75,west,to verify,,,,5,unreviewed
 W0b-LOT-22,house 22,house,-48.5,1.7,-41.75,north-east,staged matched survey viewpoint,west-town-breadth/residential-corners-proof.json:lot-22-north-east desktop,west-town-breadth/residential-corners-proof.json:lot-22-north-east portrait,3.8,5,"sampled, below tier"
-W0b-LOT-22,house 22,house,-48.5,1.7,-41.75,south-east,to verify,,,,5,unreviewed
+W0b-LOT-22,house 22,house,-48.5,1.7,-41.75,south-east,supported staged corner with both elevations,west-town-breadth/corner-sightlines-proof.json:corner-lot-22-south-east desktop,west-town-breadth/corner-sightlines-proof.json:corner-lot-22-south-east portrait,4,5,"sampled, below tier"
 W0b-LOT-22,house 22,house,-48.5,1.7,-41.75,south-west,to verify,,,,5,unreviewed
 W0b-LOT-22,house 22,house,-48.5,1.7,-41.75,north-west,to verify,,,,5,unreviewed
-W0b-LOT-23,house 23,house,-84.0,1.7,-25.5,north,to verify,,,,5,unreviewed
-W0b-LOT-23,house 23,house,-84.0,1.7,-25.5,east,to verify,,,,5,unreviewed
+W0b-LOT-23,house 23,house,-84.0,1.7,-25.5,north,staged sightline still too crowded or obstructed for grade,west-town-breadth/remaining-faces-proof.json:street-lot-23-north desktop,west-town-breadth/remaining-faces-proof.json:street-lot-23-north portrait,,5,unreviewed
+W0b-LOT-23,house 23,house,-84.0,1.7,-25.5,east,staged matched eye-level recessed closed bay,west-town-breadth/recessed-bays-proof.json:bay-23-east desktop,west-town-breadth/recessed-bays-proof.json:bay-23-east portrait,4.0,5,"sampled, below tier"
 W0b-LOT-23,house 23,house,-84.0,1.7,-25.5,south,to verify,,,,5,unreviewed
-W0b-LOT-23,house 23,house,-84.0,1.7,-25.5,west,to verify,,,,5,unreviewed
-W0b-LOT-23,house 23,house,-84.0,1.7,-25.5,north-east,to verify,,,,5,unreviewed
-W0b-LOT-23,house 23,house,-84.0,1.7,-25.5,south-east,to verify,,,,5,unreviewed
-W0b-LOT-23,house 23,house,-84.0,1.7,-25.5,south-west,to verify,,,,5,unreviewed
+W0b-LOT-23,house 23,house,-84.0,1.7,-25.5,west,staged supported street view with direct facade first hits,west-town-breadth/remaining-faces-proof.json:street-lot-23-west desktop,west-town-breadth/remaining-faces-proof.json:street-lot-23-west portrait,3.5,5,"sampled, below tier"
+W0b-LOT-23,house 23,house,-84.0,1.7,-25.5,north-east,supported staged corner with both elevations,west-town-breadth/corner-sightlines-proof.json:corner-lot-23-north-east desktop,west-town-breadth/corner-sightlines-proof.json:corner-lot-23-north-east portrait,3.5,5,"sampled, below tier"
+W0b-LOT-23,house 23,house,-84.0,1.7,-25.5,south-east,paired street snapshots too confined to grade,west-town-breadth/corner-sightlines-proof.json:corner-lot-23-south-east desktop,west-town-breadth/corner-sightlines-proof.json:corner-lot-23-south-east portrait,,5,unreviewed
+W0b-LOT-23,house 23,house,-84.0,1.7,-25.5,south-west,supported staged corner with both elevations,west-town-breadth/corner-sightlines-proof.json:corner-lot-23-south-west desktop,west-town-breadth/corner-sightlines-proof.json:corner-lot-23-south-west portrait,3.5,5,"sampled, below tier"
 W0b-LOT-23,house 23,house,-84.0,1.7,-25.5,north-west,staged player-height; one survey angle,west-town-breadth/lot-survey-proof.json:lot-23-north-west desktop,west-town-breadth/lot-survey-proof.json:lot-23-north-west portrait,4,5,"sampled, below tier"
 W0b-LOT-24,house 24,house,-60.5,1.7,-26.5,north,to verify,,,,5,unreviewed
 W0b-LOT-24,house 24,house,-60.5,1.7,-26.5,east,to verify,,,,5,unreviewed
 W0b-LOT-24,house 24,house,-60.5,1.7,-26.5,south,to verify,,,,5,unreviewed
-W0b-LOT-24,house 24,house,-60.5,1.7,-26.5,west,to verify,,,,5,unreviewed
+W0b-LOT-24,house 24,house,-60.5,1.7,-26.5,west,staged matched eye-level recessed closed bay,west-town-breadth/recessed-bays-proof.json:bay-24-west desktop,west-town-breadth/recessed-bays-proof.json:bay-24-west portrait,4.0,5,"sampled, below tier"
 W0b-LOT-24,house 24,house,-60.5,1.7,-26.5,north-east,to verify,,,,5,unreviewed
-W0b-LOT-24,house 24,house,-60.5,1.7,-26.5,south-east,to verify,,,,5,unreviewed
+W0b-LOT-24,house 24,house,-60.5,1.7,-26.5,south-east,paired street snapshots too confined to grade,west-town-breadth/corner-sightlines-proof.json:corner-lot-24-south-east desktop,west-town-breadth/corner-sightlines-proof.json:corner-lot-24-south-east portrait,,5,unreviewed
 W0b-LOT-24,house 24,house,-60.5,1.7,-26.5,south-west,to verify,,,,5,unreviewed
 W0b-LOT-24,house 24,house,-60.5,1.7,-26.5,north-west,staged player-height; one survey angle,west-town-breadth/lot-survey-proof.json:lot-24-north-west desktop,west-town-breadth/lot-survey-proof.json:lot-24-north-west portrait,4,5,"sampled, below tier"
-W0b-LOT-25,house 25,house,-49.0,1.7,-26.0,north,to verify,,,,5,unreviewed
-W0b-LOT-25,house 25,house,-49.0,1.7,-26.0,east,to verify,,,,5,unreviewed
-W0b-LOT-25,house 25,house,-49.0,1.7,-26.0,south,to verify,,,,5,unreviewed
+W0b-LOT-25,house 25,house,-49.0,1.7,-26.0,north,staged sightline still too crowded or obstructed for grade,west-town-breadth/remaining-faces-proof.json:street-lot-25-north desktop,west-town-breadth/remaining-faces-proof.json:street-lot-25-north portrait,,5,unreviewed
+W0b-LOT-25,house 25,house,-49.0,1.7,-26.0,east,staged sightline still too crowded or obstructed for grade,west-town-breadth/remaining-faces-proof.json:street-lot-25-east desktop,west-town-breadth/remaining-faces-proof.json:street-lot-25-east portrait,,5,unreviewed
+W0b-LOT-25,house 25,house,-49.0,1.7,-26.0,south,staged supported street view with direct facade first hits,west-town-breadth/remaining-faces-proof.json:street-lot-25-south desktop,west-town-breadth/remaining-faces-proof.json:street-lot-25-south portrait,3.5,5,"sampled, below tier"
 W0b-LOT-25,house 25,house,-49.0,1.7,-26.0,west,to verify,,,,5,unreviewed
 W0b-LOT-25,house 25,house,-49.0,1.7,-26.0,north-east,staged player-height; one survey angle,west-town-breadth/lot-survey-proof.json:lot-25-north-east desktop,west-town-breadth/lot-survey-proof.json:lot-25-north-east portrait,4,5,"sampled, below tier"
-W0b-LOT-25,house 25,house,-49.0,1.7,-26.0,south-east,to verify,,,,5,unreviewed
+W0b-LOT-25,house 25,house,-49.0,1.7,-26.0,south-east,paired street snapshots too confined to grade,west-town-breadth/corner-sightlines-proof.json:corner-lot-25-south-east desktop,west-town-breadth/corner-sightlines-proof.json:corner-lot-25-south-east portrait,,5,unreviewed
 W0b-LOT-25,house 25,house,-49.0,1.7,-26.0,south-west,to verify,,,,5,unreviewed
 W0b-LOT-25,house 25,house,-49.0,1.7,-26.0,north-west,to verify,,,,5,unreviewed
-W0b-LOT-26,house 26,house,-19.5,1.7,-25.5,north,to verify,,,,5,unreviewed
+W0b-LOT-26,house 26,house,-19.5,1.7,-25.5,north,staged supported street view with direct facade first hits,west-town-breadth/remaining-faces-proof.json:street-lot-26-north desktop,west-town-breadth/remaining-faces-proof.json:street-lot-26-north portrait,3.5,5,"sampled, below tier"
 W0b-LOT-26,house 26,house,-19.5,1.7,-25.5,east,to verify,,,,5,unreviewed
-W0b-LOT-26,house 26,house,-19.5,1.7,-25.5,south,to verify,,,,5,unreviewed
-W0b-LOT-26,house 26,house,-19.5,1.7,-25.5,west,to verify,,,,5,unreviewed
+W0b-LOT-26,house 26,house,-19.5,1.7,-25.5,south,staged supported street view with direct facade first hits,west-town-breadth/remaining-faces-proof.json:street-lot-26-south desktop,west-town-breadth/remaining-faces-proof.json:street-lot-26-south portrait,3.5,5,"sampled, below tier"
+W0b-LOT-26,house 26,house,-19.5,1.7,-25.5,west,staged supported street view with direct facade first hits,west-town-breadth/remaining-faces-proof.json:street-lot-26-west desktop,west-town-breadth/remaining-faces-proof.json:street-lot-26-west portrait,3.5,5,"sampled, below tier"
 W0b-LOT-26,house 26,house,-19.5,1.7,-25.5,north-east,to verify,,,,5,unreviewed
 W0b-LOT-26,house 26,house,-19.5,1.7,-25.5,south-east,to verify,,,,5,unreviewed
-W0b-LOT-26,house 26,house,-19.5,1.7,-25.5,south-west,to verify,,,,5,unreviewed
+W0b-LOT-26,house 26,house,-19.5,1.7,-25.5,south-west,paired street snapshots too confined to grade,west-town-breadth/corner-sightlines-proof.json:corner-lot-26-south-west desktop,west-town-breadth/corner-sightlines-proof.json:corner-lot-26-south-west portrait,,5,unreviewed
 W0b-LOT-26,house 26,house,-19.5,1.7,-25.5,north-west,staged matched survey viewpoint,west-town-breadth/residential-corners-proof.json:lot-26-north-west desktop,west-town-breadth/residential-corners-proof.json:lot-26-north-west portrait,3.5,5,"sampled, below tier"
-W0b-LOT-27,house 27,house,-119.5,1.7,26.0,north,staged supported player-height view,west-town-breadth/street-fabric-proof.json:street-lot-27-north desktop,west-town-breadth/street-fabric-proof.json:street-lot-27-north portrait,3.5,5,"sampled, below tier"
+W0b-LOT-27,house 27,house,-119.5,1.7,26.0,north,staged view of closed renovated wall and surround,west-town-breadth/thresholds-proof.json:street-lot-27-north desktop,west-town-breadth/thresholds-proof.json:street-lot-27-north portrait,4.0,5,"sampled, below tier"
 W0b-LOT-27,house 27,house,-119.5,1.7,26.0,east,to verify,,,,5,unreviewed
 W0b-LOT-27,house 27,house,-119.5,1.7,26.0,south,to verify,,,,5,unreviewed
 W0b-LOT-27,house 27,house,-119.5,1.7,26.0,west,to verify,,,,5,unreviewed
@@ -223,18 +223,18 @@ W0b-LOT-27,house 27,house,-119.5,1.7,26.0,north-east,to verify,,,,5,unreviewed
 W0b-LOT-27,house 27,house,-119.5,1.7,26.0,south-east,staged survey too tight; needs a new camera,west-town-breadth/lot-survey-proof.json:lot-27-south-east desktop,west-town-breadth/lot-survey-proof.json:lot-27-south-east portrait,,5,unreviewed
 W0b-LOT-27,house 27,house,-119.5,1.7,26.0,south-west,to verify,,,,5,unreviewed
 W0b-LOT-27,house 27,house,-119.5,1.7,26.0,north-west,to verify,,,,5,unreviewed
-W0b-LOT-28,house 28,house,-105.5,1.7,25.5,north,paired approach captures too confined to grade,west-town-breadth/street-sightlines-proof.json:street-lot-28-north desktop,west-town-breadth/street-sightlines-proof.json:street-lot-28-north portrait,,5,unreviewed
-W0b-LOT-28,house 28,house,-105.5,1.7,25.5,east,staged supported player-height view,west-town-breadth/street-fabric-proof.json:street-lot-28-east desktop,west-town-breadth/street-fabric-proof.json:street-lot-28-east portrait,3.5,5,"sampled, below tier"
+W0b-LOT-28,house 28,house,-105.5,1.7,25.5,north,staged sightline still too crowded or obstructed for grade,west-town-breadth/remaining-faces-proof.json:street-lot-28-north desktop,west-town-breadth/remaining-faces-proof.json:street-lot-28-north portrait,,5,unreviewed
+W0b-LOT-28,house 28,house,-105.5,1.7,25.5,east,staged view of closed renovated wall and surround,west-town-breadth/thresholds-proof.json:street-lot-28-east desktop,west-town-breadth/thresholds-proof.json:street-lot-28-east portrait,3.8,5,"sampled, below tier"
 W0b-LOT-28,house 28,house,-105.5,1.7,25.5,south,staged supported street-level view; direct facade ray,west-town-breadth/street-sightlines-proof.json:street-lot-28-south desktop,west-town-breadth/street-sightlines-proof.json:street-lot-28-south portrait,3.8,5,"sampled, below tier"
 W0b-LOT-28,house 28,house,-105.5,1.7,25.5,west,to verify,,,,5,unreviewed
 W0b-LOT-28,house 28,house,-105.5,1.7,25.5,north-east,staged matched survey viewpoint,west-town-breadth/residential-corners-proof.json:lot-28-north-east desktop,west-town-breadth/residential-corners-proof.json:lot-28-north-east portrait,3.8,5,"sampled, below tier"
-W0b-LOT-28,house 28,house,-105.5,1.7,25.5,south-east,paired corner captures; visual grade pending,west-town-breadth/cross-passages-proof.json:lot-28-south-east desktop,west-town-breadth/cross-passages-proof.json:lot-28-south-east portrait,,5,unreviewed
+W0b-LOT-28,house 28,house,-105.5,1.7,25.5,south-east,supported staged corner with both elevations,west-town-breadth/corner-sightlines-proof.json:corner-lot-28-south-east desktop,west-town-breadth/corner-sightlines-proof.json:corner-lot-28-south-east portrait,4,5,"sampled, below tier"
 W0b-LOT-28,house 28,house,-105.5,1.7,25.5,south-west,paired corner captures; visual grade pending,west-town-breadth/cross-passages-proof.json:lot-28-south-west desktop,west-town-breadth/cross-passages-proof.json:lot-28-south-west portrait,,5,unreviewed
 W0b-LOT-28,house 28,house,-105.5,1.7,25.5,north-west,sampled staged player-height view,west-town-breadth/street-returns-proof.json:lot-28-north-west desktop,west-town-breadth/street-returns-proof.json:lot-28-north-west portrait,3.8,5,"sampled, below tier"
-W0b-LOT-29,house 29,house,-120.5,1.7,41.25,north,to verify,,,,5,unreviewed
-W0b-LOT-29,house 29,house,-120.5,1.7,41.25,east,to verify,,,,5,unreviewed
-W0b-LOT-29,house 29,house,-120.5,1.7,41.25,south,to verify,,,,5,unreviewed
-W0b-LOT-29,house 29,house,-120.5,1.7,41.25,west,to verify,,,,5,unreviewed
+W0b-LOT-29,house 29,house,-120.5,1.7,41.25,north,usable staged look down a narrow side; not native walkthrough,west-town-breadth/narrow-sightlines-proof.json:narrow-29-north desktop,west-town-breadth/narrow-sightlines-proof.json:narrow-29-north portrait,3.5,5,"sampled, below tier"
+W0b-LOT-29,house 29,house,-120.5,1.7,41.25,east,new staged sightline too oblique or tight to grade,west-town-breadth/narrow-sightlines-proof.json:narrow-29-east desktop,west-town-breadth/narrow-sightlines-proof.json:narrow-29-east portrait,,5,unreviewed
+W0b-LOT-29,house 29,house,-120.5,1.7,41.25,south,new staged sightline too oblique or tight to grade,west-town-breadth/narrow-sightlines-proof.json:narrow-29-south desktop,west-town-breadth/narrow-sightlines-proof.json:narrow-29-south portrait,,5,unreviewed
+W0b-LOT-29,house 29,house,-120.5,1.7,41.25,west,new staged sightline too oblique or tight to grade,west-town-breadth/narrow-sightlines-proof.json:narrow-29-west desktop,west-town-breadth/narrow-sightlines-proof.json:narrow-29-west portrait,,5,unreviewed
 W0b-LOT-29,house 29,house,-120.5,1.7,41.25,north-east,staged survey too tight; needs a new camera,west-town-breadth/lot-survey-proof.json:lot-29-north-east desktop,west-town-breadth/lot-survey-proof.json:lot-29-north-east portrait,,5,unreviewed
 W0b-LOT-29,house 29,house,-120.5,1.7,41.25,south-east,to verify,,,,5,unreviewed
 W0b-LOT-29,house 29,house,-120.5,1.7,41.25,south-west,to verify,,,,5,unreviewed
@@ -247,10 +247,10 @@ W0b-LOT-30,house 30,house,-106.5,1.7,41.75,north-east,staged matched survey view
 W0b-LOT-30,house 30,house,-106.5,1.7,41.75,south-east,sampled staged player-height view,west-town-breadth/street-returns-proof.json:lot-30-south-east desktop,west-town-breadth/street-returns-proof.json:lot-30-south-east portrait,3.5,5,"sampled, below tier"
 W0b-LOT-30,house 30,house,-106.5,1.7,41.75,south-west,to verify,,,,5,unreviewed
 W0b-LOT-30,house 30,house,-106.5,1.7,41.75,north-west,paired corner captures; visual grade pending,west-town-breadth/cross-passages-proof.json:lot-30-north-west desktop,west-town-breadth/cross-passages-proof.json:lot-30-north-west portrait,,5,unreviewed
-W0b-LOT-31,house 31,house,-119.5,1.7,53.25,north,to verify,,,,5,unreviewed
-W0b-LOT-31,house 31,house,-119.5,1.7,53.25,east,to verify,,,,5,unreviewed
-W0b-LOT-31,house 31,house,-119.5,1.7,53.25,south,to verify,,,,5,unreviewed
-W0b-LOT-31,house 31,house,-119.5,1.7,53.25,west,to verify,,,,5,unreviewed
+W0b-LOT-31,house 31,house,-119.5,1.7,53.25,north,new staged sightline too oblique or tight to grade,west-town-breadth/narrow-sightlines-proof.json:narrow-31-north desktop,west-town-breadth/narrow-sightlines-proof.json:narrow-31-north portrait,,5,unreviewed
+W0b-LOT-31,house 31,house,-119.5,1.7,53.25,east,new staged sightline too oblique or tight to grade,west-town-breadth/narrow-sightlines-proof.json:narrow-31-east desktop,west-town-breadth/narrow-sightlines-proof.json:narrow-31-east portrait,,5,unreviewed
+W0b-LOT-31,house 31,house,-119.5,1.7,53.25,south,new staged sightline too oblique or tight to grade,west-town-breadth/narrow-sightlines-proof.json:narrow-31-south desktop,west-town-breadth/narrow-sightlines-proof.json:narrow-31-south portrait,,5,unreviewed
+W0b-LOT-31,house 31,house,-119.5,1.7,53.25,west,new staged sightline too oblique or tight to grade,west-town-breadth/narrow-sightlines-proof.json:narrow-31-west desktop,west-town-breadth/narrow-sightlines-proof.json:narrow-31-west portrait,,5,unreviewed
 W0b-LOT-31,house 31,house,-119.5,1.7,53.25,north-east,to verify,,,,5,unreviewed
 W0b-LOT-31,house 31,house,-119.5,1.7,53.25,south-east,to verify,,,,5,unreviewed
 W0b-LOT-31,house 31,house,-119.5,1.7,53.25,south-west,to verify,,,,5,unreviewed
@@ -264,41 +264,41 @@ W0b-LOT-32,house 32,house,-105.5,1.7,54.25,north-east,sampled staged player-heig
 W0b-LOT-32,house 32,house,-105.5,1.7,54.25,south-east,paired corner captures; visual grade pending,west-town-breadth/cross-passages-proof.json:lot-32-south-east desktop,west-town-breadth/cross-passages-proof.json:lot-32-south-east portrait,,5,unreviewed
 W0b-LOT-32,house 32,house,-105.5,1.7,54.25,south-west,to verify,,,,5,unreviewed
 W0b-LOT-32,house 32,house,-105.5,1.7,54.25,north-west,to verify,,,,5,unreviewed
-W0b-LOT-33,house 33,house,-86.0,1.7,26.5,north,to verify,,,,5,unreviewed
-W0b-LOT-33,house 33,house,-86.0,1.7,26.5,east,to verify,,,,5,unreviewed
-W0b-LOT-33,house 33,house,-86.0,1.7,26.5,south,to verify,,,,5,unreviewed
-W0b-LOT-33,house 33,house,-86.0,1.7,26.5,west,to verify,,,,5,unreviewed
-W0b-LOT-33,house 33,house,-86.0,1.7,26.5,north-east,to verify,,,,5,unreviewed
-W0b-LOT-33,house 33,house,-86.0,1.7,26.5,south-east,to verify,,,,5,unreviewed
-W0b-LOT-33,house 33,house,-86.0,1.7,26.5,south-west,to verify,,,,5,unreviewed
+W0b-LOT-33,house 33,house,-86.0,1.7,26.5,north,staged sightline still too crowded or obstructed for grade,west-town-breadth/remaining-faces-proof.json:street-lot-33-north desktop,west-town-breadth/remaining-faces-proof.json:street-lot-33-north portrait,,5,unreviewed
+W0b-LOT-33,house 33,house,-86.0,1.7,26.5,east,staged supported street view with direct facade first hits,west-town-breadth/remaining-faces-proof.json:street-lot-33-east desktop,west-town-breadth/remaining-faces-proof.json:street-lot-33-east portrait,4,5,"sampled, below tier"
+W0b-LOT-33,house 33,house,-86.0,1.7,26.5,south,staged sightline still too crowded or obstructed for grade,west-town-breadth/remaining-faces-proof.json:street-lot-33-south desktop,west-town-breadth/remaining-faces-proof.json:street-lot-33-south portrait,,5,unreviewed
+W0b-LOT-33,house 33,house,-86.0,1.7,26.5,west,staged sightline still too crowded or obstructed for grade,west-town-breadth/remaining-faces-proof.json:street-lot-33-west desktop,west-town-breadth/remaining-faces-proof.json:street-lot-33-west portrait,,5,unreviewed
+W0b-LOT-33,house 33,house,-86.0,1.7,26.5,north-east,staged view of closed renovated wall and surround,west-town-breadth/thresholds-proof.json:corner-lot-33-north-east desktop,west-town-breadth/thresholds-proof.json:corner-lot-33-north-east portrait,3.5,5,"sampled, below tier"
+W0b-LOT-33,house 33,house,-86.0,1.7,26.5,south-east,supported staged corner with both elevations,west-town-breadth/corner-sightlines-proof.json:corner-lot-33-south-east desktop,west-town-breadth/corner-sightlines-proof.json:corner-lot-33-south-east portrait,3.5,5,"sampled, below tier"
+W0b-LOT-33,house 33,house,-86.0,1.7,26.5,south-west,supported staged corner with both elevations,west-town-breadth/corner-sightlines-proof.json:corner-lot-33-south-west desktop,west-town-breadth/corner-sightlines-proof.json:corner-lot-33-south-west portrait,3.5,5,"sampled, below tier"
 W0b-LOT-33,house 33,house,-86.0,1.7,26.5,north-west,staged matched survey viewpoint,west-town-breadth/residential-corners-proof.json:lot-33-north-west desktop,west-town-breadth/residential-corners-proof.json:lot-33-north-west portrait,3.8,5,"sampled, below tier"
-W0b-LOT-34,house 34,house,-49.0,1.7,26.0,north,to verify,,,,5,unreviewed
-W0b-LOT-34,house 34,house,-49.0,1.7,26.0,east,to verify,,,,5,unreviewed
-W0b-LOT-34,house 34,house,-49.0,1.7,26.0,south,to verify,,,,5,unreviewed
-W0b-LOT-34,house 34,house,-49.0,1.7,26.0,west,to verify,,,,5,unreviewed
-W0b-LOT-34,house 34,house,-49.0,1.7,26.0,north-east,to verify,,,,5,unreviewed
+W0b-LOT-34,house 34,house,-49.0,1.7,26.0,north,staged sightline still too crowded or obstructed for grade,west-town-breadth/remaining-faces-proof.json:street-lot-34-north desktop,west-town-breadth/remaining-faces-proof.json:street-lot-34-north portrait,,5,unreviewed
+W0b-LOT-34,house 34,house,-49.0,1.7,26.0,east,staged matched eye-level recessed closed bay,west-town-breadth/recessed-bays-proof.json:bay-34-east desktop,west-town-breadth/recessed-bays-proof.json:bay-34-east portrait,3.5,5,"sampled, below tier"
+W0b-LOT-34,house 34,house,-49.0,1.7,26.0,south,staged sightline still too crowded or obstructed for grade,west-town-breadth/remaining-faces-proof.json:street-lot-34-south desktop,west-town-breadth/remaining-faces-proof.json:street-lot-34-south portrait,,5,unreviewed
+W0b-LOT-34,house 34,house,-49.0,1.7,26.0,west,staged matched eye-level recessed closed bay,west-town-breadth/recessed-bays-proof.json:bay-34-west desktop,west-town-breadth/recessed-bays-proof.json:bay-34-west portrait,3.5,5,"sampled, below tier"
+W0b-LOT-34,house 34,house,-49.0,1.7,26.0,north-east,paired street snapshots too confined to grade,west-town-breadth/corner-sightlines-proof.json:corner-lot-34-north-east desktop,west-town-breadth/corner-sightlines-proof.json:corner-lot-34-north-east portrait,,5,unreviewed
 W0b-LOT-34,house 34,house,-49.0,1.7,26.0,south-east,staged player-height; one survey angle,west-town-breadth/lot-survey-proof.json:lot-34-south-east desktop,west-town-breadth/lot-survey-proof.json:lot-34-south-east portrait,4,5,"sampled, below tier"
-W0b-LOT-34,house 34,house,-49.0,1.7,26.0,south-west,to verify,,,,5,unreviewed
+W0b-LOT-34,house 34,house,-49.0,1.7,26.0,south-west,supported staged corner with both elevations,west-town-breadth/corner-sightlines-proof.json:corner-lot-34-south-west desktop,west-town-breadth/corner-sightlines-proof.json:corner-lot-34-south-west portrait,3.5,5,"sampled, below tier"
 W0b-LOT-34,house 34,house,-49.0,1.7,26.0,north-west,to verify,,,,5,unreviewed
-W0b-LOT-35,house 35,house,-84.5,1.7,41.25,north,staged supported street-level view; direct facade ray,west-town-breadth/street-sightlines-proof.json:street-lot-35-north desktop,west-town-breadth/street-sightlines-proof.json:street-lot-35-north portrait,3.5,5,"sampled, below tier"
+W0b-LOT-35,house 35,house,-84.5,1.7,41.25,north,staged view of closed renovated wall and surround,west-town-breadth/thresholds-proof.json:street-lot-35-north desktop,west-town-breadth/thresholds-proof.json:street-lot-35-north portrait,4.0,5,"sampled, below tier"
 W0b-LOT-35,house 35,house,-84.5,1.7,41.25,east,to verify,,,,5,unreviewed
-W0b-LOT-35,house 35,house,-84.5,1.7,41.25,south,paired approach captures too confined to grade,west-town-breadth/street-sightlines-proof.json:street-lot-35-south desktop,west-town-breadth/street-sightlines-proof.json:street-lot-35-south portrait,,5,unreviewed
+W0b-LOT-35,house 35,house,-84.5,1.7,41.25,south,staged sightline still too crowded or obstructed for grade,west-town-breadth/remaining-faces-proof.json:street-lot-35-south desktop,west-town-breadth/remaining-faces-proof.json:street-lot-35-south portrait,,5,unreviewed
 W0b-LOT-35,house 35,house,-84.5,1.7,41.25,west,staged supported street-level view; direct facade ray,west-town-breadth/street-sightlines-proof.json:street-lot-35-west desktop,west-town-breadth/street-sightlines-proof.json:street-lot-35-west portrait,3.5,5,"sampled, below tier"
-W0b-LOT-35,house 35,house,-84.5,1.7,41.25,north-east,to verify,,,,5,unreviewed
+W0b-LOT-35,house 35,house,-84.5,1.7,41.25,north-east,supported staged corner with both elevations,west-town-breadth/corner-sightlines-proof.json:corner-lot-35-north-east desktop,west-town-breadth/corner-sightlines-proof.json:corner-lot-35-north-east portrait,3.5,5,"sampled, below tier"
 W0b-LOT-35,house 35,house,-84.5,1.7,41.25,south-east,to verify,,,,5,unreviewed
-W0b-LOT-35,house 35,house,-84.5,1.7,41.25,south-west,to verify,,,,5,unreviewed
+W0b-LOT-35,house 35,house,-84.5,1.7,41.25,south-west,supported staged corner with both elevations,west-town-breadth/corner-sightlines-proof.json:corner-lot-35-south-west desktop,west-town-breadth/corner-sightlines-proof.json:corner-lot-35-south-west portrait,3.5,5,"sampled, below tier"
 W0b-LOT-35,house 35,house,-84.5,1.7,41.25,north-west,staged player-height; one survey angle,west-town-breadth/lot-survey-proof.json:lot-35-north-west desktop,west-town-breadth/lot-survey-proof.json:lot-35-north-west portrait,4,5,"sampled, below tier"
-W0b-LOT-36,house 36,house,-71.5,1.7,41.75,north,staged supported player-height view,west-town-breadth/inner-courts-proof.json:street-lot-36-north desktop,west-town-breadth/inner-courts-proof.json:street-lot-36-north portrait,4.0,5,"sampled, below tier"
+W0b-LOT-36,house 36,house,-71.5,1.7,41.75,north,staged view of closed renovated wall and surround,west-town-breadth/thresholds-proof.json:street-lot-36-north desktop,west-town-breadth/thresholds-proof.json:street-lot-36-north portrait,4.0,5,"sampled, below tier"
 W0b-LOT-36,house 36,house,-71.5,1.7,41.75,east,to verify,,,,5,unreviewed
 W0b-LOT-36,house 36,house,-71.5,1.7,41.75,south,to verify,,,,5,unreviewed
 W0b-LOT-36,house 36,house,-71.5,1.7,41.75,west,to verify,,,,5,unreviewed
 W0b-LOT-36,house 36,house,-71.5,1.7,41.75,north-east,staged player-height; one survey angle,west-town-breadth/lot-survey-proof.json:lot-36-north-east desktop,west-town-breadth/lot-survey-proof.json:lot-36-north-east portrait,4,5,"sampled, below tier"
-W0b-LOT-36,house 36,house,-71.5,1.7,41.75,south-east,to verify,,,,5,unreviewed
+W0b-LOT-36,house 36,house,-71.5,1.7,41.75,south-east,paired street snapshots too confined to grade,west-town-breadth/corner-sightlines-proof.json:corner-lot-36-south-east desktop,west-town-breadth/corner-sightlines-proof.json:corner-lot-36-south-east portrait,,5,unreviewed
 W0b-LOT-36,house 36,house,-71.5,1.7,41.75,south-west,to verify,,,,5,unreviewed
-W0b-LOT-36,house 36,house,-71.5,1.7,41.75,north-west,to verify,,,,5,unreviewed
-W0b-LOT-37,house 37,house,-58.5,1.7,40.75,north,staged supported player-height view,west-town-breadth/inner-courts-proof.json:street-lot-37-north desktop,west-town-breadth/inner-courts-proof.json:street-lot-37-north portrait,4.0,5,"sampled, below tier"
+W0b-LOT-36,house 36,house,-71.5,1.7,41.75,north-west,supported staged corner with both elevations,west-town-breadth/corner-sightlines-proof.json:corner-lot-36-north-west desktop,west-town-breadth/corner-sightlines-proof.json:corner-lot-36-north-west portrait,3.5,5,"sampled, below tier"
+W0b-LOT-37,house 37,house,-58.5,1.7,40.75,north,staged view of closed renovated wall and surround,west-town-breadth/thresholds-proof.json:street-lot-37-north desktop,west-town-breadth/thresholds-proof.json:street-lot-37-north portrait,4.0,5,"sampled, below tier"
 W0b-LOT-37,house 37,house,-58.5,1.7,40.75,east,to verify,,,,5,unreviewed
-W0b-LOT-37,house 37,house,-58.5,1.7,40.75,south,paired approach captures too confined to grade,west-town-breadth/street-sightlines-proof.json:street-lot-37-south desktop,west-town-breadth/street-sightlines-proof.json:street-lot-37-south portrait,,5,unreviewed
+W0b-LOT-37,house 37,house,-58.5,1.7,40.75,south,staged sightline still too crowded or obstructed for grade,west-town-breadth/remaining-faces-proof.json:street-lot-37-south desktop,west-town-breadth/remaining-faces-proof.json:street-lot-37-south portrait,,5,unreviewed
 W0b-LOT-37,house 37,house,-58.5,1.7,40.75,west,to verify,,,,5,unreviewed
 W0b-LOT-37,house 37,house,-58.5,1.7,40.75,north-east,to verify,,,,5,unreviewed
 W0b-LOT-37,house 37,house,-58.5,1.7,40.75,south-east,to verify,,,,5,unreviewed
@@ -309,19 +309,19 @@ W0b-LOT-38,house 38,house,-47.0,1.7,41.75,east,staged supported street-level vie
 W0b-LOT-38,house 38,house,-47.0,1.7,41.75,south,to verify,,,,5,unreviewed
 W0b-LOT-38,house 38,house,-47.0,1.7,41.75,west,to verify,,,,5,unreviewed
 W0b-LOT-38,house 38,house,-47.0,1.7,41.75,north-east,staged player-height; one survey angle,west-town-breadth/lot-survey-proof.json:lot-38-north-east desktop,west-town-breadth/lot-survey-proof.json:lot-38-north-east portrait,4,5,"sampled, below tier"
-W0b-LOT-38,house 38,house,-47.0,1.7,41.75,south-east,to verify,,,,5,unreviewed
+W0b-LOT-38,house 38,house,-47.0,1.7,41.75,south-east,supported staged corner with both elevations,west-town-breadth/corner-sightlines-proof.json:corner-lot-38-south-east desktop,west-town-breadth/corner-sightlines-proof.json:corner-lot-38-south-east portrait,3.5,5,"sampled, below tier"
 W0b-LOT-38,house 38,house,-47.0,1.7,41.75,south-west,to verify,,,,5,unreviewed
 W0b-LOT-38,house 38,house,-47.0,1.7,41.75,north-west,to verify,,,,5,unreviewed
-W0b-LOT-39,house 39,house,-83.5,1.7,54.25,north,to verify,,,,5,unreviewed
+W0b-LOT-39,house 39,house,-83.5,1.7,54.25,north,staged sightline still too crowded or obstructed for grade,west-town-breadth/remaining-faces-proof.json:street-lot-39-north desktop,west-town-breadth/remaining-faces-proof.json:street-lot-39-north portrait,,5,unreviewed
 W0b-LOT-39,house 39,house,-83.5,1.7,54.25,east,to verify,,,,5,unreviewed
 W0b-LOT-39,house 39,house,-83.5,1.7,54.25,south,to verify,,,,5,unreviewed
-W0b-LOT-39,house 39,house,-83.5,1.7,54.25,west,to verify,,,,5,unreviewed
+W0b-LOT-39,house 39,house,-83.5,1.7,54.25,west,staged matched eye-level recessed closed bay,west-town-breadth/recessed-bays-proof.json:bay-39-west desktop,west-town-breadth/recessed-bays-proof.json:bay-39-west portrait,4.0,5,"sampled, below tier"
 W0b-LOT-39,house 39,house,-83.5,1.7,54.25,north-east,to verify,,,,5,unreviewed
 W0b-LOT-39,house 39,house,-83.5,1.7,54.25,south-east,to verify,,,,5,unreviewed
 W0b-LOT-39,house 39,house,-83.5,1.7,54.25,south-west,to verify,,,,5,unreviewed
 W0b-LOT-39,house 39,house,-83.5,1.7,54.25,north-west,staged matched survey viewpoint,west-town-breadth/residential-corners-proof.json:lot-39-north-west desktop,west-town-breadth/residential-corners-proof.json:lot-39-north-west portrait,3.8,5,"sampled, below tier"
 W0b-LOT-40,house 40,house,-70.0,1.7,53.75,north,to verify,,,,5,unreviewed
-W0b-LOT-40,house 40,house,-70.0,1.7,53.75,east,to verify,,,,5,unreviewed
+W0b-LOT-40,house 40,house,-70.0,1.7,53.75,east,staged sightline still too crowded or obstructed for grade,west-town-breadth/remaining-faces-proof.json:street-lot-40-east desktop,west-town-breadth/remaining-faces-proof.json:street-lot-40-east portrait,,5,unreviewed
 W0b-LOT-40,house 40,house,-70.0,1.7,53.75,south,to verify,,,,5,unreviewed
 W0b-LOT-40,house 40,house,-70.0,1.7,53.75,west,to verify,,,,5,unreviewed
 W0b-LOT-40,house 40,house,-70.0,1.7,53.75,north-east,staged player-height; one survey angle,west-town-breadth/lot-survey-proof.json:lot-40-north-east desktop,west-town-breadth/lot-survey-proof.json:lot-40-north-east portrait,3.5,5,"sampled, below tier"
@@ -336,21 +336,21 @@ W0b-LOT-41,house 41,house,-51.0,1.7,53.25,north-east,staged player-height; one s
 W0b-LOT-41,house 41,house,-51.0,1.7,53.25,south-east,to verify,,,,5,unreviewed
 W0b-LOT-41,house 41,house,-51.0,1.7,53.25,south-west,to verify,,,,5,unreviewed
 W0b-LOT-41,house 41,house,-51.0,1.7,53.25,north-west,to verify,,,,5,unreviewed
-W0b-LOT-42,house 42,house,-20.5,1.7,27.5,north,to verify,,,,5,unreviewed
+W0b-LOT-42,house 42,house,-20.5,1.7,27.5,north,staged sightline still too crowded or obstructed for grade,west-town-breadth/remaining-faces-proof.json:street-lot-42-north desktop,west-town-breadth/remaining-faces-proof.json:street-lot-42-north portrait,,5,unreviewed
 W0b-LOT-42,house 42,house,-20.5,1.7,27.5,east,to verify,,,,5,unreviewed
 W0b-LOT-42,house 42,house,-20.5,1.7,27.5,south,to verify,,,,5,unreviewed
-W0b-LOT-42,house 42,house,-20.5,1.7,27.5,west,to verify,,,,5,unreviewed
+W0b-LOT-42,house 42,house,-20.5,1.7,27.5,west,staged supported street view with direct facade first hits,west-town-breadth/remaining-faces-proof.json:street-lot-42-west desktop,west-town-breadth/remaining-faces-proof.json:street-lot-42-west portrait,4,5,"sampled, below tier"
 W0b-LOT-42,house 42,house,-20.5,1.7,27.5,north-east,to verify,,,,5,unreviewed
 W0b-LOT-42,house 42,house,-20.5,1.7,27.5,south-east,to verify,,,,5,unreviewed
-W0b-LOT-42,house 42,house,-20.5,1.7,27.5,south-west,to verify,,,,5,unreviewed
+W0b-LOT-42,house 42,house,-20.5,1.7,27.5,south-west,paired street snapshots too confined to grade,west-town-breadth/corner-sightlines-proof.json:corner-lot-42-south-west desktop,west-town-breadth/corner-sightlines-proof.json:corner-lot-42-south-west portrait,,5,unreviewed
 W0b-LOT-42,house 42,house,-20.5,1.7,27.5,north-west,staged matched survey viewpoint,west-town-breadth/residential-corners-proof.json:lot-42-north-west desktop,west-town-breadth/residential-corners-proof.json:lot-42-north-west portrait,3.8,5,"sampled, below tier"
 W0b-LOT-43,house 43,house,-19.5,1.7,42.0,north,to verify,,,,5,unreviewed
 W0b-LOT-43,house 43,house,-19.5,1.7,42.0,east,to verify,,,,5,unreviewed
 W0b-LOT-43,house 43,house,-19.5,1.7,42.0,south,to verify,,,,5,unreviewed
-W0b-LOT-43,house 43,house,-19.5,1.7,42.0,west,sampled staged player-height view,west-town-breadth/frontage-proof.json:range-town desktop,west-town-breadth/frontage-proof.json:range-town portrait,4.0,5,"sampled, below tier"
+W0b-LOT-43,house 43,house,-19.5,1.7,42.0,west,staged view of closed renovated wall and surround,west-town-breadth/thresholds-proof.json:street-lot-43-west desktop,west-town-breadth/thresholds-proof.json:street-lot-43-west portrait,4.0,5,"sampled, below tier"
 W0b-LOT-43,house 43,house,-19.5,1.7,42.0,north-east,to verify,,,,5,unreviewed
 W0b-LOT-43,house 43,house,-19.5,1.7,42.0,south-east,to verify,,,,5,unreviewed
-W0b-LOT-43,house 43,house,-19.5,1.7,42.0,south-west,to verify,,,,5,unreviewed
+W0b-LOT-43,house 43,house,-19.5,1.7,42.0,south-west,supported staged corner with both elevations,west-town-breadth/corner-sightlines-proof.json:corner-lot-43-south-west desktop,west-town-breadth/corner-sightlines-proof.json:corner-lot-43-south-west portrait,3.5,5,"sampled, below tier"
 W0b-LOT-43,house 43,house,-19.5,1.7,42.0,north-west,staged player-height; one survey angle,west-town-breadth/lot-survey-proof.json:lot-43-north-west desktop,west-town-breadth/lot-survey-proof.json:lot-43-north-west portrait,4,5,"sampled, below tier"
 W0b-LOT-44,house 44,house,-20.0,1.7,54.0,north,to verify,,,,5,unreviewed
 W0b-LOT-44,house 44,house,-20.0,1.7,54.0,east,to verify,,,,5,unreviewed
@@ -361,37 +361,37 @@ W0b-LOT-44,house 44,house,-20.0,1.7,54.0,south-east,to verify,,,,5,unreviewed
 W0b-LOT-44,house 44,house,-20.0,1.7,54.0,south-west,to verify,,,,5,unreviewed
 W0b-LOT-44,house 44,house,-20.0,1.7,54.0,north-west,staged player-height; one survey angle,west-town-breadth/lot-survey-proof.json:lot-44-north-west desktop,west-town-breadth/lot-survey-proof.json:lot-44-north-west portrait,4,5,"sampled, below tier"
 W0b-GATE-EAST,East Gate,gate,-8,1.7,0,inside approach,sampled staged player-height view,west-town-breadth/civic-proof.json:east-join desktop,west-town-breadth/civic-proof.json:east-join portrait,3.5,5,"sampled, below tier"
-W0b-GATE-EAST,East Gate,gate,-8,1.7,0,arch and threshold,to verify,,,,5,unreviewed
+W0b-GATE-EAST,East Gate,gate,-8,1.7,0,arch and threshold,staged gate appearance; some portrait jambs cropped,west-town-breadth/gate-work-proof.json:east-threshold-arch desktop,west-town-breadth/gate-work-proof.json:east-threshold-arch portrait,3.5,5,"sampled, below tier"
 W0b-GATE-EAST,East Gate,gate,-8,1.7,0,outside looking in,sampled staged player-height view,west-town-breadth/gate-links-proof.json:east-in desktop,west-town-breadth/gate-links-proof.json:east-in portrait,4,5,"sampled, below tier"
-W0b-GATE-EAST,East Gate,gate,-8,1.7,0,outside looking onward,incomplete West donor; East outdoor scene required,west-town-breadth/gate-links-proof.json:east-out desktop (partial),west-town-breadth/gate-links-proof.json:east-out portrait (partial),,5,unreviewed
-W0b-GATE-STABLE,Stable Gate,gate,-36,1.7,-60,inside approach,to verify,,,,5,unreviewed
-W0b-GATE-STABLE,Stable Gate,gate,-36,1.7,-60,arch and threshold,to verify,,,,5,unreviewed
+W0b-GATE-EAST,East Gate,gate,-8,1.7,0,outside looking onward,staged East outdoor art join; native combat and traversal unverified,west-town-breadth/east-outside-proof.json:east-road-onward desktop,west-town-breadth/east-outside-proof.json:east-road-onward portrait,3.5,5,"sampled, below tier"
+W0b-GATE-STABLE,Stable Gate,gate,-36,1.7,-60,inside approach,staged supported eye-height view; portrait may crop both jambs,west-town-breadth/gate-sightlines-proof.json:stable-out desktop,west-town-breadth/gate-sightlines-proof.json:stable-out portrait,4,5,"sampled, below tier"
+W0b-GATE-STABLE,Stable Gate,gate,-36,1.7,-60,arch and threshold,staged gate appearance; some portrait jambs cropped,west-town-breadth/gate-work-proof.json:stable-threshold-arch desktop,west-town-breadth/gate-work-proof.json:stable-threshold-arch portrait,4,5,"sampled, below tier"
 W0b-GATE-STABLE,Stable Gate,gate,-36,1.7,-60,outside looking in,sampled staged player-height view,west-town-breadth/gate-links-proof.json:stable-in desktop,west-town-breadth/gate-links-proof.json:stable-in portrait,4,5,"sampled, below tier"
 W0b-GATE-STABLE,Stable Gate,gate,-36,1.7,-60,outside looking onward,sampled staged player-height view,west-town-breadth/gate-links-proof.json:stable-out desktop,west-town-breadth/gate-links-proof.json:stable-out portrait,4,5,"sampled, below tier"
 W0b-GATE-MOVERS,Movers Gate,gate,-95,1.7,-60,inside approach,sampled staged player-height view,west-town-breadth/poses.mjs:movers-out desktop,west-town-breadth/poses.mjs:movers-out portrait,3.0,5,"sampled, below tier"
-W0b-GATE-MOVERS,Movers Gate,gate,-95,1.7,-60,arch and threshold,to verify,,,,5,unreviewed
-W0b-GATE-MOVERS,Movers Gate,gate,-95,1.7,-60,outside looking in,to verify,,,,5,unreviewed
+W0b-GATE-MOVERS,Movers Gate,gate,-95,1.7,-60,arch and threshold,staged supported eye-height view; portrait may crop both jambs,west-town-breadth/gate-sightlines-proof.json:movers-threshold-arch desktop,west-town-breadth/gate-sightlines-proof.json:movers-threshold-arch portrait,3,5,"sampled, below tier"
+W0b-GATE-MOVERS,Movers Gate,gate,-95,1.7,-60,outside looking in,staged gate appearance; some portrait jambs cropped,west-town-breadth/gate-work-proof.json:movers-return-facing-town desktop,west-town-breadth/gate-work-proof.json:movers-return-facing-town portrait,4,5,"sampled, below tier"
 W0b-GATE-MOVERS,Movers Gate,gate,-95,1.7,-60,outside looking onward,sampled staged player-height view,west-town-breadth/outer-verges-proof.json:movers-out desktop,west-town-breadth/outer-verges-proof.json:movers-out portrait,3.5,5,"sampled, below tier"
-W0b-GATE-WEST,West Gate,gate,-128,1.7,0,inside approach,to verify,,,,5,unreviewed
-W0b-GATE-WEST,West Gate,gate,-128,1.7,0,arch and threshold,to verify,,,,5,unreviewed
+W0b-GATE-WEST,West Gate,gate,-128,1.7,0,inside approach,staged supported eye-height view; portrait may crop both jambs,west-town-breadth/gate-sightlines-proof.json:west-out desktop,west-town-breadth/gate-sightlines-proof.json:west-out portrait,3.5,5,"sampled, below tier"
+W0b-GATE-WEST,West Gate,gate,-128,1.7,0,arch and threshold,staged gate appearance; some portrait jambs cropped,west-town-breadth/gate-work-proof.json:west-threshold-arch desktop,west-town-breadth/gate-work-proof.json:west-threshold-arch portrait,3.5,5,"sampled, below tier"
 W0b-GATE-WEST,West Gate,gate,-128,1.7,0,outside looking in,sampled staged player-height view,west-town-breadth/frontage-proof.json:west-in desktop,west-town-breadth/frontage-proof.json:west-in portrait,4.0,5,"sampled, below tier"
 W0b-GATE-WEST,West Gate,gate,-128,1.7,0,outside looking onward,sampled staged player-height view,west-town-breadth/outer-verges-proof.json:west-out desktop,west-town-breadth/outer-verges-proof.json:west-out portrait,4,5,"sampled, below tier"
-W0b-GATE-PARK,Park Gate,gate,-95,1.7,60,inside approach,to verify,,,,5,unreviewed
-W0b-GATE-PARK,Park Gate,gate,-95,1.7,60,arch and threshold,to verify,,,,5,unreviewed
+W0b-GATE-PARK,Park Gate,gate,-95,1.7,60,inside approach,staged supported eye-height view; portrait may crop both jambs,west-town-breadth/gate-sightlines-proof.json:park-out desktop,west-town-breadth/gate-sightlines-proof.json:park-out portrait,4,5,"sampled, below tier"
+W0b-GATE-PARK,Park Gate,gate,-95,1.7,60,arch and threshold,staged gate appearance; some portrait jambs cropped,west-town-breadth/gate-work-proof.json:park-threshold-arch desktop,west-town-breadth/gate-work-proof.json:park-threshold-arch portrait,3.5,5,"sampled, below tier"
 W0b-GATE-PARK,Park Gate,gate,-95,1.7,60,outside looking in,sampled staged player-height view,west-town-breadth/gate-links-proof.json:park-in desktop,west-town-breadth/gate-links-proof.json:park-in portrait,4,5,"sampled, below tier"
 W0b-GATE-PARK,Park Gate,gate,-95,1.7,60,outside looking onward,sampled staged player-height view,west-town-breadth/park-lawns-proof.json:park-out desktop,west-town-breadth/park-lawns-proof.json:park-out portrait,4.5,5,"sampled, below tier"
 W0b-GATE-PARK,Park Gate,gate,-96.2,1.7,81.6,outside garden west,sampled staged player-height view,west-town-breadth/park-lawns-proof.json:park-outside-west desktop,west-town-breadth/park-lawns-proof.json:park-outside-west portrait,4,5,"sampled, below tier"
 W0b-GATE-PARK,Park Gate,gate,-92.2,1.7,87.5,outside garden east,sampled staged player-height view,west-town-breadth/park-lawns-proof.json:park-to-range desktop,west-town-breadth/park-lawns-proof.json:park-to-range portrait,4,5,"sampled, below tier"
 W0b-GATE-PARK,Park Gate,gate,-94.7,1.7,88.5,outside return promenade,sampled staged player-height view,west-town-breadth/park-lawns-proof.json:park-lawn-return desktop,west-town-breadth/park-lawns-proof.json:park-lawn-return portrait,4.5,5,"sampled, below tier"
-W0b-GATE-RANGE,Range Gate,gate,-36,1.7,60,inside approach,to verify,,,,5,unreviewed
-W0b-GATE-RANGE,Range Gate,gate,-36,1.7,60,arch and threshold,to verify,,,,5,unreviewed
+W0b-GATE-RANGE,Range Gate,gate,-36,1.7,60,inside approach,staged supported eye-height view; portrait may crop both jambs,west-town-breadth/gate-sightlines-proof.json:range-out desktop,west-town-breadth/gate-sightlines-proof.json:range-out portrait,3.5,5,"sampled, below tier"
+W0b-GATE-RANGE,Range Gate,gate,-36,1.7,60,arch and threshold,staged gate appearance; some portrait jambs cropped,west-town-breadth/gate-work-proof.json:range-threshold-arch desktop,west-town-breadth/gate-work-proof.json:range-threshold-arch portrait,3.5,5,"sampled, below tier"
 W0b-GATE-RANGE,Range Gate,gate,-36,1.7,60,outside looking in,sampled staged player-height view,west-town-breadth/frontage-proof.json:range-in desktop,west-town-breadth/frontage-proof.json:range-in portrait,4.0,5,"sampled, below tier"
 W0b-GATE-RANGE,Range Gate,gate,-36,1.7,60,outside looking onward,sampled staged player-height view,west-town-breadth/outer-verges-proof.json:range-out desktop,west-town-breadth/outer-verges-proof.json:range-out portrait,4,5,"sampled, below tier"
 W0b-PLAZA,Civic plaza,district,-36,1.7,0,arrival,sampled staged player-height view,west-town-breadth/civic-proof.json:civic-entry desktop,west-town-breadth/civic-proof.json:civic-entry portrait,4.0,5,"sampled, below tier"
-W0b-PLAZA,Civic plaza,district,-36,1.7,0,center,to verify,,,,5,unreviewed
-W0b-PLAZA,Civic plaza,district,-36,1.7,0,north perimeter,sampled staged player-height view,west-town-breadth/civic-proof.json:civic-quest desktop,west-town-breadth/civic-proof.json:civic-quest portrait,4.0,5,"sampled, below tier"
-W0b-PLAZA,Civic plaza,district,-36,1.7,0,south perimeter,sampled staged player-height view,west-town-breadth/civic-proof.json:range-join desktop,west-town-breadth/civic-proof.json:range-join portrait,4.0,5,"sampled, below tier"
-W0b-PLAZA,Civic plaza,district,-36,1.7,0,civic assets,sampled staged player-height view,west-town-breadth/civic-proof.json:civic-vendors desktop,west-town-breadth/civic-proof.json:civic-vendors portrait,4.5,5,"sampled, below tier"
+W0b-PLAZA,Civic plaza,district,-36,1.7,0,center,staged supported eye-height view; portrait may crop both jambs,west-town-breadth/gate-sightlines-proof.json:plaza-center-ground desktop,west-town-breadth/gate-sightlines-proof.json:plaza-center-ground portrait,3.5,5,"sampled, below tier"
+W0b-PLAZA,Civic plaza,district,-36,1.7,0,north perimeter,staged supported street-level civic edge view,west-town-breadth/plaza-shelters-proof.json:plaza-north-shelters desktop,west-town-breadth/plaza-shelters-proof.json:plaza-north-shelters portrait,4.0,5,"sampled, below tier"
+W0b-PLAZA,Civic plaza,district,-36,1.7,0,south perimeter,staged supported street-level civic edge view,west-town-breadth/plaza-shelters-proof.json:plaza-south-shelters desktop,west-town-breadth/plaza-shelters-proof.json:plaza-south-shelters portrait,4.0,5,"sampled, below tier"
+W0b-PLAZA,Civic plaza,district,-36,1.7,0,civic assets,staged supported street-level civic edge view,west-town-breadth/plaza-shelters-proof.json:plaza-east-shelter desktop,west-town-breadth/plaza-shelters-proof.json:plaza-east-shelter portrait,4.0,5,"sampled, below tier"
 W0b-MAIN,Main Street,district,-89,1.7,0,westbound,staged supported player-height view,west-town-breadth/public-footways-proof.json:main-west-pedestrian desktop,west-town-breadth/public-footways-proof.json:main-west-pedestrian portrait,4.0,5,"sampled, below tier"
 W0b-MAIN,Main Street,district,-89,1.7,0,eastbound,sampled staged player-height view,west-town-breadth/civic-proof.json:street-06 desktop,west-town-breadth/civic-proof.json:street-06 portrait,4.0,5,"sampled, below tier"
 W0b-MAIN,Main Street,district,-89,1.7,0,north footway,staged supported player-height view,west-town-breadth/public-footways-proof.json:main-north-footway desktop,west-town-breadth/public-footways-proof.json:main-north-footway portrait,4.0,5,"sampled, below tier"
@@ -401,10 +401,10 @@ W0b-CROSS,Cross lane,district,-95,1.7,0,southbound,staged supported player-heigh
 W0b-CROSS,Cross lane,district,-95,1.7,0,street junction,staged supported player-height view,west-town-breadth/public-footways-proof.json:cross-town-junction desktop,west-town-breadth/public-footways-proof.json:cross-town-junction portrait,4.0,5,"sampled, below tier"
 W0b-ALLEY-N,North back alley,district,-95,1.7,-34,westbound,sampled staged player-height view,west-town-breadth/envelope-proof.json:alley-n-reverse desktop,west-town-breadth/envelope-proof.json:alley-n-reverse portrait,4.0,5,"sampled, below tier"
 W0b-ALLEY-N,North back alley,district,-95,1.7,-34,eastbound,sampled staged player-height view,west-town-breadth/frontage-proof.json:alley-n desktop,west-town-breadth/frontage-proof.json:alley-n portrait,4.0,5,"sampled, below tier"
-W0b-ALLEY-N,North back alley,district,-95,1.7,-34,blind corners,to verify,,,,5,unreviewed
+W0b-ALLEY-N,North back alley,district,-95,1.7,-34,blind corners,staged supported eye-height view; portrait may crop both jambs,west-town-breadth/gate-sightlines-proof.json:north-blind-turn desktop,west-town-breadth/gate-sightlines-proof.json:north-blind-turn portrait,4,5,"sampled, below tier"
 W0b-ALLEY-S,South back alley,district,-95,1.7,34,westbound,sampled staged player-height view,west-town-breadth/envelope-proof.json:alley-s-reverse desktop,west-town-breadth/envelope-proof.json:alley-s-reverse portrait,4.0,5,"sampled, below tier"
 W0b-ALLEY-S,South back alley,district,-95,1.7,34,eastbound,sampled staged player-height view,west-town-breadth/frontage-proof.json:alley-s desktop,west-town-breadth/frontage-proof.json:alley-s portrait,4.0,5,"sampled, below tier"
-W0b-ALLEY-S,South back alley,district,-95,1.7,34,blind corners,to verify,,,,5,unreviewed
+W0b-ALLEY-S,South back alley,district,-95,1.7,34,blind corners,staged supported eye-height view; portrait may crop both jambs,west-town-breadth/gate-sightlines-proof.json:south-blind-turn desktop,west-town-breadth/gate-sightlines-proof.json:south-blind-turn portrait,4,5,"sampled, below tier"
 W0b-WALL,Town wall,district,-68,1.7,0,north runs,staged exterior ground-supported view,west-town-breadth/curtain-walls-proof.json:wall-north-run desktop,west-town-breadth/curtain-walls-proof.json:wall-north-run portrait,4.5,5,"sampled, below tier"
 W0b-WALL,Town wall,district,-68,1.7,0,east runs,staged exterior ground-supported view,west-town-breadth/curtain-walls-proof.json:wall-east-run desktop,west-town-breadth/curtain-walls-proof.json:wall-east-run portrait,4.0,5,"sampled, below tier"
 W0b-WALL,Town wall,district,-68,1.7,0,south runs,staged exterior ground-supported view,west-town-breadth/curtain-walls-proof.json:wall-south-run desktop,west-town-breadth/curtain-walls-proof.json:wall-south-run portrait,4.5,5,"sampled, below tier"
