@@ -4,14 +4,19 @@
 
 > Written by: Claude
 
-> **State:** parked, 2026-12-05. Rewritten in place from the 2026-12-05
-> audit ([AUDIT-2026-12-05.md](support/wasm-host/AUDIT-2026-12-05.md)) against
-> engine `79ff949f3`, shard-format `907666a` and sharddev `93853f5d`; waiting
-> on Jake to review it and answer the Questions below. Parked since
-> 2026-11-04 (G1009: "Wasm host, we're not working on that"); J366 brought it
-> to meta as draft and parked, and CLEANROOM-SAGA D38 moved it here. Much of
-> the core (H0b, H1 to H6b, H9) was built in October under G570 and G604 and
-> ships today; nothing more is built and no lane works a row until Jake says.
+> **State:** draft, 2026-12-05, waiting on Jake to review it and answer the
+> Questions below (Jake, grill Q1: "Draft. answer questions first, and
+> approval on my word"). Rewritten in place from the 2026-12-05 audit
+> ([AUDIT-2026-12-05.md](support/wasm-host/AUDIT-2026-12-05.md)) against
+> engine `79ff949f3`, shard-format `907666a` and sharddev `93853f5d`, then
+> checked against the real MMO server the same day
+> ([MMO-AUDIT-2026-12-05.md](support/wasm-host/MMO-AUDIT-2026-12-05.md)),
+> which added rows H20 to H24 and Questions 8 to 10. Parked from 2026-11-04
+> (G1009) until the grill; J366 brought it to meta, CLEANROOM-SAGA D38
+> moved it here, and it moves to meta (grill Q2). Much of
+> the core (H0b, H1 to H6b, H9) was built in October under G570 and G604
+> and ships today; nothing more is built and no lane works a row until
+> Jake says approved.
 
 ## How to read this plan
 
@@ -24,6 +29,17 @@
 - **sim** means game state every device and the server must agree on;
   **view** means client-only visuals; **project** means a stateless
   call-and-return the host uses inside its own code.
+- **The server** is engine's server code, which runs in two places: a
+  **cell** of the dedicated MMO server (Node, `rooms` on the box; engine
+  `src/server/host/dedicated/cellHost.ts`) and the **in-page server**, a
+  Web Worker the page starts for preview and solo play
+  (`src/client/host/standalone/shell.ts:202`). Both boot the same
+  `openCellWorld`. **The page** is the browser client beside either one.
+  Where the 10-20 text says "on every device" or "the single-player
+  client", read "the server code, in a cell or in the page's worker".
+- A **cell** is one zone's world on the MMO server. One **worker** thread
+  steps several cells on one 60 Hz clock; production runs 4 workers and
+  32 seats a cell (`workerTable.ts:11`).
 - "sp" before a sha means the old singleplayer repo
   (`~/projects/games/wildshard-singleplayer`), where October's work landed;
   engine, shard-format and sharddev imported it on 11-05 to 11-07.
@@ -66,8 +82,11 @@ shard's WASM (J365 (5)).
 - **Per-frame views** (client-only: bob, sway, look channels, camera
   offsets, transforms on lent objects): the v2 view lane and declared view
   programs. Row **H9** (done); G600 L7; W10. Users: Nalati's five views,
-  Driftwood's bridge sway, Nine Dragon's movers.
+  Driftwood's bridge sway, Nine Dragon's movers. Two of Nalati's view
+  modules also run on the server and move real bodies (row **H18**).
 - **Event AI, boss and quest logic** at about 10 Hz: v1 decision scripts.
+  On the MMO server each binding deals with one player, the one nearest
+  its creature (OF25a; row **H20**).
   Commands (shard-format `src/format/scriptAbiV1.ts:24-30`): move, strike,
   stop, field, spawn, despawn, flag, timer, signal, grant, reward, cue,
   channel, impulse, encounter, weather, body spawn, teleport, place,
@@ -91,6 +110,18 @@ shard's WASM (J365 (5)).
   `src/server/game/population/spawnScript.ts`). Row **H6** (done).
 - **Offline bake**: generators at build time (the design's bake kind).
 
+**Where each kind runs today** (MMO audit M1, M2):
+
+| Kind | Server (cell and in-page) | Page |
+|---|---|---|
+| v0 lane, brains, movers, item hooks | yes, owns the sim | no |
+| v0 chapter director | yes, per seat | a copy, page flags only |
+| v0 client scripts | no | yes, transforms only |
+| v1 decisions, spawn scripts | yes, owns the sim | no |
+| Return programs, v2 project | `.native`, owns the sim | `.page`, page-local |
+| v2 sim (owned sim batch) | yes | no |
+| v2 view | slot heights, Titan pose | every other view |
+
 **Added by this plan's open rows:**
 
 - **A fixed 10 or 30 Hz sim step** owned by the shard, with its own saved
@@ -98,6 +129,11 @@ shard's WASM (J365 (5)).
 - **One ABI everywhere** (v0 and v1 ports, then deletion): row **H13**
   (W5, Question 1).
 - **The same scripts proven headless** byte for byte: row **H17** (W13).
+- **Ready for many players on one server:** every nearby player and their
+  input edges reach a sim binding (**H20**), a script budget for the
+  server (**H21**), guest outputs that reach the page (**H22**), a guard
+  that fails CI when sim script output runs only in the browser (**H23**),
+  and one bad module that stops only itself (**H24**).
 
 **Stays native, never shard WASM** (the design below): contact and hits
 (the strike and held-melee hosts return hit events, R1-06), movers
@@ -135,7 +171,10 @@ unmeasured: H0's readings were never recorded (row H0).
   L149-150); return programs rewind before and after each call
   (`returnProgram.ts:343,364`). v2 copies only the non-zero span and zero
   fills the rest (`moduleV2.ts:126-134`). On the MMO server a player's
-  saved script lane is "137 KB of mostly nothing"
+  chapter lanes are saved, Wasm memory and all, as book parts of their
+  player doc (`src/server/game/quest/nativeChapter.ts:68`,
+  `src/shared/game/plugin/director.ts:99`); each is "137 KB of mostly
+  nothing" before it is deflated
   (`src/server/host/dedicated/playerDoc.ts:88`).
 
 And two capability gaps:
@@ -165,7 +204,10 @@ is built, "as built" names the file.
   **view** (client-only, moves to `ws_view`); sim projections take terrain from their owner host, never the global
   `terrainHeight` port (R2-12, R2-14). **View** is client-only at the display rate, never saved, freezes on
   a trap. **Bake** is offline (generators). *As built:* `ws_project` in `moduleV2.ts`, `returnProjectionV2.ts`;
-  the sim/view tags are v1 `side` and v2 `lane` (SERVER-PARITY, shard-format `87b0ee1`).
+  the sim/view tags are v1 `side` and v2 `lane` (SERVER-PARITY, shard-format `87b0ee1`). *MMO server:* sim scripts and
+  `.native` projections run only in the server code (a cell, or the page's worker), never in the page; "every device"
+  means the two places that code runs, V8 in Node and the browser's engine (H17). The page runs `.page` projections
+  for page-local values only (stealth entry, riding, practice courses: MMO audit M1); H23 checks each has a server half.
 - **One entry per module per tick; the module is the trust boundary** (R1-11, R2-02, R2-03). A module has one author, so
   its capabilities are the union of its rows' `reads` and `commands`, checked on every command. The host writes one
   observation block and calls `ws_step(tick, fuel)` once; exported entries are callable only by the host (admission
@@ -178,7 +220,12 @@ is built, "as built" names the file.
   *As built:* engine `src/server/engine/script/simBatchV2.ts`, sharddev `as/wsV2.ts`.
 - **Staggered modules** (R1-10, R2-04): module *m* runs on ticks where `tick % divisor == m % divisor`, so 10 Hz work
   spreads over six fixed steps instead of spiking every sixth frame, without entering every module every step;
-  bindings inside a module spread further only past a declared count.
+  bindings inside a module spread further only past a declared count. *MMO server, as built:* the stagger is coded
+  (`simBatchV2.ts:80`) but the one owner passes `ordinal: 0` (`ownedSimBatchV2.ts:56`), and v1 decisions all run on
+  `tick % 6 == 0` (`decision.ts:303`), so every script in every awake cell of a worker fires on the same tick. A worker
+  steps its awake cells one after another on one 60 Hz clock, drops its backlog after 3 late steps
+  (`cellHost.ts:191-208`, `serverClock.ts:36-39`), and enforces no CPU budget: a shard's `serverBudget.awakeMicros` only
+  weighs the worker table (`workerTable.ts:5-8`). Row H21 numbers the ordinal per worker and sets a server budget.
 - **Observations, inputs and queries** (R1-06, R1-07). Each sim tick the host fills standard per-binding observations
   in one batched physics + navmesh pass before the step (ground under self, line of sight to the player, nearest
   walkable, distance), plus **input edges stamped with the 60 Hz tick they happened on** and an `atTick` on every event,
@@ -189,7 +236,17 @@ is built, "as built" names the file.
   and delivered next sim tick; in-flight requests are part of the save. Dependent terrain heights come from a
   guest-readable height grid. **Contact never goes through queries**: the guest issues strike/sweep commands and the
   60 Hz strike or held-melee host returns hit events. Those hosts are sim-side and run wherever the sim runs (R2-11).
-  *As built:* `observationsV2.ts`, `observationColumnsV2.ts`, `inputInboxV2.ts`, `queriesV2.ts`.
+  *As built:* `observationsV2.ts`, `observationColumnsV2.ts`, `inputInboxV2.ts`, `queriesV2.ts`. *MMO server, as built:*
+  the wire takes up to 64 player rows and the inbox a 0 to 6 tick lag window (`inputInboxV2.ts:32,48`), but the engine
+  fills one synthetic player, the seat nearest the script's body (`spawnScript.ts:301,313-317,823`; v1
+  `decisions.ts:291-300`, a radius list returns at most that one, L382); it builds the inbox with no players, no
+  actions and `lagTicks: 0` (`ownedSimBatchV2.ts:55`), so no input edge ever reaches a guest; group steps write no
+  player bank (`groupStepV2.ts:105`); observation columns read one player position (`observationColumnsV2.ts:51`).
+  Player input reaches the server as `NetCommand`s that run on the tick they are dequeued, one per seat per tick, up to
+  6 ahead (`commandQueue.ts:7`), carrying the client's `viewTick` for melee rewind (12 ticks of creature history,
+  `hitHistory.ts:10-11`). Quotas are per owner instance, never per player: 32 commands a call, 128 a tick, 2M fuel a
+  call and 8M a tick per level (`decision.ts:310-360`, shard-format `scriptLimits.ts:5`). Row H20 wires several players
+  and their edges; no ABI v3 is needed (R2-17 holds for the wire).
 - **Movers stay native** (R1-09). A guest emits motion segments (target, ticks, easing); the physics owner evaluates
   them every 60 Hz fixed step before collision; the save holds the segment and elapsed ticks.
 - **No JS calls inside guest code, hostile-binary safe** (R1-02, R1-03). A fuel global internal to the module (never
@@ -215,12 +272,34 @@ is built, "as built" names the file.
   validates and clamps transforms in place (translation, scale, shear) against declared bounds and sets `needsUpdate`
   only on success, so the GPU keeps the last good upload (zero-copy kept); on a trap or NaN the binding freezes, and after
   a WebGL context loss a frozen binding is hidden rather than re-uploaded. *As built:* `viewLane.ts`, `viewProgram.ts`.
+  *MMO server, as built:* the page's view lane reads the page's own bodies: interpolated rows from the server's 30 Hz
+  frames and the predicted local player (`clientViewProgram.ts:80,85`); "previous" is the last display frame and alpha
+  is 0 (`viewProgram.ts:272-275`), not stamped sim columns. Guest outputs reach the page as replicated rows (actor
+  channels 1 to 4 in the animal columns, public state fields, non-personal flags; `animalNet.ts:45-49`,
+  `simWorld.ts:117-134`), creature memory as pose calls within 80 m (`simWorld.ts:18,94-112`) and spawn-script cues
+  (`spawnScript.ts:828`); a v1 decision's `cue` and global `channel` reach only the bake's `publication()`
+  (`decisions.ts:473-475,679`; read only by `bake/headlessWorker.ts:132`), so online they are silent (row H22). Only the
+  local player and swing starts are predicted (`predictor.ts`, `attackPrediction.ts`). The guest-published combo table
+  is superseded: held melee is the J367 primitive, its combo a weapon data row (`combo[]`, shard-format
+  `weaponProfiles.ts:23-27`) that one `SweptMeleeCore` runs on the page and on the server (`sweptMeleeCore.ts:4-9`).
 - **Nothing client-only feeds the sim** (W13, R2-12): wall clock, frame `dt`/alpha, display rate, tier, Low Power Mode,
   Debug/Developer rows, camera, view columns, page residency or streaming radius as an activation trigger, and
   `Math.random` never reach a sim binding or sim projection; activation comes from world state. Timers count sim ticks
-  and pause while offline; wall-clock catch-up belongs to the future MMO plan (R2-13).
+  and pause while offline; wall-clock catch-up belongs to the future MMO plan (R2-13). *MMO server:* that plan is built.
+  A cell with nobody in it takes no ticks (`cellHost.ts:81,196`), so script timers stop while it sleeps; on the next
+  seat the cell emits `world.slept` with the seconds (`cellHost.ts:137-142`, SC10), which native respawns, refills,
+  bosses and return-program clocks use to catch up (`roster.ts:226`, `nativeReturns.ts:47`); no script hears it.
+  Question 9.
 - **One memory per shard module per lane**, fixed size so typed views never detach; never shared with Rapier or
   engine Wasm. The host reads only offsets it owns and clamps every count. *As built:* `fixedMemory.ts`.
+  *MMO server:* one Node process holds every worker, and each worker several cells and shards (`main.ts:143-153`).
+  Stateless return programs of different shards in one worker share one `WebAssembly.Memory` per page count
+  (`decisionModule.ts:66-79`, an iOS GC fix), kept apart only by the whole-image rewind around each call. A guest trap
+  stays in its module (three strikes), but a host-side throw around a guest reaches the worker's `fail`
+  (`cellHost.ts:105,205`) and ends the process (Q77, `main.ts:161`), so every cell of that channel drops its players
+  and its unsaved world. Two such throws: a v2 capture that names a retired subject runs before the guest is entered
+  and is rethrown (`inputInboxV2.ts:92`, `simBatchV2.ts:81,114`), and `ReturnProgram.project()` rethrows into callers
+  with no catch (`returnProgram.ts:322-364`, `riding/pastureController.ts:56-58`). Row H24.
 - **Engine in Wasm only where a profile proves it**: a Rapier batch wrapper (Rust) and a SIMD animation sampler are
   candidates; particles and cloth stay on the GPU. Shards stay AssemblyScript (G454 (4)/(6), W8) (R1-24).
 
@@ -270,15 +349,36 @@ shard-format and sharddev. Each row's full spec is its brief below.
 | H12 | Docs as built | Docs match (brief) | open |
 | H13 | The cutover (W5) | v0 and v1 deleted | open |
 | H14 | Demo shard, W12 reading | p99 ≤ 1 ms at 20 | open |
-| H17 | Headless sim proof | V8 = JSC (brief) | open |
-| H18 | View guest off the sim | No view on server | waiting on Jake |
+| H17 | Headless sim proof | Cell = WebKit (brief) | open |
+| H18 | Server view guests to sim | No view on server | open |
+| H20 | Many players, input edges | Net test (brief) | waiting on Jake |
+| H21 | Server script budget | Reading (brief) | waiting on Jake |
+| H22 | Guest outputs reach page | Net test (brief) | open |
+| H23 | Script parity guard | CI red (brief) | open |
+| H24 | One bad module, one module | Cell lives (brief) | open |
 | H15 | Threads (W11) | Revisit after H14 | parked |
 | H16 | Deterministic physics | For lockstep only | parked |
 | D1 | Council, two rounds | Fixes folded in | done 2a279dd6f6 |
 | H19 | Ship and verify end to end | Staging (brief) | open |
 
-Order on Jake's word: Questions → H0 → H2b, H12 → H7 → H8 → H13 (ports, then
-deletion) → H17 → H18 → H14 → H19. H10 and H11 only on profile evidence.
+Order on Jake's word: Questions → H24 → H0 → H2b, H12 → H7 → H20 → H8
+→ H21 → H22 → H13 (ports, then deletion) → H18 → H23 → H17 → H14 → H19.
+H24 goes first because its crash exists today. H10 and H11 only on
+profile evidence.
+
+**What the MMO server already covers** (no row; MMO audit M1 to M9):
+the server code runs every sim guest in both the cell and the in-page
+server (`openCellWorld`, SERVER-PARITY HS1); the rope bridge's planks are
+built on the server (`ropeDecks.ts`, NET-LAG NL5 `f5424420` to
+`26979378`); collider parity per pinned shard (SS1 `83279e80`) and a
+server installer per sided kind (SS3 `bbee5d95`, a test, not a boot
+guard); wrong-side script rows refused at cook, pin and release (SS7,
+shard-format `87b0ee1`); each seat's chapter lanes and feats are its own
+(SS13 `8fd04632`, OF25a `883f7e543`, spawn scripts read the nearest
+seat's flags `6fa17c5bd`); melee rewinds creatures by the client's view
+tick (`hitHistory.ts`, engine import `1a9fdc62a`); player docs save to
+Postgres on change, every 60 s, on crossing and on leave (E7.4
+`873129253`).
 
 ### H0 Boundary bench readings
 
@@ -320,9 +420,24 @@ memory. Today the v2 sim batch keeps that state in the v1 `DecisionHost`
 and the MMO server's per-player doc in Postgres (J115;
 `src/server/host/dedicated/playerDoc.ts`, whose script lane seat is "137 KB
 of mostly nothing", L88).
-Done when: one save schema for v2 sim state round-trips through both homes
-in an engine test, holds no guest memory bytes, and a seat's script part of
-a player doc is measured before and after. Effort: 2–3 days.
+*MMO server (audit M7):* the dedicated server never saves world state
+(C7, `playerDoc.ts:2`; a room opens with no snapshot, `openWorld.ts:26-28`):
+every cell-owned script (v0 lanes, v1 hosts, v2 batches, their timers and
+queries) starts over on a process restart, a release, or a new upload
+once the cell is empty (`cellHost.ts:123-129`). Only per-seat script
+state persists, the chapter lanes in book parts. So H7 has two parts:
+world script state saves in the in-page server's `platform.region` only,
+and per-seat script state saves as declared columns in the player doc.
+Old script state restarts (grill Q4). Today a book part whose lane
+contract changed throws "Incompatible director snapshot"
+(`director.ts:101-104`) and the seat is refused (`dedicatedRoom.ts:269-275`);
+after H7 that script restarts and the seat sits.
+Done when: one save schema for v2 sim state round-trips through the
+in-page save in an engine test and holds no guest memory bytes; a seat's
+script parts in a player doc are declared columns, measured before and
+after; and an engine test seats a player whose doc holds an older script
+contract, the seat sits and that script starts from its declared start.
+Effort: 2–3 days.
 
 ### H8 Sim step lane at 10 or 30 Hz
 
@@ -330,11 +445,14 @@ Work: a shard-owned `ws_step` at 10 Hz, or 30 Hz with a written reason (W9),
 opt-in per row, only while active, with its state in H7's columns instead of
 a v1 owner. The 10-20 first user, Nine Dragon's Jian input windows and combo
 table on the G475 held-melee host, now belongs to the held-melee primitive
-(J367), so H8 has no named user (Question 6). Movers stay native via motion
-segments; only v0 mover kernels (sharddev `moverPrograms.ts`) port or go.
-Done when: one shipped shard row runs on the sim lane at 10 Hz on the client
-and the dedicated server, an engine test proves the same outputs on both,
-and no v1 `DecisionHost` owns its state. Effort: 3–5 days.
+(J367); its first user is the H14 demo shard's combo and mover (grill Q8).
+A combo needs input edges, so H8 builds on H20. How its timers treat a
+sleeping cell is Question 9. Movers stay native via motion segments; only
+v0 mover kernels (sharddev `moverPrograms.ts`) port or go.
+Done when: the H14 demo's combo row runs on the sim lane at 10 Hz in a
+dedicated cell and in the in-page server, an engine test proves the same
+outputs on both, and no v1 `DecisionHost` owns its state. Effort: 3–5
+days.
 
 ### H12 Docs as built
 
@@ -343,7 +461,9 @@ still titled "Script ABI v1 — as built", links singleplayer paths, and
 documents the Developer selector deleted in sp `2cfb0ffc52`, L529-536);
 engine `docs/HOST-BAR.md:20` drops "at most 10 Hz" for AS per W9; the
 superseded picks G454 (7), G457 (5)–(8) and G484 (7) are recorded. The
-10-20 row's ENGINE.md part is dropped: that file no longer exists.
+10-20 row's ENGINE.md part is dropped: that file no longer exists. Engine
+`docs/dedicated.md` gains what a cell runs of a shard's scripts, at what
+rate, and what it saves (MMO audit M1, M6, M7).
 Done when: both docs match the code at their heads and every link resolves.
 Effort: 1 day.
 
@@ -376,9 +496,24 @@ every AS source admits under both (R2-09). Scope at today's heads:
 - The ports of remaining projection families (H6b's tail) and of the
   ink-cel-valley and pastel-plain client scripts (H9's 10-20 first users)
   are here.
+- MMO audit M1 corrections: `weaponFamily.ts` is the page's
+  (`src/client/game/plugin/weaponFamily.ts`) and runs numeric channel
+  programs, not a v0 guest, so it leaves the list. The chapter director
+  runs twice, per seat on the server and as a page copy that sets
+  page-local flags (`chapterDirector.ts:97,119`); its port keeps the
+  server copy authoritative and the page copy view-only.
+- Each port keeps its side: a v0 or v1 sim guest becomes a v2 `sim` or
+  `project` module the server runs, never a `view` one, and H23 runs on
+  every port.
+
+Releases (grill Q3): ports land on main one by one as code, with no
+release per port; the ports and the deletion ship in as few releases as
+possible, ideally one at the cutover. Old script state restarts (grill
+Q4), through H7's restart path.
 
 Done when: no shipped shard declares ABI 0 or 1, engine has no v0 or v1
-host, and the saves rule from Question 2 has its test. Effort: 2–3 weeks.
+host, a dedicated cell boots every pin with no v0 or v1 guest, and the
+saves rule from Question 2 has its test. Effort: 2–3 weeks.
 
 ### H14 Demo shard and the W12 reading
 
@@ -389,7 +524,7 @@ shard TS supplies W12's reading: p99 total script time per frame (sim + view
 and 40 (stress), counting reset copies and re-steps. Percentiles come from
 per-frame samples: the page is served cross-origin isolated for µs timing,
 or each frame is counted against 1 ms. PROTOTYPE-TO-MMO's PTM3 plans the
-same reading; one run serves both.
+same reading; one run serves both. The MMO server's own reading is H21's.
 Done when: the reading is saved under `support/wasm-host/` with a yes or no
 against ≤ 1 ms at 20 bindings. Effort: 1 week.
 
@@ -398,29 +533,150 @@ against ≤ 1 ms at 20 bindings. Effort: 1 week.
 Work: the MMO server already runs the sim headless in Node from cooked
 folders (engine `src/server/host/dedicated/cellWorker.ts` →
 `src/server/host/headlessRuntime.ts`), v1 decisions and v2 group steps
-included. What it does not prove: the same admitted bytes giving
+included, and the in-page server runs the same code in the browser's
+engine. What it does not prove: the same admitted bytes giving
 byte-identical sim and projection outputs on V8 and JavaScriptCore for the
 same observation trace, and that no client-only input (W13's list) reaches a
-sim binding or sim projection. Where the trace comes from is Question 5.
-Done when: a recorded trace replays with identical outputs in Node and in
-headless WebKit, and a check fails the build when a sim caller passes a
-client-only value. Effort: 2–3 days.
+sim binding or sim projection. The trace is recorded on the real MMO
+server (grill Q7): a dedicated cell run locally from the release bundle,
+with two seats, so the trace carries several player rows once H20 lands.
+Done when: a trace recorded in a dedicated cell replays with identical
+outputs in Node and in headless WebKit, and a check fails the build when a
+sim caller passes a client-only value. Effort: 2–3 days.
 
-### H18 View guest off the sim
+### H18 Server view guests to the sim lane
 
-Work: engine `src/server/game/boss/slotHeights.ts` runs a shard's creature
-view module on a `ViewLane` on the server at 15 Hz to drive slot bob and a
-corpse's sink, and saves its memory and lane state (L13, L74). W10 and W13
-keep the view lane client-only and unsaved. Question 3 holds the pick.
-Done when (the recommended answer): the sink and bob that change sim state
-come from a sim-lane or native owner, the server runs no view module, and
-the client's view of a corpse is unchanged in its test. Effort: 1 day.
+Work: two v2 view modules run on the server and write the sim (MMO audit
+M2). Engine `src/server/game/boss/slotHeights.ts` runs a shard's creature
+view module on a `ViewLane` at 15 Hz; its channels become `body.yOffset`
+(L62), which sets the authoritative height (`AnimalSim.ts:466,486`),
+feeds weak-point hits (`slotLaw.ts:154`), goes out in snapshots
+(`snapshotData.ts:59`) and is saved with the lane's memory
+(`slotsNative.ts:157-164`). `src/server/game/boss/headlessArenaPose.ts`
+runs the Storm Titan's view module at 15 Hz, and its pose "feeds the
+fight's next decisions" (L1-5). W10 and W13 keep the view lane
+client-only and unsaved. Jake's word (grill Q5): *"we have to be very
+careful about running enough on the server"*, so the fix keeps this work
+on the server and changes its lane: each module splits into a `sim` (or
+`project`) part the server runs and owns, and a `view` part the page
+runs over the replicated result. Grill Q9 confirms the read; Question 3.
+Done when: the server admits no `lane: 'view'` module (a check fails
+otherwise), slot heights and the Titan pose come from sim or project
+modules the server runs, and the page's corpse sink and Titan pose are
+unchanged in their tests. Effort: 2 days.
+
+### H20 Many players and their input edges
+
+Work: on the MMO server every v1 and v2 binding sees one synthetic player,
+the seat nearest its body, and no input edge ever reaches a guest (MMO
+audit M3: `spawnScript.ts:301,823`, `decisions.ts:291-300`,
+`ownedSimBatchV2.ts:55`, `groupStepV2.ts:105`,
+`observationColumnsV2.ts:51`). The wire already takes up to 64 player
+rows and a lag window of up to 6 ticks, so this needs no ABI v3. Fill the
+player bank with the seats Question 10 settles, each by its stable seat
+identity, nearest first; keep each binding's `player` target the nearest
+seat, so today's scripts behave as before. Feed input edges from each
+seat's `NetCommand`s: the receipt tick is the server tick the command is
+dequeued, and the claimed tick the command's own, refused outside the
+window (`inputInboxV2.ts:48`). A seat that leaves drops out of the bank
+and its pending edges are discarded, never thrown (H24). Quotas stay per
+module and per cell, never per player: the player rows are bounded, so a
+crowd cannot raise a module's cost past its fuel. The in-page server
+fills one row, as it does today.
+Done when: an engine net test with two seats in one cell shows each as
+its own player row in a v2 sim binding, each seat's input edge reaches
+the guest stamped within the window, a seat that leaves mid-step causes
+no throw, and the single-seat outputs of every pin are unchanged. Effort:
+3–4 days. Waits on Question 10.
+
+### H21 Server script budget
+
+Work: the phone has W12's bar; the server has none (MMO audit M6). One
+worker steps several awake cells on one 60 Hz clock and drops its
+backlog after 3 late steps, so one cell's scripts slow every cell on that
+worker. Per-level fuel allows 8M a tick (shard-format `scriptLimits.ts:5`),
+no per-call wall clock exists, and `awakeMicros` only weighs the worker
+table. Three parts: give each owned module its own stagger ordinal per
+worker, so 10 Hz work spreads over the six ticks (`ownedSimBatchV2.ts:56`
+passes 0 today, and every v1 binding runs on `tick % 6 == 0`); meter
+script time per cell into the worker reading (`cellHost.ts:200-221`, beside
+`cellMs`) and Prometheus; and set the bar Question 8 picks, pricing the
+per-tick fuel ceiling in microseconds on the box's CPU.
+Done when: the worker reading and `/metrics` carry script µs per awake
+cell, an engine test shows two modules of one divisor on different ticks,
+and a reading of every pin with 32 bot seats on a local release bundle is
+saved under `support/wasm-host/` with a yes or no against Question 8's
+bar. Effort: 3 days. Waits on Question 8.
+
+### H22 Guest outputs reach the page
+
+Work: a v1 decision's `cue` and global `channel` commands are applied
+into lists only the bake reads (`decisions.ts:473-475,679`,
+`bake/headlessWorker.ts:132`), so from a cell or the in-page server they
+never reach the page; `ShardDecisions` refuses `impulse` and `weather`
+(`decisions.ts:239`). Spawn-script cues, actor channels, public fields and
+flags do replicate (MMO audit M8). List every v1 command and v2 world
+action, say for each how it reaches the page, and give the missing ones a
+path in the existing view calls, with no new wire field unless
+WIRE-STABILITY's owner agrees.
+Done when: the table is in shard-format `docs/SCRIPT-ABI.md` (H12), and
+an engine net test per output kind shows a page seated on a cell
+receiving it. Effort: 2 days.
+
+### H23 Script parity guard
+
+Work: the rope-bridge class for scripts (grill Q5; SERVER-PARITY). Today
+SS1 diffs colliders only (`test/side-parity.test.ts`), SS3's
+`missingInstallers` runs only in a test (`installers.ts:62-64`), SS7's
+side check runs at cook, pin and release but not when a cell loads a
+shard, the server admits `view` guests into the sim (H18), and two
+page-only pose views are pinned as known
+(`test/side-installers.test.ts:23-27`). One engine CI test boots every pin
+the way a cell does and fails when:
+
+- a `sim` or `project` script row has no server owner that instantiated
+  it;
+- a server owner admits a `view` module;
+- a view program targets a body or object that has a collider or that a
+  player can stand on (Driftwood's bridge sway and Nine Dragon's movers
+  stay legal only while they move visuals);
+- a `.page` return-program family that computes a gameplay number
+  (stealth entry, loadout claims, riding; MMO audit M1) has no `.native`
+  twin.
+
+The cell's load path also runs SS7's check, so a shard that slipped past
+cook is refused, not run half.
+Done when: the test is green on every pin and red on four fixtures, one
+per rule, and a dedicated cell refuses a product that fails SS7. Effort:
+2 days.
+
+### H24 One bad module stops only itself
+
+Work: W2 designs for outside authors; on the shared server one module
+must never stop a cell, a worker or the process (MMO audit M10). Every
+script owner catches host-side errors around its guest (capture,
+validation, publish) and counts them as that module's failure, three
+strikes then disabled, never rethrown into `room.tick`. Today a capture
+naming a retired subject is rethrown before entry (`simBatchV2.ts:81,114`),
+`ReturnProgram.project()` rethrows into callers with no catch
+(`returnProgram.ts:322-364`, `riding/pastureController.ts:56-58`), and any
+throw ends the process (Q77). On the server, return programs get one
+memory per shard module (W2); the shared pool per page count stays a
+page fix for iOS.
+Done when: an engine test runs one worker with two cells and a fixture
+module in one that traps, writes invalid output, names a retired subject
+and spends its whole fuel every tick; the other cell ticks on, the worker
+does not fail, and the bad module is disabled after three strikes; and a
+test shows two shards' return programs on one server worker hold
+separate memories. Effort: 2 days.
 
 ### H19 Ship and verify end to end
 
 Done when: on staging, a zone whose scripts are all v2 plays with two
-players, one on the phone, its scripts run on the dedicated server, and a
-log-out on desktop and log-in on the phone resumes the script state (W13).
+players, one on the phone, its scripts run on the dedicated server and
+see both players (H20), and a log-out on desktop and log-in on the phone
+resumes that player's script progress, its chapter lanes and flags (W13;
+cell-owned script state restarts with the world, C7).
 
 ## History
 
@@ -437,7 +693,9 @@ log-out on desktop and log-in on the phone resumes the script state (W13).
 - **2026-11-15:** J366 moved the plan to meta, draft and parked. J365 and
   J367 sent shared mechanics to engine primitives and data rows.
 - **2026-11-26:** CLEANROOM-SAGA D38 moved it here.
-- **2026-12-05:** rewritten from the audit.
+- **2026-12-05:** rewritten from the audit; then checked against the MMO
+  server (MMO-AUDIT-2026-12-05.md): H17, H18 and H19 re-aimed, H7, H8 and
+  H13 corrected, H20 to H24 and Questions 8 to 10 added.
 
 Bug fixes that landed before the build and still shape it: stateless return
 programs share one `WebAssembly.Memory` per page size, because iOS runs a full
@@ -453,11 +711,21 @@ GC for every new Memory (engine `decisionModule.ts:66-79`); AS body operations
   the same reading as H0 and H14.
 - **SHARD-COMPAT** (meta, J486): format changes migrate where they can and
   deprecate the rest; H13's deletion follows whichever rule Question 1 picks.
+- **The MMO server** (engine `src/server/host/dedicated/`; meta
+  MMO-PLAN, SERVER-CELLS, archived): H20, H21 and H24 change what a cell
+  runs; any change to the worker table, the clock or Q77's crash rule
+  beyond script owners goes to its owner first.
+- **SERVER-PARITY** and **NET-LAG** (meta, archived): H23 extends SS1, SS3
+  and SS7 to scripts; NL5's deck guard stays the bridge's own proof.
+- **WIRE-STABILITY** (meta): H20's input edges and H22's outputs use the
+  existing `NetCommand` and view calls; a new wire field stops and asks.
 - Code this plan would change: engine `src/shared/engine/script/`,
   `src/server/engine/script/`, `src/client/engine/script/`, the population
-  owners; shard-format `src/format/script*.ts` and `docs/SCRIPT-ABI.md`;
-  sharddev `packages/sdk/src/sharddev/bake/` and `as/`; each shard's
-  `src/behaviour/*.as`.
+  owners, `src/server/game/boss/slotHeights.ts` and `headlessArenaPose.ts`,
+  `src/server/game/shardfile/decisions.ts`, the cell's load path in
+  `src/server/host/dedicated/`; shard-format `src/format/script*.ts` and
+  `docs/SCRIPT-ABI.md`; sharddev `packages/sdk/src/sharddev/bake/` and
+  `as/`; each shard's `src/behaviour/*.as`.
 
 ## Verification
 
@@ -467,14 +735,20 @@ The tests that go red if this breaks: engine
 `src/shared/engine/physics/script-v2-physics-queries.test.ts`; shard-format
 `src/format/script-v2-module.test.ts`, `scriptWireV2.test.ts`; sharddev
 `packages/sdk/src/sharddev/bake/script-v2-fuel.test.ts`; shard-nalati
-`test/nalati-herd-fuel.test.ts`.
+`test/nalati-herd-fuel.test.ts`. On the server's side: engine
+`test/side-parity.test.ts` and `test/side-installers.test.ts` (H23 widens
+them) and the `test/dedicated-*.test.ts` set; H20, H22 and H24 add net and
+worker tests that seat real players on a cell.
 
 ## Sync
 
 - Meta stub `docs/plans-jake/parked/2026-10-20-opus-wasm-host-PLAN.md`:
   none; it points here.
 - This saga's master plan lists this plan by name: none needed.
-- `support/wasm-host/STATE.md`: updated with this rewrite.
+- `support/wasm-host/STATE.md`: updated with this rewrite and with the
+  MMO audit.
+- Grill log (meta `project/grill/2026-12-05-wasm-host.md`): its answers
+  are noted under Questions 1 to 7; the grill folds them into Decisions.
 - `AGENTS.md`: none; no rule changes.
 
 ## Questions for Jake
@@ -489,6 +763,8 @@ Each is one decision. Rows wait only on the question they name.
    state (every script on v2, v0 and v1 deleted) but retire each old ABI
    when its last user ports, under J486. *Why:* that is how the code already
    moved, and each port can ship and be checked alone. Blocks H13.
+   *Answered 2026-12-05 (grill Q3):* fastest path, fewest releases; ports
+   land as code, no release per port (H13).
 2. **Should old script state restart instead of migrating?** W5 and H13 plan
    one save migration with decoders kept after deletion. J190 and J318
    allowed wipes ("it's pre-alpha, we have no players"), and the MMO server
@@ -496,31 +772,71 @@ Each is one decision. Rows wait only on the question they name.
    state; a save from an old ABI restarts its scripts from their declared
    start, the way the existing logical checkpoint mode does. *Why:* it
    deletes a code path nobody will need before players arrive. Blocks H13.
+   *Answered 2026-12-05 (grill Q4):* restart, no migration (H7, H13).
 3. **May a view guest run on the server?** W10 and W13 keep the view lane
    client-only and unsaved; engine's slot heights run Nalati's creature view
    module on the server and save it. *Recommended:* no; move the sim part
    (corpse sink, bob that matters to the sim) to a sim-lane or native owner
    (row H18). *Why:* it keeps W13's rule that nothing client-only feeds the
-   sim. Blocks H18.
+   sim. Blocks H18. *Answered in part 2026-12-05 (grill Q5):* "we have to
+   be very careful about running enough on the server". The MMO audit
+   found a second server view guest (the Titan pose); H18 keeps both on
+   the server as sim or project modules. The grill confirms the read.
 4. **Where do phone numbers come from, now that agents can't boot the
    Simulator?** W3 names the iOS Simulator; since 2026-11-24 no agent boots
    it, and phone runs go through engine's phone queue on the iPhone 13.
    *Recommended:* headless WebKit for every agent run, plus one phone-queue
    run for H0 and H14, with Jake's own iPhone optional. *Why:* it keeps W3's
    "runs and reports by itself" without the Simulator. Blocks H0 and H14.
+   *Answered 2026-12-05 (grill Q6):* agents use the iOS Simulator, muted,
+   on the mini or the MacBook; W3 stands.
 5. **Should H17 prove the live MMO server rather than a separate replay?**
    W13 said the MMO server was a future plan; it is built (J264, J328, J492)
    and runs the sim headless. *Recommended:* record the trace on the
    dedicated server and replay it in headless WebKit. *Why:* it proves the
    path players use, with no second harness. Blocks H17.
+   *Answered 2026-12-05 (grill Q7):* yes, the real MMO server (H17).
 6. **What is H8's first user?** Its 10-20 user, Nine Dragon's combo table,
    moved into the held-melee primitive (J367). *Recommended:* H8 waits for
    the first shard row that needs a fixed-rate sim the primitives don't
    cover, with no stand-in user. *Why:* your 11-13 word, "it will be done
    whenever it needs to be done". Blocks H8.
+   *Answered 2026-12-05 (grill Q8):* build H8 now, proven by the H14 demo
+   shard's combo and mover.
 7. **Should this plan stay in shard-showcase?** D38 put it here; its code is
    all in engine, shard-format, sharddev and the shard repos, and meta's rule
    is that cross-repo plans live in meta. *Recommended:* it stays here while
    parked, and moves to meta `docs/plans-jake/` when you unpark it. *Why:* D38
    decides phase 3 after phase 2, and a build lane needs it beside the other
    cross-repo plans. Blocks nothing while parked.
+   *Answered 2026-12-05 (grill Q2):* it moves to meta `docs/plans-jake/`
+   now, with a moved-stub here; the MMO audit lane did not move it.
+8. **Does the MMO server get its own script budget, beside the phone's?**
+   W12 sets the bar on the phone: ≤ 1 ms per frame for 20 bindings. On the
+   server, one worker thread steps several zones (cells) one after another
+   in each 1/60 s tick, and today one zone's scripts may spend up to 8M
+   fuel a tick, enough to slow every zone on that worker; nothing measures
+   or caps script time there. *Recommended:* yes: p99 script time per awake
+   zone ≤ 1 ms per 60 Hz tick with 32 players in it, read on a local
+   release bundle and then on staging. *Why:* a worker carries about six
+   zones, so 1 ms each leaves most of the 16.7 ms tick to physics and the
+   net, and the same number as the phone's is one bar to remember.
+   Blocks H21.
+9. **Should a script hear how long its zone slept?** A zone with nobody in
+   it takes no ticks, so its script timers stop; when a player arrives the
+   server says how many seconds passed, and native respawns, refills and
+   bosses catch up on it, but scripts never hear it (W13 left wall-clock
+   catch-up to "the future MMO plan", which is now built).
+   *Recommended:* yes, as an event carrying the seconds slept; timers keep
+   counting ticks, and each script decides what the gap means. *Why:* it
+   matches the native systems, and the guest still reads no clock, so W13's
+   "nothing client-only feeds the sim" holds. Blocks H8.
+10. **Should a script see every nearby player, or keep dealing with the
+    nearest one?** Today, online, every boss, quest and spawn script sees
+    one player: the one nearest its creature. The script wire already
+    allows up to 64 player rows. *Recommended:* each sim binding sees up to
+    8 players, nearest first, within its zone, and still targets the
+    nearest by default, so today's scripts play the same. *Why:* group
+    fights and co-op quests can then react to everyone in reach, while the
+    cost per module stays bounded however many of a zone's 32 players
+    crowd in. Blocks H20.

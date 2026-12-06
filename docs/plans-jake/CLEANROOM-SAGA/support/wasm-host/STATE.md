@@ -2,9 +2,12 @@
 
 > Moved from meta `docs/plans/support/wasm-host/STATE.md` at `386423cbea` into the cleanroom saga (D38, 2026-11-26).
 
-**Phase (2026-12-05):** parked; the plan was rewritten in place from
-[AUDIT-2026-12-05.md](AUDIT-2026-12-05.md) and waits on Jake to review it
-and answer its seven questions. No lane works its rows until he says.
+**Phase (2026-12-05):** draft (grill Q1), waiting on Jake to review it and
+answer its questions. Rewritten in place from
+[AUDIT-2026-12-05.md](AUDIT-2026-12-05.md), then checked against the real
+MMO server ([MMO-AUDIT-2026-12-05.md](MMO-AUDIT-2026-12-05.md)). Questions 1
+to 7 have grill answers; 8 to 10 are new. No lane works its rows until he
+says approved.
 
 - (10-20) Designed; council rounds 1 (26 findings) and 2 (18) folded in;
   round files in singleplayer `project/archive/2026-10-20-wasm-host-council/`.
@@ -19,3 +22,8 @@ and answer its seven questions. No lane works its rows until he says.
 - (12-05) v2 ships beside v0 and v1 in Nalati, Driftwood and Nine Dragon;
   the v2 format and compiler have not changed since their 11-05 to 11-07
   import.
+- (12-05) MMO audit (lane opus-wasm-mmo): online a script sees one player
+  and no input edges; two server view guests write the sim; no server
+  script budget or stagger; a host-side throw near a guest ends the
+  server process. New rows H20 to H24; H7, H8, H13, H17, H18, H19
+  corrected; Questions 8 to 10 added.
