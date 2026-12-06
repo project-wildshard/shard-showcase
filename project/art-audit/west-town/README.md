@@ -276,3 +276,19 @@ total coverage remains 180 of 411.
 
 The narrow-seat check adds four usable views and holds the other
 angles. Lot 31 still lacks a usable full-face view. 184 of 411.
+
+## Breadth priority after the exterior and service-return passes
+
+The editable preview now grades 186 of 411 targets, all below the
+first 5/10 floor. A partial exterior upper shot does not clear a
+full elevation. Keep the occluded lower faces ungraded instead of
+substituting a drone or roof view. Native access and player
+clearance are a separate verification stage.
+
+Of the nine least sampled lots, eight have a usable on-foot view
+already, while lot 31 only has a graded exterior upper view.
+Prioritize houses 10, 11, 17, 20, 21, 27, 29, 31 and 40 for
+a 360-degree audit. This list is about missing evidence, not an
+inference about unseen art. Movers Gate still has the lowest
+graded approach (3/10); the staged threshold improved to 3.5/10.
+Do not begin a tier-six pass or count any showcase-ready asset yet.

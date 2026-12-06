@@ -1,3 +1,4 @@
+import {fitMoversPorches} from './movers-porches.mjs';
 import {weatherExteriorAprons} from './wall-verges.mjs';
 import {exteriorSkylineAudit} from './outer-skyline-audit.mjs';
 import {carveWallSupports} from './wall-buttresses.mjs';
@@ -67,7 +68,8 @@ const floorY=(x,z)=>{
 const b0=new T.Box3().setFromObject(base,true);
 const opt=new URLSearchParams(location.search);
 const eastOutside=opt.has('east-outside');
-const exteriorAprons=opt.get('batch')==='west-exterior-aprons';
+const moversPorches=opt.get('batch')==='west-movers-porches';
+const exteriorAprons=moversPorches||opt.get('batch')==='west-exterior-aprons';
 const exteriorSupports=exteriorAprons||opt.get('batch')==='west-exterior-supports';
 const vergeTerraces=exteriorSupports||opt.get('batch')==='west-verge-terraces';
 const yardFronts=vergeTerraces||opt.get('batch')==='west-yard-fronts';
@@ -124,6 +126,7 @@ const yardFrontsProof=yardFronts?refurbishYardFronts({scene,base,lots:townLots,f
 const vergeTerraceProof=vergeTerraces?plantVergeTerraces({scene,floorY,outerTrees:landscapeProof?.trees??[]}):null;
 const supportsProof=exteriorSupports?carveWallSupports({scene,base,floorY}):null;
 const apronsProof=exteriorAprons?weatherExteriorAprons({base}):null;
+const moversPorchesProof=moversPorches?fitMoversPorches({scene,base,floorY}):null;
 const footprints=[],viewSeats=new Map();
 for(const [name,p] of Object.entries(poses)){
  const [x,y,z]=p.eye;
@@ -204,5 +207,5 @@ window.reviewAt=key=>{
  renderer.render(scene,camera);
  return {key,draws:renderer.info.render.calls,triangles:renderer.info.render.triangles};
 };
-window.reviewReceipt=()=>({bounds:[b0.min.toArray(),b0.max.toArray()],footprints,approaches:caseProof,frontages:frontageProof,civic:plazaProof,envelopes:envelopeProof,landscape:landscapeProof,gateLinks:gateLinkProof,wallFinish,roofline:rooflineProof,returns:streetReturnProof,stableCourt:stableCourtProof,parkLawns:parkLawnsProof,housingCorners:housingProof,curtainWalls:curtainProof,streetFabric:fabricProof,innerCourts:courtProof,residentialRoofs:profileProof,thresholds:thresholdProof,plazaShelters:sheltersProof,gateJambs:jambsProof,eastOutside:eastProof?.receipt??null,recessedBays:recessProof,courtTrees:pocketProof,districtPlaster:plasterProof,yardFronts:yardFrontsProof,vergeTerraces:vergeTerraceProof,wallSupports:supportsProof,exteriorAprons:apronsProof,routeVisualReview:routeProof?.receipts??null,source:'Exact tracked Range Gate predecessor'});
+window.reviewReceipt=()=>({bounds:[b0.min.toArray(),b0.max.toArray()],footprints,approaches:caseProof,frontages:frontageProof,civic:plazaProof,envelopes:envelopeProof,landscape:landscapeProof,gateLinks:gateLinkProof,wallFinish,roofline:rooflineProof,returns:streetReturnProof,stableCourt:stableCourtProof,parkLawns:parkLawnsProof,housingCorners:housingProof,curtainWalls:curtainProof,streetFabric:fabricProof,innerCourts:courtProof,residentialRoofs:profileProof,thresholds:thresholdProof,plazaShelters:sheltersProof,gateJambs:jambsProof,eastOutside:eastProof?.receipt??null,recessedBays:recessProof,courtTrees:pocketProof,districtPlaster:plasterProof,yardFronts:yardFrontsProof,vergeTerraces:vergeTerraceProof,wallSupports:supportsProof,exteriorAprons:apronsProof,moversPorches:moversPorchesProof,routeVisualReview:routeProof?.receipts??null,source:'Exact tracked Range Gate predecessor'});
 window.reviewAt('range-in');document.documentElement.dataset.ready='true';

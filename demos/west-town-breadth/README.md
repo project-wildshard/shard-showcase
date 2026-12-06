@@ -379,3 +379,12 @@ of lot 16 and south upper frontage of lot 31 were graded. No occluded
 lower face received a score. Use `?batch=west-exterior-aprons&east-outside`
 for the verges. East is a cropped, unchanged portrait comparison; the
 desktop view records its subtle change. No collisions or floor changes.
+
+## Movers Gate side porches
+
+Use `?batch=west-movers-porches&east-outside`. Two closed
+4.55 m timber and canvas returns are attached to the original
+side houses. Eight original wall hits and ten original ground
+samples per wing; no lintel crosses the lane. The portrait view
+from directly beside one return crops both edges, so it is
+an unchanged control and does not raise the approach grade.
