@@ -1,0 +1,406 @@
+{
+  "scope": "Opt-in, staged player-height Chromium review. Visual ground and plinth changes only; not a release or native phone test.",
+  "ground": {
+    "visualOnly": true,
+    "planBounds": [
+      -56,
+      -16,
+      -20,
+      20
+    ],
+    "faces": [
+      {
+        "id": "west processional walk",
+        "bounds": [
+          -55.5,
+          -39.65,
+          -3.86,
+          3.86
+        ],
+        "stones": 190
+      },
+      {
+        "id": "east processional walk",
+        "bounds": [
+          -28.28,
+          -16.45,
+          -3.86,
+          3.86
+        ],
+        "stones": 151
+      },
+      {
+        "id": "north monument landing",
+        "bounds": [
+          -39.65,
+          -28.28,
+          -6.11,
+          -3.82
+        ],
+        "stones": 46
+      },
+      {
+        "id": "south monument landing",
+        "bounds": [
+          -39.65,
+          -28.28,
+          3.82,
+          6.11
+        ],
+        "stones": 43
+      },
+      {
+        "id": "north civic shelter court",
+        "bounds": [
+          -52.65,
+          -37.15,
+          -15.08,
+          -8.3
+        ],
+        "stones": 673
+      },
+      {
+        "id": "south civic shelter court",
+        "bounds": [
+          -45.72,
+          -32.65,
+          8.43,
+          15.03
+        ],
+        "stones": 494
+      },
+      {
+        "id": "east waiting apron",
+        "bounds": [
+          -25.35,
+          -16.55,
+          8.46,
+          15.62
+        ],
+        "stones": 383
+      },
+      {
+        "id": "north vendor apron",
+        "bounds": [
+          -27.22,
+          -20.78,
+          -9.06,
+          -4.25
+        ],
+        "stones": 167
+      },
+      {
+        "id": "west plinth collar",
+        "bounds": [
+          -39.65,
+          -36.5,
+          -3.82,
+          3.82
+        ],
+        "stones": 69
+      },
+      {
+        "id": "east plinth collar",
+        "bounds": [
+          -31.5,
+          -28.28,
+          -3.82,
+          3.82
+        ],
+        "stones": 73
+      },
+      {
+        "id": "north plinth collar",
+        "bounds": [
+          -36.5,
+          -31.5,
+          -3.82,
+          -2.51
+        ],
+        "stones": 26
+      },
+      {
+        "id": "south plinth collar",
+        "bounds": [
+          -36.5,
+          -31.5,
+          2.51,
+          3.82
+        ],
+        "stones": 25
+      },
+      {
+        "id": "north board approach",
+        "bounds": [
+          -36.98,
+          -34.99,
+          -16.3,
+          -6.18
+        ],
+        "stones": 87
+      }
+    ],
+    "ashlar": 82,
+    "plinthBounds": [
+      [
+        -36.5,
+        0,
+        -2.5
+      ],
+      [
+        -31.5,
+        1.2999999523162842,
+        2.5
+      ]
+    ],
+    "groundTriangles": 63260,
+    "missing": 0,
+    "checked": 139,
+    "maxLift": 0.043,
+    "triangles": 65300,
+    "draws": 1
+  },
+  "baselineWalk": {
+    "routes": [
+      {
+        "key": "moversPark",
+        "length": 142,
+        "samples": 693,
+        "supportRange": [
+          0.012000000104308017,
+          0.09000000357627869
+        ],
+        "missing": 0
+      },
+      {
+        "key": "stableRange",
+        "length": 117,
+        "samples": 570,
+        "supportRange": [
+          0.012000000104308128,
+          0.09849999845027935
+        ],
+        "missing": 0
+      },
+      {
+        "key": "civic",
+        "length": 106,
+        "samples": 516,
+        "supportRange": [
+          0.05600000172853459,
+          0.0900000035762788
+        ],
+        "missing": 0
+      },
+      {
+        "key": "cloth",
+        "length": 30,
+        "samples": 150,
+        "supportRange": [
+          0.07000000029802311,
+          0.07199999690055858
+        ],
+        "missing": 0
+      }
+    ],
+    "totalSamples": 1929,
+    "missing": 0,
+    "navigationCertified": false
+  },
+  "matched": {
+    "desktop": {
+      "views": [
+        {
+          "key": "civic-entry",
+          "viewport": [
+            1280,
+            740
+          ],
+          "changedPixelBounds": [
+            0,
+            439,
+            1280,
+            740
+          ]
+        },
+        {
+          "key": "plaza-center-ground",
+          "viewport": [
+            1280,
+            740
+          ],
+          "changedPixelBounds": [
+            0,
+            454,
+            1280,
+            740
+          ]
+        },
+        {
+          "key": "plaza-north-shelters",
+          "viewport": [
+            1280,
+            740
+          ],
+          "changedPixelBounds": [
+            0,
+            432,
+            1280,
+            740
+          ]
+        },
+        {
+          "key": "plaza-south-shelters",
+          "viewport": [
+            1280,
+            740
+          ],
+          "changedPixelBounds": [
+            0,
+            419,
+            1280,
+            740
+          ]
+        },
+        {
+          "key": "plaza-east-shelter",
+          "viewport": [
+            1280,
+            740
+          ],
+          "changedPixelBounds": [
+            240,
+            482,
+            1105,
+            740
+          ]
+        },
+        {
+          "key": "town-civic-east",
+          "viewport": [
+            1280,
+            740
+          ],
+          "changedPixelBounds": [
+            0,
+            398,
+            1280,
+            740
+          ]
+        },
+        {
+          "key": "civic-twin-wide",
+          "viewport": [
+            1280,
+            740
+          ],
+          "changedPixelBounds": [
+            0,
+            409,
+            1280,
+            740
+          ]
+        }
+      ],
+      "exactPriorReviewReceiptMatch": true,
+      "sameCameraMetrics": true
+    },
+    "portrait": {
+      "views": [
+        {
+          "key": "civic-entry",
+          "viewport": [
+            390,
+            760
+          ],
+          "changedPixelBounds": [
+            0,
+            451,
+            390,
+            760
+          ]
+        },
+        {
+          "key": "plaza-center-ground",
+          "viewport": [
+            390,
+            760
+          ],
+          "changedPixelBounds": [
+            0,
+            466,
+            390,
+            760
+          ]
+        },
+        {
+          "key": "plaza-north-shelters",
+          "viewport": [
+            390,
+            760
+          ],
+          "changedPixelBounds": [
+            0,
+            480,
+            390,
+            760
+          ]
+        },
+        {
+          "key": "plaza-south-shelters",
+          "viewport": [
+            390,
+            760
+          ],
+          "changedPixelBounds": [
+            0,
+            438,
+            390,
+            760
+          ]
+        },
+        {
+          "key": "plaza-east-shelter",
+          "viewport": [
+            390,
+            760
+          ],
+          "changedPixelBounds": [
+            0,
+            495,
+            390,
+            760
+          ]
+        },
+        {
+          "key": "town-civic-east",
+          "viewport": [
+            390,
+            760
+          ],
+          "changedPixelBounds": [
+            0,
+            408,
+            390,
+            760
+          ]
+        },
+        {
+          "key": "civic-twin-wide",
+          "viewport": [
+            390,
+            760
+          ],
+          "changedPixelBounds": [
+            0,
+            420,
+            390,
+            696
+          ]
+        }
+      ],
+      "exactPriorReviewReceiptMatch": true,
+      "sameCameraMetrics": true
+    }
+  }
+}

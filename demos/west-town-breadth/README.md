@@ -647,3 +647,23 @@ have matched walking-height desktop and portrait captures. The wide
 Main Street views still read flat; no scoring or release promotion.
 See `town-contact-light-proof.json`. This preview is not a phone
 performance test or a gameplay lighting change.
+
+### W64 civic square surfaces
+
+On the joined town-walk review, add `&civic-square` to stage the new
+square (leave `&contact-light` off for the matched comparison).
+`civic-square.mjs` generates thirteen interlocking paving zones from
+the original floor support. Long processional flags lead to tighter
+setts around the board, waiting shelters, and vendor apron. The
+monument's plain 5 × 5 m stone plinth becomes a chamfered foundation
+with four ashlar sides, keeping the original plinth envelope and
+the entire obelisk above it. Collision, stall and board positions,
+and route checks remain on the original donor. The added meshes are
+visual only; no environment or native gameplay settings are changed.
+
+Compare the seven fixed camera keys in `civic-square-proof.json`
+using `capture-lots.mjs` at desktop and phone portrait sizes. This
+records actual staged Chromium views and bounded height/probe checks,
+not real-device performance or a playable delivery. Other sections
+of the square still have plain frontage and visually abrupt paving
+joins; no view is treated as having passed the 5/10 tier.
