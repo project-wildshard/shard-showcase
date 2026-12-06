@@ -599,3 +599,16 @@ does not cross the East passage. The monument, the vendor stalls and
 the East portal remain unchanged. See `civic-gatehouses-proof.json`
 for the matched street and roof views and original floor probes. This
 is an art preview, not native navigation certification.
+
+### East Gate, limestone to valley road
+
+Add `&east-outside&east-transition` to the joined town comparison.
+Toggle only `east-transition` for identical lens, original road height,
+sky and existing props. The road surface eases out of the city setts,
+and both shoulders use fitted rock and plant groups matched to the
+actual surface. The north bank is fern and scree; the south bank is
+loam and grass. Eight uneven pine crowns sit off the open lane, not
+on an invisible planar base. All meshes and overlays are review art.
+The original terrain is unchanged, and this is not a native route test.
+See `east-transition-proof.json` for matched desktop and phone-layout
+captures and the source-floor checks.

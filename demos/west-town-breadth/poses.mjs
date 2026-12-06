@@ -57,6 +57,9 @@ export const poses={
  'bay-34-west':{"eye": [-72, 1.712000000104308, 26], "aim": [-56, 3.22, 26], "f": 66},
  'bay-39-west':{"eye": [-97.6, 1.770000000298023, 54.25], "aim": [-91, 3.22, 54.25], "f": 72},
  'east-join-approach':{eye:[-15.3,1.79,.38],aim:[20.8,2.5,.25],f:65},
+ 'east-seam-north':{eye:[5.6,1.7,3.8],aim:[17.1,1.33,-7.9],f:69,surface:'east'},
+ 'east-seam-south':{eye:[5.9,1.7,-3.9],aim:[18.0,1.58,8.9],f:69,surface:'east'},
+ 'east-near-return':{eye:[8.78,1.7,.41],aim:[-10.0,2.35,.05],f:70,surface:'east'},
  'east-road-onward':{eye:[15.4,1.7,-.42],aim:[50,2.8,.58],f:66,surface:'east'},
  'east-road-return':{eye:[15.8,1.7,.42],aim:[-8,2.69,0],f:66,surface:'east'},
 

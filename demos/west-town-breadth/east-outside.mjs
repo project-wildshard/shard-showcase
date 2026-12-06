@@ -1,3 +1,4 @@
+import {rebuildEastTransition} from './east-transitions.mjs';
 import * as T from 'three';
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
 import {groundY,terrain,verge} from '../east-gate-verge/terrain.mjs';
@@ -40,9 +41,9 @@ function crop(obj,lift){
  v.setAttribute('position',new T.Float32BufferAttribute(positions,3));v.setAttribute('color',new T.Float32BufferAttribute(colors,3));v.setAttribute('normal',new T.Float32BufferAttribute(normals,3));v.setIndex(indices);
  const m=new T.Mesh(v,obj.material);m.receiveShadow=true;g.dispose();return m;
 }
-function joinMaterial(material){
+function joinMaterial(material,transition=false){
  const original=material.onBeforeCompile.bind(material);
- material.customProgramCacheKey=()=> 'w0a-east-outside-integrated-road-v1';
+ material.customProgramCacheKey=()=> transition?'w0a-east-outside-transition-v2':'w0a-east-outside-integrated-road-v1';
  material.onBeforeCompile=(s,r)=>{
   original(s,r);
   s.fragmentShader=s.fragmentShader.replace('#include <roughnessmap_fragment>',`
@@ -65,13 +66,34 @@ function joinMaterial(material){
     vec3 lawn=vec3(.191,.285,.112)*(.83+.26*vein);
     diffuseColor.rgb=mix(diffuseColor.rgb,lawn,outsideEdge);
     diffuseColor.rgb=mix(diffuseColor.rgb,flint,apron);
+    ${transition?`
+    // Stretch staggered limestone channels into the local gravel road.
+    // No texture atlas or change to the source terrain height or triangles.
+    float spread=noiseG(vec3(e.x*.34,e.y*.71,6.19));
+    float grit=noiseG(vec3(e.x*18.0,e.y*21.0,1.37));
+    float grain=noiseG(vec3(e.x*43.0,e.y*52.0,3.03));
+    float winding=e.y+.15*sin(e.x*.41)+.12*sin(e.x*.108);
+    float wheel=exp(-pow((abs(winding)-1.72)*1.16,2.0));
+    float breakAfter=(1.-smoothstep(13.,26.,e.x+3.8*spread));
+    float ribbons=1.-smoothstep(.037,.083+fe*.46,abs(t.y-vec2(.51,.37).y*.31));
+    vec3 clay=mix(vec3(.16,.128,.088),vec3(.275,.236,.17),spread);
+    vec3 road=clay*(.79+.37*grit+.18*grain-.11*wheel);
+    road=mix(road,flint,breakAfter*(.58+.22*ribbons)*(1.-smoothstep(5.20,6.16,across)));
+    float shoulder=(1.-smoothstep(17.,29.,e.x))*smoothstep(5.85,6.72,across+.14*(spread-.5));
+    float green=noiseG(vec3(e.x*.59,e.y*.94,2.1));
+    vec3 grass=mix(vec3(.14,.155,.090),vec3(.32,.28,.17),green)*(.84+.31*grit);
+    diffuseColor.rgb=mix(diffuseColor.rgb,grass,.77*shoulder);
+    float swept=1.-smoothstep(6.02,6.59,across+.13*sin(e.x*.89)+.16*(spread-.5));
+    diffuseColor.rgb=mix(diffuseColor.rgb,road,swept*smoothstep(3.0,6.6,e.x)*(1.-smoothstep(42.,67.,e.x)));
+    ` : ''}
+
    }
    #include <roughnessmap_fragment>
   `);
  };
  return material;
 }
-export async function stageEastOutside({scene,floorY}){
+export async function stageEastOutside({scene,floorY,transition=false}){
  const centre=[];
  for(const z of [-5.8,-3,0,3,5.8]){
   const y=floorY(2.91,z);if(y===null||y<-.05||y>.19)throw Error('West join lacks measured floor at z '+z);
@@ -80,7 +102,7 @@ export async function stageEastOutside({scene,floorY}){
  const dock=centre[2].y;
  const lift=(x,z)=>(dock+.014)*(1-T.MathUtils.smoothstep(x,3,12));
  const group=new T.Group();group.name='W0a East outdoor art continuation east of x=3';group.rotation.y=-Math.PI/2;
- const ground=crop(terrain(),lift);joinMaterial(ground.material);ground.name='Clipped existing East road terrain';
+ const ground=crop(terrain(),lift);joinMaterial(ground.material,transition);ground.name='Clipped existing East road terrain';
  const edging=crop(verge(),lift);edging.name='Clipped existing East verge';
  group.add(ground,edging);scene.add(group);group.updateMatrixWorld(true);
  const path=new URL('../../public/assets/wildshard-art/',import.meta.url);
@@ -107,6 +129,11 @@ export async function stageEastOutside({scene,floorY}){
   ray.set(p.set(x,.65,z),down);ray.far=1.2;
   return ray.intersectObject(ground,false)[0]?.point.y??null;
  };
+ const sample=(x,z)=>{
+  ray.set(p.set(x,11,z),down);ray.far=14;
+  return ray.intersectObject(ground,false)[0]?.point.y??null;
+ };
+ const rebuiltTransition=transition?rebuildEastTransition({scene,sample,sourceFloor:floorY,eastFloor:floorEast}):null;
  const outer=[];
  for(let x=3.02;x<=98;x+=1.98)for(const z of [-5.8,-3,0,3,5.8]){
   const y=floorEast(x,z);if(y===null||y<-.041||y>.11)throw Error('Original East road datum drift at '+x+' '+z);
@@ -114,5 +141,5 @@ export async function stageEastOutside({scene,floorY}){
  }
  const edge=centre.map(v=>({...v,east:floorEast(3.004,v.z)}));
  if(edge.some(v=>v.east===null||Math.abs(v.east-v.y)>.08))throw Error('The visual join has a large vertical mismatch');
- return {floorEast,receipt:{westLimit:3,roadWidth:12.5,noDuplicateGate:true,artOnly:true,westEdge:edge,eastRoadGroundProbes:outer.length,eastRoadRange:[Math.min(...outer),Math.max(...outer)],terrainTriangles:ground.geometry.index.count/3,vergeTriangles:edging.geometry.index.count/3,trackedProps:propProof}};
+ return {floorEast,receipt:{westLimit:3,roadWidth:12.5,noDuplicateGate:true,artOnly:true,westEdge:edge,eastRoadGroundProbes:outer.length,eastRoadRange:[Math.min(...outer),Math.max(...outer)],terrainTriangles:ground.geometry.index.count/3,vergeTriangles:edging.geometry.index.count/3,trackedProps:propProof,rebuiltTransition}};
 }
