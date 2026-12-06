@@ -48,7 +48,7 @@ Jake, 2026-12-05 (to the HOST-AUDIT rewrite): *"The work on the WASM HOST v2
 is core, to be able to decide the fix plan, as some stuff has to be ported to
 assemblyscript / WASM."*
 
-The 10-20 design pages: [Wasm Host v2](https://claude.ai/artifact/1WXaRYWNBAvABBeH4HvrAA)
+Explainer of this rewrite (2026-12-05): [WASM-HOST v2, rewritten](https://claude.ai/artifact/9eTnSXL8yd8FvxVSju2E4C). The 10-20 design pages: [Wasm Host v2](https://claude.ai/artifact/1WXaRYWNBAvABBeH4HvrAA)
 and [AssemblyScript Step Lanes](https://claude.ai/artifact/Bu7aPc7FeeJM8BS6vgdU7m). They
 predate this rewrite. The as-built contract is shard-format
 `docs/SCRIPT-ABI.md` (its v2 part from L497).
