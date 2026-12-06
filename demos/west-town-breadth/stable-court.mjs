@@ -56,7 +56,7 @@ function material(src,kind){
  m.customProgramCacheKey=()=> 'w0b-stable-court-v1-'+kind;
  return m;
 }
-export function dressStableCourt({base,scene,lots}){
+export function dressStableCourt({base,scene,lots,skipRear=false}){
  const lot=lots[6];if(lot?.kind!=='stable')throw Error('Stable source lot missing');
  const refs={stone:[],roof:[],wood:[],wall:[]},memo=new Map();
  base.traverse(o=>{
@@ -84,7 +84,7 @@ export function dressStableCourt({base,scene,lots}){
  };
  // The long rear plaster face was a completely empty wall at eye
  // height. Use the rear face thickness and stop short of every corner.
- for(let j=0;j<3;j++){
+ if(!skipRear)for(let j=0;j<3;j++){
   const x=-24.15+j*5.15,y=3.01,z=-38.027;
   add('wood',2.61,1.56,.075,x,y,z,baseShade);
   for(let k=0;k<8;k++)add('wood',2.40,.135,.094,x,y+(k-3.5)*.176,-38.02,oak.clone().multiplyScalar(.84+.28*rng(j*8+k)));
@@ -105,11 +105,12 @@ export function dressStableCourt({base,scene,lots}){
  const group=new T.Group();group.name='Stable timber vents and arcade lanterns';
  let triangles=0;
  for(const [kind,geos] of Object.entries(data)){
+  if(!geos.length)continue;
   const g=mergeGeometries(geos);geos.forEach(v=>v.dispose());
   const m=new T.MeshStandardMaterial({vertexColors:true,roughness:.83,emissive:kind==='amber'?'#a05920':'#000000',emissiveIntensity:kind==='amber'?1.02:0});
   const mesh=new T.Mesh(g,m);mesh.name='Stable '+kind+' batch';mesh.receiveShadow=true;
   mesh.castShadow=kind!=='amber';triangles+=g.attributes.position.count/3;group.add(mesh);
  }
  scene.add(group);
- return {materialMeshCounts:Object.fromEntries(Object.entries(refs).map(([k,v])=>[k,v.length])),gateGeometryUntouched:true,existingStallLocations:true,bounds:[bounds.min.toArray(),bounds.max.toArray()],visualOnly:true,newMeshes:4,triangles};
+ return {materialMeshCounts:Object.fromEntries(Object.entries(refs).map(([k,v])=>[k,v.length])),gateGeometryUntouched:true,existingStallLocations:true,bounds:[bounds.min.toArray(),bounds.max.toArray()],visualOnly:true,newMeshes:group.children.length,triangles};
 }

@@ -1,0 +1,505 @@
+{
+  "stage": "Opt-in visual comparison; not navigation or iPhone performance testing",
+  "control": "?batch=west-perimeter-setts&block-study=current&ward-morning",
+  "preview": "?batch=west-envelopes&block-study=stable-yard&ward-morning",
+  "views": {
+    "desktop": {
+      "seats": [
+        {
+          "name": "stable-in",
+          "eye": [
+            -36.2,
+            1.7,
+            -65.6
+          ],
+          "target": [
+            -36,
+            2.42,
+            -45
+          ],
+          "ground": 0.05999999865889549
+        },
+        {
+          "name": "stable-out",
+          "eye": [
+            -36.2,
+            1.7,
+            -54.2
+          ],
+          "target": [
+            -36.6,
+            2.35,
+            -75
+          ],
+          "ground": 0.05000000074505795
+        },
+        {
+          "name": "stable-west-face",
+          "eye": [
+            -34,
+            1.7,
+            -44.7
+          ],
+          "target": [
+            -27.5,
+            2.7,
+            -47.1
+          ],
+          "ground": 0.05000000074505817
+        },
+        {
+          "name": "stable-arcade",
+          "eye": [
+            -25.2,
+            1.7,
+            -54.3
+          ],
+          "target": [
+            -14,
+            2.72,
+            -52
+          ],
+          "ground": 0.012000000104308128
+        },
+        {
+          "name": "stable-rear-face",
+          "eye": [
+            -22.2,
+            1.7,
+            -35.35
+          ],
+          "target": [
+            -19.8,
+            2.84,
+            -38.7
+          ],
+          "ground": 0.012000000104308128
+        },
+        {
+          "name": "stable-rear-corner",
+          "eye": [
+            -31.7,
+            1.7,
+            -35.9
+          ],
+          "target": [
+            -25.3,
+            2.65,
+            -39.8
+          ],
+          "ground": 0.05000000074505806
+        }
+      ],
+      "control": [
+        {
+          "key": "stable-in",
+          "draws": 1319,
+          "triangles": 694306
+        },
+        {
+          "key": "stable-out",
+          "draws": 1429,
+          "triangles": 1171596
+        },
+        {
+          "key": "stable-arcade",
+          "draws": 623,
+          "triangles": 401972
+        },
+        {
+          "key": "stable-rear-face",
+          "draws": 866,
+          "triangles": 612367
+        },
+        {
+          "key": "stable-rear-corner",
+          "draws": 818,
+          "triangles": 500885
+        },
+        {
+          "key": "stable-west-face",
+          "draws": 766,
+          "triangles": 465925
+        }
+      ],
+      "preview": [
+        {
+          "key": "stable-in",
+          "draws": 1212,
+          "triangles": 535108
+        },
+        {
+          "key": "stable-out",
+          "draws": 1365,
+          "triangles": 1089927
+        },
+        {
+          "key": "stable-arcade",
+          "draws": 563,
+          "triangles": 332514
+        },
+        {
+          "key": "stable-rear-face",
+          "draws": 789,
+          "triangles": 519286
+        },
+        {
+          "key": "stable-rear-corner",
+          "draws": 738,
+          "triangles": 393792
+        },
+        {
+          "key": "stable-west-face",
+          "draws": 690,
+          "triangles": 378186
+        }
+      ],
+      "matchedCaptures": [
+        {
+          "key": "stable-in",
+          "sha256": [
+            "2199f055bbab839b0ff7bdbd79e3ea6eed335a5d540e78f1917306e3e6426610",
+            "1f8d660fd7136e0127693d69dce8c6838aba780e97b1f9eaf3fca7c79a027209"
+          ]
+        },
+        {
+          "key": "stable-out",
+          "sha256": [
+            "a2a75565c252422c33a348809ad3705769405b193597c2969115d4b1409d2ca4",
+            "4af7e81beba4d8caac14b096d7369f474ed7d9067902b632817ec0be67bb1d28"
+          ]
+        },
+        {
+          "key": "stable-arcade",
+          "sha256": [
+            "a07712ea7e043b542c8e13a093ad7c72f512ee5f1df9436d7e7ffa294ebc30e6",
+            "bf012973707650989d605248b08d26d8f1508fa3f8007b4d9f7dad66793cb635"
+          ]
+        },
+        {
+          "key": "stable-rear-face",
+          "sha256": [
+            "61b7c4a53b06014554865b25b2336cc2d43b72bd41322448207af6c335eaa2fd",
+            "40a8e0896b12ae0ea1772f412dba1cda46a1400d81a07e6b36016271fd5f0708"
+          ]
+        },
+        {
+          "key": "stable-rear-corner",
+          "sha256": [
+            "b84c238163fa4c43cb5ba28c7314b88b0aa98697c19697cfa7b354752ad31cec",
+            "60136aced655c5e4acdaee801394aa3354032386198a596689ea43a84a66c536"
+          ]
+        },
+        {
+          "key": "stable-west-face",
+          "sha256": [
+            "06a21d3bb140e4fc90ac7cc6116619d91d7ebf41cef1f90df933a5413cb37a12",
+            "5deb7733110f5b710b983b55d890d56cc842b3cdc80a46987f7c232dd60d5c4a"
+          ]
+        }
+      ]
+    },
+    "portrait": {
+      "seats": [
+        {
+          "name": "stable-in",
+          "eye": [
+            -36.2,
+            1.7,
+            -65.6
+          ],
+          "target": [
+            -36,
+            2.42,
+            -45
+          ],
+          "ground": 0.05999999865889549
+        },
+        {
+          "name": "stable-out",
+          "eye": [
+            -36.2,
+            1.7,
+            -54.2
+          ],
+          "target": [
+            -36.6,
+            2.35,
+            -75
+          ],
+          "ground": 0.05000000074505795
+        },
+        {
+          "name": "stable-west-face",
+          "eye": [
+            -34,
+            1.7,
+            -44.7
+          ],
+          "target": [
+            -27.5,
+            2.7,
+            -47.1
+          ],
+          "ground": 0.05000000074505817
+        },
+        {
+          "name": "stable-arcade",
+          "eye": [
+            -25.2,
+            1.7,
+            -54.3
+          ],
+          "target": [
+            -14,
+            2.72,
+            -52
+          ],
+          "ground": 0.012000000104308128
+        },
+        {
+          "name": "stable-rear-face",
+          "eye": [
+            -22.2,
+            1.7,
+            -35.35
+          ],
+          "target": [
+            -19.8,
+            2.84,
+            -38.7
+          ],
+          "ground": 0.012000000104308128
+        },
+        {
+          "name": "stable-rear-corner",
+          "eye": [
+            -31.7,
+            1.7,
+            -35.9
+          ],
+          "target": [
+            -25.3,
+            2.65,
+            -39.8
+          ],
+          "ground": 0.05000000074505806
+        }
+      ],
+      "control": [
+        {
+          "key": "stable-in",
+          "draws": 981,
+          "triangles": 580001
+        },
+        {
+          "key": "stable-out",
+          "draws": 873,
+          "triangles": 697891
+        },
+        {
+          "key": "stable-arcade",
+          "draws": 592,
+          "triangles": 405278
+        },
+        {
+          "key": "stable-rear-face",
+          "draws": 520,
+          "triangles": 392601
+        },
+        {
+          "key": "stable-rear-corner",
+          "draws": 591,
+          "triangles": 421238
+        },
+        {
+          "key": "stable-west-face",
+          "draws": 622,
+          "triangles": 437243
+        }
+      ],
+      "preview": [
+        {
+          "key": "stable-in",
+          "draws": 878,
+          "triangles": 422017
+        },
+        {
+          "key": "stable-out",
+          "draws": 807,
+          "triangles": 606042
+        },
+        {
+          "key": "stable-arcade",
+          "draws": 539,
+          "triangles": 330029
+        },
+        {
+          "key": "stable-rear-face",
+          "draws": 444,
+          "triangles": 299726
+        },
+        {
+          "key": "stable-rear-corner",
+          "draws": 519,
+          "triangles": 315341
+        },
+        {
+          "key": "stable-west-face",
+          "draws": 553,
+          "triangles": 345684
+        }
+      ],
+      "matchedCaptures": [
+        {
+          "key": "stable-in",
+          "sha256": [
+            "fcefe335ea5522c35da5d636e71fd8dbdb6cab13d0b6458fd59061753a38a712",
+            "753534bf6197d44e2128d914366d2a61ead39af5e228f54fa5dc437091fa2090"
+          ]
+        },
+        {
+          "key": "stable-out",
+          "sha256": [
+            "80ccbced2917925125b0d7b47af14a01cca5e5dfec65e697725db0109b110933",
+            "ff7ccd918a76973085410fefb9a355b3f0209d6c49944ae95cceccb5f72a6383"
+          ]
+        },
+        {
+          "key": "stable-arcade",
+          "sha256": [
+            "04be8b36e8b0b884e5a03429ab0ba52c91df90557c8fc5331ceb1536a7d86a31",
+            "4a179bb205f346c414323db123aa95d8f1bdce1fdd200d23752bc07f66d1563f"
+          ]
+        },
+        {
+          "key": "stable-rear-face",
+          "sha256": [
+            "6a09d2f953bd8b949de1d16231d4595ee7bee357e3f1cd535e619f0cd6d97b9d",
+            "31b1b14a0ac5a894065f30dd46f4d29f69104c585d72dcaab099e435bc2344b7"
+          ]
+        },
+        {
+          "key": "stable-rear-corner",
+          "sha256": [
+            "96b7b4a063d2da55cd46ea543b0a81441a3d9f40a1b5b19eef7785acf61ac1a9",
+            "39accf16fc2d3dc8d9611ef83067fb1ea34d3478eea9daca4fb166dde1a746e9"
+          ]
+        },
+        {
+          "key": "stable-west-face",
+          "sha256": [
+            "97548cf0e66d2165caa3fff3f01e992263b099700169c5504bbf9fd707c8e1ff",
+            "15f3866a9090dd8b8e2fd0f071e1dd02dbdfc8beeaa073046f930e6e0d88c3ed"
+          ]
+        }
+      ]
+    }
+  },
+  "build": {
+    "houses": [
+      {
+        "id": 18,
+        "label": "farrier"
+      },
+      {
+        "id": 22,
+        "label": "coach shed"
+      },
+      {
+        "id": 26,
+        "label": "hay weighing room"
+      }
+    ],
+    "outerWalls": [
+      {
+        "source": "Stable_lime_plaster_wall",
+        "bounds": [
+          [
+            -27.850000381469727,
+            0.9499998092651367,
+            -46.19999837875366
+          ],
+          [
+            -27.350000381469727,
+            5.25,
+            -37.999998569488525
+          ]
+        ],
+        "opening": "west barn vent"
+      },
+      {
+        "source": "Stable_lime_plaster_wall001",
+        "bounds": [
+          [
+            -27.850000381469727,
+            0.9499998092651367,
+            -54.79999923706055
+          ],
+          [
+            -27.350000381469727,
+            5.25,
+            -49.79999923706055
+          ]
+        ],
+        "opening": "west barn vent"
+      },
+      {
+        "source": "Stable_rear_plaster",
+        "bounds": [
+          [
+            -27.699999809265137,
+            0.9499998092651367,
+            -38.54999923706055
+          ],
+          [
+            -10.300000190734863,
+            5.25,
+            -38.04999923706055
+          ]
+        ],
+        "opening": "rear work windows"
+      }
+    ],
+    "terrain": [
+      {
+        "bounds": {
+          "x0": -41.64,
+          "x1": -30.65,
+          "z0": -59.31,
+          "z1": -35.47,
+          "dir": 0
+        },
+        "grounded": 924,
+        "stoneCount": 809
+      },
+      {
+        "bounds": {
+          "x0": -30.59,
+          "x1": -9.94,
+          "z0": -37.43,
+          "z1": -32.25,
+          "dir": 1
+        },
+        "grounded": 924,
+        "stoneCount": 451
+      }
+    ],
+    "triangles": {
+      "plaster": 2608,
+      "limestone": 26224,
+      "oak": 13806,
+      "iron": 1678,
+      "tile": 6894,
+      "glass": 912,
+      "bed": 3696,
+      "road": 27720
+    },
+    "sourceRenderMeshesReplaced": 24,
+    "stableInteriorEdited": false,
+    "nativeGeometryChanged": false,
+    "collidersChanged": false,
+    "originalSupportProbes": 327
+  },
+  "originalStableArcadePavingRetained": true
+}

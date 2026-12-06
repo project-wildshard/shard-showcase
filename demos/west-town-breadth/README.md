@@ -536,3 +536,20 @@ the prior wider town staging comparison. Captures use identical supported
 seats in desktop and phone layout. Neither capture is an iPhone performance
 test or confirmation of native traversal. `&street-sightlines` supplies
 the original east and north facade audit views for lot 38.
+
+## Stable Gate work yard
+
+Use `?batch=west-envelopes&block-study=stable-yard&ward-morning`.
+The original stable keeps its roof, arcade paving, stalls and open
+entrance. Three original rear and west wall meshes give way to notched,
+deep timber vents and a covered rear service window. Across the lane,
+lots 18, 22 and 26 are rebuilt as a farrier, coach shed and hay scale
+room, with a fitted worn cartway and a deliberately sparser rear walk.
+The stable's original lighting dress remains; the former flat rear
+shutters are omitted so they cannot overlap the new recesses.
+
+The tracked artery is the render-only surface: original supports and
+collision remain unchanged. Use the current broader staging control
+`?batch=west-perimeter-setts&block-study=current&ward-morning` and the
+same named `stable-*` cameras for review. A headless portrait capture
+is not an iPhone benchmark or proof of player movement.
