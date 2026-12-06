@@ -1,0 +1,307 @@
+{
+  "stage": "Opt-in source preview; not player traversal or device performance",
+  "control": "?batch=west-envelopes&block-study=original&ward-morning",
+  "preview": "?batch=west-envelopes&block-study=park-loggias&ward-morning",
+  "originalRoadProbes": 183,
+  "coverageLedgerChanged": false,
+  "views": {
+    "desktop": {
+      "seats": [
+        {
+          "name": "park-loggias-north",
+          "eye": [
+            -95.1,
+            1.7,
+            26.4
+          ],
+          "target": [
+            -94.8,
+            2.73,
+            41.1
+          ],
+          "ground": 0.07000000029802322
+        },
+        {
+          "name": "park-loggias-east",
+          "eye": [
+            -96.6,
+            1.7,
+            42.85
+          ],
+          "target": [
+            -87.9,
+            2.62,
+            40.1
+          ],
+          "ground": 0.07000000029802322
+        },
+        {
+          "name": "park-loggias-south",
+          "eye": [
+            -95,
+            1.7,
+            57.15
+          ],
+          "target": [
+            -94.4,
+            2.68,
+            43.1
+          ],
+          "ground": 0.07000000029802311
+        },
+        {
+          "name": "park-loggias-west",
+          "eye": [
+            -93.4,
+            1.7,
+            53.3
+          ],
+          "target": [
+            -101.6,
+            2.59,
+            54.5
+          ],
+          "ground": 0.07000000029802322
+        }
+      ],
+      "original": [
+        {
+          "key": "park-loggias-north",
+          "draws": 529,
+          "triangles": 143552
+        },
+        {
+          "key": "park-loggias-east",
+          "draws": 786,
+          "triangles": 233472
+        },
+        {
+          "key": "park-loggias-south",
+          "draws": 2766,
+          "triangles": 1342898
+        },
+        {
+          "key": "park-loggias-west",
+          "draws": 385,
+          "triangles": 124320
+        }
+      ],
+      "preview": [
+        {
+          "key": "park-loggias-north",
+          "draws": 488,
+          "triangles": 344392
+        },
+        {
+          "key": "park-loggias-east",
+          "draws": 751,
+          "triangles": 435112
+        },
+        {
+          "key": "park-loggias-south",
+          "draws": 2725,
+          "triangles": 1543738
+        },
+        {
+          "key": "park-loggias-west",
+          "draws": 360,
+          "triangles": 324324
+        }
+      ]
+    },
+    "portrait": {
+      "seats": [
+        {
+          "name": "park-loggias-north",
+          "eye": [
+            -95.1,
+            1.7,
+            26.4
+          ],
+          "target": [
+            -94.8,
+            2.73,
+            41.1
+          ],
+          "ground": 0.07000000029802322
+        },
+        {
+          "name": "park-loggias-east",
+          "eye": [
+            -96.6,
+            1.7,
+            42.85
+          ],
+          "target": [
+            -87.9,
+            2.62,
+            40.1
+          ],
+          "ground": 0.07000000029802322
+        },
+        {
+          "name": "park-loggias-south",
+          "eye": [
+            -95,
+            1.7,
+            57.15
+          ],
+          "target": [
+            -94.4,
+            2.68,
+            43.1
+          ],
+          "ground": 0.07000000029802311
+        },
+        {
+          "name": "park-loggias-west",
+          "eye": [
+            -93.4,
+            1.7,
+            53.3
+          ],
+          "target": [
+            -101.6,
+            2.59,
+            54.5
+          ],
+          "ground": 0.07000000029802322
+        }
+      ],
+      "original": [
+        {
+          "key": "park-loggias-north",
+          "draws": 415,
+          "triangles": 86182
+        },
+        {
+          "key": "park-loggias-east",
+          "draws": 306,
+          "triangles": 85434
+        },
+        {
+          "key": "park-loggias-south",
+          "draws": 1116,
+          "triangles": 855270
+        },
+        {
+          "key": "park-loggias-west",
+          "draws": 267,
+          "triangles": 66264
+        }
+      ],
+      "preview": [
+        {
+          "key": "park-loggias-north",
+          "draws": 381,
+          "triangles": 287678
+        },
+        {
+          "key": "park-loggias-east",
+          "draws": 279,
+          "triangles": 289362
+        },
+        {
+          "key": "park-loggias-south",
+          "draws": 1085,
+          "triangles": 1058250
+        },
+        {
+          "key": "park-loggias-west",
+          "draws": 242,
+          "triangles": 266268
+        }
+      ]
+    }
+  },
+  "build": {
+    "lots": [
+      {
+        "id": 32,
+        "face": "east",
+        "loggiaBays": 2,
+        "doorAxes": [
+          [
+            -105.5,
+            49.9
+          ],
+          [
+            -105.5,
+            58.6
+          ]
+        ],
+        "originalMeshes": 6
+      },
+      {
+        "id": 33,
+        "face": "west",
+        "loggiaBays": 1,
+        "doorAxes": [
+          [
+            -86,
+            21.4
+          ],
+          [
+            -86,
+            31.6
+          ]
+        ],
+        "originalMeshes": 7
+      },
+      {
+        "id": 35,
+        "face": "west",
+        "loggiaBays": 4,
+        "doorAxes": [
+          [
+            -84.5,
+            36.4
+          ],
+          [
+            -84.5,
+            46.1
+          ]
+        ],
+        "originalMeshes": 7
+      },
+      {
+        "id": 39,
+        "face": "west",
+        "loggiaBays": 3,
+        "doorAxes": [
+          [
+            -83.5,
+            49.9
+          ],
+          [
+            -83.5,
+            58.6
+          ]
+        ],
+        "originalMeshes": 7
+      }
+    ],
+    "paving": {
+      "bounds": [
+        -98.22,
+        26.15,
+        -91.77,
+        59.1
+      ],
+      "count": 2858,
+      "maxRaise": 0.033
+    },
+    "triangles": {
+      "plaster": 5674,
+      "limestone": 38412,
+      "oak": 15532,
+      "iron": 1152,
+      "glass": 2800,
+      "tile": 9920,
+      "bed": 4032,
+      "road": 62876
+    },
+    "nativeGeometryChanged": false,
+    "collidersChanged": false
+  }
+}

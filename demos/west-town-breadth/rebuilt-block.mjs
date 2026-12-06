@@ -354,3 +354,155 @@ export function rebuildSouthWard({scene,base,lots,floorY,clothCourt=false}){
  scene.add(group);
  return {lots:receipts,street:walk,triangleCounts:built,newDraws:Object.keys(built).length,originalMeshesHidden:selected.map(o=>o.name),nativeGeometryChanged:false,collidersChanged:false};
 }
+
+// Park Gate is a different architectural block: civic stone and deep loggias
+// rather than the Clothworkers' timber workshop fronts. Original lot boxes
+// and all door/collider data remain intact. The staged view is opt-in.
+const parkHouses=[
+ {id:32,face:'east',wall:'#a89884',base:'#796f61',oak:'#433a2e',roof:'#64594e',trim:'#b2aa95',door:'#5d4833',hips:.23,roofH:2.46,sets:[4.86],bay:3,loggia:[-2.44,2.44]},
+ {id:33,face:'west',wall:'#a8a393',base:'#7e7b69',oak:'#454639',roof:'#505957',trim:'#a09d83',door:'#52594b',hips:0,roofH:2.13,sets:[4.78],bay:2,loggia:[0]},
+ {id:35,face:'west',wall:'#ada395',base:'#8e7b65',oak:'#4f3c30',roof:'#685750',trim:'#ad967d',door:'#695048',hips:.11,roofH:2.39,sets:[4.99,7.55],bay:3,loggia:[-3.56,-1.19,1.19,3.56]},
+ {id:39,face:'west',wall:'#a6a593',base:'#77796d',oak:'#414339',roof:'#4b5652',trim:'#afa791',door:'#606557',hips:.24,roofH:3.32,sets:[5.47,8.32,10.64],bay:4,loggia:[-2.58,0,2.58]},
+];
+function arc(u,sill,spring,r,n=24){
+ return [[u-r,sill],[u-r,spring],...Array.from({length:n},(_,i)=>{
+  const a=Math.PI*(1-(i+1)/n);return [u+r*Math.cos(a),spring+r*Math.sin(a)];
+ }),[u+r,sill]];
+}
+function surround(d,u,start,spring,r,t,c,seed){
+ const key=.23;
+ for(let i=0;i<13;i++){
+  const l=i*Math.PI/13+.011,b=(i+1)*Math.PI/13-.011,k=r+key+(i===6?.042:0);
+  d.add('limestone',prism([[u+r*Math.cos(l),spring+r*Math.sin(l)],[u+k*Math.cos(l),spring+k*Math.sin(l)],[u+k*Math.cos(b),spring+k*Math.sin(b)],[u+r*Math.cos(b),spring+r*Math.sin(b)]],-.14,.081),c.clone().multiplyScalar(.77+.21*R(seed+i*19)),t);
+ }
+ const l=Math.ceil((spring-start)/.288),h=(spring-start)/l;
+ for(const j of [-1,1])for(let i=0;i<l;i++)d.box('limestone',key+.035*(i%2),h-.014,.245,u+j*(r+key*.47),start+(i+.5)*h,-.038,c.clone().multiplyScalar(.81+.19*R(seed+i*733+j)),t);
+}
+function gateFace(d,s,w,h,t){
+ const stone=C(s.base),tint=C(s.wall),oak=C(s.oak),window=C('#172424'),inner=C('#635c4b');
+ const large=s.id===39,small=s.id===33;
+ const openings=s.loggia.map(u=>({u,r:small?1.22:large?.95:s.id===35?.92:1.26,y:small?.49:.30,h:large?2.74:small?2.14:2.44}));
+ const upper=s.sets.flatMap((y,j)=>(j%2&&large?[-1.25,1.25]:[-w*.305,0,w*.305]).map(u=>({u,r:j===2?.34:.46,y:y-.62,h:y+.33,upper:true})));
+ const border=[[-w/2,0],[w/2,0],[w/2,h],[-w/2,h]].map(p=>new T.Vector2(...p)),shape=new T.Shape(border);
+ for (const p of [...openings,...upper])shape.holes.push(new T.Path(arc(p.u,p.y,p.h,p.r).map(q=>new T.Vector2(...q))));
+ d.add('plaster',new T.ExtrudeGeometry(shape,{depth:.38,bevelEnabled:false,steps:1}).translate(0,0,-.39),tint,t,.014);
+ for (const p of [...openings,...upper]){
+  const {u,y,r,h:head}=p;
+  surround(d,u,y,head,r,t,stone.clone().lerp(tint,p.upper?.67:.41),u*851+y+s.id);
+  if(!p.upper){
+   // The measured parcel frontage is not a native door. Real inset rooms
+   // are closed at the back; the glass-free upper half reads in motion.
+   const back=-1.13;
+   d.add('oak',prism(arc(u,y,head,r),back-.071,back),oak.clone().lerp(tint,.22),t);
+   for(const a of [-1,1])d.box('limestone',.19,head-y,.79,u+a*(r+.03),(head+y)/2,-.72,stone.clone().multiplyScalar(.70),t);
+   d.box('limestone',2*r+.24,.13,1.35,u,y-.05,-.48,stone.clone().lerp(tint,.28),t);
+   const top=small?1.10:1.19;
+   d.box('oak',2*r-.04,.102,.39,u,top,-.53,oak.clone().lerp(tint,.27),t);
+   for(let j=0;j<7;j++){
+    const ux=u+r*(j/3-1)*.86;
+    d.box('oak',.073,top-y,.094,ux,(y+top)/2,-.43,oak,t);
+   }
+   // Distinct civic uses: the four-bay produce hall differs from the
+   // watch office, the small fountain shop and the cloth district.
+   if(s.id===35){
+    for(let j=0;j<3;j++){
+     const k=u+r*(j*.47-.47),ny=top+.16+(j%2)*.038;
+     d.add('oak',new T.LatheGeometry([[.07,-.11],[.22,-.075],[.25,0],[.23,.105],[.257,.114],[.259,.133],[.225,.134]].map(x=>new T.Vector2(...x)),13).translate(k,ny,-.58),C('#9a7850'),t);
+     for(let m=0;m<6;m++) {
+      const a=m*2.4,v=.138*(.6+.4*R(j*178+m*13+s.id+u));
+      d.add('bed',new T.SphereGeometry(.058+R(j*88+m*37+u)*.03,7,5).translate(k+Math.cos(a)*v,ny+.145+(m%3)*.017,-.58+Math.sin(a)*v),C(['#af8046','#81633a','#a8944d'][j]),t);
+     }
+    }
+   }else if(s.id===32||s.id===39){
+    const cap=s.id===32?C('#8e7a55'):C('#b0a07a');
+    for(let j=0;j<4;j++)d.box('oak',r*.89,.07,.13,u-.11,top+.29+j*.42,-.83,oak.clone().lerp(cap,.27),t);
+    for(let j=0;j<3;j++){
+     const v=R(s.id+j*97+u),p=new T.LatheGeometry([[.06,0],[.104,.03],[.126,.22],[.095,.32],[.066,.36],[.059,.43],[.078,.45],[.064,.47]].map(x=>new T.Vector2(...x)),12);
+     p.scale(.8+v*.33,.65+v*.5,.8+v*.3).translate(u+(j-1)*.24,top+.336+v*.42,-.815);
+     d.add('tile',p,C(['#87745a','#685751','#898c78'][j]),t);
+    }
+   }
+   // A concave plaster cove above each counter provides lit arch returns.
+   for(let j=0;j<18;j++){
+    const a=j*Math.PI/18,b=(j+1)*Math.PI/18;
+    const x=u+Math.cos(a)*r,x1=u+Math.cos(b)*r,ay=head+Math.sin(a)*r,by=head+Math.sin(b)*r;
+    d.add('limestone',surf([x,ay,-.37,x1,by,-.37,x,ay,-1.10,x1,by,-1.10],[0,2,1,1,2,3]),inner,t,.08);
+   }
+  }else{
+   d.add('glass',prism(arc(u,y,head,r),-.434,-.348),window,t);
+   d.box('oak',.047,head-y+r,.077,u,(head+y+r)*.5,-.22,oak,t);
+   d.box('oak',r*1.95,.045,.064,u,head-.06,-.22,oak,t);
+   d.box('limestone',r*2+.42,.123,.36,u,y-.044,.02,stone.clone().lerp(tint,.56),t);
+  }
+ }
+ // Park sightlines need clear cut levels, not a facade full of trim.
+ const rail=openings.reduce((m,p)=>Math.max(m,p.h+p.r),0)+.29;
+ for(const y of [rail,s.id===39?9.62:null,h-.14].filter(Boolean)){
+  d.box('limestone',w+.008,.145,.37,0,y,.042,stone.clone().lerp(tint,.22),t);
+  d.box('limestone',w+.008,.081,.21,0,y-.085,.012,stone,t);
+ }
+ for (const side of [-1,1])for(let j=0;j<Math.ceil(h/.42);j++){
+  if(j*.42+.42>h)continue;
+  const b=.21+(j%2?.19:0),u=side*(w/2-b/2-.004),y=j*.42;
+  d.add('limestone',prism([[u-b/2,y+.014],[u+b/2-.018,y+.006],[u+b/2,y+.365],[u-b/2+.012,y+.397]],-.056,.063),stone.clone().lerp(tint,.49).multiplyScalar(.77+.22*R(s.id+j*43+side)),t);
+ }
+}
+function parkSetts(d,floorY){
+ const x0=-98.22,x1=-91.77,z0=26.15,z1=59.10;
+ const width=x1-x0,rows=35,road=C('#7d7665'),stone=C('#b2a590'),damp=C('#545751');
+ let count=0;
+ // Larger shoulder slabs and a narrower worn cartway; all follow the
+ // exact original pavement and sit at most 3.4cm above the source.
+ for(let row=0;row<rows;row++){
+  const edge=row<3||row>rows-4;
+  const widthRow=width/rows;
+  let z=z0+(row%3)*.149,i=0;
+  while(z<z1-.14){
+   const seed=row*919.17+i*37.97,v=R(seed),len=(.76+.45*v)*(edge?.66:.365);
+   const start=z,end=Math.min(z1,z+len),mid=(start+end)*.5;
+   const x=x0+(row+.5)*widthRow+.021*Math.sin(mid*.71+row*.71),r=widthRow*.46;
+   const crop=.016+.023*R(seed+21),y=floorY(x,mid);
+   if(y!==null&&y>-.07&&y<.25&&end-start>crop*3){
+    const q=[[x-r+crop,start],[x+r-crop,start],[x+r,start+crop],[x+r,end-crop],[x+r-crop,end],[x-r+crop,end],[x-r,end-crop],[x-r,start+crop]];
+    const vtx=[],ix=[];
+    for(let a=0;a<2;a++)for(const [px,pz] of q){
+     vtx.push(a?(px*.89+x*.11):px,a?y+.018+.015*R(seed+271):y+.004,a?pz*.92+mid*.08:pz);
+    }
+    for(let j=1;j<7;j++)ix.push(8,8+j+1,8+j);
+    for(let j=0;j<8;j++){const k=(j+1)%8;ix.push(j,j+8,k,k,j+8,k+8);}
+    const t=road.clone().lerp(stone,edge?.62:.13+.19*R(seed+350)).multiplyScalar(.81+.32*R(seed+4));
+    const wheel=Math.exp(-Math.pow((Math.abs(x+95)-.81)/.33,2));
+    t.lerp(damp,.24*wheel).multiplyScalar(.938+.10*Math.sin(mid*.47+row*.18));
+    d.add('road',surf(vtx,ix),t,null,.032);count++;
+   }
+   z=end+.011;i++;
+  }
+ }
+ return {bounds:[x0,z0,x1,z1],count,maxRaise:.033};
+}
+export function rebuildParkGate({scene,base,lots,floorY}){
+ const occupied=new Set(parkHouses.map(x=>x.id)),hidden=[],counts=new Map(),d=drafter(),receipts=[];
+ base.traverse(o=>{if(o.isMesh&&occupied.has(tag(o,base))){const i=tag(o,base);counts.set(i,(counts.get(i)??0)+1);hidden.push(o);}});
+ if(counts.size!==4)throw new Error('Expected four original Park Gate lots');
+ for(const s of parkHouses){
+  const l=lots[s.id-1],w=l.x1-l.x0-.80,k=l.z1-l.z0-.80,cx=(l.x0+l.x1)/2,cz=(l.z0+l.z1)/2;
+  for(const [face,yaw,x,z,width] of [
+    ['north',Math.PI,cx,l.z0+.4,w],['south',0,cx,l.z1-.4,w],['east',Math.PI/2,l.x1-.4,cz,k],['west',-Math.PI/2,l.x0+.4,cz,k]
+  ]){
+   const t=new T.Matrix4().makeRotationY(yaw).setPosition(x,0,z);
+   if(face===s.face)gateFace(d,s,width,l.h,t);
+   else frontWall(d,width,l.h,t,s,{doors:face==='north'||face==='south',short:face==='east'||face==='west',back:face==='north'});
+  }
+  roof(d,s,l.h,w,k,new T.Matrix4().makeTranslation(cx,0,cz));
+  receipts.push({id:s.id,face:s.face,loggiaBays:s.loggia.length,doorAxes:[[cx,l.z0+.4],[cx,l.z1-.4]],originalMeshes:counts.get(s.id)});
+ }
+ const road=[];
+ for(let z=27;z<=57;z+=.5)for(const x of [-96.6,-95,-93.4]){
+  const y=floorY(x,z);if(y===null||y<-.07||y>.25)throw new Error('Missing original Park Gate pavement '+[x,z,y]);
+  road.push([x,y,z]);
+ }
+ const paving=parkSetts(d,floorY);
+ const g=new T.Group();g.name='Park Gate: four civic loggias';const triangles=d.attach(g);
+ hidden.forEach(o=>o.visible=false);scene.add(g);
+ return {lots:receipts,road,paving,triangles,nativeGeometryChanged:false,collidersChanged:false};
+}

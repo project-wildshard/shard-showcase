@@ -1,4 +1,9 @@
 export const poses={
+ 'park-loggias-north':{eye:[-95.1,1.7,26.4],aim:[-94.8,2.73,41.1],f:63},
+ 'park-loggias-east':{eye:[-96.6,1.7,42.85],aim:[-87.9,2.62,40.1],f:65},
+ 'park-loggias-south':{eye:[-95,1.7,57.15],aim:[-94.4,2.68,43.1],f:63},
+ 'park-loggias-west':{eye:[-93.4,1.7,53.3],aim:[-101.6,2.59,54.5],f:63},
+
  'rebuild-ward-arrival':{eye:[-97.8,1.712,34.0],aim:[-109.1,2.52,34.2],f:64},
  'rebuild-ward-mid-west':{eye:[-106.74,1.712,34.1],aim:[-121.25,3.55,34.24],f:64},
  'rebuild-ward-look-east':{eye:[-121.15,1.712,33.79],aim:[-107.21,3.25,34.12],f:63},

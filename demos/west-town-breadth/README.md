@@ -462,3 +462,21 @@ The street-facing walls open into four shallow workrooms. Jettied loom
 lofts, drying lengths and a water bell mark the approach to the cistern.
 The shop apertures are display bays. The eight original doorway lines
 and the native floor still supply the comparison geometry.
+
+## Park Gate loggias
+
+The opt-in `?batch=west-envelopes&block-study=park-loggias&ward-morning`
+rebuilds the Park Gate street ends of lots 32, 33, 35 and 39. Two
+approach views and two cross-street views are available as
+`park-loggias-{north,east,south,west}` on `capture-lots.mjs`.
+Use `block-study=original` with the same batch, lights and poses for
+the matched control.
+
+This is a civic street, not a copy of Clothworkers' Court: shallow
+arched stone loggias, a roofless-looking wall replaced by a roof
+silhouette, a produce hall, a vaulted pottery counter, and a laid
+cartway with larger shoulder slabs. The loggias are not entrances.
+The original road supports and the eight north/south door axes are
+unchanged. The camera comparison is not a native walkability or
+iPhone performance test. This preview does not advance the coverage
+ledger or replace the public catalogue.
