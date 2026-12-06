@@ -1,0 +1,211 @@
+{
+  "cameraStages": [
+    "west-yard-fronts",
+    "west-verge-terraces"
+  ],
+  "scope": "Three outboard planted terrace and seat compositions. Ground under each piece and separation from original main lane measured, existing planting not overwritten. Visual stage only.",
+  "layouts": {
+    "desktop": {
+      "movers-verge-seat": {
+        "croppedUnchangedControl": false,
+        "floorCamera": {
+          "name": "movers-verge-seat",
+          "eye": [
+            -98.7,
+            1.7,
+            -67.69
+          ],
+          "target": [
+            -101.5,
+            1.21,
+            -62.9
+          ],
+          "ground": 0.09000000357627869
+        },
+        "fractionChanged": 0.049077,
+        "drawDelta": 6,
+        "triangleDelta": 13059,
+        "sha256": [
+          "0420d0d05c881c33e350a45543e15068b08a1f75c7472dff875076b22bbc98b6",
+          "a204edbc5e770738a4af7c570bd60b84718809beefb3fd9d778e2f83950aee59"
+        ]
+      },
+      "west-verge-seat": {
+        "croppedUnchangedControl": false,
+        "floorCamera": {
+          "name": "west-verge-seat",
+          "eye": [
+            -141.15,
+            1.728,
+            -6.65
+          ],
+          "target": [
+            -136.35,
+            1.22,
+            -8.01
+          ],
+          "ground": -1.1102230246251565e-16
+        },
+        "fractionChanged": 0.081561,
+        "drawDelta": 6,
+        "triangleDelta": 13059,
+        "sha256": [
+          "a9a3e41338d409cdf8d434ec3e38fc48b48d0acf2290a1a5b3c348bcbc4b814f",
+          "8f5d47ec27332dbfcfaf2228fd64b4d741e2c8fc7d720156abb0f83dce198276"
+        ]
+      },
+      "range-verge-seat": {
+        "croppedUnchangedControl": false,
+        "floorCamera": {
+          "name": "range-verge-seat",
+          "eye": [
+            -39.6,
+            1.71,
+            70.6
+          ],
+          "target": [
+            -43.88,
+            1.32,
+            66.02
+          ],
+          "ground": 0.027499999850988388
+        },
+        "fractionChanged": 0.048367,
+        "drawDelta": 6,
+        "triangleDelta": 13059,
+        "sha256": [
+          "66e506b67b5376cfa6a579391bc7505a0615a06ba8a1069410e11a2cab2d1ca3",
+          "f442638ac4e3175d0e76746b50335b908ac8277388de5297522080ac6156f9f7"
+        ]
+      }
+    },
+    "portrait": {
+      "movers-verge-seat": {
+        "croppedUnchangedControl": false,
+        "floorCamera": {
+          "name": "movers-verge-seat",
+          "eye": [
+            -98.7,
+            1.7,
+            -67.69
+          ],
+          "target": [
+            -101.5,
+            1.21,
+            -62.9
+          ],
+          "ground": 0.09000000357627869
+        },
+        "fractionChanged": 0.153978,
+        "drawDelta": 6,
+        "triangleDelta": 13059,
+        "sha256": [
+          "81660f2ce780f4ea71445c92aa19735b8cee885c20680440823fbc5dff381c35",
+          "1fb1768bf6bb6570c7324a85a532daff1864875cb2ea9e36bc2f2160547afa3f"
+        ]
+      },
+      "west-verge-seat": {
+        "croppedUnchangedControl": false,
+        "floorCamera": {
+          "name": "west-verge-seat",
+          "eye": [
+            -141.15,
+            1.728,
+            -6.65
+          ],
+          "target": [
+            -136.35,
+            1.22,
+            -8.01
+          ],
+          "ground": -1.1102230246251565e-16
+        },
+        "fractionChanged": 0.255027,
+        "drawDelta": 6,
+        "triangleDelta": 13059,
+        "sha256": [
+          "10aaa6126d767cece07d2da77f371664ad50d155a88c4a75cee0e78897e24d62",
+          "e1f422b5056620a20472cf1896ae17343e1cb0c1950356bb2323ac2da206cd2d"
+        ]
+      },
+      "range-verge-seat": {
+        "croppedUnchangedControl": false,
+        "floorCamera": {
+          "name": "range-verge-seat",
+          "eye": [
+            -39.6,
+            1.71,
+            70.6
+          ],
+          "target": [
+            -43.88,
+            1.32,
+            66.02
+          ],
+          "ground": 0.027499999850988388
+        },
+        "fractionChanged": 0.139744,
+        "drawDelta": 6,
+        "triangleDelta": 13059,
+        "sha256": [
+          "9a1290d32ef202a3c03dbd659c565012515d26050fc0e7f14e2c2e4f068d3bca",
+          "9d90553fb6a1bb8e7acbdf8caad0bd8e6a7726ed1d23ddbc199efbd8de0973a9"
+        ]
+      }
+    }
+  },
+  "vergeTerraces": {
+    "places": [
+      {
+        "gate": "Movers",
+        "center": [
+          -101.76,
+          0,
+          -63.1
+        ],
+        "semiaxes": [
+          2.09,
+          1.18
+        ],
+        "newOriginalGroundSamples": 186,
+        "minOriginalApproachOffset": 4.720901870515874,
+        "existingRoadUnchanged": true
+      },
+      {
+        "gate": "West",
+        "center": [
+          -136.44,
+          -1.1102230246251565e-16,
+          -8.01
+        ],
+        "semiaxes": [
+          2.31,
+          1.17
+        ],
+        "newOriginalGroundSamples": 186,
+        "minOriginalApproachOffset": 6.8495103157448,
+        "existingRoadUnchanged": true
+      },
+      {
+        "gate": "Range",
+        "center": [
+          -43.88,
+          0,
+          66.02
+        ],
+        "semiaxes": [
+          1.28,
+          2.63
+        ],
+        "newOriginalGroundSamples": 156,
+        "minOriginalApproachOffset": 5.309786190871321,
+        "existingRoadUnchanged": true
+      }
+    ],
+    "triangles": 7563,
+    "batches": 4,
+    "collidersChanged": false
+  },
+  "recoveryGitBase": "a009730760168d8cc5fa74b11b6d677d4dbddc64",
+  "priorLocalPreview": "w36"
+}

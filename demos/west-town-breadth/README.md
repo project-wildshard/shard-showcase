@@ -356,3 +356,26 @@ Use `?batch=west-district-plaster&east-outside&route-review` for the
 three source-supported review paths. The receipt separates floor probes
 from visual horizontal ray checks and ignores instanced decoration.
 It does not run the player, game collision, or a native route test.
+
+## Rear and side-work yards
+
+Use `?batch=west-yard-fronts` for a loading gallery at lot 2
+and shallow closed stores at lots 17 and 19. All three were staged
+at original service ground. These are not additional playable interiors.
+
+## Planted gate approaches and curtain supports
+
+Use `?batch=west-verge-terraces` for outboard beds by Movers, West,
+and Range. Add `?batch=west-exterior-supports&east-outside` for the 34
+stratified ashlar supports on all four curtain runs. The original
+gate openings, source lanes, and gameplay shapes are unchanged.
+
+## Upper exterior survey and ground aprons
+
+Use `?batch=west-exterior-supports&east-outside&outer-skyline` to run
+the exterior audit. It confirmed 23 partial sightlines; the candidate
+east of lot 26 was not supported. Only the specific north upper frontage
+of lot 16 and south upper frontage of lot 31 were graded. No occluded
+lower face received a score. Use `?batch=west-exterior-aprons&east-outside`
+for the verges. East is a cropped, unchanged portrait comparison; the
+desktop view records its subtle change. No collisions or floor changes.

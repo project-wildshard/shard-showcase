@@ -1,0 +1,1531 @@
+{
+  "stage": "west-exterior-supports&east-outside&outer-skyline",
+  "scope": "Partial upper frontage only. No confirmation of obscured lower facades or native access.",
+  "candidates": [
+    {
+      "lot": 10,
+      "side": "north",
+      "key": "outer-skyline-10-north",
+      "pose": {
+        "eye": [
+          -122.5,
+          1.7,
+          -76
+        ],
+        "aim": [
+          -122.5,
+          6.930000000000001,
+          -58.54
+        ],
+        "f": 61,
+        "support": 0,
+        "verifiedUpperHits": [
+          {
+            "y": 7.028819591701374,
+            "hit": "LOT_10_house_5",
+            "tag": 10
+          },
+          {
+            "y": 7.091409407503144,
+            "hit": "LOT_10_house",
+            "tag": 10
+          },
+          {
+            "y": 7.017973668905742,
+            "hit": "LOT_10_house_4",
+            "tag": 10
+          },
+          {
+            "y": 7.091409407503144,
+            "hit": "LOT_10_house",
+            "tag": 10
+          },
+          {
+            "y": 7.028819591701374,
+            "hit": "LOT_10_house_5",
+            "tag": 10
+          }
+        ],
+        "verifiedRoofRim": {
+          "y": 8.758832175133564,
+          "hit": "LOT_10_house_2",
+          "tag": 10
+        },
+        "scope": "partial upper exterior only; lower facade occluded by curtain or another lot"
+      },
+      "captures": {
+        "desktop": {
+          "key": "outer-skyline-10-north",
+          "draws": 852,
+          "triangles": 681720,
+          "sha256": "d1bda6c3c960bbd9cb585d48418d84c0b99570e29d10c2bbd6bbd299e886dbda"
+        },
+        "portrait": {
+          "key": "outer-skyline-10-north",
+          "draws": 583,
+          "triangles": 536670,
+          "sha256": "74cf2c751938ba4cdff75870beec9eaba53a0a474c31676833bc12a1bda923b4"
+        }
+      }
+    },
+    {
+      "lot": 11,
+      "side": "north",
+      "key": "outer-skyline-11-north",
+      "pose": {
+        "eye": [
+          -112,
+          1.7,
+          -76
+        ],
+        "aim": [
+          -112,
+          9.3,
+          -58.54
+        ],
+        "f": 61,
+        "support": 0,
+        "verifiedUpperHits": [
+          {
+            "y": 9.419213803609203,
+            "hit": "LOT_11_house_6",
+            "tag": 11
+          },
+          {
+            "y": 9.453265284727255,
+            "hit": "LOT_11_house",
+            "tag": 11
+          },
+          {
+            "y": 9.347658991513246,
+            "hit": "LOT_11_house_4",
+            "tag": 11
+          },
+          {
+            "y": 9.453265284727255,
+            "hit": "LOT_11_house",
+            "tag": 11
+          },
+          {
+            "y": 9.419213803609203,
+            "hit": "LOT_11_house_6",
+            "tag": 11
+          }
+        ],
+        "verifiedRoofRim": {
+          "y": 11.733059215217931,
+          "hit": "LOT_11_house_2",
+          "tag": 11
+        },
+        "scope": "partial upper exterior only; lower facade occluded by curtain or another lot"
+      },
+      "captures": {
+        "desktop": {
+          "key": "outer-skyline-11-north",
+          "draws": 897,
+          "triangles": 722702,
+          "sha256": "ae4e6ecc2311f3e62acce501c8dcc07f4080b889f78a0e54ad4978eea9f481fc"
+        },
+        "portrait": {
+          "key": "outer-skyline-11-north",
+          "draws": 641,
+          "triangles": 588748,
+          "sha256": "b0b886aa9b49f4cff4e0365b46bc13731bbbad78f7559f3d8ffdde64743b760a"
+        }
+      }
+    },
+    {
+      "lot": 12,
+      "side": "north",
+      "key": "outer-skyline-12-north",
+      "pose": {
+        "eye": [
+          -102.5,
+          1.7,
+          -76
+        ],
+        "aim": [
+          -102.5,
+          8.115,
+          -58.54
+        ],
+        "f": 61,
+        "support": 0,
+        "verifiedUpperHits": [
+          {
+            "y": 8.272337346115197,
+            "hit": "LOT_12_house",
+            "tag": 12
+          },
+          {
+            "y": 8.272337346115199,
+            "hit": "LOT_12_house",
+            "tag": 12
+          },
+          {
+            "y": 8.272337346115197,
+            "hit": "LOT_12_house",
+            "tag": 12
+          },
+          {
+            "y": 8.272337346115199,
+            "hit": "LOT_12_house",
+            "tag": 12
+          },
+          {
+            "y": 8.272337346115197,
+            "hit": "LOT_12_house",
+            "tag": 12
+          }
+        ],
+        "verifiedRoofRim": {
+          "y": 10.245945695175747,
+          "hit": "LOT_12_house_2",
+          "tag": 12
+        },
+        "scope": "partial upper exterior only; lower facade occluded by curtain or another lot"
+      },
+      "captures": {
+        "desktop": {
+          "key": "outer-skyline-12-north",
+          "draws": 909,
+          "triangles": 714426,
+          "sha256": "b353dc2afff7815184f9be5236508b0a6220f39f88bcc80970a458ff5cb7808f"
+        },
+        "portrait": {
+          "key": "outer-skyline-12-north",
+          "draws": 653,
+          "triangles": 574590,
+          "sha256": "6ec88fd51503967947b88fcb0669093ff1bac609ed28291dd0cd8f3a82030aaf"
+        }
+      }
+    },
+    {
+      "lot": 15,
+      "side": "north",
+      "key": "outer-skyline-15-north",
+      "pose": {
+        "eye": [
+          -85.5,
+          1.7900000035762786,
+          -79.2
+        ],
+        "aim": [
+          -85.5,
+          6.930000000000001,
+          -58.54
+        ],
+        "f": 61,
+        "support": 0.09000000357627869,
+        "verifiedUpperHits": [
+          {
+            "y": 7.041761780126455,
+            "hit": "LOT_15_house_6",
+            "tag": 15
+          },
+          {
+            "y": 7.094550247719766,
+            "hit": "LOT_15_house",
+            "tag": 15
+          },
+          {
+            "y": 7.033521317628498,
+            "hit": "LOT_15_house_4",
+            "tag": 15
+          },
+          {
+            "y": 7.094550247719766,
+            "hit": "LOT_15_house",
+            "tag": 15
+          },
+          {
+            "y": 7.041761780126455,
+            "hit": "LOT_15_house_6",
+            "tag": 15
+          }
+        ],
+        "verifiedRoofRim": {
+          "y": 8.768959809040282,
+          "hit": "LOT_15_house_2",
+          "tag": 15
+        },
+        "scope": "partial upper exterior only; lower facade occluded by curtain or another lot"
+      },
+      "captures": {
+        "desktop": {
+          "key": "outer-skyline-15-north",
+          "draws": 992,
+          "triangles": 720800,
+          "sha256": "56c047e222f42b6cc72fc569ec2c47b5e15a8f71591e2c9fa2daf14b04d31ef2"
+        },
+        "portrait": {
+          "key": "outer-skyline-15-north",
+          "draws": 677,
+          "triangles": 527298,
+          "sha256": "825c9b47c03d644656f6eb968a5f1eba48de49c284ed5328a49a9c74a715806a"
+        }
+      }
+    },
+    {
+      "lot": 16,
+      "side": "north",
+      "key": "outer-skyline-16-north",
+      "pose": {
+        "eye": [
+          -74,
+          1.7900000035762786,
+          -76
+        ],
+        "aim": [
+          -74,
+          8.115,
+          -58.54
+        ],
+        "f": 61,
+        "support": 0.09000000357627869,
+        "verifiedUpperHits": [
+          {
+            "y": 8.272646616612649,
+            "hit": "LOT_16_house",
+            "tag": 16
+          },
+          {
+            "y": 8.272646616612649,
+            "hit": "LOT_16_house",
+            "tag": 16
+          },
+          {
+            "y": 8.272646616612649,
+            "hit": "LOT_16_house",
+            "tag": 16
+          },
+          {
+            "y": 8.272646616612649,
+            "hit": "LOT_16_house",
+            "tag": 16
+          },
+          {
+            "y": 8.272646616612649,
+            "hit": "LOT_16_house",
+            "tag": 16
+          }
+        ],
+        "verifiedRoofRim": {
+          "y": 10.246718884003942,
+          "hit": "LOT_16_house_2",
+          "tag": 16
+        },
+        "scope": "partial upper exterior only; lower facade occluded by curtain or another lot"
+      },
+      "captures": {
+        "desktop": {
+          "key": "outer-skyline-16-north",
+          "draws": 1085,
+          "triangles": 676182,
+          "sha256": "7258bc683a6c7a3de1a19a2d52c6fe65e63e438f5c9c7b19d610863a2e7aeb2b"
+        },
+        "portrait": {
+          "key": "outer-skyline-16-north",
+          "draws": 765,
+          "triangles": 499640,
+          "sha256": "313ff44ec9978ae47fdcaca620b1f538aa415703b6cc10ac164e10ad2fab0ba4"
+        }
+      }
+    },
+    {
+      "lot": 17,
+      "side": "north",
+      "key": "outer-skyline-17-north",
+      "pose": {
+        "eye": [
+          -62,
+          1.7,
+          -76
+        ],
+        "aim": [
+          -62,
+          8.115,
+          -58.54
+        ],
+        "f": 61,
+        "support": 0,
+        "verifiedUpperHits": [
+          {
+            "y": 8.272337346115199,
+            "hit": "LOT_17_house",
+            "tag": 17
+          },
+          {
+            "y": 8.272337346115199,
+            "hit": "LOT_17_house",
+            "tag": 17
+          },
+          {
+            "y": 8.272337346115197,
+            "hit": "LOT_17_house",
+            "tag": 17
+          },
+          {
+            "y": 8.272337346115199,
+            "hit": "LOT_17_house",
+            "tag": 17
+          },
+          {
+            "y": 8.272337346115199,
+            "hit": "LOT_17_house",
+            "tag": 17
+          }
+        ],
+        "verifiedRoofRim": {
+          "y": 10.245945695175749,
+          "hit": "LOT_17_house_2",
+          "tag": 17
+        },
+        "scope": "partial upper exterior only; lower facade occluded by curtain or another lot"
+      },
+      "captures": {
+        "desktop": {
+          "key": "outer-skyline-17-north",
+          "draws": 1192,
+          "triangles": 698293,
+          "sha256": "75093ec2826fa7774dde307f608f1b389afe11d46c07c2e7fbfa17904d37710a"
+        },
+        "portrait": {
+          "key": "outer-skyline-17-north",
+          "draws": 849,
+          "triangles": 508538,
+          "sha256": "3334bdd90fa72a77f7fd371aad29180159267731cfec428d3e1be7075a94797b"
+        }
+      }
+    },
+    {
+      "lot": 18,
+      "side": "north",
+      "key": "outer-skyline-18-north",
+      "pose": {
+        "eye": [
+          -47,
+          1.7,
+          -76
+        ],
+        "aim": [
+          -47,
+          9.3,
+          -58.54
+        ],
+        "f": 61,
+        "support": 0,
+        "verifiedUpperHits": [
+          {
+            "y": 9.378404804767204,
+            "hit": "LOT_18_house_2",
+            "tag": 18
+          },
+          {
+            "y": 9.453265284727253,
+            "hit": "LOT_18_house",
+            "tag": 18
+          },
+          {
+            "y": 9.347658991513246,
+            "hit": "LOT_18_house_4",
+            "tag": 18
+          },
+          {
+            "y": 9.453265284727253,
+            "hit": "LOT_18_house",
+            "tag": 18
+          },
+          {
+            "y": 9.378404804767204,
+            "hit": "LOT_18_house_2",
+            "tag": 18
+          }
+        ],
+        "verifiedRoofRim": {
+          "y": 11.733059215217931,
+          "hit": "LOT_18_house_2",
+          "tag": 18
+        },
+        "scope": "partial upper exterior only; lower facade occluded by curtain or another lot"
+      },
+      "captures": {
+        "desktop": {
+          "key": "outer-skyline-18-north",
+          "draws": 1256,
+          "triangles": 743692,
+          "sha256": "ce8579e8174edfb563ae3e9ca150f1a3cc3c68cb3047a29702d05fcbc20beae9"
+        },
+        "portrait": {
+          "key": "outer-skyline-18-north",
+          "draws": 870,
+          "triangles": 589625,
+          "sha256": "c6971a79382c93f81385e58987d017c8e5bfc3ce908077d94e8a4af0586404f3"
+        }
+      }
+    },
+    {
+      "lot": 31,
+      "side": "south",
+      "key": "outer-skyline-31-south",
+      "pose": {
+        "eye": [
+          -119.5,
+          1.7,
+          76
+        ],
+        "aim": [
+          -119.5,
+          8.115,
+          58.54
+        ],
+        "f": 61,
+        "support": 0,
+        "verifiedUpperHits": [
+          {
+            "y": 8.272337346115197,
+            "hit": "LOT_31_house",
+            "tag": 31
+          },
+          {
+            "y": 8.272337346115199,
+            "hit": "LOT_31_house",
+            "tag": 31
+          },
+          {
+            "y": 8.272337346115197,
+            "hit": "LOT_31_house",
+            "tag": 31
+          },
+          {
+            "y": 8.272337346115199,
+            "hit": "LOT_31_house",
+            "tag": 31
+          },
+          {
+            "y": 8.272337346115197,
+            "hit": "LOT_31_house",
+            "tag": 31
+          }
+        ],
+        "verifiedRoofRim": {
+          "y": 10.245945695175749,
+          "hit": "LOT_31_house_2",
+          "tag": 31
+        },
+        "scope": "partial upper exterior only; lower facade occluded by curtain or another lot"
+      },
+      "captures": {
+        "desktop": {
+          "key": "outer-skyline-31-south",
+          "draws": 2793,
+          "triangles": 1733150,
+          "sha256": "24933d15b61d72887b4ee5d106c56ed38d521d90ab93d5955c747ab3da419287"
+        },
+        "portrait": {
+          "key": "outer-skyline-31-south",
+          "draws": 968,
+          "triangles": 1248378,
+          "sha256": "1b01ff670a587aa69abb017b28ecb1db27f1d4571e0747e07ef7f844e6141c17"
+        }
+      }
+    },
+    {
+      "lot": 32,
+      "side": "south",
+      "key": "outer-skyline-32-south",
+      "pose": {
+        "eye": [
+          -105.5,
+          1.7,
+          76
+        ],
+        "aim": [
+          -105.5,
+          5.745000000000001,
+          58.54
+        ],
+        "f": 61,
+        "support": 0,
+        "verifiedUpperHits": [
+          {
+            "y": 5.9104814688910885,
+            "hit": "LOT_32_house",
+            "tag": 32
+          },
+          {
+            "y": 5.9104814688910885,
+            "hit": "LOT_32_house",
+            "tag": 32
+          },
+          {
+            "y": 5.910481468891088,
+            "hit": "LOT_32_house",
+            "tag": 32
+          },
+          {
+            "y": 5.910481468891088,
+            "hit": "LOT_32_house",
+            "tag": 32
+          }
+        ],
+        "verifiedRoofRim": {
+          "y": 7.271718655091379,
+          "hit": "LOT_32_house_2",
+          "tag": 32
+        },
+        "scope": "partial upper exterior only; lower facade occluded by curtain or another lot"
+      },
+      "captures": {
+        "desktop": {
+          "key": "outer-skyline-32-south",
+          "draws": 2815,
+          "triangles": 1738692,
+          "sha256": "03586e23a897d68b2c8b73231c388861f4e58d74647d58f987e96bab79958dd8"
+        },
+        "portrait": {
+          "key": "outer-skyline-32-south",
+          "draws": 1067,
+          "triangles": 1243268,
+          "sha256": "7d05aac9aa2517487472a396772727353a3ca204b58ea3b592e4b4fc55e9983b"
+        }
+      }
+    },
+    {
+      "lot": 39,
+      "side": "south",
+      "key": "outer-skyline-39-south",
+      "pose": {
+        "eye": [
+          -83.5,
+          1.712000000104308,
+          76
+        ],
+        "aim": [
+          -83.5,
+          9.3,
+          58.54
+        ],
+        "f": 61,
+        "support": 0.012000000104308128,
+        "verifiedUpperHits": [
+          {
+            "y": 9.453306520792301,
+            "hit": "LOT_39_house",
+            "tag": 39
+          },
+          {
+            "y": 9.363436337956513,
+            "hit": "LOT_39_house_5",
+            "tag": 39
+          },
+          {
+            "y": 9.453306520792303,
+            "hit": "LOT_39_house",
+            "tag": 39
+          },
+          {
+            "y": 9.363436337956513,
+            "hit": "LOT_39_house_5",
+            "tag": 39
+          },
+          {
+            "y": 9.453306520792301,
+            "hit": "LOT_39_house",
+            "tag": 39
+          }
+        ],
+        "verifiedRoofRim": {
+          "y": 11.733162307058493,
+          "hit": "LOT_39_house_2",
+          "tag": 39
+        },
+        "scope": "partial upper exterior only; lower facade occluded by curtain or another lot"
+      },
+      "captures": {
+        "desktop": {
+          "key": "outer-skyline-39-south",
+          "draws": 2836,
+          "triangles": 1774420,
+          "sha256": "f8fb7713d7aee16ef2086bb9466499de766cd6308b990c2a7f607a52a1dc59eb"
+        },
+        "portrait": {
+          "key": "outer-skyline-39-south",
+          "draws": 1132,
+          "triangles": 1150644,
+          "sha256": "6392a2b592b77ee7c2b942b714421de7789a436997fe227b25c38d3202926e42"
+        }
+      }
+    },
+    {
+      "lot": 40,
+      "side": "south",
+      "key": "outer-skyline-40-south",
+      "pose": {
+        "eye": [
+          -70,
+          1.7120000001043079,
+          76
+        ],
+        "aim": [
+          -70,
+          5.57,
+          58.54
+        ],
+        "f": 61,
+        "support": 0.012000000104308017,
+        "verifiedUpperHits": [
+          {
+            "y": 5.715309595954453,
+            "hit": "LOT_40_house_2",
+            "tag": 40
+          },
+          {
+            "y": 5.715309595954453,
+            "hit": "LOT_40_house_2",
+            "tag": 40
+          },
+          {
+            "y": 5.715309595954455,
+            "hit": "LOT_40_house_2",
+            "tag": 40
+          },
+          {
+            "y": 5.715309595954453,
+            "hit": "LOT_40_house_2",
+            "tag": 40
+          },
+          {
+            "y": 5.715309595954453,
+            "hit": "LOT_40_house_2",
+            "tag": 40
+          }
+        ],
+        "verifiedRoofRim": {
+          "y": 5.784708226889757,
+          "hit": "LOT_40_house_2",
+          "tag": 40
+        },
+        "scope": "partial upper exterior only; lower facade occluded by curtain or another lot"
+      },
+      "captures": {
+        "desktop": {
+          "key": "outer-skyline-40-south",
+          "draws": 2837,
+          "triangles": 1777683,
+          "sha256": "28e9f384767d3447608a9eb2497b1c97b9014e292e5abc51846d1507c9721c3a"
+        },
+        "portrait": {
+          "key": "outer-skyline-40-south",
+          "draws": 1160,
+          "triangles": 1065100,
+          "sha256": "d6beabbe1047b5d2dacacbcaea67536d4424a3db9d62df37442917fe41bcf89a"
+        }
+      }
+    },
+    {
+      "lot": 41,
+      "side": "south",
+      "key": "outer-skyline-41-south",
+      "pose": {
+        "eye": [
+          -51,
+          1.712000000104308,
+          76
+        ],
+        "aim": [
+          -51,
+          9.3,
+          58.54
+        ],
+        "f": 61,
+        "support": 0.012000000104308128,
+        "verifiedUpperHits": [
+          {
+            "y": 9.453306520792301,
+            "hit": "LOT_41_house",
+            "tag": 41
+          },
+          {
+            "y": 9.453306520792303,
+            "hit": "LOT_41_house",
+            "tag": 41
+          },
+          {
+            "y": 9.347863116463845,
+            "hit": "LOT_41_house_4",
+            "tag": 41
+          },
+          {
+            "y": 9.453306520792303,
+            "hit": "LOT_41_house",
+            "tag": 41
+          },
+          {
+            "y": 9.453306520792301,
+            "hit": "LOT_41_house",
+            "tag": 41
+          }
+        ],
+        "verifiedRoofRim": {
+          "y": 11.73316230705849,
+          "hit": "LOT_41_house_2",
+          "tag": 41
+        },
+        "scope": "partial upper exterior only; lower facade occluded by curtain or another lot"
+      },
+      "captures": {
+        "desktop": {
+          "key": "outer-skyline-41-south",
+          "draws": 2714,
+          "triangles": 1755149,
+          "sha256": "dc2ce86d4f7d417e162bacd1040f9f9d59a66eb11152f81ec25ea9f1fb7c177d"
+        },
+        "portrait": {
+          "key": "outer-skyline-41-south",
+          "draws": 1275,
+          "triangles": 1039844,
+          "sha256": "2c890f13bd735bd56d2d7ece96f381e7855845f141374270f4a8bffc08ba9940"
+        }
+      }
+    },
+    {
+      "lot": 44,
+      "side": "south",
+      "key": "outer-skyline-44-south",
+      "pose": {
+        "eye": [
+          -20,
+          1.712000000104308,
+          76
+        ],
+        "aim": [
+          -20,
+          8.115,
+          58.54
+        ],
+        "f": 61,
+        "support": 0.012000000104308128,
+        "verifiedUpperHits": [
+          {
+            "y": 8.272378582180245,
+            "hit": "LOT_44_house",
+            "tag": 44
+          },
+          {
+            "y": 8.272378582180245,
+            "hit": "LOT_44_house",
+            "tag": 44
+          },
+          {
+            "y": 8.272378582180245,
+            "hit": "LOT_44_house",
+            "tag": 44
+          },
+          {
+            "y": 8.272378582180245,
+            "hit": "LOT_44_house",
+            "tag": 44
+          },
+          {
+            "y": 8.272378582180245,
+            "hit": "LOT_44_house",
+            "tag": 44
+          }
+        ],
+        "verifiedRoofRim": {
+          "y": 10.246048787016305,
+          "hit": "LOT_44_house_2",
+          "tag": 44
+        },
+        "scope": "partial upper exterior only; lower facade occluded by curtain or another lot"
+      },
+      "captures": {
+        "desktop": {
+          "key": "outer-skyline-44-south",
+          "draws": 2237,
+          "triangles": 1707296,
+          "sha256": "e3dd069b4ef96111ca0b1891b6eeb7e92cad840313d8ee149cf26402a1e1d6fd"
+        },
+        "portrait": {
+          "key": "outer-skyline-44-south",
+          "draws": 1100,
+          "triangles": 838997,
+          "sha256": "6736d9ac0e016bbd834290c859c7ba41af14348a34cc48934c78da3f8981f307"
+        }
+      }
+    },
+    {
+      "lot": 10,
+      "side": "west",
+      "key": "outer-skyline-10-west",
+      "pose": {
+        "eye": [
+          -144,
+          1.7,
+          -53.75
+        ],
+        "aim": [
+          -126.54,
+          6.930000000000001,
+          -53.75
+        ],
+        "f": 61,
+        "support": 0,
+        "verifiedUpperHits": [
+          {
+            "y": 7.091409407503145,
+            "hit": "LOT_10_house",
+            "tag": 10
+          },
+          {
+            "y": 7.040283694272739,
+            "hit": "LOT_10_house_2",
+            "tag": 10
+          },
+          {
+            "y": 7.091409407503145,
+            "hit": "LOT_10_house",
+            "tag": 10
+          },
+          {
+            "y": 7.040283694272738,
+            "hit": "LOT_10_house_2",
+            "tag": 10
+          },
+          {
+            "y": 7.091409407503145,
+            "hit": "LOT_10_house",
+            "tag": 10
+          }
+        ],
+        "verifiedRoofRim": {
+          "y": 8.758830619541097,
+          "hit": "LOT_10_house_2",
+          "tag": 10
+        },
+        "scope": "partial upper exterior only; lower facade occluded by curtain or another lot"
+      },
+      "captures": {
+        "desktop": {
+          "key": "outer-skyline-10-west",
+          "draws": 1279,
+          "triangles": 826414,
+          "sha256": "3d3513ec581b653a9b7446616c04901c1eb4769c037a1e933ebc2df3c9354064"
+        },
+        "portrait": {
+          "key": "outer-skyline-10-west",
+          "draws": 671,
+          "triangles": 524585,
+          "sha256": "0dfa31248f47f35c03ca7ff3aff39ecd31a5e4d074b8e7ddd03f65d34b3bf27d"
+        }
+      }
+    },
+    {
+      "lot": 13,
+      "side": "west",
+      "key": "outer-skyline-13-west",
+      "pose": {
+        "eye": [
+          -144,
+          1.7,
+          -40.75
+        ],
+        "aim": [
+          -126.54,
+          5.745000000000001,
+          -40.75
+        ],
+        "f": 61,
+        "support": 0,
+        "verifiedUpperHits": [
+          {
+            "y": 5.91048146889109,
+            "hit": "LOT_13_house",
+            "tag": 13
+          },
+          {
+            "y": 5.910481468891089,
+            "hit": "LOT_13_house",
+            "tag": 13
+          },
+          {
+            "y": 5.91048146889109,
+            "hit": "LOT_13_house",
+            "tag": 13
+          },
+          {
+            "y": 5.910481468891089,
+            "hit": "LOT_13_house",
+            "tag": 13
+          },
+          {
+            "y": 5.91048146889109,
+            "hit": "LOT_13_house",
+            "tag": 13
+          }
+        ],
+        "verifiedRoofRim": {
+          "y": 7.271717427222044,
+          "hit": "LOT_13_house_2",
+          "tag": 13
+        },
+        "scope": "partial upper exterior only; lower facade occluded by curtain or another lot"
+      },
+      "captures": {
+        "desktop": {
+          "key": "outer-skyline-13-west",
+          "draws": 1275,
+          "triangles": 775352,
+          "sha256": "6bc539d8e0f9980d15b1ace4aeb748c8a48cf52a16d7725fab181ea3e3ad8fec"
+        },
+        "portrait": {
+          "key": "outer-skyline-13-west",
+          "draws": 614,
+          "triangles": 555421,
+          "sha256": "f2a681772df53fc7975f9944243803a14f376340bccb74668dc245b633012566"
+        }
+      }
+    },
+    {
+      "lot": 27,
+      "side": "west",
+      "key": "outer-skyline-27-west",
+      "pose": {
+        "eye": [
+          -144,
+          1.7274999998509883,
+          26
+        ],
+        "aim": [
+          -126.54,
+          5.745000000000001,
+          26
+        ],
+        "f": 61,
+        "support": 0.027499999850988388,
+        "verifiedUpperHits": [
+          {
+            "y": 5.910575968205488,
+            "hit": "LOT_27_house",
+            "tag": 27
+          },
+          {
+            "y": 5.910575968205487,
+            "hit": "LOT_27_house",
+            "tag": 27
+          },
+          {
+            "y": 5.910575968205488,
+            "hit": "LOT_27_house",
+            "tag": 27
+          },
+          {
+            "y": 5.910575968205487,
+            "hit": "LOT_27_house",
+            "tag": 27
+          },
+          {
+            "y": 5.910575968205488,
+            "hit": "LOT_27_house",
+            "tag": 27
+          }
+        ],
+        "verifiedRoofRim": {
+          "y": 7.271953685361582,
+          "hit": "LOT_27_house_2",
+          "tag": 27
+        },
+        "scope": "partial upper exterior only; lower facade occluded by curtain or another lot"
+      },
+      "captures": {
+        "desktop": {
+          "key": "outer-skyline-27-west",
+          "draws": 929,
+          "triangles": 692690,
+          "sha256": "7ac5a316bb589d0b1b22603b3156c0cde8517f12777f1e4a9e1052e85ab5c19c"
+        },
+        "portrait": {
+          "key": "outer-skyline-27-west",
+          "draws": 417,
+          "triangles": 510134,
+          "sha256": "a0eff8628bac67e05b34119e5048994e4d89cb5cf03ab3d3d0692c690c347634"
+        }
+      }
+    },
+    {
+      "lot": 29,
+      "side": "west",
+      "key": "outer-skyline-29-west",
+      "pose": {
+        "eye": [
+          -144,
+          1.7274999998509883,
+          42.95
+        ],
+        "aim": [
+          -126.54,
+          5.57,
+          41.25
+        ],
+        "f": 61,
+        "support": 0.027499999850988388,
+        "verifiedUpperHits": [
+          {
+            "y": 5.715441877400975,
+            "hit": "LOT_29_house_2",
+            "tag": 29
+          },
+          {
+            "y": 5.715441877400975,
+            "hit": "LOT_29_house_2",
+            "tag": 29
+          },
+          {
+            "y": 5.715441877400974,
+            "hit": "LOT_29_house_2",
+            "tag": 29
+          },
+          {
+            "y": 5.715441877400975,
+            "hit": "LOT_29_house_2",
+            "tag": 29
+          },
+          {
+            "y": 5.715441877400974,
+            "hit": "LOT_29_house_2",
+            "tag": 29
+          }
+        ],
+        "verifiedRoofRim": {
+          "y": 5.784840493042532,
+          "hit": "LOT_29_house_2",
+          "tag": 29
+        },
+        "scope": "partial upper exterior only; lower facade occluded by curtain or another lot"
+      },
+      "captures": {
+        "desktop": {
+          "key": "outer-skyline-29-west",
+          "draws": 932,
+          "triangles": 695186,
+          "sha256": "884c3e824d2fbbd899fc1079bfee61edfd09ec85fb521d7c81f1c6fc7291839c"
+        },
+        "portrait": {
+          "key": "outer-skyline-29-west",
+          "draws": 437,
+          "triangles": 515174,
+          "sha256": "795f8590b4e1edaa10d9d7b76e5c6cdd4863c4c3f9fb525ab7f97585c798f017"
+        }
+      }
+    },
+    {
+      "lot": 31,
+      "side": "west",
+      "key": "outer-skyline-31-west",
+      "pose": {
+        "eye": [
+          -144,
+          1.7274999998509883,
+          53.25
+        ],
+        "aim": [
+          -126.54,
+          8.115,
+          53.25
+        ],
+        "f": 61,
+        "support": 0.027499999850988388,
+        "verifiedUpperHits": [
+          {
+            "y": 8.2724318454296,
+            "hit": "LOT_31_house",
+            "tag": 31
+          },
+          {
+            "y": 8.2724318454296,
+            "hit": "LOT_31_house",
+            "tag": 31
+          },
+          {
+            "y": 8.2724318454296,
+            "hit": "LOT_31_house",
+            "tag": 31
+          },
+          {
+            "y": 8.2724318454296,
+            "hit": "LOT_31_house",
+            "tag": 31
+          },
+          {
+            "y": 8.2724318454296,
+            "hit": "LOT_31_house",
+            "tag": 31
+          }
+        ],
+        "verifiedRoofRim": {
+          "y": 10.246180069999687,
+          "hit": "LOT_31_house_2",
+          "tag": 31
+        },
+        "scope": "partial upper exterior only; lower facade occluded by curtain or another lot"
+      },
+      "captures": {
+        "desktop": {
+          "key": "outer-skyline-31-west",
+          "draws": 710,
+          "triangles": 627072,
+          "sha256": "3f271ef5da9e7c8621a1fb5461972e6bca94ff6b0798c7fbe79e5e7417c85a9e"
+        },
+        "portrait": {
+          "key": "outer-skyline-31-west",
+          "draws": 335,
+          "triangles": 473369,
+          "sha256": "37bf49fd0382a92f09ff0a80208c5f228acddcf287e976919a4cb9ba93b88994"
+        }
+      }
+    },
+    {
+      "lot": 8,
+      "side": "east",
+      "key": "outer-skyline-8-east",
+      "pose": {
+        "eye": [
+          2.4000000000000004,
+          1.7,
+          -12.5
+        ],
+        "aim": [
+          -9.46,
+          8.510000000000002,
+          -12.5
+        ],
+        "f": 61,
+        "support": 0,
+        "verifiedUpperHits": [
+          {
+            "y": 8.654637211933103,
+            "hit": "LOT_08_gatehouse",
+            "tag": 8
+          },
+          {
+            "y": 8.654637211933103,
+            "hit": "LOT_08_gatehouse",
+            "tag": 8
+          },
+          {
+            "y": 8.654637211933105,
+            "hit": "LOT_08_gatehouse",
+            "tag": 8
+          },
+          {
+            "y": 8.654637211933103,
+            "hit": "LOT_08_gatehouse",
+            "tag": 8
+          },
+          {
+            "y": 8.654637211933103,
+            "hit": "LOT_08_gatehouse",
+            "tag": 8
+          }
+        ],
+        "verifiedRoofRim": {
+          "y": 10.715000152587889,
+          "hit": "LOT_08_gatehouse_2",
+          "tag": 8
+        },
+        "scope": "partial upper exterior only; lower facade occluded by curtain or another lot"
+      },
+      "captures": {
+        "desktop": {
+          "key": "outer-skyline-8-east",
+          "draws": 1923,
+          "triangles": 928876,
+          "sha256": "3eca3a5b420b649ed355b275980bdd4d6906976474deedc2c358b6253c004530"
+        },
+        "portrait": {
+          "key": "outer-skyline-8-east",
+          "draws": 471,
+          "triangles": 458375,
+          "sha256": "b07951e091870516b26f77427bba54da5de0c402033a5d763a73c1e23401fbe3"
+        }
+      }
+    },
+    {
+      "lot": 9,
+      "side": "east",
+      "key": "outer-skyline-9-east",
+      "pose": {
+        "eye": [
+          2.4000000000000004,
+          1.7,
+          12.5
+        ],
+        "aim": [
+          -9.46,
+          8.510000000000002,
+          12.5
+        ],
+        "f": 61,
+        "support": 0,
+        "verifiedUpperHits": [
+          {
+            "y": 8.654637211933103,
+            "hit": "LOT_09_gatehouse",
+            "tag": 9
+          },
+          {
+            "y": 8.654637211933105,
+            "hit": "LOT_09_gatehouse",
+            "tag": 9
+          },
+          {
+            "y": 8.654637211933107,
+            "hit": "LOT_09_gatehouse",
+            "tag": 9
+          },
+          {
+            "y": 8.654637211933103,
+            "hit": "LOT_09_gatehouse",
+            "tag": 9
+          },
+          {
+            "y": 8.654637211933103,
+            "hit": "LOT_09_gatehouse",
+            "tag": 9
+          }
+        ],
+        "verifiedRoofRim": {
+          "y": 10.715000152587889,
+          "hit": "LOT_09_gatehouse_2",
+          "tag": 9
+        },
+        "scope": "partial upper exterior only; lower facade occluded by curtain or another lot"
+      },
+      "captures": {
+        "desktop": {
+          "key": "outer-skyline-9-east",
+          "draws": 1843,
+          "triangles": 898506,
+          "sha256": "4b50c496b8ea43e307d4168b76df9a080b3273065b7a6f931fae766cc4efbc7d"
+        },
+        "portrait": {
+          "key": "outer-skyline-9-east",
+          "draws": 461,
+          "triangles": 472786,
+          "sha256": "1203c4ebec9697d61b7661d026c3cebedb2fa2dfac314ceaebedf9b15b6151a4"
+        }
+      }
+    },
+    {
+      "lot": 26,
+      "side": "east",
+      "key": "outer-skyline-26-east",
+      "pose": null
+    },
+    {
+      "lot": 42,
+      "side": "east",
+      "key": "outer-skyline-42-east",
+      "pose": {
+        "eye": [
+          2.4000000000000004,
+          1.7,
+          27.5
+        ],
+        "aim": [
+          -11.46,
+          8.115,
+          27.5
+        ],
+        "f": 61,
+        "support": 0,
+        "verifiedUpperHits": [
+          {
+            "y": 8.26645003493558,
+            "hit": "LOT_42_house",
+            "tag": 42
+          },
+          {
+            "y": 8.26645003493558,
+            "hit": "LOT_42_house",
+            "tag": 42
+          },
+          {
+            "y": 8.26645003493558,
+            "hit": "LOT_42_house",
+            "tag": 42
+          },
+          {
+            "y": 8.26645003493558,
+            "hit": "LOT_42_house",
+            "tag": 42
+          },
+          {
+            "y": 8.26645003493558,
+            "hit": "LOT_42_house",
+            "tag": 42
+          }
+        ],
+        "verifiedRoofRim": {
+          "y": 10.22671021768369,
+          "hit": "LOT_42_house_2",
+          "tag": 42
+        },
+        "scope": "partial upper exterior only; lower facade occluded by curtain or another lot"
+      },
+      "captures": {
+        "desktop": {
+          "key": "outer-skyline-42-east",
+          "draws": 1802,
+          "triangles": 812716,
+          "sha256": "fcab638146f905c67d2d1cbbdf74bd6266c9f9b8e263a85250e14ae98f29a3d0"
+        },
+        "portrait": {
+          "key": "outer-skyline-42-east",
+          "draws": 454,
+          "triangles": 450714,
+          "sha256": "012372ce713bf6faf086cb5a24a0a184501270f0162456b59bf919bb191fdeea"
+        }
+      }
+    },
+    {
+      "lot": 43,
+      "side": "east",
+      "key": "outer-skyline-43-east",
+      "pose": {
+        "eye": [
+          2.4000000000000004,
+          1.6999999999999997,
+          42
+        ],
+        "aim": [
+          -9.46,
+          6.930000000000001,
+          42
+        ],
+        "f": 61,
+        "support": -1.1102230246251565e-16,
+        "verifiedUpperHits": [
+          {
+            "y": 7.082630517390285,
+            "hit": "LOT_43_house",
+            "tag": 43
+          },
+          {
+            "y": 7.007364936140295,
+            "hit": "LOT_43_house_2",
+            "tag": 43
+          },
+          {
+            "y": 7.082630517390285,
+            "hit": "LOT_43_house",
+            "tag": 43
+          },
+          {
+            "y": 7.007364936140295,
+            "hit": "LOT_43_house_2",
+            "tag": 43
+          },
+          {
+            "y": 7.0826305173902835,
+            "hit": "LOT_43_house",
+            "tag": 43
+          }
+        ],
+        "verifiedRoofRim": {
+          "y": 8.729949661692318,
+          "hit": "LOT_43_house_2",
+          "tag": 43
+        },
+        "scope": "partial upper exterior only; lower facade occluded by curtain or another lot"
+      },
+      "captures": {
+        "desktop": {
+          "key": "outer-skyline-43-east",
+          "draws": 1733,
+          "triangles": 737930,
+          "sha256": "d2fabd5babb847db426d80acbd6cd075a2781ca096147e28de57fa1d63e9b7e7"
+        },
+        "portrait": {
+          "key": "outer-skyline-43-east",
+          "draws": 408,
+          "triangles": 441870,
+          "sha256": "fa9e199958a93d3a2a84dfee1664bcef1ea5c4536ce8b0c6447a33f40071fa29"
+        }
+      }
+    },
+    {
+      "lot": 44,
+      "side": "east",
+      "key": "outer-skyline-44-east",
+      "pose": {
+        "eye": [
+          2.4000000000000004,
+          1.6999999999999997,
+          54
+        ],
+        "aim": [
+          -10.46,
+          8.115,
+          54
+        ],
+        "f": 61,
+        "support": -1.1102230246251565e-16,
+        "verifiedUpperHits": [
+          {
+            "y": 8.264229975443792,
+            "hit": "LOT_44_house",
+            "tag": 44
+          },
+          {
+            "y": 8.264229975443792,
+            "hit": "LOT_44_house",
+            "tag": 44
+          },
+          {
+            "y": 8.26422997544379,
+            "hit": "LOT_44_house",
+            "tag": 44
+          },
+          {
+            "y": 8.264229975443792,
+            "hit": "LOT_44_house",
+            "tag": 44
+          },
+          {
+            "y": 8.264229975443792,
+            "hit": "LOT_44_house",
+            "tag": 44
+          }
+        ],
+        "verifiedRoofRim": {
+          "y": 10.21945595778351,
+          "hit": "LOT_44_house_2",
+          "tag": 44
+        },
+        "scope": "partial upper exterior only; lower facade occluded by curtain or another lot"
+      },
+      "captures": {
+        "desktop": {
+          "key": "outer-skyline-44-east",
+          "draws": 1645,
+          "triangles": 663742,
+          "sha256": "bfaa59d71c981a0787b0cf0875ca691c06d01bccef9e0ce10d987e1e35d27e61"
+        },
+        "portrait": {
+          "key": "outer-skyline-44-east",
+          "draws": 348,
+          "triangles": 419706,
+          "sha256": "701e93777568bc723bf24d2b9c4ff37f1384b3eb3a84ca5610ae5aab4f7c7f58"
+        }
+      }
+    }
+  ],
+  "gradedUpperFacets": [
+    "outer-skyline-16-north",
+    "outer-skyline-31-south"
+  ],
+  "recoveryGitBase": "a009730760168d8cc5fa74b11b6d677d4dbddc64",
+  "priorLocalPreview": "w38"
+}

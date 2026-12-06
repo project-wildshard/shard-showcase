@@ -1,0 +1,348 @@
+{
+  "cameraStages": [
+    "west-exterior-supports&east-outside",
+    "west-exterior-aprons&east-outside"
+  ],
+  "scope": "Grass and silt changes on the original exterior ground only, excluding gate approaches. The joined East road material remains independent.",
+  "layouts": {
+    "desktop": {
+      "wall-north-run": {
+        "croppedUnchangedControl": false,
+        "floorCamera": {
+          "name": "wall-north-run",
+          "eye": [
+            -73,
+            1.7,
+            -70.7
+          ],
+          "target": [
+            -71.5,
+            3.6,
+            -58.7
+          ],
+          "ground": 0
+        },
+        "fractionChanged": 0.211959,
+        "drawDelta": 0,
+        "triangleDelta": 0,
+        "sha256": [
+          "9eaa4e3187ecd65893e11e6cb1b6b57ce31ceabd66da7c800855a940b178dfa9",
+          "0c6127008cc2502e3dadfe5bfbe298bae4de55873e94c86b3e2c06b74ddbf132"
+        ]
+      },
+      "wall-south-run": {
+        "croppedUnchangedControl": false,
+        "floorCamera": {
+          "name": "wall-south-run",
+          "eye": [
+            -114.5,
+            1.7,
+            70.3
+          ],
+          "target": [
+            -117.25,
+            3.55,
+            58.6
+          ],
+          "ground": 0
+        },
+        "fractionChanged": 0.214852,
+        "drawDelta": 0,
+        "triangleDelta": 0,
+        "sha256": [
+          "76a2f4c23f63a1c7d889a006957ab9108bfe72ba236ac01c74650c3627459c62",
+          "fcdaee257419f5a1701132f149aa8766abb32c42e84f47d72a1eae51584b67ee"
+        ]
+      },
+      "wall-west-run": {
+        "croppedUnchangedControl": false,
+        "floorCamera": {
+          "name": "wall-west-run",
+          "eye": [
+            -135,
+            1.7,
+            -23.5
+          ],
+          "target": [
+            -127.4,
+            3.35,
+            -36.4
+          ],
+          "ground": 0
+        },
+        "fractionChanged": 0.25275,
+        "drawDelta": 0,
+        "triangleDelta": 0,
+        "sha256": [
+          "1d8c9f9d6b9feb293a8a0928b8e433628533da069e1154a15f362315471521ce",
+          "e7be716a461834918f32bb3f4810e781955f618dfc280713d51c33c49f025f2f"
+        ]
+      },
+      "wall-east-run": {
+        "croppedUnchangedControl": false,
+        "floorCamera": {
+          "name": "wall-east-run",
+          "eye": [
+            -3.15,
+            1.7,
+            24.3
+          ],
+          "target": [
+            -7.9,
+            3.4,
+            21.9
+          ],
+          "ground": 1.1102230246251565e-16
+        },
+        "fractionChanged": 0.004746,
+        "drawDelta": 0,
+        "triangleDelta": 0,
+        "sha256": [
+          "96731786a61ce10a0be348253fc5ad0006007fbde85d5f4364056e7bd7b362ee",
+          "5eda879341d6a5e47deb27b766fa2e0d5942a4d39a5c3649890c5a56ee7915f6"
+        ]
+      },
+      "lot31-roofline-outside": {
+        "croppedUnchangedControl": false,
+        "floorCamera": {
+          "name": "lot31-roofline-outside",
+          "eye": [
+            -120.4,
+            1.7,
+            72.8
+          ],
+          "target": [
+            -119,
+            6.7,
+            55.8
+          ],
+          "ground": 0,
+          "stage": "outer sightline; upper partial only",
+          "requestedLot": 31,
+          "visibleLot": 31,
+          "hit": "LOT_31_house",
+          "hitHeight": 5.876471037023208
+        },
+        "fractionChanged": 0.122232,
+        "drawDelta": 0,
+        "triangleDelta": 0,
+        "sha256": [
+          "d74088aa11976674b3278d43c949b15798e07186ad841cf949f8485e2be65ae9",
+          "61ef1445f56c218caf0d0bb899b7805c7c5bb39afd0453e43100951a890c7f98"
+        ]
+      },
+      "lot16-roofline-outside": {
+        "croppedUnchangedControl": false,
+        "floorCamera": {
+          "name": "lot16-roofline-outside",
+          "eye": [
+            -75,
+            1.7900000035762786,
+            -74.2
+          ],
+          "target": [
+            -74.2,
+            7.3,
+            -55.8
+          ],
+          "ground": 0.09000000357627869,
+          "stage": "outer sightline; upper partial only",
+          "requestedLot": 16,
+          "visibleLot": 16,
+          "hit": "LOT_16_house_5",
+          "hitHeight": 6.4010320797825635
+        },
+        "fractionChanged": 0.118463,
+        "drawDelta": 0,
+        "triangleDelta": 0,
+        "sha256": [
+          "5849337cefe4383a84ff058a2c67ddf619e6e1bd78b727a3bbad477b040ca9ce",
+          "73edc1d120d4237031d7f83fd577e569986894648190e9e16ececa7b00738e97"
+        ]
+      }
+    },
+    "portrait": {
+      "wall-north-run": {
+        "croppedUnchangedControl": false,
+        "floorCamera": {
+          "name": "wall-north-run",
+          "eye": [
+            -73,
+            1.7,
+            -70.7
+          ],
+          "target": [
+            -71.5,
+            3.6,
+            -58.7
+          ],
+          "ground": 0
+        },
+        "fractionChanged": 0.214868,
+        "drawDelta": 0,
+        "triangleDelta": 0,
+        "sha256": [
+          "9fabb05ada354100a2bf6a4695798640007d49f09dc1b8d105a92a3d6ff5bf13",
+          "e2f1e5d45f675374e45c60eeb41f124865b01ab6df3f4b13f1096c41559dddaf"
+        ]
+      },
+      "wall-south-run": {
+        "croppedUnchangedControl": false,
+        "floorCamera": {
+          "name": "wall-south-run",
+          "eye": [
+            -114.5,
+            1.7,
+            70.3
+          ],
+          "target": [
+            -117.25,
+            3.55,
+            58.6
+          ],
+          "ground": 0
+        },
+        "fractionChanged": 0.206326,
+        "drawDelta": 0,
+        "triangleDelta": 0,
+        "sha256": [
+          "f0955eed933bf36e9bdc6221d32f1f07fa9f91d37bf601ab12726ffa095c8e6e",
+          "c00adbd5c0996db8ba1d98daec46d55c1d01575506760f9f322e4e020c995141"
+        ]
+      },
+      "wall-west-run": {
+        "croppedUnchangedControl": false,
+        "floorCamera": {
+          "name": "wall-west-run",
+          "eye": [
+            -135,
+            1.7,
+            -23.5
+          ],
+          "target": [
+            -127.4,
+            3.35,
+            -36.4
+          ],
+          "ground": 0
+        },
+        "fractionChanged": 0.280337,
+        "drawDelta": 0,
+        "triangleDelta": 0,
+        "sha256": [
+          "0f2e5baecc9ce72040373fc6ccccaf655a8a16be4f63b17a4067d06e2412483e",
+          "d5938f0ceb51233864a8b5e6d42fd68d11212b9b1a8fc6e94c0d0cafb44751b3"
+        ]
+      },
+      "wall-east-run": {
+        "croppedUnchangedControl": true,
+        "floorCamera": {
+          "name": "wall-east-run",
+          "eye": [
+            -3.15,
+            1.7,
+            24.3
+          ],
+          "target": [
+            -7.9,
+            3.4,
+            21.9
+          ],
+          "ground": 1.1102230246251565e-16
+        },
+        "fractionChanged": 0.0,
+        "drawDelta": 0,
+        "triangleDelta": 0,
+        "sha256": [
+          "7bc5811dea97b1bf84a487f5cb2e2e3c04d074b60c0ce5e3df4c06e47b66e361",
+          "7bc5811dea97b1bf84a487f5cb2e2e3c04d074b60c0ce5e3df4c06e47b66e361"
+        ]
+      },
+      "lot31-roofline-outside": {
+        "croppedUnchangedControl": false,
+        "floorCamera": {
+          "name": "lot31-roofline-outside",
+          "eye": [
+            -120.4,
+            1.7,
+            72.8
+          ],
+          "target": [
+            -119,
+            6.7,
+            55.8
+          ],
+          "ground": 0,
+          "stage": "outer sightline; upper partial only",
+          "requestedLot": 31,
+          "visibleLot": 31,
+          "hit": "LOT_31_house",
+          "hitHeight": 5.876471037023208
+        },
+        "fractionChanged": 0.119706,
+        "drawDelta": 0,
+        "triangleDelta": 0,
+        "sha256": [
+          "8047ebc78e8a524fadb41df3e97d56536c7cbbb07171b1c59fba707e70aa38eb",
+          "78ab510945ff5d16cf88ed3b074b29168e36a7bd2d5b7ab3f27084f1311dda09"
+        ]
+      },
+      "lot16-roofline-outside": {
+        "croppedUnchangedControl": false,
+        "floorCamera": {
+          "name": "lot16-roofline-outside",
+          "eye": [
+            -75,
+            1.7900000035762786,
+            -74.2
+          ],
+          "target": [
+            -74.2,
+            7.3,
+            -55.8
+          ],
+          "ground": 0.09000000357627869,
+          "stage": "outer sightline; upper partial only",
+          "requestedLot": 16,
+          "visibleLot": 16,
+          "hit": "LOT_16_house_5",
+          "hitHeight": 6.4010320797825635
+        },
+        "fractionChanged": 0.119265,
+        "drawDelta": 0,
+        "triangleDelta": 0,
+        "sha256": [
+          "9f1de080a4e8da3b6fbe92eea00c741fc8e59ec605fe97c91bba6ecc84178178",
+          "b75f7b35d5c5842865b9f486b8aefa8929d3643395c8ef220cb058f5010827d5"
+        ]
+      }
+    }
+  },
+  "exteriorAprons": {
+    "geometryChanged": false,
+    "collidersChanged": false,
+    "assignedMeshes": [
+      "WIP_precinct_ground",
+      "ZIP_|_West_ground_extension_(seam_y15)",
+      "CLIMB_|_southern_ground_extension_y_-60_to_-128",
+      "source_yard_footprint_plus_two_West_Gate_branches_1",
+      "north_chimney_and_exterior_ladder_3",
+      "HOVER_|_ground_extension_y_-128_to_-248",
+      "green_footprint_with_pedestrian_square_and_curbs",
+      "south_landscape_berm_measured_78_by_12m_crown_10m_1",
+      "south_landscape_berm_measured_78_by_12m_crown_10m_4",
+      "inferred_garden_loop_and_three_planted_meadow_islands",
+      "five_sculpted_shade_trees_and_seat_blocks_3"
+    ],
+    "materials": 8,
+    "protectedMouthWidths": true,
+    "bands": [
+      "west",
+      "east",
+      "north",
+      "south"
+    ]
+  },
+  "recoveryGitBase": "a009730760168d8cc5fa74b11b6d677d4dbddc64",
+  "priorLocalPreview": "w39"
+}

@@ -1,0 +1,2160 @@
+{
+  "cameraStages": [
+    "west-verge-terraces&east-outside",
+    "west-exterior-supports&east-outside"
+  ],
+  "scope": "Placed outboard stepped ashlar and caps after measuring original curtain/ground. Load-bearing simulation not attempted; no authored collision or gate route changes. Upper roof views are partial.",
+  "layouts": {
+    "desktop": {
+      "wall-north-run": {
+        "croppedUnchangedControl": false,
+        "floorCamera": {
+          "name": "wall-north-run",
+          "eye": [
+            -73,
+            1.7,
+            -70.7
+          ],
+          "target": [
+            -71.5,
+            3.6,
+            -58.7
+          ],
+          "ground": 0
+        },
+        "fractionChanged": 0.018842,
+        "drawDelta": 4,
+        "triangleDelta": 8160,
+        "sha256": [
+          "443074ef054dc60cbbd5d36ee55d01210777bc87be4fd0c15386425d8b707f65",
+          "9eaa4e3187ecd65893e11e6cb1b6b57ce31ceabd66da7c800855a940b178dfa9"
+        ]
+      },
+      "wall-south-run": {
+        "croppedUnchangedControl": false,
+        "floorCamera": {
+          "name": "wall-south-run",
+          "eye": [
+            -114.5,
+            1.7,
+            70.3
+          ],
+          "target": [
+            -117.25,
+            3.55,
+            58.6
+          ],
+          "ground": 0
+        },
+        "fractionChanged": 0.07313,
+        "drawDelta": 4,
+        "triangleDelta": 8160,
+        "sha256": [
+          "284fcf8fbe908a81e6bde2adb706409a82ed15f89e1ca7cf6ae5cdd02de2f727",
+          "76a2f4c23f63a1c7d889a006957ab9108bfe72ba236ac01c74650c3627459c62"
+        ]
+      },
+      "wall-west-run": {
+        "croppedUnchangedControl": false,
+        "floorCamera": {
+          "name": "wall-west-run",
+          "eye": [
+            -135,
+            1.7,
+            -23.5
+          ],
+          "target": [
+            -127.4,
+            3.35,
+            -36.4
+          ],
+          "ground": 0
+        },
+        "fractionChanged": 0.070487,
+        "drawDelta": 4,
+        "triangleDelta": 8160,
+        "sha256": [
+          "aba50934ad9f8ceae351a74b6bd9b055acc37de211fd355d13946e91642d9334",
+          "1d8c9f9d6b9feb293a8a0928b8e433628533da069e1154a15f362315471521ce"
+        ]
+      },
+      "wall-east-run": {
+        "croppedUnchangedControl": false,
+        "floorCamera": {
+          "name": "wall-east-run",
+          "eye": [
+            -3.15,
+            1.7,
+            24.3
+          ],
+          "target": [
+            -7.9,
+            3.4,
+            21.9
+          ],
+          "ground": 1.1102230246251565e-16
+        },
+        "fractionChanged": 0.086364,
+        "drawDelta": 4,
+        "triangleDelta": 8160,
+        "sha256": [
+          "35daa4563ef1b083e05b4cc8beab5afa393d293195b7362ab878e43627f2ea2c",
+          "96731786a61ce10a0be348253fc5ad0006007fbde85d5f4364056e7bd7b362ee"
+        ]
+      },
+      "lot16-roofline-outside": {
+        "croppedUnchangedControl": false,
+        "floorCamera": {
+          "name": "lot16-roofline-outside",
+          "eye": [
+            -75,
+            1.7900000035762786,
+            -74.2
+          ],
+          "target": [
+            -74.2,
+            7.3,
+            -55.8
+          ],
+          "ground": 0.09000000357627869,
+          "stage": "outer sightline; upper partial only",
+          "requestedLot": 16,
+          "visibleLot": 16,
+          "hit": "LOT_16_house_5",
+          "hitHeight": 6.4010320797825635
+        },
+        "fractionChanged": 0.019798,
+        "drawDelta": 4,
+        "triangleDelta": 8160,
+        "sha256": [
+          "90095d03c91e7c5182dc2b8612ea1b29ef40fa4f083323b8beb7befa0bcc71cf",
+          "5849337cefe4383a84ff058a2c67ddf619e6e1bd78b727a3bbad477b040ca9ce"
+        ]
+      },
+      "lot31-roofline-outside": {
+        "croppedUnchangedControl": false,
+        "floorCamera": {
+          "name": "lot31-roofline-outside",
+          "eye": [
+            -120.4,
+            1.7,
+            72.8
+          ],
+          "target": [
+            -119,
+            6.7,
+            55.8
+          ],
+          "ground": 0,
+          "stage": "outer sightline; upper partial only",
+          "requestedLot": 31,
+          "visibleLot": 31,
+          "hit": "LOT_31_house",
+          "hitHeight": 5.876471037023208
+        },
+        "fractionChanged": 0.054601,
+        "drawDelta": 4,
+        "triangleDelta": 8160,
+        "sha256": [
+          "d2d4c704c4fad2e270d176d2be4a11e3a688ea3e04d464b7f96f146a4af1aa08",
+          "d74088aa11976674b3278d43c949b15798e07186ad841cf949f8485e2be65ae9"
+        ]
+      }
+    },
+    "portrait": {
+      "wall-north-run": {
+        "croppedUnchangedControl": false,
+        "floorCamera": {
+          "name": "wall-north-run",
+          "eye": [
+            -73,
+            1.7,
+            -70.7
+          ],
+          "target": [
+            -71.5,
+            3.6,
+            -58.7
+          ],
+          "ground": 0
+        },
+        "fractionChanged": 0.022146,
+        "drawDelta": 4,
+        "triangleDelta": 8160,
+        "sha256": [
+          "35cab00a6b198bd9898f1aae6af80a171d0494abe42b5a140ba4e09560d798ef",
+          "9fabb05ada354100a2bf6a4695798640007d49f09dc1b8d105a92a3d6ff5bf13"
+        ]
+      },
+      "wall-south-run": {
+        "croppedUnchangedControl": false,
+        "floorCamera": {
+          "name": "wall-south-run",
+          "eye": [
+            -114.5,
+            1.7,
+            70.3
+          ],
+          "target": [
+            -117.25,
+            3.55,
+            58.6
+          ],
+          "ground": 0
+        },
+        "fractionChanged": 0.026677,
+        "drawDelta": 4,
+        "triangleDelta": 8160,
+        "sha256": [
+          "240ac2fb87441486e6b0a60435768212dec7823a1decac991208c9d63700396e",
+          "f0955eed933bf36e9bdc6221d32f1f07fa9f91d37bf601ab12726ffa095c8e6e"
+        ]
+      },
+      "wall-west-run": {
+        "croppedUnchangedControl": false,
+        "floorCamera": {
+          "name": "wall-west-run",
+          "eye": [
+            -135,
+            1.7,
+            -23.5
+          ],
+          "target": [
+            -127.4,
+            3.35,
+            -36.4
+          ],
+          "ground": 0
+        },
+        "fractionChanged": 0.057557,
+        "drawDelta": 4,
+        "triangleDelta": 8160,
+        "sha256": [
+          "3a4f0ecc1b2a058889d3aa4df99cdd7796cc89188edd60dc908c4a75bca8c984",
+          "0f2e5baecc9ce72040373fc6ccccaf655a8a16be4f63b17a4067d06e2412483e"
+        ]
+      },
+      "wall-east-run": {
+        "croppedUnchangedControl": true,
+        "floorCamera": {
+          "name": "wall-east-run",
+          "eye": [
+            -3.15,
+            1.7,
+            24.3
+          ],
+          "target": [
+            -7.9,
+            3.4,
+            21.9
+          ],
+          "ground": 1.1102230246251565e-16
+        },
+        "fractionChanged": 0.0,
+        "drawDelta": 4,
+        "triangleDelta": 8160,
+        "sha256": [
+          "7bc5811dea97b1bf84a487f5cb2e2e3c04d074b60c0ce5e3df4c06e47b66e361",
+          "7bc5811dea97b1bf84a487f5cb2e2e3c04d074b60c0ce5e3df4c06e47b66e361"
+        ]
+      },
+      "lot16-roofline-outside": {
+        "croppedUnchangedControl": false,
+        "floorCamera": {
+          "name": "lot16-roofline-outside",
+          "eye": [
+            -75,
+            1.7900000035762786,
+            -74.2
+          ],
+          "target": [
+            -74.2,
+            7.3,
+            -55.8
+          ],
+          "ground": 0.09000000357627869,
+          "stage": "outer sightline; upper partial only",
+          "requestedLot": 16,
+          "visibleLot": 16,
+          "hit": "LOT_16_house_5",
+          "hitHeight": 6.4010320797825635
+        },
+        "fractionChanged": 0.011947,
+        "drawDelta": 4,
+        "triangleDelta": 8160,
+        "sha256": [
+          "1ab833269cef62696f309cbba3eca3c942e3814be5d6c4eb705c99501709fece",
+          "9f1de080a4e8da3b6fbe92eea00c741fc8e59ec605fe97c91bba6ecc84178178"
+        ]
+      },
+      "lot31-roofline-outside": {
+        "croppedUnchangedControl": false,
+        "floorCamera": {
+          "name": "lot31-roofline-outside",
+          "eye": [
+            -120.4,
+            1.7,
+            72.8
+          ],
+          "target": [
+            -119,
+            6.7,
+            55.8
+          ],
+          "ground": 0,
+          "stage": "outer sightline; upper partial only",
+          "requestedLot": 31,
+          "visibleLot": 31,
+          "hit": "LOT_31_house",
+          "hitHeight": 5.876471037023208
+        },
+        "fractionChanged": 0.044109,
+        "drawDelta": 4,
+        "triangleDelta": 8160,
+        "sha256": [
+          "bad96095378395c7c04209d57600f0de960903fcec367cc427c02fab54254264",
+          "8047ebc78e8a524fadb41df3e97d56536c7cbbb07171b1c59fba707e70aa38eb"
+        ]
+      }
+    }
+  },
+  "wallSupports": {
+    "walls": [
+      {
+        "run": "north",
+        "kept": [
+          {
+            "station": -121.2,
+            "foot": [
+              -121.2,
+              -60
+            ],
+            "centredOutboardDepth": 0.9283729389871951,
+            "originalCurtainFace": [
+              {
+                "y": 1.2,
+                "node": "Town_north_wall",
+                "outboard": 0.5
+              },
+              {
+                "y": 3.55,
+                "node": "Town_north_wall",
+                "outboard": 0.5
+              }
+            ],
+            "measuredGround": [
+              [
+                -120.49432397738894,
+                0,
+                -60.66
+              ],
+              [
+                -120.49432397738893,
+                -1.1102230246251565e-16,
+                -61.38195429203783
+              ],
+              [
+                -121.2,
+                0,
+                -60.66
+              ],
+              [
+                -121.2,
+                -1.1102230246251565e-16,
+                -61.38195429203783
+              ],
+              [
+                -121.90567602261106,
+                0,
+                -60.66
+              ],
+              [
+                -121.90567602261106,
+                0,
+                -61.38195429203783
+              ]
+            ],
+            "height": 3.973145040419222
+          },
+          {
+            "station": -113.3,
+            "foot": [
+              -113.3,
+              -60
+            ],
+            "centredOutboardDepth": 1.0037194499378348,
+            "originalCurtainFace": [
+              {
+                "y": 1.2,
+                "node": "Town_north_wall",
+                "outboard": 0.5
+              },
+              {
+                "y": 3.55,
+                "node": "Town_north_wall",
+                "outboard": 0.5
+              }
+            ],
+            "measuredGround": [
+              [
+                -112.65269540434838,
+                0,
+                -60.66
+              ],
+              [
+                -112.65269540434838,
+                0,
+                -61.45353347744094
+              ],
+              [
+                -113.3,
+                0,
+                -60.66
+              ],
+              [
+                -113.3,
+                0,
+                -61.45353347744094
+              ],
+              [
+                -113.94730459565162,
+                0,
+                -60.66
+              ],
+              [
+                -113.94730459565162,
+                0,
+                -61.45353347744094
+              ]
+            ],
+            "height": 4.265432901545864
+          },
+          {
+            "station": -105.5,
+            "foot": [
+              -105.5,
+              -60
+            ],
+            "centredOutboardDepth": 0.8194984298465716,
+            "originalCurtainFace": [
+              {
+                "y": 1.2,
+                "node": "Town_north_wall",
+                "outboard": 0.5
+              },
+              {
+                "y": 3.55,
+                "node": "Town_north_wall",
+                "outboard": 0.5
+              }
+            ],
+            "measuredGround": [
+              [
+                -104.82870697808153,
+                0,
+                -60.66
+              ],
+              [
+                -104.82870697808153,
+                0,
+                -61.27852350835424
+              ],
+              [
+                -105.5,
+                0,
+                -60.66
+              ],
+              [
+                -105.5,
+                0,
+                -61.27852350835424
+              ],
+              [
+                -106.17129302191847,
+                0,
+                -60.66
+              ],
+              [
+                -106.17129302191847,
+                0,
+                -61.27852350835424
+              ]
+            ],
+            "height": 4.049960272371136
+          },
+          {
+            "station": -83.2,
+            "foot": [
+              -83.2,
+              -60
+            ],
+            "centredOutboardDepth": 1.048942671464065,
+            "originalCurtainFace": [
+              {
+                "y": 1.2,
+                "node": "Town_north_wall001",
+                "outboard": 0.5
+              },
+              {
+                "y": 3.55,
+                "node": "Town_north_wall001",
+                "outboard": 0.5
+              }
+            ],
+            "measuredGround": [
+              [
+                -82.50256868910921,
+                0,
+                -60.66
+              ],
+              [
+                -82.50256868910921,
+                0,
+                -61.49649553789086
+              ],
+              [
+                -83.2,
+                0,
+                -60.66
+              ],
+              [
+                -83.2,
+                1.1102230246251565e-16,
+                -61.49649553789086
+              ],
+              [
+                -83.8974313108908,
+                0,
+                -60.66
+              ],
+              [
+                -83.8974313108908,
+                0,
+                -61.49649553789086
+              ]
+            ],
+            "height": 4.244694515821088
+          },
+          {
+            "station": -73.1,
+            "foot": [
+              -73.1,
+              -60
+            ],
+            "centredOutboardDepth": 0.9217140485557593,
+            "originalCurtainFace": [
+              {
+                "y": 1.2,
+                "node": "Town_north_wall001",
+                "outboard": 0.5
+              },
+              {
+                "y": 3.55,
+                "node": "Town_north_wall001",
+                "outboard": 0.5
+              }
+            ],
+            "measuredGround": [
+              [
+                -72.4109937610114,
+                0,
+                -60.66
+              ],
+              [
+                -72.4109937610114,
+                0,
+                -61.37562834612797
+              ],
+              [
+                -73.1,
+                0,
+                -60.66
+              ],
+              [
+                -73.1,
+                0,
+                -61.37562834612797
+              ],
+              [
+                -73.78900623898859,
+                0,
+                -60.66
+              ],
+              [
+                -73.78900623898859,
+                0,
+                -61.37562834612797
+              ]
+            ],
+            "height": 4.2386133163411435
+          },
+          {
+            "station": -62.4,
+            "foot": [
+              -62.4,
+              -60
+            ],
+            "centredOutboardDepth": 1.0372435231328745,
+            "originalCurtainFace": [
+              {
+                "y": 1.2,
+                "node": "Town_north_wall001",
+                "outboard": 0.5
+              },
+              {
+                "y": 3.55,
+                "node": "Town_north_wall001",
+                "outboard": 0.5
+              }
+            ],
+            "measuredGround": [
+              [
+                -61.738029558991286,
+                0,
+                -60.66
+              ],
+              [
+                -61.738029558991286,
+                0,
+                -61.48538134697623
+              ],
+              [
+                -62.4,
+                0,
+                -60.66
+              ],
+              [
+                -62.4,
+                0,
+                -61.48538134697623
+              ],
+              [
+                -63.06197044100871,
+                0,
+                -60.66
+              ],
+              [
+                -63.06197044100871,
+                0,
+                -61.48538134697623
+              ]
+            ],
+            "height": 3.9571885454082074
+          },
+          {
+            "station": -47.3,
+            "foot": [
+              -47.3,
+              -60
+            ],
+            "centredOutboardDepth": 0.8512022518679078,
+            "originalCurtainFace": [
+              {
+                "y": 1.2,
+                "node": "Town_north_wall001",
+                "outboard": 0.5
+              },
+              {
+                "y": 3.55,
+                "node": "Town_north_wall001",
+                "outboard": 0.5
+              }
+            ],
+            "measuredGround": [
+              [
+                -46.69490431262045,
+                0,
+                -60.66
+              ],
+              [
+                -46.69490431262045,
+                0,
+                -61.30864213927451
+              ],
+              [
+                -47.3,
+                0,
+                -60.66
+              ],
+              [
+                -47.3,
+                -1.1102230246251565e-16,
+                -61.30864213927451
+              ],
+              [
+                -47.90509568737954,
+                0,
+                -60.66
+              ],
+              [
+                -47.90509568737954,
+                0,
+                -61.30864213927451
+              ]
+            ],
+            "height": 3.9578640673981864
+          },
+          {
+            "station": -26.1,
+            "foot": [
+              -26.1,
+              -60
+            ],
+            "centredOutboardDepth": 1.0113270535449193,
+            "originalCurtainFace": [
+              {
+                "y": 1.2,
+                "node": "Town_north_wall002",
+                "outboard": 0.5
+              },
+              {
+                "y": 3.55,
+                "node": "Town_north_wall002",
+                "outboard": 0.5
+              }
+            ],
+            "measuredGround": [
+              [
+                -25.456637813179054,
+                0,
+                -60.66
+              ],
+              [
+                -25.456637813179054,
+                1.1102230246251565e-16,
+                -61.460760700867674
+              ],
+              [
+                -26.1,
+                0,
+                -60.66
+              ],
+              [
+                -26.1,
+                0,
+                -61.460760700867674
+              ],
+              [
+                -26.74336218682095,
+                0,
+                -60.66
+              ],
+              [
+                -26.74336218682095,
+                0,
+                -61.460760700867674
+              ]
+            ],
+            "height": 4.177866909001059
+          },
+          {
+            "station": -14.6,
+            "foot": [
+              -14.6,
+              -60
+            ],
+            "centredOutboardDepth": 1.098807095352022,
+            "originalCurtainFace": [
+              {
+                "y": 1.2,
+                "node": "Town_north_wall002",
+                "outboard": 0.5
+              },
+              {
+                "y": 3.55,
+                "node": "Town_north_wall002",
+                "outboard": 0.5
+              }
+            ],
+            "measuredGround": [
+              [
+                -13.96786332050142,
+                0,
+                -60.66
+              ],
+              [
+                -13.96786332050142,
+                0,
+                -61.54386674058442
+              ],
+              [
+                -14.6,
+                0,
+                -60.66
+              ],
+              [
+                -14.6,
+                0,
+                -61.54386674058442
+              ],
+              [
+                -15.232136679498579,
+                0,
+                -60.66
+              ],
+              [
+                -15.232136679498579,
+                0,
+                -61.54386674058442
+              ]
+            ],
+            "height": 4.030425315425418
+          }
+        ],
+        "withheld": [],
+        "minGateMargin": 8.05
+      },
+      {
+        "run": "south",
+        "kept": [
+          {
+            "station": -123.2,
+            "foot": [
+              -123.2,
+              60
+            ],
+            "centredOutboardDepth": 0.9305405499654809,
+            "originalCurtainFace": [
+              {
+                "y": 1.2,
+                "node": "east_south_walls_and_three_gates",
+                "outboard": 0.5999984741210938
+              },
+              {
+                "y": 3.55,
+                "node": "east_south_walls_and_three_gates",
+                "outboard": 0.5999984741210938
+              }
+            ],
+            "measuredGround": [
+              [
+                -123.83432933428583,
+                0,
+                60.75999847412109
+              ],
+              [
+                -123.83432933428583,
+                0,
+                61.4840119965883
+              ],
+              [
+                -123.2,
+                0,
+                60.75999847412109
+              ],
+              [
+                -123.2,
+                0,
+                61.4840119965883
+              ],
+              [
+                -122.56567066571418,
+                0,
+                60.75999847412109
+              ],
+              [
+                -122.56567066571418,
+                -1.1102230246251565e-16,
+                61.4840119965883
+              ]
+            ],
+            "height": 4.07366461815538
+          },
+          {
+            "station": -113.5,
+            "foot": [
+              -113.5,
+              60
+            ],
+            "centredOutboardDepth": 0.9210153840147906,
+            "originalCurtainFace": [
+              {
+                "y": 1.2,
+                "node": "east_south_walls_and_three_gates",
+                "outboard": 0.5999984741210938
+              },
+              {
+                "y": 3.55,
+                "node": "east_south_walls_and_three_gates",
+                "outboard": 0.5999984741210938
+              }
+            ],
+            "measuredGround": [
+              [
+                -114.11650041176834,
+                0,
+                60.75999847412109
+              ],
+              [
+                -114.11650041176834,
+                0,
+                61.47496308893515
+              ],
+              [
+                -113.5,
+                0,
+                60.75999847412109
+              ],
+              [
+                -113.5,
+                -1.1102230246251565e-16,
+                61.47496308893515
+              ],
+              [
+                -112.88349958823166,
+                0,
+                60.75999847412109
+              ],
+              [
+                -112.88349958823166,
+                -1.1102230246251565e-16,
+                61.47496308893515
+              ]
+            ],
+            "height": 3.9653141686165325
+          },
+          {
+            "station": -105.5,
+            "foot": [
+              -105.5,
+              60
+            ],
+            "centredOutboardDepth": 0.9701286963703751,
+            "originalCurtainFace": [
+              {
+                "y": 1.2,
+                "node": "east_south_walls_and_three_gates",
+                "outboard": 0.5999984741210938
+              },
+              {
+                "y": 3.55,
+                "node": "east_south_walls_and_three_gates",
+                "outboard": 0.5999984741210938
+              }
+            ],
+            "measuredGround": [
+              [
+                -106.19593266707982,
+                0,
+                60.75999847412109
+              ],
+              [
+                -106.19593266707982,
+                0,
+                61.52162073567295
+              ],
+              [
+                -105.5,
+                0,
+                60.75999847412109
+              ],
+              [
+                -105.5,
+                0,
+                61.52162073567295
+              ],
+              [
+                -104.80406733292018,
+                0,
+                60.75999847412109
+              ],
+              [
+                -104.80406733292018,
+                -1.1102230246251565e-16,
+                61.52162073567295
+              ]
+            ],
+            "height": 3.9408274845200775
+          },
+          {
+            "station": -82.4,
+            "foot": [
+              -82.4,
+              60
+            ],
+            "centredOutboardDepth": 0.8537461912290929,
+            "originalCurtainFace": [
+              {
+                "y": 1.2,
+                "node": "east_south_walls_and_three_gates",
+                "outboard": 0.5999984741210938
+              },
+              {
+                "y": 3.55,
+                "node": "east_south_walls_and_three_gates",
+                "outboard": 0.5999984741210938
+              }
+            ],
+            "measuredGround": [
+              [
+                -83.10157902754038,
+                0,
+                60.75999847412109
+              ],
+              [
+                -83.10157902754038,
+                -1.1102230246251565e-16,
+                61.411057355788735
+              ],
+              [
+                -82.4,
+                0,
+                60.75999847412109
+              ],
+              [
+                -82.4,
+                0,
+                61.411057355788735
+              ],
+              [
+                -81.69842097245963,
+                0,
+                60.75999847412109
+              ],
+              [
+                -81.69842097245963,
+                0,
+                61.411057355788735
+              ]
+            ],
+            "height": 4.11875185674111
+          },
+          {
+            "station": -69.7,
+            "foot": [
+              -69.7,
+              60
+            ],
+            "centredOutboardDepth": 0.9103964063124114,
+            "originalCurtainFace": [
+              {
+                "y": 1.2,
+                "node": "east_south_walls_and_three_gates",
+                "outboard": 0.5999984741210938
+              },
+              {
+                "y": 3.55,
+                "node": "east_south_walls_and_three_gates",
+                "outboard": 0.5999984741210938
+              }
+            ],
+            "measuredGround": [
+              [
+                -70.34488404410455,
+                0,
+                60.75999847412109
+              ],
+              [
+                -70.34488404410455,
+                0,
+                61.46487506011788
+              ],
+              [
+                -69.7,
+                0,
+                60.75999847412109
+              ],
+              [
+                -69.7,
+                0,
+                61.46487506011788
+              ],
+              [
+                -69.05511595589546,
+                0,
+                60.75999847412109
+              ],
+              [
+                -69.05511595589546,
+                0,
+                61.46487506011788
+              ]
+            ],
+            "height": 4.218809666686321
+          },
+          {
+            "station": -54.8,
+            "foot": [
+              -54.8,
+              60
+            ],
+            "centredOutboardDepth": 0.9864363170952493,
+            "originalCurtainFace": [
+              {
+                "y": 1.2,
+                "node": "east_south_walls_and_three_gates",
+                "outboard": 0.5999984741210938
+              },
+              {
+                "y": 3.55,
+                "node": "east_south_walls_and_three_gates",
+                "outboard": 0.5999984741210938
+              }
+            ],
+            "measuredGround": [
+              [
+                -55.42379315819059,
+                1.1102230246251565e-16,
+                60.75999847412109
+              ],
+              [
+                -55.42379315819059,
+                0,
+                61.53711297536158
+              ],
+              [
+                -54.8,
+                0,
+                60.75999847412109
+              ],
+              [
+                -54.8,
+                0,
+                61.53711297536158
+              ],
+              [
+                -54.1762068418094,
+                0,
+                60.75999847412109
+              ],
+              [
+                -54.1762068418094,
+                1.1102230246251565e-16,
+                61.53711297536158
+              ]
+            ],
+            "height": 4.113268940261696
+          },
+          {
+            "station": -47,
+            "foot": [
+              -47,
+              60
+            ],
+            "centredOutboardDepth": 0.8738251567318367,
+            "originalCurtainFace": [
+              {
+                "y": 1.2,
+                "node": "east_south_walls_and_three_gates",
+                "outboard": 0.5999984741210938
+              },
+              {
+                "y": 3.55,
+                "node": "east_south_walls_and_three_gates",
+                "outboard": 0.5999984741210938
+              }
+            ],
+            "measuredGround": [
+              [
+                -47.66137104248353,
+                0,
+                60.75999847412109
+              ],
+              [
+                -47.66137104248353,
+                0,
+                61.43013237301634
+              ],
+              [
+                -47,
+                0,
+                60.75999847412109
+              ],
+              [
+                -47,
+                0,
+                61.43013237301634
+              ],
+              [
+                -46.33862895751647,
+                0,
+                60.75999847412109
+              ],
+              [
+                -46.33862895751647,
+                -1.1102230246251565e-16,
+                61.43013237301634
+              ]
+            ],
+            "height": 4.14461549744836
+          },
+          {
+            "station": -24.1,
+            "foot": [
+              -24.1,
+              60
+            ],
+            "centredOutboardDepth": 0.8526131297405483,
+            "originalCurtainFace": [
+              {
+                "y": 1.2,
+                "node": "east_south_walls_and_three_gates",
+                "outboard": 0.5999984741210938
+              },
+              {
+                "y": 3.55,
+                "node": "east_south_walls_and_three_gates",
+                "outboard": 0.5999984741210938
+              }
+            ],
+            "measuredGround": [
+              [
+                -24.788526728295167,
+                0.03449999913573265,
+                60.75999847412109
+              ],
+              [
+                -24.788526728295167,
+                0.03449999913573265,
+                61.40998094737461
+              ],
+              [
+                -24.1,
+                0.03449999913573265,
+                60.75999847412109
+              ],
+              [
+                -24.1,
+                0.03449999913573276,
+                61.40998094737461
+              ],
+              [
+                -23.411473271704835,
+                0.03449999913573265,
+                60.75999847412109
+              ],
+              [
+                -23.411473271704835,
+                0.03449999913573276,
+                61.40998094737461
+              ]
+            ],
+            "height": 4.241810012155293
+          },
+          {
+            "station": -13.1,
+            "foot": [
+              -13.1,
+              60
+            ],
+            "centredOutboardDepth": 0.9686265391332199,
+            "originalCurtainFace": [
+              {
+                "y": 1.2,
+                "node": "east_south_walls_and_three_gates",
+                "outboard": 0.5999984741210938
+              },
+              {
+                "y": 3.55,
+                "node": "east_south_walls_and_three_gates",
+                "outboard": 0.5999984741210938
+              }
+            ],
+            "measuredGround": [
+              [
+                -13.695128290725943,
+                0,
+                60.75999847412109
+              ],
+              [
+                -13.695128290725943,
+                0.03449999913573254,
+                61.52019368629765
+              ],
+              [
+                -13.1,
+                0,
+                60.75999847412109
+              ],
+              [
+                -13.1,
+                0.03449999913573265,
+                61.52019368629765
+              ],
+              [
+                -12.504871709274056,
+                1.1102230246251565e-16,
+                60.75999847412109
+              ],
+              [
+                -12.504871709274056,
+                0.03449999913573265,
+                61.52019368629765
+              ]
+            ],
+            "height": 4.157324737363633
+          }
+        ],
+        "withheld": [],
+        "minGateMargin": 8.05
+      },
+      {
+        "run": "west",
+        "kept": [
+          {
+            "station": -52.4,
+            "foot": [
+              -128,
+              -52.4
+            ],
+            "centredOutboardDepth": 0.9877859349549181,
+            "originalCurtainFace": [
+              {
+                "y": 1.2,
+                "node": "ZIP_|_West_curtain_wall001",
+                "outboard": 0.649993896484375
+              },
+              {
+                "y": 3.55,
+                "node": "ZIP_|_West_curtain_wall001",
+                "outboard": 0.649993896484375
+              }
+            ],
+            "measuredGround": [
+              [
+                -128.80999389648437,
+                0,
+                -53.065736051915124
+              ],
+              [
+                -129.58839053469154,
+                1.1102230246251565e-16,
+                -53.065736051915124
+              ],
+              [
+                -128.80999389648437,
+                0,
+                -52.4
+              ],
+              [
+                -129.58839053469154,
+                0,
+                -52.4
+              ],
+              [
+                -128.80999389648437,
+                0,
+                -51.73426394808487
+              ],
+              [
+                -129.58839053469154,
+                0,
+                -51.73426394808487
+              ]
+            ],
+            "height": 4.279283492145059
+          },
+          {
+            "station": -40,
+            "foot": [
+              -128,
+              -40
+            ],
+            "centredOutboardDepth": 1.0222646880817412,
+            "originalCurtainFace": [
+              {
+                "y": 1.2,
+                "node": "ZIP_|_West_curtain_wall001",
+                "outboard": 0.649993896484375
+              },
+              {
+                "y": 3.55,
+                "node": "ZIP_|_West_curtain_wall001",
+                "outboard": 0.649993896484375
+              }
+            ],
+            "measuredGround": [
+              [
+                -128.80999389648437,
+                0,
+                -40.62089697534994
+              ],
+              [
+                -129.62114535016204,
+                0,
+                -40.62089697534994
+              ],
+              [
+                -128.80999389648437,
+                0,
+                -40
+              ],
+              [
+                -129.62114535016204,
+                0,
+                -40
+              ],
+              [
+                -128.80999389648437,
+                0,
+                -39.37910302465006
+              ],
+              [
+                -129.62114535016204,
+                0,
+                -39.37910302465006
+              ]
+            ],
+            "height": 3.9855459187526776
+          },
+          {
+            "station": -28.2,
+            "foot": [
+              -128,
+              -28.2
+            ],
+            "centredOutboardDepth": 1.0786277128670827,
+            "originalCurtainFace": [
+              {
+                "y": 1.2,
+                "node": "ZIP_|_West_curtain_wall001",
+                "outboard": 0.649993896484375
+              },
+              {
+                "y": 3.55,
+                "node": "ZIP_|_West_curtain_wall001",
+                "outboard": 0.649993896484375
+              }
+            ],
+            "measuredGround": [
+              [
+                -128.80999389648437,
+                0,
+                -28.87374015042665
+              ],
+              [
+                -129.6746902237081,
+                0,
+                -28.87374015042665
+              ],
+              [
+                -128.80999389648437,
+                0,
+                -28.2
+              ],
+              [
+                -129.6746902237081,
+                0,
+                -28.2
+              ],
+              [
+                -128.80999389648437,
+                0,
+                -27.52625984957335
+              ],
+              [
+                -129.6746902237081,
+                0,
+                -27.52625984957335
+              ]
+            ],
+            "height": 4.156203105728054
+          },
+          {
+            "station": -16.3,
+            "foot": [
+              -128,
+              -16.3
+            ],
+            "centredOutboardDepth": 1.0549306346831508,
+            "originalCurtainFace": [
+              {
+                "y": 1.2,
+                "node": "ZIP_|_West_curtain_wall001",
+                "outboard": 0.649993896484375
+              },
+              {
+                "y": 3.55,
+                "node": "ZIP_|_West_curtain_wall001",
+                "outboard": 0.649993896484375
+              }
+            ],
+            "measuredGround": [
+              [
+                -128.80999389648437,
+                0,
+                -16.911916368244214
+              ],
+              [
+                -129.65217799943338,
+                0,
+                -16.911916368244214
+              ],
+              [
+                -128.80999389648437,
+                0,
+                -16.3
+              ],
+              [
+                -129.65217799943338,
+                0,
+                -16.3
+              ],
+              [
+                -128.80999389648437,
+                0,
+                -15.68808363175579
+              ],
+              [
+                -129.65217799943338,
+                0,
+                -15.688083631755788
+              ]
+            ],
+            "height": 3.954479378128235
+          },
+          {
+            "station": 13.1,
+            "foot": [
+              -128,
+              13.1
+            ],
+            "centredOutboardDepth": 1.0992657102826706,
+            "originalCurtainFace": [
+              {
+                "y": 1.2,
+                "node": "ZIP_|_West_curtain_wall",
+                "outboard": 0.649993896484375
+              },
+              {
+                "y": 3.55,
+                "node": "ZIP_|_West_curtain_wall",
+                "outboard": 0.649993896484375
+              }
+            ],
+            "measuredGround": [
+              [
+                -128.80999389648437,
+                -1.1102230246251565e-16,
+                12.43412362666074
+              ],
+              [
+                -129.69429632125292,
+                0,
+                12.43412362666074
+              ],
+              [
+                -128.80999389648437,
+                1.1102230246251565e-16,
+                13.1
+              ],
+              [
+                -129.69429632125292,
+                0,
+                13.1
+              ],
+              [
+                -128.80999389648437,
+                0,
+                13.765876373339259
+              ],
+              [
+                -129.69429632125292,
+                0,
+                13.765876373339259
+              ]
+            ],
+            "height": 4.212261465656411
+          },
+          {
+            "station": 26,
+            "foot": [
+              -128,
+              26
+            ],
+            "centredOutboardDepth": 0.8922298274183049,
+            "originalCurtainFace": [
+              {
+                "y": 1.2,
+                "node": "ZIP_|_West_curtain_wall",
+                "outboard": 0.649993896484375
+              },
+              {
+                "y": 3.55,
+                "node": "ZIP_|_West_curtain_wall",
+                "outboard": 0.649993896484375
+              }
+            ],
+            "measuredGround": [
+              [
+                -128.80999389648437,
+                0,
+                25.295055756781807
+              ],
+              [
+                -129.49761223253176,
+                0,
+                25.295055756781807
+              ],
+              [
+                -128.80999389648437,
+                0,
+                26
+              ],
+              [
+                -129.49761223253176,
+                0,
+                26
+              ],
+              [
+                -128.80999389648437,
+                0,
+                26.704944243218193
+              ],
+              [
+                -129.49761223253176,
+                -1.1102230246251565e-16,
+                26.704944243218193
+              ]
+            ],
+            "height": 4.0492081014427885
+          },
+          {
+            "station": 40.3,
+            "foot": [
+              -128,
+              40.3
+            ],
+            "centredOutboardDepth": 1.0039491248570993,
+            "originalCurtainFace": [
+              {
+                "y": 1.2,
+                "node": "ZIP_|_West_curtain_wall",
+                "outboard": 0.649993896484375
+              },
+              {
+                "y": 3.55,
+                "node": "ZIP_|_West_curtain_wall",
+                "outboard": 0.649993896484375
+              }
+            ],
+            "measuredGround": [
+              [
+                -128.80999389648437,
+                0,
+                39.646148536588676
+              ],
+              [
+                -129.60374556509862,
+                0,
+                39.646148536588676
+              ],
+              [
+                -128.80999389648437,
+                0,
+                40.3
+              ],
+              [
+                -129.60374556509862,
+                1.1102230246251565e-16,
+                40.3
+              ],
+              [
+                -128.80999389648437,
+                0,
+                40.95385146341132
+              ],
+              [
+                -129.60374556509862,
+                0,
+                40.95385146341132
+              ]
+            ],
+            "height": 4.0494564500341586
+          },
+          {
+            "station": 52.3,
+            "foot": [
+              -128,
+              52.3
+            ],
+            "centredOutboardDepth": 0.9517567459774727,
+            "originalCurtainFace": [
+              {
+                "y": 1.2,
+                "node": "ZIP_|_West_curtain_wall",
+                "outboard": 0.649993896484375
+              },
+              {
+                "y": 3.55,
+                "node": "ZIP_|_West_curtain_wall",
+                "outboard": 0.649993896484375
+              }
+            ],
+            "measuredGround": [
+              [
+                -128.80999389648437,
+                -1.1102230246251565e-16,
+                51.63376565972314
+              ],
+              [
+                -129.55416280516297,
+                0,
+                51.63376565972314
+              ],
+              [
+                -128.80999389648437,
+                0,
+                52.3
+              ],
+              [
+                -129.55416280516297,
+                0,
+                52.3
+              ],
+              [
+                -128.80999389648437,
+                0,
+                52.966234340276856
+              ],
+              [
+                -129.55416280516297,
+                0,
+                52.966234340276856
+              ]
+            ],
+            "height": 4.116134446308824
+          }
+        ],
+        "withheld": [],
+        "minGateMargin": 8.05
+      },
+      {
+        "run": "east",
+        "kept": [
+          {
+            "station": -49.7,
+            "foot": [
+              -8,
+              -49.7
+            ],
+            "centredOutboardDepth": 0.8864570615141566,
+            "originalCurtainFace": [
+              {
+                "y": 1.2,
+                "node": "east_south_walls_and_three_gates",
+                "outboard": 0.5999999046325692
+              },
+              {
+                "y": 3.55,
+                "node": "east_south_walls_and_three_gates",
+                "outboard": 0.5999999046325692
+              }
+            ],
+            "measuredGround": [
+              [
+                -7.240000095367431,
+                0,
+                -49.064347970538
+              ],
+              [
+                -6.557865886928981,
+                0,
+                -49.064347970538
+              ],
+              [
+                -7.240000095367431,
+                1.1102230246251565e-16,
+                -49.7
+              ],
+              [
+                -6.557865886928981,
+                0,
+                -49.7
+              ],
+              [
+                -7.240000095367431,
+                0,
+                -50.335652029462004
+              ],
+              [
+                -6.557865886928981,
+                0,
+                -50.335652029462004
+              ]
+            ],
+            "height": 4.173388371793653
+          },
+          {
+            "station": -38.2,
+            "foot": [
+              -8,
+              -38.2
+            ],
+            "centredOutboardDepth": 0.8851036116802471,
+            "originalCurtainFace": [
+              {
+                "y": 1.2,
+                "node": "east_south_walls_and_three_gates",
+                "outboard": 0.5999999046325675
+              },
+              {
+                "y": 3.55,
+                "node": "east_south_walls_and_three_gates",
+                "outboard": 0.5999999046325675
+              }
+            ],
+            "measuredGround": [
+              [
+                -7.240000095367432,
+                0,
+                -37.55963288702425
+              ],
+              [
+                -6.559151664271198,
+                0,
+                -37.55963288702425
+              ],
+              [
+                -7.240000095367432,
+                1.1102230246251565e-16,
+                -38.2
+              ],
+              [
+                -6.559151664271198,
+                0,
+                -38.2
+              ],
+              [
+                -7.240000095367432,
+                0,
+                -38.840367112975756
+              ],
+              [
+                -6.559151664271198,
+                0,
+                -38.840367112975756
+              ]
+            ],
+            "height": 3.9664188355812073
+          },
+          {
+            "station": -27.2,
+            "foot": [
+              -8,
+              -27.2
+            ],
+            "centredOutboardDepth": 1.0852848641261152,
+            "originalCurtainFace": [
+              {
+                "y": 1.2,
+                "node": "east_south_walls_and_three_gates",
+                "outboard": 0.5999999046325684
+              },
+              {
+                "y": 3.55,
+                "node": "east_south_walls_and_three_gates",
+                "outboard": 0.5999999046325684
+              }
+            ],
+            "measuredGround": [
+              [
+                -7.2400000953674315,
+                0,
+                -26.524056886774936
+              ],
+              [
+                -6.368979474447622,
+                0,
+                -26.524056886774936
+              ],
+              [
+                -7.2400000953674315,
+                0,
+                -27.2
+              ],
+              [
+                -6.368979474447622,
+                0,
+                -27.2
+              ],
+              [
+                -7.2400000953674315,
+                0,
+                -27.875943113225063
+              ],
+              [
+                -6.368979474447622,
+                -1.1102230246251565e-16,
+                -27.875943113225063
+              ]
+            ],
+            "height": 4.1154479987562445
+          },
+          {
+            "station": -16.2,
+            "foot": [
+              -8,
+              -16.2
+            ],
+            "centredOutboardDepth": 0.9118266127836978,
+            "originalCurtainFace": [
+              {
+                "y": 1.2,
+                "node": "east_south_walls_and_three_gates",
+                "outboard": 0.5999999046325692
+              },
+              {
+                "y": 3.55,
+                "node": "east_south_walls_and_three_gates",
+                "outboard": 0.5999999046325692
+              }
+            ],
+            "measuredGround": [
+              [
+                -7.240000095367431,
+                0,
+                -15.499411298113342
+              ],
+              [
+                -6.533764813222918,
+                1.1102230246251565e-16,
+                -15.499411298113342
+              ],
+              [
+                -7.240000095367431,
+                0,
+                -16.2
+              ],
+              [
+                -6.533764813222918,
+                0,
+                -16.2
+              ],
+              [
+                -7.240000095367431,
+                -1.1102230246251565e-16,
+                -16.900588701886655
+              ],
+              [
+                -6.533764813222918,
+                0,
+                -16.900588701886655
+              ]
+            ],
+            "height": 4.183851152741244
+          },
+          {
+            "station": 15.9,
+            "foot": [
+              -8,
+              15.9
+            ],
+            "centredOutboardDepth": 0.8443881904263617,
+            "originalCurtainFace": [
+              {
+                "y": 1.2,
+                "node": "east_south_walls_and_three_gates",
+                "outboard": 0.5999999046325684
+              },
+              {
+                "y": 3.55,
+                "node": "east_south_walls_and_three_gates",
+                "outboard": 0.5999999046325684
+              }
+            ],
+            "measuredGround": [
+              [
+                -7.2400000953674315,
+                0,
+                16.555958043852584
+              ],
+              [
+                -6.597831314462388,
+                0,
+                16.555958043852584
+              ],
+              [
+                -7.2400000953674315,
+                0,
+                15.9
+              ],
+              [
+                -6.597831314462388,
+                0,
+                15.9
+              ],
+              [
+                -7.2400000953674315,
+                0,
+                15.244041956147418
+              ],
+              [
+                -6.597831314462388,
+                0,
+                15.244041956147418
+              ]
+            ],
+            "height": 4.053347549909813
+          },
+          {
+            "station": 25.3,
+            "foot": [
+              -8,
+              25.3
+            ],
+            "centredOutboardDepth": 0.9904747889293777,
+            "originalCurtainFace": [
+              {
+                "y": 1.2,
+                "node": "east_south_walls_and_three_gates",
+                "outboard": 0.5999999046325684
+              },
+              {
+                "y": 3.55,
+                "node": "east_south_walls_and_three_gates",
+                "outboard": 0.5999999046325684
+              }
+            ],
+            "measuredGround": [
+              [
+                -7.2400000953674315,
+                0,
+                25.96805445803705
+              ],
+              [
+                -6.459049045884523,
+                0,
+                25.96805445803705
+              ],
+              [
+                -7.2400000953674315,
+                0,
+                25.3
+              ],
+              [
+                -6.459049045884523,
+                0,
+                25.3
+              ],
+              [
+                -7.2400000953674315,
+                0,
+                24.631945541962953
+              ],
+              [
+                -6.459049045884523,
+                0,
+                24.631945541962953
+              ]
+            ],
+            "height": 4.213790165895189
+          },
+          {
+            "station": 37.1,
+            "foot": [
+              -8,
+              37.1
+            ],
+            "centredOutboardDepth": 0.9208955430725655,
+            "originalCurtainFace": [
+              {
+                "y": 1.2,
+                "node": "east_south_walls_and_three_gates",
+                "outboard": 0.5999999046325684
+              },
+              {
+                "y": 3.55,
+                "node": "east_south_walls_and_three_gates",
+                "outboard": 0.5999999046325684
+              }
+            ],
+            "measuredGround": [
+              [
+                -7.2400000953674315,
+                1.1102230246251565e-16,
+                37.699387113118284
+              ],
+              [
+                -6.525149329448494,
+                0,
+                37.699387113118284
+              ],
+              [
+                -7.2400000953674315,
+                0,
+                37.1
+              ],
+              [
+                -6.525149329448494,
+                -1.1102230246251565e-16,
+                37.1
+              ],
+              [
+                -7.2400000953674315,
+                0,
+                36.50061288688172
+              ],
+              [
+                -6.525149329448494,
+                0,
+                36.50061288688172
+              ]
+            ],
+            "height": 3.9035272875250664
+          },
+          {
+            "station": 50.3,
+            "foot": [
+              -8,
+              50.3
+            ],
+            "centredOutboardDepth": 1.008768938448411,
+            "originalCurtainFace": [
+              {
+                "y": 1.2,
+                "node": "east_south_walls_and_three_gates",
+                "outboard": 0.5999999046325684
+              },
+              {
+                "y": 3.55,
+                "node": "east_south_walls_and_three_gates",
+                "outboard": 0.5999999046325684
+              }
+            ],
+            "measuredGround": [
+              [
+                -7.2400000953674315,
+                -1.1102230246251565e-16,
+                50.910537489838795
+              ],
+              [
+                -6.441669603841441,
+                1.1102230246251565e-16,
+                50.910537489838795
+              ],
+              [
+                -7.2400000953674315,
+                0,
+                50.3
+              ],
+              [
+                -6.441669603841441,
+                0,
+                50.3
+              ],
+              [
+                -7.2400000953674315,
+                -1.1102230246251565e-16,
+                49.6894625101612
+              ],
+              [
+                -6.441669603841441,
+                0,
+                49.6894625101612
+              ]
+            ],
+            "height": 4.2435504168755145
+          }
+        ],
+        "withheld": [],
+        "minGateMargin": 8.05
+      }
+    ],
+    "addedMeshes": 2,
+    "triangles": 4080,
+    "colliderChange": false
+  },
+  "recoveryGitBase": "a009730760168d8cc5fa74b11b6d677d4dbddc64",
+  "priorLocalPreview": "w37"
+}

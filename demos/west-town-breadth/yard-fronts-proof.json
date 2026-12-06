@@ -1,0 +1,341 @@
+{
+  "cameraStages": [
+    "west-district-plaster",
+    "west-yard-fronts"
+  ],
+  "scope": "Rear or side fronts at three of the weakest graded buildings. Lot 2 loading gallery on measured original rear yard; shallow closed fronts on lots 17 and 19 stay inside old lot envelope. No new interactions or collision claims.",
+  "layouts": {
+    "desktop": {
+      "yard-loading-2": {
+        "croppedUnchangedControl": false,
+        "floorCamera": {
+          "name": "yard-loading-2",
+          "eye": [
+            -74.9,
+            1.712,
+            24.55
+          ],
+          "target": [
+            -65.1,
+            2.18,
+            20
+          ],
+          "ground": 0.012000000104308128
+        },
+        "fractionChanged": 0.054213,
+        "drawDelta": 6,
+        "triangleDelta": 7344,
+        "sha256": [
+          "151cb359fac56369e4960549e423bec822253cdace30153fee956d393adfc953",
+          "37df6bb6c17913f99ae421ced05a9de3c4be070b887a0c0cab3c8699716a5695"
+        ]
+      },
+      "yard-dry-17": {
+        "croppedUnchangedControl": false,
+        "floorCamera": {
+          "name": "yard-dry-17",
+          "eye": [
+            -51.35,
+            1.71,
+            -47.55
+          ],
+          "target": [
+            -55.7,
+            2.33,
+            -53
+          ],
+          "ground": 0.012000000104308128
+        },
+        "fractionChanged": 0.127752,
+        "drawDelta": 6,
+        "triangleDelta": 7344,
+        "sha256": [
+          "ef5b25fd1e1e24254222f2f3e454122cc417a0de2495395f8180bc8d0f8db846",
+          "34fd57d04533e324cefc10c61921d091c9fe74b4cfd4dd966fce2a0bbae4416c"
+        ]
+      },
+      "yard-workshop-19": {
+        "croppedUnchangedControl": false,
+        "floorCamera": {
+          "name": "yard-workshop-19",
+          "eye": [
+            -93,
+            1.71,
+            -33.64
+          ],
+          "target": [
+            -85.05,
+            2.16,
+            -35.99
+          ],
+          "ground": 0.07000000029802322
+        },
+        "fractionChanged": 0.0727,
+        "drawDelta": 6,
+        "triangleDelta": 7344,
+        "sha256": [
+          "8bfa15290fbbd1b7b5dc355e902549dbfcbb317e15a8557662a8f8b66adef25d",
+          "8289a1b5dcf97454d065b3c514e9d62dc7b0440acb5a758c35f6c5471fbf1adc"
+        ]
+      }
+    },
+    "portrait": {
+      "yard-loading-2": {
+        "croppedUnchangedControl": false,
+        "floorCamera": {
+          "name": "yard-loading-2",
+          "eye": [
+            -74.9,
+            1.712,
+            24.55
+          ],
+          "target": [
+            -65.1,
+            2.18,
+            20
+          ],
+          "ground": 0.012000000104308128
+        },
+        "fractionChanged": 0.18221,
+        "drawDelta": 6,
+        "triangleDelta": 7344,
+        "sha256": [
+          "ae8ea4a2eec916286ca81351b417548977de23f7906def4ad16117059d050222",
+          "582470a4ee2cbf6d08230fb5018233d7fae09f9ef1aab829abf41b2067a7d679"
+        ]
+      },
+      "yard-dry-17": {
+        "croppedUnchangedControl": false,
+        "floorCamera": {
+          "name": "yard-dry-17",
+          "eye": [
+            -51.35,
+            1.71,
+            -47.55
+          ],
+          "target": [
+            -55.7,
+            2.33,
+            -53
+          ],
+          "ground": 0.012000000104308128
+        },
+        "fractionChanged": 0.234062,
+        "drawDelta": 6,
+        "triangleDelta": 7344,
+        "sha256": [
+          "44f5b22328e37c603d3052c1a64237936f69c55a86e13af392e1021c0fa122b0",
+          "fd74693b61699bbca7d57342aba4fdd28f44fdac2bcdfbccec9ef011e9e0a8c6"
+        ]
+      },
+      "yard-workshop-19": {
+        "croppedUnchangedControl": false,
+        "floorCamera": {
+          "name": "yard-workshop-19",
+          "eye": [
+            -93,
+            1.71,
+            -33.64
+          ],
+          "target": [
+            -85.05,
+            2.16,
+            -35.99
+          ],
+          "ground": 0.07000000029802322
+        },
+        "fractionChanged": 0.155607,
+        "drawDelta": 6,
+        "triangleDelta": 7344,
+        "sha256": [
+          "2c6bed123da5600512fee11240992876e9f6c8a0bcfc1b3c387683a25d19d348",
+          "7d125722ca1469ab9fc425ccbb0bf8996bd6439eaef6c9493a43d2e0eec6be6f"
+        ]
+      }
+    }
+  },
+  "yardFronts": {
+    "frontages": [
+      {
+        "lot": 2,
+        "kind": "loading-gallery",
+        "checkedOriginalFloor": [
+          {
+            "support": [
+              -69.297,
+              0.012000000104308128,
+              20.96
+            ],
+            "wall": "LOT_02_shop"
+          },
+          {
+            "support": [
+              -67.1235,
+              0.012000000104308128,
+              20.96
+            ],
+            "wall": "LOT_02_shop"
+          },
+          {
+            "support": [
+              -64.95,
+              0.012000000104308128,
+              20.96
+            ],
+            "wall": "LOT_02_shop"
+          },
+          {
+            "support": [
+              -62.776500000000006,
+              0.012000000104308128,
+              20.96
+            ],
+            "wall": "LOT_02_shop"
+          },
+          {
+            "support": [
+              -60.603,
+              0.012000000104308128,
+              20.96
+            ],
+            "wall": "LOT_02_shop"
+          }
+        ],
+        "bounds": [
+          [
+            -69.87999725341797,
+            0.07400000840425491,
+            19.570499420166016
+          ],
+          [
+            -60.02000045776367,
+            3.329287052154541,
+            20.854999542236328
+          ]
+        ]
+      },
+      {
+        "lot": 17,
+        "kind": "dry-store",
+        "checkedOriginalFloor": [
+          {
+            "support": [
+              -55.949999999999996,
+              0.012000000104308128,
+              -49.5856
+            ],
+            "wall": "LOT_17_house"
+          },
+          {
+            "support": [
+              -55.949999999999996,
+              0.01200000010430824,
+              -51.342800000000004
+            ],
+            "wall": "LOT_17_house"
+          },
+          {
+            "support": [
+              -55.949999999999996,
+              0.012000000104308128,
+              -53.1
+            ],
+            "wall": "LOT_17_house"
+          },
+          {
+            "support": [
+              -55.949999999999996,
+              0.012000000104308128,
+              -54.8572
+            ],
+            "wall": "LOT_17_house"
+          },
+          {
+            "support": [
+              -55.949999999999996,
+              0.012000000104308128,
+              -56.6144
+            ],
+            "wall": "LOT_17_house"
+          }
+        ],
+        "bounds": [
+          [
+            -56.429500579833984,
+            0.10500000417232513,
+            -57.125
+          ],
+          [
+            -56.05500030517578,
+            3.299999952316284,
+            -49.07500076293945
+          ]
+        ]
+      },
+      {
+        "lot": 19,
+        "kind": "workshop-return",
+        "checkedOriginalFloor": [
+          {
+            "support": [
+              -89.5432,
+              0.07000000029802322,
+              -35.94
+            ],
+            "wall": "LOT_19_house"
+          },
+          {
+            "support": [
+              -87.83659999999999,
+              0.07000000029802333,
+              -35.94
+            ],
+            "wall": "LOT_19_house"
+          },
+          {
+            "support": [
+              -86.13,
+              0.07000000029802333,
+              -35.94
+            ],
+            "wall": "LOT_19_house"
+          },
+          {
+            "support": [
+              -84.4234,
+              0.07000000029802322,
+              -35.94
+            ],
+            "wall": "LOT_19_house"
+          },
+          {
+            "support": [
+              -82.71679999999999,
+              0.07000000029802333,
+              -35.94
+            ],
+            "wall": "LOT_19_house"
+          }
+        ],
+        "bounds": [
+          [
+            -90.04499816894531,
+            0.10500000417232513,
+            -36.429500579833984
+          ],
+          [
+            -82.21499633789062,
+            3.299999952316284,
+            -36.04499816894531
+          ]
+        ]
+      }
+    ],
+    "visualOnly": true,
+    "collidersChanged": false,
+    "draws": 3,
+    "triangles": 3672
+  },
+  "recoveryGitBase": "a009730760168d8cc5fa74b11b6d677d4dbddc64",
+  "priorLocalPreview": "w35"
+}
