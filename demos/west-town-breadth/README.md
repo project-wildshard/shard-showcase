@@ -405,3 +405,13 @@ service routes, 195 original support samples. Only color, roughness
 and shading normals change. There is no authored floor-height or collision
 change. The lot 31 east camera sees none of the treated floor, a deliberate
 control. The proof includes that control and four active matched pairs.
+
+## Weak-lane sightline pass
+
+Append `&weak-lanes` to `?batch=west-perimeter-setts&east-outside`.
+The capture key `weak-lanes` attempts 27 ungraded faces and corners
+from the nine least sampled houses. Uses original support rings and
+direct low/mid/high geometry hits. Six matched captures were supported,
+four graded as genuine site views. The nearly vertical 31 north and
+the very oblique 40 north remain ungraded. An original floor hit at
+a camera position does not establish a navigable route to that seat.

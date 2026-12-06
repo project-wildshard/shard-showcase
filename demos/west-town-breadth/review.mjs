@@ -1,3 +1,4 @@
+import {scoutWeakLaneViews} from './weak-lanes-audit.mjs';
 import {relayServiceSetts} from './service-setts.mjs';
 import {refitPerimeterHouses} from './perimeter-houses.mjs';
 import {fitMoversPorches} from './movers-porches.mjs';
@@ -184,6 +185,9 @@ window.narrowSightlines=()=>narrow;
 const exteriorSkyline=townLots&&opt.has('outer-skyline')?exteriorSkylineAudit({base,lots:townLots,floorY}):[];
 for(const v of exteriorSkyline)if(v.pose)allAudit[v.key]=v.pose;
 window.exteriorSkyline=()=>exteriorSkyline;
+const weakLaneViews=townLots&&opt.has('weak-lanes')?scoutWeakLaneViews({base,lots:townLots,floorY}):[];
+for(const q of weakLaneViews)if(q.pose)allAudit[q.key]=q.pose;
+window.weakLaneViews=()=>weakLaneViews;
 window.streetSightlines=()=>wide?.summary??[];
 const choices=[...(sweptFaces?.choices??[]),...(sweptCorners?.choices??[])];
 const front={1:'south',2:'north',3:'south',4:'north',5:'north',6:'south-east',7:'west',8:'south-west',9:'north-west'};

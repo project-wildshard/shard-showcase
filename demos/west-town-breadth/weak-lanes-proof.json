@@ -1,0 +1,851 @@
+{
+  "parentArt": "f6f92f4ef0693ac3120bcb66f230cbdb423612de",
+  "scope": "27 missing faces and corners across nine least-sampled lots; no observed floor is a native access or collision claim. Two reviewed candidate pairs are too confined for a grade.",
+  "targets": [
+    {
+      "id": 10,
+      "facet": "east",
+      "key": "weak-lanes-10-east",
+      "pose": null,
+      "counts": {
+        "insideCollision": 143,
+        "noFloor": 1,
+        "poorAngle": 5,
+        "occluded": 16,
+        "supported": 0
+      }
+    },
+    {
+      "id": 10,
+      "facet": "west",
+      "key": "weak-lanes-10-west",
+      "pose": null,
+      "counts": {
+        "insideCollision": 165,
+        "noFloor": 0,
+        "poorAngle": 0,
+        "occluded": 0,
+        "supported": 0
+      }
+    },
+    {
+      "id": 10,
+      "facet": "south-west",
+      "key": "weak-lanes-10-south-west",
+      "pose": null,
+      "counts": {
+        "insideCollision": 141,
+        "noFloor": 1,
+        "poorAngle": 6,
+        "occluded": 17,
+        "supported": 0
+      }
+    },
+    {
+      "id": 11,
+      "facet": "south",
+      "key": "weak-lanes-11-south",
+      "pose": {
+        "eye": [
+          -101.2,
+          1.7120000001043079,
+          -45.48
+        ],
+        "aim": [
+          -112,
+          3.51,
+          -47.9
+        ],
+        "f": 63,
+        "nearFloor": [
+          [
+            -101.2,
+            0.012000000104308017,
+            -45.48
+          ],
+          [
+            -100.97,
+            0.012000000104308128,
+            -45.48
+          ],
+          [
+            -101.43,
+            0.012000000104308128,
+            -45.48
+          ],
+          [
+            -101.2,
+            0.012000000104308128,
+            -45.709999999999994
+          ]
+        ],
+        "radial": 11.067809177971943,
+        "samples": [
+          {
+            "face": "south",
+            "low": [
+              -0.35,
+              -0.175,
+              0,
+              0.175,
+              0.35
+            ],
+            "mid": [
+              -0.35,
+              -0.175,
+              0,
+              0.175,
+              0.35
+            ],
+            "top": [
+              -0.35,
+              -0.175,
+              0,
+              0.175,
+              0.35
+            ],
+            "incidence": 0.21865212537423243,
+            "across": 0.7
+          }
+        ]
+      },
+      "counts": {
+        "insideCollision": 77,
+        "noFloor": 0,
+        "poorAngle": 31,
+        "occluded": 31,
+        "supported": 26
+      },
+      "pairedReceipts": {
+        "desktop": {
+          "key": "weak-lanes-11-south",
+          "draws": 1479,
+          "triangles": 643180,
+          "sha256": "b3dc1ab8e9941684ebcb611a7b4a00cb4afb6c48f96961ace69d53fc87228787"
+        },
+        "portrait": {
+          "key": "weak-lanes-11-south",
+          "draws": 752,
+          "triangles": 342407,
+          "sha256": "070619141918e0c5a67904466ba234b5d6264f8b5ce89c18a3c29247b889a4a5"
+        }
+      },
+      "disposition": "visible and graded at this named side"
+    },
+    {
+      "id": 11,
+      "facet": "south-west",
+      "key": "weak-lanes-11-south-west",
+      "pose": null,
+      "counts": {
+        "insideCollision": 118,
+        "noFloor": 0,
+        "poorAngle": 16,
+        "occluded": 31,
+        "supported": 0
+      }
+    },
+    {
+      "id": 11,
+      "facet": "west",
+      "key": "weak-lanes-11-west",
+      "pose": null,
+      "counts": {
+        "insideCollision": 156,
+        "noFloor": 0,
+        "poorAngle": 2,
+        "occluded": 7,
+        "supported": 0
+      }
+    },
+    {
+      "id": 17,
+      "facet": "west",
+      "key": "weak-lanes-17-west",
+      "pose": null,
+      "counts": {
+        "insideCollision": 164,
+        "noFloor": 0,
+        "poorAngle": 0,
+        "occluded": 1,
+        "supported": 0
+      }
+    },
+    {
+      "id": 17,
+      "facet": "north-east",
+      "key": "weak-lanes-17-north-east",
+      "pose": null,
+      "counts": {
+        "insideCollision": 139,
+        "noFloor": 0,
+        "poorAngle": 26,
+        "occluded": 0,
+        "supported": 0
+      }
+    },
+    {
+      "id": 20,
+      "facet": "south-west",
+      "key": "weak-lanes-20-south-west",
+      "pose": null,
+      "counts": {
+        "insideCollision": 72,
+        "noFloor": 0,
+        "poorAngle": 85,
+        "occluded": 8,
+        "supported": 0
+      }
+    },
+    {
+      "id": 20,
+      "facet": "south-east",
+      "key": "weak-lanes-20-south-east",
+      "pose": null,
+      "counts": {
+        "insideCollision": 82,
+        "noFloor": 0,
+        "poorAngle": 75,
+        "occluded": 8,
+        "supported": 0
+      }
+    },
+    {
+      "id": 20,
+      "facet": "east",
+      "key": "weak-lanes-20-east",
+      "pose": null,
+      "counts": {
+        "insideCollision": 133,
+        "noFloor": 0,
+        "poorAngle": 5,
+        "occluded": 27,
+        "supported": 0
+      }
+    },
+    {
+      "id": 21,
+      "facet": "south",
+      "key": "weak-lanes-21-south",
+      "pose": {
+        "eye": [
+          -68.4,
+          1.712000000104308,
+          -29.599999999999998
+        ],
+        "aim": [
+          -60,
+          3.51,
+          -36.4
+        ],
+        "f": 63,
+        "nearFloor": [
+          [
+            -68.4,
+            0.012000000104308128,
+            -29.599999999999998
+          ],
+          [
+            -68.17,
+            0.012000000104308017,
+            -29.599999999999998
+          ],
+          [
+            -68.63000000000001,
+            0.012000000104308017,
+            -29.599999999999998
+          ],
+          [
+            -68.4,
+            0.012000000104308128,
+            -29.369999999999997
+          ],
+          [
+            -68.4,
+            0.012000000104308128,
+            -29.83
+          ]
+        ],
+        "radial": 10.80740486888504,
+        "samples": [
+          {
+            "face": "south",
+            "low": [
+              -0.35,
+              -0.175,
+              0,
+              0.175,
+              0.35
+            ],
+            "mid": [
+              -0.35,
+              -0.175,
+              0,
+              0.175,
+              0.35
+            ],
+            "top": [
+              -0.35,
+              -0.175,
+              0,
+              0.175,
+              0.35
+            ],
+            "incidence": 0.6291982286679644,
+            "across": 0.7
+          }
+        ]
+      },
+      "counts": {
+        "insideCollision": 50,
+        "noFloor": 0,
+        "poorAngle": 36,
+        "occluded": 10,
+        "supported": 69
+      },
+      "pairedReceipts": {
+        "desktop": {
+          "key": "weak-lanes-21-south",
+          "draws": 1180,
+          "triangles": 781495,
+          "sha256": "bad0b4c09a2caa11ffc992d0b1645493ca533f34bc10a709949356fbf0838c7f"
+        },
+        "portrait": {
+          "key": "weak-lanes-21-south",
+          "draws": 618,
+          "triangles": 499891,
+          "sha256": "d578a181c54af847d18c8e61af50de1b0b923bd41b8e93be7898362808f8bb45"
+        }
+      },
+      "disposition": "visible and graded at this named side"
+    },
+    {
+      "id": 21,
+      "facet": "south-east",
+      "key": "weak-lanes-21-south-east",
+      "pose": null,
+      "counts": {
+        "insideCollision": 109,
+        "noFloor": 0,
+        "poorAngle": 38,
+        "occluded": 18,
+        "supported": 0
+      }
+    },
+    {
+      "id": 21,
+      "facet": "east",
+      "key": "weak-lanes-21-east",
+      "pose": null,
+      "counts": {
+        "insideCollision": 112,
+        "noFloor": 0,
+        "poorAngle": 22,
+        "occluded": 31,
+        "supported": 0
+      }
+    },
+    {
+      "id": 27,
+      "facet": "east",
+      "key": "weak-lanes-27-east",
+      "pose": null,
+      "counts": {
+        "insideCollision": 131,
+        "noFloor": 0,
+        "poorAngle": 5,
+        "occluded": 29,
+        "supported": 0
+      }
+    },
+    {
+      "id": 27,
+      "facet": "south",
+      "key": "weak-lanes-27-south",
+      "pose": {
+        "eye": [
+          -108.7,
+          1.7719999969005584,
+          35.7
+        ],
+        "aim": [
+          -119.5,
+          3.15,
+          31.6
+        ],
+        "f": 63,
+        "nearFloor": [
+          [
+            -108.7,
+            0.07199999690055847,
+            35.7
+          ],
+          [
+            -108.47,
+            0.07199999690055847,
+            35.7
+          ],
+          [
+            -108.93,
+            0.07199999690055847,
+            35.7
+          ],
+          [
+            -108.7,
+            0.07199999690055847,
+            35.93
+          ],
+          [
+            -108.7,
+            0.07199999690055847,
+            35.470000000000006
+          ]
+        ],
+        "radial": 11.552056094046632,
+        "samples": [
+          {
+            "face": "south",
+            "low": [
+              -0.35,
+              -0.175,
+              0,
+              0.175,
+              0.35
+            ],
+            "mid": [
+              -0.35,
+              -0.175,
+              0,
+              0.175,
+              0.35
+            ],
+            "top": [
+              -0.35,
+              -0.175,
+              0,
+              0.175,
+              0.35
+            ],
+            "incidence": 0.354915174114584,
+            "across": 0.7
+          }
+        ]
+      },
+      "counts": {
+        "insideCollision": 99,
+        "noFloor": 0,
+        "poorAngle": 21,
+        "occluded": 0,
+        "supported": 45
+      },
+      "pairedReceipts": {
+        "desktop": {
+          "key": "weak-lanes-27-south",
+          "draws": 1363,
+          "triangles": 534104,
+          "sha256": "3ac933e0631f743d0ceda8788f71c2c61032c2f8bacff1b4723a8fe6c3666989"
+        },
+        "portrait": {
+          "key": "weak-lanes-27-south",
+          "draws": 294,
+          "triangles": 363338,
+          "sha256": "897cf3a90a20179103938c48e1ce834c9a507277fb8bca8d40e1696d8e4b4076"
+        }
+      },
+      "disposition": "visible and graded at this named side"
+    },
+    {
+      "id": 27,
+      "facet": "south-east",
+      "key": "weak-lanes-27-south-east",
+      "pose": null,
+      "counts": {
+        "insideCollision": 115,
+        "noFloor": 0,
+        "poorAngle": 38,
+        "occluded": 12,
+        "supported": 0
+      }
+    },
+    {
+      "id": 29,
+      "facet": "east",
+      "key": "weak-lanes-29-east",
+      "pose": null,
+      "counts": {
+        "insideCollision": 121,
+        "noFloor": 1,
+        "poorAngle": 9,
+        "occluded": 34,
+        "supported": 0
+      }
+    },
+    {
+      "id": 29,
+      "facet": "north-east",
+      "key": "weak-lanes-29-north-east",
+      "pose": null,
+      "counts": {
+        "insideCollision": 121,
+        "noFloor": 0,
+        "poorAngle": 32,
+        "occluded": 12,
+        "supported": 0
+      }
+    },
+    {
+      "id": 29,
+      "facet": "north-west",
+      "key": "weak-lanes-29-north-west",
+      "pose": null,
+      "counts": {
+        "insideCollision": 149,
+        "noFloor": 0,
+        "poorAngle": 9,
+        "occluded": 7,
+        "supported": 0
+      }
+    },
+    {
+      "id": 31,
+      "facet": "north",
+      "key": "weak-lanes-31-north",
+      "pose": {
+        "eye": [
+          -119.5,
+          1.712000000104308,
+          46.78
+        ],
+        "aim": [
+          -119.5,
+          3.51,
+          47.9
+        ],
+        "f": 76,
+        "nearFloor": [
+          [
+            -119.5,
+            0.012000000104308128,
+            46.78
+          ],
+          [
+            -119.27,
+            0.012000000104308128,
+            46.78
+          ],
+          [
+            -119.73,
+            0.012000000104308128,
+            46.78
+          ],
+          [
+            -119.5,
+            0.012000000104308128,
+            47.01
+          ],
+          [
+            -119.5,
+            0.012000000104308128,
+            46.550000000000004
+          ]
+        ],
+        "radial": 1.1199999999999974,
+        "samples": [
+          {
+            "face": "north",
+            "low": [
+              -0.35,
+              -0.175,
+              0,
+              0.175,
+              0.35
+            ],
+            "mid": [
+              -0.35,
+              -0.175,
+              0,
+              0.175,
+              0.35
+            ],
+            "top": [
+              -0.35,
+              -0.175,
+              0,
+              0.175,
+              0.35
+            ],
+            "incidence": 1,
+            "across": 0.7
+          }
+        ]
+      },
+      "counts": {
+        "insideCollision": 142,
+        "noFloor": 0,
+        "poorAngle": 4,
+        "occluded": 11,
+        "supported": 8
+      },
+      "pairedReceipts": {
+        "desktop": {
+          "key": "weak-lanes-31-north",
+          "draws": 252,
+          "triangles": 373833,
+          "sha256": "7ce217d11a6048ab89b525cb414040409a20157ed76647ef1749e12b2c831dac"
+        },
+        "portrait": {
+          "key": "weak-lanes-31-north",
+          "draws": 226,
+          "triangles": 366389,
+          "sha256": "a2ff3c542917c1f1a58f6ac77d30f7f9be5501099e8f67d5b0da52d63fa444e3"
+        }
+      },
+      "disposition": "close or oblique; evidence only and no grade"
+    },
+    {
+      "id": 31,
+      "facet": "east",
+      "key": "weak-lanes-31-east",
+      "pose": null,
+      "counts": {
+        "insideCollision": 154,
+        "noFloor": 0,
+        "poorAngle": 1,
+        "occluded": 10,
+        "supported": 0
+      }
+    },
+    {
+      "id": 31,
+      "facet": "north-east",
+      "key": "weak-lanes-31-north-east",
+      "pose": null,
+      "counts": {
+        "insideCollision": 107,
+        "noFloor": 2,
+        "poorAngle": 33,
+        "occluded": 23,
+        "supported": 0
+      }
+    },
+    {
+      "id": 31,
+      "facet": "north-west",
+      "key": "weak-lanes-31-north-west",
+      "pose": null,
+      "counts": {
+        "insideCollision": 146,
+        "noFloor": 0,
+        "poorAngle": 1,
+        "occluded": 18,
+        "supported": 0
+      }
+    },
+    {
+      "id": 40,
+      "facet": "east",
+      "key": "weak-lanes-40-east",
+      "pose": {
+        "eye": [
+          -60.300000000000004,
+          1.7120000001043083,
+          45.35
+        ],
+        "aim": [
+          -64.4,
+          2.52,
+          53.75
+        ],
+        "f": 63,
+        "nearFloor": [
+          [
+            -60.300000000000004,
+            0.01200000010430824,
+            45.35
+          ],
+          [
+            -60.07000000000001,
+            0.012000000104308128,
+            45.35
+          ],
+          [
+            -60.53,
+            0.012000000104308128,
+            45.35
+          ],
+          [
+            -60.300000000000004,
+            0.012000000104308017,
+            45.58
+          ]
+        ],
+        "radial": 9.347192091746054,
+        "samples": [
+          {
+            "face": "east",
+            "low": [
+              -0.35,
+              -0.175,
+              0,
+              0.175,
+              0.35
+            ],
+            "mid": [
+              -0.35,
+              -0.175,
+              0,
+              0.175,
+              0.35
+            ],
+            "top": [
+              -0.35,
+              -0.175,
+              0,
+              0.175,
+              0.35
+            ],
+            "incidence": 0.4386344005512057,
+            "across": 0.7
+          }
+        ]
+      },
+      "counts": {
+        "insideCollision": 115,
+        "noFloor": 2,
+        "poorAngle": 7,
+        "occluded": 5,
+        "supported": 36
+      },
+      "pairedReceipts": {
+        "desktop": {
+          "key": "weak-lanes-40-east",
+          "draws": 491,
+          "triangles": 479889,
+          "sha256": "68b75eba2cc7f6b5233f0a1b6d44b40bd12d311c6a949e3ddd10247f4beac1c0"
+        },
+        "portrait": {
+          "key": "weak-lanes-40-east",
+          "draws": 341,
+          "triangles": 429477,
+          "sha256": "2a985c0376ec370835eda8bff555db54f9674afc03abd2bfa20d02de7211d587"
+        }
+      },
+      "disposition": "visible and graded at this named side"
+    },
+    {
+      "id": 40,
+      "facet": "north",
+      "key": "weak-lanes-40-north",
+      "pose": {
+        "eye": [
+          -56.1,
+          1.712000000104308,
+          45.699999999999996
+        ],
+        "aim": [
+          -70,
+          2.52,
+          48.9
+        ],
+        "f": 63,
+        "nearFloor": [
+          [
+            -56.1,
+            0.012000000104308128,
+            45.699999999999996
+          ],
+          [
+            -55.870000000000005,
+            0.012000000104308128,
+            45.699999999999996
+          ],
+          [
+            -56.33,
+            0.012000000104308128,
+            45.699999999999996
+          ],
+          [
+            -56.1,
+            0.012000000104308128,
+            45.92999999999999
+          ],
+          [
+            -56.1,
+            0.01200000010430824,
+            45.47
+          ]
+        ],
+        "radial": 14.263590010933433,
+        "samples": [
+          {
+            "face": "north",
+            "low": [
+              -0.35,
+              -0.175,
+              0,
+              0.175,
+              0.35
+            ],
+            "mid": [
+              -0.35,
+              -0.175,
+              0,
+              0.175,
+              0.35
+            ],
+            "top": [
+              -0.35,
+              -0.175,
+              0,
+              0.175,
+              0.35
+            ],
+            "incidence": 0.2243474467190318,
+            "across": 0.7
+          }
+        ]
+      },
+      "counts": {
+        "insideCollision": 103,
+        "noFloor": 0,
+        "poorAngle": 29,
+        "occluded": 19,
+        "supported": 14
+      },
+      "pairedReceipts": {
+        "desktop": {
+          "key": "weak-lanes-40-north",
+          "draws": 536,
+          "triangles": 501200,
+          "sha256": "c406556dbbbb84f52f7e146750dc925c53200733753b755750c3680466648738"
+        },
+        "portrait": {
+          "key": "weak-lanes-40-north",
+          "draws": 372,
+          "triangles": 436014,
+          "sha256": "c4b71a29172cf97b8cc1108d20566f6a6c0d272c50ff2773391e09912783748d"
+        }
+      },
+      "disposition": "close or oblique; evidence only and no grade"
+    },
+    {
+      "id": 40,
+      "facet": "north-west",
+      "key": "weak-lanes-40-north-west",
+      "pose": null,
+      "counts": {
+        "insideCollision": 117,
+        "noFloor": 0,
+        "poorAngle": 26,
+        "occluded": 22,
+        "supported": 0
+      }
+    }
+  ],
+  "firstFaceGrades": {
+    "weak-lanes-11-south": 3.7,
+    "weak-lanes-21-south": 3.8,
+    "weak-lanes-27-south": 3.7,
+    "weak-lanes-40-east": 3.5
+  }
+}
