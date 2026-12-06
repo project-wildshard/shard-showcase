@@ -1,0 +1,761 @@
+{
+ "sourceBefore": "863d56ea3be06601cd33c8050a6ca55796be9e28",
+ "precinct": "Civic square east portal",
+ "captured": {
+  "desktop": {
+   "before": {
+    "civic-twin-wide": {
+     "eye": [
+      -48,
+      1.7900000035762786,
+      5.4
+     ],
+     "aim": [
+      -13,
+      3.1,
+      1.2
+     ],
+     "ground": 0.09000000357627869,
+     "draws": 231,
+     "triangles": 699419
+    },
+    "civic-north-tower": {
+     "eye": [
+      -25,
+      1.7900000035762786,
+      -3.03
+     ],
+     "aim": [
+      -13.31,
+      3.75,
+      -11.6
+     ],
+     "ground": 0.09000000357627869,
+     "draws": 379,
+     "triangles": 486668
+    },
+    "civic-south-tower": {
+     "eye": [
+      -25,
+      1.7900000035762786,
+      3.63
+     ],
+     "aim": [
+      -13.1,
+      3.72,
+      11.55
+     ],
+     "ground": 0.09000000357627869,
+     "draws": 171,
+     "triangles": 493446
+    },
+    "civic-gate-return": {
+     "eye": [
+      -4,
+      1.7,
+      0.25
+     ],
+     "aim": [
+      -23,
+      3.61,
+      0.44
+     ],
+     "ground": 0,
+     "draws": 1859,
+     "triangles": 1621861
+    },
+    "town-civic-east": {
+     "eye": [
+      -57.5,
+      1.7560000017285347,
+      -0.1
+     ],
+     "aim": [
+      -31,
+      2.47,
+      0.1
+     ],
+     "ground": 0.0560000017285347,
+     "draws": 250,
+     "triangles": 713445
+    },
+    "gatehouse-n-roof-plaza": {
+     "eye": [
+      -12.55,
+      13.000000190734863,
+      -12.35
+     ],
+     "aim": [
+      -33.3,
+      3.3,
+      -0.8
+     ],
+     "ground": 11.300000190734863,
+     "draws": 720,
+     "triangles": 1170586
+    },
+    "gatehouse-s-roof-plaza": {
+     "eye": [
+      -12.5,
+      13.000000190734863,
+      12.4
+     ],
+     "aim": [
+      -33.3,
+      3.1,
+      0.18
+     ],
+     "ground": 11.300000190734863,
+     "draws": 2233,
+     "triangles": 2014519
+    },
+    "gatehouse-n-roof-edge": {
+     "eye": [
+      -12.43,
+      13.000000190734863,
+      -12.65
+     ],
+     "aim": [
+      -10,
+      11.3,
+      -7.9
+     ],
+     "ground": 11.300000190734863,
+     "draws": 375,
+     "triangles": 569976
+    },
+    "gatehouse-s-roof-edge": {
+     "eye": [
+      -12.57,
+      13.000000190734863,
+      12.65
+     ],
+     "aim": [
+      -10,
+      11.3,
+      7.94
+     ],
+     "ground": 11.300000190734863,
+     "draws": 748,
+     "triangles": 851064
+    }
+   },
+   "after": {
+    "civic-twin-wide": {
+     "eye": [
+      -48,
+      1.7900000035762786,
+      5.4
+     ],
+     "aim": [
+      -13,
+      3.1,
+      1.2
+     ],
+     "ground": 0.09000000357627869,
+     "draws": 219,
+     "triangles": 832027
+    },
+    "civic-north-tower": {
+     "eye": [
+      -25,
+      1.7900000035762786,
+      -3.03
+     ],
+     "aim": [
+      -13.31,
+      3.75,
+      -11.6
+     ],
+     "ground": 0.09000000357627869,
+     "draws": 372,
+     "triangles": 620236
+    },
+    "civic-south-tower": {
+     "eye": [
+      -25,
+      1.7900000035762786,
+      3.63
+     ],
+     "aim": [
+      -13.1,
+      3.72,
+      11.55
+     ],
+     "ground": 0.09000000357627869,
+     "draws": 164,
+     "triangles": 627014
+    },
+    "civic-gate-return": {
+     "eye": [
+      -4,
+      1.7,
+      0.25
+     ],
+     "aim": [
+      -23,
+      3.61,
+      0.44
+     ],
+     "ground": 0,
+     "draws": 1847,
+     "triangles": 1754469
+    },
+    "town-civic-east": {
+     "eye": [
+      -57.5,
+      1.7560000017285347,
+      -0.1
+     ],
+     "aim": [
+      -31,
+      2.47,
+      0.1
+     ],
+     "ground": 0.0560000017285347,
+     "draws": 238,
+     "triangles": 846053
+    },
+    "gatehouse-n-roof-plaza": {
+     "eye": [
+      -12.55,
+      13.000000190734863,
+      -12.35
+     ],
+     "aim": [
+      -33.3,
+      3.3,
+      -0.8
+     ],
+     "ground": 11.300000190734863,
+     "draws": 708,
+     "triangles": 1303194
+    },
+    "gatehouse-s-roof-plaza": {
+     "eye": [
+      -12.5,
+      13.000000190734863,
+      12.4
+     ],
+     "aim": [
+      -33.3,
+      3.1,
+      0.18
+     ],
+     "ground": 11.300000190734863,
+     "draws": 2221,
+     "triangles": 2147127
+    },
+    "gatehouse-n-roof-edge": {
+     "eye": [
+      -12.43,
+      13.000000190734863,
+      -12.65
+     ],
+     "aim": [
+      -10,
+      11.3,
+      -7.9
+     ],
+     "ground": 11.300000190734863,
+     "draws": 363,
+     "triangles": 702584
+    },
+    "gatehouse-s-roof-edge": {
+     "eye": [
+      -12.57,
+      13.000000190734863,
+      12.65
+     ],
+     "aim": [
+      -10,
+      11.3,
+      7.94
+     ],
+     "ground": 11.300000190734863,
+     "draws": 736,
+     "triangles": 983672
+    }
+   }
+  },
+  "portrait": {
+   "before": {
+    "civic-twin-wide": {
+     "eye": [
+      -48,
+      1.7900000035762786,
+      5.4
+     ],
+     "aim": [
+      -13,
+      3.1,
+      1.2
+     ],
+     "ground": 0.09000000357627869,
+     "draws": 192,
+     "triangles": 561858
+    },
+    "civic-north-tower": {
+     "eye": [
+      -25,
+      1.7900000035762786,
+      -3.03
+     ],
+     "aim": [
+      -13.31,
+      3.75,
+      -11.6
+     ],
+     "ground": 0.09000000357627869,
+     "draws": 156,
+     "triangles": 394183
+    },
+    "civic-south-tower": {
+     "eye": [
+      -25,
+      1.7900000035762786,
+      3.63
+     ],
+     "aim": [
+      -13.1,
+      3.72,
+      11.55
+     ],
+     "ground": 0.09000000357627869,
+     "draws": 147,
+     "triangles": 436958
+    },
+    "civic-gate-return": {
+     "eye": [
+      -4,
+      1.7,
+      0.25
+     ],
+     "aim": [
+      -23,
+      3.61,
+      0.44
+     ],
+     "ground": 0,
+     "draws": 423,
+     "triangles": 920759
+    },
+    "town-civic-east": {
+     "eye": [
+      -57.5,
+      1.7560000017285347,
+      -0.1
+     ],
+     "aim": [
+      -31,
+      2.47,
+      0.1
+     ],
+     "ground": 0.0560000017285347,
+     "draws": 193,
+     "triangles": 569972
+    },
+    "gatehouse-n-roof-plaza": {
+     "eye": [
+      -12.55,
+      13.000000190734863,
+      -12.35
+     ],
+     "aim": [
+      -33.3,
+      3.3,
+      -0.8
+     ],
+     "ground": 11.300000190734863,
+     "draws": 412,
+     "triangles": 951604
+    },
+    "gatehouse-s-roof-plaza": {
+     "eye": [
+      -12.5,
+      13.000000190734863,
+      12.4
+     ],
+     "aim": [
+      -33.3,
+      3.1,
+      0.18
+     ],
+     "ground": 11.300000190734863,
+     "draws": 1402,
+     "triangles": 982134
+    },
+    "gatehouse-n-roof-edge": {
+     "eye": [
+      -12.43,
+      13.000000190734863,
+      -12.65
+     ],
+     "aim": [
+      -10,
+      11.3,
+      -7.9
+     ],
+     "ground": 11.300000190734863,
+     "draws": 209,
+     "triangles": 458112
+    },
+    "gatehouse-s-roof-edge": {
+     "eye": [
+      -12.57,
+      13.000000190734863,
+      12.65
+     ],
+     "aim": [
+      -10,
+      11.3,
+      7.94
+     ],
+     "ground": 11.300000190734863,
+     "draws": 133,
+     "triangles": 466680
+    }
+   },
+   "after": {
+    "civic-twin-wide": {
+     "eye": [
+      -48,
+      1.7900000035762786,
+      5.4
+     ],
+     "aim": [
+      -13,
+      3.1,
+      1.2
+     ],
+     "ground": 0.09000000357627869,
+     "draws": 180,
+     "triangles": 694466
+    },
+    "civic-north-tower": {
+     "eye": [
+      -25,
+      1.7900000035762786,
+      -3.03
+     ],
+     "aim": [
+      -13.31,
+      3.75,
+      -11.6
+     ],
+     "ground": 0.09000000357627869,
+     "draws": 149,
+     "triangles": 527751
+    },
+    "civic-south-tower": {
+     "eye": [
+      -25,
+      1.7900000035762786,
+      3.63
+     ],
+     "aim": [
+      -13.1,
+      3.72,
+      11.55
+     ],
+     "ground": 0.09000000357627869,
+     "draws": 140,
+     "triangles": 570526
+    },
+    "civic-gate-return": {
+     "eye": [
+      -4,
+      1.7,
+      0.25
+     ],
+     "aim": [
+      -23,
+      3.61,
+      0.44
+     ],
+     "ground": 0,
+     "draws": 421,
+     "triangles": 1055287
+    },
+    "town-civic-east": {
+     "eye": [
+      -57.5,
+      1.7560000017285347,
+      -0.1
+     ],
+     "aim": [
+      -31,
+      2.47,
+      0.1
+     ],
+     "ground": 0.0560000017285347,
+     "draws": 181,
+     "triangles": 702580
+    },
+    "gatehouse-n-roof-plaza": {
+     "eye": [
+      -12.55,
+      13.000000190734863,
+      -12.35
+     ],
+     "aim": [
+      -33.3,
+      3.3,
+      -0.8
+     ],
+     "ground": 11.300000190734863,
+     "draws": 405,
+     "triangles": 1085172
+    },
+    "gatehouse-s-roof-plaza": {
+     "eye": [
+      -12.5,
+      13.000000190734863,
+      12.4
+     ],
+     "aim": [
+      -33.3,
+      3.1,
+      0.18
+     ],
+     "ground": 11.300000190734863,
+     "draws": 1395,
+     "triangles": 1115702
+    },
+    "gatehouse-n-roof-edge": {
+     "eye": [
+      -12.43,
+      13.000000190734863,
+      -12.65
+     ],
+     "aim": [
+      -10,
+      11.3,
+      -7.9
+     ],
+     "ground": 11.300000190734863,
+     "draws": 197,
+     "triangles": 590720
+    },
+    "gatehouse-s-roof-edge": {
+     "eye": [
+      -12.57,
+      13.000000190734863,
+      12.65
+     ],
+     "aim": [
+      -10,
+      11.3,
+      7.94
+     ],
+     "ground": 11.300000190734863,
+     "draws": 121,
+     "triangles": 599288
+    }
+   }
+  }
+ },
+ "checks": {
+  "built": [
+   {
+    "id": 8,
+    "masked": 5,
+    "faces": [
+     {
+      "face": "north",
+      "primary": false,
+      "openingCount": 3,
+      "blocks": 256
+     },
+     {
+      "face": "south",
+      "primary": true,
+      "openingCount": 7,
+      "blocks": 167
+     },
+     {
+      "face": "east",
+      "primary": false,
+      "openingCount": 4,
+      "blocks": 422
+     },
+     {
+      "face": "west",
+      "primary": true,
+      "openingCount": 6,
+      "blocks": 381
+     }
+    ]
+   },
+   {
+    "id": 9,
+    "masked": 5,
+    "faces": [
+     {
+      "face": "north",
+      "primary": true,
+      "openingCount": 7,
+      "blocks": 174
+     },
+     {
+      "face": "south",
+      "primary": false,
+      "openingCount": 3,
+      "blocks": 258
+     },
+     {
+      "face": "east",
+      "primary": false,
+      "openingCount": 4,
+      "blocks": 427
+     },
+     {
+      "face": "west",
+      "primary": true,
+      "openingCount": 5,
+      "blocks": 385
+     }
+    ]
+   }
+  ],
+  "paving": {
+   "bounds": [
+    [
+     -18.2,
+     -8.6,
+     -8.13,
+     -7.19
+    ],
+    [
+     -18.2,
+     -8.6,
+     7.19,
+     8.13
+    ]
+   ],
+   "samples": [
+    [
+     -17.985546562287283,
+     0.0989999994635582,
+     -7.9733333333333345
+    ],
+    [
+     -17.77338262960984,
+     0.09000000357627869,
+     -7.66
+    ],
+    [
+     -17.99475832304277,
+     0.0989999994635582,
+     -7.346666666666668
+    ],
+    [
+     -8.927373447681557,
+     0.012000000104308128,
+     -7.346666666666668
+    ],
+    [
+     -17.964629755391506,
+     0.09000000357627858,
+     7.346666666666668
+    ],
+    [
+     -17.80093217941176,
+     0.09000000357627869,
+     7.66
+    ],
+    [
+     -18.003843899621714,
+     0.0989999994635582,
+     7.9733333333333345
+    ]
+   ],
+   "laid": 34,
+   "maxRaise": 0.026
+  },
+  "triangles": {
+   "limestone": 64996,
+   "glass": 3256,
+   "iron": 912,
+   "oak": 416,
+   "road": 544
+  },
+  "supportCount": 360,
+  "protectedLane": [
+   -18,
+   0,
+   -6.6,
+   6.6
+  ],
+  "gatePortalChanged": false,
+  "retainedDecks": [
+   "LOT_08_gatehouse_3",
+   "LOT_09_gatehouse_3"
+  ],
+  "monumentChanged": false,
+  "collisionTested": false
+ },
+ "unchangedJoinedReview": {
+  "routes": [
+   {
+    "key": "moversPark",
+    "length": 142,
+    "samples": 693,
+    "supportRange": [
+     0.012000000104308017,
+     0.09000000357627869
+    ],
+    "missing": 0
+   },
+   {
+    "key": "stableRange",
+    "length": 117,
+    "samples": 570,
+    "supportRange": [
+     0.012000000104308128,
+     0.09849999845027935
+    ],
+    "missing": 0
+   },
+   {
+    "key": "civic",
+    "length": 106,
+    "samples": 516,
+    "supportRange": [
+     0.05600000172853459,
+     0.0900000035762788
+    ],
+    "missing": 0
+   },
+   {
+    "key": "cloth",
+    "length": 30,
+    "samples": 150,
+    "supportRange": [
+     0.07000000029802311,
+     0.07199999690055858
+    ],
+    "missing": 0
+   }
+  ],
+  "totalSamples": 1929,
+  "missing": 0,
+  "navigationCertified": false
+ },
+ "scope": "Visual-only opt-in; no actual phone, gameplay or native collision tests.",
+ "gradeChangesSelfReview": [
+  [
+   "W0b-LOT-08",
+   "west",
+   3.5,
+   4.6
+  ],
+  [
+   "W0b-LOT-09",
+   "west",
+   3.5,
+   4.5
+  ]
+ ],
+ "limit": "Blank civic terrace and nearby skins remain. No whole-view tier 5 pass."
+}

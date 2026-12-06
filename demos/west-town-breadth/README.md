@@ -587,3 +587,15 @@ House lots have no replacement geometry. All work is preview-only.
 See `main-street-proof.json` for matched desktop/portrait views and
 original-ground samples. Sampled floor support is not collision or
 navigation certification.
+
+### Civic square East Gate approach
+
+Add `&civic-east` to the joined town preview, keeping other flags the
+same for the comparison. Two former blank gatehouse shells are replaced
+with cut ashlar, recessed openings, distinct aperture rhythms and
+an articulated perimeter parapet. The original two roof surfaces and
+their existing plaza/edge camera positions are kept; the new masonry
+does not cross the East passage. The monument, the vendor stalls and
+the East portal remain unchanged. See `civic-gatehouses-proof.json`
+for the matched street and roof views and original floor probes. This
+is an art preview, not native navigation certification.
