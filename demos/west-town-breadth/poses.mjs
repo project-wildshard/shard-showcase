@@ -54,6 +54,12 @@ export const poses={
 
  'north-house-turn':{eye:[-54.03,1.71,-51.9],aim:[-54.02,2.13,-56.8],f:65},
  'south-rear-range':{eye:[-89.5,1.71,48.32],aim:[-77.5,2.11,48.46],f:65},
+ 'south-cross-street-west':{eye:[-79.36,1.73,32.8],aim:[-68.7,4.3,39.7],f:68},
+ 'south-cross-street-east':{eye:[-49.0,1.73,33.03],aim:[-63.65,4.36,38.85],f:68},
+ 'south-cross-36-entrance':{eye:[-70.25,1.73,32.38],aim:[-71.7,3.05,38.3],f:69},
+ 'south-cross-37-entrance':{eye:[-57.0,1.73,32.57],aim:[-59.69,3.15,38.25],f:69},
+ 'south-cross-36-return':{eye:[-74.4,1.73,48.18],aim:[-72.9,3.56,44.7],f:67},
+ 'south-cross-37-return':{eye:[-58.0,1.73,46.71],aim:[-56.3,3.52,41.0],f:68},
  'south-cross-court':{eye:[-62,1.71,46.95],aim:[-62.12,2.15,58.02],f:65},
  'east-backwalk-south':{eye:[-31.7,1.71,19.06],aim:[-17.3,2.19,19.02],f:65},
  'east-backwalk-north':{eye:[-29.5,1.71,-19],aim:[-17.4,2.27,-19.08],f:65},

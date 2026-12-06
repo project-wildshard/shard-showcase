@@ -721,3 +721,16 @@ support are kept; no original route or collider is changed.
 The seven player-height Chromium pairs and original support receipts
 are in `court-link-proof.json`. The image evidence is a staged review
 with matching desktop and portrait framing, not a native phone test.
+
+### W68 South Cross residential returns
+
+Add `&south-cross` to the joined town-walk review. Lots 36 and 37 now
+have different steep slate/low clay roofs, true window and doorway
+recesses, and deliberately different timber and cut-stone façades.
+All four visible elevations are authored within each original lot;
+the original front and rear door axes and pedestrian lane remain.
+New house meshes replace those two render envelopes only.
+
+See `south-cross-proof.json` for the matched staged Chromium views.
+The replacement is visual only. No passage, interaction, collider,
+catalogue listing or native build was changed.

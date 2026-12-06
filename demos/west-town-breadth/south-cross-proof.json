@@ -1,0 +1,391 @@
+{
+  "scope": "Opt-in player-height desktop and phone-layout Chromium review; no native or device release.",
+  "geometry": {
+    "lots": [
+      {
+        "lot": 36,
+        "form": "steep slate gable",
+        "edges": [
+          {
+            "edge": "north",
+            "originalFront": [
+              -71.5,
+              36.43
+            ],
+            "width": 12.14,
+            "originalCenterDoor": true
+          },
+          {
+            "edge": "south",
+            "originalFront": [
+              -71.5,
+              47.07
+            ],
+            "width": 12.14,
+            "originalCenterDoor": true
+          },
+          {
+            "edge": "east",
+            "originalFront": [
+              -65.43,
+              41.75
+            ],
+            "width": 10.64,
+            "originalCenterDoor": false
+          },
+          {
+            "edge": "west",
+            "originalFront": [
+              -77.57,
+              41.75
+            ],
+            "width": 10.64,
+            "originalCenterDoor": false
+          }
+        ],
+        "triangleBins": {
+          "plaster": 690,
+          "limestone": 9256,
+          "oak": 3584,
+          "iron": 456,
+          "glass": 240,
+          "tile": 2382
+        },
+        "donorPrimitiveCount": 7,
+        "originalBounds": [
+          -78,
+          -65,
+          36,
+          47.5
+        ],
+        "newMeshBounds": [
+          [
+            -77.81500244140625,
+            0,
+            36.18000030517578
+          ],
+          [
+            -65.18499755859375,
+            13.46841812133789,
+            47.31999969482422
+          ]
+        ]
+      },
+      {
+        "lot": 37,
+        "form": "lower hipped clay roof",
+        "edges": [
+          {
+            "edge": "north",
+            "originalFront": [
+              -58.5,
+              36.43
+            ],
+            "width": 12.14,
+            "originalCenterDoor": true
+          },
+          {
+            "edge": "south",
+            "originalFront": [
+              -58.5,
+              45.07
+            ],
+            "width": 12.14,
+            "originalCenterDoor": true
+          },
+          {
+            "edge": "east",
+            "originalFront": [
+              -52.43,
+              40.75
+            ],
+            "width": 8.64,
+            "originalCenterDoor": false
+          },
+          {
+            "edge": "west",
+            "originalFront": [
+              -64.57,
+              40.75
+            ],
+            "width": 8.64,
+            "originalCenterDoor": false
+          }
+        ],
+        "triangleBins": {
+          "plaster": 752,
+          "limestone": 11656,
+          "oak": 3872,
+          "iron": 504,
+          "glass": 288,
+          "tile": 1474
+        },
+        "donorPrimitiveCount": 7,
+        "originalBounds": [
+          -65,
+          -52,
+          36,
+          45.5
+        ],
+        "newMeshBounds": [
+          [
+            -64.81500244140625,
+            0,
+            36.18000030517578
+          ],
+          [
+            -52.185001373291016,
+            14.892138481140137,
+            45.31999969482422
+          ]
+        ]
+      }
+    ],
+    "originalFootway": [
+      [
+        -75.27,
+        35,
+        0.07199999690055847
+      ],
+      [
+        -71.5,
+        35,
+        0.07199999690055847
+      ],
+      [
+        -67.73,
+        35,
+        0.07199999690055847
+      ],
+      [
+        -62.269999999999996,
+        35,
+        0.07199999690055847
+      ],
+      [
+        -58.5,
+        35,
+        0.07199999690055847
+      ],
+      [
+        -54.730000000000004,
+        35,
+        0.07199999690055847
+      ]
+    ],
+    "visualOnly": true,
+    "collisionChanged": false
+  },
+  "originalJoinedRoutes": {
+    "routes": [
+      {
+        "key": "moversPark",
+        "length": 142,
+        "samples": 693,
+        "supportRange": [
+          0.012000000104308017,
+          0.09000000357627869
+        ],
+        "missing": 0
+      },
+      {
+        "key": "stableRange",
+        "length": 117,
+        "samples": 570,
+        "supportRange": [
+          0.012000000104308128,
+          0.09849999845027935
+        ],
+        "missing": 0
+      },
+      {
+        "key": "civic",
+        "length": 106,
+        "samples": 516,
+        "supportRange": [
+          0.05600000172853459,
+          0.0900000035762788
+        ],
+        "missing": 0
+      },
+      {
+        "key": "cloth",
+        "length": 30,
+        "samples": 150,
+        "supportRange": [
+          0.07000000029802311,
+          0.07199999690055858
+        ],
+        "missing": 0
+      }
+    ],
+    "totalSamples": 1929,
+    "missing": 0,
+    "navigationCertified": false
+  },
+  "knownReceiptDifferences": [
+    "frontages"
+  ],
+  "matched": {
+    "desktop": [
+      {
+        "key": "south-cross-street-west",
+        "viewport": [
+          1280,
+          740
+        ],
+        "changedPixelsBounds": [
+          0,
+          0,
+          1179,
+          740
+        ]
+      },
+      {
+        "key": "south-cross-street-east",
+        "viewport": [
+          1280,
+          740
+        ],
+        "changedPixelsBounds": [
+          289,
+          0,
+          1016,
+          704
+        ]
+      },
+      {
+        "key": "south-cross-36-entrance",
+        "viewport": [
+          1280,
+          740
+        ],
+        "changedPixelsBounds": [
+          0,
+          0,
+          1280,
+          740
+        ]
+      },
+      {
+        "key": "south-cross-37-entrance",
+        "viewport": [
+          1280,
+          740
+        ],
+        "changedPixelsBounds": [
+          0,
+          0,
+          1280,
+          740
+        ]
+      },
+      {
+        "key": "south-cross-36-return",
+        "viewport": [
+          1280,
+          740
+        ],
+        "changedPixelsBounds": [
+          0,
+          0,
+          1280,
+          740
+        ]
+      },
+      {
+        "key": "south-cross-37-return",
+        "viewport": [
+          1280,
+          740
+        ],
+        "changedPixelsBounds": [
+          0,
+          0,
+          1280,
+          740
+        ]
+      }
+    ],
+    "portrait": [
+      {
+        "key": "south-cross-street-west",
+        "viewport": [
+          390,
+          760
+        ],
+        "changedPixelsBounds": [
+          0,
+          0,
+          390,
+          745
+        ]
+      },
+      {
+        "key": "south-cross-street-east",
+        "viewport": [
+          390,
+          760
+        ],
+        "changedPixelsBounds": [
+          0,
+          0,
+          390,
+          689
+        ]
+      },
+      {
+        "key": "south-cross-36-entrance",
+        "viewport": [
+          390,
+          760
+        ],
+        "changedPixelsBounds": [
+          0,
+          0,
+          390,
+          760
+        ]
+      },
+      {
+        "key": "south-cross-37-entrance",
+        "viewport": [
+          390,
+          760
+        ],
+        "changedPixelsBounds": [
+          0,
+          0,
+          390,
+          760
+        ]
+      },
+      {
+        "key": "south-cross-36-return",
+        "viewport": [
+          390,
+          760
+        ],
+        "changedPixelsBounds": [
+          0,
+          0,
+          390,
+          760
+        ]
+      },
+      {
+        "key": "south-cross-37-return",
+        "viewport": [
+          390,
+          760
+        ],
+        "changedPixelsBounds": [
+          0,
+          0,
+          390,
+          760
+        ]
+      }
+    ]
+  }
+}
