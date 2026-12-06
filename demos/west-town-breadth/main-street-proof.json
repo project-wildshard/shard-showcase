@@ -1,0 +1,588 @@
+{
+ "previewOnly": true,
+ "nativeNavigationTested": false,
+ "case": "Main Street lease lots 3, 4 and 5; preserve Tinker Rook, Weapons and Zip House",
+ "sourceBefore": "f7f78b6d9853d150a7f21b79ee8a975cc481e937",
+ "unchangedTownWalk": {
+  "routes": [
+   {
+    "key": "moversPark",
+    "length": 142,
+    "samples": 693,
+    "supportRange": [
+     0.012000000104308017,
+     0.09000000357627869
+    ],
+    "missing": 0
+   },
+   {
+    "key": "stableRange",
+    "length": 117,
+    "samples": 570,
+    "supportRange": [
+     0.012000000104308128,
+     0.09849999845027935
+    ],
+    "missing": 0
+   },
+   {
+    "key": "civic",
+    "length": 106,
+    "samples": 516,
+    "supportRange": [
+     0.05600000172853459,
+     0.0900000035762788
+    ],
+    "missing": 0
+   },
+   {
+    "key": "cloth",
+    "length": 30,
+    "samples": 150,
+    "supportRange": [
+     0.07000000029802311,
+     0.07199999690055858
+    ],
+    "missing": 0
+   }
+  ],
+  "totalSamples": 1929,
+  "missing": 0,
+  "navigationCertified": false
+ },
+ "construction": {
+  "work": [
+   {
+    "id": 3,
+    "front": "south",
+    "layout": "arcade",
+    "use": "vacant mercers\u2019 guild",
+    "masked": 8
+   },
+   {
+    "id": 4,
+    "front": "north",
+    "layout": "jetty",
+    "use": "vacant joinery",
+    "masked": 8
+   },
+   {
+    "id": 5,
+    "front": "north",
+    "layout": "loggia",
+    "use": "vacant weigh house",
+    "masked": 8
+   }
+  ],
+  "preservedLots": [
+   1,
+   2,
+   6
+  ],
+  "supportCount": 438,
+  "retiredSigns": [
+   3,
+   4,
+   5
+  ],
+  "edges": {
+   "bounds": [
+    [
+     -119.4,
+     -73.8,
+     4.89,
+     5.9
+    ],
+    [
+     -90.6,
+     -74.4,
+     -5.87,
+     -4.88
+    ]
+   ],
+   "stones": 108,
+   "samples": [
+    [
+     -119.05279633575171,
+     0.08950000256299973,
+     5.6475
+    ],
+    [
+     -114.97869834126334,
+     0.08950000256299973,
+     5.6475
+    ],
+    [
+     -110.85019048529858,
+     0.08950000256299973,
+     5.6475
+    ],
+    [
+     -106.43318973116159,
+     0.08950000256299984,
+     5.6475
+    ],
+    [
+     -101.94298699841363,
+     0.08950000256299973,
+     5.6475
+    ],
+    [
+     -97.87775128646913,
+     0.08950000256299973,
+     5.6475
+    ],
+    [
+     -93.65136041311553,
+     0.08950000256299984,
+     5.6475
+    ],
+    [
+     -89.75056623381249,
+     0.08950000256299973,
+     5.6475
+    ],
+    [
+     -85.58041329600091,
+     0.08950000256299973,
+     5.6475
+    ],
+    [
+     -81.15014105210369,
+     0.08950000256299973,
+     5.6475
+    ],
+    [
+     -90.31343186221721,
+     0.08950000256299973,
+     -5.6225000000000005
+    ],
+    [
+     -86.14810350844941,
+     0.08950000256299973,
+     -5.6225000000000005
+    ],
+    [
+     -81.87511322483519,
+     0.08950000256299973,
+     -5.6225000000000005
+    ],
+    [
+     -77.75052827531549,
+     0.08950000256299973,
+     -5.6225000000000005
+    ]
+   ],
+   "maxOffset": 0.025
+  },
+  "triangles": {
+   "plaster": 1564,
+   "limestone": 23508,
+   "oak": 9516,
+   "iron": 684,
+   "glass": 372,
+   "tile": 6592,
+   "road": 2376
+  },
+  "nativeGeometryChanged": false
+ },
+ "selfReviewBelowTier": [
+  {
+   "area": "W0b-LOT-03",
+   "face": "south",
+   "camera": "main-street-north",
+   "previous": 3.5,
+   "review": 4.4
+  },
+  {
+   "area": "W0b-LOT-04",
+   "face": "north",
+   "camera": "main-street-south",
+   "previous": 3.5,
+   "review": 4.1
+  },
+  {
+   "area": "W0b-LOT-05",
+   "face": "north",
+   "camera": "main-street-weigh-house",
+   "previous": 3.5,
+   "review": 4.2
+  }
+ ],
+ "selfReviewLimit": "Street arrivals remain boxy outside the three parcels; fixed-position shots cannot certify ease of traversal or phone performance. No tier passes.",
+ "browser": "Chrome Chromium 143 with software WebGL; 1280x740 and 390x760 viewport",
+ "captured": {
+  "desktop": {
+   "before": {
+    "main-street-north": {
+     "eye": [
+      -86,
+      1.7560000017285344,
+      3.6
+     ],
+     "aim": [
+      -82,
+      2.22,
+      -11
+     ],
+     "ground": 0.05600000172853459,
+     "draws": 1556,
+     "triangles": 1694126
+    },
+    "main-street-south": {
+     "eye": [
+      -77,
+      1.7560000017285347,
+      -3.65
+     ],
+     "aim": [
+      -81,
+      2.23,
+      11
+     ],
+     "ground": 0.0560000017285347,
+     "draws": 584,
+     "triangles": 1041034
+    },
+    "main-street-weigh-house": {
+     "eye": [
+      -116,
+      1.7560000017285347,
+      -1.96
+     ],
+     "aim": [
+      -109,
+      2.3,
+      10
+     ],
+     "ground": 0.0560000017285347,
+     "draws": 520,
+     "triangles": 862072
+    },
+    "main-street-rook-approach": {
+     "eye": [
+      -94,
+      1.7560000017285347,
+      -2.6
+     ],
+     "aim": [
+      -69,
+      2.35,
+      -6
+     ],
+     "ground": 0.0560000017285347,
+     "draws": 730,
+     "triangles": 841098
+    },
+    "main-street-west-return": {
+     "eye": [
+      -65,
+      1.7560000017285344,
+      2.6
+     ],
+     "aim": [
+      -92,
+      2.2,
+      7
+     ],
+     "ground": 0.05600000172853459,
+     "draws": 1029,
+     "triangles": 965314
+    },
+    "town-civic-west": {
+     "eye": [
+      -107,
+      1.7560000017285347,
+      0.42
+     ],
+     "aim": [
+      -75,
+      2.42,
+      0
+     ],
+     "ground": 0.0560000017285347,
+     "draws": 710,
+     "triangles": 820232
+    }
+   },
+   "after": {
+    "main-street-north": {
+     "eye": [
+      -86,
+      1.7560000017285344,
+      3.6
+     ],
+     "aim": [
+      -82,
+      2.22,
+      -11
+     ],
+     "ground": 0.05600000172853459,
+     "draws": 1534,
+     "triangles": 1770108
+    },
+    "main-street-south": {
+     "eye": [
+      -77,
+      1.7560000017285347,
+      -3.65
+     ],
+     "aim": [
+      -81,
+      2.23,
+      11
+     ],
+     "ground": 0.0560000017285347,
+     "draws": 557,
+     "triangles": 1116272
+    },
+    "main-street-weigh-house": {
+     "eye": [
+      -116,
+      1.7560000017285347,
+      -1.96
+     ],
+     "aim": [
+      -109,
+      2.3,
+      10
+     ],
+     "ground": 0.0560000017285347,
+     "draws": 494,
+     "triangles": 937024
+    },
+    "main-street-rook-approach": {
+     "eye": [
+      -94,
+      1.7560000017285347,
+      -2.6
+     ],
+     "aim": [
+      -69,
+      2.35,
+      -6
+     ],
+     "ground": 0.0560000017285347,
+     "draws": 704,
+     "triangles": 916146
+    },
+    "main-street-west-return": {
+     "eye": [
+      -65,
+      1.7560000017285344,
+      2.6
+     ],
+     "aim": [
+      -92,
+      2.2,
+      7
+     ],
+     "ground": 0.05600000172853459,
+     "draws": 997,
+     "triangles": 1039584
+    },
+    "town-civic-west": {
+     "eye": [
+      -107,
+      1.7560000017285347,
+      0.42
+     ],
+     "aim": [
+      -75,
+      2.42,
+      0
+     ],
+     "ground": 0.0560000017285347,
+     "draws": 684,
+     "triangles": 895280
+    }
+   }
+  },
+  "portrait": {
+   "before": {
+    "main-street-north": {
+     "eye": [
+      -86,
+      1.7560000017285344,
+      3.6
+     ],
+     "aim": [
+      -82,
+      2.22,
+      -11
+     ],
+     "ground": 0.05600000172853459,
+     "draws": 869,
+     "triangles": 1008794
+    },
+    "main-street-south": {
+     "eye": [
+      -77,
+      1.7560000017285347,
+      -3.65
+     ],
+     "aim": [
+      -81,
+      2.23,
+      11
+     ],
+     "ground": 0.0560000017285347,
+     "draws": 406,
+     "triangles": 850910
+    },
+    "main-street-weigh-house": {
+     "eye": [
+      -116,
+      1.7560000017285347,
+      -1.96
+     ],
+     "aim": [
+      -109,
+      2.3,
+      10
+     ],
+     "ground": 0.0560000017285347,
+     "draws": 397,
+     "triangles": 763864
+    },
+    "main-street-rook-approach": {
+     "eye": [
+      -94,
+      1.7560000017285347,
+      -2.6
+     ],
+     "aim": [
+      -69,
+      2.35,
+      -6
+     ],
+     "ground": 0.0560000017285347,
+     "draws": 346,
+     "triangles": 667017
+    },
+    "main-street-west-return": {
+     "eye": [
+      -65,
+      1.7560000017285344,
+      2.6
+     ],
+     "aim": [
+      -92,
+      2.2,
+      7
+     ],
+     "ground": 0.05600000172853459,
+     "draws": 360,
+     "triangles": 726440
+    },
+    "town-civic-west": {
+     "eye": [
+      -107,
+      1.7560000017285347,
+      0.42
+     ],
+     "aim": [
+      -75,
+      2.42,
+      0
+     ],
+     "ground": 0.0560000017285347,
+     "draws": 314,
+     "triangles": 626792
+    }
+   },
+   "after": {
+    "main-street-north": {
+     "eye": [
+      -86,
+      1.7560000017285344,
+      3.6
+     ],
+     "aim": [
+      -82,
+      2.22,
+      -11
+     ],
+     "ground": 0.05600000172853459,
+     "draws": 843,
+     "triangles": 1084344
+    },
+    "main-street-south": {
+     "eye": [
+      -77,
+      1.7560000017285347,
+      -3.65
+     ],
+     "aim": [
+      -81,
+      2.23,
+      11
+     ],
+     "ground": 0.0560000017285347,
+     "draws": 382,
+     "triangles": 926640
+    },
+    "main-street-weigh-house": {
+     "eye": [
+      -116,
+      1.7560000017285347,
+      -1.96
+     ],
+     "aim": [
+      -109,
+      2.3,
+      10
+     ],
+     "ground": 0.0560000017285347,
+     "draws": 378,
+     "triangles": 840002
+    },
+    "main-street-rook-approach": {
+     "eye": [
+      -94,
+      1.7560000017285347,
+      -2.6
+     ],
+     "aim": [
+      -69,
+      2.35,
+      -6
+     ],
+     "ground": 0.0560000017285347,
+     "draws": 327,
+     "triangles": 743251
+    },
+    "main-street-west-return": {
+     "eye": [
+      -65,
+      1.7560000017285344,
+      2.6
+     ],
+     "aim": [
+      -92,
+      2.2,
+      7
+     ],
+     "ground": 0.05600000172853459,
+     "draws": 335,
+     "triangles": 801896
+    },
+    "town-civic-west": {
+     "eye": [
+      -107,
+      1.7560000017285347,
+      0.42
+     ],
+     "aim": [
+      -75,
+      2.42,
+      0
+     ],
+     "ground": 0.0560000017285347,
+     "draws": 288,
+     "triangles": 701840
+    }
+   }
+  }
+ }
+}

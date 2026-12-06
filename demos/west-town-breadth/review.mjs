@@ -1,3 +1,4 @@
+import {renovateMainStreet} from './main-street.mjs';
 import {checkTownWalk,mountTownWalkReview,townWalkSeat,townWalkStops} from './town-walk.mjs';
 import {renovateStableYard} from './stable-yard-renovation.mjs';
 import {rebuildRangeWatercourt} from './range-watercourt.mjs';
@@ -81,9 +82,11 @@ const eastOutside=opt.has('east-outside');
 const blockStudy=opt.has('block-study');
 const blockLook=opt.get('block-study');
 const joinedWalk=blockLook==='town-walk';
+const mainRenovation=joinedWalk&&opt.has('main-street');
 const joinedSurvey=joinedWalk||opt.has('town-walk-views');
 const stableYard=blockLook==='stable-yard'||joinedWalk;
 const replacedInWalk=new Set([12,14,15,18,19,22,26,27,28,29,30,32,33,34,35,38,39,41,42,43]);
+if(mainRenovation)for(const n of [3,4,5])replacedInWalk.add(n);
 const blockMorning=blockStudy&&opt.has('ward-morning');
 const blockRebuild=['rebuild','anchored','cloth-court','linked-ward','town-walk'].includes(blockLook);
 const serviceSetts=opt.get('batch')==='west-perimeter-setts';
@@ -157,6 +160,7 @@ const moversYard=(blockLook==='movers-yard'||joinedWalk)?rebuildMoversYard({scen
 const watercourt=(blockLook==='range-watercourt'||joinedWalk)?rebuildRangeWatercourt({scene,base,lots:townLots,floorY}):null;
 if(watercourt&&opt.has('animate-watercourt')){const ripple=(t)=>{watercourt.waterClock.value=t*.001;renderer.render(scene,camera);requestAnimationFrame(ripple);};requestAnimationFrame(ripple);}
 const rebuiltStable=stableYard?renovateStableYard({scene,base,lots:townLots,floorY}):null;
+const mainStreet=mainRenovation?renovateMainStreet({scene,base,lots:townLots,floorY}):null;
 const wardLighting=blockMorning?tuneWardLight({T,scene,sun,renderer}):null;
 const joinedProof=joinedSurvey?checkTownWalk(floorY):null;
 const footprints=[],viewSeats=new Map();
@@ -265,7 +269,7 @@ window.walkWard=t=>{
  const aim=[Math.max(-127.38,x-7.8),2.5+.28*Math.sin(4.37*u),34.09+1.16*Math.sin(6.4*u)];
  return {...wardView('walk-ward',[x,y+1.7,z],aim,63),u,eye:[x,y+1.7,z],aim,sourceFloor:y};
 };
-window.reviewReceipt=()=>({bounds:[b0.min.toArray(),b0.max.toArray()],footprints,approaches:caseProof,frontages:frontageProof,civic:plazaProof,envelopes:envelopeProof,landscape:landscapeProof,gateLinks:gateLinkProof,wallFinish,roofline:rooflineProof,returns:streetReturnProof,stableCourt:stableCourtProof,parkLawns:parkLawnsProof,housingCorners:housingProof,curtainWalls:curtainProof,streetFabric:fabricProof,innerCourts:courtProof,residentialRoofs:profileProof,thresholds:thresholdProof,plazaShelters:sheltersProof,gateJambs:jambsProof,eastOutside:eastProof?.receipt??null,recessedBays:recessProof,courtTrees:pocketProof,districtPlaster:plasterProof,yardFronts:yardFrontsProof,vergeTerraces:vergeTerraceProof,wallSupports:supportsProof,exteriorAprons:apronsProof,moversPorches:moversPorchesProof,perimeterHouses:perimeterHouseProof,serviceSetts:serviceSettProof,blockStudy:blockStudyProof,parkGate:parkGateProof,parkThreshold:parkCrown,moversYard,watercourt,rebuiltStable,joinedProof,blockAnchors:anchorProof,wardLighting,routeVisualReview:routeProof?.receipts??null,source:'Exact tracked Range Gate predecessor'});
+window.reviewReceipt=()=>({bounds:[b0.min.toArray(),b0.max.toArray()],footprints,approaches:caseProof,frontages:frontageProof,civic:plazaProof,envelopes:envelopeProof,landscape:landscapeProof,gateLinks:gateLinkProof,wallFinish,roofline:rooflineProof,returns:streetReturnProof,stableCourt:stableCourtProof,parkLawns:parkLawnsProof,housingCorners:housingProof,curtainWalls:curtainProof,streetFabric:fabricProof,innerCourts:courtProof,residentialRoofs:profileProof,thresholds:thresholdProof,plazaShelters:sheltersProof,gateJambs:jambsProof,eastOutside:eastProof?.receipt??null,recessedBays:recessProof,courtTrees:pocketProof,districtPlaster:plasterProof,yardFronts:yardFrontsProof,vergeTerraces:vergeTerraceProof,wallSupports:supportsProof,exteriorAprons:apronsProof,moversPorches:moversPorchesProof,perimeterHouses:perimeterHouseProof,serviceSetts:serviceSettProof,blockStudy:blockStudyProof,parkGate:parkGateProof,parkThreshold:parkCrown,moversYard,watercourt,rebuiltStable,mainStreet,joinedProof,blockAnchors:anchorProof,wardLighting,routeVisualReview:routeProof?.receipts??null,source:'Exact tracked Range Gate predecessor'});
 window.reviewAt('range-in');
 if(joinedSurvey&&opt.has('review-controls'))mountTownWalkReview({reviewAt:window.reviewAt,walkTown:window.walkTown,joined:joinedWalk});
 document.documentElement.dataset.ready='true';

@@ -243,9 +243,11 @@ function roof(d,s,y,w,k,t){
   }
   d.box('oak',w+.49,.173,.123,0,y-.041,start,oak,t);
  }
- for(let i=0;i<Math.ceil(w/.44);i++){
-  const x=(i/Math.ceil(w/.44)-.5)*(w-.52);
-  d.box('tile',.467,.148,.211,x,ridgeY+.036,z0+ridgeX,roof.clone().multiplyScalar(.86+.18*R(i*378+s.id)),t);
+ const ridgeSpan=s.fitHipRidge?Math.max(.35,2*(radius-hip)-.05):w-.52;
+ const caps=Math.ceil((s.fitHipRidge?ridgeSpan:w)/.44);
+ for(let i=0;i<caps;i++){
+  const x=(s.fitHipRidge?(i+.5)/caps:i/caps)-.5;
+  d.box('tile',s.fitHipRidge?ridgeSpan/caps+.022:.467,.148,.211,x*ridgeSpan,ridgeY+.036,z0+ridgeX,roof.clone().multiplyScalar(.86+.18*R(i*378+s.id)),t);
  }
  if(s.hips===0)for(const side of [-1,1]){
   const g=surf([side*radius,y,lo,side*radius,y,hi,side*radius,ridgeY,z0+ridgeX],side<0?[0,1,2]:[0,2,1]);

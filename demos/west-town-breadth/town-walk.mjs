@@ -9,6 +9,11 @@ const nodes={
 export const townWalkStops=[
  {key:'town-movers',eye:[-95,1.77,-53.5],aim:[-95,2.41,-37.5],f:61},
  {key:'town-stable',eye:[-36,1.77,-57],aim:[-35.4,2.79,-39],f:62},
+ {key:'main-street-north',eye:[-86,1.77,3.6],aim:[-82,2.22,-11],f:64},
+ {key:'main-street-south',eye:[-77,1.77,-3.65],aim:[-81,2.23,11],f:63},
+ {key:'main-street-weigh-house',eye:[-116,1.77,-1.96],aim:[-109,2.30,10],f:61},
+ {key:'main-street-rook-approach',eye:[-94,1.77,-2.6],aim:[-69,2.35,-6.0],f:65},
+ {key:'main-street-west-return',eye:[-65,1.77,2.6],aim:[-92,2.2,7],f:66},
  {key:'town-civic-west',eye:[-107,1.77,.42],aim:[-75,2.42,0],f:61},
  {key:'town-civic-east',eye:[-57.5,1.77,-.1],aim:[-31,2.47,.1],f:61},
  {key:'town-range',eye:[-36.25,1.77,32.7],aim:[-36.23,2.58,49.25],f:61},

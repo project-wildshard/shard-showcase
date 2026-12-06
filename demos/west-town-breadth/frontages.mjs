@@ -189,7 +189,8 @@ export function dressFrontages({scene,lots,base,excludeLots=new Set()}){
  // Within untouched planned building envelopes. Pick a local verified
  // count rather than pretending this catches unknown physics state.
  const shellNames=base.children.length>0;
- if(!shellNames||done.size<10)throw Error('Insufficient actual shell lots');
+ const expected=new Set(Object.keys(lotsByFace).map(key=>Number(key.split(':')[0])).filter(id=>!excludeLots.has(id)));
+ if(!shellNames||done.size!==expected.size)throw Error('Insufficient actual shell lots');
  scene.add(root);
  const bits=root.children.reduce((n,o)=>n+(o.geometry.index?.count??o.geometry.attributes.position.count)/3,0);
  return {visualOnly:true,updatedLots:[...done],frontages:placements.length,faces:placements,newDraws:root.children.length,triangles:bits};

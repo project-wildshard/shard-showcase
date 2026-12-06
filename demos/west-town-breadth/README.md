@@ -572,3 +572,18 @@ are `town-movers`, `town-stable`, `town-civic-west`, `town-civic-east`,
 `town-range`, `town-park` and `town-cloth`. Four rails cover 395 m of
 staged camera path and 1,929 original ground samples, not AI navigation
 or an iPhone performance test.
+
+### Main Street, west approach and vacant frontages
+
+Use `?batch=west-envelopes&block-study=town-walk&ward-morning&main-street&review-controls`.
+Remove `main-street` to compare against the preceding joined town study
+without changing the cameras or lighting. The three vacant lots keep
+their use as lease spaces; the images are art studies, not new vendors.
+A mercers' arcade, a joinery with a timber jetty, and a roofed weigh
+house are three different frontages rather than one building copied three
+times. Closed bays have real wall cuts and deep reveals. Fitted edge stones
+stay on the original curb-side support. The Tinker Rook, Weapons and Zip
+House lots have no replacement geometry. All work is preview-only.
+See `main-street-proof.json` for matched desktop/portrait views and
+original-ground samples. Sampled floor support is not collision or
+navigation certification.
