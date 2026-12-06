@@ -2,11 +2,20 @@
 
 > Moved from meta `docs/plans/support/wasm-host/STATE.md` at `386423cbea` into the cleanroom saga (D38, 2026-11-26).
 
-**Phase:** parked design (W4), council done 2026-10-20. Round 1: 26 findings (25 fixed incl. W6 re-picked, 1 parked).
-Round 2: 18 findings, all fixed (must-fix 9 → 7 → none open). W13 (MMO-ready) added mid-council. Round files: project/archive/2026-10-20-wasm-host-council/. Nothing built; build
-starts only on Jake's word. Explainer page: see the plan header.
+**Phase (2026-12-05):** parked; the plan was rewritten in place from
+[AUDIT-2026-12-05.md](AUDIT-2026-12-05.md) and waits on Jake to review it
+and answer its seven questions. No lane works its rows until he says.
 
-**2026-10-21 (G570, Jake):** view lane STARTED, scoped to Pine and Driftwood per-frame code: H0, H0b, H1-H6, H9,
-H13 (cutover behind Developer); every other row stays parked. Lanes (from SHARD-PLATFORM, coordinated by
-wildshard-new): **Codex sp-x9** H0b wire contract, then H1-H6; **Opus sp-o4** H0 benchmark (Mac + Simulator via
-sp-o5's sim-queue), then H9. Each starts at its current task's boundary (G492).
+- (10-20) Designed; council rounds 1 (26 findings) and 2 (18) folded in;
+  round files in singleplayer `project/archive/2026-10-20-wasm-host-council/`.
+- (10-21) G570 started H0, H0b, H1 to H6, H9 and H13 for Pine and Driftwood;
+  G595 and G604 widened it. Lanes sp-x9, sp-x8 and sp-o4 built the v2 core
+  by 10-24; the rows were never ticked until this rewrite.
+- (11-04) G1009 stopped the work; J366 (11-15) parked it in meta; D38 (11-26)
+  moved it here.
+- (12-05) Done: H0b, H1, H2, H3, H4, H5, H6, H6b, H9, D1. Open: H0 (bench
+  built, readings owed), H2b (new), H7, H8, H10 to H14, H17, H19 (new). H18
+  (new) waits on Jake. H15 and H16 stay parked.
+- (12-05) v2 ships beside v0 and v1 in Nalati, Driftwood and Nine Dragon;
+  the v2 format and compiler have not changed since their 11-05 to 11-07
+  import.
