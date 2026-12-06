@@ -13,7 +13,7 @@ const tones={
 };
 const r=k=>{const v=Math.sin(k*87.941+2.21)*30294.317;return v-Math.floor(v);};
 const C=x=>new T.Color(x);
-export function seedCourtTrees({scene,lots,floorY}){
+export function seedCourtTrees({scene,lots,floorY,includePockets=null}){
  const batches={masonry:[],wood:[],foliage:[]},proof=[];
  function collect(type,geo,col,n){
   const g=geo.index?geo.toNonIndexed():geo;if(g!==geo)geo.dispose();
@@ -27,6 +27,7 @@ export function seedCourtTrees({scene,lots,floorY}){
  }
  const loose=[],rgb=[];
  for(const [i,k] of placings.entries()){
+  if(includePockets!==null&&!includePockets.has(k.id))continue;
   const n=i*1337+123;
   const ground=floorY(k.x,k.z);
   if(ground===null||ground<-.03||ground>.11)throw Error('Tree bed has no original court floor');
@@ -73,7 +74,7 @@ export function seedCourtTrees({scene,lots,floorY}){
  }
  const leafG=new T.BufferGeometry().setAttribute('position',new T.Float32BufferAttribute(loose,3));
  leafG.setAttribute('color',new T.Float32BufferAttribute(rgb,3));leafG.computeVertexNormals();
- const root=new T.Group();root.name='Three planted interior court pockets';
+ const root=new T.Group();root.name='Planted interior court pockets';
  for(const type of ['masonry','wood','foliage']){
   const geo=type==='foliage'?leafG:mergeGeometries(batches[type]);
   if(type!=='foliage')batches[type].forEach(g=>g.dispose());

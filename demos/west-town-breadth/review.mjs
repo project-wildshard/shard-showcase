@@ -1,3 +1,4 @@
+import {fitCourtLinks} from './court-link.mjs';
 import {rebuildRangeVerge} from './range-verge.mjs';
 import {rebuildMarketRoofs} from './market-roofs.mjs';
 import {makeTownContactLight} from './town-contact-light.mjs';
@@ -91,6 +92,7 @@ const blockLook=opt.get('block-study');
 const joinedWalk=blockLook==='town-walk';
 const mainRenovation=joinedWalk&&opt.has('main-street');
 const rangeVerge=joinedWalk&&opt.has('range-verge');
+const courtLinkMode=joinedWalk&&opt.has('court-links');
 const civicEast=joinedWalk&&opt.has('civic-east');
 const westArrival=joinedWalk&&opt.has('west-arrival');
 const northwestLanes=joinedWalk&&opt.has('northwest-lanes');
@@ -155,7 +157,7 @@ const sheltersProof=(plazaShelters||joinedWalk)?dressPlazaEdges({scene,floorY}):
 const jambsProof=(gateJambs||joinedWalk)?dressGateJambs({scene,base,floorY,excludeGates:joinedWalk?new Set(westArrival?['Park','West']:['Park']):new Set()}):null;
 const eastProof=eastOutside?await stageEastOutside({scene,floorY,transition:opt.has('east-transition')}):null;
 const recessProof=recessedBays?buildRecessedBays({scene,base,lots:townLots,floorY}):null;
-const pocketProof=plannedPockets?seedCourtTrees({scene,lots:townLots,floorY}):null;
+const pocketProof=(plannedPockets||courtLinkMode)?seedCourtTrees({scene,lots:townLots,floorY,includePockets:plannedPockets?null:new Set(['north lime tree','stable service pear'])}):null;
 const plasterProof=districtPlaster?weatherDistrictPlaster({scene,base,lots:townLots}):null;
 const yardFrontsProof=yardFronts?refurbishYardFronts({scene,base,lots:townLots,floorY}):null;
 const vergeTerraceProof=vergeTerraces?plantVergeTerraces({scene,floorY,outerTrees:landscapeProof?.trees??[]}):null;
@@ -170,7 +172,7 @@ const anchorProof=['anchored','cloth-court','linked-ward','town-walk'].includes(
 const parkCrown=(blockLook==='linked-ward'&&opt.has('park-threshold')||joinedWalk)?crownParkThreshold({scene,base,floorY}):null;
 const moversYard=(blockLook==='movers-yard'||joinedWalk)?rebuildMoversYard({scene,base,lots:townLots,floorY}):null;
 const watercourt=(blockLook==='range-watercourt'||joinedWalk)?rebuildRangeWatercourt({scene,base,lots:townLots,floorY}):null;
-const rebuiltStable=stableYard?renovateStableYard({scene,base,lots:townLots,floorY}):null;
+const rebuiltStable=stableYard?renovateStableYard({scene,base,lots:townLots,floorY,replaceRearSetts:courtLinkMode}):null;
 const mainStreet=mainRenovation?renovateMainStreet({scene,base,lots:townLots,floorY}):null;
 const civicGatehouses=civicEast?renovateCivicGatehouses({scene,base,lots:townLots,floorY}):null;
 const westArrivalProof=westArrival?renovateWestArrival({scene,base,floorY}):null;
@@ -178,6 +180,7 @@ const northwestProof=northwestLanes?rebuildNorthwestLanes({scene,lots:townLots,b
 const civicSquare=joinedWalk&&opt.has('civic-square')?fitCivicSquare({scene,base,floorY}):null;
 const marketRoofs=joinedWalk&&opt.has('market-roofs')?rebuildMarketRoofs({scene,base,lots:townLots,floorY}):null;
 const rangeVergeProof=rangeVerge?rebuildRangeVerge({scene,base,floorY}):null;
+const courtLinks=courtLinkMode?fitCourtLinks({scene,base,lots:townLots,floorY}):null;
 const wardLighting=blockMorning?tuneWardLight({T,scene,sun,renderer}):null;
 const townContact=joinedWalk&&opt.has('contact-light')?makeTownContactLight({T,scene,camera,sun,renderer}):null;
 const renderReview=()=>townContact?townContact.render():renderer.render(scene,camera);
@@ -289,7 +292,7 @@ window.walkWard=t=>{
  const aim=[Math.max(-127.38,x-7.8),2.5+.28*Math.sin(4.37*u),34.09+1.16*Math.sin(6.4*u)];
  return {...wardView('walk-ward',[x,y+1.7,z],aim,63),u,eye:[x,y+1.7,z],aim,sourceFloor:y};
 };
-window.reviewReceipt=()=>({bounds:[b0.min.toArray(),b0.max.toArray()],footprints,approaches:caseProof,frontages:frontageProof,civic:plazaProof,envelopes:envelopeProof,landscape:landscapeProof,gateLinks:gateLinkProof,wallFinish,roofline:rooflineProof,returns:streetReturnProof,stableCourt:stableCourtProof,parkLawns:parkLawnsProof,housingCorners:housingProof,curtainWalls:curtainProof,streetFabric:fabricProof,innerCourts:courtProof,residentialRoofs:profileProof,thresholds:thresholdProof,plazaShelters:sheltersProof,gateJambs:jambsProof,eastOutside:eastProof?.receipt??null,recessedBays:recessProof,courtTrees:pocketProof,districtPlaster:plasterProof,yardFronts:yardFrontsProof,vergeTerraces:vergeTerraceProof,wallSupports:supportsProof,exteriorAprons:apronsProof,moversPorches:moversPorchesProof,perimeterHouses:perimeterHouseProof,serviceSetts:serviceSettProof,blockStudy:blockStudyProof,parkGate:parkGateProof,parkThreshold:parkCrown,moversYard,watercourt,rebuiltStable,mainStreet,civicGatehouses,westArrivalProof,northwestProof,civicSquare,marketRoofs,rangeVergeProof,townContactLight:townContact?.receipt??null,joinedProof,blockAnchors:anchorProof,wardLighting,routeVisualReview:routeProof?.receipts??null,source:'Exact tracked Range Gate predecessor'});
+window.reviewReceipt=()=>({bounds:[b0.min.toArray(),b0.max.toArray()],footprints,approaches:caseProof,frontages:frontageProof,civic:plazaProof,envelopes:envelopeProof,landscape:landscapeProof,gateLinks:gateLinkProof,wallFinish,roofline:rooflineProof,returns:streetReturnProof,stableCourt:stableCourtProof,parkLawns:parkLawnsProof,housingCorners:housingProof,curtainWalls:curtainProof,streetFabric:fabricProof,innerCourts:courtProof,residentialRoofs:profileProof,thresholds:thresholdProof,plazaShelters:sheltersProof,gateJambs:jambsProof,eastOutside:eastProof?.receipt??null,recessedBays:recessProof,courtTrees:pocketProof,districtPlaster:plasterProof,yardFronts:yardFrontsProof,vergeTerraces:vergeTerraceProof,wallSupports:supportsProof,exteriorAprons:apronsProof,moversPorches:moversPorchesProof,perimeterHouses:perimeterHouseProof,serviceSetts:serviceSettProof,blockStudy:blockStudyProof,parkGate:parkGateProof,parkThreshold:parkCrown,moversYard,watercourt,rebuiltStable,mainStreet,civicGatehouses,westArrivalProof,northwestProof,civicSquare,marketRoofs,rangeVergeProof,courtLinks,townContactLight:townContact?.receipt??null,joinedProof,blockAnchors:anchorProof,wardLighting,routeVisualReview:routeProof?.receipts??null,source:'Exact tracked Range Gate predecessor'});
 window.reviewAt('range-in');
 if(joinedSurvey&&opt.has('review-controls'))mountTownWalkReview({reviewAt:window.reviewAt,walkTown:window.walkTown,joined:joinedWalk});
 document.documentElement.dataset.ready='true';

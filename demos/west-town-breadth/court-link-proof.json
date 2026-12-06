@@ -1,0 +1,356 @@
+{
+  "scope": "Opt-in player-height desktop and phone-layout Chromium review; no native or device release.",
+  "geometry": {
+    "visualOnly": true,
+    "receipts": [
+      {
+        "id": "court center",
+        "box": [
+          -75.86,
+          -66.6,
+          -31.88,
+          -19.22
+        ],
+        "stones": 579,
+        "beds": 579
+      },
+      {
+        "id": "court west threshold",
+        "box": [
+          -76.91,
+          -75.86,
+          -31.88,
+          -20.58
+        ],
+        "stones": 37,
+        "beds": 37
+      },
+      {
+        "id": "court east threshold",
+        "box": [
+          -66.6,
+          -65.1,
+          -31.88,
+          -21.02
+        ],
+        "stones": 63,
+        "beds": 63
+      },
+      {
+        "id": "court alley",
+        "box": [
+          -76.88,
+          -43.98,
+          -35.91,
+          -32.07
+        ],
+        "stones": 733,
+        "beds": 733
+      },
+      {
+        "id": "court throat",
+        "box": [
+          -74.61,
+          -68.31,
+          -32.07,
+          -31.88
+        ],
+        "stones": 23,
+        "beds": 23
+      },
+      {
+        "id": "stable main link",
+        "box": [
+          -31.02,
+          -9.02,
+          -36.73,
+          -32
+        ],
+        "stones": 454,
+        "beds": 454
+      },
+      {
+        "id": "stable cooling edge",
+        "box": [
+          -28.05,
+          -9.35,
+          -37.82,
+          -36.73
+        ],
+        "stones": 71,
+        "beds": 71
+      },
+      {
+        "id": "stable service edge",
+        "box": [
+          -29.83,
+          -9.16,
+          -32,
+          -31.12
+        ],
+        "stones": 75,
+        "beds": 75
+      }
+    ],
+    "originalPointChecks": 101,
+    "visualLiftChecks": 114,
+    "maxLift": 0.03799555067725305,
+    "leftAgainstOriginal": 124,
+    "triangles": 52910,
+    "endWall": {
+      "used": true,
+      "originalWallX": [
+        -8.600000381469727,
+        -8.600000381469727
+      ],
+      "floor": 0.012000000104308128,
+      "originalName": "east_south_walls_and_three_gates",
+      "height": 2.64,
+      "maximumVisualInsetIntoLane": 0.26,
+      "emitted": {
+        "oak": 164,
+        "limestone": 420,
+        "iron": 24
+      }
+    }
+  },
+  "originalJoinedRoutes": {
+    "routes": [
+      {
+        "key": "moversPark",
+        "length": 142,
+        "samples": 693,
+        "supportRange": [
+          0.012000000104308017,
+          0.09000000357627869
+        ],
+        "missing": 0
+      },
+      {
+        "key": "stableRange",
+        "length": 117,
+        "samples": 570,
+        "supportRange": [
+          0.012000000104308128,
+          0.09849999845027935
+        ],
+        "missing": 0
+      },
+      {
+        "key": "civic",
+        "length": 106,
+        "samples": 516,
+        "supportRange": [
+          0.05600000172853459,
+          0.0900000035762788
+        ],
+        "missing": 0
+      },
+      {
+        "key": "cloth",
+        "length": 30,
+        "samples": 150,
+        "supportRange": [
+          0.07000000029802311,
+          0.07199999690055858
+        ],
+        "missing": 0
+      }
+    ],
+    "totalSamples": 1929,
+    "missing": 0,
+    "navigationCertified": false
+  },
+  "knownReceiptDifferences": [
+    "courtTrees",
+    "rebuiltStable"
+  ],
+  "matched": {
+    "desktop": [
+      {
+        "key": "north-court-tree",
+        "viewport": [
+          1280,
+          740
+        ],
+        "changedPixelsBounds": [
+          0,
+          118,
+          1280,
+          740
+        ]
+      },
+      {
+        "key": "court-south-arrival",
+        "viewport": [
+          1280,
+          740
+        ],
+        "changedPixelsBounds": [
+          0,
+          191,
+          1280,
+          740
+        ]
+      },
+      {
+        "key": "court-to-north-lane",
+        "viewport": [
+          1280,
+          740
+        ],
+        "changedPixelsBounds": [
+          0,
+          464,
+          1280,
+          740
+        ]
+      },
+      {
+        "key": "north-lane-through",
+        "viewport": [
+          1280,
+          740
+        ],
+        "changedPixelsBounds": [
+          273,
+          381,
+          1280,
+          740
+        ]
+      },
+      {
+        "key": "stable-back-link",
+        "viewport": [
+          1280,
+          740
+        ],
+        "changedPixelsBounds": [
+          0,
+          207,
+          1280,
+          740
+        ]
+      },
+      {
+        "key": "stable-back-exit",
+        "viewport": [
+          1280,
+          740
+        ],
+        "changedPixelsBounds": [
+          0,
+          302,
+          1280,
+          740
+        ]
+      },
+      {
+        "key": "stable-service-recess",
+        "viewport": [
+          1280,
+          740
+        ],
+        "changedPixelsBounds": [
+          0,
+          344,
+          1276,
+          740
+        ]
+      }
+    ],
+    "portrait": [
+      {
+        "key": "north-court-tree",
+        "viewport": [
+          390,
+          760
+        ],
+        "changedPixelsBounds": [
+          0,
+          129,
+          390,
+          760
+        ]
+      },
+      {
+        "key": "court-south-arrival",
+        "viewport": [
+          390,
+          760
+        ],
+        "changedPixelsBounds": [
+          0,
+          481,
+          390,
+          760
+        ]
+      },
+      {
+        "key": "court-to-north-lane",
+        "viewport": [
+          390,
+          760
+        ],
+        "changedPixelsBounds": [
+          0,
+          483,
+          390,
+          760
+        ]
+      },
+      {
+        "key": "north-lane-through",
+        "viewport": [
+          390,
+          760
+        ],
+        "changedPixelsBounds": [
+          0,
+          392,
+          390,
+          760
+        ]
+      },
+      {
+        "key": "stable-back-link",
+        "viewport": [
+          390,
+          760
+        ],
+        "changedPixelsBounds": [
+          0,
+          237,
+          390,
+          760
+        ]
+      },
+      {
+        "key": "stable-back-exit",
+        "viewport": [
+          390,
+          760
+        ],
+        "changedPixelsBounds": [
+          0,
+          310,
+          390,
+          760
+        ]
+      },
+      {
+        "key": "stable-service-recess",
+        "viewport": [
+          390,
+          760
+        ],
+        "changedPixelsBounds": [
+          0,
+          354,
+          390,
+          760
+        ]
+      }
+    ]
+  }
+}

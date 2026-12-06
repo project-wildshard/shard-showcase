@@ -137,7 +137,7 @@ function coachFace(d,t,s,w,h,opt){
  corners(d,t,w,1.13,h,S.clone().lerp(D,.24),s.id*188);
  d.box('oak',w+.052,.195,.216,0,h-.104,.039,O,t);
 }
-function workyardGround(d,floorY){
+function workyardGround(d,floorY,replaceRearSetts){
  const strips=[
   {x0:-41.64,x1:-30.65,z0:-59.31,z1:-35.47,dir:0},
   {x0:-30.59,x1:-9.94,z0:-37.43,z1:-32.25,dir:1},
@@ -145,6 +145,7 @@ function workyardGround(d,floorY){
  const loam=C('#817464'),grit=C('#8c7c66'),flags=C('#a49983'),sections=[];
  const safe=(x,z)=>{const y=floorY(x,z);return y===null||y<-.07||y>.21?null:y;};
  for(const s of strips){
+  if(replaceRearSetts&&s.dir===1)continue;
   let grounded=0,stoneCount=0;
   const width=s.dir?s.z1-s.z0:s.x1-s.x0,start=s.dir?s.x0:s.z0,end=s.dir?s.x1:s.z1,edge=s.dir?s.z0:s.x0,n=21;
   const project=(x,z)=>s.dir?[z,x]:[x,z];
@@ -184,7 +185,7 @@ function workyardGround(d,floorY){
  }
  return sections;
 }
-export function renovateStableYard({scene,base,lots,floorY}){
+export function renovateStableYard({scene,base,lots,floorY,replaceRearSetts=false}){
  const picked=new Set(yards.map(s=>s.id)),lookup=new Map(),hidden=[],proof=[],back=[];
  const native=/^Stable_(rear_plaster|lime_plaster_wall(?:_1)?)(?:\d{3})?$/i;
  const fallback=/^Stable.*(rear.plaster|lime.plaster.wall)(?:[_.]00[1])?$/i;
@@ -225,7 +226,7 @@ export function renovateStableYard({scene,base,lots,floorY}){
   const y=floorY(x,z);if(y===null||y<-.07||y>.255)throw Error('Missing original stable rear path support '+[x,z,y]);
   route.push([x,y,z]);
  }
- const terrain=workyardGround(d,floorY),g=new T.Group();g.name='Procedural Stable rear wall and neighboring coach yard';const triangles=d.attach(g);
+ const terrain=workyardGround(d,floorY,replaceRearSetts),g=new T.Group();g.name='Procedural Stable rear wall and neighboring coach yard';const triangles=d.attach(g);
  for(const o of [...hidden,...back.map(p=>p.o)])o.visible=false;
  scene.add(g);
  return {houses:yards.map(x=>({id:x.id,label:x.label})),outerWalls:proof,route,terrain,triangles,sourceRenderMeshesReplaced:hidden.length+back.length,stableInteriorEdited:false,nativeGeometryChanged:false,collidersChanged:false};

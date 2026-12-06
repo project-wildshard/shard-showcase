@@ -705,3 +705,19 @@ support checks and unchanged prior route samples. These are staged
 art receipts, not a playable build or on-device check. The tall
 teal signs, the distant flat embankment and asphalt-like crosswalk
 edges remain obvious weaknesses. No view was promoted past 5/10.
+
+### W67 North Court and the Stable Link
+
+Add `&court-links` to the joined town-walk review. The North Court
+turning pocket, its two threshold edges, the north-alley throat and
+the passage behind the stables now use fitted stone geometry, not a
+printed paving grid. The Stable Link has wider flag courses along
+its edges. The original lime and pear planting pockets frame the new
+paving and stay outside the protected route. A shallow arched service panel at the covered east end
+sits only on an independently ray-checked original curtain-wall
+surface; it is not a new entrance. Plan bounds and visible floor
+support are kept; no original route or collider is changed.
+
+The seven player-height Chromium pairs and original support receipts
+are in `court-link-proof.json`. The image evidence is a staged review
+with matching desktop and portrait framing, not a native phone test.
