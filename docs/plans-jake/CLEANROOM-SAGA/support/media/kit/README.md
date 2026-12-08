@@ -70,7 +70,18 @@ browser.
 | `audio.html`          | The page `render.mjs` opens                |
 | `vite.audio.config.ts`| Its own dev server for that page           |
 | `render.mjs`          | Renders each edit's WAV                    |
+| `titles.mjs`          | Draws an edit's `titles` lines as PNGs     |
 | `cut.mjs`             | Cuts the trailers, posters, contact sheets |
+
+An edit in `cuts.json` may carry `titles`: lines laid over the
+footage, `{ at, beats, text, kicker?, place? }` in beats (`place` is
+`middle`, `low` or `high`). `titles.mjs <frames dir>` draws each as a
+transparent PNG in one browser, styled from the room's title screen
+(restyle its CSS to match, as for `card.js`), and `cut.mjs` lays each
+over its own frames with a short fade. `shoot.mjs all` runs it before
+the cut. An edit id names its files (`<name>-<id>s.mp4`), so a room
+with several edits names them like `main-45` or `world-30`; list their
+lengths in `floors.json` (`trailers.lengths`).
 
 ## Three views
 
