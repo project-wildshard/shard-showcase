@@ -1,20 +1,29 @@
 # Clean-room stats
 
-> Written by: Claude. Snapshot taken 2026-12-04 17:30 UTC. Since
-> 12-03 only Mossgate and Pine Hollow did new work (their round-2
-> re-shoots: $693 of Fable, 95 agent hours, about 900 commits); every
-> room also got a small docs commit. To refresh it, run
-> `python3 -I cleanroom-stats.py` (it's in this folder) on the Mac
-> mini and paste the tables in.
+> Written by: Claude. Two machines, added up. The **Mac mini** ran the
+> nine one-shots (11-25 to 12-04); its numbers are its last snapshot,
+> 2026-12-04 17:30 UTC, saved in [stats/mac-mini.csv](stats/mac-mini.csv).
+> It is powered down, so anything it ran after that snapshot isn't
+> counted. Its transcripts are on its own disk: Mossgate went from 533
+> to 1,456 commits between 12-04 and 12-07, and that run's spend is
+> missing. The **MacBook** (Jake's M5 Max) took over on 12-07 with the
+> Driftwood clean room: $558 of Fable, 93% of a week, between 12-07
+> 23:42 and 12-08 12:31 UTC. Its snapshot was taken 2026-12-08 14:00
+> UTC and is in [stats/macbook.csv](stats/macbook.csv).
+>
+> To refresh it, run `python3 -I cleanroom-stats.py --save` (it's in
+> this folder) on each machine that has run clean rooms. It rewrites
+> that machine's `stats/<machine>.csv` and prints the tables, with every
+> other machine's saved file added in. Commit the CSV and paste the tables in.
 > The Clean Room Stats dashboard
 > (https://claude.ai/artifact/4Q2cgSZtvm8uLR9BrNDkrt, private to
-> Jake) shows the whole saga, all nine rooms: totals, a room-by-day
-> heatmap, spend per room, every hour, and the Fable burn. Its data
+> Jake) shows the Mac mini's part only. It belongs to an account the
+> MacBook's Claude Code can't reach. Its data
 > is two CSVs,
-> `python3 -I cleanroom-stats.py --csv` (one row per room) and
-> `python3 -I cleanroom-hourly.py` (one row per room per hour), and
-> its page is [cleanroom-dashboard.html](cleanroom-dashboard.html).
-> To refresh it, re-upload both CSVs as its rooms and hourly files.
+> `python3 -I cleanroom-stats.py --csv` (one row per room, all
+> machines) and `python3 -I cleanroom-hourly.py` (one row per room per
+> hour, this machine only), and its page is
+> [cleanroom-dashboard.html](cleanroom-dashboard.html).
 > The older 12-01 dashboard
 > (https://claude.ai/artifact/1t9grTKtPKg3B52me6XnBz) belongs to an
 > account Claude Code here can't reach.
@@ -22,52 +31,85 @@
 Jake, 2026-11-30: *"lets start gathering some stats & data on each
 cleanroom loc, files, commits, fable, opus etc"*, then *"Fable hours
 is fun, fable turns is fun too. total agent hous is fun too"* and
-*"wallclock hours, agent hours, fable agent hours"*.
+*"wallclock hours, agent hours, fable agent hours"*. On 2026-12-08
+(A43): *"I want how much Fable, how many wall hours, how many agent
+hours to be multi-machine."*
+
+## By machine
+
+| Machine    | Fable $ | % of a week | Opus $ | Wall h | Agent h | Fable agent h |
+|------------|--------:|------------:|-------:|-------:|--------:|--------------:|
+| mac-mini   |   4,273 |        712% |  2,597 |  144.3 |   375.8 |         206.6 |
+| macbook    |     558 |         93% |    542 |    9.8 |    64.1 |          26.9 |
+| **total**  |   4,831 |        805% |  3,139 |  154.1 |   439.9 |         233.5 |
 
 ## Build
 
+From the MacBook's checkouts, which hold every room's whole history.
+Shots are on-disk screenshots, so the Mac mini's 12,000+ aren't here.
+
 | Clean room   |    Code |  Tests |  Files |  Shots | Commits |
 |--------------|--------:|-------:|-------:|-------:|--------:|
-| showcase     |  99,902 |      0 |  2,008 | 12,779 |     997 |
-| brasscap     | 102,972 |      0 |  1,622 |      0 |     572 |
-| mossgate     |  58,849 |      0 |  1,353 |    222 |     533 |
-| pine-hollow  |  59,180 |  6,809 |  1,332 |      0 |     570 |
-| nalati       |  49,805 |  5,210 |    615 |      0 |     247 |
-| signal-dunes |  51,658 |      0 |    743 |    301 |     138 |
-| sky-reach    |  51,000 |  9,830 |    726 |      0 |     169 |
-| driftwood    |  35,735 |  6,141 |    726 |    315 |     108 |
-| nine-dragon  |  28,154 |  1,999 |    615 |      0 |      69 |
-| **total**    | 537,255 | 29,989 |  9,740 | 13,617 |   3,403 |
+| showcase     |  99,903 |      0 |  2,008 |     14 |   1,000 |
+| brasscap     | 103,133 |      0 |  1,623 |      0 |     577 |
+| driftwood    |  69,575 | 11,678 |  3,795 |    107 |     398 |
+| mossgate     |  74,731 |      0 |  9,721 |      0 |   1,456 |
+| pine-hollow  |  59,181 |  6,809 |  1,333 |      0 |     574 |
+| nalati       |  49,806 |  5,210 |    615 |      0 |     251 |
+| signal-dunes |  51,659 |      0 |    743 |      0 |     142 |
+| sky-reach    |  51,001 |  9,830 |    726 |      0 |     173 |
+| nine-dragon  |  28,155 |  1,999 |    615 |      0 |      74 |
+| **total**    | 587,144 | 35,526 | 21,179 |    121 |   4,645 |
 
 ## Spend
 
-| Clean room   | Fable $ | Opus $ | $ per kLOC | First commit | Last commit |
-|--------------|--------:|-------:|-----------:|--------------|-------------|
-| showcase     |   1,174 |    583 |       11.8 | 11-25 02:41  | 12-04 11:45 |
-| brasscap     |   1,101 |    378 |       10.7 | 11-30 12:39  | 12-04 11:45 |
-| mossgate     |     533 |    597 |        9.0 | 11-30 12:10  | 12-04 11:45 |
-| pine-hollow  |     471 |    551 |        8.0 | 11-27 00:18  | 12-04 11:46 |
-| nalati       |     301 |    152 |        6.0 | 11-26 23:06  | 12-04 11:45 |
-| signal-dunes |     244 |    111 |        4.7 | 11-26 22:46  | 12-04 11:45 |
-| sky-reach    |     211 |    104 |        4.1 | 11-26 23:30  | 12-04 11:45 |
-| driftwood    |     152 |     91 |        4.3 | 11-26 23:58  | 12-04 11:45 |
-| nine-dragon  |      86 |     30 |        3.0 | 11-29 22:02  | 12-04 11:45 |
-| **total**    |   4,273 |  2,596 |        8.0 |              |             |
+The machine columns are Fable $.
+
+| Clean room   |  mac-mini |   macbook | Fable $ | Opus $ | $ per kLOC |
+|--------------|----------:|----------:|--------:|-------:|-----------:|
+| showcase     |     1,174 |         0 |   1,174 |    587 |       11.8 |
+| brasscap     |     1,101 |         0 |   1,101 |    380 |       10.7 |
+| driftwood    |       152 |       558 |     710 |    618 |       10.2 |
+| mossgate     |       533 |         0 |     533 |    605 |        7.1 |
+| pine-hollow  |       471 |         0 |     471 |    551 |        8.0 |
+| nalati       |       301 |         0 |     301 |    152 |        6.0 |
+| signal-dunes |       244 |         0 |     244 |    111 |        4.7 |
+| sky-reach    |       211 |         0 |     211 |    104 |        4.1 |
+| nine-dragon  |        86 |         0 |      86 |     30 |        3.1 |
+| **total**    |     4,273 |       558 |   4,831 |  3,139 |        8.2 |
 
 ## Time
 
-| Clean room   | Wallclock h | Agent h | Fable agent h | Fable turns | Prompts |
-|--------------|------------:|--------:|--------------:|------------:|--------:|
-| showcase     |        25.8 |    97.7 |          57.7 |       7,862 |      49 |
-| brasscap     |        25.7 |    76.2 |          53.5 |       7,590 |      26 |
-| mossgate     |        19.5 |    62.7 |          20.1 |       4,025 |      23 |
-| pine-hollow  |        20.4 |    56.7 |          22.0 |       3,276 |      21 |
-| nalati       |        12.9 |    22.1 |          11.8 |       2,184 |      26 |
-| signal-dunes |        15.9 |    23.9 |          17.4 |       1,566 |      28 |
-| sky-reach    |        13.3 |    19.2 |          13.3 |       1,449 |      18 |
-| driftwood    |         7.3 |    11.9 |           7.3 |         984 |      13 |
-| nine-dragon  |         3.5 |     5.4 |           3.5 |         442 |       9 |
-| **total**    |       144.3 |   375.7 |         206.6 |      29,378 |     213 |
+| Clean room   | Wall h | Agent h | Fable agent h | Fable turns | Prompts |
+|--------------|-------:|--------:|--------------:|------------:|--------:|
+| showcase     |   26.2 |    98.1 |          57.7 |       7,862 |      55 |
+| brasscap     |   26.0 |    76.5 |          53.5 |       7,590 |      31 |
+| driftwood    |   16.1 |    75.0 |          34.2 |       5,359 |      34 |
+| mossgate     |   19.8 |    63.0 |          20.1 |       4,025 |      25 |
+| pine-hollow  |   20.4 |    56.7 |          22.0 |       3,276 |      21 |
+| nalati       |   12.9 |    22.1 |          11.8 |       2,184 |      26 |
+| signal-dunes |   15.9 |    23.9 |          17.4 |       1,566 |      28 |
+| sky-reach    |   13.3 |    19.2 |          13.3 |       1,449 |      18 |
+| nine-dragon  |    3.5 |     5.4 |           3.5 |         442 |       9 |
+| **total**    |  154.1 |   439.9 |         233.5 |      33,753 |     247 |
+
+## Tokens
+
+| Clean room   | Fable Mtok | Fable out Mtok | Opus Mtok | Opus out Mtok |
+|--------------|-----------:|---------------:|----------:|--------------:|
+| showcase     |          – |              – |      6.4* |          0.1* |
+| brasscap     |          – |              – |      2.9* |          0.0* |
+| driftwood    |     965.7* |           5.3* |  1,605.0* |          5.4* |
+| mossgate     |          – |              – |     22.0* |          0.1* |
+| pine-hollow  |          – |              – |         – |             – |
+| nalati       |          – |              – |         – |             – |
+| signal-dunes |          – |              – |         – |             – |
+| sky-reach    |          – |              – |         – |             – |
+| nine-dragon  |          – |              – |         – |             – |
+| **total**    |     965.7* |           5.3* |  1,636.4* |          5.5* |
+
+\* The MacBook only. The Mac mini's snapshot has no token counts, and
+its transcripts are out of reach. – means no machine recorded any.
 
 ## How it's counted
 
@@ -79,8 +121,10 @@ is fun, fable turns is fun too. total agent hous is fun too"* and
   untested.
 - **Files** are git-tracked files. **Shots** are files under `shots/`
   on disk, mostly untracked screenshots.
-- **Commits** are the room's own local git history (`HEAD`). Commit
-  times are Mac mini local time.
+- **Commits** are the room's own local git history (`HEAD`) on the
+  machine that ran the script. Git history is shared, so commits and
+  code are never added across machines. Commit times are that
+  machine's local time.
 - **Fable $ and Opus $** come from the same transcript tally as
   [fable-usage.md](fable-usage.md): API list price, each message
   counted once. **$ per kLOC** is Fable $ per 1,000 lines of code.
@@ -99,3 +143,12 @@ is fun, fable turns is fun too. total agent hous is fun too"* and
   - **Fable turns** are Fable API calls, each message counted once.
   - **Prompts** are messages a person typed into the main session.
     Tool results and injected notices are left out.
+- **Machines.** Every machine's transcripts stay on that machine, so each
+  one saves a snapshot, `stats/<machine>.csv` (machine = hostname,
+  shortened in `fable-usage.py`'s ALIASES). Dollars, tokens, hours,
+  turns and prompts add up across the files. Wallclock adds up too:
+  the Mac mini and the MacBook never ran clean rooms at the same time.
+  A blank cell (the Mac mini's tokens) means not recorded, not zero.
+- **Tokens** are every token the calls billed: input, output, cache
+  writes and cache reads, each message once. Cache reads are most of
+  it. **out** is output tokens alone.

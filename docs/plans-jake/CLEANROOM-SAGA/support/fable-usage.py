@@ -1,8 +1,10 @@
-"""Fable (and Opus) spend per clean-room Claude Code session, at API list price.
+"""Fable (and Opus) spend per clean room, at API list price, across machines.
 
 Reads this machine's transcripts (~/.claude/projects/*-clean-room/**/*.jsonl,
 subagents included), counts each assistant message once (by message id) and
-prices its usage. Prints a markdown table for fable-usage.md.
+prices its usage. Adds the other machines' saved snapshots (stats/<machine>.csv,
+written by `cleanroom-stats.py --save` on each machine). Prints a markdown
+table for fable-usage.md.
 
   python3 -I fable-usage.py [--brief] [week_usd]
 
@@ -13,12 +15,23 @@ prices its usage. Prints a markdown table for fable-usage.md.
 list-price dollars; each zone's % of a week is its Fable $ over that.
 """
 import collections
+import csv
 import json
+import os
 import pathlib
+import re
+import socket
 import sys
 
+HERE = pathlib.Path(__file__).resolve().parent
+DEMOS = pathlib.Path.home() / "projects" / "game-demos"
 ROOT = pathlib.Path.home() / ".claude" / "projects"
-PREFIX = "-Users-jakeverbaten-projects-game-demos-"
+# Claude Code names a project's transcript folder after its path, every
+# character other than a letter or digit turned into "-".
+PREFIX = re.sub(r"[^A-Za-z0-9]", "-", str(DEMOS)) + "-"
+STATS = HERE / "stats"
+# Hostnames to the short names the stats/ files use.
+ALIASES = {"jakes-personal-macbook-m5-max": "macbook"}
 
 # $/MTok list price: input, output, cache write 5m, cache write 1h, cache read.
 RATES = {
@@ -27,6 +40,27 @@ RATES = {
     "claude-sonnet-5-5": (2, 10, 2.5, 4, 0.10),
     "claude-haiku-5-5": (0.10, 0.50, 0.125, 0.20, 0.01),
 }
+
+
+def machine():
+    """This machine's short name: $CLEANROOM_MACHINE, else its hostname."""
+    h = os.environ.get("CLEANROOM_MACHINE") or socket.gethostname().split(".")[0].lower()
+    return ALIASES.get(h, h)
+
+
+def saved():
+    """The other machines' snapshots: {machine: {room: row}}, row values as strings."""
+    out = {}
+    for f in sorted(STATS.glob("*.csv")):
+        if f.stem != machine():
+            with f.open() as fh:
+                out[f.stem] = {r["room"]: r for r in csv.DictReader(fh)}
+    return out
+
+
+def num(v):
+    """A saved CSV cell as a number; blank (not recorded) is None."""
+    return float(v) if v not in (None, "") else None
 
 
 def cost(model, u):
@@ -39,8 +73,16 @@ def cost(model, u):
     return usd * (2 if u.get("speed") == "fast" else 1)
 
 
+TOKEN_KEYS = ("input_tokens", "output_tokens", "cache_creation_input_tokens", "cache_read_input_tokens")
+
+
 def tally():
-    seen, usd, span = set(), collections.defaultdict(float), {}
+    """This machine's (zone, family) -> list $, Fable span per zone, and tokens.
+
+    tokens[(zone, family)] is every token the calls billed (input, output,
+    cache writes and cache reads); tokens[(zone, family + "_out")] is output only.
+    """
+    seen, usd, span, tokens = set(), collections.defaultdict(float), {}, collections.Counter()
     for f in ROOT.glob(PREFIX + "*-clean-room/**/*.jsonl"):
         zone = f.relative_to(ROOT).parts[0][len(PREFIX):-len("-clean-room")].replace("-zone", "")
         for line in f.open(errors="replace"):
@@ -56,31 +98,47 @@ def tally():
             seen.add(m.get("id"))
             family = model.split("-")[1]
             usd[(zone, family)] += cost(model, u)
+            tokens[(zone, family)] += sum(u.get(k, 0) or 0 for k in TOKEN_KEYS)
+            tokens[(zone, family + "_out")] += u.get("output_tokens", 0) or 0
             if family == "fable" and d.get("timestamp"):
                 a, b = span.get(zone, (d["timestamp"], d["timestamp"]))
                 span[zone] = (min(a, d["timestamp"]), max(b, d["timestamp"]))
-    return usd, span
+    return usd, span, tokens
+
+
+def fable_by_machine():
+    """{machine: {zone: Fable $}}, this machine live, the others from stats/."""
+    usd, _, _ = tally()
+    out = {m: {z: num(r["fable_usd"]) or 0 for z, r in rows.items()} for m, rows in saved().items()}
+    out[machine()] = {z: v for (z, fam), v in usd.items() if fam == "fable"}
+    return out
 
 
 def main():
     args = [a for a in sys.argv[1:] if a != "--brief"]
     week = float(args[0]) if args else 600.0
-    usd, span = tally()
-    zones = sorted({z for z, _ in usd}, key=lambda z: -usd[(z, "fable")])
-    fable_total = sum(usd[(z, "fable")] for z in zones)
+    by = fable_by_machine()
+    here = machine()
+    machines = sorted(by, key=lambda m: (m == here, m))  # this machine last
+    zones = {z for m in by for z in by[m]}
+    total = {z: sum(by[m].get(z, 0) for m in by) for z in zones}
+    zones = sorted(zones, key=lambda z: -total[z])
+    grand = sum(total.values())
     if "--brief" in sys.argv:
-        if zones:
-            print(f"-- Fable in clean rooms: {100 * fable_total / week:.0f}% of a ${week:,.0f} week"
-                  f" (${fable_total:,.0f} list); docs/plans-jake/CLEANROOM-SAGA/support/fable-usage.md --")
+        if by[here]:
+            print(f"-- Fable in clean rooms: {100 * grand / week:.0f}% of a ${week:,.0f} week"
+                  f" (${grand:,.0f} list, ${sum(by[here].values()):,.0f} on {here});"
+                  f" docs/plans-jake/CLEANROOM-SAGA/support/fable-usage.md --")
         return
-    print(f"| Clean room   | Fable $ | % of a week | Opus $ | Fable from–to (UTC) |")
-    print(f"|--------------|---------|-------------|--------|---------------------|")
-    for z in zones:
-        f, o = usd[(z, "fable")], usd[(z, "opus")]
-        a, b = span.get(z, ("", ""))
-        print(f"| {z:<12} | {f:7,.0f} | {100 * f / week:10.0f}% | {o:6,.0f} | {a[5:10]} → {b[5:10]}       |")
-    opus_total = sum(usd[(z, 'opus')] for z in zones)
-    print(f"| **total**    | {fable_total:7,.0f} | {100 * fable_total / week:10.0f}% | {opus_total:6,.0f} |                     |")
+    cols = "".join(f" {m[:10]:>10} |" for m in machines)
+    print(f"| Clean room   |{cols} Fable $ | % of a week |")
+    print(f"|--------------|{'-----------:|' * len(machines)}--------:|------------:|")
+    for z in zones + ["**total**"]:
+        vals = ({m: by[m].get(z, 0) for m in machines} if z != "**total**"
+                else {m: sum(by[m].values()) for m in machines})
+        t = total[z] if z != "**total**" else grand
+        cells = "".join(f" {vals[m]:>10,.0f} |" for m in machines)
+        print(f"| {z:<12} |{cells} {t:>7,.0f} | {100 * t / week:>10.0f}% |")
     print(f"\nOne weekly Fable allowance taken as ${week:,.0f} at list price.")
 
 

@@ -1,10 +1,14 @@
-"""Stats per clean room: code, files, commits, Fable and Opus spend.
+"""Stats per clean room: code, files, commits, Fable and Opus spend, across machines.
 
 Reads each ~/projects/game-demos/<zone>-clean-room checkout (git and
 cloc, read-only) and this machine's Claude Code transcripts (through
-fable-usage.py's tally). Prints markdown tables for cleanroom-stats.md.
+fable-usage.py's tally). Spend, tokens and hours add in every other
+machine's saved snapshot, stats/<machine>.csv; code and commits come from
+this machine's checkouts alone (git history is shared, so it isn't added).
+Prints markdown tables for cleanroom-stats.md.
 
   python3 -I cleanroom-stats.py          # markdown tables
+  python3 -I cleanroom-stats.py --save   # also write this machine's stats/<machine>.csv
   python3 -I cleanroom-stats.py --csv    # one CSV row per room, every column
 
 Code is cloc's count of code lines (no blanks or comments) in
@@ -131,62 +135,176 @@ def room_stats(room):
     return s
 
 
+# A machine's saved snapshot (stats/<machine>.csv): spend and time per room.
+SAVED = ["room", "fable_usd", "opus_usd", "fable_tokens", "fable_out_tokens", "opus_tokens",
+         "opus_out_tokens", "fable_from", "fable_to", "wallclock_h", "agent_h", "fable_agent_h",
+         "fable_turns", "prompts"]
+TEXT = ("room", "fable_from", "fable_to")
+SUMS = [k for k in SAVED if k not in TEXT]
+
+
+def zone_of(room):
+    return room.name[: -len("-clean-room")].replace("-zone", "")
+
+
+def live():
+    """This machine's spend and time per room, from its own transcripts."""
+    usd, span, tok = fable_usage.tally()
+    rows = {}
+    for room in sorted(DEMOS.glob("*-clean-room")):
+        z = zone_of(room)
+        t = time_stats(fable_usage.ROOT / (fable_usage.PREFIX + room.name))
+        a, b = span.get(z, ("", ""))
+        rows[z] = {"room": z, "fable_usd": round(usd[(z, "fable")], 2),
+                   "opus_usd": round(usd[(z, "opus")], 2),
+                   "fable_tokens": tok[(z, "fable")], "fable_out_tokens": tok[(z, "fable_out")],
+                   "opus_tokens": tok[(z, "opus")], "opus_out_tokens": tok[(z, "opus_out")],
+                   "fable_from": a[:16].replace("T", " "), "fable_to": b[:16].replace("T", " "),
+                   "wallclock_h": round(t["wall_h"], 2), "agent_h": round(t["agent_h"], 2),
+                   "fable_agent_h": round(t["fable_h"], 2), "fable_turns": t["fable_calls"],
+                   "prompts": t["prompts"]}
+    return rows
+
+
+def save(rows):
+    """Write this machine's snapshot, stats/<machine>.csv, for the other machines to add in."""
+    fable_usage.STATS.mkdir(exist_ok=True)
+    path = fable_usage.STATS / f"{fable_usage.machine()}.csv"
+    with path.open("w", newline="") as fh:
+        w = csv.DictWriter(fh, SAVED, lineterminator="\n")
+        w.writeheader()
+        w.writerows(sorted(rows.values(), key=lambda r: (-r["fable_usd"], r["room"])))
+    print(f"wrote {path.relative_to(HERE)}", file=sys.stderr)
+
+
+def by_machine():
+    """{machine: {room: row}}: the other machines' saved snapshots, and this one live."""
+    out = {m: {z: {k: r[k] if k in TEXT else fable_usage.num(r[k]) for k in SAVED}
+               for z, r in rows.items()}
+           for m, rows in fable_usage.saved().items()}
+    here = live()
+    out[fable_usage.machine()] = here
+    return out, here
+
+
+def combine(machines):
+    """One row per room: every machine's spend and time added up.
+
+    A cell a machine didn't record (blank in its CSV, like the Mac mini's
+    tokens) adds nothing; the room's `partial` set names those columns.
+    Wallclock adds up too: machines that never ran at the same time
+    can't double count.
+    """
+    rooms = {}
+    for rows in machines.values():
+        for z, r in rows.items():
+            c = rooms.setdefault(z, {"room": z, "fable_from": "", "fable_to": "", "partial": set(),
+                                     **{k: 0 for k in SUMS}})
+            for k in SUMS:
+                if r[k] is None:
+                    c["partial"].add(k)
+                else:
+                    c[k] += r[k]
+            if r["fable_from"]:
+                c["fable_from"] = min(x for x in (c["fable_from"], r["fable_from"]) if x)
+            c["fable_to"] = max(c["fable_to"], r["fable_to"])
+    return rooms
+
+
+BUILD = {"code": 0, "src": 0, "tests": 0, "tools": 0, "other": 0, "files": 0, "shots": 0,
+         "commits": 0, "first": "", "last": ""}
+
+
 def write_csv(rows):
-    """Every column for the Clean Room Stats dashboard (its rooms dataset)."""
-    out = csv.writer(sys.stdout)
+    """Every column for the Clean Room Stats dashboard (its rooms dataset), all machines added."""
+    out = csv.writer(sys.stdout, lineterminator="\n")
     out.writerow(["room", "code", "src", "tests", "tools", "other", "typescript", "files", "shots",
                   "commits", "first_commit", "last_commit", "fable_usd", "opus_usd", "week_pct",
                   "fable_from", "fable_to", "wallclock_h", "agent_h", "fable_agent_h",
-                  "fable_turns", "prompts"])
+                  "fable_turns", "prompts", "fable_tokens", "fable_out_tokens", "opus_tokens",
+                  "opus_out_tokens"])
     for s in rows:
-        out.writerow([s["zone"], s["code"], s["src"], s["tests"], s["tools"], s["other"],
+        out.writerow([s["room"], s["code"], s["src"], s["tests"], s["tools"], s["other"],
                       s["langs"].get("TypeScript", 0), s["files"], s["shots"], s["commits"],
-                      s["first"], s["last"], round(s["fable"], 2), round(s["opus"], 2),
-                      round(100 * s["fable"] / 600, 1), s["fable_from"], s["fable_to"],
-                      round(s["wall_h"], 2), round(s["agent_h"], 2), round(s["fable_h"], 2),
-                      s["fable_calls"], s["prompts"]])
+                      s["first"], s["last"], round(s["fable_usd"], 2), round(s["opus_usd"], 2),
+                      round(100 * s["fable_usd"] / 600, 1), s["fable_from"], s["fable_to"],
+                      round(s["wallclock_h"], 2), round(s["agent_h"], 2),
+                      round(s["fable_agent_h"], 2), int(s["fable_turns"]), int(s["prompts"]),
+                      int(s["fable_tokens"]), int(s["fable_out_tokens"]), int(s["opus_tokens"]),
+                      int(s["opus_out_tokens"])])
 
 
 def main():
-    usd, span = fable_usage.tally()
-    rooms = sorted(DEMOS.glob("*-clean-room"))
-    rows = []
-    for room in rooms:
-        zone = room.name[: -len("-clean-room")].replace("-zone", "")
-        s = room_stats(room)
-        s["zone"] = zone
-        s["fable"], s["opus"] = usd[(zone, "fable")], usd[(zone, "opus")]
-        s.update(time_stats(fable_usage.ROOT / (fable_usage.PREFIX + room.name)))
-        s["fable_from"], s["fable_to"] = (t[:16].replace("T", " ") for t in span.get(zone, ("", "")))
-        rows.append(s)
-    rows.sort(key=lambda s: -s["fable"])
+    machines, here = by_machine()
+    if "--save" in sys.argv:
+        save(here)
+    rooms = combine(machines)
+    for room in sorted(DEMOS.glob("*-clean-room")):  # live() gave every checkout a row
+        rooms[zone_of(room)].update(room_stats(room))  # code and commits: this machine's checkout
+    for s in rooms.values():
+        for k, v in BUILD.items():
+            s.setdefault(k, v)
+        s.setdefault("langs", collections.Counter())
+    rows = sorted(rooms.values(), key=lambda s: -s["fable_usd"])
     if "--csv" in sys.argv:
         return write_csv(rows)
 
-    t = {k: sum(s[k] for s in rows) for k in ("code", "tests", "files", "shots", "commits",
-                                               "fable", "opus")}
-    t.update(zone="**total**", first="", last="")
-    per = lambda s: f"{1000 * s['fable'] / s['code']:,.1f}" if s["code"] else "–"
+    names = sorted(machines, key=lambda m: (m == fable_usage.machine(), m))  # this machine last
+    t = {k: sum(s[k] for s in rows) for k in ["code", "tests", "files", "shots", "commits"] + SUMS}
+    t["room"] = "**total**"
+    for m in names:
+        t[m] = sum(r["fable_usd"] or 0 for r in machines[m].values())
+    for s in rows:
+        for m in names:
+            r = machines[m].get(s["room"])
+            s[m] = (r["fable_usd"] or 0) if r else 0
+    per = lambda s: f"{1000 * s['fable_usd'] / s['code']:,.1f}" if s["code"] else "–"
+    t["partial"] = set().union(*(s["partial"] for s in rows))
+
+    def mtok(s, k):
+        """Millions of tokens; '–' where no machine recorded any, '*' where some didn't."""
+        if k in s["partial"]:
+            return f"{s[k] / 1e6:,.1f}*" if s[k] else "–"
+        return f"{s[k] / 1e6:,.1f}"
 
     print("| Clean room   |    Code |  Tests |  Files |  Shots | Commits |")
     print("|--------------|--------:|-------:|-------:|-------:|--------:|")
     for s in rows + [t]:
-        print(f"| {s['zone']:<12} | {s['code']:>7,} | {s['tests']:>6,} | {s['files']:>6,} "
+        print(f"| {s['room']:<12} | {s['code']:>7,} | {s['tests']:>6,} | {s['files']:>6,} "
               f"| {s['shots']:>6,} | {s['commits']:>7,} |")
     print()
-    print("| Clean room   | Fable $ | Opus $ | $ per kLOC | First commit | Last commit |")
-    print("|--------------|--------:|-------:|-----------:|--------------|-------------|")
+    cols = "".join(f" {m[:9]:>9} |" for m in names)
+    print(f"| Clean room   |{cols} Fable $ | Opus $ | $ per kLOC |")
+    print(f"|--------------|{'----------:|' * len(names)}--------:|-------:|-----------:|")
     for s in rows + [t]:
-        print(f"| {s['zone']:<12} | {s['fable']:>7,.0f} | {s['opus']:>6,.0f} | {per(s):>10} "
-              f"| {s['first']:<12} | {s['last']:<11} |")
+        cells = "".join(f" {s[m]:>9,.0f} |" for m in names)
+        print(f"| {s['room']:<12} |{cells} {s['fable_usd']:>7,.0f} | {s['opus_usd']:>6,.0f} "
+              f"| {per(s):>10} |")
     print()
-    print("| Clean room   | Wallclock h | Agent h | Fable agent h | Fable turns | Prompts |")
-    print("|--------------|------------:|--------:|--------------:|------------:|--------:|")
-    for k in ("fable_h", "agent_h", "wall_h", "fable_calls", "prompts"):
-        t[k] = sum(s[k] for s in rows)
+    print("| Clean room   | Wall h | Agent h | Fable agent h | Fable turns | Prompts |")
+    print("|--------------|-------:|--------:|--------------:|------------:|--------:|")
     for s in rows + [t]:
-        print(f"| {s['zone']:<12} | {s['wall_h']:>11,.1f} | {s['agent_h']:>7,.1f} "
-              f"| {s['fable_h']:>13,.1f} | {s['fable_calls']:>11,} | {s['prompts']:>7,} |")
+        print(f"| {s['room']:<12} | {s['wallclock_h']:>6,.1f} | {s['agent_h']:>7,.1f} "
+              f"| {s['fable_agent_h']:>13,.1f} | {s['fable_turns']:>11,.0f} "
+              f"| {s['prompts']:>7,.0f} |")
+    print()
+    print("| Clean room   | Fable Mtok | Fable out Mtok | Opus Mtok | Opus out Mtok |")
+    print("|--------------|-----------:|---------------:|----------:|--------------:|")
+    for s in rows + [t]:
+        print(f"| {s['room']:<12} | {mtok(s, 'fable_tokens'):>10} "
+              f"| {mtok(s, 'fable_out_tokens'):>14} | {mtok(s, 'opus_tokens'):>9} "
+              f"| {mtok(s, 'opus_out_tokens'):>13} |")
+    print("\n\\* Only the machines that recorded tokens; – none did.\n")
+    print("| Machine    | Fable $ | % of a week | Opus $ | Wall h | Agent h | Fable agent h |")
+    print("|------------|--------:|------------:|-------:|-------:|--------:|--------------:|")
+    for m in names + ["**total**"]:
+        rs = list(machines[m].values()) if m in machines else [r for x in machines.values()
+                                                               for r in x.values()]
+        g = lambda k: sum(r[k] or 0 for r in rs)
+        print(f"| {m[:10]:<10} | {g('fable_usd'):>7,.0f} | {100 * g('fable_usd') / 600:>10.0f}% "
+              f"| {g('opus_usd'):>6,.0f} | {g('wallclock_h'):>6,.1f} | {g('agent_h'):>7,.1f} "
+              f"| {g('fable_agent_h'):>13,.1f} |")
+
 
 if __name__ == "__main__":
     main()
