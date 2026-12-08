@@ -20,6 +20,10 @@
 > (`b8bb72d9`, projects 7.23) in the room. Board re-published:
 > https://claude.ai/artifact/GVAvWC6wRhBRP9ohU8MnNu (the links below
 > no longer open from this account).
+> The nine rooms' latest rounds, best per category with shots:
+> https://claude.ai/artifact/7G31FK5WH9gMsN9oWaX7Ho (built from
+> `board/data.json`; Jake couldn't open the board link, so a
+> self-contained copy went to him as a file).
 > Open: ZR11 (re-review each room after its next run). Ask: A28.
 
 Saga: [cleanroom saga](2026-11-26-opus-cleanroom-saga-master-PLAN.md),
