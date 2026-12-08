@@ -19,3 +19,9 @@ the mast (a lens riding over the rail fixed it), and supers that
 silently came out empty because a Blob POST tripped a CORS preflight.
 
 The old cuts stay as they are since the showcase site points at them.
+
+Later: Jake saw a black first frame on the 45 s cut. I'd faded main
+and world in from black, and the first frame is what a player shows
+as the cover. Fades gone (room dca81c8). Re-cutting meant re-recording
+every shot, because I'd deleted the frames as soon as it pushed: keep
+them until Jake has watched.
