@@ -258,9 +258,26 @@ shard-showcase D44 (D38 settled).
 - Asked: anything not touched?
 - Captured: "No, wrap it up".
 
+### Round 2 (2026-12-08, after WASM-HOST finished)
+
+- Asked: who builds, now that WASM-HOST's lanes are idle? Captured:
+  "three fresh ones right, those 3 idle opus lanes are gone right ?
+  they are closed". Yes: their hc terminals are plain shells now.
+  Three fresh Opus lanes (as HD15).
+- Asked: approve all now or phase by phase? Captured: "bro we got to
+  ask questions and review, approval is slast step only bruv". No
+  approval question until the questions and review are done.
+- Asked: who signs off each schema? Captured: Codex reviews each
+  against COVERAGE.md; Jake sees it on the phase page; the lane does
+  not wait for him.
+- Asked: refresh the review page first? Captured: no, he reads the
+  plan.
+- Jake asked for a subagent check that WASM-HOST really finished:
+  every shard and shardfile on v2, v0 and v1 deleted from engine.
+  Running.
+
 ## Parking lot (tangents / parallel threads)
 
 ## Open flags (pending input)
 
-- HA0's COVERAGE.md (running) may add G-rows or change verdicts; it
-  comes back to Jake as one review page before approval.
+- HA0 is done (meta a9de9dc36). Open: the WASM-HOST check (round 2).
