@@ -17,3 +17,20 @@ see ZR17). One catch for the lane: the remaster edited the room's own
 room-only helpers), so the brief says use the room's tools and don't
 copy the master kit over them. Ports 5400 (media), 5401 (Opus), 5402
 (Codex).
+
+## Later: the round landed
+
+The media lane shot the whole library in about 20 minutes on three
+browsers, the first full room on the fast kit with fast pump on, and
+37 minutes of agent time in all. Its lessons (a pool that gives up on
+a three-browser crash, audio as a hidden fourth browser, a second port
+for the render) are for FM15.
+
+R3 merged at 6.94, a hair under R2's 7.07, though the remaster
+plainly lifted the look. Polish fell to 6.0: Codex found you can jump
+past Maeve straight into the level-18 Long Stair at level 3, and the
+merger reproduced it twice. Opus's "mudlurks can't be hit" was the
+wrong place (no mudlurks in the bog); its respawn bug was real. The
+rebuilt catalogue and pairs only rewrapped, so the pairs were left
+alone. The old board links are dead from this account, so the board
+is a new artifact.

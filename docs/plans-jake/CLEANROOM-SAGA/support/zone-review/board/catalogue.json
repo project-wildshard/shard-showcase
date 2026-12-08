@@ -2,7 +2,7 @@
  "G1": {
   "best": [
    "Cratefall R3",
-   "Mossgate R2"
+   "Mossgate R3"
   ],
   "max": 8,
   "nobody": false,
@@ -13,7 +13,7 @@
   "best": [
    "Brasscap R2",
    "Cratefall R3",
-   "Mossgate R2",
+   "Mossgate R3",
    "Pine Hollow R2 (clean room)",
    "Driftwood (engine)"
   ],
@@ -36,7 +36,7 @@
   "best": [
    "Brasscap R2",
    "Cratefall R3",
-   "Mossgate R2",
+   "Mossgate R3",
    "Nalati (clean room)",
    "Pine Hollow R2 (clean room)",
    "Sky Reach",
@@ -51,7 +51,7 @@
   "best": [
    "Brasscap R2",
    "Driftwood (clean room)",
-   "Mossgate R2",
+   "Mossgate R3",
    "Nine Dragon (clean room)",
    "Pine Hollow R2 (clean room)",
    "Signal Dunes"
@@ -65,7 +65,7 @@
   "best": [
    "Cratefall R3",
    "Driftwood (clean room)",
-   "Mossgate R2",
+   "Mossgate R3",
    "Nine Dragon (clean room)"
   ],
   "max": 7,
@@ -77,7 +77,7 @@
   "best": [
    "Brasscap R2",
    "Cratefall R3",
-   "Mossgate R2",
+   "Mossgate R3",
    "Nine Dragon (clean room)"
   ],
   "max": 7,
@@ -90,7 +90,7 @@
    "Brasscap R2",
    "Cratefall R3",
    "Driftwood (clean room)",
-   "Mossgate R2",
+   "Mossgate R3",
    "Nalati (clean room)",
    "Nine Dragon (clean room)",
    "Pine Hollow R2 (clean room)",
@@ -105,6 +105,7 @@
  "W3": {
   "best": [
    "Brasscap R2",
+   "Mossgate R3",
    "Nalati (clean room)",
    "Nine Dragon (clean room)",
    "Signal Dunes"
@@ -118,7 +119,7 @@
   "best": [
    "Brasscap R2",
    "Cratefall R3",
-   "Mossgate R2",
+   "Mossgate R3",
    "Nalati (clean room)",
    "Nine Dragon (clean room)",
    "Signal Dunes"
@@ -131,6 +132,7 @@
  "W5": {
   "best": [
    "Cratefall R3",
+   "Mossgate R3",
    "Nalati (clean room)"
   ],
   "max": 8,
@@ -140,8 +142,7 @@
  },
  "W6": {
   "best": [
-   "Cratefall R3",
-   "Mossgate R2"
+   "Cratefall R3"
   ],
   "max": 8,
   "nobody": false,
@@ -151,7 +152,6 @@
  "W7": {
   "best": [
    "Brasscap R2",
-   "Mossgate R2",
    "Nine Dragon (clean room)",
    "Sky Reach",
    "Driftwood (engine)"
@@ -172,9 +172,12 @@
  },
  "W9": {
   "best": [
-   "Mossgate R2"
+   "Brasscap R2",
+   "Cratefall R3",
+   "Mossgate R3",
+   "Pine Hollow R2 (clean room)"
   ],
-  "max": 8,
+  "max": 7,
   "nobody": false,
   "outside": "",
   "engine": ""
@@ -206,7 +209,7 @@
    "Brasscap R2",
    "Cratefall R3",
    "Driftwood (clean room)",
-   "Mossgate R2",
+   "Mossgate R3",
    "Nalati (clean room)",
    "Nine Dragon (clean room)",
    "Signal Dunes",
@@ -221,7 +224,7 @@
  "M1": {
   "best": [
    "Cratefall R3",
-   "Mossgate R2",
+   "Mossgate R3",
    "Pine Hollow R2 (clean room)"
   ],
   "max": 7,
@@ -233,7 +236,6 @@
   "best": [
    "Brasscap R2",
    "Cratefall R3",
-   "Mossgate R2",
    "Nine Dragon (clean room)",
    "Pine Hollow R2 (clean room)"
   ],
@@ -246,7 +248,7 @@
   "best": [
    "Brasscap R2",
    "Cratefall R3",
-   "Mossgate R2",
+   "Mossgate R3",
    "Nalati (clean room)",
    "Pine Hollow R2 (clean room)",
    "Signal Dunes",
@@ -259,7 +261,8 @@
  },
  "M4": {
   "best": [
-   "Brasscap R2"
+   "Brasscap R2",
+   "Mossgate R3"
   ],
   "max": 8,
   "nobody": false,
@@ -268,7 +271,7 @@
  },
  "M5": {
   "best": [
-   "Mossgate R2",
+   "Mossgate R3",
    "Pine Hollow R2 (clean room)",
    "Signal Dunes"
   ],
@@ -281,7 +284,7 @@
   "best": [
    "Brasscap R2",
    "Cratefall R3",
-   "Mossgate R2",
+   "Mossgate R3",
    "Signal Dunes"
   ],
   "max": 7,
@@ -300,15 +303,21 @@
  },
  "M8": {
   "best": [
-   "Mossgate R2"
+   "Brasscap R2",
+   "Cratefall R3",
+   "Mossgate R3",
+   "Nalati (clean room)",
+   "Nine Dragon (clean room)",
+   "Sky Reach"
   ],
-  "max": 8,
+  "max": 7,
   "nobody": false,
   "outside": "",
   "engine": "a movement kit (sprint, jump, roll, climb, mounts) with one tuned feel."
  },
  "M9": {
   "best": [
+   "Mossgate R3",
    "Pine Hollow R2 (clean room)"
   ],
   "max": 8,
@@ -319,7 +328,6 @@
  "M10": {
   "best": [
    "Cratefall R3",
-   "Mossgate R2",
    "Nalati (clean room)",
    "Pine Hollow R2 (clean room)"
   ],
@@ -330,8 +338,7 @@
  },
  "M11": {
   "best": [
-   "Cratefall R3",
-   "Mossgate R2"
+   "Cratefall R3"
   ],
   "max": 8,
   "nobody": false,
@@ -340,26 +347,18 @@
  },
  "M12": {
   "best": [
-   "Brasscap R2",
-   "Cratefall R3",
-   "Mossgate R2",
-   "Nalati (clean room)",
-   "Nine Dragon (clean room)",
-   "Pine Hollow R2 (clean room)",
-   "Driftwood (engine)"
+   "Mossgate R3"
   ],
-  "max": 7,
+  "max": 8,
   "nobody": false,
   "outside": "",
   "engine": ""
  },
  "A1": {
   "best": [
-   "Brasscap R2",
-   "Cratefall R3",
-   "Mossgate R2"
+   "Mossgate R3"
   ],
-  "max": 7,
+  "max": 8,
   "nobody": false,
   "outside": "",
   "engine": ""
@@ -367,7 +366,7 @@
  "A2": {
   "best": [
    "Cratefall R3",
-   "Mossgate R2",
+   "Mossgate R3",
    "Nine Dragon (clean room)"
   ],
   "max": 7,
@@ -379,7 +378,7 @@
   "best": [
    "Brasscap R2",
    "Driftwood (clean room)",
-   "Mossgate R2",
+   "Mossgate R3",
    "Nine Dragon (clean room)"
   ],
   "max": 7,
@@ -389,8 +388,7 @@
  },
  "A4": {
   "best": [
-   "Cratefall R3",
-   "Mossgate R2"
+   "Cratefall R3"
   ],
   "max": 8,
   "nobody": false,
@@ -402,7 +400,7 @@
    "Brasscap R2",
    "Cratefall R3",
    "Driftwood (clean room)",
-   "Mossgate R2",
+   "Mossgate R3",
    "Nalati (clean room)"
   ],
   "max": 7,
@@ -423,20 +421,20 @@
  },
  "A7": {
   "best": [
-   "Brasscap R2",
-   "Cratefall R3",
-   "Pine Hollow R2 (clean room)"
+   "Mossgate R3"
   ],
-  "max": 6,
-  "nobody": true,
-  "outside": "A WoW or GW2 hub: NPCs on routines (open the shop, walk to the\nwell, sit at night), an idle and a talk loop each, and a few ambient\ntownsfolk who aren't quest givers. *\"Feels alive like an MMO\"* starts\nhere.",
+  "max": 7,
+  "nobody": false,
+  "outside": "",
   "engine": ""
  },
  "A8": {
   "best": [
-   "Mossgate R2"
+   "Cratefall R3",
+   "Driftwood (clean room)",
+   "Sky Reach"
   ],
-  "max": 8,
+  "max": 7,
   "nobody": false,
   "outside": "",
   "engine": ""
@@ -446,7 +444,7 @@
    "Brasscap R2",
    "Cratefall R3",
    "Driftwood (clean room)",
-   "Mossgate R2",
+   "Mossgate R3",
    "Nalati (clean room)",
    "Signal Dunes",
    "Sky Reach"
@@ -458,8 +456,7 @@
  },
  "U2": {
   "best": [
-   "Cratefall R3",
-   "Mossgate R2"
+   "Cratefall R3"
   ],
   "max": 8,
   "nobody": false,
@@ -468,12 +465,11 @@
  },
  "U3": {
   "best": [
-   "Cratefall R3",
-   "Mossgate R2"
+   "Mossgate R3"
   ],
-  "max": 6,
-  "nobody": true,
-  "outside": "Jake's own HUD rulings (UIP 2026-11-03, HUDG 2026-11-19):\nnothing permanent and busy, one chip under the minimap that an activity\ntakes over, one toast slot for 2.5 s, HP only in combat, chat as an icon\nwith a badge, and right-thumb buttons that never move. Genshin's and\nWhere Winds Meet's phone HUDs are his references for how little shows at\nrest.",
+  "max": 7,
+  "nobody": false,
+  "outside": "",
   "engine": "one HUD spec for every zone (FL M3), with Jake's rules built in."
  },
  "U4": {
@@ -494,16 +490,23 @@
  },
  "U6": {
   "best": [
-   "Mossgate R2"
+   "Brasscap R2",
+   "Cratefall R3",
+   "Driftwood (clean room)",
+   "Mossgate R3",
+   "Nine Dragon (clean room)",
+   "Pine Hollow R2 (clean room)",
+   "Signal Dunes",
+   "Driftwood (engine)"
   ],
-  "max": 8,
+  "max": 7,
   "nobody": false,
   "outside": "",
   "engine": "the minimap."
  },
  "U7": {
   "best": [
-   "Mossgate R2"
+   "Mossgate R3"
   ],
   "max": 8,
   "nobody": false,
@@ -514,7 +517,7 @@
   "best": [
    "Brasscap R2",
    "Cratefall R3",
-   "Mossgate R2",
+   "Mossgate R3",
    "Nine Dragon (clean room)",
    "Pine Hollow R2 (clean room)",
    "Sky Reach"
@@ -528,7 +531,7 @@
   "best": [
    "Brasscap R2",
    "Driftwood (clean room)",
-   "Mossgate R2",
+   "Mossgate R3",
    "Nalati (clean room)",
    "Nine Dragon (clean room)",
    "Pine Hollow R2 (clean room)",
@@ -544,7 +547,7 @@
   "best": [
    "Brasscap R2",
    "Cratefall R3",
-   "Mossgate R2"
+   "Mossgate R3"
   ],
   "max": 7,
   "nobody": false,
@@ -554,7 +557,8 @@
  "U11": {
   "best": [
    "Brasscap R2",
-   "Cratefall R3"
+   "Cratefall R3",
+   "Mossgate R3"
   ],
   "max": 7,
   "nobody": false,
@@ -563,16 +567,19 @@
  },
  "P1": {
   "best": [
-   "Mossgate R2"
+   "Brasscap R2",
+   "Cratefall R3",
+   "Driftwood (clean room)",
+   "Mossgate R3"
   ],
-  "max": 8,
+  "max": 7,
   "nobody": false,
   "outside": "",
   "engine": ""
  },
  "P2": {
   "best": [
-   "Mossgate R2"
+   "Mossgate R3"
   ],
   "max": 7,
   "nobody": false,
@@ -590,8 +597,7 @@
  },
  "P4": {
   "best": [
-   "Cratefall R3",
-   "Mossgate R2"
+   "Cratefall R3"
   ],
   "max": 6,
   "nobody": true,
