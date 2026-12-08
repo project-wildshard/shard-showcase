@@ -502,6 +502,66 @@
    "P": 7.33
   }
  },
+ "cleanroom-mossgate-r3": {
+  "round": 3,
+  "fix_first": [
+   "The jump into the Long Stair (still open from the last round)",
+   "Two attackers at a time (still open from the last round)",
+   "The camera keeps the fight and the moment (still open)",
+   "Wake at the nearest lit fire",
+   "The quarry wall trap",
+   "Slopes, banks and the arrow (partly still open)",
+   "Foes stay where they belong (partly still open)",
+   "Courses tell the truth",
+   "Old Hush's length (still open from the last round)",
+   "One message at a time, and small HUD faults"
+  ],
+  "borrows": [
+   {
+    "title": "A run from first flame to last that needs no help",
+    "criteria": [
+     "P7"
+    ],
+    "source": "Nalati (clean room)"
+   },
+   {
+    "title": "Cliffs, caves and banks finished all the way round",
+    "criteria": [
+     "P3"
+    ],
+    "source": "Sky Reach"
+   },
+   {
+    "title": "Every face in the Hollow its own",
+    "criteria": [
+     "A6"
+    ],
+    "source": "Brasscap R2"
+   },
+   {
+    "title": "Levels you can read at a glance",
+    "criteria": [
+     "M2"
+    ],
+    "source": "Brasscap R2, Cratefall R3"
+   },
+   {
+    "title": "A boar worth winning over",
+    "criteria": [
+     "A8"
+    ],
+    "source": "Cratefall R3"
+   }
+  ],
+  "projected": {
+   "G": 7.33,
+   "W": 7.42,
+   "M": 7.33,
+   "A": 7.13,
+   "U": 7.2,
+   "P": 7.0
+  }
+ },
  "cleanroom-nalati": {
   "round": 1,
   "fix_first": [

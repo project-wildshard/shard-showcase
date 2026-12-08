@@ -34,3 +34,13 @@ wrong place (no mudlurks in the bog); its respawn bug was real. The
 rebuilt catalogue and pairs only rewrapped, so the pairs were left
 alone. The old board links are dead from this account, so the board
 is a new artifact.
+
+## The brief
+
+Jake: do BORROW-R3, properly. So the full triple, ZR18's way, with the
+writers allowed one extra read: the room's own `BORROW-R2.md`, so they
+could say what is still open. A lot is. The Long Stair leak was R2's
+first fix and is R3's first fix again; the two-attacker cap and the
+fight camera carry over too. Codex spent two of its five borrows on
+those, and the merger folded them back into fix-first, keeping Opus's
+boar for the animation score. 7.23 projected, ROOM.md at 399 words.
