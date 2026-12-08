@@ -24,6 +24,8 @@
 > machines) and `python3 -I cleanroom-hourly.py` (one row per room per
 > hour, this machine only), and its page is
 > [cleanroom-dashboard.html](cleanroom-dashboard.html).
+> Open work (Mac mini recovery, a two-machine dashboard) is in
+> [the stats plan](../2026-12-08-opus-cleanroom-stats-PLAN.md).
 > The older 12-01 dashboard
 > (https://claude.ai/artifact/1t9grTKtPKg3B52me6XnBz) belongs to an
 > account Claude Code here can't reach.
@@ -152,3 +154,6 @@ its transcripts are out of reach. – means no machine recorded any.
 - **Tokens** are every token the calls billed: input, output, cache
   writes and cache reads, each message once. Cache reads are most of
   it. **out** is output tokens alone.
+- **Other folders.** `driftwood-astra-1` has no transcripts of its own.
+  Subagents of the Driftwood clean-room sessions worked it, so its
+  spend is in the Driftwood row. Codex spend is never counted.

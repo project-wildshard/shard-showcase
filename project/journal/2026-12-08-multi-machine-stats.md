@@ -17,3 +17,8 @@
 - Lost: the Mac mini's spend after its 12-04 snapshot (Mossgate's
   R2/R3, 900+ commits). It can only come back if the Mac mini is
   powered on and runs `--save`.
+- Exit sweep: the two leftovers became rows of a small new plan,
+  `2026-12-08-opus-cleanroom-stats-PLAN.md` (CS1 Mac mini recovery, CS2
+  two-machine dashboard). The master plan holds no rows by rule.
+  `driftwood-astra-1` turned out to be worked from the Driftwood
+  sessions' subagents, so it's already counted.
