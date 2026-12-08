@@ -2,7 +2,7 @@
 
 > Written by: Claude
 
-> **State:** in progress, 2026-12-05. Jake answered the four open
+> **State:** in progress, 2026-12-07. Jake answered the four open
 > decisions (all as recommended, below) and set the pool at 3 browsers
 > after his MacBook load rule. Done: FM1–FM6, FM8–FM10, FM13, FM14: one
 > command shoots a whole library, the checks, the kit in all nine rooms,
@@ -10,7 +10,8 @@
 > 4.9–8.3 s). No whole room has been re-shot with fast pump on yet, so
 > the 15-minute target is still unmeasured. Open: FM7 (the lane brief and
 > its timed 15-minute Nalati test), FM11, FM12, FM15 (FM13's lessons into
-> the kit). Ask: A35.
+> the kit), FM16 (the Mossgate re-shoot's lessons: 20 min of shooting
+> for a whole room, 37 min of agent time). Ask: A35.
 
 Saga: [cleanroom saga](2026-11-26-opus-cleanroom-saga-master-PLAN.md),
 beside phase 1. It speeds up the kit the [media
@@ -78,6 +79,7 @@ faster than one browser, a third of the load of 8. Lanes use at most
 | FM13 | **Re-shoot what `qa.mjs` flags, and turn fast pump on where it passes.** Stale takes flagged at FM8: Driftwood's `diving-bell` clip, Pine Hollow's nine panels (maybe false alarms: tune the check if so), Nine Dragon's `hud/shop` and its `dragon-line` clip, Mossgate's `golden/01-title`. Then `adapter.fastPump` in each room whose `bench.mjs --diff` passes (Nalati passed; Sky Reach needs `fastPump: false` on `features/mossback-sings`). | `qa.mjs` has no hard flag in the four rooms, and each room's adapter says whether fast pump is on, with its diff result. | done 0da5f8c: fast pump on in all nine rooms, each checked with `bench.mjs --diff` against two plain runs (room commits: nalati `85e5194`, sky-reach `4306939`, mossgate `550e4fc`, pine-hollow `df2df63`, signal-dunes `3568c8c`, driftwood `33547ea`, nine-dragon `0131533`, brasscap `afcb50d`, cratefall `0da5f8c`). Staging fell from 4.9–8.3 s a take to 0.8–2.9 s; clips shoot in about half the time (Mossgate staff-fight 35.8 to 20.2 s). Nine shots opted out (`fastPump: false`), most of them flaky in plain runs too (fights, flyers, happenings); Cratefall's two dialogue shots frame closer under fast staging. Re-shot: Driftwood `diving-bell` (`7b39715`, now opens at sea); Nine Dragon `hud/shop` and `dragon-line` (`928a0e7`, same pictures: qa's dark-panel and travel-fade flags are false alarms). Driftwood's adapter stalled every take under the 30 fps cap (the Mossgate deadlock again), fixed in `33547ea`. |
 | FM14 | **First real re-shoots on the pool.** Pine Hollow (V2, `035c546`) and Mossgate (`f985a3c`) re-shot whole by a lane each, 3 browsers, beside two review lanes. | each room's library passes `check.mjs` on origin main, with times noted here. | done 2026-12-04: Pine Hollow 417 takes in 1487 s, ~42 min of shooting in all, no stall (room `6f403ce..d7ff4cb`; `check.mjs` still fails only on V2's own `v2/` and `review-r*i/` folders). Mossgate 498 jobs in 2161 s (36 min), none failed (room `a7251bd..15b1dba`, check passes); its first run froze every page ~21 frames in: the 30 fps cap's `setTimeout` was moved onto the fixed clock by the room's adapter and deadlocked (fixed in the adapter, gotcha added to the kit README). Takes ran 7-12 s each per browser with fast pump off, so the 15-minute target needs FM13's fast pump. Also: `qa.mjs` hung twice at 0% CPU when piped; dark UI panels read as loading. |
 | FM15 | **The FM13 lessons into the kit.** In the kit README: under the 30 fps cap plain staging drifts (CSS fades and timers on wall time), so when fast and plain disagree compare both with the library; `bench.mjs --diff` takes the whole reference folder, so copy only the shots to compare; any adapter that moves `setTimeout` onto the fixed clock must exempt the cap's frame timer; qa reads dark panels as loading and a game's own fades as black. | the master kit README carries all four and is byte-identical in the nine rooms. | open |
+| FM16 | **The Mossgate R3 re-shoot's lessons (2026-12-07).** The first whole room on the pool with fast pump on: 502 jobs in 19 m 44 s on 3 browsers, the agent's own time ~37 min (room `76fc2c8b..ae09faeb`). Into the kit: (1) when all 3 browsers drop at once the pool retries once and gives up, so `all` skipped the cut: retry more, or cut what succeeded and list the misses; (2) `shoot.mjs all` renders the soundtrack in a 4th browser beside the pool: render first alone, or fold it into the pool; (3) the audio render needs a second port (5232 by default): the lane brief hands one out; (4) `check.mjs` skips sections missing from `floors.json` (Mossgate's `cast/`) and never checks the 120 MB total (Mossgate is ~126 MB); (5) a `shoot.mjs list --resolve` that stages each shot without a take, to catch moved subjects after a remaster; (6) the lane shell has no `node` on PATH (nvm only in interactive bash). | the master kit carries (1)-(5) and is copied to the nine rooms; `check.mjs` fails a library over its size cap. | open |
 
 ## Seams
 
