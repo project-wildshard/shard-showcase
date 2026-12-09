@@ -46,3 +46,19 @@ Opus; read only, so no browser load). They agree closely, every pair
 within 0.15 of each other: Driftwood R2 7.19 / 7.17, Nalati 6.75 /
 6.75, Nine Dragon 6.60 / 6.73, Signal Dunes 6.48 / 6.61, Sky Reach
 6.45 / 6.55. Each merger also writes the short ROOM.md the room gets.
+
+## Merged and in the rooms
+
+Five mergers, each also writing the room's short ROOM.md (398 to 400
+words, all clean against `room_copy.check`). Landing projections:
+Driftwood R2 7.23 (every category 7 or more, if physics really reaches
+7, which no room has yet), Nalati 6.82, Nine Dragon 6.62, Sky Reach
+6.6, Signal Dunes 6.49. The mergers pulled the attack cap into
+fix-first in most rooms, since it's a rule being broken rather than a
+borrow. All five pushed by pathspec to their rooms' main. The board
+went up as a new artifact too (the old one is dead from this account).
+
+For Jake's "Nalati or Dunes": Nalati. Its brief lands highest of the
+four and its worst holes are cheap ones (a loading screen scored 0, a
+4.9 HUD), while Dunes' weakest are animation and graphics, the
+expensive kind, and even its brief only gets it to 6.49.

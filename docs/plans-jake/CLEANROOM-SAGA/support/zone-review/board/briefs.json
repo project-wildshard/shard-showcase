@@ -351,6 +351,77 @@
    "P": 6.5
   }
  },
+ "cleanroom-driftwood-r2": {
+  "round": 2,
+  "fix_first": [
+   "No route into the Trench",
+   "Throne-socket walk stalls",
+   "Required stops out of reach (Dark Lamp ledge, Fitch)",
+   "Tracker lags the step",
+   "Pearl Warden and Old Hunger wall a fair player",
+   "Hits a player cannot answer (throne slam, Warden depth)",
+   "Old Pincer on the first quest's route",
+   "Too many attackers at once",
+   "Sandpiper grounds at low tide",
+   "Wedges on shores, stairs and the Deep floor",
+   "Phone-width screens break in mouse mode"
+  ],
+  "borrows": [
+   {
+    "title": "Bosses you answer, not outlast",
+    "criteria": [
+     "W5",
+     "M7",
+     "M12",
+     "P7",
+     "A5"
+    ],
+    "source": "Cratefall R3, Mossgate R3"
+   },
+   {
+    "title": "Hits with weight",
+    "criteria": [
+     "A3",
+     "A5"
+    ],
+    "source": "Mossgate R3, Brasscap R2, Cratefall R3"
+   },
+   {
+    "title": "A camera that pulls in and frames the way",
+    "criteria": [
+     "G4",
+     "P3",
+     "P4"
+    ],
+    "source": "outside"
+   },
+   {
+    "title": "The Dry Deep: a light for every place, something on every walk",
+    "criteria": [
+     "G2",
+     "G5",
+     "P2"
+    ],
+    "source": "Brasscap R2, Mossgate R3"
+   },
+   {
+    "title": "Starts, stops and hand-ins with weight",
+    "criteria": [
+     "A2",
+     "A7"
+    ],
+    "source": "Mossgate R3, Cratefall R3"
+   }
+  ],
+  "projected": {
+   "G": 7.5,
+   "W": 7.33,
+   "M": 7.33,
+   "A": 7.0,
+   "U": 7.2,
+   "P": 7.0
+  }
+ },
  "cleanroom-mossgate": {
   "round": 1,
   "fix_first": [
@@ -565,91 +636,99 @@
  "cleanroom-nalati": {
   "round": 1,
   "fix_first": [
-   "A real loading screen",
-   "Separate the first wolf pulls",
-   "Night host off the level-3 horse step",
-   "A clear way back up to the Sky Meadow",
-   "Clear snags and competing prompts",
-   "Camera never inside things; frame the vista",
-   "Desktop right-click aim toggles",
-   "Escape closes panels cleanly",
-   "Worn armour shows on the hero",
-   "Lost lambs easy to find and pick up"
+   "No loading screen",
+   "Level-1 wolf pulls of four to six, no attack cap",
+   "Wind-ups lost in grass and dark; no openings late",
+   "Level-9 night host at the level-3 horse step",
+   "Sky Meadow climb walls a respawned player",
+   "Snags, horse stalls, camp turn and prompt conflicts",
+   "Camera inside rock, wolves and the hero",
+   "Rim of the Sky frames a slope of grass",
+   "Desktop right-click aim is a hold",
+   "Escape and pointer capture do not let go",
+   "Bought armour never shows on the hero",
+   "Lamb pick-up needs about a metre"
   ],
   "borrows": [
    {
-    "title": "The first hunt teaches, and fights stay fair",
+    "title": "The first wolf teaches, every fight reads, the first ride comes early",
     "criteria": [
      "M7",
      "W1",
+     "G6",
+     "M6",
+     "W9"
+    ],
+    "source": "Cratefall R3; Driftwood R2; Brasscap R2"
+   },
+   {
+    "title": "Riders of other auls, steppe talk, and a raid seen from the road",
+    "criteria": [
+     "M1",
+     "M4",
+     "W11",
+     "U10",
+     "A7",
+     "U5"
+    ],
+    "source": "Driftwood R2; Cratefall R3; Brasscap R2"
+   },
+   {
+    "title": "A HUD that speaks only when it matters, and teaches touch once",
+    "criteria": [
+     "U3",
      "U11",
-     "G6"
+     "U6",
+     "U5"
+    ],
+    "source": "Mossgate R3; Cratefall R3; Brasscap R2"
+   },
+   {
+    "title": "The horse, the two giants and the barrow given real form",
+    "criteria": [
+     "A8",
+     "A4",
+     "P1"
     ],
     "source": "Cratefall R3"
    },
    {
-    "title": "Other riders on the steppe, and a light chat",
+    "title": "Talk that holds up close",
     "criteria": [
-     "M1",
-     "M4",
-     "U10"
-    ],
-    "source": "Cratefall R3, Mossgate R2"
-   },
-   {
-    "title": "A quiet HUD, one timer chip, and a raid you see coming",
-    "criteria": [
-     "U3",
-     "W11",
-     "U6"
-    ],
-    "source": "outside, Pine Hollow R2, Mossgate R2"
-   },
-   {
-    "title": "Aq Bulaq keeps its day",
-    "criteria": [
+     "A6",
      "A7",
-     "M1"
+     "G4",
+     "P2"
     ],
-    "source": "outside"
-   },
-   {
-    "title": "A horse in the first session, and a horse worth the close-up",
-    "criteria": [
-     "A8",
-     "M6",
-     "W9"
-    ],
-    "source": "Mossgate R2"
+    "source": "Mossgate R3; Brasscap R2; outside (Wind Waker framing)"
    }
   ],
   "projected": {
    "G": 6.67,
    "W": 7.42,
    "M": 7.0,
-   "A": 6.38,
-   "U": 6.3,
-   "P": 6.67
+   "A": 6.63,
+   "U": 6.4,
+   "P": 6.83
   }
  },
  "cleanroom-nine-dragon": {
   "round": 1,
   "fix_first": [
-   "Waypoint routed along walkable ground",
-   "Crown death resets dragon HP and phase together",
-   "Rat Alley wall tap reachable, anchors in the alley",
-   "Fort Breach door and Dragon Line prompts separated",
-   "Mr. Ho reachable at a counter",
-   "No kills or XP from falling enemies",
-   "No damage without a visible attacker",
-   "Camera pulls in instead of sitting in walls",
-   "No snags on marked routes",
-   "Dialogue never grabs the player",
-   "Desktop right-click aim is a toggle"
+   "Waypoint routed on walkable ground, lethal edges railed",
+   "Crown death resets dragon health, phase, adds together",
+   "Rat Alley wall tap out of the wall, first anchor rung",
+   "Fort Breach door and Dragon Line dock apart",
+   "Mr. Ho reachable, shop open during a quest",
+   "No kill or XP credit for falls",
+   "Camera out of walls, lanes free of snags",
+   "Desktop right-click aim is a toggle",
+   "Dialogue only on interact, pay after the choice",
+   "No message over a control or another message"
   ],
   "borrows": [
    {
-    "title": "One budget for every attacker, with warnings",
+    "title": "The gangs take turns: fair fights with warnings",
     "criteria": [
      "M7",
      "A5"
@@ -657,47 +736,48 @@
     "source": "Cratefall R3"
    },
    {
-    "title": "A plan of every level, a minimap that shows the drops",
+    "title": "A map of every street: nine drawn plans",
     "criteria": [
      "U7",
      "W10"
     ],
-    "source": "Mossgate R2; outside (W10 bar)"
+    "source": "Mossgate R3"
    },
    {
-    "title": "Other couriers, a light radio, people with a day",
+    "title": "Other couriers on the ward radio, and people on rounds",
     "criteria": [
      "M1",
-     "M4",
      "U10",
-     "A7"
+     "M4",
+     "A7",
+     "A6"
     ],
-    "source": "Cratefall R3; Mossgate R2; outside (A7 bar)"
+    "source": "Driftwood R2 (clean room)"
    },
    {
-    "title": "A HUD that rests, and hints that come once",
-    "criteria": [
-     "U3",
-     "U11"
-    ],
-    "source": "outside (U3 bar); Brasscap R2; Cratefall R3"
-   },
-   {
-    "title": "Secrets that point at themselves",
+    "title": "Every find has a whisper",
     "criteria": [
      "W8",
      "W9"
     ],
-    "source": "Pine Hollow R2"
+    "source": "Pine Hollow R2 (clean room)"
+   },
+   {
+    "title": "A quiet HUD that teaches once",
+    "criteria": [
+     "U3",
+     "U11"
+    ],
+    "source": "Mossgate R3"
    }
   ],
   "projected": {
    "G": 6.67,
    "W": 7.33,
-   "M": 6.75,
-   "A": 6.25,
-   "U": 6.4,
-   "P": 6.17
+   "M": 6.83,
+   "A": 6.38,
+   "U": 6.5,
+   "P": 6.0
   }
  },
  "cleanroom-pine-hollow": {
@@ -853,33 +933,26 @@
  "cleanroom-signal-dunes": {
   "round": 1,
   "fix_first": [
-   "Safe start at the Broken Caravan",
-   "Salt Road gentle to level 2; Howler off the road",
-   "No attacks during the Singer ride",
-   "Old Clatter resets after a death",
-   "Captain Rusk never joins a nearby fight",
-   "Camel: no stalls or throws, trot 8, gallop 12",
-   "Race retry starts mounted",
-   "Dry Run offered only after the first ride",
-   "Talk wins over shop at Old Nettle's; board approach",
-   "Waypoints route round walls",
-   "Desktop right-click aim toggles",
-   "Stop tracking, one distance label, Chart fits",
-   "Banners and toasts off the crosshair and tracker",
-   "Boss roar plays; cores and holds read from the ground",
-   "Every scripted shot outside geometry",
-   "Speakers face the hero",
-   "Whip climb lands; high edge warns",
-   "A loading screen",
-   "One fresh-save run to the epilogue"
+   "No loading screen",
+   "Start not safe (spawn and first road)",
+   "Finback kills the rider in the Singer ride",
+   "Elites by accident; Old Clatter vanishes",
+   "Uzur-Tor safe at range and silent",
+   "Scripted shots inside meshes",
+   "Town approaches snag (Nettle, board, pen)",
+   "Patience stalls, throws, trots slower than a run",
+   "Dry Run offered early, restarts on foot",
+   "Desktop right-click aim is a hold",
+   "Stop tracking, overprinted labels, clipped Chart",
+   "Speakers talk with their backs turned",
+   "Floating feet, ledge snap, cape, free 25 m drop"
   ],
   "borrows": [
    {
-    "title": "Never more than two blades at once, and taught first",
+    "title": "A first fight that is taught, and fights that stay fair",
     "criteria": [
      "M7",
      "W1",
-     "A5",
      "U11",
      "M12"
     ],
@@ -891,116 +964,116 @@
      "G4",
      "P3",
      "P4",
-     "W10",
      "M12"
     ],
     "source": "outside"
    },
    {
-    "title": "Other travellers on the sand, and a word with them",
+    "title": "A HUD that rests",
+    "criteria": [
+     "U3",
+     "U5"
+    ],
+    "source": "Mossgate R3"
+   },
+   {
+    "title": "Other desert-folk, and a zone chat",
     "criteria": [
      "M1",
      "M4",
      "U10",
      "U5"
     ],
-    "source": "Cratefall R3, Mossgate R2"
+    "source": "Driftwood R2"
    },
    {
-    "title": "Lastwater keeps its hours",
+    "title": "Lastwater at work",
     "criteria": [
      "A7",
-     "W9",
+     "A6",
      "M1"
     ],
-    "source": "outside (closest Brasscap R2; pacing Mossgate R2)"
-   },
-   {
-    "title": "A HUD that comes and goes",
-    "criteria": [
-     "U3",
-     "U5",
-     "U4"
-    ],
-    "source": "outside"
+    "source": "Mossgate R3"
    }
   ],
   "projected": {
    "G": 6.17,
-   "W": 7.17,
+   "W": 7.08,
    "M": 6.92,
    "A": 6.0,
-   "U": 6.7,
-   "P": 6.17
+   "U": 6.8,
+   "P": 6.0
   }
  },
  "cleanroom-sky-reach": {
   "round": 1,
   "fix_first": [
+   "Windglass step stalls the main quest",
+   "Opening route fights the player; elite on the L2 route",
+   "More than two attackers at once",
    "No loading screen",
-   "First road kills a level-1 hero",
-   "Windglass step stalls",
-   "Elite Old Butterhorn on the level-2 route",
-   "Ledge gunners shoot from out of reach",
-   "Save on Old Mossback loads below the world",
-   "Crown seam, Belfry glide, Gale Road and Crown descent",
-   "Snags and clipping bodies",
-   "Crown finale resets on a fall and drags; Free Zephra optional",
-   "Happenings and Talk prompt during fights",
-   "Desktop right-click aim is a hold",
-   "Tracker loses the main quest; quest items sellable",
-   "Landscape HUD overlaps",
-   "No clean level 1 to victory run"
+   "Final boss resets on a fall, runs long, Free Zephra marked optional",
+   "Happenings and stale Talk prompts land on fights",
+   "Mossback save loads below the world (confirm fix)",
+   "Snags on marked routes: Crown seam, balloon basket, stalls, Gale Road, slopes, way home",
+   "Bodies pass through each other",
+   "Desktop right-click aim is a hold, not a toggle",
+   "Tracker loses the main quest and miscounts",
+   "Quest items in the sell list",
+   "No clean level 1 to victory run; Belfry glide stall"
   ],
   "borrows": [
    {
-    "title": "The sky in your hands by minute six",
-    "criteria": [
-     "W1",
-     "W9",
-     "M6",
-     "M12"
-    ],
-    "source": "Mossgate R2 (W9, W1, M6), Cratefall R3 (W1, M6)"
-   },
-   {
-    "title": "Fights you can read before they hit",
+    "title": "Fights you can read and answer",
     "criteria": [
      "M7",
      "M2",
      "G6",
      "A3",
-     "A5"
+     "A5",
+     "W5"
     ],
-    "source": "Cratefall R3 (M7, A5), Brasscap R2 (M2)"
+    "source": "Cratefall R3 (M7, W5); Brasscap R2 (M2)"
    },
    {
-    "title": "Kitewick wakes up",
+    "title": "Kitewick on its rounds, and other riders in the sky",
     "criteria": [
      "M1",
      "A7",
      "U10",
      "M4"
     ],
-    "source": "Mossgate R2 and Cratefall R3 (M1, U10); outside (A7)"
+    "source": "Driftwood R2 (M1, U10); Mossgate R3 (A7)"
    },
    {
-    "title": "Edges that hold and a camera that stays out of the wall",
+    "title": "Sky roads that hold, and a camera that stays out of the rock",
     "criteria": [
-     "P4",
      "W10",
+     "P4",
      "G4",
-     "M9"
+     "M9",
+     "M12"
     ],
-    "source": "outside (W10, P4, G4); Pine Hollow R2 (M9)"
+    "source": "outside"
    },
    {
-    "title": "A HUD that stays quiet",
+    "title": "A HUD that rests",
     "criteria": [
      "U3",
+     "U5",
      "U11"
     ],
-    "source": "outside (U3); Cratefall R3 (U3, U11)"
+    "source": "Mossgate R3 (U3); Cratefall R3 (U5)"
+   },
+   {
+    "title": "A board in hand in the first fifteen minutes",
+    "criteria": [
+     "W1",
+     "W9",
+     "M6",
+     "M12"
+    ],
+    "source": "Brasscap R2"
    }
   ],
   "projected": {
@@ -1009,7 +1082,7 @@
    "M": 6.5,
    "A": 6.4,
    "U": 6.7,
-   "P": 6.5
+   "P": 6.3
   }
  }
 }
