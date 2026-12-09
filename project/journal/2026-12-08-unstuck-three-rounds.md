@@ -11,3 +11,4 @@ but refused jump counted as a "dead jump", and the Throne arena's open ring wall
 rescue is as bad as a trap. The lesson: every stuck rule needs a wall test beside its trap test, and the
 inside test must only count closed meshes. Round three is a narrow hotfix so Jake could wrap up; the
 deferred list is in A44.
+Leftovers from the break-it pass now live as rows US1-US7 of the unstuck plan, so nothing waits in a chat message.
