@@ -325,6 +325,10 @@ can just be looked at"). Three audits landed in meta
   seen.
 - Wind-ups: a fixed minimum wind-up on the server; the edge warning is
   client presentation.
+- Kitchen Sink's HUD rows (HC1 to HC7, LVH1 to LVH5) are rewritten onto
+  the HUD feature after HA28.
+- WebGPU goes to a renderer plan; schemas stay renderer-neutral.
+- Nothing else; Jake reads the page and approves. (Plan HD36 to HD42.)
 
 ## Parking lot (tangents / parallel threads)
 
