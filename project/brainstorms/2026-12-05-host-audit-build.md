@@ -300,6 +300,15 @@ can just be looked at"). Three audits landed in meta
   effects, scatter and vegetation, effects and particles, light bakes
   and world fields); build only what replaces silly code.
 - Size: one plan, about 200 lanes.
+- Simulated players: a single-player crutch, not ported; real players
+  and platform chat replace them.
+- Slow motion and pause: client presentation only; the server never
+  slows.
+- Combat rules (poise, dodge windows, finishers, openings): HOST-AUDIT
+  reserves the fields on strike and species rows; the Kitchen Sink
+  combat-engine piece builds them.
+- Progression's replacement half (S30: icon lists, level and XP row):
+  Phase B here.
 
 ## Parking lot (tangents / parallel threads)
 
