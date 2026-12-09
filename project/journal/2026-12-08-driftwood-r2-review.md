@@ -17,3 +17,16 @@ couldn't beat the Pearl Warden or Old Hunger with a level-17 and a
 level-19 hero, so it scored P7 at 3. Codex staged both late bosses and
 saw them fall and the completion card show. The merger is told to
 settle it from the evidence.
+
+## Merged: 6.68
+
+The merger settled it without playing: both drafts agree there is no
+route from the Dry Deep floor and a dive from the surface works. The
+bosses can be beaten, but only with help (Codex's wins took 10 and 15
+coconuts and a staged walk to the sockets; the room's own bot is 0 of
+8 against the Warden). P7 4, P5 6, polish 5.67 the weak spot again.
+Both fresh runs died about five times in 15 minutes to the same early
+elite. It applied the "played shot behind an 8" weighing and took two
+graphics criteria down a point. In the room as `docs/REVIEW-R2.md`
+(`9a82097`). The catalogue and the Driftwood pair are rebuilt; the
+other three pairs only rewrapped, so they were left alone.

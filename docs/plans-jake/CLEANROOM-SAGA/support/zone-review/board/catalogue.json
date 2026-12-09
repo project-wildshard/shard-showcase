@@ -2,6 +2,7 @@
  "G1": {
   "best": [
    "Cratefall R3",
+   "Driftwood R2 (clean room)",
    "Mossgate R3"
   ],
   "max": 8,
@@ -36,6 +37,7 @@
   "best": [
    "Brasscap R2",
    "Cratefall R3",
+   "Driftwood R2 (clean room)",
    "Mossgate R3",
    "Nalati (clean room)",
    "Pine Hollow R2 (clean room)",
@@ -50,7 +52,6 @@
  "G5": {
   "best": [
    "Brasscap R2",
-   "Driftwood (clean room)",
    "Mossgate R3",
    "Nine Dragon (clean room)",
    "Pine Hollow R2 (clean room)",
@@ -63,12 +64,9 @@
  },
  "G6": {
   "best": [
-   "Cratefall R3",
-   "Driftwood (clean room)",
-   "Mossgate R3",
-   "Nine Dragon (clean room)"
+   "Driftwood R2 (clean room)"
   ],
-  "max": 7,
+  "max": 8,
   "nobody": false,
   "outside": "",
   "engine": "a shared hit, spark and weather effect library, so every zone gets readable impacts."
@@ -77,6 +75,7 @@
   "best": [
    "Brasscap R2",
    "Cratefall R3",
+   "Driftwood R2 (clean room)",
    "Mossgate R3",
    "Nine Dragon (clean room)"
   ],
@@ -89,7 +88,6 @@
   "best": [
    "Brasscap R2",
    "Cratefall R3",
-   "Driftwood (clean room)",
    "Mossgate R3",
    "Nalati (clean room)",
    "Nine Dragon (clean room)",
@@ -152,6 +150,7 @@
  "W7": {
   "best": [
    "Brasscap R2",
+   "Driftwood R2 (clean room)",
    "Nine Dragon (clean room)",
    "Sky Reach",
    "Driftwood (engine)"
@@ -197,6 +196,7 @@
   "best": [
    "Brasscap R2",
    "Cratefall R3",
+   "Driftwood R2 (clean room)",
    "Pine Hollow R2 (clean room)"
   ],
   "max": 8,
@@ -208,7 +208,7 @@
   "best": [
    "Brasscap R2",
    "Cratefall R3",
-   "Driftwood (clean room)",
+   "Driftwood R2 (clean room)",
    "Mossgate R3",
    "Nalati (clean room)",
    "Nine Dragon (clean room)",
@@ -223,11 +223,9 @@
  },
  "M1": {
   "best": [
-   "Cratefall R3",
-   "Mossgate R3",
-   "Pine Hollow R2 (clean room)"
+   "Driftwood R2 (clean room)"
   ],
-  "max": 7,
+  "max": 8,
   "nobody": false,
   "outside": "",
   "engine": "presence: async ghosts, leaderboards and notes first, then chat and other players (GW2 \u00a77)."
@@ -248,6 +246,7 @@
   "best": [
    "Brasscap R2",
    "Cratefall R3",
+   "Driftwood R2 (clean room)",
    "Mossgate R3",
    "Nalati (clean room)",
    "Pine Hollow R2 (clean room)",
@@ -262,6 +261,7 @@
  "M4": {
   "best": [
    "Brasscap R2",
+   "Driftwood R2 (clean room)",
    "Mossgate R3"
   ],
   "max": 8,
@@ -271,6 +271,7 @@
  },
  "M5": {
   "best": [
+   "Driftwood R2 (clean room)",
    "Mossgate R3",
    "Pine Hollow R2 (clean room)",
    "Signal Dunes"
@@ -305,6 +306,7 @@
   "best": [
    "Brasscap R2",
    "Cratefall R3",
+   "Driftwood R2 (clean room)",
    "Mossgate R3",
    "Nalati (clean room)",
    "Nine Dragon (clean room)",
@@ -317,6 +319,7 @@
  },
  "M9": {
   "best": [
+   "Driftwood R2 (clean room)",
    "Mossgate R3",
    "Pine Hollow R2 (clean room)"
   ],
@@ -338,7 +341,8 @@
  },
  "M11": {
   "best": [
-   "Cratefall R3"
+   "Cratefall R3",
+   "Driftwood R2 (clean room)"
   ],
   "max": 8,
   "nobody": false,
@@ -377,7 +381,6 @@
  "A3": {
   "best": [
    "Brasscap R2",
-   "Driftwood (clean room)",
    "Mossgate R3",
    "Nine Dragon (clean room)"
   ],
@@ -399,7 +402,6 @@
   "best": [
    "Brasscap R2",
    "Cratefall R3",
-   "Driftwood (clean room)",
    "Mossgate R3",
    "Nalati (clean room)"
   ],
@@ -411,6 +413,7 @@
  "A6": {
   "best": [
    "Brasscap R2",
+   "Driftwood R2 (clean room)",
    "Driftwood (engine)",
    "Nalati (engine)"
   ],
@@ -431,7 +434,7 @@
  "A8": {
   "best": [
    "Cratefall R3",
-   "Driftwood (clean room)",
+   "Driftwood R2 (clean room)",
    "Sky Reach"
   ],
   "max": 7,
@@ -443,7 +446,7 @@
   "best": [
    "Brasscap R2",
    "Cratefall R3",
-   "Driftwood (clean room)",
+   "Driftwood R2 (clean room)",
    "Mossgate R3",
    "Nalati (clean room)",
    "Signal Dunes",
@@ -456,7 +459,8 @@
  },
  "U2": {
   "best": [
-   "Cratefall R3"
+   "Cratefall R3",
+   "Driftwood R2 (clean room)"
   ],
   "max": 8,
   "nobody": false,
@@ -492,7 +496,7 @@
   "best": [
    "Brasscap R2",
    "Cratefall R3",
-   "Driftwood (clean room)",
+   "Driftwood R2 (clean room)",
    "Mossgate R3",
    "Nine Dragon (clean room)",
    "Pine Hollow R2 (clean room)",
@@ -517,6 +521,7 @@
   "best": [
    "Brasscap R2",
    "Cratefall R3",
+   "Driftwood R2 (clean room)",
    "Mossgate R3",
    "Nine Dragon (clean room)",
    "Pine Hollow R2 (clean room)",
@@ -530,7 +535,6 @@
  "U9": {
   "best": [
    "Brasscap R2",
-   "Driftwood (clean room)",
    "Mossgate R3",
    "Nalati (clean room)",
    "Nine Dragon (clean room)",
@@ -547,6 +551,7 @@
   "best": [
    "Brasscap R2",
    "Cratefall R3",
+   "Driftwood R2 (clean room)",
    "Mossgate R3"
   ],
   "max": 7,
@@ -558,6 +563,7 @@
   "best": [
    "Brasscap R2",
    "Cratefall R3",
+   "Driftwood R2 (clean room)",
    "Mossgate R3"
   ],
   "max": 7,
@@ -569,7 +575,7 @@
   "best": [
    "Brasscap R2",
    "Cratefall R3",
-   "Driftwood (clean room)",
+   "Driftwood R2 (clean room)",
    "Mossgate R3"
   ],
   "max": 7,
