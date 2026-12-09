@@ -310,6 +310,16 @@ can just be looked at"). Three audits landed in meta
 - Progression's replacement half (S30: icon lists, level and XP row):
   Phase B here.
 
+### Round 4 (2026-12-08, "Ask me all questions & decisions")
+
+- Old zones: migrate the minimum. Jake: "the whole point of migrating
+  old zones is to delete dumb hosts / code from the wildshard format
+  and the engine". No look or graphics polish on old zones; the ports
+  bring the quality.
+- Lanes: three, as decided.
+- Phase pages: lanes keep going; Jake reads when he can and can veto.
+- Usage: no cap.
+
 ## Parking lot (tangents / parallel threads)
 
 ## Open flags (pending input)
