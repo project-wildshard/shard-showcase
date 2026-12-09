@@ -275,6 +275,9 @@ shard-showcase D44 (D38 settled).
 - Jake asked for a subagent check that WASM-HOST really finished:
   every shard and shardfile on v2, v0 and v1 deleted from engine.
   Running.
+- Confirmed (my HA0 calls): G18–G24 left to the port plans; Driftwood's
+  water-column hole stays a known gap; HOST-AUDIT's HA9 wins over
+  Kitchen Sink W11a. Nothing else before he reads and approves.
 
 ## Parking lot (tangents / parallel threads)
 
