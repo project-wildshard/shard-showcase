@@ -1,0 +1,42 @@
+"""The nine clean rooms at their newest round, with category and overall scores."""
+import json
+import pathlib
+
+ROOT = pathlib.Path('/Users/raynos/projects/games/wildshard/shard-showcase')
+D = json.loads((ROOT / 'docs/plans-jake/CLEANROOM-SAGA/support/zone-review/board/data.json').read_text())
+LATEST = ['cleanroom-cratefall-r3', 'cleanroom-mossgate-r3', 'cleanroom-brasscap-r2',
+          'cleanroom-driftwood-r2', 'cleanroom-pine-hollow-r2', 'cleanroom-nalati',
+          'cleanroom-nine-dragon', 'cleanroom-signal-dunes', 'cleanroom-sky-reach']
+NAME = {'cleanroom-cratefall-r3': ('Cratefall', 'R3'), 'cleanroom-mossgate-r3': ('Mossgate Hollow', 'R3'),
+        'cleanroom-brasscap-r2': ('Brasscap Mesa', 'R2'), 'cleanroom-driftwood-r2': ('Driftwood Isle', 'R2'),
+        'cleanroom-pine-hollow-r2': ('Pine Hollow', 'R2'), 'cleanroom-nalati': ('Nalati', 'R1'),
+        'cleanroom-nine-dragon': ('Nine Dragon', 'R1'), 'cleanroom-signal-dunes': ('Signal Dunes', 'R1'),
+        'cleanroom-sky-reach': ('Sky Reach', 'R1')}
+PREV = {'cleanroom-cratefall-r3': 7.14, 'cleanroom-mossgate-r3': 7.07, 'cleanroom-brasscap-r2': 6.17,
+        'cleanroom-driftwood-r2': 5.80, 'cleanroom-pine-hollow-r2': 5.40}
+
+
+def rooms():
+    out = []
+    for f in LATEST:
+        z = next(x for x in D['zones'] if x['folder'] == f)
+        raw = {}
+        for c in D['categories']:
+            v = [z['scores'][k] for k in c['criteria'] if z['scores'].get(k) is not None]
+            raw[c['id']] = sum(v) / len(v)
+        cat = {k: round(v, 2) for k, v in raw.items()}
+        name, rnd = NAME[f]
+        out.append(dict(id=f, name=name, round=rnd, sha=z['sha'][:7], cat=cat,
+                        overall=round(sum(raw.values()) / 6, 2), prev=PREV.get(f),
+                        scores=z['scores'], opus=z['opus'], codex=z['codex'], notes=z['notes'],
+                        verdict=z['verdict'], strengths=z['top_strengths'], gaps=z['top_gaps']))
+    out.sort(key=lambda r: -r['overall'])
+    return out
+
+
+if __name__ == '__main__':
+    for r in rooms():
+        print(f"\n### {r['name']} {r['round']} {r['overall']} {r['cat']}")
+        print('VERDICT:', r['verdict'])
+        print('STRENGTHS:', ' | '.join(s[:160] for s in r['strengths'][:3]))
+        print('GAPS:', ' | '.join(s[:160] for s in r['gaps'][:3]))

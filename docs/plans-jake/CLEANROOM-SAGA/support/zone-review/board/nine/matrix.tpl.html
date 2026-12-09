@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nine Clean Rooms</title>
+<meta name="claude:search" content="The nine Wildshard clean-room game zones at their latest review round. It shows the top three rooms in each of six categories, a score matrix of all nine rooms by category, a short paragraph on each zone, and a foldable 56-criterion heatmap whose cells open the reviewers' notes. A ranked scorecard, like a league table.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a league table, calm and exact.
+   IDEA: a printed scorecard: podiums, then the table, then notes.
+   PICTURE: the 9 x 7 score matrix itself, large and coloured.
+   COLOUR and TYPE: white, ink, one blue scale; Source Sans 3.
+   LAYOUT: one column, 1100px, podium cards in a wrapping grid. */
+:root{color-scheme:light dark;
+  --bg:light-dark(#ffffff,#121417);--ink:light-dark(#15181c,#e8eaed);--muted:light-dark(#5b6168,#9aa1a9);
+  --rule:light-dark(#e3e1dc,#2a2e33);--card:light-dark(#f6f5f2,#1a1d21);--gold:light-dark(#9a6a00,#e0b040)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Source Sans 3",system-ui,sans-serif;overflow-x:clip}
+.wrap{max-width:1100px;margin:0 auto;padding:0 max(4vw,16px)}
+header{padding:40px 0 8px}
+h1{font-size:clamp(30px,4vw,44px);line-height:1.05;margin:0 0 10px;text-wrap:balance}
+.dek{color:var(--muted);margin:0;max-width:70ch}
+h2{font-size:24px;margin:44px 0 6px}
+.sub{color:var(--muted);margin:0 0 16px;max-width:70ch}
+.pods{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:12px}
+.pod{background:var(--card);border-radius:10px;padding:14px 16px}
+.pod h3{margin:0 0 8px;font-size:17px}
+.pod ol{list-style:none;margin:0;padding:0}
+.pod li{display:grid;grid-template-columns:28px 1fr auto;gap:8px;align-items:baseline;padding:3px 0}
+.pl{font-weight:700;color:var(--muted)}.p1 .pl{color:var(--gold)}
+.sc{font-variant-numeric:tabular-nums;font-weight:600}
+.scroll{overflow-x:auto}
+table.m{border-collapse:separate;border-spacing:3px;width:100%;font-variant-numeric:tabular-nums}
+.m th{font-size:14px;font-weight:600;color:var(--muted);text-align:center;padding:4px 6px;vertical-align:bottom}
+.m th.l,.m td.l{text-align:left}
+.m td{text-align:center;padding:10px 6px;border-radius:6px;font-weight:600}
+.m td.l{font-weight:600;white-space:nowrap;padding-left:2px}
+.m td.l small{font-weight:400;color:var(--muted);margin-left:6px}
+.m td.rk{color:var(--muted);font-weight:400;width:24px}
+.m td.ov{font-size:18px;font-weight:700}
+.chg{display:block;font-size:13px;font-weight:400;opacity:.8}
+.zones{display:grid;gap:14px}
+.zone{border-top:1px solid var(--rule);padding-top:14px}
+.zone h3{margin:0 0 4px;font-size:19px}
+.zone .meta{color:var(--muted);font-size:14px;margin:0 0 6px}
+.zone p{margin:0;max-width:72ch}
+details{margin:44px 0 60px;border-top:1px solid var(--rule);padding-top:14px}
+summary{cursor:pointer;font-size:20px;font-weight:700;min-height:44px;display:flex;align-items:center;gap:8px}
+summary::before{content:'\25B8';font-size:16px;color:var(--muted)}details[open] summary::before{content:'\25BE'}
+.m th:nth-child(n+4),.m td:nth-child(n+4){width:11%}
+summary:focus-visible,td.c:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.hm{border-collapse:separate;border-spacing:2px;font-variant-numeric:tabular-nums}
+.hm th{font-size:13px;font-weight:600;color:var(--muted);padding:2px 4px;text-align:center}
+.hm th.l{text-align:left;font-weight:400;color:var(--ink);white-space:nowrap;max-width:240px;overflow:hidden;text-overflow:ellipsis}
+.hm tr.cat th{color:var(--ink);font-weight:700;padding-top:12px;text-align:left}
+.hm td.c{width:44px;height:30px;text-align:center;font-size:14px;font-weight:600;border-radius:4px;cursor:pointer}
+.hm td.c.sel{outline:2px solid var(--ink)}
+#note{background:var(--card);border-radius:10px;padding:14px 16px;margin-top:14px;max-width:80ch}
+#note h4{margin:0 0 6px;font-size:17px}
+#note p{margin:6px 0}
+#note .ev{color:var(--muted);font-size:14px;overflow-wrap:anywhere}
+.legend{display:flex;flex-wrap:wrap;gap:4px;align-items:center;font-size:13px;color:var(--muted);margin-top:10px}
+.legend span{width:30px;text-align:center;border-radius:4px;padding:2px 0;font-weight:600}
+footer{color:var(--muted);font-size:14px;padding:0 0 40px}
+@media(max-width:600px){.m td{padding:8px 3px}.m td.l small{display:none}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+ <h1>The nine clean rooms at their latest review</h1>
+ <p class="dek" id="dek"></p>
+</div></header>
+<main class="wrap">
+ <h2>Top 3 in each category</h2>
+ <p class="sub">Each category is the mean of its criteria, scored out of 10. Rooms tied on a score share a place.</p>
+ <div class="pods" id="pods"></div>
+
+ <h2>All nine scores</h2>
+ <p class="sub">Ranked by overall, the mean of the six categories. Under a remastered room's overall is where it was before. 7 is the bar: "solid, AA or indie".</p>
+ <div class="scroll"><table class="m" id="mx"></table></div>
+ <div class="legend" id="legend"></div>
+
+ <h2>Each zone</h2>
+ <div class="zones" id="zones"></div>
+
+ <details id="det">
+  <summary>All 56 criteria</summary>
+  <p class="sub">Rooms in ranked order. Select a cell for that room's merged score, both reviewers' scores and the notes. "?" means not scored.</p>
+  <div class="scroll"><table class="hm" id="hm"></table></div>
+  <div id="note" hidden></div>
+ </details>
+</main>
+<footer><div class="wrap">Merged blind reviews (one Opus and one Codex reviewer per room, merged by a third), 56 criteria in six categories. Latest round per room: Cratefall R3, Mossgate R3, Brasscap R2, Driftwood R2, Pine Hollow R2; Nalati, Nine Dragon, Signal Dunes and Sky Reach R1. Compiled 8 December 2026.</div></footer>
+<script>
+{
+const DATA = /*DATA*/null;
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const f2 = v => v == null ? '?' : v.toFixed(2);
+const dark = () => { const t = document.documentElement.dataset.theme; return t ? t === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches; };
+// blue scale anchored at 4..8; ink flips at the dark end
+function col(v){
+  if (v == null) return ['transparent', 'var(--muted)'];
+  const t = Math.max(0, Math.min(1, (v - 4.75) / 2.75));
+  const l = dark() ? 16 + t * 54 : 95 - t * 62;
+  const ink = dark() ? (t > .6 ? '#0b0d10' : '#e8eaed') : (t > .55 ? '#ffffff' : '#111418');
+  return [`hsl(212 ${45 + t * 40}% ${l}%)`, ink];
+}
+const R = DATA.rooms, C = DATA.cats;
+const SHORT = {G: 'Graphics', W: 'World', M: 'MMO', A: 'Animation', U: 'UI and HUD', P: 'Polish'};
+document.getElementById('dek').textContent =
+  `Cratefall leads at ${f2(R[0].overall)}, the only room over 7. Driftwood, just remastered, jumps from last to fourth. Polish is the weakest category everywhere except Nalati, where it is the HUD.`;
+
+document.getElementById('pods').innerHTML = DATA.top.map(t => `
+ <div class="pod"><h3>${esc(t.name)}</h3><ol>${t.rows.map(r =>
+  `<li class="p${r.place}"><span class="pl">${r.place}</span><span>${esc(r.name)}</span><span class="sc">${f2(r.score)}</span></li>`).join('')}</ol></div>`).join('');
+
+function matrix(){
+  const head = `<tr><th></th><th class="l">Room</th><th>Overall</th>${C.map(c => `<th title="${esc(c.name)}">${esc(SHORT[c.id])}</th>`).join('')}</tr>`;
+  const rows = R.map((r, i) => {
+    const [ob, oi] = col(r.overall);
+    const chg = r.prev != null ? `<span class="chg">was ${f2(r.prev)}</span>` : '';
+    return `<tr><td class="rk">${i + 1}</td><td class="l">${esc(r.name)}<small>${esc(r.round)}</small></td>
+      <td class="ov" style="background:${ob};color:${oi}">${f2(r.overall)}${chg}</td>
+      ${C.map(c => { const v = r.cat[c.id], [b, k] = col(v); return `<td style="background:${b};color:${k}">${f2(v)}</td>`; }).join('')}</tr>`;
+  }).join('');
+  document.getElementById('mx').innerHTML = `<thead>${head}</thead><tbody>${rows}</tbody>`;
+  document.getElementById('legend').innerHTML = 'Scale' + [4, 5, 6, 7, 8].map(v => { const [b, k] = col(v); return `<span style="background:${b};color:${k}">${v}</span>`; }).join('');
+}
+
+document.getElementById('zones').innerHTML = R.map((r, i) => `
+ <div class="zone"><h3>${i + 1}. ${esc(r.name)}</h3>
+ <p class="meta">Round ${esc(r.round.slice(1))} at ${esc(r.sha)} &middot; ${f2(r.overall)} overall${r.prev != null ? ` (was ${f2(r.prev)})` : ''}</p>
+ <p>${esc(r.para)}</p></div>`).join('');
+
+let sel = null;
+function heat(){
+  const head = `<tr><th></th>${R.map(r => `<th title="${esc(r.name)}">${esc(r.name.split(' ')[0])}</th>`).join('')}</tr>`;
+  const body = C.map(c => `<tr class="cat"><th colspan="${R.length + 1}">${esc(c.name)}</th></tr>` + c.crit.map(k => {
+    const short = (DATA.crit[k] || '').split(':')[0];
+    return `<tr><th class="l" title="${esc(DATA.crit[k])}">${esc(k)} ${esc(short)}</th>${R.map((r, j) => {
+      const v = r.scores[k], [b, ink] = col(v);
+      return `<td class="c${sel && sel[0] === j && sel[1] === k ? ' sel' : ''}" tabindex="0" data-r="${j}" data-k="${esc(k)}" style="background:${b};color:${ink}">${v == null ? '?' : v}</td>`;
+    }).join('')}</tr>`;
+  }).join('')).join('');
+  document.getElementById('hm').innerHTML = `<thead>${head}</thead><tbody>${body}</tbody>`;
+}
+function show(j, k){
+  sel = [j, k];
+  const r = R[j], n = (r.notes || {})[k] || {}, box = document.getElementById('note');
+  box.hidden = false;
+  box.innerHTML = `<h4>${esc(r.name)} &middot; ${esc(k)} ${esc((DATA.crit[k] || '').split(':')[0])}: ${r.scores[k] ?? '?'}</h4>
+   <p class="ev">Opus ${r.opus?.[k] ?? '?'}, Codex ${r.codex?.[k] ?? '?'}. ${esc(DATA.crit[k])}</p>
+   <p><b>Strength.</b> ${esc(n.s || 'none noted')}</p><p><b>Weakness.</b> ${esc(n.w || 'none noted')}</p>
+   ${n.e ? `<p class="ev">Evidence: ${esc(n.e)}</p>` : ''}`;
+  document.querySelectorAll('#hm td.sel').forEach(td => td.classList.remove('sel'));
+  document.querySelector(`#hm td[data-r="${j}"][data-k="${k}"]`)?.classList.add('sel');
+}
+const hm = document.getElementById('hm');
+hm.addEventListener('click', e => { const td = e.target.closest('td.c'); if (td) show(+td.dataset.r, td.dataset.k); });
+hm.addEventListener('keydown', e => { if (e.key !== 'Enter' && e.key !== ' ') return; const td = e.target.closest('td.c'); if (td) { e.preventDefault(); show(+td.dataset.r, td.dataset.k); } });
+
+const draw = () => { matrix(); heat(); };
+draw();
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change', draw);
+const mo = new MutationObserver(draw);
+mo.observe(document.documentElement, {attributes: true, attributeFilter: ['data-theme']});
+}
+</script>
+</body>
+</html>

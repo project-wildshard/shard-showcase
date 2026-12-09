@@ -62,3 +62,15 @@ For Jake's "Nalati or Dunes": Nalati. Its brief lands highest of the
 four and its worst holes are cheap ones (a loading screen scored 0, a
 4.9 HUD), while Dunes' weakest are animation and graphics, the
 expensive kind, and even its brief only gets it to 6.49.
+
+## The page Jake can read
+
+Jake found the scores page a mess ("I just want to see the 9 zones at
+their latest revision ... in the matrix", the top 3 per category,
+"then the score for all 9", "with a paragraph about each zone"). So it
+was rebuilt from scratch in that order: six top-3 lists, one 9 x 7
+matrix (overall and the six categories, with where the remastered
+rooms were before), a hand-written paragraph per room, and the 56
+criteria folded at the bottom. Same artifact link. The builder lives
+in `board/nine/` (`build_matrix.py <out.html>`); its room list and
+paragraphs are by hand, so update them with the next review.

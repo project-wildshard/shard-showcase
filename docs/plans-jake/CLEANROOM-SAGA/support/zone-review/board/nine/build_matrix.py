@@ -1,0 +1,52 @@
+"""Build the nine-room page: top 3 per category, the score matrix, a paragraph per zone."""
+import html
+import json
+import pathlib
+import sys
+
+sys.path.insert(0, str(pathlib.Path(__file__).parent))
+from latest import D, rooms  # noqa: E402
+
+OUT = pathlib.Path(sys.argv[1])
+
+PARA = {
+ 'Cratefall': "The most complete room. One idea runs all the way through: crates fall from the sky, the robots are built from crates and the boss is a fifteen-metre stack of them. Its supply-drop event pulls you across the map, and the peaceful west is as full as the fighting east. What it lacks is bite and finish: the first band is either free or deadly, early elites rarely threaten, one race purse floods the economy, and close-ups show seams.",
+ 'Mossgate Hollow': "The best-animated room and the best HUD. Light wakes the land: paper turns to paint round every fire, and Old Hush makes you defend the hearth under attack. It has a real zone's worth of content and a glide that is a joy. It loses points on fights and routes: packs swarm a new hero, the phone camera misses the foe, and a jump beside the hub drops a level-3 hero into the level-18 Long Stair.",
+ 'Brasscap Mesa': "Ties Cratefall for the best world. A sheriff, a job, a fight and a timed happening all come in the first fifteen minutes, the canyon crossings make the terrain itself play, and the Silver Queen hunting the train is its signature clip. Moment to moment it rubs: the camera lives inside porches and walls, the drifter snags on fences, group fights give no fair read, and the Deacon is a wall mid-campaign.",
+ 'Driftwood Isle': "Remastered to V2 and up from 5.80 to 6.68. The sea is held up by a ringed planet, the Wind Waker-style surface sings at sunset and in storms, and sailors, chat and happenings make it feel shared; you have your own boat inside five minutes. But an elite by the first quest kills new players, the Trench is reached only by a dive nothing points to, the last two bosses beat a fair player, and the under-sea half is its thinnest.",
+ 'Pine Hollow': "Remastered to V2 and up from 5.40 to 6.42. A whole stacked zone: forest, mines, canopy and the Heartpine crown, a nine-quest arc to a boss, happenings with real fail branches, and a busy lodge with a board, shop and crafting. Its own bot finishes it from level 1. It falls short on fairness and finish: crowded fights, a scattered opening hunt, bridge and bank traps, a noisy HUD, and guns, the King and several NPCs that read as blocks.",
+ 'Nalati': "Still V1, and the strongest of the four that are. An eleven-chapter story a fresh save finishes at a gallop, races, kokpar, happenings and an eighty-horse herd give it a world score (7.08) above two of the remastered rooms, and polish to match Brasscap. It doesn't feel like an MMO yet: no chat or other riders, first fights that kill a level-1 player, no loading screen at all, a weak HUD (4.9), and boxy horses and slab giants.",
+ 'Nine Dragon': "Still V1. A walled city stacked nine streets high, each street its own colour, and the Throat dive through it is a moment no other room has. Twenty-two main quests, three dungeons and a dragon boss, all finishable by its bot. Between set pieces it breaks: the waypoint walks you off ledges and into water, the camera sits in walls, ranged packs pile on, and a death on the Crown heals the dragon to full.",
+ 'Signal Dunes': "Still V1. A ten-chapter quest with real writing, ending on a skyline mountain that wakes, walks, is climbed and falls; whips, camels, dune slides and a worm ride make the desert a traversal system. The minute-to-minute lets it down: four to six enemies before you're taught to fight, a camera that hides the hero, a camel slower than walking, and a look that reads as a well-lit prototype up close.",
+ 'Sky Reach': "Still V1, and last, but with the best traversal of any room: a hoverboard, wind rivers, vents and riding Old Mossback make crossing the sky fun, and the Kitewick hub is near shipping quality. Both reviewers stalled in the first fifteen minutes, short of the board that is the zone's whole promise: unrailed bridges, flyers that knock you off, too many attackers, and a final boss that resets on a fall.",
+}
+
+R = rooms()
+for r in R:
+    r['para'] = PARA[r['name']]
+CATS = [{'id': c['id'], 'name': c['name'], 'crit': c['criteria']} for c in D['categories']]
+CRIT = {k: v for k, v in D['criteria'].items()}
+
+# top 3 per category, competition ranking (ties share a place)
+top = []
+for c in CATS:
+    ordered = sorted(R, key=lambda r: -r['cat'][c['id']])
+    rows, place = [], 0
+    for i, r in enumerate(ordered):
+        if i == 0 or r['cat'][c['id']] != ordered[i - 1]['cat'][c['id']]:
+            place = i + 1
+        if place > 3:
+            break
+        rows.append({'place': place, 'name': r['name'], 'score': r['cat'][c['id']]})
+    top.append({'id': c['id'], 'name': c['name'], 'rows': rows})
+
+data = {'rooms': [{k: r[k] for k in ('id', 'name', 'round', 'sha', 'cat', 'overall', 'prev', 'para',
+                                      'scores', 'opus', 'codex', 'notes')} for r in R],
+        'cats': CATS, 'crit': CRIT, 'top': top}
+
+tpl = (pathlib.Path(__file__).parent / 'matrix.tpl.html').read_text()
+page = tpl.replace('/*DATA*/null', json.dumps(data, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/'))
+OUT.write_text(page)
+print(OUT, len(page) // 1024, 'KB')
+for t in top:
+    print(t['id'], [(x['place'], x['name'], x['score']) for x in t['rows']])
