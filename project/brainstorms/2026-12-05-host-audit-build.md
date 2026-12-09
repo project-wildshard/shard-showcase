@@ -283,6 +283,24 @@ shard-showcase D44 (D38 settled).
   became HOST-AUDIT HA25–HA27 ("yeah sure"). Stranger: "shard stranger
   ported to v2".
 
+### Round 3 (2026-12-08, after the rooms re-audit)
+
+Jake asked for subagents to re-audit the nine rooms since they moved
+on ("Especially graphics was seriously boosted, so was HUD/GUI etc.",
+"all those review R1/R2/R3 files", "so much media in those repos that
+can just be looked at"). Three audits landed in meta
+`support/host-audit/coverage-r2/` (`4e5f697e`).
+
+- HUD: a generic HUD and UI feature, row HA28 in Phase B (~12 lanes),
+  built only to replace silly HUD code (S72–S83); each room's full HUD
+  comes with its port plan.
+- Saves: reopen round 2 for this one: placement, saves, respawn,
+  checkpoints and travel are built in HOST-AUDIT (all 9 rooms).
+- Graphics: design all four new features (image chain and screen
+  effects, scatter and vegetation, effects and particles, light bakes
+  and world fields); build only what replaces silly code.
+- Size: one plan, about 200 lanes.
+
 ## Parking lot (tangents / parallel threads)
 
 ## Open flags (pending input)
