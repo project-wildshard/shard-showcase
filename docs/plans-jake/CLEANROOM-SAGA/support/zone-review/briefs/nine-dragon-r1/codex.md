@@ -1,274 +1,309 @@
-# Nine Dragon — round 1 brief
+# Nine Dragon Stack · round 1
 
-- **Author:** codex · 2026-12-04
-- **Review SHA:** `344f9b5a3eadb1b6d6299730e476e523cfd19308`
-- **Reviewed scores:** Overall 6.14 · G 6.50 · W 6.92 · M 6.25 ·
-  A 6.00 · U 5.70 · P 5.50
-- **Weakest categories:** P (polish), U (UI and HUD), A (animation
-  and detail), then M (MMO feel). All six are below 7. Phone HUD
-  and phone frame rate each have one unmeasured criterion.
+> Written by codex, 2026-12-08. Draft against the rebuilt catalogue.
+> Reviewed SHA `344f9b5a3eadb1b6d6299730e476e523cfd19308`.
+> Merged overall **6.14**. G 6.50 · W 6.92 · M 6.25 · A 6.00 ·
+> U 5.70 · P 5.50. All six are below 7, with P, U and A lowest.
+> U4 and P6 are unmeasured. Recheck the reviewed failures on the
+> current build, which has since received save-file fixes.
 
 ## Fix first
 
-No criterion scored 0–2. Clear these failures before adding content.
+The review scored zero criteria from 0 to 2. Clear these failures
+before adding content.
 
-1. **Route guidance over safe ground.** The marker points past Lam
-   at spawn, through shopfronts toward the pawnshop and Rat Alley,
-   off the Coin Well and the Throat, and into the Sump's black water.
-   Mark the next walkable turn or connector, name its destination
-   floor, and show the water and well edges on the minimap. Rail or
-   block lethal edges along signed sidewalks while keeping deliberate
-   launch points open. Walk those five approaches on foot with only
-   the in-game guidance. Reach each objective on the intended level
-   with zero wrong-floor drops, blocked bearings or water damage.
-   Then take The Leap on purpose and land under the umbrella.
-2. **A clean retry on the Crown.** Dying in phase two fills the
-   dragon's health while leaving that phase active, and the Courier
-   can respawn 19 m below the checkpoint. Start a new attempt with
-   matching full health and phase one, clear the last attempt's adds
-   and warnings, and put the Courier on solid Crown ground outside
-   the active fight. Die once in each phase, including a fall from the
-   ring. Each revival must hold its footing and stay out of combat
-   until the player re-enters. Confirm the phase-one opener plays once
-   on each re-entry.
-3. **Reachable wall tap.** A Cut the Taps target is inside a solid
-   frontage and no grapple anchor reads from the alley. Put the tap
-   within reach of a solid standing ledge and make one or two
-   fire-escape anchors visible from the entrance and the approach.
-   From street height, use the hook to reach the ledge, cut all
-   three taps, and see Rat King Lo arrive. Repeat after leaving and
-   returning mid-step.
-4. **Separate the Fort Breach door and dock.** The dock steals the
-   door's interact and sends the Courier 270 m away. Give the door
-   and station separately labelled prompts at separate approach
-   points. Approach each from both directions. One input at the
-   breach must open the quest door and advance the step, and one
-   input at the attuned dock must open travel. The sleeping line
-   offers no call action.
-5. **Open Mr. Ho's counter.** Both approaches end at solid frontage
-   with Ho's name showing through. Put a visible service opening
-   on the signed route. Walk to it from the south and the square
-   side, start a conversation, and complete a buy and a sale
-   through the advertised counter.
-6. **Fair attack turns and visible tells.** At the Rain Well stair,
-   the Red Pole Den, the Storm Temple and the Crown, gunfire, casts
-   and elite moves can land together or arrive from off screen.
-   Count melee, ranged, casters, elites and active boss attacks
-   against the same two-attacker limit from wind-up through the last
-   damaging beat. Give consequential attacks a visible body cue
-   and a matching aim line, ground mark or directional edge warning
-   before damage. Use distinct silhouettes for the gun raise,
-   the talisman charge and the elite lunge. In a mixed pull at each
-   of those four spots and during a dragon phase with adds, record
-   at most two active attackers and verify the first cue on every
-   heavy hit leads damage by at least 0.6 seconds. Turn away and
-   dodge on the edge warning, then face the pack and dodge on the
-   body cue.
-7. **Keep the camera and bodies clear.** The camera hides Rat King
-   Lo and the Courier inside a wall, catches the Heart Pavilion roof
-   and dialogue posts, and lets a station lamp or white enemy fade
-   take over the monorail or melee view. Pull the camera inside the
-   available space and keep blockers and close enemies from washing
-   over the target. Clear the low-prop snags and give pursuing enemies
-   a way around solid corners. Circle Rat King Lo, talk at the
-   pavilion, and board and ride the monorail in portrait and
-   landscape. Check that the intended subject stays readable, the
-   camera stays clear of solids, and both the Courier and a pursuer
-   can round the alley props under normal input.
-8. **Credit earned kills.** Stair climbs and freefalls award kills
-   and XP even with no attack. Make floor streaming and untouched
-   enemies falling yield no combat credit. Climb a flight and dive
-   through two floors without attacking or carrying over a fight.
-   Kills, XP and bounty counters must stay flat. Then grapple a foe
-   over a rail and check that the player-caused kill pays once.
-9. **Toggle sights on desktop.** Right-click aim drops as soon as
-   the button is released. With the crossbow drawn, click and
-   release to enter and keep the sights, click again to lower them,
-   then holster to return to third person. Drawing again starts
-   unzoomed. Repeat the sequence after opening and closing a panel.
-10. **Keep offers and turn-ins deliberate.** Dialogue can stop the
-    Courier mid-stride, turn-ins can fire before a choice, and a
-    quest branch can hide a shop. Walking past a ready contact
-    should give a prompt and leave movement in the player's hands.
-    A reward choice commits only on confirmation. Check Mei's buy
-    and sell access before, during and after a hand-in, then verify
-    the selected reward, bag and wallet change once.
+1. **Route the next safe turn.** The first marker aims at the square
+   instead of Sergeant Lam. Later markers lead into shopfronts, off
+   the Coin Well and the Throat, and into the black water. Guide the
+   Courier along streets to doors and along named stairs, bridges and
+   lifts to the next floor. Mark lethal well and water edges on the
+   minimap and guard them beside marked foot routes. Keep a marked
+   launch at The Leap for deliberate dives. From a fresh start, follow
+   the markers to Lam, Rat Alley and the pawnshop. Repeat from Taiping
+   Ward to the Heart Pavilion and from the Lantern Market to the Seer
+   and Fort Breach. Every marked foot leg stays on solid ground and
+   ends at the accessible side of the objective or connector.
 
-Close the repair pass with a fresh level-1 run through all 22 main
-quests and the dragon using normal inputs, with a death and retry
-along the way. Verify that the completion card returns control when
-the player chooses “Walk the Stack” and that the endgame board opens
-afterward.
+2. **Restart the Crown fight on solid ground.** Dying in the fight
+   can put the dragon at full health in phase two and drop the Courier
+   19 m below the checkpoint. Put the retry on a solid landing and
+   reset the dragon's health, phase, adds and hazards together. The
+   dragon waits for the revived Courier to re-enter. Die in phases two
+   and three and die once by falling from the ring. In all three
+   cases, stand safely at the checkpoint and re-enter at full boss
+   health in phase one with the bag and quest progress intact.
+   Continue once from a Crown save and repeat the retry.
+
+3. **Put every Rat Alley tap in reach.** The mandatory wall tap
+   sits inside solid frontage. Give it a visible prompt and a clear
+   place to stand, with a hook point in sight on a fire escape. Mark a
+   usable first anchor at Granny Mei's lesson as well. On a fresh run,
+   finish the lesson and cut all three taps with ordinary movement
+   and grapple controls. Each tap counts once, and Rat King Lo arrives
+   when the third is cut.
+
+4. **Give the Fort door and the dock their own prompts.** At the
+   Fort Breach the Dragon Line takes the door's interaction and
+   sends the Courier 270 m away. Make each destination and approach
+   distinct. At the door, enter the fort on touch and desktop. At the
+   dock, the Line takes the Courier to the chosen stop once unlocked.
+   Before unlock, show the condition for travel in the dock prompt.
+
+5. **Make Ho and the shop reachable.** The pawnbroker's plate shows
+   through solid frontage while the door is blocked from both
+   approaches. Give him an open counter with a clear approach from the
+   street. Keep shopping and quest choices available when a vendor has
+   both, and open dialogue on deliberate interaction so passing by
+   leaves movement in the player's hands. At Ho's counter, open a sale
+   from either approach. At Mei's counter, buy and sell while her quest
+   is active, then choose the hand-in and verify its reward, bag and
+   wallet changes once.
+
+6. **Credit kills the Courier earns.** Stair climbs and long drops
+   have paid kills and XP when enemies below fall. Walk each of those
+   routes with an untouched pack active and verify that kills, XP and
+   bounty counts stay put. Then earn one normal kill and one by pulling
+   a foe off a ledge. Each grants credit once.
+
+7. **Latch desktop aim.** Right-click currently needs to stay held.
+   With the crossbow drawn in first person, click and release to keep
+   aiming, then click again to leave aim. Holster back to third person
+   and draw again to check that aim clears. Verify the same clear on a
+   death and retry, and keep melee in third person.
+
+8. **Keep the camera and bodies clear.** Walls swallowed both
+   fighters in Rat Alley, poles covered dialogue, a lamp blocked the
+   train view, and near enemies ghosted white over the frame. Keep the
+   camera outside geometry and clear enough to read both fighters.
+   Free the marked walking lanes of barrel and wall snags. A blocked
+   pursuer should round a usable corner or disengage. Test full turns
+   at the Rat King, beneath the pavilion roof, at the station and
+   against a lane wall. Walk the same lanes and ride the train in
+   portrait and landscape. Check a pursuer across a solid frontage
+   and a melee lunge under a low awning for clean contact and recovery.
+
+9. **Give the player time to read a hit.** A stair hit came from
+   outside the frame and eight enemies piled in on the Crown. Count
+   melee, ranged, casts, elites, the dragon and adds in the same
+   allowance of two attackers while their dangerous actions overlap.
+   Match the tell to the attacker and impact area. Show a directional
+   edge warning before an off-screen impact and give heavy attacks a
+   visible wind-up of at least 0.9 s. Check Rat Alley, the Rain Well
+   stair, Red Pole Den, Storm Temple and a Crown add phase with the
+   sound off. Count the concurrent attackers and dodge one warned
+   hit in each case at the intended level.
+
+10. **Clear blocked and overlapping controls.** Loot can cover a
+    level-up line or sit under the thumb stick, black-water damage
+    can stack the same message three times. Keep a single legible
+    message in view and keep interactive surfaces clear. Show the
+    bounty-wall prompt once Walk the Stack returns control. Trigger
+    loot and level-up together and use both phone layouts. Take
+    repeated water damage and check the warning has one slot. Finish
+    the ending, choose Walk the Stack, then open the board and take a
+    bounty on the first deliberate interaction.
+
+Done when a fresh level-1 run clears all 22 steps, including a real
+grapple lesson, tap cut, Throat dive, Fort entry, Crown death and
+retry, and the completion card. Use ordinary controls and earned
+progress throughout. Recheck a side quest and a bounty through
+turn-in with the relevant enemy types, and verify that Continue
+restores the completed run.
 
 ## Five borrows
 
-### 1. An atlas for the nine floors
+### 1. Ward radio and couriers on rounds
 
-**Lift** — U7 5 → 7.
+*M1 5 → 7, M4 6 → 7, A6 5 → 6, A7 5 → 6, U10 4 → 6.*
 
-**Build.** Turn the floor list into nine selectable, top-down
-street plans drawn like ink survey sheets. Open on the Courier's
-floor. Keep the band and seal count visible and give stairs,
-bridges, docks and lifts matching symbols in a single legend. Mark
-where each up or down route comes out. Show the water and shaft
-edges, the tracked target, and the approach to the next connector.
-Use a wash for unexplored streets, with zoom and a way back to the
-Courier. On a fresh save, plan a dry route from the Lantern Market
-to the Fort Breach using the atlas and follow it to the quest door.
-On a return trip, plan a route from the Sump up two floors. In
-portrait and landscape, verify all nine floors are selectable and
-every connector used in the two trips matches its landing.
+**Build.** Give the ward radio one unread badge and a drawer with
+four quick replies. A route question names the next stair or shop
+entrance, a danger question reports a current district hazard, and
+thanks and greetings get replies from the relevant speaker. Let
+reports wait in the drawer while the Courier fights. Cap ambient
+traffic at one line a minute. Put two named runners on visible
+rounds between the square, Rat Alley and the Lantern Market. Their
+radio lines match where they are and what they are doing. Give Granny
+Mei a tea-pouring round and Keeper Tam a shrine-lighting round, with
+their quest prompts following them between nearby stops. Give the
+four a distinct silhouette, face and work prop that read in dialogue.
 
-**Source.** Mossgate R2. Two maps split above and below ground and
-share an index with level bands, pins, exploration fog, legend, zoom
-and re-centre. Both reviewers planned routes from them. See U7 in
-`cleanroom-mossgate-r2/REVIEW.md` and the hills and under-hills maps
-in Mossgate's `docs/media/hud/README.md`.
+**Done when.** In ten minutes around the square and market, see
+both runners complete a leg and both named regulars change activity.
+Ask about a route and follow the answer to the named entrance. Open
+all four replies, verify the badge clears when read, and take a quest
+from Mei or Tam during a round. In a close-up, identify all four
+characters from their face, clothes and props with their plates hidden.
 
-### 2. A ward radio with people on it
-
-**Lift** — M1 5 → 7, M4 6 → 7, U10 4 → 6.
-
-**Build.** Give the ward radio three named local voices who can also
-be met walking their beats, such as a runner crossing the square, a
-night-market porter and a rail signal tender. They call out actual
-city state, such as an event starting, a local route change or a
-seal relit by the Courier. On the phone, an icon with an unread badge
-opens a compact transcript with six short replies in the Courier's
-voice. At least three replies ask for something specific, such as a
-route, a local job or the state of a warning. Answers use the
-speaker's district and the current state. Keep exchanges infrequent
-enough that the same line does not repeat in a 15-minute walk. On a
-normal solo run, see two speakers on their beats, receive one call
-about an event without joining it and one response to a player
-action. Send three quick replies, get three relevant answers, and
-verify that opening the transcript clears the badge and dismissing
-it returns control. Buy and sell one item after closing it.
-
-**Source.** Mossgate R2. Named walkers cross the yard and thicket
-and react to fires the player lit. A badged sheet offers six quick
-replies and NPCs answer in chat. See M1, M4 and U10 in
-`cleanroom-mossgate-r2/REVIEW.md`, including the observed chat reply
-in the U10 evidence.
-
-### 3. Rumours you can follow off the main street
-
-**Lift** — W8 5 → 7, W9 6 → 7.
-
-**Build.** Put ten of the Stack's existing finds on short clue
-trails. Place three along the opening walk through the ward, Rat
-Alley and the Lantern Market, and one on each of the other seven
-floors. Start each with a local rumour, receipt or chalk note that
-names a real feature, then put a visible second clue at the turn
-and a unique prompt at the find. Log the clue and whether the
-Courier found it. Use the city's details: a porter mentions a
-shelf below a dripping fire escape, or a shop receipt points to a
-reversing sign above a canopy. Pay the detour with currency and a
-useful item or trade material. Let one of the finds also count for
-a recovery job from the bounty wall.
-
-Place opening clues on the long approach to Rat Alley and the
-walk beyond the raid. On the longer gaps, put genuine street
-notices on the through-route, such as a lift crossing the well or
-a vendor drawing an awning in the rain. Check all ten trails with
-normal movement in under 90 seconds each from clue to find. On a
-fresh 15-minute run, find at least two of the three opening stashes
-using only local clues. Time the walk on the game clock. Aim for a
-new notice every 20–40 seconds on average, a meaningful interaction
-every 1–2 minutes, and a deliberate set piece within 5–15 minutes.
-Count a discovery once.
-
-**Source.** Pine Hollow R2. A spoken hint becomes a journal entry
-and leads to a cache with a distinct prompt. The played cache paid
-40 silver and a recipe, helped earn a level and counted for a daily
-contract. The same opening logged a notice every 32–38 seconds.
-See W8 and W9 in `cleanroom-pine-hollow-r2/REVIEW.md` and the
-cache notebook and contract board in Pine Hollow's
+**Source.** Driftwood R2 models named adventurers with visible jobs,
+two familiar townsfolk on rounds, an unread badge and six answered
+quick replies. See M1, M4, A6 and U10 in the merged review, and the
+dialogue close-up under “Talking to Nana Koa” in the room's
 `docs/media/hud/README.md`.
+[Driftwood R2 review](../../cleanroom-driftwood-r2/REVIEW.md)
 
-### 4. Spend street pay at the smith
+### 2. Find the city's hidden keepsakes
 
-**Lift** — M5 6 → 7, M6 6 → 7.
+*W8 5 → 7, W9 6 → 7.*
 
-**Build.** Offer two first-visit fittings at the ward smith for
-文 and an ordinary material from the opening route. Make the choice
-matter in a fight. A jian fitting could raise the damage on the
-first counter after a dodge by 10%, while a crossbow fitting could
-shorten a reload by 10%. Show the effect, price and what the Courier
-already owns at the counter. Price one fitting within what the
-opening jobs and one ordinary pack pay, with room left for a tonic.
-Add three higher-tier orders across the middle and late bands
-using materials from those bands and prices that require choosing
-which order to fill first. Reduce first-band elite cash spikes
-and keep ordinary fights and turn-ins worth their time. A fresh
-15-minute run should pay for a fitting without repeating a job,
-show its effect in the next on-level fight and end on a hand-in
-or encounter clear. Check a normal late-game wallet against the
-three orders. It should cover at least one, with another giving
-the player a reason to earn and return.
+**Build.** Give two existing finds on each of the nine levels a clue
+visible from a walked route. A copper repair tag at the mouth of Rat
+Alley points up to a cache under a fire escape. Market stallholders
+can mention the missing mahjong tile with a clue tied to a sign you
+can see from the lane. Use the city's rail markings, shrine papers
+and waterlines to clue finds on the other floors. Three of the 18
+clues also come from people and stay in the journal with a district
+name and landmark. In the opening, put one such lead between the
+square and Rat Alley and another between the Heart Pavilion and the
+Lantern Market. Put three distinct street reveals on each leg, such
+as a repair chute coming into view from a landing, a runner making
+a delivery or a shutter lifting. Space them across the walk. Pay
+each of the three journal leads with a useful reward such as a
+charm, a smith material or a recipe. Let the early cache also count
+toward a bounty-wall hand-in. Track scrolls, caches and chests in
+the journal and check that all 20 scrolls, 36 caches and 16 chests
+can be reached and collected with regular moves.
 
-**Source.** Mossgate R2. A vendor takes cash plus fight oddments
-for upgrades, and the early +12% staff purchase gave the first
-session a visible payoff. Other stock and bag upgrades give
-earnings another use. See M5 and M6 in
-`cleanroom-mossgate-r2/REVIEW.md` and the kiln screen in Mossgate's
+**Done when.** On a fresh run, use the first two clues to find both
+rewards from the scene and journal, then collect the bounty-wall
+payoff. Check that all 18 clue trails are visible and that progress
+persists on Continue. Time a fresh 15-minute route through Rat Alley
+and the market. Average one new notice per 20–40 s, one interaction
+per 1–2 min and a deliberate set piece within 15 min. Count first
+sightings and reveals on the game clock.
+
+**Source.** Pine Hollow R2 links a local rumour to a journal entry,
+an in-world prompt, a useful find and board credit. Its journal
+counts 27 lore items, 24 caches and 35 trophies. The two timed
+routes averaged 32 and 38 s per notice. See W8 and W9 and “The
+journal” in the room's `docs/media/hud/README.md`.
+[Pine Hollow R2 review](../../cleanroom-pine-hollow-r2/REVIEW.md)
+
+### 3. Read the Stack one floor at a time
+
+*U3 4 → 6, U7 5 → 7, U11 5 → 6.*
+
+**Build.** Turn the vertical itinerary into the index of a courier's
+atlas. Draw one top-down ink plan for each of the nine floors, with
+zoom, fog on unwalked blocks, a legend and pins for known doors and
+objectives. Show the player on their floor and link both ends of each
+stair, lift and rail transfer. Distinguish black water and open wells
+from pavement and show the safe route from the current floor to the
+tracked pin. In play, keep one next-turn chip under the minimap. An
+active happening uses the same slot while its timer matters. Put
+the full objectives in the journal, fade the HP bar after combat,
+and use one 2.5-second toast slot for changes. On first using the
+atlas for a quest on another floor, show how to advance to the
+linked landing. At the first deliberate Throat dive, cue the umbrella
+at a safe height and dismiss the hint after it opens.
+
+**Done when.** Find the pawnshop entrance on the current floor,
+trace a stair link to the Heart Pavilion and plan the Sump walk to
+Fort Breach from the atlas in portrait, landscape and desktop.
+Walk one route and verify the fog lifts on the blocks reached.
+Trigger a quest update, a raid, loot and a fight on the same walk.
+See one chip and one toast at a time, with HP visible during the
+fight and faded at rest. Repeat the atlas transfer and dive after
+Continue and check that the two first-use hints stay cleared.
+
+**Source.** Mossgate R3 pairs a two-layer drawn map with fog, pins,
+legend and a district index, plus a HUD where the event takes the
+next-step slot and HP fades at rest. Its contextual motion tips
+fade as the action is used. See U3, U7 and U11 and the two map
+views in the room's `docs/media/hud/README.md`.
+[Mossgate R3 review](../../cleanroom-mossgate-r3/REVIEW.md)
+
+### 4. Commission work at the smith
+
+*M5 6 → 7, M6 6 → 7.*
+
+**Build.** Let Rat Alley combat and its first hand-in earn enough
+scrap and coin for one of two immediately useful jian commissions.
+A weight change improves a heavy stagger, and a lighter wrap
+shortens the recovery after the third cut. Show the price, materials
+owned and needed, and the exact effect on the same card. Let the
+Courier try the chosen edge at the Heart Pavilion. At the Crown,
+offer two higher-tier commissions for existing weapons, each priced
+around 20,000–35,000 文 plus drops from its level band. Add a
+repeatable 3,000–6,000 文 consumable order for a Crown contract,
+with a situational effect the order card explains. Keep the first
+healing purchase affordable and bring outlier elite cash rewards
+into line with the work they take. Tune prices against earned
+wallets on actual first and finishing runs.
+
+**Done when.** A fresh run can choose and buy one early commission
+and use it in a fight within 15 minutes. Compare before and after on
+the same enemy type and verify the wallet and materials update once.
+On a level-20 completion run, buying one late commission takes a
+meaningful share of earned coin and leaves another attainable
+purchase. Repeat the consumable order on two contract outings and
+verify that the effect and spend work both times.
+
+**Source.** Mossgate R3 turns ordinary drops and coin into a visible
+weapon change. One tested temper took 65 of 121 acorns and five
+drops for +12% damage, and it landed in the opening session. See M5
+and M6 and “Cinder Maeve's kiln” in the room's
 `docs/media/hud/README.md`.
+[Mossgate R3 review](../../cleanroom-mossgate-r3/REVIEW.md)
 
-### 5. One line of orders on the street
+### 5. Ground the city in its lantern light
 
-**Lift** — U3 4 → 6, U11 5 → 6.
+*G2 6 → 7, G3 6 → 7, P1 6 → 7.*
 
-**Build.** On the phone, show one compact objective chip under the
-minimap. An active raid or blackout takes it over for the current
-timer and count. Restore the tracked step at resolution or expiry.
-Give level-up, loot and water warnings one 2.5-second toast slot,
-with repeat lines folded into the same entry and detailed loot
-kept in a log. Show HP in combat and keep XP in the Bag between
-level-ups. Keep the explore, aim and fight buttons in fixed
-safe-area positions, with contextual actions reusing slots.
-Show one spatial hint at the first qualifying hook anchor and one
-at the first umbrella launch. Each clears on the first successful
-use and stays cleared after reload.
+**Build.** Keep the Stack at ink-blue hour and give the Courier,
+foes and street props readable contact shadows on all nine floors.
+Make the neon fall off into the wet paving and preserve the shape
+of the lanterns at their brightest. Deepen three traveled places
+with work the city does there. Give Rat Alley repair hatches and
+cable runs that turn its blank fronts into working buildings. Give
+the Porcelain Barracks wall panel joints, eaves and a staffed
+threshold that break up the slab. Give the Fort Breach approach
+warm pools on dock timbers, a cold wet-stone recess, and a legible
+waterline. Use the same material and lighting cues along the
+approach and on the faces seen looking back, up or down.
 
-Check a walk, a crossbow draw, a Blackout fight with loot and a
-level-up, and a water recovery at 402 × 874 and 874 × 402. At each
-size verify one chip and one toast, at most seven fight buttons,
-stable thumb positions through draw and holster, and unobscured
-warnings and prompts. Check the two first-use hints again on a
-fresh save.
+**Done when.** Walk the three approaches in portrait and landscape,
+under drizzle and downpour. At each, read the entrance, the footing
+and an enemy silhouette from normal play distance. Turn through
+four headings and look up from the nearest lower landing. Check
+that the new forms carry their finish around the corners and
+underneath. Check feet against paving on every level and verify
+that a close pass under a lantern keeps the sign and path readable.
 
-**Source.** Outside bar. The catalogue's U3 entry captures Jake's
-phone HUD rules: one activity chip, one 2.5-second toast, combat-only
-HP and fixed right-thumb controls. The first-use hint rule is in
-“A good HUD” in `WHAT-GOOD-LOOKS-LIKE.md`.
+**Source.** Brasscap R2 holds a single late-day exterior grade while
+giving its two mine interiors distinct light pools and depths.
+Purpose-built supports, porches and gravel make passageways read
+at ground level. See G2, G3 and P1 and the golden views of Main
+Street, the Hollow and the Mother Lode in the room's
+`docs/media/golden/README.md`.
+[Brasscap R2 review](../../cleanroom-brasscap-r2/REVIEW.md)
 
 ## Projected scores
 
-| Category | Reviewed | Projected | Changed criteria |
-| --- | ---: | ---: | --- |
-| G | 6.50 | 6.67 | G4 5 → 6 |
-| W | 6.92 | 7.33 | W8 5 → 7, W9 6 → 7, W10 4 → 6 |
-| M | 6.25 | 6.92 | M1 5 → 7, M4 6 → 7, M5 6 → 7, M6 6 → 7, M7 5 → 7, M9 6 → 7 |
-| A | 6.00 | 6.13 | A5 6 → 7 |
-| U | 5.70 | 6.40 | U3 4 → 6, U7 5 → 7, U10 4 → 6, U11 5 → 6 |
-| P | 5.50 | 6.17 | P2 5 → 6, P4 4 → 6, P5 6 → 7 |
-| **Overall** | **6.14** | **6.60** | Equal weight across the six categories |
+Estimates conditional on the checks above. The middle column gives
+changes from fixes, and the next gives changes from the borrows.
+The overall averages the unrounded category means equally.
 
-The Fix first pass accounts for G4, W10, M7, M9, A5 and the P
-changes. U4 and P6 remain unmeasured and are excluded from their
-category averages. These are projected scores conditional on the
-checks above.
+| Category | Fix first | Borrows | After |
+|---|---|---|---:|
+| G | G4 5 → 6 | G2 6 → 7, G3 6 → 7 | 7.00 |
+| W | W10 4 → 6 | W8 5 → 7, W9 6 → 7 | 7.33 |
+| M | M7 5 → 7, M9 6 → 7 | M1 5 → 7, M4 6 → 7, M5 6 → 7, M6 6 → 7 | 6.92 |
+| A | A5 6 → 7 | A6 5 → 6, A7 5 → 6 | 6.38 |
+| U | | U3 4 → 6, U7 5 → 7, U10 4 → 6, U11 5 → 6 | 6.40 |
+| P | P2 5 → 6, P4 4 → 6, P5 6 → 7 | P1 6 → 7 | 6.33 |
+
+**Overall 6.73.** U4 and P6 stay `?` until measured on a real
+phone. P7 already scored 7, so the continuous run is a verification
+step. A, U and P still trail the other categories.
 
 ## Not this round
 
-- Cast shadows, close-range facade detail and a full orbit polish pass.
-- Distinct NPC sculpts, talk gestures and full daily routines for
-  quest givers.
-- Enemy variant remodels and close-up detail on the dragon and rides.
-- Con colours, grey quest givers and a full level curve rebalance.
-- Fail branches and long-range signals for the existing happenings.
-- A detailed loading card, a desktop HUD pass and district music mixes.
-- Real iPhone touch, safe-area, streaming and frame-rate measurements.
+- Readable con colours and grey givers, plus a full XP-curve pass.
+- A distant signal and consequential expiry for every happening.
+- A broad character-model, creature and all-district finish pass.
+- A richer loading screen and a larger desktop MMO HUD.
+- A fresh review of device touch, frame rate and the audio mix.
 
 ```json
 {
@@ -277,51 +312,51 @@ checks above.
   "author": "codex",
   "review_sha": "344f9b5a3eadb1b6d6299730e476e523cfd19308",
   "fix_first": [
-    "Route guidance over safe ground",
-    "A clean retry on the Crown",
-    "Reachable wall tap",
-    "Separate the Fort Breach door and dock",
-    "Open Mr. Ho's counter",
-    "Fair attack turns and visible tells",
+    "Route the next safe turn",
+    "Restart the Crown fight on solid ground",
+    "Put every Rat Alley tap in reach",
+    "Give the Fort door and the dock their own prompts",
+    "Make Ho and the shop reachable",
+    "Credit kills the Courier earns",
+    "Latch desktop aim",
     "Keep the camera and bodies clear",
-    "Credit earned kills",
-    "Toggle sights on desktop",
-    "Keep offers and turn-ins deliberate"
+    "Give the player time to read a hit",
+    "Clear blocked and overlapping controls"
   ],
   "borrows": [
     {
-      "title": "An atlas for the nine floors",
-      "criteria": ["U7"],
-      "source": "Mossgate R2"
+      "title": "Ward radio and couriers on rounds",
+      "criteria": ["M1", "M4", "A6", "A7", "U10"],
+      "source": "Driftwood R2"
     },
     {
-      "title": "A ward radio with people on it",
-      "criteria": ["M1", "M4", "U10"],
-      "source": "Mossgate R2"
-    },
-    {
-      "title": "Rumours you can follow off the main street",
+      "title": "Find the city's hidden keepsakes",
       "criteria": ["W8", "W9"],
       "source": "Pine Hollow R2"
     },
     {
-      "title": "Spend street pay at the smith",
-      "criteria": ["M5", "M6"],
-      "source": "Mossgate R2"
+      "title": "Read the Stack one floor at a time",
+      "criteria": ["U3", "U7", "U11"],
+      "source": "Mossgate R3"
     },
     {
-      "title": "One line of orders on the street",
-      "criteria": ["U3", "U11"],
-      "source": "outside"
+      "title": "Commission work at the smith",
+      "criteria": ["M5", "M6"],
+      "source": "Mossgate R3"
+    },
+    {
+      "title": "Ground the city in its lantern light",
+      "criteria": ["G2", "G3", "P1"],
+      "source": "Brasscap R2"
     }
   ],
   "projected": {
-    "G": 6.67,
+    "G": 7.00,
     "W": 7.33,
     "M": 6.92,
-    "A": 6.13,
+    "A": 6.38,
     "U": 6.40,
-    "P": 6.17
+    "P": 6.33
   }
 }
 ```

@@ -30,3 +30,19 @@ elite. It applied the "played shot behind an 8" weighing and took two
 graphics criteria down a point. In the room as `docs/REVIEW-R2.md`
 (`9a82097`). The catalogue and the Driftwood pair are rebuilt; the
 other three pairs only rewrapped, so they were left alone.
+
+## The scores page and the follows
+
+The nine-room scores page was rebuilt by swapping Driftwood R1 for R2
+in its embedded data and recomputing every derived field (bests,
+leads, runners-up); no category winner changed, so the hand-written
+"why" text and pictures stand. Driftwood went from last to fourth and
+is runner-up in G and M. Published as a new artifact
+(https://claude.ai/artifact/TbyBc54u44CDNdbbuwaH7A, the old link no
+longer opens from this account) and sent to Jake as a file.
+
+Then the five briefs, ten blind writers at once (five Codex, five
+Opus; read only, so no browser load). They agree closely, every pair
+within 0.15 of each other: Driftwood R2 7.19 / 7.17, Nalati 6.75 /
+6.75, Nine Dragon 6.60 / 6.73, Signal Dunes 6.48 / 6.61, Sky Reach
+6.45 / 6.55. Each merger also writes the short ROOM.md the room gets.

@@ -1,309 +1,306 @@
-# Sky Reach — round 1 builder brief
+# Sky Reach — round 1 build brief
 
-> Written by: codex
->
-> **State:** draft, 2026-12-04.
+> Written by: Codex (`codex`)
+> **State** Draft, 2026-12-08.
 
-- **Review SHA** `7dfbbcf8ca594e8c840821921ae095557d98b773`
-- **Reviewed scores** Overall 5.8/10 · G 6.3 · W 6.5 · M 5.5 · A 5.9
-  · U 5.5 · P 5.3. U4 and P6 are unmeasured.
-- **Weakest categories** P (5.3), M and U (5.5), then A (5.9).
-  W (6.5) and G (6.3) also sit below 7.
+- **Reviewed SHA** `7dfbbcf8ca594e8c840821921ae095557d98b773`
+- **Overall** 5.8/10 (5.84 before rounding to one decimal).
+- **Categories** G 6.3 · W 6.5 · M 5.5 · A 5.9 · U 5.5 · P 5.3.
+- **Weakest** P 5.3, then M and U at 5.5. All six are under 7.
+  Phone HUD feel (U4) and phone frame rate (P6) are unmeasured.
 
 ## Fix first
 
-1. **Show a loading screen.** Cold boot currently shows a peach fill.
-   Put a lightweight painted view through Westgate's bridge ropes
-   on screen before the world loads. Give it one lore line, one
-   useful tip and progress tied to three real stages. On a throttled
-   cold load in both orientations, the scene and progress appear
-   before the title. On a fast load, the title takes over as soon as
-   it is ready.
-2. **Make the opening crossings fair.** Four Cragrams can converge at
-   Westgate, and Zephyrlings blast a melee-only hero off the rope
-   bridges to Orchard Steps and Kitewick. Give the spawn and each
-   bridge approach safe ground. Make the first ram a single-enemy
-   encounter with room to dodge. Move flyer attack ranges clear of
-   both decks. Cross both bridges at level 1 with the starter fan and
-   beat the opening encounter with ordinary attacks and dodges.
-3. **Make five windglass obtainable.** The board quest stalls at 2/5
-   when airborne kills are hard to land or go over the void. Route
-   the player to a reachable orchard shelf and guarantee a credit on
-   each of five marked Zephyrlings, including kills over an edge.
-   Give each flyer a melee-height recovery and teach the jump strike
-   once on safe ground. Put Oda's Gust lesson where Gust works. From
-   a fresh save, gather 5/5 with the starter fan within two minutes
-   of reaching the shelf, then hand in to Tam and use the board.
-4. **Clear the Goatfell vent landing.** Old Butterhorn can kill a
-   level-2 hero who follows the quest marker. Give the elite a
-   visible, avoidable spur. Take the vent three times at level 2
-   and reach the next marked leg with zero elite pulls. Approach
-   the spur deliberately and confirm the elite still engages.
-5. **Give ledge gunners a reachable answer.** High ledge gunners and
-   Deadeye can kill a player who has neither a shot nor a path up.
-   Give the approach cover and a usable flank or a clear firing
-   angle from cover before they can hit. In the Gale Heights,
-   demonstrate a melee flank and a ranged counter from the
-   indicated cover with level-appropriate gear.
-6. **Restore a safe Mossback checkpoint.** Continuing from the moving
-   shrine can drop the hero below the world and charge a cloud fee.
-   Save on his back, reload at three different points of his route
-   and resume on solid footing with the same marks, bag and quest
-   state each time.
-7. **Clear the blocked routes.** Walk straight to the Windheart
-   across the Crown's flat seam in both directions without jumping.
-   Clear the Gale Road where it passes through the meadow island.
-   Show a reachable landing at the Sunken Belfry glide and at the
-   end of the Gale Road. Take each leg three times by normal inputs
-   with no stalled crossing, placement or unmarked drop. Walk the
-   Gull's rigging gangways end to end as part of the route check.
-8. **Clear shop approaches and character collisions.** The balloon
-   basket blocks Bartleby's front approach, the board snags at stalls,
-   and the hero can overlap Tam or a foe on knockback. Clear a direct
-   walk-in to Bartleby and a board-width path past the stalls. Walk
-   up to Tam to talk, ride past the stalls, and trade hits beside a
-   Cragram without crossing either body. Keep goats off pillar tops
-   and check that the sheathed glaive clears the hero's head through
-   run, jump and board turns.
-9. **Keep the quest and its items in sync.** Side-quest acceptance
-   steals the main objective, the tracker has shown a different count
-   from the journal, and the marker can jump to a bad leg during a
-   fall. Walking into a shop also exposes quest windglass for sale.
-   Accept Ora's quest while the main quest is tracked. Check that
-   tracking changes only on request and the waypoint, tracker and
-   journal agree on the active step and its numerator and denominator,
-   including after a fall and Continue. Visit the sell tab with
-   windglass held. Horns can sell and every quest credit survives.
-10. **Restore camera clearance and the desktop aim toggle.** The
-    camera cuts into walls, pillars and the Gull's rope nets. Sweep
-    the live camera at Kitewick's eaves, Gale Shrine and the Gull's
-    rigging and verify it stays outside scenery. Draw the crossbow
-    and enter first person. Right-click, release and keep the sights
-    raised, then right-click again to lower them. Repeat after a menu
-    closes and holster back to third person.
-11. **Keep prompts and happenings out of boss fights.** Talk can
-    stay over combat and Mossback Sings can start over Harrow.
-    Clear Talk when leaving its range or entering combat. During a
-    boss attempt keep unrelated activity starts and cards out of the
-    player's view. Force a scheduled start during Harrow, then leave
-    the arena and check that only a still-available event can appear.
-    Pull a foe while Talk is visible and confirm the prompt clears.
-12. **Make Kite Raid hold its ground.** The raid does not reliably
-    hold its ground. Attend it from its sky signal and verify the marked
-    area, engagement and objective counts agree until resolution.
-    Complete one raid and let one expire. Each should resolve once,
-    at the indicated site, with the correct result.
-13. **Make the Crown finale readable and retryable.** Harrow's first
-    phase soaks hits, the unrailed rim can erase the whole attempt and
-    Vane stays untargetable until three supposedly optional locks
-    break. Mark freeing Zephra as required when the phase changes.
-    Tune damage windows so counters visibly advance the fight, keep
-    Harrow and Zephra legible through hit effects, and give the main
-    fighting lane edge protection. Check that all three locks register,
-    Harrow returns on the third, and a fall after reaching the chain
-    phase retries from that phase's start. Beat him with gear and
-    tonics earned at level 12 and see the victory card.
-14. **Make route text readable in both orientations.** In landscape
-    the held line has an orphaned word, a waypoint can overlap HP,
-    and names can pile over the tracker. Check the longest tracked
-    instruction, a bright-sky bridge view and a crowded landscape
-    fight. Every active route line must remain readable, with a
-    deliberate wrap and clear space around the vitals.
-15. **Prove a clean finish.** The previous full run needed granted
-    tonics and a repaired save, and its repeat stalls at the Belfry.
-    Start a fresh level-1 save and finish through normal inputs,
-    including the Belfry glide, Gale Road, Crown and victory card.
-    Earn all gear and healing in play. Check ordinary death, restart
-    and Continue from a checkpoint and from victory. Repeat the
-    fresh-run check after the five changes below.
+1. **Make windglass obtainable with the starting fan.** The opening
+   hunt strands a melee hero at 2/5 and gates Tam's board. Move the
+   required pulls onto a safe patch of Goatfell. Each of the first
+   five eligible Zephyrlings should dip into jump-sweep reach and
+   give one guaranteed quest credit on defeat, even over the clouds.
+   Teach the jump-sweep on the first pull and point each next route
+   leg at a reachable quarry. Have a fresh level-2 hero earn all five
+   with the starting fan and hand them in to Tam. Oda's Gust lesson
+   should arrive when the player can actually use Gust.
+2. **Keep the opening path out of combat.** Four Cragrams rush the
+   first job, Zephyrlings knock players off the Orchard bridges, and
+   level-4 Old Butterhorn can kill a level-2 hero at the marked vent
+   landing. Put the first pull beyond Oda's safe arrival area, stop
+   flyers firing into the crossings, and move the elite's patrol
+   clear of the landing. Take both bridges and the vent on the
+   marked route at level 1–2 without drawing an attack on those
+   travel legs. Butterhorn is still there if you go looking for him.
+3. **Stop stacked and unreadable attacks.** Cragrams, Zephyrlings and
+   Gull deckhands can attack in groups of three or four, and Heights
+   gunners can fire from ledges a player can't answer. Share the
+   attack allowance across melee and ranged. In a fresh Westgate
+   pull, allow one attack at a time. In a mixed pack, including on
+   the Gull, cap overlapping windups and strikes at two attackers.
+   From the first spot a ledge gunner can hit you, verify reachable
+   cover and a way to close or return fire with gear available there.
+   Shrink the impact bloom at Butterhorn, Grask, the Echoing Warden
+   and Zephra until a hit leaves the target silhouette visible.
+4. **Verify Mossback Continue.** The reviewed Gale Heights save put
+   the hero below the world and cost 113 marks. First check the
+   current save behavior. Continue a save made at Mossback's shrine
+   and load a pre-fix save from that shrine at different points on
+   his route. Both should land on a valid deck or safe shrine with
+   no forced dive, lost progress or fall charge. Repair only a
+   case that still fails.
+5. **Clear snags on marked routes.** The Crown seam stops a flat
+   walk to the Windheart, the balloon basket blocks Bartleby's
+   approach, and the Gale Road crosses an island flank. Walk straight
+   to the Windheart from the arrival side without jumping. Reach
+   Bartleby's talk prompt head-on from the marked balloon approach,
+   pass the Kitewick stalls on foot and board, and ride the Gale Road
+   both ways without entering rock. Ordinary slopes should carry a
+   continuous run without the reported drop to half flat speed.
+   Mark the existing glide home from the Crown through to safe ground.
+6. **Fix visible intersections and blocked views.** Near Kitewick
+   walls, Gale Shrine rock and the Cinder Gull's nets and beams can
+   fill the view or swallow the camera. NPCs and the hero intersect,
+   a stowed glaive crosses her head, and a Cragram can fight from a
+   pillar. Turn and aim beside those three occluders, walk past Tam
+   with the glaive stowed through a full run and jump, and fight the
+   Cragram by the pillar. The camera stays outside solids and the
+   hero, weapon and enemies stay out of the intersecting poses.
+7. **Make the Crown fight finishable.** The first phase's health
+   stretches out safe exchanges, a knockback off the rim can reset
+   the fight, and the required chain-locks read as optional. Give
+   routine knockback room to stop inside the arena, tune first-phase
+   health for useful damage with quest-tier gear, and mark “Free
+   Zephra” as required with a live count. At level 12, enter by ringing
+   the three Chimes, damage Vane after an opening, shoot all three
+   locks, and see Vane become targetable again. Take a normal rimward
+   hit inside the arena and continue the same attempt.
+8. **Keep happenings and old prompts out of fights.** “Mossback
+   Sings” covered the Crown mid-fight, and a “Talk” prompt persisted
+   into combat. Defer unrelated happening alerts until the boss
+   encounter ends. During the lock phase, cross a happening start
+   time and verify the boss view stays clear. Elsewhere, pull an
+   enemy while a talk prompt is open. The prompt clears as soon as
+   talk becomes unavailable. During a Kite Raid, check that the
+   defending group stays at the signalled site during the timer or
+   returns there when it disengages.
+9. **Make desktop aim a toggle.** Draw the bellows crossbow, click
+   right once and release. Aim stays on. A second click exits aim,
+   and holstering restores the third-person melee view. Redraw with
+   both hands off the mouse and verify there is no stale aim state.
+10. **Keep the main route and its counts truthful.** Accept Ora's
+    job while the windglass hunt is tracked. The main route stays
+    selected until you choose to track something else. For a single
+    objective, the journal and tracker show the same progress and
+    units. After falling, the marker points to the next reachable
+    leg from the shrine. Check both bright-sky contrast and the
+    longest “held” line in landscape.
+11. **Keep quest goods out of Sell.** The shop lists windglass as
+    saleable. With 2/5 in the bag, open Sell at a Kitewick counter.
+    Windglass is absent or visibly protected, a horn still sells
+    for its displayed price, and both windglass count and progress
+    stay at 2/5 through the sale and Continue.
+12. **Put a loading screen before the title.** Cold boot currently
+    shows a bare peach fill. Show an illustrated Reach skyline, a
+    short board or wind tip and real progress through named steps.
+    On a slow cold load in portrait, landscape and desktop, see the
+    screen before the live title, see progress advance, then reach
+    Begin or Continue once ready.
+13. **Restore stable touch slots.** The attack cluster shifts as tools
+    unlock and while boarding or aiming, and an empty tonic occupies
+    a button. In landscape the waypoint and vitals can collide, and
+    threat labels run across the tracker. Compare on foot, boarded,
+    drawn and in a fight in both phone orientations. Shared actions
+    keep their thumb positions, unavailable actions leave their slots
+    vacant, and the waypoint, tracker, labels and vitals stay legible.
+14. **Prove a fresh run to victory.** The existing run needed grants
+    and save repair, and the Belfry glide stalled the bot. Give the
+    Sunken Belfry descent a readable launch point and landing cue,
+    and check it with ordinary glide inputs. Then use a fresh level-1
+    save to play all ten main quests to “The winds return” on ordinary
+    inputs and earned gear, without grants, teleports or save repair.
+    In a separate death and Continue check, confirm the shrine return
+    and paid fee, retained quest progress and a completed save that
+    reopens at the end. Also walk the Gull's rigging and check thumb
+    aim, frame pacing and heat in portrait and landscape on an iPhone
+    17 Pro in Safari when available. Include the busy Goatfell view
+    and record frame rate, draw calls, triangles and heap where shown.
 
-## Five borrows, ranked
+## Five ranked borrows
 
-### 1. Put flight in the first session
+### 1. Earn a board in the first 15 minutes
 
-**Expected lift** W1 6 → 7, W9 6 → 7, M6 6 → 7 after repairs.
+W1 6 → 7 · W9 5 → 7 · M6 6 → 7
 
-**Build.** Let the first minute sell the wind. From Oda, one visible
-run of streamers leads to a safe gust that the player triggers and
-steers onto a broad landing. Carry that line into the single-foe
-lesson and Maren's hand-in by minute five. Put Tam in view from the
-hand-in. His windglass job fits on one out-and-back from Kitewick, and
-by minute ten the player rides their own board. Teach its one new
-input on a short cyan wind lane through two kite ribbons. Make that
-first crossing a ten-second portrait set piece with Kitewick dropping
-away below and the next landing framed ahead. The round trip ends
-at Tam's dock by minute fifteen with a safe place to stop, a board
-kept for later and an earned choice of buying a tonic or putting the
-marks toward a glaive.
+**Build**
 
-Time two fresh starts from first control. Check the hand-in, board
-unlock and dock return against the three deadlines. Over fifteen
-minutes, average a new world notice every 20–40 seconds and an
-interaction every one to two minutes. Log the board crossing as
-a set piece. Count places, characters and reveals as notices and
-leave tips, chat, loot lines and tool pauses out of the clock.
+Keep Oda's first job and Maren's hand-in as a short fight-and-reward
+loop. At the hand-in, Tam loans a board for one 30–45 second practice
+crossing at Kitewick. Put one cyan wind ribbon and two cloth wind
+socks on the line, with a landing apron below the final bend so a
+miss drops back into practice. Follow with the windglass hunt, then
+make the permanent board and the first real wind-road crossing the
+payoff. Put a quiet leg between the hunt and that crossing so the
+player gets time to look down over the cloud sea.
 
-**Source.** Mossgate R2 puts its defining action in the first minute.
-One 15-minute run logged 27 notices and a talk about every 90 seconds.
-The other reached its timed traversal beat at 5:08 and ended with a
-combat win and an upgrade. The media captions show a six-second
-interaction and a nine-second traversal clip. [Merged review, W1, W9,
-M6 and timings](../../cleanroom-mossgate-r2/REVIEW.md). Mossgate
-(`f985a3c184e66`), `docs/media/clips/README.md`.
+On two fresh 15-minute runs, reach the first hand-in within five
+minutes and finish with the permanent board, a completed crossing and
+the next destination visible. Time a new sight, sound or reveal every
+20–40 seconds on average, a playable interaction every 1–2 minutes,
+and at least one authored flight reveal. Count retries on the clock
+and count only new things as notices.
 
-### 2. Give every attack a readable answer
+**Source**
 
-**Expected lift** M7 5 → 7 after repairs, G6 6 → 7, A5 6 → 7.
+Brasscap R2 stages a first fight, hand-in and level-up in the opening,
+then one loaned weapon and a safe practice shot before the next
+fight. Its two clocks averaged roughly 30 seconds per notice.
+[Merged review, W1, W9 and M6](../../cleanroom-brasscap-r2/REVIEW.md).
 
-**Build.** Extend the opening's one-attacker limit to starter camps,
-then let at most two enemies attack at once, counting melee, flyers,
-gunners and boss adds together. Extras circle or back off. Give a
-Cragram ram, a Zephyrling puff and a Gull gunner shot distinct poses
-and ground or lane warnings, with at least 0.6 seconds between the
-warning and impact. Add a directional cue for an attack from outside
-the view. Give each attack a readable recovery that lets the player
-close distance or counter. Use a short, local impact flash and recoil
-so the next windup stays visible even in sun glare or when several
-hits land. Carry the same visual distinction into Harrow's dash,
-sweep and chain phase.
+### 2. Fights you can read and answer
 
-Record a starter camp, a mixed ground-and-air pull, a Gull deck and
-one Crown attempt in portrait. Count simultaneous live windups and
-attacks, time one tell of each type and dodge an off-screen shot
-using its cue. At least one missed attack of each type must give a
-visible counter window, and impacts must leave the next tell readable.
+M7 5 → 7 · W5 6 → 7 · G6 6 → 7 · A5 6 → 7
 
-**Source.** Cratefall R3 runs one attacker in starter camps and at
-most two outdoors, warns from the screen edge and uses distinct
-windup silhouettes. Its review measured the starter cap in a fresh
-run. The six-second dodge clip shows the full ram, dodge and counter
-sequence. [Merged review, M7, G6 and
-A5](../../cleanroom-cratefall-r3/REVIEW.md).
-Cratefall (`f565b754b7a8`), `docs/media/clips/README.md` and
-`docs/media/combat/README.md`.
+**Build**
 
-### 3. Put other skyfarers in Kitewick
+Build on the shared attack limit with three distinct tells. A Cragram
+lowers its horns before the charge line fills. A Zephyrling pinches
+into a tight spiral before the gust. A Gull gunner braces and sights
+before the shot. Give each commit a ground shape and an edge cue from
+the correct side if its source is off screen. Use short, local hit
+effects that keep the enemy's body visible against the sky.
 
-**Expected lift** M1 4 → 6, M4 6 → 7, U10 4 → 6.
+At the Crown, turn Vane's missed long sweep into a clear punish.
+His fan catches in the stone for a two-second opening. Give the
+phase change a distinct pose and make each of Zephra's three locks
+show its hit and release. In portrait, dodge and answer each of the
+three ordinary tells once, including one off-screen shot that gives
+time to reach cover. During Vane's fight, demonstrate that two
+successful dodges earn two visible damage windows, clear the locks,
+and finish a clean level-12 attempt in three to five minutes with
+earned equipment.
 
-**Build.** Give Kitewick three named, simulated skyfarers with level
-plates and different short routes between the dock, stalls and
-bounty board. A kite courier checks the windsock, a spare-sail trader
-takes a parcel to a stall, and a rookie board rider pauses to watch
-the vent. Give them one idle exchange and two reactions to the world,
-such as calling out an arriving balloon and commenting after the
-player earns a board. Use a chat icon with an unread badge and a
-short reply sheet. Four replies let the player wave, ask about the
-wind, ask where a merchant is, or make a raid call. At least two
-requests get an answer that matches the current situation.
+**Source**
 
-Watch the dock and square for two minutes without starting a quest.
-See two skyfarers actually travel and one exchange happen on its own.
-Force a balloon arrival and check the callout names the real event.
-Open the badge with touch and desktop input, send two replies and
-see named answers, close the sheet and see the badge clear. Verify a
-quick reply never goes to an open merchant or quest conversation.
+Cratefall R3 uses one early attacker and at most two outdoor attackers,
+a ground tell plus a directional edge warning, and a boss with a
+visible opening after a planted strike. Its competent boss run was
+221 seconds, with lethal windups measured at 1.4–2.2 seconds.
+[Merged review, M7 and W5](../../cleanroom-cratefall-r3/REVIEW.md).
 
-**Source.** Mossgate R2 has three named, levelled adventurers crossing
-the yard and thicket and talking about player actions. Its chat sheet
-offers six quick replies from a badge and got answers in play.
-[Merged review, M1, M4 and U10](../../cleanroom-mossgate-r2/REVIEW.md),
-including the reply capture `codex/frames/22-chat-reply.png`
-(`f985a3c184e66`).
+### 3. Sky roads that hold
 
-### 4. Mark the next landing and guard the walking edges
+W10 6 → 7 · G4 6 → 7 · P4 5 → 6
 
-**Expected lift** W10 6 → 7 and P4 5 → 6 after repairs, G4 6 → 7.
+**Build**
 
-**Build.** Follow the mandatory path from Westgate to Kitewick,
-through the Belfry and the Gull and up to the Crown, then back down.
-At each choice show the next crossing and its destination together
-from normal player height. Use rope pennants on walking bridges and
-cyan streamers on board-only spans. Guard the outer side wherever
-a marked footpath runs by a lethal drop. Keep deliberate jump and
-dive launches identifiable by a break in the guard and a wind ribbon
-to the landing. Give the Crown a signed descent via a broad landing
-shelf and a short connection back to Fisher's Cove. Ease the camera
-in near rigging, rock or roof so the landing or combat target stays
-in frame through the approach and the turn.
+Run a continuous rope handline along both early bridges and add low
+stone or rigging catches on the marked approaches at Goatfell and
+the Crown. Use one landmark to draw each leg forward, with Kitewick's
+roofline between the bridge posts, the vent pennant into Goatfell and
+the Windheart through the Crown ring. Keep deliberate drops available
+at marked board and glide launches. When a wall, net or pillar gets
+close, bring the view in smoothly and let the scenery yield only
+enough to keep the hero and the next threat or landing visible.
 
-Walk both bridge directions on foot, ride one cyan span, cross the
-Gull's tightest turn and take the marked descent from the Crown.
-At each decision, identify the next landing before moving. Check
-that a sideways shove against a guarded walking edge holds, while
-an intentional dive at a launch still works. Orbit the Kitewick
-approach and the Crown descent at four headings each and check frame
-clearance while moving as well as when standing still.
+Walk and sprint the two bridges in both directions, land at Goatfell,
+and cross the Crown approach with a sideways hit near the rim. Each
+ordinary route holds. Then deliberately dive at a marked launch and
+catch the board below it. Orbit through a full turn at Kitewick's
+stalls, the Gull's rigging and the Crown pillars, and sight a target
+at the Gale Shrine. The camera stays outside scenery through each
+turn and the three route landmarks read from player height.
 
-**Source.** Outside bar. The catalogue uses visible landmarks and
-guarded walking routes for W10, framed road and edge views for G4,
-and a camera that pulls in before it hits scenery for P4.
-[Catalogue, G4, W10 and P4](../../CATALOGUE.md).
+**Source**
 
-### 5. Give the HUD one place for changes
+Outside bar for W10, G4 and P4. The catalogue calls for held lethal
+edges, snag-free marked roads with landmarks in view, and a camera that
+pulls in without entering rock.
+[Outside bars in the catalogue](../../CATALOGUE.md).
 
-**Expected lift** U3 5 → 7 after repairs, U11 6 → 7. U4 remains `?`.
+### 4. A Kitewick dock with people at work
 
-**Build.** Put one short route chip under the minimap. A nearby
-happening the player joins or a timed board activity takes that
-slot until it ends, then the tracked route returns. Give loot,
-discoveries and level-ups one single-line toast slot for 2.5 seconds.
-Show HP in combat and show stamina during use or recovery. Keep the
-chat badge quiet beside the menu. Keep the right-thumb anchors fixed
-from the safe area in each orientation. Swap the action in its
-assigned slot as the hero boards, draws or talks, with at most seven
-fight buttons, each at least 44 pt, and a landscape primary near
-18% of viewport height. Hide empty actions such as a tonic with
-zero stock. Show the board, gust and flyer hints once at their first
-usable moment.
+M1 4 → 6 · M4 6 → 7 · A7 4 → 6 · U10 4 → 6
 
-Check portrait, landscape and desktop from idle through a chat
-reply, board ride, ranged aim, raid and boss. Emit loot, discovery
-and level-up together and verify one visible toast, one activity
-or route chip and no card over the aim area. Measure the thumb
-anchors before and after each state change and rotate the phone to
-check safe-area spacing. Verify each hint once on a fresh
-save and again after Continue to check it stays dismissed.
+**Build**
 
-**Source.** Outside bar. Jake's HUD rules specify one chip, one
-2.5-second toast slot, combat-only HP, a chat badge and fixed thumb
-positions. The rubric supplies the phone action and size budgets.
-[Catalogue, U3–U4](../../CATALOGUE.md), [rubric,
-U3–U5](../../RUBRIC.md).
+Give Corwin a dock round with a manifest check and a line inspection.
+Give Tam a short bench-to-test-stand round with a board adjustment.
+Both remain available to talk during their rounds. Add two named
+local board couriers with visible jobs. One carries a parcel between
+dock and market while the other crosses on the wind toward Goatfell.
+Show their present jobs in a dock chatter panel opened by one icon
+with an unread badge. Give the panel four authored quick questions
+with replies about a route, a delivery, a happening and the wind.
+Tie the posts to what is happening here, such as the balloon docking
+or a courier reaching the landing.
+
+Wait at the dock for two minutes without talking. See both residents
+change station and perform their work, watch one courier depart and
+one arrive, and see the badge update. Ask about a crossing and get a
+reply that points to a real place, then close the panel.
+
+**Source**
+
+Driftwood R2 shows named local adventurers out doing jobs, two locals
+on rounds, and an unread badge with six authored quick phrases. The
+draft here scales that shape to one dock and its crossings.
+[Merged review, M1, A7 and U10](../../cleanroom-driftwood-r2/REVIEW.md).
+
+### 5. One objective chip, one toast
+
+U3 5 → 7 · U11 6 → 7
+
+**Build**
+
+At rest, keep the minimap, a menu entry, one next-step chip under the
+map and the controls needed for the current mode. Reveal HP in combat
+and let it fade within three seconds of leaving it. Let a happening
+the player joins take over the chip until the happening ends or is
+untracked, then restore the tracked quest. Route discovery, rewards
+and one-time teaching through one single-line toast slot for 2.5
+seconds each, with the latest loot still visible in the bag. Keep
+fight warnings, damage, prompts, the waypoint and the aiming
+crosshair clear in the middle. Give the board and the jump-sweep
+one brief hint each, on the first chance to use them.
+
+In portrait, landscape and desktop, walk through Kitewick, join
+Starfall, gain loot or a discovery during a fight and then leave
+combat. Count one chip and at most one toast. Confirm the original
+step returns, HP fades on time, and the second jump-sweep or board
+crossing triggers no repeat lesson.
+
+**Source**
+
+Mossgate R3 fades HP and its large tracker on quiet legs, gives a
+happening the next-step slot, and teaches controls in context once.
+The source still sometimes stacks rewards and hints, so the one-slot
+limit comes from the HUD bar.
+[Merged review, U3 and U11](../../cleanroom-mossgate-r3/REVIEW.md).
 
 ## Projected scores
 
-Estimates depend on passing the checks. Arrows show review → after
-fixes → after borrows when both stages contribute. U4 and P6 stay
-unmeasured pending a real-phone check. Overall gives equal weight
-to the six unrounded category averages.
+Estimates from the checks above. Each row lists only changed criteria.
+Arrows show review score → after fixes → after borrows where both
+stages contribute. The overall weights all six categories equally.
+U4 and P6 stay `?` pending real-phone play and are excluded.
 
-| Category | Projected | Changed criteria |
-|----------|----------:|------------------|
-| G | 6.67 | G4 6 → 7, G6 6 → 7 |
-| W | 7.08 | W1 5 → 6 → 7, W5 6 → 7, W9 5 → 6 → 7, W10 5 → 6 → 7 |
-| M | 6.42 | M1 4 → 6, M4 6 → 7, M6 5 → 6 → 7, M7 4 → 5 → 7, M9 5 → 7, M12 5 → 6 |
-| A | 6.00 | A5 6 → 7 |
-| U | 6.70 | U2 0 → 6, U3 4 → 5 → 7, U10 4 → 6, U11 6 → 7 |
-| P | 6.33 | P4 4 → 5 → 6, P5 5 → 6, P7 4 → 7 |
-| **Overall** | **6.53** | |
-
-U2 earns 6 for a working, styled load sequence. P7 earns 7 only once
-the clean run, recovery and victory checks pass. M12 stays at 6
-pending a fresh player's verdict after the finale.
+| Category | After fixes | After borrows | Changed criteria |
+| --- | ---: | ---: | --- |
+| G | 6.33 | 6.67 | G4 6→7, G6 6→7 |
+| W | 6.67 | 7.08 | W1 5→6→7, W5 6→7, W9 5→7, W10 5→6→7 |
+| M | 5.75 | 6.25 | M1 4→6, M4 6→7, M6 5→6→7, M7 4→5→7, M9 5→6 |
+| A | 5.88 | 6.25 | A5 6→7, A7 4→6 |
+| U | 6.20 | 6.70 | U2 0→6, U3 4→5→7, U10 4→6, U11 6→7 |
+| P | 6.17 | 6.33 | P4 4→5→6, P5 5→6, P7 4→7 |
+| **Overall** | **6.17** | **6.55** | |
 
 ## Not this round
 
-- Full routines and bespoke talk animation for all 16 named locals.
-- Con colours and level-aware quest-giver marks.
-- A new economy sink, longer world cycles or post-victory progression.
-- Close-up prop rebuilds, new biome dressing and a broader visual pass.
-- An altitude-aware minimap, desktop HUD expansion and a cache redesign.
-- Real-phone frame pacing, thermal and thumb-aim scoring.
+- Return clocks, recurring wind conditions and longer currency sinks.
+- Level-con colours and level-aware quest-giver marks.
+- Cache rumours, collectible chains and new encounters.
+- Biome and prop remaster, including the plain basket and pylons.
+- Hosting and a public play link.
 
-Done when every fix is checked, the first fifteen minutes end on a
-board ride and dock return, and a fresh hero can finish at the Crown
-and Continue from victory through normal inputs.
+**Done when** The fix-first checks pass, a fresh run reaches the
+victory card, and each of the five borrows passes its own play check.
 
 ```json
 {
@@ -312,54 +309,53 @@ and Continue from victory through normal inputs.
   "author": "codex",
   "review_sha": "7dfbbcf8ca594e8c840821921ae095557d98b773",
   "fix_first": [
-    "Show a loading screen",
-    "Make the opening crossings fair",
-    "Make five windglass obtainable",
-    "Clear the Goatfell vent landing",
-    "Give ledge gunners a reachable answer",
-    "Restore a safe Mossback checkpoint",
-    "Clear the blocked routes",
-    "Clear shop approaches and character collisions",
-    "Keep the quest and its items in sync",
-    "Restore camera clearance and the desktop aim toggle",
-    "Keep prompts and happenings out of boss fights",
-    "Make Kite Raid hold its ground",
-    "Make the Crown finale readable and retryable",
-    "Make route text readable in both orientations",
-    "Prove a clean finish"
+    "Make windglass obtainable with the starting fan",
+    "Keep the opening path out of combat",
+    "Stop stacked and unreadable attacks",
+    "Verify Mossback Continue",
+    "Clear snags on marked routes",
+    "Fix visible intersections and blocked views",
+    "Make the Crown fight finishable",
+    "Keep happenings and old prompts out of fights",
+    "Make desktop aim a toggle",
+    "Keep the main route and its counts truthful",
+    "Keep quest goods out of Sell",
+    "Put a loading screen before the title",
+    "Restore stable touch slots",
+    "Prove a fresh run to victory"
   ],
   "borrows": [
     {
-      "title": "Put flight in the first session",
+      "title": "Earn a board in the first 15 minutes",
       "criteria": ["W1", "W9", "M6"],
-      "source": "Mossgate R2"
+      "source": "Brasscap R2"
     },
     {
-      "title": "Give every attack a readable answer",
-      "criteria": ["M7", "G6", "A5"],
+      "title": "Fights you can read and answer",
+      "criteria": ["M7", "W5", "G6", "A5"],
       "source": "Cratefall R3"
     },
     {
-      "title": "Put other skyfarers in Kitewick",
-      "criteria": ["M1", "M4", "U10"],
-      "source": "Mossgate R2"
-    },
-    {
-      "title": "Mark the next landing and guard the walking edges",
-      "criteria": ["W10", "P4", "G4"],
+      "title": "Sky roads that hold",
+      "criteria": ["W10", "G4", "P4"],
       "source": "outside"
     },
     {
-      "title": "Give the HUD one place for changes",
+      "title": "A Kitewick dock with people at work",
+      "criteria": ["M1", "M4", "A7", "U10"],
+      "source": "Driftwood R2"
+    },
+    {
+      "title": "One objective chip, one toast",
       "criteria": ["U3", "U11"],
-      "source": "outside"
+      "source": "Mossgate R3"
     }
   ],
   "projected": {
     "G": 6.67,
     "W": 7.08,
-    "M": 6.42,
-    "A": 6.00,
+    "M": 6.25,
+    "A": 6.25,
     "U": 6.70,
     "P": 6.33
   }

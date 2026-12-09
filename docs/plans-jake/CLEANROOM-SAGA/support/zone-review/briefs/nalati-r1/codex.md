@@ -1,325 +1,349 @@
-# Nalati Grasslands — round 1
+# Nalati Grasslands — round 1 brief
 
-> Written by: codex
+> Written by: Codex
 >
-> **State:** draft, 2026-12-04.
+> **State:** draft, 2026-12-08
 
-Review SHA `62b9bfea7c548ab644e59092f26b5676d31e89f7`. Overall
-**6.16/10**. G 6.33, W 7.08, M 6.42, A 5.88, U 4.90, P 6.33.
-The weakest categories are U and A, followed by G and P (tied) and
-M. W is already above 7, with gaps in the opening, pacing, routes and
-happenings. Touch feel and frame rate on an iPhone are unmeasured.
+- Room Nalati (`nalati`), author tag `codex`
+- Reviewed SHA `62b9bfea7c548ab644e59092f26b5676d31e89f7`
+- Overall **6.16**. G 6.33, W 7.08, M 6.42, A 5.88, U 4.90, P 6.33.
+- Under 7, from lowest upward, are U, A, G and P (tied), and M.
+  U4 and P6 are unmeasured.
 
 ## Fix first
 
-1. **Show the valley while it loads.** A blank navy canvas is the
-   entire cold boot. Show a painted view of the braided river, white
-   yurts and snowy peaks, one useful riding or movement tip, and a
-   progress bar with plain-language stages that follow actual
-   readiness. On a throttled cold start, check that the art, tip and
-   progress appear during loading, that the stages advance, and that
-   the live title takes over as soon as it can accept input. Check a
-   fast repeat launch too.
-2. **Separate the first wolf pulls.** At level 1 the corral raid can
-   kill a new arrival, and overlapping yearlings can swamp the first
-   story fight before the controls are taught. Give the first quest
-   wolf its own patch of short grass, keep fresh arrivals clear of
-   raid aggro, and keep the story clearing outside the roaming pack's
-   pull and chase. Walk from the bridge to the elder, then through the
-   first clearing and past the corral on a fresh save with the raid
-   active. The approach stays safe, the first fight starts with one
-   wolf, and backing out of a pull gives a clear route to the fire.
-3. **Move the night host off the horse step.** The level-9 riders can
-   kill a level-3 arrival at the Horse-Master and send them 275 m back
-   to Aq Bulaq. Keep the host on the high ridge, with its chase clear
-   of the yurt, the marked route and the taming approach. Walk that
-   route at level 3 in daylight and at deep night, talk to the
-   Horse-Master and reach the herd. Later, take the night hunt and
-   confirm the riders are still there.
-4. **Mark the way back to Sky Meadow.** After waking by the camp fire,
-   the horse-step marker can lead into the cliff below the meadow.
-   Give the climb a visible switchback entrance and marks at the
-   turns. Guide the player towards the next bend until the yurt is
-   reachable directly. Die after starting the horse step, then follow
-   that route from the fire using touch movement. Reach the yurt
-   within three minutes, following the marked climb on the same quest.
-5. **Clear catches and competing prompts.** The corral fence and cart
-   wedge the player, the tree and balbal gaps catch them in fights,
-   slight slopes can stop the saddle, and the camp turn and yurt
-   prompts are hard to approach. Give the turn a visible cue, clear
-   the walkable gaps, and let the nearest facing interaction keep its
-   prompt until the player turns away or leaves its reach. Run past
-   the cart and corral, retreat between trees and stones, ride over
-   the shallow yurt approach, and approach the elder and trader from
-   both sides. Each route moves continuously and each intended prompt
-   can be used on the first pass.
-6. **Keep the camera clear of bodies and rock.** Dismounting and drawing
-   at the crag can bury the crosshair, wolves can fill the near camera,
-   and the elder's hat or quiver can block dialogue. Make the camera
-   pull clear against rock and props, keep an unobstructed first-person
-   sightline through the draw, and frame the speaking face. Set the
-   Rim of the Sky lookout to show the valley and peaks above the
-   foreground grass, with a readable skyline even at deep night.
-   Repeat the crag dismount, draw, shot and holster in both phone
-   orientations, swing the camera in a wolf fight, and check the
-   elder's talk from two approaches. At the Rim in daylight and deep
-   night, activate the lookout and return to movement with the valley
-   still legible. Check the four entry roads and their reverse views
-   for a clear landmark and clean camera sweep.
-7. **Make desktop aim a toggle.** At present the bow sights drop as
-   soon as the right mouse button is released. With the bow out, one
-   click and release keeps the sights up and the next lowers them.
-   Repeat after a panel round trip. Holstering clears aim and returns
-   to third person, and a fresh draw goes to first person.
-8. **Close panels predictably.** Escape from the map opens Pause again,
-   Escape leaves Pause stuck, and switching layouts can throw a
-   pointer-lock error. Open and close Map, Saddlebags, Journal, Shop
-   and Pause with Escape. Each press closes just the top panel, and
-   only a press from bare gameplay opens Pause. Resume look and bow
-   aim after closing. Switch from desktop to touch with a panel open
-   and back, then confirm both input modes resume without an error.
-9. **Put the Felt Shapan on the rider.** The shop and bag show a white
-   coat but the equipped rider stays blue. Buy, equip and remove it
-   from Saddlebags. The armour bonus and coat both change, the
-   equipped look reads from the front and back on foot and in the
-   saddle, and Continue restores both the look and the bonus.
-10. **Let a player reach a lost lamb.** The pick-up needs an approach
-    within about a metre, and the shepherd gives only the valley as
-    the search area. Name the first search stretch in the shepherd's
-    directions and give the glowing lamb a steady prompt from two
-    metres. Approach one from two angles with touch, collect it on
-    the first tap, and confirm that the count advances exactly once.
+1. **Show the world loading.** The first cold boot is a blank navy
+   page. Put up a painted view of the river ford under the snow peaks
+   and a progress bar with four player-facing stages, from laying out
+   the aul to opening the valley. On a throttled cold load in portrait,
+   landscape and desktop, see art and status through the wait, see the
+   stages move with real readiness, and reach a working title action.
+   On a warm load, hand off as soon as the title is ready.
+2. **Separate the opening wolf pulls.** Level-1 players meet overlapping
+   yearlings and a live corral raid before they can read a fight. Make
+   the bridge, camp entry and first lesson safe from roaming packs and
+   raid spillover. Give the first yearling its own pull, shorten pursuit
+   back to the road, and cap committed attacks at one in the starter
+   pocket and two in later fights, including from the saddle. On a fresh
+   save, walk from the bridge to Sarybai and back during a raid without
+   drawing wolves onto that route. Fight from the first quest marker and
+   disengage to the road while the raid is active. A second pack stays
+   out and the player can reset the fight.
+3. **Make threats readable in grass and darkness.** Grass swallows
+   wolf windups and the charge lane reads as an orange slab. Thin or
+   bend grass around the telegraph, give the lane and its leading edge
+   distinct contrast in daylight and deep night, and show a directional
+   warning for a committed attack outside the view. At level 15, give
+   the gilded wights and Altyn Khan visible openings to respond in the
+   barrow and on the surface. Check a wolf leap from the edge of a
+   portrait frame, a charge after dusk, and a fresh run through the
+   chamber and saddle phases. Each damaging move shows its direction
+   before contact, each heavy attack leaves a chance to respond, and a
+   player who uses those openings can finish without a death or a trip
+   back for more potions.
+4. **Keep the night host off the horse step.** The level-9 riders
+   intercept the level-3 errand at the Horse-Master's yurt and can send
+   the player 275 m back to the campfire. Keep their dusk and night
+   patrol on a high ridge with a visible approach, clear of the lower
+   quest road and yurt. At level 3, arrive from camp at noon and at
+   night, stay at the yurt for 30 seconds, start the horse step, and
+   leave the same way safely. Then approach the ridge at night and see
+   the host where it belongs.
+5. **Make the Sky Meadow return climb passable.** The quest sends a
+   fire respawn toward a cliff foot where the bot stuck for 900 game
+   seconds. Guide the climb up a continuous, waymarked switchback with
+   room for a horse to turn and protection where the trail skirts a
+   lethal edge. Die on the horse errand, wake at camp, then reach the
+   Horse-Master from the fire twice using the displayed route and normal
+   travel, once on touch at night. Ride the route downhill and back
+   after taming. Every turn leads onward and the quest step can finish.
+6. **Clear travel snags and prompt conflicts.** The corral fence and
+   cart can wedge a walker, trees and balbal stones trap movement in
+   combat, and small changes in grade can stall a horse. Smooth the
+   collision at those contacts. Mark the camp turn from the bridge and
+   show which side of each yurt approach reaches the person or use-spot.
+   Sprint past both sides of the cart and fence, dodge among trees and
+   stones, and gallop across the affected slope in both directions. From
+   the bridge, take the signed turn and open the elder's talk prompt on
+   the first approach. When two use-spots are in range, the prompt names
+   the intended target and activates it.
+7. **Keep the camera out of bodies and rock.** At the leopard crag,
+   dismounting and drawing the bow buries the crosshair. Close fights
+   put the camera inside a wolf, and the elder's yurt and the hero's hat
+   or quiver swallow talk shots. Pull the chase view forward at an
+   obstruction and keep the drawn bow at a clear eye point. Test a
+   dismount, draw, aim, shot and holster against the crag from both
+   directions, a close wolf turn, and an elder conversation and
+   homecoming by the yurt. Keep the target, crosshair or speaker
+   visible through the relevant move.
+8. **Frame the Rim of the Sky.** The story vista can show grass and an
+   attack strip at night. Put its look point above the near slope and
+   frame the valley around the river, aul and far range. Enter from the
+   story trail by day and at night and hold the view for ten seconds.
+   The river and at least one distant landmark read in both takes. Pan
+   through all four headings and recover control facing the way onward.
+9. **Toggle desktop aim.** The bow aim drops as soon as the right mouse
+   button is released. Draw the bow, click and release once, aim and
+   shoot, then click again to lower aim while the bow stays drawn in
+   first person. Holster to return to third person. Repeat after
+   remounting and after closing a panel.
+10. **Let panels and pointer capture release cleanly.** Escape closes
+    the map into Pause and can leave Pause stuck open. From play, open
+    the map and each top-level panel and press Escape once to get back
+    to play. From a panel opened inside Pause, close one layer per
+    press. Check desktop pointer capture after returning to play or
+    changing layouts. On touch, scroll any list longer than the panel
+    and tap its last row in both orientations.
+11. **Show the Felt Shapan when worn.** The rider stays in blue after
+    equipping the white coat from the trader. Buy and equip it and see
+    the white coat and its armour change on foot, in dialogue and in
+    the saddle. Swap it off and on, then continue the save from the
+    title and check that equipped appearance and armour still agree.
+12. **Make lamb rescue reachable from the trail.** The prompt needs
+    a roughly one-metre approach to a small moving lamb. Give it a
+    clear prompt out to three metres on the accessible side of the
+    ground and fence. Walk up to one lamb from each of two directions,
+    pick it up without circling, and see the count advance once. Finish
+    and turn in all five.
 
 ## Five borrows
 
-### 1. Read the wolf before it leaps
+### 1. From the first wolf to the first ride
 
-**Criteria:** M7 5 → 7, W1 6 → 7, G6 6 → 7, U11 4 → 6.
+M7 6 → 7 after the fixes, W1 6 → 7, W9 6 → 7, M6 6 → 7, U11 4 → 6.
 
-**Build:** Keep the bridge and camp reveal. Give the elder a short
-first instruction and a quest accept within 15 seconds of opening the
-conversation. At the first yearling, teach one guard on a visible
-crouch and one dodge out of a leap with two first-use prompts. A
-successful guard or dodge leaves a short opening for a deliberate
-sabre counter. Count this wolf toward the existing hunt, then let
-the clearing add a second attacker. Allow one attack windup or strike
-at a time in the first lesson and at most two in later pack fights,
-including from the saddle. Use a bright painted edge and spaced
-inward strokes to mark the leap lane or hoof-charge path through
-tall grass. Put a directional edge cue up before an off-screen
-strike lands. Show input-specific hints for guard, dodge and the
-counter at their first use, and for aim at the existing bow lesson.
+**Build**
 
-Check a fresh level-1 run from Ride Out to the first hand-in and
-reward within five minutes. In short grass by day and tall grass at
-dusk, identify the active attacker and dodge direction before the
-hit. In a two-pack pull on foot and a later mounted pull, check
-that a third foe never winds up or strikes during the other two
-attacks. Turn the camera away and check at least 0.7 seconds of
-advance warning for a first-band off-screen strike. Time one
-guard-counter and one dodge-counter against sustained basic attacks
-on the same wolf, and confirm each counter opens a clear advantage.
-Repeat the encounter and confirm the hints stay dismissed.
+Put Sarybai's offer at the front of his talk, with the longer tale
+available after accepting. Set the first wolf in cropped turf within
+sight of the corral. It gives one clear lunge to guard and then a veer
+to step or dodge around. A successful answer opens a brief sabre
+counter, with a visible recoil and hit pause. Keep the first fight
+forgiving and make the counter pay faster than repeated light swings.
+Carry those tells into the rest of the hunt. Give one later pair
+distinct jobs, a lunger to guard and a flanker to dodge. Show one
+short, input-specific hint for looking, guarding, dodging and taking
+the reins, at the first safe chance to use each. Clear each hint on
+use and keep it cleared after death and Continue.
 
-**Source:** Cratefall R3. At level 1 the merge measured one active
-attacker, with a two-attacker outdoor limit. Its ground tells, screen
-edge warnings, distinct fight answers and action-triggered tips are
-described in W1, G6, M7 and U11. The review also records queued packs
-punishing idle play, which is why the first pull here is physically
-separate. [Merged review at
-`f565b754b7a8`](../../cleanroom-cratefall-r3/REVIEW.md)
+Give the first hand-in and a fresh set of reins inside five minutes
+on the guided route. The shepherd lends a quiet camp mare for a
+45–60 second loop with two turns and a creek crossing. The player
+steers, brings back the mare, and can go straight into the bow lesson
+and harder hunt. Open the loop onto a view of the herd across the
+valley. The later stallion-breaking, naming and whistle earn the
+player's own horse.
 
-### 2. Give the riders business in Aq Bulaq
+Check two fresh 15-minute runs from Ride Out, one in portrait and one
+in landscape. In both, finish the first fight using guard and dodge,
+hand in and take the reins by 5:00, and have the bow and a reason to
+use it by 15:00. On the guided route, count new sights or things heard
+every 20–40 seconds on average, interactions every 1–2 minutes on
+average, and a full mounted reveal by minute 10. Count play time and
+world notices. Compare the first wolf using light swings with the same
+fight using its counter opening and see a shorter fight with fewer
+hits taken.
 
-**Criteria:** M1 5 → 7, M4 6 → 7, A7 5 → 6, U10 4 → 6.
+**Source**
 
-**Build:** Add three named local riders. A remount hand checks tack
-at the corral, a ford runner comes in with crossing news, and a flock
-scout rides out and returns with a report. Give each a walking or
-riding route with two stops and one visible interaction. Have the
-existing smith carry a finished fitting to the corral by day and
-the shepherd bring a lantern from the fire to the flock at dusk.
-Give those two distinct work, listening and talking motions. The
-scout rides to the flock when it is threatened, and the corral
-hands react even while the player is shopping.
+Cratefall R3 uses one attacker in the starting band, two in outdoor
+fights, and warns at the edge of the screen. Its first job, early gear
+payoff and range fit inside five minutes in one run. Its west route
+lands a notice about every 39 seconds and offers a loaner riding lap.
+The nine-second elite clip shows a tell and a distinct answer.
+See W1, W9, M6, M7 and U11 in the
+[merged review](../../cleanroom-cratefall-r3/REVIEW.md).
+In `showcase-zone-clean-room@876fed8`, see
+`docs/media/clips/elite-gatecrasher.mp4` and
+`docs/media/clips/riding.mp4`.
 
-Keep local talk behind one icon with an unread badge. Tie posts to
-what the riders actually see or do, with three tappable replies
-such as ask about the ford, answer the scout, and greet a rider.
-A reply gets a named response in the sheet, and greeting a nearby
-rider also gets a wave in the world. Keep this as camp talk between
-the player and the locals. Shop and quest updates keep their own
-screens. Check a day-to-dusk visit with the panel closed, then open
-it after a report, reply in one tap and see the response. Check two
-locations per rider, the smith's hand-off, the shepherd's lantern
-trip, and a flock reaction during a shop visit. In that same save,
-accept, track and hand in a quest, buy a coat and sell a pelt,
-confirming journal, bag and purse updates.
+### 2. Aq Bulaq answers the corral horn
 
-**Source:** Mossgate R2. Three named adventurers were seen crossing the
-yard or thicket, with barks and replies tied to the fires the player
-lit. A badge opens six quick replies. M1 and U10 also record repetition
-and broad replies, so the three local replies here depend on the rider
-and current situation. For the existing townsfolk's motion, the
-catalogue's A7 outside bar is the hub routine with a separate idle and
-talk loop, plus townsfolk doing everyday work. [Mossgate merged review
-at `f985a3c`](../../cleanroom-mossgate-r2/REVIEW.md) [Catalogue,
-A7](../../CATALOGUE.md#a7-npc-animations)
+M1 5 → 7, M4 6 → 7, W11 6 → 7, U10 4 → 6, A7 5 → 6.
 
-### 3. Loan a horse for the first session
+**Build**
 
-**Criteria:** W9 6 → 7, M6 6 → 7, A8 6 → 7.
+Give the aul three named local riders with different work, for example
+a courier making the ford, a herder checking the flock, and a hunter
+circling the meadow. Show their current work in a small panel behind
+one unread badge labelled “Aq Bulaq voices”. Give the player four short
+replies, including asking the way and asking about the flock. At least
+two get a useful answer tied to where the rider actually is or what
+just happened. Put the shepherd and tack maker on two visible rounds
+between work and the fire, with a wave or warning when the horn sounds.
+Keep the local riders' reports tied to actions the player can see.
 
-**Build:** After the first wolf hand-in, let the tack maker lend a
-trained horse to carry a repaired bell to the riverside flock. Make
-it a 60–90 second out-and-back with three beats: mount at the corral,
-ford the shallows, and crest a grass rise where the valley and a
-string of grazing horses come into view. Give the player the reins
-and a clear place to slow. Return the loaner at camp for a choice
-of travel food or arrows, then point to the bow lesson or the next
-hunt. The main quest can still lead to the wild herd, balance game,
-naming and whistle. Borrowed riding should give a taste of keeping
-a horse without giving permanent access to the high meadow.
+Use the existing Wolves at the Flock raid. Once the novice has finished
+the first wolf lesson, let the raid start on its own. A horn and a
+raised corral pennant show where to go, legible from the river road
+about 120 m away. Give it one 120-second countdown with direction in
+the next-step chip and restore the pinned quest after the event. Locals
+move the flock during the raid. A rescue brings the sheep back into the
+open with a call from the shepherd and a small reward. On expiry, a
+lamb is missing and the shepherd bars the pen until the next raid can
+cycle. Keep those outcomes local to the happening so the story and
+lost-lamb quest can continue.
 
-Use the same horse forms for the loaner, Tulpar and the herd. Shape
-the forehead, muzzle, jaw and blaze so the head reads in a close
-front view. Give the tacked horse visible reins between hand and bit
-under tension at a turn and slack at a halt, and let a riderless
-horse lower its head naturally. Show walk, canter and gallop with
-distinct strides and a bank into a turn. Check a slow pass past the
-corral, a tight turn at the ford, the gallop over the rise and a
-dismount with the horse grazing. At portrait play distance the
-loaner and at least three nearby herd horses should read as horses
-from front and side. Check that the existing taming and naming
-sequence can still be finished on the same save.
+Pass the aul twice, early and at dusk, and see two locals change
+station and one rider travel the route they report. Open Voices by
+the badge and get two distinct replies. With the story pinned, follow
+the pennant from the road, win one raid and let a second expire. See
+both flock states in the world, both reports in Voices, and the story
+chip come back on each resolution. Buy a tonic and sell a pelt through
+the existing shop and check counts and tenge alongside the new panel.
 
-Time a fresh 15-minute route on the game clock. It should include
-the first fight and hand-in, the loan ride and a usable reward by
-minute 15. Log novel sights or information about every 20–40
-seconds on average, an interaction about every 1–2 minutes and the
-mounted reveal between minutes 5 and 15. Count what the player
-actually meets on that route.
+**Source**
 
-**Source:** Mossgate R2. The borrowed mount is usable on a three-lap
-course, and A8 describes a single recognisable animal across wild, tamed
-and loaner states, with tack and a bank through turns. W9 records a
-distinct traversal payoff at 5:08 and a later meadow reveal in the
-opening run. The short one-off ride and its reward belong to the valley.
-[Merged review at `f985a3c`](../../cleanroom-mossgate-r2/REVIEW.md)
-Mossgate's media at `15b1dba` includes
-`docs/media/features/course-boarrun-p.jpg` and the seven-second
-`docs/media/clips/boar.mp4`.
+Driftwood R2 gives nearby sailors names and jobs they perform in view,
+two locals on rounds, an unread badge and six replies. Its sailors
+answer happenings that run on their own, with a signal legible at
+150 m, a countdown and an expiry branch. Read M1, M4, W11, A7 and
+U10 in the [merged review](../../cleanroom-driftwood-r2/REVIEW.md).
+In `driftwood-clean-room@9a82097`, the camp and trade surfaces are in
+`docs/media/zone/castaway-camp-p.jpg` and
+`docs/media/hud/README.md`.
 
-### 4. Keep the flock raid visible in one HUD slot
+### 3. Clear the riding and fighting view
 
-**Criteria:** U3 4 → 6, W11 6 → 7.
+U3 4 → 6, U5 6 → 7. U4 layout improves, with touch feel still unscored.
 
-**Build:** Start with Wolves at the Flock. Before the first wolf
-arrives, hang a red pennant high on the corral pole and ring the
-flock bell. The pennant stays visible from the bridge or lower
-meadow, with a distinct icon at night. Use the single chip under
-the minimap for event name, bearing and countdown while it runs.
-An explicit Join at the corral commits the player to the fight.
-Give the event a 30-second notice and about two minutes to drive
-off the raiders. On success the shepherd gathers the sheep and
-the player can collect a small reward. On expiry or failure, one
-lamb is visibly gone and the shepherd starts searching. Restore
-the previous tracked quest when the event resolves.
+**Build**
 
-Reserve one line for any toast, visible for 2.5 seconds. Queue or
-coalesce simultaneous rewards into that line at the edge. Keep
-health for combat, with sprint or saddle stamina appearing only
-while it matters. Keep up to seven thumb actions in a fight, with
-unused actions tucked in the menu. Use fixed safe-area anchors in
-each orientation and at least 44-point tap targets, with the
-primary action about 18% of landscape height. Keep foe tags clear
-of the pad, including during mounted fighting. Outside of prompts,
-aim, combat text and waypoints, keep the centre of the screen clear.
+While riding or walking, leave the map, one next-step chip and the
+controls for the current action. Show HP in combat and fade it as the
+fight ends. Surface stamina while it is being spent and fade it once
+recovered. Use one line for rewards and discoveries, one at a time
+for up to 2.5 seconds. Keep the centre for the scene, combat cues and
+the prompt in use. Put the raid and courier clock in the same chip,
+with priority to the activity the player has joined.
 
-With a main quest pinned, see the raid flag at least 60 m away
-and confirm that the timer can be checked while approaching. Play
-one success and one unattended expiry, checking the sheep count
-and return of the tracked step. Check portrait and landscape at
-rest, in a mounted fight and during a courier run. One chip and
-at most one toast should be visible, and the thumb targets should
-stay put when dialogue, an event or a weapon swap changes state.
-During the courier run the chip keeps the courier time until that
-activity ends, with the raid still marked on the map.
+Use at most seven combat thumb buttons even in the saddle with a
+potion stocked. Keep the primary at about 18% of landscape height and
+other visible tap targets at least 44 points. Anchor common thumb
+actions to the safe area across states, with reserve slots for
+actions specific to aim or the saddle. Place nearby labels clear of
+the action pad, including when the phone rotates. On desktop, give
+the current target a compact level and HP frame and make active
+combat keys, stance and effects visible along the lower edge.
 
-**Source:** Pine Hollow R2 W11. A directional herald gives range and 30
-seconds' notice; a tall signal and map mark lead to a Join prompt, a
-150-second clock and a changed crossing on failure. Its review records
-the signal obscuring the approach, which argues for a slim pennant with
-clear terrain beneath it. For U3 and the phone layout, the catalogue's
-outside bar is Jake's one chip, one 2.5-second toast, combat-only health
-and fixed thumb positions. [Pine Hollow merged review at
-`035c546`](../../cleanroom-pine-hollow-r2/REVIEW.md) [Catalogue, U3 and
-U4](../../CATALOGUE.md#u3-hud)
+At 402 × 874 and 874 × 402, capture a quiet gallop, a drawn bow, the
+courier ride and the mounted boss with a stocked potion. Verify the
+count and reach targets, stable positions through transitions,
+one toast through a burst of rewards, and one timer when a raid and
+courier ride coincide. On desktop, acquire and clear a target and
+check that the target frame and combat keys respond. Verify safe areas
+and reach on a real iPhone separately.
 
-### 5. Read the valley before setting out
+**Source**
 
-**Criteria:** U7 5 → 7, U6 6 → 7.
+Mossgate R3 keeps a single next-step slot, fades HP in quiet legs, has
+five to six thumb buttons in the emulated layouts, and adds a level
+and health target frame on desktop. Read U3, U4 and U5 in the
+[merged review](../../cleanroom-mossgate-r3/REVIEW.md).
+In `mossgate-clean-room@354d83a7`, see
+`docs/media/hud/new-save-p.jpg` and
+`docs/media/clips/fight-landscape.mp4`.
 
-**Build:** Keep the painted relief and show roads, the river, the
-camp turn, the Sky Meadow switchback and the Gold Barrow entrance
-as distinct shapes. Give the zone map a surface view and a separate
-barrow view with a clear entrance link. Shade unvisited ground,
-reveal the roads as the player travels, group overlapping labels
-until zoomed, and give discovered places a legend and an area
-list with level bands. Let the player drop one removable travel
-pin and recenter in one action. The minimap shows the heading,
-nearby quest givers, the board and the next road bend, with one rim
-arrow towards the current goal. Show the raid marker while it is
-active.
+### 4. Give the horse and the golden finale real form
 
-In portrait and landscape, check that a player can plan a route
-from the camp fire to the Horse-Master, see the intended climb
-and place a pin on it. At the camp turn and switchback, identify
-the next turn and one nearby service or quest giver in a glance.
-Zoom around the Horse-Master and Running Ground and read both
-labels. Walk a previously shaded section to see it revealed, then
-open the barrow view and locate its entrance relative to the
-surface route.
+A8 6 → 7, A4 6 → 7, G2 6 → 7.
 
-**Source:** Mossgate R2 U6 and U7. A glanceable map disc shows paths,
-water edges, heading, the active goal and edge arrows. Two full
-map layers, fog, bands, pins, legend and zoom let both reviewers
-plan routes. The media at `15b1dba` shows the two views in
-`docs/media/hud/map-p.jpg` and `docs/media/hud/map-under-p.jpg`.
-[Merged review at `f985a3c`](../../cleanroom-mossgate-r2/REVIEW.md)
+**Build**
+
+Finish the horse the player sits on. Give the head a distinct muzzle,
+jaw and cheek, paint the blaze into the coat, and fit felt pad,
+saddle and tack to its body. Give the reins a slack curve at rest and
+working tension between the bit and the hands through a turn, gallop
+and jump. Carry the improved silhouette to the nearest herd horses
+with three coat patterns at a close pass. Give the Captain and Altyn
+Khan two recognisable silhouettes: a heavy, weathered watcher with
+carved stone shoulders, and a rider in overlapping gold plates over
+felt whose crown and profile read at a gallop.
+
+Dress two linked rooms, the Hall of the Forty and the gold chamber.
+Use irregular laid stone with carved lintels where the roof is borne,
+recesses with felt and horse tack where objects were laid, and a worn
+threshold on the way back into the steppe. Match the painted stone,
+gold and cloth to the warm felt and blue-violet shadows above ground.
+At play height, circle both rooms and identify the exit and the
+chamber's focal point even from the entry. In portrait, take a
+ten-second sequence from the saddle that includes a gallop, turn and
+fence landing with the reins in frame. Then play the chamber and the
+surface chase and tell the Captain and Khan apart with nameplates
+hidden. Check the named horse from the front while it grazes.
+
+**Source**
+
+Cratefall R3 gives its horse a readable head and tack, an articulated
+gallop and jump recovery. Its two marquee enemies read in profile
+through different mass and appendages. Its gate and hall dressings
+hold up at play distance. Read A4, A8 and G2 in the
+[merged review](../../cleanroom-cratefall-r3/REVIEW.md).
+In `showcase-zone-clean-room@876fed8`, see
+`docs/media/features/horse-p.jpg` and
+`docs/media/combat/titan-intro-p.jpg`.
+
+### 5. Read the high trail and the barrow from the map
+
+U6 6 → 7, U7 5 → 7.
+
+**Build**
+
+Make the relief map a rider's route planner. Keep the four road
+entrances and show the bridge, waymarked pass up to Sky Meadow, and
+the entrances to the burial field and barrow. Give the steppe and the
+barrow their own layers with a shared entrance pin and legend. Put
+unvisited ground under a light veil that lifts as the player explores
+and keeps known roads and the active goal readable. Give the map a
+zoom and one movable player pin. Show names by zoom or selection so
+the Horse-Master's yurt and Running Ground can each be read. Use the
+same giver, campfire and bounty-board icons on the minimap.
+
+In each phone orientation, open the map at the fire, pick the
+switchback rather than the cliff face, drop a pin and follow it to
+Sky Meadow. On a later trip, use the shared entrance pin to switch to
+the barrow, find the return route and switch back. At the camp
+crossroads, identify the elder, fire and board at a glance. Confirm
+that travelling removes the veil and that Continue restores the
+explored ground.
+
+**Source**
+
+Mossgate R3 has two drawn layers, fog on unwalked ground, zoom,
+a legend and pins, plus distinct nearby markers on the minimap.
+Read U6 and U7 in the
+[merged review](../../cleanroom-mossgate-r3/REVIEW.md).
+In `mossgate-clean-room@354d83a7`, see the two map spreads in
+`docs/media/hud/README.md`.
 
 ## Projected scores
 
-Estimates after the repairs and all five borrows pass their checks.
-Average the scored criteria in each category, then average the six
-categories before rounding. Leave U4 and P6 unscored pending real
-iPhone play.
+Estimates assume the acceptance checks pass. Each row lists every
+criterion it changes. The overall averages the six categories. U4 and
+P6 stay out of the calculation until measured on the phone.
 
-| Category | Review | Projected | Criterion changes |
-|----------|-------:|----------:|-------------------|
-| G | 6.33 | 6.67 | G4 6 → 7 (camera and playable views), G6 6 → 7 (attack cues) |
-| W | 7.08 | 7.42 | W1 6 → 7, W9 6 → 7, W10 6 → 7 (route repairs), W11 6 → 7 |
-| M | 6.42 | 7.00 | M1 5 → 7, M4 6 → 7, M6 6 → 7, M7 5 → 7, M9 6 → 7 (aim toggle) |
-| A | 5.88 | 6.25 | A1 5 → 6 (visible coat), A7 5 → 6, A8 6 → 7 |
-| U | 4.90 | 6.40 | U2 0 → 6 (first complete loading screen), U3 4 → 6, U6 6 → 7, U7 5 → 7, U10 4 → 6, U11 4 → 6 |
-| P | 6.33 | 6.50 | P4 5 → 6 (camera and collision repairs) |
-| **Overall** | **6.16** | **6.71** | |
+| Category | Review | After fixes | After borrows | Criterion changes |
+|---|---:|---:|---:|---|
+| G | 6.33 | 6.50 | 6.67 | G4 6 → 7 (fix), G2 6 → 7 (4) |
+| W | 7.08 | 7.17 | 7.42 | W10 6 → 7 (fix), W1 6 → 7 (1), W9 6 → 7 (1), W11 6 → 7 (2) |
+| M | 6.42 | 6.58 | 7.00 | M9 6 → 7 (fix), M7 5 → 6 (fix) → 7 (1), M6 6 → 7 (1), M1 5 → 7 (2), M4 6 → 7 (2) |
+| A | 5.88 | 6.00 | 6.38 | A1 5 → 6 (fix), A7 5 → 6 (2), A4 6 → 7 (4), A8 6 → 7 (4) |
+| U | 4.90 | 5.50 | 6.50 | U2 0 → 6 (fix), U11 4 → 6 (1), U10 4 → 6 (2), U3 4 → 6 (3), U5 6 → 7 (3), U6 6 → 7 (5), U7 5 → 7 (5) |
+| P | 6.33 | 6.50 | 6.50 | P4 5 → 6 (fix) |
+| **Overall** | **6.16** | **6.38** | **6.74** | |
 
 ## Not this round
 
-- Rebuild the Hall of the Forty, the Captain and the Khan in the
-  living gouache style, with a stronger finish on cliff faces.
-- Give the later bounties different hunt patterns and tenge a lasting
-  sink. Leave kill XP and player-relative con colours for a band pass.
-- Expand desktop target and buff panels and add a Saddlebags
-  paperdoll and stat compare.
-- Give the other four happenings their own signals and consequences
-  after the flock raid is proven.
-- Judge touch feel, frame pacing, audio mix and the late fights on
-  the iPhone before choosing a performance or balance target.
+- Player-relative level colours and a kill-XP rebalance across bands.
+- New bounty types, a long tenge sink and a full Saddlebags redesign.
+- A whole-valley gouache pass, new foliage and waterfall treatment.
+- A full protagonist or NPC remodel and a pass on the eagle rig.
+- New post-story modes, additional bosses and other happenings.
 
-**Done when** the checks above pass and a fresh level-1 save can
-still reach the mounted ending, then resume from Continue.
+Done when the fixes pass before new work starts, all five builds pass
+their checks, and a fresh level-1 run reaches the level-15 mounted
+finish and completion card. Continue both a mid-story save and the
+finished save from the title.
 
 ```json
 {
@@ -328,51 +352,47 @@ still reach the mounted ending, then resume from Continue.
   "author": "codex",
   "review_sha": "62b9bfea7c548ab644e59092f26b5676d31e89f7",
   "fix_first": [
-    "Show the valley while it loads",
-    "Separate the first wolf pulls",
-    "Move the night host off the horse step",
-    "Mark the way back to Sky Meadow",
-    "Clear catches and competing prompts",
-    "Keep the camera clear of bodies and rock",
-    "Make desktop aim a toggle",
-    "Close panels predictably",
-    "Put the Felt Shapan on the rider",
-    "Let a player reach a lost lamb"
+    "Show the world loading",
+    "Separate the opening wolf pulls",
+    "Make threats readable in grass and darkness",
+    "Keep the night host off the horse step",
+    "Make the Sky Meadow return climb passable",
+    "Clear travel snags and prompt conflicts",
+    "Keep the camera out of bodies and rock",
+    "Frame the Rim of the Sky",
+    "Toggle desktop aim",
+    "Let panels and pointer capture release cleanly",
+    "Show the Felt Shapan when worn",
+    "Make lamb rescue reachable from the trail"
   ],
   "borrows": [
     {
-      "title": "Read the wolf before it leaps",
-      "criteria": ["M7", "W1", "G6", "U11"],
+      "title": "From the first wolf to the first ride",
+      "criteria": ["M7", "W1", "W9", "M6", "U11"],
       "source": "Cratefall R3"
     },
     {
-      "title": "Give the riders business in Aq Bulaq",
-      "criteria": ["M1", "M4", "A7", "U10"],
-      "source": "Mossgate R2"
+      "title": "Aq Bulaq answers the corral horn",
+      "criteria": ["M1", "M4", "W11", "U10", "A7"],
+      "source": "Driftwood R2"
     },
     {
-      "title": "Loan a horse for the first session",
-      "criteria": ["W9", "M6", "A8"],
-      "source": "Mossgate R2"
+      "title": "Clear the riding and fighting view",
+      "criteria": ["U3", "U5"],
+      "source": "Mossgate R3"
     },
     {
-      "title": "Keep the flock raid visible in one HUD slot",
-      "criteria": ["U3", "W11"],
-      "source": "Pine Hollow R2"
+      "title": "Give the horse and the golden finale real form",
+      "criteria": ["A8", "A4", "G2"],
+      "source": "Cratefall R3"
     },
     {
-      "title": "Read the valley before setting out",
-      "criteria": ["U7", "U6"],
-      "source": "Mossgate R2"
+      "title": "Read the high trail and the barrow from the map",
+      "criteria": ["U6", "U7"],
+      "source": "Mossgate R3"
     }
   ],
-  "projected": {
-    "G": 6.67,
-    "W": 7.42,
-    "M": 7.00,
-    "A": 6.25,
-    "U": 6.40,
-    "P": 6.50
-  }
+  "projected": {"G": 6.67, "W": 7.42, "M": 7.00, "A": 6.38, "U": 6.50,
+                "P": 6.50}
 }
 ```
