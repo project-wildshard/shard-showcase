@@ -319,6 +319,12 @@ can just be looked at"). Three audits landed in meta
 - Lanes: three, as decided.
 - Phase pages: lanes keep going; Jake reads when he can and can veto.
 - Usage: no cap.
+- NPC routines: stay deferred to the port plans.
+- Timed status effects: a timed-effect kind folds into HA14.
+- Colliders: one authoritative set; graphics tier only changes what is
+  seen.
+- Wind-ups: a fixed minimum wind-up on the server; the edge warning is
+  client presentation.
 
 ## Parking lot (tangents / parallel threads)
 
