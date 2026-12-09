@@ -278,6 +278,10 @@ shard-showcase D44 (D38 settled).
 - Confirmed (my HA0 calls): G18–G24 left to the port plans; Driftwood's
   water-column hole stays a known gap; HOST-AUDIT's HA9 wins over
   Kitchen Sink W11a. Nothing else before he reads and approves.
+- WASM-HOST check: true for engine and the 10 pinned shards; gaps
+  (sharddev on format 0.87.1, shard-stranger still v0/v1, dead names)
+  became HOST-AUDIT HA25–HA27 ("yeah sure"). Stranger: "shard stranger
+  ported to v2".
 
 ## Parking lot (tangents / parallel threads)
 
