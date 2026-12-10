@@ -1,0 +1,87 @@
+{
+  "scope": "Replace three stock sash windows with a load-bearing timber rail and asymmetrical recessed workshop windows over the unchanged arched door. Keep the east joinery side, the northern shopfront, the existing apron and collision.",
+  "unchangedTownFloorSamples": 1929,
+  "evidence": "matched player-height Chromium and independently repeated original portrait renderer; staged review only",
+  "captures": {
+    "desktop": {
+      "measurements": {
+        "lot": 4,
+        "face": "south",
+        "oldDoor": [
+          0,
+          0.048,
+          1.8,
+          2.64
+        ],
+        "upperWindowGroups": 3,
+        "upperPanes": 13,
+        "highBearingPosts": 6,
+        "sillJoistEnds": 13,
+        "lowerVent": 1,
+        "maxProjection": 0.326,
+        "originalRoofAndRoute": true
+      },
+      "views": [
+        {
+          "view": "new-face-4-south",
+          "seat": {
+            "name": "new-face-4-south",
+            "eye": [
+              -72.3,
+              1.712,
+              27.400000000000002
+            ],
+            "target": [
+              -82,
+              3.22,
+              17.6
+            ],
+            "ground": 0.012000000104308128
+          },
+          "beforeSha256": "44bf4e3618ea1e00e9674a92c4755cf0de404d4ef01b176efd2c682b97172eee",
+          "afterSha256": "8581581ef408963b4c14b042fc39cb3d3513615fae27b3e9d77d81fc5185087f"
+        }
+      ]
+    },
+    "portrait": {
+      "measurements": {
+        "lot": 4,
+        "face": "south",
+        "oldDoor": [
+          0,
+          0.048,
+          1.8,
+          2.64
+        ],
+        "upperWindowGroups": 3,
+        "upperPanes": 13,
+        "highBearingPosts": 6,
+        "sillJoistEnds": 13,
+        "lowerVent": 1,
+        "maxProjection": 0.326,
+        "originalRoofAndRoute": true
+      },
+      "views": [
+        {
+          "view": "new-face-4-south",
+          "seat": {
+            "name": "new-face-4-south",
+            "eye": [
+              -72.3,
+              1.712,
+              27.400000000000002
+            ],
+            "target": [
+              -82,
+              3.22,
+              17.6
+            ],
+            "ground": 0.012000000104308128
+          },
+          "beforeSha256": "ca89c223598469437712063022e0275c75211ad2e9cc37b0d9553303deca2f7a",
+          "afterSha256": "44dfac94bb5814d937b19fd6ecc302b939901ab71f859baad01326d6c41ee99d"
+        }
+      ]
+    }
+  }
+}

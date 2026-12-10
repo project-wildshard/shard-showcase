@@ -1417,3 +1417,9 @@ Review six broader supported placements after scanning 99 ungraded cardinal faç
 Add &kiln-south-loading-screen to the preceding joined review checkpoints. Replace both stock window rows with an unequal pair of recessed drying bays, two attic vents and a continuous fired-clay spandrel. Retain the original door and threshold, eaves, original ground and collision.
 
 Matched evidence and geometry/material audit: kiln-south-loading-screen-proof.json.
+
+### W175 Replace the vacant Joinery’s rear wall with a timber work elevation
+
+Add &joinery-yard-elevation to the preceding joined review checkpoints. Replace three stock sash windows with a load-bearing timber rail and asymmetrical recessed workshop windows over the unchanged arched door. Keep the east joinery side, the northern shopfront, the existing apron and collision.
+
+Matched evidence and geometry/material audit: joinery-yard-elevation-proof.json.
