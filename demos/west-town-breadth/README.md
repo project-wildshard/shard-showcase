@@ -1221,3 +1221,9 @@ Matched browser evidence: north-lane-corner-proof.json.
 Add &south-exchange-footways after the preceding joined review checkpoints. Fit irregular warm limestone flags and two shallow runoff courses to the original South Ward cross lane and eastern mouth. Close the visible gaps in the blind gallery backs. Preserve the grades, doorways, roofs, and original collision.
 
 Matched browser evidence: south-exchange-footways-proof.json.
+
+### W141 Pump House and sawyer trade storeys
+
+Add &south-trade-masses to the preceding joined review checkpoints. Replace generic upper walls with a high-window pump room and a stepped sawyer loading wing. Keep source grade, roofs, lower doors and original collision.
+
+Matched scene evidence: south-trade-masses-proof.json.

@@ -1,0 +1,147 @@
+{
+  "scope": "Replace generic upper walls with a high-window pump room and a stepped sawyer loading wing. Keep source grade, roofs, lower doors and original collision.",
+  "unchangedTownFloorSamples": 1929,
+  "evidence": "matched Chromium at original player support; exact phone check; staged not native gameplay",
+  "captures": {
+    "desktop": {
+      "measurements": [
+        {
+          "lot": 34,
+          "face": "east",
+          "engineHallLights": 3,
+          "clerestoryVents": 3,
+          "panels": 48,
+          "blocks": 96,
+          "lowerDoorsRetained": 2,
+          "roofRetained": true
+        },
+        {
+          "lot": 36,
+          "face": "north",
+          "insetTradeBays": 5,
+          "offsets": [
+            -0.084,
+            0.149,
+            -0.053
+          ],
+          "originalDoorAxis": [
+            0,
+            0
+          ],
+          "maxProjection": 0.341,
+          "roofRetained": true
+        }
+      ],
+      "views": [
+        {
+          "view": "pump34-east-court",
+          "seat": {
+            "name": "pump34-east-court",
+            "eye": [
+              -31.5,
+              1.7700000002980234,
+              26
+            ],
+            "target": [
+              -42,
+              4.35,
+              26
+            ],
+            "ground": 0.07000000029802333
+          },
+          "beforeSha256": "0d8ca91b105984e775504f28c618505eb0c3bf17df70e6b387c9bc3ecb8768fc",
+          "afterSha256": "aafdbef928ea1aada70a33a5621841e0985cae6c80477892ca6cf8d35e42fbe7"
+        },
+        {
+          "view": "sawyer36-north-west",
+          "seat": {
+            "name": "sawyer36-north-west",
+            "eye": [
+              -79.65060966544098,
+              1.712000000104308,
+              28.97537879754125
+            ],
+            "target": [
+              -77.3,
+              4.52,
+              36.7
+            ],
+            "ground": 0.012000000104308128
+          },
+          "beforeSha256": "8713bbd6fb754f7216e4322162619961dd77ca5e18af8fd18ddb05d115837e53",
+          "afterSha256": "6137342920e038db955b42db49088e2c03fdbb054a745aa03aa38034d9ebc497"
+        }
+      ]
+    },
+    "portrait": {
+      "measurements": [
+        {
+          "lot": 34,
+          "face": "east",
+          "engineHallLights": 3,
+          "clerestoryVents": 3,
+          "panels": 48,
+          "blocks": 96,
+          "lowerDoorsRetained": 2,
+          "roofRetained": true
+        },
+        {
+          "lot": 36,
+          "face": "north",
+          "insetTradeBays": 5,
+          "offsets": [
+            -0.084,
+            0.149,
+            -0.053
+          ],
+          "originalDoorAxis": [
+            0,
+            0
+          ],
+          "maxProjection": 0.341,
+          "roofRetained": true
+        }
+      ],
+      "views": [
+        {
+          "view": "pump34-east-court",
+          "seat": {
+            "name": "pump34-east-court",
+            "eye": [
+              -31.5,
+              1.7700000002980234,
+              26
+            ],
+            "target": [
+              -42,
+              4.35,
+              26
+            ],
+            "ground": 0.07000000029802333
+          },
+          "beforeSha256": "e4514ae273ab3722dcc0d2bb4c867a08f9a539e426958e7c00a357784143afc6",
+          "afterSha256": "723a8622e665cc809398a524e2af3ec0d401130ce3a5ea08b8cc8dc72c4ad703"
+        },
+        {
+          "view": "sawyer36-north-west",
+          "seat": {
+            "name": "sawyer36-north-west",
+            "eye": [
+              -79.65060966544098,
+              1.712000000104308,
+              28.97537879754125
+            ],
+            "target": [
+              -77.3,
+              4.52,
+              36.7
+            ],
+            "ground": 0.012000000104308128
+          },
+          "beforeSha256": "d2aed3013813ead4bcf946df232488db83e416d9dfe51389bb5e92d62cbf5a00",
+          "afterSha256": "83d1f5328c00c6c507b9120845620b556af53b13163024aabb8b03983a1027e6"
+        }
+      ]
+    }
+  }
+}

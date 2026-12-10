@@ -226,7 +226,7 @@ const blockStudyProof=blockRebuild?rebuildSouthWard({scene,base,lots:townLots,fl
 const anchorProof=['anchored','cloth-court','linked-ward','town-walk'].includes(blockLook)?anchorWardLandmarks({scene,base,lots:townLots,floorY}):null;
 const parkCrown=(blockLook==='linked-ward'&&opt.has('park-threshold')||joinedWalk)?crownParkThreshold({scene,base,floorY}):null;
 const moversYard=(blockLook==='movers-yard'||joinedWalk)?rebuildMoversYard({scene,base,lots:townLots,floorY,supplyReturns:joinedWalk&&opt.has('movers-supply-returns'),fittedSupplyRoofs:joinedWalk&&opt.has('movers-return-setts'),frontagePlinths:joinedWalk&&opt.has('trade-plinths') ,tradeLofts:joinedWalk&&opt.has('north-trade-lofts')}):null;
-const watercourt=(blockLook==='range-watercourt'||joinedWalk)?rebuildRangeWatercourt({scene,base,lots:townLots,floorY,fittedRoofs:joinedWalk&&opt.has('south-ward-fitted-roofs'),fittedEastRoofs:eastRoofJoins,tradeBase:joinedWalk&&opt.has('range-trade-base'),pumpNorth:joinedWalk&&opt.has('pump-north-front'),hallNorth:joinedWalk&&opt.has('range-hall-return')}):null;
+const watercourt=(blockLook==='range-watercourt'||joinedWalk)?rebuildRangeWatercourt({scene,base,lots:townLots,floorY,fittedRoofs:joinedWalk&&opt.has('south-ward-fitted-roofs'),fittedEastRoofs:eastRoofJoins,tradeBase:joinedWalk&&opt.has('range-trade-base'),pumpNorth:joinedWalk&&opt.has('pump-north-front'),hallNorth:joinedWalk&&opt.has('range-hall-return'),pumpEast:joinedWalk&&opt.has('south-trade-masses')}):null;
 const rebuiltStable=stableYard?renovateStableYard({scene,base,lots:townLots,floorY,replaceRearSetts:courtLinkMode,fittedEastRoofs:eastRoofJoins,coachLoft:joinedWalk&&opt.has('stable-coach-loft'),tradeBase:joinedWalk&&opt.has('stable-trade-base'),frontagePlinths:joinedWalk&&opt.has('trade-plinths'),twoServiceFaces:joinedWalk&&opt.has('two-service-faces'),hayLoft:joinedWalk&&opt.has('stable-hay-loft')}):null;
 const mainStreet=mainRenovation?renovateMainStreet({scene,base,lots:townLots,floorY,leaseSides:opt.has('lease-side-walls')}):null;
 const civicGatehouses=civicEast?renovateCivicGatehouses({scene,base,lots:townLots,floorY,crownFinish:opt.has('civic-crowns')}):null;
@@ -281,7 +281,7 @@ const rangeBerm=joinedWalk&&opt.has('range-berm')?fitRangeBerm({scene,base,floor
 const parkMeadowVerges=joinedWalk&&opt.has('park-meadow-verges')?growParkVerge({scene,base,floorY}):null;
 const rangeBermFootway=joinedWalk&&opt.has('range-berm-footway')?finishRangeBermFootway({scene,base,floorY}):null;
 const eastShoulders=joinedWalk&&opt.has('east-shoulders')?fitEastShoulders({scene,floorY}):null;
-const southCrossProof=southCross?rebuildSouthCrossReturns({scene,base,lots:townLots,floorY}):null;
+const southCrossProof=southCross?rebuildSouthCrossReturns({scene,base,lots:townLots,floorY,sawyerNorth:opt.has('south-trade-masses')}):null;
 const wardLighting=blockMorning?tuneWardLight({T,scene,sun,renderer}):null;
 const townContact=joinedWalk&&opt.has('contact-light')?makeTownContactLight({T,scene,camera,sun,renderer}):null;
 const renderReview=()=>townContact?townContact.render():renderer.render(scene,camera);
