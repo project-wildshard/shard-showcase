@@ -1,0 +1,320 @@
+{
+  "scope": "Close the hip tile seams, cap ends and soffits of lots 26, 34 and 43. Keep the existing roof deck silhouettes, original walls, chimneys and route geometry.",
+  "proof": "Matched ground-supported Chromium views. Desktop 1280\u00d7740; phone shape 390\u00d7760. Not native gameplay.",
+  "views": [
+    {
+      "layout": "desktop",
+      "measurements": {
+        "stable": [
+          {
+            "lot": 26,
+            "tiles": 1641,
+            "caps": 114,
+            "ridgeSpan": 15.368000000000002,
+            "hipDepth": 2.626,
+            "roofPoints": [
+              -10.31,
+              6,
+              -5.26,
+              10.31,
+              6,
+              -5.26,
+              10.31,
+              6,
+              5.26,
+              -10.31,
+              6,
+              5.26,
+              -7.684000000000001,
+              8.58,
+              0.13561549380843643,
+              7.684000000000001,
+              8.58,
+              0.13561549380843643
+            ]
+          }
+        ],
+        "range": [
+          [
+            34,
+            {
+              "tiles": 1226,
+              "caps": 95,
+              "ridgeSpan": 8.867999999999999,
+              "hipDepth": 2.376,
+              "roofPoints": [
+                -6.81,
+                9,
+                -5.76,
+                6.81,
+                9,
+                -5.76,
+                6.81,
+                9,
+                5.76,
+                -6.81,
+                9,
+                5.76,
+                -4.433999999999999,
+                10.99,
+                0.036800362325520836,
+                4.433999999999999,
+                10.99,
+                0.036800362325520836
+              ]
+            }
+          ],
+          [
+            43,
+            {
+              "tiles": 2108,
+              "caps": 123,
+              "ridgeSpan": 11.732000000000001,
+              "hipDepth": 4.444,
+              "roofPoints": [
+                -10.31,
+                9,
+                -6.76,
+                10.31,
+                9,
+                -6.76,
+                10.31,
+                9,
+                6.76,
+                -10.31,
+                9,
+                6.76,
+                -5.8660000000000005,
+                11.67,
+                -0.03750535824543476,
+                5.8660000000000005,
+                11.67,
+                -0.03750535824543476
+              ]
+            }
+          ]
+        ]
+      },
+      "sourceRouteFloorSamples": 1929,
+      "frames": [
+        {
+          "key": "east-roof-26-oblique",
+          "seat": {
+            "name": "east-roof-26-oblique",
+            "eye": [
+              -36.7175144213,
+              1.75,
+              -37.7175144213
+            ],
+            "target": [
+              -19.8,
+              4.8,
+              -24.14
+            ],
+            "ground": 0.05000000074505817
+          },
+          "beforeSha256": "a19bdc35e50fd43daea5dd6fbffc5d1780f214043e12ed4980e061a378deedbc",
+          "afterSha256": "efddcea8f4cee48593e93cd5c5a5892b85cb14bb0c9911ba0d04e3b534599b6f",
+          "identical": false
+        },
+        {
+          "key": "east-roof-43-crossing",
+          "seat": {
+            "name": "east-roof-43-crossing",
+            "eye": [
+              -41.27,
+              1.77,
+              42.7
+            ],
+            "target": [
+              -24,
+              6.8,
+              43.5
+            ],
+            "ground": 0.07000000029802333
+          },
+          "beforeSha256": "88c2dbe124660c764545bab9a76d083b8f591db61b15383313916661fe81d570",
+          "afterSha256": "99420f694dac3a9f724d24ede3be6304c90683747fa02692a89e2d0f6aab6f9c",
+          "identical": false
+        },
+        {
+          "key": "east-roof-34-return",
+          "seat": {
+            "name": "east-roof-34-return",
+            "eye": [
+              -64.43,
+              1.77,
+              33.18
+            ],
+            "target": [
+              -48.5,
+              7.21,
+              28.07
+            ],
+            "ground": 0.07199999690055847
+          },
+          "beforeSha256": "c8094634622abd3cbcd078b7cb9d0f0631fd4e3e141c517da457594182fdc0ba",
+          "afterSha256": "bde6475bad9b101abb0ace05b41c1fe696e571df5a51185a2a66ed6ee6790e59",
+          "identical": false
+        }
+      ]
+    },
+    {
+      "layout": "portrait",
+      "measurements": {
+        "stable": [
+          {
+            "lot": 26,
+            "tiles": 1641,
+            "caps": 114,
+            "ridgeSpan": 15.368000000000002,
+            "hipDepth": 2.626,
+            "roofPoints": [
+              -10.31,
+              6,
+              -5.26,
+              10.31,
+              6,
+              -5.26,
+              10.31,
+              6,
+              5.26,
+              -10.31,
+              6,
+              5.26,
+              -7.684000000000001,
+              8.58,
+              0.13561549380843643,
+              7.684000000000001,
+              8.58,
+              0.13561549380843643
+            ]
+          }
+        ],
+        "range": [
+          [
+            34,
+            {
+              "tiles": 1226,
+              "caps": 95,
+              "ridgeSpan": 8.867999999999999,
+              "hipDepth": 2.376,
+              "roofPoints": [
+                -6.81,
+                9,
+                -5.76,
+                6.81,
+                9,
+                -5.76,
+                6.81,
+                9,
+                5.76,
+                -6.81,
+                9,
+                5.76,
+                -4.433999999999999,
+                10.99,
+                0.036800362325520836,
+                4.433999999999999,
+                10.99,
+                0.036800362325520836
+              ]
+            }
+          ],
+          [
+            43,
+            {
+              "tiles": 2108,
+              "caps": 123,
+              "ridgeSpan": 11.732000000000001,
+              "hipDepth": 4.444,
+              "roofPoints": [
+                -10.31,
+                9,
+                -6.76,
+                10.31,
+                9,
+                -6.76,
+                10.31,
+                9,
+                6.76,
+                -10.31,
+                9,
+                6.76,
+                -5.8660000000000005,
+                11.67,
+                -0.03750535824543476,
+                5.8660000000000005,
+                11.67,
+                -0.03750535824543476
+              ]
+            }
+          ]
+        ]
+      },
+      "sourceRouteFloorSamples": 1929,
+      "frames": [
+        {
+          "key": "east-roof-26-oblique",
+          "seat": {
+            "name": "east-roof-26-oblique",
+            "eye": [
+              -36.7175144213,
+              1.75,
+              -37.7175144213
+            ],
+            "target": [
+              -19.8,
+              4.8,
+              -24.14
+            ],
+            "ground": 0.05000000074505817
+          },
+          "beforeSha256": "2c643a1b5677424445217b05e707e53e9b41e00ba8063da962ecf4ae73fe779b",
+          "afterSha256": "9f153625eb83ad2d8f3f3db2499ac067d58ac594f2c1df69d2153ab179d073d1",
+          "identical": false
+        },
+        {
+          "key": "east-roof-43-crossing",
+          "seat": {
+            "name": "east-roof-43-crossing",
+            "eye": [
+              -41.27,
+              1.77,
+              42.7
+            ],
+            "target": [
+              -24,
+              6.8,
+              43.5
+            ],
+            "ground": 0.07000000029802333
+          },
+          "beforeSha256": "bbb1fd1782cdbed1f9c3d76bd218abe08692ad79299a21a9dbe797150873caea",
+          "afterSha256": "d834b4c6708b1783322bd634ea60d2311bec4ce7a448cd43ed9ebe1456e4f498",
+          "identical": false
+        },
+        {
+          "key": "east-roof-34-return",
+          "seat": {
+            "name": "east-roof-34-return",
+            "eye": [
+              -64.43,
+              1.77,
+              33.18
+            ],
+            "target": [
+              -48.5,
+              7.21,
+              28.07
+            ],
+            "ground": 0.07199999690055847
+          },
+          "beforeSha256": "7d6568f1f18e6244b4265c8e630c8b6c416aaa028692376c436e657a5d776888",
+          "afterSha256": "9927fdaee537e98aaa19ea147b4ab43f318d3b82072a33b5c427dd95e7fc1e31",
+          "identical": false
+        }
+      ]
+    }
+  ]
+}

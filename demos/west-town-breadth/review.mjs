@@ -104,6 +104,7 @@ const eastOutside=opt.has('east-outside');
 const blockStudy=opt.has('block-study');
 const blockLook=opt.get('block-study');
 const joinedWalk=blockLook==='town-walk';
+const eastRoofJoins=joinedWalk&&opt.has('east-roof-joins');
 const mainRenovation=joinedWalk&&opt.has('main-street');
 const rangeVerge=joinedWalk&&opt.has('range-verge');
 const courtLinkMode=joinedWalk&&opt.has('court-links');
@@ -191,8 +192,8 @@ const blockStudyProof=blockRebuild?rebuildSouthWard({scene,base,lots:townLots,fl
 const anchorProof=['anchored','cloth-court','linked-ward','town-walk'].includes(blockLook)?anchorWardLandmarks({scene,base,lots:townLots,floorY}):null;
 const parkCrown=(blockLook==='linked-ward'&&opt.has('park-threshold')||joinedWalk)?crownParkThreshold({scene,base,floorY}):null;
 const moversYard=(blockLook==='movers-yard'||joinedWalk)?rebuildMoversYard({scene,base,lots:townLots,floorY}):null;
-const watercourt=(blockLook==='range-watercourt'||joinedWalk)?rebuildRangeWatercourt({scene,base,lots:townLots,floorY,fittedRoofs:joinedWalk&&opt.has('south-ward-fitted-roofs')}):null;
-const rebuiltStable=stableYard?renovateStableYard({scene,base,lots:townLots,floorY,replaceRearSetts:courtLinkMode}):null;
+const watercourt=(blockLook==='range-watercourt'||joinedWalk)?rebuildRangeWatercourt({scene,base,lots:townLots,floorY,fittedRoofs:joinedWalk&&opt.has('south-ward-fitted-roofs'),fittedEastRoofs:eastRoofJoins}):null;
+const rebuiltStable=stableYard?renovateStableYard({scene,base,lots:townLots,floorY,replaceRearSetts:courtLinkMode,fittedEastRoofs:eastRoofJoins}):null;
 const mainStreet=mainRenovation?renovateMainStreet({scene,base,lots:townLots,floorY}):null;
 const civicGatehouses=civicEast?renovateCivicGatehouses({scene,base,lots:townLots,floorY,crownFinish:opt.has('civic-crowns')}):null;
 const westArrivalProof=westArrival?renovateWestArrival({scene,base,floorY}):null;

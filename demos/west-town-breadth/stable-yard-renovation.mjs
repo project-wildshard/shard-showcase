@@ -185,8 +185,8 @@ function workyardGround(d,floorY,replaceRearSetts){
  }
  return sections;
 }
-export function renovateStableYard({scene,base,lots,floorY,replaceRearSetts=false}){
- const picked=new Set(yards.map(s=>s.id)),lookup=new Map(),hidden=[],proof=[],back=[];
+export function renovateStableYard({scene,base,lots,floorY,replaceRearSetts=false,fittedEastRoofs=false}){
+ const picked=new Set(yards.map(s=>s.id)),lookup=new Map(),hidden=[],proof=[],back=[],roofFits=[];
  const native=/^Stable_(rear_plaster|lime_plaster_wall(?:_1)?)(?:\d{3})?$/i;
  const fallback=/^Stable.*(rear.plaster|lime.plaster.wall)(?:[_.]00[1])?$/i;
  base.traverse(o=>{
@@ -215,7 +215,8 @@ export function renovateStableYard({scene,base,lots,floorY,replaceRearSetts=fals
    if(face===s.face)coachFace(d,t,s,ww,l.h,{isDoor:face==='north'});
    else frontWall(d,ww,l.h,t,s,{doors:face==='north'||face==='south',short:face==='east'||face==='west',back:face==='north'});
   }
-  roof(d,{...s,seatChimney:true},l.h,w,k,new T.Matrix4().makeTranslation(cx,0,cz));
+  const {fittedHips}=roof(d,{...s,seatChimney:true,fitHipEdges:fittedEastRoofs&&s.id===26},l.h,w,k,new T.Matrix4().makeTranslation(cx,0,cz));
+  if(fittedHips)roofFits.push({lot:s.id,...fittedHips});
  }
  const route=[];
  for(let z=-58.8;z<=-34.8;z+=.4)for(const x of [-38,-36,-34]){
@@ -229,5 +230,5 @@ export function renovateStableYard({scene,base,lots,floorY,replaceRearSetts=fals
  const terrain=workyardGround(d,floorY,replaceRearSetts),g=new T.Group();g.name='Procedural Stable rear wall and neighboring coach yard';const triangles=d.attach(g);
  for(const o of [...hidden,...back.map(p=>p.o)])o.visible=false;
  scene.add(g);
- return {houses:yards.map(x=>({id:x.id,label:x.label})),outerWalls:proof,route,terrain,triangles,sourceRenderMeshesReplaced:hidden.length+back.length,stableInteriorEdited:false,nativeGeometryChanged:false,collidersChanged:false};
+ return {...(roofFits.length?{roofFits}:{}),houses:yards.map(x=>({id:x.id,label:x.label})),outerWalls:proof,route,terrain,triangles,sourceRenderMeshesReplaced:hidden.length+back.length,stableInteriorEdited:false,nativeGeometryChanged:false,collidersChanged:false};
 }

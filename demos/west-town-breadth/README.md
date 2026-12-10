@@ -893,3 +893,9 @@ Paired views and measurements: `park-side-court-proof.json`.
 Add `&range-yard-house` in checkpoint order for the joined town review. Replace the placeholder visual envelope of lot 44 with lime, freestone, a closed west loading hatch, and a joined tiled roof. The original parcel and gameplay collision stay untouched.
 
 Paired photos and measured original floor support are recorded in `range-yard-house-proof.json`.
+
+### W86 East Ward roof joins
+
+Add `&east-roof-joins` in checkpoint order for the joined town review. Close the hip tile seams, cap ends and soffits of lots 26, 34 and 43. Keep the existing roof deck silhouettes, original walls, chimneys and route geometry.
+
+Paired photos and measured original floor support are recorded in `east-roof-joins-proof.json`.
