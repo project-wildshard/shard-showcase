@@ -1,0 +1,126 @@
+{
+  "scope": "Previously ungraded street-facing walls, visual-only eyes on original source ground. No game or site edit. Ambiguous/blocked shots remain ungraded.",
+  "views": [
+    {
+      "key": "audit-25-east",
+      "label": "East Ward residence east wall",
+      "score": 3.7,
+      "issue": "Blank lower wall and a wide strip of bare frontage ground.",
+      "desktop": {
+        "sha256": "def996457980f2db12c4348d5a05b95f0288da251543a1abfc9f92ecc77bc64e",
+        "footprint": {
+          "name": "audit-25-east",
+          "eye": [
+            -34.7,
+            1.77,
+            -26
+          ],
+          "target": [
+            -42,
+            3.03,
+            -26
+          ],
+          "ground": 0.05000000074505817
+        }
+      },
+      "portrait": {
+        "sha256": "0822306a480a058eca4f8136c4a361e8277905787948c958bff3a8214b562e68",
+        "footprint": {
+          "name": "audit-25-east",
+          "eye": [
+            -34.7,
+            1.77,
+            -26
+          ],
+          "target": [
+            -42,
+            3.03,
+            -26
+          ],
+          "ground": 0.05000000074505817
+        }
+      }
+    },
+    {
+      "key": "audit-33-west",
+      "label": "South Ward inner west wall",
+      "score": 3.7,
+      "issue": "Arcade recess reads clearly but paving stops abruptly short of the wall.",
+      "desktop": {
+        "sha256": "12e0b6c026d82032f2bfb03c792db78c8a68273d98ee92add4e8b6b2a660435a",
+        "footprint": {
+          "name": "audit-33-west",
+          "eye": [
+            -97,
+            1.77,
+            26.5
+          ],
+          "target": [
+            -91,
+            3.03,
+            26.5
+          ],
+          "ground": 0.07000000029802322
+        }
+      },
+      "portrait": {
+        "sha256": "ec55b19bafa43528c97ef2e70e82b8887ee604b6b924ec56a62f704bdade9d4f",
+        "footprint": {
+          "name": "audit-33-west",
+          "eye": [
+            -97,
+            1.77,
+            26.5
+          ],
+          "target": [
+            -91,
+            3.03,
+            26.5
+          ],
+          "ground": 0.07000000029802322
+        }
+      }
+    },
+    {
+      "key": "audit-34-north",
+      "label": "South Ward street north wall",
+      "score": 3.8,
+      "issue": "Clear front door and sash rhythm; patchy plinth and thin footway.",
+      "desktop": {
+        "sha256": "a071e8e3b9de79d02f2e2da923d1d06f84ebd57e3ef2f8e77f98d4f32572c450",
+        "footprint": {
+          "name": "audit-34-north",
+          "eye": [
+            -49,
+            1.77,
+            12.7
+          ],
+          "target": [
+            -49,
+            3.03,
+            20
+          ],
+          "ground": 0.0900000035762788
+        }
+      },
+      "portrait": {
+        "sha256": "fc8f09fe380c26c63ed6643d0700563ad0c91c03ee0435126b65861df1d07ba9",
+        "footprint": {
+          "name": "audit-34-north",
+          "eye": [
+            -49,
+            1.77,
+            12.7
+          ],
+          "target": [
+            -49,
+            3.03,
+            20
+          ],
+          "ground": 0.0900000035762788
+        }
+      }
+    }
+  ],
+  "floorSamples": 1929
+}
