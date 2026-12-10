@@ -1776,3 +1776,10 @@ into solid flashing, timber and a bearing heel. On both sides of the
 gate, fitted stone at the curtain foot fades into gravel and grass
 on the surveyed exterior ground. The rope loft's existing timber front,
 roof ridge, doorways, cartway and collision do not change.
+
+### Park Gate curtain landings (W222)
+`&park-curtain-landings` ties the two exterior curtain feet into
+their approach with splayed stone landings, fitted ledges, shaped banks and
+small rooted grass drifts. The reviewed corridor stays clear for
+6.24 m on either side of the center line. The source walk surface,
+wall, bridge, and native collision are not edited.
