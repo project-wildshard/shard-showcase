@@ -1525,3 +1525,17 @@ Append `&street-junction-ground` to the preceding joined review. Two local, worl
 ### W196 North service lane working bearings
 
 Append `&north-service-bearings` to the preceding joined review. The blind end of the lane now reads as a stock loft with two deep cambered openings, real closed shutters and lime-bearing masonry. At the rope loft a lapped slab shelter with independent rafters replaces the old cloth; neither working aperture or route is blocked. Below, exposed sand along the North service lane receives a worn mortar bedding finish on the source mesh. Native floor, collision, roof decks and other faces remain as before. `node demos/west-town-breadth/north-service-bearings-test.mjs` checks mounted geometry with the demo's Three.js dependency. See north-service-bearings-proof.json.
+
+### W197 Southern approaches: Stable Gate and Park Gate
+
+Append `&southern-gate-fabric` to the preceding joined review. The two Stable
+Gate abutments now use flared limestone plinths, staggered coursing and a
+cap that takes the existing oak canopy. Their inside faces preserve the
+12 m source opening. Worn stone paving fades into packed paddock earth
+with shallow color-only wheel wear. Park Gate's exterior drive transitions
+from sandstone to gravel and a soft shoulder against a curved meadow
+verge. Every floor treatment runs on original support triangles. Collision,
+gate lintels, the landscape GLB and gameplay are unchanged. Run
+`node demos/west-town-breadth/southern-gate-fabric-test.mjs` with the demo's
+Three.js dependency for an independent original-floor and pier-envelope
+check. Compare the matched desktop and portrait views in the proof.
