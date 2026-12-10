@@ -233,6 +233,7 @@ export const poses={
  'south-cross-36-return':{eye:[-74.4,1.73,48.18],aim:[-72.9,3.56,44.7],f:67},
  'south-cross-37-return':{eye:[-58.0,1.73,46.71],aim:[-56.3,3.52,41.0],f:68},
  'south-cross-court':{eye:[-62,1.71,46.95],aim:[-62.12,2.15,58.02],f:65},
+ 'south-cross-wash-close':{eye:[-61.15,1.712,54.18],aim:[-62.02,1.76,59.35],f:63},
  'east-backwalk-south':{eye:[-31.7,1.71,19.06],aim:[-17.3,2.19,19.02],f:65},
  'east-backwalk-north':{eye:[-29.5,1.71,-19],aim:[-17.4,2.27,-19.08],f:65},
  'stable-back-link':{eye:[-31.3,1.71,-34.24],aim:[-14.6,2.19,-34.48],f:65},

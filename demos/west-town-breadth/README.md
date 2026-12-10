@@ -1569,3 +1569,17 @@ volumes sit inside the lot envelope. Only the two south elevations were
 changed above the ground. Run `node demos/west-town-breadth/south-cross-working-returns-test.mjs`
 against the demo's Three.js dependency for original floor and model
 checks. The sawyer lane is tight; no crop by itself passes the full wall.
+
+### W200 South Cross wash court
+
+Append `&south-cross-wash-court` to the preceding joined review. Follow the
+court between Linen Store and Garden Loft to the former blank curtain.
+There is now a recessed stone wash basin with two bronze outlets, a
+splayed reveal, and shaped limestone courses. Both pale, disconnected
+lane edges transition into worn sett gutters on the original paving support.
+This is a visual recess, deliberately not a door or traversal change.
+The wall compartment is visually inset without deleting the shared GLB
+wall or changing its outer face; the walk surfaces and collider are
+unchanged. This is an original procedural Three.js study, not a live
+deployment. Run `node demos/west-town-breadth/south-cross-wash-court-test.mjs`
+with the demo dependency to verify the wall thickness and support seats.
