@@ -206,9 +206,9 @@ const parkGateProof=['park-loggias','linked-ward','town-walk'].includes(blockLoo
 const blockStudyProof=blockRebuild?rebuildSouthWard({scene,base,lots:townLots,floorY,clothCourt:['cloth-court','linked-ward','town-walk'].includes(blockLook)}):null;
 const anchorProof=['anchored','cloth-court','linked-ward','town-walk'].includes(blockLook)?anchorWardLandmarks({scene,base,lots:townLots,floorY}):null;
 const parkCrown=(blockLook==='linked-ward'&&opt.has('park-threshold')||joinedWalk)?crownParkThreshold({scene,base,floorY}):null;
-const moversYard=(blockLook==='movers-yard'||joinedWalk)?rebuildMoversYard({scene,base,lots:townLots,floorY,supplyReturns:joinedWalk&&opt.has('movers-supply-returns'),fittedSupplyRoofs:joinedWalk&&opt.has('movers-return-setts')}):null;
+const moversYard=(blockLook==='movers-yard'||joinedWalk)?rebuildMoversYard({scene,base,lots:townLots,floorY,supplyReturns:joinedWalk&&opt.has('movers-supply-returns'),fittedSupplyRoofs:joinedWalk&&opt.has('movers-return-setts'),frontagePlinths:joinedWalk&&opt.has('trade-plinths')}):null;
 const watercourt=(blockLook==='range-watercourt'||joinedWalk)?rebuildRangeWatercourt({scene,base,lots:townLots,floorY,fittedRoofs:joinedWalk&&opt.has('south-ward-fitted-roofs'),fittedEastRoofs:eastRoofJoins,tradeBase:joinedWalk&&opt.has('range-trade-base')}):null;
-const rebuiltStable=stableYard?renovateStableYard({scene,base,lots:townLots,floorY,replaceRearSetts:courtLinkMode,fittedEastRoofs:eastRoofJoins,coachLoft:joinedWalk&&opt.has('stable-coach-loft'),tradeBase:joinedWalk&&opt.has('stable-trade-base')}):null;
+const rebuiltStable=stableYard?renovateStableYard({scene,base,lots:townLots,floorY,replaceRearSetts:courtLinkMode,fittedEastRoofs:eastRoofJoins,coachLoft:joinedWalk&&opt.has('stable-coach-loft'),tradeBase:joinedWalk&&opt.has('stable-trade-base'),frontagePlinths:joinedWalk&&opt.has('trade-plinths')}):null;
 const mainStreet=mainRenovation?renovateMainStreet({scene,base,lots:townLots,floorY,leaseSides:opt.has('lease-side-walls')}):null;
 const civicGatehouses=civicEast?renovateCivicGatehouses({scene,base,lots:townLots,floorY,crownFinish:opt.has('civic-crowns')}):null;
 const westArrivalProof=westArrival?renovateWestArrival({scene,base,floorY,gallery:opt.has('west-gate-gallery')}):null;

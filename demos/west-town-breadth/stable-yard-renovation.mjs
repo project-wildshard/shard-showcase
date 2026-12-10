@@ -1,3 +1,4 @@
+import {buildTradePlinth} from './trade-plinths.mjs';
 import {tradeWall} from './ward-trade-walls.mjs';
 import * as T from 'three';
 import {drafter,frontWall,prism,roof,surf,tag} from './rebuilt-block.mjs';
@@ -108,8 +109,8 @@ function coachFace(d,t,s,w,h,opt){
    d.bar('oak',[x,y0,.067],[x-e*.51,y1,.067],.135,.12,O,t);
   }
  }
- const base=.64;
- for(let i=0;i<3;i++){
+ const plinth=opt.frontagePlinth?buildTradePlinth(d,t,w,[[u-W*.57,u+W*.57]],S,s.id*901,1.045):null;
+ if(!opt.frontagePlinth)for(let i=0;i<3;i++){
   const y=.041+i*.221;
   for(let x=-w/2+.007,j=0;x<w/2-.091;j++){
    const r=Math.min(w/2,x+.33+.53*R(j*67+i*149+s.id));
@@ -154,7 +155,12 @@ function coachFace(d,t,s,w,h,opt){
   for(const a of [-1,1])d.box('limestone',.124,h0+.112,.197,x+a*w0*.50,y,.018,D,t);
  }
  corners(d,t,w,1.13,h,S.clone().lerp(D,.24),s.id*188);
+ if(plinth){
+  d.box('oak',W+.60,.123,.316,u,Y+.149,.068,O,t);
+  for(const x of [-1,1])d.bar('oak',[u+x*W*.53,Y-.493,.094],[u+x*W*.42,Y+.104,.154],.137,.139,O,t);
+ }
  d.box('oak',w+.052,.195,.216,0,h-.104,.039,O,t);
+ return plinth;
 }
 function workyardGround(d,floorY,replaceRearSetts){
  const strips=[
@@ -204,7 +210,8 @@ function workyardGround(d,floorY,replaceRearSetts){
  }
  return sections;
 }
-export function renovateStableYard({scene,base,lots,floorY,replaceRearSetts=false,fittedEastRoofs=false,coachLoft=false,tradeBase=false}){
+export function renovateStableYard({scene,base,lots,floorY,replaceRearSetts=false,fittedEastRoofs=false,coachLoft=false,tradeBase=false,frontagePlinths=false}){
+ const plinths=[];
  const picked=new Set(yards.map(s=>s.id)),lookup=new Map(),hidden=[],proof=[],back=[],roofFits=[],tradeFaces=[];
  const native=/^Stable_(rear_plaster|lime_plaster_wall(?:_1)?)(?:\d{3})?$/i;
  const fallback=/^Stable.*(rear.plaster|lime.plaster.wall)(?:[_.]00[1])?$/i;
@@ -231,7 +238,7 @@ export function renovateStableYard({scene,base,lots,floorY,replaceRearSetts=fals
    ['north',Math.PI,cx,l.z0+.40,w],['south',0,cx,l.z1-.40,w],['east',Math.PI*.5,l.x1-.40,cz,k],['west',-Math.PI*.5,l.x0+.40,cz,k]
   ]){
    const t=new T.Matrix4().makeRotationY(yaw).setPosition(x,0,z);
-   if(face===s.face)coachFace(d,t,s,ww,l.h,{isDoor:face==='north',coachLoft});
+   if(face===s.face){const p=coachFace(d,t,s,ww,l.h,{isDoor:face==='north',coachLoft,frontagePlinth:frontagePlinths&&s.id===18});if(p)plinths.push({lot:s.id,face,...p});}
    else if(tradeBase&&s.id===26&&['south','west'].includes(face))tradeFaces.push(tradeWall(d,ww,l.h,t,s,face,prism));
    else frontWall(d,ww,l.h,t,s,{doors:face==='north'||face==='south',short:face==='east'||face==='west',back:face==='north'});
   }
@@ -250,5 +257,5 @@ export function renovateStableYard({scene,base,lots,floorY,replaceRearSetts=fals
  const terrain=workyardGround(d,floorY,replaceRearSetts),g=new T.Group();g.name='Procedural Stable rear wall and neighboring coach yard';const triangles=d.attach(g);
  for(const o of [...hidden,...back.map(p=>p.o)])o.visible=false;
  scene.add(g);
- return {...(tradeFaces.length?{tradeFaces}:{}),...(coachLoft?{coachLoft:{lot:22,side:'east',openingWidth:2.22,recess:.578,unchangedGroundBay:true}}:{}),...(roofFits.length?{roofFits}:{}),houses:yards.map(x=>({id:x.id,label:x.label})),outerWalls:proof,route,terrain,triangles,sourceRenderMeshesReplaced:hidden.length+back.length,stableInteriorEdited:false,nativeGeometryChanged:false,collidersChanged:false};
+ return {...(plinths.length?{plinths}:{}),...(tradeFaces.length?{tradeFaces}:{}),...(coachLoft?{coachLoft:{lot:22,side:'east',openingWidth:2.22,recess:.578,unchangedGroundBay:true}}:{}),...(roofFits.length?{roofFits}:{}),houses:yards.map(x=>({id:x.id,label:x.label})),outerWalls:proof,route,terrain,triangles,sourceRenderMeshesReplaced:hidden.length+back.length,stableInteriorEdited:false,nativeGeometryChanged:false,collidersChanged:false};
 }

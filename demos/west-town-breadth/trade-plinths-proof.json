@@ -1,0 +1,179 @@
+{
+  "scope": "Replace scattered base stones with full fitted masonry on two priority workshop fronts. Tie the wheelwright eaves into a real frame and seat the farrier shop head on joined brackets. Keep both existing bay locations, roofs and road grades.",
+  "originalFloorPoints": 1929,
+  "review": "matched player-height Chromium layouts; not native gameplay",
+  "captures": {
+    "desktop": {
+      "shots": [
+        {
+          "key": "north14-ne-mouth",
+          "seat": {
+            "name": "north14-ne-mouth",
+            "eye": [
+              -96.15,
+              1.72,
+              -47.57
+            ],
+            "target": [
+              -100.14,
+              2.93,
+              -43.88
+            ],
+            "ground": 0.07000000029802322
+          },
+          "previousSha256": "85cd6a807c57923599183d5e4a537d6de7a1365c46c0c6be61d5a4f9672af321",
+          "currentSha256": "f8395cfa09d46b8773e764335ef1fb39e548ffb31a0f852fbb04b22d8b8c96c0"
+        },
+        {
+          "key": "north18-service-face",
+          "seat": {
+            "name": "north18-service-face",
+            "eye": [
+              -36.1,
+              1.72,
+              -53.84
+            ],
+            "target": [
+              -42.39,
+              3.18,
+              -53.1
+            ],
+            "ground": 0.05000000074505817
+          },
+          "previousSha256": "f74d2d741038ee76e56dc0ce6d56c3e4d5e5e7022d7481ef4acc971b3268ce1a",
+          "currentSha256": "98f6b07eece4cf9bdfe115478a8aee3c84bf047004f71710e7232e49a0fd8923"
+        }
+      ],
+      "measurements": [
+        {
+          "lot": 14,
+          "face": "east",
+          "stones": 23,
+          "coping": 4,
+          "spans": [
+            [
+              -4.35,
+              -4.1
+            ],
+            [
+              -1.06,
+              -0.2650000000000001
+            ],
+            [
+              2.765,
+              4.35
+            ]
+          ],
+          "partMinimum": 0,
+          "maxProjection": 0.114,
+          "existingOpeningsKept": true
+        },
+        {
+          "lot": 18,
+          "face": "east",
+          "stones": 40,
+          "coping": 7,
+          "spans": [
+            [
+              -4.85,
+              -3.1195999999999997
+            ],
+            [
+              0.6195999999999997,
+              4.85
+            ]
+          ],
+          "partMinimum": 0,
+          "maxProjection": 0.114,
+          "existingOpeningsKept": true
+        }
+      ]
+    },
+    "portrait": {
+      "shots": [
+        {
+          "key": "north14-ne-mouth",
+          "seat": {
+            "name": "north14-ne-mouth",
+            "eye": [
+              -96.15,
+              1.72,
+              -47.57
+            ],
+            "target": [
+              -100.14,
+              2.93,
+              -43.88
+            ],
+            "ground": 0.07000000029802322
+          },
+          "previousSha256": "54bd7940e752d427f413fae07a74198898d3a72e2e16009b67ea229ee204a072",
+          "currentSha256": "6a1e6e4ac2c20dd504c179ea768357057872f7c9077f50e8590d1dcedcc0d8be"
+        },
+        {
+          "key": "north18-service-face",
+          "seat": {
+            "name": "north18-service-face",
+            "eye": [
+              -36.1,
+              1.72,
+              -53.84
+            ],
+            "target": [
+              -42.39,
+              3.18,
+              -53.1
+            ],
+            "ground": 0.05000000074505817
+          },
+          "previousSha256": "c302de3f354b7d5ed29eac015064585688a84ec26a017ca981ea0bb21490461d",
+          "currentSha256": "80dd82408a7eb6e29d9229f2f220faa5314ef6bcfc06d9cc80ffdc7a290180bf"
+        }
+      ],
+      "measurements": [
+        {
+          "lot": 14,
+          "face": "east",
+          "stones": 23,
+          "coping": 4,
+          "spans": [
+            [
+              -4.35,
+              -4.1
+            ],
+            [
+              -1.06,
+              -0.2650000000000001
+            ],
+            [
+              2.765,
+              4.35
+            ]
+          ],
+          "partMinimum": 0,
+          "maxProjection": 0.114,
+          "existingOpeningsKept": true
+        },
+        {
+          "lot": 18,
+          "face": "east",
+          "stones": 40,
+          "coping": 7,
+          "spans": [
+            [
+              -4.85,
+              -3.1195999999999997
+            ],
+            [
+              0.6195999999999997,
+              4.85
+            ]
+          ],
+          "partMinimum": 0,
+          "maxProjection": 0.114,
+          "existingOpeningsKept": true
+        }
+      ]
+    }
+  }
+}

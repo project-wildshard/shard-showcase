@@ -1037,3 +1037,9 @@ Matched browser evidence: stable-gate-canopy-proof.json.
 Add &range-footways after the preceding joined review checkpoints. Join both Range Gate street shoulders with fitted limestone flags and a low stone gutter. No change to the existing canopy, road height or gate opening.
 
 Matched browser evidence: range-footways-proof.json.
+
+### W110 Wheelwright and farrier grounded frontage
+
+Add &trade-plinths after the preceding joined review checkpoints. Replace scattered base stones with full fitted masonry on two priority workshop fronts. Tie the wheelwright eaves into a real frame and seat the farrier shop head on joined brackets. Keep both existing bay locations, roofs and road grades.
+
+Matched browser evidence: trade-plinths-proof.json.
