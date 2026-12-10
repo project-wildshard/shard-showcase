@@ -121,6 +121,7 @@ export function dressGateJambs({scene,base,floorY,excludeGates=new Set()}){
  }
  const group=new T.Group();group.name='Six gate jamb renovations outboard of the protected openings';
  for(const [type,arr] of Object.entries(bins)){
+  if(!arr.length)continue;
   const g=mergeGeometries(arr);arr.forEach(x=>x.dispose());
   const item=new T.Mesh(g,new T.MeshStandardMaterial({vertexColors:true,roughness:.91,side:T.DoubleSide}));
   item.name=type+' gate works';item.receiveShadow=true;item.castShadow=true;group.add(item);

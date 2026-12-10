@@ -1497,3 +1497,7 @@ Append &main-street-roof-seats to the preceding joined review. Return and seat t
 ### W189 North coach yard and Range Hall work elevations
 
 Append &yard-hall-masses to W188+. The coach bay keeps its original opening and loft, with load braces and heavier stone cheek walls. The Range Hall west workfloor reuses the existing door lines and upper rooms, replacing the first window row with two deeply framed ranges of leaded light and structural ribs. See yard-hall-masses-proof.json.
+
+### W190 Four-sided ashlar and sloped caps at the Movers Gate
+
+Append &movers-full-piers to the W189 joined review. Replace the old plain piers and their applied battens with full ashlar shafts, battered bases and seated stone caps within the same native envelopes. Crossing stays open with the exact same route and collision. See movers-full-piers-proof.json.

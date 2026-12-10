@@ -1,0 +1,289 @@
+{
+  "scope": "Exact original shaft and cap envelopes at the Movers Gate. Rerenders both travel directions on original floor. No changes to access, crossing, landscape, network, or native collision. Staged review, not native gameplay or deployment.",
+  "originalGroundSamples": 1929,
+  "nativeSightlines": {
+    "movers-east-pier-inward": {
+      "eye": [
+        -96,
+        1.77,
+        -56.55
+      ],
+      "aim": [
+        -89.61,
+        3.2,
+        -59.91
+      ],
+      "f": 58,
+      "supports": [
+        [
+          0.07,
+          "R02_source_cross_lane_north_fragment"
+        ],
+        [
+          0.07,
+          "R02_source_cross_lane_north_fragment"
+        ],
+        [
+          0.07,
+          "R02_source_cross_lane_north_fragment"
+        ],
+        [
+          0.07,
+          "R02_source_cross_lane_north_fragment"
+        ],
+        [
+          0.07,
+          "R02_source_cross_lane_north_fragment"
+        ]
+      ],
+      "firstNativeRay": "Gate_pier003"
+    },
+    "movers-west-pier-from-road": {
+      "eye": [
+        -96,
+        1.79,
+        -74.35
+      ],
+      "aim": [
+        -100.93,
+        3.16,
+        -60.14
+      ],
+      "f": 58,
+      "supports": [
+        [
+          0.09,
+          "MOVERS_|_eastward_entry_court"
+        ],
+        [
+          0.09,
+          "MOVERS_|_eastward_entry_court"
+        ],
+        [
+          0.09,
+          "MOVERS_|_eastward_entry_court"
+        ],
+        [
+          0.09,
+          "MOVERS_|_eastward_entry_court"
+        ],
+        [
+          0.09,
+          "MOVERS_|_eastward_entry_court"
+        ]
+      ],
+      "firstNativeRay": "Gate_pier002"
+    }
+  },
+  "nativeMeshValidation": {
+    "Gate_pier002": [
+      -101.80000001192093,
+      0,
+      -61,
+      -100.19999998807907,
+      6,
+      -59
+    ],
+    "Pier_crown002": [
+      -102,
+      5.9999998062849045,
+      -61.200000047683716,
+      -100,
+      6.399999812245369,
+      -58.799999952316284
+    ],
+    "Gate_pier003": [
+      -89.80000001192093,
+      0,
+      -61,
+      -88.19999998807907,
+      6,
+      -59
+    ],
+    "Pier_crown003": [
+      -90,
+      5.9999998062849045,
+      -61.200000047683716,
+      -88,
+      6.399999812245369,
+      -58.799999952316284
+    ]
+  },
+  "completedPiers": {
+    "piers": [
+      {
+        "nativePier": "Gate_pier002",
+        "nativeCap": "Pier_crown002",
+        "renderBounds": [
+          -101.8,
+          0,
+          -61,
+          -100.2,
+          6,
+          -59
+        ],
+        "capBounds": [
+          -102,
+          6,
+          -61.2,
+          -100,
+          6.4,
+          -58.8
+        ],
+        "faces": [
+          "north",
+          "south",
+          "east",
+          "west"
+        ],
+        "stones": 225,
+        "supports": [
+          [
+            -100.06,
+            0,
+            -60.9
+          ],
+          [
+            -100.06,
+            0.012000000104308017,
+            -59.1
+          ],
+          [
+            -98.7,
+            0.07000000029802322,
+            -58.15
+          ]
+        ]
+      },
+      {
+        "nativePier": "Gate_pier003",
+        "nativeCap": "Pier_crown003",
+        "renderBounds": [
+          -89.8,
+          0,
+          -61,
+          -88.2,
+          6,
+          -59
+        ],
+        "capBounds": [
+          -90,
+          6,
+          -61.2,
+          -88,
+          6.4,
+          -58.8
+        ],
+        "faces": [
+          "north",
+          "south",
+          "east",
+          "west"
+        ],
+        "stones": 220,
+        "supports": [
+          [
+            -89.94,
+            0,
+            -60.9
+          ],
+          [
+            -89.94,
+            0.012000000104308128,
+            -59.1
+          ],
+          [
+            -91.3,
+            0.07000000029802322,
+            -58.15
+          ]
+        ]
+      }
+    ],
+    "triangles": {
+      "limestone": 9436
+    },
+    "originalPierShaftClearWidth": 10.400000000000006,
+    "newMinimumShaftClearWidth": 10.400000000000006,
+    "originalOpeningUnchanged": true,
+    "overheadCrossingAdded": false,
+    "nativeCollisionChanged": false
+  },
+  "isolatedDraftVertexEnvelope": {
+    "edges": [
+      {
+        "shaftGapEdge": -100.20235443115234,
+        "capGapEdge": -100.00299835205078,
+        "vertices": 14304
+      },
+      {
+        "shaftGapEdge": -89.79784393310547,
+        "capGapEdge": -89.99700164794922,
+        "vertices": 14004
+      }
+    ],
+    "measuredShaftClearance": 10.404510498046875,
+    "measuredCrownClearance": 10.005996704101562,
+    "pairedPierCount": 2
+  },
+  "comparison": [
+    {
+      "view": "movers-east-pier-inward",
+      "seat": {
+        "name": "movers-east-pier-inward",
+        "eye": [
+          -96,
+          1.77,
+          -56.55
+        ],
+        "target": [
+          -89.61,
+          3.2,
+          -59.91
+        ],
+        "ground": 0.07000000029802322
+      },
+      "previousScore": "3.8",
+      "updatedScore": "4.2",
+      "imageHashes": {
+        "before": {
+          "desktop": "09e7349aa06f167707f785d8c9bad80d01a9c449dd5a77407e38e720f8881162",
+          "portrait": "64e4c280ea6e7f320ce9ef9c0ea246fcf8db9e42e4bb57e9028a4fcb624dadec"
+        },
+        "after": {
+          "desktop": "6789079a5c53f75d8db5e1c7f99d379996bc7bcb321c5b471e3034c9bbc9ee16",
+          "portrait": "7d955bf9083bdb8632fe6b631ab91f6d78524b3785069aeca5caf02214e83df7"
+        }
+      }
+    },
+    {
+      "view": "movers-west-pier-from-road",
+      "seat": {
+        "name": "movers-west-pier-from-road",
+        "eye": [
+          -96,
+          1.79,
+          -74.35
+        ],
+        "target": [
+          -100.93,
+          3.16,
+          -60.14
+        ],
+        "ground": 0.09000000357627869
+      },
+      "previousScore": "4",
+      "updatedScore": "4.3",
+      "imageHashes": {
+        "before": {
+          "desktop": "0ef66696e03626da407f7711df9b0aab3696169955764fe2c88dea9a6e945ecb",
+          "portrait": "704a59422a457b681df7c67500eeefd864bd1f56cc70098781fcea93a3f050dd"
+        },
+        "after": {
+          "desktop": "c2d92c157ed731520f4f7e29223178f0d0a30b27fe24ec53463f7fa50efe4f49",
+          "portrait": "f28e0bd976c4715133fcb12202f73aa4d78f6d8f4704dd099055d2fbd97f3586"
+        }
+      }
+    }
+  ]
+}
