@@ -1031,3 +1031,9 @@ Matched browser evidence: park-gate-vault-proof.json.
 Add &stable-gate-canopy after the preceding joined review checkpoints. Replace the flat turquoise Stable Gate with cambered oak, a hipped slate canopy and a double-sided enamel trade sign. Keep the original piers, braces, road levels and 12 m opening.
 
 Matched browser evidence: stable-gate-canopy-proof.json.
+
+### W109 Range Gate footways and roadhead
+
+Add &range-footways after the preceding joined review checkpoints. Join both Range Gate street shoulders with fitted limestone flags and a low stone gutter. No change to the existing canopy, road height or gate opening.
+
+Matched browser evidence: range-footways-proof.json.
