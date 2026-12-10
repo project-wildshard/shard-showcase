@@ -1,0 +1,383 @@
+{
+  "scope": "Document candidate and rejected sightlines for narrow West Town faces; retain all previous grades. No geometry change.",
+  "sourceRayProbe": {
+    "accepted": {
+      "new-face-15-south": {
+        "eye": [
+          -85.5,
+          1.712,
+          -45.97
+        ],
+        "aim": [
+          -85.5,
+          3.81,
+          -47.9
+        ],
+        "f": 76,
+        "sourceFit": [
+          [
+            -85.5,
+            0.012,
+            -45.97
+          ],
+          [
+            -85.31,
+            0.012,
+            -45.97
+          ],
+          [
+            -85.69,
+            0.012,
+            -45.97
+          ],
+          [
+            -85.5,
+            0.012,
+            -45.78
+          ],
+          [
+            -85.5,
+            0.012,
+            -46.16
+          ]
+        ],
+        "visibleSpans": [
+          -0.36,
+          -0.19,
+          0,
+          0.19,
+          0.36
+        ],
+        "angle": 1,
+        "metric": 16.3136
+      },
+      "new-face-19-north": {
+        "eye": [
+          -85.5,
+          1.712,
+          -47.03
+        ],
+        "aim": [
+          -85.5,
+          3.225,
+          -45.1
+        ],
+        "f": 76,
+        "sourceFit": [
+          [
+            -85.5,
+            0.012,
+            -47.03
+          ],
+          [
+            -85.31,
+            0.012,
+            -47.03
+          ],
+          [
+            -85.69,
+            0.012,
+            -47.03
+          ],
+          [
+            -85.5,
+            0.012,
+            -46.84
+          ],
+          [
+            -85.5,
+            0.012,
+            -47.22
+          ]
+        ],
+        "visibleSpans": [
+          -0.36,
+          -0.19,
+          0,
+          0.19,
+          0.36
+        ],
+        "angle": 1,
+        "metric": 16.3136
+      },
+      "new-face-41-north": {
+        "eye": [
+          -54.25,
+          1.712,
+          46.78
+        ],
+        "aim": [
+          -51,
+          3.81,
+          47.9
+        ],
+        "f": 76,
+        "sourceFit": [
+          [
+            -54.25,
+            0.012,
+            46.78
+          ],
+          [
+            -54.06,
+            0.012,
+            46.78
+          ],
+          [
+            -54.44,
+            0.012,
+            46.78
+          ],
+          [
+            -54.25,
+            0.012,
+            46.97
+          ],
+          [
+            -54.25,
+            0.012,
+            46.59
+          ]
+        ],
+        "visibleSpans": [
+          -0.36,
+          -0.19,
+          0,
+          0.19,
+          0.36
+        ],
+        "angle": 0.32581137485494444,
+        "metric": 13.330483224448788
+      },
+      "new-face-31-north": {
+        "eye": [
+          -119.5,
+          1.712,
+          46.78
+        ],
+        "aim": [
+          -119.5,
+          3.81,
+          47.9
+        ],
+        "f": 76,
+        "sourceFit": [
+          [
+            -119.5,
+            0.012,
+            46.78
+          ],
+          [
+            -119.31,
+            0.012,
+            46.78
+          ],
+          [
+            -119.69,
+            0.012,
+            46.78
+          ],
+          [
+            -119.5,
+            0.012,
+            46.97
+          ],
+          [
+            -119.5,
+            0.012,
+            46.59
+          ]
+        ],
+        "visibleSpans": [
+          -0.36,
+          -0.19,
+          0,
+          0.19,
+          0.36
+        ],
+        "angle": 1,
+        "metric": 15.8924
+      },
+      "new-face-40-east": {
+        "eye": [
+          -60.550000000000004,
+          1.712,
+          53.75
+        ],
+        "aim": [
+          -64.4,
+          2.58,
+          53.75
+        ],
+        "f": 70,
+        "sourceFit": [
+          [
+            -60.550000000000004,
+            0.012,
+            53.75
+          ],
+          [
+            -60.36000000000001,
+            0.012,
+            53.75
+          ],
+          [
+            -60.74,
+            0.012,
+            53.75
+          ],
+          [
+            -60.550000000000004,
+            0.012,
+            53.94
+          ],
+          [
+            -60.550000000000004,
+            0.012,
+            53.56
+          ]
+        ],
+        "visibleSpans": [
+          -0.36,
+          -0.19,
+          0,
+          0.19,
+          0.36
+        ],
+        "angle": 1,
+        "metric": 17.312
+      }
+    },
+    "noSeats": [
+      "new-face-37-east",
+      "new-face-41-south",
+      "new-face-11-east",
+      "new-face-27-east",
+      "new-face-27-west"
+    ]
+  },
+  "exactIndependentPortraitByteMatch": true,
+  "originalGroundSamples": 1929,
+  "reviewed": [
+    {
+      "key": "new-face-15-south",
+      "lot": "W0b-LOT-15",
+      "face": "south",
+      "seat": {
+        "name": "new-face-15-south",
+        "eye": [
+          -85.5,
+          1.712,
+          -45.97
+        ],
+        "target": [
+          -85.5,
+          3.81,
+          -47.9
+        ],
+        "ground": 0.012000000104308128
+      },
+      "beforeLedgerScore": "",
+      "freshGrade": null,
+      "notes": "Native camera fits the alley, but it crops both of the rebuilt load shutters and the wall-foot junction; keep face ungraded.",
+      "desktopSha256": "c65d3ad1e10773d04544cb24cbe4c1d02bf905957ba79d0b288b7ef00eafc68f",
+      "portraitSha256": "b4734228839a0411c93e7c598d836171b05903b427d5b20b8cf8f65ee213a847"
+    },
+    {
+      "key": "new-face-19-north",
+      "lot": "W0b-LOT-19",
+      "face": "north",
+      "seat": {
+        "name": "new-face-19-north",
+        "eye": [
+          -85.5,
+          1.712,
+          -47.03
+        ],
+        "target": [
+          -85.5,
+          3.225,
+          -45.1
+        ],
+        "ground": 0.012000000104308128
+      },
+      "beforeLedgerScore": "",
+      "freshGrade": null,
+      "notes": "Exact head-on aisle position fits original ground but crops more than half the frontage on phone.",
+      "desktopSha256": "d798df67081c4f00b34d09b96406f1df71cbf6ccb210d186b6e8de4582e8fdc0",
+      "portraitSha256": "38849153474ac28656c20d78af02fe7ad4435a83016c45bfa511e33b8af69b47"
+    },
+    {
+      "key": "new-face-41-north",
+      "lot": "W0b-LOT-41",
+      "face": "north",
+      "seat": {
+        "name": "new-face-41-north",
+        "eye": [
+          -54.25,
+          1.712,
+          46.78
+        ],
+        "target": [
+          -51,
+          3.81,
+          47.9
+        ],
+        "ground": 0.012000000104308017
+      },
+      "beforeLedgerScore": "",
+      "freshGrade": null,
+      "notes": "Adjacent wall interferes and only a fragment of Range Loft north is readable on both layouts.",
+      "desktopSha256": "abe3b4d9e07349e2b2c3957dcf89faeba131db68a9119bf5d0ee90cd45cdd0ef",
+      "portraitSha256": "4144972f2c23d8fe2cee69a4641fbf3c18715fea8e97232a50c2e2799bddcfb9"
+    },
+    {
+      "key": "new-face-31-north",
+      "lot": "W0b-LOT-31",
+      "face": "north",
+      "seat": {
+        "name": "new-face-31-north",
+        "eye": [
+          -119.5,
+          1.712,
+          46.78
+        ],
+        "target": [
+          -119.5,
+          3.81,
+          47.9
+        ],
+        "ground": 0.012000000104308128
+      },
+      "beforeLedgerScore": "",
+      "freshGrade": null,
+      "notes": "Very close lane forces an upward crop and shows only a door shoulder and two windows.",
+      "desktopSha256": "f05760f24502d01850129a52352d96cf15c2f395c5535a8a6a77d155a58a72d3",
+      "portraitSha256": "88ada5dd831a5c8fe16dcdcc115d71a8564cb26c28dc4a4b97e9de8a4cc8b02e"
+    },
+    {
+      "key": "new-face-40-east",
+      "lot": "W0b-LOT-40",
+      "face": "east",
+      "seat": {
+        "name": "new-face-40-east",
+        "eye": [
+          -60.550000000000004,
+          1.712,
+          53.75
+        ],
+        "target": [
+          -64.4,
+          2.58,
+          53.75
+        ],
+        "ground": 0.012000000104308128
+      },
+      "beforeLedgerScore": "4.5",
+      "freshGrade": null,
+      "notes": "Detailed shutters and sash are visible, but the feet and eave are cropped. Keep the existing broader 4.5 east grade and use this only as supplementary evidence.",
+      "desktopSha256": "98ca61918b9b05262e499110ed5547c88aa4bd4b1ddd9dab87a3efcb50768197",
+      "portraitSha256": "b9e79674d419f852d24c74e419f53a5369c059463da1259a88f530d3b394de47"
+    }
+  ]
+}

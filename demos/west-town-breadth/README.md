@@ -1403,3 +1403,7 @@ Matched evidence and geometry/material audit: cloth-court-loading-bay-proof.json
 Add &northwest-flint-stair to the preceding joined review checkpoints. Replace the repeated Flint House windows with a stone stair bay, offset wings and fitted ground shoulder. Keep the original entrance, two lower openings, roof, route and collision.
 
 Matched evidence and geometry/material audit: northwest-flint-stair-proof.json.
+
+### W172 Previously ungraded West Town faces checked
+
+Check five supported placements in the current West Town review. Grade only whole-enough visible façades on both layouts. Leave no-seat and heavily cropped faces ungraded; this changes the audit, not any scenery.
