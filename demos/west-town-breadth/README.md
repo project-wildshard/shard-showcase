@@ -1855,3 +1855,13 @@ and the west arcade. `joiners-north-wall` is the matching oblique
 player-height review pose. See `north-alley-joiners-proof.json`; run
 `node demos/west-town-breadth/north-alley-joiners-test.mjs` for checks on
 the actual donor GLB geometry. This is a visual staged option.
+
+### W230 North Back Alley west cistern panel
+Append `&north-alley-cistern` to the joined review. The previously blank
+western terminal gains a closed cast-iron inspection panel and intake
+beneath two battered stone piers. A short stone apron joins the original lane to the panel. The original curtain, wall top, ground,
+and route remain unchanged. This is a shallow end-wall relief with a
+0.202 m maximum projection, not a playable opening. Use
+`north-alley-west-terminal` and `north-alley-west-return` for matched views.
+Run `node demos/west-town-breadth/north-alley-cistern-wall-test.mjs` for
+the native geometry and relief checks.

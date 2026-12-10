@@ -1,0 +1,35 @@
+import assert from 'node:assert/strict';
+import {readFile} from 'node:fs/promises';
+import * as T from 'three';
+import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
+import {finishNorthAlleyCistern} from './north-alley-cistern-wall.mjs';
+const f=await readFile(new URL('../baseline/range-landscape-WIP.glb',import.meta.url));
+const {scene:base}=await new GLTFLoader().register(()=>({name:'geometry-only',loadTexture:()=>Promise.resolve(new T.Texture())})).parseAsync(f.buffer.slice(f.byteOffset,f.byteOffset+f.byteLength),'');
+const scene=new T.Scene();scene.add(base);scene.updateMatrixWorld(true);
+const source=base.getObjectByName('ZIP_|_West_curtain_wall001');
+const pos=source.geometry.attributes.position,idx=source.geometry.index,priorV=Array.from(pos.array),priorI=Array.from(idx.array);
+const ray=new T.Raycaster(),down=new T.Vector3(0,-1,0),west=new T.Vector3(-1,0,0);
+const parts=[];base.traverse(o=>{if(o.isMesh)parts.push(o);});
+const floor=(x,z)=>{ray.set(new T.Vector3(x,.63,z),down);ray.far=1.0;return ray.intersectObjects(parts,false)[0]?.point.y??null;};
+const proof=finishNorthAlleyCistern({scene,base,floorY:floor});scene.updateMatrixWorld(true);
+const root=scene.getObjectByName('West curtain north alley cistern end panel');
+assert.ok(proof.courses>=70);
+assert.equal(proof.pierStones,22);
+assert.equal(proof.slots,3);
+assert.ok(proof.checked.length===5);
+ assert.ok(proof.apron.results[0].flags>=40&&proof.apron.results[0].maxVisibleLift<.038);
+ assert.equal(proof.apron.nativeFloorChanged,false);
+assert.deepEqual(Array.from(source.geometry.attributes.position.array),priorV);
+assert.deepEqual(Array.from(source.geometry.index.array),priorI);
+for(const [y,z] of [[1.67,-34.08],[3.02,-34.29],[.405,-33.75]]){
+ ray.set(new T.Vector3(-126.61,y,z),west);ray.far=1.4;
+ const old=ray.intersectObject(source,false)[0];
+ assert.ok(Math.abs(old.point.x-proof.basePlane)<.001);
+ const hits=ray.intersectObject(root,true);
+ assert.ok(hits.length>0&&hits[0].point.x<proof.basePlane+.112);
+ assert.ok(!hits.some(h=>h.object.name.endsWith('limestone')),'The inspection slot should not be plastered over');
+}
+ray.set(new T.Vector3(-126.61,1.82,-35.63),west);ray.far=1.4;
+assert.ok(ray.intersectObject(root,true)[0].point.x>proof.basePlane+.17);
+assert.ok(proof.bounds[1][0]<-127.145&&proof.bounds[1][1]<3.75);
+console.log(JSON.stringify(proof,null,2));

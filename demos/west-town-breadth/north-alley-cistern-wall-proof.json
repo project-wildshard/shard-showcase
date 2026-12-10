@@ -1,0 +1,324 @@
+{
+  "scope": "North Back Alley, west curtain cistern panel. Staged Chromium only.",
+  "nativeAssetSHA256": "a44a46cd472c11b2a37b78fbdeda7a6908b6e754af8f4a458a150fb395c0f2f5",
+  "routeProbeSamples": 1929,
+  "controlExactRgb": true,
+  "canonicalPortraitMatches": true,
+  "geometry": {
+    "width": 4.44,
+    "height": 3.747,
+    "basePlane": -127.3499984741211,
+    "maxProjection": 0.202,
+    "courses": 85,
+    "pierStones": 22,
+    "slots": 3,
+    "noNewRoute": true,
+    "originalWallRetained": true,
+    "checked": [
+      [
+        -126.58,
+        0.07000000029802322,
+        -35.52
+      ],
+      [
+        -126.58,
+        0.07000000029802322,
+        -34.72
+      ],
+      [
+        -126.58,
+        0.07000000029802322,
+        -34.08
+      ],
+      [
+        -126.58,
+        0.07000000029802322,
+        -33.51
+      ],
+      [
+        -126.58,
+        0.07000000029802322,
+        -32.66
+      ]
+    ],
+    "batches": {
+      "limestone": 2684,
+      "iron": 240
+    },
+    "apron": {
+      "results": [
+        {
+          "id": "North alley curtain approach",
+          "flags": 60,
+          "drain": 0,
+          "missing": 0,
+          "measured": [
+            [
+              -126.22945101868791,
+              0.07000000029802322,
+              -35.439678682879176
+            ],
+            [
+              -126.22945101868791,
+              0.07000000029802322,
+              -34.47261962804126
+            ],
+            [
+              -126.22945101868791,
+              0.07000000029802322,
+              -33.44902630426599
+            ],
+            [
+              -126.22945101868791,
+              0.07000000029802322,
+              -32.36585110716281
+            ],
+            [
+              -125.5224622266563,
+              0.07000000029802322,
+              -35.294455084368636
+            ],
+            [
+              -125.5224622266563,
+              0.07000000029802322,
+              -34.231298019524004
+            ],
+            [
+              -125.5224622266563,
+              0.07000000029802322,
+              -33.326547522750175
+            ],
+            [
+              -125.5224622266563,
+              0.07000000029802322,
+              -32.35227662961313
+            ],
+            [
+              -124.69494614720736,
+              0.07000000029802322,
+              -35.22680335258906
+            ],
+            [
+              -124.69494614720736,
+              0.07000000029802322,
+              -34.22663192034359
+            ],
+            [
+              -124.69494614720736,
+              0.07000000029802322,
+              -33.265573160031124
+            ],
+            [
+              -124.69494614720736,
+              0.07000000029802322,
+              -32.492489891647345
+            ],
+            [
+              -123.80577259470104,
+              0.07000000029802322,
+              -35.32199127057281
+            ],
+            [
+              -123.80577259470104,
+              0.07000000029802322,
+              -34.21219952403632
+            ],
+            [
+              -123.80577259470104,
+              0.07000000029802322,
+              -33.22480889581322
+            ],
+            [
+              -123.80577259470104,
+              0.07000000029802322,
+              -32.44972637446428
+            ]
+          ],
+          "sheets": 60,
+          "section": {
+            "id": "North alley curtain approach",
+            "axis": "x",
+            "length": [
+              -126.82,
+              -123.42
+            ],
+            "first": [
+              -35.73,
+              -32.14
+            ],
+            "last": [
+              -35.56,
+              -32.42
+            ],
+            "seed": 733,
+            "step": 0.377,
+            "line": null,
+            "base": "#8b8e7d",
+            "grout": "#777964",
+            "edge": "#8b806a",
+            "low": 0.021,
+            "high": 0.032,
+            "min": 40,
+            "proofStride": 2,
+            "permittedLift": 0.038,
+            "edgeWiggle": 0.28
+          },
+          "maxVisibleLift": 0.034557479126333585
+        }
+      ],
+      "batches": {
+        "road": 2400
+      },
+      "visualOnly": true,
+      "nativeFloorChanged": false,
+      "nativeCollisionChanged": false,
+      "overheadAdded": false
+    },
+    "bounds": [
+      [
+        -127.34099578857422,
+        0.03799999877810478,
+        -36.33000183105469
+      ],
+      [
+        -127.14799499511719,
+        3.746999979019165,
+        -31.829999923706055
+      ]
+    ],
+    "nativeCollisionChanged": false
+  },
+  "cameraSupport": {
+    "town-civic-east": {
+      "name": "town-civic-east",
+      "eye": [
+        -57.5,
+        1.7560000017285347,
+        -0.1
+      ],
+      "target": [
+        -31,
+        2.47,
+        0.1
+      ],
+      "ground": 0.0560000017285347,
+      "stage": "staged; original floor support"
+    },
+    "alley-n-reverse": {
+      "name": "alley-n-reverse",
+      "eye": [
+        -52.5,
+        1.7,
+        -34
+      ],
+      "target": [
+        -79,
+        2.3,
+        -34
+      ],
+      "ground": 0.07000000029802322
+    },
+    "north-alley-west-terminal": {
+      "name": "north-alley-west-terminal",
+      "eye": [
+        -119.62,
+        1.772,
+        -34.07
+      ],
+      "target": [
+        -127.35,
+        2.16,
+        -34.05
+      ],
+      "ground": 0.07000000029802322
+    },
+    "north-alley-west-return": {
+      "name": "north-alley-west-return",
+      "eye": [
+        -123.52,
+        1.772,
+        -33.25
+      ],
+      "target": [
+        -127.35,
+        2.09,
+        -34.12
+      ],
+      "ground": 0.07000000029802322
+    }
+  },
+  "frames": {
+    "north-alley-west-terminal": {
+      "desktop": {
+        "beforeSHA256": "c8b9e165b1b3d17f7be65f796e5f1a057ba785f0ff3a73999b1b8cbfe3e72514",
+        "afterSHA256": "ae31fc6d3f8addd5ac7dbf0f236bf93accece44d1d148f7d41cdba0143900ab6",
+        "changedRgbPixels": 162742
+      },
+      "portrait": {
+        "beforeSHA256": "dd405be75f857287eb843998da4960f410babf092b3dc5dd562e7f6bacc57959",
+        "afterSHA256": "7d188a36089d4b693ded9bfaf4b75565a5fce325b94196c4bb91ffcba19023e0",
+        "changedRgbPixels": 164339
+      }
+    },
+    "north-alley-west-return": {
+      "desktop": {
+        "beforeSHA256": "66e97d72c64f555ee3cd154c3f161e88be4d4c19cfcc0be0cf5c29dd0d26e8d5",
+        "afterSHA256": "697f1c0c87c9b2eb4ec592d00a7865d200b207b2713d751a89ffa7451ebb898a",
+        "changedRgbPixels": 363495
+      },
+      "portrait": {
+        "beforeSHA256": "26d9082130baaf8e39ebaaff9cb7250b217c01a69258a58d5c417c08adfbfe3b",
+        "afterSHA256": "c848f8e7db5c920b5d50f3ff360fb1adc03bedc7794cbb8b16560f9cc76a5ead",
+        "changedRgbPixels": 228632
+      }
+    },
+    "alley-n-reverse": {
+      "desktop": {
+        "beforeSHA256": "3309db5b2509987fac01ff8c4d95dc7451fc0da2ce4ad3fbf9b761905dcfaea0",
+        "afterSHA256": "ad2222c6154f7bdffd65385ddb2c33e28cb97bf0131dca845d245654a0a0150b",
+        "changedRgbPixels": 1168
+      },
+      "portrait": {
+        "beforeSHA256": "03df94b3a1b88fb2d4d41bc658bcbc35f1c34bab8f323913dfaeee7ebe38f923",
+        "afterSHA256": "7e76d7ca43c5c93222346a13501883383153a8c5343ab17b7aca03f0ec106051",
+        "changedRgbPixels": 1236
+      }
+    },
+    "town-civic-east": {
+      "desktop": {
+        "beforeSHA256": "ff0ffc95fda2c9ce9eb3c873f2894515cdd505135c3b03a2392a785048f59c9a",
+        "afterSHA256": "ff0ffc95fda2c9ce9eb3c873f2894515cdd505135c3b03a2392a785048f59c9a",
+        "changedRgbPixels": 0
+      },
+      "portrait": {
+        "beforeSHA256": "a40591506f13289a04a8487f8b71f1538099923e95b07d523b257cce66ff7e36",
+        "afterSHA256": "a40591506f13289a04a8487f8b71f1538099923e95b07d523b257cce66ff7e36",
+        "changedRgbPixels": 0
+      }
+    }
+  },
+  "regrades": [
+    {
+      "key": "north-alley-west-terminal",
+      "area": "W0b-ALLEY-N",
+      "facet": "west terminal",
+      "before": null,
+      "after": 4.6,
+      "reason": "The new service panel gives the previously anonymous curtain an identifiable end point and the approach meets its footing. The surrounding pale masonry is still too uniform."
+    },
+    {
+      "key": "north-alley-west-return",
+      "area": "W0b-ALLEY-N",
+      "facet": "west terminal return",
+      "before": null,
+      "after": 4.5,
+      "reason": "The backed slots and stepped base read in the oblique phone crop. The panel still feels inserted into the older wall rather than fully bonded."
+    }
+  ],
+  "coverage": {
+    "total": 424,
+    "belowFive": 232,
+    "ungraded": 192,
+    "cleared": 0
+  }
+}

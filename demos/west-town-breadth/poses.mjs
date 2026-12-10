@@ -344,6 +344,8 @@ export const poses={
  'range-join':{eye:[-36,1.7,25.2],aim:[-34.5,2.5,7.6],f:63},
  'east-join':{eye:[-18.5,1.7,4.2],aim:[-7.5,2.72,.3],f:60},
  'alley-n-reverse':{eye:[-52.5,1.7,-34],aim:[-79,2.3,-34],f:61},
+ 'north-alley-west-terminal':{eye:[-119.62,1.772,-34.07],aim:[-127.35,2.16,-34.05],f:62},
+ 'north-alley-west-return':{eye:[-123.52,1.772,-33.25],aim:[-127.35,2.09,-34.12],f:68},
  'alley-s-reverse':{eye:[-51.5,1.7,34],aim:[-78,2.3,34],f:61},
  'exchange-east-workwall':{eye:[-75.45,1.772,32.10],aim:[-81.4,3.4,26.45],f:68},
  'zip-arrival':{eye:[-124.6,16.15,-18.13],aim:[-113,13.05,-16.7],f:58,surface:'air'},
