@@ -1,0 +1,121 @@
+{
+  "materials": {
+    "surfaces": [
+      {
+        "mesh": "R02_source_north_back_alley_west",
+        "source": "path \u00b7 Continuous gate paving",
+        "vertices": 24
+      },
+      {
+        "mesh": "R02_source_cross_lane_north_fragment",
+        "source": "path \u00b7 Continuous gate paving",
+        "vertices": 24
+      },
+      {
+        "mesh": "source_ground_plane_and_added_circulation",
+        "source": "W0b sand \u00b7 Continuous gate paving \u00b7 Movers trade finish \u00b7 curtain footway edge \u00b7 seated limestone",
+        "vertices": 24
+      },
+      {
+        "mesh": "source_ground_plane_and_added_circulation_2",
+        "source": "W0b path \u00b7 Continuous gate paving \u00b7 seated limestone",
+        "vertices": 120
+      }
+    ],
+    "footprint": {
+      "movers": [
+        -105,
+        -36.6,
+        -92.9,
+        -27.1
+      ],
+      "park": [
+        -101.4,
+        29.2,
+        -96.3,
+        42
+      ]
+    },
+    "originalGeometryOnly": true,
+    "nativeCollisionChanged": false
+  },
+  "views": {
+    "street-lot-19-west": {
+      "desktop": {
+        "changedOver3RGB": 86699,
+        "framePixelCount": 947200,
+        "bounds": [
+          0,
+          505,
+          1279,
+          739
+        ]
+      },
+      "portrait": {
+        "changedOver3RGB": 49366,
+        "framePixelCount": 296400,
+        "bounds": [
+          0,
+          490,
+          389,
+          759
+        ]
+      }
+    },
+    "street-lot-30-north": {
+      "desktop": {
+        "changedOver3RGB": 52223,
+        "framePixelCount": 947200,
+        "bounds": [
+          0,
+          554,
+          868,
+          739
+        ]
+      },
+      "portrait": {
+        "changedOver3RGB": 19290,
+        "framePixelCount": 296400,
+        "bounds": [
+          0,
+          662,
+          389,
+          759
+        ]
+      }
+    }
+  },
+  "existingReceiptsUnchanged": true,
+  "exactPortraitBytesMatch": true,
+  "routeSupportSamples": 1929,
+  "scope": "Player-height Chromium preview only. Native collision, mesh topology, ground profiles and site untouched. Outside the two local material masks, original shader output is retained.",
+  "nativeRaycast": {
+    "sceneMeshes": 3025,
+    "exactMaterialMeshes": [
+      "R02_source_north_back_alley_west",
+      "R02_source_cross_lane_north_fragment",
+      "source_ground_plane_and_added_circulation",
+      "source_ground_plane_and_added_circulation_2"
+    ],
+    "additionalOriginalGroundSamples": 639,
+    "openGroundSamples": 579,
+    "allGroundHitsIdentical": true,
+    "allGeometryAndTransformsUnchanged": true
+  },
+  "review": {
+    "street-lot-19-west": {
+      "area": "W0b-LOT-19",
+      "face": "west",
+      "before": 3.9,
+      "after": 4.2,
+      "evaluation": "Small weathered setts fill the large bare foreground break and carry the road through the junction. A pale edge seam and the neighboring blocky walls still read as separate layers."
+    },
+    "street-lot-30-north": {
+      "area": "W0b-LOT-30",
+      "face": "north",
+      "before": 4.0,
+      "after": 4.2,
+      "evaluation": "The broad pale strip now reads as stone crossing, with the existing rougher shop lane and original plinth left intact. The new courses are still too regular against the neighboring older stones."
+    }
+  }
+}

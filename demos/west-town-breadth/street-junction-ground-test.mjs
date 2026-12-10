@@ -1,0 +1,40 @@
+import * as T from 'three';
+import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
+import {readFile} from 'node:fs/promises';
+globalThis.self=globalThis;
+const raw=await readFile(new URL('../baseline/range-landscape-WIP.glb', import.meta.url));
+const n=raw.readUInt32LE(12), asset=JSON.parse(raw.subarray(20,20+n).toString()), bin=raw.subarray(20+n);
+function detexture(a){if(Array.isArray(a))return a.forEach(detexture);if(!a||typeof a!=='object')return;
+ for(const k of Object.keys(a))if(/texture$/i.test(k))delete a[k];else detexture(a[k]);}
+delete asset.images;delete asset.textures;delete asset.samplers;detexture(asset.materials);
+const b=Buffer.from(JSON.stringify(asset)),m=(b.length+3)&~3,j=Buffer.alloc(8+m,32);j.writeUInt32LE(m,0);j.writeUInt32LE(0x4e4f534a,4);b.copy(j,8);
+const hdr=Buffer.from(raw.subarray(0,12));hdr.writeUInt32LE(12+j.length+bin.length,8);
+const bytes=Uint8Array.from(Buffer.concat([hdr,j,bin]));
+const scene=(await new GLTFLoader().parseAsync(bytes.buffer,'')).scene;scene.updateMatrixWorld(true);
+const rr=new T.Raycaster,top=new T.Vector3,down=new T.Vector3(0,-1,0),objs=[];scene.traverse(o=>{if(o.isMesh)objs.push(o);});
+function hit(x,z){rr.set(top.set(x,.63,z),down);rr.far=1;const h=rr.intersectObjects(objs,false)[0];return h?[+h.point.y.toFixed(4),h.object.name]:[null,null];}
+import assert from 'node:assert/strict';
+import {finishStreetJunctionGround} from './street-junction-ground.mjs';
+const materialRefs=objs.map(o=>o.material);
+const geoRefs=objs.map(o=>o.geometry);
+const transform=objs.map(o=>o.matrixWorld.toArray());
+const all=objs.length;
+const lanes=[[-104.2,-96,-34.6,-28.8],[-101,-97.37,31.7,41]];
+const points=lanes.flatMap(([x0,x1,z0,z1])=>{
+ const points=[];
+ for(let x=x0;x<x1;x+=.34)for(let z=z0;z<z1;z+=.39)points.push([x,z]);
+ return points;
+});
+const before=points.map(([x,z])=>hit(x,z));
+const receipt=finishStreetJunctionGround(scene);
+const touched=new Set(receipt.surfaces.map(o=>o.mesh));
+const after=points.map(([x,z])=>hit(x,z));
+assert.deepEqual(after,before);
+const stable=after.filter(([y])=>y>=0&&y<.16).length;
+assert(stable>.8*after.length);
+assert.equal(objs.length,all);
+assert.equal(touched.size,4);
+assert.deepEqual(objs.map(o=>o.matrixWorld.toArray()),transform);
+assert(geoRefs.every((g,i)=>g===objs[i].geometry));
+assert(materialRefs.every((m,i)=>touched.has(objs[i].name)?m!==objs[i].material:m===objs[i].material));
+console.log(JSON.stringify({sceneMeshes:all,exactMaterialMeshes:[...touched],additionalOriginalGroundSamples:points.length,openGroundSamples:stable,allGroundHitsIdentical:true,allGeometryAndTransformsUnchanged:true},null,2));

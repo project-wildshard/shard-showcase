@@ -1517,3 +1517,7 @@ Append `&stable-park-workfloors` to the preceding joined review. Build the Stabl
 ### W194 Sailmaker canopy and Park approach footing
 
 Append `&loading-saddles` to the preceding joined review. The sailmaker’s awning now takes tension from full rafters, a wall rail and a closed hem, with no street-side posts. The Park north front now has a stone plinth and shallow flags tied to native floor support, keeping the existing arch, threshold and walking lane. See loading-saddles-proof.json.
+
+### W195 Movers and Park street junction finish
+
+Append `&street-junction-ground` to the preceding joined review. Two local, world-space sett finishes replace the exposed pale carriageway strips. Four original mesh materials are wrapped; installed paving, terrain geometry, walk profiles, lots, doors and collision are retained. The stencil tapers into the old Movers alley and works only inside the two documented areas. Run `node demos/west-town-breadth/street-junction-ground-test.mjs` from a checkout with the demo's Three.js dependency installed. See street-junction-ground-proof.json for the independent original-floor hits and matched desktop / portrait captures.
