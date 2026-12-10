@@ -1,0 +1,497 @@
+{
+  "scope": "Replace the West Gate slab render with an open pegged oak truss and dressed slate roof. The original pier, opening and source clear headroom stay unchanged.",
+  "originalFloorPoints": 1929,
+  "review": "matched player-height Chromium layouts; not native gameplay",
+  "captures": {
+    "desktop": {
+      "shots": [
+        {
+          "key": "west-threshold-arch",
+          "seat": {
+            "name": "west-threshold-arch",
+            "eye": [
+              -111.5,
+              1.72,
+              0
+            ],
+            "target": [
+              -128,
+              3.14,
+              0
+            ],
+            "ground": 0.0560000017285347
+          },
+          "previousSha256": "231da82c737e413867a09456d42abeed96a267e7feb9d62802926dda049315dd",
+          "currentSha256": "c78b11afb7c4f863f6e499bcbbdf3e6089cf9d60a704c116492860e2038ce1f4"
+        },
+        {
+          "key": "west-in",
+          "seat": {
+            "name": "west-in",
+            "eye": [
+              -132,
+              1.7,
+              0.8
+            ],
+            "target": [
+              -111,
+              2.5,
+              -0.2
+            ],
+            "ground": 0.0560000017285347
+          },
+          "previousSha256": "eb1a4a2d1a8c4367a6efd830872deba6bbdbc7c53b456244cc25a90dbee2d969",
+          "currentSha256": "1d9cc654e96091f5333542f1226f1f887d820c7705e52f1963cdf5d6a860b22c"
+        },
+        {
+          "key": "west-out",
+          "seat": {
+            "name": "west-out",
+            "eye": [
+              -120,
+              1.7,
+              0
+            ],
+            "target": [
+              -138,
+              2.5,
+              0
+            ],
+            "ground": 0.0560000017285347
+          },
+          "previousSha256": "c2e1df551ed508c772482e9cd9f1b75394dac84a6a7747ac6486c5cb1e155de6",
+          "currentSha256": "811160fed5a2c760f50048c4271c9a1fc9b7aec6d2148c29edd035bd2444dfa9"
+        }
+      ],
+      "measurements": {
+        "gate": {
+          "pierFacingBlocks": 140,
+          "minimumNewOverheadHeight": 5.551499843597412,
+          "sourceOpeningWidth": 12,
+          "originalHeaderUnderside": 5.505
+        },
+        "walk": {
+          "placed": 259,
+          "areas": [
+            [
+              -127.4,
+              -105.75,
+              -6.94,
+              -6.29
+            ],
+            [
+              -105.83,
+              -104.96,
+              -25.85,
+              -7.4
+            ],
+            [
+              -123.1,
+              -106.9,
+              -27.01,
+              -26.18
+            ]
+          ]
+        },
+        "faces": [
+          {
+            "edge": "south",
+            "kind": "Main Street loading entrance",
+            "realOpenings": 13,
+            "blocks": 133
+          },
+          {
+            "edge": "north",
+            "kind": "rear barred lofts and receiving bay",
+            "realOpenings": 8,
+            "blocks": 173
+          },
+          {
+            "edge": "east",
+            "kind": "east stair lights and alley intake",
+            "realOpenings": 8,
+            "blocks": 231
+          },
+          {
+            "edge": "west",
+            "kind": "west return and loading shutters",
+            "realOpenings": 8,
+            "blocks": 219
+          }
+        ],
+        "triangles": {
+          "plaster": 724,
+          "limestone": 19396,
+          "oak": 2808,
+          "glass": 396,
+          "iron": 432,
+          "road": 4921
+        },
+        "retained": [
+          "ZIP_|_West_Gate_beam",
+          "ZIP_|_Zip_House_rooftop_plane",
+          "ZIP_|_Zip_House_street_doorway"
+        ],
+        "gallery": {
+          "sourceMesh": "ZIP_|_West_Gate_beam",
+          "measurements": [
+            [
+              -5.98,
+              -0.55,
+              5.505000114440918,
+              6.15500020980835
+            ],
+            [
+              -5.98,
+              0,
+              5.505000114440918,
+              6.15500020980835
+            ],
+            [
+              -5.98,
+              0.55,
+              5.505000114440918,
+              6.15500020980835
+            ],
+            [
+              -3.7,
+              -0.55,
+              5.505000114440918,
+              6.15500020980835
+            ],
+            [
+              -3.7,
+              0,
+              5.505000114440918,
+              6.15500020980835
+            ],
+            [
+              -3.7,
+              0.55,
+              5.505000114440918,
+              6.15500020980835
+            ],
+            [
+              0,
+              -0.55,
+              5.505000114440918,
+              6.15500020980835
+            ],
+            [
+              0,
+              0,
+              5.505000114440918,
+              6.15500020980835
+            ],
+            [
+              0,
+              0.55,
+              5.505000114440918,
+              6.15500020980835
+            ],
+            [
+              3.7,
+              -0.55,
+              5.505000114440918,
+              6.15500020980835
+            ],
+            [
+              3.7,
+              0,
+              5.505000114440918,
+              6.15500020980835
+            ],
+            [
+              3.7,
+              0.55,
+              5.505000114440918,
+              6.15500020980835
+            ],
+            [
+              5.98,
+              -0.55,
+              5.505000114440918,
+              6.15500020980835
+            ],
+            [
+              5.98,
+              0,
+              5.505000114440918,
+              6.15500020980835
+            ],
+            [
+              5.98,
+              0.55,
+              5.505000114440918,
+              6.15500020980835
+            ]
+          ],
+          "sourceUnder": 5.505,
+          "minimumSpanY": 5.551499843597412,
+          "topY": 8.470419883728027,
+          "coveredAisleWidth": 12,
+          "boards": 74,
+          "braces": 34,
+          "slates": 370,
+          "pegs": 56,
+          "batches": {
+            "oak": 3416,
+            "limestone": 96,
+            "iron": 96,
+            "tile": 1184
+          },
+          "visualOnly": true,
+          "nativeCollisionChanged": false
+        },
+        "countReplaced": 42,
+        "sourceGroundChecks": 468,
+        "nativeTraversalTested": false
+      }
+    },
+    "portrait": {
+      "shots": [
+        {
+          "key": "west-threshold-arch",
+          "seat": {
+            "name": "west-threshold-arch",
+            "eye": [
+              -111.5,
+              1.72,
+              0
+            ],
+            "target": [
+              -128,
+              3.14,
+              0
+            ],
+            "ground": 0.0560000017285347
+          },
+          "previousSha256": "47328f5862871557c366b041eedd62172a1058d47a3591e59dd8df2647105408",
+          "currentSha256": "56a5564f57d0633247b4a139e9e39676175b29537229abf947d08a4a2270569d"
+        },
+        {
+          "key": "west-in",
+          "seat": {
+            "name": "west-in",
+            "eye": [
+              -132,
+              1.7,
+              0.8
+            ],
+            "target": [
+              -111,
+              2.5,
+              -0.2
+            ],
+            "ground": 0.0560000017285347
+          },
+          "previousSha256": "03eb4dfd4c93b577cdea076e13be07bb3fd91aa0b8ba57569a716002e8ec9a59",
+          "currentSha256": "b80bb7502d8168f15db809d0073208470b0baad042b8c22df4f97fee1d03f126"
+        },
+        {
+          "key": "west-out",
+          "seat": {
+            "name": "west-out",
+            "eye": [
+              -120,
+              1.7,
+              0
+            ],
+            "target": [
+              -138,
+              2.5,
+              0
+            ],
+            "ground": 0.0560000017285347
+          },
+          "previousSha256": "eb8fbdefe747e173576cb96b83a3105de723e40ae524822a0f748a46214cd2b9",
+          "currentSha256": "09efa0e4debe6fe7ccadb5bb667988ce8abedb3eb95a1910b5d753d73796fdca"
+        }
+      ],
+      "measurements": {
+        "gate": {
+          "pierFacingBlocks": 140,
+          "minimumNewOverheadHeight": 5.551499843597412,
+          "sourceOpeningWidth": 12,
+          "originalHeaderUnderside": 5.505
+        },
+        "walk": {
+          "placed": 259,
+          "areas": [
+            [
+              -127.4,
+              -105.75,
+              -6.94,
+              -6.29
+            ],
+            [
+              -105.83,
+              -104.96,
+              -25.85,
+              -7.4
+            ],
+            [
+              -123.1,
+              -106.9,
+              -27.01,
+              -26.18
+            ]
+          ]
+        },
+        "faces": [
+          {
+            "edge": "south",
+            "kind": "Main Street loading entrance",
+            "realOpenings": 13,
+            "blocks": 133
+          },
+          {
+            "edge": "north",
+            "kind": "rear barred lofts and receiving bay",
+            "realOpenings": 8,
+            "blocks": 173
+          },
+          {
+            "edge": "east",
+            "kind": "east stair lights and alley intake",
+            "realOpenings": 8,
+            "blocks": 231
+          },
+          {
+            "edge": "west",
+            "kind": "west return and loading shutters",
+            "realOpenings": 8,
+            "blocks": 219
+          }
+        ],
+        "triangles": {
+          "plaster": 724,
+          "limestone": 19396,
+          "oak": 2808,
+          "glass": 396,
+          "iron": 432,
+          "road": 4921
+        },
+        "retained": [
+          "ZIP_|_West_Gate_beam",
+          "ZIP_|_Zip_House_rooftop_plane",
+          "ZIP_|_Zip_House_street_doorway"
+        ],
+        "gallery": {
+          "sourceMesh": "ZIP_|_West_Gate_beam",
+          "measurements": [
+            [
+              -5.98,
+              -0.55,
+              5.505000114440918,
+              6.15500020980835
+            ],
+            [
+              -5.98,
+              0,
+              5.505000114440918,
+              6.15500020980835
+            ],
+            [
+              -5.98,
+              0.55,
+              5.505000114440918,
+              6.15500020980835
+            ],
+            [
+              -3.7,
+              -0.55,
+              5.505000114440918,
+              6.15500020980835
+            ],
+            [
+              -3.7,
+              0,
+              5.505000114440918,
+              6.15500020980835
+            ],
+            [
+              -3.7,
+              0.55,
+              5.505000114440918,
+              6.15500020980835
+            ],
+            [
+              0,
+              -0.55,
+              5.505000114440918,
+              6.15500020980835
+            ],
+            [
+              0,
+              0,
+              5.505000114440918,
+              6.15500020980835
+            ],
+            [
+              0,
+              0.55,
+              5.505000114440918,
+              6.15500020980835
+            ],
+            [
+              3.7,
+              -0.55,
+              5.505000114440918,
+              6.15500020980835
+            ],
+            [
+              3.7,
+              0,
+              5.505000114440918,
+              6.15500020980835
+            ],
+            [
+              3.7,
+              0.55,
+              5.505000114440918,
+              6.15500020980835
+            ],
+            [
+              5.98,
+              -0.55,
+              5.505000114440918,
+              6.15500020980835
+            ],
+            [
+              5.98,
+              0,
+              5.505000114440918,
+              6.15500020980835
+            ],
+            [
+              5.98,
+              0.55,
+              5.505000114440918,
+              6.15500020980835
+            ]
+          ],
+          "sourceUnder": 5.505,
+          "minimumSpanY": 5.551499843597412,
+          "topY": 8.470419883728027,
+          "coveredAisleWidth": 12,
+          "boards": 74,
+          "braces": 34,
+          "slates": 370,
+          "pegs": 56,
+          "batches": {
+            "oak": 3416,
+            "limestone": 96,
+            "iron": 96,
+            "tile": 1184
+          },
+          "visualOnly": true,
+          "nativeCollisionChanged": false
+        },
+        "countReplaced": 42,
+        "sourceGroundChecks": 468,
+        "nativeTraversalTested": false
+      }
+    }
+  }
+}

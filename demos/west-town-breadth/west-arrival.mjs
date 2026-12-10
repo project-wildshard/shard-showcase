@@ -1,3 +1,4 @@
+import {rebuildWestGateGallery} from './west-gate-gallery.mjs';
 import * as T from 'three';
 import {drafter,prism,surf} from './rebuilt-block.mjs';
 const C=x=>new T.Color(x);
@@ -83,7 +84,7 @@ function loft(d,w,t,edge){
  }
  return {edge,kind:e.face,realOpenings:holes.length,blocks};
 }
-function gateCheeks(d){
+function gateCheeks(d,oldHood=true){
  const ash=C('#978872'),shadow=C('#796c5a'),cap=C('#a79981');
  let stones=0;
  // Original portal starts at |z|=6 and header underside is 5.505m.
@@ -110,6 +111,7 @@ function gateCheeks(d){
   for(const x of [-.97,.97])d.box('oak',.16,.145,1.43,x,6.42,safe-zc,shadow,M);
  }
  // Weather roof slopes over, not below, the original functional header.
+ if(oldHood){
  const lintel=C('#564539'), oak=C('#6d5842');
  // Seat the actual weather hood back onto the original bearing at
  // y=6.155. These fascia plates do not lower the original soffit.
@@ -133,7 +135,8 @@ function gateCheeks(d){
    d.add('tile',surf(points,ix),roofTone.clone().multiplyScalar(.77+.38*R(i*17+s)),null,.021);
  }
  for(let i=0;i<27;i++)d.box('tile',.29,.139,.463,-128,7.159,-5.87+i*.45,roofTone.clone().multiplyScalar(.91+.13*R(i+49)),null);
- return {pierFacingBlocks:stones,minimumNewOverheadHeight:5.612,sourceOpeningWidth:12,originalHeaderUnderside:5.505};
+ }
+ return {pierFacingBlocks:stones,minimumNewOverheadHeight:oldHood?5.612:null,sourceOpeningWidth:12,originalHeaderUnderside:5.505};
 }
 function floorEdges(d,floorY){
  const areas=[[-127.4,-105.75,-6.94,-6.29],[-105.83,-104.96,-25.85,-7.40],[-123.1,-106.9,-27.01,-26.18]];
@@ -158,7 +161,7 @@ function floorEdges(d,floorY){
  }
  return {placed,areas};
 }
-export function renovateWestArrival({scene,base,floorY}){
+export function renovateWestArrival({scene,base,floorY,gallery=false}){
  const d=drafter();d.signs=[];
  const stamped=[],retained=[];
  base.traverse(o=>{
@@ -177,9 +180,11 @@ export function renovateWestArrival({scene,base,floorY}){
   const y=floorY(x,z);if(y===null||y<-.075||y>.24)throw Error('West ground inherited gap '+[x,y,z]);
   protectedGround.push(y);
  }
- const gate=gateCheeks(d),walk=floorEdges(d,floorY);
+ const gate=gateCheeks(d,!gallery),walk=floorEdges(d,floorY);
  const root=new T.Group();root.name='West Gate and four Zip House warehouse faces';
  const triangles=d.attach(root);root.add(...d.signs);scene.add(root);
  stamped.forEach(o=>o.visible=false);
- return {gate,walk,faces,triangles,retained,countReplaced:stamped.length,sourceGroundChecks:protectedGround.length,nativeTraversalTested:false};
+ const newGallery=gallery?rebuildWestGateGallery({scene,base}):null;
+ if(newGallery)gate.minimumNewOverheadHeight=newGallery.minimumSpanY;
+ return {gate,walk,faces,triangles,retained,...(newGallery?{gallery:newGallery}:{}),countReplaced:stamped.length,sourceGroundChecks:protectedGround.length,nativeTraversalTested:false};
 }

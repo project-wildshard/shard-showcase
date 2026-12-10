@@ -1013,3 +1013,9 @@ Matched browser evidence: lease-side-walls-proof.json.
 Add &lease-work-courts after the preceding joined review checkpoints. Lay fitted service-court stones by the old mercers’ and weigh-house side doors, with darker recessed drainage bands. Use the original floor profile and keep the entrances and roof lines in place.
 
 Matched browser evidence: lease-work-courts-proof.json.
+
+### W106 West Gate open pegged timber gallery
+
+Add &west-gate-gallery after the preceding joined review checkpoints. Replace the West Gate slab render with an open pegged oak truss and dressed slate roof. The original pier, opening and source clear headroom stay unchanged.
+
+Matched browser evidence: west-gate-gallery-proof.json.

@@ -208,7 +208,7 @@ const watercourt=(blockLook==='range-watercourt'||joinedWalk)?rebuildRangeWaterc
 const rebuiltStable=stableYard?renovateStableYard({scene,base,lots:townLots,floorY,replaceRearSetts:courtLinkMode,fittedEastRoofs:eastRoofJoins,coachLoft:joinedWalk&&opt.has('stable-coach-loft'),tradeBase:joinedWalk&&opt.has('stable-trade-base')}):null;
 const mainStreet=mainRenovation?renovateMainStreet({scene,base,lots:townLots,floorY,leaseSides:opt.has('lease-side-walls')}):null;
 const civicGatehouses=civicEast?renovateCivicGatehouses({scene,base,lots:townLots,floorY,crownFinish:opt.has('civic-crowns')}):null;
-const westArrivalProof=westArrival?renovateWestArrival({scene,base,floorY}):null;
+const westArrivalProof=westArrival?renovateWestArrival({scene,base,floorY,gallery:opt.has('west-gate-gallery')}):null;
 const northwestProof=northwestLanes?rebuildNorthwestLanes({scene,lots:townLots,base,floorY}):null;
 const civicSquare=joinedWalk&&opt.has('civic-square')?fitCivicSquare({scene,base,floorY}):null;
 const marketRoofs=joinedWalk&&opt.has('market-roofs')?rebuildMarketRoofs({scene,base,lots:townLots,floorY}):null;
