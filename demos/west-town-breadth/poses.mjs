@@ -1,4 +1,5 @@
 export const poses={
+ 'park35-southwest-approach':{eye:[-94.31,1.772,48.2],aim:[-86.22,4.05,45.33],f:68},
  'park32-square-corner':{eye:[-94.25,1.772,48.78],aim:[-102.4,3.51,53.6],f:70},
  'park29-north-court':{eye:[-111.15,1.772,33.36],aim:[-119.48,3.54,36.62],f:71},
  'stable26-north-west-return':{eye:[-35.05,1.772,-35.14],aim:[-28.12,3.78,-30.68],f:71},

@@ -1329,3 +1329,9 @@ Matched evidence and geometry/material audit: park-loggia-apron-proof.json.
 Add &armory-court-links to the preceding joined review checkpoints. Continue the Armory approach through three visible strips of bare ground: the west heel, the turning yard and the light cart mouth. Original support and ground collision retained; all paving sits low above measured ground.
 
 Matched evidence and geometry/material audit: armory-court-links-proof.json.
+
+### W159 Build the south Dye-house circulation lantern
+
+Add &dye-court-stair to the preceding joined review checkpoints. Replace the blank south-facing upper wall with three stepped masses and a taller glazed stair hall. The old closed ground-floor door, west loggia, roof, native ground and collision are kept.
+
+Matched evidence and geometry/material audit: dye-court-stair-proof.json.

@@ -1,0 +1,73 @@
+{
+  "scope": "Replace the blank south-facing upper wall with three stepped masses and a taller glazed stair hall. The old closed ground-floor door, west loggia, roof, native ground and collision are kept.",
+  "unchangedTownFloorSamples": 1929,
+  "evidence": "matched player-height Chromium and independently repeated original portrait renderer; staged review only",
+  "captures": {
+    "desktop": {
+      "measurements": {
+        "lot": 35,
+        "face": "south",
+        "steppedFaces": 3,
+        "lanternPanes": 20,
+        "louvres": 32,
+        "originalLowerDoor": true,
+        "roofKept": true,
+        "maxProjection": 0.36
+      },
+      "views": [
+        {
+          "view": "park35-southwest-approach",
+          "seat": {
+            "name": "park35-southwest-approach",
+            "eye": [
+              -94.31,
+              1.772,
+              48.2
+            ],
+            "target": [
+              -86.22,
+              4.05,
+              45.33
+            ],
+            "ground": 0.07000000029802322
+          },
+          "beforeSha256": "c02f7b7ea27ad4465205ef16175814b31e0d2e8813a98cd20f3b65f16bcc6e7e",
+          "afterSha256": "6a2e50b076bae697d11c7aac679c915853c2695c0a6004279280dd815e3ab1a1"
+        }
+      ]
+    },
+    "portrait": {
+      "measurements": {
+        "lot": 35,
+        "face": "south",
+        "steppedFaces": 3,
+        "lanternPanes": 20,
+        "louvres": 32,
+        "originalLowerDoor": true,
+        "roofKept": true,
+        "maxProjection": 0.36
+      },
+      "views": [
+        {
+          "view": "park35-southwest-approach",
+          "seat": {
+            "name": "park35-southwest-approach",
+            "eye": [
+              -94.31,
+              1.772,
+              48.2
+            ],
+            "target": [
+              -86.22,
+              4.05,
+              45.33
+            ],
+            "ground": 0.07000000029802322
+          },
+          "beforeSha256": "77783e598e2fc96bc0aaffbd721246338c824f1cc999db433fc7ee9fb00437a2",
+          "afterSha256": "5156b62c7aa4d789faab800022b2cb7738c069fc784b4eb0635abc5540de42bb"
+        }
+      ]
+    }
+  }
+}
