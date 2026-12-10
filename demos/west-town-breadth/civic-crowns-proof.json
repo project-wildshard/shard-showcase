@@ -1,0 +1,394 @@
+{
+  "engine": "Installed Chromium, software-rendered WebGL. Matched desktop 1280\u00d7740 and portrait 390\u00d7760; no native device or frame-rate claim.",
+  "review": "civic-crowns",
+  "comparisons": [
+    {
+      "layout": "desktop",
+      "retainedRouteFloorSamples": 1929,
+      "missing": 0,
+      "changed": {
+        "built": [
+          {
+            "id": 8,
+            "masked": 5,
+            "faces": [
+              {
+                "face": "north",
+                "primary": false,
+                "openingCount": 3,
+                "blocks": 256
+              },
+              {
+                "face": "south",
+                "primary": true,
+                "openingCount": 7,
+                "blocks": 167
+              },
+              {
+                "face": "east",
+                "primary": false,
+                "openingCount": 4,
+                "blocks": 422
+              },
+              {
+                "face": "west",
+                "primary": true,
+                "openingCount": 6,
+                "blocks": 381
+              }
+            ],
+            "crownFinish": {
+              "flagstones": 188,
+              "parapetBlocks": 170,
+              "beveledCaps": 18,
+              "roofCenterRetained": true
+            }
+          },
+          {
+            "id": 9,
+            "masked": 5,
+            "faces": [
+              {
+                "face": "north",
+                "primary": true,
+                "openingCount": 7,
+                "blocks": 174
+              },
+              {
+                "face": "south",
+                "primary": false,
+                "openingCount": 3,
+                "blocks": 258
+              },
+              {
+                "face": "east",
+                "primary": false,
+                "openingCount": 4,
+                "blocks": 427
+              },
+              {
+                "face": "west",
+                "primary": true,
+                "openingCount": 5,
+                "blocks": 385
+              }
+            ],
+            "crownFinish": {
+              "flagstones": 183,
+              "parapetBlocks": 170,
+              "beveledCaps": 18,
+              "roofCenterRetained": true
+            }
+          }
+        ],
+        "paving": {
+          "bounds": [
+            [
+              -18.2,
+              -8.6,
+              -8.13,
+              -7.19
+            ],
+            [
+              -18.2,
+              -8.6,
+              7.19,
+              8.13
+            ]
+          ],
+          "samples": [
+            [
+              -17.985546562287283,
+              0.0989999994635582,
+              -7.9733333333333345
+            ],
+            [
+              -17.77338262960984,
+              0.09000000357627869,
+              -7.66
+            ],
+            [
+              -17.99475832304277,
+              0.0989999994635582,
+              -7.346666666666668
+            ],
+            [
+              -8.927373447681557,
+              0.012000000104308128,
+              -7.346666666666668
+            ],
+            [
+              -17.964629755391506,
+              0.09000000357627858,
+              7.346666666666668
+            ],
+            [
+              -17.80093217941176,
+              0.09000000357627869,
+              7.66
+            ],
+            [
+              -18.003843899621714,
+              0.0989999994635582,
+              7.9733333333333345
+            ]
+          ],
+          "laid": 34,
+          "maxRaise": 0.026
+        },
+        "triangles": {
+          "limestone": 96430,
+          "glass": 3256,
+          "iron": 912,
+          "oak": 416,
+          "road": 544
+        },
+        "supportCount": 360,
+        "protectedLane": [
+          -18,
+          0,
+          -6.6,
+          6.6
+        ],
+        "gatePortalChanged": false,
+        "retainedDecks": [
+          "LOT_08_gatehouse_3",
+          "LOT_09_gatehouse_3"
+        ],
+        "monumentChanged": false,
+        "collisionTested": false
+      },
+      "frames": [
+        {
+          "view": "gatehouse-n-roof-edge",
+          "beforeSha256": "ad2e2bb52d4b7c736c69f3f16d58e759570699c65be7a9cd00f58255aae4e6d5",
+          "afterSha256": "c7f42240eb5617b9dbccc6fe99748cc8a74238c858f3eb9d52fd9f74779a4cca",
+          "beforeDraws": 423,
+          "afterDraws": 423
+        },
+        {
+          "view": "gatehouse-s-roof-edge",
+          "beforeSha256": "b5a30061b8de86acee650ed6077c73928b12116cd51a81bf67f6e9f30282fb43",
+          "afterSha256": "15b57f16d92870e09964d32ba630e343cb076f0f356a6e44be092588705a00fe",
+          "beforeDraws": 797,
+          "afterDraws": 797
+        },
+        {
+          "view": "gatehouse-n-roof-plaza",
+          "beforeSha256": "2b72a81d10476733782ba61e7a8173183274f1d09b36ea85b904c9feeff8d6a4",
+          "afterSha256": "264dbba3a6d2fbeb5a7ba8f047e4c4f48902719a50a2a5a7675bfb04062d9bed",
+          "beforeDraws": 699,
+          "afterDraws": 699
+        },
+        {
+          "view": "gatehouse-s-roof-plaza",
+          "beforeSha256": "25fa7289acd5914bfaa50fa4590c0e236c28441ac265d0946d6ad9118f497e69",
+          "afterSha256": "c76b70a4cd32883de2c2a367de3ffeafcc8fa347b1b74fddd187131301b3eeef",
+          "beforeDraws": 2202,
+          "afterDraws": 2202
+        },
+        {
+          "view": "east-threshold-arch",
+          "beforeSha256": "5589d5b65c768e747dc637f249ef617de4ab1ded7f26f5b6a696a033df50052a",
+          "afterSha256": "afe9dc782a5bb3b94c5910884052668264da7a1d3fc5320ec553a25c93847c60",
+          "beforeDraws": 230,
+          "afterDraws": 230
+        }
+      ]
+    },
+    {
+      "layout": "portrait",
+      "retainedRouteFloorSamples": 1929,
+      "missing": 0,
+      "changed": {
+        "built": [
+          {
+            "id": 8,
+            "masked": 5,
+            "faces": [
+              {
+                "face": "north",
+                "primary": false,
+                "openingCount": 3,
+                "blocks": 256
+              },
+              {
+                "face": "south",
+                "primary": true,
+                "openingCount": 7,
+                "blocks": 167
+              },
+              {
+                "face": "east",
+                "primary": false,
+                "openingCount": 4,
+                "blocks": 422
+              },
+              {
+                "face": "west",
+                "primary": true,
+                "openingCount": 6,
+                "blocks": 381
+              }
+            ],
+            "crownFinish": {
+              "flagstones": 188,
+              "parapetBlocks": 170,
+              "beveledCaps": 18,
+              "roofCenterRetained": true
+            }
+          },
+          {
+            "id": 9,
+            "masked": 5,
+            "faces": [
+              {
+                "face": "north",
+                "primary": true,
+                "openingCount": 7,
+                "blocks": 174
+              },
+              {
+                "face": "south",
+                "primary": false,
+                "openingCount": 3,
+                "blocks": 258
+              },
+              {
+                "face": "east",
+                "primary": false,
+                "openingCount": 4,
+                "blocks": 427
+              },
+              {
+                "face": "west",
+                "primary": true,
+                "openingCount": 5,
+                "blocks": 385
+              }
+            ],
+            "crownFinish": {
+              "flagstones": 183,
+              "parapetBlocks": 170,
+              "beveledCaps": 18,
+              "roofCenterRetained": true
+            }
+          }
+        ],
+        "paving": {
+          "bounds": [
+            [
+              -18.2,
+              -8.6,
+              -8.13,
+              -7.19
+            ],
+            [
+              -18.2,
+              -8.6,
+              7.19,
+              8.13
+            ]
+          ],
+          "samples": [
+            [
+              -17.985546562287283,
+              0.0989999994635582,
+              -7.9733333333333345
+            ],
+            [
+              -17.77338262960984,
+              0.09000000357627869,
+              -7.66
+            ],
+            [
+              -17.99475832304277,
+              0.0989999994635582,
+              -7.346666666666668
+            ],
+            [
+              -8.927373447681557,
+              0.012000000104308128,
+              -7.346666666666668
+            ],
+            [
+              -17.964629755391506,
+              0.09000000357627858,
+              7.346666666666668
+            ],
+            [
+              -17.80093217941176,
+              0.09000000357627869,
+              7.66
+            ],
+            [
+              -18.003843899621714,
+              0.0989999994635582,
+              7.9733333333333345
+            ]
+          ],
+          "laid": 34,
+          "maxRaise": 0.026
+        },
+        "triangles": {
+          "limestone": 96430,
+          "glass": 3256,
+          "iron": 912,
+          "oak": 416,
+          "road": 544
+        },
+        "supportCount": 360,
+        "protectedLane": [
+          -18,
+          0,
+          -6.6,
+          6.6
+        ],
+        "gatePortalChanged": false,
+        "retainedDecks": [
+          "LOT_08_gatehouse_3",
+          "LOT_09_gatehouse_3"
+        ],
+        "monumentChanged": false,
+        "collisionTested": false
+      },
+      "frames": [
+        {
+          "view": "gatehouse-n-roof-edge",
+          "beforeSha256": "e9054c9c1f00ee04031086c9430ed54050ceaea87265e3d6e86ef6b3ff30524a",
+          "afterSha256": "61dcb64d21faa21da167431825ebef919bc316938a3648cb849ea24c53a44e33",
+          "beforeDraws": 218,
+          "afterDraws": 218
+        },
+        {
+          "view": "gatehouse-s-roof-edge",
+          "beforeSha256": "2aed394d9f81a95d29381c35b359e84ef24fdf9ec3c51894ac0b37f1530ef807",
+          "afterSha256": "be5c20e860823be2b2e9cb945901c94f7629077cbd90f4fbcfcb9fbd9bf60bdd",
+          "beforeDraws": 137,
+          "afterDraws": 137
+        },
+        {
+          "view": "gatehouse-n-roof-plaza",
+          "beforeSha256": "eb8fed7437be4cf4cdc36516ada3f91f2cdce1cf8b16e72afe9a26f04fc07c5e",
+          "afterSha256": "c20c70b77bee52a3df1b44c61be83fad8e61c38e67c5815b150393984577ede2",
+          "beforeDraws": 423,
+          "afterDraws": 423
+        },
+        {
+          "view": "gatehouse-s-roof-plaza",
+          "beforeSha256": "cb8478ca8fb13de05618e8c4be3c0356a9d070fa8efe9160fe4aea6703ccadb8",
+          "afterSha256": "d9e686784004d2330012c54e4c62b6fa0d5a929fbe99848a9d90101aca6568b4",
+          "beforeDraws": 1407,
+          "afterDraws": 1407
+        },
+        {
+          "view": "east-threshold-arch",
+          "beforeSha256": "64bf596c094502a61eccb48e8feeea4524e342961fccf3aea9eff95d949b1834",
+          "afterSha256": "64bf596c094502a61eccb48e8feeea4524e342961fccf3aea9eff95d949b1834",
+          "beforeDraws": 227,
+          "afterDraws": 227
+        }
+      ]
+    }
+  ]
+}

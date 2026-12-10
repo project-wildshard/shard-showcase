@@ -748,3 +748,15 @@ course fixtures and cartway. It is visual only, not an interaction.
 Chromium, 265 additional checks on original local floor support, and
 the protected town route. Existing course assets and navigation did
 not move. The images are staged review evidence, not native gameplay.
+
+### W70 East Gate parapets
+
+On the joined `&civic-east` review, add `&civic-crowns` to compare the
+two fitted gatehouse crowns. Rough-cut flagstones replace the uniform
+roof finish. Battered courses replace the rectangular parapet walls,
+with individually dressed caps. The work follows the original roofs
+and retains the original deck meshes, camera seats, elevations and
+gate passage. It does not certify native roof access.
+
+`civic-crowns-proof.json` records the matched roof-edge, roof-to-plaza
+and street views. Changes are procedural Three.js and visual only.

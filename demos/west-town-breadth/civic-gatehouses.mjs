@@ -102,6 +102,73 @@ function crown(d,{w,k,h,id,frame}){
   }
  }
 }
+// W70: a roof one can recognize from street and parapet eye height.
+function fittedCrown(d,{w,k,h,id,frame}){
+ const base=C(id===8?'#888573':'#978975'),cap=C(id===8?'#a59b83':'#b0a087');
+ const mortar=base.clone().multiplyScalar(.71);
+ const box=(m,w,y,k,x,Y,z,c)=>d.box(m,w,y,k,x,Y,z,c,frame);
+ const stone=(x,z,w,len,floor,top,key,tone)=>{
+  const cuts=[[-.46,-.39],[-.30,-.49],[.39,-.47],[.48,-.24],[.47,.36],[.25,.48],[-.37,.46],[-.49,.29]];
+  const v=[],ix=[];
+  for(const [i,[y,scale]] of [[floor,.96],[top-.037,1],[top,.91]].entries()){
+   for(const [j,[a,b]] of cuts.entries()){
+    const xx=x+(a+.043*(F(key+j*13)-.5))*w*scale;
+    const zz=z+(b+.064*(F(key+j*31)-.5))*len*scale;
+    v.push(xx,y+.009*(F(key+j*27)-.5),zz);
+    if(i){const q=(i-1)*8+j,r=(i-1)*8+(j+1)%8;ix.push(q,q+8,r,r,q+8,r+8);}
+   }
+  }
+  for(let i=1;i<7;i++)ix.push(16,17+i,16+i);
+  d.add('limestone',surf(v,ix),tone,frame,.024);
+ };
+ // Cap slab carries the exact old visible height, with paving fitted into it.
+ box('limestone',w+.17,.155,k+.17,0,h+.135,0,mortar);
+ let flags=0,faceBlocks=0,caps=0;
+ for(let r=0,z=-k*.5+.20;z<k*.5-.29;r++){
+  const seed=id*337+r*3379,dz=Math.min(.43+.13*F(seed+132),k*.5-.20-z);
+  if(dz<.13)break;
+  for(let j=0,x=-w*.5+.19;x<w*.5-.28;j++){
+   const sx=Math.min(.57+.19*F(seed+j*131)+(j===0&&r%2===1?-.22:0),w*.5-.17-x);
+   if(sx<.09)break;
+   const wear=.73+.27*F(seed+j*122);
+   stone(x+sx*.5,z+dz*.5,sx,dz,h+.302,h+.313+.007*F(seed+j*87),seed+j*27,base.clone().lerp(cap,wear*.56).multiplyScalar(.82+.23*F(seed+j*3)));
+   x+=sx;flags++;
+  }
+  z+=dz;
+ }
+ const wall=(across,side)=>{
+  const l=across?k:w-.65,e=(across?w:k)*.5-.145;
+  const point=(u,v)=>across?[side*(e+v),u]:[u,side*(e+v)];
+  // Battered courses stay on the old edge line and leave the original roof centre and seats clear.
+  for(let t=0;t<3;t++){
+   for(let j=0,u=-l*.5;u<l*.5-.055;j++){
+    const seed=id*179+t*113+j*17+side*37+(across?556:0);
+    const step=Math.min(.44+.26*F(seed)+(j===0&&t%2?.18:0),l*.5-u);
+    if(step<.07)break;
+    const [x,z]=point(u+step*.5,-.015);
+    const thick=.34-.027*t;
+    stone(x,z,across?thick:step,across?step:thick,h+.21+t*.19,h+.40+t*.19,seed,base.clone().lerp(cap,.21+.43*F(seed+35)).multiplyScalar(.85+.23*F(seed+8)));
+    u+=step;faceBlocks++;
+   }
+  }
+  const count=across?6:5;
+  for(let j=0;j<count;j++){
+   if(!across&&(j===0||j===count-1))continue;
+   const off=(j/(count-1)-.5)*(l-.56),seed=id*653+j*491+side*11+(across?31:0),[x,z]=point(off,-.015);
+   const depth=side===-1&&id===8?.53:.62, long=.64+.071*F(seed);
+   const tone=base.clone().lerp(cap,.29+.37*F(seed+41));
+   for(let p=0;p<3;p++){
+    const [xx,zz]=point(off+.026*(F(seed+p*17)-.5),-.025*p);
+    stone(xx,zz,across?.40-p*.021:long-p*.018,across?long-p*.018:.40-p*.021,
+     h+.771+p*depth/3,h+.784+(p+1)*depth/3,seed+p*73,tone.clone().multiplyScalar(.89+.19*F(seed+p*313)));
+   }
+   const top=h+.784+depth;
+   stone(x,z,across?.415:long+.046,across?long+.046:.415,top-.028,top+.04,seed+71,cap);caps++;
+  }
+ };
+ for(const side of [-1,1]){wall(true,side);wall(false,side);}
+ return {flagstones:flags,parapetBlocks:faceBlocks,beveledCaps:caps,roofCenterRetained:true};
+}
 function aprons(d,floorY){
  const bounds=[[-18.2,-8.6,-8.13,-7.19],[-18.2,-8.6,7.19,8.13]],samples=[];
  let n=0;
@@ -124,10 +191,14 @@ function aprons(d,floorY){
  }
  return {bounds,samples,laid:n,maxRaise:.026};
 }
-export function renovateCivicGatehouses({scene,base,lots,floorY}){
+export function renovateCivicGatehouses({scene,base,lots,floorY,crownFinish=false}){
  const ids=new Set([8,9]),d=drafter(),old=[],count=new Map(),built=[],retainedDecks=[];
  base.traverse(o=>{if(!o.isMesh)return;const id=tag(o,base);if(!ids.has(id))return;if(new RegExp('LOT[^0-9]*0?'+id+'_gatehouse_3$', 'i').test(o.name)){
-  retainedDecks.push(o.name);return;
+  retainedDecks.push(o.name);
+  if(crownFinish)o.material=new T.MeshStandardMaterial({
+   name:o.material.name,color:id===8?'#706b5b':'#776859',roughness:.96
+  });
+  return;
  }
  count.set(id,(count.get(id)??0)+1);old.push(o);});
  if(count.size!==2||retainedDecks.length!==2)throw Error('Need both original civic gatehouse lots');
@@ -140,8 +211,9 @@ export function renovateCivicGatehouses({scene,base,lots,floorY}){
    const frame=new T.Matrix4().makeRotationY(r).setPosition(x,0,z);
    faces.push(elevation(d,{w:width,h,id,face,frame}));
   }
-  crown(d,{w,k,h,id,frame:new T.Matrix4().makeTranslation(cx,0,cz)});
-  built.push({id,masked:count.get(id),faces});
+  const cfg={w,k,h,id,frame:new T.Matrix4().makeTranslation(cx,0,cz)};
+  const cap=crownFinish?fittedCrown(d,cfg):(crown(d,cfg),null);
+  built.push({id,masked:count.get(id),faces,crownFinish:cap});
  }
  let supportCount=0;
  for(let x=-23;x<.0;x+=.32)for(const z of [-4.65,-2.3,0,2.3,4.65]){

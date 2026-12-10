@@ -178,7 +178,7 @@ const moversYard=(blockLook==='movers-yard'||joinedWalk)?rebuildMoversYard({scen
 const watercourt=(blockLook==='range-watercourt'||joinedWalk)?rebuildRangeWatercourt({scene,base,lots:townLots,floorY}):null;
 const rebuiltStable=stableYard?renovateStableYard({scene,base,lots:townLots,floorY,replaceRearSetts:courtLinkMode}):null;
 const mainStreet=mainRenovation?renovateMainStreet({scene,base,lots:townLots,floorY}):null;
-const civicGatehouses=civicEast?renovateCivicGatehouses({scene,base,lots:townLots,floorY}):null;
+const civicGatehouses=civicEast?renovateCivicGatehouses({scene,base,lots:townLots,floorY,crownFinish:opt.has('civic-crowns')}):null;
 const westArrivalProof=westArrival?renovateWestArrival({scene,base,floorY}):null;
 const northwestProof=northwestLanes?rebuildNorthwestLanes({scene,lots:townLots,base,floorY}):null;
 const civicSquare=joinedWalk&&opt.has('civic-square')?fitCivicSquare({scene,base,floorY}):null;
