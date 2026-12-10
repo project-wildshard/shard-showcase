@@ -1,11 +1,12 @@
 import * as T from 'three';
+import {buildWeaversGallery} from './park-lane-massing.mjs';
 const C=s=>new T.Color(s);
 const noise=n=>{const a=Math.sin(n*42.013+.699)*39751.441;return a-Math.floor(a);};
 const shade=(c,n,v=.21)=>c.clone().multiplyScalar(1+v*(noise(n)-.58));
 
 // Keep the upper lodgings, but cut away the original slab below the
 // first sill. Larger shop openings face east, into the yard daylight.
-export function dyersSide({d,t,w,h,s,frontWall,prism}){
+export function dyersSide({d,t,w,h,s,frontWall,prism,surf,recessGallery=false}){
  const jointY=3.06,wood=C('#4e4638'),panel=C('#7b7961'),lime=C('#ad9a7c'),stone=C('#857961');
  const headers=[
   {u:-w*.235,span:2.37,sill:.64,top:2.65,use:'glazing'},
@@ -23,7 +24,9 @@ export function dyersSide({d,t,w,h,s,frontWall,prism}){
  d.add('plaster',new T.ExtrudeGeometry(outline,{bevelEnabled:false,depth:.39}).translate(0,0,-.435),lime,t,.023);
  // Same original upper windows, edge heights, eave, and roof. The lower
  // shop is jointed behind the large spliced binding timber at this break.
- frontWall(d,w,h,t,s,{doors:false,short:true,baseY:jointY,foundation:()=>{}});
+ const originalUpper=q=>frontWall(q,w,h,t,s,{doors:false,short:true,baseY:jointY,foundation:()=>{}});
+ const gallery=recessGallery?d.preserveShading(originalUpper,()=>buildWeaversGallery({d,t,w,h,s,jointY,frontWall,prism,surf})):null;
+ if(!gallery)originalUpper(d);
  for(let j=0;j<3;j++){
   const y=.014+j*.219;
   for(let x=-w/2+.015,k=0;x<w/2-.125;k++){
@@ -77,7 +80,7 @@ export function dyersSide({d,t,w,h,s,frontWall,prism}){
    }
   }
  }
- return {lot:28,face:'east',replacedWidth:w,cutWallHeight:jointY,bays:headers,glazingPanes:glazing,maxWallProjection:.282,keptUpperLodgings:true,addedEntrances:0};
+ return {lot:28,face:'east',replacedWidth:w,cutWallHeight:jointY,bays:headers,glazingPanes:glazing,maxWallProjection:.282,keptUpperLodgings:!gallery,...(gallery?{gallery}:{}),addedEntrances:0};
 }
 
 export function dyersApron({d,floorY,surf}){

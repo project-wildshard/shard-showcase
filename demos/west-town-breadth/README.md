@@ -1648,3 +1648,21 @@ Verify geometry from source with `node demos/west-town-breadth/ward-cross-roofs-
 The paired before/after keys are `south-ward-parkside-roofs` and
 `south-ward-meadow-roofs`; route supports and the independent portrait
 render comparisons are recorded in `ward-cross-roofs-proof.json`.
+
+## W208: Park Lane massing from street height
+
+Append `&park-lane-massing` after the prior joined-town flags. Lot 28's
+upper eastern frontage is now a 9.75 m recessed timber gallery with deep
+look-in faces rather than two repeating rows of shutters. The original
+shop bays still sit underneath it, joined to the existing footway with
+a low supported stone footing. Lot 30's northeast faces are clipped back
+onto a rising chamfer (24 cm at the foot, 1.50 m at the eave); an angled
+masonry plane, a fitted soffit, and a new pipe route close this corner
+below the existing hip. Both are render-only: no new playable interiors,
+no changes to source GLB, native door anchors, or collision.
+
+Geometry check: `node demos/west-town-breadth/park-lane-massing-test.mjs`.
+Use the existing `park28-north-east-review`, `park-28-east-court`, and
+`park30-north-east-review` views at the same camera heights with both
+flags states. The original ground and staged Chromium results are
+recorded in `park-lane-massing-proof.json`.

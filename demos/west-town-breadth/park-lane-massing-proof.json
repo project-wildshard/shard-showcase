@@ -1,0 +1,348 @@
+{
+  "scope": "Park Lane lots 28 and 30. Broad sunken east gallery and seated verge; clipped, flared northeast corner and closed soffit. Matched staged Chrome only.",
+  "independentGeometry": {
+    "clipVerticesOnPlane": 19,
+    "lot30": {
+      "lot": 30,
+      "removedCorner": true,
+      "trimAtFoot": 0.24,
+      "trimAtEave": 1.5,
+      "soffitClosure": true,
+      "originalDoorsUnchanged": true,
+      "triangles": {
+        "limestone": 84,
+        "plaster": 30,
+        "oak": 50,
+        "iron": 48
+      },
+      "min": [
+        -100.96940612792969,
+        0,
+        36.244998931884766
+      ],
+      "max": [
+        -99.19999694824219,
+        12.022369384765625,
+        37.96940612792969
+      ]
+    },
+    "lot28": {
+      "lot": 28,
+      "eastGalleryWidth": 9.7478,
+      "depth": 0.813,
+      "replacesWindowRows": [
+        4.12,
+        6.62
+      ],
+      "originalGroundBaysKept": true,
+      "closed": true,
+      "triangles": {
+        "plaster": 60,
+        "oak": 1176,
+        "limestone": 216,
+        "glazedLoft": 288,
+        "tile": 4
+      },
+      "min": [
+        -100.23899841308594,
+        3.059999942779541,
+        19.383499145507812
+      ],
+      "max": [
+        -99.10150146484375,
+        9.02400016784668,
+        31.616500854492188
+      ]
+    },
+    "note": "Synthetic node geometry bounds; original floor verified in browser."
+  },
+  "lot28Gallery": {
+    "lot": 28,
+    "eastGalleryWidth": 9.7478,
+    "depth": 0.813,
+    "replacesWindowRows": [
+      4.12,
+      6.62
+    ],
+    "originalGroundBaysKept": true,
+    "closed": true
+  },
+  "lot28Footing": {
+    "lot": 28,
+    "tiles": 80,
+    "toExistingPaving": true,
+    "maxRaise": 0.02295501102194976,
+    "checked": [
+      [
+        -99.399,
+        0.012000000104308128,
+        19.438139099901477
+      ],
+      [
+        -99.399,
+        0.012000000104308128,
+        22.666850164830972
+      ],
+      [
+        -99.399,
+        0.012000000104308128,
+        25.701745018330822
+      ],
+      [
+        -99.399,
+        0.01200000010430824,
+        28.99302342355976
+      ],
+      [
+        -98.84233333333333,
+        0.07000000029802322,
+        19.441861935000055
+      ],
+      [
+        -98.84233333333333,
+        0.07000000029802322,
+        22.59030617912518
+      ],
+      [
+        -98.84233333333333,
+        0.07000000029802322,
+        25.494402686013583
+      ],
+      [
+        -98.84233333333333,
+        0.07000000029802322,
+        28.332349474703676
+      ],
+      [
+        -98.84233333333333,
+        0.07000000029802322,
+        31.50865107224346
+      ],
+      [
+        -102.0225516479699,
+        0.01200000010430824,
+        18.686
+      ],
+      [
+        -102.0230291278525,
+        0.01200000010430824,
+        18.926000000000002
+      ],
+      [
+        -99.34055258270176,
+        0.012000000104308128,
+        18.926000000000002
+      ],
+      [
+        -102.03308748533877,
+        0.012000000104308128,
+        19.166
+      ],
+      [
+        -98.76528164989871,
+        0.07000000029802322,
+        19.166
+      ]
+    ],
+    "floorUnchanged": true
+  },
+  "lot30Chamfer": {
+    "lot": 30,
+    "removedCorner": true,
+    "trimAtFoot": 0.24,
+    "trimAtEave": 1.5,
+    "soffitClosure": true,
+    "originalFloorSamples": [
+      [
+        -100.17,
+        0.07199999690055847,
+        35.76
+      ],
+      [
+        -100.17,
+        0.012000000104308128,
+        36.01
+      ],
+      [
+        -100.17,
+        0.012000000104308017,
+        36.269999999999996
+      ],
+      [
+        -99.72,
+        0.07199999690055847,
+        35.76
+      ],
+      [
+        -99.72,
+        0.012000000104308128,
+        36.01
+      ],
+      [
+        -99.72,
+        0.012000000104308128,
+        36.269999999999996
+      ],
+      [
+        -99.34,
+        0.07199999690055847,
+        35.76
+      ],
+      [
+        -99.34,
+        0.012000000104308128,
+        36.01
+      ],
+      [
+        -99.34,
+        0.012000000104308017,
+        36.269999999999996
+      ]
+    ],
+    "originalDoorsUnchanged": true
+  },
+  "nativeAssetSHA256": "a44a46cd472c11b2a37b78fbdeda7a6908b6e754af8f4a458a150fb395c0f2f5",
+  "canonicalPortraitPixelsMatch": true,
+  "routeSupports": 1929,
+  "strictCoverage": {
+    "total": 422,
+    "belowFive": 226,
+    "ungraded": 196,
+    "cleared": 0
+  },
+  "visualReview": {
+    "park28-north-east-review": {
+      "lot": 28,
+      "finding": "The blank east upper storeys read as one inset working gallery rather than separate pasted-on windows. Footway density now continues beneath the two shop bays, but there is still a visible pale paving transition and the top is cropped.",
+      "ledger": false
+    },
+    "park-28-east-court": {
+      "lot": 28,
+      "finding": "The deep recess and structure continue across the frontage; this camera is too close for a full-face grade.",
+      "ledger": false
+    },
+    "park30-north-east-review": {
+      "lot": 30,
+      "finding": "The chamfer replaces the vertical ninety-degree outline and goes from footing to eave. The existing hip projects over the new corner; this camera crops the full eave, so no corner promotion.",
+      "ledger": false
+    },
+    "assessment": "Three matched local views show meaningful form work. No whole-view tier moves on incomplete photo coverage."
+  },
+  "cameraSupport": {
+    "town-stable": {
+      "name": "town-stable",
+      "eye": [
+        -36,
+        1.7500000007450582,
+        -57
+      ],
+      "target": [
+        -35.4,
+        2.79,
+        -39
+      ],
+      "ground": 0.05000000074505817,
+      "stage": "staged; original floor support"
+    },
+    "park28-north-east-review": {
+      "name": "park28-north-east-review",
+      "eye": [
+        -95.9,
+        1.712,
+        15
+      ],
+      "target": [
+        -104.4,
+        3.35,
+        21.7
+      ],
+      "ground": 0.07000000029802322
+    },
+    "park30-north-east-review": {
+      "name": "park30-north-east-review",
+      "eye": [
+        -95.8,
+        1.712,
+        32.9
+      ],
+      "target": [
+        -104.6,
+        4.4,
+        39.1
+      ],
+      "ground": 0.07000000029802322
+    },
+    "park-28-east-court": {
+      "name": "park-28-east-court",
+      "eye": [
+        -94.9,
+        1.77,
+        27.3
+      ],
+      "target": [
+        -99.38,
+        3.5,
+        26.3
+      ],
+      "ground": 0.07000000029802311
+    }
+  },
+  "frames": {
+    "park28-north-east-review": {
+      "desktop": {
+        "before": "579fcaa3b4c5107228577c6e5655644e140ea5e12e6828b970ed1b9fb567148d",
+        "after": "ff2cce2a3ee9168aafa9c34c626bcb6bb0b9805dcdd098d311798a899b2faa10",
+        "over3RgbPixels": 112383,
+        "meanDelta8bit": 8.8083
+      },
+      "portrait": {
+        "before": "4b08490e2f832b11a91f8ee2a624575fe4a2a4a410c71d6fc40e9edd2e6d4a02",
+        "after": "1aacdc81104550e4f05b49c8aeecece23002b2c5f9a87cb817a627898fa3cb03",
+        "over3RgbPixels": 26171,
+        "meanDelta8bit": 5.3079
+      }
+    },
+    "park30-north-east-review": {
+      "desktop": {
+        "before": "ad67dbffe4e68b4224f337d960ef514352268b28303eff2cca4bf92317c3bef4",
+        "after": "22eb1074bfd048fb854a47725c68c86acfd41477441266fc07af0511d0559724",
+        "over3RgbPixels": 82590,
+        "meanDelta8bit": 3.0911
+      },
+      "portrait": {
+        "before": "a67bd61cdf04d057f43939cd8a7771303ffcccb4bea86f156832532f62b43af4",
+        "after": "37a5f7ad78a1467ce17b2cfdb7ba863ac36877e843b080c0e273fa8fcef0e139",
+        "over3RgbPixels": 85805,
+        "meanDelta8bit": 10.2722
+      }
+    },
+    "park-28-east-court": {
+      "desktop": {
+        "before": "7b7b9e46a8c076d4d5f4594a9caba4523a06ca2809ed5b51fd4f95a2c7e4ffcf",
+        "after": "8c9f3f136e4da8ab4982248c8d2104ebd5d4c307fda62b6a1f37637de0a363c6",
+        "over3RgbPixels": 378111,
+        "meanDelta8bit": 33.1346
+      },
+      "portrait": {
+        "before": "376ddcf589bb5d205295de608e33ced3ec49fe9b0456bf183e8781d4992da02c",
+        "after": "833bf74fbec136cdeb83759aa928167c6a96802498559996e1609f2c62660054",
+        "over3RgbPixels": 133561,
+        "meanDelta8bit": 38.8688
+      }
+    },
+    "town-stable": {
+      "desktop": {
+        "before": "76dd74532f4661deebbd528a9278725b16a37e48f96c83d42ecc9742f2168f0a",
+        "after": "76dd74532f4661deebbd528a9278725b16a37e48f96c83d42ecc9742f2168f0a",
+        "over3RgbPixels": 0,
+        "meanDelta8bit": 0.0
+      },
+      "portrait": {
+        "before": "f02972f261b33a00092a6eaa31a0a7b9dabbb68aec9e5fe8b2b3e1b80c7b949c",
+        "after": "f02972f261b33a00092a6eaa31a0a7b9dabbb68aec9e5fe8b2b3e1b80c7b949c",
+        "over3RgbPixels": 0,
+        "meanDelta8bit": 0.0
+      }
+    }
+  }
+}

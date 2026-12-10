@@ -11,6 +11,7 @@ import {southExchangeGallery} from './south-exchange-gallery.mjs';
 import {civicTradeElevation} from './civic-trade-elevations.mjs';
 import {lowerServiceFaces} from './two-service-faces.mjs';
 import {parkLaneWall} from './park-lane-houses.mjs';
+import {cutRenderCorner,laneChamfer,buildMasonryReturn,fitGalleryFooting} from './park-lane-massing.mjs';
 import {tradeWall} from './ward-trade-walls.mjs';
 import {fitHips} from './fitted-hips.mjs';
 import {buildClothCourt,shopOpening} from './cloth-court.mjs';
@@ -98,14 +99,17 @@ function surf(ps,indices,uv){
  const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(ps,3));g.setIndex(indices);if(uv)g.setAttribute('uv',new T.Float32BufferAttribute(uv,2));g.computeVertexNormals();return g;
 }
 function drafter(){
- const bins={};let seq=0;
+ const bins={};let seq=0,clip=null;
+ const setCornerClip=f=>{clip=f;};
  const reserveShadingSeeds=n=>{if(!Number.isSafeInteger(n)||n<0)throw Error("Invalid tint sequence reservation");seq+=n;};
  const add=(mode,g,c,t=null,spread=.06,sampleSeed=null)=>{
   if(t)g.applyMatrix4(t);
+  const seed=sampleSeed??seq++*8.81;
+  if(clip){g=cutRenderCorner(g,clip);if(!g)return;}
   const h=g.index?g.toNonIndexed():g;if(h!==g)g.dispose();
   const p=h.getAttribute('position').count;
   if(!h.getAttribute('uv'))h.setAttribute('uv',new T.Float32BufferAttribute(new Float32Array(p*2),2));
-  const vals=new Float32Array(p*3),seed=sampleSeed??seq++*8.81;
+  const vals=new Float32Array(p*3);
   for(let j=0;j<p;j++){
    const f=1+spread*(2*R(seed+Math.floor(j/3)*.123)-1);vals[j*3]=c.r*f;vals[j*3+1]=c.g*f;vals[j*3+2]=c.b*f;
   }
@@ -131,7 +135,7 @@ function drafter(){
   reference({box:count,bar:count,add:(_mode,g,_color,_t,_spread,seed)=>{if(seed==null)count();g.dispose();},reserveShadingSeeds:n=>{calls+=n;}});
   try{return rebuild();}finally{seq=start+calls;}
  };
- return {add,box,bar,attach,reserveShadingSeeds,preserveShading};
+ return {add,box,bar,attach,reserveShadingSeeds,preserveShading,setCornerClip};
 }
 function archRing(d,center,foot,r,body,t,baseTone,seed){
  const rim=r+.21,nb=15,blocks=8;
@@ -382,17 +386,19 @@ function fittingGround(d,floorY,clothCourt){
 
 import {dyersSide,dyersApron} from './park-dyers-side.mjs';
 
-export function rebuildSouthWard({scene,base,lots,floorY,clothCourt=false,parkLaneHouses=false,twoServiceFaces=false,parkDrying=false,parkSoffit=false,parkCornerAttic=false,clothLoadingBay=false,seatedVatsLoft=false,parkDyersSide=false,loadingSaddles=false,parkNorthWorkrooms=false}){
+export function rebuildSouthWard({scene,base,lots,floorY,clothCourt=false,parkLaneHouses=false,twoServiceFaces=false,parkDrying=false,parkSoffit=false,parkCornerAttic=false,clothLoadingBay=false,seatedVatsLoft=false,parkDyersSide=false,loadingSaddles=false,parkNorthWorkrooms=false,parkLaneMassing=false}){
  const residents=new Map(),selected=[];
  base.traverse(o=>{if(!o.isMesh)return;const lot=tag(o,base);if(ids.has(lot)){selected.push(o);residents.set(lot,(residents.get(lot)??0)+1);}});
  if(residents.size!==4)throw Error('Exact original four lots not found');
- const q=drafter(),receipts=[],parkLaneWalls=[],parkServiceFaces=[],parkDryingFaces=[],clothLoading=[],sideWork=[],loadingReceipts=[],workrooms=[];
+ const q=drafter(),receipts=[],parkLaneWalls=[],parkServiceFaces=[],parkDryingFaces=[],clothLoading=[],sideWork=[],loadingReceipts=[],workrooms=[],massing=[];
  for(const s of block){
   const z=lots[s.id-1],w=z.x1-z.x0-.80,k=z.z1-z.z0-.80,cx=(z.x0+z.x1)/2,cz=(z.z0+z.z1)/2;
+  const chamfer=parkLaneMassing&&s.id===30?laneChamfer(z):null;
   for(const [side,yaw,x0,z0,width] of [
    ['north',Math.PI,cx,z.z0+.4,w],['south',0,cx,z.z1-.4,w],['east',Math.PI*.5,z.x1-.4,cz,k],['west',-Math.PI*.5,z.x0+.4,cz,k]
   ]){
    const T0=new T.Matrix4().makeRotationY(yaw).setPosition(x0,0,z0);
+   q.setCornerClip(chamfer&&['north','east'].includes(side)?chamfer.signed:null);
    if(parkLaneHouses&&s.id===30&&side==='east')parkLaneWalls.push(parkLaneWall({d:q,t:T0,l:z,s,side,w:width,prism,surf,cornerAttic:parkCornerAttic}));
    else if(parkNorthWorkrooms&&side==="north"&&(s.id===28||s.id===30)){
     const shop=s.id===30&&clothCourt?shopOpening(s.id):null;
@@ -413,17 +419,21 @@ export function rebuildSouthWard({scene,base,lots,floorY,clothCourt=false,parkLa
      frontWall(q,width,works?3.49:z.h,T0,works?{...s,sets:[]}:s,{doors:true,back:true,serviceFace,foundation:()=>parkServiceFaces.push({side,...serviceFace.fit()})});
      if(works)parkDryingFaces.push(parkDryingOriel({d:q,t:T0,w:width,h:z.h,prism,surf,cornerAttic:parkCornerAttic}));
    }
-   else if(parkDyersSide&&s.id===28&&side==='east')sideWork.push(dyersSide({d:q,t:T0,w:width,h:z.h,s,frontWall,prism}));
+   else if(parkDyersSide&&s.id===28&&side==='east')sideWork.push(dyersSide({d:q,t:T0,w:width,h:z.h,s,frontWall,prism,surf,recessGallery:parkLaneMassing}));
    else if(clothLoadingBay&&clothCourt&&s.id===27&&side==='south')clothLoading.push(seatClothLoadingBay({d:q,t:T0,w:width,h:z.h,s,shop:shopOpening(s.id),frontWall,prism,surf,floorY}));
    else frontWall(q,width,z.h,T0,s,{doors:side==='north'||side==='south',back:(s.front===1?side==='north':side==='south'),short:side==='east'||side==='west',shop:clothCourt&&side===(s.front===1?'south':'north')?shopOpening(s.id):null});
   }
+  q.setCornerClip(null);
+  if(chamfer)massing.push(q.preserveShading(()=>{},()=>buildMasonryReturn({d:q,l:z,surf,floorY})));
   const T0=new T.Matrix4().makeTranslation(cx,0,cz);
   const chimney=roof(q,{...s,tradeEaveBearing:parkSoffit&&s.id===29},z.h,w,k,T0);
   const curtain=s.front===1?z.z1-.4:z.z0+.4,dir=s.front,gutter=curtain+dir*.215;
   for(const hand of [-1,1]){
    const v=cx+hand*(w*.5-.19),rise=z.h-.15;
+   if(chamfer&&hand===1)q.setCornerClip(()=>-1); // reseated on the chamfer
    q.bar('iron',[v,.26,gutter-.08*dir],[v,rise-.14,gutter],.080,.083,C('#5d6056'));
    q.bar('iron',[v,rise-.14,gutter],[v,rise,gutter+dir*.11],.084,.09,C('#5d6056'));
+   q.setCornerClip(null);
   }
   receipts.push({id:s.id,chimney,lotEnvelope:[z.x0,z.x1,z.z0,z.z1],visibleOriginalMeshes:residents.get(s.id),streetFacingDoor:[cx,0,curtain],rearDoor:[cx,0,s.front===1?z.z0+.4:z.z1-.4]});
  }
@@ -443,10 +453,11 @@ export function rebuildSouthWard({scene,base,lots,floorY,clothCourt=false,parkLa
  }
  walk.centralSupports=centralSupports;
  const sideApron=parkDyersSide?dyersApron({d:q,floorY,surf}):null;
+ if(parkLaneMassing)massing.push(fitGalleryFooting({d:q,l:lots[27],surf,floorY:originalStreetY}));
  const group=new T.Group();group.name='Four re-authored houses and fitted street floor';const built=q.attach(group);
  for(const o of selected)o.visible=false;
  scene.add(group);
- return {...(workrooms.length?{workrooms}:{}),...(loadingReceipts.length?{loadingReceipts}:{}),...(sideApron?{sideWork,sideApron}:{}),...(vatsLoft?{vatsLoft}:{}),...(clothLoading.length?{clothLoading}:{}),...(parkDryingFaces.length?{parkDryingFaces}:{}),...(parkServiceFaces.length?{parkServiceFaces}:{}),...(parkLaneWalls.length?{parkLaneWalls}:{}),lots:receipts,street:walk,triangleCounts:built,newDraws:Object.keys(built).length,originalMeshesHidden:selected.map(o=>o.name),nativeGeometryChanged:false,collidersChanged:false};
+ return {...(massing.length?{massing}:{}),...(workrooms.length?{workrooms}:{}),...(loadingReceipts.length?{loadingReceipts}:{}),...(sideApron?{sideWork,sideApron}:{}),...(vatsLoft?{vatsLoft}:{}),...(clothLoading.length?{clothLoading}:{}),...(parkDryingFaces.length?{parkDryingFaces}:{}),...(parkServiceFaces.length?{parkServiceFaces}:{}),...(parkLaneWalls.length?{parkLaneWalls}:{}),lots:receipts,street:walk,triangleCounts:built,newDraws:Object.keys(built).length,originalMeshesHidden:selected.map(o=>o.name),nativeGeometryChanged:false,collidersChanged:false};
 }
 
 // Park Gate is a different architectural block: civic stone and deep loggias
