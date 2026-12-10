@@ -357,7 +357,7 @@ function fittingGround(d,floorY,clothCourt){
  return {bounds:[from,to,31.67,36.33],stones,gradeSamples:proof,authoredMaxRaise:.048,sourceBedGrid:[n,m]};
 }
 
-export function rebuildSouthWard({scene,base,lots,floorY,clothCourt=false,parkLaneHouses=false,twoServiceFaces=false,parkDrying=false,parkSoffit=false,parkCornerAttic=false,clothLoadingBay=false}){
+export function rebuildSouthWard({scene,base,lots,floorY,clothCourt=false,parkLaneHouses=false,twoServiceFaces=false,parkDrying=false,parkSoffit=false,parkCornerAttic=false,clothLoadingBay=false,seatedVatsLoft=false}){
  const residents=new Map(),selected=[];
  base.traverse(o=>{if(!o.isMesh)return;const lot=tag(o,base);if(ids.has(lot)){selected.push(o);residents.set(lot,(residents.get(lot)??0)+1);}});
  if(residents.size!==4)throw Error('Exact original four lots not found');
@@ -388,7 +388,7 @@ export function rebuildSouthWard({scene,base,lots,floorY,clothCourt=false,parkLa
   }
   receipts.push({id:s.id,chimney,lotEnvelope:[z.x0,z.x1,z.z0,z.z1],visibleOriginalMeshes:residents.get(s.id),streetFacingDoor:[cx,0,curtain],rearDoor:[cx,0,s.front===1?z.z0+.4:z.z1-.4]});
  }
- if(clothCourt) buildClothCourt(q,lots);
+ const vatsLoft=clothCourt?buildClothCourt(q,lots,{seatedVatsLoft}):null;
  const preFooting=[],footRay=new T.Raycaster(),footFrom=V(0,0,0),down=V(0,-1,0);
  base.traverse(o=>{if(o.isMesh&&!ids.has(tag(o,base)))preFooting.push(o);});
  const originalStreetY=(x,z)=>{
@@ -406,7 +406,7 @@ export function rebuildSouthWard({scene,base,lots,floorY,clothCourt=false,parkLa
  const group=new T.Group();group.name='Four re-authored houses and fitted street floor';const built=q.attach(group);
  for(const o of selected)o.visible=false;
  scene.add(group);
- return {...(clothLoading.length?{clothLoading}:{}),...(parkDryingFaces.length?{parkDryingFaces}:{}),...(parkServiceFaces.length?{parkServiceFaces}:{}),...(parkLaneWalls.length?{parkLaneWalls}:{}),lots:receipts,street:walk,triangleCounts:built,newDraws:Object.keys(built).length,originalMeshesHidden:selected.map(o=>o.name),nativeGeometryChanged:false,collidersChanged:false};
+ return {...(vatsLoft?{vatsLoft}:{}),...(clothLoading.length?{clothLoading}:{}),...(parkDryingFaces.length?{parkDryingFaces}:{}),...(parkServiceFaces.length?{parkServiceFaces}:{}),...(parkLaneWalls.length?{parkLaneWalls}:{}),lots:receipts,street:walk,triangleCounts:built,newDraws:Object.keys(built).length,originalMeshesHidden:selected.map(o=>o.name),nativeGeometryChanged:false,collidersChanged:false};
 }
 
 // Park Gate is a different architectural block: civic stone and deep loggias

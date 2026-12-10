@@ -1,3 +1,4 @@
+import {seatVatsWorkLoft} from "./vats-work-loft.mjs";
 // Four trades sharing one dye court. Local x follows the shopfront, positive z
 // faces the street. Ground-level fittings stay on either side of the door.
 import * as T from 'three';
@@ -213,7 +214,8 @@ function waterBell(d) {
   box('iron',.63,.065,.05,.19,10.77,-.4,brass);
 }
 
-export function buildClothCourt(d,lots) {
+export function buildClothCourt(d,lots,{seatedVatsLoft=false}={}) {
+  let vatsLoft=null;
   for(const trade of trades){
     const l=lots[trade.lot-1],cx=(l.x0+l.x1)/2;
     const z=trade.side===1?l.z1-.4:l.z0+.4;
@@ -223,7 +225,8 @@ export function buildClothCourt(d,lots) {
     const width=l.x1-l.x0-.8;
     apron(g,width,trade.offset);
     dryingRack(g,trade,width);
-    loomLoft(g,trade);
+    if(seatedVatsLoft&&trade.lot===29)vatsLoft=seatVatsWorkLoft({d,frame,trade});
+    else loomLoft(g,trade);
     dyeAwning(g,trade.width-.12,trade.dye);
     // Flared paving skirt beside the central entrance line, with an inset runnel.
     for(let k=0;k<8;k++){
@@ -236,4 +239,5 @@ export function buildClothCourt(d,lots) {
   }
   tenterLine(d,-113.95,31.55,1.85,4.92,5.31);
   waterBell(d);
+  return vatsLoft;
 }

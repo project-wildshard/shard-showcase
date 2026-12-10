@@ -1447,3 +1447,9 @@ Matched evidence and geometry/material audit: exchange-workfloor-verges-proof.js
 Add &joinery-work-apron to the preceding joined review checkpoints. Close the broad bare ground patch between the old paved runs with fitted flags and a drainage course seated on the original grade. Keep the original foundation and route untouched.
 
 Matched evidence and geometry/material audit: joinery-work-apron-proof.json.
+
+### W180 Seat the North Vat Shop loft in its roof and masonry
+
+Add &seated-vats-work-loft to the preceding joined review checkpoints. Replace the bulky forward gable with a shallow fitted slate hood, recessed upper glazing and four tapered stone bearings. Keep the original shop, street doorway, existing roof below the hood and original floor.
+
+Matched evidence and geometry/material audit: seated-vats-work-loft-proof.json.

@@ -1,0 +1,119 @@
+{
+  "scope": "Replace the bulky forward gable with a shallow fitted slate hood, recessed upper glazing and four tapered stone bearings. Keep the original shop, street doorway, existing roof below the hood and original floor.",
+  "unchangedTownFloorSamples": 1929,
+  "evidence": "matched player-height Chromium and independently repeated original portrait renderer; staged review only",
+  "captures": {
+    "desktop": {
+      "measurements": {
+        "lot": 29,
+        "face": "north",
+        "hoodIntegrated": true,
+        "closedCap": true,
+        "roofTiles": 117,
+        "glazedPanes": 20,
+        "sideLights": 2,
+        "bowedEaveSegments": 26,
+        "recessDepth": 0.29,
+        "bearingStones": 4,
+        "originalDoorAndShop": true,
+        "nativeRouteKept": true
+      },
+      "views": [
+        {
+          "view": "west-lane-house29",
+          "seat": {
+            "name": "west-lane-house29",
+            "eye": [
+              -104.5,
+              1.772,
+              32.3
+            ],
+            "target": [
+              -120.5,
+              2.52,
+              36.455
+            ],
+            "ground": 0.07199999690055847
+          },
+          "beforeSha256": "86d2e52f1cc5330da49b14c7998d06a3f0e6d3d9f5fc58811063134fe434a920",
+          "afterSha256": "4ba81e6e6c3ba3a164859166c2240f61d1703aad4152517b05ec407faf43a55e"
+        },
+        {
+          "view": "park29-north-court",
+          "seat": {
+            "name": "park29-north-court",
+            "eye": [
+              -111.15,
+              1.772,
+              33.36
+            ],
+            "target": [
+              -119.48,
+              3.54,
+              36.62
+            ],
+            "ground": 0.07199999690055847
+          },
+          "beforeSha256": "fc215583b7e1672091032602834718510c0d63e5b000409d33086517deaf5260",
+          "afterSha256": "efc8e18ee6fa9be0c1a9d85221dfab9db33c7c5c19cd61d0a56e71c883f829ee"
+        }
+      ]
+    },
+    "portrait": {
+      "measurements": {
+        "lot": 29,
+        "face": "north",
+        "hoodIntegrated": true,
+        "closedCap": true,
+        "roofTiles": 117,
+        "glazedPanes": 20,
+        "sideLights": 2,
+        "bowedEaveSegments": 26,
+        "recessDepth": 0.29,
+        "bearingStones": 4,
+        "originalDoorAndShop": true,
+        "nativeRouteKept": true
+      },
+      "views": [
+        {
+          "view": "west-lane-house29",
+          "seat": {
+            "name": "west-lane-house29",
+            "eye": [
+              -104.5,
+              1.772,
+              32.3
+            ],
+            "target": [
+              -120.5,
+              2.52,
+              36.455
+            ],
+            "ground": 0.07199999690055847
+          },
+          "beforeSha256": "976f7ec06a131d9f2b890eff31e0fc4fe77997317c101d349e7b50dc7fb62f27",
+          "afterSha256": "d53f758d5bddec2884933a91043cb70e49b13486f37a9208171c22a8e67bd391"
+        },
+        {
+          "view": "park29-north-court",
+          "seat": {
+            "name": "park29-north-court",
+            "eye": [
+              -111.15,
+              1.772,
+              33.36
+            ],
+            "target": [
+              -119.48,
+              3.54,
+              36.62
+            ],
+            "ground": 0.07199999690055847
+          },
+          "beforeSha256": "720ba57a77fd0639871187480679cbcb032523d3e69ead22137599002988a414",
+          "afterSha256": "1688caf2f78bd57d767f5c8ae68ba317f16c321b5bd88c9f8abafbda9ca21d3d"
+        }
+      ]
+    }
+  }
+}
