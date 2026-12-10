@@ -953,3 +953,9 @@ Proof and matched photo hashes: park-trade-base-proof.json.
 Add &range-trade-base in checkpoint order to the joined town review. Build inset work bays in the two blank Pump House returns while keeping the east watercourt, entrances and roof.
 
 Proof and matched photo hashes: range-trade-base-proof.json.
+
+### W96 Pump, Lace and Dye yards
+
+Add &ward-courts in checkpoint order to the joined town review. Replace the tan ground in three original workyards with worn aggregate, freestone footprints and fitted aprons. Every piece stays on original floor.
+
+Proof and matched photo hashes: ward-courts-proof.json.
