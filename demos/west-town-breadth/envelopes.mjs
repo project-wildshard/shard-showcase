@@ -8,10 +8,19 @@ const hash=`
   return mix(mix(wEnvelopeHash(i),wEnvelopeHash(i+vec2(1,0)),u.x),mix(wEnvelopeHash(i+vec2(0,1)),wEnvelopeHash(i+1.),u.x),u.y);}
 `;
 const colors={horizon:new T.Color('#b5c9d2'),upper:new T.Color('#4273a5'),cloud:new T.Color('#f3eee4')};
-function installSky(scene){
+function installSky(scene,infiniteSky){
  const sky=new T.Mesh(new T.SphereGeometry(280,36,16),new T.ShaderMaterial({
   side:T.BackSide,depthWrite:false,uniforms:{warm:{value:colors.horizon},cool:{value:colors.upper},white:{value:colors.cloud}},
-  vertexShader:`varying vec3 vSkyTown;void main(){vSkyTown=position;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`,
+  vertexShader:infiniteSky?`
+   varying vec3 vSkyTown;
+   void main(){
+    // Sky position is a world direction, not a physical world point.
+    // Use only the rotation of the camera, then put it at far depth.
+    // A camera at the edge of the source city cannot leave this sky.
+    vSkyTown=position;
+    vec4 clip=projectionMatrix*vec4(mat3(viewMatrix)*position,1.);
+    gl_Position=clip.xyww;
+   }`:`varying vec3 vSkyTown;void main(){vSkyTown=position;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`,
   fragmentShader:`uniform vec3 warm,cool,white;varying vec3 vSkyTown;
   ${hash}
   void main(){
@@ -27,7 +36,7 @@ function installSky(scene){
   }`
  }));
  sky.frustumCulled=false;sky.renderOrder=-100;
- sky.position.set(-69,0,0);sky.name='West Town high haze and broken cloud';
+ if(!infiniteSky)sky.position.set(-69,0,0);sky.name='West Town high haze and broken cloud';
  scene.add(sky);
 }
 function surface(original,mode,lotKey){
@@ -83,7 +92,7 @@ function surface(original,mode,lotKey){
  };
  return mat;
 }
-export function finishTownEnvelopes({scene,base,sun,renderer}){
+export function finishTownEnvelopes({scene,base,sun,renderer,infiniteSky=false}){
  const caches=new Map(),lots=new Set(),deckNodes=[],done={wall:0,tile:0,deck:0};
  base.traverse(o=>{
   if(!o.isMesh||!o.material||Array.isArray(o.material))return;
@@ -100,10 +109,10 @@ export function finishTownEnvelopes({scene,base,sun,renderer}){
   if(lot)lots.add(lot);if(zip)deckNodes.push(o.name);
  });
  if(lots.size<40||!deckNodes.length)throw Error('Original West Town envelope scope not found');
- installSky(scene);
+ installSky(scene,infiniteSky);
  scene.fog.color.set('#c2c4af');
  sun.color.set('#ffe4bf');sun.intensity=2.58;
  for(const o of scene.children)if(o.isHemisphereLight){o.color.set('#c2d4e6');o.groundColor.set('#a59575');o.intensity=.96;}
  renderer.toneMappingExposure=1.03;
- return {visualOnly:true,lotIds:[...lots].sort((a,b)=>a-b),roofAndWallPrimitiveCounts:done,protectedZipDeckNodes:deckNodes,materialVariants:caches.size,originalMeshTransforms:true,cloudPass:true};
+ return {visualOnly:true,lotIds:[...lots].sort((a,b)=>a-b),roofAndWallPrimitiveCounts:done,protectedZipDeckNodes:deckNodes,materialVariants:caches.size,originalMeshTransforms:true,cloudPass:true,...(infiniteSky?{skyDepth:'far plane, rotation only',viewpointClipping:false}:{})};
 }

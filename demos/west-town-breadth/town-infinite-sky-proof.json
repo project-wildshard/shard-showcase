@@ -1,0 +1,269 @@
+{
+  "scope": "Keep the procedural sky rotation-locked behind the far plane instead of placing a finite translated sphere in camera space. Fix the hard dome edge visible from outer approaches. Keep the atmosphere palette, fog, world geometry, original floor and collision.",
+  "originalFloorPoints": 1929,
+  "review": "matched player-height Chromium layouts; not native gameplay",
+  "captures": {
+    "desktop": {
+      "shots": [
+        {
+          "key": "range-shade-west",
+          "seat": {
+            "name": "range-shade-west",
+            "eye": [
+              -68.5,
+              1.72,
+              118.6
+            ],
+            "target": [
+              -65,
+              2.34,
+              112.2
+            ],
+            "ground": 0.019999999552965053
+          },
+          "previousSha256": "9e60de63974ba535b9194ef948c661da4b5a1a928fdaec3ebc784fd3958721f6",
+          "currentSha256": "224f659894bf48141674d308e20b0b336734cefd7ceacac6332c137ba44a5e28"
+        },
+        {
+          "key": "park-out",
+          "seat": {
+            "name": "park-out",
+            "eye": [
+              -95.2,
+              1.7,
+              54.2
+            ],
+            "target": [
+              -94,
+              2.35,
+              75
+            ],
+            "ground": 0.07000000029802322
+          },
+          "previousSha256": "1a1c8f22406684337d2a19f4a7cb50dae6a6af96d9109ceae1cd6602fe49f06a",
+          "currentSha256": "6a7c246aedbfe1077cd0ce047d604279ae3357d52e54b3964da75308b1b8b628"
+        },
+        {
+          "key": "east-near-return",
+          "seat": {
+            "name": "east-near-return",
+            "eye": [
+              8.78,
+              1.690108425317609,
+              0.41
+            ],
+            "target": [
+              -10,
+              2.35,
+              0.05
+            ],
+            "ground": -0.009891574682390991,
+            "stage": "staged East art only"
+          },
+          "previousSha256": "bd9ad889f429e68055da12814b2bd59a86042c8432b381dbbf17a2e4d1d1e949",
+          "currentSha256": "4d24be273e8f63b2db6f1ae0f5172d40413e1599a553e24a1284f00d0b1b03d4"
+        }
+      ],
+      "measurements": {
+        "visualOnly": true,
+        "lotIds": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          28,
+          29,
+          30,
+          31,
+          32,
+          33,
+          34,
+          35,
+          36,
+          37,
+          38,
+          39,
+          40,
+          41,
+          42,
+          43,
+          44
+        ],
+        "roofAndWallPrimitiveCounts": {
+          "wall": 54,
+          "tile": 70,
+          "deck": 10
+        },
+        "protectedZipDeckNodes": [
+          "Zip_House_\u2022_flat_cyan_shell,_jointed_course,_lower_drip_rail",
+          "Zip_House_\u2022_flat_cyan_shell,_jointed_course,_lower_drip_rail_1",
+          "Zip_House_\u2022_flat_cyan_shell,_jointed_course,_lower_drip_rail_2",
+          "Zip_House_\u2022_flat_cyan_shell,_jointed_course,_lower_drip_rail_3",
+          "Zip_House_\u2022_flat_cyan_shell,_jointed_course,_lower_drip_rail_4",
+          "Zip_House_\u2022_flat_cyan_shell,_jointed_course,_lower_drip_rail_5",
+          "Zip_House_\u2022_flat_cyan_shell,_jointed_course,_lower_drip_rail_6",
+          "Zip_House_\u2022_flat_cyan_shell,_jointed_course,_lower_drip_rail_7",
+          "Zip_House_\u2022_flat_cyan_shell,_jointed_course,_lower_drip_rail_8",
+          "ZIP_|_Zip_House_rooftop_plane"
+        ],
+        "materialVariants": 53,
+        "originalMeshTransforms": true,
+        "cloudPass": true,
+        "skyDepth": "far plane, rotation only",
+        "viewpointClipping": false
+      }
+    },
+    "portrait": {
+      "shots": [
+        {
+          "key": "range-shade-west",
+          "seat": {
+            "name": "range-shade-west",
+            "eye": [
+              -68.5,
+              1.72,
+              118.6
+            ],
+            "target": [
+              -65,
+              2.34,
+              112.2
+            ],
+            "ground": 0.019999999552965053
+          },
+          "previousSha256": "04fcaf44392ef77ee68c216785df7a5cfa928dad2c46af51aff993cc0946994e",
+          "currentSha256": "0c49f8b47e789e9d12af42e20535d67f6bc1f5e965fa5d59b17aa8507d736c01"
+        },
+        {
+          "key": "park-out",
+          "seat": {
+            "name": "park-out",
+            "eye": [
+              -95.2,
+              1.7,
+              54.2
+            ],
+            "target": [
+              -94,
+              2.35,
+              75
+            ],
+            "ground": 0.07000000029802322
+          },
+          "previousSha256": "70f91fae0db622207d5c02c26ff117122c870cfa71dc3e1d80b31b8087613dc7",
+          "currentSha256": "6c47944854895281777e0eeeca13374588d50a4723df706d84075029478515a5"
+        },
+        {
+          "key": "east-near-return",
+          "seat": {
+            "name": "east-near-return",
+            "eye": [
+              8.78,
+              1.690108425317609,
+              0.41
+            ],
+            "target": [
+              -10,
+              2.35,
+              0.05
+            ],
+            "ground": -0.009891574682390991,
+            "stage": "staged East art only"
+          },
+          "previousSha256": "27fb8363b6439ed19e3917d4b3ee3c1bee5d0b85823b22979af147387fd801b1",
+          "currentSha256": "161ca70c616005bfe13092043990aea08e681fbee683e3468a9068852d8c7146"
+        }
+      ],
+      "measurements": {
+        "visualOnly": true,
+        "lotIds": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          28,
+          29,
+          30,
+          31,
+          32,
+          33,
+          34,
+          35,
+          36,
+          37,
+          38,
+          39,
+          40,
+          41,
+          42,
+          43,
+          44
+        ],
+        "roofAndWallPrimitiveCounts": {
+          "wall": 54,
+          "tile": 70,
+          "deck": 10
+        },
+        "protectedZipDeckNodes": [
+          "Zip_House_\u2022_flat_cyan_shell,_jointed_course,_lower_drip_rail",
+          "Zip_House_\u2022_flat_cyan_shell,_jointed_course,_lower_drip_rail_1",
+          "Zip_House_\u2022_flat_cyan_shell,_jointed_course,_lower_drip_rail_2",
+          "Zip_House_\u2022_flat_cyan_shell,_jointed_course,_lower_drip_rail_3",
+          "Zip_House_\u2022_flat_cyan_shell,_jointed_course,_lower_drip_rail_4",
+          "Zip_House_\u2022_flat_cyan_shell,_jointed_course,_lower_drip_rail_5",
+          "Zip_House_\u2022_flat_cyan_shell,_jointed_course,_lower_drip_rail_6",
+          "Zip_House_\u2022_flat_cyan_shell,_jointed_course,_lower_drip_rail_7",
+          "Zip_House_\u2022_flat_cyan_shell,_jointed_course,_lower_drip_rail_8",
+          "ZIP_|_Zip_House_rooftop_plane"
+        ],
+        "materialVariants": 53,
+        "originalMeshTransforms": true,
+        "cloudPass": true,
+        "skyDepth": "far plane, rotation only",
+        "viewpointClipping": false
+      }
+    }
+  }
+}

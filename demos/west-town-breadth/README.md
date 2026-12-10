@@ -1161,3 +1161,9 @@ Matched browser evidence: range-garden-floor-proof.json.
 Add &stable-hay-loft after the preceding joined review checkpoints. Replace the flat north upper storey of Stable weighing house lot 26 with an oak hay-loft frame, two deep louvred vents and a central loading hatch. Keep the original 3.55 m cart entry and recessed shutters, roof, source floor and collision.
 
 Matched browser evidence: stable-hay-loft-proof.json.
+
+### W131 Continuous sky from every town camera
+
+Add &town-infinite-sky after the preceding joined review checkpoints. Keep the procedural sky rotation-locked behind the far plane instead of placing a finite translated sphere in camera space. Fix the hard dome edge visible from outer approaches. Keep the atmosphere palette, fog, world geometry, original floor and collision.
+
+Matched browser evidence: town-infinite-sky-proof.json.

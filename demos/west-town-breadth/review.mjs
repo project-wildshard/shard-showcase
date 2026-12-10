@@ -189,7 +189,7 @@ if(['west-frontages','west-civic','west-envelopes','west-landscape','west-gate-l
  frontageProof=blockStudy&&blockLook!=='current'&&!joinedWalk?null:dressFrontages({scene,base,lots:townLots,excludeLots:joinedWalk?replacedInWalk:new Set()});
 }
 const plazaProof=['west-civic','west-envelopes','west-landscape','west-gate-links'].includes(batch)?furnishCivicCourt({scene}):null;
-const envelopeProof=['west-envelopes','west-landscape','west-gate-links'].includes(batch)?finishTownEnvelopes({scene,base,sun,renderer}):null;
+const envelopeProof=['west-envelopes','west-landscape','west-gate-links'].includes(batch)?finishTownEnvelopes({scene,base,sun,renderer,infiniteSky:joinedWalk&&opt.has('town-infinite-sky')}):null;
 const landscapeProof=(['west-landscape','west-gate-links'].includes(batch)||['movers-yard','range-watercourt','stable-yard','town-walk'].includes(blockLook))?dressOuterVerges({scene,base,floorY,excludeGates:rangeVerge?new Set(['Range']):new Set()}):null;
 const gateLinkProof=batch==='west-gate-links'?dressGateLinks({scene,floorY}):null;
 const wallFinish=walls?finishStreetWalls({base}):null;
