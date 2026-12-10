@@ -1369,3 +1369,9 @@ Matched evidence and geometry/material audit: civic-board-shelters-proof.json.
 Add &north-service-gallery to the preceding joined review checkpoints. Replace the flat stock upper bands of Market House 25’s north wall with a five-bay timber gallery, fitted stone brackets, a thin sloped metal canopy and three truly cut high arched vents. Keep the old entrance, other three walls, original roof and collision.
 
 Matched evidence and geometry/material audit: north-service-gallery-proof.json.
+
+### W166 Build the Kiln House east return around splayed vent bays
+
+Add &kiln-east-buttresses to the preceding joined review checkpoints. Replace the flat east return of Kiln House 37 with three staggered wall planes, four sloping stone buttresses and five recessed kiln vents. Keep the native roof, north entrance, paths and collision.
+
+Matched evidence and geometry/material audit: kiln-east-buttresses-proof.json.

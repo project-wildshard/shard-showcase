@@ -1,0 +1,71 @@
+{
+  "scope": "Replace the flat east return of Kiln House 37 with three staggered wall planes, four sloping stone buttresses and five recessed kiln vents. Keep the native roof, north entrance, paths and collision.",
+  "unchangedTownFloorSamples": 1929,
+  "evidence": "matched player-height Chromium and independently repeated original portrait renderer; staged review only",
+  "captures": {
+    "desktop": {
+      "measurements": {
+        "replacedPlainFace": true,
+        "pressureRibs": 4,
+        "splayedVents": 5,
+        "baffleSlats": 33,
+        "maxProjection": 0.284,
+        "noDoorAdded": true,
+        "nativeRoofAndCollisionKept": true
+      },
+      "views": [
+        {
+          "view": "audit-kilnhouse-northeast",
+          "seat": {
+            "name": "audit-kilnhouse-northeast",
+            "eye": [
+              -51.58,
+              1.7719999969005586,
+              32.8
+            ],
+            "target": [
+              -54.78,
+              4.57,
+              36.03
+            ],
+            "ground": 0.07199999690055858
+          },
+          "beforeSha256": "e36ce9a39cb8afb204e5993741435bfcc1405ec9b0f4ade5ea91949a61dc9a35",
+          "afterSha256": "d0a7d633e8bba9b754da31cfaecc9c11c809bb4fc052f4cf699ae06af1ab297c"
+        }
+      ]
+    },
+    "portrait": {
+      "measurements": {
+        "replacedPlainFace": true,
+        "pressureRibs": 4,
+        "splayedVents": 5,
+        "baffleSlats": 33,
+        "maxProjection": 0.284,
+        "noDoorAdded": true,
+        "nativeRoofAndCollisionKept": true
+      },
+      "views": [
+        {
+          "view": "audit-kilnhouse-northeast",
+          "seat": {
+            "name": "audit-kilnhouse-northeast",
+            "eye": [
+              -51.58,
+              1.7719999969005586,
+              32.8
+            ],
+            "target": [
+              -54.78,
+              4.57,
+              36.03
+            ],
+            "ground": 0.07199999690055858
+          },
+          "beforeSha256": "32a5b65c22212a3954b6f8f300bfdd993f39054ae9281cf6508b2100775affaa",
+          "afterSha256": "622f05eaf92f6696584c36b88c3d2d2d09c4259f3bb58465b599a7de3eb34071"
+        }
+      ]
+    }
+  }
+}
