@@ -899,3 +899,9 @@ Paired photos and measured original floor support are recorded in `range-yard-ho
 Add `&east-roof-joins` in checkpoint order for the joined town review. Close the hip tile seams, cap ends and soffits of lots 26, 34 and 43. Keep the existing roof deck silhouettes, original walls, chimneys and route geometry.
 
 Paired photos and measured original floor support are recorded in `east-roof-joins-proof.json`.
+
+### W87 Civic board backs
+
+Add `&service-board-backs` in checkpoint order for the joined town review. Fit individual oak boards and attached braces to the four measured original rear planes. Existing posts, titles, displays and routes remain untouched.
+
+Paired photos and measured original floor support are recorded in `service-board-backs-proof.json`.
