@@ -1,0 +1,467 @@
+{
+  "scope": "Blended the northwest cross lane into the Market apron using weathered setts and a shallow rendered drain, with no geometry changes. Matched walking-height staged Chromium.",
+  "nativeAssetSHA256": "a44a46cd472c11b2a37b78fbdeda7a6908b6e754af8f4a458a150fb395c0f2f5",
+  "routeProbeSamples": 1929,
+  "canonicalPortraitMatches": true,
+  "geometryTest": {
+    "painted": [
+      {
+        "name": "source_ground_plane_and_added_circulation",
+        "mode": "paint native faces",
+        "bounds": [
+          [
+            -128,
+            -0.004000000189989805,
+            -60
+          ],
+          [
+            -8,
+            0.012000000104308128,
+            60
+          ]
+        ]
+      },
+      {
+        "name": "R02_source_cross_lane_north_fragment",
+        "mode": "paint native faces",
+        "bounds": [
+          [
+            -99,
+            0,
+            -59
+          ],
+          [
+            -91,
+            0.07000000029802322,
+            -20
+          ]
+        ]
+      },
+      {
+        "name": "R02_source_north_back_alley_west",
+        "mode": "paint native faces",
+        "bounds": [
+          [
+            -127,
+            0,
+            -36
+          ],
+          [
+            -99,
+            0.07000000029802322,
+            -32
+          ]
+        ]
+      },
+      {
+        "name": "R02_source_north_back_alley_east",
+        "mode": "paint native faces",
+        "bounds": [
+          [
+            -91,
+            0,
+            -36
+          ],
+          [
+            -42,
+            0.07000000029802322,
+            -32
+          ]
+        ]
+      },
+      {
+        "name": "Rebuilt block road",
+        "mode": "tint original raised setts",
+        "bounds": [
+          [
+            -102.16999816894531,
+            0.012506264261901379,
+            -30.72197723388672
+          ],
+          [
+            -91.82569122314453,
+            0.10637952387332916,
+            -15.005330085754395
+          ]
+        ]
+      },
+      {
+        "name": "Rebuilt block limestone",
+        "mode": "tint original raised setts",
+        "bounds": [
+          [
+            -102.35144805908203,
+            0.012509936466813087,
+            -30.69300079345703
+          ],
+          [
+            -91.67269134521484,
+            0.10858341306447983,
+            -15.032123565673828
+          ]
+        ]
+      }
+    ],
+    "heightRange": [
+      0.012000000104308128,
+      0.07000000029802333
+    ],
+    "samples": 104,
+    "bounds": [
+      -105.1,
+      -90.2,
+      -39.2,
+      -20.5
+    ],
+    "materialOnly": true,
+    "unchangedGroundAndDonorSamples": 1400
+  },
+  "scene": {
+    "painted": [
+      {
+        "name": "source_ground_plane_and_added_circulation",
+        "mode": "paint native faces",
+        "bounds": [
+          [
+            -128,
+            -0.004000000189989805,
+            -60
+          ],
+          [
+            -8,
+            0.012000000104308128,
+            60
+          ]
+        ]
+      },
+      {
+        "name": "R02_source_cross_lane_north_fragment",
+        "mode": "paint native faces",
+        "bounds": [
+          [
+            -99,
+            0,
+            -59
+          ],
+          [
+            -91,
+            0.07000000029802322,
+            -20
+          ]
+        ]
+      },
+      {
+        "name": "R02_source_north_back_alley_west",
+        "mode": "paint native faces",
+        "bounds": [
+          [
+            -127,
+            0,
+            -36
+          ],
+          [
+            -99,
+            0.07000000029802322,
+            -32
+          ]
+        ]
+      },
+      {
+        "name": "R02_source_north_back_alley_east",
+        "mode": "paint native faces",
+        "bounds": [
+          [
+            -91,
+            0,
+            -36
+          ],
+          [
+            -42,
+            0.07000000029802322,
+            -32
+          ]
+        ]
+      },
+      {
+        "name": "Rebuilt block road",
+        "mode": "tint original raised setts",
+        "bounds": [
+          [
+            -102.16999816894531,
+            0.012506264261901379,
+            -30.72197723388672
+          ],
+          [
+            -91.82569122314453,
+            0.10637952387332916,
+            -15.005330085754395
+          ]
+        ]
+      },
+      {
+        "name": "Rebuilt block limestone",
+        "mode": "tint original raised setts",
+        "bounds": [
+          [
+            -102.35144805908203,
+            0.012509936466813087,
+            -30.69300079345703
+          ],
+          [
+            -91.67269134521484,
+            0.10858341306447983,
+            -15.032123565673828
+          ]
+        ]
+      }
+    ],
+    "heightRange": [
+      0.012000000104308128,
+      0.07000000029802333
+    ],
+    "samples": 104,
+    "bounds": [
+      -105.1,
+      -90.2,
+      -39.2,
+      -20.5
+    ],
+    "materialOnly": true
+  },
+  "cameraSupport": {
+    "town-park": {
+      "name": "town-park",
+      "eye": [
+        -95.12,
+        1.7700000002980232,
+        46.55
+      ],
+      "target": [
+        -95.05,
+        4.13,
+        60
+      ],
+      "ground": 0.07000000029802322,
+      "stage": "staged; original floor support"
+    },
+    "lot-23-north-west": {
+      "name": "lot-23-north-west",
+      "eye": [
+        -97.7175144212722,
+        1.7700000002980232,
+        -38.7175144212722
+      ],
+      "target": [
+        -91.27,
+        3.12,
+        -32.27
+      ],
+      "ground": 0.07000000029802322
+    },
+    "street-lot-19-west": {
+      "name": "street-lot-19-west",
+      "eye": [
+        -104,
+        1.712000000104308,
+        -30.25
+      ],
+      "target": [
+        -91,
+        2.85,
+        -40.75
+      ],
+      "ground": 0.012000000104308128
+    },
+    "street-lot-23-west": {
+      "name": "street-lot-23-west",
+      "eye": [
+        -104,
+        1.712000000104308,
+        -25.5
+      ],
+      "target": [
+        -91,
+        3.22,
+        -25.5
+      ],
+      "ground": 0.012000000104308128
+    },
+    "corner-lot-14-south-east": {
+      "eye": [
+        -92.18751083189721,
+        1.7700000002980232,
+        -25.793398282201785
+      ],
+      "aim": [
+        -99.7,
+        3.2,
+        -36.699999999999996
+      ],
+      "f": 67,
+      "support": 0.07000000029802322,
+      "ground": 0.07000000029802322
+    }
+  },
+  "frames": {
+    "street-lot-19-west": {
+      "desktop": {
+        "beforeSHA256": "d98bddb272b0b257474e88d6906412b2851f6ab1ce6a1de8e2b1dccc23ae4973",
+        "afterSHA256": "40fe9299c29db3c3adec0691e13effcd654946f840c81dd99346951159c97588",
+        "changedRgbPixels": 212386,
+        "exactRgbUnchanged": false,
+        "bounds": [
+          0,
+          474,
+          1279,
+          739
+        ]
+      },
+      "portrait": {
+        "beforeSHA256": "0529229a4d41cf8ab3387c001fa9714b392b01e0fb8f1ab0abd966075c7e10ee",
+        "afterSHA256": "ead8b299b77363d89c8da0054e735313cbc8aaf067a012df934aa25ea9253b34",
+        "changedRgbPixels": 73854,
+        "exactRgbUnchanged": false,
+        "bounds": [
+          0,
+          486,
+          389,
+          759
+        ]
+      }
+    },
+    "street-lot-23-west": {
+      "desktop": {
+        "beforeSHA256": "83095ad804458b0056965d13a31b24890be5e0c8af329d17686decba9543efae",
+        "afterSHA256": "a028a1d82281f0271dc9cbb39a2e655bb86a0bfd94ec932aa993b674f84312db",
+        "changedRgbPixels": 60956,
+        "exactRgbUnchanged": false,
+        "bounds": [
+          0,
+          507,
+          1127,
+          739
+        ]
+      },
+      "portrait": {
+        "beforeSHA256": "17d9b127b90682d23685ea1ba56a6897844212bcf0b3950ce106f61708ff6d93",
+        "afterSHA256": "5dc72eba1ffb0391fae222ce8ac3182ccddeeb35357e65bd0fbc6123d795f1b9",
+        "changedRgbPixels": 12542,
+        "exactRgbUnchanged": false,
+        "bounds": [
+          0,
+          524,
+          389,
+          759
+        ]
+      }
+    },
+    "lot-23-north-west": {
+      "desktop": {
+        "beforeSHA256": "1b6fb72b959aedac69b76cd29292a420239674d53c23367edde41a3fb4b5e826",
+        "afterSHA256": "ecc262c1a5c6dd1c4927fa843a744230f0c536a7e8799d49b7dbf6429d6e0bab",
+        "changedRgbPixels": 26904,
+        "exactRgbUnchanged": false,
+        "bounds": [
+          110,
+          520,
+          1279,
+          683
+        ]
+      },
+      "portrait": {
+        "beforeSHA256": "e82c7f22fa5bf91ac97ca73a93b5a17ead22eb3a34b962315f524ba54f8d8a21",
+        "afterSHA256": "617b1c19033a1ab91012e88625d68e04d3137c1c15c5ec3d556c117d13e9cf20",
+        "changedRgbPixels": 4269,
+        "exactRgbUnchanged": false,
+        "bounds": [
+          133,
+          547,
+          389,
+          603
+        ]
+      }
+    },
+    "corner-lot-14-south-east": {
+      "desktop": {
+        "beforeSHA256": "238f77a0b48d45414e5df3b262e70ab45a3eff1f265e300efc1369c161487f46",
+        "afterSHA256": "31e1530f43995dbd9095536216b116fff129b2aedf7c20636091469539fad8c6",
+        "changedRgbPixels": 139172,
+        "exactRgbUnchanged": false,
+        "bounds": [
+          0,
+          495,
+          1279,
+          739
+        ]
+      },
+      "portrait": {
+        "beforeSHA256": "81b4f1e1107f3fef655c166a78c3574c871a3c2002dbe07db4e46acbe7439bd7",
+        "afterSHA256": "c5aa0974259b00a86029ab0d7ae3734356b0638d37f58b3a05464983e131f76e",
+        "changedRgbPixels": 61503,
+        "exactRgbUnchanged": false,
+        "bounds": [
+          0,
+          509,
+          389,
+          759
+        ]
+      }
+    },
+    "town-park": {
+      "desktop": {
+        "beforeSHA256": "893165df887161a895d2cbdbad041f676f5539bb517e170ba9affb75a4428577",
+        "afterSHA256": "893165df887161a895d2cbdbad041f676f5539bb517e170ba9affb75a4428577",
+        "changedRgbPixels": 0,
+        "exactRgbUnchanged": true,
+        "bounds": null
+      },
+      "portrait": {
+        "beforeSHA256": "7372ab9fbd03f6f3b983587684739df297b1454246a8f4835b1cbbba811df694",
+        "afterSHA256": "7372ab9fbd03f6f3b983587684739df297b1454246a8f4835b1cbbba811df694",
+        "changedRgbPixels": 0,
+        "exactRgbUnchanged": true,
+        "bounds": null
+      }
+    }
+  },
+  "regrades": [
+    {
+      "lot": "W0b-LOT-19",
+      "facet": "west",
+      "key": "street-lot-19-west",
+      "before": 4.2,
+      "after": 4.4,
+      "reason": "A shared stone treatment replaces the pale diagonal seam and keeps the street continuous past the Wheelwright. The blocky upper walls still dominate."
+    },
+    {
+      "lot": "W0b-LOT-23",
+      "facet": "west",
+      "key": "street-lot-23-west",
+      "before": 4.5,
+      "after": 4.5,
+      "reason": "The apron tones are slightly more even, but the already dressed foreground and dark facade remain the dominant read. No grade increase."
+    },
+    {
+      "lot": "W0b-LOT-23",
+      "facet": "north-west",
+      "key": "lot-23-north-west",
+      "before": 4.0,
+      "after": 4.0,
+      "reason": "The lane finish meets the corner more quietly, but patch changes are too small in the phone view to raise the grade."
+    },
+    {
+      "lot": "W0b-LOT-14",
+      "facet": "south-east",
+      "key": "corner-lot-14-south-east",
+      "before": 4.2,
+      "after": 4.2,
+      "reason": "The cross lane is more continuous in desktop but the form and lighting read essentially the same in portrait. No grade increase."
+    }
+  ],
+  "coverage": {
+    "total": 426,
+    "belowFive": 234,
+    "ungraded": 192,
+    "cleared": 0
+  }
+}

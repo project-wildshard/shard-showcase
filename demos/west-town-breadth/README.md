@@ -2099,3 +2099,13 @@ plate; the east alley face uses cut stone and tapered masonry piers.
 The existing openings, roof, street entry and original gameplay mesh are
 retained. From this directory run `node zip-service-returns-test.mjs`.
 Matched browser evidence is in `zip-service-returns-proof.json`.
+
+### W257 · Northwest cross-lane saddle
+
+Enable `&cross-lane-saddle` in the joined town with the Market aprons
+and Northwest court. A world-space stone treatment connects the old
+north cross lane to the apron and adjoining courtyard. Weathered wheel
+bands and a shallow drain are material effects, and the existing raised
+setts keep their carved geometry. From this directory run
+`node cross-lane-saddle-test.mjs`. Matched evidence is in
+`cross-lane-saddle-proof.json`.
