@@ -1,0 +1,85 @@
+{
+  "scope": "Replace the repeating upper stock windows with a recessed rope loft stocking hatch, visible loops of hemp behind the guard, and two high daylight slots. Keep the original arched ground door, roof, and street geometry.",
+  "unchangedTownFloorSamples": 1929,
+  "evidence": "matched player-height Chromium and independently repeated original portrait renderer; staged review only",
+  "captures": {
+    "desktop": {
+      "measurements": {
+        "lot": 12,
+        "face": "south",
+        "originalDoor": [
+          0,
+          0.048,
+          1.8,
+          2.64
+        ],
+        "workersHatch": 1,
+        "atticLights": 2,
+        "handedRopeLoops": 15,
+        "recessedStock": true,
+        "maxProjection": 0.239,
+        "originalRoofAndFloor": true
+      },
+      "views": [
+        {
+          "view": "new-face-12-south",
+          "seat": {
+            "name": "new-face-12-south",
+            "eye": [
+              -92.8,
+              1.77,
+              -41.6
+            ],
+            "target": [
+              -102.5,
+              4.83,
+              -48.9
+            ],
+            "ground": 0.07000000029802322
+          },
+          "beforeSha256": "a5823abd391ba3f49d591d0e2b4d0e3e2119a763d965d5da451e9122298e547a",
+          "afterSha256": "ed9005b3afff4a8ba1c7181b802563c0fe238ec85099053dc82831932fc22cbe"
+        }
+      ]
+    },
+    "portrait": {
+      "measurements": {
+        "lot": 12,
+        "face": "south",
+        "originalDoor": [
+          0,
+          0.048,
+          1.8,
+          2.64
+        ],
+        "workersHatch": 1,
+        "atticLights": 2,
+        "handedRopeLoops": 15,
+        "recessedStock": true,
+        "maxProjection": 0.239,
+        "originalRoofAndFloor": true
+      },
+      "views": [
+        {
+          "view": "new-face-12-south",
+          "seat": {
+            "name": "new-face-12-south",
+            "eye": [
+              -92.8,
+              1.77,
+              -41.6
+            ],
+            "target": [
+              -102.5,
+              4.83,
+              -48.9
+            ],
+            "ground": 0.07000000029802322
+          },
+          "beforeSha256": "36be237acddaead486f987243609530b545e9738ec60741e15840847d509873a",
+          "afterSha256": "6b0a7048df699f9563d0579f2747b13e515579b61e1787a1954830d6236c38cf"
+        }
+      ]
+    }
+  }
+}

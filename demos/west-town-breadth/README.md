@@ -1429,3 +1429,9 @@ Matched evidence and geometry/material audit: joinery-yard-elevation-proof.json.
 Add &exchange-south-street-join to the preceding joined review checkpoints. Replace the exposed pale strip along the Exchange south corner with a supported stone seam joining the two existing pavement beds. Keep original floor, door access and collision.
 
 Matched evidence and geometry/material audit: exchange-south-street-join-proof.json.
+
+### W177 Rebuild the Rope Loft southern work wall
+
+Add &rope-loft-south-works to the preceding joined review checkpoints. Replace the repeating upper stock windows with a recessed rope loft stocking hatch, visible loops of hemp behind the guard, and two high daylight slots. Keep the original arched ground door, roof, and street geometry.
+
+Matched evidence and geometry/material audit: rope-loft-south-works-proof.json.
