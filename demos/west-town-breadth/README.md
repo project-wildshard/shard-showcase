@@ -2202,3 +2202,16 @@ pins the two historic survey cameras and checks their native ground support.
 Run `node demos/west-town-breadth/market-roof-halls-test.mjs` with the demo
 Three.js dependency installed to check original mesh scope, parcel bounds and
 continuous roof coverage. See `market-roof-halls-proof.json` for captures and scores.
+
+### Market street saddles
+
+Add `&market-street-saddles` to the joined town-walk flags. Two bend
+approaches share a staggered stone course, darker damp band and shallow visual
+runoff along the guild hall and service house. The corners taper into the
+original street rather than starting a fresh strip at each doorway.
+Fitted stones and shading follow measured ground. Original geometry and collisions are
+unaltered. Use `&market-roof-review` for the same supported player-height views.
+
+Run `node demos/west-town-breadth/market-street-saddles-test.mjs` to check
+material scope, measured supports and boundary controls. See
+`market-street-saddles-proof.json` for paired desktop and phone evidence.

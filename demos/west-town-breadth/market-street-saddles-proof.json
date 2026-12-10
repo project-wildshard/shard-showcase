@@ -1,0 +1,248 @@
+{
+  "scope": "Gave two Market ground approaches a bonded wall-side apron, irregular courses and a shallow visual runoff lane. No native geometry or route changes; matched player-height Chromium.",
+  "nativeAssetSHA256": "a44a46cd472c11b2a37b78fbdeda7a6908b6e754af8f4a458a150fb395c0f2f5",
+  "routeProbeSamples": 1929,
+  "canonicalPortraitMatches": true,
+  "geometryTest": {
+    "preservedNativeMeshes": 3025,
+    "nativeDonors": 4,
+    "measuredStreetSamples": 122,
+    "aprons": [
+      {
+        "id": "guild western wall bench",
+        "flags": 85,
+        "gutters": 21,
+        "skippedUnsupported": 0
+      },
+      {
+        "id": "shared north service return",
+        "flags": 185,
+        "gutters": 49,
+        "skippedUnsupported": 0
+      },
+      {
+        "id": "service house east apron",
+        "flags": 129,
+        "gutters": 25,
+        "skippedUnsupported": 0
+      }
+    ],
+    "floorControls": [
+      0.012000000104308128,
+      0.07000000029802322,
+      0.07000000029802333,
+      0.05000000074505806,
+      0.5550000071525574,
+      0.09000000357627869,
+      0.012000000104308128
+    ]
+  },
+  "scene": {
+    "nativeDonors": [
+      "Stable_Lane_exact_12m",
+      "R02_source_north_back_alley_east",
+      "R02_low_lane_curb",
+      "source_ground_plane_and_added_circulation"
+    ],
+    "generatedDonors": [
+      "Outer west promenade and East Gate footway/Rebuilt block limestone",
+      "Outer west promenade and East Gate footway/Rebuilt block road",
+      "Procedural Stable rear wall and neighboring coach yard/Rebuilt block road",
+      "Repair threshold seams and bare verge junctions on existing streets/Rebuilt block limestone",
+      "Repair threshold seams and bare verge junctions on existing streets/Rebuilt block road",
+      "Repair threshold seams and bare verge junctions on existing streets/Rebuilt block road",
+      "Repair threshold seams and bare verge junctions on existing streets/Rebuilt block road",
+      "Repair threshold seams and bare verge junctions on existing streets/Rebuilt block road",
+      "Repair threshold seams and bare verge junctions on existing streets/Rebuilt block road",
+      "Stone drains and meadow banks outside the north and south curtain walls/Rebuilt block limestone"
+    ],
+    "sections": [
+      {
+        "id": "guild west",
+        "samples": 28,
+        "heightRange": [
+          0.012000000104308017,
+          0.01200000010430824
+        ]
+      },
+      {
+        "id": "guild north",
+        "samples": 39,
+        "heightRange": [
+          0.07000000029802311,
+          0.07000000029802333
+        ]
+      },
+      {
+        "id": "service house north",
+        "samples": 28,
+        "heightRange": [
+          0.07000000029802311,
+          0.07000000029802333
+        ]
+      },
+      {
+        "id": "service house east",
+        "samples": 27,
+        "heightRange": [
+          0.05000000074505795,
+          0.05000000074505817
+        ]
+      }
+    ],
+    "aprons": [
+      {
+        "id": "guild western wall bench",
+        "flags": 85,
+        "gutters": 21,
+        "skippedUnsupported": 0
+      },
+      {
+        "id": "shared north service return",
+        "flags": 185,
+        "gutters": 49,
+        "skippedUnsupported": 0
+      },
+      {
+        "id": "service house east apron",
+        "flags": 129,
+        "gutters": 25,
+        "skippedUnsupported": 0
+      }
+    ],
+    "maximumRenderLift": 0.074,
+    "nativeGeometryChanged": false,
+    "nativeCollisionChanged": false
+  },
+  "parentArt": "f5ac2331a0a9f2d4f89632c61cee5ad857b79d5e",
+  "cameraSupport": {
+    "lot-24-north-west": {
+      "eye": [
+        -69.66690475583121,
+        1.7700000002980232,
+        -35.11126983722081
+      ],
+      "aim": [
+        -65.27,
+        3.12,
+        -32.27
+      ],
+      "f": 64,
+      "support": 0.07000000029802322,
+      "reach": 5.5,
+      "offset": -1.1,
+      "ground": 0.07000000029802322
+    },
+    "lot-25-north-east": {
+      "eye": [
+        -35.2824855787278,
+        1.7500000007450578,
+        -38.7175144212722
+      ],
+      "aim": [
+        -41.73,
+        3.12,
+        -32.27
+      ],
+      "f": 64,
+      "support": 0.05000000074505795,
+      "reach": 9.5,
+      "offset": 0,
+      "ground": 0.05000000074505795
+    }
+  },
+  "frames": {
+    "lot-24-north-west": {
+      "desktop": {
+        "beforeSHA256": "5e01493367e2e7487b8e66107c51ba3b4f21cb3c24ca8dd667f86614979e4b9c",
+        "afterSHA256": "bed023a3a9cf3037be4aa4d41cd9d74577703172a2493870c9e6b63fcdc58d41",
+        "changedRgbPixels": 77546,
+        "exactRgbUnchanged": false,
+        "bounds": [
+          84,
+          562,
+          1279,
+          739
+        ]
+      },
+      "portrait": {
+        "beforeSHA256": "00172e65a500e7fedf512a4a2be3e74f85f7375e00870b479c0443692e74b061",
+        "afterSHA256": "b2fe287641f6d403073458375b2c069e18c428f08153049213b6aa3cd2630f00",
+        "changedRgbPixels": 22082,
+        "exactRgbUnchanged": false,
+        "bounds": [
+          0,
+          637,
+          389,
+          759
+        ]
+      }
+    },
+    "lot-25-north-east": {
+      "desktop": {
+        "beforeSHA256": "efa5415fefaed602b276e09833999ca0ebc3be8d6142cd10f231f585679ea587",
+        "afterSHA256": "ce71821013636002fcdab99e8f460fce7593ae9b223a2e4836ca2a6e8388faf7",
+        "changedRgbPixels": 41104,
+        "exactRgbUnchanged": false,
+        "bounds": [
+          234,
+          511,
+          1236,
+          738
+        ]
+      },
+      "portrait": {
+        "beforeSHA256": "9d66a03914c7d5b9a5c8268b87d430ce4c091209ec6276f861b9dfaef27d473c",
+        "afterSHA256": "6c2e75eef235fe70fed881e61f3cd06748341bb0539a52a7e9d35b8a27c8c208",
+        "changedRgbPixels": 28243,
+        "exactRgbUnchanged": false,
+        "bounds": [
+          0,
+          539,
+          389,
+          656
+        ]
+      }
+    },
+    "town-park": {
+      "desktop": {
+        "beforeSHA256": "893165df887161a895d2cbdbad041f676f5539bb517e170ba9affb75a4428577",
+        "afterSHA256": "893165df887161a895d2cbdbad041f676f5539bb517e170ba9affb75a4428577",
+        "changedRgbPixels": 0,
+        "exactRgbUnchanged": true,
+        "bounds": null
+      },
+      "portrait": {
+        "beforeSHA256": "7372ab9fbd03f6f3b983587684739df297b1454246a8f4835b1cbbba811df694",
+        "afterSHA256": "7372ab9fbd03f6f3b983587684739df297b1454246a8f4835b1cbbba811df694",
+        "changedRgbPixels": 0,
+        "exactRgbUnchanged": true,
+        "bounds": null
+      }
+    }
+  },
+  "regrades": [
+    {
+      "lot": "W0b-LOT-24",
+      "facet": "north-west",
+      "key": "lot-24-north-west",
+      "before": 4.1,
+      "after": 4.5,
+      "reason": "Real staggered flags and a darker seam give the wall a footway that turns the corner. The tall gray plinth and evenly lit alley still read flat."
+    },
+    {
+      "lot": "W0b-LOT-25",
+      "facet": "north-east",
+      "key": "lot-25-north-east",
+      "before": 4.3,
+      "after": 4.6,
+      "reason": "The stone approach now meets both elevations and breaks up the pale strip. A visible seam at the adjoining sidewalk and the repetitive street beyond still need work."
+    }
+  ],
+  "coverage": {
+    "total": 426,
+    "belowFive": 234,
+    "ungraded": 192,
+    "cleared": 0
+  }
+}
