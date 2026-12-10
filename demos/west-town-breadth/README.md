@@ -1898,3 +1898,14 @@ with asymmetrical wooded slopes behind a low saddle. The closest
 mesh sits beyond the 110 m source terrain edge; road and collision
 remain stock. See `east-ironwood-folds-proof.json` and run
 `node demos/west-town-breadth/east-ironwood-folds-test.mjs`.
+
+### Stable Gate paddock approach
+
+Toggle `&stable-paddock-approach` in the joined town review. The existing
+limestone-to-road transition continues into a hoof-worn track and damp
+pasture shoulders. Irregular, ground-seated sedges sit well outside the
+12 m gate opening and the existing paddock road. No fence, path width,
+floor height, collision mesh or source GLB was changed. See
+`stable-paddock-approach-proof.json` and run
+`node demos/west-town-breadth/stable-paddock-approach-test.mjs` to check
+the source ground and out-of-lane bounds.

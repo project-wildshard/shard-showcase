@@ -1,0 +1,186 @@
+{
+  "scope": "Staged Stable Gate exterior verge and riding track only; native meshes untouched.",
+  "nativeAssetSHA256": "a44a46cd472c11b2a37b78fbdeda7a6908b6e754af8f4a458a150fb395c0f2f5",
+  "cameraSupport": {
+    "east-road-onward": {
+      "name": "east-road-onward",
+      "eye": [
+        15.4,
+        1.685999999567866,
+        -0.42
+      ],
+      "target": [
+        50,
+        2.8,
+        0.58
+      ],
+      "ground": -0.014000000432133786,
+      "stage": "staged East art only"
+    },
+    "stable-in": {
+      "name": "stable-in",
+      "eye": [
+        -36.2,
+        1.7,
+        -65.6
+      ],
+      "target": [
+        -36,
+        2.42,
+        -45
+      ],
+      "ground": 0.05999999865889549
+    },
+    "stable-out": {
+      "name": "stable-out",
+      "eye": [
+        -36.2,
+        1.7,
+        -54.2
+      ],
+      "target": [
+        -36.6,
+        2.35,
+        -75
+      ],
+      "ground": 0.05000000074505795
+    },
+    "stable-verge": {
+      "name": "stable-verge",
+      "eye": [
+        -36.4,
+        1.7,
+        -66.3
+      ],
+      "target": [
+        -32.5,
+        2.2,
+        -86
+      ],
+      "ground": 0.05999999865889549
+    }
+  },
+  "matchedFrames": {
+    "stable-verge": {
+      "desktop": {
+        "changedRgbPixels": 323512,
+        "beforeSHA256": "106e1402180771978a3fffbdccf48a0fdfb1b89cd42be640eee362b69c59b39c",
+        "afterSHA256": "9ea4efc95e19bcb6f6c414926b2e3924bba9b81acf77582f1ce3dcee9fc5e1ca"
+      },
+      "portrait": {
+        "changedRgbPixels": 110605,
+        "beforeSHA256": "5394e153f1d0cbb7eeca86fb870c664feddc7c89e3409b86031d3a56916ba510",
+        "afterSHA256": "e6255ade84b34485ce0ab3a8686b16be808247328f0161eb4d98a94c69d5f01c"
+      }
+    },
+    "stable-out": {
+      "desktop": {
+        "changedRgbPixels": 47920,
+        "beforeSHA256": "417b3d603869514457aa80f6ae0598f812fb6aef5c8edd9f00cdb44b5c5fbb6b",
+        "afterSHA256": "8a0dd1d0c3562dc2dcc60cf6dadf6c006a777e20d3c98e90674af48f8aec1d3c"
+      },
+      "portrait": {
+        "changedRgbPixels": 30320,
+        "beforeSHA256": "b37c6a6fb1636a2252573d9e19e66a5a219b147425cdca88fb74bb2adf7fa8ee",
+        "afterSHA256": "b3711213459a9260ad2dae7cc5e5ac929ac59cb7988fb92c12f7feb0f7433b64"
+      }
+    },
+    "stable-in": {
+      "desktop": {
+        "changedRgbPixels": 11886,
+        "beforeSHA256": "90cb841a61b8b144a6452eac5652954bbfd4c4d1d67a0f36f296278b94c35557",
+        "afterSHA256": "2c4eeab3137a309c17a8645d7c22872a91352ec8833e273d1bed186482cdfcfb"
+      },
+      "portrait": {
+        "changedRgbPixels": 1960,
+        "beforeSHA256": "1bf19b07fcc1098ed9d2a40d24b5b5e78ac297e17d955a21a914c6d7367a7ca7",
+        "afterSHA256": "b34b37d59446ae1f7df03c5fe3ecfc460fbc2435ba52d2051336463cfdf5df0a"
+      }
+    },
+    "east-road-onward": {
+      "desktop": {
+        "changedRgbPixels": 0,
+        "beforeSHA256": "cc57fc4da81c65826a67366f961436ef2ee9bd91def1a3ec4968fcfb9a4e5a82",
+        "afterSHA256": "cc57fc4da81c65826a67366f961436ef2ee9bd91def1a3ec4968fcfb9a4e5a82"
+      },
+      "portrait": {
+        "changedRgbPixels": 0,
+        "beforeSHA256": "e44c7a9235e5e53dadcbe665b9fb2bb9b29e6de41201be79ba878b0b94c43d55",
+        "afterSHA256": "e44c7a9235e5e53dadcbe665b9fb2bb9b29e6de41201be79ba878b0b94c43d55"
+      }
+    }
+  },
+  "canonicalPortraitExact": true,
+  "additionalSourceTests": {
+    "sourceSurfaces": [
+      {
+        "name": "Stable_to_paddock_approach",
+        "positions": 24
+      },
+      {
+        "name": "Paddock_central_route",
+        "positions": 24
+      },
+      {
+        "name": "CLIMB_|_southern_ground_extension_y_-60_to_-128",
+        "positions": 24
+      }
+    ],
+    "shoulder": {
+      "patches": 75,
+      "blades": 2077,
+      "margin": 6.859732226126795,
+      "triangles": 4154
+    },
+    "originalFloorAndCollisionUnchanged": true,
+    "sourceFencesAndGateUnchanged": true,
+    "additionalFloorSamples": 210,
+    "sourceBuffersUnchanged": true,
+    "offScopeMaterialsUnchanged": true
+  },
+  "routeProbeSamples": 1929,
+  "browserShoulderReceipt": {
+    "sourceSurfaces": [
+      {
+        "name": "Stable_to_paddock_approach",
+        "positions": 24
+      },
+      {
+        "name": "Paddock_central_route",
+        "positions": 24
+      },
+      {
+        "name": "CLIMB_|_southern_ground_extension_y_-60_to_-128",
+        "positions": 24
+      }
+    ],
+    "shoulder": {
+      "patches": 75,
+      "blades": 2077,
+      "margin": 6.859732226126795,
+      "triangles": 4154
+    },
+    "originalFloorAndCollisionUnchanged": true,
+    "sourceFencesAndGateUnchanged": true
+  },
+  "regrades": {
+    "outside looking onward": {
+      "key": "stable-verge",
+      "before": 4.0,
+      "after": 4.5,
+      "reason": "Matched supported desktop and phone-layout Three.js. Two worn tracks and damp planted shoulders give the old paved strip a paddock identity. A straight brick remnant remains at the roadside, and the trees and fence still repeat."
+    },
+    "inside approach": {
+      "key": "stable-out",
+      "before": 4.3,
+      "after": 4.5,
+      "reason": "Matched supported desktop and phone-layout Three.js. The stone drops into a brown, visibly used track instead of gray fill. Flat field outside the new margins and repeated fences still read like placeholders."
+    }
+  },
+  "coverage": {
+    "total": 426,
+    "belowFive": 234,
+    "ungraded": 192,
+    "cleared": 0
+  }
+}
