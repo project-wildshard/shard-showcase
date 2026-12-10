@@ -1055,3 +1055,9 @@ Matched browser evidence: movers-roadmouth-proof.json.
 Add &tinker-east-return after the preceding joined review checkpoints. Replace the flat east-facing Tinker Rook shop wall and pasted-on panes with fitted stone, recessed sash windows and closed workshop shutters. Keep roof, neighboring faces, existing floor and native collision.
 
 Matched browser evidence: tinker-east-return-proof.json.
+
+### W113 Tinker footway and North cart lane sills
+
+Add &service-sills after the preceding joined review checkpoints. Close the bare ground alongside the Tinker workshop and connect the two threshold edges in the North cart lane with fitted flags and flush runoff courses. Keep the source surface and collision.
+
+Matched browser evidence: service-sills-proof.json.

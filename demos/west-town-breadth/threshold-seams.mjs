@@ -48,7 +48,7 @@ export function fitThresholdSeams({scene,floorY},sections){
      maxVisibleLift=Math.max(maxVisibleLift,...cell.map(([x,z],i)=>ys[i]+height+.003-original(x,z)));
      if(fitStoneToGround(d,chippedCorners(x0+.011,x1-.012,z0+.013,z1-.011,h),at,height,tone,h,gutter?'limestone':'road')){
       if(gutter)drain++;else flags++;
-      if(i%4===1&&n%2===0){const [x,z]=world((u+stop)*.5,m);measured.push([x,original(x,z),z]);}
+      if(i%(p.proofStride??4)===1&&n%2===0){const [x,z]=world((u+stop)*.5,m);measured.push([x,original(x,z),z]);}
      }else missing++;
      u=stop;
     }
