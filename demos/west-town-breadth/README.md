@@ -977,3 +977,9 @@ Matched browser evidence: east-threshold-setts-proof.json.
 Add &east-gate-verges to the joined review after the preceding checkpoints. Bridge the visible source join with shallow dressed setts. Use feathered soil and grass colour on the original exterior banks, with grass and stones outside the public passage.
 
 Matched browser evidence: east-gate-verges-proof.json.
+
+### W100 Market west work returns
+
+Add &market-lane-returns to the existing joined town checkpoint. Replace the blank west return of Tinker Rook and the Arms shop with fitted stone bases, contrasting working shutters and genuinely inset bays. Keep front shop displays, roofs and rear public doors as they were.
+
+Player-height matched evidence: market-lane-returns-proof.json.
