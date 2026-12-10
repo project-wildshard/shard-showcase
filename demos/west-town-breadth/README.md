@@ -1245,3 +1245,9 @@ Matched scene evidence: town-street-links-proof.json.
 Add &range-drinking-courts to the preceding joined review checkpoints. Rebuild the water houses' upper fronts with stepped masses and stone-lined recesses. Keep the original fountain and doors, roofs, grade and source collision.
 
 Matched scene evidence: range-drinking-courts-proof.json.
+
+### W145 West Gate wheel-worn limestone carriageway
+
+Add &west-gate-carriageway to the preceding joined review checkpoints. Replace the West Gate central patterned road with worn fitted limestone, fading into the original road at both ends. Preserve the 12 m passage and established native grade and collision.
+
+Matched scene evidence: west-gate-carriageway-proof.json.
