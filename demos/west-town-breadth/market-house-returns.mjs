@@ -1,3 +1,4 @@
+import {carveNorthServiceGallery} from './north-service-gallery.mjs';
 import {frameEastWeaversJetty} from './east-weavers-jetty.mjs';
 import * as T from 'three';
 import {drafter,frontWall,prism,roof,surf,tag} from './rebuilt-block.mjs';
@@ -97,7 +98,7 @@ function keyFace(d,e,side,w,h,t){
  }
  return {closedDeepOpenings:slots.length,cutFoundationBlocks:fitted,centreDoor:wantsDoor};
 }
-export function rebuildMarketHouseReturns({scene,base,lots,floorY,eastGrounding=false,eastWeaversJetty=false}){
+export function rebuildMarketHouseReturns({scene,base,lots,floorY,eastGrounding=false,eastWeaversJetty=false,northServiceGallery=false}){
  const groups=new Map(),root=new T.Group(),result=[],access=[];
  root.name='Market-side pair of repaired house returns';
  base.traverse(o=>{
@@ -115,6 +116,7 @@ export function rebuildMarketHouseReturns({scene,base,lots,floorY,eastGrounding=
    const t=new T.Matrix4().makeRotationY(y).setPosition(x,0,z);
    const doors=side==='south'||side==='north';
    if(eastWeaversJetty&&e.id===23&&side==='east')faces.push({side,...frameEastWeaversJetty({d,t,lot:l,width,prism,surf})});
+   else if(northServiceGallery&&e.id===25&&side==='north')faces.push({side,...carveNorthServiceGallery({d,t,w:width,h:l.h,s:e,prism,surf,frontWall})});
    else if(side===e.focus||(eastGrounding&&e.id===25&&side==='east'))faces.push({side,...keyFace(d,e,side,width,l.h,t)});
    else{
     frontWall(d,width,l.h,t,e,{doors,back:side==='north',short:!doors});

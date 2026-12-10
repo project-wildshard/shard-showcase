@@ -1,0 +1,87 @@
+{
+  "scope": "Replace the flat stock upper bands of Market House 25\u2019s north wall with a five-bay timber gallery, fitted stone brackets, a thin sloped metal canopy and three truly cut high arched vents. Keep the old entrance, other three walls, original roof and collision.",
+  "unchangedTownFloorSamples": 1929,
+  "evidence": "matched player-height Chromium and independently repeated original portrait renderer; staged review only",
+  "captures": {
+    "desktop": {
+      "measurements": {
+        "side": "north",
+        "centreDoor": true,
+        "retainedDoorArch": [
+          0,
+          0.048,
+          1.74,
+          0.9
+        ],
+        "retainedRoof": true,
+        "originalCollision": true,
+        "galleryBays": 5,
+        "glazingPanes": 10,
+        "upperArchCuts": 3,
+        "louvers": 18,
+        "maxProjection": 0.362
+      },
+      "views": [
+        {
+          "view": "audit-east-house25-north",
+          "seat": {
+            "name": "audit-east-house25-north",
+            "eye": [
+              -43.24,
+              1.7700000002980232,
+              -34.71
+            ],
+            "target": [
+              -48.51,
+              4.01,
+              -31.79
+            ],
+            "ground": 0.07000000029802322
+          },
+          "beforeSha256": "a80054cdb4ff3477161896e115ac1c2eeb010ee3232f97319c27db73a72a15c8",
+          "afterSha256": "752661c6c867dd6f5b2652e8ae82da781974f7c7ffea83797f9ff962217681b0"
+        }
+      ]
+    },
+    "portrait": {
+      "measurements": {
+        "side": "north",
+        "centreDoor": true,
+        "retainedDoorArch": [
+          0,
+          0.048,
+          1.74,
+          0.9
+        ],
+        "retainedRoof": true,
+        "originalCollision": true,
+        "galleryBays": 5,
+        "glazingPanes": 10,
+        "upperArchCuts": 3,
+        "louvers": 18,
+        "maxProjection": 0.362
+      },
+      "views": [
+        {
+          "view": "audit-east-house25-north",
+          "seat": {
+            "name": "audit-east-house25-north",
+            "eye": [
+              -43.24,
+              1.7700000002980232,
+              -34.71
+            ],
+            "target": [
+              -48.51,
+              4.01,
+              -31.79
+            ],
+            "ground": 0.07000000029802322
+          },
+          "beforeSha256": "90d1d7e388168a38412a2c404c4e04f829f63a875912b410c4f59a013eb1a38a",
+          "afterSha256": "ba8b021854504daa5190f7cefff3e3cd3797e4452cd87ed1c9b2038309ec4325"
+        }
+      ]
+    }
+  }
+}

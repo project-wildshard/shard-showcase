@@ -1363,3 +1363,9 @@ Matched evidence and geometry/material audit: civic-obelisk-works-proof.json.
 Add &civic-board-shelters to the preceding joined review checkpoints. Give the two large plaza notice boards distinct fitted roofs, with slates, timber rafters and protected faces. Preserve old stand labels, posts, interaction surfaces and native collision.
 
 Matched evidence and geometry/material audit: civic-board-shelters-proof.json.
+
+### W165 Carve an elevated north gallery on Market House 25
+
+Add &north-service-gallery to the preceding joined review checkpoints. Replace the flat stock upper bands of Market House 25’s north wall with a five-bay timber gallery, fitted stone brackets, a thin sloped metal canopy and three truly cut high arched vents. Keep the old entrance, other three walls, original roof and collision.
+
+Matched evidence and geometry/material audit: north-service-gallery-proof.json.
