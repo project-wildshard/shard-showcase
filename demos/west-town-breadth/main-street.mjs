@@ -1,3 +1,4 @@
+import {leaseWestElevation} from './lease-west-elevations.mjs';
 import {guildUpperCuts,fitGuildUpperHall} from './market-upper-fronts.mjs';
 import {buildWeighHouseRear} from "./weigh-house-rear.mjs";
 import {joineryYardElevation} from "./joinery-yard-elevation.mjs";
@@ -134,7 +135,7 @@ function layEdges(d,floorY){
  }
  return {bounds,stones,samples,maxOffset:.025};
 }
-export function renovateMainStreet({scene,base,lots,floorY,leaseSides=false,joineryYard=false,weighHouseRear=false,civicRoofSeats=false,marketUpperFronts=false}){
+export function renovateMainStreet({scene,base,lots,floorY,leaseSides=false,joineryYard=false,weighHouseRear=false,civicRoofSeats=false,marketUpperFronts=false,leaseWest=false}){
  const ids=new Set(trades.map(h=>h.id)),counts=new Map(),hidden=[];
  const signs=[];
  base.traverse(o=>{
@@ -146,7 +147,7 @@ export function renovateMainStreet({scene,base,lots,floorY,leaseSides=false,join
   hidden.push(o);counts.set(n,(counts.get(n)??0)+1);
  });
  if(counts.size!==trades.length)throw Error('Missing an original Main Street lot');
- const d=drafter(),work=[],sides=[],yard=[],weigh=[],roofSeats=[],upperHalls=[]; d.notices=[];
+ const d=drafter(),work=[],sides=[],yard=[],weigh=[],roofSeats=[],upperHalls=[],westWalls=[]; d.notices=[];
  for(const s of trades){
   const l=lots[s.id-1],w=l.x1-l.x0-.72,k=l.z1-l.z0-.72,cx=(l.x0+l.x1)/2,cz=(l.z0+l.z1)/2;
   for(const [face,r,x,z,width] of [['north',Math.PI,cx,l.z0+.36,w],['south',0,cx,l.z1-.36,w],['east',Math.PI*.5,l.x1-.36,cz,k],['west',-Math.PI*.5,l.x0+.36,cz,k]]){
@@ -156,21 +157,26 @@ export function renovateMainStreet({scene,base,lots,floorY,leaseSides=false,join
    else if(weighHouseRear&&s.id===5&&face==="south")weigh.push({lot:s.id,face,...buildWeighHouseRear({d,t,w:width,h:l.h,s,prism,frontWall})});
    else {
     if(leaseSides){const side=leaseSideWall(d,s,face,width,l.h,t,prism);if(side){sides.push(side);continue;}}
-    const cross=face==='east'||face==='west';
-    frontWall(d,width,l.h,t,s,{doors:!cross,short:cross,back:true});
-    // Corner returns are building elevations, not the blank sides of shop boxes.
-    if(cross){
-     const frame=C(s.oak),ash=C(s.base),trim=C(s.trim),port=face==='west'?-.75:.94;
-     const box=(m,w,h,k,x,y,z,c)=>d.box(m,w,h,k,x,y,z,c,t);
-     box('limestone',width,.11,.21,0,3.36,.053,ash);
-     box('oak',1.44,2.02,.075,port,1.34,.026,frame.clone().multiplyScalar(.64));
-     for(let i=0;i<10;i++)box('oak',.126,1.85,.088,port+(i-4.5)*.139,1.34,.064,frame.clone().multiplyScalar(.80+.26*unit(s.id*17+i)));
-     for(const side of [-1,1]){
-      box('limestone',.14,2.12,.19,port+side*.753,1.36,.073,trim);
-      box('limestone',1.66,.100,.235,port,1.36+side*1.06,.073,trim);
-      box('oak',.18,.42,.17,side*(width/2-.34),3.16,.058,frame);
+    const stock=q=>{
+     const cross=face==='east'||face==='west';
+     frontWall(q,width,l.h,t,s,{doors:!cross,short:cross,back:true});
+     // Corner returns are building elevations, not the blank sides of shop boxes.
+     if(cross){
+      const frame=C(s.oak),ash=C(s.base),trim=C(s.trim),port=face==='west'?-.75:.94;
+      const box=(m,w,h,k,x,y,z,c)=>q.box(m,w,h,k,x,y,z,c,t);
+      box('limestone',width,.11,.21,0,3.36,.053,ash);
+      box('oak',1.44,2.02,.075,port,1.34,.026,frame.clone().multiplyScalar(.64));
+      for(let i=0;i<10;i++)box('oak',.126,1.85,.088,port+(i-4.5)*.139,1.34,.064,frame.clone().multiplyScalar(.80+.26*unit(s.id*17+i)));
+      for(const side of [-1,1]){
+       box('limestone',.14,2.12,.19,port+side*.753,1.36,.073,trim);
+       box('limestone',1.66,.100,.235,port,1.36+side*1.06,.073,trim);
+       box('oak',.18,.42,.17,side*(width/2-.34),3.16,.058,frame);
+      }
      }
-    }
+    };
+    if(leaseWest&&face==='west'&&(s.id===4||s.id===5)){
+     westWalls.push(d.preserveShading(stock,()=>leaseWestElevation({d,t,w:width,h:l.h,id:s.id,prism})));
+    }else stock(d);
    }
   }
   const {bearing,fittedHips,seat}=roof(d,{...s,seatChimney:true,fitHipRidge:true,tradeEaveBearing:civicRoofSeats,fitHipEdges:civicRoofSeats},l.h,w,k,new T.Matrix4().makeTranslation(cx,0,cz));
@@ -187,5 +193,5 @@ export function renovateMainStreet({scene,base,lots,floorY,leaseSides=false,join
  group.name='Main Street lease lots: dressed approaches, different roof frames';
  const triangles=d.attach(group);group.add(...d.notices);scene.add(group);
  for(const o of hidden)o.visible=false;
- return {...(upperHalls.length?{upperHalls}:{}),work,...(civicRoofSeats?{roofSeats}:{}),preservedLots:[1,2,6],supportCount:supports.length,retiredSigns:signs,edges,triangles,...(leaseSides?{leaseSides:sides}:{}),...(joineryYard?{joineryYard:yard}:{}),...(weighHouseRear?{weighHouseRear:weigh}:{}),nativeGeometryChanged:false};
+ return {...(upperHalls.length?{upperHalls}:{}),work,...(civicRoofSeats?{roofSeats}:{}),preservedLots:[1,2,6],supportCount:supports.length,retiredSigns:signs,edges,triangles,...(leaseSides?{leaseSides:sides}:{}),...(joineryYard?{joineryYard:yard}:{}),...(weighHouseRear?{weighHouseRear:weigh}:{}),...(westWalls.length?{westWalls}:{}),nativeGeometryChanged:false};
 }

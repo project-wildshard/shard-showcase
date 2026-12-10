@@ -2004,3 +2004,15 @@ public camera seats for the four shop corners and checks their native
 ground support. The Rook southeast seat is a supplemental angle.
 Run `node market-corner-bearings-test.mjs` with the demo dependencies.
 Scene and paired capture evidence: `market-corner-bearings-proof.json`.
+
+### W248 Joinery and Weigh House west elevations
+
+Add `&lease-west-elevations` to the staged Main Street study. The vacant
+joinery uses a timber jetty and glazed bench bays; the former weigh house
+uses a low structural stone arcade vocabulary with recessed shutter and
+door reveals. The existing door axis, roof and native walk are unchanged.
+The west face is replaced once per lot; every other facade keeps its
+previous tint sequence. Pass `&lease-west-review` for the fixed archived
+Weigh House test seat and use the existing `bay-04-west` view for Joinery.
+Run `node lease-west-elevations-test.mjs` with the demo dependencies.
+Paired staged evidence is in `lease-west-elevations-proof.json`.

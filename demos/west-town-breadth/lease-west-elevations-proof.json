@@ -1,0 +1,263 @@
+{
+  "scope": "Joinery and Weigh House west returns. Matched walking-height staged Chromium.",
+  "nativeAssetSHA256": "a44a46cd472c11b2a37b78fbdeda7a6908b6e754af8f4a458a150fb395c0f2f5",
+  "routeProbeSamples": 1929,
+  "canonicalPortraitMatches": true,
+  "geometryTest": [
+    {
+      "lot": 4,
+      "floors": 245,
+      "apertures": 15,
+      "minRecess": 0.25799621582031307,
+      "counts": {
+        "plaster": 124,
+        "limestone": 1796,
+        "oak": 744,
+        "iron": 48,
+        "glass": 156
+      }
+    },
+    {
+      "lot": 5,
+      "floors": 245,
+      "apertures": 18,
+      "minRecess": 0.39700378417968807,
+      "counts": {
+        "plaster": 492,
+        "limestone": 8212,
+        "oak": 612,
+        "iron": 72,
+        "glass": 288
+      }
+    }
+  ],
+  "scene": [
+    {
+      "lot": 4,
+      "west": true,
+      "closedDoorAxis": -0.75,
+      "cuts": [
+        {
+          "u": -0.75,
+          "w": 1.44,
+          "a": 0.33,
+          "s": 2.29,
+          "r": 0,
+          "kind": "door"
+        },
+        {
+          "u": -3.86,
+          "w": 1.28,
+          "a": 1.04,
+          "s": 2.29,
+          "r": 0,
+          "kind": "shutter"
+        },
+        {
+          "u": 2.7,
+          "w": 2.38,
+          "a": 0.98,
+          "s": 2.35,
+          "r": 0,
+          "kind": "work"
+        },
+        {
+          "u": -3.84,
+          "w": 1.3,
+          "a": 4.49,
+          "s": 5.86,
+          "r": 0
+        },
+        {
+          "u": 2.34,
+          "w": 3.19,
+          "a": 4.18,
+          "s": 6.05,
+          "r": 0
+        }
+      ],
+      "stoneBlocks": 62,
+      "revealDepth": 0.466,
+      "projection": 0.365,
+      "roofUnchanged": true
+    },
+    {
+      "lot": 5,
+      "west": true,
+      "closedDoorAxis": -0.75,
+      "cuts": [
+        {
+          "u": -0.75,
+          "w": 1.44,
+          "a": 0.33,
+          "s": 2.04,
+          "r": 0.31,
+          "kind": "door"
+        },
+        {
+          "u": -3.95,
+          "w": 1.13,
+          "a": 1.08,
+          "s": 1.8,
+          "r": 0.27,
+          "kind": "shutter"
+        },
+        {
+          "u": 2.81,
+          "w": 1.55,
+          "a": 1.04,
+          "s": 1.93,
+          "r": 0.31,
+          "kind": "shutter"
+        },
+        {
+          "u": -3.44,
+          "w": 1.33,
+          "a": 4.31,
+          "s": 5.41,
+          "r": 0.23
+        },
+        {
+          "u": -0.17,
+          "w": 1.16,
+          "a": 4.48,
+          "s": 5.7,
+          "r": 0.23
+        },
+        {
+          "u": 3.14,
+          "w": 1.3,
+          "a": 4.29,
+          "s": 5.39,
+          "r": 0.26
+        }
+      ],
+      "stoneBlocks": 211,
+      "revealDepth": 0.605,
+      "projection": 0.202,
+      "roofUnchanged": true
+    }
+  ],
+  "cameraSupport": {
+    "bay-04-west": {
+      "name": "bay-04-west",
+      "eye": [
+        -102,
+        1.712000000104308,
+        12
+      ],
+      "target": [
+        -89,
+        2.66,
+        12
+      ],
+      "ground": 0.012000000104308128
+    },
+    "street-lot-05-west": {
+      "eye": [
+        -126.6,
+        1.712000000104308,
+        12
+      ],
+      "aim": [
+        -120,
+        2.66,
+        12
+      ],
+      "f": 72,
+      "support": 0.012000000104308128
+    }
+  },
+  "frames": {
+    "bay-04-west": {
+      "desktop": {
+        "beforeSHA256": "94f29e41596be46079f2f411ee6a0f0bce78364f0a449080dcc605c0b3cd219e",
+        "afterSHA256": "79f8e79c64e38fbf5c7c1f312e619cd4a506db38c3c3edc9c816d5b61796e173",
+        "changedRgbPixels": 134369,
+        "exactRgbUnchanged": false,
+        "bounds": [
+          396,
+          193,
+          883,
+          538
+        ]
+      },
+      "portrait": {
+        "beforeSHA256": "74f650bfa19006ed59c716b4baa6b1bd0ca74bbe36813622429257ba1508d416",
+        "afterSHA256": "1d526da6017572374c47cd2dd7cd1770dcbda616076411339bc6919aafb4fc67",
+        "changedRgbPixels": 114054,
+        "exactRgbUnchanged": false,
+        "bounds": [
+          0,
+          199,
+          389,
+          497
+        ]
+      }
+    },
+    "street-lot-05-west": {
+      "desktop": {
+        "beforeSHA256": "d78483a0ed25fea549fffc5d5bc98518e9dc2f7de932c8f45127e7c1ada490e2",
+        "afterSHA256": "a6cbb8a1bbec8709ab7a182b41fd78111281a11e32b0e6b681bfb50bc6a2b015",
+        "changedRgbPixels": 380328,
+        "exactRgbUnchanged": false,
+        "bounds": [
+          206,
+          90,
+          1073,
+          576
+        ]
+      },
+      "portrait": {
+        "beforeSHA256": "aab28dbd74b8cb15f6d7b7363548edbe8c26791a9f9bfc1c2b5f694ad1a9566d",
+        "afterSHA256": "ebc9c559efc4c854cde0984ac353cd6d813e413764e898dd0394dd8970f77fcb",
+        "changedRgbPixels": 188747,
+        "exactRgbUnchanged": false,
+        "bounds": [
+          0,
+          92,
+          389,
+          592
+        ]
+      }
+    },
+    "town-park": {
+      "desktop": {
+        "beforeSHA256": "893165df887161a895d2cbdbad041f676f5539bb517e170ba9affb75a4428577",
+        "afterSHA256": "893165df887161a895d2cbdbad041f676f5539bb517e170ba9affb75a4428577",
+        "changedRgbPixels": 0,
+        "exactRgbUnchanged": true,
+        "bounds": null
+      },
+      "portrait": {
+        "beforeSHA256": "7372ab9fbd03f6f3b983587684739df297b1454246a8f4835b1cbbba811df694",
+        "afterSHA256": "7372ab9fbd03f6f3b983587684739df297b1454246a8f4835b1cbbba811df694",
+        "changedRgbPixels": 0,
+        "exactRgbUnchanged": true,
+        "bounds": null
+      }
+    }
+  },
+  "regrades": [
+    {
+      "lot": "W0b-LOT-04",
+      "key": "bay-04-west",
+      "before": 4.0,
+      "after": 4.4,
+      "reason": "The wide glazed bench bays and continuous timber jetty make a workshop legible, though the shaded wall and apron still read flat."
+    },
+    {
+      "lot": "W0b-LOT-05",
+      "key": "street-lot-05-west",
+      "before": 4.0,
+      "after": 4.5,
+      "reason": "The continuous stone base and deep arched loading openings distinguish this from the timber shop; the unformed apron still weakens the arrival."
+    }
+  ],
+  "coverage": {
+    "total": 426,
+    "belowFive": 234,
+    "ungraded": 192,
+    "cleared": 0
+  }
+}
