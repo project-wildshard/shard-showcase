@@ -1,0 +1,302 @@
+{
+  "scope": "Matched staged Chromium eye-height photos. Original collision, floor and gate layout unchanged; not native gameplay.",
+  "independentGeometry": {
+    "ground": {
+      "mesh": "source_ground_plane_and_added_circulation",
+      "nativeMaterial": "W0b sand",
+      "vertices": 24,
+      "originalGeometry": true,
+      "collisionChanged": false,
+      "faceSidePaving": [
+        [
+          -78.31,
+          -64.04,
+          46.96,
+          49.01
+        ],
+        [
+          -65.82,
+          -51.88,
+          45.04,
+          47.98
+        ]
+      ]
+    },
+    "sourceGLB": "a44a46cd472c11b2a37b78fbdeda7a6908b6e754af8f4a458a150fb395c0f2f5",
+    "floorSamples": 198,
+    "originalGeometry": true,
+    "allNonSouthFacesIdentical": true,
+    "withinOriginalLotEnvelope": true,
+    "unchangedOutsideSouthTriangleHashes": [
+      "ce2c251f750c35050d3d4f6a9fa3e9e4a2b62f101ba0796dd2cde565f2393147",
+      "952cdadc21edbe2b497f799dd93ae6a0625c07b26f9273aa0a88bff6c6579c7d"
+    ],
+    "southFaces": [
+      {
+        "edge": "south",
+        "originalFront": [
+          -71.5,
+          47.07
+        ],
+        "width": 12.14,
+        "originalCenterDoor": true,
+        "drying": {
+          "closedDryingBay": 1,
+          "openTimberRack": 1,
+          "originalDoor": true,
+          "originalUpperWindows": true,
+          "widestOpening": 3.72698,
+          "maxEditedProjection": 0.367
+        }
+      },
+      {
+        "edge": "south",
+        "originalFront": [
+          -58.5,
+          45.07
+        ],
+        "width": 12.14,
+        "originalCenterDoor": true,
+        "loading": {
+          "draft": {
+            "draftArches": 2,
+            "firedStoneUnits": 74,
+            "recessedGrilleBars": 26,
+            "originalDoor": true,
+            "loadingBaysKept": true,
+            "maxEditedProjection": 0.245
+          },
+          "oldDoor": [
+            0,
+            0.048,
+            1.8,
+            2.64
+          ],
+          "lowerBays": 2,
+          "atticVents": 2,
+          "firedClayUnits": 153,
+          "retainedOriginalRoof": true,
+          "retainedOriginalFloor": true,
+          "visualOnly": true,
+          "maxProjection": 0.248
+        }
+      }
+    ]
+  },
+  "updatedSouthReturns": [
+    {
+      "edge": "south",
+      "originalFront": [
+        -71.5,
+        47.07
+      ],
+      "width": 12.14,
+      "originalCenterDoor": true,
+      "drying": {
+        "closedDryingBay": 1,
+        "openTimberRack": 1,
+        "originalDoor": true,
+        "originalUpperWindows": true,
+        "widestOpening": 3.72698,
+        "maxEditedProjection": 0.367
+      }
+    },
+    {
+      "edge": "south",
+      "originalFront": [
+        -58.5,
+        45.07
+      ],
+      "width": 12.14,
+      "originalCenterDoor": true,
+      "loading": {
+        "draft": {
+          "draftArches": 2,
+          "firedStoneUnits": 74,
+          "recessedGrilleBars": 26,
+          "originalDoor": true,
+          "loadingBaysKept": true,
+          "maxEditedProjection": 0.245
+        },
+        "oldDoor": [
+          0,
+          0.048,
+          1.8,
+          2.64
+        ],
+        "lowerBays": 2,
+        "atticVents": 2,
+        "firedClayUnits": 153,
+        "retainedOriginalRoof": true,
+        "retainedOriginalFloor": true,
+        "visualOnly": true,
+        "maxProjection": 0.248
+      }
+    }
+  ],
+  "yardPaving": {
+    "mesh": "source_ground_plane_and_added_circulation",
+    "nativeMaterial": "W0b sand \u00b7 Continuous gate paving \u00b7 Movers trade finish \u00b7 curtain footway edge \u00b7 seated limestone \u00b7 junction setts \u00b7 north delivery bedding",
+    "vertices": 24,
+    "originalGeometry": true,
+    "collisionChanged": false,
+    "faceSidePaving": [
+      [
+        -78.31,
+        -64.04,
+        46.96,
+        49.01
+      ],
+      [
+        -65.82,
+        -51.88,
+        45.04,
+        47.98
+      ]
+    ]
+  },
+  "unchangedOtherReceipts": true,
+  "canonicalPortraitBytesMatch": true,
+  "receiptRouteSupportSamples": 1929,
+  "review": {
+    "sawyer-wall-corner": {
+      "before": 3.5,
+      "after": 4.1,
+      "update": false,
+      "why": "Better at this spot: an actual timber drying bay with a continuous footway instead of bare plaster and tan ground. The narrow angle cannot grade the full south face."
+    },
+    "south-cross-36-return": {
+      "update": false,
+      "why": "Supplemental close view, not a separate facet or an accepted full-face grade."
+    },
+    "kiln-court-lower": {
+      "update": false,
+      "why": "Player-height close evidence for the two new draft arches, with the center door kept."
+    },
+    "new-face-37-south": {
+      "area": "W0b-LOT-37",
+      "facet": "south",
+      "ledgerBefore": 4.4,
+      "before": 4.4,
+      "after": 4.6,
+      "update": true,
+      "why": "The uneven draft arches and dark grilles enliven the lower half beneath the existing loading arches. The narrow sightline and hard-edged wall above still limit the grade."
+    },
+    "south-cross-court": {
+      "update": false,
+      "why": "Adjoining court context; blank wall and existing lane untouched apart from the rebuilt returns and their bedding at entry."
+    }
+  },
+  "frames": {
+    "sawyer-wall-corner": {
+      "desktop": {
+        "before": "b73a0d71fc0ad74012486c5bfb27a442015a553f3a467cead26b839893c889ab",
+        "after": "7ebc712db10499eef41a9fdf24add7863e98a36d5dce6583f422da6d3afe0084",
+        "pixelsOver3RGB": 490961,
+        "bounds": [
+          0,
+          0,
+          925,
+          739
+        ]
+      },
+      "portrait": {
+        "before": "62d8851c4d30ec8ed17086663c3d8db605dffba66901f2bdfbb157e1fe48c358",
+        "after": "f43adf67a3ade62c891812b5f5410f34c4489bbb014e209c1941900c516afad4",
+        "pixelsOver3RGB": 159851,
+        "bounds": [
+          0,
+          0,
+          389,
+          759
+        ]
+      }
+    },
+    "south-cross-36-return": {
+      "desktop": {
+        "before": "3a9bec8d37d2d4f63edbbe4611da5f1bdd2c12570b180745fee17e87175e947b",
+        "after": "96604ca298da2d2721e27adf7e344e1f938be8c6b6d6e02bcdd520c5aa4120c2",
+        "pixelsOver3RGB": 672683,
+        "bounds": [
+          0,
+          0,
+          1242,
+          739
+        ]
+      },
+      "portrait": {
+        "before": "172ad9a5b3e58296f34211f0d4ee5c6eccd80491e61872c913db57e25ede0f0d",
+        "after": "cc3235dc03c81e2ec58d1933440365d22847f4a091014bd68aa867d1c1f36d47",
+        "pixelsOver3RGB": 254799,
+        "bounds": [
+          0,
+          32,
+          389,
+          759
+        ]
+      }
+    },
+    "kiln-court-lower": {
+      "desktop": {
+        "before": "cda6ea9b51ac760299e7e44c3593e59019860fa1fbe9bab0f24812bec6bc34c4",
+        "after": "91aa40cb6fabd04fb6125f98a329e460f9dd0602b0c2de6c55ba76b9029992f6",
+        "pixelsOver3RGB": 225546,
+        "bounds": [
+          0,
+          64,
+          910,
+          739
+        ]
+      },
+      "portrait": {
+        "before": "553a7eb3b2d9221fcf683d4c82fcfe6b6b4fd7ce9a69a14f2713129fede5fd63",
+        "after": "742ac695141aa0dafb284a21e80e4cfbdf02400384cd2b3c96001094326048ca",
+        "pixelsOver3RGB": 64961,
+        "bounds": [
+          0,
+          205,
+          389,
+          759
+        ]
+      }
+    },
+    "new-face-37-south": {
+      "desktop": {
+        "before": "2611110e28fe4664d593a50d3e9b48cc60062ba57c8ab94489364d01f8578d08",
+        "after": "76501ef8f0c57e082b733f5e77bdac030de16482635aafdf869fc1f52070c41c",
+        "pixelsOver3RGB": 68738,
+        "bounds": [
+          41,
+          538,
+          766,
+          739
+        ]
+      },
+      "portrait": {
+        "before": "917dfb97d5b6d675710446375b96ba217cdaca80b45eb6dc333072ffb2ba472c",
+        "after": "6cca463fd36516f1661f811b8d9862ce725e2e695c5c011293e73bbf3aa3a153",
+        "pixelsOver3RGB": 12017,
+        "bounds": [
+          0,
+          562,
+          325,
+          759
+        ]
+      }
+    },
+    "south-cross-court": {
+      "desktop": {
+        "before": "7afe37700db07e35dc7d985529f504e3c90815b3d0bebe9cfc02d18c4a899b35",
+        "after": "7afe37700db07e35dc7d985529f504e3c90815b3d0bebe9cfc02d18c4a899b35",
+        "pixelsOver3RGB": 0,
+        "bounds": null
+      },
+      "portrait": {
+        "before": "74ae0c1ae0e14812683c6d91b78b2f854c2895066a8e6daa1a6bf4229e9b6246",
+        "after": "74ae0c1ae0e14812683c6d91b78b2f854c2895066a8e6daa1a6bf4229e9b6246",
+        "pixelsOver3RGB": 0,
+        "bounds": null
+      }
+    }
+  }
+}

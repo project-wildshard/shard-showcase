@@ -98,7 +98,7 @@ House roof along the documented arrival line, and from eye height
 on its actual deck. The arrival is a staged midair camera rather
 than a native traversal replay. The landed camera ray checks only
 the original roof support, not the cable. The source route and deck
-stay unchanged. Run `node preview/envelope-test.mjs` after staging;
+stay unchanged above the ground. Run `node preview/envelope-test.mjs` after staging;
 envelope-proof.json records the matched mobile and desktop captures.
 
 ## Wave 05: three outside approaches
@@ -1535,7 +1535,7 @@ cap that takes the existing oak canopy. Their inside faces preserve the
 with shallow color-only wheel wear. Park Gate's exterior drive transitions
 from sandstone to gravel and a soft shoulder against a curved meadow
 verge. Every floor treatment runs on original support triangles. Collision,
-gate lintels, the landscape GLB and gameplay are unchanged. Run
+gate lintels, the landscape GLB and gameplay are unchanged above the ground. Run
 `node demos/west-town-breadth/southern-gate-fabric-test.mjs` with the demo's
 Three.js dependency for an independent original-floor and pier-envelope
 check. Compare the matched desktop and portrait views in the proof.
@@ -1555,3 +1555,17 @@ Run `node demos/west-town-breadth/market-working-lofts-test.mjs` with
 the demo's Three.js dependency; see the proof for matched player-height
 desktop and phone captures. This pass is staged architecture, not a
 playable upper story.
+
+### W199 South Cross working returns
+
+Append `&south-cross-working-returns` to the preceding joined review.
+The sawyer's south face now has a recessed open drying rack and a closed
+plank bay with heavy shelves and swept rain hoods. The kiln's south face
+now has unequal round-headed lower draft openings with splayed brickwork
+and recessed iron grilles. Worn stone paving ties both yards together on
+original ground triangles. Both retain the central arch and door, existing
+upper openings, roof, original route and native collision. The edited
+volumes sit inside the lot envelope. Only the two south elevations were
+changed above the ground. Run `node demos/west-town-breadth/south-cross-working-returns-test.mjs`
+against the demo's Three.js dependency for original floor and model
+checks. The sawyer lane is tight; no crop by itself passes the full wall.

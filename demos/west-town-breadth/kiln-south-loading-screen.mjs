@@ -1,3 +1,4 @@
+import {kilnDraftCuts,fitKilnDraftReturn} from "./south-cross-working-returns.mjs";
 import * as T from 'three';
 
 const c=x=>new T.Color(x);
@@ -10,7 +11,7 @@ const profile=(x0,x1,sill,head,rise)=>{
 
 // A former loading elevation: a long baked-clay relieving band over two
 // unequal openings, with a closed drying screen and a recessed loading shutter.
-export function kilnLoadingScreen({d,t,w,h,s,prism,frontWall}){
+export function kilnLoadingScreen({d,t,w,h,s,prism,frontWall,working=false}){
  if(w<8.1||h<8.3)throw Error('Kiln loading screen outside original face');
  const clay=c('#8f6049'),mortar=c('#58443b'),stone=c('#9b8a74'),oak=c('#655248'),soot=c('#404039'),iron=c('#555651');
  const slot=[
@@ -23,7 +24,7 @@ export function kilnLoadingScreen({d,t,w,h,s,prism,frontWall}){
  const box=(m,w,h,l,x,y,z,tone)=>d.box(m,w,h,l,x,y,z,tone,t);
  // The base wall builder contributes the exact old arch cut, door, threshold,
  // weathered foundation, quoins and eave, but no stock windows.
- frontWall(d,w,h,t,{...s,sets:[]},{doors:true,back:true,serviceFace:{cuts}});
+ frontWall(d,w,h,t,{...s,sets:[]},{doors:true,back:true,serviceFace:{cuts:working?[...cuts,...kilnDraftCuts(w)]:cuts}});
  for(const [i,o] of [...slot,...vents].entries()){
   const {l,r,b,k,a}=o,mid=(l+r)/2,rad=(r-l)/2;
   p('oak',profile(l-.003,r+.003,b-.003,k,a+.003),-.362,-.313,soot.clone().multiplyScalar(i<2?.81:.74),i+30);
@@ -78,5 +79,6 @@ export function kilnLoadingScreen({d,t,w,h,s,prism,frontWall}){
    p('limestone',[[u-r,y+.018],[u+r,y],[u+r-.019,y+.324],[u-r+.009,y+.317]],-.052,.100,stone.clone().multiplyScalar(.77+.33*hash(row*89+side*17)),710+row+side*17);
   }
  }
- return {oldDoor:[0,.048,1.8,2.64],lowerBays:slot.length,atticVents:vents.length,firedClayUnits:bond,retainedOriginalRoof:true,retainedOriginalFloor:true,visualOnly:true,maxProjection:.248};
+ const draft=working?fitKilnDraftReturn({d,t,w}):null;
+ return {...(draft?{draft}:{}),oldDoor:[0,.048,1.8,2.64],lowerBays:slot.length,atticVents:vents.length,firedClayUnits:bond,retainedOriginalRoof:true,retainedOriginalFloor:true,visualOnly:true,maxProjection:.248};
 }
