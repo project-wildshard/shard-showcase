@@ -1095,3 +1095,9 @@ Matched browser evidence: service-board-fronts-proof.json.
 Add &civic-lanterns after the preceding joined review checkpoints. Replace the four yellow cube lamps and square posts with cast iron, bronze caps and eight-sided lantern glass, within original footprint and height. No gameplay or light-rig change.
 
 Matched browser evidence: civic-lanterns-proof.json.
+
+### W120 Weigh, ZIP and Park ground junctions
+
+Add &market-cross-courts after the preceding joined review checkpoints. Join three visible bare source areas to existing streets and thresholds with fitted flagstones and shallow stone drains. No change to any doorway, facade, native surface or collision.
+
+Matched browser evidence: market-cross-courts-proof.json.
