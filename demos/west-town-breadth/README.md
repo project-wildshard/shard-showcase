@@ -734,3 +734,17 @@ New house meshes replace those two render envelopes only.
 See `south-cross-proof.json` for the matched staged Chromium views.
 The replacement is visual only. No passage, interaction, collider,
 catalogue listing or native build was changed.
+
+### W69 Movers Gate trade approach
+
+Add `&movers-trade` to the joined town-walk review. The existing stone
+throat now meets a worn gravel cartway that turns east toward the
+original entry court. Three low dry-stone runs define the shoulders and
+loading yard; planted clumps break up the seam to the original meadow.
+A canvas weigh stand sits behind the west loading wall, away from the
+course fixtures and cartway. It is visual only, not an interaction.
+
+`movers-trade-proof.json` records matched desktop and portrait
+Chromium, 265 additional checks on original local floor support, and
+the protected town route. Existing course assets and navigation did
+not move. The images are staged review evidence, not native gameplay.

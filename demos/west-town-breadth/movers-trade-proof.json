@@ -1,0 +1,318 @@
+{
+  "engine": "Installed Chromium, software-rendered WebGL. Matched desktop 1280\u00d7740 and portrait 390\u00d7760; no native device or frame-rate claim.",
+  "review": "movers-trade",
+  "comparisons": [
+    {
+      "layout": "desktop",
+      "retainedRouteFloorSamples": 1929,
+      "missing": 0,
+      "changed": {
+        "visualOnly": true,
+        "existingFixturesMoved": 0,
+        "road": [
+          [
+            -95,
+            -66
+          ],
+          [
+            -95,
+            -76
+          ],
+          [
+            -92,
+            -81
+          ],
+          [
+            -85,
+            -84
+          ],
+          [
+            -75,
+            -88
+          ]
+        ],
+        "routeSamples": 265,
+        "routeFloor": [
+          -1.1102230246251565e-16,
+          0.0900000035762788
+        ],
+        "walls": [
+          "west dry-stone fold",
+          "east drainage wall",
+          "west loading court"
+        ],
+        "weighCanopy": {
+          "envelope": [
+            -111.1,
+            -104.4,
+            -85.7,
+            -81.7
+          ],
+          "supports": [
+            {
+              "at": [
+                -110.8,
+                0,
+                -85.34
+              ],
+              "roadOffset": 18.354171188043335
+            },
+            {
+              "at": [
+                -110.8,
+                0,
+                -82.03
+              ],
+              "roadOffset": 16.911561134324646
+            },
+            {
+              "at": [
+                -104.69000000000001,
+                0,
+                -85.34
+              ],
+              "roadOffset": 13.114496805847663
+            },
+            {
+              "at": [
+                -104.69000000000001,
+                0,
+                -82.03
+              ],
+              "roadOffset": 11.411515855382547
+            }
+          ],
+          "triangles": {
+            "limestone": 48,
+            "oak": 228,
+            "iron": 48,
+            "linen": 1300
+          }
+        },
+        "stoneCount": 187,
+        "unsupportedWallStones": 0,
+        "minStoneCentreOffset": 4.916886318538137,
+        "aggregate": 160,
+        "planted": 62,
+        "draws": [
+          {
+            "bin": "masonry",
+            "triangles": 11220
+          },
+          {
+            "bin": "grit",
+            "triangles": 9600
+          },
+          {
+            "bin": "sedge",
+            "triangles": 930
+          }
+        ],
+        "finish": {
+          "meshes": 62,
+          "variants": 18
+        }
+      },
+      "frames": [
+        {
+          "view": "movers-out",
+          "beforeSha256": "dbe7299a06aad2dc87984e62bff22dbfc4c92696b7ed25d1d62847af132170e3",
+          "afterSha256": "a0b974a0a5fef6b2df2993fdb14fa0a136abbc1b7c7daf1c7999dbf38d0cf83f",
+          "beforeDraws": 901,
+          "afterDraws": 913
+        },
+        {
+          "view": "movers-trade-bend",
+          "beforeSha256": "40c2014e7a3bd14018a6d292f757bcf01749134bc3f486d5ce9b361c0b49dd68",
+          "afterSha256": "5d8e66099bef73ffff53d5f9c77963f49f40a0d0c0d9ee7b4ee2dd4a7298155b",
+          "beforeDraws": 986,
+          "afterDraws": 994
+        },
+        {
+          "view": "movers-trade-west",
+          "beforeSha256": "c45894f407f77c6ce9a8cd12e434215ab7b907b4d5983afbffe357ad25e5932a",
+          "afterSha256": "2ea646330ba8f0168806ddf9449263b1259f270f1f42a63262fcd62a2c4e6030",
+          "beforeDraws": 1626,
+          "afterDraws": 1638
+        },
+        {
+          "view": "movers-trade-east",
+          "beforeSha256": "92af4d18bca473b278fefaa9a22a0ae72b26777f3a675773750900ee7d4c4e3b",
+          "afterSha256": "4a97dd045b5c8dd9c9bb240dad61caa61b2945c2f4955c8a59d93178eb3dda56",
+          "beforeDraws": 1082,
+          "afterDraws": 1090
+        },
+        {
+          "view": "movers-return-facing-town",
+          "beforeSha256": "be698c23acfc57572c0da9e3414933bffa2eebcdd952b15f47dd48df734fa50c",
+          "afterSha256": "6dd97e2c0461389fc36847bb046ac8e4f8dd86bc42880f043a48a936f48e6cd1",
+          "beforeDraws": 907,
+          "afterDraws": 915
+        },
+        {
+          "view": "movers-threshold-arch",
+          "beforeSha256": "9338132e04d528b44fc49aa1b7664bf5dbb34551482010855503f93c2d53f6a1",
+          "afterSha256": "15f37fa16905f5586d01dbe69267f9d1dd57478b54ed2233856bd2f5cc44c6f9",
+          "beforeDraws": 1214,
+          "afterDraws": 1226
+        }
+      ]
+    },
+    {
+      "layout": "portrait",
+      "retainedRouteFloorSamples": 1929,
+      "missing": 0,
+      "changed": {
+        "visualOnly": true,
+        "existingFixturesMoved": 0,
+        "road": [
+          [
+            -95,
+            -66
+          ],
+          [
+            -95,
+            -76
+          ],
+          [
+            -92,
+            -81
+          ],
+          [
+            -85,
+            -84
+          ],
+          [
+            -75,
+            -88
+          ]
+        ],
+        "routeSamples": 265,
+        "routeFloor": [
+          -1.1102230246251565e-16,
+          0.0900000035762788
+        ],
+        "walls": [
+          "west dry-stone fold",
+          "east drainage wall",
+          "west loading court"
+        ],
+        "weighCanopy": {
+          "envelope": [
+            -111.1,
+            -104.4,
+            -85.7,
+            -81.7
+          ],
+          "supports": [
+            {
+              "at": [
+                -110.8,
+                0,
+                -85.34
+              ],
+              "roadOffset": 18.354171188043335
+            },
+            {
+              "at": [
+                -110.8,
+                0,
+                -82.03
+              ],
+              "roadOffset": 16.911561134324646
+            },
+            {
+              "at": [
+                -104.69000000000001,
+                0,
+                -85.34
+              ],
+              "roadOffset": 13.114496805847663
+            },
+            {
+              "at": [
+                -104.69000000000001,
+                0,
+                -82.03
+              ],
+              "roadOffset": 11.411515855382547
+            }
+          ],
+          "triangles": {
+            "limestone": 48,
+            "oak": 228,
+            "iron": 48,
+            "linen": 1300
+          }
+        },
+        "stoneCount": 187,
+        "unsupportedWallStones": 0,
+        "minStoneCentreOffset": 4.916886318538137,
+        "aggregate": 160,
+        "planted": 62,
+        "draws": [
+          {
+            "bin": "masonry",
+            "triangles": 11220
+          },
+          {
+            "bin": "grit",
+            "triangles": 9600
+          },
+          {
+            "bin": "sedge",
+            "triangles": 930
+          }
+        ],
+        "finish": {
+          "meshes": 62,
+          "variants": 18
+        }
+      },
+      "frames": [
+        {
+          "view": "movers-out",
+          "beforeSha256": "f2ad512bc0b5e3694f7d693bff9cbbf42cc374d713c7d761554744d57a75ad90",
+          "afterSha256": "f9a4e0953aa26589e8135952e7368fd89adc94666d7f68879e04bec52ae8a10c",
+          "beforeDraws": 348,
+          "afterDraws": 360
+        },
+        {
+          "view": "movers-trade-bend",
+          "beforeSha256": "3326454fde1d7f7f088b89012ad854fe8f2b0c4e2ad2423ffd789b14161277b2",
+          "afterSha256": "701eca3f54a2ee2e11d417c131606698afb269024fba29d6795a78703a5a9b06",
+          "beforeDraws": 617,
+          "afterDraws": 625
+        },
+        {
+          "view": "movers-trade-west",
+          "beforeSha256": "dd5df5e4d58a67523c81856fc9fe00fdd25bd7c2b7fab23b7b0b213160d4857a",
+          "afterSha256": "84645be15cda6843fc827c0a222a63dea28434edb1e4b640c1aa2c2ae2e1c167",
+          "beforeDraws": 596,
+          "afterDraws": 608
+        },
+        {
+          "view": "movers-trade-east",
+          "beforeSha256": "d4865250974dc504b07cfbfd4b42c7ffa7520257f5beacc96ebfa5ab456ee708",
+          "afterSha256": "906446c26c2da3d761cee0b11a4f2502b97872e5dd8168d7cd8887ddfe856085",
+          "beforeDraws": 597,
+          "afterDraws": 605
+        },
+        {
+          "view": "movers-return-facing-town",
+          "beforeSha256": "a327e07bc88a3792fcee530dcab21c453c6609603c02ca3f88ff505f30a2ffa4",
+          "afterSha256": "2676500e4847c70a1fc8605b853774cb11836b03e9a83f8991254db259025224",
+          "beforeDraws": 696,
+          "afterDraws": 704
+        },
+        {
+          "view": "movers-threshold-arch",
+          "beforeSha256": "3078539bc421913248ec77ba2448f8d02ca0010d13199e1952979ded9fcc7e2f",
+          "afterSha256": "9bf805fce46c8831c312187c5ad61aa1f353e7a58a16f240ad2fae3c335b623c",
+          "beforeDraws": 469,
+          "afterDraws": 481
+        }
+      ]
+    }
+  ]
+}
