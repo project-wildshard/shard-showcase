@@ -1149,3 +1149,9 @@ Matched browser evidence: range-shrub-forms-proof.json.
 Add &range-shade-grove after the preceding joined review checkpoints. Replace five faceted trees with branching trunks and individually shaped leaf clusters in their existing canopy envelope. Keep original benches, tree sites, source floor and collision. The review geometry is not native runtime integration.
 
 Matched browser evidence: range-shade-grove-proof.json.
+
+### W129 Range garden paths, islands and lawn
+
+Add &range-garden-floor after the preceding joined review checkpoints. Use metre-scaled packed gravel for the existing garden loop and mottled turf for the three planted islands and adjoining lawn. Material changes only; keep the original path surface, bench positions and native collision.
+
+Matched browser evidence: range-garden-floor-proof.json.
