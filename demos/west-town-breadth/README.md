@@ -887,3 +887,9 @@ Paired views and measurements: `south-ward-lane-proof.json`.
 Add `&park-side-court` to the joined review in checkpoint order. Join the uneven-looking paving shoulders beside the Park Gate loggias and the little public gap between the buildings. No original ground or route geometry changed.
 
 Paired views and measurements: `park-side-court-proof.json`.
+
+### W85 Range Yard cooperage
+
+Add `&range-yard-house` in checkpoint order for the joined town review. Replace the placeholder visual envelope of lot 44 with lime, freestone, a closed west loading hatch, and a joined tiled roof. The original parcel and gameplay collision stay untouched.
+
+Paired photos and measured original floor support are recorded in `range-yard-house-proof.json`.

@@ -1,0 +1,346 @@
+{
+  "scope": "Replace the placeholder visual envelope of lot 44 with lime, freestone, a closed west loading hatch, and a joined tiled roof. The original parcel and gameplay collision stay untouched.",
+  "proof": "Matched ground-supported Chromium views. Desktop 1280\u00d7740; phone shape 390\u00d7760. Not native gameplay.",
+  "views": [
+    {
+      "layout": "desktop",
+      "measurements": {
+        "lot": 44,
+        "faces": [
+          {
+            "face": "west",
+            "deepOpenings": 9,
+            "facing": 49,
+            "archCuts": 135
+          },
+          {
+            "face": "east"
+          },
+          {
+            "face": "north"
+          },
+          {
+            "face": "south"
+          }
+        ],
+        "hips": {
+          "fittedHips": {
+            "tiles": 1381,
+            "caps": 104,
+            "ridgeSpan": 12.605600000000003,
+            "hipDepth": 3.4271999999999996,
+            "roofPoints": [
+              -9.73,
+              10.5,
+              -4.68,
+              9.73,
+              10.5,
+              -4.68,
+              9.73,
+              10.5,
+              4.68,
+              -9.73,
+              10.5,
+              4.68,
+              -6.302800000000001,
+              12.86,
+              -0.039959081658453216,
+              6.302800000000001,
+              12.86,
+              -0.039959081658453216
+            ]
+          },
+          "seat": [
+            3.9983999999999997,
+            11.105806482839212,
+            2.8023999999999996
+          ],
+          "roofCornerHeights": [
+            11.62980979447946,
+            11.247806482839211,
+            11.62980979447946,
+            11.247806482839211
+          ],
+          "belowLowestCorner": 0.14199999999999946,
+          "priorUnseatedGap": 1.0321935171607883,
+          "legacyFixed": true
+        },
+        "apron": [
+          [
+            -31.1,
+            0.07000000029802311,
+            52.7
+          ],
+          [
+            -31.1,
+            0.07000000029802311,
+            54
+          ],
+          [
+            -31.1,
+            0.07000000029802311,
+            55.3
+          ],
+          [
+            -32.2,
+            0.07000000029802311,
+            53.25
+          ],
+          [
+            -32.2,
+            0.07000000029802322,
+            55.95
+          ],
+          [
+            -35.1,
+            0.07000000029802311,
+            54
+          ]
+        ],
+        "originalMeshes": 6,
+        "batches": {
+          "plaster": 1748,
+          "limestone": 13548,
+          "oak": 4724,
+          "iron": 416,
+          "glass": 912,
+          "tile": 4018
+        },
+        "nativeCollisionChanged": false
+      },
+      "sourceRouteFloorSamples": 1929,
+      "frames": [
+        {
+          "key": "street-lot-44-west",
+          "seat": {
+            "name": "street-lot-44-west",
+            "eye": [
+              -40.5,
+              1.77,
+              54
+            ],
+            "target": [
+              -30,
+              3.22,
+              54
+            ],
+            "ground": 0.07000000029802333
+          },
+          "beforeSha256": "400aed4de194a5b04bd144bb2eccbd5403098a532f4810c1c8be7ba739ed5c2c",
+          "afterSha256": "b865cd9b04edc969ec9824d2ed821d3a55e8d96df5b0d29a3e3763104ae2cb93",
+          "identical": false
+        },
+        {
+          "key": "lot-44-north-west",
+          "seat": {
+            "name": "lot-44-north-west",
+            "eye": [
+              -37.9903066274,
+              1.77,
+              43.55527778
+            ],
+            "target": [
+              -30.27,
+              3.12,
+              48.73
+            ],
+            "ground": 0.07000000029802311
+          },
+          "beforeSha256": "b73d04fdc8c1cbdb35b2b6e7909dacff71f378d873efdec5913ab3db50e669d9",
+          "afterSha256": "b050c9f73e70936a2308f99f9e8529c64bd23d1804fd48a642960a381391a4a3",
+          "identical": false
+        },
+        {
+          "key": "range-yard-west-approach",
+          "seat": {
+            "name": "range-yard-west-approach",
+            "eye": [
+              -34.1,
+              1.76,
+              54.65
+            ],
+            "target": [
+              -30.02,
+              2.68,
+              54.1
+            ],
+            "ground": 0.07000000029802311
+          },
+          "beforeSha256": "1ef312380ce31671e1888cd1a403d4914544d8fc44ad27f007aee3cf8f428fbc",
+          "afterSha256": "96cb62319f5373e5ce903e36c2c7547d6b8730782304930df742e917c07bb769",
+          "identical": false
+        }
+      ]
+    },
+    {
+      "layout": "portrait",
+      "measurements": {
+        "lot": 44,
+        "faces": [
+          {
+            "face": "west",
+            "deepOpenings": 9,
+            "facing": 49,
+            "archCuts": 135
+          },
+          {
+            "face": "east"
+          },
+          {
+            "face": "north"
+          },
+          {
+            "face": "south"
+          }
+        ],
+        "hips": {
+          "fittedHips": {
+            "tiles": 1381,
+            "caps": 104,
+            "ridgeSpan": 12.605600000000003,
+            "hipDepth": 3.4271999999999996,
+            "roofPoints": [
+              -9.73,
+              10.5,
+              -4.68,
+              9.73,
+              10.5,
+              -4.68,
+              9.73,
+              10.5,
+              4.68,
+              -9.73,
+              10.5,
+              4.68,
+              -6.302800000000001,
+              12.86,
+              -0.039959081658453216,
+              6.302800000000001,
+              12.86,
+              -0.039959081658453216
+            ]
+          },
+          "seat": [
+            3.9983999999999997,
+            11.105806482839212,
+            2.8023999999999996
+          ],
+          "roofCornerHeights": [
+            11.62980979447946,
+            11.247806482839211,
+            11.62980979447946,
+            11.247806482839211
+          ],
+          "belowLowestCorner": 0.14199999999999946,
+          "priorUnseatedGap": 1.0321935171607883,
+          "legacyFixed": true
+        },
+        "apron": [
+          [
+            -31.1,
+            0.07000000029802311,
+            52.7
+          ],
+          [
+            -31.1,
+            0.07000000029802311,
+            54
+          ],
+          [
+            -31.1,
+            0.07000000029802311,
+            55.3
+          ],
+          [
+            -32.2,
+            0.07000000029802311,
+            53.25
+          ],
+          [
+            -32.2,
+            0.07000000029802322,
+            55.95
+          ],
+          [
+            -35.1,
+            0.07000000029802311,
+            54
+          ]
+        ],
+        "originalMeshes": 6,
+        "batches": {
+          "plaster": 1748,
+          "limestone": 13548,
+          "oak": 4724,
+          "iron": 416,
+          "glass": 912,
+          "tile": 4018
+        },
+        "nativeCollisionChanged": false
+      },
+      "sourceRouteFloorSamples": 1929,
+      "frames": [
+        {
+          "key": "street-lot-44-west",
+          "seat": {
+            "name": "street-lot-44-west",
+            "eye": [
+              -40.5,
+              1.77,
+              54
+            ],
+            "target": [
+              -30,
+              3.22,
+              54
+            ],
+            "ground": 0.07000000029802333
+          },
+          "beforeSha256": "49e181c6f3c8d3d0910485c1562db3ebccfbfff2627182496023f02855459731",
+          "afterSha256": "daa10a0a34c0cbae5df9af390768029714d1c49a381c343bdd824690d0887323",
+          "identical": false
+        },
+        {
+          "key": "lot-44-north-west",
+          "seat": {
+            "name": "lot-44-north-west",
+            "eye": [
+              -37.9903066274,
+              1.77,
+              43.55527778
+            ],
+            "target": [
+              -30.27,
+              3.12,
+              48.73
+            ],
+            "ground": 0.07000000029802311
+          },
+          "beforeSha256": "8f4937cb194eb83f0eae08c49c55d307de2862a8e9d379fcad4d13f483ed3d24",
+          "afterSha256": "74671f891d318b094076e6f4d04a32cec9103b20d1039e5392d4ff40d10af569",
+          "identical": false
+        },
+        {
+          "key": "range-yard-west-approach",
+          "seat": {
+            "name": "range-yard-west-approach",
+            "eye": [
+              -34.1,
+              1.76,
+              54.65
+            ],
+            "target": [
+              -30.02,
+              2.68,
+              54.1
+            ],
+            "ground": 0.07000000029802311
+          },
+          "beforeSha256": "5392fae7d96555219d2253478b1877cd7d2b6487a7a25474bb4fc21948cf54f4",
+          "afterSha256": "265a09f39119b20fb430fdd0f635afe4f9a7b5de4c5e2572d912f0e7c0cbdbf8",
+          "identical": false
+        }
+      ]
+    }
+  ]
+}
