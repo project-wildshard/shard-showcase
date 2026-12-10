@@ -1,0 +1,179 @@
+{
+  "scope": "Replace the blank east Park house with a two-level canted oriel set over stone arches; fit the adjoining loggia house\u2019s north wall with masonry and arched openings, keeping its original door axis, east arcade and its roof. No gameplay or walk-surface edits.",
+  "originalFloorPoints": 1929,
+  "review": "matched player-height Chromium layouts; not native gameplay",
+  "captures": {
+    "desktop": {
+      "shots": [
+        {
+          "key": "park30-east-walk",
+          "seat": {
+            "name": "park30-east-walk",
+            "eye": [
+              -88.5,
+              1.712,
+              48.85
+            ],
+            "target": [
+              -99,
+              3.22,
+              44.165
+            ],
+            "ground": 0.012000000104308128
+          },
+          "previousSha256": "d2f2cbb402b0578b3157cdff76f3a0ad95db52cf45578a96f3fc8794c591dbc0",
+          "currentSha256": "43213f4d4be61c5cf54c11a9ac0e2cfd60f553fdd0b15cf46a25e8cf3d1d3c4c"
+        },
+        {
+          "key": "park32-north-lane",
+          "seat": {
+            "name": "park32-north-lane",
+            "eye": [
+              -98,
+              1.72,
+              48.4
+            ],
+            "target": [
+              -105.2,
+              2.61,
+              50.42
+            ],
+            "ground": 0.07000000029802322
+          },
+          "previousSha256": "9b2fb058dde94ede5aedbc7841937bd8d9c36a65a9ff27de7ab346b862f8d666",
+          "currentSha256": "4d222bda1cfe2781210d3b7618e5bd0ebf9b14e8a540b46f6f7611b767efc16a"
+        },
+        {
+          "key": "park32-east-walk",
+          "seat": {
+            "name": "park32-east-walk",
+            "eye": [
+              -88.5,
+              1.712,
+              47.15
+            ],
+            "target": [
+              -99,
+              2.85,
+              54.25
+            ],
+            "ground": 0.012000000104308128
+          },
+          "previousSha256": "77d7c4238c49e4d52b93f1087e4b050e2aad20549ce28ec7116f8ef9766f350d",
+          "currentSha256": "5464c9fd398e1a58584d850e369fe7fcd5e962f4664f4fd8e7ee66d3153cc0ab"
+        }
+      ],
+      "measurements": [
+        {
+          "id": 30,
+          "side": "east",
+          "stones": 116,
+          "arches": 10,
+          "cantedOriel": true,
+          "nativeCollisionChanged": false,
+          "existingDoorKept": false,
+          "doorAxis": null
+        },
+        {
+          "id": 32,
+          "side": "north",
+          "stones": 129,
+          "arches": 6,
+          "cantedOriel": false,
+          "nativeCollisionChanged": false,
+          "existingDoorKept": true,
+          "doorAxis": [
+            -105.5,
+            49.9
+          ]
+        }
+      ]
+    },
+    "portrait": {
+      "shots": [
+        {
+          "key": "park30-east-walk",
+          "seat": {
+            "name": "park30-east-walk",
+            "eye": [
+              -88.5,
+              1.712,
+              48.85
+            ],
+            "target": [
+              -99,
+              3.22,
+              44.165
+            ],
+            "ground": 0.012000000104308128
+          },
+          "previousSha256": "711d736dbc3b6820e71b2d32b5fb0c3ed7e85ec98ef31bcfc70aef5cbf7f6937",
+          "currentSha256": "6e8d681757580c2a587166c9dffc5fda96296ab94e3886def8fd18a3238b9c8e"
+        },
+        {
+          "key": "park32-north-lane",
+          "seat": {
+            "name": "park32-north-lane",
+            "eye": [
+              -98,
+              1.72,
+              48.4
+            ],
+            "target": [
+              -105.2,
+              2.61,
+              50.42
+            ],
+            "ground": 0.07000000029802322
+          },
+          "previousSha256": "dfc21a0cfcd86d82144ff3e5ba8bd40ac4144d820b77fcb40ff86a29cad60032",
+          "currentSha256": "6baf12053449439992b3392ec50a70728c755da65ac8fe7c172388976bcf0eff"
+        },
+        {
+          "key": "park32-east-walk",
+          "seat": {
+            "name": "park32-east-walk",
+            "eye": [
+              -88.5,
+              1.712,
+              47.15
+            ],
+            "target": [
+              -99,
+              2.85,
+              54.25
+            ],
+            "ground": 0.012000000104308128
+          },
+          "previousSha256": "0731d147ac511fbe75b9eb50dfbe45d66034c25830416ad88505857027aef9f4",
+          "currentSha256": "af3eabe985c6db84dd079d8092b4beb92a774318fb2868831cae62527655737d"
+        }
+      ],
+      "measurements": [
+        {
+          "id": 30,
+          "side": "east",
+          "stones": 116,
+          "arches": 10,
+          "cantedOriel": true,
+          "nativeCollisionChanged": false,
+          "existingDoorKept": false,
+          "doorAxis": null
+        },
+        {
+          "id": 32,
+          "side": "north",
+          "stones": 129,
+          "arches": 6,
+          "cantedOriel": false,
+          "nativeCollisionChanged": false,
+          "existingDoorKept": true,
+          "doorAxis": [
+            -105.5,
+            49.9
+          ]
+        }
+      ]
+    }
+  }
+}

@@ -1101,3 +1101,9 @@ Matched browser evidence: civic-lanterns-proof.json.
 Add &market-cross-courts after the preceding joined review checkpoints. Join three visible bare source areas to existing streets and thresholds with fitted flagstones and shallow stone drains. No change to any doorway, facade, native surface or collision.
 
 Matched browser evidence: market-cross-courts-proof.json.
+
+### W121 Two fitted Park lane house faces
+
+Add &park-lane-houses after the preceding joined review checkpoints. Replace the blank east Park house with a two-level canted oriel set over stone arches; fit the adjoining loggia house’s north wall with masonry and arched openings, keeping its original door axis, east arcade and its roof. No gameplay or walk-surface edits.
+
+Matched browser evidence: park-lane-houses-proof.json.

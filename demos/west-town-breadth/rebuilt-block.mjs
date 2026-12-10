@@ -1,3 +1,4 @@
+import {parkLaneWall} from './park-lane-houses.mjs';
 import {tradeWall} from './ward-trade-walls.mjs';
 import {fitHips} from './fitted-hips.mjs';
 import {buildClothCourt,shopOpening} from './cloth-court.mjs';
@@ -339,18 +340,19 @@ function fittingGround(d,floorY,clothCourt){
  return {bounds:[from,to,31.67,36.33],stones,gradeSamples:proof,authoredMaxRaise:.048,sourceBedGrid:[n,m]};
 }
 
-export function rebuildSouthWard({scene,base,lots,floorY,clothCourt=false}){
+export function rebuildSouthWard({scene,base,lots,floorY,clothCourt=false,parkLaneHouses=false}){
  const residents=new Map(),selected=[];
  base.traverse(o=>{if(!o.isMesh)return;const lot=tag(o,base);if(ids.has(lot)){selected.push(o);residents.set(lot,(residents.get(lot)??0)+1);}});
  if(residents.size!==4)throw Error('Exact original four lots not found');
- const q=drafter(),receipts=[];
+ const q=drafter(),receipts=[],parkLaneWalls=[];
  for(const s of block){
   const z=lots[s.id-1],w=z.x1-z.x0-.80,k=z.z1-z.z0-.80,cx=(z.x0+z.x1)/2,cz=(z.z0+z.z1)/2;
   for(const [side,yaw,x0,z0,width] of [
    ['north',Math.PI,cx,z.z0+.4,w],['south',0,cx,z.z1-.4,w],['east',Math.PI*.5,z.x1-.4,cz,k],['west',-Math.PI*.5,z.x0+.4,cz,k]
   ]){
    const T0=new T.Matrix4().makeRotationY(yaw).setPosition(x0,0,z0);
-   frontWall(q,width,z.h,T0,s,{doors:side==='north'||side==='south',back:(s.front===1?side==='north':side==='south'),short:side==='east'||side==='west',shop:clothCourt&&side===(s.front===1?'south':'north')?shopOpening(s.id):null});
+   if(parkLaneHouses&&s.id===30&&side==='east')parkLaneWalls.push(parkLaneWall({d:q,t:T0,l:z,s,side,w:width,prism,surf}));
+   else frontWall(q,width,z.h,T0,s,{doors:side==='north'||side==='south',back:(s.front===1?side==='north':side==='south'),short:side==='east'||side==='west',shop:clothCourt&&side===(s.front===1?'south':'north')?shopOpening(s.id):null});
   }
   const T0=new T.Matrix4().makeTranslation(cx,0,cz);
   const chimney=roof(q,s,z.h,w,k,T0);
@@ -380,7 +382,7 @@ export function rebuildSouthWard({scene,base,lots,floorY,clothCourt=false}){
  const group=new T.Group();group.name='Four re-authored houses and fitted street floor';const built=q.attach(group);
  for(const o of selected)o.visible=false;
  scene.add(group);
- return {lots:receipts,street:walk,triangleCounts:built,newDraws:Object.keys(built).length,originalMeshesHidden:selected.map(o=>o.name),nativeGeometryChanged:false,collidersChanged:false};
+ return {...(parkLaneWalls.length?{parkLaneWalls}:{}),lots:receipts,street:walk,triangleCounts:built,newDraws:Object.keys(built).length,originalMeshesHidden:selected.map(o=>o.name),nativeGeometryChanged:false,collidersChanged:false};
 }
 
 // Park Gate is a different architectural block: civic stone and deep loggias
@@ -508,8 +510,8 @@ function parkSetts(d,floorY,threshold=false){
  }
  return {bounds:[x0,z0,x1,z1],count,maxRaise:.033};
 }
-export function rebuildParkGate({scene,base,lots,floorY,fittedRoofs=false,tradeBase=false}){
- const occupied=new Set(parkHouses.map(x=>x.id)),hidden=[],counts=new Map(),d=drafter(),receipts=[],tradeFaces=[];
+export function rebuildParkGate({scene,base,lots,floorY,fittedRoofs=false,tradeBase=false,parkLaneHouses=false}){
+ const occupied=new Set(parkHouses.map(x=>x.id)),hidden=[],counts=new Map(),d=drafter(),receipts=[],tradeFaces=[],parkLaneWalls=[];
  base.traverse(o=>{if(o.isMesh&&occupied.has(tag(o,base))){const i=tag(o,base);counts.set(i,(counts.get(i)??0)+1);hidden.push(o);}});
  if(counts.size!==4)throw new Error('Expected four original Park Gate lots');
  for(const s of parkHouses){
@@ -518,7 +520,8 @@ export function rebuildParkGate({scene,base,lots,floorY,fittedRoofs=false,tradeB
     ['north',Math.PI,cx,l.z0+.4,w],['south',0,cx,l.z1-.4,w],['east',Math.PI/2,l.x1-.4,cz,k],['west',-Math.PI/2,l.x0+.4,cz,k]
   ]){
    const t=new T.Matrix4().makeRotationY(yaw).setPosition(x,0,z);
-   if(face===s.face)gateFace(d,s,width,l.h,t);
+   if(parkLaneHouses&&s.id===32&&face==='north')parkLaneWalls.push(parkLaneWall({d,t,l,s,side:face,w:width,prism,surf}));
+   else if(face===s.face)gateFace(d,s,width,l.h,t);
    else if(tradeBase&&((s.id===33&&['east','south'].includes(face))||(s.id===35&&['north','east'].includes(face))))tradeFaces.push(tradeWall(d,width,l.h,t,s,face,prism));
    else frontWall(d,width,l.h,t,s,{doors:face==='north'||face==='south',short:face==='east'||face==='west',back:face==='north'});
   }
@@ -533,7 +536,7 @@ export function rebuildParkGate({scene,base,lots,floorY,fittedRoofs=false,tradeB
  const paving=parkSetts(d,floorY);
  const g=new T.Group();g.name='Park Gate: four civic loggias';const triangles=d.attach(g);
  hidden.forEach(o=>o.visible=false);scene.add(g);
- return {...(tradeFaces.length?{tradeFaces}:{}),lots:receipts,road,paving,triangles,nativeGeometryChanged:false,collidersChanged:false};
+ return {...(parkLaneWalls.length?{parkLaneWalls}:{}),...(tradeFaces.length?{tradeFaces}:{}),lots:receipts,road,paving,triangles,nativeGeometryChanged:false,collidersChanged:false};
 }
 
 // Park threshold: the long brown lintel stays, but becomes the fitted
