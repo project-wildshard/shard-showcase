@@ -160,7 +160,7 @@ function archRing(d,center,foot,r,body,t,baseTone,seed){
   d.add('limestone',prism(path,-.06,i===7?.146:.108+.017*R(seed+i*11)),baseTone.clone().multiplyScalar(.84+.29*R(seed+i*12)),t);
  }
 }
-function frontWall(d,w,h,t,s,{doors=true,back=false,short=false,shop=null,foundation=null,serviceFace=null,baseY=0,bandBreak=null}={}){
+function frontWall(d,w,h,t,s,{doors=true,back=false,short=false,shop=null,foundation=null,serviceFace=null,baseY=0,bandBreak=null,workyardBase=null}={}){
  const plaster=C(s.wall),base=C(s.base),oak=C(s.oak),trim=C(s.trim),door=C(s.door),dim=C('#242a25');
  const windowW=short?1.09:1.15,windowH=1.62,doorR=.90,doorFoot=1.74;
  const windows=[];
@@ -175,7 +175,8 @@ function frontWall(d,w,h,t,s,{doors=true,back=false,short=false,shop=null,founda
  const frameBox=(m,w,h,d0,x,y,z,c)=>d.box(m,w,h,d0,x,y,z,c,t);
  // A true aperture in an extruded polygon, not a dark decal. Exact old
  // central door line, same approach and zero change to native action.
- const outline=[[-w*.5,baseY],[w*.5,baseY],[w*.5,h],[-w*.5,h]].map(([x,y])=>new T.Vector2(x,y));
+ const shellBase=workyardBase?.splitY??baseY;
+ const outline=[[-w*.5,shellBase],[w*.5,shellBase],[w*.5,h],[-w*.5,h]].map(([x,y])=>new T.Vector2(x,y));
  const holes=windows.map(p=>[
   [p.u-windowW*.5,p.cy-windowH*.5],[p.u-windowW*.5,p.cy+windowH*.5],
   [p.u+windowW*.5,p.cy+windowH*.5],[p.u+windowW*.5,p.cy-windowH*.5]
@@ -193,12 +194,13 @@ function frontWall(d,w,h,t,s,{doors=true,back=false,short=false,shop=null,founda
   holes.unshift(doorPoly.map(([x,y])=>new T.Vector2(x,y)));
  }
  // Build the facade around the entrance and window cuts.
- const shape=new T.Shape(outline);for(const hole of holes)shape.holes.push(new T.Path(hole));
+ if(workyardBase)workyardBase.build(holes.map(poly=>poly.map(p=>[p.x,p.y])));
+ const shape=new T.Shape(outline);for(const hole of (workyardBase?holes.filter(p=>p.every(v=>v.y>=shellBase)):holes))shape.holes.push(new T.Path(hole));
  const shell=new T.ExtrudeGeometry(shape,{depth:.30,bevelEnabled:false,steps:1,curveSegments:5});
  shell.translate(0,0,-.306);d.add('plaster',shell,plaster,t,.011);
  // Irregular dressed foundation stones stop at the real doors.
  if(foundation)foundation(d,t,w,doorR);
- else for(let row=0;row<4;row++){
+ else for(let row=0;!workyardBase&&row<4;row++){
   const stH=.213,baseY=.054+row*stH;
   let x=-w/2+.012+(row%2?.18:0),j=0;
   while(x<w/2-.15){

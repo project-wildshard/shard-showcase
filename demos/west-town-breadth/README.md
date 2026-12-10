@@ -2067,3 +2067,14 @@ five original surfaces. The native curb, ground, props, and W239
 paddock are unmodified. The facade materials and W252 roof are untouched.
 Run `node stable-cartway-skin-test.mjs` from this directory. Compare
 matched desktop and phone views in `stable-cartway-skin-proof.json`.
+
+### W254 · Northwest workyard elevations
+
+Use `&northwest-workyard` with the joined town to rebuild the lower
+south elevation of Weavers 13 and Wheelwright 14. Timber infill and ashlar
+are cut around the original apertures, and the caps stay inside each
+lot. Use `&northwest-workyard-review` for the four archived camera
+positions. The doors, other facades, roofs, route geometry and original
+lot meshes are retained. From this directory, run
+`node northwest-workyard-test.mjs`. Matched staged evidence is in
+`northwest-workyard-proof.json`.

@@ -1,3 +1,4 @@
+import {workyardSplit,buildWorkyardBase} from './northwest-workyard.mjs';
 import {rebuildFlintStair} from './northwest-flint-stair.mjs';
 import * as T from 'three';
 import {drafter,prism,surf,roof,tag} from './rebuilt-block.mjs';
@@ -10,7 +11,7 @@ const specs=[
  {id:13,name:'long ochre weavers row',front:'south',wall:'#ad9578',stone:'#948670',oak:'#68533d',roof:'#735d49',base:'#9c8c72',trim:'#a58d70',form:'shallow-lean',floors:[3.71],roofH:1.42,hips:.09}
 ];
 const rect=(x,b,w,h)=>[[x-w/2,b],[x+w/2,b],[x+w/2,b+h],[x-w/2,b+h]];
-function elevation(d,s,face,w,h,t){
+function elevation(d,s,face,w,h,t,workyard=false){
  const front=face===s.front,flank=face==='east'||face==='west',tight=face==='north'||face==='south';
  const plaster=C(s.wall),stone=C(s.stone),oak=C(s.oak),trim=C(s.trim);
  const widths=front?[-w*.29,w*.29]:flank?[w*.19,-w*.225]:s.id===13?[-w*.26,0,w*.26]:[-w*.25,w*.25];
@@ -22,12 +23,14 @@ function elevation(d,s,face,w,h,t){
   // Keep the existing south street entrance as well as the north service side visible.
   low.splice(2,1,{x:-1.98,b:1.31,w:1.24,h:1.15});
  }
- const holes=[...low,...windowRows],outline=new T.Shape(rect(0,0,w,h).map(p=>vec(...p)));
- for(const q of holes)outline.holes.push(new T.Path(rect(q.x,q.b,q.w,q.h).map(p=>vec(...p))));
+ const holes=[...low,...windowRows],splitY=workyard?workyardSplit(s.id):0;
+ const outline=new T.Shape(rect(0,splitY,w,h-splitY).map(p=>vec(...p)));
+ for(const q of holes.filter(x=>x.b>=splitY))outline.holes.push(new T.Path(rect(q.x,q.b,q.w,q.h).map(p=>vec(...p))));
+ const lowerSkin=workyard?buildWorkyardBase({d,t,w,h,id:s.id,cuts:holes.map(q=>rect(q.x,q.b,q.w,q.h)),prism}):null;
  d.add('plaster',new T.ExtrudeGeometry(outline,{depth:.36,bevelEnabled:false}).translate(0,0,-.361),plaster,t,.012);
  const box=(m,w,h,k,x,y,z,c)=>d.box(m,w,h,k,x,y,z,c,t);
  let stones=0;
- for(let row=0;row<(s.id===11?11:6);row++){
+ for(let row=0;!workyard&&row<(s.id===11?11:6);row++){
   const rh=s.id===11?.280:.201,y=.026+row*rh;
   for(let x=-w/2+.006+(row%2)*.13,j=0;x<w/2-.084;j++){
    const end=Math.min(w/2-.005,x+.38+.42*rand(s.id*47+row*29+j*67));
@@ -77,7 +80,7 @@ function elevation(d,s,face,w,h,t){
    box('limestone',j%2?.43:.276,.337,.115,x,y,.033,stone.clone().multiplyScalar(.81+.24*rand(j*17+sign)));
   }
  }
- return {face,holes:holes.length,stones};
+ return {face,holes:holes.length,stones,...(lowerSkin?{lowerSkin}:{})};
 }
 function tops(d,s,l,w,k,cx,cz){
  const t=new T.Matrix4().makeTranslation(cx,0,cz),roofTone=C(s.roof),ash=C(s.trim);
@@ -128,7 +131,7 @@ function settleLane(d,floorY){
  }
  return {bands,laid,sourceRays:floor,maxHeight};
 }
-export function rebuildNorthwestLanes({scene,lots,base,floorY,flintStair=false}){
+export function rebuildNorthwestLanes({scene,lots,base,floorY,flintStair=false,workyard=false}){
  const ids=new Set(specs.map(s=>s.id)),hidden=[],counts=new Map(),out=[];
  base.traverse(o=>{if(!o.isMesh)return;const i=tag(o,base);if(!ids.has(i))return;hidden.push(o);counts.set(i,(counts.get(i)??0)+1);});
  if(counts.size!==3)throw Error('Northwest source lot missing');
@@ -138,6 +141,7 @@ export function rebuildNorthwestLanes({scene,lots,base,floorY,flintStair=false})
   for(const [face,rot,x,z,wide] of [['north',Math.PI,cx,l.z0+.37,w],['south',0,cx,l.z1-.37,w],['east',Math.PI/2,l.x1-.37,cz,k],['west',-Math.PI/2,l.x0+.37,cz,k]]){
    const t=new T.Matrix4().makeRotationY(rot).setPosition(x,0,z);
    if(flintStair&&s.id===11&&face==='south')faces.push(rebuildFlintStair({d,t,w:wide,h:l.h,prism,surf,floorY}));
+   else if(workyard&&s.id===13&&face==='south')faces.push(d.preserveShading(q=>elevation(q,s,face,wide,l.h,t),()=>elevation(d,s,face,wide,l.h,t,true)));
    else faces.push(elevation(d,s,face,wide,l.h,t));
   }
   tops(d,s,l,w,k,cx,cz);

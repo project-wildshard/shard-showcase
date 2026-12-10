@@ -284,13 +284,13 @@ const parkGateProof=['park-loggias','linked-ward','town-walk'].includes(blockLoo
 const blockStudyProof=blockRebuild?rebuildSouthWard({scene,base,lots:townLots,floorY,clothCourt:['cloth-court','linked-ward','town-walk'].includes(blockLook),parkLaneHouses:joinedWalk&&opt.has('park-lane-houses'),parkSoffit:joinedWalk&&opt.has('stable-corner-saddles'),parkCornerAttic:joinedWalk&&opt.has('park-corner-attic'),clothLoadingBay:joinedWalk&&opt.has('cloth-court-loading-bay'),seatedVatsLoft:joinedWalk&&opt.has('seated-vats-work-loft'),parkDyersSide:joinedWalk&&opt.has('park-dyers-side'),parkLaneMassing:joinedWalk&&opt.has('park-lane-massing'),southAlleyBays:joinedWalk&&opt.has('south-alley-workbays'),parkWorkshopReturns:joinedWalk&&opt.has('park-workshop-returns'),parkWorkroomCorners:joinedWalk&&opt.has('park-workroom-corners'),loadingSaddles:joinedWalk&&opt.has('loading-saddles'),parkNorthWorkrooms:joinedWalk&&opt.has('park-north-workrooms'),parkDrying:joinedWalk&&opt.has('park-drying-oriel'),twoServiceFaces:joinedWalk&&opt.has('two-service-faces'),hayLoft:joinedWalk&&opt.has('stable-hay-loft')}):null;
 const anchorProof=['anchored','cloth-court','linked-ward','town-walk'].includes(blockLook)?anchorWardLandmarks({scene,base,lots:townLots,floorY}):null;
 const parkCrown=(blockLook==='linked-ward'&&opt.has('park-threshold')||joinedWalk)?crownParkThreshold({scene,base,floorY}):null;
-const moversYard=(blockLook==='movers-yard'||joinedWalk)?rebuildMoversYard({scene,base,lots:townLots,floorY,supplyReturns:joinedWalk&&opt.has('movers-supply-returns'),fittedSupplyRoofs:joinedWalk&&opt.has('movers-return-setts'),frontagePlinths:joinedWalk&&opt.has('trade-plinths') ,tradeLofts:joinedWalk&&opt.has('north-trade-lofts'),sailWing:joinedWalk&&opt.has('sailhouse-attic'),sealTrade:joinedWalk&&opt.has('sealed-trade-joins'),deliveryAlleyWalls:joinedWalk&&opt.has('delivery-alley-walls'),ropeLoftSouthWorks:joinedWalk&&opt.has('rope-loft-south-works'),loadingSaddles:joinedWalk&&opt.has('loading-saddles'),workshopJambs:joinedWalk&&opt.has('north-service-bearings'),ropeWheelwrightBeds:joinedWalk&&opt.has('rope-wheelwright-beds'),joinedExteriors:joinedWalk&&opt.has('movers-joined-exteriors'),reservoirAndSailworks:joinedWalk&&opt.has('reservoir-and-sailworks')}):null;
+const moversYard=(blockLook==='movers-yard'||joinedWalk)?rebuildMoversYard({scene,base,lots:townLots,floorY,supplyReturns:joinedWalk&&opt.has('movers-supply-returns'),fittedSupplyRoofs:joinedWalk&&opt.has('movers-return-setts'),frontagePlinths:joinedWalk&&opt.has('trade-plinths') ,tradeLofts:joinedWalk&&opt.has('north-trade-lofts'),sailWing:joinedWalk&&opt.has('sailhouse-attic'),sealTrade:joinedWalk&&opt.has('sealed-trade-joins'),deliveryAlleyWalls:joinedWalk&&opt.has('delivery-alley-walls'),ropeLoftSouthWorks:joinedWalk&&opt.has('rope-loft-south-works'),loadingSaddles:joinedWalk&&opt.has('loading-saddles'),workshopJambs:joinedWalk&&opt.has('north-service-bearings'),ropeWheelwrightBeds:joinedWalk&&opt.has('rope-wheelwright-beds'),joinedExteriors:joinedWalk&&opt.has('movers-joined-exteriors'),reservoirAndSailworks:joinedWalk&&opt.has('reservoir-and-sailworks'),workyard:joinedWalk&&opt.has('northwest-workyard')}):null;
 const watercourt=(blockLook==='range-watercourt'||joinedWalk)?rebuildRangeWatercourt({scene,base,lots:townLots,floorY,fittedRoofs:joinedWalk&&opt.has('south-ward-fitted-roofs'),wardCrossRoofs:joinedWalk&&opt.has('ward-cross-roofs'),fittedEastRoofs:eastRoofJoins,tradeBase:joinedWalk&&opt.has('range-trade-base'),pumpNorth:joinedWalk&&opt.has('pump-north-front'),hallNorth:joinedWalk&&opt.has('range-hall-return'),pumpEast:joinedWalk&&opt.has('south-trade-masses'),waterCourtFacades:joinedWalk&&opt.has('range-drinking-courts'),tradeEaveBearings:joinedWalk&&opt.has('trade-eave-bearings'),rangeGardenLoft:joinedWalk&&opt.has('range-garden-loft'),outerWorkBays:joinedWalk&&opt.has('outer-work-bays'),rebuildLaneBases:joinedWalk&&opt.has('civic-lane-bases'),watchChambers:joinedWalk&&opt.has('civic-watch-chambers'),hallWestWorks:joinedWalk&&opt.has('yard-hall-masses'),rangeRoofSeats:joinedWalk&&opt.has('range-roof-seats'),reservoirAndSailworks:joinedWalk&&opt.has('reservoir-and-sailworks'),fountainQuarter:joinedWalk&&opt.has('range-fountain-quarter'),waterworkHoods:joinedWalk&&opt.has('range-waterwork-hoods')}):null;
 const rebuiltStable=stableYard?renovateStableYard({scene,base,lots:townLots,floorY,replaceRearSetts:courtLinkMode,fittedEastRoofs:eastRoofJoins,coachLoft:joinedWalk&&opt.has('stable-coach-loft'),tradeBase:joinedWalk&&opt.has('stable-trade-base'),frontagePlinths:joinedWalk&&opt.has('trade-plinths'),twoServiceFaces:joinedWalk&&opt.has('two-service-faces'),hayLoft:joinedWalk&&opt.has('stable-hay-loft'),coachCheeks:joinedWalk&&opt.has('yard-hall-masses'),arrivalWorkshopMasses:joinedWalk&&opt.has('arrival-workshop-masses'),stableParkWorkfloors:joinedWalk&&opt.has('stable-park-workfloors'),farrierAndZip:joinedWalk&&opt.has('farrier-and-zip'),westVentilation:joinedWalk&&opt.has('stable-west-ventilation'),roofHallsEnabled:joinedWalk&&opt.has('stable-roof-halls')}):null;
 const mainStreet=mainRenovation?renovateMainStreet({scene,base,lots:townLots,floorY,leaseSides:opt.has('lease-side-walls'),joineryYard:opt.has('joinery-yard-elevation'),weighHouseRear:opt.has('weigh-house-rear'),civicRoofSeats:opt.has('main-street-roof-seats'),marketUpperFronts:joinedWalk&&opt.has('market-upper-fronts'),leaseWest:opt.has('lease-west-elevations'),workshopPockets:opt.has('market-workshop-pockets')}):null;
 const civicGatehouses=civicEast?renovateCivicGatehouses({scene,base,lots:townLots,floorY,crownFinish:opt.has('civic-crowns'),outerWorkBays:joinedWalk&&opt.has('outer-work-bays'),rebuildLaneBases:joinedWalk&&opt.has('civic-lane-bases'),watchChambers:joinedWalk&&opt.has('civic-watch-chambers'),laneLoggiasEnabled:joinedWalk&&opt.has('civic-lane-loggias'),arrisEnabled:joinedWalk&&opt.has('civic-arris')}):null;
 const westArrivalProof=westArrival?renovateWestArrival({scene,base,floorY,gallery:opt.has('west-gate-gallery'),arrivalWorkshopMasses:joinedWalk&&opt.has('arrival-workshop-masses'),farrierAndZip:joinedWalk&&opt.has('farrier-and-zip'),westVentilation:joinedWalk&&opt.has('stable-west-ventilation')}):null;
-const northwestProof=northwestLanes?rebuildNorthwestLanes({scene,lots:townLots,base,floorY,flintStair:opt.has('northwest-flint-stair')}):null;
+const northwestProof=northwestLanes?rebuildNorthwestLanes({scene,lots:townLots,base,floorY,flintStair:opt.has('northwest-flint-stair'),workyard:opt.has('northwest-workyard')}):null;
 const civicSquare=joinedWalk&&opt.has('civic-square')?fitCivicSquare({scene,base,floorY,newLayout:opt.has('civic-paving-layout')}):null;
 const marketRoofs=joinedWalk&&opt.has('market-roofs')?rebuildMarketRoofs({scene,base,lots:townLots,floorY}):null;
 const marketLaneReturns=marketRoofs&&opt.has('market-lane-returns')?renovateMarketLaneReturns({scene,base,lots:townLots,floorY}):null;
@@ -567,8 +567,70 @@ const stableRoofSeats=opt.has('stable-roof-review')?Object.fromEntries([
  footprints.push({name,eye,target:aim,ground,stage:'staged; original floor support'});
  return [name,{eye,aim,f}];
 })):{};
+const northwestWorkSeats=opt.has("northwest-workyard-review")?{
+ "street-lot-13-south": {
+  "eye": [
+   -126.6,
+   1.712000000104308,
+   -25.5
+  ],
+  "aim": [
+   -122.65,
+   2.85,
+   -36
+  ],
+  "f": 66,
+  "support": 0.012000000104308128
+ },
+ "street-lot-14-south": {
+  "eye": [
+   -101.7,
+   1.712000000104308,
+   -20
+  ],
+  "aim": [
+   -102.77,
+   3.22,
+   -36
+  ],
+  "f": 66,
+  "support": 0.012000000104308128
+ },
+ "lot-13-south-east": {
+  "eye": [
+   -106.4916381745568,
+   1.712000000104308,
+   -28.0733329828988
+  ],
+  "aim": [
+   -111.73,
+   3.0749999999999997,
+   -35.73
+  ],
+  "f": 64,
+  "support": 0.012000000104308128
+ },
+ "corner-lot-14-south-east": {
+  "eye": [
+   -92.18751083189721,
+   1.7700000002980232,
+   -25.793398282201785
+  ],
+  "aim": [
+   -99.7,
+   3.2,
+   -36.699999999999996
+  ],
+  "f": 67,
+  "support": 0.07000000029802322
+ }
+}:{};
+for(const [key,p] of Object.entries(northwestWorkSeats)){
+ const y=floorY(p.eye[0],p.eye[2]);
+ if(y===null||Math.abs(y-p.support)>.003||Math.abs(p.eye[1]-y-1.7)>.003)throw Error('Northwest workyard seat lost original support '+key);
+}
 window.reviewAt=key=>{
- const p=(joinedSurvey?townWalkStops.find(s=>s.key===key):null)??stableRoofSeats[key]??gatehouseSeats[key]??weighWest[key]??fixedMarketSeats[key]??poses[key]??allAudit[key];if(!p)throw Error('Unknown review key '+key);
+ const p=(joinedSurvey?townWalkStops.find(s=>s.key===key):null)??northwestWorkSeats[key]??stableRoofSeats[key]??gatehouseSeats[key]??weighWest[key]??fixedMarketSeats[key]??poses[key]??allAudit[key];if(!p)throw Error('Unknown review key '+key);
  return wardView(key,viewSeats.get(key)??p.eye,p.aim,p.f);
 };
 window.walkTown=(route,u)=>{
