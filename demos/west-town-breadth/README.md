@@ -2175,3 +2175,7 @@ geometry on both angled faces.
 The lot 02 chamfer is deliberately asymmetrical. The cut is shallow on
 the signed north frontage, preserving the stock north windows, and runs
 deeper along the west service wall.
+
+### W263: Stable rear and hay weigh-room bearings
+
+Append `&stable-bearing-walls` to the joined town-walk review with the Stable yard renovation, arrival workshop bays and hay loft enabled. At lots 07 south and 26 north, eight raked masonry piers seat the rear weather roof and the weigh-room loft floor. The weigh-room joist ends and soffit are above the existing cart entrance, below the original recessed hatch. Both face origins, roofs, openings, and native movement geometry remain unchanged. Edit the two plans in `stable-bearing-walls.mjs`; use `stable-bearing-walls-test.mjs` to check projection and original aperture clearance. Compare `stable-rear-face` and `stable-hay-north-east` from the saved player-height cameras. The close rear portrait crops the changed piers, so that grade stays unchanged. The gate and outside north views are diagnostic only.

@@ -1,0 +1,355 @@
+{
+  "scope": "Thickened the Stable rear and the hay weigh-room north face with fitted tapered stone piers and a supported loft floor. Original aperture locations, visible roofs, and playable geometry remain unchanged. Matched walking-height staged Chromium.",
+  "nativeAssetSHA256": "a44a46cd472c11b2a37b78fbdeda7a6908b6e754af8f4a458a150fb395c0f2f5",
+  "routeProbeSamples": 1929,
+  "canonicalPortraitMatches": true,
+  "geometryTest": [
+    {
+      "side": "rear",
+      "width": 17.399999618530273,
+      "bounds": [
+        [
+          -8.699999809265137,
+          0.9300000071525574,
+          -0.11999999731779099
+        ],
+        [
+          8.699999809265137,
+          4.086999893188477,
+          0.3850058317184448
+        ]
+      ],
+      "bearingRays": 36,
+      "apertureRays": 60,
+      "result": {
+        "side": "rear",
+        "bearings": [
+          [
+            -7.79,
+            0.8
+          ],
+          [
+            -3.55,
+            0.89
+          ],
+          [
+            3.56,
+            0.74
+          ],
+          [
+            7.58,
+            0.79
+          ]
+        ],
+        "blocks": 76,
+        "returns": 88,
+        "soffitBoards": 0,
+        "maximumProjection": 0.465,
+        "originalAperturesRetained": true,
+        "visualOnly": true
+      },
+      "triangles": {
+        "limestone": 1312
+      }
+    },
+    {
+      "side": "weigh",
+      "width": 20.2,
+      "bounds": [
+        [
+          -10.074999809265137,
+          0.054999999701976776,
+          -0.11999999731779099
+        ],
+        [
+          10.074999809265137,
+          3.9021947383880615,
+          0.4773862361907959
+        ]
+      ],
+      "bearingRays": 36,
+      "apertureRays": 120,
+      "result": {
+        "side": "weigh",
+        "bearings": [
+          [
+            -9.31,
+            0.86
+          ],
+          [
+            -3.33,
+            0.81
+          ],
+          [
+            3.54,
+            0.85
+          ],
+          [
+            9.26,
+            0.88
+          ]
+        ],
+        "blocks": 88,
+        "returns": 104,
+        "soffitBoards": 69,
+        "maximumProjection": 0.465,
+        "originalAperturesRetained": true,
+        "visualOnly": true
+      },
+      "triangles": {
+        "limestone": 1472,
+        "oak": 348,
+        "tile": 4
+      }
+    }
+  ],
+  "scene": [
+    {
+      "side": "rear",
+      "bearings": [
+        [
+          -7.79,
+          0.8
+        ],
+        [
+          -3.55,
+          0.89
+        ],
+        [
+          3.56,
+          0.74
+        ],
+        [
+          7.58,
+          0.79
+        ]
+      ],
+      "blocks": 76,
+      "returns": 88,
+      "soffitBoards": 0,
+      "maximumProjection": 0.465,
+      "originalAperturesRetained": true,
+      "visualOnly": true
+    },
+    {
+      "side": "weigh",
+      "bearings": [
+        [
+          -9.31,
+          0.86
+        ],
+        [
+          -3.33,
+          0.81
+        ],
+        [
+          3.54,
+          0.85
+        ],
+        [
+          9.26,
+          0.88
+        ]
+      ],
+      "blocks": 88,
+      "returns": 104,
+      "soffitBoards": 69,
+      "maximumProjection": 0.465,
+      "originalAperturesRetained": true,
+      "visualOnly": true
+    }
+  ],
+  "cameraSupport": {
+    "stable-in": {
+      "eye": [
+        -36.2,
+        1.7,
+        -65.6
+      ],
+      "ground": 0.05999999865889549,
+      "target": [
+        -36,
+        2.42,
+        -45
+      ]
+    },
+    "stable-rear-face": {
+      "eye": [
+        -22.2,
+        1.7,
+        -35.35
+      ],
+      "ground": 0.012000000104308128,
+      "target": [
+        -19.8,
+        2.84,
+        -38.7
+      ]
+    },
+    "stable-outside-north": {
+      "eye": [
+        -22.4,
+        1.7,
+        -56.65
+      ],
+      "ground": 0.07999999821186077,
+      "target": [
+        -18.6,
+        2.86,
+        -52.9
+      ]
+    },
+    "stable-hay-north-east": {
+      "eye": [
+        -10,
+        1.712,
+        -37.3
+      ],
+      "ground": 0.012000000104308128,
+      "target": [
+        -16.4,
+        3.12,
+        -30.6
+      ]
+    },
+    "town-range": {
+      "eye": [
+        -36.25,
+        1.7700000002980234,
+        32.7
+      ],
+      "ground": 0.07000000029802333,
+      "target": [
+        -36.23,
+        2.58,
+        49.25
+      ]
+    }
+  },
+  "frames": {
+    "stable-rear-face": {
+      "desktop": {
+        "beforeSHA256": "9da3a1c49268d9f4d9db5bb081e748cec6694891425d86ec54e3659f930b30b0",
+        "afterSHA256": "3d81fca4fdf513fe179171a8f1c619b576dae7a94dd1bb98e1d2f371fe8cd2a7",
+        "changedRgbPixels": 240639,
+        "exactRgbUnchanged": false,
+        "bounds": [
+          0,
+          0,
+          1220,
+          739
+        ]
+      },
+      "portrait": {
+        "beforeSHA256": "3cf6f52af60f1f4b4de1c761482bc88164ed67a3a8a967e083159f2504bec9aa",
+        "afterSHA256": "3cf6f52af60f1f4b4de1c761482bc88164ed67a3a8a967e083159f2504bec9aa",
+        "changedRgbPixels": 0,
+        "exactRgbUnchanged": true,
+        "bounds": null
+      }
+    },
+    "stable-in": {
+      "desktop": {
+        "beforeSHA256": "ae9e6c295019fbbda522a889a4017483e3b18d6a37e12fa2f51c092b4c0fa074",
+        "afterSHA256": "631fe154dec4dcdad9fd40c55afaf97e0cd885c1dd94fff3aa2076de66169996",
+        "changedRgbPixels": 1200,
+        "exactRgbUnchanged": false,
+        "bounds": [
+          471,
+          353,
+          535,
+          424
+        ]
+      },
+      "portrait": {
+        "beforeSHA256": "ce7c0b0192de02dff42568c03f29fab9d9380e65517969e64de3050066d498b1",
+        "afterSHA256": "7c558cdee3f16249357083c00411639ade8fdce3845e15103ed6f7664a6ceadb",
+        "changedRgbPixels": 1284,
+        "exactRgbUnchanged": false,
+        "bounds": [
+          3,
+          363,
+          87,
+          435
+        ]
+      }
+    },
+    "stable-hay-north-east": {
+      "desktop": {
+        "beforeSHA256": "388d0dbcadaa50fc0bbb9eff98c6aa1bffcca9fb610e1ce5005806318565dbaa",
+        "afterSHA256": "a4cb96dd39f0770103a67c0191f2f745d97ece6d25950313e537fd7f5015bc8f",
+        "changedRgbPixels": 94203,
+        "exactRgbUnchanged": false,
+        "bounds": [
+          113,
+          105,
+          1279,
+          630
+        ]
+      },
+      "portrait": {
+        "beforeSHA256": "839d8f7f466677dadf46fa1710e90869730c9d2554e25adbcd7721740ce433d2",
+        "afterSHA256": "b41c46af1dd454916b3a62dd0fddd7e1df75a49a5cb22a2bd080f17584228148",
+        "changedRgbPixels": 15682,
+        "exactRgbUnchanged": false,
+        "bounds": [
+          0,
+          289,
+          389,
+          549
+        ]
+      }
+    },
+    "stable-outside-north": {
+      "desktop": {
+        "beforeSHA256": "46f8d6790773a9294dfe0b56a58ee0b04e0a4337b111466b77c3da37e887e0b4",
+        "afterSHA256": "46f8d6790773a9294dfe0b56a58ee0b04e0a4337b111466b77c3da37e887e0b4",
+        "changedRgbPixels": 0,
+        "exactRgbUnchanged": true,
+        "bounds": null
+      },
+      "portrait": {
+        "beforeSHA256": "1e155ed984c3ebf9028ebb6476a465fdf8e13207d523eb9c67a60a9f4b2a8dfe",
+        "afterSHA256": "1e155ed984c3ebf9028ebb6476a465fdf8e13207d523eb9c67a60a9f4b2a8dfe",
+        "changedRgbPixels": 0,
+        "exactRgbUnchanged": true,
+        "bounds": null
+      }
+    },
+    "town-range": {
+      "desktop": {
+        "beforeSHA256": "9061e153e3b5b518092a9ee509567787452ee13c262f606274038ab0fa29c346",
+        "afterSHA256": "9061e153e3b5b518092a9ee509567787452ee13c262f606274038ab0fa29c346",
+        "changedRgbPixels": 0,
+        "exactRgbUnchanged": true,
+        "bounds": null
+      },
+      "portrait": {
+        "beforeSHA256": "d787552bd2094e0e2f3f18cb2ad49b80f97e43eab487c0251259d4ecfcfa3725",
+        "afterSHA256": "d787552bd2094e0e2f3f18cb2ad49b80f97e43eab487c0251259d4ecfcfa3725",
+        "changedRgbPixels": 0,
+        "exactRgbUnchanged": true,
+        "bounds": null
+      }
+    }
+  },
+  "regrades": [
+    {
+      "lot": "W0b-LOT-26",
+      "facet": "north",
+      "key": "stable-hay-north-east",
+      "before": 4.2,
+      "after": 4.4,
+      "reason": "Raked masonry breaks up the long blind base and now carries a projecting timber floor edge. The frontage still repeats and the roof reads as a straight slab from the walk."
+    }
+  ],
+  "unregraded": [
+    "Stable rear: clearer desktop silhouette but the matched portrait crops every changed pier. Stable Gate and outside north are diagnostics only."
+  ],
+  "coverage": {
+    "total": 426,
+    "belowFive": 234,
+    "ungraded": 192,
+    "cleared": 0
+  }
+}

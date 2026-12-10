@@ -1,3 +1,4 @@
+import {buildStableBearings} from './stable-bearing-walls.mjs';
 import {rebuildStableRoof} from './stable-roof-halls.mjs';
 import {buildStableWestVentilation} from './stable-west-ventilation.mjs';
 import {buildFarrierLaneWall} from './farrier-and-zip.mjs';
@@ -226,7 +227,8 @@ function workyardGround(d,floorY,replaceRearSetts){
  }
  return sections;
 }
-export function renovateStableYard({scene,base,lots,floorY,replaceRearSetts=false,fittedEastRoofs=false,coachLoft=false,tradeBase=false,frontagePlinths=false,twoServiceFaces=false,hayLoft=false,coachCheeks=false,stableParkWorkfloors=false,arrivalWorkshopMasses=false,farrierAndZip=false,westVentilation=false,roofHallsEnabled=false}){
+export function renovateStableYard({scene,base,lots,floorY,replaceRearSetts=false,fittedEastRoofs=false,coachLoft=false,tradeBase=false,frontagePlinths=false,twoServiceFaces=false,hayLoft=false,coachCheeks=false,stableParkWorkfloors=false,arrivalWorkshopMasses=false,farrierAndZip=false,westVentilation=false,roofHallsEnabled=false,bearingWalls=false}){
+ const bearingFaces=[];
  const plinths=[],serviceFaces=[],hayFaces=[],cheekReceipts=[],workfloorReceipts=[];
  const picked=new Set(yards.map(s=>s.id)),lookup=new Map(),hidden=[],proof=[],back=[],roofFits=[],tradeFaces=[];
  const native=/^Stable_(rear_plaster|lime_plaster_wall(?:_1)?)(?:\d{3})?$/i;
@@ -250,6 +252,7 @@ export function renovateStableYard({scene,base,lots,floorY,replaceRearSetts=fals
   const westWall=!rear&&westVentilation?d.preserveShading(count=>knownStable(count,t,'west',ww,b.max.y),
    ()=>buildStableWestVentilation({d,t,w:ww,h:b.max.y,prism,surf})):null;
   if(!workBay&&!westWall)knownStable(d,t,rear?'rear':'west',ww,b.max.y);
+  if(rear&&workBay&&bearingWalls)bearingFaces.push(d.preserveShading(()=>{},()=>buildStableBearings({d,t,w:ww,side:'rear',prism,surf})));
   proof.push({source:o.name,bounds:[b.min.toArray(),b.max.toArray()],opening:rear?'rear work windows':'west barn vent',...(workBay?{workBay}:{}),...(westWall?{westWall}:{})});
  }
  for(const s of yards){
@@ -258,7 +261,8 @@ export function renovateStableYard({scene,base,lots,floorY,replaceRearSetts=fals
    ['north',Math.PI,cx,l.z0+.40,w],['south',0,cx,l.z1-.40,w],['east',Math.PI*.5,l.x1-.40,cz,k],['west',-Math.PI*.5,l.x0+.40,cz,k]
   ]){
    const t=new T.Matrix4().makeRotationY(yaw).setPosition(x,0,z);
-   if(face===s.face){const p=coachFace(d,t,s,ww,l.h,{isDoor:face==='north',coachLoft,frontagePlinth:frontagePlinths&&s.id===18,serviceNorth:twoServiceFaces&&s.id===26,serviceReceipt:proof=>serviceFaces.push({face,...proof}),hayLoft:hayLoft&&s.id===26,hayReceipt:proof=>hayFaces.push(proof),coachCheeks:coachCheeks&&s.id===22,cheekProof:proof=>cheekReceipts.push(proof)});if(p)plinths.push({lot:s.id,face,...p});}
+   if(face===s.face){const p=coachFace(d,t,s,ww,l.h,{isDoor:face==='north',coachLoft,frontagePlinth:frontagePlinths&&s.id===18,serviceNorth:twoServiceFaces&&s.id===26,serviceReceipt:proof=>serviceFaces.push({face,...proof}),hayLoft:hayLoft&&s.id===26,hayReceipt:proof=>hayFaces.push(proof),coachCheeks:coachCheeks&&s.id===22,cheekProof:proof=>cheekReceipts.push(proof)});if(p)plinths.push({lot:s.id,face,...p});
+    if(bearingWalls&&hayLoft&&s.id===26&&face==='north')bearingFaces.push(d.preserveShading(()=>{},()=>buildStableBearings({d,t,w:ww,side:'weigh',prism,surf})));}
    else if(farrierAndZip&&s.id===18&&face==='west')workfloorReceipts.push(d.preserveShading(count=>frontWall(count,ww,l.h,t,s,{doors:false,short:true,back:false}),()=>buildFarrierLaneWall({d,t,w:ww,h:l.h})));
    else if(stableParkWorkfloors&&s.id===22&&face==='south')workfloorReceipts.push(buildStableParkWorkfloor({d,t,w:ww,h:l.h,s,frontWall,prism}));
    else if(tradeBase&&s.id===26&&['south','west'].includes(face))tradeFaces.push(tradeWall(d,ww,l.h,t,s,face,prism));
@@ -279,5 +283,5 @@ export function renovateStableYard({scene,base,lots,floorY,replaceRearSetts=fals
  const terrain=workyardGround(d,floorY,replaceRearSetts),roofHalls=roofHallsEnabled?rebuildStableRoof(d,base):null,g=new T.Group();g.name='Procedural Stable rear wall and neighboring coach yard';const triangles=d.attach(g);
  for(const o of [...hidden,...back.map(p=>p.o)])o.visible=false;
  scene.add(g);
- return {...(roofHalls?{roofHalls}:{}),...(workfloorReceipts.length?{workfloorReceipts}:{}),...(cheekReceipts.length?{cheekReceipts}:{}),...(hayFaces.length?{hayFaces}:{}),...(serviceFaces.length?{serviceFaces}:{}),...(plinths.length?{plinths}:{}),...(tradeFaces.length?{tradeFaces}:{}),...(coachLoft?{coachLoft:{lot:22,side:'east',openingWidth:2.22,recess:.578,unchangedGroundBay:true}}:{}),...(roofFits.length?{roofFits}:{}),houses:yards.map(x=>({id:x.id,label:x.label})),outerWalls:proof,route,terrain,triangles,sourceRenderMeshesReplaced:hidden.length+back.length,stableInteriorEdited:false,nativeGeometryChanged:false,collidersChanged:false};
+ return {...(bearingFaces.length?{bearingFaces}:{}),...(roofHalls?{roofHalls}:{}),...(workfloorReceipts.length?{workfloorReceipts}:{}),...(cheekReceipts.length?{cheekReceipts}:{}),...(hayFaces.length?{hayFaces}:{}),...(serviceFaces.length?{serviceFaces}:{}),...(plinths.length?{plinths}:{}),...(tradeFaces.length?{tradeFaces}:{}),...(coachLoft?{coachLoft:{lot:22,side:'east',openingWidth:2.22,recess:.578,unchangedGroundBay:true}}:{}),...(roofFits.length?{roofFits}:{}),houses:yards.map(x=>({id:x.id,label:x.label})),outerWalls:proof,route,terrain,triangles,sourceRenderMeshesReplaced:hidden.length+back.length,stableInteriorEdited:false,nativeGeometryChanged:false,collidersChanged:false};
 }
