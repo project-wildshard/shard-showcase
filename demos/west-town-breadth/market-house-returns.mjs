@@ -1,3 +1,4 @@
+import {buildMarketWeaversCorner} from './market-weavers-corner.mjs';
 import {carveNorthServiceGallery} from './north-service-gallery.mjs';
 import {frameEastWeaversJetty} from './east-weavers-jetty.mjs';
 import * as T from 'three';
@@ -18,7 +19,7 @@ const O=(x,w,b,s,arc=.39)=>{
  return p;
 };
 const rect=(x,w,b,h)=>[[x-w/2,b],[x+w/2,b],[x+w/2,b+h],[x-w/2,b+h]];
-function keyFace(d,e,side,w,h,t){
+function keyFace(d,e,side,w,h,t,corner=false){
  const wood=e.id===23,main=side==='south',wantsDoor=main;
  const lime=C(e.wall),oak=C(e.oak),base=C(e.base),trim=C(e.trim),dim=C('#343834');
  const box=(m,x,y,z,a,b,c,tone)=>d.box(m,a,b,c,x,y,z,tone,t);
@@ -37,7 +38,7 @@ function keyFace(d,e,side,w,h,t){
  const geom=new T.ExtrudeGeometry(shape,{depth:.46,bevelEnabled:false}).translate(0,0,-.469);
  d.add('plaster',geom,lime,t,.011);
  let fitted=0;
- for(let row=0;row<(wood?4:9);row++){
+ for(let row=0;row<(corner?0:wood?4:9);row++){
   const y=.032+row*(wood?.209:.33),v=y+(wood?.209:.33);
   for(let x=-w/2+.013,j=0;x<w/2-.06;j++){
    const s=e.id*551+row*613+j*117,r=Math.min(w/2-.015,x+.41+.49*R(s)+(j===0&&row%2?.19:0));
@@ -78,7 +79,7 @@ function keyFace(d,e,side,w,h,t){
   }
   box('limestone',x,y-.051,.022,w+.36,.091,.271,trim);
  }
- if(wood){
+ if(wood&&!corner){
   for(const y of [3.54,6.12,8.63])box('oak',0,y,.05,w-.055,.185,.207,oak);
   for(const f of [-.417,-.145,.147,.421]){
    const x=f*w;
@@ -89,16 +90,17 @@ function keyFace(d,e,side,w,h,t){
    const x=w*(i/10-.5)*.935;
    box('oak',x,3.45,.119,.117,.151,.19,oak.clone().multiplyScalar(.76+.27*R(i+27)));
   }
- }else{
+ }else if(!wood){
   for(const y of [3.67,6.57,8.74])box('limestone',0,y,.054,w-.035,.124,.179,trim);
   for(const side of [-1,1])for(let i=0;i<18;i++){
    const x=side*(w*.5-.152),y=.537+.417*i;
    box('limestone',x,y,.025,.262+.16*R(i*313+side),.297,.107,base.clone().lerp(trim,.22+.36*R(i*67+side)));
   }
  }
- return {closedDeepOpenings:slots.length,cutFoundationBlocks:fitted,centreDoor:wantsDoor};
+ const cornerBuild=corner?buildMarketWeaversCorner({d,t,w,side,holes:slots.map(polygon),prism,surf}):null;
+ return {...(cornerBuild?{cornerBuild}:{}),closedDeepOpenings:slots.length,cutFoundationBlocks:fitted,centreDoor:wantsDoor};
 }
-export function rebuildMarketHouseReturns({scene,base,lots,floorY,eastGrounding=false,eastWeaversJetty=false,northServiceGallery=false}){
+export function rebuildMarketHouseReturns({scene,base,lots,floorY,eastGrounding=false,eastWeaversJetty=false,northServiceGallery=false,marketWeaversCorner=false}){
  const groups=new Map(),root=new T.Group(),result=[],access=[];
  root.name='Market-side pair of repaired house returns';
  base.traverse(o=>{
@@ -117,7 +119,15 @@ export function rebuildMarketHouseReturns({scene,base,lots,floorY,eastGrounding=
    const doors=side==='south'||side==='north';
    if(eastWeaversJetty&&e.id===23&&side==='east')faces.push({side,...frameEastWeaversJetty({d,t,lot:l,width,prism,surf})});
    else if(northServiceGallery&&e.id===25&&side==='north')faces.push({side,...carveNorthServiceGallery({d,t,w:width,h:l.h,s:e,prism,surf,frontWall})});
-   else if(side===e.focus||(eastGrounding&&e.id===25&&side==='east'))faces.push({side,...keyFace(d,e,side,width,l.h,t)});
+   else if(marketWeaversCorner&&e.id===23&&side==='west'){
+    faces.push({side,...d.preserveShading(count=>keyFace(count,e,side,width,l.h,t),()=>keyFace(d,e,side,width,l.h,t,true))});
+   }else if(marketWeaversCorner&&e.id===23&&side==='north'){
+    let cornerBuild;
+    d.preserveShading(count=>frontWall(count,width,l.h,t,e,{doors:true,back:true}),()=>frontWall(d,width,l.h,t,e,{doors:true,back:true,
+     workyardBase:{splitY:0,build:holes=>{cornerBuild=buildMarketWeaversCorner({d,t,w:width,side,holes,prism,surf});}}
+    }));
+    faces.push({side,centreDoor:true,cornerBuild});
+   }else if(side===e.focus||(eastGrounding&&e.id===25&&side==='east'))faces.push({side,...keyFace(d,e,side,width,l.h,t)});
    else{
     frontWall(d,width,l.h,t,e,{doors,back:side==='north',short:!doors});
     faces.push({side,centreDoor:doors});

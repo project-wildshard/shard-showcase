@@ -2109,3 +2109,13 @@ bands and a shallow drain are material effects, and the existing raised
 setts keep their carved geometry. From this directory run
 `node cross-lane-saddle-test.mjs`. Matched evidence is in
 `cross-lane-saddle-proof.json`.
+
+### W258 · Market Weavers northwest frontage
+
+Enable `&market-weavers-corner` in the joined town. Lot 23 has a
+rebuilt limestone ground storey, framed lime infill and individual
+slate drip caps wrapping visually from the west front to the north
+return. The original fifteen apertures and roof remain; the new artwork
+sits within the source parcel. From this directory run
+`node market-weavers-corner-test.mjs`. Matched evidence is in
+`market-weavers-corner-proof.json`.
