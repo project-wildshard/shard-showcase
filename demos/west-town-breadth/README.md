@@ -1791,3 +1791,12 @@ courtyard elevation in bonded ashlar, deep shuttered openings and a
 The other three elevations and prior West Lane joinery stay in place. The visible pitched roof is retained from the source
 mesh, and both door centerlines and the native floor and collision are
 unchanged. The two reviewed seats face the courtyard, not the blind rear.
+
+### Park Hall vaulted market counters (W224)
+`&park-hall-vaults` works with `&ward-civic-masses`. It keeps Park Hall's
+upper elevation and north workfloor, and replaces the three shallow
+west loggias with bonded-ashlar vaults under a shared sill. Individual
+counter layouts fit oil jars, a weighing station and grain sacks.
+The chambers are closed at the back and at the counter line. Their
+projections stay inside Lot 39; the original paving and parcel collision
+are not modified. Compare `bay-39-west` and `cross-view-39-north-west`.

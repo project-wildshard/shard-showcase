@@ -1,0 +1,138 @@
+{
+  "scope": "Park Hall Lot 39 west display arcade, staged Chromium only.",
+  "nativeAssetSHA256": "a44a46cd472c11b2a37b78fbdeda7a6908b6e754af8f4a458a150fb395c0f2f5",
+  "routeProbeSamples": 1929,
+  "controlExactRgb": true,
+  "canonicalPortraitMatches": true,
+  "arcade": {
+    "lot": 39,
+    "bays": [
+      {
+        "store": "oil jars",
+        "span": 1.82,
+        "depth": 1.93
+      },
+      {
+        "store": "weighing counter",
+        "span": 2.32,
+        "depth": 2.06
+      },
+      {
+        "store": "sacks and bins",
+        "span": 1.78,
+        "depth": 2.19
+      }
+    ],
+    "coursedStones": 20,
+    "soffitSegments": 252,
+    "protectedParcel": true,
+    "closedCounters": true,
+    "maximumProjection": 0.228,
+    "nativeCollisionChanged": false
+  },
+  "cameraSupport": {
+    "town-civic-east": {
+      "name": "town-civic-east",
+      "eye": [
+        -57.5,
+        1.7560000017285347,
+        -0.1
+      ],
+      "target": [
+        -31,
+        2.47,
+        0.1
+      ],
+      "ground": 0.0560000017285347,
+      "stage": "staged; original floor support"
+    },
+    "cross-view-39-north-west": {
+      "name": "cross-view-39-north-west",
+      "eye": [
+        -98.37112732270224,
+        1.77,
+        43.22611215847817
+      ],
+      "target": [
+        -88.10000000000001,
+        4.8,
+        51.498
+      ],
+      "ground": 0.07000000029802322
+    },
+    "bay-39-west": {
+      "name": "bay-39-west",
+      "eye": [
+        -97.6,
+        1.770000000298023,
+        54.25
+      ],
+      "target": [
+        -91,
+        3.22,
+        54.25
+      ],
+      "ground": 0.07000000029802311
+    }
+  },
+  "frames": {
+    "bay-39-west": {
+      "desktop": {
+        "beforeSHA256": "48f8337e409a5c1e502513270febf205681c65f7db177d3b81a8d54cd93789b5",
+        "afterSHA256": "33e902575eb402c602b65858aaecc405e7bb17d1c0c489f621f683a57eefbf2f",
+        "changedRgbPixels": 197111
+      },
+      "portrait": {
+        "beforeSHA256": "00d6247531485fe0d9da933f533eb77326fca0a3702bda442d2f5a246ba903ec",
+        "afterSHA256": "8d6c7ed08180ba87260eeb89b4b23e8efeb12b255210734398ae6422a434b121",
+        "changedRgbPixels": 122862
+      }
+    },
+    "cross-view-39-north-west": {
+      "desktop": {
+        "beforeSHA256": "737d19c381433535c76e509d8212e0816c71751105222410e9a09a2e3a9dac46",
+        "afterSHA256": "fdc408be27d92324c6eda8d723422eb594b9dcc1a17859836cbab761a81f938e",
+        "changedRgbPixels": 42452
+      },
+      "portrait": {
+        "beforeSHA256": "a777716aff8e0735827b5e092471893552cd267e72cb09375b1d17cc37436db9",
+        "afterSHA256": "4449d4e51110f692ec0d34299e1d3e822f4634aa98abb4a6184b91cc5970d4c6",
+        "changedRgbPixels": 35654
+      }
+    },
+    "town-civic-east": {
+      "desktop": {
+        "beforeSHA256": "ff0ffc95fda2c9ce9eb3c873f2894515cdd505135c3b03a2392a785048f59c9a",
+        "afterSHA256": "ff0ffc95fda2c9ce9eb3c873f2894515cdd505135c3b03a2392a785048f59c9a",
+        "changedRgbPixels": 0
+      },
+      "portrait": {
+        "beforeSHA256": "a40591506f13289a04a8487f8b71f1538099923e95b07d523b257cce66ff7e36",
+        "afterSHA256": "a40591506f13289a04a8487f8b71f1538099923e95b07d523b257cce66ff7e36",
+        "changedRgbPixels": 0
+      }
+    }
+  },
+  "grades": [
+    {
+      "facet": "west",
+      "key": "bay-39-west",
+      "before": 4.0,
+      "after": 4.8,
+      "reason": "Distinct bonded arch chambers and shop counters read together at walking height. The tall upper wall and the hard paving-to-grass edge still make the full elevation feel unfinished."
+    },
+    {
+      "facet": "north-west",
+      "key": "cross-view-39-north-west",
+      "before": 4.2,
+      "after": 4.5,
+      "reason": "New pier shoulders, recessed vaults and fitted worktops ground the corner; the blank northern base and the broad paved approach still dominate this angle."
+    }
+  ],
+  "coverage": {
+    "total": 422,
+    "belowFive": 229,
+    "ungraded": 193,
+    "cleared": 0
+  }
+}
