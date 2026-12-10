@@ -1323,3 +1323,9 @@ Matched evidence and geometry/material audit: sealed-trade-joins-proof.json.
 Add &park-loggia-apron to the preceding joined review checkpoints. Finish the pale Park Loggia perimeter with both fitted apron legs. Keep the existing stone fronts, doorways, sharp original road lip and source collision. Added paired square and alley evidence.
 
 Matched evidence and geometry/material audit: park-loggia-apron-proof.json.
+
+### W158 Join the Armory court paving into its original surrounds
+
+Add &armory-court-links to the preceding joined review checkpoints. Continue the Armory approach through three visible strips of bare ground: the west heel, the turning yard and the light cart mouth. Original support and ground collision retained; all paving sits low above measured ground.
+
+Matched evidence and geometry/material audit: armory-court-links-proof.json.
