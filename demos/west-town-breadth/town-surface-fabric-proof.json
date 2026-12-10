@@ -1,0 +1,100 @@
+{
+  "scope": "Procedural surface A/B at four fixed walking-height West Town cameras. Opt-in staged Chromium preview only.",
+  "pairedSetting": "Identical cameras, scene layout and lights. Only the targeted material programs change; generations and shading layers are retained.",
+  "surface": {
+    "materials": {
+      "ZIP town path": 2,
+      "W0b ivory": 4,
+      "W0b lime": 5,
+      "W0b stone": 5,
+      "W0b trim": 7,
+      "W0b sand": 1,
+      "W0b plaza": 1,
+      "W0b path": 1,
+      "Rebuilt block limestone": 71,
+      "Rebuilt block bed": 10,
+      "Rebuilt block plaster": 26,
+      "Rebuilt block road": 46,
+      "Civic square fitted sedimentary stone and packed joints": 1
+    },
+    "meshes": 180,
+    "geometryChanged": false,
+    "artReviewOnly": true
+  },
+  "otherReceiptsUnchanged": true,
+  "canonicalPortraitPixelsMatch": true,
+  "routeSupports": 1929,
+  "strictCoverage": {
+    "total": 422,
+    "belowFive": 226,
+    "ungraded": 196,
+    "cleared": 0
+  },
+  "visualReview": {
+    "status": "Good opt-in material baseline, not a tier pass. This experiment holds all layout, geometry, and lighting fixed; it does not fix blocky proportions.",
+    "rejected": "Exact inherited names alone left the Rook service passage pixel-identical. Testing generated meshes without matching existing inherited finish suffixes still left its largest walls flat.",
+    "market-rook-north": "Largest change: smooth beige walls become rough, uneven limewash in both layouts; abstract teal window panes and straight block massing remain obviously provisional.",
+    "town-civic-west": "The bright patch on the long road no longer reads as a polished sheet. Paving looks drier, though straight road edges and repeated stones still read as a kit.",
+    "market-rook-front": "Wall finish and pavement age are more coherent. The shopfront silhouette and bland upper window rhythm stay unchanged.",
+    "town-cloth": "Masonry at the feet of the work fronts sits more naturally with paving; the improvement here is smaller than at the stock Rook passage.",
+    "limit": "No native gameplay or mobile GPU performance claim; the pictures are fixed staged Chromium comparisons, not PS5 quality or release evidence."
+  },
+  "frames": {
+    "market-rook-north": {
+      "desktop": {
+        "before": "044abd75adac929d3d0e4ea5e658bc25234ae8edc6ba88908ee54dbade329888",
+        "after": "9077353df5a2aa803c6b1954cb1d88971942adf8f997e259505e3decafbd4aad",
+        "over3RgbPixels": 495882,
+        "meanDelta8bit": 4.6783
+      },
+      "portrait": {
+        "before": "8c26b11ffd52eab3a88227b3a04874a183bc21992ff20c78a2e95b8ac4cb2959",
+        "after": "1a44ca38a4a85c52d2e9213a68bf7d65e1e8f2034abc3c80354a02d4b140f70f",
+        "over3RgbPixels": 140985,
+        "meanDelta8bit": 3.8394
+      }
+    },
+    "market-rook-front": {
+      "desktop": {
+        "before": "ff24a8091c115f611da47c9d149d295462655794cb80c420e13ed43483de5f0e",
+        "after": "b22086b6063a0f12a8a9e2c32e1f9de70446cb3e404441b293bae7e29b87a300",
+        "over3RgbPixels": 354016,
+        "meanDelta8bit": 3.304
+      },
+      "portrait": {
+        "before": "9ce80a0ec3aa77265192c53e38f6dce07b38ff2ec098305e25be5a86b47db2bd",
+        "after": "dfdf7694b779adfddd21871d62cc59f205f89ddf0c76cd009816d249c92d0d63",
+        "over3RgbPixels": 125028,
+        "meanDelta8bit": 3.6544
+      }
+    },
+    "town-civic-west": {
+      "desktop": {
+        "before": "eecd5573acc93d93bcea3e3ff1bed36b24be2e7ef4c87081fa2c4d1b1fd03c81",
+        "after": "ecae6cc58e84a8f1ae27b7061a969206656dbd9ce6ab36b5d085b11a10ebea9b",
+        "over3RgbPixels": 475596,
+        "meanDelta8bit": 9.2348
+      },
+      "portrait": {
+        "before": "22ee41e68e65854c8a30621f6fcb0b135479616bfc6789cc2fb44914772e0824",
+        "after": "e38dbf6e2be60593832a359ea93a449877d3abcd69368e9443f37a68bb2a20f0",
+        "over3RgbPixels": 147769,
+        "meanDelta8bit": 7.6406
+      }
+    },
+    "town-cloth": {
+      "desktop": {
+        "before": "a0d17bdf6f3c85874e5092c4d1be9153a7e1d6ad34e18f45359a7cee2c3c6f9d",
+        "after": "fdeb24e716aa5e7139a9590c197c57fe07a2204c7f242829a00fc880fa674984",
+        "over3RgbPixels": 212601,
+        "meanDelta8bit": 1.9511
+      },
+      "portrait": {
+        "before": "c654b8908763935d32f1ebc124bfa07b9e38f6078b6158f82c8a5800c9bb67a5",
+        "after": "2989ec8f8aca17d2e4efdd50bdaca47c5fd8e31ca6cc25718b03439ce8fe8127",
+        "over3RgbPixels": 113410,
+        "meanDelta8bit": 3.4499
+      }
+    }
+  }
+}

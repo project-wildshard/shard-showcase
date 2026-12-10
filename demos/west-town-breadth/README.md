@@ -1619,3 +1619,7 @@ over the existing windows. The original entries, lower windows, lots,
 roofs, ground and collision remain. This is a render-only renovation.
 Run `node demos/west-town-breadth/north-yard-lights-test.mjs` to check
 unaffected triangles and the original yard support.
+
+### Staged inherited material study
+
+Add `&town-surface-fabric` to the joined West Town review to apply metre-scaled plaster runoff, stone chips and road grit to the named untextured W0b materials and matching visible procedural surfaces. Live game, geometry, route support, generated mesh topology and the baseline GLB remain unchanged. The flag is opt-in, independent of the existing light/occlusion study, and is not a substitute for rebuilding flat stock silhouettes. See `town-surface-fabric-proof.json` for matched desktop and portrait evidence. For filter/clone contract checks, run `node demos/west-town-breadth/town-surface-fabric-test.mjs` from the repository with Three.js installed in `demos/node_modules`.
