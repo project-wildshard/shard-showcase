@@ -2078,3 +2078,15 @@ positions. The doors, other facades, roofs, route geometry and original
 lot meshes are retained. From this directory, run
 `node northwest-workyard-test.mjs`. Matched staged evidence is in
 `northwest-workyard-proof.json`.
+
+### W255 · Northwest shared cart court
+
+With the joined town, combine `&northwest-court-floor` with
+`&northwest-workyard&northwest-workyard-review`. The native sand mesh
+south of Weavers 13 and Wheelwright 14 now carries a worn cart court:
+weathered flags at the shop approaches and cross-lane join, compacted
+aggregate in the center and softer edges along the south. Two shallow
+wheel marks are rendered in the material; neither geometry nor path
+collision is changed. From this directory run
+`node northwest-court-floor-test.mjs`. Matched staged evidence is in
+`northwest-court-floor-proof.json`.

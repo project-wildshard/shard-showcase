@@ -1,0 +1,257 @@
+{
+  "scope": "Joined the northwest weavers and wheelwright apron with procedural stone, worn cart tracks and packed aggregate on the existing ground. Matched walking-height staged Chromium.",
+  "nativeAssetSHA256": "a44a46cd472c11b2a37b78fbdeda7a6908b6e754af8f4a458a150fb395c0f2f5",
+  "routeProbeSamples": 1929,
+  "canonicalPortraitMatches": true,
+  "geometryTest": {
+    "donor": "source_ground_plane_and_added_circulation",
+    "maskBounds": [
+      -128,
+      -98.3,
+      -36.25,
+      -20.07
+    ],
+    "supportSamples": 96,
+    "heights": [
+      0.012000000104308017,
+      0.07000000029802322
+    ],
+    "worldSpaceMaterialOnly": true,
+    "unchangedGroundAndDonorSamples": 1144
+  },
+  "scene": {
+    "donor": "source_ground_plane_and_added_circulation",
+    "maskBounds": [
+      -128,
+      -98.3,
+      -36.25,
+      -20.07
+    ],
+    "supportSamples": 96,
+    "heights": [
+      0.012000000104308017,
+      0.07000000029802322
+    ],
+    "worldSpaceMaterialOnly": true
+  },
+  "cameraSupport": {
+    "street-lot-13-south": {
+      "eye": [
+        -126.6,
+        1.712000000104308,
+        -25.5
+      ],
+      "aim": [
+        -122.65,
+        2.85,
+        -36
+      ],
+      "f": 66,
+      "support": 0.012000000104308128
+    },
+    "street-lot-14-south": {
+      "eye": [
+        -101.7,
+        1.712000000104308,
+        -20
+      ],
+      "aim": [
+        -102.77,
+        3.22,
+        -36
+      ],
+      "f": 66,
+      "support": 0.012000000104308128
+    },
+    "lot-13-south-east": {
+      "eye": [
+        -106.4916381745568,
+        1.712000000104308,
+        -28.0733329828988
+      ],
+      "aim": [
+        -111.73,
+        3.0749999999999997,
+        -35.73
+      ],
+      "f": 64,
+      "support": 0.012000000104308128
+    },
+    "corner-lot-14-south-east": {
+      "eye": [
+        -92.18751083189721,
+        1.7700000002980232,
+        -25.793398282201785
+      ],
+      "aim": [
+        -99.7,
+        3.2,
+        -36.699999999999996
+      ],
+      "f": 67,
+      "support": 0.07000000029802322
+    }
+  },
+  "frames": {
+    "street-lot-13-south": {
+      "desktop": {
+        "beforeSHA256": "4fe6d5feca021123311fc649357ae99898893821d5c9f08988f0d88084284c46",
+        "afterSHA256": "2d17815df849bb6a8fe5652b095495a40ee9e22820eb61e0dd6655700ed0eb72",
+        "changedRgbPixels": 179542,
+        "exactRgbUnchanged": false,
+        "bounds": [
+          266,
+          511,
+          1279,
+          739
+        ]
+      },
+      "portrait": {
+        "beforeSHA256": "ea474611ed7b5e503b567963c5e643e2470c4ae97761d85570768db4451862b2",
+        "afterSHA256": "e2226243038b8734e1605487870f09d2817e13d3f53fb3e5448ba2407e45acf6",
+        "changedRgbPixels": 67314,
+        "exactRgbUnchanged": false,
+        "bounds": [
+          0,
+          569,
+          389,
+          759
+        ]
+      }
+    },
+    "street-lot-14-south": {
+      "desktop": {
+        "beforeSHA256": "2f5a113c887e32eeed0db2ca722a16ee263696670a3967b89700cca25058946c",
+        "afterSHA256": "484917d3e6aef4a41873ef1bc687c25da20f8d4c72a2c736e6fa975ef6e63ca2",
+        "changedRgbPixels": 109024,
+        "exactRgbUnchanged": false,
+        "bounds": [
+          0,
+          502,
+          1155,
+          739
+        ]
+      },
+      "portrait": {
+        "beforeSHA256": "41fa5a66b956689ccc5e0cc8603779dc2173b10a1ad0adb5f41a853f4175fe66",
+        "afterSHA256": "ece521ada54733bd2d13ad04b18f49169c9faaa341ad386c92151b9f3f367c54",
+        "changedRgbPixels": 51723,
+        "exactRgbUnchanged": false,
+        "bounds": [
+          0,
+          517,
+          389,
+          759
+        ]
+      }
+    },
+    "lot-13-south-east": {
+      "desktop": {
+        "beforeSHA256": "9f5f4aec5e1fba41e4f0562ed0114aa3f50e266256b628c117e871a0e549684c",
+        "afterSHA256": "8f334a842fe17d01343c1b526779c46da509fa5667a3bb24697e78076605a2b0",
+        "changedRgbPixels": 94407,
+        "exactRgbUnchanged": false,
+        "bounds": [
+          0,
+          526,
+          849,
+          739
+        ]
+      },
+      "portrait": {
+        "beforeSHA256": "c72e4b1ebc3a7c23550c7e4dd770e7b3ec8b8408a6bfaacb6509bc1fac836df0",
+        "afterSHA256": "f367df72412607de34d3cb723af44fff92aa36e35fbff5f79f7f046b06e1fb24",
+        "changedRgbPixels": 22200,
+        "exactRgbUnchanged": false,
+        "bounds": [
+          0,
+          652,
+          389,
+          759
+        ]
+      }
+    },
+    "corner-lot-14-south-east": {
+      "desktop": {
+        "beforeSHA256": "41c64cd14a817cd9fac9955174ad2b845b03b27c4333410ea24224e6162e1c7a",
+        "afterSHA256": "2b1b8d4adac8d108f712829e09d676af7771f6350ed989310a6140a23944e6ec",
+        "changedRgbPixels": 26042,
+        "exactRgbUnchanged": false,
+        "bounds": [
+          0,
+          470,
+          494,
+          624
+        ]
+      },
+      "portrait": {
+        "beforeSHA256": "6adbfee818103e5a577a3ae23513af71b4c02c9efba1226bd44c08c032742e47",
+        "afterSHA256": "81b4f1e1107f3fef655c166a78c3574c871a3c2002dbe07db4e46acbe7439bd7",
+        "changedRgbPixels": 402,
+        "exactRgbUnchanged": false,
+        "bounds": [
+          0,
+          548,
+          45,
+          566
+        ]
+      }
+    },
+    "town-park": {
+      "desktop": {
+        "beforeSHA256": "893165df887161a895d2cbdbad041f676f5539bb517e170ba9affb75a4428577",
+        "afterSHA256": "893165df887161a895d2cbdbad041f676f5539bb517e170ba9affb75a4428577",
+        "changedRgbPixels": 0,
+        "exactRgbUnchanged": true,
+        "bounds": null
+      },
+      "portrait": {
+        "beforeSHA256": "7372ab9fbd03f6f3b983587684739df297b1454246a8f4835b1cbbba811df694",
+        "afterSHA256": "7372ab9fbd03f6f3b983587684739df297b1454246a8f4835b1cbbba811df694",
+        "changedRgbPixels": 0,
+        "exactRgbUnchanged": true,
+        "bounds": null
+      }
+    }
+  },
+  "regrades": [
+    {
+      "lot": "W0b-LOT-13",
+      "facet": "south",
+      "key": "street-lot-13-south",
+      "before": 4.3,
+      "after": 4.6,
+      "reason": "The flagstone apron now breaks into packed court below the timber frontage, but the flat upper silhouette still dominates."
+    },
+    {
+      "lot": "W0b-LOT-14",
+      "facet": "south",
+      "key": "street-lot-14-south",
+      "before": 4.3,
+      "after": 4.5,
+      "reason": "The Wheelwright approach now reads as a worn work surface beside the cross lane instead of a pale unbroken gap; the cross-lane edge remains abrupt."
+    },
+    {
+      "lot": "W0b-LOT-13",
+      "facet": "south-east",
+      "key": "lot-13-south-east",
+      "before": 4.2,
+      "after": 4.5,
+      "reason": "Weathered flags ground the diagonal shot in both layouts; the upper walls still read as separate flat masses."
+    },
+    {
+      "lot": "W0b-LOT-14",
+      "facet": "south-east",
+      "key": "corner-lot-14-south-east",
+      "before": 4.2,
+      "after": 4.2,
+      "reason": "The desktop edge reads as less bare, but the court occupies only a sliver of the matched phone frame. No grade increase."
+    }
+  ],
+  "coverage": {
+    "total": 426,
+    "belowFive": 234,
+    "ungraded": 192,
+    "cleared": 0
+  }
+}
