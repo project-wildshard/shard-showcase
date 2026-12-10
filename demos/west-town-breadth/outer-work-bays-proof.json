@@ -1,0 +1,272 @@
+{
+  "evidence": "Matched player-height staged Chromium. Independently repeated original portrait captures byte-for-byte. No live deployment or native player playthrough.",
+  "originalGroundSamples": 1929,
+  "towers": {
+    "built": [
+      {
+        "id": 8,
+        "masked": 5,
+        "faces": [
+          {
+            "face": "north",
+            "primary": false,
+            "openingCount": 3,
+            "blocks": 256
+          },
+          {
+            "face": "south",
+            "primary": true,
+            "openingCount": 7,
+            "blocks": 167
+          },
+          {
+            "face": "east",
+            "primary": false,
+            "openingCount": 4,
+            "blocks": 422
+          },
+          {
+            "face": "west",
+            "primary": true,
+            "openingCount": 8,
+            "blocks": 323,
+            "workBays": [
+              [
+                -1.79375,
+                1.68,
+                0.24,
+                2.21
+              ],
+              [
+                2.1525,
+                1.03,
+                0.24,
+                1.8
+              ]
+            ]
+          }
+        ],
+        "crownFinish": {
+          "flagstones": 188,
+          "parapetBlocks": 170,
+          "beveledCaps": 18,
+          "roofCenterRetained": true
+        }
+      },
+      {
+        "id": 9,
+        "masked": 5,
+        "faces": [
+          {
+            "face": "north",
+            "primary": true,
+            "openingCount": 7,
+            "blocks": 174
+          },
+          {
+            "face": "south",
+            "primary": false,
+            "openingCount": 3,
+            "blocks": 258
+          },
+          {
+            "face": "east",
+            "primary": false,
+            "openingCount": 4,
+            "blocks": 427
+          },
+          {
+            "face": "west",
+            "primary": true,
+            "openingCount": 7,
+            "blocks": 319,
+            "workBays": [
+              [
+                -2.3575,
+                1.03,
+                0.24,
+                1.84
+              ],
+              [
+                1.23,
+                1.89,
+                0.24,
+                2.35
+              ]
+            ]
+          }
+        ],
+        "crownFinish": {
+          "flagstones": 183,
+          "parapetBlocks": 170,
+          "beveledCaps": 18,
+          "roofCenterRetained": true
+        }
+      }
+    ],
+    "aprons": [
+      {
+        "lot": 8,
+        "tiles": 58,
+        "supportedCorners": 464,
+        "maxVisualRaise": 0.028552015485587615
+      },
+      {
+        "lot": 9,
+        "tiles": 57,
+        "supportedCorners": 456,
+        "maxVisualRaise": 0.02838079122325871
+      }
+    ]
+  },
+  "loft": {
+    "faces": [
+      {
+        "lot": 41,
+        "face": "north",
+        "lowerBays": [
+          [
+            -5.0912,
+            1.68,
+            0.68,
+            2.11
+          ],
+          [
+            5.159999999999999,
+            1.46,
+            0.68,
+            1.9400000000000002
+          ]
+        ],
+        "existingCentralDoor": true,
+        "upperRetained": true,
+        "addedEntrances": 0
+      },
+      {
+        "lot": 41,
+        "face": "west",
+        "lowerBays": [
+          [
+            -2.5679999999999996,
+            1.48,
+            0.68,
+            2
+          ],
+          [
+            2.247,
+            2.62,
+            0.68,
+            2.14
+          ]
+        ],
+        "existingCentralDoor": false,
+        "upperRetained": true,
+        "addedEntrances": 0
+      }
+    ],
+    "apron": {
+      "lot": 41,
+      "tiles": 68,
+      "supportedCorners": 544,
+      "maxVisualRaise": 0.028945566277281613
+    }
+  },
+  "views": [
+    {
+      "key": "cross-view-8-north-west",
+      "area": "W0b-LOT-08",
+      "facet": "north-west",
+      "before": "4.1",
+      "after": "4.4",
+      "note": "Vicinity gains deeply framed work bays and seated flank paving; the bland uniform masonry and blank lane end remain.",
+      "seat": {
+        "name": "cross-view-8-north-west",
+        "eye": [
+          -23.130126616550307,
+          1.79,
+          -19.819022578328198
+        ],
+        "target": [
+          -14.412,
+          4.8,
+          -15.755999999999998
+        ],
+        "ground": 0.09000000357627869
+      },
+      "imageHashes": {
+        "before": {
+          "desktop": "a26e2079e445a4425921d45fee4580b8c4ad566d1516641afe70c43cfeb2f318",
+          "portrait": "f8a0821b727faa7c471456e268a888e93106d1c0adf22a6e8b1ee7c037d20907"
+        },
+        "after": {
+          "desktop": "375c361f299c8f1ee70b028aae5aedd0da3b33289ad2900e290845d6210b134c",
+          "portrait": "81ed981636a03974df0451413fc75adb9ee86e19286a4903fdfb6f7464df37d6"
+        }
+      }
+    },
+    {
+      "key": "cross-view-9-south-west",
+      "area": "W0b-LOT-09",
+      "facet": "south-west",
+      "before": "4.2",
+      "after": "4.5",
+      "note": "The south tower has a readable ground-floor use and an edge run; the shelter and pale alley are still visually disconnected.",
+      "seat": {
+        "name": "cross-view-9-south-west",
+        "eye": [
+          -23.130126616550307,
+          1.79,
+          19.819022578328198
+        ],
+        "target": [
+          -14.412,
+          4.8,
+          15.755999999999998
+        ],
+        "ground": 0.0900000035762788
+      },
+      "imageHashes": {
+        "before": {
+          "desktop": "81057195b2b9577ae9fe2f213b25dfe57a9a12524a8941b4f0bb10e967c65322",
+          "portrait": "70f1b1a35a5c26630fbea4c2d35132db288d2371480f4b08c49aa75f5936cf40"
+        },
+        "after": {
+          "desktop": "ef380afbc92c830ca1a0a55193966baab67e3978401ae14ecf8529017e08ad83",
+          "portrait": "fe5cad1a660748c0928875aca25236555744a1915346e35f65e2b744db0d268e"
+        }
+      }
+    },
+    {
+      "key": "cross-view-41-north-west",
+      "area": "W0b-LOT-41",
+      "facet": "north-west",
+      "before": "4.0",
+      "after": "4.4",
+      "note": "Real recessed work bays and side paving break up the blank base; the upper plaster and bare passage center still look unfinished.",
+      "seat": {
+        "name": "cross-view-41-north-west",
+        "eye": [
+          -64.8559158538114,
+          1.712,
+          45.57498937225449
+        ],
+        "target": [
+          -56.608000000000004,
+          4.8,
+          49.826
+        ],
+        "ground": 0.012000000104308128
+      },
+      "imageHashes": {
+        "before": {
+          "desktop": "e091be061570e8b5c1d46559baee1e6c6b470e586b5106599f2250179f866ac5",
+          "portrait": "f17430de058a7ab481485aef8efa1623feca8c26608eaa9f16da8f1a0bdf4b06"
+        },
+        "after": {
+          "desktop": "b0d3d71bdbaf87571baa12fe73bfd9c3642129bcd4b5031bb7db12d7459f0653",
+          "portrait": "ed7ed2a01c1ab3051e0454506695fb7e5d4995ed980e6ab61e6cb76d6e77d68b"
+        }
+      }
+    }
+  ]
+}
