@@ -1,3 +1,4 @@
+import {lowerServiceFaces} from './two-service-faces.mjs';
 import {parkLaneWall} from './park-lane-houses.mjs';
 import {tradeWall} from './ward-trade-walls.mjs';
 import {fitHips} from './fitted-hips.mjs';
@@ -128,7 +129,7 @@ function archRing(d,center,foot,r,body,t,baseTone,seed){
   d.add('limestone',prism(path,-.06,i===7?.146:.108+.017*R(seed+i*11)),baseTone.clone().multiplyScalar(.84+.29*R(seed+i*12)),t);
  }
 }
-function frontWall(d,w,h,t,s,{doors=true,back=false,short=false,shop=null,foundation=null}={}){
+function frontWall(d,w,h,t,s,{doors=true,back=false,short=false,shop=null,foundation=null,serviceFace=null}={}){
  const plaster=C(s.wall),base=C(s.base),oak=C(s.oak),trim=C(s.trim),door=C(s.door),dim=C('#242a25');
  const windowW=short?1.09:1.15,windowH=1.62,doorR=.90,doorFoot=1.74;
  const windows=[];
@@ -152,6 +153,7 @@ function frontWall(d,w,h,t,s,{doors=true,back=false,short=false,shop=null,founda
   const left=shop.center-shop.width/2,right=shop.center+shop.width/2;
   holes.push([[left,shop.sill],[left,shop.head],[right,shop.head],[right,shop.sill]].map(([x,y])=>new T.Vector2(x,y)));
  }
+ if(serviceFace)for(const q of serviceFace.cuts)holes.push(q.map(([x,y])=>new T.Vector2(x,y)));
  let doorPoly=null;
  if(doors){
   doorPoly=[[-doorR,.048],[-doorR,doorFoot]];
@@ -340,11 +342,11 @@ function fittingGround(d,floorY,clothCourt){
  return {bounds:[from,to,31.67,36.33],stones,gradeSamples:proof,authoredMaxRaise:.048,sourceBedGrid:[n,m]};
 }
 
-export function rebuildSouthWard({scene,base,lots,floorY,clothCourt=false,parkLaneHouses=false}){
+export function rebuildSouthWard({scene,base,lots,floorY,clothCourt=false,parkLaneHouses=false,twoServiceFaces=false}){
  const residents=new Map(),selected=[];
  base.traverse(o=>{if(!o.isMesh)return;const lot=tag(o,base);if(ids.has(lot)){selected.push(o);residents.set(lot,(residents.get(lot)??0)+1);}});
  if(residents.size!==4)throw Error('Exact original four lots not found');
- const q=drafter(),receipts=[],parkLaneWalls=[];
+ const q=drafter(),receipts=[],parkLaneWalls=[],parkServiceFaces=[];
  for(const s of block){
   const z=lots[s.id-1],w=z.x1-z.x0-.80,k=z.z1-z.z0-.80,cx=(z.x0+z.x1)/2,cz=(z.z0+z.z1)/2;
   for(const [side,yaw,x0,z0,width] of [
@@ -352,6 +354,10 @@ export function rebuildSouthWard({scene,base,lots,floorY,clothCourt=false,parkLa
   ]){
    const T0=new T.Matrix4().makeRotationY(yaw).setPosition(x0,0,z0);
    if(parkLaneHouses&&s.id===30&&side==='east')parkLaneWalls.push(parkLaneWall({d:q,t:T0,l:z,s,side,w:width,prism,surf}));
+   else if(twoServiceFaces&&s.id===30&&side==='south'){
+     const serviceFace=lowerServiceFaces(30,width,q,T0,prism);
+     frontWall(q,width,z.h,T0,s,{doors:true,back:true,serviceFace,foundation:()=>parkServiceFaces.push({side,...serviceFace.fit()})});
+   }
    else frontWall(q,width,z.h,T0,s,{doors:side==='north'||side==='south',back:(s.front===1?side==='north':side==='south'),short:side==='east'||side==='west',shop:clothCourt&&side===(s.front===1?'south':'north')?shopOpening(s.id):null});
   }
   const T0=new T.Matrix4().makeTranslation(cx,0,cz);
@@ -382,7 +388,7 @@ export function rebuildSouthWard({scene,base,lots,floorY,clothCourt=false,parkLa
  const group=new T.Group();group.name='Four re-authored houses and fitted street floor';const built=q.attach(group);
  for(const o of selected)o.visible=false;
  scene.add(group);
- return {...(parkLaneWalls.length?{parkLaneWalls}:{}),lots:receipts,street:walk,triangleCounts:built,newDraws:Object.keys(built).length,originalMeshesHidden:selected.map(o=>o.name),nativeGeometryChanged:false,collidersChanged:false};
+ return {...(parkServiceFaces.length?{parkServiceFaces}:{}),...(parkLaneWalls.length?{parkLaneWalls}:{}),lots:receipts,street:walk,triangleCounts:built,newDraws:Object.keys(built).length,originalMeshesHidden:selected.map(o=>o.name),nativeGeometryChanged:false,collidersChanged:false};
 }
 
 // Park Gate is a different architectural block: civic stone and deep loggias

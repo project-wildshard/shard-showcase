@@ -241,7 +241,7 @@ W0b-LOT-29,house 29,house,-120.5,1.7,41.25,south-west,to verify,,,,5,unreviewed
 W0b-LOT-29,house 29,house,-120.5,1.7,41.25,north-west,to verify,,,,5,unreviewed
 W0b-LOT-30,house 30,house,-106.5,1.7,41.75,north,staged supported street-level view; direct facade ray,west-town-breadth/street-sightlines-proof.json:street-lot-30-north desktop,west-town-breadth/street-sightlines-proof.json:street-lot-30-north portrait,3.8,5,"sampled, below tier"
 W0b-LOT-30,house 30,house,-106.5,1.7,41.75,east,matched player-height Chromium on supported ground,west-town-breadth/park-lane-houses-proof.json:park30-east-walk desktop,west-town-breadth/park-lane-houses-proof.json:park30-east-walk portrait,4.3,5,"sampled, below tier"
-W0b-LOT-30,house 30,house,-106.5,1.7,41.75,south,to verify,,,,5,unreviewed
+W0b-LOT-30,house 30,house,-106.5,1.7,41.75,south,matched player-height Chromium on supported ground,west-town-breadth/two-service-faces-proof.json:park30-south-lane desktop,west-town-breadth/two-service-faces-proof.json:park30-south-lane portrait,4.1,5,"sampled, below tier"
 W0b-LOT-30,house 30,house,-106.5,1.7,41.75,west,to verify,,,,5,unreviewed
 W0b-LOT-30,house 30,house,-106.5,1.7,41.75,north-east,staged matched survey viewpoint,west-town-breadth/residential-corners-proof.json:lot-30-north-east desktop,west-town-breadth/residential-corners-proof.json:lot-30-north-east portrait,3.8,5,"sampled, below tier"
 W0b-LOT-30,house 30,house,-106.5,1.7,41.75,south-east,sampled staged player-height view,west-town-breadth/street-returns-proof.json:lot-30-south-east desktop,west-town-breadth/street-returns-proof.json:lot-30-south-east portrait,3.5,5,"sampled, below tier"

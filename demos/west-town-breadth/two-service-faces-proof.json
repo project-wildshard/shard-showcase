@@ -1,0 +1,135 @@
+{
+  "scope": "Replace two wide blank ground storeys with fitted masonry and recessed service shutters. Keep the wide Stable entry, the narrower Park arch, both roofs, and the native floor and collision.",
+  "originalFloorPoints": 1929,
+  "review": "matched player-height Chromium layouts; not native gameplay",
+  "captures": {
+    "desktop": {
+      "shots": [
+        {
+          "key": "ward-26-north",
+          "seat": {
+            "name": "ward-26-north",
+            "eye": [
+              -19.5,
+              1.712000000104308,
+              -36.1
+            ],
+            "target": [
+              -19.5,
+              2.2800000000000002,
+              -31
+            ],
+            "ground": 0.012000000104308128
+          },
+          "previousSha256": "f5cad0bcd81ee968c2b5757778f725b988cb95947c6d3b3ff62c667e3b1d38ba",
+          "currentSha256": "537d3c0acc0b4a43f23d0c8278ee485c049ec8e81d5d723beb35387a9cc5eaa9"
+        },
+        {
+          "key": "park30-south-lane",
+          "seat": {
+            "name": "park30-south-lane",
+            "eye": [
+              -98,
+              1.72,
+              48.4
+            ],
+            "target": [
+              -105.2,
+              2.57,
+              46.44
+            ],
+            "ground": 0.07000000029802322
+          },
+          "previousSha256": "38c435de42bb0572582ab1eba956f0a0f7cc62255598bd0a13d1776d0d2e7cde",
+          "currentSha256": "828ccc3bd97e333ee03e350f83d8ef73139bdbf8d84ee4b80177088d07ed588e"
+        }
+      ],
+      "measurements": [
+        {
+          "face": "north",
+          "lot": 26,
+          "stones": 153,
+          "backs": 26,
+          "cutOpenings": 2,
+          "entryKept": true,
+          "entryWidth": 3.55,
+          "visualOnly": true
+        },
+        {
+          "side": "south",
+          "lot": 30,
+          "stones": 144,
+          "backs": 32,
+          "cutOpenings": 2,
+          "entryKept": true,
+          "entryWidth": 1.8,
+          "visualOnly": true
+        }
+      ]
+    },
+    "portrait": {
+      "shots": [
+        {
+          "key": "ward-26-north",
+          "seat": {
+            "name": "ward-26-north",
+            "eye": [
+              -19.5,
+              1.712000000104308,
+              -36.1
+            ],
+            "target": [
+              -19.5,
+              2.2800000000000002,
+              -31
+            ],
+            "ground": 0.012000000104308128
+          },
+          "previousSha256": "7ec52c5d44690024dcacac944797b517ea616c6d12c0af345670e11f30cf679c",
+          "currentSha256": "fa2c8112b5ddeb7c556045d6f0394cf38fe865498aec4272069666fb9e543c64"
+        },
+        {
+          "key": "park30-south-lane",
+          "seat": {
+            "name": "park30-south-lane",
+            "eye": [
+              -98,
+              1.72,
+              48.4
+            ],
+            "target": [
+              -105.2,
+              2.57,
+              46.44
+            ],
+            "ground": 0.07000000029802322
+          },
+          "previousSha256": "24ef9155dd22a71191d9152d196b54c63d1b2c6e032a893ba3ccf5edc6401e59",
+          "currentSha256": "64dc5c6517163099e2bbe7ec916fa7d02e7ea011bcb7eda13195d10a44ba2e04"
+        }
+      ],
+      "measurements": [
+        {
+          "face": "north",
+          "lot": 26,
+          "stones": 153,
+          "backs": 26,
+          "cutOpenings": 2,
+          "entryKept": true,
+          "entryWidth": 3.55,
+          "visualOnly": true
+        },
+        {
+          "side": "south",
+          "lot": 30,
+          "stones": 144,
+          "backs": 32,
+          "cutOpenings": 2,
+          "entryKept": true,
+          "entryWidth": 1.8,
+          "visualOnly": true
+        }
+      ]
+    }
+  }
+}

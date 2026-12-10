@@ -1119,3 +1119,9 @@ Matched browser evidence: range-hall-return-proof.json.
 Add &east-weavers-jetty after the preceding joined review checkpoints. Replace the blank 23 east face with a fitted masonry storey below an oak jetty, closed service openings and recessed upper lights. The north door, roof, native floor and collision remain in place.
 
 Matched browser evidence: east-weavers-jetty-proof.json.
+
+### W124 Two grounded service frontages
+
+Add &two-service-faces after the preceding joined review checkpoints. Replace two wide blank ground storeys with fitted masonry and recessed service shutters. Keep the wide Stable entry, the narrower Park arch, both roofs, and the native floor and collision.
+
+Matched browser evidence: two-service-faces-proof.json.

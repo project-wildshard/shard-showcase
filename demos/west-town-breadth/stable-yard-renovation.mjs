@@ -1,3 +1,4 @@
+import {lowerServiceFaces} from './two-service-faces.mjs';
 import {buildTradePlinth} from './trade-plinths.mjs';
 import {tradeWall} from './ward-trade-walls.mjs';
 import * as T from 'three';
@@ -88,11 +89,13 @@ function coachFace(d,t,s,w,h,opt){
  const Cw=C(s.wall),S=C(s.base),O=C(s.oak),P=C(s.door),D=C(s.trim);
  const u=s.u,Y=s.id===26?3.04:3.29,W=s.id===26?3.55:3.28;
  const arc=frameCut(u,.155,W,Y,.318);
+ const service=opt.serviceNorth?lowerServiceFaces(26,w,d,t,prism):null;
  const loft=opt.coachLoft&&s.id===22;
  const levels=s.sets.flatMap((y,j)=> (j===0&&s.id===18?[-w*.275,w*.23]:[-w*.265,0,w*.265]).filter(v=>!loft||j!==0||v!==0).map(v=>[v,y,.99,1.27]));
  const holes=[arc,...levels.map(([x,y,w,h])=>frameCut(x,y-h*.5,w,y+h*.5,.049))];
  const loftCut=loft?frameCut(0,4.19,2.22,6.18,.34):null;
  if(loftCut)holes.push(loftCut);
+ if(service)holes.push(...service.cuts);
  shell(d,t,w,0,h,holes,Cw,.47);
  if(loft){
   // Upper loading loft inset into the east masonry. No balcony on the street.
@@ -110,7 +113,8 @@ function coachFace(d,t,s,w,h,opt){
   }
  }
  const plinth=opt.frontagePlinth?buildTradePlinth(d,t,w,[[u-W*.57,u+W*.57]],S,s.id*901,1.045):null;
- if(!opt.frontagePlinth)for(let i=0;i<3;i++){
+ if(service)opt.serviceReceipt(service.fit());
+ if(!opt.frontagePlinth&&!service)for(let i=0;i<3;i++){
   const y=.041+i*.221;
   for(let x=-w/2+.007,j=0;x<w/2-.091;j++){
    const r=Math.min(w/2,x+.33+.53*R(j*67+i*149+s.id));
@@ -210,8 +214,8 @@ function workyardGround(d,floorY,replaceRearSetts){
  }
  return sections;
 }
-export function renovateStableYard({scene,base,lots,floorY,replaceRearSetts=false,fittedEastRoofs=false,coachLoft=false,tradeBase=false,frontagePlinths=false}){
- const plinths=[];
+export function renovateStableYard({scene,base,lots,floorY,replaceRearSetts=false,fittedEastRoofs=false,coachLoft=false,tradeBase=false,frontagePlinths=false,twoServiceFaces=false}){
+ const plinths=[],serviceFaces=[];
  const picked=new Set(yards.map(s=>s.id)),lookup=new Map(),hidden=[],proof=[],back=[],roofFits=[],tradeFaces=[];
  const native=/^Stable_(rear_plaster|lime_plaster_wall(?:_1)?)(?:\d{3})?$/i;
  const fallback=/^Stable.*(rear.plaster|lime.plaster.wall)(?:[_.]00[1])?$/i;
@@ -238,7 +242,7 @@ export function renovateStableYard({scene,base,lots,floorY,replaceRearSetts=fals
    ['north',Math.PI,cx,l.z0+.40,w],['south',0,cx,l.z1-.40,w],['east',Math.PI*.5,l.x1-.40,cz,k],['west',-Math.PI*.5,l.x0+.40,cz,k]
   ]){
    const t=new T.Matrix4().makeRotationY(yaw).setPosition(x,0,z);
-   if(face===s.face){const p=coachFace(d,t,s,ww,l.h,{isDoor:face==='north',coachLoft,frontagePlinth:frontagePlinths&&s.id===18});if(p)plinths.push({lot:s.id,face,...p});}
+   if(face===s.face){const p=coachFace(d,t,s,ww,l.h,{isDoor:face==='north',coachLoft,frontagePlinth:frontagePlinths&&s.id===18,serviceNorth:twoServiceFaces&&s.id===26,serviceReceipt:proof=>serviceFaces.push({face,...proof})});if(p)plinths.push({lot:s.id,face,...p});}
    else if(tradeBase&&s.id===26&&['south','west'].includes(face))tradeFaces.push(tradeWall(d,ww,l.h,t,s,face,prism));
    else frontWall(d,ww,l.h,t,s,{doors:face==='north'||face==='south',short:face==='east'||face==='west',back:face==='north'});
   }
@@ -257,5 +261,5 @@ export function renovateStableYard({scene,base,lots,floorY,replaceRearSetts=fals
  const terrain=workyardGround(d,floorY,replaceRearSetts),g=new T.Group();g.name='Procedural Stable rear wall and neighboring coach yard';const triangles=d.attach(g);
  for(const o of [...hidden,...back.map(p=>p.o)])o.visible=false;
  scene.add(g);
- return {...(plinths.length?{plinths}:{}),...(tradeFaces.length?{tradeFaces}:{}),...(coachLoft?{coachLoft:{lot:22,side:'east',openingWidth:2.22,recess:.578,unchangedGroundBay:true}}:{}),...(roofFits.length?{roofFits}:{}),houses:yards.map(x=>({id:x.id,label:x.label})),outerWalls:proof,route,terrain,triangles,sourceRenderMeshesReplaced:hidden.length+back.length,stableInteriorEdited:false,nativeGeometryChanged:false,collidersChanged:false};
+ return {...(serviceFaces.length?{serviceFaces}:{}),...(plinths.length?{plinths}:{}),...(tradeFaces.length?{tradeFaces}:{}),...(coachLoft?{coachLoft:{lot:22,side:'east',openingWidth:2.22,recess:.578,unchangedGroundBay:true}}:{}),...(roofFits.length?{roofFits}:{}),houses:yards.map(x=>({id:x.id,label:x.label})),outerWalls:proof,route,terrain,triangles,sourceRenderMeshesReplaced:hidden.length+back.length,stableInteriorEdited:false,nativeGeometryChanged:false,collidersChanged:false};
 }
