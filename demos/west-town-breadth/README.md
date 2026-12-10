@@ -2027,3 +2027,14 @@ paving materials without a new mesh, physics or height change. Coverage
 fades at the outer edges; steep or elevated surfaces do not receive it.
 Test with `node main-street-worn-paving-test.mjs` from this directory.
 Paired staged walking-height evidence: `main-street-worn-paving-proof.json`.
+
+### W250 Main Street workshop pockets
+
+Use `&market-workshop-pockets` with the Main Street study. The Joinery
+and Weigh House keep their original display apertures, thresholds and
+closed entrance axes. The existing shallow-looking bays are filled with
+inset millwork and distinct stationary counter contents. New millwork
+stays behind the public walk, with a bounded indirect fill inside the
+recesses. Native art, roof, floor, and gameplay buffers remain untouched.
+Run `node market-workshop-pockets-test.mjs` from this directory.
+Matched staged evidence: `market-workshop-pockets-proof.json`.
