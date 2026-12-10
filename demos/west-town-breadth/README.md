@@ -1107,3 +1107,9 @@ Matched browser evidence: market-cross-courts-proof.json.
 Add &park-lane-houses after the preceding joined review checkpoints. Replace the blank east Park house with a two-level canted oriel set over stone arches; fit the adjoining loggia house’s north wall with masonry and arched openings, keeping its original door axis, east arcade and its roof. No gameplay or walk-surface edits.
 
 Matched browser evidence: park-lane-houses-proof.json.
+
+### W122 Carved Range measuring hall return
+
+Add &range-hall-return after the preceding joined review checkpoints. Replace the Range measuring hall’s blank north return with coursed stone, fitted ribs and deep inspection-window reveals. Keep its original door and footprint, native collision, roof, and functional west front.
+
+Matched browser evidence: range-hall-return-proof.json.
