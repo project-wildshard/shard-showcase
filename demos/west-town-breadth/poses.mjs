@@ -1,4 +1,6 @@
 export const poses={
+ 'lantern-plaza-north':{eye:[-51.85,1.79,-11.75],aim:[-54.02,2.83,-18.02],f:58},
+ 'lantern-plaza-south':{eye:[-23.34,1.79,13.75],aim:[-18.0,2.81,18],f:58},
  'notice-feats-front':{eye:[-53.57,1.79,6.93],aim:[-54,2.36,11.74],f:61},
  'notice-contract-front':{eye:[-27.13,1.79,11.54],aim:[-26,2.37,16.74],f:66},
  'notice-trophy-front':{eye:[-40.48,1.79,10.76],aim:[-42,2.43,17.74],f:66},

@@ -1089,3 +1089,9 @@ Matched browser evidence: arms-east-return-proof.json.
 Add &service-board-fronts after the preceding joined review checkpoints. Replace the bright flat gameplay boards with oak, brass plaques and fitted parchment. Preserve the exact four original labels, positions, posts and native collision.
 
 Matched browser evidence: service-board-fronts-proof.json.
+
+### W119 Four original plaza lanterns
+
+Add &civic-lanterns after the preceding joined review checkpoints. Replace the four yellow cube lamps and square posts with cast iron, bronze caps and eight-sided lantern glass, within original footprint and height. No gameplay or light-rig change.
+
+Matched browser evidence: civic-lanterns-proof.json.
