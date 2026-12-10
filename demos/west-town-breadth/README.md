@@ -1485,3 +1485,7 @@ Review ten broader player-height placements after scanning 109 ungraded corners.
 ### W186 Recessed service bays and walk edges
 
 Append &outer-work-bays to W184+ joined review. At the two civic tower west flanks and Range Garden Loft north and west, cut shuttered work bays into actual render walls rather than applying dark decals. Low fitted stone runs join the visible bases to the existing town grade. No added entrances, collision, ground or landmark silhouette changed. See outer-work-bays-proof.json.
+
+### W187 Park dye-workhouse side and street apron
+
+Append &park-dyers-side to the preceding joined review. The east plaster slab is replaced at street level by a recessed sample bench and glazed shopfront, supported binding timber, and a fitted east apron with a rain line. The original upper rooms, access, route, collision and opposite lot 30 were retained. See park-dyers-side-proof.json for matched aspect tests.

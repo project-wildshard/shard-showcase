@@ -1,0 +1,167 @@
+{
+  "scope": "East side of Park dye-workhouse. Original upper walls/eaves and lot 30 unchanged in geometry. Paired original player-floor sample, not native play or deployment.",
+  "originalGroundSamples": 1929,
+  "side": {
+    "lot": 28,
+    "face": "east",
+    "replacedWidth": 12.2,
+    "cutWallHeight": 3.06,
+    "bays": [
+      {
+        "u": -2.8669999999999995,
+        "span": 2.37,
+        "sill": 0.64,
+        "top": 2.65,
+        "use": "glazing"
+      },
+      {
+        "u": 2.1471999999999998,
+        "span": 3.42,
+        "sill": 0.69,
+        "top": 2.59,
+        "use": "sample bench"
+      }
+    ],
+    "glazingPanes": 8,
+    "maxWallProjection": 0.282,
+    "keptUpperLodgings": true,
+    "addedEntrances": 0
+  },
+  "apron": {
+    "paving": 78,
+    "drains": 33,
+    "verified": 888,
+    "maxRaise": 0.03387079765940143,
+    "bounds": [
+      -98.57,
+      -96.71,
+      20.04,
+      32.35
+    ],
+    "gradeUnchanged": true
+  },
+  "comparison": [
+    {
+      "view": "park-28-east-court",
+      "seat": {
+        "name": "park-28-east-court",
+        "eye": [
+          -94.9,
+          1.77,
+          27.3
+        ],
+        "target": [
+          -99.38,
+          3.5,
+          26.3
+        ],
+        "ground": 0.07000000029802311
+      },
+      "acceptedForEastScore": true,
+      "imageHashes": {
+        "before": {
+          "desktop": "fb15624e95042844d0bd6c7634a039489724de012ae0b249b37733ac89facb06",
+          "portrait": "6a53173ee0681a37f49ff139b028ff148155e2ca4d74fb1bee1941035f3ace3a"
+        },
+        "after": {
+          "desktop": "60be9b219da0fd29cdcf84df89b022b21fb2f6a95eb2061f387789bc40a368f6",
+          "portrait": "b0409ed315a0ee23dd4d4e1b8221ff990ecb32d9859f5cb77047ccce19b07d15"
+        }
+      }
+    },
+    {
+      "view": "park-28-east-approach",
+      "seat": {
+        "name": "park-28-east-approach",
+        "eye": [
+          -94.7,
+          1.77,
+          18.7
+        ],
+        "target": [
+          -99.38,
+          3.5,
+          24.6
+        ],
+        "ground": 0.07000000029802322
+      },
+      "acceptedForEastScore": true,
+      "imageHashes": {
+        "before": {
+          "desktop": "f430734063fc49db2174c491b8d112a36f73b3678b70fd7a7461bc44287f00f2",
+          "portrait": "ed006acc7139fe363de65ed13c2b3b943ea5c02412c8f5259a8b04c4416ba904"
+        },
+        "after": {
+          "desktop": "628f3f7d3578126b145dc02ea186b2567a60b8c13edc4d43839d58849ad8ea20",
+          "portrait": "a146c46d2ddb86b580089b24454a09c7447a99cd449078c42f852577892a7f01"
+        }
+      }
+    },
+    {
+      "view": "park-30-north-lane",
+      "seat": {
+        "name": "park-30-north-lane",
+        "eye": [
+          -98.25,
+          1.77,
+          33.15
+        ],
+        "target": [
+          -106.8,
+          3.5,
+          36.38
+        ],
+        "ground": 0.07000000029802322
+      },
+      "acceptedForEastScore": false,
+      "imageHashes": {
+        "before": {
+          "desktop": "f1b41bd926cf6b42b6a9d32a6f38a069b2a57ae9a1e8c51a22a3a4a05884367a",
+          "portrait": "e0711e221451e6fea866cfe51b480c49a6b87ac84646b3354d05222717005ed4"
+        },
+        "after": {
+          "desktop": "7cbb66a056fa11fa1d4c25a41187b33b6178c5f53969b390072f5bf4f5520328",
+          "portrait": "516363444cf1ecb564fd6f20561d75a39214de2de8ee772f31b4da351214f023"
+        }
+      }
+    },
+    {
+      "view": "park-30-north-court",
+      "seat": {
+        "name": "park-30-north-court",
+        "eye": [
+          -93.3,
+          1.77,
+          32.25
+        ],
+        "target": [
+          -103,
+          3.5,
+          36.38
+        ],
+        "ground": 0.07000000029802322
+      },
+      "acceptedForEastScore": false,
+      "imageHashes": {
+        "before": {
+          "desktop": "961ce5e0012ca762d76eff1602106a7af7664c16e3cb855a81d305d95ffb9fe8",
+          "portrait": "6a73f87991cdc68055e9a0a99438e7a12cb268d77ff408fbe1dceb54f1e42b0d"
+        },
+        "after": {
+          "desktop": "d7ba169b4d706792ecfbb62db16e279ee3f612c6b9c4fbf56f3ff94bb7cb6341",
+          "portrait": "f68b967079d56b48c60086435a53565cd03b334b0724ece6a2571a0d4dcd711b"
+        }
+      }
+    }
+  ],
+  "judgment": {
+    "before": "3.8",
+    "after": "4.4",
+    "primary": "park-28-east-approach",
+    "readable": [
+      "park-28-east-approach",
+      "park-28-east-court"
+    ],
+    "notes": "The new recessed sample counter, shop glazing and paved shoulder make the east elevation legible as a place of work. The upper wall is still blank and the pale road-to-paving seam remains visible."
+  }
+}

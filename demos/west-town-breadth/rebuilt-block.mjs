@@ -138,7 +138,7 @@ function archRing(d,center,foot,r,body,t,baseTone,seed){
   d.add('limestone',prism(path,-.06,i===7?.146:.108+.017*R(seed+i*11)),baseTone.clone().multiplyScalar(.84+.29*R(seed+i*12)),t);
  }
 }
-function frontWall(d,w,h,t,s,{doors=true,back=false,short=false,shop=null,foundation=null,serviceFace=null}={}){
+function frontWall(d,w,h,t,s,{doors=true,back=false,short=false,shop=null,foundation=null,serviceFace=null,baseY=0}={}){
  const plaster=C(s.wall),base=C(s.base),oak=C(s.oak),trim=C(s.trim),door=C(s.door),dim=C('#242a25');
  const windowW=short?1.09:1.15,windowH=1.62,doorR=.90,doorFoot=1.74;
  const windows=[];
@@ -153,7 +153,7 @@ function frontWall(d,w,h,t,s,{doors=true,back=false,short=false,shop=null,founda
  const frameBox=(m,w,h,d0,x,y,z,c)=>d.box(m,w,h,d0,x,y,z,c,t);
  // A true aperture in an extruded polygon, not a dark decal. Exact old
  // central door line, same approach and zero change to native action.
- const outline=[[-w*.5,0],[w*.5,0],[w*.5,h],[-w*.5,h]].map(([x,y])=>new T.Vector2(x,y));
+ const outline=[[-w*.5,baseY],[w*.5,baseY],[w*.5,h],[-w*.5,h]].map(([x,y])=>new T.Vector2(x,y));
  const holes=windows.map(p=>[
   [p.u-windowW*.5,p.cy-windowH*.5],[p.u-windowW*.5,p.cy+windowH*.5],
   [p.u+windowW*.5,p.cy+windowH*.5],[p.u+windowW*.5,p.cy-windowH*.5]
@@ -226,7 +226,7 @@ function frontWall(d,w,h,t,s,{doors=true,back=false,short=false,shop=null,founda
  frameBox('oak',w+.033,.21,.18,0,h-.081,.043,oak);
  for(const side of [-1,1])for(let k=0;k<Math.ceil(h/.47);k++){
   if(k>2&&k%4===3)continue;
-  const h0=.15+k*.42;if(h0+.38>=h)continue;
+  const h0=.15+k*.42;if(h0<baseY||h0+.38>=h)continue;
   const w0=.19+.14*R(s.id+k*717.31+side);
   frameBox('limestone',w0,.31,.059,side*(w*.5-w0*.50),h0+.156,.015,base.clone().multiplyScalar(.78+.29*R(k*81+s.id+side)));
  }
@@ -357,11 +357,13 @@ function fittingGround(d,floorY,clothCourt){
  return {bounds:[from,to,31.67,36.33],stones,gradeSamples:proof,authoredMaxRaise:.048,sourceBedGrid:[n,m]};
 }
 
-export function rebuildSouthWard({scene,base,lots,floorY,clothCourt=false,parkLaneHouses=false,twoServiceFaces=false,parkDrying=false,parkSoffit=false,parkCornerAttic=false,clothLoadingBay=false,seatedVatsLoft=false}){
+import {dyersSide,dyersApron} from './park-dyers-side.mjs';
+
+export function rebuildSouthWard({scene,base,lots,floorY,clothCourt=false,parkLaneHouses=false,twoServiceFaces=false,parkDrying=false,parkSoffit=false,parkCornerAttic=false,clothLoadingBay=false,seatedVatsLoft=false,parkDyersSide=false}){
  const residents=new Map(),selected=[];
  base.traverse(o=>{if(!o.isMesh)return;const lot=tag(o,base);if(ids.has(lot)){selected.push(o);residents.set(lot,(residents.get(lot)??0)+1);}});
  if(residents.size!==4)throw Error('Exact original four lots not found');
- const q=drafter(),receipts=[],parkLaneWalls=[],parkServiceFaces=[],parkDryingFaces=[],clothLoading=[];
+ const q=drafter(),receipts=[],parkLaneWalls=[],parkServiceFaces=[],parkDryingFaces=[],clothLoading=[],sideWork=[];
  for(const s of block){
   const z=lots[s.id-1],w=z.x1-z.x0-.80,k=z.z1-z.z0-.80,cx=(z.x0+z.x1)/2,cz=(z.z0+z.z1)/2;
   for(const [side,yaw,x0,z0,width] of [
@@ -375,6 +377,7 @@ export function rebuildSouthWard({scene,base,lots,floorY,clothCourt=false,parkLa
      frontWall(q,width,works?3.49:z.h,T0,works?{...s,sets:[]}:s,{doors:true,back:true,serviceFace,foundation:()=>parkServiceFaces.push({side,...serviceFace.fit()})});
      if(works)parkDryingFaces.push(parkDryingOriel({d:q,t:T0,w:width,h:z.h,prism,surf,cornerAttic:parkCornerAttic}));
    }
+   else if(parkDyersSide&&s.id===28&&side==='east')sideWork.push(dyersSide({d:q,t:T0,w:width,h:z.h,s,frontWall,prism}));
    else if(clothLoadingBay&&clothCourt&&s.id===27&&side==='south')clothLoading.push(seatClothLoadingBay({d:q,t:T0,w:width,h:z.h,s,shop:shopOpening(s.id),frontWall,prism,surf,floorY}));
    else frontWall(q,width,z.h,T0,s,{doors:side==='north'||side==='south',back:(s.front===1?side==='north':side==='south'),short:side==='east'||side==='west',shop:clothCourt&&side===(s.front===1?'south':'north')?shopOpening(s.id):null});
   }
@@ -403,10 +406,11 @@ export function rebuildSouthWard({scene,base,lots,floorY,clothCourt=false,parkLa
   centralSupports.push([x,source,z]);
  }
  walk.centralSupports=centralSupports;
+ const sideApron=parkDyersSide?dyersApron({d:q,floorY,surf}):null;
  const group=new T.Group();group.name='Four re-authored houses and fitted street floor';const built=q.attach(group);
  for(const o of selected)o.visible=false;
  scene.add(group);
- return {...(vatsLoft?{vatsLoft}:{}),...(clothLoading.length?{clothLoading}:{}),...(parkDryingFaces.length?{parkDryingFaces}:{}),...(parkServiceFaces.length?{parkServiceFaces}:{}),...(parkLaneWalls.length?{parkLaneWalls}:{}),lots:receipts,street:walk,triangleCounts:built,newDraws:Object.keys(built).length,originalMeshesHidden:selected.map(o=>o.name),nativeGeometryChanged:false,collidersChanged:false};
+ return {...(sideApron?{sideWork,sideApron}:{}),...(vatsLoft?{vatsLoft}:{}),...(clothLoading.length?{clothLoading}:{}),...(parkDryingFaces.length?{parkDryingFaces}:{}),...(parkServiceFaces.length?{parkServiceFaces}:{}),...(parkLaneWalls.length?{parkLaneWalls}:{}),lots:receipts,street:walk,triangleCounts:built,newDraws:Object.keys(built).length,originalMeshesHidden:selected.map(o=>o.name),nativeGeometryChanged:false,collidersChanged:false};
 }
 
 // Park Gate is a different architectural block: civic stone and deep loggias
