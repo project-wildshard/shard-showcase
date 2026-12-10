@@ -822,3 +822,16 @@ meshes, rooflines, openings, floor and collisions are unchanged.
 
 See `curtain-masonry-proof.json` for four matched desktop and portrait
 views and parity of the previously reviewed walk geometry.
+
+### W76 North Yard service houses
+
+Add `&north-service-houses` to the joined town-walk review. Lots 17 and
+21 received new four-sided render shells, one with a steep timber
+gable and shuttered bays, one with limestone arches and a flat
+parapet. The existing roof deck on lot 21 stays. Neighboring farrier
+and stable buildings were not changed. All rendered additions fit
+their exact original parcels and original lanes retain support.
+The build adds no gameplay functions or collision.
+
+See `north-service-houses-proof.json` for four camera pairs per
+layout, six local floor checks, and the unchanged overall town route.

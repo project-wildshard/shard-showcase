@@ -1,0 +1,294 @@
+{
+  "capture": "Matched Chromium at desktop 1280\u00d7740 and portrait 390\u00d7760. Staged preview, not native gameplay.",
+  "mode": "north-service-houses",
+  "comparisons": [
+    {
+      "layout": "desktop",
+      "retainedFloorSamples": 1929,
+      "changes": {
+        "houses": [
+          {
+            "id": 17,
+            "style": "crosswise slate gable over a timber house",
+            "faces": [
+              {
+                "name": "north",
+                "streetDoor": false,
+                "rearDoor": true
+              },
+              {
+                "name": "south",
+                "streetDoor": true,
+                "rearDoor": false
+              },
+              {
+                "name": "west",
+                "streetDoor": false,
+                "rearDoor": false
+              },
+              {
+                "name": "east",
+                "cutOpenings": 8,
+                "fittedFootBlocks": 47,
+                "zone": "deep closed service windows"
+              }
+            ],
+            "draws": {
+              "plaster": 914,
+              "limestone": 8412,
+              "oak": 4184,
+              "iron": 336,
+              "glass": 360,
+              "tile": 2192
+            },
+            "height": 13.527824401855469,
+            "originalRenderMeshes": 7
+          },
+          {
+            "id": 21,
+            "style": "lime ashlar service house with a low flat parapet",
+            "faces": [
+              {
+                "name": "north",
+                "streetDoor": false,
+                "rearDoor": true
+              },
+              {
+                "name": "south",
+                "cutOpenings": 9,
+                "fittedFootBlocks": 59,
+                "zone": "deep closed service windows"
+              },
+              {
+                "name": "west",
+                "streetDoor": false,
+                "rearDoor": false
+              },
+              {
+                "name": "east",
+                "streetDoor": false,
+                "rearDoor": false
+              }
+            ],
+            "draws": {
+              "plaster": 1604,
+              "limestone": 12284,
+              "oak": 3204,
+              "iron": 336,
+              "glass": 1120
+            },
+            "height": 12.675000190734863,
+            "originalRenderMeshes": 6
+          }
+        ],
+        "local": [
+          [
+            -55.54,
+            0.012000000104308128,
+            -58.4
+          ],
+          [
+            -55.54,
+            0.012000000104308128,
+            -53.25
+          ],
+          [
+            -55.54,
+            0.012000000104308128,
+            -48.13
+          ],
+          [
+            -62.832499999999996,
+            0.07000000029802333,
+            -35.34
+          ],
+          [
+            -60,
+            0.07000000029802333,
+            -35.34
+          ],
+          [
+            -57.184,
+            0.07000000029802333,
+            -35.34
+          ]
+        ],
+        "retained": [
+          "LOT_21_house_3"
+        ],
+        "visualOnly": true,
+        "nativeCollisionChanged": false
+      },
+      "frames": [
+        {
+          "key": "yard-dry-17",
+          "unchangedControl": false,
+          "beforeSha256": "200658e2e9a2a5175697d3fa452f985ad48de83357010de66435f8d21e2082b1",
+          "afterSha256": "ec1c2113373dc91ce614c06960c74bc0fa96557c3986c1ad661e1a692b1df68c"
+        },
+        {
+          "key": "weak-lanes-21-south",
+          "unchangedControl": false,
+          "beforeSha256": "45e02ee4cf8bb914103cf56b64581455358e594424e50e8b132b55742f03af9d",
+          "afterSha256": "cda8d927d2ee3f09a5c172084b4552269164a9cd413f31de1c70b59faf06d6f4"
+        },
+        {
+          "key": "dry-yard-north-return",
+          "unchangedControl": false,
+          "beforeSha256": "99f7d589852cd225c787b6d4a1c9a72b85cbcdb11c3244b51b4c8741666316e6",
+          "afterSha256": "6224a3cd4301dc635628e64d23c9f033bf684d523ee5eac40cbe4f9f6a07a9bd"
+        },
+        {
+          "key": "north-yard-workshops-oblique",
+          "unchangedControl": false,
+          "beforeSha256": "964b6db6655e7024e4bb55b5b1c563df9967aff957bfebaf6daf440e6c5b304b",
+          "afterSha256": "3e699f2bb9efd7fb60c6f384094e6676b65dab8deddba20a9f4244a5ef537ae3"
+        }
+      ]
+    },
+    {
+      "layout": "portrait",
+      "retainedFloorSamples": 1929,
+      "changes": {
+        "houses": [
+          {
+            "id": 17,
+            "style": "crosswise slate gable over a timber house",
+            "faces": [
+              {
+                "name": "north",
+                "streetDoor": false,
+                "rearDoor": true
+              },
+              {
+                "name": "south",
+                "streetDoor": true,
+                "rearDoor": false
+              },
+              {
+                "name": "west",
+                "streetDoor": false,
+                "rearDoor": false
+              },
+              {
+                "name": "east",
+                "cutOpenings": 8,
+                "fittedFootBlocks": 47,
+                "zone": "deep closed service windows"
+              }
+            ],
+            "draws": {
+              "plaster": 914,
+              "limestone": 8412,
+              "oak": 4184,
+              "iron": 336,
+              "glass": 360,
+              "tile": 2192
+            },
+            "height": 13.527824401855469,
+            "originalRenderMeshes": 7
+          },
+          {
+            "id": 21,
+            "style": "lime ashlar service house with a low flat parapet",
+            "faces": [
+              {
+                "name": "north",
+                "streetDoor": false,
+                "rearDoor": true
+              },
+              {
+                "name": "south",
+                "cutOpenings": 9,
+                "fittedFootBlocks": 59,
+                "zone": "deep closed service windows"
+              },
+              {
+                "name": "west",
+                "streetDoor": false,
+                "rearDoor": false
+              },
+              {
+                "name": "east",
+                "streetDoor": false,
+                "rearDoor": false
+              }
+            ],
+            "draws": {
+              "plaster": 1604,
+              "limestone": 12284,
+              "oak": 3204,
+              "iron": 336,
+              "glass": 1120
+            },
+            "height": 12.675000190734863,
+            "originalRenderMeshes": 6
+          }
+        ],
+        "local": [
+          [
+            -55.54,
+            0.012000000104308128,
+            -58.4
+          ],
+          [
+            -55.54,
+            0.012000000104308128,
+            -53.25
+          ],
+          [
+            -55.54,
+            0.012000000104308128,
+            -48.13
+          ],
+          [
+            -62.832499999999996,
+            0.07000000029802333,
+            -35.34
+          ],
+          [
+            -60,
+            0.07000000029802333,
+            -35.34
+          ],
+          [
+            -57.184,
+            0.07000000029802333,
+            -35.34
+          ]
+        ],
+        "retained": [
+          "LOT_21_house_3"
+        ],
+        "visualOnly": true,
+        "nativeCollisionChanged": false
+      },
+      "frames": [
+        {
+          "key": "yard-dry-17",
+          "unchangedControl": false,
+          "beforeSha256": "e0a719fa5ca51cf3147926d89de8e6c120812e67d1907c1a91c294a1fd23f394",
+          "afterSha256": "c0c55a230c3b7eb015118e178c7eeb4223abd54a1efb28f5c8d73407fa6954f8"
+        },
+        {
+          "key": "weak-lanes-21-south",
+          "unchangedControl": false,
+          "beforeSha256": "c9351598349cb910c1921c54642fc9d99fbf69137bcb5dd55567864251dcff80",
+          "afterSha256": "442157fd58ca5e864c275b50b18d6dbecb0cf3cee236220214c664fbcd6dd1b8"
+        },
+        {
+          "key": "dry-yard-north-return",
+          "unchangedControl": false,
+          "beforeSha256": "2a978a718d1ddb5d1e1c97cef93d05617cbe8ee286c60b9e22b84b27d363f30c",
+          "afterSha256": "e16bea02740b1f98b7225d2ef80ee112f9270257a1a305a2cbfa416688e714da"
+        },
+        {
+          "key": "north-yard-workshops-oblique",
+          "unchangedControl": false,
+          "beforeSha256": "43b526d78c83f865d206542380cb72c3b4976611591c6145a739e68e753a3f41",
+          "afterSha256": "f8eccff168176fb541f26e17ba931d8e0548fe90b329292490ea99bcb544fd56"
+        }
+      ]
+    }
+  ]
+}
