@@ -1,0 +1,283 @@
+{
+  "scope": "Close the gaps between existing walls and roof decks with joined, stepped timber soffits, heel bearing and fascia for the sawyer, market exchange, fountain and reservoir. Remove the matching duplicate gable triangles that caused stipple on three roofs. Original roof ridge, playable floor, doors, walls and collision unchanged.",
+  "unchangedTownFloorSamples": 1929,
+  "evidence": "matched player-height Chromium and independently repeated original portrait renderer; staged review only",
+  "captures": {
+    "desktop": {
+      "measurements": [
+        {
+          "lot": 33,
+          "horizontalSpans": [
+            9.581999999999999,
+            10.474
+          ],
+          "sides": 4,
+          "triangles": 36,
+          "wallHeadOverlap": 0.214,
+          "depthAtBearing": 0.236,
+          "coplanarGableTrianglesRemoved": 2,
+          "roofProfileUnchanged": true,
+          "doorAndGroundUnchanged": true
+        },
+        {
+          "lot": 36,
+          "horizontalSpans": [
+            12.522,
+            10.914000000000001
+          ],
+          "sides": 4,
+          "triangles": 36,
+          "wallHeadOverlap": 0.214,
+          "depthAtBearing": 0.236,
+          "coplanarGableTrianglesRemoved": 2,
+          "roofProfileUnchanged": true,
+          "doorAndGroundUnchanged": true
+        },
+        {
+          "lot": 38,
+          "horizontalSpans": [
+            9.581999999999999,
+            10.974
+          ],
+          "sides": 4,
+          "triangles": 36,
+          "wallHeadOverlap": 0.214,
+          "depthAtBearing": 0.236,
+          "coplanarGableTrianglesRemoved": 2,
+          "roofProfileUnchanged": true,
+          "doorAndGroundUnchanged": true
+        },
+        {
+          "lot": 43,
+          "horizontalSpans": [
+            20.582,
+            13.474
+          ],
+          "sides": 4,
+          "triangles": 36,
+          "wallHeadOverlap": 0.214,
+          "depthAtBearing": 0.236,
+          "coplanarGableTrianglesRemoved": 0,
+          "roofProfileUnchanged": true,
+          "doorAndGroundUnchanged": true
+        }
+      ],
+      "views": [
+        {
+          "view": "sawyer36-north-west",
+          "seat": {
+            "name": "sawyer36-north-west",
+            "eye": [
+              -79.65060966544098,
+              1.712000000104308,
+              28.97537879754125
+            ],
+            "target": [
+              -77.3,
+              4.52,
+              36.7
+            ],
+            "ground": 0.012000000104308128
+          },
+          "beforeSha256": "6137342920e038db955b42db49088e2c03fdbb054a745aa03aa38034d9ebc497",
+          "afterSha256": "3c3729a2b806c08166d9b1974e8a7c3ba46f687323bf636cb20837842b359d07"
+        },
+        {
+          "view": "fountain38-south-east",
+          "seat": {
+            "name": "fountain38-south-east",
+            "eye": [
+              -32.28837302903237,
+              1.770000000298023,
+              51.83761543394987
+            ],
+            "target": [
+              -42.7,
+              4.38,
+              46.8
+            ],
+            "ground": 0.07000000029802311
+          },
+          "beforeSha256": "45cd104f22341a809bb4dfbe78913dec19c7a4b01fad2baa69353c261b92af3b",
+          "afterSha256": "cb2013c8d5517ff9925255f5ae62630ab4a252a3f208a3decc21ed11f78b0950"
+        },
+        {
+          "view": "exchange33-north-west",
+          "seat": {
+            "name": "exchange33-north-west",
+            "eye": [
+              -96,
+              1.77,
+              17
+            ],
+            "target": [
+              -86,
+              3.78,
+              21.4
+            ],
+            "ground": 0.07000000029802322
+          },
+          "beforeSha256": "ee29409d57c9e734b381ad24e664fab4f5ba7b0f6583bd1dfd3aaa3a0ae0081a",
+          "afterSha256": "b65299fe8ef2ec25d100ef10fce887777eadc12f984eb79804ff684c585bacc2"
+        },
+        {
+          "view": "reservoir43-south-west",
+          "seat": {
+            "name": "reservoir43-south-west",
+            "eye": [
+              -39.71162697096763,
+              1.7700000002980234,
+              53.33761543394987
+            ],
+            "target": [
+              -29.3,
+              4.47,
+              48.3
+            ],
+            "ground": 0.07000000029802333
+          },
+          "beforeSha256": "5cc01f91d2baa74781726e9c30bca8f2dad67cbb96af654273728b7daf20493d",
+          "afterSha256": "a9ecd620b624c7121cc16e7e96e5bdb249896a301d347e8f97d7a316c0b14b38"
+        }
+      ]
+    },
+    "portrait": {
+      "measurements": [
+        {
+          "lot": 33,
+          "horizontalSpans": [
+            9.581999999999999,
+            10.474
+          ],
+          "sides": 4,
+          "triangles": 36,
+          "wallHeadOverlap": 0.214,
+          "depthAtBearing": 0.236,
+          "coplanarGableTrianglesRemoved": 2,
+          "roofProfileUnchanged": true,
+          "doorAndGroundUnchanged": true
+        },
+        {
+          "lot": 36,
+          "horizontalSpans": [
+            12.522,
+            10.914000000000001
+          ],
+          "sides": 4,
+          "triangles": 36,
+          "wallHeadOverlap": 0.214,
+          "depthAtBearing": 0.236,
+          "coplanarGableTrianglesRemoved": 2,
+          "roofProfileUnchanged": true,
+          "doorAndGroundUnchanged": true
+        },
+        {
+          "lot": 38,
+          "horizontalSpans": [
+            9.581999999999999,
+            10.974
+          ],
+          "sides": 4,
+          "triangles": 36,
+          "wallHeadOverlap": 0.214,
+          "depthAtBearing": 0.236,
+          "coplanarGableTrianglesRemoved": 2,
+          "roofProfileUnchanged": true,
+          "doorAndGroundUnchanged": true
+        },
+        {
+          "lot": 43,
+          "horizontalSpans": [
+            20.582,
+            13.474
+          ],
+          "sides": 4,
+          "triangles": 36,
+          "wallHeadOverlap": 0.214,
+          "depthAtBearing": 0.236,
+          "coplanarGableTrianglesRemoved": 0,
+          "roofProfileUnchanged": true,
+          "doorAndGroundUnchanged": true
+        }
+      ],
+      "views": [
+        {
+          "view": "sawyer36-north-west",
+          "seat": {
+            "name": "sawyer36-north-west",
+            "eye": [
+              -79.65060966544098,
+              1.712000000104308,
+              28.97537879754125
+            ],
+            "target": [
+              -77.3,
+              4.52,
+              36.7
+            ],
+            "ground": 0.012000000104308128
+          },
+          "beforeSha256": "83d1f5328c00c6c507b9120845620b556af53b13163024aabb8b03983a1027e6",
+          "afterSha256": "cc6f449b33a9d1fc5e5781e73f1dce56c6851ffc76c31882c2689fbdc9dd0dff"
+        },
+        {
+          "view": "fountain38-south-east",
+          "seat": {
+            "name": "fountain38-south-east",
+            "eye": [
+              -32.28837302903237,
+              1.770000000298023,
+              51.83761543394987
+            ],
+            "target": [
+              -42.7,
+              4.38,
+              46.8
+            ],
+            "ground": 0.07000000029802311
+          },
+          "beforeSha256": "999c373d8a1c572967c0e8647133f83acf8ed7182f38b3e0342396536c8480d6",
+          "afterSha256": "aa8b7d7e23a1adb8d9ad8873c75ba3e427c23396f0d74ec81ef8a39bafa142d7"
+        },
+        {
+          "view": "exchange33-north-west",
+          "seat": {
+            "name": "exchange33-north-west",
+            "eye": [
+              -96,
+              1.77,
+              17
+            ],
+            "target": [
+              -86,
+              3.78,
+              21.4
+            ],
+            "ground": 0.07000000029802322
+          },
+          "beforeSha256": "ba6aa6fdead8ce7678036587f5107dc69d4b29b3da3cc8999d53df0d99372b52",
+          "afterSha256": "c69233df7fd67c3b80801eab8f078edce9186eac88b920162c8a2caf339357ff"
+        },
+        {
+          "view": "reservoir43-south-west",
+          "seat": {
+            "name": "reservoir43-south-west",
+            "eye": [
+              -39.71162697096763,
+              1.7700000002980234,
+              53.33761543394987
+            ],
+            "target": [
+              -29.3,
+              4.47,
+              48.3
+            ],
+            "ground": 0.07000000029802333
+          },
+          "beforeSha256": "3bde2e48129ce88b1fd63af6b54c41b4d0efb98b605c129faa4e6dd68f136c8c",
+          "afterSha256": "62052ee6e2010a951b245e70f0857968dbd52c2b19d67505131ca3cfcd17ae84"
+        }
+      ]
+    }
+  }
+}

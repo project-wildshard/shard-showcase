@@ -47,7 +47,7 @@ function finishCorner(d,s,edge,w,t){
   for(let i=0;i<3;i++)box('iron',x,1.10+i*1.58,.143,.141,.051,.111,metal);
  }
 }
-export function rebuildSouthCrossReturns({scene,base,lots,floorY,sawyerNorth=false}){
+export function rebuildSouthCrossReturns({scene,base,lots,floorY,sawyerNorth=false,tradeEaveBearings=false}){
  const hidden=new Map();
  base.traverse(o=>{
   if(!o.isMesh)return;
@@ -71,7 +71,7 @@ export function rebuildSouthCrossReturns({scene,base,lots,floorY,sawyerNorth=fal
    ret.push({edge,originalFront:[x,z],width:w,originalCenterDoor:edge==='north'||edge==='south'});
   }
   const cx=(l.x0+l.x1)*.5,cz=(l.z0+l.z1)*.5;
-  roof(d,s,l.h,l.x1-l.x0-.86,l.z1-l.z0-.86,new T.Matrix4().makeTranslation(cx,0,cz));
+  const {bearing}=roof(d,{...s,tradeEaveBearing:tradeEaveBearings&&s.id===36},l.h,l.x1-l.x0-.86,l.z1-l.z0-.86,new T.Matrix4().makeTranslation(cx,0,cz));
   const g=new T.Group();g.name='South Cross lot '+s.id+' '+s.form;
   const triangles=d.attach(g),b=new T.Box3().setFromObject(g,true);
   if(b.min.x<l.x0-.01||b.max.x>l.x1+.01||b.min.z<l.z0-.01||b.max.z>l.z1+.01)
@@ -83,7 +83,7 @@ export function rebuildSouthCrossReturns({scene,base,lots,floorY,sawyerNorth=fal
    if(y===null)throw Error('Missing original front street support for '+s.id);
    paths.push([x,z,y]);
   }
-  out.push({lot:s.id,form:s.form,edges:ret,triangleBins:triangles,donorPrimitiveCount:hidden.get(s.id).length,
+  out.push({...(bearing?{bearing}:{}),lot:s.id,form:s.form,edges:ret,triangleBins:triangles,donorPrimitiveCount:hidden.get(s.id).length,
    originalBounds:[l.x0,l.x1,l.z0,l.z1],newMeshBounds:[b.min.toArray(),b.max.toArray()]});
  }
  scene.add(root);

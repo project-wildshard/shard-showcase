@@ -1251,3 +1251,9 @@ Matched scene evidence: range-drinking-courts-proof.json.
 Add &west-gate-carriageway to the preceding joined review checkpoints. Replace the West Gate central patterned road with worn fitted limestone, fading into the original road at both ends. Preserve the 12 m passage and established native grade and collision.
 
 Matched scene evidence: west-gate-carriageway-proof.json.
+
+### W146 Seat four public roofs onto their wall heads
+
+Add &trade-eave-bearings to the preceding joined review checkpoints. Close the gaps between existing walls and roof decks with joined, stepped timber soffits, heel bearing and fascia for the sawyer, market exchange, fountain and reservoir. Remove the matching duplicate gable triangles that caused stipple on three roofs. Original roof ridge, playable floor, doors, walls and collision unchanged.
+
+Matched evidence and geometry/material audit: trade-eave-bearings-proof.json.
