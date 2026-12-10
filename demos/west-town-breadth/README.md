@@ -856,3 +856,10 @@ Add `&range-gate-throat` to the joined town-walk review. Replace the Range-only 
 
 See `range-gate-throat-proof.json` for the matched desktop and portrait captures
 and original walk support. No native collider changes.
+
+### W80 Market apron connectors
+
+Add `&market-aprons` to the joined town-walk review. Replace two flat Market approaches with irregular fitted stone within the existing ground corridors. No objects or thresholds move.
+
+See `market-aprons-proof.json` for the matched desktop and portrait captures
+and original walk support. No native collider changes.
