@@ -1,0 +1,279 @@
+{
+  "scope": "Two rebuilt north elevations, paired staged player-height Chrome views. Not native gameplay.",
+  "workrooms": [
+    {
+      "id": 28,
+      "face": "north",
+      "newForm": "canted timber weaving loft",
+      "replacedRow": 4.12,
+      "centerDoorKept": true,
+      "originalUpperRowKept": [
+        6.62
+      ],
+      "projectionMax": 0.35,
+      "collisionChanged": false
+    },
+    {
+      "id": 30,
+      "face": "north",
+      "newForm": "three recessed masonry work lights",
+      "replacedRow": 6.66,
+      "sashOpenings": 3,
+      "shapedArchStones": 33,
+      "centerDoorKept": true,
+      "shopKept": {
+        "center": -3.8,
+        "width": 4.0200000000000005,
+        "sill": 0.92,
+        "head": 2.65
+      },
+      "originalUpperRowKept": [
+        4.11,
+        9.12
+      ],
+      "projectionMax": 0.16,
+      "collisionChanged": false
+    }
+  ],
+  "independentGeometry": {
+    "sourceGLB": "a44a46cd472c11b2a37b78fbdeda7a6908b6e754af8f4a458a150fb395c0f2f5",
+    "outsideTriangles": {
+      "Rebuilt block plaster": [
+        3788,
+        "5380ebf233e49cac6599c0a68b8fb347a92b07ad7672d13044798181b78a5360"
+      ],
+      "Rebuilt block limestone": [
+        36695,
+        "3be3591a49f53036cc76411783f2f35d07934c82a9cd49b2f8ba656b29fdf5be"
+      ],
+      "Rebuilt block oak": [
+        19834,
+        "70908fea597a4c54a9cb1593176b24283817fd090d173cfb6b8a616283a1474d"
+      ],
+      "Rebuilt block iron": [
+        5046,
+        "01756e568ee78fbed0e88959588f48ab726ca688702d1fefc02d3b7a1236d610"
+      ],
+      "Rebuilt block glass": [
+        2128,
+        "1ce639f24299433e323a319c63b391f147f522dd6a019763cd39ca40306abcc8"
+      ],
+      "Rebuilt block road": [
+        36033,
+        "40030fe06913a96a432238b04f03d5a22c02f5d1973e1b3cf4de520367dfe348"
+      ],
+      "Rebuilt block tile": [
+        10776,
+        "ce05dd40fbd1774541ee2998019f3df2de96b61e06cd281aa7b489ce6fe26b5c"
+      ],
+      "Rebuilt block glazedLoft": [
+        576,
+        "f74f07801d5d8d802962412d8b3d44ef6cf37c2516187ad6562b056fb333f022"
+      ],
+      "Rebuilt block bed": [
+        2181,
+        "645b9a4fd662fc8cd2f11365ee2ad918ed666daa86b65113a5b264f8e5cc327e"
+      ],
+      "Rebuilt block linen": [
+        12948,
+        "241ab0200d72ea5cd7deb167c41d54f14f034e9b227a2772a410de4a33f2cd48"
+      ]
+    },
+    "floorSamples": 112,
+    "excludedNonStreetProbes": [
+      [
+        28,
+        -111.1,
+        17.57,
+        0.555
+      ],
+      [
+        28,
+        -110.46,
+        17.57,
+        0.555
+      ],
+      [
+        28,
+        -109.82,
+        17.57,
+        0.555
+      ],
+      [
+        28,
+        -109.17999999999999,
+        17.57,
+        0.555
+      ],
+      [
+        28,
+        -108.53999999999999,
+        17.57,
+        0.555
+      ],
+      [
+        28,
+        -107.89999999999999,
+        17.57,
+        0.555
+      ],
+      [
+        28,
+        -107.25999999999999,
+        17.57,
+        0.555
+      ],
+      [
+        28,
+        -106.61999999999999,
+        17.57,
+        0.555
+      ],
+      [
+        28,
+        -105.97999999999999,
+        17.57,
+        0.555
+      ],
+      [
+        28,
+        -105.33999999999999,
+        17.57,
+        0.555
+      ],
+      [
+        28,
+        -104.69999999999999,
+        17.57,
+        0.555
+      ]
+    ],
+    "originalGeometry": true,
+    "workrooms": [
+      {
+        "id": 28,
+        "face": "north",
+        "newForm": "canted timber weaving loft",
+        "replacedRow": 4.12,
+        "centerDoorKept": true,
+        "originalUpperRowKept": [
+          6.62
+        ],
+        "projectionMax": 0.35,
+        "collisionChanged": false
+      },
+      {
+        "id": 30,
+        "face": "north",
+        "newForm": "three recessed masonry work lights",
+        "replacedRow": 6.66,
+        "sashOpenings": 3,
+        "shapedArchStones": 33,
+        "centerDoorKept": true,
+        "shopKept": {
+          "center": -3.8,
+          "width": 4.0200000000000005,
+          "sill": 0.92,
+          "head": 2.65
+        },
+        "originalUpperRowKept": [
+          4.11,
+          9.12
+        ],
+        "projectionMax": 0.16,
+        "collisionChanged": false
+      }
+    ]
+  },
+  "otherReceiptsUnchanged": true,
+  "canonicalPortraitBytesMatch": true,
+  "routeSupports": 1929,
+  "strictCoverage": {
+    "total": 422,
+    "belowFive": 226,
+    "ungraded": 196,
+    "cleared": 0
+  },
+  "visualReview": {
+    "park28-north-east-review": {
+      "lot": "W0b-LOT-28",
+      "view": "north-east",
+      "before": 4.1,
+      "after": 4.3,
+      "ledger": true,
+      "why": "The canted working loft breaks an otherwise repetitive north wall; the pale street seam and broad blank east upper mass still read as blockout."
+    },
+    "park30-work-light-lane": {
+      "lot": "W0b-LOT-30",
+      "view": "north-east",
+      "before": 4.2,
+      "after": 4.3,
+      "ledger": false,
+      "why": "One arch and part of the continuous sill are readable; the older projecting lofts and banners obscure most of the row from street height. Diagnostic only, not a replacement for the whole-corner score."
+    }
+  },
+  "frames": {
+    "park28-north-east-review": {
+      "desktop": {
+        "before": "3a61662d351c642c621b02a4fbeb4792caf5f8444f07dc74ac3a86f7e6abad21",
+        "after": "73a6e81328ce4255435aa2e72c4ffd4a797176c748701e2c7de63f687485eb03",
+        "over3RgbPixels": 47420,
+        "bounds": [
+          118,
+          0,
+          850,
+          625
+        ]
+      },
+      "portrait": {
+        "before": "6ee9a7eafd30d342a32feaf9f27c616cc842f1ea2b38fbfd801a83a104f232e1",
+        "after": "692f62de5bd86b4c818a4396173d64134911d86acc6c67614aefe3dcf2e4a252",
+        "over3RgbPixels": 47653,
+        "bounds": [
+          52,
+          0,
+          389,
+          642
+        ]
+      }
+    },
+    "park30-work-light-lane": {
+      "desktop": {
+        "before": "60caef50f7fca6f131f82c037e2683fb6adff6284448d93ec8db0fc41e6f6e33",
+        "after": "81b6c3a7105f337aca95a0e997034da97071a7c24d8abb9a6acb0def357d019b",
+        "over3RgbPixels": 28012,
+        "bounds": [
+          451,
+          83,
+          1279,
+          454
+        ]
+      },
+      "portrait": {
+        "before": "78ce098598614feacc719a1b2b2cefadb44aeea1c440fe74c543f85814b81a6b",
+        "after": "0625c2217dc2abff9f8f380940877924c1ac957f8275a51b06a286bd3544da66",
+        "over3RgbPixels": 17364,
+        "bounds": [
+          1,
+          130,
+          389,
+          466
+        ]
+      }
+    },
+    "north12-service-face": {
+      "desktop": {
+        "before": "d8a163a3c3f7efd94b8688eef8a1fac41d26f2bdc87e69d8645da1f7aee4407b",
+        "after": "d8a163a3c3f7efd94b8688eef8a1fac41d26f2bdc87e69d8645da1f7aee4407b",
+        "over3RgbPixels": 0,
+        "bounds": null
+      },
+      "portrait": {
+        "before": "3aad22aff0db66f62ead206991de42a824d05e910ae830e2c96aff96faeeb5ce",
+        "after": "3aad22aff0db66f62ead206991de42a824d05e910ae830e2c96aff96faeeb5ce",
+        "over3RgbPixels": 0,
+        "bounds": null
+      }
+    }
+  }
+}

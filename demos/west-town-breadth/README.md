@@ -1583,3 +1583,15 @@ wall or changing its outer face; the walk surfaces and collider are
 unchanged. This is an original procedural Three.js study, not a live
 deployment. Run `node demos/west-town-breadth/south-cross-wash-court-test.mjs`
 with the demo dependency to verify the wall thickness and support seats.
+
+### W201 Park Lane north workrooms
+
+Append `&park-north-workrooms` to the preceding joined review. No source
+GLB, lots, roofs or ground changes. Lot 28's north wall is cut for a
+shallow canted timber weaving loft under a sloping hood; lot 30's north
+wall has three genuinely recessed masonry work lights with a continuous
+stone sill. Doors, the existing shop cut and fitted plinth stay in place.
+No accessible upper floor or navigation change is implied. The opposite
+sides retain their original meshes and tint seeds. Run
+`node demos/west-town-breadth/park-north-workrooms-test.mjs` to check
+unaffected material batches and original route support.
