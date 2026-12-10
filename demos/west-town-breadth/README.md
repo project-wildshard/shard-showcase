@@ -1131,3 +1131,9 @@ Matched browser evidence: two-service-faces-proof.json.
 Add &street-wall-footings after the preceding joined review checkpoints. Close four bare street-to-wall strips at the Stable weighing house, both Park lane edges, and the Range Hall with source-grounded fitted flags. Doorways, wall envelopes, and collision remain unchanged.
 
 Matched browser evidence: street-wall-footings-proof.json.
+
+### W126 Two original Range wayfinding signs
+
+Add &range-wayfinding after the preceding joined review checkpoints. Replace two bright plastic-looking boards with framed two-sided oak panels. Reuse the source lettering, posts, footprints and anchor points.
+
+Matched browser evidence: range-wayfinding-proof.json.

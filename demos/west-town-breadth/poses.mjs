@@ -1,4 +1,6 @@
 export const poses={
+ 'range-left-backmark':{eye:[-40.2,1.75,65.75],aim:[-44,1.57,69.22],f:68},
+ 'range-right-backmark':{eye:[-30.05,1.75,65.63],aim:[-26,1.57,69.22],f:68},
  'park30-south-lane':{eye:[-98,1.72,48.4],aim:[-105.2,2.57,46.44],f:72},
  'park32-north-lane':{eye:[-98.0,1.72,48.4],aim:[-105.2,2.61,50.42],f:72},
  'weigh-east-walk':{eye:[-91,1.77,12],aim:[-104,2.66,12],f:66},

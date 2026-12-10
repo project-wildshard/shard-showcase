@@ -1,0 +1,280 @@
+{
+  "scope": "Replace two bright plastic-looking boards with framed two-sided oak panels. Reuse the source lettering, posts, footprints and anchor points.",
+  "originalFloorPoints": 1929,
+  "review": "matched player-height Chromium layouts; not native gameplay",
+  "captures": {
+    "desktop": {
+      "shots": [
+        {
+          "key": "range-out",
+          "seat": {
+            "name": "range-out",
+            "eye": [
+              -36,
+              1.7,
+              54.5
+            ],
+            "target": [
+              -36,
+              2.6,
+              73
+            ],
+            "ground": 0.07000000029802333
+          },
+          "previousSha256": "5bcee109eae88e9ac56126c36419687ef369d2090731bd6991ad85dcf312615f",
+          "currentSha256": "f991eb6e0ea212144c7b2bbfbce8b8c38f6bc2ca793e9c810817bd4abda58a98"
+        },
+        {
+          "key": "range-left-backmark",
+          "seat": {
+            "name": "range-left-backmark",
+            "eye": [
+              -40.2,
+              1.75,
+              65.75
+            ],
+            "target": [
+              -44,
+              1.57,
+              69.22
+            ],
+            "ground": -1.1102230246251565e-16
+          },
+          "previousSha256": "88ba7dd796b124bdd8006131b61c68335660def2e3f7ca953acf29a0b2811ee8",
+          "currentSha256": "2b5bbad13a2bd3435ab6d766c04e2e7bf2fbf3dc20059dafec3dcd0ae0056014"
+        },
+        {
+          "key": "range-right-backmark",
+          "seat": {
+            "name": "range-right-backmark",
+            "eye": [
+              -30.05,
+              1.75,
+              65.63
+            ],
+            "target": [
+              -26,
+              1.57,
+              69.22
+            ],
+            "ground": 0
+          },
+          "previousSha256": "a9d8f3997057e5ec17c6df568b42b8ff8456e7a2edb6848b3eb885a657697e8d",
+          "currentSha256": "e6e547d3d8d3311df9b16a7fee5b7bb4b66f95d68d36cfec8f9cddc6af7e16e3"
+        }
+      ],
+      "measurements": {
+        "marks": [
+          {
+            "x": -44,
+            "z": 69.2,
+            "title": "RANGE_LAND_|_gate_path_study_lettering",
+            "originalPostsKept": true,
+            "originalFrontKept": true,
+            "readsBothSides": true,
+            "feet": [
+              [
+                -45.018,
+                0.012000000104308128,
+                68.72
+              ],
+              [
+                -44.49,
+                0.012000000104308128,
+                68.72
+              ],
+              [
+                -44,
+                0.012000000104308017,
+                68.72
+              ],
+              [
+                -43.51,
+                0.012000000104308017,
+                68.72
+              ],
+              [
+                -42.982,
+                0.012000000104308017,
+                68.72
+              ]
+            ]
+          },
+          {
+            "x": -26,
+            "z": 69.2,
+            "title": "RANGE_LAND_|_garden_study_lettering",
+            "originalPostsKept": true,
+            "originalFrontKept": true,
+            "readsBothSides": true,
+            "feet": [
+              [
+                -27.018,
+                0.012000000104308128,
+                68.72
+              ],
+              [
+                -26.49,
+                0.012000000104308017,
+                68.72
+              ],
+              [
+                -26,
+                0.012000000104308128,
+                68.72
+              ],
+              [
+                -25.51,
+                0.012000000104308128,
+                68.72
+              ],
+              [
+                -24.982,
+                0.012000000104308128,
+                68.72
+              ]
+            ]
+          }
+        ],
+        "cuts": [
+          12,
+          12
+        ],
+        "geometry": {
+          "oak": 504,
+          "iron": 512
+        },
+        "visualOnly": true,
+        "nativeCollisionChanged": false,
+        "centerLineChanged": false
+      }
+    },
+    "portrait": {
+      "shots": [
+        {
+          "key": "range-left-backmark",
+          "seat": {
+            "name": "range-left-backmark",
+            "eye": [
+              -40.2,
+              1.75,
+              65.75
+            ],
+            "target": [
+              -44,
+              1.57,
+              69.22
+            ],
+            "ground": -1.1102230246251565e-16
+          },
+          "previousSha256": "f2ec8e1f73e74009d83e3a9747c5296eca9aa95461e961280edcfb72e7eb9665",
+          "currentSha256": "cbd743cc1a0140152c5118fea474fb5d863f3ceb68cfbb8deb3ed0ac982724c8"
+        },
+        {
+          "key": "range-right-backmark",
+          "seat": {
+            "name": "range-right-backmark",
+            "eye": [
+              -30.05,
+              1.75,
+              65.63
+            ],
+            "target": [
+              -26,
+              1.57,
+              69.22
+            ],
+            "ground": 0
+          },
+          "previousSha256": "758fd7af84b9fb479c7222f2988fcc0f8507c24f2a36c42526a00fc43b06ec25",
+          "currentSha256": "3e772dcc221548ed325ecf3549e450583bdcd86438d59d3191d437bc8de54eeb"
+        }
+      ],
+      "measurements": {
+        "marks": [
+          {
+            "x": -44,
+            "z": 69.2,
+            "title": "RANGE_LAND_|_gate_path_study_lettering",
+            "originalPostsKept": true,
+            "originalFrontKept": true,
+            "readsBothSides": true,
+            "feet": [
+              [
+                -45.018,
+                0.012000000104308128,
+                68.72
+              ],
+              [
+                -44.49,
+                0.012000000104308128,
+                68.72
+              ],
+              [
+                -44,
+                0.012000000104308017,
+                68.72
+              ],
+              [
+                -43.51,
+                0.012000000104308017,
+                68.72
+              ],
+              [
+                -42.982,
+                0.012000000104308017,
+                68.72
+              ]
+            ]
+          },
+          {
+            "x": -26,
+            "z": 69.2,
+            "title": "RANGE_LAND_|_garden_study_lettering",
+            "originalPostsKept": true,
+            "originalFrontKept": true,
+            "readsBothSides": true,
+            "feet": [
+              [
+                -27.018,
+                0.012000000104308128,
+                68.72
+              ],
+              [
+                -26.49,
+                0.012000000104308017,
+                68.72
+              ],
+              [
+                -26,
+                0.012000000104308128,
+                68.72
+              ],
+              [
+                -25.51,
+                0.012000000104308128,
+                68.72
+              ],
+              [
+                -24.982,
+                0.012000000104308128,
+                68.72
+              ]
+            ]
+          }
+        ],
+        "cuts": [
+          12,
+          12
+        ],
+        "geometry": {
+          "oak": 504,
+          "iron": 512
+        },
+        "visualOnly": true,
+        "nativeCollisionChanged": false,
+        "centerLineChanged": false
+      }
+    }
+  }
+}
