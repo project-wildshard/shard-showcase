@@ -1,3 +1,4 @@
+import {fitGuildRoofHall} from './market-roof-halls.mjs';
 import {fitMarketEastWorkrooms} from './market-east-workrooms.mjs';
 import {mainStreetCorner,clipArmsNativeCorner} from './main-street-corner-cuts.mjs';
 import {tag as findSourceLot} from './rebuilt-block.mjs';
@@ -311,7 +312,7 @@ const curtainBatteredToes=joinedWalk&&opt.has("curtain-battered-toes")?buildCurt
 const wallWalk=joinedWalk&&opt.has('wall-walk')?joinExteriorWallWalks({scene,base,floorY}):null;
 const northServiceHouses=joinedWalk&&opt.has('north-service-houses')?rebuildNorthServiceHouses({scene,base,lots:townLots,floorY,northYardWorkLights:opt.has('north-yard-lights')}):null;
 const northYardFloor=joinedWalk&&opt.has('north-yard-floor')?fitNorthYardFloor({scene,floorY,joinedMouths:opt.has('working-street-joins')}):null;
-const marketHouseReturns=joinedWalk&&opt.has('market-house-returns')?rebuildMarketHouseReturns({scene,base,lots:townLots,floorY,eastGrounding:opt.has('inner-fronts'),eastWeaversJetty:opt.has('east-weavers-jetty'),northServiceGallery:opt.has('north-service-gallery'),marketWeaversCorner:opt.has('market-weavers-corner')}):null;
+const marketHouseReturns=joinedWalk&&opt.has('market-house-returns')?rebuildMarketHouseReturns({scene,base,lots:townLots,floorY,eastGrounding:opt.has('inner-fronts'),eastWeaversJetty:opt.has('east-weavers-jetty'),northServiceGallery:opt.has('north-service-gallery'),marketWeaversCorner:opt.has('market-weavers-corner'),marketRoofHalls:opt.has('market-roof-halls')}):null;
 const rangeGateThroat=joinedWalk&&opt.has('range-gate-throat')?fitRangeGateThroat({scene,base,floorY}):null;
 const marketAprons=joinedWalk&&opt.has('market-aprons')?fitMarketAprons({scene,floorY}):null;
 const southWardHouses=joinedWalk&&opt.has('south-ward-houses')?rebuildSouthWardHouse({scene,base,lots:townLots,floorY}):null;
@@ -383,6 +384,7 @@ const moversDeliveryRunoff=joinedWalk&&opt.has("movers-delivery-runoff")?seatMov
 const weighHouseLane=joinedWalk&&opt.has("weigh-house-rear")?seatWeighHouseLane({scene,floorY}):null;
 const marketServiceElevations=marketRoofs&&opt.has("market-service-elevations")?rebuildMarketServiceElevations({scene,base,lots:townLots,floorY,arcadeHall:opt.has('market-coach-interfaces')}):null;
 const rookUpperStreet=marketRoofs&&opt.has('market-upper-fronts')?renovateRookUpperStreet({scene,base,lots:townLots}):null;
+const guildRoofHall=marketServiceElevations&&opt.has('market-roof-halls')?fitGuildRoofHall({scene,base,lot:townLots[23]}):null;
 const marketEastWorkrooms=tinkerEastReturn&&armsEastReturn&&opt.has('market-east-workrooms')?fitMarketEastWorkrooms({scene,lots:townLots}):null;
 const marketCornerBearings=rookUpperStreet&&opt.has('market-corner-bearings')?buildMarketCornerBearings({scene,lots:townLots,floorY}):null;
 const northAlleyEastBearings=joinedWalk&&opt.has('north-alley-east-bearings')?finishEastAlleyBearings({scene,base,floorY}):null;
@@ -491,6 +493,44 @@ const wardView=(key,eye,aim,f)=>{
  return {key,draws:renderer.info.render.calls,triangles:renderer.info.render.triangles};
 };
 // Repeat the supported historic corner framing without re-scouting the modified walls.
+const fixedMarketRoofs=opt.has('market-roof-review')?{
+ "lot-24-north-west": {
+  "eye": [
+   -69.66690475583121,
+   1.7700000002980232,
+   -35.11126983722081
+  ],
+  "aim": [
+   -65.27,
+   3.12,
+   -32.27
+  ],
+  "f": 64,
+  "support": 0.07000000029802322,
+  "reach": 5.5,
+  "offset": -1.1
+ },
+ "lot-25-north-east": {
+  "eye": [
+   -35.2824855787278,
+   1.7500000007450578,
+   -38.7175144212722
+  ],
+  "aim": [
+   -41.73,
+   3.12,
+   -32.27
+  ],
+  "f": 64,
+  "support": 0.05000000074505795,
+  "reach": 9.5,
+  "offset": 0
+ }
+}:{};
+for(const [key,v] of Object.entries(fixedMarketRoofs)){
+ const y=floorY(v.eye[0],v.eye[2]);
+ if(y===null||Math.abs(y-v.support)>.003||Math.abs(v.eye[1]-y-1.7)>.003)throw Error('Market roof camera lost support: '+key);
+}
 const fixedMarketSeats=opt.has('market-corner-review')?{
  "lot-01-south-east":{"eye":[-46.793398282201785,1.7900000035762786,4.206601717798213],"aim":[-57.699999999999996,3.2,-6.7],"f":67,"support":0.09000000357627869},
  "corner-lot-01-south-west":{"eye":[-82.20660171779821,1.7560000017285347,4.206601717798213],"aim":[-71.3,3.2,-6.7],"f":67,"support":0.0560000017285347},
@@ -638,7 +678,7 @@ for(const [key,p] of Object.entries(northwestWorkSeats)){
  if(y===null||Math.abs(y-p.support)>.003||Math.abs(p.eye[1]-y-1.7)>.003)throw Error('Northwest workyard seat lost original support '+key);
 }
 window.reviewAt=key=>{
- const p=(joinedSurvey?townWalkStops.find(s=>s.key===key):null)??northwestWorkSeats[key]??stableRoofSeats[key]??gatehouseSeats[key]??weighWest[key]??fixedMarketSeats[key]??poses[key]??allAudit[key];if(!p)throw Error('Unknown review key '+key);
+ const p=(joinedSurvey?townWalkStops.find(s=>s.key===key):null)??northwestWorkSeats[key]??stableRoofSeats[key]??gatehouseSeats[key]??weighWest[key]??fixedMarketRoofs[key]??fixedMarketSeats[key]??poses[key]??allAudit[key];if(!p)throw Error('Unknown review key '+key);
  return wardView(key,viewSeats.get(key)??p.eye,p.aim,p.f);
 };
 window.walkTown=(route,u)=>{
@@ -656,7 +696,7 @@ window.walkWard=t=>{
  return {...wardView('walk-ward',[x,y+1.7,z],aim,63),u,eye:[x,y+1.7,z],aim,sourceFloor:y};
 };
 const northCourtGranary=granaryMode?rebuildNorthCourtGranary({scene,base,lots:townLots,floorY,westAlreadyDressed:!!northLaneCorner}):null;
-window.reviewReceipt=()=>({...(marketEastWorkrooms?{marketEastWorkrooms}:{}),...(cornerShellMeshes?{cornerShellMeshes}:{}),...(crossLaneSaddle?{crossLaneSaddle}:{}),...(northwestCourt?{northwestCourt}:{}),...(stableCartway?{stableCartway}:{}),...(mainPaving?{mainPaving}:{}),...(marketCornerBearings?{marketCornerBearings}:{}),...(civicCourtBounce?{civicCourtBounce}:{}),...(curtainBatteredToes?{curtainBatteredToes}:{}),...(stablePaddock?{stablePaddock}:{}),...(rookUpperStreet?{rookUpperStreet}:{}),...(northAlleyEastBearings?{northAlleyEastBearings}:{}),...(northAlleyCistern?{northAlleyCistern}:{}),...(northAlleyJoiners?{northAlleyJoiners}:{}),...(northCourtGranary?{northCourtGranary}:{}),...(parkCurtainLandings?{parkCurtainLandings}:{}),...(moversExteriorFootings?{moversExteriorFootings}:{}),...(tradeWeatherShelters?{tradeWeatherShelters}:{}),...(skyLitGlazing?{skyLitGlazing}:{}),...(continuousFooting?{continuousFooting}:{}),...(coachCourt?{coachCourt}:{}),...(plantedApproaches?{plantedApproaches}:{}),...(workingStreetJoins?{workingStreetJoins}:{}),...(marketServiceElevations?{marketServiceElevations}:{}),...(townSurfaceFabric?{townSurfaceFabric}:{}),bounds:[b0.min.toArray(),b0.max.toArray()],footprints,approaches:caseProof,frontages:frontageProof,civic:plazaProof,envelopes:envelopeProof,landscape:landscapeProof,westOutworks,westRidgeHorizon,westRoadShoulders,moversDeliveryRunoff,moversPiers,rangeMoversGround,...(bearings?{bearings}:{}),...(southernGateFabric?{southernGateFabric}:{}),...(streetJunctionGround?{streetJunctionGround}:{}),weighHouseLane,quarryMargins,gateLinks:gateLinkProof,wallFinish,roofline:rooflineProof,returns:streetReturnProof,stableCourt:stableCourtProof,parkLawns:parkLawnsProof,housingCorners:housingProof,curtainWalls:curtainProof,streetFabric:fabricProof,innerCourts:courtProof,residentialRoofs:profileProof,thresholds:thresholdProof,plazaShelters:sheltersProof,gateJambs:jambsProof,eastOutside:eastProof?.receipt??null,recessedBays:recessProof,courtTrees:pocketProof,districtPlaster:plasterProof,yardFronts:yardFrontsProof,vergeTerraces:vergeTerraceProof,wallSupports:supportsProof,exteriorAprons:apronsProof,moversPorches:moversPorchesProof,perimeterHouses:perimeterHouseProof,serviceSetts:serviceSettProof,blockStudy:blockStudyProof,parkGate:parkGateProof,parkThreshold:parkCrown,moversYard,watercourt,rebuiltStable,mainStreet,civicGatehouses,westArrivalProof,northwestProof,civicSquare,marketRoofs,...(southCrossYardPaving?{southCrossYardPaving}:{}),...(ropeWheelwrightBeds?{ropeWheelwrightBeds}:{}),...(southCrossWashCourt?{southCrossWashCourt}:{}),marketLaneReturns,marketLaneFloor,northReturnShoulders,leaseWorkCourts,rangeVergeProof,courtLinks,southCrossProof,moversTrade,curtainHouses,wallDrains,wallWalk,northServiceHouses,northYardFloor,marketHouseReturns,rangeGateThroat,marketAprons,southWardHouses,southWardLane,parkSideCourt,rangeYardHouse,serviceBoardBacks,eastShoulders,parkGateVault,stableGateCanopy,rangeFootways,moversRoadmouth,tinkerEastReturn,armsEastReturn,...(marketWorkingLofts?{marketWorkingLofts}:{}),serviceSills,serviceBoardFronts,civicLanterns,marketCrossCourts,streetWallFootings,rangeWayfinding,rangeShrubForms,rangeShadeGrove,rangeGardenFloor,rangeBerm,parkMeadowVerges,rangeBermFootway,northLaneCorner,southExchangeFootways,exchangeSouthStreetJoin,joineryWorkApron,townStreetLinks,westCarriageway,stableCornerSaddles,rangeCartSaddle,northDrainCourt,armoryLoadingCourt,sailhouseSills,rangeGateShoulderJoins,parkLoggiaApron,armoryCourtLinks,westScrambleStrata,civicObeliskWorks,innerFronts,pumpNorthFootway,eastRoadSeam,eastGateVerges,eastThresholdSetts,eastGateMasonry,moversReturnSetts,wardCourts,townContactLight:townContact?.receipt??null,joinedProof,blockAnchors:anchorProof,wardLighting,routeVisualReview:routeProof?.receipts??null,source:'Exact tracked South Ward review'});
+window.reviewReceipt=()=>({...(guildRoofHall?{guildRoofHall}:{}),...(marketEastWorkrooms?{marketEastWorkrooms}:{}),...(cornerShellMeshes?{cornerShellMeshes}:{}),...(crossLaneSaddle?{crossLaneSaddle}:{}),...(northwestCourt?{northwestCourt}:{}),...(stableCartway?{stableCartway}:{}),...(mainPaving?{mainPaving}:{}),...(marketCornerBearings?{marketCornerBearings}:{}),...(civicCourtBounce?{civicCourtBounce}:{}),...(curtainBatteredToes?{curtainBatteredToes}:{}),...(stablePaddock?{stablePaddock}:{}),...(rookUpperStreet?{rookUpperStreet}:{}),...(northAlleyEastBearings?{northAlleyEastBearings}:{}),...(northAlleyCistern?{northAlleyCistern}:{}),...(northAlleyJoiners?{northAlleyJoiners}:{}),...(northCourtGranary?{northCourtGranary}:{}),...(parkCurtainLandings?{parkCurtainLandings}:{}),...(moversExteriorFootings?{moversExteriorFootings}:{}),...(tradeWeatherShelters?{tradeWeatherShelters}:{}),...(skyLitGlazing?{skyLitGlazing}:{}),...(continuousFooting?{continuousFooting}:{}),...(coachCourt?{coachCourt}:{}),...(plantedApproaches?{plantedApproaches}:{}),...(workingStreetJoins?{workingStreetJoins}:{}),...(marketServiceElevations?{marketServiceElevations}:{}),...(townSurfaceFabric?{townSurfaceFabric}:{}),bounds:[b0.min.toArray(),b0.max.toArray()],footprints,approaches:caseProof,frontages:frontageProof,civic:plazaProof,envelopes:envelopeProof,landscape:landscapeProof,westOutworks,westRidgeHorizon,westRoadShoulders,moversDeliveryRunoff,moversPiers,rangeMoversGround,...(bearings?{bearings}:{}),...(southernGateFabric?{southernGateFabric}:{}),...(streetJunctionGround?{streetJunctionGround}:{}),weighHouseLane,quarryMargins,gateLinks:gateLinkProof,wallFinish,roofline:rooflineProof,returns:streetReturnProof,stableCourt:stableCourtProof,parkLawns:parkLawnsProof,housingCorners:housingProof,curtainWalls:curtainProof,streetFabric:fabricProof,innerCourts:courtProof,residentialRoofs:profileProof,thresholds:thresholdProof,plazaShelters:sheltersProof,gateJambs:jambsProof,eastOutside:eastProof?.receipt??null,recessedBays:recessProof,courtTrees:pocketProof,districtPlaster:plasterProof,yardFronts:yardFrontsProof,vergeTerraces:vergeTerraceProof,wallSupports:supportsProof,exteriorAprons:apronsProof,moversPorches:moversPorchesProof,perimeterHouses:perimeterHouseProof,serviceSetts:serviceSettProof,blockStudy:blockStudyProof,parkGate:parkGateProof,parkThreshold:parkCrown,moversYard,watercourt,rebuiltStable,mainStreet,civicGatehouses,westArrivalProof,northwestProof,civicSquare,marketRoofs,...(southCrossYardPaving?{southCrossYardPaving}:{}),...(ropeWheelwrightBeds?{ropeWheelwrightBeds}:{}),...(southCrossWashCourt?{southCrossWashCourt}:{}),marketLaneReturns,marketLaneFloor,northReturnShoulders,leaseWorkCourts,rangeVergeProof,courtLinks,southCrossProof,moversTrade,curtainHouses,wallDrains,wallWalk,northServiceHouses,northYardFloor,marketHouseReturns,rangeGateThroat,marketAprons,southWardHouses,southWardLane,parkSideCourt,rangeYardHouse,serviceBoardBacks,eastShoulders,parkGateVault,stableGateCanopy,rangeFootways,moversRoadmouth,tinkerEastReturn,armsEastReturn,...(marketWorkingLofts?{marketWorkingLofts}:{}),serviceSills,serviceBoardFronts,civicLanterns,marketCrossCourts,streetWallFootings,rangeWayfinding,rangeShrubForms,rangeShadeGrove,rangeGardenFloor,rangeBerm,parkMeadowVerges,rangeBermFootway,northLaneCorner,southExchangeFootways,exchangeSouthStreetJoin,joineryWorkApron,townStreetLinks,westCarriageway,stableCornerSaddles,rangeCartSaddle,northDrainCourt,armoryLoadingCourt,sailhouseSills,rangeGateShoulderJoins,parkLoggiaApron,armoryCourtLinks,westScrambleStrata,civicObeliskWorks,innerFronts,pumpNorthFootway,eastRoadSeam,eastGateVerges,eastThresholdSetts,eastGateMasonry,moversReturnSetts,wardCourts,townContactLight:townContact?.receipt??null,joinedProof,blockAnchors:anchorProof,wardLighting,routeVisualReview:routeProof?.receipts??null,source:'Exact tracked South Ward review'});
 const cornerShellMeshes=marketLaneReturns?.corners?clipArmsNativeCorner({base,tag:findSourceLot,shape:mainStreetCorner(2,townLots[1])}):0;
 window.reviewAt('range-in');
 if(joinedSurvey&&opt.has('review-controls'))mountTownWalkReview({reviewAt:window.reviewAt,walkTown:window.walkTown,joined:joinedWalk});

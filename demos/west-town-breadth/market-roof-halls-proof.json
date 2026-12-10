@@ -1,0 +1,193 @@
+{
+  "scope": "Replaced the flat guild crown and refitted the neighboring service house roof as two separate load-bearing visual profiles. Matched player-height Chromium images; original ground, entries and collisions.",
+  "nativeAssetSHA256": "a44a46cd472c11b2a37b78fbdeda7a6908b6e754af8f4a458a150fb395c0f2f5",
+  "routeProbeSamples": 1929,
+  "canonicalPortraitMatches": true,
+  "geometryTest": {
+    "guildEdits": [
+      {
+        "name": "LOT_24_house_2",
+        "cuts": 60,
+        "retained": 252
+      },
+      {
+        "name": "LOT_24_house_3",
+        "masked": true
+      }
+    ],
+    "roofRays": 646,
+    "tileCounts": [
+      1561,
+      2360
+    ],
+    "unchangedForeignMeshes": 3018
+  },
+  "scene": {
+    "guild": {
+      "id": 24,
+      "use": "Guild slate hall",
+      "tiles": 1561,
+      "ridge": 12.18,
+      "roofChimneySeat": 10.392258522727273,
+      "span": [
+        10.559999999999999,
+        8.629999999999999
+      ],
+      "nativeCollisionChanged": false,
+      "edits": [
+        {
+          "name": "LOT_24_house_2",
+          "cuts": 58,
+          "retained": 204
+        },
+        {
+          "name": "LOT_24_house_3",
+          "masked": true
+        }
+      ]
+    },
+    "serviceHouse": {
+      "id": 25,
+      "use": "Clay-roofed service house",
+      "tiles": 2360,
+      "ridge": 11.76,
+      "roofChimneySeat": 10.252082336382829,
+      "span": [
+        13.479999999999999,
+        11.549999999999999
+      ],
+      "nativeCollisionChanged": false
+    }
+  },
+  "parentArt": "3a23b4f9fb53b521affbab32584eb2d356581834",
+  "cameraSupport": {
+    "lot-24-north-west": {
+      "eye": [
+        -69.66690475583121,
+        1.7700000002980232,
+        -35.11126983722081
+      ],
+      "aim": [
+        -65.27,
+        3.12,
+        -32.27
+      ],
+      "f": 64,
+      "support": 0.07000000029802322,
+      "reach": 5.5,
+      "offset": -1.1,
+      "ground": 0.07000000029802322
+    },
+    "lot-25-north-east": {
+      "eye": [
+        -35.2824855787278,
+        1.7500000007450578,
+        -38.7175144212722
+      ],
+      "aim": [
+        -41.73,
+        3.12,
+        -32.27
+      ],
+      "f": 64,
+      "support": 0.05000000074505795,
+      "reach": 9.5,
+      "offset": 0,
+      "ground": 0.05000000074505795
+    }
+  },
+  "frames": {
+    "lot-24-north-west": {
+      "desktop": {
+        "beforeSHA256": "e39ea75ba0b597d766796b78c2ed84bb83c682a69c0b50a6245950001f5814b3",
+        "afterSHA256": "5e01493367e2e7487b8e66107c51ba3b4f21cb3c24ca8dd667f86614979e4b9c",
+        "changedRgbPixels": 31885,
+        "exactRgbUnchanged": false,
+        "bounds": [
+          0,
+          0,
+          1056,
+          521
+        ]
+      },
+      "portrait": {
+        "beforeSHA256": "84ddda9f11cc4e1302c2f3ee7113f9b96236330f12272df36ad05467f53cc1b0",
+        "afterSHA256": "00172e65a500e7fedf512a4a2be3e74f85f7375e00870b479c0443692e74b061",
+        "changedRgbPixels": 17235,
+        "exactRgbUnchanged": false,
+        "bounds": [
+          0,
+          0,
+          389,
+          256
+        ]
+      }
+    },
+    "lot-25-north-east": {
+      "desktop": {
+        "beforeSHA256": "cd3c46a9c1a150d3e731ce18170f1564346a4cbb0a3780574b3e33694393c118",
+        "afterSHA256": "efa5415fefaed602b276e09833999ca0ebc3be8d6142cd10f231f585679ea587",
+        "changedRgbPixels": 17985,
+        "exactRgbUnchanged": false,
+        "bounds": [
+          381,
+          49,
+          925,
+          403
+        ]
+      },
+      "portrait": {
+        "beforeSHA256": "069122b5601cd47abff50504a12195d68c40b498a78a088e55bc87427f52acd4",
+        "afterSHA256": "9d66a03914c7d5b9a5c8268b87d430ce4c091209ec6276f861b9dfaef27d473c",
+        "changedRgbPixels": 14032,
+        "exactRgbUnchanged": false,
+        "bounds": [
+          0,
+          50,
+          389,
+          286
+        ]
+      }
+    },
+    "town-park": {
+      "desktop": {
+        "beforeSHA256": "893165df887161a895d2cbdbad041f676f5539bb517e170ba9affb75a4428577",
+        "afterSHA256": "893165df887161a895d2cbdbad041f676f5539bb517e170ba9affb75a4428577",
+        "changedRgbPixels": 0,
+        "exactRgbUnchanged": true,
+        "bounds": null
+      },
+      "portrait": {
+        "beforeSHA256": "7372ab9fbd03f6f3b983587684739df297b1454246a8f4835b1cbbba811df694",
+        "afterSHA256": "7372ab9fbd03f6f3b983587684739df297b1454246a8f4835b1cbbba811df694",
+        "changedRgbPixels": 0,
+        "exactRgbUnchanged": true,
+        "bounds": null
+      }
+    }
+  },
+  "regrades": [
+    {
+      "lot": "W0b-LOT-24",
+      "facet": "north-west",
+      "key": "lot-24-north-west",
+      "before": 4.0,
+      "after": 4.1,
+      "reason": "The new slate eave gives the flat crown a darker, deeper edge. The tight walking camera crops most of the new roof; the exposed stone base and narrow alley still look unfinished."
+    },
+    {
+      "lot": "W0b-LOT-25",
+      "facet": "north-east",
+      "key": "lot-25-north-east",
+      "before": 4.0,
+      "after": 4.3,
+      "reason": "A raised clay hip reads as a roof on both layouts rather than a flat cap. The pale sidewalk strip and repeated ground pattern still make the building feel separate from the street."
+    }
+  ],
+  "coverage": {
+    "total": 426,
+    "belowFive": 234,
+    "ungraded": 192,
+    "cleared": 0
+  }
+}

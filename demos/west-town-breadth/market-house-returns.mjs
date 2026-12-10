@@ -1,3 +1,4 @@
+import {buildMarketRoofHall} from './market-roof-halls.mjs';
 import {buildMarketWeaversCorner} from './market-weavers-corner.mjs';
 import {carveNorthServiceGallery} from './north-service-gallery.mjs';
 import {frameEastWeaversJetty} from './east-weavers-jetty.mjs';
@@ -100,7 +101,7 @@ function keyFace(d,e,side,w,h,t,corner=false){
  const cornerBuild=corner?buildMarketWeaversCorner({d,t,w,side,holes:slots.map(polygon),prism,surf}):null;
  return {...(cornerBuild?{cornerBuild}:{}),closedDeepOpenings:slots.length,cutFoundationBlocks:fitted,centreDoor:wantsDoor};
 }
-export function rebuildMarketHouseReturns({scene,base,lots,floorY,eastGrounding=false,eastWeaversJetty=false,northServiceGallery=false,marketWeaversCorner=false}){
+export function rebuildMarketHouseReturns({scene,base,lots,floorY,eastGrounding=false,eastWeaversJetty=false,northServiceGallery=false,marketWeaversCorner=false,marketRoofHalls=false}){
  const groups=new Map(),root=new T.Group(),result=[],access=[];
  root.name='Market-side pair of repaired house returns';
  base.traverse(o=>{
@@ -133,7 +134,9 @@ export function rebuildMarketHouseReturns({scene,base,lots,floorY,eastGrounding=
     faces.push({side,centreDoor:doors});
    }
   }
-  const tr=new T.Matrix4().makeTranslation(cx,0,cz);roof(d,e,l.h,w,k,tr);
+  const tr=new T.Matrix4().makeTranslation(cx,0,cz);
+  const hall=marketRoofHalls&&e.id===25?buildMarketRoofHall(d,tr,25,w,k,l.h):null;
+  if(!hall)roof(d,e,l.h,w,k,tr);
   if(e.id===23)d.box("oak",w+.36,.135,k+.31,0,l.h-.037,0,C(e.oak),tr);
   const local=new T.Group();local.name=e.form;const batches=d.attach(local),box=new T.Box3().setFromObject(local,true);
   if(box.min.x<l.x0-.021||box.max.x>l.x1+.021||box.min.z<l.z0-.021||box.max.z>l.z1+.021)
@@ -145,7 +148,7 @@ export function rebuildMarketHouseReturns({scene,base,lots,floorY,eastGrounding=
    access.push([x,y,z,side]);
   }
   groups.get(e.id).forEach(o=>{o.visible=false;});root.add(local);
-  result.push({id:e.id,form:e.form,faces,batches,originalMasked:groups.get(e.id).length});
+  result.push({id:e.id,form:e.form,faces,batches,...(hall?{hall}:{}),originalMasked:groups.get(e.id).length});
  }
  scene.add(root);return {result,access,visualOnly:true,colliderChange:false};
 }

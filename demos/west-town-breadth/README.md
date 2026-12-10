@@ -2187,3 +2187,18 @@ With the paired town walk and `civic-lane-loggias` enabled, append `&civic-proje
 ### W265: Main Street east workrooms
 
 Append `&market-east-workrooms&market-corner-review` with market roofs and `market-upper-fronts` enabled. Lots 01 and 02 replace their earlier upper east render walls and clip-on lofts. In their place are a timber bench loft and a stone stockroom with deep, independently shaped reveals. The original shop fronts, signage, lower east walls, northwest corner cut, roofs and walkable layout are retained. Edit `market-east-workrooms.mjs`; run `market-east-workrooms-test.mjs` to verify the new reveals, preserved native faces, and compatibility with the northwest clip. Use `lot-01-south-east` and `corner-lot-02-north-east` for matching desktop and portrait.
+
+### Market roof halls
+
+Add `&market-roof-halls` to the joined town-walk review with
+`&market-house-returns&market-service-elevations&market-coach-interfaces`.
+Lot 24 replaces its stock flat lid and crown trim with a lengthwise slate hall.
+Lot 25 replaces its legacy hip with a cross-axis clay hall and fitted eaves.
+Both roofs have continuous underlay, separate courses and a seated chimney.
+The west arcade, service entrances, house walls, lot boundaries and native
+walkable geometry are unchanged. The optional `&market-roof-review` flag
+pins the two historic survey cameras and checks their native ground support.
+
+Run `node demos/west-town-breadth/market-roof-halls-test.mjs` with the demo
+Three.js dependency installed to check original mesh scope, parcel bounds and
+continuous roof coverage. See `market-roof-halls-proof.json` for captures and scores.
