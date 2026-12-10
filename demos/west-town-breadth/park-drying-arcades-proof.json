@@ -1,0 +1,234 @@
+{
+  "scope": "Added a low clear-span arcade on the Park Drying House south lane and connected the northeast vent corner with fitted stone bearings and a hood. Native ground and collision unchanged.",
+  "nativeAssetSHA256": "a44a46cd472c11b2a37b78fbdeda7a6908b6e754af8f4a458a150fb395c0f2f5",
+  "routeProbeSamples": 1929,
+  "canonicalPortraitMatches": true,
+  "geometryTest": {
+    "roofCoverageRays": 42,
+    "originalDoorClearanceRays": 25,
+    "cornerVentClearanceRays": 16,
+    "originalMeshIdentities": 3025,
+    "groundSupports": 14
+  },
+  "scene": {
+    "south": {
+      "lot": 30,
+      "face": "south",
+      "sheets": 84,
+      "braceSeats": 6,
+      "minimumAddedHeight": 3.24,
+      "reach": 1.23,
+      "supports": [
+        [
+          -111.3,
+          0.012000000104308128,
+          48.230000000000004
+        ],
+        [
+          -111.3,
+          0.012000000104308128,
+          48.440000000000005
+        ],
+        [
+          -110.4,
+          0.012000000104308128,
+          48.230000000000004
+        ],
+        [
+          -110.4,
+          0.012000000104308017,
+          48.440000000000005
+        ],
+        [
+          -108.1,
+          0.012000000104308128,
+          48.230000000000004
+        ],
+        [
+          -108.1,
+          0.012000000104308128,
+          48.440000000000005
+        ],
+        [
+          -106.5,
+          0.012000000104308128,
+          48.230000000000004
+        ],
+        [
+          -106.5,
+          0.012000000104308128,
+          48.440000000000005
+        ],
+        [
+          -104.78,
+          0.012000000104308128,
+          48.230000000000004
+        ],
+        [
+          -104.78,
+          0.012000000104308128,
+          48.440000000000005
+        ],
+        [
+          -102.51,
+          0.012000000104308128,
+          48.230000000000004
+        ],
+        [
+          -102.51,
+          0.012000000104308017,
+          48.440000000000005
+        ],
+        [
+          -101.59,
+          0.012000000104308128,
+          48.230000000000004
+        ],
+        [
+          -101.59,
+          0.012000000104308017,
+          48.440000000000005
+        ]
+      ],
+      "triangles": {
+        "tile": 352,
+        "oak": 544,
+        "iron": 972,
+        "limestone": 72
+      },
+      "nativeCollisionChanged": false
+    },
+    "northEast": {
+      "lot": 30,
+      "face": "north-east",
+      "ledgeBands": 4,
+      "stoneBearingCourses": 5,
+      "coveredRecessKept": true
+    }
+  },
+  "parentArt": "cd24ace07c79aa20f5e97343a82e122dc9fa93be",
+  "cameraSupport": {
+    "park30-south-lane": {
+      "eye": [
+        -98,
+        1.72,
+        48.4
+      ],
+      "aim": [
+        -105.2,
+        2.57,
+        46.44
+      ],
+      "f": 72,
+      "ground": 0.07000000029802322
+    },
+    "lot-30-north-east": {
+      "eye": [
+        -92.2824855787278,
+        1.7700000002980232,
+        29.282485578727798
+      ],
+      "aim": [
+        -98.73,
+        3.12,
+        35.73
+      ],
+      "f": 64,
+      "ground": 0.07000000029802322
+    }
+  },
+  "frames": {
+    "park30-south-lane": {
+      "desktop": {
+        "beforeSHA256": "c0d7285904fd2a61ba84d9e3907f0a4ca1b42f117bc7d77a451ea44a64dcacb3",
+        "afterSHA256": "29c37338506fbc1e8978ac9ab7a530ada1393d89c3841f4d66cef1e5bb7c2c8e",
+        "changedRgbPixels": 34711,
+        "exactRgbUnchanged": false,
+        "bounds": [
+          506,
+          44,
+          706,
+          370
+        ]
+      },
+      "portrait": {
+        "beforeSHA256": "91c0a5c7384ea10032024d684a7e63f844a783b14c6648a50b1ded41b2b5d06d",
+        "afterSHA256": "85367a584efe3bde70af800cc61beb624754a9fc8164c357e1b680719e1fa071",
+        "changedRgbPixels": 36584,
+        "exactRgbUnchanged": false,
+        "bounds": [
+          57,
+          46,
+          263,
+          380
+        ]
+      }
+    },
+    "lot-30-north-east": {
+      "desktop": {
+        "beforeSHA256": "0ffa0b012e80e494dc0b29dfc62f67e7e5afcdc24862b954eb03b5e3a7070993",
+        "afterSHA256": "f2c840516191d906c04e5db89beaf014bd87542ee14e8075e73af9d0f7f992c0",
+        "changedRgbPixels": 13898,
+        "exactRgbUnchanged": false,
+        "bounds": [
+          592,
+          226,
+          743,
+          553
+        ]
+      },
+      "portrait": {
+        "beforeSHA256": "3b7cba58b31499e4fcc976f1af547528c9f0629d7c86b7d8846804bb539a31b8",
+        "afterSHA256": "42820c9691cd11ecf2d92f5b2fe1a2ccf913f0b8e5c2a5bbe848c520094345d4",
+        "changedRgbPixels": 14699,
+        "exactRgbUnchanged": false,
+        "bounds": [
+          146,
+          232,
+          301,
+          568
+        ]
+      }
+    },
+    "town-park": {
+      "desktop": {
+        "beforeSHA256": "893165df887161a895d2cbdbad041f676f5539bb517e170ba9affb75a4428577",
+        "afterSHA256": "893165df887161a895d2cbdbad041f676f5539bb517e170ba9affb75a4428577",
+        "changedRgbPixels": 0,
+        "exactRgbUnchanged": true,
+        "bounds": null
+      },
+      "portrait": {
+        "beforeSHA256": "7372ab9fbd03f6f3b983587684739df297b1454246a8f4835b1cbbba811df694",
+        "afterSHA256": "7372ab9fbd03f6f3b983587684739df297b1454246a8f4835b1cbbba811df694",
+        "changedRgbPixels": 0,
+        "exactRgbUnchanged": true,
+        "bounds": null
+      }
+    }
+  },
+  "regrades": [
+    {
+      "lot": "W0b-LOT-30",
+      "facet": "south",
+      "key": "park30-south-lane",
+      "before": 4.1,
+      "after": 4.5,
+      "reason": "A visible timber underside makes the service lane read as sheltered rather than as two bare walls. The pavement still repeats and the street-level walls look flat."
+    },
+    {
+      "lot": "W0b-LOT-30",
+      "facet": "north-east",
+      "key": "lot-30-north-east",
+      "before": 4.0,
+      "after": 4.3,
+      "reason": "A thick splayed pier now joins the stone base to the small roof and gives the chamfer a bearing. The tall upper facade and tall bay still look like separate elements."
+    }
+  ],
+  "coverage": {
+    "total": 426,
+    "belowFive": 234,
+    "ungraded": 192,
+    "cleared": 0
+  }
+}

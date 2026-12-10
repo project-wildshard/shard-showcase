@@ -1,3 +1,4 @@
+import {buildParkCornerBinder} from './park-drying-arcades.mjs';
 import {buildRearTradeUpper} from './two-trade-rear-walls.mjs';
 import {parkWorkingCanopy} from './park-working-canopies.mjs';
 import {buildParkWorkroomCorner,dyeNorthWestCorner} from './park-workroom-corners.mjs';
@@ -424,7 +425,7 @@ import {dyeWorkhouseWest} from './park-workshop-returns.mjs';
 import {alleyWorkshop} from './south-alley-workbays.mjs';
 import {dyersSide,dyersApron} from './park-dyers-side.mjs';
 
-export function rebuildSouthWard({scene,base,lots,floorY,clothCourt=false,parkLaneHouses=false,twoServiceFaces=false,parkDrying=false,parkSoffit=false,parkCornerAttic=false,clothLoadingBay=false,seatedVatsLoft=false,parkDyersSide=false,loadingSaddles=false,parkNorthWorkrooms=false,parkLaneMassing=false,southAlleyBays=false,parkWorkshopReturns=false,parkWorkroomCorners=false,parkWorkingCanopies=false,twoTradeRearWalls=false}){
+export function rebuildSouthWard({scene,base,lots,floorY,clothCourt=false,parkLaneHouses=false,twoServiceFaces=false,parkDrying=false,parkSoffit=false,parkCornerAttic=false,clothLoadingBay=false,seatedVatsLoft=false,parkDyersSide=false,loadingSaddles=false,parkNorthWorkrooms=false,parkLaneMassing=false,southAlleyBays=false,parkWorkshopReturns=false,parkWorkroomCorners=false,parkWorkingCanopies=false,twoTradeRearWalls=false,parkDryingArcades=false}){
  const residents=new Map(),selected=[];
  base.traverse(o=>{if(!o.isMesh)return;const lot=tag(o,base);if(ids.has(lot)){selected.push(o);residents.set(lot,(residents.get(lot)??0)+1);}});
  if(residents.size!==4)throw Error('Exact original four lots not found');
@@ -495,6 +496,7 @@ export function rebuildSouthWard({scene,base,lots,floorY,clothCourt=false,parkLa
   q.setCornerClip(null);
   if(chamfer)massing.push(q.preserveShading(()=>{},()=>buildMasonryReturn({d:q,l:z,surf,floorY,
    rebuildFace:parkWorkroomCorners?()=>buildParkWorkroomCorner({d:q,l:z,shape:chamfer,surf,floorY,id:30}):undefined})));
+  if(parkDryingArcades&&chamfer)workroomCorners.push(q.preserveShading(()=>{},()=>buildParkCornerBinder({d:q,shape:chamfer})));
   if(dyeCorner)workroomCorners.push(q.preserveShading(()=>{},()=>buildParkWorkroomCorner({d:q,l:z,shape:dyeCorner,surf,floorY,id:28})));
   const T0=new T.Matrix4().makeTranslation(cx,0,cz);
   const chimney=roof(q,{...s,tradeEaveBearing:parkSoffit&&s.id===29},z.h,w,k,T0);

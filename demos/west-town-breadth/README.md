@@ -2241,3 +2241,15 @@ flag `&cloth-court-route-audit` opens two additional public-ground seats.
 Run `node demos/west-town-breadth/cloth-court-ground-join-test.mjs` to verify
 the original geometry references, new ground contact and original door
 clearance. See `cloth-court-ground-join-proof.json` for the views and scores.
+
+### Park Drying House weather arcades
+
+Add `&park-drying-arcades` to the joined town-walk review. The south work
+lane gets a clear-span roof, thick soffit and masonry brace seats without
+adding posts in the lane. The northeast chamfer gets a short hood seated
+on a splayed stone pier and connected lower base. Both keep the original
+doors, vent, circulation and collision.
+
+Run `node demos/west-town-breadth/park-drying-arcades-test.mjs` for roof
+coverage, clearances and original geometry scope. The matched player-height
+views and scores live in `park-drying-arcades-proof.json`.
