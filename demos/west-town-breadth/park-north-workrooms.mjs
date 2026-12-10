@@ -1,8 +1,9 @@
+import {dryingLoftCut,dryingLoftNorth} from './park-workshop-returns.mjs';
 import * as T from 'three';
 const C=x=>new T.Color(x);
 const rect=(x0,y0,x1,y1)=>[[x0,y0],[x1,y0],[x1,y1],[x0,y1]];
 const noise=k=>{const v=Math.sin(k*47.13+.7)*43758.54;return v-Math.floor(v);};
-export function parkNorthWorkroom({d,t,w,h,s,frontWall,prism,surf,shop=null,foundation=null,lowerBay=null}){
+export function parkNorthWorkroom({d,t,w,h,s,frontWall,prism,surf,shop=null,foundation=null,lowerBay=null,dryingLoft=false}){
  const weave=s.id===28;
  if(!weave&&s.id!==30||Math.abs(w-(weave?12.2:14.2))>.001)throw Error('Unsupported Park Lane north elevation');
  const specs=weave?[]:[{x:-.49,b:5.98,a:.74,y:7.00,r:.43},{x:1.78,b:5.98,a:.91,y:7.13,r:.44},{x:4.18,b:5.98,a:.89,y:7.00,r:.43}];
@@ -10,7 +11,15 @@ export function parkNorthWorkroom({d,t,w,h,s,frontWall,prism,surf,shop=null,foun
  const profile=q=>[[q.x-q.a,q.b],[q.x+q.a,q.b],...Array.from({length:25},(_,i)=>edge(q,Math.PI*i/24))];
  const cuts=weave?[rect(-2.36,3.38,2.36,5.11)]:specs.map(profile);
  const sets=s.sets.filter(y=>Math.abs(y-(weave?4.12:6.66))>.01);
- frontWall(d,w,h,t,{...s,sets},{doors:true,back:weave,shop,serviceFace:{cuts:cuts.concat(lowerBay?.cuts??[])},foundation});
+ const openings=cuts.concat(lowerBay?.cuts??[]);
+ if(dryingLoft){
+  const reserveFoundation=foundation?(q,...args)=>foundation(q,...args,false):null;
+  const source={doors:true,back:weave,shop,serviceFace:{cuts:openings},foundation:reserveFoundation};
+  d.preserveShading(q=>frontWall(q,w,h,t,{...s,sets},source),
+   ()=>frontWall(d,w,h,t,{...s,sets:sets.filter(y=>Math.abs(y-9.12)>.01)},
+    {...source,foundation,serviceFace:{cuts:openings.concat([dryingLoftCut])}}));
+ }else frontWall(d,w,h,t,{...s,sets},{doors:true,back:weave,shop,serviceFace:{cuts:openings},foundation});
+ const loft=dryingLoft?d.preserveShading(()=>{},()=>dryingLoftNorth({d,t,prism,surf})):null;
  const stone=C(weave?'#a79b79':'#a69c80'),oak=C(weave?'#524532':'#474a38'),
    shade=C('#292b23'),glass=C(weave?'#667367':'#636c62');
  const p=(m,v,a,b,c,i)=>d.add(m,prism(v,a,b),c,t,.019,i);
@@ -68,5 +77,5 @@ export function parkNorthWorkroom({d,t,w,h,s,frontWall,prism,surf,shop=null,foun
  for(const x of [-1.19,.59,2.97,4.94]){
   p('limestone',[[x-.113,5.38],[x+.113,5.38],[x+.166,5.68],[x-.166,5.68]],-.056,.112,stone,515+x*9);
  }
- return {id:s.id,face:'north',newForm:'three recessed masonry work lights',replacedRow:6.66,sashOpenings:3,shapedArchStones:count,centerDoorKept:true,shopKept:shop??null,originalUpperRowKept:sets,projectionMax:.16,collisionChanged:false};
+ return {id:s.id,face:'north',...(loft?{loft}:{}),newForm:'three recessed masonry work lights',replacedRow:6.66,sashOpenings:3,shapedArchStones:count,centerDoorKept:true,shopKept:shop??null,originalUpperRowKept:dryingLoft?sets.filter(y=>Math.abs(y-9.12)>.01):sets,projectionMax:dryingLoft?.29:.16,collisionChanged:false};
 }

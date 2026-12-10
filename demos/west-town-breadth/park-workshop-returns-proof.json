@@ -1,0 +1,427 @@
+{
+  "scope": "Park Lane Lot 28 dye house west wall and Lot 30 upper drying loft. Original entrances, roof and movement retained. Staged Chromium only.",
+  "nativeAssetSHA256": "a44a46cd472c11b2a37b78fbdeda7a6908b6e754af8f4a458a150fb395c0f2f5",
+  "routeProbeSamples": 1929,
+  "controlPixelTolerance": 110,
+  "canonicalPortraitMatches": [
+    "lot-28-north-west",
+    "lot-30-north-east",
+    "town-civic-east"
+  ],
+  "isolatedGeometry": {
+    "west": {
+      "check": {
+        "lot": 28,
+        "face": "west",
+        "stoneBlocks": 162,
+        "groundVents": [
+          [
+            [
+              -4.68,
+              1.69
+            ],
+            [
+              -2.22,
+              1.69
+            ],
+            [
+              -2.22,
+              3.8200000000000003
+            ],
+            [
+              -2.5398,
+              4.07
+            ],
+            [
+              -4.3602,
+              4.07
+            ],
+            [
+              -4.68,
+              3.8200000000000003
+            ]
+          ],
+          [
+            [
+              -1.3250000000000002,
+              1.73
+            ],
+            [
+              1.565,
+              1.73
+            ],
+            [
+              1.565,
+              4.03
+            ],
+            [
+              1.1893000000000002,
+              4.28
+            ],
+            [
+              -0.9493000000000001,
+              4.28
+            ],
+            [
+              -1.3250000000000002,
+              4.03
+            ]
+          ],
+          [
+            [
+              2.5650000000000004,
+              1.74
+            ],
+            [
+              4.595,
+              1.74
+            ],
+            [
+              4.595,
+              3.7699999999999996
+            ],
+            [
+              4.3311,
+              4.02
+            ],
+            [
+              2.8289,
+              4.02
+            ],
+            [
+              2.5650000000000004,
+              3.7699999999999996
+            ]
+          ]
+        ],
+        "upperVents": [
+          [
+            [
+              -4.11,
+              5.62
+            ],
+            [
+              -2.09,
+              5.62
+            ],
+            [
+              -2.09,
+              6.94
+            ],
+            [
+              -2.3526000000000002,
+              7.19
+            ],
+            [
+              -3.8474,
+              7.19
+            ],
+            [
+              -4.11,
+              6.94
+            ]
+          ],
+          [
+            [
+              -1.1549999999999998,
+              5.62
+            ],
+            [
+              1.415,
+              5.62
+            ],
+            [
+              1.415,
+              7.31
+            ],
+            [
+              1.0809,
+              7.56
+            ],
+            [
+              -0.8209,
+              7.56
+            ],
+            [
+              -1.1549999999999998,
+              7.31
+            ]
+          ],
+          [
+            [
+              2.265,
+              5.62
+            ],
+            [
+              4.195,
+              5.62
+            ],
+            [
+              4.195,
+              6.85
+            ],
+            [
+              3.9440999999999997,
+              7.1
+            ],
+            [
+              2.5159000000000002,
+              7.1
+            ],
+            [
+              2.265,
+              6.85
+            ]
+          ]
+        ],
+        "recess": 0.557,
+        "maxProjection": 0.2,
+        "originalRoofAndGroundUnchanged": true
+      },
+      "westTriangles": {
+        "limestone": 2220,
+        "plaster": 88,
+        "oak": 1548
+      },
+      "renderBounds": [
+        [
+          -6.099999904632568,
+          0,
+          -0.6200000047683716
+        ],
+        [
+          6.099999904632568,
+          9,
+          0.19900000095367432
+        ]
+      ]
+    },
+    "north": {
+      "receipt": {
+        "id": 30,
+        "face": "north",
+        "loft": {
+          "lot": 30,
+          "face": "north",
+          "cut": [
+            [
+              -5.02,
+              8.095
+            ],
+            [
+              0.91,
+              8.095
+            ],
+            [
+              0.91,
+              9.822
+            ],
+            [
+              0.53,
+              10.13
+            ],
+            [
+              -2.68,
+              10.51
+            ],
+            [
+              -4.62,
+              10.21
+            ],
+            [
+              -5.02,
+              9.89
+            ]
+          ],
+          "recess": 0.591,
+          "framedBays": 3,
+          "maxProjection": 0.29,
+          "originalDoorsAndLowerWorkLightsUnchanged": true
+        },
+        "newForm": "three recessed masonry work lights",
+        "replacedRow": 6.66,
+        "sashOpenings": 3,
+        "shapedArchStones": 33,
+        "centerDoorKept": true,
+        "shopKept": null,
+        "originalUpperRowKept": [
+          4.11
+        ],
+        "projectionMax": 0.29,
+        "collisionChanged": false
+      },
+      "triangles": {
+        "plaster": 620,
+        "limestone": 3468,
+        "oak": 1792,
+        "iron": 132,
+        "glass": 360
+      }
+    }
+  },
+  "cameraSupport": {
+    "town-civic-east": {
+      "name": "town-civic-east",
+      "eye": [
+        -57.5,
+        1.7560000017285347,
+        -0.1
+      ],
+      "target": [
+        -31,
+        2.47,
+        0.1
+      ],
+      "ground": 0.0560000017285347,
+      "stage": "staged; original floor support"
+    },
+    "lot-28-north-west": {
+      "name": "lot-28-north-west",
+      "eye": [
+        -115.5638181771802,
+        1.712000000104308,
+        18.745441558772843
+      ],
+      "target": [
+        -112.27,
+        3.12,
+        18.73
+      ],
+      "ground": 0.012000000104308128
+    },
+    "lot-30-north-east": {
+      "name": "lot-30-north-east",
+      "eye": [
+        -92.2824855787278,
+        1.7700000002980232,
+        29.282485578727798
+      ],
+      "target": [
+        -98.73,
+        3.12,
+        35.73
+      ],
+      "ground": 0.07000000029802322
+    },
+    "park-28-west-service-sightline": {
+      "name": "park-28-west-service-sightline",
+      "eye": [
+        -112.03,
+        1.712000000104308,
+        19.35
+      ],
+      "target": [
+        -111.59,
+        2.94,
+        24.9
+      ],
+      "ground": 0.012000000104308128,
+      "stage": "outer sightline; upper partial only",
+      "requestedLot": 28,
+      "visibleLot": 28,
+      "hit": "LOT_28_house",
+      "hitHeight": 2.9120951676825997
+    },
+    "park-30-drying-loft-sightline": {
+      "name": "park-30-drying-loft-sightline",
+      "eye": [
+        -104.54,
+        1.7719999969005584,
+        32.5
+      ],
+      "target": [
+        -104.54,
+        5.54,
+        36.39
+      ],
+      "ground": 0.07199999690055847,
+      "stage": "outer sightline; upper partial only",
+      "requestedLot": 30,
+      "visibleLot": 30,
+      "hit": "LOT_30_house",
+      "hitHeight": 5.549687853352883
+    }
+  },
+  "frames": {
+    "lot-28-north-west": {
+      "desktop": {
+        "beforeSHA256": "69d26bb1fd19bcf8f79634d8accc907da6b9833f30b31a0ca5f753b153cf5e92",
+        "afterSHA256": "f3ad8cf01ee0a2db1fb2919a85b97b35ac481c5e53f9c455f3f6cced0d75b9b4",
+        "changedRgbPixels": 138439
+      },
+      "portrait": {
+        "beforeSHA256": "e11b0230135087c075c23969cf26891bd4ca4efd1ec98df75f9d764325c12e66",
+        "afterSHA256": "1d6c2a16c9ef22b5e43ccb3c340e1c350e7d1b255eb2e8449a7697dca3f2fbc8",
+        "changedRgbPixels": 74214
+      }
+    },
+    "lot-30-north-east": {
+      "desktop": {
+        "beforeSHA256": "5fe7bbd0c6d2ebd7af6e74be3a3bcc57e14e93accdba2e112a7cd416eecfcf14",
+        "afterSHA256": "293f834b8d0da372c893444019226dab2c7b8413dc3e99402da4e6a0686726c5",
+        "changedRgbPixels": 5540
+      },
+      "portrait": {
+        "beforeSHA256": "67dcfaf9e11a4fdab619fa1d5aa8c1f1f71616fa2a552462a4a13dacd9b9987c",
+        "afterSHA256": "6d47d25bf3c859f23819220ab3d32a3cd677c38aa2959adda38f0deb80d31560",
+        "changedRgbPixels": 2678
+      }
+    },
+    "park-28-west-service-sightline": {
+      "desktop": {
+        "beforeSHA256": "e752bebccfa9f74ff56bd3f54c060332ef5d13e1b2f5f8c8af686f3cd9ef69af",
+        "afterSHA256": "42f415a0826c7e668c1b16bf6d5b578f5d0b1df9bf2600af58e00914195bd49c",
+        "changedRgbPixels": 492519
+      },
+      "portrait": {
+        "beforeSHA256": "9ea2e96d5f15cd2b9ea90af8564dc711b5edb13df4fe030f7f7c5c5e679edd57",
+        "afterSHA256": "366404fd7b7abc8b4ecd7551900a0749442f07bb58ea16512fc08df6f5be40e4",
+        "changedRgbPixels": 173033
+      }
+    },
+    "park-30-drying-loft-sightline": {
+      "desktop": {
+        "beforeSHA256": "3f608d833c71d72ff23364a1ceef3b067b8fdf62569a2e72cd9a6bccf1ef0a5b",
+        "afterSHA256": "23d24aed8b27673794360585e5e10d64b67ee3ab27197773e65e2f121ed7c97e",
+        "changedRgbPixels": 18248
+      },
+      "portrait": {
+        "beforeSHA256": "61af3d2864f9ff729af328a8da137bd2b1d8def14b37b34f2e948d1a4d6c058b",
+        "afterSHA256": "9ef978af08cd3789146396eb57556d57ab50e6a08addc62e5fde4bc2b39e10e3",
+        "changedRgbPixels": 12570
+      }
+    },
+    "town-civic-east": {
+      "desktop": {
+        "beforeSHA256": "f967cc4579284916b88e123b6001cb9a1ae791085043ae85ea305818cd39393a",
+        "afterSHA256": "f967cc4579284916b88e123b6001cb9a1ae791085043ae85ea305818cd39393a",
+        "changedRgbPixels": 0
+      },
+      "portrait": {
+        "beforeSHA256": "a40591506f13289a04a8487f8b71f1538099923e95b07d523b257cce66ff7e36",
+        "afterSHA256": "a40591506f13289a04a8487f8b71f1538099923e95b07d523b257cce66ff7e36",
+        "changedRgbPixels": 0
+      }
+    }
+  },
+  "regrades": [
+    {
+      "key": "lot-28-north-west",
+      "before": 3.8,
+      "after": 3.8,
+      "reason": "New bedded masonry is visible at the edge, but the opposing wall and tight crop still prevent a coherent view of the west workface."
+    },
+    {
+      "key": "lot-30-north-east",
+      "before": 3.8,
+      "after": 3.8,
+      "reason": "The drying loft is around the corner, so this broad route view is effectively unchanged."
+    }
+  ],
+  "coverage": {
+    "total": 426,
+    "belowFive": 234,
+    "ungraded": 192,
+    "cleared": 0
+  }
+}

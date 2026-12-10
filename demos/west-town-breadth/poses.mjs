@@ -1,4 +1,8 @@
 export const poses={
+ 'lot-28-north-west':{eye:[-115.5638181771802,1.712000000104308,18.745441558772843],aim:[-112.27,3.12,18.73],f:64},
+ 'lot-30-north-east':{eye:[-92.2824855787278,1.7700000002980232,29.282485578727798],aim:[-98.73,3.12,35.73],f:64},
+ 'park-28-west-service-sightline':{eye:[-112.03,1.712,19.35],aim:[-111.59,2.94,24.90],f:64,targetLot:28},
+ 'park-30-drying-loft-sightline':{eye:[-104.54,1.712,32.50],aim:[-104.54,5.54,36.39],f:85,targetLot:30},
  "park-orchard-terraces":{eye:[-98.1,1.73,78.83],aim:[-104.55,1.95,84.02],f:66},
  "range-second-scrub-bank":{eye:[-31.0,1.75,83.20],aim:[-26.40,1.95,86.40],f:68},
  "range-reservoir-gallery":{eye:[-38.12,1.77,36.4],aim:[-29.60,4.65,41.9],f:69},

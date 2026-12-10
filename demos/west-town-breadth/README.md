@@ -1877,3 +1877,7 @@ check projected relief, source geometry and supported side paving.
 ### Stable west ventilation (W232)
 
 Add `&stable-west-ventilation` to the current joined town-walk flags. This replaces both west upper wall panels with stone bases and recessed, louvered stalls beneath a continuous timber plate. The original passage between panels, north arcade, south wall, footings, native roof, and movement are not edited. Editable Three.js is in `stable-west-ventilation.mjs`; run `node demos/west-town-breadth/stable-west-ventilation-test.mjs` with the demo dependencies installed for cut, projection and footprint checks against the original GLB.
+
+### Park workshop returns (W233)
+
+Add `&park-workshop-returns` to the joined town-walk flags with `&park-north-workrooms`. Lot 28's former standard west elevation is replaced by a stone workfloor with inset drying vents; Lot 30's north upper shop windows are replaced by a closed, recessed cloth drying loft. Their existing roof and ground, door locations, and the Park Lane chamfer stay in place. Editable geometry is defined in `park-workshop-returns.mjs`. Run `node demos/west-town-breadth/park-workshop-returns-test.mjs` to verify its cutouts, original lower door and window ray hits, and clearance at the chamfer.
