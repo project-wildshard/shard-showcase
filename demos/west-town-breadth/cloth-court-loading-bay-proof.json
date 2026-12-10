@@ -1,0 +1,85 @@
+{
+  "scope": "Cut a shallow service bay beside the original cloth shop and door; fit shutters, supported stone landing and a continuous foundation. Keep the existing cloth shop, door, upper windows, route and collision.",
+  "unchangedTownFloorSamples": 1929,
+  "evidence": "matched player-height Chromium and independently repeated original portrait renderer; staged review only",
+  "captures": {
+    "desktop": {
+      "measurements": {
+        "lot": 27,
+        "face": "south",
+        "doorKept": true,
+        "shopKept": true,
+        "upperCutsKept": true,
+        "groundApertures": 1,
+        "shutters": 2,
+        "originalGroundChanged": false,
+        "nativeCollisionChanged": false,
+        "foundationPieces": 67,
+        "landingPieces": 15,
+        "supportedCorners": 60,
+        "maxLift": 0.04270018125449133,
+        "maxWallProjection": 0.264
+      },
+      "views": [
+        {
+          "view": "weak-lanes-27-south",
+          "seat": {
+            "name": "weak-lanes-27-south",
+            "eye": [
+              -108.7,
+              1.7719999969005584,
+              35.7
+            ],
+            "target": [
+              -119.5,
+              3.15,
+              31.6
+            ],
+            "ground": 0.07199999690055847
+          },
+          "beforeSha256": "a7b7deb9a37d1b5db487a7e169671d56036013e543336d2fd2c7dff26ae34662",
+          "afterSha256": "588a92227f397b549fdaaaa1ebcdee8a56ab6a1cc4d4064de7c6503bb22f0e59"
+        }
+      ]
+    },
+    "portrait": {
+      "measurements": {
+        "lot": 27,
+        "face": "south",
+        "doorKept": true,
+        "shopKept": true,
+        "upperCutsKept": true,
+        "groundApertures": 1,
+        "shutters": 2,
+        "originalGroundChanged": false,
+        "nativeCollisionChanged": false,
+        "foundationPieces": 67,
+        "landingPieces": 15,
+        "supportedCorners": 60,
+        "maxLift": 0.04270018125449133,
+        "maxWallProjection": 0.264
+      },
+      "views": [
+        {
+          "view": "weak-lanes-27-south",
+          "seat": {
+            "name": "weak-lanes-27-south",
+            "eye": [
+              -108.7,
+              1.7719999969005584,
+              35.7
+            ],
+            "target": [
+              -119.5,
+              3.15,
+              31.6
+            ],
+            "ground": 0.07199999690055847
+          },
+          "beforeSha256": "da878e306e6af05d0446a9d539f48b3840354a20bd7786cd8ad8eae291c3c3db",
+          "afterSha256": "fc9811ee2a1591cd0630fc4486b5603a3b06ed2b999c7f097c5e96f5bfd22eb5"
+        }
+      ]
+    }
+  }
+}

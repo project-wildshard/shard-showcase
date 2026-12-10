@@ -1,3 +1,4 @@
+import {seatClothLoadingBay} from './cloth-court-loading-bay.mjs';
 import {buildDyeCourtStair} from './dye-court-stair.mjs';
 import {parkDryingOriel} from './park-drying-oriel.mjs';
 import {warpDyeHouse} from './south-court-trade-faces.mjs';
@@ -354,11 +355,11 @@ function fittingGround(d,floorY,clothCourt){
  return {bounds:[from,to,31.67,36.33],stones,gradeSamples:proof,authoredMaxRaise:.048,sourceBedGrid:[n,m]};
 }
 
-export function rebuildSouthWard({scene,base,lots,floorY,clothCourt=false,parkLaneHouses=false,twoServiceFaces=false,parkDrying=false,parkSoffit=false,parkCornerAttic=false}){
+export function rebuildSouthWard({scene,base,lots,floorY,clothCourt=false,parkLaneHouses=false,twoServiceFaces=false,parkDrying=false,parkSoffit=false,parkCornerAttic=false,clothLoadingBay=false}){
  const residents=new Map(),selected=[];
  base.traverse(o=>{if(!o.isMesh)return;const lot=tag(o,base);if(ids.has(lot)){selected.push(o);residents.set(lot,(residents.get(lot)??0)+1);}});
  if(residents.size!==4)throw Error('Exact original four lots not found');
- const q=drafter(),receipts=[],parkLaneWalls=[],parkServiceFaces=[],parkDryingFaces=[];
+ const q=drafter(),receipts=[],parkLaneWalls=[],parkServiceFaces=[],parkDryingFaces=[],clothLoading=[];
  for(const s of block){
   const z=lots[s.id-1],w=z.x1-z.x0-.80,k=z.z1-z.z0-.80,cx=(z.x0+z.x1)/2,cz=(z.z0+z.z1)/2;
   for(const [side,yaw,x0,z0,width] of [
@@ -372,6 +373,7 @@ export function rebuildSouthWard({scene,base,lots,floorY,clothCourt=false,parkLa
      frontWall(q,width,works?3.49:z.h,T0,works?{...s,sets:[]}:s,{doors:true,back:true,serviceFace,foundation:()=>parkServiceFaces.push({side,...serviceFace.fit()})});
      if(works)parkDryingFaces.push(parkDryingOriel({d:q,t:T0,w:width,h:z.h,prism,surf,cornerAttic:parkCornerAttic}));
    }
+   else if(clothLoadingBay&&clothCourt&&s.id===27&&side==='south')clothLoading.push(seatClothLoadingBay({d:q,t:T0,w:width,h:z.h,s,shop:shopOpening(s.id),frontWall,prism,surf,floorY}));
    else frontWall(q,width,z.h,T0,s,{doors:side==='north'||side==='south',back:(s.front===1?side==='north':side==='south'),short:side==='east'||side==='west',shop:clothCourt&&side===(s.front===1?'south':'north')?shopOpening(s.id):null});
   }
   const T0=new T.Matrix4().makeTranslation(cx,0,cz);
@@ -402,7 +404,7 @@ export function rebuildSouthWard({scene,base,lots,floorY,clothCourt=false,parkLa
  const group=new T.Group();group.name='Four re-authored houses and fitted street floor';const built=q.attach(group);
  for(const o of selected)o.visible=false;
  scene.add(group);
- return {...(parkDryingFaces.length?{parkDryingFaces}:{}),...(parkServiceFaces.length?{parkServiceFaces}:{}),...(parkLaneWalls.length?{parkLaneWalls}:{}),lots:receipts,street:walk,triangleCounts:built,newDraws:Object.keys(built).length,originalMeshesHidden:selected.map(o=>o.name),nativeGeometryChanged:false,collidersChanged:false};
+ return {...(clothLoading.length?{clothLoading}:{}),...(parkDryingFaces.length?{parkDryingFaces}:{}),...(parkServiceFaces.length?{parkServiceFaces}:{}),...(parkLaneWalls.length?{parkLaneWalls}:{}),lots:receipts,street:walk,triangleCounts:built,newDraws:Object.keys(built).length,originalMeshesHidden:selected.map(o=>o.name),nativeGeometryChanged:false,collidersChanged:false};
 }
 
 // Park Gate is a different architectural block: civic stone and deep loggias

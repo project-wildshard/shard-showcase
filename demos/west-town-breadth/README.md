@@ -1391,3 +1391,9 @@ Refresh the supported street angles for Houses 11 and 27 south and the Range Lof
 Add &range-garden-loft to the preceding joined review checkpoints. Replace nine stock windows with a two-storey conservatory aperture, stepped stone wings, high arched vents, and an ashlar base. Preserve the two original loading door rectangles, old roof, source grade and collision.
 
 Matched evidence and geometry/material audit: range-garden-loft-proof.json.
+
+### W170 Carve an eye-height Cloth Court loading bay and seat its lane edge
+
+Add &cloth-court-loading-bay to the preceding joined review checkpoints. Cut a shallow service bay beside the original cloth shop and door; fit shutters, supported stone landing and a continuous foundation. Keep the existing cloth shop, door, upper windows, route and collision.
+
+Matched evidence and geometry/material audit: cloth-court-loading-bay-proof.json.
