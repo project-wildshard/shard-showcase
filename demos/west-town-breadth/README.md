@@ -1281,3 +1281,9 @@ Matched evidence and geometry/material audit: west-quarry-regrowth-proof.json.
 Add &stable-corner-saddles to the preceding joined review checkpoints. Join the two pale strips that turn the Stable weighing-house corner with fitted flags and a flush channel on the measured ground. Seat the short Park court eave as part of the other streetscape. Original doors, playable grade, ridge and collision stay unchanged.
 
 Matched evidence and geometry/material audit: stable-corner-saddles-proof.json.
+
+### W151 Replace the stamped Range Gate carriage strip
+
+Add &range-cart-saddle to the preceding joined review checkpoints. Join court to meadow with 433 worn hand-shaped setts across the original Range Gate carriageway. Fade the new stone into the existing path and retain the original 12 m gate mouth, floor, signs, roof and collision.
+
+Matched evidence and geometry/material audit: range-cart-saddle-proof.json.
