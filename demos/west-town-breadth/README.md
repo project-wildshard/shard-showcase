@@ -1065,3 +1065,9 @@ Matched browser evidence: service-sills-proof.json.
 ### W114 Breadth audit
 
 3 previously ungraded, plainly visible supported street faces recorded. See west-town-six-view-audit-proof.json. No change to scenery.
+
+### W115 Two East and South Ward street contacts
+
+Add &inner-fronts after the preceding joined review checkpoints. Rebuild the blank lower East Ward house return with recessed closed shutters and a masonry base, and join it and the South Ward arcade to their surrounding streets with ground-fitted flags.
+
+Matched browser evidence: inner-fronts-proof.json.

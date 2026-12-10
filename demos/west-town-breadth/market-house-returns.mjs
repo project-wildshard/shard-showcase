@@ -28,6 +28,7 @@ function keyFace(d,e,side,w,h,t){
   [{x:0,y:.072,w:1.66,h:2.08,door:wantsDoor},...[-.265,.265].map((u,i)=>({x:u*w,y:1.18+i*.102,w:1.94,h:1.53,closed:true})),
    ...[-.273,0,.274].map((u,i)=>({x:u*w,y:4.43+(i%2)*.11,w:1.50,h:1.41})),
    ...[-.284,-.015,.279].map((u,i)=>({x:u*w,y:7.07+i*.035,w:1.27,h:1.12}))];
+ if(e.id===25&&!main)slots.splice(0,1);
  const shape=new T.Shape(rect(0,w,0,h).map(([x,y])=>V(x,y)));
  const polygon=q=>wood?rect(q.x,q.w,q.y,q.h):O(q.x,q.w,q.y,q.y+q.h,.34);
  for(const q of slots)shape.holes.push(new T.Path(polygon(q).map(([x,y])=>V(x,y))));
@@ -95,7 +96,7 @@ function keyFace(d,e,side,w,h,t){
  }
  return {closedDeepOpenings:slots.length,cutFoundationBlocks:fitted,centreDoor:wantsDoor};
 }
-export function rebuildMarketHouseReturns({scene,base,lots,floorY}){
+export function rebuildMarketHouseReturns({scene,base,lots,floorY,eastGrounding=false}){
  const groups=new Map(),root=new T.Group(),result=[],access=[];
  root.name='Market-side pair of repaired house returns';
  base.traverse(o=>{
@@ -112,7 +113,7 @@ export function rebuildMarketHouseReturns({scene,base,lots,floorY}){
    ['east',Math.PI/2,l.x1-.44,cz,k],['west',-Math.PI/2,l.x0+.44,cz,k]]){
    const t=new T.Matrix4().makeRotationY(y).setPosition(x,0,z);
    const doors=side==='south'||side==='north';
-   if(side===e.focus)faces.push({side,...keyFace(d,e,side,width,l.h,t)});
+   if(side===e.focus||(eastGrounding&&e.id===25&&side==='east'))faces.push({side,...keyFace(d,e,side,width,l.h,t)});
    else{
     frontWall(d,width,l.h,t,e,{doors,back:side==='north',short:!doors});
     faces.push({side,centreDoor:doors});
