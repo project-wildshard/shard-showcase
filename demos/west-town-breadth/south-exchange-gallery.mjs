@@ -4,7 +4,7 @@ const c=x=>new T.Color(x);
 const vec=([x,y])=>new T.Vector2(x,y);
 const rnd=n=>{const a=Math.sin(n*27.715+7.1)*43385.47;return a-Math.floor(a);};
 
-export function southExchangeGallery({d,t,s,w,h,prism,arc,surround,frontWall}){
+export function southExchangeGallery({d,t,s,w,h,prism,arc,surround,frontWall,shadedInterior=false}){
  const split=3.44,plaster=c('#a9a594'),limestone=c('#a09a83'),timber=c('#514e3c'),metal=c('#5c6054');
  frontWall(d,w,split,t,{...s,sets:[]},{doors:true,back:true});
  // Triple vaulted side gallery: a recessed function between the tall
@@ -15,9 +15,18 @@ export function southExchangeGallery({d,t,s,w,h,prism,arc,surround,frontWall}){
  for(const {u,r} of cells)outline.holes.push(new T.Path(arc(u,sill,head,r).map(vec)));
  d.add('plaster',new T.ExtrudeGeometry(outline,{depth:.37,bevelEnabled:false}).translate(0,0,-.39),plaster,t,.016);
  const box=(m,x,y,z,a,b,q,j)=>d.box(m,a,b,q,x,y,z,j,t);
+ const wallTone=i=>plaster.clone().lerp(timber,.39+i*.035);
  for(const [i,{u,r}] of cells.entries()){
   surround(d,u,sill,head,r,t,limestone.clone().lerp(plaster,.37),i*123+33);
   d.add('oak',prism(arc(u,sill,head,r),-.98,-.95),timber.clone().multiplyScalar(.67+i*.03),t,.022);
+  if(shadedInterior){
+   // A blind gallery is a finished volume. The old arched back alone
+   // let bright sky appear between the lateral return and impost blocks.
+   const cap=head+r+.18, shade=wallTone(i);
+   box('plaster',u,(sill+cap)/2,-1.028,2*r+.37,cap-sill+.26,.103,shade);
+   for(const sign of [-1,1])box('plaster',u+sign*(r+.064),(sill+cap)/2,-.703,.14,cap-sill+.19,.68,shade);
+   box('plaster',u,cap,-.704,2*r+.27,.13,.695,shade);
+  }
   for(const a of [-1,1])box('limestone',u+a*(r+.042),(sill+head)/2,-.639,.143,head-sill,.565,limestone);
   // Rounded vault around the recess, each stone spans front to back.
   for(let j=0;j<12;j++){
@@ -45,5 +54,5 @@ export function southExchangeGallery({d,t,s,w,h,prism,arc,surround,frontWall}){
  // frontage projection and no annex, floor, collision or path changes.
  for(const [y,w0] of [[3.49,.241],[6.83,.196],[7.33,.226]])
   box('limestone',0,y,.057,w-.014,.104,w0,limestone.clone().lerp(plaster,.33));
- return {lot:33,face:'north',vaultedBays:3,doorKept:true,doorAxis:[0,0],maxProjection:.17,roadUnchanged:true};
+ return {lot:33,face:'north',vaultedBays:3,doorKept:true,doorAxis:[0,0],maxProjection:.17,roadUnchanged:true,...(shadedInterior?{blindRecessEndCaps:3}:{})};
 }

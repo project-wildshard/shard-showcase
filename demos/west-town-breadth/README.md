@@ -1215,3 +1215,9 @@ Matched browser evidence: south-exchange-gallery-proof.json.
 Add &north-lane-corner after the preceding joined review checkpoints. Replace the visually blank north end of lot 20 west with two carved inset openings and stonework. Keep the original west windows farther down the lane, roof, every other wall and the source collision mesh.
 
 Matched browser evidence: north-lane-corner-proof.json.
+
+### W140 South exchange lane and two road mouths
+
+Add &south-exchange-footways after the preceding joined review checkpoints. Fit irregular warm limestone flags and two shallow runoff courses to the original South Ward cross lane and eastern mouth. Close the visible gaps in the blind gallery backs. Preserve the grades, doorways, roofs, and original collision.
+
+Matched browser evidence: south-exchange-footways-proof.json.
