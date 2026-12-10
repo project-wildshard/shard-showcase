@@ -1341,3 +1341,9 @@ Matched evidence and geometry/material audit: dye-court-stair-proof.json.
 Add &park-corner-attic to the preceding joined review checkpoints. Rebuild the Park south and east attic zones above the original oriels. Fitted stone reveals and joined lead shoulders replace stock upper windows while keeping source roof profile, walls below, original lane and collision.
 
 Matched evidence and geometry/material audit: park-corner-attic-proof.json.
+
+### W161 Sculpt the West scramble ledges as stratified stone
+
+Add &west-scramble-strata to the preceding joined review checkpoints. Replace only the five scramble ledges’ opaque vertical render faces with profiled rock strata. Keep all original horizontal faces and painted top markers; native footholds and collision data remain unchanged.
+
+Matched evidence and geometry/material audit: west-scramble-strata-proof.json.

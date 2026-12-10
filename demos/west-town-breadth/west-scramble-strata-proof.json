@@ -1,0 +1,666 @@
+{
+  "scope": "Replace only the five scramble ledges\u2019 opaque vertical render faces with profiled rock strata. Keep all original horizontal faces and painted top markers; native footholds and collision data remain unchanged.",
+  "unchangedTownFloorSamples": 1929,
+  "evidence": "matched player-height Chromium and independently repeated original portrait renderer; staged review only",
+  "captures": {
+    "desktop": {
+      "measurements": {
+        "summary": [
+          {
+            "name": "scramble_wall_inferred_surface",
+            "retainedSourceCapTriangles": 12,
+            "removedSourceSideTriangles": 24,
+            "parts": [
+              {
+                "bounds": [
+                  [
+                    -173.98500061035156,
+                    0,
+                    16.020000457763672
+                  ],
+                  [
+                    -171.2150115966797,
+                    1.2999999523162842,
+                    21.979999542236328
+                  ]
+                ],
+                "surface": [
+                  {
+                    "normal": [
+                      0,
+                      -1
+                    ],
+                    "rows": 5,
+                    "columns": 9,
+                    "triangles": 90
+                  },
+                  {
+                    "normal": [
+                      1,
+                      0
+                    ],
+                    "rows": 5,
+                    "columns": 19,
+                    "triangles": 190
+                  },
+                  {
+                    "normal": [
+                      0,
+                      1
+                    ],
+                    "rows": 5,
+                    "columns": 9,
+                    "triangles": 90
+                  },
+                  {
+                    "normal": [
+                      -1,
+                      0
+                    ],
+                    "rows": 5,
+                    "columns": 19,
+                    "triangles": 190
+                  }
+                ]
+              },
+              {
+                "bounds": [
+                  [
+                    -168.38499450683594,
+                    0,
+                    16.020000457763672
+                  ],
+                  [
+                    -165.61500549316406,
+                    3.9000000953674316,
+                    21.979999542236328
+                  ]
+                ],
+                "surface": [
+                  {
+                    "normal": [
+                      0,
+                      -1
+                    ],
+                    "rows": 15,
+                    "columns": 9,
+                    "triangles": 270
+                  },
+                  {
+                    "normal": [
+                      1,
+                      0
+                    ],
+                    "rows": 15,
+                    "columns": 19,
+                    "triangles": 570
+                  },
+                  {
+                    "normal": [
+                      0,
+                      1
+                    ],
+                    "rows": 15,
+                    "columns": 9,
+                    "triangles": 270
+                  },
+                  {
+                    "normal": [
+                      -1,
+                      0
+                    ],
+                    "rows": 15,
+                    "columns": 19,
+                    "triangles": 570
+                  }
+                ]
+              },
+              {
+                "bounds": [
+                  [
+                    -162.7849884033203,
+                    0,
+                    16.020000457763672
+                  ],
+                  [
+                    -160.01499938964844,
+                    6.5,
+                    21.979999542236328
+                  ]
+                ],
+                "surface": [
+                  {
+                    "normal": [
+                      0,
+                      -1
+                    ],
+                    "rows": 24,
+                    "columns": 9,
+                    "triangles": 432
+                  },
+                  {
+                    "normal": [
+                      1,
+                      0
+                    ],
+                    "rows": 24,
+                    "columns": 19,
+                    "triangles": 912
+                  },
+                  {
+                    "normal": [
+                      0,
+                      1
+                    ],
+                    "rows": 24,
+                    "columns": 9,
+                    "triangles": 432
+                  },
+                  {
+                    "normal": [
+                      -1,
+                      0
+                    ],
+                    "rows": 24,
+                    "columns": 19,
+                    "triangles": 912
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "name": "scramble_wall_inferred_surface_2",
+            "retainedSourceCapTriangles": 8,
+            "removedSourceSideTriangles": 16,
+            "parts": [
+              {
+                "bounds": [
+                  [
+                    -171.18499755859375,
+                    0,
+                    16.64000129699707
+                  ],
+                  [
+                    -168.41500854492188,
+                    2.5999999046325684,
+                    22.600000381469727
+                  ]
+                ],
+                "surface": [
+                  {
+                    "normal": [
+                      0,
+                      -1
+                    ],
+                    "rows": 10,
+                    "columns": 9,
+                    "triangles": 180
+                  },
+                  {
+                    "normal": [
+                      1,
+                      0
+                    ],
+                    "rows": 10,
+                    "columns": 19,
+                    "triangles": 380
+                  },
+                  {
+                    "normal": [
+                      0,
+                      1
+                    ],
+                    "rows": 10,
+                    "columns": 9,
+                    "triangles": 180
+                  },
+                  {
+                    "normal": [
+                      -1,
+                      0
+                    ],
+                    "rows": 10,
+                    "columns": 19,
+                    "triangles": 380
+                  }
+                ]
+              },
+              {
+                "bounds": [
+                  [
+                    -165.58499145507812,
+                    0,
+                    16.64000129699707
+                  ],
+                  [
+                    -162.81500244140625,
+                    5.199999809265137,
+                    22.600000381469727
+                  ]
+                ],
+                "surface": [
+                  {
+                    "normal": [
+                      0,
+                      -1
+                    ],
+                    "rows": 20,
+                    "columns": 9,
+                    "triangles": 360
+                  },
+                  {
+                    "normal": [
+                      1,
+                      0
+                    ],
+                    "rows": 20,
+                    "columns": 19,
+                    "triangles": 760
+                  },
+                  {
+                    "normal": [
+                      0,
+                      1
+                    ],
+                    "rows": 20,
+                    "columns": 9,
+                    "triangles": 360
+                  },
+                  {
+                    "normal": [
+                      -1,
+                      0
+                    ],
+                    "rows": 20,
+                    "columns": 19,
+                    "triangles": 760
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "maxRelief": 0.119,
+        "retainedMarker": "scramble_wall_inferred_surface_1",
+        "markerGeometryUnchanged": true,
+        "topAndBottomUnchanged": true,
+        "continuousSideNormals": true,
+        "collisionChanged": false,
+        "batches": {
+          "limestone": 8288
+        }
+      },
+      "views": [
+        {
+          "view": "west-out",
+          "seat": {
+            "name": "west-out",
+            "eye": [
+              -120,
+              1.7,
+              0
+            ],
+            "target": [
+              -138,
+              2.5,
+              0
+            ],
+            "ground": 0.0560000017285347
+          },
+          "beforeSha256": "86dcdf9b5c72ee09f99d8b2040fe9af358cbc2ddc60a2038822aa5bbda88cbef",
+          "afterSha256": "04850af1d61abf12ce4cd480c250a6a563994b0fc1259b4afd91063725822f13"
+        },
+        {
+          "view": "west-crag-crossing",
+          "seat": {
+            "name": "west-crag-crossing",
+            "eye": [
+              -159.15,
+              1.73,
+              5.6
+            ],
+            "target": [
+              -198,
+              5.65,
+              21
+            ],
+            "ground": 0
+          },
+          "beforeSha256": "afd77e2ed6b2fec43d2fb1e68ad73b01019432734a167da46da7554645a850d2",
+          "afterSha256": "fc53728ddd333b7d71aa8ccd6c32fc34de197f93d3e49c8c23e14317686253dd"
+        }
+      ]
+    },
+    "portrait": {
+      "measurements": {
+        "summary": [
+          {
+            "name": "scramble_wall_inferred_surface",
+            "retainedSourceCapTriangles": 12,
+            "removedSourceSideTriangles": 24,
+            "parts": [
+              {
+                "bounds": [
+                  [
+                    -173.98500061035156,
+                    0,
+                    16.020000457763672
+                  ],
+                  [
+                    -171.2150115966797,
+                    1.2999999523162842,
+                    21.979999542236328
+                  ]
+                ],
+                "surface": [
+                  {
+                    "normal": [
+                      0,
+                      -1
+                    ],
+                    "rows": 5,
+                    "columns": 9,
+                    "triangles": 90
+                  },
+                  {
+                    "normal": [
+                      1,
+                      0
+                    ],
+                    "rows": 5,
+                    "columns": 19,
+                    "triangles": 190
+                  },
+                  {
+                    "normal": [
+                      0,
+                      1
+                    ],
+                    "rows": 5,
+                    "columns": 9,
+                    "triangles": 90
+                  },
+                  {
+                    "normal": [
+                      -1,
+                      0
+                    ],
+                    "rows": 5,
+                    "columns": 19,
+                    "triangles": 190
+                  }
+                ]
+              },
+              {
+                "bounds": [
+                  [
+                    -168.38499450683594,
+                    0,
+                    16.020000457763672
+                  ],
+                  [
+                    -165.61500549316406,
+                    3.9000000953674316,
+                    21.979999542236328
+                  ]
+                ],
+                "surface": [
+                  {
+                    "normal": [
+                      0,
+                      -1
+                    ],
+                    "rows": 15,
+                    "columns": 9,
+                    "triangles": 270
+                  },
+                  {
+                    "normal": [
+                      1,
+                      0
+                    ],
+                    "rows": 15,
+                    "columns": 19,
+                    "triangles": 570
+                  },
+                  {
+                    "normal": [
+                      0,
+                      1
+                    ],
+                    "rows": 15,
+                    "columns": 9,
+                    "triangles": 270
+                  },
+                  {
+                    "normal": [
+                      -1,
+                      0
+                    ],
+                    "rows": 15,
+                    "columns": 19,
+                    "triangles": 570
+                  }
+                ]
+              },
+              {
+                "bounds": [
+                  [
+                    -162.7849884033203,
+                    0,
+                    16.020000457763672
+                  ],
+                  [
+                    -160.01499938964844,
+                    6.5,
+                    21.979999542236328
+                  ]
+                ],
+                "surface": [
+                  {
+                    "normal": [
+                      0,
+                      -1
+                    ],
+                    "rows": 24,
+                    "columns": 9,
+                    "triangles": 432
+                  },
+                  {
+                    "normal": [
+                      1,
+                      0
+                    ],
+                    "rows": 24,
+                    "columns": 19,
+                    "triangles": 912
+                  },
+                  {
+                    "normal": [
+                      0,
+                      1
+                    ],
+                    "rows": 24,
+                    "columns": 9,
+                    "triangles": 432
+                  },
+                  {
+                    "normal": [
+                      -1,
+                      0
+                    ],
+                    "rows": 24,
+                    "columns": 19,
+                    "triangles": 912
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "name": "scramble_wall_inferred_surface_2",
+            "retainedSourceCapTriangles": 8,
+            "removedSourceSideTriangles": 16,
+            "parts": [
+              {
+                "bounds": [
+                  [
+                    -171.18499755859375,
+                    0,
+                    16.64000129699707
+                  ],
+                  [
+                    -168.41500854492188,
+                    2.5999999046325684,
+                    22.600000381469727
+                  ]
+                ],
+                "surface": [
+                  {
+                    "normal": [
+                      0,
+                      -1
+                    ],
+                    "rows": 10,
+                    "columns": 9,
+                    "triangles": 180
+                  },
+                  {
+                    "normal": [
+                      1,
+                      0
+                    ],
+                    "rows": 10,
+                    "columns": 19,
+                    "triangles": 380
+                  },
+                  {
+                    "normal": [
+                      0,
+                      1
+                    ],
+                    "rows": 10,
+                    "columns": 9,
+                    "triangles": 180
+                  },
+                  {
+                    "normal": [
+                      -1,
+                      0
+                    ],
+                    "rows": 10,
+                    "columns": 19,
+                    "triangles": 380
+                  }
+                ]
+              },
+              {
+                "bounds": [
+                  [
+                    -165.58499145507812,
+                    0,
+                    16.64000129699707
+                  ],
+                  [
+                    -162.81500244140625,
+                    5.199999809265137,
+                    22.600000381469727
+                  ]
+                ],
+                "surface": [
+                  {
+                    "normal": [
+                      0,
+                      -1
+                    ],
+                    "rows": 20,
+                    "columns": 9,
+                    "triangles": 360
+                  },
+                  {
+                    "normal": [
+                      1,
+                      0
+                    ],
+                    "rows": 20,
+                    "columns": 19,
+                    "triangles": 760
+                  },
+                  {
+                    "normal": [
+                      0,
+                      1
+                    ],
+                    "rows": 20,
+                    "columns": 9,
+                    "triangles": 360
+                  },
+                  {
+                    "normal": [
+                      -1,
+                      0
+                    ],
+                    "rows": 20,
+                    "columns": 19,
+                    "triangles": 760
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "maxRelief": 0.119,
+        "retainedMarker": "scramble_wall_inferred_surface_1",
+        "markerGeometryUnchanged": true,
+        "topAndBottomUnchanged": true,
+        "continuousSideNormals": true,
+        "collisionChanged": false,
+        "batches": {
+          "limestone": 8288
+        }
+      },
+      "views": [
+        {
+          "view": "west-out",
+          "seat": {
+            "name": "west-out",
+            "eye": [
+              -120,
+              1.7,
+              0
+            ],
+            "target": [
+              -138,
+              2.5,
+              0
+            ],
+            "ground": 0.0560000017285347
+          },
+          "beforeSha256": "0186903e265fb6c5961ef67693438af7784b88f282fa84bae28dd6063152abd0",
+          "afterSha256": "0186903e265fb6c5961ef67693438af7784b88f282fa84bae28dd6063152abd0",
+          "edgeOutsideViewport": true
+        },
+        {
+          "view": "west-crag-crossing",
+          "seat": {
+            "name": "west-crag-crossing",
+            "eye": [
+              -159.15,
+              1.73,
+              5.6
+            ],
+            "target": [
+              -198,
+              5.65,
+              21
+            ],
+            "ground": 0
+          },
+          "beforeSha256": "3609499aa879159ff550ef65ffbf0ee0e8fc4d04d9a9e6f9a9db73f94650876e",
+          "afterSha256": "6613892527f1bdef638302d0add76240641e0d12636e0fa7a9845dd032132332"
+        }
+      ]
+    }
+  }
+}
