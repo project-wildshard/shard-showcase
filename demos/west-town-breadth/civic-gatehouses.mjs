@@ -1,5 +1,6 @@
 import * as T from 'three';
 import {drafter,prism,surf,tag} from './rebuilt-block.mjs';
+import {addCivicLaneBase} from './civic-lane-bases.mjs';
 import {towerWorkOpenings,workCut,buildTowerWorkBay,seatedFlanks} from './outer-work-bays.mjs';
 const C=v=>new T.Color(v);
 const F=n=>{const x=Math.sin(n*54.873+.784)*36238.78;return x-Math.floor(x);};
@@ -10,9 +11,10 @@ const arch=(x,b,w,shoulder)=>{
  return p;
 };
 const stoneTones=['#a09780','#9a8d76','#a99b7d','#938c77','#a29883','#b09b77'];
-function elevation(d,{w,h,id,face,frame,workBays=false}){
+function elevation(d,{w,h,id,face,frame,workBays=false,laneBases=null}){
  const civic=face==='west',lane=id===8?face==='south':face==='north',primary=civic||lane;
  const limestone=C(id===8?'#a39b82':'#a49b89'),shade=C('#6e6654'),oak=C('#494039');
+ const floorSplit=lane&&laneBases?1.17+6*(h-1.17)/26:0;
  const door=(lane?[{x:civic?-.28:.56,w:1.58,b:.064,shoulder:1.92,door:true}]:[]);
  const tiers=civic?[[3.15,1.09],[5.77,1.16],[8.36,1.33]]:lane?[[4.37,.84],[7.0,1.04],[9.05,1.06]]:[[3.68,.67],[7.22,.78],[9.06,.73]];
  const openings=door.concat(tiers.flatMap(([b,w],i)=>{
@@ -21,8 +23,8 @@ function elevation(d,{w,h,id,face,frame,workBays=false}){
  }));
  const work=workBays?towerWorkOpenings(w,id,face):[];openings.push(...work);
  const v=(x,y)=>new T.Vector2(x,y);
- const profile=new T.Shape([v(-w/2,0),v(w/2,0),v(w/2,h),v(-w/2,h)]);
- for(const q of openings)profile.holes.push(new T.Path((q.workBay?workCut(q):arch(q.x,q.b,q.w,q.shoulder)).map(p=>v(...p))));
+ const profile=new T.Shape([v(-w/2,floorSplit),v(w/2,floorSplit),v(w/2,h),v(-w/2,h)]);
+ for(const q of openings)if(!floorSplit||!q.door)profile.holes.push(new T.Path((q.workBay?workCut(q):arch(q.x,q.b,q.w,q.shoulder)).map(p=>v(...p))));
  d.add('limestone',new T.ExtrudeGeometry(profile,{depth:.47,bevelEnabled:false}).translate(0,0,-.48),shade.clone().lerp(limestone,.63),frame,.013);
  const poly=(m,p,a,z,c)=>d.add(m,prism(p,a,z),c,frame,.023);
  const box=(m,w,h,k,x,y,z,c)=>d.box(m,w,h,k,x,y,z,c,frame);
@@ -44,12 +46,14 @@ function elevation(d,{w,h,id,face,frame,workBays=false}){
     const bevel=.025+.013*F(seed+j);
     const p=[[x+bevel,y+.021],[end-bevel,y+.014],[end,y+.072],[end-.017,top-.021],[x+bevel,top-.014],[x,y+.107]];
     const hue=limestone.clone().lerp(C(stoneTones[Math.floor(F(seed*19+j*8)*stoneTones.length)]),.43).multiplyScalar((i<5?.82:.93)+.17*F(j*116+seed));
-    poly('limestone',p,-.016,(i<5?.092:.025)+.040*F(seed*28+j*2),hue);blocks++;
+    if(floorSplit&&i<11)d.reserveShadingSeeds(1);
+    else {poly('limestone',p,-.016,(i<5?.092:.025)+.040*F(seed*28+j*2),hue);blocks++;}
    }
    x=end+.011;
   }
  }
  for(const [j,q] of openings.entries()){
+  if(floorSplit&&q.door){d.reserveShadingSeeds(40);continue;}
   if(q.workBay){buildTowerWorkBay(d,frame,q,id,j);continue;}
   const {x,b,w,shoulder,door}=q,r=w/2;
   const path=arch(x,b,w,shoulder);
@@ -76,9 +80,11 @@ function elevation(d,{w,h,id,face,frame,workBays=false}){
  }
  for(const y of [1.14,10.51,10.78]){
   const heavy=y<2,dec=heavy?.086:.168;
-  box('limestone',w+(heavy?.021:.064),.122,dec,0,y,dec*.48,limestone.clone().multiplyScalar(heavy?.88:1.03));
+  if(floorSplit&&heavy)d.reserveShadingSeeds(1);
+  else box('limestone',w+(heavy?.021:.064),.122,dec,0,y,dec*.48,limestone.clone().multiplyScalar(heavy?.88:1.03));
  }
- return {face,primary,openingCount:openings.length,blocks,...(work.length?{workBays:work.map(q=>[q.x,q.w,q.b,q.shoulder+q.bend])}:{})};
+ const lowerLane=floorSplit?addCivicLaneBase(laneBases,{w,high:floorSplit,id,frame}):null;
+ return {face,primary,openingCount:openings.length,blocks,...(lowerLane?{lowerLane}:{}),...(work.length?{workBays:work.map(q=>[q.x,q.w,q.b,q.shoulder+q.bend])}:{})};
 }
 function crown(d,{w,k,h,id,frame}){
  const base=C(id===8?'#8d8571':'#968b77'),cap=C(id===8?'#9b9077':'#a89c84');
@@ -194,7 +200,8 @@ function aprons(d,floorY){
  }
  return {bounds,samples,laid:n,maxRaise:.026};
 }
-export function renovateCivicGatehouses({scene,base,lots,floorY,crownFinish=false,outerWorkBays=false}){
+export function renovateCivicGatehouses({scene,base,lots,floorY,crownFinish=false,outerWorkBays=false,rebuildLaneBases=false}){
+ const laneBases=rebuildLaneBases?drafter():null;
  const ids=new Set([8,9]),d=drafter(),old=[],count=new Map(),built=[],retainedDecks=[];
  base.traverse(o=>{if(!o.isMesh)return;const id=tag(o,base);if(!ids.has(id))return;if(new RegExp('LOT[^0-9]*0?'+id+'_gatehouse_3$', 'i').test(o.name)){
   retainedDecks.push(o.name);
@@ -212,7 +219,7 @@ export function renovateCivicGatehouses({scene,base,lots,floorY,crownFinish=fals
   const faces=[];
   for(const [face,r,x,z,width] of [['north',Math.PI,cx,l.z0+.375,w],['south',0,cx,l.z1-.375,w],['east',Math.PI*.5,l.x1-.385,cz,k],['west',-Math.PI*.5,l.x0+.385,cz,k]]){
    const frame=new T.Matrix4().makeRotationY(r).setPosition(x,0,z);
-   faces.push(elevation(d,{w:width,h,id,face,frame,workBays:outerWorkBays}));
+   faces.push(elevation(d,{w:width,h,id,face,frame,workBays:outerWorkBays,laneBases}));
   }
   const cfg={w,k,h,id,frame:new T.Matrix4().makeTranslation(cx,0,cz)};
   const cap=crownFinish?fittedCrown(d,cfg):(crown(d,cfg),null);
@@ -227,6 +234,7 @@ export function renovateCivicGatehouses({scene,base,lots,floorY,crownFinish=fals
  const paving=aprons(d,floorY),group=new T.Group();group.name='Paired civic gatehouses with carved masonry';
  const workAprons=outerWorkBays?seatedFlanks(d,floorY,lots,[8,9]):null;
  const triangles=d.attach(group);scene.add(group);
+ const lowerBatches=laneBases?laneBases.attach(group):null;
  old.forEach(o=>o.visible=false);
- return {built,paving,...(workAprons?{workAprons}:{}),triangles,supportCount,protectedLane:kept.gateLane,gatePortalChanged:false,retainedDecks,monumentChanged:false,collisionTested:false};
+ return {built,paving,...(lowerBatches?{lowerBatches}:{}),...(workAprons?{workAprons}:{}),triangles,supportCount,protectedLane:kept.gateLane,gatePortalChanged:false,retainedDecks,monumentChanged:false,collisionTested:false};
 }

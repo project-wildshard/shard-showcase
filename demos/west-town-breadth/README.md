@@ -1627,3 +1627,7 @@ Add `&town-surface-fabric` to the joined West Town review to apply metre-scaled 
 ### Market service elevations
 
 Add `&market-service-elevations` to the joined West Town review with `&market-roofs`. This replaces the outer north face of Tinker Rook and the west face of the lot 24 house. The north hoist floor uses one broad recessed oak gallery; the facing house uses deep masonry arches and tapered piers. Both retain the street width, route support, original roofline and source GLB. This is staged art only, not a change to the game’s collision or runtime. All other elevations and the market-facing storefronts are outside this pass. See `market-service-elevations-proof.json` and run `node demos/west-town-breadth/market-service-elevations-test.mjs` with the demo dependencies installed to verify the geometry.
+
+### Civic gatehouses: lane-facing bases
+
+Use `&civic-lane-bases` with `&civic-east` in the joined West Town review. The inward-facing lower wall of each civic tower is rebuilt: gatehouse 08 has a splayed masonry entrance and gatehouse 09 has a broad, timber-headed receiving recess. The original door center is retained and both doors remain closed. New masonry stops short of the original travel lanes; upper openings, roofs, portal and collision remain in their original positions. See `civic-lane-bases-proof.json` for fixed-camera comparisons; run `node demos/west-town-breadth/civic-lane-bases-test.mjs` with the demo dependencies installed for independent geometry checks.

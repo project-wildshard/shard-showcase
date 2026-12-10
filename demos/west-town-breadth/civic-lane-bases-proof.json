@@ -1,0 +1,396 @@
+{
+  "scope": "Both civic gatehouse lane-facing bases rebuilt with new procedural solid geometry. Staged Chrome only; no native gameplay claim.",
+  "independentGeometry": {
+    "sourceGLB": "a44a46cd472c11b2a37b78fbdeda7a6908b6e754af8f4a458a150fb395c0f2f5",
+    "generatedOffScope": {
+      "Rebuilt block limestone": [
+        79247,
+        "f57b7e9676640db265c8d7bda2c11d8bfe36aa5732c0777292bcb31640fb8c02"
+      ],
+      "Rebuilt block glass": [
+        2200,
+        "9b963871142e7f270da90336874a16316c1cf3d3cfd3b124d27d98218cc8b7e1"
+      ],
+      "Rebuilt block iron": [
+        696,
+        "7d4d1cc2ec8dacfcc04e7f84d580ce4692a28952baadb2afb38c934521359ed6"
+      ],
+      "Rebuilt block oak": [
+        1064,
+        "c89ae866ff03a75e3fe1438e6703d0b43f6d9fc3ed1faf500d4085d69ee0c765"
+      ],
+      "Rebuilt block road": [
+        3074,
+        "719e492e66fd5944caa5e2ed3d703ac3dc6840206483acee85dd1088e8a6e3be"
+      ]
+    },
+    "unchangedOriginalSupportCount": 360,
+    "closedDoorRevealSamples": [
+      [
+        8,
+        0.85,
+        -0.448
+      ],
+      [
+        8,
+        1.58,
+        -0.448
+      ],
+      [
+        8,
+        2,
+        -0.448
+      ],
+      [
+        9,
+        0.85,
+        -0.493
+      ],
+      [
+        9,
+        1.58,
+        -0.493
+      ],
+      [
+        9,
+        2,
+        -0.493
+      ]
+    ],
+    "nativeMeshesUnmodified": true,
+    "lower": [
+      [
+        8,
+        "south",
+        {
+          "kind": "splayed ashlar arch",
+          "wallWidth": 6.23,
+          "wallHeight": 3.4384615384615387,
+          "closedRecessWidth": 1.88,
+          "existingDoorCenter": 0.56,
+          "stones": 78,
+          "nosings": 17,
+          "maximumProjection": 0.344,
+          "lowerFoundationAndJambsRebuilt": true,
+          "newEntrances": 0,
+          "keepsOriginalFloor": true
+        }
+      ],
+      [
+        9,
+        "north",
+        {
+          "kind": "timber receiving recess",
+          "wallWidth": 6.23,
+          "wallHeight": 3.4384615384615387,
+          "closedRecessWidth": 2.25,
+          "existingDoorCenter": 0.56,
+          "stones": 70,
+          "nosings": 0,
+          "maximumProjection": 0.344,
+          "lowerFoundationAndJambsRebuilt": true,
+          "newEntrances": 0,
+          "keepsOriginalFloor": true
+        }
+      ]
+    ]
+  },
+  "sectionReceipt": {
+    "built": [
+      {
+        "id": 8,
+        "masked": 5,
+        "faces": [
+          {
+            "face": "north",
+            "primary": false,
+            "openingCount": 3,
+            "blocks": 256
+          },
+          {
+            "face": "south",
+            "primary": true,
+            "openingCount": 7,
+            "blocks": 104,
+            "lowerLane": {
+              "kind": "splayed ashlar arch",
+              "wallWidth": 6.23,
+              "wallHeight": 3.4384615384615387,
+              "closedRecessWidth": 1.88,
+              "existingDoorCenter": 0.56,
+              "stones": 78,
+              "nosings": 17,
+              "maximumProjection": 0.344,
+              "lowerFoundationAndJambsRebuilt": true,
+              "newEntrances": 0,
+              "keepsOriginalFloor": true
+            }
+          },
+          {
+            "face": "east",
+            "primary": false,
+            "openingCount": 4,
+            "blocks": 422
+          },
+          {
+            "face": "west",
+            "primary": true,
+            "openingCount": 8,
+            "blocks": 323,
+            "workBays": [
+              [
+                -1.79375,
+                1.68,
+                0.24,
+                2.21
+              ],
+              [
+                2.1525,
+                1.03,
+                0.24,
+                1.8
+              ]
+            ]
+          }
+        ],
+        "crownFinish": {
+          "flagstones": 188,
+          "parapetBlocks": 170,
+          "beveledCaps": 18,
+          "roofCenterRetained": true
+        }
+      },
+      {
+        "id": 9,
+        "masked": 5,
+        "faces": [
+          {
+            "face": "north",
+            "primary": true,
+            "openingCount": 7,
+            "blocks": 105,
+            "lowerLane": {
+              "kind": "timber receiving recess",
+              "wallWidth": 6.23,
+              "wallHeight": 3.4384615384615387,
+              "closedRecessWidth": 2.25,
+              "existingDoorCenter": 0.56,
+              "stones": 70,
+              "nosings": 0,
+              "maximumProjection": 0.344,
+              "lowerFoundationAndJambsRebuilt": true,
+              "newEntrances": 0,
+              "keepsOriginalFloor": true
+            }
+          },
+          {
+            "face": "south",
+            "primary": false,
+            "openingCount": 3,
+            "blocks": 258
+          },
+          {
+            "face": "east",
+            "primary": false,
+            "openingCount": 4,
+            "blocks": 427
+          },
+          {
+            "face": "west",
+            "primary": true,
+            "openingCount": 7,
+            "blocks": 319,
+            "workBays": [
+              [
+                -2.3575,
+                1.03,
+                0.24,
+                1.84
+              ],
+              [
+                1.23,
+                1.89,
+                0.24,
+                2.35
+              ]
+            ]
+          }
+        ],
+        "crownFinish": {
+          "flagstones": 183,
+          "parapetBlocks": 170,
+          "beveledCaps": 18,
+          "roofCenterRetained": true
+        }
+      }
+    ],
+    "paving": {
+      "bounds": [
+        [
+          -18.2,
+          -8.6,
+          -8.13,
+          -7.19
+        ],
+        [
+          -18.2,
+          -8.6,
+          7.19,
+          8.13
+        ]
+      ],
+      "samples": [
+        [
+          -17.985546562287283,
+          0.0989999994635582,
+          -7.9733333333333345
+        ],
+        [
+          -17.77338262960984,
+          0.09000000357627869,
+          -7.66
+        ],
+        [
+          -17.99475832304277,
+          0.0989999994635582,
+          -7.346666666666668
+        ],
+        [
+          -8.927373447681557,
+          0.012000000104308128,
+          -7.346666666666668
+        ],
+        [
+          -17.964629755391506,
+          0.09000000357627858,
+          7.346666666666668
+        ],
+        [
+          -17.80093217941176,
+          0.09000000357627869,
+          7.66
+        ],
+        [
+          -18.003843899621714,
+          0.0989999994635582,
+          7.9733333333333345
+        ]
+      ],
+      "laid": 34,
+      "maxRaise": 0.026
+    },
+    "lowerBatches": {
+      "limestone": 4964,
+      "oak": 476,
+      "iron": 48
+    },
+    "workAprons": [
+      {
+        "lot": 8,
+        "tiles": 58,
+        "supportedCorners": 464,
+        "maxVisualRaise": 0.028552015485587615
+      },
+      {
+        "lot": 9,
+        "tiles": 57,
+        "supportedCorners": 456,
+        "maxVisualRaise": 0.02838079122325871
+      }
+    ],
+    "triangles": {
+      "limestone": 92110,
+      "glass": 3256,
+      "iron": 984,
+      "oak": 1064,
+      "road": 3074
+    },
+    "supportCount": 360,
+    "protectedLane": [
+      -18,
+      0,
+      -6.6,
+      6.6
+    ],
+    "gatePortalChanged": false,
+    "retainedDecks": [
+      "LOT_08_gatehouse_3",
+      "LOT_09_gatehouse_3"
+    ],
+    "monumentChanged": false,
+    "collisionTested": false
+  },
+  "otherReceiptsUnchangedExceptNewMaterialMeshes": true,
+  "canonicalPortraitPixelsMatch": true,
+  "routeSupports": 1929,
+  "strictCoverage": {
+    "total": 422,
+    "belowFive": 226,
+    "ungraded": 196,
+    "cleared": 0
+  },
+  "visualReview": {
+    "civic-08-lane": {
+      "ledger": false,
+      "lot": "W0b-LOT-08",
+      "facet": "south",
+      "diagnosticBefore": 4.3,
+      "diagnosticAfter": 4.5,
+      "why": "A wider stepped arch reads as a closed entrance; the tapered footing makes the lower tower feel steadier. The seam between the bright stone return and the side wall is still hard."
+    },
+    "civic-09-lane": {
+      "ledger": false,
+      "lot": "W0b-LOT-09",
+      "facet": "north",
+      "diagnosticBefore": 4.2,
+      "diagnosticAfter": 4.4,
+      "why": "Timber lintel and inset door distinguish this as a receiving side. The camera is partly screened by the portal cheek and the upper wall is outside the matched crop."
+    },
+    "town-park": "Unchanged control; not newly scored.",
+    "scope": "Both paired cameras capture entrance height, not a complete gatehouse elevation. The lower-entrance estimates do not replace the full-angle ledger entries or advance a tier. Original lanes, upper openings, roof decks, and portal untouched."
+  },
+  "frames": {
+    "civic-08-lane": {
+      "desktop": {
+        "before": "a0d20d64118b808bde7ef9cfcde0e5d593f08e753fba312d2f3e3956720513d4",
+        "after": "fbb1e62885fd6fef4a59c64e9cac0af5555f7727ee91cbd62af8e029fd0800fd",
+        "over3RgbPixels": 150679,
+        "meanDelta8bit": 4.3634
+      },
+      "portrait": {
+        "before": "1c03901f09c663f3bef72059d75605db12ab539dff5484a79aee7335c5838fe6",
+        "after": "f9cd732c52f2c02603be8dbb3a3749642b38d5cd93f65e7ecb7421bf0a47dd3f",
+        "over3RgbPixels": 108470,
+        "meanDelta8bit": 9.8858
+      }
+    },
+    "civic-09-lane": {
+      "desktop": {
+        "before": "24d0f14a4ee794f49ca4a34e477229462f8376d8261453b60811dd1e4a9efe32",
+        "after": "f2338bdcdd3a266c092bce2b50ba0406d573ccb2e25a6dd210245f3a6c7626f9",
+        "over3RgbPixels": 82126,
+        "meanDelta8bit": 1.6057
+      },
+      "portrait": {
+        "before": "bd51d656ca4e608c43323e272554e283e74df153249e157c27b46d917fc1de7c",
+        "after": "98fedf0f4cfec64ee17a7ddacd9377f2f66e17af50a853492dba5a9e8355246b",
+        "over3RgbPixels": 86830,
+        "meanDelta8bit": 5.4221
+      }
+    },
+    "town-park": {
+      "desktop": {
+        "before": "d76c58f5954322c0232e6ab9d3e37a2776cd9f44c3c131f4dc4e580f6e9fa371",
+        "after": "d76c58f5954322c0232e6ab9d3e37a2776cd9f44c3c131f4dc4e580f6e9fa371",
+        "over3RgbPixels": 0,
+        "meanDelta8bit": 0.0
+      },
+      "portrait": {
+        "before": "8d130a981ff6181598a3e18dc157e0a71de38cdaacbe9587272d8016453181c5",
+        "after": "8d130a981ff6181598a3e18dc157e0a71de38cdaacbe9587272d8016453181c5",
+        "over3RgbPixels": 0,
+        "meanDelta8bit": 0.0
+      }
+    }
+  }
+}
