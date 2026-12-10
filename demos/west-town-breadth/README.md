@@ -1407,3 +1407,7 @@ Matched evidence and geometry/material audit: northwest-flint-stair-proof.json.
 ### W172 Previously ungraded West Town faces checked
 
 Check five supported placements in the current West Town review. Grade only whole-enough visible façades on both layouts. Leave no-seat and heavily cropped faces ungraded; this changes the audit, not any scenery.
+
+### W173 Broader supported West Town façades assessed
+
+Review six broader supported placements after scanning 99 ungraded cardinal façades. Grade only whole-enough visible façades on both layouts. Leave no-seat and heavily cropped faces ungraded; this changes the audit, not any scenery.

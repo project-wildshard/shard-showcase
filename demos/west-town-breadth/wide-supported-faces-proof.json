@@ -1,0 +1,542 @@
+{
+  "scope": "Scan 99 ungraded cardinal West Town faces for broader original-supported player-height cameras; grade only readable new results. No geometry change.",
+  "sourceRayProbe": {
+    "accepted": {
+      "new-face-4-south": {
+        "eye": [
+          -72.3,
+          1.712,
+          27.400000000000002
+        ],
+        "aim": [
+          -82,
+          3.22,
+          17.6
+        ],
+        "f": 64,
+        "sourceFit": [
+          [
+            -72.3,
+            0.012,
+            27.400000000000002
+          ],
+          [
+            -72.11,
+            0.012,
+            27.400000000000002
+          ],
+          [
+            -72.49,
+            0.012,
+            27.400000000000002
+          ],
+          [
+            -72.3,
+            0.012,
+            27.590000000000003
+          ],
+          [
+            -72.3,
+            0.012,
+            27.21
+          ]
+        ],
+        "visibleSpans": [
+          -0.36,
+          -0.19,
+          0,
+          0.19,
+          0.36
+        ],
+        "angle": 0.7107236243911634,
+        "metric": 19.306749772686423
+      },
+      "new-face-12-south": {
+        "eye": [
+          -92.8,
+          1.77,
+          -41.6
+        ],
+        "aim": [
+          -102.5,
+          4.83,
+          -48.9
+        ],
+        "f": 68,
+        "sourceFit": [
+          [
+            -92.8,
+            0.07,
+            -41.6
+          ],
+          [
+            -92.61,
+            0.07,
+            -41.6
+          ],
+          [
+            -92.99,
+            0.07,
+            -41.6
+          ],
+          [
+            -92.8,
+            0.07,
+            -41.410000000000004
+          ],
+          [
+            -92.8,
+            0.07,
+            -41.79
+          ]
+        ],
+        "visibleSpans": [
+          -0.36,
+          -0.19,
+          0,
+          0.19,
+          0.36
+        ],
+        "angle": 0.6013171411555831,
+        "metric": 17.591005136391217
+      },
+      "new-face-33-north": {
+        "eye": [
+          -99.3,
+          1.712,
+          11.599999999999998
+        ],
+        "aim": [
+          -86,
+          3.45,
+          21.4
+        ],
+        "f": 64,
+        "sourceFit": [
+          [
+            -99.3,
+            0.012,
+            11.599999999999998
+          ],
+          [
+            -99.11,
+            0.012,
+            11.599999999999998
+          ],
+          [
+            -99.49,
+            0.012,
+            11.599999999999998
+          ],
+          [
+            -99.3,
+            0.012,
+            11.789999999999997
+          ],
+          [
+            -99.3,
+            0.012,
+            11.409999999999998
+          ]
+        ],
+        "visibleSpans": [
+          -0.36,
+          -0.19,
+          0,
+          0.19,
+          0.36
+        ],
+        "angle": 0.5931990380498502,
+        "metric": 18.860156344589434
+      },
+      "new-face-33-south": {
+        "eye": [
+          -95.7,
+          1.77,
+          38.9
+        ],
+        "aim": [
+          -86,
+          3.45,
+          31.6
+        ],
+        "f": 68,
+        "sourceFit": [
+          [
+            -95.7,
+            0.07,
+            38.9
+          ],
+          [
+            -95.51,
+            0.07,
+            38.9
+          ],
+          [
+            -95.89,
+            0.07,
+            38.9
+          ],
+          [
+            -95.7,
+            0.07,
+            39.089999999999996
+          ],
+          [
+            -95.7,
+            0.07,
+            38.71
+          ]
+        ],
+        "visibleSpans": [
+          -0.36,
+          -0.19,
+          0,
+          0.19,
+          0.36
+        ],
+        "angle": 0.6013171411555831,
+        "metric": 17.591005136391217
+      },
+      "new-face-37-south": {
+        "eye": [
+          -63.22,
+          1.712,
+          50.800000000000004
+        ],
+        "aim": [
+          -58.5,
+          5.4,
+          45.1
+        ],
+        "f": 73,
+        "sourceFit": [
+          [
+            -63.22,
+            0.012,
+            50.800000000000004
+          ],
+          [
+            -63.03,
+            0.012,
+            50.800000000000004
+          ],
+          [
+            -63.41,
+            0.012,
+            50.800000000000004
+          ],
+          [
+            -63.22,
+            0.012,
+            50.99
+          ],
+          [
+            -63.22,
+            0.012,
+            50.61000000000001
+          ]
+        ],
+        "visibleSpans": [
+          -0.19,
+          0,
+          0.19,
+          0.36
+        ],
+        "angle": 0.770211198630596,
+        "metric": 15.200802554796265
+      },
+      "new-face-42-north": {
+        "eye": [
+          -20.5,
+          1.79,
+          10.599999999999998
+        ],
+        "aim": [
+          -20.5,
+          4.83,
+          20.4
+        ],
+        "f": 64,
+        "sourceFit": [
+          [
+            -20.5,
+            0.09,
+            10.599999999999998
+          ],
+          [
+            -20.31,
+            0.09,
+            10.599999999999998
+          ],
+          [
+            -20.69,
+            0.09,
+            10.599999999999998
+          ],
+          [
+            -20.5,
+            0.09,
+            10.789999999999997
+          ],
+          [
+            -20.5,
+            0.09,
+            10.409999999999998
+          ]
+        ],
+        "visibleSpans": [
+          -0.19,
+          0,
+          0.19,
+          0.36
+        ],
+        "angle": 1,
+        "metric": 18.206000000000003
+      }
+    },
+    "noSeats": [
+      "new-face-1-west",
+      "new-face-3-north",
+      "new-face-3-east",
+      "new-face-4-east",
+      "new-face-5-south",
+      "new-face-7-east",
+      "new-face-8-north",
+      "new-face-8-east",
+      "new-face-9-east",
+      "new-face-9-south",
+      "new-face-10-north",
+      "new-face-10-east",
+      "new-face-10-west",
+      "new-face-11-north",
+      "new-face-11-east",
+      "new-face-11-west",
+      "new-face-12-north",
+      "new-face-12-west",
+      "new-face-13-north",
+      "new-face-13-east",
+      "new-face-13-west",
+      "new-face-14-west",
+      "new-face-15-north",
+      "new-face-15-east",
+      "new-face-15-south",
+      "new-face-16-north",
+      "new-face-16-east",
+      "new-face-16-west",
+      "new-face-17-north",
+      "new-face-17-south",
+      "new-face-17-west",
+      "new-face-18-north",
+      "new-face-18-south",
+      "new-face-18-west",
+      "new-face-19-north",
+      "new-face-19-east",
+      "new-face-20-north",
+      "new-face-20-east",
+      "new-face-20-west",
+      "new-face-21-north",
+      "new-face-21-east",
+      "new-face-21-west",
+      "new-face-22-north",
+      "new-face-22-south",
+      "new-face-22-west",
+      "new-face-23-north",
+      "new-face-23-south",
+      "new-face-24-north",
+      "new-face-24-east",
+      "new-face-24-south",
+      "new-face-25-west",
+      "new-face-26-east",
+      "new-face-27-east",
+      "new-face-27-west",
+      "new-face-28-north",
+      "new-face-28-west",
+      "new-face-29-east",
+      "new-face-29-south",
+      "new-face-29-west",
+      "new-face-30-west",
+      "new-face-31-north",
+      "new-face-31-east",
+      "new-face-31-south",
+      "new-face-31-west",
+      "new-face-32-south",
+      "new-face-32-west",
+      "new-face-34-south",
+      "new-face-35-east",
+      "new-face-35-south",
+      "new-face-36-east",
+      "new-face-36-south",
+      "new-face-36-west",
+      "new-face-37-east",
+      "new-face-37-west",
+      "new-face-38-south",
+      "new-face-38-west",
+      "new-face-39-north",
+      "new-face-39-east",
+      "new-face-39-south",
+      "new-face-40-north",
+      "new-face-40-south",
+      "new-face-40-west",
+      "new-face-41-north",
+      "new-face-41-south",
+      "new-face-41-west",
+      "new-face-42-east",
+      "new-face-42-south",
+      "new-face-43-north",
+      "new-face-43-east",
+      "new-face-43-south",
+      "new-face-44-north",
+      "new-face-44-east",
+      "new-face-44-south"
+    ]
+  },
+  "exactIndependentPortraitByteMatch": true,
+  "originalGroundSamples": 1929,
+  "reviewed": [
+    {
+      "key": "new-face-4-south",
+      "lot": "W0b-LOT-04",
+      "face": "south",
+      "seat": {
+        "name": "new-face-4-south",
+        "eye": [
+          -72.3,
+          1.712,
+          27.400000000000002
+        ],
+        "target": [
+          -82,
+          3.22,
+          17.6
+        ],
+        "ground": 0.012000000104308128
+      },
+      "beforeLedgerScore": "",
+      "freshGrade": "4.1",
+      "notes": "Both supported views show the shallow pale service wall, its arch and two floor lines; the blank apron and upper render still feel unfinished.",
+      "desktopSha256": "44bf4e3618ea1e00e9674a92c4755cf0de404d4ef01b176efd2c682b97172eee",
+      "portraitSha256": "ca89c223598469437712063022e0275c75211ad2e9cc37b0d9553303deca2f7a"
+    },
+    {
+      "key": "new-face-12-south",
+      "lot": "W0b-LOT-12",
+      "face": "south",
+      "seat": {
+        "name": "new-face-12-south",
+        "eye": [
+          -92.8,
+          1.77,
+          -41.6
+        ],
+        "target": [
+          -102.5,
+          4.83,
+          -48.9
+        ],
+        "ground": 0.07000000029802322
+      },
+      "beforeLedgerScore": "",
+      "freshGrade": "4.3",
+      "notes": "South flank, fitted stone arch and hipped roof margins read from the lane; generic upper sashes and a weak adjoining paving edge limit the fa\u00e7ade.",
+      "desktopSha256": "a5823abd391ba3f49d591d0e2b4d0e3e2119a763d965d5da451e9122298e547a",
+      "portraitSha256": "36be237acddaead486f987243609530b545e9738ec60741e15840847d509873a"
+    },
+    {
+      "key": "new-face-33-north",
+      "lot": "W0b-LOT-33",
+      "face": "north",
+      "seat": {
+        "name": "new-face-33-north",
+        "eye": [
+          -99.3,
+          1.712,
+          11.599999999999998
+        ],
+        "target": [
+          -86,
+          3.45,
+          21.4
+        ],
+        "ground": 0.012000000104308128
+      },
+      "beforeLedgerScore": "",
+      "freshGrade": "4.4",
+      "notes": "Recessed upper work arches, lower entrance and roof outline remain readable behind the neighboring return on both layouts; the square\u2019s pale edge still looks bare.",
+      "desktopSha256": "ac11665baf98ac0ef41519801293ff4696b6850981566c317dcc372d0be4837e",
+      "portraitSha256": "179a9f6ca807c0d8af5411721c20e1b5f48c8c2f0a3e9ad53236c133780ceecc"
+    },
+    {
+      "key": "new-face-33-south",
+      "lot": "W0b-LOT-33",
+      "face": "south",
+      "seat": {
+        "name": "new-face-33-south",
+        "eye": [
+          -95.7,
+          1.77,
+          38.9
+        ],
+        "target": [
+          -86,
+          3.45,
+          31.6
+        ],
+        "ground": 0.07000000029802322
+      },
+      "beforeLedgerScore": "",
+      "freshGrade": "4.3",
+      "notes": "Foundation masonry and paired lower openings are legible; the long plain upper wall and thin edge between stone apron and fa\u00e7ade remain visible weaknesses.",
+      "desktopSha256": "c1e0ca2bcfb9a89275f1db8be995710559ff4b053a2ec5705bca1e85d2dccd73",
+      "portraitSha256": "7cf3fb20153528033318da5358ab95649c65d4d5ea8ce68f0dfd9cab56ed3da8"
+    },
+    {
+      "key": "new-face-37-south",
+      "lot": "W0b-LOT-37",
+      "face": "south",
+      "seat": {
+        "name": "new-face-37-south",
+        "eye": [
+          -63.22,
+          1.712,
+          50.800000000000004
+        ],
+        "target": [
+          -58.5,
+          5.4,
+          45.1
+        ],
+        "ground": 0.012000000104308128
+      },
+      "beforeLedgerScore": "",
+      "freshGrade": "3.9",
+      "notes": "Door and windows of both rows are visible, but the south face remains a flat, repetitive stock shell between neighboring walls.",
+      "desktopSha256": "2490b3988b73e82f02af44a34d6f63ebe7decd23409916c86dd58e83a46c7023",
+      "portraitSha256": "9d9d93757dcbf95ac2fd948ba9c078626b0f1ca3792e2dce6e77bc34eab7fc70"
+    },
+    {
+      "key": "new-face-42-north",
+      "lot": "W0b-LOT-42",
+      "face": "north",
+      "seat": {
+        "name": "new-face-42-north",
+        "eye": [
+          -20.5,
+          1.79,
+          10.599999999999998
+        ],
+        "target": [
+          -20.5,
+          4.83,
+          20.4
+        ],
+        "ground": 0.09000000357627869
+      },
+      "beforeLedgerScore": "",
+      "freshGrade": null,
+      "notes": "Broad native sightline is now obstructed by the retained civic board shelter in the rendered scene; the upper hall fa\u00e7ade cannot be graded from here.",
+      "desktopSha256": "39ddec272f5241e9af38c902b9049bd4c106d34fee0211f6ff8fef6dbaef5f31",
+      "portraitSha256": "745d2df71a43dbb9b20ff2deba9586bc26a16c326d3c2bf017ad16c6a9cbf97f"
+    }
+  ]
+}
