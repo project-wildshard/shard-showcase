@@ -1989,3 +1989,18 @@ Tune the shoulder profile and loading area in `movers-yard-earthworks.mjs`. Run 
 Add `&park-workroom-corners` with the joined ward and earlier Park workroom flags. The northwest dye workshop returns onto a clipped masonry corner instead of a square seam. The northeast drying house preserves its previous cut, roof closure, and drainage pipe, but replaces its flat return with masonry and an inset timber vent. Both visible edits stay within the original lot footprints and keep the native routes, geometry, and doors.
 
 The shared corner surfaces and cuts live in `park-workroom-corners.mjs`; `node park-workroom-corners-test.mjs` checks winding, closed panel coverage, the recessed vent, and deterministic geometry. Matched player-height browser evidence: `park-workroom-corners-proof.json`.
+
+### W247 Main Street shop corner bearings
+
+Add `&market-corner-bearings` with `&market-upper-fronts` in the staged
+joined-town walk. Tinker Rook and the vacant mercers' hall now have
+bonded masonry bases with alternating legs along both elevations.
+Rook's timber posts carry the masonry up to the preserved gallery;
+the mercers' corner courses terminate at the existing arcade belt.
+The shop apertures, native ground and roof envelopes are retained.
+
+For matched framing add `&market-corner-review`. This pins the archived
+public camera seats for the four shop corners and checks their native
+ground support. The Rook southeast seat is a supplemental angle.
+Run `node market-corner-bearings-test.mjs` with the demo dependencies.
+Scene and paired capture evidence: `market-corner-bearings-proof.json`.
