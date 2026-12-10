@@ -1,0 +1,214 @@
+{
+  "scope": "North Court lime and Stable service pear silhouette overhaul, staged Chromium only.",
+  "syntheticGeometryCheck": {
+    "oldTriangles": 9384,
+    "newTriangles": 52648,
+    "trees": [
+      {
+        "id": "north lime tree",
+        "revised": {
+          "kind": "lime",
+          "leaves": 1855,
+          "shoots": 58,
+          "crownHeight": 4.654437123637894,
+          "crownBase": 2.387202408396866,
+          "maximumCrownRadius": 2.0006317981851467,
+          "aboveBedBranchHeight": 2.4146389578875245
+        },
+        "pocketXZ": [
+          -75.57,
+          -27.02
+        ],
+        "bedExtents": [
+          0.99,
+          1.11
+        ],
+        "agedStructuralHeight": 4.22,
+        "sourceGroundSamples": 33,
+        "rootY": 0.061,
+        "protectedGroundBands": true
+      },
+      {
+        "id": "stable service pear",
+        "revised": {
+          "kind": "pear",
+          "leaves": 2050,
+          "shoots": 53,
+          "crownHeight": 4.336048858110449,
+          "crownBase": 2.4394793607024647,
+          "maximumCrownRadius": 1.3353823476012838,
+          "aboveBedBranchHeight": 2.3237718558140537
+        },
+        "pocketXZ": [
+          -24.49,
+          -32.06
+        ],
+        "bedExtents": [
+          1.08,
+          0.74
+        ],
+        "agedStructuralHeight": 3.54,
+        "sourceGroundSamples": 33,
+        "rootY": 0.061,
+        "protectedGroundBands": true
+      }
+    ]
+  },
+  "courtTrees": {
+    "pockets": [
+      {
+        "id": "north lime tree",
+        "revised": {
+          "kind": "lime",
+          "leaves": 1855,
+          "shoots": 58,
+          "crownHeight": 4.654437123637894,
+          "crownBase": 2.387202408396866,
+          "maximumCrownRadius": 2.000631798184382,
+          "aboveBedBranchHeight": 2.4146389578875245
+        },
+        "pocketXZ": [
+          -75.57,
+          -27.02
+        ],
+        "bedExtents": [
+          0.99,
+          1.11
+        ],
+        "agedStructuralHeight": 4.22,
+        "sourceGroundSamples": 33,
+        "rootY": 0.012000000104308128,
+        "protectedGroundBands": true
+      },
+      {
+        "id": "stable service pear",
+        "revised": {
+          "kind": "pear",
+          "leaves": 2050,
+          "shoots": 53,
+          "crownHeight": 4.336048858109919,
+          "crownBase": 2.4394793607024647,
+          "maximumCrownRadius": 1.3353823476013227,
+          "aboveBedBranchHeight": 2.3237718558140537
+        },
+        "pocketXZ": [
+          -24.49,
+          -32.06
+        ],
+        "bedExtents": [
+          1.08,
+          0.74
+        ],
+        "agedStructuralHeight": 3.54,
+        "sourceGroundSamples": 33,
+        "rootY": 0.012000000104308128,
+        "protectedGroundBands": true
+      }
+    ],
+    "addedMeshes": 3,
+    "triangles": 52648,
+    "collidersChanged": false
+  },
+  "nativeAssetSHA256": "a44a46cd472c11b2a37b78fbdeda7a6908b6e754af8f4a458a150fb395c0f2f5",
+  "canonicalPortraitPixelsMatch": true,
+  "routeSupports": 1929,
+  "strictCoverage": {
+    "total": 422,
+    "belowFive": 226,
+    "ungraded": 196,
+    "cleared": 0
+  },
+  "visualReview": {
+    "north-court-tree": "The old flat tiered canopy is replaced by a higher, broader crown with a visible fork and smaller lighting gaps. The forward stone bed and the empty wall behind it are still too regular, and the phone crop hides most of the trunk.",
+    "stable-court-tree": "The taller pear reads distinctly from the broad lime. A warmer, narrower crown leaves the approach visible while its old bed remains in place. The flat wall silhouette at the end of the path is still the frame's weakest area."
+  },
+  "cameraSupport": {
+    "town-civic-east": {
+      "name": "town-civic-east",
+      "eye": [
+        -57.5,
+        1.7560000017285347,
+        -0.1
+      ],
+      "target": [
+        -31,
+        2.47,
+        0.1
+      ],
+      "ground": 0.0560000017285347,
+      "stage": "staged; original floor support"
+    },
+    "north-court-tree": {
+      "name": "north-court-tree",
+      "eye": [
+        -72.3,
+        1.712,
+        -22.33
+      ],
+      "target": [
+        -74.1,
+        2.47,
+        -28.51
+      ],
+      "ground": 0.012000000104308128
+    },
+    "stable-court-tree": {
+      "name": "stable-court-tree",
+      "eye": [
+        -31.8,
+        1.712,
+        -34.04
+      ],
+      "target": [
+        -23.8,
+        2.52,
+        -32.29
+      ],
+      "ground": 0.05000000074505795
+    }
+  },
+  "frames": {
+    "north-court-tree": {
+      "desktop": {
+        "before": "ce397cdb04dd5a19cdf657285c003ba4f69cef17db8bf37db05593f3bcc5e74e",
+        "after": "e81cedf4e94d950c1158e8dd991ebd407368040d8f926fc8793611450f1aa87b",
+        "over3RgbPixels": 88598,
+        "meanDelta8bit": 3.767
+      },
+      "portrait": {
+        "before": "bdce0a9d639ee518b36c003e41533cab0e6f9da814da60ca158dad1f8530681a",
+        "after": "1ee6625777b1c086f311150040392435d6c3da214b0c13a43590b10a42d8b006",
+        "over3RgbPixels": 30582,
+        "meanDelta8bit": 5.2147
+      }
+    },
+    "stable-court-tree": {
+      "desktop": {
+        "before": "5bf7ef9247d05eb37036bae779d948aa19b153ef98080a4e281a6c66c9769561",
+        "after": "860883b6f10a593c7e6b99dd5fb90ca899334af162690c2da59b157f334eadcd",
+        "over3RgbPixels": 17501,
+        "meanDelta8bit": 0.5847
+      },
+      "portrait": {
+        "before": "554befdb77264ad5943f283acc5f722135638777525f2ca509953bd921125d67",
+        "after": "4a32cdeb4b479f6fe1df9b5cd0db620441488e91389cab65286b583fe69387a9",
+        "over3RgbPixels": 18289,
+        "meanDelta8bit": 1.9669
+      }
+    },
+    "town-civic-east": {
+      "desktop": {
+        "before": "ff0ffc95fda2c9ce9eb3c873f2894515cdd505135c3b03a2392a785048f59c9a",
+        "after": "ff0ffc95fda2c9ce9eb3c873f2894515cdd505135c3b03a2392a785048f59c9a",
+        "over3RgbPixels": 0,
+        "meanDelta8bit": 0.0
+      },
+      "portrait": {
+        "before": "a40591506f13289a04a8487f8b71f1538099923e95b07d523b257cce66ff7e36",
+        "after": "a40591506f13289a04a8487f8b71f1538099923e95b07d523b257cce66ff7e36",
+        "over3RgbPixels": 0,
+        "meanDelta8bit": 0.0
+      }
+    }
+  }
+}

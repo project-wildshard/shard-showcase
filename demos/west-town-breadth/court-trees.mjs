@@ -1,5 +1,6 @@
 import * as T from 'three';
 import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js';
+import {sculptCourtCrown} from './court-crown-forms.mjs';
 const Y=new T.Vector3(0,1,0);
 const placings=[
  {id:'north lime tree',x:-75.57,z:-27.02,rx:.99,rz:1.11,h:4.22,crown:1.49,az:.85,leaf:.127,density:61,kind:'lime'},
@@ -13,7 +14,7 @@ const tones={
 };
 const r=k=>{const v=Math.sin(k*87.941+2.21)*30294.317;return v-Math.floor(v);};
 const C=x=>new T.Color(x);
-export function seedCourtTrees({scene,lots,floorY,includePockets=null}){
+export function seedCourtTrees({scene,lots,floorY,includePockets=null,advancedCrowns=false}){
  const batches={masonry:[],wood:[],foliage:[]},proof=[];
  function collect(type,geo,col,n){
   const g=geo.index?geo.toNonIndexed():geo;if(g!==geo)geo.dispose();
@@ -58,6 +59,14 @@ export function seedCourtTrees({scene,lots,floorY,includePockets=null}){
    }
   };
   const a=new T.Vector3(k.x,ground,k.z);
+  let revised;
+  if(advancedCrowns&&['lime','pear'].includes(k.kind)){
+   revised=sculptCourtCrown({spec:k,base:a,seed:n,segment:seg,emit:(vs,tone)=>{
+    for(const p of vs){loose.push(...p.toArray());rgb.push(tone.r,tone.g,tone.b);}
+   }});
+   if(revised.maximumCrownRadius>2.05||revised.crownBase<2.37||revised.aboveBedBranchHeight<1.82)
+    throw Error('Replacement crown exceeds planned court clearance '+JSON.stringify(revised));
+  }else{
   const b=a.clone().add(new T.Vector3(i===0?.15:i===1?-.19:.08, k.h*.40,i===0?-.12:.045)),c=a.clone().add(new T.Vector3(i===0?.09:i===1?-.3:.18,k.h*.76,i===0?.14:-.059));
   seg(a,b,.097,.073,n);seg(b,c,.074,.048,n+3);
   for(let j=0;j<16;j++){
@@ -70,7 +79,8 @@ export function seedCourtTrees({scene,lots,floorY,includePockets=null}){
     createLeaf(P.clone().add(new T.Vector3(rho*Math.cos(aa),(r(j0+4)-.48)*(i===1?.73:.63),rho*Math.sin(aa)*k.az)),r(j0+1)*6.283,k.leaf*(.63+.71*r(j0+7)),j0,green[Math.floor(4*r(j0+9))]);
    }
   }
-  proof.push({id:k.id,pocketXZ:[k.x,k.z],bedExtents:stretch,agedStructuralHeight:k.h,sourceGroundSamples:samples.length+1,rootY:ground,protectedGroundBands:true});
+  }
+  proof.push({id:k.id,...(revised?{revised}:{}),pocketXZ:[k.x,k.z],bedExtents:stretch,agedStructuralHeight:k.h,sourceGroundSamples:samples.length+1,rootY:ground,protectedGroundBands:true});
  }
  const leafG=new T.BufferGeometry().setAttribute('position',new T.Float32BufferAttribute(loose,3));
  leafG.setAttribute('color',new T.Float32BufferAttribute(rgb,3));leafG.computeVertexNormals();

@@ -1754,3 +1754,11 @@ ribbed rolled-copper hood bears on the stone Pump House storefront.
 The Cloth Yard loading bay receives a hanging flax sail, tied back
 above the existing arch. Neither cover lands on a ground post or
 changes the door, terrain, or source collision.
+
+### Distinct court tree crowns (W219)
+`&court-crown-forms` keeps North Court's lime and Stable's pear in the
+same existing beds but replaces their silhouettes. The lime sends broad
+curving forks over the court; the pear has a narrower, more upright crown.
+Tapered leaflets follow the shoots, leaving uneven lighting gaps instead
+of forming disconnected balls. The bed, lane support and collision stay
+unchanged.
