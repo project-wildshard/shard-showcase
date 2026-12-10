@@ -86,9 +86,27 @@ function coachFace(d,t,s,w,h,opt){
  const Cw=C(s.wall),S=C(s.base),O=C(s.oak),P=C(s.door),D=C(s.trim);
  const u=s.u,Y=s.id===26?3.04:3.29,W=s.id===26?3.55:3.28;
  const arc=frameCut(u,.155,W,Y,.318);
- const levels=s.sets.flatMap((y,j)=> (j===0&&s.id===18?[-w*.275,w*.23]:[-w*.265,0,w*.265]).map(v=>[v,y,.99,1.27]));
+ const loft=opt.coachLoft&&s.id===22;
+ const levels=s.sets.flatMap((y,j)=> (j===0&&s.id===18?[-w*.275,w*.23]:[-w*.265,0,w*.265]).filter(v=>!loft||j!==0||v!==0).map(v=>[v,y,.99,1.27]));
  const holes=[arc,...levels.map(([x,y,w,h])=>frameCut(x,y-h*.5,w,y+h*.5,.049))];
+ const loftCut=loft?frameCut(0,4.19,2.22,6.18,.34):null;
+ if(loftCut)holes.push(loftCut);
  shell(d,t,w,0,h,holes,Cw,.47);
+ if(loft){
+  // Upper loading loft inset into the east masonry. No balcony on the street.
+  const y0=4.155,y1=6.42;
+  timber(d,t,w,y0,y1,[[-1.20,1.20],[-w*.265-.61,-w*.265+.61],[w*.265-.61,w*.265+.61]],s.id*19,O.clone().lerp(C('#6b6652'),.55));
+  d.box('oak',w-.03,.17,.217,0,y1,.029,O,t);
+  d.add('oak',prism(loftCut,-.673,-.578),O.clone().multiplyScalar(.49),t);
+  plankDoor(d,t,0,1.85,4.231,5.84,P,s.id+51,-.49);
+  d.add('oak',prism([[-1.25,5.83],[-.92,6.29],[.92,6.29],[1.25,5.83],[1.05,5.78],[.825,6.08],[-.825,6.08],[-1.05,5.78]],-.27,.093),O,t);
+  for(const e of [-1,1])d.box('oak',.166,1.61,.346,e*1.09,5.021,-.073,O,t);
+  d.box('limestone',2.43,.128,.45,0,4.19,-.037,S,t);
+  for(const e of [-1,1]){
+   const x=e*(w*.385);
+   d.bar('oak',[x,y0,.067],[x-e*.51,y1,.067],.135,.12,O,t);
+  }
+ }
  const base=.64;
  for(let i=0;i<3;i++){
   const y=.041+i*.221;
@@ -185,7 +203,7 @@ function workyardGround(d,floorY,replaceRearSetts){
  }
  return sections;
 }
-export function renovateStableYard({scene,base,lots,floorY,replaceRearSetts=false,fittedEastRoofs=false}){
+export function renovateStableYard({scene,base,lots,floorY,replaceRearSetts=false,fittedEastRoofs=false,coachLoft=false}){
  const picked=new Set(yards.map(s=>s.id)),lookup=new Map(),hidden=[],proof=[],back=[],roofFits=[];
  const native=/^Stable_(rear_plaster|lime_plaster_wall(?:_1)?)(?:\d{3})?$/i;
  const fallback=/^Stable.*(rear.plaster|lime.plaster.wall)(?:[_.]00[1])?$/i;
@@ -212,10 +230,10 @@ export function renovateStableYard({scene,base,lots,floorY,replaceRearSetts=fals
    ['north',Math.PI,cx,l.z0+.40,w],['south',0,cx,l.z1-.40,w],['east',Math.PI*.5,l.x1-.40,cz,k],['west',-Math.PI*.5,l.x0+.40,cz,k]
   ]){
    const t=new T.Matrix4().makeRotationY(yaw).setPosition(x,0,z);
-   if(face===s.face)coachFace(d,t,s,ww,l.h,{isDoor:face==='north'});
+   if(face===s.face)coachFace(d,t,s,ww,l.h,{isDoor:face==='north',coachLoft});
    else frontWall(d,ww,l.h,t,s,{doors:face==='north'||face==='south',short:face==='east'||face==='west',back:face==='north'});
   }
-  const {fittedHips}=roof(d,{...s,seatChimney:true,fitHipEdges:fittedEastRoofs&&s.id===26},l.h,w,k,new T.Matrix4().makeTranslation(cx,0,cz));
+  const {fittedHips}=roof(d,{...s,seatChimney:true,fitHipEdges:(fittedEastRoofs&&s.id===26)||(coachLoft&&s.id===22)},l.h,w,k,new T.Matrix4().makeTranslation(cx,0,cz));
   if(fittedHips)roofFits.push({lot:s.id,...fittedHips});
  }
  const route=[];
@@ -230,5 +248,5 @@ export function renovateStableYard({scene,base,lots,floorY,replaceRearSetts=fals
  const terrain=workyardGround(d,floorY,replaceRearSetts),g=new T.Group();g.name='Procedural Stable rear wall and neighboring coach yard';const triangles=d.attach(g);
  for(const o of [...hidden,...back.map(p=>p.o)])o.visible=false;
  scene.add(g);
- return {...(roofFits.length?{roofFits}:{}),houses:yards.map(x=>({id:x.id,label:x.label})),outerWalls:proof,route,terrain,triangles,sourceRenderMeshesReplaced:hidden.length+back.length,stableInteriorEdited:false,nativeGeometryChanged:false,collidersChanged:false};
+ return {...(coachLoft?{coachLoft:{lot:22,side:'east',openingWidth:2.22,recess:.578,unchangedGroundBay:true}}:{}),...(roofFits.length?{roofFits}:{}),houses:yards.map(x=>({id:x.id,label:x.label})),outerWalls:proof,route,terrain,triangles,sourceRenderMeshesReplaced:hidden.length+back.length,stableInteriorEdited:false,nativeGeometryChanged:false,collidersChanged:false};
 }

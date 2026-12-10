@@ -1,0 +1,72 @@
+{
+  "scope": "Bury a full-size hay-loading hatch into the original east coach shed, tie it to a boarded storage floor, and fit its hipped roof while preserving the lower carriage bay.",
+  "proof": "Matched ground-supported Chromium views. Desktop 1280\u00d7740; phone shape 390\u00d7760. Not native gameplay.",
+  "views": [
+    {
+      "layout": "desktop",
+      "measurements": {
+        "lot": 22,
+        "side": "east",
+        "openingWidth": 2.22,
+        "recess": 0.578,
+        "unchangedGroundBay": true
+      },
+      "sourceRouteFloorSamples": 1929,
+      "frames": [
+        {
+          "key": "coach-east-22",
+          "seat": {
+            "name": "coach-east-22",
+            "eye": [
+              -29,
+              1.78,
+              -41.75
+            ],
+            "target": [
+              -42.4,
+              3.1,
+              -41.75
+            ],
+            "ground": 0.07999999821186066
+          },
+          "beforeSha256": "424759c56a05dc30bfdb62189516a38990491a494bea579f5ab23131901af6b7",
+          "afterSha256": "387fb18b32bc93806d48f00af64d1d859e042ef2750f887e5e58c6ac3c829698",
+          "identical": false
+        }
+      ]
+    },
+    {
+      "layout": "portrait",
+      "measurements": {
+        "lot": 22,
+        "side": "east",
+        "openingWidth": 2.22,
+        "recess": 0.578,
+        "unchangedGroundBay": true
+      },
+      "sourceRouteFloorSamples": 1929,
+      "frames": [
+        {
+          "key": "coach-east-22",
+          "seat": {
+            "name": "coach-east-22",
+            "eye": [
+              -29,
+              1.78,
+              -41.75
+            ],
+            "target": [
+              -42.4,
+              3.1,
+              -41.75
+            ],
+            "ground": 0.07999999821186066
+          },
+          "beforeSha256": "3e232c1fb246be02ec3ec45e32333ce08a8c23a452df65dc6d2d007b1af76b2c",
+          "afterSha256": "11aa26cd4141cb0f99a272a609dcfbdcee05daf1ee58772751bfeea70d4de2d3",
+          "identical": false
+        }
+      ]
+    }
+  ]
+}

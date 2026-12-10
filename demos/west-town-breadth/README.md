@@ -917,3 +917,9 @@ Paired photos and measured original floor support are recorded in `east-shoulder
 Add `&movers-supply-returns` in checkpoint order for the joined town review. Rebuild the north wheelwright and south sailmaker returns as inset supply bays, upper timber siding and deep central doors. Keep the current lot boundaries, service frontages and native collision.
 
 Paired photos and measured original floor support are recorded in `movers-supply-returns-proof.json`.
+
+### W90 Stable coach loft
+
+Add `&stable-coach-loft` in checkpoint order for the joined town review. Bury a full-size hay-loading hatch into the original east coach shed, tie it to a boarded storage floor, and fit its hipped roof while preserving the lower carriage bay.
+
+Paired photos and measured original floor support are recorded in `stable-coach-loft-proof.json`.
