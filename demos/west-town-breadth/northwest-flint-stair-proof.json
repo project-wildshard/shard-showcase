@@ -1,0 +1,85 @@
+{
+  "scope": "Replace the repeated Flint House windows with a stone stair bay, offset wings and fitted ground shoulder. Keep the original entrance, two lower openings, roof, route and collision.",
+  "unchangedTownFloorSamples": 1929,
+  "evidence": "matched player-height Chromium and independently repeated original portrait renderer; staged review only",
+  "captures": {
+    "desktop": {
+      "measurements": {
+        "face": "south",
+        "oldDoor": [
+          0,
+          0.045,
+          1.48,
+          2.44
+        ],
+        "lowerOpenings": 3,
+        "stairApertures": 3,
+        "glassPanes": 18,
+        "flintCourses": 166,
+        "groundedContact": 20,
+        "nominalGroundLift": 0.031,
+        "preservedCollision": true
+      },
+      "views": [
+        {
+          "view": "weak-lanes-11-south",
+          "seat": {
+            "name": "weak-lanes-11-south",
+            "eye": [
+              -101.2,
+              1.7120000001043079,
+              -45.48
+            ],
+            "target": [
+              -112,
+              3.51,
+              -47.9
+            ],
+            "ground": 0.012000000104308017
+          },
+          "beforeSha256": "6b97a2c9c94140d288342fb95788c35dcea719c17261bed265241b410b454140",
+          "afterSha256": "4807564b97a2223bdc93bbd262728197b41afcc20cd7b30ddcc71eca95da549f"
+        }
+      ]
+    },
+    "portrait": {
+      "measurements": {
+        "face": "south",
+        "oldDoor": [
+          0,
+          0.045,
+          1.48,
+          2.44
+        ],
+        "lowerOpenings": 3,
+        "stairApertures": 3,
+        "glassPanes": 18,
+        "flintCourses": 166,
+        "groundedContact": 20,
+        "nominalGroundLift": 0.031,
+        "preservedCollision": true
+      },
+      "views": [
+        {
+          "view": "weak-lanes-11-south",
+          "seat": {
+            "name": "weak-lanes-11-south",
+            "eye": [
+              -101.2,
+              1.7120000001043079,
+              -45.48
+            ],
+            "target": [
+              -112,
+              3.51,
+              -47.9
+            ],
+            "ground": 0.012000000104308017
+          },
+          "beforeSha256": "74897054548ef52bcee24404991eaa0ff5e286928008e642014c6a9cf62e2c20",
+          "afterSha256": "5ac27a1a87b33123018cf704d6172a5b4207bab0f6ea9cb1341ca5bccee53305"
+        }
+      ]
+    }
+  }
+}

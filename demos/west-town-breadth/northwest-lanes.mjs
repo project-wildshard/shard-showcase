@@ -1,3 +1,4 @@
+import {rebuildFlintStair} from './northwest-flint-stair.mjs';
 import * as T from 'three';
 import {drafter,prism,surf,roof,tag} from './rebuilt-block.mjs';
 const C=v=>new T.Color(v);
@@ -127,7 +128,7 @@ function settleLane(d,floorY){
  }
  return {bands,laid,sourceRays:floor,maxHeight};
 }
-export function rebuildNorthwestLanes({scene,lots,base,floorY}){
+export function rebuildNorthwestLanes({scene,lots,base,floorY,flintStair=false}){
  const ids=new Set(specs.map(s=>s.id)),hidden=[],counts=new Map(),out=[];
  base.traverse(o=>{if(!o.isMesh)return;const i=tag(o,base);if(!ids.has(i))return;hidden.push(o);counts.set(i,(counts.get(i)??0)+1);});
  if(counts.size!==3)throw Error('Northwest source lot missing');
@@ -135,7 +136,9 @@ export function rebuildNorthwestLanes({scene,lots,base,floorY}){
  for(const s of specs){
   const l=lots[s.id-1],cx=(l.x0+l.x1)/2,cz=(l.z0+l.z1)/2,w=l.x1-l.x0-.74,k=l.z1-l.z0-.74,faces=[];
   for(const [face,rot,x,z,wide] of [['north',Math.PI,cx,l.z0+.37,w],['south',0,cx,l.z1-.37,w],['east',Math.PI/2,l.x1-.37,cz,k],['west',-Math.PI/2,l.x0+.37,cz,k]]){
-   faces.push(elevation(d,s,face,wide,l.h,new T.Matrix4().makeRotationY(rot).setPosition(x,0,z)));
+   const t=new T.Matrix4().makeRotationY(rot).setPosition(x,0,z);
+   if(flintStair&&s.id===11&&face==='south')faces.push(rebuildFlintStair({d,t,w:wide,h:l.h,prism,surf,floorY}));
+   else faces.push(elevation(d,s,face,wide,l.h,t));
   }
   tops(d,s,l,w,k,cx,cz);
   out.push({id:s.id,character:s.name,roof:s.form,faces,replaced:counts.get(s.id)});

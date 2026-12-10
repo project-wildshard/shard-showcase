@@ -1397,3 +1397,9 @@ Matched evidence and geometry/material audit: range-garden-loft-proof.json.
 Add &cloth-court-loading-bay to the preceding joined review checkpoints. Cut a shallow service bay beside the original cloth shop and door; fit shutters, supported stone landing and a continuous foundation. Keep the existing cloth shop, door, upper windows, route and collision.
 
 Matched evidence and geometry/material audit: cloth-court-loading-bay-proof.json.
+
+### W171 Rebuild the Northwest Flint stair tower and its lane contact
+
+Add &northwest-flint-stair to the preceding joined review checkpoints. Replace the repeated Flint House windows with a stone stair bay, offset wings and fitted ground shoulder. Keep the original entrance, two lower openings, roof, route and collision.
+
+Matched evidence and geometry/material audit: northwest-flint-stair-proof.json.
