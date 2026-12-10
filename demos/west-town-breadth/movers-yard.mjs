@@ -200,7 +200,7 @@ function cartway(d,floorY) {
  return {count,bedPanels,samples,maxRaise:.029,bounds:[x0,z0,x1,z1]};
 }
 
-export function rebuildMoversYard({scene,base,lots,floorY,supplyReturns=false,fittedSupplyRoofs=false,frontagePlinths=false,tradeLofts=false}){
+export function rebuildMoversYard({scene,base,lots,floorY,supplyReturns=false,fittedSupplyRoofs=false,frontagePlinths=false,tradeLofts=false,sailWing=false}){
  const ids=new Set(yards.map(t=>t.id)),counts=new Map(),meshes=[],receipts=[],supplyFaces=[],hipFits=[],plinths=[];
  base.traverse(o=>{if(!o.isMesh)return;const id=tag(o,base);if(ids.has(id)){counts.set(id,(counts.get(id)??0)+1);meshes.push(o);}});
  if(counts.size!==4)throw Error('Missing source Movers lots');
@@ -212,7 +212,7 @@ export function rebuildMoversYard({scene,base,lots,floorY,supplyReturns=false,fi
    ['north',Math.PI,cx,l.z0+.40,w],['south',0,cx,l.z1-.40,w],['east',Math.PI*.5,l.x1-.40,cz,k],['west',-Math.PI*.5,l.x0+.40,cz,k]
   ]) {
    const t=new T.Matrix4().makeRotationY(r).setPosition(x,0,z);
-   if(supplyReturns&&((house.id===14&&face==='north')||(house.id===19&&face==='south'))) supplyFaces.push(supplyFront(d,t,house,width,l.h));
+   if(supplyReturns&&((house.id===14&&face==='north')||(house.id===19&&face==='south'))) supplyFaces.push(supplyFront(d,t,house,width,l.h,sailWing));
    else if(face===house.face){const p=timberHall(d,house,width,l.h,t,frontagePlinths&&house.id===14,tradeLofts&&[12,14].includes(house.id)?loftReceipts:null);if(p)plinths.push({lot:house.id,face,...p});}
    else frontWall(d,width,l.h,t,house,{doors:face==='north'||face==='south',short:face==='east'||face==='west',back:face==='north'});
   }

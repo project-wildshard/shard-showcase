@@ -1,3 +1,4 @@
+import {atticOpenings,sceneSailAttic} from './sailhouse-attic.mjs';
 import * as T from 'three';
 import {prism,surf} from './rebuilt-block.mjs';
 
@@ -9,15 +10,16 @@ const cfg={
 };
 const poly=coords=>coords.map(([x,y])=>new T.Vector2(x,y));
 
-export function supplyFront(d,t,house,w,h) {
+export function supplyFront(d,t,house,w,h,sailWing=false) {
  const s=cfg[house.id],oak=C(s.oak),stone=C(s.stone),lime=C(s.plaster),gate=C(s.gate);
  const door=[[-.90,.05],[-.90,1.78],[-.60,2.35],[0,2.54],[.60,2.35],[.90,1.78],[.90,.05]];
  const rackW=w*.208,slots=[-w*.305,w*.305].map(u=>[u,rackW]);
  const slitRows=house.sets.slice(1).flatMap(y=>[-w*.28,0,w*.28].map(u=>[u,y]));
+ const attic=sailWing&&house.id===19?atticOpenings(w):[];
  const outer=new T.Shape(poly([[-w/2,0],[w/2,0],[w/2,h],[-w/2,h]]));
  const rack=(u,m)=>[[u-m/2,.72],[u-m/2,2.84],[u+m/2,2.84],[u+m/2,.72]];
  const slit=(u,y)=>[[u-.42,y-.50],[u-.42,y+.50],[u+.42,y+.50],[u+.42,y-.50]];
- for(const p of [door,...slots.map(v=>rack(...v)),...slitRows.map(v=>slit(...v))])outer.holes.push(new T.Path(poly(p)));
+ for(const p of [door,...slots.map(v=>rack(...v)),...slitRows.map(v=>slit(...v)),...attic.map(q=>q.points)])outer.holes.push(new T.Path(poly(p)));
  d.add('plaster',new T.ExtrudeGeometry(outer,{depth:.34,steps:1,bevelEnabled:false}).translate(0,0,-.34),lime,t,.015);
  for(let row=0;row<3;row++)for(let x=-w/2+.022,k=0;x<w/2-.1;k++){
   const e=Math.min(w/2-.019,x+.38+.43*ran(h+71*k+row*48)),y=.046+row*.216;
@@ -78,5 +80,6 @@ export function supplyFront(d,t,house,w,h) {
   d.box('oak',w+.02,.142,.232,0,y,.038,oak,t);
   d.add('tile',surf([-w/2,y+.13,0,w/2,y+.13,0,-w/2,y+.068,.218,w/2,y+.068,.218],[0,2,1,1,2,3]),C(house.roof),t,.035);
  }
- return {side:house.id===14?'north':'south',lot:house.id,reveals:slots.length+slitRows.length+1,doorU:0,maxProjection:.218};
+ const wing=attic.length?sceneSailAttic(d,t,w,attic):null;
+ return {...(wing?{wing}:{}),side:house.id===14?'north':'south',lot:house.id,reveals:slots.length+slitRows.length+1,doorU:0,maxProjection:.218};
 }

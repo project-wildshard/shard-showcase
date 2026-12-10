@@ -1,0 +1,403 @@
+{
+  "scope": "Cut four new attic openings into the South Sailhouse face, two with splayed glazing and two with deep movable-looking wood screens, and seat the original loading walk with fitted stone. No change to native doors, roof, ground or collision.",
+  "unchangedTownFloorSamples": 1929,
+  "evidence": "matched player-height Chromium and independently repeated original portrait renderer; staged review only",
+  "captures": {
+    "desktop": {
+      "measurements": {
+        "wing": {
+          "apertures": 4,
+          "glazing": 27,
+          "bladeCount": 18,
+          "rearClosed": true,
+          "retainedLowerDoor": true,
+          "maxProjection": 0.224
+        },
+        "sills": {
+          "results": [
+            {
+              "id": "Sailhouse south loading sill",
+              "flags": 43,
+              "drain": 0,
+              "missing": 5,
+              "measured": [
+                [
+                  -89.9241134238465,
+                  0.07000000029802322,
+                  -35.92146407739014
+                ],
+                [
+                  -88.71801446295589,
+                  0.07000000029802322,
+                  -35.92191549347565
+                ],
+                [
+                  -87.59054910289186,
+                  0.07000000029802322,
+                  -35.99718353908389
+                ],
+                [
+                  -83.80459845864257,
+                  0.07000000029802322,
+                  -35.95196755489317
+                ],
+                [
+                  -82.39753191330743,
+                  0.07000000029802322,
+                  -35.962907286925656
+                ],
+                [
+                  -81.27947589014947,
+                  0.07000000029802322,
+                  -35.99370666861045
+                ]
+              ],
+              "sheets": 43,
+              "section": {
+                "id": "Sailhouse south loading sill",
+                "axis": "x",
+                "length": [
+                  -90.54,
+                  -80.13
+                ],
+                "first": [
+                  -36.28,
+                  -35.4
+                ],
+                "last": [
+                  -36.28,
+                  -35.45
+                ],
+                "seed": 189,
+                "step": 0.4,
+                "line": null,
+                "base": "#958b75",
+                "grout": "#786f60",
+                "edge": "#837762",
+                "low": 0.018,
+                "high": 0.026,
+                "min": 28,
+                "edgeWiggle": 0.16,
+                "proofStride": 3
+              },
+              "maxVisibleLift": 0.02846971665800649
+            },
+            {
+              "id": "North service lane approaching the Sailhouse",
+              "flags": 48,
+              "drain": 0,
+              "missing": 0,
+              "measured": [
+                [
+                  -79.57622353344301,
+                  0.07000000029802322,
+                  -35.73992612708698
+                ],
+                [
+                  -78.27662151776988,
+                  0.07000000029802322,
+                  -35.830899069949275
+                ],
+                [
+                  -77.04444641314976,
+                  0.07000000029802322,
+                  -35.71944462153358
+                ],
+                [
+                  -75.82936312353598,
+                  0.07000000029802322,
+                  -35.7188661683369
+                ],
+                [
+                  -74.54984754028595,
+                  0.07000000029802333,
+                  -35.71059486234293
+                ],
+                [
+                  -73.43747864922425,
+                  0.07000000029802333,
+                  -35.79640333950656
+                ],
+                [
+                  -72.42304955947128,
+                  0.07000000029802322,
+                  -35.701845428810955
+                ],
+                [
+                  -71.16637134186195,
+                  0.07000000029802322,
+                  -35.75477906049157
+                ],
+                [
+                  -70.0730479210069,
+                  0.07000000029802322,
+                  -35.753874366093726
+                ],
+                [
+                  -68.73273303127385,
+                  0.07000000029802333,
+                  -35.70618875332217
+                ]
+              ],
+              "sheets": 48,
+              "section": {
+                "id": "North service lane approaching the Sailhouse",
+                "axis": "x",
+                "length": [
+                  -80.13,
+                  -67.65
+                ],
+                "first": [
+                  -36.02,
+                  -35.46
+                ],
+                "last": [
+                  -36.02,
+                  -35.32
+                ],
+                "seed": 167,
+                "step": 0.39,
+                "line": null,
+                "base": "#958f7b",
+                "grout": "#796e60",
+                "edge": "#837762",
+                "low": 0.019,
+                "high": 0.026,
+                "min": 28,
+                "edgeWiggle": 0.16,
+                "proofStride": 3
+              },
+              "maxVisibleLift": 0.02853557510668031
+            }
+          ],
+          "batches": {
+            "road": 3640
+          },
+          "visualOnly": true,
+          "nativeFloorChanged": false,
+          "nativeCollisionChanged": false,
+          "overheadAdded": false
+        }
+      },
+      "views": [
+        {
+          "view": "yard-workshop-19",
+          "seat": {
+            "name": "yard-workshop-19",
+            "eye": [
+              -93,
+              1.71,
+              -33.64
+            ],
+            "target": [
+              -85.05,
+              2.16,
+              -35.99
+            ],
+            "ground": 0.07000000029802322
+          },
+          "beforeSha256": "03bbae57e267df2c585f3c746ab828ca9e84b5d140a1388a340800566fedc7b5",
+          "afterSha256": "fbdc971569adbde254e682de7df9d5942c0a75738682a6e635886135a1c31c19"
+        }
+      ]
+    },
+    "portrait": {
+      "measurements": {
+        "wing": {
+          "apertures": 4,
+          "glazing": 27,
+          "bladeCount": 18,
+          "rearClosed": true,
+          "retainedLowerDoor": true,
+          "maxProjection": 0.224
+        },
+        "sills": {
+          "results": [
+            {
+              "id": "Sailhouse south loading sill",
+              "flags": 43,
+              "drain": 0,
+              "missing": 5,
+              "measured": [
+                [
+                  -89.9241134238465,
+                  0.07000000029802322,
+                  -35.92146407739014
+                ],
+                [
+                  -88.71801446295589,
+                  0.07000000029802322,
+                  -35.92191549347565
+                ],
+                [
+                  -87.59054910289186,
+                  0.07000000029802322,
+                  -35.99718353908389
+                ],
+                [
+                  -83.80459845864257,
+                  0.07000000029802322,
+                  -35.95196755489317
+                ],
+                [
+                  -82.39753191330743,
+                  0.07000000029802322,
+                  -35.962907286925656
+                ],
+                [
+                  -81.27947589014947,
+                  0.07000000029802322,
+                  -35.99370666861045
+                ]
+              ],
+              "sheets": 43,
+              "section": {
+                "id": "Sailhouse south loading sill",
+                "axis": "x",
+                "length": [
+                  -90.54,
+                  -80.13
+                ],
+                "first": [
+                  -36.28,
+                  -35.4
+                ],
+                "last": [
+                  -36.28,
+                  -35.45
+                ],
+                "seed": 189,
+                "step": 0.4,
+                "line": null,
+                "base": "#958b75",
+                "grout": "#786f60",
+                "edge": "#837762",
+                "low": 0.018,
+                "high": 0.026,
+                "min": 28,
+                "edgeWiggle": 0.16,
+                "proofStride": 3
+              },
+              "maxVisibleLift": 0.02846971665800649
+            },
+            {
+              "id": "North service lane approaching the Sailhouse",
+              "flags": 48,
+              "drain": 0,
+              "missing": 0,
+              "measured": [
+                [
+                  -79.57622353344301,
+                  0.07000000029802322,
+                  -35.73992612708698
+                ],
+                [
+                  -78.27662151776988,
+                  0.07000000029802322,
+                  -35.830899069949275
+                ],
+                [
+                  -77.04444641314976,
+                  0.07000000029802322,
+                  -35.71944462153358
+                ],
+                [
+                  -75.82936312353598,
+                  0.07000000029802322,
+                  -35.7188661683369
+                ],
+                [
+                  -74.54984754028595,
+                  0.07000000029802333,
+                  -35.71059486234293
+                ],
+                [
+                  -73.43747864922425,
+                  0.07000000029802333,
+                  -35.79640333950656
+                ],
+                [
+                  -72.42304955947128,
+                  0.07000000029802322,
+                  -35.701845428810955
+                ],
+                [
+                  -71.16637134186195,
+                  0.07000000029802322,
+                  -35.75477906049157
+                ],
+                [
+                  -70.0730479210069,
+                  0.07000000029802322,
+                  -35.753874366093726
+                ],
+                [
+                  -68.73273303127385,
+                  0.07000000029802333,
+                  -35.70618875332217
+                ]
+              ],
+              "sheets": 48,
+              "section": {
+                "id": "North service lane approaching the Sailhouse",
+                "axis": "x",
+                "length": [
+                  -80.13,
+                  -67.65
+                ],
+                "first": [
+                  -36.02,
+                  -35.46
+                ],
+                "last": [
+                  -36.02,
+                  -35.32
+                ],
+                "seed": 167,
+                "step": 0.39,
+                "line": null,
+                "base": "#958f7b",
+                "grout": "#796e60",
+                "edge": "#837762",
+                "low": 0.019,
+                "high": 0.026,
+                "min": 28,
+                "edgeWiggle": 0.16,
+                "proofStride": 3
+              },
+              "maxVisibleLift": 0.02853557510668031
+            }
+          ],
+          "batches": {
+            "road": 3640
+          },
+          "visualOnly": true,
+          "nativeFloorChanged": false,
+          "nativeCollisionChanged": false,
+          "overheadAdded": false
+        }
+      },
+      "views": [
+        {
+          "view": "yard-workshop-19",
+          "seat": {
+            "name": "yard-workshop-19",
+            "eye": [
+              -93,
+              1.71,
+              -33.64
+            ],
+            "target": [
+              -85.05,
+              2.16,
+              -35.99
+            ],
+            "ground": 0.07000000029802322
+          },
+          "beforeSha256": "2b6159775ea67ab97d94f47b52854c86e71a46adfac93beb0dd72e7d84021da0",
+          "afterSha256": "80a5c1d12c1f40615e096f3806a5b3d4aab3f7b45387ac0c6631ac33e6cb5e25"
+        }
+      ]
+    }
+  }
+}

@@ -1299,3 +1299,9 @@ Matched evidence and geometry/material audit: north-drain-court-proof.json.
 Add &armory-loading-court to the preceding joined review checkpoints. Remove the flat rear render faces from the Armory only. The replacement uses deep working windows, a loading loft, irregular fitted stone, and two low rear court passages. The original receiving-door location, usable space and collider source stay fixed.
 
 Matched evidence and geometry/material audit: armory-loading-court-proof.json.
+
+### W154 Structural sailhouse attic and joined footsills
+
+Add &sailhouse-attic to the preceding joined review checkpoints. Cut four new attic openings into the South Sailhouse face, two with splayed glazing and two with deep movable-looking wood screens, and seat the original loading walk with fitted stone. No change to native doors, roof, ground or collision.
+
+Matched evidence and geometry/material audit: sailhouse-attic-proof.json.
