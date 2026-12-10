@@ -1347,3 +1347,7 @@ Matched evidence and geometry/material audit: park-corner-attic-proof.json.
 Add &west-scramble-strata to the preceding joined review checkpoints. Replace only the five scramble ledges’ opaque vertical render faces with profiled rock strata. Keep all original horizontal faces and painted top markers; native footholds and collision data remain unchanged.
 
 Matched evidence and geometry/material audit: west-scramble-strata-proof.json.
+
+### W162 Supported corner reassessment
+
+Fresh matched supported desktop and phone views for the current staged geometry. Reassess only visible subjects; keep occluded views ungraded. See supported-corner-recheck-proof.json. No art or route change.

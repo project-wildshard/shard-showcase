@@ -1,0 +1,100 @@
+{
+  "scope": "Fresh supported first-pass or reassessment after same source stage; no native geometry change.",
+  "unchangedOriginalFloorSamples": 1929,
+  "rendererIndependentPortraitByteVerified": true,
+  "rejectedUncaptured": "Armory south-east starting seat had no unobstructed original floor in the allowed search radius; no score.",
+  "views": [
+    {
+      "key": "audit-dyehouse-southeast",
+      "lot": "W0b-LOT-35",
+      "facet": "south-east",
+      "sourceSupportedSeat": {
+        "name": "audit-dyehouse-southeast",
+        "eye": [
+          -77.31,
+          1.712000000104308,
+          48.01
+        ],
+        "target": [
+          -81.35,
+          4.11,
+          46.35
+        ],
+        "ground": 0.012000000104308128
+      },
+      "desktopSha256": "dea1723a13d2332d2dac5e49fc1aa74c5381c1160d419aef83b69dd4fc9f26b1",
+      "portraitSha256": "50601c93398ccefc5a960082cf64c6eab7d8ed9c6dfde38d2d7771df429bfb2d",
+      "score": "4.0",
+      "review": "east return is still a plain shelf and blank wall at walking height"
+    },
+    {
+      "key": "audit-kilnhouse-northeast",
+      "lot": "W0b-LOT-37",
+      "facet": "north-east",
+      "sourceSupportedSeat": {
+        "name": "audit-kilnhouse-northeast",
+        "eye": [
+          -51.58,
+          1.7719999969005586,
+          32.8
+        ],
+        "target": [
+          -54.78,
+          4.57,
+          36.03
+        ],
+        "ground": 0.07199999690055858
+      },
+      "desktopSha256": "e36ce9a39cb8afb204e5993741435bfcc1405ec9b0f4ade5ea91949a61dc9a35",
+      "portraitSha256": "32a5b65c22212a3954b6f8f300bfdd993f39054ae9281cf6508b2100775affaa",
+      "score": "4.2",
+      "review": "kiln opening and recessed louvers read, but upper and lower courses do not break up the corner"
+    },
+    {
+      "key": "audit-east-house25-north",
+      "lot": "W0b-LOT-25",
+      "facet": "north",
+      "sourceSupportedSeat": {
+        "name": "audit-east-house25-north",
+        "eye": [
+          -43.24,
+          1.7700000002980232,
+          -34.71
+        ],
+        "target": [
+          -48.51,
+          4.01,
+          -31.79
+        ],
+        "ground": 0.07000000029802322
+      },
+      "desktopSha256": "a80054cdb4ff3477161896e115ac1c2eeb010ee3232f97319c27db73a72a15c8",
+      "portraitSha256": "90d1d7e388168a38412a2c404c4e04f829f63a875912b410c4f59a013eb1a38a",
+      "score": "3.8",
+      "review": "north alley face remains a long flat wall despite stone arch and individual shutters"
+    },
+    {
+      "key": "audit-park28-south",
+      "lot": "W0b-LOT-28",
+      "facet": "south",
+      "sourceSupportedSeat": {
+        "name": "audit-park28-south",
+        "eye": [
+          -100.76,
+          1.7719999969005584,
+          35.05
+        ],
+        "target": [
+          -105.74,
+          4.49,
+          31.81
+        ],
+        "ground": 0.07199999690055847
+      },
+      "desktopSha256": "defdb6846e166994b4e3d6c90215cd6390c4009753bcd8ab92ab56627c2ff0a5",
+      "portraitSha256": "b7b53d0bacf96ba70d2d10c5c875ee23ab91d47a1b71b4617949dea64a5d28cd",
+      "score": "4.4",
+      "review": "oriel and shop awning create playable-depth silhouette but broad straight upper seam reads blocky"
+    }
+  ]
+}
