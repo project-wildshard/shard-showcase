@@ -3,6 +3,7 @@ import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js';
 
 // Existing stone throat leads to the surveyed gravel yard, which bends east.
 import {drafter,surf} from './rebuilt-block.mjs';
+import {buildMoversYardEarthworks} from './movers-yard-earthworks.mjs';
 
 const road=[[-95,-66],[-95,-76],[-92,-81],[-85,-84],[-75,-88]];
 const wallRuns=[
@@ -65,7 +66,7 @@ function surfaceFinish(base){
  return {meshes:snapshots.length,variants:variants.size};
 }
 
-export function rebuildMoversTrade({scene,base,floorY}){
+export function rebuildMoversTrade({scene,base,floorY,earthworks=false}){
  const baked={masonry:[],grit:[],sedge:[]};
  const paints={stone:['#786c59','#92806a','#9a8b76','#6d685b','#a3967c','#857b67'].map(C),
   gravel:['#8d7a5f','#a79578','#827a6a','#6f6756','#a1937e'].map(C),
@@ -104,6 +105,7 @@ export function rebuildMoversTrade({scene,base,floorY}){
  };
  let stones=0,missing=0,minWall=99;
  for(const [r,{pts,h}] of wallRuns.entries()){
+  if(earthworks&&r<2)continue;
   for(let s=1;s<pts.length;s++){
    const [ax,az]=pts[s-1],[bx,bz]=pts[s],length=Math.hypot(bx-ax,bz-az),theta=-Math.atan2(bz-az,bx-ax);
    for(let c=0;c<3;c++){
@@ -204,6 +206,7 @@ export function rebuildMoversTrade({scene,base,floorY}){
   mesh.name='Movers '+bin;mesh.castShadow=bin==='masonry';mesh.receiveShadow=true;root.add(mesh);
   draws.push({bin,triangles:g.attributes.position.count/3});
  }
+ const fitted=earthworks?buildMoversYardEarthworks({root,floorY,roadDistance:distance,eastPts:wallRuns[1].pts,westPts:wallRuns[0].pts}):null;
  scene.add(root);
- return {visualOnly:true,existingFixturesMoved:0,road,routeSamples:checks.length,routeFloor:[Math.min(...checks),Math.max(...checks)],walls:wallRuns.map(r=>r.name),weighCanopy:{envelope:shed,supports:clear,triangles:canopy},stoneCount:stones,unsupportedWallStones:missing,minStoneCentreOffset:minWall,aggregate,planted,draws,finish:surfaceFinish(base)};
+ return {visualOnly:true,existingFixturesMoved:0,road,routeSamples:checks.length,routeFloor:[Math.min(...checks),Math.max(...checks)],walls:wallRuns.map(r=>r.name),weighCanopy:{envelope:shed,supports:clear,triangles:canopy},stoneCount:stones,unsupportedWallStones:missing,minStoneCentreOffset:minWall,aggregate,planted,draws,...(fitted?{earthworks:fitted}:{}),finish:surfaceFinish(base)};
 }

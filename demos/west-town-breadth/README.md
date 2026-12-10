@@ -1977,3 +1977,9 @@ checks and see `range-waterwork-hoods-proof.json` for matched screenshots.
 Add `&range-chalk-coppice` alongside `&range-berm` after the preceding joined review checkpoints. Four low chalk exposures sit within the existing rounded Range berm, with alternating open bands and crooked coppice near the crest. The receding skyline is meant to read through the arch at walking height, not only in elevated shots. Nothing is added to the walkable verge. The original base, berm mesh, source route and collision stay in place.
 
 Tune the scars and groves in `range-chalk-coppice.mjs`; the review samples heights from `range-berm.mjs`. Run `node range-chalk-coppice-test.mjs` from this directory with the demo dependencies to check rooted placement, deterministic buffers, envelope limits and native geometry. Matched staged browser evidence: `range-chalk-coppice-proof.json`.
+
+### W245 Movers Gate earthworks
+
+Add `&movers-yard-earthworks` alongside `&movers-trade` in the joined walking review. The new east shoulder replaces the exposed low wall with backed masonry, a graded earth return and a continuous toe. The west retaining heel is similarly seated, without a drainage channel; the loading apron fits irregular setts under the retained canopy and feathers out before the cartway. Neither edit changes the native floor, route, gate clearances, or canopy.
+
+Tune the shoulder profile and loading area in `movers-yard-earthworks.mjs`. Run `node movers-yard-earthworks-test.mjs` from here with the demo dependencies. It checks the original GLB's source buffers, local floor rays, the no-build strip and mesh repeatability. Matched staged browser evidence: `movers-yard-earthworks-proof.json`.
