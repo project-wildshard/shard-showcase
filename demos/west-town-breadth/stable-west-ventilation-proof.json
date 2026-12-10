@@ -1,0 +1,332 @@
+{
+  "scope": "Stable west wall panels, original entrances, roof, and movement retained. Staged Chromium only.",
+  "nativeAssetSHA256": "a44a46cd472c11b2a37b78fbdeda7a6908b6e754af8f4a458a150fb395c0f2f5",
+  "routeProbeSamples": 1929,
+  "controlPixelTolerance": 65,
+  "canonicalPortraitMatches": true,
+  "isolatedGeometry": [
+    {
+      "name": "Stable_lime_plaster_wall",
+      "nativeCenter": [
+        -27.600000381469727,
+        3.0999999046325684,
+        -42.099998474121094
+      ],
+      "nativeBounds": [
+        [
+          -27.850000381469727,
+          0.9499998092651367,
+          -46.19999837875366
+        ],
+        [
+          -27.350000381469727,
+          5.25,
+          -37.999998569488525
+        ]
+      ],
+      "renderBounds": [
+        [
+          -4.099999904632568,
+          0.949999988079071,
+          -0.5099999904632568
+        ],
+        [
+          4.099999904632568,
+          5.25,
+          0.24950000643730164
+        ]
+      ],
+      "receipt": {
+        "panelWidth": 8.199999809265137,
+        "vents": [
+          {
+            "center": -2.0171999530792237,
+            "width": 2.61,
+            "bottom": 1.54,
+            "top": 3.69
+          },
+          {
+            "center": 2.0171999530792237,
+            "width": 2.61,
+            "bottom": 1.42,
+            "top": 3.54
+          }
+        ],
+        "courses": 45,
+        "slats": 24,
+        "recessDepth": 0.458,
+        "front": 0,
+        "maximumProjection": 0.25,
+        "stoneFootRetained": true,
+        "nativeRoofRetained": true
+      },
+      "triangles": {
+        "limestone": 680,
+        "oak": 724,
+        "tile": 4
+      }
+    },
+    {
+      "name": "Stable_lime_plaster_wall001",
+      "nativeCenter": [
+        -27.600000381469727,
+        3.0999999046325684,
+        -52.29999923706055
+      ],
+      "nativeBounds": [
+        [
+          -27.850000381469727,
+          0.9499998092651367,
+          -54.79999923706055
+        ],
+        [
+          -27.350000381469727,
+          5.25,
+          -49.79999923706055
+        ]
+      ],
+      "renderBounds": [
+        [
+          -2.5,
+          0.949999988079071,
+          -0.5099999904632568
+        ],
+        [
+          2.5,
+          5.25,
+          0.24950000643730164
+        ]
+      ],
+      "receipt": {
+        "panelWidth": 5,
+        "vents": [
+          {
+            "center": 0,
+            "width": 2.92,
+            "bottom": 1.54,
+            "top": 3.69
+          }
+        ],
+        "courses": 34,
+        "slats": 12,
+        "recessDepth": 0.458,
+        "front": 0,
+        "maximumProjection": 0.25,
+        "stoneFootRetained": true,
+        "nativeRoofRetained": true
+      },
+      "triangles": {
+        "limestone": 484,
+        "oak": 440,
+        "tile": 4
+      }
+    }
+  ],
+  "wallPanels": [
+    {
+      "source": "Stable_lime_plaster_wall",
+      "bounds": [
+        [
+          -27.850000381469727,
+          0.9499998092651367,
+          -46.19999837875366
+        ],
+        [
+          -27.350000381469727,
+          5.25,
+          -37.999998569488525
+        ]
+      ],
+      "opening": "west barn vent",
+      "westWall": {
+        "panelWidth": 8.199999809265137,
+        "vents": [
+          {
+            "center": -2.0171999530792237,
+            "width": 2.61,
+            "bottom": 1.54,
+            "top": 3.69
+          },
+          {
+            "center": 2.0171999530792237,
+            "width": 2.61,
+            "bottom": 1.42,
+            "top": 3.54
+          }
+        ],
+        "courses": 45,
+        "slats": 24,
+        "recessDepth": 0.458,
+        "front": 0,
+        "maximumProjection": 0.25,
+        "stoneFootRetained": true,
+        "nativeRoofRetained": true
+      }
+    },
+    {
+      "source": "Stable_lime_plaster_wall001",
+      "bounds": [
+        [
+          -27.850000381469727,
+          0.9499998092651367,
+          -54.79999923706055
+        ],
+        [
+          -27.350000381469727,
+          5.25,
+          -49.79999923706055
+        ]
+      ],
+      "opening": "west barn vent",
+      "westWall": {
+        "panelWidth": 5,
+        "vents": [
+          {
+            "center": 0,
+            "width": 2.92,
+            "bottom": 1.54,
+            "top": 3.69
+          }
+        ],
+        "courses": 34,
+        "slats": 12,
+        "recessDepth": 0.458,
+        "front": 0,
+        "maximumProjection": 0.25,
+        "stoneFootRetained": true,
+        "nativeRoofRetained": true
+      }
+    }
+  ],
+  "cameraSupport": {
+    "town-civic-east": {
+      "name": "town-civic-east",
+      "eye": [
+        -57.5,
+        1.7560000017285347,
+        -0.1
+      ],
+      "target": [
+        -31,
+        2.47,
+        0.1
+      ],
+      "ground": 0.0560000017285347,
+      "stage": "staged; original floor support"
+    },
+    "stable-west-face": {
+      "name": "stable-west-face",
+      "eye": [
+        -34,
+        1.7,
+        -44.7
+      ],
+      "target": [
+        -27.5,
+        2.7,
+        -47.1
+      ],
+      "ground": 0.05000000074505817
+    },
+    "stable-rear-face": {
+      "name": "stable-rear-face",
+      "eye": [
+        -22.2,
+        1.7,
+        -35.35
+      ],
+      "target": [
+        -19.8,
+        2.84,
+        -38.7
+      ],
+      "ground": 0.012000000104308128
+    },
+    "stable-rear-corner": {
+      "name": "stable-rear-corner",
+      "eye": [
+        -31.7,
+        1.7,
+        -35.9
+      ],
+      "target": [
+        -25.3,
+        2.65,
+        -39.8
+      ],
+      "ground": 0.05000000074505806
+    }
+  },
+  "frames": {
+    "stable-west-face": {
+      "desktop": {
+        "beforeSHA256": "c906f2f6547818ba5ae58ce9d80a1aed0b3b5619872e4aae49abdbe8119874f0",
+        "afterSHA256": "48c92716e9db7af1d6e414d1b16a6382d71962cb443809e2358c8d71ef9848bd",
+        "changedRgbPixels": 296075
+      },
+      "portrait": {
+        "beforeSHA256": "959f5e8bfbd79aae4e3e5cad6ffa6978f0dc59ee321e96629e658fdae4e9c662",
+        "afterSHA256": "07e115d09fa9c7d3fd184ba45db69751871f9814d9777f6da6bc04886e58c3e0",
+        "changedRgbPixels": 42622
+      }
+    },
+    "stable-rear-corner": {
+      "desktop": {
+        "beforeSHA256": "8e1a98ef71d792b5af401dcecf5b9e3be986b3008f9adac700f90baf7f2d34aa",
+        "afterSHA256": "258fcfd9e3d6c8590075ece3d609e024e80d21544f8a2cbf16f6775c54cca3c0",
+        "changedRgbPixels": 202385
+      },
+      "portrait": {
+        "beforeSHA256": "f20c2a6bf142f6f0215143667d2a80f8931dac17ce3f6fdd003d994d1bc54c51",
+        "afterSHA256": "b17166052b0ffec7c69777e210fe5ce2655da6e3bca9d2db07889eb8311acb42",
+        "changedRgbPixels": 109400
+      }
+    },
+    "stable-rear-face": {
+      "desktop": {
+        "beforeSHA256": "57c25dd96862ac0cf501728bde0e3792723bdfb682df8dd584926462bf856273",
+        "afterSHA256": "89652ac2fd3aab4fb28c05c6776adba2e3f6849aa74eee940122b3a9b7f37886",
+        "changedRgbPixels": 39
+      },
+      "portrait": {
+        "beforeSHA256": "fc74b952c6ba84aee5727e7677ffba133f7641cdb7c1736f8abd88bf5d4c01b8",
+        "afterSHA256": "d0729a0c2e01cb56ec0dc8f0b96886e49b34cf2835fad71969d72a1bb5b9eaab",
+        "changedRgbPixels": 14
+      }
+    },
+    "town-civic-east": {
+      "desktop": {
+        "beforeSHA256": "ff0ffc95fda2c9ce9eb3c873f2894515cdd505135c3b03a2392a785048f59c9a",
+        "afterSHA256": "f967cc4579284916b88e123b6001cb9a1ae791085043ae85ea305818cd39393a",
+        "changedRgbPixels": 7
+      },
+      "portrait": {
+        "beforeSHA256": "a40591506f13289a04a8487f8b71f1538099923e95b07d523b257cce66ff7e36",
+        "afterSHA256": "a40591506f13289a04a8487f8b71f1538099923e95b07d523b257cce66ff7e36",
+        "changedRgbPixels": 0
+      }
+    }
+  },
+  "regrades": [
+    {
+      "facet": "west",
+      "key": "stable-west-face",
+      "before": 4.2,
+      "after": 4.5,
+      "reason": "Cut stall vents and a continuous timber upper wall make the west elevation legible from the cartway. The phone crop still centers the flat original dark entrance."
+    },
+    {
+      "facet": "south-west",
+      "key": "stable-rear-corner",
+      "before": 4.2,
+      "after": 4.6,
+      "reason": "The extra stall vent and upper timber structure are visible where the west return meets the south wall. The straight original lower course and yard seams still read as a blockout."
+    }
+  ],
+  "coverage": {
+    "total": 426,
+    "belowFive": 234,
+    "ungraded": 192,
+    "cleared": 0
+  }
+}

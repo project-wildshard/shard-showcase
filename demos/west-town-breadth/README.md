@@ -1873,3 +1873,7 @@ leaving its central appearance and route alone. Retain the original
 curtain, top line, native walking surface and collision. Run
 `node demos/west-town-breadth/north-alley-east-bearings-test.mjs` to
 check projected relief, source geometry and supported side paving.
+
+### Stable west ventilation (W232)
+
+Add `&stable-west-ventilation` to the current joined town-walk flags. This replaces both west upper wall panels with stone bases and recessed, louvered stalls beneath a continuous timber plate. The original passage between panels, north arcade, south wall, footings, native roof, and movement are not edited. Editable Three.js is in `stable-west-ventilation.mjs`; run `node demos/west-town-breadth/stable-west-ventilation-test.mjs` with the demo dependencies installed for cut, projection and footprint checks against the original GLB.
