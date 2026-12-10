@@ -1025,3 +1025,9 @@ Matched browser evidence: west-gate-gallery-proof.json.
 Add &park-gate-vault after the preceding joined review checkpoints. Replace just the Park Gate timber render span with a shallow stone vault under the original staged slate gable. Preserve minimum clearance, source width and native floor.
 
 Matched browser evidence: park-gate-vault-proof.json.
+
+### W108 Stable Gate shaped oak and green slate
+
+Add &stable-gate-canopy after the preceding joined review checkpoints. Replace the flat turquoise Stable Gate with cambered oak, a hipped slate canopy and a double-sided enamel trade sign. Keep the original piers, braces, road levels and 12 m opening.
+
+Matched browser evidence: stable-gate-canopy-proof.json.
