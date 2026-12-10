@@ -905,3 +905,9 @@ Paired photos and measured original floor support are recorded in `east-roof-joi
 Add `&service-board-backs` in checkpoint order for the joined town review. Fit individual oak boards and attached braces to the four measured original rear planes. Existing posts, titles, displays and routes remain untouched.
 
 Paired photos and measured original floor support are recorded in `service-board-backs-proof.json`.
+
+### W88 East Gate shoulders
+
+Add `&east-shoulders` in checkpoint order for the joined town review. Replace two uniform sidewalk strips with low fitted setts, mortar and discrete drain covers. Keep door, street, and native collider positions.
+
+Paired photos and measured original floor support are recorded in `east-shoulders-proof.json`.
