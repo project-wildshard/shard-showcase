@@ -1909,3 +1909,13 @@ floor height, collision mesh or source GLB was changed. See
 `stable-paddock-approach-proof.json` and run
 `node demos/west-town-breadth/stable-paddock-approach-test.mjs` to check
 the source ground and out-of-lane bounds.
+
+### Curtain trade arcades
+
+Use `&curtain-houses&curtain-trade-arcades` with the joined town review.
+The Cooper Loft has three stepped timber-backed shutters on its north
+face; the Linen Gallery has three wider recessed arcades on the south.
+These are upper-exterior changes, not full-façade coverage. Existing
+roofs, the flat Linen Gallery deck and the original floor are retained.
+See `curtain-trade-arcades-proof.json` and run
+`node demos/west-town-breadth/curtain-trade-arcades-test.mjs`.

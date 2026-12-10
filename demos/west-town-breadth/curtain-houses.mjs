@@ -16,13 +16,23 @@ const arch=(x,b,w,h)=>{
  for(let i=1;i<=22;i++){const a=Math.PI*i/22;out.push([x+r*Math.cos(a),h+r*.81*Math.sin(a)]);}
  return out;
 };
-function outwardWall(d,s,w,h,t){
+function outwardWall(d,s,w,h,t,arcades=false){
  const lime=C(s.wall),oak=C(s.oak),ash=C(s.trim),shade=C(s.base);
- const lintels=s.id===16?
+ const original=s.id===16?
   [{u:-3.22,b:7.48,w:.95,y:8.47},{u:-1.62,b:7.48,w:1.02,y:8.47},{u:.02,b:7.26,w:1.25,y:8.50},
    {u:2.90,b:6.77,w:1.59,y:8.47},{u:0,b:3.45,w:1.53,y:4.40},{u:-3.51,b:3.67,w:.92,y:4.50},{u:3.63,b:3.67,w:.86,y:4.50}] :
   [-5.22,-2.59,.22,2.87,5.39].map((u,i)=>({u,b:7.38+(i%2)*.03,w:1.30+(i===2?.14:0),y:8.62}))
    .concat([-3.42,0,3.42].map(u=>({u,b:3.58,w:1.19,y:4.72})));
+ const upper=s.id===16?[
+  {u:-2.63,b:6.49,w:2.85,y:8.02,loft:true},
+  {u:.66,b:7.04,w:1.65,y:8.31,loft:true},
+  {u:3.25,b:6.7,w:2.08,y:8.11,loft:true}
+ ]:[
+  {u:-4.38,b:6.47,w:3.12,y:7.89,gallery:true},
+  {u:-.15,b:6.47,w:3.70,y:7.87,gallery:true},
+  {u:4.12,b:6.47,w:3.10,y:7.77,gallery:true}
+ ];
+ const lintels=arcades?[...upper,...original.filter(q=>q.b<5)]:original;
  const ring=q=>arch(q.u,q.b,q.w,q.y);
  const shape=new T.Shape([V(-w*.5,0),V(w*.5,0),V(w*.5,h),V(-w*.5,h)]);
  for(const q of lintels)shape.holes.push(new T.Path(ring(q).map(([a,b])=>V(a,b))));
@@ -50,7 +60,27 @@ function outwardWall(d,s,w,h,t){
     -.073,.105+(j===5||j===6?.024:0),ash.clone().multiplyScalar(.81+.25*R(j*17+i*91)));
   }
   b('limestone',u,bottom-.054,.04,w+.36,.14,.226,shade.clone().lerp(ash,.61));
-  if(central){
+  if(q.gallery){
+   // Linen-drying gallery: a deep, open chamber with broad stone seats,
+   // narrow iron stanchions and a continuous timber rail behind the arch.
+   b('oak',u,bottom+.58,-.235,w-.08,.105,.117,oak.clone().lerp(C('#776551'),.42));
+   for(let j=0;j<5;j++){
+    const x=u+w*(j-2)*.154;
+    b('iron',x,bottom+.315,-.237,.047,.62,.038,C('#4b4b46'));
+   }
+   b('limestone',u,bottom-.15,-.079,w+.25,.26,.51,shade.clone().lerp(ash,.58));
+  }else if(q.loft){
+   // Cooper's dust shutters read as timber even in backlight; the three
+   // vents are set at different elevations to match the loft's work levels.
+   const wood=C('#664d38'),rise=y-bottom;
+   for(let j=0;j<(w>2.4?11:7);j++){
+    const n=w>2.4?11:7,fw=(w-.12)/n;
+    b('oak',u+(j-(n-1)*.5)*fw,bottom+rise*.48,-.294,fw*.89,rise*.95,.089,wood.clone().multiplyScalar(.72+.33*R(j*109+i*91)));
+   }
+   if(w>2.4)b('oak',u,bottom+rise*.44,-.226,w*.96,.152,.089,oak.clone().lerp(ash,.17));
+   else b('oak',u,bottom+rise*.67,-.23,w*.96,.10,.074,oak);
+   b('oak',u,y+.105,-.279,w-.07,.135,.093,oak.clone().multiplyScalar(.73));
+  }else if(central){
    for(let j=0;j<10;j++)b('oak',u+(j-4.5)*w*.094,bottom+(y-bottom)*.49,-.310,w*.091,(y-bottom)*.98,.075,oak.clone().multiplyScalar(.73+.32*R(j*67)));
    for(const z of [bottom+.20,y-.16])b('iron',u,z,-.263,w*.88,.044,.038,C('#494b43'));
   }else{
@@ -77,20 +107,22 @@ function outwardWall(d,s,w,h,t){
   b(s.id===16?'oak':'limestone',0,v,.046,w-.19,.150,.183,rafter);
  }
  if(s.id===16){
-  for(const v of [-4.66,-2.42,1.20,4.54]){
+  for(const v of (arcades?[-4.51,-.94,1.91,4.89]:[-4.66,-2.42,1.20,4.54])){
    b('oak',v,7.38,.057,.185,3.69,.166,oak);
    d.bar('oak',[v,5.67,.085],[v+(v<0?.69:-.67),6.39,.085],.128,.104,oak,t);
   }
   // Projecting hoist beam over the deep shutter; stays inside the wall line.
-  b('oak',2.9,9.72,.16,.168,.184,.44,oak);
-  b('iron',2.9,9.58,.30,.075,.18,.079,C('#71624d'));
+  const hoist=arcades?-2.63:2.9;
+  b('oak',hoist,9.72,.16,.168,.184,.44,oak);
+  b('iron',hoist,9.58,.30,.075,.18,.079,C('#71624d'));
  }else{
-  for(const x of [-4.0,-1.19,1.55,4.16]){
+  for(const x of (arcades?[-6.22,-2.27,1.98,6.12]:[-4.0,-1.19,1.55,4.16])){
    b('limestone',x,7.48,.049,.215,4.31,.222,ash.clone().lerp(shade,.43));
    b('limestone',x,9.64,.093,.325,.15,.288,ash);
   }
  }
- return {deepOpenings:lintels.length,fittedFoundationBlocks:laid};
+ return {deepOpenings:lintels.length,fittedFoundationBlocks:laid,
+  ...(arcades?{upperArcades:upper.map(q=>({centre:q.u,sill:q.b,width:q.w,archTop:q.y+.405*q.w,use:q.loft?'cooper shutter':'linen gallery'}))}:{})};
 }
 function lowTerrace(d,w,k,h){
  const lead=C('#686d61'),ash=C('#9b9785'),dark=C('#817e6c');
@@ -108,7 +140,7 @@ function lowTerrace(d,w,k,h){
   }
  }
 }
-export function rebuildCurtainHouses({scene,base,lots,floorY,cooperGallery=false}){
+export function rebuildCurtainHouses({scene,base,lots,floorY,cooperGallery=false,tradeArcades=false}){
  const old=new Map(),keptDeck=[];
  base.traverse(o=>{
   if(!o.isMesh)return;
@@ -127,7 +159,9 @@ export function rebuildCurtainHouses({scene,base,lots,floorY,cooperGallery=false
   for(const [name,r,x,z,span] of [['north',Math.PI,cx,l.z0+.44,w],['south',0,cx,l.z1-.44,w],
    ['west',-Math.PI*.5,l.x0+.44,cz,k],['east',Math.PI*.5,l.x1-.44,cz,k]]){
    const t=new T.Matrix4().makeRotationY(r).setPosition(x,0,z);
-   if(name===s.outer)faces.push({name,...outwardWall(d,s,span,l.h,t)});
+   if(name===s.outer)faces.push({name,...(tradeArcades?
+    d.preserveShading(ref=>outwardWall(ref,s,span,l.h,t),()=>outwardWall(d,s,span,l.h,t,true)):
+    outwardWall(d,s,span,l.h,t))});
    else if(cooperGallery&&s.id===16&&name==='south')faces.push({name,streetDoor:true,...buildCooperDryingGallery({d,s,w:span,h:l.h,t,frontWall,prism})});
    else{frontWall(d,span,l.h,t,s,{doors:name===s.inner,short:name==='west'||name==='east'});faces.push({name,streetDoor:name===s.inner});}
   }

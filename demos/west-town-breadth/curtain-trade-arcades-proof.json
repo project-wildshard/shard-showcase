@@ -1,0 +1,238 @@
+{
+  "scope": "Staged upper outsides only. No grade for obstructed lower faces; no native gameplay changes.",
+  "nativeAssetSHA256": "a44a46cd472c11b2a37b78fbdeda7a6908b6e754af8f4a458a150fb395c0f2f5",
+  "cameraSupport": {
+    "west-lane-house11": {
+      "name": "west-lane-house11",
+      "eye": [
+        -101.84928319443496,
+        1.712,
+        -46.276705268547275
+      ],
+      "target": [
+        -105.73,
+        3.12,
+        -47.23
+      ],
+      "ground": 0.012000000104308128
+    },
+    "west-lane-house31-e": {
+      "name": "west-lane-house31-e",
+      "eye": [
+        -111.36,
+        1.712,
+        47.55
+      ],
+      "target": [
+        -112.455,
+        2.65,
+        53.25
+      ],
+      "ground": 0.012000000104308128
+    },
+    "curtain-31-street": {
+      "name": "curtain-31-street",
+      "eye": [
+        -119.45,
+        1.72,
+        42.1
+      ],
+      "target": [
+        -119.5,
+        4.65,
+        47.6
+      ],
+      "ground": 0.5550000071525574
+    },
+    "stable-verge": {
+      "name": "stable-verge",
+      "eye": [
+        -36.4,
+        1.7,
+        -66.3
+      ],
+      "target": [
+        -32.5,
+        2.2,
+        -86
+      ],
+      "ground": 0.05999999865889549
+    },
+    "lot16-roofline-outside": {
+      "name": "lot16-roofline-outside",
+      "eye": [
+        -75,
+        1.7900000035762786,
+        -74.2
+      ],
+      "target": [
+        -74.2,
+        7.3,
+        -55.8
+      ],
+      "ground": 0.09000000357627869,
+      "stage": "outer sightline; upper partial only",
+      "requestedLot": 16,
+      "visibleLot": 16,
+      "hit": "LOT_16_house_5",
+      "hitHeight": 6.4010320797825635
+    },
+    "lot31-roofline-outside": {
+      "name": "lot31-roofline-outside",
+      "eye": [
+        -120.4,
+        1.7,
+        72.8
+      ],
+      "target": [
+        -119,
+        6.7,
+        55.8
+      ],
+      "ground": 0,
+      "stage": "outer sightline; upper partial only",
+      "requestedLot": 31,
+      "visibleLot": 31,
+      "hit": "LOT_31_house",
+      "hitHeight": 5.876471037023208
+    }
+  },
+  "matchedFrames": {
+    "lot16-roofline-outside": {
+      "desktop": {
+        "changedRgbPixels": 29904,
+        "beforeSHA256": "d3454849d27783780178c86910cbed18100911f552842da0f40b4bec40112e31",
+        "afterSHA256": "6df4bce6ae5ce33d54e91eb71ece68c724e87fb85b8010d10bec4b9f625f784d"
+      },
+      "portrait": {
+        "changedRgbPixels": 31374,
+        "beforeSHA256": "8722a0ba63842cdd67244d6afe2a47bddc981fc8c8e1d3916ce25bd729cd4878",
+        "afterSHA256": "8784e47350d17bc212cc9d0534568c5e5eb0b0f672e0b8d2af217599ea27962e"
+      }
+    },
+    "lot31-roofline-outside": {
+      "desktop": {
+        "changedRgbPixels": 67870,
+        "beforeSHA256": "5a533bfc76b5038399f6545fb4fafae474d7d0631f2957993c9fa48fa084b4bb",
+        "afterSHA256": "c19cf7bef7661a9e9749a7b15f74094ab521598526d8f36b7d4882b96a21caa5"
+      },
+      "portrait": {
+        "changedRgbPixels": 51952,
+        "beforeSHA256": "b476ea619d9fa11a32ee6c3eed623241db5e71fe7b183c8288533dcafe060ee4",
+        "afterSHA256": "8ab9c1289eef86f12a21c70a4d40a5781de49233c1a871e8306de93d22aade94"
+      }
+    },
+    "curtain-31-street": {
+      "desktop": {
+        "changedRgbPixels": 0,
+        "beforeSHA256": "3928031dffde5de7fe7dddcccc38729fba96ff76df5cb6481ba02365ea47e412",
+        "afterSHA256": "3928031dffde5de7fe7dddcccc38729fba96ff76df5cb6481ba02365ea47e412"
+      },
+      "portrait": {
+        "changedRgbPixels": 0,
+        "beforeSHA256": "f8421310862f4e774880937795dc539975ec277c37fdf88ede5806214360e1ae",
+        "afterSHA256": "f8421310862f4e774880937795dc539975ec277c37fdf88ede5806214360e1ae"
+      }
+    },
+    "west-lane-house31-e": {
+      "desktop": {
+        "changedRgbPixels": 0,
+        "beforeSHA256": "967faa0f4374c8240e20adf36b16f39750c91cf9faa5307fb706284e58673087",
+        "afterSHA256": "040cefefbf63dd85033c738f887aedf2d1f5f68abd1369e4bc95b78eda3fa4af"
+      },
+      "portrait": {
+        "changedRgbPixels": 3,
+        "beforeSHA256": "7a16032bb51b0614e5f4aab745aec04c9e3c6cada62a808a07efe6ba14349982",
+        "afterSHA256": "eb6f4b7fc68593e056bce9fafbc31994b130805d2fb0353e2b4708bbd7bed917"
+      }
+    },
+    "west-lane-house11": {
+      "desktop": {
+        "changedRgbPixels": 0,
+        "beforeSHA256": "a24c4724a203a07030ce662d617501bcbafe104761ee1cc2b4e3106423c3cfda",
+        "afterSHA256": "a24c4724a203a07030ce662d617501bcbafe104761ee1cc2b4e3106423c3cfda"
+      },
+      "portrait": {
+        "changedRgbPixels": 0,
+        "beforeSHA256": "a9f0934e20681a2839ae7f6b1a8d10e05f690f58109263a4d100e25441cfd1d4",
+        "afterSHA256": "a9f0934e20681a2839ae7f6b1a8d10e05f690f58109263a4d100e25441cfd1d4"
+      }
+    },
+    "stable-verge": {
+      "desktop": {
+        "changedRgbPixels": 0,
+        "beforeSHA256": "9ea4efc95e19bcb6f6c414926b2e3924bba9b81acf77582f1ce3dcee9fc5e1ca",
+        "afterSHA256": "9ea4efc95e19bcb6f6c414926b2e3924bba9b81acf77582f1ce3dcee9fc5e1ca"
+      },
+      "portrait": {
+        "changedRgbPixels": 0,
+        "beforeSHA256": "e6255ade84b34485ce0ab3a8686b16be808247328f0161eb4d98a94c69d5f01c",
+        "afterSHA256": "e6255ade84b34485ce0ab3a8686b16be808247328f0161eb4d98a94c69d5f01c"
+      }
+    }
+  },
+  "canonicalPortraitExact": true,
+  "independentTests": {
+    "checks": [
+      {
+        "id": 16,
+        "outside": "north",
+        "apertures": 3,
+        "depth": [
+          0.24949890136718977,
+          0.24949890136718977,
+          0.24949890136718977
+        ]
+      },
+      {
+        "id": 31,
+        "outside": "south",
+        "apertures": 3,
+        "depth": [
+          0.3889985656738304,
+          0.3889985656738304,
+          0.3889985656738304
+        ]
+      }
+    ],
+    "keptDeck": [
+      "LOT_31_house_3"
+    ],
+    "floorBefore": [
+      0.5550000071525574,
+      0.012000000104308128,
+      0.09000000357627869,
+      0
+    ],
+    "originalGeometry": true
+  },
+  "routeProbeSamples": 1929,
+  "gradeExcluded": {
+    "curtain-31-street": "Fa\u00e7ade too near; frames are clipped from both sides.",
+    "west-lane-house31-e": "Oblique slot hides most of the east elevation.",
+    "west-lane-house11": "Oblique alley hides the face beyond the near corner."
+  },
+  "unchangedCoveredDeck": [
+    "LOT_31_house_3"
+  ],
+  "regrades": {
+    "W0b-LOT-16 north upper exterior": {
+      "key": "lot16-roofline-outside",
+      "before": 4.1,
+      "after": 4.4,
+      "reason": "Matched supported desktop and phone layouts, upper exterior only. Three deep timber shutters give the loft a readable work rhythm. Deep shade and the tall uninterrupted curtain wall still flatten the approach."
+    },
+    "W0b-LOT-31 south upper exterior": {
+      "key": "lot31-roofline-outside",
+      "before": 4.2,
+      "after": 4.6,
+      "reason": "Matched supported desktop and phone layouts, upper exterior only. Three broad recesses and stone seats read as a drying gallery rather than identical windows. The curtain wall still hides the lower storeys, and the backdrop inside the gallery looks flat."
+    }
+  },
+  "coverage": {
+    "total": 426,
+    "belowFive": 234,
+    "ungraded": 192,
+    "cleared": 0
+  }
+}
