@@ -1,0 +1,229 @@
+{
+  "scope": "Build three meadow margins on original supported ground, excluding the West approach and marked yard tracks. Blend only near-coplanar shading normals on five source rock meshes; ground, climb vertices, indices, hard ledges and collision stay untouched.",
+  "unchangedTownFloorSamples": 1929,
+  "evidence": "matched player-height Chromium and independently repeated original portrait renderer; staged review only",
+  "captures": {
+    "desktop": {
+      "measurements": {
+        "crag": {
+          "primitives": 5,
+          "positions": 577,
+          "reweighted": 3038,
+          "indicesUnchanged": true,
+          "positionsUnchanged": true,
+          "retainedHardClimbCorners": true
+        },
+        "margin": {
+          "reports": [
+            {
+              "id": "west road to scramble yard",
+              "scattered": 173,
+              "herbs": 13,
+              "groundReject": 0,
+              "trackReject": 90,
+              "checkedOriginalTrackMeshes": 3,
+              "maxVisualHeight": 0.49
+            },
+            {
+              "id": "north counterbank to grapple line",
+              "scattered": 446,
+              "herbs": 25,
+              "groundReject": 0,
+              "trackReject": 0,
+              "checkedOriginalTrackMeshes": 3,
+              "maxVisualHeight": 0.49
+            },
+            {
+              "id": "second band along the quarry toe",
+              "scattered": 121,
+              "herbs": 8,
+              "groundReject": 12,
+              "trackReject": 47,
+              "checkedOriginalTrackMeshes": 3,
+              "maxVisualHeight": 0.49
+            }
+          ],
+          "leaves": 4989,
+          "triangles": 39912,
+          "nonBlockingArt": true,
+          "sourceGradeKept": true,
+          "tracksRetained": [
+            "ZIP_|_West_Gate_exterior_approach",
+            "source_yard_footprint_plus_two_West_Gate_branches",
+            "source_yard_footprint_plus_two_West_Gate_branches_1"
+          ]
+        }
+      },
+      "views": [
+        {
+          "view": "west-gate-inner-run",
+          "seat": {
+            "name": "west-gate-inner-run",
+            "eye": [
+              -116,
+              1.772,
+              0.8
+            ],
+            "target": [
+              -127.8,
+              2.24,
+              -1.8
+            ],
+            "ground": 0.0560000017285347
+          },
+          "beforeSha256": "3a884ba316da98786a31422e76ac46804a6d88637dc6584a79beca745bbc762a",
+          "afterSha256": "0bc4c95493506258dc911557a8f9756a1818fdf4de88363b1c5938fcb95354c2"
+        },
+        {
+          "view": "west-crag-crossing",
+          "seat": {
+            "name": "west-crag-crossing",
+            "eye": [
+              -159.15,
+              1.73,
+              5.6
+            ],
+            "target": [
+              -198,
+              5.65,
+              21
+            ],
+            "ground": 0
+          },
+          "beforeSha256": "7e8162599ce54bfff1b99776c91cf6a4f367cf69a9351c53bb442f8fe7b93239",
+          "afterSha256": "afd77e2ed6b2fec43d2fb1e68ad73b01019432734a167da46da7554645a850d2"
+        },
+        {
+          "view": "west-tower-approach",
+          "seat": {
+            "name": "west-tower-approach",
+            "eye": [
+              -153.2,
+              1.7,
+              -3.2
+            ],
+            "target": [
+              -215,
+              12.5,
+              -28.6
+            ],
+            "ground": 0
+          },
+          "beforeSha256": "05d763460a41d81800177775ee592294fc888f13a4912a8efd5fd7c6973d0757",
+          "afterSha256": "ffa1fa9846443407c679df78534d6371f44bd7e3a6bf5078c36fba460a44f5f4"
+        }
+      ]
+    },
+    "portrait": {
+      "measurements": {
+        "crag": {
+          "primitives": 5,
+          "positions": 577,
+          "reweighted": 3038,
+          "indicesUnchanged": true,
+          "positionsUnchanged": true,
+          "retainedHardClimbCorners": true
+        },
+        "margin": {
+          "reports": [
+            {
+              "id": "west road to scramble yard",
+              "scattered": 173,
+              "herbs": 13,
+              "groundReject": 0,
+              "trackReject": 90,
+              "checkedOriginalTrackMeshes": 3,
+              "maxVisualHeight": 0.49
+            },
+            {
+              "id": "north counterbank to grapple line",
+              "scattered": 446,
+              "herbs": 25,
+              "groundReject": 0,
+              "trackReject": 0,
+              "checkedOriginalTrackMeshes": 3,
+              "maxVisualHeight": 0.49
+            },
+            {
+              "id": "second band along the quarry toe",
+              "scattered": 121,
+              "herbs": 8,
+              "groundReject": 12,
+              "trackReject": 47,
+              "checkedOriginalTrackMeshes": 3,
+              "maxVisualHeight": 0.49
+            }
+          ],
+          "leaves": 4989,
+          "triangles": 39912,
+          "nonBlockingArt": true,
+          "sourceGradeKept": true,
+          "tracksRetained": [
+            "ZIP_|_West_Gate_exterior_approach",
+            "source_yard_footprint_plus_two_West_Gate_branches",
+            "source_yard_footprint_plus_two_West_Gate_branches_1"
+          ]
+        }
+      },
+      "views": [
+        {
+          "view": "west-gate-inner-run",
+          "seat": {
+            "name": "west-gate-inner-run",
+            "eye": [
+              -116,
+              1.772,
+              0.8
+            ],
+            "target": [
+              -127.8,
+              2.24,
+              -1.8
+            ],
+            "ground": 0.0560000017285347
+          },
+          "beforeSha256": "7716408d13ec966a6ccd915ccbd86eb717ad31ed26cf68c16f9c37485e08ba49",
+          "afterSha256": "20910bf19889d076a726a15194a0a1d12e311721d865e26fd5ac0ee320631fc3"
+        },
+        {
+          "view": "west-crag-crossing",
+          "seat": {
+            "name": "west-crag-crossing",
+            "eye": [
+              -159.15,
+              1.73,
+              5.6
+            ],
+            "target": [
+              -198,
+              5.65,
+              21
+            ],
+            "ground": 0
+          },
+          "beforeSha256": "fb58eb6ad71b5c7b7e42b28a1e6f3b18118684360555ef55bc1a066d5ee15ea2",
+          "afterSha256": "3609499aa879159ff550ef65ffbf0ee0e8fc4d04d9a9e6f9a9db73f94650876e"
+        },
+        {
+          "view": "west-tower-approach",
+          "seat": {
+            "name": "west-tower-approach",
+            "eye": [
+              -153.2,
+              1.7,
+              -3.2
+            ],
+            "target": [
+              -215,
+              12.5,
+              -28.6
+            ],
+            "ground": 0
+          },
+          "beforeSha256": "97181a6557952682f8b2ff5821730954da2b968fe61db3ab5e18493cf3370966",
+          "afterSha256": "256956f511a1a25883f16e5b5bacb7432730ab6c96486cadfec73c5a334e4808"
+        }
+      ]
+    }
+  }
+}

@@ -1269,3 +1269,9 @@ Matched evidence and geometry/material audit: west-outworks-surface-proof.json.
 Add &south-court-trade-faces to the preceding joined review checkpoints. Replace timid upper windows with three useful trade faces: two wraparound dye-galleries with a visible working rack and linen, and a deep kiln hall light. The existing lower door centers, road, support and roof profiles stay put.
 
 Matched evidence and geometry/material audit: south-court-trade-faces-proof.json.
+
+### W149 West quarry grass margins and softened rock joins
+
+Add &west-quarry-regrowth to the preceding joined review checkpoints. Build three meadow margins on original supported ground, excluding the West approach and marked yard tracks. Blend only near-coplanar shading normals on five source rock meshes; ground, climb vertices, indices, hard ledges and collision stay untouched.
+
+Matched evidence and geometry/material audit: west-quarry-regrowth-proof.json.
