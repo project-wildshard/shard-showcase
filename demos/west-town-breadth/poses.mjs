@@ -1,4 +1,5 @@
 export const poses={
+ "market-lot24-west-service":{eye:[-69.8,1.71,-25.1],aim:[-64.6,3.87,-26.55],f:72},
  "sawyer-wall-corner":{"eye":[-76,1.712,47.82],"aim":[-70.5,2.3,47.05],"f":71},
  "kiln-court-lower":{"eye":[-63.20,1.712,49.12],"aim":[-58.85,2.55,45.10],"f":65},
  "tinker-east-workshop-view":{"eye":[-49.9,1.79,-18.55],"aim":[-57.4,4.03,-13.0],"f":68},

@@ -980,7 +980,7 @@ Matched browser evidence: east-gate-verges-proof.json.
 
 ### W100 Market west work returns
 
-Add &market-lane-returns to the existing joined town checkpoint. Replace the blank west return of Tinker Rook and the Arms shop with fitted stone bases, contrasting working shutters and genuinely inset bays. Keep front shop displays, roofs and rear public doors as they were.
+Add &market-lane-returns to the existing joined town checkpoint. Replace the blank west return of Tinker Rook and the lot 24 house with fitted stone bases, contrasting working shutters and genuinely inset bays. Keep front shop displays, roofs and rear public doors as they were.
 
 Player-height matched evidence: market-lane-returns-proof.json.
 
@@ -1078,9 +1078,9 @@ Add &pump-north-front after the preceding joined review checkpoints. Keep the Pu
 
 Matched browser evidence: pump-north-front-proof.json.
 
-### W117 Arms shop east half-timbered return
+### W117 lot 24 house east half-timbered return
 
-Add &arms-east-return after the preceding joined review checkpoints. Replace the flat east Arms shop face with a distinct pegged oak and lime upper room. Fit closed stock shutters into real recesses, keep the roof, neighboring faces, source route and native collision.
+Add &arms-east-return after the preceding joined review checkpoints. Replace the flat east lot 24 house face with a distinct pegged oak and lime upper room. Fit closed stock shutters into real recesses, keep the roof, neighboring faces, source route and native collision.
 
 Matched browser evidence: arms-east-return-proof.json.
 
@@ -1623,3 +1623,7 @@ unaffected triangles and the original yard support.
 ### Staged inherited material study
 
 Add `&town-surface-fabric` to the joined West Town review to apply metre-scaled plaster runoff, stone chips and road grit to the named untextured W0b materials and matching visible procedural surfaces. Live game, geometry, route support, generated mesh topology and the baseline GLB remain unchanged. The flag is opt-in, independent of the existing light/occlusion study, and is not a substitute for rebuilding flat stock silhouettes. See `town-surface-fabric-proof.json` for matched desktop and portrait evidence. For filter/clone contract checks, run `node demos/west-town-breadth/town-surface-fabric-test.mjs` from the repository with Three.js installed in `demos/node_modules`.
+
+### Market service elevations
+
+Add `&market-service-elevations` to the joined West Town review with `&market-roofs`. This replaces the outer north face of Tinker Rook and the west face of the lot 24 house. The north hoist floor uses one broad recessed oak gallery; the facing house uses deep masonry arches and tapered piers. Both retain the street width, route support, original roofline and source GLB. This is staged art only, not a change to the game’s collision or runtime. All other elevations and the market-facing storefronts are outside this pass. See `market-service-elevations-proof.json` and run `node demos/west-town-breadth/market-service-elevations-test.mjs` with the demo dependencies installed to verify the geometry.
