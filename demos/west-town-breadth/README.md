@@ -2038,3 +2038,13 @@ stays behind the public walk, with a bounded indirect fill inside the
 recesses. Native art, roof, floor, and gameplay buffers remain untouched.
 Run `node market-workshop-pockets-test.mjs` from this directory.
 Matched staged evidence: `market-workshop-pockets-proof.json`.
+
+### W251 · Civic corner counterforts
+
+Use `&civic-arris` with the joined town and Civic gatehouse study.
+Four folded, tapered limestone bearings wrap the two lane-facing tower
+corners on each lot, finishing inside the original footprint. The native
+portal, doors, watch rooms, loggias, decks, and collision asset stay in
+place. Use `&civic-arris-review` for the four previously surveyed walking
+camera positions. Run `node civic-arris-test.mjs` from this directory.
+Matched staged browser evidence: `civic-arris-proof.json`.

@@ -1,0 +1,356 @@
+{
+  "scope": "Four wrapped Civic gatehouse corner bearings on lots 08 and 09. Matched walking-height staged Chromium.",
+  "nativeAssetSHA256": "a44a46cd472c11b2a37b78fbdeda7a6908b6e754af8f4a458a150fb395c0f2f5",
+  "routeProbeSamples": 1929,
+  "canonicalPortraitMatches": true,
+  "geometryTest": {
+    "receipts": [
+      {
+        "id": 8,
+        "supports": 50,
+        "nativeSupportRange": [
+          0.07,
+          0.07
+        ],
+        "laneDoorAndGalleryRetained": true,
+        "returns": [
+          {
+            "side": "west",
+            "corner": [
+              -15.615,
+              -7.375
+            ],
+            "height": 5.91,
+            "courses": 15
+          },
+          {
+            "side": "east",
+            "corner": [
+              -9.385,
+              -7.375
+            ],
+            "height": 5.65,
+            "courses": 15
+          }
+        ]
+      },
+      {
+        "id": 9,
+        "supports": 50,
+        "nativeSupportRange": [
+          0.07,
+          0.07
+        ],
+        "laneDoorAndGalleryRetained": true,
+        "returns": [
+          {
+            "side": "west",
+            "corner": [
+              -15.615,
+              7.375
+            ],
+            "height": 5.72,
+            "courses": 15
+          },
+          {
+            "side": "east",
+            "corner": [
+              -9.385,
+              7.375
+            ],
+            "height": 5.46,
+            "courses": 14
+          }
+        ]
+      }
+    ],
+    "primaryOpeningsUnchanged": 84,
+    "probes": [
+      {
+        "id": 8,
+        "side": "west",
+        "advance": 0.18289043516420023
+      },
+      {
+        "id": 8,
+        "side": "east",
+        "advance": 0.19242765516542093
+      },
+      {
+        "id": 9,
+        "side": "west",
+        "advance": 0.17901066714108183
+      },
+      {
+        "id": 9,
+        "side": "east",
+        "advance": 0.18197802477657987
+      }
+    ],
+    "triangleDelta": 2664
+  },
+  "scene": [
+    {
+      "id": 8,
+      "supports": 50,
+      "nativeSupportRange": [
+        0.012000000104308017,
+        0.5550000071525574
+      ],
+      "laneDoorAndGalleryRetained": true,
+      "returns": [
+        {
+          "side": "west",
+          "corner": [
+            -15.615,
+            -7.375
+          ],
+          "height": 5.91,
+          "courses": 15
+        },
+        {
+          "side": "east",
+          "corner": [
+            -9.385,
+            -7.375
+          ],
+          "height": 5.65,
+          "courses": 15
+        }
+      ]
+    },
+    {
+      "id": 9,
+      "supports": 50,
+      "nativeSupportRange": [
+        0.012000000104308017,
+        0.5550000071525574
+      ],
+      "laneDoorAndGalleryRetained": true,
+      "returns": [
+        {
+          "side": "west",
+          "corner": [
+            -15.615,
+            7.375
+          ],
+          "height": 5.72,
+          "courses": 15
+        },
+        {
+          "side": "east",
+          "corner": [
+            -9.385,
+            7.375
+          ],
+          "height": 5.46,
+          "courses": 14
+        }
+      ]
+    }
+  ],
+  "cameraSupport": {
+    "lot-08-south-west": {
+      "eye": [
+        -22.717514421272202,
+        1.7900000035762784,
+        -0.28248557872779845
+      ],
+      "aim": [
+        -16.27,
+        3.12,
+        -6.73
+      ],
+      "f": 64,
+      "support": 0.09000000357627858
+    },
+    "lot-09-north-west": {
+      "eye": [
+        -22.717514421272202,
+        1.7900000035762784,
+        0.28248557872779845
+      ],
+      "aim": [
+        -16.27,
+        3.12,
+        6.73
+      ],
+      "f": 64,
+      "support": 0.09000000357627858
+    },
+    "street-lot-08-south": {
+      "eye": [
+        -12.5,
+        1.7820000022649765,
+        6
+      ],
+      "aim": [
+        -12.5,
+        3.22,
+        -7
+      ],
+      "f": 66,
+      "support": 0.0820000022649765
+    },
+    "street-lot-09-north": {
+      "eye": [
+        -12.5,
+        1.7820000022649765,
+        -6
+      ],
+      "aim": [
+        -12.5,
+        3.22,
+        7
+      ],
+      "f": 66,
+      "support": 0.0820000022649765
+    }
+  },
+  "frames": {
+    "street-lot-08-south": {
+      "desktop": {
+        "beforeSHA256": "ece4afeaf0e271e6b8ae175c88c10c55d20e40ba9c54a0c538ede1b496fda45b",
+        "afterSHA256": "e6b6f9fa97251dbc528eb02ae8e45a141fa63fb0503556d799517e579304f336",
+        "changedRgbPixels": 21101,
+        "exactRgbUnchanged": false,
+        "bounds": [
+          271,
+          262,
+          791,
+          512
+        ]
+      },
+      "portrait": {
+        "beforeSHA256": "76bda4ebee56ae9c2fcd333b881a163547153cabbc610e5212f696e1b3c1a1e0",
+        "afterSHA256": "223741c9c3f8741155a45bf831042cf942474ff41cab69d40874bc93ac79b0df",
+        "changedRgbPixels": 22180,
+        "exactRgbUnchanged": false,
+        "bounds": [
+          0,
+          269,
+          350,
+          526
+        ]
+      }
+    },
+    "street-lot-09-north": {
+      "desktop": {
+        "beforeSHA256": "4dfc1579d60fabd336689ae9a5f80595246929c23ea25c12ffba04b72dee65f0",
+        "afterSHA256": "e794f09abdd3140728438dd73920405a56232b2f8e44c933f667d7489d195682",
+        "changedRgbPixels": 17790,
+        "exactRgbUnchanged": false,
+        "bounds": [
+          488,
+          269,
+          791,
+          512
+        ]
+      },
+      "portrait": {
+        "beforeSHA256": "545781c654db80cc8fff607a770d5be09e54f7bc828a25a9623c8275a5fcdba5",
+        "afterSHA256": "d9ad61a9ade73d21487e9d50525d4c2d9216a51b3f92aa7740edab0d437bc1b3",
+        "changedRgbPixels": 18672,
+        "exactRgbUnchanged": false,
+        "bounds": [
+          39,
+          276,
+          350,
+          526
+        ]
+      }
+    },
+    "lot-08-south-west": {
+      "desktop": {
+        "beforeSHA256": "1eb7a725cf2dd76e56563548cb950fa2733ca4db322dc28d35e8728a07bb4acb",
+        "afterSHA256": "51d4f8d507bc0b372eea4c59db25e354221e1f4f35830f26b6525bfb092700b6",
+        "changedRgbPixels": 34758,
+        "exactRgbUnchanged": false,
+        "bounds": [
+          85,
+          224,
+          844,
+          597
+        ]
+      },
+      "portrait": {
+        "beforeSHA256": "f9256271a37af985ef333dcc41e59ffb87a0de6a6beabc71e54c79827aea69b5",
+        "afterSHA256": "bfa46aa17bc5d1e29459743f9adb732a1d237ea846297267260a4f5013c890eb",
+        "changedRgbPixels": 34977,
+        "exactRgbUnchanged": false,
+        "bounds": [
+          48,
+          230,
+          389,
+          587
+        ]
+      }
+    },
+    "lot-09-north-west": {
+      "desktop": {
+        "beforeSHA256": "893bb790cbef9878ae217bc72919b12c6f275bbf1a5ce83085907cb2cd8dde00",
+        "afterSHA256": "8a8cbd9f594dda0d55500828d02e8fa71867d44097b75c2ebcd9350a83ab6008",
+        "changedRgbPixels": 29343,
+        "exactRgbUnchanged": false,
+        "bounds": [
+          435,
+          234,
+          701,
+          568
+        ]
+      },
+      "portrait": {
+        "beforeSHA256": "fa0664d7d7af7515ac5f26ba8a1e9012b378a3363e2546533e1b8f0511a9c535",
+        "afterSHA256": "f246f2ceebde25ac560d9425eba69c73659aa05b299b19d722b649bc21234d92",
+        "changedRgbPixels": 29942,
+        "exactRgbUnchanged": false,
+        "bounds": [
+          0,
+          240,
+          258,
+          583
+        ]
+      }
+    },
+    "town-park": {
+      "desktop": {
+        "beforeSHA256": "893165df887161a895d2cbdbad041f676f5539bb517e170ba9affb75a4428577",
+        "afterSHA256": "893165df887161a895d2cbdbad041f676f5539bb517e170ba9affb75a4428577",
+        "changedRgbPixels": 0,
+        "exactRgbUnchanged": true,
+        "bounds": null
+      },
+      "portrait": {
+        "beforeSHA256": "7372ab9fbd03f6f3b983587684739df297b1454246a8f4835b1cbbba811df694",
+        "afterSHA256": "7372ab9fbd03f6f3b983587684739df297b1454246a8f4835b1cbbba811df694",
+        "changedRgbPixels": 0,
+        "exactRgbUnchanged": true,
+        "bounds": null
+      }
+    }
+  },
+  "regrades": [
+    {
+      "lot": "W0b-LOT-08",
+      "facet": "south-west",
+      "key": "lot-08-south-west",
+      "before": 4.0,
+      "after": 4.2,
+      "reason": "The taper carries the tower into the paving and reads in both layouts, but the new stone is too light head-on."
+    },
+    {
+      "lot": "W0b-LOT-09",
+      "facet": "north-west",
+      "key": "lot-09-north-west",
+      "before": 4.0,
+      "after": 4.1,
+      "reason": "The wrapped footing makes the turn less slab-like; the shade still flattens the upper wall."
+    }
+  ],
+  "coverage": {
+    "total": 426,
+    "belowFive": 234,
+    "ungraded": 192,
+    "cleared": 0
+  }
+}
