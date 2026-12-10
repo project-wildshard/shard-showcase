@@ -1,0 +1,83 @@
+{
+  "scope": "Replace both stock window rows with an unequal pair of recessed drying bays, two attic vents and a continuous fired-clay spandrel. Retain the original door and threshold, eaves, original ground and collision.",
+  "unchangedTownFloorSamples": 1929,
+  "evidence": "matched player-height Chromium and independently repeated original portrait renderer; staged review only",
+  "captures": {
+    "desktop": {
+      "measurements": {
+        "oldDoor": [
+          0,
+          0.048,
+          1.8,
+          2.64
+        ],
+        "lowerBays": 2,
+        "atticVents": 2,
+        "firedClayUnits": 153,
+        "retainedOriginalRoof": true,
+        "retainedOriginalFloor": true,
+        "visualOnly": true,
+        "maxProjection": 0.248
+      },
+      "views": [
+        {
+          "view": "new-face-37-south",
+          "seat": {
+            "name": "new-face-37-south",
+            "eye": [
+              -63.22,
+              1.712,
+              50.800000000000004
+            ],
+            "target": [
+              -58.5,
+              5.4,
+              45.1
+            ],
+            "ground": 0.012000000104308128
+          },
+          "beforeSha256": "2490b3988b73e82f02af44a34d6f63ebe7decd23409916c86dd58e83a46c7023",
+          "afterSha256": "f6a109f8a1f16d0f494b24fc81f8c374b40176f3f54aa843faebf84e58d354a1"
+        }
+      ]
+    },
+    "portrait": {
+      "measurements": {
+        "oldDoor": [
+          0,
+          0.048,
+          1.8,
+          2.64
+        ],
+        "lowerBays": 2,
+        "atticVents": 2,
+        "firedClayUnits": 153,
+        "retainedOriginalRoof": true,
+        "retainedOriginalFloor": true,
+        "visualOnly": true,
+        "maxProjection": 0.248
+      },
+      "views": [
+        {
+          "view": "new-face-37-south",
+          "seat": {
+            "name": "new-face-37-south",
+            "eye": [
+              -63.22,
+              1.712,
+              50.800000000000004
+            ],
+            "target": [
+              -58.5,
+              5.4,
+              45.1
+            ],
+            "ground": 0.012000000104308128
+          },
+          "beforeSha256": "9d9d93757dcbf95ac2fd948ba9c078626b0f1ca3792e2dce6e77bc34eab7fc70",
+          "afterSha256": "95f966e3b5cbef7ed5875579eb169fc1b0614c101c2ad8a76c81ea40e309f4e8"
+        }
+      ]
+    }
+  }
+}

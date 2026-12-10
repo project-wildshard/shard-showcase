@@ -1411,3 +1411,9 @@ Check five supported placements in the current West Town review. Grade only whol
 ### W173 Broader supported West Town façades assessed
 
 Review six broader supported placements after scanning 99 ungraded cardinal façades. Grade only whole-enough visible façades on both layouts. Leave no-seat and heavily cropped faces ungraded; this changes the audit, not any scenery.
+
+### W174 Rebuild the Kiln House south loading elevation
+
+Add &kiln-south-loading-screen to the preceding joined review checkpoints. Replace both stock window rows with an unequal pair of recessed drying bays, two attic vents and a continuous fired-clay spandrel. Retain the original door and threshold, eaves, original ground and collision.
+
+Matched evidence and geometry/material audit: kiln-south-loading-screen-proof.json.
