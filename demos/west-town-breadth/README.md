@@ -1477,3 +1477,7 @@ Matched evidence and geometry/material audit: movers-delivery-runoff-proof.json.
 Add &weigh-house-rear to the preceding joined review checkpoints. Replace small stock window openings with a deep receipt counter, timber loading shutter and working ventilation. Continue the stone perimeter while retaining the door, roof, original floor and collision.
 
 Matched evidence and geometry/material audit: weigh-house-rear-proof.json.
+
+### W185 Broader supported West Town corners assessed
+
+Review ten broader player-height placements after scanning 109 ungraded corners. Grade only paired usable views, and keep blocked corners ungraded. No scenery or play changes.

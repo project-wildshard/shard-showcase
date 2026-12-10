@@ -1,0 +1,1213 @@
+{
+  "scope": "Scan 109 ungraded two-sided corners, then render ten stronger original-supported native eye-height candidates. Grade only actually readable paired fa\u00e7ades; no geometry changed.",
+  "sourceRayProbe": {
+    "accepted": {
+      "cross-view-3-north-east": {
+        "eye": [
+          -71.04150111925505,
+          1.712,
+          -21.34063587192491
+        ],
+        "aim": [
+          -77.736,
+          3.08,
+          -15.591999999999999
+        ],
+        "f": 76,
+        "sourceFit": [
+          [
+            -71.04150111925505,
+            0.012,
+            -21.34063587192491
+          ],
+          [
+            -70.86150111925504,
+            0.012,
+            -21.34063587192491
+          ],
+          [
+            -71.22150111925505,
+            0.012,
+            -21.34063587192491
+          ],
+          [
+            -71.04150111925505,
+            0.012,
+            -21.16063587192491
+          ],
+          [
+            -71.04150111925505,
+            0.012,
+            -21.52063587192491
+          ]
+        ],
+        "visibleSpans": [
+          [
+            0.12,
+            0.27,
+            0.46
+          ],
+          [
+            0.12,
+            0.27,
+            0.46,
+            0.64
+          ]
+        ],
+        "quality": 19.812
+      },
+      "cross-view-3-north-west": {
+        "eye": [
+          -98.42991191778079,
+          1.77,
+          -20.505307918579806
+        ],
+        "aim": [
+          -86.264,
+          3.08,
+          -15.591999999999999
+        ],
+        "f": 70,
+        "sourceFit": [
+          [
+            -98.42991191778079,
+            0.07,
+            -20.505307918579806
+          ],
+          [
+            -98.24991191778078,
+            0.07,
+            -20.505307918579806
+          ],
+          [
+            -98.60991191778079,
+            0.07,
+            -20.505307918579806
+          ],
+          [
+            -98.42991191778079,
+            0.07,
+            -20.325307918579806
+          ],
+          [
+            -98.42991191778079,
+            0.07,
+            -20.685307918579806
+          ]
+        ],
+        "visibleSpans": [
+          [
+            0.12,
+            0.27,
+            0.46,
+            0.64
+          ],
+          [
+            0.12,
+            0.27,
+            0.46,
+            0.64
+          ]
+        ],
+        "quality": 22.101
+      },
+      "cross-view-4-south-east": {
+        "eye": [
+          -68.03268688214857,
+          1.712,
+          28.846350711107025
+        ],
+        "aim": [
+          -77.736,
+          3.08,
+          15.591999999999999
+        ],
+        "f": 65,
+        "sourceFit": [
+          [
+            -68.03268688214857,
+            0.012,
+            28.846350711107025
+          ],
+          [
+            -67.85268688214856,
+            0.012,
+            28.846350711107025
+          ],
+          [
+            -68.21268688214857,
+            0.012,
+            28.846350711107025
+          ],
+          [
+            -68.03268688214857,
+            0.012,
+            29.026350711107025
+          ],
+          [
+            -68.03268688214857,
+            0.012,
+            28.666350711107025
+          ]
+        ],
+        "visibleSpans": [
+          [
+            0.12,
+            0.27,
+            0.46,
+            0.64
+          ],
+          [
+            0.12,
+            0.27,
+            0.46,
+            0.64
+          ]
+        ],
+        "quality": 23.993000000000002
+      },
+      "cross-view-4-south-west": {
+        "eye": [
+          -97.11868899473168,
+          1.77,
+          23.29051853600167
+        ],
+        "aim": [
+          -86.264,
+          3.08,
+          15.591999999999999
+        ],
+        "f": 70,
+        "sourceFit": [
+          [
+            -97.11868899473168,
+            0.07,
+            23.29051853600167
+          ],
+          [
+            -96.93868899473168,
+            0.07,
+            23.29051853600167
+          ],
+          [
+            -97.29868899473169,
+            0.07,
+            23.29051853600167
+          ],
+          [
+            -97.11868899473168,
+            0.07,
+            23.47051853600167
+          ],
+          [
+            -97.11868899473168,
+            0.07,
+            23.11051853600167
+          ]
+        ],
+        "visibleSpans": [
+          [
+            0.12,
+            0.27,
+            0.46,
+            0.64
+          ],
+          [
+            0.12,
+            0.27,
+            0.46,
+            0.64
+          ]
+        ],
+        "quality": 23.241
+      },
+      "cross-view-8-north-west": {
+        "eye": [
+          -23.130126616550307,
+          1.79,
+          -19.819022578328198
+        ],
+        "aim": [
+          -14.412,
+          4.8,
+          -15.755999999999998
+        ],
+        "f": 76,
+        "sourceFit": [
+          [
+            -23.130126616550307,
+            0.09,
+            -19.819022578328198
+          ],
+          [
+            -22.950126616550307,
+            0.09,
+            -19.819022578328198
+          ],
+          [
+            -23.310126616550306,
+            0.09,
+            -19.819022578328198
+          ],
+          [
+            -23.130126616550307,
+            0.09,
+            -19.6390225783282
+          ],
+          [
+            -23.130126616550307,
+            0.09,
+            -19.999022578328198
+          ]
+        ],
+        "visibleSpans": [
+          [
+            0.12,
+            0.27,
+            0.46,
+            0.64
+          ],
+          [
+            0.12,
+            0.27,
+            0.46,
+            0.64
+          ]
+        ],
+        "quality": 21.308999999999997
+      },
+      "cross-view-9-south-west": {
+        "eye": [
+          -23.130126616550307,
+          1.79,
+          19.819022578328198
+        ],
+        "aim": [
+          -14.412,
+          4.8,
+          15.755999999999998
+        ],
+        "f": 76,
+        "sourceFit": [
+          [
+            -23.130126616550307,
+            0.09,
+            19.819022578328198
+          ],
+          [
+            -22.950126616550307,
+            0.09,
+            19.819022578328198
+          ],
+          [
+            -23.310126616550306,
+            0.09,
+            19.819022578328198
+          ],
+          [
+            -23.130126616550307,
+            0.09,
+            19.999022578328198
+          ],
+          [
+            -23.130126616550307,
+            0.09,
+            19.6390225783282
+          ]
+        ],
+        "visibleSpans": [
+          [
+            0.12,
+            0.27,
+            0.46,
+            0.64
+          ],
+          [
+            0.12,
+            0.27,
+            0.46,
+            0.64
+          ]
+        ],
+        "quality": 21.308999999999997
+      },
+      "cross-view-12-north-east": {
+        "eye": [
+          -91.86987338344969,
+          1.79,
+          -60.8190225783282
+        ],
+        "aim": [
+          -100.588,
+          4.62,
+          -56.838
+        ],
+        "f": 76,
+        "sourceFit": [
+          [
+            -91.86987338344969,
+            0.09,
+            -60.8190225783282
+          ],
+          [
+            -91.68987338344968,
+            0.09,
+            -60.8190225783282
+          ],
+          [
+            -92.0498733834497,
+            0.09,
+            -60.8190225783282
+          ],
+          [
+            -91.86987338344969,
+            0.09,
+            -60.6390225783282
+          ],
+          [
+            -91.86987338344969,
+            0.09,
+            -60.9990225783282
+          ]
+        ],
+        "visibleSpans": [
+          [
+            0.12,
+            0.27,
+            0.46
+          ],
+          [
+            0.12,
+            0.27,
+            0.46,
+            0.64
+          ]
+        ],
+        "quality": 18.909
+      },
+      "cross-view-14-south-west": {
+        "eye": [
+          -113.16730107532804,
+          1.712,
+          -30.86715662760478
+        ],
+        "aim": [
+          -109.428,
+          4.8,
+          -37.998
+        ],
+        "f": 76,
+        "sourceFit": [
+          [
+            -113.16730107532804,
+            0.012,
+            -30.86715662760478
+          ],
+          [
+            -112.98730107532803,
+            0.012,
+            -30.86715662760478
+          ],
+          [
+            -113.34730107532805,
+            0.012,
+            -30.86715662760478
+          ],
+          [
+            -113.16730107532804,
+            0.012,
+            -30.68715662760478
+          ],
+          [
+            -113.16730107532804,
+            0.012,
+            -31.047156627604778
+          ]
+        ],
+        "visibleSpans": [
+          [
+            0.12,
+            0.27,
+            0.46,
+            0.64
+          ],
+          [
+            0.12,
+            0.27,
+            0.46,
+            0.64
+          ]
+        ],
+        "quality": 20.312
+      },
+      "cross-view-15-north-west": {
+        "eye": [
+          -100.42991191778079,
+          1.7,
+          -61.50530791857981
+        ],
+        "aim": [
+          -88.756,
+          3.96,
+          -56.674
+        ],
+        "f": 70,
+        "sourceFit": [
+          [
+            -100.42991191778079,
+            0,
+            -61.50530791857981
+          ],
+          [
+            -100.24991191778078,
+            0,
+            -61.50530791857981
+          ],
+          [
+            -100.60991191778079,
+            0,
+            -61.50530791857981
+          ],
+          [
+            -100.42991191778079,
+            0,
+            -61.32530791857981
+          ],
+          [
+            -100.42991191778079,
+            0,
+            -61.68530791857981
+          ]
+        ],
+        "visibleSpans": [
+          [
+            0.12,
+            0.27
+          ],
+          [
+            0.12,
+            0.27,
+            0.46,
+            0.64
+          ]
+        ],
+        "quality": 17.301
+      },
+      "cross-view-23-south-east": {
+        "eye": [
+          -72.1440841461886,
+          1.712,
+          -17.074989372254493
+        ],
+        "aim": [
+          -79.736,
+          3.96,
+          -21.572000000000003
+        ],
+        "f": 76,
+        "sourceFit": [
+          [
+            -72.1440841461886,
+            0.012,
+            -17.074989372254493
+          ],
+          [
+            -71.9640841461886,
+            0.012,
+            -17.074989372254493
+          ],
+          [
+            -72.32408414618861,
+            0.012,
+            -17.074989372254493
+          ],
+          [
+            -72.1440841461886,
+            0.012,
+            -16.894989372254493
+          ],
+          [
+            -72.1440841461886,
+            0.012,
+            -17.254989372254492
+          ]
+        ],
+        "visibleSpans": [
+          [
+            0.12,
+            0.27,
+            0.46,
+            0.64
+          ],
+          [
+            0.12,
+            0.27,
+            0.46,
+            0.64
+          ]
+        ],
+        "quality": 21.11
+      },
+      "cross-view-25-south-east": {
+        "eye": [
+          -35.25737453191624,
+          1.79,
+          -4.811503866806811
+        ],
+        "aim": [
+          -44.736,
+          3.96,
+          -22.408
+        ],
+        "f": 65,
+        "sourceFit": [
+          [
+            -35.25737453191624,
+            0.09,
+            -4.811503866806811
+          ],
+          [
+            -35.07737453191624,
+            0.09,
+            -4.811503866806811
+          ],
+          [
+            -35.43737453191624,
+            0.09,
+            -4.811503866806811
+          ],
+          [
+            -35.25737453191624,
+            0.09,
+            -4.631503866806812
+          ],
+          [
+            -35.25737453191624,
+            0.0985,
+            -4.991503866806811
+          ]
+        ],
+        "visibleSpans": [
+          [
+            0.12,
+            0.27,
+            0.46,
+            0.64
+          ],
+          [
+            0.12,
+            0.27,
+            0.46,
+            0.64
+          ]
+        ],
+        "quality": 23.588
+      },
+      "cross-view-26-south-west": {
+        "eye": [
+          -36.74262546808376,
+          1.79,
+          -4.811503866806811
+        ],
+        "aim": [
+          -26.116,
+          2.64,
+          -22.244
+        ],
+        "f": 65,
+        "sourceFit": [
+          [
+            -36.74262546808376,
+            0.09,
+            -4.811503866806811
+          ],
+          [
+            -36.56262546808376,
+            0.09,
+            -4.811503866806811
+          ],
+          [
+            -36.92262546808376,
+            0.09,
+            -4.811503866806811
+          ],
+          [
+            -36.74262546808376,
+            0.09,
+            -4.631503866806812
+          ],
+          [
+            -36.74262546808376,
+            0.0985,
+            -4.991503866806811
+          ]
+        ],
+        "visibleSpans": [
+          [
+            0.12,
+            0.27,
+            0.46,
+            0.64
+          ],
+          [
+            0.12,
+            0.27,
+            0.46,
+            0.64
+          ]
+        ],
+        "quality": 23.588
+      },
+      "cross-view-32-south-east": {
+        "eye": [
+          -90.03518391478322,
+          1.7,
+          62.75993266651358
+        ],
+        "aim": [
+          -101.572,
+          3.3,
+          57.002
+        ],
+        "f": 70,
+        "sourceFit": [
+          [
+            -90.03518391478322,
+            0,
+            62.75993266651358
+          ],
+          [
+            -89.85518391478321,
+            0,
+            62.75993266651358
+          ],
+          [
+            -90.21518391478322,
+            0,
+            62.75993266651358
+          ],
+          [
+            -90.03518391478322,
+            0,
+            62.93993266651358
+          ],
+          [
+            -90.03518391478322,
+            0,
+            62.57993266651358
+          ]
+        ],
+        "visibleSpans": [
+          [
+            0.12,
+            0.27
+          ],
+          [
+            0.12,
+            0.27,
+            0.46,
+            0.64
+          ]
+        ],
+        "quality": 17.794999999999998
+      },
+      "cross-view-34-north-east": {
+        "eye": [
+          -32.570088082219215,
+          1.79,
+          17.494692081420194
+        ],
+        "aim": [
+          -44.736,
+          3.96,
+          22.408
+        ],
+        "f": 70,
+        "sourceFit": [
+          [
+            -32.570088082219215,
+            0.09,
+            17.494692081420194
+          ],
+          [
+            -32.390088082219215,
+            0.09,
+            17.494692081420194
+          ],
+          [
+            -32.750088082219214,
+            0.09,
+            17.494692081420194
+          ],
+          [
+            -32.570088082219215,
+            0.09,
+            17.674692081420194
+          ],
+          [
+            -32.570088082219215,
+            0.09,
+            17.314692081420194
+          ]
+        ],
+        "visibleSpans": [
+          [
+            0.12,
+            0.27,
+            0.46,
+            0.64
+          ],
+          [
+            0.12,
+            0.27,
+            0.46,
+            0.64
+          ]
+        ],
+        "quality": 22.101
+      },
+      "cross-view-39-south-west": {
+        "eye": [
+          -100.42991191778079,
+          1.7,
+          61.50530791857981
+        ],
+        "aim": [
+          -88.10000000000001,
+          4.8,
+          57.002
+        ],
+        "f": 70,
+        "sourceFit": [
+          [
+            -100.42991191778079,
+            0,
+            61.50530791857981
+          ],
+          [
+            -100.24991191778078,
+            0,
+            61.50530791857981
+          ],
+          [
+            -100.60991191778079,
+            0,
+            61.50530791857981
+          ],
+          [
+            -100.42991191778079,
+            0,
+            61.68530791857981
+          ],
+          [
+            -100.42991191778079,
+            0,
+            61.32530791857981
+          ]
+        ],
+        "visibleSpans": [
+          [
+            0.12,
+            0.27
+          ],
+          [
+            0.12,
+            0.27,
+            0.46,
+            0.64
+          ]
+        ],
+        "quality": 17.301
+      },
+      "cross-view-41-north-west": {
+        "eye": [
+          -64.8559158538114,
+          1.712,
+          45.57498937225449
+        ],
+        "aim": [
+          -56.608000000000004,
+          4.8,
+          49.826
+        ],
+        "f": 76,
+        "sourceFit": [
+          [
+            -64.8559158538114,
+            0.012,
+            45.57498937225449
+          ],
+          [
+            -64.67591585381139,
+            0.012,
+            45.57498937225449
+          ],
+          [
+            -65.0359158538114,
+            0.012,
+            45.57498937225449
+          ],
+          [
+            -64.8559158538114,
+            0.012,
+            45.75498937225449
+          ]
+        ],
+        "visibleSpans": [
+          [
+            0.12,
+            0.27,
+            0.46,
+            0.64
+          ],
+          [
+            0.12,
+            0.27,
+            0.46,
+            0.64
+          ]
+        ],
+        "quality": 20.86
+      }
+    },
+    "noSeats": [
+      "cross-view-1-north-east",
+      "cross-view-2-south-east",
+      "cross-view-6-north-east",
+      "cross-view-6-south-west",
+      "cross-view-6-north-west",
+      "cross-view-7-north-east",
+      "cross-view-7-south-east",
+      "cross-view-8-north-east",
+      "cross-view-8-south-east",
+      "cross-view-9-north-east",
+      "cross-view-9-south-east",
+      "cross-view-10-north-east",
+      "cross-view-10-south-east",
+      "cross-view-10-south-west",
+      "cross-view-10-north-west",
+      "cross-view-11-north-east",
+      "cross-view-11-south-west",
+      "cross-view-11-north-west",
+      "cross-view-12-south-west",
+      "cross-view-12-north-west",
+      "cross-view-13-south-west",
+      "cross-view-13-north-west",
+      "cross-view-14-north-west",
+      "cross-view-15-north-east",
+      "cross-view-15-south-east",
+      "cross-view-16-north-east",
+      "cross-view-16-south-east",
+      "cross-view-16-south-west",
+      "cross-view-16-north-west",
+      "cross-view-17-north-east",
+      "cross-view-17-south-east",
+      "cross-view-17-south-west",
+      "cross-view-17-north-west",
+      "cross-view-18-north-east",
+      "cross-view-18-south-west",
+      "cross-view-18-north-west",
+      "cross-view-19-north-east",
+      "cross-view-19-south-east",
+      "cross-view-20-north-east",
+      "cross-view-20-south-east",
+      "cross-view-20-south-west",
+      "cross-view-20-north-west",
+      "cross-view-21-north-east",
+      "cross-view-21-south-east",
+      "cross-view-21-north-west",
+      "cross-view-22-south-west",
+      "cross-view-22-north-west",
+      "cross-view-24-north-east",
+      "cross-view-24-south-east",
+      "cross-view-24-south-west",
+      "cross-view-25-south-west",
+      "cross-view-25-north-west",
+      "cross-view-26-north-east",
+      "cross-view-26-south-east",
+      "cross-view-27-north-east",
+      "cross-view-27-south-east",
+      "cross-view-27-south-west",
+      "cross-view-27-north-west",
+      "cross-view-28-south-west",
+      "cross-view-29-north-east",
+      "cross-view-29-south-east",
+      "cross-view-29-south-west",
+      "cross-view-29-north-west",
+      "cross-view-30-south-west",
+      "cross-view-30-north-west",
+      "cross-view-31-north-east",
+      "cross-view-31-south-east",
+      "cross-view-31-south-west",
+      "cross-view-31-north-west",
+      "cross-view-32-south-west",
+      "cross-view-32-north-west",
+      "cross-view-34-north-west",
+      "cross-view-36-south-east",
+      "cross-view-36-south-west",
+      "cross-view-37-south-east",
+      "cross-view-37-south-west",
+      "cross-view-38-south-west",
+      "cross-view-38-north-west",
+      "cross-view-39-north-east",
+      "cross-view-39-south-east",
+      "cross-view-40-south-east",
+      "cross-view-40-south-west",
+      "cross-view-40-north-west",
+      "cross-view-41-south-east",
+      "cross-view-41-south-west",
+      "cross-view-42-north-east",
+      "cross-view-42-south-east",
+      "cross-view-42-south-west",
+      "cross-view-43-north-east",
+      "cross-view-43-south-east",
+      "cross-view-44-north-east",
+      "cross-view-44-south-east",
+      "cross-view-44-south-west"
+    ]
+  },
+  "exactIndependentPortraitByteMatch": true,
+  "originalGroundSamples": 1929,
+  "reviewed": [
+    {
+      "key": "cross-view-3-north-west",
+      "lot": "W0b-LOT-03",
+      "face": "north-west",
+      "seat": {
+        "name": "cross-view-3-north-west",
+        "eye": [
+          -98.42991191778079,
+          1.77,
+          -20.505307918579806
+        ],
+        "target": [
+          -86.264,
+          3.08,
+          -15.591999999999999
+        ],
+        "ground": 0.07000000029802333
+      },
+      "beforeLedgerScore": "",
+      "freshGrade": "4.4",
+      "notes": "Both stone-and-lime walls, their original windows and ground corner read on both layouts. Empty pale joints and a bright eave seam keep the corner below five.",
+      "desktopSha256": "c420aac77e920dac8bdd6d4906eade7b04c9c43a196bdecf48bf03d7e38bd29c",
+      "portraitSha256": "2c90b07f562d32278d0de5f56aea5d7ecdbdec410b06d5b00ea2dc494a508f26"
+    },
+    {
+      "key": "cross-view-4-south-east",
+      "lot": "W0b-LOT-04",
+      "face": "south-east",
+      "seat": {
+        "name": "cross-view-4-south-east",
+        "eye": [
+          -68.03268688214857,
+          1.712,
+          28.846350711107025
+        ],
+        "target": [
+          -77.736,
+          3.08,
+          15.591999999999999
+        ],
+        "ground": 0.012000000104308128
+      },
+      "beforeLedgerScore": "",
+      "freshGrade": "4.7",
+      "notes": "Both legs of the Joinery turn read around the glazed rear workfloor. The two paved strips still look detached from the surrounding yard in places.",
+      "desktopSha256": "6baed4372e1eb199731b9bcc996152031f84fe3043cf26f297a41b1fd5755807",
+      "portraitSha256": "b1cfd3387ccc134a7866be6c5be394e2f805b85739889e24a9ae9d13d8ba7e9e"
+    },
+    {
+      "key": "cross-view-4-south-west",
+      "lot": "W0b-LOT-04",
+      "face": "south-west",
+      "seat": {
+        "name": "cross-view-4-south-west",
+        "eye": [
+          -97.11868899473168,
+          1.77,
+          23.29051853600167
+        ],
+        "target": [
+          -86.264,
+          3.08,
+          15.591999999999999
+        ],
+        "ground": 0.07000000029802322
+      },
+      "beforeLedgerScore": "",
+      "freshGrade": "4.3",
+      "notes": "The new timber rear workfloor and older west return are readable on both layouts. A pale dead apron and the mostly blank west side lower the full corner.",
+      "desktopSha256": "47e4d89431d12ae3bb406bcb275060297d05e0fe6a783c2999816ea6a0b8e7d4",
+      "portraitSha256": "78b0c8144fa14eac5401616f5f3b72fc3b639102b97ad4143b9f4ca1742d7cf5"
+    },
+    {
+      "key": "cross-view-8-north-west",
+      "lot": "W0b-LOT-08",
+      "face": "north-west",
+      "seat": {
+        "name": "cross-view-8-north-west",
+        "eye": [
+          -23.130126616550307,
+          1.79,
+          -19.819022578328198
+        ],
+        "target": [
+          -14.412,
+          4.8,
+          -15.755999999999998
+        ],
+        "ground": 0.09000000357627869
+      },
+      "beforeLedgerScore": "",
+      "freshGrade": "4.1",
+      "notes": "The high stone tower, window recesses, narrow west return, and ground corner are all legible. A blank lower tower course and pale lane still feel unfinished.",
+      "desktopSha256": "a26e2079e445a4425921d45fee4580b8c4ad566d1516641afe70c43cfeb2f318",
+      "portraitSha256": "f8a0821b727faa7c471456e268a888e93106d1c0adf22a6e8b1ee7c037d20907"
+    },
+    {
+      "key": "cross-view-9-south-west",
+      "lot": "W0b-LOT-09",
+      "face": "south-west",
+      "seat": {
+        "name": "cross-view-9-south-west",
+        "eye": [
+          -23.130126616550307,
+          1.79,
+          19.819022578328198
+        ],
+        "target": [
+          -14.412,
+          4.8,
+          15.755999999999998
+        ],
+        "ground": 0.0900000035762788
+      },
+      "beforeLedgerScore": "",
+      "freshGrade": "4.2",
+      "notes": "Two tower legs and their footing are visible; the grain and repeating arches are legible but the courtyard\u2019s side connection remains bare.",
+      "desktopSha256": "81057195b2b9577ae9fe2f213b25dfe57a9a12524a8941b4f0bb10e967c65322",
+      "portraitSha256": "70f1b1a35a5c26630fbea4c2d35132db288d2371480f4b08c49aa75f5936cf40"
+    },
+    {
+      "key": "cross-view-23-south-east",
+      "lot": "W0b-LOT-23",
+      "face": "south-east",
+      "seat": {
+        "name": "cross-view-23-south-east",
+        "eye": [
+          -72.1440841461886,
+          1.712,
+          -17.074989372254493
+        ],
+        "target": [
+          -79.736,
+          3.96,
+          -21.572000000000003
+        ],
+        "ground": 0.012000000104308128
+      },
+      "beforeLedgerScore": "",
+      "freshGrade": "4.4",
+      "notes": "Timber upper bays and the plain masonry return are readable on both layouts. The corner has a strong upper form but abrupt ground seams around its apron.",
+      "desktopSha256": "f100a46da329e45b3fbaa5ee43d5090a3bec066c1f1d5afda03a68ef7795c816",
+      "portraitSha256": "033d6799210afa2aa7efa75eda1a11d24f4ea3a0a59aec656cfcfc5d86c2439a"
+    },
+    {
+      "key": "cross-view-25-south-east",
+      "lot": "W0b-LOT-25",
+      "face": "south-east",
+      "seat": {
+        "name": "cross-view-25-south-east",
+        "eye": [
+          -35.25737453191624,
+          1.79,
+          -4.811503866806811
+        ],
+        "target": [
+          -44.736,
+          3.96,
+          -22.408
+        ],
+        "ground": 0.0900000035762788
+      },
+      "beforeLedgerScore": "",
+      "freshGrade": null,
+      "notes": "The shelter and large board block enough of the Market House ground frontage that the full corner cannot be judged.",
+      "desktopSha256": "f544990c4f8323cc6d80d4d948570d5eedd9221c21c1120b4f2a5d5f3f251e66",
+      "portraitSha256": "b62ade9bcb4a1ae1958b8ab888ba6fead4f3d2868ffecb9168fbe04a7cb1837b"
+    },
+    {
+      "key": "cross-view-26-south-west",
+      "lot": "W0b-LOT-26",
+      "face": "south-west",
+      "seat": {
+        "name": "cross-view-26-south-west",
+        "eye": [
+          -36.74262546808376,
+          1.79,
+          -4.811503866806811
+        ],
+        "target": [
+          -26.116,
+          2.64,
+          -22.244
+        ],
+        "ground": 0.09000000357627869
+      },
+      "beforeLedgerScore": "",
+      "freshGrade": "4.2",
+      "notes": "Both low trade walls and their lower portal group read in desktop and phone. Their plain upper storey and flat square edge still need work.",
+      "desktopSha256": "0fa205f3af06fd5953f2624f360af6e29ab362c792679a8fd8f05b163d9ea297",
+      "portraitSha256": "92588caee99609ed984da38b2a14c042434e1aa0ad2d5b3883c88cad0585200b"
+    },
+    {
+      "key": "cross-view-34-north-east",
+      "lot": "W0b-LOT-34",
+      "face": "north-east",
+      "seat": {
+        "name": "cross-view-34-north-east",
+        "eye": [
+          -32.570088082219215,
+          1.79,
+          17.494692081420194
+        ],
+        "target": [
+          -44.736,
+          3.96,
+          22.408
+        ],
+        "ground": 0.0900000035762788
+      },
+      "beforeLedgerScore": "",
+      "freshGrade": null,
+      "notes": "The tall civic board blocks the east leg and its lower joint on the phone view; keep the full corner ungraded.",
+      "desktopSha256": "622d5c66a3211043279d015bf1bfee1c3affd42f6eebb11dedded31e615b3e57",
+      "portraitSha256": "6a3aab83ed58ed5ac8a869aa01b1209b5df3e4c8f74391f829d178ff46ba8e7c"
+    },
+    {
+      "key": "cross-view-41-north-west",
+      "lot": "W0b-LOT-41",
+      "face": "north-west",
+      "seat": {
+        "name": "cross-view-41-north-west",
+        "eye": [
+          -64.8559158538114,
+          1.712,
+          45.57498937225449
+        ],
+        "target": [
+          -56.608000000000004,
+          4.8,
+          49.826
+        ],
+        "ground": 0.012000000104308128
+      },
+      "beforeLedgerScore": "",
+      "freshGrade": "4.0",
+      "notes": "The shaded alley angle exposes both walls and the footing on both layouts. Roof edge is partly cropped on phone, but the blank lower render and unfinished wall-foot connection are clearly visible.",
+      "desktopSha256": "e091be061570e8b5c1d46559baee1e6c6b470e586b5106599f2250179f866ac5",
+      "portraitSha256": "f17430de058a7ab481485aef8efa1623feca8c26608eaa9f16da8f1a0bdf4b06"
+    }
+  ]
+}
