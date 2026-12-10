@@ -1,3 +1,4 @@
+import {buildRearTradeUpper} from './two-trade-rear-walls.mjs';
 import {parkWorkingCanopy} from './park-working-canopies.mjs';
 import {buildParkWorkroomCorner,dyeNorthWestCorner} from './park-workroom-corners.mjs';
 import {buildFountainGable} from './range-fountain-roof.mjs';
@@ -423,7 +424,7 @@ import {dyeWorkhouseWest} from './park-workshop-returns.mjs';
 import {alleyWorkshop} from './south-alley-workbays.mjs';
 import {dyersSide,dyersApron} from './park-dyers-side.mjs';
 
-export function rebuildSouthWard({scene,base,lots,floorY,clothCourt=false,parkLaneHouses=false,twoServiceFaces=false,parkDrying=false,parkSoffit=false,parkCornerAttic=false,clothLoadingBay=false,seatedVatsLoft=false,parkDyersSide=false,loadingSaddles=false,parkNorthWorkrooms=false,parkLaneMassing=false,southAlleyBays=false,parkWorkshopReturns=false,parkWorkroomCorners=false,parkWorkingCanopies=false}){
+export function rebuildSouthWard({scene,base,lots,floorY,clothCourt=false,parkLaneHouses=false,twoServiceFaces=false,parkDrying=false,parkSoffit=false,parkCornerAttic=false,clothLoadingBay=false,seatedVatsLoft=false,parkDyersSide=false,loadingSaddles=false,parkNorthWorkrooms=false,parkLaneMassing=false,southAlleyBays=false,parkWorkshopReturns=false,parkWorkroomCorners=false,parkWorkingCanopies=false,twoTradeRearWalls=false}){
  const residents=new Map(),selected=[];
  base.traverse(o=>{if(!o.isMesh)return;const lot=tag(o,base);if(ids.has(lot)){selected.push(o);residents.set(lot,(residents.get(lot)??0)+1);}});
  if(residents.size!==4)throw Error('Exact original four lots not found');
@@ -476,6 +477,14 @@ export function rebuildSouthWard({scene,base,lots,floorY,clothCourt=false,parkLa
      if(works)parkDryingFaces.push(parkDryingOriel({d:q,t:T0,w:width,h:z.h,prism,surf,cornerAttic:parkCornerAttic}));
    }
    else if(parkDyersSide&&s.id===28&&side==='east')sideWork.push(dyersSide({d:q,t:T0,w:width,h:z.h,s,frontWall,prism,surf,recessGallery:parkLaneMassing}));
+   else if(twoTradeRearWalls&&s.id===27&&side==='north'){
+    const split=3.37;
+    const rear=q.preserveShading(count=>frontWall(count,width,z.h,T0,s,{doors:true,back:true}),()=>{
+     frontWall(q,width,split,T0,{...s,sets:[]},{doors:true,back:true});
+     return buildRearTradeUpper({d:q,t:T0,w:width,h:z.h,split,face:side,prism,surf,id:27});
+    });
+    workrooms.push(rear);
+   }
    else if(clothLoadingBay&&clothCourt&&s.id===27&&side==='south')clothLoading.push(seatClothLoadingBay({d:q,t:T0,w:width,h:z.h,s,shop:shopOpening(s.id),frontWall,prism,surf,floorY}));
    else frontWall(q,width,z.h,T0,s,{doors:side==='north'||side==='south',back:(s.front===1?side==='north':side==='south'),short:side==='east'||side==='west',shop:clothCourt&&side===(s.front===1?'south':'north')?shopOpening(s.id):null});
    if(parkWorkingCanopies&&((s.id===28&&side==='west')||(s.id===30&&side==='north'))){

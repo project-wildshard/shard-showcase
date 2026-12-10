@@ -1,0 +1,241 @@
+{
+  "scope": "Rebuilt three upper elevations at Stable and Cloth Court, preserving the original lower doors and roofs. Matched walking-height desktop and phone Chromium.",
+  "nativeAssetSHA256": "a44a46cd472c11b2a37b78fbdeda7a6908b6e754af8f4a458a150fb395c0f2f5",
+  "routeProbeSamples": 1929,
+  "canonicalPortraitMatches": true,
+  "geometryTest": {
+    "apertureDepthRays": 40,
+    "wallBearingRays": 5,
+    "retainedGroundFloorRays": 72
+  },
+  "scene": {
+    "stable": [
+      {
+        "gallery": {
+          "lot": 26,
+          "face": "south",
+          "apertures": [
+            [
+              -5.252,
+              3.32,
+              3.82,
+              5.54,
+              0
+            ],
+            [
+              4.141,
+              5.04,
+              3.72,
+              5.61,
+              0
+            ]
+          ],
+          "minimumSill": 3.72,
+          "insetDepth": 0.443,
+          "maximumProjection": 0.361,
+          "split": 3.39,
+          "keptRoof": true,
+          "keptLowerDoors": true
+        },
+        "lot": 26,
+        "face": "south",
+        "trade": "weighing room",
+        "lowerOpenings": 3,
+        "upperOpenings": 0,
+        "masonryBlocks": 264,
+        "centerDoor": true,
+        "wallPlane": [
+          -19.5,
+          0,
+          -20.4
+        ],
+        "maximumProjection": 0.245
+      },
+      {
+        "gallery": {
+          "lot": 26,
+          "face": "west",
+          "apertures": [
+            [
+              0,
+              4.79,
+              3.74,
+              5.58,
+              0
+            ]
+          ],
+          "minimumSill": 3.74,
+          "insetDepth": 0.443,
+          "maximumProjection": 0.361,
+          "split": 3.39,
+          "keptRoof": true,
+          "keptLowerDoors": true
+        },
+        "lot": 26,
+        "face": "west",
+        "trade": "weighing room",
+        "lowerOpenings": 2,
+        "upperOpenings": 0,
+        "masonryBlocks": 125,
+        "centerDoor": false,
+        "wallPlane": [
+          -29.6,
+          0,
+          -25.5
+        ],
+        "maximumProjection": 0.245
+      }
+    ],
+    "cloth": {
+      "lot": 27,
+      "face": "north",
+      "apertures": [
+        [
+          -3.0387999999999997,
+          3.68,
+          3.57,
+          6.81,
+          0.55
+        ],
+        [
+          2.8968,
+          3.92,
+          3.48,
+          6.86,
+          0.63
+        ]
+      ],
+      "minimumSill": 3.48,
+      "insetDepth": 0.443,
+      "maximumProjection": 0.421,
+      "split": 3.37,
+      "keptRoof": true,
+      "keptLowerDoors": true
+    }
+  },
+  "parentArt": "8d816cd6e8b52eb57082747d6a23bd26e0f8ccd6",
+  "cameraSupport": {
+    "cross-view-26-south-west": {
+      "eye": [
+        -36.74262546808376,
+        1.79,
+        -4.811503866806811
+      ],
+      "aim": [
+        -26.116,
+        2.64,
+        -22.244
+      ],
+      "f": 65,
+      "ground": 0.09000000357627869
+    },
+    "street-lot-27-north": {
+      "eye": [
+        -126.6,
+        1.712000000104308,
+        14.9
+      ],
+      "aim": [
+        -122.65,
+        2.85,
+        20
+      ],
+      "f": 72,
+      "ground": 0.012000000104308128
+    }
+  },
+  "frames": {
+    "cross-view-26-south-west": {
+      "desktop": {
+        "beforeSHA256": "d37308577dbe17707c0069681b11eb33d7e86e2dfeab4d4692fcc3c94283c32e",
+        "afterSHA256": "3cfaf8be34292cd208d93c745d997f212bb8ba7ffcb6cb49d93f61ed9c84224f",
+        "changedRgbPixels": 33247,
+        "exactRgbUnchanged": false,
+        "bounds": [
+          237,
+          254,
+          940,
+          457
+        ]
+      },
+      "portrait": {
+        "beforeSHA256": "8eebb1e3bfaff96283f88c8f5fd13003a8d912398ba55ef4a7b9a7e6624fd4d8",
+        "afterSHA256": "a98cd182cec794d0cfd9aabe66524c3c2db6b45c110d3c7d9001c81935cee1a8",
+        "changedRgbPixels": 28045,
+        "exactRgbUnchanged": false,
+        "bounds": [
+          22,
+          261,
+          389,
+          401
+        ]
+      }
+    },
+    "street-lot-27-north": {
+      "desktop": {
+        "beforeSHA256": "f42dd49dd083f66218df7b341fdbb3c835372b75ea09de47676dcf32a64df1fd",
+        "afterSHA256": "5ddb5ce5467bdee48ee77ea487aca0635ad8b1bc68e53cad2465e7009a0eb95d",
+        "changedRgbPixels": 167243,
+        "exactRgbUnchanged": false,
+        "bounds": [
+          340,
+          0,
+          1247,
+          619
+        ]
+      },
+      "portrait": {
+        "beforeSHA256": "038ae33d7b148db69db8606f054b0d54100ebca2097aeb5dc2cd56eccca5ecc8",
+        "afterSHA256": "1dc82e188ebd64a2bb37a33fd3fccbba6b677359ce8ed42da1c839023aaf2ddd",
+        "changedRgbPixels": 103600,
+        "exactRgbUnchanged": false,
+        "bounds": [
+          0,
+          0,
+          389,
+          538
+        ]
+      }
+    },
+    "town-park": {
+      "desktop": {
+        "beforeSHA256": "893165df887161a895d2cbdbad041f676f5539bb517e170ba9affb75a4428577",
+        "afterSHA256": "893165df887161a895d2cbdbad041f676f5539bb517e170ba9affb75a4428577",
+        "changedRgbPixels": 0,
+        "exactRgbUnchanged": true,
+        "bounds": null
+      },
+      "portrait": {
+        "beforeSHA256": "7372ab9fbd03f6f3b983587684739df297b1454246a8f4835b1cbbba811df694",
+        "afterSHA256": "7372ab9fbd03f6f3b983587684739df297b1454246a8f4835b1cbbba811df694",
+        "changedRgbPixels": 0,
+        "exactRgbUnchanged": true,
+        "bounds": null
+      }
+    }
+  },
+  "regrades": [
+    {
+      "lot": "W0b-LOT-26",
+      "facet": "south-west",
+      "key": "cross-view-26-south-west",
+      "before": 4.2,
+      "after": 4.5,
+      "reason": "The weighing loft now reads along both upper walls from the square; the foreground paving and building silhouette remain too uniform."
+    },
+    {
+      "lot": "W0b-LOT-27",
+      "facet": "north",
+      "key": "street-lot-27-north",
+      "before": 4.0,
+      "after": 4.4,
+      "reason": "Deep masonry arches replace the repeated framed boxes while the door stays put. The unpaved alley, blank lower wall and dark glazing still read as placeholders."
+    }
+  ],
+  "coverage": {
+    "total": 426,
+    "belowFive": 234,
+    "ungraded": 192,
+    "cleared": 0
+  }
+}

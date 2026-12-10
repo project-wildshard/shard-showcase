@@ -2215,3 +2215,17 @@ unaltered. Use `&market-roof-review` for the same supported player-height views.
 Run `node demos/west-town-breadth/market-street-saddles-test.mjs` to check
 material scope, measured supports and boundary controls. See
 `market-street-saddles-proof.json` for paired desktop and phone evidence.
+
+### Stable and Cloth Court rear elevations
+
+Add `&two-trade-rear-walls` to the joined town-walk review alongside
+`&stable-trade-base`. The south and west walls of lot 26 have a fitted
+weighing loft instead of the row of small upper windows. The lot 27 north
+wall gets two deep arched cloth bays, not a second copy of its shop front.
+The original door, lower portals and roof geometry stay in place.
+
+Use `&two-trade-rear-review` for the fixed Cloth Court north camera; the
+Stable corner uses the existing `cross-view-26-south-west` view. Run
+`node demos/west-town-breadth/two-trade-rear-walls-test.mjs` to verify aperture
+depth, solid edges and unchanged lower entrances. See the paired captures in
+`two-trade-rear-walls-proof.json`.
