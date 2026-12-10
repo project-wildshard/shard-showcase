@@ -1,3 +1,4 @@
+import {buildRangeGardenLoft} from './range-garden-loft.mjs';
 import {groundWaterCourtFace} from './range-drinking-courts.mjs';
 import {pumpUpperWorks} from './south-trade-masses.mjs';
 import {carveRangeHallNorth} from './range-hall-return.mjs';
@@ -177,11 +178,11 @@ function rangeCartSurface(d,floorY){
  }
  return {stones,footing,bounds:[x0,z0,x1,z1],maxRaise:.030};
 }
-export function rebuildRangeWatercourt({scene,base,lots,floorY,fittedRoofs=false,fittedEastRoofs=false,tradeBase=false,pumpNorth=false,hallNorth=false,pumpEast=false,waterCourtFacades=false,tradeEaveBearings=false}){
+export function rebuildRangeWatercourt({scene,base,lots,floorY,fittedRoofs=false,fittedEastRoofs=false,tradeBase=false,pumpNorth=false,hallNorth=false,pumpEast=false,waterCourtFacades=false,tradeEaveBearings=false,rangeGardenLoft=false}){
  const ids=new Set(plans.map(o=>o.id)),counts=new Map(),donor=[];
  base.traverse(o=>{if(o.isMesh&&ids.has(tag(o,base))){const id=tag(o,base);counts.set(id,(counts.get(id)??0)+1);donor.push(o);}});
  if(counts.size!==5)throw Error('Missing watercourt lots in source');
- const tradeFaces=[],pumpNorthWalls=[],hallNorthWalls=[],pumpEastWalls=[],courtWaterWalls=[];
+ const tradeFaces=[],pumpNorthWalls=[],hallNorthWalls=[],pumpEastWalls=[],courtWaterWalls=[],gardenLoft=[];
  const d=drafter(),build=[],clock={value:0};
  const pool=new T.MeshPhysicalMaterial({color:0x515f53,roughness:.247,metalness:.19,clearcoat:.61,clearcoatRoughness:.31});
  pool.customProgramCacheKey=()=> 'range-pool-wind-loop-v1';
@@ -204,7 +205,8 @@ export function rebuildRangeWatercourt({scene,base,lots,floorY,fittedRoofs=false
     ['north',Math.PI,cx,l.z0+.4,w],['south',0,cx,l.z1-.4,w],['east',Math.PI*.5,l.x1-.4,cz,k],['west',-Math.PI*.5,l.x0+.4,cz,k]
   ]){
    const t=new T.Matrix4().makeRotationY(yaw).setPosition(x,0,z);
-   if(face===s.face){
+   if(rangeGardenLoft&&s.id===41&&face==='east')gardenLoft.push(buildRangeGardenLoft({d,t,w:ww,h:l.h,prism,surf}));
+   else if(face===s.face){
     const pump=pumpEast&&s.id===34,water=waterCourtFacades&&(s.id===38||s.id===43);
     const r=rangeFace(d,ww,l.h,s,t,liquid,pump||water);
     if(r)(pump?pumpEastWalls:courtWaterWalls).push(r);
@@ -226,5 +228,5 @@ export function rebuildRangeWatercourt({scene,base,lots,floorY,fittedRoofs=false
  const triangles=d.attach(g);g.add(waterGroup);
  for(const o of donor)o.visible=false;
  scene.add(g);
- return {...(courtWaterWalls.length?{courtWaterWalls}:{}),...(pumpEastWalls.length?{pumpEastWalls}:{}),...(hallNorthWalls.length?{hallNorthWalls}:{}),...(pumpNorthWalls.length?{pumpNorthWalls}:{}),...(tradeFaces.length?{tradeFaces}:{}),build,bearings,cartway,route,triangles,waterMeshes:waterGroup.children.length,waterClock:clock,originalMeshes:donor.length,nativeGeometryChanged:false,collidersChanged:false};
+ return {...(gardenLoft.length?{gardenLoft}:{}),...(courtWaterWalls.length?{courtWaterWalls}:{}),...(pumpEastWalls.length?{pumpEastWalls}:{}),...(hallNorthWalls.length?{hallNorthWalls}:{}),...(pumpNorthWalls.length?{pumpNorthWalls}:{}),...(tradeFaces.length?{tradeFaces}:{}),build,bearings,cartway,route,triangles,waterMeshes:waterGroup.children.length,waterClock:clock,originalMeshes:donor.length,nativeGeometryChanged:false,collidersChanged:false};
 }

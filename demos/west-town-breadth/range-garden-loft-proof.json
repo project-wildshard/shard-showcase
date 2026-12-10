@@ -1,0 +1,103 @@
+{
+  "scope": "Replace nine stock windows with a two-storey conservatory aperture, stepped stone wings, high arched vents, and an ashlar base. Preserve the two original loading door rectangles, old roof, source grade and collision.",
+  "unchangedTownFloorSamples": 1929,
+  "evidence": "matched player-height Chromium and independently repeated original portrait renderer; staged review only",
+  "captures": {
+    "desktop": {
+      "measurements": {
+        "lot": 41,
+        "face": "east",
+        "originalDoorRects": [
+          [
+            -2.461,
+            1.277,
+            1.95,
+            1.92
+          ],
+          [
+            2.5786999999999995,
+            1.28,
+            1.68,
+            1.72
+          ]
+        ],
+        "clayRoofRetained": true,
+        "originalCollision": true,
+        "masonryCourses": 89,
+        "glazingPanes": 21,
+        "upperLunettes": 3,
+        "ventBanks": 4,
+        "maxProjection": 0.33
+      },
+      "views": [
+        {
+          "view": "street-lot-41-east",
+          "seat": {
+            "name": "street-lot-41-east",
+            "eye": [
+              -31.5,
+              1.77,
+              53.25
+            ],
+            "target": [
+              -42,
+              3.22,
+              53.25
+            ],
+            "ground": 0.07000000029802311
+          },
+          "beforeSha256": "60a53773c98e82a589afaecdece3584caa76e1970719640cc970a95d3798ef5f",
+          "afterSha256": "24e4444421ff1071259589fb4b581fb2c74aff0b7b3c89b5583a63cf9f94d4c5"
+        }
+      ]
+    },
+    "portrait": {
+      "measurements": {
+        "lot": 41,
+        "face": "east",
+        "originalDoorRects": [
+          [
+            -2.461,
+            1.277,
+            1.95,
+            1.92
+          ],
+          [
+            2.5786999999999995,
+            1.28,
+            1.68,
+            1.72
+          ]
+        ],
+        "clayRoofRetained": true,
+        "originalCollision": true,
+        "masonryCourses": 89,
+        "glazingPanes": 21,
+        "upperLunettes": 3,
+        "ventBanks": 4,
+        "maxProjection": 0.33
+      },
+      "views": [
+        {
+          "view": "street-lot-41-east",
+          "seat": {
+            "name": "street-lot-41-east",
+            "eye": [
+              -31.5,
+              1.77,
+              53.25
+            ],
+            "target": [
+              -42,
+              3.22,
+              53.25
+            ],
+            "ground": 0.07000000029802311
+          },
+          "beforeSha256": "638ffc44bf8a8d85fe3c142073c883bd3d93e5ad94993893c2c55839ea695b10",
+          "afterSha256": "f3b794300a6cda49a0ad310424ebfdee76d191458c11c6aa66fc0b67d3fb4dd4"
+        }
+      ]
+    }
+  }
+}

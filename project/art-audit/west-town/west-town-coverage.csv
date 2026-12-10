@@ -329,7 +329,7 @@ W0b-LOT-40,house 40,house,-70.0,1.7,53.75,south-east,to verify,,,,5,unreviewed
 W0b-LOT-40,house 40,house,-70.0,1.7,53.75,south-west,to verify,,,,5,unreviewed
 W0b-LOT-40,house 40,house,-70.0,1.7,53.75,north-west,to verify,,,,5,unreviewed
 W0b-LOT-41,house 41,house,-51.0,1.7,53.25,north,to verify,,,,5,unreviewed
-W0b-LOT-41,house 41,house,-51.0,1.7,53.25,east,"Matched supported Chromium; Existing rectangular windows repeat at every level above a flat two-shutter plinth, not a distinct garden-loft silhouette.",west-town-breadth/weak-elevations-recheck-proof.json:street-lot-41-east desktop,west-town-breadth/weak-elevations-recheck-proof.json:street-lot-41-east portrait,3.9,5,"sampled, below tier"
+W0b-LOT-41,house 41,house,-51.0,1.7,53.25,east,matched player-height Chromium on original support,west-town-breadth/range-garden-loft-proof.json:street-lot-41-east desktop,west-town-breadth/range-garden-loft-proof.json:street-lot-41-east portrait,4.7,5,"sampled, below tier"
 W0b-LOT-41,house 41,house,-51.0,1.7,53.25,south,to verify,,,,5,unreviewed
 W0b-LOT-41,house 41,house,-51.0,1.7,53.25,west,to verify,,,,5,unreviewed
 W0b-LOT-41,house 41,house,-51.0,1.7,53.25,north-east,staged player-height; one survey angle,west-town-breadth/lot-survey-proof.json:lot-41-north-east desktop,west-town-breadth/lot-survey-proof.json:lot-41-north-east portrait,4,5,"sampled, below tier"

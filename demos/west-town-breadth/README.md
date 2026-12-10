@@ -1385,3 +1385,9 @@ Matched evidence and geometry/material audit: delivery-alley-walls-proof.json.
 ### W168 Weak street elevations rechecked
 
 Refresh the supported street angles for Houses 11 and 27 south and the Range Loft east. Uses original collision support and independently repeated portrait captures. Updates the inspection record, not any scenery.
+
+### W169 Rebuild Range Loft 41 around a recessed conservatory
+
+Add &range-garden-loft to the preceding joined review checkpoints. Replace nine stock windows with a two-storey conservatory aperture, stepped stone wings, high arched vents, and an ashlar base. Preserve the two original loading door rectangles, old roof, source grade and collision.
+
+Matched evidence and geometry/material audit: range-garden-loft-proof.json.
