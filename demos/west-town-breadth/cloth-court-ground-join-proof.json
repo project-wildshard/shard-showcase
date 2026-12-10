@@ -1,0 +1,563 @@
+{
+  "scope": "Joined both Cloth Court north approaches to the wall bases with fitted flagstones, runoff courses, and a corner footing. Native ground and collision unchanged. Matched walking-height Chromium.",
+  "nativeAssetSHA256": "a44a46cd472c11b2a37b78fbdeda7a6908b6e754af8f4a458a150fb395c0f2f5",
+  "routeProbeSamples": 1929,
+  "canonicalPortraitMatches": true,
+  "geometryTest": {
+    "originalMeshIdentities": 3025,
+    "contactRays": 30,
+    "unobstructedDoorRays": 21,
+    "aprons": [
+      {
+        "id": "Cloth Court north",
+        "flags": 135,
+        "runoff": 25,
+        "skipped": 56
+      },
+      {
+        "id": "Dyers north turn",
+        "flags": 30,
+        "runoff": 15,
+        "skipped": 13
+      }
+    ],
+    "plinths": [
+      9,
+      9,
+      6,
+      3
+    ]
+  },
+  "scene": {
+    "aprons": [
+      {
+        "id": "Cloth Court north",
+        "flags": 135,
+        "runoff": 25,
+        "skipped": 56,
+        "bed": 160,
+        "supports": [
+          [
+            -126.21976102431165,
+            0.012000000104308128,
+            17.486037549067866
+          ],
+          [
+            -126.21976102431165,
+            0.012000000104308128,
+            19.731772960870472
+          ],
+          [
+            -124.26232061050953,
+            0.012000000104308017,
+            16.69712388364826
+          ],
+          [
+            -124.26232061050953,
+            0.012000000104308128,
+            19.544125783786107
+          ],
+          [
+            -124.26232061050953,
+            0.012000000104308128,
+            19.941581113840947
+          ],
+          [
+            -122.20127206354093,
+            0.012000000104308128,
+            16.727622188259883
+          ],
+          [
+            -122.20127206354093,
+            0.012000000104308128,
+            19.71170462296432
+          ],
+          [
+            -120.6002024989319,
+            0.012000000104308128,
+            16.44495471704019
+          ],
+          [
+            -120.6002024989319,
+            0.012000000104308128,
+            19.71431177315001
+          ],
+          [
+            -120.6002024989319,
+            0.012000000104308128,
+            20.04098844977755
+          ],
+          [
+            -119.14485976109661,
+            0.012000000104308128,
+            19.537055317598075
+          ],
+          [
+            -117.29933056182678,
+            0.012000000104308128,
+            19.673112369918897
+          ],
+          [
+            -115.5508628071997,
+            0.012000000104308128,
+            19.733247408680334
+          ],
+          [
+            -115.5508628071997,
+            0.01200000010430824,
+            20.05096918720991
+          ],
+          [
+            -113.67511741135166,
+            0.012000000104308128,
+            19.53232809228367
+          ],
+          [
+            -113.67511741135166,
+            0.012000000104308128,
+            19.85406228225728
+          ],
+          [
+            -112.48644725852253,
+            0.012000000104308128,
+            19.616427321903245
+          ]
+        ],
+        "maxRenderLift": 0.071
+      },
+      {
+        "id": "Dyers north turn",
+        "flags": 30,
+        "runoff": 15,
+        "skipped": 13,
+        "bed": 45,
+        "supports": [
+          [
+            -112.21765097306351,
+            0.012000000104308017,
+            18.396947421548056
+          ],
+          [
+            -112.21765097306351,
+            0.012000000104308017,
+            18.65189940039145
+          ],
+          [
+            -112.21765097306351,
+            0.012000000104308017,
+            19.01716141824629
+          ],
+          [
+            -110.33908919875897,
+            0.012000000104308128,
+            18.18070488124677
+          ],
+          [
+            -110.33908919875897,
+            0.012000000104308128,
+            18.72306674030785
+          ],
+          [
+            -110.33908919875897,
+            0.01200000010430824,
+            19.051913582210624
+          ],
+          [
+            -108.93765848512443,
+            0.012000000104308017,
+            18.16765599803331
+          ],
+          [
+            -108.93765848512443,
+            0.012000000104308128,
+            18.57654434781113
+          ],
+          [
+            -108.93765848512443,
+            0.01200000010430824,
+            19.006581499551146
+          ],
+          [
+            -107.1978765789489,
+            0.012000000104308017,
+            18.23735118989944
+          ],
+          [
+            -107.1978765789489,
+            0.012000000104308128,
+            18.62482006341211
+          ],
+          [
+            -105.55531670580174,
+            0.012000000104308128,
+            18.33213380865024
+          ],
+          [
+            -105.55531670580174,
+            0.012000000104308128,
+            18.720914158136814
+          ]
+        ],
+        "maxRenderLift": 0.071
+      }
+    ],
+    "plinths": [
+      {
+        "id": "Cloth north west footing",
+        "pieces": 9,
+        "ground": [
+          [
+            -121.15276787645405,
+            0.012000000104308017,
+            20.252
+          ],
+          [
+            -121.89866718899603,
+            0.012000000104308128,
+            20.252
+          ],
+          [
+            -122.6065262942065,
+            0.012000000104308128,
+            20.252
+          ],
+          [
+            -123.27741738847783,
+            0.012000000104308128,
+            20.252
+          ],
+          [
+            -124.0261813170545,
+            0.012000000104308128,
+            20.252
+          ],
+          [
+            -124.69054007944445,
+            0.012000000104308128,
+            20.252
+          ],
+          [
+            -125.2689152246548,
+            0.012000000104308128,
+            20.252
+          ],
+          [
+            -125.90925954679558,
+            0.012000000104308128,
+            20.252
+          ],
+          [
+            -126.40149349134403,
+            0.012000000104308128,
+            20.252
+          ]
+        ],
+        "protectedDoor": true,
+        "maxProjection": 0.125
+      },
+      {
+        "id": "Cloth north east footing",
+        "pieces": 9,
+        "ground": [
+          [
+            -112.79333653484107,
+            0.012000000104308017,
+            20.252
+          ],
+          [
+            -113.47475801598512,
+            0.012000000104308128,
+            20.252
+          ],
+          [
+            -114.12575468458758,
+            0.012000000104308128,
+            20.252
+          ],
+          [
+            -114.7106303970421,
+            0.01200000010430824,
+            20.252
+          ],
+          [
+            -115.3809004004066,
+            0.012000000104308128,
+            20.252
+          ],
+          [
+            -116.13640916834467,
+            0.012000000104308128,
+            20.252
+          ],
+          [
+            -116.89176087256286,
+            0.012000000104308128,
+            20.252
+          ],
+          [
+            -117.5219564050893,
+            0.012000000104308128,
+            20.252
+          ],
+          [
+            -117.9870014940631,
+            0.012000000104308128,
+            20.252
+          ]
+        ],
+        "protectedDoor": true,
+        "maxProjection": 0.125
+      },
+      {
+        "id": "Dyers north footing",
+        "pieces": 6,
+        "ground": [
+          [
+            -107.27564255409882,
+            0.012000000104308128,
+            19.252
+          ],
+          [
+            -107.99987650960642,
+            0.012000000104308128,
+            19.252
+          ],
+          [
+            -108.6825879735159,
+            0.012000000104308128,
+            19.252
+          ],
+          [
+            -109.39935071218007,
+            0.012000000104308128,
+            19.252
+          ],
+          [
+            -110.11293521084593,
+            0.012000000104308128,
+            19.252
+          ],
+          [
+            -110.78393851667414,
+            0.012000000104308128,
+            19.252
+          ]
+        ],
+        "protectedDoor": true,
+        "maxProjection": 0.125
+      },
+      {
+        "id": "Dyers north return footing",
+        "pieces": 3,
+        "ground": [
+          [
+            -102.67308741332025,
+            0.01200000010430824,
+            19.252
+          ],
+          [
+            -103.31936166300902,
+            0.012000000104308128,
+            19.252
+          ],
+          [
+            -103.85127424968877,
+            0.012000000104308128,
+            19.252
+          ]
+        ],
+        "protectedDoor": true,
+        "maxProjection": 0.125
+      }
+    ],
+    "corner": {
+      "publicGapMinimum": 0.68,
+      "lot": 28,
+      "courses": 3,
+      "maxProjection": 0.081
+    },
+    "triangles": {
+      "road": 6680,
+      "limestone": 1964
+    },
+    "blendedGround": "source_ground_plane_and_added_circulation",
+    "geometryAdded": true,
+    "nativeGeometryChanged": false,
+    "nativeCollisionChanged": false
+  },
+  "parentArt": "eb74871e83c11b480df93ce4d345b832d469fdac",
+  "cameraSupport": {
+    "lot-28-north-west": {
+      "eye": [
+        -115.5638181771802,
+        1.712000000104308,
+        18.745441558772843
+      ],
+      "aim": [
+        -112.27,
+        3.12,
+        18.73
+      ],
+      "f": 64,
+      "ground": 0.012000000104308128
+    },
+    "street-lot-27-north": {
+      "eye": [
+        -126.6,
+        1.712000000104308,
+        14.9
+      ],
+      "aim": [
+        -122.65,
+        2.85,
+        20
+      ],
+      "f": 72,
+      "ground": 0.012000000104308128
+    }
+  },
+  "frames": {
+    "street-lot-27-north": {
+      "desktop": {
+        "beforeSHA256": "5ddb5ce5467bdee48ee77ea487aca0635ad8b1bc68e53cad2465e7009a0eb95d",
+        "afterSHA256": "89850df0ff405160a7cbfe9b5f0b69ef8cad718740e9f0fec8a020c45c6084f1",
+        "changedRgbPixels": 170534,
+        "exactRgbUnchanged": false,
+        "bounds": [
+          0,
+          502,
+          1190,
+          739
+        ]
+      },
+      "portrait": {
+        "beforeSHA256": "1dc82e188ebd64a2bb37a33fd3fccbba6b677359ce8ed42da1c839023aaf2ddd",
+        "afterSHA256": "8e9e6abbd3cf42038731d2ea15b17c5af00080261152c58f4cb7f253fde51db1",
+        "changedRgbPixels": 73175,
+        "exactRgbUnchanged": false,
+        "bounds": [
+          0,
+          528,
+          389,
+          759
+        ]
+      }
+    },
+    "lot-28-north-west": {
+      "desktop": {
+        "beforeSHA256": "c579884fa348645f53e906a698f732ccdaf8a90e0353bb44ffde28ff088b7ff4",
+        "afterSHA256": "8d50c1dadc9d26806d15882cb32ab541ce9954818b4a39470d4bceaa8f1d1d17",
+        "changedRgbPixels": 653,
+        "exactRgbUnchanged": false,
+        "bounds": [
+          574,
+          688,
+          709,
+          739
+        ]
+      },
+      "portrait": {
+        "beforeSHA256": "fe5353d9e4e3378b550a07de234762dd08226b2c8ed25d4777a3cdb83faf0b0d",
+        "afterSHA256": "01f0c6de9d3ca7d28fadb0fa170764f28cbb674dfaa6fced112576cc8a3d3c09",
+        "changedRgbPixels": 683,
+        "exactRgbUnchanged": false,
+        "bounds": [
+          127,
+          707,
+          264,
+          759
+        ]
+      }
+    },
+    "town-park": {
+      "desktop": {
+        "beforeSHA256": "893165df887161a895d2cbdbad041f676f5539bb517e170ba9affb75a4428577",
+        "afterSHA256": "893165df887161a895d2cbdbad041f676f5539bb517e170ba9affb75a4428577",
+        "changedRgbPixels": 0,
+        "exactRgbUnchanged": true,
+        "bounds": null
+      },
+      "portrait": {
+        "beforeSHA256": "7372ab9fbd03f6f3b983587684739df297b1454246a8f4835b1cbbba811df694",
+        "afterSHA256": "7372ab9fbd03f6f3b983587684739df297b1454246a8f4835b1cbbba811df694",
+        "changedRgbPixels": 0,
+        "exactRgbUnchanged": true,
+        "bounds": null
+      }
+    }
+  },
+  "regrades": [
+    {
+      "lot": "W0b-LOT-27",
+      "facet": "north",
+      "key": "street-lot-27-north",
+      "before": 4.4,
+      "after": 4.7,
+      "reason": "The flags and angled base make the front read as a building on a real footway. The broad wall above the plinth and a visible apron edge keep it below five."
+    },
+    {
+      "lot": "W0b-LOT-28",
+      "facet": "north-west",
+      "key": "lot-28-north-west",
+      "before": 4.0,
+      "after": 4.0,
+      "reason": "The narrow seat shows only a small piece of the new footing at the bottom. The paired images do not support an increase."
+    }
+  ],
+  "publicRouteAudit": [
+    {
+      "lot": "W0b-LOT-27",
+      "facet": "north-east",
+      "key": "cloth-27-north-east-audit",
+      "before": null,
+      "after": null,
+      "eye": [
+        -112.37,
+        1.712000000104308,
+        17.93
+      ],
+      "aim": [
+        -113.03,
+        2.85,
+        20.75
+      ],
+      "fov": 70,
+      "support": 0.012000000104308128,
+      "reason": "New public-ground seat reaches four structural rays, but the phone shows only a corner edge; the east wall is occluded by the facing Dyers wall. Remains ungraded.",
+      "imageSHA256": {
+        "desktop": "105d138b56b2bc54ba5f1d1ef2eec27b1108b3916266e6cf10e2e53761cde5fb",
+        "portrait": "459f4c7633b0188647165ac53e96c850e46417425300be1dcd18306f0d0507e0"
+      }
+    },
+    {
+      "lot": "W0b-LOT-28",
+      "facet": "west",
+      "key": "dyers-28-west-audit",
+      "before": null,
+      "after": null,
+      "eye": [
+        -113.326,
+        1.712000000104308,
+        17.93
+      ],
+      "aim": [
+        -111.6,
+        2.53,
+        22.17
+      ],
+      "fov": 66,
+      "support": 0.012000000104308128,
+      "reason": "New public-ground seat shows one shutter and a narrow masonry strip, blocked on the right by Cloth Court. Neither layout shows the approach and full elevation. Remains ungraded.",
+      "imageSHA256": {
+        "desktop": "314afa89c402ec80fe4df1c57c8e45963adf71d12344638407453e991858b239",
+        "portrait": "7a8f2d654b6e6e3b3c6b0c8c73e5748b589366df5d53eb6d0ec6f85caa9f2441"
+      }
+    }
+  ],
+  "coverage": {
+    "total": 426,
+    "belowFive": 234,
+    "ungraded": 192,
+    "cleared": 0
+  }
+}

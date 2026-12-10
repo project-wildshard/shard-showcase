@@ -2229,3 +2229,15 @@ Stable corner uses the existing `cross-view-26-south-west` view. Run
 `node demos/west-town-breadth/two-trade-rear-walls-test.mjs` to verify aperture
 depth, solid edges and unchanged lower entrances. See the paired captures in
 `two-trade-rear-walls-proof.json`.
+
+### Cloth Court ground join
+
+Add `&cloth-court-ground-join` to the joined town-walk review. The north
+Cloth and Dyers approaches use fitted stone, shallow runoff courses and
+lower wall bases that turn the existing northwest chamfer. Thresholds,
+walkable native geometry and collisions are unaltered. The route review
+flag `&cloth-court-route-audit` opens two additional public-ground seats.
+
+Run `node demos/west-town-breadth/cloth-court-ground-join-test.mjs` to verify
+the original geometry references, new ground contact and original door
+clearance. See `cloth-court-ground-join-proof.json` for the views and scores.
