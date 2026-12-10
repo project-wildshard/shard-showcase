@@ -1699,3 +1699,11 @@ reveals. It reframes Zip House's street entrance with stone jambs and a
 timber lintel, and applies a local-coordinate oak and iron finish to the
 same original door mesh. Neither changes the roof, source collision or
 paths. See `farrier-and-zip-proof.json` for matched staged Chromium evidence.
+
+### North Yard cistern and Park Hall west upper workrooms (W212)
+`&ward-civic-masses` reworks the blind North Yard wall terminus as a closed
+cistern face with a tall stone arch and tapered shoulders. Park Hall retains
+its ground-floor loggia and roof but replaces the repetitive west upper
+wall with deep workroom lights and a sheltered horizontal break. The
+artwork preserves the native wall, doors, drainage and walking geometry.
+The fixed player-height Park Hall capture is `park-hall-west-massing`.

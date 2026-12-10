@@ -1,3 +1,4 @@
+import {buildNorthCisternEnd} from './ward-civic-masses.mjs';
 import * as T from 'three';
 import {drafter,prism} from './rebuilt-block.mjs';
 import {fitThresholdSeams} from './threshold-seams.mjs';
@@ -17,7 +18,7 @@ const arc=(x,a,b,w,r)=>{
  return p;
 };
 
-export function joinNorthDrainCourt({scene,base,floorY}){
+export function joinNorthDrainCourt({scene,base,floorY,wardCivicMasses=false}){
  const wall=base.getObjectByName('Town_north_wall001');
  if(!wall?.isMesh)throw Error('No original North Yard terminal wall');
  const read=new T.Raycaster(),reach=[];
@@ -34,6 +35,9 @@ export function joinNorthDrainCourt({scene,base,floorY}){
  // A blind stone relief, not a door: the source enclosure stays watertight
  // visually and physically. Load is shown by the two tapered piers above
  // the shallow ditch, while the grate lines up with the existing runnel.
+ let blocks=0, cistern=null;
+ if(wardCivicMasses){cistern=buildNorthCisternEnd({d,t:m});blocks=cistern.courseStones;}
+ else {
  const half=.67,foot=.113,spring=.67,rise=.42,x0=-.022;
  const face=rect(bounds[0],bounds[1],.040,2.19).map(q=>new T.Vector2(...q));
  const shell=new T.Shape(face);
@@ -52,7 +56,6 @@ export function joinNorthDrainCourt({scene,base,floorY}){
   const pt=(v,e)=>[x0+(half+e)*Math.cos(v),spring+(rise+e)*Math.sin(v)];
   p('limestone',[pt(a,0),pt(a,outer),pt(c,outer),pt(c,0)],.14,.273,ash.clone().lerp(rock,.19+.43*R(j*78)));
  }
- let blocks=0;
  for(let j=0;j<7;j++){
   const a=.056+j*.294,b0=a+.275;
   const spans=j<5?[[bounds[0]+.008,-.91],[.87,bounds[1]-.007]]:[[bounds[0]+.008,bounds[1]-.007]];
@@ -73,6 +76,7 @@ export function joinNorthDrainCourt({scene,base,floorY}){
  }
  b('limestone',.031,2.191,.134,4.43,.149,.286,ash.clone().lerp(rock,.51));
  b('limestone',x0,.096,.137,1.72,.168,.286,wet.clone().lerp(ash,.34));
+ }
  const ys=[];
  for(const x of [-55.65,-54.02,-52.41])for(const z of [-59.21,-58.76,-58.27]){
   const y=floorY(x,z);if(y===null||y<-.04||y>.19)throw Error('North Court foot is not supported');
@@ -81,8 +85,8 @@ export function joinNorthDrainCourt({scene,base,floorY}){
  const root=new T.Group();root.name='North Yard stone terminal and blind iron drain';
  const batches=d.attach(root);scene.add(root);
  const box=new T.Box3().setFromObject(root,true);
- if(box.max.z>z0+.300||box.min.z<z0-.011||box.max.y>2.45)throw Error('North drain art extends into lane');
- return {terminal:{originalWall:wall.name,blocks,ironBars:12,inputFaceChecks:reach,originalFloor:ys,
+ if(box.max.z>z0+(cistern?.311:.300)||box.min.z<z0-(cistern?.060:.011)||box.max.y>(cistern?5.27:2.45))throw Error('North drain art extends into lane');
+ return {terminal:{originalWall:wall.name,blocks,ironBars:cistern?20:12,...(cistern?{cistern}:{}),inputFaceChecks:reach,originalFloor:ys,
    geometryInFrontOfWall:box.max.z-z0,noDoor:true,nativeCollisionChanged:false,batches},
    bands:fitThresholdSeams({scene,floorY},lips)};
 }

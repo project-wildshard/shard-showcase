@@ -1,0 +1,190 @@
+{
+  "scope": "North Yard cistern terminus and Park Hall workrooms. Matched staged Chromium, not native integration.",
+  "geometryCheck": {
+    "north": {
+      "proof": {
+        "width": 4.42,
+        "archWidth": 2.52,
+        "crown": 5.26,
+        "courseStones": 45,
+        "noDoor": true,
+        "existingWallRetained": true,
+        "existingDrainRoute": true,
+        "nativeCollisionChanged": false
+      },
+      "bounds": [
+        [
+          -56.2130012512207,
+          0.020499998703598976,
+          -59.555999755859375
+        ],
+        [
+          -51.729000091552734,
+          5.260000228881836,
+          -59.19300079345703
+        ]
+      ],
+      "triangles": {
+        "limestone": 1744,
+        "iron": 276
+      }
+    },
+    "hall": {
+      "proof": {
+        "lot": 39,
+        "side": "west",
+        "upperOpenings": 4,
+        "centralWidth": 5.08,
+        "recess": 0.768,
+        "groundLoggiaRetained": true,
+        "originalRoofRetained": true,
+        "nativeCollisionChanged": false
+      },
+      "bounds": [
+        [
+          -90.94363403320312,
+          4.119999885559082,
+          49.900001525878906
+        ],
+        [
+          -89.77100372314453,
+          12,
+          58.599998474121094
+        ]
+      ],
+      "triangles": {
+        "plaster": 452,
+        "oak": 836,
+        "glass": 576,
+        "limestone": 2324,
+        "tile": 4
+      }
+    }
+  },
+  "northCistern": {
+    "width": 4.42,
+    "archWidth": 2.52,
+    "crown": 5.26,
+    "courseStones": 45,
+    "noDoor": true,
+    "existingWallRetained": true,
+    "existingDrainRoute": true,
+    "nativeCollisionChanged": false
+  },
+  "parkHallUpper": {
+    "lot": 39,
+    "side": "west",
+    "upperOpenings": 4,
+    "centralWidth": 5.08,
+    "recess": 0.768,
+    "groundLoggiaRetained": true,
+    "originalRoofRetained": true,
+    "nativeCollisionChanged": false
+  },
+  "nativeAssetSHA256": "a44a46cd472c11b2a37b78fbdeda7a6908b6e754af8f4a458a150fb395c0f2f5",
+  "canonicalPortraitPixelsMatch": true,
+  "routeSupports": 1929,
+  "strictCoverage": {
+    "total": 422,
+    "belowFive": 226,
+    "ungraded": 196,
+    "cleared": 0
+  },
+  "visualReview": {
+    "assessment": "The lane is no longer aimed at a small dark hole in a flat retaining wall. The tall iron grille and shaped stone shoulder give the cistern a visible purpose, although the far enclosure still closes the vista. Park Hall now reads as large upper workrooms above the existing arches rather than three rows of punched windows. The walkway remains visually empty and the full roof is not in either close view. No tier promotion.",
+    "views": [
+      "north-yard-lane-in",
+      "park-hall-west-massing"
+    ],
+    "testScope": "Matched staged Chromium, desktop and phone, view height supported by source ground. Native gameplay and whole-building acceptance are untested."
+  },
+  "cameraSupport": {
+    "town-park": {
+      "name": "town-park",
+      "eye": [
+        -95.12,
+        1.7700000002980232,
+        46.55
+      ],
+      "target": [
+        -95.05,
+        4.13,
+        60
+      ],
+      "ground": 0.07000000029802322,
+      "stage": "staged; original floor support"
+    },
+    "park-hall-west-massing": {
+      "name": "park-hall-west-massing",
+      "eye": [
+        -95.45,
+        1.77,
+        51.3
+      ],
+      "target": [
+        -90.6,
+        5.16,
+        54.15
+      ],
+      "ground": 0.07000000029802322
+    },
+    "north-yard-lane-in": {
+      "name": "north-yard-lane-in",
+      "eye": [
+        -54.32,
+        1.735,
+        -47.73
+      ],
+      "target": [
+        -54.05,
+        1.25,
+        -57.9
+      ],
+      "ground": 0.012000000104308128
+    }
+  },
+  "frames": {
+    "north-yard-lane-in": {
+      "desktop": {
+        "before": "17367686bd266fceb05ac2f8c7fbac662dd3fd23a3fcc114e15f44424ae81b92",
+        "after": "c3300c97d087ac95291c8f825a382059fca79e63c8b2a44564ac3bd7c320b046",
+        "over3RgbPixels": 54668,
+        "meanDelta8bit": 1.5856
+      },
+      "portrait": {
+        "before": "62c25565ea0692ffbb18dffa31c876cfd204241746f6b0cb4892f8ef07b62ab6",
+        "after": "2a2c9273240d7681528cbf002355e379762618bfb924b9f2f523f3b5ca24ef8c",
+        "over3RgbPixels": 57576,
+        "meanDelta8bit": 5.3608
+      }
+    },
+    "park-hall-west-massing": {
+      "desktop": {
+        "before": "52afee90ab04720d6425ecd344e99b7254ec5bb010e37123c68a2a1dcda4c28d",
+        "after": "2703fdb0abe9328d683eef16e634b3992a22655d18439bdf21d82039498b905a",
+        "over3RgbPixels": 209805,
+        "meanDelta8bit": 5.2293
+      },
+      "portrait": {
+        "before": "aef0e0b1537fda1450374ee8b3a86053871c9c0b9f4dea43b8862a8210232f03",
+        "after": "aac06322cdb3b62ce2f68823ae2cdb24ae8a52481832138ea29dda6c51b78d52",
+        "over3RgbPixels": 146718,
+        "meanDelta8bit": 12.5521
+      }
+    },
+    "town-park": {
+      "desktop": {
+        "before": "d76c58f5954322c0232e6ab9d3e37a2776cd9f44c3c131f4dc4e580f6e9fa371",
+        "after": "03e291efc0ede75c963b329a427ef4434dd833622276dd349f0a890d90185839",
+        "over3RgbPixels": 107020,
+        "meanDelta8bit": 2.3822
+      },
+      "portrait": {
+        "before": "8d130a981ff6181598a3e18dc157e0a71de38cdaacbe9587272d8016453181c5",
+        "after": "8d130a981ff6181598a3e18dc157e0a71de38cdaacbe9587272d8016453181c5",
+        "over3RgbPixels": 0,
+        "meanDelta8bit": 0.0
+      }
+    }
+  }
+}

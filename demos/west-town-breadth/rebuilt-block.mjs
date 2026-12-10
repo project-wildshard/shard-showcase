@@ -1,3 +1,4 @@
+import {buildParkHallUpper} from './ward-civic-masses.mjs';
 import {parkNorthWorkroom} from "./park-north-workrooms.mjs";
 import {parkNorthStoneBed} from './loading-saddles.mjs';
 import {buildStableParkWorkfloor} from './stable-park-workfloors.mjs';
@@ -483,12 +484,12 @@ function surround(d,u,start,spring,r,t,c,seed){
  const l=Math.ceil((spring-start)/.288),h=(spring-start)/l;
  for(const j of [-1,1])for(let i=0;i<l;i++)d.box('limestone',key+.035*(i%2),h-.014,.245,u+j*(r+key*.47),start+(i+.5)*h,-.038,c.clone().multiplyScalar(.81+.19*R(seed+i*733+j)),t);
 }
-function gateFace(d,s,w,h,t,civic=false){
+function gateFace(d,s,w,h,t,civic=false,upperHall=false){
  const stone=C(s.base),tint=C(s.wall),oak=C(s.oak),window=C('#172424'),inner=C('#635c4b');
  const large=s.id===39,small=s.id===33;
  const openings=s.loggia.map(u=>({u,r:small?1.22:large?.95:s.id===35?.92:1.26,y:small?.49:.30,h:large?2.74:small?2.14:2.44}));
- const upper=civic?[]:s.sets.flatMap((y,j)=>(j%2&&large?[-1.25,1.25]:[-w*.305,0,w*.305]).map(u=>({u,r:j===2?.34:.46,y:y-.62,h:y+.33,upper:true})));
- const head=civic?(s.id===32?4.04:3.94):h;
+ const upper=civic||upperHall?[]:s.sets.flatMap((y,j)=>(j%2&&large?[-1.25,1.25]:[-w*.305,0,w*.305]).map(u=>({u,r:j===2?.34:.46,y:y-.62,h:y+.33,upper:true})));
+ const head=upperHall?4.13:civic?(s.id===32?4.04:3.94):h;
  const border=[[-w/2,0],[w/2,0],[w/2,head],[-w/2,head]].map(p=>new T.Vector2(...p)),shape=new T.Shape(border);
  for (const p of [...openings,...upper])shape.holes.push(new T.Path(arc(p.u,p.y,p.h,p.r).map(q=>new T.Vector2(...q))));
  d.add('plaster',new T.ExtrudeGeometry(shape,{depth:.38,bevelEnabled:false,steps:1}).translate(0,0,-.39),tint,t,.014);
@@ -543,15 +544,16 @@ function gateFace(d,s,w,h,t,civic=false){
  }
  // Park sightlines need clear cut levels, not a facade full of trim.
  const rail=openings.reduce((m,p)=>Math.max(m,p.h+p.r),0)+.29;
- for(const y of [rail,s.id===39?9.62:null,h-.14].filter(Boolean)){
+ for(const y of [rail,s.id===39&&!upperHall?9.62:null,upperHall?null:h-.14].filter(Boolean)){
   d.box('limestone',w+.008,.145,.37,0,y,.042,stone.clone().lerp(tint,.22),t);
   d.box('limestone',w+.008,.081,.21,0,y-.085,.012,stone,t);
  }
- for (const side of [-1,1])for(let j=0;j<Math.ceil(h/.42);j++){
-  if(j*.42+.42>h)continue;
+ for (const side of [-1,1])for(let j=0;j<Math.ceil((upperHall?head:h)/.42);j++){
+  if(j*.42+.42>(upperHall?head:h))continue;
   const b=.21+(j%2?.19:0),u=side*(w/2-b/2-.004),y=j*.42;
   d.add('limestone',prism([[u-b/2,y+.014],[u+b/2-.018,y+.006],[u+b/2,y+.365],[u-b/2+.012,y+.397]],-.056,.063),stone.clone().lerp(tint,.49).multiplyScalar(.77+.22*R(s.id+j*43+side)),t);
  }
+ if(upperHall)return buildParkHallUpper({d,t,w,h});
  if(civic)return civicTradeElevation({d,t,s,w,h,prism,arc,surround});
 }
 function parkSetts(d,floorY,threshold=false){
@@ -587,7 +589,7 @@ function parkSetts(d,floorY,threshold=false){
  }
  return {bounds:[x0,z0,x1,z1],count,maxRaise:.033};
 }
-export function rebuildParkGate({scene,base,lots,floorY,fittedRoofs=false,tradeBase=false,parkLaneHouses=false,civicTrading=false,exchangeGallery=false,exchangeGalleryBacking=false,tradeEaveBearings=false,southCourtWorkshops=false,dyeCourtStair=false,exchangeWorkfloor=false,stableParkWorkfloors=false,wardCrossRoofs=false}){
+export function rebuildParkGate({scene,base,lots,floorY,fittedRoofs=false,tradeBase=false,parkLaneHouses=false,civicTrading=false,exchangeGallery=false,exchangeGalleryBacking=false,tradeEaveBearings=false,southCourtWorkshops=false,dyeCourtStair=false,exchangeWorkfloor=false,stableParkWorkfloors=false,wardCrossRoofs=false,wardCivicMasses=false}){
  const occupied=new Set(parkHouses.map(x=>x.id)),hidden=[],counts=new Map(),d=drafter(),receipts=[],tradeFaces=[],parkLaneWalls=[],civicTradeFaces=[],exchangeFaces=[],stairFaces=[],workfloorReceipts=[];
  base.traverse(o=>{if(o.isMesh&&occupied.has(tag(o,base))){const i=tag(o,base);counts.set(i,(counts.get(i)??0)+1);hidden.push(o);}});
  if(counts.size!==4)throw new Error('Expected four original Park Gate lots');
@@ -602,8 +604,9 @@ export function rebuildParkGate({scene,base,lots,floorY,fittedRoofs=false,tradeB
    else if(stableParkWorkfloors&&s.id===39&&face==='north')workfloorReceipts.push(buildStableParkWorkfloor({d,t,w:width,h:l.h,s,frontWall,prism}));
    else if(dyeCourtStair&&s.id===35&&face==='south')stairFaces.push(buildDyeCourtStair({d,t,w:width,h:l.h,s,frontWall,prism,surf}));
    else if(face===s.face){
-    const proof=gateFace(d,s,width,l.h,t,civicTrading&&[32,35].includes(s.id));
-    if(proof)civicTradeFaces.push(proof);
+    const hall=wardCivicMasses&&s.id===39;
+    const proof=hall?d.preserveShading(count=>gateFace(count,s,width,l.h,t),()=>gateFace(d,s,width,l.h,t,false,true)):gateFace(d,s,width,l.h,t,civicTrading&&[32,35].includes(s.id));
+    if(hall)workfloorReceipts.push(proof);else if(proof)civicTradeFaces.push(proof);
    }
    else if(tradeBase&&((s.id===33&&['east','south'].includes(face))||(s.id===35&&['north','east'].includes(face))))tradeFaces.push(tradeWall(d,width,l.h,t,s,face,prism,southCourtWorkshops&&s.id===35?warpDyeHouse:exchangeWorkfloor&&s.id===33&&face==='south'?buildExchangeSouthWorkfloor:null));
    else frontWall(d,width,l.h,t,s,{doors:face==='north'||face==='south',short:face==='east'||face==='west',back:face==='north'});
