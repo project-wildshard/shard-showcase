@@ -1,0 +1,457 @@
+{
+  "scope": "Three Main Street roof seats, all four slopes dressed and original access and ground retained. Identical original eye-height portrait renders. Not native gameplay.",
+  "originalGroundSamples": 1929,
+  "roofs": [
+    {
+      "lot": 3,
+      "bearing": {
+        "lot": 3,
+        "horizontalSpans": [
+          13.661999999999999,
+          11.554
+        ],
+        "sides": 4,
+        "triangles": 36,
+        "wallHeadOverlap": 0.214,
+        "depthAtBearing": 0.236,
+        "coplanarGableTrianglesRemoved": 0,
+        "roofProfileUnchanged": true,
+        "doorAndGroundUnchanged": true
+      },
+      "tiles": 1210,
+      "caps": 106,
+      "hipDepth": 1.1951999999999998,
+      "originalRoofPoints": [
+        -6.85,
+        7,
+        -5.8,
+        6.85,
+        7,
+        -5.8,
+        6.85,
+        7,
+        5.8,
+        -6.85,
+        7,
+        5.8,
+        -5.6548,
+        10.14,
+        0.04120010301347066,
+        5.6548,
+        10.14,
+        0.04120010301347066
+      ],
+      "chimneySeat": [
+        -2.1248,
+        8.19002051868088,
+        -3.1584000000000003
+      ],
+      "originalGroundAndAccessKept": true
+    },
+    {
+      "lot": 4,
+      "bearing": {
+        "lot": 4,
+        "horizontalSpans": [
+          13.661999999999999,
+          11.554
+        ],
+        "sides": 4,
+        "triangles": 36,
+        "wallHeadOverlap": 0.214,
+        "depthAtBearing": 0.236,
+        "coplanarGableTrianglesRemoved": 0,
+        "roofProfileUnchanged": true,
+        "doorAndGroundUnchanged": true
+      },
+      "tiles": 1230,
+      "caps": 94,
+      "hipDepth": 5.312,
+      "originalRoofPoints": [
+        -6.85,
+        7,
+        -5.8,
+        6.85,
+        7,
+        -5.8,
+        6.85,
+        7,
+        5.8,
+        -6.85,
+        7,
+        5.8,
+        -1.5379999999999994,
+        9.04,
+        -0.08898797687870683,
+        1.5379999999999994,
+        9.04,
+        -0.08898797687870683
+      ],
+      "chimneySeat": [
+        2.7887999999999997,
+        7.567849820452566,
+        3.4968
+      ],
+      "originalGroundAndAccessKept": true
+    },
+    {
+      "lot": 5,
+      "bearing": {
+        "lot": 5,
+        "horizontalSpans": [
+          15.661999999999999,
+          11.554
+        ],
+        "sides": 4,
+        "triangles": 36,
+        "wallHeadOverlap": 0.214,
+        "depthAtBearing": 0.236,
+        "coplanarGableTrianglesRemoved": 0,
+        "roofProfileUnchanged": true,
+        "doorAndGroundUnchanged": true
+      },
+      "tiles": 1357,
+      "caps": 104,
+      "hipDepth": 3.2087999999999997,
+      "originalRoofPoints": [
+        -7.85,
+        7,
+        -5.8,
+        7.85,
+        7,
+        -5.8,
+        7.85,
+        7,
+        5.8,
+        -7.85,
+        7,
+        5.8,
+        -4.6411999999999995,
+        9.65,
+        0.1368005887702111,
+        4.6411999999999995,
+        9.65,
+        0.1368005887702111
+      ],
+      "chimneySeat": [
+        -2.4448,
+        7.949126685380227,
+        -3.1584000000000003
+      ],
+      "originalGroundAndAccessKept": true
+    }
+  ],
+  "measuredIdenticalDecksAndChimneySeats": [
+    {
+      "lot": 3,
+      "deck": {
+        "mode": "tile",
+        "positions": [
+          -6.849999904632568,
+          7,
+          -5.800000190734863,
+          6.849999904632568,
+          7,
+          -5.800000190734863,
+          6.849999904632568,
+          7,
+          5.800000190734863,
+          -6.849999904632568,
+          7,
+          5.800000190734863,
+          -5.654799938201904,
+          10.140000343322754,
+          0.041200101375579834,
+          5.654799938201904,
+          10.140000343322754,
+          0.041200101375579834
+        ],
+        "indices": [
+          0,
+          4,
+          1,
+          4,
+          5,
+          1,
+          1,
+          5,
+          2,
+          2,
+          5,
+          3,
+          3,
+          5,
+          4,
+          3,
+          4,
+          0
+        ]
+      },
+      "chimneySeat": [
+        -2.1248,
+        8.19002051868088,
+        -3.1584000000000003
+      ],
+      "roofPoints": [
+        -6.85,
+        7,
+        -5.8,
+        6.85,
+        7,
+        -5.8,
+        6.85,
+        7,
+        5.8,
+        -6.85,
+        7,
+        5.8,
+        -5.6548,
+        10.14,
+        0.04120010301347066,
+        5.6548,
+        10.14,
+        0.04120010301347066
+      ]
+    },
+    {
+      "lot": 4,
+      "deck": {
+        "mode": "tile",
+        "positions": [
+          -6.849999904632568,
+          7,
+          -5.800000190734863,
+          6.849999904632568,
+          7,
+          -5.800000190734863,
+          6.849999904632568,
+          7,
+          5.800000190734863,
+          -6.849999904632568,
+          7,
+          5.800000190734863,
+          -1.5379999876022339,
+          9.039999961853027,
+          -0.08898797631263733,
+          1.5379999876022339,
+          9.039999961853027,
+          -0.08898797631263733
+        ],
+        "indices": [
+          0,
+          4,
+          1,
+          4,
+          5,
+          1,
+          1,
+          5,
+          2,
+          2,
+          5,
+          3,
+          3,
+          5,
+          4,
+          3,
+          4,
+          0
+        ]
+      },
+      "chimneySeat": [
+        2.7887999999999997,
+        7.567849820452566,
+        3.4968
+      ],
+      "roofPoints": [
+        -6.85,
+        7,
+        -5.8,
+        6.85,
+        7,
+        -5.8,
+        6.85,
+        7,
+        5.8,
+        -6.85,
+        7,
+        5.8,
+        -1.5379999999999994,
+        9.04,
+        -0.08898797687870683,
+        1.5379999999999994,
+        9.04,
+        -0.08898797687870683
+      ]
+    },
+    {
+      "lot": 5,
+      "deck": {
+        "mode": "tile",
+        "positions": [
+          -7.849999904632568,
+          7,
+          -5.800000190734863,
+          7.849999904632568,
+          7,
+          -5.800000190734863,
+          7.849999904632568,
+          7,
+          5.800000190734863,
+          -7.849999904632568,
+          7,
+          5.800000190734863,
+          -4.641200065612793,
+          9.649999618530273,
+          0.1368005871772766,
+          4.641200065612793,
+          9.649999618530273,
+          0.1368005871772766
+        ],
+        "indices": [
+          0,
+          4,
+          1,
+          4,
+          5,
+          1,
+          1,
+          5,
+          2,
+          2,
+          5,
+          3,
+          3,
+          5,
+          4,
+          3,
+          4,
+          0
+        ]
+      },
+      "chimneySeat": [
+        -2.4448,
+        7.949126685380227,
+        -3.1584000000000003
+      ],
+      "roofPoints": [
+        -7.85,
+        7,
+        -5.8,
+        7.85,
+        7,
+        -5.8,
+        7.85,
+        7,
+        5.8,
+        -7.85,
+        7,
+        5.8,
+        -4.6411999999999995,
+        9.65,
+        0.1368005887702111,
+        4.6411999999999995,
+        9.65,
+        0.1368005887702111
+      ]
+    }
+  ],
+  "comparison": [
+    {
+      "view": "cross-view-3-north-west",
+      "seat": {
+        "name": "cross-view-3-north-west",
+        "eye": [
+          -98.42991191778079,
+          1.77,
+          -20.505307918579806
+        ],
+        "target": [
+          -86.264,
+          3.08,
+          -15.591999999999999
+        ],
+        "ground": 0.07000000029802333
+      },
+      "seenInBoth": true,
+      "imageHashes": {
+        "before": {
+          "desktop": "c420aac77e920dac8bdd6d4906eade7b04c9c43a196bdecf48bf03d7e38bd29c",
+          "portrait": "2c90b07f562d32278d0de5f56aea5d7ecdbdec410b06d5b00ea2dc494a508f26"
+        },
+        "after": {
+          "desktop": "af381c677d5644642fb4795900a964f580166ab41db5fc8e7e84919a9e3400ff",
+          "portrait": "b806378392195353e469fde1363bad8e410a485b93b1846dbef44cd261bccbb9"
+        }
+      }
+    },
+    {
+      "view": "main-joinery-roof-walk",
+      "seat": {
+        "name": "main-joinery-roof-walk",
+        "eye": [
+          -93.94,
+          1.756,
+          -2.78
+        ],
+        "target": [
+          -83.35,
+          5.5,
+          8.4
+        ],
+        "ground": 0.0560000017285347
+      },
+      "seenInBoth": true,
+      "imageHashes": {
+        "before": {
+          "desktop": "93c252f12ba1da94c2ecac1843b65ccb5e747e4d1c3825e9b5dcfb76d344cfe1",
+          "portrait": "a11760faeb34f296445497238eca3ab03b552f33e9b59a33acf5e53ced669dda"
+        },
+        "after": {
+          "desktop": "71cbcf2b529214665503b64c1c4ec5b5c6019cc9fcb7568214029537f8fd0519",
+          "portrait": "0403f7cb10ea515386232411b8d7a69efefa2f4f032c769577267e638f65fcfb"
+        }
+      }
+    },
+    {
+      "view": "main-weigh-roof-walk",
+      "seat": {
+        "name": "main-weigh-roof-walk",
+        "eye": [
+          -98.4,
+          1.756,
+          -2.15
+        ],
+        "target": [
+          -110.9,
+          5.48,
+          9.42
+        ],
+        "ground": 0.0560000017285347
+      },
+      "seenInBoth": true,
+      "imageHashes": {
+        "before": {
+          "desktop": "97c80699378b5666dcc10e8bef3f93fb497ff4a197a24088664106a7e24c31c6",
+          "portrait": "221ede45bff2eabbb3df852c87a08bd78e18a26dd12feee59b6fb485335eca47"
+        },
+        "after": {
+          "desktop": "2662c5c653fa34d80ddffd2b60b1b25d85872f0f39ed6824acb72bf8952bed4b",
+          "portrait": "7b4aa82ae32a2e040fc3cedb0cab615d37d2a72ce83272d0bdd684055274ce57"
+        }
+      }
+    }
+  ],
+  "judgment": {
+    "cross-view-3-north-west": [
+      "W0b-LOT-03",
+      "north-west",
+      "4.6",
+      "The bright sky seam is closed and the formerly bare hipped slope reads as laid slate. Pale street seams and flat wall materials still hold it below five."
+    ]
+  },
+  "contextViews": {
+    "main-joinery-roof-walk": "Bearing is visible; street-level improvement is minor, so keep the existing grade.",
+    "main-weigh-roof-walk": "Retained original roofline and doors. Paired street view shows a subtle eave turn; no grade change."
+  }
+}

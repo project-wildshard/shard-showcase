@@ -130,7 +130,7 @@ function layEdges(d,floorY){
  }
  return {bounds,stones,samples,maxOffset:.025};
 }
-export function renovateMainStreet({scene,base,lots,floorY,leaseSides=false,joineryYard=false,weighHouseRear=false}){
+export function renovateMainStreet({scene,base,lots,floorY,leaseSides=false,joineryYard=false,weighHouseRear=false,civicRoofSeats=false}){
  const ids=new Set(trades.map(h=>h.id)),counts=new Map(),hidden=[];
  const signs=[];
  base.traverse(o=>{
@@ -142,7 +142,7 @@ export function renovateMainStreet({scene,base,lots,floorY,leaseSides=false,join
   hidden.push(o);counts.set(n,(counts.get(n)??0)+1);
  });
  if(counts.size!==trades.length)throw Error('Missing an original Main Street lot');
- const d=drafter(),work=[],sides=[],yard=[],weigh=[]; d.notices=[];
+ const d=drafter(),work=[],sides=[],yard=[],weigh=[],roofSeats=[]; d.notices=[];
  for(const s of trades){
   const l=lots[s.id-1],w=l.x1-l.x0-.72,k=l.z1-l.z0-.72,cx=(l.x0+l.x1)/2,cz=(l.z0+l.z1)/2;
   for(const [face,r,x,z,width] of [['north',Math.PI,cx,l.z0+.36,w],['south',0,cx,l.z1-.36,w],['east',Math.PI*.5,l.x1-.36,cz,k],['west',-Math.PI*.5,l.x0+.36,cz,k]]){
@@ -169,7 +169,8 @@ export function renovateMainStreet({scene,base,lots,floorY,leaseSides=false,join
     }
    }
   }
-  roof(d,{...s,seatChimney:true,fitHipRidge:true},l.h,w,k,new T.Matrix4().makeTranslation(cx,0,cz));
+  const {bearing,fittedHips,seat}=roof(d,{...s,seatChimney:true,fitHipRidge:true,tradeEaveBearing:civicRoofSeats,fitHipEdges:civicRoofSeats},l.h,w,k,new T.Matrix4().makeTranslation(cx,0,cz));
+  if(civicRoofSeats)roofSeats.push({lot:s.id,bearing,tiles:fittedHips.tiles,caps:fittedHips.caps,hipDepth:fittedHips.hipDepth,originalRoofPoints:fittedHips.roofPoints,chimneySeat:seat,originalGroundAndAccessKept:true});
   work.push({id:s.id,front:s.front,layout:s.layout,use:s.use,masked:counts.get(s.id)});
  }
  const supports=[];
@@ -182,5 +183,5 @@ export function renovateMainStreet({scene,base,lots,floorY,leaseSides=false,join
  group.name='Main Street lease lots: dressed approaches, different roof frames';
  const triangles=d.attach(group);group.add(...d.notices);scene.add(group);
  for(const o of hidden)o.visible=false;
- return {work,preservedLots:[1,2,6],supportCount:supports.length,retiredSigns:signs,edges,triangles,...(leaseSides?{leaseSides:sides}:{}),...(joineryYard?{joineryYard:yard}:{}),...(weighHouseRear?{weighHouseRear:weigh}:{}),nativeGeometryChanged:false};
+ return {work,...(civicRoofSeats?{roofSeats}:{}),preservedLots:[1,2,6],supportCount:supports.length,retiredSigns:signs,edges,triangles,...(leaseSides?{leaseSides:sides}:{}),...(joineryYard?{joineryYard:yard}:{}),...(weighHouseRear?{weighHouseRear:weigh}:{}),nativeGeometryChanged:false};
 }

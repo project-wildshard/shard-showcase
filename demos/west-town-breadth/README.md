@@ -1489,3 +1489,7 @@ Append &outer-work-bays to W184+ joined review. At the two civic tower west flan
 ### W187 Park dye-workhouse side and street apron
 
 Append &park-dyers-side to the preceding joined review. The east plaster slab is replaced at street level by a recessed sample bench and glazed shopfront, supported binding timber, and a fitted east apron with a rain line. The original upper rooms, access, route, collision and opposite lot 30 were retained. See park-dyers-side-proof.json for matched aspect tests.
+
+### W188 Main Street roof seats
+
+Append &main-street-roof-seats to the preceding joined review. Return and seat the mercers’, joinery, and weigh house eaves into the existing wall heads. Fit slate and caps to all four original slopes instead of leaving the hips bare, without moving the ridge, doors, roof framing silhouette, or playable geometry. See main-street-roof-seats-proof.json.
