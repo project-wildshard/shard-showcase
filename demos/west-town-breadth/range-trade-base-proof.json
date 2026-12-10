@@ -1,0 +1,118 @@
+{
+  "scope": "Build inset work bays in the two blank Pump House returns while keeping the east watercourt, entrances and roof.",
+  "baseline": "W92 joined preview; matching camera and lighting. Later checkpoints include prior art changes.",
+  "proof": "Chromium at player height on original ground. Not native gameplay.",
+  "originalFloorChecks": 1929,
+  "captures": {
+    "desktop": {
+      "views": [
+        {
+          "key": "ward-34-west",
+          "seat": {
+            "name": "ward-34-west",
+            "eye": [
+              -72,
+              1.712000000104308,
+              26
+            ],
+            "target": [
+              -56,
+              3.22,
+              26
+            ],
+            "ground": 0.012000000104308128
+          },
+          "baselineSha256": "bab47ddc753cbcbd2eace10413f7590f07e6676bccaed6febf83ab5714dacacc",
+          "candidateSha256": "e9c582c904d7c508014e1d9353bad19f054b7313b4313be9c0b2a08045eb4bf3"
+        }
+      ],
+      "measurements": [
+        {
+          "lot": 34,
+          "face": "south",
+          "trade": "pump house",
+          "lowerOpenings": 3,
+          "upperOpenings": 4,
+          "masonryBlocks": 180,
+          "centerDoor": true,
+          "wallPlane": [
+            -49,
+            0,
+            31.6
+          ],
+          "maximumProjection": 0.245
+        },
+        {
+          "lot": 34,
+          "face": "west",
+          "trade": "pump house",
+          "lowerOpenings": 2,
+          "upperOpenings": 4,
+          "masonryBlocks": 166,
+          "centerDoor": false,
+          "wallPlane": [
+            -55.6,
+            0,
+            26
+          ],
+          "maximumProjection": 0.245
+        }
+      ]
+    },
+    "portrait": {
+      "views": [
+        {
+          "key": "ward-34-west",
+          "seat": {
+            "name": "ward-34-west",
+            "eye": [
+              -72,
+              1.712000000104308,
+              26
+            ],
+            "target": [
+              -56,
+              3.22,
+              26
+            ],
+            "ground": 0.012000000104308128
+          },
+          "baselineSha256": "6d0eb7cba6b5aa9eb302632e263a7e2c53c3750fb18304f8bd8277b43313ec27",
+          "candidateSha256": "1170005edd26bc2fb3e81822b5af85f2838b073d84db74c5f487a72326a9504d"
+        }
+      ],
+      "measurements": [
+        {
+          "lot": 34,
+          "face": "south",
+          "trade": "pump house",
+          "lowerOpenings": 3,
+          "upperOpenings": 4,
+          "masonryBlocks": 180,
+          "centerDoor": true,
+          "wallPlane": [
+            -49,
+            0,
+            31.6
+          ],
+          "maximumProjection": 0.245
+        },
+        {
+          "lot": 34,
+          "face": "west",
+          "trade": "pump house",
+          "lowerOpenings": 2,
+          "upperOpenings": 4,
+          "masonryBlocks": 166,
+          "centerDoor": false,
+          "wallPlane": [
+            -55.6,
+            0,
+            26
+          ],
+          "maximumProjection": 0.245
+        }
+      ]
+    }
+  }
+}

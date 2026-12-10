@@ -947,3 +947,9 @@ Proof and matched photo hashes: stable-trade-base-proof.json.
 Add &park-trade-base in checkpoint order to the joined town review. Rebuild four stone return faces across Lace and Dye Halls. Keep the west loggias, door axes and both roofs.
 
 Proof and matched photo hashes: park-trade-base-proof.json.
+
+### W95 Pump House masonry returns
+
+Add &range-trade-base in checkpoint order to the joined town review. Build inset work bays in the two blank Pump House returns while keeping the east watercourt, entrances and roof.
+
+Proof and matched photo hashes: range-trade-base-proof.json.
