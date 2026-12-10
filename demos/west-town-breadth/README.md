@@ -2145,3 +2145,16 @@ clearance, and a continuous descending profile across both canopies.
 The north hood stops clear of the projecting Cloth Court gable instead of
 covering it. The `park28-hood-street` comparison seat reuses the supported
 northwest corner position but points into the west alley.
+
+### W261: Range hall and reservoir workfronts
+
+Add `&range-workfronts` to the joined town-walk flags. The measuring hall
+(lot 42) now has tall recessed work lights with stone arches. The neighboring
+reservoir (lot 43) instead has wide low louvred bays. A continuous stepped
+stone base ties the elevations to the street. The original west door axes
+and dimensions, native GLB, collision, roofs and street network are retained.
+
+Run `node demos/west-town-breadth/range-workfronts-test.mjs` with the existing
+Three.js dependencies. It checks both envelopes, doorway and upper recess
+depth, wall closure and deterministic geometry. Three archived original
+walking-height seats are pinned in poses.mjs for paired review.

@@ -1,0 +1,419 @@
+{
+  "scope": "Rebuilt adjoining west elevations at Range: tall hall lights and broad louvred reservoir bays. Matched supported Chromium; preview only.",
+  "nativeAssetSHA256": "a44a46cd472c11b2a37b78fbdeda7a6908b6e754af8f4a458a150fb395c0f2f5",
+  "routeProbeSamples": 1929,
+  "canonicalPortraitMatches": true,
+  "geometryTest": {
+    "repeatable": true,
+    "doorsAndRecessesChecked": true,
+    "faces": [
+      {
+        "id": 42,
+        "deep": 45,
+        "wall": 19,
+        "bounds": [
+          [
+            -7.099999904632568,
+            -0.12999999523162842,
+            -0.5690000057220459
+          ],
+          [
+            7.099999904632568,
+            10.5,
+            0.19300000369548798
+          ]
+        ],
+        "scene": {
+          "lot": 42,
+          "face": "west",
+          "use": "measuring hall",
+          "stoneCount": 187,
+          "voussoirs": 45,
+          "bays": [
+            {
+              "u": -4.62,
+              "bottom": 4.01,
+              "spring": 7.61,
+              "crown": 8.36,
+              "recess": 0.46
+            },
+            {
+              "u": 0,
+              "bottom": 4.01,
+              "spring": 7.61,
+              "crown": 8.65,
+              "recess": 0.46
+            },
+            {
+              "u": 4.62,
+              "bottom": 4.01,
+              "spring": 7.61,
+              "crown": 8.36,
+              "recess": 0.46
+            }
+          ],
+          "doorAxesPreserved": [
+            {
+              "u": -3.266,
+              "w": 1.95,
+              "lo": 0.31699999999999995,
+              "hi": 2.237
+            },
+            {
+              "u": 3.4221999999999997,
+              "w": 1.68,
+              "lo": 0.42000000000000004,
+              "hi": 2.14
+            }
+          ],
+          "maxProjection": 0.205,
+          "originalRoofAndStreetUnchanged": true
+        }
+      },
+      {
+        "id": 43,
+        "deep": 45,
+        "wall": 19,
+        "bounds": [
+          [
+            -6.599999904632568,
+            -0.12999999523162842,
+            -0.5690000057220459
+          ],
+          [
+            6.599999904632568,
+            9,
+            0.19300000369548798
+          ]
+        ],
+        "scene": {
+          "lot": 43,
+          "face": "west",
+          "use": "reservoir rooms",
+          "stoneCount": 170,
+          "voussoirs": 45,
+          "bays": [
+            {
+              "u": -4.11,
+              "bottom": 4.06,
+              "spring": 5.96,
+              "crown": 6.53,
+              "recess": 0.49
+            },
+            {
+              "u": 0,
+              "bottom": 4.06,
+              "spring": 5.96,
+              "crown": 6.53,
+              "recess": 0.49
+            },
+            {
+              "u": 4.11,
+              "bottom": 4.06,
+              "spring": 5.96,
+              "crown": 6.53,
+              "recess": 0.49
+            }
+          ],
+          "doorAxesPreserved": [
+            {
+              "u": -3.036,
+              "w": 1.95,
+              "lo": 0.31699999999999995,
+              "hi": 2.237
+            },
+            {
+              "u": 3.1811999999999996,
+              "w": 1.68,
+              "lo": 0.42000000000000004,
+              "hi": 2.14
+            }
+          ],
+          "maxProjection": 0.205,
+          "originalRoofAndStreetUnchanged": true
+        }
+      }
+    ]
+  },
+  "scene": [
+    {
+      "lot": 42,
+      "face": "west",
+      "use": "measuring hall",
+      "stoneCount": 187,
+      "voussoirs": 45,
+      "bays": [
+        {
+          "u": -4.62,
+          "bottom": 4.01,
+          "spring": 7.61,
+          "crown": 8.36,
+          "recess": 0.46
+        },
+        {
+          "u": 0,
+          "bottom": 4.01,
+          "spring": 7.61,
+          "crown": 8.65,
+          "recess": 0.46
+        },
+        {
+          "u": 4.62,
+          "bottom": 4.01,
+          "spring": 7.61,
+          "crown": 8.36,
+          "recess": 0.46
+        }
+      ],
+      "doorAxesPreserved": [
+        {
+          "u": -3.266,
+          "w": 1.95,
+          "lo": 0.31699999999999995,
+          "hi": 2.237
+        },
+        {
+          "u": 3.4221999999999997,
+          "w": 1.68,
+          "lo": 0.42000000000000004,
+          "hi": 2.14
+        }
+      ],
+      "maxProjection": 0.205,
+      "originalRoofAndStreetUnchanged": true
+    },
+    {
+      "lot": 43,
+      "face": "west",
+      "use": "reservoir rooms",
+      "stoneCount": 170,
+      "voussoirs": 45,
+      "bays": [
+        {
+          "u": -4.11,
+          "bottom": 4.06,
+          "spring": 5.96,
+          "crown": 6.53,
+          "recess": 0.49
+        },
+        {
+          "u": 0,
+          "bottom": 4.06,
+          "spring": 5.96,
+          "crown": 6.53,
+          "recess": 0.49
+        },
+        {
+          "u": 4.11,
+          "bottom": 4.06,
+          "spring": 5.96,
+          "crown": 6.53,
+          "recess": 0.49
+        }
+      ],
+      "doorAxesPreserved": [
+        {
+          "u": -3.036,
+          "w": 1.95,
+          "lo": 0.31699999999999995,
+          "hi": 2.237
+        },
+        {
+          "u": 3.1811999999999996,
+          "w": 1.68,
+          "lo": 0.42000000000000004,
+          "hi": 2.14
+        }
+      ],
+      "maxProjection": 0.205,
+      "originalRoofAndStreetUnchanged": true
+    }
+  ],
+  "seats": {
+    "town-park": {
+      "name": "town-park",
+      "eye": [
+        -95.12,
+        1.7700000002980232,
+        46.55
+      ],
+      "target": [
+        -95.05,
+        4.13,
+        60
+      ],
+      "ground": 0.07000000029802322,
+      "stage": "staged; original floor support"
+    },
+    "street-lot-42-west": {
+      "name": "street-lot-42-west",
+      "eye": [
+        -46,
+        1.7719999969005586,
+        34.6
+      ],
+      "target": [
+        -30,
+        3.22,
+        30.65
+      ],
+      "ground": 0.07199999690055858
+    },
+    "street-lot-43-west": {
+      "name": "street-lot-43-west",
+      "eye": [
+        -40.5,
+        1.7700000002980234,
+        42
+      ],
+      "target": [
+        -30,
+        3.22,
+        42
+      ],
+      "ground": 0.07000000029802333
+    },
+    "lot-43-north-west": {
+      "name": "lot-43-north-west",
+      "eye": [
+        -37.70746391493337,
+        1.770000000298023,
+        29.272435072388966
+      ],
+      "target": [
+        -30.27,
+        3.12,
+        34.73
+      ],
+      "ground": 0.07000000029802311
+    }
+  },
+  "frames": {
+    "street-lot-42-west": {
+      "desktop": {
+        "beforeSHA256": "4b595249104c4cc83b874f6835ff0c7c0f979bae920e3c6a1e3f4d2f7e307aa9",
+        "afterSHA256": "c087cbd9c119b09aaaa57851220a08c090a90a0757bd4619e18dd9eb8062da4e",
+        "changedRgbPixels": 219703,
+        "exactRgbUnchanged": false,
+        "bounds": [
+          359,
+          125,
+          1132,
+          492
+        ]
+      },
+      "portrait": {
+        "beforeSHA256": "8cbb297de258c503daf67d896597f8e80496da312bb9ea26fc21f8f520e4e273",
+        "afterSHA256": "d82ea33d2654b597b01b1362d00249e1b2d867373c97e10f38554a0ccabe487f",
+        "changedRgbPixels": 115806,
+        "exactRgbUnchanged": false,
+        "bounds": [
+          0,
+          128,
+          389,
+          497
+        ]
+      }
+    },
+    "street-lot-43-west": {
+      "desktop": {
+        "beforeSHA256": "7003ee4ab4994869117902affec643d5949e3836342811bb3792aeeff6989a7c",
+        "afterSHA256": "a516d2b2f4fa6aafab9b2f08d53c55d01908916de7fd821adb99effecd468269",
+        "changedRgbPixels": 408970,
+        "exactRgbUnchanged": false,
+        "bounds": [
+          0,
+          35,
+          997,
+          544
+        ]
+      },
+      "portrait": {
+        "beforeSHA256": "ed6ba76db375f5699ce5fa3545aa7b052796e4382e5ef61e838b7706b1b77f05",
+        "afterSHA256": "9434a8554e5ad0942b89412c735f8d0fd13ee5720b819e6b9847d3847e2cccef",
+        "changedRgbPixels": 164242,
+        "exactRgbUnchanged": false,
+        "bounds": [
+          0,
+          105,
+          389,
+          559
+        ]
+      }
+    },
+    "lot-43-north-west": {
+      "desktop": {
+        "beforeSHA256": "9ca41307fcd4db9c1f1f1fcc2b5419b07e0e538a44b3008e0d069585ad545e61",
+        "afterSHA256": "51e4d60d3b66face1ada2d16cca7386957e93266100c4cca71aa6b55316891e3",
+        "changedRgbPixels": 477799,
+        "exactRgbUnchanged": false,
+        "bounds": [
+          0,
+          0,
+          1006,
+          653
+        ]
+      },
+      "portrait": {
+        "beforeSHA256": "06764ae2c35319842099b04e688053f26c35bd3dad357b8bdec935ffe72b4083",
+        "afterSHA256": "b7a00b1af9053e8172f4bee56e840fc22d6a50486db6a8e01cd62dbbb60aea8d",
+        "changedRgbPixels": 175118,
+        "exactRgbUnchanged": false,
+        "bounds": [
+          0,
+          0,
+          389,
+          607
+        ]
+      }
+    },
+    "town-park": {
+      "desktop": {
+        "beforeSHA256": "893165df887161a895d2cbdbad041f676f5539bb517e170ba9affb75a4428577",
+        "afterSHA256": "893165df887161a895d2cbdbad041f676f5539bb517e170ba9affb75a4428577",
+        "changedRgbPixels": 0,
+        "exactRgbUnchanged": true,
+        "bounds": null
+      },
+      "portrait": {
+        "beforeSHA256": "7372ab9fbd03f6f3b983587684739df297b1454246a8f4835b1cbbba811df694",
+        "afterSHA256": "7372ab9fbd03f6f3b983587684739df297b1454246a8f4835b1cbbba811df694",
+        "changedRgbPixels": 0,
+        "exactRgbUnchanged": true,
+        "bounds": null
+      }
+    }
+  },
+  "regrades": [
+    {
+      "lot": "W0b-LOT-42",
+      "facet": "west",
+      "key": "street-lot-42-west",
+      "before": 4.0,
+      "after": 4.6,
+      "reason": "Tall recessed hall lights and a continuous stone base give the elevation a clearer structure. The blank gable and flat approach still read unfinished."
+    },
+    {
+      "lot": "W0b-LOT-43",
+      "facet": "west",
+      "key": "street-lot-43-west",
+      "before": 4.0,
+      "after": 4.5,
+      "reason": "Bedded stone and broad louvred openings clarify the trade use at walking distance. The wall above the openings and the roof silhouette are still plain."
+    },
+    {
+      "lot": "W0b-LOT-43",
+      "facet": "north-west",
+      "key": "lot-43-north-west",
+      "before": 4.0,
+      "after": 4.5,
+      "reason": "Both adjacent workfronts now land on a pronounced continuous masonry base. The reveal depths read cleanly but the open street and high wall sections still feel sparse."
+    }
+  ],
+  "coverage": {
+    "total": 426,
+    "belowFive": 234,
+    "ungraded": 192,
+    "cleared": 0
+  }
+}
