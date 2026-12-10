@@ -1,3 +1,4 @@
+import {buildFountainNorthWall} from './range-fountain-roof.mjs';
 import {buildReservoirGallery} from './reservoir-and-sailworks.mjs';
 import {buildRangeGardenLoft} from './range-garden-loft.mjs';
 import {groundWaterCourtFace} from './range-drinking-courts.mjs';
@@ -186,12 +187,12 @@ function rangeCartSurface(d,floorY){
  }
  return {stones,footing,bounds:[x0,z0,x1,z1],maxRaise:.030};
 }
-export function rebuildRangeWatercourt({scene,base,lots,floorY,fittedRoofs=false,fittedEastRoofs=false,tradeBase=false,pumpNorth=false,hallNorth=false,pumpEast=false,waterCourtFacades=false,tradeEaveBearings=false,rangeGardenLoft=false,outerWorkBays=false,hallWestWorks=false,rangeRoofSeats=false,wardCrossRoofs=false,reservoirAndSailworks=false}){
+export function rebuildRangeWatercourt({scene,base,lots,floorY,fittedRoofs=false,fittedEastRoofs=false,tradeBase=false,pumpNorth=false,hallNorth=false,pumpEast=false,waterCourtFacades=false,tradeEaveBearings=false,rangeGardenLoft=false,outerWorkBays=false,hallWestWorks=false,rangeRoofSeats=false,wardCrossRoofs=false,reservoirAndSailworks=false,fountainQuarter=false}){
  const ids=new Set(plans.map(o=>o.id)),counts=new Map(),donor=[];
  base.traverse(o=>{if(o.isMesh&&ids.has(tag(o,base))){const id=tag(o,base);counts.set(id,(counts.get(id)??0)+1);donor.push(o);}});
  if(counts.size!==5)throw Error('Missing watercourt lots in source');
  const tradeFaces=[],pumpNorthWalls=[],hallNorthWalls=[],pumpEastWalls=[],courtWaterWalls=[],gardenLoft=[];
- const outerLoft=[],hallWest=[];
+ const outerLoft=[],hallWest=[],fountainNorth=[];
  const d=drafter(),build=[],clock={value:0};
  const pool=new T.MeshPhysicalMaterial({color:0x515f53,roughness:.247,metalness:.19,clearcoat:.61,clearcoatRoughness:.31});
  pool.customProgramCacheKey=()=> 'range-pool-wind-loop-v1';
@@ -224,11 +225,12 @@ export function rebuildRangeWatercourt({scene,base,lots,floorY,fittedRoofs=false
    }
    else if(tradeBase&&s.id===34&&['west','south'].includes(face))tradeFaces.push(tradeWall(d,ww,l.h,t,s,face,prism));
    else if(pumpNorth&&s.id===34&&face==='north')frontWall(d,ww,l.h,t,s,{doors:true,back:true,foundation:(...args)=>pumpNorthWalls.push({lot:s.id,face,doorAt:[x,z],...buildPumpHouseNorthBase(...args)})});
+   else if(fountainQuarter&&s.id===38&&face==='north')fountainNorth.push(d.preserveShading(count=>frontWall(count,ww,l.h,t,s,{doors:true,back:true}),()=>buildFountainNorthWall({d,t,w:ww,h:l.h,s,frontWall,prism})));
    else if(hallNorth&&s.id===42&&face==='north')hallNorthWalls.push(carveRangeHallNorth({d,t,l,s,w:ww,prism}));
    else frontWall(d,ww,l.h,t,s,{doors:face==='north'||face==='south',short:face==='west'||face==='east',back:face==='north'});
   }
-  const {fittedHips,bearing,cross}=roof(d,{...s,wardCrossRoof:wardCrossRoofs&&s.id===41,seatChimney:true,tradeEaveBearing:(tradeEaveBearings&&[38,43].includes(s.id))||(rangeRoofSeats&&[41,42].includes(s.id)),fitHipEdges:(fittedRoofs&&s.id===41)||(fittedEastRoofs&&[34,43].includes(s.id))},l.h,w,k,new T.Matrix4().makeTranslation(cx,0,cz));
-  build.push({...(bearing?{bearing}:{}),...(cross?{cross}:{}),...(fittedHips?{fittedHips}:{}),id:s.id,use:s.use,front:s.face,originalMeshes:counts.get(s.id),doorAxes:[[cx,l.z0+.4],[cx,l.z1-.4]]});
+  const {fittedHips,bearing,cross,fountainGable}=roof(d,{...s,fountainQuarter:fountainQuarter&&s.id===38&&tradeEaveBearings,wardCrossRoof:wardCrossRoofs&&s.id===41,seatChimney:true,tradeEaveBearing:(tradeEaveBearings&&[38,43].includes(s.id))||(rangeRoofSeats&&[41,42].includes(s.id)),fitHipEdges:(fittedRoofs&&s.id===41)||(fittedEastRoofs&&[34,43].includes(s.id))},l.h,w,k,new T.Matrix4().makeTranslation(cx,0,cz));
+  build.push({...(fountainGable?{fountainGable}:{}),...(bearing?{bearing}:{}),...(cross?{cross}:{}),...(fittedHips?{fittedHips}:{}),id:s.id,use:s.use,front:s.face,originalMeshes:counts.get(s.id),doorAxes:[[cx,l.z0+.4],[cx,l.z1-.4]]});
  }
  const bearings=terrace(d,floorY),cartway=rangeCartSurface(d,floorY),route=[];
  for(let z=19.5;z<=59;z+=.5)for(const x of [-38.22,-36,-33.78]){
@@ -240,5 +242,5 @@ export function rebuildRangeWatercourt({scene,base,lots,floorY,fittedRoofs=false
  const triangles=d.attach(g);g.add(waterGroup);
  for(const o of donor)o.visible=false;
  scene.add(g);
- return {...(hallWest.length?{hallWest}:{}),...(outerLoft.length?{outerLoft,outerLoftApron}:{}),...(gardenLoft.length?{gardenLoft}:{}),...(courtWaterWalls.length?{courtWaterWalls}:{}),...(pumpEastWalls.length?{pumpEastWalls}:{}),...(hallNorthWalls.length?{hallNorthWalls}:{}),...(pumpNorthWalls.length?{pumpNorthWalls}:{}),...(tradeFaces.length?{tradeFaces}:{}),build,bearings,cartway,route,triangles,waterMeshes:waterGroup.children.length,waterClock:clock,originalMeshes:donor.length,nativeGeometryChanged:false,collidersChanged:false};
+ return {...(fountainNorth.length?{fountainNorth}:{}),...(hallWest.length?{hallWest}:{}),...(outerLoft.length?{outerLoft,outerLoftApron}:{}),...(gardenLoft.length?{gardenLoft}:{}),...(courtWaterWalls.length?{courtWaterWalls}:{}),...(pumpEastWalls.length?{pumpEastWalls}:{}),...(hallNorthWalls.length?{hallNorthWalls}:{}),...(pumpNorthWalls.length?{pumpNorthWalls}:{}),...(tradeFaces.length?{tradeFaces}:{}),build,bearings,cartway,route,triangles,waterMeshes:waterGroup.children.length,waterClock:clock,originalMeshes:donor.length,nativeGeometryChanged:false,collidersChanged:false};
 }

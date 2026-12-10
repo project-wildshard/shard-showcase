@@ -1800,3 +1800,12 @@ counter layouts fit oil jars, a weighing station and grain sacks.
 The chambers are closed at the back and at the counter line. Their
 projections stay inside Lot 39; the original paving and parcel collision
 are not modified. Compare `bay-39-west` and `cross-view-39-north-west`.
+
+### Range Fountain north service face and gable (W225)
+`&range-fountain-quarter` retains the drinking court and its pavement.
+The north wall now has splayed workshop lights above the existing
+central door. With `&trade-eave-bearings`, the east roof end uses a
+fitted masonry gable, recessed louvre and slate verge over the
+continuous eave. The roof pitch, original roof placements, drinking
+fountain, door axes and route surfaces are unchanged. Compare
+`fountain38-south-east` and `range-fountain-north-east`.

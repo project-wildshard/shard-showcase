@@ -1,3 +1,4 @@
+import {buildFountainGable} from './range-fountain-roof.mjs';
 import {buildParkHallVaults} from './park-hall-vaults.mjs';
 import {closeCaravanVerge} from './movers-joined-exteriors.mjs';
 import {buildParkHallUpper} from './ward-civic-masses.mjs';
@@ -301,7 +302,13 @@ function roof(d,s,y,w,k,t){
   d.box('tile',s.fitHipRidge?ridgeSpan/caps+.022:.467,.148,.211,x*ridgeSpan,ridgeY+.036,z0+ridgeX,roof.clone().multiplyScalar(.86+.18*R(i*378+s.id)),t);
  }
  }
+ let fountainGable=null;
  if(s.hips===0)for(const side of [-1,1]){
+  if(s.fountainQuarter&&side===1){
+   d.reserveShadingSeeds(1);
+   fountainGable=d.preserveShading(()=>{},()=>buildFountainGable({d,t,radius,lo,hi,ridgeY,v:z0+ridgeX,y,prism,surf}));
+   continue;
+  }
   const g=surf([side*radius,y,lo,side*radius,y,hi,side*radius,ridgeY,z0+ridgeX],side<0?[0,1,2]:[0,2,1]);
   d.add('plaster',g,C(s.wall),t);
  }
@@ -334,7 +341,7 @@ function roof(d,s,y,w,k,t){
  const cross=s.wardCrossRoof?d.preserveShading(()=>{},()=>crossRoof({d,t,s,y,w,k,radius,lo,hi,ridgeY,ridgeZ:z0+ridgeX,hip,surf,prism,style:wardCrossProfiles[s.id]})):null;
  const caravanVerge=s.caravanVerge?closeCaravanVerge({d,t,s,y,radius,lo,hi,ridgeY,ridgeZ:z0+ridgeX,surf}):null;
  const verge=s.exchangeWorkfloor?closeExchangeGableVerges({d,t,s,y,radius,lo,hi,ridgeY,ridgeZ:z0+ridgeX}):null;
- return {...(cross?{cross}:{}),...(caravanVerge?{caravanVerge}:{}),...(verge?{verge}:{}),...(bearing?{bearing}:{}),...(fittedHips?{fittedHips}:{}),seat:[chx,chBase,chz],roofCornerHeights:contacts,
+ return {...(fountainGable?{fountainGable}:{}),...(cross?{cross}:{}),...(caravanVerge?{caravanVerge}:{}),...(verge?{verge}:{}),...(bearing?{bearing}:{}),...(fittedHips?{fittedHips}:{}),seat:[chx,chBase,chz],roofCornerHeights:contacts,
   belowLowestCorner:Math.min(...contacts)-chBase,priorUnseatedGap:ridgeY-.58-Math.min(...contacts),legacyFixed:!s.seatChimney};
 
 }

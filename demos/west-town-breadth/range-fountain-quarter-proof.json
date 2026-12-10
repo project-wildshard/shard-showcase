@@ -1,0 +1,129 @@
+{
+  "scope": "Range Fountain Lot 38 north service elevation and east roof gable, staged Chromium only.",
+  "nativeAssetSHA256": "a44a46cd472c11b2a37b78fbdeda7a6908b6e754af8f4a458a150fb395c0f2f5",
+  "routeProbeSamples": 1929,
+  "controlExactRgb": true,
+  "canonicalPortraitMatches": true,
+  "gable": {
+    "lot": 38,
+    "side": "east",
+    "ventWidth": 1.07,
+    "stoneCourses": 43,
+    "originalPitch": true,
+    "ridgeY": 11.42,
+    "heelOverlap": 0.087,
+    "maximumOutboard": 0.096
+  },
+  "northWall": {
+    "lot": 38,
+    "side": "north",
+    "realCuts": 3,
+    "centralDoorUnchanged": true,
+    "maximumOutboard": 0.209
+  },
+  "cameraSupport": {
+    "town-civic-east": {
+      "name": "town-civic-east",
+      "eye": [
+        -57.5,
+        1.7560000017285347,
+        -0.1
+      ],
+      "target": [
+        -31,
+        2.47,
+        0.1
+      ],
+      "ground": 0.0560000017285347,
+      "stage": "staged; original floor support"
+    },
+    "range-fountain-north-east": {
+      "name": "range-fountain-north-east",
+      "eye": [
+        -35.02,
+        1.77,
+        30.95
+      ],
+      "target": [
+        -43.12,
+        3.98,
+        37.34
+      ],
+      "ground": 0.07000000029802311
+    },
+    "fountain38-south-east": {
+      "name": "fountain38-south-east",
+      "eye": [
+        -32.28837302903237,
+        1.770000000298023,
+        51.83761543394987
+      ],
+      "target": [
+        -42.7,
+        4.38,
+        46.8
+      ],
+      "ground": 0.07000000029802311
+    }
+  },
+  "frames": {
+    "fountain38-south-east": {
+      "desktop": {
+        "beforeSHA256": "78708dba66d4b520457555e5af20f7d0327ea06e93964480a3d204c975089bee",
+        "afterSHA256": "98a9a6f0f769f35f1d2da1cc2fca56fa54f2f297236336bec48961b0b77b5639",
+        "changedRgbPixels": 15334
+      },
+      "portrait": {
+        "beforeSHA256": "5c0ce215e7ef870cf1a8973edd8fac041beb6d313f0aa78f5880d345b9a747d3",
+        "afterSHA256": "4c7b0c7f1d9400a564e81c04ddee9c6fd315773ee0334d483ccc2b2c690775cb",
+        "changedRgbPixels": 11177
+      }
+    },
+    "range-fountain-north-east": {
+      "desktop": {
+        "beforeSHA256": "085798c741fed56038d50e2094bd822f8ccda9c0e460077055546e596ce11478",
+        "afterSHA256": "f98a138ee8e71a8f37fce6b9bca4c9e9c2d06cb21182dd146496dad3a5039a1d",
+        "changedRgbPixels": 55766
+      },
+      "portrait": {
+        "beforeSHA256": "cfcba2d8be9be93e1fa824a20a280087fe8971b84734407b963a02f4f8503257",
+        "afterSHA256": "764a7a68395595220270c68745a7aeef486026747f7ec5bb36581124afa99530",
+        "changedRgbPixels": 55150
+      }
+    },
+    "town-civic-east": {
+      "desktop": {
+        "beforeSHA256": "ff0ffc95fda2c9ce9eb3c873f2894515cdd505135c3b03a2392a785048f59c9a",
+        "afterSHA256": "ff0ffc95fda2c9ce9eb3c873f2894515cdd505135c3b03a2392a785048f59c9a",
+        "changedRgbPixels": 0
+      },
+      "portrait": {
+        "beforeSHA256": "a40591506f13289a04a8487f8b71f1538099923e95b07d523b257cce66ff7e36",
+        "afterSHA256": "a40591506f13289a04a8487f8b71f1538099923e95b07d523b257cce66ff7e36",
+        "changedRgbPixels": 0
+      }
+    }
+  },
+  "grades": [
+    {
+      "facet": "south-east",
+      "key": "fountain38-south-east",
+      "before": 4.3,
+      "after": 4.6,
+      "reason": "The blank roof triangle now has a louvred stone gable and a fitted slate edge. In portrait this occupies a small part of a mostly unchanged square and wall-fountain frontage."
+    },
+    {
+      "facet": "north-east",
+      "key": "range-fountain-north-east",
+      "before": 4.0,
+      "after": 4.5,
+      "reason": "Paired splayed workshop lights replace the generic sash grid and the adjoining gable reads as a built roof end. The wide shaded base still feels bare at street height."
+    }
+  ],
+  "coverage": {
+    "total": 422,
+    "belowFive": 229,
+    "ungraded": 193,
+    "cleared": 0
+  }
+}
