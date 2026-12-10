@@ -25,7 +25,7 @@ export function buildTradePlinth(d,t,w,openings,color,seed,h){
     const k=seed+s*197+row*913+j*37;
     const z=Math.min(v-.009,a+(j===0&&row%2?.29:.48)+.36*R(k));
     if(z-a<.075)break;
-    const poly=clip(a,b,z).map(([x,y])=>[x,b+(y-b)*Math.min(1,rise/.246)]);
+    const poly=clip(a,b,z).map(([x,y])=>[x,b+(y-b)*(rise/.246)]);
     d.add('limestone',prism(poly,-.025,.062+.026*R(k+11)),color.clone().multiplyScalar(.84+.25*R(k+2)),t,.023);stones++;
     a=z+.009;
    }

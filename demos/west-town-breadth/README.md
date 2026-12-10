@@ -1071,3 +1071,9 @@ Matched browser evidence: service-sills-proof.json.
 Add &inner-fronts after the preceding joined review checkpoints. Rebuild the blank lower East Ward house return with recessed closed shutters and a masonry base, and join it and the South Ward arcade to their surrounding streets with ground-fitted flags.
 
 Matched browser evidence: inner-fronts-proof.json.
+
+### W116 Pump House north base and sidewalk
+
+Add &pump-north-front after the preceding joined review checkpoints. Keep the Pump House north arch and window openings. Replace the detached lower blocks with a structured stone base, and tie it to original street grade with fitted flags.
+
+Matched browser evidence: pump-north-front-proof.json.
