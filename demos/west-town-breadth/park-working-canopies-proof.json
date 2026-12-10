@@ -1,0 +1,283 @@
+{
+  "scope": "Procedural working canopies join the exposed upper dyeing and drying bays on two adjacent Park workshop lots. Matched staged Chromium.",
+  "nativeAssetSHA256": "a44a46cd472c11b2a37b78fbdeda7a6908b6e754af8f4a458a150fb395c0f2f5",
+  "routeProbeSamples": 1929,
+  "canonicalPortraitMatches": true,
+  "review": "The revised north hood clears the existing projecting gable. Both hoods remain tertiary details from the lane. The west side view is too cropped to score an elevation; no coverage grades were changed.",
+  "geometryTest": {
+    "roofRunoffMonotonic": true,
+    "aboveGameplayVolume": true,
+    "repeatable": true,
+    "canopies": [
+      {
+        "lot": 28,
+        "watched": 84,
+        "existingGableClearance": null,
+        "bounds": [
+          [
+            -4.702000141143799,
+            6.568033695220947,
+            -0.10825055837631226
+          ],
+          [
+            1.562000036239624,
+            7.962477684020996,
+            0.7294999957084656
+          ]
+        ],
+        "strips": 58,
+        "bracketCount": 3,
+        "reach": 0.688,
+        "clearY": 6.54,
+        "roofletSections": 4
+      },
+      {
+        "lot": 30,
+        "watched": 84,
+        "existingGableClearance": 0.00640151063601202,
+        "bounds": [
+          [
+            -2.3519999980926514,
+            9.271299362182617,
+            -0.10699991881847382
+          ],
+          [
+            1.1920000314712524,
+            10.803725242614746,
+            0.8414999842643738
+          ]
+        ],
+        "strips": 36,
+        "bracketCount": 3,
+        "reach": 0.8,
+        "clearY": 9.243,
+        "roofletSections": 4
+      }
+    ]
+  },
+  "scene": [
+    {
+      "lot": 28,
+      "strips": 58,
+      "bracketCount": 3,
+      "reach": 0.688,
+      "clearY": 6.54,
+      "roofletSections": 4
+    },
+    {
+      "lot": 30,
+      "strips": 36,
+      "bracketCount": 3,
+      "reach": 0.8,
+      "clearY": 9.243,
+      "roofletSections": 4
+    }
+  ],
+  "seats": {
+    "town-range": {
+      "name": "town-range",
+      "eye": [
+        -36.25,
+        1.7700000002980234,
+        32.7
+      ],
+      "target": [
+        -36.23,
+        2.58,
+        49.25
+      ],
+      "ground": 0.07000000029802333,
+      "stage": "staged; original floor support"
+    },
+    "lot-30-north-east": {
+      "name": "lot-30-north-east",
+      "eye": [
+        -92.2824855787278,
+        1.7700000002980232,
+        29.282485578727798
+      ],
+      "target": [
+        -98.73,
+        3.12,
+        35.73
+      ],
+      "ground": 0.07000000029802322
+    },
+    "park-28-west-service-sightline": {
+      "name": "park-28-west-service-sightline",
+      "eye": [
+        -112.03,
+        1.712000000104308,
+        19.35
+      ],
+      "target": [
+        -111.59,
+        2.94,
+        24.9
+      ],
+      "ground": 0.012000000104308128,
+      "stage": "outer sightline; upper partial only",
+      "requestedLot": 28,
+      "visibleLot": 28,
+      "hit": "LOT_28_house",
+      "hitHeight": 2.9120951676825997
+    },
+    "park28-hood-street": {
+      "name": "park28-hood-street",
+      "eye": [
+        -115.5638181771802,
+        1.712000000104308,
+        18.745441558772843
+      ],
+      "target": [
+        -111.4,
+        4.45,
+        23.78
+      ],
+      "ground": 0.012000000104308128
+    },
+    "street-lot-30-north": {
+      "name": "street-lot-30-north",
+      "eye": [
+        -96,
+        1.7700000002980232,
+        30.9
+      ],
+      "target": [
+        -106.5,
+        3.22,
+        36
+      ],
+      "ground": 0.07000000029802322
+    }
+  },
+  "frames": {
+    "park28-hood-street": {
+      "desktop": {
+        "beforeSHA256": "a6392f9c80800ce024e5dc35a3d3cf0237e6b4e5714e8466e36c33d3786e220e",
+        "afterSHA256": "fce27f24c543fab11cd985ff1894bddd753c47e9a7ea4024c9e65f7f522fed5a",
+        "changedRgbPixels": 27,
+        "exactRgbUnchanged": false,
+        "bounds": [
+          484,
+          1,
+          487,
+          10
+        ]
+      },
+      "portrait": {
+        "beforeSHA256": "408b61e8b6aa1381940c31f73b5bc4dfb41887439f2e54d6e7f58b5966750d65",
+        "afterSHA256": "455e95a7dff138a488dcdd62b1849ad6fa418aea1e033277008682bf99a79f24",
+        "changedRgbPixels": 30,
+        "exactRgbUnchanged": false,
+        "bounds": [
+          34,
+          1,
+          38,
+          11
+        ]
+      }
+    },
+    "lot-30-north-east": {
+      "desktop": {
+        "beforeSHA256": "15d2529ab0046d20faea70dab4f8009a21ebdc3e15d70384ea2eaef8e4a69fe5",
+        "afterSHA256": "0ffa0b012e80e494dc0b29dfc62f67e7e5afcdc24862b954eb03b5e3a7070993",
+        "changedRgbPixels": 1046,
+        "exactRgbUnchanged": false,
+        "bounds": [
+          812,
+          101,
+          872,
+          184
+        ]
+      },
+      "portrait": {
+        "beforeSHA256": "cc2e8422ad4345d4622bd32332bc5437cb4412b868a7c7f311a615868f3a9b79",
+        "afterSHA256": "3b7cba58b31499e4fcc976f1af547528c9f0629d7c86b7d8846804bb539a31b8",
+        "changedRgbPixels": 228,
+        "exactRgbUnchanged": false,
+        "bounds": [
+          371,
+          104,
+          389,
+          143
+        ]
+      }
+    },
+    "street-lot-30-north": {
+      "desktop": {
+        "beforeSHA256": "fd6fa21dd9d056f3a7dbef8efa88aa0bb489a7624817700da754af2789563fdf",
+        "afterSHA256": "f2bed50ca2ef5368ef7e73a000753b91c240da6af388c5b7482103513138c0f4",
+        "changedRgbPixels": 1425,
+        "exactRgbUnchanged": false,
+        "bounds": [
+          617,
+          30,
+          674,
+          146
+        ]
+      },
+      "portrait": {
+        "beforeSHA256": "e903a937c62374ca9b148b4d373b446db0d03cbfb626e1053ae2386bb0437cf9",
+        "afterSHA256": "ba635133ae2c49ed9f05712afcafa70d4402b7bfd857890cf7195f5a9b58354d",
+        "changedRgbPixels": 1489,
+        "exactRgbUnchanged": false,
+        "bounds": [
+          171,
+          32,
+          230,
+          150
+        ]
+      }
+    },
+    "town-range": {
+      "desktop": {
+        "beforeSHA256": "069fc8d5a5f057fa8e0f5734c3a30659d1ea65e37261c5a06233b029f11845df",
+        "afterSHA256": "069fc8d5a5f057fa8e0f5734c3a30659d1ea65e37261c5a06233b029f11845df",
+        "changedRgbPixels": 0,
+        "exactRgbUnchanged": true,
+        "bounds": null
+      },
+      "portrait": {
+        "beforeSHA256": "d787552bd2094e0e2f3f18cb2ad49b80f97e43eab487c0251259d4ecfcfa3725",
+        "afterSHA256": "d787552bd2094e0e2f3f18cb2ad49b80f97e43eab487c0251259d4ecfcfa3725",
+        "changedRgbPixels": 0,
+        "exactRgbUnchanged": true,
+        "bounds": null
+      }
+    },
+    "park-28-west-service-sightline": {
+      "desktop": {
+        "beforeSHA256": "d569312f135764783790cb56db2228e1d140ee262e3c9059b964b1c42d862346",
+        "afterSHA256": "2226c99d50dc8ade90fe000235c8fadf1c259f485dfc9faad081a1a058478a51",
+        "changedRgbPixels": 5246,
+        "exactRgbUnchanged": false,
+        "bounds": [
+          650,
+          0,
+          705,
+          149
+        ]
+      },
+      "portrait": {
+        "beforeSHA256": "cc8d84ce270170aed8de19a0a78e05a8c9192fb04f0d5cb4156b970d4035d2bb",
+        "afterSHA256": "dd676ecfca88e5c5f41bebbc8a18c42a5ee6f696c45abe070343848c0629d54e",
+        "changedRgbPixels": 5527,
+        "exactRgbUnchanged": false,
+        "bounds": [
+          205,
+          0,
+          261,
+          154
+        ]
+      }
+    }
+  },
+  "regrades": [],
+  "coverage": {
+    "total": 426,
+    "belowFive": 234,
+    "ungraded": 192,
+    "cleared": 0
+  }
+}

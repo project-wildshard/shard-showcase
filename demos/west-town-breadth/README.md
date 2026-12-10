@@ -2129,3 +2129,19 @@ piers. The existing canopy, roof, aperture extents, route surfaces and
 gameplay collision remain unchanged. Run
 `node sailmaker-working-front-test.mjs`; matched browser evidence is in
 `sailmaker-working-front-proof.json`.
+
+### W260: Shaped working canopies at Park
+
+Use the existing joined town-walk browser preview flags plus
+`&park-workshop-returns&park-workroom-corners&park-working-canopies`. Lots 28
+and 30 have sloped canopies tied to the upper dye-house vents and drying
+gallery. Their depth and pitch differ with the underlying elevation. Native
+streets, collision, openings and roof masses are unchanged.
+
+Run `node demos/west-town-breadth/park-working-canopies-test.mjs` with the
+existing Three.js dependencies. The test checks deterministic geometry,
+clearance, and a continuous descending profile across both canopies.
+
+The north hood stops clear of the projecting Cloth Court gable instead of
+covering it. The `park28-hood-street` comparison seat reuses the supported
+northwest corner position but points into the west alley.
