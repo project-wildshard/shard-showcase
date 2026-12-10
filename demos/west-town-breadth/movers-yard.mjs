@@ -36,7 +36,7 @@ function sling(d,t,u,w,z,h,c,id){
   d.add('linen',prism([[a-w/15,h-.49],[a+w/15,h-.48],[a+w/16,h-.53-drop],[a,h-.59-drop],[a-w/16,h-.54-drop]],z+.777,z+.794),c.clone().multiplyScalar(.89+.118*rand(id+k*23)),t,.03);
  }
 }
-function timberHall(d,s,w,h,t,continuousPlinth=false,lofts=null,loadingSaddles=null,ropeRoof=null){
+function timberHall(d,s,w,h,t,continuousPlinth=false,lofts=null,loadingSaddles=null,ropeRoof=null,ropePlinth=false){
  const frame=C(s.oak),plaster=C(s.wall),ash=C(s.base),light=C('#998269'),closed=C('#322e23');
  const bays=s.widths.map(([u,span],i)=>({u,span,y0:i===0?.22:.37,y1:i===0?3.0:2.61,load:i===0}));
  const upper=s.sets.flatMap((y,i)=> (i===0&&s.id!==15?[-w*.245,w*.245]:[-w*.31,0,w*.31]).map((u,j)=>({u,y0:y-.52,y1:y+.60,span:j===1&&s.id===12?.94:1.21})));
@@ -46,17 +46,22 @@ function timberHall(d,s,w,h,t,continuousPlinth=false,lofts=null,loadingSaddles=n
   outline.holes.push(new T.Path([[u-span/2,y0],[u-span/2,y1],[u+span/2,y1],[u+span/2,y0]].map(p=>new T.Vector2(...p))));
  }
  d.add('plaster',new T.ExtrudeGeometry(outline,{depth:.35,bevelEnabled:false,steps:1}).translate(0,0,-.35),plaster,t,.013);
- const plinth=continuousPlinth?buildTradePlinth(d,t,w,bays.map(q=>[q.u-q.span*.50-.165,q.u+q.span*.50+.165]),ash,s.id*336,1.048):null;
- if(!continuousPlinth)for(let i=0;i<4;i++) {
+ const regularPlinth=q=>{for(let i=0;i<4;i++) {
   const y=i*.206+.08;
   for(let u=-w*.5+(i%2)*.24;u<w*.5-.055;){
    const v=Math.min(w*.5,u+.37+rand(s.id*27+u*81+i*9)*.62);
    if(!bays.some(q=>u<=q.u+q.span/2+.18&&v>=q.u-q.span/2-.18)&&v-u>.1){
-    d.add('limestone',prism([[u+.016,y+.004],[v-.022,y],[v-.009,y+.158],[v-.04,y+.19],[u+.007,y+.18]],-.03,.044+rand(u*190+s.id+i)*.021),ash.clone().multiplyScalar(.77+.27*rand(u*47+s.id+i*6)),t,.044);
+    q.add('limestone',prism([[u+.016,y+.004],[v-.022,y],[v-.009,y+.158],[v-.04,y+.19],[u+.007,y+.18]],-.03,.044+rand(u*190+s.id+i)*.021),ash.clone().multiplyScalar(.77+.27*rand(u*47+s.id+i*6)),t,.044);
    }
    u=v+.012;
   }
  }
+ };
+ const cuts=bays.map(q=>[q.u-q.span*.50-.165,q.u+q.span*.50+.165]);
+ const plinth=ropePlinth?d.preserveShading(regularPlinth,()=>buildTradePlinth(d,t,w,cuts,ash,s.id*336,1.294)):
+  continuousPlinth?buildTradePlinth(d,t,w,cuts,ash,s.id*336,1.048):null;
+ if(!plinth)regularPlinth(d);
+
  if(lofts)lofts.push(buildNorthTradeLoft(d,t,prism,s,w,h));
  else for(const q of upper){
   const cy=(q.y0+q.y1)/2,hh=q.y1-q.y0;
@@ -213,7 +218,7 @@ function cartway(d,floorY) {
  return {count,bedPanels,samples,maxRaise:.029,bounds:[x0,z0,x1,z1]};
 }
 
-export function rebuildMoversYard({scene,base,lots,floorY,supplyReturns=false,fittedSupplyRoofs=false,frontagePlinths=false,tradeLofts=false,sailWing=false,sealTrade=false,deliveryAlleyWalls=false,ropeLoftSouthWorks=false,loadingSaddles=false,workshopJambs=false}){
+export function rebuildMoversYard({scene,base,lots,floorY,supplyReturns=false,fittedSupplyRoofs=false,frontagePlinths=false,tradeLofts=false,sailWing=false,sealTrade=false,deliveryAlleyWalls=false,ropeLoftSouthWorks=false,loadingSaddles=false,workshopJambs=false,ropeWheelwrightBeds=false}){
  const ids=new Set(yards.map(t=>t.id)),counts=new Map(),meshes=[],receipts=[],supplyFaces=[],hipFits=[],plinths=[],deliveryAlley=[],ropeWorks=[],loadingReceipts=[],ropeRoof=[];
  base.traverse(o=>{if(!o.isMesh)return;const id=tag(o,base);if(ids.has(id)){counts.set(id,(counts.get(id)??0)+1);meshes.push(o);}});
  if(counts.size!==4)throw Error('Missing source Movers lots');
@@ -228,7 +233,7 @@ export function rebuildMoversYard({scene,base,lots,floorY,supplyReturns=false,fi
    if(supplyReturns&&((house.id===14&&face==='north')||(house.id===19&&face==='south'))) supplyFaces.push(supplyFront(d,t,house,width,l.h,sailWing,sealTrade));
    else if(deliveryAlleyWalls&&((house.id===15&&face==='south')||(house.id===19&&face==='north')))deliveryAlley.push(fitDeliveryAlleyWalls({d,t,w:width,h:l.h,house,face,frontWall,prism}));
    else if(ropeLoftSouthWorks&&house.id===12&&face==="south")ropeWorks.push({lot:12,face,...ropeLoftSouth({d,t,w:width,h:l.h,s:house,prism,frontWall})});
-   else if(face===house.face){const p=timberHall(d,house,width,l.h,t,frontagePlinths&&house.id===14,tradeLofts&&[12,14].includes(house.id)?loftReceipts:null,loadingSaddles&&house.id===19?loadingReceipts:null,workshopJambs&&house.id===12?{d:ropeRoofDraft,receipt:ropeRoof}:null);if(p)plinths.push({lot:house.id,face,...p});}
+   else if(face===house.face){const p=timberHall(d,house,width,l.h,t,frontagePlinths&&house.id===14,tradeLofts&&[12,14].includes(house.id)?loftReceipts:null,loadingSaddles&&house.id===19?loadingReceipts:null,workshopJambs&&house.id===12?{d:ropeRoofDraft,receipt:ropeRoof}:null,ropeWheelwrightBeds&&house.id===12);if(p)plinths.push({lot:house.id,face,...p});}
    else frontWall(d,width,l.h,t,house,{doors:face==='north'||face==='south',short:face==='east'||face==='west',back:face==='north'});
   }
   const r=roof(d,{...house,seatChimney:true,fitHipEdges:fittedSupplyRoofs&&[14,19].includes(house.id)},l.h,w,k,new T.Matrix4().makeTranslation(cx,0,cz));

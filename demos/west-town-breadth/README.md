@@ -1595,3 +1595,15 @@ No accessible upper floor or navigation change is implied. The opposite
 sides retain their original meshes and tint seeds. Run
 `node demos/west-town-breadth/park-north-workrooms-test.mjs` to check
 unaffected material batches and original route support.
+
+### W202 Rope Loft and Wheelwright street beds
+
+Append `&rope-wheelwright-beds` to the preceding joined review. A shaped
+stone plinth seats the Rope Loft against the street, replacing its
+disconnected patches of low stone. Both original work openings remain
+clear. Small staggered setts finish exposed bedding beside the Rope Loft,
+at the crossing, and down the Wheelwright's east shoulder on the existing
+surface. The center cartway, old raised stones, loaded geometry and
+collision are not altered. Use
+`node demos/west-town-breadth/rope-wheelwright-beds-test.mjs` to check
+the new plinth, unaffected other batches, and original support.
