@@ -1,0 +1,79 @@
+{
+  "scope": "Refresh three of West Town\u2019s historically weakest viewing angles on the joined review. No geometry change.",
+  "exactIndependentPortraitByteMatch": true,
+  "originalGroundSamples": 1929,
+  "reviewed": [
+    {
+      "key": "weak-lanes-11-south",
+      "lot": "W0b-LOT-11",
+      "face": "south",
+      "seat": {
+        "name": "weak-lanes-11-south",
+        "eye": [
+          -101.2,
+          1.7120000001043079,
+          -45.48
+        ],
+        "target": [
+          -112,
+          3.51,
+          -47.9
+        ],
+        "ground": 0.012000000104308017
+      },
+      "beforeLedgerScore": "3.7",
+      "freshGrade": "4.0",
+      "notes": "Current masonry base and working shutters are legible; the projecting corner and pale wall-to-lane strip still read as separate parts.",
+      "desktopSha256": "6b97a2c9c94140d288342fb95788c35dcea719c17261bed265241b410b454140",
+      "portraitSha256": "74897054548ef52bcee24404991eaa0ff5e286928008e642014c6a9cf62e2c20"
+    },
+    {
+      "key": "weak-lanes-27-south",
+      "lot": "W0b-LOT-27",
+      "face": "south",
+      "seat": {
+        "name": "weak-lanes-27-south",
+        "eye": [
+          -108.7,
+          1.7719999969005584,
+          35.7
+        ],
+        "target": [
+          -119.5,
+          3.15,
+          31.6
+        ],
+        "ground": 0.07199999690055847
+      },
+      "beforeLedgerScore": "3.7",
+      "freshGrade": "4.3",
+      "notes": "Current lane, cloth display and recessed shop read as one place, but the right service wall and regular upper bays still feel unbuilt.",
+      "desktopSha256": "a7b7deb9a37d1b5db487a7e169671d56036013e543336d2fd2c7dff26ae34662",
+      "portraitSha256": "da878e306e6af05d0446a9d539f48b3840354a20bd7786cd8ad8eae291c3c3db"
+    },
+    {
+      "key": "street-lot-41-east",
+      "lot": "W0b-LOT-41",
+      "face": "east",
+      "seat": {
+        "name": "street-lot-41-east",
+        "eye": [
+          -31.5,
+          1.77,
+          53.25
+        ],
+        "target": [
+          -42,
+          3.22,
+          53.25
+        ],
+        "ground": 0.07000000029802311
+      },
+      "beforeLedgerScore": "3.7",
+      "freshGrade": "3.9",
+      "notes": "Existing rectangular windows repeat at every level above a flat two-shutter plinth, not a distinct garden-loft silhouette.",
+      "desktopSha256": "60a53773c98e82a589afaecdece3584caa76e1970719640cc970a95d3798ef5f",
+      "portraitSha256": "638ffc44bf8a8d85fe3c142073c883bd3d93e5ad94993893c2c55839ea695b10"
+    }
+  ]
+}

@@ -1381,3 +1381,7 @@ Matched evidence and geometry/material audit: kiln-east-buttresses-proof.json.
 Add &delivery-alley-walls to the preceding joined review checkpoints. Rebuild two opposing ground-storey walls beside the delivery alley with true recessed shutters and louvers, a continuous foundation course and ashlar lintels. Preserve upper openings, existing door axes, original paving and the playable lane width.
 
 Matched evidence and geometry/material audit: delivery-alley-walls-proof.json.
+
+### W168 Weak street elevations rechecked
+
+Refresh the supported street angles for Houses 11 and 27 south and the Range Loft east. Uses original collision support and independently repeated portrait captures. Updates the inspection record, not any scenery.
