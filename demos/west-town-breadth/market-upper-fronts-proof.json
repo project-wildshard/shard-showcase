@@ -1,0 +1,444 @@
+{
+  "scope": "Tinker Rook and Mercers Guild street-facing upper fronts; native roofs, thresholds, route and shop identity retained. Staged Chromium only.",
+  "nativeAssetSHA256": "a44a46cd472c11b2a37b78fbdeda7a6908b6e754af8f4a458a150fb395c0f2f5",
+  "routeProbeSamples": 1929,
+  "controlPixelTolerance": 120,
+  "canonicalPortraitMatches": [
+    "main-street-north",
+    "market-rook-front",
+    "town-civic-east"
+  ],
+  "isolatedGeometry": {
+    "rook": {
+      "lot": 1,
+      "sweptWidth": 14.2,
+      "upperCutHeight": 5.755,
+      "slots": [
+        [
+          [
+            -5.79,
+            6.16
+          ],
+          [
+            -3.6499999999999995,
+            6.16
+          ],
+          [
+            -3.6499999999999995,
+            7.82
+          ],
+          [
+            -3.9281999999999995,
+            8.14
+          ],
+          [
+            -5.5118,
+            8.14
+          ],
+          [
+            -5.79,
+            7.82
+          ]
+        ],
+        [
+          [
+            -2.83,
+            6.09
+          ],
+          [
+            1.9500000000000002,
+            6.09
+          ],
+          [
+            1.9500000000000002,
+            8.34
+          ],
+          [
+            1.3286000000000002,
+            8.66
+          ],
+          [
+            -2.2086,
+            8.66
+          ],
+          [
+            -2.83,
+            8.34
+          ]
+        ],
+        [
+          [
+            3.3050000000000006,
+            6.31
+          ],
+          [
+            5.495,
+            6.31
+          ],
+          [
+            5.495,
+            8.03
+          ],
+          [
+            5.2103,
+            8.35
+          ],
+          [
+            3.5897000000000006,
+            8.35
+          ],
+          [
+            3.3050000000000006,
+            8.03
+          ]
+        ]
+      ],
+      "standingJoins": 4,
+      "deepestRecess": 0.357,
+      "roofUnchanged": true,
+      "lowerShopUnchanged": true,
+      "edits": [
+        {
+          "mesh": "LOT_01_shop",
+          "cut": 2,
+          "retained": 8
+        },
+        {
+          "mesh": "LOT_01_shop_1",
+          "cut": 48,
+          "retained": 60
+        },
+        {
+          "mesh": "LOT_01_shop_2",
+          "cut": 48,
+          "retained": 214
+        },
+        {
+          "mesh": "LOT_01_shop_4",
+          "cut": 48,
+          "retained": 156
+        },
+        {
+          "mesh": "LOT_01_shop_5",
+          "cut": 48,
+          "retained": 108
+        }
+      ],
+      "lowerCount": 3,
+      "triangles": {
+        "plaster": 96,
+        "oak": 636,
+        "glass": 264,
+        "limestone": 36,
+        "tile": 88
+      }
+    },
+    "hall": {
+      "lot": 3,
+      "cuts": [
+        [
+          [
+            -4.8149999999999995,
+            4.31
+          ],
+          [
+            -2.745,
+            4.31
+          ],
+          [
+            -2.745,
+            5.73
+          ],
+          [
+            -3.0141,
+            5.98
+          ],
+          [
+            -4.5459,
+            5.98
+          ],
+          [
+            -4.8149999999999995,
+            5.73
+          ]
+        ],
+        [
+          [
+            -1.86,
+            4.23
+          ],
+          [
+            1.86,
+            4.23
+          ],
+          [
+            1.86,
+            6.17
+          ],
+          [
+            1.3764,
+            6.45
+          ],
+          [
+            -1.3764,
+            6.45
+          ],
+          [
+            -1.86,
+            6.17
+          ]
+        ],
+        [
+          [
+            2.745,
+            4.31
+          ],
+          [
+            4.8149999999999995,
+            4.31
+          ],
+          [
+            4.8149999999999995,
+            5.73
+          ],
+          [
+            4.5459,
+            5.98
+          ],
+          [
+            3.0141,
+            5.98
+          ],
+          [
+            2.745,
+            5.73
+          ]
+        ]
+      ],
+      "streetArchesRetained": true,
+      "roofUnchanged": true
+    },
+    "cut": 194,
+    "retained": 546,
+    "rookSamples": [
+      [
+        -69.22,
+        7.26,
+        -6.682499885559082
+      ],
+      [
+        -65.03,
+        7.26,
+        -6.682499885559082
+      ],
+      [
+        -60.1,
+        7.26,
+        -6.682499885559082
+      ]
+    ],
+    "guildSamples": [
+      [
+        -3.78,
+        5.31,
+        -0.3034999966621401
+      ],
+      [
+        0,
+        5.31,
+        -0.3034999966621399
+      ],
+      [
+        3.78,
+        5.31,
+        -0.3034999966621401
+      ]
+    ]
+  },
+  "cameraSupport": {
+    "main-street-north": {
+      "name": "main-street-north",
+      "eye": [
+        -86,
+        1.7560000017285344,
+        3.6
+      ],
+      "target": [
+        -82,
+        2.22,
+        -11
+      ],
+      "ground": 0.05600000172853459,
+      "stage": "staged; original floor support"
+    },
+    "town-civic-east": {
+      "name": "town-civic-east",
+      "eye": [
+        -57.5,
+        1.7560000017285347,
+        -0.1
+      ],
+      "target": [
+        -31,
+        2.47,
+        0.1
+      ],
+      "ground": 0.0560000017285347,
+      "stage": "staged; original floor support"
+    },
+    "cross-view-3-north-west": {
+      "name": "cross-view-3-north-west",
+      "eye": [
+        -98.42991191778079,
+        1.77,
+        -20.505307918579806
+      ],
+      "target": [
+        -86.264,
+        3.08,
+        -15.591999999999999
+      ],
+      "ground": 0.07000000029802333
+    },
+    "market-rook-nw-walk": {
+      "name": "market-rook-nw-walk",
+      "eye": [
+        -76.15,
+        1.72,
+        -24
+      ],
+      "target": [
+        -69.05,
+        2.42,
+        -18.64
+      ],
+      "ground": 0.012000000104308128
+    },
+    "market-rook-front": {
+      "name": "market-rook-front",
+      "eye": [
+        -54.1,
+        1.79,
+        2.9
+      ],
+      "target": [
+        -65.2,
+        5.65,
+        -11.4
+      ],
+      "ground": 0.09000000357627869
+    },
+    "market-rook-north": {
+      "name": "market-rook-north",
+      "eye": [
+        -72.6,
+        1.79,
+        -25.2
+      ],
+      "target": [
+        -64.1,
+        5.74,
+        -17.1
+      ],
+      "ground": 0.012000000104308128
+    }
+  },
+  "frames": {
+    "market-rook-front": {
+      "desktop": {
+        "beforeSHA256": "9ed68f6358fd81a594ac21d9a1f274eb37978b0395005097b6e1d4f9ff2162af",
+        "afterSHA256": "59df7db79b57258a264daa8ecc9e6a9a4b2571ca68655026cc2b8dd154dc475f",
+        "changedRgbPixels": 54050
+      },
+      "portrait": {
+        "beforeSHA256": "dfdf7694b779adfddd21871d62cc59f205f89ddf0c76cd009816d249c92d0d63",
+        "afterSHA256": "9c66c1286ef50b3b9bed0d46796f1f1c44e66e57296bce1fb655683ce73ff922",
+        "changedRgbPixels": 47615
+      }
+    },
+    "market-rook-nw-walk": {
+      "desktop": {
+        "beforeSHA256": "cf688902a9f4e083528f2fd6e27dbc19340f6d9e770a939dd1f05ee6a5302bc3",
+        "afterSHA256": "6f023ae3b797ef4abe66fd472deef3a3a61f7d02aabda30d349f1c49fbd62c68",
+        "changedRgbPixels": 4
+      },
+      "portrait": {
+        "beforeSHA256": "f3104ffa285d7d6837c4ff39623c61fa25e5b3f39aa33410e8be1c8d820018a1",
+        "afterSHA256": "f3104ffa285d7d6837c4ff39623c61fa25e5b3f39aa33410e8be1c8d820018a1",
+        "changedRgbPixels": 0
+      }
+    },
+    "town-civic-east": {
+      "desktop": {
+        "beforeSHA256": "f967cc4579284916b88e123b6001cb9a1ae791085043ae85ea305818cd39393a",
+        "afterSHA256": "f967cc4579284916b88e123b6001cb9a1ae791085043ae85ea305818cd39393a",
+        "changedRgbPixels": 0
+      },
+      "portrait": {
+        "beforeSHA256": "a40591506f13289a04a8487f8b71f1538099923e95b07d523b257cce66ff7e36",
+        "afterSHA256": "a40591506f13289a04a8487f8b71f1538099923e95b07d523b257cce66ff7e36",
+        "changedRgbPixels": 0
+      }
+    },
+    "market-rook-north": {
+      "desktop": {
+        "beforeSHA256": "ac340eb7da4c046f37b71ceaec05b123585f42dd62adebded423860cb80bc518",
+        "afterSHA256": "ac340eb7da4c046f37b71ceaec05b123585f42dd62adebded423860cb80bc518",
+        "changedRgbPixels": 0
+      },
+      "portrait": {
+        "beforeSHA256": "20a50b1e798d1a6c639d078b51100f112aa15fb2423a4a546916d6b2d9ba4799",
+        "afterSHA256": "20a50b1e798d1a6c639d078b51100f112aa15fb2423a4a546916d6b2d9ba4799",
+        "changedRgbPixels": 0
+      }
+    },
+    "main-street-north": {
+      "desktop": {
+        "beforeSHA256": "9c497a9a6dda4de95ff11405ec904fcfb86231f9271c9e635568b1254f17ebdb",
+        "afterSHA256": "fad720df2a8689c5026ae612a8852aaa5ea0deacac5cfd7c9fe1f9cbfc73a894",
+        "changedRgbPixels": 93626
+      },
+      "portrait": {
+        "beforeSHA256": "97d6a9294b8fb2f768385f0077d2ead84fea0c0a191f6e70bd19163352b29546",
+        "afterSHA256": "ea12135ba6f6a14d8d090d0863106b46b17e70e1beed13de0f08014abfa5c15b",
+        "changedRgbPixels": 53322
+      }
+    },
+    "cross-view-3-north-west": {
+      "desktop": {
+        "beforeSHA256": "e52a17414fb323bc3fa6eb9694b08ce9f572e3d336fae7dc957ad9f84d2cbc09",
+        "afterSHA256": "9cdbbff04d02ffed3e6069ba931d85377d5463e7481eec363320a50c0b0a98cc",
+        "changedRgbPixels": 86
+      },
+      "portrait": {
+        "beforeSHA256": "ac2418a849d8721d199323a3b309b4f49113aefc64038da981ab6b6fd8515fde",
+        "afterSHA256": "ac2418a849d8721d199323a3b309b4f49113aefc64038da981ab6b6fd8515fde",
+        "changedRgbPixels": 0
+      }
+    }
+  },
+  "regrades": [
+    {
+      "area": "W0b-LOT-01",
+      "facet": "south",
+      "key": "market-rook-front",
+      "before": 4.4,
+      "after": 4.8,
+      "reason": "A recessed timber workshop gallery replaces the tiny top shutters and reads clearly from the road. The stock lower frontage and hard pavement seam still hold the view below the first tier."
+    },
+    {
+      "area": "W0b-LOT-03",
+      "facet": "south",
+      "key": "main-street-north",
+      "before": 4.4,
+      "after": 4.7,
+      "reason": "The upstairs hall now reads as part of the guild with deep stone reveals and a wider central light above the original arcade. The flat eave and almost uniform approach remain."
+    }
+  ],
+  "coverage": {
+    "total": 426,
+    "belowFive": 234,
+    "ungraded": 192,
+    "cleared": 0
+  }
+}

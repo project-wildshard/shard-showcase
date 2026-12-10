@@ -1,3 +1,4 @@
+import {guildUpperCuts,fitGuildUpperHall} from './market-upper-fronts.mjs';
 import {buildWeighHouseRear} from "./weigh-house-rear.mjs";
 import {joineryYardElevation} from "./joinery-yard-elevation.mjs";
 import {leaseSideWall} from './lease-side-walls.mjs';
@@ -16,7 +17,7 @@ function opening(x,w,foot,spring){
  for(let i=1;i<=22;i++){const a=Math.PI*i/22;p.push([x+w/2*Math.cos(a),spring+w*.35*Math.sin(a)]);}
  return p;
 }
-function shop(d,s,w,h,t){
+function shop(d,s,w,h,t,upperHall=false){
  const arcade=s.layout==='arcade',jetty=s.layout==='jetty',loggia=s.layout==='loggia';
  const wall=C(s.wall),stone=C(s.base),oak=C(s.oak),trim=C(s.trim),dark=C('#37342a');
  const b=(m,a,y,z,x,cy,cz,c)=>d.box(m,a,y,z,x,cy,cz,c,t);
@@ -32,7 +33,7 @@ function shop(d,s,w,h,t){
  });
  const windows=(jetty?[-w*.31,-w*.11,w*.11,w*.31]:[-w*.29,0,w*.29]).map((x,i)=>({x,y:arcade?4.59:jetty?4.52:4.18,w:jetty?1.23:1.48,h:i%2===0?1.37:1.50}));
  const outer=new T.Shape(rect(0,0,w,h).map(p=>new T.Vector2(...p)));
- for(const path of [...profiles.map(q=>q.path),...windows.map(q=>rect(q.x,q.y,q.w,q.h))])outer.holes.push(new T.Path(path.map(p=>new T.Vector2(...p))));
+ for(const path of [...profiles.map(q=>q.path),...(upperHall?guildUpperCuts:windows.map(q=>rect(q.x,q.y,q.w,q.h)))])outer.holes.push(new T.Path(path.map(p=>new T.Vector2(...p))));
  d.add('plaster',new T.ExtrudeGeometry(outer,{depth:.48,bevelEnabled:false}).translate(0,0,-.484),wall,t,.012);
  // Closed signed lease slots stay closed; geometry uses real holes and side returns.
  for(const [i,q] of profiles.entries()){
@@ -58,16 +59,18 @@ function shop(d,s,w,h,t){
    if(jetty&&i===1){for(let k=0;k<3;k++) b('oak',.10+k*.026,.54-k*.077,.12,x-.42+k*.36,foot+.49,-.60,trim);}
   }
  }
- for(const q of windows){
-  b('glass',q.w,q.h,.09,q.x,q.y+q.h*.5,-.44,C('#383c36'));
+ const stockUpper=put=>{for(const q of windows){
+  put('glass',q.w,q.h,.09,q.x,q.y+q.h*.5,-.44,C('#383c36'));
   for(const j of [-1,1]){
-   b('oak',.096,q.h+.20,.15,q.x+j*q.w*.53,q.y+.5*q.h,-.029,oak);
-   b('oak',q.w+.16,.104,.19,q.x,q.y+q.h*(j+1)*.5,-.005,oak);
+   put('oak',.096,q.h+.20,.15,q.x+j*q.w*.53,q.y+.5*q.h,-.029,oak);
+   put('oak',q.w+.16,.104,.19,q.x,q.y+q.h*(j+1)*.5,-.005,oak);
   }
-  b('limestone',q.w+.26,.106,.29,q.x,q.y-.07,.04,trim);
-  b('oak',.052,q.h,.062,q.x,q.y+.5*q.h,-.19,oak);
-  b('oak',q.w,.056,.066,q.x,q.y+.61*q.h,-.19,oak);
- }
+  put('limestone',q.w+.26,.106,.29,q.x,q.y-.07,.04,trim);
+  put('oak',.052,q.h,.062,q.x,q.y+.5*q.h,-.19,oak);
+  put('oak',q.w,.056,.066,q.x,q.y+.61*q.h,-.19,oak);
+ }};
+ const upper=upperHall?d.preserveShading(q=>stockUpper((m,a,y,z,x,cy,cz,c)=>q.box(m,a,y,z,x,cy,cz,c,t)),()=>fitGuildUpperHall({d,t,w})):null;
+ if(!upper)stockUpper(b);
  for(let row=0;row<4;row++){
   for(let a=-w/2+.013+(row%2)*.22,j=0;a<w/2-.13;j++){
    const e=Math.min(w/2-.01,a+.38+.54*unit(j*71+row*7+s.id)),y=.04+.202*row;
@@ -107,6 +110,7 @@ function shop(d,s,w,h,t){
   }
   b('oak',w,.14,.13,0,3.18,.67,oak);
  }
+ return upper;
 }
 function layEdges(d,floorY){
  const bounds=[[-119.4,-73.8,4.89,5.90],[-90.6,-74.4,-5.87,-4.88]],samples=[];
@@ -130,7 +134,7 @@ function layEdges(d,floorY){
  }
  return {bounds,stones,samples,maxOffset:.025};
 }
-export function renovateMainStreet({scene,base,lots,floorY,leaseSides=false,joineryYard=false,weighHouseRear=false,civicRoofSeats=false}){
+export function renovateMainStreet({scene,base,lots,floorY,leaseSides=false,joineryYard=false,weighHouseRear=false,civicRoofSeats=false,marketUpperFronts=false}){
  const ids=new Set(trades.map(h=>h.id)),counts=new Map(),hidden=[];
  const signs=[];
  base.traverse(o=>{
@@ -142,12 +146,12 @@ export function renovateMainStreet({scene,base,lots,floorY,leaseSides=false,join
   hidden.push(o);counts.set(n,(counts.get(n)??0)+1);
  });
  if(counts.size!==trades.length)throw Error('Missing an original Main Street lot');
- const d=drafter(),work=[],sides=[],yard=[],weigh=[],roofSeats=[]; d.notices=[];
+ const d=drafter(),work=[],sides=[],yard=[],weigh=[],roofSeats=[],upperHalls=[]; d.notices=[];
  for(const s of trades){
   const l=lots[s.id-1],w=l.x1-l.x0-.72,k=l.z1-l.z0-.72,cx=(l.x0+l.x1)/2,cz=(l.z0+l.z1)/2;
   for(const [face,r,x,z,width] of [['north',Math.PI,cx,l.z0+.36,w],['south',0,cx,l.z1-.36,w],['east',Math.PI*.5,l.x1-.36,cz,k],['west',-Math.PI*.5,l.x0+.36,cz,k]]){
    const t=new T.Matrix4().makeRotationY(r).setPosition(x,0,z);
-   if(face===s.front)shop(d,s,width,l.h,t);
+   if(face===s.front){const upper=shop(d,s,width,l.h,t,marketUpperFronts&&s.id===3);if(upper)upperHalls.push(upper);}
    else if(joineryYard&&s.id===4&&face==="south")yard.push({lot:s.id,face,...joineryYardElevation({d,t,w:width,h:l.h,s,prism,frontWall})});
    else if(weighHouseRear&&s.id===5&&face==="south")weigh.push({lot:s.id,face,...buildWeighHouseRear({d,t,w:width,h:l.h,s,prism,frontWall})});
    else {
@@ -183,5 +187,5 @@ export function renovateMainStreet({scene,base,lots,floorY,leaseSides=false,join
  group.name='Main Street lease lots: dressed approaches, different roof frames';
  const triangles=d.attach(group);group.add(...d.notices);scene.add(group);
  for(const o of hidden)o.visible=false;
- return {work,...(civicRoofSeats?{roofSeats}:{}),preservedLots:[1,2,6],supportCount:supports.length,retiredSigns:signs,edges,triangles,...(leaseSides?{leaseSides:sides}:{}),...(joineryYard?{joineryYard:yard}:{}),...(weighHouseRear?{weighHouseRear:weigh}:{}),nativeGeometryChanged:false};
+ return {...(upperHalls.length?{upperHalls}:{}),work,...(civicRoofSeats?{roofSeats}:{}),preservedLots:[1,2,6],supportCount:supports.length,retiredSigns:signs,edges,triangles,...(leaseSides?{leaseSides:sides}:{}),...(joineryYard?{joineryYard:yard}:{}),...(weighHouseRear?{weighHouseRear:weigh}:{}),nativeGeometryChanged:false};
 }

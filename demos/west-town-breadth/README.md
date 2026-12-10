@@ -1881,3 +1881,7 @@ Add `&stable-west-ventilation` to the current joined town-walk flags. This repla
 ### Park workshop returns (W233)
 
 Add `&park-workshop-returns` to the joined town-walk flags with `&park-north-workrooms`. Lot 28's former standard west elevation is replaced by a stone workfloor with inset drying vents; Lot 30's north upper shop windows are replaced by a closed, recessed cloth drying loft. Their existing roof and ground, door locations, and the Park Lane chamfer stay in place. Editable geometry is defined in `park-workshop-returns.mjs`. Run `node demos/west-town-breadth/park-workshop-returns-test.mjs` to verify its cutouts, original lower door and window ray hits, and clearance at the chamfer.
+
+### Main Street upper fronts (W234)
+
+Add `&market-upper-fronts` to the joined town-walk flags (requires `&market-roofs` for Tinker Rook). Lot 01 swaps its stock upper south panels for a joined recessed timber workshop gallery. Lot 03, the vacant Mercers Guild, swaps its upper windows for a broad, stone-backed hall band. Storefronts, the vacancy notice, lower wall UVs, doors, thresholds, roof geometry, lot bounds, and native movement are retained. Editable source is in `market-upper-fronts.mjs`. Run `node demos/west-town-breadth/market-upper-fronts-test.mjs` to validate original donor triangle bounds, preserved lower-wall ray hits, and recess depth through both new upper fronts.
