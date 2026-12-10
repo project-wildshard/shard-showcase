@@ -1,0 +1,116 @@
+{
+  "scope": "Rebuild the lot 33 north storey as a three-bay vaulted arcade above the original central door. Keep the other elevations, roofs, streets and native collision.",
+  "nativeFloorSupports": 1929,
+  "mode": "staged Chromium, player-height desktop and phone, not native gameplay",
+  "exactCanonicalPortrait": true,
+  "captures": {
+    "desktop": {
+      "measurements": {
+        "lot": 33,
+        "face": "north",
+        "vaultedBays": 3,
+        "doorKept": true,
+        "doorAxis": [
+          0,
+          0
+        ],
+        "maxProjection": 0.17,
+        "roadUnchanged": true
+      },
+      "shots": [
+        {
+          "key": "exchange33-north-east",
+          "pose": {
+            "name": "exchange33-north-east",
+            "eye": [
+              -76,
+              1.712,
+              18.5
+            ],
+            "target": [
+              -85,
+              4.08,
+              21.4
+            ],
+            "ground": 0.012000000104308128
+          },
+          "prior": "bf68c6dd7005c061192b752627a7fcccceef6eb586e3f55c7aa2a0947b2ecb3a",
+          "current": "b3f1a80c6c244964f8fe7b9f25445875c81fd2eb83aed06e487cda0e05dcece3"
+        },
+        {
+          "key": "exchange33-north-west",
+          "pose": {
+            "name": "exchange33-north-west",
+            "eye": [
+              -96,
+              1.77,
+              17
+            ],
+            "target": [
+              -86,
+              3.78,
+              21.4
+            ],
+            "ground": 0.07000000029802322
+          },
+          "prior": "29d99a5c3bfa3d185502541ad00936db327eaa0afc6322623930ecec5a4445f1",
+          "current": "b2d67a553925ce9c38b20076eb2044fc62ebcda7fd2aa767361d6cc32e586756"
+        }
+      ]
+    },
+    "portrait": {
+      "measurements": {
+        "lot": 33,
+        "face": "north",
+        "vaultedBays": 3,
+        "doorKept": true,
+        "doorAxis": [
+          0,
+          0
+        ],
+        "maxProjection": 0.17,
+        "roadUnchanged": true
+      },
+      "shots": [
+        {
+          "key": "exchange33-north-east",
+          "pose": {
+            "name": "exchange33-north-east",
+            "eye": [
+              -76,
+              1.712,
+              18.5
+            ],
+            "target": [
+              -85,
+              4.08,
+              21.4
+            ],
+            "ground": 0.012000000104308128
+          },
+          "prior": "a06eee589910fc91c8c2c67b57abe54384a74029f293516228b7741be32526b9",
+          "current": "f28c5de6ca839249708ea1243784daf2457579ed5fca8c6728ac0820ba35e940"
+        },
+        {
+          "key": "exchange33-north-west",
+          "pose": {
+            "name": "exchange33-north-west",
+            "eye": [
+              -96,
+              1.77,
+              17
+            ],
+            "target": [
+              -86,
+              3.78,
+              21.4
+            ],
+            "ground": 0.07000000029802322
+          },
+          "prior": "6bec6bb516017563872e7161d1a1afe501ba49b76f0a9fcbfd35ce8badbb7625",
+          "current": "458bf0fefe6636689ad2200fcd3496a525616d113e017b1bc565c045cf0b2abb"
+        }
+      ]
+    }
+  }
+}

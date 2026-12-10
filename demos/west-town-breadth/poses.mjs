@@ -1,4 +1,6 @@
 export const poses={
+ 'exchange33-north-east':{eye:[-76,1.712,18.5],aim:[-85,4.08,21.4],f:72},
+ 'exchange33-north-west':{eye:[-96,1.770,17],aim:[-86,3.78,21.4],f:71},
  'cooper16-south-alley':{eye:[-90,1.712,-46.86],aim:[-73.28,4.78,-47.955],f:70},
  'cooper16-south-near':{eye:[-85,1.712,-46.8],aim:[-74,5.26,-47.94],f:72},
  'civic35-west-approach':{eye:[-101.5,1.772,34.15],aim:[-91,4.08,41.25],f:70},

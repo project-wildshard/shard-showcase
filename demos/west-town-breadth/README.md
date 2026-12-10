@@ -1203,3 +1203,9 @@ Matched browser evidence: civic-trade-elevations-proof.json.
 Add &cooper-drying-gallery after the preceding joined review checkpoints. Convert the south upper wall to a deep two-bay drying gallery and a taller closed hoist recess. Keep the central door and lower windows in place, and retain the roof, native floor and collision.
 
 Matched browser evidence: cooper-drying-gallery-proof.json.
+
+### W138 South Ward north exchange gallery
+
+Add &south-exchange-gallery after the preceding joined review checkpoints. Rebuild the lot 33 north storey as a three-bay vaulted arcade above the original central door. Keep the other elevations, roofs, streets and native collision.
+
+Matched browser evidence: south-exchange-gallery-proof.json.

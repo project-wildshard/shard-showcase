@@ -1,3 +1,4 @@
+import {southExchangeGallery} from './south-exchange-gallery.mjs';
 import {civicTradeElevation} from './civic-trade-elevations.mjs';
 import {lowerServiceFaces} from './two-service-faces.mjs';
 import {parkLaneWall} from './park-lane-houses.mjs';
@@ -519,8 +520,8 @@ function parkSetts(d,floorY,threshold=false){
  }
  return {bounds:[x0,z0,x1,z1],count,maxRaise:.033};
 }
-export function rebuildParkGate({scene,base,lots,floorY,fittedRoofs=false,tradeBase=false,parkLaneHouses=false,civicTrading=false}){
- const occupied=new Set(parkHouses.map(x=>x.id)),hidden=[],counts=new Map(),d=drafter(),receipts=[],tradeFaces=[],parkLaneWalls=[],civicTradeFaces=[];
+export function rebuildParkGate({scene,base,lots,floorY,fittedRoofs=false,tradeBase=false,parkLaneHouses=false,civicTrading=false,exchangeGallery=false}){
+ const occupied=new Set(parkHouses.map(x=>x.id)),hidden=[],counts=new Map(),d=drafter(),receipts=[],tradeFaces=[],parkLaneWalls=[],civicTradeFaces=[],exchangeFaces=[];
  base.traverse(o=>{if(o.isMesh&&occupied.has(tag(o,base))){const i=tag(o,base);counts.set(i,(counts.get(i)??0)+1);hidden.push(o);}});
  if(counts.size!==4)throw new Error('Expected four original Park Gate lots');
  for(const s of parkHouses){
@@ -530,6 +531,7 @@ export function rebuildParkGate({scene,base,lots,floorY,fittedRoofs=false,tradeB
   ]){
    const t=new T.Matrix4().makeRotationY(yaw).setPosition(x,0,z);
    if(parkLaneHouses&&s.id===32&&face==='north')parkLaneWalls.push(parkLaneWall({d,t,l,s,side:face,w:width,prism,surf}));
+   else if(exchangeGallery&&s.id===33&&face==='north')exchangeFaces.push(southExchangeGallery({d,t,s,w:width,h:l.h,prism,arc,surround,frontWall}));
    else if(face===s.face){
     const proof=gateFace(d,s,width,l.h,t,civicTrading&&[32,35].includes(s.id));
     if(proof)civicTradeFaces.push(proof);
@@ -548,7 +550,7 @@ export function rebuildParkGate({scene,base,lots,floorY,fittedRoofs=false,tradeB
  const paving=parkSetts(d,floorY);
  const g=new T.Group();g.name='Park Gate: four civic loggias';const triangles=d.attach(g);
  hidden.forEach(o=>o.visible=false);scene.add(g);
- return {...(civicTradeFaces.length?{civicTradeFaces}:{}),...(parkLaneWalls.length?{parkLaneWalls}:{}),...(tradeFaces.length?{tradeFaces}:{}),lots:receipts,road,paving,triangles,nativeGeometryChanged:false,collidersChanged:false};
+ return {...(exchangeFaces.length?{exchangeFaces}:{}),...(civicTradeFaces.length?{civicTradeFaces}:{}),...(parkLaneWalls.length?{parkLaneWalls}:{}),...(tradeFaces.length?{tradeFaces}:{}),lots:receipts,road,paving,triangles,nativeGeometryChanged:false,collidersChanged:false};
 }
 
 // Park threshold: the long brown lintel stays, but becomes the fitted
