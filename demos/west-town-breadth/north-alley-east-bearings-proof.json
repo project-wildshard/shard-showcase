@@ -1,0 +1,341 @@
+{
+  "scope": "North Back Alley east curtain splayed service-arch wings and side stone returns. Staged Chromium only.",
+  "nativeAssetSHA256": "a44a46cd472c11b2a37b78fbdeda7a6908b6e754af8f4a458a150fb395c0f2f5",
+  "routeProbeSamples": 1929,
+  "controlExactRgb": true,
+  "canonicalPortraitMatches": true,
+  "geometry": {
+    "pairedWings": 2,
+    "ashlarBlocks": 60,
+    "capSlabs": 2,
+    "centerProtectedHalfWidth": 2.141,
+    "originalCenterArchKept": true,
+    "maxProjection": 0.447,
+    "newDoorway": false,
+    "checked": [
+      [
+        -9.4,
+        0.012000000104308017,
+        -37.83
+      ],
+      [
+        -9.4,
+        0.012000000104308128,
+        -36.74
+      ],
+      [
+        -9.4,
+        0.012000000104308128,
+        -34.31
+      ],
+      [
+        -9.4,
+        0.012000000104308017,
+        -31.88
+      ],
+      [
+        -9.4,
+        0.012000000104308017,
+        -30.91
+      ]
+    ],
+    "batches": {
+      "limestone": 840,
+      "tile": 8
+    },
+    "bounds": [
+      [
+        -9.04699993133545,
+        0.029999999329447746,
+        -37.93000030517578
+      ],
+      [
+        -8.466166496276855,
+        4.843999862670898,
+        -30.690000534057617
+      ]
+    ],
+    "returns": {
+      "results": [
+        {
+          "id": "Stable curtain north foot return",
+          "flags": 26,
+          "drain": 0,
+          "missing": 0,
+          "measured": [
+            [
+              -10.569460407797193,
+              0.012000000104308128,
+              -37.43205981415563
+            ],
+            [
+              -10.229510708067707,
+              0.012000000104308128,
+              -37.58018389030729
+            ],
+            [
+              -10.229510708067707,
+              0.012000000104308128,
+              -36.7546466962945
+            ],
+            [
+              -9.91031076613101,
+              0.012000000104308128,
+              -37.51950729445336
+            ],
+            [
+              -9.91031076613101,
+              0.012000000104308128,
+              -36.761048753685316
+            ],
+            [
+              -9.617734350567297,
+              0.012000000104308128,
+              -37.410293650253735
+            ],
+            [
+              -9.252086513647376,
+              0.01200000010430824,
+              -37.44471092424486
+            ]
+          ],
+          "sheets": 26,
+          "section": {
+            "id": "Stable curtain north foot return",
+            "axis": "x",
+            "length": [
+              -10.85,
+              -9.058
+            ],
+            "first": [
+              -37.8,
+              -36.71
+            ],
+            "last": [
+              -37.81,
+              -36.63
+            ],
+            "seed": 823,
+            "step": 0.153,
+            "line": null,
+            "base": "#948b75",
+            "grout": "#777461",
+            "edge": "#827862",
+            "low": 0.018,
+            "high": 0.028,
+            "min": 12,
+            "proofStride": 2,
+            "edgeWiggle": 0.21,
+            "permittedLift": 0.035
+          },
+          "maxVisibleLift": 0.0300676926931438
+        },
+        {
+          "id": "Stable curtain south foot return",
+          "flags": 21,
+          "drain": 0,
+          "missing": 0,
+          "measured": [
+            [
+              -10.588040403700575,
+              0.012000000104308128,
+              -31.511600762960583
+            ],
+            [
+              -10.243873036695788,
+              0.012000000104308017,
+              -31.579804562413358
+            ],
+            [
+              -9.944591553034442,
+              0.012000000104308128,
+              -31.518480505003694
+            ],
+            [
+              -9.602245627967882,
+              0.012000000104308128,
+              -31.691672548922547
+            ],
+            [
+              -9.262407910151754,
+              0.012000000104308128,
+              -31.54536246179324
+            ]
+          ],
+          "sheets": 21,
+          "section": {
+            "id": "Stable curtain south foot return",
+            "axis": "x",
+            "length": [
+              -10.84,
+              -9.055
+            ],
+            "first": [
+              -31.89,
+              -31.14
+            ],
+            "last": [
+              -31.94,
+              -30.85
+            ],
+            "seed": 198,
+            "step": 0.153,
+            "line": null,
+            "base": "#877f6f",
+            "grout": "#736d5d",
+            "edge": "#827862",
+            "low": 0.019,
+            "high": 0.028,
+            "min": 12,
+            "proofStride": 2,
+            "edgeWiggle": 0.21,
+            "permittedLift": 0.035
+          },
+          "maxVisibleLift": 0.030553028296083293
+        }
+      ],
+      "batches": {
+        "road": 1880
+      },
+      "visualOnly": true,
+      "nativeFloorChanged": false,
+      "nativeCollisionChanged": false,
+      "overheadAdded": false
+    },
+    "originalWallRetained": true,
+    "nativeCollisionChanged": false
+  },
+  "cameraSupport": {
+    "town-civic-east": {
+      "name": "town-civic-east",
+      "eye": [
+        -57.5,
+        1.7560000017285347,
+        -0.1
+      ],
+      "target": [
+        -31,
+        2.47,
+        0.1
+      ],
+      "ground": 0.0560000017285347,
+      "stage": "staged; original floor support"
+    },
+    "north-blind-turn": {
+      "name": "north-blind-turn",
+      "eye": [
+        -65.2,
+        1.712,
+        -34.52
+      ],
+      "target": [
+        -57,
+        2.05,
+        -34.35
+      ],
+      "ground": 0.07000000029802333
+    },
+    "north-alley-east-curtain": {
+      "name": "north-alley-east-curtain",
+      "eye": [
+        -17.32,
+        1.772,
+        -34.55
+      ],
+      "target": [
+        -8.6,
+        2.89,
+        -34.29
+      ],
+      "ground": 0.012000000104308128
+    },
+    "north-alley-east-curtain-return": {
+      "name": "north-alley-east-curtain-return",
+      "eye": [
+        -14.41,
+        1.772,
+        -37.42
+      ],
+      "target": [
+        -8.6,
+        2.67,
+        -34.5
+      ],
+      "ground": 0.012000000104308128
+    }
+  },
+  "frames": {
+    "north-blind-turn": {
+      "desktop": {
+        "beforeSHA256": "c3ad103af93baa136b1ffebfe55e736872e896cd652137538896df2ea6c6a49d",
+        "afterSHA256": "fdd5fc38ae61b2fc7811b87017f597cccb007a12e401d141971f24e8d736fd1c",
+        "changedRgbPixels": 877
+      },
+      "portrait": {
+        "beforeSHA256": "dad20cc96a31b14b013e18dba07c3f796641ab3f1308c3233b3ccafd5122ac5a",
+        "afterSHA256": "5e767487a28ae0af1584148edf9197869fdaeab273bb37271c139895f2251e53",
+        "changedRgbPixels": 922
+      }
+    },
+    "north-alley-east-curtain": {
+      "desktop": {
+        "beforeSHA256": "84ffee3edf9eddff2ab62c763553764da8f73b52026269db06f1c2bcc42faf64",
+        "afterSHA256": "891f32189c7df188d33f5571949af55e91ee9d806a632a6478a9a7c28b81bc2e",
+        "changedRgbPixels": 50998
+      },
+      "portrait": {
+        "beforeSHA256": "d532841983a67d4f9dd0fddb08c7fe7002936f18cce6367f8e28a632f5254397",
+        "afterSHA256": "a0761149a83edae41602206c98d8347821a3c17f659efd6f749c556ad3b2c0e6",
+        "changedRgbPixels": 30386
+      }
+    },
+    "north-alley-east-curtain-return": {
+      "desktop": {
+        "beforeSHA256": "ce26e6307b4ed214f04d1cafb2b1a9e222d46b2324ebe31c1cd203730368cea7",
+        "afterSHA256": "e339628e976c74010b9c63d50dd13fa18a4cbc6bce8050d00b0d89ab4a8c967a",
+        "changedRgbPixels": 86944
+      },
+      "portrait": {
+        "beforeSHA256": "5ea00b572bd56f5d6e4a51af79e2d27e854364dfb221b116b4c2801de950f997",
+        "afterSHA256": "dfd52ea6ff6d442719a121a877290af2672756a6c865bcd746d9060262358071",
+        "changedRgbPixels": 26428
+      }
+    },
+    "town-civic-east": {
+      "desktop": {
+        "beforeSHA256": "ff0ffc95fda2c9ce9eb3c873f2894515cdd505135c3b03a2392a785048f59c9a",
+        "afterSHA256": "ff0ffc95fda2c9ce9eb3c873f2894515cdd505135c3b03a2392a785048f59c9a",
+        "changedRgbPixels": 0
+      },
+      "portrait": {
+        "beforeSHA256": "a40591506f13289a04a8487f8b71f1538099923e95b07d523b257cce66ff7e36",
+        "afterSHA256": "a40591506f13289a04a8487f8b71f1538099923e95b07d523b257cce66ff7e36",
+        "changedRgbPixels": 0
+      }
+    }
+  },
+  "regrades": [
+    {
+      "key": "north-alley-east-curtain",
+      "area": "W0b-ALLEY-N",
+      "facet": "east terminal",
+      "before": null,
+      "after": 4.7,
+      "reason": "Splayed wings give the existing center arch a clear bearing on both sides. The approach and old covered service opening are unchanged; rendered masonry still looks too uniform up close."
+    },
+    {
+      "key": "north-alley-east-curtain-return",
+      "area": "W0b-ALLEY-N",
+      "facet": "east terminal return",
+      "before": null,
+      "after": 4.5,
+      "reason": "The shaped return and side paving read at walking height. The tight phone crop shows the wings only at frame edges; the old dark portal remains central."
+    }
+  ],
+  "coverage": {
+    "total": 426,
+    "belowFive": 234,
+    "ungraded": 192,
+    "cleared": 0
+  }
+}

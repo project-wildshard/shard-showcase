@@ -1865,3 +1865,11 @@ and route remain unchanged. This is a shallow end-wall relief with a
 `north-alley-west-terminal` and `north-alley-west-return` for matched views.
 Run `node demos/west-town-breadth/north-alley-cistern-wall-test.mjs` for
 the native geometry and relief checks.
+
+### W231 North Back Alley east curtain
+Append `&north-alley-east-bearings` to the joined review. Splayed stone
+wings and narrow paved returns flank the existing closed service arch,
+leaving its central appearance and route alone. Retain the original
+curtain, top line, native walking surface and collision. Run
+`node demos/west-town-breadth/north-alley-east-bearings-test.mjs` to
+check projected relief, source geometry and supported side paving.

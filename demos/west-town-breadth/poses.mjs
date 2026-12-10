@@ -294,6 +294,8 @@ export const poses={
  'range-threshold-arch':{eye:[-36.0,1.72,43.6],aim:[-36,3.14,60],f:72},
  'movers-return-facing-town':{eye:[-95.12,1.7,-76.4],aim:[-95.0,3.01,-59.7],f:72},
  'north-blind-turn':{eye:[-65.2,1.712,-34.52],aim:[-57.0,2.05,-34.35],f:66},
+ 'north-alley-east-curtain':{eye:[-17.32,1.772,-34.55],aim:[-8.60,2.89,-34.29],f:65},
+ 'north-alley-east-curtain-return':{eye:[-14.41,1.772,-37.42],aim:[-8.60,2.67,-34.50],f:69},
  'joiners-north-wall':{eye:[-63.55,1.772,-35.62],aim:[-60.55,3.59,-31.62],f:71},
  'south-blind-turn':{eye:[-108.4,1.712,33.8],aim:[-100.5,2.12,34.25],f:66},
  'plaza-center-ground':{eye:[-39.3,1.78,3.8],aim:[-32.0,2.64,.74],f:73},
