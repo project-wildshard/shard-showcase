@@ -1,5 +1,7 @@
 import * as T from 'three';
-import {drafter,frontWall,prism,roof,tag} from './rebuilt-block.mjs';
+import {drafter,frontWall,prism,roof,surf,tag} from './rebuilt-block.mjs';
+
+import {northYardLights,installNorthYardLights} from './north-yard-lights.mjs';
 
 const C=x=>new T.Color(x),V=(x,y)=>new T.Vector2(x,y);
 const R=k=>{const a=Math.sin(k*83.27+.722)*71322.917;return a-Math.floor(a);};
@@ -11,12 +13,12 @@ const house=[
 ];
 const ids=new Set(house.map(s=>s.id));
 const rect=(u,l,r,h)=>[[u-r/2,l],[u+r/2,l],[u+r/2,l+h],[u-r/2,l+h]];
-function upperBays(d,s,w,h,t){
+function upperBays(d,s,w,h,t,lifts=false){
  const timber=s.id===17,bg=C(s.wall),oak=C(s.oak),base=C(s.base),trim=C(s.trim);
  const stone=(n,y)=>base.clone().lerp(trim,.22+.48*R(n+s.id)).multiplyScalar(.84+.24*R(y+s.id*3));
  const box=(mode,x,y,z,w,h,k,tone)=>d.box(mode,w,h,k,x,y,z,tone,t);
  const draw=(mode,poly,z0,z1,col)=>d.add(mode,prism(poly,z0,z1),col,t,.030);
- const bays=timber?
+ let bays=timber?
   [{u:-w*.217,y:1.22,w:2.66,h:1.54,shutter:true},{u:w*.224,y:1.48,w:1.72,h:1.31,shutter:true},
    {u:-w*.254,y:4.47,w:1.47,h:1.29},{u:.09,y:4.40,w:1.44,h:1.35},{u:w*.248,y:4.33,w:1.46,h:1.43},
    {u:-w*.24,y:7.80,w:.91,h:1.54},{u: .13,y:7.94,w:.92,h:1.54},{u:w*.238,y:7.80,w:.91,h:1.54}] :
@@ -25,6 +27,8 @@ function upperBays(d,s,w,h,t){
    {u:x*w,y:5.12,w:1.51,h:1.62},
    {u:x*w*.87,y:8.58,w:1.32,h:1.59}]);
  if(!timber){bays.splice(3,1,{u:0,y:.065,w:1.48,h:2.01,door:true});}
+ const study=lifts?northYardLights(s,w):null;
+ if(study)bays=bays.filter(b=>timber?(b.y<3||b.y>=7):b.y!==5.12);
  function opening(q){
   if(timber)return rect(q.u,q.y,q.w,q.h);
   const r=q.w/2,v=q.y+q.h,out=[[q.u-r,q.y],[q.u+r,q.y],[q.u+r,v]];
@@ -33,6 +37,7 @@ function upperBays(d,s,w,h,t){
  }
  const shape=new T.Shape(rect(0,0,w,h).map(([x,y])=>V(x,y)));
  for(const q of bays)shape.holes.push(new T.Path(opening(q).map(([x,y])=>V(x,y))));
+ if(study)for(const q of study.cuts)shape.holes.push(new T.Path(q.map(([x,y])=>V(x,y))));
  d.add('plaster',new T.ExtrudeGeometry(shape,{depth:.49,bevelEnabled:false}).translate(0,0,-.499),bg,t,.014);
  let fitted=0;
  for(let j=0,row=timber?3:10;j<row;j++){
@@ -89,9 +94,10 @@ function upperBays(d,s,w,h,t){
    box('limestone',side*(w*.5-.15),z,.039,.24+off,.31,.115,stone(j*171+side,j));
   }
  }
- return {cutOpenings:bays.length,fittedFootBlocks:fitted};
+ const work=study?installNorthYardLights({d,t,s,prism,surf,form:study}):null;
+ return {cutOpenings:bays.length+(work?.apertures??0),fittedFootBlocks:fitted,...(work?{work}: {})};
 }
-export function rebuildNorthServiceHouses({scene,base,lots,floorY}){
+export function rebuildNorthServiceHouses({scene,base,lots,floorY,northYardWorkLights=false}){
  const source=new Map(),result=[],local=[],retained=[];
  base.traverse(o=>{
   if(!o.isMesh)return;
@@ -106,7 +112,7 @@ export function rebuildNorthServiceHouses({scene,base,lots,floorY}){
   for(const [name,y,x,z,span] of [['north',Math.PI,cx,l.z0+.44,w],['south',0,cx,l.z1-.44,w],
    ['west',-Math.PI*.5,l.x0+.44,cz,k],['east',Math.PI*.5,l.x1-.44,cz,k]]){
    const f=new T.Matrix4().makeRotationY(y).setPosition(x,0,z);
-   if((s.id===17&&name==='east')||(s.id===21&&name==='south'))faces.push({name,...upperBays(d,s,span,l.h,f),zone:'deep closed service windows'});
+   if((s.id===17&&name==='east')||(s.id===21&&name==='south'))faces.push({name,...(northYardWorkLights?d.preserveShading(count=>upperBays(count,s,span,l.h,f),()=>upperBays(d,s,span,l.h,f,true)):upperBays(d,s,span,l.h,f)),zone:'deep closed service windows'});
    else{
     frontWall(d,span,l.h,f,s,{doors:name==='north'||name==='south',back:name==='north',short:name==='west'});
     faces.push({name,streetDoor:name==='south',rearDoor:name==='north'});

@@ -1607,3 +1607,15 @@ surface. The center cartway, old raised stones, loaded geometry and
 collision are not altered. Use
 `node demos/west-town-breadth/rope-wheelwright-beds-test.mjs` to check
 the new plinth, unaffected other batches, and original support.
+
+### W203 North Yard work lights
+
+Append `&north-yard-lights` to the preceding joined review. Lot 17's
+east middle row now opens into a broad timber loading gallery, under a
+swept slate hood with brackets and glazing set behind the loading rail.
+Lot 21's south middle row instead uses four deep stone arches seated on
+a shared ledge. Both replace actual wall polygons rather than drawing
+over the existing windows. The original entries, lower windows, lots,
+roofs, ground and collision remain. This is a render-only renovation.
+Run `node demos/west-town-breadth/north-yard-lights-test.mjs` to check
+unaffected triangles and the original yard support.

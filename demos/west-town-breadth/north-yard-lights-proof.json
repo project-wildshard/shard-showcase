@@ -1,0 +1,180 @@
+{
+  "scope": "Two opposite North Yard workshop elevations. Paired staged Chromium views; no native gameplay change.",
+  "independentGeometry": {
+    "sourceGLB": "a44a46cd472c11b2a37b78fbdeda7a6908b6e754af8f4a458a150fb395c0f2f5",
+    "bands": [
+      {
+        "name": "east",
+        "cutOpenings": 6,
+        "fittedFootBlocks": 47,
+        "work": {
+          "lot": 17,
+          "newForm": "splayed timber loading gallery",
+          "apertures": 1,
+          "retainsLowerOpenings": true,
+          "maxProjection": 0.35
+        },
+        "zone": "deep closed service windows"
+      },
+      {
+        "name": "south",
+        "cutOpenings": 10,
+        "fittedFootBlocks": 59,
+        "work": {
+          "lot": 21,
+          "newForm": "four recessed limestone archive lights",
+          "apertures": 4,
+          "voussoirs": 60,
+          "retainsLowerOpenings": true,
+          "maxProjection": 0.153
+        },
+        "zone": "deep closed service windows"
+      }
+    ],
+    "originalGeometryUnchanged": true,
+    "outsideTriangles": [
+      {
+        "Rebuilt block plaster": [
+          660,
+          "3fbe05020e877af9f3b2eec8d6638a19197d2922fea406eb1890e8839cf0b299"
+        ],
+        "Rebuilt block limestone": [
+          6724,
+          "403d0aa26d2c5dd77ddf83ac70576256587ff8e185dd0150f5859faf40145145"
+        ],
+        "Rebuilt block oak": [
+          3140,
+          "a591437b723915644de03c3f9e15bde045fa146a59d59519bbae691d9c41fe7f"
+        ],
+        "Rebuilt block iron": [
+          288,
+          "f431841d0b8fa891f1531db2629af86a25f619e0979638f75a5fc7325f76ecf4"
+        ],
+        "Rebuilt block glass": [
+          288,
+          "a9e4d2b8d8e2c26b833ba7178fff1d90ab2cf4c98e65a6e2ed71f7d4a4bea277"
+        ],
+        "Rebuilt block tile": [
+          2050,
+          "7a466c52f4156fc71396b0f0db7d029de53cb5f34e5e9893d501b3957e4739aa"
+        ]
+      },
+      {
+        "Rebuilt block plaster": [
+          512,
+          "5c8eea3833575e30d74d2a62425c6a204a88716eb54aedd609bf82c346c6f28b"
+        ],
+        "Rebuilt block limestone": [
+          6668,
+          "a423fe8569a6f43e6d77fd4f675ffc612b106055aba9367e76ad2075713eb4d0"
+        ],
+        "Rebuilt block oak": [
+          2692,
+          "6945f2cc8c46a6412e9c72dff217c27c64648e4ee724c36b11f8a8322e4af92d"
+        ],
+        "Rebuilt block iron": [
+          216,
+          "e6e94be7d5542c6cdc117d7d727257e9e71de0d4e31ede66d8f722184f329a5a"
+        ],
+        "Rebuilt block glass": [
+          258,
+          "a23d9746707bbef8db32cf40cc1ee2634755a714a02ba3a6fecda12421a3f9c3"
+        ]
+      }
+    ],
+    "floorSamples": 117
+  },
+  "otherReceiptsUnchanged": true,
+  "canonicalPortraitBytesMatch": true,
+  "routeSupports": 1929,
+  "strictCoverage": {
+    "total": 422,
+    "belowFive": 226,
+    "ungraded": 196,
+    "cleared": 0
+  },
+  "visualReview": {
+    "yard-dry-17": {
+      "lot": "W0b-LOT-17",
+      "view": "east",
+      "before": 4.5,
+      "after": 4.7,
+      "ledgerBefore": 4.5,
+      "ledger": true,
+      "why": "A long splayed loading gallery ties together a previously generic sash row. In the tight lane, the new wood is too dark and the pale neighboring corner still dominates the frame."
+    },
+    "weak-lanes-21-south": {
+      "lot": "W0b-LOT-21",
+      "view": "south",
+      "before": 4.4,
+      "after": 4.5,
+      "ledgerBefore": 4.4,
+      "ledger": true,
+      "why": "The recessed middle arches and shared sill bring some depth and weight to the visible frontage. The opposite house still crops the long end and most of the original flat plaster remains."
+    }
+  },
+  "frames": {
+    "yard-dry-17": {
+      "desktop": {
+        "before": "24fdf0693a6ae8b01bdd07e7036a2f37ec2d54165da79949739075d6b9ff6eba",
+        "after": "3e9ae9ea8cccd006a056b9f6615ff40d12506ea0410abfb7398c9364a9aa3e3d",
+        "over3RgbPixels": 65756,
+        "bounds": [
+          105,
+          0,
+          742,
+          443
+        ]
+      },
+      "portrait": {
+        "before": "fb922496466792218633b25c2b100b560d782872c7a3ee827f267de83b3fd625",
+        "after": "c0821ea7e20b9620e4bc6e913a89ff9ccc71ad962fc0b275f9b95d95c34190b4",
+        "over3RgbPixels": 47919,
+        "bounds": [
+          0,
+          0,
+          304,
+          320
+        ]
+      }
+    },
+    "weak-lanes-21-south": {
+      "desktop": {
+        "before": "a33ff1f9d65f686360e4f20a36afcdb114835d97d76c7316292e2ff1080e504e",
+        "after": "9c26fcd7cf45aedb497814ed4b1a667a5eba4705246bb3e059cea2f528a35a5c",
+        "over3RgbPixels": 62395,
+        "bounds": [
+          372,
+          0,
+          757,
+          593
+        ]
+      },
+      "portrait": {
+        "before": "6bc9960c2d10849af4ed8e18203548d5007a12f924ccb61c9c86c40e2bfdcdc8",
+        "after": "48a15748288857538e5e64dcae0fc69a66d4ba93082b1b14d7e8976aa74ae1af",
+        "over3RgbPixels": 59931,
+        "bounds": [
+          0,
+          0,
+          316,
+          592
+        ]
+      }
+    },
+    "park28-north-east-review": {
+      "desktop": {
+        "before": "73a6e81328ce4255435aa2e72c4ffd4a797176c748701e2c7de63f687485eb03",
+        "after": "73a6e81328ce4255435aa2e72c4ffd4a797176c748701e2c7de63f687485eb03",
+        "over3RgbPixels": 0,
+        "bounds": null
+      },
+      "portrait": {
+        "before": "692f62de5bd86b4c818a4396173d64134911d86acc6c67614aefe3dcf2e4a252",
+        "after": "692f62de5bd86b4c818a4396173d64134911d86acc6c67614aefe3dcf2e4a252",
+        "over3RgbPixels": 0,
+        "bounds": null
+      }
+    }
+  }
+}
