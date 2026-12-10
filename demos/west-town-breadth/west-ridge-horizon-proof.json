@@ -1,0 +1,161 @@
+{
+  "scope": "Form two overlapping distant terrain folds, with procedural coppice in the near fold and a lowered saddle on the West road axis. Both mesh groups sit beyond the original west boundary and do not alter walkable terrain, climbing routes or collisions.",
+  "unchangedTownFloorSamples": 1929,
+  "evidence": "matched player-height Chromium and independently repeated original portrait renderer; staged review only",
+  "captures": {
+    "desktop": {
+      "measurements": {
+        "folds": [
+          {
+            "x": [
+              -294,
+              -250.4
+            ],
+            "z": [
+              -206,
+              207
+            ],
+            "peak": 57.29111082217466,
+            "trees": 186,
+            "triangles": 25668
+          },
+          {
+            "x": [
+              -352,
+              -291
+            ],
+            "z": [
+              -218,
+              231
+            ],
+            "peak": 56.87865590192375,
+            "trees": 0,
+            "triangles": 12648
+          }
+        ],
+        "sourceWestEdge": -247,
+        "distantVisualOnly": true,
+        "nativeCollisionChanged": false,
+        "nativeTerrainChanged": false
+      },
+      "views": [
+        {
+          "view": "west-out",
+          "seat": {
+            "name": "west-out",
+            "eye": [
+              -120,
+              1.7,
+              0
+            ],
+            "target": [
+              -138,
+              2.5,
+              0
+            ],
+            "ground": 0.0560000017285347
+          },
+          "beforeSha256": "04850af1d61abf12ce4cd480c250a6a563994b0fc1259b4afd91063725822f13",
+          "afterSha256": "d613eb9a537f9c15c9ab001d1003bee16a21bdecf4faa79989883d50a37a9108"
+        },
+        {
+          "view": "west-throat-inward",
+          "seat": {
+            "name": "west-throat-inward",
+            "eye": [
+              -132,
+              1.756,
+              0.8
+            ],
+            "target": [
+              -119.5,
+              2.2,
+              -0.2
+            ],
+            "ground": 0.0560000017285347
+          },
+          "beforeSha256": "c08a279cc142fc64ca002f4585ec20bfc0ead8386dca973d9fabbcc0015925df",
+          "afterSha256": "c08a279cc142fc64ca002f4585ec20bfc0ead8386dca973d9fabbcc0015925df",
+          "edgeOutsideViewport": true
+        }
+      ]
+    },
+    "portrait": {
+      "measurements": {
+        "folds": [
+          {
+            "x": [
+              -294,
+              -250.4
+            ],
+            "z": [
+              -206,
+              207
+            ],
+            "peak": 57.29111082217466,
+            "trees": 186,
+            "triangles": 25668
+          },
+          {
+            "x": [
+              -352,
+              -291
+            ],
+            "z": [
+              -218,
+              231
+            ],
+            "peak": 56.87865590192375,
+            "trees": 0,
+            "triangles": 12648
+          }
+        ],
+        "sourceWestEdge": -247,
+        "distantVisualOnly": true,
+        "nativeCollisionChanged": false,
+        "nativeTerrainChanged": false
+      },
+      "views": [
+        {
+          "view": "west-out",
+          "seat": {
+            "name": "west-out",
+            "eye": [
+              -120,
+              1.7,
+              0
+            ],
+            "target": [
+              -138,
+              2.5,
+              0
+            ],
+            "ground": 0.0560000017285347
+          },
+          "beforeSha256": "0186903e265fb6c5961ef67693438af7784b88f282fa84bae28dd6063152abd0",
+          "afterSha256": "334e2409ab468bfaa843b374792c5c0cd93952f903ad115cd9749340b81c6ef8"
+        },
+        {
+          "view": "west-throat-inward",
+          "seat": {
+            "name": "west-throat-inward",
+            "eye": [
+              -132,
+              1.756,
+              0.8
+            ],
+            "target": [
+              -119.5,
+              2.2,
+              -0.2
+            ],
+            "ground": 0.0560000017285347
+          },
+          "beforeSha256": "de90fed97e47818f8d7f4c773ed510bc868d106354dfddb11b3066684d4e9c59",
+          "afterSha256": "de90fed97e47818f8d7f4c773ed510bc868d106354dfddb11b3066684d4e9c59",
+          "edgeOutsideViewport": true
+        }
+      ]
+    }
+  }
+}

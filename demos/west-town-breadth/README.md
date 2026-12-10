@@ -1453,3 +1453,9 @@ Matched evidence and geometry/material audit: joinery-work-apron-proof.json.
 Add &seated-vats-work-loft to the preceding joined review checkpoints. Replace the bulky forward gable with a shallow fitted slate hood, recessed upper glazing and four tapered stone bearings. Keep the original shop, street doorway, existing roof below the hood and original floor.
 
 Matched evidence and geometry/material audit: seated-vats-work-loft-proof.json.
+
+### W181 Set a distant watershed silhouette behind the West Gate
+
+Add &west-ridge-horizon to the preceding joined review checkpoints. Form two overlapping distant terrain folds, with procedural coppice in the near fold and a lowered saddle on the West road axis. Both mesh groups sit beyond the original west boundary and do not alter walkable terrain, climbing routes or collisions.
+
+Matched evidence and geometry/material audit: west-ridge-horizon-proof.json.
