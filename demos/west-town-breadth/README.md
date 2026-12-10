@@ -863,3 +863,9 @@ Add `&market-aprons` to the joined town-walk review. Replace two flat Market app
 
 See `market-aprons-proof.json` for the matched desktop and portrait captures
 and original walk support. No native collider changes.
+
+### W81 South Ward linen house
+
+Add `&south-ward-houses` to the joined review in checkpoint order. Replace lot 40's visual shell inside its existing lot. Two deep timber ends, two lime returns and original ground approaches; no collision files changed.
+
+Paired views and measurements: `south-ward-houses-proof.json`.

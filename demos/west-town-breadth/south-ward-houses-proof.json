@@ -1,0 +1,376 @@
+{
+  "kind": "Matched Chromium, 1280\u00d7740 desktop and 390\u00d7760 phone-shaped. Not native gameplay or benchmark.",
+  "scope": "Replace lot 40's visual shell inside its existing lot. Two deep timber ends, two lime returns and original ground approaches; no collision files changed.",
+  "layouts": [
+    {
+      "layout": "desktop",
+      "sourceFloorGridPoints": 1929,
+      "dimensions": {
+        "lot": 40,
+        "faces": [
+          {
+            "side": "north",
+            "door": [
+              -70,
+              0,
+              48.95
+            ]
+          },
+          {
+            "side": "south",
+            "door": [
+              -70,
+              0,
+              58.55
+            ]
+          },
+          {
+            "side": "east",
+            "deepOpenings": 5,
+            "stoneCount": 90
+          },
+          {
+            "side": "west",
+            "deepOpenings": 5,
+            "stoneCount": 89
+          }
+        ],
+        "chimney": {
+          "seat": [
+            2.331,
+            6.570741684972326,
+            2.976
+          ],
+          "roofCornerHeights": [
+            7.052650952961625,
+            6.712741684972326,
+            7.052650952961625,
+            6.712741684972326
+          ],
+          "belowLowestCorner": 0.14200000000000035,
+          "priorUnseatedGap": 0.8972583150276732,
+          "legacyFixed": true
+        },
+        "originalGround": [
+          [
+            -70.69,
+            0.012000000104308128,
+            48.14
+          ],
+          [
+            -70,
+            0.012000000104308128,
+            48.14
+          ],
+          [
+            -69.31,
+            0.012000000104308128,
+            48.14
+          ],
+          [
+            -70.69,
+            0.012000000104308128,
+            59.36
+          ],
+          [
+            -70,
+            0.012000000104308128,
+            59.36
+          ],
+          [
+            -69.31,
+            0.012000000104308128,
+            59.36
+          ],
+          [
+            -63.52,
+            0.012000000104308128,
+            53.06
+          ],
+          [
+            -63.52,
+            0.012000000104308128,
+            53.75
+          ],
+          [
+            -63.52,
+            0.012000000104308128,
+            54.44
+          ],
+          [
+            -76.48,
+            0.5550000071525574,
+            53.06
+          ],
+          [
+            -76.48,
+            0.5550000071525574,
+            53.75
+          ],
+          [
+            -76.48,
+            0.5550000071525574,
+            54.44
+          ]
+        ],
+        "masked": 6,
+        "batches": {
+          "plaster": 642,
+          "limestone": 7796,
+          "oak": 3812,
+          "iron": 344,
+          "glass": 144,
+          "tile": 2132
+        },
+        "visualOnly": true
+      },
+      "screenshots": [
+        {
+          "key": "weak-lanes-40-east",
+          "seat": {
+            "name": "weak-lanes-40-east",
+            "eye": [
+              -60.3,
+              1.712,
+              45.35
+            ],
+            "target": [
+              -64.4,
+              2.52,
+              53.75
+            ],
+            "ground": 0.012000000104308128
+          },
+          "before": "df8e19cab6d34de351d709ed9bcf5bd42f395c831456028fa990a895ab9e378f",
+          "after": "9f496ce231667896171c4b429d4e9b4e65275deb7c7a1195c912a826c23e9c54",
+          "same": false
+        },
+        {
+          "key": "west-lane-house40",
+          "seat": {
+            "name": "west-lane-house40",
+            "eye": [
+              -60.57053211124524,
+              1.712,
+              46.55545635173699
+            ],
+            "target": [
+              -63.73,
+              2.46,
+              48.23
+            ],
+            "ground": 0.012000000104308128
+          },
+          "before": "aacb5af261faa886384fd8730b9c191139ea38d52340f19b13fca5d12c3f6a34",
+          "after": "b49b4e9024e41f86e1bdc9d4d73a9bfc249fbb697fd2aefa595c62085a2fa01d",
+          "same": false
+        },
+        {
+          "key": "south-cross-court",
+          "seat": {
+            "name": "south-cross-court",
+            "eye": [
+              -62,
+              1.71,
+              46.95
+            ],
+            "target": [
+              -62.12,
+              2.15,
+              58.02
+            ],
+            "ground": 0.012000000104308128
+          },
+          "before": "8ed5be059b51379bc295e75cff876505417c937c6db0d826bfddfe4d97d23bca",
+          "after": "f101bbb76a6bb7c261fba9ca61174bd3d0c780426b7ed06adfe8ad490f3aa77b",
+          "same": false
+        }
+      ]
+    },
+    {
+      "layout": "portrait",
+      "sourceFloorGridPoints": 1929,
+      "dimensions": {
+        "lot": 40,
+        "faces": [
+          {
+            "side": "north",
+            "door": [
+              -70,
+              0,
+              48.95
+            ]
+          },
+          {
+            "side": "south",
+            "door": [
+              -70,
+              0,
+              58.55
+            ]
+          },
+          {
+            "side": "east",
+            "deepOpenings": 5,
+            "stoneCount": 90
+          },
+          {
+            "side": "west",
+            "deepOpenings": 5,
+            "stoneCount": 89
+          }
+        ],
+        "chimney": {
+          "seat": [
+            2.331,
+            6.570741684972326,
+            2.976
+          ],
+          "roofCornerHeights": [
+            7.052650952961625,
+            6.712741684972326,
+            7.052650952961625,
+            6.712741684972326
+          ],
+          "belowLowestCorner": 0.14200000000000035,
+          "priorUnseatedGap": 0.8972583150276732,
+          "legacyFixed": true
+        },
+        "originalGround": [
+          [
+            -70.69,
+            0.012000000104308128,
+            48.14
+          ],
+          [
+            -70,
+            0.012000000104308128,
+            48.14
+          ],
+          [
+            -69.31,
+            0.012000000104308128,
+            48.14
+          ],
+          [
+            -70.69,
+            0.012000000104308128,
+            59.36
+          ],
+          [
+            -70,
+            0.012000000104308128,
+            59.36
+          ],
+          [
+            -69.31,
+            0.012000000104308128,
+            59.36
+          ],
+          [
+            -63.52,
+            0.012000000104308128,
+            53.06
+          ],
+          [
+            -63.52,
+            0.012000000104308128,
+            53.75
+          ],
+          [
+            -63.52,
+            0.012000000104308128,
+            54.44
+          ],
+          [
+            -76.48,
+            0.5550000071525574,
+            53.06
+          ],
+          [
+            -76.48,
+            0.5550000071525574,
+            53.75
+          ],
+          [
+            -76.48,
+            0.5550000071525574,
+            54.44
+          ]
+        ],
+        "masked": 6,
+        "batches": {
+          "plaster": 642,
+          "limestone": 7796,
+          "oak": 3812,
+          "iron": 344,
+          "glass": 144,
+          "tile": 2132
+        },
+        "visualOnly": true
+      },
+      "screenshots": [
+        {
+          "key": "weak-lanes-40-east",
+          "seat": {
+            "name": "weak-lanes-40-east",
+            "eye": [
+              -60.3,
+              1.712,
+              45.35
+            ],
+            "target": [
+              -64.4,
+              2.52,
+              53.75
+            ],
+            "ground": 0.012000000104308128
+          },
+          "before": "43aff3d640a9bf0434e4284e3f7a10da491d1951121b2ba640b46b8b8bdfa7ed",
+          "after": "37e367d1c051ac996a64d2c9de392a3bec998f4faa18e63ee4155998061bd0cf",
+          "same": false
+        },
+        {
+          "key": "west-lane-house40",
+          "seat": {
+            "name": "west-lane-house40",
+            "eye": [
+              -60.57053211124524,
+              1.712,
+              46.55545635173699
+            ],
+            "target": [
+              -63.73,
+              2.46,
+              48.23
+            ],
+            "ground": 0.012000000104308128
+          },
+          "before": "ac450f7aa789cb26065b73f8f3b506552ed47a02f6cf0e1a13e73f34bc40397e",
+          "after": "bb4cda99d3d00c98e7a5c70d27832265c557ce6d8961b8fb67b90590a53b0356",
+          "same": false
+        },
+        {
+          "key": "south-cross-court",
+          "seat": {
+            "name": "south-cross-court",
+            "eye": [
+              -62,
+              1.71,
+              46.95
+            ],
+            "target": [
+              -62.12,
+              2.15,
+              58.02
+            ],
+            "ground": 0.012000000104308128
+          },
+          "before": "c5a110599316f3cd954004923de0fba55c651036a25ce348aa43681402c5b2f4",
+          "after": "a877434c50f38170ff75b81c9cf98ea96004347f159750de12622664dd556b21",
+          "same": false
+        }
+      ]
+    }
+  ]
+}

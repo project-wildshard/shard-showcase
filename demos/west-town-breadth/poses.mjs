@@ -1,4 +1,8 @@
 export const poses={
+ 'south-ward-meadow-roofs':{eye:[-65.04,1.712,46.81],aim:[-53.6,6.62,54.35],f:64},
+ 'south-ward-parkside-roofs':{eye:[-96.65,1.712,52.82],aim:[-85.0,6.53,44.2],f:62},
+ 'street-lot-41-east':{eye:[-31.5,1.77,53.25],aim:[-42,3.22,53.25],f:66},
+ 'weak-lanes-40-east':{eye:[-60.3,1.712,45.35],aim:[-64.4,2.52,53.75],f:63},
  'range-watercourt-eye':{eye:[-34.16,1.77,43.25],aim:[-42.33,2.24,41.75],f:56},
  'range-watercourt-plaza':{eye:[-36.05,1.77,47.81],aim:[-35.83,2.64,27.7],f:61},
  'range-watercourt-gate':{eye:[-36.02,1.77,31.4],aim:[-36.78,2.35,52.0],f:62},
