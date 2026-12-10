@@ -1722,3 +1722,12 @@ dry scrub banks taper into the original approach, clear of its transverse
 stone crossing. All four shapes use sampled source ground, preserving the
 original travel lanes, terrain and collision. The proof records both
 protected routes and matched staged browser cameras.
+
+### Market upper hall and Stable coach court (W215)
+With `&market-service-elevations&market-coach-interfaces` enabled, the
+four existing lower arches still frame the market lane. Above them a
+recessed, timber-screened guild hall and two smaller side openings give
+the upper story a clear hierarchy. Stable's coach court gets a narrow
+drain and fitted unloading flags transitioning into larger turning flags.
+The paving follows the original bearing surface; no source collision,
+terrain, or carriage opening changes.

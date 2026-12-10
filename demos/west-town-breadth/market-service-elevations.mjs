@@ -1,6 +1,8 @@
 import * as T from 'three';
 import {drafter,prism,tag} from './rebuilt-block.mjs';
 
+import {marketArcadeHall} from './market-coach-interfaces.mjs';
+
 const styles=[
  {id:1, label:'Tinker Rook north hoist floor', sign:-1, plane:-19.6, center:-64.5, width:14.2,axis:'z', plaster:'#ae9a7f', stone:'#a89c84', oak:'#625047',
   bays:[[-4.63,3.61,1.18,1.54,.23],[-4.31,6.45,1.07,1.19,.14],
@@ -171,10 +173,11 @@ function buildElevation(d,spec) {
  return {openings:bays.length,baseStones,fittedArches,outerProjection};
 }
 
-export function rebuildMarketServiceElevations({scene,base,lots,floorY}) {
+export function rebuildMarketServiceElevations({scene,base,lots,floorY,arcadeHall=false}) {
  const root=new T.Group(), d=drafter();root.name='Market outer service elevations, opposite distinct trades';
  const sections=[];
- for(const spec of styles){
+ for(const original of styles){
+  const spec=arcadeHall&&original.id===24?{...original,...marketArcadeHall}:original;
   const surveyed=survey({base,lot:lots[spec.id-1],floorY,spec});
   sections.push({id:spec.id,name:spec.label,wall:spec.plane,axis:spec.axis,outward:spec.sign,cut:removeStockFace(surveyed,spec),
    ...buildElevation(d,spec),supports:surveyed.supports,wallHit:surveyed.wallHit});
