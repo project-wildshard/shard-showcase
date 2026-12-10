@@ -1,3 +1,4 @@
+import {buildCooperDryingGallery} from './cooper-drying-gallery.mjs';
 import * as T from 'three';
 import {drafter,frontWall,prism,roof,tag} from './rebuilt-block.mjs';
 
@@ -107,7 +108,7 @@ function lowTerrace(d,w,k,h){
   }
  }
 }
-export function rebuildCurtainHouses({scene,base,lots,floorY}){
+export function rebuildCurtainHouses({scene,base,lots,floorY,cooperGallery=false}){
  const old=new Map(),keptDeck=[];
  base.traverse(o=>{
   if(!o.isMesh)return;
@@ -127,6 +128,7 @@ export function rebuildCurtainHouses({scene,base,lots,floorY}){
    ['west',-Math.PI*.5,l.x0+.44,cz,k],['east',Math.PI*.5,l.x1-.44,cz,k]]){
    const t=new T.Matrix4().makeRotationY(r).setPosition(x,0,z);
    if(name===s.outer)faces.push({name,...outwardWall(d,s,span,l.h,t)});
+   else if(cooperGallery&&s.id===16&&name==='south')faces.push({name,streetDoor:true,...buildCooperDryingGallery({d,s,w:span,h:l.h,t,frontWall,prism})});
    else{frontWall(d,span,l.h,t,s,{doors:name===s.inner,short:name==='west'||name==='east'});faces.push({name,streetDoor:name===s.inner});}
   }
   const frame=new T.Matrix4().makeTranslation(cx,0,cz);

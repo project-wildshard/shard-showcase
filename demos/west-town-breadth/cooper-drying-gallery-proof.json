@@ -1,0 +1,122 @@
+{
+  "scope": "Convert the south upper wall to a deep two-bay drying gallery and a taller closed hoist recess. Keep the central door and lower windows in place, and retain the roof, native floor and collision.",
+  "nativeFloorSupports": 1929,
+  "mode": "staged Chromium, player-height desktop and phone, not native gameplay",
+  "exactCanonicalPortrait": true,
+  "captures": {
+    "desktop": {
+      "measurements": {
+        "name": "south",
+        "streetDoor": true,
+        "upperCuts": 3,
+        "doorAxis": [
+          0,
+          0
+        ],
+        "upperBand": [
+          5.6,
+          10.5
+        ],
+        "maximumProjection": 0.344,
+        "nativeGroundChanged": false
+      },
+      "shots": [
+        {
+          "key": "cooper16-south-alley",
+          "pose": {
+            "name": "cooper16-south-alley",
+            "eye": [
+              -90,
+              1.712,
+              -46.86
+            ],
+            "target": [
+              -73.28,
+              4.78,
+              -47.955
+            ],
+            "ground": 0.012000000104308128
+          },
+          "prior": "abe39248394cb137134df9a74e168147cce318af694c180da348479eaa3c1ce7",
+          "current": "0989629de7b7ba357bc7b2111f406f08d13ee4d971254ad19a01f2321d100a37"
+        },
+        {
+          "key": "cooper16-south-near",
+          "pose": {
+            "name": "cooper16-south-near",
+            "eye": [
+              -85,
+              1.712,
+              -46.8
+            ],
+            "target": [
+              -74,
+              5.26,
+              -47.94
+            ],
+            "ground": 0.012000000104308128
+          },
+          "prior": "efffbc79a89c3126e2534970a7c916730162b04904c9491ddc4ebf9a5d5b6a55",
+          "current": "87eff5533d816db55f68c4c3f97f2d0980b4990743b73648c75b4c7332f8a190"
+        }
+      ]
+    },
+    "portrait": {
+      "measurements": {
+        "name": "south",
+        "streetDoor": true,
+        "upperCuts": 3,
+        "doorAxis": [
+          0,
+          0
+        ],
+        "upperBand": [
+          5.6,
+          10.5
+        ],
+        "maximumProjection": 0.344,
+        "nativeGroundChanged": false
+      },
+      "shots": [
+        {
+          "key": "cooper16-south-alley",
+          "pose": {
+            "name": "cooper16-south-alley",
+            "eye": [
+              -90,
+              1.712,
+              -46.86
+            ],
+            "target": [
+              -73.28,
+              4.78,
+              -47.955
+            ],
+            "ground": 0.012000000104308128
+          },
+          "prior": "551874f6c5eb4e21889739b69db6859c1b173bbc9397c1dcd58dda443fd2ee33",
+          "current": "d44c165456d7db4a2060a11f88bb118b80158e0d32df48aeed7483cf5a407d7f"
+        },
+        {
+          "key": "cooper16-south-near",
+          "pose": {
+            "name": "cooper16-south-near",
+            "eye": [
+              -85,
+              1.712,
+              -46.8
+            ],
+            "target": [
+              -74,
+              5.26,
+              -47.94
+            ],
+            "ground": 0.012000000104308128
+          },
+          "prior": "73dda1318bad9a1445a800ff6dbf421416f83be91521ff049bf499d92e62842d",
+          "current": "c08708213304e2670176bae46c3340ba4377c7f673658bfcc20f3e7ec4c161ad"
+        }
+      ]
+    }
+  }
+}

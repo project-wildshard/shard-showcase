@@ -1197,3 +1197,9 @@ Matched browser evidence: range-berm-footway-proof.json.
 Add &civic-trade-elevations after the preceding joined review checkpoints. Rebuild two upper storeys: a canted pottery chamber above its open counters and an arched market exchange with a separate clerestory. Retain both lower arcades, roofs, adjoining faces, doors, road, and native collision.
 
 Matched browser evidence: civic-trade-elevations-proof.json.
+
+### W137 North Ward cooper’s drying and loading gallery
+
+Add &cooper-drying-gallery after the preceding joined review checkpoints. Convert the south upper wall to a deep two-bay drying gallery and a taller closed hoist recess. Keep the central door and lower windows in place, and retain the roof, native floor and collision.
+
+Matched browser evidence: cooper-drying-gallery-proof.json.
