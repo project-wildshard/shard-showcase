@@ -1019,3 +1019,9 @@ Matched browser evidence: lease-work-courts-proof.json.
 Add &west-gate-gallery after the preceding joined review checkpoints. Replace the West Gate slab render with an open pegged oak truss and dressed slate roof. The original pier, opening and source clear headroom stay unchanged.
 
 Matched browser evidence: west-gate-gallery-proof.json.
+
+### W107 Park Gate fitted limestone vault
+
+Add &park-gate-vault after the preceding joined review checkpoints. Replace just the Park Gate timber render span with a shallow stone vault under the original staged slate gable. Preserve minimum clearance, source width and native floor.
+
+Matched browser evidence: park-gate-vault-proof.json.
