@@ -929,3 +929,9 @@ Paired photos and measured original floor support are recorded in `stable-coach-
 Add `&movers-return-setts` in checkpoint order for the joined town review. Finish both supply passages with supported worn stone and two fitted shop roofs, with no changes to original terrain height, street collision or entrances.
 
 Paired photos and measured original floor support are recorded in `movers-return-setts-proof.json`.
+
+### W92 Movers passage mouths
+
+Add `&movers-mouths` in checkpoint order for the joined town review. Join the two renovated passages to the rope loft, market wall and cartway. Keep surface changes low and within independently supported stone footprints.
+
+Paired photos and measured original floor support are recorded in `movers-mouths-proof.json`.
