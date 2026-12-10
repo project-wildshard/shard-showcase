@@ -1983,3 +1983,9 @@ Tune the scars and groves in `range-chalk-coppice.mjs`; the review samples heigh
 Add `&movers-yard-earthworks` alongside `&movers-trade` in the joined walking review. The new east shoulder replaces the exposed low wall with backed masonry, a graded earth return and a continuous toe. The west retaining heel is similarly seated, without a drainage channel; the loading apron fits irregular setts under the retained canopy and feathers out before the cartway. Neither edit changes the native floor, route, gate clearances, or canopy.
 
 Tune the shoulder profile and loading area in `movers-yard-earthworks.mjs`. Run `node movers-yard-earthworks-test.mjs` from here with the demo dependencies. It checks the original GLB's source buffers, local floor rays, the no-build strip and mesh repeatability. Matched staged browser evidence: `movers-yard-earthworks-proof.json`.
+
+### W246 Park workshop corners
+
+Add `&park-workroom-corners` with the joined ward and earlier Park workroom flags. The northwest dye workshop returns onto a clipped masonry corner instead of a square seam. The northeast drying house preserves its previous cut, roof closure, and drainage pipe, but replaces its flat return with masonry and an inset timber vent. Both visible edits stay within the original lot footprints and keep the native routes, geometry, and doors.
+
+The shared corner surfaces and cuts live in `park-workroom-corners.mjs`; `node park-workroom-corners-test.mjs` checks winding, closed panel coverage, the recessed vent, and deterministic geometry. Matched player-height browser evidence: `park-workroom-corners-proof.json`.

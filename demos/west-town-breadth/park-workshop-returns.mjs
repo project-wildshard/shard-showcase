@@ -13,7 +13,7 @@ function writer(d,t,prism,surf){
  return {solid,beam,box,sheet};
 }
 
-export function dyeWorkhouseWest({d,t,w,h,prism,surf}){
+export function dyeWorkhouseWest({d,t,w,h,prism,surf,returnCorner=false}){
  if(Math.abs(w-12.2)>.002||h!==9) throw Error('Dye-house west geometry no longer registered');
  const {solid,beam,box}=writer(d,t,prism,surf);
  const base='#938471',mortar='#837362',lime='#b09c80',stave='#695847',oak='#554536';
@@ -68,7 +68,7 @@ export function dyeWorkhouseWest({d,t,w,h,prism,surf}){
   box('oak',q.u,q.h+.02,.008,q.w+.19,.124,.183,tone(oak,i+1));
  }
  for(const y of [4.762,8.857])box('oak',0,y,.027,w-.008,.166,.179,tone(oak,y*83));
- for(const x of [-5.82,-1.72,1.88,5.82]){
+ for(const x of [returnCorner?-5.03:-5.82,-1.72,1.88,5.82]){
   const side=x<0?1:-1;
   box('oak',x,6.804,.028,.185,4.004,.162,tone(oak,x*23));
   beam('oak',[x,4.87,.062],[x+side*.60,5.56,.064],.131,.119,tone(stave,x*56));

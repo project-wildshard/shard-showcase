@@ -43,13 +43,13 @@ export function laneChamfer(l){
  const signed=(x,y,z)=>(X-x)+(z-Z)-trim(y);
  return {X,Z,trim,signed,point};
 }
-export function buildMasonryReturn({d,l,surf,floorY}){
+export function buildMasonryReturn({d,l,surf,floorY,rebuildFace}){
  const {X,Z,trim,point}=laneChamfer(l),h=l.h,stone=C('#a3977e'),lime=C('#aca587'),edge=C('#887e66'),cap=C('#5a5747');
  const quad=(m,a,b,c,e,tone)=>d.add(m,surf([...a,...b,...c,...e],[0,2,1,0,3,2]),tone,null,.012);
  // The chamfer is a single closed skin. Adjacent tessellated sections
  // are flush, rather than leaving overlapping coplanar stone decals.
  const split=[0,.79,3.16,6.54,9.52,h];
- for(let tier=0;tier<split.length-1;tier++){
+ if(!rebuildFace)for(let tier=0;tier<split.length-1;tier++){
   const y0=split[tier],y1=split[tier+1];
   const beds=Math.max(2,Math.ceil((y1-y0)/(tier<2?.27:.64)));
   for(let j=0;j<beds;j++){
@@ -84,7 +84,8 @@ export function buildMasonryReturn({d,l,surf,floorY}){
   if(y===null)throw Error('Missing source support around Park rain corner');
   samples.push([x,y,z]);
  }
- return {lot:30,removedCorner:true,trimAtFoot:trim(0),trimAtEave:trim(h),soffitClosure:true,originalFloorSamples:samples,originalDoorsUnchanged:true};
+ const workroomCorner=rebuildFace?.();
+ return {...(workroomCorner?{workroomCorner}:{}),lot:30,removedCorner:true,trimAtFoot:trim(0),trimAtEave:trim(h),soffitClosure:true,originalFloorSamples:samples,originalDoorsUnchanged:true};
 }
 
 export function buildWeaversGallery({d,t,w,h,s,jointY,frontWall,prism,surf}){

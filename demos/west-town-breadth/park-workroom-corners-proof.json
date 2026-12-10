@@ -1,0 +1,340 @@
+{
+  "scope": "Paired Park workshop corners from the retained player routes, staged Chromium.",
+  "retainedRouteSamples": 1929,
+  "sourceGlb": "a44a46cd472c11b2a37b78fbdeda7a6908b6e754af8f4a458a150fb395c0f2f5",
+  "canonicalPortraitRgbMatches": 4,
+  "controlExact": true,
+  "nativeFloorPreserved": true,
+  "geometry": {
+    "isolatedCorners": [
+      {
+        "id": 28,
+        "batches": {
+          "limestone": 286,
+          "plaster": 2,
+          "oak": 24
+        },
+        "receipt": {
+          "lot": 28,
+          "cutAtFoot": 0.42,
+          "cutAtEave": 0.89,
+          "rows": 13,
+          "stagedRecess": null,
+          "originalSupport": [
+            [
+              -111.94999999999999,
+              0.061,
+              19.07
+            ],
+            [
+              -111.77,
+              0.061,
+              19.54
+            ],
+            [
+              -111.38,
+              0.061,
+              19.099999999999998
+            ]
+          ],
+          "originalOpeningsRetained": true,
+          "roofUntouched": true,
+          "visualOnly": true
+        },
+        "bounds": [
+          [
+            -111.7298812866211,
+            0,
+            19.241640090942383
+          ],
+          [
+            -110.58763885498047,
+            9,
+            20.383880615234375
+          ]
+        ]
+      },
+      {
+        "id": 30,
+        "batches": {
+          "oak": 172,
+          "iron": 48,
+          "limestone": 252,
+          "plaster": 8
+        },
+        "receipt": {
+          "workroomCorner": {
+            "lot": 30,
+            "cutAtFoot": 0.24,
+            "cutAtEave": 1.5,
+            "rows": 9,
+            "stagedRecess": {
+              "u0": 0.15,
+              "u1": 0.84,
+              "lo": 1.54,
+              "hi": 2.84,
+              "depth": -0.187
+            },
+            "originalSupport": [
+              [
+                -99.26,
+                0.061,
+                36.16
+              ],
+              [
+                -99.81,
+                0.061,
+                36.07
+              ],
+              [
+                -99.28,
+                0.061,
+                36.54
+              ]
+            ],
+            "originalOpeningsRetained": true,
+            "roofUntouched": true,
+            "visualOnly": true
+          },
+          "lot": 30,
+          "removedCorner": true,
+          "trimAtFoot": 0.24,
+          "trimAtEave": 1.5,
+          "soffitClosure": true,
+          "originalFloorSamples": [
+            [
+              -100.17,
+              0.061,
+              35.76
+            ],
+            [
+              -100.17,
+              0.061,
+              36.01
+            ],
+            [
+              -100.17,
+              0.061,
+              36.269999999999996
+            ],
+            [
+              -99.72,
+              0.061,
+              35.76
+            ],
+            [
+              -99.72,
+              0.061,
+              36.01
+            ],
+            [
+              -99.72,
+              0.061,
+              36.269999999999996
+            ],
+            [
+              -99.34,
+              0.061,
+              35.76
+            ],
+            [
+              -99.34,
+              0.061,
+              36.01
+            ],
+            [
+              -99.34,
+              0.061,
+              36.269999999999996
+            ]
+          ],
+          "originalDoorsUnchanged": true
+        },
+        "bounds": [
+          [
+            -100.96940612792969,
+            0,
+            36.244998931884766
+          ],
+          [
+            -99.19999694824219,
+            12.022369384765625,
+            37.96940612792969
+          ]
+        ]
+      }
+    ],
+    "sourceBoundaryAndFacing": true,
+    "repeatable": true
+  },
+  "seats": {
+    "lot-28-north-west": {
+      "name": "lot-28-north-west",
+      "eye": [
+        -115.5638181771802,
+        1.712000000104308,
+        18.745441558772843
+      ],
+      "target": [
+        -112.27,
+        3.12,
+        18.73
+      ],
+      "ground": 0.012000000104308128
+    },
+    "lot-30-north-east": {
+      "name": "lot-30-north-east",
+      "eye": [
+        -92.2824855787278,
+        1.7700000002980232,
+        29.282485578727798
+      ],
+      "target": [
+        -98.73,
+        3.12,
+        35.73
+      ],
+      "ground": 0.07000000029802322
+    },
+    "park-28-west-service-sightline": {
+      "name": "park-28-west-service-sightline",
+      "eye": [
+        -112.03,
+        1.712000000104308,
+        19.35
+      ],
+      "target": [
+        -111.59,
+        2.94,
+        24.9
+      ],
+      "ground": 0.012000000104308128,
+      "stage": "outer sightline; upper partial only",
+      "requestedLot": 28,
+      "visibleLot": 28,
+      "hit": "LOT_28_house",
+      "hitHeight": 2.9120951676825997
+    },
+    "town-civic-east": {
+      "name": "town-civic-east",
+      "eye": [
+        -57.5,
+        1.7560000017285347,
+        -0.1
+      ],
+      "target": [
+        -31,
+        2.47,
+        0.1
+      ],
+      "ground": 0.0560000017285347,
+      "stage": "staged; original floor support"
+    }
+  },
+  "frames": {
+    "lot-28-north-west": {
+      "desktop": {
+        "pixels": 79826,
+        "bounds": [
+          673,
+          0,
+          956,
+          740
+        ],
+        "beforeSHA256": "d464746bd7da8056f7848b5ae1ea116e518077d42ba0ee67a16e2a5abeb76c72",
+        "afterSHA256": "0c7583424310ef20840c61ec0b260cf477634f658d73c81e18fa78ca8f3928d8"
+      },
+      "portrait": {
+        "pixels": 76682,
+        "bounds": [
+          221,
+          0,
+          390,
+          760
+        ],
+        "beforeSHA256": "10774f15d72d19c2ce66b38040f0c7e748d6a72cda9fb8345cdebf1d155499ac",
+        "afterSHA256": "5629c2e9032d729aba59723a74bea98fad6ca4b7d7ec288f5d38e566a5587859"
+      }
+    },
+    "lot-30-north-east": {
+      "desktop": {
+        "pixels": 27641,
+        "bounds": [
+          592,
+          0,
+          694,
+          565
+        ],
+        "beforeSHA256": "f15520e0fd9422277b7295d1d141334e7d4cd8e05020f4d358ea65ca0a030e7f",
+        "afterSHA256": "15d2529ab0046d20faea70dab4f8009a21ebdc3e15d70384ea2eaef8e4a69fe5"
+      },
+      "portrait": {
+        "pixels": 29135,
+        "bounds": [
+          146,
+          0,
+          250,
+          580
+        ],
+        "beforeSHA256": "6d47d25bf3c859f23819220ab3d32a3cd677c38aa2959adda38f0deb80d31560",
+        "afterSHA256": "cc2e8422ad4345d4622bd32332bc5437cb4412b868a7c7f311a615868f3a9b79"
+      }
+    },
+    "park-28-west-service-sightline": {
+      "desktop": {
+        "pixels": 219211,
+        "bounds": [
+          0,
+          0,
+          582,
+          740
+        ],
+        "beforeSHA256": "3a25903729ecf7a8edec10b49450603a2247ac013852e496574f0e4b67160692",
+        "afterSHA256": "d569312f135764783790cb56db2228e1d140ee262e3c9059b964b1c42d862346"
+      },
+      "portrait": {
+        "pixels": 10,
+        "bounds": [
+          2,
+          375,
+          182,
+          760
+        ],
+        "beforeSHA256": "04367e0e064913579463eadcbd383fc1b283d275736045aeb216d87b5f1a14da",
+        "afterSHA256": "cc8d84ce270170aed8de19a0a78e05a8c9192fb04f0d5cb4156b970d4035d2bb"
+      }
+    },
+    "town-civic-east": {
+      "desktop": {
+        "pixels": 0,
+        "bounds": [],
+        "beforeSHA256": "8ef448edf149422b3fe41e1ddc970bafbbc5c38f5fbcc8a4e13e21c87255cb69",
+        "afterSHA256": "8ef448edf149422b3fe41e1ddc970bafbbc5c38f5fbcc8a4e13e21c87255cb69"
+      },
+      "portrait": {
+        "pixels": 0,
+        "bounds": [],
+        "beforeSHA256": "bb4edee85e91b49006b0beb61a743686066441290c664842c73f09c53d7d9b0d",
+        "afterSHA256": "bb4edee85e91b49006b0beb61a743686066441290c664842c73f09c53d7d9b0d"
+      }
+    }
+  },
+  "judgment": {
+    "lot-28-north-west": {
+      "before": 3.8,
+      "after": 4.0,
+      "why": "The turn is cut into the actual wall, with the timber bands and masonry joining around it. The tight lane and opposing facade still feel cramped."
+    },
+    "lot-30-north-east": {
+      "before": 3.8,
+      "after": 4.0,
+      "why": "A deep working vent and bedded masonry replace the flat painted return. The tall wall and the main storefront still read as separate masses."
+    }
+  },
+  "coverage": {
+    "total": 426,
+    "belowFive": 234,
+    "ungraded": 192,
+    "cleared": 0
+  }
+}
