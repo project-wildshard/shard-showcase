@@ -1,0 +1,109 @@
+{
+  "scope": "Give the two large plaza notice boards distinct fitted roofs, with slates, timber rafters and protected faces. Preserve old stand labels, posts, interaction surfaces and native collision.",
+  "unchangedTownFloorSamples": 1929,
+  "evidence": "matched player-height Chromium and independently repeated original portrait renderer; staged review only",
+  "captures": {
+    "desktop": {
+      "measurements": [
+        {
+          "name": "Contracts",
+          "variant": "high folded canopy",
+          "slates": 152,
+          "rafters": 14,
+          "bounds": {
+            "loY": 3.1435000896453857,
+            "hiY": 3.8974976539611816,
+            "depth": 0.39962640404701233
+          },
+          "sourceFaceKept": true,
+          "originalLabelsKept": true
+        },
+        {
+          "name": "Trophies",
+          "variant": "broad shallow slate saddle",
+          "slates": 144,
+          "rafters": 16,
+          "bounds": {
+            "loY": 3.1435000896453857,
+            "hiY": 3.769646167755127,
+            "depth": 0.4722374677658081
+          },
+          "sourceFaceKept": true,
+          "originalLabelsKept": true
+        }
+      ],
+      "views": [
+        {
+          "view": "obelisk-south-vista",
+          "seat": {
+            "name": "obelisk-south-vista",
+            "eye": [
+              -40.21,
+              1.772,
+              29.35
+            ],
+            "target": [
+              -34,
+              10.18,
+              0
+            ],
+            "ground": 0.07000000029802333
+          },
+          "beforeSha256": "ba74578c34bb52504b433cd897c595e795cf752c7c23cdb77039df5ca89ee964",
+          "afterSha256": "53b1b2ffde853504ec11092498f36892b69a8b58e9abfcf9c8acd6041fe15b2d"
+        }
+      ]
+    },
+    "portrait": {
+      "measurements": [
+        {
+          "name": "Contracts",
+          "variant": "high folded canopy",
+          "slates": 152,
+          "rafters": 14,
+          "bounds": {
+            "loY": 3.1435000896453857,
+            "hiY": 3.8974976539611816,
+            "depth": 0.39962640404701233
+          },
+          "sourceFaceKept": true,
+          "originalLabelsKept": true
+        },
+        {
+          "name": "Trophies",
+          "variant": "broad shallow slate saddle",
+          "slates": 144,
+          "rafters": 16,
+          "bounds": {
+            "loY": 3.1435000896453857,
+            "hiY": 3.769646167755127,
+            "depth": 0.4722374677658081
+          },
+          "sourceFaceKept": true,
+          "originalLabelsKept": true
+        }
+      ],
+      "views": [
+        {
+          "view": "obelisk-south-vista",
+          "seat": {
+            "name": "obelisk-south-vista",
+            "eye": [
+              -40.21,
+              1.772,
+              29.35
+            ],
+            "target": [
+              -34,
+              10.18,
+              0
+            ],
+            "ground": 0.07000000029802333
+          },
+          "beforeSha256": "cac87743ecb3f0aa695a724e46be1172b41b22958cbb315d00c28e1ac4338b23",
+          "afterSha256": "a76358406eadcaff3f4fd57a3004723ff37efb744e5910c619628a70b84e2c6d"
+        }
+      ]
+    }
+  }
+}

@@ -1,3 +1,4 @@
+import {buildCivicBoardShelter} from './civic-board-shelters.mjs';
 import * as T from 'three';
 import {drafter,prism} from './rebuilt-block.mjs';
 
@@ -9,7 +10,7 @@ const plans=[
 ];
 const N=s=>{const n=Math.sin(19.44*s+2.38)*41541.379;return n-Math.floor(n);};
 const C=s=>new T.Color(s);
-export function fitServiceBoardBacks({scene,base,floorY}){
+export function fitServiceBoardBacks({scene,base,floorY,shelters=false}){
  const origin=new T.Vector3(),ray=new T.Raycaster(),away=new T.Vector3(),d=drafter(),result=[];
  const donors=[];
  base.traverse(o=>{if(o.isMesh&&/plaza.?four.?stands.?three.?stalls/i.test(o.name))donors.push(o);});
@@ -61,7 +62,8 @@ export function fitServiceBoardBacks({scene,base,floorY}){
    const x=p.x+p.w*u,z=plane+p.rear*.78,y=floorY(x,z);
    if(y===null)throw Error('Missing original path behind '+p.name);check.push([x,y,z]);
   }
-  result.push({name:p.name,anchor:[p.x,p.z],rear:p.rear,sidePlane:plane,contacts,lanes:check,columns,bays,originalFacePreserved:true});
+  const shelter=shelters&&['Trophies','Contracts'].includes(p.name)?buildCivicBoardShelter({d,t,w:p.w,name:p.name}):null;
+  result.push({...(shelter?{shelter}:{}),name:p.name,anchor:[p.x,p.z],rear:p.rear,sidePlane:plane,contacts,lanes:check,columns,bays,originalFacePreserved:true});
  }
  const root=new T.Group();root.name='Civic stand timber backs and fitted braces';const batches=d.attach(root);scene.add(root);
  return {result,batches,maxVisualProjection:.105,nativeCollisionChanged:false,originalLabelsPreserved:true};

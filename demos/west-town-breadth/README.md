@@ -1357,3 +1357,9 @@ Fresh matched supported desktop and phone views for the current staged geometry.
 Add &civic-obelisk-works to the preceding joined review checkpoints. Replace the two straight-sided obelisk shaft render meshes with tapered and banded stone faces, patinated inlaid rails and a retained original cyan landmark on its established plaza plinth. No interaction, source collision, or elevation datum change.
 
 Matched evidence and geometry/material audit: civic-obelisk-works-proof.json.
+
+### W164 Shelter the two civic boards that face the southern approach
+
+Add &civic-board-shelters to the preceding joined review checkpoints. Give the two large plaza notice boards distinct fitted roofs, with slates, timber rafters and protected faces. Preserve old stand labels, posts, interaction surfaces and native collision.
+
+Matched evidence and geometry/material audit: civic-board-shelters-proof.json.
