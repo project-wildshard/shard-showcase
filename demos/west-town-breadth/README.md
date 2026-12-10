@@ -923,3 +923,9 @@ Paired photos and measured original floor support are recorded in `movers-supply
 Add `&stable-coach-loft` in checkpoint order for the joined town review. Bury a full-size hay-loading hatch into the original east coach shed, tie it to a boarded storage floor, and fit its hipped roof while preserving the lower carriage bay.
 
 Paired photos and measured original floor support are recorded in `stable-coach-loft-proof.json`.
+
+### W91 Movers passage and roof joins
+
+Add `&movers-return-setts` in checkpoint order for the joined town review. Finish both supply passages with supported worn stone and two fitted shop roofs, with no changes to original terrain height, street collision or entrances.
+
+Paired photos and measured original floor support are recorded in `movers-return-setts-proof.json`.

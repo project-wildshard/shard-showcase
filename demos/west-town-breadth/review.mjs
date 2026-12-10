@@ -1,3 +1,4 @@
+import {layMoversReturns} from './movers-return-setts.mjs';
 import {fitEastShoulders} from './east-shoulders.mjs';
 import {fitServiceBoardBacks} from './service-board-backs.mjs';
 import {rebuildRangeYardHouse} from './range-yard-house.mjs';
@@ -193,7 +194,7 @@ const parkGateProof=['park-loggias','linked-ward','town-walk'].includes(blockLoo
 const blockStudyProof=blockRebuild?rebuildSouthWard({scene,base,lots:townLots,floorY,clothCourt:['cloth-court','linked-ward','town-walk'].includes(blockLook)}):null;
 const anchorProof=['anchored','cloth-court','linked-ward','town-walk'].includes(blockLook)?anchorWardLandmarks({scene,base,lots:townLots,floorY}):null;
 const parkCrown=(blockLook==='linked-ward'&&opt.has('park-threshold')||joinedWalk)?crownParkThreshold({scene,base,floorY}):null;
-const moversYard=(blockLook==='movers-yard'||joinedWalk)?rebuildMoversYard({scene,base,lots:townLots,floorY,supplyReturns:joinedWalk&&opt.has('movers-supply-returns')}):null;
+const moversYard=(blockLook==='movers-yard'||joinedWalk)?rebuildMoversYard({scene,base,lots:townLots,floorY,supplyReturns:joinedWalk&&opt.has('movers-supply-returns'),fittedSupplyRoofs:joinedWalk&&opt.has('movers-return-setts')}):null;
 const watercourt=(blockLook==='range-watercourt'||joinedWalk)?rebuildRangeWatercourt({scene,base,lots:townLots,floorY,fittedRoofs:joinedWalk&&opt.has('south-ward-fitted-roofs'),fittedEastRoofs:eastRoofJoins}):null;
 const rebuiltStable=stableYard?renovateStableYard({scene,base,lots:townLots,floorY,replaceRearSetts:courtLinkMode,fittedEastRoofs:eastRoofJoins,coachLoft:joinedWalk&&opt.has('stable-coach-loft')}):null;
 const mainStreet=mainRenovation?renovateMainStreet({scene,base,lots:townLots,floorY}):null;
@@ -218,6 +219,7 @@ const southWardLane=joinedWalk&&opt.has('south-ward-lane')?fitSouthWardLane({sce
 const parkSideCourt=joinedWalk&&opt.has('park-side-court')?fitParkSideCourt({scene,floorY}):null;
 const rangeYardHouse=joinedWalk&&opt.has('range-yard-house')?rebuildRangeYardHouse({scene,base,lots:townLots,floorY}):null;
 const serviceBoardBacks=joinedWalk&&opt.has('service-board-backs')?fitServiceBoardBacks({scene,base,floorY}):null;
+const moversReturnSetts=joinedWalk&&opt.has('movers-return-setts')?layMoversReturns({scene,floorY}):null;
 const eastShoulders=joinedWalk&&opt.has('east-shoulders')?fitEastShoulders({scene,floorY}):null;
 const southCrossProof=southCross?rebuildSouthCrossReturns({scene,base,lots:townLots,floorY}):null;
 const wardLighting=blockMorning?tuneWardLight({T,scene,sun,renderer}):null;
@@ -331,7 +333,7 @@ window.walkWard=t=>{
  const aim=[Math.max(-127.38,x-7.8),2.5+.28*Math.sin(4.37*u),34.09+1.16*Math.sin(6.4*u)];
  return {...wardView('walk-ward',[x,y+1.7,z],aim,63),u,eye:[x,y+1.7,z],aim,sourceFloor:y};
 };
-window.reviewReceipt=()=>({bounds:[b0.min.toArray(),b0.max.toArray()],footprints,approaches:caseProof,frontages:frontageProof,civic:plazaProof,envelopes:envelopeProof,landscape:landscapeProof,gateLinks:gateLinkProof,wallFinish,roofline:rooflineProof,returns:streetReturnProof,stableCourt:stableCourtProof,parkLawns:parkLawnsProof,housingCorners:housingProof,curtainWalls:curtainProof,streetFabric:fabricProof,innerCourts:courtProof,residentialRoofs:profileProof,thresholds:thresholdProof,plazaShelters:sheltersProof,gateJambs:jambsProof,eastOutside:eastProof?.receipt??null,recessedBays:recessProof,courtTrees:pocketProof,districtPlaster:plasterProof,yardFronts:yardFrontsProof,vergeTerraces:vergeTerraceProof,wallSupports:supportsProof,exteriorAprons:apronsProof,moversPorches:moversPorchesProof,perimeterHouses:perimeterHouseProof,serviceSetts:serviceSettProof,blockStudy:blockStudyProof,parkGate:parkGateProof,parkThreshold:parkCrown,moversYard,watercourt,rebuiltStable,mainStreet,civicGatehouses,westArrivalProof,northwestProof,civicSquare,marketRoofs,rangeVergeProof,courtLinks,southCrossProof,moversTrade,curtainHouses,wallDrains,wallWalk,northServiceHouses,northYardFloor,marketHouseReturns,rangeGateThroat,marketAprons,southWardHouses,southWardLane,parkSideCourt,rangeYardHouse,serviceBoardBacks,eastShoulders,townContactLight:townContact?.receipt??null,joinedProof,blockAnchors:anchorProof,wardLighting,routeVisualReview:routeProof?.receipts??null,source:'Exact tracked South Ward review'});
+window.reviewReceipt=()=>({bounds:[b0.min.toArray(),b0.max.toArray()],footprints,approaches:caseProof,frontages:frontageProof,civic:plazaProof,envelopes:envelopeProof,landscape:landscapeProof,gateLinks:gateLinkProof,wallFinish,roofline:rooflineProof,returns:streetReturnProof,stableCourt:stableCourtProof,parkLawns:parkLawnsProof,housingCorners:housingProof,curtainWalls:curtainProof,streetFabric:fabricProof,innerCourts:courtProof,residentialRoofs:profileProof,thresholds:thresholdProof,plazaShelters:sheltersProof,gateJambs:jambsProof,eastOutside:eastProof?.receipt??null,recessedBays:recessProof,courtTrees:pocketProof,districtPlaster:plasterProof,yardFronts:yardFrontsProof,vergeTerraces:vergeTerraceProof,wallSupports:supportsProof,exteriorAprons:apronsProof,moversPorches:moversPorchesProof,perimeterHouses:perimeterHouseProof,serviceSetts:serviceSettProof,blockStudy:blockStudyProof,parkGate:parkGateProof,parkThreshold:parkCrown,moversYard,watercourt,rebuiltStable,mainStreet,civicGatehouses,westArrivalProof,northwestProof,civicSquare,marketRoofs,rangeVergeProof,courtLinks,southCrossProof,moversTrade,curtainHouses,wallDrains,wallWalk,northServiceHouses,northYardFloor,marketHouseReturns,rangeGateThroat,marketAprons,southWardHouses,southWardLane,parkSideCourt,rangeYardHouse,serviceBoardBacks,eastShoulders,moversReturnSetts,townContactLight:townContact?.receipt??null,joinedProof,blockAnchors:anchorProof,wardLighting,routeVisualReview:routeProof?.receipts??null,source:'Exact tracked South Ward review'});
 window.reviewAt('range-in');
 if(joinedSurvey&&opt.has('review-controls'))mountTownWalkReview({reviewAt:window.reviewAt,walkTown:window.walkTown,joined:joinedWalk});
 document.documentElement.dataset.ready='true';
