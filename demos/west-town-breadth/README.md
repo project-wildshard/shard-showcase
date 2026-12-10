@@ -1049,3 +1049,9 @@ Matched browser evidence: trade-plinths-proof.json.
 Add &movers-roadmouth after the preceding joined review checkpoints. Join the visible Movers Gate cartway seam and walking shoulders with fitted stones, leaving the original open mouth and source ground in place.
 
 Matched browser evidence: movers-roadmouth-proof.json.
+
+### W112 Tinker Rook east workshop frontage
+
+Add &tinker-east-return after the preceding joined review checkpoints. Replace the flat east-facing Tinker Rook shop wall and pasted-on panes with fitted stone, recessed sash windows and closed workshop shutters. Keep roof, neighboring faces, existing floor and native collision.
+
+Matched browser evidence: tinker-east-return-proof.json.
