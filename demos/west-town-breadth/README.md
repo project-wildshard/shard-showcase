@@ -989,3 +989,9 @@ Player-height matched evidence: market-lane-returns-proof.json.
 Add &market-lane-floor to the existing joined town checkpoint. Lay ashlar setts and recessed drainage on both Market work lanes. Keep the native ground profile, entrances and service routes.
 
 Player-height matched evidence: market-lane-floor-proof.json.
+
+### W102 North Ward visible delivery lanes
+
+Add &north-return-shoulders after the preceding joined review checkpoints. Lay fitted flags along the visible south delivery alley of North Ward lot 15. Retain both flanking buildings, the original door and existing ground profile.
+
+Matched browser evidence: north-return-shoulders-proof.json.
