@@ -1714,3 +1714,11 @@ the original pair of lower closures on Range's west elevation. Movers gets
 a canted sail-drying loft with recessed curved screens above the existing
 supply door and two racks. Original roof, route and collision geometry are
 untouched. The matched player-height views use the staged town review.
+
+### Planted approach edges (W214)
+`&planted-approach-edges` ties the Park orchard edges into the original
+ground with low stone terraces and foliage drifts. Range's two separate
+dry scrub banks taper into the original approach, clear of its transverse
+stone crossing. All four shapes use sampled source ground, preserving the
+original travel lanes, terrain and collision. The proof records both
+protected routes and matched staged browser cameras.

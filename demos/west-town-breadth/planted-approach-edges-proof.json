@@ -1,0 +1,565 @@
+{
+  "scope": "Park orchard terraces and two Range scrub banks, matched staged Chromium, not native integration.",
+  "geometryCheck": {
+    "beds": [
+      {
+        "district": "Park",
+        "name": "orchard return",
+        "extent": [
+          6.32,
+          8.24
+        ],
+        "stones": 50,
+        "stands": 176,
+        "soilTriangles": 972,
+        "maximumPlant": 0.4446197936337194,
+        "minimumRootToRoad": 6.841121560990629,
+        "maxSoilLift": 0.31179067753833345,
+        "protectedHalfWidth": 5.9,
+        "unsupportedSamplesExcluded": 0
+      },
+      {
+        "district": "Park",
+        "name": "windbreak edge",
+        "extent": [
+          6.92,
+          5.84
+        ],
+        "stones": 50,
+        "stands": 183,
+        "soilTriangles": 972,
+        "maximumPlant": 0.4498660325196397,
+        "minimumRootToRoad": 6.989386631559469,
+        "maxSoilLift": 0.38055027755450216,
+        "protectedHalfWidth": 5.9,
+        "unsupportedSamplesExcluded": 0
+      },
+      {
+        "district": "Range",
+        "name": "east approach scrub bank",
+        "extent": [
+          4.58,
+          7.44
+        ],
+        "stones": 16,
+        "stands": 184,
+        "soilTriangles": 972,
+        "maximumPlant": 0.9949071747888957,
+        "minimumRootToRoad": 7.85140544450736,
+        "maxSoilLift": 0.38898805339644404,
+        "protectedHalfWidth": 6.2,
+        "unsupportedSamplesExcluded": 0
+      },
+      {
+        "district": "Range",
+        "name": "first court scrub bank",
+        "extent": [
+          4.72,
+          5.36
+        ],
+        "stones": 16,
+        "stands": 179,
+        "soilTriangles": 972,
+        "maximumPlant": 0.9979734442880931,
+        "minimumRootToRoad": 7.427675363297993,
+        "maxSoilLift": 0.34603153641013634,
+        "protectedHalfWidth": 6.2,
+        "unsupportedSamplesExcluded": 0
+      }
+    ],
+    "geometry": {
+      "orchard return shaped earthen bank": {
+        "triangles": 972,
+        "box": [
+          -108.07207489013672,
+          0.018035881221294403,
+          75.15315246582031,
+          -101.84111785888672,
+          0.3301490247249603,
+          83.07587432861328
+        ]
+      },
+      "orchard return grouped foliage": {
+        "triangles": 3696,
+        "box": [
+          -108.12944793701172,
+          0.08632533997297287,
+          75.419677734375,
+          -101.89906311035156,
+          0.7265384793281555,
+          82.99694061279297
+        ]
+      },
+      "windbreak edge shaped earthen bank": {
+        "triangles": 972,
+        "box": [
+          -108.66492462158203,
+          0.01826312020421028,
+          82.90634155273438,
+          -101.98938751220703,
+          0.3881765305995941,
+          88.67808532714844
+        ]
+      },
+      "windbreak edge grouped foliage": {
+        "triangles": 3843,
+        "box": [
+          -108.64168548583984,
+          0.09624039381742477,
+          83.00065612792969,
+          -102.0013656616211,
+          0.7478377223014832,
+          88.32331848144531
+        ]
+      },
+      "east approach scrub bank shaped earthen bank": {
+        "triangles": 972,
+        "box": [
+          -28.14859390258789,
+          0.019032839685678482,
+          69.45553588867188,
+          -23.699134826660156,
+          0.4079078435897827,
+          76.6185531616211
+        ]
+      },
+      "east approach scrub bank grouped foliage": {
+        "triangles": 4968,
+        "box": [
+          -28.297666549682617,
+          0.06582369655370712,
+          69.4443130493164,
+          -23.607206344604492,
+          1.3139585256576538,
+          76.6417465209961
+        ]
+      },
+      "first court scrub bank shaped earthen bank": {
+        "triangles": 972,
+        "box": [
+          -28.572324752807617,
+          0.01700451411306858,
+          83.22547149658203,
+          -23.993824005126953,
+          0.35656946897506714,
+          88.46076965332031
+        ]
+      },
+      "first court scrub bank grouped foliage": {
+        "triangles": 4833,
+        "box": [
+          -28.499202728271484,
+          0.05977614223957062,
+          83.32623291015625,
+          -24.032201766967773,
+          1.239510178565979,
+          88.49923706054688
+        ]
+      },
+      "Rebuilt block limestone": {
+        "triangles": 17280,
+        "box": [
+          -108.60739135742188,
+          -0.08215620368719101,
+          70.83921813964844,
+          -23.491424560546875,
+          0.305729478597641,
+          88.70360565185547
+        ]
+      }
+    }
+  },
+  "plantedApproaches": {
+    "beds": [
+      {
+        "district": "Park",
+        "name": "orchard return",
+        "extent": [
+          6.32,
+          8.24
+        ],
+        "stones": 50,
+        "stands": 176,
+        "soilTriangles": 972,
+        "maximumPlant": 0.4446197936337194,
+        "minimumRootToRoad": 6.841121560990629,
+        "maxSoilLift": 0.31179067753833345,
+        "protectedHalfWidth": 5.9,
+        "sourceEdgeChecks": [
+          [
+            -102.02351610479869,
+            0,
+            79.54952692384143
+          ],
+          [
+            -102.7618823401524,
+            1.1102230246251565e-16,
+            82.1642644936857
+          ],
+          [
+            -104.83275873142637,
+            0,
+            83.07587715946532
+          ],
+          [
+            -106.78562612381187,
+            1.1102230246251565e-16,
+            82.35938526991774
+          ],
+          [
+            -107.87631412172092,
+            0,
+            80.15968521273591
+          ],
+          [
+            -107.58055471491697,
+            0,
+            77.41792777731395
+          ],
+          [
+            -105.87833494562739,
+            0,
+            75.69418796594508
+          ],
+          [
+            -103.80887398228926,
+            0,
+            75.33488397270557
+          ],
+          [
+            -102.10213893525608,
+            -1.1102230246251565e-16,
+            76.86426122438937
+          ]
+        ],
+        "unsupportedSamplesExcluded": 0
+      },
+      {
+        "district": "Park",
+        "name": "windbreak edge",
+        "extent": [
+          6.92,
+          5.84
+        ],
+        "stones": 50,
+        "stands": 183,
+        "soilTriangles": 972,
+        "maximumPlant": 0.4498660325196397,
+        "minimumRootToRoad": 6.989386631559469,
+        "maxSoilLift": 0.38055027755450216,
+        "protectedHalfWidth": 5.9,
+        "sourceEdgeChecks": [
+          [
+            -102.05369746151507,
+            0,
+            85.3377272415633
+          ],
+          [
+            -102.31206439840044,
+            0,
+            87.32123410548488
+          ],
+          [
+            -104.34097943551312,
+            1.1102230246251565e-16,
+            88.33632950070476
+          ],
+          [
+            -106.5912489980128,
+            1.1102230246251565e-16,
+            88.6241042442311
+          ],
+          [
+            -108.24750714950143,
+            0,
+            87.31799878563771
+          ],
+          [
+            -108.49246240200303,
+            0,
+            85.41517532881477
+          ],
+          [
+            -107.31432514734047,
+            0,
+            83.73009626612452
+          ],
+          [
+            -105.1559200296017,
+            0,
+            82.94551907927239
+          ],
+          [
+            -103.10179497811198,
+            -1.1102230246251565e-16,
+            83.71181544816655
+          ]
+        ],
+        "unsupportedSamplesExcluded": 0
+      },
+      {
+        "district": "Range",
+        "name": "east approach scrub bank",
+        "extent": [
+          4.58,
+          7.44
+        ],
+        "stones": 16,
+        "stands": 184,
+        "soilTriangles": 972,
+        "maximumPlant": 0.9949071747888957,
+        "minimumRootToRoad": 7.85140544450736,
+        "maxSoilLift": 0.38898805339644404,
+        "protectedHalfWidth": 6.2,
+        "sourceEdgeChecks": [
+          [
+            -23.733749970733015,
+            0.012000000104308128,
+            73.4454174294233
+          ],
+          [
+            -24.513231720840405,
+            0.012000000104308128,
+            75.720399762999
+          ],
+          [
+            -25.948766980437753,
+            0.012000000104308128,
+            76.61855100746408
+          ],
+          [
+            -27.458571206367978,
+            0.012000000104308128,
+            76.38617384884463
+          ],
+          [
+            -28.145046805334356,
+            0.012000000104308128,
+            74.25549438165976
+          ],
+          [
+            -27.958617823224067,
+            0.012000000104308128,
+            71.8371727695959
+          ],
+          [
+            -26.828870076123906,
+            0.012000000104308128,
+            70.05283541365658
+          ],
+          [
+            -25.28661762294033,
+            0.012000000104308128,
+            69.63670270221726
+          ],
+          [
+            -24.216527793998196,
+            0.012000000104308017,
+            71.20725268413942
+          ]
+        ],
+        "unsupportedSamplesExcluded": 0
+      },
+      {
+        "district": "Range",
+        "name": "first court scrub bank",
+        "extent": [
+          4.72,
+          5.36
+        ],
+        "stones": 15,
+        "stands": 170,
+        "soilTriangles": 822,
+        "maximumPlant": 0.9979734442880931,
+        "minimumRootToRoad": 7.427675363297993,
+        "maxSoilLift": 0.34603153641013634,
+        "protectedHalfWidth": 6.2,
+        "sourceEdgeChecks": [
+          [
+            -24.033569524493206,
+            0.02800000086426735,
+            85.52181325262207
+          ],
+          [
+            -24.232782463009247,
+            0.02800000086426735,
+            87.25302426556676
+          ],
+          [
+            -25.36545314447138,
+            0.012000000104308128,
+            88.44669641989202
+          ],
+          [
+            -26.921877664988017,
+            0.012000000104308128,
+            88.24867307807938
+          ],
+          [
+            -28.252612879560623,
+            0.012000000104308128,
+            87.26102328578816
+          ],
+          [
+            -28.56504377881784,
+            0.012000000104308128,
+            85.47809202578539
+          ],
+          [
+            -27.718428523155108,
+            0.012000000104308128,
+            84.0722135868695
+          ],
+          [
+            -26.35763788787223,
+            0.012000000104308017,
+            83.2357712048349
+          ],
+          [
+            -24.892594133632365,
+            0.012000000104308128,
+            84.03269288056183
+          ]
+        ],
+        "unsupportedSamplesExcluded": 45
+      }
+    ],
+    "stoneTriangles": {
+      "limestone": 17200
+    },
+    "sameRoute": true,
+    "noSourceFloorChange": true,
+    "noSourceCollisionChange": true,
+    "staged": true
+  },
+  "nativeAssetSHA256": "a44a46cd472c11b2a37b78fbdeda7a6908b6e754af8f4a458a150fb395c0f2f5",
+  "canonicalPortraitPixelsMatch": true,
+  "routeSupports": 1929,
+  "strictCoverage": {
+    "total": 422,
+    "belowFive": 226,
+    "ungraded": 196,
+    "cleared": 0
+  },
+  "visualReview": {
+    "assessment": "Park's side gardens read more deliberately planted once viewed from the walking edge; the long axis still exposes large pale, empty ground. At Range the grouped tall scrub and exposed stone replace short scattered grass, without closing the crosswalk. Neither district clears its full set of views.",
+    "testScope": "Matched staged Chromium desktop and phone. Existing paths and source collision preserved. No native play or performance claim."
+  },
+  "cameraSupport": {
+    "town-civic-east": {
+      "name": "town-civic-east",
+      "eye": [
+        -57.5,
+        1.7560000017285347,
+        -0.1
+      ],
+      "target": [
+        -31,
+        2.47,
+        0.1
+      ],
+      "ground": 0.0560000017285347,
+      "stage": "staged; original floor support"
+    },
+    "park-orchard-terraces": {
+      "name": "park-orchard-terraces",
+      "eye": [
+        -98.1,
+        1.73,
+        78.83
+      ],
+      "target": [
+        -104.55,
+        1.95,
+        84.02
+      ],
+      "ground": 0.030000001192093007
+    },
+    "range-second-scrub-bank": {
+      "name": "range-second-scrub-bank",
+      "eye": [
+        -31,
+        1.75,
+        83.2
+      ],
+      "target": [
+        -26.4,
+        1.95,
+        86.4
+      ],
+      "ground": 0.012000000104308128
+    },
+    "range-verge-east": {
+      "name": "range-verge-east",
+      "eye": [
+        -29.7,
+        1.745,
+        66.5
+      ],
+      "target": [
+        -24.3,
+        2.62,
+        77.8
+      ],
+      "ground": -1.1102230246251565e-16
+    }
+  },
+  "frames": {
+    "park-orchard-terraces": {
+      "desktop": {
+        "before": "2799ea1f63fe2640bdc28fd4d73e19bb78d706ac525427945f2d0ffbd2326aa3",
+        "after": "948b8102cb2ca2a41fe7f0dfc064a8c8aeeca7f029e27067203b10db6b3dcd38",
+        "over3RgbPixels": 128663,
+        "meanDelta8bit": 3.6676
+      },
+      "portrait": {
+        "before": "47a3179f3e45b5b564be6e5c7071accd58a14c1f3110fb5c8ba7205f73d4e39f",
+        "after": "c2c8ddf2ec02dc5c011886ce6bdb87c8b605153c25f2665f54e76f6da800896f",
+        "over3RgbPixels": 37647,
+        "meanDelta8bit": 3.4471
+      }
+    },
+    "range-verge-east": {
+      "desktop": {
+        "before": "6b002a28a06962ca6fc9a129d0894779a6280790cee5b7a6eb39acaf94a8a0d0",
+        "after": "42f275af782f27ce51d30835145eb4309c3fe7f8de9f313f568eb194b439a175",
+        "over3RgbPixels": 57638,
+        "meanDelta8bit": 3.398
+      },
+      "portrait": {
+        "before": "cdd8180aaed724b5899d179b3606f697b095a6c1c3137dace510d1cce0f49c0b",
+        "after": "e068cd8983b4209fd85cb5df4367698327d6b792ef028d9dffd5a112c26db550",
+        "over3RgbPixels": 49791,
+        "meanDelta8bit": 9.6286
+      }
+    },
+    "range-second-scrub-bank": {
+      "desktop": {
+        "before": "8a2021dda9b41ab2afe12bb5acc19deef74040ffd5b5659ddfd6c554f01d2a04",
+        "after": "be80c3a2b654f6e8be2eaeb77251502038c711308cd68323b2900b3e6894be43",
+        "over3RgbPixels": 58415,
+        "meanDelta8bit": 4.1621
+      },
+      "portrait": {
+        "before": "8935ca25595cb6fbe270456dca7b093f89ad6d8a5d2c5371609711b5318b659b",
+        "after": "da3e7e9de9652572fe996b24138148f6a56402f4b4dffc49d570b235c37ca1b3",
+        "over3RgbPixels": 33356,
+        "meanDelta8bit": 8.8493
+      }
+    },
+    "town-civic-east": {
+      "desktop": {
+        "before": "ff0ffc95fda2c9ce9eb3c873f2894515cdd505135c3b03a2392a785048f59c9a",
+        "after": "ff0ffc95fda2c9ce9eb3c873f2894515cdd505135c3b03a2392a785048f59c9a",
+        "over3RgbPixels": 0,
+        "meanDelta8bit": 0.0
+      },
+      "portrait": {
+        "before": "a40591506f13289a04a8487f8b71f1538099923e95b07d523b257cce66ff7e36",
+        "after": "a40591506f13289a04a8487f8b71f1538099923e95b07d523b257cce66ff7e36",
+        "over3RgbPixels": 0,
+        "meanDelta8bit": 0.0
+      }
+    }
+  }
+}

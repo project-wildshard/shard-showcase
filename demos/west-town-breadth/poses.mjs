@@ -1,4 +1,6 @@
 export const poses={
+ "park-orchard-terraces":{eye:[-98.1,1.73,78.83],aim:[-104.55,1.95,84.02],f:66},
+ "range-second-scrub-bank":{eye:[-31.0,1.75,83.20],aim:[-26.40,1.95,86.40],f:68},
  "range-reservoir-gallery":{eye:[-38.12,1.77,36.4],aim:[-29.60,4.65,41.9],f:69},
  "park-hall-west-massing":{eye:[-95.45,1.77,51.3],aim:[-90.6,5.16,54.15],f:72},
  "civic-08-lane":{eye:[-17.4,1.76,-3.96],aim:[-12.38,2.7,-7.44],f:70},
