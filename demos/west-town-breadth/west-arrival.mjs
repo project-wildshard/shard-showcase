@@ -1,3 +1,4 @@
+import {refitZipDoorMaterial,addZipEntryJambs} from './farrier-and-zip.mjs';
 import {rebuildWestGateGallery} from './west-gate-gallery.mjs';
 import {zipStreetCuts,buildZipLoadingFront} from './arrival-workshop-masses.mjs';
 import * as T from 'three';
@@ -169,13 +170,14 @@ function floorEdges(d,floorY){
  }
  return {placed,areas};
 }
-export function renovateWestArrival({scene,base,floorY,gallery=false,arrivalWorkshopMasses=false}){
+export function renovateWestArrival({scene,base,floorY,gallery=false,arrivalWorkshopMasses=false,farrierAndZip=false}){
  const d=drafter();d.signs=[];
- const stamped=[],retained=[];
+ const stamped=[],retained=[];let doorMesh;
  base.traverse(o=>{
   if(!o.isMesh)return;
   const n=o.name.toLowerCase().replace(/[^a-z0-9]/g,'');
   if(/^zipziphouse(fullmeasuredmass|streetcornice\d*|framedwindow\d*|recessedglass\d*|sill\d*|lintel)/.test(n))stamped.push(o);
+  if(n==='zipziphousestreetdoorway')doorMesh=o;
   if(n==='zipziphouserooftopplane'||n==='zipziphousestreetdoorway'||n.startsWith('zipwestgatebeam'))retained.push(o.name);
  });
  if(stamped.length<30||retained.length<3)throw Error('Expected original Zip House faces, deck, door and gate');
@@ -183,6 +185,7 @@ export function renovateWestArrival({scene,base,floorY,gallery=false,arrivalWork
  for(const [side,w,r,x,z] of [['south',17.99,0,-115,-7.032],['north',17.99,Math.PI,-115,-25.968],['east',18.94,Math.PI/2,-106.025,-16.5],['west',18.94,-Math.PI/2,-123.975,-16.5]]){
   const m=new T.Matrix4().makeRotationY(r).setPosition(x,0,z);faces.push(arrivalWorkshopMasses&&side==='south'?d.preserveShading(count=>loft(count,w,m,side,false,true),()=>loft(d,w,m,side,true)):loft(d,w,m,side));
  }
+ const entry=farrierAndZip?{...refitZipDoorMaterial(doorMesh),...addZipEntryJambs({d,t:new T.Matrix4().makeTranslation(-115,0,-7.032)})}:null;
  const protectedGround=[];
  for(let x=-146;x<-104;x+=.27)for(const z of [-3.8,0,3.8]){
   const y=floorY(x,z);if(y===null||y<-.075||y>.24)throw Error('West ground inherited gap '+[x,y,z]);
@@ -194,5 +197,5 @@ export function renovateWestArrival({scene,base,floorY,gallery=false,arrivalWork
  stamped.forEach(o=>o.visible=false);
  const newGallery=gallery?rebuildWestGateGallery({scene,base}):null;
  if(newGallery)gate.minimumNewOverheadHeight=newGallery.minimumSpanY;
- return {gate,walk,faces,triangles,retained,...(newGallery?{gallery:newGallery}:{}),countReplaced:stamped.length,sourceGroundChecks:protectedGround.length,nativeTraversalTested:false};
+ return {gate,walk,faces,triangles,retained,...(entry?{entry}:{}),...(newGallery?{gallery:newGallery}:{}),countReplaced:stamped.length,sourceGroundChecks:protectedGround.length,nativeTraversalTested:false};
 }

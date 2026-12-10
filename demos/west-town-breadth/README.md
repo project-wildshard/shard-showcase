@@ -1691,3 +1691,11 @@ shoulder stone on the proven lane footprint. The original grates, floor
 and collision are unchanged. The local
 ground-ray checks and matched staged Chromium captures are recorded in
 `working-street-joins-proof.json`; no native release or scoring change implied.
+
+### Farrier and Zip House street fronts (W211)
+`&farrier-and-zip` replaces the farrier's blank North Yard west face with a
+two-storey forge frontage and five closed openings sunk behind their stone
+reveals. It reframes Zip House's street entrance with stone jambs and a
+timber lintel, and applies a local-coordinate oak and iron finish to the
+same original door mesh. Neither changes the roof, source collision or
+paths. See `farrier-and-zip-proof.json` for matched staged Chromium evidence.

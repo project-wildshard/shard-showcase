@@ -1,0 +1,187 @@
+{
+  "scope": "Farrier lane wall and original Zip House street entry refit. Matched staged Chromium, not native integration.",
+  "geometryCheck": {
+    "wall": {
+      "lot": 18,
+      "side": "west",
+      "recess": 0.78,
+      "closedOpenings": 5,
+      "courseStones": 61,
+      "retainsRoof": true,
+      "nativeCollisionChanged": false
+    },
+    "northExtent": [
+      [
+        -51.839500427246094,
+        0,
+        -58.599998474121094
+      ],
+      [
+        -50.7599983215332,
+        12,
+        -48.900001525878906
+      ]
+    ],
+    "entry": {
+      "jambs": 2,
+      "originalDoorWidth": 2.65,
+      "openJambSpan": 2.76,
+      "lowestHeader": 3.02,
+      "changedWalkway": false
+    },
+    "door": {
+      "source": "",
+      "originalBounds": [
+        [
+          -116.32499694824219,
+          -3.814697180359872e-08,
+          -6.980000019073486
+        ],
+        [
+          -113.67500305175781,
+          2.9200000762939453,
+          -6.579999923706055
+        ]
+      ],
+      "originalMeshRetained": true,
+      "geometryChanged": false
+    }
+  },
+  "farrierLaneWall": {
+    "lot": 18,
+    "side": "west",
+    "recess": 0.78,
+    "closedOpenings": 5,
+    "courseStones": 61,
+    "retainsRoof": true,
+    "nativeCollisionChanged": false
+  },
+  "zipEntry": {
+    "source": "ZIP_|_Zip_House_street_doorway",
+    "originalBounds": [
+      [
+        -116.32499694824219,
+        0,
+        -6.980000019073486
+      ],
+      [
+        -113.67500305175781,
+        2.9200000762939453,
+        -6.579999923706055
+      ]
+    ],
+    "originalMeshRetained": true,
+    "geometryChanged": false,
+    "jambs": 2,
+    "originalDoorWidth": 2.65,
+    "openJambSpan": 2.76,
+    "lowestHeader": 3.02,
+    "changedWalkway": false
+  },
+  "nativeAssetSHA256": "a44a46cd472c11b2a37b78fbdeda7a6908b6e754af8f4a458a150fb395c0f2f5",
+  "canonicalPortraitPixelsMatch": true,
+  "routeSupports": 1929,
+  "strictCoverage": {
+    "total": 422,
+    "belowFive": 226,
+    "ungraded": 196,
+    "cleared": 0
+  },
+  "visualReview": {
+    "assessment": "Lane view no longer has a blank right side; the large stone arches and dark grilles read at player height. Blind north terminal still cuts off the sightline, and the portrait crop shows less of the new openings. Zip's flat orange placeholder now reads as oak with two iron straps, seated between piers under the lintel, but the upper block still has a flat skyline. No tier promotion.",
+    "views": [
+      "north-yard-lane-in",
+      "west-zip-street"
+    ],
+    "testScope": "Matched staged Chromium, desktop and phone. Same original ground support, door geometry and outer parcel. Not native play."
+  },
+  "cameraSupport": {
+    "town-park": {
+      "name": "town-park",
+      "eye": [
+        -95.12,
+        1.7700000002980232,
+        46.55
+      ],
+      "target": [
+        -95.05,
+        4.13,
+        60
+      ],
+      "ground": 0.07000000029802322,
+      "stage": "staged; original floor support"
+    },
+    "north-yard-lane-in": {
+      "name": "north-yard-lane-in",
+      "eye": [
+        -54.32,
+        1.735,
+        -47.73
+      ],
+      "target": [
+        -54.05,
+        1.25,
+        -57.9
+      ],
+      "ground": 0.012000000104308128
+    },
+    "west-zip-street": {
+      "name": "west-zip-street",
+      "eye": [
+        -112.6,
+        1.79,
+        1.57
+      ],
+      "target": [
+        -115,
+        4.48,
+        -10.5
+      ],
+      "ground": 0.0560000017285347
+    }
+  },
+  "frames": {
+    "north-yard-lane-in": {
+      "desktop": {
+        "before": "cb800e886c2f533c4f3c5fd74b704cd92a19cb212fd39160de02ffab3219e7b4",
+        "after": "17367686bd266fceb05ac2f8c7fbac662dd3fd23a3fcc114e15f44424ae81b92",
+        "over3RgbPixels": 313837,
+        "meanDelta8bit": 9.3686
+      },
+      "portrait": {
+        "before": "74b96dd8dbae3663398e6f6a80dedb358f7d40caa92914671c9d4cebddd3b08d",
+        "after": "62c25565ea0692ffbb18dffa31c876cfd204241746f6b0cb4892f8ef07b62ab6",
+        "over3RgbPixels": 39484,
+        "meanDelta8bit": 3.5226
+      }
+    },
+    "west-zip-street": {
+      "desktop": {
+        "before": "7f870da9c6687a7576822eebff0e9a26db35e053a67f4034426684e46398449a",
+        "after": "d4d67fa06306e6d7bd1dce1e5c69ba52b55699d65168fac853da3034cc46f5ed",
+        "over3RgbPixels": 58947,
+        "meanDelta8bit": 1.2524
+      },
+      "portrait": {
+        "before": "77a7f6b3c73d872d311483c74c1b5341e8618c9db5fa5df4b92d995e9c61571f",
+        "after": "1c3c5f8e0283be4596a17a529534b9e74c9d0aa8a57767c9069e5b558c054031",
+        "over3RgbPixels": 59678,
+        "meanDelta8bit": 4.0508
+      }
+    },
+    "town-park": {
+      "desktop": {
+        "before": "d76c58f5954322c0232e6ab9d3e37a2776cd9f44c3c131f4dc4e580f6e9fa371",
+        "after": "d76c58f5954322c0232e6ab9d3e37a2776cd9f44c3c131f4dc4e580f6e9fa371",
+        "over3RgbPixels": 0,
+        "meanDelta8bit": 0.0
+      },
+      "portrait": {
+        "before": "8d130a981ff6181598a3e18dc157e0a71de38cdaacbe9587272d8016453181c5",
+        "after": "8d130a981ff6181598a3e18dc157e0a71de38cdaacbe9587272d8016453181c5",
+        "over3RgbPixels": 0,
+        "meanDelta8bit": 0.0
+      }
+    }
+  }
+}
