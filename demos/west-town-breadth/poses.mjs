@@ -1,4 +1,6 @@
 export const poses={
+ 'stable-hay-north-west':{eye:[-29.1,1.72,-39.2],aim:[-22.65,3.0,-30.7],f:76},
+ 'stable-hay-north-east':{eye:[-10.0,1.712,-37.3],aim:[-16.4,3.12,-30.6],f:77},
  'range-shade-west':{eye:[-68.5,1.72,118.6],aim:[-65,2.34,112.2],f:68},
  'range-shade-east':{eye:[-31.75,1.72,125.55],aim:[-38.05,2.43,130.1],f:71},
  'range-shade-south':{eye:[-39.40,1.72,107.5],aim:[-42.8,2.40,102.25],f:68},

@@ -1155,3 +1155,9 @@ Matched browser evidence: range-shade-grove-proof.json.
 Add &range-garden-floor after the preceding joined review checkpoints. Use metre-scaled packed gravel for the existing garden loop and mottled turf for the three planted islands and adjoining lawn. Material changes only; keep the original path surface, bench positions and native collision.
 
 Matched browser evidence: range-garden-floor-proof.json.
+
+### W130 Stable weighing-house reconstructed hay loft
+
+Add &stable-hay-loft after the preceding joined review checkpoints. Replace the flat north upper storey of Stable weighing house lot 26 with an oak hay-loft frame, two deep louvred vents and a central loading hatch. Keep the original 3.55 m cart entry and recessed shutters, roof, source floor and collision.
+
+Matched browser evidence: stable-hay-loft-proof.json.

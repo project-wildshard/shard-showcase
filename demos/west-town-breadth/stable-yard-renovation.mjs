@@ -1,3 +1,4 @@
+import {frameHayLoft} from './stable-hay-loft.mjs';
 import {lowerServiceFaces} from './two-service-faces.mjs';
 import {buildTradePlinth} from './trade-plinths.mjs';
 import {tradeWall} from './ward-trade-walls.mjs';
@@ -92,7 +93,8 @@ function coachFace(d,t,s,w,h,opt){
  const service=opt.serviceNorth?lowerServiceFaces(26,w,d,t,prism):null;
  const loft=opt.coachLoft&&s.id===22;
  const levels=s.sets.flatMap((y,j)=> (j===0&&s.id===18?[-w*.275,w*.23]:[-w*.265,0,w*.265]).filter(v=>!loft||j!==0||v!==0).map(v=>[v,y,.99,1.27]));
- const holes=[arc,...levels.map(([x,y,w,h])=>frameCut(x,y-h*.5,w,y+h*.5,.049))];
+ const hay=opt.hayLoft?frameHayLoft(d,t,prism,w,'north'):null;
+ const holes=[arc,...(hay?hay.cuts:levels.map(([x,y,w,h])=>frameCut(x,y-h*.5,w,y+h*.5,.049)))];
  const loftCut=loft?frameCut(0,4.19,2.22,6.18,.34):null;
  if(loftCut)holes.push(loftCut);
  if(service)holes.push(...service.cuts);
@@ -150,6 +152,8 @@ function coachFace(d,t,s,w,h,opt){
  }
  // The loft band has its own surface and cut slots. It reads as a timber
  // upper floor rather than rows of stock doors stuck to a plaster plane.
+ if(hay)opt.hayReceipt(hay.fit());
+ else {
  timber(d,t,w,3.6,4.11,[],s.id*49,O.clone().lerp(pine,.39));
  d.box('oak',w+.03,.104,.168,0,4.12,.054,O,t);
  for(const [x,y,w0,h0] of levels){
@@ -157,6 +161,7 @@ function coachFace(d,t,s,w,h,opt){
   d.box('oak',w0+.18,.103,.224,x,y-h0*.50-.035,.014,O,t);
   for(let j=0;j<3;j++)d.box('oak',.073,h0-.06,.091,x+(j-1)*w0*.25,y,-.271,O,t);
   for(const a of [-1,1])d.box('limestone',.124,h0+.112,.197,x+a*w0*.50,y,.018,D,t);
+ }
  }
  corners(d,t,w,1.13,h,S.clone().lerp(D,.24),s.id*188);
  if(plinth){
@@ -214,8 +219,8 @@ function workyardGround(d,floorY,replaceRearSetts){
  }
  return sections;
 }
-export function renovateStableYard({scene,base,lots,floorY,replaceRearSetts=false,fittedEastRoofs=false,coachLoft=false,tradeBase=false,frontagePlinths=false,twoServiceFaces=false}){
- const plinths=[],serviceFaces=[];
+export function renovateStableYard({scene,base,lots,floorY,replaceRearSetts=false,fittedEastRoofs=false,coachLoft=false,tradeBase=false,frontagePlinths=false,twoServiceFaces=false,hayLoft=false}){
+ const plinths=[],serviceFaces=[],hayFaces=[];
  const picked=new Set(yards.map(s=>s.id)),lookup=new Map(),hidden=[],proof=[],back=[],roofFits=[],tradeFaces=[];
  const native=/^Stable_(rear_plaster|lime_plaster_wall(?:_1)?)(?:\d{3})?$/i;
  const fallback=/^Stable.*(rear.plaster|lime.plaster.wall)(?:[_.]00[1])?$/i;
@@ -242,7 +247,7 @@ export function renovateStableYard({scene,base,lots,floorY,replaceRearSetts=fals
    ['north',Math.PI,cx,l.z0+.40,w],['south',0,cx,l.z1-.40,w],['east',Math.PI*.5,l.x1-.40,cz,k],['west',-Math.PI*.5,l.x0+.40,cz,k]
   ]){
    const t=new T.Matrix4().makeRotationY(yaw).setPosition(x,0,z);
-   if(face===s.face){const p=coachFace(d,t,s,ww,l.h,{isDoor:face==='north',coachLoft,frontagePlinth:frontagePlinths&&s.id===18,serviceNorth:twoServiceFaces&&s.id===26,serviceReceipt:proof=>serviceFaces.push({face,...proof})});if(p)plinths.push({lot:s.id,face,...p});}
+   if(face===s.face){const p=coachFace(d,t,s,ww,l.h,{isDoor:face==='north',coachLoft,frontagePlinth:frontagePlinths&&s.id===18,serviceNorth:twoServiceFaces&&s.id===26,serviceReceipt:proof=>serviceFaces.push({face,...proof}),hayLoft:hayLoft&&s.id===26,hayReceipt:proof=>hayFaces.push(proof)});if(p)plinths.push({lot:s.id,face,...p});}
    else if(tradeBase&&s.id===26&&['south','west'].includes(face))tradeFaces.push(tradeWall(d,ww,l.h,t,s,face,prism));
    else frontWall(d,ww,l.h,t,s,{doors:face==='north'||face==='south',short:face==='east'||face==='west',back:face==='north'});
   }
@@ -261,5 +266,5 @@ export function renovateStableYard({scene,base,lots,floorY,replaceRearSetts=fals
  const terrain=workyardGround(d,floorY,replaceRearSetts),g=new T.Group();g.name='Procedural Stable rear wall and neighboring coach yard';const triangles=d.attach(g);
  for(const o of [...hidden,...back.map(p=>p.o)])o.visible=false;
  scene.add(g);
- return {...(serviceFaces.length?{serviceFaces}:{}),...(plinths.length?{plinths}:{}),...(tradeFaces.length?{tradeFaces}:{}),...(coachLoft?{coachLoft:{lot:22,side:'east',openingWidth:2.22,recess:.578,unchangedGroundBay:true}}:{}),...(roofFits.length?{roofFits}:{}),houses:yards.map(x=>({id:x.id,label:x.label})),outerWalls:proof,route,terrain,triangles,sourceRenderMeshesReplaced:hidden.length+back.length,stableInteriorEdited:false,nativeGeometryChanged:false,collidersChanged:false};
+ return {...(hayFaces.length?{hayFaces}:{}),...(serviceFaces.length?{serviceFaces}:{}),...(plinths.length?{plinths}:{}),...(tradeFaces.length?{tradeFaces}:{}),...(coachLoft?{coachLoft:{lot:22,side:'east',openingWidth:2.22,recess:.578,unchangedGroundBay:true}}:{}),...(roofFits.length?{roofFits}:{}),houses:yards.map(x=>({id:x.id,label:x.label})),outerWalls:proof,route,terrain,triangles,sourceRenderMeshesReplaced:hidden.length+back.length,stableInteriorEdited:false,nativeGeometryChanged:false,collidersChanged:false};
 }

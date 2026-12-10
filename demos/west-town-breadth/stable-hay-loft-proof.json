@@ -1,0 +1,113 @@
+{
+  "scope": "Replace the flat north upper storey of Stable weighing house lot 26 with an oak hay-loft frame, two deep louvred vents and a central loading hatch. Keep the original 3.55 m cart entry and recessed shutters, roof, source floor and collision.",
+  "originalFloorPoints": 1929,
+  "review": "matched player-height Chromium layouts; not native gameplay",
+  "captures": {
+    "desktop": {
+      "shots": [
+        {
+          "key": "stable-hay-north-west",
+          "seat": {
+            "name": "stable-hay-north-west",
+            "eye": [
+              -29.1,
+              1.72,
+              -39.2
+            ],
+            "target": [
+              -22.65,
+              3,
+              -30.7
+            ],
+            "ground": 0.07999999821186066
+          },
+          "previousSha256": "0f1625e62f8c04ee9e204949d0eff69849c767d6f306d9b33e3eb4c10c549886",
+          "currentSha256": "f7c8c7ef9bfa976891af755fd2405ec9dd906fe0930573a046c2367a3690cd98"
+        },
+        {
+          "key": "stable-hay-north-east",
+          "seat": {
+            "name": "stable-hay-north-east",
+            "eye": [
+              -10,
+              1.712,
+              -37.3
+            ],
+            "target": [
+              -16.4,
+              3.12,
+              -30.6
+            ],
+            "ground": 0.012000000104308128
+          },
+          "previousSha256": "d366de22523d050fc2ff58ff0634051785ad3337948f2c997e9b0e16f1b6f422",
+          "currentSha256": "469b282169c37a5a63542e629d0ff4920b42c11c8ea5df21d0fa70a71ba95c75"
+        }
+      ],
+      "measurements": {
+        "side": "north",
+        "width": 20.2,
+        "hatch": true,
+        "ventCount": 2,
+        "braces": 12,
+        "cutOpenings": 3,
+        "entryWidth": 3.55,
+        "existingRoofKept": true,
+        "visualOnly": true
+      }
+    },
+    "portrait": {
+      "shots": [
+        {
+          "key": "stable-hay-north-west",
+          "seat": {
+            "name": "stable-hay-north-west",
+            "eye": [
+              -29.1,
+              1.72,
+              -39.2
+            ],
+            "target": [
+              -22.65,
+              3,
+              -30.7
+            ],
+            "ground": 0.07999999821186066
+          },
+          "previousSha256": "65d184ae9d78b0db107c52e4ff89a3705bccbb1647938be112a7483201234675",
+          "currentSha256": "d47fc6ee28e1a45bc62cc589c7bcba01975819ec044c81987fe59d0cb8084996"
+        },
+        {
+          "key": "stable-hay-north-east",
+          "seat": {
+            "name": "stable-hay-north-east",
+            "eye": [
+              -10,
+              1.712,
+              -37.3
+            ],
+            "target": [
+              -16.4,
+              3.12,
+              -30.6
+            ],
+            "ground": 0.012000000104308128
+          },
+          "previousSha256": "6f962fcdc7f082db41970ee95721993f71db6dc2db82313fce974696ad810c9b",
+          "currentSha256": "1c60cafc0b0f3c802f36f6be352d073dca57bf0c99ca7933ed39756bd86fc488"
+        }
+      ],
+      "measurements": {
+        "side": "north",
+        "width": 20.2,
+        "hatch": true,
+        "ventCount": 2,
+        "braces": 12,
+        "cutOpenings": 3,
+        "entryWidth": 3.55,
+        "existingRoofKept": true,
+        "visualOnly": true
+      }
+    }
+  }
+}
