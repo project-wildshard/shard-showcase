@@ -1,5 +1,6 @@
 import * as T from 'three';
 import {prism,surf} from './rebuilt-block.mjs';
+import {stackBay,shapeStackBay} from './ward-cross-roofs.mjs';
 
 // Lower work bays are cut into the render-only walls. They are shuttered
 // service spaces, not new entrances; the native footprint stays authoritative.
@@ -56,7 +57,7 @@ function recess(d,t,q,seed,stone,wood,isScreen){
 export function buildTowerWorkBay(d,t,q,id,index){
  recess(d,t,q,id*89+index*71,C(id===8?'#aa9f85':'#ab9e86'),C(id===8?'#6f5f45':'#655944'),q.w<1.2);
 }
-export function rangeServiceWall({d,t,w,h,s,face,frontWall}){
+export function rangeServiceWall({d,t,w,h,s,face,frontWall,deepLoft=false}){
  const north=face==='north',stone=C('#a39378'),wood=C(north?'#675840':'#766048');
  const bays=north?[[-w*.296,1.68,1.78,.33],[w*.30,1.46,1.62,.32]]:[[-w*.24,1.48,1.67,.33],[w*.21,2.62,1.71,.43]];
  const qs=bays.map(([x,w,shoulder,bend])=>({x,w,shoulder,bend,b:.68}));
@@ -73,10 +74,13 @@ export function rangeServiceWall({d,t,w,h,s,face,frontWall}){
    x=b+.012;
   }
  }};
- // frontWall leaves the original central door, upper windows and eave line.
- frontWall(d,w,h,t,s,{doors:north,back:north,short:!north,foundation,serviceFace:{cuts:qs.map(workCut)}});
+ const slot=deepLoft&&!north?stackBay(w):null;
+ const serviceCuts=qs.map(workCut);
+ if(slot)serviceCuts.push(workCut(slot));
+ frontWall(d,w,h,t,s,{doors:north,back:north,short:!north,foundation,serviceFace:{cuts:serviceCuts},
+  bandBreak:slot?{bottom:slot.b,top:slot.shoulder+slot.bend,left:slot.x-slot.w/2-.13,right:slot.x+slot.w/2+.13}:null});
  for(const [j,q] of qs.entries())recess(d,t,q,421+j*315+(north?211:0),stone,wood,!north&&j===0);
- return {lot:41,face,lowerBays:qs.map(q=>[q.x,q.w,q.b,q.shoulder+q.bend]),existingCentralDoor:north,upperRetained:true,addedEntrances:0};
+ return {lot:41,face,lowerBays:qs.map(q=>[q.x,q.w,q.b,q.shoulder+q.bend]),existingCentralDoor:north,upperRetained:!slot,...(slot?{loft:shapeStackBay({d,t,q:slot,s,prism,workCut})}:{}),addedEntrances:0};
 }
 export function seatedFlanks(d,floorY,lots,ids){
  const reports=[];

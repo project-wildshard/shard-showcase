@@ -1631,3 +1631,20 @@ Add `&market-service-elevations` to the joined West Town review with `&market-ro
 ### Civic gatehouses: lane-facing bases
 
 Use `&civic-lane-bases` with `&civic-east` in the joined West Town review. The inward-facing lower wall of each civic tower is rebuilt: gatehouse 08 has a splayed masonry entrance and gatehouse 09 has a broad, timber-headed receiving recess. The original door center is retained and both doors remain closed. New masonry stops short of the original travel lanes; upper openings, roofs, portal and collision remain in their original positions. See `civic-lane-bases-proof.json` for fixed-camera comparisons; run `node demos/west-town-breadth/civic-lane-bases-test.mjs` with the demo dependencies installed for independent geometry checks.
+
+## W207: Park and Range workshop silhouettes
+
+Append `&ward-cross-roofs` to the current joined West Town review. The
+Dye Court at Park (lot 35) receives a broad south cross-gable in weathered
+red slate and a recessed glazed attic. The Range Garden Loft (lot 41)
+receives a narrower ventilated north cross-gable and a 3.56 m-wide
+warehouse slot cut through two upper storeys on the west. Fit valleys
+against the existing primary roof plane and keep every added element inside
+its lot. The west slot has deep returns, a masonry arch, inset shutters,
+and real timber floor edges; existing lower shutters and openings stay.
+This does not add an accessible interior, change collision or certify play.
+
+Verify geometry from source with `node demos/west-town-breadth/ward-cross-roofs-test.mjs`.
+The paired before/after keys are `south-ward-parkside-roofs` and
+`south-ward-meadow-roofs`; route supports and the independent portrait
+render comparisons are recorded in `ward-cross-roofs-proof.json`.

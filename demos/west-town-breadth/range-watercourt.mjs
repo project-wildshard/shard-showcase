@@ -184,7 +184,7 @@ function rangeCartSurface(d,floorY){
  }
  return {stones,footing,bounds:[x0,z0,x1,z1],maxRaise:.030};
 }
-export function rebuildRangeWatercourt({scene,base,lots,floorY,fittedRoofs=false,fittedEastRoofs=false,tradeBase=false,pumpNorth=false,hallNorth=false,pumpEast=false,waterCourtFacades=false,tradeEaveBearings=false,rangeGardenLoft=false,outerWorkBays=false,hallWestWorks=false,rangeRoofSeats=false}){
+export function rebuildRangeWatercourt({scene,base,lots,floorY,fittedRoofs=false,fittedEastRoofs=false,tradeBase=false,pumpNorth=false,hallNorth=false,pumpEast=false,waterCourtFacades=false,tradeEaveBearings=false,rangeGardenLoft=false,outerWorkBays=false,hallWestWorks=false,rangeRoofSeats=false,wardCrossRoofs=false}){
  const ids=new Set(plans.map(o=>o.id)),counts=new Map(),donor=[];
  base.traverse(o=>{if(o.isMesh&&ids.has(tag(o,base))){const id=tag(o,base);counts.set(id,(counts.get(id)??0)+1);donor.push(o);}});
  if(counts.size!==5)throw Error('Missing watercourt lots in source');
@@ -212,7 +212,7 @@ export function rebuildRangeWatercourt({scene,base,lots,floorY,fittedRoofs=false
     ['north',Math.PI,cx,l.z0+.4,w],['south',0,cx,l.z1-.4,w],['east',Math.PI*.5,l.x1-.4,cz,k],['west',-Math.PI*.5,l.x0+.4,cz,k]
   ]){
    const t=new T.Matrix4().makeRotationY(yaw).setPosition(x,0,z);
-   if(outerWorkBays&&s.id===41&&(face==='north'||face==='west'))outerLoft.push(rangeServiceWall({d,t,w:ww,h:l.h,s,face,frontWall}));
+   if(outerWorkBays&&s.id===41&&(face==='north'||face==='west'))outerLoft.push(rangeServiceWall({d,t,w:ww,h:l.h,s,face,frontWall,deepLoft:wardCrossRoofs}));
    else if(rangeGardenLoft&&s.id===41&&face==='east')gardenLoft.push(buildRangeGardenLoft({d,t,w:ww,h:l.h,prism,surf}));
    else if(face===s.face){
     const pump=pumpEast&&s.id===34,water=waterCourtFacades&&(s.id===38||s.id===43);
@@ -225,8 +225,8 @@ export function rebuildRangeWatercourt({scene,base,lots,floorY,fittedRoofs=false
    else if(hallNorth&&s.id===42&&face==='north')hallNorthWalls.push(carveRangeHallNorth({d,t,l,s,w:ww,prism}));
    else frontWall(d,ww,l.h,t,s,{doors:face==='north'||face==='south',short:face==='west'||face==='east',back:face==='north'});
   }
-  const {fittedHips,bearing}=roof(d,{...s,seatChimney:true,tradeEaveBearing:(tradeEaveBearings&&[38,43].includes(s.id))||(rangeRoofSeats&&[41,42].includes(s.id)),fitHipEdges:(fittedRoofs&&s.id===41)||(fittedEastRoofs&&[34,43].includes(s.id))},l.h,w,k,new T.Matrix4().makeTranslation(cx,0,cz));
-  build.push({...(bearing?{bearing}:{}),...(fittedHips?{fittedHips}:{}),id:s.id,use:s.use,front:s.face,originalMeshes:counts.get(s.id),doorAxes:[[cx,l.z0+.4],[cx,l.z1-.4]]});
+  const {fittedHips,bearing,cross}=roof(d,{...s,wardCrossRoof:wardCrossRoofs&&s.id===41,seatChimney:true,tradeEaveBearing:(tradeEaveBearings&&[38,43].includes(s.id))||(rangeRoofSeats&&[41,42].includes(s.id)),fitHipEdges:(fittedRoofs&&s.id===41)||(fittedEastRoofs&&[34,43].includes(s.id))},l.h,w,k,new T.Matrix4().makeTranslation(cx,0,cz));
+  build.push({...(bearing?{bearing}:{}),...(cross?{cross}:{}),...(fittedHips?{fittedHips}:{}),id:s.id,use:s.use,front:s.face,originalMeshes:counts.get(s.id),doorAxes:[[cx,l.z0+.4],[cx,l.z1-.4]]});
  }
  const bearings=terrace(d,floorY),cartway=rangeCartSurface(d,floorY),route=[];
  for(let z=19.5;z<=59;z+=.5)for(const x of [-38.22,-36,-33.78]){

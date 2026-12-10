@@ -148,7 +148,7 @@ function archRing(d,center,foot,r,body,t,baseTone,seed){
   d.add('limestone',prism(path,-.06,i===7?.146:.108+.017*R(seed+i*11)),baseTone.clone().multiplyScalar(.84+.29*R(seed+i*12)),t);
  }
 }
-function frontWall(d,w,h,t,s,{doors=true,back=false,short=false,shop=null,foundation=null,serviceFace=null,baseY=0}={}){
+function frontWall(d,w,h,t,s,{doors=true,back=false,short=false,shop=null,foundation=null,serviceFace=null,baseY=0,bandBreak=null}={}){
  const plaster=C(s.wall),base=C(s.base),oak=C(s.oak),trim=C(s.trim),door=C(s.door),dim=C('#242a25');
  const windowW=short?1.09:1.15,windowH=1.62,doorR=.90,doorFoot=1.74;
  const windows=[];
@@ -232,7 +232,17 @@ function frontWall(d,w,h,t,s,{doors=true,back=false,short=false,shop=null,founda
   }
  }
  // Visible sill baselines and hand-cut corner stones are real geometry.
- for(const ht of s.sets.slice(0,-1))frameBox('oak',w+.012,.105,.114,0,ht-1.12,.017,oak.clone().multiplyScalar(.93));
+ for(const ht of s.sets.slice(0,-1)){
+  const y=ht-1.12;
+  const old=q=>q('oak',w+.012,.105,.114,0,y,.017,oak.clone().multiplyScalar(.93));
+  if(bandBreak&&y>bandBreak.bottom&&y<bandBreak.top){
+   const lo=-w*.5-.006,hi=w*.5+.006;
+   d.preserveShading(count=>old(count.box),()=>{
+    for(const [a,b] of [[lo,bandBreak.left],[bandBreak.right,hi]])
+     frameBox('oak',b-a,.105,.114,(b+a)*.5,y,.017,oak.clone().multiplyScalar(.93));
+   });
+  }else old(frameBox);
+ }
  frameBox('oak',w+.033,.21,.18,0,h-.081,.043,oak);
  for(const side of [-1,1])for(let k=0;k<Math.ceil(h/.47);k++){
   if(k>2&&k%4===3)continue;
@@ -241,6 +251,8 @@ function frontWall(d,w,h,t,s,{doors=true,back=false,short=false,shop=null,founda
   frameBox('limestone',w0,.31,.059,side*(w*.5-w0*.50),h0+.156,.015,base.clone().multiplyScalar(.78+.29*R(k*81+s.id+side)));
  }
 }
+import {crossRoof,wardCrossProfiles} from './ward-cross-roofs.mjs';
+
 function roof(d,s,y,w,k,t){
  const roof=C(s.roof),oak=C(s.oak),stone=C(s.base),lo=-(k+.32)*.5,hi=(k+.32)*.5,z0=(lo+hi)*.5;
  const radius=(w+.42)/2,hip=s.hips*w,ridgeY=y+s.roofH,ridgeX=-.15+R(s.id*17)*.31;
@@ -312,8 +324,9 @@ function roof(d,s,y,w,k,t){
  d.box('limestone',1.01,.152,.829,chx,chBase+baseHeight+.049,chz,stone.clone().multiplyScalar(.81),t);
  for(const x of [-.23,.23])d.box('iron',.237,.37,.24,chx+x,chBase+baseHeight+.252,chz,C('#65574c'),t);
  const bearing=s.tradeEaveBearing?seatTradeEaves({d,t,s,y,w,k,radius,lo,hi,surf}):null;
+ const cross=s.wardCrossRoof?d.preserveShading(()=>{},()=>crossRoof({d,t,s,y,w,k,radius,lo,hi,ridgeY,ridgeZ:z0+ridgeX,hip,surf,prism,style:wardCrossProfiles[s.id]})):null;
  const verge=s.exchangeWorkfloor?closeExchangeGableVerges({d,t,s,y,radius,lo,hi,ridgeY,ridgeZ:z0+ridgeX}):null;
- return {...(verge?{verge}:{}),...(bearing?{bearing}:{}),...(fittedHips?{fittedHips}:{}),seat:[chx,chBase,chz],roofCornerHeights:contacts,
+ return {...(cross?{cross}:{}),...(verge?{verge}:{}),...(bearing?{bearing}:{}),...(fittedHips?{fittedHips}:{}),seat:[chx,chBase,chz],roofCornerHeights:contacts,
   belowLowestCorner:Math.min(...contacts)-chBase,priorUnseatedGap:ridgeY-.58-Math.min(...contacts),legacyFixed:!s.seatChimney};
 
 }
@@ -563,7 +576,7 @@ function parkSetts(d,floorY,threshold=false){
  }
  return {bounds:[x0,z0,x1,z1],count,maxRaise:.033};
 }
-export function rebuildParkGate({scene,base,lots,floorY,fittedRoofs=false,tradeBase=false,parkLaneHouses=false,civicTrading=false,exchangeGallery=false,exchangeGalleryBacking=false,tradeEaveBearings=false,southCourtWorkshops=false,dyeCourtStair=false,exchangeWorkfloor=false,stableParkWorkfloors=false}){
+export function rebuildParkGate({scene,base,lots,floorY,fittedRoofs=false,tradeBase=false,parkLaneHouses=false,civicTrading=false,exchangeGallery=false,exchangeGalleryBacking=false,tradeEaveBearings=false,southCourtWorkshops=false,dyeCourtStair=false,exchangeWorkfloor=false,stableParkWorkfloors=false,wardCrossRoofs=false}){
  const occupied=new Set(parkHouses.map(x=>x.id)),hidden=[],counts=new Map(),d=drafter(),receipts=[],tradeFaces=[],parkLaneWalls=[],civicTradeFaces=[],exchangeFaces=[],stairFaces=[],workfloorReceipts=[];
  base.traverse(o=>{if(o.isMesh&&occupied.has(tag(o,base))){const i=tag(o,base);counts.set(i,(counts.get(i)??0)+1);hidden.push(o);}});
  if(counts.size!==4)throw new Error('Expected four original Park Gate lots');
@@ -584,7 +597,7 @@ export function rebuildParkGate({scene,base,lots,floorY,fittedRoofs=false,tradeB
    else if(tradeBase&&((s.id===33&&['east','south'].includes(face))||(s.id===35&&['north','east'].includes(face))))tradeFaces.push(tradeWall(d,width,l.h,t,s,face,prism,southCourtWorkshops&&s.id===35?warpDyeHouse:exchangeWorkfloor&&s.id===33&&face==='south'?buildExchangeSouthWorkfloor:null));
    else frontWall(d,width,l.h,t,s,{doors:face==='north'||face==='south',short:face==='east'||face==='west',back:face==='north'});
   }
-  const chimney=roof(d,{...s,fitHipEdges:fittedRoofs&&s.hips>0,tradeEaveBearing:tradeEaveBearings&&s.id===33,exchangeWorkfloor:exchangeWorkfloor&&s.id===33},l.h,w,k,new T.Matrix4().makeTranslation(cx,0,cz));
+  const chimney=roof(d,{...s,wardCrossRoof:wardCrossRoofs&&s.id===35,fitHipEdges:fittedRoofs&&s.hips>0,tradeEaveBearing:tradeEaveBearings&&s.id===33,exchangeWorkfloor:exchangeWorkfloor&&s.id===33},l.h,w,k,new T.Matrix4().makeTranslation(cx,0,cz));
   receipts.push({id:s.id,chimney,face:s.face,loggiaBays:s.loggia.length,doorAxes:[[cx,l.z0+.4],[cx,l.z1-.4]],originalMeshes:counts.get(s.id)});
  }
  const road=[];

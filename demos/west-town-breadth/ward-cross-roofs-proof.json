@@ -1,0 +1,243 @@
+{
+  "scope": "Park Dye Court south and Range Garden Loft west/north. Two intersecting roofs and a two-storey western recess. Validation with matched staged Chrome only.",
+  "independentGeometry": {
+    "fits": [
+      {
+        "id": 35,
+        "count": 238,
+        "min": [
+          -87.67667388916016,
+          7.685790538787842,
+          41.76470184326172
+        ],
+        "max": [
+          -82.08332824707031,
+          11.234000205993652,
+          46.2859992980957
+        ],
+        "ridgeY": 11.39
+      },
+      {
+        "id": 41,
+        "count": 188,
+        "min": [
+          -54.7503662109375,
+          10.641942977905273,
+          47.7140007019043
+        ],
+        "max": [
+          -49.96963119506836,
+          14.77400016784668,
+          52.542537689208984
+        ],
+        "ridgeY": 15.05
+      }
+    ],
+    "westLoft": {
+      "span": 3.56,
+      "bottom": 3.12,
+      "head": 10.27,
+      "recess": 0.92,
+      "maxProjection": 0.214,
+      "lowerShuttersKept": true,
+      "existingUpperOuterWindowsKept": true,
+      "nativeChanged": false,
+      "min": [
+        -59.8129997253418,
+        2.9639999866485596,
+        51.25600051879883
+      ],
+      "max": [
+        -58.636993408203125,
+        10.57705307006836,
+        55.48400115966797
+      ],
+      "parts": 128
+    }
+  },
+  "roof35": {
+    "lot": 35,
+    "side": 1,
+    "span": 5.46,
+    "lowerY": 7.73,
+    "primaryRidgeY": 11.39,
+    "crossRidgeY": 11.09,
+    "valleyRun": 4.419387220677081,
+    "depth": 0.246,
+    "shingles": 186,
+    "caps": 13,
+    "outsideOriginalEave": 0,
+    "frontX": [
+      -3.11,
+      2.35
+    ],
+    "closure": "clipped at primary roof slope"
+  },
+  "roof41": {
+    "lot": 41,
+    "side": -1,
+    "span": 4.64,
+    "lowerY": 10.68,
+    "primaryRidgeY": 15.05,
+    "crossRidgeY": 14.629999999999999,
+    "valleyRun": 4.730436740370601,
+    "depth": 0.246,
+    "shingles": 128,
+    "caps": 14,
+    "outsideOriginalEave": 0,
+    "frontX": [
+      -3.6799999999999997,
+      0.9599999999999997
+    ],
+    "closure": "clipped at primary roof slope"
+  },
+  "rangeWestSlot": {
+    "span": 3.56,
+    "bottom": 3.12,
+    "head": 10.27,
+    "recess": 0.92,
+    "maxProjection": 0.214,
+    "lowerShuttersKept": true,
+    "existingUpperOuterWindowsKept": true,
+    "nativeChanged": false
+  },
+  "nativeAssetSHA256": "a44a46cd472c11b2a37b78fbdeda7a6908b6e754af8f4a458a150fb395c0f2f5",
+  "canonicalPortraitPixelsMatch": true,
+  "routeSupports": 1929,
+  "strictCoverage": {
+    "total": 422,
+    "belowFive": 226,
+    "ungraded": 196,
+    "cleared": 0
+  },
+  "visualReview": {
+    "south-ward-parkside-roofs": {
+      "lot": 35,
+      "finding": "The broad roof branch and glazed attic interrupt the continuous hip eave. Lower walls and paving are unchanged, and neighboring lot 39 occludes the right return.",
+      "ledger": false
+    },
+    "south-ward-meadow-roofs": {
+      "lot": 41,
+      "finding": "A two-storey recess now breaks both horizontal wall bands, with deep glazing and joist shadows instead of a flat middle. The phone crop cuts off the right side and does not show the north roof. The broad wall-to-paving join is still plain.",
+      "ledger": false
+    },
+    "assessment": "Two real form changes, not a town-wide quality promotion. No 5/10 grade granted from partial views."
+  },
+  "cameraSupport": {
+    "town-park": {
+      "name": "town-park",
+      "eye": [
+        -95.12,
+        1.7700000002980232,
+        46.55
+      ],
+      "target": [
+        -95.05,
+        4.13,
+        60
+      ],
+      "ground": 0.07000000029802322,
+      "stage": "staged; original floor support"
+    },
+    "south-ward-meadow-roofs": {
+      "name": "south-ward-meadow-roofs",
+      "eye": [
+        -65.04,
+        1.712,
+        46.81
+      ],
+      "target": [
+        -53.6,
+        6.62,
+        54.35
+      ],
+      "ground": 0.012000000104308128
+    },
+    "south-ward-parkside-roofs": {
+      "name": "south-ward-parkside-roofs",
+      "eye": [
+        -96.65,
+        1.712,
+        52.82
+      ],
+      "target": [
+        -85,
+        6.53,
+        44.2
+      ],
+      "ground": 0.07000000029802322
+    },
+    "stable-west-corner": {
+      "name": "stable-west-corner",
+      "eye": [
+        -32,
+        1.7,
+        -57.9
+      ],
+      "target": [
+        -26,
+        2.65,
+        -53
+      ],
+      "ground": 0.05000000074505817
+    }
+  },
+  "frames": {
+    "south-ward-parkside-roofs": {
+      "desktop": {
+        "before": "d460b61ddcfe425198b60f41961e07ce452891214520084a804b50e923a1db46",
+        "after": "0b8d6e0ef944600596641c7a5926777e56fd6fb0735b91c3f80c390a7a366010",
+        "over3RgbPixels": 7471,
+        "meanDelta8bit": 0.4612
+      },
+      "portrait": {
+        "before": "44a06f5387350fec60548c95af47773f7613ae3b53069d270c668739fcc84591",
+        "after": "c140f0bf8d83722eacd58a9bed43e6520c8640a9a830acb6644b795f5ec3f0e6",
+        "over3RgbPixels": 7859,
+        "meanDelta8bit": 1.5542
+      }
+    },
+    "south-ward-meadow-roofs": {
+      "desktop": {
+        "before": "1f432d508507a8c4e65426b34b6fc5f57238beee866a8ac0faee8cebfcb4d820",
+        "after": "65cddbedda892b1941b8e91f4c2ecaceff6414d30d89eb9d134ee07b8b9bae5c",
+        "over3RgbPixels": 77339,
+        "meanDelta8bit": 3.2883
+      },
+      "portrait": {
+        "before": "3a84a083c75ac559f0b05dfb00bf458d548de29196a2999db12dffa0f98a9b2b",
+        "after": "3e052c7e2941e957f81c9eec28979e14f1d9f9ba9a62d50fa473764ed5f98822",
+        "over3RgbPixels": 57246,
+        "meanDelta8bit": 8.7006
+      }
+    },
+    "stable-west-corner": {
+      "desktop": {
+        "before": "ef61139f100135eedb44865133982e90bf793ce80f139fbeb567c9050cafdf54",
+        "after": "8ca0ba38e861b5a389718ab70443f1a3697545926f3ce5bbf00e1a811d1da9f9",
+        "over3RgbPixels": 7,
+        "meanDelta8bit": 0.0012
+      },
+      "portrait": {
+        "before": "8b6a1b1e6c9a7e8eaa5b76926baa59cb2238569a0a1abc773e464085d24e07b8",
+        "after": "8b6a1b1e6c9a7e8eaa5b76926baa59cb2238569a0a1abc773e464085d24e07b8",
+        "over3RgbPixels": 0,
+        "meanDelta8bit": 0.0
+      }
+    },
+    "town-park": {
+      "desktop": {
+        "before": "d76c58f5954322c0232e6ab9d3e37a2776cd9f44c3c131f4dc4e580f6e9fa371",
+        "after": "d76c58f5954322c0232e6ab9d3e37a2776cd9f44c3c131f4dc4e580f6e9fa371",
+        "over3RgbPixels": 0,
+        "meanDelta8bit": 0.0
+      },
+      "portrait": {
+        "before": "8d130a981ff6181598a3e18dc157e0a71de38cdaacbe9587272d8016453181c5",
+        "after": "8d130a981ff6181598a3e18dc157e0a71de38cdaacbe9587272d8016453181c5",
+        "over3RgbPixels": 0,
+        "meanDelta8bit": 0.0
+      }
+    }
+  }
+}
