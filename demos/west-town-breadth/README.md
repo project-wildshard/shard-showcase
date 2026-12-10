@@ -2058,3 +2058,12 @@ wall, cart routes, and collision assets unchanged. Use `&stable-roof-review`
 for the two wider supported gable views. Run
 `node stable-roof-halls-test.mjs` from this directory. Matched staged
 walking-height evidence: `stable-roof-halls-proof.json`.
+
+### W253 · Stable cartway and footways
+
+Use `&stable-cartway-skin` in the joined-town Stable study. The stone
+patterns and shallow drain shading follow the same street plan across
+five original surfaces. The native curb, ground, props, and W239
+paddock are unmodified. The facade materials and W252 roof are untouched.
+Run `node stable-cartway-skin-test.mjs` from this directory. Compare
+matched desktop and phone views in `stable-cartway-skin-proof.json`.

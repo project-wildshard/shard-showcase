@@ -1,0 +1,425 @@
+{
+  "scope": "Matched Stable cartway, aprons, curb and ground wedge with a shared procedural stone treatment. Matched walking-height staged Chromium.",
+  "nativeAssetSHA256": "a44a46cd472c11b2a37b78fbdeda7a6908b6e754af8f4a458a150fb395c0f2f5",
+  "routeProbeSamples": 1929,
+  "canonicalPortraitMatches": true,
+  "geometryTest": {
+    "sources": [
+      {
+        "name": "Stable_Lane_exact_12m",
+        "key": "cartway",
+        "bounds": [
+          -42,
+          -30,
+          -59,
+          -20
+        ],
+        "positions": 24
+      },
+      {
+        "name": "R02_stable_west_approach_apron",
+        "key": "west apron",
+        "bounds": [
+          -30,
+          -28,
+          -56,
+          -38
+        ],
+        "positions": 24
+      },
+      {
+        "name": "R02_stable_north_arcade_apron",
+        "key": "north apron",
+        "bounds": [
+          -28,
+          -10,
+          -59.6,
+          -56
+        ],
+        "positions": 24
+      },
+      {
+        "name": "source_ground_plane_and_added_circulation",
+        "key": "ground infill",
+        "bounds": [
+          -128,
+          -8,
+          -60,
+          60
+        ],
+        "positions": 24
+      },
+      {
+        "name": "R02_low_lane_curb001",
+        "key": "old lane curb",
+        "bounds": [
+          -29.8,
+          -29.6,
+          -59,
+          -20
+        ],
+        "positions": 24
+      }
+    ],
+    "support": [
+      {
+        "id": "cartway south to gate throat",
+        "samples": 21,
+        "heights": [
+          0.05000000074505795,
+          0.05000000074505817
+        ]
+      },
+      {
+        "id": "west apron to entry",
+        "samples": 21,
+        "heights": [
+          0.07999999821186066,
+          0.07999999821186077
+        ]
+      },
+      {
+        "id": "north apron and wedge",
+        "samples": 21,
+        "heights": [
+          0.012000000104308017,
+          0.07999999821186077
+        ]
+      },
+      {
+        "id": "south service crossing",
+        "samples": 21,
+        "heights": [
+          0.012000000104308017,
+          0.05000000074505806
+        ]
+      }
+    ],
+    "worldSpaceMaterialOnly": true,
+    "nativeCollisionAndPropsRetained": true,
+    "unchangedGroundAndDonorSamples": 1935
+  },
+  "scene": {
+    "sources": [
+      {
+        "name": "Stable_Lane_exact_12m",
+        "key": "cartway",
+        "bounds": [
+          -42,
+          -30,
+          -59,
+          -20
+        ],
+        "positions": 24
+      },
+      {
+        "name": "R02_stable_west_approach_apron",
+        "key": "west apron",
+        "bounds": [
+          -30,
+          -28,
+          -56,
+          -38
+        ],
+        "positions": 24
+      },
+      {
+        "name": "R02_stable_north_arcade_apron",
+        "key": "north apron",
+        "bounds": [
+          -28,
+          -10,
+          -59.6,
+          -56
+        ],
+        "positions": 24
+      },
+      {
+        "name": "source_ground_plane_and_added_circulation",
+        "key": "ground infill",
+        "bounds": [
+          -128,
+          -8,
+          -60,
+          60
+        ],
+        "positions": 24
+      },
+      {
+        "name": "R02_low_lane_curb001",
+        "key": "old lane curb",
+        "bounds": [
+          -29.8,
+          -29.6,
+          -59,
+          -20
+        ],
+        "positions": 24
+      }
+    ],
+    "support": [
+      {
+        "id": "cartway south to gate throat",
+        "samples": 21,
+        "heights": [
+          0.05000000074505795,
+          0.05000000074505817
+        ]
+      },
+      {
+        "id": "west apron to entry",
+        "samples": 21,
+        "heights": [
+          0.07999999821186066,
+          0.07999999821186077
+        ]
+      },
+      {
+        "id": "north apron and wedge",
+        "samples": 21,
+        "heights": [
+          0.012000000104308017,
+          0.07999999821186077
+        ]
+      },
+      {
+        "id": "south service crossing",
+        "samples": 21,
+        "heights": [
+          0.012000000104308017,
+          0.05000000074505806
+        ]
+      }
+    ],
+    "worldSpaceMaterialOnly": true,
+    "nativeCollisionAndPropsRetained": true
+  },
+  "cameraSupport": {
+    "stable-west-corner": {
+      "name": "stable-west-corner",
+      "eye": [
+        -32,
+        1.7,
+        -57.9
+      ],
+      "target": [
+        -26,
+        2.65,
+        -53
+      ],
+      "ground": 0.05000000074505817
+    },
+    "stable-outside-north": {
+      "name": "stable-outside-north",
+      "eye": [
+        -22.4,
+        1.7,
+        -56.65
+      ],
+      "target": [
+        -18.6,
+        2.86,
+        -52.9
+      ],
+      "ground": 0.07999999821186077
+    },
+    "stable-rear-face": {
+      "name": "stable-rear-face",
+      "eye": [
+        -22.2,
+        1.7,
+        -35.35
+      ],
+      "target": [
+        -19.8,
+        2.84,
+        -38.7
+      ],
+      "ground": 0.012000000104308128
+    },
+    "stable-roof-north-establishing": {
+      "name": "stable-roof-north-establishing",
+      "eye": [
+        -35.1,
+        1.750000000745058,
+        -57.86
+      ],
+      "target": [
+        -18.9,
+        4.45,
+        -54.6
+      ],
+      "ground": 0.05000000074505806,
+      "stage": "staged; original floor support"
+    },
+    "stable-roof-south-establishing": {
+      "name": "stable-roof-south-establishing",
+      "eye": [
+        -31.65,
+        1.7500000007450578,
+        -33.65
+      ],
+      "target": [
+        -18.9,
+        4.52,
+        -38.3
+      ],
+      "ground": 0.05000000074505795,
+      "stage": "staged; original floor support"
+    }
+  },
+  "frames": {
+    "stable-outside-north": {
+      "desktop": {
+        "beforeSHA256": "cc5ad20ee07d293371a3fd42a6d7464792d890a68a76872350b612821da16508",
+        "afterSHA256": "46f8d6790773a9294dfe0b56a58ee0b04e0a4337b111466b77c3da37e887e0b4",
+        "changedRgbPixels": 12949,
+        "exactRgbUnchanged": false,
+        "bounds": [
+          0,
+          611,
+          124,
+          739
+        ]
+      },
+      "portrait": {
+        "beforeSHA256": "1e155ed984c3ebf9028ebb6476a465fdf8e13207d523eb9c67a60a9f4b2a8dfe",
+        "afterSHA256": "1e155ed984c3ebf9028ebb6476a465fdf8e13207d523eb9c67a60a9f4b2a8dfe",
+        "changedRgbPixels": 0,
+        "exactRgbUnchanged": true,
+        "bounds": null
+      }
+    },
+    "stable-rear-face": {
+      "desktop": {
+        "beforeSHA256": "c1aec7b16c084e7d1a9e9050e4103befaf085c09b70be9e93c905285f731ceab",
+        "afterSHA256": "9da3a1c49268d9f4d9db5bb081e748cec6694891425d86ec54e3659f930b30b0",
+        "changedRgbPixels": 2204,
+        "exactRgbUnchanged": false,
+        "bounds": [
+          1037,
+          658,
+          1235,
+          739
+        ]
+      },
+      "portrait": {
+        "beforeSHA256": "3cf6f52af60f1f4b4de1c761482bc88164ed67a3a8a967e083159f2504bec9aa",
+        "afterSHA256": "3cf6f52af60f1f4b4de1c761482bc88164ed67a3a8a967e083159f2504bec9aa",
+        "changedRgbPixels": 0,
+        "exactRgbUnchanged": true,
+        "bounds": null
+      }
+    },
+    "stable-west-corner": {
+      "desktop": {
+        "beforeSHA256": "ea9bd79b0e5f0ef1c68ffc5326203d2801e3b432ba49718de77b6c38a8909f96",
+        "afterSHA256": "8263d4498fd7fa9bbcd253bc8f8d11cdbde48927c9df94862aeccf674513624c",
+        "changedRgbPixels": 190689,
+        "exactRgbUnchanged": false,
+        "bounds": [
+          0,
+          494,
+          1277,
+          739
+        ]
+      },
+      "portrait": {
+        "beforeSHA256": "67769df04ae9ec3251cc8842c977a7958f2fd01c5be4ada52366c4dc558a0b92",
+        "afterSHA256": "d9b02668fc197cc6374997203c0b1d579db79e407b3ff0e8aed70a10e28a18d8",
+        "changedRgbPixels": 44557,
+        "exactRgbUnchanged": false,
+        "bounds": [
+          0,
+          598,
+          389,
+          759
+        ]
+      }
+    },
+    "stable-roof-north-establishing": {
+      "desktop": {
+        "beforeSHA256": "b116fb3ef0b568d44ce284c6f21c1e62b81a2ceb9d9226c98f56603fd950801b",
+        "afterSHA256": "27549fd805f06d744604633537e124ba4d41c694b767a6f93f1a0bce2e3b447c",
+        "changedRgbPixels": 98305,
+        "exactRgbUnchanged": false,
+        "bounds": [
+          356,
+          525,
+          1279,
+          739
+        ]
+      },
+      "portrait": {
+        "beforeSHA256": "a741e4377d96c21fe6c65bd9fd7f6dc5beade1b2c5d39ca7413835576808ef13",
+        "afterSHA256": "d69aea74c51b95e3d5bc07de5595441d283b83dc96caa336de36ec845c193add",
+        "changedRgbPixels": 60191,
+        "exactRgbUnchanged": false,
+        "bounds": [
+          0,
+          539,
+          389,
+          759
+        ]
+      }
+    },
+    "stable-roof-south-establishing": {
+      "desktop": {
+        "beforeSHA256": "172680fde32c6124bdfbc7022e99e4e3bd948c8d88da8a3407da17f3831e9a3e",
+        "afterSHA256": "ab962b0a7f2b2ea6a6379938626d8cd347140e2ec4644bfd202efa9ed6c1b020",
+        "changedRgbPixels": 2511,
+        "exactRgbUnchanged": false,
+        "bounds": [
+          0,
+          563,
+          809,
+          739
+        ]
+      },
+      "portrait": {
+        "beforeSHA256": "f533b9bb5506e9ea187baddfe24e66b1d16607ffd7b392ff971ee9c7497f8183",
+        "afterSHA256": "8a0be8926842103c4cd567d6f382b4799827f61ced8e60377be1f74d722b3687",
+        "changedRgbPixels": 1335,
+        "exactRgbUnchanged": false,
+        "bounds": [
+          0,
+          578,
+          369,
+          756
+        ]
+      }
+    },
+    "town-park": {
+      "desktop": {
+        "beforeSHA256": "893165df887161a895d2cbdbad041f676f5539bb517e170ba9affb75a4428577",
+        "afterSHA256": "893165df887161a895d2cbdbad041f676f5539bb517e170ba9affb75a4428577",
+        "changedRgbPixels": 0,
+        "exactRgbUnchanged": true,
+        "bounds": null
+      },
+      "portrait": {
+        "beforeSHA256": "7372ab9fbd03f6f3b983587684739df297b1454246a8f4835b1cbbba811df694",
+        "afterSHA256": "7372ab9fbd03f6f3b983587684739df297b1454246a8f4835b1cbbba811df694",
+        "changedRgbPixels": 0,
+        "exactRgbUnchanged": true,
+        "bounds": null
+      }
+    }
+  },
+  "regrades": [
+    {
+      "lot": "W0b-LOT-07",
+      "facet": "north-west",
+      "key": "stable-west-corner",
+      "before": 4.3,
+      "after": 4.6,
+      "reason": "The old beige wedge and isolated curb now read as one weathered paved lane in both desktop and phone. A repetitive grid still shows on the broad apron."
+    }
+  ],
+  "coverage": {
+    "total": 426,
+    "belowFive": 234,
+    "ungraded": 192,
+    "cleared": 0
+  }
+}
