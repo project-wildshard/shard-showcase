@@ -1,3 +1,4 @@
+import {buildReservoirGallery} from './reservoir-and-sailworks.mjs';
 import {buildRangeGardenLoft} from './range-garden-loft.mjs';
 import {groundWaterCourtFace} from './range-drinking-courts.mjs';
 import {pumpUpperWorks} from './south-trade-masses.mjs';
@@ -69,7 +70,7 @@ function waterWall(d,t,u,w,liquid){
 }
 
 import {hallWestLights,fitHallWest} from './yard-hall-masses.mjs';
-function rangeFace(d,w,h,s,t,liquid,rework=false,hallWork=false){
+function rangeFace(d,w,h,s,t,liquid,rework=false,hallWork=false,reservoirAndSailworks=false){
  const base=C(s.base),wall=C(s.wall),oak=C(s.oak),trim=C(s.trim2),paint=C(s.board);
  const windows=rework?[]:s.sets.flatMap((cy,i)=>(i===0&&s.id===38?[-w*.32,w*.32]:[-w*.305,0,w*.305]).map((u,j)=>({u,cy,W:j===1&&s.id===41?1.28:.99,H:i===0?1.41:1.18,i})));
  const lights=hallWork?hallWestLights(w):[];
@@ -118,6 +119,7 @@ function rangeFace(d,w,h,s,t,liquid,rework=false,hallWork=false){
    d.add('limestone',prism([[q.u-q.W*.70,q.cy+.59],[q.u+q.W*.70,q.cy+.59],[q.u,q.cy+.825]],-.074,.163),tcol,t);
   }else d.box('limestone',q.W+.208,.091,.224,q.u,q.cy+q.H*.5+.038,.028,tcol,t);
  }
+ if(rework&&reservoirAndSailworks&&s.id===43)return buildReservoirGallery({d,t,w,h});
  if(rework)return s.id===34?pumpUpperWorks({d,t,w,h,prism}):groundWaterCourtFace({d,t,w,h,s,prism});
  for (const y of [Math.min(h-.12,3.65),h-.087])d.box('oak',w+.08,.134,.223,0,y,.017,oak,t);
  for(const k of [-1,1])for(let j=0;j<h/.45-1;j++){
@@ -184,7 +186,7 @@ function rangeCartSurface(d,floorY){
  }
  return {stones,footing,bounds:[x0,z0,x1,z1],maxRaise:.030};
 }
-export function rebuildRangeWatercourt({scene,base,lots,floorY,fittedRoofs=false,fittedEastRoofs=false,tradeBase=false,pumpNorth=false,hallNorth=false,pumpEast=false,waterCourtFacades=false,tradeEaveBearings=false,rangeGardenLoft=false,outerWorkBays=false,hallWestWorks=false,rangeRoofSeats=false,wardCrossRoofs=false}){
+export function rebuildRangeWatercourt({scene,base,lots,floorY,fittedRoofs=false,fittedEastRoofs=false,tradeBase=false,pumpNorth=false,hallNorth=false,pumpEast=false,waterCourtFacades=false,tradeEaveBearings=false,rangeGardenLoft=false,outerWorkBays=false,hallWestWorks=false,rangeRoofSeats=false,wardCrossRoofs=false,reservoirAndSailworks=false}){
  const ids=new Set(plans.map(o=>o.id)),counts=new Map(),donor=[];
  base.traverse(o=>{if(o.isMesh&&ids.has(tag(o,base))){const id=tag(o,base);counts.set(id,(counts.get(id)??0)+1);donor.push(o);}});
  if(counts.size!==5)throw Error('Missing watercourt lots in source');
@@ -217,7 +219,7 @@ export function rebuildRangeWatercourt({scene,base,lots,floorY,fittedRoofs=false
    else if(face===s.face){
     const pump=pumpEast&&s.id===34,water=waterCourtFacades&&(s.id===38||s.id===43);
     const works=hallWestWorks&&s.id===42;
-    const r=rangeFace(d,ww,l.h,s,t,liquid,pump||water,works);
+    const r=rangeFace(d,ww,l.h,s,t,liquid,pump||water,works,reservoirAndSailworks);
     if(r){if(works)hallWest.push({lot:42,face,...r});else (pump?pumpEastWalls:courtWaterWalls).push(r);}
    }
    else if(tradeBase&&s.id===34&&['west','south'].includes(face))tradeFaces.push(tradeWall(d,ww,l.h,t,s,face,prism));

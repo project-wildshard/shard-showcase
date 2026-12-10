@@ -1,3 +1,4 @@
+import {buildSailmakerScreen} from './reservoir-and-sailworks.mjs';
 import {atticOpenings,sceneSailAttic} from './sailhouse-attic.mjs';
 import * as T from 'three';
 import {prism,surf} from './rebuilt-block.mjs';
@@ -10,13 +11,14 @@ const cfg={
 };
 const poly=coords=>coords.map(([x,y])=>new T.Vector2(x,y));
 
-export function supplyFront(d,t,house,w,h,sailWing=false,sealTrade=false) {
+export function supplyFront(d,t,house,w,h,sailWing=false,sealTrade=false,reservoirAndSailworks=false) {
  const s=cfg[house.id],oak=C(s.oak),stone=C(s.stone),lime=C(s.plaster),gate=C(s.gate);
  const door=[[-.90,.05],[-.90,1.78],[-.60,2.35],[0,2.54],[.60,2.35],[.90,1.78],[.90,.05]];
  const rackW=w*.208,slots=[-w*.305,w*.305].map(u=>[u,rackW]);
  const slitRows=house.sets.slice(1).flatMap(y=>[-w*.28,0,w*.28].map(u=>[u,y]));
- const attic=sailWing&&house.id===19?atticOpenings(w):[];
- const outer=new T.Shape(poly([[-w/2,0],[w/2,0],[w/2,h],[-w/2,h]]));
+ const screen=reservoirAndSailworks&&house.id===19;
+ const attic=sailWing&&house.id===19&&!screen?atticOpenings(w):[];
+ const outer=new T.Shape(poly([[-w/2,0],[w/2,0],[w/2,screen?3.19:h],[-w/2,screen?3.19:h]]));
  const rack=(u,m)=>[[u-m/2,.72],[u-m/2,2.84],[u+m/2,2.84],[u+m/2,.72]];
  const slit=(u,y)=>[[u-.42,y-.50],[u-.42,y+.50],[u+.42,y+.50],[u+.42,y-.50]];
  for(const p of [door,...slots.map(v=>rack(...v)),...slitRows.map(v=>slit(...v)),...attic.map(q=>q.points)])outer.holes.push(new T.Path(poly(p)));
@@ -56,6 +58,7 @@ export function supplyFront(d,t,house,w,h,sailWing=false,sealTrade=false) {
    d.add('linen',new T.CylinderGeometry(.102,.117,hh,12).rotateZ(-.18).translate(x,.78+hh*.5,-.39),C(s.cloth).multiplyScalar(.79+.35*ran(i*79+u)),t);
   }
  }
+ if(screen)return {side:'south',lot:19,reveals:slots.length+1,doorU:0,maxProjection:.46,screen:buildSailmakerScreen({d,t,w,h})};
  const group=house.id===14?[3.15,4.79]:[3.19,4.94];
  const L=group[0],H=group[1],dy=H-L;
  const pitch=(w-.18)/s.posts;

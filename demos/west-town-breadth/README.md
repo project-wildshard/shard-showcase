@@ -1707,3 +1707,10 @@ its ground-floor loggia and roof but replaces the repetitive west upper
 wall with deep workroom lights and a sheltered horizontal break. The
 artwork preserves the native wall, doors, drainage and walking geometry.
 The fixed player-height Park Hall capture is `park-hall-west-massing`.
+
+### Reservoir gallery and Sailmaker loft (W213)
+`&reservoir-and-sailworks` installs a deep, shaded reservoir gallery above
+the original pair of lower closures on Range's west elevation. Movers gets
+a canted sail-drying loft with recessed curved screens above the existing
+supply door and two racks. Original roof, route and collision geometry are
+untouched. The matched player-height views use the staged town review.

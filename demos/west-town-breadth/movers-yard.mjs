@@ -218,7 +218,7 @@ function cartway(d,floorY) {
  return {count,bedPanels,samples,maxRaise:.029,bounds:[x0,z0,x1,z1]};
 }
 
-export function rebuildMoversYard({scene,base,lots,floorY,supplyReturns=false,fittedSupplyRoofs=false,frontagePlinths=false,tradeLofts=false,sailWing=false,sealTrade=false,deliveryAlleyWalls=false,ropeLoftSouthWorks=false,loadingSaddles=false,workshopJambs=false,ropeWheelwrightBeds=false}){
+export function rebuildMoversYard({scene,base,lots,floorY,supplyReturns=false,fittedSupplyRoofs=false,frontagePlinths=false,tradeLofts=false,sailWing=false,sealTrade=false,deliveryAlleyWalls=false,ropeLoftSouthWorks=false,loadingSaddles=false,workshopJambs=false,ropeWheelwrightBeds=false,reservoirAndSailworks=false}){
  const ids=new Set(yards.map(t=>t.id)),counts=new Map(),meshes=[],receipts=[],supplyFaces=[],hipFits=[],plinths=[],deliveryAlley=[],ropeWorks=[],loadingReceipts=[],ropeRoof=[];
  base.traverse(o=>{if(!o.isMesh)return;const id=tag(o,base);if(ids.has(id)){counts.set(id,(counts.get(id)??0)+1);meshes.push(o);}});
  if(counts.size!==4)throw Error('Missing source Movers lots');
@@ -230,7 +230,7 @@ export function rebuildMoversYard({scene,base,lots,floorY,supplyReturns=false,fi
    ['north',Math.PI,cx,l.z0+.40,w],['south',0,cx,l.z1-.40,w],['east',Math.PI*.5,l.x1-.40,cz,k],['west',-Math.PI*.5,l.x0+.40,cz,k]
   ]) {
    const t=new T.Matrix4().makeRotationY(r).setPosition(x,0,z);
-   if(supplyReturns&&((house.id===14&&face==='north')||(house.id===19&&face==='south'))) supplyFaces.push(supplyFront(d,t,house,width,l.h,sailWing,sealTrade));
+   if(supplyReturns&&((house.id===14&&face==='north')||(house.id===19&&face==='south'))) supplyFaces.push(reservoirAndSailworks&&house.id===19?d.preserveShading(count=>supplyFront(count,t,house,width,l.h,sailWing,sealTrade),()=>supplyFront(d,t,house,width,l.h,sailWing,sealTrade,true)):supplyFront(d,t,house,width,l.h,sailWing,sealTrade));
    else if(deliveryAlleyWalls&&((house.id===15&&face==='south')||(house.id===19&&face==='north')))deliveryAlley.push(fitDeliveryAlleyWalls({d,t,w:width,h:l.h,house,face,frontWall,prism}));
    else if(ropeLoftSouthWorks&&house.id===12&&face==="south")ropeWorks.push({lot:12,face,...ropeLoftSouth({d,t,w:width,h:l.h,s:house,prism,frontWall})});
    else if(face===house.face){const p=timberHall(d,house,width,l.h,t,frontagePlinths&&house.id===14,tradeLofts&&[12,14].includes(house.id)?loftReceipts:null,loadingSaddles&&house.id===19?loadingReceipts:null,workshopJambs&&house.id===12?{d:ropeRoofDraft,receipt:ropeRoof}:null,ropeWheelwrightBeds&&house.id===12);if(p)plinths.push({lot:house.id,face,...p});}

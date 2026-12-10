@@ -1,0 +1,203 @@
+{
+  "scope": "Range reservoir gallery and Movers sail-drying loft, matched staged Chromium, not native integration.",
+  "geometryCheck": {
+    "reservoir": {
+      "proof": {
+        "lot": 43,
+        "face": "west",
+        "gallerySpan": 9.29,
+        "recess": 0.913,
+        "lowerDoorsRetained": 2,
+        "originalRoofRetained": true,
+        "originalWaterFeatureKept": true,
+        "postsInStreet": 0
+      },
+      "bounds": [
+        [
+          -30.090608596801758,
+          3.5420000553131104,
+          35.400001525878906
+        ],
+        [
+          -28.615999221801758,
+          9,
+          48.599998474121094
+        ]
+      ],
+      "triangles": {
+        "plaster": 48,
+        "oak": 1092,
+        "limestone": 504,
+        "tile": 252,
+        "glass": 288
+      }
+    },
+    "sailmaker": {
+      "proof": {
+        "lot": 19,
+        "face": "south",
+        "canvasPanels": 5,
+        "recess": 0.757,
+        "clearSpan": 8.25,
+        "originalRoofRetained": true,
+        "lowerDoorRetained": true,
+        "keepsPassage": true
+      },
+      "bounds": [
+        [
+          -90.5999984741211,
+          3.161350727081299,
+          -37.2130012512207
+        ],
+        [
+          -80.4000015258789,
+          7.5,
+          -35.87229919433594
+        ]
+      ],
+      "triangles": {
+        "plaster": 48,
+        "oak": 544,
+        "linen": 1440,
+        "limestone": 40,
+        "tile": 20
+      }
+    }
+  },
+  "reservoirGallery": {
+    "lot": 43,
+    "face": "west",
+    "gallerySpan": 9.29,
+    "recess": 0.913,
+    "lowerDoorsRetained": 2,
+    "originalRoofRetained": true,
+    "originalWaterFeatureKept": true,
+    "postsInStreet": 0
+  },
+  "sailmakerScreen": {
+    "lot": 19,
+    "face": "south",
+    "canvasPanels": 5,
+    "recess": 0.757,
+    "clearSpan": 8.25,
+    "originalRoofRetained": true,
+    "lowerDoorRetained": true,
+    "keepsPassage": true
+  },
+  "nativeAssetSHA256": "a44a46cd472c11b2a37b78fbdeda7a6908b6e754af8f4a458a150fb395c0f2f5",
+  "canonicalPortraitPixelsMatch": true,
+  "routeSupports": 1929,
+  "strictCoverage": {
+    "total": 422,
+    "belowFive": 226,
+    "ungraded": 196,
+    "cleared": 0
+  },
+  "visualReview": {
+    "assessment": "The reservoir gallery makes a long overhanging upper volume rather than rows of small shutters. The hood puts the glazing in deep shade, and the street still needs a reason to stop and look. The sailmaker now has a bowed loft over the unchanged supply door; at street distance the fabric panels still read as fairly stiff. No whole-section tier change.",
+    "testScope": "Matched staged Chromium, desktop and phone. Figures refer to source walking geometry, not native play or performance."
+  },
+  "cameraSupport": {
+    "town-park": {
+      "name": "town-park",
+      "eye": [
+        -95.12,
+        1.7700000002980232,
+        46.55
+      ],
+      "target": [
+        -95.05,
+        4.13,
+        60
+      ],
+      "ground": 0.07000000029802322,
+      "stage": "staged; original floor support"
+    },
+    "range-reservoir-gallery": {
+      "name": "range-reservoir-gallery",
+      "eye": [
+        -38.12,
+        1.77,
+        36.4
+      ],
+      "target": [
+        -29.6,
+        4.65,
+        41.9
+      ],
+      "ground": 0.07000000029802333
+    },
+    "movers-supply-19": {
+      "name": "movers-supply-19",
+      "eye": [
+        -96,
+        1.77,
+        -29.4
+      ],
+      "target": [
+        -85.9,
+        2.82,
+        -36.4
+      ],
+      "ground": 0.07000000029802322
+    }
+  },
+  "frames": {
+    "range-reservoir-gallery": {
+      "desktop": {
+        "before": "6de454d64144e1351b1f484af1c7f44a2a9c734b52e1e0b69f20efaa41cfa00e",
+        "after": "e6ed5b799dfb9c00c2c13ff19b906fd1669c38d8e8aa1aec929c32c9d52c8138",
+        "over3RgbPixels": 162873,
+        "meanDelta8bit": 4.3135
+      },
+      "portrait": {
+        "before": "04dd785d8c14f9b6e1d58641f97a939f6c9a76ca020cf130146b98f38ca3fa6f",
+        "after": "0edb8e2b3afa31046112815e9fd4ebce58e63f61f4ace9c3f47aa5316768212e",
+        "over3RgbPixels": 99271,
+        "meanDelta8bit": 9.1459
+      }
+    },
+    "movers-supply-19": {
+      "desktop": {
+        "before": "c524d30619f7943d0eceabba7522ccda6ec47f5c6064a07875dec457de5ead0a",
+        "after": "84d4b7fad1becd22203c7c8a5e39c93991a4bd0839041ff32d324cc4923c3a86",
+        "over3RgbPixels": 65261,
+        "meanDelta8bit": 3.0047
+      },
+      "portrait": {
+        "before": "1f15b4c91ec31e79f8c9a223fa2bab3bedad63d016c01a6f9ae318b7a07ab028",
+        "after": "2cab8b1cb98d5dc49474d80119d7ebe10a0526495215da5a69998bafec478713",
+        "over3RgbPixels": 69612,
+        "meanDelta8bit": 10.1316
+      }
+    },
+    "town-park": {
+      "desktop": {
+        "before": "03e291efc0ede75c963b329a427ef4434dd833622276dd349f0a890d90185839",
+        "after": "03e291efc0ede75c963b329a427ef4434dd833622276dd349f0a890d90185839",
+        "over3RgbPixels": 0,
+        "meanDelta8bit": 0.0
+      },
+      "portrait": {
+        "before": "8d130a981ff6181598a3e18dc157e0a71de38cdaacbe9587272d8016453181c5",
+        "after": "8d130a981ff6181598a3e18dc157e0a71de38cdaacbe9587272d8016453181c5",
+        "over3RgbPixels": 0,
+        "meanDelta8bit": 0.0
+      }
+    },
+    "range-watercourt-gate": {
+      "desktop": {
+        "before": "eb8801810bae3898e48d8e01294fed1452075c725c0b6da2cae9b2deffe16c1d",
+        "after": "bbccef866d3fc7b56e2af93deda23b84bb6d237af05280b7ae0310c628aec5c4",
+        "over3RgbPixels": 98026,
+        "meanDelta8bit": 3.2
+      },
+      "portrait": {
+        "before": "8d1050413e225a09d332b482a8202b77e76271542083f571a087ff3d45041564",
+        "after": "c8766a828da845bbd8700401bbdd4ff8888f973fe73b5590bc378d16344f28e2",
+        "over3RgbPixels": 0,
+        "meanDelta8bit": 0.2574
+      }
+    }
+  }
+}
