@@ -1,0 +1,274 @@
+{
+  "scope": "Rebuilt the Sailmaker west basis, piers, and two active recessed display bays with dressed cut stone, bolts of canvas, and curved hanging sail samples. Matched walking-height staged Chromium.",
+  "nativeAssetSHA256": "a44a46cd472c11b2a37b78fbdeda7a6908b6e754af8f4a458a150fb395c0f2f5",
+  "routeProbeSamples": 1929,
+  "canonicalPortraitMatches": true,
+  "geometryTest": {
+    "sailmaker": {
+      "lot": 19,
+      "side": "west",
+      "courses": 81,
+      "pierStones": 30,
+      "boltCount": 6,
+      "clothStrips": 5,
+      "clearance": [
+        {
+          "left": -2.5700000000000003,
+          "right": -0.1100000000000001,
+          "bottom": 0.22,
+          "top": 3
+        },
+        {
+          "left": 0.6100000000000001,
+          "right": 2.91,
+          "bottom": 0.37,
+          "top": 2.61
+        }
+      ],
+      "maximumRelief": 0.242,
+      "propsRemainRecessed": true
+    },
+    "extent": [
+      [
+        -4.334000110626221,
+        0.03700000047683716,
+        -0.8790000081062317
+      ],
+      [
+        4.334000110626221,
+        3.374000072479248,
+        0.24150000512599945
+      ]
+    ],
+    "clearMouthRays": 60,
+    "recessedDisplayHits": 21,
+    "unchangedRouteAndOpenings": true
+  },
+  "scene": [
+    {
+      "lot": 19,
+      "side": "west",
+      "courses": 81,
+      "pierStones": 30,
+      "boltCount": 6,
+      "clothStrips": 5,
+      "clearance": [
+        {
+          "left": -2.5700000000000003,
+          "right": -0.1100000000000001,
+          "bottom": 0.22,
+          "top": 3
+        },
+        {
+          "left": 0.6100000000000001,
+          "right": 2.91,
+          "bottom": 0.37,
+          "top": 2.61
+        }
+      ],
+      "maximumRelief": 0.242,
+      "propsRemainRecessed": true
+    }
+  ],
+  "cameraSupport": {
+    "town-park": {
+      "name": "town-park",
+      "eye": [
+        -95.12,
+        1.7700000002980232,
+        46.55
+      ],
+      "target": [
+        -95.05,
+        4.13,
+        60
+      ],
+      "ground": 0.07000000029802322,
+      "stage": "staged; original floor support"
+    },
+    "street-lot-19-west": {
+      "name": "street-lot-19-west",
+      "eye": [
+        -104,
+        1.712000000104308,
+        -30.25
+      ],
+      "target": [
+        -91,
+        2.85,
+        -40.75
+      ],
+      "ground": 0.012000000104308128
+    },
+    "movers-supply-19": {
+      "name": "movers-supply-19",
+      "eye": [
+        -96,
+        1.77,
+        -29.4
+      ],
+      "target": [
+        -85.9,
+        2.82,
+        -36.4
+      ],
+      "ground": 0.07000000029802322
+    },
+    "street-lot-23-west": {
+      "name": "street-lot-23-west",
+      "eye": [
+        -104,
+        1.712000000104308,
+        -25.5
+      ],
+      "target": [
+        -91,
+        3.22,
+        -25.5
+      ],
+      "ground": 0.012000000104308128
+    },
+    "yard-workshop-19": {
+      "name": "yard-workshop-19",
+      "eye": [
+        -93,
+        1.71,
+        -33.64
+      ],
+      "target": [
+        -85.05,
+        2.16,
+        -35.99
+      ],
+      "ground": 0.07000000029802322
+    }
+  },
+  "frames": {
+    "street-lot-19-west": {
+      "desktop": {
+        "beforeSHA256": "d42dadc5a0999e198949474d96fa3e06f2a9a10e7445c7213e78af872ed23a2d",
+        "afterSHA256": "e8780e2a7f3d0fb7354229273ae44204ca2c557247d938f63e3b3e451ed870b5",
+        "changedRgbPixels": 16218,
+        "exactRgbUnchanged": false,
+        "bounds": [
+          545,
+          176,
+          785,
+          484
+        ]
+      },
+      "portrait": {
+        "beforeSHA256": "ead8b299b77363d89c8da0054e735313cbc8aaf067a012df934aa25ea9253b34",
+        "afterSHA256": "7e960abba975c906a6b78d0b5dd6156ae4ca387e45ffd7f29b582c9fcf86550a",
+        "changedRgbPixels": 17102,
+        "exactRgbUnchanged": false,
+        "bounds": [
+          97,
+          181,
+          344,
+          497
+        ]
+      }
+    },
+    "yard-workshop-19": {
+      "desktop": {
+        "beforeSHA256": "749d1a54e9cb12ae6f54288b168e95b3a83b99b6621184b69477fb98f2fb36ea",
+        "afterSHA256": "2e63ef4491c95463430852266c8656a7be07318d6fe218d843e7d5624fb0043d",
+        "changedRgbPixels": 125821,
+        "exactRgbUnchanged": false,
+        "bounds": [
+          0,
+          84,
+          289,
+          722
+        ]
+      },
+      "portrait": {
+        "beforeSHA256": "2a1d6311cdb12e8f8fae84960f837b889828a257fcd9c5f51278353c2d402949",
+        "afterSHA256": "37d7602aaf49face9b2782be54c1d7014773e696800ef63ef3196cac3d0f021b",
+        "changedRgbPixels": 0,
+        "exactRgbUnchanged": false,
+        "bounds": null
+      }
+    },
+    "movers-supply-19": {
+      "desktop": {
+        "beforeSHA256": "e5946a557ed55c36880a839d2eb6d6bc3ae42199807355a656ecc41f4fe59339",
+        "afterSHA256": "9a21d0fa37b0bc71d189b1a8f4d459d250c7f77ff73b9ef0453ea90441bafba6",
+        "changedRgbPixels": 25594,
+        "exactRgbUnchanged": false,
+        "bounds": [
+          16,
+          29,
+          461,
+          599
+        ]
+      },
+      "portrait": {
+        "beforeSHA256": "643b6d988e77cb320dbe86c4b06169be91a9acf895662a51570009f844eb2f4c",
+        "afterSHA256": "034eaef561fdfca29c20bdc0bf0088be508f848577dca90cdfcbd7493259d2bc",
+        "changedRgbPixels": 1652,
+        "exactRgbUnchanged": false,
+        "bounds": [
+          0,
+          318,
+          10,
+          553
+        ]
+      }
+    },
+    "street-lot-23-west": {
+      "desktop": {
+        "beforeSHA256": "2ceb8f9edca08d70f7a94e7ed16e26be57e71830a1cc148586d473d771e9a0e8",
+        "afterSHA256": "d13898d724f76c3a346c923b35ca7d4d1633d5513958198c7f69d4f2fb9d8058",
+        "changedRgbPixels": 13202,
+        "exactRgbUnchanged": false,
+        "bounds": [
+          0,
+          159,
+          178,
+          509
+        ]
+      },
+      "portrait": {
+        "beforeSHA256": "a14bd42af3c8e253bc16400c389b175fa587ea6eeb026d85d3316e429ddeab51",
+        "afterSHA256": "a14bd42af3c8e253bc16400c389b175fa587ea6eeb026d85d3316e429ddeab51",
+        "changedRgbPixels": 0,
+        "exactRgbUnchanged": true,
+        "bounds": null
+      }
+    },
+    "town-park": {
+      "desktop": {
+        "beforeSHA256": "893165df887161a895d2cbdbad041f676f5539bb517e170ba9affb75a4428577",
+        "afterSHA256": "893165df887161a895d2cbdbad041f676f5539bb517e170ba9affb75a4428577",
+        "changedRgbPixels": 0,
+        "exactRgbUnchanged": true,
+        "bounds": null
+      },
+      "portrait": {
+        "beforeSHA256": "7372ab9fbd03f6f3b983587684739df297b1454246a8f4835b1cbbba811df694",
+        "afterSHA256": "7372ab9fbd03f6f3b983587684739df297b1454246a8f4835b1cbbba811df694",
+        "changedRgbPixels": 0,
+        "exactRgbUnchanged": true,
+        "bounds": null
+      }
+    }
+  },
+  "regrades": [
+    {
+      "lot": "W0b-LOT-19",
+      "facet": "west",
+      "key": "street-lot-19-west",
+      "before": 4.4,
+      "after": 4.6,
+      "reason": "The two bays now read as occupied workspaces behind load-bearing stone piers. The big upper plaster field and distant silhouette still lack character."
+    }
+  ],
+  "coverage": {
+    "total": 426,
+    "belowFive": 234,
+    "ungraded": 192,
+    "cleared": 0
+  }
+}

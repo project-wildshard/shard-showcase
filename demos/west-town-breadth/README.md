@@ -2119,3 +2119,13 @@ return. The original fifteen apertures and roof remain; the new artwork
 sits within the source parcel. From this directory run
 `node market-weavers-corner-test.mjs`. Matched evidence is in
 `market-weavers-corner-proof.json`.
+
+### W259 · Sailmaker working frontage
+
+Enable `&sailmaker-working-front` in the joined town. On the west
+face of lot 19, the two retained recesses now contain working benches,
+rolled canvas, and curved hanging sail samples behind dressed stone
+piers. The existing canopy, roof, aperture extents, route surfaces and
+gameplay collision remain unchanged. Run
+`node sailmaker-working-front-test.mjs`; matched browser evidence is in
+`sailmaker-working-front-proof.json`.
