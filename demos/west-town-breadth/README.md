@@ -875,3 +875,9 @@ Paired views and measurements: `south-ward-houses-proof.json`.
 Add `&south-ward-fitted-roofs` to the joined review in checkpoint order. Fit continuous tile courses and restrained cap tiles to four existing hip roofs around Park Gate and the Range-side garden loft. Roof peaks, deck planes, chimneys and old routes stay.
 
 Paired views and measurements: `south-ward-fitted-roofs-proof.json`.
+
+### W83 South Ward lane setts
+
+Add `&south-ward-lane` to the joined review in checkpoint order. Fit worn irregular stone and a low slotted drain to the bare street between lots 40 and 41. All original ground samples and native collision are unchanged.
+
+Paired views and measurements: `south-ward-lane-proof.json`.

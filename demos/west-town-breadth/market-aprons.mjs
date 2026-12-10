@@ -67,3 +67,5 @@ export function fitMarketAprons({scene,floorY}){
  const batches=d.attach(root);scene.add(root);
  return {result,originalFloorSamples:sample.length,batches,visualOnly:true,nativeCollisionChanged:false};
 }
+
+export {chip as fitStoneToGround,edge as chippedCorners};

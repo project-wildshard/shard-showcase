@@ -321,7 +321,7 @@ W0b-LOT-39,house 39,house,-83.5,1.7,54.25,south-east,to verify,,,,5,unreviewed
 W0b-LOT-39,house 39,house,-83.5,1.7,54.25,south-west,to verify,,,,5,unreviewed
 W0b-LOT-39,house 39,house,-83.5,1.7,54.25,north-west,staged matched survey viewpoint,west-town-breadth/residential-corners-proof.json:lot-39-north-west desktop,west-town-breadth/residential-corners-proof.json:lot-39-north-west portrait,3.8,5,"sampled, below tier"
 W0b-LOT-40,house 40,house,-70.0,1.7,53.75,north,to verify,,,,5,unreviewed
-W0b-LOT-40,house 40,house,-70.0,1.7,53.75,east,matched player-height Chromium camera with original ground support; not native gameplay,west-town-breadth/south-ward-houses-proof.json:weak-lanes-40-east desktop,west-town-breadth/south-ward-houses-proof.json:weak-lanes-40-east portrait,4.2,5,"sampled, below tier"
+W0b-LOT-40,house 40,house,-70.0,1.7,53.75,east,matched player-height Chromium camera with original ground support; not native gameplay,west-town-breadth/south-ward-lane-proof.json:weak-lanes-40-east desktop,west-town-breadth/south-ward-lane-proof.json:weak-lanes-40-east portrait,4.5,5,"sampled, below tier"
 W0b-LOT-40,house 40,house,-70.0,1.7,53.75,south,to verify,,,,5,unreviewed
 W0b-LOT-40,house 40,house,-70.0,1.7,53.75,west,to verify,,,,5,unreviewed
 W0b-LOT-40,house 40,house,-70.0,1.7,53.75,north-east,matched player-height Chromium camera with original ground support; not native gameplay,west-town-breadth/south-ward-houses-proof.json:west-lane-house40 desktop,west-town-breadth/south-ward-houses-proof.json:west-lane-house40 portrait,4.3,5,"sampled, below tier"
