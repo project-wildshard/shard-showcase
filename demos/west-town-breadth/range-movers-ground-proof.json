@@ -1,0 +1,447 @@
+{
+  "scope": "World-space limestone, worn gravel and pasture material pass on original floor surfaces. Seven Movers verge canopies now have volumetric foliage on identical trunks and limbs. Matched staged Chromium, not native gameplay. New portrait bytes match the original Chromium harness.",
+  "originalGroundSamples": 1929,
+  "checkedNativeMeshes": {
+    "surfaces": {
+      "pasture": [
+        {
+          "mesh": "WIP_precinct_ground",
+          "source": "meadow",
+          "vertices": 24
+        }
+      ],
+      "gravel": [
+        {
+          "mesh": "MOVERS_|_gate-to-start_gravel_threshold",
+          "source": "MOVERS approach gravel",
+          "vertices": 24
+        },
+        {
+          "mesh": "MOVERS_|_eastward_entry_court",
+          "source": "MOVERS approach gravel",
+          "vertices": 24
+        },
+        {
+          "mesh": "MOVERS_|_course_start_approach",
+          "source": "MOVERS approach gravel",
+          "vertices": 24
+        },
+        {
+          "mesh": "MOVERS_|_Station_observation_path",
+          "source": "MOVERS approach gravel",
+          "vertices": 24
+        }
+      ],
+      "limestone": [
+        {
+          "mesh": "source_ground_plane_and_added_circulation",
+          "source": "W0b sand",
+          "vertices": 24
+        },
+        {
+          "mesh": "source_ground_plane_and_added_circulation_1",
+          "source": "W0b plaza",
+          "vertices": 48
+        },
+        {
+          "mesh": "source_ground_plane_and_added_circulation_2",
+          "source": "W0b path",
+          "vertices": 120
+        },
+        {
+          "mesh": "source_ground_plane_and_added_circulation_3",
+          "source": "W0b trim",
+          "vertices": 3456
+        }
+      ]
+    },
+    "materialsOnly": true,
+    "moversMarkersAndPlatformsUntouched": true,
+    "nativeCollisionChanged": false,
+    "geometryChanged": false
+  },
+  "canopyProof": {
+    "originalTreeRoots": [
+      {
+        "gate": "Movers",
+        "center": [
+          -102.58438535378191,
+          0,
+          -65.84579554331376
+        ],
+        "laneOffset": 7.5843853537819115,
+        "height": 4.149593724840088
+      },
+      {
+        "gate": "Movers",
+        "center": [
+          -101.05503819494818,
+          0,
+          -71.3664012563834
+        ],
+        "laneOffset": 6.055038194948182,
+        "height": 5.23275182171783
+      },
+      {
+        "gate": "Movers",
+        "center": [
+          -108.45789998276551,
+          0,
+          -67.73963441789616
+        ],
+        "laneOffset": 13.457899982765511,
+        "height": 3.849707085946284
+      },
+      {
+        "gate": "Movers",
+        "center": [
+          -109.65581359946124,
+          0,
+          -71.28084825385245
+        ],
+        "laneOffset": 14.65581359946124,
+        "height": 4.343276328989305
+      },
+      {
+        "gate": "Movers",
+        "center": [
+          -84.76823160588741,
+          0,
+          -67.6419581149693
+        ],
+        "laneOffset": 10.231768394112592,
+        "height": 5.038367626581749
+      },
+      {
+        "gate": "Movers",
+        "center": [
+          -88.62049042062833,
+          -1.1102230246251565e-16,
+          -68.94228059429274
+        ],
+        "laneOffset": 6.379509579371671,
+        "height": 4.911039785310277
+      },
+      {
+        "gate": "Movers",
+        "center": [
+          -87.82818511676976,
+          0,
+          -65.344097208214
+        ],
+        "laneOffset": 7.17181488323024,
+        "height": 4.600138151505962
+      },
+      {
+        "gate": "West",
+        "center": [
+          -147.2271814635826,
+          -1.1102230246251565e-16,
+          -8.792894970844792
+        ],
+        "laneOffset": 8.792894970844792,
+        "height": 3.7635783032104886
+      },
+      {
+        "gate": "West",
+        "center": [
+          -150.2835371865803,
+          0,
+          -15.66142608968832
+        ],
+        "laneOffset": 15.66142608968832,
+        "height": 5.18947888505063
+      },
+      {
+        "gate": "West",
+        "center": [
+          -137.73926926111236,
+          0,
+          -12.326980103325624
+        ],
+        "laneOffset": 12.326980103325624,
+        "height": 3.195199400529964
+      },
+      {
+        "gate": "West",
+        "center": [
+          -139.87330800231686,
+          0,
+          -14.75684365259949
+        ],
+        "laneOffset": 14.75684365259949,
+        "height": 3.5473407167737605
+      },
+      {
+        "gate": "West",
+        "center": [
+          -136.80958249991306,
+          0.0274999998509885,
+          14.931025552002538
+        ],
+        "laneOffset": 14.931025552002538,
+        "height": 4.503116577012588
+      },
+      {
+        "gate": "West",
+        "center": [
+          -142.35491972276242,
+          0.0274999998509885,
+          15.397649391087615
+        ],
+        "laneOffset": 15.397649391087615,
+        "height": 4.7617343688645635
+      },
+      {
+        "gate": "West",
+        "center": [
+          -147.14940266395453,
+          0.027499999850988388,
+          15.748802244399267
+        ],
+        "laneOffset": 15.748802244399267,
+        "height": 5.329194596235174
+      },
+      {
+        "gate": "West",
+        "center": [
+          -136.39603000985383,
+          0,
+          11.770962746812147
+        ],
+        "laneOffset": 11.770962746812147,
+        "height": 3.6392055952288502
+      }
+    ],
+    "canopies": [
+      {
+        "center": [
+          -102.58438535378191,
+          0,
+          -65.84579554331376
+        ],
+        "leaves": 1090,
+        "maxRadius": 1.6183415526876344,
+        "clearanceFromRoad": 5.966043801094277
+      },
+      {
+        "center": [
+          -101.05503819494818,
+          0,
+          -71.3664012563834
+        ],
+        "leaves": 1052,
+        "maxRadius": 2.0407732104699536,
+        "clearanceFromRoad": 4.014264984478228
+      },
+      {
+        "center": [
+          -108.45789998276551,
+          0,
+          -67.73963441789616
+        ],
+        "leaves": 1005,
+        "maxRadius": 1.5013857635190508,
+        "clearanceFromRoad": 11.95651421924646
+      },
+      {
+        "center": [
+          -109.65581359946124,
+          0,
+          -71.28084825385245
+        ],
+        "leaves": 1055,
+        "maxRadius": 1.6938777683058288,
+        "clearanceFromRoad": 12.961935831155412
+      },
+      {
+        "center": [
+          -84.76823160588741,
+          0,
+          -67.6419581149693
+        ],
+        "leaves": 1091,
+        "maxRadius": 1.9649633743668822,
+        "clearanceFromRoad": 8.26680501974571
+      },
+      {
+        "center": [
+          -88.62049042062833,
+          -1.1102230246251565e-16,
+          -68.94228059429274
+        ],
+        "leaves": 1132,
+        "maxRadius": 1.915305516271008,
+        "clearanceFromRoad": 4.464204063100663
+      },
+      {
+        "center": [
+          -87.82818511676976,
+          0,
+          -65.344097208214
+        ],
+        "leaves": 1113,
+        "maxRadius": 1.7940538790873253,
+        "clearanceFromRoad": 5.377761004142915
+      }
+    ],
+    "treeTrianglesBefore": 26968,
+    "treeTrianglesAfter": 46760,
+    "limbPositionsIdentical": true
+  },
+  "inSceneMaterials": {
+    "surfaces": {
+      "pasture": [
+        {
+          "mesh": "WIP_precinct_ground",
+          "source": "meadow \u00b7 Continuous gate paving \u00b7 outer verge grass \u00b7 West outworks grass \u00b7 Movers trade finish \u00b7 curtain drain verge \u00b7 curtain footway edge",
+          "vertices": 24
+        }
+      ],
+      "gravel": [
+        {
+          "mesh": "MOVERS_|_gate-to-start_gravel_threshold",
+          "source": "MOVERS approach gravel \u00b7 Continuous gate paving \u00b7 Movers trade finish",
+          "vertices": 24
+        },
+        {
+          "mesh": "MOVERS_|_eastward_entry_court",
+          "source": "MOVERS approach gravel \u00b7 Continuous gate paving \u00b7 Movers trade finish",
+          "vertices": 24
+        },
+        {
+          "mesh": "MOVERS_|_course_start_approach",
+          "source": "MOVERS approach gravel \u00b7 Continuous gate paving \u00b7 Movers trade finish",
+          "vertices": 24
+        },
+        {
+          "mesh": "MOVERS_|_Station_observation_path",
+          "source": "MOVERS approach gravel \u00b7 Continuous gate paving \u00b7 Movers trade finish",
+          "vertices": 24
+        }
+      ],
+      "limestone": [
+        {
+          "mesh": "source_ground_plane_and_added_circulation",
+          "source": "W0b sand \u00b7 Continuous gate paving \u00b7 Movers trade finish \u00b7 curtain footway edge",
+          "vertices": 24
+        },
+        {
+          "mesh": "source_ground_plane_and_added_circulation_1",
+          "source": "W0b plaza \u00b7 Continuous gate paving",
+          "vertices": 48
+        },
+        {
+          "mesh": "source_ground_plane_and_added_circulation_2",
+          "source": "W0b path \u00b7 Continuous gate paving",
+          "vertices": 120
+        },
+        {
+          "mesh": "source_ground_plane_and_added_circulation_3",
+          "source": "W0b trim \u00b7 Continuous gate paving \u00b7 Movers trade finish \u00b7 curtain footway edge",
+          "vertices": 3456
+        }
+      ]
+    },
+    "materialsOnly": true,
+    "moversMarkersAndPlatformsUntouched": true,
+    "nativeCollisionChanged": false,
+    "geometryChanged": false
+  },
+  "views": [
+    {
+      "view": "movers-out",
+      "pose": {
+        "name": "movers-out",
+        "eye": [
+          -95,
+          1.7,
+          -52
+        ],
+        "target": [
+          -95,
+          2.8,
+          -72
+        ],
+        "ground": 0.07000000029802322
+      },
+      "beforeAndAfterImageHashes": {
+        "desktop": [
+          "ba73b2e85972da2f64438fe7e7145a12a3bf1a41644b3f024c3ea26443b029d7",
+          "c28f11bfc29de25b70f3dfee43a9d4fcb9d6e46f52f4d437384beb8492881c7a"
+        ],
+        "portrait": [
+          "fa775e85d9ceefb2a387980dc46f8fe10847ab9012740b5d2bf2eabc895167e0",
+          "3578ca9dde0ac02fe81c21ff21ca45e0dca8858f2c5380553b06944ca72e354d"
+        ]
+      },
+      "judgment": [
+        "W0b-GATE-MOVERS",
+        "outside looking onward",
+        4.4,
+        "Seven layered crowns replace the flattened leaf planes and frame the course without concealing its signs. Pasture color is more varied; the flat middle ground and bright training markers still read as blockout."
+      ]
+    },
+    {
+      "view": "movers-east-pier-inward",
+      "pose": {
+        "name": "movers-east-pier-inward",
+        "eye": [
+          -96,
+          1.77,
+          -56.55
+        ],
+        "target": [
+          -89.61,
+          3.2,
+          -59.91
+        ],
+        "ground": 0.07000000029802322
+      },
+      "beforeAndAfterImageHashes": {
+        "desktop": [
+          "6789079a5c53f75d8db5e1c7f99d379996bc7bcb321c5b471e3034c9bbc9ee16",
+          "9dfbb7debccbb88c74bea63e04c6b6815ef7cd0045c6f261193190917e962ce2"
+        ],
+        "portrait": [
+          "7d955bf9083bdb8632fe6b631ab91f6d78524b3785069aeca5caf02214e83df7",
+          "8ba495249bbd9ab2051aa9b3ec763a019f76de6eb1859b94a0e2f399f5ae5e57"
+        ]
+      },
+      "judgment": null
+    },
+    {
+      "view": "cross-view-42-north-west",
+      "pose": {
+        "name": "cross-view-42-north-west",
+        "eye": [
+          -38.118688994731684,
+          1.79,
+          14.709481463998328
+        ],
+        "target": [
+          -26.444,
+          4.62,
+          22.900000000000002
+        ],
+        "ground": 0.09000000357627869
+      },
+      "beforeAndAfterImageHashes": {
+        "desktop": [
+          "f97530f6461ea1735a8fdfb4d615ac387e7fd2416fbaf32296414dc772cf962d",
+          "3aa908c41afc4233e77c55e57eb912c03d4deaecadd3deee242a6187f3b97fc4"
+        ],
+        "portrait": [
+          "a91224233c6bd689423488cfe06139474cee287fc307f29af9de964c80ed5f6f",
+          "5c70e743d6fc8dbc6c4d601e8af20a6a4d7cbae4fcec5b92bae4f6cf13a24111"
+        ]
+      },
+      "judgment": [
+        "W0b-LOT-42",
+        "north-west",
+        4.6,
+        "The formerly pale seam is now a continuous course of worn limestone. Paving still has weak contact depth and the Hall gable remains visually flat."
+      ]
+    }
+  ]
+}

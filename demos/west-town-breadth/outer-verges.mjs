@@ -85,7 +85,7 @@ function groundColors(base,pockets){
  return {applied,variants:cache.size};
 }
 
-export function dressOuterVerges({scene,base,floorY,excludeGates=new Set()}){
+export function dressOuterVerges({scene,base,floorY,excludeGates=new Set(),moversCrowns=false}){
  const g=new T.Group();g.name='Batched West verge groves and hedge beds';
  const wood=[],pos=[],rgb=[],batches=[];
  function polygon(tone,...pts){
@@ -100,7 +100,7 @@ export function dressOuterVerges({scene,base,floorY,excludeGates=new Set()}){
   for(let i=0;i<a0.length;i+=3)a0.set([tint.r,tint.g,tint.b],i);g.setAttribute('color',new T.BufferAttribute(a0,3));
   wood.push(g);
  };
- const kept=[];
+ const kept=[],newCrowns=[];
  const active=pockets.filter(p=>!excludeGates.has(p.gate));
  for(const p of active){
   const [l,r,b,t]=p.limits,local=[];let fine=0;
@@ -121,11 +121,31 @@ export function dressOuterVerges({scene,base,floorY,excludeGates=new Set()}){
    if(separ-h*.4<3.9)continue;
    const a=V(x,y-.04,z),b0=V(x+.17*h*(seed(k+4)-.5),y+.51*h,z-.081*h),end=V(x-.11*h*(seed(k+9)-.5),y+.83*h,z-.034*h);
    stem(a,b0,h*.036,h*.020,k);stem(b0,end,h*.020,.010,k+7);
+   const layered=moversCrowns&&p.gate==='Movers'; let leafCount=0;
    for(let jj=0;jj<10;jj++){
     const id=k*69+jj*37,ang=jj*2.399963+.34*seed(k),arm=h*(.142+.17*seed(id));
     const tip=V(end.x+arm*Math.cos(ang),y+h*(.61+.34*seed(id+1)),end.z+arm*Math.sin(ang));
     const mid=b0.clone().lerp(end,.07+jj*.075);
     stem(mid,tip,h*.008,.006,id);
+    if(layered){
+     for(let kk=0;kk<120;kk++){
+      const lk=id*67+kk*163,turn=kk*2.399963+.27*seed(lk),u=seed(lk+21)*2-1;
+      const spray=Math.cbrt(seed(lk+40))*h*(.134+.042*seed(id));
+      const radial=Math.sqrt(1-u*u)*spray;
+      const c=V(tip.x+Math.cos(turn)*radial,tip.y+u*spray*.92,tip.z+Math.sin(turn)*radial);
+      const tilt=seed(lk+5)*Math.PI*2;
+      const dir=V(Math.cos(tilt),(seed(lk+6)-.5)*2.18,Math.sin(tilt)).normalize().multiplyScalar(h*(.022+.025*seed(lk+8)));
+      const ort=V(-Math.sin(tilt),.64*(seed(lk+10)-.53),Math.cos(tilt)).normalize().multiplyScalar(dir.length()*.63);
+      const a=c.clone().sub(dir),b=c.clone().add(dir),l=c.clone().add(ort),r=c.clone().sub(ort),fold=c.clone().add(V(0,h*.007,0));
+      if([a,b,l,r,fold].some(v=>Math.hypot(v.x-x,v.z-z)>h*.39||v.y<y+h*.51||v.y>y+h*1.10))continue;
+      const light=(c.y-y)/h;
+      const tone=leafGroups[p.palette][Math.floor(seed(lk+51)*6)].clone().multiplyScalar(.61+.40*light+.17*seed(lk+17));
+      polygon(tone,a,l,fold,l,b,fold);
+      polygon(tone.clone().multiplyScalar(.85),b,r,fold,r,a,fold);
+      leafCount++;
+     }
+     continue;
+    }
     for(let kk=0;kk<37;kk++){
      const lk=id*31+kk*73,a=kk*2.39996,r0=Math.sqrt(seed(lk))*h*(.124+.036*seed(id));
      const c=V(tip.x+Math.cos(a)*r0,tip.y+(seed(lk+2)-.49)*h*.29,tip.z+Math.sin(a)*r0),tilt=seed(lk+3)*Math.PI*2;
@@ -135,6 +155,10 @@ export function dressOuterVerges({scene,base,floorY,excludeGates=new Set()}){
      const col=leafGroups[p.palette][Math.floor(seed(lk+13)*6)];
      polygon(col,a1,l1,f,l1,a2,f);polygon(col.clone().multiplyScalar(.88),a2,l2,f,l2,a1,f);
     }
+   }
+   if(layered){
+    if(leafCount<620)throw Error('Short Movers canopy at '+[x,z,leafCount]);
+    newCrowns.push({center:[x,y,z],leaves:leafCount,maxRadius:h*.39,clearanceFromRoad:separ-h*.39});
    }
    local.push([x,y,z]);kept.push({gate:p.gate,center:[x,y,z],laneOffset:separ,height:h});
   }
@@ -161,5 +185,5 @@ export function dressOuterVerges({scene,base,floorY,excludeGates=new Set()}){
  const wgeo=mergeGeometries(wood);if(!wgeo)throw Error('No original ground for verge trees');
  wood.forEach(a=>a.dispose());product(wgeo,'Tapered limbs');
  scene.add(g);
- return {visualOnly:true,pockets:batches,trees:kept,relief:curtainSlopes(scene),soilTreatment:groundColors(base,active),treeTriangles:lgeo.attributes.position.count/3+wgeo.attributes.position.count/3,draws:4};
+ return {visualOnly:true,pockets:batches,trees:kept,relief:curtainSlopes(scene),soilTreatment:groundColors(base,active),...(moversCrowns?{moversCrowns:newCrowns}:{}),treeTriangles:lgeo.attributes.position.count/3+wgeo.attributes.position.count/3,draws:4};
 }

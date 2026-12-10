@@ -1505,3 +1505,7 @@ Append &movers-full-piers to the W189 joined review. Replace the old plain piers
 ### W191 Range Watercourt roof seats
 
 Append `&range-roof-seats` to the preceding joined review. The Hall and Garden Loft now have closed roof-to-wall returns with solid Hall gable sockets; the Hall no longer draws a second coplanar triangle on either gable. Existing fitted loft slates, chimneys, roof deck vertex positions and ground are retained. See range-roof-seats-proof.json.
+
+### W192 Range and Movers ground joins
+
+Append `&range-movers-ground` to the preceding joined review. Finish the visible pale Range court ground and the flat Movers training-yard verge with world-aligned limestone, worn gravel and pasture materials. Replace the seven Movers crowns with volumetric sprays, using the same limbs and tree centers and keeping all foliage at least 3.9 metres from the cartway axis. Nine original ground meshes are affected inside the two authoring masks; road and course width, station markers, transforms and collision are unchanged. See range-movers-ground-proof.json.
