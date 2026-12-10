@@ -1,0 +1,218 @@
+{
+  "scope": "Park dye-house north street footing and Movers sailmaker canopy on existing lots. Original door, workshop bays, collision and clear approaches remain intact. Matched staged Chromium, not native gameplay. New portrait bytes match the original Chromium harness.",
+  "originalGroundSamples": 1929,
+  "envelopes": {
+    "park": {
+      "lot": 30,
+      "face": "north",
+      "plinthRows": 6,
+      "stones": 93,
+      "apron": 21,
+      "miss": 4,
+      "support": [
+        [
+          -99.84846615069868,
+          0.07199999690055847,
+          35.996829748845755
+        ],
+        [
+          -100.49109809179615,
+          0.012000000104308128,
+          36.004349300505524
+        ],
+        [
+          -100.94285813908394,
+          0.012000000104308128,
+          36.02465870826793
+        ],
+        [
+          -101.33938901490049,
+          0.07199999690055847,
+          35.996646005468754
+        ],
+        [
+          -101.8887377297971,
+          0.012000000104308128,
+          36.02251990876062
+        ],
+        [
+          -102.44341329432763,
+          0.01200000010430824,
+          36.00202883806131
+        ],
+        [
+          -102.92842572717313,
+          0.07199999690055847,
+          35.99803982158832
+        ],
+        [
+          -103.55530539765661,
+          0.012000000104308128,
+          36.0195222594177
+        ],
+        [
+          -104.18010588678143,
+          0.012000000104308128,
+          36.0029118861451
+        ],
+        [
+          -104.73138398835474,
+          0.012000000104308128,
+          36.00692075489604
+        ],
+        [
+          -105.2101615130679,
+          0.07199999690055847,
+          35.99728744771356
+        ],
+        [
+          -108.19211714792581,
+          0.012000000104308017,
+          36.00784539432096
+        ],
+        [
+          -108.8818431299529,
+          0.012000000104308128,
+          36.00949899767541
+        ],
+        [
+          -109.38806943932371,
+          0.012000000104308128,
+          36.01242867912039
+        ],
+        [
+          -109.85988727829694,
+          0.012000000104308128,
+          36.005141227732665
+        ],
+        [
+          -110.51765637344184,
+          0.012000000104308128,
+          36.021064201628015
+        ],
+        [
+          -111.22477689350382,
+          0.012000000104308017,
+          36.02457627061712
+        ],
+        [
+          -111.91543873299199,
+          0.012000000104308128,
+          36.0163286277802
+        ],
+        [
+          -112.59435596106262,
+          0.01200000010430824,
+          36.015219032702845
+        ],
+        [
+          -113.12248637656867,
+          0.012000000104308128,
+          36.003069148586704
+        ],
+        [
+          -113.4579280106297,
+          0.012000000104308128,
+          36.01118780759208
+        ]
+      ],
+      "clearDoorHalfWidth": 1.185,
+      "maxFloorLift": 0.036,
+      "shopOpeningKept": [
+        -3.8,
+        4.0200000000000005,
+        0.92,
+        2.65
+      ],
+      "originalDoorAndStreetKept": true
+    },
+    "movers": {
+      "lot": 19,
+      "face": "west",
+      "bands": 15,
+      "curvedSections": 8,
+      "roofProjection": 0.826,
+      "lowerEdge": 2.7760000000000002,
+      "unchangedWorkshopBays": true,
+      "noStreetPosts": true
+    },
+    "roofRange": {
+      "x0": -2.7144999504089355,
+      "x1": 3.114500045776367,
+      "y0": 2.3989999294281006,
+      "y1": 3.4179999828338623,
+      "z0": -0.05000000074505806,
+      "z1": 0.8259999752044678
+    },
+    "nativeApronMaxRayError": 0,
+    "unmodifiedRoadCentre": true
+  },
+  "views": [
+    {
+      "view": "street-lot-19-west",
+      "pose": {
+        "name": "street-lot-19-west",
+        "eye": [
+          -104,
+          1.712000000104308,
+          -30.25
+        ],
+        "target": [
+          -91,
+          2.85,
+          -40.75
+        ],
+        "ground": 0.012000000104308128
+      },
+      "beforeAndAfterImageHashes": {
+        "desktop": [
+          "8e4f4c166c99f617c29537326bc0ab47e412e19bb85d3df75dbfa6587ec13f7c",
+          "6ff7861dd5cc72ef261e08dbbe41e8eb4e23357949cc3971c932e49413b06b04"
+        ],
+        "portrait": [
+          "2eeaa0c81d06f81eab8a097dce04e4412eb2a9adafd4709a90a2e44e207c76f5",
+          "1df781f9c2bb3b599a7ee395e4d3ed6817d1610b772e53919fa9505b7cdf43e2"
+        ]
+      },
+      "judgment": [
+        "W0b-LOT-19",
+        "west",
+        3.9,
+        "A continuous wall rail and braced curved awning now carry the sailmaker cloth without posts. The two workshop bays remain readable; the broad pale strip across the foreground still looks unfinished."
+      ]
+    },
+    {
+      "view": "street-lot-30-north",
+      "pose": {
+        "name": "street-lot-30-north",
+        "eye": [
+          -96,
+          1.7700000002980232,
+          30.9
+        ],
+        "target": [
+          -106.5,
+          3.22,
+          36
+        ],
+        "ground": 0.07000000029802322
+      },
+      "beforeAndAfterImageHashes": {
+        "desktop": [
+          "b7c0e33f3d6dbccda0e48106a6f0a4b33c29040ffeb1a4fe3d67b99111d6c0b6",
+          "f7d20a730646448fec7b537aaa0f60f8dc7892e8021d2039dbac2a03278c3e24"
+        ],
+        "portrait": [
+          "5d5a97b73208898610c1b2f6c0dd2ca36cbcefdd9bdcb494d6c58be1a3ef53d7",
+          "9fb17f32d6afd1701c213a6a8b756919227903361d57a1833fbf7cce0be1330b"
+        ]
+      },
+      "judgment": [
+        "W0b-LOT-30",
+        "north",
+        4.0,
+        "Stone courses and fitted lime flags tie the dyed-cloth shop into its lane. The cloth-window recess and original arch are both open; the foreground paving break and visible wall mass still need work."
+      ]
+    }
+  ]
+}

@@ -1513,3 +1513,7 @@ Append `&range-movers-ground` to the preceding joined review. Finish the visible
 ### W193 Stable coach and Park Hall working elevations
 
 Append `&stable-park-workfloors` to the preceding joined review. Build the Stable coach south loft out of full-depth louvered recesses, and the Park north hall out of paired leaded work lights in tall masonry bays. Preserve the lower doors, roof decks, native lots and routes. New supported views cover the southeast coach and northwest hall corners. See stable-park-workfloors-proof.json.
+
+### W194 Sailmaker canopy and Park approach footing
+
+Append `&loading-saddles` to the preceding joined review. The sailmaker’s awning now takes tension from full rafters, a wall rail and a closed hem, with no street-side posts. The Park north front now has a stone plinth and shallow flags tied to native floor support, keeping the existing arch, threshold and walking lane. See loading-saddles-proof.json.
