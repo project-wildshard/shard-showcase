@@ -1,3 +1,4 @@
+import {addWaterworkHoods} from './range-waterwork-hoods.mjs';
 import {buildFountainNorthWall} from './range-fountain-roof.mjs';
 import {buildReservoirGallery} from './reservoir-and-sailworks.mjs';
 import {buildRangeGardenLoft} from './range-garden-loft.mjs';
@@ -44,7 +45,7 @@ function courses(d,t,w,yMax,stone,seed,skip){
   }
  }
 }
-function waterWall(d,t,u,w,liquid){
+function waterWall(d,t,u,w,liquid,replaceLip=false){
  const base=C('#777b66'),lip=C('#a5a088'),shade=C('#5d6654');
  // A short monolithic trough and three fitted bowls remain on the lot.
  const a=-w/2,b=w/2,z0=-.13,z1=.37,y0=.095,y1=.77;
@@ -66,12 +67,16 @@ function waterWall(d,t,u,w,liquid){
  }
  const nicheW=w+.28,side=c=>u+c*nicheW/2;
  for(const a of [-1,1])d.box('limestone',.203,2.44,.274,side(a),1.66,.048,lip,t);
- d.add('limestone',prism([[u-nicheW*.62,2.94],[u+nicheW*.62,2.94],[u+nicheW*.53,3.13],[u,3.45],[u-nicheW*.53,3.13]],-.09,.212),lip,t);
- d.box('limestone',w+.16,.208,.16,u,2.85,.074,base,t);
+ const hoodLip=q=>{
+  q.add('limestone',prism([[u-nicheW*.62,2.94],[u+nicheW*.62,2.94],[u+nicheW*.53,3.13],[u,3.45],[u-nicheW*.53,3.13]],-.09,.212),lip,t);
+  q.box('limestone',w+.16,.208,.16,u,2.85,.074,base,t);
+ };
+ if(replaceLip)d.preserveShading(hoodLip,()=>{});
+ else hoodLip(d);
 }
 
 import {hallWestLights,fitHallWest} from './yard-hall-masses.mjs';
-function rangeFace(d,w,h,s,t,liquid,rework=false,hallWork=false,reservoirAndSailworks=false){
+function rangeFace(d,w,h,s,t,liquid,rework=false,hallWork=false,reservoirAndSailworks=false,waterworkHoods=false){
  const base=C(s.base),wall=C(s.wall),oak=C(s.oak),trim=C(s.trim2),paint=C(s.board);
  const windows=rework?[]:s.sets.flatMap((cy,i)=>(i===0&&s.id===38?[-w*.32,w*.32]:[-w*.305,0,w*.305]).map((u,j)=>({u,cy,W:j===1&&s.id===41?1.28:.99,H:i===0?1.41:1.18,i})));
  const lights=hallWork?hallWestLights(w):[];
@@ -89,7 +94,7 @@ function rangeFace(d,w,h,s,t,liquid,rework=false,hallWork=false,reservoirAndSail
  if(s.id===38){
   d.box('limestone',3.55,2,.18,0,2.0,-.59,base.clone().multiplyScalar(.61),t);
   for(const sign of [-1,1])d.box('limestone',.127,1.67,.47,sign*1.56,2.04,-.28,base,t);
-  waterWall(d,t,0,3.1,liquid);
+  waterWall(d,t,0,3.1,liquid,waterworkHoods);
  }
  for(const q of doors){
   d.box('oak',q.w+.08,q.h+.035,.089,q.u,q.y,-.39,oak.clone().multiplyScalar(.73),t);
@@ -98,7 +103,10 @@ function rangeFace(d,w,h,s,t,liquid,rework=false,hallWork=false,reservoirAndSail
   d.box('limestone',q.w+.43,.14,.26,q.u,q.y+q.h*.52,.048,trim,t);
   d.box('limestone',q.w+.27,.111,.38,q.u,q.y-q.h*.50-.037,.097,base,t);
   for(const yy of [q.y-.29,q.y+.36])d.box('iron',q.w-.24,.059,.04,q.u,yy,-.278,base,t);
-  if(s.id===43)sunshade(d,t,q.u,q.w+.71,q.y+q.h*.62,s.id+q.u,paint);
+  if(s.id===43){
+   const tiny=b=>sunshade(b,t,q.u,q.w+.71,q.y+q.h*.62,s.id+q.u,paint);
+   if(waterworkHoods)d.preserveShading(tiny,()=>{});else tiny(d);
+  }
  }
  for(const q of windows){
   d.box('glass',q.W+.033,q.H+.043,.067,q.u,q.cy,-.391,C('#283933'),t);
@@ -187,12 +195,12 @@ function rangeCartSurface(d,floorY){
  }
  return {stones,footing,bounds:[x0,z0,x1,z1],maxRaise:.030};
 }
-export function rebuildRangeWatercourt({scene,base,lots,floorY,fittedRoofs=false,fittedEastRoofs=false,tradeBase=false,pumpNorth=false,hallNorth=false,pumpEast=false,waterCourtFacades=false,tradeEaveBearings=false,rangeGardenLoft=false,outerWorkBays=false,hallWestWorks=false,rangeRoofSeats=false,wardCrossRoofs=false,reservoirAndSailworks=false,fountainQuarter=false}){
+export function rebuildRangeWatercourt({scene,base,lots,floorY,fittedRoofs=false,fittedEastRoofs=false,tradeBase=false,pumpNorth=false,hallNorth=false,pumpEast=false,waterCourtFacades=false,tradeEaveBearings=false,rangeGardenLoft=false,outerWorkBays=false,hallWestWorks=false,rangeRoofSeats=false,wardCrossRoofs=false,reservoirAndSailworks=false,fountainQuarter=false,waterworkHoods=false}){
  const ids=new Set(plans.map(o=>o.id)),counts=new Map(),donor=[];
  base.traverse(o=>{if(o.isMesh&&ids.has(tag(o,base))){const id=tag(o,base);counts.set(id,(counts.get(id)??0)+1);donor.push(o);}});
  if(counts.size!==5)throw Error('Missing watercourt lots in source');
  const tradeFaces=[],pumpNorthWalls=[],hallNorthWalls=[],pumpEastWalls=[],courtWaterWalls=[],gardenLoft=[];
- const outerLoft=[],hallWest=[],fountainNorth=[];
+ const outerLoft=[],hallWest=[],fountainNorth=[],workingHoods=[];
  const d=drafter(),build=[],clock={value:0};
  const pool=new T.MeshPhysicalMaterial({color:0x515f53,roughness:.247,metalness:.19,clearcoat:.61,clearcoatRoughness:.31});
  pool.customProgramCacheKey=()=> 'range-pool-wind-loop-v1';
@@ -220,7 +228,9 @@ export function rebuildRangeWatercourt({scene,base,lots,floorY,fittedRoofs=false
    else if(face===s.face){
     const pump=pumpEast&&s.id===34,water=waterCourtFacades&&(s.id===38||s.id===43);
     const works=hallWestWorks&&s.id===42;
-    const r=rangeFace(d,ww,l.h,s,t,liquid,pump||water,works,reservoirAndSailworks);
+    const r=rangeFace(d,ww,l.h,s,t,liquid,pump||water,works,reservoirAndSailworks,waterworkHoods);
+    if(waterworkHoods&&[38,43].includes(s.id))
+     workingHoods.push(d.preserveShading(()=>{},()=>addWaterworkHoods({d,t,s,w:ww,h:l.h})));
     if(r){if(works)hallWest.push({lot:42,face,...r});else (pump?pumpEastWalls:courtWaterWalls).push(r);}
    }
    else if(tradeBase&&s.id===34&&['west','south'].includes(face))tradeFaces.push(tradeWall(d,ww,l.h,t,s,face,prism));
@@ -242,5 +252,5 @@ export function rebuildRangeWatercourt({scene,base,lots,floorY,fittedRoofs=false
  const triangles=d.attach(g);g.add(waterGroup);
  for(const o of donor)o.visible=false;
  scene.add(g);
- return {...(fountainNorth.length?{fountainNorth}:{}),...(hallWest.length?{hallWest}:{}),...(outerLoft.length?{outerLoft,outerLoftApron}:{}),...(gardenLoft.length?{gardenLoft}:{}),...(courtWaterWalls.length?{courtWaterWalls}:{}),...(pumpEastWalls.length?{pumpEastWalls}:{}),...(hallNorthWalls.length?{hallNorthWalls}:{}),...(pumpNorthWalls.length?{pumpNorthWalls}:{}),...(tradeFaces.length?{tradeFaces}:{}),build,bearings,cartway,route,triangles,waterMeshes:waterGroup.children.length,waterClock:clock,originalMeshes:donor.length,nativeGeometryChanged:false,collidersChanged:false};
+ return {...(workingHoods.length?{workingHoods}:{}),...(fountainNorth.length?{fountainNorth}:{}),...(hallWest.length?{hallWest}:{}),...(outerLoft.length?{outerLoft,outerLoftApron}:{}),...(gardenLoft.length?{gardenLoft}:{}),...(courtWaterWalls.length?{courtWaterWalls}:{}),...(pumpEastWalls.length?{pumpEastWalls}:{}),...(hallNorthWalls.length?{hallNorthWalls}:{}),...(pumpNorthWalls.length?{pumpNorthWalls}:{}),...(tradeFaces.length?{tradeFaces}:{}),build,bearings,cartway,route,triangles,waterMeshes:waterGroup.children.length,waterClock:clock,originalMeshes:donor.length,nativeGeometryChanged:false,collidersChanged:false};
 }

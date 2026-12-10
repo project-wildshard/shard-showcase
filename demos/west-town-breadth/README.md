@@ -1962,3 +1962,12 @@ yards use finer irregular blocks. All six patterns are clipped to their old
 rectangles, and the underlying route, plinth and original landscape stay put.
 Run `node demos/west-town-breadth/civic-paving-layout-test.mjs` for geometry
 checks. See `civic-paving-layout-proof.json` for paired route-level captures.
+
+### Range waterworks weather hoods
+
+Add `&range-waterwork-hoods` to the staged joined-town route. The wall
+fountain gains a continuous shallow metal hood; the reservoir receiving
+doors gain two separate folded hoods. Brackets return to the walls rather
+than adding posts in the lane. Original doors, rooflines and ground remain.
+Run `node demos/west-town-breadth/range-waterwork-hoods-test.mjs` for source
+checks and see `range-waterwork-hoods-proof.json` for matched screenshots.

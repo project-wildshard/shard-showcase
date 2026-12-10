@@ -1,0 +1,280 @@
+{
+  "scope": "Range wall fountain and reservoir receiving hoods, staged browser only",
+  "nativeAssetSHA256": "a44a46cd472c11b2a37b78fbdeda7a6908b6e754af8f4a458a150fb395c0f2f5",
+  "originalRouteProbes": 1929,
+  "fiveCanonicalPortraitsExact": true,
+  "originalWaterAndDoorAxesKept": true,
+  "roofBoundsAndBrackets": [
+    {
+      "lot": 38,
+      "kind": "lead fountain rain hood",
+      "hoods": [
+        {
+          "span": 5.88,
+          "depth": 1.21,
+          "lowerBracket": 2.5740000000000003,
+          "panels": 15,
+          "brackets": 4
+        }
+      ],
+      "withinFrontageSpan": true,
+      "noStreetPosts": true
+    },
+    {
+      "lot": 43,
+      "kind": "reservoir receiving door hoods",
+      "hoods": [
+        {
+          "span": 3.31,
+          "depth": 1.24,
+          "lowerBracket": 2.1039999999999996,
+          "panels": 12,
+          "brackets": 2
+        },
+        {
+          "span": 3,
+          "depth": 1.16,
+          "lowerBracket": 2.1139999999999994,
+          "panels": 11,
+          "brackets": 2
+        }
+      ],
+      "withinFrontageSpan": true,
+      "noStreetPosts": true
+    }
+  ],
+  "tests": {
+    "workingHoods": [
+      {
+        "lot": 38,
+        "kind": "lead fountain rain hood",
+        "hoods": [
+          {
+            "span": 5.88,
+            "depth": 1.21,
+            "lowerBracket": 2.5740000000000003,
+            "panels": 15,
+            "brackets": 4
+          }
+        ],
+        "withinFrontageSpan": true,
+        "noStreetPosts": true
+      },
+      {
+        "lot": 43,
+        "kind": "reservoir receiving door hoods",
+        "hoods": [
+          {
+            "span": 3.31,
+            "depth": 1.24,
+            "lowerBracket": 2.1039999999999996,
+            "panels": 12,
+            "brackets": 2
+          },
+          {
+            "span": 3,
+            "depth": 1.16,
+            "lowerBracket": 2.1139999999999994,
+            "panels": 11,
+            "brackets": 2
+          }
+        ],
+        "withinFrontageSpan": true,
+        "noStreetPosts": true
+      }
+    ],
+    "threeRoofRayHits": [
+      {
+        "x": -41.559999999999995,
+        "z": 41.75,
+        "roofHeight": 3.689305203151851
+      },
+      {
+        "x": -30.44,
+        "z": 38.964,
+        "roofHeight": 3.000369303918186
+      },
+      {
+        "x": -30.44,
+        "z": 45.1812,
+        "roofHeight": 2.9668313712202723
+      }
+    ],
+    "routePoints": 240,
+    "originalRoofAndDoorAxesMatch": true,
+    "originalAssetBufferRetained": true
+  },
+  "cameraSupport": {
+    "town-range": {
+      "name": "town-range",
+      "eye": [
+        -36.25,
+        1.7700000002980234,
+        32.7
+      ],
+      "target": [
+        -36.23,
+        2.58,
+        49.25
+      ],
+      "ground": 0.07000000029802333,
+      "stage": "staged; original floor support"
+    },
+    "town-park": {
+      "name": "town-park",
+      "eye": [
+        -95.12,
+        1.7700000002980232,
+        46.55
+      ],
+      "target": [
+        -95.05,
+        4.13,
+        60
+      ],
+      "ground": 0.07000000029802322,
+      "stage": "staged; original floor support"
+    },
+    "range-reservoir-gallery": {
+      "name": "range-reservoir-gallery",
+      "eye": [
+        -38.12,
+        1.77,
+        36.4
+      ],
+      "target": [
+        -29.6,
+        4.65,
+        41.9
+      ],
+      "ground": 0.07000000029802333
+    },
+    "hall42-north-between": {
+      "name": "hall42-north-between",
+      "eye": [
+        -28.48,
+        1.77,
+        18.5
+      ],
+      "target": [
+        -21.1,
+        2.78,
+        20.4
+      ],
+      "ground": 0.0900000035762788
+    },
+    "range-watercourt-eye": {
+      "name": "range-watercourt-eye",
+      "eye": [
+        -34.16,
+        1.77,
+        43.25
+      ],
+      "target": [
+        -42.33,
+        2.24,
+        41.75
+      ],
+      "ground": 0.07000000029802311
+    }
+  },
+  "frames": {
+    "town-range": {
+      "desktop": {
+        "beforeSHA256": "377c82260482417063f0b90d5e71ee11d15e14e4d302b2ff29e7b553bab66646",
+        "afterSHA256": "b9dfb91521acf7dca24b3c38453f436d8941147044b8fe80b5dbdeb96a75aef5",
+        "over3RgbPixels": 51853,
+        "meanAbsoluteRgbDelta": 3.22731
+      },
+      "portrait": {
+        "beforeSHA256": "96794762f5a2ce29e79d2b9ebf806d62d119099a524e398a013d90d82b6fcbc1",
+        "afterSHA256": "96794762f5a2ce29e79d2b9ebf806d62d119099a524e398a013d90d82b6fcbc1",
+        "over3RgbPixels": 0,
+        "meanAbsoluteRgbDelta": 0.0
+      }
+    },
+    "hall42-north-between": {
+      "desktop": {
+        "beforeSHA256": "b0068692a1782ed6f5db0874936359194bf0c337e6f477f428f5457d11269993",
+        "afterSHA256": "b0068692a1782ed6f5db0874936359194bf0c337e6f477f428f5457d11269993",
+        "over3RgbPixels": 0,
+        "meanAbsoluteRgbDelta": 0.0
+      },
+      "portrait": {
+        "beforeSHA256": "b566943945546f7a0ecdde99cf9e08ba4b8941edd3d674b753f3ca5f7afb93c7",
+        "afterSHA256": "b566943945546f7a0ecdde99cf9e08ba4b8941edd3d674b753f3ca5f7afb93c7",
+        "over3RgbPixels": 0,
+        "meanAbsoluteRgbDelta": 0.0
+      }
+    },
+    "range-reservoir-gallery": {
+      "desktop": {
+        "beforeSHA256": "42bb326e989701b189cda8b7e45d6cb5d4b53f70b055fe5af01316b61410252c",
+        "afterSHA256": "28e96fab37ca6615db16b31aab9cc2823c7b1a47b368589b2b0913a7981d6998",
+        "over3RgbPixels": 17697,
+        "meanAbsoluteRgbDelta": 0.78592
+      },
+      "portrait": {
+        "beforeSHA256": "26b319a2716812e1a0d0b00670dafc1a979dc3a3332b8e6445cbfc6f1f56d8fa",
+        "afterSHA256": "472260f27073c16ffba5a64fc919b52374472fe10d66d58d712f06b200f5d564",
+        "over3RgbPixels": 13135,
+        "meanAbsoluteRgbDelta": 1.83748
+      }
+    },
+    "town-park": {
+      "desktop": {
+        "beforeSHA256": "7594d51ce90a663a5369a55fbd9b64458e3f249081e5a1d0e77b278f570d8510",
+        "afterSHA256": "7594d51ce90a663a5369a55fbd9b64458e3f249081e5a1d0e77b278f570d8510",
+        "over3RgbPixels": 0,
+        "meanAbsoluteRgbDelta": 0.0
+      },
+      "portrait": {
+        "beforeSHA256": "bfbf3a57f3e80e2a93e04889542162ac4b251738eaf6c4b7cb287c183e017995",
+        "afterSHA256": "bfbf3a57f3e80e2a93e04889542162ac4b251738eaf6c4b7cb287c183e017995",
+        "over3RgbPixels": 0,
+        "meanAbsoluteRgbDelta": 0.0
+      }
+    },
+    "range-watercourt-eye": {
+      "desktop": {
+        "beforeSHA256": "23839db0bd31efb8fcb6cce6e2655806640fa553c127f5a663a01369f45652c0",
+        "afterSHA256": "9f6aa965f3f8415a738f3a262b497c254ee85ddb83195dafd87f26d2ede1488f",
+        "over3RgbPixels": 57482,
+        "meanAbsoluteRgbDelta": 3.71423
+      },
+      "portrait": {
+        "beforeSHA256": "59845ca1e66edafe36b358845168cd192a463510536d1524f337e6847ae40e28",
+        "afterSHA256": "dcd914424efd19f56f44aae41779a7b12fc55d4eb9b301cb7e24b9de3367c82a",
+        "over3RgbPixels": 44500,
+        "meanAbsoluteRgbDelta": 9.09255
+      }
+    }
+  },
+  "diagnosticGrades": [
+    {
+      "key": "range-watercourt-eye",
+      "before": 4.4,
+      "after": 4.6,
+      "ledger": false,
+      "why": "One continuous shaped overhang replaces the shallow stone cap and covers the three bowls. Upper glazing and the plaster-to-road transition still look rough."
+    },
+    {
+      "key": "range-reservoir-gallery",
+      "before": 4.4,
+      "after": 4.6,
+      "ledger": false,
+      "why": "The lower doors now read as separate sheltered entries with knee brackets. The large upper gallery and blank wall base still dominate."
+    },
+    {
+      "key": "town-range",
+      "ledger": false,
+      "why": "Both fronts are visible from the wide desktop road seat, whereas the narrower phone view crops them out. Do not raise the route grade."
+    }
+  ],
+  "coverage": {
+    "total": 426,
+    "belowFive": 234,
+    "ungraded": 192,
+    "cleared": 0
+  }
+}
