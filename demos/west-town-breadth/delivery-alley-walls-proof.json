@@ -1,0 +1,139 @@
+{
+  "scope": "Rebuild two opposing ground-storey walls beside the delivery alley with true recessed shutters and louvers, a continuous foundation course and ashlar lintels. Preserve upper openings, existing door axes, original paving and the playable lane width.",
+  "unchangedTownFloorSamples": 1929,
+  "evidence": "matched player-height Chromium and independently repeated original portrait renderer; staged review only",
+  "captures": {
+    "desktop": {
+      "measurements": [
+        {
+          "lot": 15,
+          "face": "south",
+          "foundationBlocks": 59,
+          "apertures": 2,
+          "shutterOrVentSlats": 26,
+          "doorKept": true,
+          "upperCutsKept": true,
+          "maxVisibleProjection": 0.179,
+          "nativeCollisionChanged": false
+        },
+        {
+          "lot": 19,
+          "face": "north",
+          "foundationBlocks": 56,
+          "apertures": 2,
+          "shutterOrVentSlats": 14,
+          "doorKept": true,
+          "upperCutsKept": true,
+          "maxVisibleProjection": 0.179,
+          "nativeCollisionChanged": false
+        }
+      ],
+      "views": [
+        {
+          "view": "cooper16-south-alley",
+          "seat": {
+            "name": "cooper16-south-alley",
+            "eye": [
+              -90,
+              1.712,
+              -46.86
+            ],
+            "target": [
+              -73.28,
+              4.78,
+              -47.955
+            ],
+            "ground": 0.012000000104308128
+          },
+          "beforeSha256": "4beb17480f610146cbe9ce9fc753d323f722bc239eec6d22249d3fc69f024067",
+          "afterSha256": "22f44a5710367580a0f3fb15a2fc2d6fcff67a4d71950cff999fe70d22fa1392"
+        },
+        {
+          "view": "cooper16-south-near",
+          "seat": {
+            "name": "cooper16-south-near",
+            "eye": [
+              -85,
+              1.712,
+              -46.8
+            ],
+            "target": [
+              -74,
+              5.26,
+              -47.94
+            ],
+            "ground": 0.012000000104308128
+          },
+          "beforeSha256": "d399a8df6b4db3d0afe8aee209fc18e15d38efa5c30f64323bba6ffff73b27a2",
+          "afterSha256": "1df4fbf77e3936508c4cec06f1ca042891e6306c08ce16c8116b3507c080d2b0"
+        }
+      ]
+    },
+    "portrait": {
+      "measurements": [
+        {
+          "lot": 15,
+          "face": "south",
+          "foundationBlocks": 59,
+          "apertures": 2,
+          "shutterOrVentSlats": 26,
+          "doorKept": true,
+          "upperCutsKept": true,
+          "maxVisibleProjection": 0.179,
+          "nativeCollisionChanged": false
+        },
+        {
+          "lot": 19,
+          "face": "north",
+          "foundationBlocks": 56,
+          "apertures": 2,
+          "shutterOrVentSlats": 14,
+          "doorKept": true,
+          "upperCutsKept": true,
+          "maxVisibleProjection": 0.179,
+          "nativeCollisionChanged": false
+        }
+      ],
+      "views": [
+        {
+          "view": "cooper16-south-alley",
+          "seat": {
+            "name": "cooper16-south-alley",
+            "eye": [
+              -90,
+              1.712,
+              -46.86
+            ],
+            "target": [
+              -73.28,
+              4.78,
+              -47.955
+            ],
+            "ground": 0.012000000104308128
+          },
+          "beforeSha256": "d9291deeff5e43df94354534ea0978089a2a2db12ca98d4967e1845850d9c6a2",
+          "afterSha256": "84eeb4eeba88511e20575181e01115ba5e5bcba63b8cb4b5dc77e550d0078612"
+        },
+        {
+          "view": "cooper16-south-near",
+          "seat": {
+            "name": "cooper16-south-near",
+            "eye": [
+              -85,
+              1.712,
+              -46.8
+            ],
+            "target": [
+              -74,
+              5.26,
+              -47.94
+            ],
+            "ground": 0.012000000104308128
+          },
+          "beforeSha256": "3b3ee248efad42dec383c9efb3d9b2c7eb847e58c7fdf0a695105c0501c02b16",
+          "afterSha256": "c4ec3f8936b86c31dcf6570cebf9e4832075c29d73198fe4ba784c2b9d0df9b9"
+        }
+      ]
+    }
+  }
+}

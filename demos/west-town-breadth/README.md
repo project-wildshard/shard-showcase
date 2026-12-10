@@ -1375,3 +1375,9 @@ Matched evidence and geometry/material audit: north-service-gallery-proof.json.
 Add &kiln-east-buttresses to the preceding joined review checkpoints. Replace the flat east return of Kiln House 37 with three staggered wall planes, four sloping stone buttresses and five recessed kiln vents. Keep the native roof, north entrance, paths and collision.
 
 Matched evidence and geometry/material audit: kiln-east-buttresses-proof.json.
+
+### W167 Restore four pedestrian openings on the two Movers delivery alley façades
+
+Add &delivery-alley-walls to the preceding joined review checkpoints. Rebuild two opposing ground-storey walls beside the delivery alley with true recessed shutters and louvers, a continuous foundation course and ashlar lintels. Preserve upper openings, existing door axes, original paving and the playable lane width.
+
+Matched evidence and geometry/material audit: delivery-alley-walls-proof.json.
