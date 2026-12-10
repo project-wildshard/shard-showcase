@@ -1,4 +1,6 @@
 export const poses={
+ 'civic35-west-approach':{eye:[-101.5,1.772,34.15],aim:[-91,4.08,41.25],f:70},
+ 'civic32-east-approach':{eye:[-88.5,1.712,47.15],aim:[-99,3.93,54.25],f:70},
  'north12-loft-east':{eye:[-91.85,1.712,-54.84],aim:[-99.36,5.29,-53.88],f:75},
  'north14-loft-east':{eye:[-92.5,1.712,-44.13],aim:[-99.36,5.45,-40.92],f:76},
  'range-berm-crown':{eye:[-35,1.72,147],aim:[-54.7,3.68,161.4],f:78},

@@ -1,0 +1,134 @@
+{
+  "scope": "Rebuild two upper storeys: a canted pottery chamber above its open counters and an arched market exchange with a separate clerestory. Retain both lower arcades, roofs, adjoining faces, doors, road, and native collision.",
+  "nativeFloorSupports": 1929,
+  "mode": "staged Chromium, player-height desktop and phone, not native gameplay",
+  "exactCanonicalPortrait": true,
+  "captures": {
+    "desktop": {
+      "measurements": [
+        {
+          "lot": 32,
+          "face": "east",
+          "design": "canted glazed pottery chamber",
+          "upperOpenings": 7,
+          "lowerArcades": 2,
+          "maximumProjection": 0.36,
+          "roofRetained": true
+        },
+        {
+          "lot": 35,
+          "face": "west",
+          "design": "arched market storey and separate clerestory",
+          "upperOpenings": 6,
+          "lowerArcades": 4,
+          "blocks": 80,
+          "maximumProjection": 0.26,
+          "roofRetained": true
+        }
+      ],
+      "shots": [
+        {
+          "key": "civic35-west-approach",
+          "pose": {
+            "name": "civic35-west-approach",
+            "eye": [
+              -101.5,
+              1.772,
+              34.15
+            ],
+            "target": [
+              -91,
+              4.08,
+              41.25
+            ],
+            "ground": 0.07199999690055847
+          },
+          "prior": "576c3066e329723d6edac9cbcbbd45630c2ee38500c2e1f51519147e28d56c9d",
+          "current": "b244a53eb514ef855893ed6f7903239f1d7e610405f19db5bd5125978090dcfe"
+        },
+        {
+          "key": "civic32-east-approach",
+          "pose": {
+            "name": "civic32-east-approach",
+            "eye": [
+              -88.5,
+              1.712,
+              47.15
+            ],
+            "target": [
+              -99,
+              3.93,
+              54.25
+            ],
+            "ground": 0.012000000104308128
+          },
+          "prior": "a6317a02cb107ce542d6175610e34c970920b2006c839f1f778cd74375dfbd5b",
+          "current": "823647b29b8acad4acd30aa479f5b0a713b360762d76e731ed82b01a0ac1d006"
+        }
+      ]
+    },
+    "portrait": {
+      "measurements": [
+        {
+          "lot": 32,
+          "face": "east",
+          "design": "canted glazed pottery chamber",
+          "upperOpenings": 7,
+          "lowerArcades": 2,
+          "maximumProjection": 0.36,
+          "roofRetained": true
+        },
+        {
+          "lot": 35,
+          "face": "west",
+          "design": "arched market storey and separate clerestory",
+          "upperOpenings": 6,
+          "lowerArcades": 4,
+          "blocks": 80,
+          "maximumProjection": 0.26,
+          "roofRetained": true
+        }
+      ],
+      "shots": [
+        {
+          "key": "civic35-west-approach",
+          "pose": {
+            "name": "civic35-west-approach",
+            "eye": [
+              -101.5,
+              1.772,
+              34.15
+            ],
+            "target": [
+              -91,
+              4.08,
+              41.25
+            ],
+            "ground": 0.07199999690055847
+          },
+          "prior": "3b1c4adcf5cea6d2a2935efa4106a0467f3bbe1eb3bc6eb52502b3ff7d1e70cb",
+          "current": "4dd3ae38bff4f9d6c042994f1b96ab0658184c31fa33f68fa7d4826ec99a7387"
+        },
+        {
+          "key": "civic32-east-approach",
+          "pose": {
+            "name": "civic32-east-approach",
+            "eye": [
+              -88.5,
+              1.712,
+              47.15
+            ],
+            "target": [
+              -99,
+              3.93,
+              54.25
+            ],
+            "ground": 0.012000000104308128
+          },
+          "prior": "08b2b9f827feea0cccb9edd145c13fb4917901c6f0b94bdc8d729ef730728027",
+          "current": "5f3d10bd6a7603562c56f534e77746c584ac97bb853ed0863607f58b33007fc7"
+        }
+      ]
+    }
+  }
+}

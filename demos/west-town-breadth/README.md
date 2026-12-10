@@ -1191,3 +1191,9 @@ Matched browser evidence: north-trade-lofts-proof.json.
 Add &range-berm-footway after the preceding joined review checkpoints. Replace eight faceted shrubs across the Range berm walk with branching foliage and finish the existing south walkway as compressed gravel with fitted stone margins. Keep all existing walking heights and positions.
 
 Matched browser evidence: range-berm-footway-proof.json.
+
+### W136 Park pottery and South Ward market elevations
+
+Add &civic-trade-elevations after the preceding joined review checkpoints. Rebuild two upper storeys: a canted pottery chamber above its open counters and an arched market exchange with a separate clerestory. Retain both lower arcades, roofs, adjoining faces, doors, road, and native collision.
+
+Matched browser evidence: civic-trade-elevations-proof.json.
