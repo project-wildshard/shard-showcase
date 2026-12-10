@@ -965,3 +965,9 @@ Proof and matched photo hashes: ward-courts-proof.json.
 Add &east-gate-masonry to the joined review after the preceding checkpoints. Replace only the East timber header render triangles with a shallow voussoir arch, fitted pier faces and coping. The 12 m opening, original beam clearance minimum and native source stay unchanged.
 
 Matched browser evidence: east-gate-masonry-proof.json.
+
+### W98 Both East Gate walk-up shoulders
+
+Add &east-threshold-setts to the joined review after the preceding checkpoints. Lay stone on both sand shoulders and fit heel stones and recessed channels beside the road. Preserve the original source surface, door axes and all measured route points.
+
+Matched browser evidence: east-threshold-setts-proof.json.
