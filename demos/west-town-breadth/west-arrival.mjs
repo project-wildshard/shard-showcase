@@ -1,4 +1,5 @@
 import {rebuildWestGateGallery} from './west-gate-gallery.mjs';
+import {zipStreetCuts,buildZipLoadingFront} from './arrival-workshop-masses.mjs';
 import * as T from 'three';
 import {drafter,prism,surf} from './rebuilt-block.mjs';
 const C=x=>new T.Color(x);
@@ -12,7 +13,7 @@ const styles={
  west:{tint:'#9e9d85',lower:'#818574',trim:'#a59f85',face:'west return and loading shutters',floor:[4.27,7.91]},
 };
 const rect=(x,y,w,h)=>[[x-w/2,y],[x+w/2,y],[x+w/2,y+h],[x-w/2,y+h]];
-function loft(d,w,t,edge){
+function loft(d,w,t,edge,structured=false,countOnly=false){
  const e=styles[edge],street=edge==='south',receiving=edge==='north',stairs=edge==='east',s=street?31:receiving?61:stairs?93:17;
  const plaster=C(e.tint),stone=C(e.lower),trim=C(e.trim),old=C('#554737'),shadow=C('#3f3d32');
  const win=(x,foot,width,height,door=false)=>({x,foot,width,height,door});
@@ -22,8 +23,10 @@ function loft(d,w,t,edge){
   const xs=street?[-6.02,-2.21,2.18,6.01]:stairs?[-5.55,-2.08,3.94]:receiving?[-5.23,-1.17,4.74]:[-4.21,.81,4.66];
   return xs.map((x,i)=>win(x+(j%2===1?.11:0),y+(stairs&&i===1?.43:0),(stairs&&i===1)?.87:i%2===0?1.52:1.22,stairs&&i===1?1.87:1.58));
  });
- const holes=low.concat(high),shape=new T.Shape(rect(0,0,w,H).map(([x,y])=>V(x,y)));
+ const trimCore=structured&&street;
+ const holes=low.concat(trimCore?high.filter(q=>Math.abs(q.x)>4.5):high),shape=new T.Shape(rect(0,0,w,H).map(([x,y])=>V(x,y)));
  for(const q of holes)shape.holes.push(new T.Path(rect(q.x,q.foot,q.width,q.height).map(([x,y])=>V(x,y))));
+ if(trimCore)shape.holes.push(new T.Path(zipStreetCuts(H).map(([x,y])=>V(x,y))));
  d.add('plaster',new T.ExtrudeGeometry(shape,{depth:.36,bevelEnabled:false}).translate(0,0,-.37),plaster,t,.016);
  const box=(m,w,h,k,x,y,z,c)=>d.box(m,w,h,k,x,y,z,c,t);
  const p=(m,q,a,b,c)=>d.add(m,prism(q,a,b),c,t,.023);
@@ -60,10 +63,14 @@ function loft(d,w,t,edge){
  }
  const xPosts=street?[-w/2+.175,-4.3,0,4.25,w/2-.175]:stairs?[-w/2+.175,-3.34,1.0,5.72,w/2-.175]:[-w/2+.175,-3.85,2.58,w/2-.175];
  for(const y of [3.32,7.57,11.31]){
-  box('oak',w+.039,y===11.31?.203:.171,.229,0,y,.023,old);
+  if(trimCore&&y===7.57){
+   const lo=w/2+.019,edge=4.35;
+   for(const sign of [-1,1])box('oak',lo-edge,.171,.229,sign*(lo+edge)/2,y,.023,old);
+  }else box('oak',w+.039,y===11.31?.203:.171,.229,0,y,.023,old);
   if(y!==7.57)box('limestone',w+.018,.103,.197,0,y-.155,.044,trim);
  }
  for(const x of xPosts){
+  if(trimCore&&Math.abs(x)<4.5)continue;
   box('oak',.221,7.99,.153,x,7.32,.016,old);
   if(Math.abs(x)>w*.40){
    const sign=Math.sign(x);
@@ -71,7 +78,7 @@ function loft(d,w,t,edge){
    d.bar('oak',[x,7.64,.069],[x-sign*1.21,8.78,.065],.124,.078,old,t);
   }
  }
- if(street){
+ if(street&&!countOnly){
   // Small lettering sits above the original street door rather than
   // floating over the windows. This does not move the original doorway.
   const canvas=document.createElement('canvas');canvas.width=512;canvas.height=112;
@@ -82,7 +89,8 @@ function loft(d,w,t,edge){
   const sign=new T.Mesh(new T.PlaneGeometry(2.74,.55),new T.MeshStandardMaterial({map,roughness:.84}));
   sign.position.set(0,3.58,.165);sign.applyMatrix4(t);sign.receiveShadow=true;d.signs.push(sign);
  }
- return {edge,kind:e.face,realOpenings:holes.length,blocks};
+ const loadingFront=trimCore?buildZipLoadingFront({d,t,w,h:H,prism,surf}):null;
+ return {edge,kind:e.face,realOpenings:holes.length+(trimCore?1:0),blocks,...(loadingFront?{loadingFront}:{} )};
 }
 function gateCheeks(d,oldHood=true){
  const ash=C('#978872'),shadow=C('#796c5a'),cap=C('#a79981');
@@ -161,7 +169,7 @@ function floorEdges(d,floorY){
  }
  return {placed,areas};
 }
-export function renovateWestArrival({scene,base,floorY,gallery=false}){
+export function renovateWestArrival({scene,base,floorY,gallery=false,arrivalWorkshopMasses=false}){
  const d=drafter();d.signs=[];
  const stamped=[],retained=[];
  base.traverse(o=>{
@@ -173,7 +181,7 @@ export function renovateWestArrival({scene,base,floorY,gallery=false}){
  if(stamped.length<30||retained.length<3)throw Error('Expected original Zip House faces, deck, door and gate');
  const faces=[];
  for(const [side,w,r,x,z] of [['south',17.99,0,-115,-7.032],['north',17.99,Math.PI,-115,-25.968],['east',18.94,Math.PI/2,-106.025,-16.5],['west',18.94,-Math.PI/2,-123.975,-16.5]]){
-  const m=new T.Matrix4().makeRotationY(r).setPosition(x,0,z);faces.push(loft(d,w,m,side));
+  const m=new T.Matrix4().makeRotationY(r).setPosition(x,0,z);faces.push(arrivalWorkshopMasses&&side==='south'?d.preserveShading(count=>loft(count,w,m,side,false,true),()=>loft(d,w,m,side,true)):loft(d,w,m,side));
  }
  const protectedGround=[];
  for(let x=-146;x<-104;x+=.27)for(const z of [-3.8,0,3.8]){

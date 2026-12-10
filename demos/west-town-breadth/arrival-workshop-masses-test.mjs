@@ -1,0 +1,22 @@
+import assert from 'node:assert/strict';
+import * as T from 'three';
+import {drafter,prism,surf} from './rebuilt-block.mjs';
+import {stableWorkBay,zipStreetCuts,buildZipLoadingFront} from './arrival-workshop-masses.mjs';
+const sceneBounds=(d)=>{
+ const g=new T.Group(),triangles=d.attach(g),b=new T.Box3().setFromObject(g,true);
+ assert(b.min.toArray().concat(b.max.toArray()).every(Number.isFinite));
+ g.traverse(o=>{if(o.isMesh)for(const n of o.geometry.attributes.normal.array)assert(Number.isFinite(n));});
+ return {triangles,min:b.min.toArray(),max:b.max.toArray()};
+};
+const d=drafter(),t=new T.Matrix4().makeTranslation(-19,0,-38.04999923706055);
+const stable=stableWorkBay({d,t,w:17.399999618530273,h:5.25,prism,surf});
+const stableBounds=sceneBounds(d);
+assert(stable.recess>.70&&stable.voussoirs===41&&stable.closed);
+assert(stableBounds.min[0]>-28&&stableBounds.max[0]<-10);
+assert(stableBounds.max[2]<-37.4&&stableBounds.min[1]>=.88&&stableBounds.max[1]<5.28);
+const z=drafter(),M=new T.Matrix4().makeTranslation(-115,0,-7.032);
+const zip=buildZipLoadingFront({d:z,t:M,w:17.99,h:11.70,prism,surf}),zb=sceneBounds(z);
+assert(zipStreetCuts(11.70).every(([x,y])=>Math.abs(x)<4.08&&y>3.96&&y<10));
+assert(zip.originalDoorAndRoofDeckKept&&zip.recess>=.88&&zip.plantedPiers===2);
+assert(zb.min[0]>-120&&zb.max[0]<-110&&zb.max[1]<10.05&&zb.max[2]<-6.5&&zb.min[1]>.001);
+console.log(JSON.stringify({stable,stableBounds,zip,zipBounds:zb},null,2));

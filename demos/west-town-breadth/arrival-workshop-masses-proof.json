@@ -1,0 +1,230 @@
+{
+  "scope": "Stable receiving yard and Zip House approach. Rear cambered canopy and deep hay bay; southern inset loading front and masonry piers. Matched staged Chrome, not native integration.",
+  "independentGeometry": {
+    "stable": {
+      "lot": 7,
+      "side": "rear",
+      "openingWidths": [
+        2.48,
+        4.92,
+        2.17
+      ],
+      "recess": 0.76,
+      "voussoirs": 41,
+      "overhang": 0.572,
+      "closed": true,
+      "lowerFootingAndRoofRetained": true
+    },
+    "stableBounds": {
+      "triangles": {
+        "plaster": 372,
+        "oak": 1120,
+        "limestone": 1176,
+        "tile": 292
+      },
+      "min": [
+        -27.700000762939453,
+        0.8924999833106995,
+        -38.87699890136719
+      ],
+      "max": [
+        -10.300000190734863,
+        5.25,
+        -37.47822189331055
+      ]
+    },
+    "zip": {
+      "lot": 6,
+      "face": "south",
+      "clearWidth": 8.07,
+      "recess": 0.88,
+      "plantedPiers": 2,
+      "verifiedMaxHeight": 9.89,
+      "originalDoorAndRoofDeckKept": true,
+      "liveCollisionChanged": false
+    },
+    "zipBounds": {
+      "triangles": {
+        "plaster": 28,
+        "limestone": 576,
+        "tile": 4,
+        "oak": 1428,
+        "glazedLoft": 720,
+        "iron": 48
+      },
+      "min": [
+        -119.72000122070312,
+        0.03099999949336052,
+        -7.973999977111816
+      ],
+      "max": [
+        -110.36000061035156,
+        9.869999885559082,
+        -6.551000118255615
+      ]
+    }
+  },
+  "stableReceivingBay": {
+    "lot": 7,
+    "side": "rear",
+    "openingWidths": [
+      2.48,
+      4.92,
+      2.17
+    ],
+    "recess": 0.76,
+    "voussoirs": 41,
+    "overhang": 0.572,
+    "closed": true,
+    "lowerFootingAndRoofRetained": true
+  },
+  "zipStreetLoading": {
+    "lot": 6,
+    "face": "south",
+    "clearWidth": 8.07,
+    "recess": 0.88,
+    "plantedPiers": 2,
+    "verifiedMaxHeight": 9.89,
+    "originalDoorAndRoofDeckKept": true,
+    "liveCollisionChanged": false
+  },
+  "nativeAssetSHA256": "a44a46cd472c11b2a37b78fbdeda7a6908b6e754af8f4a458a150fb395c0f2f5",
+  "canonicalPortraitPixelsMatch": true,
+  "routeSupports": 1929,
+  "strictCoverage": {
+    "total": 422,
+    "belowFive": 226,
+    "ungraded": 196,
+    "cleared": 0
+  },
+  "visualReview": {
+    "stable-rear-corner": {
+      "lot": 7,
+      "finding": "The closed receiving bay and curved hood replace the shallow identical windows and straight fascia, with visibly deeper light and shadow. The neighboring west wall and pale ground apron remain unfinished.",
+      "ledger": false
+    },
+    "west-zip-street": {
+      "lot": 6,
+      "finding": "The recessed two-storey loading front and full-height planted piers give the facade a clear structural center. The static orange lower doorway still reads as a placeholder and the complete roof is cropped.",
+      "ledger": false
+    },
+    "assessment": "Meaningful structural changes in two districts; no whole-view or quality-tier promotion from partial coverage."
+  },
+  "cameraSupport": {
+    "town-park": {
+      "name": "town-park",
+      "eye": [
+        -95.12,
+        1.7700000002980232,
+        46.55
+      ],
+      "target": [
+        -95.05,
+        4.13,
+        60
+      ],
+      "ground": 0.07000000029802322,
+      "stage": "staged; original floor support"
+    },
+    "west-zip-street": {
+      "name": "west-zip-street",
+      "eye": [
+        -112.6,
+        1.79,
+        1.57
+      ],
+      "target": [
+        -115,
+        4.48,
+        -10.5
+      ],
+      "ground": 0.0560000017285347
+    },
+    "stable-west-face": {
+      "name": "stable-west-face",
+      "eye": [
+        -34,
+        1.7,
+        -44.7
+      ],
+      "target": [
+        -27.5,
+        2.7,
+        -47.1
+      ],
+      "ground": 0.05000000074505817
+    },
+    "stable-rear-corner": {
+      "name": "stable-rear-corner",
+      "eye": [
+        -31.7,
+        1.7,
+        -35.9
+      ],
+      "target": [
+        -25.3,
+        2.65,
+        -39.8
+      ],
+      "ground": 0.05000000074505806
+    }
+  },
+  "frames": {
+    "stable-rear-corner": {
+      "desktop": {
+        "before": "90c10ee62f7ff33c1aa0111b3dc5f93552db5bc5d2baca5d1c1f4d600ba5c8ca",
+        "after": "47b137309774207662c412dc8998e287775ce6e3652476b013527f20d7bc35dd",
+        "over3RgbPixels": 81209,
+        "meanDelta8bit": 3.7506
+      },
+      "portrait": {
+        "before": "d544579152e1703ef60dd90400517499eb78b25773463419480d05a0752742bb",
+        "after": "b7b4d6b1446a9ffd29d74dff0e8f0d274f62adfff80e830c881f55ba0728ee66",
+        "over3RgbPixels": 64979,
+        "meanDelta8bit": 8.9864
+      }
+    },
+    "west-zip-street": {
+      "desktop": {
+        "before": "6fead5f5e63dd852bda4672a3d6b5c893905b89626abdc715055d9395b157272",
+        "after": "7f870da9c6687a7576822eebff0e9a26db35e053a67f4034426684e46398449a",
+        "over3RgbPixels": 220861,
+        "meanDelta8bit": 13.2062
+      },
+      "portrait": {
+        "before": "828ccf67aaf356ab0658959504aa420954bad7414b9f8bee5c40f222d543e122",
+        "after": "77a7f6b3c73d872d311483c74c1b5341e8618c9db5fa5df4b92d995e9c61571f",
+        "over3RgbPixels": 136955,
+        "meanDelta8bit": 30.3687
+      }
+    },
+    "stable-west-face": {
+      "desktop": {
+        "before": "0e48deab535cc4a64967653cc2691042821ccfaef1da8d3d468e542a01a2cfd0",
+        "after": "0e48deab535cc4a64967653cc2691042821ccfaef1da8d3d468e542a01a2cfd0",
+        "over3RgbPixels": 0,
+        "meanDelta8bit": 0.0
+      },
+      "portrait": {
+        "before": "3dac0962452c21249cdba4559b53387656855f64d5a9c0b21e406cf0393bc9ab",
+        "after": "3dac0962452c21249cdba4559b53387656855f64d5a9c0b21e406cf0393bc9ab",
+        "over3RgbPixels": 0,
+        "meanDelta8bit": 0.0
+      }
+    },
+    "town-park": {
+      "desktop": {
+        "before": "d76c58f5954322c0232e6ab9d3e37a2776cd9f44c3c131f4dc4e580f6e9fa371",
+        "after": "d76c58f5954322c0232e6ab9d3e37a2776cd9f44c3c131f4dc4e580f6e9fa371",
+        "over3RgbPixels": 0,
+        "meanDelta8bit": 0.0
+      },
+      "portrait": {
+        "before": "8d130a981ff6181598a3e18dc157e0a71de38cdaacbe9587272d8016453181c5",
+        "after": "8d130a981ff6181598a3e18dc157e0a71de38cdaacbe9587272d8016453181c5",
+        "over3RgbPixels": 0,
+        "meanDelta8bit": 0.0
+      }
+    }
+  }
+}

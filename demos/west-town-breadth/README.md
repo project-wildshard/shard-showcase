@@ -1666,3 +1666,19 @@ Use the existing `park28-north-east-review`, `park-28-east-court`, and
 `park30-north-east-review` views at the same camera heights with both
 flags states. The original ground and staged Chromium results are
 recorded in `park-lane-massing-proof.json`.
+
+## W209: Stable receiving yard and West Arrival
+
+Append `&arrival-workshop-masses` to the existing joined-town flags.
+The Stable rear face replaces the straight fascia and shallow window row
+with three deep masonry pockets, a broad closed hay-loading bay, and a
+cambered rain hood. At West Arrival, Zip House has a deep, two-storey
+street loading front between tapered limestone piers, replacing the four
+central upper windows. Lower openings, the original door and deck, the
+Stable roof, native copies, and the public route remain unchanged.
+
+Run `node demos/west-town-breadth/arrival-workshop-masses-test.mjs`.
+The source check measures each envelope against fixed access limits.
+Matched staged views use `stable-rear-corner` and `west-zip-street`.
+See `arrival-workshop-masses-proof.json` for the browser receipt under
+the same flags and original player-height camera support.
