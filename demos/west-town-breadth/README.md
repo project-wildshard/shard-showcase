@@ -1952,3 +1952,13 @@ gatehouse fronts. Both grade smoothly to zero beyond the square.
 No lights, meshes, post-processing pass or collision changes are added.
 See `civic-court-bounce-proof.json` for matched evidence and run
 `node demos/west-town-breadth/civic-court-bounce-test.mjs` for scope checks.
+
+### Civic Square paving layout
+
+Use `&civic-paving-layout` in the staged joined-town civic review. The west
+and east procession runs have small cart setts between separate flagstone
+paths; two monument landings fan outward in granite courses; the shelter
+yards use finer irregular blocks. All six patterns are clipped to their old
+rectangles, and the underlying route, plinth and original landscape stay put.
+Run `node demos/west-town-breadth/civic-paving-layout-test.mjs` for geometry
+checks. See `civic-paving-layout-proof.json` for paired route-level captures.

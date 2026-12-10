@@ -1,4 +1,5 @@
 import * as T from 'three';
+import {civicLayout,area} from './civic-paving-layout.mjs';
 
 const rand=k=>{const r=Math.sin(k*83.173+17.27)*31877.31;return r-Math.floor(r);};
 const zones=[
@@ -33,7 +34,7 @@ material.onBeforeCompile=s=>{
  `);
 };
 
-export function fitCivicSquare({scene,base,floorY}){
+export function fitCivicSquare({scene,base,floorY,newLayout=false}){
  const P=[],C=[],up=new T.Vector3(0,1,0);
  const faces=[],support=[];let missing=0,maxLift=0;
  const pos=(p,color)=>{
@@ -59,9 +60,35 @@ export function fitCivicSquare({scene,base,floorY}){
   const tint=new T.Color(base),mortar=new T.Color(bed),major0=rotate?z0:x0,major1=rotate?z1:x1,minor0=rotate?x0:z0,minor1=rotate?x1:z1;
   const map=(a,b)=>rotate?[b,a]:[a,b];
   let stones=0;
+  const plan=newLayout?civicLayout(id,[x0,x1,z0,z1]):null;
   // A segmented bed follows the measured floor, even where underlying original pavers vary.
   for(let z=z0;z<z1-.001;z+=.52)for(let x=x0;x<x1-.001;x+=.52)
    if(!patch([x,Math.min(x+.52,x1),z,Math.min(z+.52,z1)],mortar,.014))missing++;
+  if(plan){
+   const colors={walk:'#a69b83',edge:'#5a625d',field:'#9b9180',setts:'#777672',court:'#827a68'};
+   let planArea=0;
+   for(const {poly,stone,tone,id} of plan.cells){
+    planArea+=area(poly);
+    const c=new T.Color(colors[stone]).multiplyScalar(tone);
+    const mid=poly.reduce((p,[x,z])=>[p[0]+x,p[1]+z],[0,0]).map(x=>x/poly.length);
+    const height=.028+.007*rand(id+11);
+    const yAt=([x,z],lift)=>{const y=floorY(x,z);return y===null?null:[x,y+lift,z];};
+    const inset=stone==='edge'?.043:.058;
+    const low=poly.map(([x,z])=>yAt([x+(mid[0]-x)*inset*.29,z+(mid[1]-z)*inset*.29],.017));
+    const top=poly.map(([x,z])=>yAt([x+(mid[0]-x)*inset,z+(mid[1]-z)*inset],height));
+    const ctr=yAt(mid,height+.001);
+    if(!ctr||top.some(p=>!p)||low.some(p=>!p)){missing++;continue;}
+    for(let k=0;k<poly.length;k++){
+     const j=(k+1)%poly.length;
+     tri(ctr,top[k],top[j],c.clone().multiplyScalar(.975+.04*rand(id+k*19)));
+     quad(top[k],low[k],low[j],top[j],c.clone().multiplyScalar(.68+.16*rand(id+2*k)));
+    }
+    stones++;maxLift=Math.max(maxLift,height+.001);
+    if(stones%31===1)support.push(mid);
+   }
+   faces.push({id,bounds:[x0,x1,z0,z1],stones,layout:plan.kind,coverage:+(planArea/((x1-x0)*(z1-z0))).toFixed(4)});
+   continue;
+  }
   for(let b=minor0,row=0;b<minor1-.085;row++){
    const edge=row===0||minor1-b<course*1.25;
    const bend=Math.min(minor1,b+(edge?course*.61:course*(.91+.18*rand(978*i+33*row))));

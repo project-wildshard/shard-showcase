@@ -1,0 +1,698 @@
+{
+  "scope": "New processional paving layout, monument fans and shelter courts for Civic Square. Staged browser only.",
+  "nativeAssetSHA256": "a44a46cd472c11b2a37b78fbdeda7a6908b6e754af8f4a458a150fb395c0f2f5",
+  "originalRouteProbes": 1929,
+  "allCanonicalPortraitsExact": true,
+  "parkControlMaxPixelTolerance": 32,
+  "receipt": {
+    "visualOnly": true,
+    "planBounds": [
+      -56,
+      -16,
+      -20,
+      20
+    ],
+    "faces": [
+      {
+        "id": "west processional walk",
+        "bounds": [
+          -55.5,
+          -39.65,
+          -3.86,
+          3.86
+        ],
+        "stones": 462,
+        "layout": "cross-set carriage lane and wide flagstone walks",
+        "coverage": 1
+      },
+      {
+        "id": "east processional walk",
+        "bounds": [
+          -28.28,
+          -16.45,
+          -3.86,
+          3.86
+        ],
+        "stones": 345,
+        "layout": "cross-set carriage lane and wide flagstone walks",
+        "coverage": 1
+      },
+      {
+        "id": "north monument landing",
+        "bounds": [
+          -39.65,
+          -28.28,
+          -6.11,
+          -3.82
+        ],
+        "stones": 94,
+        "layout": "granite fan with three dark stone arcs",
+        "coverage": 0.9994
+      },
+      {
+        "id": "south monument landing",
+        "bounds": [
+          -39.65,
+          -28.28,
+          3.82,
+          6.11
+        ],
+        "stones": 94,
+        "layout": "granite fan with three dark stone arcs",
+        "coverage": 0.9994
+      },
+      {
+        "id": "north civic shelter court",
+        "bounds": [
+          -52.65,
+          -37.15,
+          -15.08,
+          -8.3
+        ],
+        "stones": 496,
+        "layout": "close-set irregular working court",
+        "coverage": 0.9999
+      },
+      {
+        "id": "south civic shelter court",
+        "bounds": [
+          -45.72,
+          -32.65,
+          8.43,
+          15.03
+        ],
+        "stones": 424,
+        "layout": "close-set irregular working court",
+        "coverage": 0.9999
+      },
+      {
+        "id": "east waiting apron",
+        "bounds": [
+          -25.35,
+          -16.55,
+          8.46,
+          15.62
+        ],
+        "stones": 383
+      },
+      {
+        "id": "north vendor apron",
+        "bounds": [
+          -27.22,
+          -20.78,
+          -9.06,
+          -4.25
+        ],
+        "stones": 167
+      },
+      {
+        "id": "west plinth collar",
+        "bounds": [
+          -39.65,
+          -36.5,
+          -3.82,
+          3.82
+        ],
+        "stones": 69
+      },
+      {
+        "id": "east plinth collar",
+        "bounds": [
+          -31.5,
+          -28.28,
+          -3.82,
+          3.82
+        ],
+        "stones": 73
+      },
+      {
+        "id": "north plinth collar",
+        "bounds": [
+          -36.5,
+          -31.5,
+          -3.82,
+          -2.51
+        ],
+        "stones": 26
+      },
+      {
+        "id": "south plinth collar",
+        "bounds": [
+          -36.5,
+          -31.5,
+          2.51,
+          3.82
+        ],
+        "stones": 25
+      },
+      {
+        "id": "north board approach",
+        "bounds": [
+          -36.98,
+          -34.99,
+          -16.3,
+          -6.18
+        ],
+        "stones": 87
+      }
+    ],
+    "ashlar": 82,
+    "plinthBounds": [
+      [
+        -36.5,
+        0,
+        -2.5
+      ],
+      [
+        -31.5,
+        1.2999999523162842,
+        2.5
+      ]
+    ],
+    "groundTriangles": 52922,
+    "missing": 0,
+    "checked": 112,
+    "maxLift": 0.043,
+    "triangles": 54962,
+    "draws": 1
+  },
+  "tests": {
+    "zones": [
+      {
+        "id": "west processional walk",
+        "bounds": [
+          -55.5,
+          -39.65,
+          -3.86,
+          3.86
+        ],
+        "stones": 462,
+        "layout": "cross-set carriage lane and wide flagstone walks",
+        "coverage": 1
+      },
+      {
+        "id": "east processional walk",
+        "bounds": [
+          -28.28,
+          -16.45,
+          -3.86,
+          3.86
+        ],
+        "stones": 345,
+        "layout": "cross-set carriage lane and wide flagstone walks",
+        "coverage": 1
+      },
+      {
+        "id": "north monument landing",
+        "bounds": [
+          -39.65,
+          -28.28,
+          -6.11,
+          -3.82
+        ],
+        "stones": 94,
+        "layout": "granite fan with three dark stone arcs",
+        "coverage": 0.9994
+      },
+      {
+        "id": "south monument landing",
+        "bounds": [
+          -39.65,
+          -28.28,
+          3.82,
+          6.11
+        ],
+        "stones": 94,
+        "layout": "granite fan with three dark stone arcs",
+        "coverage": 0.9994
+      },
+      {
+        "id": "north civic shelter court",
+        "bounds": [
+          -52.65,
+          -37.15,
+          -15.08,
+          -8.3
+        ],
+        "stones": 496,
+        "layout": "close-set irregular working court",
+        "coverage": 0.9999
+      },
+      {
+        "id": "south civic shelter court",
+        "bounds": [
+          -45.72,
+          -32.65,
+          8.43,
+          15.03
+        ],
+        "stones": 424,
+        "layout": "close-set irregular working court",
+        "coverage": 0.9999
+      }
+    ],
+    "totalCells": 1915,
+    "probes": [
+      {
+        "zone": "west processional walk",
+        "x": -53.1225,
+        "y": 0.09000000357627869,
+        "z": -2.1616
+      },
+      {
+        "zone": "west processional walk",
+        "x": -53.1225,
+        "y": 0.09000000357627869,
+        "z": 1.3896000000000002
+      },
+      {
+        "zone": "west processional walk",
+        "x": -49.3185,
+        "y": 0.09000000357627869,
+        "z": -2.1616
+      },
+      {
+        "zone": "west processional walk",
+        "x": -49.3185,
+        "y": 0.09000000357627869,
+        "z": 1.3896000000000002
+      },
+      {
+        "zone": "west processional walk",
+        "x": -45.039,
+        "y": 0.09000000357627869,
+        "z": -2.1616
+      },
+      {
+        "zone": "west processional walk",
+        "x": -45.039,
+        "y": 0.09000000357627858,
+        "z": 1.3896000000000002
+      },
+      {
+        "zone": "west processional walk",
+        "x": -41.710499999999996,
+        "y": 0.09000000357627858,
+        "z": -2.1616
+      },
+      {
+        "zone": "west processional walk",
+        "x": -41.710499999999996,
+        "y": 0.09000000357627869,
+        "z": 1.3896000000000002
+      },
+      {
+        "zone": "east processional walk",
+        "x": -26.5055,
+        "y": 0.09000000357627869,
+        "z": -2.1616
+      },
+      {
+        "zone": "east processional walk",
+        "x": -26.5055,
+        "y": 0.09000000357627869,
+        "z": 1.3896000000000002
+      },
+      {
+        "zone": "east processional walk",
+        "x": -23.6663,
+        "y": 0.09000000357627869,
+        "z": -2.1616
+      },
+      {
+        "zone": "east processional walk",
+        "x": -23.6663,
+        "y": 0.09000000357627869,
+        "z": 1.3896000000000002
+      },
+      {
+        "zone": "east processional walk",
+        "x": -20.4722,
+        "y": 0.09000000357627869,
+        "z": -2.1616
+      },
+      {
+        "zone": "east processional walk",
+        "x": -20.4722,
+        "y": 0.09000000357627869,
+        "z": 1.3896000000000002
+      },
+      {
+        "zone": "east processional walk",
+        "x": -17.9879,
+        "y": 0.0989999994635582,
+        "z": -2.1616
+      },
+      {
+        "zone": "east processional walk",
+        "x": -17.9879,
+        "y": 0.0989999994635582,
+        "z": 1.3896000000000002
+      },
+      {
+        "zone": "north monument landing",
+        "x": -37.9445,
+        "y": 0.0900000035762788,
+        "z": -5.6062
+      },
+      {
+        "zone": "north monument landing",
+        "x": -37.9445,
+        "y": 0.09000000357627869,
+        "z": -4.5527999999999995
+      },
+      {
+        "zone": "north monument landing",
+        "x": -35.2157,
+        "y": 0.09000000357627869,
+        "z": -5.6062
+      },
+      {
+        "zone": "north monument landing",
+        "x": -35.2157,
+        "y": 0.09000000357627869,
+        "z": -4.5527999999999995
+      },
+      {
+        "zone": "north monument landing",
+        "x": -32.1458,
+        "y": 0.09000000357627869,
+        "z": -5.6062
+      },
+      {
+        "zone": "north monument landing",
+        "x": -32.1458,
+        "y": 0.09000000357627869,
+        "z": -4.5527999999999995
+      },
+      {
+        "zone": "north monument landing",
+        "x": -29.7581,
+        "y": 0.09000000357627869,
+        "z": -5.6062
+      },
+      {
+        "zone": "north monument landing",
+        "x": -29.7581,
+        "y": 0.09000000357627869,
+        "z": -4.5527999999999995
+      },
+      {
+        "zone": "south monument landing",
+        "x": -37.9445,
+        "y": 0.09000000357627869,
+        "z": 4.3238
+      },
+      {
+        "zone": "south monument landing",
+        "x": -37.9445,
+        "y": 0.09000000357627869,
+        "z": 5.3772
+      },
+      {
+        "zone": "south monument landing",
+        "x": -35.2157,
+        "y": 0.09000000357627869,
+        "z": 4.3238
+      },
+      {
+        "zone": "south monument landing",
+        "x": -35.2157,
+        "y": 0.09000000357627869,
+        "z": 5.3772
+      },
+      {
+        "zone": "south monument landing",
+        "x": -32.1458,
+        "y": 0.09000000357627869,
+        "z": 4.3238
+      },
+      {
+        "zone": "south monument landing",
+        "x": -32.1458,
+        "y": 0.09000000357627858,
+        "z": 5.3772
+      },
+      {
+        "zone": "south monument landing",
+        "x": -29.7581,
+        "y": 0.09000000357627869,
+        "z": 4.3238
+      },
+      {
+        "zone": "south monument landing",
+        "x": -29.7581,
+        "y": 0.09000000357627869,
+        "z": 5.3772
+      },
+      {
+        "zone": "north civic shelter court",
+        "x": -50.324999999999996,
+        "y": 0.09000000357627869,
+        "z": -13.5884
+      },
+      {
+        "zone": "north civic shelter court",
+        "x": -50.324999999999996,
+        "y": 0.09000000357627869,
+        "z": -10.4696
+      },
+      {
+        "zone": "north civic shelter court",
+        "x": -46.605,
+        "y": 0.09000000357627869,
+        "z": -13.5884
+      },
+      {
+        "zone": "north civic shelter court",
+        "x": -46.605,
+        "y": 0.09000000357627869,
+        "z": -10.4696
+      },
+      {
+        "zone": "north civic shelter court",
+        "x": -42.42,
+        "y": 0.09000000357627869,
+        "z": -13.5884
+      },
+      {
+        "zone": "north civic shelter court",
+        "x": -42.42,
+        "y": 0.09000000357627869,
+        "z": -10.4696
+      },
+      {
+        "zone": "north civic shelter court",
+        "x": -39.165,
+        "y": 0.09000000357627869,
+        "z": -13.5884
+      },
+      {
+        "zone": "north civic shelter court",
+        "x": -39.165,
+        "y": 0.09000000357627869,
+        "z": -10.4696
+      },
+      {
+        "zone": "south civic shelter court",
+        "x": -43.759499999999996,
+        "y": 0.09000000357627869,
+        "z": 9.882
+      },
+      {
+        "zone": "south civic shelter court",
+        "x": -43.759499999999996,
+        "y": 0.09000000357627869,
+        "z": 12.918
+      },
+      {
+        "zone": "south civic shelter court",
+        "x": -40.622699999999995,
+        "y": 0.09000000357627858,
+        "z": 9.882
+      },
+      {
+        "zone": "south civic shelter court",
+        "x": -40.622699999999995,
+        "y": 0.09000000357627869,
+        "z": 12.918
+      },
+      {
+        "zone": "south civic shelter court",
+        "x": -37.0938,
+        "y": 0.09000000357627869,
+        "z": 9.882
+      },
+      {
+        "zone": "south civic shelter court",
+        "x": -37.0938,
+        "y": 0.09000000357627858,
+        "z": 12.918
+      },
+      {
+        "zone": "south civic shelter court",
+        "x": -34.3491,
+        "y": 0.09000000357627858,
+        "z": 9.882
+      },
+      {
+        "zone": "south civic shelter court",
+        "x": -34.3491,
+        "y": 0.09000000357627858,
+        "z": 12.918
+      }
+    ],
+    "baselineTriangles": 65300,
+    "nextTriangles": 54962,
+    "visualOnly": true
+  },
+  "cameraSupport": {
+    "town-park": {
+      "name": "town-park",
+      "eye": [
+        -95.12,
+        1.7700000002980232,
+        46.55
+      ],
+      "target": [
+        -95.05,
+        4.13,
+        60
+      ],
+      "ground": 0.07000000029802322,
+      "stage": "staged; original floor support"
+    },
+    "plaza-north-shelters": {
+      "name": "plaza-north-shelters",
+      "eye": [
+        -50.1,
+        1.79,
+        -7.5
+      ],
+      "target": [
+        -39.6,
+        2.64,
+        -13.2
+      ],
+      "ground": 0.09000000357627869
+    },
+    "plaza-center-ground": {
+      "name": "plaza-center-ground",
+      "eye": [
+        -39.3,
+        1.78,
+        3.8
+      ],
+      "target": [
+        -32,
+        2.64,
+        0.74
+      ],
+      "ground": 0.09000000357627858
+    },
+    "civic-entry": {
+      "name": "civic-entry",
+      "eye": [
+        -52,
+        1.7,
+        0.65
+      ],
+      "target": [
+        -28.8,
+        4.01,
+        -0.91
+      ],
+      "ground": 0.09000000357627869
+    }
+  },
+  "frames": {
+    "civic-entry": {
+      "desktop": {
+        "beforeSHA256": "556d3d67856cbc270278372deb8a7e2ddc763b538f9c6fc14b4434a136dddee1",
+        "afterSHA256": "bc47ddcc2a1c245cf3a30e27334b0ae361ddabd961bcbe0bbbfda026b448f507",
+        "over3RgbPixels": 241572,
+        "meanAbsoluteRgbDelta": 5.8965
+      },
+      "portrait": {
+        "beforeSHA256": "bd1cd4c61f2685402e00436898f96c85bb3a9fe3cdefc84086991cce4224f18c",
+        "afterSHA256": "75abe49a7f8ed7af8fb7499fa6760e3fd0588f31d21370be851ad3247ace48ac",
+        "over3RgbPixels": 97890,
+        "meanAbsoluteRgbDelta": 7.33142
+      }
+    },
+    "plaza-center-ground": {
+      "desktop": {
+        "beforeSHA256": "5cde0ac46bce970577cd85b9fd321a65adb67522c4262e9eb813e3fe854873bc",
+        "afterSHA256": "d7499653d6013e7e5199d0285f89ddab1fae71113790f85edc26cd3ea167603d",
+        "over3RgbPixels": 76916,
+        "meanAbsoluteRgbDelta": 1.7092
+      },
+      "portrait": {
+        "beforeSHA256": "036f856a9a686c86deba95569ca20d1b19d34913b157fe23f88d2265424dc98b",
+        "afterSHA256": "e53c40eb72015ef4e5488b53399a92c40c9bfa75adddf2db19ff83d7191f2e5f",
+        "over3RgbPixels": 3399,
+        "meanAbsoluteRgbDelta": 0.22113
+      }
+    },
+    "plaza-north-shelters": {
+      "desktop": {
+        "beforeSHA256": "7d912ad2e511ec7c1f968e7fab020b7de7e3e21008746aed64a0cb4436cc597b",
+        "afterSHA256": "47aee341cb5ef6bd747f94380ccaca23f472a7778328451b29a37be4285d9ba7",
+        "over3RgbPixels": 181141,
+        "meanAbsoluteRgbDelta": 3.26636
+      },
+      "portrait": {
+        "beforeSHA256": "ff452047c58ebd3ab97edffe51650ef4a7d12ae91691ae85133cdcd92c0b25cb",
+        "afterSHA256": "05f18872fb5785f5361661f79c63ab80834ba26a4a5a60da069ba8a1173d1683",
+        "over3RgbPixels": 88307,
+        "meanAbsoluteRgbDelta": 5.21818
+      }
+    },
+    "town-park": {
+      "desktop": {
+        "beforeSHA256": "7594d51ce90a663a5369a55fbd9b64458e3f249081e5a1d0e77b278f570d8510",
+        "afterSHA256": "7594d51ce90a663a5369a55fbd9b64458e3f249081e5a1d0e77b278f570d8510",
+        "over3RgbPixels": 0,
+        "meanAbsoluteRgbDelta": 0.0
+      },
+      "portrait": {
+        "beforeSHA256": "bfbf3a57f3e80e2a93e04889542162ac4b251738eaf6c4b7cb287c183e017995",
+        "afterSHA256": "bfbf3a57f3e80e2a93e04889542162ac4b251738eaf6c4b7cb287c183e017995",
+        "over3RgbPixels": 0,
+        "meanAbsoluteRgbDelta": 0.0
+      }
+    }
+  },
+  "grades": [
+    {
+      "key": "civic-entry",
+      "facet": "arrival",
+      "ledger": true,
+      "before": 4.2,
+      "after": 4.7,
+      "why": "A banded carriageway reads from walking height and separates smaller dark setts from pale pedestrian flags; the distant monument and surrounding roofs still feel flat."
+    },
+    {
+      "key": "plaza-center-ground",
+      "facet": "center",
+      "ledger": false,
+      "before": 4.3,
+      "after": 4.3,
+      "why": "The original near plinth collar dominates this close camera and only the far pavement changes."
+    },
+    {
+      "key": "plaza-north-shelters",
+      "facet": "north perimeter",
+      "ledger": true,
+      "before": 4.2,
+      "after": 4.5,
+      "why": "Irregular setts make the market court distinct from the approach and better seat the stall. The simple timber structure still reads as placeholder."
+    }
+  ],
+  "coverage": {
+    "total": 426,
+    "belowFive": 234,
+    "ungraded": 192,
+    "cleared": 0
+  }
+}
