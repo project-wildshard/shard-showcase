@@ -971,3 +971,9 @@ Matched browser evidence: east-gate-masonry-proof.json.
 Add &east-threshold-setts to the joined review after the preceding checkpoints. Lay stone on both sand shoulders and fit heel stones and recessed channels beside the road. Preserve the original source surface, door axes and all measured route points.
 
 Matched browser evidence: east-threshold-setts-proof.json.
+
+### W99 East Gate threshold seam and outer verges
+
+Add &east-gate-verges to the joined review after the preceding checkpoints. Bridge the visible source join with shallow dressed setts. Use feathered soil and grass colour on the original exterior banks, with grass and stones outside the public passage.
+
+Matched browser evidence: east-gate-verges-proof.json.
