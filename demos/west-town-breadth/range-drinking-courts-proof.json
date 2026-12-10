@@ -1,0 +1,135 @@
+{
+  "scope": "Rebuild the water houses' upper fronts with stepped masses and stone-lined recesses. Keep the original fountain and doors, roofs, grade and source collision.",
+  "unchangedTownFloorSamples": 1929,
+  "evidence": "matched Chromium at original player support; exact phone check; staged not native gameplay",
+  "captures": {
+    "desktop": {
+      "measurements": [
+        {
+          "lot": 38,
+          "face": "east",
+          "openings": 5,
+          "structuralCourses": 96,
+          "roofRetained": true,
+          "originalWaterFeatureKept": true,
+          "maxProjection": 0.311,
+          "lowerDoorsRetained": 0
+        },
+        {
+          "lot": 43,
+          "face": "west",
+          "openings": 10,
+          "structuralCourses": 96,
+          "roofRetained": true,
+          "originalWaterFeatureKept": true,
+          "maxProjection": 0.311,
+          "lowerDoorsRetained": 2
+        }
+      ],
+      "views": [
+        {
+          "view": "fountain38-south-east",
+          "seat": {
+            "name": "fountain38-south-east",
+            "eye": [
+              -32.28837302903237,
+              1.770000000298023,
+              51.83761543394987
+            ],
+            "target": [
+              -42.7,
+              4.38,
+              46.8
+            ],
+            "ground": 0.07000000029802311
+          },
+          "beforeSha256": "52556cba2556c7aef313977170d29c955a4777d43be462a5e79808d1d18c2eb7",
+          "afterSha256": "45cd104f22341a809bb4dfbe78913dec19c7a4b01fad2baa69353c261b92af3b"
+        },
+        {
+          "view": "reservoir43-south-west",
+          "seat": {
+            "name": "reservoir43-south-west",
+            "eye": [
+              -39.71162697096763,
+              1.7700000002980234,
+              53.33761543394987
+            ],
+            "target": [
+              -29.3,
+              4.47,
+              48.3
+            ],
+            "ground": 0.07000000029802333
+          },
+          "beforeSha256": "3e0726f73c54caa2ffd0ee1f8cf194857a5ff85a86b3ab6a188108bdf97943b3",
+          "afterSha256": "5cc01f91d2baa74781726e9c30bca8f2dad67cbb96af654273728b7daf20493d"
+        }
+      ]
+    },
+    "portrait": {
+      "measurements": [
+        {
+          "lot": 38,
+          "face": "east",
+          "openings": 5,
+          "structuralCourses": 96,
+          "lowerDoorsRetained": 0,
+          "roofRetained": true,
+          "originalWaterFeatureKept": true,
+          "maxProjection": 0.311
+        },
+        {
+          "lot": 43,
+          "face": "west",
+          "openings": 10,
+          "structuralCourses": 96,
+          "lowerDoorsRetained": 2,
+          "roofRetained": true,
+          "originalWaterFeatureKept": true,
+          "maxProjection": 0.311
+        }
+      ],
+      "views": [
+        {
+          "view": "fountain38-south-east",
+          "seat": {
+            "name": "fountain38-south-east",
+            "eye": [
+              -32.28837302903237,
+              1.770000000298023,
+              51.83761543394987
+            ],
+            "target": [
+              -42.7,
+              4.38,
+              46.8
+            ],
+            "ground": 0.07000000029802311
+          },
+          "beforeSha256": "5bb3be22046ca92a10cc6d01464d55ceb029773dafcbe2db09c1703109d89f00",
+          "afterSha256": "999c373d8a1c572967c0e8647133f83acf8ed7182f38b3e0342396536c8480d6"
+        },
+        {
+          "view": "reservoir43-south-west",
+          "seat": {
+            "name": "reservoir43-south-west",
+            "eye": [
+              -39.71162697096763,
+              1.7700000002980234,
+              53.33761543394987
+            ],
+            "target": [
+              -29.3,
+              4.47,
+              48.3
+            ],
+            "ground": 0.07000000029802333
+          },
+          "beforeSha256": "f6203e1195310874126a7b2b73c13103cf387bcadcd7428eaf1ee859d18d9719",
+          "afterSha256": "3bde2e48129ce88b1fd63af6b54c41b4d0efb98b605c129faa4e6dd68f136c8c"
+        }
+      ]
+    }
+  }
+}

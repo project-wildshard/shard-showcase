@@ -1,3 +1,4 @@
+import {groundWaterCourtFace} from './range-drinking-courts.mjs';
 import {pumpUpperWorks} from './south-trade-masses.mjs';
 import {carveRangeHallNorth} from './range-hall-return.mjs';
 import {buildPumpHouseNorthBase} from './pump-north-front.mjs';
@@ -111,7 +112,7 @@ function rangeFace(d,w,h,s,t,liquid,rework=false){
    d.add('limestone',prism([[q.u-q.W*.70,q.cy+.59],[q.u+q.W*.70,q.cy+.59],[q.u,q.cy+.825]],-.074,.163),tcol,t);
   }else d.box('limestone',q.W+.208,.091,.224,q.u,q.cy+q.H*.5+.038,.028,tcol,t);
  }
- if(rework)return pumpUpperWorks({d,t,w,h,prism});
+ if(rework)return s.id===34?pumpUpperWorks({d,t,w,h,prism}):groundWaterCourtFace({d,t,w,h,s,prism});
  for (const y of [Math.min(h-.12,3.65),h-.087])d.box('oak',w+.08,.134,.223,0,y,.017,oak,t);
  for(const k of [-1,1])for(let j=0;j<h/.45-1;j++){
   const side=k*(w/2-.112-(j%2)*.066);
@@ -176,11 +177,11 @@ function rangeCartSurface(d,floorY){
  }
  return {stones,footing,bounds:[x0,z0,x1,z1],maxRaise:.030};
 }
-export function rebuildRangeWatercourt({scene,base,lots,floorY,fittedRoofs=false,fittedEastRoofs=false,tradeBase=false,pumpNorth=false,hallNorth=false,pumpEast=false}){
+export function rebuildRangeWatercourt({scene,base,lots,floorY,fittedRoofs=false,fittedEastRoofs=false,tradeBase=false,pumpNorth=false,hallNorth=false,pumpEast=false,waterCourtFacades=false}){
  const ids=new Set(plans.map(o=>o.id)),counts=new Map(),donor=[];
  base.traverse(o=>{if(o.isMesh&&ids.has(tag(o,base))){const id=tag(o,base);counts.set(id,(counts.get(id)??0)+1);donor.push(o);}});
  if(counts.size!==5)throw Error('Missing watercourt lots in source');
- const tradeFaces=[],pumpNorthWalls=[],hallNorthWalls=[],pumpEastWalls=[];
+ const tradeFaces=[],pumpNorthWalls=[],hallNorthWalls=[],pumpEastWalls=[],courtWaterWalls=[];
  const d=drafter(),build=[],clock={value:0};
  const pool=new T.MeshPhysicalMaterial({color:0x515f53,roughness:.247,metalness:.19,clearcoat:.61,clearcoatRoughness:.31});
  pool.customProgramCacheKey=()=> 'range-pool-wind-loop-v1';
@@ -203,7 +204,11 @@ export function rebuildRangeWatercourt({scene,base,lots,floorY,fittedRoofs=false
     ['north',Math.PI,cx,l.z0+.4,w],['south',0,cx,l.z1-.4,w],['east',Math.PI*.5,l.x1-.4,cz,k],['west',-Math.PI*.5,l.x0+.4,cz,k]
   ]){
    const t=new T.Matrix4().makeRotationY(yaw).setPosition(x,0,z);
-   if(face===s.face){const r=rangeFace(d,ww,l.h,s,t,liquid,pumpEast&&s.id===34);if(r)pumpEastWalls.push(r);}
+   if(face===s.face){
+    const pump=pumpEast&&s.id===34,water=waterCourtFacades&&(s.id===38||s.id===43);
+    const r=rangeFace(d,ww,l.h,s,t,liquid,pump||water);
+    if(r)(pump?pumpEastWalls:courtWaterWalls).push(r);
+   }
    else if(tradeBase&&s.id===34&&['west','south'].includes(face))tradeFaces.push(tradeWall(d,ww,l.h,t,s,face,prism));
    else if(pumpNorth&&s.id===34&&face==='north')frontWall(d,ww,l.h,t,s,{doors:true,back:true,foundation:(...args)=>pumpNorthWalls.push({lot:s.id,face,doorAt:[x,z],...buildPumpHouseNorthBase(...args)})});
    else if(hallNorth&&s.id===42&&face==='north')hallNorthWalls.push(carveRangeHallNorth({d,t,l,s,w:ww,prism}));
@@ -221,5 +226,5 @@ export function rebuildRangeWatercourt({scene,base,lots,floorY,fittedRoofs=false
  const triangles=d.attach(g);g.add(waterGroup);
  for(const o of donor)o.visible=false;
  scene.add(g);
- return {...(pumpEastWalls.length?{pumpEastWalls}:{}),...(hallNorthWalls.length?{hallNorthWalls}:{}),...(pumpNorthWalls.length?{pumpNorthWalls}:{}),...(tradeFaces.length?{tradeFaces}:{}),build,bearings,cartway,route,triangles,waterMeshes:waterGroup.children.length,waterClock:clock,originalMeshes:donor.length,nativeGeometryChanged:false,collidersChanged:false};
+ return {...(courtWaterWalls.length?{courtWaterWalls}:{}),...(pumpEastWalls.length?{pumpEastWalls}:{}),...(hallNorthWalls.length?{hallNorthWalls}:{}),...(pumpNorthWalls.length?{pumpNorthWalls}:{}),...(tradeFaces.length?{tradeFaces}:{}),build,bearings,cartway,route,triangles,waterMeshes:waterGroup.children.length,waterClock:clock,originalMeshes:donor.length,nativeGeometryChanged:false,collidersChanged:false};
 }

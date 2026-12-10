@@ -1239,3 +1239,9 @@ Matched scene evidence: park-drying-oriel-proof.json.
 Add &town-street-links to the preceding joined review checkpoints. Join the pump-sawyer cross lane and both inner West Gate shoulders with stone fitted to original ground. Do not move the road, original piers, or collision.
 
 Matched scene evidence: town-street-links-proof.json.
+
+### W144 Range fountain and reservoir public elevations
+
+Add &range-drinking-courts to the preceding joined review checkpoints. Rebuild the water houses' upper fronts with stepped masses and stone-lined recesses. Keep the original fountain and doors, roofs, grade and source collision.
+
+Matched scene evidence: range-drinking-courts-proof.json.
