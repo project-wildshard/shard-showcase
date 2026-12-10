@@ -1233,3 +1233,9 @@ Matched scene evidence: south-trade-masses-proof.json.
 Add &park-drying-oriel to the preceding joined review checkpoints. Rebuild the upper Park south return as a two-storey canted drying bay with differently deep glazed and louvred slots. Keep the roof, masonry entrance, two service cuts, and native geometry.
 
 Matched scene evidence: park-drying-oriel-proof.json.
+
+### W143 South cross lane and West Gate shoulders
+
+Add &town-street-links to the preceding joined review checkpoints. Join the pump-sawyer cross lane and both inner West Gate shoulders with stone fitted to original ground. Do not move the road, original piers, or collision.
+
+Matched scene evidence: town-street-links-proof.json.
