@@ -1,0 +1,407 @@
+{
+  "scope": "Projected the existing inner civic gatehouse apertures as a stone watch oriel and timber tally gallery, with side returns and hood covers. Retained native gate passage, footprints, roofs and playable geometry. Matched walking-height staged Chromium.",
+  "nativeAssetSHA256": "a44a46cd472c11b2a37b78fbdeda7a6908b6e754af8f4a458a150fb395c0f2f5",
+  "routeProbeSamples": 1929,
+  "canonicalPortraitMatches": true,
+  "geometryTest": [
+    {
+      "id": 8,
+      "bounds": [
+        [
+          -2.447000026702881,
+          3.1700000762939453,
+          -0.36400002241134644
+        ],
+        [
+          1.7669999599456787,
+          8.406000137329102,
+          0.7639999985694885
+        ]
+      ],
+      "triangles": {
+        "oak": 428,
+        "limestone": 876,
+        "glass": 48,
+        "iron": 72,
+        "tile": 192
+      },
+      "unchangedDeckHeight": 11,
+      "alignedGlazedRays": [
+        [
+          -0.6,
+          1.22,
+          -0.6650000214576721,
+          -0.23500001430511475
+        ],
+        [
+          -0.6,
+          1.49,
+          -0.6650000214576721,
+          -0.23500001430511475
+        ],
+        [
+          -0.6,
+          1.73,
+          -0.6650000214576721,
+          -0.23500001430511475
+        ],
+        [
+          -0.31,
+          1.22,
+          0.005000004544854386,
+          0.4350000023841858
+        ],
+        [
+          -0.31,
+          1.49,
+          0.005000004544854386,
+          0.4350000023841858
+        ],
+        [
+          -0.31,
+          1.73,
+          0.005000004544854386,
+          0.4350000023841858
+        ],
+        [
+          0.31,
+          1.22,
+          0.005000004544854386,
+          0.435000002384186
+        ],
+        [
+          0.31,
+          1.49,
+          0.005000004544854386,
+          0.4350000023841858
+        ],
+        [
+          0.31,
+          1.73,
+          0.005000004544854386,
+          0.435000002384186
+        ],
+        [
+          0.61,
+          1.22,
+          -0.6650000214576726,
+          -0.23500001430511475
+        ],
+        [
+          0.61,
+          1.49,
+          -0.6650000214576726,
+          -0.2350000143051143
+        ],
+        [
+          0.61,
+          1.73,
+          -0.6650000214576721,
+          -0.2350000143051143
+        ]
+      ],
+      "clearanceRays": 25,
+      "proof": {
+        "kind": "carved pointed stone loggia",
+        "windows": 3,
+        "openingWidth": 3.72,
+        "openingHeight": 4.129999999999999,
+        "setback": 0.665,
+        "projection": 0.334,
+        "existingLowerDoorAndRoofRetained": true,
+        "profile": "stone watch oriel",
+        "shift": 0.43,
+        "perimeter": 27,
+        "ribs": 45,
+        "lowestNewY": 3.305,
+        "originalFootprintAndRoofRetained": true
+      }
+    },
+    {
+      "id": 9,
+      "bounds": [
+        [
+          -2.015000104904175,
+          3.4200000762939453,
+          -0.15400002896785736
+        ],
+        [
+          2.375,
+          7.816999912261963,
+          1.1180000305175781
+        ]
+      ],
+      "triangles": {
+        "oak": 1060,
+        "limestone": 20,
+        "glass": 64,
+        "iron": 144,
+        "tile": 192
+      },
+      "unchangedDeckHeight": 11,
+      "alignedGlazedRays": [
+        [
+          -0.6,
+          1.22,
+          -0.6650000214576721,
+          -0.02500002086162567
+        ],
+        [
+          -0.6,
+          1.49,
+          -0.6650000214576726,
+          -0.02500002086162567
+        ],
+        [
+          -0.6,
+          1.73,
+          -0.6650000214576726,
+          -0.02500002086162567
+        ],
+        [
+          -0.31,
+          1.22,
+          -0.5649999976158138,
+          0.07500000298023224
+        ],
+        [
+          -0.31,
+          1.49,
+          -0.5649999976158147,
+          0.07500000298023224
+        ],
+        [
+          -0.31,
+          1.73,
+          -0.5649999976158138,
+          0.07500000298023224
+        ],
+        [
+          0.31,
+          1.22,
+          -0.5649999976158142,
+          0.07500000298023246
+        ],
+        [
+          0.31,
+          1.49,
+          -0.5649999976158142,
+          0.07500000298023202
+        ],
+        [
+          0.31,
+          1.73,
+          -0.5649999976158142,
+          0.07500000298023202
+        ],
+        [
+          0.61,
+          1.22,
+          -0.5649999976158142,
+          0.07500000298023224
+        ],
+        [
+          0.61,
+          1.49,
+          -0.5649999976158142,
+          0.07500000298023246
+        ],
+        [
+          0.61,
+          1.73,
+          -0.5649999976158142,
+          0.07500000298023246
+        ]
+      ],
+      "clearanceRays": 25,
+      "proof": {
+        "kind": "canted timber watch gallery",
+        "windows": 4,
+        "openingWidth": 3.94,
+        "openingHeight": 3.3900000000000006,
+        "setback": 0.665,
+        "projection": 0.478,
+        "existingLowerDoorAndRoofRetained": true,
+        "profile": "weathered timber tally gallery",
+        "shift": 0.64,
+        "perimeter": 27,
+        "ribs": 50,
+        "lowestNewY": 3.5299999999999994,
+        "originalFootprintAndRoofRetained": true
+      }
+    }
+  ],
+  "scene": [
+    {
+      "lot": 8,
+      "face": "south",
+      "kind": "carved pointed stone loggia",
+      "windows": 3,
+      "openingWidth": 3.72,
+      "openingHeight": 4.129999999999999,
+      "setback": 0.665,
+      "projection": 0.334,
+      "existingLowerDoorAndRoofRetained": true,
+      "profile": "stone watch oriel",
+      "shift": 0.43,
+      "perimeter": 27,
+      "ribs": 45,
+      "lowestNewY": 3.305,
+      "originalFootprintAndRoofRetained": true
+    },
+    {
+      "lot": 9,
+      "face": "north",
+      "kind": "canted timber watch gallery",
+      "windows": 4,
+      "openingWidth": 3.94,
+      "openingHeight": 3.3900000000000006,
+      "setback": 0.665,
+      "projection": 0.478,
+      "existingLowerDoorAndRoofRetained": true,
+      "profile": "weathered timber tally gallery",
+      "shift": 0.64,
+      "perimeter": 27,
+      "ribs": 50,
+      "lowestNewY": 3.5299999999999994,
+      "originalFootprintAndRoofRetained": true
+    }
+  ],
+  "cameraSupport": {
+    "street-lot-08-south": {
+      "eye": [
+        -12.5,
+        1.7820000022649765,
+        6
+      ],
+      "target": [
+        -12.5,
+        3.22,
+        -7
+      ],
+      "fov": 66,
+      "ground": 0.0820000022649765
+    },
+    "street-lot-09-north": {
+      "eye": [
+        -12.5,
+        1.7820000022649765,
+        -6
+      ],
+      "target": [
+        -12.5,
+        3.22,
+        7
+      ],
+      "fov": 66,
+      "ground": 0.0820000022649765
+    },
+    "town-range": {
+      "eye": [
+        -36.25,
+        1.7700000002980234,
+        32.7
+      ],
+      "target": [
+        -36.23,
+        2.58,
+        49.25
+      ],
+      "ground": 0.07000000029802333
+    }
+  },
+  "frames": {
+    "street-lot-08-south": {
+      "desktop": {
+        "beforeSHA256": "b44f415a9b0a308d83643fb01bf5036c1ff8c56973c007aa7078aa8051d3ec0b",
+        "afterSHA256": "29217f5119269b04bea34f82409a70b8c87fc00166262eecbd4c14f98df0407f",
+        "changedRgbPixels": 32368,
+        "exactRgbUnchanged": false,
+        "bounds": [
+          231,
+          156,
+          716,
+          495
+        ]
+      },
+      "portrait": {
+        "beforeSHA256": "64ff15cc59d82e5483b9aa45478a3ace96d9dc242b3bdd1a4edc679fa8ed9e8e",
+        "afterSHA256": "d55c534ecdad40b33f278939a620de2c777e72c196f4f1d15e1bbeb095e5af4e",
+        "changedRgbPixels": 33855,
+        "exactRgbUnchanged": false,
+        "bounds": [
+          53,
+          160,
+          273,
+          414
+        ]
+      }
+    },
+    "street-lot-09-north": {
+      "desktop": {
+        "beforeSHA256": "649dada4bd04c8f82e759bd78334e19e5f6cb58a0dbd3812b6f21f0f266b0960",
+        "afterSHA256": "dd965e49bbdce48f70b96ed29faa7d77446e1c2dcb46922b510b711cccb1d3e5",
+        "changedRgbPixels": 24123,
+        "exactRgbUnchanged": false,
+        "bounds": [
+          549,
+          172,
+          1279,
+          562
+        ]
+      },
+      "portrait": {
+        "beforeSHA256": "d9ad61a9ade73d21487e9d50525d4c2d9216a51b3f92aa7740edab0d437bc1b3",
+        "afterSHA256": "ec274a0128c0a47f9b70f013f8a32581fd8ce68524eadb5378979c428673737d",
+        "changedRgbPixels": 25354,
+        "exactRgbUnchanged": false,
+        "bounds": [
+          101,
+          177,
+          304,
+          372
+        ]
+      }
+    },
+    "town-range": {
+      "desktop": {
+        "beforeSHA256": "9061e153e3b5b518092a9ee509567787452ee13c262f606274038ab0fa29c346",
+        "afterSHA256": "9061e153e3b5b518092a9ee509567787452ee13c262f606274038ab0fa29c346",
+        "changedRgbPixels": 0,
+        "exactRgbUnchanged": true,
+        "bounds": null
+      },
+      "portrait": {
+        "beforeSHA256": "d787552bd2094e0e2f3f18cb2ad49b80f97e43eab487c0251259d4ecfcfa3725",
+        "afterSHA256": "d787552bd2094e0e2f3f18cb2ad49b80f97e43eab487c0251259d4ecfcfa3725",
+        "changedRgbPixels": 0,
+        "exactRgbUnchanged": true,
+        "bounds": null
+      }
+    }
+  },
+  "regrades": [
+    {
+      "lot": "W0b-LOT-08",
+      "facet": "south",
+      "key": "street-lot-08-south",
+      "before": 4.0,
+      "after": 4.2,
+      "reason": "The pointed stone bay now projects beyond the wall and has a deep bed and rain hood. The tower remains largely rectilinear."
+    },
+    {
+      "lot": "W0b-LOT-09",
+      "facet": "north",
+      "key": "street-lot-09-north",
+      "before": 4.0,
+      "after": 4.3,
+      "reason": "A dark timber bay now has visible mass and support instead of a flush arched frame. The upper tower and broad rectangle of paving still look unfinished."
+    }
+  ],
+  "coverage": {
+    "total": 426,
+    "belowFive": 234,
+    "ungraded": 192,
+    "cleared": 0
+  }
+}
