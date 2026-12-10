@@ -1,6 +1,7 @@
 import * as T from 'three';
 import {drafter,prism,surf,tag} from './rebuilt-block.mjs';
 import {chamberPlans,chamberProfile,carveWatchChamber} from './civic-watch-chambers.mjs';
+import {laneLoggias,laneLoggiaCut,cutLaneLoggia} from './civic-lane-loggias.mjs';
 import {addCivicLaneBase} from './civic-lane-bases.mjs';
 import {towerWorkOpenings,workCut,buildTowerWorkBay,seatedFlanks} from './outer-work-bays.mjs';
 const C=v=>new T.Color(v);
@@ -12,23 +13,25 @@ const arch=(x,b,w,shoulder)=>{
  return p;
 };
 const stoneTones=['#a09780','#9a8d76','#a99b7d','#938c77','#a29883','#b09b77'];
-function elevation(d,{w,h,id,face,frame,workBays=false,laneBases=null,watchChambers=false}){
+function elevation(d,{w,h,id,face,frame,workBays=false,laneBases=null,watchChambers=false,laneLoggiasEnabled=false}){
  const civic=face==='west',lane=id===8?face==='south':face==='north',primary=civic||lane;
  const limestone=C(id===8?'#a39b82':'#a49b89'),shade=C('#6e6654'),oak=C('#494039');
  const floorSplit=lane&&laneBases?1.17+6*(h-1.17)/26:0;
  const door=(lane?[{x:civic?-.28:.56,w:1.58,b:.064,shoulder:1.92,door:true}]:[]);
  const tiers=civic?[[3.15,1.09],[5.77,1.16],[8.36,1.33]]:lane?[[4.37,.84],[7.0,1.04],[9.05,1.06]]:[[3.68,.67],[7.22,.78],[9.06,.73]];
  const chambers=watchChambers&&civic?chamberPlans[id].map(q=>({...q,chamber:true})):[];
+ const laneLoggia=lane&&laneLoggiasEnabled?{...laneLoggias[id],laneLoggia:true}:null;
  const openings=door.concat(tiers.flatMap(([b,w],i)=>{
-  if(chambers.length&&i<2)return [];
+  if((chambers.length||laneLoggia)&&i<2)return [];
   const xx=civic?(i===2&&id===9?[0]:[-w*1.73,w*1.73]):lane?[-w*1.32,w*1.32]:face==='east'&&i===1?[-1.02,1.02]:[0];
   return xx.map(x=>({x,b,w,shoulder:b+(civic?.99:.78),door:false}));
  }));
  openings.push(...chambers);
+ if(laneLoggia)openings.push(laneLoggia);
  const work=workBays?towerWorkOpenings(w,id,face):[];openings.push(...work);
  const v=(x,y)=>new T.Vector2(x,y);
  const profile=new T.Shape([v(-w/2,floorSplit),v(w/2,floorSplit),v(w/2,h),v(-w/2,h)]);
- for(const q of openings)if(!floorSplit||!q.door)profile.holes.push(new T.Path((q.chamber?chamberProfile(q):q.workBay?workCut(q):arch(q.x,q.b,q.w,q.shoulder)).map(p=>v(...p))));
+ for(const q of openings)if(!floorSplit||!q.door)profile.holes.push(new T.Path((q.chamber?chamberProfile(q):q.laneLoggia?laneLoggiaCut(q):q.workBay?workCut(q):arch(q.x,q.b,q.w,q.shoulder)).map(p=>v(...p))));
  d.add('limestone',new T.ExtrudeGeometry(profile,{depth:.47,bevelEnabled:false}).translate(0,0,-.48),shade.clone().lerp(limestone,.63),frame,.013);
  const poly=(m,p,a,z,c)=>d.add(m,prism(p,a,z),c,frame,.023);
  const box=(m,w,h,k,x,y,z,c)=>d.box(m,w,h,k,x,y,z,c,frame);
@@ -56,8 +59,9 @@ function elevation(d,{w,h,id,face,frame,workBays=false,laneBases=null,watchChamb
    x=end+.011;
   }
  }
- const rooms=[];
+ const rooms=[];let laneGallery=null;
  for(const [index,q] of openings.entries()){
+  if(q.laneLoggia){laneGallery=cutLaneLoggia(d,frame,q,id);continue;}
   if(q.chamber){rooms.push(carveWatchChamber(d,frame,q,id,index));continue;}
   const j=chambers.length?index+4-(q.workBay?chambers.length:0):index;
   if(floorSplit&&q.door){d.reserveShadingSeeds(40);continue;}
@@ -91,7 +95,7 @@ function elevation(d,{w,h,id,face,frame,workBays=false,laneBases=null,watchChamb
   else box('limestone',w+(heavy?.021:.064),.122,dec,0,y,dec*.48,limestone.clone().multiplyScalar(heavy?.88:1.03));
  }
  const lowerLane=floorSplit?addCivicLaneBase(laneBases,{w,high:floorSplit,id,frame}):null;
- return {face,primary,...(rooms.length?{rooms}:{}),openingCount:openings.length,blocks,...(lowerLane?{lowerLane}:{}),...(work.length?{workBays:work.map(q=>[q.x,q.w,q.b,q.shoulder+q.bend])}:{})};
+ return {face,primary,...(rooms.length?{rooms}:{}),openingCount:openings.length,blocks,...(lowerLane?{lowerLane}:{}),...(laneGallery?{laneGallery}:{}),...(work.length?{workBays:work.map(q=>[q.x,q.w,q.b,q.shoulder+q.bend])}:{})};
 }
 function crown(d,{w,k,h,id,frame}){
  const base=C(id===8?'#8d8571':'#968b77'),cap=C(id===8?'#9b9077':'#a89c84');
@@ -207,7 +211,7 @@ function aprons(d,floorY){
  }
  return {bounds,samples,laid:n,maxRaise:.026};
 }
-export function renovateCivicGatehouses({scene,base,lots,floorY,crownFinish=false,outerWorkBays=false,rebuildLaneBases=false,watchChambers=false}){
+export function renovateCivicGatehouses({scene,base,lots,floorY,crownFinish=false,outerWorkBays=false,rebuildLaneBases=false,watchChambers=false,laneLoggiasEnabled=false}){
  const laneBases=rebuildLaneBases?drafter():null;
  const ids=new Set([8,9]),d=drafter(),old=[],count=new Map(),built=[],retainedDecks=[];
  base.traverse(o=>{if(!o.isMesh)return;const id=tag(o,base);if(!ids.has(id))return;if(new RegExp('LOT[^0-9]*0?'+id+'_gatehouse_3$', 'i').test(o.name)){
@@ -229,7 +233,9 @@ export function renovateCivicGatehouses({scene,base,lots,floorY,crownFinish=fals
    const cfg={w:width,h,id,face,frame,workBays:outerWorkBays,laneBases};
    faces.push(watchChambers&&face==='west'?
     d.preserveShading(q=>elevation(q,cfg),()=>elevation(d,{...cfg,watchChambers:true})):
-    elevation(d,cfg));
+    laneLoggiasEnabled&&((id===8&&face==='south')||(id===9&&face==='north'))?
+     d.preserveShading(q=>elevation(q,{...cfg,laneBases:laneBases?drafter():null}),()=>elevation(d,{...cfg,laneLoggiasEnabled:true})):
+     elevation(d,cfg));
   }
   const cfg={w,k,h,id,frame:new T.Matrix4().makeTranslation(cx,0,cz)};
   const cap=crownFinish?fittedCrown(d,cfg):(crown(d,cfg),null);

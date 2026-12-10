@@ -1,0 +1,209 @@
+{
+  "scope": "Original civic gate towers: replace middle window rows on both lane elevations with distinct architectural watch galleries. Staged browser only.",
+  "nativeAssetSHA256": "a44a46cd472c11b2a37b78fbdeda7a6908b6e754af8f4a458a150fb395c0f2f5",
+  "originalRouteProbes": 1929,
+  "allCanonicalPortraitsExact": true,
+  "tests": {
+    "build": [
+      {
+        "id": 8,
+        "gallery": {
+          "kind": "carved pointed stone loggia",
+          "windows": 3,
+          "openingWidth": 3.72,
+          "openingHeight": 4.129999999999999,
+          "setback": 0.665,
+          "projection": 0.334,
+          "existingLowerDoorAndRoofRetained": true
+        }
+      },
+      {
+        "id": 9,
+        "gallery": {
+          "kind": "canted timber watch gallery",
+          "windows": 4,
+          "openingWidth": 3.94,
+          "openingHeight": 3.3900000000000006,
+          "setback": 0.665,
+          "projection": 0.478,
+          "existingLowerDoorAndRoofRetained": true
+        }
+      }
+    ],
+    "samples": [
+      {
+        "lot": 8,
+        "u": -0.6100000000000001,
+        "y": 4.65,
+        "oldDepth": -0.17350006103515625,
+        "loggiaDepth": 0.6649999618530273
+      },
+      {
+        "lot": 8,
+        "u": -0.030000000000000027,
+        "y": 4.65,
+        "oldDepth": 0.010000228881835938,
+        "loggiaDepth": 0.6649999618530273
+      },
+      {
+        "lot": 9,
+        "u": -0.09000000000000002,
+        "y": 4.8999999999999995,
+        "oldDepth": -0.04675865173339844,
+        "loggiaDepth": 0.6649999618530273
+      },
+      {
+        "lot": 9,
+        "u": 0.49,
+        "y": 4.8999999999999995,
+        "oldDepth": 0.010000228881835938,
+        "loggiaDepth": 0.6649999618530273
+      }
+    ],
+    "triangleDelta": -3102,
+    "supportCount": 360,
+    "portalRetained": true
+  },
+  "cameraSupport": {
+    "civic-08-lane": {
+      "name": "civic-08-lane",
+      "eye": [
+        -17.4,
+        1.76,
+        -3.96
+      ],
+      "target": [
+        -12.38,
+        2.7,
+        -7.44
+      ],
+      "ground": 0.09000000357627869
+    },
+    "civic-09-lane": {
+      "name": "civic-09-lane",
+      "eye": [
+        -7.1,
+        1.76,
+        3.84
+      ],
+      "target": [
+        -12.67,
+        2.77,
+        7.38
+      ],
+      "ground": 0
+    },
+    "cross-view-8-north-west": {
+      "name": "cross-view-8-north-west",
+      "eye": [
+        -23.130126616550307,
+        1.79,
+        -19.819022578328198
+      ],
+      "target": [
+        -14.412,
+        4.8,
+        -15.755999999999998
+      ],
+      "ground": 0.09000000357627869
+    },
+    "cross-view-9-south-west": {
+      "name": "cross-view-9-south-west",
+      "eye": [
+        -23.130126616550307,
+        1.79,
+        19.819022578328198
+      ],
+      "target": [
+        -14.412,
+        4.8,
+        15.755999999999998
+      ],
+      "ground": 0.0900000035762788
+    }
+  },
+  "frames": {
+    "civic-08-lane": {
+      "desktop": {
+        "beforeSHA256": "fbcdff74d7bc414e225c05e79c34cc80a299e09d4abaafa59a735887f5c9fa26",
+        "afterSHA256": "406c2bed83cabb89b49223e2e990ee4187c9c81009358eda04de300d6166dcb8",
+        "over3RgbPixels": 79583,
+        "meanAbsoluteRgbDelta": 3.70702
+      },
+      "portrait": {
+        "beforeSHA256": "f9cd732c52f2c02603be8dbb3a3749642b38d5cd93f65e7ecb7421bf0a47dd3f",
+        "afterSHA256": "751cf3da21a3a8e31c1cfd936b1ed628ff04b2095415e9eef303916a59d860d5",
+        "over3RgbPixels": 79828,
+        "meanAbsoluteRgbDelta": 12.10577
+      }
+    },
+    "civic-09-lane": {
+      "desktop": {
+        "beforeSHA256": "5a5b30b08ded959b9d8b333d242f610fa1daf8fbd81dacb5bce2ac021108ceec",
+        "afterSHA256": "c354aaf41b1eab70ccb8c5fa3355a39255b610ea51a918319ee367500b5e18b3",
+        "over3RgbPixels": 58659,
+        "meanAbsoluteRgbDelta": 2.18378
+      },
+      "portrait": {
+        "beforeSHA256": "e63bedefdd10a1f755fcc1ffe0280b68a4bcf908832a3ba5916ba9f6c01f4ccb",
+        "afterSHA256": "38788a4b2c8df7219238dffd13dbebbcd38fac868f380d4257b5a70f1d916f87",
+        "over3RgbPixels": 61857,
+        "meanAbsoluteRgbDelta": 7.35785
+      }
+    },
+    "cross-view-8-north-west": {
+      "desktop": {
+        "beforeSHA256": "e0480b975bc1e20f947aa9e6a7b1ec4147be6cd847b10ceeee68aea6cc989281",
+        "afterSHA256": "de2052bcb4af0042fc5f58fbadc2ffdf30284555b7c7383f6fdff14d4b172f4d",
+        "over3RgbPixels": 15764,
+        "meanAbsoluteRgbDelta": 0.46537
+      },
+      "portrait": {
+        "beforeSHA256": "0763e1bf16e4a62e4ed779d6a346da23ef146a8648f806a87f5090188dcf765a",
+        "afterSHA256": "6c3e5063a73151ba67e85da384e02bce0a5959fa364d3141a6ef17454d5ad948",
+        "over3RgbPixels": 0,
+        "meanAbsoluteRgbDelta": 1e-05
+      }
+    },
+    "cross-view-9-south-west": {
+      "desktop": {
+        "beforeSHA256": "f40dad89063f78028598ff32e16ab54de2ec0d8515cc8ab1b3f74129f7bd2f2f",
+        "afterSHA256": "45a1cd8bcaa3c765387bcebffae1fa719e0c4ca308f4509e412d51a1322acfc3",
+        "over3RgbPixels": 3366,
+        "meanAbsoluteRgbDelta": 0.12112
+      },
+      "portrait": {
+        "beforeSHA256": "af44d75c6ef0388d385b75b7fb8a13e344e965f0044e455f54b45fdb8cb8b425",
+        "afterSHA256": "81a0aadb065fa4dacf2e78fd0190eafbcbfb27a5e4f5ede3ef3212f0055db519",
+        "over3RgbPixels": 0,
+        "meanAbsoluteRgbDelta": 0.0
+      }
+    }
+  },
+  "grades": [
+    {
+      "lot": "W0b-LOT-08",
+      "facet": "south",
+      "key": "civic-08-lane",
+      "ledger": false,
+      "before": 4.5,
+      "after": 4.7,
+      "reason": "A tall opening and three stone-separated lights read as one guarded room rather than isolated windows. The crop clips the full pointed crown, and the masonry is still monotonous."
+    },
+    {
+      "lot": "W0b-LOT-09",
+      "facet": "north",
+      "key": "civic-09-lane",
+      "ledger": false,
+      "before": 4.4,
+      "after": 4.6,
+      "reason": "A deep timber gallery and heavy sill give the receiving side a distinct silhouette. The far side and top are clipped, and the window recess is nearly black in this light."
+    }
+  ],
+  "coverage": {
+    "total": 426,
+    "belowFive": 234,
+    "ungraded": 192,
+    "cleared": 0
+  }
+}

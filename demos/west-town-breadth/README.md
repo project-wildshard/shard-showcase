@@ -1929,3 +1929,16 @@ the original ground, and stop well away from the gates. Original walls
 and all route, collision, floor and gate meshes are kept. See
 `curtain-battered-toes-proof.json` and run
 `node demos/west-town-breadth/curtain-battered-toes-test.mjs`.
+
+### Civic lane gatehouse galleries
+
+With the staged joined-town route and civic gatehouses enabled, add
+`&civic-lane-loggias` to cut two structurally different middle-floor galleries
+into the lane elevations. Lot 08 uses a pointed stone surround and three
+recessed lights; lot 09 uses a canted timber surround and four lights.
+The lower doors, outer elevations, original portal and roof walk are kept.
+The stock GLB and route probes are untouched. Reproduce the browser check at
+`civic-08-lane` and `civic-09-lane`; try the opposing corner controls
+`cross-view-8-north-west` and `cross-view-9-south-west`. See
+`civic-lane-loggias-proof.json` for matched desktop/portrait evidence and
+`node demos/west-town-breadth/civic-lane-loggias-test.mjs` for the source check.
