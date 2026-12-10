@@ -1,0 +1,200 @@
+{
+  "scope": "Chalk bedding and coppice on the existing Range berm, staged player-height Chromium only.",
+  "sourceAssetSHA256": "a44a46cd472c11b2a37b78fbdeda7a6908b6e754af8f4a458a150fb395c0f2f5",
+  "retainedRouteProbes": 1929,
+  "canonicalPortraitMatch": true,
+  "geometry": {
+    "scars": 4,
+    "stems": 109,
+    "crowns": 327,
+    "triangles": 43692,
+    "bounds": [
+      [
+        -88.95156860351562,
+        2.6181585788726807,
+        158.4039764404297
+      ],
+      [
+        -16.658567428588867,
+        13.398133277893066,
+        167.16519165039062
+      ]
+    ],
+    "measuredRootContacts": 113,
+    "nativeExact": true,
+    "donorMeshExact": true,
+    "deterministic": true
+  },
+  "cameraSupport": {
+    "town-range": {
+      "name": "town-range",
+      "eye": [
+        -36.25,
+        1.7700000002980234,
+        32.7
+      ],
+      "target": [
+        -36.23,
+        2.58,
+        49.25
+      ],
+      "ground": 0.07000000029802333,
+      "stage": "staged; original floor support"
+    },
+    "range-out": {
+      "name": "range-out",
+      "eye": [
+        -36,
+        1.7,
+        54.5
+      ],
+      "target": [
+        -36,
+        2.6,
+        73
+      ],
+      "ground": 0.07000000029802333
+    },
+    "range-second-scrub-bank": {
+      "name": "range-second-scrub-bank",
+      "eye": [
+        -31,
+        1.75,
+        83.2
+      ],
+      "target": [
+        -26.4,
+        1.95,
+        86.4
+      ],
+      "ground": 0.012000000104308128
+    },
+    "town-park": {
+      "name": "town-park",
+      "eye": [
+        -95.12,
+        1.7700000002980232,
+        46.55
+      ],
+      "target": [
+        -95.05,
+        4.13,
+        60
+      ],
+      "ground": 0.07000000029802322,
+      "stage": "staged; original floor support"
+    }
+  },
+  "frames": {
+    "town-range": {
+      "desktop": {
+        "rgbPixelsChanged": 4816,
+        "box": [
+          547,
+          345,
+          768,
+          395
+        ],
+        "beforeSHA256": "b9dfb91521acf7dca24b3c38453f436d8941147044b8fe80b5dbdeb96a75aef5",
+        "afterSHA256": "ec0d281b11668921c995727c7130f908013e4c99dbf91276bb680744e7bde84a"
+      },
+      "portrait": {
+        "rgbPixelsChanged": 5085,
+        "box": [
+          99,
+          354,
+          327,
+          406
+        ],
+        "beforeSHA256": "96794762f5a2ce29e79d2b9ebf806d62d119099a524e398a013d90d82b6fcbc1",
+        "afterSHA256": "d787552bd2094e0e2f3f18cb2ad49b80f97e43eab487c0251259d4ecfcfa3725"
+      }
+    },
+    "range-out": {
+      "desktop": {
+        "rgbPixelsChanged": 9624,
+        "box": [
+          526,
+          332,
+          953,
+          394
+        ],
+        "beforeSHA256": "65c17865d4d1b83a549d17db5c1e9d33e8e4856052c606f25e52c0d8982e467d",
+        "afterSHA256": "c130ce17a3179205310ae9e3e1670996aad3f98a47832250fee4502e9dd9a65a"
+      },
+      "portrait": {
+        "rgbPixelsChanged": 8127,
+        "box": [
+          78,
+          341,
+          390,
+          404
+        ],
+        "beforeSHA256": "0bc96c9471ecc39d32831bfa585d0143a4d51017f3d02ff7e15b55afee934f88",
+        "afterSHA256": "8e48d266174790585f457c084e06047af6463fa94e68d69b73210f5a5530eb6e"
+      }
+    },
+    "range-second-scrub-bank": {
+      "desktop": {
+        "rgbPixelsChanged": 2890,
+        "box": [
+          1189,
+          318,
+          1280,
+          377
+        ],
+        "beforeSHA256": "171bcbf5c0428aac4e45d0fb583b2a30ce85f55a59c18ad046b5274b3195a2fe",
+        "afterSHA256": "7c2bf187ffe907c09f346f4f5a3f399010759e5d0b253fcb5f0c9ea41caf0eab"
+      },
+      "portrait": {
+        "rgbPixelsChanged": 0,
+        "box": [],
+        "beforeSHA256": "bd79dbf75f5a840e2b5eb7223ef711a7ad7d31cfb09e0bb57f22f6d341b0b5d7",
+        "afterSHA256": "bd79dbf75f5a840e2b5eb7223ef711a7ad7d31cfb09e0bb57f22f6d341b0b5d7"
+      }
+    },
+    "town-park": {
+      "desktop": {
+        "rgbPixelsChanged": 3045,
+        "box": [
+          407,
+          424,
+          610,
+          471
+        ],
+        "beforeSHA256": "7594d51ce90a663a5369a55fbd9b64458e3f249081e5a1d0e77b278f570d8510",
+        "afterSHA256": "893165df887161a895d2cbdbad041f676f5539bb517e170ba9affb75a4428577"
+      },
+      "portrait": {
+        "rgbPixelsChanged": 2463,
+        "box": [
+          0,
+          436,
+          164,
+          483
+        ],
+        "beforeSHA256": "bfbf3a57f3e80e2a93e04889542162ac4b251738eaf6c4b7cb287c183e017995",
+        "afterSHA256": "7372ab9fbd03f6f3b983587684739df297b1454246a8f4835b1cbbba811df694"
+      }
+    }
+  },
+  "review": {
+    "row": {
+      "facet": "outside looking onward",
+      "previousScore": 4.3,
+      "score": 4.5,
+      "reason": "The exposed chalk and coppice break the blank ridge across both layouts. The flat meadow and repeated sparse foreground trees still read as placeholders."
+    },
+    "adjacentViews": {
+      "town-range": "Range Road sees the same new ridge through the arch; the street and entrance do not change.",
+      "range-second-scrub-bank": "The desktop sees a sliver of the affected bank; portrait is pixel-identical.",
+      "town-park": "A section of the same Range berm is visible off-axis and now reads wooded; Park Gate and park land are unchanged."
+    }
+  },
+  "coverage": {
+    "total": 426,
+    "belowFive": 234,
+    "ungraded": 192,
+    "cleared": 0
+  }
+}

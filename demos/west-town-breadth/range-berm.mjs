@@ -1,4 +1,5 @@
 import * as T from 'three';
+import {buildRangeChalkCoppice} from './range-chalk-coppice.mjs';
 
 const name=/range.*land.*south.*landscape.*berm.*78.*12/i;
 const originals={'moss':56,palegrass:40,shadow:12,cliff:40,grass:74};
@@ -9,7 +10,7 @@ const clamp=(v,a,b)=>Math.max(a,Math.min(v,b));
 const smooth=t=>{const a=clamp(t,0,1);return a*a*(3-2*a);};
 const sample=(x,z)=>Math.sin(x*.61+z*1.11)*.54+Math.sin(x*1.11-z*.65)*.31+Math.sin(x*2.19+z*1.41)*.15;
 const moist=C('#626747'),grass=C('#858357'),shale=C('#777367'),loam=C('#6f6853');
-export function fitRangeBerm({scene,base,floorY}){
+export function fitRangeBerm({scene,base,floorY,chalkCoppice=false}){
  const originalsFound={},donors=[];
  base.traverse(o=>{
   if(!o.isMesh||!name.test(o.parent?.name??''))return;
@@ -115,10 +116,11 @@ export function fitRangeBerm({scene,base,floorY}){
   }
  }
  shaleMesh.count=rocks;shaleMesh.castShadow=true;shaleMesh.receiveShadow=true;root.add(shaleMesh);
+ const coppice=chalkCoppice?buildRangeChalkCoppice({root,surfaceAt}):null;
  for(const o of donors)o.visible=false;
  scene.add(root);
  if(rocks<55||maxShift>.415||peak<9.78)throw Error('Unexpected Range berm envelope '+[rocks,maxShift,peak]);
  return {bounds:[-92,-14,156,168],surfaceTriangles:index.length/3,lockedGroundVertices:locked,
    peak,maxShift,coarseSourceTriangles:Object.values(originalsFound).reduce((a,b)=>a+b,0),
-   rocks,toePoints:floor.length*2,visualOnly:true,sourceFloorChanged:false,sourceCollisionChanged:false};
+   rocks,...(coppice?{coppice}:{}),toePoints:floor.length*2,visualOnly:true,sourceFloorChanged:false,sourceCollisionChanged:false};
 }

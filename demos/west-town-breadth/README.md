@@ -1971,3 +1971,9 @@ doors gain two separate folded hoods. Brackets return to the walls rather
 than adding posts in the lane. Original doors, rooflines and ground remain.
 Run `node demos/west-town-breadth/range-waterwork-hoods-test.mjs` for source
 checks and see `range-waterwork-hoods-proof.json` for matched screenshots.
+
+### W244 Range Gate chalk and coppice
+
+Add `&range-chalk-coppice` alongside `&range-berm` after the preceding joined review checkpoints. Four low chalk exposures sit within the existing rounded Range berm, with alternating open bands and crooked coppice near the crest. The receding skyline is meant to read through the arch at walking height, not only in elevated shots. Nothing is added to the walkable verge. The original base, berm mesh, source route and collision stay in place.
+
+Tune the scars and groves in `range-chalk-coppice.mjs`; the review samples heights from `range-berm.mjs`. Run `node range-chalk-coppice-test.mjs` from this directory with the demo dependencies to check rooted placement, deterministic buffers, envelope limits and native geometry. Matched staged browser evidence: `range-chalk-coppice-proof.json`.
