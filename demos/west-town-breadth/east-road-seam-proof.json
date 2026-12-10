@@ -1,0 +1,251 @@
+{
+  "scope": "Join the outer East Gate road to its terrain continuation with fitted flint and a tapered verge. The source floor and native opening remain in place.",
+  "originalFloorPoints": 1929,
+  "review": "matched player-height Chromium layouts; not native gameplay",
+  "captures": {
+    "desktop": {
+      "shots": [
+        {
+          "key": "east-near-return",
+          "seat": {
+            "name": "east-near-return",
+            "eye": [
+              8.78,
+              1.690108425317609,
+              0.41
+            ],
+            "target": [
+              -10,
+              2.35,
+              0.05
+            ],
+            "ground": -0.009891574682390991,
+            "stage": "staged East art only"
+          },
+          "previousSha256": "e4b3de2fcb82837576fe338b6d179dd4839c118a84181f672289259cfce4146b",
+          "currentSha256": "a9b7121d67d3f81337063c004982eb37bada8bbf437dd18e1b5bfaab0710f44a"
+        },
+        {
+          "key": "east-join-approach",
+          "seat": {
+            "name": "east-join-approach",
+            "eye": [
+              -15.3,
+              1.79,
+              0.38
+            ],
+            "target": [
+              20.8,
+              2.5,
+              0.25
+            ],
+            "ground": 0.0820000022649765
+          },
+          "previousSha256": "8b1b866eec6d6a5bc2c0500428df1c13c0a62bae40601207f4d13563e06019b6",
+          "currentSha256": "ea159e08848ac7635a3162f11199c8cd70ebb7fa9dfcb47c048c2833df9463f9"
+        },
+        {
+          "key": "east-seam-north",
+          "seat": {
+            "name": "east-seam-north",
+            "eye": [
+              5.6,
+              1.6971468966963212,
+              3.8
+            ],
+            "target": [
+              17.1,
+              1.33,
+              -7.9
+            ],
+            "ground": -0.0028531033036786058,
+            "stage": "staged East art only"
+          },
+          "previousSha256": "9b6f8ab06a7424f5696c6ee64534706611ba9ae274d21d5fa6087d8edd328f92",
+          "currentSha256": "7dc70d1ec07c628e206d444ddc9623e93bd1d4093815e3f3ff5ce5039b46e54a"
+        }
+      ],
+      "measurements": {
+        "westTiles": {
+          "placed": 69,
+          "cells": 69,
+          "edge": 8,
+          "skipped": 0,
+          "span": 1.357
+        },
+        "eastTiles": {
+          "placed": 194,
+          "cells": 195,
+          "edge": 18,
+          "skipped": 0,
+          "span": 3.076
+        },
+        "proof": [
+          {
+            "z": -3.22,
+            "westHeight": 0,
+            "eastHeight": -1.6831556223229072e-06,
+            "gap": 1.6831556223229072e-06
+          },
+          {
+            "z": -2.17,
+            "westHeight": -1.1102230246251565e-16,
+            "eastHeight": -1.6831556224339295e-06,
+            "gap": 1.6831556223229072e-06
+          },
+          {
+            "z": -1.12,
+            "westHeight": 0,
+            "eastHeight": -1.6831556224339295e-06,
+            "gap": 1.6831556224339295e-06
+          },
+          {
+            "z": 0,
+            "westHeight": 0,
+            "eastHeight": -1.6831556223229072e-06,
+            "gap": 1.6831556223229072e-06
+          },
+          {
+            "z": 1.12,
+            "westHeight": 1.1102230246251565e-16,
+            "eastHeight": -1.6831556224339295e-06,
+            "gap": 1.6831556225449518e-06
+          },
+          {
+            "z": 2.17,
+            "westHeight": 0,
+            "eastHeight": -1.6831556224339295e-06,
+            "gap": 1.6831556224339295e-06
+          },
+          {
+            "z": 3.22,
+            "westHeight": 0,
+            "eastHeight": -1.6831556224339295e-06,
+            "gap": 1.6831556224339295e-06
+          }
+        ],
+        "seamSpans": 61,
+        "batches": {
+          "road": 10644,
+          "limestone": 988
+        },
+        "maxVisibleRaise": 0.034,
+        "visualOnly": true,
+        "nativeRoadChanged": false,
+        "nativeCollisionChanged": false
+      }
+    },
+    "portrait": {
+      "shots": [
+        {
+          "key": "east-near-return",
+          "seat": {
+            "name": "east-near-return",
+            "eye": [
+              8.78,
+              1.690108425317609,
+              0.41
+            ],
+            "target": [
+              -10,
+              2.35,
+              0.05
+            ],
+            "ground": -0.009891574682390991,
+            "stage": "staged East art only"
+          },
+          "previousSha256": "5aa41758ef649afce0c749338986f9d33f5f8572d2bd17bf7070c597ed35c443",
+          "currentSha256": "0dc8c864ce2c1ce631741f9d35533632e07689f5d743d396cb41e299d8d33bf0"
+        },
+        {
+          "key": "east-join-approach",
+          "seat": {
+            "name": "east-join-approach",
+            "eye": [
+              -15.3,
+              1.79,
+              0.38
+            ],
+            "target": [
+              20.8,
+              2.5,
+              0.25
+            ],
+            "ground": 0.0820000022649765
+          },
+          "previousSha256": "fc78e4f0b04093556dae9fea8591c924cf4c80c920a9c34a6e238d79811e2c79",
+          "currentSha256": "ca97b7583623a1264841c7eee08d1a55693d2e9dc45399772070b249d092d5a8"
+        }
+      ],
+      "measurements": {
+        "westTiles": {
+          "placed": 69,
+          "cells": 69,
+          "edge": 8,
+          "skipped": 0,
+          "span": 1.357
+        },
+        "eastTiles": {
+          "placed": 194,
+          "cells": 195,
+          "edge": 18,
+          "skipped": 0,
+          "span": 3.076
+        },
+        "proof": [
+          {
+            "z": -3.22,
+            "westHeight": 0,
+            "eastHeight": -1.6831556223229072e-06,
+            "gap": 1.6831556223229072e-06
+          },
+          {
+            "z": -2.17,
+            "westHeight": -1.1102230246251565e-16,
+            "eastHeight": -1.6831556224339295e-06,
+            "gap": 1.6831556223229072e-06
+          },
+          {
+            "z": -1.12,
+            "westHeight": 0,
+            "eastHeight": -1.6831556224339295e-06,
+            "gap": 1.6831556224339295e-06
+          },
+          {
+            "z": 0,
+            "westHeight": 0,
+            "eastHeight": -1.6831556223229072e-06,
+            "gap": 1.6831556223229072e-06
+          },
+          {
+            "z": 1.12,
+            "westHeight": 1.1102230246251565e-16,
+            "eastHeight": -1.6831556224339295e-06,
+            "gap": 1.6831556225449518e-06
+          },
+          {
+            "z": 2.17,
+            "westHeight": 0,
+            "eastHeight": -1.6831556224339295e-06,
+            "gap": 1.6831556224339295e-06
+          },
+          {
+            "z": 3.22,
+            "westHeight": 0,
+            "eastHeight": -1.6831556224339295e-06,
+            "gap": 1.6831556224339295e-06
+          }
+        ],
+        "seamSpans": 61,
+        "batches": {
+          "road": 10644,
+          "limestone": 988
+        },
+        "maxVisibleRaise": 0.034,
+        "visualOnly": true,
+        "nativeRoadChanged": false,
+        "nativeCollisionChanged": false
+      }
+    }
+  }
+}

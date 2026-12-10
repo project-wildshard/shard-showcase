@@ -995,3 +995,9 @@ Player-height matched evidence: market-lane-floor-proof.json.
 Add &north-return-shoulders after the preceding joined review checkpoints. Lay fitted flags along the visible south delivery alley of North Ward lot 15. Retain both flanking buildings, the original door and existing ground profile.
 
 Matched browser evidence: north-return-shoulders-proof.json.
+
+### W103 East Road continuation over the outer join
+
+Add &east-road-seam after the preceding joined review checkpoints. Join the outer East Gate road to its terrain continuation with fitted flint and a tapered verge. The source floor and native opening remain in place.
+
+Matched browser evidence: east-road-seam-proof.json.
