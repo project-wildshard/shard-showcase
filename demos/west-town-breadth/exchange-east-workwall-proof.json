@@ -1,0 +1,235 @@
+{
+  "scope": "South Exchange Lot 33 east inspection opening and gable. Staged Chromium only.",
+  "nativeAssetSHA256": "a44a46cd472c11b2a37b78fbdeda7a6908b6e754af8f4a458a150fb395c0f2f5",
+  "routeProbeSamples": 1929,
+  "controlExactRgb": true,
+  "canonicalPortraitMatches": true,
+  "geometry": {
+    "wall": {
+      "gallery": {
+        "face": "east",
+        "openings": 1,
+        "glazedPanels": 7,
+        "width": 4.38,
+        "apertureHead": 6.44,
+        "setback": 0.331,
+        "projection": 0.266,
+        "originalLowerTradeBays": true
+      },
+      "lot": 33,
+      "face": "east",
+      "trade": "lace hall",
+      "lowerOpenings": 2,
+      "upperOpenings": 0,
+      "masonryBlocks": 129,
+      "centerDoor": false,
+      "wallPlane": [
+        -81.4,
+        0,
+        26.5
+      ],
+      "maximumProjection": 0.245
+    },
+    "wallBounds": [
+      [
+        -82.05000305175781,
+        0,
+        21.39550018310547
+      ],
+      [
+        -81.13400268554688,
+        7.5,
+        31.60449981689453
+      ]
+    ],
+    "triangles": {
+      "plaster": 300,
+      "limestone": 5112,
+      "oak": 516,
+      "iron": 60,
+      "glazedLoft": 136,
+      "glass": 84
+    },
+    "rake": {
+      "ridgeY": 9.63,
+      "ridgeZ": 0.011,
+      "unchangedRoofSlopes": true,
+      "newVentWidth": 1.38,
+      "faceProjection": 0.148
+    },
+    "roofBounds": [
+      [
+        -81.48200225830078,
+        7.5,
+        21.239999771118164
+      ],
+      [
+        -81.04199981689453,
+        9.630000114440918,
+        31.760000228881836
+      ]
+    ],
+    "roofTriangles": {
+      "limestone": 296,
+      "oak": 208
+    }
+  },
+  "exchangeRake": {
+    "ridgeY": 9.629999999999999,
+    "ridgeZ": 0.12278675165674943,
+    "unchangedRoofSlopes": true,
+    "newVentWidth": 1.38,
+    "faceProjection": 0.148
+  },
+  "workwall": {
+    "face": "east",
+    "openings": 1,
+    "glazedPanels": 7,
+    "width": 4.38,
+    "apertureHead": 6.44,
+    "setback": 0.331,
+    "projection": 0.266,
+    "originalLowerTradeBays": true
+  },
+  "cameraSupport": {
+    "town-civic-east": {
+      "name": "town-civic-east",
+      "eye": [
+        -57.5,
+        1.7560000017285347,
+        -0.1
+      ],
+      "target": [
+        -31,
+        2.47,
+        0.1
+      ],
+      "ground": 0.0560000017285347,
+      "stage": "staged; original floor support"
+    },
+    "ward-33-south-east": {
+      "name": "ward-33-south-east",
+      "eye": [
+        -72.70258659140546,
+        1.7719999969005584,
+        34.92340187157677
+      ],
+      "target": [
+        -81.7,
+        2.85,
+        31.3
+      ],
+      "ground": 0.07199999690055847
+    },
+    "alley-s-reverse": {
+      "name": "alley-s-reverse",
+      "eye": [
+        -51.5,
+        1.7,
+        34
+      ],
+      "target": [
+        -78,
+        2.3,
+        34
+      ],
+      "ground": 0.07199999690055858
+    },
+    "exchange-east-workwall": {
+      "name": "exchange-east-workwall",
+      "eye": [
+        -75.45,
+        1.772,
+        32.1
+      ],
+      "target": [
+        -81.4,
+        3.4,
+        26.45
+      ],
+      "ground": 0.07199999690055847
+    }
+  },
+  "frames": {
+    "alley-s-reverse": {
+      "desktop": {
+        "beforeSHA256": "3e1796025024fdaa77f8a4dedc667fff37c9f9b02d87a160258438c0227169b3",
+        "afterSHA256": "e7ac7cacd23d3625c1697092722ec971e4cfc4c9ffd34bc4868c5f1628f222b7",
+        "changedRgbPixels": 22647
+      },
+      "portrait": {
+        "beforeSHA256": "92384ffa25c59aabd68d850d001f3995a39cf5259b9a37ebe6589b4d01aaec75",
+        "afterSHA256": "602fd5ce7fee1b0ced0f26a8d8b95646d30d1fd4a4e6825b5e10302785461bad",
+        "changedRgbPixels": 16127
+      }
+    },
+    "exchange-east-workwall": {
+      "desktop": {
+        "beforeSHA256": "cefca52c20c16ada6e03c34e01cdd77c62288903b3a336c6dadca60514edaff3",
+        "afterSHA256": "c2fdb592f1a14977195bf50e55a4746ecd338d6e35eb9f863e5a081f34c11f8c",
+        "changedRgbPixels": 173353
+      },
+      "portrait": {
+        "beforeSHA256": "0e62a42c1dfa79e632b558f512618c24297f0225055abf488ebb714fb8730709",
+        "afterSHA256": "d8bfb6e3f640c7ae2dac582d400e8ed03efd1e4fc2d0420884f96777ec9b6b81",
+        "changedRgbPixels": 114260
+      }
+    },
+    "ward-33-south-east": {
+      "desktop": {
+        "beforeSHA256": "2eb0c74c27bc3a1b62bbb9e1eef16537d27a76fd451231c210393cdf8ea509e1",
+        "afterSHA256": "4ea53a418fc47f288db411b6eb9683c594b8465092ad634452a19b80600bf8db",
+        "changedRgbPixels": 98263
+      },
+      "portrait": {
+        "beforeSHA256": "0668bb237f99cf341a658940b1b7ce06e89dcce1b203af5172a245ed0b0c411b",
+        "afterSHA256": "8f95825485e704d45c57edd8b9dd7f12348b53fa4ca3fa669a96d939d16bc1fe",
+        "changedRgbPixels": 54808
+      }
+    },
+    "town-civic-east": {
+      "desktop": {
+        "beforeSHA256": "ff0ffc95fda2c9ce9eb3c873f2894515cdd505135c3b03a2392a785048f59c9a",
+        "afterSHA256": "ff0ffc95fda2c9ce9eb3c873f2894515cdd505135c3b03a2392a785048f59c9a",
+        "changedRgbPixels": 0
+      },
+      "portrait": {
+        "beforeSHA256": "a40591506f13289a04a8487f8b71f1538099923e95b07d523b257cce66ff7e36",
+        "afterSHA256": "a40591506f13289a04a8487f8b71f1538099923e95b07d523b257cce66ff7e36",
+        "changedRgbPixels": 0
+      }
+    }
+  },
+  "regrades": [
+    {
+      "key": "exchange-east-workwall",
+      "area": "W0b-LOT-33",
+      "facet": "east",
+      "before": 4.0,
+      "after": 4.8,
+      "reason": "The recessed work light and smaller gable vent give the wall a visible structure; glazing remains fairly flat and the footway edge is still pale."
+    },
+    {
+      "key": "ward-33-south-east",
+      "area": "W0b-LOT-33",
+      "facet": "south-east",
+      "before": 4.5,
+      "after": 4.8,
+      "reason": "The east work light and quoin band now help the two faces meet visually. The wide junction paving still reads as separate layers."
+    },
+    {
+      "key": "alley-s-reverse",
+      "area": "W0b-ALLEY-S",
+      "facet": "westbound",
+      "before": 4.0,
+      "after": 4.4,
+      "reason": "The blank building at the crossing has a legible destination face. A large plain lower wall near the camera remains."
+    }
+  ],
+  "coverage": {
+    "total": 422,
+    "belowFive": 229,
+    "ungraded": 193,
+    "cleared": 0
+  }
+}

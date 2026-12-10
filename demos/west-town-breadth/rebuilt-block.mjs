@@ -16,6 +16,7 @@ import {civicTradeElevation} from './civic-trade-elevations.mjs';
 import {lowerServiceFaces} from './two-service-faces.mjs';
 import {parkLaneWall} from './park-lane-houses.mjs';
 import {cutRenderCorner,laneChamfer,buildMasonryReturn,fitGalleryFooting} from './park-lane-massing.mjs';
+import {buildExchangeEastWorkwall,buildExchangeEastRake} from './exchange-east-workwall.mjs';
 import {tradeWall} from './ward-trade-walls.mjs';
 import {fitHips} from './fitted-hips.mjs';
 import {buildClothCourt,shopOpening} from './cloth-court.mjs';
@@ -302,8 +303,13 @@ function roof(d,s,y,w,k,t){
   d.box('tile',s.fitHipRidge?ridgeSpan/caps+.022:.467,.148,.211,x*ridgeSpan,ridgeY+.036,z0+ridgeX,roof.clone().multiplyScalar(.86+.18*R(i*378+s.id)),t);
  }
  }
- let fountainGable=null;
+ let fountainGable=null,exchangeEastRake=null;
  if(s.hips===0)for(const side of [-1,1]){
+  if(s.exchangeEastWorkwall&&side===1){
+   d.reserveShadingSeeds(1);
+   exchangeEastRake=d.preserveShading(()=>{},()=>buildExchangeEastRake({d,t,radius,lo,hi,ridgeY,ridgeZ:z0+ridgeX,y,prism}));
+   continue;
+  }
   if(s.fountainQuarter&&side===1){
    d.reserveShadingSeeds(1);
    fountainGable=d.preserveShading(()=>{},()=>buildFountainGable({d,t,radius,lo,hi,ridgeY,v:z0+ridgeX,y,prism,surf}));
@@ -341,7 +347,7 @@ function roof(d,s,y,w,k,t){
  const cross=s.wardCrossRoof?d.preserveShading(()=>{},()=>crossRoof({d,t,s,y,w,k,radius,lo,hi,ridgeY,ridgeZ:z0+ridgeX,hip,surf,prism,style:wardCrossProfiles[s.id]})):null;
  const caravanVerge=s.caravanVerge?closeCaravanVerge({d,t,s,y,radius,lo,hi,ridgeY,ridgeZ:z0+ridgeX,surf}):null;
  const verge=s.exchangeWorkfloor?closeExchangeGableVerges({d,t,s,y,radius,lo,hi,ridgeY,ridgeZ:z0+ridgeX}):null;
- return {...(fountainGable?{fountainGable}:{}),...(cross?{cross}:{}),...(caravanVerge?{caravanVerge}:{}),...(verge?{verge}:{}),...(bearing?{bearing}:{}),...(fittedHips?{fittedHips}:{}),seat:[chx,chBase,chz],roofCornerHeights:contacts,
+ return {...(exchangeEastRake?{exchangeEastRake}:{}),...(fountainGable?{fountainGable}:{}),...(cross?{cross}:{}),...(caravanVerge?{caravanVerge}:{}),...(verge?{verge}:{}),...(bearing?{bearing}:{}),...(fittedHips?{fittedHips}:{}),seat:[chx,chBase,chz],roofCornerHeights:contacts,
   belowLowestCorner:Math.min(...contacts)-chBase,priorUnseatedGap:ridgeY-.58-Math.min(...contacts),legacyFixed:!s.seatChimney};
 
 }
@@ -625,7 +631,7 @@ function parkSetts(d,floorY,threshold=false){
  }
  return {bounds:[x0,z0,x1,z1],count,maxRaise:.033};
 }
-export function rebuildParkGate({scene,base,lots,floorY,fittedRoofs=false,tradeBase=false,parkLaneHouses=false,civicTrading=false,exchangeGallery=false,exchangeGalleryBacking=false,tradeEaveBearings=false,southCourtWorkshops=false,dyeCourtStair=false,exchangeWorkfloor=false,stableParkWorkfloors=false,wardCrossRoofs=false,wardCivicMasses=false,parkHallVaults=false}){
+export function rebuildParkGate({scene,base,lots,floorY,fittedRoofs=false,tradeBase=false,parkLaneHouses=false,civicTrading=false,exchangeGallery=false,exchangeGalleryBacking=false,tradeEaveBearings=false,southCourtWorkshops=false,dyeCourtStair=false,exchangeWorkfloor=false,stableParkWorkfloors=false,wardCrossRoofs=false,wardCivicMasses=false,parkHallVaults=false,exchangeEastWorkwall=false}){
  const occupied=new Set(parkHouses.map(x=>x.id)),hidden=[],counts=new Map(),d=drafter(),receipts=[],tradeFaces=[],parkLaneWalls=[],civicTradeFaces=[],exchangeFaces=[],stairFaces=[],workfloorReceipts=[],hallVaultReceipts=[];
  base.traverse(o=>{if(o.isMesh&&occupied.has(tag(o,base))){const i=tag(o,base);counts.set(i,(counts.get(i)??0)+1);hidden.push(o);}});
  if(counts.size!==4)throw new Error('Expected four original Park Gate lots');
@@ -648,10 +654,14 @@ export function rebuildParkGate({scene,base,lots,floorY,fittedRoofs=false,tradeB
     const proof=hall&&parkHallVaults?d.preserveShading(count=>gateFace(count,s,width,l.h,t),()=>{ const reserve=()=>d.reserveShadingSeeds(1); return gateFace({box:reserve,add:(_m,g)=>{reserve();g.dispose();}},s,width,l.h,t,false,true,()=>d); }):hall?d.preserveShading(count=>gateFace(count,s,width,l.h,t),()=>gateFace(d,s,width,l.h,t,false,true)):gateFace(d,s,width,l.h,t,civicTrading&&[32,35].includes(s.id));
     if(hall)workfloorReceipts.push(proof);else if(proof)civicTradeFaces.push(proof);
    }
+   else if(tradeBase&&exchangeEastWorkwall&&s.id===33&&face==='east'){
+    tradeFaces.push(d.preserveShading(count=>tradeWall(count,width,l.h,t,s,face,prism),
+     ()=>tradeWall(d,width,l.h,t,s,face,prism,buildExchangeEastWorkwall)));
+   }
    else if(tradeBase&&((s.id===33&&['east','south'].includes(face))||(s.id===35&&['north','east'].includes(face))))tradeFaces.push(tradeWall(d,width,l.h,t,s,face,prism,southCourtWorkshops&&s.id===35?warpDyeHouse:exchangeWorkfloor&&s.id===33&&face==='south'?buildExchangeSouthWorkfloor:null));
    else frontWall(d,width,l.h,t,s,{doors:face==='north'||face==='south',short:face==='east'||face==='west',back:face==='north'});
   }
-  const chimney=roof(d,{...s,wardCrossRoof:wardCrossRoofs&&s.id===35,fitHipEdges:fittedRoofs&&s.hips>0,tradeEaveBearing:tradeEaveBearings&&s.id===33,exchangeWorkfloor:exchangeWorkfloor&&s.id===33},l.h,w,k,new T.Matrix4().makeTranslation(cx,0,cz));
+  const chimney=roof(d,{...s,wardCrossRoof:wardCrossRoofs&&s.id===35,fitHipEdges:fittedRoofs&&s.hips>0,tradeEaveBearing:tradeEaveBearings&&s.id===33,exchangeWorkfloor:exchangeWorkfloor&&s.id===33,exchangeEastWorkwall:tradeBase&&exchangeEastWorkwall&&s.id===33},l.h,w,k,new T.Matrix4().makeTranslation(cx,0,cz));
   receipts.push({id:s.id,chimney,face:s.face,loggiaBays:s.loggia.length,doorAxes:[[cx,l.z0+.4],[cx,l.z1-.4]],originalMeshes:counts.get(s.id)});
  }
  const road=[];

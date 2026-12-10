@@ -1825,3 +1825,14 @@ Run `node demos/west-town-breadth/south-alley-workbays-test.mjs` for the
 ray and bounds checks. See `south-alley-workbays-proof.json` for matched
 walking-height views and ledger changes. This does not replace a gameplay
 or physical-device traversal check.
+
+### W227 South Exchange east workwall
+Append `&exchange-east-workwall` after the preceding joined review with
+`&park-trade-base` and `&trade-eave-bearings`. Lot 33 east trades its
+pale flat upper wall for a recessed, 4.38 m arched inspection window
+and a masonry gable with a smaller ventilated upper opening. The lower
+portals, stonework, original ridge, lot limits and original route
+geometry are retained. `exchange-east-workwall` is a supported direct
+east review pose. The matching proof is `exchange-east-workwall-proof.json`.
+Run `node demos/west-town-breadth/exchange-east-workwall-test.mjs` for
+mesh checks. Browser comparison is not a native traversal test.
