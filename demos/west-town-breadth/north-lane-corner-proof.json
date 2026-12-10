@@ -1,0 +1,174 @@
+{
+  "scope": "Replace the visually blank north end of lot 20 west with two carved inset openings and stonework. Keep the original west windows farther down the lane, roof, every other wall and the source collision mesh.",
+  "nativeFloorSupports": 1929,
+  "mode": "staged Chromium, player-height desktop and phone, not native gameplay",
+  "exactCanonicalPortrait": true,
+  "captures": {
+    "desktop": {
+      "measurements": {
+        "lot": 20,
+        "face": "west",
+        "removedWallTriangles": 2,
+        "sourceTrianglesRemaining": 10,
+        "apertures": 2,
+        "cutBlocks": 27,
+        "maxProjection": 0.18,
+        "masonry": {
+          "plaster": 188,
+          "glass": 80,
+          "limestone": 1260,
+          "oak": 200
+        },
+        "support": [
+          [
+            -80.15,
+            0.012000000104308128,
+            -48.03
+          ],
+          [
+            -80.9,
+            0.012000000104308128,
+            -47.23
+          ],
+          [
+            -84.2,
+            0.012000000104308128,
+            -46.86
+          ],
+          [
+            -90,
+            0.012000000104308128,
+            -46.86
+          ]
+        ],
+        "oldWestWindowsRetained": true,
+        "roofRetained": true,
+        "nativeCollisionChanged": false,
+        "nativeGroundChanged": false
+      },
+      "shots": [
+        {
+          "key": "north20-lane-mouth",
+          "pose": {
+            "name": "north20-lane-mouth",
+            "eye": [
+              -90,
+              1.712,
+              -46.86
+            ],
+            "target": [
+              -79.58,
+              2.7,
+              -46.3
+            ],
+            "ground": 0.012000000104308128
+          },
+          "prior": "82ab71830d9244e538fed1552df8387a57baf1e11eb9f023387e51acd8177639",
+          "current": "37cebc961b204391b1edc868fbddf6098c9dd6db17faeb61904607fbca327fc3"
+        },
+        {
+          "key": "north20-stone-corner",
+          "pose": {
+            "name": "north20-stone-corner",
+            "eye": [
+              -85,
+              1.712,
+              -46.8
+            ],
+            "target": [
+              -79.58,
+              3.18,
+              -46.2
+            ],
+            "ground": 0.012000000104308128
+          },
+          "prior": "fbc022586fe287ca70f1107373a26cb458f3d5bc08182d8c86d921a138950e6d",
+          "current": "0005180faf0f40da9cec697497befa26faf8c7a9da63581cbccf4dca17c03c0e"
+        }
+      ]
+    },
+    "portrait": {
+      "measurements": {
+        "lot": 20,
+        "face": "west",
+        "removedWallTriangles": 2,
+        "sourceTrianglesRemaining": 10,
+        "apertures": 2,
+        "cutBlocks": 27,
+        "maxProjection": 0.18,
+        "masonry": {
+          "plaster": 188,
+          "glass": 80,
+          "limestone": 1260,
+          "oak": 200
+        },
+        "support": [
+          [
+            -80.15,
+            0.012000000104308128,
+            -48.03
+          ],
+          [
+            -80.9,
+            0.012000000104308128,
+            -47.23
+          ],
+          [
+            -84.2,
+            0.012000000104308128,
+            -46.86
+          ],
+          [
+            -90,
+            0.012000000104308128,
+            -46.86
+          ]
+        ],
+        "oldWestWindowsRetained": true,
+        "roofRetained": true,
+        "nativeCollisionChanged": false,
+        "nativeGroundChanged": false
+      },
+      "shots": [
+        {
+          "key": "north20-lane-mouth",
+          "pose": {
+            "name": "north20-lane-mouth",
+            "eye": [
+              -90,
+              1.712,
+              -46.86
+            ],
+            "target": [
+              -79.58,
+              2.7,
+              -46.3
+            ],
+            "ground": 0.012000000104308128
+          },
+          "prior": "5d11eb028b7819c398a1053d1fef58c3a400b56365d5f3380d82157a06f25f8c",
+          "current": "7da0127df4acd301f78209edbefcd29b6d330428cae44a4ae0e82fddf2d347e9"
+        },
+        {
+          "key": "north20-stone-corner",
+          "pose": {
+            "name": "north20-stone-corner",
+            "eye": [
+              -85,
+              1.712,
+              -46.8
+            ],
+            "target": [
+              -79.58,
+              3.18,
+              -46.2
+            ],
+            "ground": 0.012000000104308128
+          },
+          "prior": "225fc77ae9eb4d3c565d9f615ee0e7e9ecab522692e993281307e5b51c359c55",
+          "current": "6590e7414c4583f1953ac439877fbff8dda30d2ee3fd011e253abab8a7e443ac"
+        }
+      ]
+    }
+  }
+}

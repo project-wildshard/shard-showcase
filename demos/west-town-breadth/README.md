@@ -1209,3 +1209,9 @@ Matched browser evidence: cooper-drying-gallery-proof.json.
 Add &south-exchange-gallery after the preceding joined review checkpoints. Rebuild the lot 33 north storey as a three-bay vaulted arcade above the original central door. Keep the other elevations, roofs, streets and native collision.
 
 Matched browser evidence: south-exchange-gallery-proof.json.
+
+### W139 Rebuilt North Lane blind corner
+
+Add &north-lane-corner after the preceding joined review checkpoints. Replace the visually blank north end of lot 20 west with two carved inset openings and stonework. Keep the original west windows farther down the lane, roof, every other wall and the source collision mesh.
+
+Matched browser evidence: north-lane-corner-proof.json.
