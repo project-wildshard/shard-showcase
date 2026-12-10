@@ -1,3 +1,4 @@
+import {seatWestStockLoft,stockLoftOpenings,stockLoftOutline} from './north-service-bearings.mjs';
 import * as T from 'three';
 import {drafter,prism,tag} from './rebuilt-block.mjs';
 
@@ -9,7 +10,7 @@ const arch=(x,y,r,cap)=>[[x-r,y],[x+r,y],[x+r,cap],...Array.from({length:18},(_,
  return [x+r*Math.cos(a),cap+r*.83*Math.sin(a)];
 })];
 
-export function rebuildNorthLaneCorner({scene,base,lots,floorY}){
+export function rebuildNorthLaneCorner({scene,base,lots,floorY,workshopJambs=false}){
  const lot=lots[19],x=lot.x0+.4,cz=(lot.z0+lot.z1)/2,span=lot.z1-lot.z0-.8,limit=span*.5,h=lot.h;
  const donors=[];
  base.traverse(o=>{if(o.isMesh&&tag(o,base)===20&&o.name==='LOT_20_house')donors.push(o);});
@@ -34,9 +35,10 @@ export function rebuildNorthLaneCorner({scene,base,lots,floorY}){
  // blind northern pier is opened into two deep sash and louvre recesses.
  const apertures=[[-4.38,1.54,.48,2.73],[-3.74,5.59,.42,6.78]];
  const outline=new T.Shape([[-limit,0],[limit,0],[limit,h],[-limit,h]].map(P));
- for(const a of apertures)outline.holes.push(new T.Path(arch(...a).map(P)));
+ for(const cut of workshopJambs?stockLoftOpenings.map(stockLoftOutline):apertures.map(a=>arch(...a)))outline.holes.push(new T.Path(cut.map(P)));
  d.add('plaster',new T.ExtrudeGeometry(outline,{depth:.32,bevelEnabled:false}).translate(0,0,-.316),wall,frame,.018);
- for(const [j,[u,sill,r,cap]] of apertures.entries()){
+ const stock=workshopJambs?seatWestStockLoft({d,t:frame,prism,limit}):null;
+ if(!workshopJambs)for(const [j,[u,sill,r,cap]] of apertures.entries()){
   d.add(j?'oak':'glass',prism(arch(u,sill,r,cap),-.371,-.292),j?oak.clone().multiplyScalar(.78):green.clone(),frame,.016);
   for(const sign of [-1,1]){
    for(let k=0;k<4;k++){
@@ -61,7 +63,7 @@ export function rebuildNorthLaneCorner({scene,base,lots,floorY}){
  // Shape the previously bare corner from eye height up. The existing
  // low skirt/stone sequence is kept behind the new blended return.
  let cutBlocks=0;
- for(let row=0;row<8;row++){
+ if(!workshopJambs)for(let row=0;row<8;row++){
   const y=.034+row*.238;
   let u=-limit+.019,k=0;
   while(u<-2.97){
@@ -74,7 +76,7 @@ export function rebuildNorthLaneCorner({scene,base,lots,floorY}){
    u=z+.013;
   }
  }
- for(let row=0;row<16;row++){
+ if(!workshopJambs)for(let row=0;row<16;row++){
   const py=2.11+row*.423,len=.200+(row%2)*.16;
   const u=-limit+len/2+.011;
   box('limestone',u,py,.028,len,.335,.161,rock.clone().lerp(cream,.26+.33*rand(row*52)));
@@ -89,5 +91,5 @@ export function rebuildNorthLaneCorner({scene,base,lots,floorY}){
  // carries its source world transform separately from the new wall.
  const masonry=d.attach(dressed);
  visual.add(hiddenTwin,dressed);donor.visible=false;scene.add(visual);
- return {lot:20,face:'west',removedWallTriangles:removed,sourceTrianglesRemaining:keep.length/3,apertures:apertures.length,cutBlocks,maxProjection:.18,masonry,support,oldWestWindowsRetained:true,roofRetained:true,nativeCollisionChanged:false,nativeGroundChanged:false};
+ return {lot:20,face:'west',removedWallTriangles:removed,sourceTrianglesRemaining:keep.length/3,apertures:apertures.length,cutBlocks,...(stock?{stock}:{}),maxProjection:stock?.maxStreetProjection??.18,masonry,support,oldWestWindowsRetained:true,roofRetained:true,nativeCollisionChanged:false,nativeGroundChanged:false};
 }

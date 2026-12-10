@@ -98,6 +98,7 @@ function surf(ps,indices,uv){
 }
 function drafter(){
  const bins={};let seq=0;
+ const reserveShadingSeeds=n=>{if(!Number.isSafeInteger(n)||n<0)throw Error("Invalid tint sequence reservation");seq+=n;};
  const add=(mode,g,c,t=null,spread=.06,sampleSeed=null)=>{
   if(t)g.applyMatrix4(t);
   const h=g.index?g.toNonIndexed():g;if(h!==g)g.dispose();
@@ -123,7 +124,7 @@ function drafter(){
   }
   return stats;
  };
- return {add,box,bar,attach};
+ return {add,box,bar,attach,reserveShadingSeeds};
 }
 function archRing(d,center,foot,r,body,t,baseTone,seed){
  const rim=r+.21,nb=15,blocks=8;

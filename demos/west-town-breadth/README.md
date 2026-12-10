@@ -1521,3 +1521,7 @@ Append `&loading-saddles` to the preceding joined review. The sailmaker’s awni
 ### W195 Movers and Park street junction finish
 
 Append `&street-junction-ground` to the preceding joined review. Two local, world-space sett finishes replace the exposed pale carriageway strips. Four original mesh materials are wrapped; installed paving, terrain geometry, walk profiles, lots, doors and collision are retained. The stencil tapers into the old Movers alley and works only inside the two documented areas. Run `node demos/west-town-breadth/street-junction-ground-test.mjs` from a checkout with the demo's Three.js dependency installed. See street-junction-ground-proof.json for the independent original-floor hits and matched desktop / portrait captures.
+
+### W196 North service lane working bearings
+
+Append `&north-service-bearings` to the preceding joined review. The blind end of the lane now reads as a stock loft with two deep cambered openings, real closed shutters and lime-bearing masonry. At the rope loft a lapped slab shelter with independent rafters replaces the old cloth; neither working aperture or route is blocked. Below, exposed sand along the North service lane receives a worn mortar bedding finish on the source mesh. Native floor, collision, roof decks and other faces remain as before. `node demos/west-town-breadth/north-service-bearings-test.mjs` checks mounted geometry with the demo's Three.js dependency. See north-service-bearings-proof.json.

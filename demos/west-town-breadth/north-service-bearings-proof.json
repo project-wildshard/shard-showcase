@@ -1,0 +1,380 @@
+{
+  "scope": "Staged player-height desktop and portrait. Original GLB, lots, floor geometry and collision left intact. Not live or native gameplay.",
+  "review": {
+    "narrow-16-south": {
+      "area": "W0b-LOT-16",
+      "face": "south",
+      "previousLedger": 3.5,
+      "before": 4.0,
+      "after": 4.3,
+      "evaluation": "Current lane read improves where stock shutters and a stone course close the vista and the old beige edge is replaced by mortar bedding. Score measures this original approach, not all of lot 16 or lot 20 west."
+    },
+    "rope-se-walk": {
+      "area": "W0b-LOT-12",
+      "face": "south-east",
+      "before": null,
+      "after": null,
+      "evaluation": "Secondary oblique view for the southeast corner. The portrait crops the east shelter; the previous southeast grade is retained.",
+      "recordGrade": false
+    },
+    "rope-shelter-street": {
+      "area": "W0b-LOT-12",
+      "face": "east",
+      "before": 4.4,
+      "after": 4.5,
+      "evaluation": "Matched cartway view shows the thin fabric shelter replaced by lapped roof pieces on real wall rafters, keeping both working bays. The walls and upper beam pattern still feel repetitive.",
+      "previousLedger": 4.4
+    },
+    "coop-south-rake": {
+      "area": "W0b-LOT-20",
+      "face": "west",
+      "before": null,
+      "after": null,
+      "evaluation": "Supplementary tight street view verifies shutter aperture and its masonry bearing, not the whole west elevation. Remains ungraded.",
+      "recordGrade": false
+    }
+  },
+  "freshFloorProbes": [
+    {
+      "key": "narrow-16-south",
+      "eye": [
+        -90,
+        1.712,
+        -46.86
+      ],
+      "support": [
+        {
+          "x": -90,
+          "z": -46.86,
+          "ground": 0.012,
+          "surface": "source_ground_plane_and_added_circulation"
+        },
+        {
+          "x": -89.84,
+          "z": -46.86,
+          "ground": 0.012,
+          "surface": "source_ground_plane_and_added_circulation"
+        },
+        {
+          "x": -90.16,
+          "z": -46.86,
+          "ground": 0.012,
+          "surface": "source_ground_plane_and_added_circulation"
+        },
+        {
+          "x": -90,
+          "z": -46.7,
+          "ground": 0.012,
+          "surface": "source_ground_plane_and_added_circulation"
+        },
+        {
+          "x": -90,
+          "z": -47.019999999999996,
+          "ground": 0.012,
+          "surface": "source_ground_plane_and_added_circulation"
+        }
+      ]
+    },
+    {
+      "key": "rope-se-walk",
+      "eye": [
+        -95.85,
+        1.77,
+        -45.97
+      ],
+      "support": [
+        {
+          "x": -95.85,
+          "z": -45.97,
+          "ground": 0.07,
+          "surface": "R02_source_cross_lane_north_fragment"
+        },
+        {
+          "x": -95.69,
+          "z": -45.97,
+          "ground": 0.07,
+          "surface": "R02_source_cross_lane_north_fragment"
+        },
+        {
+          "x": -96.00999999999999,
+          "z": -45.97,
+          "ground": 0.07,
+          "surface": "R02_source_cross_lane_north_fragment"
+        },
+        {
+          "x": -95.85,
+          "z": -45.81,
+          "ground": 0.07,
+          "surface": "R02_source_cross_lane_north_fragment"
+        },
+        {
+          "x": -95.85,
+          "z": -46.129999999999995,
+          "ground": 0.07,
+          "surface": "R02_source_cross_lane_north_fragment"
+        }
+      ]
+    },
+    {
+      "key": "coop-south-rake",
+      "eye": [
+        -82.55,
+        1.712,
+        -46.5
+      ],
+      "support": [
+        {
+          "x": -82.55,
+          "z": -46.5,
+          "ground": 0.012,
+          "surface": "source_ground_plane_and_added_circulation"
+        },
+        {
+          "x": -82.39,
+          "z": -46.5,
+          "ground": 0.012,
+          "surface": "source_ground_plane_and_added_circulation"
+        },
+        {
+          "x": -82.71,
+          "z": -46.5,
+          "ground": 0.012,
+          "surface": "source_ground_plane_and_added_circulation"
+        },
+        {
+          "x": -82.55,
+          "z": -46.34,
+          "ground": 0.012,
+          "surface": "source_ground_plane_and_added_circulation"
+        },
+        {
+          "x": -82.55,
+          "z": -46.66,
+          "ground": 0.012,
+          "surface": "source_ground_plane_and_added_circulation"
+        }
+      ]
+    },
+    {
+      "key": "coop-west-from-yard",
+      "eye": [
+        -84.2,
+        1.712,
+        -47.04
+      ],
+      "support": [
+        {
+          "x": -84.2,
+          "z": -47.04,
+          "ground": 0.012,
+          "surface": "source_ground_plane_and_added_circulation"
+        },
+        {
+          "x": -84.04,
+          "z": -47.04,
+          "ground": 0.012,
+          "surface": "source_ground_plane_and_added_circulation"
+        },
+        {
+          "x": -84.36,
+          "z": -47.04,
+          "ground": 0.012,
+          "surface": "source_ground_plane_and_added_circulation"
+        },
+        {
+          "x": -84.2,
+          "z": -46.88,
+          "ground": 0.012,
+          "surface": "source_ground_plane_and_added_circulation"
+        },
+        {
+          "x": -84.2,
+          "z": -47.199999999999996,
+          "ground": 0.012,
+          "surface": "source_ground_plane_and_added_circulation"
+        }
+      ]
+    },
+    {
+      "key": "rope-shelter-street",
+      "eye": [
+        -93.05,
+        1.77,
+        -50.56
+      ],
+      "support": [
+        {
+          "x": -93.05,
+          "z": -50.56,
+          "ground": 0.07,
+          "surface": "R02_source_cross_lane_north_fragment"
+        },
+        {
+          "x": -92.89,
+          "z": -50.56,
+          "ground": 0.07,
+          "surface": "R02_source_cross_lane_north_fragment"
+        },
+        {
+          "x": -93.21,
+          "z": -50.56,
+          "ground": 0.07,
+          "surface": "R02_source_cross_lane_north_fragment"
+        },
+        {
+          "x": -93.05,
+          "z": -50.400000000000006,
+          "ground": 0.07,
+          "surface": "R02_source_cross_lane_north_fragment"
+        },
+        {
+          "x": -93.05,
+          "z": -50.72,
+          "ground": 0.07,
+          "surface": "R02_source_cross_lane_north_fragment"
+        }
+      ]
+    }
+  ],
+  "independentGeometry": {
+    "roofClearance": 2.779977321624756,
+    "roofProjection": 0.8250057101249695,
+    "wallProjection": 0.16899999976158142,
+    "oldWestGlazingStartZ": -44.69,
+    "stockPieceZMax": -44.723999977111816,
+    "oldWestGlazingClearance": 0.03399997711181868,
+    "roofTilePieces": 34,
+    "railAndBearingPieces": 13,
+    "stonePieces": 94
+  },
+  "bearings": {
+    "lane": {
+      "ashlar": 21,
+      "stockRecesses": 2,
+      "span": [
+        -5.3149999999999995,
+        -2.974
+      ],
+      "maxStreetProjection": 0.17,
+      "blindWallOnly": true
+    },
+    "roof": [
+      {
+        "roofCourses": 3,
+        "fullUnderdeck": true,
+        "wallRafters": 5,
+        "brackets": 3,
+        "maxProjection": 0.858,
+        "minimumNewHeight": 2.764,
+        "retainsBothBays": true
+      }
+    ],
+    "streetBed": {
+      "mesh": "source_ground_plane_and_added_circulation",
+      "bounds": [
+        -91.78,
+        -47.91,
+        -79.77,
+        -45.13
+      ],
+      "phase": "original sand under retained paving",
+      "nativeGeometryChanged": false
+    }
+  },
+  "routeSupportSamples": 1929,
+  "allOtherSceneReceiptsIdentical": true,
+  "canonicalPortraitBytesMatch": true,
+  "shots": {
+    "narrow-16-south": {
+      "desktop": {
+        "before": "e507eb49d84fee0cf608710a456441429f6c5bb0b5a0ab7339812cfb581958bf",
+        "after": "535b9daba7954e130eae8dad85f1c7cc57298e9e538024751847e0bd9f61d32e",
+        "pixelsOver3RGB": 42226,
+        "extent": [
+          482,
+          44,
+          1014,
+          739
+        ]
+      },
+      "portrait": {
+        "before": "c5c3f03281207c999f397432e8e1027625bca837e7ebe95e38ba5587ed14ed05",
+        "after": "255496c12a2fa11e737de6c58af69b3fb1069f46860f94e27e729813970d264c",
+        "pixelsOver3RGB": 41220,
+        "extent": [
+          32,
+          45,
+          389,
+          759
+        ]
+      }
+    },
+    "rope-se-walk": {
+      "desktop": {
+        "before": "661e35da3abbec32e432c7033ce7f859e41897a01ca84e91e4b4e67314b1675b",
+        "after": "06e346297b3f4e9c45b3b1b8f4a21354e9aa446ec5900051862d316ddf69bd30",
+        "pixelsOver3RGB": 14521,
+        "extent": [
+          885,
+          426,
+          1203,
+          598
+        ]
+      },
+      "portrait": {
+        "before": "6a4d9bc6afd6d0ccbd8e59c7f02ca66ef5acc65d2b34a5243705cde892eea937",
+        "after": "6a4d9bc6afd6d0ccbd8e59c7f02ca66ef5acc65d2b34a5243705cde892eea937",
+        "pixelsOver3RGB": 0,
+        "extent": null
+      }
+    },
+    "coop-south-rake": {
+      "desktop": {
+        "before": "66d3671ba47ebdb2efca78233b81e0e8a41eaa3b5a74f267bbf3530da10e6b70",
+        "after": "6901a0eebd09c8ea0f8028e0d6e8492ca3fd8575bf75896a1fd8d894a406a9cb",
+        "pixelsOver3RGB": 273191,
+        "extent": [
+          642,
+          0,
+          1240,
+          739
+        ]
+      },
+      "portrait": {
+        "before": "9cbdf60098bc380c898776a40199cf73396a1134cde607b55bbd3d139cb718ea",
+        "after": "070fe9d2b1455f37d97987c30127c7932f21fbc948575c032ea773909020806e",
+        "pixelsOver3RGB": 110973,
+        "extent": [
+          197,
+          0,
+          389,
+          759
+        ]
+      }
+    },
+    "rope-shelter-street": {
+      "desktop": {
+        "before": "8a572b1deae58d4b0720d48f17355cadae5f7df0e34e6ef357a501fdcef93483",
+        "after": "12dc07ca1359c54ce908a33aa0535d208a257b28e963c4fb1bb180492f1b6527",
+        "pixelsOver3RGB": 18657,
+        "extent": [
+          456,
+          350,
+          819,
+          533
+        ]
+      },
+      "portrait": {
+        "before": "048f8662314bb2784b1e15b3e6359ecadcb74a51bcceef29b4391becbc2e89bf",
+        "after": "3bd5018bc6a862b89f582dc361e47ccda7fdfcb1af05037869a87e6d1bf87e15",
+        "pixelsOver3RGB": 19679,
+        "extent": [
+          6,
+          360,
+          379,
+          548
+        ]
+      }
+    }
+  }
+}

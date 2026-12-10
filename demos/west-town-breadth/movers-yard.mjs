@@ -1,3 +1,4 @@
+import {seatRopeWorkshopRoof} from './north-service-bearings.mjs';
 import {sailmakerLoadingCanopy} from './loading-saddles.mjs';
 import {ropeLoftSouth} from "./rope-loft-south-works.mjs";
 import {fitDeliveryAlleyWalls} from './delivery-alley-walls.mjs';
@@ -35,7 +36,7 @@ function sling(d,t,u,w,z,h,c,id){
   d.add('linen',prism([[a-w/15,h-.49],[a+w/15,h-.48],[a+w/16,h-.53-drop],[a,h-.59-drop],[a-w/16,h-.54-drop]],z+.777,z+.794),c.clone().multiplyScalar(.89+.118*rand(id+k*23)),t,.03);
  }
 }
-function timberHall(d,s,w,h,t,continuousPlinth=false,lofts=null,loadingSaddles=null){
+function timberHall(d,s,w,h,t,continuousPlinth=false,lofts=null,loadingSaddles=null,ropeRoof=null){
  const frame=C(s.oak),plaster=C(s.wall),ash=C(s.base),light=C('#998269'),closed=C('#322e23');
  const bays=s.widths.map(([u,span],i)=>({u,span,y0:i===0?.22:.37,y1:i===0?3.0:2.61,load:i===0}));
  const upper=s.sets.flatMap((y,i)=> (i===0&&s.id!==15?[-w*.245,w*.245]:[-w*.31,0,w*.31]).map((u,j)=>({u,y0:y-.52,y1:y+.60,span:j===1&&s.id===12?.94:1.21})));
@@ -110,7 +111,13 @@ function timberHall(d,s,w,h,t,continuousPlinth=false,lofts=null,loadingSaddles=n
  const canS=s.id===12?.73:s.id===15?1.11:1;
  const canU=s.id===15?-.61:s.id===19?.20:-.37;
  const canW=w*.67*canS;
- if(loadingSaddles)loadingSaddles.push(sailmakerLoadingCanopy({d,t,w:canW,y:canY,u:canU,surf,prism}));
+ if(ropeRoof){
+  // Old sail: 19 double-sided bands, seven hems and three rails. Keep
+  // the subsequent original meshes' tint seeds unchanged.
+  d.reserveShadingSeeds(19*2+7+3);
+  ropeRoof.receipt.push(seatRopeWorkshopRoof({d:ropeRoof.d,t,y:canY,u:canU,w:canW,prism,surf}));
+ }
+ else if(loadingSaddles)loadingSaddles.push(sailmakerLoadingCanopy({d,t,w:canW,y:canY,u:canU,surf,prism}));
  else {
  sling(d,t,canU,canW,.018,canY,C(s.canopy),s.id);
  const depth=.74;
@@ -206,11 +213,11 @@ function cartway(d,floorY) {
  return {count,bedPanels,samples,maxRaise:.029,bounds:[x0,z0,x1,z1]};
 }
 
-export function rebuildMoversYard({scene,base,lots,floorY,supplyReturns=false,fittedSupplyRoofs=false,frontagePlinths=false,tradeLofts=false,sailWing=false,sealTrade=false,deliveryAlleyWalls=false,ropeLoftSouthWorks=false,loadingSaddles=false}){
- const ids=new Set(yards.map(t=>t.id)),counts=new Map(),meshes=[],receipts=[],supplyFaces=[],hipFits=[],plinths=[],deliveryAlley=[],ropeWorks=[],loadingReceipts=[];
+export function rebuildMoversYard({scene,base,lots,floorY,supplyReturns=false,fittedSupplyRoofs=false,frontagePlinths=false,tradeLofts=false,sailWing=false,sealTrade=false,deliveryAlleyWalls=false,ropeLoftSouthWorks=false,loadingSaddles=false,workshopJambs=false}){
+ const ids=new Set(yards.map(t=>t.id)),counts=new Map(),meshes=[],receipts=[],supplyFaces=[],hipFits=[],plinths=[],deliveryAlley=[],ropeWorks=[],loadingReceipts=[],ropeRoof=[];
  base.traverse(o=>{if(!o.isMesh)return;const id=tag(o,base);if(ids.has(id)){counts.set(id,(counts.get(id)??0)+1);meshes.push(o);}});
  if(counts.size!==4)throw Error('Missing source Movers lots');
- const loftReceipts=[];
+ const loftReceipts=[],ropeRoofDraft=workshopJambs?drafter():null;
  const d=drafter();
  for(const house of yards) {
   const l=lots[house.id-1],w=l.x1-l.x0-.80,k=l.z1-l.z0-.80,cx=(l.x0+l.x1)/2,cz=(l.z0+l.z1)/2;
@@ -221,7 +228,7 @@ export function rebuildMoversYard({scene,base,lots,floorY,supplyReturns=false,fi
    if(supplyReturns&&((house.id===14&&face==='north')||(house.id===19&&face==='south'))) supplyFaces.push(supplyFront(d,t,house,width,l.h,sailWing,sealTrade));
    else if(deliveryAlleyWalls&&((house.id===15&&face==='south')||(house.id===19&&face==='north')))deliveryAlley.push(fitDeliveryAlleyWalls({d,t,w:width,h:l.h,house,face,frontWall,prism}));
    else if(ropeLoftSouthWorks&&house.id===12&&face==="south")ropeWorks.push({lot:12,face,...ropeLoftSouth({d,t,w:width,h:l.h,s:house,prism,frontWall})});
-   else if(face===house.face){const p=timberHall(d,house,width,l.h,t,frontagePlinths&&house.id===14,tradeLofts&&[12,14].includes(house.id)?loftReceipts:null,loadingSaddles&&house.id===19?loadingReceipts:null);if(p)plinths.push({lot:house.id,face,...p});}
+   else if(face===house.face){const p=timberHall(d,house,width,l.h,t,frontagePlinths&&house.id===14,tradeLofts&&[12,14].includes(house.id)?loftReceipts:null,loadingSaddles&&house.id===19?loadingReceipts:null,workshopJambs&&house.id===12?{d:ropeRoofDraft,receipt:ropeRoof}:null);if(p)plinths.push({lot:house.id,face,...p});}
    else frontWall(d,width,l.h,t,house,{doors:face==='north'||face==='south',short:face==='east'||face==='west',back:face==='north'});
   }
   const r=roof(d,{...house,seatChimney:true,fitHipEdges:fittedSupplyRoofs&&[14,19].includes(house.id)},l.h,w,k,new T.Matrix4().makeTranslation(cx,0,cz));
@@ -250,6 +257,8 @@ export function rebuildMoversYard({scene,base,lots,floorY,supplyReturns=false,fi
  // banner, roof, post or gate piece ever crosses the centre.
  const pavement=cartway(d,floorY);
  const g=new T.Group();g.name='Movers Gate trades and open cartway';
- const triangles=d.attach(g);meshes.forEach(o=>o.visible=false);scene.add(g);
- return {...(loadingReceipts.length?{loadingReceipts}:{}),...(ropeLoftSouthWorks?{ropeWorks}:{}),...(deliveryAlleyWalls?{deliveryAlley}:{}),...(loftReceipts.length?{tradeLofts:loftReceipts}:{}),...(plinths.length?{plinths}:{}),...(hipFits.length?{hipFits}:{}),...(supplyReturns?{supplyFaces}:{}),lots:receipts,pavement,protectedGround,shoulders,triangles,originalMeshes:meshes.length,nativeGeometryChanged:false,collidersChanged:false,overheadCrossingAdded:false};
+ const triangles=d.attach(g);
+ if(ropeRoofDraft){const shelter=new T.Group();shelter.name="Rope loft seated street shelter";ropeRoofDraft.attach(shelter);g.add(shelter);}
+ meshes.forEach(o=>o.visible=false);scene.add(g);
+ return {...(ropeRoof.length?{ropeRoof}:{}),...(loadingReceipts.length?{loadingReceipts}:{}),...(ropeLoftSouthWorks?{ropeWorks}:{}),...(deliveryAlleyWalls?{deliveryAlley}:{}),...(loftReceipts.length?{tradeLofts:loftReceipts}:{}),...(plinths.length?{plinths}:{}),...(hipFits.length?{hipFits}:{}),...(supplyReturns?{supplyFaces}:{}),lots:receipts,pavement,protectedGround,shoulders,triangles,originalMeshes:meshes.length,nativeGeometryChanged:false,collidersChanged:false,overheadCrossingAdded:false};
 }
