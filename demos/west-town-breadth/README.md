@@ -1143,3 +1143,9 @@ Matched browser evidence: range-wayfinding-proof.json.
 Add &range-shrub-forms after the preceding joined review checkpoints. Replace eight faceted placeholder blobs with tapering stems and dense procedural foliage on their original surveyed bed footprints. No changes to native mesh collision, surrounding footpaths or ground heights.
 
 Matched browser evidence: range-shrub-forms-proof.json.
+
+### W128 Five original Range garden shade trees
+
+Add &range-shade-grove after the preceding joined review checkpoints. Replace five faceted trees with branching trunks and individually shaped leaf clusters in their existing canopy envelope. Keep original benches, tree sites, source floor and collision. The review geometry is not native runtime integration.
+
+Matched browser evidence: range-shade-grove-proof.json.

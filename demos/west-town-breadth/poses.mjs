@@ -1,4 +1,7 @@
 export const poses={
+ 'range-shade-west':{eye:[-68.5,1.72,118.6],aim:[-65,2.34,112.2],f:68},
+ 'range-shade-east':{eye:[-31.75,1.72,125.55],aim:[-38.05,2.43,130.1],f:71},
+ 'range-shade-south':{eye:[-39.40,1.72,107.5],aim:[-42.8,2.40,102.25],f:68},
  'range-garden-first-court':{eye:[-36.8,1.77,80],aim:[-44.0,1.46,86.0],f:73},
  'range-garden-east-loop':{eye:[-34.5,1.77,80.9],aim:[-27.6,1.38,84.8],f:71},
  'range-left-backmark':{eye:[-40.2,1.75,65.75],aim:[-44,1.57,69.22],f:68},

@@ -1,0 +1,377 @@
+{
+  "scope": "Replace five faceted trees with branching trunks and individually shaped leaf clusters in their existing canopy envelope. Keep original benches, tree sites, source floor and collision. The review geometry is not native runtime integration.",
+  "originalFloorPoints": 1929,
+  "review": "matched player-height Chromium layouts; not native gameplay",
+  "captures": {
+    "desktop": {
+      "shots": [
+        {
+          "key": "range-shade-west",
+          "seat": {
+            "name": "range-shade-west",
+            "eye": [
+              -68.5,
+              1.72,
+              118.6
+            ],
+            "target": [
+              -65,
+              2.34,
+              112.2
+            ],
+            "ground": 0.019999999552965053
+          },
+          "previousSha256": "ed8e45cafaf1e18b67e22429b9137772ad7867a3593ca550f75eb89f5ec155b7",
+          "currentSha256": "123ba2bf76e735d2b6fe3095a3d3898b07e693b7f4b040a3dd2aa348b44488be"
+        },
+        {
+          "key": "range-shade-east",
+          "seat": {
+            "name": "range-shade-east",
+            "eye": [
+              -31.75,
+              1.72,
+              125.55
+            ],
+            "target": [
+              -38.05,
+              2.43,
+              130.1
+            ],
+            "ground": 0.035999998450279236
+          },
+          "previousSha256": "ad45ef2002d03f444bbc242b536b7e885a018d685ebf5c7a5ff0ed3fb7f6ab94",
+          "currentSha256": "7650f3e788d8b6beb513d5ecf2d0b0a1f2b85a45f31b87a6ba183dd55f5c6302"
+        },
+        {
+          "key": "range-shade-south",
+          "seat": {
+            "name": "range-shade-south",
+            "eye": [
+              -39.4,
+              1.72,
+              107.5
+            ],
+            "target": [
+              -42.8,
+              2.4,
+              102.25
+            ],
+            "ground": 0.012000000104308017
+          },
+          "previousSha256": "f729ee604e3fd675697d0c8e7335e45725992481df42e4c7adbf74491feae610",
+          "currentSha256": "eb7aaa8163c0f299a5c9d2b7e5d8e0f24210250c86b3f2d26039d9734a93c0ab"
+        }
+      ],
+      "measurements": {
+        "sites": [
+          {
+            "at": [
+              -66.895,
+              0.019999999552965053,
+              112.047
+            ],
+            "sourceCrown": [
+              [
+                -68.939,
+                3.015,
+                109.877
+              ],
+              [
+                -64.98,
+                5.346,
+                113.585
+              ]
+            ],
+            "leaves": 2624,
+            "barkTriangles": 1920
+          },
+          {
+            "at": [
+              -61.895,
+              0.019999999552965164,
+              115.047
+            ],
+            "sourceCrown": [
+              [
+                -63.648,
+                2.826,
+                113.155
+              ],
+              [
+                -60.183,
+                4.887,
+                116.306
+              ]
+            ],
+            "leaves": 2632,
+            "barkTriangles": 1920
+          },
+          {
+            "at": [
+              -39.895,
+              0.019999999552965164,
+              129.546
+            ],
+            "sourceCrown": [
+              [
+                -42.12,
+                3.386,
+                127.204
+              ],
+              [
+                -37.854,
+                5.961,
+                131.258
+              ]
+            ],
+            "leaves": 2636,
+            "barkTriangles": 1920
+          },
+          {
+            "at": [
+              -35.895,
+              0.019999999552965164,
+              131.045
+            ],
+            "sourceCrown": [
+              [
+                -37.658,
+                2.75,
+                129.146
+              ],
+              [
+                -34.176,
+                4.796,
+                132.316
+              ]
+            ],
+            "leaves": 2630,
+            "barkTriangles": 1920
+          },
+          {
+            "at": [
+              -42.695,
+              0.019999999552965164,
+              102.045
+            ],
+            "sourceCrown": [
+              [
+                -44.669,
+                2.895,
+                99.944
+              ],
+              [
+                -40.829,
+                5.138,
+                103.518
+              ]
+            ],
+            "leaves": 2639,
+            "barkTriangles": 1920
+          }
+        ],
+        "cut": {
+          "RANGE LAND timber": 120,
+          "RANGE LAND shrub": 320,
+          "RANGE LAND olive": 440,
+          "RANGE LAND palegrass": 320
+        },
+        "seatCounts": {
+          "RANGE LAND light": 48,
+          "RANGE LAND cedar": 48
+        },
+        "originalSeatsKept": 4,
+        "newFootprints": 0,
+        "visualOnly": true,
+        "nativeFloorChanged": false,
+        "nativeCollisionChanged": false
+      }
+    },
+    "portrait": {
+      "shots": [
+        {
+          "key": "range-shade-west",
+          "seat": {
+            "name": "range-shade-west",
+            "eye": [
+              -68.5,
+              1.72,
+              118.6
+            ],
+            "target": [
+              -65,
+              2.34,
+              112.2
+            ],
+            "ground": 0.019999999552965053
+          },
+          "previousSha256": "db1ac4bd11f9b31fd310f8e57688dedd8eb1c5e64dbba7f2e7ec5786e7022224",
+          "currentSha256": "6ac151f71f928ab00f087ca8f5d49979b9f96e45a0849f496e94454303eed052"
+        },
+        {
+          "key": "range-shade-east",
+          "seat": {
+            "name": "range-shade-east",
+            "eye": [
+              -31.75,
+              1.72,
+              125.55
+            ],
+            "target": [
+              -38.05,
+              2.43,
+              130.1
+            ],
+            "ground": 0.035999998450279236
+          },
+          "previousSha256": "5cf6ca4c062c20a18e383d6bffb87906cfe57d35556e21cbe5e31e9eb59e5378",
+          "currentSha256": "665a7f94dc3237dbbc5f20928dd77c6774ce78c5dc01707f8959546e5b0bbd71"
+        },
+        {
+          "key": "range-shade-south",
+          "seat": {
+            "name": "range-shade-south",
+            "eye": [
+              -39.4,
+              1.72,
+              107.5
+            ],
+            "target": [
+              -42.8,
+              2.4,
+              102.25
+            ],
+            "ground": 0.012000000104308017
+          },
+          "previousSha256": "0457045cded7505b441c163cf28df158facd26cd262cfa9c7f9a325e4dc11bb8",
+          "currentSha256": "2fb43939b58f851799eb8f9c8eba3e6e41e5dd70c3fd5e7284a2bfa4f37ebeea"
+        }
+      ],
+      "measurements": {
+        "sites": [
+          {
+            "at": [
+              -66.895,
+              0.019999999552965053,
+              112.047
+            ],
+            "sourceCrown": [
+              [
+                -68.939,
+                3.015,
+                109.877
+              ],
+              [
+                -64.98,
+                5.346,
+                113.585
+              ]
+            ],
+            "leaves": 2624,
+            "barkTriangles": 1920
+          },
+          {
+            "at": [
+              -61.895,
+              0.019999999552965164,
+              115.047
+            ],
+            "sourceCrown": [
+              [
+                -63.648,
+                2.826,
+                113.155
+              ],
+              [
+                -60.183,
+                4.887,
+                116.306
+              ]
+            ],
+            "leaves": 2632,
+            "barkTriangles": 1920
+          },
+          {
+            "at": [
+              -39.895,
+              0.019999999552965164,
+              129.546
+            ],
+            "sourceCrown": [
+              [
+                -42.12,
+                3.386,
+                127.204
+              ],
+              [
+                -37.854,
+                5.961,
+                131.258
+              ]
+            ],
+            "leaves": 2636,
+            "barkTriangles": 1920
+          },
+          {
+            "at": [
+              -35.895,
+              0.019999999552965164,
+              131.045
+            ],
+            "sourceCrown": [
+              [
+                -37.658,
+                2.75,
+                129.146
+              ],
+              [
+                -34.176,
+                4.796,
+                132.316
+              ]
+            ],
+            "leaves": 2630,
+            "barkTriangles": 1920
+          },
+          {
+            "at": [
+              -42.695,
+              0.019999999552965164,
+              102.045
+            ],
+            "sourceCrown": [
+              [
+                -44.669,
+                2.895,
+                99.944
+              ],
+              [
+                -40.829,
+                5.138,
+                103.518
+              ]
+            ],
+            "leaves": 2639,
+            "barkTriangles": 1920
+          }
+        ],
+        "cut": {
+          "RANGE LAND timber": 120,
+          "RANGE LAND shrub": 320,
+          "RANGE LAND olive": 440,
+          "RANGE LAND palegrass": 320
+        },
+        "seatCounts": {
+          "RANGE LAND light": 48,
+          "RANGE LAND cedar": 48
+        },
+        "originalSeatsKept": 4,
+        "newFootprints": 0,
+        "visualOnly": true,
+        "nativeFloorChanged": false,
+        "nativeCollisionChanged": false
+      }
+    }
+  }
+}
