@@ -1,0 +1,392 @@
+{
+  "scope": "Replace the Stable court paving with distinct cart and foot courses; relay both North Yard thresholds in the proven lane footprint. Staged Chromium, not native integration.",
+  "syntheticCheck": {
+    "stableCourseCount": 5,
+    "gradedSyntheticMouths": [
+      {
+        "id": "Stable west door apron",
+        "flags": 93,
+        "drain": 17,
+        "maxVisibleLift": 0.036333014941650345
+      }
+    ]
+  },
+  "stableCourses": [
+    {
+      "id": "stable threshold flags",
+      "box": [
+        -31.02,
+        -9.02,
+        -36.73,
+        -35.98
+      ],
+      "stones": 43,
+      "beds": 43
+    },
+    {
+      "id": "stable loaded wheel course",
+      "box": [
+        -31.02,
+        -9.02,
+        -35.98,
+        -35.47
+      ],
+      "stones": 67,
+      "beds": 67
+    },
+    {
+      "id": "stable road crown",
+      "box": [
+        -31.02,
+        -9.02,
+        -35.47,
+        -34.54
+      ],
+      "stones": 140,
+      "beds": 140
+    },
+    {
+      "id": "stable returning wheel course",
+      "box": [
+        -31.02,
+        -9.02,
+        -34.54,
+        -34
+      ],
+      "stones": 73,
+      "beds": 73
+    },
+    {
+      "id": "stable passing footway",
+      "box": [
+        -31.02,
+        -9.02,
+        -34,
+        -32
+      ],
+      "stones": 141,
+      "beds": 141
+    }
+  ],
+  "stableApron": {
+    "results": [
+      {
+        "id": "Stable west door apron",
+        "flags": 77,
+        "drain": 1,
+        "missing": 32,
+        "measured": [
+          [
+            -30.3115071893901,
+            0.05000000074505817,
+            -45.50369067573881
+          ],
+          [
+            -29.19672782428769,
+            0.07999999821186066,
+            -45.50369067573881
+          ],
+          [
+            -28.317156762481424,
+            0.07999999821186066,
+            -45.50369067573881
+          ],
+          [
+            -30.257927014458833,
+            0.05000000074505817,
+            -44.29109865624447
+          ],
+          [
+            -29.176262045505343,
+            0.07999999821186055,
+            -44.29109865624447
+          ],
+          [
+            -28.304639812009572,
+            0.07999999821186066,
+            -44.29109865624447
+          ],
+          [
+            -30.372420667529802,
+            0.05000000074505795,
+            -43.38134596472845
+          ],
+          [
+            -28.369006335024164,
+            0.07999999821186066,
+            -43.38134596472845
+          ],
+          [
+            -30.349086175691184,
+            0.05000000074505817,
+            -42.50656873315919
+          ],
+          [
+            -28.30387770454695,
+            0.07999999821186066,
+            -42.50656873315919
+          ],
+          [
+            -30.222653462958004,
+            0.05000000074505817,
+            -41.30139848192289
+          ],
+          [
+            -28.978011810702696,
+            0.07999999821186066,
+            -41.30139848192289
+          ],
+          [
+            -28.14378887495009,
+            0.07999999821186066,
+            -41.30139848192289
+          ],
+          [
+            -30.359919453919062,
+            0.05000000074505795,
+            -40.152082772168846
+          ],
+          [
+            -28.486337932557685,
+            0.07999999821186066,
+            -40.152082772168846
+          ],
+          [
+            -30.309637271601385,
+            0.05000000074505817,
+            -39.13477522406706
+          ],
+          [
+            -29.1842544701208,
+            0.07999999821186066,
+            -39.13477522406706
+          ],
+          [
+            -28.162036181533296,
+            0.07999999821186055,
+            -39.13477522406706
+          ],
+          [
+            -30.32111321133854,
+            0.05000000074505795,
+            -38.1839578322063
+          ]
+        ],
+        "sheets": 83,
+        "section": {
+          "id": "Stable west door apron",
+          "axis": "z",
+          "length": [
+            -46.14,
+            -37.85
+          ],
+          "first": [
+            -30.61,
+            -27.87
+          ],
+          "last": [
+            -30.61,
+            -27.87
+          ],
+          "step": 0.52,
+          "seed": 376,
+          "line": 1,
+          "base": "#978b74",
+          "grout": "#6e6352",
+          "edge": "#766e5d",
+          "low": 0.023,
+          "high": 0.034,
+          "min": 34,
+          "proofStride": 2,
+          "edgeWiggle": 0
+        },
+        "maxVisibleLift": 0.03633301494165034
+      }
+    ],
+    "batches": {
+      "road": 3092,
+      "limestone": 38
+    },
+    "visualOnly": true,
+    "nativeFloorChanged": false,
+    "nativeCollisionChanged": false,
+    "overheadAdded": false
+  },
+  "northYardMouths": {
+    "relaidMouthFlags": 52,
+    "nativeDrainageKept": true,
+    "bounds": [
+      -55.52,
+      -52.53,
+      -59.31,
+      -47.53
+    ],
+    "fitted": 185,
+    "edge": 64,
+    "channels": 64,
+    "shoulder": 100,
+    "omitted": 0,
+    "maxRise": 0.037,
+    "originalRouteChecks": 33,
+    "grates": [
+      [
+        -53.926135222385405,
+        0.012000000104308128,
+        -57.79
+      ],
+      [
+        -53.915756803020955,
+        0.012000000104308128,
+        -54.31
+      ],
+      [
+        -54.032352810065255,
+        0.012000000104308128,
+        -50.01
+      ]
+    ],
+    "batches": {
+      "bed": 748,
+      "road": 7030,
+      "limestone": 7036,
+      "iron": 432
+    },
+    "visualOnly": true,
+    "colliderChange": false
+  },
+  "nativeAssetSHA256": "a44a46cd472c11b2a37b78fbdeda7a6908b6e754af8f4a458a150fb395c0f2f5",
+  "canonicalPortraitPixelsMatch": true,
+  "routeSupports": 1929,
+  "strictCoverage": {
+    "total": 422,
+    "belowFive": 226,
+    "ungraded": 196,
+    "cleared": 0
+  },
+  "visualReview": {
+    "assessment": "The Stable west apron is no longer a flat beige plane at the turn; joined flagstones continue along the wall, and darker wheel paths read across the court. A light curb edge and small bare gaps remain. Broader North Yard threshold flags read in close foreground in the reverse view, but are subtle at walking distance. The tall blank wall and the hard terminus still dominate both views. No tier promotion.",
+    "selectedViews": [
+      "stable-rear-corner",
+      "north-yard-lane-in",
+      "north-yard-lane-return"
+    ],
+    "baselineScope": "Original scene and latest staged sources, matched cameras and time of day. No claim of native traversal or live site change."
+  },
+  "cameraSupport": {
+    "town-park": {
+      "name": "town-park",
+      "eye": [
+        -95.12,
+        1.7700000002980232,
+        46.55
+      ],
+      "target": [
+        -95.05,
+        4.13,
+        60
+      ],
+      "ground": 0.07000000029802322,
+      "stage": "staged; original floor support"
+    },
+    "north-yard-lane-in": {
+      "name": "north-yard-lane-in",
+      "eye": [
+        -54.32,
+        1.735,
+        -47.73
+      ],
+      "target": [
+        -54.05,
+        1.25,
+        -57.9
+      ],
+      "ground": 0.012000000104308128
+    },
+    "north-yard-lane-return": {
+      "name": "north-yard-lane-return",
+      "eye": [
+        -53.82,
+        1.729,
+        -58.5
+      ],
+      "target": [
+        -54.19,
+        1.61,
+        -46.94
+      ],
+      "ground": 0.012000000104308128
+    },
+    "stable-rear-corner": {
+      "name": "stable-rear-corner",
+      "eye": [
+        -31.7,
+        1.7,
+        -35.9
+      ],
+      "target": [
+        -25.3,
+        2.65,
+        -39.8
+      ],
+      "ground": 0.05000000074505806
+    }
+  },
+  "frames": {
+    "stable-rear-corner": {
+      "desktop": {
+        "before": "47b137309774207662c412dc8998e287775ce6e3652476b013527f20d7bc35dd",
+        "after": "ffd753164fa145818c212c062f2fc07ae4600e8306a0e391cfd85db9db3b028c",
+        "over3RgbPixels": 145573,
+        "meanDelta8bit": 4.791
+      },
+      "portrait": {
+        "before": "b7b4d6b1446a9ffd29d74dff0e8f0d274f62adfff80e830c881f55ba0728ee66",
+        "after": "f20c2a6bf142f6f0215143667d2a80f8931dac17ce3f6fdd003d994d1bc54c51",
+        "over3RgbPixels": 10529,
+        "meanDelta8bit": 1.439
+      }
+    },
+    "north-yard-lane-in": {
+      "desktop": {
+        "before": "400eacb68879d3b5a97923f712171f72b22e6c5296319de491cd0f0d4531075c",
+        "after": "cb800e886c2f533c4f3c5fd74b704cd92a19cb212fd39160de02ffab3219e7b4",
+        "over3RgbPixels": 5121,
+        "meanDelta8bit": 0.2005
+      },
+      "portrait": {
+        "before": "e888133d6e20149e1b690d09b73d2fae0be6d7f794058efb3c321dc8aa91dbbd",
+        "after": "74b96dd8dbae3663398e6f6a80dedb358f7d40caa92914671c9d4cebddd3b08d",
+        "over3RgbPixels": 5388,
+        "meanDelta8bit": 0.4817
+      }
+    },
+    "north-yard-lane-return": {
+      "desktop": {
+        "before": "b21c11087bbc2ab531252e568254d5621202c25f15782508735c42cee863a189",
+        "after": "15f63b556425e9b0337a654e733831e2236a07899450e8567788b12e57ef848b",
+        "over3RgbPixels": 5749,
+        "meanDelta8bit": 0.1925
+      },
+      "portrait": {
+        "before": "93eb699a27d3e27e53a2af7618f2a321a7bb7b28ee148272a92b39128040a688",
+        "after": "402e1405e9b7e1341df7b7e049f9e57688d7ca2e267f3327dcbac858a5c32e72",
+        "over3RgbPixels": 6026,
+        "meanDelta8bit": 0.4979
+      }
+    },
+    "town-park": {
+      "desktop": {
+        "before": "d76c58f5954322c0232e6ab9d3e37a2776cd9f44c3c131f4dc4e580f6e9fa371",
+        "after": "d76c58f5954322c0232e6ab9d3e37a2776cd9f44c3c131f4dc4e580f6e9fa371",
+        "over3RgbPixels": 0,
+        "meanDelta8bit": 0.0
+      },
+      "portrait": {
+        "before": "8d130a981ff6181598a3e18dc157e0a71de38cdaacbe9587272d8016453181c5",
+        "after": "8d130a981ff6181598a3e18dc157e0a71de38cdaacbe9587272d8016453181c5",
+        "over3RgbPixels": 0,
+        "meanDelta8bit": 0.0
+      }
+    }
+  }
+}

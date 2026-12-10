@@ -1682,3 +1682,12 @@ The source check measures each envelope against fixed access limits.
 Matched staged views use `stable-rear-corner` and `west-zip-street`.
 See `arrival-workshop-masses-proof.json` for the browser receipt under
 the same flags and original player-height camera support.
+
+### Working street joins (W210)
+`&working-street-joins` replaces the Stable receiving yard's central field of
+uniform setts with a rebuilt west door apron, thresholds, loaded and returning wheel courses, crown and
+passing footway. North Yard lane mouths use broad sandstone threshold flags and dark
+shoulder stone on the proven lane footprint. The original grates, floor
+and collision are unchanged. The local
+ground-ray checks and matched staged Chromium captures are recorded in
+`working-street-joins-proof.json`; no native release or scoring change implied.

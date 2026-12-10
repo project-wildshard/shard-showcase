@@ -24,7 +24,7 @@ function cell(d,x0,x1,z0,z1,read,rise,key,tone,kind='road'){
  d.add(kind,surf(verts,idx),tone,null,.022);
  return true;
 }
-export function fitNorthYardFloor({scene,floorY}){
+export function fitNorthYardFloor({scene,floorY,joinedMouths=false}){
  const d=drafter(),pointCache=new Map(),maxRise=.037,native=[],supported=[];
  const get=(x,z)=>{
   if(x<shoulderBounds[0]||x>shoulderBounds[1]||z<bounds[2]||z>bounds[3])return null;
@@ -42,18 +42,22 @@ export function fitNorthYardFloor({scene,floorY}){
   if(i&&j){const k=j*(rx+1)+i;ix.push(k,k-rx-1,k-1,k-1,k-rx-1,k-rx-2);}
  }
  d.add('bed',surf(pos,ix),C('#676452'));
- let fitted=0,edge=0,channels=0,omitted=0,shoulder=0;
+ let fitted=0,edge=0,channels=0,omitted=0,shoulder=0,mouthFlags=0;
  for(let j=0,z=bounds[2]+.051;z<bounds[3]-.20;j++){
   const k=517+j*311,q=Math.min(bounds[3]-.026,z+.255+.196*R(k+20)),mid=(z+q)*.5,m=central(mid);
+  // Flaring sills are inside the supported lane, not outside it. The
+  // original longitudinal drainage path and grate locations do not move.
+  const atMouth=joinedMouths&&Math.min(mid-bounds[2],bounds[3]-mid)<2.45;
   const gutter=m-.174-.033*R(k+17),right=m+.192+.019*Math.cos(mid);
   for(const [i,[l,r]] of [[margins[0]+.21,gutter-.065],[right+.076,margins[1]-.18]].entries()){
-   let x=l+.015;const n=3+(j+i)%2;
+   let x=l+.015;const n=atMouth?2:3+(j+i)%2;
    for(let k0=0;k0<n;k0++){
     const e=k0===n-1?r:l+(r-l)*(k0+1)/n+.042*(R(k+i*431+k0*137)-.5),s=k+i*179+k0*87;
     const tone=stone[Math.floor(R(s+15)*stone.length)].clone().multiplyScalar(.86+.25*R(s+44));
     const shade=.12+.10*Math.sin(mid*.56)*Math.sin(x*5.1);
     tone.lerp(C('#777466'),shade*(i===0?1:.59));
-    if(cell(d,x,e-.013,z+.018,q-.016,get,.024+.010*R(s+77),s,tone))fitted++;else omitted++;
+    if(atMouth)tone.lerp(C(i===0?'#85745e':'#8d7a61'),.76).multiplyScalar(.97+.075*R(s+6));
+    if(cell(d,x,e-.013,z+.018,q-.016,get,.024+.010*R(s+77),s,tone)){fitted++;if(atMouth)mouthFlags++;}else omitted++;
     x=e+.016;
    }
   }
@@ -84,7 +88,8 @@ export function fitNorthYardFloor({scene,floorY}){
    let x=a+.012;
    for(let i=0;i<2;i++){
     const end=i===1?b:(a+b)*.5+.117*(R(k+95)-.5);
-    const tone=C(side?'#958b72':'#a49a80').lerp(C('#7e7765'),.14+.51*R(k+i*916));
+    const endCourse=joinedMouths&&Math.min((z+e)*.5-bounds[2],bounds[3]-(z+e)*.5)<2.45;
+    const tone=C(endCourse?'#7e705b':side?'#958b72':'#a49a80').lerp(C('#7e7765'),.14+.51*R(k+i*916));
     const f=cell(d,x,end-.012,z+.012,e-.011,get,.020+.009*R(k+i*731),k+i*211,tone,'limestone');
     if(f)shoulder++;
     x=end+.016;
@@ -105,8 +110,8 @@ export function fitNorthYardFloor({scene,floorY}){
   for(let r=0;r<8;r++)d.box('iron',.32,.019,.024,x,y+.022,z+(r-3.5)*.068,steel.clone().multiplyScalar(.84+.26*R(i*73+r*105)));
   supported.push([x,y,z]);
  }
- if(fitted<200||edge<55||omitted>6||shoulder<68)throw Error('North Yard fitted floor is incomplete '+[fitted,edge,omitted]);
+ if(fitted<(joinedMouths?174:200)||edge<55||omitted>6||shoulder<68)throw Error('North Yard fitted floor is incomplete '+[fitted,edge,omitted]);
  const root=new T.Group();root.name='North Yard hand-set floor and three iron drainage crossings';
  const batches=d.attach(root);scene.add(root);
- return {bounds,fitted,edge,channels,shoulder,omitted,maxRise,originalRouteChecks:native.length,grates:supported,batches,visualOnly:true,colliderChange:false};
+ return {...(joinedMouths?{relaidMouthFlags:mouthFlags,nativeDrainageKept:true}:{}),bounds,fitted,edge,channels,shoulder,omitted,maxRise,originalRouteChecks:native.length,grates:supported,batches,visualOnly:true,colliderChange:false};
 }

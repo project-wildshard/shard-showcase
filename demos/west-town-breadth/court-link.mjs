@@ -1,3 +1,4 @@
+import {stableReceivingCourses} from './working-street-joins.mjs';
 import * as T from 'three';
 import {drafter,prism} from './rebuilt-block.mjs';
 
@@ -85,7 +86,8 @@ function dressEnd({scene,base,floorY}){
  const emitted=d.attach(mesh);scene.add(mesh);
  return {used:true,originalWallX:[lo,hi],floor:y,originalName:refs[4].object.name,height:crown,maximumVisualInsetIntoLane:.26,emitted};
 }
-export function fitCourtLinks({scene,base,lots,floorY}){
+export function fitCourtLinks({scene,base,lots,floorY,receivingStreets=false}){
+ const courses=receivingStreets?plan.flatMap(stableReceivingCourses):plan;
  const p=[],r=[];
  const pt=(q,c)=>{p.push(...q);r.push(c.r,c.g,c.b);};
  const triangle=(a,b,c,col)=>{
@@ -117,21 +119,22 @@ export function fitCourtLinks({scene,base,lots,floorY}){
  };
  let rejected=0,maxLift=0;
  const receipts=[],probes=[];
- for(const [i,d] of plan.entries()){
+ for(const [i,d] of courses.entries()){
+  const i0=plan.indexOf(d); const stableIndex=i0>=0?i0:i;
   const [x0,x1,z0,z1]=d.box;
   const [U0,U1,V0,V1]=d.axis==='x'?[x0,x1,z0,z1]:[z0,z1,x0,x1];
   const xy=(u,v)=>d.axis==='x'?[u,v]:[v,u];
   const face=C(d.tint), mortar=C(d.bed);
   let count=0,beds=0;
   for(let v=V0,j=0;v<V1-.036;j++){
-   const next=Math.min(V1,v+d.step[0]*(.91+.17*R(i*469+j*47)));
+   const next=Math.min(V1,v+d.step[0]*(.91+.17*R(stableIndex*469+j*47)));
    for(let u=U0,k=0;u<U1-.055;k++){
-    const key=i*3229+j*239+k*37;
+    const key=stableIndex*3229+j*239+k*37;
     const end=Math.min(U1,u+d.step[1]*(k===0&&j%2?.54:.76+.54*R(key)));
     if(end-u<.082||next-v<.041){u=end;continue;}
     const a=u+.006,c=end-.006,b=v+.005,e=next-.005,bevel=Math.min(.032,(e-b)*.20,(c-a)*.16);
     const P=[[a+bevel,b],[c-bevel,b],[c,b+bevel],[c,e-bevel],[c-bevel,e],[a+bevel,e],[a,e-bevel],[a,b+bevel]];
-    const cx=(a+c)*.5,cz=(b+e)*.5,middle=xy(cx,cz),lift=.026+.012*R(key+1);
+    const cx=(a+c)*.5,cz=(b+e)*.5,middle=xy(cx,cz),lift=d.lift===undefined?.026+.012*R(key+1):d.lift-.004+.007*R(key+1);
     const center=settle(middle,lift);
     const lp=P.map(([x,z])=>settle(xy(x,z),.012));
     const hp=P.map(([x,z])=>settle(xy(x+.029*(cx-x),z+.038*(cz-z)),lift));
@@ -171,5 +174,5 @@ export function fitCourtLinks({scene,base,lots,floorY}){
    const v=floorY(x,z);if(v!==null&&!lotKeep(x,z))route.push([x,z,v]);
   }
  }
- return {visualOnly:true,receipts,originalPointChecks:route.length,visualLiftChecks:checks,maxLift,leftAgainstOriginal:rejected,triangles:p.length/9,endWall:dressEnd({scene,base,floorY})};
+ return {visualOnly:true,receipts,originalPointChecks:route.length,visualLiftChecks:checks,maxLift,...(receivingStreets?{receivingStreets:true}:{}),leftAgainstOriginal:rejected,triangles:p.length/9,endWall:dressEnd({scene,base,floorY})};
 }
