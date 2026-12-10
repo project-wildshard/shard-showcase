@@ -2090,3 +2090,12 @@ wheel marks are rendered in the material; neither geometry nor path
 collision is changed. From this directory run
 `node northwest-court-floor-test.mjs`. Matched staged evidence is in
 `northwest-court-floor-proof.json`.
+
+### W256 · Zip House service elevations
+
+Enable `&zip-service-returns` on the joined town. The north receiving face
+now has a bearing plinth, braced timber infill, and a continuous drip
+plate; the east alley face uses cut stone and tapered masonry piers.
+The existing openings, roof, street entry and original gameplay mesh are
+retained. From this directory run `node zip-service-returns-test.mjs`.
+Matched browser evidence is in `zip-service-returns-proof.json`.

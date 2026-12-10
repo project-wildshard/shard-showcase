@@ -1,3 +1,4 @@
+import {buildZipServiceReturn} from './zip-service-returns.mjs';
 import {refitZipDoorMaterial,addZipEntryJambs} from './farrier-and-zip.mjs';
 import {rebuildWestGateGallery} from './west-gate-gallery.mjs';
 import {zipStreetCuts,buildZipLoadingFront} from './arrival-workshop-masses.mjs';
@@ -14,7 +15,7 @@ const styles={
  west:{tint:'#9e9d85',lower:'#818574',trim:'#a59f85',face:'west return and loading shutters',floor:[4.27,7.91]},
 };
 const rect=(x,y,w,h)=>[[x-w/2,y],[x+w/2,y],[x+w/2,y+h],[x-w/2,y+h]];
-function loft(d,w,t,edge,structured=false,countOnly=false){
+function loft(d,w,t,edge,structured=false,countOnly=false,service=false){
  const e=styles[edge],street=edge==='south',receiving=edge==='north',stairs=edge==='east',s=street?31:receiving?61:stairs?93:17;
  const plaster=C(e.tint),stone=C(e.lower),trim=C(e.trim),old=C('#554737'),shadow=C('#3f3d32');
  const win=(x,foot,width,height,door=false)=>({x,foot,width,height,door});
@@ -32,7 +33,7 @@ function loft(d,w,t,edge,structured=false,countOnly=false){
  const box=(m,w,h,k,x,y,z,c)=>d.box(m,w,h,k,x,y,z,c,t);
  const p=(m,q,a,b,c)=>d.add(m,prism(q,a,b),c,t,.023);
  let blocks=0;
- for(let row=0;row<10;row++){
+ for(let row=0;row<(service?0:10);row++){
   const y=.047+.305*row;
   for(let x=-w/2+.012+(row%2)*.18,k=0;x<w/2-.075;k++){
    const end=Math.min(w/2-.01,x+.41+.57*R(s*11+row*61+k*5));
@@ -63,7 +64,7 @@ function loft(d,w,t,edge,structured=false,countOnly=false){
   box('oak',width+.33,.137,.254,x,foot+height+.042,.016,old);
  }
  const xPosts=street?[-w/2+.175,-4.3,0,4.25,w/2-.175]:stairs?[-w/2+.175,-3.34,1.0,5.72,w/2-.175]:[-w/2+.175,-3.85,2.58,w/2-.175];
- for(const y of [3.32,7.57,11.31]){
+ for(const y of (service?[7.57,11.31]:[3.32,7.57,11.31])){
   if(trimCore&&y===7.57){
    const lo=w/2+.019,edge=4.35;
    for(const sign of [-1,1])box('oak',lo-edge,.171,.229,sign*(lo+edge)/2,y,.023,old);
@@ -72,10 +73,10 @@ function loft(d,w,t,edge,structured=false,countOnly=false){
  }
  for(const x of xPosts){
   if(trimCore&&Math.abs(x)<4.5)continue;
-  box('oak',.221,7.99,.153,x,7.32,.016,old);
+  box('oak',.221,service?7.81:7.99,.153,x,service?7.41:7.32,.016,old);
   if(Math.abs(x)>w*.40){
    const sign=Math.sign(x);
-   d.bar('oak',[x,3.40,.069],[x-sign*1.41,4.68,.066],.126,.08,old,t);
+   d.bar('oak',[x,service?3.68:3.40,.069],[x-sign*1.41,4.68,.066],.126,.08,old,t);
    d.bar('oak',[x,7.64,.069],[x-sign*1.21,8.78,.065],.124,.078,old,t);
   }
  }
@@ -91,7 +92,8 @@ function loft(d,w,t,edge,structured=false,countOnly=false){
   sign.position.set(0,3.58,.165);sign.applyMatrix4(t);sign.receiveShadow=true;d.signs.push(sign);
  }
  const loadingFront=trimCore?buildZipLoadingFront({d,t,w,h:H,prism,surf}):null;
- return {edge,kind:e.face,realOpenings:holes.length+(trimCore?1:0),blocks,...(loadingFront?{loadingFront}:{} )};
+ const serviceReturn=service?buildZipServiceReturn({d,w,t,edge,low,prism}):null;
+ return {edge,...(serviceReturn?{serviceReturn}:{}),kind:e.face,realOpenings:holes.length+(trimCore?1:0),blocks,...(loadingFront?{loadingFront}:{} )};
 }
 function gateCheeks(d,oldHood=true){
  const ash=C('#978872'),shadow=C('#796c5a'),cap=C('#a79981');
@@ -170,7 +172,7 @@ function floorEdges(d,floorY){
  }
  return {placed,areas};
 }
-export function renovateWestArrival({scene,base,floorY,gallery=false,arrivalWorkshopMasses=false,farrierAndZip=false}){
+export function renovateWestArrival({scene,base,floorY,gallery=false,arrivalWorkshopMasses=false,farrierAndZip=false,zipServiceReturns=false}){
  const d=drafter();d.signs=[];
  const stamped=[],retained=[];let doorMesh;
  base.traverse(o=>{
@@ -183,7 +185,7 @@ export function renovateWestArrival({scene,base,floorY,gallery=false,arrivalWork
  if(stamped.length<30||retained.length<3)throw Error('Expected original Zip House faces, deck, door and gate');
  const faces=[];
  for(const [side,w,r,x,z] of [['south',17.99,0,-115,-7.032],['north',17.99,Math.PI,-115,-25.968],['east',18.94,Math.PI/2,-106.025,-16.5],['west',18.94,-Math.PI/2,-123.975,-16.5]]){
-  const m=new T.Matrix4().makeRotationY(r).setPosition(x,0,z);faces.push(arrivalWorkshopMasses&&side==='south'?d.preserveShading(count=>loft(count,w,m,side,false,true),()=>loft(d,w,m,side,true)):loft(d,w,m,side));
+  const m=new T.Matrix4().makeRotationY(r).setPosition(x,0,z);faces.push(zipServiceReturns&&(side==='north'||side==='east')?d.preserveShading(count=>loft(count,w,m,side,false,true),()=>loft(d,w,m,side,false,false,true)):arrivalWorkshopMasses&&side==='south'?d.preserveShading(count=>loft(count,w,m,side,false,true),()=>loft(d,w,m,side,true)):loft(d,w,m,side));
  }
  const entry=farrierAndZip?{...refitZipDoorMaterial(doorMesh),...addZipEntryJambs({d,t:new T.Matrix4().makeTranslation(-115,0,-7.032)})}:null;
  const protectedGround=[];

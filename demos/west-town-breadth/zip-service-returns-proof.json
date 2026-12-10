@@ -1,0 +1,369 @@
+{
+  "scope": "Rebuilt the lower rear receiving face and east alley side of Zip House using separate timber and cut-stone structures around their existing openings. Matched walking-height staged Chromium.",
+  "nativeAssetSHA256": "a44a46cd472c11b2a37b78fbdeda7a6908b6e754af8f4a458a150fb395c0f2f5",
+  "routeProbeSamples": 1929,
+  "canonicalPortraitMatches": true,
+  "geometryTest": {
+    "cameraSupport": {
+      "west-zip-rear": {
+        "eye": [
+          -115.1,
+          1.71,
+          -33.52
+        ],
+        "aim": [
+          -115,
+          4.02,
+          -26.1
+        ],
+        "f": 67,
+        "ground": 0.07000000029802322
+      },
+      "west-zip-alley": {
+        "eye": [
+          -100.1,
+          1.71,
+          -20.45
+        ],
+        "aim": [
+          -107.3,
+          3.1,
+          -17
+        ],
+        "f": 70,
+        "ground": 0.012000000104308017
+      },
+      "west-zip-street": {
+        "eye": [
+          -112.6,
+          1.79,
+          1.57
+        ],
+        "aim": [
+          -115,
+          4.48,
+          -10.5
+        ],
+        "f": 67,
+        "ground": 0.0560000017285347
+      }
+    },
+    "test": [
+      {
+        "edge": "north",
+        "courses": 107,
+        "boards": 123,
+        "piers": 4,
+        "braceCount": 3,
+        "capY": 3.57,
+        "maximumProjection": 0.214,
+        "originalOpenings": [
+          {
+            "a": -4.59,
+            "b": -0.8100000000000003,
+            "y": 0.25,
+            "h": 3.31,
+            "door": true
+          },
+          {
+            "a": 3.89,
+            "b": 5.67,
+            "y": 1.3,
+            "h": 2.64
+          }
+        ],
+        "triangles": {
+          "limestone": 3044,
+          "oak": 1620
+        },
+        "clearOpeningRays": 60,
+        "reliefRays": 39,
+        "actualExtents": [
+          [
+            -8.979499816894531,
+            0.014999999664723873,
+            -0.052000001072883606
+          ],
+          [
+            8.979499816894531,
+            3.7260000705718994,
+            0.2135000079870224
+          ]
+        ]
+      },
+      {
+        "edge": "east",
+        "courses": 382,
+        "boards": 0,
+        "piers": 4,
+        "braceCount": 0,
+        "capY": 3.68,
+        "maximumProjection": 0.214,
+        "originalOpenings": [
+          {
+            "a": 2.38,
+            "b": 3.8200000000000003,
+            "y": 0.22,
+            "h": 2.6500000000000004,
+            "door": true
+          },
+          {
+            "a": -5.01,
+            "b": -3.91,
+            "y": 2.28,
+            "h": 3.55
+          }
+        ],
+        "triangles": {
+          "limestone": 11776
+        },
+        "clearOpeningRays": 60,
+        "reliefRays": 37,
+        "actualExtents": [
+          [
+            -9.454500198364258,
+            0.014000000432133675,
+            -0.052000001072883606
+          ],
+          [
+            9.454500198364258,
+            3.8359999656677246,
+            0.2135000079870224
+          ]
+        ]
+      }
+    ]
+  },
+  "scene": [
+    {
+      "edge": "north",
+      "courses": 107,
+      "boards": 123,
+      "piers": 4,
+      "braceCount": 3,
+      "capY": 3.57,
+      "maximumProjection": 0.214,
+      "originalOpenings": [
+        {
+          "a": -4.59,
+          "b": -0.8100000000000003,
+          "y": 0.25,
+          "h": 3.31,
+          "door": true
+        },
+        {
+          "a": 3.89,
+          "b": 5.67,
+          "y": 1.3,
+          "h": 2.64,
+          "door": false
+        }
+      ]
+    },
+    {
+      "edge": "east",
+      "courses": 382,
+      "boards": 0,
+      "piers": 4,
+      "braceCount": 0,
+      "capY": 3.68,
+      "maximumProjection": 0.214,
+      "originalOpenings": [
+        {
+          "a": 2.38,
+          "b": 3.8200000000000003,
+          "y": 0.22,
+          "h": 2.6500000000000004,
+          "door": true
+        },
+        {
+          "a": -5.01,
+          "b": -3.91,
+          "y": 2.28,
+          "h": 3.55,
+          "door": false
+        }
+      ]
+    }
+  ],
+  "cameraSupport": {
+    "west-zip-rear": {
+      "eye": [
+        -115.1,
+        1.71,
+        -33.52
+      ],
+      "aim": [
+        -115,
+        4.02,
+        -26.1
+      ],
+      "f": 67,
+      "ground": 0.07000000029802322
+    },
+    "west-zip-alley": {
+      "eye": [
+        -100.1,
+        1.71,
+        -20.45
+      ],
+      "aim": [
+        -107.3,
+        3.1,
+        -17
+      ],
+      "f": 70,
+      "ground": 0.012000000104308017
+    },
+    "west-zip-street": {
+      "eye": [
+        -112.6,
+        1.79,
+        1.57
+      ],
+      "aim": [
+        -115,
+        4.48,
+        -10.5
+      ],
+      "f": 67,
+      "ground": 0.0560000017285347
+    }
+  },
+  "frames": {
+    "west-zip-rear": {
+      "desktop": {
+        "beforeSHA256": "eef61781a6f80143e7f1441321ec0cd1ac0930095d03b2cb20c543d0532627a4",
+        "afterSHA256": "3097592b2bc34281b5f99be32e3cfdaf9c3949366d6013139faaf8d62ae10b4d",
+        "changedRgbPixels": 286899,
+        "exactRgbUnchanged": false,
+        "bounds": [
+          0,
+          0,
+          1279,
+          739
+        ]
+      },
+      "portrait": {
+        "beforeSHA256": "ecde52153746ffbe7db2781410f9647c9330daf0b63adcb4702f4019b828c6a7",
+        "afterSHA256": "26f054a275a2db0282af24b62ae2d2d07bf21bfa7142dd0e824a1f7354a192f9",
+        "changedRgbPixels": 81848,
+        "exactRgbUnchanged": false,
+        "bounds": [
+          0,
+          74,
+          389,
+          713
+        ]
+      }
+    },
+    "west-zip-alley": {
+      "desktop": {
+        "beforeSHA256": "412131a2ec6a5107705b4681a9fb3e14d741938255762834ac98dfb3b8327254",
+        "afterSHA256": "ade16124e260422db170bd716cb95efbbeb01adc1e2dcfe460e31cb30d9997f7",
+        "changedRgbPixels": 351410,
+        "exactRgbUnchanged": false,
+        "bounds": [
+          164,
+          0,
+          1279,
+          696
+        ]
+      },
+      "portrait": {
+        "beforeSHA256": "183fe26b3ddbe669a9dff707a8287651f0d7c6e7ca8cf306973167d1b34181af",
+        "afterSHA256": "ee5df771fbb8bccc52ef6b98e0bcb4fadd1574b4709152cf8ad273f68cb967ac",
+        "changedRgbPixels": 104906,
+        "exactRgbUnchanged": false,
+        "bounds": [
+          0,
+          6,
+          389,
+          640
+        ]
+      }
+    },
+    "west-zip-street": {
+      "desktop": {
+        "beforeSHA256": "165095b181a60eb5b65533aeb1125d4a40ede1bc33af5200316a52452e208df5",
+        "afterSHA256": "62c0c92d0297f8e5ca8fe304a060098c0d76e42787446423a533783047048302",
+        "changedRgbPixels": 584,
+        "exactRgbUnchanged": false,
+        "bounds": [
+          970,
+          232,
+          1279,
+          437
+        ]
+      },
+      "portrait": {
+        "beforeSHA256": "5f2cf66646d01b67753f5af4de330ec8037c76462a1fcea9936372c9e27fc36e",
+        "afterSHA256": "e4aba7fd42ff8693eae1ec1d24355da20ceac5673b9481ff8a64de2de6293631",
+        "changedRgbPixels": 1,
+        "exactRgbUnchanged": false,
+        "bounds": [
+          337,
+          415,
+          337,
+          415
+        ]
+      }
+    },
+    "street-lot-13-south": {
+      "desktop": {
+        "beforeSHA256": "2d17815df849bb6a8fe5652b095495a40ee9e22820eb61e0dd6655700ed0eb72",
+        "afterSHA256": "2d17815df849bb6a8fe5652b095495a40ee9e22820eb61e0dd6655700ed0eb72",
+        "changedRgbPixels": 0,
+        "exactRgbUnchanged": true,
+        "bounds": null
+      },
+      "portrait": {
+        "beforeSHA256": "e2226243038b8734e1605487870f09d2817e13d3f53fb3e5448ba2407e45acf6",
+        "afterSHA256": "e2226243038b8734e1605487870f09d2817e13d3f53fb3e5448ba2407e45acf6",
+        "changedRgbPixels": 0,
+        "exactRgbUnchanged": true,
+        "bounds": null
+      }
+    },
+    "town-park": {
+      "desktop": {
+        "beforeSHA256": "893165df887161a895d2cbdbad041f676f5539bb517e170ba9affb75a4428577",
+        "afterSHA256": "893165df887161a895d2cbdbad041f676f5539bb517e170ba9affb75a4428577",
+        "changedRgbPixels": 0,
+        "exactRgbUnchanged": true,
+        "bounds": null
+      },
+      "portrait": {
+        "beforeSHA256": "7372ab9fbd03f6f3b983587684739df297b1454246a8f4835b1cbbba811df694",
+        "afterSHA256": "7372ab9fbd03f6f3b983587684739df297b1454246a8f4835b1cbbba811df694",
+        "changedRgbPixels": 0,
+        "exactRgbUnchanged": true,
+        "bounds": null
+      }
+    }
+  },
+  "regrades": [
+    {
+      "lot": "W0b-LOT-06",
+      "facet": "north",
+      "key": "west-zip-rear",
+      "before": 4.2,
+      "after": 4.4,
+      "reason": "Braced timber now distinguishes the receiving floor from its masonry base. The north side is still dark and upper windows repeat."
+    },
+    {
+      "lot": "W0b-LOT-06",
+      "facet": "east",
+      "key": "west-zip-alley",
+      "before": 4.3,
+      "after": 4.5,
+      "reason": "The tapered stone piers and continuous cap visually carry the stair wall. Flat ground and the upper silhouette still weaken the alley."
+    }
+  ],
+  "coverage": {
+    "total": 426,
+    "belowFive": 234,
+    "ungraded": 192,
+    "cleared": 0
+  }
+}
