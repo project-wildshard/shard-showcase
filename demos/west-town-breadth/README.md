@@ -1509,3 +1509,7 @@ Append `&range-roof-seats` to the preceding joined review. The Hall and Garden L
 ### W192 Range and Movers ground joins
 
 Append `&range-movers-ground` to the preceding joined review. Finish the visible pale Range court ground and the flat Movers training-yard verge with world-aligned limestone, worn gravel and pasture materials. Replace the seven Movers crowns with volumetric sprays, using the same limbs and tree centers and keeping all foliage at least 3.9 metres from the cartway axis. Nine original ground meshes are affected inside the two authoring masks; road and course width, station markers, transforms and collision are unchanged. See range-movers-ground-proof.json.
+
+### W193 Stable coach and Park Hall working elevations
+
+Append `&stable-park-workfloors` to the preceding joined review. Build the Stable coach south loft out of full-depth louvered recesses, and the Park north hall out of paired leaded work lights in tall masonry bays. Preserve the lower doors, roof decks, native lots and routes. New supported views cover the southeast coach and northwest hall corners. See stable-park-workfloors-proof.json.

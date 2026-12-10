@@ -1,0 +1,280 @@
+{
+  "scope": "The upper Stable coach house south and Park Hall north fa\u00e7ades are now cut around full-depth work lights. Lower door openings, source supports, lot perimeter and roof decks are unchanged. Matched staged Chromium, not native gameplay. New portrait bytes match the original Chromium harness.",
+  "originalGroundSamples": 1929,
+  "envelopes": [
+    {
+      "workfloor": {
+        "lot": 22,
+        "face": "south",
+        "label": "Stable coach house south workfloor",
+        "width": 12.2,
+        "originalHeight": 12,
+        "upperFloorSplit": 3.28,
+        "apertures": [
+          [
+            -4.9105,
+            4.22,
+            -2.4094999999999995,
+            5.7
+          ],
+          [
+            -1.2505,
+            4.22,
+            1.2505,
+            5.7
+          ],
+          [
+            2.4094999999999995,
+            4.22,
+            4.9105,
+            5.7
+          ],
+          [
+            -4.739699999999999,
+            7.140000000000001,
+            -2.5803,
+            8.58
+          ],
+          [
+            2.5803,
+            7.140000000000001,
+            4.739699999999999,
+            8.58
+          ],
+          [
+            -1.6165,
+            9.18,
+            1.6165,
+            10.48
+          ]
+        ],
+        "realRecess": 0.49,
+        "panes": 24,
+        "louvers": 38,
+        "oldGroundDoor": true,
+        "originalGroundAndCollisionKept": true,
+        "roofDeckUnchanged": true
+      },
+      "aperturesVerified": 6,
+      "groundDoorAndOriginalLowerPiecesVerified": true
+    },
+    {
+      "workfloor": {
+        "lot": 39,
+        "face": "north",
+        "label": "Park Hall north workfloor",
+        "width": 14.2,
+        "originalHeight": 12,
+        "upperFloorSplit": 3.28,
+        "apertures": [
+          [
+            -5.4883,
+            4.155,
+            -2.8328999999999995,
+            5.925
+          ],
+          [
+            -1.3276999999999999,
+            4.155,
+            1.3276999999999999,
+            5.925
+          ],
+          [
+            2.8328999999999995,
+            4.155,
+            5.4883,
+            5.925
+          ],
+          [
+            -5.4883,
+            7.09,
+            -2.8328999999999995,
+            8.81
+          ],
+          [
+            -1.3276999999999999,
+            7.09,
+            1.3276999999999999,
+            8.81
+          ],
+          [
+            2.8328999999999995,
+            7.09,
+            5.4883,
+            8.81
+          ],
+          [
+            -3.7843,
+            9.735,
+            -1.6117000000000001,
+            10.985
+          ],
+          [
+            1.6117000000000001,
+            9.735,
+            3.7843,
+            10.985
+          ]
+        ],
+        "realRecess": 0.61,
+        "panes": 84,
+        "louvers": 0,
+        "oldGroundDoor": true,
+        "originalGroundAndCollisionKept": true,
+        "roofDeckUnchanged": true
+      },
+      "aperturesVerified": 8,
+      "groundDoorAndOriginalLowerPiecesVerified": true
+    }
+  ],
+  "views": [
+    {
+      "view": "cross-view-22-south-east",
+      "pose": {
+        "name": "cross-view-22-south-east",
+        "eye": [
+          -32.20211467412814,
+          1.75,
+          -27.640244091209254
+        ],
+        "target": [
+          -44.571999999999996,
+          4.8,
+          -38.326
+        ],
+        "ground": 0.05000000074505817
+      },
+      "originalSupports": [
+        [
+          -32.20211467412814,
+          0.05,
+          -27.640244091209254
+        ],
+        [
+          -32.02211467412814,
+          0.05,
+          -27.640244091209254
+        ],
+        [
+          -32.38211467412814,
+          0.05,
+          -27.640244091209254
+        ],
+        [
+          -32.20211467412814,
+          0.05,
+          -27.460244091209255
+        ],
+        [
+          -32.20211467412814,
+          0.05,
+          -27.820244091209254
+        ]
+      ],
+      "twoFaceVisibleSpans": [
+        [
+          0.12,
+          0.27,
+          0.46,
+          0.64
+        ],
+        [
+          0.12,
+          0.27,
+          0.46,
+          0.64
+        ]
+      ],
+      "beforeAndAfterImageHashes": {
+        "desktop": [
+          "f215810496dac6a858b05a1020440c723011c4cff538b6c5d18bb1458a03b105",
+          "301f142ab8004a7f2ccff82da26b035e025694479aa42d83fcffaa80002e478c"
+        ],
+        "portrait": [
+          "acaa945b66eddf7fab041866130a9edf3c1d3997222906b78220d75953fef2c0",
+          "baf53822b6b0a25eaadfa5cfbe9e3a7caf892771a2d20caf953bcb616d71ee7a"
+        ]
+      },
+      "judgment": [
+        "W0b-LOT-22",
+        "south-east",
+        4.4,
+        "The warmer timber frame and deep louvered loft distinguish the south workfloor from the coach entrance. The paved approach and the repetitive east upper wall are unchanged."
+      ]
+    },
+    {
+      "view": "cross-view-39-north-west",
+      "pose": {
+        "name": "cross-view-39-north-west",
+        "eye": [
+          -98.37112732270224,
+          1.77,
+          43.22611215847817
+        ],
+        "target": [
+          -88.10000000000001,
+          4.8,
+          51.498
+        ],
+        "ground": 0.07000000029802322
+      },
+      "originalSupports": [
+        [
+          -98.37112732270224,
+          0.07,
+          43.22611215847817
+        ],
+        [
+          -98.19112732270223,
+          0.07,
+          43.22611215847817
+        ],
+        [
+          -98.55112732270224,
+          0.07,
+          43.22611215847817
+        ],
+        [
+          -98.37112732270224,
+          0.07,
+          43.40611215847817
+        ],
+        [
+          -98.37112732270224,
+          0.07,
+          43.046112158478174
+        ]
+      ],
+      "twoFaceVisibleSpans": [
+        [
+          0.12,
+          0.27,
+          0.46,
+          0.64
+        ],
+        [
+          0.12,
+          0.27,
+          0.46,
+          0.64
+        ]
+      ],
+      "beforeAndAfterImageHashes": {
+        "desktop": [
+          "7a3c6908ee5d384009b5faac0e18eacca8a048c0c62bca8c6210580976320e23",
+          "2341f66f6a5d6c216ecdd7a7354b164118c8a4293816490b27681dc729a72895"
+        ],
+        "portrait": [
+          "f625a31b0030e960feaa50c1d6863106545426295e3d42de51af97338e683400",
+          "58f30cb34a295ca68719e0adb7d6979fda525937ac3734fe89162d9de83a3988"
+        ]
+      },
+      "judgment": [
+        "W0b-LOT-39",
+        "north-west",
+        4.2,
+        "Wide recessed work lights and vertical masonry bands replace the thin punched windows on the shaded north return. The side-yard ground and dim arch interior still look unfinished."
+      ]
+    }
+  ]
+}
