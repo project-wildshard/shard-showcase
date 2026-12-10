@@ -183,6 +183,8 @@ export const poses={
  'park-outside-west':{eye:[-96.2,1.7,81.6],aim:[-116,2.0,86.1],f:62},
  'wall-north-run':{eye:[-73.0,1.7,-70.7],aim:[-71.5,3.6,-58.7],f:62},
  'wall-south-run':{eye:[-114.5,1.7,70.3],aim:[-117.25,3.55,58.6],f:62},
+ 'wall-west-connection':{eye:[-136.7,1.73,-15.7],aim:[-130,2.04,-35.9],f:65},
+ 'wall-east-connection':{eye:[-2.2,1.72,12.95],aim:[-7.65,2.25,31.6],f:65},
  'wall-west-run':{eye:[-135.0,1.7,-23.5],aim:[-127.4,3.35,-36.4],f:64},
  'wall-east-run':{eye:[-3.15,1.7,24.3],aim:[-7.9,3.4,21.9],f:65},
  'lot16-roofline-outside':{eye:[-75.0,1.7,-74.2],aim:[-74.2,7.3,-55.8],f:62,targetLot:16},

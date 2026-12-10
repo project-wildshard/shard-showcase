@@ -800,3 +800,14 @@ visuals, not gameplay ditches or collision changes.
 
 See `wall-drains-proof.json` for 55 local support checks, matched
 desktop and portrait views, and original joined route continuity.
+
+### W74 East and west footways
+
+Add `&wall-walk` in the joined town-walk review. Two visual footways
+follow the outside of the west and east walls for 30.3 m and 23.3 m
+on measured original ground, well clear of gate mouths. Fitted setts
+and gravel feather into the existing terrain. No new navigation
+or collision surfaces were authored.
+
+See `wall-walk-proof.json` for the four matched camera pairs per layout
+and the original route support checks.

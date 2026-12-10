@@ -1,0 +1,144 @@
+{
+  "capture": "Matched Chromium at desktop 1280\u00d7740 and portrait 390\u00d7760. Staged preview, not native gameplay.",
+  "mode": "wall-walk",
+  "comparisons": [
+    {
+      "layout": "desktop",
+      "retainedFloorSamples": 1929,
+      "changes": {
+        "walks": [
+          {
+            "id": "west lime promenade",
+            "length": 30.299999999999997,
+            "walkRows": 71,
+            "fitted": 213,
+            "shoulder": 72,
+            "reeds": 80,
+            "rejected": 0,
+            "maxRaise": 0.03194454061565193,
+            "protectedGateOffset": 17.25
+          },
+          {
+            "id": "east quarry footway",
+            "length": 23.3,
+            "walkRows": 54,
+            "fitted": 162,
+            "shoulder": 54,
+            "reeds": 80,
+            "rejected": 0,
+            "maxRaise": 0.03198502909127865,
+            "protectedGateOffset": 13.55
+          }
+        ],
+        "localFloorChecks": 126,
+        "transitionIntoOriginalOpenGround": true,
+        "visualOnly": true,
+        "collidersChanged": false,
+        "batches": {
+          "road": 8250,
+          "limestone": 2772,
+          "bed": 6720
+        },
+        "bankFinish": {
+          "groundSurfaces": 58,
+          "variants": 17
+        }
+      },
+      "frames": [
+        {
+          "key": "wall-west-run",
+          "unchangedControl": false,
+          "beforeSha256": "26648a44c8526a2946bda5a5d263e34dd2ecdb061ef578b36de1bc9b1cc635ed",
+          "afterSha256": "ba099257ee0a8b4f64217d7377dba2d1dfd47b73d8cc05ec2bf27105ccea24ea"
+        },
+        {
+          "key": "wall-east-run",
+          "unchangedControl": false,
+          "beforeSha256": "77f5e4ba20f210a357b9223ed8942afa86eed7769108a4043cc783f1fe45dbed",
+          "afterSha256": "b90f34c282ff00e704da43cbca241f3ef05b46c394864802320e44fb170443a7"
+        },
+        {
+          "key": "wall-west-connection",
+          "unchangedControl": false,
+          "beforeSha256": "9f909c311413241ad5242db27339fdeb75e094437559fe04c8529be4def46d8a",
+          "afterSha256": "e21c4d7be023a979bf14f6642f97ed7beaa956374f04ad38c4e444a1244e7bcb"
+        },
+        {
+          "key": "wall-east-connection",
+          "unchangedControl": false,
+          "beforeSha256": "0b83d68c6794ec0ab47e53feb989b841dab6ed49f87c3f594593b732843e9f5e",
+          "afterSha256": "5286d25cb0188f962fae214b19341ad0d99fcc2f3968d80c9bb6aca1789ee7e3"
+        }
+      ]
+    },
+    {
+      "layout": "portrait",
+      "retainedFloorSamples": 1929,
+      "changes": {
+        "walks": [
+          {
+            "id": "west lime promenade",
+            "length": 30.299999999999997,
+            "walkRows": 71,
+            "fitted": 213,
+            "shoulder": 72,
+            "reeds": 80,
+            "rejected": 0,
+            "maxRaise": 0.03194454061565193,
+            "protectedGateOffset": 17.25
+          },
+          {
+            "id": "east quarry footway",
+            "length": 23.3,
+            "walkRows": 54,
+            "fitted": 162,
+            "shoulder": 54,
+            "reeds": 80,
+            "rejected": 0,
+            "maxRaise": 0.03198502909127865,
+            "protectedGateOffset": 13.55
+          }
+        ],
+        "localFloorChecks": 126,
+        "transitionIntoOriginalOpenGround": true,
+        "visualOnly": true,
+        "collidersChanged": false,
+        "batches": {
+          "road": 8250,
+          "limestone": 2772,
+          "bed": 6720
+        },
+        "bankFinish": {
+          "groundSurfaces": 58,
+          "variants": 17
+        }
+      },
+      "frames": [
+        {
+          "key": "wall-west-run",
+          "unchangedControl": false,
+          "beforeSha256": "eedd320fd2aafb083616f4b2ce69d7e70bee07e54fdf22ecfb822f62854cb934",
+          "afterSha256": "754a2cf374dcba9685bb5e6cba194e0a9d23cb2d0323dd42aaf20291ebbd9d2e"
+        },
+        {
+          "key": "wall-east-run",
+          "unchangedControl": true,
+          "beforeSha256": "4275b54d03d6bca8b5e5ad72cb4860fff040ec58ae482828b8b6ce3817cf9973",
+          "afterSha256": "4275b54d03d6bca8b5e5ad72cb4860fff040ec58ae482828b8b6ce3817cf9973"
+        },
+        {
+          "key": "wall-west-connection",
+          "unchangedControl": false,
+          "beforeSha256": "9a960d7672947a4c4db45dfeca6ed0814636c29504e10680b4cb6233d8b9e1cf",
+          "afterSha256": "94c12502b405c29cd00c3134032884845103d3706307f4251a15fbdec54e26ba"
+        },
+        {
+          "key": "wall-east-connection",
+          "unchangedControl": false,
+          "beforeSha256": "4102f31edbd3187f3e661668df5ede3e2baa65cdbaba1797aa5894963de270ea",
+          "afterSha256": "b7f9322d7b96b5c99d52731395b9ec3c162e866bc91cc07ec134ce5b76e57d36"
+        }
+      ]
+    }
+  ]
+}
