@@ -811,3 +811,14 @@ or collision surfaces were authored.
 
 See `wall-walk-proof.json` for the four matched camera pairs per layout
 and the original route support checks.
+
+### W75 Stable masonry courses on all four curtain walls
+
+The previously blended arithmetic pitch stretched the lower brick
+courses. Curtain wall materials now anchor two stone sizes to fixed
+elevations, vary only the vertical joints and chips inside each
+course, and shade shallow stone relief procedurally. Original donor
+meshes, rooflines, openings, floor and collisions are unchanged.
+
+See `curtain-masonry-proof.json` for four matched desktop and portrait
+views and parity of the previously reviewed walk geometry.

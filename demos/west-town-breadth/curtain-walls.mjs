@@ -10,7 +10,7 @@ float townWallNoise(vec2 p){
 function coat(source,kind){
  const v=source.clone(),p=source.onBeforeCompile.bind(source);
  v.roughness=.92;
- v.customProgramCacheKey=()=> 'w0b-curtain-wall-v1-'+kind+'-'+source.customProgramCacheKey();
+ v.customProgramCacheKey=()=> 'w0b-curtain-wall-v2-'+kind+'-'+source.customProgramCacheKey();
  v.onBeforeCompile=(s,r)=>{
   p(s,r);
   s.uniforms.wallLimestone={value:LIMESTONE};
@@ -19,6 +19,7 @@ function coat(source,kind){
   s.vertexShader='varying vec3 vTownCurtain;\n'+s.vertexShader.replace('#include <worldpos_vertex>','#include <worldpos_vertex>\n vTownCurtain=(modelMatrix*vec4(transformed,1.)).xyz;');
   s.fragmentShader='varying vec3 vTownCurtain;uniform vec3 wallLimestone,wallCoping,wallDamp;\n'+fn+s.fragmentShader.replace('#include <color_fragment>',`
    #include <color_fragment>
+   float curtainRelief = 0.0;
    {
     vec3 wallP=vTownCurtain;
     vec3 aa=dFdx(wallP),bb=dFdy(wallP);
@@ -34,25 +35,51 @@ function coat(source,kind){
     vec3 stone=wallCoping*(.76+.19*cut+.10*dry)*(0.81+.19*ends);
     diffuseColor.rgb=mix(diffuseColor.rgb,stone,.86);
     `:`
-    vec2 crooked=ff+.030*vec2(townWallNoise(ff*5.40),townWallNoise(ff*4.28+14.));
-    float basal=1.-smoothstep(.57,1.53,wallP.y+dry*.29);
-    vec2 pitch=mix(vec2(.91,.405),vec2(.68,.321),basal);
-    vec2 grid=crooked/pitch;
-    grid.x+=.46*mod(floor(grid.y),2.);
-    vec2 seam=min(fract(grid),1.-fract(grid))*pitch;
-    float edge=min(seam.x,seam.y);
-    float joint=smoothstep(.013,.041+min(.023,scale*.36),edge);
-    float block=townWallHash(floor(grid));
-    vec3 stone=wallLimestone*(.72+.36*block+.13*dry+.09*rub);
-    float damp=1.-smoothstep(.30,1.99,wallP.y+.47*dry);
-    float streak=townWallNoise(vec2(ff.x*8.7,ff.y*.40));
-    stone=mix(stone,wallDamp,damp*.40*(.37+.63*streak));
-    stone*=1.-.12*smoothstep(.05,.24,fract(grid.y))*(1.-smoothstep(.35,.51,fract(grid.y)));
-    vec3 body=mix(stone*.61,stone,joint);
-    float softEdge=1.-smoothstep(.035,.075,scale);
-    body=mix(stone*.91,body,max(softEdge,.64));
-    diffuseColor.rgb=mix(diffuseColor.rgb,body,1.-smoothstep(.28,.78,wn.y));
+    // The lower course and ashlar have independent pitches tied to fixed
+    // elevations. Never divide absolute world Y by a changing tile height.
+    float y=ff.y,x=ff.x;
+    float plinth=step(y,.864);
+    float course=plinth>.5?floor(y/.288):floor((y-.864)/.416)+3.;
+    float low=plinth>.5?course*.288:.864+(course-3.)*.416;
+    float top=plinth>.5?min(.864,low+.288):low+.416;
+    float stagger=fract(course*.519)+.16*(townWallHash(vec2(course,31.))-.5);
+    float wid=plinth>.5?.655:.911;
+    // Keep the course itself straight; vary only the stone ends and chips.
+    float row=x/wid+stagger;
+    float n=floor(row);
+    float l=(n-stagger)*wid,r=l+wid;
+    float ends=(townWallHash(vec2(course,n))-.5)*.17;
+    float next=(townWallHash(vec2(course,n+1.))-.5)*.17;
+    if(x<l+ends){n-=1.;r=l;l-=wid;next=ends;ends=(townWallHash(vec2(course,n))-.5)*.17;}
+    if(x>r+next){n+=1.;l=r;r+=wid;ends=next;next=(townWallHash(vec2(course,n+1.))-.5)*.17;}
+    float sid=min(x-l-ends,r+next-x);
+    float local=townWallNoise(ff*25.7);
+    float chip=(local-.5)*.024;
+    float lip=min(y-low,top-y);
+    float e=min(sid+chip,lip+chip*.35);
+    float aa0=clamp(scale*.48,.004,.034);
+    float joint=smoothstep(.014-aa0,.048+aa0,e);
+    float cut=smoothstep(.013-aa0,.079+aa0,e);
+    float block=townWallHash(vec2(n+17.,course+29.));
+    float calc=townWallNoise(ff*vec2(.71,2.89)+13.);
+    float damp=(1.-smoothstep(.45,2.15,y+.31*dry))*(.26+.74*townWallNoise(ff*vec2(1.4,.63)));
+    vec3 pale=wallLimestone*(.81+.27*block+.099*dry+.099*calc+.07*rub);
+    vec3 face=mix(pale*mix(vec3(.91,.93,.90),vec3(1.),1.-plinth),wallDamp*(.70+.26*dry),damp*.40);
+    vec3 mortar=wallLimestone*(.59+.065*calc+.045*local);
+    vec3 body=mix(mortar,face,joint)*(.84+.16*cut);
+    float usable=1.-smoothstep(.29,.72,wn.y);
+    float detail=1.-smoothstep(.040,.146,scale);
+    diffuseColor.rgb=mix(diffuseColor.rgb,mix(face*.91,body,max(detail,.77)),usable);
+    curtainRelief=usable*detail*(.016*cut+.008*joint+.004*local*joint+.003*calc);
     `}
+   }`).replace('#include <normal_fragment_maps>',`
+   #include <normal_fragment_maps>
+   vec3 wbDx=dFdx(-vViewPosition),wbDy=dFdy(-vViewPosition);
+   vec3 wbA=cross(wbDy,normal),wbB=cross(normal,wbDx);
+   float wbJ=dot(wbDx,wbA);
+   if(abs(wbJ)>1e-8){
+    vec3 wbGradient=sign(wbJ)*(dFdx(curtainRelief)*wbA+dFdy(curtainRelief)*wbB);
+    normal=normalize(abs(wbJ)*normal-wbGradient);
    }`);
  };
  return v;

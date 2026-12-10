@@ -1,0 +1,112 @@
+{
+  "capture": "Matched Chromium at desktop 1280\u00d7740 and portrait 390\u00d7760. Staged preview, not native gameplay.",
+  "mode": "curtain-masonry",
+  "comparisons": [
+    {
+      "layout": "desktop",
+      "retainedFloorSamples": 1929,
+      "changes": {
+        "originalDonorMeshes": {
+          "north": [
+            "Town_north_wall",
+            "Town_north_wall001",
+            "Town_north_wall002"
+          ],
+          "west": [
+            "ZIP_|_West_curtain_wall",
+            "ZIP_|_West_curtain_wall001"
+          ],
+          "joined": [
+            "east_south_walls_and_three_gates"
+          ],
+          "coping": [
+            "Wall_coping",
+            "Wall_coping001",
+            "Wall_coping002",
+            "east_south_walls_and_three_gates_1"
+          ]
+        },
+        "geometryChanged": false
+      },
+      "frames": [
+        {
+          "key": "wall-north-run",
+          "unchangedControl": false,
+          "beforeSha256": "0368907577402964b4b5d48943348468c70900e009530e995708e50f2fb32017",
+          "afterSha256": "15537b0ad7bf8da16a8017d3ceab4cd7eefab16993d9c7fb2e1fdbfcc2f2ead6"
+        },
+        {
+          "key": "wall-south-run",
+          "unchangedControl": false,
+          "beforeSha256": "7783e1fd52ec334d3ca191b9e6976510b9438a29f4ce26f8c476f32400388991",
+          "afterSha256": "56aabfac1178af636f608a324fdedd52b71a9c3940f6eb8500e6346f90eb751e"
+        },
+        {
+          "key": "wall-west-run",
+          "unchangedControl": false,
+          "beforeSha256": "ba099257ee0a8b4f64217d7377dba2d1dfd47b73d8cc05ec2bf27105ccea24ea",
+          "afterSha256": "a23ecaef5133f456c5fb299250a6ad64020d387ef6186e3aa95e0486031326da"
+        },
+        {
+          "key": "wall-east-run",
+          "unchangedControl": false,
+          "beforeSha256": "b90f34c282ff00e704da43cbca241f3ef05b46c394864802320e44fb170443a7",
+          "afterSha256": "4ea6ddef83f355e5dc82a4a20622000b9ce3bc48f03ee2ee12e837255803fa4d"
+        }
+      ]
+    },
+    {
+      "layout": "portrait",
+      "retainedFloorSamples": 1929,
+      "changes": {
+        "originalDonorMeshes": {
+          "north": [
+            "Town_north_wall",
+            "Town_north_wall001",
+            "Town_north_wall002"
+          ],
+          "west": [
+            "ZIP_|_West_curtain_wall",
+            "ZIP_|_West_curtain_wall001"
+          ],
+          "joined": [
+            "east_south_walls_and_three_gates"
+          ],
+          "coping": [
+            "Wall_coping",
+            "Wall_coping001",
+            "Wall_coping002",
+            "east_south_walls_and_three_gates_1"
+          ]
+        },
+        "geometryChanged": false
+      },
+      "frames": [
+        {
+          "key": "wall-north-run",
+          "unchangedControl": false,
+          "beforeSha256": "1405f8873b22da268a7283c55be636d5e1c45cbf6e80770aaa23835dd500c23d",
+          "afterSha256": "bcfe68021b015d2b36a5e570f32e3b6127b80cdd383ed329b919af141871cbcb"
+        },
+        {
+          "key": "wall-south-run",
+          "unchangedControl": false,
+          "beforeSha256": "823c43175ad48088242cd9740d96cdb6bf0bcff73d9de2e17f70f3fd6f95e660",
+          "afterSha256": "d58c011f885ff486392d7ebf294dbb23c5d54ec01ce70dcc0f43253dd5f2884e"
+        },
+        {
+          "key": "wall-west-run",
+          "unchangedControl": false,
+          "beforeSha256": "754a2cf374dcba9685bb5e6cba194e0a9d23cb2d0323dd42aaf20291ebbd9d2e",
+          "afterSha256": "c5a258b1f040ac3ff92bffe1141d37b5967989f0b5b2a7c6b100cb60baca3eb4"
+        },
+        {
+          "key": "wall-east-run",
+          "unchangedControl": false,
+          "beforeSha256": "4275b54d03d6bca8b5e5ad72cb4860fff040ec58ae482828b8b6ce3817cf9973",
+          "afterSha256": "ff0fa66fa6fbe46f3b34a9c82b6afbf98503cdbd45c7e45539257d1fef3ec4d2"
+        }
+      ]
+    }
+  ]
+}
