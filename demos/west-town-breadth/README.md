@@ -1043,3 +1043,9 @@ Matched browser evidence: range-footways-proof.json.
 Add &trade-plinths after the preceding joined review checkpoints. Replace scattered base stones with full fitted masonry on two priority workshop fronts. Tie the wheelwright eaves into a real frame and seat the farrier shop head on joined brackets. Keep both existing bay locations, roofs and road grades.
 
 Matched browser evidence: trade-plinths-proof.json.
+
+### W111 Movers Gate through-road and shoulders
+
+Add &movers-roadmouth after the preceding joined review checkpoints. Join the visible Movers Gate cartway seam and walking shoulders with fitted stones, leaving the original open mouth and source ground in place.
+
+Matched browser evidence: movers-roadmouth-proof.json.
