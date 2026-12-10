@@ -1287,3 +1287,9 @@ Matched evidence and geometry/material audit: stable-corner-saddles-proof.json.
 Add &range-cart-saddle to the preceding joined review checkpoints. Join court to meadow with 433 worn hand-shaped setts across the original Range Gate carriageway. Fade the new stone into the existing path and retain the original 12 m gate mouth, floor, signs, roof and collision.
 
 Matched evidence and geometry/material audit: range-cart-saddle-proof.json.
+
+### W152 Fit the North Yard terminal and both alley foot bands
+
+Add &north-drain-court to the preceding joined review checkpoints. Shape the North Yard retaining-wall terminal around a shallow blind iron grille and seated masonry, following the existing runnel, then close pale edge strips on the nearby East-West passage. Preserve the source wall, alleys, paths and collision.
+
+Matched evidence and geometry/material audit: north-drain-court-proof.json.
