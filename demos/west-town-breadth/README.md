@@ -1539,3 +1539,19 @@ gate lintels, the landscape GLB and gameplay are unchanged. Run
 `node demos/west-town-breadth/southern-gate-fabric-test.mjs` with the demo's
 Three.js dependency for an independent original-floor and pier-envelope
 check. Compare the matched desktop and portrait views in the proof.
+
+### W198 Working lofts on the east market walk
+
+Append `&market-working-lofts` to the preceding joined review. Two flat
+upper shop walls now project off the service walk in visibly different
+ways. At Tinker Rook, a faceted glazed instrument room sits on stepped
+stone corbels beneath a five-sided slate hood. Across the way, the Arms
+shop adds a covered stock gallery with full-depth joists, three bays,
+louver screens and a visible storage recess. Both are built in Three.js,
+not painted window outlines. Original roofs, collision, floor geometry and
+ground-level fronts are unchanged. The volumes sit over the original
+walk at more than 3.1 m clearance and stay within their lot frontages.
+Run `node demos/west-town-breadth/market-working-lofts-test.mjs` with
+the demo's Three.js dependency; see the proof for matched player-height
+desktop and phone captures. This pass is staged architecture, not a
+playable upper story.

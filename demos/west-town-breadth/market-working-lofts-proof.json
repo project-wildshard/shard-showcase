@@ -1,0 +1,511 @@
+{
+  "scope": "Matched staged Chromium at player height. Existing walls are retained behind new lofts. Original floor and roof geometry, collision and interaction are unchanged; not live gameplay.",
+  "independentGeometry": {
+    "sourceGlb": "a44a46cd472c11b2a37b78fbdeda7a6908b6e754af8f4a458a150fb395c0f2f5",
+    "routes": 336,
+    "unchangedOriginalGeometry": true,
+    "cameraIntersections": {
+      "TINKER ROOK \u00b7 canted instrument oriel": 110,
+      "WEAPONS \u00b7 covered stock gallery": 207
+    },
+    "volumes": [
+      {
+        "lot": 1,
+        "type": "canted instrument oriel",
+        "cantedFaces": 5,
+        "glazedFaces": 3,
+        "roofTiles": 125,
+        "roof": "canted copper-slated hood",
+        "projection": 1.21,
+        "batches": {
+          "limestone": 180,
+          "oak": 560,
+          "glass": 24,
+          "tile": 568
+        },
+        "bounds": [
+          [
+            -57.48463439941406,
+            3.4755001068115234,
+            -14.18794059753418
+          ],
+          [
+            -56.13079833984375,
+            7.36149787902832,
+            -10.252059936523438
+          ]
+        ],
+        "minFloorClearance": 3.3770001068115234,
+        "supports": [
+          [
+            -57.04,
+            -15.1,
+            0.012
+          ],
+          [
+            -57.04,
+            -13,
+            0.012
+          ],
+          [
+            -57.04,
+            -10.9,
+            0.012
+          ],
+          [
+            -56.71,
+            -15.1,
+            0.012
+          ],
+          [
+            -56.71,
+            -13,
+            0.012
+          ],
+          [
+            -56.71,
+            -10.9,
+            0.012
+          ],
+          [
+            -56.18,
+            -15.1,
+            0.012
+          ],
+          [
+            -56.18,
+            -13,
+            0.012
+          ],
+          [
+            -56.18,
+            -10.9,
+            0.012
+          ],
+          [
+            -54.91,
+            -15.1,
+            0.09
+          ],
+          [
+            -54.91,
+            -13,
+            0.0985
+          ],
+          [
+            -54.91,
+            -10.9,
+            0.09
+          ]
+        ],
+        "wallBehindRetained": true,
+        "existingRoofRetained": true,
+        "collisionChanged": false
+      },
+      {
+        "lot": 2,
+        "type": "covered stock gallery",
+        "cantileverJoists": 7,
+        "roofTiles": 82,
+        "roof": "lean-to gallery",
+        "projection": 1.35,
+        "batches": {
+          "oak": 1252,
+          "tile": 332
+        },
+        "bounds": [
+          [
+            -57.467464447021484,
+            3.353177785873413,
+            9.342466354370117
+          ],
+          [
+            -56.01850128173828,
+            7.109385013580322,
+            15.928008079528809
+          ]
+        ],
+        "minFloorClearance": 3.2631777858734132,
+        "supports": [
+          [
+            -57.04,
+            10.9,
+            0.012
+          ],
+          [
+            -57.04,
+            13,
+            0.012
+          ],
+          [
+            -57.04,
+            15.1,
+            0.012
+          ],
+          [
+            -56.71,
+            10.9,
+            0.012
+          ],
+          [
+            -56.71,
+            13,
+            0.012
+          ],
+          [
+            -56.71,
+            15.1,
+            0.012
+          ],
+          [
+            -56.18,
+            10.9,
+            0.012
+          ],
+          [
+            -56.18,
+            13,
+            0.012
+          ],
+          [
+            -56.18,
+            15.1,
+            0.012
+          ],
+          [
+            -54.91,
+            10.9,
+            0.09
+          ],
+          [
+            -54.91,
+            13,
+            0.09
+          ],
+          [
+            -54.91,
+            15.1,
+            0.09
+          ]
+        ],
+        "wallBehindRetained": true,
+        "existingRoofRetained": true,
+        "collisionChanged": false
+      }
+    ]
+  },
+  "lofts": [
+    {
+      "lot": 1,
+      "type": "canted instrument oriel",
+      "cantedFaces": 5,
+      "glazedFaces": 3,
+      "roofTiles": 125,
+      "roof": "canted copper-slated hood",
+      "projection": 1.21,
+      "batches": {
+        "limestone": 180,
+        "oak": 560,
+        "glass": 24,
+        "tile": 568
+      },
+      "bounds": [
+        [
+          -57.48463439941406,
+          3.4755001068115234,
+          -14.18794059753418
+        ],
+        [
+          -56.13079833984375,
+          7.36149787902832,
+          -10.252059936523438
+        ]
+      ],
+      "minFloorClearance": 3.377000108361244,
+      "supports": [
+        [
+          -57.04,
+          -15.1,
+          0.012000000104308128
+        ],
+        [
+          -57.04,
+          -13,
+          0.012000000104308128
+        ],
+        [
+          -57.04,
+          -10.9,
+          0.012000000104308128
+        ],
+        [
+          -56.71,
+          -15.1,
+          0.012000000104308128
+        ],
+        [
+          -56.71,
+          -13,
+          0.012000000104308128
+        ],
+        [
+          -56.71,
+          -10.9,
+          0.012000000104308128
+        ],
+        [
+          -56.18,
+          -15.1,
+          0.012000000104308128
+        ],
+        [
+          -56.18,
+          -13,
+          0.012000000104308128
+        ],
+        [
+          -56.18,
+          -10.9,
+          0.012000000104308128
+        ],
+        [
+          -54.91,
+          -15.1,
+          0.09000000357627869
+        ],
+        [
+          -54.91,
+          -13,
+          0.09849999845027924
+        ],
+        [
+          -54.91,
+          -10.9,
+          0.09000000357627869
+        ]
+      ],
+      "wallBehindRetained": true,
+      "existingRoofRetained": true,
+      "collisionChanged": false
+    },
+    {
+      "lot": 2,
+      "type": "covered stock gallery",
+      "cantileverJoists": 7,
+      "roofTiles": 82,
+      "roof": "lean-to gallery",
+      "projection": 1.35,
+      "batches": {
+        "oak": 1252,
+        "tile": 332
+      },
+      "bounds": [
+        [
+          -57.467464447021484,
+          3.353177785873413,
+          9.342466354370117
+        ],
+        [
+          -56.01850128173828,
+          7.109385013580322,
+          15.928008079528809
+        ]
+      ],
+      "minFloorClearance": 3.2631777822971344,
+      "supports": [
+        [
+          -57.04,
+          10.9,
+          0.01200000010430824
+        ],
+        [
+          -57.04,
+          13,
+          0.012000000104308128
+        ],
+        [
+          -57.04,
+          15.1,
+          0.012000000104308128
+        ],
+        [
+          -56.71,
+          10.9,
+          0.012000000104308128
+        ],
+        [
+          -56.71,
+          13,
+          0.012000000104308128
+        ],
+        [
+          -56.71,
+          15.1,
+          0.012000000104308017
+        ],
+        [
+          -56.18,
+          10.9,
+          0.012000000104308128
+        ],
+        [
+          -56.18,
+          13,
+          0.012000000104308128
+        ],
+        [
+          -56.18,
+          15.1,
+          0.012000000104308017
+        ],
+        [
+          -54.91,
+          10.9,
+          0.0900000035762788
+        ],
+        [
+          -54.91,
+          13,
+          0.09000000357627869
+        ],
+        [
+          -54.91,
+          15.1,
+          0.09000000357627869
+        ]
+      ],
+      "wallBehindRetained": true,
+      "existingRoofRetained": true,
+      "collisionChanged": false
+    }
+  ],
+  "unchangedOtherReceipts": true,
+  "canonicalPortraitBytesMatch": true,
+  "receiptRouteSupportSamples": 1929,
+  "review": {
+    "tinker-east-workshop-view": {
+      "area": "W0b-LOT-01",
+      "facet": "east",
+      "ledgerBefore": 4.6,
+      "before": 4.6,
+      "after": 4.8,
+      "update": true,
+      "why": "The shaped corbels and faceted room create real wall depth and identify the workshop; the ground line remains hard and repetitive."
+    },
+    "arms-east-from-south": {
+      "area": "W0b-LOT-02",
+      "facet": "east",
+      "ledgerBefore": 4.4,
+      "before": 4.4,
+      "after": 4.7,
+      "update": true,
+      "why": "The asymmetrical covered loading gallery gives the upper face a distinct outline, but the board occludes part of the ground story and the street still reads uniformly."
+    },
+    "arms-east-oblique": {
+      "update": false,
+      "why": "Supplemental opposite angle of the same facade, not a second facet."
+    },
+    "east-in": {
+      "update": false,
+      "why": "Street-scale context: the same two volumes are visible in the distance but do not rebuild the gate or square."
+    }
+  },
+  "frames": {
+    "east-in": {
+      "desktop": {
+        "before": "f26401d660af7467401a6c0c33433e410aa76e167261ff8d4115c084645ee798",
+        "after": "e898f43d7a7a6aceb17270417cf76c43d5927e0c7be3a3229133fae5637107f0",
+        "pixelsOver3RGB": 3007,
+        "bounds": [
+          459,
+          331,
+          779,
+          371
+        ]
+      },
+      "portrait": {
+        "before": "f6b4cb609f8f9796e87e9bda104f6d340b1859508031bafbd34189c5e0fccd3a",
+        "after": "551227145d56418504ea76d2ed12507f50304756291f267023468dcaa2875ca0",
+        "pixelsOver3RGB": 3139,
+        "bounds": [
+          9,
+          340,
+          338,
+          382
+        ]
+      }
+    },
+    "tinker-east-workshop-view": {
+      "desktop": {
+        "before": "34f9c614e77439fa7240a2887b3fb52cbe9c725046e458042e030dfb1223559e",
+        "after": "e747dc70040498941bbd5e8f7099f17fc61f4f6b654214f761353739e697a7bd",
+        "pixelsOver3RGB": 35862,
+        "bounds": [
+          123,
+          209,
+          697,
+          467
+        ]
+      },
+      "portrait": {
+        "before": "c6847e3e7652b49a4ab17e19dc02f614090c9764945b10b2f4e2f75ae4284195",
+        "after": "bb3acfd92d727536228cffb52b220c6441e8cae1cc650f3cb8419845705d48e4",
+        "pixelsOver3RGB": 32320,
+        "bounds": [
+          70,
+          215,
+          253,
+          426
+        ]
+      }
+    },
+    "arms-east-oblique": {
+      "desktop": {
+        "before": "1e29a806ebc0be31f67607d788efed56e42c4c215201f1b76c42b8537dacc047",
+        "after": "73e94b5f7839a01359b02ead8d44992582ef275766be56f2ec89a62c6146abb7",
+        "pixelsOver3RGB": 95363,
+        "bounds": [
+          481,
+          0,
+          927,
+          337
+        ]
+      },
+      "portrait": {
+        "before": "d0656e72fbdd76882ac354962d931b0bf0846b79c172747034dec80629b75f18",
+        "after": "027400cb27e5422c629f17c9121868897bdafb06893a62d0050aa9f9bb76017c",
+        "pixelsOver3RGB": 87956,
+        "bounds": [
+          31,
+          0,
+          389,
+          346
+        ]
+      }
+    },
+    "arms-east-from-south": {
+      "desktop": {
+        "before": "a4f800ec1505d79c3767731a0377ca38006d60ab668e9d1bea4fac3e04fcb856",
+        "after": "04586dceb3a3f02a96c26edcfd2e7cc634874a4a23de7fd15651e0d49d36596a",
+        "pixelsOver3RGB": 67495,
+        "bounds": [
+          493,
+          65,
+          1083,
+          402
+        ]
+      },
+      "portrait": {
+        "before": "e080ce2bbcc0d9d0989f8a3b91ee2dc8f7c29dc2bbf4b725fd494f0dffa83840",
+        "after": "a4daae46ed349512010bc23555eef935bc6c73cf9b6d249cbca156ae26c4a44a",
+        "pixelsOver3RGB": 67929,
+        "bounds": [
+          43,
+          67,
+          376,
+          365
+        ]
+      }
+    }
+  }
+}
