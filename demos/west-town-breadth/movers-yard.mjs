@@ -218,8 +218,8 @@ function cartway(d,floorY) {
  return {count,bedPanels,samples,maxRaise:.029,bounds:[x0,z0,x1,z1]};
 }
 
-export function rebuildMoversYard({scene,base,lots,floorY,supplyReturns=false,fittedSupplyRoofs=false,frontagePlinths=false,tradeLofts=false,sailWing=false,sealTrade=false,deliveryAlleyWalls=false,ropeLoftSouthWorks=false,loadingSaddles=false,workshopJambs=false,ropeWheelwrightBeds=false,reservoirAndSailworks=false}){
- const ids=new Set(yards.map(t=>t.id)),counts=new Map(),meshes=[],receipts=[],supplyFaces=[],hipFits=[],plinths=[],deliveryAlley=[],ropeWorks=[],loadingReceipts=[],ropeRoof=[];
+export function rebuildMoversYard({scene,base,lots,floorY,supplyReturns=false,fittedSupplyRoofs=false,frontagePlinths=false,tradeLofts=false,sailWing=false,sealTrade=false,deliveryAlleyWalls=false,ropeLoftSouthWorks=false,loadingSaddles=false,workshopJambs=false,ropeWheelwrightBeds=false,reservoirAndSailworks=false,joinedExteriors=false}){
+ const ids=new Set(yards.map(t=>t.id)),counts=new Map(),meshes=[],receipts=[],supplyFaces=[],hipFits=[],plinths=[],deliveryAlley=[],ropeWorks=[],loadingReceipts=[],ropeRoof=[],caravanVerge=[];
  base.traverse(o=>{if(!o.isMesh)return;const id=tag(o,base);if(ids.has(id)){counts.set(id,(counts.get(id)??0)+1);meshes.push(o);}});
  if(counts.size!==4)throw Error('Missing source Movers lots');
  const loftReceipts=[],ropeRoofDraft=workshopJambs?drafter():null;
@@ -236,7 +236,8 @@ export function rebuildMoversYard({scene,base,lots,floorY,supplyReturns=false,fi
    else if(face===house.face){const p=timberHall(d,house,width,l.h,t,frontagePlinths&&house.id===14,tradeLofts&&[12,14].includes(house.id)?loftReceipts:null,loadingSaddles&&house.id===19?loadingReceipts:null,workshopJambs&&house.id===12?{d:ropeRoofDraft,receipt:ropeRoof}:null,ropeWheelwrightBeds&&house.id===12);if(p)plinths.push({lot:house.id,face,...p});}
    else frontWall(d,width,l.h,t,house,{doors:face==='north'||face==='south',short:face==='east'||face==='west',back:face==='north'});
   }
-  const r=roof(d,{...house,seatChimney:true,fitHipEdges:fittedSupplyRoofs&&[14,19].includes(house.id)},l.h,w,k,new T.Matrix4().makeTranslation(cx,0,cz));
+  const r=roof(d,{...house,seatChimney:true,caravanVerge:joinedExteriors&&house.id===15,fitHipEdges:fittedSupplyRoofs&&[14,19].includes(house.id)},l.h,w,k,new T.Matrix4().makeTranslation(cx,0,cz));
+  if(r.caravanVerge)caravanVerge.push(r.caravanVerge);
   if(r.fittedHips)hipFits.push({lot:house.id,...r.fittedHips});
   receipts.push({id:house.id,trade:house.trade,face:house.face,source:counts.get(house.id),doorAxes:[[cx,l.z0+.40],[cx,l.z1-.40]]});
  }
@@ -265,5 +266,5 @@ export function rebuildMoversYard({scene,base,lots,floorY,supplyReturns=false,fi
  const triangles=d.attach(g);
  if(ropeRoofDraft){const shelter=new T.Group();shelter.name="Rope loft seated street shelter";ropeRoofDraft.attach(shelter);g.add(shelter);}
  meshes.forEach(o=>o.visible=false);scene.add(g);
- return {...(ropeRoof.length?{ropeRoof}:{}),...(loadingReceipts.length?{loadingReceipts}:{}),...(ropeLoftSouthWorks?{ropeWorks}:{}),...(deliveryAlleyWalls?{deliveryAlley}:{}),...(loftReceipts.length?{tradeLofts:loftReceipts}:{}),...(plinths.length?{plinths}:{}),...(hipFits.length?{hipFits}:{}),...(supplyReturns?{supplyFaces}:{}),lots:receipts,pavement,protectedGround,shoulders,triangles,originalMeshes:meshes.length,nativeGeometryChanged:false,collidersChanged:false,overheadCrossingAdded:false};
+ return {...(caravanVerge.length?{caravanVerge}:{}),...(ropeRoof.length?{ropeRoof}:{}),...(loadingReceipts.length?{loadingReceipts}:{}),...(ropeLoftSouthWorks?{ropeWorks}:{}),...(deliveryAlleyWalls?{deliveryAlley}:{}),...(loftReceipts.length?{tradeLofts:loftReceipts}:{}),...(plinths.length?{plinths}:{}),...(hipFits.length?{hipFits}:{}),...(supplyReturns?{supplyFaces}:{}),lots:receipts,pavement,protectedGround,shoulders,triangles,originalMeshes:meshes.length,nativeGeometryChanged:false,collidersChanged:false,overheadCrossingAdded:false};
 }

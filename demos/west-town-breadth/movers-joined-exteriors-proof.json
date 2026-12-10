@@ -1,0 +1,432 @@
+{
+  "scope": "Integrated Caravan Office roof closure and opposing Movers curtain bases, staged Chromium only.",
+  "nativeAssetSHA256": "a44a46cd472c11b2a37b78fbdeda7a6908b6e754af8f4a458a150fb395c0f2f5",
+  "routeProbeSamples": 1929,
+  "controlExactRgb": true,
+  "canonicalPortraitMatches": true,
+  "synth": {
+    "roof": {
+      "segments": 32,
+      "joinedSlopes": 2,
+      "westHeelClosed": true,
+      "ridgeHeight": 11.81,
+      "extraWidth": 0.022,
+      "originalOpeningsUnchanged": true
+    },
+    "drifts": [
+      {
+        "id": "Rope Loft curtain footing",
+        "cells": 516,
+        "excluded": 0,
+        "stands": 53,
+        "start": -111.72,
+        "end": -101.12,
+        "retainedGateWidth": 12.22
+      },
+      {
+        "id": "Caravan Office curtain footing",
+        "cells": 516,
+        "excluded": 0,
+        "stands": 55,
+        "start": -88.88,
+        "end": -79.42,
+        "retainedGateWidth": 12.22
+      }
+    ],
+    "stoneCourses": [
+      73,
+      45
+    ]
+  },
+  "grounds": {
+    "paved": {
+      "results": [
+        {
+          "id": "Rope Loft curtain footing",
+          "flags": 73,
+          "drain": 26,
+          "missing": 0,
+          "measured": [
+            [
+              -111.00062167918955,
+              0,
+              -62.00903792962872
+            ],
+            [
+              -111.00062167918955,
+              0,
+              -61.53043128767395
+            ],
+            [
+              -111.00062167918955,
+              0,
+              -60.64749185780956
+            ],
+            [
+              -109.32219684423316,
+              -1.1102230246251565e-16,
+              -61.90796679068728
+            ],
+            [
+              -109.32219684423316,
+              0,
+              -61.55489623534845
+            ],
+            [
+              -109.32219684423316,
+              1.1102230246251565e-16,
+              -60.65463327288036
+            ],
+            [
+              -107.75358673559674,
+              0,
+              -61.85224964775925
+            ],
+            [
+              -107.75358673559674,
+              0,
+              -61.539902058474894
+            ],
+            [
+              -107.75358673559674,
+              0,
+              -60.55246555516966
+            ],
+            [
+              -106.12501760690662,
+              0,
+              -61.853382249829764
+            ],
+            [
+              -106.12501760690662,
+              0,
+              -61.48420640392694
+            ],
+            [
+              -106.12501760690662,
+              0,
+              -60.65856904094403
+            ],
+            [
+              -104.51911155766715,
+              -1.1102230246251565e-16,
+              -61.83679468487222
+            ],
+            [
+              -104.51911155766715,
+              0,
+              -61.40410252564404
+            ],
+            [
+              -102.94868751583725,
+              0,
+              -61.77792930546586
+            ],
+            [
+              -102.94868751583725,
+              0,
+              -61.265709515376756
+            ],
+            [
+              -101.29772769818499,
+              0,
+              -61.715397462372195
+            ],
+            [
+              -101.29772769818499,
+              0,
+              -61.27906906043606
+            ]
+          ],
+          "sheets": 99,
+          "section": {
+            "id": "Rope Loft curtain footing",
+            "axis": "x",
+            "length": [
+              -111.72,
+              -101.12
+            ],
+            "first": [
+              -62.08,
+              -60.47
+            ],
+            "last": [
+              -61.82,
+              -60.47
+            ],
+            "seed": 672,
+            "step": 0.42,
+            "line": 0,
+            "base": "#938972",
+            "grout": "#76674f",
+            "edge": "#80775f",
+            "low": 0.026,
+            "high": 0.037,
+            "min": 28
+          },
+          "maxVisibleLift": 0.039585882610961944
+        },
+        {
+          "id": "Caravan Office curtain footing",
+          "flags": 45,
+          "drain": 19,
+          "missing": 0,
+          "measured": [
+            [
+              -88.10320145133767,
+              0,
+              -61.856197819613016
+            ],
+            [
+              -88.10320145133767,
+              0,
+              -61.432820767206735
+            ],
+            [
+              -86.04871839577285,
+              0,
+              -61.74396513864281
+            ],
+            [
+              -86.04871839577285,
+              0,
+              -61.33748640263369
+            ],
+            [
+              -84.08329952670798,
+              0,
+              -61.642276223330455
+            ],
+            [
+              -84.08329952670798,
+              0,
+              -61.24521646785195
+            ],
+            [
+              -82.21819041265066,
+              0,
+              -61.63012627537826
+            ],
+            [
+              -82.21819041265066,
+              0,
+              -61.25687202386828
+            ],
+            [
+              -79.95989064801398,
+              0,
+              -61.5609930044771
+            ],
+            [
+              -79.95989064801398,
+              0,
+              -61.233021337852264
+            ]
+          ],
+          "sheets": 64,
+          "section": {
+            "id": "Caravan Office curtain footing",
+            "axis": "x",
+            "length": [
+              -88.88,
+              -79.42
+            ],
+            "first": [
+              -61.91,
+              -60.49
+            ],
+            "last": [
+              -61.6,
+              -60.49
+            ],
+            "seed": 312,
+            "step": 0.54,
+            "line": 0,
+            "base": "#9b8e77",
+            "grout": "#756652",
+            "edge": "#8d8069",
+            "low": 0.025,
+            "high": 0.036,
+            "min": 23
+          },
+          "maxVisibleLift": 0.03756680146160893
+        }
+      ],
+      "batches": {
+        "road": 4810,
+        "limestone": 1710
+      },
+      "visualOnly": true,
+      "nativeFloorChanged": false,
+      "nativeCollisionChanged": false,
+      "overheadAdded": false
+    },
+    "drifts": [
+      {
+        "id": "Rope Loft curtain footing",
+        "cells": 516,
+        "excluded": 0,
+        "stands": 53,
+        "start": -111.72,
+        "end": -101.12,
+        "retainedGateWidth": 12.22
+      },
+      {
+        "id": "Caravan Office curtain footing",
+        "cells": 516,
+        "excluded": 0,
+        "stands": 55,
+        "start": -88.88,
+        "end": -79.42,
+        "retainedGateWidth": 12.22
+      }
+    ],
+    "originalFloorUnchanged": true,
+    "originalCollisionUnchanged": true
+  },
+  "caravanRoof": {
+    "segments": 32,
+    "joinedSlopes": 2,
+    "westHeelClosed": true,
+    "ridgeHeight": 11.81,
+    "extraWidth": 0.022,
+    "originalOpeningsUnchanged": true
+  },
+  "cameraSupport": {
+    "lot-12-north-east": {
+      "eye": [
+        -92.2824855787278,
+        1.7900000035762786,
+        -65.7175144212722
+      ],
+      "aim": [
+        -98.73,
+        3.12,
+        -59.27
+      ],
+      "f": 64,
+      "support": 0.09000000357627869,
+      "reach": 9.5,
+      "offset": 0
+    },
+    "lot-15-north-west": {
+      "eye": [
+        -97.7175144212722,
+        1.7900000035762786,
+        -65.7175144212722
+      ],
+      "aim": [
+        -91.27,
+        3.12,
+        -59.27
+      ],
+      "f": 64,
+      "support": 0.09000000357627869,
+      "reach": 9.5,
+      "offset": 0
+    },
+    "town-civic-east": {
+      "name": "town-civic-east",
+      "eye": [
+        -57.5,
+        1.7560000017285347,
+        -0.1
+      ],
+      "target": [
+        -31,
+        2.47,
+        0.1
+      ],
+      "ground": 0.0560000017285347,
+      "stage": "staged; original floor support"
+    },
+    "movers-west-pier-from-road": {
+      "name": "movers-west-pier-from-road",
+      "eye": [
+        -96,
+        1.79,
+        -74.35
+      ],
+      "target": [
+        -100.93,
+        3.16,
+        -60.14
+      ],
+      "ground": 0.09000000357627869
+    }
+  },
+  "frames": {
+    "lot-15-north-west": {
+      "desktop": {
+        "beforeSHA256": "e427af5792c91b93477fe906cc69d499c9ce50896073b5ab32600b10b450eb33",
+        "afterSHA256": "920cb244260421677c8344515d3ead9ffa38d281003d554f6e7786fad27ee289",
+        "changedRgbPixels": 24016
+      },
+      "portrait": {
+        "beforeSHA256": "2ba37f626a6de1375762cbc9efa2b4807da2f4ad69d56d864d1747549f1a508e",
+        "afterSHA256": "8602a5054a3e37961327fe19ed6b1a5aeb548f2a67f93d26a6fe571dc9b10dbe",
+        "changedRgbPixels": 8419
+      }
+    },
+    "lot-12-north-east": {
+      "desktop": {
+        "beforeSHA256": "0db35843aff152aeaa73d9009a940abac4584f0149f1aebdf43fff3b9dff69f3",
+        "afterSHA256": "26aa138b023d643a119f54934567934dacbd8d638f918551ee231d9ddd0483ff",
+        "changedRgbPixels": 20441
+      },
+      "portrait": {
+        "beforeSHA256": "e35a41815f20fe4153f6ba73ecdbafeece1aff06b6cee32d888d598f0a79a1f3",
+        "afterSHA256": "634228b433d130282bfba2e83d0484614cabdc29546d54db4b9d640167e54d6d",
+        "changedRgbPixels": 4755
+      }
+    },
+    "movers-west-pier-from-road": {
+      "desktop": {
+        "beforeSHA256": "d02edec3fc02498858e4e17040b267488024fa9363ea34794f992868d9626c9a",
+        "afterSHA256": "c3ff8dd90e4dad0b6f2bce8d30343e0a36ae5edafd4ec771835c920cbdcf8586",
+        "changedRgbPixels": 16670
+      },
+      "portrait": {
+        "beforeSHA256": "13498b9f77b648fbfd8a209e365d429793014f16ca43c6f8d9eb4d1789052895",
+        "afterSHA256": "16a20a53d3fc807bae5b29ddf62238164ab876428a6b342d813a8f62c8308287",
+        "changedRgbPixels": 4830
+      }
+    },
+    "town-civic-east": {
+      "desktop": {
+        "beforeSHA256": "ff0ffc95fda2c9ce9eb3c873f2894515cdd505135c3b03a2392a785048f59c9a",
+        "afterSHA256": "ff0ffc95fda2c9ce9eb3c873f2894515cdd505135c3b03a2392a785048f59c9a",
+        "changedRgbPixels": 0
+      },
+      "portrait": {
+        "beforeSHA256": "a40591506f13289a04a8487f8b71f1538099923e95b07d523b257cce66ff7e36",
+        "afterSHA256": "a40591506f13289a04a8487f8b71f1538099923e95b07d523b257cce66ff7e36",
+        "changedRgbPixels": 0
+      }
+    }
+  },
+  "regrades": [
+    {
+      "key": "lot-15-north-west",
+      "before": 4.4,
+      "after": 4.7,
+      "reason": "The sky slit at the roof edge is gone, and the continuous rake and heel make the gable read as one supported roof on both layouts. The broad curtain and street edge remain too uniform for 5/10."
+    },
+    {
+      "key": "lot-12-north-east",
+      "before": 4.7,
+      "after": 4.7,
+      "reason": "The retained timber front has a fitted stone-to-gravel-and-grass footing at its long return. The change reads better in desktop or the neighboring gate approach than the tight phone crop. The blocky curtain and wide flat grass are still visible."
+    }
+  ],
+  "adjacentView": {
+    "key": "movers-west-pier-from-road",
+    "review": "The left roof returns to the fa\u00e7ade without a sky break and the opposite curtain foot reads less abruptly against the grass. The two gate approaches and paving still read too alike; no new grade assigned to this supporting camera."
+  },
+  "coverage": {
+    "total": 422,
+    "belowFive": 229,
+    "ungraded": 193,
+    "cleared": 0
+  }
+}

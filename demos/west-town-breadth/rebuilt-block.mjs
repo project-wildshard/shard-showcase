@@ -1,3 +1,4 @@
+import {closeCaravanVerge} from './movers-joined-exteriors.mjs';
 import {buildParkHallUpper} from './ward-civic-masses.mjs';
 import {parkNorthWorkroom} from "./park-north-workrooms.mjs";
 import {parkNorthStoneBed} from './loading-saddles.mjs';
@@ -330,8 +331,9 @@ function roof(d,s,y,w,k,t){
  for(const x of [-.23,.23])d.box('iron',.237,.37,.24,chx+x,chBase+baseHeight+.252,chz,C('#65574c'),t);
  const bearing=s.tradeEaveBearing?seatTradeEaves({d,t,s,y,w,k,radius,lo,hi,surf}):null;
  const cross=s.wardCrossRoof?d.preserveShading(()=>{},()=>crossRoof({d,t,s,y,w,k,radius,lo,hi,ridgeY,ridgeZ:z0+ridgeX,hip,surf,prism,style:wardCrossProfiles[s.id]})):null;
+ const caravanVerge=s.caravanVerge?closeCaravanVerge({d,t,s,y,radius,lo,hi,ridgeY,ridgeZ:z0+ridgeX,surf}):null;
  const verge=s.exchangeWorkfloor?closeExchangeGableVerges({d,t,s,y,radius,lo,hi,ridgeY,ridgeZ:z0+ridgeX}):null;
- return {...(cross?{cross}:{}),...(verge?{verge}:{}),...(bearing?{bearing}:{}),...(fittedHips?{fittedHips}:{}),seat:[chx,chBase,chz],roofCornerHeights:contacts,
+ return {...(cross?{cross}:{}),...(caravanVerge?{caravanVerge}:{}),...(verge?{verge}:{}),...(bearing?{bearing}:{}),...(fittedHips?{fittedHips}:{}),seat:[chx,chBase,chz],roofCornerHeights:contacts,
   belowLowestCorner:Math.min(...contacts)-chBase,priorUnseatedGap:ridgeY-.58-Math.min(...contacts),legacyFixed:!s.seatChimney};
 
 }

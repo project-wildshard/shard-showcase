@@ -1769,3 +1769,10 @@ outer arch frame the blind Stable service recess. The original door
 and traversal asset stay unchanged. The corner audit separately
 records current supported views in wards where visual assessment was
 pending; a partly hidden face still does not count as graded.
+
+### Joined Movers Gate exteriors (W221)
+`&movers-joined-exteriors` returns the caravan office's west roof edge
+into solid flashing, timber and a bearing heel. On both sides of the
+gate, fitted stone at the curtain foot fades into gravel and grass
+on the surveyed exterior ground. The rope loft's existing timber front,
+roof ridge, doorways, cartway and collision do not change.
