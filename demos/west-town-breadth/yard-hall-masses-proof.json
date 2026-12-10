@@ -1,0 +1,95 @@
+{
+  "scope": "Original player-height east coach-yard and northwest Range Hall corners. Render-only architectural work. Retained moving paths and all original entries; no native gameplay or deployment.",
+  "originalGroundSamples": 1929,
+  "hall": {
+    "lot": 42,
+    "face": "west",
+    "geometry": "two structurally framed apertures, three tapered wall ribs",
+    "lightSpans": [
+      5.779399999999999,
+      3.1524
+    ],
+    "panels": 30,
+    "cutStoneJambs": 24,
+    "ribs": 3,
+    "primaryDoorOpeningsRetained": 2,
+    "originalRoofAndCollisionKept": true,
+    "maxProjection": 0.354
+  },
+  "coach": {
+    "lot": 22,
+    "face": "east",
+    "stoneBlocks": 55,
+    "guardedSlots": 2,
+    "largeBraces": 2,
+    "originalCoachBay": [
+      0.22,
+      3.28
+    ],
+    "openingKept": true,
+    "loftKept": true,
+    "maximumProjection": 0.285
+  },
+  "comparison": [
+    {
+      "view": "cross-view-22-north-east",
+      "seat": {
+        "name": "cross-view-22-north-east",
+        "eye": [
+          -29.503707680578586,
+          1.78,
+          -50.92035503891528
+        ],
+        "target": [
+          -44.571999999999996,
+          4.8,
+          -45.174
+        ],
+        "ground": 0.07999999821186066
+      },
+      "previousScore": "3.8",
+      "updatedScore": "4.3",
+      "qualification": "Battered stone cheeks and full loading-loft braces make the retained coach bay read as built. The higher wall and broad street still look uniform.",
+      "imageHashes": {
+        "before": {
+          "desktop": "1d494b3599a2c8ed29301eea10597f6c230f7d47efcbbe295d7c54ba7b1de413",
+          "portrait": "b22be5c303e0cf29cfb10237e89df4a21993e9c8a701914c3c0323f3cda6245a"
+        },
+        "after": {
+          "desktop": "beaf71d072de591fd915655694ee4507208ffeb6cf0ee35d15df83c7caf0862c",
+          "portrait": "0246cff3003a49875bb49fe0007dd398e84ec634a5e73e41c41d10c6451cb717"
+        }
+      }
+    },
+    {
+      "view": "cross-view-42-north-west",
+      "seat": {
+        "name": "cross-view-42-north-west",
+        "eye": [
+          -38.118688994731684,
+          1.79,
+          14.709481463998328
+        ],
+        "target": [
+          -26.444,
+          4.62,
+          22.900000000000002
+        ],
+        "ground": 0.09000000357627869
+      },
+      "previousScore": "3.8",
+      "updatedScore": "4.4",
+      "qualification": "Two large deeply set leaded lights replace the small repeated west casements. Raised stone ribs break up the flat wall; the bright roof joint and pale ground are still unresolved.",
+      "imageHashes": {
+        "before": {
+          "desktop": "eb9279f77317b7b880555727f58ac73e5b8a615ef52888ee53895752a299ba65",
+          "portrait": "d398303bbe9a2e614b40d0452e66e18752e488af19c39c453ca82dac0840031b"
+        },
+        "after": {
+          "desktop": "8f30210d13589ee9c45759fa57ad05658e216fd9432e4cfb4b7696c8172dfc4c",
+          "portrait": "1b0d43d97cdff3a773e1c69fc38798c0c74336198cffc7ddbcbe0e588dfffde9"
+        }
+      }
+    }
+  ]
+}

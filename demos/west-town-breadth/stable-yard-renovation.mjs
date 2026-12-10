@@ -86,6 +86,7 @@ function knownStable(d,t,type,width,height){
   d.box('oak',14.1,.116,.12,0,4.16,.34,oak,t);
  }
 }
+import {coachYardCheeks} from './yard-hall-masses.mjs';
 function coachFace(d,t,s,w,h,opt){
  const Cw=C(s.wall),S=C(s.base),O=C(s.oak),P=C(s.door),D=C(s.trim);
  const u=s.u,Y=s.id===26?3.04:3.29,W=s.id===26?3.55:3.28;
@@ -116,7 +117,7 @@ function coachFace(d,t,s,w,h,opt){
  }
  const plinth=opt.frontagePlinth?buildTradePlinth(d,t,w,[[u-W*.57,u+W*.57]],S,s.id*901,1.045):null;
  if(service)opt.serviceReceipt(service.fit());
- if(!opt.frontagePlinth&&!service)for(let i=0;i<3;i++){
+ if(!opt.frontagePlinth&&!service&&!opt.coachCheeks)for(let i=0;i<3;i++){
   const y=.041+i*.221;
   for(let x=-w/2+.007,j=0;x<w/2-.091;j++){
    const r=Math.min(w/2,x+.33+.53*R(j*67+i*149+s.id));
@@ -125,6 +126,7 @@ function coachFace(d,t,s,w,h,opt){
    x=r+.012;
   }
  }
+ if(opt.coachCheeks)opt.cheekProof(coachYardCheeks({d,t,w,archU:u,archW:W,prism}));
  const back=s.id===18?-.91:-.73;
  d.add('oak',prism(arc,back-.075,back),O.clone().multiplyScalar(.58),t);
  lintel(d,t,u,W,Y,O);
@@ -219,8 +221,8 @@ function workyardGround(d,floorY,replaceRearSetts){
  }
  return sections;
 }
-export function renovateStableYard({scene,base,lots,floorY,replaceRearSetts=false,fittedEastRoofs=false,coachLoft=false,tradeBase=false,frontagePlinths=false,twoServiceFaces=false,hayLoft=false}){
- const plinths=[],serviceFaces=[],hayFaces=[];
+export function renovateStableYard({scene,base,lots,floorY,replaceRearSetts=false,fittedEastRoofs=false,coachLoft=false,tradeBase=false,frontagePlinths=false,twoServiceFaces=false,hayLoft=false,coachCheeks=false}){
+ const plinths=[],serviceFaces=[],hayFaces=[],cheekReceipts=[];
  const picked=new Set(yards.map(s=>s.id)),lookup=new Map(),hidden=[],proof=[],back=[],roofFits=[],tradeFaces=[];
  const native=/^Stable_(rear_plaster|lime_plaster_wall(?:_1)?)(?:\d{3})?$/i;
  const fallback=/^Stable.*(rear.plaster|lime.plaster.wall)(?:[_.]00[1])?$/i;
@@ -247,7 +249,7 @@ export function renovateStableYard({scene,base,lots,floorY,replaceRearSetts=fals
    ['north',Math.PI,cx,l.z0+.40,w],['south',0,cx,l.z1-.40,w],['east',Math.PI*.5,l.x1-.40,cz,k],['west',-Math.PI*.5,l.x0+.40,cz,k]
   ]){
    const t=new T.Matrix4().makeRotationY(yaw).setPosition(x,0,z);
-   if(face===s.face){const p=coachFace(d,t,s,ww,l.h,{isDoor:face==='north',coachLoft,frontagePlinth:frontagePlinths&&s.id===18,serviceNorth:twoServiceFaces&&s.id===26,serviceReceipt:proof=>serviceFaces.push({face,...proof}),hayLoft:hayLoft&&s.id===26,hayReceipt:proof=>hayFaces.push(proof)});if(p)plinths.push({lot:s.id,face,...p});}
+   if(face===s.face){const p=coachFace(d,t,s,ww,l.h,{isDoor:face==='north',coachLoft,frontagePlinth:frontagePlinths&&s.id===18,serviceNorth:twoServiceFaces&&s.id===26,serviceReceipt:proof=>serviceFaces.push({face,...proof}),hayLoft:hayLoft&&s.id===26,hayReceipt:proof=>hayFaces.push(proof),coachCheeks:coachCheeks&&s.id===22,cheekProof:proof=>cheekReceipts.push(proof)});if(p)plinths.push({lot:s.id,face,...p});}
    else if(tradeBase&&s.id===26&&['south','west'].includes(face))tradeFaces.push(tradeWall(d,ww,l.h,t,s,face,prism));
    else frontWall(d,ww,l.h,t,s,{doors:face==='north'||face==='south',short:face==='east'||face==='west',back:face==='north'});
   }
@@ -266,5 +268,5 @@ export function renovateStableYard({scene,base,lots,floorY,replaceRearSetts=fals
  const terrain=workyardGround(d,floorY,replaceRearSetts),g=new T.Group();g.name='Procedural Stable rear wall and neighboring coach yard';const triangles=d.attach(g);
  for(const o of [...hidden,...back.map(p=>p.o)])o.visible=false;
  scene.add(g);
- return {...(hayFaces.length?{hayFaces}:{}),...(serviceFaces.length?{serviceFaces}:{}),...(plinths.length?{plinths}:{}),...(tradeFaces.length?{tradeFaces}:{}),...(coachLoft?{coachLoft:{lot:22,side:'east',openingWidth:2.22,recess:.578,unchangedGroundBay:true}}:{}),...(roofFits.length?{roofFits}:{}),houses:yards.map(x=>({id:x.id,label:x.label})),outerWalls:proof,route,terrain,triangles,sourceRenderMeshesReplaced:hidden.length+back.length,stableInteriorEdited:false,nativeGeometryChanged:false,collidersChanged:false};
+ return {...(cheekReceipts.length?{cheekReceipts}:{}),...(hayFaces.length?{hayFaces}:{}),...(serviceFaces.length?{serviceFaces}:{}),...(plinths.length?{plinths}:{}),...(tradeFaces.length?{tradeFaces}:{}),...(coachLoft?{coachLoft:{lot:22,side:'east',openingWidth:2.22,recess:.578,unchangedGroundBay:true}}:{}),...(roofFits.length?{roofFits}:{}),houses:yards.map(x=>({id:x.id,label:x.label})),outerWalls:proof,route,terrain,triangles,sourceRenderMeshesReplaced:hidden.length+back.length,stableInteriorEdited:false,nativeGeometryChanged:false,collidersChanged:false};
 }

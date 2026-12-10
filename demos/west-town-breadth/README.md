@@ -1493,3 +1493,7 @@ Append &park-dyers-side to the preceding joined review. The east plaster slab is
 ### W188 Main Street roof seats
 
 Append &main-street-roof-seats to the preceding joined review. Return and seat the mercers’, joinery, and weigh house eaves into the existing wall heads. Fit slate and caps to all four original slopes instead of leaving the hips bare, without moving the ridge, doors, roof framing silhouette, or playable geometry. See main-street-roof-seats-proof.json.
+
+### W189 North coach yard and Range Hall work elevations
+
+Append &yard-hall-masses to W188+. The coach bay keeps its original opening and loft, with load braces and heavier stone cheek walls. The Range Hall west workfloor reuses the existing door lines and upper rooms, replacing the first window row with two deeply framed ranges of leaded light and structural ribs. See yard-hall-masses-proof.json.
