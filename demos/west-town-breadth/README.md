@@ -1077,3 +1077,9 @@ Matched browser evidence: inner-fronts-proof.json.
 Add &pump-north-front after the preceding joined review checkpoints. Keep the Pump House north arch and window openings. Replace the detached lower blocks with a structured stone base, and tie it to original street grade with fitted flags.
 
 Matched browser evidence: pump-north-front-proof.json.
+
+### W117 Arms shop east half-timbered return
+
+Add &arms-east-return after the preceding joined review checkpoints. Replace the flat east Arms shop face with a distinct pegged oak and lime upper room. Fit closed stock shutters into real recesses, keep the roof, neighboring faces, source route and native collision.
+
+Matched browser evidence: arms-east-return-proof.json.
