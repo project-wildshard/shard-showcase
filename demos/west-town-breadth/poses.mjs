@@ -1,4 +1,7 @@
 export const poses={
+ 'park-side-court-street':{eye:[-95.7, 1.712, 53.41],aim:[-89.9, 3.0, 51.51],f:67},
+ 'park-side-court-return':{eye:[-84.2, 1.712, 48.1],aim:[-93.6, 2.07, 47.81],f:68},
+ 'park-side-court-entrance':{eye:[-96.45, 1.712, 48.22],aim:[-87.74, 1.81, 47.93],f:66},
  'south-ward-meadow-roofs':{eye:[-65.04,1.712,46.81],aim:[-53.6,6.62,54.35],f:64},
  'south-ward-parkside-roofs':{eye:[-96.65,1.712,52.82],aim:[-85.0,6.53,44.2],f:62},
  'street-lot-41-east':{eye:[-31.5,1.77,53.25],aim:[-42,3.22,53.25],f:66},

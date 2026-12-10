@@ -881,3 +881,9 @@ Paired views and measurements: `south-ward-fitted-roofs-proof.json`.
 Add `&south-ward-lane` to the joined review in checkpoint order. Fit worn irregular stone and a low slotted drain to the bare street between lots 40 and 41. All original ground samples and native collision are unchanged.
 
 Paired views and measurements: `south-ward-lane-proof.json`.
+
+### W84 Park side-court
+
+Add `&park-side-court` to the joined review in checkpoint order. Join the uneven-looking paving shoulders beside the Park Gate loggias and the little public gap between the buildings. No original ground or route geometry changed.
+
+Paired views and measurements: `park-side-court-proof.json`.
