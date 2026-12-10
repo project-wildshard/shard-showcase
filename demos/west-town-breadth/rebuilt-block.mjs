@@ -352,7 +352,7 @@ function fittingGround(d,floorY,clothCourt){
  return {bounds:[from,to,31.67,36.33],stones,gradeSamples:proof,authoredMaxRaise:.048,sourceBedGrid:[n,m]};
 }
 
-export function rebuildSouthWard({scene,base,lots,floorY,clothCourt=false,parkLaneHouses=false,twoServiceFaces=false,parkDrying=false}){
+export function rebuildSouthWard({scene,base,lots,floorY,clothCourt=false,parkLaneHouses=false,twoServiceFaces=false,parkDrying=false,parkSoffit=false}){
  const residents=new Map(),selected=[];
  base.traverse(o=>{if(!o.isMesh)return;const lot=tag(o,base);if(ids.has(lot)){selected.push(o);residents.set(lot,(residents.get(lot)??0)+1);}});
  if(residents.size!==4)throw Error('Exact original four lots not found');
@@ -373,7 +373,7 @@ export function rebuildSouthWard({scene,base,lots,floorY,clothCourt=false,parkLa
    else frontWall(q,width,z.h,T0,s,{doors:side==='north'||side==='south',back:(s.front===1?side==='north':side==='south'),short:side==='east'||side==='west',shop:clothCourt&&side===(s.front===1?'south':'north')?shopOpening(s.id):null});
   }
   const T0=new T.Matrix4().makeTranslation(cx,0,cz);
-  const chimney=roof(q,s,z.h,w,k,T0);
+  const chimney=roof(q,{...s,tradeEaveBearing:parkSoffit&&s.id===29},z.h,w,k,T0);
   const curtain=s.front===1?z.z1-.4:z.z0+.4,dir=s.front,gutter=curtain+dir*.215;
   for(const hand of [-1,1]){
    const v=cx+hand*(w*.5-.19),rise=z.h-.15;

@@ -1275,3 +1275,9 @@ Matched evidence and geometry/material audit: south-court-trade-faces-proof.json
 Add &west-quarry-regrowth to the preceding joined review checkpoints. Build three meadow margins on original supported ground, excluding the West approach and marked yard tracks. Blend only near-coplanar shading normals on five source rock meshes; ground, climb vertices, indices, hard ledges and collision stay untouched.
 
 Matched evidence and geometry/material audit: west-quarry-regrowth-proof.json.
+
+### W150 Turn the Stable apron and seat the Park court eave
+
+Add &stable-corner-saddles to the preceding joined review checkpoints. Join the two pale strips that turn the Stable weighing-house corner with fitted flags and a flush channel on the measured ground. Seat the short Park court eave as part of the other streetscape. Original doors, playable grade, ridge and collision stay unchanged.
+
+Matched evidence and geometry/material audit: stable-corner-saddles-proof.json.

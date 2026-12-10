@@ -1,6 +1,7 @@
 import * as T from 'three';
 
 const finish = {
+  29: {soffit:'#574d41', face:'#695b4a', heel:'#97886d'},
   33: {soffit:'#5a5547', face:'#716d5a', heel:'#888473'},
   36: {soffit:'#544d3e', face:'#675947', heel:'#8b7b65'},
   38: {soffit:'#5c5d50', face:'#6f7162', heel:'#888b76'},

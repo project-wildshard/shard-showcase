@@ -1,4 +1,6 @@
 export const poses={
+ 'park29-north-court':{eye:[-111.15,1.772,33.36],aim:[-119.48,3.54,36.62],f:71},
+ 'stable26-north-west-return':{eye:[-35.05,1.772,-35.14],aim:[-28.12,3.78,-30.68],f:71},
  'dyer35-north-street':{eye:[-78.95,1.712,29.40],aim:[-85.15,4.72,36.65],f:70},
  'dyer35-east-corner':{eye:[-74.5,1.712,28.48],aim:[-80.10,4.46,36.56],f:70},
  'west-crag-crossing':{eye:[-159.15,1.73,5.6],aim:[-198,5.65,21],f:61},
