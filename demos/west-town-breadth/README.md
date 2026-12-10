@@ -941,3 +941,9 @@ Paired photos and measured original floor support are recorded in `movers-mouths
 Add &stable-trade-base in checkpoint order to the joined town review. Dress two weighing-room walls with inset arches and fitted masonry. Keep the north entrance, roof and original parcel.
 
 Proof and matched photo hashes: stable-trade-base-proof.json.
+
+### W94 Park lace and dye workrooms
+
+Add &park-trade-base in checkpoint order to the joined town review. Rebuild four stone return faces across Lace and Dye Halls. Keep the west loggias, door axes and both roofs.
+
+Proof and matched photo hashes: park-trade-base-proof.json.

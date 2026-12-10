@@ -190,7 +190,7 @@ const apronsProof=exteriorAprons?weatherExteriorAprons({base}):null;
 const moversPorchesProof=moversPorches?fitMoversPorches({scene,base,floorY}):null;
 const perimeterHouseProof=perimeterHouses?refitPerimeterHouses({base,lots:townLots}):null;
 const serviceSettProof=serviceSetts?relayServiceSetts({base,floorY}):null;
-const parkGateProof=['park-loggias','linked-ward','town-walk'].includes(blockLook)?rebuildParkGate({scene,base,lots:townLots,floorY,fittedRoofs:joinedWalk&&opt.has('south-ward-fitted-roofs')}):null;
+const parkGateProof=['park-loggias','linked-ward','town-walk'].includes(blockLook)?rebuildParkGate({scene,base,lots:townLots,floorY,fittedRoofs:joinedWalk&&opt.has('south-ward-fitted-roofs'),tradeBase:joinedWalk&&opt.has('park-trade-base')}):null;
 const blockStudyProof=blockRebuild?rebuildSouthWard({scene,base,lots:townLots,floorY,clothCourt:['cloth-court','linked-ward','town-walk'].includes(blockLook)}):null;
 const anchorProof=['anchored','cloth-court','linked-ward','town-walk'].includes(blockLook)?anchorWardLandmarks({scene,base,lots:townLots,floorY}):null;
 const parkCrown=(blockLook==='linked-ward'&&opt.has('park-threshold')||joinedWalk)?crownParkThreshold({scene,base,floorY}):null;

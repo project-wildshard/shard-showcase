@@ -1,3 +1,4 @@
+import {tradeWall} from './ward-trade-walls.mjs';
 import {fitHips} from './fitted-hips.mjs';
 import {buildClothCourt,shopOpening} from './cloth-court.mjs';
 import * as T from 'three';
@@ -506,8 +507,8 @@ function parkSetts(d,floorY,threshold=false){
  }
  return {bounds:[x0,z0,x1,z1],count,maxRaise:.033};
 }
-export function rebuildParkGate({scene,base,lots,floorY,fittedRoofs=false}){
- const occupied=new Set(parkHouses.map(x=>x.id)),hidden=[],counts=new Map(),d=drafter(),receipts=[];
+export function rebuildParkGate({scene,base,lots,floorY,fittedRoofs=false,tradeBase=false}){
+ const occupied=new Set(parkHouses.map(x=>x.id)),hidden=[],counts=new Map(),d=drafter(),receipts=[],tradeFaces=[];
  base.traverse(o=>{if(o.isMesh&&occupied.has(tag(o,base))){const i=tag(o,base);counts.set(i,(counts.get(i)??0)+1);hidden.push(o);}});
  if(counts.size!==4)throw new Error('Expected four original Park Gate lots');
  for(const s of parkHouses){
@@ -517,6 +518,7 @@ export function rebuildParkGate({scene,base,lots,floorY,fittedRoofs=false}){
   ]){
    const t=new T.Matrix4().makeRotationY(yaw).setPosition(x,0,z);
    if(face===s.face)gateFace(d,s,width,l.h,t);
+   else if(tradeBase&&((s.id===33&&['east','south'].includes(face))||(s.id===35&&['north','east'].includes(face))))tradeFaces.push(tradeWall(d,width,l.h,t,s,face,prism));
    else frontWall(d,width,l.h,t,s,{doors:face==='north'||face==='south',short:face==='east'||face==='west',back:face==='north'});
   }
   const chimney=roof(d,{...s,fitHipEdges:fittedRoofs&&s.hips>0},l.h,w,k,new T.Matrix4().makeTranslation(cx,0,cz));
@@ -530,7 +532,7 @@ export function rebuildParkGate({scene,base,lots,floorY,fittedRoofs=false}){
  const paving=parkSetts(d,floorY);
  const g=new T.Group();g.name='Park Gate: four civic loggias';const triangles=d.attach(g);
  hidden.forEach(o=>o.visible=false);scene.add(g);
- return {lots:receipts,road,paving,triangles,nativeGeometryChanged:false,collidersChanged:false};
+ return {...(tradeFaces.length?{tradeFaces}:{}),lots:receipts,road,paving,triangles,nativeGeometryChanged:false,collidersChanged:false};
 }
 
 // Park threshold: the long brown lintel stays, but becomes the fitted

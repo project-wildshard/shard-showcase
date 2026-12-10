@@ -1,0 +1,254 @@
+{
+  "scope": "Rebuild four stone return faces across Lace and Dye Halls. Keep the west loggias, door axes and both roofs.",
+  "baseline": "W92 joined preview; matching camera and lighting. Later checkpoints include prior art changes.",
+  "proof": "Chromium at player height on original ground. Not native gameplay.",
+  "originalFloorChecks": 1929,
+  "captures": {
+    "desktop": {
+      "views": [
+        {
+          "key": "ward-33-south-east",
+          "seat": {
+            "name": "ward-33-south-east",
+            "eye": [
+              -72.70258659140546,
+              1.7719999969005584,
+              34.92340187157677
+            ],
+            "target": [
+              -81.7,
+              2.85,
+              31.3
+            ],
+            "ground": 0.07199999690055847
+          },
+          "baselineSha256": "1b3616c9caed6a33dfd01474b55e49d3abce42d8c9607a4ce0b5a4a1bbdaab76",
+          "candidateSha256": "173936e15e2e2e9a457b9da1f71382da1a3e67151f9c1498d74173901d795c5a"
+        },
+        {
+          "key": "ward-33-south-west",
+          "seat": {
+            "name": "ward-33-south-west",
+            "eye": [
+              -97.81248916810279,
+              1.7700000002980232,
+              42.206601717798215
+            ],
+            "target": [
+              -90.3,
+              2.85,
+              31.3
+            ],
+            "ground": 0.07000000029802322
+          },
+          "baselineSha256": "38d77726a27a0739d3f71e1cffd7108e9f2de9d20a977a7091bf06a8bbe06083",
+          "candidateSha256": "3d6c5baad81a5540a772981068df28923d7c57d5755d7c9610a04441cedd91f0"
+        },
+        {
+          "key": "ward-35-north-east",
+          "seat": {
+            "name": "ward-35-north-east",
+            "eye": [
+              -73.66238456605014,
+              1.712000000104308,
+              26.288373029032368
+            ],
+            "target": [
+              -78.7,
+              3.2,
+              36.699999999999996
+            ],
+            "ground": 0.012000000104308128
+          },
+          "baselineSha256": "f27d84abd44ed8a42de59409b56fcafd0fe67285bcb5451a0cdf2b1484d6780a",
+          "candidateSha256": "5a33e9dafc643ebe72ddff3c61ac96b47454307000f0416b9f626bfe86efa0b3"
+        }
+      ],
+      "measurements": [
+        {
+          "lot": 33,
+          "face": "south",
+          "trade": "lace hall",
+          "lowerOpenings": 3,
+          "upperOpenings": 2,
+          "masonryBlocks": 96,
+          "centerDoor": true,
+          "wallPlane": [
+            -86,
+            0,
+            31.6
+          ],
+          "maximumProjection": 0.245
+        },
+        {
+          "lot": 33,
+          "face": "east",
+          "trade": "lace hall",
+          "lowerOpenings": 2,
+          "upperOpenings": 2,
+          "masonryBlocks": 129,
+          "centerDoor": false,
+          "wallPlane": [
+            -81.4,
+            0,
+            26.5
+          ],
+          "maximumProjection": 0.245
+        },
+        {
+          "lot": 35,
+          "face": "north",
+          "trade": "dye hall",
+          "lowerOpenings": 3,
+          "upperOpenings": 4,
+          "masonryBlocks": 140,
+          "centerDoor": true,
+          "wallPlane": [
+            -84.5,
+            0,
+            36.4
+          ],
+          "maximumProjection": 0.245
+        },
+        {
+          "lot": 35,
+          "face": "east",
+          "trade": "dye hall",
+          "lowerOpenings": 2,
+          "upperOpenings": 4,
+          "masonryBlocks": 125,
+          "centerDoor": false,
+          "wallPlane": [
+            -78.4,
+            0,
+            41.25
+          ],
+          "maximumProjection": 0.245
+        }
+      ]
+    },
+    "portrait": {
+      "views": [
+        {
+          "key": "ward-33-south-east",
+          "seat": {
+            "name": "ward-33-south-east",
+            "eye": [
+              -72.70258659140546,
+              1.7719999969005584,
+              34.92340187157677
+            ],
+            "target": [
+              -81.7,
+              2.85,
+              31.3
+            ],
+            "ground": 0.07199999690055847
+          },
+          "baselineSha256": "73f5cedb24983187533f54371b15d50f5c9dc758beefcb4e47ac22594339e588",
+          "candidateSha256": "25c9a2c146d641710e627c166ab15c17f70918504b5260916b5b909a7ad3f64a"
+        },
+        {
+          "key": "ward-33-south-west",
+          "seat": {
+            "name": "ward-33-south-west",
+            "eye": [
+              -97.81248916810279,
+              1.7700000002980232,
+              42.206601717798215
+            ],
+            "target": [
+              -90.3,
+              2.85,
+              31.3
+            ],
+            "ground": 0.07000000029802322
+          },
+          "baselineSha256": "53feafbc7bcf5955a6a27e979184c46bdcf4c0a6d7cd8aca9a0c9bfb9eac19cd",
+          "candidateSha256": "38b56d24b79b0bee868dabf3f5e32349cd777348e3aafda104aacab598b6ac2c"
+        },
+        {
+          "key": "ward-35-north-east",
+          "seat": {
+            "name": "ward-35-north-east",
+            "eye": [
+              -73.66238456605014,
+              1.712000000104308,
+              26.288373029032368
+            ],
+            "target": [
+              -78.7,
+              3.2,
+              36.699999999999996
+            ],
+            "ground": 0.012000000104308128
+          },
+          "baselineSha256": "24f0cd2d4ad555412518e9b2fa4e91f2737034694119e3719e556b17952b3c92",
+          "candidateSha256": "03c54d7663495a23f16952cc3112c768bf69d14a2aea33c6382713cfa791360c"
+        }
+      ],
+      "measurements": [
+        {
+          "lot": 33,
+          "face": "south",
+          "trade": "lace hall",
+          "lowerOpenings": 3,
+          "upperOpenings": 2,
+          "masonryBlocks": 96,
+          "centerDoor": true,
+          "wallPlane": [
+            -86,
+            0,
+            31.6
+          ],
+          "maximumProjection": 0.245
+        },
+        {
+          "lot": 33,
+          "face": "east",
+          "trade": "lace hall",
+          "lowerOpenings": 2,
+          "upperOpenings": 2,
+          "masonryBlocks": 129,
+          "centerDoor": false,
+          "wallPlane": [
+            -81.4,
+            0,
+            26.5
+          ],
+          "maximumProjection": 0.245
+        },
+        {
+          "lot": 35,
+          "face": "north",
+          "trade": "dye hall",
+          "lowerOpenings": 3,
+          "upperOpenings": 4,
+          "masonryBlocks": 140,
+          "centerDoor": true,
+          "wallPlane": [
+            -84.5,
+            0,
+            36.4
+          ],
+          "maximumProjection": 0.245
+        },
+        {
+          "lot": 35,
+          "face": "east",
+          "trade": "dye hall",
+          "lowerOpenings": 2,
+          "upperOpenings": 4,
+          "masonryBlocks": 125,
+          "centerDoor": false,
+          "wallPlane": [
+            -78.4,
+            0,
+            41.25
+          ],
+          "maximumProjection": 0.245
+        }
+      ]
+    }
+  }
+}
