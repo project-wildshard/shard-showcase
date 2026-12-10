@@ -1167,3 +1167,9 @@ Matched browser evidence: stable-hay-loft-proof.json.
 Add &town-infinite-sky after the preceding joined review checkpoints. Keep the procedural sky rotation-locked behind the far plane instead of placing a finite translated sphere in camera space. Fix the hard dome edge visible from outer approaches. Keep the atmosphere palette, fog, world geometry, original floor and collision.
 
 Matched browser evidence: town-infinite-sky-proof.json.
+
+### W132 Continuous Range sandstone berm
+
+Add &range-berm after the preceding joined review checkpoints. Replace banded polygon patches on the 78 by 12 m Range berm with continuous sculpted terrain and embedded weathered shale. Lock the original ground edge and footprint, keep every path and native collider unchanged.
+
+Matched browser evidence: range-berm-proof.json.
