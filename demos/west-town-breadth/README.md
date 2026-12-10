@@ -959,3 +959,9 @@ Proof and matched photo hashes: range-trade-base-proof.json.
 Add &ward-courts in checkpoint order to the joined town review. Replace the tan ground in three original workyards with worn aggregate, freestone footprints and fitted aprons. Every piece stays on original floor.
 
 Proof and matched photo hashes: ward-courts-proof.json.
+
+### W97 East Gate limestone segment
+
+Add &east-gate-masonry to the joined review after the preceding checkpoints. Replace only the East timber header render triangles with a shallow voussoir arch, fitted pier faces and coping. The 12 m opening, original beam clearance minimum and native source stay unchanged.
+
+Matched browser evidence: east-gate-masonry-proof.json.
