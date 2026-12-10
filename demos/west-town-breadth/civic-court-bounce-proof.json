@@ -1,0 +1,227 @@
+{
+  "scope": "World-space material grade for Civic Square and East Gate passage, staged browser only",
+  "nativeAssetSHA256": "a44a46cd472c11b2a37b78fbdeda7a6908b6e754af8f4a458a150fb395c0f2f5",
+  "originalRouteProbes": 1929,
+  "allCanonicalPortraitsExact": true,
+  "parkControlMaxPixelTolerance": 32,
+  "grade": {
+    "bounds": {
+      "x": [
+        -62,
+        -7.3
+      ],
+      "z": [
+        -21,
+        21
+      ],
+      "maxHeight": 8.5
+    },
+    "meshes": 155,
+    "materials": 147,
+    "bySurface": {
+      "meadow \u00b7 Continuous gate paving \u00b7 outer verge grass \u00b7 West outworks grass \u00b7 Movers trade finish \u00b7 curtain drain verge \u00b7 curtain footway edge \u00b7 seated pasture": 1,
+      "path \u00b7 Continuous gate paving \u00b7 Southern gate fabric": 1,
+      "capstone \u00b7 Continuous gate paving": 1,
+      "meadow \u00b7 Continuous gate paving \u00b7 outer verge grass \u00b7 West outworks grass \u00b7 Movers trade finish \u00b7 curtain drain verge \u00b7 curtain footway edge": 1,
+      "ZIP town path \u00b7 Continuous gate paving": 1,
+      "W0b lime \u00b7 Apron weathering": 2,
+      "W0b stone \u00b7 Apron weathering": 1,
+      "W0b trim \u00b7 Movers trade finish \u00b7 curtain footway edge": 4,
+      "W0b glass": 2,
+      "W0b wood": 1,
+      "W0b sand \u00b7 Continuous gate paving \u00b7 Movers trade finish \u00b7 curtain footway edge \u00b7 seated limestone \u00b7 junction setts \u00b7 north delivery bedding \u00b7 South Cross yard beds \u00b7 Rope Loft and Wheelwright setts": 1,
+      "W0b plaza \u00b7 Continuous gate paving \u00b7 seated limestone": 1,
+      "W0b path \u00b7 Continuous gate paving \u00b7 seated limestone \u00b7 junction setts": 1,
+      "W0b trim \u00b7 Continuous gate paving \u00b7 Movers trade finish \u00b7 curtain footway edge \u00b7 seated limestone": 1,
+      "W0b stone \u00b7 Continuous gate paving": 1,
+      "W0b ochre": 1,
+      "W0b teal": 1,
+      "W0b ivory": 1,
+      "": 115,
+      "W0b civic dyed canopy cloth": 1,
+      "W0b plain and dressed timber": 1,
+      "W0b local matte pottery": 1,
+      "Plaza shelters stone": 1,
+      "Plaza shelters wood": 1,
+      "Plaza shelters canvas": 1,
+      "Civic square fitted sedimentary stone and packed joints": 1,
+      "West courts fitted setts": 1,
+      "Fitted daylight glass loft": 1
+    },
+    "lightsAdded": 0,
+    "geometryChanged": false,
+    "proceduralDustAndIndirectBounce": true,
+    "artReviewOnly": true
+  },
+  "tests": {
+    "syntheticScope": {
+      "bounds": {
+        "x": [
+          -62,
+          -7.3
+        ],
+        "z": [
+          -21,
+          21
+        ],
+        "maxHeight": 8.5
+      },
+      "meshes": 2,
+      "materials": 1,
+      "bySurface": {
+        "stone": 1
+      },
+      "lightsAdded": 0,
+      "geometryChanged": false,
+      "proceduralDustAndIndirectBounce": true,
+      "artReviewOnly": true
+    },
+    "originalShaderRetained": true,
+    "materialsSharedOnlyInScope": true
+  },
+  "cameraSupport": {
+    "town-civic-east": {
+      "name": "town-civic-east",
+      "eye": [
+        -57.5,
+        1.7560000017285347,
+        -0.1
+      ],
+      "target": [
+        -31,
+        2.47,
+        0.1
+      ],
+      "ground": 0.0560000017285347,
+      "stage": "staged; original floor support"
+    },
+    "town-park": {
+      "name": "town-park",
+      "eye": [
+        -95.12,
+        1.7700000002980232,
+        46.55
+      ],
+      "target": [
+        -95.05,
+        4.13,
+        60
+      ],
+      "ground": 0.07000000029802322,
+      "stage": "staged; original floor support"
+    },
+    "civic-09-lane": {
+      "name": "civic-09-lane",
+      "eye": [
+        -7.1,
+        1.76,
+        3.84
+      ],
+      "target": [
+        -12.67,
+        2.77,
+        7.38
+      ],
+      "ground": 0
+    },
+    "obelisk-south-vista": {
+      "name": "obelisk-south-vista",
+      "eye": [
+        -40.21,
+        1.772,
+        29.35
+      ],
+      "target": [
+        -34,
+        10.18,
+        0
+      ],
+      "ground": 0.07000000029802333
+    }
+  },
+  "frames": {
+    "town-civic-east": {
+      "desktop": {
+        "beforeSHA256": "9c1796a7586271691c763e3d3ac86549491de93c99f70e9a8c72cc04e40b8b6d",
+        "afterSHA256": "09e8db2f2b3a48ae11c347ab30ea9cd2a737f626266e8cee5f52f56bc4ed792f",
+        "over3RgbPixels": 222854,
+        "meanAbsoluteRgbDelta": 2.56704
+      },
+      "portrait": {
+        "beforeSHA256": "46c67196f2d41b2575cc6a550229ad91cf80699863886a77a56c7b0a09bffeec",
+        "afterSHA256": "b9b3fd55681cc43cff48b005816d7ee3a499772a771c6489054e4c4ef7931ca2",
+        "over3RgbPixels": 48596,
+        "meanAbsoluteRgbDelta": 2.73876
+      }
+    },
+    "civic-09-lane": {
+      "desktop": {
+        "beforeSHA256": "c354aaf41b1eab70ccb8c5fa3355a39255b610ea51a918319ee367500b5e18b3",
+        "afterSHA256": "06cfa58b3354ab81aac88d16d46dca0372f6f6914a79483afeabdd041b783803",
+        "over3RgbPixels": 560716,
+        "meanAbsoluteRgbDelta": 9.61615
+      },
+      "portrait": {
+        "beforeSHA256": "38788a4b2c8df7219238dffd13dbebbcd38fac868f380d4257b5a70f1d916f87",
+        "afterSHA256": "8bcea8e099b42a5579f1b1228d4fa4996112cb763cde0e7a03890cc5827ac0cc",
+        "over3RgbPixels": 241196,
+        "meanAbsoluteRgbDelta": 18.03297
+      }
+    },
+    "obelisk-south-vista": {
+      "desktop": {
+        "beforeSHA256": "796bda5efcab92a46b3bd58636ad6bd745fb336d38d28d66fe92b5167bbc84c5",
+        "afterSHA256": "2d10873d4f9d29a73847530c0192afff34bb9ef89939a37fffdc23152bd080ca",
+        "over3RgbPixels": 76824,
+        "meanAbsoluteRgbDelta": 0.85924
+      },
+      "portrait": {
+        "beforeSHA256": "949943e31df6a95efd7f57f1b8c7b46c8b4ab534443e9c9ea051ea5c42d431de",
+        "afterSHA256": "932c2e07483d834d2140d9aa677e2522d47565b88d4e1e6cb5be58f11c780850",
+        "over3RgbPixels": 19398,
+        "meanAbsoluteRgbDelta": 0.69442
+      }
+    },
+    "town-park": {
+      "desktop": {
+        "beforeSHA256": "44fd1acb85e8b391bbe633b7bf0b77628b40ec33d7690d4f8001bed19cae97c4",
+        "afterSHA256": "7594d51ce90a663a5369a55fbd9b64458e3f249081e5a1d0e77b278f570d8510",
+        "over3RgbPixels": 17,
+        "meanAbsoluteRgbDelta": 0.00011
+      },
+      "portrait": {
+        "beforeSHA256": "2f36ed883961d6c5055c2769cf91eefa0a8f7cc6fbbf0978862ce99e7572bd3d",
+        "afterSHA256": "bfbf3a57f3e80e2a93e04889542162ac4b251738eaf6c4b7cb287c183e017995",
+        "over3RgbPixels": 2,
+        "meanAbsoluteRgbDelta": 4e-05
+      }
+    }
+  },
+  "diagnosticGrades": [
+    {
+      "key": "town-civic-east",
+      "before": 4.3,
+      "after": 4.3,
+      "ledger": false,
+      "why": "Packed joints soften the central route slightly on desktop, but at phone width the strong regular gaps and empty stone plane still dominate."
+    },
+    {
+      "key": "civic-09-lane",
+      "before": 4.6,
+      "after": 4.7,
+      "ledger": false,
+      "why": "The lower limestone wall and timber returns are easier to read in shade without raising the brightness of the sky. Deep upper points still read almost black."
+    },
+    {
+      "key": "obelisk-south-vista",
+      "ledger": false,
+      "why": "The large noticeboard blocks the monument base and most of the treated paving; no grade for this partial angle."
+    }
+  ],
+  "coverage": {
+    "total": 426,
+    "belowFive": 234,
+    "ungraded": 192,
+    "cleared": 0
+  }
+}

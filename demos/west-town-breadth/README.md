@@ -1942,3 +1942,13 @@ The stock GLB and route probes are untouched. Reproduce the browser check at
 `cross-view-8-north-west` and `cross-view-9-south-west`. See
 `civic-lane-loggias-proof.json` for matched desktop/portrait evidence and
 `node demos/west-town-breadth/civic-lane-loggias-test.mjs` for the source check.
+
+### Civic paving and bounced light
+
+The staged joined-town route accepts `&civic-court-bounce` for a local
+surface and lighting pass. Mineral fines soften the joints along the central
+walking line; a fixed diffuse-bounce mask opens deep shade at the opposing
+gatehouse fronts. Both grade smoothly to zero beyond the square.
+No lights, meshes, post-processing pass or collision changes are added.
+See `civic-court-bounce-proof.json` for matched evidence and run
+`node demos/west-town-breadth/civic-court-bounce-test.mjs` for scope checks.
