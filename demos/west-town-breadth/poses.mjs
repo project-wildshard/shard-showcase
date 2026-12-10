@@ -45,6 +45,8 @@ export const poses={
  'dry-yard-north-return':{eye:[-54.33,1.74,-57.0],aim:[-62.3,5.11,-58.0],f:68},
  'weak-lanes-21-south':{eye:[-68.4,1.712,-29.6],aim:[-60,3.51,-36.4],f:63},
  'north-yard-workshops-oblique':{eye:[-65.2,1.73,-34.01],aim:[-59.8,4.6,-36.38],f:68},
+ 'north-yard-lane-in':{eye:[-54.32,1.735,-47.73],aim:[-54.05,1.25,-57.9],f:66},
+ 'north-yard-lane-return':{eye:[-53.82,1.729,-58.5],aim:[-54.19,1.61,-46.94],f:66},
  'yard-dry-17':{eye:[-51.35,1.71,-47.55],aim:[-55.7,2.33,-53],f:68},
  'yard-workshop-19':{eye:[-93.0,1.71,-33.64],aim:[-85.05,2.16,-35.99],f:67},
 

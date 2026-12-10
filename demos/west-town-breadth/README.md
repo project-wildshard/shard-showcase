@@ -835,3 +835,10 @@ The build adds no gameplay functions or collision.
 
 See `north-service-houses-proof.json` for four camera pairs per
 layout, six local floor checks, and the unchanged overall town route.
+
+### W77 North Yard floor
+
+Add `&north-yard-floor` to the joined town-walk review. Place fitted stone setts and three small grated crossings on measured original ground between lots 17 and 18. The route and walls stay.
+
+See `north-yard-floor-proof.json` for the matched desktop and portrait captures
+and original walk support. No native collider changes.

@@ -1,0 +1,146 @@
+{
+  "capture": "Actual matched Chromium, desk 1280\u00d7740 and phone-shaped 390\u00d7760. Not native gameplay.",
+  "change": "northYardFloor",
+  "layouts": [
+    {
+      "layout": "desktop",
+      "originalTownFloorSupports": 1929,
+      "measurements": {
+        "bounds": [
+          -55.52,
+          -52.53,
+          -59.31,
+          -47.53
+        ],
+        "fitted": 224,
+        "edge": 64,
+        "channels": 64,
+        "shoulder": 100,
+        "omitted": 0,
+        "maxRise": 0.037,
+        "originalRouteChecks": 33,
+        "grates": [
+          [
+            -53.926135222385405,
+            0.012000000104308128,
+            -57.79
+          ],
+          [
+            -53.915756803020955,
+            0.012000000104308128,
+            -54.31
+          ],
+          [
+            -54.032352810065255,
+            0.012000000104308128,
+            -50.01
+          ]
+        ],
+        "batches": {
+          "bed": 748,
+          "road": 8512,
+          "limestone": 7036,
+          "iron": 432
+        },
+        "visualOnly": true,
+        "colliderChange": false
+      },
+      "images": [
+        {
+          "key": "yard-dry-17",
+          "beforeSha256": "ec1c2113373dc91ce614c06960c74bc0fa96557c3986c1ad661e1a692b1df68c",
+          "afterSha256": "1ae5b541473047a744bed3a5a04686d2bf5d9c54d6a86f19a98842219ea537c5",
+          "unchangedControl": false
+        },
+        {
+          "key": "north-yard-lane-in",
+          "beforeSha256": "73b4af33f369415eb1c21875e404072e57d53545e6d2d17fbd5ccb4f299a84de",
+          "afterSha256": "521648762d7f1d7c78dff0ce11dba31afc8e3b11a7a12ff7f4c9b47c0ef1302a",
+          "unchangedControl": false
+        },
+        {
+          "key": "north-yard-lane-return",
+          "beforeSha256": "163e75090213798461ba6d70fe4041469985dde02e661195e488481c00dccb9b",
+          "afterSha256": "af8c3e6f3bb1bfb79152428d524e00d7d6a59caa56a3fc1740bfd228d31312f1",
+          "unchangedControl": false
+        },
+        {
+          "key": "dry-yard-north-return",
+          "beforeSha256": "6224a3cd4301dc635628e64d23c9f033bf684d523ee5eac40cbe4f9f6a07a9bd",
+          "afterSha256": "6224a3cd4301dc635628e64d23c9f033bf684d523ee5eac40cbe4f9f6a07a9bd",
+          "unchangedControl": true
+        }
+      ]
+    },
+    {
+      "layout": "portrait",
+      "originalTownFloorSupports": 1929,
+      "measurements": {
+        "bounds": [
+          -55.52,
+          -52.53,
+          -59.31,
+          -47.53
+        ],
+        "fitted": 224,
+        "edge": 64,
+        "channels": 64,
+        "shoulder": 100,
+        "omitted": 0,
+        "maxRise": 0.037,
+        "originalRouteChecks": 33,
+        "grates": [
+          [
+            -53.926135222385405,
+            0.012000000104308128,
+            -57.79
+          ],
+          [
+            -53.915756803020955,
+            0.012000000104308128,
+            -54.31
+          ],
+          [
+            -54.032352810065255,
+            0.012000000104308128,
+            -50.01
+          ]
+        ],
+        "batches": {
+          "bed": 748,
+          "road": 8512,
+          "limestone": 7036,
+          "iron": 432
+        },
+        "visualOnly": true,
+        "colliderChange": false
+      },
+      "images": [
+        {
+          "key": "yard-dry-17",
+          "beforeSha256": "c0c55a230c3b7eb015118e178c7eeb4223abd54a1efb28f5c8d73407fa6954f8",
+          "afterSha256": "fae02ae30e0edd14243b0edd0c72a5e6c9e302529987b4cf6f1aacbf4438bf44",
+          "unchangedControl": false
+        },
+        {
+          "key": "north-yard-lane-in",
+          "beforeSha256": "5d915b30c80dccbec703d5917413ab9d8453d9eccda61e8348a8edad8ae80a62",
+          "afterSha256": "d7888dce9d4534d6c92a0635428188685fce289c3ed5d559b8c6373df5b63599",
+          "unchangedControl": false
+        },
+        {
+          "key": "north-yard-lane-return",
+          "beforeSha256": "7d917df5f47e9ed983a28a2eacb4e77c653c44a8946cc8f51b69ee9cd93c3412",
+          "afterSha256": "f51f6cbb650b2a5216900df57e3524a15175eb4b0910d0053254252d47568b74",
+          "unchangedControl": false
+        },
+        {
+          "key": "dry-yard-north-return",
+          "beforeSha256": "e16bea02740b1f98b7225d2ef80ee112f9270257a1a305a2cbfa416688e714da",
+          "afterSha256": "e16bea02740b1f98b7225d2ef80ee112f9270257a1a305a2cbfa416688e714da",
+          "unchangedControl": true
+        }
+      ]
+    }
+  ]
+}
