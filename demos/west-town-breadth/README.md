@@ -1465,3 +1465,9 @@ Matched evidence and geometry/material audit: west-ridge-horizon-proof.json.
 Add &west-road-shoulders to the preceding joined review checkpoints. Fit asymmetric feathered banks, weathered shale and low sedges into the two sides of the original West road. Native track masks keep the routes and their shoulders clear; source grade, floor, and climbing geometry are untouched.
 
 Matched evidence and geometry/material audit: west-road-shoulders-proof.json.
+
+### W183 Fit two drain and threshold runs in the Movers delivery lane
+
+Add &movers-delivery-runoff to the preceding joined review checkpoints. Bring the pale wall-foot seams into the existing alley with narrow flush edge stones. Confirm support against the authored ground and present walking surface. Preserve the middle, original doors and collision.
+
+Matched evidence and geometry/material audit: movers-delivery-runoff-proof.json.

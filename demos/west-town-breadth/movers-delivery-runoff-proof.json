@@ -1,0 +1,191 @@
+{
+  "scope": "Bring the pale wall-foot seams into the existing alley with narrow flush edge stones. Confirm support against the authored ground and present walking surface. Preserve the middle, original doors and collision.",
+  "unchangedTownFloorSamples": 1929,
+  "evidence": "matched player-height Chromium and independently repeated original portrait renderer; staged review only",
+  "captures": {
+    "desktop": {
+      "measurements": {
+        "reports": [
+          {
+            "name": "cooper foot and loading threshold",
+            "setts": 0,
+            "channel": 14,
+            "skip": 6,
+            "rims": 2,
+            "bedCells": 42,
+            "occupied": 28,
+            "checked": [],
+            "x": [
+              -89.45,
+              -80.29
+            ]
+          },
+          {
+            "name": "stores foot and delivery threshold",
+            "setts": 2,
+            "channel": 5,
+            "skip": 5,
+            "rims": 0,
+            "bedCells": 41,
+            "occupied": 34,
+            "checked": [
+              [
+                -84.34039244180428,
+                0.012000000104308128,
+                -45.383809500525075
+              ]
+            ],
+            "x": [
+              -89.35,
+              -80.38
+            ]
+          }
+        ],
+        "geometry": {
+          "road": 888,
+          "iron": 96,
+          "limestone": 76
+        },
+        "nativeCollisionChanged": false,
+        "nativeFloorChanged": false,
+        "existingDoorsKept": true,
+        "continuousCenterLaneKept": true,
+        "existingMeshChecks": 17,
+        "maxLift": 0.032
+      },
+      "views": [
+        {
+          "view": "cooper16-south-alley",
+          "seat": {
+            "name": "cooper16-south-alley",
+            "eye": [
+              -90,
+              1.712,
+              -46.86
+            ],
+            "target": [
+              -73.28,
+              4.78,
+              -47.955
+            ],
+            "ground": 0.012000000104308128
+          },
+          "beforeSha256": "6c245850dc1d15c0d5dee62cd973a90f3e6087c20f2a939f31186bc2e4323168",
+          "afterSha256": "7ac4229a0d0e64e64943fd347ca64133956a8af803ddbb573009c23c1b0b9ead"
+        },
+        {
+          "view": "cooper16-south-near",
+          "seat": {
+            "name": "cooper16-south-near",
+            "eye": [
+              -85,
+              1.712,
+              -46.8
+            ],
+            "target": [
+              -74,
+              5.26,
+              -47.94
+            ],
+            "ground": 0.012000000104308128
+          },
+          "beforeSha256": "f72b474108311026375d9d84498f0910ea8ec655f530ef0da5aed4961ca7a93b",
+          "afterSha256": "f72b474108311026375d9d84498f0910ea8ec655f530ef0da5aed4961ca7a93b",
+          "edgeOutsideViewport": true
+        }
+      ]
+    },
+    "portrait": {
+      "measurements": {
+        "reports": [
+          {
+            "name": "cooper foot and loading threshold",
+            "setts": 0,
+            "channel": 14,
+            "skip": 6,
+            "rims": 2,
+            "bedCells": 42,
+            "occupied": 28,
+            "checked": [],
+            "x": [
+              -89.45,
+              -80.29
+            ]
+          },
+          {
+            "name": "stores foot and delivery threshold",
+            "setts": 2,
+            "channel": 5,
+            "skip": 5,
+            "rims": 0,
+            "bedCells": 41,
+            "occupied": 34,
+            "checked": [
+              [
+                -84.34039244180428,
+                0.012000000104308128,
+                -45.383809500525075
+              ]
+            ],
+            "x": [
+              -89.35,
+              -80.38
+            ]
+          }
+        ],
+        "geometry": {
+          "road": 888,
+          "iron": 96,
+          "limestone": 76
+        },
+        "nativeCollisionChanged": false,
+        "nativeFloorChanged": false,
+        "existingDoorsKept": true,
+        "continuousCenterLaneKept": true,
+        "existingMeshChecks": 17,
+        "maxLift": 0.032
+      },
+      "views": [
+        {
+          "view": "cooper16-south-alley",
+          "seat": {
+            "name": "cooper16-south-alley",
+            "eye": [
+              -90,
+              1.712,
+              -46.86
+            ],
+            "target": [
+              -73.28,
+              4.78,
+              -47.955
+            ],
+            "ground": 0.012000000104308128
+          },
+          "beforeSha256": "417dcd1b21b1d8bee247eccdd3f16f3bb9482cfb75f68c4226942720a9f075e0",
+          "afterSha256": "53c197819f29417603c83139315218fb7b9c97bffc3075ca9b89d47d7ed1b308"
+        },
+        {
+          "view": "cooper16-south-near",
+          "seat": {
+            "name": "cooper16-south-near",
+            "eye": [
+              -85,
+              1.712,
+              -46.8
+            ],
+            "target": [
+              -74,
+              5.26,
+              -47.94
+            ],
+            "ground": 0.012000000104308128
+          },
+          "beforeSha256": "ab964e7188ce4a6c679dd586437846c4152f860135085f2cdb0e11b6bcff5abb",
+          "afterSha256": "ab964e7188ce4a6c679dd586437846c4152f860135085f2cdb0e11b6bcff5abb",
+          "edgeOutsideViewport": true
+        }
+      ]
+    }
+  }
+}
