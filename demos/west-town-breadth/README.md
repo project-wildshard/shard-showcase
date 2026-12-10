@@ -2048,3 +2048,13 @@ portal, doors, watch rooms, loggias, decks, and collision asset stay in
 place. Use `&civic-arris-review` for the four previously surveyed walking
 camera positions. Run `node civic-arris-test.mjs` from this directory.
 Matched staged browser evidence: `civic-arris-proof.json`.
+
+### W252 · Stable roof and gables
+
+Use `&stable-roof-halls` with the joined town and Stable yard rebuild.
+It replaces only the Stable roof skins and both end trusses, preserves
+both original signs and the existing covered arcade, and keeps the
+wall, cart routes, and collision assets unchanged. Use `&stable-roof-review`
+for the two wider supported gable views. Run
+`node stable-roof-halls-test.mjs` from this directory. Matched staged
+walking-height evidence: `stable-roof-halls-proof.json`.

@@ -41,6 +41,7 @@ const modes={
  plaster:{rough:.93,bump:.013,shade:.16,freq:[3.1,38.]},
  limestone:{rough:.82,bump:.010,shade:.24,freq:[4.5,33.]},
  oak:{rough:.76,bump:.0048,shade:.22,freq:[5.5,29.]},
+ stableSoffit:{rough:.91,bump:.0054,shade:.25,freq:[4.0,27.]},
  tile:{rough:.85,bump:.008,shade:.24,freq:[6.6,42.]},
  iron:{rough:.42,bump:.0026,shade:.16,freq:[5.5,49.]},
  glass:{rough:.29,bump:.0014,shade:.11,freq:[4.0,27.]},
@@ -58,6 +59,7 @@ float a48Noise(vec2 p){
 function material(mode){
  const cfg=modes[mode];
  const mat=new T.MeshStandardMaterial({vertexColors:true,roughness:cfg.rough,metalness:mode==='iron'?.36:mode==='glass'?.12:0});
+ if(mode==='stableSoffit'){mat.emissive.set('#7c593a');mat.emissiveIntensity=.22;}
  mat.customProgramCacheKey=()=> 'rebuilt-block-v1/'+mode;
  mat.onBeforeCompile=s=>{
   s.vertexShader='varying vec3 vRebuiltWorld;\n'+s.vertexShader.replace('#include <worldpos_vertex>','#include <worldpos_vertex>\n vRebuiltWorld=(modelMatrix*vec4(transformed,1.)).xyz;');
@@ -69,7 +71,7 @@ function material(mode){
    float broad48=a48Noise(p48*.74+vec2(1.8,8.8));
    float mid48=a48Noise(p48*${cfg.freq[0].toFixed(3)}+7.3);
    vec2 str48=p48*${cfg.freq[1].toFixed(3)};
-   ${mode==='oak'?'str48*=vec2(1.8,.097);':''}
+   ${(mode==='oak'||mode==='stableSoffit')?'str48*=vec2(1.8,.097);':''}
    float fine48=(a48Noise(str48)-.5)*(1.-smoothstep(.012,.077,dx48));
    float weather48=a48Noise(p48*vec2(4.29,.52));
    float cap48=(1.-smoothstep(.24,1.32,w48.y+.28*(mid48-.5)))*(1.-smoothstep(.18,.6,nn48.y));

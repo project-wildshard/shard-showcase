@@ -1,0 +1,384 @@
+{
+  "scope": "Rebuilt Stable metal roof, north and south gables, and wall plates for lot 07. Matched walking-height staged Chromium.",
+  "nativeAssetSHA256": "a44a46cd472c11b2a37b78fbdeda7a6908b6e754af8f4a458a150fb395c0f2f5",
+  "routeProbeSamples": 1929,
+  "canonicalPortraitMatches": true,
+  "geometryTest": {
+    "panels": 116,
+    "seams": 58,
+    "soffitBoards": 204,
+    "arcadeRafters": 56,
+    "soffitCoverage": 56,
+    "gables": [
+      {
+        "face": "north",
+        "boards": 73,
+        "depth": 0.34,
+        "signRetained": true
+      },
+      {
+        "face": "south",
+        "boards": 72,
+        "depth": 0.34,
+        "signRetained": false
+      }
+    ],
+    "donors": 52,
+    "signControls": 20,
+    "watertight": 384,
+    "gableControls": 14,
+    "bounds": [
+      [
+        -28.020000457763672,
+        5.182000160217285,
+        -56.025001525878906
+      ],
+      [
+        -9.979999542236328,
+        8.496999740600586,
+        -37.8650016784668
+      ]
+    ]
+  },
+  "scene": {
+    "gables": [
+      {
+        "face": "north",
+        "boards": 73,
+        "depth": 0.34,
+        "signRetained": true
+      },
+      {
+        "face": "south",
+        "boards": 72,
+        "depth": 0.34,
+        "signRetained": false
+      }
+    ],
+    "panels": 116,
+    "seams": 58,
+    "soffitBoards": 204,
+    "arcadeRafters": 56,
+    "masked": [
+      "Arcade_cream_fascia",
+      "Solid_teal_roof_slope",
+      "Roof_standing_seam",
+      "Roof_standing_seam001",
+      "Roof_standing_seam002",
+      "Roof_standing_seam003",
+      "Roof_standing_seam004",
+      "Roof_standing_seam005",
+      "Roof_standing_seam006",
+      "Roof_standing_seam007",
+      "Roof_standing_seam008",
+      "Roof_standing_seam009",
+      "Roof_standing_seam010",
+      "Roof_standing_seam011",
+      "Roof_standing_seam012",
+      "Roof_standing_seam013",
+      "Roof_standing_seam014",
+      "Roof_standing_seam015",
+      "Roof_standing_seam016",
+      "Roof_standing_seam017",
+      "Solid_teal_roof_slope001",
+      "Roof_standing_seam018",
+      "Roof_standing_seam019",
+      "Roof_standing_seam020",
+      "Roof_standing_seam021",
+      "Roof_standing_seam022",
+      "Roof_standing_seam023",
+      "Roof_standing_seam024",
+      "Roof_standing_seam025",
+      "Roof_standing_seam026",
+      "Roof_standing_seam027",
+      "Roof_standing_seam028",
+      "Roof_standing_seam029",
+      "Roof_standing_seam030",
+      "Roof_standing_seam031",
+      "Roof_standing_seam032",
+      "Roof_standing_seam033",
+      "Roof_standing_seam034",
+      "Roof_standing_seam035",
+      "Cream_gable_tympanum",
+      "Gable_bargeboard",
+      "Gable_bargeboard001",
+      "Gable_king_post",
+      "Gable_fan_brace",
+      "Gable_fan_brace001",
+      "Cream_gable_tympanum001",
+      "Gable_bargeboard002",
+      "Gable_bargeboard003",
+      "Gable_king_post001",
+      "Gable_fan_brace002",
+      "Gable_fan_brace003",
+      "Roof_ridge_cap"
+    ],
+    "designEnvelope": [
+      [
+        -28.09,
+        5.16,
+        -56.03
+      ],
+      [
+        -9.91,
+        8.51,
+        -37.86
+      ]
+    ],
+    "nativeStructureRetained": true
+  },
+  "cameraSupport": {
+    "stable-west-corner": {
+      "name": "stable-west-corner",
+      "eye": [
+        -32,
+        1.7,
+        -57.9
+      ],
+      "target": [
+        -26,
+        2.65,
+        -53
+      ],
+      "ground": 0.05000000074505817
+    },
+    "stable-outside-north": {
+      "name": "stable-outside-north",
+      "eye": [
+        -22.4,
+        1.7,
+        -56.65
+      ],
+      "target": [
+        -18.6,
+        2.86,
+        -52.9
+      ],
+      "ground": 0.07999999821186077
+    },
+    "stable-rear-face": {
+      "name": "stable-rear-face",
+      "eye": [
+        -22.2,
+        1.7,
+        -35.35
+      ],
+      "target": [
+        -19.8,
+        2.84,
+        -38.7
+      ],
+      "ground": 0.012000000104308128
+    },
+    "stable-roof-north-establishing": {
+      "name": "stable-roof-north-establishing",
+      "eye": [
+        -35.1,
+        1.750000000745058,
+        -57.86
+      ],
+      "target": [
+        -18.9,
+        4.45,
+        -54.6
+      ],
+      "ground": 0.05000000074505806,
+      "stage": "staged; original floor support"
+    },
+    "stable-roof-south-establishing": {
+      "name": "stable-roof-south-establishing",
+      "eye": [
+        -31.65,
+        1.7500000007450578,
+        -33.65
+      ],
+      "target": [
+        -18.9,
+        4.52,
+        -38.3
+      ],
+      "ground": 0.05000000074505795,
+      "stage": "staged; original floor support"
+    }
+  },
+  "frames": {
+    "stable-outside-north": {
+      "desktop": {
+        "beforeSHA256": "946ba63d7bcda3e3a9fd9c90c16db4e290cc9af264f40e4c2c7ae76e86d41741",
+        "afterSHA256": "cc5ad20ee07d293371a3fd42a6d7464792d890a68a76872350b612821da16508",
+        "changedRgbPixels": 154846,
+        "exactRgbUnchanged": false,
+        "bounds": [
+          145,
+          0,
+          1279,
+          337
+        ]
+      },
+      "portrait": {
+        "beforeSHA256": "601252bb81bda480e2d7c29ede423945e30bb1299bca5b595a12c426fbd78f69",
+        "afterSHA256": "1e155ed984c3ebf9028ebb6476a465fdf8e13207d523eb9c67a60a9f4b2a8dfe",
+        "changedRgbPixels": 86962,
+        "exactRgbUnchanged": false,
+        "bounds": [
+          0,
+          0,
+          338,
+          346
+        ]
+      }
+    },
+    "stable-rear-face": {
+      "desktop": {
+        "beforeSHA256": "7c9bf42737de8d775b9cc46ed879030dd96250e01fdaa3ca4eac09e9ba2ca4e5",
+        "afterSHA256": "c1aec7b16c084e7d1a9e9050e4103befaf085c09b70be9e93c905285f731ceab",
+        "changedRgbPixels": 47848,
+        "exactRgbUnchanged": false,
+        "bounds": [
+          485,
+          0,
+          1147,
+          362
+        ]
+      },
+      "portrait": {
+        "beforeSHA256": "d0729a0c2e01cb56ec0dc8f0b96886e49b34cf2835fad71969d72a1bb5b9eaab",
+        "afterSHA256": "3cf6f52af60f1f4b4de1c761482bc88164ed67a3a8a967e083159f2504bec9aa",
+        "changedRgbPixels": 11263,
+        "exactRgbUnchanged": false,
+        "bounds": [
+          36,
+          0,
+          389,
+          290
+        ]
+      }
+    },
+    "stable-west-corner": {
+      "desktop": {
+        "beforeSHA256": "213db6252480b9e0dde75b84148d733bd78a7a3d2627d057c6640d59b04b7543",
+        "afterSHA256": "ea9bd79b0e5f0ef1c68ffc5326203d2801e3b432ba49718de77b6c38a8909f96",
+        "changedRgbPixels": 60459,
+        "exactRgbUnchanged": false,
+        "bounds": [
+          13,
+          0,
+          1107,
+          538
+        ]
+      },
+      "portrait": {
+        "beforeSHA256": "7a3156be26cc690d3ee403d432077cf3a25c1919d535710e7b0fbbf05043e3db",
+        "afterSHA256": "67769df04ae9ec3251cc8842c977a7958f2fd01c5be4ada52366c4dc558a0b92",
+        "changedRgbPixels": 25664,
+        "exactRgbUnchanged": false,
+        "bounds": [
+          0,
+          0,
+          389,
+          345
+        ]
+      }
+    },
+    "stable-roof-north-establishing": {
+      "desktop": {
+        "beforeSHA256": "16a732c629bdc7f016a0de7a0e4f2377c0f51c162e1b589a32981c97d3b1d940",
+        "afterSHA256": "b116fb3ef0b568d44ce284c6f21c1e62b81a2ceb9d9226c98f56603fd950801b",
+        "changedRgbPixels": 30202,
+        "exactRgbUnchanged": false,
+        "bounds": [
+          387,
+          136,
+          1279,
+          548
+        ]
+      },
+      "portrait": {
+        "beforeSHA256": "67f319f656a4b98f21a5f2aa41c59c494ed8b2483d9ec02da2799c6c3fe1dec9",
+        "afterSHA256": "a741e4377d96c21fe6c65bd9fd7f6dc5beade1b2c5d39ca7413835576808ef13",
+        "changedRgbPixels": 24098,
+        "exactRgbUnchanged": false,
+        "bounds": [
+          1,
+          140,
+          389,
+          563
+        ]
+      }
+    },
+    "stable-roof-south-establishing": {
+      "desktop": {
+        "beforeSHA256": "35467bcc6ac784844403c27b3e2b9de345103f2029c4aea9c85b3964152bedb6",
+        "afterSHA256": "172680fde32c6124bdfbc7022e99e4e3bd948c8d88da8a3407da17f3831e9a3e",
+        "changedRgbPixels": 59714,
+        "exactRgbUnchanged": false,
+        "bounds": [
+          0,
+          25,
+          742,
+          409
+        ]
+      },
+      "portrait": {
+        "beforeSHA256": "2c2f71059a3522d0a5c016a7a74f2b831b0ec07fa9e710925b2cbed9bce2be87",
+        "afterSHA256": "f533b9bb5506e9ea187baddfe24e66b1d16607ffd7b392ff971ee9c7497f8183",
+        "changedRgbPixels": 39300,
+        "exactRgbUnchanged": false,
+        "bounds": [
+          0,
+          90,
+          300,
+          421
+        ]
+      }
+    },
+    "town-park": {
+      "desktop": {
+        "beforeSHA256": "893165df887161a895d2cbdbad041f676f5539bb517e170ba9affb75a4428577",
+        "afterSHA256": "893165df887161a895d2cbdbad041f676f5539bb517e170ba9affb75a4428577",
+        "changedRgbPixels": 0,
+        "exactRgbUnchanged": true,
+        "bounds": null
+      },
+      "portrait": {
+        "beforeSHA256": "7372ab9fbd03f6f3b983587684739df297b1454246a8f4835b1cbbba811df694",
+        "afterSHA256": "7372ab9fbd03f6f3b983587684739df297b1454246a8f4835b1cbbba811df694",
+        "changedRgbPixels": 0,
+        "exactRgbUnchanged": true,
+        "bounds": null
+      }
+    }
+  },
+  "regrades": [
+    {
+      "lot": "W0b-LOT-07",
+      "facet": "north",
+      "key": "stable-outside-north",
+      "before": 4.0,
+      "after": 4.4,
+      "reason": "Boarding and rafter shadows give the long arcade an interior ceiling instead of a flat teal underside; the bays and ground remain plain."
+    },
+    {
+      "lot": "W0b-LOT-07",
+      "facet": "south",
+      "key": "stable-rear-face",
+      "before": 4.0,
+      "after": 4.2,
+      "reason": "The timber loft sits into the roof rake, but most of this close view is still the old wall and loading hatch."
+    },
+    {
+      "lot": "W0b-LOT-07",
+      "facet": "north-west",
+      "key": "stable-west-corner",
+      "before": 4.0,
+      "after": 4.3,
+      "reason": "The roof and wall plate now meet the corner post and visible soffit; the flat pale footway still makes the corner feel unfinished."
+    }
+  ],
+  "coverage": {
+    "total": 426,
+    "belowFive": 234,
+    "ungraded": 192,
+    "cleared": 0
+  }
+}
