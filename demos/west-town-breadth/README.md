@@ -1739,3 +1739,11 @@ sides of the carriageway. In South Cross, damp edge staining fades into
 the existing paving as it leads to the wash court. The original center
 lines and collision remain intact. The comparison is a staged visual
 review, not a playable terrain change.
+
+### Sky-lit Market and North Yard glass (W217)
+`&sky-lit-glazing` brings back a muted sky and warm ground reflection
+in the rebuilt Market arcade and two North Yard shop elevations. The
+reflection is evaluated against the existing pane normals and camera
+angle, with slight hand-glass distortion. The actual window recesses,
+lead grids, dark unglazed bays, doors, and original routes are unchanged.
+This is a local visual treatment, not a baked or panoramic reflection map.

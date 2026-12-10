@@ -1,0 +1,158 @@
+{
+  "scope": "Sky reflection across Market arcade and two North Yard elevations, staged Chromium, not native gameplay.",
+  "syntheticGeometryCheck": {
+    "counts": {
+      "Market arcade": 24,
+      "North Yard loading gallery": 24,
+      "North Yard archive windows": 24
+    },
+    "meshes": 3,
+    "variants": 1,
+    "positionsUnchanged": true,
+    "sourceCollisionUnchanged": true,
+    "nonGlazingUntouched": true
+  },
+  "glazing": {
+    "counts": {
+      "Market arcade": 612,
+      "North Yard loading gallery": 144,
+      "North Yard archive windows": 1320
+    },
+    "meshes": 4,
+    "variants": 4,
+    "positionsUnchanged": true,
+    "sourceCollisionUnchanged": true,
+    "nonGlazingUntouched": true
+  },
+  "nativeAssetSHA256": "a44a46cd472c11b2a37b78fbdeda7a6908b6e754af8f4a458a150fb395c0f2f5",
+  "canonicalPortraitPixelsMatch": true,
+  "routeSupports": 1929,
+  "strictCoverage": {
+    "total": 422,
+    "belowFive": 226,
+    "ungraded": 196,
+    "cleared": 0
+  },
+  "visualReview": {
+    "market-lot24-west-service": "The upper hall now reflects a band of sky and the four lower arched panes carry darker mixed reflection. The strongest change of the three. The lower glass is still a little cloudy and the surrounding tread-height stone remains uniform.",
+    "yard-dry-17": "The loading gallery catches the sky in its existing framed panes while the unglazed center stays open and dark. The neighboring pale return still narrows the alley view.",
+    "weak-lanes-21-south": "The archive's recessed panes read cooler and clearer in the phone crop. A neighboring near corner occupies much of the desktop view, so there is no score change for the fa\u00e7ade as a whole."
+  },
+  "cameraSupport": {
+    "town-civic-east": {
+      "name": "town-civic-east",
+      "eye": [
+        -57.5,
+        1.7560000017285347,
+        -0.1
+      ],
+      "target": [
+        -31,
+        2.47,
+        0.1
+      ],
+      "ground": 0.0560000017285347,
+      "stage": "staged; original floor support"
+    },
+    "market-lot24-west-service": {
+      "name": "market-lot24-west-service",
+      "eye": [
+        -69.8,
+        1.71,
+        -25.1
+      ],
+      "target": [
+        -64.6,
+        3.87,
+        -26.55
+      ],
+      "ground": 0.012000000104308128
+    },
+    "weak-lanes-21-south": {
+      "name": "weak-lanes-21-south",
+      "eye": [
+        -68.4,
+        1.712,
+        -29.6
+      ],
+      "target": [
+        -60,
+        3.51,
+        -36.4
+      ],
+      "ground": 0.012000000104308017
+    },
+    "yard-dry-17": {
+      "name": "yard-dry-17",
+      "eye": [
+        -51.35,
+        1.71,
+        -47.55
+      ],
+      "target": [
+        -55.7,
+        2.33,
+        -53
+      ],
+      "ground": 0.012000000104308128
+    }
+  },
+  "frames": {
+    "market-lot24-west-service": {
+      "desktop": {
+        "before": "57c65b19b3424a5929db60380c89d1cab481802f817c8dfa9813ac0dcf130721",
+        "after": "4aa0bb21f10276d58d67674036ddac32877dcf5718e974f614f0b80312a672a0",
+        "over3RgbPixels": 83836,
+        "meanDelta8bit": 2.7323
+      },
+      "portrait": {
+        "before": "056f128b3a70e3f632a1967160a7dd5c9827a73ca455d1f565e5db0e180a9480",
+        "after": "a0dab59a3b6b36eb905e3272fe45701479bce9e2d9f4396971f8cbbffb44faca",
+        "over3RgbPixels": 43672,
+        "meanDelta8bit": 4.9514
+      }
+    },
+    "yard-dry-17": {
+      "desktop": {
+        "before": "3b0a59489206534e0d8550b7c1715d0a7142cff99f157cb07419b3200244b78f",
+        "after": "0ae1a7e8d2394414d36e7aa5b71dd4b25091a63d65c01db8b95e18d430b655a7",
+        "over3RgbPixels": 8859,
+        "meanDelta8bit": 0.4047
+      },
+      "portrait": {
+        "before": "87f61ee48c22fea49f9c6a3b86c1b17f4bfa8cf9d02d5c0ef4a7549208c0de96",
+        "after": "2e5494466b4afa0c7bd0f3c0a4d59d23e59113b7fdb59937fdc0e08f1743f719",
+        "over3RgbPixels": 7950,
+        "meanDelta8bit": 1.1089
+      }
+    },
+    "weak-lanes-21-south": {
+      "desktop": {
+        "before": "b8de0fb8efd8e4d7439024e595fc3a5924b4c050858398b85a8d953d5768a18f",
+        "after": "29008018e204ea068cc72be5b60b38c325565ac391be4cfe87ed53d2aaaa9b71",
+        "over3RgbPixels": 83035,
+        "meanDelta8bit": 2.7809
+      },
+      "portrait": {
+        "before": "3e258b560ff9087a8b0e1d06426edd20ee6120fff8af9342c77daf00e8c095e8",
+        "after": "a9ac51f5f79a3e854f19d1b757134ea742f1cb7ab5d0ca91460acc5f55e8dc21",
+        "over3RgbPixels": 8356,
+        "meanDelta8bit": 0.5842
+      }
+    },
+    "town-civic-east": {
+      "desktop": {
+        "before": "ff0ffc95fda2c9ce9eb3c873f2894515cdd505135c3b03a2392a785048f59c9a",
+        "after": "ff0ffc95fda2c9ce9eb3c873f2894515cdd505135c3b03a2392a785048f59c9a",
+        "over3RgbPixels": 0,
+        "meanDelta8bit": 0.0
+      },
+      "portrait": {
+        "before": "a40591506f13289a04a8487f8b71f1538099923e95b07d523b257cce66ff7e36",
+        "after": "a40591506f13289a04a8487f8b71f1538099923e95b07d523b257cce66ff7e36",
+        "over3RgbPixels": 0,
+        "meanDelta8bit": 0.0
+      }
+    }
+  }
+}
