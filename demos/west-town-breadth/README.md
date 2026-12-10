@@ -1845,3 +1845,13 @@ shallow closed stages, not additional doors. Keep the original center
 entrance, kiln clerestory, upper wall, hip roof, lot, and original footway.
 Run `node demos/west-town-breadth/kiln-north-workbase-test.mjs`; the matched
 desktop and portrait records are in `kiln-north-workbase-proof.json`.
+
+### W229 North Back Alley Joiners frontage
+Append `&north-alley-joiners` to the joined review. Lot 24's street-facing
+north rendering gets a canted timber working loft, short workshop screens,
+recessed upper lights and a continuous fitted stone base. Retain the
+native center door mesh and threshold, original footway and roof profile,
+and the west arcade. `joiners-north-wall` is the matching oblique
+player-height review pose. See `north-alley-joiners-proof.json`; run
+`node demos/west-town-breadth/north-alley-joiners-test.mjs` for checks on
+the actual donor GLB geometry. This is a visual staged option.

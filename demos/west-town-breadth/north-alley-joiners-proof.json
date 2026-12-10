@@ -1,0 +1,312 @@
+{
+  "scope": "North Back Alley, Lot 24 Joiners north frontage. Staged Chromium only.",
+  "nativeAssetSHA256": "a44a46cd472c11b2a37b78fbdeda7a6908b6e754af8f4a458a150fb395c0f2f5",
+  "routeProbeSamples": 1929,
+  "controlExactRgb": true,
+  "canonicalPortraitMatches": true,
+  "geometry": {
+    "lot": 24,
+    "face": "north",
+    "checked": [
+      [
+        -63.5,
+        0.07000000029802333,
+        -32.54
+      ],
+      [
+        -61.55,
+        0.07000000029802333,
+        -32.54
+      ],
+      [
+        -60.5,
+        0.07000000029802322,
+        -32.54
+      ],
+      [
+        -59.43,
+        0.07000000029802322,
+        -32.54
+      ],
+      [
+        -57.5,
+        0.07000000029802333,
+        -32.54
+      ]
+    ],
+    "cut": {
+      "clipped": {
+        "W0b lime": 2,
+        "W0b stone": 74,
+        "W0b trim": 74,
+        "W0b wood": 84,
+        "W0b glass": 72,
+        "W0b roof2": 144
+      },
+      "retainedDoorTriangles": 12,
+      "clippedMainTriangles": 2
+    },
+    "authored": {
+      "northFacadeWidth": 8.2,
+      "apertures": 6,
+      "glazedJoineryLoftWidth": 5.54,
+      "foundationStones": 67,
+      "maxProjection": 0.281,
+      "originalDoorClearance": 1.652,
+      "originalRoofRetained": true
+    },
+    "batches": {
+      "plaster": 128,
+      "limestone": 1436,
+      "oak": 684,
+      "glass": 24,
+      "glazedLoft": 40,
+      "tile": 12,
+      "iron": 36
+    },
+    "nativeCollisionChanged": false,
+    "originalDoorAndRoofPreserved": true,
+    "meshBounds": [
+      [
+        -64.5999984741211,
+        0,
+        -31.881000518798828
+      ],
+      [
+        -56.400001525878906,
+        9,
+        -31.134000778198242
+      ]
+    ]
+  },
+  "joiners": {
+    "lot": 24,
+    "face": "north",
+    "checked": [
+      [
+        -63.5,
+        0.07000000029802333,
+        -32.54
+      ],
+      [
+        -61.55,
+        0.07000000029802333,
+        -32.54
+      ],
+      [
+        -60.5,
+        0.07000000029802322,
+        -32.54
+      ],
+      [
+        -59.43,
+        0.07000000029802322,
+        -32.54
+      ],
+      [
+        -57.5,
+        0.07000000029802333,
+        -32.54
+      ]
+    ],
+    "cut": {
+      "clipped": {
+        "W0b lime": 2,
+        "W0b stone": 74,
+        "W0b trim": 74,
+        "W0b wood": 84,
+        "W0b glass": 72,
+        "W0b roof2": 144
+      },
+      "retainedDoorTriangles": 12,
+      "clippedMainTriangles": 2
+    },
+    "authored": {
+      "northFacadeWidth": 8.2,
+      "apertures": 6,
+      "glazedJoineryLoftWidth": 5.54,
+      "foundationStones": 67,
+      "maxProjection": 0.281,
+      "originalDoorClearance": 1.652,
+      "originalRoofRetained": true
+    },
+    "batches": {
+      "plaster": 128,
+      "limestone": 1436,
+      "oak": 684,
+      "glass": 24,
+      "glazedLoft": 40,
+      "tile": 12,
+      "iron": 36
+    },
+    "nativeCollisionChanged": false,
+    "originalDoorAndRoofPreserved": true
+  },
+  "cameraSupport": {
+    "town-civic-east": {
+      "name": "town-civic-east",
+      "eye": [
+        -57.5,
+        1.7560000017285347,
+        -0.1
+      ],
+      "target": [
+        -31,
+        2.47,
+        0.1
+      ],
+      "ground": 0.0560000017285347,
+      "stage": "staged; original floor support"
+    },
+    "north-blind-turn": {
+      "name": "north-blind-turn",
+      "eye": [
+        -65.2,
+        1.712,
+        -34.52
+      ],
+      "target": [
+        -57,
+        2.05,
+        -34.35
+      ],
+      "ground": 0.07000000029802333
+    },
+    "joiners-north-wall": {
+      "name": "joiners-north-wall",
+      "eye": [
+        -63.55,
+        1.772,
+        -35.62
+      ],
+      "target": [
+        -60.55,
+        3.59,
+        -31.62
+      ],
+      "ground": 0.07000000029802322
+    },
+    "alley-n": {
+      "name": "alley-n",
+      "eye": [
+        -114,
+        1.7,
+        -34
+      ],
+      "target": [
+        -92,
+        2.5,
+        -34
+      ],
+      "ground": 0.07000000029802322
+    },
+    "alley-n-reverse": {
+      "name": "alley-n-reverse",
+      "eye": [
+        -52.5,
+        1.7,
+        -34
+      ],
+      "target": [
+        -79,
+        2.3,
+        -34
+      ],
+      "ground": 0.07000000029802322
+    }
+  },
+  "frames": {
+    "north-blind-turn": {
+      "desktop": {
+        "beforeSHA256": "7786224d6e82289d9cc09e34d5b4bfea889f9a46f8e4895f757bda65a3dc5dd0",
+        "afterSHA256": "c3ad103af93baa136b1ffebfe55e736872e896cd652137538896df2ea6c6a49d",
+        "changedRgbPixels": 297616
+      },
+      "portrait": {
+        "beforeSHA256": "af95752d55fc472a5addfa9b487830109f3baa9bd17578d3703e48b05859e566",
+        "afterSHA256": "dad20cc96a31b14b013e18dba07c3f796641ab3f1308c3233b3ccafd5122ac5a",
+        "changedRgbPixels": 12009
+      }
+    },
+    "alley-n-reverse": {
+      "desktop": {
+        "beforeSHA256": "60bd572ff49ac492806e3590da25415af74a7b493a232093d6fd3e1656a3cbf8",
+        "afterSHA256": "3309db5b2509987fac01ff8c4d95dc7451fc0da2ce4ad3fbf9b761905dcfaea0",
+        "changedRgbPixels": 182600
+      },
+      "portrait": {
+        "beforeSHA256": "8d81b74c7a7acbc9c918cc294e9738a12e09afee74a72fbe6b9320b72ada0f8e",
+        "afterSHA256": "03df94b3a1b88fb2d4d41bc658bcbc35f1c34bab8f323913dfaeee7ebe38f923",
+        "changedRgbPixels": 37034
+      }
+    },
+    "alley-n": {
+      "desktop": {
+        "beforeSHA256": "a33f7633b3ac83ddf9a8d79a134b5b58e05169bb3babdbcd318173d48c1b0544",
+        "afterSHA256": "3b005e733a574f69c013860479d10a1dd4861873550f0931f10bc0656b770f34",
+        "changedRgbPixels": 624
+      },
+      "portrait": {
+        "beforeSHA256": "2e7f9068f5a25114762ffa19ada33bebfeea4bcf87f3c0274cfc498bd1e25350",
+        "afterSHA256": "8c4ecb2e97043bc670bed57af2487f12d5e6584c7c0ea3efec2af50152fdac5b",
+        "changedRgbPixels": 674
+      }
+    },
+    "town-civic-east": {
+      "desktop": {
+        "beforeSHA256": "ff0ffc95fda2c9ce9eb3c873f2894515cdd505135c3b03a2392a785048f59c9a",
+        "afterSHA256": "ff0ffc95fda2c9ce9eb3c873f2894515cdd505135c3b03a2392a785048f59c9a",
+        "changedRgbPixels": 0
+      },
+      "portrait": {
+        "beforeSHA256": "a40591506f13289a04a8487f8b71f1538099923e95b07d523b257cce66ff7e36",
+        "afterSHA256": "a40591506f13289a04a8487f8b71f1538099923e95b07d523b257cce66ff7e36",
+        "changedRgbPixels": 0
+      }
+    },
+    "joiners-north-wall": {
+      "desktop": {
+        "beforeSHA256": "c3ecb2018fb8b058771cbabeaf42b8b98f7ac11342eeb021961dc3e94a66eae1",
+        "afterSHA256": "7c0c3eb771d1169701651b9d9485e57c2fcc03922c83d61f516fb07733772bd3",
+        "changedRgbPixels": 542581
+      },
+      "portrait": {
+        "beforeSHA256": "e79a74f14d9e76ecc86eae7543ec152bef803d6fb8eaee706cfdda12eebb8558",
+        "afterSHA256": "a0ef94694c6be270af3c061e467d36900dc50d5ecd52166669ffbf287ee3c2ce",
+        "changedRgbPixels": 276166
+      }
+    }
+  },
+  "regrades": [
+    {
+      "key": "north-blind-turn",
+      "area": "W0b-ALLEY-N",
+      "facet": "blind corners",
+      "before": 4.0,
+      "after": 4.4,
+      "reason": "One working loft and grounded timber door replace repetitive blue stock trim on the right. The run of paving and pale wall at the distant terminal are unchanged."
+    },
+    {
+      "key": "alley-n-reverse",
+      "area": "W0b-ALLEY-N",
+      "facet": "westbound",
+      "before": 4.0,
+      "after": 4.2,
+      "reason": "The cropped foreground frontage is more coherent, but the western end of the lane still reads like a blank wall."
+    },
+    {
+      "key": "joiners-north-wall",
+      "area": "W0b-LOT-24",
+      "facet": "north",
+      "before": null,
+      "after": 4.7,
+      "reason": "First supported north-face sample: the recessed joinery loft, low screened bays and bonded footing make the wall read as one building. Glazing and thin junction paving still feel flat."
+    }
+  ],
+  "coverage": {
+    "total": 422,
+    "belowFive": 230,
+    "ungraded": 192,
+    "cleared": 0
+  }
+}
