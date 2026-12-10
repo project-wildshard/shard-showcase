@@ -122,6 +122,7 @@ import {seedCourtTrees} from './court-trees.mjs';
 import {traceNarrowAlleyFaces} from './alley-sightlines.mjs';
 import {buildRecessedBays} from './recessed-bays.mjs';
 import {stageEastOutside} from './east-outside.mjs';
+import {buildEastIronwoodFolds} from './east-ironwood-folds.mjs';
 import {dressGateJambs} from './gate-work.mjs';
 import {dressPlazaEdges} from './plaza-shelters.mjs';
 import {fitTownThresholds} from './thresholds.mjs';
@@ -262,6 +263,7 @@ const sheltersProof=(plazaShelters||joinedWalk)?dressPlazaEdges({scene,floorY}):
 const jambsProof=(gateJambs||joinedWalk)?dressGateJambs({scene,base,floorY,excludeGates:joinedWalk?new Set([...(westArrival?['Park','West']:['Park']),...(opt.has('range-gate-throat')?['Range']:[]),...(opt.has('east-gate-masonry')?['East']:[]),...(opt.has('movers-full-piers')?['Movers']:[])]):new Set()}):null;
 const moversPiers=joinedWalk&&opt.has('movers-full-piers')?reauthorMoversPiers({scene,base,floorY}):null;
 const eastProof=eastOutside?await stageEastOutside({scene,floorY,transition:opt.has('east-transition')}):null;
+if(eastProof&&opt.has("east-ironwood-folds"))eastProof.receipt.ironwoodFolds=buildEastIronwoodFolds({scene,groundEdge:eastProof.groundEdge});
 const recessProof=recessedBays?buildRecessedBays({scene,base,lots:townLots,floorY}):null;
 const pocketProof=(plannedPockets||courtLinkMode)?seedCourtTrees({scene,lots:townLots,floorY,advancedCrowns:opt.has('court-crown-forms'),includePockets:plannedPockets?null:new Set(['north lime tree','stable service pear'])}):null;
 const plasterProof=districtPlaster?weatherDistrictPlaster({scene,base,lots:townLots}):null;

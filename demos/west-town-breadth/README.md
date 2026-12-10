@@ -1889,3 +1889,12 @@ Add `&market-upper-fronts` to the joined town-walk flags (requires `&market-roof
 ### Civic watch chambers (W235)
 
 Add `&civic-watch-chambers` to the joined town-walk flags. On the plaza-facing side, the north tower's two lower rows of small apertures are replaced by one deep three-light watch chamber; the south tower gets two lower arched chambers with distinct sizes. Both preserve the ground-level work bays, lane entrances, uppermost openings, parapets, roof decks, gate portal, original paving and collisions. Geometry is authored in `civic-watch-chambers.mjs`. Run `node demos/west-town-breadth/civic-watch-chambers-test.mjs` to verify depths, native geometry references, and unchanged lower-wall samples.
+
+### East Gate ironwood valley skyline
+
+Add `&east-ironwood-folds` to the joined Three.js art review with
+`east-outside` on. This adds three off-map, procedurally folded ridges,
+with asymmetrical wooded slopes behind a low saddle. The closest
+mesh sits beyond the 110 m source terrain edge; road and collision
+remain stock. See `east-ironwood-folds-proof.json` and run
+`node demos/west-town-breadth/east-ironwood-folds-test.mjs`.

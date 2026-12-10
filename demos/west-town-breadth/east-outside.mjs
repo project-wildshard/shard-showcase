@@ -1,7 +1,7 @@
 import {rebuildEastTransition} from './east-transitions.mjs';
 import * as T from 'three';
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
-import {groundY,terrain,verge} from '../east-gate-verge/terrain.mjs';
+import {map,groundY,terrain,verge} from '../east-gate-verge/terrain.mjs';
 const CUT=-3;
 const toWorld=(x,z)=>[-z,x];
 
@@ -141,5 +141,5 @@ export async function stageEastOutside({scene,floorY,transition=false}){
  }
  const edge=centre.map(v=>({...v,east:floorEast(3.004,v.z)}));
  if(edge.some(v=>v.east===null||Math.abs(v.east-v.y)>.08))throw Error('The visual join has a large vertical mismatch');
- return {floorEast,receipt:{westLimit:3,roadWidth:12.5,noDuplicateGate:true,artOnly:true,westEdge:edge,eastRoadGroundProbes:outer.length,eastRoadRange:[Math.min(...outer),Math.max(...outer)],terrainTriangles:ground.geometry.index.count/3,vergeTriangles:edging.geometry.index.count/3,trackedProps:propProof,rebuiltTransition}};
+ return {floorEast,groundEdge:map.depthFar*-1,receipt:{westLimit:3,roadWidth:12.5,noDuplicateGate:true,artOnly:true,westEdge:edge,eastRoadGroundProbes:outer.length,eastRoadRange:[Math.min(...outer),Math.max(...outer)],terrainTriangles:ground.geometry.index.count/3,vergeTriangles:edging.geometry.index.count/3,trackedProps:propProof,rebuiltTransition}};
 }

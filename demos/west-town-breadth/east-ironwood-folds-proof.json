@@ -1,0 +1,161 @@
+{
+  "scope": "Staged East Gate vista only; no new traversable terrain, game changes, or native device benchmark.",
+  "nativeAssetSHA256": "a44a46cd472c11b2a37b78fbdeda7a6908b6e754af8f4a458a150fb395c0f2f5",
+  "standingCameras": {
+    "east-seam-north": {
+      "name": "east-seam-north",
+      "eye": [
+        5.6,
+        1.6971468966963212,
+        3.8
+      ],
+      "target": [
+        17.1,
+        1.33,
+        -7.9
+      ],
+      "ground": -0.0028531033036786058,
+      "stage": "staged East art only"
+    },
+    "east-seam-south": {
+      "name": "east-seam-south",
+      "eye": [
+        5.9,
+        1.6965656867549446,
+        -3.9
+      ],
+      "target": [
+        18,
+        1.58,
+        8.9
+      ],
+      "ground": -0.003434313245055498,
+      "stage": "staged East art only"
+    },
+    "east-road-onward": {
+      "name": "east-road-onward",
+      "eye": [
+        15.4,
+        1.685999999567866,
+        -0.42
+      ],
+      "target": [
+        50,
+        2.8,
+        0.58
+      ],
+      "ground": -0.014000000432133786,
+      "stage": "staged East art only"
+    },
+    "east-road-return": {
+      "name": "east-road-return",
+      "eye": [
+        15.8,
+        1.685999999567866,
+        0.42
+      ],
+      "target": [
+        -8,
+        2.69,
+        0
+      ],
+      "ground": -0.014000000432133786,
+      "stage": "staged East art only"
+    }
+  },
+  "matchedFrames": {
+    "east-road-onward": {
+      "desktop": {
+        "changedRgbPixels": 127588,
+        "beforeSHA256": "afd1a548fde0d59c02205c1999ee84add0bbc80c6bd31c8e9e9f41d02615c2b9",
+        "afterSHA256": "cc57fc4da81c65826a67366f961436ef2ee9bd91def1a3ec4968fcfb9a4e5a82"
+      },
+      "portrait": {
+        "changedRgbPixels": 39165,
+        "beforeSHA256": "bd01626f7c0f09556ba6c8b2be6d10fc944979b3ae318efd2894d7ecc17d2715",
+        "afterSHA256": "e44c7a9235e5e53dadcbe665b9fb2bb9b29e6de41201be79ba878b0b94c43d55"
+      }
+    },
+    "east-seam-north": {
+      "desktop": {
+        "changedRgbPixels": 68107,
+        "beforeSHA256": "76c4122e5b74c4f1748c0cab99a75a1f38140f7f7cb250597a287c7c46f9bdf7",
+        "afterSHA256": "f62858f6294e7192548fd63011e5ef168968a29824b044d073182e3c36f76eb5"
+      },
+      "portrait": {
+        "changedRgbPixels": 14162,
+        "beforeSHA256": "f7966e7d6f8d2f4f6d5d9b96f759ae21ed69b622ee8d86425543aefc4cd6a3ea",
+        "afterSHA256": "129d17bef54458531e044bbf7cea012ba23cc5aa718144d90bee0e70224036dc"
+      }
+    },
+    "east-seam-south": {
+      "desktop": {
+        "changedRgbPixels": 61831,
+        "beforeSHA256": "f352c4d33394be06ea0e2d9cd0af9ae8bd64bdce2c6657f98c827ad506d54a50",
+        "afterSHA256": "242231ff49058805c598c9a62bd44db708ac0d189658ad5802509371a78fb223"
+      },
+      "portrait": {
+        "changedRgbPixels": 16500,
+        "beforeSHA256": "b0ab814865288c4389f65b890b48434fea47ff893fb511337ab5753bf06d02d5",
+        "afterSHA256": "c55655f246473d60988ea916f6c923d54f1560f89a0a23e246aa00c6d30045dd"
+      }
+    },
+    "east-road-return": {
+      "desktop": {
+        "changedRgbPixels": 0,
+        "beforeSHA256": "fde1bf06a747f5b59a8f0054963c5d4adc884531b241bc67bf33e659a234ef55",
+        "afterSHA256": "fde1bf06a747f5b59a8f0054963c5d4adc884531b241bc67bf33e659a234ef55"
+      },
+      "portrait": {
+        "changedRgbPixels": 0,
+        "beforeSHA256": "12fed5089139b633240e4ff2a9bbbb1b20a937053834cceaf0b6ce64a946551a",
+        "afterSHA256": "12fed5089139b633240e4ff2a9bbbb1b20a937053834cceaf0b6ce64a946551a"
+      }
+    }
+  },
+  "canonicalPortraitExact": true,
+  "originalOutsideProbes": 240,
+  "routeProbeSamples": 1929,
+  "geometry": {
+    "groundEdge": 110,
+    "bands": [
+      {
+        "name": "North ferric escarpment",
+        "minimumX": 112,
+        "highest": 52.373893594068925,
+        "triangles": 10336,
+        "trees": 28
+      },
+      {
+        "name": "South ironwood backs",
+        "minimumX": 119,
+        "highest": 45.82229901577695,
+        "triangles": 12256,
+        "trees": 52
+      },
+      {
+        "name": "Distant watershed",
+        "minimumX": 166,
+        "highest": 42.50354456160139,
+        "triangles": 10736,
+        "trees": 0
+      }
+    ],
+    "backdropOnly": true,
+    "originalGroundAndRouteUnchanged": true,
+    "upwardNormals": true,
+    "sourceBuffersExact": true,
+    "deterministic": true
+  },
+  "regrade": {
+    "before": 4.1,
+    "after": 4.7,
+    "reason": "Matched supported desktop and phone-layout Three.js. A deep wooded valley with offset ridges replaces the flat road horizon. The broad pale carriageway and cutout-like near foliage still feel like placeholders."
+  },
+  "coverage": {
+    "total": 426,
+    "belowFive": 234,
+    "ungraded": 192,
+    "cleared": 0
+  }
+}
