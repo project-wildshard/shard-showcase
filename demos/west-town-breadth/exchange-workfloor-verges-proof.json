@@ -1,0 +1,93 @@
+{
+  "scope": "Replace the stock unconnected south windows with a shallow workfloor ribbon, true recessed glazing, a continuous lead hood and fitted stone bearings. Close all four exposed gable verge runs without raising the ridge. Keep lower arcade, doors and collision.",
+  "unchangedTownFloorSamples": 1929,
+  "evidence": "matched player-height Chromium and independently repeated original portrait renderer; staged review only",
+  "captures": {
+    "desktop": {
+      "measurements": {
+        "face": "south",
+        "projectingRibbon": true,
+        "glassPanes": 20,
+        "apertures": 3,
+        "bearingStones": 4,
+        "maxProjection": 0.316,
+        "originalLowerArcadeKept": true,
+        "verge": {
+          "vergeRuns": 4,
+          "closedGableHeels": 2,
+          "dressedSegments": 68,
+          "roofRidge": [
+            9.629999999999999,
+            0.12278675165674943
+          ],
+          "ridgeUnmoved": true,
+          "collisionUntouched": true
+        }
+      },
+      "views": [
+        {
+          "view": "new-face-33-south",
+          "seat": {
+            "name": "new-face-33-south",
+            "eye": [
+              -95.7,
+              1.77,
+              38.9
+            ],
+            "target": [
+              -86,
+              3.45,
+              31.6
+            ],
+            "ground": 0.07000000029802322
+          },
+          "beforeSha256": "deb84fc29fc760667fe1c621036d3ffe9b5571a85429d59280b0c948f20f3bc1",
+          "afterSha256": "7d9a7640bc242b9c94a19a0a5a8dc3856c36f02b0c820043f9fcef7961c9a932"
+        }
+      ]
+    },
+    "portrait": {
+      "measurements": {
+        "face": "south",
+        "projectingRibbon": true,
+        "glassPanes": 20,
+        "apertures": 3,
+        "bearingStones": 4,
+        "maxProjection": 0.316,
+        "originalLowerArcadeKept": true,
+        "verge": {
+          "vergeRuns": 4,
+          "closedGableHeels": 2,
+          "dressedSegments": 68,
+          "roofRidge": [
+            9.629999999999999,
+            0.12278675165674943
+          ],
+          "ridgeUnmoved": true,
+          "collisionUntouched": true
+        }
+      },
+      "views": [
+        {
+          "view": "new-face-33-south",
+          "seat": {
+            "name": "new-face-33-south",
+            "eye": [
+              -95.7,
+              1.77,
+              38.9
+            ],
+            "target": [
+              -86,
+              3.45,
+              31.6
+            ],
+            "ground": 0.07000000029802322
+          },
+          "beforeSha256": "4f5fefab31c4d97d2a40ef3d469b7c92c4f2d76596cfc06c063d69a95f50c15d",
+          "afterSha256": "cb4db4a85d3138785dde100347ddbebc87eec2b9c742b8b1bd67fddba93e3fc2"
+        }
+      ]
+    }
+  }
+}

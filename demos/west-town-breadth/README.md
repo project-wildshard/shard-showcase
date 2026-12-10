@@ -1435,3 +1435,9 @@ Matched evidence and geometry/material audit: exchange-south-street-join-proof.j
 Add &rope-loft-south-works to the preceding joined review checkpoints. Replace the repeating upper stock windows with a recessed rope loft stocking hatch, visible loops of hemp behind the guard, and two high daylight slots. Keep the original arched ground door, roof, and street geometry.
 
 Matched evidence and geometry/material audit: rope-loft-south-works-proof.json.
+
+### W178 Rebuild the Exchange south workfloor and join its pitched roof
+
+Add &exchange-workfloor-verges to the preceding joined review checkpoints. Replace the stock unconnected south windows with a shallow workfloor ribbon, true recessed glazing, a continuous lead hood and fitted stone bearings. Close all four exposed gable verge runs without raising the ridge. Keep lower arcade, doors and collision.
+
+Matched evidence and geometry/material audit: exchange-workfloor-verges-proof.json.
