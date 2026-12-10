@@ -1,0 +1,156 @@
+{
+  "scope": "Dress two weighing-room walls with inset arches and fitted masonry. Keep the north entrance, roof and original parcel.",
+  "baseline": "W92 joined preview; matching camera and lighting. Later checkpoints include prior art changes.",
+  "proof": "Chromium at player height on original ground. Not native gameplay.",
+  "originalFloorChecks": 1929,
+  "captures": {
+    "desktop": {
+      "views": [
+        {
+          "key": "ward-26-south",
+          "seat": {
+            "name": "ward-26-south",
+            "eye": [
+              -30,
+              1.7989999994635582,
+              -7
+            ],
+            "target": [
+              -23.91,
+              2.2800000000000002,
+              -20
+            ],
+            "ground": 0.0989999994635582
+          },
+          "baselineSha256": "a32959b17682aedad67455ebd366fb2a4ede94227dd5547ab4c42bd4ae67aea9",
+          "candidateSha256": "8cbb2a4888289fba1b586ccd2a3ffd62e3a9c6e399300c55d4eaef8486c75833"
+        },
+        {
+          "key": "ward-26-west",
+          "seat": {
+            "name": "ward-26-west",
+            "eye": [
+              -40.5,
+              1.7500000007450582,
+              -25.5
+            ],
+            "target": [
+              -30,
+              2.2800000000000002,
+              -25.5
+            ],
+            "ground": 0.05000000074505817
+          },
+          "baselineSha256": "6bed5b4ad7e489964675f486a09e20225432e8b7b39d3e11f582697bdb4a1e8f",
+          "candidateSha256": "555ad1e6163e808d458501fb062ec6231d453c9faac295ca60ec179dd706169c"
+        }
+      ],
+      "measurements": [
+        {
+          "lot": 26,
+          "face": "south",
+          "trade": "weighing room",
+          "lowerOpenings": 3,
+          "upperOpenings": 2,
+          "masonryBlocks": 264,
+          "centerDoor": true,
+          "wallPlane": [
+            -19.5,
+            0,
+            -20.4
+          ],
+          "maximumProjection": 0.245
+        },
+        {
+          "lot": 26,
+          "face": "west",
+          "trade": "weighing room",
+          "lowerOpenings": 2,
+          "upperOpenings": 2,
+          "masonryBlocks": 125,
+          "centerDoor": false,
+          "wallPlane": [
+            -29.6,
+            0,
+            -25.5
+          ],
+          "maximumProjection": 0.245
+        }
+      ]
+    },
+    "portrait": {
+      "views": [
+        {
+          "key": "ward-26-south",
+          "seat": {
+            "name": "ward-26-south",
+            "eye": [
+              -30,
+              1.7989999994635582,
+              -7
+            ],
+            "target": [
+              -23.91,
+              2.2800000000000002,
+              -20
+            ],
+            "ground": 0.0989999994635582
+          },
+          "baselineSha256": "e13db24ecfd81f1c1911dad027300ddd7bf448f6061620f6fb299431ac9d0e78",
+          "candidateSha256": "680809a38ad6a8dad9c480ad561b53862e9173aadc8da47057b7b78db25dc1eb"
+        },
+        {
+          "key": "ward-26-west",
+          "seat": {
+            "name": "ward-26-west",
+            "eye": [
+              -40.5,
+              1.7500000007450582,
+              -25.5
+            ],
+            "target": [
+              -30,
+              2.2800000000000002,
+              -25.5
+            ],
+            "ground": 0.05000000074505817
+          },
+          "baselineSha256": "a4d72806129641620a4206dae9f917039bfdb89f39b90b03950af69359daf408",
+          "candidateSha256": "b0ceeaf2057368333aae9f8b597b50421215d38285025b300080269e06d1e8d6"
+        }
+      ],
+      "measurements": [
+        {
+          "lot": 26,
+          "face": "south",
+          "trade": "weighing room",
+          "lowerOpenings": 3,
+          "upperOpenings": 2,
+          "masonryBlocks": 264,
+          "centerDoor": true,
+          "wallPlane": [
+            -19.5,
+            0,
+            -20.4
+          ],
+          "maximumProjection": 0.245
+        },
+        {
+          "lot": 26,
+          "face": "west",
+          "trade": "weighing room",
+          "lowerOpenings": 2,
+          "upperOpenings": 2,
+          "masonryBlocks": 125,
+          "centerDoor": false,
+          "wallPlane": [
+            -29.6,
+            0,
+            -25.5
+          ],
+          "maximumProjection": 0.245
+        }
+      ]
+    }
+  }
+}

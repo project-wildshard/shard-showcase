@@ -935,3 +935,9 @@ Paired photos and measured original floor support are recorded in `movers-return
 Add `&movers-mouths` in checkpoint order for the joined town review. Join the two renovated passages to the rope loft, market wall and cartway. Keep surface changes low and within independently supported stone footprints.
 
 Paired photos and measured original floor support are recorded in `movers-mouths-proof.json`.
+
+### W93 Stable weighing room stone walls
+
+Add &stable-trade-base in checkpoint order to the joined town review. Dress two weighing-room walls with inset arches and fitted masonry. Keep the north entrance, roof and original parcel.
+
+Proof and matched photo hashes: stable-trade-base-proof.json.
