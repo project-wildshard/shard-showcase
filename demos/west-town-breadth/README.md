@@ -789,3 +789,14 @@ previous chimney setup.
 actual generated roof tile triangles. `flue-seats-proof.json`
 captures these checks and matched Chromium desktop and portrait
 views. Rebuild the baseline assets before running the test.
+
+### W73 North and south wall drainage
+
+Add `&wall-drains` to the joined town-walk review. Five strips outside
+the North and South curtains now have low fitted stone drain edges,
+local gravel and planted banks. The ground treatment stays outside
+the gate mouths and uses the original floor. These are dry-weather
+visuals, not gameplay ditches or collision changes.
+
+See `wall-drains-proof.json` for 55 local support checks, matched
+desktop and portrait views, and original joined route continuity.
