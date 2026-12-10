@@ -1001,3 +1001,9 @@ Matched browser evidence: north-return-shoulders-proof.json.
 Add &east-road-seam after the preceding joined review checkpoints. Join the outer East Gate road to its terrain continuation with fitted flint and a tapered verge. The source floor and native opening remain in place.
 
 Matched browser evidence: east-road-seam-proof.json.
+
+### W104 Two vacant Main Street trade returns
+
+Add &lease-side-walls after the preceding joined review checkpoints. Give the mercers’ west return real stone-edged reveals and the joinery’s east return timber framing. Keep the two existing door axes, their principal storefronts and original roof profiles.
+
+Matched browser evidence: lease-side-walls-proof.json.

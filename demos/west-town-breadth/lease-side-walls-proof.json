@@ -1,0 +1,441 @@
+{
+  "scope": "Give the mercers\u2019 west return real stone-edged reveals and the joinery\u2019s east return timber framing. Keep the two existing door axes, their principal storefronts and original roof profiles.",
+  "originalFloorPoints": 1929,
+  "review": "matched player-height Chromium layouts; not native gameplay",
+  "captures": {
+    "desktop": {
+      "shots": [
+        {
+          "key": "market-tolet3-west-walk",
+          "seat": {
+            "name": "market-tolet3-west-walk",
+            "eye": [
+              -93.25,
+              1.72,
+              -11
+            ],
+            "target": [
+              -87.89,
+              2.76,
+              -12.4
+            ],
+            "ground": 0.07000000029802322
+          },
+          "previousSha256": "2c5683572e23d6b67c46b2cbc4b6af36ef30d3577df08406660bd837c9e8803c",
+          "currentSha256": "51913792a0f7f82d116653db5cc12a9b5cd8050fbb92a53a6f046b24e9d63c78"
+        },
+        {
+          "key": "tolet4-north-east-walk",
+          "seat": {
+            "name": "tolet4-north-east-walk",
+            "eye": [
+              -72.86,
+              1.71,
+              2.91
+            ],
+            "target": [
+              -76.05,
+              2.63,
+              8.57
+            ],
+            "ground": 0.0560000017285347
+          },
+          "previousSha256": "06562bda5b1137620978e1cf0a7432350133c4065e83c932f17c638289f3a0a1",
+          "currentSha256": "d715b654c544daf48a025f8f87c309d0f174a430719a78fc88bfe2dce7e2b023"
+        },
+        {
+          "key": "market-tolet4-east-walk",
+          "seat": {
+            "name": "market-tolet4-east-walk",
+            "eye": [
+              -73.49,
+              1.72,
+              11
+            ],
+            "target": [
+              -75.02,
+              2.9,
+              13.22
+            ],
+            "ground": 0.012000000104308128
+          },
+          "previousSha256": "3d12db5ddf7aec677edacf55f212c1457b0a316d374b52e7aeb488bc310a93d2",
+          "currentSha256": "208dc8273d2ee701807aacf69a4ffbc39f803cb6c439839571309ea0f0729205"
+        }
+      ],
+      "measurements": {
+        "work": [
+          {
+            "id": 3,
+            "front": "south",
+            "layout": "arcade",
+            "use": "vacant mercers\u2019 guild",
+            "masked": 8
+          },
+          {
+            "id": 4,
+            "front": "north",
+            "layout": "jetty",
+            "use": "vacant joinery",
+            "masked": 8
+          },
+          {
+            "id": 5,
+            "front": "north",
+            "layout": "loggia",
+            "use": "vacant weigh house",
+            "masked": 8
+          }
+        ],
+        "preservedLots": [
+          1,
+          2,
+          6
+        ],
+        "supportCount": 438,
+        "retiredSigns": [
+          3,
+          4,
+          5
+        ],
+        "edges": {
+          "bounds": [
+            [
+              -119.4,
+              -73.8,
+              4.89,
+              5.9
+            ],
+            [
+              -90.6,
+              -74.4,
+              -5.87,
+              -4.88
+            ]
+          ],
+          "stones": 108,
+          "samples": [
+            [
+              -119.05279633575171,
+              0.08950000256299973,
+              5.6475
+            ],
+            [
+              -114.97869834126334,
+              0.08950000256299973,
+              5.6475
+            ],
+            [
+              -110.85019048529858,
+              0.08950000256299973,
+              5.6475
+            ],
+            [
+              -106.43318973116159,
+              0.08950000256299984,
+              5.6475
+            ],
+            [
+              -101.94298699841363,
+              0.08950000256299973,
+              5.6475
+            ],
+            [
+              -97.87775128646913,
+              0.08950000256299973,
+              5.6475
+            ],
+            [
+              -93.65136041311553,
+              0.08950000256299984,
+              5.6475
+            ],
+            [
+              -89.75056623381249,
+              0.08950000256299973,
+              5.6475
+            ],
+            [
+              -85.58041329600091,
+              0.08950000256299973,
+              5.6475
+            ],
+            [
+              -81.15014105210369,
+              0.08950000256299973,
+              5.6475
+            ],
+            [
+              -90.31343186221721,
+              0.08950000256299973,
+              -5.6225000000000005
+            ],
+            [
+              -86.14810350844941,
+              0.08950000256299973,
+              -5.6225000000000005
+            ],
+            [
+              -81.87511322483519,
+              0.08950000256299973,
+              -5.6225000000000005
+            ],
+            [
+              -77.75052827531549,
+              0.08950000256299973,
+              -5.6225000000000005
+            ]
+          ],
+          "maxOffset": 0.025
+        },
+        "triangles": {
+          "plaster": 1932,
+          "limestone": 27354,
+          "oak": 9724,
+          "iron": 636,
+          "glass": 600,
+          "tile": 6592,
+          "road": 2376
+        },
+        "leaseSides": [
+          {
+            "lot": 3,
+            "face": "west",
+            "theme": "mercer\u2019s stone side",
+            "closedDoorAxis": -0.75,
+            "stoneBlocks": 163,
+            "apertures": 6,
+            "roofChanged": false
+          },
+          {
+            "lot": 4,
+            "face": "east",
+            "theme": "joinery oak and rubble side",
+            "closedDoorAxis": 0.94,
+            "stoneBlocks": 73,
+            "apertures": 6,
+            "roofChanged": false
+          }
+        ],
+        "nativeGeometryChanged": false
+      }
+    },
+    "portrait": {
+      "shots": [
+        {
+          "key": "market-tolet3-west-walk",
+          "seat": {
+            "name": "market-tolet3-west-walk",
+            "eye": [
+              -93.25,
+              1.72,
+              -11
+            ],
+            "target": [
+              -87.89,
+              2.76,
+              -12.4
+            ],
+            "ground": 0.07000000029802322
+          },
+          "previousSha256": "8e39a1fde2365948d09699d302b0d69df559fb14cbdf3181fc62d29892ea886d",
+          "currentSha256": "d65c2c1617320b56c573517197c478fb3117366126a7766646ec12f848d2622d"
+        },
+        {
+          "key": "tolet4-north-east-walk",
+          "seat": {
+            "name": "tolet4-north-east-walk",
+            "eye": [
+              -72.86,
+              1.71,
+              2.91
+            ],
+            "target": [
+              -76.05,
+              2.63,
+              8.57
+            ],
+            "ground": 0.0560000017285347
+          },
+          "previousSha256": "d2ddc9001b7297f52eb5e969a8fed6d5c76d421c473563989fdff701f86fa752",
+          "currentSha256": "1321b2fff5881ccfc560628cd1709bf1ba7a75b11450f331a52fbdd20c437a8a"
+        },
+        {
+          "key": "market-tolet4-east-walk",
+          "seat": {
+            "name": "market-tolet4-east-walk",
+            "eye": [
+              -73.49,
+              1.72,
+              11
+            ],
+            "target": [
+              -75.02,
+              2.9,
+              13.22
+            ],
+            "ground": 0.012000000104308128
+          },
+          "previousSha256": "81f9a69675e2e131095989712a50e3e1b58539d4e8bae20d888fac162fd1be3d",
+          "currentSha256": "143cbb003c72db093941ded8718788b3e923092c4bb631f77ae969b8ffadda48"
+        }
+      ],
+      "measurements": {
+        "work": [
+          {
+            "id": 3,
+            "front": "south",
+            "layout": "arcade",
+            "use": "vacant mercers\u2019 guild",
+            "masked": 8
+          },
+          {
+            "id": 4,
+            "front": "north",
+            "layout": "jetty",
+            "use": "vacant joinery",
+            "masked": 8
+          },
+          {
+            "id": 5,
+            "front": "north",
+            "layout": "loggia",
+            "use": "vacant weigh house",
+            "masked": 8
+          }
+        ],
+        "preservedLots": [
+          1,
+          2,
+          6
+        ],
+        "supportCount": 438,
+        "retiredSigns": [
+          3,
+          4,
+          5
+        ],
+        "edges": {
+          "bounds": [
+            [
+              -119.4,
+              -73.8,
+              4.89,
+              5.9
+            ],
+            [
+              -90.6,
+              -74.4,
+              -5.87,
+              -4.88
+            ]
+          ],
+          "stones": 108,
+          "samples": [
+            [
+              -119.05279633575171,
+              0.08950000256299973,
+              5.6475
+            ],
+            [
+              -114.97869834126334,
+              0.08950000256299973,
+              5.6475
+            ],
+            [
+              -110.85019048529858,
+              0.08950000256299973,
+              5.6475
+            ],
+            [
+              -106.43318973116159,
+              0.08950000256299984,
+              5.6475
+            ],
+            [
+              -101.94298699841363,
+              0.08950000256299973,
+              5.6475
+            ],
+            [
+              -97.87775128646913,
+              0.08950000256299973,
+              5.6475
+            ],
+            [
+              -93.65136041311553,
+              0.08950000256299984,
+              5.6475
+            ],
+            [
+              -89.75056623381249,
+              0.08950000256299973,
+              5.6475
+            ],
+            [
+              -85.58041329600091,
+              0.08950000256299973,
+              5.6475
+            ],
+            [
+              -81.15014105210369,
+              0.08950000256299973,
+              5.6475
+            ],
+            [
+              -90.31343186221721,
+              0.08950000256299973,
+              -5.6225000000000005
+            ],
+            [
+              -86.14810350844941,
+              0.08950000256299973,
+              -5.6225000000000005
+            ],
+            [
+              -81.87511322483519,
+              0.08950000256299973,
+              -5.6225000000000005
+            ],
+            [
+              -77.75052827531549,
+              0.08950000256299973,
+              -5.6225000000000005
+            ]
+          ],
+          "maxOffset": 0.025
+        },
+        "triangles": {
+          "plaster": 1932,
+          "limestone": 27354,
+          "oak": 9724,
+          "iron": 636,
+          "glass": 600,
+          "tile": 6592,
+          "road": 2376
+        },
+        "leaseSides": [
+          {
+            "lot": 3,
+            "face": "west",
+            "theme": "mercer\u2019s stone side",
+            "closedDoorAxis": -0.75,
+            "stoneBlocks": 163,
+            "apertures": 6,
+            "roofChanged": false
+          },
+          {
+            "lot": 4,
+            "face": "east",
+            "theme": "joinery oak and rubble side",
+            "closedDoorAxis": 0.94,
+            "stoneBlocks": 73,
+            "apertures": 6,
+            "roofChanged": false
+          }
+        ],
+        "nativeGeometryChanged": false
+      }
+    }
+  }
+}

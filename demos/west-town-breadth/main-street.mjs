@@ -1,3 +1,4 @@
+import {leaseSideWall} from './lease-side-walls.mjs';
 import * as T from 'three';
 import {drafter,frontWall,prism,roof,surf,tag} from './rebuilt-block.mjs';
 const C=h=>new T.Color(h);
@@ -127,7 +128,7 @@ function layEdges(d,floorY){
  }
  return {bounds,stones,samples,maxOffset:.025};
 }
-export function renovateMainStreet({scene,base,lots,floorY}){
+export function renovateMainStreet({scene,base,lots,floorY,leaseSides=false}){
  const ids=new Set(trades.map(h=>h.id)),counts=new Map(),hidden=[];
  const signs=[];
  base.traverse(o=>{
@@ -139,13 +140,14 @@ export function renovateMainStreet({scene,base,lots,floorY}){
   hidden.push(o);counts.set(n,(counts.get(n)??0)+1);
  });
  if(counts.size!==trades.length)throw Error('Missing an original Main Street lot');
- const d=drafter(),work=[]; d.notices=[];
+ const d=drafter(),work=[],sides=[]; d.notices=[];
  for(const s of trades){
   const l=lots[s.id-1],w=l.x1-l.x0-.72,k=l.z1-l.z0-.72,cx=(l.x0+l.x1)/2,cz=(l.z0+l.z1)/2;
   for(const [face,r,x,z,width] of [['north',Math.PI,cx,l.z0+.36,w],['south',0,cx,l.z1-.36,w],['east',Math.PI*.5,l.x1-.36,cz,k],['west',-Math.PI*.5,l.x0+.36,cz,k]]){
    const t=new T.Matrix4().makeRotationY(r).setPosition(x,0,z);
    if(face===s.front)shop(d,s,width,l.h,t);
    else {
+    if(leaseSides){const side=leaseSideWall(d,s,face,width,l.h,t,prism);if(side){sides.push(side);continue;}}
     const cross=face==='east'||face==='west';
     frontWall(d,width,l.h,t,s,{doors:!cross,short:cross,back:true});
     // Corner returns are building elevations, not the blank sides of shop boxes.
@@ -176,5 +178,5 @@ export function renovateMainStreet({scene,base,lots,floorY}){
  group.name='Main Street lease lots: dressed approaches, different roof frames';
  const triangles=d.attach(group);group.add(...d.notices);scene.add(group);
  for(const o of hidden)o.visible=false;
- return {work,preservedLots:[1,2,6],supportCount:supports.length,retiredSigns:signs,edges,triangles,nativeGeometryChanged:false};
+ return {work,preservedLots:[1,2,6],supportCount:supports.length,retiredSigns:signs,edges,triangles,...(leaseSides?{leaseSides:sides}:{}),nativeGeometryChanged:false};
 }
