@@ -1,3 +1,4 @@
+import {buildNorthTradeLoft} from './north-trade-lofts.mjs';
 import {buildTradePlinth} from './trade-plinths.mjs';
 import {supplyFront} from './movers-supply-fronts.mjs';
 import * as T from 'three';
@@ -31,12 +32,13 @@ function sling(d,t,u,w,z,h,c,id){
   d.add('linen',prism([[a-w/15,h-.49],[a+w/15,h-.48],[a+w/16,h-.53-drop],[a,h-.59-drop],[a-w/16,h-.54-drop]],z+.777,z+.794),c.clone().multiplyScalar(.89+.118*rand(id+k*23)),t,.03);
  }
 }
-function timberHall(d,s,w,h,t,continuousPlinth=false){
+function timberHall(d,s,w,h,t,continuousPlinth=false,lofts=null){
  const frame=C(s.oak),plaster=C(s.wall),ash=C(s.base),light=C('#998269'),closed=C('#322e23');
  const bays=s.widths.map(([u,span],i)=>({u,span,y0:i===0?.22:.37,y1:i===0?3.0:2.61,load:i===0}));
  const upper=s.sets.flatMap((y,i)=> (i===0&&s.id!==15?[-w*.245,w*.245]:[-w*.31,0,w*.31]).map((u,j)=>({u,y0:y-.52,y1:y+.60,span:j===1&&s.id===12?.94:1.21})));
- const outline=new T.Shape([[-w/2,0],[w/2,0],[w/2,h],[-w/2,h]].map(p=>new T.Vector2(...p)));
- for(const {u,y0,y1,span} of [...bays,...upper]){
+ const wallTop=lofts?4.36:h;
+ const outline=new T.Shape([[-w/2,0],[w/2,0],[w/2,wallTop],[-w/2,wallTop]].map(p=>new T.Vector2(...p)));
+ for(const {u,y0,y1,span} of [...bays,...(lofts?[]:upper)]){
   outline.holes.push(new T.Path([[u-span/2,y0],[u-span/2,y1],[u+span/2,y1],[u+span/2,y0]].map(p=>new T.Vector2(...p))));
  }
  d.add('plaster',new T.ExtrudeGeometry(outline,{depth:.35,bevelEnabled:false,steps:1}).translate(0,0,-.35),plaster,t,.013);
@@ -51,7 +53,8 @@ function timberHall(d,s,w,h,t,continuousPlinth=false){
    u=v+.012;
   }
  }
- for(const q of upper){
+ if(lofts)lofts.push(buildNorthTradeLoft(d,t,prism,s,w,h));
+ else for(const q of upper){
   const cy=(q.y0+q.y1)/2,hh=q.y1-q.y0;
   d.box('glass',q.span+.08,hh+.09,.055,q.u,cy,-.30,C('#28322d'),t);
   for(const j of [-1,1]){
@@ -135,7 +138,7 @@ function timberHall(d,s,w,h,t,continuousPlinth=false){
   d.add('iron',new T.TorusGeometry(.068,.018,6,15).translate(0,p-.98,.65),ash,t);
  }
  // Angled rafters and continuous next-floor beams give the sheltered edge scale.
- for(const y of [canY+.09,h-.16])
+ for(const y of (lofts?[canY+.09]:[canY+.09,h-.16]))
   d.box('oak',w,.113,.19,0,y,-.006,frame,t);
  if(continuousPlinth){
   // Connect the first-floor tie to the projecting eaves; avoid decorative
@@ -147,7 +150,7 @@ function timberHall(d,s,w,h,t,continuousPlinth=false){
    d.box('oak',.139,y-canY+.13,.16,post,(y+canY)*.5,.035,frame,t);
    d.bar('oak',[post,y-.46,.060],[post-side*.421,y-.063,.063],.104,.103,frame,t);
   }
- }else{
+ }else if(!lofts){
  for(const [i,y] of s.sets.entries()){
   if(y+.77>h||i>1)continue;
   const c=frame.clone().multiplyScalar(.93);
@@ -197,10 +200,11 @@ function cartway(d,floorY) {
  return {count,bedPanels,samples,maxRaise:.029,bounds:[x0,z0,x1,z1]};
 }
 
-export function rebuildMoversYard({scene,base,lots,floorY,supplyReturns=false,fittedSupplyRoofs=false,frontagePlinths=false}){
+export function rebuildMoversYard({scene,base,lots,floorY,supplyReturns=false,fittedSupplyRoofs=false,frontagePlinths=false,tradeLofts=false}){
  const ids=new Set(yards.map(t=>t.id)),counts=new Map(),meshes=[],receipts=[],supplyFaces=[],hipFits=[],plinths=[];
  base.traverse(o=>{if(!o.isMesh)return;const id=tag(o,base);if(ids.has(id)){counts.set(id,(counts.get(id)??0)+1);meshes.push(o);}});
  if(counts.size!==4)throw Error('Missing source Movers lots');
+ const loftReceipts=[];
  const d=drafter();
  for(const house of yards) {
   const l=lots[house.id-1],w=l.x1-l.x0-.80,k=l.z1-l.z0-.80,cx=(l.x0+l.x1)/2,cz=(l.z0+l.z1)/2;
@@ -209,7 +213,7 @@ export function rebuildMoversYard({scene,base,lots,floorY,supplyReturns=false,fi
   ]) {
    const t=new T.Matrix4().makeRotationY(r).setPosition(x,0,z);
    if(supplyReturns&&((house.id===14&&face==='north')||(house.id===19&&face==='south'))) supplyFaces.push(supplyFront(d,t,house,width,l.h));
-   else if(face===house.face){const p=timberHall(d,house,width,l.h,t,frontagePlinths&&house.id===14);if(p)plinths.push({lot:house.id,face,...p});}
+   else if(face===house.face){const p=timberHall(d,house,width,l.h,t,frontagePlinths&&house.id===14,tradeLofts&&[12,14].includes(house.id)?loftReceipts:null);if(p)plinths.push({lot:house.id,face,...p});}
    else frontWall(d,width,l.h,t,house,{doors:face==='north'||face==='south',short:face==='east'||face==='west',back:face==='north'});
   }
   const r=roof(d,{...house,seatChimney:true,fitHipEdges:fittedSupplyRoofs&&[14,19].includes(house.id)},l.h,w,k,new T.Matrix4().makeTranslation(cx,0,cz));
@@ -239,5 +243,5 @@ export function rebuildMoversYard({scene,base,lots,floorY,supplyReturns=false,fi
  const pavement=cartway(d,floorY);
  const g=new T.Group();g.name='Movers Gate trades and open cartway';
  const triangles=d.attach(g);meshes.forEach(o=>o.visible=false);scene.add(g);
- return {...(plinths.length?{plinths}:{}),...(hipFits.length?{hipFits}:{}),...(supplyReturns?{supplyFaces}:{}),lots:receipts,pavement,protectedGround,shoulders,triangles,originalMeshes:meshes.length,nativeGeometryChanged:false,collidersChanged:false,overheadCrossingAdded:false};
+ return {...(loftReceipts.length?{tradeLofts:loftReceipts}:{}),...(plinths.length?{plinths}:{}),...(hipFits.length?{hipFits}:{}),...(supplyReturns?{supplyFaces}:{}),lots:receipts,pavement,protectedGround,shoulders,triangles,originalMeshes:meshes.length,nativeGeometryChanged:false,collidersChanged:false,overheadCrossingAdded:false};
 }

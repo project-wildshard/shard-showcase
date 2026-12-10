@@ -1,4 +1,6 @@
 export const poses={
+ 'north12-loft-east':{eye:[-91.85,1.712,-54.84],aim:[-99.36,5.29,-53.88],f:75},
+ 'north14-loft-east':{eye:[-92.5,1.712,-44.13],aim:[-99.36,5.45,-40.92],f:76},
  'range-berm-crown':{eye:[-35,1.72,147],aim:[-54.7,3.68,161.4],f:78},
  'range-berm-foot':{eye:[-52.5,1.72,146.4],aim:[-61.4,3.12,160.8],f:73},
  'stable-hay-north-west':{eye:[-29.1,1.72,-39.2],aim:[-22.65,3.0,-30.7],f:76},

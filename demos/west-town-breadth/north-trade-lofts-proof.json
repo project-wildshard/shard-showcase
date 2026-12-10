@@ -1,0 +1,155 @@
+{
+  "scope": "Replace the flat lofts of the rope-maker and wheelwright with separate wall depths, pegged timber and recessed glazing or ventilation. Leave original cart bays, awnings, roofs, toe walls and native collision unchanged.",
+  "originalFloorPoints": 1929,
+  "review": "matched player-height Chromium layouts; not native gameplay",
+  "captures": {
+    "desktop": {
+      "shots": [
+        {
+          "key": "north12-loft-east",
+          "seat": {
+            "name": "north12-loft-east",
+            "eye": [
+              -91.85,
+              1.712,
+              -54.84
+            ],
+            "target": [
+              -99.36,
+              5.29,
+              -53.88
+            ],
+            "ground": 0.07000000029802322
+          },
+          "previousSha256": "dd32c44adb741b25494f7a0cc25bb385f61b1fa97ac29e910530be7cee56b670",
+          "currentSha256": "b767d48f9d3281d57f8791b7ba030e93f01fa6ccc49df3e19d14b445ec951546"
+        },
+        {
+          "key": "north14-loft-east",
+          "seat": {
+            "name": "north14-loft-east",
+            "eye": [
+              -92.5,
+              1.712,
+              -44.13
+            ],
+            "target": [
+              -99.36,
+              5.45,
+              -40.92
+            ],
+            "ground": 0.07000000029802322
+          },
+          "previousSha256": "3108c90b9606bd73f930974a6c569742e5daf845c23f5784be35f3a995ab8de6",
+          "currentSha256": "7927da787e205792f926b471165a1f742cd4d11d7fa2ed65db9c36cd252fa75f"
+        }
+      ],
+      "measurements": [
+        {
+          "lot": 12,
+          "side": "east",
+          "height": 10.5,
+          "width": 9.7,
+          "workingFrontage": "Rope loft",
+          "windows": 5,
+          "posts": 14,
+          "braces": 6,
+          "slopedSills": 5,
+          "maxEnvelopeExtension": 0.357,
+          "lowerBaysKept": true,
+          "existingRoofKept": true,
+          "visualOnly": true
+        },
+        {
+          "lot": 14,
+          "side": "east",
+          "height": 12,
+          "width": 8.7,
+          "workingFrontage": "Wheelwright",
+          "windows": 8,
+          "posts": 22,
+          "braces": 11,
+          "slopedSills": 8,
+          "maxEnvelopeExtension": 0.345,
+          "lowerBaysKept": true,
+          "existingRoofKept": true,
+          "visualOnly": true
+        }
+      ]
+    },
+    "portrait": {
+      "shots": [
+        {
+          "key": "north12-loft-east",
+          "seat": {
+            "name": "north12-loft-east",
+            "eye": [
+              -91.85,
+              1.712,
+              -54.84
+            ],
+            "target": [
+              -99.36,
+              5.29,
+              -53.88
+            ],
+            "ground": 0.07000000029802322
+          },
+          "previousSha256": "efbe5ce6810e38f61d873fe392005d1bed89643cd2a59b782296ad3dc0ebcf11",
+          "currentSha256": "a8bd8d350c9037584c5c757d7dbc7517a3cb7ae8d8516de5d1ea33ef0c76391f"
+        },
+        {
+          "key": "north14-loft-east",
+          "seat": {
+            "name": "north14-loft-east",
+            "eye": [
+              -92.5,
+              1.712,
+              -44.13
+            ],
+            "target": [
+              -99.36,
+              5.45,
+              -40.92
+            ],
+            "ground": 0.07000000029802322
+          },
+          "previousSha256": "5a20456997a73ee0e62c72253506514331eb5b51e02afe2aa65cb66a90e642ab",
+          "currentSha256": "05ec657062303b997d4ffef0052651f4b05224f071067316aa85ff6671de99d3"
+        }
+      ],
+      "measurements": [
+        {
+          "lot": 12,
+          "side": "east",
+          "height": 10.5,
+          "width": 9.7,
+          "workingFrontage": "Rope loft",
+          "windows": 5,
+          "posts": 14,
+          "braces": 6,
+          "slopedSills": 5,
+          "maxEnvelopeExtension": 0.357,
+          "lowerBaysKept": true,
+          "existingRoofKept": true,
+          "visualOnly": true
+        },
+        {
+          "lot": 14,
+          "side": "east",
+          "height": 12,
+          "width": 8.7,
+          "workingFrontage": "Wheelwright",
+          "windows": 8,
+          "posts": 22,
+          "braces": 11,
+          "slopedSills": 8,
+          "maxEnvelopeExtension": 0.345,
+          "lowerBaysKept": true,
+          "existingRoofKept": true,
+          "visualOnly": true
+        }
+      ]
+    }
+  }
+}

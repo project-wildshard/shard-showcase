@@ -1179,3 +1179,9 @@ Matched browser evidence: range-berm-proof.json.
 Add &park-meadow-verges after the preceding joined review checkpoints. Replace the two flat Park Gate lawns with four meadow strips around existing footpaths and beds. Seat grass on original meadow, keep the 11.8 m through route and original ground heights.
 
 Matched browser evidence: park-meadow-verges-proof.json.
+
+### W134 Two fitted North Ward trade lofts
+
+Add &north-trade-lofts after the preceding joined review checkpoints. Replace the flat lofts of the rope-maker and wheelwright with separate wall depths, pegged timber and recessed glazing or ventilation. Leave original cart bays, awnings, roofs, toe walls and native collision unchanged.
+
+Matched browser evidence: north-trade-lofts-proof.json.
