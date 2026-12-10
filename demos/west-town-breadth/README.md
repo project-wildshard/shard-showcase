@@ -1809,3 +1809,19 @@ fitted masonry gable, recessed louvre and slate verge over the
 continuous eave. The roof pitch, original roof placements, drinking
 fountain, door axes and route surfaces are unchanged. Compare
 `fountain38-south-east` and `range-fountain-north-east`.
+
+### W226 South back alley working bays
+Append `&south-alley-workbays` to the preceding joined review with
+`&park-north-workrooms`. Two opposing lower façades read as working
+buildings rather than uninterrupted plaster: a segmented rinsing bay with
+stone reveals and pottery on Lot 28's south face, and a timber louvred cloth
+inspection bay on Lot 30's north face. The openings are cut into the staged
+shells, end at recessed backings, and leave the original entrances, higher
+windows and native walk surfaces in place. Both faces remain inside their lots.
+The existing staged setts gain a shallow, darker center runoff course;
+stone supports and overall street width are unchanged.
+
+Run `node demos/west-town-breadth/south-alley-workbays-test.mjs` for the
+ray and bounds checks. See `south-alley-workbays-proof.json` for matched
+walking-height views and ledger changes. This does not replace a gameplay
+or physical-device traversal check.

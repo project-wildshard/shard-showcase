@@ -1,0 +1,286 @@
+{
+  "scope": "South Back Alley procedural working fronts, runoff course and worn paving, staged Chromium only.",
+  "nativeAssetSHA256": "a44a46cd472c11b2a37b78fbdeda7a6908b6e754af8f4a458a150fb395c0f2f5",
+  "routeProbeSamples": 1929,
+  "controlExactRgb": true,
+  "canonicalPortraitMatches": true,
+  "geometry": [
+    {
+      "lot": 28,
+      "cut": [
+        -5.07,
+        -2.19
+      ],
+      "recessedDepth": -0.4150005340576186,
+      "bounds": [
+        [
+          -110.78600311279297,
+          0.9789999723434448,
+          31.07699966430664
+        ],
+        [
+          -107.4739990234375,
+          3.1296069622039795,
+          31.812999725341797
+        ]
+      ],
+      "triangles": {
+        "oak": 284,
+        "limestone": 288,
+        "tile": 336
+      },
+      "proof": {
+        "id": 28,
+        "face": "south",
+        "use": "segmented rinsing bay",
+        "width": 2.88,
+        "recess": 0.46,
+        "projection": 0.213,
+        "outsideParcel": false,
+        "centerDoorPreserved": true,
+        "originalCollisionChanged": false
+      }
+    },
+    {
+      "lot": 30,
+      "cut": [
+        2.415,
+        5.265
+      ],
+      "recessedDepth": -0.4149986267089858,
+      "bounds": [
+        [
+          -112.05500030517578,
+          1.319000005722046,
+          36.1870002746582
+        ],
+        [
+          -108.66500091552734,
+          2.940000057220459,
+          36.92300033569336
+        ]
+      ],
+      "triangles": {
+        "oak": 360,
+        "limestone": 108
+      },
+      "proof": {
+        "id": 30,
+        "face": "north",
+        "use": "louvred cloth inspection bay",
+        "width": 2.85,
+        "recess": 0.46,
+        "projection": 0.213,
+        "outsideParcel": false,
+        "centerDoorPreserved": true,
+        "originalCollisionChanged": false
+      }
+    }
+  ],
+  "runoffCourse": {
+    "channelStones": 96,
+    "maxVisualRecess": 0.013,
+    "originalTerrainUnchanged": true
+  },
+  "cameraSupport": {
+    "town-civic-east": {
+      "name": "town-civic-east",
+      "eye": [
+        -57.5,
+        1.7560000017285347,
+        -0.1
+      ],
+      "target": [
+        -31,
+        2.47,
+        0.1
+      ],
+      "ground": 0.0560000017285347,
+      "stage": "staged; original floor support"
+    },
+    "park-30-north-lane": {
+      "name": "park-30-north-lane",
+      "eye": [
+        -98.25,
+        1.77,
+        33.15
+      ],
+      "target": [
+        -106.8,
+        3.5,
+        36.38
+      ],
+      "ground": 0.07000000029802322
+    },
+    "audit-park28-south": {
+      "name": "audit-park28-south",
+      "eye": [
+        -100.76,
+        1.7719999969005584,
+        35.05
+      ],
+      "target": [
+        -105.74,
+        4.49,
+        31.81
+      ],
+      "ground": 0.07199999690055847
+    },
+    "south-blind-turn": {
+      "name": "south-blind-turn",
+      "eye": [
+        -108.4,
+        1.712,
+        33.8
+      ],
+      "target": [
+        -100.5,
+        2.12,
+        34.25
+      ],
+      "ground": 0.07199999690055847
+    },
+    "alley-s": {
+      "name": "alley-s",
+      "eye": [
+        -114,
+        1.7,
+        34
+      ],
+      "target": [
+        -92,
+        2.5,
+        34
+      ],
+      "ground": 0.07199999690055836
+    },
+    "alley-s-reverse": {
+      "name": "alley-s-reverse",
+      "eye": [
+        -51.5,
+        1.7,
+        34
+      ],
+      "target": [
+        -78,
+        2.3,
+        34
+      ],
+      "ground": 0.07199999690055858
+    }
+  },
+  "frames": {
+    "south-blind-turn": {
+      "desktop": {
+        "beforeSHA256": "1020f346b16069549b4620e7d3135576e43cc2006544f4275f03e60e5eb7b2e9",
+        "afterSHA256": "ee1afd929b0a30b6f8915201043d4573f07c45e7060578f2cf96835711519a39",
+        "changedRgbPixels": 59050
+      },
+      "portrait": {
+        "beforeSHA256": "de233a463e89c0bf4c99393ad0a0e4f469d1d04cd779877a733cbac82ec4a0f6",
+        "afterSHA256": "5733790a78576a64be161cbff6f21186569d53b70a8f21f64ce2dfaf389bf40a",
+        "changedRgbPixels": 31880
+      }
+    },
+    "alley-s": {
+      "desktop": {
+        "beforeSHA256": "5541f01f14af89be95187037297c3769cc29ed006a5875617f10e1bba0fcb214",
+        "afterSHA256": "782448a912f823ac2522c869b9c46ccd7319b8b5b30f3af0ffe9d6cfe8733021",
+        "changedRgbPixels": 263557
+      },
+      "portrait": {
+        "beforeSHA256": "3618f46a07355faefe03a230231f67ea9cb53042f5a5578abcb7a993e4e33f7c",
+        "afterSHA256": "e1ae100f80f49083efabc4b3de9bfb35e9224f1d1a2f9eed2023faa4b016f789",
+        "changedRgbPixels": 44012
+      }
+    },
+    "alley-s-reverse": {
+      "desktop": {
+        "beforeSHA256": "bf9d9fab24d2732c3073ec735626fd11d74145593017b8472ca53153df7c9164",
+        "afterSHA256": "3e1796025024fdaa77f8a4dedc667fff37c9f9b02d87a160258438c0227169b3",
+        "changedRgbPixels": 188
+      },
+      "portrait": {
+        "beforeSHA256": "af35306f5699ab8fb25d412d597ffc525195015f5e636522dcbb37cf76975a10",
+        "afterSHA256": "92384ffa25c59aabd68d850d001f3995a39cf5259b9a37ebe6589b4d01aaec75",
+        "changedRgbPixels": 218
+      }
+    },
+    "town-civic-east": {
+      "desktop": {
+        "beforeSHA256": "ff0ffc95fda2c9ce9eb3c873f2894515cdd505135c3b03a2392a785048f59c9a",
+        "afterSHA256": "ff0ffc95fda2c9ce9eb3c873f2894515cdd505135c3b03a2392a785048f59c9a",
+        "changedRgbPixels": 0
+      },
+      "portrait": {
+        "beforeSHA256": "a40591506f13289a04a8487f8b71f1538099923e95b07d523b257cce66ff7e36",
+        "afterSHA256": "a40591506f13289a04a8487f8b71f1538099923e95b07d523b257cce66ff7e36",
+        "changedRgbPixels": 0
+      }
+    },
+    "audit-park28-south": {
+      "desktop": {
+        "beforeSHA256": "f761ef4f7ad70afb0e14cc9d3d7f44e35292f0e8955dfcd744b72a310f19a165",
+        "afterSHA256": "8b2d6a96cb3fde78a0a8fbaad1e522f2511351396e43ce11916fd79b01f51b97",
+        "changedRgbPixels": 31276
+      },
+      "portrait": {
+        "beforeSHA256": "ad7487c2c595270f538af61ee288d5c80a37e877a473e3de3ca650810f24f836",
+        "afterSHA256": "5eab098c00243d699fd6cbe9545748ff4b558b74f9162286d78b2560903c2200",
+        "changedRgbPixels": 14873
+      }
+    },
+    "park-30-north-lane": {
+      "desktop": {
+        "beforeSHA256": "f4de052058b7d0ae9d908d2f158f7207dd42912c3144870720bd21312e64a402",
+        "afterSHA256": "3d022d4863ee2ea24a6e87cd10a4622ec6aec34b51e8fd5edef3cf42639ec563",
+        "changedRgbPixels": 41259
+      },
+      "portrait": {
+        "beforeSHA256": "1c8e039f0ac27750d621bfc4ccb79ebe88b31be185f4eef378bef57eb6cf6359",
+        "afterSHA256": "9c82394afb4c5fcda4692abcf1f105c0a9dea2cc897de8cc71793356c28c422e",
+        "changedRgbPixels": 24498
+      }
+    }
+  },
+  "regrades": [
+    {
+      "key": "alley-s",
+      "area": "W0b-ALLEY-S",
+      "facet": "eastbound",
+      "before": 4.0,
+      "after": 4.5,
+      "reason": "The two blank sides become working recesses in the wide view and the center drain reads at phone width. The crossing still interrupts the lane."
+    },
+    {
+      "key": "south-blind-turn",
+      "area": "W0b-ALLEY-S",
+      "facet": "blind corners",
+      "before": 4.0,
+      "after": 4.1,
+      "reason": "The recessed center course adds useful ground definition, but the new workshop bays are mostly outside this angle."
+    },
+    {
+      "key": "audit-park28-south",
+      "area": "W0b-LOT-28",
+      "facet": "south",
+      "before": 4.4,
+      "after": 4.7,
+      "reason": "A real stone reveal and pottery replace the lower blank panel. The boxy loft above still needs a stronger join."
+    },
+    {
+      "key": "park-30-north-lane",
+      "area": "W0b-LOT-30",
+      "facet": "north",
+      "before": 4.2,
+      "after": 4.5,
+      "reason": "The closed cloth inspection bay breaks the blank lower elevation in both layouts; the upper gallery still reads too heavy."
+    }
+  ],
+  "coverage": {
+    "total": 422,
+    "belowFive": 229,
+    "ungraded": 193,
+    "cleared": 0
+  }
+}
