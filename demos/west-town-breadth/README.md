@@ -1113,3 +1113,9 @@ Matched browser evidence: park-lane-houses-proof.json.
 Add &range-hall-return after the preceding joined review checkpoints. Replace the Range measuring hall’s blank north return with coursed stone, fitted ribs and deep inspection-window reveals. Keep its original door and footprint, native collision, roof, and functional west front.
 
 Matched browser evidence: range-hall-return-proof.json.
+
+### W123 Projecting East Ward weaving-loft return
+
+Add &east-weavers-jetty after the preceding joined review checkpoints. Replace the blank 23 east face with a fitted masonry storey below an oak jetty, closed service openings and recessed upper lights. The north door, roof, native floor and collision remain in place.
+
+Matched browser evidence: east-weavers-jetty-proof.json.

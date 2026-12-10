@@ -1,0 +1,323 @@
+{
+  "scope": "Replace the blank 23 east face with a fitted masonry storey below an oak jetty, closed service openings and recessed upper lights. The north door, roof, native floor and collision remain in place.",
+  "originalFloorPoints": 1929,
+  "review": "matched player-height Chromium layouts; not native gameplay",
+  "captures": {
+    "desktop": {
+      "shots": [
+        {
+          "key": "corner-lot-23-north-east",
+          "seat": {
+            "name": "corner-lot-23-north-east",
+            "eye": [
+              -68.70258659140546,
+              1.7700000002980232,
+              -34.92340187157677
+            ],
+            "target": [
+              -77.7,
+              3.2,
+              -31.3
+            ],
+            "ground": 0.07000000029802322
+          },
+          "previousSha256": "1648871a95250ebacfa58ac8754a2247df0ca01df9bf670a7f24e129ddb59624",
+          "currentSha256": "0ab37687deb88f5c86838f0e496ea87ad90bea0dffa6b32ca7f1be22904ee1b0"
+        },
+        {
+          "key": "bay-23-east",
+          "seat": {
+            "name": "bay-23-east",
+            "eye": [
+              -66.5,
+              1.712000000104308,
+              -25.5
+            ],
+            "target": [
+              -77,
+              3.22,
+              -25.5
+            ],
+            "ground": 0.012000000104308128
+          },
+          "previousSha256": "c06a9ea4c070e31c9bbf7c0688eafd7fd52b477691b607adce04afb8bf8478ac",
+          "currentSha256": "1d56ee21964bdca07493ff18e7eaf6b322a7dbd647e0b9e880aaf480a502769c"
+        }
+      ],
+      "measurements": {
+        "result": [
+          {
+            "id": 23,
+            "form": "dark timber upper storey and slate gable",
+            "faces": [
+              {
+                "side": "north",
+                "centreDoor": true
+              },
+              {
+                "side": "south",
+                "centreDoor": true
+              },
+              {
+                "side": "east",
+                "jetty": true,
+                "closedDeepOpenings": 11,
+                "cutFoundationBlocks": 140,
+                "centreDoor": false,
+                "publicFloorChanged": false
+              },
+              {
+                "side": "west",
+                "closedDeepOpenings": 8,
+                "cutFoundationBlocks": 74,
+                "centreDoor": false
+              }
+            ],
+            "batches": {
+              "plaster": 858,
+              "limestone": 9732,
+              "oak": 5048,
+              "iron": 360,
+              "glass": 312,
+              "tile": 2914
+            },
+            "originalMasked": 7
+          },
+          {
+            "id": 25,
+            "form": "warm stone-and-lime house with clay hip roof",
+            "faces": [
+              {
+                "side": "north",
+                "centreDoor": true
+              },
+              {
+                "side": "south",
+                "closedDeepOpenings": 9,
+                "cutFoundationBlocks": 90,
+                "centreDoor": true
+              },
+              {
+                "side": "east",
+                "closedDeepOpenings": 8,
+                "cutFoundationBlocks": 98,
+                "centreDoor": false
+              },
+              {
+                "side": "west",
+                "centreDoor": false
+              }
+            ],
+            "batches": {
+              "plaster": 2024,
+              "limestone": 15348,
+              "oak": 3456,
+              "iron": 324,
+              "glass": 1200,
+              "tile": 1908
+            },
+            "originalMasked": 7
+          }
+        ],
+        "access": [
+          [
+            -91.67,
+            0.07000000029802322,
+            -29.30568,
+            -1
+          ],
+          [
+            -91.67,
+            0.07000000029802322,
+            -25.5,
+            -1
+          ],
+          [
+            -91.67,
+            0.07000000029802322,
+            -21.69432,
+            -1
+          ],
+          [
+            -53.11968,
+            0.09000000357627869,
+            -19.22,
+            1
+          ],
+          [
+            -49,
+            0.09000000357627869,
+            -19.22,
+            1
+          ],
+          [
+            -44.88032,
+            0.09000000357627869,
+            -19.22,
+            1
+          ]
+        ],
+        "visualOnly": true,
+        "colliderChange": false
+      }
+    },
+    "portrait": {
+      "shots": [
+        {
+          "key": "corner-lot-23-north-east",
+          "seat": {
+            "name": "corner-lot-23-north-east",
+            "eye": [
+              -68.70258659140546,
+              1.7700000002980232,
+              -34.92340187157677
+            ],
+            "target": [
+              -77.7,
+              3.2,
+              -31.3
+            ],
+            "ground": 0.07000000029802322
+          },
+          "previousSha256": "576d1001a119ff082692082c1c3513d2e2f76dbc720b2015d23e77886a184948",
+          "currentSha256": "a0bfbccd5bb032e4fede8abc8c6fb1d19d863359b09b78cd4a397d744ccc4ea5"
+        },
+        {
+          "key": "bay-23-east",
+          "seat": {
+            "name": "bay-23-east",
+            "eye": [
+              -66.5,
+              1.712000000104308,
+              -25.5
+            ],
+            "target": [
+              -77,
+              3.22,
+              -25.5
+            ],
+            "ground": 0.012000000104308128
+          },
+          "previousSha256": "560e18ff1783237f400a40def2054a8c456f5e81a245226aaae0ba0daa2ce546",
+          "currentSha256": "c812e6da5016383ec48bd8f505ebf972bfdd1e8ef60cb4a8680a4fa64dd23727"
+        }
+      ],
+      "measurements": {
+        "result": [
+          {
+            "id": 23,
+            "form": "dark timber upper storey and slate gable",
+            "faces": [
+              {
+                "side": "north",
+                "centreDoor": true
+              },
+              {
+                "side": "south",
+                "centreDoor": true
+              },
+              {
+                "side": "east",
+                "jetty": true,
+                "closedDeepOpenings": 11,
+                "cutFoundationBlocks": 140,
+                "centreDoor": false,
+                "publicFloorChanged": false
+              },
+              {
+                "side": "west",
+                "closedDeepOpenings": 8,
+                "cutFoundationBlocks": 74,
+                "centreDoor": false
+              }
+            ],
+            "batches": {
+              "plaster": 858,
+              "limestone": 9732,
+              "oak": 5048,
+              "iron": 360,
+              "glass": 312,
+              "tile": 2914
+            },
+            "originalMasked": 7
+          },
+          {
+            "id": 25,
+            "form": "warm stone-and-lime house with clay hip roof",
+            "faces": [
+              {
+                "side": "north",
+                "centreDoor": true
+              },
+              {
+                "side": "south",
+                "closedDeepOpenings": 9,
+                "cutFoundationBlocks": 90,
+                "centreDoor": true
+              },
+              {
+                "side": "east",
+                "closedDeepOpenings": 8,
+                "cutFoundationBlocks": 98,
+                "centreDoor": false
+              },
+              {
+                "side": "west",
+                "centreDoor": false
+              }
+            ],
+            "batches": {
+              "plaster": 2024,
+              "limestone": 15348,
+              "oak": 3456,
+              "iron": 324,
+              "glass": 1200,
+              "tile": 1908
+            },
+            "originalMasked": 7
+          }
+        ],
+        "access": [
+          [
+            -91.67,
+            0.07000000029802322,
+            -29.30568,
+            -1
+          ],
+          [
+            -91.67,
+            0.07000000029802322,
+            -25.5,
+            -1
+          ],
+          [
+            -91.67,
+            0.07000000029802322,
+            -21.69432,
+            -1
+          ],
+          [
+            -53.11968,
+            0.09000000357627869,
+            -19.22,
+            1
+          ],
+          [
+            -49,
+            0.09000000357627869,
+            -19.22,
+            1
+          ],
+          [
+            -44.88032,
+            0.09000000357627869,
+            -19.22,
+            1
+          ]
+        ],
+        "visualOnly": true,
+        "colliderChange": false
+      }
+    }
+  }
+}
