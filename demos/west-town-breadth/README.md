@@ -1919,3 +1919,13 @@ These are upper-exterior changes, not full-façade coverage. Existing
 roofs, the flat Linen Gallery deck and the original floor are retained.
 See `curtain-trade-arcades-proof.json` and run
 `node demos/west-town-breadth/curtain-trade-arcades-test.mjs`.
+
+### North and south curtain foundations
+
+Add `&curtain-battered-toes` to the joined town preview. Three receding
+stone courses connect the existing north Cooper and south Linen wall
+sectors to their grades. They seat against measured limestone, follow
+the original ground, and stop well away from the gates. Original walls
+and all route, collision, floor and gate meshes are kept. See
+`curtain-battered-toes-proof.json` and run
+`node demos/west-town-breadth/curtain-battered-toes-test.mjs`.

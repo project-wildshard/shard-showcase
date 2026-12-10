@@ -1,0 +1,572 @@
+{
+  "scope": "Two sampled stretches of north and south curtain wall; browser art only, not entire wall or gameplay.",
+  "nativeAssetSHA256": "a44a46cd472c11b2a37b78fbdeda7a6908b6e754af8f4a458a150fb395c0f2f5",
+  "cameraSupport": {
+    "stable-verge": {
+      "name": "stable-verge",
+      "eye": [
+        -36.4,
+        1.7,
+        -66.3
+      ],
+      "target": [
+        -32.5,
+        2.2,
+        -86
+      ],
+      "ground": 0.05999999865889549
+    },
+    "wall-north-run": {
+      "name": "wall-north-run",
+      "eye": [
+        -73,
+        1.7,
+        -70.7
+      ],
+      "target": [
+        -71.5,
+        3.6,
+        -58.7
+      ],
+      "ground": 0
+    },
+    "wall-south-run": {
+      "name": "wall-south-run",
+      "eye": [
+        -114.5,
+        1.7,
+        70.3
+      ],
+      "target": [
+        -117.25,
+        3.55,
+        58.6
+      ],
+      "ground": 0
+    },
+    "lot16-roofline-outside": {
+      "name": "lot16-roofline-outside",
+      "eye": [
+        -75,
+        1.7900000035762786,
+        -74.2
+      ],
+      "target": [
+        -74.2,
+        7.3,
+        -55.8
+      ],
+      "ground": 0.09000000357627869,
+      "stage": "outer sightline; upper partial only",
+      "requestedLot": 16,
+      "visibleLot": 16,
+      "hit": "LOT_16_house_5",
+      "hitHeight": 6.4010320797825635
+    },
+    "lot31-roofline-outside": {
+      "name": "lot31-roofline-outside",
+      "eye": [
+        -120.4,
+        1.7,
+        72.8
+      ],
+      "target": [
+        -119,
+        6.7,
+        55.8
+      ],
+      "ground": 0,
+      "stage": "outer sightline; upper partial only",
+      "requestedLot": 31,
+      "visibleLot": 31,
+      "hit": "LOT_31_house",
+      "hitHeight": 5.876471037023208
+    }
+  },
+  "matchedFrames": {
+    "wall-north-run": {
+      "desktop": {
+        "changedRgbPixels": 53956,
+        "beforeSHA256": "bce24ac9080741ad16a47fcb105b5c5693c36330d8cd03f3099ec60560fb622a",
+        "afterSHA256": "1f800b7055e5698167323911ef498de693f0ca9310fa10dd6c28f7f927d68f08"
+      },
+      "portrait": {
+        "changedRgbPixels": 20973,
+        "beforeSHA256": "e79ae1167ba6bc77b8afb0592426420b059eb2295db8452b7e0b2590f0443e3c",
+        "afterSHA256": "2d4263869b75ed2df23ce28f4139179084ccd2e84baaf2532e692c5b4b973d27"
+      }
+    },
+    "wall-south-run": {
+      "desktop": {
+        "changedRgbPixels": 59449,
+        "beforeSHA256": "6e407a1d5521e6f3791e626ba8b2ce31017aee2225280a98ef0e79579f3931f9",
+        "afterSHA256": "e412a7180836bf5f6d5dc54d4c7ef3527b972849c7e6aec5c1ac31ebba637532"
+      },
+      "portrait": {
+        "changedRgbPixels": 21896,
+        "beforeSHA256": "a34558e2670e0bf4ca0ea4a0a7ea420892881a16070315f57893d59fb7a8b5a3",
+        "afterSHA256": "6f13d33bd29830259eee7005b99969ab26689e8770fbf3ec622970e9a0dc2db3"
+      }
+    },
+    "lot16-roofline-outside": {
+      "desktop": {
+        "changedRgbPixels": 40876,
+        "beforeSHA256": "6df4bce6ae5ce33d54e91eb71ece68c724e87fb85b8010d10bec4b9f625f784d",
+        "afterSHA256": "5e98fc095280525f79676e3efec12678b4f568f5d30b937e9fa19f7abac616cf"
+      },
+      "portrait": {
+        "changedRgbPixels": 16545,
+        "beforeSHA256": "8784e47350d17bc212cc9d0534568c5e5eb0b0f672e0b8d2af217599ea27962e",
+        "afterSHA256": "7906f2c27adc8e08078db582cee49551eec67a4c6584f12542a1771659f1983a"
+      }
+    },
+    "lot31-roofline-outside": {
+      "desktop": {
+        "changedRgbPixels": 42074,
+        "beforeSHA256": "c19cf7bef7661a9e9749a7b15f74094ab521598526d8f36b7d4882b96a21caa5",
+        "afterSHA256": "f134b3dd691a402304b009b3bf15453351ddce523ed18ddc7c98b3e33681bb00"
+      },
+      "portrait": {
+        "changedRgbPixels": 17389,
+        "beforeSHA256": "8ab9c1289eef86f12a21c70a4d40a5781de49233c1a871e8306de93d22aade94",
+        "afterSHA256": "52975f29a27aa345dcb077032740422fcafde41c0de9addb2793708db5137166"
+      }
+    },
+    "stable-verge": {
+      "desktop": {
+        "changedRgbPixels": 0,
+        "beforeSHA256": "9ea4efc95e19bcb6f6c414926b2e3924bba9b81acf77582f1ce3dcee9fc5e1ca",
+        "afterSHA256": "9ea4efc95e19bcb6f6c414926b2e3924bba9b81acf77582f1ce3dcee9fc5e1ca"
+      },
+      "portrait": {
+        "changedRgbPixels": 0,
+        "beforeSHA256": "e6255ade84b34485ce0ab3a8686b16be808247328f0161eb4d98a94c69d5f01c",
+        "afterSHA256": "e6255ade84b34485ce0ab3a8686b16be808247328f0161eb4d98a94c69d5f01c"
+      }
+    }
+  },
+  "canonicalPortraitExact": true,
+  "independentTests": {
+    "checkedFloors": 8,
+    "exactSourceBuffers": true,
+    "minGateDistance": 9.218498229980469,
+    "maxToeDepth": 1.1380119323730469,
+    "records": [
+      {
+        "id": "north cooper wall",
+        "run": [
+          -85.8,
+          -66.1
+        ],
+        "courses": 3,
+        "blocks": 73,
+        "withheld": 0
+      },
+      {
+        "id": "south linen wall",
+        "run": [
+          -125,
+          -104.6
+        ],
+        "courses": 3,
+        "blocks": 70,
+        "withheld": 0
+      }
+    ],
+    "samples": 31
+  },
+  "routeProbeSamples": 1929,
+  "wallBakingReceipt": {
+    "records": [
+      {
+        "id": "north cooper wall",
+        "run": [
+          -85.8,
+          -66.1
+        ],
+        "courses": 3,
+        "blocks": 73,
+        "withheld": 0
+      },
+      {
+        "id": "south linen wall",
+        "run": [
+          -125,
+          -104.6
+        ],
+        "courses": 3,
+        "blocks": 70,
+        "withheld": 0
+      }
+    ],
+    "samples": [
+      {
+        "id": "north cooper wall",
+        "course": 0,
+        "point": [
+          -85.34175694390845,
+          -0.016,
+          -60.88297453574666
+        ],
+        "foundationHeight": -0.016,
+        "substrate": "Town_north_wall001"
+      },
+      {
+        "id": "north cooper wall",
+        "course": 0,
+        "point": [
+          -81.1432848609698,
+          -0.016,
+          -61.04
+        ],
+        "foundationHeight": -0.016,
+        "substrate": "Town_north_wall001"
+      },
+      {
+        "id": "north cooper wall",
+        "course": 0,
+        "point": [
+          -77.39372435896699,
+          -0.016,
+          -61.04
+        ],
+        "foundationHeight": -0.016,
+        "substrate": "Town_north_wall001"
+      },
+      {
+        "id": "north cooper wall",
+        "course": 0,
+        "point": [
+          -73.26150355304956,
+          -0.01600000000000011,
+          -61.04
+        ],
+        "foundationHeight": -0.01600000000000011,
+        "substrate": "Town_north_wall001"
+      },
+      {
+        "id": "north cooper wall",
+        "course": 0,
+        "point": [
+          -68.97059598181067,
+          -0.016,
+          -61.04
+        ],
+        "foundationHeight": -0.016,
+        "substrate": "Town_north_wall001"
+      },
+      {
+        "id": "north cooper wall",
+        "course": 1,
+        "point": [
+          -84.93232250010816,
+          -0.016,
+          -60.84959511128546
+        ],
+        "foundationHeight": -0.016,
+        "substrate": "Town_north_wall001"
+      },
+      {
+        "id": "north cooper wall",
+        "course": 1,
+        "point": [
+          -81.07930166204292,
+          -0.016,
+          -60.899
+        ],
+        "foundationHeight": -0.016,
+        "substrate": "Town_north_wall001"
+      },
+      {
+        "id": "north cooper wall",
+        "course": 1,
+        "point": [
+          -76.81368907770178,
+          -0.016,
+          -60.899
+        ],
+        "foundationHeight": -0.016,
+        "substrate": "Town_north_wall001"
+      },
+      {
+        "id": "north cooper wall",
+        "course": 1,
+        "point": [
+          -72.86473721830731,
+          -0.016,
+          -60.899
+        ],
+        "foundationHeight": -0.016,
+        "substrate": "Town_north_wall001"
+      },
+      {
+        "id": "north cooper wall",
+        "course": 1,
+        "point": [
+          -67.89102695546376,
+          -0.01600000000000011,
+          -60.899
+        ],
+        "foundationHeight": -0.01600000000000011,
+        "substrate": "Town_north_wall001"
+      },
+      {
+        "id": "north cooper wall",
+        "course": 2,
+        "point": [
+          -85.50350442585577,
+          -0.016,
+          -60.669161385232634
+        ],
+        "foundationHeight": -0.016,
+        "substrate": "Town_north_wall001"
+      },
+      {
+        "id": "north cooper wall",
+        "course": 2,
+        "point": [
+          -81.46811431118229,
+          -0.016,
+          -60.758
+        ],
+        "foundationHeight": -0.016,
+        "substrate": "Town_north_wall001"
+      },
+      {
+        "id": "north cooper wall",
+        "course": 2,
+        "point": [
+          -77.81243127409567,
+          -0.016,
+          -60.758
+        ],
+        "foundationHeight": -0.016,
+        "substrate": "Town_north_wall001"
+      },
+      {
+        "id": "north cooper wall",
+        "course": 2,
+        "point": [
+          -74.35935202555562,
+          -0.016,
+          -60.758
+        ],
+        "foundationHeight": -0.016,
+        "substrate": "Town_north_wall001"
+      },
+      {
+        "id": "north cooper wall",
+        "course": 2,
+        "point": [
+          -70.10692059130974,
+          -0.016,
+          -60.758
+        ],
+        "foundationHeight": -0.016,
+        "substrate": "Town_north_wall001"
+      },
+      {
+        "id": "north cooper wall",
+        "course": 2,
+        "point": [
+          -66.20812708874959,
+          -0.016,
+          -60.6591118795272
+        ],
+        "foundationHeight": -0.016,
+        "substrate": "Town_north_wall001"
+      },
+      {
+        "id": "south linen wall",
+        "course": 0,
+        "point": [
+          -124.60617984539695,
+          -0.01600000000000011,
+          60.97053519147535
+        ],
+        "foundationHeight": -0.01600000000000011,
+        "substrate": "east_south_walls_and_three_gates"
+      },
+      {
+        "id": "south linen wall",
+        "course": 0,
+        "point": [
+          -119.98009564906866,
+          -0.01600000000000011,
+          61.13999847412109
+        ],
+        "foundationHeight": -0.01600000000000011,
+        "substrate": "east_south_walls_and_three_gates"
+      },
+      {
+        "id": "south linen wall",
+        "course": 0,
+        "point": [
+          -115.5430185235785,
+          -0.01600000000000011,
+          61.13999847412109
+        ],
+        "foundationHeight": -0.01600000000000011,
+        "substrate": "east_south_walls_and_three_gates"
+      },
+      {
+        "id": "south linen wall",
+        "course": 0,
+        "point": [
+          -111.04916090574898,
+          -0.016,
+          61.13999847412109
+        ],
+        "foundationHeight": -0.016,
+        "substrate": "east_south_walls_and_three_gates"
+      },
+      {
+        "id": "south linen wall",
+        "course": 0,
+        "point": [
+          -106.55285672172919,
+          -0.01600000000000011,
+          61.13999847412109
+        ],
+        "foundationHeight": -0.01600000000000011,
+        "substrate": "east_south_walls_and_three_gates"
+      },
+      {
+        "id": "south linen wall",
+        "course": 1,
+        "point": [
+          -124.17077891648162,
+          -0.01600000000000011,
+          60.943452266059914
+        ],
+        "foundationHeight": -0.01600000000000011,
+        "substrate": "east_south_walls_and_three_gates"
+      },
+      {
+        "id": "south linen wall",
+        "course": 1,
+        "point": [
+          -120.13496118983605,
+          -0.01600000000000011,
+          60.998998474121095
+        ],
+        "foundationHeight": -0.01600000000000011,
+        "substrate": "east_south_walls_and_three_gates"
+      },
+      {
+        "id": "south linen wall",
+        "course": 1,
+        "point": [
+          -115.46920345783427,
+          -0.016,
+          60.998998474121095
+        ],
+        "foundationHeight": -0.016,
+        "substrate": "east_south_walls_and_three_gates"
+      },
+      {
+        "id": "south linen wall",
+        "course": 1,
+        "point": [
+          -110.83685988761579,
+          -0.016,
+          60.998998474121095
+        ],
+        "foundationHeight": -0.016,
+        "substrate": "east_south_walls_and_three_gates"
+      },
+      {
+        "id": "south linen wall",
+        "course": 1,
+        "point": [
+          -107.04701739039712,
+          -0.016,
+          60.998998474121095
+        ],
+        "foundationHeight": -0.016,
+        "substrate": "east_south_walls_and_three_gates"
+      },
+      {
+        "id": "south linen wall",
+        "course": 2,
+        "point": [
+          -124.54733954519223,
+          -0.01600000000000011,
+          60.78244103937916
+        ],
+        "foundationHeight": -0.01600000000000011,
+        "substrate": "east_south_walls_and_three_gates"
+      },
+      {
+        "id": "south linen wall",
+        "course": 2,
+        "point": [
+          -119.80607760613456,
+          -0.01600000000000011,
+          60.857998474121096
+        ],
+        "foundationHeight": -0.01600000000000011,
+        "substrate": "east_south_walls_and_three_gates"
+      },
+      {
+        "id": "south linen wall",
+        "course": 2,
+        "point": [
+          -115.46629808900151,
+          -0.016,
+          60.857998474121096
+        ],
+        "foundationHeight": -0.016,
+        "substrate": "east_south_walls_and_three_gates"
+      },
+      {
+        "id": "south linen wall",
+        "course": 2,
+        "point": [
+          -110.8265366979914,
+          -0.01600000000000011,
+          60.857998474121096
+        ],
+        "foundationHeight": -0.01600000000000011,
+        "substrate": "east_south_walls_and_three_gates"
+      },
+      {
+        "id": "south linen wall",
+        "course": 2,
+        "point": [
+          -106.41735745361251,
+          -0.016,
+          60.857998474121096
+        ],
+        "foundationHeight": -0.016,
+        "substrate": "east_south_walls_and_three_gates"
+      }
+    ],
+    "stats": {
+      "limestone": 4004
+    },
+    "exactNativeFloor": true,
+    "navigationAndGateWidthsChanged": false,
+    "originalWallsRetained": true
+  },
+  "regrades": {
+    "north runs": {
+      "key": "wall-north-run",
+      "before": 4.7,
+      "after": 4.8,
+      "reason": "Matched supported desktop and phone layouts of the Cooper sector only. Three damp gray footing courses seat the wall into its grade; the long uniform upper wall and sparse lawn still look provisional."
+    },
+    "south runs": {
+      "key": "wall-south-run",
+      "before": 4.8,
+      "after": 4.9,
+      "reason": "Matched supported desktop and phone layouts of the Linen sector only. The stone footing gives the wall weight in sunlight and joins the low verge. The exposed wall plane and abrupt ends of the footing still prevent a pass."
+    }
+  },
+  "coverage": {
+    "total": 426,
+    "belowFive": 234,
+    "ungraded": 192,
+    "cleared": 0
+  }
+}
