@@ -1501,3 +1501,7 @@ Append &yard-hall-masses to W188+. The coach bay keeps its original opening and 
 ### W190 Four-sided ashlar and sloped caps at the Movers Gate
 
 Append &movers-full-piers to the W189 joined review. Replace the old plain piers and their applied battens with full ashlar shafts, battered bases and seated stone caps within the same native envelopes. Crossing stays open with the exact same route and collision. See movers-full-piers-proof.json.
+
+### W191 Range Watercourt roof seats
+
+Append `&range-roof-seats` to the preceding joined review. The Hall and Garden Loft now have closed roof-to-wall returns with solid Hall gable sockets; the Hall no longer draws a second coplanar triangle on either gable. Existing fitted loft slates, chimneys, roof deck vertex positions and ground are retained. See range-roof-seats-proof.json.

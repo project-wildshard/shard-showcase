@@ -8,6 +8,8 @@ const finish = {
   33: {soffit:'#5a5547', face:'#716d5a', heel:'#888473'},
   36: {soffit:'#544d3e', face:'#675947', heel:'#8b7b65'},
   38: {soffit:'#5c5d50', face:'#6f7162', heel:'#888b76'},
+  41: {soffit:'#574a3b', face:'#635548', heel:'#97896e'},
+  42: {soffit:'#4d4139', face:'#64534b', heel:'#8b7b6d'},
   43: {soffit:'#525850', face:'#626c5f', heel:'#8b8775'}
 };
 
@@ -39,6 +41,13 @@ export function seatTradeEaves({d,t,s,y,w,k,radius,lo,hi,surf}){
   const [low,...rest]=profile,top=rest.at(-1);
   d.add('oak',surf(low.flat(),[0,2,1,0,3,2]),new T.Color(colors.soffit),t,0,0);
   d.add('oak',surf(top.flat(),[0,1,2,0,2,3]),new T.Color(colors.face),t,0,0);
-  return {lot:s.id,horizontalSpans:[2*(radius-.019),2*(span-.023)],sides:4,triangles:36,
+  // At the Hall the gable sits outboard of the bearing ring. Close the
+  // thin exposed baseline with a solid socket, instead of leaving sky
+  // visible between the gable infill and the wall top from the street.
+  const gableHeelSockets=s.id===42?2:0;
+  if(gableHeelSockets)for(const side of [-1,1]){
+    d.box('oak',.210,.254,2*span-.012,side*(radius-.108),y-.086,0,new T.Color(colors.face),t,0,0);
+  }
+  return {lot:s.id,...(gableHeelSockets?{gableHeelSockets}:{}),horizontalSpans:[2*(radius-.019),2*(span-.023)],sides:4,triangles:36,
     wallHeadOverlap:.214,depthAtBearing:.236,coplanarGableTrianglesRemoved:s.hips===0?2:0,roofProfileUnchanged:true,doorAndGroundUnchanged:true};
 }

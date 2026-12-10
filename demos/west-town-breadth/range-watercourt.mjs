@@ -184,7 +184,7 @@ function rangeCartSurface(d,floorY){
  }
  return {stones,footing,bounds:[x0,z0,x1,z1],maxRaise:.030};
 }
-export function rebuildRangeWatercourt({scene,base,lots,floorY,fittedRoofs=false,fittedEastRoofs=false,tradeBase=false,pumpNorth=false,hallNorth=false,pumpEast=false,waterCourtFacades=false,tradeEaveBearings=false,rangeGardenLoft=false,outerWorkBays=false,hallWestWorks=false}){
+export function rebuildRangeWatercourt({scene,base,lots,floorY,fittedRoofs=false,fittedEastRoofs=false,tradeBase=false,pumpNorth=false,hallNorth=false,pumpEast=false,waterCourtFacades=false,tradeEaveBearings=false,rangeGardenLoft=false,outerWorkBays=false,hallWestWorks=false,rangeRoofSeats=false}){
  const ids=new Set(plans.map(o=>o.id)),counts=new Map(),donor=[];
  base.traverse(o=>{if(o.isMesh&&ids.has(tag(o,base))){const id=tag(o,base);counts.set(id,(counts.get(id)??0)+1);donor.push(o);}});
  if(counts.size!==5)throw Error('Missing watercourt lots in source');
@@ -225,7 +225,7 @@ export function rebuildRangeWatercourt({scene,base,lots,floorY,fittedRoofs=false
    else if(hallNorth&&s.id===42&&face==='north')hallNorthWalls.push(carveRangeHallNorth({d,t,l,s,w:ww,prism}));
    else frontWall(d,ww,l.h,t,s,{doors:face==='north'||face==='south',short:face==='west'||face==='east',back:face==='north'});
   }
-  const {fittedHips,bearing}=roof(d,{...s,seatChimney:true,tradeEaveBearing:tradeEaveBearings&&[38,43].includes(s.id),fitHipEdges:(fittedRoofs&&s.id===41)||(fittedEastRoofs&&[34,43].includes(s.id))},l.h,w,k,new T.Matrix4().makeTranslation(cx,0,cz));
+  const {fittedHips,bearing}=roof(d,{...s,seatChimney:true,tradeEaveBearing:(tradeEaveBearings&&[38,43].includes(s.id))||(rangeRoofSeats&&[41,42].includes(s.id)),fitHipEdges:(fittedRoofs&&s.id===41)||(fittedEastRoofs&&[34,43].includes(s.id))},l.h,w,k,new T.Matrix4().makeTranslation(cx,0,cz));
   build.push({...(bearing?{bearing}:{}),...(fittedHips?{fittedHips}:{}),id:s.id,use:s.use,front:s.face,originalMeshes:counts.get(s.id),doorAxes:[[cx,l.z0+.4],[cx,l.z1-.4]]});
  }
  const bearings=terrace(d,floorY),cartway=rangeCartSurface(d,floorY),route=[];

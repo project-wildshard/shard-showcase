@@ -1,0 +1,214 @@
+{
+  "scope": "Range Garden Loft and Range Hall seat the visible roof into the existing wall top. No original ground, ridge, chimney, door or colliders altered. Matched staged Chromium, not native gameplay. New portrait bytes match original Chromium harness.",
+  "envelopes": [
+    {
+      "lot": 41,
+      "unchangedDeckVertices": [
+        -8.8100004196167,
+        12,
+        -5.510000228881836,
+        8.8100004196167,
+        12,
+        -5.510000228881836,
+        8.8100004196167,
+        12,
+        5.510000228881836,
+        -8.8100004196167,
+        12,
+        5.510000228881836,
+        -4.854000091552734,
+        15.050000190734863,
+        0.02805401384830475,
+        4.854000091552734,
+        15.050000190734863,
+        0.02805401384830475
+      ],
+      "duplicateTrianglesRemoved": 0,
+      "trimTriangles": 36,
+      "heelSockets": [],
+      "retainedFittedSlates": true,
+      "chimneySeat": [
+        -2.752,
+        13.154547709344564,
+        -2.996
+      ],
+      "proof": {
+        "lot": 41,
+        "horizontalSpans": [
+          17.582,
+          10.974
+        ],
+        "sides": 4,
+        "triangles": 36,
+        "wallHeadOverlap": 0.214,
+        "depthAtBearing": 0.236,
+        "coplanarGableTrianglesRemoved": 0,
+        "roofProfileUnchanged": true,
+        "doorAndGroundUnchanged": true
+      }
+    },
+    {
+      "lot": 42,
+      "unchangedDeckVertices": [
+        -9.3100004196167,
+        10.5,
+        -7.260000228881836,
+        9.3100004196167,
+        10.5,
+        -7.260000228881836,
+        9.3100004196167,
+        10.5,
+        7.260000228881836,
+        -9.3100004196167,
+        10.5,
+        7.260000228881836,
+        -9.3100004196167,
+        13.399999618530273,
+        -0.06216716766357422,
+        9.3100004196167,
+        13.399999618530273,
+        -0.06216716766357422
+      ],
+      "duplicateTrianglesRemoved": 2,
+      "trimTriangles": 36,
+      "heelSockets": [
+        {
+          "kind": "oak",
+          "x": 0.21,
+          "y": 0.254,
+          "z": 14.508,
+          "cx": -9.202,
+          "cy": 10.414,
+          "cz": 0
+        },
+        {
+          "kind": "oak",
+          "x": 0.21,
+          "y": 0.254,
+          "z": 14.508,
+          "cx": 9.202,
+          "cy": 10.414,
+          "cz": 0
+        }
+      ],
+      "retainedFittedSlates": false,
+      "chimneySeat": [
+        3.8219999999999996,
+        11.401932638434925,
+        4.402
+      ],
+      "proof": {
+        "lot": 42,
+        "gableHeelSockets": 2,
+        "horizontalSpans": [
+          18.582,
+          14.474
+        ],
+        "sides": 4,
+        "triangles": 36,
+        "wallHeadOverlap": 0.214,
+        "depthAtBearing": 0.236,
+        "coplanarGableTrianglesRemoved": 2,
+        "roofProfileUnchanged": true,
+        "doorAndGroundUnchanged": true
+      }
+    }
+  ],
+  "hallGableBaselineScreenCheck": {
+    "sample": "1280px desktop, 13px-wide diagonal band at Hall gable baseline x=640..935 where sky had leaked; uRGB blue threshold",
+    "beforeSkyLikePixels": 970,
+    "afterSkyLikePixels": 1
+  },
+  "originalGroundSamples": 1929,
+  "views": [
+    {
+      "view": "cross-view-42-north-west",
+      "pose": {
+        "name": "cross-view-42-north-west",
+        "eye": [
+          -38.118688994731684,
+          1.79,
+          14.709481463998328
+        ],
+        "target": [
+          -26.444,
+          4.62,
+          22.900000000000002
+        ],
+        "ground": 0.09000000357627869
+      },
+      "beforeAndAfterImageHashes": {
+        "desktop": [
+          "8f30210d13589ee9c45759fa57ad05658e216fd9432e4cfb4b7696c8172dfc4c",
+          "f97530f6461ea1735a8fdfb4d615ac387e7fd2416fbaf32296414dc772cf962d"
+        ],
+        "portrait": [
+          "1b0d43d97cdff3a773e1c69fc38798c0c74336198cffc7ddbcbe0e588dfffde9",
+          "a91224233c6bd689423488cfe06139474cee287fc307f29af9de964c80ed5f6f"
+        ]
+      },
+      "judgment": [
+        "W0b-LOT-42",
+        "north-west",
+        4.5,
+        "The bright sky slit is closed and the gable no longer stipples. The large unsurfaced gable and the pale approach still read flat."
+      ]
+    },
+    {
+      "view": "cross-view-41-north-west",
+      "pose": {
+        "name": "cross-view-41-north-west",
+        "eye": [
+          -64.8559158538114,
+          1.712,
+          45.57498937225449
+        ],
+        "target": [
+          -56.608000000000004,
+          4.8,
+          49.826
+        ],
+        "ground": 0.012000000104308128
+      },
+      "beforeAndAfterImageHashes": {
+        "desktop": [
+          "59ec859378278bca206fb7850b6e95827aa1b688d39445a71a56be3dbb25e92e",
+          "fb2368bd1b9c9933cdfd06ab06c41a3c9f2b2dad183e447493c71d02bc189b2e"
+        ],
+        "portrait": [
+          "4364383a844a0754a76c667a269bfdcb7f52dea81a220a4390a1ed87d046c848",
+          "7bfa87f7f4768e572dab8f2065c52e19eb2f84a1f0957db47acc20792c45259e"
+        ]
+      },
+      "judgment": null
+    },
+    {
+      "view": "street-lot-41-east",
+      "pose": {
+        "name": "street-lot-41-east",
+        "eye": [
+          -31.5,
+          1.77,
+          53.25
+        ],
+        "target": [
+          -42,
+          3.22,
+          53.25
+        ],
+        "ground": 0.07000000029802311
+      },
+      "beforeAndAfterImageHashes": {
+        "desktop": [
+          "7a191d7a971b5f0ffdde62eeda87e9334d996ffc4cdbd9065549a71014471dba",
+          "efff62a8351d5941538c4e2a1c6cd58f935ec3e1736747b1359f098043898239"
+        ],
+        "portrait": [
+          "4f34f33d249f8ddf7ecc12d091074dc7e2ed19831a32eb50337a80bf8277dc04",
+          "c73a474181ae137ea45d7dff36df63a51cae2d3351a7e6319c306cad0e6009f2"
+        ]
+      },
+      "judgment": null
+    }
+  ]
+}
