@@ -1,3 +1,4 @@
+import {finishStableTerminalBearing} from './stable-terminal-bearing.mjs';
 import {stableReceivingCourses} from './working-street-joins.mjs';
 import * as T from 'three';
 import {drafter,prism} from './rebuilt-block.mjs';
@@ -41,7 +42,7 @@ material.onBeforeCompile=s=>{
  `);
 };
 
-function dressEnd({scene,base,floorY}){
+function dressEnd({scene,base,floorY,terminalBearing}){
  const ray=new T.Raycaster(),east=V(1,0,0),original=[];
  base.traverse(o=>{if(o.isMesh&&o.visible)original.push(o);});
  function wallAt(z,y){
@@ -82,11 +83,12 @@ function dressEnd({scene,base,floorY}){
  B('limestone',2.27,.16,.25,0,.13,.101,t);
  for(const side of [-1,1])B('iron',.72,.078,.066,side*.427,1.33,.139,C('#514d3c'));
  B('limestone',2.43,.133,.256,0,crown-.122,.061,s);
+ const bearing=terminalBearing?finishStableTerminalBearing({d,t:m,floorY}):null;
  const mesh=new T.Group();mesh.name='Shallow terminal service recess on existing curtain wall';
  const emitted=d.attach(mesh);scene.add(mesh);
- return {used:true,originalWallX:[lo,hi],floor:y,originalName:refs[4].object.name,height:crown,maximumVisualInsetIntoLane:.26,emitted};
+ return {used:true,...(bearing?{bearing}:{}),originalWallX:[lo,hi],floor:y,originalName:refs[4].object.name,height:crown,maximumVisualInsetIntoLane:.26,emitted};
 }
-export function fitCourtLinks({scene,base,lots,floorY,receivingStreets=false}){
+export function fitCourtLinks({scene,base,lots,floorY,receivingStreets=false,terminalBearing=false}){
  const courses=receivingStreets?plan.flatMap(stableReceivingCourses):plan;
  const p=[],r=[];
  const pt=(q,c)=>{p.push(...q);r.push(c.r,c.g,c.b);};
@@ -174,5 +176,5 @@ export function fitCourtLinks({scene,base,lots,floorY,receivingStreets=false}){
    const v=floorY(x,z);if(v!==null&&!lotKeep(x,z))route.push([x,z,v]);
   }
  }
- return {visualOnly:true,receipts,originalPointChecks:route.length,visualLiftChecks:checks,maxLift,...(receivingStreets?{receivingStreets:true}:{}),leftAgainstOriginal:rejected,triangles:p.length/9,endWall:dressEnd({scene,base,floorY})};
+ return {visualOnly:true,receipts,originalPointChecks:route.length,visualLiftChecks:checks,maxLift,...(receivingStreets?{receivingStreets:true}:{}),leftAgainstOriginal:rejected,triangles:p.length/9,endWall:dressEnd({scene,base,floorY,terminalBearing})};
 }

@@ -1,0 +1,273 @@
+{
+  "scope": "Stable blind-bay framing and six diverse West Town corner audits; staged Chromium only.",
+  "nativeAssetSHA256": "a44a46cd472c11b2a37b78fbdeda7a6908b6e754af8f4a458a150fb395c0f2f5",
+  "routeProbeSamples": 1929,
+  "controlExactRgb": true,
+  "canonicalPortraitMatches": true,
+  "stableTerminalBearing": {
+    "used": true,
+    "bearing": {
+      "limits": [
+        -2.12,
+        2.12
+      ],
+      "jambs": 22,
+      "archBlocks": 18,
+      "maxProjection": 0.412,
+      "height": 3.81,
+      "originalClosedBayKept": true,
+      "sourceSamples": [
+        [
+          -8.942000381469727,
+          0.012000000104308128,
+          -36.31
+        ],
+        [
+          -9.092000381469727,
+          0.012000000104308017,
+          -36.31
+        ],
+        [
+          -9.222000381469726,
+          0.012000000104308128,
+          -36.31
+        ],
+        [
+          -8.942000381469727,
+          0.012000000104308128,
+          -35.96
+        ],
+        [
+          -9.092000381469727,
+          0.012000000104308128,
+          -35.96
+        ],
+        [
+          -9.222000381469726,
+          0.012000000104308128,
+          -35.96
+        ],
+        [
+          -8.942000381469727,
+          0.012000000104308128,
+          -34.31
+        ],
+        [
+          -9.092000381469727,
+          0.012000000104308128,
+          -34.31
+        ],
+        [
+          -9.222000381469726,
+          0.012000000104308128,
+          -34.31
+        ],
+        [
+          -8.942000381469727,
+          0.012000000104308128,
+          -32.660000000000004
+        ],
+        [
+          -9.092000381469727,
+          0.012000000104308017,
+          -32.660000000000004
+        ],
+        [
+          -9.222000381469726,
+          0.012000000104308128,
+          -32.660000000000004
+        ],
+        [
+          -8.942000381469727,
+          0.012000000104308017,
+          -32.31
+        ],
+        [
+          -9.092000381469727,
+          0.012000000104308128,
+          -32.31
+        ],
+        [
+          -9.222000381469726,
+          0.012000000104308128,
+          -32.31
+        ]
+      ]
+    },
+    "originalWallX": [
+      -8.600000381469727,
+      -8.600000381469727
+    ],
+    "floor": 0.012000000104308128,
+    "originalName": "east_south_walls_and_three_gates",
+    "height": 2.64,
+    "maximumVisualInsetIntoLane": 0.26,
+    "emitted": {
+      "oak": 164,
+      "limestone": 1144,
+      "iron": 24
+    }
+  },
+  "stableTerminalFrames": {
+    "desktop": {
+      "beforeSHA256": "c3f36381c110f602567376bb425dced8a9f7724e11e0ac5dd039b40ea73ea371",
+      "afterSHA256": "77864bac98d8bc684a78689317d9113bb290798db7db51da95935069c63969fd",
+      "changedRgbPixels": 29068
+    },
+    "portrait": {
+      "beforeSHA256": "75603d9871f8d9a99c0b4f83c9adf0768e636cfbcab921a4e5bae1b1541ae13e",
+      "afterSHA256": "bf01ffde3fa2330efe7b3102dbb2aecf6a56a8010d79dd93b77841063fe9737d",
+      "changedRgbPixels": 30551
+    }
+  },
+  "stableVisualReview": {
+    "observation": "Stable's lane now ends on a wider arch with tapered stone feet rather than a tiny opening cut into an uninterrupted curtain wall. The old panel remains visibly closed. The blank courses left and right, and the uniform approach paving, still need the bigger foreground-to-wall pass.",
+    "gradeDecision": "No existing Stable score was promoted. Separately, three previously ungraded corner views could be rated below tier; three remain ungraded because both fa\u00e7ades and thresholds could not be seen."
+  },
+  "cornerAudit": {
+    "lot-11-south-west": {
+      "grade": null,
+      "reason": "The side wall fills the phone view, and the opposite frontage masks the lower corner. Need a wider public sightline.",
+      "terrainSupported": true,
+      "pose": {
+        "eye": [
+          -122.15071680556504,
+          1.712000000104308,
+          -46.276705268547275
+        ],
+        "aim": [
+          -118.27,
+          3.12,
+          -47.23
+        ],
+        "f": 64,
+        "support": 0.012000000104308128,
+        "reach": 3.8,
+        "offset": 2.07
+      },
+      "desktopSHA256": "7e5854f77d5432fcaedc7d24de5a9f06f48379af37eaf96183092f1b9e23e441",
+      "portraitSHA256": "2f6f9bb3909fbb04244624ceb92d37c11d9b65b6c676968ae615a49024b57467"
+    },
+    "lot-12-north-east": {
+      "grade": 4.7,
+      "reason": "Timber bracing and the projecting upper storey give the corner rhythm. The plain exterior curtain and abrupt grass edge still make the street look unfinished.",
+      "terrainSupported": true,
+      "pose": {
+        "eye": [
+          -92.2824855787278,
+          1.7900000035762786,
+          -65.7175144212722
+        ],
+        "aim": [
+          -98.73,
+          3.12,
+          -59.27
+        ],
+        "f": 64,
+        "support": 0.09000000357627869,
+        "reach": 9.5,
+        "offset": 0
+      },
+      "desktopSHA256": "0db35843aff152aeaa73d9009a940abac4584f0149f1aebdf43fff3b9dff69f3",
+      "portraitSHA256": "e35a41815f20fe4153f6ba73ecdbafeece1aff06b6cee32d888d598f0a79a1f3"
+    },
+    "lot-15-north-west": {
+      "grade": 4.4,
+      "reason": "The corner silhouette and entry are clear, but the upper roof edge looks detached and the long stone return meets empty grass without a transition.",
+      "terrainSupported": true,
+      "pose": {
+        "eye": [
+          -97.7175144212722,
+          1.7900000035762786,
+          -65.7175144212722
+        ],
+        "aim": [
+          -91.27,
+          3.12,
+          -59.27
+        ],
+        "f": 64,
+        "support": 0.09000000357627869,
+        "reach": 9.5,
+        "offset": 0
+      },
+      "desktopSHA256": "e427af5792c91b93477fe906cc69d499c9ce50896073b5ab32600b10b450eb33",
+      "portraitSHA256": "2ba37f626a6de1375762cbc9efa2b4807da2f4ad69d56d864d1747549f1a508e"
+    },
+    "lot-28-south-west": {
+      "grade": null,
+      "reason": "The supported seat shows the upper corner but cuts off the ground and threshold in both layouts. Need a farther lane view.",
+      "terrainSupported": true,
+      "pose": {
+        "eye": [
+          -113.90918830920369,
+          1.7719999969005584,
+          33.90918830920368
+        ],
+        "aim": [
+          -112.27,
+          3.12,
+          32.27
+        ],
+        "f": 64,
+        "support": 0.07199999690055847,
+        "reach": 2.7,
+        "offset": 0
+      },
+      "desktopSHA256": "1b29e58469ca05ecfb826c35cd127a29e9a1b30e16cb9a2379244e2f5e301472",
+      "portraitSHA256": "a0ab989f2b6ea59693872d5d787761b4d8b5acf97dbe9aecad92cbc84b07dbf1"
+    },
+    "lot-30-north-west": {
+      "grade": null,
+      "reason": "The steep supported view reveals the upper corner, not how the two walls meet the street. Need a second street-height position.",
+      "terrainSupported": true,
+      "pose": {
+        "eye": [
+          -115.90918830920369,
+          1.7719999969005584,
+          34.09081169079632
+        ],
+        "aim": [
+          -114.27,
+          3.12,
+          35.73
+        ],
+        "f": 64,
+        "support": 0.07199999690055847,
+        "reach": 2.7,
+        "offset": 0
+      },
+      "desktopSHA256": "8829893eb250c811ac917707f19b8dc91706b274355fced097e4bc3bb6124e24",
+      "portraitSHA256": "d22496b2d0d9605e495c1c06093a61bbd2c5b5481ff04a31bbcdba4432a05f1e"
+    },
+    "lot-32-south-east": {
+      "grade": 4.8,
+      "reason": "The stone gateway and projecting timber floor form a strong corner. Pale ground at the wall and the stark outer slope still break the composition.",
+      "terrainSupported": true,
+      "pose": {
+        "eye": [
+          -92.2824855787278,
+          1.6999999999999997,
+          65.7175144212722
+        ],
+        "aim": [
+          -98.73,
+          3.0749999999999997,
+          59.27
+        ],
+        "f": 64,
+        "support": -1.1102230246251565e-16,
+        "reach": 9.5,
+        "offset": 0
+      },
+      "desktopSHA256": "44e9947d976f200c8b0d93da737c8a58555628ea22172adac1b4d2adef3c4d15",
+      "portraitSHA256": "9e804f464733bfd1c291df21c4e94fc64dec37ca5c7368456cfe844b2fa79d61"
+    }
+  },
+  "coverage": {
+    "total": 422,
+    "belowFive": 229,
+    "ungraded": 193,
+    "cleared": 0
+  }
+}

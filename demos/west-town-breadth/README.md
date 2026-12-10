@@ -1762,3 +1762,10 @@ curving forks over the court; the pear has a narrower, more upright crown.
 Tapered leaflets follow the shoots, leaving uneven lighting gaps instead
 of forming disconnected balls. The bed, lane support and collision stay
 unchanged.
+
+### Stable terminal frame and corner audit (W220)
+With `&stable-terminal-bearing`, tapered ashlar feet and a broader
+outer arch frame the blind Stable service recess. The original door
+and traversal asset stay unchanged. The corner audit separately
+records current supported views in wards where visual assessment was
+pending; a partly hidden face still does not count as graded.

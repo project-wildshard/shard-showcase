@@ -1,0 +1,17 @@
+import assert from 'node:assert/strict';
+import * as T from 'three';
+import {drafter} from './rebuilt-block.mjs';
+import {finishStableTerminalBearing} from './stable-terminal-bearing.mjs';
+const t=new T.Matrix4().makeRotationY(-Math.PI/2).setPosition(-8.35,.012,-34.31);
+const floorY=(x,z)=>.012+.004*Math.sin(x*z);
+const d=drafter(),q=finishStableTerminalBearing({d,t,floorY});
+assert.equal(q.jambs,22);
+assert.equal(q.archBlocks,18);
+assert.equal(q.sourceSamples.length,15);
+assert.ok(q.sourceSamples.every(([x,y,z])=>floorY(x,z)===y));
+assert.ok(q.height<4&&q.maxProjection<.42&&q.originalClosedBayKept);
+const g=new T.Group();d.attach(g);g.updateMatrixWorld(true);
+const mesh=g.children[0],tip=new T.Vector3(-9.40,1.22,-34.31),inward=new T.Vector3(1,0,0);
+const ray=new T.Raycaster(tip,inward);
+assert.equal(ray.intersectObject(mesh,false).length,0,'The frame must not block the original center of the blind bay');
+console.log(JSON.stringify(q));
