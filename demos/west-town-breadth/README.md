@@ -1731,3 +1731,11 @@ the upper story a clear hierarchy. Stable's coach court gets a narrow
 drain and fitted unloading flags transitioning into larger turning flags.
 The paving follows the original bearing surface; no source collision,
 terrain, or carriage opening changes.
+
+### Continuous footing at West Gate and South Cross (W216)
+`&continuous-footing` traces the original terrain beneath four ribbons.
+On West Gate's outside approach, gravel fades into dry verge along both
+sides of the carriageway. In South Cross, damp edge staining fades into
+the existing paving as it leads to the wash court. The original center
+lines and collision remain intact. The comparison is a staged visual
+review, not a playable terrain change.
