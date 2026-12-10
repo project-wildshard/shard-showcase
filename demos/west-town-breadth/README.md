@@ -1441,3 +1441,9 @@ Matched evidence and geometry/material audit: rope-loft-south-works-proof.json.
 Add &exchange-workfloor-verges to the preceding joined review checkpoints. Replace the stock unconnected south windows with a shallow workfloor ribbon, true recessed glazing, a continuous lead hood and fitted stone bearings. Close all four exposed gable verge runs without raising the ridge. Keep lower arcade, doors and collision.
 
 Matched evidence and geometry/material audit: exchange-workfloor-verges-proof.json.
+
+### W179 Fit a continuous stone apron in the Joinery’s open courtyard
+
+Add &joinery-work-apron to the preceding joined review checkpoints. Close the broad bare ground patch between the old paved runs with fitted flags and a drainage course seated on the original grade. Keep the original foundation and route untouched.
+
+Matched evidence and geometry/material audit: joinery-work-apron-proof.json.
