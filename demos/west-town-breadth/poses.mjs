@@ -1,4 +1,8 @@
 export const poses={
+ 'notice-feats-front':{eye:[-53.57,1.79,6.93],aim:[-54,2.36,11.74],f:61},
+ 'notice-contract-front':{eye:[-27.13,1.79,11.54],aim:[-26,2.37,16.74],f:66},
+ 'notice-trophy-front':{eye:[-40.48,1.79,10.76],aim:[-42,2.43,17.74],f:66},
+ 'notice-quest-front':{eye:[-35.4,1.79,-11.2],aim:[-36,2.36,-16.74],f:65},
  'pump-north-oblique':{eye:[-57.0,1.77,14.97],aim:[-49.1,2.55,20.40],f:63},
  'range42-north-clear':{eye:[-26.0,1.79,13.4],aim:[-20.6,2.88,20.40],f:72},
  'range42-north-east':{eye:[-12.6,1.77,13.9],aim:[-19.2,2.92,20.4],f:65},

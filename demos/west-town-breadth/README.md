@@ -1083,3 +1083,9 @@ Matched browser evidence: pump-north-front-proof.json.
 Add &arms-east-return after the preceding joined review checkpoints. Replace the flat east Arms shop face with a distinct pegged oak and lime upper room. Fit closed stock shutters into real recesses, keep the roof, neighboring faces, source route and native collision.
 
 Matched browser evidence: arms-east-return-proof.json.
+
+### W118 Original four notice-board fronts
+
+Add &service-board-fronts after the preceding joined review checkpoints. Replace the bright flat gameplay boards with oak, brass plaques and fitted parchment. Preserve the exact four original labels, positions, posts and native collision.
+
+Matched browser evidence: service-board-fronts-proof.json.
