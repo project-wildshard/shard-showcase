@@ -1,0 +1,247 @@
+{
+  "scope": "bankFinish",
+  "unchangedTownFloorSamples": 1929,
+  "evidence": "matched player-height Chromium and independently repeated original portrait renderer; staged review only",
+  "captures": {
+    "desktop": {
+      "measurements": {
+        "counts": {
+          "rock": 50,
+          "tower": 6,
+          "track": 3,
+          "grass": 3
+        },
+        "materials": {
+          "rock": [
+            "CLIMB cliff",
+            "CLIMB light",
+            "CLIMB moss",
+            "CLIMB shadow",
+            "CLIMB slate",
+            "Graphite seams 1",
+            "Graphite seams 1.001",
+            "Graphite seams 2",
+            "Graphite seams 2.001",
+            "Graphite seams 3",
+            "Graphite seams 3.001",
+            "Graphite seams 4",
+            "Graphite seams 4.001",
+            "Ochre sandstone 1",
+            "Ochre sandstone 1.001",
+            "Ochre sandstone 2",
+            "Ochre sandstone 2.001",
+            "Ochre sandstone 3",
+            "Ochre sandstone 3.001",
+            "Ochre sandstone 4",
+            "Ochre sandstone 4.001",
+            "Ochre sandstone 5",
+            "Ochre sandstone 5.001",
+            "Ochre sandstone 6",
+            "Ochre sandstone 6.001"
+          ],
+          "tower": [
+            "Concrete footing",
+            "Light turquoise edges",
+            "Orange painted edge",
+            "Signal orange powdercoat",
+            "Teal anodized rails",
+            "Textured gray deck panels"
+          ],
+          "track": [
+            "CLIMB earth \u00b7 Continuous gate paving",
+            "CLIMB sand \u00b7 Continuous gate paving",
+            "ZIP town path \u00b7 Continuous gate paving"
+          ],
+          "grass": [
+            "meadow \u00b7 Continuous gate paving \u00b7 outer verge grass"
+          ]
+        },
+        "sourcePositionsUnchanged": true,
+        "sourceTransformsUnchanged": true,
+        "sourceCollisionUnchanged": true,
+        "visibleFootpathUnchanged": true,
+        "grappleSignalColorsRetained": true,
+        "variants": 35
+      },
+      "views": [
+        {
+          "view": "west-gate-inner-run",
+          "seat": {
+            "name": "west-gate-inner-run",
+            "eye": [
+              -116,
+              1.772,
+              0.8
+            ],
+            "target": [
+              -127.8,
+              2.24,
+              -1.8
+            ],
+            "ground": 0.0560000017285347
+          },
+          "beforeSha256": "143647f6ce2677c7ed0414300d5a56cdfa0e40695b1eea9c44f872c547c78e79",
+          "afterSha256": "3a884ba316da98786a31422e76ac46804a6d88637dc6584a79beca745bbc762a"
+        },
+        {
+          "view": "west-crag-crossing",
+          "seat": {
+            "name": "west-crag-crossing",
+            "eye": [
+              -159.15,
+              1.73,
+              5.6
+            ],
+            "target": [
+              -198,
+              5.65,
+              21
+            ],
+            "ground": 0
+          },
+          "beforeSha256": "1e3c54b5bd88cf09ebf9844899e2115d0d6686237c2e37d0d8ccfe3a8add45c6",
+          "afterSha256": "7e8162599ce54bfff1b99776c91cf6a4f367cf69a9351c53bb442f8fe7b93239"
+        },
+        {
+          "view": "west-tower-approach",
+          "seat": {
+            "name": "west-tower-approach",
+            "eye": [
+              -153.2,
+              1.7,
+              -3.2
+            ],
+            "target": [
+              -215,
+              12.5,
+              -28.6
+            ],
+            "ground": 0
+          },
+          "beforeSha256": "6782c8a53a14c6075b43fba19e9ca25b7a443aa80e1d9b620bd1a75d9da71a74",
+          "afterSha256": "05d763460a41d81800177775ee592294fc888f13a4912a8efd5fd7c6973d0757"
+        }
+      ]
+    },
+    "portrait": {
+      "measurements": {
+        "counts": {
+          "rock": 50,
+          "tower": 6,
+          "track": 3,
+          "grass": 3
+        },
+        "materials": {
+          "rock": [
+            "CLIMB cliff",
+            "CLIMB light",
+            "CLIMB moss",
+            "CLIMB shadow",
+            "CLIMB slate",
+            "Graphite seams 1",
+            "Graphite seams 1.001",
+            "Graphite seams 2",
+            "Graphite seams 2.001",
+            "Graphite seams 3",
+            "Graphite seams 3.001",
+            "Graphite seams 4",
+            "Graphite seams 4.001",
+            "Ochre sandstone 1",
+            "Ochre sandstone 1.001",
+            "Ochre sandstone 2",
+            "Ochre sandstone 2.001",
+            "Ochre sandstone 3",
+            "Ochre sandstone 3.001",
+            "Ochre sandstone 4",
+            "Ochre sandstone 4.001",
+            "Ochre sandstone 5",
+            "Ochre sandstone 5.001",
+            "Ochre sandstone 6",
+            "Ochre sandstone 6.001"
+          ],
+          "tower": [
+            "Concrete footing",
+            "Light turquoise edges",
+            "Orange painted edge",
+            "Signal orange powdercoat",
+            "Teal anodized rails",
+            "Textured gray deck panels"
+          ],
+          "track": [
+            "CLIMB earth \u00b7 Continuous gate paving",
+            "CLIMB sand \u00b7 Continuous gate paving",
+            "ZIP town path \u00b7 Continuous gate paving"
+          ],
+          "grass": [
+            "meadow \u00b7 Continuous gate paving \u00b7 outer verge grass"
+          ]
+        },
+        "sourcePositionsUnchanged": true,
+        "sourceTransformsUnchanged": true,
+        "sourceCollisionUnchanged": true,
+        "visibleFootpathUnchanged": true,
+        "grappleSignalColorsRetained": true,
+        "variants": 35
+      },
+      "views": [
+        {
+          "view": "west-gate-inner-run",
+          "seat": {
+            "name": "west-gate-inner-run",
+            "eye": [
+              -116,
+              1.772,
+              0.8
+            ],
+            "target": [
+              -127.8,
+              2.24,
+              -1.8
+            ],
+            "ground": 0.0560000017285347
+          },
+          "beforeSha256": "2ff0f22c2d4e43030695916fcba8a6119fdf3b7296c8af238437ff3630623853",
+          "afterSha256": "7716408d13ec966a6ccd915ccbd86eb717ad31ed26cf68c16f9c37485e08ba49"
+        },
+        {
+          "view": "west-crag-crossing",
+          "seat": {
+            "name": "west-crag-crossing",
+            "eye": [
+              -159.15,
+              1.73,
+              5.6
+            ],
+            "target": [
+              -198,
+              5.65,
+              21
+            ],
+            "ground": 0
+          },
+          "beforeSha256": "9a9ed2d85b8f23bde37bbac090bc92083ffe767655b53bd43faaf2cfcede669e",
+          "afterSha256": "fb58eb6ad71b5c7b7e42b28a1e6f3b18118684360555ef55bc1a066d5ee15ea2"
+        },
+        {
+          "view": "west-tower-approach",
+          "seat": {
+            "name": "west-tower-approach",
+            "eye": [
+              -153.2,
+              1.7,
+              -3.2
+            ],
+            "target": [
+              -215,
+              12.5,
+              -28.6
+            ],
+            "ground": 0
+          },
+          "beforeSha256": "a359367caaeadc4d28226127068f42e3235146bc7847fc391732ad3f4bf476eb",
+          "afterSha256": "97181a6557952682f8b2ff5821730954da2b968fe61db3ab5e18493cf3370966"
+        }
+      ]
+    }
+  }
+}

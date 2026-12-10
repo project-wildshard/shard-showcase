@@ -1257,3 +1257,9 @@ Matched scene evidence: west-gate-carriageway-proof.json.
 Add &trade-eave-bearings to the preceding joined review checkpoints. Close the gaps between existing walls and roof decks with joined, stepped timber soffits, heel bearing and fascia for the sawyer, market exchange, fountain and reservoir. Remove the matching duplicate gable triangles that caused stipple on three roofs. Original roof ridge, playable floor, doors, walls and collision unchanged.
 
 Matched evidence and geometry/material audit: trade-eave-bearings-proof.json.
+
+### W147 Stratified stone and weathered track at the West outworks
+
+Add &west-outworks-surface to the preceding joined review checkpoints. bankFinish
+
+Matched evidence and geometry/material audit: west-outworks-surface-proof.json.
