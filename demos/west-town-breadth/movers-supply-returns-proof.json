@@ -1,0 +1,130 @@
+{
+  "scope": "Rebuild the north wheelwright and south sailmaker returns as inset supply bays, upper timber siding and deep central doors. Keep the current lot boundaries, service frontages and native collision.",
+  "proof": "Matched ground-supported Chromium views. Desktop 1280\u00d7740; phone shape 390\u00d7760. Not native gameplay.",
+  "views": [
+    {
+      "layout": "desktop",
+      "measurements": [
+        {
+          "side": "north",
+          "lot": 14,
+          "reveals": 9,
+          "doorU": 0,
+          "maxProjection": 0.218
+        },
+        {
+          "side": "south",
+          "lot": 19,
+          "reveals": 3,
+          "doorU": 0,
+          "maxProjection": 0.218
+        }
+      ],
+      "sourceRouteFloorSamples": 1929,
+      "frames": [
+        {
+          "key": "movers-supply-14",
+          "seat": {
+            "name": "movers-supply-14",
+            "eye": [
+              -95,
+              1.77,
+              -50.6
+            ],
+            "target": [
+              -104.7,
+              2.7,
+              -45.1
+            ],
+            "ground": 0.07000000029802322
+          },
+          "beforeSha256": "cdbff0cde33db85dcdf40c88bda3d990048f5fcb9e6fd8256dfbdb0b8b0549a1",
+          "afterSha256": "84f3ce67d81352465abd8c25dba5b883e14ed3dab605527db5188cedc445a071",
+          "identical": false
+        },
+        {
+          "key": "movers-supply-19",
+          "seat": {
+            "name": "movers-supply-19",
+            "eye": [
+              -96,
+              1.77,
+              -29.4
+            ],
+            "target": [
+              -85.9,
+              2.82,
+              -36.4
+            ],
+            "ground": 0.07000000029802322
+          },
+          "beforeSha256": "e25eb5c6683dec3681f6bedce1c1c4943150ea8cbf2d03326915202c29923995",
+          "afterSha256": "5aaba6d785a96409405d952fc90b3d8122c9361c5d7b7b67de4b7dfe7c77b760",
+          "identical": false
+        }
+      ]
+    },
+    {
+      "layout": "portrait",
+      "measurements": [
+        {
+          "side": "north",
+          "lot": 14,
+          "reveals": 9,
+          "doorU": 0,
+          "maxProjection": 0.218
+        },
+        {
+          "side": "south",
+          "lot": 19,
+          "reveals": 3,
+          "doorU": 0,
+          "maxProjection": 0.218
+        }
+      ],
+      "sourceRouteFloorSamples": 1929,
+      "frames": [
+        {
+          "key": "movers-supply-14",
+          "seat": {
+            "name": "movers-supply-14",
+            "eye": [
+              -95,
+              1.77,
+              -50.6
+            ],
+            "target": [
+              -104.7,
+              2.7,
+              -45.1
+            ],
+            "ground": 0.07000000029802322
+          },
+          "beforeSha256": "efc691aa5bba7c1fd2c2228e3655ff3423f79168fdbdf903bf9a28586f1590e5",
+          "afterSha256": "7b2be31ad66c25375752dce50fb6fbe5306f80e21b3fb192a4e983f80ba0fae4",
+          "identical": false
+        },
+        {
+          "key": "movers-supply-19",
+          "seat": {
+            "name": "movers-supply-19",
+            "eye": [
+              -96,
+              1.77,
+              -29.4
+            ],
+            "target": [
+              -85.9,
+              2.82,
+              -36.4
+            ],
+            "ground": 0.07000000029802322
+          },
+          "beforeSha256": "76bb48632efae5fc1659f253d69746a31fa5075570ebecbf899b9abc2025e73d",
+          "afterSha256": "6455a384a169f40f625ebe241dcc6a46943374d4260177375760b0afebcec69c",
+          "identical": false
+        }
+      ]
+    }
+  ]
+}

@@ -110,7 +110,7 @@ W0b-LOT-13,house 13,house,-119.5,1.7,-40.75,north-east,matched original supporte
 W0b-LOT-13,house 13,house,-119.5,1.7,-40.75,south-east,staged player-height; one survey angle,west-town-breadth/lot-survey-proof.json:lot-13-south-east desktop,west-town-breadth/lot-survey-proof.json:lot-13-south-east portrait,4,5,"sampled, below tier"
 W0b-LOT-13,house 13,house,-119.5,1.7,-40.75,south-west,to verify,,,,5,unreviewed
 W0b-LOT-13,house 13,house,-119.5,1.7,-40.75,north-west,to verify,,,,5,unreviewed
-W0b-LOT-14,house 14,house,-105.5,1.7,-40.75,north,staged supported street-level view; direct facade ray,west-town-breadth/street-sightlines-proof.json:street-lot-14-north desktop,west-town-breadth/street-sightlines-proof.json:street-lot-14-north portrait,3.5,5,"sampled, below tier"
+W0b-LOT-14,house 14,house,-105.5,1.7,-40.75,north,matched player-height Chromium on original supported ground; not native gameplay,west-town-breadth/movers-supply-returns-proof.json:movers-supply-14 desktop,west-town-breadth/movers-supply-returns-proof.json:movers-supply-14 portrait,4.2,5,"sampled, below tier"
 W0b-LOT-14,house 14,house,-105.5,1.7,-40.75,east,staged supported street-level view; direct facade ray,west-town-breadth/street-sightlines-proof.json:street-lot-14-east desktop,west-town-breadth/street-sightlines-proof.json:street-lot-14-east portrait,3.5,5,"sampled, below tier"
 W0b-LOT-14,house 14,house,-105.5,1.7,-40.75,south,staged view of closed renovated wall and surround,west-town-breadth/thresholds-proof.json:street-lot-14-south desktop,west-town-breadth/thresholds-proof.json:street-lot-14-south portrait,4.0,5,"sampled, below tier"
 W0b-LOT-14,house 14,house,-105.5,1.7,-40.75,west,to verify,,,,5,unreviewed
@@ -153,7 +153,7 @@ W0b-LOT-18,house 18,house,-47.0,1.7,-53.75,south-west,to verify,,,,5,unreviewed
 W0b-LOT-18,house 18,house,-47.0,1.7,-53.75,north-west,to verify,,,,5,unreviewed
 W0b-LOT-19,house 19,house,-85.5,1.7,-40.75,north,staged sightline still too crowded or obstructed for grade,west-town-breadth/remaining-faces-proof.json:street-lot-19-north desktop,west-town-breadth/remaining-faces-proof.json:street-lot-19-north portrait,,5,unreviewed
 W0b-LOT-19,house 19,house,-85.5,1.7,-40.75,east,to verify,,,,5,unreviewed
-W0b-LOT-19,house 19,house,-85.5,1.7,-40.75,south,staged supported street-level view; direct facade ray,west-town-breadth/street-sightlines-proof.json:street-lot-19-south desktop,west-town-breadth/street-sightlines-proof.json:street-lot-19-south portrait,3.5,5,"sampled, below tier"
+W0b-LOT-19,house 19,house,-85.5,1.7,-40.75,south,matched player-height Chromium on original supported ground; not native gameplay,west-town-breadth/movers-supply-returns-proof.json:movers-supply-19 desktop,west-town-breadth/movers-supply-returns-proof.json:movers-supply-19 portrait,4.3,5,"sampled, below tier"
 W0b-LOT-19,house 19,house,-85.5,1.7,-40.75,west,staged supported street-level view; direct facade ray,west-town-breadth/street-sightlines-proof.json:street-lot-19-west desktop,west-town-breadth/street-sightlines-proof.json:street-lot-19-west portrait,3.8,5,"sampled, below tier"
 W0b-LOT-19,house 19,house,-85.5,1.7,-40.75,north-east,to verify,,,,5,unreviewed
 W0b-LOT-19,house 19,house,-85.5,1.7,-40.75,south-east,to verify,,,,5,unreviewed

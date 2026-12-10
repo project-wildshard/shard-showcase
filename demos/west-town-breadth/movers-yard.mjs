@@ -1,3 +1,4 @@
+import {supplyFront} from './movers-supply-fronts.mjs';
 import * as T from 'three';
 import {drafter,frontWall,prism,roof,surf,tag} from './rebuilt-block.mjs';
 
@@ -181,8 +182,8 @@ function cartway(d,floorY) {
  return {count,bedPanels,samples,maxRaise:.029,bounds:[x0,z0,x1,z1]};
 }
 
-export function rebuildMoversYard({scene,base,lots,floorY}){
- const ids=new Set(yards.map(t=>t.id)),counts=new Map(),meshes=[],receipts=[];
+export function rebuildMoversYard({scene,base,lots,floorY,supplyReturns=false}){
+ const ids=new Set(yards.map(t=>t.id)),counts=new Map(),meshes=[],receipts=[],supplyFaces=[];
  base.traverse(o=>{if(!o.isMesh)return;const id=tag(o,base);if(ids.has(id)){counts.set(id,(counts.get(id)??0)+1);meshes.push(o);}});
  if(counts.size!==4)throw Error('Missing source Movers lots');
  const d=drafter();
@@ -192,7 +193,8 @@ export function rebuildMoversYard({scene,base,lots,floorY}){
    ['north',Math.PI,cx,l.z0+.40,w],['south',0,cx,l.z1-.40,w],['east',Math.PI*.5,l.x1-.40,cz,k],['west',-Math.PI*.5,l.x0+.40,cz,k]
   ]) {
    const t=new T.Matrix4().makeRotationY(r).setPosition(x,0,z);
-   if(face===house.face)timberHall(d,house,width,l.h,t);
+   if(supplyReturns&&((house.id===14&&face==='north')||(house.id===19&&face==='south'))) supplyFaces.push(supplyFront(d,t,house,width,l.h));
+   else if(face===house.face)timberHall(d,house,width,l.h,t);
    else frontWall(d,width,l.h,t,house,{doors:face==='north'||face==='south',short:face==='east'||face==='west',back:face==='north'});
   }
   roof(d,{...house,seatChimney:true},l.h,w,k,new T.Matrix4().makeTranslation(cx,0,cz));
@@ -221,5 +223,5 @@ export function rebuildMoversYard({scene,base,lots,floorY}){
  const pavement=cartway(d,floorY);
  const g=new T.Group();g.name='Movers Gate trades and open cartway';
  const triangles=d.attach(g);meshes.forEach(o=>o.visible=false);scene.add(g);
- return {lots:receipts,pavement,protectedGround,shoulders,triangles,originalMeshes:meshes.length,nativeGeometryChanged:false,collidersChanged:false,overheadCrossingAdded:false};
+ return {...(supplyReturns?{supplyFaces}:{}),lots:receipts,pavement,protectedGround,shoulders,triangles,originalMeshes:meshes.length,nativeGeometryChanged:false,collidersChanged:false,overheadCrossingAdded:false};
 }

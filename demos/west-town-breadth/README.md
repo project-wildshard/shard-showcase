@@ -911,3 +911,9 @@ Paired photos and measured original floor support are recorded in `service-board
 Add `&east-shoulders` in checkpoint order for the joined town review. Replace two uniform sidewalk strips with low fitted setts, mortar and discrete drain covers. Keep door, street, and native collider positions.
 
 Paired photos and measured original floor support are recorded in `east-shoulders-proof.json`.
+
+### W89 Movers supply returns
+
+Add `&movers-supply-returns` in checkpoint order for the joined town review. Rebuild the north wheelwright and south sailmaker returns as inset supply bays, upper timber siding and deep central doors. Keep the current lot boundaries, service frontages and native collision.
+
+Paired photos and measured original floor support are recorded in `movers-supply-returns-proof.json`.
