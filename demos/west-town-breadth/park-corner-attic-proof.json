@@ -1,0 +1,131 @@
+{
+  "scope": "Rebuild the Park south and east attic zones above the original oriels. Fitted stone reveals and joined lead shoulders replace stock upper windows while keeping source roof profile, walls below, original lane and collision.",
+  "unchangedTownFloorSamples": 1929,
+  "evidence": "matched player-height Chromium and independently repeated original portrait renderer; staged review only",
+  "captures": {
+    "desktop": {
+      "measurements": [
+        {
+          "side": "south",
+          "openings": 3,
+          "glazing": 10,
+          "louvres": 14,
+          "closedBacking": true,
+          "oldDoorAndRoofKept": true,
+          "maxProjection": 0.312
+        },
+        {
+          "side": "east",
+          "openings": 3,
+          "glazing": 16,
+          "louvres": 7,
+          "closedBacking": true,
+          "oldDoorAndRoofKept": true,
+          "maxProjection": 0.312
+        }
+      ],
+      "views": [
+        {
+          "view": "park30-south-east-loft",
+          "seat": {
+            "name": "park30-south-east-loft",
+            "eye": [
+              -92.18751083189721,
+              1.7700000002980232,
+              57.706601717798215
+            ],
+            "target": [
+              -99.7,
+              5.7,
+              46.8
+            ],
+            "ground": 0.07000000029802322
+          },
+          "beforeSha256": "70fbfd8f53de6cac8b13cb69b1e4d705cd963ff7e7cfdf88cb19c8498b041e56",
+          "afterSha256": "593830b0fb90330146b9b92f4b5446f13493de66df8169af847faa83cac988cf"
+        },
+        {
+          "view": "park30-east-walk",
+          "seat": {
+            "name": "park30-east-walk",
+            "eye": [
+              -88.5,
+              1.712,
+              48.85
+            ],
+            "target": [
+              -99,
+              3.22,
+              44.165
+            ],
+            "ground": 0.012000000104308128
+          },
+          "beforeSha256": "7202f319eb0b26d9751d4643c8f3277f9967c47be7d7aa19ed8a3e518b438b75",
+          "afterSha256": "7b1268c6457a1382e089aa757962ee798aef2acac977f2c3eef142fee3480df8"
+        }
+      ]
+    },
+    "portrait": {
+      "measurements": [
+        {
+          "side": "south",
+          "openings": 3,
+          "glazing": 10,
+          "louvres": 14,
+          "closedBacking": true,
+          "oldDoorAndRoofKept": true,
+          "maxProjection": 0.312
+        },
+        {
+          "side": "east",
+          "openings": 3,
+          "glazing": 16,
+          "louvres": 7,
+          "closedBacking": true,
+          "oldDoorAndRoofKept": true,
+          "maxProjection": 0.312
+        }
+      ],
+      "views": [
+        {
+          "view": "park30-south-east-loft",
+          "seat": {
+            "name": "park30-south-east-loft",
+            "eye": [
+              -92.18751083189721,
+              1.7700000002980232,
+              57.706601717798215
+            ],
+            "target": [
+              -99.7,
+              5.7,
+              46.8
+            ],
+            "ground": 0.07000000029802322
+          },
+          "beforeSha256": "6acdaed146d8412ac97443d40881d069c4de4b4f0b3b3de72085ba93b80f2e01",
+          "afterSha256": "511aa9fa748ffd90f00259eeaf6638f4c1fca315e7ea5df108738321d6bfbc59"
+        },
+        {
+          "view": "park30-east-walk",
+          "seat": {
+            "name": "park30-east-walk",
+            "eye": [
+              -88.5,
+              1.712,
+              48.85
+            ],
+            "target": [
+              -99,
+              3.22,
+              44.165
+            ],
+            "ground": 0.012000000104308128
+          },
+          "beforeSha256": "72d7b56c0fea0338b3cc966d8dcaab250fb9d15e30ae72e3cf1fd334e9707adb",
+          "afterSha256": "e4e4391283ad7e15e6ba4c8630280e50bdb5b94e64420bdf28e296e68f8ae614"
+        }
+      ]
+    }
+  }
+}

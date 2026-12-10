@@ -1,3 +1,4 @@
+import {buildParkCornerAttic} from './park-corner-attic.mjs';
 import * as T from 'three';
 const C=h=>new T.Color(h),v=([x,y])=>new T.Vector2(x,y);
 const rng=a=>{const r=Math.sin(a*21.449+10.55)*14956.984;return r-Math.floor(r);};
@@ -7,7 +8,7 @@ function wall(d,t,span,y0,y1,z,m,tone,holes=[]){
  for(const h of holes)q.holes.push(new T.Path(h.map(v)));
  d.add(m,new T.ExtrudeGeometry(q,{depth:.32,bevelEnabled:false}).translate(0,0,z-.32),tone,t,.021);
 }
-export function parkDryingOriel({d,t,w,h,prism,surf}){
+export function parkDryingOriel({d,t,w,h,prism,surf,cornerAttic=false}){
  const base=3.49,lo=4.22,hi=9.27,lim=w*.5,wing=w*.319,outer=.263,inner=-.078,offset=.63;
  const oak=C('#51463a'),sage=C('#737c67'),warm=C('#a79272'),ash=C('#ae9d82'),dim=C('#4a5a55');
  // The behind-shop drying floor is one tall warped bay. Leave the
@@ -26,10 +27,10 @@ export function parkDryingOriel({d,t,w,h,prism,surf}){
    box('oak',0,hi+.049,.027,w+.23,.138,.194,oak,tf);
   }
  }
- wall(d,t,w,hi,h,-.035,'plaster',warm,[quad(-.85,.85,10.33,11.44)]);
+ if(!cornerAttic)wall(d,t,w,hi,h,-.035,'plaster',warm,[quad(-.85,.85,10.33,11.44)]);
  wall(d,t,wing*2,base,lo,-.014,'limestone',ash);
- box('oak',0,10.88,-.265,1.74,1.15,.075,oak);
- for(let k=0;k<8;k++)box('oak',0,10.39+.129*k,-.19,1.62,.057,.093,sage.clone().multiplyScalar(.59+.19*rng(k+12)));
+ if(!cornerAttic){box('oak',0,10.88,-.265,1.74,1.15,.075,oak);
+ for(let k=0;k<8;k++)box('oak',0,10.39+.129*k,-.19,1.62,.057,.093,sage.clone().multiplyScalar(.59+.19*rng(k+12)));}
  const panels=[[-wing,inner,-wing+offset,outer],[-wing+offset,outer,wing-offset,outer],[wing-offset,outer,wing,inner]];
  box('oak',0,(lo+hi)*.5,-.441,wing*2,hi-lo+.088,.095,oak.clone().multiplyScalar(.68));
  const run=(y,z0,z1,height)=>{
@@ -72,5 +73,6 @@ export function parkDryingOriel({d,t,w,h,prism,surf}){
   const z=x=>inner+(outer-inner)*Math.min(1,(wing-Math.abs(x))/offset);
   d.add('tile',surf([a,hi+.054,-.054,b,hi+.052,-.054,a,hi-.07,z(a)+.036,b,hi-.071,z(b)+.038],[0,2,1,1,2,3]),C('#655b51').multiplyScalar(.86+.23*rng(i*45)),t,.017);
  }
- return {lot:30,face:'south',cantedPanels:3,glazedAndLouvredLights:18,outletUnderKept:true,roofKept:true,maxProjection:.356};
+ const attic=cornerAttic?buildParkCornerAttic({d,t,w,h,lower:hi,side:'south',prism,surf}):null;
+ return {lot:30,face:'south',cantedPanels:3,...(attic?{attic}:{}),glazedAndLouvredLights:18,outletUnderKept:true,roofKept:true,maxProjection:.356};
 }

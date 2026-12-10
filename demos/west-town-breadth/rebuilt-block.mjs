@@ -354,7 +354,7 @@ function fittingGround(d,floorY,clothCourt){
  return {bounds:[from,to,31.67,36.33],stones,gradeSamples:proof,authoredMaxRaise:.048,sourceBedGrid:[n,m]};
 }
 
-export function rebuildSouthWard({scene,base,lots,floorY,clothCourt=false,parkLaneHouses=false,twoServiceFaces=false,parkDrying=false,parkSoffit=false}){
+export function rebuildSouthWard({scene,base,lots,floorY,clothCourt=false,parkLaneHouses=false,twoServiceFaces=false,parkDrying=false,parkSoffit=false,parkCornerAttic=false}){
  const residents=new Map(),selected=[];
  base.traverse(o=>{if(!o.isMesh)return;const lot=tag(o,base);if(ids.has(lot)){selected.push(o);residents.set(lot,(residents.get(lot)??0)+1);}});
  if(residents.size!==4)throw Error('Exact original four lots not found');
@@ -365,12 +365,12 @@ export function rebuildSouthWard({scene,base,lots,floorY,clothCourt=false,parkLa
    ['north',Math.PI,cx,z.z0+.4,w],['south',0,cx,z.z1-.4,w],['east',Math.PI*.5,z.x1-.4,cz,k],['west',-Math.PI*.5,z.x0+.4,cz,k]
   ]){
    const T0=new T.Matrix4().makeRotationY(yaw).setPosition(x0,0,z0);
-   if(parkLaneHouses&&s.id===30&&side==='east')parkLaneWalls.push(parkLaneWall({d:q,t:T0,l:z,s,side,w:width,prism,surf}));
+   if(parkLaneHouses&&s.id===30&&side==='east')parkLaneWalls.push(parkLaneWall({d:q,t:T0,l:z,s,side,w:width,prism,surf,cornerAttic:parkCornerAttic}));
    else if(twoServiceFaces&&s.id===30&&side==='south'){
      const serviceFace=lowerServiceFaces(30,width,q,T0,prism);
      const works=parkDrying&&s.id===30;
      frontWall(q,width,works?3.49:z.h,T0,works?{...s,sets:[]}:s,{doors:true,back:true,serviceFace,foundation:()=>parkServiceFaces.push({side,...serviceFace.fit()})});
-     if(works)parkDryingFaces.push(parkDryingOriel({d:q,t:T0,w:width,h:z.h,prism,surf}));
+     if(works)parkDryingFaces.push(parkDryingOriel({d:q,t:T0,w:width,h:z.h,prism,surf,cornerAttic:parkCornerAttic}));
    }
    else frontWall(q,width,z.h,T0,s,{doors:side==='north'||side==='south',back:(s.front===1?side==='north':side==='south'),short:side==='east'||side==='west',shop:clothCourt&&side===(s.front===1?'south':'north')?shopOpening(s.id):null});
   }

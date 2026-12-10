@@ -1,3 +1,4 @@
+import {buildParkCornerAttic} from './park-corner-attic.mjs';
 import * as T from 'three';
 
 // The Park lane is bookended by a limewashed tall house with a shallow
@@ -11,13 +12,13 @@ function opening(x,b,half,y,rise){
  for(let j=0;j<=24;j++){const a=Math.PI*j/24;pts.push([x+half*Math.cos(a),y+rise*Math.sin(a)]);}
  return pts;
 }
-export function parkLaneWall({d,t,l,s,side,w,prism,surf}){
+export function parkLaneWall({d,t,l,s,side,w,prism,surf,cornerAttic=false}){
  const tall=s.id===30,h=l.h,expected=tall?'east':'north';
  if(side!==expected||Math.abs(w-(tall?10.7:12.2))>1e-7)throw Error('Park lane wall changed lot');
  const wall=C(tall?'#aba283':'#ab997d'),stone=C(tall?'#85846f':'#948570'),
   dress=C(tall?'#aaa890':'#b8a489'),oak=C(tall?'#515b4a':'#594638'),
   dark=C('#31342b'),glass=C('#333b37');
- const base=tall?3.15:3.28,upper=tall?[4.47,7.14,9.62]:[5.32],holes=[];
+ const peak=tall&&cornerAttic?9.24:h,base=tall?3.15:3.28,upper=tall?(cornerAttic?[4.47,7.14]:[4.47,7.14,9.62]):[5.32],holes=[];
  if(!tall)holes.push({x:0,b:.048,a:.90,y:1.74,r:.90,door:true});
  for(const x of tall?[-3.17,0,3.17]:[-4.02,4.02])
   holes.push({x,b:.97,a:tall?.78:.81,y:2.24,r:tall?.30:.40,close:true});
@@ -25,7 +26,7 @@ export function parkLaneWall({d,t,l,s,side,w,prism,surf}){
   if(tall&&x===0&&cy!==9.62)continue; // real canted bay, built below
   holes.push({x,b:cy-.77,a:.58,y:cy+.60,r:.145});
  }
- const shape=new T.Shape(vec(rect(0,0,w,h)));
+ const shape=new T.Shape(vec(rect(0,0,w,peak)));
  for(const q of holes)shape.holes.push(new T.Path(vec(opening(q.x,q.b,q.a,q.y,q.r))));
  d.add('plaster',new T.ExtrudeGeometry(shape,{depth:.31,bevelEnabled:false}).translate(0,0,-.313),wall,t,.013);
  let stones=0;
@@ -113,6 +114,7 @@ export function parkLaneWall({d,t,l,s,side,w,prism,surf}){
   for(const x of [-w*.5+.15,w*.5-.15])for(let j=0;j<17;j++)
    box('limestone',j%2?.23:.29,.235,.12,x,3.42+j*.48,.017,stone.clone().multiplyScalar(.96+.14*rand(j*67+x)));
  }
- return {id:s.id,side,stones,arches,cantedOriel:tall,nativeCollisionChanged:false,existingDoorKept:!tall,
+ const attic=tall&&cornerAttic?buildParkCornerAttic({d,t,w,h,lower:peak,side,prism,surf}):null;
+ return {id:s.id,side,stones,arches,...(attic?{attic}:{}),cantedOriel:tall,nativeCollisionChanged:false,existingDoorKept:!tall,
   doorAxis:!tall?[t.elements[12],t.elements[14]]:null};
 }

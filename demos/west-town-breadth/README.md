@@ -1335,3 +1335,9 @@ Matched evidence and geometry/material audit: armory-court-links-proof.json.
 Add &dye-court-stair to the preceding joined review checkpoints. Replace the blank south-facing upper wall with three stepped masses and a taller glazed stair hall. The old closed ground-floor door, west loggia, roof, native ground and collision are kept.
 
 Matched evidence and geometry/material audit: dye-court-stair-proof.json.
+
+### W160 Give both Park upper walls a continuous attic rhythm
+
+Add &park-corner-attic to the preceding joined review checkpoints. Rebuild the Park south and east attic zones above the original oriels. Fitted stone reveals and joined lead shoulders replace stock upper windows while keeping source roof profile, walls below, original lane and collision.
+
+Matched evidence and geometry/material audit: park-corner-attic-proof.json.
