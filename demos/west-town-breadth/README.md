@@ -842,3 +842,10 @@ Add `&north-yard-floor` to the joined town-walk review. Place fitted stone setts
 
 See `north-yard-floor-proof.json` for the matched desktop and portrait captures
 and original walk support. No native collider changes.
+
+### W78 Market house returns
+
+Add `&market-house-returns` to the joined town-walk review. Replace visual envelopes of lots 23 and 25 only, with deep recessed openings and different slate and clay roof silhouettes; retain thresholds and all other plots.
+
+See `market-house-returns-proof.json` for the matched desktop and portrait captures
+and original walk support. No native collider changes.

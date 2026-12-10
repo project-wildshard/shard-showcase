@@ -1,0 +1,286 @@
+{
+  "capture": "Actual matched Chromium, desk 1280\u00d7740 and phone-shaped 390\u00d7760. Not native gameplay.",
+  "change": "marketHouseReturns",
+  "layouts": [
+    {
+      "layout": "desktop",
+      "originalTownFloorSupports": 1929,
+      "measurements": {
+        "result": [
+          {
+            "id": 23,
+            "form": "dark timber upper storey and slate gable",
+            "faces": [
+              {
+                "side": "north",
+                "centreDoor": true
+              },
+              {
+                "side": "south",
+                "centreDoor": true
+              },
+              {
+                "side": "east",
+                "centreDoor": false
+              },
+              {
+                "side": "west",
+                "closedDeepOpenings": 8,
+                "cutFoundationBlocks": 74,
+                "centreDoor": false
+              }
+            ],
+            "batches": {
+              "plaster": 778,
+              "limestone": 8992,
+              "oak": 3836,
+              "iron": 336,
+              "glass": 264,
+              "tile": 2842
+            },
+            "originalMasked": 7
+          },
+          {
+            "id": 25,
+            "form": "warm stone-and-lime house with clay hip roof",
+            "faces": [
+              {
+                "side": "north",
+                "centreDoor": true
+              },
+              {
+                "side": "south",
+                "closedDeepOpenings": 9,
+                "cutFoundationBlocks": 90,
+                "centreDoor": true
+              },
+              {
+                "side": "east",
+                "centreDoor": false
+              },
+              {
+                "side": "west",
+                "centreDoor": false
+              }
+            ],
+            "batches": {
+              "plaster": 1332,
+              "limestone": 12384,
+              "oak": 3376,
+              "iron": 324,
+              "glass": 720,
+              "tile": 1908
+            },
+            "originalMasked": 7
+          }
+        ],
+        "access": [
+          [
+            -91.67,
+            0.07000000029802322,
+            -29.30568,
+            -1
+          ],
+          [
+            -91.67,
+            0.07000000029802322,
+            -25.5,
+            -1
+          ],
+          [
+            -91.67,
+            0.07000000029802322,
+            -21.69432,
+            -1
+          ],
+          [
+            -53.11968,
+            0.09000000357627869,
+            -19.22,
+            1
+          ],
+          [
+            -49,
+            0.09000000357627869,
+            -19.22,
+            1
+          ],
+          [
+            -44.88032,
+            0.09000000357627869,
+            -19.22,
+            1
+          ]
+        ],
+        "visualOnly": true,
+        "colliderChange": false
+      },
+      "images": [
+        {
+          "key": "street-lot-23-west",
+          "beforeSha256": "87ebbc93085fdc5d55ea721f8d854cea26a77aaef098fc61aeea9a976e6f2bc2",
+          "afterSha256": "b6f45ea74d5b529a3a346b15fa52eb57127c0ffb24f6c74682f95c4063b33ba6",
+          "unchangedControl": false
+        },
+        {
+          "key": "street-lot-25-south",
+          "beforeSha256": "eea17c626b693877ea7a41391c5d292e44d88a0454c389e49331fe3ea5faa98f",
+          "afterSha256": "458948e7536610b659bc398dd3fc59dc9b60bcc7df1cc92dc00fa20a4433252d",
+          "unchangedControl": false
+        },
+        {
+          "key": "corner-lot-23-north-east",
+          "beforeSha256": "3fac29f3d88b29827f6a807e1befadeeec7246316eb74a642de6abf17a8fe00a",
+          "afterSha256": "edad8a30888b6440cdbae0aed17bd94f7f9384763192c13bf35d8d14da99d15e",
+          "unchangedControl": false
+        },
+        {
+          "key": "corner-lot-23-south-west",
+          "beforeSha256": "ba7be487ae26decaccf3564c5a4f853fbaae277a65de3b1fb07cf4a9cc3d12fc",
+          "afterSha256": "d93d75c50aa88b9c12381d9a9449d52dfdcb75f14c4c34ccf86a657c2f52085f",
+          "unchangedControl": false
+        }
+      ]
+    },
+    {
+      "layout": "portrait",
+      "originalTownFloorSupports": 1929,
+      "measurements": {
+        "result": [
+          {
+            "id": 23,
+            "form": "dark timber upper storey and slate gable",
+            "faces": [
+              {
+                "side": "north",
+                "centreDoor": true
+              },
+              {
+                "side": "south",
+                "centreDoor": true
+              },
+              {
+                "side": "east",
+                "centreDoor": false
+              },
+              {
+                "side": "west",
+                "closedDeepOpenings": 8,
+                "cutFoundationBlocks": 74,
+                "centreDoor": false
+              }
+            ],
+            "batches": {
+              "plaster": 778,
+              "limestone": 8992,
+              "oak": 3836,
+              "iron": 336,
+              "glass": 264,
+              "tile": 2842
+            },
+            "originalMasked": 7
+          },
+          {
+            "id": 25,
+            "form": "warm stone-and-lime house with clay hip roof",
+            "faces": [
+              {
+                "side": "north",
+                "centreDoor": true
+              },
+              {
+                "side": "south",
+                "closedDeepOpenings": 9,
+                "cutFoundationBlocks": 90,
+                "centreDoor": true
+              },
+              {
+                "side": "east",
+                "centreDoor": false
+              },
+              {
+                "side": "west",
+                "centreDoor": false
+              }
+            ],
+            "batches": {
+              "plaster": 1332,
+              "limestone": 12384,
+              "oak": 3376,
+              "iron": 324,
+              "glass": 720,
+              "tile": 1908
+            },
+            "originalMasked": 7
+          }
+        ],
+        "access": [
+          [
+            -91.67,
+            0.07000000029802322,
+            -29.30568,
+            -1
+          ],
+          [
+            -91.67,
+            0.07000000029802322,
+            -25.5,
+            -1
+          ],
+          [
+            -91.67,
+            0.07000000029802322,
+            -21.69432,
+            -1
+          ],
+          [
+            -53.11968,
+            0.09000000357627869,
+            -19.22,
+            1
+          ],
+          [
+            -49,
+            0.09000000357627869,
+            -19.22,
+            1
+          ],
+          [
+            -44.88032,
+            0.09000000357627869,
+            -19.22,
+            1
+          ]
+        ],
+        "visualOnly": true,
+        "colliderChange": false
+      },
+      "images": [
+        {
+          "key": "street-lot-23-west",
+          "beforeSha256": "b23292a84b72ef385249ccfd14bd32bf9b31993cb8d447d7b086601032636031",
+          "afterSha256": "57372b4cebf4ddfa6672b43da43a40029fcc0e385b700f677f94a4c0d802e0bc",
+          "unchangedControl": false
+        },
+        {
+          "key": "street-lot-25-south",
+          "beforeSha256": "3a27a4bc9ddcb69bc4bb1b3dd8e172ed49e1d63f69204ad58d990a3eb319509f",
+          "afterSha256": "631edb1dc02c4a67dd1982f1028b4171d7d5f00d097bd018853ed3cd9004e760",
+          "unchangedControl": false
+        },
+        {
+          "key": "corner-lot-23-north-east",
+          "beforeSha256": "5072bab08b8e8a6ab32762d48189df4ae95f5206a2ee5cc5532e1735f41254b8",
+          "afterSha256": "d57a91327e527a6cd95177048d850f8679a5544a413c6e7b1a7664a73c0e8ee4",
+          "unchangedControl": false
+        },
+        {
+          "key": "corner-lot-23-south-west",
+          "beforeSha256": "182dff624e25f43496ef49a4956f98cf4bc08a3bdab7564da95d1e9d056442fa",
+          "afterSha256": "a8e6e7bb016c8ffac43897a7146829ac5d036e47ff59ecc5318cd3b69ad7553e",
+          "unchangedControl": false
+        }
+      ]
+    }
+  ]
+}
