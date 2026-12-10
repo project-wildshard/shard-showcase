@@ -1,0 +1,181 @@
+{
+  "scope": "Fit asymmetric feathered banks, weathered shale and low sedges into the two sides of the original West road. Native track masks keep the routes and their shoulders clear; source grade, floor, and climbing geometry are untouched.",
+  "unchangedTownFloorSamples": 1929,
+  "evidence": "matched player-height Chromium and independently repeated original portrait renderer; staged review only",
+  "captures": {
+    "desktop": {
+      "measurements": {
+        "roots": [
+          {
+            "name": "north gate weathered shoulder",
+            "cells": 684,
+            "rejected": 0,
+            "talus": 25,
+            "tussocks": 129,
+            "minSide": 6.346108813133779,
+            "maxVisualRise": 0.4138374279904121,
+            "x": [
+              -169.4,
+              -136.2
+            ]
+          },
+          {
+            "name": "south gate low pasture bank",
+            "cells": 533,
+            "rejected": 151,
+            "talus": 23,
+            "tussocks": 101,
+            "minSide": 6.262179518651475,
+            "maxVisualRise": 0.3853586141159801,
+            "x": [
+              -165.2,
+              -135.6
+            ]
+          }
+        ],
+        "geometry": {
+          "limestone": 3840,
+          "linen": 3220,
+          "bank": 2434
+        },
+        "featheredNativeJoins": true,
+        "originalTrackMeshes": [
+          "ZIP_|_West_Gate_exterior_approach",
+          "source_yard_footprint_plus_two_West_Gate_branches",
+          "source_yard_footprint_plus_two_West_Gate_branches_1"
+        ],
+        "visualOnly": true,
+        "nativeTerrainChanged": false,
+        "nativeCollisionChanged": false,
+        "climbGeometryChanged": false
+      },
+      "views": [
+        {
+          "view": "west-out",
+          "seat": {
+            "name": "west-out",
+            "eye": [
+              -120,
+              1.7,
+              0
+            ],
+            "target": [
+              -138,
+              2.5,
+              0
+            ],
+            "ground": 0.0560000017285347
+          },
+          "beforeSha256": "d613eb9a537f9c15c9ab001d1003bee16a21bdecf4faa79989883d50a37a9108",
+          "afterSha256": "b3ee708862f71240ee443c1ac49167f6836a4eeaca8bdc51365b473acdba2c58"
+        },
+        {
+          "view": "west-crag-crossing",
+          "seat": {
+            "name": "west-crag-crossing",
+            "eye": [
+              -159.15,
+              1.73,
+              5.6
+            ],
+            "target": [
+              -198,
+              5.65,
+              21
+            ],
+            "ground": 0
+          },
+          "beforeSha256": "85f6760d2fb9874f3ca003deedab4389e909ef3ea11bf356d95bbf6021d1b095",
+          "afterSha256": "5b0b8f6101bf675c7f6b2a7a0177eec4eefa83e42b7f5167dd124c1381b40d53"
+        }
+      ]
+    },
+    "portrait": {
+      "measurements": {
+        "roots": [
+          {
+            "name": "north gate weathered shoulder",
+            "cells": 684,
+            "rejected": 0,
+            "talus": 25,
+            "tussocks": 129,
+            "minSide": 6.346108813133779,
+            "maxVisualRise": 0.4138374279904121,
+            "x": [
+              -169.4,
+              -136.2
+            ]
+          },
+          {
+            "name": "south gate low pasture bank",
+            "cells": 533,
+            "rejected": 151,
+            "talus": 23,
+            "tussocks": 101,
+            "minSide": 6.262179518651475,
+            "maxVisualRise": 0.3853586141159801,
+            "x": [
+              -165.2,
+              -135.6
+            ]
+          }
+        ],
+        "geometry": {
+          "limestone": 3840,
+          "linen": 3220,
+          "bank": 2434
+        },
+        "featheredNativeJoins": true,
+        "originalTrackMeshes": [
+          "ZIP_|_West_Gate_exterior_approach",
+          "source_yard_footprint_plus_two_West_Gate_branches",
+          "source_yard_footprint_plus_two_West_Gate_branches_1"
+        ],
+        "visualOnly": true,
+        "nativeTerrainChanged": false,
+        "nativeCollisionChanged": false,
+        "climbGeometryChanged": false
+      },
+      "views": [
+        {
+          "view": "west-out",
+          "seat": {
+            "name": "west-out",
+            "eye": [
+              -120,
+              1.7,
+              0
+            ],
+            "target": [
+              -138,
+              2.5,
+              0
+            ],
+            "ground": 0.0560000017285347
+          },
+          "beforeSha256": "334e2409ab468bfaa843b374792c5c0cd93952f903ad115cd9749340b81c6ef8",
+          "afterSha256": "686c2db82eb0d9556fd90d4e332d171805d8b9f3b4cb0b812e2fdd148de58c7d"
+        },
+        {
+          "view": "west-crag-crossing",
+          "seat": {
+            "name": "west-crag-crossing",
+            "eye": [
+              -159.15,
+              1.73,
+              5.6
+            ],
+            "target": [
+              -198,
+              5.65,
+              21
+            ],
+            "ground": 0
+          },
+          "beforeSha256": "754460602e74e8d1e43741d9168c0a373a94b864b4364928c40e5f416de5de02",
+          "afterSha256": "d9a98f0f06e28d7cea274fa3829f4b325a4e12b087d948c685fe7fc56331445c"
+        }
+      ]
+    }
+  }
+}

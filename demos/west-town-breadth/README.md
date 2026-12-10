@@ -1459,3 +1459,9 @@ Matched evidence and geometry/material audit: seated-vats-work-loft-proof.json.
 Add &west-ridge-horizon to the preceding joined review checkpoints. Form two overlapping distant terrain folds, with procedural coppice in the near fold and a lowered saddle on the West road axis. Both mesh groups sit beyond the original west boundary and do not alter walkable terrain, climbing routes or collisions.
 
 Matched evidence and geometry/material audit: west-ridge-horizon-proof.json.
+
+### W182 Ground the West approach in two shallow planted banks
+
+Add &west-road-shoulders to the preceding joined review checkpoints. Fit asymmetric feathered banks, weathered shale and low sedges into the two sides of the original West road. Native track masks keep the routes and their shoulders clear; source grade, floor, and climbing geometry are untouched.
+
+Matched evidence and geometry/material audit: west-road-shoulders-proof.json.
