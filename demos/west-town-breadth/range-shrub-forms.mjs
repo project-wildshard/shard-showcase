@@ -1,14 +1,14 @@
 import * as T from 'three';
 import {drafter} from './rebuilt-block.mjs';
 
-const beds=[
+const approachBeds=[
  [-89.982,80.949,1.121,1.063,1.25],[-87.943,75.992,1.229,1.128,.83],[-72.994,75.946,1.019,1.132,.84],
  [-63.942,85.983,1.147,1.233,1.32],[-56.979,87.038,1.219,1.468,1.09],[-43.986,86.080,.976,1.184,1.32],
  [-28.982,84.886,1.181,1.352,1.19],[-17.903,82.951,.984,1.102,.90],
 ];
 const R=k=>{const q=Math.sin(k*51.973+1.82)*37516.19;return q-Math.floor(q);};
 const C=x=>new T.Color(x),V=(...x)=>new T.Vector3(...x);
-export function restoreRangeShrubs({scene,base,floorY}){
+export function restoreRangeShrubs({scene,base,floorY},beds=approachBeds){
  const donor=[],discarded=Array(beds.length).fill(0);
  base.traverse(o=>{
   if(o.isMesh&&/range.*land.*low.*profile.*ornamental.*planting/i.test(o.parent?.name??'')&&
@@ -34,7 +34,7 @@ export function restoreRangeShrubs({scene,base,floorY}){
  }
  if(!discarded.every(n=>n===47))throw Error('Original Range shrub part counts changed: '+discarded);
  const root=new T.Group(),d=drafter(),positions=[],colors=[];
- root.name='Eight organically branched Range garden shrubs';
+ root.name=beds===approachBeds?'Eight organically branched Range garden shrubs':'Eight restored Range berm-toe shrubs';
  const ps=(a,b,c,col)=>{
   for(const x of [a,b,c]){
    positions.push(x.x,x.y,x.z);colors.push(col.r,col.g,col.b);

@@ -1185,3 +1185,9 @@ Matched browser evidence: park-meadow-verges-proof.json.
 Add &north-trade-lofts after the preceding joined review checkpoints. Replace the flat lofts of the rope-maker and wheelwright with separate wall depths, pegged timber and recessed glazing or ventilation. Leave original cart bays, awnings, roofs, toe walls and native collision unchanged.
 
 Matched browser evidence: north-trade-lofts-proof.json.
+
+### W135 Replanted Range berm walk
+
+Add &range-berm-footway after the preceding joined review checkpoints. Replace eight faceted shrubs across the Range berm walk with branching foliage and finish the existing south walkway as compressed gravel with fitted stone margins. Keep all existing walking heights and positions.
+
+Matched browser evidence: range-berm-footway-proof.json.

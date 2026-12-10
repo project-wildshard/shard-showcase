@@ -1,0 +1,317 @@
+{
+  "scope": "Replace eight faceted shrubs across the Range berm walk with branching foliage and finish the existing south walkway as compressed gravel with fitted stone margins. Keep all existing walking heights and positions.",
+  "originalFloorPoints": 1929,
+  "review": "matched player-height Chromium layouts; not native gameplay",
+  "captures": {
+    "desktop": {
+      "shots": [
+        {
+          "key": "range-shade-east",
+          "seat": {
+            "name": "range-shade-east",
+            "eye": [
+              -31.75,
+              1.72,
+              125.55
+            ],
+            "target": [
+              -38.05,
+              2.43,
+              130.1
+            ],
+            "ground": 0.035999998450279236
+          },
+          "previousSha256": "d05fb19e55fa625e57e0c022391d56efdfc09e01ad34270c5a2e4bdc0ca024b3",
+          "currentSha256": "b25e4e6b8a7c32faf78f6c3c954b331e1d880473aa5e6a4232db8c90ecf54a5e"
+        },
+        {
+          "key": "range-berm-crown",
+          "seat": {
+            "name": "range-berm-crown",
+            "eye": [
+              -35,
+              1.72,
+              147
+            ],
+            "target": [
+              -54.7,
+              3.68,
+              161.4
+            ],
+            "ground": 0.02800000086426735
+          },
+          "previousSha256": "3b043a59693b77be47f1f7a3cac8e2ea13c88cacb5b12f00bb6807134a04ccec",
+          "currentSha256": "3cc2f2e8843b7faabd2d5702830a7064dd8bcab060203c923751c06b7bb479d4"
+        },
+        {
+          "key": "range-berm-foot",
+          "seat": {
+            "name": "range-berm-foot",
+            "eye": [
+              -52.5,
+              1.72,
+              146.4
+            ],
+            "target": [
+              -61.4,
+              3.12,
+              160.8
+            ],
+            "ground": 0.02800000086426735
+          },
+          "previousSha256": "2bde320d5bd8f4d4886b3d767eff31c7821525d441eb9b08aa6f01d941525d12",
+          "currentSha256": "ef8696df6d13bd1af414882dcc6167a4ac39a0d3863c2d9160fe458997b7bb1d"
+        }
+      ],
+      "measurements": {
+        "originalWalkChecks": 84,
+        "protectedWalk": [
+          145.45,
+          148.75
+        ],
+        "shrubs": {
+          "sites": [
+            {
+              "x": -87.0295,
+              "z": 152.088,
+              "height": 0.85,
+              "rx": 1.0876,
+              "rz": 1.0564,
+              "floor": 0.012000000104308017,
+              "originalFaces": 47
+            },
+            {
+              "x": -78.1134,
+              "z": 152.0452,
+              "height": 1.05,
+              "rx": 1.2484,
+              "rz": 1.1277,
+              "floor": 0.012000000104308017,
+              "originalFaces": 47
+            },
+            {
+              "x": -71.9426,
+              "z": 152.999,
+              "height": 1.1,
+              "rx": 1.1682,
+              "rz": 0.972,
+              "floor": 0.012000000104308017,
+              "originalFaces": 47
+            },
+            {
+              "x": -54.9869,
+              "z": 151.9515,
+              "height": 1.2,
+              "rx": 1.4867,
+              "rz": 1.2022,
+              "floor": 0.012000000104308017,
+              "originalFaces": 47
+            },
+            {
+              "x": -43.0395,
+              "z": 154.0249,
+              "height": 1.27,
+              "rx": 1.2748,
+              "rz": 1.0939,
+              "floor": 0.012000000104308017,
+              "originalFaces": 47
+            },
+            {
+              "x": -38.0343,
+              "z": 153.021,
+              "height": 1.15,
+              "rx": 1.1264,
+              "rz": 0.9447,
+              "floor": 0.012000000104308017,
+              "originalFaces": 47
+            },
+            {
+              "x": -25.9891,
+              "z": 152.074,
+              "height": 1.16,
+              "rx": 1.1558,
+              "rz": 1.1574,
+              "floor": 0.012000000104308017,
+              "originalFaces": 47
+            },
+            {
+              "x": -17.0592,
+              "z": 153.9992,
+              "height": 1.06,
+              "rx": 1.0179,
+              "rz": 0.9861,
+              "floor": 0.012000000104308017,
+              "originalFaces": 47
+            }
+          ],
+          "leaves": 9676,
+          "branches": {
+            "oak": 16128
+          },
+          "visualOnly": true,
+          "newFootprints": 0,
+          "nativeFloorChanged": false,
+          "nativeCollisionChanged": false
+        },
+        "sourceFloorChanged": false,
+        "sourceCollisionChanged": false,
+        "visualOnly": true
+      }
+    },
+    "portrait": {
+      "shots": [
+        {
+          "key": "range-shade-east",
+          "seat": {
+            "name": "range-shade-east",
+            "eye": [
+              -31.75,
+              1.72,
+              125.55
+            ],
+            "target": [
+              -38.05,
+              2.43,
+              130.1
+            ],
+            "ground": 0.035999998450279236
+          },
+          "previousSha256": "dd2def60f58f19e3418ab3f7a50019d68f597521007561160da0cb87fb2df299",
+          "currentSha256": "fd86af7d2640f893e2480b9a7e28716ac693b923064b8b661447bf175bf55055"
+        },
+        {
+          "key": "range-berm-crown",
+          "seat": {
+            "name": "range-berm-crown",
+            "eye": [
+              -35,
+              1.72,
+              147
+            ],
+            "target": [
+              -54.7,
+              3.68,
+              161.4
+            ],
+            "ground": 0.02800000086426735
+          },
+          "previousSha256": "2040a422bc6e1de3b9673793226be7992798984471a0310e681a6cbb8efe1388",
+          "currentSha256": "02d3850817ac86d746bffa65e4da0158363b6680038117f9cfafc8f948af6d03"
+        },
+        {
+          "key": "range-berm-foot",
+          "seat": {
+            "name": "range-berm-foot",
+            "eye": [
+              -52.5,
+              1.72,
+              146.4
+            ],
+            "target": [
+              -61.4,
+              3.12,
+              160.8
+            ],
+            "ground": 0.02800000086426735
+          },
+          "previousSha256": "b5b406c5253f9c03cd8d0eb5a9c53dc96a7e2ec371251cf04a18a92716b38792",
+          "currentSha256": "48fba4a2403fa824e00c75649851663074bcda7382006baa42412f3b21022c95"
+        }
+      ],
+      "measurements": {
+        "originalWalkChecks": 84,
+        "protectedWalk": [
+          145.45,
+          148.75
+        ],
+        "shrubs": {
+          "sites": [
+            {
+              "x": -87.0295,
+              "z": 152.088,
+              "height": 0.85,
+              "rx": 1.0876,
+              "rz": 1.0564,
+              "floor": 0.012000000104308017,
+              "originalFaces": 47
+            },
+            {
+              "x": -78.1134,
+              "z": 152.0452,
+              "height": 1.05,
+              "rx": 1.2484,
+              "rz": 1.1277,
+              "floor": 0.012000000104308017,
+              "originalFaces": 47
+            },
+            {
+              "x": -71.9426,
+              "z": 152.999,
+              "height": 1.1,
+              "rx": 1.1682,
+              "rz": 0.972,
+              "floor": 0.012000000104308017,
+              "originalFaces": 47
+            },
+            {
+              "x": -54.9869,
+              "z": 151.9515,
+              "height": 1.2,
+              "rx": 1.4867,
+              "rz": 1.2022,
+              "floor": 0.012000000104308017,
+              "originalFaces": 47
+            },
+            {
+              "x": -43.0395,
+              "z": 154.0249,
+              "height": 1.27,
+              "rx": 1.2748,
+              "rz": 1.0939,
+              "floor": 0.012000000104308017,
+              "originalFaces": 47
+            },
+            {
+              "x": -38.0343,
+              "z": 153.021,
+              "height": 1.15,
+              "rx": 1.1264,
+              "rz": 0.9447,
+              "floor": 0.012000000104308017,
+              "originalFaces": 47
+            },
+            {
+              "x": -25.9891,
+              "z": 152.074,
+              "height": 1.16,
+              "rx": 1.1558,
+              "rz": 1.1574,
+              "floor": 0.012000000104308017,
+              "originalFaces": 47
+            },
+            {
+              "x": -17.0592,
+              "z": 153.9992,
+              "height": 1.06,
+              "rx": 1.0179,
+              "rz": 0.9861,
+              "floor": 0.012000000104308017,
+              "originalFaces": 47
+            }
+          ],
+          "leaves": 9676,
+          "branches": {
+            "oak": 16128
+          },
+          "visualOnly": true,
+          "newFootprints": 0,
+          "nativeFloorChanged": false,
+          "nativeCollisionChanged": false
+        },
+        "sourceFloorChanged": false,
+        "sourceCollisionChanged": false,
+        "visualOnly": true
+      }
+    }
+  }
+}
