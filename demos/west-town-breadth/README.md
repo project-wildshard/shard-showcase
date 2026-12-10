@@ -1423,3 +1423,9 @@ Matched evidence and geometry/material audit: kiln-south-loading-screen-proof.js
 Add &joinery-yard-elevation to the preceding joined review checkpoints. Replace three stock sash windows with a load-bearing timber rail and asymmetrical recessed workshop windows over the unchanged arched door. Keep the east joinery side, the northern shopfront, the existing apron and collision.
 
 Matched evidence and geometry/material audit: joinery-yard-elevation-proof.json.
+
+### W176 Join the Exchange south approach and Park carriageway
+
+Add &exchange-south-street-join to the preceding joined review checkpoints. Replace the exposed pale strip along the Exchange south corner with a supported stone seam joining the two existing pavement beds. Keep original floor, door access and collision.
+
+Matched evidence and geometry/material audit: exchange-south-street-join-proof.json.
