@@ -30,7 +30,7 @@ export function fitThresholdSeams({scene,floorY},sections){
   let flags=0,drain=0,missing=0,sheets=0;
   for(let v=start,i=0;v<end-.087;i++){
    const k=p.seed+i*1373,next=Math.min(end,v+p.step*(.74+.57*rng(k))),m=(v+next)*.5,f=(m-start)/span;
-   const wiggle=.040*Math.sin(m*.85+p.seed)+.022*Math.sin(m*3.30);
+   const wiggle=(p.edgeWiggle??1)*(.040*Math.sin(m*.85+p.seed)+.022*Math.sin(m*3.30));
    const a=mix(p.first[0],p.last[0],f)+wiggle,b=mix(p.first[1],p.last[1],f)+wiggle*.43;
    const line=p.line;
    const outlet=line===0?a+.18:b-.18;

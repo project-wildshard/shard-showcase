@@ -1125,3 +1125,9 @@ Matched browser evidence: east-weavers-jetty-proof.json.
 Add &two-service-faces after the preceding joined review checkpoints. Replace two wide blank ground storeys with fitted masonry and recessed service shutters. Keep the wide Stable entry, the narrower Park arch, both roofs, and the native floor and collision.
 
 Matched browser evidence: two-service-faces-proof.json.
+
+### W125 Four fitted frontages and doorstep joins
+
+Add &street-wall-footings after the preceding joined review checkpoints. Close four bare street-to-wall strips at the Stable weighing house, both Park lane edges, and the Range Hall with source-grounded fitted flags. Doorways, wall envelopes, and collision remain unchanged.
+
+Matched browser evidence: street-wall-footings-proof.json.
