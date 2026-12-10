@@ -1007,3 +1007,9 @@ Matched browser evidence: east-road-seam-proof.json.
 Add &lease-side-walls after the preceding joined review checkpoints. Give the mercers’ west return real stone-edged reveals and the joinery’s east return timber framing. Keep the two existing door axes, their principal storefronts and original roof profiles.
 
 Matched browser evidence: lease-side-walls-proof.json.
+
+### W105 Two old shop delivery courts
+
+Add &lease-work-courts after the preceding joined review checkpoints. Lay fitted service-court stones by the old mercers’ and weigh-house side doors, with darker recessed drainage bands. Use the original floor profile and keep the entrances and roof lines in place.
+
+Matched browser evidence: lease-work-courts-proof.json.
