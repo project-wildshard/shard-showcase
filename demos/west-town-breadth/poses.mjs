@@ -5,6 +5,8 @@ export const poses={
  'range-watercourt-returns':{eye:[-38.17,1.77,52.46],aim:[-42.28,2.44,43.95],f:62},
  'movers-wheelwright-crossing':{eye:[-93.13,1.77,-43.87],aim:[-99.25,2.05,-40.37],f:58},
  'movers-sailmaker-crossing':{eye:[-96.72,1.77,-42.30],aim:[-90.68,2.34,-39.47],f:60},
+ 'park-flue-west':{eye:[-112.5,1.76,73.5],aim:[-105.6,8.6,50.5],f:56},
+ 'park-flue-east':{eye:[-84.65,1.76,73.2],aim:[-84.5,9.45,53.45],f:58},
  'park-crown-inward':{eye:[-95.2,1.77,73.4],aim:[-95.05,4.2,60.05],f:54},
  'park-crown-outward':{eye:[-95.23,1.77,46.72],aim:[-95.05,4.36,60.0],f:57},
  'park-crown-crossing':{eye:[-95.38,1.77,56.3],aim:[-94.97,2.12,72],f:61},

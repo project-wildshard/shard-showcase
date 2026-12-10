@@ -1,0 +1,456 @@
+{
+  "engine": "Installed Chromium, software-rendered WebGL. Matched desktop 1280\u00d7740 and portrait 390\u00d7760; no native device or frame-rate claim.",
+  "review": "flue-seats",
+  "comparisons": [
+    {
+      "layout": "desktop",
+      "retainedRouteFloorSamples": 1929,
+      "missing": 0,
+      "changed": {
+        "flues": [
+          {
+            "lot": 27,
+            "seat": [
+              -2.272,
+              8.347204860698376,
+              -3.136
+            ],
+            "roofCornerHeights": [
+              8.489204860698376,
+              8.826293403773114,
+              8.489204860698376,
+              8.826293403773114
+            ],
+            "belowLowestCorner": 0.14199999999999946,
+            "priorUnseatedGap": 0.9907951393016248,
+            "legacyFixed": true
+          },
+          {
+            "lot": 28,
+            "seat": [
+              2.562,
+              9.856759138401483,
+              3.7819999999999996
+            ],
+            "roofCornerHeights": [
+              10.362810656406602,
+              9.998759138401482,
+              10.362810656406602,
+              9.998759138401482
+            ],
+            "belowLowestCorner": 0.14199999999999946,
+            "priorUnseatedGap": 1.3412408615985179,
+            "legacyFixed": true
+          },
+          {
+            "lot": 29,
+            "seat": [
+              -1.952,
+              6.601032662011055,
+              -2.716
+            ],
+            "roofCornerHeights": [
+              6.743032662011055,
+              7.039934834488276,
+              6.743032662011055,
+              7.039934834488276
+            ],
+            "belowLowestCorner": 0.14200000000000035,
+            "priorUnseatedGap": 0.5869673379889448,
+            "legacyFixed": true
+          },
+          {
+            "lot": 30,
+            "seat": [
+              2.9819999999999998,
+              12.74334816320034,
+              3.3169999999999997
+            ],
+            "roofCornerHeights": [
+              13.258846780917104,
+              12.885348163200339,
+              13.258846780917104,
+              12.885348163200339
+            ],
+            "belowLowestCorner": 0.14199999999999946,
+            "priorUnseatedGap": 1.2946518367996607,
+            "legacyFixed": true
+          },
+          {
+            "lot": 32,
+            "seat": [
+              2.562,
+              8.135580856698015,
+              2.6969999999999996
+            ],
+            "roofCornerHeights": [
+              8.69272535321603,
+              8.277580856698014,
+              8.69272535321603,
+              8.277580856698014
+            ],
+            "belowLowestCorner": 0.14199999999999946,
+            "priorUnseatedGap": 1.1024191433019865,
+            "legacyFixed": true
+          },
+          {
+            "lot": 33,
+            "seat": [
+              -1.472,
+              8.158117150967277,
+              -2.856
+            ],
+            "roofCornerHeights": [
+              8.300117150967276,
+              8.602436390996456,
+              8.300117150967276,
+              8.602436390996456
+            ],
+            "belowLowestCorner": 0.14199999999999946,
+            "priorUnseatedGap": 0.7498828490327227,
+            "legacyFixed": true
+          },
+          {
+            "lot": 35,
+            "seat": [
+              -1.952,
+              9.787781021873602,
+              -2.716
+            ],
+            "roofCornerHeights": [
+              9.929781021873602,
+              10.301304400906778,
+              9.929781021873602,
+              10.301304400906778
+            ],
+            "belowLowestCorner": 0.14199999999999946,
+            "priorUnseatedGap": 0.8802189781263987,
+            "legacyFixed": true
+          },
+          {
+            "lot": 39,
+            "seat": [
+              -2.272,
+              13.12056877777481,
+              -2.436
+            ],
+            "roofCornerHeights": [
+              13.26256877777481,
+              13.832664845280695,
+              13.26256877777481,
+              13.832664845280695
+            ],
+            "belowLowestCorner": 0.14199999999999946,
+            "priorUnseatedGap": 1.4774312222251904,
+            "legacyFixed": true
+          }
+        ],
+        "actualTileContactRays": [
+          {
+            "id": 27,
+            "tileRays": 9,
+            "minSeatDepth": 0.1904,
+            "priorGap": 0.9908
+          },
+          {
+            "id": 28,
+            "tileRays": 9,
+            "minSeatDepth": 0.1805,
+            "priorGap": 1.3412
+          },
+          {
+            "id": 29,
+            "tileRays": 9,
+            "minSeatDepth": 0.189,
+            "priorGap": 0.587
+          },
+          {
+            "id": 30,
+            "tileRays": 9,
+            "minSeatDepth": 0.1818,
+            "priorGap": 1.2947
+          },
+          {
+            "id": 32,
+            "tileRays": 9,
+            "minSeatDepth": 0.188,
+            "priorGap": 1.1024
+          },
+          {
+            "id": 33,
+            "tileRays": 9,
+            "minSeatDepth": 0.1866,
+            "priorGap": 0.7499
+          },
+          {
+            "id": 35,
+            "tileRays": 9,
+            "minSeatDepth": 0.1717,
+            "priorGap": 0.8802
+          },
+          {
+            "id": 39,
+            "tileRays": 9,
+            "minSeatDepth": 0.1876,
+            "priorGap": 1.4774
+          }
+        ]
+      },
+      "frames": [
+        {
+          "view": "outer-skyline-31-south",
+          "beforeSha256": "c05dd4ba2632f0a046f322d6c2b721aba17bbfe612ca8a8f44d51627e48c2746",
+          "afterSha256": "25158c0a8c390fe9c1a89bda66cb368d3a00b26cbcee73d3d1d885b8f93abf3c",
+          "beforeDraws": 2649,
+          "afterDraws": 2649
+        },
+        {
+          "view": "park-flue-west",
+          "beforeSha256": "c623ebd247b1c1eccda69b9fa6dce64c4560c6ef77d61dad7da3bf62f2d96b2c",
+          "afterSha256": "0f73eccf2af53bc4f7c2a890b369e31a39a9a5d87a71258ab2181c7d9b75d005",
+          "beforeDraws": 2190,
+          "afterDraws": 2190
+        },
+        {
+          "view": "park-flue-east",
+          "beforeSha256": "01ea6c7f07389cccef6e07dd252312b30b2d70be8b995f2332a3bfeecbbf65a2",
+          "afterSha256": "5ff2b8e79ddc778f319d413431b46494c9019955fbbd630280ef25f8ba1928d1",
+          "beforeDraws": 2659,
+          "afterDraws": 2659
+        },
+        {
+          "view": "park-loggias-north",
+          "beforeSha256": "f70e23b985bd58dab97c5fcbfe6fde984d1bedc9e7e2ff37e32667f951f75c9c",
+          "afterSha256": "a9e123b3dc9e206a8b5cfb379d3729d611bf318deba5e90db4817f0e33b5fc44",
+          "beforeDraws": 443,
+          "afterDraws": 443
+        }
+      ]
+    },
+    {
+      "layout": "portrait",
+      "retainedRouteFloorSamples": 1929,
+      "missing": 0,
+      "changed": {
+        "flues": [
+          {
+            "lot": 27,
+            "seat": [
+              -2.272,
+              8.347204860698376,
+              -3.136
+            ],
+            "roofCornerHeights": [
+              8.489204860698376,
+              8.826293403773114,
+              8.489204860698376,
+              8.826293403773114
+            ],
+            "belowLowestCorner": 0.14199999999999946,
+            "priorUnseatedGap": 0.9907951393016248,
+            "legacyFixed": true
+          },
+          {
+            "lot": 28,
+            "seat": [
+              2.562,
+              9.856759138401483,
+              3.7819999999999996
+            ],
+            "roofCornerHeights": [
+              10.362810656406602,
+              9.998759138401482,
+              10.362810656406602,
+              9.998759138401482
+            ],
+            "belowLowestCorner": 0.14199999999999946,
+            "priorUnseatedGap": 1.3412408615985179,
+            "legacyFixed": true
+          },
+          {
+            "lot": 29,
+            "seat": [
+              -1.952,
+              6.601032662011055,
+              -2.716
+            ],
+            "roofCornerHeights": [
+              6.743032662011055,
+              7.039934834488276,
+              6.743032662011055,
+              7.039934834488276
+            ],
+            "belowLowestCorner": 0.14200000000000035,
+            "priorUnseatedGap": 0.5869673379889448,
+            "legacyFixed": true
+          },
+          {
+            "lot": 30,
+            "seat": [
+              2.9819999999999998,
+              12.74334816320034,
+              3.3169999999999997
+            ],
+            "roofCornerHeights": [
+              13.258846780917104,
+              12.885348163200339,
+              13.258846780917104,
+              12.885348163200339
+            ],
+            "belowLowestCorner": 0.14199999999999946,
+            "priorUnseatedGap": 1.2946518367996607,
+            "legacyFixed": true
+          },
+          {
+            "lot": 32,
+            "seat": [
+              2.562,
+              8.135580856698015,
+              2.6969999999999996
+            ],
+            "roofCornerHeights": [
+              8.69272535321603,
+              8.277580856698014,
+              8.69272535321603,
+              8.277580856698014
+            ],
+            "belowLowestCorner": 0.14199999999999946,
+            "priorUnseatedGap": 1.1024191433019865,
+            "legacyFixed": true
+          },
+          {
+            "lot": 33,
+            "seat": [
+              -1.472,
+              8.158117150967277,
+              -2.856
+            ],
+            "roofCornerHeights": [
+              8.300117150967276,
+              8.602436390996456,
+              8.300117150967276,
+              8.602436390996456
+            ],
+            "belowLowestCorner": 0.14199999999999946,
+            "priorUnseatedGap": 0.7498828490327227,
+            "legacyFixed": true
+          },
+          {
+            "lot": 35,
+            "seat": [
+              -1.952,
+              9.787781021873602,
+              -2.716
+            ],
+            "roofCornerHeights": [
+              9.929781021873602,
+              10.301304400906778,
+              9.929781021873602,
+              10.301304400906778
+            ],
+            "belowLowestCorner": 0.14199999999999946,
+            "priorUnseatedGap": 0.8802189781263987,
+            "legacyFixed": true
+          },
+          {
+            "lot": 39,
+            "seat": [
+              -2.272,
+              13.12056877777481,
+              -2.436
+            ],
+            "roofCornerHeights": [
+              13.26256877777481,
+              13.832664845280695,
+              13.26256877777481,
+              13.832664845280695
+            ],
+            "belowLowestCorner": 0.14199999999999946,
+            "priorUnseatedGap": 1.4774312222251904,
+            "legacyFixed": true
+          }
+        ],
+        "actualTileContactRays": [
+          {
+            "id": 27,
+            "tileRays": 9,
+            "minSeatDepth": 0.1904,
+            "priorGap": 0.9908
+          },
+          {
+            "id": 28,
+            "tileRays": 9,
+            "minSeatDepth": 0.1805,
+            "priorGap": 1.3412
+          },
+          {
+            "id": 29,
+            "tileRays": 9,
+            "minSeatDepth": 0.189,
+            "priorGap": 0.587
+          },
+          {
+            "id": 30,
+            "tileRays": 9,
+            "minSeatDepth": 0.1818,
+            "priorGap": 1.2947
+          },
+          {
+            "id": 32,
+            "tileRays": 9,
+            "minSeatDepth": 0.188,
+            "priorGap": 1.1024
+          },
+          {
+            "id": 33,
+            "tileRays": 9,
+            "minSeatDepth": 0.1866,
+            "priorGap": 0.7499
+          },
+          {
+            "id": 35,
+            "tileRays": 9,
+            "minSeatDepth": 0.1717,
+            "priorGap": 0.8802
+          },
+          {
+            "id": 39,
+            "tileRays": 9,
+            "minSeatDepth": 0.1876,
+            "priorGap": 1.4774
+          }
+        ]
+      },
+      "frames": [
+        {
+          "view": "outer-skyline-31-south",
+          "beforeSha256": "6917da908a9d58a00a33f2d87f16b283e73917bc67571377fe0eb7ddd795ae49",
+          "afterSha256": "6917da908a9d58a00a33f2d87f16b283e73917bc67571377fe0eb7ddd795ae49",
+          "beforeDraws": 855,
+          "afterDraws": 855
+        },
+        {
+          "view": "park-flue-west",
+          "beforeSha256": "c2fbd2bc68f063cc46ca89dc987a79dc2c93f9343ff3d3741ad65d29a04f29bb",
+          "afterSha256": "f59a5ac792093c3c7d23a8779456c1a91dc8b1c25cdcd98449072c118fef6c9e",
+          "beforeDraws": 983,
+          "afterDraws": 983
+        },
+        {
+          "view": "park-flue-east",
+          "beforeSha256": "4cf31e380ceccfe466bc8eaa7a6f74a88139d3ada0a619c7b338fa38f6e629b1",
+          "afterSha256": "5f4fd10bf34e0a16f8ca6234275de8dcabaaea2aed38b9ffb85f1a1e5100baa9",
+          "beforeDraws": 972,
+          "afterDraws": 972
+        },
+        {
+          "view": "park-loggias-north",
+          "beforeSha256": "7a2bfdbfe903f40e0334f788f0f631950ac4d8f08586e2a54fba2252abb100ac",
+          "afterSha256": "a2e7576839683fe2d7ad3af076406e759baa2605545d4f3ba3fe3efb92b109f4",
+          "beforeDraws": 341,
+          "afterDraws": 341
+        }
+      ]
+    }
+  ]
+}

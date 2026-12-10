@@ -254,9 +254,23 @@ function roof(d,s,y,w,k,t){
   d.add('plaster',g,C(s.wall),t);
  }
  const chx=(s.id%2===0?.21:-.16)*w,chz=z0+(s.id%2===0?.31:-.28)*k;
- const roofSpan=chz<=z0+ridgeX?z0+ridgeX-lo:hi-z0-ridgeX;
- const fit=Math.min(1-Math.abs(chz-z0-ridgeX)/roofSpan,hip>0?(radius-Math.abs(chx))/hip:1);
- const chBase=s.seatChimney?y+s.roofH*fit-.23:ridgeY-.58,baseHeight=1.71;
+ const roofAt=(x,z)=>{
+  const span=z<=z0+ridgeX?z0+ridgeX-lo:hi-z0-ridgeX;
+  return y+s.roofH*Math.min(1-Math.abs(z-z0-ridgeX)/span,hip>0?(radius-Math.abs(x))/hip:1);
+ };
+ const skirt=[[-.46,-.382],[-.46,.382],[.46,-.382],[.46,.382]];
+ const contacts=skirt.map(([x,z])=>roofAt(chx+x,chz+z));
+ const chBase=s.seatChimney?roofAt(chx,chz)-.23:Math.min(...contacts)-.142;
+ const baseHeight=1.71;
+ if(!s.seatChimney){
+  // Thin folded lead follows the actual roof slope and makes the join legible.
+  const outer=skirt.map(([x,z])=>[chx+x,roofAt(chx+x,chz+z)+.045,chz+z]);
+  const inner=skirt.map(([x,z])=>[chx+x*.82,roofAt(chx+x*.82,chz+z*.81)+.087,chz+z*.81]);
+  const loop=[0,1,3,2],verts=[],indices=[];
+  for(const i of loop)verts.push(...outer[i]);for(const i of loop)verts.push(...inner[i]);
+  for(let i=0;i<4;i++){const j=(i+1)%4;indices.push(i,j,i+4,j,j+4,i+4);}
+  d.add('iron',surf(verts,indices),C('#62635c'),t,.034);
+ }
  d.box('limestone',.79,baseHeight,.64,chx,chBase+.5*baseHeight,chz,stone.clone().multiplyScalar(.79),t);
  for(let i=0;i<8;i++){
   const z=chz+(i%2?-.049:.049);
@@ -264,6 +278,9 @@ function roof(d,s,y,w,k,t){
  }
  d.box('limestone',1.01,.152,.829,chx,chBase+baseHeight+.049,chz,stone.clone().multiplyScalar(.81),t);
  for(const x of [-.23,.23])d.box('iron',.237,.37,.24,chx+x,chBase+baseHeight+.252,chz,C('#65574c'),t);
+ return {seat:[chx,chBase,chz],roofCornerHeights:contacts,
+  belowLowestCorner:Math.min(...contacts)-chBase,priorUnseatedGap:ridgeY-.58-Math.min(...contacts),legacyFixed:!s.seatChimney};
+
 }
 
 function fittingGround(d,floorY,clothCourt){
@@ -329,14 +346,14 @@ export function rebuildSouthWard({scene,base,lots,floorY,clothCourt=false}){
    frontWall(q,width,z.h,T0,s,{doors:side==='north'||side==='south',back:(s.front===1?side==='north':side==='south'),short:side==='east'||side==='west',shop:clothCourt&&side===(s.front===1?'south':'north')?shopOpening(s.id):null});
   }
   const T0=new T.Matrix4().makeTranslation(cx,0,cz);
-  roof(q,s,z.h,w,k,T0);
+  const chimney=roof(q,s,z.h,w,k,T0);
   const curtain=s.front===1?z.z1-.4:z.z0+.4,dir=s.front,gutter=curtain+dir*.215;
   for(const hand of [-1,1]){
    const v=cx+hand*(w*.5-.19),rise=z.h-.15;
    q.bar('iron',[v,.26,gutter-.08*dir],[v,rise-.14,gutter],.080,.083,C('#5d6056'));
    q.bar('iron',[v,rise-.14,gutter],[v,rise,gutter+dir*.11],.084,.09,C('#5d6056'));
   }
-  receipts.push({id:s.id,lotEnvelope:[z.x0,z.x1,z.z0,z.z1],visibleOriginalMeshes:residents.get(s.id),streetFacingDoor:[cx,0,curtain],rearDoor:[cx,0,s.front===1?z.z0+.4:z.z1-.4]});
+  receipts.push({id:s.id,chimney,lotEnvelope:[z.x0,z.x1,z.z0,z.z1],visibleOriginalMeshes:residents.get(s.id),streetFacingDoor:[cx,0,curtain],rearDoor:[cx,0,s.front===1?z.z0+.4:z.z1-.4]});
  }
  if(clothCourt) buildClothCourt(q,lots);
  const preFooting=[],footRay=new T.Raycaster(),footFrom=V(0,0,0),down=V(0,-1,0);
@@ -497,8 +514,8 @@ export function rebuildParkGate({scene,base,lots,floorY}){
    if(face===s.face)gateFace(d,s,width,l.h,t);
    else frontWall(d,width,l.h,t,s,{doors:face==='north'||face==='south',short:face==='east'||face==='west',back:face==='north'});
   }
-  roof(d,s,l.h,w,k,new T.Matrix4().makeTranslation(cx,0,cz));
-  receipts.push({id:s.id,face:s.face,loggiaBays:s.loggia.length,doorAxes:[[cx,l.z0+.4],[cx,l.z1-.4]],originalMeshes:counts.get(s.id)});
+  const chimney=roof(d,s,l.h,w,k,new T.Matrix4().makeTranslation(cx,0,cz));
+  receipts.push({id:s.id,chimney,face:s.face,loggiaBays:s.loggia.length,doorAxes:[[cx,l.z0+.4],[cx,l.z1-.4]],originalMeshes:counts.get(s.id)});
  }
  const road=[];
  for(let z=27;z<=57;z+=.5)for(const x of [-96.6,-95,-93.4]){

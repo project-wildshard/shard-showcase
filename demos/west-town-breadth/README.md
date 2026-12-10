@@ -774,3 +774,18 @@ portrait. Only two partial upper outside views improved enough to
 rescore; foreground buildings still occlude parts of the street-side
 test shots. No new collision surfaces, game interactions or native
 device claims.
+
+### W72 Chimney support across two districts
+
+The four Clothworkers houses and four Park Gate houses had chimney
+bases at a fixed ridge-relative height, leaving space above the
+tiles. The generator now measures four points on each actual roof
+slope, beds each affected stack below the low corner, and folds
+lead flashing against the roof. Roof form, door axes and route
+surfaces are unchanged. Already fitted roof variants retain their
+previous chimney setup.
+
+`flue-support-test.mjs` checks 72 vertical contacts against the
+actual generated roof tile triangles. `flue-seats-proof.json`
+captures these checks and matched Chromium desktop and portrait
+views. Rebuild the baseline assets before running the test.
