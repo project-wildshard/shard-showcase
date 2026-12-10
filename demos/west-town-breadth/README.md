@@ -1836,3 +1836,12 @@ geometry are retained. `exchange-east-workwall` is a supported direct
 east review pose. The matching proof is `exchange-east-workwall-proof.json`.
 Run `node demos/west-town-breadth/exchange-east-workwall-test.mjs` for
 mesh checks. Browser comparison is not a native traversal test.
+
+### W228 Kiln House north working base
+Append `&kiln-north-workbase` to the joined review with
+`&south-court-trade-faces`. Lot 37's lower wall is bonded masonry around
+a recessed cooling rack and a smaller grilled clay-sample bay. Both are
+shallow closed stages, not additional doors. Keep the original center
+entrance, kiln clerestory, upper wall, hip roof, lot, and original footway.
+Run `node demos/west-town-breadth/kiln-north-workbase-test.mjs`; the matched
+desktop and portrait records are in `kiln-north-workbase-proof.json`.

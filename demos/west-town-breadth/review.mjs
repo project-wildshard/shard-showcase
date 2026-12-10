@@ -328,7 +328,7 @@ const rangeBerm=joinedWalk&&opt.has('range-berm')?fitRangeBerm({scene,base,floor
 const parkMeadowVerges=joinedWalk&&opt.has('park-meadow-verges')?growParkVerge({scene,base,floorY}):null;
 const rangeBermFootway=joinedWalk&&opt.has('range-berm-footway')?finishRangeBermFootway({scene,base,floorY}):null;
 const eastShoulders=joinedWalk&&opt.has('east-shoulders')?fitEastShoulders({scene,floorY}):null;
-const southCrossProof=southCross?rebuildSouthCrossReturns({scene,base,lots:townLots,floorY,sawyerNorth:opt.has('south-trade-masses'),sealTrade:joinedWalk&&opt.has('sealed-trade-joins'),tradeEaveBearings:opt.has('trade-eave-bearings'),southCourtWorkshops:joinedWalk&&opt.has('south-court-trade-faces'),kilnEastButtresses:joinedWalk&&opt.has('kiln-east-buttresses'),kilnSouthLoading:joinedWalk&&opt.has('kiln-south-loading-screen'),southCrossWorkingReturns:joinedWalk&&opt.has('south-cross-working-returns')}):null;
+const southCrossProof=southCross?rebuildSouthCrossReturns({scene,base,lots:townLots,floorY,sawyerNorth:opt.has('south-trade-masses'),sealTrade:joinedWalk&&opt.has('sealed-trade-joins'),tradeEaveBearings:opt.has('trade-eave-bearings'),southCourtWorkshops:joinedWalk&&opt.has('south-court-trade-faces'),kilnEastButtresses:joinedWalk&&opt.has('kiln-east-buttresses'),kilnSouthLoading:joinedWalk&&opt.has('kiln-south-loading-screen'),southCrossWorkingReturns:joinedWalk&&opt.has('south-cross-working-returns'),kilnNorthBase:joinedWalk&&opt.has('kiln-north-workbase')}):null;
 const wardLighting=blockMorning?tuneWardLight({T,scene,sun,renderer}):null;
 const townContact=joinedWalk&&opt.has('contact-light')?makeTownContactLight({T,scene,camera,sun,renderer}):null;
 const renderReview=()=>townContact?townContact.render():renderer.render(scene,camera);

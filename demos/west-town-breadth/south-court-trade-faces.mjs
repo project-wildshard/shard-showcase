@@ -70,9 +70,13 @@ export function warpDyeHouse({d,t,w,h,face,prism,split}){
  return {face,deepGallery:1,gallerySpans:n,hungCloth:draws,upperVents:3,depth:.544,maxProjection:.24};
 }
 
-export function setKilnClerestory({d,t,w,h,s,frontWall,prism,sealTrade=false}){
+export function setKilnClerestory({d,t,w,h,s,frontWall,prism,sealTrade=false,lowerWorkbase=null}){
  const split=3.49,oak=C('#634935'),ash=C('#9e8b75'),tile=C('#8f6750'),base=C('#75604e');
- frontWall(d,w,split,t,{...s,sets:[]},{doors:true});
+ if(lowerWorkbase){
+  d.preserveShading(count=>frontWall(count,w,split,t,{...s,sets:[]},{doors:true}),()=>{
+   frontWall(d,w,split,t,{...s,sets:[]},{doors:true,serviceFace:lowerWorkbase,foundation:lowerWorkbase.foundation});
+  });
+ }else frontWall(d,w,split,t,{...s,sets:[]},{doors:true});
  const room=w*.280,rock=C('#a1937d'),shadow=C('#423f35');
  const primary=raisedArch(-room+.33,room-.33,4.13,7.65,.86);
  cut(d,t,-room,room,split,h,.138,[primary],'limestone',rock);
@@ -108,5 +112,5 @@ export function setKilnClerestory({d,t,w,h,s,frontWall,prism,sealTrade=false}){
   const x=(j-5)*.399,z=.152;
   sub('tile',x,10.39+(j%2)*.039,z,.376,.24,.221,tile.clone().multiplyScalar(.91+.18*r(j)));
  }
- return {lot:37,face:'north',twoStoreyKilnLight:true,openingCount:5,glazedPanels:20,...(sealTrade?{continuousInnerBearing:true}:{}),maxProjection:.32,roofAndLowerDoorKept:true};
+ return {lot:37,face:'north',twoStoreyKilnLight:true,openingCount:5,glazedPanels:20,...(sealTrade?{continuousInnerBearing:true}:{}),maxProjection:.32,roofAndLowerDoorKept:true,...(lowerWorkbase?{workbase:d.preserveShading(()=>{},()=>lowerWorkbase.fit())}:{})};
 }

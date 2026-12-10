@@ -1,0 +1,220 @@
+{
+  "scope": "Kiln House, Lot 37, lower north frontage and westbound alley. Staged Chromium only.",
+  "nativeAssetSHA256": "a44a46cd472c11b2a37b78fbdeda7a6908b6e754af8f4a458a150fb395c0f2f5",
+  "routeProbeSamples": 1929,
+  "controlExactRgb": true,
+  "canonicalPortraitMatches": true,
+  "geometry": {
+    "actualGeometry": {
+      "bounds": [
+        [
+          -64.58650207519531,
+          0,
+          36.11349868774414
+        ],
+        [
+          -52.41349792480469,
+          12,
+          37.03099822998047
+        ]
+      ],
+      "triangles": {
+        "plaster": 1108,
+        "limestone": 5436,
+        "oak": 1068,
+        "iron": 132,
+        "glass": 240,
+        "tile": 948
+      }
+    },
+    "workbase": {
+      "lot": 37,
+      "face": "north",
+      "doorPreserved": true,
+      "spans": [
+        {
+          "use": "cooling rack",
+          "width": 2.48
+        },
+        {
+          "use": "clay sampling bench",
+          "width": 1.92
+        }
+      ],
+      "foundationBlocks": 83,
+      "deepestBacking": 0.568,
+      "maxProjection": 0.267,
+      "nativeCollisionChanged": false
+    },
+    "retainedProduction": {
+      "lot": 37,
+      "face": "north",
+      "twoStoreyKilnLight": true,
+      "openingCount": 5,
+      "glazedPanels": 20,
+      "continuousInnerBearing": true,
+      "maxProjection": 0.32,
+      "roofAndLowerDoorKept": true
+    }
+  },
+  "workbase": {
+    "lot": 37,
+    "face": "north",
+    "doorPreserved": true,
+    "spans": [
+      {
+        "use": "cooling rack",
+        "width": 2.48
+      },
+      {
+        "use": "clay sampling bench",
+        "width": 1.92
+      }
+    ],
+    "foundationBlocks": 83,
+    "deepestBacking": 0.568,
+    "maxProjection": 0.267,
+    "nativeCollisionChanged": false
+  },
+  "cameraSupport": {
+    "town-civic-east": {
+      "name": "town-civic-east",
+      "eye": [
+        -57.5,
+        1.7560000017285347,
+        -0.1
+      ],
+      "target": [
+        -31,
+        2.47,
+        0.1
+      ],
+      "ground": 0.0560000017285347,
+      "stage": "staged; original floor support"
+    },
+    "audit-kilnhouse-northeast": {
+      "name": "audit-kilnhouse-northeast",
+      "eye": [
+        -51.58,
+        1.7719999969005586,
+        32.8
+      ],
+      "target": [
+        -54.78,
+        4.57,
+        36.03
+      ],
+      "ground": 0.07199999690055858
+    },
+    "south-cross-37-entrance": {
+      "name": "south-cross-37-entrance",
+      "eye": [
+        -57,
+        1.73,
+        32.57
+      ],
+      "target": [
+        -59.69,
+        3.15,
+        38.25
+      ],
+      "ground": 0.07199999690055836
+    },
+    "alley-s-reverse": {
+      "name": "alley-s-reverse",
+      "eye": [
+        -51.5,
+        1.7,
+        34
+      ],
+      "target": [
+        -78,
+        2.3,
+        34
+      ],
+      "ground": 0.07199999690055858
+    }
+  },
+  "frames": {
+    "alley-s-reverse": {
+      "desktop": {
+        "beforeSHA256": "e7ac7cacd23d3625c1697092722ec971e4cfc4c9ffd34bc4868c5f1628f222b7",
+        "afterSHA256": "2ee0f650389ba90dcbf4893cd8caa7cec61a3c6dc1b0bc50bd4b8a9d9152c2ef",
+        "changedRgbPixels": 175844
+      },
+      "portrait": {
+        "beforeSHA256": "602fd5ce7fee1b0ced0f26a8d8b95646d30d1fd4a4e6825b5e10302785461bad",
+        "afterSHA256": "a9b975fb6b7e4abf226507214dbc48b156fc22336a9e62bd000df9de791a8e89",
+        "changedRgbPixels": 8249
+      }
+    },
+    "south-cross-37-entrance": {
+      "desktop": {
+        "beforeSHA256": "1157085b4765f6b682ff1ecc4759cb7f02809fe2cd689162fab0381c5805c7d8",
+        "afterSHA256": "4417a5a46351275ce79bb86589c24630886abd308770232080f5879bc8bf94d4",
+        "changedRgbPixels": 190547
+      },
+      "portrait": {
+        "beforeSHA256": "dbda7a23b03cb5390e7a8996e0faab62310e24b801cfccd54cde4974643910bd",
+        "afterSHA256": "f2902b7c9fe1f52f2f3466d221682cbbad12be2d32068fa99a7f10c36b7b9a03",
+        "changedRgbPixels": 21817
+      }
+    },
+    "audit-kilnhouse-northeast": {
+      "desktop": {
+        "beforeSHA256": "bd3a2c8bf73669dd1ef232fcbc1bdba3785c21977ea559678f5950f8d5b4e9d8",
+        "afterSHA256": "636af2e5c708895860f2ebd30d7300d2d9e5b9dd8a9b9f216fa132cb08aeeb7c",
+        "changedRgbPixels": 48328
+      },
+      "portrait": {
+        "beforeSHA256": "306e1737cb82430d03010712a08e6be206972a0e1bd30ff35cec8ed0db3eeda2",
+        "afterSHA256": "624a47a0cd899c8c8e1c95031e720ff7f9a007a38960dc042612926e9020c731",
+        "changedRgbPixels": 43536
+      }
+    },
+    "town-civic-east": {
+      "desktop": {
+        "beforeSHA256": "ff0ffc95fda2c9ce9eb3c873f2894515cdd505135c3b03a2392a785048f59c9a",
+        "afterSHA256": "ff0ffc95fda2c9ce9eb3c873f2894515cdd505135c3b03a2392a785048f59c9a",
+        "changedRgbPixels": 0
+      },
+      "portrait": {
+        "beforeSHA256": "a40591506f13289a04a8487f8b71f1538099923e95b07d523b257cce66ff7e36",
+        "afterSHA256": "a40591506f13289a04a8487f8b71f1538099923e95b07d523b257cce66ff7e36",
+        "changedRgbPixels": 0
+      }
+    }
+  },
+  "regrades": [
+    {
+      "key": "alley-s-reverse",
+      "area": "W0b-ALLEY-S",
+      "facet": "westbound",
+      "before": 4.4,
+      "after": 4.6,
+      "reason": "The old blank foreground gains a pottery bay and working masonry line in the wide view. Phone crops the pottery bay but retains the farther grilled opening; the paving junction still jars."
+    },
+    {
+      "key": "south-cross-37-entrance",
+      "area": "W0b-LOT-37",
+      "facet": "north",
+      "before": 4.4,
+      "after": 4.8,
+      "reason": "An intact center entrance now has two different rebate-set workbays with a continuous stone base. The high clerestory and hard band still look heavy."
+    },
+    {
+      "key": "audit-kilnhouse-northeast",
+      "area": "W0b-LOT-37",
+      "facet": "north-east",
+      "before": 4.2,
+      "after": 4.6,
+      "reason": "The pottery recess catches this oblique angle and breaks the flat base. The large upper return still reads as layered shells."
+    }
+  ],
+  "coverage": {
+    "total": 422,
+    "belowFive": 229,
+    "ungraded": 193,
+    "cleared": 0
+  }
+}

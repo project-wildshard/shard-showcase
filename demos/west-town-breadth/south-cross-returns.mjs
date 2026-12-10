@@ -1,6 +1,7 @@
 import {fitSawyerDryingReturn} from "./south-cross-working-returns.mjs";
 import {kilnLoadingScreen} from "./kiln-south-loading-screen.mjs";
 import {sculptKilnEastButtresses} from './kiln-east-buttresses.mjs';
+import {kilnNorthWorkbase} from './kiln-north-workbase.mjs';
 import {setKilnClerestory} from './south-court-trade-faces.mjs';
 import {sawyerNorthWing} from './south-trade-masses.mjs';
 import * as T from 'three';
@@ -51,7 +52,7 @@ function finishCorner(d,s,edge,w,t){
   for(let i=0;i<3;i++)box('iron',x,1.10+i*1.58,.143,.141,.051,.111,metal);
  }
 }
-export function rebuildSouthCrossReturns({scene,base,lots,floorY,sawyerNorth=false,tradeEaveBearings=false,southCourtWorkshops=false,sealTrade=false,kilnEastButtresses=false,kilnSouthLoading=false,southCrossWorkingReturns=false}){
+export function rebuildSouthCrossReturns({scene,base,lots,floorY,sawyerNorth=false,tradeEaveBearings=false,southCourtWorkshops=false,sealTrade=false,kilnEastButtresses=false,kilnSouthLoading=false,southCrossWorkingReturns=false,kilnNorthBase=false}){
  const hidden=new Map();
  base.traverse(o=>{
   if(!o.isMesh)return;
@@ -71,7 +72,7 @@ export function rebuildSouthCrossReturns({scene,base,lots,floorY,sawyerNorth=fal
     continue;
    }
    if(southCourtWorkshops&&s.id===37&&edge==='north'){
-    ret.push({edge,originalFront:[x,z],width:w,originalCenterDoor:true,production:setKilnClerestory({d,t,w,h:l.h,s,frontWall,prism,sealTrade})});
+    ret.push({edge,originalFront:[x,z],width:w,originalCenterDoor:true,production:setKilnClerestory({d,t,w,h:l.h,s,frontWall,prism,sealTrade,lowerWorkbase:kilnNorthBase?kilnNorthWorkbase({d,t,w,s,prism}):null})});
     continue;
    }
    if(kilnEastButtresses&&s.id===37&&edge==='east'){
