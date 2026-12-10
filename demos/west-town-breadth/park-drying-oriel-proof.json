@@ -1,0 +1,109 @@
+{
+  "scope": "Rebuild the upper Park south return as a two-storey canted drying bay with differently deep glazed and louvred slots. Keep the roof, masonry entrance, two service cuts, and native geometry.",
+  "unchangedTownFloorSamples": 1929,
+  "evidence": "matched Chromium at original player support; exact phone check; staged not native gameplay",
+  "captures": {
+    "desktop": {
+      "measurements": {
+        "lot": 30,
+        "face": "south",
+        "cantedPanels": 3,
+        "glazedAndLouvredLights": 18,
+        "outletUnderKept": true,
+        "roofKept": true,
+        "maxProjection": 0.356
+      },
+      "views": [
+        {
+          "view": "park30-south-east-loft",
+          "seat": {
+            "name": "park30-south-east-loft",
+            "eye": [
+              -92.18751083189721,
+              1.7700000002980232,
+              57.706601717798215
+            ],
+            "target": [
+              -99.7,
+              5.7,
+              46.8
+            ],
+            "ground": 0.07000000029802322
+          },
+          "beforeSha256": "17a5d2c022f8f731076a4eabd30879b160232ee752dada867ee5220c45602da0",
+          "afterSha256": "5c378e15dc8ac97b6b5a9f78dac93bac0c9c95d3221b7b8cd8bdcdb3210a66fb"
+        },
+        {
+          "view": "park30-south-trade-lane",
+          "seat": {
+            "name": "park30-south-trade-lane",
+            "eye": [
+              -98,
+              1.77,
+              48.4
+            ],
+            "target": [
+              -105.2,
+              4.8,
+              46.44
+            ],
+            "ground": 0.07000000029802322
+          },
+          "beforeSha256": "d32ec771da904cb47e65380aec071cf64305d3bdc69cb07a7f37099ed6851c38",
+          "afterSha256": "6e018bcc31c2c0aa493d7c2b79987f57f5bd4f61d51ed5818c2b2a882f66b75e"
+        }
+      ]
+    },
+    "portrait": {
+      "measurements": {
+        "lot": 30,
+        "face": "south",
+        "cantedPanels": 3,
+        "glazedAndLouvredLights": 18,
+        "outletUnderKept": true,
+        "roofKept": true,
+        "maxProjection": 0.356
+      },
+      "views": [
+        {
+          "view": "park30-south-east-loft",
+          "seat": {
+            "name": "park30-south-east-loft",
+            "eye": [
+              -92.18751083189721,
+              1.7700000002980232,
+              57.706601717798215
+            ],
+            "target": [
+              -99.7,
+              5.7,
+              46.8
+            ],
+            "ground": 0.07000000029802322
+          },
+          "beforeSha256": "ae43e350c9733a899164b35968b8dc476bd9828c3e5f5755212b76072474c692",
+          "afterSha256": "8b555dcfb587840e118962a575849cd863347ea14867c4a617bbdb4b0645e11c"
+        },
+        {
+          "view": "park30-south-trade-lane",
+          "seat": {
+            "name": "park30-south-trade-lane",
+            "eye": [
+              -98,
+              1.77,
+              48.4
+            ],
+            "target": [
+              -105.2,
+              4.8,
+              46.44
+            ],
+            "ground": 0.07000000029802322
+          },
+          "beforeSha256": "9fc0d8e2a8e956f2e2502f6b6cabc61a5b5cfc8bbc4c5f7e3f74ade3ef78c094",
+          "afterSha256": "c993524462f9cf9dee8e95a0021addab7df3d87a21975d2de285938a7532b429"
+        }
+      ]
+    }
+  }
+}

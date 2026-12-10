@@ -1227,3 +1227,9 @@ Matched browser evidence: south-exchange-footways-proof.json.
 Add &south-trade-masses to the preceding joined review checkpoints. Replace generic upper walls with a high-window pump room and a stepped sawyer loading wing. Keep source grade, roofs, lower doors and original collision.
 
 Matched scene evidence: south-trade-masses-proof.json.
+
+### W142 Park south drying gallery
+
+Add &park-drying-oriel to the preceding joined review checkpoints. Rebuild the upper Park south return as a two-storey canted drying bay with differently deep glazed and louvred slots. Keep the roof, masonry entrance, two service cuts, and native geometry.
+
+Matched scene evidence: park-drying-oriel-proof.json.
