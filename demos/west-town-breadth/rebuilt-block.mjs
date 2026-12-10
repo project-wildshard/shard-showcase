@@ -1,3 +1,4 @@
+import {fitHips} from './fitted-hips.mjs';
 import {buildClothCourt,shopOpening} from './cloth-court.mjs';
 import * as T from 'three';
 import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js';
@@ -223,6 +224,9 @@ function roof(d,s,y,w,k,t){
  // slate with imperfect spans and edging. No solid rectangular roof cap.
  const shape=[-radius,y,lo,radius,y,lo, radius,y,hi,-radius,y,hi,-radius+hip,ridgeY,z0+ridgeX,radius-hip,ridgeY,z0+ridgeX];
  d.add('tile',surf(shape,[0,4,1,4,5,1,1,5,2,2,5,3,3,5,4,3,4,0]),roof.clone().multiplyScalar(.72),t);
+ const fittedHips=s.fitHipEdges&&hip>0?fitHips({d,t,s,x:radius,y,z0:lo,z1:hi,ridgeZ:z0+ridgeX,ridgeY,
+  hip,colour:roof,oak,hull:shape,surf,rnd:R}):null;
+ if(!fittedHips){
  const wU=w+.34;
  for(let side of [-1,1]){
   const start=side<0?lo:hi,end=z0+ridgeX;
@@ -248,6 +252,7 @@ function roof(d,s,y,w,k,t){
  for(let i=0;i<caps;i++){
   const x=(s.fitHipRidge?(i+.5)/caps:i/caps)-.5;
   d.box('tile',s.fitHipRidge?ridgeSpan/caps+.022:.467,.148,.211,x*ridgeSpan,ridgeY+.036,z0+ridgeX,roof.clone().multiplyScalar(.86+.18*R(i*378+s.id)),t);
+ }
  }
  if(s.hips===0)for(const side of [-1,1]){
   const g=surf([side*radius,y,lo,side*radius,y,hi,side*radius,ridgeY,z0+ridgeX],side<0?[0,1,2]:[0,2,1]);
@@ -278,7 +283,7 @@ function roof(d,s,y,w,k,t){
  }
  d.box('limestone',1.01,.152,.829,chx,chBase+baseHeight+.049,chz,stone.clone().multiplyScalar(.81),t);
  for(const x of [-.23,.23])d.box('iron',.237,.37,.24,chx+x,chBase+baseHeight+.252,chz,C('#65574c'),t);
- return {seat:[chx,chBase,chz],roofCornerHeights:contacts,
+ return {...(fittedHips?{fittedHips}:{}),seat:[chx,chBase,chz],roofCornerHeights:contacts,
   belowLowestCorner:Math.min(...contacts)-chBase,priorUnseatedGap:ridgeY-.58-Math.min(...contacts),legacyFixed:!s.seatChimney};
 
 }
@@ -501,7 +506,7 @@ function parkSetts(d,floorY,threshold=false){
  }
  return {bounds:[x0,z0,x1,z1],count,maxRaise:.033};
 }
-export function rebuildParkGate({scene,base,lots,floorY}){
+export function rebuildParkGate({scene,base,lots,floorY,fittedRoofs=false}){
  const occupied=new Set(parkHouses.map(x=>x.id)),hidden=[],counts=new Map(),d=drafter(),receipts=[];
  base.traverse(o=>{if(o.isMesh&&occupied.has(tag(o,base))){const i=tag(o,base);counts.set(i,(counts.get(i)??0)+1);hidden.push(o);}});
  if(counts.size!==4)throw new Error('Expected four original Park Gate lots');
@@ -514,7 +519,7 @@ export function rebuildParkGate({scene,base,lots,floorY}){
    if(face===s.face)gateFace(d,s,width,l.h,t);
    else frontWall(d,width,l.h,t,s,{doors:face==='north'||face==='south',short:face==='east'||face==='west',back:face==='north'});
   }
-  const chimney=roof(d,s,l.h,w,k,new T.Matrix4().makeTranslation(cx,0,cz));
+  const chimney=roof(d,{...s,fitHipEdges:fittedRoofs&&s.hips>0},l.h,w,k,new T.Matrix4().makeTranslation(cx,0,cz));
   receipts.push({id:s.id,chimney,face:s.face,loggiaBays:s.loggia.length,doorAxes:[[cx,l.z0+.4],[cx,l.z1-.4]],originalMeshes:counts.get(s.id)});
  }
  const road=[];

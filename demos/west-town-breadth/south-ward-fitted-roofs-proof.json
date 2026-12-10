@@ -1,0 +1,382 @@
+{
+  "kind": "Matched Chromium, 1280\u00d7740 desktop and 390\u00d7760 phone-shaped. Not native gameplay or benchmark.",
+  "scope": "Fit continuous tile courses and restrained cap tiles to four existing hip roofs around Park Gate and the Range-side garden loft. Roof peaks, deck planes, chimneys and old routes stay.",
+  "layouts": [
+    {
+      "layout": "desktop",
+      "sourceFloorGridPoints": 1929,
+      "dimensions": {
+        "parkGate": [
+          [
+            32,
+            {
+              "tiles": 890,
+              "caps": 83,
+              "ridgeSpan": 7.007999999999999,
+              "hipDepth": 2.806,
+              "roofPoints": [
+                -6.31,
+                7.5,
+                -4.51,
+                6.31,
+                7.5,
+                -4.51,
+                6.31,
+                7.5,
+                4.51,
+                -6.31,
+                7.5,
+                4.51,
+                -3.5039999999999996,
+                9.96,
+                -0.01719478582424927,
+                3.5039999999999996,
+                9.96,
+                -0.01719478582424927
+              ]
+            }
+          ],
+          [
+            35,
+            {
+              "tiles": 980,
+              "caps": 90,
+              "ridgeSpan": 9.936,
+              "hipDepth": 1.3419999999999999,
+              "roofPoints": [
+                -6.31,
+                9,
+                -5.01,
+                6.31,
+                9,
+                -5.01,
+                6.31,
+                9,
+                5.01,
+                -6.31,
+                9,
+                5.01,
+                -4.968,
+                11.39,
+                -0.09520835283168708,
+                4.968,
+                11.39,
+                -0.09520835283168708
+              ]
+            }
+          ],
+          [
+            39,
+            {
+              "tiles": 1028,
+              "caps": 91,
+              "ridgeSpan": 7.803999999999999,
+              "hipDepth": 3.408,
+              "roofPoints": [
+                -7.31,
+                12,
+                -4.51,
+                7.31,
+                12,
+                -4.51,
+                7.31,
+                12,
+                4.51,
+                -7.31,
+                12,
+                4.51,
+                -3.9019999999999997,
+                15.32,
+                -0.06078495612702681,
+                3.9019999999999997,
+                15.32,
+                -0.06078495612702681
+              ]
+            }
+          ]
+        ],
+        "watercourt": [
+          [
+            41,
+            {
+              "tiles": 1464,
+              "caps": 109,
+              "ridgeSpan": 9.708000000000002,
+              "hipDepth": 3.956,
+              "roofPoints": [
+                -8.81,
+                12,
+                -5.51,
+                8.81,
+                12,
+                -5.51,
+                8.81,
+                12,
+                5.51,
+                -8.81,
+                12,
+                5.51,
+                -4.854000000000001,
+                15.05,
+                0.028054014498229668,
+                4.854000000000001,
+                15.05,
+                0.028054014498229668
+              ]
+            }
+          ]
+        ]
+      },
+      "screenshots": [
+        {
+          "key": "south-ward-parkside-roofs",
+          "seat": {
+            "name": "south-ward-parkside-roofs",
+            "eye": [
+              -96.65,
+              1.712,
+              52.82
+            ],
+            "target": [
+              -85,
+              6.53,
+              44.2
+            ],
+            "ground": 0.07000000029802322
+          },
+          "before": "cf8e0ab16aa3d43a199a1c544028441b2b50f8af99cc2064343c4dbc946bae29",
+          "after": "9ebbe2d8542fd331977b3d018ab48d906c0a19ff109788849d7fc47399825c5a",
+          "same": false
+        },
+        {
+          "key": "south-ward-meadow-roofs",
+          "seat": {
+            "name": "south-ward-meadow-roofs",
+            "eye": [
+              -65.04,
+              1.712,
+              46.81
+            ],
+            "target": [
+              -53.6,
+              6.62,
+              54.35
+            ],
+            "ground": 0.012000000104308128
+          },
+          "before": "2c3556f0bed473c07b41ed98bc9538fc5035e0a8bc37a4e0dfb7c5059fba7f6b",
+          "after": "753273ca48edeb89acfa4b172dcc46ecba791a4f178b48f359a6d8e1a90b7700",
+          "same": false
+        },
+        {
+          "key": "street-lot-41-east",
+          "seat": {
+            "name": "street-lot-41-east",
+            "eye": [
+              -31.5,
+              1.77,
+              53.25
+            ],
+            "target": [
+              -42,
+              3.22,
+              53.25
+            ],
+            "ground": 0.07000000029802311
+          },
+          "before": "c3917c848b36e8650d3bade0b626e1650f7dbb59679b48a58cf43925ab299047",
+          "after": "585b8a02c3589f7986ab2cd9f369a2de5f690664aded24741e94330a7cfd087b",
+          "same": false
+        }
+      ]
+    },
+    {
+      "layout": "portrait",
+      "sourceFloorGridPoints": 1929,
+      "dimensions": {
+        "parkGate": [
+          [
+            32,
+            {
+              "tiles": 890,
+              "caps": 83,
+              "ridgeSpan": 7.007999999999999,
+              "hipDepth": 2.806,
+              "roofPoints": [
+                -6.31,
+                7.5,
+                -4.51,
+                6.31,
+                7.5,
+                -4.51,
+                6.31,
+                7.5,
+                4.51,
+                -6.31,
+                7.5,
+                4.51,
+                -3.5039999999999996,
+                9.96,
+                -0.01719478582424927,
+                3.5039999999999996,
+                9.96,
+                -0.01719478582424927
+              ]
+            }
+          ],
+          [
+            35,
+            {
+              "tiles": 980,
+              "caps": 90,
+              "ridgeSpan": 9.936,
+              "hipDepth": 1.3419999999999999,
+              "roofPoints": [
+                -6.31,
+                9,
+                -5.01,
+                6.31,
+                9,
+                -5.01,
+                6.31,
+                9,
+                5.01,
+                -6.31,
+                9,
+                5.01,
+                -4.968,
+                11.39,
+                -0.09520835283168708,
+                4.968,
+                11.39,
+                -0.09520835283168708
+              ]
+            }
+          ],
+          [
+            39,
+            {
+              "tiles": 1028,
+              "caps": 91,
+              "ridgeSpan": 7.803999999999999,
+              "hipDepth": 3.408,
+              "roofPoints": [
+                -7.31,
+                12,
+                -4.51,
+                7.31,
+                12,
+                -4.51,
+                7.31,
+                12,
+                4.51,
+                -7.31,
+                12,
+                4.51,
+                -3.9019999999999997,
+                15.32,
+                -0.06078495612702681,
+                3.9019999999999997,
+                15.32,
+                -0.06078495612702681
+              ]
+            }
+          ]
+        ],
+        "watercourt": [
+          [
+            41,
+            {
+              "tiles": 1464,
+              "caps": 109,
+              "ridgeSpan": 9.708000000000002,
+              "hipDepth": 3.956,
+              "roofPoints": [
+                -8.81,
+                12,
+                -5.51,
+                8.81,
+                12,
+                -5.51,
+                8.81,
+                12,
+                5.51,
+                -8.81,
+                12,
+                5.51,
+                -4.854000000000001,
+                15.05,
+                0.028054014498229668,
+                4.854000000000001,
+                15.05,
+                0.028054014498229668
+              ]
+            }
+          ]
+        ]
+      },
+      "screenshots": [
+        {
+          "key": "south-ward-parkside-roofs",
+          "seat": {
+            "name": "south-ward-parkside-roofs",
+            "eye": [
+              -96.65,
+              1.712,
+              52.82
+            ],
+            "target": [
+              -85,
+              6.53,
+              44.2
+            ],
+            "ground": 0.07000000029802322
+          },
+          "before": "a5c8d9ba8bf260579bda942ad81d73e32e88fb90052d71947082c2422237ec6b",
+          "after": "6cf39f6107e51a65087bb91b68b7bd2e2278d875d80527495c32142d369067a4",
+          "same": false
+        },
+        {
+          "key": "south-ward-meadow-roofs",
+          "seat": {
+            "name": "south-ward-meadow-roofs",
+            "eye": [
+              -65.04,
+              1.712,
+              46.81
+            ],
+            "target": [
+              -53.6,
+              6.62,
+              54.35
+            ],
+            "ground": 0.012000000104308128
+          },
+          "before": "e38f0caf1e0cd5ec0e0e65a0d3957e8806cf7b100f3ef7734856d993b93b4810",
+          "after": "5841c7b359b27bc1d0fd1a71d973aa72c8b055f50851064a7a8f075b7e199c74",
+          "same": false
+        },
+        {
+          "key": "street-lot-41-east",
+          "seat": {
+            "name": "street-lot-41-east",
+            "eye": [
+              -31.5,
+              1.77,
+              53.25
+            ],
+            "target": [
+              -42,
+              3.22,
+              53.25
+            ],
+            "ground": 0.07000000029802311
+          },
+          "before": "117bc76a145bf610bdf8fa8f37b74833958a2c24e137f595026f6e021ca6f87f",
+          "after": "b962e494eb0963664fba548f6662cf74ff24c3f323df3fed5bc45b935e7a5802",
+          "same": false
+        }
+      ]
+    }
+  ]
+}

@@ -170,7 +170,7 @@ function rangeCartSurface(d,floorY){
  }
  return {stones,footing,bounds:[x0,z0,x1,z1],maxRaise:.030};
 }
-export function rebuildRangeWatercourt({scene,base,lots,floorY}){
+export function rebuildRangeWatercourt({scene,base,lots,floorY,fittedRoofs=false}){
  const ids=new Set(plans.map(o=>o.id)),counts=new Map(),donor=[];
  base.traverse(o=>{if(o.isMesh&&ids.has(tag(o,base))){const id=tag(o,base);counts.set(id,(counts.get(id)??0)+1);donor.push(o);}});
  if(counts.size!==5)throw Error('Missing watercourt lots in source');
@@ -199,8 +199,8 @@ export function rebuildRangeWatercourt({scene,base,lots,floorY}){
    if(face===s.face)rangeFace(d,ww,l.h,s,t,liquid);
    else frontWall(d,ww,l.h,t,s,{doors:face==='north'||face==='south',short:face==='west'||face==='east',back:face==='north'});
   }
-  roof(d,{...s,seatChimney:true},l.h,w,k,new T.Matrix4().makeTranslation(cx,0,cz));
-  build.push({id:s.id,use:s.use,front:s.face,originalMeshes:counts.get(s.id),doorAxes:[[cx,l.z0+.4],[cx,l.z1-.4]]});
+  const {fittedHips}=roof(d,{...s,seatChimney:true,fitHipEdges:fittedRoofs&&s.id===41},l.h,w,k,new T.Matrix4().makeTranslation(cx,0,cz));
+  build.push({...(fittedHips?{fittedHips}:{}),id:s.id,use:s.use,front:s.face,originalMeshes:counts.get(s.id),doorAxes:[[cx,l.z0+.4],[cx,l.z1-.4]]});
  }
  const bearings=terrace(d,floorY),cartway=rangeCartSurface(d,floorY),route=[];
  for(let z=19.5;z<=59;z+=.5)for(const x of [-38.22,-36,-33.78]){

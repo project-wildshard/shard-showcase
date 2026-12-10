@@ -869,3 +869,9 @@ and original walk support. No native collider changes.
 Add `&south-ward-houses` to the joined review in checkpoint order. Replace lot 40's visual shell inside its existing lot. Two deep timber ends, two lime returns and original ground approaches; no collision files changed.
 
 Paired views and measurements: `south-ward-houses-proof.json`.
+
+### W82 South Ward roof joins
+
+Add `&south-ward-fitted-roofs` to the joined review in checkpoint order. Fit continuous tile courses and restrained cap tiles to four existing hip roofs around Park Gate and the Range-side garden loft. Roof peaks, deck planes, chimneys and old routes stay.
+
+Paired views and measurements: `south-ward-fitted-roofs-proof.json`.
