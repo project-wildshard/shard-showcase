@@ -1471,3 +1471,9 @@ Matched evidence and geometry/material audit: west-road-shoulders-proof.json.
 Add &movers-delivery-runoff to the preceding joined review checkpoints. Bring the pale wall-foot seams into the existing alley with narrow flush edge stones. Confirm support against the authored ground and present walking surface. Preserve the middle, original doors and collision.
 
 Matched evidence and geometry/material audit: movers-delivery-runoff-proof.json.
+
+### W184 Rebuild the Weigh House rear around a recessed receipt counter
+
+Add &weigh-house-rear to the preceding joined review checkpoints. Replace small stock window openings with a deep receipt counter, timber loading shutter and working ventilation. Continue the stone perimeter while retaining the door, roof, original floor and collision.
+
+Matched evidence and geometry/material audit: weigh-house-rear-proof.json.
