@@ -1351,3 +1351,9 @@ Matched evidence and geometry/material audit: west-scramble-strata-proof.json.
 ### W162 Supported corner reassessment
 
 Fresh matched supported desktop and phone views for the current staged geometry. Reassess only visible subjects; keep occluded views ungraded. See supported-corner-recheck-proof.json. No art or route change.
+
+### W163 Rebuild the civic obelisk in tapered ashlar and weathered bronze
+
+Add &civic-obelisk-works to the preceding joined review checkpoints. Replace the two straight-sided obelisk shaft render meshes with tapered and banded stone faces, patinated inlaid rails and a retained original cyan landmark on its established plaza plinth. No interaction, source collision, or elevation datum change.
+
+Matched evidence and geometry/material audit: civic-obelisk-works-proof.json.

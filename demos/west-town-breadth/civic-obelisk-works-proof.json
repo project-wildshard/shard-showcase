@@ -1,0 +1,203 @@
+{
+  "scope": "Replace the two straight-sided obelisk shaft render meshes with tapered and banded stone faces, patinated inlaid rails and a retained original cyan landmark on its established plaza plinth. No interaction, source collision, or elevation datum change.",
+  "unchangedTownFloorSamples": 1929,
+  "evidence": "matched player-height Chromium and independently repeated original portrait renderer; staged review only",
+  "captures": {
+    "desktop": {
+      "measurements": {
+        "source": [
+          {
+            "name": "22m_obelisk_source_landmark_2",
+            "min": [
+              -35.32500076293945,
+              1.5399999618530273,
+              -1.3250000476837158
+            ],
+            "max": [
+              -32.67499923706055,
+              21.299999237060547,
+              1.3250000476837158
+            ]
+          },
+          {
+            "name": "22m_obelisk_source_landmark_1",
+            "min": [
+              -35.599998474121094,
+              1.159999966621399,
+              -1.600000023841858
+            ],
+            "max": [
+              -32.400001525878906,
+              21.2549991607666,
+              1.600000023841858
+            ]
+          },
+          {
+            "name": "22m_obelisk_source_landmark_3",
+            "min": [
+              -34.45000076293945,
+              21.299999237060547,
+              -0.44999998807907104
+            ],
+            "max": [
+              -33.54999923706055,
+              22,
+              0.44999998807907104
+            ]
+          }
+        ],
+        "markerVisible": true,
+        "markerSourceKept": true,
+        "plinthKept": true,
+        "cutStones": 216,
+        "bandsNew": 96,
+        "marks": 248,
+        "batches": {
+          "limestone": 1296,
+          "iron": 1076
+        },
+        "visualOnly": true,
+        "nativeCollisionChanged": false,
+        "maxRoofHeight": 22
+      },
+      "views": [
+        {
+          "view": "obelisk-south-vista",
+          "seat": {
+            "name": "obelisk-south-vista",
+            "eye": [
+              -40.21,
+              1.772,
+              29.35
+            ],
+            "target": [
+              -34,
+              10.18,
+              0
+            ],
+            "ground": 0.07000000029802333
+          },
+          "beforeSha256": "54e9821243fcecaf3ac451c50680ace2a4b22a6999de0a0688ac42bca0e65338",
+          "afterSha256": "ba74578c34bb52504b433cd897c595e795cf752c7c23cdb77039df5ca89ee964"
+        },
+        {
+          "view": "range-in",
+          "seat": {
+            "name": "range-in",
+            "eye": [
+              -36,
+              1.7,
+              64
+            ],
+            "target": [
+              -36,
+              2.7,
+              46
+            ],
+            "ground": 0.04100000113248825
+          },
+          "beforeSha256": "9630304470157480b50c7eb4f80e2f261fdc6fe7e5ccf44a67e42f73089d260f",
+          "afterSha256": "537f80ef23a845382693f66f09fd829e1557732984fd10d6777d25040bc70fdc"
+        }
+      ]
+    },
+    "portrait": {
+      "measurements": {
+        "source": [
+          {
+            "name": "22m_obelisk_source_landmark_2",
+            "min": [
+              -35.32500076293945,
+              1.5399999618530273,
+              -1.3250000476837158
+            ],
+            "max": [
+              -32.67499923706055,
+              21.299999237060547,
+              1.3250000476837158
+            ]
+          },
+          {
+            "name": "22m_obelisk_source_landmark_1",
+            "min": [
+              -35.599998474121094,
+              1.159999966621399,
+              -1.600000023841858
+            ],
+            "max": [
+              -32.400001525878906,
+              21.2549991607666,
+              1.600000023841858
+            ]
+          },
+          {
+            "name": "22m_obelisk_source_landmark_3",
+            "min": [
+              -34.45000076293945,
+              21.299999237060547,
+              -0.44999998807907104
+            ],
+            "max": [
+              -33.54999923706055,
+              22,
+              0.44999998807907104
+            ]
+          }
+        ],
+        "markerVisible": true,
+        "markerSourceKept": true,
+        "plinthKept": true,
+        "cutStones": 216,
+        "bandsNew": 96,
+        "marks": 248,
+        "batches": {
+          "limestone": 1296,
+          "iron": 1076
+        },
+        "visualOnly": true,
+        "nativeCollisionChanged": false,
+        "maxRoofHeight": 22
+      },
+      "views": [
+        {
+          "view": "obelisk-south-vista",
+          "seat": {
+            "name": "obelisk-south-vista",
+            "eye": [
+              -40.21,
+              1.772,
+              29.35
+            ],
+            "target": [
+              -34,
+              10.18,
+              0
+            ],
+            "ground": 0.07000000029802333
+          },
+          "beforeSha256": "d62ec6989b4099473d45d3879a0425ef859bda52b2e4f87df1d485ff8cb0d89c",
+          "afterSha256": "cac87743ecb3f0aa695a724e46be1172b41b22958cbb315d00c28e1ac4338b23"
+        },
+        {
+          "view": "range-in",
+          "seat": {
+            "name": "range-in",
+            "eye": [
+              -36,
+              1.7,
+              64
+            ],
+            "target": [
+              -36,
+              2.7,
+              46
+            ],
+            "ground": 0.04100000113248825
+          },
+          "beforeSha256": "0057f6cff06fe1e1ad9d1cc7a1a97586021314708fcc89810ae1fc420cfdf91e",
+          "afterSha256": "5c05ef6464346785bff2955a6bc35d6aa0c8c86a6f55b09504e13439b2eb3952"
+        }
+      ]
+    }
+  }
+}
