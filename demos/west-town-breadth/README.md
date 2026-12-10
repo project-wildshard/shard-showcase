@@ -1263,3 +1263,9 @@ Matched evidence and geometry/material audit: trade-eave-bearings-proof.json.
 Add &west-outworks-surface to the preceding joined review checkpoints. bankFinish
 
 Matched evidence and geometry/material audit: west-outworks-surface-proof.json.
+
+### W148 Dye-house drying galleries and kiln clerestory
+
+Add &south-court-trade-faces to the preceding joined review checkpoints. Replace timid upper windows with three useful trade faces: two wraparound dye-galleries with a visible working rack and linen, and a deep kiln hall light. The existing lower door centers, road, support and roof profiles stay put.
+
+Matched evidence and geometry/material audit: south-court-trade-faces-proof.json.

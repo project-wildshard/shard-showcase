@@ -1,0 +1,187 @@
+{
+  "scope": "Replace timid upper windows with three useful trade faces: two wraparound dye-galleries with a visible working rack and linen, and a deep kiln hall light. The existing lower door centers, road, support and roof profiles stay put.",
+  "unchangedTownFloorSamples": 1929,
+  "evidence": "matched player-height Chromium and independently repeated original portrait renderer; staged review only",
+  "captures": {
+    "desktop": {
+      "measurements": [
+        {
+          "face": "north",
+          "deepGallery": 1,
+          "gallerySpans": 5,
+          "hungCloth": 3,
+          "upperVents": 3,
+          "depth": 0.544,
+          "maxProjection": 0.24
+        },
+        {
+          "face": "east",
+          "deepGallery": 1,
+          "gallerySpans": 4,
+          "hungCloth": 2,
+          "upperVents": 3,
+          "depth": 0.544,
+          "maxProjection": 0.24
+        },
+        {
+          "lot": 37,
+          "face": "north",
+          "twoStoreyKilnLight": true,
+          "openingCount": 5,
+          "glazedPanels": 20,
+          "maxProjection": 0.32,
+          "roofAndLowerDoorKept": true
+        }
+      ],
+      "views": [
+        {
+          "view": "dyer35-north-street",
+          "seat": {
+            "name": "dyer35-north-street",
+            "eye": [
+              -78.95,
+              1.712,
+              29.4
+            ],
+            "target": [
+              -85.15,
+              4.72,
+              36.65
+            ],
+            "ground": 0.012000000104308128
+          },
+          "beforeSha256": "5c24b3d80f652c4cd453bb46d4a9eedd8ff70d13de21e0becad7f74dfc225617",
+          "afterSha256": "321c5b0f51d1f6b2f5006404d3cee8612d97e8d421db981c04e7978851cc1f1b"
+        },
+        {
+          "view": "dyer35-east-corner",
+          "seat": {
+            "name": "dyer35-east-corner",
+            "eye": [
+              -74.5,
+              1.712,
+              28.48
+            ],
+            "target": [
+              -80.1,
+              4.46,
+              36.56
+            ],
+            "ground": 0.012000000104308128
+          },
+          "beforeSha256": "83a52dc1918cd31eaf98a095a75477ba9f202e5d3da14d682141fd97d74988a4",
+          "afterSha256": "ced14a76ff9e9f60c0fc01c6c520fad1060d8a5fea52ef2101080c050930705b"
+        },
+        {
+          "view": "south-cross-37-entrance",
+          "seat": {
+            "name": "south-cross-37-entrance",
+            "eye": [
+              -57,
+              1.73,
+              32.57
+            ],
+            "target": [
+              -59.69,
+              3.15,
+              38.25
+            ],
+            "ground": 0.07199999690055836
+          },
+          "beforeSha256": "eaff2323828103c8ccb97dce97fed0266d6f8803772ed644c4788a4ec44449b3",
+          "afterSha256": "3a7f8f38fb0f37349921ef063387b03577ebb7a9c70c5c7d7a9fea7f8c052193"
+        }
+      ]
+    },
+    "portrait": {
+      "measurements": [
+        {
+          "face": "north",
+          "deepGallery": 1,
+          "gallerySpans": 5,
+          "hungCloth": 3,
+          "upperVents": 3,
+          "depth": 0.544,
+          "maxProjection": 0.24
+        },
+        {
+          "face": "east",
+          "deepGallery": 1,
+          "gallerySpans": 4,
+          "hungCloth": 2,
+          "upperVents": 3,
+          "depth": 0.544,
+          "maxProjection": 0.24
+        },
+        {
+          "lot": 37,
+          "face": "north",
+          "twoStoreyKilnLight": true,
+          "openingCount": 5,
+          "glazedPanels": 20,
+          "maxProjection": 0.32,
+          "roofAndLowerDoorKept": true
+        }
+      ],
+      "views": [
+        {
+          "view": "dyer35-north-street",
+          "seat": {
+            "name": "dyer35-north-street",
+            "eye": [
+              -78.95,
+              1.712,
+              29.4
+            ],
+            "target": [
+              -85.15,
+              4.72,
+              36.65
+            ],
+            "ground": 0.012000000104308128
+          },
+          "beforeSha256": "cba7f3852fe428ed49d9df002829cb5440c7a080f1b462d8d385037dc9591de0",
+          "afterSha256": "2c70111212a9e3838a2eca70f8fc11a962d7dc80f15959ef35618a26206437bc"
+        },
+        {
+          "view": "dyer35-east-corner",
+          "seat": {
+            "name": "dyer35-east-corner",
+            "eye": [
+              -74.5,
+              1.712,
+              28.48
+            ],
+            "target": [
+              -80.1,
+              4.46,
+              36.56
+            ],
+            "ground": 0.012000000104308128
+          },
+          "beforeSha256": "32d7b0b8881326ed767772626a6378dacb3e03fe8c686962377bb0c3bc5486c0",
+          "afterSha256": "5d384b56936cd857bce4d959eb5023cfdda04ba652ec9b0e7a99175f006bd1ee"
+        },
+        {
+          "view": "south-cross-37-entrance",
+          "seat": {
+            "name": "south-cross-37-entrance",
+            "eye": [
+              -57,
+              1.73,
+              32.57
+            ],
+            "target": [
+              -59.69,
+              3.15,
+              38.25
+            ],
+            "ground": 0.07199999690055836
+          },
+          "beforeSha256": "dc8d73e6b1f4e8050e01f1c81f47912cbdc49e9454e049efed15f094cef73ec7",
+          "afterSha256": "3109e4e9ecb88f608e7ed7a3f5519d8a2bbbb0fbba53e77acd7fb9fb66d67fd7"
+        }
+      ]
+    }
+  }
+}

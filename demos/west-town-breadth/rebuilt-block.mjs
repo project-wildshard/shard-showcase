@@ -1,4 +1,5 @@
 import {parkDryingOriel} from './park-drying-oriel.mjs';
+import {warpDyeHouse} from './south-court-trade-faces.mjs';
 import {seatTradeEaves} from './trade-eave-bearings.mjs';
 import {southExchangeGallery} from './south-exchange-gallery.mjs';
 import {civicTradeElevation} from './civic-trade-elevations.mjs';
@@ -529,7 +530,7 @@ function parkSetts(d,floorY,threshold=false){
  }
  return {bounds:[x0,z0,x1,z1],count,maxRaise:.033};
 }
-export function rebuildParkGate({scene,base,lots,floorY,fittedRoofs=false,tradeBase=false,parkLaneHouses=false,civicTrading=false,exchangeGallery=false,exchangeGalleryBacking=false,tradeEaveBearings=false}){
+export function rebuildParkGate({scene,base,lots,floorY,fittedRoofs=false,tradeBase=false,parkLaneHouses=false,civicTrading=false,exchangeGallery=false,exchangeGalleryBacking=false,tradeEaveBearings=false,southCourtWorkshops=false}){
  const occupied=new Set(parkHouses.map(x=>x.id)),hidden=[],counts=new Map(),d=drafter(),receipts=[],tradeFaces=[],parkLaneWalls=[],civicTradeFaces=[],exchangeFaces=[];
  base.traverse(o=>{if(o.isMesh&&occupied.has(tag(o,base))){const i=tag(o,base);counts.set(i,(counts.get(i)??0)+1);hidden.push(o);}});
  if(counts.size!==4)throw new Error('Expected four original Park Gate lots');
@@ -545,7 +546,7 @@ export function rebuildParkGate({scene,base,lots,floorY,fittedRoofs=false,tradeB
     const proof=gateFace(d,s,width,l.h,t,civicTrading&&[32,35].includes(s.id));
     if(proof)civicTradeFaces.push(proof);
    }
-   else if(tradeBase&&((s.id===33&&['east','south'].includes(face))||(s.id===35&&['north','east'].includes(face))))tradeFaces.push(tradeWall(d,width,l.h,t,s,face,prism));
+   else if(tradeBase&&((s.id===33&&['east','south'].includes(face))||(s.id===35&&['north','east'].includes(face))))tradeFaces.push(tradeWall(d,width,l.h,t,s,face,prism,southCourtWorkshops&&s.id===35?warpDyeHouse:null));
    else frontWall(d,width,l.h,t,s,{doors:face==='north'||face==='south',short:face==='east'||face==='west',back:face==='north'});
   }
   const chimney=roof(d,{...s,fitHipEdges:fittedRoofs&&s.hips>0,tradeEaveBearing:tradeEaveBearings&&s.id===33},l.h,w,k,new T.Matrix4().makeTranslation(cx,0,cz));

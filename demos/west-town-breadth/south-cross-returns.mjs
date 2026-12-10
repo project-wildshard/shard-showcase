@@ -1,3 +1,4 @@
+import {setKilnClerestory} from './south-court-trade-faces.mjs';
 import {sawyerNorthWing} from './south-trade-masses.mjs';
 import * as T from 'three';
 import {drafter,frontWall,roof,prism,tag} from './rebuilt-block.mjs';
@@ -47,7 +48,7 @@ function finishCorner(d,s,edge,w,t){
   for(let i=0;i<3;i++)box('iron',x,1.10+i*1.58,.143,.141,.051,.111,metal);
  }
 }
-export function rebuildSouthCrossReturns({scene,base,lots,floorY,sawyerNorth=false,tradeEaveBearings=false}){
+export function rebuildSouthCrossReturns({scene,base,lots,floorY,sawyerNorth=false,tradeEaveBearings=false,southCourtWorkshops=false}){
  const hidden=new Map();
  base.traverse(o=>{
   if(!o.isMesh)return;
@@ -64,6 +65,10 @@ export function rebuildSouthCrossReturns({scene,base,lots,floorY,sawyerNorth=fal
    const t=new T.Matrix4().makeRotationY(yaw).setPosition(x,0,z);
    if(sawyerNorth&&s.id===36&&edge==='north'){
     ret.push({edge,originalFront:[x,z],width:w,originalCenterDoor:true,wing:sawyerNorthWing({d,t,w,h:l.h,s,prism,frontWall})});
+    continue;
+   }
+   if(southCourtWorkshops&&s.id===37&&edge==='north'){
+    ret.push({edge,originalFront:[x,z],width:w,originalCenterDoor:true,production:setKilnClerestory({d,t,w,h:l.h,s,frontWall,prism})});
     continue;
    }
    frontWall(d,w,l.h,t,s,{doors:edge==='north'||edge==='south',back:edge==='south',short:edge==='east'||edge==='west'});

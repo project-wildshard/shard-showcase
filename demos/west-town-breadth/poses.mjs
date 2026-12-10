@@ -1,4 +1,6 @@
 export const poses={
+ 'dyer35-north-street':{eye:[-78.95,1.712,29.40],aim:[-85.15,4.72,36.65],f:70},
+ 'dyer35-east-corner':{eye:[-74.5,1.712,28.48],aim:[-80.10,4.46,36.56],f:70},
  'west-crag-crossing':{eye:[-159.15,1.73,5.6],aim:[-198,5.65,21],f:61},
  'west-tower-approach':{eye:[-153.2,1.70,-3.2],aim:[-215,12.5,-28.6],f:64},
  'west-throat-inward':{eye:[-132,1.756,0.8],aim:[-119.5,2.2,-.2],f:69},

@@ -52,7 +52,7 @@ function portal(d,t,q,trim,wood,iron,seed,prism){
  for(const y of q.door?[.75,1.26]:[base+.17,spring-.094])d.box('iron',r*1.74,.048,.031,u,y,-.331,iron,t);
  d.box('limestone',r*2+.29,.103,.39,u,base+.006,-.05,trim.clone().multiplyScalar(.86),t);
 }
-export function tradeWall(d,w,h,t,house,face,prism){
+export function tradeWall(d,w,h,t,house,face,prism,upper=null){
  const cfg=shops[house.id];
  if(!cfg?.faces.includes(face))return null;
  const door=face==='north'||face==='south',back=face==='north',seed=house.id*619+(face==='west'?337:617);
@@ -60,8 +60,9 @@ export function tradeWall(d,w,h,t,house,face,prism){
  const low=door?[[0,.90,.05,1.74,true],...[-1,1].map(s=>[s*w*cfg.bays,.56,.91,1.52,false])]
    :[[-w*.253,.64,.81,1.59,false],[w*.272,.64,.81,1.59,false]];
  const portals=low.map(([u,r,base,spring,isDoor])=>({u,r,base,spring,door:isDoor,shape:makeArch(u,r,base,spring)}));
- const windowPos=house.sets.flatMap((y,k)=>[-w*.265,w*.265].map((u,n)=>({u:u+(back?(n?.06:-.09):0),y,w:k===0?1.10:.91,h:k===0?1.26:1.13})));
- const shape=new T.Shape(rect(0,w,0,h).map(V));
+ const windowPos=upper?[]:house.sets.flatMap((y,k)=>[-w*.265,w*.265].map((u,n)=>({u:u+(back?(n?.06:-.09):0),y,w:k===0?1.10:.91,h:k===0?1.26:1.13})));
+ const limit=upper?3.39:h;
+ const shape=new T.Shape(rect(0,w,0,limit).map(V));
  for(const hole of [...portals.map(q=>q.shape),...windowPos.map(q=>rect(q.u,q.w,q.y-q.h/2,q.y+q.h/2))])shape.holes.push(new T.Path(hole.map(V)));
  d.add('plaster',new T.ExtrudeGeometry(shape,{depth:.35,steps:1,bevelEnabled:false}).translate(0,0,-.35),plaster,t,.008);
  // The bed and cliff-cut blocks are two real meshes with open doorway cuts.
@@ -107,7 +108,8 @@ export function tradeWall(d,w,h,t,house,face,prism){
  // Tie the head course into the upper plaster, avoiding protrusions at the door peak.
  const beamY=Math.max(height,door?2.90:height)+.063;
  d.box('oak',w+.009,.126,.168,0,beamY,.053,wood,t);
- for(const u of [-w*.48,w*.48])d.box('oak',.118,h-beamY-.14,.148,u,(h+beamY-.125)*.5,.038,wood,t);
- d.box('oak',w+.012,.174,.184,0,h-.106,.046,wood,t);
- return {lot:house.id,face,trade:cfg.trade,lowerOpenings:portals.length,upperOpenings:windowPos.length,masonryBlocks:count,centerDoor:door,wallPlane:t.elements.slice(12,15),maximumProjection:.245};
+ if(!upper){for(const u of [-w*.48,w*.48])d.box('oak',.118,h-beamY-.14,.148,u,(h+beamY-.125)*.5,.038,wood,t);
+ d.box('oak',w+.012,.174,.184,0,h-.106,.046,wood,t);}
+ const gallery=upper?.({d,t,w,h,face,prism,split:limit});
+ return {...(gallery?{gallery}:{}),lot:house.id,face,trade:cfg.trade,lowerOpenings:portals.length,upperOpenings:windowPos.length,masonryBlocks:count,centerDoor:door,wallPlane:t.elements.slice(12,15),maximumProjection:.245};
 }
