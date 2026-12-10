@@ -2183,3 +2183,7 @@ Append `&stable-bearing-walls` to the joined town-walk review with the Stable ya
 ### W264: Projecting inner civic gatehouse galleries
 
 With the paired town walk and `civic-lane-loggias` enabled, append `&civic-projected-galleries`. This moves the existing inward-facing gallery bays out into a stone oriel on the north tower (lot 08 south) and a timber tally gallery on the south tower (lot 09 north). Their real windows, mullions, and reveals move together; the new cheeks, bed, and covers tie each back into the wall. Doors, tower roofs and native passage are unchanged. Edit the projection plans in `civic-projected-galleries.mjs`; run `civic-projected-galleries-test.mjs` for glass alignment, native deck preservation, and clearance. The tracked proof compares the two established walking-height viewpoints on desktop and phone.
+
+### W265: Main Street east workrooms
+
+Append `&market-east-workrooms&market-corner-review` with market roofs and `market-upper-fronts` enabled. Lots 01 and 02 replace their earlier upper east render walls and clip-on lofts. In their place are a timber bench loft and a stone stockroom with deep, independently shaped reveals. The original shop fronts, signage, lower east walls, northwest corner cut, roofs and walkable layout are retained. Edit `market-east-workrooms.mjs`; run `market-east-workrooms-test.mjs` to verify the new reveals, preserved native faces, and compatibility with the northwest clip. Use `lot-01-south-east` and `corner-lot-02-north-east` for matching desktop and portrait.

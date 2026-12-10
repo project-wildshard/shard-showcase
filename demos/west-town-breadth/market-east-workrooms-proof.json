@@ -1,0 +1,382 @@
+{
+  "scope": "Replaced the prior render-only upper east walls and trim on two Main Street shops with distinct six-bay workrooms. The original lower east, street front, roof and playable geometry are unchanged. Matched walking-height staged Chromium.",
+  "nativeAssetSHA256": "a44a46cd472c11b2a37b78fbdeda7a6908b6e754af8f4a458a150fb395c0f2f5",
+  "routeProbeSamples": 1929,
+  "canonicalPortraitMatches": true,
+  "geometryTest": {
+    "receipt": {
+      "faces": [
+        {
+          "lot": 1,
+          "use": "Rook bench loft",
+          "face": "east",
+          "pieces": 11,
+          "recess": 0.406,
+          "sillToEave": [
+            3.11,
+            9
+          ],
+          "apertures": [
+            [
+              -3.59,
+              2.14,
+              3.63,
+              6.25,
+              0.39
+            ],
+            [
+              0.02,
+              3.76,
+              4.34,
+              8.26,
+              0.63
+            ],
+            [
+              3.91,
+              2.01,
+              3.77,
+              6.75,
+              0.4
+            ]
+          ],
+          "stockLowerAndRoofRetained": true,
+          "replaced": [
+            {
+              "surface": "Rebuilt block plaster",
+              "retainedLower": true
+            },
+            {
+              "surface": "Rebuilt block limestone",
+              "retainedLower": true
+            },
+            {
+              "surface": "Rebuilt block oak",
+              "retainedLower": true
+            },
+            {
+              "surface": "Rebuilt block glass",
+              "retainedLower": false
+            }
+          ]
+        },
+        {
+          "lot": 2,
+          "use": "Market stockroom",
+          "face": "east",
+          "pieces": 10,
+          "recess": 0.406,
+          "sillToEave": [
+            3.11,
+            9
+          ],
+          "apertures": [
+            [
+              -4.13,
+              2.32,
+              3.62,
+              7.21,
+              0.7
+            ],
+            [
+              -0.14,
+              3.27,
+              3.72,
+              7.76,
+              0.92
+            ],
+            [
+              3.95,
+              2.19,
+              3.72,
+              6.77,
+              0.64
+            ]
+          ],
+          "stockLowerAndRoofRetained": true,
+          "replaced": [
+            {
+              "surface": "Rebuilt block plaster",
+              "retainedLower": true
+            },
+            {
+              "surface": "Rebuilt block limestone",
+              "retainedLower": true
+            },
+            {
+              "surface": "Rebuilt block oak",
+              "retainedLower": true
+            },
+            {
+              "surface": "Rebuilt block glass",
+              "retainedLower": false
+            }
+          ]
+        }
+      ],
+      "triangles": {
+        "plaster": 452,
+        "oak": 1548,
+        "glass": 336,
+        "limestone": 912,
+        "iron": 240
+      },
+      "nativeCollisionChanged": false
+    },
+    "clippedNW": 3,
+    "unchangedFrontAndLowerEastRayCount": 100,
+    "workroomClearanceRayCount": 36
+  },
+  "scene": {
+    "faces": [
+      {
+        "lot": 1,
+        "use": "Rook bench loft",
+        "face": "east",
+        "pieces": 11,
+        "recess": 0.406,
+        "sillToEave": [
+          3.11,
+          9
+        ],
+        "apertures": [
+          [
+            -3.59,
+            2.14,
+            3.63,
+            6.25,
+            0.39
+          ],
+          [
+            0.02,
+            3.76,
+            4.34,
+            8.26,
+            0.63
+          ],
+          [
+            3.91,
+            2.01,
+            3.77,
+            6.75,
+            0.4
+          ]
+        ],
+        "stockLowerAndRoofRetained": true,
+        "replaced": [
+          {
+            "surface": "Rebuilt block plaster",
+            "retainedLower": true
+          },
+          {
+            "surface": "Rebuilt block limestone",
+            "retainedLower": true
+          },
+          {
+            "surface": "Rebuilt block oak",
+            "retainedLower": true
+          },
+          {
+            "surface": "Rebuilt block glass",
+            "retainedLower": false
+          }
+        ]
+      },
+      {
+        "lot": 2,
+        "use": "Market stockroom",
+        "face": "east",
+        "pieces": 10,
+        "recess": 0.406,
+        "sillToEave": [
+          3.11,
+          9
+        ],
+        "apertures": [
+          [
+            -4.13,
+            2.32,
+            3.62,
+            7.21,
+            0.7
+          ],
+          [
+            -0.14,
+            3.27,
+            3.72,
+            7.76,
+            0.92
+          ],
+          [
+            3.95,
+            2.19,
+            3.72,
+            6.77,
+            0.64
+          ]
+        ],
+        "stockLowerAndRoofRetained": true,
+        "replaced": [
+          {
+            "surface": "Rebuilt block plaster",
+            "retainedLower": true
+          },
+          {
+            "surface": "Rebuilt block limestone",
+            "retainedLower": true
+          },
+          {
+            "surface": "Rebuilt block oak",
+            "retainedLower": true
+          },
+          {
+            "surface": "Rebuilt block glass",
+            "retainedLower": false
+          }
+        ]
+      }
+    ],
+    "triangles": {
+      "plaster": 452,
+      "oak": 1548,
+      "glass": 336,
+      "limestone": 912,
+      "iron": 240
+    },
+    "nativeCollisionChanged": false
+  },
+  "cameraSupport": {
+    "lot-01-south-east": {
+      "eye": [
+        -46.793398282201785,
+        1.7900000035762786,
+        4.206601717798213
+      ],
+      "target": [
+        -57.7,
+        3.2,
+        -6.7
+      ],
+      "ground": 0.09
+    },
+    "corner-lot-02-north-east": {
+      "eye": [
+        -46.793398282201785,
+        1.7900000035762786,
+        -4.206601717798213
+      ],
+      "target": [
+        -57.7,
+        3.2,
+        6.7
+      ],
+      "ground": 0.09
+    },
+    "town-range": {
+      "eye": [
+        -36.25,
+        1.7700000002980234,
+        32.7
+      ],
+      "target": [
+        -36.23,
+        2.58,
+        49.25
+      ],
+      "ground": 0.07000000029802333
+    }
+  },
+  "frames": {
+    "lot-01-south-east": {
+      "desktop": {
+        "beforeSHA256": "e3d9aa0362acc71a218890265496a22c0d24b174b42cf6d99e0dd19db75c5e75",
+        "afterSHA256": "6ff6f915708d1f10570316baa9c8f728198fa026f4db25a46171372085f26d0c",
+        "changedRgbPixels": 36692,
+        "exactRgbUnchanged": false,
+        "bounds": [
+          60,
+          161,
+          857,
+          516
+        ]
+      },
+      "portrait": {
+        "beforeSHA256": "08d992b29aa258c3f2cdaf3ed57a9c983f622df3b38e6867d993d95885feccdc",
+        "afterSHA256": "a1ddeaccb27bc58884408c1e6315eb81763894751e71d681ce8286c2d3b0ae8c",
+        "changedRgbPixels": 35259,
+        "exactRgbUnchanged": false,
+        "bounds": [
+          184,
+          165,
+          389,
+          423
+        ]
+      }
+    },
+    "corner-lot-02-north-east": {
+      "desktop": {
+        "beforeSHA256": "ee9f3fd611f21d0e8c794e583875961a842f68f50c3afb5a0f0e7533117e1393",
+        "afterSHA256": "0ea805bc95adb803b644228243f89412f445ae2be2749a5b1648a350e121d948",
+        "changedRgbPixels": 36129,
+        "exactRgbUnchanged": false,
+        "bounds": [
+          424,
+          162,
+          802,
+          486
+        ]
+      },
+      "portrait": {
+        "beforeSHA256": "7d7010a42be3bcf2808e48aa98db53378a1a0dc283d1efd5a90204549ec688a4",
+        "afterSHA256": "d91e0611c1c32214a509cbffca22b3fdf853dd89c3d2f3ac3deb6c205141b1fd",
+        "changedRgbPixels": 35314,
+        "exactRgbUnchanged": false,
+        "bounds": [
+          0,
+          166,
+          361,
+          493
+        ]
+      }
+    },
+    "town-range": {
+      "desktop": {
+        "beforeSHA256": "9061e153e3b5b518092a9ee509567787452ee13c262f606274038ab0fa29c346",
+        "afterSHA256": "9061e153e3b5b518092a9ee509567787452ee13c262f606274038ab0fa29c346",
+        "changedRgbPixels": 0,
+        "exactRgbUnchanged": true,
+        "bounds": null
+      },
+      "portrait": {
+        "beforeSHA256": "d787552bd2094e0e2f3f18cb2ad49b80f97e43eab487c0251259d4ecfcfa3725",
+        "afterSHA256": "d787552bd2094e0e2f3f18cb2ad49b80f97e43eab487c0251259d4ecfcfa3725",
+        "changedRgbPixels": 0,
+        "exactRgbUnchanged": true,
+        "bounds": null
+      }
+    }
+  },
+  "regrades": [
+    {
+      "lot": "W0b-LOT-01",
+      "facet": "south-east",
+      "key": "lot-01-south-east",
+      "before": 4.0,
+      "after": 4.5,
+      "reason": "Three timber windows of different heights now form the upper east bench loft. The lower vents and original sign remain. The eave and broad paving still look flat."
+    },
+    {
+      "lot": "W0b-LOT-02",
+      "facet": "north-east",
+      "key": "corner-lot-02-north-east",
+      "before": 4.0,
+      "after": 4.5,
+      "reason": "Three deep stone arches give the stockroom a coherent full elevation instead of scattered timber frames. The north shopfront and roof are unchanged and still have placeholder proportions."
+    }
+  ],
+  "coverage": {
+    "total": 426,
+    "belowFive": 234,
+    "ungraded": 192,
+    "cleared": 0
+  }
+}

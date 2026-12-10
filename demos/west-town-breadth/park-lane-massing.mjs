@@ -8,8 +8,8 @@ const tint=(c,i)=>c.clone().multiplyScalar(.82+.27*R(i));
 // Retain the part of an authored mesh on the interior side of one plane.
 // Work on already world-transformed faces; interpolate the original shading
 // normals and UVs at the new edge. Nothing changes the original GLB.
-export function cutRenderCorner(g,signed){
- const a=g.attributes.position,attrs=['position','normal','uv'].filter(x=>g.attributes[x]);
+export function cutRenderCorner(g,signed,extras=[]){
+ const a=g.attributes.position,attrs=['position','normal','uv',...extras].filter(x=>g.attributes[x]);
  const src=attrs.map(x=>g.attributes[x]),v=i=>src.map(b=>Array.from({length:b.itemSize},(_,k)=>b.array[i*b.itemSize+k]));
  const distances=Array.from({length:a.count},(_,i)=>signed(a.getX(i),a.getY(i),a.getZ(i)));
  if(Math.min(...distances)>=0)return g;
