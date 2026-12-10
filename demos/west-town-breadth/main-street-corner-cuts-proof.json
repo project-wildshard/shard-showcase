@@ -1,0 +1,376 @@
+{
+  "scope": "Cut back two Main Street northwest corners and closed both with stonemasonry and recessed upper openings. The native source and route remain unchanged. Matched walking-height staged Chromium.",
+  "nativeAssetSHA256": "a44a46cd472c11b2a37b78fbdeda7a6908b6e754af8f4a458a150fb395c0f2f5",
+  "routeProbeSamples": 1929,
+  "canonicalPortraitMatches": true,
+  "geometryTest": {
+    "repeatable": true,
+    "nativeMeshes": 3,
+    "unchangedMainFrontTraces": 20,
+    "unchangedNorthWindowTraces": 9,
+    "faces": [
+      {
+        "lot": 2,
+        "solidRayHits": 39,
+        "recessRayHits": 6,
+        "proof": {
+          "lot": 2,
+          "corner": "north-west",
+          "stoneCourses": 11,
+          "cutAtFoot": 0.242,
+          "cutAtEave": 0.287,
+          "westReachAtEave": 1.2677419354838708,
+          "worklight": [
+            4.48,
+            6.48,
+            -0.192
+          ],
+          "ground": [
+            [
+              -71.75999999999999,
+              0.056,
+              6.2700000000000005
+            ],
+            [
+              -71.94999999999999,
+              0.056,
+              6.2700000000000005
+            ],
+            [
+              -71.72999999999999,
+              0.056,
+              6.090000000000001
+            ]
+          ],
+          "visualOnly": true,
+          "doorAndRoofKept": true
+        }
+      },
+      {
+        "lot": 4,
+        "solidRayHits": 39,
+        "recessRayHits": 6,
+        "proof": {
+          "lot": 4,
+          "corner": "north-west",
+          "stoneCourses": 9,
+          "cutAtFoot": 0.59,
+          "cutAtEave": 0.884,
+          "westReachAtEave": 0.884,
+          "worklight": [
+            4.04,
+            5.85,
+            -0.192
+          ],
+          "ground": [
+            [
+              -88.8,
+              0.056,
+              6.23
+            ],
+            [
+              -88.99,
+              0.056,
+              6.23
+            ],
+            [
+              -88.77,
+              0.056,
+              6.050000000000001
+            ]
+          ],
+          "visualOnly": true,
+          "doorAndRoofKept": true
+        }
+      }
+    ]
+  },
+  "scene": {
+    "corners": [
+      {
+        "lot": 4,
+        "corner": "north-west",
+        "stoneCourses": 9,
+        "cutAtFoot": 0.59,
+        "cutAtEave": 0.884,
+        "westReachAtEave": 0.884,
+        "worklight": [
+          4.04,
+          5.85,
+          -0.192
+        ],
+        "ground": [
+          [
+            -88.8,
+            0.012000000104308128,
+            6.23
+          ],
+          [
+            -88.99,
+            0.012000000104308128,
+            6.23
+          ],
+          [
+            -88.77,
+            0.012000000104308128,
+            6.050000000000001
+          ]
+        ],
+        "visualOnly": true,
+        "doorAndRoofKept": true
+      },
+      {
+        "lot": 2,
+        "corner": "north-west",
+        "stoneCourses": 11,
+        "cutAtFoot": 0.242,
+        "cutAtEave": 0.287,
+        "westReachAtEave": 1.2677419354838708,
+        "worklight": [
+          4.48,
+          6.48,
+          -0.192
+        ],
+        "ground": [
+          [
+            -71.75999999999999,
+            0.012000000104308128,
+            6.2700000000000005
+          ],
+          [
+            -71.94999999999999,
+            0.012000000104308128,
+            6.2700000000000005
+          ],
+          [
+            -71.72999999999999,
+            0.012000000104308128,
+            6.090000000000001
+          ]
+        ],
+        "visualOnly": true,
+        "doorAndRoofKept": true
+      }
+    ],
+    "nativeVisualMeshes": 2
+  },
+  "cameraSupport": {
+    "town-range": {
+      "name": "town-range",
+      "eye": [
+        -36.25,
+        1.7700000002980234,
+        32.7
+      ],
+      "target": [
+        -36.23,
+        2.58,
+        49.25
+      ],
+      "ground": 0.07000000029802333,
+      "stage": "staged; original floor support"
+    },
+    "corner-lot-02-north-west": {
+      "name": "corner-lot-02-north-west",
+      "eye": [
+        -82.20660171779821,
+        1.7560000017285347,
+        -4.206601717798213
+      ],
+      "target": [
+        -71.3,
+        3.2,
+        6.7
+      ],
+      "ground": 0.0560000017285347
+    },
+    "corner-lot-04-north-west": {
+      "name": "corner-lot-04-north-west",
+      "eye": [
+        -99.20660171779821,
+        1.7560000017285347,
+        -4.206601717798213
+      ],
+      "target": [
+        -88.3,
+        2.66,
+        6.7
+      ],
+      "ground": 0.0560000017285347
+    },
+    "corner-lot-02-north-east": {
+      "name": "corner-lot-02-north-east",
+      "eye": [
+        -46.793398282201785,
+        1.7900000035762786,
+        -4.206601717798213
+      ],
+      "target": [
+        -57.699999999999996,
+        3.2,
+        6.7
+      ],
+      "ground": 0.09000000357627869
+    },
+    "corner-lot-04-north-east": {
+      "name": "corner-lot-04-north-east",
+      "eye": [
+        -64.79339828220179,
+        1.7560000017285347,
+        -4.206601717798213
+      ],
+      "target": [
+        -75.7,
+        2.66,
+        6.7
+      ],
+      "ground": 0.0560000017285347
+    }
+  },
+  "frames": {
+    "corner-lot-02-north-west": {
+      "desktop": {
+        "beforeSHA256": "eb944136cc15034654475e4b477c66a5ec2b787fd223676d4b19dd72d4259367",
+        "afterSHA256": "b304dbc36b87b922bbf47a1303a2b58e4ab06b5cc81f5064b2f20c5a8d55abc6",
+        "changedRgbPixels": 13742,
+        "exactRgbUnchanged": false,
+        "bounds": [
+          456,
+          53,
+          1195,
+          488
+        ]
+      },
+      "portrait": {
+        "beforeSHA256": "7806bf359f3383869cf4f6974e37af50f60f170fcdb829acdff0a5e5ba62c242",
+        "afterSHA256": "791c36b9b89b3efb018c9d8d24a6a6630b89ddec9a6509b9dbaf3e3cbdb6ce70",
+        "changedRgbPixels": 14092,
+        "exactRgbUnchanged": false,
+        "bounds": [
+          39,
+          133,
+          292,
+          501
+        ]
+      }
+    },
+    "corner-lot-04-north-west": {
+      "desktop": {
+        "beforeSHA256": "68840eae79dee10d19682106aa6cc44d9aedba973632c341f994d7a371325ede",
+        "afterSHA256": "dc147995e311ee126ddb0c7bd71fd8cf27685ee5f74976c8e2528ad0dc6e22bb",
+        "changedRgbPixels": 15475,
+        "exactRgbUnchanged": false,
+        "bounds": [
+          331,
+          212,
+          805,
+          468
+        ]
+      },
+      "portrait": {
+        "beforeSHA256": "24cb78f8405a8b713ff13acd5a5ff92bed46fa7952c2306731322af41199371e",
+        "afterSHA256": "c35b82b141f9eedec727a79f290afc6dc96237c684285e7848c6f31ef7377b4d",
+        "changedRgbPixels": 10772,
+        "exactRgbUnchanged": false,
+        "bounds": [
+          0,
+          218,
+          377,
+          480
+        ]
+      }
+    },
+    "corner-lot-04-north-east": {
+      "desktop": {
+        "beforeSHA256": "ef97ea786fcd6fd84c96005a1fdab176c579f1e22eb75bd689cce4f2ca7a34d9",
+        "afterSHA256": "edc9449bd7433039b21a85f47d4eedff772c35d6a2dc5cdc0a6a0265e28f6a8d",
+        "changedRgbPixels": 7597,
+        "exactRgbUnchanged": false,
+        "bounds": [
+          311,
+          0,
+          864,
+          483
+        ]
+      },
+      "portrait": {
+        "beforeSHA256": "5cbcc10b2aa97c1010cc51b4b7326ea6f32dc22385d80b2187d11109fa003e66",
+        "afterSHA256": "de9dc072bc52ddecadf7cd351db2be338d31b2d8d9e51132ccc1481ffa866a35",
+        "changedRgbPixels": 7030,
+        "exactRgbUnchanged": false,
+        "bounds": [
+          0,
+          15,
+          335,
+          496
+        ]
+      }
+    },
+    "corner-lot-02-north-east": {
+      "desktop": {
+        "beforeSHA256": "8d80c84fb044e5d6c073866e4633b729ee474ce8e152d876cf30fb67b4cffa7d",
+        "afterSHA256": "ee9f3fd611f21d0e8c794e583875961a842f68f50c3afb5a0f0e7533117e1393",
+        "changedRgbPixels": 1153,
+        "exactRgbUnchanged": false,
+        "bounds": [
+          686,
+          171,
+          980,
+          464
+        ]
+      },
+      "portrait": {
+        "beforeSHA256": "67666791e49858bbdaef64f0d866b12b41ab3f398911b3a4c442200e069ec4e1",
+        "afterSHA256": "7d7010a42be3bcf2808e48aa98db53378a1a0dc283d1efd5a90204549ec688a4",
+        "changedRgbPixels": 5,
+        "exactRgbUnchanged": false,
+        "bounds": [
+          332,
+          219,
+          386,
+          261
+        ]
+      }
+    },
+    "town-range": {
+      "desktop": {
+        "beforeSHA256": "9061e153e3b5b518092a9ee509567787452ee13c262f606274038ab0fa29c346",
+        "afterSHA256": "9061e153e3b5b518092a9ee509567787452ee13c262f606274038ab0fa29c346",
+        "changedRgbPixels": 0,
+        "exactRgbUnchanged": true,
+        "bounds": null
+      },
+      "portrait": {
+        "beforeSHA256": "d787552bd2094e0e2f3f18cb2ad49b80f97e43eab487c0251259d4ecfcfa3725",
+        "afterSHA256": "d787552bd2094e0e2f3f18cb2ad49b80f97e43eab487c0251259d4ecfcfa3725",
+        "changedRgbPixels": 0,
+        "exactRgbUnchanged": true,
+        "bounds": null
+      }
+    }
+  },
+  "regrades": [
+    {
+      "lot": "W0b-LOT-02",
+      "facet": "north-west",
+      "key": "corner-lot-02-north-west",
+      "before": 4.0,
+      "after": 4.4,
+      "reason": "The deeper westward cut now turns the masonry corner and adds a recessed worklight while keeping the street-side windows and sign. The stock shop frontage still reads flat."
+    },
+    {
+      "lot": "W0b-LOT-04",
+      "facet": "north-west",
+      "key": "corner-lot-04-north-west",
+      "before": 4.0,
+      "after": 4.3,
+      "reason": "A new diagonal face ties the joinery stone plinth to the upper windows. The roof still keeps much of the old rectangular silhouette."
+    }
+  ],
+  "coverage": {
+    "total": 426,
+    "belowFive": 234,
+    "ungraded": 192,
+    "cleared": 0
+  }
+}

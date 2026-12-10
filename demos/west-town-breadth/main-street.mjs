@@ -1,3 +1,4 @@
+import {mainStreetCorner,closeMainStreetCorner} from './main-street-corner-cuts.mjs';
 import {fitMarketWorkshopPocket,tintMarketPocketBounce} from './market-workshop-pockets.mjs';
 import {leaseWestElevation} from './lease-west-elevations.mjs';
 import {guildUpperCuts,fitGuildUpperHall} from './market-upper-fronts.mjs';
@@ -142,7 +143,7 @@ function layEdges(d,floorY){
  }
  return {bounds,stones,samples,maxOffset:.025};
 }
-export function renovateMainStreet({scene,base,lots,floorY,leaseSides=false,joineryYard=false,weighHouseRear=false,civicRoofSeats=false,marketUpperFronts=false,leaseWest=false,workshopPockets=false}){
+export function renovateMainStreet({scene,base,lots,floorY,leaseSides=false,joineryYard=false,weighHouseRear=false,civicRoofSeats=false,marketUpperFronts=false,leaseWest=false,workshopPockets=false,cornerCuts=false}){
  const ids=new Set(trades.map(h=>h.id)),counts=new Map(),hidden=[];
  const signs=[];
  base.traverse(o=>{
@@ -154,11 +155,13 @@ export function renovateMainStreet({scene,base,lots,floorY,leaseSides=false,join
   hidden.push(o);counts.set(n,(counts.get(n)??0)+1);
  });
  if(counts.size!==trades.length)throw Error('Missing an original Main Street lot');
- const d=drafter(),work=[],sides=[],yard=[],weigh=[],roofSeats=[],upperHalls=[],westWalls=[],pockets=[]; d.notices=[];
+ const d=drafter(),work=[],sides=[],yard=[],weigh=[],roofSeats=[],upperHalls=[],westWalls=[],pockets=[],corners=[]; d.notices=[];
  for(const s of trades){
   const l=lots[s.id-1],w=l.x1-l.x0-.72,k=l.z1-l.z0-.72,cx=(l.x0+l.x1)/2,cz=(l.z0+l.z1)/2;
+  const corner=cornerCuts&&s.id===4?mainStreetCorner(4,l):null;
   for(const [face,r,x,z,width] of [['north',Math.PI,cx,l.z0+.36,w],['south',0,cx,l.z1-.36,w],['east',Math.PI*.5,l.x1-.36,cz,k],['west',-Math.PI*.5,l.x0+.36,cz,k]]){
    const t=new T.Matrix4().makeRotationY(r).setPosition(x,0,z);
+   d.setCornerClip(corner&&['north','west'].includes(face)?corner.signed:null);
    if(face===s.front){
     const work=workshopPockets&&[4,5].includes(s.id)?[]:null;
     const upper=shop(d,s,width,l.h,t,marketUpperFronts&&s.id===3,work);
@@ -191,6 +194,8 @@ export function renovateMainStreet({scene,base,lots,floorY,leaseSides=false,join
     }else stock(d);
    }
   }
+  d.setCornerClip(null);
+  if(corner)corners.push(d.preserveShading(()=>{},()=>closeMainStreetCorner({d,shape:corner,surf,floorY})));
   const {bearing,fittedHips,seat}=roof(d,{...s,seatChimney:true,fitHipRidge:true,tradeEaveBearing:civicRoofSeats,fitHipEdges:civicRoofSeats},l.h,w,k,new T.Matrix4().makeTranslation(cx,0,cz));
   if(civicRoofSeats)roofSeats.push({lot:s.id,bearing,tiles:fittedHips.tiles,caps:fittedHips.caps,hipDepth:fittedHips.hipDepth,originalRoofPoints:fittedHips.roofPoints,chimneySeat:seat,originalGroundAndAccessKept:true});
   work.push({id:s.id,front:s.front,layout:s.layout,use:s.use,masked:counts.get(s.id)});
@@ -207,5 +212,5 @@ export function renovateMainStreet({scene,base,lots,floorY,leaseSides=false,join
  if(pockets.length)for(const m of group.children)tintMarketPocketBounce(m);
  group.add(...d.notices);scene.add(group);
  for(const o of hidden)o.visible=false;
- return {...(upperHalls.length?{upperHalls}:{}),work,...(civicRoofSeats?{roofSeats}:{}),preservedLots:[1,2,6],supportCount:supports.length,retiredSigns:signs,edges,triangles,...(leaseSides?{leaseSides:sides}:{}),...(joineryYard?{joineryYard:yard}:{}),...(weighHouseRear?{weighHouseRear:weigh}:{}),...(westWalls.length?{westWalls}:{}),...(pockets.length?{pockets}:{}),nativeGeometryChanged:false};
+ return {...(corners.length?{corners}:{}),...(upperHalls.length?{upperHalls}:{}),work,...(civicRoofSeats?{roofSeats}:{}),preservedLots:[1,2,6],supportCount:supports.length,retiredSigns:signs,edges,triangles,...(leaseSides?{leaseSides:sides}:{}),...(joineryYard?{joineryYard:yard}:{}),...(weighHouseRear?{weighHouseRear:weigh}:{}),...(westWalls.length?{westWalls}:{}),...(pockets.length?{pockets}:{}),nativeGeometryChanged:false};
 }

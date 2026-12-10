@@ -1,5 +1,6 @@
+import {mainStreetCorner,closeMainStreetCorner} from './main-street-corner-cuts.mjs';
 import * as T from 'three';
-import {drafter,prism,tag} from './rebuilt-block.mjs';
+import {drafter,prism,tag,surf} from './rebuilt-block.mjs';
 
 const R=k=>{const p=Math.sin(k*81.327+.82)*49217.817;return p-Math.floor(p);};
 const C=x=>new T.Color(x);
@@ -22,8 +23,8 @@ const block=(a,b,y,dy,k)=>{
  const b1=Math.min(.043,(b-a)*.20),a1=.019+.025*R(k);
  return [[a+b1,y],[b-b1,y+.007],[b,y+.074],[b-.011,y+dy-a1],[b-b1,y+dy],[a+b1,y+dy-.007],[a,y+dy-.044],[a+.006,y+.073]];
 };
-export function renovateMarketLaneReturns({scene,base,lots,floorY}){
- const d=drafter(),root=new T.Group(),report=[];
+export function renovateMarketLaneReturns({scene,base,lots,floorY,cornerCuts=false}){
+ const d=drafter(),root=new T.Group(),report=[],corners=[];
  root.name='Tinker Rook and Arms west service frontage rooms';
  const solids=[];base.traverse(o=>{if(o.isMesh)solids.push(o);});
  const ray=new T.Raycaster();
@@ -66,6 +67,8 @@ export function renovateMarketLaneReturns({scene,base,lots,floorY}){
   }
   if(walls!==2||hidden<55)throw Error('Unexpected original Market west face slots: '+[spec.id,walls,hidden]);
   const t=new T.Matrix4().makeRotationY(-Math.PI/2).setPosition(plane-.106,0,cz);
+  const corner=cornerCuts&&spec.id===2?mainStreetCorner(2,data):null;
+  d.setCornerClip(corner?.signed??null);
   const masonry=C(spec.stone),plaster=C(spec.plaster),trim=C(spec.trim), timber=C(spec.timber),shutter=C(spec.shutter),mortar=C(spec.dark);
   let projection=.106;
   const panel=(m,p,a,z,c)=>{
@@ -155,9 +158,11 @@ export function renovateMarketLaneReturns({scene,base,lots,floorY}){
    const b=spec.id===1?'#705646':'#5d5950',tone=C(b);
    for(let i=0;i<4;i++)box('oak',width/4-.012,h,.15,(i-1.5)*width/4,y,.063,tone.clone().multiplyScalar(.87+.17*R(i+spec.id)));
   }
+  d.setCornerClip(null);
+  if(corner)corners.push(d.preserveShading(()=>{},()=>closeMainStreetCorner({d,shape:corner,surf,floorY})));
   if(projection>.325)throw Error('Market trim crossed the west work-lane envelope');
   report.push({lot:spec.id,name:spec.name,face:'west',hidden,stones,opened,wallSamples:samples,groundSamples:floors,maxWestProjection:projection,changedCollider:false});
  }
  const batches=d.attach(root);scene.add(root);
- return {sections:report,batches,visualOnly:true,preservesNativeFloor:true};
+ return {...(corners.length?{corners}:{}),sections:report,batches,visualOnly:true,preservesNativeFloor:true};
 }

@@ -2158,3 +2158,20 @@ Run `node demos/west-town-breadth/range-workfronts-test.mjs` with the existing
 Three.js dependencies. It checks both envelopes, doorway and upper recess
 depth, wall closure and deterministic geometry. Three archived original
 walking-height seats are pinned in poses.mjs for paired review.
+
+### W262: Main Street northwest corner cuts
+
+Add `&main-street-corner-cuts` to the joined town-walk flags (including
+`market-lane-returns` and `lease-west-elevations`). Lots 02 and 04 replace
+two square render corners with diagonally cut masonry and a recessed
+worklight on each angled face. The original signs, door axes, ground,
+roof source and collision asset remain intact. The footprint is visual only.
+
+Run `node demos/west-town-breadth/main-street-corner-cuts-test.mjs` with the
+existing Three.js dependencies. It checks the render-only replacement
+against the native mesh and checks closure, opening depth and deterministic
+geometry on both angled faces.
+
+The lot 02 chamfer is deliberately asymmetrical. The cut is shallow on
+the signed north frontage, preserving the stock north windows, and runs
+deeper along the west service wall.
