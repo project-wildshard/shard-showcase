@@ -849,3 +849,10 @@ Add `&market-house-returns` to the joined town-walk review. Replace visual envel
 
 See `market-house-returns-proof.json` for the matched desktop and portrait captures
 and original walk support. No native collider changes.
+
+### W79 Range Gate throat
+
+Add `&range-gate-throat` to the joined town-walk review. Replace the Range-only decorative cap and facing with ashlar returns and a slate hood. Retain the original timber, sign, 12 m opening and original route.
+
+See `range-gate-throat-proof.json` for the matched desktop and portrait captures
+and original walk support. No native collider changes.

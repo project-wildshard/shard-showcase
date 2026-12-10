@@ -1,0 +1,490 @@
+{
+  "capture": "Actual matched Chromium, desk 1280\u00d7740 and phone-shaped 390\u00d7760. Not native gameplay.",
+  "change": "rangeGateThroat",
+  "layouts": [
+    {
+      "layout": "desktop",
+      "originalTownFloorSupports": 1929,
+      "measurements": {
+        "protectedWidth": 12,
+        "protectedBeamUnderside": true,
+        "originalBeamAndLabelsRetained": true,
+        "stone": 112,
+        "tile": 210,
+        "headerStones": 48,
+        "originalHeader": [
+          {
+            "x": -40.87,
+            "originalBeamTop": 6.994999885559082,
+            "source": "east_south_walls_and_three_gates_2"
+          },
+          {
+            "x": -36,
+            "originalBeamTop": 6.994999885559082,
+            "source": "east_south_walls_and_three_gates_2"
+          },
+          {
+            "x": -31.13,
+            "originalBeamTop": 6.994999885559082,
+            "source": "east_south_walls_and_three_gates_2"
+          }
+        ],
+        "flanks": [
+          {
+            "side": -1,
+            "view": -1,
+            "measured": [
+              0.9000015258789062,
+              0.9000015258789062,
+              1.345001220703125
+            ]
+          },
+          {
+            "side": -1,
+            "view": 1,
+            "measured": [
+              0.9000015258789062,
+              0.9000015258789062,
+              0.9000015258789062
+            ]
+          },
+          {
+            "side": 1,
+            "view": -1,
+            "measured": [
+              0.9000015258789062,
+              0.9000015258789062,
+              1.345001220703125
+            ]
+          },
+          {
+            "side": 1,
+            "view": 1,
+            "measured": [
+              0.9000015258789062,
+              0.9000015258789062,
+              0.9000015258789062
+            ]
+          }
+        ],
+        "originalFloor": [
+          [
+            -36.26,
+            0.07000000029802311,
+            57.74
+          ],
+          [
+            -36.26,
+            0.04100000113248825,
+            60
+          ],
+          [
+            -36.26,
+            0.04100000113248825,
+            62.26
+          ],
+          [
+            -38.42,
+            0.07000000029802333,
+            57.74
+          ],
+          [
+            -38.42,
+            0.04100000113248825,
+            60
+          ],
+          [
+            -38.42,
+            0.04100000113248825,
+            62.26
+          ],
+          [
+            -40.83,
+            0.07000000029802333,
+            57.74
+          ],
+          [
+            -40.83,
+            0.012000000104308128,
+            60
+          ],
+          [
+            -40.83,
+            0,
+            62.26
+          ],
+          [
+            -41.74,
+            0.07000000029802333,
+            57.74
+          ],
+          [
+            -41.74,
+            0.012000000104308128,
+            60
+          ],
+          [
+            -41.74,
+            1.1102230246251565e-16,
+            62.26
+          ],
+          [
+            -35.74,
+            0.07000000029802311,
+            57.74
+          ],
+          [
+            -35.74,
+            0.04100000113248825,
+            60
+          ],
+          [
+            -35.74,
+            0.04100000113248825,
+            62.26
+          ],
+          [
+            -33.58,
+            0.07000000029802333,
+            57.74
+          ],
+          [
+            -33.58,
+            0.04100000113248825,
+            60
+          ],
+          [
+            -33.58,
+            0.04100000113248825,
+            62.26
+          ],
+          [
+            -31.17,
+            0.07000000029802333,
+            57.74
+          ],
+          [
+            -31.17,
+            0.03449999913573265,
+            60
+          ],
+          [
+            -31.17,
+            0.03449999913573276,
+            62.26
+          ],
+          [
+            -30.259999999999998,
+            0.07000000029802311,
+            57.74
+          ],
+          [
+            -30.259999999999998,
+            0.03449999913573265,
+            60
+          ],
+          [
+            -30.259999999999998,
+            0.03449999913573265,
+            62.26
+          ]
+        ],
+        "batches": {
+          "limestone": 4540,
+          "oak": 276,
+          "tile": 672,
+          "iron": 48
+        },
+        "visualOnly": true,
+        "collidersChanged": false
+      },
+      "images": [
+        {
+          "key": "range-threshold-arch",
+          "beforeSha256": "8fa121c792f6a01c06de31336d6d9ef829d681ba65299b75c570b77826a22484",
+          "afterSha256": "a0fad4007370dbaad2d80697a85fa3d5e73bc8d2a52d101c60ccc9eb4d575e45",
+          "unchangedControl": false
+        },
+        {
+          "key": "range-in",
+          "beforeSha256": "24863d202f30c66f436dd48b4dc3f32e789064bdab7b875ab02dbac336cdac65",
+          "afterSha256": "a8a6b0f098e18cd928fff72e3e7c4ac2faa72ecba85e7fb855f0f4fe37750d3e",
+          "unchangedControl": false
+        },
+        {
+          "key": "range-out",
+          "beforeSha256": "898dc9a5c5fc8a6ddd5e8fc1bc36f23b53880cd8a60aba876ea2588037d85137",
+          "afterSha256": "9e1eaa3819bd05829b595136f1997e3e257071a7eb14407dcb1348f4cb7527ed",
+          "unchangedControl": false
+        },
+        {
+          "key": "range-verge-seat",
+          "beforeSha256": "8c30671c8f91a51af675efb06068b933aa99f2ebe1fa08bb466146de798e14a9",
+          "afterSha256": "bbd1c67080019da8e15ddbd103e3dc3d31ca02bdaff85b9381d86044a4eab141",
+          "unchangedControl": false
+        }
+      ]
+    },
+    {
+      "layout": "portrait",
+      "originalTownFloorSupports": 1929,
+      "measurements": {
+        "protectedWidth": 12,
+        "protectedBeamUnderside": true,
+        "originalBeamAndLabelsRetained": true,
+        "stone": 112,
+        "tile": 210,
+        "headerStones": 48,
+        "originalHeader": [
+          {
+            "x": -40.87,
+            "originalBeamTop": 6.994999885559082,
+            "source": "east_south_walls_and_three_gates_2"
+          },
+          {
+            "x": -36,
+            "originalBeamTop": 6.994999885559082,
+            "source": "east_south_walls_and_three_gates_2"
+          },
+          {
+            "x": -31.13,
+            "originalBeamTop": 6.994999885559082,
+            "source": "east_south_walls_and_three_gates_2"
+          }
+        ],
+        "flanks": [
+          {
+            "side": -1,
+            "view": -1,
+            "measured": [
+              0.9000015258789062,
+              0.9000015258789062,
+              1.345001220703125
+            ]
+          },
+          {
+            "side": -1,
+            "view": 1,
+            "measured": [
+              0.9000015258789062,
+              0.9000015258789062,
+              0.9000015258789062
+            ]
+          },
+          {
+            "side": 1,
+            "view": -1,
+            "measured": [
+              0.9000015258789062,
+              0.9000015258789062,
+              1.345001220703125
+            ]
+          },
+          {
+            "side": 1,
+            "view": 1,
+            "measured": [
+              0.9000015258789062,
+              0.9000015258789062,
+              0.9000015258789062
+            ]
+          }
+        ],
+        "originalFloor": [
+          [
+            -36.26,
+            0.07000000029802311,
+            57.74
+          ],
+          [
+            -36.26,
+            0.04100000113248825,
+            60
+          ],
+          [
+            -36.26,
+            0.04100000113248825,
+            62.26
+          ],
+          [
+            -38.42,
+            0.07000000029802333,
+            57.74
+          ],
+          [
+            -38.42,
+            0.04100000113248825,
+            60
+          ],
+          [
+            -38.42,
+            0.04100000113248825,
+            62.26
+          ],
+          [
+            -40.83,
+            0.07000000029802333,
+            57.74
+          ],
+          [
+            -40.83,
+            0.012000000104308128,
+            60
+          ],
+          [
+            -40.83,
+            0,
+            62.26
+          ],
+          [
+            -41.74,
+            0.07000000029802333,
+            57.74
+          ],
+          [
+            -41.74,
+            0.012000000104308128,
+            60
+          ],
+          [
+            -41.74,
+            1.1102230246251565e-16,
+            62.26
+          ],
+          [
+            -35.74,
+            0.07000000029802311,
+            57.74
+          ],
+          [
+            -35.74,
+            0.04100000113248825,
+            60
+          ],
+          [
+            -35.74,
+            0.04100000113248825,
+            62.26
+          ],
+          [
+            -33.58,
+            0.07000000029802333,
+            57.74
+          ],
+          [
+            -33.58,
+            0.04100000113248825,
+            60
+          ],
+          [
+            -33.58,
+            0.04100000113248825,
+            62.26
+          ],
+          [
+            -31.17,
+            0.07000000029802333,
+            57.74
+          ],
+          [
+            -31.17,
+            0.03449999913573265,
+            60
+          ],
+          [
+            -31.17,
+            0.03449999913573276,
+            62.26
+          ],
+          [
+            -30.259999999999998,
+            0.07000000029802311,
+            57.74
+          ],
+          [
+            -30.259999999999998,
+            0.03449999913573265,
+            60
+          ],
+          [
+            -30.259999999999998,
+            0.03449999913573265,
+            62.26
+          ]
+        ],
+        "batches": {
+          "limestone": 4540,
+          "oak": 276,
+          "tile": 672,
+          "iron": 48
+        },
+        "visualOnly": true,
+        "collidersChanged": false
+      },
+      "images": [
+        {
+          "key": "range-threshold-arch",
+          "beforeSha256": "64485281d63c4eea6697354a94988a638a14e7e39e021e199249bc53ed73c58b",
+          "afterSha256": "4b7697deb93c57e4ee8db4b6b2dc607248254251c69a44be8615da2a8af035b6",
+          "unchangedControl": false
+        },
+        {
+          "key": "range-in",
+          "beforeSha256": "5ff66d7a0651418ea30e06bfce4dcd9ba6a0f9b972e6acbaef0e74b13778e0ec",
+          "afterSha256": "c19c843a0f25ef080e913658bd7ebb6eabf26385dc2eda379cc52e2dac6e90fe",
+          "unchangedControl": false
+        },
+        {
+          "key": "range-out",
+          "beforeSha256": "0455996b7832dc21b047f6fa9f03df4d97fff1c2b9a7cb882d2d59f90b7a2716",
+          "afterSha256": "015e410c4e4325f8897c73a437f1c5c06c1b852ee87a7e80ade118aea73a9693",
+          "unchangedControl": false
+        },
+        {
+          "key": "range-verge-seat",
+          "beforeSha256": "b5a513c03c8fb74d6ee4ba0c84f08f1215ada427c683f4816f5d74fddefba9a1",
+          "afterSha256": "4e0e6e0288cf57459c0233cc35fcef26a0ff0d483bb7b70c9be039cba71e80e9",
+          "unchangedControl": false
+        }
+      ]
+    }
+  ],
+  "supplementalDesktopAngles": [
+    {
+      "camera": {
+        "name": "range-outside-angled",
+        "eye": [
+          -42.4,
+          1.72,
+          72
+        ],
+        "target": [
+          -36,
+          4.98,
+          60.3
+        ],
+        "ground": 0.012000000104308128
+      },
+      "beforeSha256": "230c3828c867814f12c7f32b602b6eef9f6312dadceba7e7856bd1128a555bed",
+      "afterSha256": "f647c9d2ff0f1b6b3f351582a154c150dcbb4eb9e476f464f229486e8b1bfb44"
+    },
+    {
+      "camera": {
+        "name": "range-inside-angled",
+        "eye": [
+          -30.63,
+          1.72,
+          48.5
+        ],
+        "target": [
+          -36.3,
+          4.55,
+          60
+        ],
+        "ground": 0.07000000029802322
+      },
+      "beforeSha256": "7a8843e105e9fc23e441ee80c1cf4e5e03ad582945482801ea13f7dde514595f",
+      "afterSha256": "571c2366d454d143ef18535424461492d575d1f9bb9c66d34b6ce7532e24ac9a"
+    }
+  ]
+}
