@@ -1885,3 +1885,7 @@ Add `&park-workshop-returns` to the joined town-walk flags with `&park-north-wor
 ### Main Street upper fronts (W234)
 
 Add `&market-upper-fronts` to the joined town-walk flags (requires `&market-roofs` for Tinker Rook). Lot 01 swaps its stock upper south panels for a joined recessed timber workshop gallery. Lot 03, the vacant Mercers Guild, swaps its upper windows for a broad, stone-backed hall band. Storefronts, the vacancy notice, lower wall UVs, doors, thresholds, roof geometry, lot bounds, and native movement are retained. Editable source is in `market-upper-fronts.mjs`. Run `node demos/west-town-breadth/market-upper-fronts-test.mjs` to validate original donor triangle bounds, preserved lower-wall ray hits, and recess depth through both new upper fronts.
+
+### Civic watch chambers (W235)
+
+Add `&civic-watch-chambers` to the joined town-walk flags. On the plaza-facing side, the north tower's two lower rows of small apertures are replaced by one deep three-light watch chamber; the south tower gets two lower arched chambers with distinct sizes. Both preserve the ground-level work bays, lane entrances, uppermost openings, parapets, roof decks, gate portal, original paving and collisions. Geometry is authored in `civic-watch-chambers.mjs`. Run `node demos/west-town-breadth/civic-watch-chambers-test.mjs` to verify depths, native geometry references, and unchanged lower-wall samples.

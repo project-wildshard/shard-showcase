@@ -1,0 +1,334 @@
+{
+  "scope": "Civic towers plaza-facing middle walls cut to form three recessed chambers. Original lower access, portal, crown, decks and paving retained. Staged Chromium only.",
+  "nativeAssetSHA256": "a44a46cd472c11b2a37b78fbdeda7a6908b6e754af8f4a458a150fb395c0f2f5",
+  "routeProbeSamples": 1929,
+  "controlPixelTolerance": 120,
+  "canonicalPortraitMatches": [
+    "civic-north-tower",
+    "civic-south-tower",
+    "civic-twin-wide",
+    "market-rook-front"
+  ],
+  "isolatedGeometry": {
+    "westFaces": [
+      {
+        "face": "west",
+        "primary": true,
+        "rooms": [
+          {
+            "opening": 4.46,
+            "recess": 0.756,
+            "lightCount": 3,
+            "posts": [
+              [
+                -0.7433333333333334,
+                7.66463828569966
+              ],
+              [
+                0.7433333333333332,
+                7.66463828569966
+              ]
+            ],
+            "archStones": 17,
+            "maximumProjection": 0.267,
+            "baseAndCrownRetained": true
+          }
+        ],
+        "openingCount": 5,
+        "blocks": 285,
+        "workBays": [
+          [
+            -1.79375,
+            1.68,
+            0.24,
+            2.21
+          ],
+          [
+            2.1525,
+            1.03,
+            0.24,
+            1.8
+          ]
+        ]
+      },
+      {
+        "face": "west",
+        "primary": true,
+        "rooms": [
+          {
+            "opening": 2.62,
+            "recess": 0.756,
+            "lightCount": 2,
+            "posts": [
+              [
+                -1.1999999999999997,
+                7.494999999999999
+              ]
+            ],
+            "archStones": 13,
+            "maximumProjection": 0.267,
+            "baseAndCrownRetained": true
+          },
+          {
+            "opening": 1.87,
+            "recess": 0.756,
+            "lightCount": 1,
+            "posts": [],
+            "archStones": 13,
+            "maximumProjection": 0.267,
+            "baseAndCrownRetained": true
+          }
+        ],
+        "openingCount": 5,
+        "blocks": 292,
+        "workBays": [
+          [
+            -2.3575,
+            1.03,
+            0.24,
+            1.84
+          ],
+          [
+            1.23,
+            1.89,
+            0.24,
+            2.35
+          ]
+        ]
+      }
+    ],
+    "samples": [
+      {
+        "lot": 8,
+        "chamber": 0,
+        "rayDepth": 0.7559997940063479
+      },
+      {
+        "lot": 9,
+        "chamber": 0,
+        "rayDepth": 0.6119997406005862
+      },
+      {
+        "lot": 9,
+        "chamber": 1,
+        "rayDepth": 0.7559997940063479
+      }
+    ],
+    "supportCount": 360,
+    "portalRetained": true
+  },
+  "cameraSupport": {
+    "civic-twin-wide": {
+      "name": "civic-twin-wide",
+      "eye": [
+        -48,
+        1.7900000035762786,
+        5.4
+      ],
+      "target": [
+        -13,
+        3.1,
+        1.2
+      ],
+      "ground": 0.09000000357627869,
+      "stage": "staged; original floor support"
+    },
+    "civic-north-tower": {
+      "name": "civic-north-tower",
+      "eye": [
+        -25,
+        1.7900000035762786,
+        -3.03
+      ],
+      "target": [
+        -13.31,
+        3.75,
+        -11.6
+      ],
+      "ground": 0.09000000357627869,
+      "stage": "staged; original floor support"
+    },
+    "civic-south-tower": {
+      "name": "civic-south-tower",
+      "eye": [
+        -25,
+        1.7900000035762786,
+        3.63
+      ],
+      "target": [
+        -13.1,
+        3.72,
+        11.55
+      ],
+      "ground": 0.09000000357627869,
+      "stage": "staged; original floor support"
+    },
+    "town-civic-east": {
+      "name": "town-civic-east",
+      "eye": [
+        -57.5,
+        1.7560000017285347,
+        -0.1
+      ],
+      "target": [
+        -31,
+        2.47,
+        0.1
+      ],
+      "ground": 0.0560000017285347,
+      "stage": "staged; original floor support"
+    },
+    "civic-08-lane": {
+      "name": "civic-08-lane",
+      "eye": [
+        -17.4,
+        1.76,
+        -3.96
+      ],
+      "target": [
+        -12.38,
+        2.7,
+        -7.44
+      ],
+      "ground": 0.09000000357627869
+    },
+    "civic-09-lane": {
+      "name": "civic-09-lane",
+      "eye": [
+        -7.1,
+        1.76,
+        3.84
+      ],
+      "target": [
+        -12.67,
+        2.77,
+        7.38
+      ],
+      "ground": 0
+    },
+    "market-rook-front": {
+      "name": "market-rook-front",
+      "eye": [
+        -54.1,
+        1.79,
+        2.9
+      ],
+      "target": [
+        -65.2,
+        5.65,
+        -11.4
+      ],
+      "ground": 0.09000000357627869
+    }
+  },
+  "frames": {
+    "civic-08-lane": {
+      "desktop": {
+        "beforeSHA256": "fbb1e62885fd6fef4a59c64e9cac0af5555f7727ee91cbd62af8e029fd0800fd",
+        "afterSHA256": "036b69e5a9d4638a68cdb133d972910733125b52eb18047ddfbfbde31443525e",
+        "changedRgbPixels": 51005
+      },
+      "portrait": {
+        "beforeSHA256": "f9cd732c52f2c02603be8dbb3a3749642b38d5cd93f65e7ecb7421bf0a47dd3f",
+        "afterSHA256": "f9cd732c52f2c02603be8dbb3a3749642b38d5cd93f65e7ecb7421bf0a47dd3f",
+        "changedRgbPixels": 0
+      }
+    },
+    "civic-09-lane": {
+      "desktop": {
+        "beforeSHA256": "72748aa6b2b1b457c076960f7f603cbe94146b2918221ff2f1d7bef340ced6a2",
+        "afterSHA256": "5a5b30b08ded959b9d8b333d242f610fa1daf8fbd81dacb5bce2ac021108ceec",
+        "changedRgbPixels": 133
+      },
+      "portrait": {
+        "beforeSHA256": "25a88f1dad458ce3c0ad6b52b6fb3b6949e89a77f222230cfb8c085ed23b01c6",
+        "afterSHA256": "e63bedefdd10a1f755fcc1ffe0280b68a4bcf908832a3ba5916ba9f6c01f4ccb",
+        "changedRgbPixels": 141
+      }
+    },
+    "town-civic-east": {
+      "desktop": {
+        "beforeSHA256": "f967cc4579284916b88e123b6001cb9a1ae791085043ae85ea305818cd39393a",
+        "afterSHA256": "086095ae55d5703e25b7956341de6acc2c7aaab83ebfbaa6b4044f55d4b19d10",
+        "changedRgbPixels": 11875
+      },
+      "portrait": {
+        "beforeSHA256": "a40591506f13289a04a8487f8b71f1538099923e95b07d523b257cce66ff7e36",
+        "afterSHA256": "0f634d6fb11a6ab3b0bb8daaa6885faad219f1de124568aef2bcedc17f2c7b01",
+        "changedRgbPixels": 6730
+      }
+    },
+    "market-rook-front": {
+      "desktop": {
+        "beforeSHA256": "59df7db79b57258a264daa8ecc9e6a9a4b2571ca68655026cc2b8dd154dc475f",
+        "afterSHA256": "59df7db79b57258a264daa8ecc9e6a9a4b2571ca68655026cc2b8dd154dc475f",
+        "changedRgbPixels": 0
+      },
+      "portrait": {
+        "beforeSHA256": "9c66c1286ef50b3b9bed0d46796f1f1c44e66e57296bce1fb655683ce73ff922",
+        "afterSHA256": "9c66c1286ef50b3b9bed0d46796f1f1c44e66e57296bce1fb655683ce73ff922",
+        "changedRgbPixels": 0
+      }
+    },
+    "civic-north-tower": {
+      "desktop": {
+        "beforeSHA256": "ad6ca58b6f3c78980b6d849fe24d11ed19624b433a5152d88df67de377a19497",
+        "afterSHA256": "d9fda84abbafecb4a6d2a98e921e2d55afacd6c7863d2c00cf6929ac4e894326",
+        "changedRgbPixels": 30704
+      },
+      "portrait": {
+        "beforeSHA256": "c597d5c4240a6b2266a73315e2e9b976e905dfd2e799c465b826e4cf74f66b8a",
+        "afterSHA256": "62e28ce075f587ca5dfc49c3a238e70ca3d74fe87b65cdc99e7111be309649d4",
+        "changedRgbPixels": 32343
+      }
+    },
+    "civic-south-tower": {
+      "desktop": {
+        "beforeSHA256": "eff667cc8e5ce44b403982e293ec4b7ddb51452d1218b50ee822e628986c6b55",
+        "afterSHA256": "95818523727a1e9ac71be1d9bbf0cae43b09f58a6ef4f9e16ab3c5d9b205b751",
+        "changedRgbPixels": 25248
+      },
+      "portrait": {
+        "beforeSHA256": "b04e1714b2c2b9485f0b6b3b63a1518572d1b4f089788b6e50977286ead1df90",
+        "afterSHA256": "5a99acca868afa54f846a5cf7ffed28e6fed8f7479dc822ff5bb791114be6241",
+        "changedRgbPixels": 26461
+      }
+    },
+    "civic-twin-wide": {
+      "desktop": {
+        "beforeSHA256": "f5ea1234e47ce0cbafd7f8fa3e60f89545348bae4e453674b0b3927616a9dc5d",
+        "afterSHA256": "3f8723a08aabc14799a5dea3df9f93a34e7d23f1e7f11e1e4da4f9442818d429",
+        "changedRgbPixels": 15744
+      },
+      "portrait": {
+        "beforeSHA256": "73269eb3fe3ae5a1adc31a77e10fecb356aadbd5223f6a9f98f6566050079016",
+        "afterSHA256": "9df39d7474ed2e45d11922e9e07109ffca19cb0e8185c6ed1adc95a6198c15c9",
+        "changedRgbPixels": 3945
+      }
+    }
+  },
+  "regrades": [
+    {
+      "area": "W0b-LOT-08",
+      "facet": "west",
+      "key": "civic-north-tower",
+      "before": 4.6,
+      "after": 4.8,
+      "reason": "One deep high arch and three stone-separated lights replace the repetitive middle rows; the work bays and parapet remain. The foreground stall still interrupts part of the facade."
+    },
+    {
+      "area": "W0b-LOT-09",
+      "facet": "west",
+      "key": "civic-south-tower",
+      "before": 4.5,
+      "after": 4.7,
+      "reason": "Two unequal arched chambers establish a stone load path and deeper shadows. The market canopy clips the smaller chamber, and the base and pavement are still disconnected at the corner."
+    }
+  ],
+  "coverage": {
+    "total": 426,
+    "belowFive": 234,
+    "ungraded": 192,
+    "cleared": 0
+  }
+}
