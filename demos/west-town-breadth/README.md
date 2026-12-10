@@ -2016,3 +2016,14 @@ previous tint sequence. Pass `&lease-west-review` for the fixed archived
 Weigh House test seat and use the existing `bay-04-west` view for Joinery.
 Run `node lease-west-elevations-test.mjs` with the demo dependencies.
 Paired staged evidence is in `lease-west-elevations-proof.json`.
+
+### W249 Main Street worn paving
+
+Use `&main-street-worn-paving` with the staged joined-town Main Street
+review. The carriageway uses staggered small setts with tamped wheel runs.
+The sides transition across two flush runoff seams to wider flags. The
+finish uses world-space coordinates and wraps the existing ground and
+paving materials without a new mesh, physics or height change. Coverage
+fades at the outer edges; steep or elevated surfaces do not receive it.
+Test with `node main-street-worn-paving-test.mjs` from this directory.
+Paired staged walking-height evidence: `main-street-worn-paving-proof.json`.
