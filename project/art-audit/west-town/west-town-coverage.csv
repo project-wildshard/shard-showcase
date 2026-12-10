@@ -260,7 +260,7 @@ W0b-LOT-32,house 32,house,-105.5,1.7,54.25,north,matched player-height Chromium 
 W0b-LOT-32,house 32,house,-105.5,1.7,54.25,east,matched player-height Chromium on supported ground,west-town-breadth/civic-trade-elevations-proof.json:civic32-east-approach desktop,west-town-breadth/civic-trade-elevations-proof.json:civic32-east-approach portrait,4.5,5,"sampled, below tier"
 W0b-LOT-32,house 32,house,-105.5,1.7,54.25,south,to verify,,,,5,unreviewed
 W0b-LOT-32,house 32,house,-105.5,1.7,54.25,west,to verify,,,,5,unreviewed
-W0b-LOT-32,house 32,house,-105.5,1.7,54.25,north-east,sampled staged player-height view,west-town-breadth/street-returns-proof.json:lot-32-north-east desktop,west-town-breadth/street-returns-proof.json:lot-32-north-east portrait,3.5,5,"sampled, below tier"
+W0b-LOT-32,house 32,house,-105.5,1.7,54.25,north-east,matched player-height Chromium on original support,west-town-breadth/park-loggia-apron-proof.json:park32-square-corner desktop,west-town-breadth/park-loggia-apron-proof.json:park32-square-corner portrait,4.5,5,"sampled, below tier"
 W0b-LOT-32,house 32,house,-105.5,1.7,54.25,south-east,paired corner captures; visual grade pending,west-town-breadth/cross-passages-proof.json:lot-32-south-east desktop,west-town-breadth/cross-passages-proof.json:lot-32-south-east portrait,,5,unreviewed
 W0b-LOT-32,house 32,house,-105.5,1.7,54.25,south-west,to verify,,,,5,unreviewed
 W0b-LOT-32,house 32,house,-105.5,1.7,54.25,north-west,to verify,,,,5,unreviewed

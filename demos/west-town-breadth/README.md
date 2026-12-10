@@ -1317,3 +1317,9 @@ Matched evidence and geometry/material audit: range-gate-shoulder-joins-proof.js
 Add &sealed-trade-joins to the preceding joined review checkpoints. Cull the remaining native frame backs clipping the new Armory reveals. Put the existing Sailhouse panes in a low-glare material and seat a continuous opaque inner bearing behind the South Kiln clerestory. Native doors, geometry outside the three faces, paths and colliders remain unchanged.
 
 Matched evidence and geometry/material audit: sealed-trade-joins-proof.json.
+
+### W157 Seat the Park Loggia corner into its pedestrian routes
+
+Add &park-loggia-apron to the preceding joined review checkpoints. Finish the pale Park Loggia perimeter with both fitted apron legs. Keep the existing stone fronts, doorways, sharp original road lip and source collision. Added paired square and alley evidence.
+
+Matched evidence and geometry/material audit: park-loggia-apron-proof.json.
