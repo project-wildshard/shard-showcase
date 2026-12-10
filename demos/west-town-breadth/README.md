@@ -1783,3 +1783,11 @@ their approach with splayed stone landings, fitted ledges, shaped banks and
 small rooted grass drifts. The reviewed corridor stays clear for
 6.24 m on either side of the center line. The source walk surface,
 wall, bridge, and native collision are not edited.
+
+### North Court granary elevation (W223)
+`&north-court-granary` replaces the rectangular Lot 20 wall with a
+courtyard elevation in bonded ashlar, deep shuttered openings and a
+6.84 m recessed timber loading loft under a continuous slate brow.
+The other three elevations and prior West Lane joinery stay in place. The visible pitched roof is retained from the source
+mesh, and both door centerlines and the native floor and collision are
+unchanged. The two reviewed seats face the courtyard, not the blind rear.

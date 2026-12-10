@@ -10,19 +10,20 @@ const arch=(x,y,r,cap)=>[[x-r,y],[x+r,y],[x+r,cap],...Array.from({length:18},(_,
  return [x+r*Math.cos(a),cap+r*.83*Math.sin(a)];
 })];
 
-export function rebuildNorthLaneCorner({scene,base,lots,floorY,workshopJambs=false}){
+export function rebuildNorthLaneCorner({scene,base,lots,floorY,workshopJambs=false,replaceSouth=false}){
  const lot=lots[19],x=lot.x0+.4,cz=(lot.z0+lot.z1)/2,span=lot.z1-lot.z0-.8,limit=span*.5,h=lot.h;
  const donors=[];
  base.traverse(o=>{if(o.isMesh&&tag(o,base)===20&&o.name==='LOT_20_house')donors.push(o);});
  if(donors.length!==1)throw Error('North lane corner requires lot 20 original lime body');
  const donor=donors[0],g=donor.geometry,positions=g.getAttribute('position'),index=g.getIndex(),keep=[];
- const pos=new T.Vector3();let removed=0;
+ const pos=new T.Vector3();let removed=0,southRemoved=0;
  for(let i=0;i<(index?.count??positions.count);i+=3){
   const ids=[i,i+1,i+2].map(j=>index?index.getX(j):j);
   if(ids.every(k=>Math.abs(pos.fromBufferAttribute(positions,k).applyMatrix4(donor.matrixWorld).x-x)<.002))removed++;
+  else if(replaceSouth&&ids.every(k=>Math.abs(pos.fromBufferAttribute(positions,k).applyMatrix4(donor.matrixWorld).z-(lot.z1-.4))<.002))southRemoved++;
   else keep.push(...ids);
  }
- if(removed!==2)throw Error('Unexpected North lane donor west panel');
+ if(removed!==2||(replaceSouth&&southRemoved!==2))throw Error('Unexpected North lane donor west panel');
  const shell=g.clone();shell.setIndex(keep);shell.computeBoundingBox();shell.computeBoundingSphere();
  const hiddenTwin=new T.Mesh(shell,donor.material);hiddenTwin.name='Lot 20 render: untouched remainder';
  hiddenTwin.receiveShadow=donor.receiveShadow;hiddenTwin.castShadow=donor.castShadow;
@@ -91,5 +92,5 @@ export function rebuildNorthLaneCorner({scene,base,lots,floorY,workshopJambs=fal
  // carries its source world transform separately from the new wall.
  const masonry=d.attach(dressed);
  visual.add(hiddenTwin,dressed);donor.visible=false;scene.add(visual);
- return {lot:20,face:'west',removedWallTriangles:removed,sourceTrianglesRemaining:keep.length/3,apertures:apertures.length,cutBlocks,...(stock?{stock}:{}),maxProjection:stock?.maxStreetProjection??.18,masonry,support,oldWestWindowsRetained:true,roofRetained:true,nativeCollisionChanged:false,nativeGroundChanged:false};
+ return {lot:20,face:'west',removedWallTriangles:removed,sourceTrianglesRemaining:keep.length/3,apertures:apertures.length,...(replaceSouth?{southRemoved}:{}),cutBlocks,...(stock?{stock}:{}),maxProjection:stock?.maxStreetProjection??.18,masonry,support,oldWestWindowsRetained:true,roofRetained:true,nativeCollisionChanged:false,nativeGroundChanged:false};
 }

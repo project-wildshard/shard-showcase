@@ -41,13 +41,14 @@ function panel(radius,spring,half,Y,depth){
  s.lineTo(-half,Y);s.closePath();
  return new T.ExtrudeGeometry(s,{depth,bevelEnabled:false,steps:1});
 }
-export function fitTownThresholds({scene,base,lots,floorY}){
+export function fitTownThresholds({scene,base,lots,floorY,excludeLots=new Set()}){
  const all=[], authored=[];
  const grab=new T.Raycaster(),n=new T.Vector3();
  base.traverse(o=>{if(o.isMesh)authored.push(o);});
  const seal={stone:[],wood:[],metal:[]};
  const tag=o=>{for(let p=o;p&&p!==base;p=p.parent){const m=p.name.match(/LOT[^0-9]*([0-9]+)/i);if(m)return Number(m[1]);}return null;};
  for(const [id,face,style] of entries){
+  if(excludeLots.has(id))continue;
   const l=lots[id-1];if(l?.kind!=='house')throw Error('Unexpected threshold lot '+id);
   const dir={north:[0,-1],south:[0,1],east:[1,0],west:[-1,0]}[face];
   const [dx,dz]=dir; const side=dx!==0;

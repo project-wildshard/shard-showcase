@@ -233,6 +233,7 @@ export const poses={
  'north-lane-through':{eye:[-68.6,1.73,-34.04],aim:[-56.15,2.54,-34.42],f:71},
  'stable-back-exit':{eye:[-11.6,1.72,-34.18],aim:[-24.2,2.12,-34.22],f:65},
  'stable-service-recess':{eye:[-18.8,1.72,-34.28],aim:[-8.5,2.23,-34.35],f:58},
+ 'north-granary-forecourt':{eye:[-71.6,1.712,-25.75],aim:[-72.5,4.21,-36.4],f:66},
  'north-court-tree':{eye:[-72.3,1.712,-22.33],aim:[-74.1,2.47,-28.51],f:66},
  'south-court-tree':{eye:[-70.4,1.712,23.31],aim:[-73.5,2.41,30.01],f:66},
  'stable-court-tree':{eye:[-31.8,1.712,-34.04],aim:[-23.8,2.52,-32.29],f:67},

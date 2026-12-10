@@ -1,0 +1,167 @@
+{
+  "scope": "North Court granary at Lot 20, staged Chromium only.",
+  "nativeAssetSHA256": "a44a46cd472c11b2a37b78fbdeda7a6908b6e754af8f4a458a150fb395c0f2f5",
+  "routeProbeSamples": 1929,
+  "controlExactRgb": true,
+  "canonicalPortraitMatches": true,
+  "granary": {
+    "lot": 20,
+    "arcade": {
+      "coursing": 117,
+      "openings": 5,
+      "loftWidth": 6.84,
+      "closedAccess": true,
+      "porchOverhang": 0.36
+    },
+    "groundSamples": [
+      [
+        -77.5,
+        0.07000000029802322,
+        -35.2
+      ],
+      [
+        -74.5,
+        0.07000000029802333,
+        -35.2
+      ],
+      [
+        -72.5,
+        0.07000000029802333,
+        -35.2
+      ],
+      [
+        -70.5,
+        0.07000000029802322,
+        -35.2
+      ],
+      [
+        -67.5,
+        0.07000000029802322,
+        -35.2
+      ]
+    ],
+    "bounds": [
+      [
+        -79.6084976196289,
+        -0.05999999865889549,
+        -36.861000061035156
+      ],
+      [
+        -65.3915023803711,
+        9,
+        -36.02399826049805
+      ]
+    ],
+    "bins": {
+      "limestone": 5028,
+      "plaster": 252,
+      "oak": 1388,
+      "iron": 72,
+      "glazedLoft": 208,
+      "tile": 120
+    },
+    "retainedRoofTriangles": 8,
+    "retiredSouthernTriangles": 618,
+    "westAlreadyDressed": true,
+    "retainedNativeFloor": true,
+    "originalColliderUnchanged": true
+  },
+  "cameraSupport": {
+    "town-civic-east": {
+      "name": "town-civic-east",
+      "eye": [
+        -57.5,
+        1.7560000017285347,
+        -0.1
+      ],
+      "target": [
+        -31,
+        2.47,
+        0.1
+      ],
+      "ground": 0.0560000017285347,
+      "stage": "staged; original floor support"
+    },
+    "north-granary-forecourt": {
+      "name": "north-granary-forecourt",
+      "eye": [
+        -71.6,
+        1.712,
+        -25.75
+      ],
+      "target": [
+        -72.5,
+        4.21,
+        -36.4
+      ],
+      "ground": 0.012000000104308128
+    },
+    "north-court-tree": {
+      "name": "north-court-tree",
+      "eye": [
+        -72.3,
+        1.712,
+        -22.33
+      ],
+      "target": [
+        -74.1,
+        2.47,
+        -28.51
+      ],
+      "ground": 0.012000000104308128
+    }
+  },
+  "frames": {
+    "north-court-tree": {
+      "desktop": {
+        "beforeSHA256": "1e1e0318072f91682d15c00773832ee272a7f39cb79c155989901205287938dd",
+        "afterSHA256": "cc58b7f3646415c1d94851f366e9d51a7af43a94ba1a1091a4b79626571237c5",
+        "changedRgbPixels": 226123
+      },
+      "portrait": {
+        "beforeSHA256": "5bd86d4fcbf946b2182f3f7c23f2bd89e089274b1f85cb2c5b94ce115baa5744",
+        "afterSHA256": "93c7ff57b9edb4b42ba6daf0b21d364af81fc11563fa988412676149897eef14",
+        "changedRgbPixels": 103109
+      }
+    },
+    "north-granary-forecourt": {
+      "desktop": {
+        "beforeSHA256": "2bc5899ce4edcdb1ba062c48e09c4474440425dec952057fbff2083c3ffbb6a9",
+        "afterSHA256": "6583f85b2ed6262ea1d34c44b2a4fa1207cb21d193911e0d1c5fa648a6ddd822",
+        "changedRgbPixels": 338846
+      },
+      "portrait": {
+        "beforeSHA256": "945110f402b8038ec392ee5f2f8308ed60f309f889563b3eef7293c87c0eb7c9",
+        "afterSHA256": "00dc377616e35381a98818075e1895d7dde47258c7757db2fcba4f9a8f2af028",
+        "changedRgbPixels": 180873
+      }
+    },
+    "town-civic-east": {
+      "desktop": {
+        "beforeSHA256": "ff0ffc95fda2c9ce9eb3c873f2894515cdd505135c3b03a2392a785048f59c9a",
+        "afterSHA256": "ff0ffc95fda2c9ce9eb3c873f2894515cdd505135c3b03a2392a785048f59c9a",
+        "changedRgbPixels": 0
+      },
+      "portrait": {
+        "beforeSHA256": "a40591506f13289a04a8487f8b71f1538099923e95b07d523b257cce66ff7e36",
+        "afterSHA256": "a40591506f13289a04a8487f8b71f1538099923e95b07d523b257cce66ff7e36",
+        "changedRgbPixels": 0
+      }
+    }
+  },
+  "grades": [
+    {
+      "facet": "south",
+      "key": "north-granary-forecourt",
+      "before": 4.0,
+      "after": 4.8,
+      "reason": "The deep arched lower bays and timber loading loft read as one building at walking height. The forecourt is still flat, the curb joint catches bright streaks and the door straps read too brightly in portrait."
+    }
+  ],
+  "coverage": {
+    "total": 422,
+    "belowFive": 229,
+    "ungraded": 193,
+    "cleared": 0
+  }
+}
