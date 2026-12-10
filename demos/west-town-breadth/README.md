@@ -1173,3 +1173,9 @@ Matched browser evidence: town-infinite-sky-proof.json.
 Add &range-berm after the preceding joined review checkpoints. Replace banded polygon patches on the 78 by 12 m Range berm with continuous sculpted terrain and embedded weathered shale. Lock the original ground edge and footprint, keep every path and native collider unchanged.
 
 Matched browser evidence: range-berm-proof.json.
+
+### W133 Park Gate grass verge and orchard approaches
+
+Add &park-meadow-verges after the preceding joined review checkpoints. Replace the two flat Park Gate lawns with four meadow strips around existing footpaths and beds. Seat grass on original meadow, keep the 11.8 m through route and original ground heights.
+
+Matched browser evidence: park-meadow-verges-proof.json.

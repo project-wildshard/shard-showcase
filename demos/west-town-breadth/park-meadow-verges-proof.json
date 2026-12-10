@@ -1,0 +1,203 @@
+{
+  "scope": "Replace the two flat Park Gate lawns with four meadow strips around existing footpaths and beds. Seat grass on original meadow, keep the 11.8 m through route and original ground heights.",
+  "originalFloorPoints": 1929,
+  "review": "matched player-height Chromium layouts; not native gameplay",
+  "captures": {
+    "desktop": {
+      "shots": [
+        {
+          "key": "park-out",
+          "seat": {
+            "name": "park-out",
+            "eye": [
+              -95.2,
+              1.7,
+              54.2
+            ],
+            "target": [
+              -94,
+              2.35,
+              75
+            ],
+            "ground": 0.07000000029802322
+          },
+          "previousSha256": "c2b3d528e9a1e650134a96263d06c204bbed3aecf77a731b1dc6b64b1d2d72ab",
+          "currentSha256": "0c64cd718874c1c7f555a8fc772ad07e4b4108f5d2bec4321b4ed80b83ac25f6"
+        },
+        {
+          "key": "park-outside-west",
+          "seat": {
+            "name": "park-outside-west",
+            "eye": [
+              -96.2,
+              1.7,
+              81.6
+            ],
+            "target": [
+              -116,
+              2,
+              86.1
+            ],
+            "ground": 0.030000001192092896
+          },
+          "previousSha256": "4e1644ec9b7b089fd987ac83fc018a6ef851e125c56a79949a1c8591689f79fa",
+          "currentSha256": "06df5b299eeb9776354af322dc1e99927f394736b66f43625744559ce433852b"
+        },
+        {
+          "key": "park-to-range",
+          "seat": {
+            "name": "park-to-range",
+            "eye": [
+              -92.2,
+              1.7,
+              87.5
+            ],
+            "target": [
+              -83.8,
+              2.4,
+              90.7
+            ],
+            "ground": 0
+          },
+          "previousSha256": "38610168cf54ac34bf00815a4748b1c0515bf954ae6c4a4393f7a779003586f3",
+          "currentSha256": "7308fedfbc5d02fce11a2b6c21e1d6de757abbce9221d54bad6959ff2397b49d"
+        }
+      ],
+      "measurements": {
+        "zones": [
+          {
+            "name": "West entry verge",
+            "tufts": 730,
+            "minRootToCentre": 6.369169577741204,
+            "maxHeight": 0.25895282567801475
+          },
+          {
+            "name": "East entry verge",
+            "tufts": 462,
+            "minRootToCentre": 6.352618975424448,
+            "maxHeight": 0.25582853451380577
+          },
+          {
+            "name": "West orchard shoulder",
+            "tufts": 509,
+            "minRootToCentre": 6.496755159254292,
+            "maxHeight": 0.36532873839645574
+          },
+          {
+            "name": "East garden shoulder",
+            "tufts": 276,
+            "minRootToCentre": 6.367321920908395,
+            "maxHeight": 0.36025434472447765
+          }
+        ],
+        "braidedTriangles": 29655,
+        "originalMaterials": [
+          "meadow",
+          "RANGE LAND grass"
+        ],
+        "protectedRouteHalfWidth": 5.9,
+        "visualOnly": true,
+        "sourceFloorChanged": false,
+        "sourceCollisionChanged": false
+      }
+    },
+    "portrait": {
+      "shots": [
+        {
+          "key": "park-out",
+          "seat": {
+            "name": "park-out",
+            "eye": [
+              -95.2,
+              1.7,
+              54.2
+            ],
+            "target": [
+              -94,
+              2.35,
+              75
+            ],
+            "ground": 0.07000000029802322
+          },
+          "previousSha256": "af6ab349f2254b8a26417e6c9c6270b96285e222338a3c49b702fd8640a26600",
+          "currentSha256": "03837db29e86ce00be38a67d392a68424f15f72dbe1b664091dca0d465f39119"
+        },
+        {
+          "key": "park-outside-west",
+          "seat": {
+            "name": "park-outside-west",
+            "eye": [
+              -96.2,
+              1.7,
+              81.6
+            ],
+            "target": [
+              -116,
+              2,
+              86.1
+            ],
+            "ground": 0.030000001192092896
+          },
+          "previousSha256": "cb8e8be254a13d439b9c1df113d01a71468367b2998848f81dd7f55bf675f372",
+          "currentSha256": "ca488b6fe4784d46111cb511f3d1f2f03c3a115896072b364c7896352a1b4614"
+        },
+        {
+          "key": "park-to-range",
+          "seat": {
+            "name": "park-to-range",
+            "eye": [
+              -92.2,
+              1.7,
+              87.5
+            ],
+            "target": [
+              -83.8,
+              2.4,
+              90.7
+            ],
+            "ground": 0
+          },
+          "previousSha256": "704e8ae470041c3c5f3743cee1d0a42856019cb9d77a3a762034a6c9cadee231",
+          "currentSha256": "18e0583f3104d92d89f9c63fbad437841ee641054e73a955c1d18cde90ac0aa1"
+        }
+      ],
+      "measurements": {
+        "zones": [
+          {
+            "name": "West entry verge",
+            "tufts": 730,
+            "minRootToCentre": 6.369169577741204,
+            "maxHeight": 0.25895282567801475
+          },
+          {
+            "name": "East entry verge",
+            "tufts": 462,
+            "minRootToCentre": 6.352618975424448,
+            "maxHeight": 0.25582853451380577
+          },
+          {
+            "name": "West orchard shoulder",
+            "tufts": 509,
+            "minRootToCentre": 6.496755159254292,
+            "maxHeight": 0.36532873839645574
+          },
+          {
+            "name": "East garden shoulder",
+            "tufts": 276,
+            "minRootToCentre": 6.367321920908395,
+            "maxHeight": 0.36025434472447765
+          }
+        ],
+        "braidedTriangles": 29655,
+        "originalMaterials": [
+          "meadow",
+          "RANGE LAND grass"
+        ],
+        "protectedRouteHalfWidth": 5.9,
+        "visualOnly": true,
+        "sourceFloorChanged": false,
+        "sourceCollisionChanged": false
+      }
+    }
+  }
+}
