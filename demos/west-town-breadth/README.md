@@ -1293,3 +1293,9 @@ Matched evidence and geometry/material audit: range-cart-saddle-proof.json.
 Add &north-drain-court to the preceding joined review checkpoints. Shape the North Yard retaining-wall terminal around a shallow blind iron grille and seated masonry, following the existing runnel, then close pale edge strips on the nearby East-West passage. Preserve the source wall, alleys, paths and collision.
 
 Matched evidence and geometry/material audit: north-drain-court-proof.json.
+
+### W153 Rebuild the rear of the Armory and its receiving court
+
+Add &armory-loading-court to the preceding joined review checkpoints. Remove the flat rear render faces from the Armory only. The replacement uses deep working windows, a loading loft, irregular fitted stone, and two low rear court passages. The original receiving-door location, usable space and collider source stay fixed.
+
+Matched evidence and geometry/material audit: armory-loading-court-proof.json.
