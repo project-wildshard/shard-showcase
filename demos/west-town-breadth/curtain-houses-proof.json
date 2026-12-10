@@ -1,0 +1,334 @@
+{
+  "engine": "Installed Chromium, software-rendered WebGL. Matched desktop 1280\u00d7740 and portrait 390\u00d7760; no native device or frame-rate claim.",
+  "review": "curtain-houses",
+  "comparisons": [
+    {
+      "layout": "desktop",
+      "retainedRouteFloorSamples": 1929,
+      "missing": 0,
+      "changed": {
+        "rebuilt": [
+          {
+            "id": 16,
+            "type": "coopers loft",
+            "faces": [
+              {
+                "name": "north",
+                "deepOpenings": 7,
+                "fittedFoundationBlocks": 94
+              },
+              {
+                "name": "south",
+                "streetDoor": true
+              },
+              {
+                "name": "west",
+                "streetDoor": false
+              },
+              {
+                "name": "east",
+                "streetDoor": false
+              }
+            ],
+            "triangles": {
+              "plaster": 1290,
+              "glass": 924,
+              "limestone": 11080,
+              "oak": 3004,
+              "iron": 264,
+              "tile": 2202
+            },
+            "meshBounds": [
+              [
+                -79.80500030517578,
+                0,
+                -58.939998626708984
+              ],
+              [
+                -68.19499969482422,
+                13.51502799987793,
+                -47.689998626708984
+              ]
+            ],
+            "masked": 6
+          },
+          {
+            "id": 31,
+            "type": "linen gallery",
+            "faces": [
+              {
+                "name": "north",
+                "streetDoor": true
+              },
+              {
+                "name": "south",
+                "deepOpenings": 8,
+                "fittedFoundationBlocks": 254
+              },
+              {
+                "name": "west",
+                "streetDoor": false
+              },
+              {
+                "name": "east",
+                "streetDoor": false
+              }
+            ],
+            "triangles": {
+              "plaster": 1428,
+              "limestone": 15220,
+              "oak": 3088,
+              "iron": 228,
+              "glass": 1056,
+              "terrace": 780
+            },
+            "meshBounds": [
+              [
+                -126.81500005722046,
+                0,
+                47.670000076293945
+              ],
+              [
+                -112.18499994277954,
+                11.312000274658203,
+                58.829999923706055
+              ]
+            ],
+            "masked": 6
+          }
+        ],
+        "samples": [
+          [
+            -76.5576,
+            0.5550000071525574,
+            -46.86
+          ],
+          [
+            -74,
+            0.5550000071525574,
+            -46.86
+          ],
+          [
+            -71.4424,
+            0.5550000071525574,
+            -46.86
+          ],
+          [
+            -122.7476,
+            0.012000000104308128,
+            46.86
+          ],
+          [
+            -119.5,
+            0.012000000104308128,
+            46.86
+          ],
+          [
+            -116.2524,
+            0.012000000104308128,
+            46.86
+          ]
+        ],
+        "keptDeck": [
+          "LOT_31_house_3"
+        ],
+        "visualOnly": true,
+        "collisionChanged": false
+      },
+      "frames": [
+        {
+          "view": "outer-skyline-16-north",
+          "beforeSha256": "b7fb2a9a22d7c8a4512234ffd847c6e8390316807c1b960740c0ecde2c0763cf",
+          "afterSha256": "e66bfa3342198a55d7e7f4a2542d1e08790307a4cb525e7713420d4865c368e5",
+          "beforeDraws": 910,
+          "afterDraws": 909
+        },
+        {
+          "view": "outer-skyline-31-south",
+          "beforeSha256": "35ac07dd09abb33143af27474d893c7ca062198bb93fb78e66f133c37bccfe6e",
+          "afterSha256": "c05dd4ba2632f0a046f322d6c2b721aba17bbfe612ca8a8f44d51627e48c2746",
+          "beforeDraws": 2650,
+          "afterDraws": 2649
+        },
+        {
+          "view": "curtain-16-street",
+          "beforeSha256": "11d34c3a5138d003240712e2be7b62718a95b97ffe35eff7399d4d38b1c7657c",
+          "afterSha256": "2262086ff47b6e1e3f15c2ef6e42852db9b39b802b133412c989021b7a6d2abd",
+          "beforeDraws": 1551,
+          "afterDraws": 1550
+        },
+        {
+          "view": "curtain-31-street",
+          "beforeSha256": "a05be6abf62c02f99dec44409ac8600d524bfa9fe17d99baa9ddabd127b7ad3d",
+          "afterSha256": "c6cb372f93675f691846e39046597036d647bde4922f3cf4c202726beca3ad8e",
+          "beforeDraws": 399,
+          "afterDraws": 398
+        }
+      ]
+    },
+    {
+      "layout": "portrait",
+      "retainedRouteFloorSamples": 1929,
+      "missing": 0,
+      "changed": {
+        "rebuilt": [
+          {
+            "id": 16,
+            "type": "coopers loft",
+            "faces": [
+              {
+                "name": "north",
+                "deepOpenings": 7,
+                "fittedFoundationBlocks": 94
+              },
+              {
+                "name": "south",
+                "streetDoor": true
+              },
+              {
+                "name": "west",
+                "streetDoor": false
+              },
+              {
+                "name": "east",
+                "streetDoor": false
+              }
+            ],
+            "triangles": {
+              "plaster": 1290,
+              "glass": 924,
+              "limestone": 11080,
+              "oak": 3004,
+              "iron": 264,
+              "tile": 2202
+            },
+            "meshBounds": [
+              [
+                -79.80500030517578,
+                0,
+                -58.939998626708984
+              ],
+              [
+                -68.19499969482422,
+                13.51502799987793,
+                -47.689998626708984
+              ]
+            ],
+            "masked": 6
+          },
+          {
+            "id": 31,
+            "type": "linen gallery",
+            "faces": [
+              {
+                "name": "north",
+                "streetDoor": true
+              },
+              {
+                "name": "south",
+                "deepOpenings": 8,
+                "fittedFoundationBlocks": 254
+              },
+              {
+                "name": "west",
+                "streetDoor": false
+              },
+              {
+                "name": "east",
+                "streetDoor": false
+              }
+            ],
+            "triangles": {
+              "plaster": 1428,
+              "limestone": 15220,
+              "oak": 3088,
+              "iron": 228,
+              "glass": 1056,
+              "terrace": 780
+            },
+            "meshBounds": [
+              [
+                -126.81500005722046,
+                0,
+                47.670000076293945
+              ],
+              [
+                -112.18499994277954,
+                11.312000274658203,
+                58.829999923706055
+              ]
+            ],
+            "masked": 6
+          }
+        ],
+        "samples": [
+          [
+            -76.5576,
+            0.5550000071525574,
+            -46.86
+          ],
+          [
+            -74,
+            0.5550000071525574,
+            -46.86
+          ],
+          [
+            -71.4424,
+            0.5550000071525574,
+            -46.86
+          ],
+          [
+            -122.7476,
+            0.012000000104308128,
+            46.86
+          ],
+          [
+            -119.5,
+            0.012000000104308128,
+            46.86
+          ],
+          [
+            -116.2524,
+            0.012000000104308128,
+            46.86
+          ]
+        ],
+        "keptDeck": [
+          "LOT_31_house_3"
+        ],
+        "visualOnly": true,
+        "collisionChanged": false
+      },
+      "frames": [
+        {
+          "view": "outer-skyline-16-north",
+          "beforeSha256": "9745039a0d8730a949badaf387793c5d26ee1a6de03cdaab8bd5d5e1a50e4713",
+          "afterSha256": "8d81b4a0425cedc558e63e249fb030d6fe703a31ef5444b304db11240be26d36",
+          "beforeDraws": 687,
+          "afterDraws": 686
+        },
+        {
+          "view": "outer-skyline-31-south",
+          "beforeSha256": "0a40971714cb450302e1f0dafba7d2a1dc7abdd4afcbeedfbf1938c3a1c04c9d",
+          "afterSha256": "6917da908a9d58a00a33f2d87f16b283e73917bc67571377fe0eb7ddd795ae49",
+          "beforeDraws": 857,
+          "afterDraws": 855
+        },
+        {
+          "view": "curtain-16-street",
+          "beforeSha256": "e236453055ef60cb7e0a69a67b309b2d92b65ea8b61aa9137ab3dc1cf6685c28",
+          "afterSha256": "32907d633c4d238e3c1448bdfa4cfa00f10df33badc90c32d11cf69346e065b0",
+          "beforeDraws": 526,
+          "afterDraws": 525
+        },
+        {
+          "view": "curtain-31-street",
+          "beforeSha256": "5097f863c1f2cbcf98aead1a7fc4fe92c5893d383c0d68b82cba2af283d57828",
+          "afterSha256": "ac8cda600ba960e0b00df2777c7b1fea080d2c02249ecbfcf6c53b3a19160853",
+          "beforeDraws": 256,
+          "afterDraws": 255
+        }
+      ]
+    }
+  ]
+}

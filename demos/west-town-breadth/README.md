@@ -760,3 +760,17 @@ gate passage. It does not certify native roof access.
 
 `civic-crowns-proof.json` records the matched roof-edge, roof-to-plaza
 and street views. Changes are procedural Three.js and visual only.
+
+### W71 North and south curtain houses
+
+Add `&curtain-houses` to the joined town-walk review. Lots 16 and 31
+replace all four visible render shells within their original lots.
+The exposed north loft and south linen house now have real window
+recesses and distinct upper silhouettes. The west/south terrace
+retains its original donor deck; original street approaches remain.
+
+`curtain-houses-proof.json` records matched Chromium desktop and
+portrait. Only two partial upper outside views improved enough to
+rescore; foreground buildings still occlude parts of the street-side
+test shots. No new collision surfaces, game interactions or native
+device claims.
