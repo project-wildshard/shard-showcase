@@ -983,3 +983,9 @@ Matched browser evidence: east-gate-verges-proof.json.
 Add &market-lane-returns to the existing joined town checkpoint. Replace the blank west return of Tinker Rook and the Arms shop with fitted stone bases, contrasting working shutters and genuinely inset bays. Keep front shop displays, roofs and rear public doors as they were.
 
 Player-height matched evidence: market-lane-returns-proof.json.
+
+### W101 Two Market work lane floors
+
+Add &market-lane-floor to the existing joined town checkpoint. Lay ashlar setts and recessed drainage on both Market work lanes. Keep the native ground profile, entrances and service routes.
+
+Player-height matched evidence: market-lane-floor-proof.json.
