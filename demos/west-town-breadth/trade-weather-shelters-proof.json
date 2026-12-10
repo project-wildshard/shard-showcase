@@ -1,0 +1,356 @@
+{
+  "scope": "Pump House hood and Cloth Yard suspended sail, staged Chromium, not native gameplay.",
+  "syntheticGeometryCheck": [
+    {
+      "name": "Pump House rolled copper hood",
+      "panels": 156,
+      "minimumCover": 2.674001291904128,
+      "projectedDepth": 1.645
+    },
+    {
+      "name": "Cloth Yard suspended loading sail",
+      "panels": 240,
+      "minimumCover": 2.6580071877226157,
+      "projectedDepth": 1.664
+    }
+  ],
+  "shelters": {
+    "sections": [
+      {
+        "name": "Pump House rolled copper hood",
+        "lot": 34,
+        "style": "copper",
+        "span": 3.86,
+        "projectedDepth": 1.645,
+        "minimumCover": 2.669999996423721,
+        "panels": 156,
+        "support": [
+          [
+            -47.07,
+            0.012000000104308128,
+            20.049999999999997
+          ],
+          [
+            -47.07,
+            0.09000000357627869,
+            19.57
+          ],
+          [
+            -47.07,
+            0.09000000357627869,
+            18.779999999999998
+          ],
+          [
+            -47.07,
+            0.09000000357627869,
+            18.415
+          ],
+          [
+            -48.035,
+            0.012000000104308128,
+            20.049999999999997
+          ],
+          [
+            -48.035,
+            0.09000000357627858,
+            19.57
+          ],
+          [
+            -48.035,
+            0.0900000035762788,
+            18.779999999999998
+          ],
+          [
+            -48.035,
+            0.09000000357627858,
+            18.415
+          ],
+          [
+            -49,
+            0.012000000104308128,
+            20.049999999999997
+          ],
+          [
+            -49,
+            0.09000000357627858,
+            19.57
+          ],
+          [
+            -49,
+            0.0900000035762788,
+            18.779999999999998
+          ],
+          [
+            -49,
+            0.09000000357627869,
+            18.415
+          ],
+          [
+            -49.965,
+            0.012000000104308128,
+            20.049999999999997
+          ],
+          [
+            -49.965,
+            0.09000000357627869,
+            19.57
+          ],
+          [
+            -49.964999999999996,
+            0.0900000035762788,
+            18.779999999999998
+          ],
+          [
+            -49.964999999999996,
+            0.09000000357627858,
+            18.415
+          ],
+          [
+            -50.93,
+            0.012000000104308128,
+            20.049999999999997
+          ],
+          [
+            -50.93,
+            0.09000000357627869,
+            19.569999999999997
+          ],
+          [
+            -50.93,
+            0.0900000035762788,
+            18.779999999999998
+          ],
+          [
+            -50.93,
+            0.09000000357627869,
+            18.415
+          ]
+        ],
+        "groundPosts": 0
+      },
+      {
+        "name": "Cloth Yard suspended loading sail",
+        "lot": 27,
+        "style": "cloth",
+        "span": 4.2,
+        "projectedDepth": 1.664,
+        "minimumCover": 2.6680000030994417,
+        "panels": 240,
+        "support": [
+          [
+            -117.7376,
+            0.012000000104308128,
+            31.950000000000003
+          ],
+          [
+            -117.7376,
+            0.07199999690055847,
+            32.43
+          ],
+          [
+            -117.7376,
+            0.07199999690055847,
+            33.24
+          ],
+          [
+            -117.7376,
+            0.07199999690055847,
+            33.605000000000004
+          ],
+          [
+            -116.6876,
+            0.012000000104308128,
+            31.950000000000003
+          ],
+          [
+            -116.6876,
+            0.07199999690055847,
+            32.43
+          ],
+          [
+            -116.6876,
+            0.07199999690055847,
+            33.24
+          ],
+          [
+            -116.6876,
+            0.07199999690055847,
+            33.605000000000004
+          ],
+          [
+            -115.6376,
+            0.012000000104308128,
+            31.950000000000003
+          ],
+          [
+            -115.6376,
+            0.07199999690055847,
+            32.43
+          ],
+          [
+            -115.6376,
+            0.07199999690055847,
+            33.24
+          ],
+          [
+            -115.6376,
+            0.07199999690055847,
+            33.605000000000004
+          ],
+          [
+            -114.58760000000001,
+            0.012000000104308128,
+            31.950000000000003
+          ],
+          [
+            -114.58760000000001,
+            0.07199999690055847,
+            32.43
+          ],
+          [
+            -114.58760000000001,
+            0.07199999690055847,
+            33.24
+          ],
+          [
+            -114.58760000000001,
+            0.07199999690055847,
+            33.605000000000004
+          ],
+          [
+            -113.53760000000001,
+            0.012000000104308017,
+            31.950000000000003
+          ],
+          [
+            -113.53760000000001,
+            0.07199999690055847,
+            32.43
+          ],
+          [
+            -113.53760000000001,
+            0.07199999690055847,
+            33.24
+          ],
+          [
+            -113.53760000000001,
+            0.07199999690055847,
+            33.605000000000004
+          ]
+        ],
+        "groundPosts": 0
+      }
+    ],
+    "batches": {
+      "iron": 2868,
+      "limestone": 48,
+      "oak": 48,
+      "linen": 2088
+    },
+    "originalDoorsUnchanged": true,
+    "originalTerrainUnchanged": true,
+    "nativeCollisionUnchanged": true
+  },
+  "nativeAssetSHA256": "a44a46cd472c11b2a37b78fbdeda7a6908b6e754af8f4a458a150fb395c0f2f5",
+  "canonicalPortraitPixelsMatch": true,
+  "routeSupports": 1929,
+  "strictCoverage": {
+    "total": 422,
+    "belowFive": 226,
+    "ungraded": 196,
+    "cleared": 0
+  },
+  "visualReview": {
+    "pump-shelter-approach": "The metal hood gives the otherwise plain arched door a distinct silhouette from the street. Daylight makes the top look a little too silvery, and the bulletin board still competes in the foreground.",
+    "cloth-loading-shelter": "The tensioned canvas projects beyond the loading face without posts and reads differently from the Pump House metal. From the oblique lane camera it partially overlaps the high existing banner in screen space; the far wall still needs a stronger treatment."
+  },
+  "cameraSupport": {
+    "town-civic-east": {
+      "name": "town-civic-east",
+      "eye": [
+        -57.5,
+        1.7560000017285347,
+        -0.1
+      ],
+      "target": [
+        -31,
+        2.47,
+        0.1
+      ],
+      "ground": 0.0560000017285347,
+      "stage": "staged; original floor support"
+    },
+    "pump-shelter-approach": {
+      "name": "pump-shelter-approach",
+      "eye": [
+        -51,
+        1.772,
+        14.7
+      ],
+      "target": [
+        -49,
+        2.7,
+        20.3
+      ],
+      "ground": 0.09000000357627858
+    },
+    "cloth-loading-shelter": {
+      "name": "cloth-loading-shelter",
+      "eye": [
+        -108.7,
+        1.772,
+        35.7
+      ],
+      "target": [
+        -115.64,
+        2.9,
+        31.6
+      ],
+      "ground": 0.07199999690055847
+    }
+  },
+  "frames": {
+    "pump-shelter-approach": {
+      "desktop": {
+        "before": "cd12965a633f84f3b29088fdecabbb60f9a80401c2ad69a17e64d5629313c9bc",
+        "after": "45bc8aa7d16e2868064e1996cb06f1171c64aa5f29f2ea7be373f0c80e295bcd",
+        "over3RgbPixels": 20645,
+        "meanDelta8bit": 1.1247
+      },
+      "portrait": {
+        "before": "79294c4f7278dcfeafa2ada3a4a1bca263d7f269c28c18f084c668719ffa1630",
+        "after": "6fb823848a0929d87e1f8c580c84f830088fa84fe66b8943e562303f4c97a19d",
+        "over3RgbPixels": 20826,
+        "meanDelta8bit": 3.6414
+      }
+    },
+    "cloth-loading-shelter": {
+      "desktop": {
+        "before": "a428020ec2b1450faf176ef8a21c6f6ad5eb83cf7d2d19b0e04a6b6b68cb7139",
+        "after": "924062566f4aa6fe6053d41e5eac5615d59bbb1125a6cc2d3a7e5ba6ad124afb",
+        "over3RgbPixels": 5443,
+        "meanDelta8bit": 0.2479
+      },
+      "portrait": {
+        "before": "01fffb5acda443754fed72b4b2342a5e443231e4ad80f19b87f5ddb86f25aaca",
+        "after": "d9a0b50f3b89a1a49b05ab80e354b57b068b4c64b0a5d656cfb301926d09daf5",
+        "over3RgbPixels": 5745,
+        "meanDelta8bit": 0.8379
+      }
+    },
+    "town-civic-east": {
+      "desktop": {
+        "before": "ff0ffc95fda2c9ce9eb3c873f2894515cdd505135c3b03a2392a785048f59c9a",
+        "after": "ff0ffc95fda2c9ce9eb3c873f2894515cdd505135c3b03a2392a785048f59c9a",
+        "over3RgbPixels": 0,
+        "meanDelta8bit": 0.0
+      },
+      "portrait": {
+        "before": "a40591506f13289a04a8487f8b71f1538099923e95b07d523b257cce66ff7e36",
+        "after": "a40591506f13289a04a8487f8b71f1538099923e95b07d523b257cce66ff7e36",
+        "over3RgbPixels": 0,
+        "meanDelta8bit": 0.0
+      }
+    }
+  }
+}

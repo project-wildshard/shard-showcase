@@ -123,6 +123,8 @@ export const poses={
  'notice-trophy-front':{eye:[-40.48,1.79,10.76],aim:[-42,2.43,17.74],f:66},
  'notice-quest-front':{eye:[-35.4,1.79,-11.2],aim:[-36,2.36,-16.74],f:65},
  'pump-north-oblique':{eye:[-57.0,1.77,14.97],aim:[-49.1,2.55,20.40],f:63},
+ 'pump-shelter-approach':{eye:[-51.0,1.772,14.7],aim:[-49,2.7,20.3],f:66},
+ 'cloth-loading-shelter':{eye:[-108.7,1.772,35.7],aim:[-115.64,2.9,31.6],f:68},
  'range42-north-clear':{eye:[-26.0,1.79,13.4],aim:[-20.6,2.88,20.40],f:72},
  'range42-north-east':{eye:[-12.6,1.77,13.9],aim:[-19.2,2.92,20.4],f:65},
  'arms-east-oblique':{eye:[-51.35,1.79,6.41],aim:[-57.4,2.8,13],f:66},

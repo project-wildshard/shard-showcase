@@ -1747,3 +1747,10 @@ reflection is evaluated against the existing pane normals and camera
 angle, with slight hand-glass distortion. The actual window recesses,
 lead grids, dark unglazed bays, doors, and original routes are unchanged.
 This is a local visual treatment, not a baked or panoramic reflection map.
+
+### Pump House hood and Cloth Yard loading sail (W218)
+`&trade-weather-shelters` adds two distinct overhang silhouettes. A
+ribbed rolled-copper hood bears on the stone Pump House storefront.
+The Cloth Yard loading bay receives a hanging flax sail, tied back
+above the existing arch. Neither cover lands on a ground post or
+changes the door, terrain, or source collision.
