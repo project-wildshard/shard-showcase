@@ -1305,3 +1305,9 @@ Matched evidence and geometry/material audit: armory-loading-court-proof.json.
 Add &sailhouse-attic to the preceding joined review checkpoints. Cut four new attic openings into the South Sailhouse face, two with splayed glazing and two with deep movable-looking wood screens, and seat the original loading walk with fitted stone. No change to native doors, roof, ground or collision.
 
 Matched evidence and geometry/material audit: sailhouse-attic-proof.json.
+
+### W155 Carry both Range footways through the original gate throat
+
+Add &range-gate-shoulder-joins to the preceding joined review checkpoints. Fit short footways through both sides of the original twelve metre Range gate, then blend the meadow edge outside with grounded tapered soil. Preserve source gate, grade, centre path and opening.
+
+Matched evidence and geometry/material audit: range-gate-shoulder-joins-proof.json.
