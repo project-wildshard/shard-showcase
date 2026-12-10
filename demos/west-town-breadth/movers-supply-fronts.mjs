@@ -10,7 +10,7 @@ const cfg={
 };
 const poly=coords=>coords.map(([x,y])=>new T.Vector2(x,y));
 
-export function supplyFront(d,t,house,w,h,sailWing=false) {
+export function supplyFront(d,t,house,w,h,sailWing=false,sealTrade=false) {
  const s=cfg[house.id],oak=C(s.oak),stone=C(s.stone),lime=C(s.plaster),gate=C(s.gate);
  const door=[[-.90,.05],[-.90,1.78],[-.60,2.35],[0,2.54],[.60,2.35],[.90,1.78],[.90,.05]];
  const rackW=w*.208,slots=[-w*.305,w*.305].map(u=>[u,rackW]);
@@ -80,6 +80,6 @@ export function supplyFront(d,t,house,w,h,sailWing=false) {
   d.box('oak',w+.02,.142,.232,0,y,.038,oak,t);
   d.add('tile',surf([-w/2,y+.13,0,w/2,y+.13,0,-w/2,y+.068,.218,w/2,y+.068,.218],[0,2,1,1,2,3]),C(house.roof),t,.035);
  }
- const wing=attic.length?sceneSailAttic(d,t,w,attic):null;
+ const wing=attic.length?sceneSailAttic(d,t,w,attic,sealTrade):null;
  return {...(wing?{wing}:{}),side:house.id===14?'north':'south',lot:house.id,reveals:slots.length+slitRows.length+1,doorU:0,maxProjection:.218};
 }

@@ -70,13 +70,16 @@ export function warpDyeHouse({d,t,w,h,face,prism,split}){
  return {face,deepGallery:1,gallerySpans:n,hungCloth:draws,upperVents:3,depth:.544,maxProjection:.24};
 }
 
-export function setKilnClerestory({d,t,w,h,s,frontWall,prism}){
+export function setKilnClerestory({d,t,w,h,s,frontWall,prism,sealTrade=false}){
  const split=3.49,oak=C('#634935'),ash=C('#9e8b75'),tile=C('#8f6750'),base=C('#75604e');
  frontWall(d,w,split,t,{...s,sets:[]},{doors:true});
  const room=w*.280,rock=C('#a1937d'),shadow=C('#423f35');
  const primary=raisedArch(-room+.33,room-.33,4.13,7.65,.86);
  cut(d,t,-room,room,split,h,.138,[primary],'limestone',rock);
  d.add('plaster',prism(primary,-.442,-.394),shadow,t,.019);
+ // The original internal frame leaves a visible lateral gap at grazing
+ // angles. Seat an opaque extended back behind the real chamfers.
+ if(sealTrade)d.box('oak',2*room+.093,4.98,.141,0,6.513,-.441,shadow,t);
  surround(d,t,prism,0,ash,room-.33,4.13,7.65,.86,.145);
  for(const side of [-1,1]){
   const x=side*(room+w*.5)/2,lo=x-.64,hi=x+.64;
@@ -105,5 +108,5 @@ export function setKilnClerestory({d,t,w,h,s,frontWall,prism}){
   const x=(j-5)*.399,z=.152;
   sub('tile',x,10.39+(j%2)*.039,z,.376,.24,.221,tile.clone().multiplyScalar(.91+.18*r(j)));
  }
- return {lot:37,face:'north',twoStoreyKilnLight:true,openingCount:5,glazedPanels:20,maxProjection:.32,roofAndLowerDoorKept:true};
+ return {lot:37,face:'north',twoStoreyKilnLight:true,openingCount:5,glazedPanels:20,...(sealTrade?{continuousInnerBearing:true}:{}),maxProjection:.32,roofAndLowerDoorKept:true};
 }

@@ -1,0 +1,231 @@
+{
+  "scope": "Cull the remaining native frame backs clipping the new Armory reveals. Put the existing Sailhouse panes in a low-glare material and seat a continuous opaque inner bearing behind the South Kiln clerestory. Native doors, geometry outside the three faces, paths and colliders remain unchanged.",
+  "unchangedTownFloorSamples": 1929,
+  "evidence": "matched player-height Chromium and independently repeated original portrait renderer; staged review only",
+  "captures": {
+    "desktop": {
+      "measurements": {
+        "armory": {
+          "lot": 2,
+          "face": "south",
+          "removedRenderTriangles": [
+            2,
+            96,
+            108,
+            96,
+            96
+          ],
+          "loadingLoft": 1,
+          "apertures": 7,
+          "concealedDonorFacesRemoved": true,
+          "reservedDoor": [
+            -66.33,
+            19.6
+          ],
+          "maxProjection": 0.27150001525878764,
+          "originalInteractionsKept": true,
+          "collisionChanged": false,
+          "batches": {
+            "plaster": 644,
+            "oak": 788,
+            "glass": 480,
+            "limestone": 5548,
+            "iron": 36
+          }
+        },
+        "sailhouse": {
+          "apertures": 4,
+          "glazing": 27,
+          "bladeCount": 18,
+          "rearClosed": true,
+          "lowGlareGlass": true,
+          "retainedLowerDoor": true,
+          "maxProjection": 0.224
+        },
+        "kiln": [
+          {
+            "lot": 37,
+            "face": "north",
+            "twoStoreyKilnLight": true,
+            "openingCount": 5,
+            "glazedPanels": 20,
+            "continuousInnerBearing": true,
+            "maxProjection": 0.32,
+            "roofAndLowerDoorKept": true
+          }
+        ]
+      },
+      "views": [
+        {
+          "view": "yard-loading-2",
+          "seat": {
+            "name": "yard-loading-2",
+            "eye": [
+              -74.9,
+              1.712,
+              24.55
+            ],
+            "target": [
+              -65.1,
+              2.18,
+              20
+            ],
+            "ground": 0.012000000104308128
+          },
+          "beforeSha256": "97cba3215d786495e60382b1fbfcb314dabb81d454633e54470b5e920a527330",
+          "afterSha256": "3c9957f5a8dad4c2e2efcd5d267c2c42830d7491f34feca4a7da67d1d16ca0b8"
+        },
+        {
+          "view": "yard-workshop-19",
+          "seat": {
+            "name": "yard-workshop-19",
+            "eye": [
+              -93,
+              1.71,
+              -33.64
+            ],
+            "target": [
+              -85.05,
+              2.16,
+              -35.99
+            ],
+            "ground": 0.07000000029802322
+          },
+          "beforeSha256": "fbdc971569adbde254e682de7df9d5942c0a75738682a6e635886135a1c31c19",
+          "afterSha256": "150898bd2ad32a27e649131401a3dac6284c5eb163404c7d07335bd16588ea00"
+        },
+        {
+          "view": "south-cross-37-entrance",
+          "seat": {
+            "name": "south-cross-37-entrance",
+            "eye": [
+              -57,
+              1.73,
+              32.57
+            ],
+            "target": [
+              -59.69,
+              3.15,
+              38.25
+            ],
+            "ground": 0.07199999690055836
+          },
+          "beforeSha256": "3a7f8f38fb0f37349921ef063387b03577ebb7a9c70c5c7d7a9fea7f8c052193",
+          "afterSha256": "2d89c4deb0475c1fedc7cca2f1395cb2d516ca07d0bb4456f8525769cc88325c"
+        }
+      ]
+    },
+    "portrait": {
+      "measurements": {
+        "armory": {
+          "lot": 2,
+          "face": "south",
+          "removedRenderTriangles": [
+            2,
+            96,
+            108,
+            96,
+            96
+          ],
+          "loadingLoft": 1,
+          "apertures": 7,
+          "concealedDonorFacesRemoved": true,
+          "reservedDoor": [
+            -66.33,
+            19.6
+          ],
+          "maxProjection": 0.27150001525878764,
+          "originalInteractionsKept": true,
+          "collisionChanged": false,
+          "batches": {
+            "plaster": 644,
+            "oak": 788,
+            "glass": 480,
+            "limestone": 5548,
+            "iron": 36
+          }
+        },
+        "sailhouse": {
+          "apertures": 4,
+          "glazing": 27,
+          "bladeCount": 18,
+          "rearClosed": true,
+          "lowGlareGlass": true,
+          "retainedLowerDoor": true,
+          "maxProjection": 0.224
+        },
+        "kiln": [
+          {
+            "lot": 37,
+            "face": "north",
+            "twoStoreyKilnLight": true,
+            "openingCount": 5,
+            "glazedPanels": 20,
+            "continuousInnerBearing": true,
+            "maxProjection": 0.32,
+            "roofAndLowerDoorKept": true
+          }
+        ]
+      },
+      "views": [
+        {
+          "view": "yard-loading-2",
+          "seat": {
+            "name": "yard-loading-2",
+            "eye": [
+              -74.9,
+              1.712,
+              24.55
+            ],
+            "target": [
+              -65.1,
+              2.18,
+              20
+            ],
+            "ground": 0.012000000104308128
+          },
+          "beforeSha256": "515bd118272a9229d74088368d2e421e23be9bc46832c850bdf072d44c7c4d13",
+          "afterSha256": "1e5b5ed39af1930cce0fb46f334140a2eb69a5380d37a8689360b7341b1ccca8"
+        },
+        {
+          "view": "yard-workshop-19",
+          "seat": {
+            "name": "yard-workshop-19",
+            "eye": [
+              -93,
+              1.71,
+              -33.64
+            ],
+            "target": [
+              -85.05,
+              2.16,
+              -35.99
+            ],
+            "ground": 0.07000000029802322
+          },
+          "beforeSha256": "80a5c1d12c1f40615e096f3806a5b3d4aab3f7b45387ac0c6631ac33e6cb5e25",
+          "afterSha256": "0d3a5a911bbd3a75cd124c6995ce720507c9c602e28318f46a488038599492bf"
+        },
+        {
+          "view": "south-cross-37-entrance",
+          "seat": {
+            "name": "south-cross-37-entrance",
+            "eye": [
+              -57,
+              1.73,
+              32.57
+            ],
+            "target": [
+              -59.69,
+              3.15,
+              38.25
+            ],
+            "ground": 0.07199999690055836
+          },
+          "beforeSha256": "3109e4e9ecb88f608e7ed7a3f5519d8a2bbbb0fbba53e77acd7fb9fb66d67fd7",
+          "afterSha256": "580575c386163c1829374b398e8a1155ae879ecc4d23203c2cca809f4f2a1ba3"
+        }
+      ]
+    }
+  }
+}

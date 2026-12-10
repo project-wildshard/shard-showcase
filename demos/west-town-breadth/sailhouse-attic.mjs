@@ -22,7 +22,7 @@ export const atticOpenings=w=>[
  {x:w*.17,y:5.26,w:.87,h:1.66},
  {x:w*.375,y:5.33,w:.53,h:1.43,screen:true},
 ].map(q=>({...q,points:fan(q)}));
-export function sceneSailAttic(d,t,w,holes){
+export function sceneSailAttic(d,t,w,holes,sealTrade=false){
  const oak=C('#685643'),shade=C('#474a40'),glass=C('#758077'),tile=C('#535b54'),stone=C('#a3947d');
  const b=(k,x,y,z,W,H,S,c)=>d.box(k,W,H,S,x,y,z,c,t);
  const p=(k,poly,a,z,c)=>d.add(k,prism(poly,a,z),c,t,.016);
@@ -52,7 +52,7 @@ export function sceneSailAttic(d,t,w,holes){
     const u=x+((j+.5)/n-.5)*2*w,head=h*(.780+.141*Math.max(0,1-((u-x)/w)**2));
     for(let k=0;k<3;k++){
      const gap=.074,hh=(head-.14)/3;
-     b('glass',u,y+.059+(k+.5)*hh,-.262,2*w/n-gap,hh-.031,.038,
+     b(sealTrade?'glazedLoft':'glass',u,y+.059+(k+.5)*hh,-.262,2*w/n-gap,hh-.031,.038,
        glass.clone().lerp(stone,.10+.24*rand(i*73+j*173+k*67)).multiplyScalar(.75+.26*rand(k*99+j)));
      glazing++;
     }
@@ -72,5 +72,5 @@ export function sceneSailAttic(d,t,w,holes){
  b('oak',0,7.26,.054,w-.032,.193,.252,oak);
  const r=w*.5-.009;
  d.add('tile',surf([-r,7.48,-.019,r,7.48,-.019,-r,7.29,.216,r,7.29,.216],[0,2,1,1,2,3]),tile,t,.018);
- return {apertures:holes.length,glazing,bladeCount,rearClosed:true,retainedLowerDoor:true,maxProjection:.224};
+ return {apertures:holes.length,glazing,bladeCount,rearClosed:true,...(sealTrade?{lowGlareGlass:true}:{}),retainedLowerDoor:true,maxProjection:.224};
 }

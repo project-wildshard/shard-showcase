@@ -1311,3 +1311,9 @@ Matched evidence and geometry/material audit: sailhouse-attic-proof.json.
 Add &range-gate-shoulder-joins to the preceding joined review checkpoints. Fit short footways through both sides of the original twelve metre Range gate, then blend the meadow edge outside with grounded tapered soil. Preserve source gate, grade, centre path and opening.
 
 Matched evidence and geometry/material audit: range-gate-shoulder-joins-proof.json.
+
+### W156 Clear surplus donor surfaces and seal three trade openings
+
+Add &sealed-trade-joins to the preceding joined review checkpoints. Cull the remaining native frame backs clipping the new Armory reveals. Put the existing Sailhouse panes in a low-glare material and seat a continuous opaque inner bearing behind the South Kiln clerestory. Native doors, geometry outside the three faces, paths and colliders remain unchanged.
+
+Matched evidence and geometry/material audit: sealed-trade-joins-proof.json.

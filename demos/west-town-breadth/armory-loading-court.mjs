@@ -26,13 +26,15 @@ const saddles=[
  {id:'Armory court flared west join',axis:'z',length:[21.84,25.11],first:[-73.53,-68.32],last:[-73.10,-69.20],seed:1057,step:.41,line:null,base:'#a09886',grout:'#807968',edge:'#8b846f',low:.019,high:.026,min:35,edgeWiggle:.3,proofStride:2}
 ];
 
-export function replaceArmoryLoadingCourt({scene,base,floorY}){
+export function replaceArmoryLoadingCourt({scene,base,floorY,sealTrade=false}){
  const old=['LOT_02_shop','LOT_02_shop_1','LOT_02_shop_2','LOT_02_shop_4','LOT_02_shop_5'].map(n=>base.getObjectByName(n));
  if(old.some(x=>!x?.isMesh))throw Error('Expected full original Armory shell');
  const cuts=old.map((o,j)=>prune(o,pts=>j===0?
   pts.every(q=>Math.abs(q.z-rear)<.008):
-  pts.every(q=>q.z>rear-.036)&&pts.reduce((a,p)=>a+p.z,0)/3>rear+.034&&
-  Math.abs(pts.reduce((a,p)=>a+p.x,0)/3-cx)<6.96&&pts.reduce((a,p)=>a+p.y,0)/3>.52));
+  ((pts.every(q=>q.z>rear-.036)&&pts.reduce((a,p)=>a+p.z,0)/3>rear+.034&&
+   Math.abs(pts.reduce((a,p)=>a+p.x,0)/3-cx)<6.96&&pts.reduce((a,p)=>a+p.y,0)/3>.52)||
+   (sealTrade&&[1,2].includes(j)&&pts.every(q=>q.z>rear-.055&&q.z<rear+.015)&&
+    Math.abs(pts.reduce((a,p)=>a+p.x,0)/3-cx)<6.96&&pts.reduce((a,p)=>a+p.y,0)/3>2.73))));
  if(cuts[0]!==2||cuts.slice(1).reduce((a,b)=>a+b,0)<45)throw Error('Armory rear geometry missing '+cuts);
  const insets=[
   {x:-4.80,l:3.56,h:5.38,w:.83,r:.27},
@@ -100,7 +102,7 @@ export function replaceArmoryLoadingCourt({scene,base,floorY}){
  const batches=d.attach(root);scene.add(root);
  const a=new T.Box3().setFromObject(root,true);
  if(a.min.x<-71.67||a.max.x>-57.32||a.max.z>19.91||a.max.y>9.01)throw Error('Armory rear leaves original envelope');
- return {rear:{lot:2,face:'south',removedRenderTriangles:cuts,loadingLoft:1,apertures:7,
+ return {rear:{lot:2,face:'south',removedRenderTriangles:cuts,loadingLoft:1,apertures:7,...(sealTrade?{concealedDonorFacesRemoved:true}:{}),
     reservedDoor:[-66.33,19.6],maxProjection:a.max.z-rear,originalInteractionsKept:true,collisionChanged:false,batches},
    apron:fitThresholdSeams({scene,floorY},saddles)};
 }

@@ -31,6 +31,7 @@ const modes={
  tile:{rough:.85,bump:.008,shade:.24,freq:[6.6,42.]},
  iron:{rough:.42,bump:.0026,shade:.16,freq:[5.5,49.]},
  glass:{rough:.29,bump:.0014,shade:.11,freq:[4.0,27.]},
+ glazedLoft:{rough:.59,bump:.0014,shade:.08,freq:[4.0,27.]},
  road:{rough:.81,bump:.013,shade:.29,freq:[7.0,52.]},
  bed:{rough:.94,bump:.005,shade:.20,freq:[6.0,42.]},
 };

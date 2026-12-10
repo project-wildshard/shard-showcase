@@ -237,7 +237,7 @@ const parkGateProof=['park-loggias','linked-ward','town-walk'].includes(blockLoo
 const blockStudyProof=blockRebuild?rebuildSouthWard({scene,base,lots:townLots,floorY,clothCourt:['cloth-court','linked-ward','town-walk'].includes(blockLook),parkLaneHouses:joinedWalk&&opt.has('park-lane-houses'),parkSoffit:joinedWalk&&opt.has('stable-corner-saddles'),parkDrying:joinedWalk&&opt.has('park-drying-oriel'),twoServiceFaces:joinedWalk&&opt.has('two-service-faces'),hayLoft:joinedWalk&&opt.has('stable-hay-loft')}):null;
 const anchorProof=['anchored','cloth-court','linked-ward','town-walk'].includes(blockLook)?anchorWardLandmarks({scene,base,lots:townLots,floorY}):null;
 const parkCrown=(blockLook==='linked-ward'&&opt.has('park-threshold')||joinedWalk)?crownParkThreshold({scene,base,floorY}):null;
-const moversYard=(blockLook==='movers-yard'||joinedWalk)?rebuildMoversYard({scene,base,lots:townLots,floorY,supplyReturns:joinedWalk&&opt.has('movers-supply-returns'),fittedSupplyRoofs:joinedWalk&&opt.has('movers-return-setts'),frontagePlinths:joinedWalk&&opt.has('trade-plinths') ,tradeLofts:joinedWalk&&opt.has('north-trade-lofts'),sailWing:joinedWalk&&opt.has('sailhouse-attic')}):null;
+const moversYard=(blockLook==='movers-yard'||joinedWalk)?rebuildMoversYard({scene,base,lots:townLots,floorY,supplyReturns:joinedWalk&&opt.has('movers-supply-returns'),fittedSupplyRoofs:joinedWalk&&opt.has('movers-return-setts'),frontagePlinths:joinedWalk&&opt.has('trade-plinths') ,tradeLofts:joinedWalk&&opt.has('north-trade-lofts'),sailWing:joinedWalk&&opt.has('sailhouse-attic'),sealTrade:joinedWalk&&opt.has('sealed-trade-joins')}):null;
 const watercourt=(blockLook==='range-watercourt'||joinedWalk)?rebuildRangeWatercourt({scene,base,lots:townLots,floorY,fittedRoofs:joinedWalk&&opt.has('south-ward-fitted-roofs'),fittedEastRoofs:eastRoofJoins,tradeBase:joinedWalk&&opt.has('range-trade-base'),pumpNorth:joinedWalk&&opt.has('pump-north-front'),hallNorth:joinedWalk&&opt.has('range-hall-return'),pumpEast:joinedWalk&&opt.has('south-trade-masses'),waterCourtFacades:joinedWalk&&opt.has('range-drinking-courts'),tradeEaveBearings:joinedWalk&&opt.has('trade-eave-bearings')}):null;
 const rebuiltStable=stableYard?renovateStableYard({scene,base,lots:townLots,floorY,replaceRearSetts:courtLinkMode,fittedEastRoofs:eastRoofJoins,coachLoft:joinedWalk&&opt.has('stable-coach-loft'),tradeBase:joinedWalk&&opt.has('stable-trade-base'),frontagePlinths:joinedWalk&&opt.has('trade-plinths'),twoServiceFaces:joinedWalk&&opt.has('two-service-faces'),hayLoft:joinedWalk&&opt.has('stable-hay-loft')}):null;
 const mainStreet=mainRenovation?renovateMainStreet({scene,base,lots:townLots,floorY,leaseSides:opt.has('lease-side-walls')}):null;
@@ -293,7 +293,7 @@ const rangeBerm=joinedWalk&&opt.has('range-berm')?fitRangeBerm({scene,base,floor
 const parkMeadowVerges=joinedWalk&&opt.has('park-meadow-verges')?growParkVerge({scene,base,floorY}):null;
 const rangeBermFootway=joinedWalk&&opt.has('range-berm-footway')?finishRangeBermFootway({scene,base,floorY}):null;
 const eastShoulders=joinedWalk&&opt.has('east-shoulders')?fitEastShoulders({scene,floorY}):null;
-const southCrossProof=southCross?rebuildSouthCrossReturns({scene,base,lots:townLots,floorY,sawyerNorth:opt.has('south-trade-masses'),tradeEaveBearings:opt.has('trade-eave-bearings'),southCourtWorkshops:joinedWalk&&opt.has('south-court-trade-faces')}):null;
+const southCrossProof=southCross?rebuildSouthCrossReturns({scene,base,lots:townLots,floorY,sawyerNorth:opt.has('south-trade-masses'),sealTrade:joinedWalk&&opt.has('sealed-trade-joins'),tradeEaveBearings:opt.has('trade-eave-bearings'),southCourtWorkshops:joinedWalk&&opt.has('south-court-trade-faces')}):null;
 const wardLighting=blockMorning?tuneWardLight({T,scene,sun,renderer}):null;
 const townContact=joinedWalk&&opt.has('contact-light')?makeTownContactLight({T,scene,camera,sun,renderer}):null;
 const renderReview=()=>townContact?townContact.render():renderer.render(scene,camera);
@@ -306,7 +306,7 @@ const westCarriageway=joinedWalk&&opt.has('west-gate-carriageway')?finishWestGat
 const stableCornerSaddles=joinedWalk&&opt.has('stable-corner-saddles')?groundStableCornerSaddles({scene,floorY}):null;
 const rangeCartSaddle=joinedWalk&&opt.has("range-cart-saddle")?fitRangeCartSaddle({scene,floorY}):null;
 const northDrainCourt=joinedWalk&&opt.has("north-drain-court")?joinNorthDrainCourt({scene,base,floorY}):null;
-const armoryLoadingCourt=joinedWalk&&opt.has("armory-loading-court")?replaceArmoryLoadingCourt({scene,base,floorY}):null;
+const armoryLoadingCourt=joinedWalk&&opt.has("armory-loading-court")?replaceArmoryLoadingCourt({scene,base,floorY,sealTrade:opt.has('sealed-trade-joins')}):null;
 const sailhouseSills=joinedWalk&&opt.has('sailhouse-attic')?laySailhouseSills({scene,floorY}):null;
 const rangeGateShoulderJoins=joinedWalk&&opt.has("range-gate-shoulder-joins")?joinRangeGateShoulders({scene,floorY}):null;
 const footprints=[],viewSeats=new Map();
