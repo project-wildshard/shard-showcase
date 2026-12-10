@@ -1,4 +1,6 @@
 export const poses={
+ 'range-garden-first-court':{eye:[-36.8,1.77,80],aim:[-44.0,1.46,86.0],f:73},
+ 'range-garden-east-loop':{eye:[-34.5,1.77,80.9],aim:[-27.6,1.38,84.8],f:71},
  'range-left-backmark':{eye:[-40.2,1.75,65.75],aim:[-44,1.57,69.22],f:68},
  'range-right-backmark':{eye:[-30.05,1.75,65.63],aim:[-26,1.57,69.22],f:68},
  'park30-south-lane':{eye:[-98,1.72,48.4],aim:[-105.2,2.57,46.44],f:72},

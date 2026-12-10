@@ -1137,3 +1137,9 @@ Matched browser evidence: street-wall-footings-proof.json.
 Add &range-wayfinding after the preceding joined review checkpoints. Replace two bright plastic-looking boards with framed two-sided oak panels. Reuse the source lettering, posts, footprints and anchor points.
 
 Matched browser evidence: range-wayfinding-proof.json.
+
+### W127 Eight branched Range approach hedges
+
+Add &range-shrub-forms after the preceding joined review checkpoints. Replace eight faceted placeholder blobs with tapering stems and dense procedural foliage on their original surveyed bed footprints. No changes to native mesh collision, surrounding footpaths or ground heights.
+
+Matched browser evidence: range-shrub-forms-proof.json.

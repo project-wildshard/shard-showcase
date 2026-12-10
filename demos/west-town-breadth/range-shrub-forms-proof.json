@@ -1,0 +1,297 @@
+{
+  "scope": "Replace eight faceted placeholder blobs with tapering stems and dense procedural foliage on their original surveyed bed footprints. No changes to native mesh collision, surrounding footpaths or ground heights.",
+  "originalFloorPoints": 1929,
+  "review": "matched player-height Chromium layouts; not native gameplay",
+  "captures": {
+    "desktop": {
+      "shots": [
+        {
+          "key": "range-out",
+          "seat": {
+            "name": "range-out",
+            "eye": [
+              -36,
+              1.7,
+              54.5
+            ],
+            "target": [
+              -36,
+              2.6,
+              73
+            ],
+            "ground": 0.07000000029802333
+          },
+          "previousSha256": "f991eb6e0ea212144c7b2bbfbce8b8c38f6bc2ca793e9c810817bd4abda58a98",
+          "currentSha256": "a5f13fc03784025bdcf8b2f7a0457a8bcc815ed090298c8d59d8cdb460063c35"
+        },
+        {
+          "key": "range-garden-first-court",
+          "seat": {
+            "name": "range-garden-first-court",
+            "eye": [
+              -36.8,
+              1.77,
+              80
+            ],
+            "target": [
+              -44,
+              1.46,
+              86
+            ],
+            "ground": 0.036000002175569534
+          },
+          "previousSha256": "2e21d6b42f59f8b41de0435c01baae77bbb51d91ba270094dab2c30373830c36",
+          "currentSha256": "b9262d1d25d7fb1d6751d8719dd405fe316b91e1dc240cd2ce4bde2831e9f8e9"
+        },
+        {
+          "key": "range-garden-east-loop",
+          "seat": {
+            "name": "range-garden-east-loop",
+            "eye": [
+              -34.5,
+              1.77,
+              80.9
+            ],
+            "target": [
+              -27.6,
+              1.38,
+              84.8
+            ],
+            "ground": 0.027499999850988388
+          },
+          "previousSha256": "ad4d96931eec9f3fcaaf87f3acaf3f6be915560823e589d6d385acc6d5c54eda",
+          "currentSha256": "5a1730d960eb9449d857f1c6f7d5aeacdad743b8c7c9f96a26a8a62802db0d63"
+        }
+      ],
+      "measurements": {
+        "sites": [
+          {
+            "x": -89.982,
+            "z": 80.949,
+            "height": 1.25,
+            "rx": 1.121,
+            "rz": 1.063,
+            "floor": 0.012000000104308017,
+            "originalFaces": 47
+          },
+          {
+            "x": -87.943,
+            "z": 75.992,
+            "height": 0.83,
+            "rx": 1.229,
+            "rz": 1.128,
+            "floor": 0.012000000104308017,
+            "originalFaces": 47
+          },
+          {
+            "x": -72.994,
+            "z": 75.946,
+            "height": 0.84,
+            "rx": 1.019,
+            "rz": 1.132,
+            "floor": 0.012000000104308017,
+            "originalFaces": 47
+          },
+          {
+            "x": -63.942,
+            "z": 85.983,
+            "height": 1.32,
+            "rx": 1.147,
+            "rz": 1.233,
+            "floor": 0.012000000104308017,
+            "originalFaces": 47
+          },
+          {
+            "x": -56.979,
+            "z": 87.038,
+            "height": 1.09,
+            "rx": 1.219,
+            "rz": 1.468,
+            "floor": 0.012000000104308128,
+            "originalFaces": 47
+          },
+          {
+            "x": -43.986,
+            "z": 86.08,
+            "height": 1.32,
+            "rx": 0.976,
+            "rz": 1.184,
+            "floor": 0.012000000104308017,
+            "originalFaces": 47
+          },
+          {
+            "x": -28.982,
+            "z": 84.886,
+            "height": 1.19,
+            "rx": 1.181,
+            "rz": 1.352,
+            "floor": 0.012000000104308017,
+            "originalFaces": 47
+          },
+          {
+            "x": -17.903,
+            "z": 82.951,
+            "height": 0.9,
+            "rx": 0.984,
+            "rz": 1.102,
+            "floor": 0.012000000104308017,
+            "originalFaces": 47
+          }
+        ],
+        "leaves": 9661,
+        "branches": {
+          "oak": 16128
+        },
+        "visualOnly": true,
+        "newFootprints": 0,
+        "nativeFloorChanged": false,
+        "nativeCollisionChanged": false
+      }
+    },
+    "portrait": {
+      "shots": [
+        {
+          "key": "range-out",
+          "seat": {
+            "name": "range-out",
+            "eye": [
+              -36,
+              1.7,
+              54.5
+            ],
+            "target": [
+              -36,
+              2.6,
+              73
+            ],
+            "ground": 0.07000000029802333
+          },
+          "previousSha256": "1f5d74f3ff03a0f5f8d0cfd6e1895c72d74903d0fe9b8afe12918df8978bb696",
+          "currentSha256": "24993c25988257aafe7c910e4f0793ffddc382983dbed151b9de43138b9d8029"
+        },
+        {
+          "key": "range-garden-first-court",
+          "seat": {
+            "name": "range-garden-first-court",
+            "eye": [
+              -36.8,
+              1.77,
+              80
+            ],
+            "target": [
+              -44,
+              1.46,
+              86
+            ],
+            "ground": 0.036000002175569534
+          },
+          "previousSha256": "715a00e0a0a6caef4a10ef27e49103435b74e648fbb2b6d4965b36bf01bad932",
+          "currentSha256": "b5ce536b4530d97a558feead7f4138f06251c2038dc8a103dfc93e2a123656d0"
+        },
+        {
+          "key": "range-garden-east-loop",
+          "seat": {
+            "name": "range-garden-east-loop",
+            "eye": [
+              -34.5,
+              1.77,
+              80.9
+            ],
+            "target": [
+              -27.6,
+              1.38,
+              84.8
+            ],
+            "ground": 0.027499999850988388
+          },
+          "previousSha256": "120f3369f2c2d8f724f54935d7f6d2df5f0b673265fb892a2f4e23d96fa5ccda",
+          "currentSha256": "e098415448a03a73c187f97ff98ca2c8cb67ee33fdcf1d1200144ddd1f8a00e0"
+        }
+      ],
+      "measurements": {
+        "sites": [
+          {
+            "x": -89.982,
+            "z": 80.949,
+            "height": 1.25,
+            "rx": 1.121,
+            "rz": 1.063,
+            "floor": 0.012000000104308017,
+            "originalFaces": 47
+          },
+          {
+            "x": -87.943,
+            "z": 75.992,
+            "height": 0.83,
+            "rx": 1.229,
+            "rz": 1.128,
+            "floor": 0.012000000104308017,
+            "originalFaces": 47
+          },
+          {
+            "x": -72.994,
+            "z": 75.946,
+            "height": 0.84,
+            "rx": 1.019,
+            "rz": 1.132,
+            "floor": 0.012000000104308017,
+            "originalFaces": 47
+          },
+          {
+            "x": -63.942,
+            "z": 85.983,
+            "height": 1.32,
+            "rx": 1.147,
+            "rz": 1.233,
+            "floor": 0.012000000104308017,
+            "originalFaces": 47
+          },
+          {
+            "x": -56.979,
+            "z": 87.038,
+            "height": 1.09,
+            "rx": 1.219,
+            "rz": 1.468,
+            "floor": 0.012000000104308128,
+            "originalFaces": 47
+          },
+          {
+            "x": -43.986,
+            "z": 86.08,
+            "height": 1.32,
+            "rx": 0.976,
+            "rz": 1.184,
+            "floor": 0.012000000104308017,
+            "originalFaces": 47
+          },
+          {
+            "x": -28.982,
+            "z": 84.886,
+            "height": 1.19,
+            "rx": 1.181,
+            "rz": 1.352,
+            "floor": 0.012000000104308017,
+            "originalFaces": 47
+          },
+          {
+            "x": -17.903,
+            "z": 82.951,
+            "height": 0.9,
+            "rx": 0.984,
+            "rz": 1.102,
+            "floor": 0.012000000104308017,
+            "originalFaces": 47
+          }
+        ],
+        "leaves": 9661,
+        "branches": {
+          "oak": 16128
+        },
+        "visualOnly": true,
+        "newFootprints": 0,
+        "nativeFloorChanged": false,
+        "nativeCollisionChanged": false
+      }
+    }
+  }
+}
