@@ -2386,3 +2386,20 @@ the plaza, dark teal and ochre canvas on its south shelter, and weathered vertic
 The module works in world metres; it does not move meshes, routes, or
 collision boundaries. Use `node demos/west-town-breadth/range-civic-fabric-test.mjs`
 to recheck the native GLB, static camera supports, and material donor bounds.
+
+### W290: Curtain-house service ends and sightline recovery
+
+Add `&curtain-service-ends` to the cumulative W289 review. The survey
+traces original GLB visibility and ground support, selecting `w290-31-east`,
+`w290-31-north`, `w290-16-west`, and `w290-10-south`. An accepted ray
+candidate is not a score: the proof and ledger record which photos show
+enough of each face to review. Many corner candidates remain occluded.
+
+The linen gallery east and cooper loft west now have distinct workroom
+ends with deeper apertures and layered stone footing. Narrow fitted runnels
+replace bare strips in the three measured passages. The linen inspection
+bay is closed behind the reveal; no door, action, or collision changes were
+added. Run `node demos/west-town-breadth/occluded-lot-seats-test.mjs`
+to replay the 24 sightline searches and
+`node demos/west-town-breadth/curtain-service-ends-test.mjs`
+to confirm the existing parcels, doors and standing clearance.

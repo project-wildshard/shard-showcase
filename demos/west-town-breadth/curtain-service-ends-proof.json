@@ -1,0 +1,1186 @@
+{
+  "scope": "Traced 24 native visibility candidates at Lots 10, 16 and 31. Replaced two visible blank service ends inside their original parcels; matched gameplay-height Chromium views.",
+  "sightlineSurvey": [
+    {
+      "id": 10,
+      "facet": "north",
+      "pose": null
+    },
+    {
+      "id": 10,
+      "facet": "east",
+      "pose": null
+    },
+    {
+      "id": 10,
+      "facet": "south",
+      "pose": {
+        "id": 10,
+        "facet": "south",
+        "key": "w290-10-south",
+        "eye": [
+          -116.08000000000003,
+          1.7120000001043083,
+          -46.17000000000004
+        ],
+        "aim": [
+          -122.5,
+          3.26,
+          -48.9
+        ],
+        "f": 64,
+        "ground": 0.01200000010430835,
+        "supportOffsets": 4,
+        "matchedByFace": [
+          {
+            "face": "south",
+            "lower": 6,
+            "upper": 6,
+            "projectedWidth": 1.3134004808364463
+          }
+        ]
+      }
+    },
+    {
+      "id": 10,
+      "facet": "west",
+      "pose": null
+    },
+    {
+      "id": 10,
+      "facet": "north-east",
+      "pose": null
+    },
+    {
+      "id": 10,
+      "facet": "south-east",
+      "pose": null
+    },
+    {
+      "id": 10,
+      "facet": "south-west",
+      "pose": null
+    },
+    {
+      "id": 10,
+      "facet": "north-west",
+      "pose": null
+    },
+    {
+      "id": 16,
+      "facet": "north",
+      "pose": null
+    },
+    {
+      "id": 16,
+      "facet": "east",
+      "pose": null
+    },
+    {
+      "id": 16,
+      "facet": "south",
+      "pose": null
+    },
+    {
+      "id": 16,
+      "facet": "west",
+      "pose": {
+        "id": 16,
+        "facet": "west",
+        "key": "w290-16-west",
+        "eye": [
+          -80.24000000000004,
+          1.712000000104308,
+          -47.330000000000034
+        ],
+        "aim": [
+          -79.6,
+          3.26,
+          -53.25
+        ],
+        "f": 76,
+        "ground": 0.012000000104308128,
+        "supportOffsets": 4,
+        "matchedByFace": [
+          {
+            "face": "west",
+            "lower": 4,
+            "upper": 3,
+            "projectedWidth": 0.6535485006569888
+          }
+        ]
+      }
+    },
+    {
+      "id": 16,
+      "facet": "north-east",
+      "pose": null
+    },
+    {
+      "id": 16,
+      "facet": "south-east",
+      "pose": null
+    },
+    {
+      "id": 16,
+      "facet": "south-west",
+      "pose": null
+    },
+    {
+      "id": 16,
+      "facet": "north-west",
+      "pose": null
+    },
+    {
+      "id": 31,
+      "facet": "north",
+      "pose": {
+        "id": 31,
+        "facet": "north",
+        "key": "w290-31-north",
+        "eye": [
+          -127.1,
+          1.7120000001043079,
+          46.679999999999964
+        ],
+        "aim": [
+          -119.5,
+          3.26,
+          47.9
+        ],
+        "f": 76,
+        "ground": 0.012000000104307906,
+        "supportOffsets": 4,
+        "matchedByFace": [
+          {
+            "face": "north",
+            "lower": 6,
+            "upper": 5,
+            "projectedWidth": 1.0238445030025096
+          }
+        ]
+      }
+    },
+    {
+      "id": 31,
+      "facet": "east",
+      "pose": {
+        "id": 31,
+        "facet": "east",
+        "key": "w290-31-east",
+        "eye": [
+          -111.44000000000004,
+          1.712000000104308,
+          47.83999999999996
+        ],
+        "aim": [
+          -112.4,
+          3.26,
+          53.25
+        ],
+        "f": 64,
+        "ground": 0.012000000104308128,
+        "supportOffsets": 4,
+        "matchedByFace": [
+          {
+            "face": "east",
+            "lower": 5,
+            "upper": 4,
+            "projectedWidth": 0.6996199847991238
+          }
+        ]
+      }
+    },
+    {
+      "id": 31,
+      "facet": "south",
+      "pose": null
+    },
+    {
+      "id": 31,
+      "facet": "west",
+      "pose": null
+    },
+    {
+      "id": 31,
+      "facet": "north-east",
+      "pose": null
+    },
+    {
+      "id": 31,
+      "facet": "south-east",
+      "pose": null
+    },
+    {
+      "id": 31,
+      "facet": "south-west",
+      "pose": null
+    },
+    {
+      "id": 31,
+      "facet": "north-west",
+      "pose": null
+    }
+  ],
+  "nativeAssetSHA256": "a44a46cd472c11b2a37b78fbdeda7a6908b6e754af8f4a458a150fb395c0f2f5",
+  "routeProbeSamples": 1929,
+  "canonicalPortraitMatches": true,
+  "geometryTest": {
+    "baseline": {
+      "rebuilt": [
+        {
+          "id": 16,
+          "type": "coopers loft",
+          "faces": [
+            {
+              "name": "north",
+              "deepOpenings": 6,
+              "fittedFoundationBlocks": 94,
+              "upperArcades": [
+                {
+                  "centre": -2.63,
+                  "sill": 6.49,
+                  "width": 2.85,
+                  "archTop": 9.17425,
+                  "use": "cooper shutter"
+                },
+                {
+                  "centre": 0.66,
+                  "sill": 7.04,
+                  "width": 1.65,
+                  "archTop": 8.978250000000001,
+                  "use": "cooper shutter"
+                },
+                {
+                  "centre": 3.25,
+                  "sill": 6.7,
+                  "width": 2.08,
+                  "archTop": 8.952399999999999,
+                  "use": "cooper shutter"
+                }
+              ]
+            },
+            {
+              "name": "south",
+              "streetDoor": true,
+              "upperCuts": 3,
+              "doorAxis": [
+                0,
+                0
+              ],
+              "upperBand": [
+                5.6,
+                10.5
+              ],
+              "maximumProjection": 0.344,
+              "nativeGroundChanged": false
+            },
+            {
+              "name": "west",
+              "streetDoor": false
+            },
+            {
+              "name": "east",
+              "streetDoor": false
+            }
+          ],
+          "triangles": {
+            "plaster": 1154,
+            "glass": 756,
+            "limestone": 10320,
+            "oak": 3700,
+            "iron": 324,
+            "tile": 2202
+          },
+          "meshBounds": [
+            [
+              -79.80500030517578,
+              0,
+              -58.939998626708984
+            ],
+            [
+              -68.19499969482422,
+              13.51502799987793,
+              -47.59600067138672
+            ]
+          ],
+          "masked": 6
+        },
+        {
+          "id": 31,
+          "type": "linen gallery",
+          "faces": [
+            {
+              "name": "north",
+              "streetDoor": true
+            },
+            {
+              "name": "south",
+              "deepOpenings": 6,
+              "fittedFoundationBlocks": 254,
+              "upperArcades": [
+                {
+                  "centre": -4.38,
+                  "sill": 6.47,
+                  "width": 3.12,
+                  "archTop": 9.153599999999999,
+                  "use": "linen gallery"
+                },
+                {
+                  "centre": -0.15,
+                  "sill": 6.47,
+                  "width": 3.7,
+                  "archTop": 9.368500000000001,
+                  "use": "linen gallery"
+                },
+                {
+                  "centre": 4.12,
+                  "sill": 6.47,
+                  "width": 3.1,
+                  "archTop": 9.0255,
+                  "use": "linen gallery"
+                }
+              ]
+            },
+            {
+              "name": "west",
+              "streetDoor": false
+            },
+            {
+              "name": "east",
+              "streetDoor": false
+            }
+          ],
+          "triangles": {
+            "plaster": 1220,
+            "limestone": 14624,
+            "oak": 3004,
+            "iron": 408,
+            "glass": 864,
+            "terrace": 780
+          },
+          "meshBounds": [
+            [
+              -126.81500005722046,
+              0,
+              47.670000076293945
+            ],
+            [
+              -112.18499994277954,
+              11.312000274658203,
+              58.829999923706055
+            ]
+          ],
+          "masked": 6
+        }
+      ],
+      "samples": [
+        [
+          -76.5576,
+          0.5550000071525574,
+          -46.86
+        ],
+        [
+          -74,
+          0.5550000071525574,
+          -46.86
+        ],
+        [
+          -71.4424,
+          0.5550000071525574,
+          -46.86
+        ],
+        [
+          -122.7476,
+          0.012000000104308128,
+          46.86
+        ],
+        [
+          -119.5,
+          0.012000000104308128,
+          46.86
+        ],
+        [
+          -116.2524,
+          0.012000000104308128,
+          46.86
+        ]
+      ],
+      "keptDeck": [
+        "LOT_31_house_3"
+      ],
+      "visualOnly": true,
+      "collisionChanged": false
+    },
+    "updated": {
+      "rebuilt": [
+        {
+          "id": 16,
+          "type": "coopers loft",
+          "faces": [
+            {
+              "name": "north",
+              "deepOpenings": 6,
+              "fittedFoundationBlocks": 94,
+              "upperArcades": [
+                {
+                  "centre": -2.63,
+                  "sill": 6.49,
+                  "width": 2.85,
+                  "archTop": 9.17425,
+                  "use": "cooper shutter"
+                },
+                {
+                  "centre": 0.66,
+                  "sill": 7.04,
+                  "width": 1.65,
+                  "archTop": 8.978250000000001,
+                  "use": "cooper shutter"
+                },
+                {
+                  "centre": 3.25,
+                  "sill": 6.7,
+                  "width": 2.08,
+                  "archTop": 8.952399999999999,
+                  "use": "cooper shutter"
+                }
+              ]
+            },
+            {
+              "name": "south",
+              "streetDoor": true,
+              "upperCuts": 3,
+              "doorAxis": [
+                0,
+                0
+              ],
+              "upperBand": [
+                5.6,
+                10.5
+              ],
+              "maximumProjection": 0.344,
+              "nativeGroundChanged": false
+            },
+            {
+              "name": "west",
+              "streetDoor": false,
+              "serviceEnd": {
+                "lot": 16,
+                "openingCount": 6,
+                "deepReveal": 0.36,
+                "footingBlocks": 80,
+                "standingProbes": 80,
+                "maximumProjection": 0.213,
+                "doorsAdded": 0,
+                "collisionChanged": false,
+                "use": "cooper storage shutters"
+              }
+            },
+            {
+              "name": "east",
+              "streetDoor": false
+            }
+          ],
+          "triangles": {
+            "plaster": 1570,
+            "glass": 684,
+            "limestone": 11428,
+            "oak": 4384,
+            "iron": 276,
+            "tile": 2202
+          },
+          "meshBounds": [
+            [
+              -79.80500030517578,
+              0,
+              -58.939998626708984
+            ],
+            [
+              -68.19499969482422,
+              13.51502799987793,
+              -47.59600067138672
+            ]
+          ],
+          "masked": 6
+        },
+        {
+          "id": 31,
+          "type": "linen gallery",
+          "faces": [
+            {
+              "name": "north",
+              "streetDoor": true
+            },
+            {
+              "name": "south",
+              "deepOpenings": 6,
+              "fittedFoundationBlocks": 254,
+              "upperArcades": [
+                {
+                  "centre": -4.38,
+                  "sill": 6.47,
+                  "width": 3.12,
+                  "archTop": 9.153599999999999,
+                  "use": "linen gallery"
+                },
+                {
+                  "centre": -0.15,
+                  "sill": 6.47,
+                  "width": 3.7,
+                  "archTop": 9.368500000000001,
+                  "use": "linen gallery"
+                },
+                {
+                  "centre": 4.12,
+                  "sill": 6.47,
+                  "width": 3.1,
+                  "archTop": 9.0255,
+                  "use": "linen gallery"
+                }
+              ]
+            },
+            {
+              "name": "west",
+              "streetDoor": false
+            },
+            {
+              "name": "east",
+              "streetDoor": false,
+              "serviceEnd": {
+                "lot": 31,
+                "openingCount": 6,
+                "deepReveal": 0.36,
+                "footingBlocks": 79,
+                "standingProbes": 79,
+                "maximumProjection": 0.213,
+                "doorsAdded": 0,
+                "collisionChanged": false,
+                "use": "linen inspection slot"
+              }
+            }
+          ],
+          "triangles": {
+            "plaster": 1640,
+            "limestone": 15692,
+            "oak": 3436,
+            "iron": 360,
+            "glass": 792,
+            "tile": 48,
+            "terrace": 780
+          },
+          "meshBounds": [
+            [
+              -126.81500005722046,
+              0,
+              47.670000076293945
+            ],
+            [
+              -112.18499994277954,
+              11.312000274658203,
+              58.829999923706055
+            ]
+          ],
+          "masked": 6
+        }
+      ],
+      "samples": [
+        [
+          -76.5576,
+          0.5550000071525574,
+          -46.86
+        ],
+        [
+          -74,
+          0.5550000071525574,
+          -46.86
+        ],
+        [
+          -71.4424,
+          0.5550000071525574,
+          -46.86
+        ],
+        [
+          -122.7476,
+          0.012000000104308128,
+          46.86
+        ],
+        [
+          -119.5,
+          0.012000000104308128,
+          46.86
+        ],
+        [
+          -116.2524,
+          0.012000000104308128,
+          46.86
+        ]
+      ],
+      "keptDeck": [
+        "LOT_31_house_3"
+      ],
+      "visualOnly": true,
+      "collisionChanged": false,
+      "surface": {
+        "phases": [
+          {
+            "name": "Linen north passage",
+            "flags": 90,
+            "channelFlags": 30,
+            "maxLift": 0.025
+          },
+          {
+            "name": "Linen east service end",
+            "flags": 63,
+            "channelFlags": 21,
+            "maxLift": 0.025
+          },
+          {
+            "name": "Cooper west service end",
+            "flags": 78,
+            "channelFlags": 26,
+            "maxLift": 0.025
+          }
+        ],
+        "nativeRouteHeightUnchanged": true,
+        "batches": {
+          "road": 616
+        }
+      }
+    },
+    "sideFaces": 2,
+    "boxes": 2,
+    "alleys": 168,
+    "seats": {
+      "w290-10-south": {
+        "eye": [
+          -116.08000000000003,
+          1.7120000001043083,
+          -46.17000000000004
+        ],
+        "aim": [
+          -122.5,
+          3.26,
+          -48.9
+        ],
+        "f": 64,
+        "ground": 0.01200000010430824
+      },
+      "w290-16-west": {
+        "eye": [
+          -80.24000000000004,
+          1.712000000104308,
+          -47.330000000000034
+        ],
+        "aim": [
+          -79.6,
+          3.26,
+          -53.25
+        ],
+        "f": 76,
+        "ground": 0.012000000104308128
+      },
+      "w290-31-north": {
+        "eye": [
+          -127.1,
+          1.7120000001043079,
+          46.679999999999964
+        ],
+        "aim": [
+          -119.5,
+          3.26,
+          47.9
+        ],
+        "f": 76,
+        "ground": 0.012000000104308017
+      },
+      "w290-31-east": {
+        "eye": [
+          -111.44000000000004,
+          1.712000000104308,
+          47.83999999999996
+        ],
+        "aim": [
+          -112.4,
+          3.26,
+          53.25
+        ],
+        "f": 64,
+        "ground": 0.012000000104308128
+      },
+      "w278-25-south-east": {
+        "eye": [
+          -36.8786752167168,
+          1.7900000035762784,
+          -18.135990218875104
+        ],
+        "aim": [
+          -42.78,
+          3.285,
+          -20.78
+        ],
+        "f": 64,
+        "ground": 0.09000000357627858
+      }
+    },
+    "nativeSourceMeshes": 3025
+  },
+  "scene": {
+    "rebuilt": [
+      {
+        "id": 16,
+        "type": "coopers loft",
+        "faces": [
+          {
+            "name": "north",
+            "deepOpenings": 6,
+            "fittedFoundationBlocks": 94,
+            "upperArcades": [
+              {
+                "centre": -2.63,
+                "sill": 6.49,
+                "width": 2.85,
+                "archTop": 9.17425,
+                "use": "cooper shutter"
+              },
+              {
+                "centre": 0.66,
+                "sill": 7.04,
+                "width": 1.65,
+                "archTop": 8.978250000000001,
+                "use": "cooper shutter"
+              },
+              {
+                "centre": 3.25,
+                "sill": 6.7,
+                "width": 2.08,
+                "archTop": 8.952399999999999,
+                "use": "cooper shutter"
+              }
+            ]
+          },
+          {
+            "name": "south",
+            "streetDoor": true,
+            "upperCuts": 3,
+            "doorAxis": [
+              0,
+              0
+            ],
+            "upperBand": [
+              5.6,
+              10.5
+            ],
+            "maximumProjection": 0.344,
+            "nativeGroundChanged": false
+          },
+          {
+            "name": "west",
+            "streetDoor": false,
+            "serviceEnd": {
+              "lot": 16,
+              "openingCount": 6,
+              "deepReveal": 0.36,
+              "footingBlocks": 80,
+              "standingProbes": 80,
+              "maximumProjection": 0.213,
+              "doorsAdded": 0,
+              "collisionChanged": false,
+              "use": "cooper storage shutters"
+            }
+          },
+          {
+            "name": "east",
+            "streetDoor": false
+          }
+        ],
+        "triangles": {
+          "plaster": 1570,
+          "glass": 684,
+          "limestone": 11428,
+          "oak": 4384,
+          "iron": 276,
+          "tile": 2202
+        },
+        "meshBounds": [
+          [
+            -79.80500030517578,
+            0,
+            -58.939998626708984
+          ],
+          [
+            -68.19499969482422,
+            13.51502799987793,
+            -47.59600067138672
+          ]
+        ],
+        "masked": 6
+      },
+      {
+        "id": 31,
+        "type": "linen gallery",
+        "faces": [
+          {
+            "name": "north",
+            "streetDoor": true
+          },
+          {
+            "name": "south",
+            "deepOpenings": 6,
+            "fittedFoundationBlocks": 254,
+            "upperArcades": [
+              {
+                "centre": -4.38,
+                "sill": 6.47,
+                "width": 3.12,
+                "archTop": 9.153599999999999,
+                "use": "linen gallery"
+              },
+              {
+                "centre": -0.15,
+                "sill": 6.47,
+                "width": 3.7,
+                "archTop": 9.368500000000001,
+                "use": "linen gallery"
+              },
+              {
+                "centre": 4.12,
+                "sill": 6.47,
+                "width": 3.1,
+                "archTop": 9.0255,
+                "use": "linen gallery"
+              }
+            ]
+          },
+          {
+            "name": "west",
+            "streetDoor": false
+          },
+          {
+            "name": "east",
+            "streetDoor": false,
+            "serviceEnd": {
+              "lot": 31,
+              "openingCount": 6,
+              "deepReveal": 0.36,
+              "footingBlocks": 79,
+              "standingProbes": 79,
+              "maximumProjection": 0.213,
+              "doorsAdded": 0,
+              "collisionChanged": false,
+              "use": "linen inspection slot"
+            }
+          }
+        ],
+        "triangles": {
+          "plaster": 1640,
+          "limestone": 15692,
+          "oak": 3436,
+          "iron": 360,
+          "glass": 792,
+          "tile": 48,
+          "terrace": 780
+        },
+        "meshBounds": [
+          [
+            -126.81500005722046,
+            0,
+            47.670000076293945
+          ],
+          [
+            -112.18499994277954,
+            11.312000274658203,
+            58.829999923706055
+          ]
+        ],
+        "masked": 6
+      }
+    ],
+    "samples": [
+      [
+        -76.5576,
+        0.5550000071525574,
+        -46.86
+      ],
+      [
+        -74,
+        0.5550000071525574,
+        -46.86
+      ],
+      [
+        -71.4424,
+        0.5550000071525574,
+        -46.86
+      ],
+      [
+        -122.7476,
+        0.012000000104308128,
+        46.86
+      ],
+      [
+        -119.5,
+        0.012000000104308128,
+        46.86
+      ],
+      [
+        -116.2524,
+        0.012000000104308128,
+        46.86
+      ]
+    ],
+    "keptDeck": [
+      "LOT_31_house_3"
+    ],
+    "visualOnly": true,
+    "collisionChanged": false,
+    "surface": {
+      "phases": [
+        {
+          "name": "Linen north passage",
+          "flags": 90,
+          "channelFlags": 30,
+          "maxLift": 0.025
+        },
+        {
+          "name": "Linen east service end",
+          "flags": 63,
+          "channelFlags": 21,
+          "maxLift": 0.025
+        },
+        {
+          "name": "Cooper west service end",
+          "flags": 78,
+          "channelFlags": 26,
+          "maxLift": 0.025
+        }
+      ],
+      "nativeRouteHeightUnchanged": true,
+      "batches": {
+        "road": 616
+      }
+    }
+  },
+  "cameraSupport": {
+    "w290-10-south": {
+      "eye": [
+        -116.08000000000003,
+        1.7120000001043083,
+        -46.17000000000004
+      ],
+      "aim": [
+        -122.5,
+        3.26,
+        -48.9
+      ],
+      "f": 64,
+      "ground": 0.01200000010430824
+    },
+    "w290-16-west": {
+      "eye": [
+        -80.24000000000004,
+        1.712000000104308,
+        -47.330000000000034
+      ],
+      "aim": [
+        -79.6,
+        3.26,
+        -53.25
+      ],
+      "f": 76,
+      "ground": 0.012000000104308128
+    },
+    "w290-31-north": {
+      "eye": [
+        -127.1,
+        1.7120000001043079,
+        46.679999999999964
+      ],
+      "aim": [
+        -119.5,
+        3.26,
+        47.9
+      ],
+      "f": 76,
+      "ground": 0.012000000104308017
+    },
+    "w290-31-east": {
+      "eye": [
+        -111.44000000000004,
+        1.712000000104308,
+        47.83999999999996
+      ],
+      "aim": [
+        -112.4,
+        3.26,
+        53.25
+      ],
+      "f": 64,
+      "ground": 0.012000000104308128
+    },
+    "w278-25-south-east": {
+      "eye": [
+        -36.8786752167168,
+        1.7900000035762784,
+        -18.135990218875104
+      ],
+      "aim": [
+        -42.78,
+        3.285,
+        -20.78
+      ],
+      "f": 64,
+      "ground": 0.09000000357627858
+    }
+  },
+  "frames": {
+    "w290-10-south": {
+      "desktop": {
+        "beforeSHA256": "fb00eb3df5ce0f320d45084ea68c71f2f4c874b7df6db2458eec315255f9dfc7",
+        "afterSHA256": "fb00eb3df5ce0f320d45084ea68c71f2f4c874b7df6db2458eec315255f9dfc7",
+        "changedRgbPixels": 0,
+        "exactRgbUnchanged": true,
+        "bounds": null
+      },
+      "portrait": {
+        "beforeSHA256": "77019880c9a3284f924f9fc714033782b1019027c292947bfa2988ef9b88acf1",
+        "afterSHA256": "77019880c9a3284f924f9fc714033782b1019027c292947bfa2988ef9b88acf1",
+        "changedRgbPixels": 0,
+        "exactRgbUnchanged": true,
+        "bounds": null
+      }
+    },
+    "w290-16-west": {
+      "desktop": {
+        "beforeSHA256": "132adf2717dee6a2ddc16949cd04d1e048452dc99dbb26d98d9e2d17fa3ba5c4",
+        "afterSHA256": "ca247913610169086749c2794f50998dab372d9e3d4ea2cb7b45472e9c49b6fd",
+        "changedRgbPixels": 134289,
+        "exactRgbUnchanged": false,
+        "bounds": [
+          576,
+          0,
+          1279,
+          739
+        ]
+      },
+      "portrait": {
+        "beforeSHA256": "30fa5b037700e6908e8972151b5e254c7bc19de502bbff5482f15cc30906ee8d",
+        "afterSHA256": "02452e4d68a77a373f15442f04ca0660050c9299278473e3fcf6d75e93435807",
+        "changedRgbPixels": 86534,
+        "exactRgbUnchanged": false,
+        "bounds": [
+          129,
+          0,
+          389,
+          759
+        ]
+      }
+    },
+    "w290-31-north": {
+      "desktop": {
+        "beforeSHA256": "33fb7b206405d0944acc31d02811b67db3bba44d787cbfcb372de51a714aa89e",
+        "afterSHA256": "b597fc86ff457bb2cda19936ef0dbd1a3fdfab6571f90ba0c5d432e18354c192",
+        "changedRgbPixels": 17752,
+        "exactRgbUnchanged": false,
+        "bounds": [
+          537,
+          230,
+          684,
+          739
+        ]
+      },
+      "portrait": {
+        "beforeSHA256": "c11d565e9a29313e98e70bd86edbf80f1b03560bafd0bb7a05b1a97b1aa87d16",
+        "afterSHA256": "57ebb50a0e1f7f86cf25c9b9455db96595bad62cb334ee60b36f84d52508dcf2",
+        "changedRgbPixels": 18735,
+        "exactRgbUnchanged": false,
+        "bounds": [
+          89,
+          237,
+          257,
+          759
+        ]
+      }
+    },
+    "w290-31-east": {
+      "desktop": {
+        "beforeSHA256": "d65b8908dbb16b3a15cf4e041b84b1d8baea8fabdf74380f3143e5081d889875",
+        "afterSHA256": "87b73884205b169eb203ad0f1532d928476dc56fa76922e1571e02ea4bc80ece",
+        "changedRgbPixels": 115902,
+        "exactRgbUnchanged": false,
+        "bounds": [
+          576,
+          0,
+          889,
+          739
+        ]
+      },
+      "portrait": {
+        "beforeSHA256": "5eff05b94776e3aceb336499b1a41b7f4d6b0072c13e7d3912b5b653dd3d0f93",
+        "afterSHA256": "550aec2770e680524dff0beb2a464d6d5ed5835f7b70276d7cad0eb72143f059",
+        "changedRgbPixels": 119096,
+        "exactRgbUnchanged": false,
+        "bounds": [
+          129,
+          0,
+          389,
+          759
+        ]
+      }
+    },
+    "w278-25-south-east": {
+      "desktop": {
+        "beforeSHA256": "3a54d66d0968344adaceb4f805f2823c9581b156807961c841db83999325ba0b",
+        "afterSHA256": "3a54d66d0968344adaceb4f805f2823c9581b156807961c841db83999325ba0b",
+        "changedRgbPixels": 0,
+        "exactRgbUnchanged": true,
+        "bounds": null
+      },
+      "portrait": {
+        "beforeSHA256": "384f2e6588e6b01668268bea5414d789a48a47627c6e08eed040f0dc4140c815",
+        "afterSHA256": "384f2e6588e6b01668268bea5414d789a48a47627c6e08eed040f0dc4140c815",
+        "changedRgbPixels": 0,
+        "exactRgbUnchanged": true,
+        "bounds": null
+      }
+    }
+  },
+  "regrades": [
+    {
+      "lot": "W0b-LOT-31",
+      "facet": "north",
+      "key": "w290-31-north",
+      "before": null,
+      "after": 4.1,
+      "reason": "The supported oblique lane view now captures the doorway, stone foot, multiple bays and the upper facade in both layouts. The fitted runnel replaces a bare strip of ground; the close walls still make the lane feel like a slot."
+    },
+    {
+      "lot": "W0b-LOT-31",
+      "facet": "east",
+      "key": "w290-31-east",
+      "before": null,
+      "after": null,
+      "reason": "The rebuilt window arches and deeper sill are visible past the facing corner, but the portrait view still cannot show the entire service end or street junction. No full face grade."
+    },
+    {
+      "lot": "W0b-LOT-16",
+      "facet": "west",
+      "key": "w290-16-west",
+      "before": null,
+      "after": null,
+      "reason": "The nearest recessed shutters and the new runnel read at ground level; the lane is too narrow for a representative phone view of the upper end. No full face grade."
+    },
+    {
+      "lot": "W0b-LOT-10",
+      "facet": "south",
+      "key": "w290-10-south",
+      "before": 4.2,
+      "after": 4.2,
+      "reason": "This replacement audit seat shows the original door, several upper bays and the paving. No art change was made here; the stone wall at the end of the lane remains flat."
+    }
+  ],
+  "coverage": {
+    "total": 426,
+    "belowFive": 253,
+    "ungraded": 173,
+    "cleared": 0
+  }
+}

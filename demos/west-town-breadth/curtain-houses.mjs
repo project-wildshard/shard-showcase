@@ -1,3 +1,4 @@
+import {buildCurtainServiceEnd,fitCurtainRunnels} from './curtain-service-ends.mjs';
 import {buildCooperDryingGallery} from './cooper-drying-gallery.mjs';
 import * as T from 'three';
 import {drafter,frontWall,prism,roof,tag} from './rebuilt-block.mjs';
@@ -140,7 +141,7 @@ function lowTerrace(d,w,k,h){
   }
  }
 }
-export function rebuildCurtainHouses({scene,base,lots,floorY,cooperGallery=false,tradeArcades=false}){
+export function rebuildCurtainHouses({scene,base,lots,floorY,cooperGallery=false,tradeArcades=false,serviceEnds=false}){
  const old=new Map(),keptDeck=[];
  base.traverse(o=>{
   if(!o.isMesh)return;
@@ -163,6 +164,11 @@ export function rebuildCurtainHouses({scene,base,lots,floorY,cooperGallery=false
     d.preserveShading(ref=>outwardWall(ref,s,span,l.h,t),()=>outwardWall(d,s,span,l.h,t,true)):
     outwardWall(d,s,span,l.h,t))});
    else if(cooperGallery&&s.id===16&&name==='south')faces.push({name,streetDoor:true,...buildCooperDryingGallery({d,s,w:span,h:l.h,t,frontWall,prism})});
+   else if(serviceEnds&&((s.id===31&&name==='east')||(s.id===16&&name==='west'))){
+    const end=d.preserveShading(q=>frontWall(q,span,l.h,t,s,{doors:false,short:true}),
+     ()=>buildCurtainServiceEnd({d,s,w:span,h:l.h,t,prism,floorY}));
+    faces.push({name,streetDoor:false,serviceEnd:end});
+   }
    else{frontWall(d,span,l.h,t,s,{doors:name===s.inner,short:name==='west'||name==='east'});faces.push({name,streetDoor:name===s.inner});}
   }
   const frame=new T.Matrix4().makeTranslation(cx,0,cz);
@@ -186,4 +192,10 @@ export function rebuildCurtainHouses({scene,base,lots,floorY,cooperGallery=false
  }
  scene.add(root);
  return {rebuilt,samples,keptDeck,visualOnly:true,collisionChanged:false};
+}
+export function buildCurtainWorkLanes({scene,floorY}){
+ const d=drafter(),g=new T.Group();g.name='Joined curtain work lanes';
+ const info=fitCurtainRunnels({d,floorY});
+ const batches=d.attach(g);scene.add(g);
+ return {...info,batches};
 }
