@@ -2267,3 +2267,15 @@ ground-floor frontages, review routes, and native collision are retained.
 Run `node demos/west-town-breadth/merchant-workrooms-test.mjs` for the
 reveal and doorway clearance probes. Matched desktop and phone views,
 route coverage and ratings are in `merchant-workrooms-proof.json`.
+
+### West and Range Gate approach fabric
+
+Enable `&gate-approach-fabric` on the joined town-walk review. The West
+Gate keeps its chipped slabs and gives the wheel runs and gutters
+different wear. The Range Gate setts fan out toward the yard on a new
+render-only road skin. Native geometry and collision are untouched. The treatment
+feathers into adjoining ground and does not mark unrelated routes.
+
+Run `node demos/west-town-breadth/gate-approach-fabric-test.mjs` for
+support probes, mask bounds, and the native mesh identity check.
+Matched walking views and coverage are in `gate-approach-fabric-proof.json`.
