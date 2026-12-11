@@ -2343,3 +2343,19 @@ Add `&market-garden-corners` to the joined town review. The west vaults of Lot 3
 
 ### W286: Weigh House gable and Dye Court footing
 Add `&weigh-dye-returns` to the joined review. A front-facing timber hoist dormer fits into the existing Weigh House roof, including layered tile, a recessed shutter and a short cantilever. At the Dye Court southeast corner, a low battered limestone base and two fitted aprons wrap the render-only walls. Worn ground materials connect both building edges to the existing street. The native roof, floor and access geometry remain in place. The two archived corner seats can be used by name. Run `node weigh-dye-returns-test.mjs` with the review's Three.js dependencies for native seats, ground checks, geometry budget and door clearance.
+
+### W287: North and South Alley working edges
+
+In the existing West Town walk, add `&alley-work-edges` to the cumulative
+W286 query. The matched review seats are `alley-n`, `alley-n-reverse`,
+and `south-blind-turn`; `w278-25-south-east` is a remote control view.
+The North Alley pass places small working shelters above the original
+doorways and replaces the modern-looking native interlock pattern.
+The South Alley pass works with the existing shop canopies and stonework
+instead of adding another roof. Neither changes navigation or collision.
+
+Editable geometry, material ranges, and color choices are in
+`alley-work-edges.mjs`. With the demo's Three.js dependency installed, run
+`node demos/west-town-breadth/alley-work-edges-test.mjs` from the repository
+root to check support, standing-height clearance and the three native
+floor donors. No generated images are required to reproduce the scene.

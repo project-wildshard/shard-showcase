@@ -1,0 +1,535 @@
+{
+  "scope": "Reshaped two North Alley handover roofs and grounded both alleys with distinct stone surfaces; no changes to native collision. Matched walking-height browser views.",
+  "nativeAssetSHA256": "a44a46cd472c11b2a37b78fbdeda7a6908b6e754af8f4a458a150fb395c0f2f5",
+  "routeProbeSamples": 1929,
+  "canonicalPortraitMatches": true,
+  "geometryTest": {
+    "result": {
+      "edges": [
+        {
+          "lot": 14,
+          "name": "North Alley cloth collection",
+          "side": "south",
+          "roofWidth": 4.36,
+          "projection": 1.12,
+          "lowestOverhead": 2.72,
+          "stonePavingSlabs": 8,
+          "support": [
+            [
+              -107.34,
+              0.07000000029802322,
+              -35.38
+            ],
+            [
+              -107.34,
+              0.07000000029802322,
+              -35.38
+            ],
+            [
+              -107.34,
+              0.07000000029802322,
+              -35.38
+            ],
+            [
+              -103.66,
+              0.07000000029802322,
+              -35.38
+            ],
+            [
+              -103.66,
+              0.07000000029802322,
+              -35.38
+            ],
+            [
+              -103.66,
+              0.07000000029802322,
+              -35.38
+            ]
+          ]
+        },
+        {
+          "lot": 23,
+          "name": "North Alley basket dispatch",
+          "side": "north",
+          "roofWidth": 4.72,
+          "projection": 1.05,
+          "lowestOverhead": 2.66,
+          "stonePavingSlabs": 8,
+          "support": [
+            [
+              -81.98,
+              0.07000000029802333,
+              -32.62
+            ],
+            [
+              -81.98,
+              0.07000000029802333,
+              -32.62
+            ],
+            [
+              -81.98,
+              0.07000000029802333,
+              -32.62
+            ],
+            [
+              -86.02,
+              0.07000000029802322,
+              -32.62
+            ],
+            [
+              -86.02,
+              0.07000000029802322,
+              -32.62
+            ],
+            [
+              -86.02,
+              0.07000000029802322,
+              -32.62
+            ]
+          ]
+        },
+        {
+          "lot": 30,
+          "name": "South Alley return at the cloth loft",
+          "side": "north",
+          "roofWidth": 0,
+          "projection": 0.25,
+          "lowestOverhead": null,
+          "stonePavingSlabs": 8,
+          "support": [
+            [
+              -100.71000000000001,
+              0.07199999690055847,
+              35.835
+            ],
+            [
+              -100.71000000000001,
+              0.07199999690055847,
+              35.835
+            ],
+            [
+              -100.71000000000001,
+              0.07199999690055847,
+              35.835
+            ],
+            [
+              -104.13,
+              0.07199999690055847,
+              35.835
+            ],
+            [
+              -104.13,
+              0.07199999690055847,
+              35.835
+            ],
+            [
+              -104.13,
+              0.07199999690055847,
+              35.835
+            ]
+          ]
+        }
+      ],
+      "triangles": 2184,
+      "streetPosts": 0,
+      "collisionUnchanged": true
+    },
+    "street": {
+      "northDonors": [
+        "R02_source_north_back_alley_west",
+        "R02_source_north_back_alley_east"
+      ],
+      "southGroundSlots": 2,
+      "visibleAreaCount": 2,
+      "materialOnly": true
+    },
+    "finiteVertices": 19656,
+    "clearanceRays": 103,
+    "seats": {
+      "alley-n": {
+        "eye": [
+          -114,
+          1.7,
+          -34
+        ],
+        "aim": [
+          -92,
+          2.5,
+          -34
+        ],
+        "f": 64,
+        "ground": 0.07000000029802322
+      },
+      "alley-n-reverse": {
+        "eye": [
+          -52.5,
+          1.7,
+          -34
+        ],
+        "aim": [
+          -79,
+          2.3,
+          -34
+        ],
+        "f": 61,
+        "ground": 0.07000000029802322
+      },
+      "south-blind-turn": {
+        "eye": [
+          -108.4,
+          1.712,
+          33.8
+        ],
+        "aim": [
+          -100.5,
+          2.12,
+          34.25
+        ],
+        "f": 66,
+        "ground": 0.07199999690055847
+      },
+      "w278-25-south-east": {
+        "eye": [
+          -36.8786752167168,
+          1.7900000035762784,
+          -18.135990218875104
+        ],
+        "aim": [
+          -42.78,
+          3.285,
+          -20.78
+        ],
+        "f": 64,
+        "ground": 0.09000000357627858
+      }
+    },
+    "nativeMeshCount": 3025
+  },
+  "scene": {
+    "built": {
+      "edges": [
+        {
+          "lot": 14,
+          "name": "North Alley cloth collection",
+          "side": "south",
+          "roofWidth": 4.36,
+          "projection": 1.12,
+          "lowestOverhead": 2.72,
+          "stonePavingSlabs": 8,
+          "support": [
+            [
+              -107.34,
+              0.07000000029802322,
+              -35.38
+            ],
+            [
+              -107.34,
+              0.07000000029802322,
+              -35.38
+            ],
+            [
+              -107.34,
+              0.07000000029802322,
+              -35.38
+            ],
+            [
+              -103.66,
+              0.07000000029802322,
+              -35.38
+            ],
+            [
+              -103.66,
+              0.07000000029802322,
+              -35.38
+            ],
+            [
+              -103.66,
+              0.07000000029802322,
+              -35.38
+            ]
+          ]
+        },
+        {
+          "lot": 23,
+          "name": "North Alley basket dispatch",
+          "side": "north",
+          "roofWidth": 4.72,
+          "projection": 1.05,
+          "lowestOverhead": 2.66,
+          "stonePavingSlabs": 8,
+          "support": [
+            [
+              -81.98,
+              0.07000000029802333,
+              -32.62
+            ],
+            [
+              -81.98,
+              0.07000000029802333,
+              -32.62
+            ],
+            [
+              -81.98,
+              0.07000000029802333,
+              -32.62
+            ],
+            [
+              -86.02,
+              0.07000000029802322,
+              -32.62
+            ],
+            [
+              -86.02,
+              0.07000000029802322,
+              -32.62
+            ],
+            [
+              -86.02,
+              0.07000000029802322,
+              -32.62
+            ]
+          ]
+        },
+        {
+          "lot": 30,
+          "name": "South Alley return at the cloth loft",
+          "side": "north",
+          "roofWidth": 0,
+          "projection": 0.25,
+          "lowestOverhead": null,
+          "stonePavingSlabs": 8,
+          "support": [
+            [
+              -100.71000000000001,
+              0.07199999690055847,
+              35.835
+            ],
+            [
+              -100.71000000000001,
+              0.07199999690055847,
+              35.835
+            ],
+            [
+              -100.71000000000001,
+              0.07199999690055847,
+              35.835
+            ],
+            [
+              -104.13,
+              0.07199999690055847,
+              35.835
+            ],
+            [
+              -104.13,
+              0.07199999690055847,
+              35.835
+            ],
+            [
+              -104.13,
+              0.07199999690055847,
+              35.835
+            ]
+          ]
+        }
+      ],
+      "triangles": 2184,
+      "streetPosts": 0,
+      "collisionUnchanged": true
+    },
+    "street": {
+      "northDonors": [
+        "R02_source_north_back_alley_west",
+        "R02_source_north_back_alley_east"
+      ],
+      "southGroundSlots": 10,
+      "visibleAreaCount": 2,
+      "materialOnly": true
+    }
+  },
+  "cameraSupport": {
+    "alley-n": {
+      "eye": [
+        -114,
+        1.7,
+        -34
+      ],
+      "aim": [
+        -92,
+        2.5,
+        -34
+      ],
+      "f": 64,
+      "ground": 0.07000000029802322
+    },
+    "alley-n-reverse": {
+      "eye": [
+        -52.5,
+        1.7,
+        -34
+      ],
+      "aim": [
+        -79,
+        2.3,
+        -34
+      ],
+      "f": 61,
+      "ground": 0.07000000029802322
+    },
+    "south-blind-turn": {
+      "eye": [
+        -108.4,
+        1.712,
+        33.8
+      ],
+      "aim": [
+        -100.5,
+        2.12,
+        34.25
+      ],
+      "f": 66,
+      "ground": 0.07199999690055847
+    },
+    "w278-25-south-east": {
+      "eye": [
+        -36.8786752167168,
+        1.7900000035762784,
+        -18.135990218875104
+      ],
+      "aim": [
+        -42.78,
+        3.285,
+        -20.78
+      ],
+      "f": 64,
+      "ground": 0.09000000357627858
+    }
+  },
+  "frames": {
+    "alley-n": {
+      "desktop": {
+        "beforeSHA256": "547c8d3b1a32f1d2f4d7d1394ce8560c18fa73cafbe51b023edde562592ae8a1",
+        "afterSHA256": "0de9f020c833b6c772771895b5a782eb5b303fb2495cfb0ca3fc6e0f6c94f501",
+        "changedRgbPixels": 220013,
+        "exactRgbUnchanged": false,
+        "bounds": [
+          91,
+          187,
+          1049,
+          739
+        ]
+      },
+      "portrait": {
+        "beforeSHA256": "7ed8b739294408ba07677251226d7c965510c7fcd7c875e2307db8106e1a5c95",
+        "afterSHA256": "df13c1516de2213a6161f35bc2e102c391c674bb6d42da9c4d00e51e5d961160",
+        "changedRgbPixels": 120451,
+        "exactRgbUnchanged": false,
+        "bounds": [
+          0,
+          206,
+          389,
+          759
+        ]
+      }
+    },
+    "alley-n-reverse": {
+      "desktop": {
+        "beforeSHA256": "e12977d67f133d41b5f2cd94b0b12be03a04e275e67935ee53dddb859c5dc5ff",
+        "afterSHA256": "01f5d32bbd5e4928e3ed5a5b5a461c715682f56d43084bf89f2f187b40b58455",
+        "changedRgbPixels": 2015,
+        "exactRgbUnchanged": false,
+        "bounds": [
+          588,
+          336,
+          840,
+          634
+        ]
+      },
+      "portrait": {
+        "beforeSHA256": "efc939528d323b6432a6d84fa11be92eef0aa841a7b3d77f39773597c0c97b46",
+        "afterSHA256": "a681ad2fb61026c53df869e752df2297eac4b490ea877b1ccefec9855e14f350",
+        "changedRgbPixels": 2151,
+        "exactRgbUnchanged": false,
+        "bounds": [
+          141,
+          345,
+          375,
+          750
+        ]
+      }
+    },
+    "south-blind-turn": {
+      "desktop": {
+        "beforeSHA256": "b61e14605d9cb43217b3918afe2a7b4af5ba536059082cf5aefd60f7896d7eda",
+        "afterSHA256": "552e697ddacb2ad6abdf4b9f17fe60024ff5e04f50e19d33c85e3669aed8ce4b",
+        "changedRgbPixels": 31866,
+        "exactRgbUnchanged": false,
+        "bounds": [
+          325,
+          458,
+          1084,
+          739
+        ]
+      },
+      "portrait": {
+        "beforeSHA256": "fb5ee41ee7615026090755e502f5f7d833fb9f58bc8702b32ae7d893e8067daa",
+        "afterSHA256": "d21b7d248134a7e58fe2b924d6fb196e0da0981cdca288714158ff32a88d8ed5",
+        "changedRgbPixels": 24575,
+        "exactRgbUnchanged": false,
+        "bounds": [
+          28,
+          492,
+          388,
+          759
+        ]
+      }
+    },
+    "w278-25-south-east": {
+      "desktop": {
+        "beforeSHA256": "3a54d66d0968344adaceb4f805f2823c9581b156807961c841db83999325ba0b",
+        "afterSHA256": "3a54d66d0968344adaceb4f805f2823c9581b156807961c841db83999325ba0b",
+        "changedRgbPixels": 0,
+        "exactRgbUnchanged": true,
+        "bounds": null
+      },
+      "portrait": {
+        "beforeSHA256": "384f2e6588e6b01668268bea5414d789a48a47627c6e08eed040f0dc4140c815",
+        "afterSHA256": "384f2e6588e6b01668268bea5414d789a48a47627c6e08eed040f0dc4140c815",
+        "changedRgbPixels": 0,
+        "exactRgbUnchanged": true,
+        "bounds": null
+      }
+    }
+  },
+  "regrades": [
+    {
+      "lot": "W0b-ALLEY-N",
+      "facet": "eastbound",
+      "key": "alley-n",
+      "before": 4.0,
+      "after": 4.4,
+      "reason": "The arched door now has an anchored working shelter, and irregular stone replaces the modern interlock. The new stones still end visibly at the broad junction."
+    },
+    {
+      "lot": "W0b-ALLEY-N",
+      "facet": "westbound",
+      "key": "alley-n-reverse",
+      "before": 4.2,
+      "after": 4.2,
+      "reason": "Roof brackets add depth further down the lane in both layouts. The immediate wall-and-ground junction and closed-off terminal still dominate."
+    },
+    {
+      "lot": "W0b-ALLEY-S",
+      "facet": "blind corners",
+      "key": "south-blind-turn",
+      "before": 4.1,
+      "after": 4.1,
+      "reason": "A darkened rinse channel and stone at the existing workbench feet add contact. The phone crop hides most of the new stone and the distant turn is still flat."
+    }
+  ],
+  "coverage": {
+    "total": 426,
+    "belowFive": 252,
+    "ungraded": 174,
+    "cleared": 0
+  }
+}
