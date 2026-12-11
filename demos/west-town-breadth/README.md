@@ -2334,3 +2334,6 @@ Add `&park-grove-farrier-roof` to the joined town review. Two Park garden beds e
 
 ### W283: West Gate and Movers rainbanks
 Add `&gate-rain-banks` to the joined town review. Four tapered banks, curved sedges and irregular flint clusters bring depth to the existing meadow shoulders without occupying the West or Movers cartways. The West Gate entrance stone retains its relief: wheel wear and damp runoff are expressed solely by a localized world-space material. Original ground geometry and traversal remain unchanged. Run `node gate-rain-banks-test.mjs` with the review's Three.js dependencies for native surface support, camera seats and unobstructed travel strips.
+
+### W284: Service vaults and Pump House pressure gallery
+Add `&working-corner-vaults` to the joined town review. Lot 21’s west ground storey has three deep service vaults framed in ashlar, with the existing upper storeys preserved, plus a mineral-blue canopy and flush stone landing at the south entrance. Lot 34 has a stone-seated pressure drum and a copper pipe return near its southeast corner, with all three existing entrances clear. The archived survey seats `lot-21-south-west` and `lot-34-south-east` are available directly. Run `node working-corner-vaults-test.mjs` with the review’s Three.js dependencies to check the real reveal depths, door ray clearances and exact original native meshes.

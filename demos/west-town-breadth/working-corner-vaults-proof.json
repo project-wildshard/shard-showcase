@@ -1,0 +1,253 @@
+{
+  "scope": "Recessed three fitted ground-storey service arches and hung a mineral-blue canopy at Lot 21 and built a bronze pressure station and return line at the Pump House corner. Matched walking-height Chromium. Original entrances and walking collision are unchanged.",
+  "nativeAssetSHA256": "a44a46cd472c11b2a37b78fbdeda7a6908b6e754af8f4a458a150fb395c0f2f5",
+  "routeProbeSamples": 1929,
+  "canonicalPortraitMatches": true,
+  "geometryTest": {
+    "vaults": {
+      "lot": 21,
+      "side": "west",
+      "vaults": 3,
+      "revealDepth": 0.69,
+      "maximumProjection": 0.327,
+      "nativeGeometryChanged": false
+    },
+    "pump": {
+      "lot": 34,
+      "stationFoot": [
+        -44.19,
+        0.07199999690055847,
+        32
+      ],
+      "pressureDrum": true,
+      "valveReturn": true,
+      "triangleCount": 4884,
+      "maximumProjection": 0.89,
+      "addedCollider": false
+    },
+    "canopy": {
+      "lot": 21,
+      "side": "south",
+      "clothSpan": 7.42,
+      "projection": 0.98,
+      "maxLandingLift": 0.036,
+      "standingPosts": 0,
+      "landingPieces": 29,
+      "draws": {
+        "linen": 1375,
+        "oak": 60,
+        "iron": 96,
+        "road": 58
+      }
+    },
+    "vaultRays": 45,
+    "clearDoorRays": 108,
+    "seats": {
+      "lot-21-south-west": {
+        "eye": [
+          -70.25380338421604,
+          1.712000000104308,
+          -27.818774541671644
+        ],
+        "aim": [
+          -65.27,
+          3.12,
+          -35.73
+        ],
+        "ground": 0.012000000104308128
+      },
+      "lot-34-south-east": {
+        "eye": [
+          -35.2824855787278,
+          1.770000000298023,
+          38.7175144212722
+        ],
+        "aim": [
+          -41.73,
+          3.12,
+          32.27
+        ],
+        "ground": 0.07000000029802311
+      },
+      "w278-25-south-east": {
+        "eye": [
+          -36.8786752167168,
+          1.7900000035762784,
+          -18.135990218875104
+        ],
+        "aim": [
+          -42.78,
+          3.285,
+          -20.78
+        ],
+        "ground": 0.09000000357627858
+      }
+    },
+    "sourceMeshes": 3025
+  },
+  "scene": {
+    "pump": {
+      "lot": 34,
+      "stationFoot": [
+        -44.19,
+        0.07199999690055847,
+        32
+      ],
+      "pressureDrum": true,
+      "valveReturn": true,
+      "triangleCount": 4884,
+      "maximumProjection": 0.89,
+      "addedCollider": false
+    },
+    "canopy": {
+      "lot": 21,
+      "side": "south",
+      "clothSpan": 7.42,
+      "projection": 0.98,
+      "maxLandingLift": 0.036,
+      "standingPosts": 0,
+      "landingPieces": 29,
+      "draws": {
+        "linen": 1375,
+        "oak": 60,
+        "iron": 96,
+        "road": 58
+      }
+    }
+  },
+  "cameraSupport": {
+    "lot-21-south-west": {
+      "eye": [
+        -70.25380338421604,
+        1.712000000104308,
+        -27.818774541671644
+      ],
+      "aim": [
+        -65.27,
+        3.12,
+        -35.73
+      ],
+      "ground": 0.012000000104308128
+    },
+    "lot-34-south-east": {
+      "eye": [
+        -35.2824855787278,
+        1.770000000298023,
+        38.7175144212722
+      ],
+      "aim": [
+        -41.73,
+        3.12,
+        32.27
+      ],
+      "ground": 0.07000000029802311
+    },
+    "w278-25-south-east": {
+      "eye": [
+        -36.8786752167168,
+        1.7900000035762784,
+        -18.135990218875104
+      ],
+      "aim": [
+        -42.78,
+        3.285,
+        -20.78
+      ],
+      "ground": 0.09000000357627858
+    }
+  },
+  "frames": {
+    "lot-21-south-west": {
+      "desktop": {
+        "beforeSHA256": "3f88f2f8cec90006143033e6bfcae82cdbd3e1cd60704443c477a15411a81c54",
+        "afterSHA256": "03d8e0f8aeb2d425c9c1dcbc261d2c823fff7d7b8e7ae921cdbf6e22c0f764b6",
+        "changedRgbPixels": 19417,
+        "exactRgbUnchanged": false,
+        "bounds": [
+          601,
+          0,
+          903,
+          561
+        ]
+      },
+      "portrait": {
+        "beforeSHA256": "d6d6d39bda39832c364118d4141f548707d9410df6f9ed64f0278921dc315bf8",
+        "afterSHA256": "5fd68ec8b7193d3f3bc39c58825683e0ed912f3e8709e7af8eabb3cb17ec39f9",
+        "changedRgbPixels": 17338,
+        "exactRgbUnchanged": false,
+        "bounds": [
+          155,
+          0,
+          389,
+          576
+        ]
+      }
+    },
+    "lot-34-south-east": {
+      "desktop": {
+        "beforeSHA256": "85b85649ec22c27d77ff257598f873842c16bc673cbfe0fcf194c54b6d05c2ce",
+        "afterSHA256": "c09b2919c57afe913fa008b60688a6fc7900c928b675f472cfec6b96644e18f6",
+        "changedRgbPixels": 12469,
+        "exactRgbUnchanged": false,
+        "bounds": [
+          514,
+          382,
+          706,
+          558
+        ]
+      },
+      "portrait": {
+        "beforeSHA256": "028e1033ee6f64b4f662f48230ed704f9839ca9e22699931eb6556e3effd6ad2",
+        "afterSHA256": "eea1e504fa1b0c80613b9508869c7bb228f9965b326d16b63ddd0926d14f8ec6",
+        "changedRgbPixels": 13110,
+        "exactRgbUnchanged": false,
+        "bounds": [
+          66,
+          393,
+          263,
+          573
+        ]
+      }
+    },
+    "w278-25-south-east": {
+      "desktop": {
+        "beforeSHA256": "3a54d66d0968344adaceb4f805f2823c9581b156807961c841db83999325ba0b",
+        "afterSHA256": "3a54d66d0968344adaceb4f805f2823c9581b156807961c841db83999325ba0b",
+        "changedRgbPixels": 0,
+        "exactRgbUnchanged": true,
+        "bounds": null
+      },
+      "portrait": {
+        "beforeSHA256": "384f2e6588e6b01668268bea5414d789a48a47627c6e08eed040f0dc4140c815",
+        "afterSHA256": "384f2e6588e6b01668268bea5414d789a48a47627c6e08eed040f0dc4140c815",
+        "changedRgbPixels": 0,
+        "exactRgbUnchanged": true,
+        "bounds": null
+      }
+    }
+  },
+  "regrades": [
+    {
+      "lot": "W0b-LOT-21",
+      "facet": "south-west",
+      "key": "lot-21-south-west",
+      "before": 4.0,
+      "after": 4.2,
+      "reason": "The mineral-blue cloth shelters the south entrance, and one deep west arch reads through the gap. Neighboring walls still crop most of the corner and the street remains empty."
+    },
+    {
+      "lot": "W0b-LOT-34",
+      "facet": "south-east",
+      "key": "lot-34-south-east",
+      "before": 4.0,
+      "after": 4.4,
+      "reason": "A colored pressure drum and copper pipe with a return valve wrap the exposed corner and give the Pump House a legible use in both layouts. The surrounding apron and upper wall remain visually spare."
+    }
+  ],
+  "coverage": {
+    "total": 426,
+    "belowFive": 252,
+    "ungraded": 174,
+    "cleared": 0
+  }
+}

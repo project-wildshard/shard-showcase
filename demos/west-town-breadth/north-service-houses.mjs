@@ -1,3 +1,4 @@
+import {cutServiceVaults} from './working-corner-vaults.mjs';
 import * as T from 'three';
 import {drafter,frontWall,prism,roof,surf,tag} from './rebuilt-block.mjs';
 
@@ -97,7 +98,7 @@ function upperBays(d,s,w,h,t,lifts=false){
  const work=study?installNorthYardLights({d,t,s,prism,surf,form:study}):null;
  return {cutOpenings:bays.length+(work?.apertures??0),fittedFootBlocks:fitted,...(work?{work}: {})};
 }
-export function rebuildNorthServiceHouses({scene,base,lots,floorY,northYardWorkLights=false}){
+export function rebuildNorthServiceHouses({scene,base,lots,floorY,northYardWorkLights=false,workingCornerVaults=false}){
  const source=new Map(),result=[],local=[],retained=[];
  base.traverse(o=>{
   if(!o.isMesh)return;
@@ -113,6 +114,7 @@ export function rebuildNorthServiceHouses({scene,base,lots,floorY,northYardWorkL
    ['west',-Math.PI*.5,l.x0+.44,cz,k],['east',Math.PI*.5,l.x1-.44,cz,k]]){
    const f=new T.Matrix4().makeRotationY(y).setPosition(x,0,z);
    if((s.id===17&&name==='east')||(s.id===21&&name==='south'))faces.push({name,...(northYardWorkLights?d.preserveShading(count=>upperBays(count,s,span,l.h,f),()=>upperBays(d,s,span,l.h,f,true)):upperBays(d,s,span,l.h,f)),zone:'deep closed service windows'});
+   else if(workingCornerVaults&&s.id===21&&name==='west')faces.push({name,...d.preserveShading(count=>frontWall(count,span,l.h,f,s,{doors:name==='north'||name==='south',back:name==='north',short:name==='west'}),()=>cutServiceVaults({d,t:f,w:span,h:l.h,s,frontWall}))});
    else{
     frontWall(d,span,l.h,f,s,{doors:name==='north'||name==='south',back:name==='north',short:name==='west'});
     faces.push({name,streetDoor:name==='south',rearDoor:name==='north'});
