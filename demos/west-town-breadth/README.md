@@ -2325,3 +2325,6 @@ With the joined town review flags enabled, add `&working-corner-bays`. This repl
 
 ### W280: Seated work streets
 With the joined town review flags enabled, add `&seated-work-streets`. This projects worn Market flags and a shallow runoff stain onto the existing Lot 25 apron and street corner. At Zip House, smaller setts break into dirt in the delivery turn and wheel paths, instead of using the same treatment as Market. The material crosses the original mesh seams in world space. It does not add collision, move a ground vertex or change the walk route. Run `node seated-work-streets-test.mjs` with the review's Three.js dependencies for the original ground, camera seats, mesh and transform checks.
+
+### W281: Cross Lane and Park Gate stonework
+With the joined town review flags enabled, add `&cross-and-park-stonework`. At Cross Lane, fitted stone flags follow a shallow central runoff joint. At Park Gate, the apron folds through the entrance and four battered stone footings tie into the curtain outside the 12.2-metre clear gateway. The source terrain and route are unchanged. Run `node cross-and-park-stonework-test.mjs` with the review's Three.js dependencies to check floor samples and the open gate span.

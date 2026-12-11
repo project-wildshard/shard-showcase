@@ -1,0 +1,916 @@
+{
+  "scope": "Ground-fitted street courses and Cross Lane runoff joint, paired with four battered stone abutments and fitted paving through Park Gate. Render-only original terrain and gate path.",
+  "nativeAssetSHA256": "a44a46cd472c11b2a37b78fbdeda7a6908b6e754af8f4a458a150fb395c0f2f5",
+  "routeProbeSamples": 1929,
+  "canonicalPortraitMatches": true,
+  "geometryTest": {
+    "nativeMeshCount": 3025,
+    "stableGroundSamples": 208,
+    "clearGateRays": 63,
+    "seats": {
+      "cross-north-footway": {
+        "eye": [
+          -95,
+          1.7,
+          -7.1
+        ],
+        "aim": [
+          -95,
+          2.07,
+          -35.1
+        ],
+        "ground": 0.07000000029802322
+      },
+      "cross-south-footway": {
+        "eye": [
+          -95.1,
+          1.7,
+          7
+        ],
+        "aim": [
+          -95.1,
+          2.13,
+          37
+        ],
+        "ground": 0.07000000029802322
+      },
+      "cross-town-junction": {
+        "eye": [
+          -96.35,
+          1.7,
+          -2.8
+        ],
+        "aim": [
+          -94.9,
+          2.05,
+          22
+        ],
+        "ground": 0.0560000017285347
+      },
+      "park-in": {
+        "eye": [
+          -95.2,
+          1.7,
+          65.6
+        ],
+        "aim": [
+          -95,
+          2.42,
+          45
+        ],
+        "ground": 0.030000001192092896
+      },
+      "park-out": {
+        "eye": [
+          -95.2,
+          1.7,
+          54.2
+        ],
+        "aim": [
+          -94,
+          2.35,
+          75
+        ],
+        "ground": 0.07000000029802322
+      },
+      "park-to-range": {
+        "eye": [
+          -92.2,
+          1.7,
+          87.5
+        ],
+        "aim": [
+          -83.8,
+          2.4,
+          90.7
+        ],
+        "ground": 0
+      },
+      "w278-25-south-east": {
+        "eye": [
+          -36.8786752167168,
+          1.7900000035762784,
+          -18.135990218875104
+        ],
+        "aim": [
+          -42.78,
+          3.285,
+          -20.78
+        ],
+        "ground": 0.09000000357627858
+      }
+    },
+    "streets": [
+      {
+        "id": "Cross Lane north/south stormwater spine",
+        "flags": 616,
+        "drain": 72,
+        "bed": 679,
+        "samples": 2760,
+        "missing": 2,
+        "maximumRenderLift": 0.054
+      },
+      {
+        "id": "Park Gate footway landing fan",
+        "flags": 340,
+        "drain": 0,
+        "bed": 317,
+        "samples": 1420,
+        "missing": 15,
+        "maximumRenderLift": 0.063
+      }
+    ],
+    "buttresses": [
+      {
+        "side": -1,
+        "end": -1,
+        "stones": 16,
+        "footing": [
+          [
+            -101.37,
+            0.012000000104308128,
+            59.077000000000005
+          ],
+          [
+            -102.27000000000001,
+            0.01200000010430824,
+            58.977000000000004
+          ],
+          [
+            -103.01,
+            0.012000000104308017,
+            58.927
+          ]
+        ],
+        "raisedOriginalSamples": 2,
+        "innerOffset": 6.108,
+        "maximumProjection": 0.5056
+      },
+      {
+        "side": -1,
+        "end": 1,
+        "stones": 16,
+        "footing": [
+          [
+            -101.37,
+            -1.1102230246251565e-16,
+            60.922999999999995
+          ],
+          [
+            -102.27000000000001,
+            0,
+            61.022999999999996
+          ],
+          [
+            -103.01,
+            0,
+            61.073
+          ],
+          [
+            -101.33,
+            0,
+            61.413
+          ],
+          [
+            -102.75,
+            0,
+            61.462999999999994
+          ]
+        ],
+        "raisedOriginalSamples": 0,
+        "innerOffset": 6.108,
+        "maximumProjection": 0.79
+      },
+      {
+        "side": 1,
+        "end": -1,
+        "stones": 16,
+        "footing": [
+          [
+            -88.63,
+            0.012000000104308017,
+            59.077000000000005
+          ],
+          [
+            -87.72999999999999,
+            0.012000000104308128,
+            58.977000000000004
+          ],
+          [
+            -86.99,
+            0.012000000104308128,
+            58.927
+          ]
+        ],
+        "raisedOriginalSamples": 2,
+        "innerOffset": 6.108,
+        "maximumProjection": 0.5056
+      },
+      {
+        "side": 1,
+        "end": 1,
+        "stones": 16,
+        "footing": [
+          [
+            -88.63,
+            0,
+            60.922999999999995
+          ],
+          [
+            -87.72999999999999,
+            0,
+            61.022999999999996
+          ],
+          [
+            -86.99,
+            -1.1102230246251565e-16,
+            61.073
+          ],
+          [
+            -88.67,
+            0,
+            61.413
+          ],
+          [
+            -87.25,
+            0,
+            61.462999999999994
+          ]
+        ],
+        "raisedOriginalSamples": 0,
+        "innerOffset": 6.108,
+        "maximumProjection": 0.79
+      }
+    ]
+  },
+  "scene": {
+    "streets": [
+      {
+        "id": "Cross Lane north/south stormwater spine",
+        "flags": 616,
+        "drain": 72,
+        "bed": 679,
+        "samples": 2760,
+        "missing": 2,
+        "maximumRenderLift": 0.054,
+        "support": [
+          [
+            -97.78570810426302,
+            0.07000000029802322,
+            -18.7540300298306
+          ],
+          [
+            -96.28134708027429,
+            0.07000000029802322,
+            -18.7540300298306
+          ],
+          [
+            -94.99646754402097,
+            0.07000000029802322,
+            -18.7540300298306
+          ],
+          [
+            -98.3806876351928,
+            0.07000000029802322,
+            -16.14835950652778
+          ],
+          [
+            -96.3136876351928,
+            0.07000000029802322,
+            -16.14835950652778
+          ],
+          [
+            -94.58468763519281,
+            0.07000000029802322,
+            -16.14835950652778
+          ],
+          [
+            -98.36132182434937,
+            0.07000000029802322,
+            -13.369480783571902
+          ],
+          [
+            -96.29432182434937,
+            0.07000000029802322,
+            -13.369480783571902
+          ],
+          [
+            -94.56532182434937,
+            0.07000000029802322,
+            -13.369480783571902
+          ],
+          [
+            -98.28620514811223,
+            0.07000000029802322,
+            -10.543070768110413
+          ],
+          [
+            -96.21920514811224,
+            0.07000000029802322,
+            -10.543070768110413
+          ],
+          [
+            -94.49020514811224,
+            0.07000000029802322,
+            -10.543070768110413
+          ],
+          [
+            -98.17839259461891,
+            0.07000000029802322,
+            -7.908796381224594
+          ],
+          [
+            -96.1113925946189,
+            0.07000000029802322,
+            -7.908796381224594
+          ],
+          [
+            -94.3823925946189,
+            0.07000000029802311,
+            -7.908796381224594
+          ],
+          [
+            -98.05817730693266,
+            0.08950000256299961,
+            -5.460417056891339
+          ],
+          [
+            -95.99117730693267,
+            0.08950000256299961,
+            -5.460417056891339
+          ],
+          [
+            -94.26217730693267,
+            0.08950000256299961,
+            -5.460417056891339
+          ],
+          [
+            -97.89046380780303,
+            0.0560000017285347,
+            -2.431586421031172
+          ],
+          [
+            -95.82346380780302,
+            0.0560000017285347,
+            -2.431586421031172
+          ],
+          [
+            -94.09446380780302,
+            0.0560000017285347,
+            -2.431586421031172
+          ],
+          [
+            -97.73453877464263,
+            0.0560000017285347,
+            -0.0051554429969493665
+          ],
+          [
+            -95.66753877464262,
+            0.0560000017285347,
+            -0.0051554429969493665
+          ],
+          [
+            -93.93853877464262,
+            0.0560000017285347,
+            -0.0051554429969493665
+          ],
+          [
+            -97.51501606534984,
+            0.05600000172853459,
+            2.8736355609525246
+          ],
+          [
+            -95.44801606534985,
+            0.0560000017285347,
+            2.8736355609525246
+          ],
+          [
+            -93.71901606534985,
+            0.0560000017285347,
+            2.8736355609525246
+          ],
+          [
+            -97.30713052068401,
+            0.08950000256299984,
+            5.423885731455593
+          ],
+          [
+            -95.240130520684,
+            0.08950000256299973,
+            5.423885731455593
+          ],
+          [
+            -93.511130520684,
+            0.08950000256299973,
+            5.423885731455593
+          ],
+          [
+            -97.11854310126049,
+            0.07000000029802322,
+            8.159147031641941
+          ],
+          [
+            -95.05154310126049,
+            0.07000000029802333,
+            8.159147031641941
+          ],
+          [
+            -93.3225431012605,
+            0.07000000029802333,
+            8.159147031641941
+          ],
+          [
+            -96.98820987771279,
+            0.07000000029802322,
+            11.039129053578963
+          ],
+          [
+            -94.9212098777128,
+            0.07000000029802322,
+            11.039129053578963
+          ],
+          [
+            -93.1922098777128,
+            0.07000000029802322,
+            11.039129053578963
+          ],
+          [
+            -96.90664560692304,
+            0.07000000029802311,
+            13.810686126828521
+          ],
+          [
+            -94.83964560692303,
+            0.07000000029802322,
+            13.810686126828521
+          ],
+          [
+            -93.11064560692303,
+            0.07000000029802322,
+            13.810686126828521
+          ],
+          [
+            -96.29279774508521,
+            0.07000000029802333,
+            16.708424135192892
+          ],
+          [
+            -94.75866781725159,
+            0.07000000029802322,
+            16.708424135192892
+          ],
+          [
+            -93.45029012330835,
+            0.07000000029802322,
+            16.708424135192892
+          ]
+        ]
+      },
+      {
+        "id": "Park Gate footway landing fan",
+        "flags": 340,
+        "drain": 0,
+        "bed": 317,
+        "samples": 1420,
+        "missing": 15,
+        "maximumRenderLift": 0.063,
+        "support": [
+          [
+            -97.08768533575042,
+            0.07000000029802333,
+            54.30322187549497
+          ],
+          [
+            -95,
+            0.07000000029802322,
+            54.30322187549497
+          ],
+          [
+            -92.85842484966211,
+            0.07000000029802333,
+            54.30322187549497
+          ],
+          [
+            -97.873,
+            0.07000000029802333,
+            57.355624004730856
+          ],
+          [
+            -95,
+            0.07000000029802322,
+            57.355624004730856
+          ],
+          [
+            -92.114,
+            0.07000000029802333,
+            57.355624004730856
+          ],
+          [
+            -97.87094053402839,
+            0.030000001192092896,
+            60.48630950308616
+          ],
+          [
+            -94.99794053402839,
+            0.030000001192092896,
+            60.48630950308616
+          ],
+          [
+            -92.11194053402839,
+            0.030000001192092896,
+            60.48630950308616
+          ],
+          [
+            -97.79088767360483,
+            0.030000001192092896,
+            63.4408487242794
+          ],
+          [
+            -94.91788767360482,
+            0.030000001192092896,
+            63.4408487242794
+          ],
+          [
+            -92.03188767360483,
+            0,
+            63.4408487242794
+          ],
+          [
+            -97.54009667401259,
+            0.030000001192092896,
+            66.55405188764905
+          ],
+          [
+            -94.78231955828949,
+            0.030000001192092896,
+            66.55405188764905
+          ],
+          [
+            -92.00554300999649,
+            -1.1102230246251565e-16,
+            66.55405188764905
+          ],
+          [
+            -95.43919829920367,
+            0.030000001192092896,
+            69.35234458285063
+          ],
+          [
+            -94.54960908624201,
+            0.030000001192092896,
+            69.35234458285063
+          ],
+          [
+            -93.54374751249964,
+            0.030000001192092896,
+            69.35234458285063
+          ]
+        ]
+      }
+    ],
+    "buttresses": [
+      {
+        "side": -1,
+        "end": -1,
+        "stones": 16,
+        "footing": [
+          [
+            -101.37,
+            0.012000000104308128,
+            59.077000000000005
+          ],
+          [
+            -102.27000000000001,
+            0.01200000010430824,
+            58.977000000000004
+          ],
+          [
+            -103.01,
+            0.012000000104308017,
+            58.927
+          ]
+        ],
+        "raisedOriginalSamples": 2,
+        "innerOffset": 6.108,
+        "maximumProjection": 0.5056
+      },
+      {
+        "side": -1,
+        "end": 1,
+        "stones": 16,
+        "footing": [
+          [
+            -101.37,
+            -1.1102230246251565e-16,
+            60.922999999999995
+          ],
+          [
+            -102.27000000000001,
+            0,
+            61.022999999999996
+          ],
+          [
+            -103.01,
+            0,
+            61.073
+          ],
+          [
+            -101.33,
+            0,
+            61.413
+          ],
+          [
+            -102.75,
+            0,
+            61.462999999999994
+          ]
+        ],
+        "raisedOriginalSamples": 0,
+        "innerOffset": 6.108,
+        "maximumProjection": 0.79
+      },
+      {
+        "side": 1,
+        "end": -1,
+        "stones": 16,
+        "footing": [
+          [
+            -88.63,
+            0.012000000104308017,
+            59.077000000000005
+          ],
+          [
+            -87.72999999999999,
+            0.012000000104308128,
+            58.977000000000004
+          ],
+          [
+            -86.99,
+            0.012000000104308128,
+            58.927
+          ]
+        ],
+        "raisedOriginalSamples": 2,
+        "innerOffset": 6.108,
+        "maximumProjection": 0.5056
+      },
+      {
+        "side": 1,
+        "end": 1,
+        "stones": 16,
+        "footing": [
+          [
+            -88.63,
+            0,
+            60.922999999999995
+          ],
+          [
+            -87.72999999999999,
+            0,
+            61.022999999999996
+          ],
+          [
+            -86.99,
+            -1.1102230246251565e-16,
+            61.073
+          ],
+          [
+            -88.67,
+            0,
+            61.413
+          ],
+          [
+            -87.25,
+            0,
+            61.462999999999994
+          ]
+        ],
+        "raisedOriginalSamples": 0,
+        "innerOffset": 6.108,
+        "maximumProjection": 0.79
+      }
+    ],
+    "batches": {
+      "road": 41056
+    },
+    "wingBatches": {
+      "limestone": 1280
+    },
+    "nativeGeometryChanged": false,
+    "nativeCollisionChanged": false,
+    "clearGateWidth": 12.2,
+    "renderOnly": true
+  },
+  "frames": {
+    "cross-north-footway": {
+      "desktop": {
+        "beforeSHA256": "e1fe7908c8194d2e983262c094860708882aa50eae245d90bd5d54501ed7063b",
+        "afterSHA256": "9cd186eaec18bdd8a9dfd8397d84554638d1fa09fa22d26453ad2d05aca10a2e",
+        "changedRgbPixels": 203385,
+        "exactRgbUnchanged": false,
+        "bounds": [
+          0,
+          448,
+          976,
+          739
+        ]
+      },
+      "portrait": {
+        "beforeSHA256": "b5317a53734c70c94e6c2ef3b71f2f36aa3829ce279326dd85ec0dc3f8db5072",
+        "afterSHA256": "be2e4d840e5149d2fe68c30b771a0146db29cb3e074670e3230b2e62fc4e370e",
+        "changedRgbPixels": 104822,
+        "exactRgbUnchanged": false,
+        "bounds": [
+          0,
+          460,
+          389,
+          759
+        ]
+      }
+    },
+    "cross-south-footway": {
+      "desktop": {
+        "beforeSHA256": "5a88de324b60cf698fe1e507a9f155bbf96647a97be090869c59d829fdee0eab",
+        "afterSHA256": "dbfc32015b5544d7e1bed3be807f3a0f3d8275e4d0d5034241e5a4c71606175b",
+        "changedRgbPixels": 207504,
+        "exactRgbUnchanged": false,
+        "bounds": [
+          8,
+          393,
+          1279,
+          739
+        ]
+      },
+      "portrait": {
+        "beforeSHA256": "0fc8d87743c001348d72e5c54dd622812fded0e609d08b83e1d0d0be56ac8048",
+        "afterSHA256": "1fc4fb72093e49de9ddebe2e1fbc8cae831c4e83f277ffb486f2a811ee6fd0c5",
+        "changedRgbPixels": 99915,
+        "exactRgbUnchanged": false,
+        "bounds": [
+          0,
+          404,
+          389,
+          759
+        ]
+      }
+    },
+    "cross-town-junction": {
+      "desktop": {
+        "beforeSHA256": "309740f57c3d91adbae1cb92db90d03dbb81961e2ce75330bc7a13cf347d286a",
+        "afterSHA256": "d9a4a6cddb3ccae277e06cf275222a65dd18e3bf7a5333cdcddee2aac76a2d43",
+        "changedRgbPixels": 227695,
+        "exactRgbUnchanged": false,
+        "bounds": [
+          0,
+          391,
+          1240,
+          739
+        ]
+      },
+      "portrait": {
+        "beforeSHA256": "b7cf9af4a1b822b198ebdec2214e03b90d08c836b1a18d385da14450fe642e50",
+        "afterSHA256": "01e67713ce6a015223e0ae2c38da5c75eea07d8f1d76df9bf4e68897d3e09ebd",
+        "changedRgbPixels": 115983,
+        "exactRgbUnchanged": false,
+        "bounds": [
+          0,
+          401,
+          389,
+          759
+        ]
+      }
+    },
+    "park-in": {
+      "desktop": {
+        "beforeSHA256": "e00bcea92eacdde119866a1f03ba2dae789f1f722083b4e11bbed34b7822f2b2",
+        "afterSHA256": "388c45b56d9c681ea6a2ec9c3ff16a6c8e7972b779da57ad3c7c296056d0185f",
+        "changedRgbPixels": 272990,
+        "exactRgbUnchanged": false,
+        "bounds": [
+          0,
+          401,
+          1279,
+          739
+        ]
+      },
+      "portrait": {
+        "beforeSHA256": "6de329b47f46f383927815afdf69b9992772f9d6e76f477baf1d2e0defc27d1d",
+        "afterSHA256": "b324d221706dc029097d430940bf8ba6e74fa7a07a2657c7a87c7999a27685bc",
+        "changedRgbPixels": 107012,
+        "exactRgbUnchanged": false,
+        "bounds": [
+          0,
+          412,
+          389,
+          759
+        ]
+      }
+    },
+    "park-out": {
+      "desktop": {
+        "beforeSHA256": "60207aac4f23b13e5ff52c59a58673aa610c38175eb36eea823b39673b68673f",
+        "afterSHA256": "f5329895a212eb4b324496f94b50ed79b2205ffaaaa2de1e6cc3c4c1713d3d36",
+        "changedRgbPixels": 278449,
+        "exactRgbUnchanged": false,
+        "bounds": [
+          0,
+          411,
+          1279,
+          739
+        ]
+      },
+      "portrait": {
+        "beforeSHA256": "daa7fcf4f95f44f41f4f90e84960560cb7e731cf51efd121d65a4d3b84826f50",
+        "afterSHA256": "8efcf0c232207dcdcc0113c32fe5545f69b95bed4dd32017d2e15c704843e51d",
+        "changedRgbPixels": 111703,
+        "exactRgbUnchanged": false,
+        "bounds": [
+          0,
+          461,
+          389,
+          759
+        ]
+      }
+    },
+    "park-to-range": {
+      "desktop": {
+        "beforeSHA256": "4c8919b348832cd6381b178d92d4f0197073291c193ab1f976b225c7a1ca8151",
+        "afterSHA256": "4c8919b348832cd6381b178d92d4f0197073291c193ab1f976b225c7a1ca8151",
+        "changedRgbPixels": 0,
+        "exactRgbUnchanged": true,
+        "bounds": null
+      },
+      "portrait": {
+        "beforeSHA256": "e070da5f81bd545ddb5142bee81e7a36d9765b45bc185bb883fef32f3f40db82",
+        "afterSHA256": "e070da5f81bd545ddb5142bee81e7a36d9765b45bc185bb883fef32f3f40db82",
+        "changedRgbPixels": 0,
+        "exactRgbUnchanged": true,
+        "bounds": null
+      }
+    },
+    "w278-25-south-east": {
+      "desktop": {
+        "beforeSHA256": "3a54d66d0968344adaceb4f805f2823c9581b156807961c841db83999325ba0b",
+        "afterSHA256": "3a54d66d0968344adaceb4f805f2823c9581b156807961c841db83999325ba0b",
+        "changedRgbPixels": 0,
+        "exactRgbUnchanged": true,
+        "bounds": null
+      },
+      "portrait": {
+        "beforeSHA256": "384f2e6588e6b01668268bea5414d789a48a47627c6e08eed040f0dc4140c815",
+        "afterSHA256": "384f2e6588e6b01668268bea5414d789a48a47627c6e08eed040f0dc4140c815",
+        "changedRgbPixels": 0,
+        "exactRgbUnchanged": true,
+        "bounds": null
+      }
+    }
+  },
+  "regrades": [
+    {
+      "lot": "W0b-CROSS",
+      "facet": "northbound",
+      "key": "cross-north-footway",
+      "before": 4.1,
+      "after": 4.4,
+      "reason": "The bare grey foreground is now a load-bearing-looking flagstone route. A dark runoff course leads north, though pale shoulders still meet it too abruptly."
+    },
+    {
+      "lot": "W0b-CROSS",
+      "facet": "southbound",
+      "key": "cross-south-footway",
+      "before": 4.0,
+      "after": 4.2,
+      "reason": "The small central stones organize the patchwork into a convincing runoff joint. The mid-distance still changes material too suddenly and the far street remains empty."
+    },
+    {
+      "lot": "W0b-CROSS",
+      "facet": "street junction",
+      "key": "cross-town-junction",
+      "before": 4.0,
+      "after": 4.1,
+      "reason": "The north-south course makes the turn easier to read. Near the meeting with the old lane, some outer flag ends still look laid on rather than joined in."
+    },
+    {
+      "lot": "W0b-GATE-PARK",
+      "facet": "outside looking in",
+      "key": "park-in",
+      "before": 4.0,
+      "after": 4.2,
+      "reason": "Broader staggered flags connect the gate threshold to the town road. The curb shoulders remain too green and abrupt, and the phone shot crops out much of the gate fabric."
+    },
+    {
+      "lot": "W0b-GATE-PARK",
+      "facet": "inside approach",
+      "key": "park-out",
+      "before": 4.0,
+      "after": 4.0,
+      "reason": "The near footings and landing are more readable on desktop, but the phone view still ends in a flat, sparse landscape. The whole view does not gain a grade."
+    }
+  ],
+  "coverage": {
+    "total": 426,
+    "belowFive": 252,
+    "ungraded": 174,
+    "cleared": 0
+  }
+}
