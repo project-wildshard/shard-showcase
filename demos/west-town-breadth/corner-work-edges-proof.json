@@ -1,0 +1,1753 @@
+{
+  "scope": "Render-only folded Sailmaker corner and fitted South Cross apron. Survey candidate cameras do not certify visual grades or native traversal.",
+  "nativeAssetSHA256": "a44a46cd472c11b2a37b78fbdeda7a6908b6e754af8f4a458a150fb395c0f2f5",
+  "routeProbeSamples": 1929,
+  "canonicalPortraitMatches": true,
+  "geometryTest": {
+    "proof": {
+      "sail": {
+        "lot": 19,
+        "projection": 0.181,
+        "courses": 13,
+        "anchors": [
+          [
+            -90.78,
+            0.012000000104308128,
+            -45.27
+          ],
+          [
+            -90.08999999999999,
+            0.012000000104308128,
+            -45.34
+          ],
+          [
+            -90.86999999999999,
+            0.012000000104308128,
+            -44.410000000000004
+          ]
+        ],
+        "doorAxesChanged": false
+      },
+      "apron": {
+        "lots": [
+          36,
+          37
+        ],
+        "bounds": [
+          -73.65,
+          -59.72,
+          33.37,
+          36.18
+        ],
+        "count": 142,
+        "samples": 1868,
+        "bed": 161,
+        "sourceGroundChanged": false
+      },
+      "triangles": {
+        "limestone": 804,
+        "road": 5718
+      },
+      "renderOnly": true
+    },
+    "seats": {
+      "lot-19-north-west": 0.07000000029802322,
+      "lot-36-north-east": 0.012000000104308128,
+      "lot-37-north-west": 0.012000000104308128,
+      "w278-03-north-east": 0.012000000104308128,
+      "w278-06-north-east": 0.01200000010430824,
+      "w278-06-south-west": 0.0560000017285347,
+      "w278-06-north-west": 0.07000000029802322,
+      "w278-25-south-east": 0.09000000357627858
+    },
+    "nativeMeshes": 3025,
+    "protectedFloorSamples": 112,
+    "groundFitRays": 93,
+    "groundFitMaxRise": 0.07096916219131272,
+    "fixtures": {
+      "clear": 49,
+      "blocked": 49,
+      "unsupported": 36
+    }
+  },
+  "scene": {
+    "sail": {
+      "lot": 19,
+      "projection": 0.181,
+      "courses": 13,
+      "anchors": [
+        [
+          -90.78,
+          0.012000000104308128,
+          -45.27
+        ],
+        [
+          -90.08999999999999,
+          0.012000000104308128,
+          -45.34
+        ],
+        [
+          -90.86999999999999,
+          0.012000000104308128,
+          -44.410000000000004
+        ]
+      ],
+      "doorAxesChanged": false
+    },
+    "apron": {
+      "lots": [
+        36,
+        37
+      ],
+      "bounds": [
+        -73.65,
+        -59.72,
+        33.37,
+        36.18
+      ],
+      "count": 142,
+      "samples": 1868,
+      "bed": 161,
+      "sourceGroundChanged": false
+    },
+    "triangles": {
+      "limestone": 804,
+      "road": 5718
+    },
+    "renderOnly": true
+  },
+  "frames": {
+    "lot-19-north-west": {
+      "desktop": {
+        "beforeSHA256": "c662166d2e67e83dfdc4e42f2d82c82675694ac55145b6123d8805c6984a93fa",
+        "afterSHA256": "0730d91c7475497205f2857d62f989f1bca053add329b2a70ccadc1b11bf1476",
+        "changedRgbPixels": 17754,
+        "exactRgbUnchanged": false,
+        "bounds": [
+          594,
+          321,
+          685,
+          564
+        ]
+      },
+      "portrait": {
+        "beforeSHA256": "603156f939a5831d53635c307d9afa74d148f749f4f644b3509270696135a4f2",
+        "afterSHA256": "79d05148fa86952c3db4eb8632c3cb15af96af436152660d6081880bec74d4b4",
+        "changedRgbPixels": 18742,
+        "exactRgbUnchanged": false,
+        "bounds": [
+          147,
+          329,
+          242,
+          579
+        ]
+      }
+    },
+    "lot-37-north-west": {
+      "desktop": {
+        "beforeSHA256": "b33b746860c541ad02bf34ffe4bf5fd81c46903db3699d1b18c9a39c285f9c8b",
+        "afterSHA256": "257d9c4a0d5b7777eb9f4771ff5c3d70f565156cc79bbe4cdc2eb2664bf881b8",
+        "changedRgbPixels": 50853,
+        "exactRgbUnchanged": false,
+        "bounds": [
+          340,
+          540,
+          1279,
+          737
+        ]
+      },
+      "portrait": {
+        "beforeSHA256": "e2124e2d68120a58ed056943528e357e47710e95291891a36a99a2ab77af014d",
+        "afterSHA256": "2b96c133caeeef4ec8cff98f1cecd79f268ff3a87407d0a1856c89f2182ce4dc",
+        "changedRgbPixels": 17868,
+        "exactRgbUnchanged": false,
+        "bounds": [
+          0,
+          557,
+          389,
+          672
+        ]
+      }
+    },
+    "lot-36-north-east": {
+      "desktop": {
+        "beforeSHA256": "695947ee7920705d0a15f7b013ad06b064e82f220f09597337c845cfffe0dc70",
+        "afterSHA256": "f9027a22d9718d7bf2342133fe5939c6ccfd1a14ad6b9a936de24c3851f72585",
+        "changedRgbPixels": 25610,
+        "exactRgbUnchanged": false,
+        "bounds": [
+          270,
+          530,
+          1062,
+          648
+        ]
+      },
+      "portrait": {
+        "beforeSHA256": "1fe2c768c744acf395534dcbc8ee91e2b264debf1a50546ce3f025d87cef7120",
+        "afterSHA256": "0ee80356924d7a3b7e2d052fb4de4a716f9a3d516762fa5b99f71aec44e01d1d",
+        "changedRgbPixels": 14398,
+        "exactRgbUnchanged": false,
+        "bounds": [
+          0,
+          556,
+          389,
+          661
+        ]
+      }
+    },
+    "town-park": {
+      "desktop": {
+        "beforeSHA256": "893165df887161a895d2cbdbad041f676f5539bb517e170ba9affb75a4428577",
+        "afterSHA256": "893165df887161a895d2cbdbad041f676f5539bb517e170ba9affb75a4428577",
+        "changedRgbPixels": 0,
+        "exactRgbUnchanged": true,
+        "bounds": null
+      },
+      "portrait": {
+        "beforeSHA256": "7372ab9fbd03f6f3b983587684739df297b1454246a8f4835b1cbbba811df694",
+        "afterSHA256": "7372ab9fbd03f6f3b983587684739df297b1454246a8f4835b1cbbba811df694",
+        "changedRgbPixels": 0,
+        "exactRgbUnchanged": true,
+        "bounds": null
+      }
+    },
+    "w278-03-north-east": {
+      "auditOnly": true,
+      "desktopSHA256": "83cc063d5f4492662fd7e4733042bb8a0179bc9a3cee62e9e74ab433707b579e",
+      "portraitSHA256": "627dcc03385bb866efaba4b245003e0d1cbf985d5dba6f1b2eefb065bd261b74",
+      "priorScanPortraitSHA256": "627dcc03385bb866efaba4b245003e0d1cbf985d5dba6f1b2eefb065bd261b74",
+      "changedPortraitPixels": 0
+    },
+    "w278-06-north-east": {
+      "auditOnly": true,
+      "desktopSHA256": "ff2a1e90f5d296c59e850cd2f48760d90f460c11709f2c8ca7f1441f021b8f75",
+      "portraitSHA256": "667ef3efdcc647faca4614f1fbde4668e414e9cdf0b18618bd99e8aac534dda6",
+      "priorScanPortraitSHA256": "667ef3efdcc647faca4614f1fbde4668e414e9cdf0b18618bd99e8aac534dda6",
+      "changedPortraitPixels": 0
+    },
+    "w278-06-south-west": {
+      "auditOnly": true,
+      "desktopSHA256": "e0ef533b84cb9ea4b4df59755a7ce1c1f7654b1c0fd6919683aeca54800214c5",
+      "portraitSHA256": "adc003f89c5b25bcce44d4aaee136fd2be07f9845745ab464cfacc2b5f8bdd00",
+      "priorScanPortraitSHA256": "adc003f89c5b25bcce44d4aaee136fd2be07f9845745ab464cfacc2b5f8bdd00",
+      "changedPortraitPixels": 0
+    },
+    "w278-06-north-west": {
+      "auditOnly": true,
+      "desktopSHA256": "f2daa2f906b8edd61fc426ec9a20a56372a77d8e6e25af109d6ddeeffac8bfff",
+      "portraitSHA256": "f3cab4c487d2431eff8d4249779ea84b80058b1f7fc21d123219dd34f42f4c74",
+      "priorScanPortraitSHA256": "f3cab4c487d2431eff8d4249779ea84b80058b1f7fc21d123219dd34f42f4c74",
+      "changedPortraitPixels": 0
+    },
+    "w278-25-south-east": {
+      "auditOnly": true,
+      "desktopSHA256": "45fa31c2befdf13a5076e3b45f5838494b8d2c03c483b442cca5754497d059b2",
+      "portraitSHA256": "2eb8315ec16e5ece5af5e3092ffee9c892d2fd40e59d70f63c8fc5218593e61c",
+      "priorScanPortraitSHA256": "2eb8315ec16e5ece5af5e3092ffee9c892d2fd40e59d70f63c8fc5218593e61c",
+      "changedPortraitPixels": 0
+    }
+  },
+  "regrades": [
+    {
+      "lot": "W0b-LOT-19",
+      "facet": "north-west",
+      "key": "lot-19-north-west",
+      "before": 4.0,
+      "after": 4.2,
+      "changed": true,
+      "reason": "A splayed masonry base now wraps both walls and gives the street corner a weight-bearing shape. The upper floor still reads flat, and the masonry rests in a dark part of the street."
+    },
+    {
+      "lot": "W0b-LOT-37",
+      "facet": "north-west",
+      "key": "lot-37-north-west",
+      "before": 4.0,
+      "after": 4.2,
+      "changed": true,
+      "reason": "Larger fitted stones read as a continuous work apron along the kiln and sawyer fronts. The thin pale road seam and heavy doors still dominate."
+    },
+    {
+      "lot": "W0b-LOT-36",
+      "facet": "north-east",
+      "key": "lot-36-north-east",
+      "before": 4.0,
+      "after": 4.2,
+      "changed": true,
+      "reason": "The apron ties the two thresholds together from the opposite end, but its border against the stock road is still too uniform."
+    },
+    {
+      "lot": "W0b-LOT-03",
+      "facet": "north-east",
+      "key": "w278-03-north-east",
+      "before": null,
+      "after": 4.2,
+      "changed": false,
+      "reason": "First readable two-wall seat. The stone base follows the paved turn, but the separated corner blocks look applied to a flat wall."
+    },
+    {
+      "lot": "W0b-LOT-06",
+      "facet": "north-east",
+      "key": "w278-06-north-east",
+      "before": null,
+      "after": 4.4,
+      "changed": false,
+      "reason": "First readable two-wall seat. Continuous masonry and timber carry the corner. The bright plaster above the ladder is still a broad blank panel."
+    },
+    {
+      "lot": "W0b-LOT-06",
+      "facet": "south-west",
+      "key": "w278-06-south-west",
+      "before": null,
+      "after": 4.3,
+      "changed": false,
+      "reason": "First readable two-wall seat. A substantial stone base ties the elevations, but the timber braces stop abruptly against empty plaster."
+    },
+    {
+      "lot": "W0b-LOT-06",
+      "facet": "north-west",
+      "key": "w278-06-north-west",
+      "before": null,
+      "after": 4.3,
+      "changed": false,
+      "reason": "First readable two-wall seat. The boarded bay and stone base read through the shadow. The side lane and upper walls remain spare."
+    },
+    {
+      "lot": "W0b-LOT-25",
+      "facet": "south-east",
+      "key": "w278-25-south-east",
+      "before": null,
+      "after": 4.7,
+      "changed": false,
+      "reason": "First readable two-wall seat. Tiered masonry turns the corner cleanly into a real doorway reveal; the apron meets the plain street too abruptly."
+    }
+  ],
+  "coverage": {
+    "total": 426,
+    "belowFive": 252,
+    "ungraded": 174,
+    "cleared": 0
+  },
+  "screening": {
+    "aspect": 0.5131578947368421,
+    "lens": 64,
+    "positiveCorners": 5,
+    "corners": [
+      {
+        "id": 1,
+        "face": "north-east",
+        "skips": {
+          "insideOrTooClose": 49,
+          "unsupported": 0,
+          "cropped": 0,
+          "occluded": 7
+        },
+        "count": 0,
+        "first": null
+      },
+      {
+        "id": 2,
+        "face": "south-east",
+        "skips": {
+          "insideOrTooClose": 49,
+          "unsupported": 0,
+          "cropped": 0,
+          "occluded": 7
+        },
+        "count": 0,
+        "first": null
+      },
+      {
+        "id": 3,
+        "face": "north-east",
+        "skips": {
+          "insideOrTooClose": 19,
+          "unsupported": 0,
+          "cropped": 5,
+          "occluded": 7
+        },
+        "count": 25,
+        "first": {
+          "eye": [
+            -72.10086219713516,
+            1.712000000104308,
+            -20.899137802864843
+          ],
+          "aim": [
+            -75.78,
+            2.5549999999999997,
+            -17.22
+          ],
+          "f": 64,
+          "support": [
+            0.012000000104308128,
+            0.012000000104308017,
+            0.01200000010430824,
+            0.012000000104308128,
+            0.012000000104308128
+          ],
+          "range": 4.1,
+          "degrees": 45,
+          "frames": [
+            [
+              0,
+              -0.7574189580103845,
+              0.9786336464798938
+            ],
+            [
+              0.8301932053544753,
+              -0.023325754254741652,
+              0.9825376187754263
+            ],
+            [
+              0.49755518320036324,
+              0.5987756923376969,
+              0.9814292260541805
+            ],
+            [
+              -0.8301932053544764,
+              -0.02332575425474142,
+              0.9825376187754263
+            ],
+            [
+              -0.49755518320036324,
+              0.598775692337697,
+              0.9814292260541805
+            ]
+          ]
+        }
+      },
+      {
+        "id": 6,
+        "face": "north-east",
+        "skips": {
+          "insideOrTooClose": 7,
+          "unsupported": 0,
+          "cropped": 21,
+          "occluded": 9
+        },
+        "count": 19,
+        "first": {
+          "eye": [
+            -99.28119776138075,
+            1.7120000001043083,
+            -28.44544402477853
+          ],
+          "aim": [
+            -106.78,
+            4.38,
+            -25.22
+          ],
+          "f": 64,
+          "support": [
+            0.01200000010430824,
+            0.07000000029802322,
+            0.01200000010430824,
+            0.012000000104308128,
+            0.012000000104308017
+          ],
+          "range": 7.15,
+          "degrees": 20,
+          "frames": [
+            [
+              0.0582118308486944,
+              -0.8597117538277173,
+              0.9862892653514969
+            ],
+            [
+              0.42232381100062727,
+              -0.05319725393700663,
+              0.9898522185744855
+            ],
+            [
+              0.2944803614674049,
+              0.5242037518145396,
+              0.9901302771408969
+            ],
+            [
+              -0.5557998468312412,
+              0.005636574151346589,
+              0.9885119548609176
+            ],
+            [
+              -0.22305210708190468,
+              0.5924707115905272,
+              0.9894506785224729
+            ]
+          ]
+        }
+      },
+      {
+        "id": 6,
+        "face": "south-west",
+        "skips": {
+          "insideOrTooClose": 0,
+          "unsupported": 0,
+          "cropped": 21,
+          "occluded": 22
+        },
+        "count": 13,
+        "first": {
+          "eye": [
+            -129.0558134854838,
+            1.7560000017285347,
+            -1.9441865145161854
+          ],
+          "aim": [
+            -123.22,
+            4.38,
+            -7.78
+          ],
+          "f": 64,
+          "support": [
+            0.0560000017285347,
+            0.0560000017285347,
+            0.0560000017285347,
+            0.0560000017285347,
+            0.05600000172853459
+          ],
+          "range": 7.15,
+          "degrees": 45,
+          "frames": [
+            [
+              6.250720879320621e-15,
+              -0.8512967903055064,
+              0.986447536158357
+            ],
+            [
+              0.5167844004122061,
+              -0.02602337012787327,
+              0.9893396840975214
+            ],
+            [
+              0.27910309097113417,
+              0.5582117549524249,
+              0.9898267275945637
+            ],
+            [
+              -0.516784400412202,
+              -0.026023370127873313,
+              0.9893396840975214
+            ],
+            [
+              -0.27910309097113417,
+              0.5582117549524249,
+              0.9898267275945637
+            ]
+          ]
+        }
+      },
+      {
+        "id": 6,
+        "face": "north-west",
+        "skips": {
+          "insideOrTooClose": 0,
+          "unsupported": 0,
+          "cropped": 21,
+          "occluded": 33
+        },
+        "count": 2,
+        "first": {
+          "eye": [
+            -126.44544402477854,
+            1.7700000002980232,
+            -32.71880223861925
+          ],
+          "aim": [
+            -123.22,
+            4.38,
+            -25.22
+          ],
+          "f": 64,
+          "support": [
+            0.07000000029802322,
+            0.07000000029802322,
+            0.07000000029802322,
+            0.07000000029802322,
+            0.07000000029802322
+          ],
+          "range": 7.15,
+          "degrees": 70,
+          "frames": [
+            [
+              0.05815856996886255,
+              -0.8612201421032272,
+              0.9863023184264247
+            ],
+            [
+              -0.5570086221253431,
+              0.005297623582758115,
+              0.9884857616303043
+            ],
+            [
+              -0.22402959888171953,
+              0.5955362797684802,
+              0.9894020124180851
+            ],
+            [
+              0.42304169343626463,
+              -0.052450888576048384,
+              0.989834024363701
+            ],
+            [
+              0.2956537544198879,
+              0.5273659553823072,
+              0.9900887357311813
+            ]
+          ]
+        }
+      },
+      {
+        "id": 7,
+        "face": "north-east",
+        "skips": {
+          "insideOrTooClose": 0,
+          "unsupported": 7,
+          "cropped": 7,
+          "occluded": 42
+        },
+        "count": 0,
+        "first": null
+      },
+      {
+        "id": 7,
+        "face": "south-east",
+        "skips": {
+          "insideOrTooClose": 0,
+          "unsupported": 7,
+          "cropped": 7,
+          "occluded": 42
+        },
+        "count": 0,
+        "first": null
+      },
+      {
+        "id": 8,
+        "face": "north-east",
+        "skips": {
+          "insideOrTooClose": 0,
+          "unsupported": 8,
+          "cropped": 21,
+          "occluded": 27
+        },
+        "count": 0,
+        "first": null
+      },
+      {
+        "id": 8,
+        "face": "south-east",
+        "skips": {
+          "insideOrTooClose": 0,
+          "unsupported": 8,
+          "cropped": 21,
+          "occluded": 27
+        },
+        "count": 0,
+        "first": null
+      },
+      {
+        "id": 9,
+        "face": "north-east",
+        "skips": {
+          "insideOrTooClose": 0,
+          "unsupported": 8,
+          "cropped": 21,
+          "occluded": 27
+        },
+        "count": 0,
+        "first": null
+      },
+      {
+        "id": 9,
+        "face": "south-east",
+        "skips": {
+          "insideOrTooClose": 0,
+          "unsupported": 8,
+          "cropped": 21,
+          "occluded": 27
+        },
+        "count": 0,
+        "first": null
+      },
+      {
+        "id": 10,
+        "face": "north-east",
+        "skips": {
+          "insideOrTooClose": 0,
+          "unsupported": 0,
+          "cropped": 14,
+          "occluded": 42
+        },
+        "count": 0,
+        "first": null
+      },
+      {
+        "id": 10,
+        "face": "south-east",
+        "skips": {
+          "insideOrTooClose": 41,
+          "unsupported": 0,
+          "cropped": 5,
+          "occluded": 10
+        },
+        "count": 0,
+        "first": null
+      },
+      {
+        "id": 10,
+        "face": "south-west",
+        "skips": {
+          "insideOrTooClose": 0,
+          "unsupported": 0,
+          "cropped": 14,
+          "occluded": 42
+        },
+        "count": 0,
+        "first": null
+      },
+      {
+        "id": 10,
+        "face": "north-west",
+        "skips": {
+          "insideOrTooClose": 0,
+          "unsupported": 0,
+          "cropped": 14,
+          "occluded": 42
+        },
+        "count": 0,
+        "first": null
+      },
+      {
+        "id": 11,
+        "face": "north-east",
+        "skips": {
+          "insideOrTooClose": 0,
+          "unsupported": 0,
+          "cropped": 21,
+          "occluded": 35
+        },
+        "count": 0,
+        "first": null
+      },
+      {
+        "id": 11,
+        "face": "south-west",
+        "skips": {
+          "insideOrTooClose": 36,
+          "unsupported": 0,
+          "cropped": 3,
+          "occluded": 17
+        },
+        "count": 0,
+        "first": null
+      },
+      {
+        "id": 11,
+        "face": "north-west",
+        "skips": {
+          "insideOrTooClose": 0,
+          "unsupported": 0,
+          "cropped": 21,
+          "occluded": 35
+        },
+        "count": 0,
+        "first": null
+      },
+      {
+        "id": 12,
+        "face": "south-west",
+        "skips": {
+          "insideOrTooClose": 41,
+          "unsupported": 0,
+          "cropped": 7,
+          "occluded": 8
+        },
+        "count": 0,
+        "first": null
+      },
+      {
+        "id": 12,
+        "face": "north-west",
+        "skips": {
+          "insideOrTooClose": 0,
+          "unsupported": 0,
+          "cropped": 21,
+          "occluded": 35
+        },
+        "count": 0,
+        "first": null
+      },
+      {
+        "id": 13,
+        "face": "south-west",
+        "skips": {
+          "insideOrTooClose": 0,
+          "unsupported": 0,
+          "cropped": 7,
+          "occluded": 49
+        },
+        "count": 0,
+        "first": null
+      },
+      {
+        "id": 13,
+        "face": "north-west",
+        "skips": {
+          "insideOrTooClose": 0,
+          "unsupported": 0,
+          "cropped": 7,
+          "occluded": 49
+        },
+        "count": 0,
+        "first": null
+      },
+      {
+        "id": 14,
+        "face": "south-west",
+        "skips": {
+          "insideOrTooClose": 10,
+          "unsupported": 0,
+          "cropped": 21,
+          "occluded": 25
+        },
+        "count": 0,
+        "first": null
+      },
+      {
+        "id": 14,
+        "face": "north-west",
+        "skips": {
+          "insideOrTooClose": 43,
+          "unsupported": 0,
+          "cropped": 3,
+          "occluded": 10
+        },
+        "count": 0,
+        "first": null
+      },
+      {
+        "id": 15,
+        "face": "north-east",
+        "skips": {
+          "insideOrTooClose": 0,
+          "unsupported": 0,
+          "cropped": 14,
+          "occluded": 42
+        },
+        "count": 0,
+        "first": null
+      },
+      {
+        "id": 15,
+        "face": "south-east",
+        "skips": {
+          "insideOrTooClose": 49,
+          "unsupported": 0,
+          "cropped": 0,
+          "occluded": 7
+        },
+        "count": 0,
+        "first": null
+      },
+      {
+        "id": 16,
+        "face": "north-east",
+        "skips": {
+          "insideOrTooClose": 0,
+          "unsupported": 1,
+          "cropped": 21,
+          "occluded": 34
+        },
+        "count": 0,
+        "first": null
+      },
+      {
+        "id": 16,
+        "face": "south-east",
+        "skips": {
+          "insideOrTooClose": 52,
+          "unsupported": 0,
+          "cropped": 0,
+          "occluded": 4
+        },
+        "count": 0,
+        "first": null
+      },
+      {
+        "id": 16,
+        "face": "south-west",
+        "skips": {
+          "insideOrTooClose": 43,
+          "unsupported": 0,
+          "cropped": 3,
+          "occluded": 10
+        },
+        "count": 0,
+        "first": null
+      },
+      {
+        "id": 16,
+        "face": "north-west",
+        "skips": {
+          "insideOrTooClose": 0,
+          "unsupported": 0,
+          "cropped": 21,
+          "occluded": 35
+        },
+        "count": 0,
+        "first": null
+      },
+      {
+        "id": 17,
+        "face": "north-east",
+        "skips": {
+          "insideOrTooClose": 0,
+          "unsupported": 2,
+          "cropped": 21,
+          "occluded": 33
+        },
+        "count": 0,
+        "first": null
+      },
+      {
+        "id": 17,
+        "face": "south-east",
+        "skips": {
+          "insideOrTooClose": 48,
+          "unsupported": 0,
+          "cropped": 0,
+          "occluded": 8
+        },
+        "count": 0,
+        "first": null
+      },
+      {
+        "id": 17,
+        "face": "south-west",
+        "skips": {
+          "insideOrTooClose": 51,
+          "unsupported": 0,
+          "cropped": 0,
+          "occluded": 5
+        },
+        "count": 0,
+        "first": null
+      },
+      {
+        "id": 17,
+        "face": "north-west",
+        "skips": {
+          "insideOrTooClose": 0,
+          "unsupported": 0,
+          "cropped": 21,
+          "occluded": 35
+        },
+        "count": 0,
+        "first": null
+      },
+      {
+        "id": 18,
+        "face": "north-east",
+        "skips": {
+          "insideOrTooClose": 0,
+          "unsupported": 1,
+          "cropped": 21,
+          "occluded": 34
+        },
+        "count": 0,
+        "first": null
+      },
+      {
+        "id": 18,
+        "face": "south-west",
+        "skips": {
+          "insideOrTooClose": 52,
+          "unsupported": 0,
+          "cropped": 0,
+          "occluded": 4
+        },
+        "count": 0,
+        "first": null
+      },
+      {
+        "id": 18,
+        "face": "north-west",
+        "skips": {
+          "insideOrTooClose": 0,
+          "unsupported": 1,
+          "cropped": 21,
+          "occluded": 34
+        },
+        "count": 0,
+        "first": null
+      },
+      {
+        "id": 19,
+        "face": "north-east",
+        "skips": {
+          "insideOrTooClose": 50,
+          "unsupported": 0,
+          "cropped": 0,
+          "occluded": 6
+        },
+        "count": 0,
+        "first": null
+      },
+      {
+        "id": 19,
+        "face": "south-east",
+        "skips": {
+          "insideOrTooClose": 14,
+          "unsupported": 0,
+          "cropped": 7,
+          "occluded": 35
+        },
+        "count": 0,
+        "first": null
+      },
+      {
+        "id": 20,
+        "face": "north-east",
+        "skips": {
+          "insideOrTooClose": 45,
+          "unsupported": 0,
+          "cropped": 0,
+          "occluded": 11
+        },
+        "count": 0,
+        "first": null
+      },
+      {
+        "id": 20,
+        "face": "south-east",
+        "skips": {
+          "insideOrTooClose": 37,
+          "unsupported": 0,
+          "cropped": 12,
+          "occluded": 7
+        },
+        "count": 0,
+        "first": null
+      },
+      {
+        "id": 20,
+        "face": "south-west",
+        "skips": {
+          "insideOrTooClose": 30,
+          "unsupported": 0,
+          "cropped": 12,
+          "occluded": 14
+        },
+        "count": 0,
+        "first": null
+      },
+      {
+        "id": 20,
+        "face": "north-west",
+        "skips": {
+          "insideOrTooClose": 44,
+          "unsupported": 0,
+          "cropped": 0,
+          "occluded": 12
+        },
+        "count": 0,
+        "first": null
+      },
+      {
+        "id": 21,
+        "face": "north-east",
+        "skips": {
+          "insideOrTooClose": 33,
+          "unsupported": 0,
+          "cropped": 10,
+          "occluded": 13
+        },
+        "count": 0,
+        "first": null
+      },
+      {
+        "id": 21,
+        "face": "south-east",
+        "skips": {
+          "insideOrTooClose": 30,
+          "unsupported": 0,
+          "cropped": 15,
+          "occluded": 11
+        },
+        "count": 0,
+        "first": null
+      },
+      {
+        "id": 21,
+        "face": "north-west",
+        "skips": {
+          "insideOrTooClose": 49,
+          "unsupported": 0,
+          "cropped": 0,
+          "occluded": 7
+        },
+        "count": 0,
+        "first": null
+      },
+      {
+        "id": 22,
+        "face": "south-west",
+        "skips": {
+          "insideOrTooClose": 28,
+          "unsupported": 0,
+          "cropped": 15,
+          "occluded": 13
+        },
+        "count": 0,
+        "first": null
+      },
+      {
+        "id": 22,
+        "face": "north-west",
+        "skips": {
+          "insideOrTooClose": 49,
+          "unsupported": 0,
+          "cropped": 0,
+          "occluded": 7
+        },
+        "count": 0,
+        "first": null
+      },
+      {
+        "id": 24,
+        "face": "north-east",
+        "skips": {
+          "insideOrTooClose": 34,
+          "unsupported": 0,
+          "cropped": 12,
+          "occluded": 10
+        },
+        "count": 0,
+        "first": null
+      },
+      {
+        "id": 24,
+        "face": "south-east",
+        "skips": {
+          "insideOrTooClose": 3,
+          "unsupported": 0,
+          "cropped": 11,
+          "occluded": 42
+        },
+        "count": 0,
+        "first": null
+      },
+      {
+        "id": 24,
+        "face": "south-west",
+        "skips": {
+          "insideOrTooClose": 47,
+          "unsupported": 0,
+          "cropped": 0,
+          "occluded": 9
+        },
+        "count": 0,
+        "first": null
+      },
+      {
+        "id": 25,
+        "face": "south-east",
+        "skips": {
+          "insideOrTooClose": 0,
+          "unsupported": 0,
+          "cropped": 14,
+          "occluded": 33
+        },
+        "count": 9,
+        "first": {
+          "eye": [
+            -36.8786752167168,
+            1.7900000035762784,
+            -18.135990218875104
+          ],
+          "aim": [
+            -42.78,
+            3.285,
+            -20.78
+          ],
+          "f": 64,
+          "support": [
+            0.09000000357627858,
+            0.09000000357627858,
+            0.09000000357627858,
+            0.09000000357627869,
+            0.09000000357627869
+          ],
+          "range": 5.45,
+          "degrees": 20,
+          "frames": [
+            [
+              -0.06956833404314802,
+              -0.8006106129218791,
+              0.9828364261672484
+            ],
+            [
+              -0.5381759262965726,
+              -0.048294651701065776,
+              0.9870453527323703
+            ],
+            [
+              -0.394312791226637,
+              0.5404690452015714,
+              0.9865898243861944
+            ],
+            [
+              0.7257058715767002,
+              0.003438404379619198,
+              0.9848726347561694
+            ],
+            [
+              0.30968887916282245,
+              0.6205596298536084,
+              0.985361270580367
+            ]
+          ]
+        }
+      },
+      {
+        "id": 25,
+        "face": "south-west",
+        "skips": {
+          "insideOrTooClose": 51,
+          "unsupported": 0,
+          "cropped": 0,
+          "occluded": 5
+        },
+        "count": 0,
+        "first": null
+      },
+      {
+        "id": 25,
+        "face": "north-west",
+        "skips": {
+          "insideOrTooClose": 38,
+          "unsupported": 0,
+          "cropped": 12,
+          "occluded": 6
+        },
+        "count": 0,
+        "first": null
+      },
+      {
+        "id": 26,
+        "face": "north-east",
+        "skips": {
+          "insideOrTooClose": 0,
+          "unsupported": 8,
+          "cropped": 9,
+          "occluded": 39
+        },
+        "count": 0,
+        "first": null
+      },
+      {
+        "id": 26,
+        "face": "south-east",
+        "skips": {
+          "insideOrTooClose": 0,
+          "unsupported": 8,
+          "cropped": 9,
+          "occluded": 39
+        },
+        "count": 0,
+        "first": null
+      },
+      {
+        "id": 27,
+        "face": "north-east",
+        "skips": {
+          "insideOrTooClose": 38,
+          "unsupported": 0,
+          "cropped": 0,
+          "occluded": 18
+        },
+        "count": 0,
+        "first": null
+      },
+      {
+        "id": 27,
+        "face": "south-east",
+        "skips": {
+          "insideOrTooClose": 31,
+          "unsupported": 0,
+          "cropped": 7,
+          "occluded": 18
+        },
+        "count": 0,
+        "first": null
+      },
+      {
+        "id": 27,
+        "face": "south-west",
+        "skips": {
+          "insideOrTooClose": 0,
+          "unsupported": 0,
+          "cropped": 7,
+          "occluded": 49
+        },
+        "count": 0,
+        "first": null
+      },
+      {
+        "id": 27,
+        "face": "north-west",
+        "skips": {
+          "insideOrTooClose": 0,
+          "unsupported": 0,
+          "cropped": 7,
+          "occluded": 49
+        },
+        "count": 0,
+        "first": null
+      },
+      {
+        "id": 28,
+        "face": "south-west",
+        "skips": {
+          "insideOrTooClose": 34,
+          "unsupported": 0,
+          "cropped": 12,
+          "occluded": 10
+        },
+        "count": 0,
+        "first": null
+      },
+      {
+        "id": 29,
+        "face": "north-east",
+        "skips": {
+          "insideOrTooClose": 35,
+          "unsupported": 0,
+          "cropped": 8,
+          "occluded": 13
+        },
+        "count": 0,
+        "first": null
+      },
+      {
+        "id": 29,
+        "face": "south-east",
+        "skips": {
+          "insideOrTooClose": 41,
+          "unsupported": 0,
+          "cropped": 0,
+          "occluded": 15
+        },
+        "count": 0,
+        "first": null
+      },
+      {
+        "id": 29,
+        "face": "south-west",
+        "skips": {
+          "insideOrTooClose": 0,
+          "unsupported": 0,
+          "cropped": 9,
+          "occluded": 47
+        },
+        "count": 0,
+        "first": null
+      },
+      {
+        "id": 29,
+        "face": "north-west",
+        "skips": {
+          "insideOrTooClose": 0,
+          "unsupported": 0,
+          "cropped": 9,
+          "occluded": 47
+        },
+        "count": 0,
+        "first": null
+      },
+      {
+        "id": 30,
+        "face": "south-west",
+        "skips": {
+          "insideOrTooClose": 44,
+          "unsupported": 0,
+          "cropped": 0,
+          "occluded": 12
+        },
+        "count": 0,
+        "first": null
+      },
+      {
+        "id": 30,
+        "face": "north-west",
+        "skips": {
+          "insideOrTooClose": 30,
+          "unsupported": 0,
+          "cropped": 15,
+          "occluded": 11
+        },
+        "count": 0,
+        "first": null
+      },
+      {
+        "id": 31,
+        "face": "north-east",
+        "skips": {
+          "insideOrTooClose": 47,
+          "unsupported": 0,
+          "cropped": 0,
+          "occluded": 9
+        },
+        "count": 0,
+        "first": null
+      },
+      {
+        "id": 31,
+        "face": "south-east",
+        "skips": {
+          "insideOrTooClose": 0,
+          "unsupported": 0,
+          "cropped": 21,
+          "occluded": 35
+        },
+        "count": 0,
+        "first": null
+      },
+      {
+        "id": 31,
+        "face": "south-west",
+        "skips": {
+          "insideOrTooClose": 0,
+          "unsupported": 0,
+          "cropped": 21,
+          "occluded": 35
+        },
+        "count": 0,
+        "first": null
+      },
+      {
+        "id": 31,
+        "face": "north-west",
+        "skips": {
+          "insideOrTooClose": 0,
+          "unsupported": 0,
+          "cropped": 21,
+          "occluded": 35
+        },
+        "count": 0,
+        "first": null
+      },
+      {
+        "id": 32,
+        "face": "south-west",
+        "skips": {
+          "insideOrTooClose": 0,
+          "unsupported": 0,
+          "cropped": 7,
+          "occluded": 49
+        },
+        "count": 0,
+        "first": null
+      },
+      {
+        "id": 32,
+        "face": "north-west",
+        "skips": {
+          "insideOrTooClose": 47,
+          "unsupported": 0,
+          "cropped": 0,
+          "occluded": 9
+        },
+        "count": 0,
+        "first": null
+      },
+      {
+        "id": 34,
+        "face": "north-east",
+        "skips": {
+          "insideOrTooClose": 0,
+          "unsupported": 0,
+          "cropped": 14,
+          "occluded": 42
+        },
+        "count": 0,
+        "first": null
+      },
+      {
+        "id": 34,
+        "face": "north-west",
+        "skips": {
+          "insideOrTooClose": 51,
+          "unsupported": 0,
+          "cropped": 0,
+          "occluded": 5
+        },
+        "count": 0,
+        "first": null
+      },
+      {
+        "id": 36,
+        "face": "south-east",
+        "skips": {
+          "insideOrTooClose": 27,
+          "unsupported": 0,
+          "cropped": 16,
+          "occluded": 13
+        },
+        "count": 0,
+        "first": null
+      },
+      {
+        "id": 36,
+        "face": "south-west",
+        "skips": {
+          "insideOrTooClose": 41,
+          "unsupported": 0,
+          "cropped": 3,
+          "occluded": 12
+        },
+        "count": 0,
+        "first": null
+      },
+      {
+        "id": 37,
+        "face": "south-east",
+        "skips": {
+          "insideOrTooClose": 41,
+          "unsupported": 0,
+          "cropped": 0,
+          "occluded": 15
+        },
+        "count": 0,
+        "first": null
+      },
+      {
+        "id": 37,
+        "face": "south-west",
+        "skips": {
+          "insideOrTooClose": 48,
+          "unsupported": 0,
+          "cropped": 1,
+          "occluded": 7
+        },
+        "count": 0,
+        "first": null
+      },
+      {
+        "id": 38,
+        "face": "south-west",
+        "skips": {
+          "insideOrTooClose": 43,
+          "unsupported": 0,
+          "cropped": 0,
+          "occluded": 13
+        },
+        "count": 0,
+        "first": null
+      },
+      {
+        "id": 38,
+        "face": "north-west",
+        "skips": {
+          "insideOrTooClose": 15,
+          "unsupported": 0,
+          "cropped": 12,
+          "occluded": 29
+        },
+        "count": 0,
+        "first": null
+      },
+      {
+        "id": 39,
+        "face": "north-east",
+        "skips": {
+          "insideOrTooClose": 50,
+          "unsupported": 0,
+          "cropped": 0,
+          "occluded": 6
+        },
+        "count": 0,
+        "first": null
+      },
+      {
+        "id": 39,
+        "face": "south-east",
+        "skips": {
+          "insideOrTooClose": 0,
+          "unsupported": 1,
+          "cropped": 21,
+          "occluded": 34
+        },
+        "count": 0,
+        "first": null
+      },
+      {
+        "id": 39,
+        "face": "south-west",
+        "skips": {
+          "insideOrTooClose": 0,
+          "unsupported": 0,
+          "cropped": 21,
+          "occluded": 35
+        },
+        "count": 0,
+        "first": null
+      },
+      {
+        "id": 40,
+        "face": "south-east",
+        "skips": {
+          "insideOrTooClose": 0,
+          "unsupported": 1,
+          "cropped": 9,
+          "occluded": 46
+        },
+        "count": 0,
+        "first": null
+      },
+      {
+        "id": 40,
+        "face": "south-west",
+        "skips": {
+          "insideOrTooClose": 0,
+          "unsupported": 1,
+          "cropped": 9,
+          "occluded": 46
+        },
+        "count": 0,
+        "first": null
+      },
+      {
+        "id": 40,
+        "face": "north-west",
+        "skips": {
+          "insideOrTooClose": 46,
+          "unsupported": 0,
+          "cropped": 3,
+          "occluded": 7
+        },
+        "count": 0,
+        "first": null
+      },
+      {
+        "id": 41,
+        "face": "south-east",
+        "skips": {
+          "insideOrTooClose": 0,
+          "unsupported": 3,
+          "cropped": 21,
+          "occluded": 32
+        },
+        "count": 0,
+        "first": null
+      },
+      {
+        "id": 41,
+        "face": "south-west",
+        "skips": {
+          "insideOrTooClose": 0,
+          "unsupported": 1,
+          "cropped": 21,
+          "occluded": 34
+        },
+        "count": 0,
+        "first": null
+      },
+      {
+        "id": 42,
+        "face": "north-east",
+        "skips": {
+          "insideOrTooClose": 9,
+          "unsupported": 6,
+          "cropped": 12,
+          "occluded": 29
+        },
+        "count": 0,
+        "first": null
+      },
+      {
+        "id": 42,
+        "face": "south-east",
+        "skips": {
+          "insideOrTooClose": 9,
+          "unsupported": 6,
+          "cropped": 12,
+          "occluded": 29
+        },
+        "count": 0,
+        "first": null
+      },
+      {
+        "id": 42,
+        "face": "south-west",
+        "skips": {
+          "insideOrTooClose": 8,
+          "unsupported": 0,
+          "cropped": 21,
+          "occluded": 27
+        },
+        "count": 0,
+        "first": null
+      },
+      {
+        "id": 43,
+        "face": "north-east",
+        "skips": {
+          "insideOrTooClose": 0,
+          "unsupported": 8,
+          "cropped": 14,
+          "occluded": 34
+        },
+        "count": 0,
+        "first": null
+      },
+      {
+        "id": 43,
+        "face": "south-east",
+        "skips": {
+          "insideOrTooClose": 0,
+          "unsupported": 8,
+          "cropped": 14,
+          "occluded": 34
+        },
+        "count": 0,
+        "first": null
+      },
+      {
+        "id": 44,
+        "face": "north-east",
+        "skips": {
+          "insideOrTooClose": 3,
+          "unsupported": 7,
+          "cropped": 18,
+          "occluded": 28
+        },
+        "count": 0,
+        "first": null
+      },
+      {
+        "id": 44,
+        "face": "south-east",
+        "skips": {
+          "insideOrTooClose": 0,
+          "unsupported": 7,
+          "cropped": 21,
+          "occluded": 28
+        },
+        "count": 0,
+        "first": null
+      },
+      {
+        "id": 44,
+        "face": "south-west",
+        "skips": {
+          "insideOrTooClose": 0,
+          "unsupported": 3,
+          "cropped": 21,
+          "occluded": 32
+        },
+        "count": 0,
+        "first": null
+      }
+    ]
+  }
+}
