@@ -1,0 +1,338 @@
+{
+  "scope": "Four filled market counters in the west vaults of Lot 35 and four seated flowering trellises at the northeast corner of Lot 41. Matched walking-height Chromium. Source terrain and doors unchanged.",
+  "nativeAssetSHA256": "a44a46cd472c11b2a37b78fbdeda7a6908b6e754af8f4a458a150fb395c0f2f5",
+  "routeProbeSamples": 1929,
+  "canonicalPortraitMatches": true,
+  "geometryTest": {
+    "updated": {
+      "lot35": {
+        "counters": [
+          {
+            "u": -3.56,
+            "produce": 45,
+            "projection": 0.23299999999999998,
+            "feetInStreet": 0
+          },
+          {
+            "u": -1.19,
+            "produce": 45,
+            "projection": 0.23299999999999998,
+            "feetInStreet": 0
+          },
+          {
+            "u": 1.19,
+            "produce": 45,
+            "projection": 0.23299999999999998,
+            "feetInStreet": 0
+          },
+          {
+            "u": 3.56,
+            "produce": 45,
+            "projection": 0.23299999999999998,
+            "feetInStreet": 0
+          }
+        ]
+      },
+      "lot41": {
+        "trellises": [
+          {
+            "center": [
+              -43.53,
+              0.012000000104308128,
+              47.445
+            ],
+            "leafCount": 217,
+            "upperHeight": 3.11,
+            "keepsDoorsClear": true
+          },
+          {
+            "center": [
+              -44.67,
+              0.012000000104308128,
+              47.385
+            ],
+            "leafCount": 217,
+            "upperHeight": 2.46,
+            "keepsDoorsClear": true
+          },
+          {
+            "center": [
+              -41.864999999999995,
+              0.07000000029802311,
+              48.36
+            ],
+            "leafCount": 217,
+            "upperHeight": 2.96,
+            "keepsDoorsClear": true
+          },
+          {
+            "center": [
+              -41.91,
+              0.07000000029802311,
+              58.07
+            ],
+            "leafCount": 217,
+            "upperHeight": 3.26,
+            "keepsDoorsClear": true
+          }
+        ]
+      },
+      "triangles": 52676,
+      "nativeCollisionChanged": false
+    },
+    "clearDoorRays": 100,
+    "seats": {
+      "lot-35-north-west": {
+        "eye": [
+          -97.7175144212722,
+          1.7700000002980232,
+          29.282485578727798
+        ],
+        "aim": [
+          -91.27,
+          3.12,
+          35.73
+        ],
+        "ground": 0.07000000029802322
+      },
+      "lot-41-north-east": {
+        "eye": [
+          -33.818774541671644,
+          1.7700000002980234,
+          42.24619661578395
+        ],
+        "aim": [
+          -41.73,
+          3.12,
+          47.23
+        ],
+        "ground": 0.07000000029802333
+      },
+      "w278-25-south-east": {
+        "eye": [
+          -36.8786752167168,
+          1.7900000035762784,
+          -18.135990218875104
+        ],
+        "aim": [
+          -42.78,
+          3.285,
+          -20.78
+        ],
+        "ground": 0.09000000357627858
+      }
+    },
+    "sourceMeshes": 3025
+  },
+  "scene": {
+    "lot35": {
+      "counters": [
+        {
+          "u": -3.56,
+          "produce": 45,
+          "projection": 0.23299999999999998,
+          "feetInStreet": 0
+        },
+        {
+          "u": -1.19,
+          "produce": 45,
+          "projection": 0.23299999999999998,
+          "feetInStreet": 0
+        },
+        {
+          "u": 1.19,
+          "produce": 45,
+          "projection": 0.23299999999999998,
+          "feetInStreet": 0
+        },
+        {
+          "u": 3.56,
+          "produce": 45,
+          "projection": 0.23299999999999998,
+          "feetInStreet": 0
+        }
+      ]
+    },
+    "lot41": {
+      "trellises": [
+        {
+          "center": [
+            -43.53,
+            0.012000000104308128,
+            47.445
+          ],
+          "leafCount": 217,
+          "upperHeight": 3.11,
+          "keepsDoorsClear": true
+        },
+        {
+          "center": [
+            -44.67,
+            0.012000000104308128,
+            47.385
+          ],
+          "leafCount": 217,
+          "upperHeight": 2.46,
+          "keepsDoorsClear": true
+        },
+        {
+          "center": [
+            -41.864999999999995,
+            0.07000000029802311,
+            48.36
+          ],
+          "leafCount": 217,
+          "upperHeight": 2.96,
+          "keepsDoorsClear": true
+        },
+        {
+          "center": [
+            -41.91,
+            0.07000000029802311,
+            58.07
+          ],
+          "leafCount": 217,
+          "upperHeight": 3.26,
+          "keepsDoorsClear": true
+        }
+      ]
+    },
+    "triangles": 52676,
+    "nativeCollisionChanged": false
+  },
+  "cameraSupport": {
+    "lot-35-north-west": {
+      "eye": [
+        -97.7175144212722,
+        1.7700000002980232,
+        29.282485578727798
+      ],
+      "aim": [
+        -91.27,
+        3.12,
+        35.73
+      ],
+      "ground": 0.07000000029802322
+    },
+    "lot-41-north-east": {
+      "eye": [
+        -33.818774541671644,
+        1.7700000002980234,
+        42.24619661578395
+      ],
+      "aim": [
+        -41.73,
+        3.12,
+        47.23
+      ],
+      "ground": 0.07000000029802333
+    },
+    "w278-25-south-east": {
+      "eye": [
+        -36.8786752167168,
+        1.7900000035762784,
+        -18.135990218875104
+      ],
+      "aim": [
+        -42.78,
+        3.285,
+        -20.78
+      ],
+      "ground": 0.09000000357627858
+    }
+  },
+  "frames": {
+    "lot-35-north-west": {
+      "desktop": {
+        "beforeSHA256": "5616b1fb2e5f8d010a5c97f662b0d87101b53edb558881619332f2a0fee17d5a",
+        "afterSHA256": "7d15a1a0f0d9111f1bc371b814f2e7b4c92daef244bfee0c70e184d9b8a8c9bb",
+        "changedRgbPixels": 5520,
+        "exactRgbUnchanged": false,
+        "bounds": [
+          658,
+          464,
+          884,
+          531
+        ]
+      },
+      "portrait": {
+        "beforeSHA256": "6f10c0a8b957cafcb5b6676b0d41d95be1784b273629a37647ed6b414734253d",
+        "afterSHA256": "59809a77488148779de98692f3312c9dcb11463fb56faa5ff21944d21f09b280",
+        "changedRgbPixels": 4690,
+        "exactRgbUnchanged": false,
+        "bounds": [
+          0,
+          475,
+          389,
+          545
+        ]
+      }
+    },
+    "lot-41-north-east": {
+      "desktop": {
+        "beforeSHA256": "8be444e42f894d7c197de4cb3f12ad2c5d01ef14b815688a5dc7d523565d2d62",
+        "afterSHA256": "cfa22d5379668227f9da51e042b0a26a40d3b5665288f3ef2cf0f39de2f817ba",
+        "changedRgbPixels": 13499,
+        "exactRgbUnchanged": false,
+        "bounds": [
+          260,
+          379,
+          694,
+          561
+        ]
+      },
+      "portrait": {
+        "beforeSHA256": "10ec42520092c633954a39cad2e51dba38edb069069dc9a4783b4aa7552dce6d",
+        "afterSHA256": "8bb531b452b1a3ded2bd222dcdbe5356e739da093b1b260e5efb2e94421f2595",
+        "changedRgbPixels": 9272,
+        "exactRgbUnchanged": false,
+        "bounds": [
+          105,
+          389,
+          242,
+          576
+        ]
+      }
+    },
+    "w278-25-south-east": {
+      "desktop": {
+        "beforeSHA256": "3a54d66d0968344adaceb4f805f2823c9581b156807961c841db83999325ba0b",
+        "afterSHA256": "3a54d66d0968344adaceb4f805f2823c9581b156807961c841db83999325ba0b",
+        "changedRgbPixels": 0,
+        "exactRgbUnchanged": true,
+        "bounds": null
+      },
+      "portrait": {
+        "beforeSHA256": "384f2e6588e6b01668268bea5414d789a48a47627c6e08eed040f0dc4140c815",
+        "afterSHA256": "384f2e6588e6b01668268bea5414d789a48a47627c6e08eed040f0dc4140c815",
+        "changedRgbPixels": 0,
+        "exactRgbUnchanged": true,
+        "bounds": null
+      }
+    }
+  },
+  "regrades": [
+    {
+      "lot": "W0b-LOT-35",
+      "facet": "north-west",
+      "key": "lot-35-north-west",
+      "before": 4.0,
+      "after": 4.2,
+      "reason": "Shallow timber counters bring dyed cloth and colored baskets forward into the existing stone arches. Stock reads much better at phone distance, but the shadowed upper face and wide empty street still dominate desktop."
+    },
+    {
+      "lot": "W0b-LOT-41",
+      "facet": "north-east",
+      "key": "lot-41-north-east",
+      "before": 4.0,
+      "after": 4.3,
+      "reason": "Flowering trellises break the street-level stone wall into smaller bays, readable in the phone crop. The approach paving is still uniform and the glazed loft is unchanged."
+    }
+  ],
+  "coverage": {
+    "total": 426,
+    "belowFive": 252,
+    "ungraded": 174,
+    "cleared": 0
+  }
+}
