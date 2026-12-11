@@ -1,0 +1,266 @@
+{
+  "scope": "Added a shallow timber loading hoist at Exchange and a stepped stone kiln bank on the outer side of Movers Bend. Render-only forms outside native traversal. Matched walking-height staged Chromium.",
+  "nativeAssetSHA256": "a44a46cd472c11b2a37b78fbdeda7a6908b6e754af8f4a458a150fb395c0f2f5",
+  "routeProbeSamples": 1929,
+  "canonicalPortraitMatches": true,
+  "geometryTest": {
+    "receipt": {
+      "landmarks": [
+        {
+          "name": "Exchange lifting bay",
+          "x": -89.75,
+          "z": 21.31,
+          "yaw": 3.141592653589793,
+          "width": 1.56,
+          "depth": 1.2,
+          "support": [
+            0.012,
+            0.012,
+            0.012
+          ],
+          "draw": {
+            "limestone": 228,
+            "oak": 188,
+            "iron": 60,
+            "linen": 576,
+            "tile": 84
+          }
+        },
+        {
+          "name": "Movers kiln bank",
+          "x": -79,
+          "z": -95.8,
+          "yaw": -0.11,
+          "width": 8.2,
+          "depth": 3.1,
+          "support": [
+            0,
+            0,
+            0.06,
+            0,
+            0,
+            0.06,
+            0,
+            0,
+            0.06,
+            0,
+            0.09,
+            0.09,
+            0,
+            0.09,
+            0.09
+          ],
+          "draw": {
+            "limestone": 2404,
+            "oak": 80
+          }
+        }
+      ],
+      "nativeWalkMeshUnchanged": true
+    },
+    "seats": {
+      "exchange33-north-west": {
+        "eye": [
+          -96,
+          1.77,
+          17
+        ],
+        "ground": 0.07000000029802322
+      },
+      "movers-trade-bend": {
+        "eye": [
+          -94.6,
+          1.76,
+          -77.1
+        ],
+        "ground": 0.09000000357627869
+      },
+      "town-park": {
+        "eye": [
+          -95.12,
+          1.77,
+          46.55
+        ],
+        "ground": 0.07000000029802322
+      }
+    },
+    "minimumHaulRoadOffset": 4.393494458474906,
+    "clearanceRays": 230,
+    "recessRays": 18,
+    "nativeMeshIdentities": 3025
+  },
+  "scene": {
+    "landmarks": [
+      {
+        "name": "Exchange lifting bay",
+        "x": -89.75,
+        "z": 21.31,
+        "yaw": 3.141592653589793,
+        "width": 1.56,
+        "depth": 1.2,
+        "support": [
+          0.012,
+          0.012,
+          0.012
+        ],
+        "draw": {
+          "limestone": 228,
+          "oak": 188,
+          "iron": 60,
+          "linen": 576,
+          "tile": 84
+        }
+      },
+      {
+        "name": "Movers kiln bank",
+        "x": -79,
+        "z": -95.8,
+        "yaw": -0.11,
+        "width": 8.2,
+        "depth": 3.1,
+        "support": [
+          0,
+          0,
+          0.06,
+          0,
+          0,
+          0.06,
+          0,
+          0,
+          0.06,
+          0,
+          0.09,
+          0.09,
+          0,
+          0.09,
+          0.09
+        ],
+        "draw": {
+          "limestone": 2404,
+          "oak": 80
+        }
+      }
+    ],
+    "nativeWalkMeshUnchanged": true
+  },
+  "cameraSupport": {
+    "exchange33-north-west": {
+      "eye": [
+        -96,
+        1.77,
+        17
+      ],
+      "ground": 0.07000000029802322
+    },
+    "movers-trade-bend": {
+      "eye": [
+        -94.6,
+        1.76,
+        -77.1
+      ],
+      "ground": 0.09000000357627869
+    },
+    "town-park": {
+      "eye": [
+        -95.12,
+        1.77,
+        46.55
+      ],
+      "ground": 0.07000000029802322
+    }
+  },
+  "frames": {
+    "exchange33-north-west": {
+      "desktop": {
+        "beforeSHA256": "02dedceb3b6305c1300da94ab20890e1fb29e7deb3e6c3e7959aa06e36225c3a",
+        "afterSHA256": "2a368fa1bb3a6549a7f8076465994f2c2c1e8f21abf995fc172d6066f3dd379d",
+        "changedRgbPixels": 25331,
+        "exactRgbUnchanged": false,
+        "bounds": [
+          642,
+          285,
+          781,
+          614
+        ]
+      },
+      "portrait": {
+        "beforeSHA256": "057522dd426a534cd0471c41ce5578f38b33945e9634aee46231bc5322a20dfc",
+        "afterSHA256": "edf8b3f5259869d60c17b747261ee6f58998bd7793b47263408fe50c6e54be90",
+        "changedRgbPixels": 26759,
+        "exactRgbUnchanged": false,
+        "bounds": [
+          197,
+          293,
+          340,
+          631
+        ]
+      }
+    },
+    "movers-trade-bend": {
+      "desktop": {
+        "beforeSHA256": "6f9a84ddc84269de2d014ccc1fd3dfef236ad100d35c961d9f3e9a64ec42ee86",
+        "afterSHA256": "6dccaa5af045af439177e7796a6daf4f59a4f7dede8e3f92442d1bcd1b138fc3",
+        "changedRgbPixels": 23081,
+        "exactRgbUnchanged": false,
+        "bounds": [
+          125,
+          252,
+          630,
+          430
+        ]
+      },
+      "portrait": {
+        "beforeSHA256": "68d42348ad14d9c62221d776a0824c31ec1cf81cfcd8363400d76577bab4a3b7",
+        "afterSHA256": "0ff694eb0897e21d8799a3fc857bd71ed0e3ae2f746f357ddd2982089cc65fa6",
+        "changedRgbPixels": 18951,
+        "exactRgbUnchanged": false,
+        "bounds": [
+          0,
+          259,
+          185,
+          431
+        ]
+      }
+    },
+    "town-park": {
+      "desktop": {
+        "beforeSHA256": "893165df887161a895d2cbdbad041f676f5539bb517e170ba9affb75a4428577",
+        "afterSHA256": "893165df887161a895d2cbdbad041f676f5539bb517e170ba9affb75a4428577",
+        "changedRgbPixels": 0,
+        "exactRgbUnchanged": true,
+        "bounds": null
+      },
+      "portrait": {
+        "beforeSHA256": "7372ab9fbd03f6f3b983587684739df297b1454246a8f4835b1cbbba811df694",
+        "afterSHA256": "7372ab9fbd03f6f3b983587684739df297b1454246a8f4835b1cbbba811df694",
+        "changedRgbPixels": 0,
+        "exactRgbUnchanged": true,
+        "bounds": null
+      }
+    }
+  },
+  "regrades": [
+    {
+      "lot": "W0b-LOT-33",
+      "facet": "north-west",
+      "key": "exchange33-north-west",
+      "before": 4.0,
+      "after": 4.2,
+      "reason": "The stone bearings and lifting gear turn the blank corner into a working bay in both crops; the long approach and surrounding wall finishes still read flat."
+    },
+    {
+      "lot": "W0b-GATE-MOVERS",
+      "facet": "trade-road bend",
+      "key": "movers-trade-bend",
+      "before": 4.0,
+      "after": 4.3,
+      "reason": "Deep kiln mouths and two stepped stacks replace the empty horizon; at phone width the larger stack sits near the crop edge and the bare haul road still dominates."
+    }
+  ],
+  "coverage": {
+    "total": 426,
+    "belowFive": 234,
+    "ungraded": 192,
+    "cleared": 0
+  }
+}

@@ -2291,3 +2291,9 @@ posts in the footways and no edits to the original doors or collision.
 Run `node demos/west-town-breadth/street-weather-rooms-test.mjs` to check
 roof coverage, native supports and door/lane clearances.
 `street-weather-rooms-proof.json` records the walking comparisons.
+
+### W274: two trade landmarks (`&trade-route-landmarks`)
+
+This opt-in Three.js review adds a timber lifting bay with stepped stone piers on the Exchange's north face (lot 33) and a pair of deep kiln cells at the Movers Gate bend. The vault mouths are cut out of the stone mass rather than painted on; the chimney tops break the skyline. Neither generator alters terrain, the source GLB, navigation, or deployment. The lifting bay is visual only, not an interactable cargo lift.
+
+Reproduce at the `exchange33-north-west` and `movers-trade-bend` cameras with identical preceding review flags. `town-park` is the unchanged control. Run `node demos/west-town-breadth/trade-route-landmarks-test.mjs` with the demo's pinned Three.js dependency installed. See `trade-route-landmarks-proof.json` for matched capture hashes, observed framing limits, and coverage.
