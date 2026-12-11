@@ -2328,3 +2328,6 @@ With the joined town review flags enabled, add `&seated-work-streets`. This proj
 
 ### W281: Cross Lane and Park Gate stonework
 With the joined town review flags enabled, add `&cross-and-park-stonework`. At Cross Lane, fitted stone flags follow a shallow central runoff joint. At Park Gate, the apron folds through the entrance and four battered stone footings tie into the curtain outside the 12.2-metre clear gateway. The source terrain and route are unchanged. Run `node cross-and-park-stonework-test.mjs` with the review's Three.js dependencies to check floor samples and the open gate span.
+
+### W282: Park grove and Farrier weather roof
+Add `&park-grove-farrier-roof` to the joined town review. Two Park garden beds exchange their original trees for a mix of fuller canopies, tapered branches and low planted banks. At Farrier, a shallow tiled shelter wraps the working corner on stone seats and timber brackets. The roof has no new ground posts. Run `node park-grove-farrier-roof-test.mjs` with the review's Three.js dependencies to verify scope, source terrain and unobstructed door rays. The archived Lot 18 corner pose is now directly available as `lot-18-south-east`.

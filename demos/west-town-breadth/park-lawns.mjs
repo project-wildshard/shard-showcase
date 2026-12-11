@@ -15,7 +15,7 @@ const color=[
  ['#697a47','#897c44','#9b8a4b','#708650','#878e51','#a18c52']
 ].map(xs=>xs.map(x=>new T.Color(x)));
 const stone=new T.Color('#8a8572'),soilColor=new T.Color('#66604a'),bark=new T.Color('#665640');
-export function landscapeParkLawns({scene,floorY}){
+export function landscapeParkLawns({scene,floorY,renewBeds=null}){
  const rock=[],wood=[],soils=[],leafPos=[],leafClr=[],receipt=[];
  const shade=(g,c)=>{
   const q=g.index?g.toNonIndexed():g;if(q!==g)g.dispose();
@@ -40,15 +40,17 @@ export function landscapeParkLawns({scene,floorY}){
   return y;
  };
  for(const p of beds){
-  const painted=[],live=[];
+  const painted=[],live=[];let edgeStones=0;
+  const renew=renewBeds?.has(p.name);
   for(let i=0;i<36;i++){
    const k=i+p.seed*7,angle=i*Math.PI*2/36,w=.94+.055*Math.sin(angle*3+p.seed)+.04*wave(k);
    const x=p.x+p.rx*w*Math.cos(angle),z=p.z+p.rz*w*Math.sin(angle),y=safe(x,z);
    if(y===null)continue;
    painted.push([x,y,z]);
+   if(renew&&![2,3,14,24,25,32].includes(i))continue;
    const g=new T.IcosahedronGeometry(1,1)
     .scale(.29+.24*wave(k+18),.115+.065*wave(k+12),.23+.16*wave(k+27)).rotateY(angle).translate(x,y+.047,z);
-   rock.push(shade(g,stone.clone().multiplyScalar(.79+.34*wave(k+26))));
+   rock.push(shade(g,stone.clone().multiplyScalar(.79+.34*wave(k+26))));edgeStones++;
   }
   if(painted.length!==36)throw Error('Planted shoulder needs continuous original ground: '+p.name);
   const pts=[],tints=[],edges=[];
@@ -66,7 +68,7 @@ export function landscapeParkLawns({scene,floorY}){
   }
   const g=new T.BufferGeometry().setAttribute('position',new T.Float32BufferAttribute(pts,3)).setAttribute('color',new T.Float32BufferAttribute(tints,3)).setIndex(edges);
   g.computeVertexNormals();soils.push(g.toNonIndexed());g.dispose();
-  for(const [x,z,h] of p.trees){
+  for(const [x,z,h] of (renew?[]:p.trees)){
    const yy=safe(x,z);if(yy===null||Math.abs(x+95)-h*.55<5.1)throw Error('Tree crown obstructs the established centre run');
    const id=p.seed*431+x*5.3+z*13.6,root=V(x,yy,z);
    const elbow=V(x-.20+h*.06,yy+h*.37,z+.16),fork=V(x+.11,yy+h*.68,z-.15);
@@ -91,7 +93,7 @@ export function landscapeParkLawns({scene,floorY}){
    leaf(green,x,y+rise*.56,z,spread,rise*.69,a,.059,k);
    leaf(green.clone().multiplyScalar(.84),x+.08,y+rise*.49,z+.04,spread,rise*.51,a+1.66,.031,k+4);
   }
-  receipt.push({name:p.name,center:[p.x,p.z],extent:[p.rx,p.rz],edgeStones:painted.length,trees:live,excludedCentreHalfWidth:5.9});
+  receipt.push({name:p.name,center:[p.x,p.z],extent:[p.rx,p.rz],edgeStones,trees:live,excludedCentreHalfWidth:5.9});
  }
  const group=new T.Group();group.name='Park orchard and rest garden shoulders';
  let triangles=0;
