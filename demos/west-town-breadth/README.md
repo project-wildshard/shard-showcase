@@ -2422,3 +2422,21 @@ scene's 1,929 original route checks are covered in
 ```sh
 node demos/west-town-breadth/range-park-workends-test.mjs
 ```
+
+### W292: Park and West limestone cuttings
+
+Add `&approach-cuttings` to the cumulative W291 review. Two offset rock
+banks outside each gate replace part of the flat meadow silhouette. Each
+cutting follows its own height profile and transitions from exposed stone
+to turf in a contiguous Three.js mesh. Original terrain, threshold
+elevations, road, and collision remain untouched. The art is a visual
+background on the signed approaches, not new climbable ground.
+
+The test samples the original GLB under the fixed walking cameras and
+checks 1,833 cross-road rays against the new geometry. The comparison
+keeps the separate joined-town 1,929 route probes and unchanged Movers
+and Market control views. See `approach-cuttings-proof.json` for both layouts.
+
+```sh
+node demos/west-town-breadth/approach-cuttings-test.mjs
+```

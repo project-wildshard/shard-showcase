@@ -1,0 +1,373 @@
+{
+  "rejectedFirstStudy": {
+    "reason": "The continuous thin bedding lines made the landforms read like contour maps. The broad south bank also concealed the tower base. Selected broken strata and a lower, shorter south bank.",
+    "frames": {
+      "park-out": {
+        "desktop": {
+          "sha256": "2078a530edebd8f0b16dcf0dbab5e578e2191302cd5633a77a352ddc4ca8e6be",
+          "changedRgbPixels": 18066
+        },
+        "portrait": {
+          "sha256": "f6e89f9226b884976a0ef38354e5e32aafce1d07a406b7f4eae8142a60391f19",
+          "changedRgbPixels": 3602
+        }
+      },
+      "west-out": {
+        "desktop": {
+          "sha256": "61f8bd41fe72d3efb165fe58b19608b8062c7680f6863a1224485a8c7aa902cf",
+          "changedRgbPixels": 34332
+        },
+        "portrait": {
+          "sha256": "2c68a00ac509ee40a500670658700f241f595553d347ace8d3eaf10f9fadffa9",
+          "changedRgbPixels": 8000
+        }
+      }
+    }
+  },
+  "scope": "Four fitted limestone and soil banks around the Park and West outings. The original terrain, road and collision stay intact. Matched walking-height browser review.",
+  "nativeAssetSHA256": "a44a46cd472c11b2a37b78fbdeda7a6908b6e754af8f4a458a150fb395c0f2f5",
+  "routeProbeSamples": 1929,
+  "canonicalPortraitMatches": true,
+  "geometryTest": {
+    "report": {
+      "sections": [
+        {
+          "id": "park-west",
+          "run": 33,
+          "minOffset": 7.7366373502014545,
+          "maxRise": 5.149041443323269,
+          "triangles": 3346,
+          "protectedNodes": 84,
+          "missingNodes": 0
+        },
+        {
+          "id": "park-east",
+          "run": 39,
+          "minOffset": 7.673227584997257,
+          "maxRise": 4.994053396518918,
+          "triangles": 3130,
+          "protectedNodes": 0,
+          "missingNodes": 91
+        },
+        {
+          "id": "west-north",
+          "run": 40,
+          "minOffset": 7.04888016081045,
+          "maxRise": 3.7538279877324343,
+          "triangles": 3510,
+          "protectedNodes": 0,
+          "missingNodes": 0
+        },
+        {
+          "id": "west-south",
+          "run": 34,
+          "minOffset": 7.0802339309574895,
+          "maxRise": 3.735352343319586,
+          "triangles": 2778,
+          "protectedNodes": 0,
+          "missingNodes": 325
+        }
+      ],
+      "collisionChanged": false,
+      "nativeGroundChanged": false,
+      "roadGuardMeshCount": 449
+    },
+    "profiles": [
+      {
+        "id": "park-west",
+        "supportedIndices": 10038
+      },
+      {
+        "id": "park-east",
+        "supportedIndices": 9390
+      },
+      {
+        "id": "west-north",
+        "supportedIndices": 10530
+      },
+      {
+        "id": "west-south",
+        "supportedIndices": 8334
+      }
+    ],
+    "seats": {
+      "park-out": {
+        "eye": [
+          -95.2,
+          1.7,
+          54.2
+        ],
+        "aim": [
+          -94,
+          2.35,
+          75
+        ],
+        "ground": 0.07000000029802322
+      },
+      "west-out": {
+        "eye": [
+          -120,
+          1.7,
+          0
+        ],
+        "aim": [
+          -138,
+          2.5,
+          0
+        ],
+        "ground": 0.0560000017285347
+      },
+      "west-in": {
+        "eye": [
+          -132,
+          1.7,
+          0.8
+        ],
+        "aim": [
+          -111,
+          2.5,
+          -0.2
+        ],
+        "ground": 0.0560000017285347
+      },
+      "movers-out": {
+        "eye": [
+          -95,
+          1.7,
+          -52
+        ],
+        "aim": [
+          -95,
+          2.8,
+          -72
+        ],
+        "ground": 0.07000000029802322
+      }
+    },
+    "clearRoutes": 1833,
+    "nativeMeshes": 3025
+  },
+  "scene": {
+    "sections": [
+      {
+        "id": "park-west",
+        "run": 33,
+        "minOffset": 7.7366373502014545,
+        "maxRise": 5.149041443323269,
+        "triangles": 3346,
+        "protectedNodes": 84,
+        "missingNodes": 0
+      },
+      {
+        "id": "park-east",
+        "run": 39,
+        "minOffset": 7.673227584997257,
+        "maxRise": 4.994053396518918,
+        "triangles": 3130,
+        "protectedNodes": 0,
+        "missingNodes": 91
+      },
+      {
+        "id": "west-north",
+        "run": 40,
+        "minOffset": 7.04888016081045,
+        "maxRise": 3.7538279877324343,
+        "triangles": 3510,
+        "protectedNodes": 0,
+        "missingNodes": 0
+      },
+      {
+        "id": "west-south",
+        "run": 34,
+        "minOffset": 7.0802339309574895,
+        "maxRise": 3.735352343319586,
+        "triangles": 2778,
+        "protectedNodes": 0,
+        "missingNodes": 325
+      }
+    ],
+    "collisionChanged": false,
+    "nativeGroundChanged": false,
+    "roadGuardMeshCount": 449
+  },
+  "cameraSupport": {
+    "park-out": {
+      "eye": [
+        -95.2,
+        1.7,
+        54.2
+      ],
+      "aim": [
+        -94,
+        2.35,
+        75
+      ],
+      "ground": 0.07000000029802322
+    },
+    "west-out": {
+      "eye": [
+        -120,
+        1.7,
+        0
+      ],
+      "aim": [
+        -138,
+        2.5,
+        0
+      ],
+      "ground": 0.0560000017285347
+    },
+    "west-in": {
+      "eye": [
+        -132,
+        1.7,
+        0.8
+      ],
+      "aim": [
+        -111,
+        2.5,
+        -0.2
+      ],
+      "ground": 0.0560000017285347
+    },
+    "movers-out": {
+      "eye": [
+        -95,
+        1.7,
+        -52
+      ],
+      "aim": [
+        -95,
+        2.8,
+        -72
+      ],
+      "ground": 0.07000000029802322
+    }
+  },
+  "frames": {
+    "park-out": {
+      "desktop": {
+        "beforeSHA256": "1efdea4ce5e150dc16f1f1a59175b100b5dee5cb9478577731b079a30af79fc9",
+        "afterSHA256": "6d32ac4bdf0f48a1a239f42b5ccdf9355e4daf4ce1402c1759e58c926477b859",
+        "changedRgbPixels": 18169,
+        "exactRgbUnchanged": false,
+        "bounds": [
+          226,
+          349,
+          1148,
+          430
+        ]
+      },
+      "portrait": {
+        "beforeSHA256": "2ec219748618beccda3ad86efce539b0933dbc278abdcc6f8922fc2684bc125f",
+        "afterSHA256": "11ef252659871723f6b00913844d70c7e4eb28ed77bdc9b1159bf6b1eff03ce8",
+        "changedRgbPixels": 3743,
+        "exactRgbUnchanged": false,
+        "bounds": [
+          0,
+          359,
+          389,
+          441
+        ]
+      }
+    },
+    "west-out": {
+      "desktop": {
+        "beforeSHA256": "a30860b6e5d8a5d3c8b77aa89087c3b0ae92d1935e4b448e5ee8df948d3d0163",
+        "afterSHA256": "5846a11bc58ced468d566b61306c4ec3729cfbc2aea9c2afd102a9f0b8adc08f",
+        "changedRgbPixels": 25032,
+        "exactRgbUnchanged": false,
+        "bounds": [
+          245,
+          362,
+          1079,
+          444
+        ]
+      },
+      "portrait": {
+        "beforeSHA256": "f340f91e0941bdfbde6a5a50d7b3ba2dad897b3256a2ece4974cc302427c35ab",
+        "afterSHA256": "0a3d202fce9c4db9834e24d56d5e7b77fe487d539d1fb5fef936807717859c9c",
+        "changedRgbPixels": 6005,
+        "exactRgbUnchanged": false,
+        "bounds": [
+          0,
+          386,
+          389,
+          447
+        ]
+      }
+    },
+    "west-in": {
+      "desktop": {
+        "beforeSHA256": "b89299ab81326f8dd814e56d7be160debfc98ef19f120c9e4387776ac8e5374a",
+        "afterSHA256": "b89299ab81326f8dd814e56d7be160debfc98ef19f120c9e4387776ac8e5374a",
+        "changedRgbPixels": 0,
+        "exactRgbUnchanged": true,
+        "bounds": null
+      },
+      "portrait": {
+        "beforeSHA256": "2fea9cd6bc419a911c536b0397b31efe1b0195f5a949f6ca2efa5fdae29469da",
+        "afterSHA256": "2fea9cd6bc419a911c536b0397b31efe1b0195f5a949f6ca2efa5fdae29469da",
+        "changedRgbPixels": 0,
+        "exactRgbUnchanged": true,
+        "bounds": null
+      }
+    },
+    "movers-out": {
+      "desktop": {
+        "beforeSHA256": "2f7db9710867ac42e4ce1b848a89cd185ecf34992621445ef041cb59b9dea2a6",
+        "afterSHA256": "2f7db9710867ac42e4ce1b848a89cd185ecf34992621445ef041cb59b9dea2a6",
+        "changedRgbPixels": 0,
+        "exactRgbUnchanged": true,
+        "bounds": null
+      },
+      "portrait": {
+        "beforeSHA256": "df17d5f0b1060ade3fe7d96680e6ba8bd2a9c499ec55a15c02318e6aeab769f4",
+        "afterSHA256": "df17d5f0b1060ade3fe7d96680e6ba8bd2a9c499ec55a15c02318e6aeab769f4",
+        "changedRgbPixels": 0,
+        "exactRgbUnchanged": true,
+        "bounds": null
+      }
+    },
+    "w278-25-south-east": {
+      "desktop": {
+        "beforeSHA256": "3a54d66d0968344adaceb4f805f2823c9581b156807961c841db83999325ba0b",
+        "afterSHA256": "3a54d66d0968344adaceb4f805f2823c9581b156807961c841db83999325ba0b",
+        "changedRgbPixels": 0,
+        "exactRgbUnchanged": true,
+        "bounds": null
+      },
+      "portrait": {
+        "beforeSHA256": "384f2e6588e6b01668268bea5414d789a48a47627c6e08eed040f0dc4140c815",
+        "afterSHA256": "384f2e6588e6b01668268bea5414d789a48a47627c6e08eed040f0dc4140c815",
+        "changedRgbPixels": 0,
+        "exactRgbUnchanged": true,
+        "bounds": null
+      }
+    }
+  },
+  "regrades": [
+    {
+      "lot": "W0b-GATE-PARK",
+      "facet": "inside approach",
+      "key": "park-out",
+      "before": 4.1,
+      "after": 4.1,
+      "reason": "The earth banks sit under the tree line, but most of the landform falls at the phone crop edges; the road still disappears into an empty horizon."
+    },
+    {
+      "lot": "W0b-GATE-WEST",
+      "facet": "inside approach",
+      "key": "west-out",
+      "before": 4.7,
+      "after": 4.7,
+      "reason": "The bank silhouettes make a more continuous middle ground in both layouts. They do not resolve the unfinished distant hillside or the road's abrupt fading at player height."
+    }
+  ],
+  "coverage": {
+    "total": 426,
+    "belowFive": 254,
+    "ungraded": 172,
+    "cleared": 0
+  }
+}
