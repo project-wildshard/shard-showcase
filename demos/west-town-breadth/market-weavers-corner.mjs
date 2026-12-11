@@ -4,7 +4,7 @@ const C=s=>new T.Color(s),V=([x,y])=>new T.Vector2(x,y);
 const rand=k=>{const z=Math.sin(k*79.123+.51)*43758.5453;return z-Math.floor(z);};
 const rectangle=(a,b,y,h)=>[[a,y],[b,y],[b,h],[a,h]];
 
-export function buildMarketWeaversCorner({d,t,w,side,holes,prism,surf}){
+export function buildMarketWeaversCorner({d,t,w,side,holes,prism,surf,lowerOnly=false}){
  const north=side==='north',salt=north?1708:528;
  if(!north&&side!=='west')throw Error('Unsupported weavers street face');
  if(Math.abs(w-(north?13.12:12.12))>.017)throw Error('Weavers lot width changed');
@@ -16,7 +16,7 @@ export function buildMarketWeaversCorner({d,t,w,side,holes,prism,surf}){
   f:Math.min(...poly.map(([,y])=>y)),h:Math.max(...poly.map(([,y])=>y)),
   poly,
  }));
- if(slot.length!==(north?7:8)||slot.filter(q=>q.h<y0).length!==(north?1:2))throw Error('New plinth would cross an original aperture');
+ if(slot.length!==(lowerOnly?1:north?7:8)||slot.filter(q=>q.h<y0).length!==(north?1:2))throw Error('New plinth would cross an original aperture');
  const cast=(m,path,a,b,col)=>d.add(m,prism(path,a,b),col,t,.021);
  const box=(m,x,y,z,a,b,c,col)=>d.box(m,a,b,c,x,y,z,col,t);
  const spans=(a,b,y,h,margin)=>{
@@ -35,7 +35,7 @@ export function buildMarketWeaversCorner({d,t,w,side,holes,prism,surf}){
  // A visibly load-bearing limestone ground storey and a recessed warm
  // loft skin. Glazing, door and lintel seats remain the original ones.
  panel(.013,y0,.017,-.067,'limestone',mortar);
- panel(y0,y2,.031,-.038,'plaster',limed);
+ if(!lowerOnly)panel(y0,y2,.031,-.038,'plaster',limed);
  let stones=0,studs=0,slates=0;
  const ys=[.023,.271,.529,.830,1.13,1.39,1.67,1.97,2.23,2.52,2.84,3.105,3.31];
  for(let j=0;j<ys.length-1;j++){
@@ -52,6 +52,7 @@ export function buildMarketWeaversCorner({d,t,w,side,holes,prism,surf}){
    x=r+.012;
   }
  }
+ if(lowerOnly)return {side,stones,lowerOpenings:1};
  for(const [j,ht] of [y0,y1,y2].entries()){
   box('oak',0,ht,.133,w-.039,j===0?.225:.149,.264,oak.clone().multiplyScalar(j===0?.81:.97));
  }

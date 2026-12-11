@@ -1,3 +1,4 @@
+import {buildTwoOpenWorkwalls} from "./two-open-workwalls.mjs";
 import {buildMarketRoofHall} from './market-roof-halls.mjs';
 import {buildMarketWeaversCorner} from './market-weavers-corner.mjs';
 import {carveNorthServiceGallery} from './north-service-gallery.mjs';
@@ -101,7 +102,7 @@ function keyFace(d,e,side,w,h,t,corner=false){
  const cornerBuild=corner?buildMarketWeaversCorner({d,t,w,side,holes:slots.map(polygon),prism,surf}):null;
  return {...(cornerBuild?{cornerBuild}:{}),closedDeepOpenings:slots.length,cutFoundationBlocks:fitted,centreDoor:wantsDoor};
 }
-export function rebuildMarketHouseReturns({scene,base,lots,floorY,eastGrounding=false,eastWeaversJetty=false,northServiceGallery=false,marketWeaversCorner=false,marketRoofHalls=false}){
+export function rebuildMarketHouseReturns({scene,base,lots,floorY,eastGrounding=false,eastWeaversJetty=false,northServiceGallery=false,marketWeaversCorner=false,marketRoofHalls=false,openWorkwalls=false}){
  const groups=new Map(),root=new T.Group(),result=[],access=[];
  root.name='Market-side pair of repaired house returns';
  base.traverse(o=>{
@@ -122,6 +123,8 @@ export function rebuildMarketHouseReturns({scene,base,lots,floorY,eastGrounding=
    else if(northServiceGallery&&e.id===25&&side==='north')faces.push({side,...carveNorthServiceGallery({d,t,w:width,h:l.h,s:e,prism,surf,frontWall})});
    else if(marketWeaversCorner&&e.id===23&&side==='west'){
     faces.push({side,...d.preserveShading(count=>keyFace(count,e,side,width,l.h,t),()=>keyFace(d,e,side,width,l.h,t,true))});
+   }else if(openWorkwalls&&e.id===23&&side==="north"){
+    faces.push({side,...d.preserveShading(count=>frontWall(count,width,l.h,t,e,{doors:true,back:true}),()=>buildTwoOpenWorkwalls({d,t,w:width,h:l.h,s:e,face:side,frontWall,prism,surf}))});
    }else if(marketWeaversCorner&&e.id===23&&side==='north'){
     let cornerBuild;
     d.preserveShading(count=>frontWall(count,width,l.h,t,e,{doors:true,back:true}),()=>frontWall(d,width,l.h,t,e,{doors:true,back:true,

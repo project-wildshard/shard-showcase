@@ -2297,3 +2297,11 @@ roof coverage, native supports and door/lane clearances.
 This opt-in Three.js review adds a timber lifting bay with stepped stone piers on the Exchange's north face (lot 33) and a pair of deep kiln cells at the Movers Gate bend. The vault mouths are cut out of the stone mass rather than painted on; the chimney tops break the skyline. Neither generator alters terrain, the source GLB, navigation, or deployment. The lifting bay is visual only, not an interactable cargo lift.
 
 Reproduce at the `exchange33-north-west` and `movers-trade-bend` cameras with identical preceding review flags. `town-park` is the unchanged control. Run `node demos/west-town-breadth/trade-route-landmarks-test.mjs` with the demo's pinned Three.js dependency installed. See `trade-route-landmarks-proof.json` for matched capture hashes, observed framing limits, and coverage.
+
+### W275: open working elevations and a portrait preflight
+
+`&two-open-workwalls` replaces the upper north elevation of lot 23 (Weavers) with a recessed drying room and the upper south elevation of lot 34 (Pump House) with two true arch inlets. The timber spans and masonry jambs are built into the wall. Existing roof and center doorway axes stay in place. These are review-only changes; floors, colliders, and the original GLB remain unchanged.
+
+Use `&portrait-facade-preflight` on the joined walk to expose `window.preflightPortraitFacades([[23, "north"], [34, "south"]])`. For each surveyed cardinal face, the preflight tests a five-point walking-height support pad, then projects the center threshold, two midwall points, and the center eave into a fixed 390 × 760 camera at 64° vertical FOV. For seats that fit, it tests all four lines against the rendered town, ignoring only the last 0.72 m to accommodate the inset skin. Counts distinguish unsupported ground, blocked points, and crop failures; accepted seats are candidates, not visual ratings or proof of native player access. Corner views need a separate test of both faces. Use actual photos to decide what can be scored.
+
+The W275 seat keys are in `poses.mjs`; matched desktop/portrait hashes, exact capture checks, and grades are in `two-open-workwalls-proof.json`. Run `node demos/west-town-breadth/portrait-facade-preflight-test.mjs` and `node demos/west-town-breadth/two-open-workwalls-test.mjs` with the review dependency installed.

@@ -1,0 +1,2341 @@
+{
+  "scope": "Screened eye-height portrait framing against the dressed town, then rebuilt the newly readable Weavers and Pump House faces. No graded view from screening alone.",
+  "portraitFov": 64,
+  "portraitAspect": 0.5131578947368421,
+  "priorityPreflight": [
+    {
+      "id": 20,
+      "face": "east",
+      "skips": {
+        "insideOrTooClose": 58,
+        "unsupported": 0,
+        "cropped": 0,
+        "occluded": 12
+      },
+      "passCount": 0,
+      "first": null
+    },
+    {
+      "id": 21,
+      "face": "west",
+      "skips": {
+        "insideOrTooClose": 58,
+        "unsupported": 0,
+        "cropped": 3,
+        "occluded": 9
+      },
+      "passCount": 0,
+      "first": null
+    },
+    {
+      "id": 20,
+      "face": "west",
+      "skips": {
+        "insideOrTooClose": 35,
+        "unsupported": 0,
+        "cropped": 3,
+        "occluded": 32
+      },
+      "passCount": 0,
+      "first": null
+    },
+    {
+      "id": 20,
+      "face": "north",
+      "skips": {
+        "insideOrTooClose": 42,
+        "unsupported": 0,
+        "cropped": 0,
+        "occluded": 28
+      },
+      "passCount": 0,
+      "first": null
+    },
+    {
+      "id": 21,
+      "face": "north",
+      "skips": {
+        "insideOrTooClose": 36,
+        "unsupported": 0,
+        "cropped": 4,
+        "occluded": 30
+      },
+      "passCount": 0,
+      "first": null
+    },
+    {
+      "id": 21,
+      "face": "east",
+      "skips": {
+        "insideOrTooClose": 41,
+        "unsupported": 0,
+        "cropped": 4,
+        "occluded": 25
+      },
+      "passCount": 0,
+      "first": null
+    },
+    {
+      "id": 24,
+      "face": "south",
+      "skips": {
+        "insideOrTooClose": 48,
+        "unsupported": 0,
+        "cropped": 2,
+        "occluded": 20
+      },
+      "passCount": 0,
+      "first": null
+    },
+    {
+      "id": 7,
+      "face": "east",
+      "skips": {
+        "insideOrTooClose": 0,
+        "unsupported": 21,
+        "cropped": 29,
+        "occluded": 20
+      },
+      "passCount": 0,
+      "first": null
+    },
+    {
+      "id": 40,
+      "face": "south",
+      "skips": {
+        "insideOrTooClose": 0,
+        "unsupported": 0,
+        "cropped": 21,
+        "occluded": 49
+      },
+      "passCount": 0,
+      "first": null
+    },
+    {
+      "id": 41,
+      "face": "west",
+      "skips": {
+        "insideOrTooClose": 48,
+        "unsupported": 0,
+        "cropped": 13,
+        "occluded": 9
+      },
+      "passCount": 0,
+      "first": null
+    },
+    {
+      "id": 41,
+      "face": "south",
+      "skips": {
+        "insideOrTooClose": 0,
+        "unsupported": 0,
+        "cropped": 27,
+        "occluded": 43
+      },
+      "passCount": 0,
+      "first": null
+    },
+    {
+      "id": 26,
+      "face": "east",
+      "skips": {
+        "insideOrTooClose": 0,
+        "unsupported": 28,
+        "cropped": 16,
+        "occluded": 26
+      },
+      "passCount": 0,
+      "first": null
+    },
+    {
+      "id": 37,
+      "face": "north",
+      "skips": {
+        "insideOrTooClose": 26,
+        "unsupported": 0,
+        "cropped": 23,
+        "occluded": 6
+      },
+      "passCount": 15,
+      "first": {
+        "eye": [
+          -66.69,
+          1.712000000104308,
+          29.5
+        ],
+        "aim": [
+          -59.7285,
+          5.28,
+          35.86
+        ],
+        "f": 64,
+        "support": [
+          0.012000000104308128,
+          0.012000000104308128,
+          0.012000000104308128,
+          0.012000000104308128,
+          0.012000000104308128
+        ],
+        "reach": 6.5,
+        "shift": -0.63,
+        "frames": [
+          [
+            -0.2920467665868367,
+            -0.8580084426552456,
+            0.9896399785426316
+          ],
+          [
+            0.36530146340202313,
+            0.17452073896027406,
+            0.989614572056717
+          ],
+          [
+            -0.663926006245763,
+            -0.06081718813579131,
+            0.9929153504869913
+          ],
+          [
+            -0.20485899838496044,
+            0.6607525096773162,
+            0.9928987657161942
+          ]
+        ]
+      }
+    },
+    {
+      "id": 42,
+      "face": "east",
+      "skips": {
+        "insideOrTooClose": 2,
+        "unsupported": 21,
+        "cropped": 24,
+        "occluded": 23
+      },
+      "passCount": 0,
+      "first": null
+    },
+    {
+      "id": 18,
+      "face": "west",
+      "skips": {
+        "insideOrTooClose": 50,
+        "unsupported": 0,
+        "cropped": 14,
+        "occluded": 6
+      },
+      "passCount": 0,
+      "first": null
+    },
+    {
+      "id": 15,
+      "face": "north",
+      "skips": {
+        "insideOrTooClose": 0,
+        "unsupported": 0,
+        "cropped": 20,
+        "occluded": 50
+      },
+      "passCount": 0,
+      "first": null
+    },
+    {
+      "id": 12,
+      "face": "east",
+      "skips": {
+        "insideOrTooClose": 36,
+        "unsupported": 0,
+        "cropped": 26,
+        "occluded": 5
+      },
+      "passCount": 3,
+      "first": {
+        "eye": [
+          -92.5,
+          1.7900000035762786,
+          -60.365
+        ],
+        "aim": [
+          -98.86,
+          4.62,
+          -54.74225
+        ],
+        "f": 64,
+        "support": [
+          0.09000000357627869,
+          0.09000000357627869,
+          0.09000000357627869,
+          0.09000000357627869,
+          0.09000000357627869
+        ],
+        "reach": 6.5,
+        "shift": -0.63,
+        "frames": [
+          [
+            -0.2929357928803875,
+            -0.8278198067110741,
+            0.9883515332181081
+          ],
+          [
+            0.3628269551113719,
+            0.1518486222943528,
+            0.9884428629016088
+          ],
+          [
+            -0.6986965013814885,
+            -0.02641195732407635,
+            0.9915934344639789
+          ],
+          [
+            -0.21423801297472075,
+            0.6842388839407495,
+            0.9916302094171687
+          ]
+        ]
+      }
+    },
+    {
+      "id": 31,
+      "face": "south",
+      "skips": {
+        "insideOrTooClose": 0,
+        "unsupported": 0,
+        "cropped": 24,
+        "occluded": 46
+      },
+      "passCount": 0,
+      "first": null
+    }
+  ],
+  "ungradedSweep": [
+    {
+      "id": 1,
+      "face": "west",
+      "skips": {
+        "insideOrTooClose": 47,
+        "unsupported": 0,
+        "cropped": 5,
+        "occluded": 14
+      },
+      "passCount": 4,
+      "first": {
+        "eye": [
+          -75,
+          1.7560000017285347,
+          -4.18
+        ],
+        "aim": [
+          -72.14,
+          3.96,
+          -11.677
+        ],
+        "f": 64,
+        "support": [
+          0.0560000017285347,
+          0.0560000017285347,
+          0.0560000017285347,
+          0.0560000017285347,
+          0.0560000017285347
+        ],
+        "reach": 3,
+        "shift": -0.63,
+        "frames": [
+          [
+            -0.18572107498493187,
+            -0.7106758488466549,
+            0.988850922323728
+          ],
+          [
+            0.2683459515748402,
+            0.20402929655378838,
+            0.9859395834752782
+          ],
+          [
+            -0.4043054325826025,
+            -0.0841784021120356,
+            0.9924847403715042
+          ],
+          [
+            -0.14874739333812498,
+            0.5907099069331511,
+            0.9911811322384715
+          ]
+        ]
+      }
+    },
+    {
+      "id": 3,
+      "face": "north",
+      "skips": {
+        "insideOrTooClose": 56,
+        "unsupported": 0,
+        "cropped": 0,
+        "occluded": 13
+      },
+      "passCount": 1,
+      "first": {
+        "eye": [
+          -73.18,
+          1.712000000104308,
+          -19.65
+        ],
+        "aim": [
+          -80.677,
+          3.08,
+          -18.14
+        ],
+        "f": 64,
+        "support": [
+          0.012000000104308128,
+          0.012000000104308128,
+          0.012000000104308128,
+          0.012000000104308128,
+          0.012000000104308128
+        ],
+        "reach": 1.65,
+        "shift": 0.63,
+        "frames": [
+          [
+            0.10946997998507478,
+            -0.5430769498157074,
+            0.988868730725929
+          ],
+          [
+            0.23472259562778433,
+            -0.05489960951258772,
+            0.992269555788116
+          ],
+          [
+            -0.15661185117058535,
+            0.16956215846801545,
+            0.9842307857060513
+          ],
+          [
+            0.09740607009442308,
+            0.5026887558699433,
+            0.9901566697929084
+          ]
+        ]
+      }
+    },
+    {
+      "id": 3,
+      "face": "east",
+      "skips": {
+        "insideOrTooClose": 49,
+        "unsupported": 0,
+        "cropped": 5,
+        "occluded": 13
+      },
+      "passCount": 3,
+      "first": {
+        "eye": [
+          -72,
+          1.7560000017285347,
+          -4.4399999999999995
+        ],
+        "aim": [
+          -74.86,
+          3.08,
+          -10.866
+        ],
+        "f": 64,
+        "support": [
+          0.0560000017285347,
+          0.0560000017285347,
+          0.0560000017285347,
+          0.0560000017285347,
+          0.0560000017285347
+        ],
+        "reach": 3,
+        "shift": 0.63,
+        "frames": [
+          [
+            0.20270438194116266,
+            -0.5981630520086872,
+            0.9874908216352029
+          ],
+          [
+            0.4624738266204184,
+            -0.04393506354811252,
+            0.9911141553826714
+          ],
+          [
+            -0.3067613003721193,
+            0.1644356326359525,
+            0.9834682295365945
+          ],
+          [
+            0.17696430948872868,
+            0.5573712969342371,
+            0.989149844335148
+          ]
+        ]
+      }
+    },
+    {
+      "id": 4,
+      "face": "east",
+      "skips": {
+        "insideOrTooClose": 49,
+        "unsupported": 0,
+        "cropped": 5,
+        "occluded": 13
+      },
+      "passCount": 3,
+      "first": {
+        "eye": [
+          -72,
+          1.7560000017285344,
+          4.4399999999999995
+        ],
+        "aim": [
+          -74.86,
+          3.08,
+          10.866
+        ],
+        "f": 64,
+        "support": [
+          0.05600000172853459,
+          0.05600000172853459,
+          0.0560000017285347,
+          0.0560000017285347,
+          0.0560000017285347
+        ],
+        "reach": 3,
+        "shift": -0.63,
+        "frames": [
+          [
+            -0.20270438194116266,
+            -0.5981630520086876,
+            0.9874908216352029
+          ],
+          [
+            0.3067613003721189,
+            0.1644356326359521,
+            0.9834682295365946
+          ],
+          [
+            -0.4624738266204184,
+            -0.043935063548112656,
+            0.9911141553826714
+          ],
+          [
+            -0.17696430948872852,
+            0.5573712969342365,
+            0.989149844335148
+          ]
+        ]
+      }
+    },
+    {
+      "id": 5,
+      "face": "south",
+      "skips": {
+        "insideOrTooClose": 63,
+        "unsupported": 0,
+        "cropped": 0,
+        "occluded": 7
+      },
+      "passCount": 0,
+      "first": null
+    },
+    {
+      "id": 7,
+      "face": "east",
+      "skips": {
+        "insideOrTooClose": 0,
+        "unsupported": 21,
+        "cropped": 29,
+        "occluded": 20
+      },
+      "passCount": 0,
+      "first": null
+    },
+    {
+      "id": 8,
+      "face": "north",
+      "skips": {
+        "insideOrTooClose": 48,
+        "unsupported": 0,
+        "cropped": 4,
+        "occluded": 18
+      },
+      "passCount": 0,
+      "first": null
+    },
+    {
+      "id": 8,
+      "face": "east",
+      "skips": {
+        "insideOrTooClose": 0,
+        "unsupported": 28,
+        "cropped": 26,
+        "occluded": 16
+      },
+      "passCount": 0,
+      "first": null
+    },
+    {
+      "id": 9,
+      "face": "east",
+      "skips": {
+        "insideOrTooClose": 0,
+        "unsupported": 28,
+        "cropped": 26,
+        "occluded": 16
+      },
+      "passCount": 0,
+      "first": null
+    },
+    {
+      "id": 9,
+      "face": "south",
+      "skips": {
+        "insideOrTooClose": 52,
+        "unsupported": 0,
+        "cropped": 8,
+        "occluded": 10
+      },
+      "passCount": 0,
+      "first": null
+    },
+    {
+      "id": 10,
+      "face": "north",
+      "skips": {
+        "insideOrTooClose": 0,
+        "unsupported": 0,
+        "cropped": 20,
+        "occluded": 50
+      },
+      "passCount": 0,
+      "first": null
+    },
+    {
+      "id": 10,
+      "face": "east",
+      "skips": {
+        "insideOrTooClose": 52,
+        "unsupported": 0,
+        "cropped": 1,
+        "occluded": 17
+      },
+      "passCount": 0,
+      "first": null
+    },
+    {
+      "id": 10,
+      "face": "west",
+      "skips": {
+        "insideOrTooClose": 0,
+        "unsupported": 0,
+        "cropped": 20,
+        "occluded": 50
+      },
+      "passCount": 0,
+      "first": null
+    },
+    {
+      "id": 11,
+      "face": "north",
+      "skips": {
+        "insideOrTooClose": 0,
+        "unsupported": 0,
+        "cropped": 29,
+        "occluded": 41
+      },
+      "passCount": 0,
+      "first": null
+    },
+    {
+      "id": 11,
+      "face": "east",
+      "skips": {
+        "insideOrTooClose": 42,
+        "unsupported": 0,
+        "cropped": 6,
+        "occluded": 22
+      },
+      "passCount": 0,
+      "first": null
+    },
+    {
+      "id": 11,
+      "face": "west",
+      "skips": {
+        "insideOrTooClose": 30,
+        "unsupported": 0,
+        "cropped": 3,
+        "occluded": 37
+      },
+      "passCount": 0,
+      "first": null
+    },
+    {
+      "id": 12,
+      "face": "north",
+      "skips": {
+        "insideOrTooClose": 0,
+        "unsupported": 0,
+        "cropped": 28,
+        "occluded": 42
+      },
+      "passCount": 0,
+      "first": null
+    },
+    {
+      "id": 12,
+      "face": "west",
+      "skips": {
+        "insideOrTooClose": 57,
+        "unsupported": 0,
+        "cropped": 3,
+        "occluded": 10
+      },
+      "passCount": 0,
+      "first": null
+    },
+    {
+      "id": 13,
+      "face": "north",
+      "skips": {
+        "insideOrTooClose": 39,
+        "unsupported": 0,
+        "cropped": 2,
+        "occluded": 28
+      },
+      "passCount": 1,
+      "first": {
+        "eye": [
+          -125.35,
+          1.712000000104308,
+          -47.15
+        ],
+        "aim": [
+          -120.3775,
+          3.3,
+          -45.64
+        ],
+        "f": 64,
+        "support": [
+          0.012000000104308128,
+          0.012000000104308128,
+          0.012000000104308128,
+          0.012000000104308128,
+          0.012000000104308128
+        ],
+        "reach": 1.65,
+        "shift": -0.39,
+        "frames": [
+          [
+            -0.17040934155491175,
+            -0.9105982262611477,
+            0.9819168358718792
+          ],
+          [
+            0.6260755222967412,
+            0.5016963597493483,
+            0.9703870086345179
+          ],
+          [
+            -0.41740256097719297,
+            -0.1378990095602607,
+            0.9898634581307009
+          ],
+          [
+            -0.12575920281775727,
+            0.7001979169820978,
+            0.9868005371087564
+          ]
+        ]
+      }
+    },
+    {
+      "id": 13,
+      "face": "east",
+      "skips": {
+        "insideOrTooClose": 40,
+        "unsupported": 0,
+        "cropped": 0,
+        "occluded": 30
+      },
+      "passCount": 0,
+      "first": null
+    },
+    {
+      "id": 13,
+      "face": "west",
+      "skips": {
+        "insideOrTooClose": 0,
+        "unsupported": 0,
+        "cropped": 18,
+        "occluded": 52
+      },
+      "passCount": 0,
+      "first": null
+    },
+    {
+      "id": 14,
+      "face": "west",
+      "skips": {
+        "insideOrTooClose": 40,
+        "unsupported": 0,
+        "cropped": 8,
+        "occluded": 22
+      },
+      "passCount": 0,
+      "first": null
+    },
+    {
+      "id": 15,
+      "face": "north",
+      "skips": {
+        "insideOrTooClose": 0,
+        "unsupported": 0,
+        "cropped": 20,
+        "occluded": 50
+      },
+      "passCount": 0,
+      "first": null
+    },
+    {
+      "id": 15,
+      "face": "east",
+      "skips": {
+        "insideOrTooClose": 60,
+        "unsupported": 0,
+        "cropped": 0,
+        "occluded": 10
+      },
+      "passCount": 0,
+      "first": null
+    },
+    {
+      "id": 15,
+      "face": "south",
+      "skips": {
+        "insideOrTooClose": 54,
+        "unsupported": 0,
+        "cropped": 1,
+        "occluded": 15
+      },
+      "passCount": 0,
+      "first": null
+    },
+    {
+      "id": 16,
+      "face": "north",
+      "skips": {
+        "insideOrTooClose": 0,
+        "unsupported": 0,
+        "cropped": 24,
+        "occluded": 46
+      },
+      "passCount": 0,
+      "first": null
+    },
+    {
+      "id": 16,
+      "face": "east",
+      "skips": {
+        "insideOrTooClose": 55,
+        "unsupported": 0,
+        "cropped": 2,
+        "occluded": 13
+      },
+      "passCount": 0,
+      "first": null
+    },
+    {
+      "id": 16,
+      "face": "west",
+      "skips": {
+        "insideOrTooClose": 42,
+        "unsupported": 0,
+        "cropped": 2,
+        "occluded": 26
+      },
+      "passCount": 0,
+      "first": null
+    },
+    {
+      "id": 17,
+      "face": "north",
+      "skips": {
+        "insideOrTooClose": 0,
+        "unsupported": 0,
+        "cropped": 24,
+        "occluded": 46
+      },
+      "passCount": 0,
+      "first": null
+    },
+    {
+      "id": 17,
+      "face": "south",
+      "skips": {
+        "insideOrTooClose": 57,
+        "unsupported": 0,
+        "cropped": 0,
+        "occluded": 13
+      },
+      "passCount": 0,
+      "first": null
+    },
+    {
+      "id": 17,
+      "face": "west",
+      "skips": {
+        "insideOrTooClose": 60,
+        "unsupported": 0,
+        "cropped": 2,
+        "occluded": 8
+      },
+      "passCount": 0,
+      "first": null
+    },
+    {
+      "id": 18,
+      "face": "north",
+      "skips": {
+        "insideOrTooClose": 0,
+        "unsupported": 1,
+        "cropped": 30,
+        "occluded": 39
+      },
+      "passCount": 0,
+      "first": null
+    },
+    {
+      "id": 18,
+      "face": "south",
+      "skips": {
+        "insideOrTooClose": 54,
+        "unsupported": 0,
+        "cropped": 4,
+        "occluded": 12
+      },
+      "passCount": 0,
+      "first": null
+    },
+    {
+      "id": 18,
+      "face": "west",
+      "skips": {
+        "insideOrTooClose": 50,
+        "unsupported": 0,
+        "cropped": 14,
+        "occluded": 6
+      },
+      "passCount": 0,
+      "first": null
+    },
+    {
+      "id": 19,
+      "face": "north",
+      "skips": {
+        "insideOrTooClose": 42,
+        "unsupported": 0,
+        "cropped": 0,
+        "occluded": 27
+      },
+      "passCount": 1,
+      "first": {
+        "eye": [
+          -92.43,
+          1.7700000002980232,
+          -47.15
+        ],
+        "aim": [
+          -86.5395,
+          3.3,
+          -45.64
+        ],
+        "f": 64,
+        "support": [
+          0.07000000029802322,
+          0.07000000029802333,
+          0.07000000029802322,
+          0.07000000029802322,
+          0.07000000029802322
+        ],
+        "reach": 1.65,
+        "shift": -0.63,
+        "frames": [
+          [
+            -0.1419975671099951,
+            -0.759523090062634,
+            0.9852140244951431
+          ],
+          [
+            0.18756170111471282,
+            0.2191750681033947,
+            0.9807698171308759
+          ],
+          [
+            -0.2915858012142973,
+            -0.07526356986442927,
+            0.9901385479155501
+          ],
+          [
+            -0.11414593151507983,
+            0.6370108505326361,
+            0.9882231678244638
+          ]
+        ]
+      }
+    },
+    {
+      "id": 19,
+      "face": "east",
+      "skips": {
+        "insideOrTooClose": 60,
+        "unsupported": 0,
+        "cropped": 0,
+        "occluded": 10
+      },
+      "passCount": 0,
+      "first": null
+    },
+    {
+      "id": 20,
+      "face": "north",
+      "skips": {
+        "insideOrTooClose": 42,
+        "unsupported": 0,
+        "cropped": 0,
+        "occluded": 28
+      },
+      "passCount": 0,
+      "first": null
+    },
+    {
+      "id": 20,
+      "face": "east",
+      "skips": {
+        "insideOrTooClose": 58,
+        "unsupported": 0,
+        "cropped": 0,
+        "occluded": 12
+      },
+      "passCount": 0,
+      "first": null
+    },
+    {
+      "id": 20,
+      "face": "west",
+      "skips": {
+        "insideOrTooClose": 35,
+        "unsupported": 0,
+        "cropped": 3,
+        "occluded": 32
+      },
+      "passCount": 0,
+      "first": null
+    },
+    {
+      "id": 21,
+      "face": "north",
+      "skips": {
+        "insideOrTooClose": 36,
+        "unsupported": 0,
+        "cropped": 4,
+        "occluded": 30
+      },
+      "passCount": 0,
+      "first": null
+    },
+    {
+      "id": 21,
+      "face": "east",
+      "skips": {
+        "insideOrTooClose": 41,
+        "unsupported": 0,
+        "cropped": 4,
+        "occluded": 25
+      },
+      "passCount": 0,
+      "first": null
+    },
+    {
+      "id": 21,
+      "face": "west",
+      "skips": {
+        "insideOrTooClose": 58,
+        "unsupported": 0,
+        "cropped": 3,
+        "occluded": 9
+      },
+      "passCount": 0,
+      "first": null
+    },
+    {
+      "id": 22,
+      "face": "north",
+      "skips": {
+        "insideOrTooClose": 30,
+        "unsupported": 2,
+        "cropped": 7,
+        "occluded": 31
+      },
+      "passCount": 0,
+      "first": null
+    },
+    {
+      "id": 22,
+      "face": "south",
+      "skips": {
+        "insideOrTooClose": 38,
+        "unsupported": 0,
+        "cropped": 15,
+        "occluded": 17
+      },
+      "passCount": 0,
+      "first": null
+    },
+    {
+      "id": 22,
+      "face": "west",
+      "skips": {
+        "insideOrTooClose": 60,
+        "unsupported": 0,
+        "cropped": 3,
+        "occluded": 7
+      },
+      "passCount": 0,
+      "first": null
+    },
+    {
+      "id": 23,
+      "face": "north",
+      "skips": {
+        "insideOrTooClose": 48,
+        "unsupported": 0,
+        "cropped": 10,
+        "occluded": 7
+      },
+      "passCount": 5,
+      "first": {
+        "eye": [
+          -92.82,
+          1.7700000002980232,
+          -36.7
+        ],
+        "aim": [
+          -85.323,
+          3.96,
+          -32.14
+        ],
+        "f": 64,
+        "support": [
+          0.07000000029802322,
+          0.07000000029802322,
+          0.07000000029802322,
+          0.07000000029802322,
+          0.07000000029802322
+        ],
+        "reach": 4.7,
+        "shift": -0.63,
+        "frames": [
+          [
+            -0.24334611519551774,
+            -0.6508621838312472,
+            0.989740530687909
+          ],
+          [
+            0.35705135358732526,
+            0.16785085943041864,
+            0.9875251300270259
+          ],
+          [
+            -0.5665635106973143,
+            -0.05875058492532755,
+            0.9927304503397039
+          ],
+          [
+            -0.20111653836841603,
+            0.5748437451288726,
+            0.991617365425497
+          ]
+        ]
+      }
+    },
+    {
+      "id": 23,
+      "face": "south",
+      "skips": {
+        "insideOrTooClose": 42,
+        "unsupported": 0,
+        "cropped": 0,
+        "occluded": 27
+      },
+      "passCount": 1,
+      "first": {
+        "eye": [
+          -92.82,
+          1.7700000002980232,
+          -17.35
+        ],
+        "aim": [
+          -85.323,
+          3.96,
+          -18.86
+        ],
+        "f": 64,
+        "support": [
+          0.07000000029802322,
+          0.07000000029802322,
+          0.07000000029802322,
+          0.07000000029802322,
+          0.07000000029802322
+        ],
+        "reach": 1.65,
+        "shift": 0.63,
+        "frames": [
+          [
+            0.11421805202183342,
+            -0.7444130898713723,
+            0.9883618281110723
+          ],
+          [
+            0.23185900554498826,
+            -0.09867215516719814,
+            0.9923706459653588
+          ],
+          [
+            -0.14957919691604807,
+            0.22674376103554225,
+            0.9849638563317158
+          ],
+          [
+            0.08999535396083434,
+            0.5986179517289453,
+            0.9909478354190827
+          ]
+        ]
+      }
+    },
+    {
+      "id": 24,
+      "face": "east",
+      "skips": {
+        "insideOrTooClose": 42,
+        "unsupported": 0,
+        "cropped": 1,
+        "occluded": 27
+      },
+      "passCount": 0,
+      "first": null
+    },
+    {
+      "id": 24,
+      "face": "south",
+      "skips": {
+        "insideOrTooClose": 48,
+        "unsupported": 0,
+        "cropped": 2,
+        "occluded": 20
+      },
+      "passCount": 0,
+      "first": null
+    },
+    {
+      "id": 25,
+      "face": "west",
+      "skips": {
+        "insideOrTooClose": 39,
+        "unsupported": 0,
+        "cropped": 0,
+        "occluded": 31
+      },
+      "passCount": 0,
+      "first": null
+    },
+    {
+      "id": 26,
+      "face": "east",
+      "skips": {
+        "insideOrTooClose": 0,
+        "unsupported": 28,
+        "cropped": 16,
+        "occluded": 26
+      },
+      "passCount": 0,
+      "first": null
+    },
+    {
+      "id": 27,
+      "face": "east",
+      "skips": {
+        "insideOrTooClose": 45,
+        "unsupported": 0,
+        "cropped": 0,
+        "occluded": 25
+      },
+      "passCount": 0,
+      "first": null
+    },
+    {
+      "id": 27,
+      "face": "west",
+      "skips": {
+        "insideOrTooClose": 0,
+        "unsupported": 0,
+        "cropped": 21,
+        "occluded": 49
+      },
+      "passCount": 0,
+      "first": null
+    },
+    {
+      "id": 28,
+      "face": "north",
+      "skips": {
+        "insideOrTooClose": 28,
+        "unsupported": 0,
+        "cropped": 8,
+        "occluded": 32
+      },
+      "passCount": 2,
+      "first": {
+        "eye": [
+          -97.31,
+          1.7700000002980232,
+          16
+        ],
+        "aim": [
+          -104.2715,
+          3.96,
+          18.86
+        ],
+        "f": 64,
+        "support": [
+          0.07000000029802322,
+          0.07000000029802322,
+          0.07000000029802322,
+          0.07000000029802322,
+          0.07000000029802322
+        ],
+        "reach": 3,
+        "shift": 0.63,
+        "frames": [
+          [
+            0.19867292451994095,
+            -0.7628188871000364,
+            0.9879082215047669
+          ],
+          [
+            0.42836258420634954,
+            -0.08572045307136807,
+            0.9919181530674026
+          ],
+          [
+            -0.279692968460544,
+            0.21122427113521633,
+            0.9851677144678922
+          ],
+          [
+            0.15481123034743638,
+            0.6197709664987331,
+            0.9907004503413552
+          ]
+        ]
+      }
+    },
+    {
+      "id": 28,
+      "face": "west",
+      "skips": {
+        "insideOrTooClose": 45,
+        "unsupported": 0,
+        "cropped": 0,
+        "occluded": 25
+      },
+      "passCount": 0,
+      "first": null
+    },
+    {
+      "id": 29,
+      "face": "east",
+      "skips": {
+        "insideOrTooClose": 48,
+        "unsupported": 0,
+        "cropped": 0,
+        "occluded": 22
+      },
+      "passCount": 0,
+      "first": null
+    },
+    {
+      "id": 29,
+      "face": "south",
+      "skips": {
+        "insideOrTooClose": 42,
+        "unsupported": 0,
+        "cropped": 0,
+        "occluded": 28
+      },
+      "passCount": 0,
+      "first": null
+    },
+    {
+      "id": 29,
+      "face": "west",
+      "skips": {
+        "insideOrTooClose": 0,
+        "unsupported": 1,
+        "cropped": 18,
+        "occluded": 51
+      },
+      "passCount": 0,
+      "first": null
+    },
+    {
+      "id": 30,
+      "face": "west",
+      "skips": {
+        "insideOrTooClose": 42,
+        "unsupported": 0,
+        "cropped": 3,
+        "occluded": 25
+      },
+      "passCount": 0,
+      "first": null
+    },
+    {
+      "id": 31,
+      "face": "north",
+      "skips": {
+        "insideOrTooClose": 54,
+        "unsupported": 0,
+        "cropped": 0,
+        "occluded": 16
+      },
+      "passCount": 0,
+      "first": null
+    },
+    {
+      "id": 31,
+      "face": "east",
+      "skips": {
+        "insideOrTooClose": 40,
+        "unsupported": 0,
+        "cropped": 6,
+        "occluded": 24
+      },
+      "passCount": 0,
+      "first": null
+    },
+    {
+      "id": 31,
+      "face": "south",
+      "skips": {
+        "insideOrTooClose": 0,
+        "unsupported": 0,
+        "cropped": 24,
+        "occluded": 46
+      },
+      "passCount": 0,
+      "first": null
+    },
+    {
+      "id": 31,
+      "face": "west",
+      "skips": {
+        "insideOrTooClose": 0,
+        "unsupported": 0,
+        "cropped": 24,
+        "occluded": 46
+      },
+      "passCount": 0,
+      "first": null
+    },
+    {
+      "id": 32,
+      "face": "south",
+      "skips": {
+        "insideOrTooClose": 0,
+        "unsupported": 0,
+        "cropped": 19,
+        "occluded": 51
+      },
+      "passCount": 0,
+      "first": null
+    },
+    {
+      "id": 32,
+      "face": "west",
+      "skips": {
+        "insideOrTooClose": 48,
+        "unsupported": 0,
+        "cropped": 0,
+        "occluded": 22
+      },
+      "passCount": 0,
+      "first": null
+    },
+    {
+      "id": 34,
+      "face": "south",
+      "skips": {
+        "insideOrTooClose": 48,
+        "unsupported": 0,
+        "cropped": 10,
+        "occluded": 7
+      },
+      "passCount": 5,
+      "first": {
+        "eye": [
+          -40.18,
+          1.7700000002980234,
+          36.7
+        ],
+        "aim": [
+          -47.677,
+          3.96,
+          32.14
+        ],
+        "f": 64,
+        "support": [
+          0.07000000029802333,
+          0.07000000029802322,
+          0.07000000029802311,
+          0.07000000029802311,
+          0.07000000029802311
+        ],
+        "reach": 4.7,
+        "shift": -0.63,
+        "frames": [
+          [
+            -0.24334611519552385,
+            -0.650862183831248,
+            0.989740530687909
+          ],
+          [
+            0.35705135358731466,
+            0.16785085943041805,
+            0.9875251300270258
+          ],
+          [
+            -0.5665635106973204,
+            -0.058750584925328,
+            0.9927304503397038
+          ],
+          [
+            -0.20111653836842092,
+            0.5748437451288722,
+            0.991617365425497
+          ]
+        ]
+      }
+    },
+    {
+      "id": 35,
+      "face": "east",
+      "skips": {
+        "insideOrTooClose": 59,
+        "unsupported": 0,
+        "cropped": 1,
+        "occluded": 10
+      },
+      "passCount": 0,
+      "first": null
+    },
+    {
+      "id": 35,
+      "face": "south",
+      "skips": {
+        "insideOrTooClose": 37,
+        "unsupported": 0,
+        "cropped": 5,
+        "occluded": 26
+      },
+      "passCount": 2,
+      "first": {
+        "eye": [
+          -92.69,
+          1.7700000002980232,
+          49.5
+        ],
+        "aim": [
+          -85.7285,
+          3.96,
+          46.64
+        ],
+        "f": 64,
+        "support": [
+          0.07000000029802322,
+          0.07000000029802322,
+          0.07000000029802333,
+          0.07000000029802322,
+          0.07000000029802333
+        ],
+        "reach": 3,
+        "shift": 0.63,
+        "frames": [
+          [
+            0.19867292451994095,
+            -0.7628188871000351,
+            0.9879082215047669
+          ],
+          [
+            0.42836258420635054,
+            -0.08572045307136708,
+            0.9919181530674026
+          ],
+          [
+            -0.279692968460544,
+            0.21122427113521808,
+            0.9851677144678922
+          ],
+          [
+            0.15481123034743638,
+            0.6197709664987343,
+            0.9907004503413552
+          ]
+        ]
+      }
+    },
+    {
+      "id": 36,
+      "face": "east",
+      "skips": {
+        "insideOrTooClose": 51,
+        "unsupported": 0,
+        "cropped": 8,
+        "occluded": 11
+      },
+      "passCount": 0,
+      "first": null
+    },
+    {
+      "id": 36,
+      "face": "south",
+      "skips": {
+        "insideOrTooClose": 36,
+        "unsupported": 0,
+        "cropped": 1,
+        "occluded": 33
+      },
+      "passCount": 0,
+      "first": null
+    },
+    {
+      "id": 36,
+      "face": "west",
+      "skips": {
+        "insideOrTooClose": 48,
+        "unsupported": 0,
+        "cropped": 2,
+        "occluded": 20
+      },
+      "passCount": 0,
+      "first": null
+    },
+    {
+      "id": 37,
+      "face": "east",
+      "skips": {
+        "insideOrTooClose": 36,
+        "unsupported": 0,
+        "cropped": 4,
+        "occluded": 30
+      },
+      "passCount": 0,
+      "first": null
+    },
+    {
+      "id": 37,
+      "face": "west",
+      "skips": {
+        "insideOrTooClose": 60,
+        "unsupported": 0,
+        "cropped": 4,
+        "occluded": 6
+      },
+      "passCount": 0,
+      "first": null
+    },
+    {
+      "id": 38,
+      "face": "south",
+      "skips": {
+        "insideOrTooClose": 36,
+        "unsupported": 0,
+        "cropped": 2,
+        "occluded": 32
+      },
+      "passCount": 0,
+      "first": null
+    },
+    {
+      "id": 38,
+      "face": "west",
+      "skips": {
+        "insideOrTooClose": 52,
+        "unsupported": 0,
+        "cropped": 3,
+        "occluded": 15
+      },
+      "passCount": 0,
+      "first": null
+    },
+    {
+      "id": 39,
+      "face": "north",
+      "skips": {
+        "insideOrTooClose": 44,
+        "unsupported": 0,
+        "cropped": 6,
+        "occluded": 20
+      },
+      "passCount": 0,
+      "first": null
+    },
+    {
+      "id": 39,
+      "face": "east",
+      "skips": {
+        "insideOrTooClose": 54,
+        "unsupported": 0,
+        "cropped": 4,
+        "occluded": 12
+      },
+      "passCount": 0,
+      "first": null
+    },
+    {
+      "id": 39,
+      "face": "south",
+      "skips": {
+        "insideOrTooClose": 0,
+        "unsupported": 0,
+        "cropped": 30,
+        "occluded": 40
+      },
+      "passCount": 0,
+      "first": null
+    },
+    {
+      "id": 40,
+      "face": "north",
+      "skips": {
+        "insideOrTooClose": 48,
+        "unsupported": 0,
+        "cropped": 0,
+        "occluded": 21
+      },
+      "passCount": 1,
+      "first": {
+        "eye": [
+          -62.44,
+          1.712000000104308,
+          46.85
+        ],
+        "aim": [
+          -68.866,
+          2.64,
+          48.36
+        ],
+        "f": 64,
+        "support": [
+          0.012000000104308128,
+          0.012000000104308128,
+          0.012000000104308128,
+          0.012000000104308017,
+          0.012000000104308128
+        ],
+        "reach": 1.65,
+        "shift": 0.63,
+        "frames": [
+          [
+            0.1251797197138105,
+            -0.5189452910065426,
+            0.9870978207829546
+          ],
+          [
+            0.27220790999014965,
+            -0.03299420319379325,
+            0.9908788470053322
+          ],
+          [
+            -0.18161826690175584,
+            0.15325193757074834,
+            0.9814913680549341
+          ],
+          [
+            0.11442118767539414,
+            0.5040034858637106,
+            0.9882544548749237
+          ]
+        ]
+      }
+    },
+    {
+      "id": 40,
+      "face": "south",
+      "skips": {
+        "insideOrTooClose": 0,
+        "unsupported": 0,
+        "cropped": 21,
+        "occluded": 49
+      },
+      "passCount": 0,
+      "first": null
+    },
+    {
+      "id": 40,
+      "face": "west",
+      "skips": {
+        "insideOrTooClose": 41,
+        "unsupported": 0,
+        "cropped": 0,
+        "occluded": 29
+      },
+      "passCount": 0,
+      "first": null
+    },
+    {
+      "id": 41,
+      "face": "north",
+      "skips": {
+        "insideOrTooClose": 48,
+        "unsupported": 0,
+        "cropped": 3,
+        "occluded": 19
+      },
+      "passCount": 0,
+      "first": null
+    },
+    {
+      "id": 41,
+      "face": "south",
+      "skips": {
+        "insideOrTooClose": 0,
+        "unsupported": 0,
+        "cropped": 27,
+        "occluded": 43
+      },
+      "passCount": 0,
+      "first": null
+    },
+    {
+      "id": 41,
+      "face": "west",
+      "skips": {
+        "insideOrTooClose": 48,
+        "unsupported": 0,
+        "cropped": 13,
+        "occluded": 9
+      },
+      "passCount": 0,
+      "first": null
+    },
+    {
+      "id": 42,
+      "face": "north",
+      "skips": {
+        "insideOrTooClose": 21,
+        "unsupported": 0,
+        "cropped": 17,
+        "occluded": 23
+      },
+      "passCount": 9,
+      "first": {
+        "eye": [
+          -32.47,
+          1.7900000035762786,
+          17
+        ],
+        "aim": [
+          -22.2955,
+          4.62,
+          19.86
+        ],
+        "f": 64,
+        "support": [
+          0.09000000357627869,
+          0.09000000357627858,
+          0.09000000357627858,
+          0.0900000035762788,
+          0.09000000357627869
+        ],
+        "reach": 3,
+        "shift": -0.63,
+        "frames": [
+          [
+            -0.14222190735091192,
+            -0.6345547792621911,
+            0.9918565175512676
+          ],
+          [
+            0.2138331933469728,
+            0.19959926588701232,
+            0.9892519622805689
+          ],
+          [
+            -0.3105828825017282,
+            -0.0941527460032662,
+            0.9945383812190611
+          ],
+          [
+            -0.11713700245028408,
+            0.5315039472940281,
+            0.993390869166515
+          ]
+        ]
+      }
+    },
+    {
+      "id": 42,
+      "face": "east",
+      "skips": {
+        "insideOrTooClose": 2,
+        "unsupported": 21,
+        "cropped": 24,
+        "occluded": 23
+      },
+      "passCount": 0,
+      "first": null
+    },
+    {
+      "id": 42,
+      "face": "south",
+      "skips": {
+        "insideOrTooClose": 57,
+        "unsupported": 0,
+        "cropped": 0,
+        "occluded": 13
+      },
+      "passCount": 0,
+      "first": null
+    },
+    {
+      "id": 43,
+      "face": "north",
+      "skips": {
+        "insideOrTooClose": 44,
+        "unsupported": 0,
+        "cropped": 0,
+        "occluded": 26
+      },
+      "passCount": 0,
+      "first": null
+    },
+    {
+      "id": 43,
+      "face": "east",
+      "skips": {
+        "insideOrTooClose": 0,
+        "unsupported": 28,
+        "cropped": 21,
+        "occluded": 21
+      },
+      "passCount": 0,
+      "first": null
+    },
+    {
+      "id": 43,
+      "face": "south",
+      "skips": {
+        "insideOrTooClose": 30,
+        "unsupported": 0,
+        "cropped": 6,
+        "occluded": 34
+      },
+      "passCount": 0,
+      "first": null
+    },
+    {
+      "id": 44,
+      "face": "north",
+      "skips": {
+        "insideOrTooClose": 50,
+        "unsupported": 0,
+        "cropped": 0,
+        "occluded": 20
+      },
+      "passCount": 0,
+      "first": null
+    },
+    {
+      "id": 44,
+      "face": "east",
+      "skips": {
+        "insideOrTooClose": 0,
+        "unsupported": 21,
+        "cropped": 26,
+        "occluded": 23
+      },
+      "passCount": 0,
+      "first": null
+    },
+    {
+      "id": 44,
+      "face": "south",
+      "skips": {
+        "insideOrTooClose": 0,
+        "unsupported": 0,
+        "cropped": 29,
+        "occluded": 41
+      },
+      "passCount": 0,
+      "first": null
+    }
+  ],
+  "nativeAssetSHA256": "a44a46cd472c11b2a37b78fbdeda7a6908b6e754af8f4a458a150fb395c0f2f5",
+  "routeProbeSamples": 1929,
+  "canonicalPortraitMatches": true,
+  "geometryTest": {
+    "result": [
+      {
+        "proof": {
+          "id": 23,
+          "face": "north",
+          "apertures": 2,
+          "primarySpan": 8.92,
+          "realRevealDepth": 0.662,
+          "centreDoorPreserved": true,
+          "roofPreserved": true
+        },
+        "mouth": [
+          0.3725000023841858,
+          0.3725000023841858,
+          0.6620000004768374
+        ],
+        "doorRays": 20,
+        "maxFacadeProjection": 0.3381233811378479
+      },
+      {
+        "proof": {
+          "id": 34,
+          "face": "south",
+          "apertures": 2,
+          "primarySpan": 6.2,
+          "realRevealDepth": 0.662,
+          "centreDoorPreserved": true,
+          "roofPreserved": true
+        },
+        "mouth": [
+          0.6620000004768369,
+          0.6620000004768372,
+          0.6620000004768372
+        ],
+        "doorRays": 20,
+        "maxFacadeProjection": 0.31299999356269836
+      }
+    ],
+    "cameraSeats": {
+      "w275-mercers-east": {
+        "eye": [
+          -72,
+          1.7560000017285347,
+          -4.4399999999999995
+        ],
+        "aim": [
+          -74.86,
+          3.08,
+          -10.866
+        ],
+        "f": 64,
+        "support": 0.0560000017285347
+      },
+      "w275-weavers-north": {
+        "eye": [
+          -92.82,
+          1.7700000002980232,
+          -36.7
+        ],
+        "aim": [
+          -85.323,
+          3.96,
+          -32.14
+        ],
+        "f": 64,
+        "support": 0.07000000029802322
+      },
+      "w275-shophouse-south": {
+        "eye": [
+          -40.18,
+          1.7700000002980234,
+          36.7
+        ],
+        "aim": [
+          -47.677,
+          3.96,
+          32.14
+        ],
+        "f": 64,
+        "support": 0.07000000029802333
+      },
+      "w275-civic-hall-north": {
+        "eye": [
+          -32.47,
+          1.7900000035762786,
+          7.6
+        ],
+        "aim": [
+          -22.2955,
+          4.62,
+          19.86
+        ],
+        "f": 64,
+        "support": 0.09000000357627869
+      },
+      "w275-civic-hall-north-direct": {
+        "eye": [
+          -20.5,
+          1.7900000035762786,
+          2.5
+        ],
+        "aim": [
+          -20.5,
+          4.62,
+          19.86
+        ],
+        "f": 64,
+        "support": 0.09000000357627869
+      }
+    },
+    "nativeMeshIdentities": 3025
+  },
+  "scene": {
+    "market": [
+      {
+        "side": "north",
+        "id": 23,
+        "face": "north",
+        "apertures": 2,
+        "primarySpan": 8.92,
+        "realRevealDepth": 0.662,
+        "centreDoorPreserved": true,
+        "roofPreserved": true
+      },
+      {
+        "side": "south",
+        "centreDoor": true
+      },
+      {
+        "side": "east",
+        "jetty": true,
+        "closedDeepOpenings": 11,
+        "cutFoundationBlocks": 140,
+        "centreDoor": false,
+        "publicFloorChanged": false
+      },
+      {
+        "side": "west",
+        "cornerBuild": {
+          "side": "west",
+          "retainedOpenings": 8,
+          "slateBackTop": 3.628,
+          "lowerOpenings": 2,
+          "stones": 171,
+          "studs": 12,
+          "slates": 46,
+          "maximumProjection": 0.394
+        },
+        "closedDeepOpenings": 8,
+        "cutFoundationBlocks": 0,
+        "centreDoor": false
+      }
+    ],
+    "pump": [
+      {
+        "gallery": {
+          "id": 34,
+          "face": "south",
+          "apertures": 2,
+          "primarySpan": 6.2,
+          "realRevealDepth": 0.662,
+          "centreDoorPreserved": true,
+          "roofPreserved": true
+        },
+        "lot": 34,
+        "face": "south",
+        "trade": "pump house",
+        "lowerOpenings": 3,
+        "upperOpenings": 0,
+        "masonryBlocks": 180,
+        "centerDoor": true,
+        "wallPlane": [
+          -49,
+          0,
+          31.6
+        ],
+        "maximumProjection": 0.245
+      }
+    ]
+  },
+  "frames": {
+    "w275-mercers-east": {
+      "desktop": {
+        "beforeSHA256": "94b58b92cf756132442b621507ce44d8c152abe50f3d9528fb15dfdd47445e48",
+        "afterSHA256": "86f4bbbcac9b801053963cd72da85dc96d0275a0a7bd9cf3d586b90cca473c35",
+        "changedRgbPixels": 1,
+        "bounds": [
+          774,
+          461,
+          774,
+          461
+        ]
+      },
+      "portrait": {
+        "beforeSHA256": "cb53873b97e6dd079c2899e21e140f6c48b2102b63f9929dc1b6613dfddc1018",
+        "afterSHA256": "6287219f65fbf129733bf558409f6478a61a37afea3100b6ca0655c9f19a6e1e",
+        "changedRgbPixels": 2,
+        "bounds": [
+          331,
+          474,
+          334,
+          535
+        ]
+      }
+    },
+    "w275-weavers-north": {
+      "desktop": {
+        "beforeSHA256": "3eceae066d3e16de4461189d5a6e6275b1771ccabe21281420680e8ba6666018",
+        "afterSHA256": "cc57ef6d32edcb14113824c70c675a19b06bc23f185c0ea49dff7a7636b0c607",
+        "changedRgbPixels": 173601,
+        "bounds": [
+          354,
+          0,
+          1116,
+          737
+        ]
+      },
+      "portrait": {
+        "beforeSHA256": "f66700838140c0afcb91e69466d251abba18e557fd872cc5bb66f20187a68c4e",
+        "afterSHA256": "c0bd19c68b3ced84744e0ec851423caf7caf834b41d3843199364ce74a295a0e",
+        "changedRgbPixels": 112664,
+        "bounds": [
+          1,
+          0,
+          389,
+          661
+        ]
+      }
+    },
+    "w275-shophouse-south": {
+      "desktop": {
+        "beforeSHA256": "040059717847f3b0ff66c51abae6e2df1ec8f0ef3afed917d6c02ddd6fd6a30e",
+        "afterSHA256": "c1511ce0e1a1709f907f41a58807af3d9862d8f7b065b1010133c6cf01f71a7c",
+        "changedRgbPixels": 156415,
+        "bounds": [
+          496,
+          0,
+          1122,
+          739
+        ]
+      },
+      "portrait": {
+        "beforeSHA256": "063ad58bdba147532a39a0c72923d710e29247b17191293a9b42527dd92a1cc8",
+        "afterSHA256": "f244edcd41b24ecc2e84a5cfa035a8fb53f1c9dd6f3aeabb883b6add12c38507",
+        "changedRgbPixels": 97469,
+        "bounds": [
+          47,
+          0,
+          389,
+          487
+        ]
+      }
+    },
+    "w275-civic-hall-north": {
+      "desktop": {
+        "beforeSHA256": "d6df2237c63be4ee77e33507f0a03a0b8a111c345e73963eec2402081b6256b6",
+        "afterSHA256": "d6df2237c63be4ee77e33507f0a03a0b8a111c345e73963eec2402081b6256b6",
+        "changedRgbPixels": 0,
+        "bounds": null
+      },
+      "portrait": {
+        "beforeSHA256": "6d1f7cf8e3314a1ac1e483f1b4fe98d02c1411f064ef7c4e6d50d6cabc237904",
+        "afterSHA256": "6d1f7cf8e3314a1ac1e483f1b4fe98d02c1411f064ef7c4e6d50d6cabc237904",
+        "changedRgbPixels": 0,
+        "bounds": null
+      }
+    },
+    "w275-civic-hall-north-direct": {
+      "desktop": {
+        "beforeSHA256": "a7f3f1edef3897bf538f2a3e74c1537852f022ec4085b90804151d2c058df2a1",
+        "afterSHA256": "4873af2ee6bf77ee5fce065d1a8f31042d7a98821b97f0cb7020c5f814ac5777",
+        "changedRgbPixels": 70,
+        "bounds": [
+          1081,
+          366,
+          1094,
+          452
+        ]
+      },
+      "portrait": {
+        "beforeSHA256": "70912cd2e46aa70a923d6df2958c3e2130eb3292f59c815b86ebc257e1efdfa1",
+        "afterSHA256": "70912cd2e46aa70a923d6df2958c3e2130eb3292f59c815b86ebc257e1efdfa1",
+        "changedRgbPixels": 0,
+        "bounds": null
+      }
+    },
+    "town-park": {
+      "desktop": {
+        "beforeSHA256": "893165df887161a895d2cbdbad041f676f5539bb517e170ba9affb75a4428577",
+        "afterSHA256": "893165df887161a895d2cbdbad041f676f5539bb517e170ba9affb75a4428577",
+        "changedRgbPixels": 0,
+        "bounds": null
+      },
+      "portrait": {
+        "beforeSHA256": "7372ab9fbd03f6f3b983587684739df297b1454246a8f4835b1cbbba811df694",
+        "afterSHA256": "7372ab9fbd03f6f3b983587684739df297b1454246a8f4835b1cbbba811df694",
+        "changedRgbPixels": 0,
+        "bounds": null
+      }
+    }
+  },
+  "regrades": [
+    {
+      "lot": "W0b-LOT-23",
+      "facet": "north",
+      "key": "w275-weavers-north",
+      "before": null,
+      "baselineRead": 4.3,
+      "after": 4.5,
+      "changed": true,
+      "label": "Weavers north \u00b7 drying loft",
+      "reason": "Newly graded. The old window grid is replaced by one deep, continuous drying room above the original stone entry. From the alley the frame has real depth but reads too dark."
+    },
+    {
+      "lot": "W0b-LOT-34",
+      "facet": "south",
+      "key": "w275-shophouse-south",
+      "before": null,
+      "baselineRead": 4.3,
+      "after": 4.7,
+      "changed": true,
+      "label": "Pump House south \u00b7 arched inlets",
+      "reason": "Newly graded. Cut limestone inlets and deeper frames give the pump room a distinct shape above the retained entry and side openings. Opposite eaves crowd the alley and the bright sidewall is still flat."
+    },
+    {
+      "lot": "W0b-LOT-03",
+      "facet": "east",
+      "key": "w275-mercers-east",
+      "before": null,
+      "after": 4.1,
+      "changed": false,
+      "label": "Mercers east \u00b7 audit only",
+      "reason": "First usable tracked view; unchanged. The walking camera sees the threshold, wall and roof edge down the lane. A long blank plaster span and abrupt material seam hold this face below five."
+    },
+    {
+      "lot": "W0b-LOT-42",
+      "facet": "north",
+      "key": "w275-civic-hall-north",
+      "before": null,
+      "after": 4.4,
+      "changed": false,
+      "label": "Civic Hall north \u00b7 audit only",
+      "reason": "First readable oblique shot from the west side of the plaza; unchanged. The board obscures part of the base, but the offset exposes the wall from footway to eave and the door at left. The separate direct view confirms the opening but has foreground shelter clutter."
+    }
+  ],
+  "coverage": {
+    "total": 426,
+    "belowFive": 238,
+    "ungraded": 188,
+    "cleared": 0
+  }
+}

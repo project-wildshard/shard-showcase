@@ -1,0 +1,21 @@
+import assert from 'node:assert/strict';
+import * as T from 'three';
+import {preflightPortraitFacades} from './portrait-facade-preflight.mjs';
+
+const a={x0:-5,x1:5,z0:-4,z1:4,h:8};
+const b={x0:5,x1:15,z0:-4,z1:4,h:8};
+const targets=[[1,'south']],scene=new T.Group();
+const run=(f=()=>0, rows=[a], q=targets)=>preflightPortraitFacades({scene,lots:rows,floorY:f,targets:q}).scans[0];
+const clear=run();
+assert(clear.accepted.length>1&&clear.skips.cropped>0);
+assert(clear.accepted.every(x=>x.frames.every(y=>Math.abs(y[0])<=.94&&Math.abs(y[1])<=.94)&&x.f===64&&x.eye[1]===1.7));
+const ch=new T.Mesh(new T.BoxGeometry(32,11,.60),new T.MeshBasicMaterial()); ch.name='dressed geometry';ch.position.set(0,5.4,5.31);scene.add(ch);
+const obscured=run();
+assert.equal(obscured.accepted.length,0);assert(obscured.blockers['dressed geometry']>0);
+ch.visible=false;
+assert.equal(run().accepted.length,clear.accepted.length);
+const unsupported=run(()=>null);
+assert.equal(unsupported.accepted.length,0);assert(unsupported.skips.unsupported>0);
+const checked=run(()=>0,[a,b],[[1,'east']]);
+assert(checked.skips.insideOrTooClose>0);
+console.log(JSON.stringify({clear:clear.accepted.length,cropped:clear.skips.cropped,dressed:obscured.skips.occluded,unsupported:unsupported.skips.unsupported,partyFootprintRejected:checked.skips.insideOrTooClose}));
