@@ -1,3 +1,4 @@
+import {buildLinenLaneLoft} from "./linen-lane-loft.mjs";
 import * as T from 'three';
 import {drafter,frontWall,prism,roof,surf,tag} from './rebuilt-block.mjs';
 
@@ -68,7 +69,7 @@ function timberEnd(d,w,h,t,isEast){
  return {deepOpenings:apertures.length,stoneCount};
 }
 
-export function rebuildSouthWardHouse({scene,base,lots,floorY}){
+export function rebuildSouthWardHouse({scene,base,lots,floorY,linenLoft=false}){
  const l=lots[39],old=[];
  base.traverse(o=>{if(o.isMesh&&tag(o,base)===40)old.push(o);});
  if(l.kind!=='house'||old.length<1)throw Error('South Ward house 40 donor missing');
@@ -80,6 +81,7 @@ export function rebuildSouthWardHouse({scene,base,lots,floorY}){
  ]){
   const t=new T.Matrix4().makeRotationY(angle).setPosition(x,0,z);
   if(side==='east'||side==='west')faces.push({side,...timberEnd(d,width,l.h,t,side==='east')});
+  else if(side==="north"&&linenLoft)faces.push({side,door:[x,0,z],loft:d.preserveShading(count=>frontWall(count,width,l.h,t,fit,{back:false}),()=>buildLinenLaneLoft({d,t,w:width,h:l.h,s:fit,frontWall,prism,surf}))});
   else{frontWall(d,width,l.h,t,fit,{back:side==='south'});faces.push({side,door:[x,0,z]});}
  }
  const t=new T.Matrix4().makeTranslation(cx,0,cz);

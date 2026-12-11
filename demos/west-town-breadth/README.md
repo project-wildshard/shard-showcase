@@ -2305,3 +2305,9 @@ Reproduce at the `exchange33-north-west` and `movers-trade-bend` cameras with id
 Use `&portrait-facade-preflight` on the joined walk to expose `window.preflightPortraitFacades([[23, "north"], [34, "south"]])`. For each surveyed cardinal face, the preflight tests a five-point walking-height support pad, then projects the center threshold, two midwall points, and the center eave into a fixed 390 × 760 camera at 64° vertical FOV. For seats that fit, it tests all four lines against the rendered town, ignoring only the last 0.72 m to accommodate the inset skin. Counts distinguish unsupported ground, blocked points, and crop failures; accepted seats are candidates, not visual ratings or proof of native player access. Corner views need a separate test of both faces. Use actual photos to decide what can be scored.
 
 The W275 seat keys are in `poses.mjs`; matched desktop/portrait hashes, exact capture checks, and grades are in `two-open-workwalls-proof.json`. Run `node demos/west-town-breadth/portrait-facade-preflight-test.mjs` and `node demos/west-town-breadth/two-open-workwalls-test.mjs` with the review dependency installed.
+
+### W276: workrooms on two service lanes
+
+`&rook-and-linen-workrooms` replaces the upper street-facing shell on Rook west (lot 1) with two asymmetrical stone-framed workrooms. The Linen Store's north return (lot 40) has an actual cut loft opening with cloth behind the timber rail and a separate light bay. This review pass retains the ground-floor entries, native terrain, roof profiles, and colliders.
+
+The `w276-` cameras reuse supported W275 candidate seats at the normal 64° vertical lens. A grade requires both real walking-height layouts, not a successful ray alone. See `rook-and-linen-workrooms-proof.json` for the kept and rejected grades. Run `node demos/west-town-breadth/rook-and-linen-workrooms-test.mjs` with Three.js installed for backing depths and native ground/entrance comparison.

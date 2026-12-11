@@ -1,0 +1,569 @@
+{
+  "scope": "Surveyed five previously ungraded faces, replacing the upper lane-side elevations at Rook and the Linen Store. No staged score without actual readable crops.",
+  "nativeAssetSHA256": "a44a46cd472c11b2a37b78fbdeda7a6908b6e754af8f4a458a150fb395c0f2f5",
+  "routeProbeSamples": 1929,
+  "canonicalPortraitMatches": true,
+  "geometryTest": {
+    "rook": {
+      "lot": 1,
+      "name": "Tinker Rook",
+      "face": "west",
+      "hidden": 104,
+      "stones": 208,
+      "opened": 4,
+      "wallSamples": [
+        [
+          -71.5999984741211,
+          0.97,
+          -17.93
+        ],
+        [
+          -71.5999984741211,
+          2.64,
+          -17.93
+        ],
+        [
+          -71.5999984741211,
+          8.21,
+          -17.93
+        ],
+        [
+          -71.5999984741211,
+          0.97,
+          -15.01
+        ],
+        [
+          -71.5999984741211,
+          2.64,
+          -15.01
+        ],
+        [
+          -71.5999984741211,
+          8.21,
+          -15.01
+        ],
+        [
+          -71.5999984741211,
+          0.97,
+          -13
+        ],
+        [
+          -71.5999984741211,
+          2.64,
+          -13
+        ],
+        [
+          -71.5999984741211,
+          8.21,
+          -13
+        ],
+        [
+          -71.5999984741211,
+          0.97,
+          -10.68
+        ],
+        [
+          -71.5999984741211,
+          2.64,
+          -10.68
+        ],
+        [
+          -71.5999984741211,
+          8.21,
+          -10.68
+        ],
+        [
+          -71.5999984741211,
+          0.97,
+          -7.72
+        ],
+        [
+          -71.5999984741211,
+          2.64,
+          -7.72
+        ],
+        [
+          -71.5999984741211,
+          8.21,
+          -7.72
+        ]
+      ],
+      "groundSamples": [
+        [
+          -72.17999999999999,
+          0.012000000104308128,
+          -18.759999999999998
+        ],
+        [
+          -72.72,
+          0.012000000104308128,
+          -18.759999999999998
+        ],
+        [
+          -72.17999999999999,
+          0.012000000104308128,
+          -16.84
+        ],
+        [
+          -72.72,
+          0.012000000104308128,
+          -16.84
+        ],
+        [
+          -72.17999999999999,
+          0.012000000104308128,
+          -14.73
+        ],
+        [
+          -72.72,
+          0.012000000104308128,
+          -14.73
+        ],
+        [
+          -72.17999999999999,
+          0.012000000104308128,
+          -13
+        ],
+        [
+          -72.72,
+          0.012000000104308128,
+          -13
+        ],
+        [
+          -72.17999999999999,
+          0.012000000104308017,
+          -11.23
+        ],
+        [
+          -72.72,
+          0.012000000104308128,
+          -11.23
+        ],
+        [
+          -72.17999999999999,
+          0.012000000104308128,
+          -9.15
+        ],
+        [
+          -72.72,
+          0.012000000104308128,
+          -9.15
+        ],
+        [
+          -72.17999999999999,
+          0.012000000104308128,
+          -7.24
+        ],
+        [
+          -72.72,
+          0.012000000104308128,
+          -7.24
+        ]
+      ],
+      "maxWestProjection": 0.322,
+      "changedCollider": false,
+      "deepWorkrooms": [
+        {
+          "width": 4.92,
+          "top": 6.7,
+          "bottom": 3.73
+        },
+        {
+          "width": 3.04,
+          "top": 7.94,
+          "bottom": 5.38
+        }
+      ]
+    },
+    "linen": {
+      "lot": 40,
+      "side": "north",
+      "openingCount": 2,
+      "clothPanels": 4,
+      "doorKept": true,
+      "roofKept": true,
+      "deepestBacking": 0.726
+    },
+    "doorRays": 20,
+    "cavities": [
+      0.2564989624023468,
+      0.2564989624023468,
+      0.2834858440989976,
+      0.31150131225585653
+    ],
+    "seats": {
+      "w276-rook-west": 0.0560000017285347,
+      "w276-joinery-east": 0.05600000172853459,
+      "w276-sailmaker-north": 0.07000000029802322,
+      "w276-woodstore-north": 0.012000000104308128,
+      "w276-dyers-south": 0.07000000029802322
+    },
+    "nativeMeshes": 3025
+  },
+  "scene": {
+    "rook": {
+      "lot": 1,
+      "name": "Tinker Rook",
+      "face": "west",
+      "hidden": 104,
+      "stones": 208,
+      "opened": 4,
+      "wallSamples": [
+        [
+          -71.5999984741211,
+          0.97,
+          -17.93
+        ],
+        [
+          -71.5999984741211,
+          2.64,
+          -17.93
+        ],
+        [
+          -71.5999984741211,
+          8.21,
+          -17.93
+        ],
+        [
+          -71.5999984741211,
+          0.97,
+          -15.01
+        ],
+        [
+          -71.5999984741211,
+          2.64,
+          -15.01
+        ],
+        [
+          -71.5999984741211,
+          8.21,
+          -15.01
+        ],
+        [
+          -71.5999984741211,
+          0.97,
+          -13
+        ],
+        [
+          -71.5999984741211,
+          2.64,
+          -13
+        ],
+        [
+          -71.5999984741211,
+          8.21,
+          -13
+        ],
+        [
+          -71.5999984741211,
+          0.97,
+          -10.68
+        ],
+        [
+          -71.5999984741211,
+          2.64,
+          -10.68
+        ],
+        [
+          -71.5999984741211,
+          8.21,
+          -10.68
+        ],
+        [
+          -71.5999984741211,
+          0.97,
+          -7.72
+        ],
+        [
+          -71.5999984741211,
+          2.64,
+          -7.72
+        ],
+        [
+          -71.5999984741211,
+          8.21,
+          -7.72
+        ]
+      ],
+      "groundSamples": [
+        [
+          -72.17999999999999,
+          0.012000000104308128,
+          -18.759999999999998
+        ],
+        [
+          -72.72,
+          0.012000000104308128,
+          -18.759999999999998
+        ],
+        [
+          -72.17999999999999,
+          0.012000000104308128,
+          -16.84
+        ],
+        [
+          -72.72,
+          0.012000000104308128,
+          -16.84
+        ],
+        [
+          -72.17999999999999,
+          0.012000000104308128,
+          -14.73
+        ],
+        [
+          -72.72,
+          0.012000000104308128,
+          -14.73
+        ],
+        [
+          -72.17999999999999,
+          0.012000000104308128,
+          -13
+        ],
+        [
+          -72.72,
+          0.012000000104308128,
+          -13
+        ],
+        [
+          -72.17999999999999,
+          0.012000000104308017,
+          -11.23
+        ],
+        [
+          -72.72,
+          0.012000000104308128,
+          -11.23
+        ],
+        [
+          -72.17999999999999,
+          0.012000000104308128,
+          -9.15
+        ],
+        [
+          -72.72,
+          0.012000000104308128,
+          -9.15
+        ],
+        [
+          -72.17999999999999,
+          0.012000000104308128,
+          -7.24
+        ],
+        [
+          -72.72,
+          0.012000000104308128,
+          -7.24
+        ]
+      ],
+      "maxWestProjection": 0.322,
+      "changedCollider": false,
+      "deepWorkrooms": [
+        {
+          "width": 4.92,
+          "top": 6.7,
+          "bottom": 3.73
+        },
+        {
+          "width": 3.04,
+          "top": 7.94,
+          "bottom": 5.38
+        }
+      ]
+    },
+    "linen": {
+      "side": "north",
+      "door": [
+        -70,
+        0,
+        48.95
+      ],
+      "loft": {
+        "lot": 40,
+        "side": "north",
+        "openingCount": 2,
+        "clothPanels": 4,
+        "doorKept": true,
+        "roofKept": true,
+        "deepestBacking": 0.726
+      }
+    }
+  },
+  "frames": {
+    "w276-rook-west": {
+      "desktop": {
+        "beforeSHA256": "132e10aac68ac284e43cd7d7b7a6a6a78a17cba0dce6b51dfe7806da8b6ae020",
+        "afterSHA256": "5000b7f0ec1f8b1de5a355adc3b60597ebf7bf46d6728048ee1a61f706fac608",
+        "changedRgbPixels": 42902,
+        "bounds": [
+          550,
+          6,
+          1026,
+          610
+        ]
+      },
+      "portrait": {
+        "beforeSHA256": "9228e7bf1a52b5802c8aad55be4729925779ecbbcaee5a1ce8adb94529a1d509",
+        "afterSHA256": "a8ab8e1edcaa69a8dce1fdcf00c7921ef76042911d5c922b3a21dbfad6b00000",
+        "changedRgbPixels": 45010,
+        "bounds": [
+          103,
+          22,
+          353,
+          598
+        ]
+      }
+    },
+    "w276-joinery-east": {
+      "desktop": {
+        "beforeSHA256": "ad8ca757c7b42a7a87e1c7d968bd8dff1db621253ec1cba434c150da78742de9",
+        "afterSHA256": "c6ccb26d508c0c5ae7d1eb8ae5eb97c5566805b21f02449f6146a98821ef4445",
+        "changedRgbPixels": 2520,
+        "bounds": [
+          181,
+          31,
+          385,
+          610
+        ]
+      },
+      "portrait": {
+        "beforeSHA256": "82e9695c062304e72d53d2e65360ccb8c03455a4612f3b4d04632c51430d6b9d",
+        "afterSHA256": "82e9695c062304e72d53d2e65360ccb8c03455a4612f3b4d04632c51430d6b9d",
+        "changedRgbPixels": 0,
+        "bounds": null
+      }
+    },
+    "w276-sailmaker-north": {
+      "desktop": {
+        "beforeSHA256": "f4326b82d82f27a305ea04f67fdbc81204d22411af2fecdc1dfaa6974d37f9be",
+        "afterSHA256": "f4326b82d82f27a305ea04f67fdbc81204d22411af2fecdc1dfaa6974d37f9be",
+        "changedRgbPixels": 0,
+        "bounds": null
+      },
+      "portrait": {
+        "beforeSHA256": "f5a1518cc14c07470f84bb29737bf008797532dca32ed951269f2e0f7c89efa0",
+        "afterSHA256": "f5a1518cc14c07470f84bb29737bf008797532dca32ed951269f2e0f7c89efa0",
+        "changedRgbPixels": 0,
+        "bounds": null
+      }
+    },
+    "w276-woodstore-north": {
+      "desktop": {
+        "beforeSHA256": "533d7173b7099abdee6537b1dac41f188753a3c31ed2926b63aaf69847755b18",
+        "afterSHA256": "5a87ca306d84847c76fbd2684f38c369ed46139d285e2f2f15a96b2f375e139f",
+        "changedRgbPixels": 81915,
+        "bounds": [
+          178,
+          0,
+          688,
+          739
+        ]
+      },
+      "portrait": {
+        "beforeSHA256": "fb9f42bb1cb85d6a6b865b2267de878ed384fb40b8f3945e5fee36625d7279ee",
+        "afterSHA256": "e69d1696979f729b2adf4c5574a10e81d040fdac46b4e81a94faeca15ef5a7c8",
+        "changedRgbPixels": 56138,
+        "bounds": [
+          0,
+          0,
+          244,
+          661
+        ]
+      }
+    },
+    "w276-dyers-south": {
+      "desktop": {
+        "beforeSHA256": "7a319c9cecb6eb1e5a6764c4157eb01ef324f216ec957e46c10007e9577d367b",
+        "afterSHA256": "d3c3bdbf4a69ec1edfeb51584a206c181d6cc16a1008ccb1e7c7d4c8649b2c39",
+        "changedRgbPixels": 715,
+        "bounds": [
+          850,
+          384,
+          888,
+          593
+        ]
+      },
+      "portrait": {
+        "beforeSHA256": "ed85bcee6746f3c87cdf515fdbf95a298046f0a93487a972efcbaadb8116b26b",
+        "afterSHA256": "ed85bcee6746f3c87cdf515fdbf95a298046f0a93487a972efcbaadb8116b26b",
+        "changedRgbPixels": 0,
+        "bounds": null
+      }
+    },
+    "town-park": {
+      "desktop": {
+        "beforeSHA256": "893165df887161a895d2cbdbad041f676f5539bb517e170ba9affb75a4428577",
+        "afterSHA256": "893165df887161a895d2cbdbad041f676f5539bb517e170ba9affb75a4428577",
+        "changedRgbPixels": 0,
+        "bounds": null
+      },
+      "portrait": {
+        "beforeSHA256": "7372ab9fbd03f6f3b983587684739df297b1454246a8f4835b1cbbba811df694",
+        "afterSHA256": "7372ab9fbd03f6f3b983587684739df297b1454246a8f4835b1cbbba811df694",
+        "changedRgbPixels": 0,
+        "bounds": null
+      }
+    }
+  },
+  "regrades": [
+    {
+      "lot": "W0b-LOT-01",
+      "facet": "west",
+      "key": "w276-rook-west",
+      "before": null,
+      "baselineRead": 4.3,
+      "after": 4.6,
+      "changed": true,
+      "label": "Rook west \u00b7 arched workrooms",
+      "reason": "First readable audit view. Two asymmetrical cut arches replace the small upper holes and give the side wall a workshop profile. The uninterrupted plaster between them and the plain flags still hold it below five."
+    },
+    {
+      "lot": "W0b-LOT-40",
+      "facet": "north",
+      "key": "w276-woodstore-north",
+      "before": null,
+      "baselineRead": 4.1,
+      "after": 4.4,
+      "changed": true,
+      "label": "Linen Store north \u00b7 drying loft",
+      "reason": "First readable audit view. The loft opening and braces break up the blank upper wall above the preserved door. The aisle remains tight and shadow makes the linen difficult to see on the phone."
+    },
+    {
+      "lot": "W0b-LOT-04",
+      "facet": "east",
+      "key": "w276-joinery-east",
+      "before": null,
+      "after": 4.3,
+      "changed": false,
+      "label": "Joinery east",
+      "reason": "The offset seat exposes the footway, side entry and eave together. The lower stone and dark timber read, but the large upper infill remains plain. Audit only; the neighboring Rook change is visible in the desktop edge."
+    },
+    {
+      "lot": "W0b-LOT-19",
+      "facet": "north",
+      "key": "w276-sailmaker-north",
+      "before": null,
+      "after": 4.4,
+      "changed": false,
+      "label": "Sailmaker north",
+      "reason": "The diagonal along the alley resolves the earlier head-on phone crop. The stone entry and recessed shutters read, but the alley dead end and hard wall-to-paving join still feel unfinished. Audit only."
+    },
+    {
+      "lot": "W0b-LOT-35",
+      "facet": "south",
+      "key": "w276-dyers-south",
+      "before": null,
+      "after": 4.5,
+      "changed": false,
+      "label": "Dyers south",
+      "reason": "The diagonal exposes the door and upper work window in both layouts. The storefront has a clear function, but the light plaster between openings is still a broad plain surface. Audit only."
+    }
+  ],
+  "coverage": {
+    "total": 426,
+    "belowFive": 243,
+    "ungraded": 183,
+    "cleared": 0
+  }
+}

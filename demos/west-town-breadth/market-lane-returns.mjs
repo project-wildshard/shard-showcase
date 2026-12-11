@@ -23,7 +23,7 @@ const block=(a,b,y,dy,k)=>{
  const b1=Math.min(.043,(b-a)*.20),a1=.019+.025*R(k);
  return [[a+b1,y],[b-b1,y+.007],[b,y+.074],[b-.011,y+dy-a1],[b-b1,y+dy],[a+b1,y+dy-.007],[a,y+dy-.044],[a+.006,y+.073]];
 };
-export function renovateMarketLaneReturns({scene,base,lots,floorY,cornerCuts=false}){
+export function renovateMarketLaneReturns({scene,base,lots,floorY,cornerCuts=false,rookBay=false}){
  const d=drafter(),root=new T.Group(),report=[],corners=[];
  root.name='Tinker Rook and Arms west service frontage rooms';
  const solids=[];base.traverse(o=>{if(o.isMesh)solids.push(o);});
@@ -80,7 +80,10 @@ export function renovateMarketLaneReturns({scene,base,lots,floorY,cornerCuts=fal
    d.box(m,w,h,k,x,y,z,c,t);
   };
   const bays=spec.lower.map(([u,w,h])=>({u,w,low:spec.id===1?.88:1.01,high:h+.88,arch:spec.id===1})).concat(
-   spec.upper.map(([u,y,w],j)=>({u,w,low:y-.62,high:y+.67,arch:spec.id===2&&j===0})));
+   rookBay&&spec.id===1?[
+    {u:-2.64,w:4.92,low:3.73,high:6.70,arch:true,service:true},
+    {u:2.79,w:3.04,low:5.38,high:7.94,arch:true,service:true},
+   ]:spec.upper.map(([u,y,w],j)=>({u,w,low:y-.62,high:y+.67,arch:spec.id===2&&j===0})));
   const shape=new T.Shape(rect(0,height/2,width,height).map(([x,y])=>new T.Vector2(x,y)));
   for(const q of bays)shape.holes.push(new T.Path(windowShape(q).map(([x,y])=>new T.Vector2(x,y))));
   d.add('plaster',new T.ExtrudeGeometry(shape,{depth:.37,bevelEnabled:false,steps:1}).translate(0,0,-.37),plaster,t,.016);
@@ -147,6 +150,20 @@ export function renovateMarketLaneReturns({scene,base,lots,floorY,cornerCuts=fal
     const ns=Math.ceil(w/.119),fw=w/ns;
     for(let j=0;j<ns;j++)box('oak',fw-.011,wh*(arch?.58:.91),.047,u+(j+.5-ns/2)*fw,low+wh*(arch?.318:.49),-.274,shutter.clone().multiplyScalar(.76+.26*R(j*81+i)));
     for(const yy of [.27,.54])box('iron',w*.93,.041,.034,u,low+wh*yy,-.235,C('#5a5c50'));
+   }else if(q.service){
+    const y0=high-w/2;
+    box('limestone',w+.41,.153,.285,u,low-.108,.054,C(spec.sill));
+    const n=w>4?6:4,div=w/n;
+    for(let j=0;j<n;j++){
+     const a=u+(j+.5-n/2)*div,top=y0+Math.sqrt(Math.max(0,(w/2)**2-(Math.abs(a-u)+div*.46)**2));
+     box('glazedLoft',div-.084,top-low-.13,.043,a,(top+low)/2,-.278,C('#6b8278').multiplyScalar(.78+.19*R(j+i*25)));
+     if(j!==0)box('oak',.09,top-low,.15,a-div*.47,(top+low)/2,-.166,timber);
+    }
+    for(const f of [.23,.44,.66]){
+     const h=low+(high-low)*f,r=w/2,p=Math.max(0,h-y0);
+     const span=2*Math.sqrt(Math.max(0,r*r-p*p));
+     box('oak',span-.12,.094,.165,u,h,-.147,timber);
+    }
    }else{
     box('glass',w*.86,wh*(arch?.65:.90),.026,u,yp-(arch?.13:0),-.277,C('#363a35'));
     box('oak',.055,wh*.91,.034,u,yp,-.237,timber);
@@ -161,7 +178,7 @@ export function renovateMarketLaneReturns({scene,base,lots,floorY,cornerCuts=fal
   d.setCornerClip(null);
   if(corner)corners.push(d.preserveShading(()=>{},()=>closeMainStreetCorner({d,shape:corner,surf,floorY})));
   if(projection>.325)throw Error('Market trim crossed the west work-lane envelope');
-  report.push({lot:spec.id,name:spec.name,face:'west',hidden,stones,opened,wallSamples:samples,groundSamples:floors,maxWestProjection:projection,changedCollider:false});
+  report.push({lot:spec.id,name:spec.name,face:'west',hidden,stones,opened,wallSamples:samples,groundSamples:floors,maxWestProjection:projection,changedCollider:false,...(rookBay&&spec.id===1?{deepWorkrooms:bays.filter(q=>q.service).map(q=>({width:q.w,top:q.high,bottom:q.low}))}:{})});
  }
  const batches=d.attach(root);scene.add(root);
  return {...(corners.length?{corners}:{}),sections:report,batches,visualOnly:true,preservesNativeFloor:true};
