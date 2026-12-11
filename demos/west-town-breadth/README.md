@@ -2403,3 +2403,22 @@ added. Run `node demos/west-town-breadth/occluded-lot-seats-test.mjs`
 to replay the 24 sightline searches and
 `node demos/west-town-breadth/curtain-service-ends-test.mjs`
 to confirm the existing parcels, doors and standing clearance.
+
+### W291: Park Hall workbase and Range Yard work ends
+
+Add `&range-park-workends` to the cumulative W290 review. At Park Hall,
+two recessed workshop shutters and deep stone jambs replace the bare
+ground storey around the existing entrance. Range Yard gains paired timber
+vent openings on the east end. The west loading front gets a single wider
+weather roof with laid slate courses and brackets, instead of a short thin
+hood. The rebuilt loading roof remains inside the visual parcel. Native
+ground, collision, main roofs, entry axes and gameplay stay unchanged.
+
+Four fixed eye-height camera seats use source floor support (including
+four short adjacent probes per seat). Working recess depths and the
+scene's 1,929 original route checks are covered in
+`range-park-workends-proof.json`.
+
+```sh
+node demos/west-town-breadth/range-park-workends-test.mjs
+```

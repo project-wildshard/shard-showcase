@@ -1,5 +1,6 @@
 import * as T from 'three';
 import {drafter,frontWall,roof,surf,prism,tag} from './rebuilt-block.mjs';
+import {buildRangeEastWorkend,buildRangeLoadingRoof} from './range-park-workends.mjs';
 
 const C=s=>new T.Color(s),V=(x,y)=>new T.Vector2(x,y);
 const r=s=>{const u=Math.sin(s*47.115+1.2)*48127.718;return u-Math.floor(u);};
@@ -12,7 +13,7 @@ function roundOpening(x,w,y,h,arch){
   const a=(j+1)*Math.PI/21;return [x+Math.cos(a)*rad,spring+Math.sin(a)*arch];
  })];
 }
-function yardFace(d,w,h,t){
+function yardFace(d,w,h,t,rangeParkWorkends){
  const doors=[{x:0,w:2.17,y:.64,h:2.12,arch:.54},
    {x:-w*.327,w:1.67,y:1.09,h:1.55,arch:.37},{x:w*.327,w:1.55,y:1.16,h:1.45,arch:.345}];
  const high=[{x:-w*.244,w:1.14,y:4.97,h:1.52,arch:.24},{x:w*.25,w:1.20,y:4.87,h:1.63,arch:.28},
@@ -80,13 +81,17 @@ function yardFace(d,w,h,t){
   const y=2.61+j*.392,wi=.203+.154*r(j*139+8*sign);
   box('limestone',sign*(w*.5-wi*.5-.006),y,.036,wi,.286,.147,stone.clone().multiplyScalar(.78+.29*r(j*611+sign)));
  }
+ const hood=(q)=>{
  const span=3.53;
- d.add('tile',surf([-span*.5,3.39,.012,span*.5,3.39,.012,-span*.5,3.29,.331,span*.5,3.29,.331],[0,2,1,1,2,3]),C('#656254'),t,.027);
- box('oak',0,3.254,.31,span,.095,.102,oak);
- for(const u of [-1.39,1.39])d.bar('oak',[u,3.02,.032],[u,3.263,.305],.107,.088,oak,t);
- return {deepOpenings:holes.length,facing,archCuts:voussoirs};
+ q.add('tile',surf([-span*.5,3.39,.012,span*.5,3.39,.012,-span*.5,3.29,.331,span*.5,3.29,.331],[0,2,1,1,2,3]),C('#656254'),t,.027);
+ q.box('oak',span,.095,.102,0,3.254,.31,oak,t);
+ for(const u of [-1.39,1.39])q.bar('oak',[u,3.02,.032],[u,3.263,.305],.107,.088,oak,t);
+ };
+ const loadingRoof=rangeParkWorkends?d.preserveShading(hood,()=>buildRangeLoadingRoof({d,t,surf})):null;
+ if(!loadingRoof)hood(d);
+ return {deepOpenings:holes.length,facing,archCuts:voussoirs,...(loadingRoof?{loadingRoof}:{})};
 }
-export function rebuildRangeYardHouse({scene,base,lots,floorY}){
+export function rebuildRangeYardHouse({scene,base,lots,floorY,rangeParkWorkends=false}){
  const old=[],l=lots[43],inset=.48,cx=(l.x0+l.x1)/2,cz=(l.z0+l.z1)/2,w=l.x1-l.x0-inset*2,k=l.z1-l.z0-inset*2,d=drafter(),faces=[];
  base.traverse(o=>{if(o.isMesh&&tag(o,base)===44)old.push(o);});
  if(l.kind!=='house'||!old.length)throw Error('Room 44 originally missing');
@@ -95,7 +100,8 @@ export function rebuildRangeYardHouse({scene,base,lots,floorY}){
   ['north',Math.PI,cx,l.z0+inset,w],['south',0,cx,l.z1-inset,w]
  ]){
   const t=new T.Matrix4().makeRotationY(yaw).setPosition(x,0,z);
-  if(face==='west')faces.push({face,...yardFace(d,width,l.h,t)});
+  if(face==='west')faces.push({face,...yardFace(d,width,l.h,t,rangeParkWorkends)});
+  else if(rangeParkWorkends&&face==='east')faces.push(d.preserveShading(count=>frontWall(count,width,l.h,t,house,{short:true,doors:false}),()=>buildRangeEastWorkend({d,t,w:width,h:l.h,s:house,frontWall,prism})));
   else{frontWall(d,width,l.h,t,house,{short:face==='east',doors:face==='north'||face==='south',back:face==='south'});faces.push({face});}
  }
  const hips=roof(d,house,l.h,w,k,new T.Matrix4().makeTranslation(cx,0,cz));

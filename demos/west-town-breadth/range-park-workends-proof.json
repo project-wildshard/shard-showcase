@@ -1,0 +1,406 @@
+{
+  "scope": "Park Hall north and Range Yard east and west. Procedural render-only architecture with matched walking-height Chromium captures.",
+  "nativeAssetSHA256": "a44a46cd472c11b2a37b78fbdeda7a6908b6e754af8f4a458a150fb395c0f2f5",
+  "routeProbeSamples": 1929,
+  "canonicalPortraitMatches": true,
+  "geometryTest": {
+    "north": {
+      "lot": 39,
+      "face": "north",
+      "recessedWorkShutters": 2,
+      "openingDepth": 0.3,
+      "retainsCentralDoor": true,
+      "projection": 0.284,
+      "nativeCollisionChanged": false
+    },
+    "east": {
+      "lot": 44,
+      "face": "east",
+      "recessedVentCount": 2,
+      "openingDepth": 0.3,
+      "maximumProjection": 0.247,
+      "nativeCollisionChanged": false
+    },
+    "west": {
+      "width": 7.44,
+      "rows": 4,
+      "projection": 0.427,
+      "bearingBrackets": 4,
+      "nativeCollisionChanged": false
+    },
+    "depths": {
+      "north": [
+        -0.178,
+        -0.178,
+        -0.135,
+        0.1001
+      ],
+      "east": [
+        -0.1542,
+        -0.1665,
+        -0.006
+      ]
+    },
+    "seats": {
+      "w291-39-north": {
+        "eye": [
+          -94.14000000000003,
+          1.7700000002980232,
+          45.77999999999997
+        ],
+        "aim": [
+          -83.5,
+          3.26,
+          49.9
+        ],
+        "f": 64,
+        "floor": 0.07000000029802322,
+        "nearbySupport": [
+          0.07000000029802322,
+          0.07000000029802322,
+          0.07000000029802311,
+          0.07000000029802322,
+          0.07000000029802322
+        ]
+      },
+      "w291-39-north-west": {
+        "eye": [
+          -95.88000000000002,
+          1.7700000002980232,
+          43.45999999999998
+        ],
+        "aim": [
+          -90.6,
+          3,
+          49.9
+        ],
+        "f": 64,
+        "floor": 0.07000000029802322,
+        "nearbySupport": [
+          0.07000000029802322,
+          0.07000000029802322,
+          0.07000000029802322,
+          0.07000000029802333,
+          0.07000000029802333
+        ]
+      },
+      "w291-44-east": {
+        "eye": [
+          -8.780000000000078,
+          1.712000000104308,
+          47.599999999999966
+        ],
+        "aim": [
+          -10.4,
+          3.26,
+          54
+        ],
+        "f": 76,
+        "floor": 0.012000000104308128,
+        "nearbySupport": [
+          0.012000000104308128,
+          0.012000000104308017,
+          0.012000000104308128,
+          0.012000000104308128,
+          0.012000000104308128
+        ]
+      },
+      "w291-44-west": {
+        "eye": [
+          -41.84,
+          1.7700000002980234,
+          53.97999999999995
+        ],
+        "aim": [
+          -29.6,
+          3.26,
+          54
+        ],
+        "f": 64,
+        "floor": 0.07000000029802333,
+        "nearbySupport": [
+          0.07000000029802333,
+          0.01200000010430824,
+          0.07000000029802333,
+          0.07000000029802311,
+          0.07000000029802311
+        ]
+      }
+    },
+    "nativeGeometryUnchanged": true
+  },
+  "scene": {
+    "north": {
+      "lot": 39,
+      "face": "north",
+      "recessedWorkShutters": 2,
+      "openingDepth": 0.3,
+      "retainsCentralDoor": true,
+      "projection": 0.284,
+      "nativeCollisionChanged": false
+    },
+    "east": {
+      "lot": 44,
+      "face": "east",
+      "recessedVentCount": 2,
+      "openingDepth": 0.3,
+      "maximumProjection": 0.247,
+      "nativeCollisionChanged": false
+    },
+    "west": {
+      "width": 7.44,
+      "rows": 4,
+      "projection": 0.427,
+      "bearingBrackets": 4,
+      "nativeCollisionChanged": false
+    }
+  },
+  "cameraSupport": {
+    "w291-39-north": {
+      "eye": [
+        -94.14000000000003,
+        1.7700000002980232,
+        45.77999999999997
+      ],
+      "aim": [
+        -83.5,
+        3.26,
+        49.9
+      ],
+      "f": 64,
+      "floor": 0.07000000029802322,
+      "nearbySupport": [
+        0.07000000029802322,
+        0.07000000029802322,
+        0.07000000029802311,
+        0.07000000029802322,
+        0.07000000029802322
+      ]
+    },
+    "w291-39-north-west": {
+      "eye": [
+        -95.88000000000002,
+        1.7700000002980232,
+        43.45999999999998
+      ],
+      "aim": [
+        -90.6,
+        3,
+        49.9
+      ],
+      "f": 64,
+      "floor": 0.07000000029802322,
+      "nearbySupport": [
+        0.07000000029802322,
+        0.07000000029802322,
+        0.07000000029802322,
+        0.07000000029802333,
+        0.07000000029802333
+      ]
+    },
+    "w291-44-east": {
+      "eye": [
+        -8.780000000000078,
+        1.712000000104308,
+        47.599999999999966
+      ],
+      "aim": [
+        -10.4,
+        3.26,
+        54
+      ],
+      "f": 76,
+      "floor": 0.012000000104308128,
+      "nearbySupport": [
+        0.012000000104308128,
+        0.012000000104308017,
+        0.012000000104308128,
+        0.012000000104308128,
+        0.012000000104308128
+      ]
+    },
+    "w291-44-west": {
+      "eye": [
+        -41.84,
+        1.7700000002980234,
+        53.97999999999995
+      ],
+      "aim": [
+        -29.6,
+        3.26,
+        54
+      ],
+      "f": 64,
+      "floor": 0.07000000029802333,
+      "nearbySupport": [
+        0.07000000029802333,
+        0.01200000010430824,
+        0.07000000029802333,
+        0.07000000029802311,
+        0.07000000029802311
+      ]
+    }
+  },
+  "frames": {
+    "w291-39-north": {
+      "desktop": {
+        "beforeSHA256": "13c7d2ad2238ae89c118162b5dd8888d0780cdf7c98bdaf8fa1a9ba76829545a",
+        "afterSHA256": "7e7645798c10e0022bb5b1c48a8e768cfa5b4f25625ad2d2357b1080fbc5c441",
+        "changedRgbPixels": 79463,
+        "exactRgbUnchanged": false,
+        "bounds": [
+          550,
+          291,
+          970,
+          674
+        ]
+      },
+      "portrait": {
+        "beforeSHA256": "0a7f64cfedf89927bc28c9afd336c8ef811956c4499a77d17ac34cf95adb66f9",
+        "afterSHA256": "3a33f0d49d3f06369948e45744ba1d3436d1ab48f3605bb1c22a2628e62ab15b",
+        "changedRgbPixels": 45609,
+        "exactRgbUnchanged": false,
+        "bounds": [
+          103,
+          331,
+          389,
+          636
+        ]
+      }
+    },
+    "w291-39-north-west": {
+      "desktop": {
+        "beforeSHA256": "df104a8bc23008da38e81f441a97313ed9b0a9e1503c808943aab7ecbe50f343",
+        "afterSHA256": "152ffa5408736896988b53b10de4051b982d4fc8d2cffba5b94e38ea1d0269e9",
+        "changedRgbPixels": 36691,
+        "exactRgbUnchanged": false,
+        "bounds": [
+          380,
+          365,
+          639,
+          587
+        ]
+      },
+      "portrait": {
+        "beforeSHA256": "ff44dc27ac6715717ee2818d7630ef39cf6723d67c3d0c1ebbbdc953ecf0e36f",
+        "afterSHA256": "c82d9c2203aa90e0d9a7335baa28723956149e77b03cdb6bea42e04c6ec7b04c",
+        "changedRgbPixels": 34050,
+        "exactRgbUnchanged": false,
+        "bounds": [
+          0,
+          375,
+          194,
+          603
+        ]
+      }
+    },
+    "w291-44-east": {
+      "desktop": {
+        "beforeSHA256": "30d895488b02fe41ba222b0ab58cd1ff8b1095018c99f60960264c1af639c6ac",
+        "afterSHA256": "2f7313d64f644f85ec421d55773d34ff59b47fdec5c6603efd1ce20c700bf79d",
+        "changedRgbPixels": 26925,
+        "exactRgbUnchanged": false,
+        "bounds": [
+          590,
+          217,
+          777,
+          691
+        ]
+      },
+      "portrait": {
+        "beforeSHA256": "5d8839df3383b4a22b95cc367691918e64cc11fc72c81b723f794745e3990280",
+        "afterSHA256": "cb7a2891f711bda8604b7a9c10de58cb9030a595f706f88d11a77d637dab8c51",
+        "changedRgbPixels": 28361,
+        "exactRgbUnchanged": false,
+        "bounds": [
+          143,
+          233,
+          318,
+          637
+        ]
+      }
+    },
+    "w291-44-west": {
+      "desktop": {
+        "beforeSHA256": "4b57cc24211b043f012589fcf29f0bc7a4d4e8a0962ce04d37424bfafd219cde",
+        "afterSHA256": "f449467bdd7af5e088c7a31f9d1b52aa1ec9ecc3eb22e7d3794d9532de29a490",
+        "changedRgbPixels": 6948,
+        "exactRgbUnchanged": false,
+        "bounds": [
+          455,
+          354,
+          824,
+          387
+        ]
+      },
+      "portrait": {
+        "beforeSHA256": "440450fd762b541ce1e946a0b146a6088ae8be41fb85487623644affa5ad8c53",
+        "afterSHA256": "925764f42be9fd9c7a4aca8e8dbe5f91fc20e46cf07c377fdebdd97712ed90c3",
+        "changedRgbPixels": 7346,
+        "exactRgbUnchanged": false,
+        "bounds": [
+          5,
+          363,
+          384,
+          397
+        ]
+      }
+    },
+    "w278-25-south-east": {
+      "desktop": {
+        "beforeSHA256": "3a54d66d0968344adaceb4f805f2823c9581b156807961c841db83999325ba0b",
+        "afterSHA256": "3a54d66d0968344adaceb4f805f2823c9581b156807961c841db83999325ba0b",
+        "changedRgbPixels": 0,
+        "exactRgbUnchanged": true,
+        "bounds": null
+      },
+      "portrait": {
+        "beforeSHA256": "384f2e6588e6b01668268bea5414d789a48a47627c6e08eed040f0dc4140c815",
+        "afterSHA256": "384f2e6588e6b01668268bea5414d789a48a47627c6e08eed040f0dc4140c815",
+        "changedRgbPixels": 0,
+        "exactRgbUnchanged": true,
+        "bounds": null
+      }
+    }
+  },
+  "regrades": [
+    {
+      "lot": "W0b-LOT-39",
+      "facet": "north",
+      "key": "w291-39-north",
+      "before": null,
+      "after": 4.5,
+      "reason": "The supported lane entrance now shows the central door, both deep work shutters, fitted stone base and the upper work lights together. The upper wall still reads heavy."
+    },
+    {
+      "lot": "W0b-LOT-39",
+      "facet": "north-west",
+      "key": "w291-39-north-west",
+      "before": 4.5,
+      "after": 4.7,
+      "reason": "The new stone footing and recessed north shutter visually carry into the adjoining west loggia. The roofline and broad unbroken paving still feel flat."
+    },
+    {
+      "lot": "W0b-LOT-44",
+      "facet": "east",
+      "key": "w291-44-east",
+      "before": null,
+      "after": null,
+      "reason": "The two new louvred vents are visible, but the facing wall and foreground crop prevent an overall elevation grade."
+    },
+    {
+      "lot": "W0b-LOT-44",
+      "facet": "west",
+      "key": "w291-44-west",
+      "before": 4.5,
+      "after": 4.6,
+      "reason": "One supported roof groups the loading bays rather than floating over the centre door; the repeated upper windows and empty apron still dominate."
+    }
+  ],
+  "coverage": {
+    "total": 426,
+    "belowFive": 254,
+    "ungraded": 172,
+    "cleared": 0
+  }
+}
