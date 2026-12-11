@@ -1,3 +1,4 @@
+import {workingBayProfile,fitWorkingBay} from './working-corner-bays.mjs';
 import {mainStreetCorner,closeMainStreetCorner} from './main-street-corner-cuts.mjs';
 import {fitMarketWorkshopPocket,tintMarketPocketBounce} from './market-workshop-pockets.mjs';
 import {leaseWestElevation} from './lease-west-elevations.mjs';
@@ -143,7 +144,7 @@ function layEdges(d,floorY){
  }
  return {bounds,stones,samples,maxOffset:.025};
 }
-export function renovateMainStreet({scene,base,lots,floorY,leaseSides=false,joineryYard=false,weighHouseRear=false,civicRoofSeats=false,marketUpperFronts=false,leaseWest=false,workshopPockets=false,cornerCuts=false}){
+export function renovateMainStreet({scene,base,lots,floorY,leaseSides=false,joineryYard=false,weighHouseRear=false,civicRoofSeats=false,marketUpperFronts=false,leaseWest=false,workshopPockets=false,cornerCuts=false,workingCornerBays=false}){
  const ids=new Set(trades.map(h=>h.id)),counts=new Map(),hidden=[];
  const signs=[];
  base.traverse(o=>{
@@ -155,7 +156,7 @@ export function renovateMainStreet({scene,base,lots,floorY,leaseSides=false,join
   hidden.push(o);counts.set(n,(counts.get(n)??0)+1);
  });
  if(counts.size!==trades.length)throw Error('Missing an original Main Street lot');
- const d=drafter(),work=[],sides=[],yard=[],weigh=[],roofSeats=[],upperHalls=[],westWalls=[],pockets=[],corners=[]; d.notices=[];
+ const d=drafter(),work=[],sides=[],yard=[],weigh=[],roofSeats=[],upperHalls=[],westWalls=[],pockets=[],corners=[],cornerBays=[]; d.notices=[];
  for(const s of trades){
   const l=lots[s.id-1],w=l.x1-l.x0-.72,k=l.z1-l.z0-.72,cx=(l.x0+l.x1)/2,cz=(l.z0+l.z1)/2;
   const corner=cornerCuts&&s.id===4?mainStreetCorner(4,l):null;
@@ -172,9 +173,9 @@ export function renovateMainStreet({scene,base,lots,floorY,leaseSides=false,join
    else if(weighHouseRear&&s.id===5&&face==="south")weigh.push({lot:s.id,face,...buildWeighHouseRear({d,t,w:width,h:l.h,s,prism,frontWall})});
    else {
     if(leaseSides){const side=leaseSideWall(d,s,face,width,l.h,t,prism);if(side){sides.push(side);continue;}}
-    const stock=q=>{
+    const stock=(q,variant=null)=>{
      const cross=face==='east'||face==='west';
-     frontWall(q,width,l.h,t,s,{doors:!cross,short:cross,back:true});
+     frontWall(q,width,l.h,t,s,{doors:!cross,short:cross,back:true,serviceFace:variant});
      // Corner returns are building elevations, not the blank sides of shop boxes.
      if(cross){
       const frame=C(s.oak),ash=C(s.base),trim=C(s.trim),port=face==='west'?-.75:.94;
@@ -191,6 +192,12 @@ export function renovateMainStreet({scene,base,lots,floorY,leaseSides=false,join
     };
     if(leaseWest&&face==='west'&&(s.id===4||s.id===5)){
      westWalls.push(d.preserveShading(stock,()=>leaseWestElevation({d,t,w:width,h:l.h,id:s.id,prism})));
+    }else if(workingCornerBays&&s.id===3&&['north','east'].includes(face)){
+     const id='mercer-'+face,profile=workingBayProfile(id);
+     const skipWindows=({u})=>Math.abs(profile.u-u)<1.42;
+     d.preserveShading(stock,()=>{
+      stock(d,{cuts:[profile.p],skipWindows});cornerBays.push(fitWorkingBay(d,t,id));
+     });
     }else stock(d);
    }
   }
@@ -212,5 +219,5 @@ export function renovateMainStreet({scene,base,lots,floorY,leaseSides=false,join
  if(pockets.length)for(const m of group.children)tintMarketPocketBounce(m);
  group.add(...d.notices);scene.add(group);
  for(const o of hidden)o.visible=false;
- return {...(corners.length?{corners}:{}),...(upperHalls.length?{upperHalls}:{}),work,...(civicRoofSeats?{roofSeats}:{}),preservedLots:[1,2,6],supportCount:supports.length,retiredSigns:signs,edges,triangles,...(leaseSides?{leaseSides:sides}:{}),...(joineryYard?{joineryYard:yard}:{}),...(weighHouseRear?{weighHouseRear:weigh}:{}),...(westWalls.length?{westWalls}:{}),...(pockets.length?{pockets}:{}),nativeGeometryChanged:false};
+ return {...(cornerBays.length?{cornerBays}:{}),...(corners.length?{corners}:{}),...(upperHalls.length?{upperHalls}:{}),work,...(civicRoofSeats?{roofSeats}:{}),preservedLots:[1,2,6],supportCount:supports.length,retiredSigns:signs,edges,triangles,...(leaseSides?{leaseSides:sides}:{}),...(joineryYard?{joineryYard:yard}:{}),...(weighHouseRear?{weighHouseRear:weigh}:{}),...(westWalls.length?{westWalls}:{}),...(pockets.length?{pockets}:{}),nativeGeometryChanged:false};
 }

@@ -173,7 +173,7 @@ function frontWall(d,w,h,t,s,{doors=true,back=false,short=false,shop=null,founda
   for(let i=0;i<num;i++){
    let u=(i/(num-1)-.5)*(w-(short?2.18:3.74));
    if(back)u+=((i%2)?-.14:.11);
-   windows.push({u,cy,fi,side:i});
+   if(!serviceFace?.skipWindows?.({u,cy,fi,side:i}))windows.push({u,cy,fi,side:i});
   }
  }
  const frameBox=(m,w,h,d0,x,y,z,c)=>d.box(m,w,h,d0,x,y,z,c,t);
