@@ -1,0 +1,391 @@
+{
+  "scope": "Four tapered sedge rainbanks and broken flint skirts fit off native West and Movers approach paths. West gate traffic material follows the original road surface. Matched walking-height Chromium review; opt-in, not live.",
+  "nativeAssetSHA256": "a44a46cd472c11b2a37b78fbdeda7a6908b6e754af8f4a458a150fb395c0f2f5",
+  "routeProbeSamples": 1929,
+  "canonicalPortraitMatches": true,
+  "geometryTest": {
+    "bank": {
+      "banks": [
+        {
+          "name": "West north rainbank",
+          "patches": 636,
+          "stones": 21,
+          "tufts": 94,
+          "maxRise": 0.7441145771430869
+        },
+        {
+          "name": "West south rainbank",
+          "patches": 636,
+          "stones": 21,
+          "tufts": 76,
+          "maxRise": 0.738980584925667
+        },
+        {
+          "name": "Movers flint shoulder",
+          "patches": 636,
+          "stones": 19,
+          "tufts": 72,
+          "maxRise": 0.7375745092740864
+        },
+        {
+          "name": "Movers alder shoulder",
+          "patches": 384,
+          "stones": 9,
+          "tufts": 49,
+          "maxRise": 0.730594358513968
+        }
+      ],
+      "triangles": 45104,
+      "testRoadMeshes": 30,
+      "terrainChanged": false,
+      "collisionChanged": false
+    },
+    "entrance": {
+      "slots": 3,
+      "worldX": [
+        -151,
+        -107
+      ],
+      "geometryChanged": false
+    },
+    "seats": {
+      "west-in": {
+        "eye": [
+          -132,
+          1.7,
+          0.8
+        ],
+        "aim": [
+          -111,
+          2.5,
+          -0.2
+        ],
+        "ground": 0.0560000017285347
+      },
+      "west-out": {
+        "eye": [
+          -120,
+          1.7,
+          0
+        ],
+        "aim": [
+          -138,
+          2.5,
+          0
+        ],
+        "ground": 0.0560000017285347
+      },
+      "movers-east-pier-inward": {
+        "eye": [
+          -96,
+          1.77,
+          -56.55
+        ],
+        "aim": [
+          -89.61,
+          3.2,
+          -59.91
+        ],
+        "ground": 0.07000000029802322
+      },
+      "movers-threshold-arch": {
+        "eye": [
+          -95,
+          1.72,
+          -43.6
+        ],
+        "aim": [
+          -95,
+          3.14,
+          -60
+        ],
+        "ground": 0.07000000029802322
+      },
+      "w278-25-south-east": {
+        "eye": [
+          -36.8786752167168,
+          1.7900000035762784,
+          -18.135990218875104
+        ],
+        "aim": [
+          -42.78,
+          3.285,
+          -20.78
+        ],
+        "ground": 0.09000000357627858
+      }
+    },
+    "unobstructedSamples": 975,
+    "nativeMeshes": 3025
+  },
+  "scene": {
+    "banks": {
+      "banks": [
+        {
+          "name": "West north rainbank",
+          "patches": 636,
+          "stones": 21,
+          "tufts": 94,
+          "maxRise": 0.7441145771430869
+        },
+        {
+          "name": "West south rainbank",
+          "patches": 636,
+          "stones": 21,
+          "tufts": 76,
+          "maxRise": 0.738980584925667
+        },
+        {
+          "name": "Movers flint shoulder",
+          "patches": 636,
+          "stones": 19,
+          "tufts": 72,
+          "maxRise": 0.7375745092740864
+        },
+        {
+          "name": "Movers alder shoulder",
+          "patches": 384,
+          "stones": 9,
+          "tufts": 49,
+          "maxRise": 0.730594358513968
+        }
+      ],
+      "triangles": 45104,
+      "testRoadMeshes": 30,
+      "terrainChanged": false,
+      "collisionChanged": false
+    },
+    "entrance": {
+      "slots": 5,
+      "worldX": [
+        -151,
+        -107
+      ],
+      "geometryChanged": false
+    }
+  },
+  "cameraSupport": {
+    "west-in": {
+      "eye": [
+        -132,
+        1.7,
+        0.8
+      ],
+      "aim": [
+        -111,
+        2.5,
+        -0.2
+      ],
+      "ground": 0.0560000017285347
+    },
+    "west-out": {
+      "eye": [
+        -120,
+        1.7,
+        0
+      ],
+      "aim": [
+        -138,
+        2.5,
+        0
+      ],
+      "ground": 0.0560000017285347
+    },
+    "movers-east-pier-inward": {
+      "eye": [
+        -96,
+        1.77,
+        -56.55
+      ],
+      "aim": [
+        -89.61,
+        3.2,
+        -59.91
+      ],
+      "ground": 0.07000000029802322
+    },
+    "movers-threshold-arch": {
+      "eye": [
+        -95,
+        1.72,
+        -43.6
+      ],
+      "aim": [
+        -95,
+        3.14,
+        -60
+      ],
+      "ground": 0.07000000029802322
+    },
+    "w278-25-south-east": {
+      "eye": [
+        -36.8786752167168,
+        1.7900000035762784,
+        -18.135990218875104
+      ],
+      "aim": [
+        -42.78,
+        3.285,
+        -20.78
+      ],
+      "ground": 0.09000000357627858
+    }
+  },
+  "frames": {
+    "west-in": {
+      "desktop": {
+        "beforeSHA256": "c12e67ef29a2efaf917c8b5155324d314d8d108615cc4fc2459f7a5504277dc1",
+        "afterSHA256": "ba89a5e77c0fb8d28878933e4751e9c3987833089554bfe539c6656c791174d7",
+        "changedRgbPixels": 268131,
+        "exactRgbUnchanged": false,
+        "bounds": [
+          0,
+          413,
+          1279,
+          739
+        ]
+      },
+      "portrait": {
+        "beforeSHA256": "3eae92fa22e5925de91130162bfe16dab04556bb0f06f8cc8730adfcbf6b9f37",
+        "afterSHA256": "0aa70e10d6255187f50c922a66be1266307f83e593468ed359cdec8b9caa1e11",
+        "changedRgbPixels": 99018,
+        "exactRgbUnchanged": false,
+        "bounds": [
+          0,
+          421,
+          389,
+          759
+        ]
+      }
+    },
+    "west-out": {
+      "desktop": {
+        "beforeSHA256": "53efb852218499a4fc5c6017be1331bd9734e7e77af47d91071615f14b1c4eaf",
+        "afterSHA256": "4c636038b55aca077ba6b1946eb94966d042e294ad530cdac40b1f24f5459c14",
+        "changedRgbPixels": 316091,
+        "exactRgbUnchanged": false,
+        "bounds": [
+          0,
+          409,
+          1279,
+          739
+        ]
+      },
+      "portrait": {
+        "beforeSHA256": "5a91d855ffe820d74eeb29bec3807539a16b1715eb01646a0b023086d951c15e",
+        "afterSHA256": "2dc1a13c4ee55de0086e806ffbfb5231cc8e8bd9a273a10b3600365e860ebce9",
+        "changedRgbPixels": 113806,
+        "exactRgbUnchanged": false,
+        "bounds": [
+          0,
+          428,
+          389,
+          759
+        ]
+      }
+    },
+    "movers-east-pier-inward": {
+      "desktop": {
+        "beforeSHA256": "2953dc3b9b3987426b49c9231969455503f8e38203a21c5d09de7281396aaecd",
+        "afterSHA256": "2cd2d01962f60b76b57483799a2f74fedcdebbe89bce9858c8c07df5b0f843fd",
+        "changedRgbPixels": 13041,
+        "exactRgbUnchanged": false,
+        "bounds": [
+          0,
+          528,
+          341,
+          608
+        ]
+      },
+      "portrait": {
+        "beforeSHA256": "8025c2e52419097a5163097e38c9d40b5f754b37e7c14eb238223b99771d5c2b",
+        "afterSHA256": "8025c2e52419097a5163097e38c9d40b5f754b37e7c14eb238223b99771d5c2b",
+        "changedRgbPixels": 0,
+        "exactRgbUnchanged": true,
+        "bounds": null
+      }
+    },
+    "movers-threshold-arch": {
+      "desktop": {
+        "beforeSHA256": "c27c090f90d929729dc245aed14fb28e99be71ae143e9616f3a6c88c522ffcdd",
+        "afterSHA256": "ed7dadec70134b14d298c5fd0dd1ad7e41c3ea2f9586028508b7f1a8239b9317",
+        "changedRgbPixels": 2467,
+        "exactRgbUnchanged": false,
+        "bounds": [
+          490,
+          422,
+          790,
+          449
+        ]
+      },
+      "portrait": {
+        "beforeSHA256": "b8a0e606f723f6d9356a5697ae887b6f21c34c9cfb7879cd8e854b6c6966693e",
+        "afterSHA256": "f80e15e79c57dbd27d93635fcf297195f94277d49088f6ee7214c4e429ed86db",
+        "changedRgbPixels": 2627,
+        "exactRgbUnchanged": false,
+        "bounds": [
+          41,
+          433,
+          349,
+          461
+        ]
+      }
+    },
+    "w278-25-south-east": {
+      "desktop": {
+        "beforeSHA256": "3a54d66d0968344adaceb4f805f2823c9581b156807961c841db83999325ba0b",
+        "afterSHA256": "3a54d66d0968344adaceb4f805f2823c9581b156807961c841db83999325ba0b",
+        "changedRgbPixels": 0,
+        "exactRgbUnchanged": true,
+        "bounds": null
+      },
+      "portrait": {
+        "beforeSHA256": "384f2e6588e6b01668268bea5414d789a48a47627c6e08eed040f0dc4140c815",
+        "afterSHA256": "384f2e6588e6b01668268bea5414d789a48a47627c6e08eed040f0dc4140c815",
+        "changedRgbPixels": 0,
+        "exactRgbUnchanged": true,
+        "bounds": null
+      }
+    }
+  },
+  "regrades": [
+    {
+      "lot": "W0b-GATE-WEST",
+      "facet": "inside approach",
+      "key": "west-out",
+      "before": 4.6,
+      "after": 4.7,
+      "reason": "Low banks, curled sedge stands and irregular stone make both road shoulders read as foreground. The narrow phone frame crops the strongest plant groups and the pale far slope remains simple."
+    },
+    {
+      "lot": "W0b-GATE-WEST",
+      "facet": "outside looking in",
+      "key": "west-in",
+      "before": 4.0,
+      "after": 4.0,
+      "reason": "The existing flagstones shade into wheel wear and damp edges, but the long sparse perspective remains and the material-only change does not lift the grade."
+    },
+    {
+      "lot": "W0b-GATE-MOVERS",
+      "facet": "inside approach",
+      "key": "movers-east-pier-inward",
+      "before": 4.2,
+      "after": 4.2,
+      "reason": "A near stand of sedges fills some of the desktop meadow. The phone view is still dominated by the pier, with nearly all of the new landscape cropped."
+    },
+    {
+      "lot": "W0b-GATE-MOVERS",
+      "facet": "arch and threshold",
+      "key": "movers-threshold-arch",
+      "before": 4.2,
+      "after": 4.2,
+      "reason": "Approach vegetation is visible beyond the gate but remains too distant to resolve the long dark wedge of roadway and the plain wall bases."
+    }
+  ],
+  "coverage": {
+    "total": 426,
+    "belowFive": 252,
+    "ungraded": 174,
+    "cleared": 0
+  }
+}

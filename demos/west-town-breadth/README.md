@@ -2331,3 +2331,6 @@ With the joined town review flags enabled, add `&cross-and-park-stonework`. At C
 
 ### W282: Park grove and Farrier weather roof
 Add `&park-grove-farrier-roof` to the joined town review. Two Park garden beds exchange their original trees for a mix of fuller canopies, tapered branches and low planted banks. At Farrier, a shallow tiled shelter wraps the working corner on stone seats and timber brackets. The roof has no new ground posts. Run `node park-grove-farrier-roof-test.mjs` with the review's Three.js dependencies to verify scope, source terrain and unobstructed door rays. The archived Lot 18 corner pose is now directly available as `lot-18-south-east`.
+
+### W283: West Gate and Movers rainbanks
+Add `&gate-rain-banks` to the joined town review. Four tapered banks, curved sedges and irregular flint clusters bring depth to the existing meadow shoulders without occupying the West or Movers cartways. The West Gate entrance stone retains its relief: wheel wear and damp runoff are expressed solely by a localized world-space material. Original ground geometry and traversal remain unchanged. Run `node gate-rain-banks-test.mjs` with the review's Three.js dependencies for native surface support, camera seats and unobstructed travel strips.
