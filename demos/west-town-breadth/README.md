@@ -2458,3 +2458,19 @@ shops or gameplay blockers.
 Run `node demos/west-town-breadth/street-working-fronts-test.mjs` to check
 the rebuilt recesses against the source GLB; see the JSON proof for the
 matched browser and unchanged street-route checks.
+
+### W294: Main Street sightline and civic compass
+
+Add `&market-civic-axis` to the cumulative W293 review. Two tensioned
+lines carry four dyed civic cloths between the existing buildings, with
+clear headroom and no street posts. A worn carriage strip and cross-lane
+band distinguish the centre route; a dark stone circle and directional
+inlays ground the civic plinth without replacing the original paving.
+The fabric has separate face normals so it lights from either direction.
+The original obelisk collar keeps its exact shape with a cast-bronze finish
+instead of the flat ochre stripe.
+
+The source, street elevations and collisions are unmodified. Run
+`node demos/west-town-breadth/market-civic-axis-test.mjs` for mounting and
+450 route-clearance rays. The proof records matched walking-height browser
+frames and the separate 1,929 joined-town route probes.

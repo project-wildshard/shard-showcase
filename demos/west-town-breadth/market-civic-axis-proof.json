@@ -1,0 +1,465 @@
+{
+  "scope": "Four cloth panels on two overhead lines, a cross-street paving band and the obelisk court compass. No post or walking-height change. Matched walking-height browser captures.",
+  "nativeAssetSHA256": "a44a46cd472c11b2a37b78fbdeda7a6908b6e754af8f4a458a150fb395c0f2f5",
+  "routeProbeSamples": 1929,
+  "canonicalPortraitMatches": true,
+  "geometryTest": {
+    "rig": {
+      "links": [
+        {
+          "id": "Guild crossing",
+          "x": -80.6,
+          "span": 12.74,
+          "mountY": [
+            6.19,
+            6.53
+          ],
+          "panels": [
+            {
+              "center": -1.88,
+              "width": 1.69,
+              "minY": 3.8200680302254866,
+              "paintedCells": 262
+            },
+            {
+              "center": 1.69,
+              "width": 1.08,
+              "minY": 4.18017452539599,
+              "paintedCells": 262
+            }
+          ]
+        },
+        {
+          "id": "Civic approach",
+          "x": -63.4,
+          "span": 12.3,
+          "mountY": [
+            6.73,
+            6.45
+          ],
+          "panels": [
+            {
+              "center": -2.5,
+              "width": 1.33,
+              "minY": 4.472487870607595,
+              "paintedCells": 262
+            },
+            {
+              "center": 2.27,
+              "width": 1.27,
+              "minY": 4.371183515311479,
+              "paintedCells": 262
+            }
+          ]
+        }
+      ],
+      "triangles": 18128,
+      "noPosts": true,
+      "collisionChanged": false
+    },
+    "ground": {
+      "donors": [
+        "source_ground_plane_and_added_circulation",
+        "source_ground_plane_and_added_circulation_1",
+        "source_ground_plane_and_added_circulation_2",
+        "source_ground_plane_and_added_circulation_3",
+        "source_ground_plane_and_added_circulation_4"
+      ],
+      "sections": [
+        "Main Street wear bands",
+        "Guild crossing",
+        "Civic plinth compass"
+      ],
+      "renderOnly": true
+    },
+    "collar": {
+      "mesh": "22m_obelisk_source_landmark_4",
+      "oldFinish": "W0b ochre",
+      "min": [
+        -35.42499923706055,
+        1.8949999809265137,
+        -1.4249999523162842
+      ],
+      "max": [
+        -32.57500076293945,
+        2.1050000190734863,
+        1.4249999523162842
+      ],
+      "materialOnly": true
+    },
+    "seats": {
+      "west-in": {
+        "eye": [
+          -132,
+          1.7,
+          0.8
+        ],
+        "aim": [
+          -111,
+          2.5,
+          -0.2
+        ],
+        "ground": 0.0560000017285347
+      },
+      "street-06": {
+        "eye": [
+          -104,
+          1.7,
+          1.5
+        ],
+        "aim": [
+          -40,
+          4,
+          0
+        ],
+        "ground": 0.0560000017285347
+      },
+      "civic-entry": {
+        "eye": [
+          -52,
+          1.7,
+          0.65
+        ],
+        "aim": [
+          -28.8,
+          4.01,
+          -0.91
+        ],
+        "ground": 0.09000000357627869
+      },
+      "plaza-center-ground": {
+        "eye": [
+          -39.3,
+          1.78,
+          3.8
+        ],
+        "aim": [
+          -32,
+          2.64,
+          0.74
+        ],
+        "ground": 0.09000000357627858
+      }
+    },
+    "routeRays": 450,
+    "noNativeGeometryChanged": true
+  },
+  "scene": {
+    "rig": {
+      "links": [
+        {
+          "id": "Guild crossing",
+          "x": -80.6,
+          "span": 12.74,
+          "mountY": [
+            6.19,
+            6.53
+          ],
+          "panels": [
+            {
+              "center": -1.88,
+              "width": 1.69,
+              "minY": 3.8200680302254866,
+              "paintedCells": 262
+            },
+            {
+              "center": 1.69,
+              "width": 1.08,
+              "minY": 4.18017452539599,
+              "paintedCells": 262
+            }
+          ]
+        },
+        {
+          "id": "Civic approach",
+          "x": -63.4,
+          "span": 12.3,
+          "mountY": [
+            6.73,
+            6.45
+          ],
+          "panels": [
+            {
+              "center": -2.5,
+              "width": 1.33,
+              "minY": 4.472487870607595,
+              "paintedCells": 262
+            },
+            {
+              "center": 2.27,
+              "width": 1.27,
+              "minY": 4.371183515311479,
+              "paintedCells": 262
+            }
+          ]
+        }
+      ],
+      "triangles": 18128,
+      "noPosts": true,
+      "collisionChanged": false
+    },
+    "ground": {
+      "donors": [
+        "ZIP_|_Main_Street_measured_section",
+        "source_ground_plane_and_added_circulation",
+        "source_ground_plane_and_added_circulation_1",
+        "source_ground_plane_and_added_circulation_2",
+        "source_ground_plane_and_added_circulation_3",
+        "source_ground_plane_and_added_circulation_4",
+        "Rebuilt block road",
+        "Rebuilt block road",
+        "Fitted civic paving and four-sided stone plinth",
+        "Rebuilt block road",
+        "Rebuilt block road",
+        "Rebuilt block limestone",
+        "Rebuilt block road",
+        "Rebuilt block road",
+        "Rebuilt block road",
+        "Rebuilt block road",
+        "Rebuilt block road",
+        "Rebuilt block road",
+        "Rebuilt block road",
+        "Rebuilt block road",
+        "Rebuilt block road",
+        "Rebuilt block road"
+      ],
+      "sections": [
+        "Main Street wear bands",
+        "Guild crossing",
+        "Civic plinth compass"
+      ],
+      "renderOnly": true
+    },
+    "collar": {
+      "mesh": "22m_obelisk_source_landmark_4",
+      "oldFinish": "W0b ochre",
+      "min": [
+        -35.42499923706055,
+        1.8949999809265137,
+        -1.4249999523162842
+      ],
+      "max": [
+        -32.57500076293945,
+        2.1050000190734863,
+        1.4249999523162842
+      ],
+      "materialOnly": true
+    }
+  },
+  "cameraSupport": {
+    "west-in": {
+      "eye": [
+        -132,
+        1.7,
+        0.8
+      ],
+      "aim": [
+        -111,
+        2.5,
+        -0.2
+      ],
+      "ground": 0.0560000017285347
+    },
+    "street-06": {
+      "eye": [
+        -104,
+        1.7,
+        1.5
+      ],
+      "aim": [
+        -40,
+        4,
+        0
+      ],
+      "ground": 0.0560000017285347
+    },
+    "civic-entry": {
+      "eye": [
+        -52,
+        1.7,
+        0.65
+      ],
+      "aim": [
+        -28.8,
+        4.01,
+        -0.91
+      ],
+      "ground": 0.09000000357627869
+    },
+    "plaza-center-ground": {
+      "eye": [
+        -39.3,
+        1.78,
+        3.8
+      ],
+      "aim": [
+        -32,
+        2.64,
+        0.74
+      ],
+      "ground": 0.09000000357627858
+    }
+  },
+  "frames": {
+    "west-in": {
+      "desktop": {
+        "beforeSHA256": "2fc1facfe2d867272f0c98b363aa4c7f6033642595a52b4ec4c9e2426cfab3a4",
+        "afterSHA256": "9198e8b178a05f6a3cb44523d459ad7dd3f8889dd313747213d5cad7fe4b9581",
+        "changedRgbPixels": 1944,
+        "exactRgbUnchanged": false,
+        "bounds": [
+          116,
+          330,
+          1193,
+          617
+        ]
+      },
+      "portrait": {
+        "beforeSHA256": "a0e6b31b1bd630f4bcefd189ed62499de078d2e59ffe9fdc89abcb419d001a75",
+        "afterSHA256": "5e8de166e924f6cb63ed173f2bb7109278388c8e2628fa3f5b407e15bb74084e",
+        "changedRgbPixels": 1979,
+        "exactRgbUnchanged": false,
+        "bounds": [
+          131,
+          339,
+          301,
+          439
+        ]
+      }
+    },
+    "street-06": {
+      "desktop": {
+        "beforeSHA256": "48e8d4f1fa91a5eb7ef94cda1f7ae6b86bfd5e5f4fb4a0df490c7ada4e2b6c1a",
+        "afterSHA256": "3e502f670e94b642cbce184ae9afece92a43daa8147fdf5f16c055baa8479c41",
+        "changedRgbPixels": 54585,
+        "exactRgbUnchanged": false,
+        "bounds": [
+          101,
+          268,
+          967,
+          574
+        ]
+      },
+      "portrait": {
+        "beforeSHA256": "2a142efcfa25a9d1598888059dcfef6fb996b0fe388936302ccb1dbdd3dca4f9",
+        "afterSHA256": "f9ec1bb68bebe3fd858cd931c70a24e84f5dbe3c10dd8ae31a26e9b2054bb7fb",
+        "changedRgbPixels": 38168,
+        "exactRgbUnchanged": false,
+        "bounds": [
+          0,
+          275,
+          389,
+          585
+        ]
+      }
+    },
+    "civic-entry": {
+      "desktop": {
+        "beforeSHA256": "c4c48ac63336960d940aa8162c7f48c54edb5d3121295871f560c06940e26446",
+        "afterSHA256": "df709219d1c064c865103dcea793038a0528b410ca6557b3647cb1cc0dc3141c",
+        "changedRgbPixels": 12807,
+        "exactRgbUnchanged": false,
+        "bounds": [
+          395,
+          413,
+          930,
+          515
+        ]
+      },
+      "portrait": {
+        "beforeSHA256": "bc1f6d9c4f1f50d0d160e543c671c20c8418bb79a6e2857b8bcb93d3281e9905",
+        "afterSHA256": "548e8b8d23067f768ef4e6f4827468d03679086cff69fc6c9eb6b5833ffc8e85",
+        "changedRgbPixels": 11045,
+        "exactRgbUnchanged": false,
+        "bounds": [
+          0,
+          424,
+          389,
+          529
+        ]
+      }
+    },
+    "plaza-center-ground": {
+      "desktop": {
+        "beforeSHA256": "b83d5a0b10d7a785fc57a14819eb836447aeead24a1c32301be342fef4b6c16d",
+        "afterSHA256": "7f943552cfec71bbc0f28f6c759d8e416b40d632497bb82e60c29e199f2ac7d7",
+        "changedRgbPixels": 148995,
+        "exactRgbUnchanged": false,
+        "bounds": [
+          0,
+          388,
+          1279,
+          739
+        ]
+      },
+      "portrait": {
+        "beforeSHA256": "9474108cfa6b778ae63ba30940e6af83763092ce110290c906afe7181186827f",
+        "afterSHA256": "8739692bb42e39cb3ada6ff2bb2ffe009b8eef6143d2779c3638bfd7f00c5c1c",
+        "changedRgbPixels": 45397,
+        "exactRgbUnchanged": false,
+        "bounds": [
+          0,
+          398,
+          389,
+          759
+        ]
+      }
+    },
+    "w278-25-south-east": {
+      "desktop": {
+        "beforeSHA256": "3a54d66d0968344adaceb4f805f2823c9581b156807961c841db83999325ba0b",
+        "afterSHA256": "3a54d66d0968344adaceb4f805f2823c9581b156807961c841db83999325ba0b",
+        "changedRgbPixels": 0,
+        "exactRgbUnchanged": true,
+        "bounds": null
+      },
+      "portrait": {
+        "beforeSHA256": "384f2e6588e6b01668268bea5414d789a48a47627c6e08eed040f0dc4140c815",
+        "afterSHA256": "384f2e6588e6b01668268bea5414d789a48a47627c6e08eed040f0dc4140c815",
+        "changedRgbPixels": 0,
+        "exactRgbUnchanged": true,
+        "bounds": null
+      }
+    }
+  },
+  "regrades": [
+    {
+      "lot": "W0b-GATE-WEST",
+      "facet": "outside looking in",
+      "key": "west-in",
+      "before": 4.0,
+      "after": 4.2,
+      "reason": "The overhead cloth frames the obelisk in the centre of the narrow crop instead of putting detail at the edges. The distant shopfronts and empty foreground remain."
+    },
+    {
+      "lot": "W0b-MAIN",
+      "facet": "eastbound",
+      "key": "street-06",
+      "before": 4.3,
+      "after": 4.6,
+      "reason": "Two overhead crossings establish depth and a coherent civic destination, with the monument still visible between the cloths. The street below remains underused."
+    },
+    {
+      "lot": "W0b-PLAZA",
+      "facet": "arrival",
+      "key": "civic-entry",
+      "before": 4.7,
+      "after": 4.8,
+      "reason": "The shaded stone compass and weathered bronze collar link the plinth to the paved approach. The thin stall roofs and repeated civic masses keep it below the threshold."
+    },
+    {
+      "lot": "W0b-PLAZA",
+      "facet": "center",
+      "key": "plaza-center-ground",
+      "before": 4.3,
+      "after": 4.5,
+      "reason": "The native collar reads as weathered metal rather than a flat orange stripe. The darker compass around the base improves the footing, though the plinth remains geometrically blocky."
+    }
+  ],
+  "coverage": {
+    "total": 426,
+    "belowFive": 254,
+    "ungraded": 172,
+    "cleared": 0
+  }
+}
