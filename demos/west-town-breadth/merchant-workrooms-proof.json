@@ -1,0 +1,212 @@
+{
+  "scope": "Replaced two upper facades with independent functional rooms, keeping the existing doorways and circulation. Matched walking-height staged Chromium.",
+  "nativeAssetSHA256": "a44a46cd472c11b2a37b78fbdeda7a6908b6e754af8f4a458a150fb395c0f2f5",
+  "routeProbeSamples": 1929,
+  "canonicalPortraitMatches": true,
+  "geometryTest": {
+    "seats": {
+      "mov-frontage": {
+        "eye": [
+          -94.2,
+          1.7,
+          -45.1
+        ],
+        "ground": 0.07000000029802345
+      },
+      "audit-dyehouse-southeast": {
+        "eye": [
+          -77.31,
+          1.712000000104308,
+          48.01
+        ],
+        "ground": 0.012000000104308128
+      },
+      "town-park": {
+        "eye": [
+          -95.12,
+          1.77,
+          46.55
+        ],
+        "ground": 0.07000000029802322
+      }
+    },
+    "revealRays": 27,
+    "entryRays": 50,
+    "nativeMeshes": 3025,
+    "triangles": [
+      {
+        "plaster": 144,
+        "oak": 560,
+        "limestone": 60,
+        "glass": 84,
+        "tile": 32,
+        "iron": 192
+      },
+      {
+        "plaster": 236,
+        "limestone": 984,
+        "oak": 364,
+        "linen": 1872,
+        "glass": 104
+      }
+    ],
+    "countingRoom": {
+      "lot": 15,
+      "face": "west",
+      "projectedWindowSpans": 7,
+      "stoneBearingSeats": 4,
+      "newWallStarts": 4.13,
+      "lowerCanopyRetained": true
+    },
+    "dyeHall": {
+      "lot": 35,
+      "face": "south",
+      "retainedLowerFront": true,
+      "recessedRooms": 2,
+      "maxDepth": 0.568,
+      "clothLengths": 3
+    }
+  },
+  "scene": {
+    "moversYard": [
+      {
+        "lot": 15,
+        "face": "west",
+        "projectedWindowSpans": 7,
+        "stoneBearingSeats": 4,
+        "newWallStarts": 4.13,
+        "lowerCanopyRetained": true
+      }
+    ],
+    "parkGate": [
+      {
+        "lot": 35,
+        "face": "south",
+        "retainedLowerFront": true,
+        "recessedRooms": 2,
+        "maxDepth": 0.568,
+        "clothLengths": 3
+      }
+    ]
+  },
+  "cameraSupport": {
+    "mov-frontage": {
+      "eye": [
+        -94.2,
+        1.7,
+        -45.1
+      ],
+      "ground": 0.07000000029802345
+    },
+    "audit-dyehouse-southeast": {
+      "eye": [
+        -77.31,
+        1.712000000104308,
+        48.01
+      ],
+      "ground": 0.012000000104308128
+    },
+    "town-park": {
+      "eye": [
+        -95.12,
+        1.77,
+        46.55
+      ],
+      "ground": 0.07000000029802322
+    }
+  },
+  "frames": {
+    "audit-dyehouse-southeast": {
+      "desktop": {
+        "beforeSHA256": "260b7c8999102896b77a66062ff7531bab8cfef28c516990c69d358c2e3e1e64",
+        "afterSHA256": "4a09baddf3b813ab811bb2fa487aa2b79e9b2d7b836b864fb2030360ffe32a4e",
+        "changedRgbPixels": 121811,
+        "exactRgbUnchanged": false,
+        "bounds": [
+          495,
+          0,
+          1031,
+          582
+        ]
+      },
+      "portrait": {
+        "beforeSHA256": "712e6c6274e8dea611da9ba9ef71b1881bc4585f6d1621de6d0fa0eb60a382e1",
+        "afterSHA256": "c347d716fc254f1fa6e8b5063576d8d37bdbfc2493debb758d3a11d8115a49c2",
+        "changedRgbPixels": 108714,
+        "exactRgbUnchanged": false,
+        "bounds": [
+          46,
+          0,
+          389,
+          598
+        ]
+      }
+    },
+    "mov-frontage": {
+      "desktop": {
+        "beforeSHA256": "fce5e1ffbbd789574c54f9e513092f0dc392ecc286e40ec4900dc81ed96f1978",
+        "afterSHA256": "e8f49c38a0cd8928e392daf69757bdfa1073a71ce9207d2a8b9552ee017065f7",
+        "changedRgbPixels": 74540,
+        "exactRgbUnchanged": false,
+        "bounds": [
+          0,
+          0,
+          947,
+          714
+        ]
+      },
+      "portrait": {
+        "beforeSHA256": "56e048b55ea0ad2404d9569c7c4be5fcb6b78b0fad1cc3850042c466962b4fcc",
+        "afterSHA256": "1069c6d7a66224f0d10265a0a4a161077940a8cae26421d358aaecf432507f15",
+        "changedRgbPixels": 71616,
+        "exactRgbUnchanged": false,
+        "bounds": [
+          35,
+          0,
+          389,
+          541
+        ]
+      }
+    },
+    "town-park": {
+      "desktop": {
+        "beforeSHA256": "893165df887161a895d2cbdbad041f676f5539bb517e170ba9affb75a4428577",
+        "afterSHA256": "893165df887161a895d2cbdbad041f676f5539bb517e170ba9affb75a4428577",
+        "changedRgbPixels": 0,
+        "exactRgbUnchanged": true,
+        "bounds": null
+      },
+      "portrait": {
+        "beforeSHA256": "7372ab9fbd03f6f3b983587684739df297b1454246a8f4835b1cbbba811df694",
+        "afterSHA256": "7372ab9fbd03f6f3b983587684739df297b1454246a8f4835b1cbbba811df694",
+        "changedRgbPixels": 0,
+        "exactRgbUnchanged": true,
+        "bounds": null
+      }
+    }
+  },
+  "regrades": [
+    {
+      "lot": "W0b-LOT-15",
+      "facet": "west",
+      "key": "mov-frontage",
+      "before": 4.0,
+      "after": 4.4,
+      "reason": "The projecting counting room and stone-seated supports give the west elevation a distinct profile; the lower counter and canopy still read rigid and sparse."
+    },
+    {
+      "lot": "W0b-LOT-35",
+      "facet": "south-east",
+      "key": "audit-dyehouse-southeast",
+      "before": 4.0,
+      "after": 4.2,
+      "reason": "The broad recessed loom bay, sill, and hanging cloth now show how the building is used. The alley still presses close against a largely blank lower wall."
+    }
+  ],
+  "coverage": {
+    "total": 426,
+    "belowFive": 234,
+    "ungraded": 192,
+    "cleared": 0
+  }
+}

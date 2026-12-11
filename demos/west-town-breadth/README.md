@@ -2253,3 +2253,17 @@ doors, vent, circulation and collision.
 Run `node demos/west-town-breadth/park-drying-arcades-test.mjs` for roof
 coverage, clearances and original geometry scope. The matched player-height
 views and scores live in `park-drying-arcades-proof.json`.
+
+### Caravan counting room and Dye Court loom hall
+
+Enable `&merchant-workrooms` on the joined town-walk review (with
+`&dye-court-stair`). The Caravan Office west wall trades a grid of
+small upstairs openings for a single glazed room borne on stone and
+timber. The Dye Court south wall has a deep arched loom hall, separate
+stair light and woven cloth under the old eave. These are replacements of
+the upper shells, not props pasted over the existing walls. The original
+ground-floor frontages, review routes, and native collision are retained.
+
+Run `node demos/west-town-breadth/merchant-workrooms-test.mjs` for the
+reveal and doorway clearance probes. Matched desktop and phone views,
+route coverage and ratings are in `merchant-workrooms-proof.json`.

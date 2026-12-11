@@ -1,3 +1,4 @@
+import {buildDyeCourtLoomHall} from './merchant-workrooms.mjs';
 import {buildParkCornerBinder} from './park-drying-arcades.mjs';
 import {buildRearTradeUpper} from './two-trade-rear-walls.mjs';
 import {parkWorkingCanopy} from './park-working-canopies.mjs';
@@ -661,7 +662,7 @@ function parkSetts(d,floorY,threshold=false){
  }
  return {bounds:[x0,z0,x1,z1],count,maxRaise:.033};
 }
-export function rebuildParkGate({scene,base,lots,floorY,fittedRoofs=false,tradeBase=false,parkLaneHouses=false,civicTrading=false,exchangeGallery=false,exchangeGalleryBacking=false,tradeEaveBearings=false,southCourtWorkshops=false,dyeCourtStair=false,exchangeWorkfloor=false,stableParkWorkfloors=false,wardCrossRoofs=false,wardCivicMasses=false,parkHallVaults=false,exchangeEastWorkwall=false}){
+export function rebuildParkGate({scene,base,lots,floorY,fittedRoofs=false,tradeBase=false,parkLaneHouses=false,civicTrading=false,exchangeGallery=false,exchangeGalleryBacking=false,tradeEaveBearings=false,southCourtWorkshops=false,dyeCourtStair=false,exchangeWorkfloor=false,stableParkWorkfloors=false,wardCrossRoofs=false,wardCivicMasses=false,parkHallVaults=false,exchangeEastWorkwall=false,merchantWorkrooms=false}){
  const occupied=new Set(parkHouses.map(x=>x.id)),hidden=[],counts=new Map(),d=drafter(),receipts=[],tradeFaces=[],parkLaneWalls=[],civicTradeFaces=[],exchangeFaces=[],stairFaces=[],workfloorReceipts=[],hallVaultReceipts=[];
  base.traverse(o=>{if(o.isMesh&&occupied.has(tag(o,base))){const i=tag(o,base);counts.set(i,(counts.get(i)??0)+1);hidden.push(o);}});
  if(counts.size!==4)throw new Error('Expected four original Park Gate lots');
@@ -674,6 +675,13 @@ export function rebuildParkGate({scene,base,lots,floorY,fittedRoofs=false,tradeB
    if(parkLaneHouses&&s.id===32&&face==='north')parkLaneWalls.push(parkLaneWall({d,t,l,s,side:face,w:width,prism,surf}));
    else if(exchangeGallery&&s.id===33&&face==='north')exchangeFaces.push(southExchangeGallery({d,t,s,w:width,h:l.h,prism,arc,surround,frontWall,shadedInterior:exchangeGalleryBacking}));
    else if(stableParkWorkfloors&&s.id===39&&face==='north')workfloorReceipts.push(buildStableParkWorkfloor({d,t,w:width,h:l.h,s,frontWall,prism}));
+   else if(dyeCourtStair&&merchantWorkrooms&&s.id===35&&face==='south'){
+    const prev=count=>buildDyeCourtStair({d:count,t,w:width,h:l.h,s,frontWall,prism,surf});
+    stairFaces.push(d.preserveShading(prev,()=>{
+     frontWall(d,width,3.28,t,{...s,sets:[]},{doors:true});
+     return buildDyeCourtLoomHall({d,t,w:width,h:l.h,face,prism,split:3.28});
+    }));
+   }
    else if(dyeCourtStair&&s.id===35&&face==='south')stairFaces.push(buildDyeCourtStair({d,t,w:width,h:l.h,s,frontWall,prism,surf}));
    else if(face===s.face){
     const hall=wardCivicMasses&&s.id===39;

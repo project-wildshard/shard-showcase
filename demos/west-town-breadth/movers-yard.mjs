@@ -7,6 +7,7 @@ import {fitDeliveryAlleyWalls} from './delivery-alley-walls.mjs';
 import {buildNorthTradeLoft} from './north-trade-lofts.mjs';
 import {buildTradePlinth} from './trade-plinths.mjs';
 import {supplyFront} from './movers-supply-fronts.mjs';
+import {buildCaravanCountingRoom} from './merchant-workrooms.mjs';
 import * as T from 'three';
 import {drafter,frontWall,prism,roof,surf,tag} from './rebuilt-block.mjs';
 
@@ -38,13 +39,13 @@ function sling(d,t,u,w,z,h,c,id){
   d.add('linen',prism([[a-w/15,h-.49],[a+w/15,h-.48],[a+w/16,h-.53-drop],[a,h-.59-drop],[a-w/16,h-.54-drop]],z+.777,z+.794),c.clone().multiplyScalar(.89+.118*rand(id+k*23)),t,.03);
  }
 }
-function timberHall(d,s,w,h,t,continuousPlinth=false,lofts=null,loadingSaddles=null,ropeRoof=null,ropePlinth=false,sailWorking=null){
+function timberHall(d,s,w,h,t,continuousPlinth=false,lofts=null,loadingSaddles=null,ropeRoof=null,ropePlinth=false,sailWorking=null,countingRoom=null){
  const frame=C(s.oak),plaster=C(s.wall),ash=C(s.base),light=C('#998269'),closed=C('#322e23');
  const bays=s.widths.map(([u,span],i)=>({u,span,y0:i===0?.22:.37,y1:i===0?3.0:2.61,load:i===0}));
  const upper=s.sets.flatMap((y,i)=> (i===0&&s.id!==15?[-w*.245,w*.245]:[-w*.31,0,w*.31]).map((u,j)=>({u,y0:y-.52,y1:y+.60,span:j===1&&s.id===12?.94:1.21})));
- const wallTop=lofts?4.36:h;
+ const wallTop=countingRoom?4.13:lofts?4.36:h;
  const outline=new T.Shape([[-w/2,0],[w/2,0],[w/2,wallTop],[-w/2,wallTop]].map(p=>new T.Vector2(...p)));
- for(const {u,y0,y1,span} of [...bays,...(lofts?[]:upper)]){
+ for(const {u,y0,y1,span} of [...bays,...(lofts||countingRoom?[]:upper)]){
   outline.holes.push(new T.Path([[u-span/2,y0],[u-span/2,y1],[u+span/2,y1],[u+span/2,y0]].map(p=>new T.Vector2(...p))));
  }
  d.add('plaster',new T.ExtrudeGeometry(outline,{depth:.35,bevelEnabled:false,steps:1}).translate(0,0,-.35),plaster,t,.013);
@@ -65,7 +66,9 @@ function timberHall(d,s,w,h,t,continuousPlinth=false,lofts=null,loadingSaddles=n
  if(!plinth){if(sailWorking)d.preserveShading(regularPlinth,()=>{});else regularPlinth(d);}
 
  if(lofts)lofts.push(buildNorthTradeLoft(d,t,prism,s,w,h));
- else for(const q of upper){
+ else if(countingRoom){
+   d.reserveShadingSeeds(9*upper.length);
+ }else for(const q of upper){
   const cy=(q.y0+q.y1)/2,hh=q.y1-q.y0;
   d.box('glass',q.span+.08,hh+.09,.055,q.u,cy,-.30,C('#28322d'),t);
   for(const j of [-1,1]){
@@ -171,6 +174,9 @@ function timberHall(d,s,w,h,t,continuousPlinth=false,lofts=null,loadingSaddles=n
    d.box('oak',.139,y-canY+.13,.16,post,(y+canY)*.5,.035,frame,t);
    d.bar('oak',[post,y-.46,.060],[post-side*.421,y-.063,.063],.104,.103,frame,t);
   }
+ }else if(countingRoom){
+   d.reserveShadingSeeds(4);
+   countingRoom.push(d.preserveShading(()=>{},()=>buildCaravanCountingRoom({d,t,w,h,prism})));
  }else if(!lofts){
  for(const [i,y] of s.sets.entries()){
   if(y+.77>h||i>1)continue;
@@ -222,8 +228,8 @@ function cartway(d,floorY) {
  return {count,bedPanels,samples,maxRaise:.029,bounds:[x0,z0,x1,z1]};
 }
 
-export function rebuildMoversYard({scene,base,lots,floorY,supplyReturns=false,fittedSupplyRoofs=false,frontagePlinths=false,tradeLofts=false,sailWing=false,sealTrade=false,deliveryAlleyWalls=false,ropeLoftSouthWorks=false,loadingSaddles=false,workshopJambs=false,ropeWheelwrightBeds=false,reservoirAndSailworks=false,joinedExteriors=false,workyard=false,sailmakerFront=false}){
- const ids=new Set(yards.map(t=>t.id)),counts=new Map(),meshes=[],receipts=[],supplyFaces=[],hipFits=[],plinths=[],deliveryAlley=[],ropeWorks=[],loadingReceipts=[],ropeRoof=[],caravanVerge=[],workyardReceipts=[],sailWorking=[];
+export function rebuildMoversYard({scene,base,lots,floorY,supplyReturns=false,fittedSupplyRoofs=false,frontagePlinths=false,tradeLofts=false,sailWing=false,sealTrade=false,deliveryAlleyWalls=false,ropeLoftSouthWorks=false,loadingSaddles=false,workshopJambs=false,ropeWheelwrightBeds=false,reservoirAndSailworks=false,joinedExteriors=false,workyard=false,sailmakerFront=false,merchantWorkrooms=false}){
+ const ids=new Set(yards.map(t=>t.id)),counts=new Map(),meshes=[],receipts=[],supplyFaces=[],hipFits=[],plinths=[],deliveryAlley=[],ropeWorks=[],loadingReceipts=[],ropeRoof=[],caravanVerge=[],workyardReceipts=[],sailWorking=[],countingRooms=[];
  base.traverse(o=>{if(!o.isMesh)return;const id=tag(o,base);if(ids.has(id)){counts.set(id,(counts.get(id)??0)+1);meshes.push(o);}});
  if(counts.size!==4)throw Error('Missing source Movers lots');
  const loftReceipts=[],ropeRoofDraft=workshopJambs?drafter():null;
@@ -237,7 +243,7 @@ export function rebuildMoversYard({scene,base,lots,floorY,supplyReturns=false,fi
    if(supplyReturns&&((house.id===14&&face==='north')||(house.id===19&&face==='south'))) supplyFaces.push(reservoirAndSailworks&&house.id===19?d.preserveShading(count=>supplyFront(count,t,house,width,l.h,sailWing,sealTrade),()=>supplyFront(d,t,house,width,l.h,sailWing,sealTrade,true)):supplyFront(d,t,house,width,l.h,sailWing,sealTrade));
    else if(deliveryAlleyWalls&&((house.id===15&&face==='south')||(house.id===19&&face==='north')))deliveryAlley.push(fitDeliveryAlleyWalls({d,t,w:width,h:l.h,house,face,frontWall,prism}));
    else if(ropeLoftSouthWorks&&house.id===12&&face==="south")ropeWorks.push({lot:12,face,...ropeLoftSouth({d,t,w:width,h:l.h,s:house,prism,frontWall})});
-   else if(face===house.face){const p=timberHall(d,house,width,l.h,t,frontagePlinths&&house.id===14,tradeLofts&&[12,14].includes(house.id)?loftReceipts:null,loadingSaddles&&house.id===19?loadingReceipts:null,workshopJambs&&house.id===12?{d:ropeRoofDraft,receipt:ropeRoof}:null,ropeWheelwrightBeds&&house.id===12,sailmakerFront&&house.id===19?sailWorking:null);if(p)plinths.push({lot:house.id,face,...p});}
+   else if(face===house.face){const p=timberHall(d,house,width,l.h,t,frontagePlinths&&house.id===14,tradeLofts&&[12,14].includes(house.id)?loftReceipts:null,loadingSaddles&&house.id===19?loadingReceipts:null,workshopJambs&&house.id===12?{d:ropeRoofDraft,receipt:ropeRoof}:null,ropeWheelwrightBeds&&house.id===12,sailmakerFront&&house.id===19?sailWorking:null,merchantWorkrooms&&house.id===15?countingRooms:null);if(p)plinths.push({lot:house.id,face,...p});}
    else if(workyard&&house.id===14&&face==='south'){
     d.preserveShading(q=>frontWall(q,width,l.h,t,house,{doors:true}),()=>frontWall(d,width,l.h,t,house,{doors:true,
       workyardBase:{splitY:workyardSplit(14),build:cuts=>workyardReceipts.push(buildWorkyardBase({d,t,w:width,h:l.h,id:14,cuts,prism}))}}));
@@ -274,5 +280,5 @@ export function rebuildMoversYard({scene,base,lots,floorY,supplyReturns=false,fi
  const triangles=d.attach(g);
  if(ropeRoofDraft){const shelter=new T.Group();shelter.name="Rope loft seated street shelter";ropeRoofDraft.attach(shelter);g.add(shelter);}
  meshes.forEach(o=>o.visible=false);scene.add(g);
- return {...(sailWorking.length?{sailWorking}:{}),...(workyardReceipts.length?{workyardReceipts}:{}),...(caravanVerge.length?{caravanVerge}:{}),...(ropeRoof.length?{ropeRoof}:{}),...(loadingReceipts.length?{loadingReceipts}:{}),...(ropeLoftSouthWorks?{ropeWorks}:{}),...(deliveryAlleyWalls?{deliveryAlley}:{}),...(loftReceipts.length?{tradeLofts:loftReceipts}:{}),...(plinths.length?{plinths}:{}),...(hipFits.length?{hipFits}:{}),...(supplyReturns?{supplyFaces}:{}),lots:receipts,pavement,protectedGround,shoulders,triangles,originalMeshes:meshes.length,nativeGeometryChanged:false,collidersChanged:false,overheadCrossingAdded:false};
+ return {...(countingRooms.length?{countingRooms}:{}),...(sailWorking.length?{sailWorking}:{}),...(workyardReceipts.length?{workyardReceipts}:{}),...(caravanVerge.length?{caravanVerge}:{}),...(ropeRoof.length?{ropeRoof}:{}),...(loadingReceipts.length?{loadingReceipts}:{}),...(ropeLoftSouthWorks?{ropeWorks}:{}),...(deliveryAlleyWalls?{deliveryAlley}:{}),...(loftReceipts.length?{tradeLofts:loftReceipts}:{}),...(plinths.length?{plinths}:{}),...(hipFits.length?{hipFits}:{}),...(supplyReturns?{supplyFaces}:{}),lots:receipts,pavement,protectedGround,shoulders,triangles,originalMeshes:meshes.length,nativeGeometryChanged:false,collidersChanged:false,overheadCrossingAdded:false};
 }
