@@ -1,0 +1,279 @@
+{
+  "scope": "A clay tile receiving hood carried by curved braces, and a ground-fit flagstone runnel linking the Mercers and Weavers passage. Four formerly ungraded eye-height views reviewed. No native traversal or deployment claim.",
+  "nativeAssetSHA256": "a44a46cd472c11b2a37b78fbdeda7a6908b6e754af8f4a458a150fb395c0f2f5",
+  "routeProbeSamples": 1929,
+  "canonicalPortraitMatches": true,
+  "geometryTest": {
+    "cutthrough": {
+      "bounds": [
+        -89.97,
+        -74.38,
+        -19.21,
+        -17.82
+      ],
+      "flags": 156,
+      "grates": 3,
+      "insets": 100,
+      "unsupported": 4,
+      "supports": 432,
+      "maxRise": 0.041,
+      "originalGroundChanged": false,
+      "triangles": {
+        "road": 6128,
+        "iron": 324
+      }
+    },
+    "hood": {
+      "tiles": 155,
+      "braces": 4,
+      "span": 6.25,
+      "projection": 1.035,
+      "minBraceHeight": 2.24,
+      "doorFootprintChanged": false
+    },
+    "clearDoorRays": 20,
+    "sampledHood": [
+      [
+        -1.8,
+        0.49,
+        3.653
+      ],
+      [
+        -1.8,
+        0.81,
+        3.511
+      ],
+      [
+        0,
+        0.49,
+        3.929
+      ],
+      [
+        0,
+        0.81,
+        3.781
+      ],
+      [
+        1.8,
+        0.49,
+        3.569
+      ],
+      [
+        1.8,
+        0.81,
+        3.435
+      ]
+    ],
+    "seats": {
+      "w277-3-north": 0.012000000104308128,
+      "w277-13-north": 0.012000000104308128,
+      "w277-23-south": 0.07000000029802322,
+      "w277-28-north": 0.07000000029802322
+    },
+    "nativeMeshes": 3025
+  },
+  "scene": {
+    "hood": {
+      "tiles": 155,
+      "braces": 4,
+      "span": 6.25,
+      "projection": 1.035,
+      "minBraceHeight": 2.24,
+      "doorFootprintChanged": false
+    },
+    "cutthrough": {
+      "bounds": [
+        -89.97,
+        -74.38,
+        -19.21,
+        -17.82
+      ],
+      "flags": 156,
+      "grates": 3,
+      "insets": 100,
+      "unsupported": 4,
+      "supports": 432,
+      "maxRise": 0.041,
+      "originalGroundChanged": false,
+      "triangles": {
+        "road": 6128,
+        "iron": 324
+      }
+    }
+  },
+  "frames": {
+    "w277-3-north": {
+      "desktop": {
+        "beforeSHA256": "0bdf63486386f0f551fd817ed3344afd3de027c16e0bf1bfb2bb8053d26d759b",
+        "afterSHA256": "67c43b18abae9157b2b002dfba92b10f9c5252f430243bf7c29f6a77958e19ee",
+        "changedRgbPixels": 26607,
+        "exactRgbUnchanged": false,
+        "bounds": [
+          481,
+          538,
+          730,
+          739
+        ]
+      },
+      "portrait": {
+        "beforeSHA256": "7d8921aa8a7b82a1f78e31947814faffffc49eba5f84b1817762eb1da60af6d5",
+        "afterSHA256": "53e49453a2d7657f7433edd0e44286c9528f3d881256f9e60f6a5db4814b00cd",
+        "changedRgbPixels": 28053,
+        "exactRgbUnchanged": false,
+        "bounds": [
+          32,
+          552,
+          287,
+          759
+        ]
+      }
+    },
+    "w277-13-north": {
+      "desktop": {
+        "beforeSHA256": "8b9bf2dafadb9bedfb74be7c2d4877aa8edc18cb1c52859ac7dd211147f59f47",
+        "afterSHA256": "1a68618d912540a76aed984c717dfd18d7c6869340c322e6e292b72389a3f3c9",
+        "changedRgbPixels": 34895,
+        "exactRgbUnchanged": false,
+        "bounds": [
+          529,
+          221,
+          815,
+          510
+        ]
+      },
+      "portrait": {
+        "beforeSHA256": "b2ce38a8d1a20808763b1b5920af3b1288c70edd3560ffe1223056de5994a919",
+        "afterSHA256": "c3d801743ceb5e6da3c0cb46ee39a34d77ece4852f95a813cc118b49ef8ae486",
+        "changedRgbPixels": 36764,
+        "exactRgbUnchanged": false,
+        "bounds": [
+          81,
+          227,
+          375,
+          524
+        ]
+      }
+    },
+    "w277-23-south": {
+      "desktop": {
+        "beforeSHA256": "b11a06187a93227a2a3d74a508f1dcb8980989cc18e80cb1d5b206ccb41f2367",
+        "afterSHA256": "caf18aa4a6b2d3682ad1c5b8dd3f4992c329c38816bd703c9c8b7c4705cee149",
+        "changedRgbPixels": 11216,
+        "exactRgbUnchanged": false,
+        "bounds": [
+          564,
+          602,
+          722,
+          739
+        ]
+      },
+      "portrait": {
+        "beforeSHA256": "1702ed9dcb416af382338ecb150559fbdb1a97e5a95f0e335acb73c4d01f9382",
+        "afterSHA256": "1e81175e6d69a8cd89b99b4bd3a8258c52f6f2beb8ebea4db3f8b3211ee28bfd",
+        "changedRgbPixels": 11837,
+        "exactRgbUnchanged": false,
+        "bounds": [
+          117,
+          618,
+          279,
+          759
+        ]
+      }
+    },
+    "w277-28-north": {
+      "desktop": {
+        "beforeSHA256": "4eb80201fc1a89a0bf827a85f6c6ae46d77a118246bdcba89d6b31dbe2417392",
+        "afterSHA256": "4eb80201fc1a89a0bf827a85f6c6ae46d77a118246bdcba89d6b31dbe2417392",
+        "changedRgbPixels": 0,
+        "exactRgbUnchanged": true,
+        "bounds": null
+      },
+      "portrait": {
+        "beforeSHA256": "16cebbbaa005dd59ee894fce46c4b3c26fb9f9da50e9b5c7a9e80569ed0d6436",
+        "afterSHA256": "16cebbbaa005dd59ee894fce46c4b3c26fb9f9da50e9b5c7a9e80569ed0d6436",
+        "changedRgbPixels": 0,
+        "exactRgbUnchanged": true,
+        "bounds": null
+      }
+    },
+    "west-throat-inward": {
+      "desktop": {
+        "beforeSHA256": "d909d9b1af56a19a363050369fbd9f10717093970b5be05756efa4da311e4451",
+        "afterSHA256": "d909d9b1af56a19a363050369fbd9f10717093970b5be05756efa4da311e4451",
+        "changedRgbPixels": 0,
+        "exactRgbUnchanged": true,
+        "bounds": null
+      },
+      "portrait": {
+        "beforeSHA256": "fb0b096c0843ecf00d10aa300c089fcfeb87c000e092d900c1bd4025db642d30",
+        "afterSHA256": "fb0b096c0843ecf00d10aa300c089fcfeb87c000e092d900c1bd4025db642d30",
+        "changedRgbPixels": 0,
+        "exactRgbUnchanged": true,
+        "bounds": null
+      }
+    },
+    "town-park": {
+      "desktop": {
+        "beforeSHA256": "893165df887161a895d2cbdbad041f676f5539bb517e170ba9affb75a4428577",
+        "afterSHA256": "893165df887161a895d2cbdbad041f676f5539bb517e170ba9affb75a4428577",
+        "changedRgbPixels": 0,
+        "exactRgbUnchanged": true,
+        "bounds": null
+      },
+      "portrait": {
+        "beforeSHA256": "7372ab9fbd03f6f3b983587684739df297b1454246a8f4835b1cbbba811df694",
+        "afterSHA256": "7372ab9fbd03f6f3b983587684739df297b1454246a8f4835b1cbbba811df694",
+        "changedRgbPixels": 0,
+        "exactRgbUnchanged": true,
+        "bounds": null
+      }
+    }
+  },
+  "regrades": [
+    {
+      "lot": "W0b-LOT-13",
+      "facet": "north",
+      "key": "w277-13-north",
+      "before": null,
+      "baselineRead": 4.3,
+      "after": 4.5,
+      "changed": true,
+      "reason": "The shaped loading hood and exposed curved braces give the plain wall a clear receiving door. Most of the clay is in shadow at walking height, and the adjoining plaster remains flat."
+    },
+    {
+      "lot": "W0b-LOT-03",
+      "facet": "north",
+      "key": "w277-3-north",
+      "before": null,
+      "baselineRead": 4.0,
+      "after": 4.3,
+      "changed": true,
+      "reason": "Chipped flags and a darker central drain replace the pale floor through the tight passage. The long lime wall and narrow view still make the alley feel spare."
+    },
+    {
+      "lot": "W0b-LOT-23",
+      "facet": "south",
+      "key": "w277-23-south",
+      "before": null,
+      "baselineRead": 4.1,
+      "after": 4.3,
+      "changed": true,
+      "reason": "The opposing approach reads as part of the same stone passage with a shared drain. The cropped turn and unbroken upper wall still keep the view below five."
+    },
+    {
+      "lot": "W0b-LOT-28",
+      "facet": "north",
+      "key": "w277-28-north",
+      "before": null,
+      "after": 4.4,
+      "changed": false,
+      "reason": "New oblique audit seat, no renovation this pass. The existing loft glazing and arched door read, but the pale wall opposite dominates the tight near corner."
+    }
+  ],
+  "coverage": {
+    "total": 426,
+    "belowFive": 247,
+    "ungraded": 179,
+    "cleared": 0
+  }
+}
