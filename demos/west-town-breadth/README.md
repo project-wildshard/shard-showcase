@@ -2322,3 +2322,6 @@ For new corner views, add `&portrait-corner-preflight` and call `window.prefligh
 
 ### W279: Working corner bays
 With the joined town review flags enabled, add `&working-corner-bays`. This replaces the two stock upper windows nearest the Mercers northeast corner with wider recessed glazing and cuts two new loading lofts into Zip's north and west walls. The openings, jambs, inner backing, and heads are procedural geometry, not projected decals. The original doors and player ground are unchanged. Run `node working-corner-bays-test.mjs` with the review's Three.js dependencies to probe the recesses and original door depths.
+
+### W280: Seated work streets
+With the joined town review flags enabled, add `&seated-work-streets`. This projects worn Market flags and a shallow runoff stain onto the existing Lot 25 apron and street corner. At Zip House, smaller setts break into dirt in the delivery turn and wheel paths, instead of using the same treatment as Market. The material crosses the original mesh seams in world space. It does not add collision, move a ground vertex or change the walk route. Run `node seated-work-streets-test.mjs` with the review's Three.js dependencies for the original ground, camera seats, mesh and transform checks.

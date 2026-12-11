@@ -1,0 +1,217 @@
+{
+  "scope": "Reworked two town street transitions in place: broad worn flags at Market and a narrower dirt-and-sett cart lane behind Zip House. Material-only render changes.",
+  "nativeAssetSHA256": "a44a46cd472c11b2a37b78fbdeda7a6908b6e754af8f4a458a150fb395c0f2f5",
+  "routeProbeSamples": 1929,
+  "canonicalPortraitMatches": true,
+  "geometryTest": {
+    "nativeMeshes": 3025,
+    "nativeSurfaceProbes": 630,
+    "seats": {
+      "w278-25-south-east": {
+        "eye": [
+          -36.8786752167168,
+          1.7900000035762784,
+          -18.135990218875104
+        ],
+        "aim": [
+          -42.78,
+          3.285,
+          -20.78
+        ],
+        "ground": 0.09000000357627858
+      },
+      "w278-06-north-west": {
+        "eye": [
+          -126.44544402477854,
+          1.7700000002980232,
+          -32.71880223861925
+        ],
+        "aim": [
+          -123.22,
+          4.38,
+          -25.22
+        ],
+        "ground": 0.07000000029802322
+      },
+      "w278-03-north-east": {
+        "eye": [
+          -72.10086219713516,
+          1.712000000104308,
+          -20.899137802864843
+        ],
+        "aim": [
+          -75.78,
+          2.5549999999999997,
+          -17.22
+        ],
+        "ground": 0.012000000104308128
+      }
+    },
+    "materialDonors": [
+      "R02_low_lane_curb",
+      "R02_source_north_back_alley_west",
+      "Stable_Lane_exact_12m",
+      "WIP_precinct_ground",
+      "source_ground_plane_and_added_circulation",
+      "source_ground_plane_and_added_circulation_1",
+      "source_ground_plane_and_added_circulation_2",
+      "source_ground_plane_and_added_circulation_3"
+    ]
+  },
+  "scene": {
+    "support": [
+      {
+        "id": "Market house south-east apron",
+        "samples": 153,
+        "range": [
+          0.09000000357627858,
+          0.0900000035762788
+        ]
+      },
+      {
+        "id": "Zip north-west delivery turn",
+        "samples": 153,
+        "range": [
+          0.012000000104308017,
+          0.07000000029802322
+        ]
+      }
+    ],
+    "native": [
+      "R02_low_lane_curb",
+      "R02_source_north_back_alley_west",
+      "Stable_Lane_exact_12m",
+      "WIP_precinct_ground",
+      "source_ground_plane_and_added_circulation",
+      "source_ground_plane_and_added_circulation_1",
+      "source_ground_plane_and_added_circulation_2",
+      "source_ground_plane_and_added_circulation_3"
+    ],
+    "generated": [
+      "Bonded Market aprons with inset runoff strips/Rebuilt block limestone",
+      "Bonded Market aprons with inset runoff strips/Rebuilt block road",
+      "Joined Movers supply passages with fitted small stone setts/Rebuilt block road",
+      "Outer west promenade and East Gate footway/Rebuilt block limestone",
+      "Outer west promenade and East Gate footway/Rebuilt block road",
+      "Repair threshold seams and bare verge junctions on existing streets/Rebuilt block limestone",
+      "Repair threshold seams and bare verge junctions on existing streets/Rebuilt block road",
+      "Repair threshold seams and bare verge junctions on existing streets/Rebuilt block road",
+      "Repair threshold seams and bare verge junctions on existing streets/Rebuilt block road",
+      "Stone drains and meadow banks outside the north and south curtain walls/Rebuilt block limestone",
+      "West Gate and four Zip House warehouse faces/Rebuilt block road"
+    ],
+    "geometriesChanged": 0,
+    "transformsChanged": 0,
+    "materialOnly": true
+  },
+  "frames": {
+    "w278-25-south-east": {
+      "desktop": {
+        "beforeSHA256": "45fa31c2befdf13a5076e3b45f5838494b8d2c03c483b442cca5754497d059b2",
+        "afterSHA256": "3a54d66d0968344adaceb4f805f2823c9581b156807961c841db83999325ba0b",
+        "changedRgbPixels": 84934,
+        "exactRgbUnchanged": false,
+        "bounds": [
+          243,
+          568,
+          1279,
+          739
+        ]
+      },
+      "portrait": {
+        "beforeSHA256": "2eb8315ec16e5ece5af5e3092ffee9c892d2fd40e59d70f63c8fc5218593e61c",
+        "afterSHA256": "384f2e6588e6b01668268bea5414d789a48a47627c6e08eed040f0dc4140c815",
+        "changedRgbPixels": 33035,
+        "exactRgbUnchanged": false,
+        "bounds": [
+          0,
+          587,
+          389,
+          759
+        ]
+      }
+    },
+    "w278-06-north-west": {
+      "desktop": {
+        "beforeSHA256": "1dd8f09a2fe07735212bcdf16ad5c32a9c0d6e1cf9268df0b3a31a125faab839",
+        "afterSHA256": "4d5c48f0d486330f793a4ed77e32c65359dc23e4442dfb51b2c58ac5233b4eee",
+        "changedRgbPixels": 26423,
+        "exactRgbUnchanged": false,
+        "bounds": [
+          0,
+          657,
+          726,
+          739
+        ]
+      },
+      "portrait": {
+        "beforeSHA256": "5db56ea3414fc01f1ac906a3df03c1fa19c3807046f90e057161b2825af24488",
+        "afterSHA256": "04ef7813bdb89fc701dd9fd558bfaa616d71827357eb0f9bbf4fa90a1c054ed6",
+        "changedRgbPixels": 3364,
+        "exactRgbUnchanged": false,
+        "bounds": [
+          0,
+          729,
+          282,
+          759
+        ]
+      }
+    },
+    "w278-03-north-east": {
+      "desktop": {
+        "beforeSHA256": "a4ee117548b7504863cd9fa71546a2f4c413099dfaf932c1d143b16381e0ca9e",
+        "afterSHA256": "a4ee117548b7504863cd9fa71546a2f4c413099dfaf932c1d143b16381e0ca9e",
+        "changedRgbPixels": 0,
+        "exactRgbUnchanged": true,
+        "bounds": null
+      },
+      "portrait": {
+        "beforeSHA256": "657a1ade361b4467f3f705f5fe8f8c0ac3965f10eec1afbf5906cd3f4bfdf937",
+        "afterSHA256": "657a1ade361b4467f3f705f5fe8f8c0ac3965f10eec1afbf5906cd3f4bfdf937",
+        "changedRgbPixels": 0,
+        "exactRgbUnchanged": true,
+        "bounds": null
+      }
+    },
+    "town-park": {
+      "desktop": {
+        "beforeSHA256": "893165df887161a895d2cbdbad041f676f5539bb517e170ba9affb75a4428577",
+        "afterSHA256": "893165df887161a895d2cbdbad041f676f5539bb517e170ba9affb75a4428577",
+        "changedRgbPixels": 0,
+        "exactRgbUnchanged": true,
+        "bounds": null
+      },
+      "portrait": {
+        "beforeSHA256": "7372ab9fbd03f6f3b983587684739df297b1454246a8f4835b1cbbba811df694",
+        "afterSHA256": "7372ab9fbd03f6f3b983587684739df297b1454246a8f4835b1cbbba811df694",
+        "changedRgbPixels": 0,
+        "exactRgbUnchanged": true,
+        "bounds": null
+      }
+    }
+  },
+  "regrades": [
+    {
+      "lot": "W0b-LOT-25",
+      "facet": "south-east",
+      "key": "w278-25-south-east",
+      "before": 4.7,
+      "after": 4.8,
+      "reason": "The wide pale strip has become worn flags continuous with the street. The front curb still reads as a repetitive molding, so the corner stays below five."
+    },
+    {
+      "lot": "W0b-LOT-06",
+      "facet": "north-west",
+      "key": "w278-06-north-west",
+      "before": 4.7,
+      "after": 4.7,
+      "reason": "Smaller stone setts make the delivery turn read at the foot of the loading bays. Narrow portrait framing and a long flat retaining wall still dominate the shot, so the whole view does not gain a grade."
+    }
+  ],
+  "coverage": {
+    "total": 426,
+    "belowFive": 252,
+    "ungraded": 174,
+    "cleared": 0
+  }
+}
