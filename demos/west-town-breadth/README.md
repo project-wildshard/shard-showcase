@@ -2359,3 +2359,16 @@ Editable geometry, material ranges, and color choices are in
 `node demos/west-town-breadth/alley-work-edges-test.mjs` from the repository
 root to check support, standing-height clearance and the three native
 floor donors. No generated images are required to reproduce the scene.
+
+### W288: Park Gate shoulders and Stable Gate landing
+
+Append `&gate-landing-silhouettes=grove` to the cumulative W287 review.
+Use `park-out` and `stable-in` to compare the original walking-height views.
+The `coppice` and `stone` values are the two original comparison studies.
+All three use the same worn stable cart-track material, passed over the
+existing road meshes. No GLB, terrain, collision, door, or camera changed.
+
+The Three.js module contains the seed, measured layout, and material source.
+`node demos/west-town-breadth/gate-landing-silhouettes-test.mjs` checks all
+variants against the original GLB, asserts the 12.2 m Park Gate route is
+unobstructed, and verifies the Stable Gate material donor boundaries.

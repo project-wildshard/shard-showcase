@@ -1,0 +1,439 @@
+{
+  "scope": "Compared two procedural Park Gate shoulder profiles and added stable approach road wear. Existing routes and gate aperture are unmodified; matched Chromium imagery.",
+  "alternateStudies": {
+    "coppice": {
+      "scene": {
+        "style": "coppice",
+        "sections": [
+          {
+            "side": -1,
+            "beginZ": 74.8,
+            "endZ": 85.5,
+            "placed": 8,
+            "maxHeight": 2.5561570968517477
+          },
+          {
+            "side": 1,
+            "beginZ": 76.9,
+            "endZ": 88.5,
+            "placed": 8,
+            "maxHeight": 2.6039454833790656
+          }
+        ],
+        "stable": {
+          "floorSlots": 3,
+          "variantCount": 3,
+          "materialOnly": true
+        },
+        "triangles": 37888,
+        "aperture": 12.2,
+        "collisionUnchanged": true
+      },
+      "frames": {
+        "desktop": {
+          "sha256": "604992d691625bc14295918bde1c496fe4f84394c8f49a285baf090994221800",
+          "changedRgbPixels": 8603
+        },
+        "portrait": {
+          "sha256": "38cc4010f1293f994a56bbf59056e55112bdacc68596190dcd20d157baebd9a0",
+          "changedRgbPixels": 4566
+        }
+      }
+    },
+    "stone": {
+      "scene": {
+        "style": "stone",
+        "sections": [
+          {
+            "side": -1,
+            "beginZ": 74.8,
+            "endZ": 85.5,
+            "placed": 21,
+            "maxHeight": 1.324
+          },
+          {
+            "side": 1,
+            "beginZ": 76.9,
+            "endZ": 88.5,
+            "placed": 21,
+            "maxHeight": 1.0210000000000001
+          }
+        ],
+        "stable": {
+          "floorSlots": 3,
+          "variantCount": 3,
+          "materialOnly": true
+        },
+        "triangles": 3372,
+        "aperture": 12.2,
+        "collisionUnchanged": true
+      },
+      "frames": {
+        "desktop": {
+          "sha256": "b8c557606daf902e25a53c849f44727dad06696c2426092bd4a5f7250969914a",
+          "changedRgbPixels": 4198
+        },
+        "portrait": {
+          "sha256": "55c44238e42c4b7317b6218cdee0e27ee46666b07961573d62115d2671e72989",
+          "changedRgbPixels": 2678
+        }
+      }
+    }
+  },
+  "comparison": {
+    "lowCoppice": {
+      "trial": "coppice",
+      "assessment": "More natural than straight stone walls but the planting occupies two small patches at the sides of the phone view; the center remains empty."
+    },
+    "masonry": {
+      "trial": "stone",
+      "assessment": "The stone cheeks show at both edges but read as detached low walls, not ground shaping. Rejected."
+    },
+    "tallGrove": {
+      "trial": "grove",
+      "assessment": "Selected as the least intrusive option: the new tree crowns remain visible on both sides of the phone crop. The empty center horizon and flat road still dominate."
+    }
+  },
+  "nativeAssetSHA256": "a44a46cd472c11b2a37b78fbdeda7a6908b6e754af8f4a458a150fb395c0f2f5",
+  "routeProbeSamples": 1929,
+  "canonicalPortraitMatches": true,
+  "geometryTest": {
+    "studies": {
+      "coppice": {
+        "report": {
+          "style": "coppice",
+          "sections": [
+            {
+              "side": -1,
+              "beginZ": 74.8,
+              "endZ": 85.5,
+              "placed": 8,
+              "maxHeight": 2.5561570968517477
+            },
+            {
+              "side": 1,
+              "beginZ": 76.9,
+              "endZ": 88.5,
+              "placed": 8,
+              "maxHeight": 2.6039454833790656
+            }
+          ],
+          "stable": {
+            "floorSlots": 2,
+            "variantCount": 1,
+            "materialOnly": true
+          },
+          "triangles": 37878,
+          "aperture": 12.2,
+          "collisionUnchanged": true
+        },
+        "routeRays": 609,
+        "vertices": 113634
+      },
+      "stone": {
+        "report": {
+          "style": "stone",
+          "sections": [
+            {
+              "side": -1,
+              "beginZ": 74.8,
+              "endZ": 85.5,
+              "placed": 21,
+              "maxHeight": 1.324
+            },
+            {
+              "side": 1,
+              "beginZ": 76.9,
+              "endZ": 88.5,
+              "placed": 20,
+              "maxHeight": 1.0210000000000001
+            }
+          ],
+          "stable": {
+            "floorSlots": 2,
+            "variantCount": 1,
+            "materialOnly": true
+          },
+          "triangles": 3332,
+          "aperture": 12.2,
+          "collisionUnchanged": true
+        },
+        "routeRays": 609,
+        "vertices": 9996
+      },
+      "grove": {
+        "report": {
+          "style": "grove",
+          "sections": [
+            {
+              "side": -1,
+              "beginZ": 74.8,
+              "endZ": 85.5,
+              "placed": 8,
+              "maxHeight": 2.5561570968517477
+            },
+            {
+              "side": 1,
+              "beginZ": 76.9,
+              "endZ": 88.5,
+              "placed": 8,
+              "maxHeight": 2.6039454833790656
+            },
+            {
+              "side": -1,
+              "beginZ": 96.3,
+              "endZ": 96.3,
+              "placed": 1,
+              "maxHeight": 4.806928473417263,
+              "highCanopy": true
+            },
+            {
+              "side": 1,
+              "beginZ": 98.9,
+              "endZ": 98.9,
+              "placed": 1,
+              "maxHeight": 5.002173596627504,
+              "highCanopy": true
+            }
+          ],
+          "stable": {
+            "floorSlots": 2,
+            "variantCount": 1,
+            "materialOnly": true
+          },
+          "triangles": 42486,
+          "aperture": 12.2,
+          "collisionUnchanged": true
+        },
+        "routeRays": 609,
+        "vertices": 127458
+      }
+    },
+    "seats": {
+      "park-out": {
+        "eye": [
+          -95.2,
+          1.7,
+          54.2
+        ],
+        "aim": [
+          -94,
+          2.35,
+          75
+        ],
+        "f": 65,
+        "ground": 0.07000000029802322
+      },
+      "stable-in": {
+        "eye": [
+          -36.2,
+          1.7,
+          -65.6
+        ],
+        "aim": [
+          -36,
+          2.42,
+          -45
+        ],
+        "f": 65,
+        "ground": 0.05999999865889549
+      },
+      "w278-25-south-east": {
+        "eye": [
+          -36.8786752167168,
+          1.7900000035762784,
+          -18.135990218875104
+        ],
+        "aim": [
+          -42.78,
+          3.285,
+          -20.78
+        ],
+        "f": 64,
+        "ground": 0.09000000357627858
+      }
+    },
+    "nativeMeshes": 3025
+  },
+  "scene": {
+    "style": "grove",
+    "sections": [
+      {
+        "side": -1,
+        "beginZ": 74.8,
+        "endZ": 85.5,
+        "placed": 8,
+        "maxHeight": 2.5561570968517477
+      },
+      {
+        "side": 1,
+        "beginZ": 76.9,
+        "endZ": 88.5,
+        "placed": 8,
+        "maxHeight": 2.6039454833790656
+      },
+      {
+        "side": -1,
+        "beginZ": 96.3,
+        "endZ": 96.3,
+        "placed": 1,
+        "maxHeight": 4.806928473417263,
+        "highCanopy": true
+      },
+      {
+        "side": 1,
+        "beginZ": 98.9,
+        "endZ": 98.9,
+        "placed": 1,
+        "maxHeight": 5.002173596627504,
+        "highCanopy": true
+      }
+    ],
+    "stable": {
+      "floorSlots": 3,
+      "variantCount": 3,
+      "materialOnly": true
+    },
+    "triangles": 42496,
+    "aperture": 12.2,
+    "collisionUnchanged": true
+  },
+  "cameraSupport": {
+    "park-out": {
+      "eye": [
+        -95.2,
+        1.7,
+        54.2
+      ],
+      "aim": [
+        -94,
+        2.35,
+        75
+      ],
+      "f": 65,
+      "ground": 0.07000000029802322
+    },
+    "stable-in": {
+      "eye": [
+        -36.2,
+        1.7,
+        -65.6
+      ],
+      "aim": [
+        -36,
+        2.42,
+        -45
+      ],
+      "f": 65,
+      "ground": 0.05999999865889549
+    },
+    "w278-25-south-east": {
+      "eye": [
+        -36.8786752167168,
+        1.7900000035762784,
+        -18.135990218875104
+      ],
+      "aim": [
+        -42.78,
+        3.285,
+        -20.78
+      ],
+      "f": 64,
+      "ground": 0.09000000357627858
+    }
+  },
+  "frames": {
+    "park-out": {
+      "desktop": {
+        "beforeSHA256": "7ce2462c62412fd772e3341a1014d0abbe2cbea1166f8a60c110e413a38395cf",
+        "afterSHA256": "9dc6fe186d5f0078c1c3339646a6c885e95c432ab3a079bd296314ae4a4b1722",
+        "changedRgbPixels": 11262,
+        "exactRgbUnchanged": false,
+        "bounds": [
+          460,
+          341,
+          1004,
+          437
+        ]
+      },
+      "portrait": {
+        "beforeSHA256": "3b20992ef85443f1e9572efe3a15d634d47fcdf3f16e36aa14fb1e8cf954ce34",
+        "afterSHA256": "c9da4e03ea595018b1bec5794f6dbf2d6e985f6d932d0cec61a3cb45b3011021",
+        "changedRgbPixels": 7355,
+        "exactRgbUnchanged": false,
+        "bounds": [
+          11,
+          350,
+          389,
+          442
+        ]
+      }
+    },
+    "stable-in": {
+      "desktop": {
+        "beforeSHA256": "946cedcbc50a63d0be5a2a676e596056bdb3d2cdf9976a39863b182d92f3b6ed",
+        "afterSHA256": "14b93e972aeae489c20897e325164f27c452e416cc50d139e641fc616b969fde",
+        "changedRgbPixels": 245247,
+        "exactRgbUnchanged": false,
+        "bounds": [
+          0,
+          463,
+          1279,
+          739
+        ]
+      },
+      "portrait": {
+        "beforeSHA256": "1e1bb294b18293498940cc08561b30063a0f787ac06251ce69f51871643811ba",
+        "afterSHA256": "e1a0ebf287b25e0e4c75d37d843d7d52abeb4d38905e9b5df2c86907c3e38033",
+        "changedRgbPixels": 84085,
+        "exactRgbUnchanged": false,
+        "bounds": [
+          0,
+          476,
+          389,
+          759
+        ]
+      }
+    },
+    "w278-25-south-east": {
+      "desktop": {
+        "beforeSHA256": "3a54d66d0968344adaceb4f805f2823c9581b156807961c841db83999325ba0b",
+        "afterSHA256": "3a54d66d0968344adaceb4f805f2823c9581b156807961c841db83999325ba0b",
+        "changedRgbPixels": 0,
+        "exactRgbUnchanged": true,
+        "bounds": null
+      },
+      "portrait": {
+        "beforeSHA256": "384f2e6588e6b01668268bea5414d789a48a47627c6e08eed040f0dc4140c815",
+        "afterSHA256": "384f2e6588e6b01668268bea5414d789a48a47627c6e08eed040f0dc4140c815",
+        "changedRgbPixels": 0,
+        "exactRgbUnchanged": true,
+        "bounds": null
+      }
+    }
+  },
+  "regrades": [
+    {
+      "lot": "W0b-GATE-PARK",
+      "facet": "inside approach",
+      "key": "park-out",
+      "before": 4.0,
+      "after": 4.1,
+      "reason": "Two offset taller trees frame the open road in both layouts and connect the low planting to existing trees. The flat distance and unbroken sky still dominate."
+    },
+    {
+      "lot": "W0b-GATE-STABLE",
+      "facet": "outside looking in",
+      "key": "stable-in",
+      "before": 4.3,
+      "after": 4.3,
+      "reason": "Localized wheel wear softens the change of paving at the threshold. The seam and blank backdrop remain legible, so the whole view does not improve a tier."
+    }
+  ],
+  "coverage": {
+    "total": 426,
+    "belowFive": 252,
+    "ungraded": 174,
+    "cleared": 0
+  }
+}
