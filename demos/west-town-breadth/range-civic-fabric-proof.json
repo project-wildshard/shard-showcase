@@ -1,0 +1,446 @@
+{
+  "scope": "Reworked visible stone and wheel traffic across Range Gate, the south civic shelter court and the south gatehouse. Geometry and collision unchanged; checked in matched Chromium gameplay-height views.",
+  "nativeAssetSHA256": "a44a46cd472c11b2a37b78fbdeda7a6908b6e754af8f4a458a150fb395c0f2f5",
+  "routeProbeSamples": 1929,
+  "canonicalPortraitMatches": true,
+  "geometryTest": {
+    "receipt": {
+      "ranges": [
+        "Range Gate cart approach",
+        "Civic south shelter court",
+        "South gatehouse walls",
+        "South civic shelter canvas"
+      ],
+      "donors": [
+        {
+          "name": "LOT_09_gatehouse",
+          "zoneMask": 4
+        },
+        {
+          "name": "LOT_09_gatehouse_1",
+          "zoneMask": 4
+        },
+        {
+          "name": "source_ground_plane_and_added_circulation",
+          "zoneMask": 3
+        },
+        {
+          "name": "source_ground_plane_and_added_circulation_1",
+          "zoneMask": 2
+        },
+        {
+          "name": "source_ground_plane_and_added_circulation_2",
+          "zoneMask": 3
+        },
+        {
+          "name": "source_ground_plane_and_added_circulation_3",
+          "zoneMask": 2
+        },
+        {
+          "name": "yard_78x54m_-_open_8m_alley_-_Range_Gate_approach_1",
+          "zoneMask": 1
+        },
+        {
+          "name": "green_footprint_with_pedestrian_square_and_curbs",
+          "zoneMask": 1
+        },
+        {
+          "name": "green_footprint_with_pedestrian_square_and_curbs_1",
+          "zoneMask": 1
+        },
+        {
+          "name": "Civic canvas shelter batch",
+          "zoneMask": 8
+        }
+      ],
+      "which": [
+        5,
+        4,
+        2,
+        1
+      ],
+      "materialsChanged": 10,
+      "nativeGeometryChanged": false
+    },
+    "seats": {
+      "range-in": {
+        "eye": [
+          -36,
+          1.7,
+          64
+        ],
+        "aim": [
+          -36,
+          2.7,
+          46
+        ],
+        "f": 60,
+        "ground": 0.04100000113248825
+      },
+      "plaza-south-shelters": {
+        "eye": [
+          -46.6,
+          1.79,
+          7
+        ],
+        "aim": [
+          -33.5,
+          2.44,
+          12.1
+        ],
+        "f": 66,
+        "ground": 0.09849999845027924
+      },
+      "lot-09-north-west": {
+        "eye": [
+          -22.717514421272202,
+          1.7900000035762784,
+          0.28248557872779845
+        ],
+        "aim": [
+          -16.27,
+          3.12,
+          6.73
+        ],
+        "f": 64,
+        "ground": 0.09000000357627858
+      },
+      "w278-25-south-east": {
+        "eye": [
+          -36.8786752167168,
+          1.7900000035762784,
+          -18.135990218875104
+        ],
+        "aim": [
+          -42.78,
+          3.285,
+          -20.78
+        ],
+        "f": 64,
+        "ground": 0.09000000357627858
+      }
+    },
+    "sourceMeshCount": 3025,
+    "cameraSupports": 4
+  },
+  "scene": {
+    "ranges": [
+      "Range Gate cart approach",
+      "Civic south shelter court",
+      "South gatehouse walls",
+      "South civic shelter canvas"
+    ],
+    "donors": [
+      {
+        "name": "source_ground_plane_and_added_circulation",
+        "zoneMask": 3
+      },
+      {
+        "name": "source_ground_plane_and_added_circulation_1",
+        "zoneMask": 2
+      },
+      {
+        "name": "source_ground_plane_and_added_circulation_2",
+        "zoneMask": 3
+      },
+      {
+        "name": "source_ground_plane_and_added_circulation_3",
+        "zoneMask": 2
+      },
+      {
+        "name": "yard_78x54m_-_open_8m_alley_-_Range_Gate_approach_1",
+        "zoneMask": 1
+      },
+      {
+        "name": "green_footprint_with_pedestrian_square_and_curbs",
+        "zoneMask": 1
+      },
+      {
+        "name": "green_footprint_with_pedestrian_square_and_curbs_1",
+        "zoneMask": 1
+      },
+      {
+        "name": "Civic canvas shelter batch",
+        "zoneMask": 8
+      },
+      {
+        "name": "Rebuilt block road",
+        "zoneMask": 1
+      },
+      {
+        "name": "Rebuilt block limestone",
+        "zoneMask": 4
+      },
+      {
+        "name": "Rebuilt block glass",
+        "zoneMask": 4
+      },
+      {
+        "name": "Rebuilt block iron",
+        "zoneMask": 4
+      },
+      {
+        "name": "Rebuilt block oak",
+        "zoneMask": 4
+      },
+      {
+        "name": "Rebuilt block tile",
+        "zoneMask": 4
+      },
+      {
+        "name": "Rebuilt block limestone",
+        "zoneMask": 4
+      },
+      {
+        "name": "Rebuilt block oak",
+        "zoneMask": 4
+      },
+      {
+        "name": "Rebuilt block iron",
+        "zoneMask": 4
+      },
+      {
+        "name": "Rebuilt block road",
+        "zoneMask": 2
+      },
+      {
+        "name": "Rebuilt block road",
+        "zoneMask": 1
+      },
+      {
+        "name": "Rebuilt block limestone",
+        "zoneMask": 1
+      },
+      {
+        "name": "Rebuilt block road",
+        "zoneMask": 2
+      },
+      {
+        "name": "Rebuilt block limestone",
+        "zoneMask": 2
+      },
+      {
+        "name": "Rebuilt block road",
+        "zoneMask": 3
+      },
+      {
+        "name": "Rebuilt block road",
+        "zoneMask": 2
+      },
+      {
+        "name": "Rebuilt block road",
+        "zoneMask": 2
+      },
+      {
+        "name": "Rebuilt block limestone",
+        "zoneMask": 2
+      },
+      {
+        "name": "Rebuilt block road",
+        "zoneMask": 1
+      },
+      {
+        "name": "Rebuilt block road",
+        "zoneMask": 1
+      },
+      {
+        "name": "Rebuilt block limestone",
+        "zoneMask": 1
+      }
+    ],
+    "which": [
+      12,
+      11,
+      8,
+      1
+    ],
+    "materialsChanged": 29,
+    "nativeGeometryChanged": false
+  },
+  "cameraSupport": {
+    "range-in": {
+      "eye": [
+        -36,
+        1.7,
+        64
+      ],
+      "aim": [
+        -36,
+        2.7,
+        46
+      ],
+      "f": 60,
+      "ground": 0.04100000113248825
+    },
+    "plaza-south-shelters": {
+      "eye": [
+        -46.6,
+        1.79,
+        7
+      ],
+      "aim": [
+        -33.5,
+        2.44,
+        12.1
+      ],
+      "f": 66,
+      "ground": 0.09849999845027924
+    },
+    "lot-09-north-west": {
+      "eye": [
+        -22.717514421272202,
+        1.7900000035762784,
+        0.28248557872779845
+      ],
+      "aim": [
+        -16.27,
+        3.12,
+        6.73
+      ],
+      "f": 64,
+      "ground": 0.09000000357627858
+    },
+    "w278-25-south-east": {
+      "eye": [
+        -36.8786752167168,
+        1.7900000035762784,
+        -18.135990218875104
+      ],
+      "aim": [
+        -42.78,
+        3.285,
+        -20.78
+      ],
+      "f": 64,
+      "ground": 0.09000000357627858
+    }
+  },
+  "frames": {
+    "range-in": {
+      "desktop": {
+        "beforeSHA256": "bb44a002b42bb46e4cef0eb0c41eb7ee4e8773a02cef206d842f3e516ede24d6",
+        "afterSHA256": "e86f1794ae3c287ef2001e228237bb48a5a10d27776b360523fdd7ba16524e84",
+        "changedRgbPixels": 24132,
+        "exactRgbUnchanged": false,
+        "bounds": [
+          2,
+          381,
+          1279,
+          649
+        ]
+      },
+      "portrait": {
+        "beforeSHA256": "e30f77acdc4dcf4f2d2f0f885577f32a5b2494bde2ecca2ea3bbb444459b7d7e",
+        "afterSHA256": "829342cbbc56296adfea8dc0ad1eacdebb4eac24b08ce3a27c50d872981bf42b",
+        "changedRgbPixels": 16353,
+        "exactRgbUnchanged": false,
+        "bounds": [
+          0,
+          391,
+          389,
+          640
+        ]
+      }
+    },
+    "lot-09-north-west": {
+      "desktop": {
+        "beforeSHA256": "c84fb9141a2692b4af710a5ae057c965081de8771d481a29884dc097650a567d",
+        "afterSHA256": "0a3def909160a0380b0717925c872c13662000e1133f07d1e52917265e53c006",
+        "changedRgbPixels": 171572,
+        "exactRgbUnchanged": false,
+        "bounds": [
+          436,
+          22,
+          898,
+          560
+        ]
+      },
+      "portrait": {
+        "beforeSHA256": "eda6f8bb7747a49a23d7ee5d928d9b492a66d54581bfa52840fefcdb92a3b0a0",
+        "afterSHA256": "2cd3228220039b4e4bab6253662ae5bedc9f8bbcc1fe38df8507b8e0253ab065",
+        "changedRgbPixels": 160381,
+        "exactRgbUnchanged": false,
+        "bounds": [
+          0,
+          23,
+          389,
+          575
+        ]
+      }
+    },
+    "plaza-south-shelters": {
+      "desktop": {
+        "beforeSHA256": "eb34788a4c201b4adb217fc5d95dc64ef88f2c49b137b848d8e64a60a01ac059",
+        "afterSHA256": "29bbe3804b2018f12eca370f24f43515d52710de95c1fe564d310869b8e126f0",
+        "changedRgbPixels": 159450,
+        "exactRgbUnchanged": false,
+        "bounds": [
+          66,
+          214,
+          1279,
+          739
+        ]
+      },
+      "portrait": {
+        "beforeSHA256": "81fdd15e585090989f75b8deb0d802855f75c8c9d89124cca7abd3044950c5d4",
+        "afterSHA256": "12b072e083bafec3c9af049bf140093a092cfacec7d9f9438b0a81570ab2a489",
+        "changedRgbPixels": 78573,
+        "exactRgbUnchanged": false,
+        "bounds": [
+          0,
+          250,
+          389,
+          759
+        ]
+      }
+    },
+    "w278-25-south-east": {
+      "desktop": {
+        "beforeSHA256": "3a54d66d0968344adaceb4f805f2823c9581b156807961c841db83999325ba0b",
+        "afterSHA256": "3a54d66d0968344adaceb4f805f2823c9581b156807961c841db83999325ba0b",
+        "changedRgbPixels": 0,
+        "exactRgbUnchanged": true,
+        "bounds": null
+      },
+      "portrait": {
+        "beforeSHA256": "384f2e6588e6b01668268bea5414d789a48a47627c6e08eed040f0dc4140c815",
+        "afterSHA256": "384f2e6588e6b01668268bea5414d789a48a47627c6e08eed040f0dc4140c815",
+        "changedRgbPixels": 0,
+        "exactRgbUnchanged": true,
+        "bounds": null
+      }
+    }
+  },
+  "regrades": [
+    {
+      "lot": "W0b-GATE-RANGE",
+      "facet": "outside looking in",
+      "key": "range-in",
+      "before": 4.2,
+      "after": 4.2,
+      "reason": "Wheel wear and damp margins survive in the middle of the street, but the distance and long repetitive elevations still dominate."
+    },
+    {
+      "lot": "W0b-LOT-09",
+      "facet": "north-west",
+      "key": "lot-09-north-west",
+      "before": 4.1,
+      "after": 4.2,
+      "reason": "The mottled green-gray stone meets the road with a heavier base and less of a bleached strip. The timber gallery remains oversized in the phone crop."
+    },
+    {
+      "lot": "W0b-PLAZA",
+      "facet": "south perimeter",
+      "key": "plaza-south-shelters",
+      "before": 4.2,
+      "after": 4.3,
+      "reason": "Deep teal cloth with an ochre hem separates the shelter from the limestone around it. Most of its silhouette is still cut off by the narrow phone frame."
+    }
+  ],
+  "coverage": {
+    "total": 426,
+    "belowFive": 252,
+    "ungraded": 174,
+    "cleared": 0
+  }
+}

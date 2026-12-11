@@ -2372,3 +2372,17 @@ The Three.js module contains the seed, measured layout, and material source.
 `node demos/west-town-breadth/gate-landing-silhouettes-test.mjs` checks all
 variants against the original GLB, asserts the 12.2 m Park Gate route is
 unobstructed, and verifies the Stable Gate material donor boundaries.
+
+### W289: Range Gate and civic stone finishes
+
+Append `&range-civic-fabric&civic-arris-review` to the cumulative W288
+query. Compare `range-in`, `lot-09-north-west`, and
+`plaza-south-shelters`. The corner seat flag selects an existing supported
+walking-height camera. The distant Market corner is the unchanged control.
+
+The pass works on fitted surfaces, not props: worn wheel lanes and dirty
+margins at Range Gate, a dark runoff seam and darker work-court stone in
+the plaza, dark teal and ochre canvas on its south shelter, and weathered vertical limestone around the civic south tower.
+The module works in world metres; it does not move meshes, routes, or
+collision boundaries. Use `node demos/west-town-breadth/range-civic-fabric-test.mjs`
+to recheck the native GLB, static camera supports, and material donor bounds.
