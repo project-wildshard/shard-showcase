@@ -2340,3 +2340,6 @@ Add `&working-corner-vaults` to the joined town review. Lot 21’s west ground s
 
 ### W285: Produce Hall counters and Garden Loft trellises
 Add `&market-garden-corners` to the joined town review. The west vaults of Lot 35 have timber counters, woven produce baskets and terracotta-colored cloth. At Lot 41, four clay planters carry wood trellises with climbing branches and blossoms. All four existing door approaches remain clear. The archived survey seats `lot-35-north-west` and `lot-41-north-east` are directly available. Run `node market-garden-corners-test.mjs` with the review's Three.js dependencies for the supported camera seats, native mesh check and door clearances.
+
+### W286: Weigh House gable and Dye Court footing
+Add `&weigh-dye-returns` to the joined review. A front-facing timber hoist dormer fits into the existing Weigh House roof, including layered tile, a recessed shutter and a short cantilever. At the Dye Court southeast corner, a low battered limestone base and two fitted aprons wrap the render-only walls. Worn ground materials connect both building edges to the existing street. The native roof, floor and access geometry remain in place. The two archived corner seats can be used by name. Run `node weigh-dye-returns-test.mjs` with the review's Three.js dependencies for native seats, ground checks, geometry budget and door clearance.

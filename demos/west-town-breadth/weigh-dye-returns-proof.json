@@ -1,0 +1,376 @@
+{
+  "scope": "Structural timber dormer nests into the Weigh House roof. Battered masonry toes and fitted apron setts meet the Cloth Court corner. Actual walking-height Chromium and unchanged native routes.",
+  "nativeAssetSHA256": "a44a46cd472c11b2a37b78fbdeda7a6908b6e754af8f4a458a150fb395c0f2f5",
+  "routeProbeSamples": 1929,
+  "canonicalPortraitMatches": true,
+  "geometryTest": {
+    "updated": {
+      "loft": {
+        "lot": 5,
+        "width": 3.12,
+        "depth": 4.43,
+        "ridge": 9.72,
+        "hoistProjection": 0.83,
+        "nativeRoofRetained": true
+      },
+      "dye": {
+        "lot": 28,
+        "parts": [
+          {
+            "side": "south",
+            "width": 3.89,
+            "height": 0.78,
+            "maximumProjection": 0.29
+          },
+          {
+            "side": "east",
+            "width": 3.21,
+            "height": 0.777,
+            "maximumProjection": 0.29
+          }
+        ],
+        "slabs": 32,
+        "supportedWallSamples": [
+          [
+            -103.06162324536233,
+            0.012000000104308128,
+            31.759560327523058
+          ],
+          [
+            -102.48534363482527,
+            0.012000000104308128,
+            31.76240321917932
+          ],
+          [
+            -101.71469509696495,
+            0.01200000010430824,
+            31.756422539200283
+          ],
+          [
+            -100.99909739443503,
+            0.012000000104308128,
+            31.753884800360495
+          ],
+          [
+            -100.29343544053667,
+            0.012000000104308128,
+            31.767057987080538
+          ],
+          [
+            -99.65812563526674,
+            0.012000000104308128,
+            31.755335617045017
+          ],
+          [
+            -99.24439625576899,
+            0.012000000104308128,
+            31.26046435912665
+          ],
+          [
+            -99.24242745620629,
+            0.01200000010430824,
+            30.60670766771154
+          ],
+          [
+            -99.2432985194251,
+            0.012000000104308017,
+            29.983875194266627
+          ],
+          [
+            -99.24268959887536,
+            0.012000000104308128,
+            29.35675930080223
+          ],
+          [
+            -99.24539615311521,
+            0.012000000104308128,
+            28.735983969659017
+          ]
+        ],
+        "apronLift": 0.035,
+        "nativeCollisionChanged": false
+      },
+      "triangles": 2960,
+      "nativeCollisionChanged": false
+    },
+    "clearDoorRays": 75,
+    "seats": {
+      "corner-lot-05-north-west": {
+        "eye": [
+          -126.81248916810279,
+          1.7560000017285347,
+          -4.206601717798213
+        ],
+        "aim": [
+          -119.3,
+          2.66,
+          6.7
+        ],
+        "ground": 0.0560000017285347
+      },
+      "corner-lot-28-south-east": {
+        "eye": [
+          -92.18751083189721,
+          1.7700000002980232,
+          42.206601717798215
+        ],
+        "aim": [
+          -99.7,
+          3.2,
+          31.3
+        ],
+        "ground": 0.07000000029802322
+      },
+      "w278-25-south-east": {
+        "eye": [
+          -36.8786752167168,
+          1.7900000035762784,
+          -18.135990218875104
+        ],
+        "aim": [
+          -42.78,
+          3.285,
+          -20.78
+        ],
+        "ground": 0.09000000357627858
+      }
+    },
+    "materialFixture": {
+      "slots": 3,
+      "locationCount": 2,
+      "nativeGeometryChanged": false
+    },
+    "sourceMeshes": 3025
+  },
+  "scene": {
+    "build": {
+      "loft": {
+        "lot": 5,
+        "width": 3.12,
+        "depth": 4.43,
+        "ridge": 9.72,
+        "hoistProjection": 0.83,
+        "nativeRoofRetained": true
+      },
+      "dye": {
+        "lot": 28,
+        "parts": [
+          {
+            "side": "south",
+            "width": 3.89,
+            "height": 0.78,
+            "maximumProjection": 0.29
+          },
+          {
+            "side": "east",
+            "width": 3.21,
+            "height": 0.777,
+            "maximumProjection": 0.29
+          }
+        ],
+        "slabs": 32,
+        "supportedWallSamples": [
+          [
+            -103.06162324536233,
+            0.012000000104308128,
+            31.759560327523058
+          ],
+          [
+            -102.48534363482527,
+            0.012000000104308128,
+            31.76240321917932
+          ],
+          [
+            -101.71469509696495,
+            0.01200000010430824,
+            31.756422539200283
+          ],
+          [
+            -100.99909739443503,
+            0.012000000104308128,
+            31.753884800360495
+          ],
+          [
+            -100.29343544053667,
+            0.012000000104308128,
+            31.767057987080538
+          ],
+          [
+            -99.65812563526674,
+            0.012000000104308128,
+            31.755335617045017
+          ],
+          [
+            -99.24439625576899,
+            0.012000000104308128,
+            31.26046435912665
+          ],
+          [
+            -99.24242745620629,
+            0.01200000010430824,
+            30.60670766771154
+          ],
+          [
+            -99.2432985194251,
+            0.012000000104308017,
+            29.983875194266627
+          ],
+          [
+            -99.24268959887536,
+            0.012000000104308128,
+            29.35675930080223
+          ],
+          [
+            -99.24539615311521,
+            0.012000000104308128,
+            28.735983969659017
+          ]
+        ],
+        "apronLift": 0.035,
+        "nativeCollisionChanged": false
+      },
+      "triangles": 2960,
+      "nativeCollisionChanged": false
+    },
+    "aprons": {
+      "slots": 22,
+      "locationCount": 2,
+      "nativeGeometryChanged": false
+    }
+  },
+  "cameraSupport": {
+    "corner-lot-05-north-west": {
+      "eye": [
+        -126.81248916810279,
+        1.7560000017285347,
+        -4.206601717798213
+      ],
+      "aim": [
+        -119.3,
+        2.66,
+        6.7
+      ],
+      "ground": 0.0560000017285347
+    },
+    "corner-lot-28-south-east": {
+      "eye": [
+        -92.18751083189721,
+        1.7700000002980232,
+        42.206601717798215
+      ],
+      "aim": [
+        -99.7,
+        3.2,
+        31.3
+      ],
+      "ground": 0.07000000029802322
+    },
+    "w278-25-south-east": {
+      "eye": [
+        -36.8786752167168,
+        1.7900000035762784,
+        -18.135990218875104
+      ],
+      "aim": [
+        -42.78,
+        3.285,
+        -20.78
+      ],
+      "ground": 0.09000000357627858
+    }
+  },
+  "frames": {
+    "corner-lot-05-north-west": {
+      "desktop": {
+        "beforeSHA256": "7de57e5b2942902cdb11e882d1f067ecda950881e097ca1f84e508281f54a0b3",
+        "afterSHA256": "c7f66a12aafad2768c7123339fc88901efc1d143482d898b54bc6b8cd5b5a68e",
+        "changedRgbPixels": 17299,
+        "exactRgbUnchanged": false,
+        "bounds": [
+          40,
+          125,
+          1279,
+          698
+        ]
+      },
+      "portrait": {
+        "beforeSHA256": "5fa35d201370ad555472c1926a39edfc4148776effd57fd6888832b2bafa6de3",
+        "afterSHA256": "9feb1f92e8ed12eaf8e490b199fe145faf32c19ea34c3964afff81776ac1c8b7",
+        "changedRgbPixels": 9203,
+        "exactRgbUnchanged": false,
+        "bounds": [
+          0,
+          129,
+          326,
+          531
+        ]
+      }
+    },
+    "corner-lot-28-south-east": {
+      "desktop": {
+        "beforeSHA256": "769d09f221f04b56136dffd8828f3a8111029e81c484d970ce7677a9c7e2ca9e",
+        "afterSHA256": "11089463212f6c2f94a65e5f12e666e7164731a4d74601edb8a5b2eca0196239",
+        "changedRgbPixels": 22026,
+        "exactRgbUnchanged": false,
+        "bounds": [
+          459,
+          451,
+          1008,
+          584
+        ]
+      },
+      "portrait": {
+        "beforeSHA256": "00c044e6795e03ef0af3567a54c6024318f4c026607e16234a974ee5823e6fbc",
+        "afterSHA256": "63602b5eb93c43df84427e8a2aa0c28fbc48a1f0e997a28336ef30948f0080f5",
+        "changedRgbPixels": 19994,
+        "exactRgbUnchanged": false,
+        "bounds": [
+          9,
+          479,
+          389,
+          748
+        ]
+      }
+    },
+    "w278-25-south-east": {
+      "desktop": {
+        "beforeSHA256": "3a54d66d0968344adaceb4f805f2823c9581b156807961c841db83999325ba0b",
+        "afterSHA256": "3a54d66d0968344adaceb4f805f2823c9581b156807961c841db83999325ba0b",
+        "changedRgbPixels": 0,
+        "exactRgbUnchanged": true,
+        "bounds": null
+      },
+      "portrait": {
+        "beforeSHA256": "384f2e6588e6b01668268bea5414d789a48a47627c6e08eed040f0dc4140c815",
+        "afterSHA256": "384f2e6588e6b01668268bea5414d789a48a47627c6e08eed040f0dc4140c815",
+        "changedRgbPixels": 0,
+        "exactRgbUnchanged": true,
+        "bounds": null
+      }
+    }
+  },
+  "regrades": [
+    {
+      "lot": "W0b-LOT-05",
+      "facet": "north-west",
+      "key": "corner-lot-05-north-west",
+      "before": 4.0,
+      "after": 4.3,
+      "reason": "A timber hoist dormer gives the Weigh House its own roof silhouette instead of another flat frontage. A worn apron ties into the square, but the broad empty foreground still dominates."
+    },
+    {
+      "lot": "W0b-LOT-28",
+      "facet": "south-east",
+      "key": "corner-lot-28-south-east",
+      "before": 4.0,
+      "after": 4.2,
+      "reason": "A battered wall foot wraps both visible faces and meets fitted flags. The dark runoff line helps the lane read as connected, but the work remains low in the frame and the long street stays sparse."
+    }
+  ],
+  "coverage": {
+    "total": 426,
+    "belowFive": 252,
+    "ungraded": 174,
+    "cleared": 0
+  }
+}
