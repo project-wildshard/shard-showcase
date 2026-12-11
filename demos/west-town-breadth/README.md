@@ -2279,3 +2279,15 @@ feathers into adjoining ground and does not mark unrelated routes.
 Run `node demos/west-town-breadth/gate-approach-fabric-test.mjs` for
 support probes, mask bounds, and the native mesh identity check.
 Matched walking views and coverage are in `gate-approach-fabric-proof.json`.
+
+### Mercers’ Lane and Range waterworks shelters
+
+Enable `&street-weather-rooms` in the joined town-walk review. Mercers’
+Lane has two cloth shelters carried on five anchored timber knees each;
+Range has a stone rain porch under the existing north windows, with
+four stepped seats and a ribbed roof. Both are clear-span, with no
+posts in the footways and no edits to the original doors or collision.
+
+Run `node demos/west-town-breadth/street-weather-rooms-test.mjs` to check
+roof coverage, native supports and door/lane clearances.
+`street-weather-rooms-proof.json` records the walking comparisons.

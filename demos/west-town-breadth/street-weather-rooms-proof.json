@@ -1,0 +1,257 @@
+{
+  "scope": "Built distinct clear-span street shelters to the Mercers\u2019 lane and the Range waterworks. Native routes and collision are unchanged. Matched walking-height Chromium captures.",
+  "nativeAssetSHA256": "a44a46cd472c11b2a37b78fbdeda7a6908b6e754af8f4a458a150fb395c0f2f5",
+  "routeProbeSamples": 1929,
+  "canonicalPortraitMatches": true,
+  "geometryTest": {
+    "receipt": {
+      "rooms": [
+        {
+          "lot": 3,
+          "face": "west",
+          "clearSpan": 10.9,
+          "coveredDepth": 1.6,
+          "braceSeats": 5,
+          "batches": {
+            "linen": 700,
+            "oak": 384,
+            "limestone": 60,
+            "iron": 120
+          }
+        },
+        {
+          "lot": 38,
+          "face": "north",
+          "clearSpan": 7.64,
+          "coveredDepth": 1.277,
+          "pierSeats": 4,
+          "batches": {
+            "tile": 208,
+            "limestone": 712,
+            "iron": 156,
+            "oak": 72
+          }
+        },
+        {
+          "lot": 23,
+          "face": "west",
+          "clearSpan": 9.98,
+          "coveredDepth": 1.6,
+          "braceSeats": 5,
+          "batches": {
+            "linen": 644,
+            "oak": 372,
+            "limestone": 60,
+            "iron": 120
+          }
+        }
+      ],
+      "floorSamples": 45,
+      "nativeCollisionChanged": false,
+      "lowestAddedGeometry": [
+        3.01,
+        2.88,
+        3.01
+      ]
+    },
+    "seats": {
+      "cross-north-footway": {
+        "eye": [
+          -95,
+          1.7,
+          -7.1
+        ],
+        "ground": 0.07000000029802322
+      },
+      "street-lot-38-north": {
+        "eye": [
+          -36.5,
+          1.770000000298023,
+          29.4
+        ],
+        "ground": 0.07000000029802311
+      },
+      "town-park": {
+        "eye": [
+          -95.12,
+          1.77,
+          46.55
+        ],
+        "ground": 0.07000000029802322
+      }
+    },
+    "roofCoverageRays": 84,
+    "doorAndLaneClearances": 126,
+    "nativeMeshIdentities": 3025
+  },
+  "scene": {
+    "rooms": [
+      {
+        "lot": 3,
+        "face": "west",
+        "clearSpan": 10.9,
+        "coveredDepth": 1.6,
+        "braceSeats": 5,
+        "batches": {
+          "linen": 700,
+          "oak": 384,
+          "limestone": 60,
+          "iron": 120
+        }
+      },
+      {
+        "lot": 38,
+        "face": "north",
+        "clearSpan": 7.64,
+        "coveredDepth": 1.277,
+        "pierSeats": 4,
+        "batches": {
+          "tile": 208,
+          "limestone": 712,
+          "iron": 156,
+          "oak": 72
+        }
+      },
+      {
+        "lot": 23,
+        "face": "west",
+        "clearSpan": 9.98,
+        "coveredDepth": 1.6,
+        "braceSeats": 5,
+        "batches": {
+          "linen": 644,
+          "oak": 372,
+          "limestone": 60,
+          "iron": 120
+        }
+      }
+    ],
+    "floorSamples": 45,
+    "nativeCollisionChanged": false,
+    "lowestAddedGeometry": [
+      3.01,
+      2.88,
+      3.01
+    ]
+  },
+  "cameraSupport": {
+    "cross-north-footway": {
+      "eye": [
+        -95,
+        1.7,
+        -7.1
+      ],
+      "ground": 0.07000000029802322
+    },
+    "street-lot-38-north": {
+      "eye": [
+        -36.5,
+        1.770000000298023,
+        29.4
+      ],
+      "ground": 0.07000000029802311
+    },
+    "town-park": {
+      "eye": [
+        -95.12,
+        1.77,
+        46.55
+      ],
+      "ground": 0.07000000029802322
+    }
+  },
+  "frames": {
+    "cross-north-footway": {
+      "desktop": {
+        "beforeSHA256": "6bf96e1b7fa993aac53b1f0f75906e4f8cd5747d84cf472e802b128b5454e0c9",
+        "afterSHA256": "af8e746657709234437cea90d48ec6385835aee75a4910e759d284ab3c5a0150",
+        "changedRgbPixels": 18914,
+        "exactRgbUnchanged": false,
+        "bounds": [
+          710,
+          133,
+          1279,
+          344
+        ]
+      },
+      "portrait": {
+        "beforeSHA256": "7972c0e3eafe454e059277b0f378024f8b88863dceef3c6b3be526245d1c968b",
+        "afterSHA256": "5be634062fbda240d88584dc5e9021660d76e5a20640610e8c9fc42f644b1c78",
+        "changedRgbPixels": 3166,
+        "exactRgbUnchanged": false,
+        "bounds": [
+          267,
+          284,
+          389,
+          353
+        ]
+      }
+    },
+    "street-lot-38-north": {
+      "desktop": {
+        "beforeSHA256": "8a5a463f9bb50b10f48e462000316b31caa028780842f4243d71fd4d1c0749f9",
+        "afterSHA256": "d6ce13a99f2fe7735cbafe74b983dbd4b62ad028ce554970178dd276961e5bc6",
+        "changedRgbPixels": 6557,
+        "exactRgbUnchanged": false,
+        "bounds": [
+          510,
+          316,
+          732,
+          393
+        ]
+      },
+      "portrait": {
+        "beforeSHA256": "3db48500c53981b6f6c63598f6a8cc91241c88fb42dcb662af00817b135e4cb9",
+        "afterSHA256": "eaa097fb3015e28548a79c58cf506915f2f70d8bbf1445216eb7491969788f3d",
+        "changedRgbPixels": 6930,
+        "exactRgbUnchanged": false,
+        "bounds": [
+          61,
+          325,
+          289,
+          403
+        ]
+      }
+    },
+    "town-park": {
+      "desktop": {
+        "beforeSHA256": "893165df887161a895d2cbdbad041f676f5539bb517e170ba9affb75a4428577",
+        "afterSHA256": "893165df887161a895d2cbdbad041f676f5539bb517e170ba9affb75a4428577",
+        "changedRgbPixels": 0,
+        "exactRgbUnchanged": true,
+        "bounds": null
+      },
+      "portrait": {
+        "beforeSHA256": "7372ab9fbd03f6f3b983587684739df297b1454246a8f4835b1cbbba811df694",
+        "afterSHA256": "7372ab9fbd03f6f3b983587684739df297b1454246a8f4835b1cbbba811df694",
+        "changedRgbPixels": 0,
+        "exactRgbUnchanged": true,
+        "bounds": null
+      }
+    }
+  },
+  "regrades": [
+    {
+      "lot": "W0b-CROSS",
+      "facet": "northbound",
+      "key": "cross-north-footway",
+      "before": 4.0,
+      "after": 4.1,
+      "reason": "Two covered frontage runs give the right edge a stronger silhouette. Only the farther cloth shelter reads on the phone, and the open lane still dominates."
+    },
+    {
+      "lot": "W0b-LOT-38",
+      "facet": "north",
+      "key": "street-lot-38-north",
+      "before": 4.0,
+      "after": 4.2,
+      "reason": "The moulded rain porch connects the side entrance and upper windows into a more legible working fa\u00e7ade. The alley still lacks a substantial ground-level transition."
+    }
+  ],
+  "coverage": {
+    "total": 426,
+    "belowFive": 234,
+    "ungraded": 192,
+    "cleared": 0
+  }
+}

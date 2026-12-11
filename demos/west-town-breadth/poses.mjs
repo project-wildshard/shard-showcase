@@ -329,6 +329,7 @@ export const poses={
  'main-south-footway':{eye:[-76.5,1.7,5.33],aim:[-112.5,2.06,5.33],f:65},
  'main-west-pedestrian':{eye:[-72.2,1.7,.17],aim:[-112.5,2.15,.17],f:64},
  'cross-north-footway':{eye:[-95.0,1.7,-7.1],aim:[-95.0,2.07,-35.1],f:65},
+ 'street-lot-38-north':{eye:[-36.5,1.770000000298023,29.4],aim:[-47,3.22,36],f:72},
  'cross-south-footway':{eye:[-95.1,1.7,7.0],aim:[-95.1,2.13,37.0],f:65},
  'cross-town-junction':{eye:[-96.35,1.7,-2.8],aim:[-94.9,2.05,22.0],f:65},
 
