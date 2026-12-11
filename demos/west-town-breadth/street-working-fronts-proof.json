@@ -1,0 +1,731 @@
+{
+  "scope": "Rebuilt two Weigh House counter arch chambers and fitted the eave; recessed dye samples and fabric screens reshape the Dye Court northwest corner. Matched walking-height browser captures, gate and paths unchanged.",
+  "nativeAssetSHA256": "a44a46cd472c11b2a37b78fbdeda7a6908b6e754af8f4a458a150fb395c0f2f5",
+  "routeProbeSamples": 1929,
+  "canonicalPortraitMatches": true,
+  "geometryTest": {
+    "frontage": {
+      "lot": 5,
+      "face": "north",
+      "counters": [
+        {
+          "i": 0,
+          "width": 2.65,
+          "stoneArch": true,
+          "depth": 1.198,
+          "counter": true,
+          "fixture": "beam balance",
+          "frontMax": 0.162,
+          "publicDoorAdded": false
+        },
+        {
+          "i": 2,
+          "width": 2.65,
+          "stoneArch": true,
+          "depth": 1.198,
+          "counter": true,
+          "fixture": "measuring bins",
+          "frontMax": 0.162,
+          "publicDoorAdded": false
+        }
+      ],
+      "eave": {
+        "width": 15.28,
+        "tileCourses": 5,
+        "brackets": 17,
+        "maxProjection": 0.77,
+        "postsAdded": 0
+      }
+    },
+    "joinery": {
+      "lot": 4,
+      "width": 11.629999999999999,
+      "bays": 7,
+      "maximumProjection": 0.956,
+      "minClearance": 3.09,
+      "splitFabricNormals": true,
+      "visualOnly": true
+    },
+    "dyes": {
+      "lot": 28,
+      "face": "west",
+      "curtains": [
+        {
+          "bay": 0,
+          "hungPanels": 4,
+          "depth": 0.1,
+          "visualOnly": true
+        },
+        {
+          "bay": 1,
+          "hungPanels": 4,
+          "depth": 0.1,
+          "visualOnly": true
+        }
+      ],
+      "stoneBlocks": 162,
+      "groundVents": [
+        [
+          [
+            -4.68,
+            1.69
+          ],
+          [
+            -2.22,
+            1.69
+          ],
+          [
+            -2.22,
+            3.8200000000000003
+          ],
+          [
+            -2.5398,
+            4.07
+          ],
+          [
+            -4.3602,
+            4.07
+          ],
+          [
+            -4.68,
+            3.8200000000000003
+          ]
+        ],
+        [
+          [
+            -1.3250000000000002,
+            1.73
+          ],
+          [
+            1.565,
+            1.73
+          ],
+          [
+            1.565,
+            4.03
+          ],
+          [
+            1.1893000000000002,
+            4.28
+          ],
+          [
+            -0.9493000000000001,
+            4.28
+          ],
+          [
+            -1.3250000000000002,
+            4.03
+          ]
+        ],
+        [
+          [
+            2.5650000000000004,
+            1.74
+          ],
+          [
+            4.595,
+            1.74
+          ],
+          [
+            4.595,
+            3.7699999999999996
+          ],
+          [
+            4.3311,
+            4.02
+          ],
+          [
+            2.8289,
+            4.02
+          ],
+          [
+            2.5650000000000004,
+            3.7699999999999996
+          ]
+        ]
+      ],
+      "upperVents": [
+        [
+          [
+            -4.11,
+            5.62
+          ],
+          [
+            -2.09,
+            5.62
+          ],
+          [
+            -2.09,
+            6.94
+          ],
+          [
+            -2.3526000000000002,
+            7.19
+          ],
+          [
+            -3.8474,
+            7.19
+          ],
+          [
+            -4.11,
+            6.94
+          ]
+        ],
+        [
+          [
+            -1.1549999999999998,
+            5.62
+          ],
+          [
+            1.415,
+            5.62
+          ],
+          [
+            1.415,
+            7.31
+          ],
+          [
+            1.0809,
+            7.56
+          ],
+          [
+            -0.8209,
+            7.56
+          ],
+          [
+            -1.1549999999999998,
+            7.31
+          ]
+        ],
+        [
+          [
+            2.265,
+            5.62
+          ],
+          [
+            4.195,
+            5.62
+          ],
+          [
+            4.195,
+            6.85
+          ],
+          [
+            3.9440999999999997,
+            7.1
+          ],
+          [
+            2.5159000000000002,
+            7.1
+          ],
+          [
+            2.265,
+            6.85
+          ]
+        ]
+      ],
+      "recess": 0.557,
+      "maxProjection": 0.2,
+      "originalRoofAndGroundUnchanged": true
+    },
+    "corner": {
+      "lot": 28,
+      "cutAtFoot": 0.42,
+      "cutAtEave": 0.89,
+      "rows": 13,
+      "stagedRecess": {
+        "u0": 0.11,
+        "u1": 0.91,
+        "lo": 0.94,
+        "hi": 2.59,
+        "depth": -0.163
+      },
+      "visibleSamples": 4,
+      "originalSupport": [
+        [
+          -111.94999999999999,
+          0.012000000104308128,
+          19.07
+        ],
+        [
+          -111.77,
+          0.012000000104308128,
+          19.54
+        ],
+        [
+          -111.38,
+          0.01200000010430824,
+          19.099999999999998
+        ]
+      ],
+      "originalOpeningsRetained": true,
+      "roofUntouched": true,
+      "visualOnly": true
+    },
+    "frontageDepth": [
+      1.7080000877380375,
+      1.7080000877380375
+    ],
+    "sealedDoorDepth": 1.0605000495910648,
+    "cornerRecessDepth": 0.7173273531754184,
+    "seats": {
+      "west-in": {
+        "eye": [
+          -132,
+          1.7,
+          0.8
+        ],
+        "aim": [
+          -111,
+          2.5,
+          -0.2
+        ],
+        "f": 58,
+        "ground": 0.0560000017285347
+      },
+      "lot-28-north-west": {
+        "eye": [
+          -115.5638181771802,
+          1.712000000104308,
+          18.745441558772843
+        ],
+        "aim": [
+          -112.27,
+          3.12,
+          18.73
+        ],
+        "f": 64,
+        "ground": 0.012000000104308128
+      },
+      "corner-lot-28-south-east": {
+        "eye": [
+          -92.18751083189721,
+          1.7700000002980232,
+          42.206601717798215
+        ],
+        "aim": [
+          -99.7,
+          3.2,
+          31.3
+        ],
+        "f": 67,
+        "ground": 0.07000000029802322
+      }
+    },
+    "nativeMeshes": 3025
+  },
+  "scene": {
+    "joinery": {
+      "lot": 4,
+      "width": 11.629999999999999,
+      "bays": 7,
+      "maximumProjection": 0.956,
+      "minClearance": 3.09,
+      "splitFabricNormals": true,
+      "visualOnly": true
+    },
+    "frontage": {
+      "lot": 5,
+      "face": "north",
+      "counters": [
+        {
+          "i": 0,
+          "width": 2.65,
+          "stoneArch": true,
+          "depth": 1.198,
+          "counter": true,
+          "fixture": "beam balance",
+          "frontMax": 0.162,
+          "publicDoorAdded": false
+        },
+        {
+          "i": 2,
+          "width": 2.65,
+          "stoneArch": true,
+          "depth": 1.198,
+          "counter": true,
+          "fixture": "measuring bins",
+          "frontMax": 0.162,
+          "publicDoorAdded": false
+        }
+      ],
+      "eave": {
+        "width": 15.28,
+        "tileCourses": 5,
+        "brackets": 17,
+        "maxProjection": 0.77,
+        "postsAdded": 0
+      }
+    },
+    "dyes": {
+      "lot": 28,
+      "face": "west",
+      "curtains": [
+        {
+          "bay": 0,
+          "hungPanels": 4,
+          "depth": 0.1,
+          "visualOnly": true
+        },
+        {
+          "bay": 1,
+          "hungPanels": 4,
+          "depth": 0.1,
+          "visualOnly": true
+        }
+      ],
+      "stoneBlocks": 162,
+      "groundVents": [
+        [
+          [
+            -4.68,
+            1.69
+          ],
+          [
+            -2.22,
+            1.69
+          ],
+          [
+            -2.22,
+            3.8200000000000003
+          ],
+          [
+            -2.5398,
+            4.07
+          ],
+          [
+            -4.3602,
+            4.07
+          ],
+          [
+            -4.68,
+            3.8200000000000003
+          ]
+        ],
+        [
+          [
+            -1.3250000000000002,
+            1.73
+          ],
+          [
+            1.565,
+            1.73
+          ],
+          [
+            1.565,
+            4.03
+          ],
+          [
+            1.1893000000000002,
+            4.28
+          ],
+          [
+            -0.9493000000000001,
+            4.28
+          ],
+          [
+            -1.3250000000000002,
+            4.03
+          ]
+        ],
+        [
+          [
+            2.5650000000000004,
+            1.74
+          ],
+          [
+            4.595,
+            1.74
+          ],
+          [
+            4.595,
+            3.7699999999999996
+          ],
+          [
+            4.3311,
+            4.02
+          ],
+          [
+            2.8289,
+            4.02
+          ],
+          [
+            2.5650000000000004,
+            3.7699999999999996
+          ]
+        ]
+      ],
+      "upperVents": [
+        [
+          [
+            -4.11,
+            5.62
+          ],
+          [
+            -2.09,
+            5.62
+          ],
+          [
+            -2.09,
+            6.94
+          ],
+          [
+            -2.3526000000000002,
+            7.19
+          ],
+          [
+            -3.8474,
+            7.19
+          ],
+          [
+            -4.11,
+            6.94
+          ]
+        ],
+        [
+          [
+            -1.1549999999999998,
+            5.62
+          ],
+          [
+            1.415,
+            5.62
+          ],
+          [
+            1.415,
+            7.31
+          ],
+          [
+            1.0809,
+            7.56
+          ],
+          [
+            -0.8209,
+            7.56
+          ],
+          [
+            -1.1549999999999998,
+            7.31
+          ]
+        ],
+        [
+          [
+            2.265,
+            5.62
+          ],
+          [
+            4.195,
+            5.62
+          ],
+          [
+            4.195,
+            6.85
+          ],
+          [
+            3.9440999999999997,
+            7.1
+          ],
+          [
+            2.5159000000000002,
+            7.1
+          ],
+          [
+            2.265,
+            6.85
+          ]
+        ]
+      ],
+      "recess": 0.557,
+      "maxProjection": 0.2,
+      "originalRoofAndGroundUnchanged": true
+    },
+    "corner": {
+      "lot": 28,
+      "cutAtFoot": 0.42,
+      "cutAtEave": 0.89,
+      "rows": 13,
+      "stagedRecess": {
+        "u0": 0.11,
+        "u1": 0.91,
+        "lo": 0.94,
+        "hi": 2.59,
+        "depth": -0.163
+      },
+      "visibleSamples": 4,
+      "originalSupport": [
+        [
+          -111.94999999999999,
+          0.012000000104308128,
+          19.07
+        ],
+        [
+          -111.77,
+          0.012000000104308128,
+          19.54
+        ],
+        [
+          -111.38,
+          0.01200000010430824,
+          19.099999999999998
+        ]
+      ],
+      "originalOpeningsRetained": true,
+      "roofUntouched": true,
+      "visualOnly": true
+    }
+  },
+  "cameraSupport": {
+    "west-in": {
+      "eye": [
+        -132,
+        1.7,
+        0.8
+      ],
+      "aim": [
+        -111,
+        2.5,
+        -0.2
+      ],
+      "f": 58,
+      "ground": 0.0560000017285347
+    },
+    "lot-28-north-west": {
+      "eye": [
+        -115.5638181771802,
+        1.712000000104308,
+        18.745441558772843
+      ],
+      "aim": [
+        -112.27,
+        3.12,
+        18.73
+      ],
+      "f": 64,
+      "ground": 0.012000000104308128
+    },
+    "corner-lot-28-south-east": {
+      "eye": [
+        -92.18751083189721,
+        1.7700000002980232,
+        42.206601717798215
+      ],
+      "aim": [
+        -99.7,
+        3.2,
+        31.3
+      ],
+      "f": 67,
+      "ground": 0.07000000029802322
+    }
+  },
+  "frames": {
+    "west-in": {
+      "desktop": {
+        "beforeSHA256": "b89299ab81326f8dd814e56d7be160debfc98ef19f120c9e4387776ac8e5374a",
+        "afterSHA256": "2fc1facfe2d867272f0c98b363aa4c7f6033642595a52b4ec4c9e2426cfab3a4",
+        "changedRgbPixels": 14382,
+        "exactRgbUnchanged": false,
+        "bounds": [
+          710,
+          36,
+          1279,
+          490
+        ]
+      },
+      "portrait": {
+        "beforeSHA256": "2fea9cd6bc419a911c536b0397b31efe1b0195f5a949f6ca2efa5fdae29469da",
+        "afterSHA256": "a0e6b31b1bd630f4bcefd189ed62499de078d2e59ffe9fdc89abcb419d001a75",
+        "changedRgbPixels": 1938,
+        "exactRgbUnchanged": false,
+        "bounds": [
+          266,
+          273,
+          389,
+          459
+        ]
+      }
+    },
+    "lot-28-north-west": {
+      "desktop": {
+        "beforeSHA256": "d8b95664630e489e34624ec56472f90af66cb94232f099974beda90dcac3f1b6",
+        "afterSHA256": "779a966c1d0eabdd04f5035e0505a9d1434987210ed8a1a8be50d0f1593443be",
+        "changedRgbPixels": 40809,
+        "exactRgbUnchanged": false,
+        "bounds": [
+          307,
+          0,
+          847,
+          739
+        ]
+      },
+      "portrait": {
+        "beforeSHA256": "9d0ab1920e84f653a2eff577dabe1c2db925cd5393da27ebdb3e4f215dbff100",
+        "afterSHA256": "47f1531582d2adcadae968e8a65dc15cd85c74f4539511d00b32bd700bddd532",
+        "changedRgbPixels": 33938,
+        "exactRgbUnchanged": false,
+        "bounds": [
+          0,
+          92,
+          389,
+          759
+        ]
+      }
+    },
+    "corner-lot-28-south-east": {
+      "desktop": {
+        "beforeSHA256": "40dbded3dbe9228bc60886bf9fa6166ab58040feab17259eccfc72919bc2256b",
+        "afterSHA256": "bb1ffcca827bed37d2348407a7af9334cfef89bb421de1f063045139fe159463",
+        "changedRgbPixels": 0,
+        "exactRgbUnchanged": false,
+        "bounds": null
+      },
+      "portrait": {
+        "beforeSHA256": "f537a5ff40d4ef3f320d9fe90d59b745df7b6260eb2c4cf0cd118e08132f0f45",
+        "afterSHA256": "2f873d4784d21f78797407f597102239b541d124551b00b00bb899f1d42175a7",
+        "changedRgbPixels": 0,
+        "exactRgbUnchanged": false,
+        "bounds": null
+      }
+    },
+    "w278-25-south-east": {
+      "desktop": {
+        "beforeSHA256": "3a54d66d0968344adaceb4f805f2823c9581b156807961c841db83999325ba0b",
+        "afterSHA256": "3a54d66d0968344adaceb4f805f2823c9581b156807961c841db83999325ba0b",
+        "changedRgbPixels": 0,
+        "exactRgbUnchanged": true,
+        "bounds": null
+      },
+      "portrait": {
+        "beforeSHA256": "384f2e6588e6b01668268bea5414d789a48a47627c6e08eed040f0dc4140c815",
+        "afterSHA256": "384f2e6588e6b01668268bea5414d789a48a47627c6e08eed040f0dc4140c815",
+        "changedRgbPixels": 0,
+        "exactRgbUnchanged": true,
+        "bounds": null
+      }
+    }
+  },
+  "regrades": [
+    {
+      "lot": "W0b-GATE-WEST",
+      "facet": "outside looking in",
+      "key": "west-in",
+      "before": 4.0,
+      "after": 4.0,
+      "reason": "Two arch-cut counters and a supported slate eave give the near Weigh House a clear ground-storey silhouette, with a hanging canopy farther down. The open street still feels sparse and the phone crops most near counter depth."
+    },
+    {
+      "lot": "W0b-LOT-28",
+      "facet": "north-west",
+      "key": "lot-28-north-west",
+      "before": 4.0,
+      "after": 4.1,
+      "reason": "The recessed sample display breaks the solid chamfer and gives the alley a visible connection to Dye Court. The cramped view still hides most of both work elevations."
+    }
+  ],
+  "coverage": {
+    "total": 426,
+    "belowFive": 254,
+    "ungraded": 172,
+    "cleared": 0
+  }
+}

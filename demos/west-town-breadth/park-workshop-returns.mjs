@@ -1,4 +1,5 @@
 import * as T from 'three';
+import {dyeSampleCurtains} from './street-working-fronts.mjs';
 
 const C=n=>new T.Color(n);
 const noise=k=>{const t=Math.sin(k*36.741+.13)*33255.71;return t-Math.floor(t);};
@@ -13,7 +14,7 @@ function writer(d,t,prism,surf){
  return {solid,beam,box,sheet};
 }
 
-export function dyeWorkhouseWest({d,t,w,h,prism,surf,returnCorner=false}){
+export function dyeWorkhouseWest({d,t,w,h,prism,surf,returnCorner=false,sampleCurtains=false}){
  if(Math.abs(w-12.2)>.002||h!==9) throw Error('Dye-house west geometry no longer registered');
  const {solid,beam,box}=writer(d,t,prism,surf);
  const base='#938471',mortar='#837362',lime='#b09c80',stave='#695847',oak='#554536';
@@ -43,6 +44,7 @@ export function dyeWorkhouseWest({d,t,w,h,prism,surf,returnCorner=false}){
    }
   }
  }
+ const curtains=[];
  for(const [i,q] of ports.entries()){
   const p=cut(q);
   solid('oak',p,-.62,-.557,tone('#454239',i));
@@ -51,11 +53,12 @@ export function dyeWorkhouseWest({d,t,w,h,prism,surf,returnCorner=false}){
    const A=p[j],B=p[(j+1)%p.length];
    beam('limestone',[...A,.028],[...B,.028],.194,.225,tone(base,j+i*8));
   }
-  for(let j=0;j<9;j++){
+  if(sampleCurtains&&i<2)curtains.push({bay:i,...dyeSampleCurtains({d,t,q,surf,i})});
+  else for(let j=0;j<9;j++){
    const u=q.u+((j+.5)/9-.5)*(q.w-.18);
    box('oak',u,(q.b+q.h-.27)/2,-.393,.088,q.h-q.b-.30,.119,tone(stave,j*77+i));
   }
-  for(const y of [q.b+.4,q.h-.52])box('oak',q.u,y,-.328,q.w-.187,.093,.158,tone(oak,i+2));
+  if(!sampleCurtains||i>=2)for(const y of [q.b+.4,q.h-.52])box('oak',q.u,y,-.328,q.w-.187,.093,.158,tone(oak,i+2));
  }
  for(const [i,q] of caps.entries()){
   solid('oak',cut(q),-.479,-.415,tone('#3f3d33',i));
@@ -74,7 +77,7 @@ export function dyeWorkhouseWest({d,t,w,h,prism,surf,returnCorner=false}){
   beam('oak',[x,4.87,.062],[x+side*.60,5.56,.064],.131,.119,tone(stave,x*56));
   beam('oak',[x,8.75,.061],[x+side*.51,8.16,.062],.111,.118,tone(stave,x*78));
  }
- return {lot:28,face:'west',stoneBlocks:blocks,groundVents:ports.map(cut),upperVents:caps.map(cut),recess:.557,maxProjection:.20,originalRoofAndGroundUnchanged:true};
+ return {lot:28,face:'west',...(curtains.length?{curtains}:{}),stoneBlocks:blocks,groundVents:ports.map(cut),upperVents:caps.map(cut),recess:.557,maxProjection:.20,originalRoofAndGroundUnchanged:true};
 }
 
 export const dryingLoftCut=[[-5.02,8.095],[.91,8.095],[.91,9.822],[.53,10.13],[-2.68,10.51],[-4.62,10.21],[-5.02,9.89]];

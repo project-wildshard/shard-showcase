@@ -2440,3 +2440,21 @@ and Market control views. See `approach-cuttings-proof.json` for both layouts.
 ```sh
 node demos/west-town-breadth/approach-cuttings-test.mjs
 ```
+
+### W293: West Gate street and Dye Court working fronts
+
+Add `&street-working-fronts` to the W292 review. Two arch-cut side
+counters replace the rectangular display bays in the Weigh House: one
+holds a beam balance, the other strapped measuring bins. Five courses of
+slate sit on cantilevered eave bearings within the old approach envelope.
+The centre access and vacancy notice stay intact. Farther down Main
+Street, a seven-span linen canopy shades the joinery below its existing
+timber jetty. The cloth has separate face normals for top and bottom.
+At Dye Court, layered
+cloth hangs behind the working vents and a recessed sample hatch replaces
+part of the solid chamfer. These are closed visual set pieces, not new
+shops or gameplay blockers.
+
+Run `node demos/west-town-breadth/street-working-fronts-test.mjs` to check
+the rebuilt recesses against the source GLB; see the JSON proof for the
+matched browser and unchanged street-route checks.
