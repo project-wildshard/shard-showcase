@@ -1,0 +1,293 @@
+{
+  "scope": "Two visible procedural repairs on Mercer Hall: fitted, backed storage grilles on the east return and a post-free slate rain hood on the southwest arcade. Unchanged original GLB, entrances, routes and collision. Matched walking-height desktop and phone Chromium.",
+  "nativeAssetSHA256": "a44a46cd472c11b2a37b78fbdeda7a6908b6e754af8f4a458a150fb395c0f2f5",
+  "routeProbeSamples": 1929,
+  "canonicalPortraitMatches": true,
+  "geometryTest": {
+    "east": {
+      "lot": 3,
+      "face": "east",
+      "bays": 2,
+      "span": 5.88,
+      "depth": 0.565,
+      "backed": true,
+      "maxProjection": 0.251,
+      "collisionChanged": false
+    },
+    "south": {
+      "lot": 3,
+      "face": "south-west",
+      "coveredSpan": 4.67,
+      "maxProjection": 1.25,
+      "feet": [
+        [
+          -88.01,
+          0.08950000256299973,
+          -5.78
+        ],
+        [
+          -86.43,
+          0.08950000256299984,
+          -5.78
+        ],
+        [
+          -84.09,
+          0.08950000256299961,
+          -5.78
+        ]
+      ],
+      "clearanceAtLeast": 2.73,
+      "centralEntranceUnchanged": true,
+      "collisionChanged": false
+    },
+    "depths": [
+      [
+        -3.57,
+        1.4650030517578188
+      ],
+      [
+        -3.11,
+        1.4650030517578188
+      ],
+      [
+        -2.54,
+        1.4650030517578188
+      ],
+      [
+        0.52,
+        1.4650030517578188
+      ],
+      [
+        1.34,
+        1.4650030517578188
+      ],
+      [
+        1.76,
+        1.2431801364920574
+      ]
+    ],
+    "doorRays": 30,
+    "clearanceRays": 203,
+    "nativeMeshes": 3025,
+    "seats": {
+      "w275-mercers-east": {
+        "eye": [
+          -72,
+          1.7560000017285347,
+          -4.4399999999999995
+        ],
+        "aim": [
+          -74.86,
+          3.08,
+          -10.866
+        ],
+        "f": 64,
+        "ground": 0.0560000017285347
+      },
+      "corner-lot-03-south-west": {
+        "eye": [
+          -99.20660171779821,
+          1.7560000017285347,
+          4.206601717798213
+        ],
+        "aim": [
+          -88.3,
+          2.66,
+          -6.7
+        ],
+        "f": 67,
+        "ground": 0.0560000017285347
+      },
+      "w278-25-south-east": {
+        "eye": [
+          -36.8786752167168,
+          1.7900000035762784,
+          -18.135990218875104
+        ],
+        "aim": [
+          -42.78,
+          3.285,
+          -20.78
+        ],
+        "f": 64,
+        "ground": 0.09000000357627858
+      }
+    }
+  },
+  "scene": [
+    {
+      "lot": 3,
+      "face": "south-west",
+      "coveredSpan": 4.67,
+      "maxProjection": 1.25,
+      "feet": [
+        [
+          -88.01,
+          0.08950000256299973,
+          -5.78
+        ],
+        [
+          -86.43,
+          0.08950000256299984,
+          -5.78
+        ],
+        [
+          -84.09,
+          0.08950000256299961,
+          -5.78
+        ]
+      ],
+      "clearanceAtLeast": 2.73,
+      "centralEntranceUnchanged": true,
+      "collisionChanged": false
+    },
+    {
+      "lot": 3,
+      "face": "east",
+      "bays": 2,
+      "span": 5.88,
+      "depth": 0.565,
+      "backed": true,
+      "maxProjection": 0.251,
+      "collisionChanged": false
+    }
+  ],
+  "cameraSupport": {
+    "w275-mercers-east": {
+      "eye": [
+        -72,
+        1.7560000017285347,
+        -4.4399999999999995
+      ],
+      "aim": [
+        -74.86,
+        3.08,
+        -10.866
+      ],
+      "f": 64,
+      "ground": 0.0560000017285347
+    },
+    "corner-lot-03-south-west": {
+      "eye": [
+        -99.20660171779821,
+        1.7560000017285347,
+        4.206601717798213
+      ],
+      "aim": [
+        -88.3,
+        2.66,
+        -6.7
+      ],
+      "f": 67,
+      "ground": 0.0560000017285347
+    },
+    "w278-25-south-east": {
+      "eye": [
+        -36.8786752167168,
+        1.7900000035762784,
+        -18.135990218875104
+      ],
+      "aim": [
+        -42.78,
+        3.285,
+        -20.78
+      ],
+      "f": 64,
+      "ground": 0.09000000357627858
+    }
+  },
+  "frames": {
+    "w275-mercers-east": {
+      "desktop": {
+        "beforeSHA256": "577fee5e4db0258f99856319f9b8fc60b0abc96afe85b4d0c1e3e457c2cf91e7",
+        "afterSHA256": "96b8b51416d6366d2c2ac7037825f2866d76afe3dedad81ba5d61543dfd4fed6",
+        "changedRgbPixels": 86886,
+        "exactRgbUnchanged": false,
+        "bounds": [
+          253,
+          179,
+          747,
+          727
+        ]
+      },
+      "portrait": {
+        "beforeSHA256": "d6ebde7d763082013df753c5a83f0d4d12fc80b5a4c637b7e500e3bdae8d9f49",
+        "afterSHA256": "442d4ac364982fe3e529c1b100f4ecdb6f455cc96212ca5d5c9608e5c6a796e8",
+        "changedRgbPixels": 55813,
+        "exactRgbUnchanged": false,
+        "bounds": [
+          0,
+          233,
+          305,
+          683
+        ]
+      }
+    },
+    "corner-lot-03-south-west": {
+      "desktop": {
+        "beforeSHA256": "25e273ed304484f543e75dc6338ae4f2067d8efc8d84cc5a7d226a56dea815e7",
+        "afterSHA256": "2fde2e51f8ed21bb956987064c26968a57402f930ded1ac8f1a5ae5f3875172f",
+        "changedRgbPixels": 5664,
+        "exactRgbUnchanged": false,
+        "bounds": [
+          438,
+          329,
+          830,
+          477
+        ]
+      },
+      "portrait": {
+        "beforeSHA256": "94e31d2ac0bc6741031a0d3ebf7f03c89f56e1cf4a52f4018adbd61bf337c770",
+        "afterSHA256": "26e14fc3b084ee9b1a36dbc645d03a7b9296f32aac70966fc64ce79f99cc4852",
+        "changedRgbPixels": 5925,
+        "exactRgbUnchanged": false,
+        "bounds": [
+          0,
+          338,
+          389,
+          490
+        ]
+      }
+    },
+    "w278-25-south-east": {
+      "desktop": {
+        "beforeSHA256": "3a54d66d0968344adaceb4f805f2823c9581b156807961c841db83999325ba0b",
+        "afterSHA256": "3a54d66d0968344adaceb4f805f2823c9581b156807961c841db83999325ba0b",
+        "changedRgbPixels": 0,
+        "exactRgbUnchanged": true,
+        "bounds": null
+      },
+      "portrait": {
+        "beforeSHA256": "384f2e6588e6b01668268bea5414d789a48a47627c6e08eed040f0dc4140c815",
+        "afterSHA256": "384f2e6588e6b01668268bea5414d789a48a47627c6e08eed040f0dc4140c815",
+        "changedRgbPixels": 0,
+        "exactRgbUnchanged": true,
+        "bounds": null
+      }
+    }
+  },
+  "regrades": [
+    {
+      "lot": "W0b-LOT-03",
+      "facet": "east",
+      "key": "w275-mercers-east",
+      "before": 4.1,
+      "after": 4.4,
+      "reason": "Full-depth timber grilles and a stone sill break the long ground-stage plaster wall and continue the stone footing into the lane. The nearer panel is partially cropped on the phone and the upper plaster still reads flat."
+    },
+    {
+      "lot": "W0b-LOT-03",
+      "facet": "south-west",
+      "key": "corner-lot-03-south-west",
+      "before": 4.1,
+      "after": 4.2,
+      "reason": "The small slate hood turns the existing lower arcade into a visible sheltered corner without closing any approach. It is a modest improvement from the far plaza; flat upper walls and the broad bare ground plane still dominate."
+    }
+  ],
+  "coverage": {
+    "total": 426,
+    "belowFive": 254,
+    "ungraded": 172,
+    "cleared": 0
+  }
+}

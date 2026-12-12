@@ -2590,3 +2590,20 @@ dependencies installed. This validates the three camera seats, ray depth
 through each opening, 540 exterior clearance rays and 261 oblique rays
 into the Exchange arch to check that it stays fully backed.
 See `park-trade-rooms-proof.json` for paired Chromium and route receipts.
+
+### W302: Mercer Hall street frontages
+
+Add `&mercers-rainfronts&market-corner-review` to the cumulative W301 review. The hall's
+east return gets two backed storage grilles recessed in the old lower
+wall. The existing upstairs masonry and glazing remain. A slate and
+lead rain hood hangs from the southwest arcade above the native street,
+covering the edge bays without adding street posts or moving the entry.
+These are visual changes; the hall stays vacant, the GLB and collisions
+are unchanged, and no new gameplay path is added.
+
+Player-height comparisons use `w275-mercers-east`,
+`corner-lot-03-south-west`, and unchanged control `w278-25-south-east`.
+Run `node demos/west-town-breadth/mercers-rainfronts-test.mjs` with the
+demo dependencies installed. It checks six recess depths, 30 original
+entrance rays, 203 pedestrian clearance rays and the native camera
+support. See `mercers-rainfronts-proof.json` for the complete receipts.
