@@ -1,0 +1,484 @@
+{
+  "scope": "Matched desktop and portrait Chromium proof, not gameplay. Battered limestone returns support Range Gate, cut paving follows the carrying lane, and two cut arch bays rework the north Pump House frontage.",
+  "nativeGLBSHA256": "a44a46cd472c11b2a37b78fbdeda7a6908b6e754af8f4a458a150fb395c0f2f5",
+  "unchangedRouteProbes": 1929,
+  "exactPortraitsMatch": true,
+  "geometry": {
+    "gate": {
+      "piers": [
+        {
+          "side": -1,
+          "end": -1,
+          "seat": [
+            -42.95,
+            0.012000000104308017,
+            57.61999847412109
+          ],
+          "donor": "LOT_41_house",
+          "minOffset": 6.135,
+          "footingSamples": [
+            0.01200000010430824,
+            0.012000000104308017,
+            0.012000000104308017,
+            0.5550000071525574,
+            0.5550000071525574,
+            0.5550000071525574,
+            0.5550000071525574,
+            0.5550000071525574,
+            0.5550000071525574
+          ],
+          "blocks": 30
+        },
+        {
+          "side": -1,
+          "end": 1,
+          "seat": [
+            -42.95,
+            -1.1102230246251565e-16,
+            61.730001525878905
+          ],
+          "donor": "east_south_walls_and_three_gates",
+          "minOffset": 6.135,
+          "footingSamples": [
+            0,
+            -1.1102230246251565e-16,
+            0,
+            1.1102230246251565e-16,
+            0,
+            -1.1102230246251565e-16,
+            0,
+            0,
+            0
+          ],
+          "blocks": 30
+        },
+        {
+          "side": 1,
+          "end": -1,
+          "seat": [
+            -29.05,
+            0.012000000104307906,
+            57.61999847412109
+          ],
+          "donor": "LOT_44_house",
+          "minOffset": 6.135,
+          "footingSamples": [
+            0.03449999913573265,
+            0.012000000104307906,
+            0.012000000104308128,
+            0.5550000071525574,
+            0.5550000071525574,
+            0.5550000071525574,
+            0.5550000071525574,
+            0.5550000071525574,
+            0.5550000071525574
+          ],
+          "blocks": 30
+        },
+        {
+          "side": 1,
+          "end": 1,
+          "seat": [
+            -29.05,
+            0.03449999913573265,
+            61.730001525878905
+          ],
+          "donor": "east_south_walls_and_three_gates",
+          "minOffset": 6.135,
+          "footingSamples": [
+            0.03449999913573265,
+            0.03449999913573276,
+            0.03449999913573276,
+            0.03449999913573265,
+            0.03449999913573276,
+            0.03449999913573276,
+            0.03449999913573265,
+            0.03449999913573265,
+            0.03449999913573265
+          ],
+          "blocks": 30
+        }
+      ],
+      "batches": {
+        "limestone": 2352
+      },
+      "clearWidth": 12,
+      "baselineUnchanged": true
+    },
+    "pump": {
+      "lot": 34,
+      "face": "north",
+      "openings": 2,
+      "depth": 0.32,
+      "canopyProjection": 0.424,
+      "keptDoor": true
+    },
+    "surface": {
+      "donors": [
+        "source_ground_plane_and_added_circulation",
+        "source_ground_plane_and_added_circulation_2",
+        "green_footprint_with_pedestrian_square_and_curbs_1",
+        "Rebuilt block road",
+        "Rebuilt block bed"
+      ],
+      "materials": 5,
+      "visualOnly": true
+    },
+    "seats": {
+      "range-in": {
+        "eye": [
+          -36,
+          1.7,
+          64
+        ],
+        "aim": [
+          -36,
+          2.7,
+          46
+        ],
+        "ground": 0.04100000113248825
+      },
+      "range-threshold-arch": {
+        "eye": [
+          -36,
+          1.72,
+          43.6
+        ],
+        "aim": [
+          -36,
+          3.14,
+          60
+        ],
+        "ground": 0.07000000029802311
+      },
+      "range-new-pump-corner": {
+        "eye": [
+          -30.140000000000114,
+          1.7900000035762786,
+          16.86
+        ],
+        "aim": [
+          -42.4,
+          3,
+          20.4
+        ],
+        "ground": 0.09000000357627869
+      },
+      "range-pump-north-square": {
+        "eye": [
+          -49,
+          1.77,
+          5.4
+        ],
+        "aim": [
+          -49,
+          3.42,
+          20.4
+        ],
+        "ground": 0.0900000035762788
+      }
+    },
+    "clearanceRays": 1147,
+    "unchangedNativeGeometry": true
+  },
+  "receipts": {
+    "rangeLandingStructures": {
+      "piers": [
+        {
+          "side": -1,
+          "end": -1,
+          "seat": [
+            -42.95,
+            0.012000000104308017,
+            57.61999847412109
+          ],
+          "donor": "LOT_41_house",
+          "minOffset": 6.135,
+          "footingSamples": [
+            0.01200000010430824,
+            0.012000000104308017,
+            0.012000000104308017,
+            0.5550000071525574,
+            0.5550000071525574,
+            0.5550000071525574,
+            0.5550000071525574,
+            0.5550000071525574,
+            0.5550000071525574
+          ],
+          "blocks": 30
+        },
+        {
+          "side": -1,
+          "end": 1,
+          "seat": [
+            -42.95,
+            -1.1102230246251565e-16,
+            61.730001525878905
+          ],
+          "donor": "east_south_walls_and_three_gates",
+          "minOffset": 6.135,
+          "footingSamples": [
+            0,
+            -1.1102230246251565e-16,
+            0,
+            1.1102230246251565e-16,
+            0,
+            -1.1102230246251565e-16,
+            0,
+            0,
+            0
+          ],
+          "blocks": 30
+        },
+        {
+          "side": 1,
+          "end": -1,
+          "seat": [
+            -29.05,
+            0.012000000104307906,
+            57.61999847412109
+          ],
+          "donor": "LOT_44_house",
+          "minOffset": 6.135,
+          "footingSamples": [
+            0.03449999913573265,
+            0.012000000104307906,
+            0.012000000104308128,
+            0.5550000071525574,
+            0.5550000071525574,
+            0.5550000071525574,
+            0.5550000071525574,
+            0.5550000071525574,
+            0.5550000071525574
+          ],
+          "blocks": 30
+        },
+        {
+          "side": 1,
+          "end": 1,
+          "seat": [
+            -29.05,
+            0.03449999913573265,
+            61.730001525878905
+          ],
+          "donor": "east_south_walls_and_three_gates",
+          "minOffset": 6.135,
+          "footingSamples": [
+            0.03449999913573265,
+            0.03449999913573276,
+            0.03449999913573276,
+            0.03449999913573265,
+            0.03449999913573276,
+            0.03449999913573276,
+            0.03449999913573265,
+            0.03449999913573265,
+            0.03449999913573265
+          ],
+          "blocks": 30
+        }
+      ],
+      "batches": {
+        "limestone": 2352
+      },
+      "clearWidth": 12,
+      "baselineUnchanged": true
+    },
+    "rangeLandingSurface": {
+      "donors": [
+        "source_ground_plane_and_added_circulation",
+        "source_ground_plane_and_added_circulation_2",
+        "yard_78x54m_-_open_8m_alley_-_Range_Gate_approach_1",
+        "green_footprint_with_pedestrian_square_and_curbs_1",
+        "Rebuilt block road",
+        "Rebuilt block bed",
+        "Rebuilt block road",
+        "Rebuilt block limestone",
+        "Rebuilt block road",
+        "Rebuilt block limestone",
+        "Rebuilt block road",
+        "Rebuilt block road",
+        "Rebuilt block road",
+        "Rebuilt block limestone",
+        "Range gate ground color transition outside gate piers"
+      ],
+      "materials": 15,
+      "visualOnly": true
+    }
+  },
+  "seatSurvey": {
+    "id": 34,
+    "facet": "north-east",
+    "key": "w290-34-north-east",
+    "eye": [
+      -30.140000000000114,
+      1.7900000035762786,
+      16.86
+    ],
+    "aim": [
+      -42.4,
+      3,
+      20.4
+    ],
+    "f": 76,
+    "ground": 0.09000000357627869,
+    "supportOffsets": 4,
+    "matchedByFace": [
+      {
+        "face": "north",
+        "lower": 3,
+        "upper": 3,
+        "projectedWidth": 0.13161220105205026
+      },
+      {
+        "face": "east",
+        "lower": 3,
+        "upper": 3,
+        "projectedWidth": 0.5476998484823616
+      }
+    ]
+  },
+  "frames": {
+    "range-in": {
+      "portrait": {
+        "beforeSHA256": "d2dec9caf5ea7d7a50851ba7ce1cf3c784b64a4d98316b6cf0ed384df4c590d6",
+        "afterSHA256": "b86393f4554c678834f7739ab4cde0c7aa47eeffcab7b2bc47b5d90f76bcd984",
+        "changedPixels": 5350,
+        "bounds": [
+          0,
+          407,
+          389,
+          635
+        ]
+      },
+      "desktop": {
+        "beforeSHA256": "937bc1681f0425f9dbe17ec3346a86c3c6775533979fc046b3316f5dcc2d0bdc",
+        "afterSHA256": "aa716100ef04d302ff29a520e772c62e4a268a4411140918169d6e50cd316355",
+        "changedPixels": 18229,
+        "bounds": [
+          0,
+          324,
+          1279,
+          691
+        ]
+      }
+    },
+    "range-threshold-arch": {
+      "portrait": {
+        "beforeSHA256": "af3cf0fc3acf44fcd7e05ae0c86d04fb1d852db3d361b04fa19a68220a0e1bc3",
+        "afterSHA256": "85d2fe15c9d019889f2fb4aa4bc7501ccf23ebc752337aa88f9352524954fae9",
+        "changedPixels": 9578,
+        "bounds": [
+          0,
+          402,
+          389,
+          743
+        ]
+      },
+      "desktop": {
+        "beforeSHA256": "1e9a8d3f3bb641a7eec442cbdd9939ac50a683c520b7ece964da07b6b85240ab",
+        "afterSHA256": "234a0f2e92fbb8c301d00a074dd8ae64736177a50403c860fa5e24914898b2ff",
+        "changedPixels": 33350,
+        "bounds": [
+          0,
+          332,
+          1279,
+          739
+        ]
+      }
+    },
+    "range-pump-north-square": {
+      "portrait": {
+        "beforeSHA256": "56ae56d45879e52cca881f9e562988d81729af24a6dd303adc1fbb932dabfa56",
+        "afterSHA256": "1bfca5b3d977c8a03d01e0695e9d5a4266136972dfbd38e0c762927996b5ef33",
+        "changedPixels": 18969,
+        "bounds": [
+          0,
+          236,
+          389,
+          492
+        ]
+      },
+      "desktop": {
+        "beforeSHA256": "1c06521f444ca27a5db6191b755c086bbc1bd0d3ad86c9829537f7e4e48bdbfa",
+        "afterSHA256": "396b97253dc09cb348647ec281bc4a6ab3031ae020972f343b48f88ff83e9d28",
+        "changedPixels": 20747,
+        "bounds": [
+          250,
+          229,
+          856,
+          479
+        ]
+      }
+    },
+    "range-new-pump-corner": {
+      "portrait": {
+        "beforeSHA256": "0382132232c126a1be586feb85f246f5b0cc48afdeb38c6befbad989af6114a9",
+        "afterSHA256": "dfe2f66d95d195065ea89c12742e85836d72cb63804ce6816c0e9a0b510a1d0c",
+        "changedPixels": 5068,
+        "bounds": [
+          26,
+          197,
+          261,
+          533
+        ]
+      },
+      "desktop": {
+        "beforeSHA256": "43ca8a017bef542d06e347b1149c471c4c17293c11fd7a43513cc040cb81799d",
+        "afterSHA256": "27e851b7c0c195a04b112930d04a2993a726bb37f4f88a350e2bff750bff83ca",
+        "changedPixels": 5295,
+        "bounds": [
+          0,
+          192,
+          704,
+          731
+        ]
+      }
+    },
+    "w278-25-south-east": {
+      "portrait": {
+        "beforeSHA256": "384f2e6588e6b01668268bea5414d789a48a47627c6e08eed040f0dc4140c815",
+        "afterSHA256": "384f2e6588e6b01668268bea5414d789a48a47627c6e08eed040f0dc4140c815",
+        "changedPixels": 0,
+        "bounds": null
+      },
+      "desktop": {
+        "beforeSHA256": "3a54d66d0968344adaceb4f805f2823c9581b156807961c841db83999325ba0b",
+        "afterSHA256": "3a54d66d0968344adaceb4f805f2823c9581b156807961c841db83999325ba0b",
+        "changedPixels": 0,
+        "bounds": null
+      }
+    }
+  },
+  "regrades": [
+    {
+      "id": "W0b-GATE-RANGE",
+      "facet": "outside looking in",
+      "key": "range-in",
+      "before": 4.2,
+      "after": 4.2,
+      "reason": "Matched walking-height desktop and phone. Worn stone edge lines read on desktop but are faint in the phone crop; the empty central approach and long elevations still dominate."
+    },
+    {
+      "id": "W0b-GATE-RANGE",
+      "facet": "arch and threshold",
+      "key": "range-threshold-arch",
+      "before": 4.3,
+      "after": 4.3,
+      "reason": "Matched walking-height desktop and phone. The new tapered limestone wings give the flanks a heavier base in desktop. The phone crops most of the wings and still shows the same flat overhead beam."
+    },
+    {
+      "id": "W0b-LOT-34",
+      "facet": "north-east",
+      "key": "range-new-pump-corner",
+      "before": null,
+      "after": null,
+      "reason": "Alternate matched ground-supported northeast camera. One deep arch is visible behind the board. The board and phone framing still conceal the rest of the north return; keep the full corner ungraded."
+    }
+  ],
+  "coverage": {
+    "views": 426,
+    "belowFive": 254,
+    "ungraded": 172,
+    "clearedFive": 0
+  }
+}

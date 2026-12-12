@@ -2112,7 +2112,7 @@ setts keep their carved geometry. From this directory run
 
 ### W258 · Market Weavers northwest frontage
 
-Enable `&market-weavers-corner` in the joined town. Lot 23 has a
+Enable `&market-weavers-corner` in the joined town. Lot 23 retains its
 rebuilt limestone ground storey, framed lime infill and individual
 slate drip caps wrapping visually from the west front to the north
 return. The original fifteen apertures and roof remain; the new artwork
@@ -2474,3 +2474,19 @@ The source, street elevations and collisions are unmodified. Run
 `node demos/west-town-breadth/market-civic-axis-test.mjs` for mounting and
 450 route-clearance rays. The proof records matched walking-height browser
 frames and the separate 1,929 joined-town route probes.
+
+### W295: Range Gate and Pump House
+
+Add `&range-landing-structures` to the cumulative W294 review. The four
+battered limestone returns widen the visual footing of Range Gate
+without entering its original twelve-metre clearance. Range Lane retains its
+world-metre stone courses, with foot-worn edges and two darker
+drain lines. The Pump House's north wall uses two cut arches with deep
+wood shutters beneath a continuous slate hood. The original door, upper
+wall and load-bearing footprint stay in place.
+
+Run `node demos/west-town-breadth/range-landing-structures-test.mjs` for
+the original parcel, seated foundations, and 1,147 aperture clearance
+tests. All streets and collision stay unchanged. Compare the fixed
+`range-in` and `range-threshold-arch` seats and the supported
+`range-pump-north-square` and `range-new-pump-corner` seats at both viewport sizes.

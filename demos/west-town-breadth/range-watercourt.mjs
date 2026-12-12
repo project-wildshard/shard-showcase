@@ -9,6 +9,7 @@ import {pumpUpperWorks} from './south-trade-masses.mjs';
 import {carveRangeHallNorth} from './range-hall-return.mjs';
 import {buildPumpHouseNorthBase} from './pump-north-front.mjs';
 import {tradeWall} from './ward-trade-walls.mjs';
+import {buildPumpNorthGallery} from './range-landing-structures.mjs';
 import * as T from 'three';
 import {drafter,frontWall,prism,roof,surf,tag} from './rebuilt-block.mjs';
 
@@ -197,7 +198,7 @@ function rangeCartSurface(d,floorY){
  }
  return {stones,footing,bounds:[x0,z0,x1,z1],maxRaise:.030};
 }
-export function rebuildRangeWatercourt({scene,base,lots,floorY,fittedRoofs=false,fittedEastRoofs=false,tradeBase=false,pumpNorth=false,hallNorth=false,pumpEast=false,waterCourtFacades=false,tradeEaveBearings=false,rangeGardenLoft=false,outerWorkBays=false,hallWestWorks=false,rangeRoofSeats=false,wardCrossRoofs=false,reservoirAndSailworks=false,fountainQuarter=false,waterworkHoods=false,rangeWorkfronts=false,openWorkwalls=false}){
+export function rebuildRangeWatercourt({scene,base,lots,floorY,fittedRoofs=false,fittedEastRoofs=false,tradeBase=false,pumpNorth=false,hallNorth=false,pumpEast=false,waterCourtFacades=false,tradeEaveBearings=false,rangeGardenLoft=false,outerWorkBays=false,hallWestWorks=false,rangeRoofSeats=false,wardCrossRoofs=false,reservoirAndSailworks=false,fountainQuarter=false,waterworkHoods=false,rangeWorkfronts=false,openWorkwalls=false,pumpNorthGallery=false}){
  const ids=new Set(plans.map(o=>o.id)),counts=new Map(),donor=[];
  base.traverse(o=>{if(o.isMesh&&ids.has(tag(o,base))){const id=tag(o,base);counts.set(id,(counts.get(id)??0)+1);donor.push(o);}});
  if(counts.size!==5)throw Error('Missing watercourt lots in source');
@@ -248,6 +249,9 @@ export function rebuildRangeWatercourt({scene,base,lots,floorY,fittedRoofs=false
     tradeFaces.push(d.preserveShading(count=>tradeWall(count,ww,l.h,t,s,face,prism),()=>
      tradeWall(d,ww,l.h,t,s,face,prism,o=>buildTwoOpenWorkwalls({...o,s,frontWall,surf,splitAt:o.split}))));
    else if(tradeBase&&s.id===34&&['west','south'].includes(face))tradeFaces.push(tradeWall(d,ww,l.h,t,s,face,prism));
+   else if(pumpNorthGallery&&pumpNorth&&s.id===34&&face==='north')
+    pumpNorthWalls.push(d.preserveShading(count=>frontWall(count,ww,l.h,t,s,{doors:true,back:true,foundation:(...p)=>buildPumpHouseNorthBase(...p)}),
+      ()=>buildPumpNorthGallery({d,t,w:ww,h:l.h,s,frontWall})));
    else if(pumpNorth&&s.id===34&&face==='north')frontWall(d,ww,l.h,t,s,{doors:true,back:true,foundation:(...args)=>pumpNorthWalls.push({lot:s.id,face,doorAt:[x,z],...buildPumpHouseNorthBase(...args)})});
    else if(fountainQuarter&&s.id===38&&face==='north')fountainNorth.push(d.preserveShading(count=>frontWall(count,ww,l.h,t,s,{doors:true,back:true}),()=>buildFountainNorthWall({d,t,w:ww,h:l.h,s,frontWall,prism})));
    else if(hallNorth&&s.id===42&&face==='north')hallNorthWalls.push(carveRangeHallNorth({d,t,l,s,w:ww,prism}));
