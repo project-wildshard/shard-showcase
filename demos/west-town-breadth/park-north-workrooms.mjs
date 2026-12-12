@@ -1,9 +1,10 @@
+import {buildDyeParcelWindow,dyeParcelWindow} from './park-trade-rooms.mjs';
 import {dryingLoftCut,dryingLoftNorth} from './park-workshop-returns.mjs';
 import * as T from 'three';
 const C=x=>new T.Color(x);
 const rect=(x0,y0,x1,y1)=>[[x0,y0],[x1,y0],[x1,y1],[x0,y1]];
 const noise=k=>{const v=Math.sin(k*47.13+.7)*43758.54;return v-Math.floor(v);};
-export function parkNorthWorkroom({d,t,w,h,s,frontWall,prism,surf,shop=null,foundation=null,lowerBay=null,dryingLoft=false}){
+export function parkNorthWorkroom({d,t,w,h,s,frontWall,prism,surf,shop=null,foundation=null,lowerBay=null,dryingLoft=false,dyeParcelWindowOn=false}){
  const weave=s.id===28;
  if(!weave&&s.id!==30||Math.abs(w-(weave?12.2:14.2))>.001)throw Error('Unsupported Park Lane north elevation');
  const specs=weave?[]:[{x:-.49,b:5.98,a:.74,y:7.00,r:.43},{x:1.78,b:5.98,a:.91,y:7.13,r:.44},{x:4.18,b:5.98,a:.89,y:7.00,r:.43}];
@@ -11,7 +12,7 @@ export function parkNorthWorkroom({d,t,w,h,s,frontWall,prism,surf,shop=null,foun
  const profile=q=>[[q.x-q.a,q.b],[q.x+q.a,q.b],...Array.from({length:25},(_,i)=>edge(q,Math.PI*i/24))];
  const cuts=weave?[rect(-2.36,3.38,2.36,5.11)]:specs.map(profile);
  const sets=s.sets.filter(y=>Math.abs(y-(weave?4.12:6.66))>.01);
- const openings=cuts.concat(lowerBay?.cuts??[]);
+ const openings=cuts.concat(lowerBay?.cuts??[],weave&&dyeParcelWindowOn?[dyeParcelWindow]:[]);
  if(dryingLoft){
   const reserveFoundation=foundation?(q,...args)=>foundation(q,...args,false):null;
   const source={doors:true,back:weave,shop,serviceFace:{cuts:openings},foundation:reserveFoundation};
@@ -49,7 +50,7 @@ export function parkNorthWorkroom({d,t,w,h,s,frontWall,prism,surf,shop=null,foun
    p('oak',[[x-.087,2.82],[x+.085,2.82],[x+.095,3.42],[x-.091,3.42]],-.036,.074,oak,x*19);
    d.bar('oak',[x,2.86,.045],[x,3.34,.224],.142,.123,oak,t);
   }
-  return {id:s.id,face:'north',newForm:'canted timber weaving loft',replacedRow:4.12,centerDoorKept:true,originalUpperRowKept:sets,projectionMax:.35,collisionChanged:false};
+  return {id:s.id,face:'north',newForm:'canted timber weaving loft',replacedRow:4.12,centerDoorKept:true,originalUpperRowKept:sets,...(dyeParcelWindowOn?{parcelWindow:buildDyeParcelWindow({d,t,prism,surf})}:{}),projectionMax:.35,collisionChanged:false};
  }
  // The adjacent workshop gets a masonry work light, not a second oriel.
  // Backing, shaped reveal stones and sash are physically different planes.

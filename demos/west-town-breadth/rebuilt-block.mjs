@@ -2,6 +2,7 @@ import {buildDyeCourtLoomHall} from './merchant-workrooms.mjs';
 import {buildParkCornerBinder} from './park-drying-arcades.mjs';
 import {buildRearTradeUpper} from './two-trade-rear-walls.mjs';
 import {parkWorkingCanopy} from './park-working-canopies.mjs';
+import {buildExchangeWeighRoom} from './park-trade-rooms.mjs';
 import {buildParkWorkroomCorner,dyeNorthWestCorner} from './park-workroom-corners.mjs';
 import {buildFountainGable} from './range-fountain-roof.mjs';
 import {buildParkHallVaults} from './park-hall-vaults.mjs';
@@ -426,7 +427,7 @@ import {dyeWorkhouseWest} from './park-workshop-returns.mjs';
 import {alleyWorkshop} from './south-alley-workbays.mjs';
 import {dyersSide,dyersApron} from './park-dyers-side.mjs';
 
-export function rebuildSouthWard({scene,base,lots,floorY,clothCourt=false,parkLaneHouses=false,twoServiceFaces=false,parkDrying=false,parkSoffit=false,parkCornerAttic=false,clothLoadingBay=false,seatedVatsLoft=false,parkDyersSide=false,loadingSaddles=false,parkNorthWorkrooms=false,parkLaneMassing=false,southAlleyBays=false,parkWorkshopReturns=false,parkWorkroomCorners=false,parkWorkingCanopies=false,twoTradeRearWalls=false,parkDryingArcades=false,streetWorkingFronts=false}){
+export function rebuildSouthWard({scene,base,lots,floorY,clothCourt=false,parkLaneHouses=false,twoServiceFaces=false,parkDrying=false,parkSoffit=false,parkCornerAttic=false,clothLoadingBay=false,seatedVatsLoft=false,parkDyersSide=false,loadingSaddles=false,parkNorthWorkrooms=false,parkLaneMassing=false,southAlleyBays=false,parkWorkshopReturns=false,parkWorkroomCorners=false,parkWorkingCanopies=false,twoTradeRearWalls=false,parkDryingArcades=false,streetWorkingFronts=false,parkTradeRooms=false}){
  const residents=new Map(),selected=[];
  base.traverse(o=>{if(!o.isMesh)return;const lot=tag(o,base);if(ids.has(lot)){selected.push(o);residents.set(lot,(residents.get(lot)??0)+1);}});
  if(residents.size!==4)throw Error('Exact original four lots not found');
@@ -462,7 +463,7 @@ export function rebuildSouthWard({scene,base,lots,floorY,clothCourt=false,parkLa
      count=>frontWall(count,width,z.h,T0,s,{doors:true,back:s.id===28,shop,foundation:foundation?bed:null}),
      ()=>{
        const lowerBay=southAlleyBays&&s.id===30?alleyWorkshop({id:s.id,d:q,t:T0,surf,prism}):null;
-       const result=parkNorthWorkroom({d:q,t:T0,w:width,h:z.h,s,frontWall,prism,surf,shop,foundation,lowerBay,dryingLoft:parkWorkshopReturns&&s.id===30});
+       const result=parkNorthWorkroom({d:q,t:T0,w:width,h:z.h,s,frontWall,prism,surf,shop,foundation,lowerBay,dryingLoft:parkWorkshopReturns&&s.id===30,dyeParcelWindowOn:parkTradeRooms&&s.id===28});
        if(lowerBay)alleyBays.push(lowerBay.fit());
        return result;
      }
@@ -662,7 +663,7 @@ function parkSetts(d,floorY,threshold=false){
  }
  return {bounds:[x0,z0,x1,z1],count,maxRaise:.033};
 }
-export function rebuildParkGate({scene,base,lots,floorY,fittedRoofs=false,tradeBase=false,parkLaneHouses=false,civicTrading=false,exchangeGallery=false,exchangeGalleryBacking=false,tradeEaveBearings=false,southCourtWorkshops=false,dyeCourtStair=false,exchangeWorkfloor=false,stableParkWorkfloors=false,wardCrossRoofs=false,wardCivicMasses=false,parkHallVaults=false,exchangeEastWorkwall=false,merchantWorkrooms=false,rangeParkWorkends=false}){
+export function rebuildParkGate({scene,base,lots,floorY,fittedRoofs=false,tradeBase=false,parkLaneHouses=false,civicTrading=false,exchangeGallery=false,exchangeGalleryBacking=false,tradeEaveBearings=false,southCourtWorkshops=false,dyeCourtStair=false,exchangeWorkfloor=false,stableParkWorkfloors=false,wardCrossRoofs=false,wardCivicMasses=false,parkHallVaults=false,exchangeEastWorkwall=false,merchantWorkrooms=false,rangeParkWorkends=false,parkTradeRooms=false}){
  const occupied=new Set(parkHouses.map(x=>x.id)),hidden=[],counts=new Map(),d=drafter(),receipts=[],tradeFaces=[],parkLaneWalls=[],civicTradeFaces=[],exchangeFaces=[],stairFaces=[],workfloorReceipts=[],hallVaultReceipts=[];
  base.traverse(o=>{if(o.isMesh&&occupied.has(tag(o,base))){const i=tag(o,base);counts.set(i,(counts.get(i)??0)+1);hidden.push(o);}});
  if(counts.size!==4)throw new Error('Expected four original Park Gate lots');
@@ -683,6 +684,7 @@ export function rebuildParkGate({scene,base,lots,floorY,fittedRoofs=false,tradeB
     }));
    }
    else if(dyeCourtStair&&s.id===35&&face==='south')stairFaces.push(buildDyeCourtStair({d,t,w:width,h:l.h,s,frontWall,prism,surf}));
+   else if(parkTradeRooms&&s.id===33&&face==='west')exchangeFaces.push(d.preserveShading(count=>gateFace(count,s,width,l.h,t),()=>buildExchangeWeighRoom({d,t,w:width,h:l.h,s,prism,surf})));
    else if(face===s.face){
     const hall=wardCivicMasses&&s.id===39;
     if(hall&&parkHallVaults){

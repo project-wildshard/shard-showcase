@@ -1,0 +1,330 @@
+{
+  "scope": "New procedural Three.js workrooms in two parcels: a dye parcel window and the west Exchange weighing room. Native support and all routes remain unchanged. Matched walking-height desktop and phone Chromium.",
+  "nativeAssetSHA256": "a44a46cd472c11b2a37b78fbdeda7a6908b6e754af8f4a458a150fb395c0f2f5",
+  "routeProbeSamples": 1929,
+  "canonicalPortraitMatches": true,
+  "geometryTest": {
+    "frames": {
+      "28": {
+        "receipt": {
+          "id": 28,
+          "face": "north",
+          "newForm": "canted timber weaving loft",
+          "replacedRow": 4.12,
+          "centerDoorKept": true,
+          "originalUpperRowKept": [
+            6.62
+          ],
+          "parcelWindow": {
+            "type": "recessed dye sample window",
+            "openingWidth": 2.71,
+            "wallDepth": 0.46,
+            "maxProjection": 0.28,
+            "collisionChanged": false
+          },
+          "projectionMax": 0.35,
+          "collisionChanged": false
+        },
+        "tris": {
+          "plaster": 248,
+          "limestone": 2336,
+          "oak": 1300,
+          "iron": 108,
+          "glass": 72,
+          "tile": 552,
+          "linen": 112
+        },
+        "through": [
+          [
+            3.44,
+            1.82,
+            -0.435
+          ],
+          [
+            4.62,
+            1.82,
+            -0.435
+          ]
+        ],
+        "clearance": 294,
+        "backedViewRays": 0,
+        "bounds": [
+          [
+            -6.116499900817871,
+            0,
+            -0.4620000123977661
+          ],
+          [
+            6.116499900817871,
+            9.02400016784668,
+            0.3140000104904175
+          ]
+        ]
+      },
+      "33": {
+        "receipt": {
+          "lot": 33,
+          "face": "west",
+          "archWidth": 5.16,
+          "openDepth": 1.43,
+          "upperLights": 3,
+          "noPassage": true,
+          "collisionChanged": false,
+          "maxProjection": 0.22
+        },
+        "tris": {
+          "plaster": 516,
+          "oak": 300,
+          "limestone": 2174,
+          "glass": 360,
+          "iron": 620
+        },
+        "through": [
+          [
+            -1.6,
+            1.65,
+            -1.3905
+          ],
+          [
+            1.71,
+            1.66,
+            -1.3905
+          ],
+          [
+            0.17,
+            3.39,
+            -1.3905
+          ]
+        ],
+        "clearance": 246,
+        "backedViewRays": 261,
+        "bounds": [
+          [
+            -5.099999904632568,
+            0,
+            -1.4800000190734863
+          ],
+          [
+            5.099999904632568,
+            7.5,
+            0.20999999344348907
+          ]
+        ]
+      }
+    },
+    "seats": {
+      "lot-28-north-west": {
+        "eye": [
+          -115.5638181771802,
+          1.712000000104308,
+          18.745441558772843
+        ],
+        "aim": [
+          -112.27,
+          3.12,
+          18.73
+        ],
+        "f": 64,
+        "ground": 0.012000000104308128
+      },
+      "audit-33-west": {
+        "eye": [
+          -97,
+          1.77,
+          26.5
+        ],
+        "aim": [
+          -91,
+          3.03,
+          26.5
+        ],
+        "f": 69,
+        "ground": 0.07000000029802322
+      },
+      "w278-25-south-east": {
+        "eye": [
+          -36.8786752167168,
+          1.7900000035762784,
+          -18.135990218875104
+        ],
+        "aim": [
+          -42.78,
+          3.285,
+          -20.78
+        ],
+        "f": 64,
+        "ground": 0.09000000357627858
+      }
+    },
+    "nativeMeshes": 3025
+  },
+  "scene": {
+    "dyer": {
+      "id": 28,
+      "face": "north",
+      "newForm": "canted timber weaving loft",
+      "replacedRow": 4.12,
+      "centerDoorKept": true,
+      "originalUpperRowKept": [
+        6.62
+      ],
+      "parcelWindow": {
+        "type": "recessed dye sample window",
+        "openingWidth": 2.71,
+        "wallDepth": 0.46,
+        "maxProjection": 0.28,
+        "collisionChanged": false
+      },
+      "projectionMax": 0.35,
+      "collisionChanged": false
+    },
+    "exchange": {
+      "lot": 33,
+      "face": "west",
+      "archWidth": 5.16,
+      "openDepth": 1.43,
+      "upperLights": 3,
+      "noPassage": true,
+      "collisionChanged": false,
+      "maxProjection": 0.22
+    }
+  },
+  "cameraSupport": {
+    "lot-28-north-west": {
+      "eye": [
+        -115.5638181771802,
+        1.712000000104308,
+        18.745441558772843
+      ],
+      "aim": [
+        -112.27,
+        3.12,
+        18.73
+      ],
+      "f": 64,
+      "ground": 0.012000000104308128
+    },
+    "audit-33-west": {
+      "eye": [
+        -97,
+        1.77,
+        26.5
+      ],
+      "aim": [
+        -91,
+        3.03,
+        26.5
+      ],
+      "f": 69,
+      "ground": 0.07000000029802322
+    },
+    "w278-25-south-east": {
+      "eye": [
+        -36.8786752167168,
+        1.7900000035762784,
+        -18.135990218875104
+      ],
+      "aim": [
+        -42.78,
+        3.285,
+        -20.78
+      ],
+      "f": 64,
+      "ground": 0.09000000357627858
+    }
+  },
+  "frames": {
+    "lot-28-north-west": {
+      "desktop": {
+        "beforeSHA256": "bd57157fc85c1a3abd8a5c0808c5dddf4b9980be5a0f67a8c0e94b5016dc9b43",
+        "afterSHA256": "ac21b68cefed9cbb03847e1c7cdc4047acc752f65ac65bbd7fad049288d6e2d3",
+        "changedRgbPixels": 14778,
+        "exactRgbUnchanged": false,
+        "bounds": [
+          677,
+          269,
+          787,
+          739
+        ]
+      },
+      "portrait": {
+        "beforeSHA256": "2a7e2c04f4a49fcbb8efc19ebaf275d4508c4b994f0447aa720dfcd35fbcee9a",
+        "afterSHA256": "6c05df3724d8a56fbf5ad8efacdc7ea0701c1e9bc12b4d83b29b2f823ee70517",
+        "changedRgbPixels": 15596,
+        "exactRgbUnchanged": false,
+        "bounds": [
+          233,
+          129,
+          346,
+          759
+        ]
+      }
+    },
+    "audit-33-west": {
+      "desktop": {
+        "beforeSHA256": "980265ded2f4b3ff16ce061e4e51f8f8488de5eba9b5cc44339d646bda51ee2d",
+        "afterSHA256": "0198574fe02a49d70c2a78eb1bff601c8f2f67aae3186bdadb25f7944701e301",
+        "changedRgbPixels": 300279,
+        "exactRgbUnchanged": false,
+        "bounds": [
+          170,
+          55,
+          1107,
+          648
+        ]
+      },
+      "portrait": {
+        "beforeSHA256": "b35c519cbd11a70974726187769a5250ce6fecdc84bae4b0ca64ed60aa975ffb",
+        "afterSHA256": "dde39afd8f67e22e15229564e4e2d0877813047157972c32a3f5e8c9449a67ba",
+        "changedRgbPixels": 161055,
+        "exactRgbUnchanged": false,
+        "bounds": [
+          0,
+          56,
+          389,
+          664
+        ]
+      }
+    },
+    "w278-25-south-east": {
+      "desktop": {
+        "beforeSHA256": "3a54d66d0968344adaceb4f805f2823c9581b156807961c841db83999325ba0b",
+        "afterSHA256": "3a54d66d0968344adaceb4f805f2823c9581b156807961c841db83999325ba0b",
+        "changedRgbPixels": 0,
+        "exactRgbUnchanged": true,
+        "bounds": null
+      },
+      "portrait": {
+        "beforeSHA256": "384f2e6588e6b01668268bea5414d789a48a47627c6e08eed040f0dc4140c815",
+        "afterSHA256": "384f2e6588e6b01668268bea5414d789a48a47627c6e08eed040f0dc4140c815",
+        "changedRgbPixels": 0,
+        "exactRgbUnchanged": true,
+        "bounds": null
+      }
+    }
+  },
+  "regrades": [
+    {
+      "lot": "W0b-LOT-28",
+      "facet": "north-west",
+      "key": "lot-28-north-west",
+      "before": 4.1,
+      "after": 4.2,
+      "reason": "The nearby cloth parcel recess adds a visible sill, shaded fabric and jars beside the existing corner display. The view is still too oblique to read the full new window or both adjoining elevations."
+    },
+    {
+      "lot": "W0b-LOT-33",
+      "facet": "west",
+      "key": "audit-33-west",
+      "before": 4.1,
+      "after": 4.5,
+      "reason": "The broad backed stone arch now gives the more public face a distinct weighing room; its counter, sill and beam scale read in both crops. Much of the upper wall is still an empty render plane and the metal reads dim."
+    }
+  ],
+  "coverage": {
+    "total": 426,
+    "belowFive": 254,
+    "ungraded": 172,
+    "cleared": 0
+  }
+}

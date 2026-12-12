@@ -2572,3 +2572,21 @@ dependencies installed. The test checks native support below all three
 cameras, hit depth through five apertures, bearing zones and 600 exterior
 clearance rays. See `lane-workwalls-proof.json` for matched Chromium
 receipts, the independent renderer comparison and the review grades.
+
+### W301: Park trade-room fronts
+
+Add `&park-trade-rooms` to the cumulative W300 review. The dyer on lot 28
+gets a 2.7 m recessed parcel window on its north wall, facing the near
+side of the alley, with dyed fabric, brush jars and a stone sill.
+Lot 33's small west shop arch becomes a broad, shallow-sprung weigh
+room with a timber counter, bronze beam scale and recessed stone soffit.
+These are opaque-backed visual rooms, not new gameplay doorways.
+The roofs, access paths, native GLB and collisions remain unchanged.
+
+Capture `lot-28-north-west` and `audit-33-west` at player height;
+`w278-25-south-east` is the distant unchanged control.
+Run `node demos/west-town-breadth/park-trade-rooms-test.mjs` with demo
+dependencies installed. This validates the three camera seats, ray depth
+through each opening, 540 exterior clearance rays and 261 oblique rays
+into the Exchange arch to check that it stays fully backed.
+See `park-trade-rooms-proof.json` for paired Chromium and route receipts.
