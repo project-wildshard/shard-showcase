@@ -1,0 +1,167 @@
+{
+  "scope": "Two closed procedural pottery frontages on Lot 32, north and east. No new street collision, path, roof or native edits.",
+  "nativeAssetSHA256": "a44a46cd472c11b2a37b78fbdeda7a6908b6e754af8f4a458a150fb395c0f2f5",
+  "routeProbeSamples": 1929,
+  "captureFlags": "&park-pottery-fronts",
+  "canonicalPortraitMatches": true,
+  "geometryTest": {
+    "faces": {
+      "north": {
+        "receipt": {
+          "lot": 32,
+          "face": "north",
+          "stone": 142,
+          "jars": 22,
+          "retainedDoorAxis": 0,
+          "workingBays": 2,
+          "maximumProjection": 0.17,
+          "collisionChanged": false
+        },
+        "triangles": {
+          "plaster": 868,
+          "limestone": 4856,
+          "oak": 1020,
+          "iron": 48,
+          "tile": 6776,
+          "glass": 408
+        },
+        "projection": 0.17000000178813934,
+        "stoneRays": 2,
+        "backedRays": 80,
+        "deepest": 0.9624999910593033,
+        "clearanceRays": 290
+      },
+      "east": {
+        "receipt": {
+          "lot": 32,
+          "face": "east",
+          "stone": 119,
+          "jars": 22,
+          "retainedDoorAxis": null,
+          "workingBays": 2,
+          "maximumProjection": 0.126,
+          "collisionChanged": false
+        },
+        "triangles": {
+          "plaster": 296,
+          "limestone": 3244,
+          "oak": 608,
+          "tile": 6776
+        },
+        "projection": 0.1249999850988388,
+        "stoneRays": 2,
+        "backedRays": 80,
+        "deepest": 1.2725000530481339,
+        "clearanceRays": 205
+      }
+    },
+    "seats": {
+      "park32-north-lane": {
+        "eye": [
+          -98,
+          1.72,
+          48.4
+        ],
+        "ground": 0.07000000029802333
+      },
+      "park32-square-corner": {
+        "eye": [
+          -94.25,
+          1.772,
+          48.78
+        ],
+        "ground": 0.07000000029802333
+      },
+      "civic32-east-approach": {
+        "eye": [
+          -88.5,
+          1.712,
+          47.15
+        ],
+        "ground": 0.012000000104308128
+      },
+      "park-30-north-lane": {
+        "eye": [
+          -98.25,
+          1.77,
+          33.15
+        ],
+        "ground": 0.07000000029802333
+      },
+      "w278-25-south-east": {
+        "eye": [
+          -36.8786752167168,
+          1.7900000035762784,
+          -18.135990218875104
+        ],
+        "ground": 0.09000000357627869
+      }
+    }
+  },
+  "receiptKeysChanged": [
+    "parkGate"
+  ],
+  "captureReceiptNote": "The east projection metadata was corrected after capture from 0.083 m to the tested 0.126 m envelope; geometry was unchanged.",
+  "views": {
+    "park32-north-lane": {
+      "desktop": {
+        "beforeSHA256": "c7293013f3fe19fbb39f5b780847605b4f4663df8e7ba822d853362a6c6ca658",
+        "afterSHA256": "ee26ed1cab8d19972f88dbc48a268eb7f578be9f2b93d413902eabd301101a68",
+        "changedPixels": 370410
+      },
+      "portrait": {
+        "beforeSHA256": "b8b374fd3dff950d849eb3d5de0b6f96d4b90562a7c15632c83ba90509cf0612",
+        "afterSHA256": "d43b35c30baf069f3c43dccde7e9f582797c3d1ad70e4069b04e483e43887a20",
+        "changedPixels": 130485
+      }
+    },
+    "park32-square-corner": {
+      "desktop": {
+        "beforeSHA256": "c714f2cdb995868e45f3585fa0e1ca534923f2e88116172b87ce20096ab0ebf7",
+        "afterSHA256": "10fedf87a35400b60c73e5b04bb90fca3b3e7d852aeb72d1ec98e9ee531cc299",
+        "changedPixels": 190044
+      },
+      "portrait": {
+        "beforeSHA256": "579256464ccb5369f7bfd334801a8cb9d405dbf004d2c55771a116f1e29facaf",
+        "afterSHA256": "32d4314d897f2789cf902308cfad7ba753eb59eb569a12cc3bfebdaf84f77a13",
+        "changedPixels": 136149
+      }
+    },
+    "civic32-east-approach": {
+      "desktop": {
+        "beforeSHA256": "512cfc21a7a81b2d238bb9fafe75f95361e4a4a642759d7f8f3df6955d607d5a",
+        "afterSHA256": "7f7b28a8e837cf61182e2c5c530d14c74c2665e421b45a9a808f8eb72cddb1d5",
+        "changedPixels": 65697
+      },
+      "portrait": {
+        "beforeSHA256": "e793caecc4e723ab93a369bac87a86d4b528dd82787ec2ef7e0b04618f0cf1e4",
+        "afterSHA256": "e5dcbdec1ed4ae230ea4135d9f46419594ff6dee15a4506c4d6399ae6d4d0ab9",
+        "changedPixels": 52978
+      }
+    },
+    "park-30-north-lane": {
+      "desktop": {
+        "beforeSHA256": "94b16f07eb79b290dc359afa8d5b456bca6b0c7c9910f9f307e70a95df656faf",
+        "afterSHA256": "94b16f07eb79b290dc359afa8d5b456bca6b0c7c9910f9f307e70a95df656faf",
+        "changedPixels": 0
+      },
+      "portrait": {
+        "beforeSHA256": "13bc261b986a3c28725c1aa7ec46b6efcebddf77db4e4b5b3f4b62d170e401bc",
+        "afterSHA256": "13bc261b986a3c28725c1aa7ec46b6efcebddf77db4e4b5b3f4b62d170e401bc",
+        "changedPixels": 0
+      }
+    },
+    "w278-25-south-east": {
+      "desktop": {
+        "beforeSHA256": "3a54d66d0968344adaceb4f805f2823c9581b156807961c841db83999325ba0b",
+        "afterSHA256": "3a54d66d0968344adaceb4f805f2823c9581b156807961c841db83999325ba0b",
+        "changedPixels": 0
+      },
+      "portrait": {
+        "beforeSHA256": "860467f39ad87beb73b429df9d085e2749ac9000fe5ca0f6a1c8f3c0c3421a06",
+        "afterSHA256": "860467f39ad87beb73b429df9d085e2749ac9000fe5ca0f6a1c8f3c0c3421a06",
+        "changedPixels": 0
+      }
+    }
+  }
+}

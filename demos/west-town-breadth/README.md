@@ -2778,3 +2778,6 @@ apron tied to the old setts. The actual wall behind it remains uncut;
 there is no door, threshold or new route. Use `w314-northwest-curtain-end`
 for the head-on supported review, and run `node northwest-curtain-apron-test.mjs`
 for source-wall, floor, reveal and lane-clearance checks.
+
+### W315 · Park Court pottery fronts
+Add `&park-pottery-fronts` to the joined Town Walk with `&park-lane-houses&civic-trade-elevations` enabled. Lot 32 now reads as a single masonry pottery house on both public sides: two shallow north pickup bays around its original door and two deeper east shop counters under the existing glazed chamber. Hollow lathed jars are in the wall recesses, not on the walk. The roof, building envelope, original terrain and colliders are unchanged. Run `node demos/west-town-breadth/park-pottery-fronts-test.mjs` with the demo's Three.js dependency installed to verify depth, backing, access clearance and camera support. See `park-pottery-fronts-proof.json` for matched render receipts.
