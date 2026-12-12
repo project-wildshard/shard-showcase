@@ -2703,3 +2703,19 @@ from the matched captures. Run `node demos/west-town-breadth/stable-east-passage
 with the review's Three.js dependency to verify the original mesh
 transforms, support and sightlines, clearance in both routes, and the
 depth of the vent recesses and corner joints.
+
+### W309: Market eaves and trading aprons
+
+Add `&market-frontage-shelves` to the cumulative W308 review. Three
+raftered weather eaves deepen Tinker Rook’s west wall and Mercer Hall’s
+south and east elevations. They sit against the existing upper walls,
+leave the established lower arcades alone, and project no more than
+0.88 m on the high line of the façades. Two footways and the passage
+mouth gain weathered apron stones divided at the native step changes,
+rather than bridging the earlier paving on a flat floating layer.
+
+The original meshes, walls, doors and collision remain unchanged.
+Run `node demos/west-town-breadth/market-frontage-shelves-test.mjs`
+with the local Three.js dependency to verify fitted stone depth,
+eave support, native surfaces, and standing clearance on both sides.
+The documented Chromium reviews use the existing walking-height seats.
