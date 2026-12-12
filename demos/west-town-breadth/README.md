@@ -2653,3 +2653,19 @@ the review's Three.js dependency available. It verifies the native meshes,
 7,106 clear approach rays, 22 rooted plant groups and no art in the
 original central travel corridor. The browser proof records native
 renderer parity and same-seat comparisons.
+
+### W306: Quarry and meadow roads beyond the gates
+
+Add `&gate-road-reaches` to the cumulative W305 review. The separate
+`west-exterior-onward` and `park-exterior-onward` cameras sit at
+walking height outside the gates and look along the existing roads.
+This corrects the old catalogue pointers to inside-approach views.
+Both baseline and candidate use these new seats; the old grades are
+not treated as baseline scores.
+
+Two terrain scars break the empty middle distance without crossing the
+roads. The fitted road color composes with the retained West and Park
+materials. Native positions, collision, structures, and travel paths are
+unchanged. Run `node demos/west-town-breadth/gate-road-reaches-test.mjs`
+to verify native geometry, the camera feet, actual route rays, and the
+two render-only outcrops. See the browser receipt for matched evidence.

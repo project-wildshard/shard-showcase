@@ -1,0 +1,718 @@
+{
+  "scope": "Actual outward camera seats beyond West and Park gates. New distant quarry lip and meadow scarp and weathered existing road materials. Legacy ledger camera grades were not used as before scores; both before and after use the new seats.",
+  "nativeAssetSHA256": "a44a46cd472c11b2a37b78fbdeda7a6908b6e754af8f4a458a150fb395c0f2f5",
+  "routeProbeSamples": 1929,
+  "canonicalPortraitMatches": true,
+  "geometryTest": {
+    "seats": {
+      "west-exterior-onward": {
+        "eye": [
+          -145,
+          1.756,
+          0.22
+        ],
+        "aim": [
+          -184.6,
+          2.25,
+          5
+        ],
+        "f": 62,
+        "ground": 0.0560000017285347,
+        "groundName": "ZIP_|_West_Gate_exterior_approach"
+      },
+      "park-exterior-onward": {
+        "eye": [
+          -95.2,
+          1.73,
+          73
+        ],
+        "aim": [
+          -101.7,
+          2.24,
+          115.5
+        ],
+        "f": 62,
+        "ground": 0.030000001192092896,
+        "groundName": "zone_paving_precise_footprint_and_Park_Gate_route_1"
+      },
+      "w278-25-south-east": {
+        "eye": [
+          -36.8786752167168,
+          1.7900000035762784,
+          -18.135990218875104
+        ],
+        "aim": [
+          -42.78,
+          3.285,
+          -20.78
+        ],
+        "f": 64,
+        "ground": 0.09000000357627858,
+        "groundName": "source_ground_plane_and_added_circulation_1"
+      }
+    },
+    "proof": {
+      "sections": [
+        {
+          "id": "West quarry broken reach",
+          "west": true,
+          "from": 165.6,
+          "to": 207.8,
+          "minOffset": 7.950089937407407,
+          "maxRise": 4.907238702353215,
+          "triangles": 3968,
+          "rejected": 0,
+          "support": [
+            [
+              -165.81979166666665,
+              0,
+              -8.385467758647584
+            ],
+            [
+              -168.01770833333333,
+              -1.1102230246251565e-16,
+              -10.923812546842052
+            ],
+            [
+              -169.77604166666666,
+              0,
+              -13.86276014047519
+            ],
+            [
+              -171.97395833333334,
+              0,
+              -16.755329688467604
+            ],
+            [
+              -173.73229166666667,
+              0,
+              -19.71275113426039
+            ],
+            [
+              -175.93020833333333,
+              1.1102230246251565e-16,
+              -22.48316873855818
+            ],
+            [
+              -178.3479166666667,
+              0,
+              -9.291142386959221
+            ],
+            [
+              -180.54583333333335,
+              0,
+              -12.401660158968673
+            ],
+            [
+              -182.30416666666667,
+              0,
+              -15.182826511066137
+            ],
+            [
+              -184.50208333333333,
+              0,
+              -17.603812938754164
+            ],
+            [
+              -186.26041666666666,
+              -1.1102230246251565e-16,
+              -20.1831842131634
+            ],
+            [
+              -188.45833333333334,
+              0,
+              -22.604328934485967
+            ],
+            [
+              -190.87604166666665,
+              1.1102230246251565e-16,
+              -9.973774841419687
+            ],
+            [
+              -193.0739583333333,
+              0,
+              -12.877263351720615
+            ],
+            [
+              -194.8322916666667,
+              0,
+              -16.182929265656238
+            ],
+            [
+              -197.03020833333335,
+              0,
+              -19.340027539579925
+            ],
+            [
+              -198.78854166666667,
+              0,
+              -22.33138835229577
+            ],
+            [
+              -201.64583333333334,
+              0,
+              -8.627359307700333
+            ],
+            [
+              -203.4041666666667,
+              -1.1102230246251565e-16,
+              -11.38261477163642
+            ],
+            [
+              -205.60208333333333,
+              -1.1102230246251565e-16,
+              -13.613669272825431
+            ],
+            [
+              -207.36041666666668,
+              0,
+              -16.30530458733848
+            ]
+          ]
+        },
+        {
+          "id": "Park meadow scarp",
+          "west": false,
+          "from": 104.8,
+          "to": 145.6,
+          "minOffset": 6.900089937407408,
+          "maxRise": 4.043478374682545,
+          "triangles": 3548,
+          "rejected": 210,
+          "support": [
+            [
+              -87.63471896650346,
+              0.012000000104308017,
+              105.0125
+            ],
+            [
+              -74.8977417144953,
+              0.012000000104308017,
+              107.1375
+            ],
+            [
+              -70.58938624007084,
+              0.019999999552965053,
+              108.83749999999999
+            ],
+            [
+              -77.68765552373905,
+              0.012000000104308128,
+              111.60000000000001
+            ],
+            [
+              -87.85685975114014,
+              0.012000000104308017,
+              113.9375
+            ],
+            [
+              -75.2331852015334,
+              0.012000000104308017,
+              116.0625
+            ],
+            [
+              -81.51794461657472,
+              0.03199999779462814,
+              118.39999999999999
+            ],
+            [
+              -87.28288547834228,
+              0.012000000104308017,
+              121.16250000000001
+            ],
+            [
+              -76.19050737320914,
+              0.012000000104308128,
+              122.8625
+            ],
+            [
+              -82.53029472632024,
+              0.03199999779462814,
+              125.625
+            ],
+            [
+              -71.49525970576195,
+              0.012000000104308017,
+              127.325
+            ],
+            [
+              -83.94402143979552,
+              0.03199999779462803,
+              130.0875
+            ],
+            [
+              -77.42519232510193,
+              0.012000000104308128,
+              131.7875
+            ],
+            [
+              -84.12645425924428,
+              0.03199999779462814,
+              134.54999999999998
+            ],
+            [
+              -73.20547541569799,
+              0.012000000104308017,
+              136.25
+            ],
+            [
+              -82.24551965936614,
+              0.03199999779462814,
+              139.01250000000002
+            ],
+            [
+              -71.24362668071284,
+              0.012000000104308017,
+              140.7125
+            ],
+            [
+              -78.75278713952731,
+              0.012000000104308017,
+              143.475
+            ],
+            [
+              -70.75590321587464,
+              0.012000000104308128,
+              145.17499999999998
+            ]
+          ]
+        }
+      ],
+      "painted": [
+        {
+          "name": "ZIP_|_West_ground_extension_(seam_y15)",
+          "track": false
+        },
+        {
+          "name": "ZIP_|_West_Gate_exterior_approach",
+          "track": true
+        },
+        {
+          "name": "CLIMB_|_southern_ground_extension_y_-60_to_-128",
+          "track": false
+        },
+        {
+          "name": "source_yard_footprint_plus_two_West_Gate_branches",
+          "track": true
+        },
+        {
+          "name": "source_yard_footprint_plus_two_West_Gate_branches_1",
+          "track": true
+        },
+        {
+          "name": "HOVER_|_ground_extension_y_-128_to_-248",
+          "track": false
+        },
+        {
+          "name": "zone_paving_precise_footprint_and_Park_Gate_route",
+          "track": true
+        },
+        {
+          "name": "zone_paving_precise_footprint_and_Park_Gate_route_1",
+          "track": true
+        },
+        {
+          "name": "zone_paving_precise_footprint_and_Park_Gate_route_2",
+          "track": true
+        },
+        {
+          "name": "green_footprint_with_pedestrian_square_and_curbs",
+          "track": false
+        },
+        {
+          "name": "green_footprint_with_pedestrian_square_and_curbs_2",
+          "track": false
+        },
+        {
+          "name": "green_footprint_with_pedestrian_square_and_curbs_3",
+          "track": false
+        }
+      ],
+      "guardedMeshCount": 392,
+      "nativeTerrainUnchanged": true,
+      "collisionChanged": false
+    },
+    "materialSwaps": 12,
+    "chained": 5,
+    "clearRoute": 17724,
+    "meshChecks": 40,
+    "nativeMeshes": 3025
+  },
+  "scene": {
+    "sections": [
+      {
+        "id": "West quarry broken reach",
+        "west": true,
+        "from": 165.6,
+        "to": 207.8,
+        "minOffset": 7.950089937407407,
+        "maxRise": 4.907238702353215,
+        "triangles": 3968,
+        "rejected": 0,
+        "support": [
+          [
+            -165.81979166666665,
+            0,
+            -8.385467758647584
+          ],
+          [
+            -168.01770833333333,
+            -1.1102230246251565e-16,
+            -10.923812546842052
+          ],
+          [
+            -169.77604166666666,
+            0,
+            -13.86276014047519
+          ],
+          [
+            -171.97395833333334,
+            0,
+            -16.755329688467604
+          ],
+          [
+            -173.73229166666667,
+            0,
+            -19.71275113426039
+          ],
+          [
+            -175.93020833333333,
+            1.1102230246251565e-16,
+            -22.48316873855818
+          ],
+          [
+            -178.3479166666667,
+            0,
+            -9.291142386959221
+          ],
+          [
+            -180.54583333333335,
+            0,
+            -12.401660158968673
+          ],
+          [
+            -182.30416666666667,
+            0,
+            -15.182826511066137
+          ],
+          [
+            -184.50208333333333,
+            0,
+            -17.603812938754164
+          ],
+          [
+            -186.26041666666666,
+            -1.1102230246251565e-16,
+            -20.1831842131634
+          ],
+          [
+            -188.45833333333334,
+            0,
+            -22.604328934485967
+          ],
+          [
+            -190.87604166666665,
+            1.1102230246251565e-16,
+            -9.973774841419687
+          ],
+          [
+            -193.0739583333333,
+            0,
+            -12.877263351720615
+          ],
+          [
+            -194.8322916666667,
+            0,
+            -16.182929265656238
+          ],
+          [
+            -197.03020833333335,
+            0,
+            -19.340027539579925
+          ],
+          [
+            -198.78854166666667,
+            0,
+            -22.33138835229577
+          ],
+          [
+            -201.64583333333334,
+            0,
+            -8.627359307700333
+          ],
+          [
+            -203.4041666666667,
+            -1.1102230246251565e-16,
+            -11.38261477163642
+          ],
+          [
+            -205.60208333333333,
+            -1.1102230246251565e-16,
+            -13.613669272825431
+          ],
+          [
+            -207.36041666666668,
+            0,
+            -16.30530458733848
+          ]
+        ]
+      },
+      {
+        "id": "Park meadow scarp",
+        "west": false,
+        "from": 104.8,
+        "to": 145.6,
+        "minOffset": 6.900089937407408,
+        "maxRise": 4.043478374682545,
+        "triangles": 3548,
+        "rejected": 210,
+        "support": [
+          [
+            -87.63471896650346,
+            0.012000000104308017,
+            105.0125
+          ],
+          [
+            -74.8977417144953,
+            0.012000000104308017,
+            107.1375
+          ],
+          [
+            -70.58938624007084,
+            0.019999999552965053,
+            108.83749999999999
+          ],
+          [
+            -77.68765552373905,
+            0.012000000104308128,
+            111.60000000000001
+          ],
+          [
+            -87.85685975114014,
+            0.012000000104308017,
+            113.9375
+          ],
+          [
+            -75.2331852015334,
+            0.012000000104308017,
+            116.0625
+          ],
+          [
+            -81.51794461657472,
+            0.03199999779462814,
+            118.39999999999999
+          ],
+          [
+            -87.28288547834228,
+            0.012000000104308017,
+            121.16250000000001
+          ],
+          [
+            -76.19050737320914,
+            0.012000000104308128,
+            122.8625
+          ],
+          [
+            -82.53029472632024,
+            0.03199999779462814,
+            125.625
+          ],
+          [
+            -71.49525970576195,
+            0.012000000104308017,
+            127.325
+          ],
+          [
+            -83.94402143979552,
+            0.03199999779462803,
+            130.0875
+          ],
+          [
+            -77.42519232510193,
+            0.012000000104308128,
+            131.7875
+          ],
+          [
+            -84.12645425924428,
+            0.03199999779462814,
+            134.54999999999998
+          ],
+          [
+            -73.20547541569799,
+            0.012000000104308017,
+            136.25
+          ],
+          [
+            -82.24551965936614,
+            0.03199999779462814,
+            139.01250000000002
+          ],
+          [
+            -71.24362668071284,
+            0.012000000104308017,
+            140.7125
+          ],
+          [
+            -78.75278713952731,
+            0.012000000104308017,
+            143.475
+          ],
+          [
+            -70.75590321587464,
+            0.012000000104308128,
+            145.17499999999998
+          ]
+        ]
+      }
+    ],
+    "painted": [
+      {
+        "name": "ZIP_|_West_ground_extension_(seam_y15)",
+        "track": false
+      },
+      {
+        "name": "ZIP_|_West_Gate_exterior_approach",
+        "track": true
+      },
+      {
+        "name": "CLIMB_|_southern_ground_extension_y_-60_to_-128",
+        "track": false
+      },
+      {
+        "name": "source_yard_footprint_plus_two_West_Gate_branches",
+        "track": true
+      },
+      {
+        "name": "source_yard_footprint_plus_two_West_Gate_branches_1",
+        "track": true
+      },
+      {
+        "name": "HOVER_|_ground_extension_y_-128_to_-248",
+        "track": false
+      },
+      {
+        "name": "zone_paving_precise_footprint_and_Park_Gate_route",
+        "track": true
+      },
+      {
+        "name": "zone_paving_precise_footprint_and_Park_Gate_route_1",
+        "track": true
+      },
+      {
+        "name": "zone_paving_precise_footprint_and_Park_Gate_route_2",
+        "track": true
+      },
+      {
+        "name": "green_footprint_with_pedestrian_square_and_curbs",
+        "track": false
+      },
+      {
+        "name": "green_footprint_with_pedestrian_square_and_curbs_2",
+        "track": false
+      },
+      {
+        "name": "green_footprint_with_pedestrian_square_and_curbs_3",
+        "track": false
+      }
+    ],
+    "guardedMeshCount": 392,
+    "nativeTerrainUnchanged": true,
+    "collisionChanged": false
+  },
+  "frames": {
+    "west-exterior-onward": {
+      "desktop": {
+        "beforeSHA256": "e6da60dae826655036525a0d56e9bc312c755414af1a4643ae7dc6f32626634c",
+        "afterSHA256": "f82e4a1cc09c0ab5e97612c1bc04d78e2228a57a50dfd51915a82d54a68b1cd6",
+        "changedRgbPixels": 249695,
+        "exactRgbUnchanged": false,
+        "bounds": [
+          0,
+          321,
+          1279,
+          739
+        ]
+      },
+      "portrait": {
+        "beforeSHA256": "e24b4de7c2a248653eed53896f955d27cfe2d95885e79d7314e58531b35e12f0",
+        "afterSHA256": "8dfcc826534a0c30ec322664f5966f981cee7ad2185d60add82b61bd983ddc62",
+        "changedRgbPixels": 114124,
+        "exactRgbUnchanged": false,
+        "bounds": [
+          0,
+          404,
+          389,
+          759
+        ]
+      }
+    },
+    "park-exterior-onward": {
+      "desktop": {
+        "beforeSHA256": "d58d4ab3daf54ef1486aa65a21ab970c3565c3b3b2dea0177b54fa6118429af0",
+        "afterSHA256": "aaedd22c19b398fe3824eec8efc67c9eeb21bfa55c048768a42dd877968ecfd7",
+        "changedRgbPixels": 156913,
+        "exactRgbUnchanged": false,
+        "bounds": [
+          0,
+          347,
+          1279,
+          739
+        ]
+      },
+      "portrait": {
+        "beforeSHA256": "956d7a3955e6a0624ab03b41fc12d52b9fbed55e858aa26ec09710705415dce1",
+        "afterSHA256": "dbcfbf3c5ea46336f27aef7a5e66f8540ba18ed01ee69ab77778057cf3b50c11",
+        "changedRgbPixels": 61847,
+        "exactRgbUnchanged": false,
+        "bounds": [
+          0,
+          401,
+          389,
+          757
+        ]
+      }
+    },
+    "w278-25-south-east": {
+      "desktop": {
+        "beforeSHA256": "3a54d66d0968344adaceb4f805f2823c9581b156807961c841db83999325ba0b",
+        "afterSHA256": "3a54d66d0968344adaceb4f805f2823c9581b156807961c841db83999325ba0b",
+        "changedRgbPixels": 0,
+        "exactRgbUnchanged": true,
+        "bounds": null
+      },
+      "portrait": {
+        "beforeSHA256": "860467f39ad87beb73b429df9d085e2749ac9000fe5ca0f6a1c8f3c0c3421a06",
+        "afterSHA256": "860467f39ad87beb73b429df9d085e2749ac9000fe5ca0f6a1c8f3c0c3421a06",
+        "changedRgbPixels": 0,
+        "exactRgbUnchanged": true,
+        "bounds": null
+      }
+    }
+  },
+  "regrades": [
+    {
+      "key": "west-exterior-onward",
+      "id": "W0b-GATE-WEST",
+      "facet": "outside looking onward",
+      "legacyInsideScore": 4.0,
+      "before": 4.0,
+      "after": 4.2,
+      "reason": "The quarry lip fills the gap beneath the tower and the dusty road edge blends into its shoulder. The foreground slab edge and the boxy climb towers still break the scene."
+    },
+    {
+      "key": "park-exterior-onward",
+      "id": "W0b-GATE-PARK",
+      "facet": "outside looking onward",
+      "legacyInsideScore": 4.5,
+      "before": 4.1,
+      "after": 4.2,
+      "reason": "Worn tracks and adjoining shade break up the flat apron. The scarp is partially obscured by the earlier meadow and the road still meets an empty horizon."
+    }
+  ],
+  "coverage": {
+    "total": 426,
+    "belowFive": 254,
+    "ungraded": 172,
+    "cleared": 0
+  }
+}

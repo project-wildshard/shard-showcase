@@ -368,6 +368,8 @@ export const poses={
  'curtain-31-street':{eye:[-119.45,1.72,42.1],aim:[-119.5,4.65,47.6],f:68},
  'movers-out':{eye:[-95,1.7,-52],aim:[-95,2.8,-72],f:59},
  'movers-in':{eye:[-95,1.7,-65],aim:[-95,2.6,-45],f:59},
+ 'west-exterior-onward':{eye:[-145.0,1.756,.22],aim:[-184.6,2.25,5.0],f:62},
+ 'park-exterior-onward':{eye:[-95.2,1.730,73.0],aim:[-101.7,2.24,115.5],f:62},
  'west-out':{eye:[-120,1.7,0],aim:[-138,2.5,0],f:58},
  'west-outer-shoulder-sweep':{eye:[-153.6,1.72,.3],aim:[-135,1.36,-2.5],f:67},
  'west-in':{eye:[-132,1.7,0.8],aim:[-111,2.5,-.2],f:58},
