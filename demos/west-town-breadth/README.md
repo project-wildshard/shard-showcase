@@ -2523,3 +2523,19 @@ verify four wall bearings, 960 headroom rays, 1,482 paddock clearance
 rays, and 21 uninterrupted landmark rays against the existing GLB.
 Compare the actual matched phone and desktop frames before assigning
 a whole-view grade; nothing changes gameplay collision.
+
+### W298: Movers Gate dispatch approach
+
+Add `&movers-dispatch-approach` to the W297 review. The loading shed
+retains its parcel and four footings but has a tapered slate roof,
+height-fitted braces, a closed roof lining and separate weigh counters.
+Raked stone feet join the old piers to their road shoulders; paired
+dispatch lanterns project above the original aperture. A
+world-space material treatment continues worn stone and shallow damp
+drain lines through the threshold and across the trade-road bend.
+The original road geometry and collision remain untouched.
+
+Run `node demos/west-town-breadth/movers-dispatch-approach-test.mjs` to
+verify the shed footprint and supports, five supported camera views
+and 1,196 original aperture clearance rays. The art ledger uses matched
+desktop and phone Chromium views rather than a beauty render.

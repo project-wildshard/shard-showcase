@@ -1,0 +1,466 @@
+{
+  "scope": "Matched desktop and portrait Chromium proof, not gameplay. Movers Gate pier feet, linked moistened road edge and tapered slate weigh shed; original route and foundations retained.",
+  "nativeGLBSHA256": "a44a46cd472c11b2a37b78fbdeda7a6908b6e754af8f4a458a150fb395c0f2f5",
+  "unchangedRouteProbes": 1929,
+  "exactPortraitsMatch": true,
+  "geometry": {
+    "shed": {
+      "envelope": [
+        -111.1,
+        -104.4,
+        -85.7,
+        -81.7
+      ],
+      "supports": [
+        {
+          "at": [
+            -110.8,
+            0,
+            -85.34
+          ],
+          "roadOffset": 18.354171188043335
+        },
+        {
+          "at": [
+            -110.8,
+            0,
+            -82.03
+          ],
+          "roadOffset": 16.911561134324646
+        },
+        {
+          "at": [
+            -104.69000000000001,
+            0,
+            -85.34
+          ],
+          "roadOffset": 13.114496805847663
+        },
+        {
+          "at": [
+            -104.69000000000001,
+            0,
+            -82.03
+          ],
+          "roadOffset": 11.411515855382547
+        }
+      ],
+      "triangles": {
+        "limestone": 384,
+        "oak": 1104,
+        "iron": 48,
+        "tile": 852
+      },
+      "dispatch": {
+        "frame": "tapered hipped slate weigh shed",
+        "slates": 330,
+        "siteBounds": [
+          [
+            -111.0739974975586,
+            0.04001935198903084,
+            -85.68399810791016
+          ],
+          [
+            -104.4260025024414,
+            4.012475967407227,
+            -81.71600341796875
+          ]
+        ],
+        "unchangedFootings": 4
+      }
+    },
+    "feet": {
+      "wing": [
+        {
+          "side": -1,
+          "support": [
+            [
+              -101.00999999999999,
+              0.012000000104308128,
+              -59.019999999999996
+            ],
+            [
+              -101.25,
+              0.012000000104308128,
+              -59.019999999999996
+            ],
+            [
+              -101.00999999999999,
+              0.5550000071525574,
+              -57.47
+            ],
+            [
+              -101.25,
+              0.5550000071525574,
+              -57.47
+            ],
+            [
+              -101.00999999999999,
+              0.5550000071525574,
+              -55.925
+            ],
+            [
+              -101.25,
+              0.5550000071525574,
+              -55.925
+            ]
+          ],
+          "minimumFromRoadCentre": 5.24,
+          "length": 3.1400000000000006,
+          "height": 0.78,
+          "nativeFenceAndFloorUnchanged": true
+        },
+        {
+          "side": 1,
+          "support": [
+            [
+              -88.99000000000001,
+              0.012000000104308128,
+              -59.01
+            ],
+            [
+              -88.75,
+              0.012000000104308128,
+              -59.01
+            ],
+            [
+              -88.99000000000001,
+              0.5550000071525574,
+              -57.725
+            ],
+            [
+              -88.75,
+              0.5550000071525574,
+              -57.725
+            ],
+            [
+              -88.99000000000001,
+              0.5550000071525574,
+              -56.445
+            ],
+            [
+              -88.75,
+              0.5550000071525574,
+              -56.445
+            ]
+          ],
+          "minimumFromRoadCentre": 5.24,
+          "length": 2.6099999999999994,
+          "height": 0.99,
+          "nativeFenceAndFloorUnchanged": true
+        }
+      ],
+      "lamps": [
+        {
+          "side": -1,
+          "z": -59.61,
+          "suspension": [
+            -98.4,
+            5.82,
+            -59.61
+          ],
+          "bottom": 4.536,
+          "anchoredTo": "Gate_pier002",
+          "visualOnly": true
+        },
+        {
+          "side": 1,
+          "z": -59.39,
+          "suspension": [
+            -91.32,
+            5.82,
+            -59.39
+          ],
+          "bottom": 4.536,
+          "anchoredTo": "Gate_pier003",
+          "visualOnly": true
+        }
+      ],
+      "batches": {
+        "limestone": 528,
+        "iron": 1576,
+        "oak": 24
+      },
+      "originalOpeningUnchanged": true
+    },
+    "road": {
+      "donors": [
+        "R02_source_cross_lane_north_fragment",
+        "MOVERS_|_gate-to-start_gravel_threshold",
+        "MOVERS_|_eastward_entry_court",
+        "source_ground_plane_and_added_circulation"
+      ],
+      "variants": 3,
+      "finishOnly": true
+    },
+    "seats": {
+      "movers-threshold-arch": {
+        "eye": [
+          -95,
+          1.72,
+          -43.6
+        ],
+        "aim": [
+          -95,
+          3.14,
+          -60
+        ],
+        "ground": 0.07000000029802322
+      },
+      "movers-east-pier-inward": {
+        "eye": [
+          -96,
+          1.77,
+          -56.55
+        ],
+        "aim": [
+          -89.61,
+          3.2,
+          -59.91
+        ],
+        "ground": 0.07000000029802322
+      },
+      "movers-west-pier-from-road": {
+        "eye": [
+          -96,
+          1.79,
+          -74.35
+        ],
+        "aim": [
+          -100.93,
+          3.16,
+          -60.14
+        ],
+        "ground": 0.09000000357627869
+      },
+      "movers-trade-bend": {
+        "eye": [
+          -94.6,
+          1.76,
+          -77.1
+        ],
+        "aim": [
+          -84.5,
+          1.76,
+          -84.8
+        ],
+        "ground": 0.09000000357627869
+      },
+      "movers-trade-west": {
+        "eye": [
+          -97.7,
+          1.76,
+          -73.1
+        ],
+        "aim": [
+          -105.7,
+          1.28,
+          -80.2
+        ],
+        "ground": 0.09000000357627869
+      }
+    },
+    "clearRays": 1196,
+    "originalGeometryUnchanged": true
+  },
+  "roadScene": {
+    "donors": [
+      "R02_source_cross_lane_north_fragment",
+      "MOVERS_|_gate-to-start_gravel_threshold",
+      "MOVERS_|_eastward_entry_court",
+      "source_ground_plane_and_added_circulation",
+      "Rebuilt block road",
+      "Rebuilt block road",
+      "Rebuilt block limestone",
+      "Rebuilt block road",
+      "Rebuilt block road",
+      "Rebuilt block limestone"
+    ],
+    "variants": 9,
+    "finishOnly": true
+  },
+  "frames": {
+    "movers-threshold-arch": {
+      "portrait": {
+        "beforeSHA256": "5cf838205509907c5ede1eebca22afcbba669cc7a0da0a8b3d702019d637262d",
+        "afterSHA256": "aff69aec1bd9a240b201f13de4baf36f12563cd53b47e4c7a88a264e537b3b51",
+        "changedPixels": 6991,
+        "bounds": [
+          0,
+          287,
+          389,
+          509
+        ]
+      },
+      "desktop": {
+        "beforeSHA256": "337c127810972624af0f4d8b360adfa400a581e4103cab85f2d9c601d329caa7",
+        "afterSHA256": "a7639313710946d4c829bad7e196f649049813b5786b185e827a23c9d3e18f17",
+        "changedPixels": 18229,
+        "bounds": [
+          0,
+          280,
+          1279,
+          692
+        ]
+      }
+    },
+    "movers-east-pier-inward": {
+      "portrait": {
+        "beforeSHA256": "e3afc12951350832b4a43a3043ea653826f3da68f46aa1798d701ff26f4c28a6",
+        "afterSHA256": "16f7d4a3ffe82cbab62d664a2f6f4ef0e39001d2104a42c8798df2293c7ddf7d",
+        "changedPixels": 20758,
+        "bounds": [
+          0,
+          46,
+          351,
+          759
+        ]
+      },
+      "desktop": {
+        "beforeSHA256": "7411b1aeda477110dac9eac4c010c57be58968b989e4ad0a824e50a1c67b4647",
+        "afterSHA256": "125d90e0a7a026acb346aa4ae11cd335db30f8419531820f52257c11f5de67ac",
+        "changedPixels": 33145,
+        "bounds": [
+          0,
+          45,
+          1034,
+          739
+        ]
+      }
+    },
+    "movers-west-pier-from-road": {
+      "portrait": {
+        "beforeSHA256": "c5d5becae4641a09428bdcb7d56ccf1c69cb0ee6531048dd7ab1937f362d7f69",
+        "afterSHA256": "999bae5ec9ac989bcbce180480e59c682d192c02455154cb92ed43aa7f510f5f",
+        "changedPixels": 38258,
+        "bounds": [
+          0,
+          254,
+          389,
+          759
+        ]
+      },
+      "desktop": {
+        "beforeSHA256": "ce4353fd31b2d99d559eab9ece36e31958d0dec754d05fb00612b644f9f0bc1c",
+        "afterSHA256": "6dd8a6ee0ec4c982e2ef1a5f644a475642a2e5a3781830b0bc8219a0fb4e81c9",
+        "changedPixels": 72629,
+        "bounds": [
+          0,
+          200,
+          971,
+          739
+        ]
+      }
+    },
+    "movers-trade-bend": {
+      "portrait": {
+        "beforeSHA256": "6358e69e1964a2a593d274a81cfd6604cafb0d87ae302f71d01450219a85ae88",
+        "afterSHA256": "559d0ba1779c699dba98358f1fb720819616a3e3c605d486e934b79b0081de3c",
+        "changedPixels": 64343,
+        "bounds": [
+          0,
+          493,
+          389,
+          759
+        ]
+      },
+      "desktop": {
+        "beforeSHA256": "8ea31e5a9aa009c6e9ba9ea848f82723b5fe22a11739c291fb4227e0d9fe108f",
+        "afterSHA256": "5cb8101324396a18a021219dd2a2b7d1990fff7d0b891ad8772b2f457e50fcd6",
+        "changedPixels": 144339,
+        "bounds": [
+          287,
+          458,
+          1279,
+          739
+        ]
+      }
+    },
+    "movers-trade-west": {
+      "portrait": {
+        "beforeSHA256": "f9bb391b7d8fd3147bb3245357e8a8490727eb4b7e69414a2715a93c1ba2aec3",
+        "afterSHA256": "944cfbbed047d362480955fe6668f7fd4f5f6c1e5c864996cd1fe836cd82250b",
+        "changedPixels": 20511,
+        "bounds": [
+          90,
+          258,
+          389,
+          759
+        ]
+      },
+      "desktop": {
+        "beforeSHA256": "c2364897002ffedd00831fbadab2455d9fab04af013c73ffa77a0362959856e5",
+        "afterSHA256": "8df65b42947de2c1b3c07d2bd4836945c8f073feeaae7f66b37d8f7cc849b9c8",
+        "changedPixels": 29979,
+        "bounds": [
+          537,
+          251,
+          1279,
+          739
+        ]
+      }
+    },
+    "w278-25-south-east": {
+      "portrait": {
+        "beforeSHA256": "384f2e6588e6b01668268bea5414d789a48a47627c6e08eed040f0dc4140c815",
+        "afterSHA256": "384f2e6588e6b01668268bea5414d789a48a47627c6e08eed040f0dc4140c815",
+        "changedPixels": 0,
+        "bounds": null
+      },
+      "desktop": {
+        "beforeSHA256": "3a54d66d0968344adaceb4f805f2823c9581b156807961c841db83999325ba0b",
+        "afterSHA256": "3a54d66d0968344adaceb4f805f2823c9581b156807961c841db83999325ba0b",
+        "changedPixels": 0,
+        "bounds": null
+      }
+    }
+  },
+  "regrades": [
+    {
+      "id": "W0b-GATE-MOVERS",
+      "facet": "inside approach",
+      "key": "movers-east-pier-inward",
+      "before": 4.2,
+      "after": 4.4,
+      "reason": "Matched supported walking-height desktop and phone. A curved iron brace and hanging amber lantern break the old uninterrupted pier in both frames. The lower stone and cropped outside ground still read flat."
+    },
+    {
+      "id": "W0b-GATE-MOVERS",
+      "facet": "arch and threshold",
+      "key": "movers-threshold-arch",
+      "before": 4.2,
+      "after": 4.4,
+      "reason": "Matched supported walking-height desktop and phone. Paired dispatch lanterns bracket the opening without consuming the sky gap. The existing setts and distant bright course features still dominate."
+    },
+    {
+      "id": "W0b-GATE-MOVERS",
+      "facet": "outside looking in",
+      "key": "movers-west-pier-from-road",
+      "before": 4.3,
+      "after": 4.4,
+      "reason": "Matched supported walking-height desktop and phone. The lantern reads against the west building edge and the road finish blends across the yard entry, but the paving still switches patterns at the throat."
+    },
+    {
+      "id": "W0b-GATE-MOVERS",
+      "facet": "trade-road bend",
+      "key": "movers-trade-bend",
+      "before": 4.3,
+      "after": 4.3,
+      "reason": "Matched supported walking-height desktop and phone. The worn verge and runoff tint are visible, but the isolated angular ground patch and the bare haul road still dominate."
+    },
+    {
+      "id": "W0b-GATE-MOVERS",
+      "facet": "west loading shoulder",
+      "key": "movers-trade-west",
+      "before": 4.3,
+      "after": 4.5,
+      "reason": "Matched supported walking-height desktop and phone. A hipped slate weigh shed with real braces and worn counters replaces the flat tarp on the same supports. The training structures and polygonal banks still look like blockout."
+    }
+  ],
+  "coverage": {
+    "views": 426,
+    "belowFive": 254,
+    "ungraded": 172,
+    "clearedFive": 0
+  }
+}

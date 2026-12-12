@@ -1,3 +1,4 @@
+import {drawMoversWeighShed} from './movers-dispatch-approach.mjs';
 import * as T from 'three';
 import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js';
 
@@ -66,7 +67,7 @@ function surfaceFinish(base){
  return {meshes:snapshots.length,variants:variants.size};
 }
 
-export function rebuildMoversTrade({scene,base,floorY,earthworks=false}){
+export function rebuildMoversTrade({scene,base,floorY,earthworks=false,refitDispatch=false}){
  const baked={masonry:[],grit:[],sedge:[]};
  const paints={stone:['#786c59','#92806a','#9a8b76','#6d685b','#a3967c','#857b67'].map(C),
   gravel:['#8d7a5f','#a79578','#827a6a','#6f6756','#a1937e'].map(C),
@@ -156,13 +157,17 @@ export function rebuildMoversTrade({scene,base,floorY,earthworks=false}){
  for(const x of [shed[0]+.30,shed[1]-.29])for(const z of [shed[2]+.36,shed[3]-.33]){
   const y=support(x,z),sep=distance(x,z);
   if(y===null||sep<7.5)throw Error('Weigh canopy lacks a safe support');
+  if(!refitDispatch){
   const high=z>zmid?2.56:2.99,dir=x>xmid?-1:1;
   d.box('limestone',.42,.25,.40,x,y+.093,z,ash);
   d.bar('oak',[x,y+.16,z],[x+dir*.040,y+high,z],.205,.19,wood);
   d.bar('oak',[x,y+high-.69,z],[x+dir*.63,y+high-.035,z],.115,.123,wood);
   d.box('iron',.219,.12,.219,x,y+.28,z,iron);
+  }
   clear.push({at:[x,y,z],roadOffset:sep});
  }
+ const dispatch=refitDispatch?drawMoversWeighShed({d,shed,clear,support}):null;
+ if(!refitDispatch){
  for(const [i,z] of [shed[2]+.36,shed[3]-.33].entries()){
   const y=i===0?2.96:2.54;
   d.bar('oak',[shed[0]+.21,y,z],[shed[1]-.22,y,z],.188,.20,wood);
@@ -187,8 +192,9 @@ export function rebuildMoversTrade({scene,base,floorY,earthworks=false}){
    for(const o of [-.23,.23])d.bar('oak',[x,y,z+o],[x,y+.94,z+o],.14,.127,wood);
   }
  }
+ }
  const canopy=d.attach(root);
- const canvas=root.children.find(o=>o.name.endsWith(' linen'));canvas.material.side=T.DoubleSide;
+ const canvas=root.children.find(o=>o.name.endsWith(' linen'));if(canvas)canvas.material.side=T.DoubleSide;
  const checks=[];
  for(let j=0;j<=52;j++){
   const q=j/13,k=Math.min(3,Math.floor(q)),s=q-k;
@@ -208,5 +214,5 @@ export function rebuildMoversTrade({scene,base,floorY,earthworks=false}){
  }
  const fitted=earthworks?buildMoversYardEarthworks({root,floorY,roadDistance:distance,eastPts:wallRuns[1].pts,westPts:wallRuns[0].pts}):null;
  scene.add(root);
- return {visualOnly:true,existingFixturesMoved:0,road,routeSamples:checks.length,routeFloor:[Math.min(...checks),Math.max(...checks)],walls:wallRuns.map(r=>r.name),weighCanopy:{envelope:shed,supports:clear,triangles:canopy},stoneCount:stones,unsupportedWallStones:missing,minStoneCentreOffset:minWall,aggregate,planted,draws,...(fitted?{earthworks:fitted}:{}),finish:surfaceFinish(base)};
+ return {visualOnly:true,existingFixturesMoved:0,road,routeSamples:checks.length,routeFloor:[Math.min(...checks),Math.max(...checks)],walls:wallRuns.map(r=>r.name),weighCanopy:{envelope:shed,supports:clear,triangles:canopy,...(dispatch?{dispatch}:{})},stoneCount:stones,unsupportedWallStones:missing,minStoneCentreOffset:minWall,aggregate,planted,draws,...(fitted?{earthworks:fitted}:{}),finish:surfaceFinish(base)};
 }
