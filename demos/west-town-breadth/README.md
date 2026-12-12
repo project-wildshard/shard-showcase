@@ -2638,3 +2638,18 @@ Three.js installed for the review. It checks that native and dressed
 meshes retain their geometry and transforms, verifies the original
 ground at both views and along the two routes, and checks that the
 material hook composes with the earlier alley surface.
+
+### W305: West and Park gate foothills
+
+Add `&gate-foothill-folds` to the cumulative W304 review. The two views
+`west-out` and `park-out` look outward from **inside** the respective
+gates. Six off-road swells meet the native ground, with weathered slate
+at West Gate and meadow relief at Park. The stems grow out of the new
+faces. The older outward-onward catalogue entries need distinct cameras
+actually seated beyond the arch.
+
+Run `node demos/west-town-breadth/gate-foothill-folds-test.mjs` with
+the review's Three.js dependency available. It verifies the native meshes,
+7,106 clear approach rays, 22 rooted plant groups and no art in the
+original central travel corridor. The browser proof records native
+renderer parity and same-seat comparisons.
