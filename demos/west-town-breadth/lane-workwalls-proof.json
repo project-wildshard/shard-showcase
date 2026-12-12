@@ -1,0 +1,297 @@
+{
+  "scope": "New original Three.js recessed workwalls in two parcels: the weaver north inspection wall and the linen gallery north alley. Unchanged doors, road support, and collision. Matched walking-height desktop and phone Chromium.",
+  "nativeAssetSHA256": "a44a46cd472c11b2a37b78fbdeda7a6908b6e754af8f4a458a150fb395c0f2f5",
+  "routeProbeSamples": 1929,
+  "canonicalPortraitMatches": true,
+  "geometryTest": {
+    "frames": {
+      "weaver": {
+        "lot": 13,
+        "receipt": {
+          "face": "north",
+          "trade": "dye-work inspection wall",
+          "retainedDoor": true,
+          "throughCuts": 3,
+          "visibleRecess": 0.34,
+          "wallDepth": 0.58,
+          "maxProjection": 0.23,
+          "colliderChanged": false
+        },
+        "bounds": [
+          [
+            -7.130000114440918,
+            0,
+            -0.6000000238418579
+          ],
+          [
+            7.130000114440918,
+            7.5,
+            0.24450001120567322
+          ]
+        ],
+        "counts": {
+          "plaster": 460,
+          "limestone": 4312,
+          "oak": 956
+        },
+        "apertures": {
+          "-4.59,1.86": -0.456,
+          "-4.19,5.72": -0.456,
+          "3.48,5.91": -0.456
+        },
+        "clearanceRays": 300
+      },
+      "linen": {
+        "lot": 31,
+        "receipt": {
+          "name": "north",
+          "streetDoor": true,
+          "trade": "linen airing alcoves",
+          "throughCuts": 2,
+          "visibleRecess": 0.34,
+          "wallDepth": 0.57,
+          "maxProjection": 0.23,
+          "colliderChanged": false
+        },
+        "bounds": [
+          [
+            -7.076499938964844,
+            0,
+            -0.5789999961853027
+          ],
+          [
+            7.076499938964844,
+            10.52400016784668,
+            0.2499999850988388
+          ]
+        ],
+        "counts": {
+          "plaster": 596,
+          "limestone": 4892,
+          "oak": 1808,
+          "tile": 1008,
+          "iron": 132,
+          "glass": 144
+        },
+        "apertures": {
+          "-4.15712,1.6": -0.55,
+          "4.00416,1.58": -0.356208
+        },
+        "clearanceRays": 300
+      }
+    },
+    "seats": {
+      "northwest-house13-end": {
+        "eye": [
+          -108.65,
+          1.712,
+          -46.94
+        ],
+        "aim": [
+          -115.88,
+          2.22,
+          -43.64
+        ],
+        "f": 69,
+        "ground": 0.012000000104308128
+      },
+      "w290-31-north": {
+        "eye": [
+          -127.1,
+          1.7120000001043079,
+          46.679999999999964
+        ],
+        "aim": [
+          -119.5,
+          3.26,
+          47.9
+        ],
+        "f": 76,
+        "ground": 0.012000000104308017
+      },
+      "w278-25-south-east": {
+        "eye": [
+          -36.8786752167168,
+          1.7900000035762784,
+          -18.135990218875104
+        ],
+        "aim": [
+          -42.78,
+          3.285,
+          -20.78
+        ],
+        "f": 64,
+        "ground": 0.09000000357627858
+      }
+    },
+    "nativeMeshCount": 3025
+  },
+  "scene": {
+    "weaver": {
+      "face": "north",
+      "trade": "dye-work inspection wall",
+      "retainedDoor": true,
+      "throughCuts": 3,
+      "visibleRecess": 0.34,
+      "wallDepth": 0.58,
+      "maxProjection": 0.23,
+      "colliderChanged": false,
+      "receivingHood": {
+        "tiles": 155,
+        "braces": 4,
+        "span": 6.25,
+        "projection": 1.035,
+        "minBraceHeight": 2.24,
+        "doorFootprintChanged": false
+      }
+    },
+    "linen": {
+      "name": "north",
+      "streetDoor": true,
+      "trade": "linen airing alcoves",
+      "throughCuts": 2,
+      "visibleRecess": 0.34,
+      "wallDepth": 0.57,
+      "maxProjection": 0.23,
+      "colliderChanged": false
+    }
+  },
+  "cameraSupport": {
+    "northwest-house13-end": {
+      "eye": [
+        -108.65,
+        1.712,
+        -46.94
+      ],
+      "aim": [
+        -115.88,
+        2.22,
+        -43.64
+      ],
+      "f": 69,
+      "ground": 0.012000000104308128
+    },
+    "w290-31-north": {
+      "eye": [
+        -127.1,
+        1.7120000001043079,
+        46.679999999999964
+      ],
+      "aim": [
+        -119.5,
+        3.26,
+        47.9
+      ],
+      "f": 76,
+      "ground": 0.012000000104308017
+    },
+    "w278-25-south-east": {
+      "eye": [
+        -36.8786752167168,
+        1.7900000035762784,
+        -18.135990218875104
+      ],
+      "aim": [
+        -42.78,
+        3.285,
+        -20.78
+      ],
+      "f": 64,
+      "ground": 0.09000000357627858
+    }
+  },
+  "frames": {
+    "northwest-house13-end": {
+      "desktop": {
+        "beforeSHA256": "f75dea1715176df8e024bdc0ba71bc9d054ab2500fb412ad3c835f50b270744c",
+        "afterSHA256": "b2584d11564d72ddf8f7a1e6330612066208874526b5fafb987bdf137267f907",
+        "changedRgbPixels": 78739,
+        "exactRgbUnchanged": false,
+        "bounds": [
+          569,
+          0,
+          826,
+          631
+        ]
+      },
+      "portrait": {
+        "beforeSHA256": "917a19e60cd57c0e5b88d71fe7e4bd7ea991ad16cb38337c8f0013709236bca6",
+        "afterSHA256": "2c6b267ec294b169a8026794ef573654a09d1eeee0e28d30e3b5d8109e8c6616",
+        "changedRgbPixels": 83214,
+        "exactRgbUnchanged": false,
+        "bounds": [
+          123,
+          0,
+          386,
+          644
+        ]
+      }
+    },
+    "w290-31-north": {
+      "desktop": {
+        "beforeSHA256": "c82b81b285a7b197ec0d766ef49d599471345519b69d44674bbd1c4e0c3f731e",
+        "afterSHA256": "844d8e915a7a44b33b5dd6beb72d4b94165450b20b1d312acc3cb828ec9ec47b",
+        "changedRgbPixels": 389837,
+        "exactRgbUnchanged": false,
+        "bounds": [
+          600,
+          0,
+          1279,
+          739
+        ]
+      },
+      "portrait": {
+        "beforeSHA256": "ea888632a6b6a9dc6b1d58fea2607e914788bab2dde03f9408be0c352577c795",
+        "afterSHA256": "9d95c7d14327c96db3179f8dfd2c496d96187cd0e438b39d27588e52356435f3",
+        "changedRgbPixels": 98146,
+        "exactRgbUnchanged": false,
+        "bounds": [
+          154,
+          0,
+          389,
+          759
+        ]
+      }
+    },
+    "w278-25-south-east": {
+      "desktop": {
+        "beforeSHA256": "3a54d66d0968344adaceb4f805f2823c9581b156807961c841db83999325ba0b",
+        "afterSHA256": "3a54d66d0968344adaceb4f805f2823c9581b156807961c841db83999325ba0b",
+        "changedRgbPixels": 0,
+        "exactRgbUnchanged": true,
+        "bounds": null
+      },
+      "portrait": {
+        "beforeSHA256": "384f2e6588e6b01668268bea5414d789a48a47627c6e08eed040f0dc4140c815",
+        "afterSHA256": "384f2e6588e6b01668268bea5414d789a48a47627c6e08eed040f0dc4140c815",
+        "changedRgbPixels": 0,
+        "exactRgbUnchanged": true,
+        "bounds": null
+      }
+    }
+  },
+  "regrades": [
+    {
+      "lot": "W0b-LOT-13",
+      "facet": "north-east",
+      "key": "northwest-house13-end",
+      "before": 4.1,
+      "after": 4.3,
+      "reason": "The broad recessed work bay and shaded stone footing break up the blank north wall beside the retained receiving hood. The adjacent wheel frame still occludes part of the corner and the pale paving seams remain."
+    },
+    {
+      "lot": "W0b-LOT-31",
+      "facet": "north",
+      "key": "w290-31-north",
+      "before": 4.1,
+      "after": 4.3,
+      "reason": "On the right, the deep stone opening and hanging cloth give the lane a visible use next to its original door. The second bay is foreshortened and the flat opposing wall still dominates much of the view."
+    }
+  ],
+  "coverage": {
+    "total": 426,
+    "belowFive": 254,
+    "ungraded": 172,
+    "cleared": 0
+  }
+}

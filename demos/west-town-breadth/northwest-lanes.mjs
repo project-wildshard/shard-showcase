@@ -1,3 +1,4 @@
+import {weaveNorthWorkwall} from './lane-workwalls.mjs';
 import {fitNorthReceivingHood} from './north-receiving-hood.mjs';
 import {workyardSplit,buildWorkyardBase} from './northwest-workyard.mjs';
 import {rebuildFlintStair} from './northwest-flint-stair.mjs';
@@ -132,7 +133,7 @@ function settleLane(d,floorY){
  }
  return {bands,laid,sourceRays:floor,maxHeight};
 }
-export function rebuildNorthwestLanes({scene,lots,base,floorY,flintStair=false,workyard=false,receivingHood=false}){
+export function rebuildNorthwestLanes({scene,lots,base,floorY,flintStair=false,workyard=false,receivingHood=false,laneWorkwalls=false}){
  const ids=new Set(specs.map(s=>s.id)),hidden=[],counts=new Map(),out=[];
  base.traverse(o=>{if(!o.isMesh)return;const i=tag(o,base);if(!ids.has(i))return;hidden.push(o);counts.set(i,(counts.get(i)??0)+1);});
  if(counts.size!==3)throw Error('Northwest source lot missing');
@@ -144,7 +145,7 @@ export function rebuildNorthwestLanes({scene,lots,base,floorY,flintStair=false,w
    if(flintStair&&s.id===11&&face==='south')faces.push(rebuildFlintStair({d,t,w:wide,h:l.h,prism,surf,floorY}));
    else if(workyard&&s.id===13&&face==='south')faces.push(d.preserveShading(q=>elevation(q,s,face,wide,l.h,t),()=>elevation(d,s,face,wide,l.h,t,true)));
    else {
-    const result=elevation(d,s,face,wide,l.h,t);
+    const result=laneWorkwalls&&s.id===13&&face==='north'?d.preserveShading(q=>elevation(q,s,face,wide,l.h,t),()=>weaveNorthWorkwall({d,t,w:wide,h:l.h})):elevation(d,s,face,wide,l.h,t);
     if(receivingHood&&s.id===13&&face==='north')result.receivingHood=d.preserveShading(()=>{},()=>fitNorthReceivingHood(d,t));
     faces.push(result);
    }

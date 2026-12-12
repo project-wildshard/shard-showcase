@@ -2554,3 +2554,21 @@ authored.
 Run `node demos/west-town-breadth/east-woodland-verge-test.mjs` to verify
 the original meshes, five eye-height seats and 2,376 clearance rays
 across the protected road.
+
+### W300: Two recessed workshop walls
+
+Add `&lane-workwalls` to the cumulative W299 review. The north wall of
+the weaver at lot 13 is recut around a broad blind inspection arch and
+two upper shutters. The receiving hood and door stay in place. Two inset airing bays beside the original north
+door give the narrow lot 31 alley a clearer connection to the linen
+workshop. Both are original procedural Three.js, with full-depth
+masonry cuts and retained backing; neither opens a new gameplay route.
+The GLB, native collision, pavement and building envelopes are unchanged.
+
+Capture `northwest-house13-end` and `w290-31-north` at player height;
+`w278-25-south-east` is the distant unchanged control.
+Run `node demos/west-town-breadth/lane-workwalls-test.mjs` with the demo
+dependencies installed. The test checks native support below all three
+cameras, hit depth through five apertures, bearing zones and 600 exterior
+clearance rays. See `lane-workwalls-proof.json` for matched Chromium
+receipts, the independent renderer comparison and the review grades.

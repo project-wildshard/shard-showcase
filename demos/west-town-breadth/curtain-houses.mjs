@@ -1,3 +1,4 @@
+import {linenNorthWorkwall} from './lane-workwalls.mjs';
 import {buildCurtainServiceEnd,fitCurtainRunnels} from './curtain-service-ends.mjs';
 import {buildCooperDryingGallery} from './cooper-drying-gallery.mjs';
 import * as T from 'three';
@@ -141,7 +142,7 @@ function lowTerrace(d,w,k,h){
   }
  }
 }
-export function rebuildCurtainHouses({scene,base,lots,floorY,cooperGallery=false,tradeArcades=false,serviceEnds=false}){
+export function rebuildCurtainHouses({scene,base,lots,floorY,cooperGallery=false,tradeArcades=false,serviceEnds=false,laneWorkwalls=false}){
  const old=new Map(),keptDeck=[];
  base.traverse(o=>{
   if(!o.isMesh)return;
@@ -169,6 +170,7 @@ export function rebuildCurtainHouses({scene,base,lots,floorY,cooperGallery=false
      ()=>buildCurtainServiceEnd({d,s,w:span,h:l.h,t,prism,floorY}));
     faces.push({name,streetDoor:false,serviceEnd:end});
    }
+   else if(laneWorkwalls&&s.id===31&&name==='north')faces.push(d.preserveShading(q=>frontWall(q,span,l.h,t,s,{doors:true}),()=>linenNorthWorkwall({d,s,w:span,h:l.h,t,frontWall})));
    else{frontWall(d,span,l.h,t,s,{doors:name===s.inner,short:name==='west'||name==='east'});faces.push({name,streetDoor:name===s.inner});}
   }
   const frame=new T.Matrix4().makeTranslation(cx,0,cz);
