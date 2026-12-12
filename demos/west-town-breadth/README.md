@@ -2784,3 +2784,6 @@ Add `&park-pottery-fronts` to the joined Town Walk with `&park-lane-houses&civic
 
 ### W316 · Cross Lane and Pump House works
 Add `&cross-lane-pump-works` to the joined Town Walk. The fitted Cross Lane setts continue south past the old paving cutoff, with two tapered fans at the Main Street junction. This is a render-only skin sampled against the existing floor. Farther east, two recessed working lights replace the Pump House's blank upper west wall when `&range-trade-base` is enabled. The lower shutters, building envelope, route floor, roof and all native colliders remain in place. Run `node demos/west-town-breadth/cross-lane-pump-works-test.mjs` to recheck original support, closure and the walking-height camera seats.
+
+### W317 · Park Gate rain gardens
+Add `&park-gate-garden-banks` to the joined Town Walk. Two low curved masonry banks seat the Park Gate shoulders and a third winds into the outer west meadow. Cross section and stone heights vary; dry grasses follow the sloped backfill. The additions are outside the existing road and observation paths, and the original threshold and colliders are unchanged. Run `node demos/west-town-breadth/park-gate-garden-banks-test.mjs` to check support, clearance and the five recorded review seats.

@@ -1,0 +1,256 @@
+{
+  "scope": "Paired Park Gate shoulder banks and a west outer-meadow bank with worn limestone, planted backfill and sedges. Render-only; all established routes and the gate are unchanged.",
+  "nativeAssetSHA256": "a44a46cd472c11b2a37b78fbdeda7a6908b6e754af8f4a458a150fb395c0f2f5",
+  "routeProbeSamples": 1929,
+  "captureFlags": "&park-gate-garden-banks",
+  "canonicalPortraitMatches": true,
+  "geometryTest": {
+    "receipt": {
+      "minClear": 6.737970291000181,
+      "checked": 6440,
+      "batches": {
+        "limestone": 2340
+      },
+      "result": [
+        {
+          "id": "Park west rain garden",
+          "blocks": 85,
+          "beds": 360,
+          "tufts": 136,
+          "skipped": 22,
+          "supports": [
+            [
+              -102.45998241697998,
+              0,
+              67.70476182126143
+            ],
+            [
+              -103.2871404097771,
+              0,
+              70.45334074924978
+            ],
+            [
+              -103.58036310697206,
+              0,
+              73.05419554351678
+            ],
+            [
+              -103.60208729517164,
+              1.1102230246251565e-16,
+              75.5823759893816
+            ],
+            [
+              -103.8970370187413,
+              -1.1102230246251565e-16,
+              77.97657374881814
+            ],
+            [
+              -103.9329668457272,
+              0,
+              80.34469392426851
+            ]
+          ]
+        },
+        {
+          "id": "Park east orchard edge",
+          "blocks": 46,
+          "beds": 356,
+          "tufts": 139,
+          "skipped": 30,
+          "supports": [
+            [
+              -87.49338700275133,
+              0.012000000104308017,
+              69.13087244007181
+            ],
+            [
+              -86.90250111738587,
+              0.012000000104308017,
+              72.09850785041647
+            ]
+          ]
+        },
+        {
+          "id": "Park west outer meadow",
+          "blocks": 103,
+          "beds": 360,
+          "tufts": 132,
+          "skipped": 20,
+          "supports": [
+            [
+              -105.53351933559829,
+              0,
+              88.06949377600083
+            ],
+            [
+              -106.3450016313727,
+              0,
+              90.87148402500523
+            ],
+            [
+              -107.0315172072586,
+              0,
+              93.30313880385197
+            ],
+            [
+              -107.22551311939742,
+              0,
+              95.8712515489664
+            ],
+            [
+              -107.5140873204173,
+              0,
+              98.47462540048213
+            ],
+            [
+              -107.88789584214618,
+              0,
+              101.11449655866014
+            ],
+            [
+              -107.99017883490404,
+              0,
+              103.6324146013863
+            ]
+          ]
+        }
+      ],
+      "guardCount": 4,
+      "renderOnly": true,
+      "collidersChanged": false
+    },
+    "inspected": 42780,
+    "minOffset": 6.81256103515625,
+    "floorSamples": 808,
+    "occupiedSamples": 1803,
+    "renderLift": 1.4001002311706543,
+    "seats": {
+      "park-in": {
+        "eye": [
+          -95.2,
+          1.7,
+          65.6
+        ],
+        "ground": 0.030000001192092896
+      },
+      "park-out": {
+        "eye": [
+          -95.2,
+          1.7,
+          54.2
+        ],
+        "ground": 0.07000000029802322
+      },
+      "park-outside-west": {
+        "eye": [
+          -96.2,
+          1.7,
+          81.6
+        ],
+        "ground": 0.030000001192092896
+      },
+      "park-exterior-onward": {
+        "eye": [
+          -95.2,
+          1.73,
+          73
+        ],
+        "ground": 0.030000001192092896
+      },
+      "w317-park-garden-edge": {
+        "eye": [
+          -95.2,
+          1.730000001192093,
+          73.3
+        ],
+        "ground": 0.030000001192092896
+      },
+      "w314-northwest-curtain-end": {
+        "eye": [
+          -121.96,
+          1.7120000001043083,
+          -46.84
+        ],
+        "ground": 0.012000000104308128
+      }
+    }
+  },
+  "receiptKeysChanged": [
+    "footprints",
+    "parkGateBanks"
+  ],
+  "views": {
+    "park-in": {
+      "desktop": {
+        "beforeSHA256": "869fefa2af958ef97e47b5f9a3c92d360507f450af5d88b13211e3ceb656c4c9",
+        "afterSHA256": "869fefa2af958ef97e47b5f9a3c92d360507f450af5d88b13211e3ceb656c4c9",
+        "changedPixels": 0
+      },
+      "portrait": {
+        "beforeSHA256": "878001fee40a0451b5d86fa310a2cc5a7776786933c7025b8d78511145b8d46a",
+        "afterSHA256": "878001fee40a0451b5d86fa310a2cc5a7776786933c7025b8d78511145b8d46a",
+        "changedPixels": 0
+      }
+    },
+    "park-out": {
+      "desktop": {
+        "beforeSHA256": "947f2b96b491a2d940c434c2fa88ae39c5b273c2a3489813dd01275b696e9462",
+        "afterSHA256": "8b10c4086333a20b04a81f7076081ab6a05a0fc6f95f7d7cdf4f74d5e3ffecce",
+        "changedPixels": 10786
+      },
+      "portrait": {
+        "beforeSHA256": "ce3d7c6728cfa20b184ad7ddd0e6f897766fc556fa4900251056dcb8d6c16c16",
+        "afterSHA256": "8694326952fcfa17e96514e0fa3daf26635674caaece3b8861a45f9742cdce18",
+        "changedPixels": 143
+      }
+    },
+    "park-outside-west": {
+      "desktop": {
+        "beforeSHA256": "50613d3166417352be359d793f5f49d04248e3f632dc68300469d9dec9b163f2",
+        "afterSHA256": "b64dd26c0cd3f25cac1a0ea32c5f521b44c19f7cf588a1e8a0abb66c64c19b0a",
+        "changedPixels": 8076
+      },
+      "portrait": {
+        "beforeSHA256": "ca1ad0138280c43fbe4687a2ea919f299c365de0ba55cd4c0acc9cf850d6d8a0",
+        "afterSHA256": "c44446cf77ca0463f433f8ac87de56a85bc7da171f566a7124af56fbcb3ee0ae",
+        "changedPixels": 337
+      }
+    },
+    "park-exterior-onward": {
+      "desktop": {
+        "beforeSHA256": "aaedd22c19b398fe3824eec8efc67c9eeb21bfa55c048768a42dd877968ecfd7",
+        "afterSHA256": "c0e38f0cf54fe5867fe588a31d7f17ca39d9a65583f0eda57d438178cca6940f",
+        "changedPixels": 2200
+      },
+      "portrait": {
+        "beforeSHA256": "dbcfbf3c5ea46336f27aef7a5e66f8540ba18ed01ee69ab77778057cf3b50c11",
+        "afterSHA256": "dbcfbf3c5ea46336f27aef7a5e66f8540ba18ed01ee69ab77778057cf3b50c11",
+        "changedPixels": 0
+      }
+    },
+    "w314-northwest-curtain-end": {
+      "desktop": {
+        "beforeSHA256": "8ac1f2b644c35366031de18b00b02e021bd425089c55551dd748d55f46478e76",
+        "afterSHA256": "8ac1f2b644c35366031de18b00b02e021bd425089c55551dd748d55f46478e76",
+        "changedPixels": 0
+      },
+      "portrait": {
+        "beforeSHA256": "5e1d5515585816801c3a85e9087145b898ac7862df435cb7ba7d432a54ca8379",
+        "afterSHA256": "5e1d5515585816801c3a85e9087145b898ac7862df435cb7ba7d432a54ca8379",
+        "changedPixels": 0
+      }
+    },
+    "w317-park-garden-edge": {
+      "desktop": {
+        "beforeSHA256": "f75b54e089a715cd5722888773b128fd2e49d6df160dbca50e03f7fbd3339d60",
+        "afterSHA256": "164b5e3de2ffec0c22c3b9892e6b277aeca6ea53a55f1b4590ca84d1307bcfd1",
+        "changedPixels": 12010
+      },
+      "portrait": {
+        "beforeSHA256": "67d5844f967d03d6ca219ed1d9d800207d28e7182b84fefb800fa1c43735adba",
+        "afterSHA256": "4f0f7ff8b5b29f886f2daa7ed4b5ec85c0080f7678488632d21a2ecf3f736d79",
+        "changedPixels": 5354
+      }
+    }
+  }
+}
