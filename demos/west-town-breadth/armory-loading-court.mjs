@@ -1,5 +1,6 @@
+import {buildLoadingHood} from './market-loading-fronts.mjs';
 import * as T from 'three';
-import {drafter,prism} from './rebuilt-block.mjs';
+import {drafter,prism,surf} from './rebuilt-block.mjs';
 import {fitThresholdSeams} from './threshold-seams.mjs';
 
 const V=(x,y,z)=>new T.Vector3(x,y,z),C=h=>new T.Color(h),D=([a,b])=>new T.Vector2(a,b);
@@ -26,7 +27,7 @@ const saddles=[
  {id:'Armory court flared west join',axis:'z',length:[21.84,25.11],first:[-73.53,-68.32],last:[-73.10,-69.20],seed:1057,step:.41,line:null,base:'#a09886',grout:'#807968',edge:'#8b846f',low:.019,high:.026,min:35,edgeWiggle:.3,proofStride:2}
 ];
 
-export function replaceArmoryLoadingCourt({scene,base,floorY,sealTrade=false}){
+export function replaceArmoryLoadingCourt({scene,base,floorY,sealTrade=false,marketLoadingFronts=false}){
  const old=['LOT_02_shop','LOT_02_shop_1','LOT_02_shop_2','LOT_02_shop_4','LOT_02_shop_5'].map(n=>base.getObjectByName(n));
  if(old.some(x=>!x?.isMesh))throw Error('Expected full original Armory shell');
  const cuts=old.map((o,j)=>prune(o,pts=>j===0?
@@ -98,11 +99,12 @@ export function replaceArmoryLoadingCourt({scene,base,floorY,sealTrade=false}){
   x=n+.021;
  }
  for(const y of [2.768,6.773,8.834])b('limestone',0,y,.129,14.23,.157,.280,lime.clone().lerp(stone,.26));
+ const loadingHood=marketLoadingFronts?d.preserveShading(()=>{},()=>buildLoadingHood({d,t:M,prism,surf,site:'armory'})):null;
  const root=new T.Group();root.name='Armory rear loading chambers and set-down court';
  const batches=d.attach(root);scene.add(root);
  const a=new T.Box3().setFromObject(root,true);
- if(a.min.x<-71.67||a.max.x>-57.32||a.max.z>19.91||a.max.y>9.01)throw Error('Armory rear leaves original envelope');
+ if(a.min.x<-71.67||a.max.x>-57.32||a.max.z>(loadingHood?20.76:19.91)||a.max.y>9.01)throw Error('Armory rear leaves original envelope');
  return {rear:{lot:2,face:'south',removedRenderTriangles:cuts,loadingLoft:1,apertures:7,...(sealTrade?{concealedDonorFacesRemoved:true}:{}),
-    reservedDoor:[-66.33,19.6],maxProjection:a.max.z-rear,originalInteractionsKept:true,collisionChanged:false,batches},
+    reservedDoor:[-66.33,19.6],maxProjection:a.max.z-rear,...(loadingHood?{loadingHood}:{}),originalInteractionsKept:true,collisionChanged:false,batches},
    apron:fitThresholdSeams({scene,floorY},saddles)};
 }

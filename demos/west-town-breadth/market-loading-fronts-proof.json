@@ -1,0 +1,461 @@
+{
+  "scope": "Rebuilt the Weigh House east workfront and fitted two roofed loading edges on the Weigh House south and Arms shop rear, without changing original floor or interaction routes. Matched walking-height Chromium.",
+  "nativeAssetSHA256": "a44a46cd472c11b2a37b78fbdeda7a6908b6e754af8f4a458a150fb395c0f2f5",
+  "routeProbeSamples": 1929,
+  "canonicalPortraitMatches": true,
+  "geometryTest": {
+    "east": {
+      "lot": 5,
+      "face": "east",
+      "bays": [
+        {
+          "x": -3.08,
+          "b": 0.965,
+          "s": 2.18,
+          "w": 3.46,
+          "r": 0.44,
+          "stock": true
+        },
+        {
+          "x": 0.94,
+          "b": 0.275,
+          "s": 2.31,
+          "w": 1.44,
+          "r": 0.2,
+          "door": true
+        },
+        {
+          "x": 3.54,
+          "b": 1.19,
+          "s": 2.21,
+          "w": 2.16,
+          "r": 0.36,
+          "stock": true
+        },
+        {
+          "x": -2.83,
+          "b": 4.01,
+          "s": 5.49,
+          "w": 3.05,
+          "r": 0.36
+        },
+        {
+          "x": 2.57,
+          "b": 4.17,
+          "s": 5.47,
+          "w": 2.61,
+          "r": 0.3
+        }
+      ],
+      "stoneBlocks": 125,
+      "wedges": 70,
+      "soffitBoards": 47,
+      "doorAxis": 0.94,
+      "roof": {
+        "span": 11.09,
+        "projection": 0.67,
+        "shingle": 192,
+        "braces": 12,
+        "lowBrace": 6.06
+      },
+      "renderOnly": true
+    },
+    "arms": {
+      "site": "armory",
+      "lot": 2,
+      "face": "south",
+      "roof": {
+        "span": 4.39,
+        "projection": 1.06,
+        "shingle": 76,
+        "braces": 5,
+        "lowBrace": 5.98
+      },
+      "lowestAddedY": 2.92,
+      "doorUntouched": true
+    },
+    "rear": {
+      "site": "weigh",
+      "lot": 5,
+      "face": "south-west",
+      "roof": {
+        "span": 3.5599999999999996,
+        "projection": 0.66,
+        "shingle": 64,
+        "braces": 4,
+        "lowBrace": 5.82
+      },
+      "lowestRoofBrace": 5.6,
+      "cornerCourses": 10,
+      "cornerProjectionMax": 0.188,
+      "doorUntouched": true
+    },
+    "nativeMeshes": 3025,
+    "passage": 726,
+    "door": 2420,
+    "recess": 75,
+    "hoodRays": 55,
+    "cornerFit": 52,
+    "seats": {
+      "market-smith-south": {
+        "eye": [
+          -73.7,
+          1.79,
+          24
+        ],
+        "aim": [
+          -63.9,
+          5.8,
+          15.5
+        ],
+        "f": 71,
+        "ground": 0.012000000104308128
+      },
+      "weigh-east-walk": {
+        "eye": [
+          -91,
+          1.77,
+          12
+        ],
+        "aim": [
+          -104,
+          2.66,
+          12
+        ],
+        "f": 66,
+        "ground": 0.07000000029802322
+      },
+      "weigh-house-southwest": {
+        "eye": [
+          -122.3,
+          1.712,
+          18.76
+        ],
+        "aim": [
+          -113.8,
+          4.2,
+          17.61
+        ],
+        "f": 72,
+        "ground": 0.012000000104308128
+      },
+      "w278-25-south-east": {
+        "eye": [
+          -36.8786752167168,
+          1.7900000035762784,
+          -18.135990218875104
+        ],
+        "aim": [
+          -42.78,
+          3.285,
+          -20.78
+        ],
+        "f": 64,
+        "ground": 0.09000000357627858
+      }
+    }
+  },
+  "scene": {
+    "east": {
+      "lot": 5,
+      "face": "east",
+      "bays": [
+        {
+          "x": -3.08,
+          "b": 0.965,
+          "s": 2.18,
+          "w": 3.46,
+          "r": 0.44,
+          "stock": true
+        },
+        {
+          "x": 0.94,
+          "b": 0.275,
+          "s": 2.31,
+          "w": 1.44,
+          "r": 0.2,
+          "door": true
+        },
+        {
+          "x": 3.54,
+          "b": 1.19,
+          "s": 2.21,
+          "w": 2.16,
+          "r": 0.36,
+          "stock": true
+        },
+        {
+          "x": -2.83,
+          "b": 4.01,
+          "s": 5.49,
+          "w": 3.05,
+          "r": 0.36
+        },
+        {
+          "x": 2.57,
+          "b": 4.17,
+          "s": 5.47,
+          "w": 2.61,
+          "r": 0.3
+        }
+      ],
+      "stoneBlocks": 125,
+      "wedges": 70,
+      "soffitBoards": 47,
+      "doorAxis": 0.94,
+      "roof": {
+        "span": 11.09,
+        "projection": 0.67,
+        "shingle": 192,
+        "braces": 12,
+        "lowBrace": 6.06
+      },
+      "renderOnly": true
+    },
+    "west": {
+      "site": "weigh",
+      "lot": 5,
+      "face": "south-west",
+      "roof": {
+        "span": 3.5599999999999996,
+        "projection": 0.66,
+        "shingle": 64,
+        "braces": 4,
+        "lowBrace": 5.82
+      },
+      "lowestRoofBrace": 5.6,
+      "cornerCourses": 10,
+      "cornerProjectionMax": 0.188,
+      "doorUntouched": true
+    },
+    "arms": {
+      "lot": 2,
+      "face": "south",
+      "removedRenderTriangles": [
+        2,
+        96,
+        108,
+        96,
+        96
+      ],
+      "loadingLoft": 1,
+      "apertures": 7,
+      "concealedDonorFacesRemoved": true,
+      "reservedDoor": [
+        -66.33,
+        19.6
+      ],
+      "maxProjection": 1.1263412475585923,
+      "loadingHood": {
+        "site": "armory",
+        "lot": 2,
+        "face": "south",
+        "roof": {
+          "span": 4.39,
+          "projection": 1.06,
+          "shingle": 76,
+          "braces": 5,
+          "lowBrace": 5.98
+        },
+        "lowestAddedY": 2.92,
+        "doorUntouched": true
+      },
+      "originalInteractionsKept": true,
+      "collisionChanged": false,
+      "batches": {
+        "plaster": 644,
+        "oak": 1248,
+        "glass": 480,
+        "limestone": 5620,
+        "iron": 36,
+        "tile": 304
+      }
+    }
+  },
+  "cameraSupport": {
+    "market-smith-south": {
+      "eye": [
+        -73.7,
+        1.79,
+        24
+      ],
+      "aim": [
+        -63.9,
+        5.8,
+        15.5
+      ],
+      "f": 71,
+      "ground": 0.012000000104308128
+    },
+    "weigh-east-walk": {
+      "eye": [
+        -91,
+        1.77,
+        12
+      ],
+      "aim": [
+        -104,
+        2.66,
+        12
+      ],
+      "f": 66,
+      "ground": 0.07000000029802322
+    },
+    "weigh-house-southwest": {
+      "eye": [
+        -122.3,
+        1.712,
+        18.76
+      ],
+      "aim": [
+        -113.8,
+        4.2,
+        17.61
+      ],
+      "f": 72,
+      "ground": 0.012000000104308128
+    },
+    "w278-25-south-east": {
+      "eye": [
+        -36.8786752167168,
+        1.7900000035762784,
+        -18.135990218875104
+      ],
+      "aim": [
+        -42.78,
+        3.285,
+        -20.78
+      ],
+      "f": 64,
+      "ground": 0.09000000357627858
+    }
+  },
+  "frames": {
+    "market-smith-south": {
+      "desktop": {
+        "beforeSHA256": "2b06e559db655ef3bbb3a2315d28c977f1a42df9f1141ff703c460d58ac59382",
+        "afterSHA256": "4ad32040a7fd752e891f5fd54a1a1cd3993d36dabee035b9f62b86c0f578054c",
+        "changedRgbPixels": 23962,
+        "exactRgbUnchanged": false,
+        "bounds": [
+          565,
+          191,
+          815,
+          464
+        ]
+      },
+      "portrait": {
+        "beforeSHA256": "0ad6bb1fe05723cf10d1968222fed5ff1aa6694df3bde42c49ce31b03db0ee5a",
+        "afterSHA256": "2be7ca531ad20416418e19c02bafea51f90febe8154023d082d5435c5fb7079c",
+        "changedRgbPixels": 25219,
+        "exactRgbUnchanged": false,
+        "bounds": [
+          118,
+          196,
+          374,
+          476
+        ]
+      }
+    },
+    "weigh-east-walk": {
+      "desktop": {
+        "beforeSHA256": "7b4653c0987c84a709842c5e2a78d204d4460c828ae4d50192f35c876595b2ab",
+        "afterSHA256": "e2977f88b70ea59e2bdbfafce43f00fc3d365f8c828b21fe9f682f9a98be7bb6",
+        "changedRgbPixels": 140971,
+        "exactRgbUnchanged": false,
+        "bounds": [
+          396,
+          177,
+          902,
+          484
+        ]
+      },
+      "portrait": {
+        "beforeSHA256": "012facc739ce00217ab311490ac3ef364911ebb47522f5631e1608456b9835ca",
+        "afterSHA256": "30977fa40599bc1481f8cbd79f6d55d24a98ae1a6d85e74de331a702dc1c0abb",
+        "changedRgbPixels": 118618,
+        "exactRgbUnchanged": false,
+        "bounds": [
+          0,
+          181,
+          389,
+          497
+        ]
+      }
+    },
+    "weigh-house-southwest": {
+      "desktop": {
+        "beforeSHA256": "c72c426ab2db9db816d2e823db9d51e59e7259d173d380e2f052b586cb53f289",
+        "afterSHA256": "c7b93f0e69ff94e8db7721891f676ce53995a892c05213a741b4d3ed9bece633",
+        "changedRgbPixels": 86934,
+        "exactRgbUnchanged": false,
+        "bounds": [
+          299,
+          0,
+          724,
+          739
+        ]
+      },
+      "portrait": {
+        "beforeSHA256": "579402d08bf78dc884695a0d153cb81b5a65e31d0c536da8dbb3cb83af220384",
+        "afterSHA256": "8e7160ae813ba516c8a9656d23f97c438de21a3a830c19b5a4be8509b965b8a4",
+        "changedRgbPixels": 56628,
+        "exactRgbUnchanged": false,
+        "bounds": [
+          0,
+          0,
+          281,
+          759
+        ]
+      }
+    },
+    "w278-25-south-east": {
+      "desktop": {
+        "beforeSHA256": "3a54d66d0968344adaceb4f805f2823c9581b156807961c841db83999325ba0b",
+        "afterSHA256": "3a54d66d0968344adaceb4f805f2823c9581b156807961c841db83999325ba0b",
+        "changedRgbPixels": 0,
+        "exactRgbUnchanged": true,
+        "bounds": null
+      },
+      "portrait": {
+        "beforeSHA256": "860467f39ad87beb73b429df9d085e2749ac9000fe5ca0f6a1c8f3c0c3421a06",
+        "afterSHA256": "860467f39ad87beb73b429df9d085e2749ac9000fe5ca0f6a1c8f3c0c3421a06",
+        "changedRgbPixels": 0,
+        "exactRgbUnchanged": true,
+        "bounds": null
+      }
+    }
+  },
+  "regrades": [
+    {
+      "lot": "W0b-LOT-05",
+      "facet": "east",
+      "key": "weigh-east-walk",
+      "before": 4.2,
+      "after": 4.7,
+      "reason": "The featureless east wall is a full shop elevation with glazed loft lights, deeply inset stock bays and a continuous timber cap. The neighboring ground plane and shop windows still look stiff."
+    },
+    {
+      "lot": "W0b-LOT-05",
+      "facet": "south-west",
+      "key": "weigh-house-southwest",
+      "before": 4.2,
+      "after": 4.3,
+      "reason": "Alternating stone courses turn the exposed corner instead of meeting in a straight seam, with a short hood above the service bays. Its opposite wall and narrow ground still dominate."
+    },
+    {
+      "lot": "W0b-LOT-02",
+      "facet": "south",
+      "key": "market-smith-south",
+      "before": 4.2,
+      "after": 4.4,
+      "reason": "The framed loading hood and sill make the original boarded upper bay read as a working hoist. The original receiving shutter is open to approach; the tall surrounding wall remains blocky."
+    }
+  ],
+  "coverage": {
+    "total": 426,
+    "belowFive": 256,
+    "ungraded": 170,
+    "cleared": 0
+  }
+}

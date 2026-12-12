@@ -2733,3 +2733,20 @@ Run `node demos/west-town-breadth/west-market-carriageway-test.mjs` with
 the review's Three.js dependency. It verifies 781 native standing
 samples, bounds and material selection, retained transforms and geometry,
 composition with the previous paving hook, and the overlap mask.
+
+### W311: Weigh House workfront and loading hoods
+
+Add `&market-loading-fronts` to the cumulative W310 review. The east
+Weigh House wall becomes a fitted workfront with two recessed counters,
+a closed working shutter on the existing access axis, and two wide loft
+lights. A short timber-and-tile hood dresses the southwest end without
+adding posts, alternating masonry ties the corner at walking height,
+and a larger roof shelters the Arms shop's existing rear
+hoist bay. The Arms ground-level receiving shutter and all routes stay
+at their original locations.
+
+Run `node demos/west-town-breadth/market-loading-fronts-test.mjs` with
+the review's Three.js dependency. It verifies the fitted geometry,
+original floor support, recesses, three walking-height viewpoints, corner bonds, and
+clearance along both established service walks. Source geometry remains
+an art-review change only; none of it enters gameplay collision.
