@@ -1,3 +1,4 @@
+import {buildCivicCornerWatch} from './civic-corner-watch.mjs';
 import {projectLaneGallery} from './civic-projected-galleries.mjs';
 import * as T from 'three';
 import {drafter,prism,surf,tag} from './rebuilt-block.mjs';
@@ -218,7 +219,7 @@ function aprons(d,floorY){
  }
  return {bounds,samples,laid:n,maxRaise:.026};
 }
-export function renovateCivicGatehouses({scene,base,lots,floorY,crownFinish=false,outerWorkBays=false,rebuildLaneBases=false,watchChambers=false,laneLoggiasEnabled=false,arrisEnabled=false,projectedGalleries=false}){
+export function renovateCivicGatehouses({scene,base,lots,floorY,crownFinish=false,outerWorkBays=false,rebuildLaneBases=false,watchChambers=false,laneLoggiasEnabled=false,arrisEnabled=false,projectedGalleries=false,cornerWatches=false}){
  const laneBases=rebuildLaneBases?drafter():null;
  const ids=new Set([8,9]),d=drafter(),old=[],count=new Map(),built=[],retainedDecks=[];
  base.traverse(o=>{if(!o.isMesh)return;const id=tag(o,base);if(!ids.has(id))return;if(new RegExp('LOT[^0-9]*0?'+id+'_gatehouse_3$', 'i').test(o.name)){
@@ -257,8 +258,9 @@ export function renovateCivicGatehouses({scene,base,lots,floorY,crownFinish=fals
  const paving=aprons(d,floorY),group=new T.Group();group.name='Paired civic gatehouses with carved masonry';
  const workAprons=outerWorkBays?seatedFlanks(d,floorY,lots,[8,9]):null;
  const arris=arrisEnabled?[...ids].map(id=>({id,...addCivicArris(d,lots[id-1],id,floorY)})):null;
+ const watches=cornerWatches?[...ids].map(id=>({id,...buildCivicCornerWatch(d,lots[id-1],id)})):null;
  const triangles=d.attach(group);scene.add(group);
  const lowerBatches=laneBases?laneBases.attach(group):null;
  old.forEach(o=>o.visible=false);
- return {built,paving,...(arris?{arris}:{}),...(lowerBatches?{lowerBatches}:{}),...(workAprons?{workAprons}:{}),triangles,supportCount,protectedLane:kept.gateLane,gatePortalChanged:false,retainedDecks,monumentChanged:false,collisionTested:false};
+ return {built,paving,...(watches?{watches}:{}),...(arris?{arris}:{}),...(lowerBatches?{lowerBatches}:{}),...(workAprons?{workAprons}:{}),triangles,supportCount,protectedLane:kept.gateLane,gatePortalChanged:false,retainedDecks,monumentChanged:false,collisionTested:false};
 }

@@ -1,0 +1,648 @@
+{
+  "scope": "Two engaged corner watches atop the existing civic tower bearings. Matched player-height desktop and phone captures; no native floor, door or route edits.",
+  "nativeAssetSHA256": "a44a46cd472c11b2a37b78fbdeda7a6908b6e754af8f4a458a150fb395c0f2f5",
+  "routeProbeSamples": 1929,
+  "canonicalPortraitMatches": true,
+  "geometryTest": {
+    "sourceMeshes": 3025,
+    "addedTriangles": 1998,
+    "clearance": 464,
+    "roofSamples": 360,
+    "retainedOpenings": 408,
+    "watches": [
+      {
+        "id": 8,
+        "visibleRecess": 0.4047618809521565,
+        "projectionIntoView": 0.49515576020515306,
+        "vertices": 2484,
+        "x": -15.52,
+        "z": -7.53,
+        "theta": 2.356194490192345,
+        "root": 4.57,
+        "body": 5.93,
+        "head": 8.66,
+        "radius": 1.12,
+        "side": 1,
+        "timber": false,
+        "lowestY": 4.57,
+        "topY": 9.84,
+        "maxRadius": 1.292,
+        "apertures": 3,
+        "retainedDoorAndDeck": true
+      },
+      {
+        "id": 9,
+        "visibleRecess": 0.28710525772662576,
+        "projectionIntoView": 0.47291406377174505,
+        "vertices": 1032,
+        "x": -15.52,
+        "z": 7.53,
+        "theta": 3.9269908169872414,
+        "root": 4.33,
+        "body": 5.55,
+        "head": 7.98,
+        "radius": 1.03,
+        "side": -1,
+        "timber": true,
+        "lowestY": 4.33,
+        "topY": 8.959999999999999,
+        "maxRadius": 1.202,
+        "apertures": 3,
+        "retainedDoorAndDeck": true
+      }
+    ],
+    "seats": {
+      "street-lot-08-south": {
+        "eye": [
+          -12.5,
+          1.7820000022649765,
+          6
+        ],
+        "ground": 0.0820000022649765
+      },
+      "lot-08-south-west": {
+        "eye": [
+          -22.717514421272202,
+          1.7900000035762784,
+          -0.28248557872779845
+        ],
+        "ground": 0.09000000357627846
+      },
+      "lot-09-north-west": {
+        "eye": [
+          -22.717514421272202,
+          1.7900000035762784,
+          0.28248557872779845
+        ],
+        "ground": 0.09000000357627869
+      },
+      "w278-25-south-east": {
+        "eye": [
+          -36.8786752167168,
+          1.7900000035762784,
+          -18.135990218875104
+        ],
+        "ground": 0.09000000357627869
+      }
+    }
+  },
+  "scene": {
+    "built": [
+      {
+        "id": 8,
+        "masked": 5,
+        "faces": [
+          {
+            "face": "north",
+            "primary": false,
+            "openingCount": 3,
+            "blocks": 256
+          },
+          {
+            "face": "south",
+            "primary": true,
+            "openingCount": 4,
+            "blocks": 76,
+            "lowerLane": {
+              "kind": "splayed ashlar arch",
+              "wallWidth": 6.23,
+              "wallHeight": 3.4384615384615387,
+              "closedRecessWidth": 1.88,
+              "existingDoorCenter": 0.56,
+              "stones": 78,
+              "nosings": 17,
+              "maximumProjection": 0.344,
+              "lowerFoundationAndJambsRebuilt": true,
+              "newEntrances": 0,
+              "keepsOriginalFloor": true
+            },
+            "laneGallery": {
+              "kind": "carved pointed stone loggia",
+              "windows": 3,
+              "openingWidth": 3.72,
+              "openingHeight": 4.129999999999999,
+              "setback": 0.665,
+              "projection": 0.334,
+              "existingLowerDoorAndRoofRetained": true,
+              "profile": "stone watch oriel",
+              "shift": 0.43,
+              "perimeter": 27,
+              "ribs": 45,
+              "lowestNewY": 3.305,
+              "originalFootprintAndRoofRetained": true
+            }
+          },
+          {
+            "face": "east",
+            "primary": false,
+            "openingCount": 4,
+            "blocks": 422
+          },
+          {
+            "face": "west",
+            "primary": true,
+            "rooms": [
+              {
+                "opening": 4.46,
+                "recess": 0.756,
+                "lightCount": 3,
+                "posts": [
+                  [
+                    -0.7433333333333334,
+                    7.66463828569966
+                  ],
+                  [
+                    0.7433333333333332,
+                    7.66463828569966
+                  ]
+                ],
+                "archStones": 17,
+                "maximumProjection": 0.267,
+                "baseAndCrownRetained": true
+              }
+            ],
+            "openingCount": 5,
+            "blocks": 285,
+            "workBays": [
+              [
+                -1.79375,
+                1.68,
+                0.24,
+                2.21
+              ],
+              [
+                2.1525,
+                1.03,
+                0.24,
+                1.8
+              ]
+            ]
+          }
+        ],
+        "crownFinish": {
+          "flagstones": 188,
+          "parapetBlocks": 170,
+          "beveledCaps": 18,
+          "roofCenterRetained": true
+        }
+      },
+      {
+        "id": 9,
+        "masked": 5,
+        "faces": [
+          {
+            "face": "north",
+            "primary": true,
+            "openingCount": 4,
+            "blocks": 80,
+            "lowerLane": {
+              "kind": "timber receiving recess",
+              "wallWidth": 6.23,
+              "wallHeight": 3.4384615384615387,
+              "closedRecessWidth": 2.25,
+              "existingDoorCenter": 0.56,
+              "stones": 70,
+              "nosings": 0,
+              "maximumProjection": 0.344,
+              "lowerFoundationAndJambsRebuilt": true,
+              "newEntrances": 0,
+              "keepsOriginalFloor": true
+            },
+            "laneGallery": {
+              "kind": "canted timber watch gallery",
+              "windows": 4,
+              "openingWidth": 3.94,
+              "openingHeight": 3.3900000000000006,
+              "setback": 0.665,
+              "projection": 0.478,
+              "existingLowerDoorAndRoofRetained": true,
+              "profile": "weathered timber tally gallery",
+              "shift": 0.64,
+              "perimeter": 27,
+              "ribs": 50,
+              "lowestNewY": 3.5299999999999994,
+              "originalFootprintAndRoofRetained": true
+            }
+          },
+          {
+            "face": "south",
+            "primary": false,
+            "openingCount": 3,
+            "blocks": 258
+          },
+          {
+            "face": "east",
+            "primary": false,
+            "openingCount": 4,
+            "blocks": 427
+          },
+          {
+            "face": "west",
+            "primary": true,
+            "rooms": [
+              {
+                "opening": 2.62,
+                "recess": 0.756,
+                "lightCount": 2,
+                "posts": [
+                  [
+                    -1.1999999999999997,
+                    7.494999999999999
+                  ]
+                ],
+                "archStones": 13,
+                "maximumProjection": 0.267,
+                "baseAndCrownRetained": true
+              },
+              {
+                "opening": 1.87,
+                "recess": 0.756,
+                "lightCount": 1,
+                "posts": [],
+                "archStones": 13,
+                "maximumProjection": 0.267,
+                "baseAndCrownRetained": true
+              }
+            ],
+            "openingCount": 5,
+            "blocks": 292,
+            "workBays": [
+              [
+                -2.3575,
+                1.03,
+                0.24,
+                1.84
+              ],
+              [
+                1.23,
+                1.89,
+                0.24,
+                2.35
+              ]
+            ]
+          }
+        ],
+        "crownFinish": {
+          "flagstones": 183,
+          "parapetBlocks": 170,
+          "beveledCaps": 18,
+          "roofCenterRetained": true
+        }
+      }
+    ],
+    "paving": {
+      "bounds": [
+        [
+          -18.2,
+          -8.6,
+          -8.13,
+          -7.19
+        ],
+        [
+          -18.2,
+          -8.6,
+          7.19,
+          8.13
+        ]
+      ],
+      "samples": [
+        [
+          -17.985546562287283,
+          0.0989999994635582,
+          -7.9733333333333345
+        ],
+        [
+          -17.77338262960984,
+          0.09000000357627869,
+          -7.66
+        ],
+        [
+          -17.99475832304277,
+          0.0989999994635582,
+          -7.346666666666668
+        ],
+        [
+          -8.927373447681557,
+          0.012000000104308128,
+          -7.346666666666668
+        ],
+        [
+          -17.964629755391506,
+          0.09000000357627858,
+          7.346666666666668
+        ],
+        [
+          -17.80093217941176,
+          0.09000000357627869,
+          7.66
+        ],
+        [
+          -18.003843899621714,
+          0.0989999994635582,
+          7.9733333333333345
+        ]
+      ],
+      "laid": 34,
+      "maxRaise": 0.026
+    },
+    "watches": [
+      {
+        "id": 8,
+        "x": -15.52,
+        "z": -7.53,
+        "theta": 2.356194490192345,
+        "root": 4.57,
+        "body": 5.93,
+        "head": 8.66,
+        "radius": 1.12,
+        "side": 1,
+        "timber": false,
+        "lowestY": 4.57,
+        "topY": 9.84,
+        "maxRadius": 1.292,
+        "apertures": 3,
+        "retainedDoorAndDeck": true
+      },
+      {
+        "id": 9,
+        "x": -15.52,
+        "z": 7.53,
+        "theta": 3.9269908169872414,
+        "root": 4.33,
+        "body": 5.55,
+        "head": 7.98,
+        "radius": 1.03,
+        "side": -1,
+        "timber": true,
+        "lowestY": 4.33,
+        "topY": 8.959999999999999,
+        "maxRadius": 1.202,
+        "apertures": 3,
+        "retainedDoorAndDeck": true
+      }
+    ],
+    "arris": [
+      {
+        "id": 8,
+        "supports": 50,
+        "nativeSupportRange": [
+          0.012000000104308017,
+          0.5550000071525574
+        ],
+        "laneDoorAndGalleryRetained": true,
+        "returns": [
+          {
+            "side": "west",
+            "corner": [
+              -15.615,
+              -7.375
+            ],
+            "height": 5.91,
+            "courses": 15
+          },
+          {
+            "side": "east",
+            "corner": [
+              -9.385,
+              -7.375
+            ],
+            "height": 5.65,
+            "courses": 15
+          }
+        ]
+      },
+      {
+        "id": 9,
+        "supports": 50,
+        "nativeSupportRange": [
+          0.012000000104308017,
+          0.5550000071525574
+        ],
+        "laneDoorAndGalleryRetained": true,
+        "returns": [
+          {
+            "side": "west",
+            "corner": [
+              -15.615,
+              7.375
+            ],
+            "height": 5.72,
+            "courses": 15
+          },
+          {
+            "side": "east",
+            "corner": [
+              -9.385,
+              7.375
+            ],
+            "height": 5.46,
+            "courses": 14
+          }
+        ]
+      }
+    ],
+    "lowerBatches": {
+      "limestone": 4964,
+      "oak": 476,
+      "iron": 48
+    },
+    "workAprons": [
+      {
+        "lot": 8,
+        "tiles": 58,
+        "supportedCorners": 464,
+        "maxVisualRaise": 0.028552015485587615
+      },
+      {
+        "lot": 9,
+        "tiles": 57,
+        "supportedCorners": 456,
+        "maxVisualRaise": 0.02838079122325871
+      }
+    ],
+    "triangles": {
+      "limestone": 90908,
+      "glass": 2092,
+      "iron": 1284,
+      "oak": 3258,
+      "tile": 696,
+      "road": 3074
+    },
+    "supportCount": 360,
+    "protectedLane": [
+      -18,
+      0,
+      -6.6,
+      6.6
+    ],
+    "gatePortalChanged": false,
+    "retainedDecks": [
+      "LOT_08_gatehouse_3",
+      "LOT_09_gatehouse_3"
+    ],
+    "monumentChanged": false,
+    "collisionTested": false
+  },
+  "cameraSupport": {
+    "street-lot-08-south": {
+      "eye": [
+        -12.5,
+        1.7820000022649765,
+        6
+      ],
+      "ground": 0.0820000022649765
+    },
+    "lot-08-south-west": {
+      "eye": [
+        -22.717514421272202,
+        1.7900000035762784,
+        -0.28248557872779845
+      ],
+      "ground": 0.09000000357627846
+    },
+    "lot-09-north-west": {
+      "eye": [
+        -22.717514421272202,
+        1.7900000035762784,
+        0.28248557872779845
+      ],
+      "ground": 0.09000000357627869
+    },
+    "w278-25-south-east": {
+      "eye": [
+        -36.8786752167168,
+        1.7900000035762784,
+        -18.135990218875104
+      ],
+      "ground": 0.09000000357627869
+    }
+  },
+  "frames": {
+    "street-lot-08-south": {
+      "desktop": {
+        "beforeSHA256": "2ed01cdbb152f0064317383381eacfc8f46dcc021381c74f90e0a1b37ac1c944",
+        "afterSHA256": "3aca4f29156efc61857ba4417f594867d8af6743c0b8633f78105a5aa39f6a79",
+        "changedRgbPixels": 15920,
+        "exactRgbUnchanged": false,
+        "bounds": [
+          227,
+          111,
+          567,
+          494
+        ]
+      },
+      "portrait": {
+        "beforeSHA256": "b06fa0a1ae4a5105b8ec209774482bd7dcc60fe45e2cbe95814ca8186c7bed9c",
+        "afterSHA256": "ffd617a4d07498777ca335bcadae57728719a0051aee0fe370833cc64f8c0d2f",
+        "changedRgbPixels": 16561,
+        "exactRgbUnchanged": false,
+        "bounds": [
+          14,
+          114,
+          120,
+          328
+        ]
+      }
+    },
+    "lot-08-south-west": {
+      "desktop": {
+        "beforeSHA256": "2006ef722a6b31111db70ba8fbca34c92783bb50e0149ac7a0b9db1dc9853125",
+        "afterSHA256": "c0da3fb4baafd200e6b5b441d519b22d4978a68eb9dd411fa65afc41844d309e",
+        "changedRgbPixels": 29035,
+        "exactRgbUnchanged": false,
+        "bounds": [
+          84,
+          26,
+          704,
+          601
+        ]
+      },
+      "portrait": {
+        "beforeSHA256": "e68ac99e54bafec88132324fcd575186a67c1c6dffd24d76fc2e0cf6c18f69da",
+        "afterSHA256": "622ae63646dbb3b3116db51fd01c18162660390df29ec4893cce0bb1cacd10d1",
+        "changedRgbPixels": 30526,
+        "exactRgbUnchanged": false,
+        "bounds": [
+          124,
+          27,
+          261,
+          308
+        ]
+      }
+    },
+    "lot-09-north-west": {
+      "desktop": {
+        "beforeSHA256": "bae21c3c61b2e586932707321f788621de93c46e7b8353fc6153cc51297ca5cf",
+        "afterSHA256": "e68887317feac813c32162c60e510074a479d9645e7b78f22634152bcce3334d",
+        "changedRgbPixels": 25296,
+        "exactRgbUnchanged": false,
+        "bounds": [
+          581,
+          67,
+          702,
+          313
+        ]
+      },
+      "portrait": {
+        "beforeSHA256": "9952514daf0a0ac1173257f4496752b6a47cf01a1fa62d48d2b93d4e89074ff6",
+        "afterSHA256": "a1d250b02d9643fb5587ca5340f02746b92e204de927d5b7eb7d2fcf83345747",
+        "changedRgbPixels": 26711,
+        "exactRgbUnchanged": false,
+        "bounds": [
+          134,
+          69,
+          259,
+          322
+        ]
+      }
+    },
+    "w278-25-south-east": {
+      "desktop": {
+        "beforeSHA256": "3a54d66d0968344adaceb4f805f2823c9581b156807961c841db83999325ba0b",
+        "afterSHA256": "3a54d66d0968344adaceb4f805f2823c9581b156807961c841db83999325ba0b",
+        "changedRgbPixels": 0,
+        "exactRgbUnchanged": true,
+        "bounds": null
+      },
+      "portrait": {
+        "beforeSHA256": "860467f39ad87beb73b429df9d085e2749ac9000fe5ca0f6a1c8f3c0c3421a06",
+        "afterSHA256": "860467f39ad87beb73b429df9d085e2749ac9000fe5ca0f6a1c8f3c0c3421a06",
+        "changedRgbPixels": 0,
+        "exactRgbUnchanged": true,
+        "bounds": null
+      }
+    }
+  },
+  "regrades": [
+    {
+      "key": "street-lot-08-south",
+      "lot": "W0b-LOT-08",
+      "facet": "south",
+      "before": 4.2,
+      "after": 4.4,
+      "reason": "The cut-in stone watch breaks the flat edge without crowding the main arch; the sunlit limestone still reads pale at this distance."
+    },
+    {
+      "key": "lot-08-south-west",
+      "lot": "W0b-LOT-08",
+      "facet": "south-west",
+      "before": 4.2,
+      "after": 4.6,
+      "reason": "Recessed lancets and the tapered bearing now carry the turn from both faces; the lower stone is still too even."
+    },
+    {
+      "key": "lot-09-north-west",
+      "lot": "W0b-LOT-09",
+      "facet": "north-west",
+      "before": 4.2,
+      "after": 4.4,
+      "reason": "The inset timber watch interrupts the empty upper corner and relates to the tally gallery, but shade compresses the two forms."
+    }
+  ],
+  "coverage": {
+    "total": 426,
+    "belowFive": 256,
+    "ungraded": 170,
+    "cleared": 0
+  }
+}

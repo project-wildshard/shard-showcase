@@ -2750,3 +2750,13 @@ the review's Three.js dependency. It verifies the fitted geometry,
 original floor support, recesses, three walking-height viewpoints, corner bonds, and
 clearance along both established service walks. Source geometry remains
 an art-review change only; none of it enters gameplay collision.
+
+### W312 · Civic gatehouse corner watches
+
+Add `&civic-corner-watches&civic-arris-review` to the cumulative W311
+review. The shared stone corbel carries a dressed ashlar lantern on 08 or a
+timber watch on 09. Each is tied into both adjoining walls with recessed
+glazing and a folded cap. The additions start above the player envelope;
+the native architectural shell, receiving doors, roof decks and route
+stay in place. Run `node civic-corner-watch-test.mjs`; evidence and audit
+camera details are in `civic-corner-watch-proof.json`.
