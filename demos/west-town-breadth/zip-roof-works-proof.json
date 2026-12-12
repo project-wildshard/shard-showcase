@@ -1,0 +1,540 @@
+{
+  "scope": "Seat two weathered roof finish bands on the original Zip House deck. Preserve the centre landing strip, equipment, and doorways. Replace a flat west wall opening with a backed loading-room grille.",
+  "nativeAssetSHA256": "a44a46cd472c11b2a37b78fbdeda7a6908b6e754af8f4a458a150fb395c0f2f5",
+  "routeProbeSamples": 1929,
+  "canonicalPortraitMatches": true,
+  "geometryTest": {
+    "roof": {
+      "support": "ZIP_|_Zip_House_rooftop_plane",
+      "deckHeight": 12,
+      "seamCount": 46,
+      "tiles": 329,
+      "bearingCount": 20,
+      "finishHeightMax": 12.009,
+      "equipmentRainStrips": [
+        [
+          -25.81,
+          -19.34
+        ],
+        [
+          -13.68,
+          -7.21
+        ]
+      ],
+      "throughLane": [
+        -19.34,
+        -13.68
+      ],
+      "collisionChanged": false
+    },
+    "seats": {
+      "zip-arrival": {
+        "eye": [
+          -124.6,
+          16.15,
+          -18.13
+        ],
+        "aim": [
+          -113,
+          13.05,
+          -16.7
+        ],
+        "f": 58,
+        "surface": "air",
+        "ground": null,
+        "view": "staged cable arrival"
+      },
+      "west-zip-west": {
+        "eye": [
+          -127,
+          1.7,
+          -21.2
+        ],
+        "aim": [
+          -121,
+          3.6,
+          -17.3
+        ],
+        "f": 69,
+        "ground": 0.01200000010430824,
+        "view": "standing"
+      },
+      "vacant6-corner": {
+        "eye": [
+          -99.2824855787278,
+          1.756,
+          -0.2824855787278
+        ],
+        "aim": [
+          -105.73,
+          3.12,
+          -6.73
+        ],
+        "f": 64,
+        "ground": 0.0560000017285347,
+        "view": "standing"
+      },
+      "w278-25-south-east": {
+        "eye": [
+          -36.8786752167168,
+          1.7900000035762784,
+          -18.135990218875104
+        ],
+        "aim": [
+          -42.78,
+          3.285,
+          -20.78
+        ],
+        "f": 64,
+        "ground": 0.09000000357627858,
+        "view": "standing"
+      }
+    },
+    "flightClearance": 1475,
+    "roofJoins": 457,
+    "entrances": 264,
+    "keptRoute": 1250,
+    "nativeMeshes": 3025
+  },
+  "scene": {
+    "gate": {
+      "pierFacingBlocks": 140,
+      "minimumNewOverheadHeight": 5.551499843597412,
+      "sourceOpeningWidth": 12,
+      "originalHeaderUnderside": 5.505
+    },
+    "walk": {
+      "placed": 259,
+      "areas": [
+        [
+          -127.4,
+          -105.75,
+          -6.94,
+          -6.29
+        ],
+        [
+          -105.83,
+          -104.96,
+          -25.85,
+          -7.4
+        ],
+        [
+          -123.1,
+          -106.9,
+          -27.01,
+          -26.18
+        ]
+      ]
+    },
+    "faces": [
+      {
+        "edge": "south",
+        "kind": "Main Street loading entrance",
+        "realOpenings": 10,
+        "blocks": 133,
+        "loadingFront": {
+          "lot": 6,
+          "face": "south",
+          "clearWidth": 8.07,
+          "recess": 0.88,
+          "plantedPiers": 2,
+          "verifiedMaxHeight": 9.89,
+          "originalDoorAndRoofDeckKept": true,
+          "liveCollisionChanged": false
+        }
+      },
+      {
+        "edge": "north",
+        "bay": {
+          "id": "zip-north",
+          "centre": 6.97,
+          "width": 2.6,
+          "sill": 4.02,
+          "head": 6.869999999999999,
+          "recess": 0.63,
+          "replacesStockWindow": false,
+          "existingEntrancesUnchanged": true
+        },
+        "serviceReturn": {
+          "edge": "north",
+          "courses": 107,
+          "boards": 123,
+          "piers": 4,
+          "braceCount": 3,
+          "capY": 3.57,
+          "maximumProjection": 0.214,
+          "originalOpenings": [
+            {
+              "a": -4.59,
+              "b": -0.8100000000000003,
+              "y": 0.25,
+              "h": 3.31,
+              "door": true
+            },
+            {
+              "a": 3.89,
+              "b": 5.67,
+              "y": 1.3,
+              "h": 2.64,
+              "door": false
+            }
+          ]
+        },
+        "kind": "rear barred lofts and receiving bay",
+        "realOpenings": 8,
+        "blocks": 0
+      },
+      {
+        "edge": "east",
+        "serviceReturn": {
+          "edge": "east",
+          "courses": 382,
+          "boards": 0,
+          "piers": 4,
+          "braceCount": 0,
+          "capY": 3.68,
+          "maximumProjection": 0.214,
+          "originalOpenings": [
+            {
+              "a": 2.38,
+              "b": 3.8200000000000003,
+              "y": 0.22,
+              "h": 2.6500000000000004,
+              "door": true
+            },
+            {
+              "a": -5.01,
+              "b": -3.91,
+              "y": 2.28,
+              "h": 3.55,
+              "door": false
+            }
+          ]
+        },
+        "kind": "east stair lights and alley intake",
+        "realOpenings": 8,
+        "blocks": 0
+      },
+      {
+        "edge": "west",
+        "westVent": {
+          "openingX": -3.88,
+          "recess": 0.578,
+          "slats": 6
+        },
+        "bay": {
+          "id": "zip-west",
+          "centre": -7.08,
+          "width": 2.74,
+          "sill": 4,
+          "head": 6.779999999999999,
+          "recess": 0.63,
+          "replacesStockWindow": false,
+          "existingEntrancesUnchanged": true
+        },
+        "kind": "west return and loading shutters",
+        "realOpenings": 8,
+        "blocks": 219
+      }
+    ],
+    "triangles": {
+      "plaster": 956,
+      "limestone": 27944,
+      "oak": 6484,
+      "glass": 336,
+      "iron": 1560,
+      "tile": 662,
+      "glazedLoft": 720,
+      "road": 4921
+    },
+    "retained": [
+      "ZIP_|_West_Gate_beam",
+      "ZIP_|_Zip_House_rooftop_plane",
+      "ZIP_|_Zip_House_street_doorway"
+    ],
+    "roof": {
+      "support": "ZIP_|_Zip_House_rooftop_plane",
+      "deckHeight": 12,
+      "seamCount": 46,
+      "tiles": 329,
+      "bearingCount": 20,
+      "finishHeightMax": 12.009,
+      "equipmentRainStrips": [
+        [
+          -25.81,
+          -19.34
+        ],
+        [
+          -13.68,
+          -7.21
+        ]
+      ],
+      "throughLane": [
+        -19.34,
+        -13.68
+      ],
+      "collisionChanged": false
+    },
+    "entry": {
+      "source": "ZIP_|_Zip_House_street_doorway",
+      "originalBounds": [
+        [
+          -116.32499694824219,
+          0,
+          -6.980000019073486
+        ],
+        [
+          -113.67500305175781,
+          2.9200000762939453,
+          -6.579999923706055
+        ]
+      ],
+      "originalMeshRetained": true,
+      "geometryChanged": false,
+      "jambs": 2,
+      "originalDoorWidth": 2.65,
+      "openJambSpan": 2.76,
+      "lowestHeader": 3.02,
+      "changedWalkway": false
+    },
+    "gallery": {
+      "sourceMesh": "ZIP_|_West_Gate_beam",
+      "measurements": [
+        [
+          -5.98,
+          -0.55,
+          5.505000114440918,
+          6.15500020980835
+        ],
+        [
+          -5.98,
+          0,
+          5.505000114440918,
+          6.15500020980835
+        ],
+        [
+          -5.98,
+          0.55,
+          5.505000114440918,
+          6.15500020980835
+        ],
+        [
+          -3.7,
+          -0.55,
+          5.505000114440918,
+          6.15500020980835
+        ],
+        [
+          -3.7,
+          0,
+          5.505000114440918,
+          6.15500020980835
+        ],
+        [
+          -3.7,
+          0.55,
+          5.505000114440918,
+          6.15500020980835
+        ],
+        [
+          0,
+          -0.55,
+          5.505000114440918,
+          6.15500020980835
+        ],
+        [
+          0,
+          0,
+          5.505000114440918,
+          6.15500020980835
+        ],
+        [
+          0,
+          0.55,
+          5.505000114440918,
+          6.15500020980835
+        ],
+        [
+          3.7,
+          -0.55,
+          5.505000114440918,
+          6.15500020980835
+        ],
+        [
+          3.7,
+          0,
+          5.505000114440918,
+          6.15500020980835
+        ],
+        [
+          3.7,
+          0.55,
+          5.505000114440918,
+          6.15500020980835
+        ],
+        [
+          5.98,
+          -0.55,
+          5.505000114440918,
+          6.15500020980835
+        ],
+        [
+          5.98,
+          0,
+          5.505000114440918,
+          6.15500020980835
+        ],
+        [
+          5.98,
+          0.55,
+          5.505000114440918,
+          6.15500020980835
+        ]
+      ],
+      "sourceUnder": 5.505,
+      "minimumSpanY": 5.551499843597412,
+      "topY": 8.470419883728027,
+      "coveredAisleWidth": 12,
+      "boards": 74,
+      "braces": 34,
+      "slates": 370,
+      "pegs": 56,
+      "batches": {
+        "oak": 3416,
+        "limestone": 96,
+        "iron": 96,
+        "tile": 1184
+      },
+      "visualOnly": true,
+      "nativeCollisionChanged": false
+    },
+    "countReplaced": 42,
+    "sourceGroundChecks": 468,
+    "nativeTraversalTested": false
+  },
+  "frames": {
+    "zip-arrival": {
+      "desktop": {
+        "beforeSHA256": "93ebf7858934f0dc60bb22b638be8d6d675a004561b46158ad0c3b5234ba512b",
+        "afterSHA256": "d8ef7947e3ceebf40afb86fa43b45c7d2bb39331929e8a91d890f13de614bdda",
+        "changedRgbPixels": 276520,
+        "exactRgbUnchanged": false,
+        "bounds": [
+          0,
+          336,
+          1279,
+          739
+        ]
+      },
+      "portrait": {
+        "beforeSHA256": "c22caef89ec247200ab51f9a7396c39200c6c47291f428c94a980b47c6a7a95d",
+        "afterSHA256": "e0dfdca057bd107c5174a3bc19ef40b14bf213d56551194779fd4a6211a246e4",
+        "changedRgbPixels": 15073,
+        "exactRgbUnchanged": false,
+        "bounds": [
+          0,
+          348,
+          389,
+          618
+        ]
+      }
+    },
+    "west-zip-west": {
+      "desktop": {
+        "beforeSHA256": "66add256c2abdd91976ced4b50598bdd8d3bef2a2d04744b2ecfa3419d209d73",
+        "afterSHA256": "92e89c612a6dcdc9c21f24680ca5ad622ee4ed6c274a72ce5b3c600c204ecb1c",
+        "changedRgbPixels": 100193,
+        "exactRgbUnchanged": false,
+        "bounds": [
+          0,
+          0,
+          1158,
+          564
+        ]
+      },
+      "portrait": {
+        "beforeSHA256": "0d2fe4f39e3d14369edbff12a6e3717c6aa72e0951d99ae44ab01a26eecf93c9",
+        "afterSHA256": "aa3ae3d1702e624722773c5bb36285ab3abe07b21d5fc9854704e0e2c70dfe00",
+        "changedRgbPixels": 48082,
+        "exactRgbUnchanged": false,
+        "bounds": [
+          0,
+          71,
+          389,
+          571
+        ]
+      }
+    },
+    "vacant6-corner": {
+      "desktop": {
+        "beforeSHA256": "6155d0523ce7a3985f81ca2df8dc63dfa0c030ab39dd51ccd4c2179d840a3f0d",
+        "afterSHA256": "ed7923abfcb78cf5457850249634372ab56217636fcbe43d5bd339b7a3c9114a",
+        "changedRgbPixels": 4204,
+        "exactRgbUnchanged": false,
+        "bounds": [
+          316,
+          0,
+          547,
+          206
+        ]
+      },
+      "portrait": {
+        "beforeSHA256": "8d0fce1a595c0dbfe7b3b93d98b8f07197f56da403b16dabaaaf8525e0b77b47",
+        "afterSHA256": "67b996666342340f188d1ed154db759ba2450b3f231f2af0cc756241939e32a2",
+        "changedRgbPixels": 1994,
+        "exactRgbUnchanged": false,
+        "bounds": [
+          0,
+          0,
+          100,
+          90
+        ]
+      }
+    },
+    "w278-25-south-east": {
+      "desktop": {
+        "beforeSHA256": "3a54d66d0968344adaceb4f805f2823c9581b156807961c841db83999325ba0b",
+        "afterSHA256": "3a54d66d0968344adaceb4f805f2823c9581b156807961c841db83999325ba0b",
+        "changedRgbPixels": 0,
+        "exactRgbUnchanged": true,
+        "bounds": null
+      },
+      "portrait": {
+        "beforeSHA256": "384f2e6588e6b01668268bea5414d789a48a47627c6e08eed040f0dc4140c815",
+        "afterSHA256": "860467f39ad87beb73b429df9d085e2749ac9000fe5ca0f6a1c8f3c0c3421a06",
+        "changedRgbPixels": 1,
+        "exactRgbUnchanged": false,
+        "bounds": [
+          0,
+          426,
+          0,
+          426
+        ]
+      }
+    }
+  },
+  "regrades": [
+    {
+      "key": "zip-arrival",
+      "lot": "W0b-LOT-06",
+      "facet": "roof arrival",
+      "before": 4.0,
+      "after": 4.2,
+      "reason": "Darker roof sections now frame a visible clear lane around the landing pad. The pad and the large roof are still too disconnected visually."
+    },
+    {
+      "key": "west-zip-west",
+      "lot": "W0b-LOT-06",
+      "facet": "west",
+      "before": 4.1,
+      "after": 4.2,
+      "reason": "A deep louver and broader sill give the loading room a clearer purpose. The wall above is still flat."
+    }
+  ],
+  "coverage": {
+    "total": 426,
+    "belowFive": 254,
+    "ungraded": 172,
+    "cleared": 0
+  }
+}

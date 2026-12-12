@@ -2607,3 +2607,19 @@ Run `node demos/west-town-breadth/mercers-rainfronts-test.mjs` with the
 demo dependencies installed. It checks six recess depths, 30 original
 entrance rays, 203 pedestrian clearance rays and the native camera
 support. See `mercers-rainfronts-proof.json` for the complete receipts.
+
+### W303: Zip House roof and west loading room
+
+Add `&zip-roof-works` to the cumulative W302 review URL. Compare
+`zip-arrival` (the staged cable approach), `west-zip-west` and
+`vacant6-corner` (street height). Two weathered lead roof courses and a
+turned drip edge seat onto the existing roof, outside the central landing
+strip. The west wall's recessed loading-room grille occupies the original
+window opening. Doors, collision, cable, landing apparatus and roof support
+remain native.
+
+Run `node demos/west-town-breadth/zip-roof-works-test.mjs` from the
+checkout with the review's Three.js dependency available. It checks the
+unchanged native meshes, flight and landing clearance, held roof height,
+and unchanged entrance rays. See `zip-roof-works-proof.json` for the
+matched render receipts and scores.

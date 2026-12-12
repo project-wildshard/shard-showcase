@@ -1,3 +1,4 @@
+import {buildZipRoofWorks,zipWestVent} from './zip-roof-works.mjs';
 import {workingBayProfile,fitWorkingBay} from './working-corner-bays.mjs';
 import {buildZipServiceReturn} from './zip-service-returns.mjs';
 import {refitZipDoorMaterial,addZipEntryJambs} from './farrier-and-zip.mjs';
@@ -16,7 +17,7 @@ const styles={
  west:{tint:'#9e9d85',lower:'#818574',trim:'#a59f85',face:'west return and loading shutters',floor:[4.27,7.91]},
 };
 const rect=(x,y,w,h)=>[[x-w/2,y],[x+w/2,y],[x+w/2,y+h],[x-w/2,y+h]];
-function loft(d,w,t,edge,structured=false,countOnly=false,service=false,cornerBay=false){
+function loft(d,w,t,edge,structured=false,countOnly=false,service=false,cornerBay=false,roofWorks=false){
  const e=styles[edge],street=edge==='south',receiving=edge==='north',stairs=edge==='east',s=street?31:receiving?61:stairs?93:17;
  const plaster=C(e.tint),stone=C(e.lower),trim=C(e.trim),old=C('#554737'),shadow=C('#3f3d32');
  const win=(x,foot,width,height,door=false)=>({x,foot,width,height,door});
@@ -47,7 +48,9 @@ function loft(d,w,t,edge,structured=false,countOnly=false,service=false,cornerBa
    x=end+.014;
   }
  }
+ let westVent=null;
  for(const [i,q] of holes.entries()){
+  if(roofWorks&&edge==='west'&&q.x===-3.88){westVent=zipWestVent({d,t,opening:q,prism});continue;}
   const {x,foot,width,height,door}=q;
   if(!(street&&door)){
    box(door?'oak':'glass',width+.008,height+.003,.051,x,foot+height*.5,-.499,door?old:shadow.clone().lerp(C('#536061'),.21));
@@ -97,7 +100,7 @@ function loft(d,w,t,edge,structured=false,countOnly=false,service=false,cornerBa
  const loadingFront=trimCore?buildZipLoadingFront({d,t,w,h:H,prism,surf}):null;
  const serviceReturn=service?buildZipServiceReturn({d,w,t,edge,low,prism}):null;
  const bay=profile?fitWorkingBay(d,t,'zip-'+edge):null;
- return {edge,...(bay?{bay}:{}),...(serviceReturn?{serviceReturn}:{}),kind:e.face,realOpenings:holes.length+(trimCore?1:0),blocks,...(loadingFront?{loadingFront}:{} )};
+ return {edge,...(westVent?{westVent}:{}),...(bay?{bay}:{}),...(serviceReturn?{serviceReturn}:{}),kind:e.face,realOpenings:holes.length+(trimCore?1:0),blocks,...(loadingFront?{loadingFront}:{} )};
 }
 function gateCheeks(d,oldHood=true){
  const ash=C('#978872'),shadow=C('#796c5a'),cap=C('#a79981');
@@ -176,20 +179,21 @@ function floorEdges(d,floorY){
  }
  return {placed,areas};
 }
-export function renovateWestArrival({scene,base,floorY,gallery=false,arrivalWorkshopMasses=false,farrierAndZip=false,zipServiceReturns=false,workingCornerBays=false}){
+export function renovateWestArrival({scene,base,floorY,gallery=false,arrivalWorkshopMasses=false,farrierAndZip=false,zipServiceReturns=false,workingCornerBays=false,zipRoofWorks=false}){
  const d=drafter();d.signs=[];
- const stamped=[],retained=[];let doorMesh;
+ const stamped=[],retained=[];let doorMesh,deck;
  base.traverse(o=>{
   if(!o.isMesh)return;
   const n=o.name.toLowerCase().replace(/[^a-z0-9]/g,'');
   if(/^zipziphouse(fullmeasuredmass|streetcornice\d*|framedwindow\d*|recessedglass\d*|sill\d*|lintel)/.test(n))stamped.push(o);
   if(n==='zipziphousestreetdoorway')doorMesh=o;
+  if(n==='zipziphouserooftopplane')deck=o;
   if(n==='zipziphouserooftopplane'||n==='zipziphousestreetdoorway'||n.startsWith('zipwestgatebeam'))retained.push(o.name);
  });
  if(stamped.length<30||retained.length<3)throw Error('Expected original Zip House faces, deck, door and gate');
  const faces=[];
  for(const [side,w,r,x,z] of [['south',17.99,0,-115,-7.032],['north',17.99,Math.PI,-115,-25.968],['east',18.94,Math.PI/2,-106.025,-16.5],['west',18.94,-Math.PI/2,-123.975,-16.5]]){
-  const m=new T.Matrix4().makeRotationY(r).setPosition(x,0,z);faces.push(workingCornerBays&&(side==='north'||side==='west')?d.preserveShading(count=>loft(count,w,m,side,false,true,zipServiceReturns&&side==='north'),()=>loft(d,w,m,side,false,false,zipServiceReturns&&side==='north',true)):zipServiceReturns&&(side==='north'||side==='east')?d.preserveShading(count=>loft(count,w,m,side,false,true),()=>loft(d,w,m,side,false,false,true)):arrivalWorkshopMasses&&side==='south'?d.preserveShading(count=>loft(count,w,m,side,false,true),()=>loft(d,w,m,side,true)):loft(d,w,m,side));
+  const m=new T.Matrix4().makeRotationY(r).setPosition(x,0,z);faces.push(workingCornerBays&&(side==='north'||side==='west')?d.preserveShading(count=>loft(count,w,m,side,false,true,zipServiceReturns&&side==='north'),()=>loft(d,w,m,side,false,false,zipServiceReturns&&side==='north',true,zipRoofWorks)):zipServiceReturns&&(side==='north'||side==='east')?d.preserveShading(count=>loft(count,w,m,side,false,true),()=>loft(d,w,m,side,false,false,true)):arrivalWorkshopMasses&&side==='south'?d.preserveShading(count=>loft(count,w,m,side,false,true),()=>loft(d,w,m,side,true)):zipRoofWorks&&side==='west'?d.preserveShading(count=>loft(count,w,m,side,false,true),()=>loft(d,w,m,side,false,false,false,false,true)):loft(d,w,m,side));
  }
  const entry=farrierAndZip?{...refitZipDoorMaterial(doorMesh),...addZipEntryJambs({d,t:new T.Matrix4().makeTranslation(-115,0,-7.032)})}:null;
  const protectedGround=[];
@@ -197,11 +201,12 @@ export function renovateWestArrival({scene,base,floorY,gallery=false,arrivalWork
   const y=floorY(x,z);if(y===null||y<-.075||y>.24)throw Error('West ground inherited gap '+[x,y,z]);
   protectedGround.push(y);
  }
+ const roof=zipRoofWorks?d.preserveShading(()=>{},()=>buildZipRoofWorks({d,deck,surf})):null;
  const gate=gateCheeks(d,!gallery),walk=floorEdges(d,floorY);
  const root=new T.Group();root.name='West Gate and four Zip House warehouse faces';
  const triangles=d.attach(root);root.add(...d.signs);scene.add(root);
  stamped.forEach(o=>o.visible=false);
  const newGallery=gallery?rebuildWestGateGallery({scene,base}):null;
  if(newGallery)gate.minimumNewOverheadHeight=newGallery.minimumSpanY;
- return {gate,walk,faces,triangles,retained,...(entry?{entry}:{}),...(newGallery?{gallery:newGallery}:{}),countReplaced:stamped.length,sourceGroundChecks:protectedGround.length,nativeTraversalTested:false};
+ return {gate,walk,faces,triangles,retained,...(roof?{roof}:{}),...(entry?{entry}:{}),...(newGallery?{gallery:newGallery}:{}),countReplaced:stamped.length,sourceGroundChecks:protectedGround.length,nativeTraversalTested:false};
 }
