@@ -1,0 +1,180 @@
+{
+  "scope": "Two tapered paving fans at Main Street and a supported continuation on lower Cross Lane. A separate west Pump House wall gains two backed upper arches. Render only.",
+  "nativeAssetSHA256": "a44a46cd472c11b2a37b78fbdeda7a6908b6e754af8f4a458a150fb395c0f2f5",
+  "routeProbeSamples": 1929,
+  "captureFlags": "&cross-lane-pump-works",
+  "canonicalPortraitMatches": true,
+  "geometryTest": {
+    "proof": {
+      "stats": [
+        {
+          "id": "continuation of south Cross Lane",
+          "count": 192,
+          "miss": 0
+        },
+        {
+          "id": "west fan at Main Street junction",
+          "count": 47,
+          "miss": 1
+        },
+        {
+          "id": "east fan at Main Street junction",
+          "count": 55,
+          "miss": 0
+        }
+      ],
+      "batches": {
+        "road": 11172
+      },
+      "maximumRaise": 0.037,
+      "collidersChanged": false
+    },
+    "support": 4788,
+    "lower": 252,
+    "recess": 104,
+    "seats": {
+      "cross-south-footway": {
+        "eye": [
+          -95.1,
+          1.7,
+          7
+        ],
+        "ground": 0.07000000029802322
+      },
+      "cross-town-junction": {
+        "eye": [
+          -96.35,
+          1.7,
+          -2.8
+        ],
+        "ground": 0.0560000017285347
+      },
+      "south-pump-lane-crossing": {
+        "eye": [
+          -64.29741340859454,
+          1.7719999969005586,
+          34.92340187157677
+        ],
+        "ground": 0.07199999690055858
+      },
+      "pump34-east-court": {
+        "eye": [
+          -31.5,
+          1.7700000002980234,
+          26
+        ],
+        "ground": 0.07000000029802333
+      },
+      "w314-northwest-curtain-end": {
+        "eye": [
+          -121.96,
+          1.7120000001043083,
+          -46.84
+        ],
+        "ground": 0.012000000104308128
+      }
+    },
+    "wall": {
+      "gallery": {
+        "lot": 34,
+        "face": "west",
+        "grilleRecesses": 2,
+        "backingDepth": 0.774,
+        "projection": 0.31,
+        "originalLowerStorey": true
+      },
+      "lot": 34,
+      "face": "west",
+      "trade": "pump house",
+      "lowerOpenings": 2,
+      "upperOpenings": 0,
+      "masonryBlocks": 166,
+      "centerDoor": false,
+      "wallPlane": [
+        0,
+        0,
+        0
+      ],
+      "maximumProjection": 0.245
+    },
+    "triangles": {
+      "plaster": 412,
+      "limestone": 6832,
+      "oak": 660,
+      "iron": 708
+    }
+  },
+  "receiptKeysChanged": [
+    "alleyWorkEdges",
+    "crossLanePumpWorks",
+    "mainPaving",
+    "marketCivicAxis",
+    "townStreetStitches",
+    "townSurfaceFabric",
+    "watercourt",
+    "weighDyeReturns",
+    "westMarketCarriageway"
+  ],
+  "views": {
+    "cross-south-footway": {
+      "desktop": {
+        "beforeSHA256": "767530418bd2bd3d65f8e8710802d17663656a3bdbfd2a2ea27e594677ae287c",
+        "afterSHA256": "c1106f12a495ad860cdefcb1901dfb1af705392372ae80e4013d4d6aee43e0a4",
+        "changedPixels": 5151
+      },
+      "portrait": {
+        "beforeSHA256": "19b3e85edc5cb1cf8f4f727224d97d19570b8fc65c422fa9b847bd419e2d2c55",
+        "afterSHA256": "a56de76d2feeac3392c71ec4ea600083718eb21413379a9dcae7f578bac19d1e",
+        "changedPixels": 5431
+      }
+    },
+    "cross-town-junction": {
+      "desktop": {
+        "beforeSHA256": "e105198fd889e148bf67cca752cd476b638bb4fbcf5f8c035628c66ebdf62513",
+        "afterSHA256": "e779e57f3db56b729b35cd06376d6d6da7ee05d70bcd8ba46c0a8794b50d9101",
+        "changedPixels": 38746
+      },
+      "portrait": {
+        "beforeSHA256": "20ee638f8aec980668f85812aaf0c1a19516930f4e4634a38bf33df0eb6ab608",
+        "afterSHA256": "6f163ba5340eb06faf998dad434ef8e208bfa5492fe0b4162626f22df45ef195",
+        "changedPixels": 1363
+      }
+    },
+    "south-pump-lane-crossing": {
+      "desktop": {
+        "beforeSHA256": "ba6f74734b0121389835a7f70434599661e913d9adeadd30ed2f0804e19c11a5",
+        "afterSHA256": "2149eabcd7d83f5ab3bdc00530c1d46022870bcf0e7a334e40eb67acbd4fe0a6",
+        "changedPixels": 50668
+      },
+      "portrait": {
+        "beforeSHA256": "1e37df016888d87b1e7aad4e70c99d5074cafabeed0d2e0734dc218769c0bb41",
+        "afterSHA256": "4e71e795f3157ae82f1c5d982148af873805d26a1fc36f9f8b7542c4ccacf19d",
+        "changedPixels": 29677
+      }
+    },
+    "pump34-east-court": {
+      "desktop": {
+        "beforeSHA256": "c7b654b47a7b99e1723e6f1c1c9b483ea6031a6759c20b12a7a4965deba4f5d2",
+        "afterSHA256": "c7b654b47a7b99e1723e6f1c1c9b483ea6031a6759c20b12a7a4965deba4f5d2",
+        "changedPixels": 0
+      },
+      "portrait": {
+        "beforeSHA256": "88f7286314d47e1ea068e7746c7821c2c5549499ed557aff4e658cd005420ae9",
+        "afterSHA256": "88f7286314d47e1ea068e7746c7821c2c5549499ed557aff4e658cd005420ae9",
+        "changedPixels": 0
+      }
+    },
+    "w314-northwest-curtain-end": {
+      "desktop": {
+        "beforeSHA256": "8ac1f2b644c35366031de18b00b02e021bd425089c55551dd748d55f46478e76",
+        "afterSHA256": "8ac1f2b644c35366031de18b00b02e021bd425089c55551dd748d55f46478e76",
+        "changedPixels": 0
+      },
+      "portrait": {
+        "beforeSHA256": "5e1d5515585816801c3a85e9087145b898ac7862df435cb7ba7d432a54ca8379",
+        "afterSHA256": "5e1d5515585816801c3a85e9087145b898ac7862df435cb7ba7d432a54ca8379",
+        "changedPixels": 0
+      }
+    }
+  }
+}
