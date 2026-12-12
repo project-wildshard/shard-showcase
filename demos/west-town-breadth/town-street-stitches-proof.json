@@ -1,0 +1,297 @@
+{
+  "scope": "World-space material transitions across the Cross Lane entry and south workshop lane. Original floor geometry, objects, and collision unchanged; staged walking-height browser views.",
+  "nativeAssetSHA256": "a44a46cd472c11b2a37b78fbdeda7a6908b6e754af8f4a458a150fb395c0f2f5",
+  "routeProbeSamples": 1929,
+  "canonicalPortraitMatches": true,
+  "geometryTest": {
+    "paths": 1230,
+    "materialChanges": 5,
+    "chained": 3,
+    "seats": {
+      "cross-town-junction": {
+        "eye": [
+          -96.35,
+          1.7,
+          -2.8
+        ],
+        "aim": [
+          -94.9,
+          2.05,
+          22
+        ],
+        "f": 65,
+        "ground": 0.0560000017285347
+      },
+      "south-blind-turn": {
+        "eye": [
+          -108.4,
+          1.712,
+          33.8
+        ],
+        "aim": [
+          -100.5,
+          2.12,
+          34.25
+        ],
+        "f": 66,
+        "ground": 0.07199999690055847
+      },
+      "w278-25-south-east": {
+        "eye": [
+          -36.8786752167168,
+          1.7900000035762784,
+          -18.135990218875104
+        ],
+        "aim": [
+          -42.78,
+          3.285,
+          -20.78
+        ],
+        "f": 64,
+        "ground": 0.09000000357627858
+      }
+    },
+    "proof": {
+      "regions": [
+        [
+          -101.7,
+          -88.6,
+          -5.3,
+          17.5
+        ],
+        [
+          -111.2,
+          -96.65,
+          32.05,
+          36.12
+        ]
+      ],
+      "materialOnly": true,
+      "nativeGeometryChanged": false,
+      "routeSupportSamples": 143,
+      "minGround": 0.012000000104308017,
+      "maxGround": 0.08950000256299973,
+      "dressed": 2,
+      "changed": [
+        {
+          "name": "ZIP_|_Main_Street_measured_section",
+          "parent": "Scene",
+          "dressed": false
+        },
+        {
+          "name": "source_ground_plane_and_added_circulation",
+          "parent": "TOWN_|_source_ground_plane_and_added_circulation",
+          "dressed": false
+        },
+        {
+          "name": "source_ground_plane_and_added_circulation_2",
+          "parent": "TOWN_|_source_ground_plane_and_added_circulation",
+          "dressed": false
+        },
+        {
+          "name": "Rebuilt block road",
+          "parent": "Cross Lane and Park Gate fitted street and drain courses",
+          "dressed": true
+        },
+        {
+          "name": "Rebuilt block road",
+          "parent": "North and South Alley handover roofs and fitted heel stones",
+          "dressed": true
+        }
+      ]
+    }
+  },
+  "scene": {
+    "regions": [
+      [
+        -101.7,
+        -88.6,
+        -5.3,
+        17.5
+      ],
+      [
+        -111.2,
+        -96.65,
+        32.05,
+        36.12
+      ]
+    ],
+    "materialOnly": true,
+    "nativeGeometryChanged": false,
+    "routeSupportSamples": 143,
+    "minGround": 0.012000000104308017,
+    "maxGround": 0.08950000256299973,
+    "dressed": 12,
+    "changed": [
+      {
+        "name": "ZIP_|_Main_Street_measured_section",
+        "parent": "Verified W0b Range predecessor",
+        "dressed": false
+      },
+      {
+        "name": "source_ground_plane_and_added_circulation",
+        "parent": "TOWN_|_source_ground_plane_and_added_circulation",
+        "dressed": false
+      },
+      {
+        "name": "source_ground_plane_and_added_circulation_2",
+        "parent": "TOWN_|_source_ground_plane_and_added_circulation",
+        "dressed": false
+      },
+      {
+        "name": "Rebuilt block road",
+        "parent": "Park Gate: four civic loggias",
+        "dressed": true
+      },
+      {
+        "name": "Rebuilt block road",
+        "parent": "Four re-authored houses and fitted street floor",
+        "dressed": true
+      },
+      {
+        "name": "Rebuilt block road",
+        "parent": "Main Street lease lots: dressed approaches, different roof frames",
+        "dressed": true
+      },
+      {
+        "name": "Rebuilt block road",
+        "parent": "Setts and shallow water lines in two vacant shop delivery courts",
+        "dressed": true
+      },
+      {
+        "name": "Rebuilt block road",
+        "parent": "Outer west promenade and East Gate footway",
+        "dressed": true
+      },
+      {
+        "name": "Rebuilt block road",
+        "parent": "Repair threshold seams and bare verge junctions on existing streets",
+        "dressed": true
+      },
+      {
+        "name": "Rebuilt block road",
+        "parent": "Repair threshold seams and bare verge junctions on existing streets",
+        "dressed": true
+      },
+      {
+        "name": "Rebuilt block road",
+        "parent": "Repair threshold seams and bare verge junctions on existing streets",
+        "dressed": true
+      },
+      {
+        "name": "Rebuilt block road",
+        "parent": "Repair threshold seams and bare verge junctions on existing streets",
+        "dressed": true
+      },
+      {
+        "name": "Rebuilt block road",
+        "parent": "Cross Lane and Park Gate fitted street and drain courses",
+        "dressed": true
+      },
+      {
+        "name": "Rebuilt block road",
+        "parent": "Weigh House hoist gable and Cloth Court stone foot",
+        "dressed": true
+      },
+      {
+        "name": "Rebuilt block road",
+        "parent": "North and South Alley handover roofs and fitted heel stones",
+        "dressed": true
+      }
+    ]
+  },
+  "frames": {
+    "cross-town-junction": {
+      "desktop": {
+        "beforeSHA256": "1ded85c459b375b2d51a762bef5ee62adc930a45525189e2f2bec5238f85989e",
+        "afterSHA256": "2ed483ff3fb9bde76adb7edb7b0898c429305d4fd8a24ea8f295376b06db9191",
+        "changedRgbPixels": 218880,
+        "exactRgbUnchanged": false,
+        "bounds": [
+          0,
+          402,
+          1279,
+          739
+        ]
+      },
+      "portrait": {
+        "beforeSHA256": "07080ffdc3d769939464de0adba1a6c1c94c847b1ad670c46e0439baac07d03c",
+        "afterSHA256": "63f89f28f7521e9f5a4230c90a52f0d69cfad61c9c325f219cce60cd89166208",
+        "changedRgbPixels": 102787,
+        "exactRgbUnchanged": false,
+        "bounds": [
+          0,
+          413,
+          389,
+          759
+        ]
+      }
+    },
+    "south-blind-turn": {
+      "desktop": {
+        "beforeSHA256": "3a594da94f735dba7f06e7c729c33a1722ec571334fc0632706a576c1e72ae79",
+        "afterSHA256": "78d980d6ff0b8399fce68a8688dbbd198ba9ece876dc4efd90ded97e2e25eba5",
+        "changedRgbPixels": 95905,
+        "exactRgbUnchanged": false,
+        "bounds": [
+          280,
+          483,
+          1057,
+          739
+        ]
+      },
+      "portrait": {
+        "beforeSHA256": "358b29392b7037427365412c982042ccaf25af2856ef367cdff5b75bb25ea058",
+        "afterSHA256": "19d7e818e991edb71b1d510cd4f520319c349de7a8a8fe5311a2518ab9ef705b",
+        "changedRgbPixels": 74057,
+        "exactRgbUnchanged": false,
+        "bounds": [
+          0,
+          497,
+          389,
+          759
+        ]
+      }
+    },
+    "w278-25-south-east": {
+      "desktop": {
+        "beforeSHA256": "3a54d66d0968344adaceb4f805f2823c9581b156807961c841db83999325ba0b",
+        "afterSHA256": "3a54d66d0968344adaceb4f805f2823c9581b156807961c841db83999325ba0b",
+        "changedRgbPixels": 0,
+        "exactRgbUnchanged": true,
+        "bounds": null
+      },
+      "portrait": {
+        "beforeSHA256": "860467f39ad87beb73b429df9d085e2749ac9000fe5ca0f6a1c8f3c0c3421a06",
+        "afterSHA256": "860467f39ad87beb73b429df9d085e2749ac9000fe5ca0f6a1c8f3c0c3421a06",
+        "changedRgbPixels": 0,
+        "exactRgbUnchanged": true,
+        "bounds": null
+      }
+    }
+  },
+  "regrades": [
+    {
+      "key": "cross-town-junction",
+      "id": "W0b-CROSS",
+      "facet": "street junction",
+      "before": 4.1,
+      "after": 4.2,
+      "reason": "Tone and wear carry the drainage spine across the entry more clearly. It still reads as a single strip, particularly beside the flat footways."
+    },
+    {
+      "key": "south-blind-turn",
+      "id": "W0b-ALLEY-S",
+      "facet": "blind corners",
+      "before": 4.1,
+      "after": 4.2,
+      "reason": "Paler worn stone sets the path apart from the damp margins. The tight distant turn and squared timber braces still read as provisional."
+    }
+  ],
+  "coverage": {
+    "total": 426,
+    "belowFive": 254,
+    "ungraded": 172,
+    "cleared": 0
+  }
+}

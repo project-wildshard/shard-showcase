@@ -2623,3 +2623,18 @@ checkout with the review's Three.js dependency available. It checks the
 unchanged native meshes, flight and landing clearance, held roof height,
 and unchanged entrance rays. See `zip-roof-works-proof.json` for the
 matched render receipts and scores.
+
+### W304: Cross Lane junction and south work lane
+
+Add `&town-street-stitches` to the cumulative W303 review. From
+`cross-town-junction` compare the flared setts where Main Street joins
+Cross Lane's spine, and from `south-blind-turn` compare the worn middle
+and damp side run. This changes materials, not geometry. Existing cut
+stone contours are retained, and the adjoining pavement fades across
+irregular rows rather than ending at a hard outline.
+
+Run `node demos/west-town-breadth/town-street-stitches-test.mjs` with
+Three.js installed for the review. It checks that native and dressed
+meshes retain their geometry and transforms, verifies the original
+ground at both views and along the two routes, and checks that the
+material hook composes with the earlier alley surface.
