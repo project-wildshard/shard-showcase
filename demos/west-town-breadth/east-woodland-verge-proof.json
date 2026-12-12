@@ -1,0 +1,380 @@
+{
+  "scope": "Matched desktop and portrait Chromium proof, not gameplay. Rooted East Verge ironwoods, textured drainage edges and worn road transition, original ground buffers and gameplay unchanged.",
+  "nativeGLBSHA256": "a44a46cd472c11b2a37b78fbdeda7a6908b6e754af8f4a458a150fb395c0f2f5",
+  "unchangedRouteProbes": 1929,
+  "exactPortraitsMatch": true,
+  "geometry": {
+    "grove": {
+      "trunks": [
+        {
+          "x": 29.25,
+          "z": -8.72,
+          "root": 0.06595431644429084,
+          "leafCount": 1648,
+          "height": 5.45
+        },
+        {
+          "x": 37.6,
+          "z": 9.16,
+          "root": 0.22142556318767603,
+          "leafCount": 1710,
+          "height": 6.26
+        },
+        {
+          "x": 47.8,
+          "z": -11.92,
+          "root": 1.7242558351452288,
+          "leafCount": 1710,
+          "height": 7.17
+        },
+        {
+          "x": 54.3,
+          "z": 10.71,
+          "root": 0.7496922085294777,
+          "leafCount": 1710,
+          "height": 5.74
+        }
+      ],
+      "bands": [
+        {
+          "side": -1,
+          "start": 14.1,
+          "end": 44.9,
+          "maximumRise": 0.758228465095805,
+          "minOffset": 6.356567377029412,
+          "triangles": 1692
+        },
+        {
+          "side": 1,
+          "start": 20.6,
+          "end": 51.4,
+          "maximumRise": 0.7820756909763485,
+          "minOffset": 6.51184365185667,
+          "triangles": 1692
+        }
+      ],
+      "branchTriangles": 14112,
+      "leafTriangles": 27112,
+      "originalGroundAndBattleRouteUnchanged": true
+    },
+    "road": {
+      "found": [
+        "source_ground_plane_and_added_circulation",
+        "source_ground_plane_and_added_circulation_1",
+        "source_ground_plane_and_added_circulation_3",
+        "Clipped existing East road terrain"
+      ],
+      "materials": 4,
+      "finishOnly": true
+    },
+    "seats": {
+      "east-join": {
+        "eye": [
+          -18.5,
+          1.7,
+          4.2
+        ],
+        "aim": [
+          -7.5,
+          2.72,
+          0.3
+        ],
+        "ground": 0.09000000357627869
+      },
+      "east-threshold-arch": {
+        "eye": [
+          -22,
+          1.78,
+          0
+        ],
+        "aim": [
+          -7.9,
+          3.03,
+          0
+        ],
+        "ground": 0.0989999994635582
+      },
+      "east-near-return": {
+        "eye": [
+          8.78,
+          1.7,
+          0.41
+        ],
+        "aim": [
+          -10,
+          2.35,
+          0.05
+        ],
+        "ground": -0.014000000432133675
+      },
+      "east-road-onward": {
+        "eye": [
+          15.4,
+          1.7,
+          -0.42
+        ],
+        "aim": [
+          50,
+          2.8,
+          0.58
+        ],
+        "ground": -0.014000000432133675
+      },
+      "east-in": {
+        "eye": [
+          -2.4,
+          1.7,
+          0.45
+        ],
+        "aim": [
+          -23,
+          2.42,
+          0
+        ],
+        "ground": 0
+      }
+    },
+    "clearRays": 2376,
+    "originalGeometryUnchanged": true
+  },
+  "roadScene": {
+    "found": [
+      "source_ground_plane_and_added_circulation",
+      "source_ground_plane_and_added_circulation_1",
+      "source_ground_plane_and_added_circulation_3",
+      "Clipped existing East road terrain",
+      "Rebuilt block road"
+    ],
+    "materials": 5,
+    "finishOnly": true
+  },
+  "groveScene": {
+    "trunks": [
+      {
+        "x": 29.25,
+        "z": -8.72,
+        "root": 0.06595431644429084,
+        "leafCount": 1648,
+        "height": 5.45
+      },
+      {
+        "x": 37.6,
+        "z": 9.16,
+        "root": 0.22142556318767603,
+        "leafCount": 1710,
+        "height": 6.26
+      },
+      {
+        "x": 47.8,
+        "z": -11.92,
+        "root": 1.7242558351452288,
+        "leafCount": 1710,
+        "height": 7.17
+      },
+      {
+        "x": 54.3,
+        "z": 10.71,
+        "root": 0.7496922085294777,
+        "leafCount": 1710,
+        "height": 5.74
+      }
+    ],
+    "bands": [
+      {
+        "side": -1,
+        "start": 14.1,
+        "end": 44.9,
+        "maximumRise": 0.758228465095805,
+        "minOffset": 6.356567377029412,
+        "triangles": 1692
+      },
+      {
+        "side": 1,
+        "start": 20.6,
+        "end": 51.4,
+        "maximumRise": 0.7820756909763485,
+        "minOffset": 6.51184365185667,
+        "triangles": 1692
+      }
+    ],
+    "branchTriangles": 14112,
+    "leafTriangles": 27112,
+    "originalGroundAndBattleRouteUnchanged": true
+  },
+  "frames": {
+    "east-join": {
+      "portrait": {
+        "beforeSHA256": "7c27801ff8056c309d89ea1fc0c98e2b0a9cdf27cfa624523b3321bf075d0e09",
+        "afterSHA256": "a010e6f0b908e6710046f433a7e617382d0b14bd6f30e714219db3d2334633cf",
+        "changedPixels": 79467,
+        "bounds": [
+          0,
+          356,
+          389,
+          759
+        ]
+      },
+      "desktop": {
+        "beforeSHA256": "1bc3a826ab559e6d0d0406ee86993843b86caab67c24736f38f2aea650fe7355",
+        "afterSHA256": "5e6f925120acdd2cce14419faba95de7aea324010b2f8e8e0063c3cdab13ce48",
+        "changedPixels": 165448,
+        "bounds": [
+          0,
+          345,
+          1279,
+          739
+        ]
+      }
+    },
+    "east-threshold-arch": {
+      "portrait": {
+        "beforeSHA256": "6ad2a69d4c7b73f8152299d19b1708ed4a67f026724ffff32eb0144b9232cd48",
+        "afterSHA256": "83f992f6513f4d06b64c37b5abe3473048c61a6abc815fb9b2f3af3a7e4abce5",
+        "changedPixels": 40900,
+        "bounds": [
+          0,
+          364,
+          389,
+          589
+        ]
+      },
+      "desktop": {
+        "beforeSHA256": "f62423fc38461e4ddced109cd467991dc7f2ac5a506bb231e41799954538d894",
+        "afterSHA256": "b0a3516aee4273aaa08ddaab7e0f70ccb1c6d6dfde044f4570c9ef02ab5a6950",
+        "changedPixels": 47130,
+        "bounds": [
+          125,
+          354,
+          1130,
+          574
+        ]
+      }
+    },
+    "east-near-return": {
+      "portrait": {
+        "beforeSHA256": "5b7dadec45593a2908453ca73cbb548ded16615191d6e002f04b565e1476ea7a",
+        "afterSHA256": "daa5fb336e5094d59fbf654814fe44f3cdcd0910c2ae8e1e6368eac4b3b883d4",
+        "changedPixels": 5328,
+        "bounds": [
+          2,
+          421,
+          389,
+          759
+        ]
+      },
+      "desktop": {
+        "beforeSHA256": "c8e28e146a1f732feddbd2b067e5237c734de646e7e03542fe4fe9c81c4d13ab",
+        "afterSHA256": "c218c01a6ceb99d7894351c7f933fd5c6775715d3f6581d204ba0ba0edaf87ed",
+        "changedPixels": 25579,
+        "bounds": [
+          0,
+          421,
+          1277,
+          739
+        ]
+      }
+    },
+    "east-road-onward": {
+      "portrait": {
+        "beforeSHA256": "e44c7a9235e5e53dadcbe665b9fb2bb9b29e6de41201be79ba878b0b94c43d55",
+        "afterSHA256": "b5979c551787fd619e12f88c9ae983238366db7cc84cc0675163814db076e681",
+        "changedPixels": 130474,
+        "bounds": [
+          0,
+          263,
+          389,
+          759
+        ]
+      },
+      "desktop": {
+        "beforeSHA256": "cc57fc4da81c65826a67366f961436ef2ee9bd91def1a3ec4968fcfb9a4e5a82",
+        "afterSHA256": "ebf3e0e95e4c96522bdd38de8766c0d0a286aaf4c2abfa8ac611b07c0ef5d6a3",
+        "changedPixels": 416377,
+        "bounds": [
+          0,
+          184,
+          1279,
+          739
+        ]
+      }
+    },
+    "east-in": {
+      "portrait": {
+        "beforeSHA256": "5b45387d40b0d769d258457ed1b0719be53ebe1cc0b57b31cfdc5711868baf69",
+        "afterSHA256": "2569ed86ba9de9687674b0d530f5104359cc51c02fd378e0384ffa01f94fa6a9",
+        "changedPixels": 37486,
+        "bounds": [
+          0,
+          451,
+          389,
+          576
+        ]
+      },
+      "desktop": {
+        "beforeSHA256": "d30f126aea866baa146acb658c7f24c09c1b375454f07ac7bf7f5049de4a2d1a",
+        "afterSHA256": "b17d15eb0d310bc93521eacc7fb36efb42a4d9f3dba68d07ba793df397eb97b1",
+        "changedPixels": 48025,
+        "bounds": [
+          32,
+          431,
+          1279,
+          572
+        ]
+      }
+    },
+    "w278-25-south-east": {
+      "portrait": {
+        "beforeSHA256": "384f2e6588e6b01668268bea5414d789a48a47627c6e08eed040f0dc4140c815",
+        "afterSHA256": "384f2e6588e6b01668268bea5414d789a48a47627c6e08eed040f0dc4140c815",
+        "changedPixels": 0,
+        "bounds": null
+      },
+      "desktop": {
+        "beforeSHA256": "3a54d66d0968344adaceb4f805f2823c9581b156807961c841db83999325ba0b",
+        "afterSHA256": "3a54d66d0968344adaceb4f805f2823c9581b156807961c841db83999325ba0b",
+        "changedPixels": 0,
+        "bounds": null
+      }
+    }
+  },
+  "regrades": [
+    {
+      "id": "W0b-GATE-EAST",
+      "facet": "inside approach",
+      "key": "east-join",
+      "before": 4.5,
+      "after": 4.6,
+      "reason": "Matched supported walking-height desktop and phone. Ironwood stems and leaf clusters stand behind the near pines and give the gate approach a second layer. The paving still changes pattern abruptly at the curb."
+    },
+    {
+      "id": "W0b-GATE-EAST",
+      "facet": "arch and threshold",
+      "key": "east-threshold-arch",
+      "before": 4.7,
+      "after": 4.8,
+      "reason": "Matched supported walking-height desktop and phone. New rooted crowns punctuate both sides beyond the gate and shallow bands connect the road to its shoulders. The foreground sill and straight road edges still look placed in separate layers."
+    },
+    {
+      "id": "W0b-GATE-EAST",
+      "facet": "outside looking in",
+      "key": "east-near-return",
+      "before": 4.6,
+      "after": 4.6,
+      "reason": "Matched supported walking-height desktop and phone. Damp road wear is present but most of the new landscape sits behind the camera; the obelisk and abrupt crosswise paving still lead the frame."
+    },
+    {
+      "id": "W0b-GATE-EAST",
+      "facet": "outside looking onward",
+      "key": "east-road-onward",
+      "before": 4.7,
+      "after": 4.8,
+      "reason": "Matched supported walking-height desktop and phone. Rooted, irregular broadleaf crowns layer over the conifer silhouettes, and two worn tracks read in the center. The distant valley is unchanged and the pale road still dominates the phone foreground."
+    }
+  ],
+  "coverage": {
+    "views": 426,
+    "belowFive": 254,
+    "ungraded": 172,
+    "clearedFive": 0
+  }
+}

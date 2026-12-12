@@ -141,5 +141,5 @@ export async function stageEastOutside({scene,floorY,transition=false}){
  }
  const edge=centre.map(v=>({...v,east:floorEast(3.004,v.z)}));
  if(edge.some(v=>v.east===null||Math.abs(v.east-v.y)>.08))throw Error('The visual join has a large vertical mismatch');
- return {floorEast,groundEdge:map.depthFar*-1,receipt:{westLimit:3,roadWidth:12.5,noDuplicateGate:true,artOnly:true,westEdge:edge,eastRoadGroundProbes:outer.length,eastRoadRange:[Math.min(...outer),Math.max(...outer)],terrainTriangles:ground.geometry.index.count/3,vergeTriangles:edging.geometry.index.count/3,trackedProps:propProof,rebuiltTransition}};
+ return {floorEast,sampleEast:sample,groundEdge:map.depthFar*-1,receipt:{westLimit:3,roadWidth:12.5,noDuplicateGate:true,artOnly:true,westEdge:edge,eastRoadGroundProbes:outer.length,eastRoadRange:[Math.min(...outer),Math.max(...outer)],terrainTriangles:ground.geometry.index.count/3,vergeTriangles:edging.geometry.index.count/3,trackedProps:propProof,rebuiltTransition}};
 }

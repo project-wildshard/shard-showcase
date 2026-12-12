@@ -2539,3 +2539,18 @@ Run `node demos/west-town-breadth/movers-dispatch-approach-test.mjs` to
 verify the shed footprint and supports, five supported camera views
 and 1,196 original aperture clearance rays. The art ledger uses matched
 desktop and phone Chromium views rather than a beauty render.
+
+### W299: East Gate woodland road
+
+Add `&east-woodland-verge` to the W298 review. Four asymmetric ironwoods
+root in the existing outdoor ground. Their branches use curved
+tubes that decrease in detail with diameter, and their foliage uses
+ridged blades instead of crossed cards. Two tapering root banks blend
+into the existing verges. Dark wheel wear and damp shoulder marks
+follow the original road into the woodland. The lookout, shed,
+foundries, far ridge geometry, combat transition and collision stay as
+authored.
+
+Run `node demos/west-town-breadth/east-woodland-verge-test.mjs` to verify
+the original meshes, five eye-height seats and 2,376 clearance rays
+across the protected road.
