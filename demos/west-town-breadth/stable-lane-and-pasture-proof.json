@@ -1,0 +1,304 @@
+{
+  "scope": "Matched desktop and portrait Chromium proof, not gameplay. Stable Lane hay loft and asymmetric pasture banks; original route and fencing source retained.",
+  "nativeGLBSHA256": "a44a46cd472c11b2a37b78fbdeda7a6908b6e754af8f4a458a150fb395c0f2f5",
+  "unchangedRouteProbes": 1929,
+  "exactPortraitsMatch": true,
+  "geometry": {
+    "loft": {
+      "mounts": [
+        {
+          "end": -1,
+          "z": -0.91,
+          "wall": -42.400001525878906,
+          "name": "LOT_22_house",
+          "ground": 0.01200000010430824
+        },
+        {
+          "end": -1,
+          "z": 0.86,
+          "wall": -42.400001525878906,
+          "name": "LOT_22_house",
+          "ground": 0.012000000104308128
+        },
+        {
+          "end": 1,
+          "z": -0.91,
+          "wall": -27.850000381469727,
+          "name": "Stable_lime_plaster_wall",
+          "ground": 0.07999999821186066
+        },
+        {
+          "end": 1,
+          "z": 0.86,
+          "wall": -27.850000381469727,
+          "name": "Stable_lime_plaster_wall",
+          "ground": 0.07999999821186066
+        }
+      ],
+      "skySlot": 4.65,
+      "lowestNewHeadroom": 4.549181938171387,
+      "slates": 408,
+      "batches": {
+        "oak": 3272,
+        "iron": 48,
+        "tile": 1128
+      },
+      "noNewStreetPosts": true,
+      "originalCollisionUnchanged": true
+    },
+    "pasture": {
+      "banks": [
+        {
+          "id": "west pasture hollow",
+          "maxRise": 1.8238093920835172,
+          "nearestTrackCentre": 5.850916600362922,
+          "triangles": 3036,
+          "rejectedNodes": 0
+        },
+        {
+          "id": "east pasture bend",
+          "maxRise": 1.892723364114436,
+          "nearestTrackCentre": 6.483242200582534,
+          "triangles": 3036,
+          "rejectedNodes": 0
+        }
+      ],
+      "originalFloorAndFencesRetained": true,
+      "originalCollisionUnchanged": true
+    },
+    "seats": {
+      "stable-in": {
+        "eye": [
+          -36.2,
+          1.7,
+          -65.6
+        ],
+        "aim": [
+          -36,
+          2.42,
+          -45
+        ],
+        "ground": 0.05999999865889549
+      },
+      "stable-out": {
+        "eye": [
+          -36.2,
+          1.7,
+          -54.2
+        ],
+        "aim": [
+          -36.6,
+          2.35,
+          -75
+        ],
+        "ground": 0.05000000074505795
+      },
+      "stable-verge": {
+        "eye": [
+          -36.4,
+          1.7,
+          -66.3
+        ],
+        "aim": [
+          -32.5,
+          2.2,
+          -86
+        ],
+        "ground": 0.05999999865889549
+      },
+      "stable-threshold-arch": {
+        "eye": [
+          -36,
+          1.72,
+          -43.6
+        ],
+        "aim": [
+          -36,
+          3.14,
+          -60
+        ],
+        "ground": 0.05000000074505817
+      },
+      "stable-rear-corner": {
+        "eye": [
+          -31.7,
+          1.7,
+          -35.9
+        ],
+        "aim": [
+          -25.3,
+          2.65,
+          -39.8
+        ],
+        "ground": 0.05000000074505806
+      }
+    },
+    "overheadRays": 960,
+    "pastureRays": 1482,
+    "obeliskSightRays": 21,
+    "originalGeometryUnchanged": true
+  },
+  "frames": {
+    "stable-in": {
+      "portrait": {
+        "beforeSHA256": "3aa022f532c6a4ffa90d3db640283ce7559e47bf0f921c8b4f999e2b7bdced02",
+        "afterSHA256": "b9b0ecb795ac79fb61cf041120eb2b69cff74cdbf44b3d794e9f374e47fd697b",
+        "changedPixels": 24885,
+        "bounds": [
+          0,
+          232,
+          389,
+          464
+        ]
+      },
+      "desktop": {
+        "beforeSHA256": "b7e43ad0d11a7dbe7dbccb5d88a006545750ea1032b8050e4b3d0d8809f65eca",
+        "afterSHA256": "f9344c0f87a69615b0c145e3ff9a625b05f7e75e7c872dc160fdd3eca2cb97f3",
+        "changedPixels": 28009,
+        "bounds": [
+          398,
+          226,
+          874,
+          454
+        ]
+      }
+    },
+    "stable-out": {
+      "portrait": {
+        "beforeSHA256": "84a80bcb39ca41da8d7138787fe3f54e06351abdca6aaf0e3d400ef5921b1dc6",
+        "afterSHA256": "ba070d5bae72ad8f4f902b85e0fbcf6267201f9ef5ec3b03753ef8edae78bd23",
+        "changedPixels": 4654,
+        "bounds": [
+          0,
+          395,
+          389,
+          438
+        ]
+      },
+      "desktop": {
+        "beforeSHA256": "b72a1ca4986c10ebb003efe15a6b40b067bc0c366e846d8636f985c83b6d02d0",
+        "afterSHA256": "34f33ec2ead0b6d9e25e618f68e24e345198416e27c86c565f89a2b085aad04b",
+        "changedPixels": 7710,
+        "bounds": [
+          325,
+          385,
+          872,
+          433
+        ]
+      }
+    },
+    "stable-verge": {
+      "portrait": {
+        "beforeSHA256": "e6255ade84b34485ce0ab3a8686b16be808247328f0161eb4d98a94c69d5f01c",
+        "afterSHA256": "39e43df2ac8d341829ac74b8723085ed4b5891ec9efc5aa6e067a56ef169df77",
+        "changedPixels": 7504,
+        "bounds": [
+          170,
+          391,
+          389,
+          467
+        ]
+      },
+      "desktop": {
+        "beforeSHA256": "9ea4efc95e19bcb6f6c414926b2e3924bba9b81acf77582f1ce3dcee9fc5e1ca",
+        "afterSHA256": "75b35f5a05e7757e67aaaedd1fd48daa442276613c2396ba3c58b15513e39109",
+        "changedPixels": 28451,
+        "bounds": [
+          0,
+          379,
+          932,
+          481
+        ]
+      }
+    },
+    "stable-threshold-arch": {
+      "portrait": {
+        "beforeSHA256": "8ed0781eb8f11e4d2e446b86189fce8a3cb290973b6de44e030061ffea7ca5a4",
+        "afterSHA256": "251486b4374df5e168fdcb90ff7319e3e64c8e23cecb7abbb0aee7ee72458c39",
+        "changedPixels": 41861,
+        "bounds": [
+          0,
+          423,
+          321,
+          759
+        ]
+      },
+      "desktop": {
+        "beforeSHA256": "08ad99a1b5a49dab60cc8c8e7d6d28dc25d229e9f1cf556a87d16a78ce606d27",
+        "afterSHA256": "ec283a5c082779a39f110497346f5a640278ca4fd2f42dd2676f75f74c0c6fdb",
+        "changedPixels": 123236,
+        "bounds": [
+          0,
+          412,
+          763,
+          739
+        ]
+      }
+    },
+    "stable-rear-corner": {
+      "portrait": {
+        "beforeSHA256": "2dcd8d5c888a7b289e53668f1e1aa9b57954466925fac06eab3100fc7e71a741",
+        "afterSHA256": "2dcd8d5c888a7b289e53668f1e1aa9b57954466925fac06eab3100fc7e71a741",
+        "changedPixels": 0,
+        "bounds": null
+      },
+      "desktop": {
+        "beforeSHA256": "32d2ea3eb44ad0c36e522d37c9ee21478e1661b6544561c22b325164f47526ca",
+        "afterSHA256": "cebdfc3efd2c069809bbbe9d6b525133a057615db3c734055a7ce26ab96ca813",
+        "changedPixels": 70336,
+        "bounds": [
+          0,
+          0,
+          368,
+          282
+        ]
+      }
+    },
+    "w278-25-south-east": {
+      "portrait": {
+        "beforeSHA256": "384f2e6588e6b01668268bea5414d789a48a47627c6e08eed040f0dc4140c815",
+        "afterSHA256": "384f2e6588e6b01668268bea5414d789a48a47627c6e08eed040f0dc4140c815",
+        "changedPixels": 0,
+        "bounds": null
+      },
+      "desktop": {
+        "beforeSHA256": "3a54d66d0968344adaceb4f805f2823c9581b156807961c841db83999325ba0b",
+        "afterSHA256": "3a54d66d0968344adaceb4f805f2823c9581b156807961c841db83999325ba0b",
+        "changedPixels": 0,
+        "bounds": null
+      }
+    }
+  },
+  "regrades": [
+    {
+      "id": "W0b-GATE-STABLE",
+      "facet": "outside looking in",
+      "key": "stable-in",
+      "before": 4.3,
+      "after": 4.6,
+      "reason": "Matched walking-height desktop and phone. Two shorter hay lofts give the upper lane a layered silhouette and keep the obelisk framed in the middle. The road surface and empty near foreground are unchanged."
+    },
+    {
+      "id": "W0b-GATE-STABLE",
+      "facet": "inside approach",
+      "key": "stable-out",
+      "before": 4.5,
+      "after": 4.6,
+      "reason": "Matched walking-height desktop and phone. The first folds give the open field lopsided depth off the existing hoof track. The central path and distant horizon still read as a flat strip."
+    },
+    {
+      "id": "W0b-GATE-STABLE",
+      "facet": "outside looking onward",
+      "key": "stable-verge",
+      "before": 4.5,
+      "after": 4.6,
+      "reason": "Matched walking-height desktop and phone. Pasture folds now rise behind the route edge and blend into the grass. The straight brick strip, repeated trees and fence are still visible."
+    }
+  ],
+  "coverage": {
+    "views": 426,
+    "belowFive": 254,
+    "ungraded": 172,
+    "clearedFive": 0
+  }
+}

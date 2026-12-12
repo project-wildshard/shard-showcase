@@ -2508,3 +2508,18 @@ the original footprints, titles, eight footings and 725 clear aisle rays.
 Use the matched square and corner Pump House views to inspect what the
 lower profiles expose, and the two civic approaches to check the change
 in context.
+
+### W297: Stable Lane and paddock approaches
+
+Add `&stable-lane-pasture` to the W296 review. Two short fitted hay lofts
+overhang the stable cartway on wall bearings, with deep inset louvers
+and weathered hipped caps. The central slot preserves the view from
+Stable Gate to the civic obelisk. Deeper outside, a pair of asymmetrical
+pasture folds softens the flat roadside land without entering the
+existing course or changing the original fencing.
+
+Run `node demos/west-town-breadth/stable-lane-and-pasture-test.mjs` to
+verify four wall bearings, 960 headroom rays, 1,482 paddock clearance
+rays, and 21 uninterrupted landmark rays against the existing GLB.
+Compare the actual matched phone and desktop frames before assigning
+a whole-view grade; nothing changes gameplay collision.
