@@ -1,0 +1,538 @@
+{
+  "scope": "Matched desktop and portrait Chromium proof, not gameplay. West civic market open pottery plot, east fitted sailcloth stall and two lowered display boards retain original plan and interaction source.",
+  "nativeGLBSHA256": "a44a46cd472c11b2a37b78fbdeda7a6908b6e754af8f4a458a150fb395c0f2f5",
+  "unchangedRouteProbes": 1929,
+  "exactPortraitsMatch": true,
+  "geometry": {
+    "proof": {
+      "source": {
+        "booths": [
+          {
+            "id": "west pottery display",
+            "removedTriangles": 3992,
+            "original": 156
+          },
+          {
+            "id": "east textile stall",
+            "removedTriangles": 4392,
+            "original": 156
+          }
+        ],
+        "boards": [
+          {
+            "id": "Trophies",
+            "retainedTriangles": 6438,
+            "original": 1788,
+            "labels": 1596,
+            "maxPriorY": 3.769646167755127,
+            "oldFootprint": [
+              -42,
+              18
+            ],
+            "maxRenderY": 2.6657523174285886
+          },
+          {
+            "id": "Contracts",
+            "retainedTriangles": 5398,
+            "original": 2204,
+            "labels": 2156,
+            "maxPriorY": 3.8974976539611816,
+            "oldFootprint": [
+              -26,
+              17
+            ],
+            "maxRenderY": 2.9075482639312744
+          }
+        ]
+      },
+      "plots": [
+        {
+          "id": "west pottery display",
+          "footings": [
+            [
+              -49.43,
+              0.09000000357627869,
+              6.282
+            ],
+            [
+              -49.43,
+              0.09000000357627869,
+              7.718
+            ],
+            [
+              -46.57,
+              0.09000000357627869,
+              6.282
+            ],
+            [
+              -46.57,
+              0.09000000357627869,
+              7.718
+            ]
+          ],
+          "footprint": [
+            -49.865,
+            -46.135,
+            5.71,
+            8.29
+          ],
+          "canopy": false,
+          "localBounds": [
+            [
+              -1.7039999961853027,
+              -0.025999996811151505,
+              -0.8755000233650208
+            ],
+            [
+              1.7020000219345093,
+              1.364556074142456,
+              0.8755000233650208
+            ]
+          ]
+        },
+        {
+          "id": "east textile stall",
+          "footings": [
+            [
+              -25.43,
+              0.09000000357627869,
+              6.282
+            ],
+            [
+              -25.43,
+              0.09000000357627869,
+              7.718
+            ],
+            [
+              -22.57,
+              0.09000000357627869,
+              6.282
+            ],
+            [
+              -22.57,
+              0.09000000357627869,
+              7.718
+            ]
+          ],
+          "footprint": [
+            -25.865,
+            -22.135,
+            5.71,
+            8.29
+          ],
+          "canopy": true,
+          "localBounds": [
+            [
+              -1.8359999656677246,
+              -0.025999996811151505,
+              -1.2669999599456787
+            ],
+            [
+              1.8359999656677246,
+              3.558161973953247,
+              1.2669999599456787
+            ]
+          ]
+        }
+      ],
+      "batches": {
+        "limestone": 96,
+        "oak": 748,
+        "plaster": 10560,
+        "linen": 8508
+      },
+      "labelsAndNoticeTrianglesRetained": true,
+      "originalPlansAndCollidersUnchanged": true
+    },
+    "east": {
+      "id": "east waiting shelter",
+      "form": "hipped sailcloth and cut-stone feet",
+      "centre": [
+        -20.03,
+        12.67
+      ],
+      "footprint": [
+        -21.575000000000003,
+        -18.485,
+        10.215,
+        15.125
+      ],
+      "originalPostGround": [
+        [
+          -21.185000000000002,
+          0.09000000357627869,
+          14.685
+        ],
+        [
+          -18.875,
+          0.09000000357627869,
+          14.685
+        ],
+        [
+          -21.185000000000002,
+          0.09000000357627858,
+          10.655
+        ],
+        [
+          -18.875,
+          0.09000000357627858,
+          10.655
+        ]
+      ],
+      "centreGroundProbes": 63,
+      "originalGroundY": [
+        0.09000000357627858,
+        0.0900000035762788
+      ]
+    },
+    "seats": {
+      "range-pump-north-square": {
+        "eye": [
+          -49,
+          1.77,
+          5.4
+        ],
+        "aim": [
+          -49,
+          3.42,
+          20.4
+        ],
+        "ground": 0.0900000035762788
+      },
+      "range-new-pump-corner": {
+        "eye": [
+          -30.140000000000114,
+          1.7900000035762786,
+          16.86
+        ],
+        "aim": [
+          -42.4,
+          3,
+          20.4
+        ],
+        "ground": 0.09000000357627869
+      },
+      "plaza-south-shelters": {
+        "eye": [
+          -46.6,
+          1.79,
+          7
+        ],
+        "aim": [
+          -33.5,
+          2.44,
+          12.1
+        ],
+        "ground": 0.09849999845027924
+      },
+      "plaza-east-shelter": {
+        "eye": [
+          -27,
+          1.79,
+          8
+        ],
+        "aim": [
+          -20.25,
+          2.42,
+          13.3
+        ],
+        "ground": 0.0900000035762788
+      }
+    },
+    "tested": 725,
+    "sourceEdits": 7,
+    "sourceGLBUntouched": true
+  },
+  "reviewScene": {
+    "source": {
+      "booths": [
+        {
+          "id": "west pottery display",
+          "removedTriangles": 3992,
+          "original": 156
+        },
+        {
+          "id": "east textile stall",
+          "removedTriangles": 4392,
+          "original": 156
+        }
+      ],
+      "boards": [
+        {
+          "id": "Trophies",
+          "retainedTriangles": 6438,
+          "original": 1788,
+          "labels": 1596,
+          "maxPriorY": 3.769646167755127,
+          "oldFootprint": [
+            -42,
+            18
+          ],
+          "maxRenderY": 2.6657523174285886
+        },
+        {
+          "id": "Contracts",
+          "retainedTriangles": 5398,
+          "original": 2204,
+          "labels": 2156,
+          "maxPriorY": 3.8974976539611816,
+          "oldFootprint": [
+            -26,
+            17
+          ],
+          "maxRenderY": 2.9075482639312744
+        }
+      ]
+    },
+    "plots": [
+      {
+        "id": "west pottery display",
+        "footings": [
+          [
+            -49.43,
+            0.09000000357627869,
+            6.282
+          ],
+          [
+            -49.43,
+            0.09000000357627869,
+            7.718
+          ],
+          [
+            -46.57,
+            0.09000000357627869,
+            6.282
+          ],
+          [
+            -46.57,
+            0.09000000357627869,
+            7.718
+          ]
+        ],
+        "footprint": [
+          -49.865,
+          -46.135,
+          5.71,
+          8.29
+        ],
+        "canopy": false,
+        "localBounds": [
+          [
+            -1.7039999961853027,
+            -0.025999996811151505,
+            -0.8755000233650208
+          ],
+          [
+            1.7020000219345093,
+            1.364556074142456,
+            0.8755000233650208
+          ]
+        ]
+      },
+      {
+        "id": "east textile stall",
+        "footings": [
+          [
+            -25.43,
+            0.09000000357627869,
+            6.282
+          ],
+          [
+            -25.43,
+            0.09000000357627869,
+            7.718
+          ],
+          [
+            -22.57,
+            0.09000000357627869,
+            6.282
+          ],
+          [
+            -22.57,
+            0.09000000357627869,
+            7.718
+          ]
+        ],
+        "footprint": [
+          -25.865,
+          -22.135,
+          5.71,
+          8.29
+        ],
+        "canopy": true,
+        "localBounds": [
+          [
+            -1.8359999656677246,
+            -0.025999996811151505,
+            -1.2669999599456787
+          ],
+          [
+            1.8359999656677246,
+            3.558161973953247,
+            1.2669999599456787
+          ]
+        ]
+      }
+    ],
+    "batches": {
+      "limestone": 96,
+      "oak": 748,
+      "plaster": 10560,
+      "linen": 8508
+    },
+    "labelsAndNoticeTrianglesRetained": true,
+    "originalPlansAndCollidersUnchanged": true
+  },
+  "frames": {
+    "range-pump-north-square": {
+      "portrait": {
+        "beforeSHA256": "1bfca5b3d977c8a03d01e0695e9d5a4266136972dfbd38e0c762927996b5ef33",
+        "afterSHA256": "06699bd4f522a5929361f0b6541155681b5af2486aef8c38a48704be5a45f5ec",
+        "changedPixels": 215871,
+        "bounds": [
+          0,
+          0,
+          389,
+          759
+        ]
+      },
+      "desktop": {
+        "beforeSHA256": "396b97253dc09cb348647ec281bc4a6ab3031ae020972f343b48f88ff83e9d28",
+        "afterSHA256": "0010786b290e49f77c80ccfd1bf812adb270edd8849d86d6b45fe76b879b7df6",
+        "changedPixels": 581787,
+        "bounds": [
+          0,
+          0,
+          1109,
+          739
+        ]
+      }
+    },
+    "range-new-pump-corner": {
+      "portrait": {
+        "beforeSHA256": "dfe2f66d95d195065ea89c12742e85836d72cb63804ce6816c0e9a0b510a1d0c",
+        "afterSHA256": "52cb395382de7b222ab299f9d5d0336a9351e76c3a0c07a18bfca1b193de7cd8",
+        "changedPixels": 9412,
+        "bounds": [
+          207,
+          296,
+          386,
+          518
+        ]
+      },
+      "desktop": {
+        "beforeSHA256": "27e851b7c0c195a04b112930d04a2993a726bb37f4f88a350e2bff750bff83ca",
+        "afterSHA256": "1cc575cbbb7957d00ff86177cb86b4dc24dd5b861808b551ca710cf48208bb92",
+        "changedPixels": 17361,
+        "bounds": [
+          652,
+          289,
+          1221,
+          489
+        ]
+      }
+    },
+    "plaza-south-shelters": {
+      "portrait": {
+        "beforeSHA256": "12b072e083bafec3c9af049bf140093a092cfacec7d9f9438b0a81570ab2a489",
+        "afterSHA256": "d940fd651e5e64d5afd04fb9d8ebe9c2873b262732901ba8382a8846efb72e55",
+        "changedPixels": 8292,
+        "bounds": [
+          0,
+          347,
+          296,
+          453
+        ]
+      },
+      "desktop": {
+        "beforeSHA256": "e3fa1bbbc13550481ba0e5c2cffb3f50566fb0d82318f81465a7282dbd6988f6",
+        "afterSHA256": "959c5ee100d7dd11a14a0eb779ad82982fd3de47c1d4f843630ad45afca0b038",
+        "changedPixels": 60389,
+        "bounds": [
+          377,
+          252,
+          1279,
+          476
+        ]
+      }
+    },
+    "plaza-east-shelter": {
+      "portrait": {
+        "beforeSHA256": "996aa76f19cb449a6c059ad0800c6549437a4fd4f679cdc98b5e677bec13950b",
+        "afterSHA256": "d57c14f547db89d7115418de0a3b40635f1bab5a909cdb0568f0d662232cb907",
+        "changedPixels": 31046,
+        "bounds": [
+          0,
+          279,
+          339,
+          582
+        ]
+      },
+      "desktop": {
+        "beforeSHA256": "2f0e443c0e28fdc73e50e7433efc3b9df7ad807ddf936ba4cd0488779e9c59c9",
+        "afterSHA256": "56ef875a6964f96ac3f807be093650028870a97df9a786b044a33bd4caf7fd45",
+        "changedPixels": 283676,
+        "bounds": [
+          0,
+          0,
+          1279,
+          739
+        ]
+      }
+    },
+    "w278-25-south-east": {
+      "portrait": {
+        "beforeSHA256": "384f2e6588e6b01668268bea5414d789a48a47627c6e08eed040f0dc4140c815",
+        "afterSHA256": "384f2e6588e6b01668268bea5414d789a48a47627c6e08eed040f0dc4140c815",
+        "changedPixels": 0,
+        "bounds": null
+      },
+      "desktop": {
+        "beforeSHA256": "3a54d66d0968344adaceb4f805f2823c9581b156807961c841db83999325ba0b",
+        "afterSHA256": "3a54d66d0968344adaceb4f805f2823c9581b156807961c841db83999325ba0b",
+        "changedPixels": 0,
+        "bounds": null
+      }
+    }
+  },
+  "regrades": [
+    {
+      "id": "W0b-LOT-34",
+      "facet": "north",
+      "key": "range-pump-north-square",
+      "before": 4.3,
+      "after": 4.7,
+      "reason": "Matched walking-height desktop and phone. The former vendor canopy and poles no longer close off the whole upper wall; the door, full right arch and top of the left arch are visible together. The lowered board still hides the left shutter's base."
+    },
+    {
+      "id": "W0b-LOT-34",
+      "facet": "north-east",
+      "key": "range-new-pump-corner",
+      "before": null,
+      "after": null,
+      "reason": "Matched walking-height desktop and phone. The lowered Trophies board uncovers more of the upper north wall, but the board still blocks the whole lower return in the phone frame. Keep this corner ungraded."
+    },
+    {
+      "id": "W0b-PLAZA",
+      "facet": "south perimeter",
+      "key": "plaza-south-shelters",
+      "before": 4.3,
+      "after": 4.4,
+      "reason": "Matched walking-height desktop and phone. The lower Contracts board opens a gap to the masonry and the renewed hipped shelter is visible deeper in the court. The foreground shelter still dominates."
+    },
+    {
+      "id": "W0b-PLAZA",
+      "facet": "civic assets",
+      "key": "plaza-east-shelter",
+      "before": 4.2,
+      "after": 4.5,
+      "reason": "Matched walking-height desktop and phone. A tall hipped cover, open-lined rafters and fitted octagonal posts give the waiting shelter a readable silhouette; the roof seams and paving still need refinement."
+    }
+  ],
+  "coverage": {
+    "views": 426,
+    "belowFive": 254,
+    "ungraded": 172,
+    "clearedFive": 0
+  }
+}

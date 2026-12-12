@@ -16,7 +16,7 @@ const keep=[
 ];
 const tint=(hex)=>new T.Color(hex);
 function rough(k){const p=Math.sin(k*73.122+19.93)*18884.622;return p-Math.floor(p);}
-export function dressPlazaEdges({scene,floorY}){
+export function dressPlazaEdges({scene,floorY,formedEast=false}){
  const products={stone:[],wood:[],canvas:[]}, receipt=[];
  const mat=(kind)=>new T.MeshStandardMaterial({name:'Plaza shelters '+kind,roughness:kind==='stone'?.94:.87,vertexColors:true,side:kind==='canvas'?T.DoubleSide:T.FrontSide});
  function add(type,g,c,m,s){
@@ -35,6 +35,7 @@ export function dressPlazaEdges({scene,floorY}){
   if(Math.abs(a.z)-wz<5.3||Math.abs(a.x+34)-wx<1.7||
    keep.some(k=>Math.abs(a.x-k.x)<wx+k.rx&&Math.abs(a.z-k.z)<wz+k.rz)||
    a.x-wx< -55.8||a.x+wx> -16.15||Math.abs(a.z)+wz>19.72)throw Error('Shelter conflicts with reserved civic feature '+a.id);
+  const revised=formedEast&&a.id==='east waiting shelter';
   const y=floorY(a.x,a.z);if(y===null||y<.03||y>.2)throw Error('Original plaza support missing');
   const frame=new T.Matrix4().makeRotationY(a.angle).setPosition(a.x,y,a.z);
   const local=(x,y,z)=>new T.Vector3(x,y,z).applyMatrix4(frame);
@@ -52,8 +53,19 @@ export function dressPlazaEdges({scene,floorY}){
   for(const x of [-halfW,halfW])for(const z of [-halfD,halfD]){
    const p=local(x,0,z);const ground=floorY(p.x,p.z);if(ground===null||Math.abs(ground-y)>.04)throw Error('Disconnected shelter support '+a.id);
    contacts.push([p.x,ground,p.z]);
-   box('stone',stone,.39,.25,.38,x,.125,z);
-   box('wood',wood,.19,2.49,.20,x,1.50,z);
+   if(revised){
+    const stem=new T.CylinderGeometry(.112,.137,2.50,8).rotateY(Math.PI/8).translate(x,1.5,z);
+    add('wood',stem,wood.clone().lerp(tint('#4e544b'),.29),frame,i*431+placed++);
+    const foundation=new T.CylinderGeometry(.185,.222,.304,8).rotateY(Math.PI/8).translate(x,.149,z);
+    add('stone',foundation,stone,frame,i*55+placed++);
+    for(const [y,r,t] of [[.284,.191,.052],[.375,.151,.093],[2.702,.148,.057]]){
+     const collar=new T.CylinderGeometry(r,r+.014,t,8).rotateY(Math.PI/8).translate(x,y,z);
+     add('wood',collar,dry,frame,i*731+placed++);
+    }
+   }else{
+    box('stone',stone,.39,.25,.38,x,.125,z);
+    box('wood',wood,.19,2.49,.20,x,1.50,z);
+   }
    const dx=x>0?-1:1,dz=z>0?-1:1;
    beam(new T.Vector3(x,2.10,z),new T.Vector3(x+dx*.53,2.76,z),.123,dry);
    beam(new T.Vector3(x,2.10,z),new T.Vector3(x,2.76,z+dz*.50),.123,dry);
@@ -61,13 +73,55 @@ export function dressPlazaEdges({scene,floorY}){
   for(const z of [-halfD,halfD])box('wood',wood,a.w-.49,.169,.164,0,2.77,z);
   for(const x of [-halfW,halfW])box('wood',wood,.165,.164,a.d-.45,x,2.77,0);
   const roofHeight=(x,z)=>{
+   if(revised){
+    const u=Math.abs(x)/(a.w*.5),v=Math.abs(z)/(a.d*.5);
+    const hip=Math.max(u,v),curved=1-hip;
+    return 2.867+.95*(.75*curved+.25*curved*curved)+.104*u*u+.046*v*v
+     +.049*Math.sin((1-u)*Math.PI)*(1-v);
+   }
    const rise=.72*(1-Math.pow(Math.abs(z)/(a.d*.5),1.10));
    const tip=a.form==='hip'?T.MathUtils.smoothstep(a.w*.5-Math.abs(x),0,.77):1;
    return 2.89+rise*tip+.028*Math.sin(Math.PI*x/Math.max(.8,a.w*.2))*Math.sin(Math.PI*z/(a.d*.5))-.035*Math.cos(3.4*z);
   };
   // Curved canvas strips draped over a common roof form, not straight cubes.
   const canvas=tint(a.shade);
-  for(let strip=0;strip<7;strip++){
+  if(revised){
+   const felt=tint('#577467'),border=tint('#9b8256'),liner=tint('#56534a');
+   const y=roofHeight,hx=a.w*.5,hz=a.d*.5;
+   // True compound hips, with a separate darker lining and a narrow stitched selvedge.
+   for(let i=0;i<13;i++){
+    const lo=-hx+i*a.w/13+.003,hi=-hx+(i+1)*a.w/13-.003;
+    const P=[],bins=[[],[],[]],cols=6,rows=32;
+    for(let j=0;j<=rows;j++)for(let n=0;n<=cols;n++){
+     const x=T.MathUtils.lerp(lo,hi,n/cols),z=-hz+j*a.d/rows;
+     const e=.009*Math.sin(Math.PI*n/cols)*Math.cos(z*1.48);
+     P.push(x,y(x,z)-e,z);
+     if(j&&n){
+      const k=j*(cols+1)+n,q=k-cols-1;
+      bins[j===1||j===rows||i===0&&n<2||i===12&&n>5?1:0].push(q-1,k-1,q,q,k-1,k);
+     }
+    }
+    const N=P.length/3;
+    for(const q of [...bins[0],...bins[1]])bins[2].push(q+N);
+    for(let j=0;j<bins[2].length;j+=3){const o=bins[2][j];bins[2][j]=bins[2][j+1];bins[2][j+1]=o;}
+    const inner=P.map((v,j)=>j%3===1?v-.052:v);
+    for(const [j,indices] of bins.entries()){
+     const g=new T.BufferGeometry().setAttribute('position',new T.Float32BufferAttribute([...P,...inner],3)).setIndex(indices);
+     g.computeVertexNormals();
+     add('canvas',g,(j===0?felt:j===1?border:liner).clone().multiplyScalar(.87+.25*rough(i*31+j)),frame,i*91+j);
+    }
+   }
+   for(const side of [-1,1])for(let j=0;j<16;j++){
+    const x=-hx+.023+j*(a.w-.046)/16,next=x+(a.w-.046)/16,z=side*(hz-.022);
+    beam(new T.Vector3(x,y(x,z)-.036,z),new T.Vector3(next,y(next,z)-.036,z),.059,dry);
+   }
+   for(const side of [-1,1])for(const x of [-1.65,-.86,0,.86,1.65]){
+    const z=side*1.44;
+    beam(new T.Vector3(x,y(x,0)-.087,0),new T.Vector3(x,y(x,z)-.098,z),.073,wood);
+   }
+   beam(new T.Vector3(-2.21,y(-2.21,0)-.118,0),new T.Vector3(2.21,y(2.21,0)-.118,0),.087,dry);
+  }
+  for(let strip=0;!revised&&strip<7;strip++){
    const vertices=[],tri=[],nx=6,nz=12;
    for(let u=0;u<=nz;u++){
     const z=a.d*(u/nz-.5);
@@ -84,9 +138,17 @@ export function dressPlazaEdges({scene,floorY}){
   }
   for(const sk of [-1,1]){
    const z=sk*(halfD-.07);
-   box('wood',wood,a.w-.92,.103,.36,0,.55,z);
-   for(const x of [-halfW+.35,halfW-.35]){
-    box('stone',stone,.22,.49,.24,x,.255,z);
+   if(revised){
+    for(let j=0;j<3;j++) box('wood',wood.clone().multiplyScalar(.85+j*.08),a.w-.92,.073,.107,0,.546,z+(j-1)*.119);
+    for(const x of [-halfW+.31,halfW-.31]){
+     const support=new T.CylinderGeometry(.141,.187,.48,8).rotateY(Math.PI/8).translate(x,.253,z);
+     add('stone',support,stone,frame,i*111+placed++);
+    }
+   }else{
+    box('wood',wood,a.w-.92,.103,.36,0,.55,z);
+    for(const x of [-halfW+.35,halfW-.35]){
+     box('stone',stone,.22,.49,.24,x,.255,z);
+    }
    }
   }
   const route=[];
@@ -95,7 +157,7 @@ export function dressPlazaEdges({scene,floorY}){
    const ground=floorY(p.x,p.z);if(ground===null||Math.abs(ground-y)>.04)throw Error('Missing plaza floor along shelter center '+a.id);
    route.push(ground);
   }
-  receipt.push({id:a.id,centre:[a.x,a.z],footprint:[a.x-wx,a.x+wx,a.z-wz,a.z+wz],originalPostGround:contacts,centreGroundProbes:route.length,originalGroundY:[Math.min(...route),Math.max(...route)]});
+  receipt.push({id:a.id,...(revised?{form:'hipped sailcloth and cut-stone feet'}:{}),centre:[a.x,a.z],footprint:[a.x-wx,a.x+wx,a.z-wz,a.z+wz],originalPostGround:contacts,centreGroundProbes:route.length,originalGroundY:[Math.min(...route),Math.max(...route)]});
  }
  const root=new T.Group();root.name='Civic edge shelters outside the central plaza routes';
  for(const [kind,all] of Object.entries(products)){

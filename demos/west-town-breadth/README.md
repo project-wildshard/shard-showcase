@@ -2490,3 +2490,21 @@ the original parcel, seated foundations, and 1,147 aperture clearance
 tests. All streets and collision stay unchanged. Compare the fixed
 `range-in` and `range-threshold-arch` seats and the supported
 `range-pump-north-square` and `range-new-pump-corner` seats at both viewport sizes.
+
+### W296: Open civic market sightlines
+
+Add `&civic-open-market` to the W295 review. The west pottery plot
+loses its high canopy and retains a low trestle display of wheel-turned
+vessels. The east plot has a teal sailcloth ridge, scalloped pitch
+and fitted timber braces. The east waiting shelter now has a deep
+hipped roof with a separate lining, octagonal feet and slatted seats.
+The Trophies and Contracts boards are lower
+within the same plan footprint; all existing notice, frame and title
+triangles remain present. The original asset and gameplay source are
+unchanged.
+
+Run `node demos/west-town-breadth/civic-open-market-test.mjs` to recheck
+the original footprints, titles, eight footings and 725 clear aisle rays.
+Use the matched square and corner Pump House views to inspect what the
+lower profiles expose, and the two civic approaches to check the change
+in context.
