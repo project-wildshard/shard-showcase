@@ -1,0 +1,473 @@
+{
+  "scope": "Reworked the carriageway using a shared world-space finish, worn wheel runs, shoulder flagstones and irregular damp gutter, fading through the prior cross-lane junction. No added road geometry or collision changes. Matched walking-height browser captures.",
+  "nativeAssetSHA256": "a44a46cd472c11b2a37b78fbdeda7a6908b6e754af8f4a458a150fb395c0f2f5",
+  "routeProbeSamples": 1929,
+  "canonicalPortraitMatches": true,
+  "geometryTest": {
+    "proof": {
+      "bounds": {
+        "x": [
+          -129,
+          -73.6
+        ],
+        "z": [
+          -6.4,
+          6.4
+        ],
+        "y": [
+          -0.14,
+          0.24
+        ]
+      },
+      "meshCount": 5,
+      "materials": 5,
+      "targets": [
+        {
+          "name": "ZIP_|_Main_Street_measured_section",
+          "parent": "Scene",
+          "previous": "ZIP town path"
+        },
+        {
+          "name": "source_ground_plane_and_added_circulation",
+          "parent": "TOWN_|_source_ground_plane_and_added_circulation",
+          "previous": "W0b sand"
+        },
+        {
+          "name": "source_ground_plane_and_added_circulation_2",
+          "parent": "TOWN_|_source_ground_plane_and_added_circulation",
+          "previous": "W0b path"
+        },
+        {
+          "name": "source_ground_plane_and_added_circulation_3",
+          "parent": "TOWN_|_source_ground_plane_and_added_circulation",
+          "previous": "W0b trim"
+        },
+        {
+          "name": "source_ground_plane_and_added_circulation_4",
+          "parent": "TOWN_|_source_ground_plane_and_added_circulation",
+          "previous": "W0b stone"
+        }
+      ],
+      "supportSamples": 781,
+      "heightRange": [
+        0.05600000172853459,
+        0.08950000256299984
+      ],
+      "junctionBlend": true,
+      "materialOnly": true,
+      "collisionChanged": false
+    },
+    "seats": {
+      "vacant6-corner": {
+        "eye": [
+          -99.2824855787278,
+          1.756,
+          -0.2824855787278
+        ],
+        "aim": [
+          -105.73,
+          3.12,
+          -6.73
+        ],
+        "f": 64,
+        "ground": 0.0560000017285347
+      },
+      "corner-lot-03-south-west": {
+        "eye": [
+          -99.20660171779821,
+          1.7560000017285347,
+          4.206601717798213
+        ],
+        "aim": [
+          -88.3,
+          2.66,
+          -6.7
+        ],
+        "f": 67,
+        "support": 0.0560000017285347,
+        "ground": 0.0560000017285347
+      },
+      "main-west-pedestrian": {
+        "eye": [
+          -72.2,
+          1.7,
+          0.17
+        ],
+        "aim": [
+          -112.5,
+          2.15,
+          0.17
+        ],
+        "f": 64,
+        "ground": 0.0560000017285347
+      },
+      "w278-25-south-east": {
+        "eye": [
+          -36.8786752167168,
+          1.7900000035762784,
+          -18.135990218875104
+        ],
+        "aim": [
+          -42.78,
+          3.285,
+          -20.78
+        ],
+        "f": 64,
+        "ground": 0.09000000357627858
+      }
+    },
+    "nativeMeshes": 3025,
+    "priorHookCalls": 1,
+    "recheckedSupports": 781
+  },
+  "scene": {
+    "bounds": {
+      "x": [
+        -129,
+        -73.6
+      ],
+      "z": [
+        -6.4,
+        6.4
+      ],
+      "y": [
+        -0.14,
+        0.24
+      ]
+    },
+    "meshCount": 27,
+    "materials": 27,
+    "targets": [
+      {
+        "name": "ZIP_|_Main_Street_measured_section",
+        "parent": "Verified W0b Range predecessor",
+        "previous": "ZIP town path \u00b7 Continuous gate paving \u00b7 town street stitching"
+      },
+      {
+        "name": "source_ground_plane_and_added_circulation",
+        "parent": "TOWN_|_source_ground_plane_and_added_circulation",
+        "previous": "W0b sand \u00b7 Continuous gate paving \u00b7 Stable east cut setts \u00b7 Movers trade finish \u00b7 curtain footway edge \u00b7 seated limestone \u00b7 junction setts \u00b7 north delivery bedding \u00b7 South Cross yard beds \u00b7 Rope Loft and Wheelwright setts \u00b7 Stable ground infill \u00b7 Northwest cart court \u00b7 cross-lane saddle \u00b7 Market wall saddles \u00b7 Cloth Court grit and contact shade \u00b7 Seated work street \u00b7 town street stitching"
+      },
+      {
+        "name": "source_ground_plane_and_added_circulation_2",
+        "parent": "TOWN_|_source_ground_plane_and_added_circulation",
+        "previous": "W0b path \u00b7 Continuous gate paving \u00b7 seated limestone \u00b7 junction setts \u00b7 Seated work street \u00b7 town street stitching"
+      },
+      {
+        "name": "source_ground_plane_and_added_circulation_3",
+        "parent": "TOWN_|_source_ground_plane_and_added_circulation",
+        "previous": "W0b trim \u00b7 Continuous gate paving \u00b7 Movers trade finish \u00b7 curtain footway edge \u00b7 seated limestone \u00b7 Seated work street"
+      },
+      {
+        "name": "source_ground_plane_and_added_circulation_4",
+        "parent": "TOWN_|_source_ground_plane_and_added_circulation",
+        "previous": "W0b stone \u00b7 Continuous gate paving"
+      },
+      {
+        "name": "Rebuilt block road",
+        "parent": "Main Street lease lots: dressed approaches, different roof frames",
+        "previous": " \u00b7 town street stitching"
+      },
+      {
+        "name": "Rebuilt block road",
+        "parent": "West Gate and four Zip House warehouse faces",
+        "previous": " \u00b7 Seated work street"
+      },
+      {
+        "name": "Rebuilt block road",
+        "parent": "Two West Market stone passages tied into the existing walks",
+        "previous": ""
+      },
+      {
+        "name": "Rebuilt block limestone",
+        "parent": "Two West Market stone passages tied into the existing walks",
+        "previous": ""
+      },
+      {
+        "name": "Rebuilt block road",
+        "parent": "Setts and shallow water lines in two vacant shop delivery courts",
+        "previous": " \u00b7 town street stitching"
+      },
+      {
+        "name": "Rebuilt block limestone",
+        "parent": "Setts and shallow water lines in two vacant shop delivery courts",
+        "previous": ""
+      },
+      {
+        "name": "Rebuilt block limestone",
+        "parent": "Stone drains and meadow banks outside the north and south curtain walls",
+        "previous": " \u00b7 Market wall saddles \u00b7 Seated work street"
+      },
+      {
+        "name": "Rebuilt block road",
+        "parent": "Outer west promenade and East Gate footway",
+        "previous": " \u00b7 Market wall saddles \u00b7 Seated work street \u00b7 town street stitching"
+      },
+      {
+        "name": "Rebuilt block limestone",
+        "parent": "Outer west promenade and East Gate footway",
+        "previous": " \u00b7 Market wall saddles \u00b7 Seated work street"
+      },
+      {
+        "name": "Rebuilt block road",
+        "parent": "Repair threshold seams and bare verge junctions on existing streets",
+        "previous": " \u00b7 Market wall saddles \u00b7 Seated work street \u00b7 town street stitching"
+      },
+      {
+        "name": "Rebuilt block limestone",
+        "parent": "Repair threshold seams and bare verge junctions on existing streets",
+        "previous": " \u00b7 Market wall saddles \u00b7 Seated work street"
+      },
+      {
+        "name": "Rebuilt block road",
+        "parent": "Repair threshold seams and bare verge junctions on existing streets",
+        "previous": " \u00b7 town street stitching"
+      },
+      {
+        "name": "Rebuilt block limestone",
+        "parent": "Repair threshold seams and bare verge junctions on existing streets",
+        "previous": ""
+      },
+      {
+        "name": "Rebuilt block road",
+        "parent": "Repair threshold seams and bare verge junctions on existing streets",
+        "previous": " \u00b7 Market wall saddles \u00b7 Seated work street \u00b7 town street stitching"
+      },
+      {
+        "name": "Rebuilt block road",
+        "parent": "Repair threshold seams and bare verge junctions on existing streets",
+        "previous": " \u00b7 town street stitching"
+      },
+      {
+        "name": "Rebuilt block limestone",
+        "parent": "Repair threshold seams and bare verge junctions on existing streets",
+        "previous": ""
+      },
+      {
+        "name": "Rebuilt block road",
+        "parent": "West Gate wheel-worn limestone carriageway",
+        "previous": ""
+      },
+      {
+        "name": "Rebuilt block limestone",
+        "parent": "West Gate wheel-worn limestone carriageway",
+        "previous": ""
+      },
+      {
+        "name": "Rebuilt block road",
+        "parent": "Cross Lane and Park Gate fitted street and drain courses",
+        "previous": " \u00b7 town street stitching"
+      },
+      {
+        "name": "Rebuilt block road",
+        "parent": "North and South Alley handover roofs and fitted heel stones",
+        "previous": " \u00b7 town street stitching"
+      },
+      {
+        "name": "Rebuilt block road",
+        "parent": "Joined curtain work lanes",
+        "previous": ""
+      },
+      {
+        "name": "Rebuilt block limestone",
+        "parent": "Paired Market eaves with supported stone aprons",
+        "previous": ""
+      }
+    ],
+    "supportSamples": 781,
+    "heightRange": [
+      0.05600000172853459,
+      0.08950000256299984
+    ],
+    "junctionBlend": true,
+    "materialOnly": true,
+    "collisionChanged": false
+  },
+  "cameraSupport": {
+    "vacant6-corner": {
+      "eye": [
+        -99.2824855787278,
+        1.756,
+        -0.2824855787278
+      ],
+      "aim": [
+        -105.73,
+        3.12,
+        -6.73
+      ],
+      "f": 64,
+      "ground": 0.0560000017285347
+    },
+    "corner-lot-03-south-west": {
+      "eye": [
+        -99.20660171779821,
+        1.7560000017285347,
+        4.206601717798213
+      ],
+      "aim": [
+        -88.3,
+        2.66,
+        -6.7
+      ],
+      "f": 67,
+      "support": 0.0560000017285347,
+      "ground": 0.0560000017285347
+    },
+    "main-west-pedestrian": {
+      "eye": [
+        -72.2,
+        1.7,
+        0.17
+      ],
+      "aim": [
+        -112.5,
+        2.15,
+        0.17
+      ],
+      "f": 64,
+      "ground": 0.0560000017285347
+    },
+    "w278-25-south-east": {
+      "eye": [
+        -36.8786752167168,
+        1.7900000035762784,
+        -18.135990218875104
+      ],
+      "aim": [
+        -42.78,
+        3.285,
+        -20.78
+      ],
+      "f": 64,
+      "ground": 0.09000000357627858
+    }
+  },
+  "frames": {
+    "vacant6-corner": {
+      "desktop": {
+        "beforeSHA256": "22727dfd7a2993533879726ff135f8a8d00552204e74edbe8c7d1ec8fcf9f5c5",
+        "afterSHA256": "9a818f877bf7c2405d00abcf7d3799d647475e6c6fffbe8e843479bd566e2708",
+        "changedRgbPixels": 175027,
+        "exactRgbUnchanged": false,
+        "bounds": [
+          0,
+          502,
+          1279,
+          739
+        ]
+      },
+      "portrait": {
+        "beforeSHA256": "41d50123b889cef9d83fbc15048361cf81e5f5809846d94cf418e03151392f4a",
+        "afterSHA256": "bccaa56462b4cd8e482fe11c27c14167e6847ddd67068981af691fc817f4db08",
+        "changedRgbPixels": 56560,
+        "exactRgbUnchanged": false,
+        "bounds": [
+          0,
+          563,
+          389,
+          759
+        ]
+      }
+    },
+    "corner-lot-03-south-west": {
+      "desktop": {
+        "beforeSHA256": "d6b96feb9cd16e8d5c22e35a0d5b24640d178dfaea209a9b013cb21bc2b51ddf",
+        "afterSHA256": "d7b75c964bc0be21bd9b2a582bf247e29d16b4fe045f83809d3e31a667d7c8d5",
+        "changedRgbPixels": 259626,
+        "exactRgbUnchanged": false,
+        "bounds": [
+          0,
+          431,
+          1279,
+          739
+        ]
+      },
+      "portrait": {
+        "beforeSHA256": "7460824c6661d0c874ea4d8dc56f40992f7769b182e59dc48c92c97cde1c638d",
+        "afterSHA256": "8987c3d1bad517921fed729dfb5fae86992f7f50d3474f7a80f79b95675c042c",
+        "changedRgbPixels": 98418,
+        "exactRgbUnchanged": false,
+        "bounds": [
+          0,
+          459,
+          389,
+          759
+        ]
+      }
+    },
+    "main-west-pedestrian": {
+      "desktop": {
+        "beforeSHA256": "84c5f7c579b7226b388221854d9c37c78e817b40699bc22248667c6a85980eb1",
+        "afterSHA256": "c7e8a178ae10c4bbd5cf398beab28db5aba21c86286cf5437450f9ee196fcad4",
+        "changedRgbPixels": 325492,
+        "exactRgbUnchanged": false,
+        "bounds": [
+          0,
+          393,
+          1279,
+          739
+        ]
+      },
+      "portrait": {
+        "beforeSHA256": "0845a9cb337c94dd0698d73128f17a8c84054b96d8f2663f0690ad9a5285e9e6",
+        "afterSHA256": "7e7b3d5e9396b507fdfc6156f8ce73e4a41766f5b1ffdf53735cfb923a747107",
+        "changedRgbPixels": 126706,
+        "exactRgbUnchanged": false,
+        "bounds": [
+          0,
+          404,
+          389,
+          759
+        ]
+      }
+    },
+    "w278-25-south-east": {
+      "desktop": {
+        "beforeSHA256": "3a54d66d0968344adaceb4f805f2823c9581b156807961c841db83999325ba0b",
+        "afterSHA256": "3a54d66d0968344adaceb4f805f2823c9581b156807961c841db83999325ba0b",
+        "changedRgbPixels": 0,
+        "exactRgbUnchanged": true,
+        "bounds": null
+      },
+      "portrait": {
+        "beforeSHA256": "860467f39ad87beb73b429df9d085e2749ac9000fe5ca0f6a1c8f3c0c3421a06",
+        "afterSHA256": "860467f39ad87beb73b429df9d085e2749ac9000fe5ca0f6a1c8f3c0c3421a06",
+        "changedRgbPixels": 0,
+        "exactRgbUnchanged": true,
+        "bounds": null
+      }
+    }
+  },
+  "regrades": [
+    {
+      "lot": "W0b-LOT-06",
+      "facet": "south-east",
+      "key": "vacant6-corner",
+      "before": 4.1,
+      "after": 4.2,
+      "reason": "The irregular foreground setts and curb fade give the street more depth. The large blank return and the hard turn into the adjacent forecourt still dominate the overall grade."
+    },
+    {
+      "lot": "W0b-LOT-03",
+      "facet": "south-west",
+      "key": "corner-lot-03-south-west",
+      "before": 4.2,
+      "after": 4.2,
+      "reason": "The new carriage surface now blends into the former cross-lane work. A large open junction and the long west wall remain the main visual weaknesses from this seat."
+    },
+    {
+      "lot": "W0b-MAIN",
+      "facet": "westbound",
+      "key": "main-west-pedestrian",
+      "before": 4.2,
+      "after": 4.3,
+      "reason": "Broken bands of worn stone and a darker runoff line make the continuous street more readable at ground level. The long, empty side-to-side section still needs composition beyond the texture."
+    }
+  ],
+  "coverage": {
+    "total": 426,
+    "belowFive": 256,
+    "ungraded": 170,
+    "cleared": 0
+  }
+}

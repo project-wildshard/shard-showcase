@@ -2719,3 +2719,17 @@ Run `node demos/west-town-breadth/market-frontage-shelves-test.mjs`
 with the local Three.js dependency to verify fitted stone depth,
 eave support, native surfaces, and standing clearance on both sides.
 The documented Chromium reviews use the existing walking-height seats.
+
+### W310: West Market carriageway
+
+Add `&west-market-carriageway` to the cumulative W309 review. A shared
+world-space finish differentiates the worn carriage runs, shoulder
+flagstones and damp channels from the adjoining footways. The finish
+composes with the earlier material hooks and tapers into the existing
+Cross Lane stitching instead of putting a new texture seam across it.
+It does not displace vertices, add obstructions, or move any door.
+
+Run `node demos/west-town-breadth/west-market-carriageway-test.mjs` with
+the review's Three.js dependency. It verifies 781 native standing
+samples, bounds and material selection, retained transforms and geometry,
+composition with the previous paving hook, and the overlap mask.
