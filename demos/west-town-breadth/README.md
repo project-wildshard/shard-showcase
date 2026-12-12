@@ -2787,3 +2787,6 @@ Add `&cross-lane-pump-works` to the joined Town Walk. The fitted Cross Lane sett
 
 ### W317 · Park Gate rain gardens
 Add `&park-gate-garden-banks` to the joined Town Walk. Two low curved masonry banks seat the Park Gate shoulders and a third winds into the outer west meadow. Cross section and stone heights vary; dry grasses follow the sloped backfill. The additions are outside the existing road and observation paths, and the original threshold and colliders are unchanged. Run `node demos/west-town-breadth/park-gate-garden-banks-test.mjs` to check support, clearance and the five recorded review seats.
+
+### W318 · Sailmaker loft projections
+Add `&sail-loft-projections` to the joined Town Walk with the Movers delivery-alley and Sailmaker workfront passes. Two canted working lofts replace the west wall's shallow oriel and flat windows. Three recessed bays continue the upper floor into the north lane, with shaped cloth in two and a shuttered store in the third. All cuts are closed at the back. The lower doors and work bays, roof, carts and collision stay where they were. Run `node demos/west-town-breadth/sail-loft-projections-test.mjs` for setback, lower-wall parity and safe player-height review seats.

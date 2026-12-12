@@ -1,0 +1,166 @@
+{
+  "scope": "Two canted wing lofts on the west and three cut-out loft bays on the north of Lot 19. Lower bays, doors, roof and native collision preserved.",
+  "nativeAssetSHA256": "a44a46cd472c11b2a37b78fbdeda7a6908b6e754af8f4a458a150fb395c0f2f5",
+  "routeProbeSamples": 1929,
+  "captureFlags": "&sail-loft-projections",
+  "canonicalPortraitMatches": true,
+  "geometryTest": {
+    "check": {
+      "west": {
+        "receipt": {
+          "lot": 19,
+          "face": "west",
+          "bays": 2,
+          "canvas": 7,
+          "low": 3.68,
+          "maxProjection": 0.74,
+          "entranceKept": true,
+          "collisionChanged": false
+        },
+        "backing": 188,
+        "projection": 0.7386514544487,
+        "lowest": 3.5920000076293945,
+        "tris": {
+          "plaster": 48,
+          "oak": 360,
+          "tile": 168,
+          "limestone": 48,
+          "linen": 2520
+        }
+      },
+      "north": {
+        "receipt": {
+          "lot": 19,
+          "face": "north",
+          "bays": 3,
+          "canvas": 4,
+          "low": 3.68,
+          "maxProjection": 0.28,
+          "entranceKept": true,
+          "collisionChanged": false
+        },
+        "backing": 220,
+        "projection": 0.27667999267578125,
+        "lowest": 3.5920000076293945,
+        "tris": {
+          "plaster": 68,
+          "oak": 624,
+          "tile": 252,
+          "limestone": 72,
+          "linen": 1440
+        }
+      }
+    },
+    "lower": 350,
+    "seats": {
+      "lot-19-north-west": {
+        "eye": [
+          -97.7175144212722,
+          1.7700000002980232,
+          -52.2175144212722
+        ],
+        "ground": 0.07000000029802322
+      },
+      "street-lot-19-west": {
+        "eye": [
+          -104,
+          1.712000000104308,
+          -30.25
+        ],
+        "ground": 0.012000000104308128
+      },
+      "yard-workshop-19": {
+        "eye": [
+          -93,
+          1.71,
+          -33.64
+        ],
+        "ground": 0.07000000029802322
+      },
+      "w276-sailmaker-north": {
+        "eye": [
+          -92.43,
+          1.7700000002980232,
+          -47.15
+        ],
+        "ground": 0.07000000029802322
+      },
+      "w317-park-garden-edge": {
+        "eye": [
+          -95.2,
+          1.730000001192093,
+          73.3
+        ],
+        "ground": 0.030000001192092896
+      }
+    },
+    "protectedGround": 201,
+    "unchangedLotReceipts": true
+  },
+  "receiptKeysChanged": [
+    "moversYard"
+  ],
+  "metadataNote": "Rounded projection bounds are based on measured geometry and were corrected after capture; visual geometry did not change.",
+  "views": {
+    "lot-19-north-west": {
+      "desktop": {
+        "beforeSHA256": "62586f20f2097e1376bce7685e5eab2fd3e42695bce6cf9dfad0fa7a7d5b4439",
+        "afterSHA256": "bb98a8b9e565114d87b5028d5183cd9f1b4c559b5bc6916a81b806edafe5d181",
+        "changedPixels": 39963
+      },
+      "portrait": {
+        "beforeSHA256": "144ecb2bc83d507b3f316693ffbb9807a9fb371356510c116e5622209035317f",
+        "afterSHA256": "1601e7a93fcabaefe23bc8fa74390a616df6029178adc14c03982ec3bcdde6a0",
+        "changedPixels": 38447
+      }
+    },
+    "street-lot-19-west": {
+      "desktop": {
+        "beforeSHA256": "5d6f8fd8ef1692e60d7cb2e192346cd0b0d347833287094ff7b8a15286038279",
+        "afterSHA256": "ccf3c983abcbf8911efaa1edb60c79876ef8800cc2edd282446b9cefa2a705dd",
+        "changedPixels": 19378
+      },
+      "portrait": {
+        "beforeSHA256": "3f6df18481276a2e098365a2df735e6ed9a669af8e61caf01b35774ee9f98b3f",
+        "afterSHA256": "26582e78339ca6b2e46ec206f9c7270fdaa09add159068d1c589bd98265c1e55",
+        "changedPixels": 20407
+      }
+    },
+    "yard-workshop-19": {
+      "desktop": {
+        "beforeSHA256": "4486034bbc971f7f96e7741cd725c4293edf15f40b4c8c6ad2dd91098ef2d411",
+        "afterSHA256": "d99daeea7a5d6f26aa980320c3d1f526d609847d02013a6e277b6680ad40e4b1",
+        "changedPixels": 28104
+      },
+      "portrait": {
+        "beforeSHA256": "6b067e2cd645665c5c3f7842e4fd758aadce4df253bcb77fe1e895b682af558b",
+        "afterSHA256": "6b067e2cd645665c5c3f7842e4fd758aadce4df253bcb77fe1e895b682af558b",
+        "changedPixels": 0
+      }
+    },
+    "w276-sailmaker-north": {
+      "desktop": {
+        "beforeSHA256": "f847f43586c138378f0778b3b46e736962224200bb92d4c9e54fe381214d67eb",
+        "afterSHA256": "8140ef853ed241396ee5658f0901e19d24e7b2b6e115201c1630b5329559c7cc",
+        "changedPixels": 88407
+      },
+      "portrait": {
+        "beforeSHA256": "653c2a6356ff8ca7ad6103d1852518d3dd5a52734e7b781f6fc6b94edfcaf007",
+        "afterSHA256": "028456a56fb09cfccdab0a37009ba2ca05f182b04f39a3de25a7cf63817b02d2",
+        "changedPixels": 55234
+      }
+    },
+    "w317-park-garden-edge": {
+      "desktop": {
+        "beforeSHA256": "164b5e3de2ffec0c22c3b9892e6b277aeca6ea53a55f1b4590ca84d1307bcfd1",
+        "afterSHA256": "164b5e3de2ffec0c22c3b9892e6b277aeca6ea53a55f1b4590ca84d1307bcfd1",
+        "changedPixels": 0
+      },
+      "portrait": {
+        "beforeSHA256": "4f0f7ff8b5b29f886f2daa7ed4b5ec85c0080f7678488632d21a2ecf3f736d79",
+        "afterSHA256": "4f0f7ff8b5b29f886f2daa7ed4b5ec85c0080f7678488632d21a2ecf3f736d79",
+        "changedPixels": 0
+      }
+    }
+  }
+}
