@@ -2686,3 +2686,20 @@ the review's Three.js dependency. The test checks native meshes, original
 route receipts, nearby door and stall clearance, camera seat heights,
 and visible geometry at the intended depths. Browser evidence records
 the change where it is actually visible. Nothing goes into collision.
+
+### W308: Stable east passage and bonded footing
+
+Add `&stable-east-passage` to the cumulative W307 review. The native
+east wall and plinth provide the alignment and remain collision donors.
+Three cut stall vents, a seated limestone base, and an overlapping
+board loft replace the plain east-facing render panels without widening
+the building into the narrow travel lane. The alley receives a damp sett
+surface on its existing ground, with no geometry added. The southwest corner gets
+alternating stone returns across the seam left by W307.
+
+The three new player-height seats show the east lane from both ends and
+from within. A corner is only graded if both adjacent faces can be read
+from the matched captures. Run `node demos/west-town-breadth/stable-east-passage-test.mjs`
+with the review's Three.js dependency to verify the original mesh
+transforms, support and sightlines, clearance in both routes, and the
+depth of the vent recesses and corner joints.

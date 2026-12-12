@@ -1,0 +1,479 @@
+{
+  "scope": "Rebuilt the Stable east elevation as ventilated stalls and a board loft; bonded the west and rear footing around the southwest corner. Existing paths and collision retained. Matched walking-height Chromium.",
+  "nativeAssetSHA256": "a44a46cd472c11b2a37b78fbdeda7a6908b6e754af8f4a458a150fb395c0f2f5",
+  "routeProbeSamples": 1929,
+  "canonicalPortraitMatches": true,
+  "geometryTest": {
+    "proof": {
+      "donors": [
+        "Stable_lime_plaster_wall002",
+        "Stable_stone_plinth002"
+      ],
+      "eastBounds": [
+        [
+          -10.649999618530273,
+          0.9499998092651367,
+          -54.80000114440918
+        ],
+        [
+          -10.149999618530273,
+          5.25,
+          -38.00000190734863
+        ]
+      ],
+      "vents": [
+        {
+          "u": -5.37,
+          "w": 3.08,
+          "b": 1.37,
+          "s": 2.79,
+          "r": 0.49
+        },
+        {
+          "u": -0.2,
+          "w": 4.17,
+          "b": 1.15,
+          "s": 2.75,
+          "r": 0.79
+        },
+        {
+          "u": 5.38,
+          "w": 2.96,
+          "b": 1.49,
+          "s": 2.8,
+          "r": 0.52
+        }
+      ],
+      "courses": 240,
+      "archBlocks": 39,
+      "boards": 71,
+      "slats": 33,
+      "eastTriangles": {
+        "limestone": 7568,
+        "oak": 1800,
+        "tile": 128
+      },
+      "cornerTriangles": {
+        "limestone": 200
+      },
+      "cornerCourses": 5,
+      "ground": {
+        "source": "source_ground_plane_and_added_circulation",
+        "worldSpaceOnly": true,
+        "bounds": [
+          -10.13,
+          -55.88,
+          -7.5,
+          -37.18
+        ],
+        "geometryChanged": false
+      },
+      "visualOnly": true
+    },
+    "seats": {
+      "stable-east-cut": {
+        "eye": [
+          -9,
+          1.712,
+          -46.35
+        ],
+        "aim": [
+          -10.3,
+          2.48,
+          -49.9
+        ],
+        "f": 74,
+        "ground": 0.012000000104308128,
+        "originalSightline": "Stable_lime_plaster_wall002"
+      },
+      "stable-east-north": {
+        "eye": [
+          -9,
+          1.712,
+          -57
+        ],
+        "aim": [
+          -10.58,
+          2.55,
+          -51.45
+        ],
+        "f": 76,
+        "ground": 0.012000000104308128,
+        "originalSightline": "Stable_lime_plaster_wall002"
+      },
+      "stable-east-south": {
+        "eye": [
+          -9,
+          1.712,
+          -37
+        ],
+        "aim": [
+          -10.56,
+          2.51,
+          -42.27
+        ],
+        "f": 74,
+        "ground": 0.012000000104308128,
+        "originalSightline": "Stable_lime_plaster_wall002"
+      },
+      "stable-rear-corner": {
+        "eye": [
+          -31.7,
+          1.7,
+          -35.9
+        ],
+        "aim": [
+          -25.3,
+          2.65,
+          -39.8
+        ],
+        "f": 65,
+        "ground": 0.05000000074505817,
+        "originalSightline": "Stable_lime_plaster_wall"
+      },
+      "w278-25-south-east": {
+        "eye": [
+          -36.8786752167168,
+          1.7900000035762784,
+          -18.135990218875104
+        ],
+        "aim": [
+          -42.78,
+          3.285,
+          -20.78
+        ],
+        "f": 64,
+        "ground": 0.09000000357627869,
+        "originalSightline": "LOT_25_house"
+      }
+    },
+    "eastBounds": [
+      [
+        -10.802999496459961,
+        0.008999999612569809,
+        -54.785003662109375
+      ],
+      [
+        -9.964499473571777,
+        5.25,
+        -38.01499938964844
+      ]
+    ],
+    "cornerBounds": [
+      [
+        -28.145000457763672,
+        0.04699999839067459,
+        -38.45199966430664
+      ],
+      [
+        -27.5,
+        0.9190000295639038,
+        -37.755001068115234
+      ]
+    ],
+    "nativeMeshes": 3025,
+    "passageRays": 1188,
+    "footingClear": 2714,
+    "breathingRays": 60,
+    "cornerRays": 10
+  },
+  "scene": {
+    "donors": [
+      "Stable_lime_plaster_wall002",
+      "Stable_stone_plinth002"
+    ],
+    "eastBounds": [
+      [
+        -10.649999618530273,
+        0.9499998092651367,
+        -54.80000114440918
+      ],
+      [
+        -10.149999618530273,
+        5.25,
+        -38.00000190734863
+      ]
+    ],
+    "vents": [
+      {
+        "u": -5.37,
+        "w": 3.08,
+        "b": 1.37,
+        "s": 2.79,
+        "r": 0.49
+      },
+      {
+        "u": -0.2,
+        "w": 4.17,
+        "b": 1.15,
+        "s": 2.75,
+        "r": 0.79
+      },
+      {
+        "u": 5.38,
+        "w": 2.96,
+        "b": 1.49,
+        "s": 2.8,
+        "r": 0.52
+      }
+    ],
+    "courses": 240,
+    "archBlocks": 39,
+    "boards": 71,
+    "slats": 33,
+    "eastTriangles": {
+      "limestone": 7568,
+      "oak": 1800,
+      "tile": 128
+    },
+    "cornerTriangles": {
+      "limestone": 200
+    },
+    "cornerCourses": 5,
+    "ground": {
+      "source": "source_ground_plane_and_added_circulation",
+      "worldSpaceOnly": true,
+      "bounds": [
+        -10.13,
+        -55.88,
+        -7.5,
+        -37.18
+      ],
+      "geometryChanged": false
+    },
+    "visualOnly": true
+  },
+  "cameraSupport": {
+    "stable-east-cut": {
+      "eye": [
+        -9,
+        1.712,
+        -46.35
+      ],
+      "aim": [
+        -10.3,
+        2.48,
+        -49.9
+      ],
+      "f": 74,
+      "ground": 0.012000000104308128,
+      "originalSightline": "Stable_lime_plaster_wall002"
+    },
+    "stable-east-north": {
+      "eye": [
+        -9,
+        1.712,
+        -57
+      ],
+      "aim": [
+        -10.58,
+        2.55,
+        -51.45
+      ],
+      "f": 76,
+      "ground": 0.012000000104308128,
+      "originalSightline": "Stable_lime_plaster_wall002"
+    },
+    "stable-east-south": {
+      "eye": [
+        -9,
+        1.712,
+        -37
+      ],
+      "aim": [
+        -10.56,
+        2.51,
+        -42.27
+      ],
+      "f": 74,
+      "ground": 0.012000000104308128,
+      "originalSightline": "Stable_lime_plaster_wall002"
+    },
+    "stable-rear-corner": {
+      "eye": [
+        -31.7,
+        1.7,
+        -35.9
+      ],
+      "aim": [
+        -25.3,
+        2.65,
+        -39.8
+      ],
+      "f": 65,
+      "ground": 0.05000000074505817,
+      "originalSightline": "Stable_lime_plaster_wall"
+    },
+    "w278-25-south-east": {
+      "eye": [
+        -36.8786752167168,
+        1.7900000035762784,
+        -18.135990218875104
+      ],
+      "aim": [
+        -42.78,
+        3.285,
+        -20.78
+      ],
+      "f": 64,
+      "ground": 0.09000000357627869,
+      "originalSightline": "LOT_25_house"
+    }
+  },
+  "frames": {
+    "stable-east-cut": {
+      "desktop": {
+        "beforeSHA256": "ee148d95edfbe0326d0b1ca4d06d280fc19d5f4b0ef3ba9c4e05bc7cd6b5f141",
+        "afterSHA256": "0f6e83f9df30ab31398c42fb672ad6dc5c673325ea41a9bbc8799ed96cec431c",
+        "changedRgbPixels": 552859,
+        "exactRgbUnchanged": false,
+        "bounds": [
+          0,
+          0,
+          909,
+          739
+        ]
+      },
+      "portrait": {
+        "beforeSHA256": "efa6cb2321928173d6e000c822810338c0f026721f6d0eacee6a87d1af734695",
+        "afterSHA256": "88efc2aa230a05b4ba6f17f1d8831f957fbd90b3cf319f3fcde952ef7c856ecc",
+        "changedRgbPixels": 222316,
+        "exactRgbUnchanged": false,
+        "bounds": [
+          0,
+          0,
+          389,
+          759
+        ]
+      }
+    },
+    "stable-east-north": {
+      "desktop": {
+        "beforeSHA256": "0032f5ae8a621e277effac5b0bbf5d81a0821081f169d0163b12e16dcb97d514",
+        "afterSHA256": "14465af9f52b5e61bd0e60ce7b90e44344acb678acb342985351a9763b6da01a",
+        "changedRgbPixels": 141123,
+        "exactRgbUnchanged": false,
+        "bounds": [
+          418,
+          0,
+          798,
+          739
+        ]
+      },
+      "portrait": {
+        "beforeSHA256": "8e4e1835f7482792d98681057db6918ee7a2dcf02dfcc2a6773498dd07f50152",
+        "afterSHA256": "23bfee6c8774aa33e74e00fac9f6ba3519fe8b050cdcb6320b90d0f73a06ca3b",
+        "changedRgbPixels": 147010,
+        "exactRgbUnchanged": false,
+        "bounds": [
+          0,
+          0,
+          357,
+          759
+        ]
+      }
+    },
+    "stable-east-south": {
+      "desktop": {
+        "beforeSHA256": "8a3bc33f802cdfa78fb35bd45d3a1945137c6711e96e299f6f329142ebfe6ee7",
+        "afterSHA256": "f296f2baa43910b0a7735261aed260c0eb8a1b8a2855f79f19ef4b76c9f3f75d",
+        "changedRgbPixels": 365775,
+        "exactRgbUnchanged": false,
+        "bounds": [
+          125,
+          0,
+          838,
+          739
+        ]
+      },
+      "portrait": {
+        "beforeSHA256": "76081a584d8c10b4d69a080627986079938a41c54e1b71fd89a5e4ac514f5893",
+        "afterSHA256": "64c5350549ecb0bd5f346667a33320d4fb745b21e62cafef47ab6f3e0da1d088",
+        "changedRgbPixels": 196051,
+        "exactRgbUnchanged": false,
+        "bounds": [
+          4,
+          0,
+          389,
+          759
+        ]
+      }
+    },
+    "stable-rear-corner": {
+      "desktop": {
+        "beforeSHA256": "be128b8c5cd0e2693b0adfe93241041728404a04325edabd044d0d4de8ef4b52",
+        "afterSHA256": "2aa2d93a30eeeff2a9d6d000bb162eccb2dbfb02d87497dd324044ef48b43110",
+        "changedRgbPixels": 20724,
+        "exactRgbUnchanged": false,
+        "bounds": [
+          425,
+          337,
+          935,
+          739
+        ]
+      },
+      "portrait": {
+        "beforeSHA256": "de80620b8b39d896c764d79cb2595b5cd1bb9e051141e5c6d61db01a88aaa3db",
+        "afterSHA256": "e1be569fc5d660f2d15f53e8e925da9750bbdb36d6f455072779f6a0d6bff8ad",
+        "changedRgbPixels": 21134,
+        "exactRgbUnchanged": false,
+        "bounds": [
+          0,
+          358,
+          356,
+          759
+        ]
+      }
+    },
+    "w278-25-south-east": {
+      "desktop": {
+        "beforeSHA256": "3a54d66d0968344adaceb4f805f2823c9581b156807961c841db83999325ba0b",
+        "afterSHA256": "3a54d66d0968344adaceb4f805f2823c9581b156807961c841db83999325ba0b",
+        "changedRgbPixels": 0,
+        "exactRgbUnchanged": true,
+        "bounds": null
+      },
+      "portrait": {
+        "beforeSHA256": "860467f39ad87beb73b429df9d085e2749ac9000fe5ca0f6a1c8f3c0c3421a06",
+        "afterSHA256": "860467f39ad87beb73b429df9d085e2749ac9000fe5ca0f6a1c8f3c0c3421a06",
+        "changedRgbPixels": 0,
+        "exactRgbUnchanged": true,
+        "bounds": null
+      }
+    }
+  },
+  "regrades": [
+    {
+      "lot": "W0b-LOT-07",
+      "facet": "east",
+      "key": "stable-east-cut",
+      "previousLedger": null,
+      "before": 2.8,
+      "after": 4.4,
+      "reason": "A continuous bank of working vents and a boarded loft replace the blank surface. Ground setts and recessed louvers read on desktop and phone; the opposite curtain is still rough."
+    },
+    {
+      "lot": "W0b-LOT-07",
+      "facet": "north-east",
+      "key": "stable-east-north",
+      "previousLedger": null,
+      "before": 3.2,
+      "after": 4.2,
+      "reason": "The arcade and the east return are both visible on desktop. The dressed stall wall and setts carry into the phone crop, but the crowded post and tight alley still dominate."
+    },
+    {
+      "lot": "W0b-LOT-07",
+      "facet": "south-west",
+      "key": "stable-rear-corner",
+      "before": 4.7,
+      "after": 4.7,
+      "reason": "Lapped stones conceal the old vertical seam. The entrance and apron remain too flat for a grade change."
+    }
+  ],
+  "coverage": {
+    "total": 426,
+    "belowFive": 256,
+    "ungraded": 170,
+    "cleared": 0
+  }
+}
