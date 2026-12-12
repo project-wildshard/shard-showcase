@@ -1,0 +1,564 @@
+{
+  "scope": "Rebuilt the projecting Zip House east stair stack and seated the low rear Stable wall in textured masonry. Existing collision and ground routes retained. Matched walking-height Chromium.",
+  "nativeAssetSHA256": "a44a46cd472c11b2a37b78fbdeda7a6908b6e754af8f4a458a150fb395c0f2f5",
+  "routeProbeSamples": 1929,
+  "canonicalPortraitMatches": true,
+  "geometryTest": {
+    "seats": {
+      "zip-stair-stack": {
+        "eye": [
+          -100.5,
+          1.712,
+          -14.1
+        ],
+        "aim": [
+          -106.02,
+          4.94,
+          -14.6
+        ],
+        "f": 69,
+        "ground": 0.012000000104308128
+      },
+      "vacant6-corner": {
+        "eye": [
+          -99.2824855787278,
+          1.756,
+          -0.2824855787278
+        ],
+        "aim": [
+          -105.73,
+          3.12,
+          -6.73
+        ],
+        "f": 64,
+        "ground": 0.0560000017285347
+      },
+      "stable-rear-face": {
+        "eye": [
+          -22.2,
+          1.7,
+          -35.35
+        ],
+        "aim": [
+          -19.8,
+          2.84,
+          -38.7
+        ],
+        "f": 64,
+        "ground": 0.012000000104308128
+      },
+      "stable-rear-corner": {
+        "eye": [
+          -31.7,
+          1.7,
+          -35.9
+        ],
+        "aim": [
+          -25.3,
+          2.65,
+          -39.8
+        ],
+        "f": 65,
+        "ground": 0.05000000074505806
+      },
+      "zip-east-flank": {
+        "eye": [
+          -101.29,
+          1.7,
+          -15.57
+        ],
+        "aim": [
+          -106.2,
+          2.91,
+          -18.34
+        ],
+        "f": 67,
+        "ground": 0.012000000104308128
+      },
+      "w278-25-south-east": {
+        "eye": [
+          -36.8786752167168,
+          1.7900000035762784,
+          -18.135990218875104
+        ],
+        "aim": [
+          -42.78,
+          3.285,
+          -20.78
+        ],
+        "f": 64,
+        "ground": 0.09000000357627858
+      }
+    },
+    "tower": {
+      "openings": 2,
+      "courses": 68,
+      "projection": 0.641,
+      "lowestAddedY": 3.39,
+      "unchangedServiceDoor": true
+    },
+    "footwall": {
+      "side": "rear",
+      "span": 17.399999618530273,
+      "courses": 5,
+      "blocks": 127,
+      "projection": 0.257,
+      "lowestY": 0.034,
+      "originalRearAperturesRetained": true
+    },
+    "zipClear": 4123,
+    "stableClear": 4862,
+    "westDoorClear": 245,
+    "zipFaces": 21,
+    "stableFaces": 76,
+    "nativeMeshes": 3025
+  },
+  "scene": {
+    "zipEast": {
+      "edge": "east",
+      "stairStack": {
+        "openings": 2,
+        "courses": 68,
+        "projection": 0.641,
+        "lowestAddedY": 3.39,
+        "unchangedServiceDoor": true
+      },
+      "serviceReturn": {
+        "edge": "east",
+        "courses": 382,
+        "boards": 0,
+        "piers": 4,
+        "braceCount": 0,
+        "capY": 3.68,
+        "maximumProjection": 0.214,
+        "originalOpenings": [
+          {
+            "a": 2.38,
+            "b": 3.8200000000000003,
+            "y": 0.22,
+            "h": 2.6500000000000004,
+            "door": true
+          },
+          {
+            "a": -5.01,
+            "b": -3.91,
+            "y": 2.28,
+            "h": 3.55,
+            "door": false
+          }
+        ]
+      },
+      "kind": "east stair lights and alley intake",
+      "realOpenings": 6,
+      "blocks": 0
+    },
+    "stableRear": {
+      "footwall": {
+        "side": "rear",
+        "span": 17.399999618530273,
+        "courses": 5,
+        "blocks": 127,
+        "projection": 0.257,
+        "lowestY": 0.034,
+        "originalRearAperturesRetained": true
+      },
+      "source": "Stable_rear_plaster",
+      "bounds": [
+        [
+          -27.699999809265137,
+          0.9499998092651367,
+          -38.54999923706055
+        ],
+        [
+          -10.300000190734863,
+          5.25,
+          -38.04999923706055
+        ]
+      ],
+      "opening": "rear work windows",
+      "workBay": {
+        "lot": 7,
+        "side": "rear",
+        "openingWidths": [
+          2.48,
+          4.92,
+          2.17
+        ],
+        "recess": 0.76,
+        "voussoirs": 41,
+        "overhang": 0.572,
+        "closed": true,
+        "lowerFootingAndRoofRetained": true
+      }
+    },
+    "stableWest": [
+      {
+        "footwall": {
+          "side": "west",
+          "span": 8.199999809265137,
+          "courses": 5,
+          "blocks": 62,
+          "projection": 0.257,
+          "lowestY": 0.034,
+          "originalRearAperturesRetained": true
+        },
+        "source": "Stable_lime_plaster_wall",
+        "bounds": [
+          [
+            -27.850000381469727,
+            0.9499998092651367,
+            -46.19999837875366
+          ],
+          [
+            -27.350000381469727,
+            5.25,
+            -37.999998569488525
+          ]
+        ],
+        "opening": "west barn vent",
+        "westWall": {
+          "panelWidth": 8.199999809265137,
+          "vents": [
+            {
+              "center": -2.0171999530792237,
+              "width": 2.61,
+              "bottom": 1.54,
+              "top": 3.69
+            },
+            {
+              "center": 2.0171999530792237,
+              "width": 2.61,
+              "bottom": 1.42,
+              "top": 3.54
+            }
+          ],
+          "courses": 45,
+          "slats": 24,
+          "recessDepth": 0.458,
+          "front": 0,
+          "maximumProjection": 0.25,
+          "stoneFootRetained": true,
+          "nativeRoofRetained": true
+        }
+      },
+      {
+        "footwall": {
+          "side": "west",
+          "span": 5,
+          "courses": 5,
+          "blocks": 39,
+          "projection": 0.257,
+          "lowestY": 0.034,
+          "originalRearAperturesRetained": true
+        },
+        "source": "Stable_lime_plaster_wall001",
+        "bounds": [
+          [
+            -27.850000381469727,
+            0.9499998092651367,
+            -54.79999923706055
+          ],
+          [
+            -27.350000381469727,
+            5.25,
+            -49.79999923706055
+          ]
+        ],
+        "opening": "west barn vent",
+        "westWall": {
+          "panelWidth": 5,
+          "vents": [
+            {
+              "center": 0,
+              "width": 2.92,
+              "bottom": 1.54,
+              "top": 3.69
+            }
+          ],
+          "courses": 34,
+          "slats": 12,
+          "recessDepth": 0.458,
+          "front": 0,
+          "maximumProjection": 0.25,
+          "stoneFootRetained": true,
+          "nativeRoofRetained": true
+        }
+      }
+    ]
+  },
+  "cameraSupport": {
+    "zip-stair-stack": {
+      "eye": [
+        -100.5,
+        1.712,
+        -14.1
+      ],
+      "aim": [
+        -106.02,
+        4.94,
+        -14.6
+      ],
+      "f": 69,
+      "ground": 0.012000000104308128
+    },
+    "vacant6-corner": {
+      "eye": [
+        -99.2824855787278,
+        1.756,
+        -0.2824855787278
+      ],
+      "aim": [
+        -105.73,
+        3.12,
+        -6.73
+      ],
+      "f": 64,
+      "ground": 0.0560000017285347
+    },
+    "stable-rear-face": {
+      "eye": [
+        -22.2,
+        1.7,
+        -35.35
+      ],
+      "aim": [
+        -19.8,
+        2.84,
+        -38.7
+      ],
+      "f": 64,
+      "ground": 0.012000000104308128
+    },
+    "stable-rear-corner": {
+      "eye": [
+        -31.7,
+        1.7,
+        -35.9
+      ],
+      "aim": [
+        -25.3,
+        2.65,
+        -39.8
+      ],
+      "f": 65,
+      "ground": 0.05000000074505806
+    },
+    "zip-east-flank": {
+      "eye": [
+        -101.29,
+        1.7,
+        -15.57
+      ],
+      "aim": [
+        -106.2,
+        2.91,
+        -18.34
+      ],
+      "f": 67,
+      "ground": 0.012000000104308128
+    },
+    "w278-25-south-east": {
+      "eye": [
+        -36.8786752167168,
+        1.7900000035762784,
+        -18.135990218875104
+      ],
+      "aim": [
+        -42.78,
+        3.285,
+        -20.78
+      ],
+      "f": 64,
+      "ground": 0.09000000357627858
+    }
+  },
+  "frames": {
+    "vacant6-corner": {
+      "desktop": {
+        "beforeSHA256": "92fd94b2a203513b052cc358e67503806905880276b59de17494e14aaeab4f9c",
+        "afterSHA256": "22727dfd7a2993533879726ff135f8a8d00552204e74edbe8c7d1ec8fcf9f5c5",
+        "changedRgbPixels": 21411,
+        "exactRgbUnchanged": false,
+        "bounds": [
+          645,
+          0,
+          991,
+          517
+        ]
+      },
+      "portrait": {
+        "beforeSHA256": "82d40c37149fcc1ee3b8ea2551a325a7fdbf2fb6255f1eeab0280f8fe3667720",
+        "afterSHA256": "41d50123b889cef9d83fbc15048361cf81e5f5809846d94cf418e03151392f4a",
+        "changedRgbPixels": 6449,
+        "exactRgbUnchanged": false,
+        "bounds": [
+          201,
+          0,
+          389,
+          553
+        ]
+      }
+    },
+    "stable-rear-face": {
+      "desktop": {
+        "beforeSHA256": "3d81fca4fdf513fe179171a8f1c619b576dae7a94dd1bb98e1d2f371fe8cd2a7",
+        "afterSHA256": "56a4048006041a393cb0a800eece989ad010d70295be14c0f51d3773f9330321",
+        "changedRgbPixels": 51304,
+        "exactRgbUnchanged": false,
+        "bounds": [
+          340,
+          590,
+          1234,
+          739
+        ]
+      },
+      "portrait": {
+        "beforeSHA256": "3cf6f52af60f1f4b4de1c761482bc88164ed67a3a8a967e083159f2504bec9aa",
+        "afterSHA256": "072b8c2a755dde73ea0d3657488719e9a0323ce8286452df2053b73bbc20606d",
+        "changedRgbPixels": 13745,
+        "exactRgbUnchanged": false,
+        "bounds": [
+          8,
+          685,
+          389,
+          759
+        ]
+      }
+    },
+    "stable-rear-corner": {
+      "desktop": {
+        "beforeSHA256": "cebdfc3efd2c069809bbbe9d6b525133a057615db3c734055a7ce26ab96ca813",
+        "afterSHA256": "be128b8c5cd0e2693b0adfe93241041728404a04325edabd044d0d4de8ef4b52",
+        "changedRgbPixels": 77745,
+        "exactRgbUnchanged": false,
+        "bounds": [
+          0,
+          467,
+          931,
+          739
+        ]
+      },
+      "portrait": {
+        "beforeSHA256": "2dcd8d5c888a7b289e53668f1e1aa9b57954466925fac06eab3100fc7e71a741",
+        "afterSHA256": "de80620b8b39d896c764d79cb2595b5cd1bb9e051141e5c6d61db01a88aaa3db",
+        "changedRgbPixels": 46709,
+        "exactRgbUnchanged": false,
+        "bounds": [
+          0,
+          512,
+          389,
+          759
+        ]
+      }
+    },
+    "zip-east-flank": {
+      "desktop": {
+        "beforeSHA256": "676cd6dc426c9d48b9e35541bb933aeb7337c48d32d49d61051f3cd3a6e94d05",
+        "afterSHA256": "0608cd85d6b17e80e3ebd255aa9d5be8dc02f2cb8e217e97f9791234dbcdcf10",
+        "changedRgbPixels": 106910,
+        "exactRgbUnchanged": false,
+        "bounds": [
+          0,
+          0,
+          1052,
+          657
+        ]
+      },
+      "portrait": {
+        "beforeSHA256": "e09810e0b65114b7104e47ff3d3ba7f7e5d95419b6697983b6b46579d3acdf7e",
+        "afterSHA256": "d3ab402e4908f79dbcd8f18bac3345479e1fddbf8bf795faaf96857bfae3fbf1",
+        "changedRgbPixels": 7478,
+        "exactRgbUnchanged": false,
+        "bounds": [
+          0,
+          0,
+          389,
+          633
+        ]
+      }
+    },
+    "w278-25-south-east": {
+      "desktop": {
+        "beforeSHA256": "3a54d66d0968344adaceb4f805f2823c9581b156807961c841db83999325ba0b",
+        "afterSHA256": "3a54d66d0968344adaceb4f805f2823c9581b156807961c841db83999325ba0b",
+        "changedRgbPixels": 0,
+        "exactRgbUnchanged": true,
+        "bounds": null
+      },
+      "portrait": {
+        "beforeSHA256": "860467f39ad87beb73b429df9d085e2749ac9000fe5ca0f6a1c8f3c0c3421a06",
+        "afterSHA256": "860467f39ad87beb73b429df9d085e2749ac9000fe5ca0f6a1c8f3c0c3421a06",
+        "changedRgbPixels": 0,
+        "exactRgbUnchanged": true,
+        "bounds": null
+      }
+    },
+    "zip-stair-stack": {
+      "desktop": {
+        "beforeSHA256": "ad7578fc11931f2bb5b85ed0d5ed1850134fcfd0db84a79b707e9920b2975865",
+        "afterSHA256": "edc736e1da545d5dacc1e851b2f975c207f2fcc92ed6c4f2383993d60ce25c40",
+        "changedRgbPixels": 108286,
+        "exactRgbUnchanged": false,
+        "bounds": [
+          0,
+          33,
+          1279,
+          726
+        ]
+      },
+      "portrait": {
+        "beforeSHA256": "cf5a937456f45424b5d59c13243773ea8c6cc4ed668eda57dc40f4aa9351576a",
+        "afterSHA256": "d2b1ae40f2afece0fe756347994ea35fc1877ccd945b2e7a4f5224480c18d22c",
+        "changedRgbPixels": 92110,
+        "exactRgbUnchanged": false,
+        "bounds": [
+          0,
+          40,
+          389,
+          522
+        ]
+      }
+    }
+  },
+  "regrades": [
+    {
+      "lot": "W0b-LOT-06",
+      "facet": "south-east",
+      "key": "vacant6-corner",
+      "before": 4.1,
+      "after": 4.1,
+      "reason": "The new stair bay breaks up the east wall in desktop; the old phone crop misses most of it. The blank frontage and wide paving still dominate."
+    },
+    {
+      "lot": "W0b-LOT-06",
+      "facet": "east",
+      "key": "zip-stair-stack",
+      "previousLedger": 4.5,
+      "before": 4.2,
+      "after": 4.4,
+      "reason": "Reframed on the stair bay in both the baseline and candidate. The deep sloped louvers and corbeled stone read on the phone. Large surrounding panels remain flat; the previous 4.5 grade was from a different camera."
+    },
+    {
+      "lot": "W0b-LOT-07",
+      "facet": "south",
+      "key": "stable-rear-face",
+      "before": 4.2,
+      "after": 4.2,
+      "reason": "The seated stone is at the lower edge. The nearby shutter and upper wall still dominate this view."
+    },
+    {
+      "lot": "W0b-LOT-07",
+      "facet": "south-west",
+      "key": "stable-rear-corner",
+      "before": 4.6,
+      "after": 4.7,
+      "reason": "Real overlapping stone courses replace the drawn grid across both elevations. A sliver of the old corner post, the broad flat forecourt, and the dark entrance keep the view below tier."
+    }
+  ],
+  "coverage": {
+    "total": 426,
+    "belowFive": 254,
+    "ungraded": 172,
+    "cleared": 0
+  }
+}

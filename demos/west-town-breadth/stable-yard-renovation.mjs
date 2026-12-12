@@ -1,3 +1,4 @@
+import {buildStableFootwall} from './service-frontage-joins.mjs';
 import {buildRearTradeUpper} from './two-trade-rear-walls.mjs';
 import {buildStableBearings} from './stable-bearing-walls.mjs';
 import {rebuildStableRoof} from './stable-roof-halls.mjs';
@@ -228,7 +229,7 @@ function workyardGround(d,floorY,replaceRearSetts){
  }
  return sections;
 }
-export function renovateStableYard({scene,base,lots,floorY,replaceRearSetts=false,fittedEastRoofs=false,coachLoft=false,tradeBase=false,frontagePlinths=false,twoServiceFaces=false,hayLoft=false,coachCheeks=false,stableParkWorkfloors=false,arrivalWorkshopMasses=false,farrierAndZip=false,westVentilation=false,roofHallsEnabled=false,bearingWalls=false,twoTradeRearWalls=false}){
+export function renovateStableYard({scene,base,lots,floorY,replaceRearSetts=false,fittedEastRoofs=false,coachLoft=false,tradeBase=false,frontagePlinths=false,twoServiceFaces=false,hayLoft=false,coachCheeks=false,stableParkWorkfloors=false,arrivalWorkshopMasses=false,farrierAndZip=false,westVentilation=false,roofHallsEnabled=false,bearingWalls=false,twoTradeRearWalls=false,serviceFrontageJoins=false}){
  const bearingFaces=[];
  const plinths=[],serviceFaces=[],hayFaces=[],cheekReceipts=[],workfloorReceipts=[];
  const picked=new Set(yards.map(s=>s.id)),lookup=new Map(),hidden=[],proof=[],back=[],roofFits=[],tradeFaces=[];
@@ -254,7 +255,8 @@ export function renovateStableYard({scene,base,lots,floorY,replaceRearSetts=fals
    ()=>buildStableWestVentilation({d,t,w:ww,h:b.max.y,prism,surf})):null;
   if(!workBay&&!westWall)knownStable(d,t,rear?'rear':'west',ww,b.max.y);
   if(rear&&workBay&&bearingWalls)bearingFaces.push(d.preserveShading(()=>{},()=>buildStableBearings({d,t,w:ww,side:'rear',prism,surf})));
-  proof.push({source:o.name,bounds:[b.min.toArray(),b.max.toArray()],opening:rear?'rear work windows':'west barn vent',...(workBay?{workBay}:{}),...(westWall?{westWall}:{})});
+  const footwall=serviceFrontageJoins?d.preserveShading(()=>{},()=>buildStableFootwall({d,t,w:ww,prism,surf,side:rear?'rear':'west'})):null;
+  proof.push({...(footwall?{footwall}:{}),source:o.name,bounds:[b.min.toArray(),b.max.toArray()],opening:rear?'rear work windows':'west barn vent',...(workBay?{workBay}:{}),...(westWall?{westWall}:{})});
  }
  for(const s of yards){
   const l=lots[s.id-1],cx=(l.x0+l.x1)/2,cz=(l.z0+l.z1)/2,w=l.x1-l.x0-.8,k=l.z1-l.z0-.8;

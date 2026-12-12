@@ -2669,3 +2669,20 @@ materials. Native positions, collision, structures, and travel paths are
 unchanged. Run `node demos/west-town-breadth/gate-road-reaches-test.mjs`
 to verify native geometry, the camera feet, actual route rays, and the
 two render-only outcrops. See the browser receipt for matched evidence.
+
+### W307: Zip House stair bay and Stable footing
+
+Add `&service-frontage-joins` to the cumulative W306 review. The east
+stair stack is built into the Zip House warehouse wall, replacing two
+flush panes with a cut stair bay and sloped louvers. Corbels stop well
+above the existing service alley. The Stable receives a fitted stone
+footing at the rear shutters and on the west return; neither west
+entrance pier moves. The four same-seat captures show the work from
+both desktop and phone. This is a finish pass on these frontages, not
+a redesign of the rest of either building.
+
+Run `node demos/west-town-breadth/service-frontage-joins-test.mjs` with
+the review's Three.js dependency. The test checks native meshes, original
+route receipts, nearby door and stall clearance, camera seat heights,
+and visible geometry at the intended depths. Browser evidence records
+the change where it is actually visible. Nothing goes into collision.
