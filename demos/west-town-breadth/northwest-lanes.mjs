@@ -1,3 +1,4 @@
+import {northwestUpperPlan,crownNorthwestRoom} from './northwest-projecting-rooms.mjs';
 import {weaveNorthWorkwall} from './lane-workwalls.mjs';
 import {fitNorthReceivingHood} from './north-receiving-hood.mjs';
 import {workyardSplit,buildWorkyardBase} from './northwest-workyard.mjs';
@@ -13,7 +14,7 @@ const specs=[
  {id:13,name:'long ochre weavers row',front:'south',wall:'#ad9578',stone:'#948670',oak:'#68533d',roof:'#735d49',base:'#9c8c72',trim:'#a58d70',form:'shallow-lean',floors:[3.71],roofH:1.42,hips:.09}
 ];
 const rect=(x,b,w,h)=>[[x-w/2,b],[x+w/2,b],[x+w/2,b+h],[x-w/2,b+h]];
-function elevation(d,s,face,w,h,t,workyard=false){
+function elevation(d,s,face,w,h,t,workyard=false,project=false){
  const front=face===s.front,flank=face==='east'||face==='west',tight=face==='north'||face==='south';
  const plaster=C(s.wall),stone=C(s.stone),oak=C(s.oak),trim=C(s.trim);
  const widths=front?[-w*.29,w*.29]:flank?[w*.19,-w*.225]:s.id===13?[-w*.26,0,w*.26]:[-w*.25,w*.25];
@@ -26,11 +27,27 @@ function elevation(d,s,face,w,h,t,workyard=false){
   low.splice(2,1,{x:-1.98,b:1.31,w:1.24,h:1.15});
  }
  const holes=[...low,...windowRows],splitY=workyard?workyardSplit(s.id):0;
- const outline=new T.Shape(rect(0,splitY,w,h-splitY).map(p=>vec(...p)));
- for(const q of holes.filter(x=>x.b>=splitY))outline.holes.push(new T.Path(rect(q.x,q.b,q.w,q.h).map(p=>vec(...p))));
+ const upper=project?northwestUpperPlan(s.id,w,h):null;
+ const projection=pose=>upper&&pose>=upper.low&&pose<upper.high?upper.depth:0;
+ const shell=(a,b,front,c,material)=>{
+  const outline=new T.Shape(rect(0,a,w,b-a).map(p=>vec(...p)));
+  for(const q of holes.filter(x=>x.b>=a&&x.b+x.h<=b))outline.holes.push(new T.Path(rect(q.x,q.b,q.w,q.h).map(p=>vec(...p))));
+  d.add(material,new T.ExtrudeGeometry(outline,{depth:.36,bevelEnabled:false}).translate(0,0,front-.361),c,t,.012);
+ };
  const lowerSkin=workyard?buildWorkyardBase({d,t,w,h,id:s.id,cuts:holes.map(q=>rect(q.x,q.b,q.w,q.h)),prism}):null;
- d.add('plaster',new T.ExtrudeGeometry(outline,{depth:.36,bevelEnabled:false}).translate(0,0,-.361),plaster,t,.012);
- const box=(m,w,h,k,x,y,z,c)=>d.box(m,w,h,k,x,y,z,c,t);
+ let projectedRoom=null;
+ if(upper){
+  if(holes.some(q=>[upper.low,upper.high].some(y=>q.b<y&&q.b+q.h>y)))throw Error('Projected room intersects an aperture');
+  shell(0,upper.low,0,plaster,'plaster');
+  shell(upper.low,upper.high,upper.depth,upper.timber?plaster.clone().multiplyScalar(.93):stone.clone().lerp(plaster,.43),upper.timber?'plaster':'limestone');
+  shell(upper.high,h,0,plaster,'plaster');
+  projectedRoom=crownNorthwestRoom(d,t,upper);
+ }else {
+  const outline=new T.Shape(rect(0,splitY,w,h-splitY).map(p=>vec(...p)));
+  for(const q of holes.filter(x=>x.b>=splitY))outline.holes.push(new T.Path(rect(q.x,q.b,q.w,q.h).map(p=>vec(...p))));
+  d.add('plaster',new T.ExtrudeGeometry(outline,{depth:.36,bevelEnabled:false}).translate(0,0,-.361),plaster,t,.012);
+ }
+ const box=(m,w,h,k,x,y,z,c)=>d.box(m,w,h,k,x,y,upper?z+projection(y):z,c,t);
  let stones=0;
  for(let row=0;!workyard&&row<(s.id===11?11:6);row++){
   const rh=s.id===11?.280:.201,y=.026+row*rh;
@@ -70,8 +87,14 @@ function elevation(d,s,face,w,h,t,workyard=false){
  box('limestone',w+.022,.188,.21,0,h-.127,.042,trim.clone().multiplyScalar(.92));
  if(s.id!==11){
   for(const x of [-w*.48,-w*.18,w*.18,w*.48].filter((v,i)=>front||i!==1)){
-   box('oak',.144,h-split-.21,.157,x,(h+split)*.5-.13,.011,oak);
-   if(Math.abs(x)>w*.4)d.bar('oak',[x,split+.27,.055],[x-Math.sign(x)*.84,split+1.25,.055],.102,.078,oak,t);
+   if(upper){
+    const beamTop=upper.high-.077,beamBottom=upper.low+.052;
+    box('oak',.144,beamTop-beamBottom,.157,x,(beamTop+beamBottom)*.5,.011,oak);
+   }else box('oak',.144,h-split-.21,.157,x,(h+split)*.5-.13,.011,oak);
+   if(Math.abs(x)>w*.4){
+    if(upper)d.bar('oak',[x,split+.27,.055+upper.depth],[x-Math.sign(x)*.84,split+1.25,.055+upper.depth],.102,.078,oak,t);
+    else d.bar('oak',[x,split+.27,.055],[x-Math.sign(x)*.84,split+1.25,.055],.102,.078,oak,t);
+   }
   }
   if(s.id===10)box('oak',w,.112,.165,0,5.89,.024,oak);
  }else{
@@ -82,7 +105,7 @@ function elevation(d,s,face,w,h,t,workyard=false){
    box('limestone',j%2?.43:.276,.337,.115,x,y,.033,stone.clone().multiplyScalar(.81+.24*rand(j*17+sign)));
   }
  }
- return {face,holes:holes.length,stones,...(lowerSkin?{lowerSkin}:{})};
+ return {face,holes:holes.length,stones,...(projectedRoom?{projectedRoom}:{}),...(lowerSkin?{lowerSkin}:{})};
 }
 function tops(d,s,l,w,k,cx,cz){
  const t=new T.Matrix4().makeTranslation(cx,0,cz),roofTone=C(s.roof),ash=C(s.trim);
@@ -133,7 +156,7 @@ function settleLane(d,floorY){
  }
  return {bands,laid,sourceRays:floor,maxHeight};
 }
-export function rebuildNorthwestLanes({scene,lots,base,floorY,flintStair=false,workyard=false,receivingHood=false,laneWorkwalls=false}){
+export function rebuildNorthwestLanes({scene,lots,base,floorY,flintStair=false,workyard=false,receivingHood=false,laneWorkwalls=false,projectingRooms=false}){
  const ids=new Set(specs.map(s=>s.id)),hidden=[],counts=new Map(),out=[];
  base.traverse(o=>{if(!o.isMesh)return;const i=tag(o,base);if(!ids.has(i))return;hidden.push(o);counts.set(i,(counts.get(i)??0)+1);});
  if(counts.size!==3)throw Error('Northwest source lot missing');
@@ -142,7 +165,11 @@ export function rebuildNorthwestLanes({scene,lots,base,floorY,flintStair=false,w
   const l=lots[s.id-1],cx=(l.x0+l.x1)/2,cz=(l.z0+l.z1)/2,w=l.x1-l.x0-.74,k=l.z1-l.z0-.74,faces=[];
   for(const [face,rot,x,z,wide] of [['north',Math.PI,cx,l.z0+.37,w],['south',0,cx,l.z1-.37,w],['east',Math.PI/2,l.x1-.37,cz,k],['west',-Math.PI/2,l.x0+.37,cz,k]]){
    const t=new T.Matrix4().makeRotationY(rot).setPosition(x,0,z);
-   if(flintStair&&s.id===11&&face==='south')faces.push(rebuildFlintStair({d,t,w:wide,h:l.h,prism,surf,floorY}));
+   if(flintStair&&s.id===11&&face==='south'){
+    const build=(q,project)=>rebuildFlintStair({d:q,t,w:wide,h:l.h,prism,surf,floorY,project});
+    faces.push(projectingRooms?d.preserveShading(q=>build(q,false),()=>build(d,true)):build(d,false));
+   }else if(projectingRooms&&s.id===10&&face==='south')faces.push(
+    d.preserveShading(q=>elevation(q,s,face,wide,l.h,t),()=>elevation(d,s,face,wide,l.h,t,false,true)));
    else if(workyard&&s.id===13&&face==='south')faces.push(d.preserveShading(q=>elevation(q,s,face,wide,l.h,t),()=>elevation(d,s,face,wide,l.h,t,true)));
    else {
     const result=laneWorkwalls&&s.id===13&&face==='north'?d.preserveShading(q=>elevation(q,s,face,wide,l.h,t),()=>weaveNorthWorkwall({d,t,w:wide,h:l.h})):elevation(d,s,face,wide,l.h,t);

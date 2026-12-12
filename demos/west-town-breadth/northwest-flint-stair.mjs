@@ -1,9 +1,10 @@
+import {frameFlintStairProjection} from './northwest-projecting-rooms.mjs';
 import * as T from 'three';
 const C=x=>new T.Color(x),V=p=>new T.Vector2(...p);
 const R=i=>{const x=Math.sin(i*39.89+.177)*41377.9;return x-Math.floor(x);};
 const rect=(l,b,r,h)=>[[l,b],[r,b],[r,h],[l,h]];
 const arch=(x,r,b,s,u)=>[[x-r,b],[x+r,b],[x+r,s],...Array.from({length:20},(_,i)=>{const a=(i+1)*Math.PI/20;return [x+r*Math.cos(a),s+u*Math.sin(a)];})];
-export function rebuildFlintStair({d,t,w,h,prism,surf,floorY}){
+export function rebuildFlintStair({d,t,w,h,prism,surf,floorY,project=false}){
  const lime=C('#a4a798'),ash=C('#999783'),stone=C('#787d71'),oak=C('#555348'),bronze=C('#4f584d'),glaze=C('#627068'),dim=C('#343c35');
  const put=(m,q,back,face,c)=>d.add(m,prism(q,back,face),c,t,.016);
  const box=(m,x,y,z,a,b,c,col)=>d.box(m,a,b,c,x,y,z,col,t);
@@ -48,16 +49,24 @@ export function rebuildFlintStair({d,t,w,h,prism,surf,floorY}){
  const rooms=[[4.02,5.14],[6.81,7.95],[9.32,10.47]];
  const land=[{b:3.90,s:5.35,r:.799,u:.362},{b:6.47,s:7.89,r:.884,u:.422},{b:9.24,s:10.53,r:.706,u:.348}];
  clad('plaster',left,towerL,m,h,-.102,rooms.map(([b,h])=>rect(cA-.67,b,cA+.67,h)),lime.clone().lerp(ash,.23));
- clad('limestone',towerL,towerR,m,h,.139,land.map(q=>arch(cB,q.r,q.b,q.s,q.u)),ash.clone().lerp(lime,.36));
+ const advance=project?.39:0;
+ const stairT=t.clone().multiply(new T.Matrix4().makeTranslation(0,0,advance));
+ const bayPut=advance?(m,pts,a,b,c)=>d.add(m,prism(pts,a,b),c,stairT,.016):put;
+ const bayBox=advance?(m,x,y,z,a,b,c,col)=>d.box(m,a,b,c,x,y,z,col,stairT):box;
+ if(project){
+  const rim=new T.Shape(rect(towerL,m,towerR,h).map(V));
+  for(const q of land)rim.holes.push(new T.Path(arch(cB,q.r,q.b,q.s,q.u).map(V)));
+  d.add('limestone',new T.ExtrudeGeometry(rim,{depth:.385,bevelEnabled:false}).translate(0,0,.139-.385),ash.clone().lerp(lime,.36),stairT,.018);
+ }else clad('limestone',towerL,towerR,m,h,.139,land.map(q=>arch(cB,q.r,q.b,q.s,q.u)),ash.clone().lerp(lime,.36));
  clad('plaster',towerR,right,m,h,-.076,[],lime.clone().lerp(ash,.12));
  const seams=[m+.009,m+2.695,m+5.318,h-.213];
  for(const [i,y] of seams.entries()){
   box('limestone',(left+towerL)*.5,y,-.035,towerL-left+.04,.124,.239,ash);
-  box('limestone',(towerL+towerR)*.5,y,.155,towerR-towerL+.034,.145,.215,ash.clone().lerp(stone,.22));
+  bayBox('limestone',(towerL+towerR)*.5,y,.155,towerR-towerL+.034,.145,.215,ash.clone().lerp(stone,.22));
   box('limestone',(towerR+right)*.5,y,-.010,right-towerR+.014,.124,.197,ash);
   if(i<3)for(const x of [towerL+.015,towerR-.015]){
    const q=[[x-.131,y+.09],[x+.139,y+.085],[x+.091,y+.273],[x-.103,y+.301]];
-   put('limestone',q,-.073,.228,stone);
+   bayPut('limestone',q,-.073,.228,stone);
   }
  }
  for(const [i,[low,top]] of rooms.entries()){
@@ -70,27 +79,28 @@ export function rebuildFlintStair({d,t,w,h,prism,surf,floorY}){
  let panes=0;
  for(const [j,{r,b,s,u}] of land.entries()){
   const outer=arch(cB,r,b,s,u);
-  put('oak',outer,-.258,-.198,dim);
+  bayPut('oak',outer,-.258,-.198,dim);
   for(let i=0;i<17;i++){
    const a=(i+.013)*Math.PI/17,d=(i+.962)*Math.PI/17,k=.152+(i===8?.04:0),p=(q,e)=>[cB+(r+e)*Math.cos(q),s+(u+e)*Math.sin(q)];
-   put('limestone',[p(a,0),p(a,k),p(d,k),p(d,0)],.063,.257,ash.clone().multiplyScalar(.86+.23*R(i*37+j*113)));
+   bayPut('limestone',[p(a,0),p(a,k),p(d,k),p(d,0)],.063,.257,ash.clone().multiplyScalar(.86+.23*R(i*37+j*113)));
   }
   for(const q of [-1,1])for(let k=0;k<5;k++){
    const dy=(s-b)/5;
-   box('limestone',cB+q*(r+.071),b+(k+.5)*dy,.146,.156,dy-.015,.191,ash.clone().lerp(stone,.17+.27*R(q+k*627+j*37)));
+   bayBox('limestone',cB+q*(r+.071),b+(k+.5)*dy,.146,.156,dy-.015,.191,ash.clone().lerp(stone,.17+.27*R(q+k*627+j*37)));
   }
   const st=r*2/3;
   for(let i=0;i<3;i++){
    const x=cB+(i-1)*st;
    for(let q=0;q<2;q++){
-    box('glazedLoft',x,b+(s-b)*(.274+.443*q),-.106,st-.049,(s-b)*.411,.048,glaze.clone().lerp(ash,.09+.22*R(j*61+i*83+q)));
+    bayBox('glazedLoft',x,b+(s-b)*(.274+.443*q),-.106,st-.049,(s-b)*.411,.048,glaze.clone().lerp(ash,.09+.22*R(j*61+i*83+q)));
     panes++;
    }
-   if(i)box('oak',x-st/2,(b+s)*.5,-.039,.072,s-b+.046,.076,bronze);
+   if(i)bayBox('oak',x-st/2,(b+s)*.5,-.039,.072,s-b+.046,.076,bronze);
   }
-  box('oak',cB,(b+s)*.5,-.034,2*r-.04,.054,.071,bronze);
-  box('limestone',cB,b-.056,.121,2*r+.273,.123,.294,ash);
+  bayBox('oak',cB,(b+s)*.5,-.034,2*r-.04,.054,.071,bronze);
+  bayBox('limestone',cB,b-.056,.121,2*r+.273,.123,.294,ash);
  }
+ const projection=project?frameFlintStairProjection(d,t,{left:towerL,right:towerR,low:m,high:h,depth:advance}):null;
  let contact=0;
  for(let i=0;i<26;i++){
   const l=-w*.5+.018+i*(w-.036)/26,r=l+(w-.036)/26;
@@ -100,5 +110,5 @@ export function rebuildFlintStair({d,t,w,h,prism,surf,floorY}){
   d.add('road',surf(a.flatMap((q,i)=>[q.x,ys[i]+.031,q.z]),[0,2,1,1,2,3]),ash.clone().lerp(stone,.25+.24*R(i*19)),null,.021);contact++;
  }
  if(contact<16)throw Error('Flint base landing does not fit the source lane '+contact);
- return {face:'south',oldDoor:[0,.045,1.48,2.44],lowerOpenings:3,stairApertures:3,glassPanes:panes,flintCourses:flags,groundedContact:contact,nominalGroundLift:.031,preservedCollision:true};
+ return {face:'south',...(projection?{stairProjection:projection}:{}),oldDoor:[0,.045,1.48,2.44],lowerOpenings:3,stairApertures:3,glassPanes:panes,flintCourses:flags,groundedContact:contact,nominalGroundLift:.031,preservedCollision:true};
 }

@@ -1,0 +1,424 @@
+{
+  "scope": "Projected occupied upper rooms on Lots 10 south and 11 south; exact matched desktop and phone images with preserved original walking support and doors.",
+  "nativeAssetSHA256": "a44a46cd472c11b2a37b78fbdeda7a6908b6e754af8f4a458a150fb395c0f2f5",
+  "routeProbeSamples": 1929,
+  "canonicalPortraitMatches": true,
+  "geometryTest": {
+    "sourceMeshes": 3025,
+    "addedTriangles": 1704,
+    "lowRays": 896,
+    "doorHits": 48,
+    "roofRays": 408,
+    "architectural": [
+      {
+        "id": 10,
+        "face": "south",
+        "representativeRays": 78,
+        "projection": 0.48,
+        "minimumPlayerClearance": 2.99,
+        "roofTop": 9
+      },
+      {
+        "id": 11,
+        "face": "south",
+        "representativeRays": 105,
+        "projection": 0.39,
+        "minimumPlayerClearance": 2.687,
+        "roofTop": 12
+      }
+    ],
+    "seats": {
+      "w290-10-south": {
+        "eye": [
+          -116.08000000000003,
+          1.7120000001043083,
+          -46.17000000000004
+        ],
+        "ground": 0.012000000104308128
+      },
+      "weak-lanes-11-south": {
+        "eye": [
+          -101.2,
+          1.7120000001043079,
+          -45.48
+        ],
+        "ground": 0.012000000104308128
+      },
+      "west-lane-house11": {
+        "eye": [
+          -101.84928319443496,
+          1.712,
+          -46.276705268547275
+        ],
+        "ground": 0.012000000104308128
+      },
+      "w278-25-south-east": {
+        "eye": [
+          -36.8786752167168,
+          1.7900000035762784,
+          -18.135990218875104
+        ],
+        "ground": 0.09000000357627869
+      }
+    }
+  },
+  "scene": {
+    "out": [
+      {
+        "id": 10,
+        "character": "lime render and oak sash",
+        "roof": "stepped",
+        "faces": [
+          {
+            "face": "north",
+            "holes": 5,
+            "stones": 81
+          },
+          {
+            "face": "south",
+            "holes": 7,
+            "stones": 60,
+            "projectedRoom": {
+              "lot": 10,
+              "projection": 0.48,
+              "lowerRoomSupport": 3.25,
+              "highestCap": 8.649999999999999,
+              "originalRoof": 9,
+              "corbels": 5
+            }
+          },
+          {
+            "face": "east",
+            "holes": 5,
+            "stones": 99
+          },
+          {
+            "face": "west",
+            "holes": 5,
+            "stones": 99
+          }
+        ],
+        "replaced": 7
+      },
+      {
+        "id": 11,
+        "character": "pale flint stair house",
+        "roof": "slate-hipped",
+        "faces": [
+          {
+            "face": "north",
+            "holes": 7,
+            "stones": 190
+          },
+          {
+            "face": "south",
+            "stairProjection": {
+              "projection": 0.39,
+              "minimumY": 2.687,
+              "roofCovered": true,
+              "returnWidth": 4.41392
+            },
+            "oldDoor": [
+              0,
+              0.045,
+              1.48,
+              2.44
+            ],
+            "lowerOpenings": 3,
+            "stairApertures": 3,
+            "glassPanes": 18,
+            "flintCourses": 166,
+            "groundedContact": 20,
+            "nominalGroundLift": 0.031,
+            "preservedCollision": true
+          },
+          {
+            "face": "east",
+            "holes": 7,
+            "stones": 183
+          },
+          {
+            "face": "west",
+            "holes": 7,
+            "stones": 181
+          }
+        ],
+        "replaced": 7
+      },
+      {
+        "id": 13,
+        "character": "long ochre weavers row",
+        "roof": "shallow-lean",
+        "faces": [
+          {
+            "face": "north",
+            "trade": "dye-work inspection wall",
+            "retainedDoor": true,
+            "throughCuts": 3,
+            "visibleRecess": 0.34,
+            "wallDepth": 0.58,
+            "maxProjection": 0.23,
+            "colliderChanged": false,
+            "receivingHood": {
+              "tiles": 155,
+              "braces": 4,
+              "span": 6.25,
+              "projection": 1.035,
+              "minBraceHeight": 2.24,
+              "doorFootprintChanged": false
+            }
+          },
+          {
+            "face": "south",
+            "holes": 5,
+            "stones": 0,
+            "lowerSkin": {
+              "id": 13,
+              "lowerOpenings": [
+                {
+                  "x0": -0.91,
+                  "x1": 0.91,
+                  "b": 0.045,
+                  "top": 2.485
+                },
+                {
+                  "x0": -4.7004,
+                  "x1": -3.5704,
+                  "b": 1.24,
+                  "top": 2.46
+                },
+                {
+                  "x0": -2.6,
+                  "x1": -1.3599999999999999,
+                  "b": 1.31,
+                  "top": 2.46
+                }
+              ],
+              "ashlar": 57,
+              "timber": 279,
+              "bearingHeight": 3.26,
+              "visualProjection": 0.311,
+              "originalDoorAxesRetained": true
+            }
+          },
+          {
+            "face": "east",
+            "holes": 3,
+            "stones": 91
+          },
+          {
+            "face": "west",
+            "holes": 3,
+            "stones": 91
+          }
+        ],
+        "replaced": 7
+      }
+    ],
+    "pavement": {
+      "bands": [
+        [
+          -126.38,
+          -118,
+          -48.16,
+          -45.56
+        ],
+        [
+          -117.99,
+          -108.75,
+          -47.65,
+          -45.58
+        ],
+        [
+          -127.5,
+          -125.36,
+          -45.72,
+          -36.2
+        ],
+        [
+          -111.78,
+          -108.81,
+          -45.77,
+          -44.87
+        ]
+      ],
+      "laid": 638,
+      "sourceRays": 6504,
+      "maxHeight": 0.026
+    },
+    "triangles": {
+      "plaster": 3130,
+      "limestone": 36194,
+      "glass": 624,
+      "oak": 10916,
+      "iron": 1392,
+      "tile": 3196,
+      "glazedLoft": 276,
+      "road": 14076
+    },
+    "protectedLaneSupports": 207,
+    "nativeNavigationTested": false
+  },
+  "cameraSupport": {
+    "w290-10-south": {
+      "eye": [
+        -116.08000000000003,
+        1.7120000001043083,
+        -46.17000000000004
+      ],
+      "ground": 0.012000000104308128
+    },
+    "weak-lanes-11-south": {
+      "eye": [
+        -101.2,
+        1.7120000001043079,
+        -45.48
+      ],
+      "ground": 0.012000000104308128
+    },
+    "west-lane-house11": {
+      "eye": [
+        -101.84928319443496,
+        1.712,
+        -46.276705268547275
+      ],
+      "ground": 0.012000000104308128
+    },
+    "w278-25-south-east": {
+      "eye": [
+        -36.8786752167168,
+        1.7900000035762784,
+        -18.135990218875104
+      ],
+      "ground": 0.09000000357627869
+    }
+  },
+  "frames": {
+    "w290-10-south": {
+      "desktop": {
+        "beforeSHA256": "c09564b8478369b240eae1f797e7e29d50496668ae8fae666f7d5b93c10adc21",
+        "afterSHA256": "cf0d34d4a54e2e53b3c19247a56cbce712cb49078ec75c6e390fc4a4b756ed18",
+        "changedRgbPixels": 115546,
+        "exactRgbUnchanged": false,
+        "bounds": [
+          518,
+          0,
+          926,
+          738
+        ]
+      },
+      "portrait": {
+        "beforeSHA256": "77019880c9a3284f924f9fc714033782b1019027c292947bfa2988ef9b88acf1",
+        "afterSHA256": "783f5306856264c96820f695b11040e8b091fae09b63cb132d52999b2babdee5",
+        "changedRgbPixels": 110433,
+        "exactRgbUnchanged": false,
+        "bounds": [
+          70,
+          0,
+          389,
+          752
+        ]
+      }
+    },
+    "weak-lanes-11-south": {
+      "desktop": {
+        "beforeSHA256": "79a15636a887127a54ea8708248e8bd1b36b76cd456dbf5f22381f7b8277b941",
+        "afterSHA256": "2b4faa0166c4bec15feb7e95293c55235deabb842680fab44e7689166cce0b3e",
+        "changedRgbPixels": 48954,
+        "exactRgbUnchanged": false,
+        "bounds": [
+          572,
+          0,
+          739,
+          482
+        ]
+      },
+      "portrait": {
+        "beforeSHA256": "ca1644e34d84cbc6c83fe856066c0ef665ae35524b52da46272d12a715bebb51",
+        "afterSHA256": "2ed3fc753178716075d5a2b379dc64707feedb449e14903d17a52ef5eca231e3",
+        "changedRgbPixels": 51674,
+        "exactRgbUnchanged": false,
+        "bounds": [
+          126,
+          0,
+          297,
+          495
+        ]
+      }
+    },
+    "west-lane-house11": {
+      "desktop": {
+        "beforeSHA256": "7c7245fa4d90ea3c0d4409507f9c191c681772f147236cdb5c810a86606911d1",
+        "afterSHA256": "2a41820e0996486ea27b3bafc6f34ffbee101fa4225992c1953639c9fe426ce4",
+        "changedRgbPixels": 48668,
+        "exactRgbUnchanged": false,
+        "bounds": [
+          541,
+          0,
+          674,
+          543
+        ]
+      },
+      "portrait": {
+        "beforeSHA256": "83df2e7b6f2a19b367a7ea9830b2baafc09eb779fd43817483090888d9a60c5e",
+        "afterSHA256": "bb5c68e273c0f0cfef86643600e5b673722d4229b44e3de867221c87fb1cddbb",
+        "changedRgbPixels": 51376,
+        "exactRgbUnchanged": false,
+        "bounds": [
+          93,
+          0,
+          230,
+          558
+        ]
+      }
+    },
+    "w278-25-south-east": {
+      "desktop": {
+        "beforeSHA256": "3a54d66d0968344adaceb4f805f2823c9581b156807961c841db83999325ba0b",
+        "afterSHA256": "3a54d66d0968344adaceb4f805f2823c9581b156807961c841db83999325ba0b",
+        "changedRgbPixels": 0,
+        "exactRgbUnchanged": true,
+        "bounds": null
+      },
+      "portrait": {
+        "beforeSHA256": "860467f39ad87beb73b429df9d085e2749ac9000fe5ca0f6a1c8f3c0c3421a06",
+        "afterSHA256": "860467f39ad87beb73b429df9d085e2749ac9000fe5ca0f6a1c8f3c0c3421a06",
+        "changedRgbPixels": 0,
+        "exactRgbUnchanged": true,
+        "bounds": null
+      }
+    }
+  },
+  "regrades": [
+    {
+      "key": "w290-10-south",
+      "lot": "W0b-LOT-10",
+      "facet": "south",
+      "before": 4.2,
+      "after": 4.5,
+      "reason": "A real jettied timber upper room now projects above the entrance instead of a flat face. The terminal wall still reads as a hard blank stop."
+    },
+    {
+      "key": "weak-lanes-11-south",
+      "lot": "W0b-LOT-11",
+      "facet": "south",
+      "before": 4.3,
+      "after": 4.5,
+      "reason": "The projected flint stair bay and continuous stone corbel break up the long, shallow wall at player height. Adjacent fa\u00e7ades still compress the view."
+    },
+    {
+      "key": "west-lane-house11",
+      "lot": "W0b-LOT-11",
+      "facet": "south-east",
+      "before": 4.2,
+      "after": 4.4,
+      "reason": "The flint stair and its returned stone edge are visible from deeper in the lane; the narrow visual corridor still hides its roof and much of the side."
+    }
+  ],
+  "coverage": {
+    "total": 426,
+    "belowFive": 256,
+    "ungraded": 170,
+    "cleared": 0
+  }
+}

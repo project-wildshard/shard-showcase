@@ -2760,3 +2760,12 @@ glazing and a folded cap. The additions start above the player envelope;
 the native architectural shell, receiving doors, roof decks and route
 stay in place. Run `node civic-corner-watch-test.mjs`; evidence and audit
 camera details are in `civic-corner-watch-proof.json`.
+
+### W313 · Projecting rooms on the northwest service lane
+
+Add `&northwest-projecting-rooms` after W312. Lot 10 gets a timber-jettied
+south storey and Lot 11 gets a projecting south flint stair tower. The
+volumes are cut into the main shell and return to the original envelopes.
+Roofs, native collision, low apertures and footway remain unchanged.
+Run `node northwest-projecting-rooms-test.mjs`; the proof file identifies
+the matched review seats.
