@@ -2769,3 +2769,12 @@ volumes are cut into the main shell and return to the original envelopes.
 Roofs, native collision, low apertures and footway remain unchanged.
 Run `node northwest-projecting-rooms-test.mjs`; the proof file identifies
 the matched review seats.
+
+### W314 · Northwest curtain and lane apron
+
+Add `&northwest-curtain-apron` after W313. The inside of the terminal stone
+wall gains battered end piers, a closed shallow relieving arch and an
+apron tied to the old setts. The actual wall behind it remains uncut;
+there is no door, threshold or new route. Use `w314-northwest-curtain-end`
+for the head-on supported review, and run `node northwest-curtain-apron-test.mjs`
+for source-wall, floor, reveal and lane-clearance checks.

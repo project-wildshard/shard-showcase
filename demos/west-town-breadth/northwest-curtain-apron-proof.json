@@ -1,0 +1,322 @@
+{
+  "scope": "Rebuilt the closed inner face of the west curtain and grounded the northwest service lane ending; no native openings, navigation meshes or colliders changed.",
+  "nativeAssetSHA256": "a44a46cd472c11b2a37b78fbdeda7a6908b6e754af8f4a458a150fb395c0f2f5",
+  "routeProbeSamples": 1929,
+  "canonicalPortraitMatches": true,
+  "geometryTest": {
+    "nativeMeshes": 3025,
+    "closedWallRays": 200,
+    "laneClearanceRays": 200,
+    "seatFirstHits": 40,
+    "recessDepth": 0.26813507080078125,
+    "pieces": {
+      "limestone": {
+        "min": [
+          -127.38249969482422,
+          0.012000000104308128,
+          -48.56449890136719
+        ],
+        "max": [
+          -126.93000030517578,
+          4.791500091552734,
+          -45.15549850463867
+        ]
+      },
+      "road": {
+        "min": [
+          -127.29000091552734,
+          0.037122853100299835,
+          -48.505001068115234
+        ],
+        "max": [
+          -126.38999938964844,
+          0.04194646701216698,
+          -45.72999954223633
+        ]
+      }
+    },
+    "seats": {
+      "w314-northwest-curtain-end": {
+        "eye": [
+          -121.96,
+          1.7120000001043083,
+          -46.84
+        ],
+        "ground": 0.012000000104308128
+      },
+      "w290-10-south": {
+        "eye": [
+          -116.08000000000003,
+          1.7120000001043083,
+          -46.17000000000004
+        ],
+        "ground": 0.01200000010430824
+      },
+      "weak-lanes-11-south": {
+        "eye": [
+          -101.2,
+          1.7120000001043079,
+          -45.48
+        ],
+        "ground": 0.012000000104308017
+      },
+      "west-lane-house11": {
+        "eye": [
+          -101.84928319443496,
+          1.712,
+          -46.276705268547275
+        ],
+        "ground": 0.012000000104308128
+      },
+      "w278-25-south-east": {
+        "eye": [
+          -36.8786752167168,
+          1.7900000035762784,
+          -18.135990218875104
+        ],
+        "ground": 0.09000000357627858
+      }
+    },
+    "proof": {
+      "donor": "ZIP_|_West_curtain_wall001",
+      "faceX": -127.35,
+      "backingSamples": 126,
+      "groundSamples": 150,
+      "faceBlocks": 76,
+      "paving": 27,
+      "lowestRelief": 1.35,
+      "upperRelief": 3.31,
+      "maximumWallX": -126.92999999999999,
+      "raisedPavingMax": 0.03,
+      "wallIsClosed": true,
+      "sourceAndCollisionUnchanged": true,
+      "triangles": {
+        "limestone": 2692,
+        "road": 96
+      }
+    }
+  },
+  "scene": {
+    "donor": "ZIP_|_West_curtain_wall001",
+    "faceX": -127.35,
+    "backingSamples": 126,
+    "groundSamples": 150,
+    "faceBlocks": 76,
+    "paving": 27,
+    "lowestRelief": 1.35,
+    "upperRelief": 3.31,
+    "maximumWallX": -126.92999999999999,
+    "raisedPavingMax": 0.03,
+    "wallIsClosed": true,
+    "sourceAndCollisionUnchanged": true,
+    "triangles": {
+      "limestone": 2692,
+      "road": 96
+    }
+  },
+  "cameraSupport": {
+    "w314-northwest-curtain-end": {
+      "eye": [
+        -121.96,
+        1.7120000001043083,
+        -46.84
+      ],
+      "ground": 0.012000000104308128
+    },
+    "w290-10-south": {
+      "eye": [
+        -116.08000000000003,
+        1.7120000001043083,
+        -46.17000000000004
+      ],
+      "ground": 0.01200000010430824
+    },
+    "weak-lanes-11-south": {
+      "eye": [
+        -101.2,
+        1.7120000001043079,
+        -45.48
+      ],
+      "ground": 0.012000000104308017
+    },
+    "west-lane-house11": {
+      "eye": [
+        -101.84928319443496,
+        1.712,
+        -46.276705268547275
+      ],
+      "ground": 0.012000000104308128
+    },
+    "w278-25-south-east": {
+      "eye": [
+        -36.8786752167168,
+        1.7900000035762784,
+        -18.135990218875104
+      ],
+      "ground": 0.09000000357627858
+    }
+  },
+  "frames": {
+    "w314-northwest-curtain-end": {
+      "desktop": {
+        "beforeSHA256": "a11e6ae139cde14dbbbd124933263d531f3658e83fba4ca2f11841974ec98b10",
+        "afterSHA256": "8ac1f2b644c35366031de18b00b02e021bd425089c55551dd748d55f46478e76",
+        "changedRgbPixels": 213863,
+        "exactRgbUnchanged": false,
+        "bounds": [
+          432,
+          103,
+          869,
+          676
+        ]
+      },
+      "portrait": {
+        "beforeSHA256": "a8e82d3b13757f1d0d51a8cd81f963c75168f4a1ae0ca509037a0f1b2f3a72a6",
+        "afterSHA256": "5e1d5515585816801c3a85e9087145b898ac7862df435cb7ba7d432a54ca8379",
+        "changedRgbPixels": 218518,
+        "exactRgbUnchanged": false,
+        "bounds": [
+          0,
+          106,
+          389,
+          694
+        ]
+      }
+    },
+    "w290-10-south": {
+      "desktop": {
+        "beforeSHA256": "cf0d34d4a54e2e53b3c19247a56cbce712cb49078ec75c6e390fc4a4b756ed18",
+        "afterSHA256": "c31ab8786a17379cf0b74b0d2d5d152b7621a9b7089649ca771dcb5fc639a654",
+        "changedRgbPixels": 53576,
+        "exactRgbUnchanged": false,
+        "bounds": [
+          301,
+          325,
+          526,
+          616
+        ]
+      },
+      "portrait": {
+        "beforeSHA256": "783f5306856264c96820f695b11040e8b091fae09b63cb132d52999b2babdee5",
+        "afterSHA256": "93454f8fa8083fb7c50fdff7f0e2ee147dd560b73551d602b45a6e36a0e552a3",
+        "changedRgbPixels": 20477,
+        "exactRgbUnchanged": false,
+        "bounds": [
+          0,
+          339,
+          78,
+          626
+        ]
+      }
+    },
+    "weak-lanes-11-south": {
+      "desktop": {
+        "beforeSHA256": "2b4faa0166c4bec15feb7e95293c55235deabb842680fab44e7689166cce0b3e",
+        "afterSHA256": "8aed1bc5cd0079d8a084765eb3d3435f3c25b154c7a41563447837d7af57b222",
+        "changedRgbPixels": 7900,
+        "exactRgbUnchanged": false,
+        "bounds": [
+          494,
+          394,
+          577,
+          510
+        ]
+      },
+      "portrait": {
+        "beforeSHA256": "2ed3fc753178716075d5a2b379dc64707feedb449e14903d17a52ef5eca231e3",
+        "afterSHA256": "101ba2af12ff3e07269a0ac8af497d03e26b6e3cbd5411f4787471a2dd34759b",
+        "changedRgbPixels": 8352,
+        "exactRgbUnchanged": false,
+        "bounds": [
+          45,
+          405,
+          130,
+          524
+        ]
+      }
+    },
+    "west-lane-house11": {
+      "desktop": {
+        "beforeSHA256": "2a41820e0996486ea27b3bafc6f34ffbee101fa4225992c1953639c9fe426ce4",
+        "afterSHA256": "eea2d7062d6bd198b9598e2e216652820ab37d686b876b526ac5d4712083d94c",
+        "changedRgbPixels": 9712,
+        "exactRgbUnchanged": false,
+        "bounds": [
+          452,
+          498,
+          545,
+          626
+        ]
+      },
+      "portrait": {
+        "beforeSHA256": "bb5c68e273c0f0cfef86643600e5b673722d4229b44e3de867221c87fb1cddbb",
+        "afterSHA256": "bfed9037d45591b28f27589f3b6b75b0de6129e4a61cf52965be34af77d01c67",
+        "changedRgbPixels": 10308,
+        "exactRgbUnchanged": false,
+        "bounds": [
+          2,
+          511,
+          98,
+          643
+        ]
+      }
+    },
+    "w278-25-south-east": {
+      "desktop": {
+        "beforeSHA256": "3a54d66d0968344adaceb4f805f2823c9581b156807961c841db83999325ba0b",
+        "afterSHA256": "3a54d66d0968344adaceb4f805f2823c9581b156807961c841db83999325ba0b",
+        "changedRgbPixels": 0,
+        "exactRgbUnchanged": true,
+        "bounds": null
+      },
+      "portrait": {
+        "beforeSHA256": "860467f39ad87beb73b429df9d085e2749ac9000fe5ca0f6a1c8f3c0c3421a06",
+        "afterSHA256": "860467f39ad87beb73b429df9d085e2749ac9000fe5ca0f6a1c8f3c0c3421a06",
+        "changedRgbPixels": 0,
+        "exactRgbUnchanged": true,
+        "bounds": null
+      }
+    }
+  },
+  "regrades": [
+    {
+      "key": "w314-northwest-curtain-end",
+      "lot": "W0b-WALL",
+      "facet": "northwest inner lane end",
+      "new": true,
+      "before": 4.3,
+      "after": 4.9,
+      "reason": "The solid recessed stone arch, piers and heel give the alley a clear end without suggesting a walkable opening at ground level. The shaded wall and apron remain visually simple."
+    },
+    {
+      "key": "w290-10-south",
+      "lot": "W0b-LOT-10",
+      "facet": "south",
+      "before": 4.5,
+      "after": 4.7,
+      "reason": "Beyond the timber frontage, the dressed curtain and apron replace a blank wall and bare scuffed end. The terminal remains a closed lane."
+    },
+    {
+      "key": "weak-lanes-11-south",
+      "lot": "W0b-LOT-11",
+      "facet": "south",
+      "before": 4.5,
+      "after": 4.6,
+      "reason": "The closed arch anchors the distant end of the frame; the foreground walls and walk remain unchanged."
+    },
+    {
+      "key": "west-lane-house11",
+      "lot": "W0b-LOT-11",
+      "facet": "south-east",
+      "before": 4.4,
+      "after": 4.5,
+      "reason": "The new recess is legible behind the stair bay, but it is still distant through the narrow alley."
+    }
+  ],
+  "coverage": {
+    "total": 427,
+    "belowFive": 257,
+    "ungraded": 170,
+    "cleared": 0
+  }
+}
