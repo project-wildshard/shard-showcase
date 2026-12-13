@@ -1,0 +1,63 @@
+{
+  "geometry": {
+    "source": "launch_wall_east_45m_1",
+    "sourceBounds": [
+      [
+        -214.5,
+        0,
+        120
+      ],
+      [
+        -207,
+        4.5,
+        165
+      ]
+    ],
+    "length": 45,
+    "courses": 11,
+    "blocks": 372,
+    "facets": 6696,
+    "sceneryOnly": true,
+    "frontHits": 54,
+    "visualBounds": [
+      [
+        -208.3767852783203,
+        0.04500006511807442,
+        120.05000305175781
+      ],
+      [
+        -207.07200622558594,
+        4.434999942779541,
+        164.9499969482422
+      ]
+    ]
+  },
+  "browser": {
+    "source": "launch_wall_east_45m_1",
+    "sourceBounds": [
+      [
+        -214.5,
+        0,
+        120
+      ],
+      [
+        -207,
+        4.5,
+        165
+      ]
+    ],
+    "length": 45,
+    "courses": 11,
+    "blocks": 372,
+    "facets": 6696,
+    "sceneryOnly": true
+  },
+  "routeSamples": 1929,
+  "frames": {
+    "before-launch-wall-near.png": "371304dbba9d14e5eb9dc8ac291dc610bfc7b567612e60d0bf2f2f12772568a4",
+    "after-launch-wall-near.png": "82fcfd18df7b03448f8981b60e055175d00c0daf23238adab3f3f108c9185141",
+    "before-launch-wall-extent.png": "72fcee0f1e17514732a9692480037fbd63f11ef03d1a8cb93f132ba0d6207397",
+    "after-launch-wall-extent.png": "26a42c2ce2a1eb3dea69c686356fe7cc4f664aa9917c8c82809010e9cb6a1d7e"
+  },
+  "comparison": "Same cam and original scene; only the launch wall face is switched."
+}

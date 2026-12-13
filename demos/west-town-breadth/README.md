@@ -3146,3 +3146,10 @@ test the orchard skyline. The pruned pear crowns and crooked scaffold
 trunks are editable Three.js geometry. The meadow grass is seeded with
 jitter and resampled against the existing ground and route exclusions.
 This is a visual review, not a new route, collider, or deployment.
+
+### East launch wall facing
+Add `&park-launch-wall-facing` to the wider art preview. The original
+45 m practice wall keeps its native geometry. Only the exposed east
+face is covered by a reversible, inset sandstone facing. Fixture tests
+check all added material against the native bounds. The original
+collision, hover route and published game are unchanged.
