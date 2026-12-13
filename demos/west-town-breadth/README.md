@@ -3109,3 +3109,6 @@ Range footbridge, and enter the Pump House to operate the sluice. No
 native meshes or shipped game collisions are changed. The control test
 walks the full 145.6 m against native floor rays; the Chromium smoke test
 checks starting, moving and turning at the West Gate only.
+
+### W344 Build working stone galleries and spillways into Shardbreak
+Add `&cliff-cistern` to the existing preview query. Four rock-bearing galleries and two visible spillways on the Shardbreak face. This is visual scenery, not a playable interior or a native collision edit.
