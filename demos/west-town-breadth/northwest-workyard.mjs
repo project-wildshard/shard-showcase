@@ -1,3 +1,4 @@
+import {fitWheelwrightSouth} from './wheelwright-works.mjs';
 import * as T from 'three';
 
 const C=x=>new T.Color(x);
@@ -5,7 +6,7 @@ const R=n=>{const v=Math.sin(n*58.191+.37)*47818.323;return v-Math.floor(v);};
 const vecs=path=>path.map(x=>new T.Vector2(...x));
 const rectangle=(x0,x1,y0,y1)=>[[x0,y0],[x1,y0],[x1,y1],[x0,y1]];
 export const workyardSplit=id=>id===13?3.49:id===14?4.31:0;
-export function buildWorkyardBase({d,t,w,h,id,cuts,prism}){
+export function buildWorkyardBase({d,t,w,h,id,cuts,prism,surf=null,wheelwrightWorks=false}){
  const yTop=workyardSplit(id),weaver=id===13,oak=C(weaver?'#675442':'#544e3f');
  if(yTop<=0||yTop>=h||Math.abs(w-(weaver?14.26:12.20))>.012)throw Error('Workyard faces do not match the surveyed lots.');
  const stone=C(weaver?'#9c8e75':'#8e8d7c'),lime=C(weaver?'#aa987e':'#a6a28f');
@@ -64,6 +65,9 @@ export function buildWorkyardBase({d,t,w,h,id,cuts,prism}){
  }
  // Low cantilevered cap drains the taller walls, seated entirely on the
  // authored lot. The original window/door inserts and roof stay put.
+ if(!weaver&&wheelwrightWorks){
+  return {id,lowerOpenings:actual,ashlar,timber,bearingHeight:4.19,visualProjection:.823,originalDoorAxesRetained:true,works:fitWheelwrightSouth({d,t,w,surf,prism})};
+ }
  const gutter=weaver?3.26:3.98,deep=weaver?.311:.323;
  for(let j=0,x=-w/2;j<Math.ceil(w/.50);j++){
   const u=(j+1)*w/Math.ceil(w/.50)-w/2,v=x+.009,b=u-.009;

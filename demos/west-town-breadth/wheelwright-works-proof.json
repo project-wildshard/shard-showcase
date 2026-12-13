@@ -1,0 +1,576 @@
+{
+  "scope": "Rebuilt the Wheelwright northern loading loft above three retained lower bays and replaced the southern trim with a cambered slate and oak cover. Matched walking-height staged Chromium; no playable deployment.",
+  "nativeAssetSHA256": "a44a46cd472c11b2a37b78fbdeda7a6908b6e754af8f4a458a150fb395c0f2f5",
+  "routeProbeSamples": 1929,
+  "canonicalPortraitMatches": true,
+  "geometryTest": {
+    "pieces": {
+      "north": {
+        "receipt": {
+          "lot": 14,
+          "face": "north",
+          "originalLowerBayCount": 3,
+          "newLoftOpenings": 9,
+          "corbels": 4,
+          "openingDepth": 0.347,
+          "outerPlane": 0.389,
+          "roofRetained": true
+        },
+        "glazingRays": [
+          [
+            -4.53,
+            3.9,
+            -0.20000000298023202
+          ],
+          [
+            -4.53,
+            4.094,
+            -0.22450000047683716
+          ],
+          [
+            -4.19,
+            3.9,
+            -0.20000000298023202
+          ],
+          [
+            -4.19,
+            4.094,
+            -0.3470000028610227
+          ],
+          [
+            -3.43,
+            3.9,
+            -0.20000000298023224
+          ],
+          [
+            -3.43,
+            4.094,
+            -0.34700000286102295
+          ],
+          [
+            -3.03,
+            3.9,
+            -0.20000000298023224
+          ],
+          [
+            -3.03,
+            4.094,
+            -0.34700000286102317
+          ],
+          [
+            -0.83,
+            3.9,
+            -0.20000000298023224
+          ],
+          [
+            -0.83,
+            4.094,
+            -0.34700000286102295
+          ],
+          [
+            -0.41,
+            3.9,
+            -0.20000000298023246
+          ],
+          [
+            -0.41,
+            4.094,
+            -0.34700000286102295
+          ],
+          [
+            0.43,
+            3.9,
+            -0.20000000298023224
+          ],
+          [
+            0.43,
+            4.094,
+            -0.34700000286102317
+          ],
+          [
+            0.81,
+            3.9,
+            -0.20000000298023224
+          ],
+          [
+            0.81,
+            4.094,
+            -0.34700000286102295
+          ],
+          [
+            3.06,
+            3.9,
+            -0.20000000298023224
+          ],
+          [
+            3.06,
+            4.094,
+            -0.34700000286102317
+          ],
+          [
+            3.43,
+            3.9,
+            -0.20000000298023224
+          ],
+          [
+            3.43,
+            4.094,
+            -0.3470000028610227
+          ],
+          [
+            4.18,
+            3.9,
+            -0.20000000298023224
+          ],
+          [
+            4.18,
+            4.094,
+            -0.34700000286102295
+          ],
+          [
+            4.56,
+            3.9,
+            -0.20000000298023202
+          ],
+          [
+            4.56,
+            4.094,
+            -0.34700000286102295
+          ]
+        ],
+        "triangles": {
+          "plaster": 708,
+          "oak": 1392,
+          "limestone": 2672,
+          "glazedLoft": 336
+        }
+      },
+      "south": {
+        "receipt": {
+          "lot": 14,
+          "face": "south",
+          "shingleQuads": 104,
+          "wallSockets": 6,
+          "visualProjection": 0.823,
+          "lowestNewY": 3.04,
+          "noWalkwayPosts": true,
+          "doorAndWindowsRetained": true
+        },
+        "soffitRays": [
+          [
+            -5.41,
+            0.24,
+            3.9654770559719936
+          ],
+          [
+            -5.41,
+            0.48,
+            3.8464395889392033
+          ],
+          [
+            -5.41,
+            0.68,
+            3.775333109424058
+          ],
+          [
+            -4.28,
+            0.24,
+            3.98784242163822
+          ],
+          [
+            -4.28,
+            0.48,
+            3.8638660684183628
+          ],
+          [
+            -4.28,
+            0.68,
+            3.78878964650853
+          ],
+          [
+            -3.01,
+            0.24,
+            4.009191985637469
+          ],
+          [
+            -3.01,
+            0.48,
+            3.880788410293902
+          ],
+          [
+            -3.01,
+            0.68,
+            3.80189735084085
+          ],
+          [
+            -1.94,
+            0.24,
+            4.0228094290661405
+          ],
+          [
+            -1.94,
+            0.48,
+            3.8914470488006185
+          ],
+          [
+            -1.94,
+            0.68,
+            3.810168725113687
+          ],
+          [
+            -0.58,
+            0.24,
+            4.031962587023683
+          ],
+          [
+            -0.58,
+            0.48,
+            3.8986777622612916
+          ],
+          [
+            -0.58,
+            0.68,
+            3.8157785451937407
+          ],
+          [
+            0.71,
+            0.24,
+            4.031566656308332
+          ],
+          [
+            0.71,
+            0.48,
+            3.8984091215350896
+          ],
+          [
+            0.71,
+            0.68,
+            3.815596751024903
+          ],
+          [
+            2.49,
+            0.24,
+            4.016842557342919
+          ],
+          [
+            2.49,
+            0.48,
+            3.8867791397962463
+          ],
+          [
+            2.49,
+            0.68,
+            3.806622238835792
+          ],
+          [
+            3.94,
+            0.24,
+            3.9945018687852754
+          ],
+          [
+            3.94,
+            0.48,
+            3.869355776866187
+          ],
+          [
+            3.94,
+            0.68,
+            3.7931762714663577
+          ],
+          [
+            5.48,
+            0.24,
+            3.964343329005783
+          ],
+          [
+            5.48,
+            0.48,
+            3.8455608039751064
+          ],
+          [
+            5.48,
+            0.68,
+            3.7747093649392762
+          ]
+        ],
+        "triangles": {
+          "tile": 416,
+          "oak": 1408,
+          "limestone": 72
+        },
+        "minY": 3.041585922241211,
+        "maxProjection": 0.8230000138282776
+      }
+    },
+    "unchangedLowerRays": 110,
+    "protectedGround": 201,
+    "retainedAlleyFooting": {
+      "lot": 14,
+      "name": "North Alley cloth collection",
+      "side": "south",
+      "roofWidth": 0,
+      "projection": 0.25,
+      "lowestOverhead": null,
+      "stonePavingSlabs": 8,
+      "support": [
+        [
+          -107.34,
+          0.07000000029802322,
+          -35.38
+        ],
+        [
+          -107.34,
+          0.07000000029802322,
+          -35.38
+        ],
+        [
+          -107.34,
+          0.07000000029802322,
+          -35.38
+        ],
+        [
+          -103.66,
+          0.07000000029802322,
+          -35.38
+        ],
+        [
+          -103.66,
+          0.07000000029802322,
+          -35.38
+        ],
+        [
+          -103.66,
+          0.07000000029802322,
+          -35.38
+        ]
+      ],
+      "replacedByShopShelter": true
+    },
+    "cameraSupport": {
+      "north14-ne-mouth": {
+        "eye": [
+          -96.15,
+          1.72,
+          -47.57
+        ],
+        "aim": [
+          -100.14,
+          2.93,
+          -43.88
+        ],
+        "f": 69,
+        "ground": 0.07000000029802322
+      },
+      "corner-lot-14-south-east": {
+        "eye": [
+          -92.18751083189721,
+          1.7700000002980232,
+          -25.793398282201785
+        ],
+        "aim": [
+          -99.7,
+          3.2,
+          -36.7
+        ],
+        "f": 67,
+        "ground": 0.07000000029802322
+      },
+      "w319-west-gate-outside": {
+        "eye": [
+          -147.8,
+          1.7560000017285347,
+          -2.7
+        ],
+        "aim": [
+          -128,
+          3.8,
+          0.5
+        ],
+        "f": 56,
+        "ground": 0.0560000017285347
+      }
+    },
+    "nativeCollisionChanged": false
+  },
+  "scene": {
+    "north": {
+      "side": "north",
+      "lot": 14,
+      "reveals": 3,
+      "doorU": 0,
+      "maxProjection": 0.389,
+      "works": {
+        "lot": 14,
+        "face": "north",
+        "originalLowerBayCount": 3,
+        "newLoftOpenings": 9,
+        "corbels": 4,
+        "openingDepth": 0.347,
+        "outerPlane": 0.389,
+        "roofRetained": true
+      }
+    },
+    "south": {
+      "id": 14,
+      "lowerOpenings": [
+        {
+          "x0": -0.9,
+          "x1": 0.9,
+          "b": 0.048,
+          "top": 2.64
+        }
+      ],
+      "ashlar": 197,
+      "timber": 0,
+      "bearingHeight": 4.19,
+      "visualProjection": 0.823,
+      "originalDoorAxesRetained": true,
+      "works": {
+        "lot": 14,
+        "face": "south",
+        "shingleQuads": 104,
+        "wallSockets": 6,
+        "visualProjection": 0.823,
+        "lowestNewY": 3.04,
+        "noWalkwayPosts": true,
+        "doorAndWindowsRetained": true
+      }
+    },
+    "alleyFooting": {
+      "lot": 14,
+      "name": "North Alley cloth collection",
+      "side": "south",
+      "roofWidth": 0,
+      "projection": 0.25,
+      "lowestOverhead": null,
+      "stonePavingSlabs": 8,
+      "support": [
+        [
+          -107.34,
+          0.07000000029802322,
+          -35.38
+        ],
+        [
+          -107.34,
+          0.07000000029802322,
+          -35.38
+        ],
+        [
+          -107.34,
+          0.07000000029802322,
+          -35.38
+        ],
+        [
+          -103.66,
+          0.07000000029802322,
+          -35.38
+        ],
+        [
+          -103.66,
+          0.07000000029802322,
+          -35.38
+        ],
+        [
+          -103.66,
+          0.07000000029802322,
+          -35.38
+        ]
+      ],
+      "replacedByShopShelter": true
+    }
+  },
+  "frames": {
+    "north14-ne-mouth": {
+      "desktop": {
+        "beforeSHA256": "96c70cec7ee7ac2f274ae0311b8055724056cb5b22b9be9e07057ac3aa986044",
+        "afterSHA256": "be5e9701be35c4d643430b7e4e92b663004baabada265a13709931ef06ff731a",
+        "changedRgbPixels": 115590,
+        "exactRgbUnchanged": false,
+        "bounds": [
+          315,
+          0,
+          1279,
+          739
+        ]
+      },
+      "portrait": {
+        "beforeSHA256": "69f333f9404fe4152017e54a38a23b07e81eb10a3270d59ae3e7f96e433cda45",
+        "afterSHA256": "598ce61c17a7330164303bd95572af0a8e45d4df9340c1d316e6b3750581983e",
+        "changedRgbPixels": 58579,
+        "exactRgbUnchanged": false,
+        "bounds": [
+          211,
+          0,
+          389,
+          693
+        ]
+      }
+    },
+    "corner-lot-14-south-east": {
+      "desktop": {
+        "beforeSHA256": "d54b6eeb9a3a2a032e741d023ff38f528ef19512d671afc6a1e26a6c86dedfca",
+        "afterSHA256": "63011096740366d7ca85103adf2365d4e819d6e90757b2c447003a45f37371f7",
+        "changedRgbPixels": 25741,
+        "exactRgbUnchanged": false,
+        "bounds": [
+          334,
+          44,
+          780,
+          491
+        ]
+      },
+      "portrait": {
+        "beforeSHA256": "a80ff866e25e96e529763781ab0a283e0cedfe7d4d849769ae78cfdc127c2f12",
+        "afterSHA256": "49393215079c6d4899e6187f0d3b0c94f901dfe61c86e985c67fb5d2dcb9f2f9",
+        "changedRgbPixels": 15545,
+        "exactRgbUnchanged": false,
+        "bounds": [
+          0,
+          46,
+          340,
+          505
+        ]
+      }
+    },
+    "w319-west-gate-outside": {
+      "desktop": {
+        "beforeSHA256": "9a3edd2c701983546ba3bee9ada8c6f869fc963ba872b9c2990b350b3a30e3bc",
+        "afterSHA256": "9a3edd2c701983546ba3bee9ada8c6f869fc963ba872b9c2990b350b3a30e3bc",
+        "changedRgbPixels": 0,
+        "exactRgbUnchanged": true,
+        "bounds": null
+      },
+      "portrait": {
+        "beforeSHA256": "74b1756404fe29910b94f87eff5abca82d2a76d583c709b9760440c0ee851e94",
+        "afterSHA256": "74b1756404fe29910b94f87eff5abca82d2a76d583c709b9760440c0ee851e94",
+        "changedRgbPixels": 0,
+        "exactRgbUnchanged": true,
+        "bounds": null
+      }
+    }
+  },
+  "regrades": [
+    {
+      "lot": "W0b-LOT-14",
+      "facet": "north-east",
+      "key": "north14-ne-mouth",
+      "before": 4.2,
+      "after": 4.6,
+      "reason": "The former blank board band has recessed stone arches above the retained wheel racks. The broad corner pier and pale passage seam still dominate the phone crop."
+    },
+    {
+      "lot": "W0b-LOT-14",
+      "facet": "south-east",
+      "key": "corner-lot-14-south-east",
+      "before": 4.2,
+      "after": 4.5,
+      "reason": "The continuous slate shelter and swept oak knees tie the work apron together. The upper wall and paved junction are still largely unchanged."
+    }
+  ],
+  "coverage": {
+    "total": 431,
+    "belowFive": 260,
+    "ungraded": 170,
+    "cleared": 1
+  }
+}

@@ -2846,3 +2846,9 @@ Enable `&stable-hay-receiving` on the West Town walkthrough with `&stable-trade-
 Enable `&south-cross-craft-fronts` with `&south-cross&south-trade-masses&south-court-trade-faces&kiln-north-workbase&corner-work-edges`. The north entrances retain their measured opening, arch and sill. The sawyer has a timber grille above the split door; the kiln has an iron louvre head. The road surface uses worn setts that grade into larger work flags, with a shaded drainage course instead of another raised strip. The source ground and collision shapes are not changed.
 
 Use `lot-36-north-east`, `lot-37-north-west`, `audit-kilnhouse-northeast` and the West Gate control. `node demos/west-town-breadth/south-cross-craft-fronts-test.mjs` tests fitted placement and preserved surrounds against the tracked GLB. `south-cross-craft-fronts-proof.json` contains the exact browser evidence and regrades.
+
+### W324: Wheelwright works
+
+Enable `&wheelwright-works` with `&movers-supply-returns&northwest-workyard`. On the north side the original loading door and wheel racks are now below a bank of cut stone and oak loft windows with a common corbelled deck. The south stone work apron has a cambered slate shelter and swept oak knees instead of the thin trim and the separate short handover roof. Its original heel stones and lamp remain. No new supports at walking level, no crossing over the cartway, and the original lower openings, roof and collision remain.
+
+Compare `north14-ne-mouth` and `corner-lot-14-south-east` at their existing walking-height positions. `node demos/west-town-breadth/wheelwright-works-test.mjs` checks actual recess depth, roof continuity and preserved lower bays against the native GLB. `wheelwright-works-proof.json` records both layouts and the unchanged West Gate control.

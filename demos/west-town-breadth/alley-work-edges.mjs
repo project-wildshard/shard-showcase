@@ -11,7 +11,7 @@ const parts=[
 ];
 const quad=[0,1,2,0,2,3,0,2,1,0,3,2];
 
-function buildEdge(d,p,floorY){
+function buildEdge(d,p,floorY,coveredByShop=false){
  const north=p.side==='north',t=new T.Matrix4().makeRotationY(north?Math.PI:0).setPosition(p.x,0,p.z);
  const F=(u,v)=>V(u,0,v).applyMatrix4(t);
  const y=(u,v)=>{const q=F(u,v),h=floorY(q.x,q.z);if(h===null||h<-.15||h>.27)throw Error('Missing street support: '+JSON.stringify([p.lot,q.toArray(),h]));return h;};
@@ -25,7 +25,8 @@ function buildEdge(d,p,floorY){
  // taper back into the wall. No street posts or playable openings are added.
  const L=(u,v)=>v*(1-.14*(u/w)**2);
  const roofPt=(u,v,o=0)=>[u,H(u,v)+o,L(u,v)];
- if(p.lot!==30)for(let i=0;i<17;i++){
+ if(coveredByShop)d.reserveShadingSeeds(38);
+ if(p.lot!==30&&!coveredByShop)for(let i=0;i<17;i++){
   const a=-w+.004+2*w*i/17,b=a+2*w/17-.014;
   for(let j=0;j<6;j++){
    const rear=p.lot===30?.43:.88,u=-rear+j*(depth+rear+.025)/6,v=u+(depth+rear+.025)/6+.028;
@@ -36,7 +37,7 @@ function buildEdge(d,p,floorY){
   const c=roofPt(a,depth,-.117),e=roofPt(b,depth,-.117);
   B(c,e,.123,.073);
  }
- if(p.lot!==30)for(const u of [-w+.23,w-.23]){
+ if(p.lot!==30&&!coveredByShop)for(const u of [-w+.23,w-.23]){
   B([u,h-.61,p.lot===30?-.43:-.88],[u,h-.34,depth*.62],.118,.123);
   B([u,h-.96,p.lot===30?-.43:-.88],[u,h-.43,depth*.69],.132,.124);
   const s=Math.sign(u),a=u+.10*s,b=u-.095*s;
@@ -68,15 +69,15 @@ function buildEdge(d,p,floorY){
  d.add('tile',cage,C('#c0965b'),t,.013,931+p.seed);
  d.add('iron',new T.ConeGeometry(.13,.121,6).translate(a.x,a.y-.013,.187),iron,t,.014,632+p.seed);
  }
- return {lot:p.lot,name:p.name,side:p.side,roofWidth:p.lot===30?0:2*w,projection:p.lot===30?.25:depth+.03,lowestOverhead:p.lot===30?null:h-.57-.19,stonePavingSlabs:slabs,support};
+ return {lot:p.lot,name:p.name,side:p.side,roofWidth:p.lot===30||coveredByShop?0:2*w,projection:p.lot===30||coveredByShop?.25:depth+.03,lowestOverhead:p.lot===30||coveredByShop?null:h-.57-.19,stonePavingSlabs:slabs,support,...(coveredByShop?{replacedByShopShelter:true}:{})};
 }
-export function rebuildAlleyWorkEdges({scene,lots,floorY}){
+export function rebuildAlleyWorkEdges({scene,lots,floorY,wheelwrightWorks=false}){
  const d=drafter(),g=new T.Group();g.name='North and South Alley handover roofs and fitted heel stones';
  for(const p of parts){
   const l=lots[p.lot-1];
   if(!l||p.x-p.w<l.x0||p.x+p.w>l.x1||Math.abs(p.z-(p.side==='north'?l.z0:l.z1))>.46)throw Error('Alley source face changed: '+p.lot);
  }
- const edges=parts.map(p=>buildEdge(d,p,floorY));
+ const edges=parts.map(p=>buildEdge(d,p,floorY,wheelwrightWorks&&p.lot===14));
  const meshes=d.attach(g);scene.add(g);
  return {edges,triangles:Object.values(meshes).reduce((a,b)=>a+b,0),streetPosts:0,collisionUnchanged:true};
 }

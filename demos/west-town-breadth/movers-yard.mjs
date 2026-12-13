@@ -233,7 +233,7 @@ function cartway(d,floorY) {
  return {count,bedPanels,samples,maxRaise:.029,bounds:[x0,z0,x1,z1]};
 }
 
-export function rebuildMoversYard({scene,base,lots,floorY,supplyReturns=false,fittedSupplyRoofs=false,frontagePlinths=false,tradeLofts=false,sailWing=false,sealTrade=false,deliveryAlleyWalls=false,ropeLoftSouthWorks=false,loadingSaddles=false,workshopJambs=false,ropeWheelwrightBeds=false,reservoirAndSailworks=false,joinedExteriors=false,workyard=false,sailmakerFront=false,merchantWorkrooms=false,sailLoftProjection=false}){
+export function rebuildMoversYard({scene,base,lots,floorY,supplyReturns=false,fittedSupplyRoofs=false,frontagePlinths=false,tradeLofts=false,sailWing=false,sealTrade=false,deliveryAlleyWalls=false,ropeLoftSouthWorks=false,loadingSaddles=false,workshopJambs=false,ropeWheelwrightBeds=false,reservoirAndSailworks=false,joinedExteriors=false,workyard=false,sailmakerFront=false,merchantWorkrooms=false,sailLoftProjection=false,wheelwrightWorks=false}){
  const ids=new Set(yards.map(t=>t.id)),counts=new Map(),meshes=[],receipts=[],supplyFaces=[],hipFits=[],plinths=[],deliveryAlley=[],ropeWorks=[],loadingReceipts=[],ropeRoof=[],caravanVerge=[],workyardReceipts=[],sailWorking=[],countingRooms=[],sailLoftProjections=[];
  base.traverse(o=>{if(!o.isMesh)return;const id=tag(o,base);if(ids.has(id)){counts.set(id,(counts.get(id)??0)+1);meshes.push(o);}});
  if(counts.size!==4)throw Error('Missing source Movers lots');
@@ -245,7 +245,7 @@ export function rebuildMoversYard({scene,base,lots,floorY,supplyReturns=false,fi
    ['north',Math.PI,cx,l.z0+.40,w],['south',0,cx,l.z1-.40,w],['east',Math.PI*.5,l.x1-.40,cz,k],['west',-Math.PI*.5,l.x0+.40,cz,k]
   ]) {
    const t=new T.Matrix4().makeRotationY(r).setPosition(x,0,z);
-   if(supplyReturns&&((house.id===14&&face==='north')||(house.id===19&&face==='south'))) supplyFaces.push(reservoirAndSailworks&&house.id===19?d.preserveShading(count=>supplyFront(count,t,house,width,l.h,sailWing,sealTrade),()=>supplyFront(d,t,house,width,l.h,sailWing,sealTrade,true)):supplyFront(d,t,house,width,l.h,sailWing,sealTrade));
+   if(supplyReturns&&((house.id===14&&face==='north')||(house.id===19&&face==='south'))) supplyFaces.push(wheelwrightWorks&&house.id===14?d.preserveShading(count=>supplyFront(count,t,house,width,l.h,sailWing,sealTrade),()=>supplyFront(d,t,house,width,l.h,sailWing,sealTrade,false,true)):reservoirAndSailworks&&house.id===19?d.preserveShading(count=>supplyFront(count,t,house,width,l.h,sailWing,sealTrade),()=>supplyFront(d,t,house,width,l.h,sailWing,sealTrade,true)):supplyFront(d,t,house,width,l.h,sailWing,sealTrade));
    else if(deliveryAlleyWalls&&((house.id===15&&face==='south')||(house.id===19&&face==='north'))){
     const original=q=>fitDeliveryAlleyWalls({d:q,t,w:width,h:l.h,house,face,frontWall,prism});
     if(sailLoftProjection&&house.id===19){
@@ -260,7 +260,7 @@ export function rebuildMoversYard({scene,base,lots,floorY,supplyReturns=false,fi
    else if(face===house.face){const p=timberHall(d,house,width,l.h,t,frontagePlinths&&house.id===14,tradeLofts&&[12,14].includes(house.id)?loftReceipts:null,loadingSaddles&&house.id===19?loadingReceipts:null,workshopJambs&&house.id===12?{d:ropeRoofDraft,receipt:ropeRoof}:null,ropeWheelwrightBeds&&house.id===12,sailmakerFront&&house.id===19?sailWorking:null,merchantWorkrooms&&house.id===15?countingRooms:null,sailLoftProjection&&house.id===19?sailLoftProjections:null);if(p)plinths.push({lot:house.id,face,...p});}
    else if(workyard&&house.id===14&&face==='south'){
     d.preserveShading(q=>frontWall(q,width,l.h,t,house,{doors:true}),()=>frontWall(d,width,l.h,t,house,{doors:true,
-      workyardBase:{splitY:workyardSplit(14),build:cuts=>workyardReceipts.push(buildWorkyardBase({d,t,w:width,h:l.h,id:14,cuts,prism}))}}));
+      workyardBase:{splitY:workyardSplit(14),build:cuts=>workyardReceipts.push(buildWorkyardBase({d,t,w:width,h:l.h,id:14,cuts,prism,surf,wheelwrightWorks}))}}));
    }
    else frontWall(d,width,l.h,t,house,{doors:face==='north'||face==='south',short:face==='east'||face==='west',back:face==='north'});
   }

@@ -1,3 +1,4 @@
+import {fitWheelwrightNorth} from './wheelwright-works.mjs';
 import {buildSailmakerScreen} from './reservoir-and-sailworks.mjs';
 import {atticOpenings,sceneSailAttic} from './sailhouse-attic.mjs';
 import * as T from 'three';
@@ -11,14 +12,15 @@ const cfg={
 };
 const poly=coords=>coords.map(([x,y])=>new T.Vector2(x,y));
 
-export function supplyFront(d,t,house,w,h,sailWing=false,sealTrade=false,reservoirAndSailworks=false) {
+export function supplyFront(d,t,house,w,h,sailWing=false,sealTrade=false,reservoirAndSailworks=false,wheelwrightWorks=false) {
  const s=cfg[house.id],oak=C(s.oak),stone=C(s.stone),lime=C(s.plaster),gate=C(s.gate);
  const door=[[-.90,.05],[-.90,1.78],[-.60,2.35],[0,2.54],[.60,2.35],[.90,1.78],[.90,.05]];
  const rackW=w*.208,slots=[-w*.305,w*.305].map(u=>[u,rackW]);
- const slitRows=house.sets.slice(1).flatMap(y=>[-w*.28,0,w*.28].map(u=>[u,y]));
+ const newLoft=wheelwrightWorks&&house.id===14;
+ const slitRows=newLoft?[]:house.sets.slice(1).flatMap(y=>[-w*.28,0,w*.28].map(u=>[u,y]));
  const screen=reservoirAndSailworks&&house.id===19;
  const attic=sailWing&&house.id===19&&!screen?atticOpenings(w):[];
- const outer=new T.Shape(poly([[-w/2,0],[w/2,0],[w/2,screen?3.19:h],[-w/2,screen?3.19:h]]));
+ const outer=new T.Shape(poly([[-w/2,0],[w/2,0],[w/2,newLoft?3.115:screen?3.19:h],[-w/2,newLoft?3.115:screen?3.19:h]]));
  const rack=(u,m)=>[[u-m/2,.72],[u-m/2,2.84],[u+m/2,2.84],[u+m/2,.72]];
  const slit=(u,y)=>[[u-.42,y-.50],[u-.42,y+.50],[u+.42,y+.50],[u+.42,y-.50]];
  for(const p of [door,...slots.map(v=>rack(...v)),...slitRows.map(v=>slit(...v)),...attic.map(q=>q.points)])outer.holes.push(new T.Path(poly(p)));
@@ -59,6 +61,7 @@ export function supplyFront(d,t,house,w,h,sailWing=false,sealTrade=false,reservo
   }
  }
  if(screen)return {side:'south',lot:19,reveals:slots.length+1,doorU:0,maxProjection:.46,screen:buildSailmakerScreen({d,t,w,h})};
+ if(newLoft)return {side:'north',lot:14,reveals:slots.length+1,doorU:0,maxProjection:.389,works:fitWheelwrightNorth({d,t,w,h,prism,surf})};
  const group=house.id===14?[3.15,4.79]:[3.19,4.94];
  const L=group[0],H=group[1],dy=H-L;
  const pitch=(w-.18)/s.posts;
