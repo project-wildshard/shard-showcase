@@ -1,0 +1,74 @@
+{
+  "geometry": {
+    "meters": "145.60",
+    "actual": [
+      [
+        -37.23,
+        0.09,
+        0.21
+      ],
+      [
+        -37.23,
+        0.09,
+        11.1
+      ],
+      [
+        -36.95,
+        0.07,
+        34.02
+      ],
+      [
+        -41.63,
+        0.113,
+        34.02
+      ],
+      [
+        -41.63,
+        0.24,
+        25.92
+      ],
+      [
+        -44.96,
+        0.231,
+        25.92
+      ],
+      [
+        -44.96,
+        0.231,
+        28.56
+      ]
+    ],
+    "endsAtWorkingSluice": true,
+    "usesOriginalFloor": true
+  },
+  "browserStartOnly": {
+    "before": {
+      "x": -130.27,
+      "z": 0.21,
+      "yaw": 1.5707963267948966,
+      "pitch": 0,
+      "active": false,
+      "opened": true
+    },
+    "moved": {
+      "x": -129.585,
+      "z": 0.21,
+      "y": 0.05600000172853459,
+      "yaw": 1.5707963267948966,
+      "pitch": 0,
+      "active": true,
+      "opened": true
+    },
+    "turned": {
+      "x": -129.585,
+      "z": 0.21,
+      "y": 0.05600000172853459,
+      "yaw": 1.3082963267948968,
+      "pitch": 0,
+      "active": true,
+      "opened": true
+    },
+    "routeSamples": 1929,
+    "note": "Desktop keyboard smoke test at West Gate, not a browser test of full traversal."
+  }
+}

@@ -3100,3 +3100,12 @@ on each side of the original street center. Native routes stay intact.
 Use `capture-guild-market-street.mjs` to compare the same two existing
 camera seats with only this art group toggled. `guild-market-street-test.mjs`
 checks all 75 floor contact samples and 35 full-length clearances.
+
+### West Gate to Pump House (W343)
+Open the working Watercourt preview with the W338–W342 flags and add
+`&watercourt-play&arrival-play`. Walk opens at the outside of West Gate.
+The player can cross Guild Street, go around the Beacon Dial, take the
+Range footbridge, and enter the Pump House to operate the sluice. No
+native meshes or shipped game collisions are changed. The control test
+walks the full 145.6 m against native floor rays; the Chromium smoke test
+checks starting, moving and turning at the West Gate only.

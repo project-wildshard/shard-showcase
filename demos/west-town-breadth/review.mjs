@@ -853,7 +853,7 @@ if(pumpWorkroom)window.pumpWorkroomCamera=(key)=>{
  throw Error('Unknown pump workroom camera '+key);
 };
 if(workingWatercourt&&opt.has("watercourt-play")){
- const player=mountWatercourtWalk({floorY,render:(eye,aim)=>wardView("working-watercourt",eye,aim,66),workroom:!!pumpWorkroom,toggleWater:()=>{const open=workingWatercourt.toggle();pumpWorkroom?.throttle(open);return open;},tickWater:t=>{workingWatercourt.setTime(t);pumpWorkroom?.tick(t);}});window.watercourtPlayer=player;
+ const player=mountWatercourtWalk({floorY,render:(eye,aim)=>wardView("working-watercourt",eye,aim,66),workroom:!!pumpWorkroom,arrival:opt.has('arrival-play'),toggleWater:()=>{const open=workingWatercourt.toggle();pumpWorkroom?.throttle(open);return open;},tickWater:t=>{workingWatercourt.setTime(t);pumpWorkroom?.tick(t);}});window.watercourtPlayer=player;
 }
 const basinCatchment=marketBasin&&opt.has("basin-catchment")?buildBasinCatchment({scene}):null;
 const guildMarketStreet=marketBasin&&opt.has("guild-market-street")?buildGuildMarketStreet({scene,floorY,lots:townLots}):null;
