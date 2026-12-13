@@ -1,3 +1,4 @@
+import {buildWestGateArcade} from "./west-gate-arcade.mjs";
 import {zipStairStack,buildZipStairStack} from './service-frontage-joins.mjs';
 import {buildZipRoofWorks,zipWestVent} from './zip-roof-works.mjs';
 import {workingBayProfile,fitWorkingBay} from './working-corner-bays.mjs';
@@ -183,7 +184,7 @@ function floorEdges(d,floorY){
  }
  return {placed,areas};
 }
-export function renovateWestArrival({scene,base,floorY,gallery=false,arrivalWorkshopMasses=false,farrierAndZip=false,zipServiceReturns=false,workingCornerBays=false,zipRoofWorks=false,serviceFrontageJoins=false}){
+export function renovateWestArrival({scene,base,floorY,gallery=false,westGateArcade=false,arrivalWorkshopMasses=false,farrierAndZip=false,zipServiceReturns=false,workingCornerBays=false,zipRoofWorks=false,serviceFrontageJoins=false}){
  const d=drafter();d.signs=[];
  const stamped=[],retained=[];let doorMesh,deck;
  base.traverse(o=>{
@@ -206,11 +207,11 @@ export function renovateWestArrival({scene,base,floorY,gallery=false,arrivalWork
   protectedGround.push(y);
  }
  const roof=zipRoofWorks?d.preserveShading(()=>{},()=>buildZipRoofWorks({d,deck,surf})):null;
- const gate=gateCheeks(d,!gallery),walk=floorEdges(d,floorY);
+ const gate=gateCheeks(d,!gallery&&!westGateArcade),walk=floorEdges(d,floorY);
  const root=new T.Group();root.name='West Gate and four Zip House warehouse faces';
  const triangles=d.attach(root);root.add(...d.signs);scene.add(root);
  stamped.forEach(o=>o.visible=false);
- const newGallery=gallery?rebuildWestGateGallery({scene,base}):null;
+ const newGallery=westGateArcade?buildWestGateArcade({scene,base}):gallery?rebuildWestGateGallery({scene,base}):null;
  if(newGallery)gate.minimumNewOverheadHeight=newGallery.minimumSpanY;
  return {gate,walk,faces,triangles,retained,...(roof?{roof}:{}),...(entry?{entry}:{}),...(newGallery?{gallery:newGallery}:{}),countReplaced:stamped.length,sourceGroundChecks:protectedGround.length,nativeTraversalTested:false};
 }

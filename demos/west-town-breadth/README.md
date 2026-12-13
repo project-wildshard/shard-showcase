@@ -2790,3 +2790,17 @@ Add `&park-gate-garden-banks` to the joined Town Walk. Two low curved masonry ba
 
 ### W318 · Sailmaker loft projections
 Add `&sail-loft-projections` to the joined Town Walk with the Movers delivery-alley and Sailmaker workfront passes. Two canted working lofts replace the west wall's shallow oriel and flat windows. Three recessed bays continue the upper floor into the north lane, with shaped cloth in two and a shuttered store in the third. All cuts are closed at the back. The lower doors and work bays, roof, carts and collision stay where they were. Run `node demos/west-town-breadth/sail-loft-projections-test.mjs` for setback, lower-wall parity and safe player-height review seats.
+
+## W319 · West Gate stone arch and watch turrets
+
+Add `&west-gate-arcade` to the joined West Town walking review with the
+preceding flags. It replaces the exposed timber span with a stone arcade,
+covered slate roof, and two roofed watch turrets. The flag takes precedence
+over `west-gate-gallery` and is off by default. The native gate, approaches,
+and collider geometry are unchanged. The archived open timber gallery can
+still be reviewed without the new flag.
+
+Run `node demos/west-town-breadth/west-gate-arcade-test.mjs` with Three.js
+available from `demos/node_modules` to check the authored pier caps,
+source beam headroom, and new span clearances. Camera and comparison
+evidence is in `west-gate-arcade-proof.json`.

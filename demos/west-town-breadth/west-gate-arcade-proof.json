@@ -1,0 +1,828 @@
+{
+  "scope": "Rebuilt the West Gate silhouette with a springing stone arcade, slate crown, and capped watch turrets above the original piers. Matched supported Chromium views and native collision unchanged.",
+  "nativeAssetSHA256": "a44a46cd472c11b2a37b78fbdeda7a6908b6e754af8f4a458a150fb395c0f2f5",
+  "routeProbeSamples": 1929,
+  "canonicalPortraitMatches": true,
+  "geometryTest": {
+    "sourceBeam": "ZIP_|_West_Gate_beam",
+    "header": [
+      [
+        -5.98,
+        -0.55,
+        5.505000114440918
+      ],
+      [
+        -5.98,
+        0,
+        5.505000114440918
+      ],
+      [
+        -5.98,
+        0.55,
+        5.505000114440918
+      ],
+      [
+        -3.7,
+        -0.55,
+        5.505000114440918
+      ],
+      [
+        -3.7,
+        0,
+        5.505000114440918
+      ],
+      [
+        -3.7,
+        0.55,
+        5.505000114440918
+      ],
+      [
+        0,
+        -0.55,
+        5.505000114440918
+      ],
+      [
+        0,
+        0,
+        5.505000114440918
+      ],
+      [
+        0,
+        0.55,
+        5.505000114440918
+      ],
+      [
+        3.7,
+        -0.55,
+        5.505000114440918
+      ],
+      [
+        3.7,
+        0,
+        5.505000114440918
+      ],
+      [
+        3.7,
+        0.55,
+        5.505000114440918
+      ],
+      [
+        5.98,
+        -0.55,
+        5.505000114440918
+      ],
+      [
+        5.98,
+        0,
+        5.505000114440918
+      ],
+      [
+        5.98,
+        0.55,
+        5.505000114440918
+      ]
+    ],
+    "towerBearings": [
+      [
+        -6.3,
+        -1,
+        6.260000228881836
+      ],
+      [
+        -6.3,
+        0,
+        6.260000228881836
+      ],
+      [
+        -6.3,
+        1,
+        6.260000228881836
+      ],
+      [
+        -6.8,
+        -1,
+        6.260000228881836
+      ],
+      [
+        -6.8,
+        0,
+        6.260000228881836
+      ],
+      [
+        -6.8,
+        1,
+        6.260000228881836
+      ],
+      [
+        -7.37,
+        -1,
+        6.260000228881836
+      ],
+      [
+        -7.37,
+        0,
+        6.260000228881836
+      ],
+      [
+        -7.37,
+        1,
+        6.260000228881836
+      ],
+      [
+        6.3,
+        -1,
+        6.260000228881836
+      ],
+      [
+        6.3,
+        0,
+        6.260000228881836
+      ],
+      [
+        6.3,
+        1,
+        6.260000228881836
+      ],
+      [
+        6.8,
+        -1,
+        6.260000228881836
+      ],
+      [
+        6.8,
+        0,
+        6.260000228881836
+      ],
+      [
+        6.8,
+        1,
+        6.260000228881836
+      ],
+      [
+        7.37,
+        -1,
+        6.260000228881836
+      ],
+      [
+        7.37,
+        0,
+        6.260000228881836
+      ],
+      [
+        7.37,
+        1,
+        6.260000228881836
+      ]
+    ],
+    "nativeHeadroom": 5.505,
+    "minimumSpanY": 6.019280910491943,
+    "blocks": 54,
+    "tiles": 904,
+    "vents": 4,
+    "batches": {
+      "limestone": 2172,
+      "oak": 2648,
+      "tile": 2276,
+      "iron": 56
+    },
+    "visualOnly": true,
+    "nativeCollisionChanged": false,
+    "clearance": [
+      [
+        -5.98,
+        0.25
+      ],
+      [
+        -5.98,
+        1.7
+      ],
+      [
+        -5.98,
+        3.8
+      ],
+      [
+        -5.98,
+        5.49
+      ],
+      [
+        -4.5,
+        0.25
+      ],
+      [
+        -4.5,
+        1.7
+      ],
+      [
+        -4.5,
+        3.8
+      ],
+      [
+        -4.5,
+        5.49
+      ],
+      [
+        -3,
+        0.25
+      ],
+      [
+        -3,
+        1.7
+      ],
+      [
+        -3,
+        3.8
+      ],
+      [
+        -3,
+        5.49
+      ],
+      [
+        0,
+        0.25
+      ],
+      [
+        0,
+        1.7
+      ],
+      [
+        0,
+        3.8
+      ],
+      [
+        0,
+        5.49
+      ],
+      [
+        3,
+        0.25
+      ],
+      [
+        3,
+        1.7
+      ],
+      [
+        3,
+        3.8
+      ],
+      [
+        3,
+        5.49
+      ],
+      [
+        4.5,
+        0.25
+      ],
+      [
+        4.5,
+        1.7
+      ],
+      [
+        4.5,
+        3.8
+      ],
+      [
+        4.5,
+        5.49
+      ],
+      [
+        5.98,
+        0.25
+      ],
+      [
+        5.98,
+        1.7
+      ],
+      [
+        5.98,
+        3.8
+      ],
+      [
+        5.98,
+        5.49
+      ]
+    ],
+    "crown": [
+      [
+        -5.5,
+        6.407495380005899
+      ],
+      [
+        -3.5,
+        7.2333025130322355
+      ],
+      [
+        0,
+        7.612504482269287
+      ],
+      [
+        3.5,
+        7.2333025130322355
+      ],
+      [
+        5.5,
+        6.407495380005898
+      ]
+    ],
+    "roofDeckHits": [
+      [
+        -6.65,
+        -1,
+        -129.2279548638078
+      ],
+      [
+        -6.65,
+        1,
+        -126.82733859828616
+      ],
+      [
+        -5,
+        -1,
+        -128.42083370989977
+      ],
+      [
+        -5,
+        1,
+        -127.5791693872093
+      ],
+      [
+        -2,
+        -1,
+        -128.42048536577346
+      ],
+      [
+        -2,
+        1,
+        -127.5795177414028
+      ],
+      [
+        0,
+        -1,
+        -128.41571042266668
+      ],
+      [
+        0,
+        1,
+        -127.5774398114534
+      ],
+      [
+        2,
+        -1,
+        -128.4224464489603
+      ],
+      [
+        2,
+        1,
+        -127.57755660154052
+      ],
+      [
+        5,
+        -1,
+        -128.42227126838364
+      ],
+      [
+        5,
+        1,
+        -127.5777317871799
+      ],
+      [
+        6.65,
+        -1,
+        -129.1726591976605
+      ],
+      [
+        6.65,
+        1,
+        -126.77204213734449
+      ]
+    ]
+  },
+  "scene": {
+    "sourceBeam": "ZIP_|_West_Gate_beam",
+    "header": [
+      [
+        -5.98,
+        -0.55,
+        5.505000114440918
+      ],
+      [
+        -5.98,
+        0,
+        5.505000114440918
+      ],
+      [
+        -5.98,
+        0.55,
+        5.505000114440918
+      ],
+      [
+        -3.7,
+        -0.55,
+        5.505000114440918
+      ],
+      [
+        -3.7,
+        0,
+        5.505000114440918
+      ],
+      [
+        -3.7,
+        0.55,
+        5.505000114440918
+      ],
+      [
+        0,
+        -0.55,
+        5.505000114440918
+      ],
+      [
+        0,
+        0,
+        5.505000114440918
+      ],
+      [
+        0,
+        0.55,
+        5.505000114440918
+      ],
+      [
+        3.7,
+        -0.55,
+        5.505000114440918
+      ],
+      [
+        3.7,
+        0,
+        5.505000114440918
+      ],
+      [
+        3.7,
+        0.55,
+        5.505000114440918
+      ],
+      [
+        5.98,
+        -0.55,
+        5.505000114440918
+      ],
+      [
+        5.98,
+        0,
+        5.505000114440918
+      ],
+      [
+        5.98,
+        0.55,
+        5.505000114440918
+      ]
+    ],
+    "towerBearings": [
+      [
+        -6.3,
+        -1,
+        6.260000228881836
+      ],
+      [
+        -6.3,
+        0,
+        6.260000228881836
+      ],
+      [
+        -6.3,
+        1,
+        6.260000228881836
+      ],
+      [
+        -6.8,
+        -1,
+        6.260000228881836
+      ],
+      [
+        -6.8,
+        0,
+        6.260000228881836
+      ],
+      [
+        -6.8,
+        1,
+        6.260000228881836
+      ],
+      [
+        -7.37,
+        -1,
+        6.260000228881836
+      ],
+      [
+        -7.37,
+        0,
+        6.260000228881836
+      ],
+      [
+        -7.37,
+        1,
+        6.260000228881836
+      ],
+      [
+        6.3,
+        -1,
+        6.260000228881836
+      ],
+      [
+        6.3,
+        0,
+        6.260000228881836
+      ],
+      [
+        6.3,
+        1,
+        6.260000228881836
+      ],
+      [
+        6.8,
+        -1,
+        6.260000228881836
+      ],
+      [
+        6.8,
+        0,
+        6.260000228881836
+      ],
+      [
+        6.8,
+        1,
+        6.260000228881836
+      ],
+      [
+        7.37,
+        -1,
+        6.260000228881836
+      ],
+      [
+        7.37,
+        0,
+        6.260000228881836
+      ],
+      [
+        7.37,
+        1,
+        6.260000228881836
+      ]
+    ],
+    "nativeHeadroom": 5.505,
+    "minimumSpanY": 6.019280910491943,
+    "blocks": 54,
+    "tiles": 904,
+    "vents": 4,
+    "batches": {
+      "limestone": 2172,
+      "oak": 2648,
+      "tile": 2276,
+      "iron": 56
+    },
+    "visualOnly": true,
+    "nativeCollisionChanged": false
+  },
+  "cameraSupport": {
+    "west-in": {
+      "eye": [
+        -132,
+        1.7,
+        0.8
+      ],
+      "aim": [
+        -111,
+        2.5,
+        -0.2
+      ],
+      "f": 58,
+      "ground": 0.0560000017285347,
+      "source": "ZIP_|_West_Gate_exterior_approach"
+    },
+    "west-exterior-onward": {
+      "eye": [
+        -145,
+        1.756,
+        0.22
+      ],
+      "aim": [
+        -184.6,
+        2.25,
+        5
+      ],
+      "f": 62,
+      "ground": 0.0560000017285347,
+      "source": "ZIP_|_West_Gate_exterior_approach"
+    },
+    "west-out": {
+      "eye": [
+        -120,
+        1.7,
+        0
+      ],
+      "aim": [
+        -138,
+        2.5,
+        0
+      ],
+      "f": 58,
+      "ground": 0.0560000017285347,
+      "source": "ZIP_|_Main_Street_measured_section"
+    },
+    "west-gate-inner-run": {
+      "eye": [
+        -116,
+        1.772,
+        0.8
+      ],
+      "aim": [
+        -127.8,
+        2.24,
+        -1.8
+      ],
+      "f": 73,
+      "ground": 0.0560000017285347,
+      "source": "ZIP_|_Main_Street_measured_section"
+    },
+    "w317-park-garden-edge": {
+      "eye": [
+        -95.2,
+        1.730000001192093,
+        73.3
+      ],
+      "aim": [
+        -103.65,
+        0.96,
+        77.25
+      ],
+      "f": 62,
+      "ground": 0.030000001192092896,
+      "source": "zone_paving_precise_footprint_and_Park_Gate_route_1"
+    },
+    "w319-west-gate-outside": {
+      "eye": [
+        -147.8,
+        1.7560000017285347,
+        -2.7
+      ],
+      "aim": [
+        -128,
+        3.8,
+        0.5
+      ],
+      "f": 56,
+      "ground": 0.0560000017285347,
+      "source": "ZIP_|_West_Gate_exterior_approach"
+    }
+  },
+  "frames": {
+    "west-in": {
+      "desktop": {
+        "beforeSHA256": "cc700cdbeacda14663894ca2b59900b96abf2400f09cc595ccb548a35e526fa3",
+        "afterSHA256": "cc700cdbeacda14663894ca2b59900b96abf2400f09cc595ccb548a35e526fa3",
+        "changedRgbPixels": 0,
+        "exactRgbUnchanged": true,
+        "bounds": null
+      },
+      "portrait": {
+        "beforeSHA256": "560257f77f57ad67c04710a9a9c371db35904d8c88ad027dd2d5cab8e1158c93",
+        "afterSHA256": "560257f77f57ad67c04710a9a9c371db35904d8c88ad027dd2d5cab8e1158c93",
+        "changedRgbPixels": 0,
+        "exactRgbUnchanged": true,
+        "bounds": null
+      }
+    },
+    "west-exterior-onward": {
+      "desktop": {
+        "beforeSHA256": "f82e4a1cc09c0ab5e97612c1bc04d78e2228a57a50dfd51915a82d54a68b1cd6",
+        "afterSHA256": "f82e4a1cc09c0ab5e97612c1bc04d78e2228a57a50dfd51915a82d54a68b1cd6",
+        "changedRgbPixels": 0,
+        "exactRgbUnchanged": true,
+        "bounds": null
+      },
+      "portrait": {
+        "beforeSHA256": "8dfcc826534a0c30ec322664f5966f981cee7ad2185d60add82b61bd983ddc62",
+        "afterSHA256": "8dfcc826534a0c30ec322664f5966f981cee7ad2185d60add82b61bd983ddc62",
+        "changedRgbPixels": 0,
+        "exactRgbUnchanged": true,
+        "bounds": null
+      }
+    },
+    "west-out": {
+      "desktop": {
+        "beforeSHA256": "27e3278b6c9a7a38e917afc5b78271ef1bb38909f1b7e0f0460969353111b333",
+        "afterSHA256": "6571d9341cf3717532a97a8679ed783c104b70f5cf7bba406520061f0dff0720",
+        "changedRgbPixels": 140198,
+        "exactRgbUnchanged": false,
+        "bounds": [
+          0,
+          0,
+          1279,
+          475
+        ]
+      },
+      "portrait": {
+        "beforeSHA256": "2b773e3214577337510d1e8e0e999ea2965abf21fade5a303d885be4b7c31580",
+        "afterSHA256": "e33369cbe84bde694a770d50af1df209862d7d9ddea52760ac37cf375b1fd002",
+        "changedRgbPixels": 48979,
+        "exactRgbUnchanged": false,
+        "bounds": [
+          0,
+          0,
+          389,
+          488
+        ]
+      }
+    },
+    "west-gate-inner-run": {
+      "desktop": {
+        "beforeSHA256": "f858c4c09f679060522656f72a0ff02f27ad6d6121703b0605cf88a96f750112",
+        "afterSHA256": "314f6c406af8f752207e996eb669e66bac443abef982e4bb1d37e5e2eb248a02",
+        "changedRgbPixels": 123681,
+        "exactRgbUnchanged": false,
+        "bounds": [
+          167,
+          0,
+          867,
+          437
+        ]
+      },
+      "portrait": {
+        "beforeSHA256": "47cfdca7bdaba6e6ae65d005e9301c61a4cc2b6b35e5613069e8c4b38f84b98d",
+        "afterSHA256": "b47957669f49d448f52d3da1eb1620e8c04d1b90729f58f455389e9bbd83655a",
+        "changedRgbPixels": 71372,
+        "exactRgbUnchanged": false,
+        "bounds": [
+          0,
+          47,
+          389,
+          449
+        ]
+      }
+    },
+    "w317-park-garden-edge": {
+      "desktop": {
+        "beforeSHA256": "164b5e3de2ffec0c22c3b9892e6b277aeca6ea53a55f1b4590ca84d1307bcfd1",
+        "afterSHA256": "164b5e3de2ffec0c22c3b9892e6b277aeca6ea53a55f1b4590ca84d1307bcfd1",
+        "changedRgbPixels": 0,
+        "exactRgbUnchanged": true,
+        "bounds": null
+      },
+      "portrait": {
+        "beforeSHA256": "4f0f7ff8b5b29f886f2daa7ed4b5ec85c0080f7678488632d21a2ecf3f736d79",
+        "afterSHA256": "4f0f7ff8b5b29f886f2daa7ed4b5ec85c0080f7678488632d21a2ecf3f736d79",
+        "changedRgbPixels": 0,
+        "exactRgbUnchanged": true,
+        "bounds": null
+      }
+    },
+    "w319-west-gate-outside": {
+      "desktop": {
+        "beforeSHA256": "1b336986a61da594c2f614bb06e940076129e996ad564d43d929428a27ac2829",
+        "afterSHA256": "9a3edd2c701983546ba3bee9ada8c6f869fc963ba872b9c2990b350b3a30e3bc",
+        "changedRgbPixels": 164503,
+        "exactRgbUnchanged": false,
+        "bounds": [
+          0,
+          111,
+          984,
+          735
+        ]
+      },
+      "portrait": {
+        "beforeSHA256": "a001c18b663a634ade5b7ad30aa2e92b31186a4b7fca7568585de258659e2c76",
+        "afterSHA256": "74b1756404fe29910b94f87eff5abca82d2a76d583c709b9760440c0ee851e94",
+        "changedRgbPixels": 86512,
+        "exactRgbUnchanged": false,
+        "bounds": [
+          0,
+          165,
+          389,
+          728
+        ]
+      }
+    }
+  },
+  "regrades": [
+    {
+      "lot": "W0b-GATE-WEST",
+      "facet": "arch and threshold",
+      "key": "west-gate-inner-run",
+      "before": 4.8,
+      "after": 4.9,
+      "reason": "The curved stone opening and its roof read as one structure rather than an exposed beam; the bright grapple scaffold beyond still competes with the gate in both crops."
+    },
+    {
+      "lot": "W0b-GATE-WEST",
+      "facet": "outside gate silhouette",
+      "key": "w319-west-gate-outside",
+      "before": 4.4,
+      "after": 5.0,
+      "reason": "The arched shadow and stone opening frame Main Street in both layouts. The slit turrets read in desktop and partly crop out on phone. This view clears the working prototype tier, not a whole-gate pass."
+    }
+  ],
+  "coverage": {
+    "total": 429,
+    "belowFive": 258,
+    "ungraded": 170,
+    "cleared": 1
+  }
+}
