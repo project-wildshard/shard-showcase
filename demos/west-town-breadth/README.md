@@ -2920,3 +2920,15 @@ differentiate the two crossings. The lowest point is above 4.7 m; native
 walking surfaces, walls, routes and collisions are unchanged.
 
 Compare `main-north-footway` and `cross-town-junction` at player height.
+
+### W331: Park orchard and West windbreak
+
+Add `&gate-horizon-groves` to the joined town walk. Broad deciduous crowns
+above Park Gate's outer gardens and narrower evergreens at West Gate's
+quarry approach break the distant silhouettes. Each root is placed on a
+surveyed verge or the existing shaped bank, with tapered branches and
+separately modeled leaf clusters. Native paths, terrain and collision
+remain unchanged.
+
+Compare `park-out`, `park-exterior-onward` and `west-exterior-onward`
+at the original walking height and framing.

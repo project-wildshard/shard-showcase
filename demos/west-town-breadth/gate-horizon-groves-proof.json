@@ -1,0 +1,544 @@
+{
+  "scope": "Raised silhouettes beyond Park and West Gates using rooted, procedural tree clusters. Native movement unchanged. Matched walking-height Chromium; source replay and off-path geometry checked.",
+  "nativeAssetSHA256": "a44a46cd472c11b2a37b78fbdeda7a6908b6e754af8f4a458a150fb395c0f2f5",
+  "routeProbeSamples": 1929,
+  "canonicalPortraitMatches": true,
+  "canonicalPortraitStatus": "matched",
+  "geometryTest": {
+    "proof": {
+      "result": [
+        {
+          "zone": "Park",
+          "planted": [
+            {
+              "x": -104.95,
+              "z": 82.25,
+              "nativeY": 0,
+              "surfaceY": 0.024,
+              "surface": "park west raised meadow bedrock and turf",
+              "height": 6.6,
+              "clusters": 52,
+              "leaves": 1557
+            },
+            {
+              "x": -85.62,
+              "z": 88.43,
+              "nativeY": 0.012,
+              "surfaceY": 0.012,
+              "surface": "native land",
+              "height": 5.1,
+              "clusters": 52,
+              "leaves": 1560
+            },
+            {
+              "x": -106.17,
+              "z": 98.42,
+              "nativeY": 0,
+              "surfaceY": 0,
+              "surface": "native land",
+              "height": 7.55,
+              "clusters": 52,
+              "leaves": 1560
+            },
+            {
+              "x": -86.03,
+              "z": 102.7,
+              "nativeY": 0.174,
+              "surfaceY": 0.174,
+              "surface": "native land",
+              "height": 5.98,
+              "clusters": 52,
+              "leaves": 1557
+            },
+            {
+              "x": -84.06,
+              "z": 113.94,
+              "nativeY": 0.032,
+              "surfaceY": 1.4979,
+              "surface": "Park meadow scarp",
+              "height": 7.25,
+              "clusters": 52,
+              "leaves": 1560
+            }
+          ],
+          "clearMin": 6.9882,
+          "triangles": 73416
+        },
+        {
+          "zone": "West",
+          "planted": [
+            {
+              "x": -167.6,
+              "z": 9.79,
+              "nativeY": 0,
+              "surfaceY": 0,
+              "surface": "native land",
+              "height": 6.85,
+              "clusters": 75,
+              "leaves": 1650
+            },
+            {
+              "x": -176.73,
+              "z": 8.97,
+              "nativeY": 0,
+              "surfaceY": 0,
+              "surface": "native land",
+              "height": 5.24,
+              "clusters": 75,
+              "leaves": 1650
+            },
+            {
+              "x": -183.75,
+              "z": 10.11,
+              "nativeY": 0,
+              "surfaceY": 0,
+              "surface": "native land",
+              "height": 8.27,
+              "clusters": 75,
+              "leaves": 1650
+            },
+            {
+              "x": -194.63,
+              "z": 13.02,
+              "nativeY": 0,
+              "surfaceY": 0,
+              "surface": "native land",
+              "height": 6.39,
+              "clusters": 75,
+              "leaves": 1650
+            },
+            {
+              "x": -176.9,
+              "z": -11.52,
+              "nativeY": 0,
+              "surfaceY": 1.998,
+              "surface": "West quarry broken reach",
+              "height": 5.65,
+              "clusters": 75,
+              "leaves": 1650
+            },
+            {
+              "x": -186.58,
+              "z": -12.22,
+              "nativeY": 0,
+              "surfaceY": 2.057,
+              "surface": "West quarry broken reach",
+              "height": 7.16,
+              "clusters": 75,
+              "leaves": 1650
+            },
+            {
+              "x": -202.7,
+              "z": -13.19,
+              "nativeY": 0,
+              "surfaceY": 0.3624,
+              "surface": "West quarry broken reach",
+              "height": 6.1,
+              "clusters": 75,
+              "leaves": 1650
+            }
+          ],
+          "clearMin": 7.0036,
+          "triangles": 127736
+        }
+      ],
+      "guardMeshes": 7,
+      "renderOnly": true,
+      "collidersChanged": false
+    },
+    "routeChecks": 1785,
+    "seats": {
+      "park-out": {
+        "eye": [
+          -95.2,
+          1.7,
+          54.2
+        ],
+        "aim": [
+          -94,
+          2.35,
+          75
+        ],
+        "f": 65,
+        "ground": 0.07000000029802322,
+        "source": "source_ground_plane_and_added_circulation_2"
+      },
+      "park-exterior-onward": {
+        "eye": [
+          -95.2,
+          1.73,
+          73
+        ],
+        "aim": [
+          -101.7,
+          2.24,
+          115.5
+        ],
+        "f": 62,
+        "ground": 0.030000001192092896,
+        "source": "zone_paving_precise_footprint_and_Park_Gate_route_1"
+      },
+      "west-exterior-onward": {
+        "eye": [
+          -145,
+          1.756,
+          0.22
+        ],
+        "aim": [
+          -184.6,
+          2.25,
+          5
+        ],
+        "f": 62,
+        "ground": 0.0560000017285347,
+        "source": "ZIP_|_West_Gate_exterior_approach"
+      },
+      "range-in": {
+        "eye": [
+          -36,
+          1.7,
+          64
+        ],
+        "aim": [
+          -36,
+          2.7,
+          46
+        ],
+        "f": 60,
+        "ground": 0.04100000113248825,
+        "source": "green_footprint_with_pedestrian_square_and_curbs_1"
+      }
+    }
+  },
+  "scene": {
+    "result": [
+      {
+        "zone": "Park",
+        "planted": [
+          {
+            "x": -104.95,
+            "z": 82.25,
+            "nativeY": 0,
+            "surfaceY": 0.024,
+            "surface": "park west raised meadow bedrock and turf",
+            "height": 6.6,
+            "clusters": 52,
+            "leaves": 1557
+          },
+          {
+            "x": -85.62,
+            "z": 88.43,
+            "nativeY": 0.012,
+            "surfaceY": 0.012,
+            "surface": "native land",
+            "height": 5.1,
+            "clusters": 52,
+            "leaves": 1560
+          },
+          {
+            "x": -106.17,
+            "z": 98.42,
+            "nativeY": 0,
+            "surfaceY": 0,
+            "surface": "native land",
+            "height": 7.55,
+            "clusters": 52,
+            "leaves": 1560
+          },
+          {
+            "x": -86.03,
+            "z": 102.7,
+            "nativeY": 0.174,
+            "surfaceY": 0.174,
+            "surface": "native land",
+            "height": 5.98,
+            "clusters": 52,
+            "leaves": 1557
+          },
+          {
+            "x": -84.06,
+            "z": 113.94,
+            "nativeY": 0.032,
+            "surfaceY": 1.4979,
+            "surface": "Park meadow scarp",
+            "height": 7.25,
+            "clusters": 52,
+            "leaves": 1560
+          }
+        ],
+        "clearMin": 6.9882,
+        "triangles": 73416
+      },
+      {
+        "zone": "West",
+        "planted": [
+          {
+            "x": -167.6,
+            "z": 9.79,
+            "nativeY": 0,
+            "surfaceY": 0,
+            "surface": "native land",
+            "height": 6.85,
+            "clusters": 75,
+            "leaves": 1650
+          },
+          {
+            "x": -176.73,
+            "z": 8.97,
+            "nativeY": 0,
+            "surfaceY": 0,
+            "surface": "native land",
+            "height": 5.24,
+            "clusters": 75,
+            "leaves": 1650
+          },
+          {
+            "x": -183.75,
+            "z": 10.11,
+            "nativeY": 0,
+            "surfaceY": 0,
+            "surface": "native land",
+            "height": 8.27,
+            "clusters": 75,
+            "leaves": 1650
+          },
+          {
+            "x": -194.63,
+            "z": 13.02,
+            "nativeY": 0,
+            "surfaceY": 0,
+            "surface": "native land",
+            "height": 6.39,
+            "clusters": 75,
+            "leaves": 1650
+          },
+          {
+            "x": -176.9,
+            "z": -11.52,
+            "nativeY": 0,
+            "surfaceY": 1.998,
+            "surface": "West quarry broken reach",
+            "height": 5.65,
+            "clusters": 75,
+            "leaves": 1650
+          },
+          {
+            "x": -186.58,
+            "z": -12.22,
+            "nativeY": 0,
+            "surfaceY": 2.057,
+            "surface": "West quarry broken reach",
+            "height": 7.16,
+            "clusters": 75,
+            "leaves": 1650
+          },
+          {
+            "x": -202.7,
+            "z": -13.19,
+            "nativeY": 0,
+            "surfaceY": 0.3624,
+            "surface": "West quarry broken reach",
+            "height": 6.1,
+            "clusters": 75,
+            "leaves": 1650
+          }
+        ],
+        "clearMin": 7.0036,
+        "triangles": 127736
+      }
+    ],
+    "guardMeshes": 7,
+    "renderOnly": true,
+    "collidersChanged": false
+  },
+  "cameraSupport": {
+    "park-out": {
+      "eye": [
+        -95.2,
+        1.7,
+        54.2
+      ],
+      "aim": [
+        -94,
+        2.35,
+        75
+      ],
+      "f": 65,
+      "ground": 0.07000000029802322,
+      "source": "source_ground_plane_and_added_circulation_2"
+    },
+    "park-exterior-onward": {
+      "eye": [
+        -95.2,
+        1.73,
+        73
+      ],
+      "aim": [
+        -101.7,
+        2.24,
+        115.5
+      ],
+      "f": 62,
+      "ground": 0.030000001192092896,
+      "source": "zone_paving_precise_footprint_and_Park_Gate_route_1"
+    },
+    "west-exterior-onward": {
+      "eye": [
+        -145,
+        1.756,
+        0.22
+      ],
+      "aim": [
+        -184.6,
+        2.25,
+        5
+      ],
+      "f": 62,
+      "ground": 0.0560000017285347,
+      "source": "ZIP_|_West_Gate_exterior_approach"
+    },
+    "range-in": {
+      "eye": [
+        -36,
+        1.7,
+        64
+      ],
+      "aim": [
+        -36,
+        2.7,
+        46
+      ],
+      "f": 60,
+      "ground": 0.04100000113248825,
+      "source": "green_footprint_with_pedestrian_square_and_curbs_1"
+    }
+  },
+  "frames": {
+    "park-out": {
+      "desktop": {
+        "beforeSHA256": "39e93cc66b764b9ac52e8a3db7680f79b15f172e051166283d48cdc0fd3977b8",
+        "afterSHA256": "d0b19ef22ec5bea0acf54f45dd1093ef3ce48af76028d9227416befae27251d6",
+        "changedRgbPixels": 12854,
+        "exactRgbUnchanged": false,
+        "bounds": [
+          473,
+          270,
+          932,
+          421
+        ]
+      },
+      "portrait": {
+        "beforeSHA256": "d54a9f6c914ccafa33c9f59beac6c75db4cb342d75545edaf0d2218a16faf7f5",
+        "afterSHA256": "04ae2014182ab3a5d65631991639821fa5ddfd09b43855a95c0999dd65ddf389",
+        "changedRgbPixels": 6875,
+        "exactRgbUnchanged": false,
+        "bounds": [
+          24,
+          301,
+          389,
+          432
+        ]
+      }
+    },
+    "park-exterior-onward": {
+      "desktop": {
+        "beforeSHA256": "c0e38f0cf54fe5867fe588a31d7f17ca39d9a65583f0eda57d438178cca6940f",
+        "afterSHA256": "434af19e4174995d69548d2619ba975c0e10ffd44e375315b649f346c865483f",
+        "changedRgbPixels": 98627,
+        "exactRgbUnchanged": false,
+        "bounds": [
+          0,
+          15,
+          1279,
+          485
+        ]
+      },
+      "portrait": {
+        "beforeSHA256": "dbcfbf3c5ea46336f27aef7a5e66f8540ba18ed01ee69ab77778057cf3b50c11",
+        "afterSHA256": "3c3dbf9e75f547f3a81e153848146615bdabd929b758c6e05877a51fe8c6f2af",
+        "changedRgbPixels": 5948,
+        "exactRgbUnchanged": false,
+        "bounds": [
+          0,
+          230,
+          389,
+          482
+        ]
+      }
+    },
+    "west-exterior-onward": {
+      "desktop": {
+        "beforeSHA256": "fe46a034fb0f5c318877eb0cef2a912397660e1ef346c28f2f807bb9e94868da",
+        "afterSHA256": "754fa74f218bf733ef2402a5f8bbfd823fae307db6d8819b80b028de836463a1",
+        "changedRgbPixels": 22065,
+        "exactRgbUnchanged": false,
+        "bounds": [
+          401,
+          232,
+          1001,
+          416
+        ]
+      },
+      "portrait": {
+        "beforeSHA256": "8dfcc826534a0c30ec322664f5966f981cee7ad2185d60add82b61bd983ddc62",
+        "afterSHA256": "6218b000730466f86efc7673b15d419f6c0856ec8ed121d7e759205140bcd071",
+        "changedRgbPixels": 12174,
+        "exactRgbUnchanged": false,
+        "bounds": [
+          0,
+          238,
+          220,
+          428
+        ]
+      }
+    },
+    "range-in": {
+      "desktop": {
+        "beforeSHA256": "f3a3c8c920c205a3ff04186e3f993dbd3c9d6582f9c85924cea03fd120a0dd61",
+        "afterSHA256": "f3a3c8c920c205a3ff04186e3f993dbd3c9d6582f9c85924cea03fd120a0dd61",
+        "changedRgbPixels": 0,
+        "exactRgbUnchanged": true,
+        "bounds": null
+      },
+      "portrait": {
+        "beforeSHA256": "cf9ee4b4230ee1ee74cd534dceeb4d88bff6ee40c022dea6d1502b6c4b8015ff",
+        "afterSHA256": "cf9ee4b4230ee1ee74cd534dceeb4d88bff6ee40c022dea6d1502b6c4b8015ff",
+        "changedRgbPixels": 0,
+        "exactRgbUnchanged": true,
+        "bounds": null
+      }
+    }
+  },
+  "regrades": [
+    {
+      "lot": "W0b-GATE-PARK",
+      "facet": "inside approach",
+      "key": "park-out",
+      "before": 4.2,
+      "after": 4.4,
+      "reason": "The new deciduous crowns break up the outer skyline on both sides and read behind the stone entrance on phone. The broad road still ends on an empty horizon."
+    },
+    {
+      "lot": "W0b-GATE-PARK",
+      "facet": "outside looking onward",
+      "key": "park-exterior-onward",
+      "before": 4.2,
+      "after": 4.3,
+      "reason": "The orchard stands in distinct layers on desktop. Only the edge of one crown enters the phone crop, leaving the center of the approach unchanged."
+    },
+    {
+      "lot": "W0b-GATE-WEST",
+      "facet": "outside looking onward",
+      "key": "west-exterior-onward",
+      "before": 4.2,
+      "after": 4.4,
+      "reason": "Narrow trees break the quarry's bare slope and soften the straight edge of the retaining face. The road profile and stark slab in the foreground are still visible."
+    }
+  ],
+  "coverage": {
+    "total": 431,
+    "belowFive": 261,
+    "ungraded": 169,
+    "cleared": 1
+  }
+}
