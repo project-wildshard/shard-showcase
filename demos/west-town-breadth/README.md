@@ -3214,3 +3214,9 @@ Add `&zone-morning-air` for a softer town-wide crosslight with a low
 aerial layer. The shot-independent height-density integration keeps
 ridge tops more readable than the valley floor. No new varying,
 screen pass, geometry, collision, or live deployment is added.
+
+### Range trial-yard verge
+Add `&range-trial-verge` to the wider art preview. Meadow shading and
+120.5 m of discontinuous dry-laid stones and sedges tie the trial
+yard’s two outer edges into the southern landscape. Native paths,
+terrain geometry and yard equipment are unchanged.

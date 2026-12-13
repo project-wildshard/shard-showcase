@@ -1,0 +1,32 @@
+{
+  "geometry": {
+    "sceneryOnly": true,
+    "underlyingMeshUnchanged": true,
+    "stoneCount": 408,
+    "reedCount": 572,
+    "nominalLength": 120.5,
+    "clear": 2583
+  },
+  "browser": {
+    "sceneryOnly": true,
+    "underlyingMeshUnchanged": true,
+    "stoneCount": 408,
+    "reedCount": 572,
+    "nominalLength": 120.5
+  },
+  "routeSamples": 1929,
+  "frames": {
+    "before-range-trial-verge-whole-yard.png": "c975b5ee132ea23e741f73ba243b8b967d009ea15f55dcc017a6817538f2ed39",
+    "after-range-trial-verge-whole-yard.png": "98bf5d3da588da7975df10c405ba127beb5fedf7a2366ee80a71721e266d47de",
+    "before-range-trial-verge-east-rill.png": "58c425f0c7adc184d29e69d13408a02bcd07a87f5e49e4c37ea7d7546db5796a",
+    "after-range-trial-verge-east-rill.png": "78b76a98fe972ab09801e9c695b1c7f9a60def711b10c00e8ca479fc0649a5be",
+    "before-range-trial-verge-south-rill.png": "2c18b53142ad04e738fe319299f805376c65fec851c01b9cc95134c73136c6bd",
+    "after-range-trial-verge-south-rill.png": "378b7cabc63d8afdc8058126a37017eedcb3c4168e9b256294ce40193b53c4a9"
+  },
+  "comparison": "Same camera and original geometry; only the original verge shader, stones and reeds are toggled. Original paths and collision remain unchanged.",
+  "changedPixelsOverThreeRGB": {
+    "whole-yard": 40903,
+    "east-rill": 158849,
+    "south-rill": 106926
+  }
+}
