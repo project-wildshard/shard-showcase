@@ -1,0 +1,411 @@
+{
+  "scope": "Rebuilt upper Exchange worklights and fitted a supported Waterworks apron. No native walk surface, donor geometry, collision, or building roof changes. Matched walking-height staged Chromium.",
+  "nativeAssetSHA256": "a44a46cd472c11b2a37b78fbdeda7a6908b6e754af8f4a458a150fb395c0f2f5",
+  "routeProbeSamples": 1929,
+  "canonicalPortraitMatches": true,
+  "geometryTest": {
+    "records": {
+      "upperLights": 3,
+      "largerBaySpans": [
+        3.08,
+        2.96
+      ],
+      "recess": 0.555,
+      "upperVent": true,
+      "roofRetained": true,
+      "originalWeighingRoomRetained": true
+    },
+    "apron": {
+      "lot": 38,
+      "face": "north",
+      "stones": 51,
+      "grateSlots": 11,
+      "supportSamples": 472,
+      "maxVisualRise": 0.0504,
+      "bounds": [
+        -51.13,
+        -42.77,
+        34.526,
+        35.98
+      ],
+      "triangles": {
+        "road": 338
+      },
+      "collisionChanged": false
+    },
+    "lowerRays": 344,
+    "recess": [
+      [
+        -3.72,
+        4.91,
+        -0.4600000083446504
+      ],
+      [
+        -2.88,
+        5.34,
+        -0.46000000834465016
+      ],
+      [
+        -2.33,
+        5.4,
+        -0.46000000834465027
+      ],
+      [
+        -1.58,
+        5.46,
+        -0.5550000071525574
+      ],
+      [
+        1.49,
+        5.4,
+        -0.46000000834465016
+      ],
+      [
+        2.09,
+        4.68,
+        -0.46000000834465016
+      ],
+      [
+        2.83,
+        5.43,
+        -0.4600000083446504
+      ],
+      [
+        3.55,
+        5.57,
+        -0.4600000083446504
+      ]
+    ],
+    "vertices": 1014,
+    "seats": {
+      "ward-33-south-west": {
+        "eye": [
+          -97.81248916810279,
+          1.7700000002980232,
+          42.206601717798215
+        ],
+        "aim": [
+          -90.3,
+          2.85,
+          31.3
+        ],
+        "f": 67,
+        "ground": 0.07000000029802322
+      },
+      "audit-33-west": {
+        "eye": [
+          -97,
+          1.77,
+          26.5
+        ],
+        "aim": [
+          -91,
+          3.03,
+          26.5
+        ],
+        "f": 69,
+        "ground": 0.07000000029802322
+      },
+      "street-lot-38-north": {
+        "eye": [
+          -36.5,
+          1.770000000298023,
+          29.4
+        ],
+        "aim": [
+          -47,
+          3.22,
+          36
+        ],
+        "f": 72,
+        "ground": 0.07000000029802311
+      },
+      "w319-west-gate-outside": {
+        "eye": [
+          -147.8,
+          1.7560000017285347,
+          -2.7
+        ],
+        "aim": [
+          -128,
+          3.8,
+          0.5
+        ],
+        "f": 56,
+        "ground": 0.0560000017285347
+      },
+      "w327-waterworks-door-apron": {
+        "eye": [
+          -44.8,
+          1.77,
+          32.83
+        ],
+        "aim": [
+          -47.7,
+          1.64,
+          36
+        ],
+        "f": 71,
+        "ground": 0.07199999690055836
+      }
+    },
+    "nativeAssetSHA256": "a44a46cd472c11b2a37b78fbdeda7a6908b6e754af8f4a458a150fb395c0f2f5",
+    "nativeCollisionChanged": false
+  },
+  "scene": {
+    "waterworksApron": {
+      "lot": 38,
+      "face": "north",
+      "stones": 51,
+      "grateSlots": 11,
+      "supportSamples": 472,
+      "maxVisualRise": 0.0504,
+      "bounds": [
+        -51.13,
+        -42.77,
+        34.526,
+        35.98
+      ],
+      "triangles": {
+        "road": 338
+      },
+      "collisionChanged": false
+    },
+    "exchangeRecords": {
+      "upperLights": 3,
+      "largerBaySpans": [
+        3.08,
+        2.96
+      ],
+      "recess": 0.555,
+      "upperVent": true,
+      "roofRetained": true,
+      "originalWeighingRoomRetained": true
+    }
+  },
+  "cameraSupport": {
+    "ward-33-south-west": {
+      "eye": [
+        -97.81248916810279,
+        1.7700000002980232,
+        42.206601717798215
+      ],
+      "aim": [
+        -90.3,
+        2.85,
+        31.3
+      ],
+      "f": 67,
+      "ground": 0.07000000029802322
+    },
+    "audit-33-west": {
+      "eye": [
+        -97,
+        1.77,
+        26.5
+      ],
+      "aim": [
+        -91,
+        3.03,
+        26.5
+      ],
+      "f": 69,
+      "ground": 0.07000000029802322
+    },
+    "street-lot-38-north": {
+      "eye": [
+        -36.5,
+        1.770000000298023,
+        29.4
+      ],
+      "aim": [
+        -47,
+        3.22,
+        36
+      ],
+      "f": 72,
+      "ground": 0.07000000029802311
+    },
+    "w319-west-gate-outside": {
+      "eye": [
+        -147.8,
+        1.7560000017285347,
+        -2.7
+      ],
+      "aim": [
+        -128,
+        3.8,
+        0.5
+      ],
+      "f": 56,
+      "ground": 0.0560000017285347
+    },
+    "w327-waterworks-door-apron": {
+      "eye": [
+        -44.8,
+        1.77,
+        32.83
+      ],
+      "aim": [
+        -47.7,
+        1.64,
+        36
+      ],
+      "f": 71,
+      "ground": 0.07199999690055836
+    }
+  },
+  "frames": {
+    "ward-33-south-west": {
+      "desktop": {
+        "beforeSHA256": "5753d05ffeec8f4d0610e880fd78308a5bd0a2dd8b5aa6dd24c2600639afbabb",
+        "afterSHA256": "0695ee48ac13b15625ad02d3199b8217f704da6f59afc525760c90be279a47f1",
+        "changedRgbPixels": 10214,
+        "exactRgbUnchanged": false,
+        "bounds": [
+          485,
+          187,
+          636,
+          416
+        ]
+      },
+      "portrait": {
+        "beforeSHA256": "8e2f38bef48da318a2dbf845c80203019b9caea80407cc02dde71986343adb81",
+        "afterSHA256": "90bbef09a5ea67b45c20434a89a0dd7f920cdcab42be4d229f1c8793ee0031c2",
+        "changedRgbPixels": 10825,
+        "exactRgbUnchanged": false,
+        "bounds": [
+          36,
+          192,
+          191,
+          403
+        ]
+      }
+    },
+    "audit-33-west": {
+      "desktop": {
+        "beforeSHA256": "45bce623fc49280965d0f3646482e485f5a72aa77314a1eb53b30b692bf7ba3d",
+        "afterSHA256": "418cf125165a02e889ef4f71a845b09adbaa994ffab546d8107364709f711dc9",
+        "changedRgbPixels": 103889,
+        "exactRgbUnchanged": false,
+        "bounds": [
+          230,
+          78,
+          1049,
+          627
+        ]
+      },
+      "portrait": {
+        "beforeSHA256": "daf83dc5c0d5fc6f424aa812ad23b4931a0b291e8113d535e8704e94f79717e9",
+        "afterSHA256": "626c9137b3c88575ebc2af2b03af76d2863432da76b64a02ae015365ef0e15bc",
+        "changedRgbPixels": 54447,
+        "exactRgbUnchanged": false,
+        "bounds": [
+          0,
+          89,
+          389,
+          307
+        ]
+      }
+    },
+    "street-lot-38-north": {
+      "desktop": {
+        "beforeSHA256": "f326c7c609521c5b88aa521bc82c89271c476fed5badb64b657b4f9f6f6a103d",
+        "afterSHA256": "4e54534e687ad3f25592ce6d6380d8e805ee6f5ca46f0c52e6ccb6f459bb312d",
+        "changedRgbPixels": 3622,
+        "exactRgbUnchanged": false,
+        "bounds": [
+          508,
+          484,
+          734,
+          539
+        ]
+      },
+      "portrait": {
+        "beforeSHA256": "a392f774c0d973e59112dbfbd1f2d752f296cf67bc726935d9a418a480a16714",
+        "afterSHA256": "06786559aa056b0916122063ab3ac042efe5591b18362e1ffc2a96ce1a076524",
+        "changedRgbPixels": 3840,
+        "exactRgbUnchanged": false,
+        "bounds": [
+          59,
+          497,
+          291,
+          554
+        ]
+      }
+    },
+    "w319-west-gate-outside": {
+      "desktop": {
+        "beforeSHA256": "60ceab23bf8c66bd43f7f178d8d784ba687be1438ca1ab06e71b1836b90f555f",
+        "afterSHA256": "60ceab23bf8c66bd43f7f178d8d784ba687be1438ca1ab06e71b1836b90f555f",
+        "changedRgbPixels": 0,
+        "exactRgbUnchanged": true,
+        "bounds": null
+      },
+      "portrait": {
+        "beforeSHA256": "24af5f94cc869aeca2fa5a3b70b0471d5efd1cf1f77beb7661bf353511756a48",
+        "afterSHA256": "24af5f94cc869aeca2fa5a3b70b0471d5efd1cf1f77beb7661bf353511756a48",
+        "changedRgbPixels": 0,
+        "exactRgbUnchanged": true,
+        "bounds": null
+      }
+    },
+    "w327-waterworks-door-apron": {
+      "desktop": {
+        "beforeSHA256": "d02248859c9bcaf8579fb982d1a248c886de1e310f1ac0ef3868f6065e84b86c",
+        "afterSHA256": "aeee350abbf55c8bf57326e4b2eb33ae3a0da23955d5ff43a440ddffb1cd7a02",
+        "changedRgbPixels": 75032,
+        "bounds": [
+          123,
+          304,
+          1277,
+          739
+        ]
+      },
+      "portrait": {
+        "beforeSHA256": "a0c56c938ec3f96e9c21d1aa1a6b7fb8b7031eec33bc3000537d87cafc2d047b",
+        "afterSHA256": "4923104d846d498809d766f2f916a5a9154c0b3c5d631a0b63ee1a1140f644ac",
+        "changedRgbPixels": 51489,
+        "bounds": [
+          0,
+          502,
+          389,
+          759
+        ]
+      }
+    }
+  },
+  "regrades": [
+    {
+      "lot": "W0b-LOT-33",
+      "facet": "south-west",
+      "key": "ward-33-south-west",
+      "before": 4.2,
+      "after": 4.5,
+      "reason": "Broader, recessed records windows establish a visible upper floor above the weighing room. The long street beyond the Exchange is still largely empty."
+    },
+    {
+      "lot": "W0b-LOT-33",
+      "facet": "west",
+      "key": "audit-33-west",
+      "before": 4.5,
+      "after": 4.8,
+      "reason": "Wide offset-tinted records windows and a separate high vent give the public arch an organized upper level. The weighing counter and balance are unchanged; the gable and lower wall margins are still flat."
+    },
+    {
+      "lot": "W0b-LOT-38",
+      "facet": "north",
+      "key": "street-lot-38-north",
+      "detailKey": "w327-waterworks-door-apron",
+      "before": 4.2,
+      "after": 4.3,
+      "reason": "Fitted flags now join the Waterworks threshold with a slotted iron surface drain. The broad approach still reads mostly as empty pavement and the apron is small in the original camera."
+    }
+  ],
+  "coverage": {
+    "total": 431,
+    "belowFive": 260,
+    "ungraded": 170,
+    "cleared": 1
+  }
+}

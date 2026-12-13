@@ -673,7 +673,7 @@ function parkSetts(d,floorY,threshold=false){
  }
  return {bounds:[x0,z0,x1,z1],count,maxRaise:.033};
 }
-export function rebuildParkGate({scene,base,lots,floorY,fittedRoofs=false,tradeBase=false,parkLaneHouses=false,civicTrading=false,exchangeGallery=false,exchangeGalleryBacking=false,tradeEaveBearings=false,southCourtWorkshops=false,dyeCourtStair=false,exchangeWorkfloor=false,stableParkWorkfloors=false,wardCrossRoofs=false,wardCivicMasses=false,parkHallVaults=false,exchangeEastWorkwall=false,merchantWorkrooms=false,rangeParkWorkends=false,parkTradeRooms=false,parkPotteryFronts=false}){
+export function rebuildParkGate({scene,base,lots,floorY,fittedRoofs=false,tradeBase=false,parkLaneHouses=false,civicTrading=false,exchangeGallery=false,exchangeGalleryBacking=false,tradeEaveBearings=false,southCourtWorkshops=false,dyeCourtStair=false,exchangeWorkfloor=false,stableParkWorkfloors=false,wardCrossRoofs=false,wardCivicMasses=false,parkHallVaults=false,exchangeEastWorkwall=false,merchantWorkrooms=false,rangeParkWorkends=false,parkTradeRooms=false,parkPotteryFronts=false,exchangeRecords=false}){
  const occupied=new Set(parkHouses.map(x=>x.id)),hidden=[],counts=new Map(),d=drafter(),receipts=[],tradeFaces=[],parkLaneWalls=[],civicTradeFaces=[],exchangeFaces=[],stairFaces=[],workfloorReceipts=[],hallVaultReceipts=[],potteryFronts=[];
  base.traverse(o=>{if(o.isMesh&&occupied.has(tag(o,base))){const i=tag(o,base);counts.set(i,(counts.get(i)??0)+1);hidden.push(o);}});
  if(counts.size!==4)throw new Error('Expected four original Park Gate lots');
@@ -699,7 +699,7 @@ export function rebuildParkGate({scene,base,lots,floorY,fittedRoofs=false,tradeB
     }));
    }
    else if(dyeCourtStair&&s.id===35&&face==='south')stairFaces.push(buildDyeCourtStair({d,t,w:width,h:l.h,s,frontWall,prism,surf}));
-   else if(parkTradeRooms&&s.id===33&&face==='west')exchangeFaces.push(d.preserveShading(count=>gateFace(count,s,width,l.h,t),()=>buildExchangeWeighRoom({d,t,w:width,h:l.h,s,prism,surf})));
+   else if(parkTradeRooms&&s.id===33&&face==='west')exchangeFaces.push(d.preserveShading(count=>gateFace(count,s,width,l.h,t),()=>buildExchangeWeighRoom({d,t,w:width,h:l.h,s,prism,surf,exchangeRecords})));
    else if(face===s.face){
     const hall=wardCivicMasses&&s.id===39;
     if(hall&&parkHallVaults){

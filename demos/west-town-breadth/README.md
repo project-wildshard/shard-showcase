@@ -2872,3 +2872,15 @@ matched browser screenshots are not part of the repository.
 Use `w326-mercer-west-store` and `w326-zip-west-hoist` to center the
 new forms in portrait without moving either camera's player-height seat.
 The original wider review views remain available for comparing coverage.
+
+### W327: Exchange records loft and Waterworks apron
+
+Add `&exchange-records-water-apron` to the joined town walk. On Exchange
+lot 33's west face, two broad segmental records windows and a smaller
+upper vent replace the undersized three lights. The deep public weighing
+bay, counter and scale underneath remain as built. At Waterworks lot 38,
+individually shaped flags lead from the street under the existing north
+porch. A low iron slotted cap marks the discharge. The setts hug the
+original walking surface; the model, collision and route stay unchanged.
+
+Use `w327-waterworks-door-apron` for a supported view closer to the flags.

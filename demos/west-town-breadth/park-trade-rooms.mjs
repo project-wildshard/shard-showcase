@@ -1,3 +1,4 @@
+import {fitExchangeRecordsWindows,recordsCuts} from './exchange-records-water-apron.mjs';
 import * as T from 'three';
 const C=x=>new T.Color(x),V=p=>new T.Vector2(...p),L=T.MathUtils.lerp;
 const rnd=k=>{const r=Math.sin(k*63.843+1.06)*43142.92;return r-Math.floor(r);};
@@ -12,7 +13,7 @@ function ink(d,t,prism,surf,n){
  const b=(m,x,y,z,w,h,k,c)=>p(m,rect(x-w/2,y-h/2,x+w/2,y+h/2),z-k/2,z+k/2,c);
  const geom=(m,g,c)=>d.add(m,g,unit(c),t,.020,n++);
  const q=(m,a,b,c,e,tone)=>geom(m,surf([...a,...b,...c,...e],[0,1,2,0,2,3]),tone);
- return {p,b,q,geom};
+ return {p,b,q,geom,skip:k=>{n+=k;}};
 }
 const dyed={start:2.76,end:5.47,base:.92,crown:2.66};
 export const dyeParcelWindow=rect(dyed.start,dyed.base,dyed.end,dyed.crown);
@@ -55,16 +56,17 @@ export function buildDyeParcelWindow({d,t,prism,surf}){
 // One broad low Exchange arch replaces the small blind central arch.
 // Different spring and backing planes make the Exchange read as a public
 // weighing room; no outward posts and no new gameplay interaction.
-export function buildExchangeWeighRoom({d,t,w,h,s,prism,surf}){
+export function buildExchangeWeighRoom({d,t,w,h,s,prism,surf,exchangeRecords=false}){
  if(s.id!==33||Math.abs(w-10.2)>.01||h!==7.5)throw Error('Unexpected Exchange envelope');
- const {p,b,q,geom}=ink(d,t,prism,surf,33007);
+ const {p,b,q,geom,skip}=ink(d,t,prism,surf,33007);
  const stone=C('#9b9479'),foot=C('#77775e'),wood=C('#584d3e'),bronze=C('#8f7351'),iron=C('#454943');
  const A={u:.04,r:2.58,b:.285,s:2.53,h:1.18},
   windows=[-w*.305,0,w*.305].map(u=>({u,r:.46,b:4.16,s:5.11,h:.46}));
  const outline=new T.Shape(rect(-w/2,0,w/2,h).map(V));
- for(const a of [A,...windows])outline.holes.push(new T.Path(shape(a.u,a.r,a.b,a.s,a.h).map(V)));
+ for(const a of [A,...(exchangeRecords?[]:windows)])outline.holes.push(new T.Path(shape(a.u,a.r,a.b,a.s,a.h).map(V)));
+ if(exchangeRecords)for(const p of recordsCuts)outline.holes.push(new T.Path(p.map(V)));
  geom('plaster',new T.ExtrudeGeometry(outline,{depth:.41,bevelEnabled:false}).translate(0,0,-.424),C(s.wall));
- for(const [i,a] of [A,...windows].entries()){
+ for(const [i,a] of [A,...(exchangeRecords?[]:windows)].entries()){
   if(i)p('glass',shape(a.u,a.r,a.b,a.s,a.h),-.456,-.421,C('#303a34'));
   else {
    // Overscan the backing behind the soffit so oblique or upward
@@ -93,6 +95,7 @@ export function buildExchangeWeighRoom({d,t,w,h,s,prism,surf}){
    b('oak',a.u,a.b+.64,-.28,.060,1.22,.08,wood);
   }
  }
+ if(exchangeRecords)skip(3*(1+12+8+2)*2);
  for(let j=0;j<5;j++){
   const y=.02+j*.205;
   for(const [lo,hi] of y>=A.b-.18?[[-w/2+.025,A.u-A.r-.28],[A.u+A.r+.28,w/2-.025]]:[[-w/2+.025,w/2-.025]]){
@@ -123,5 +126,6 @@ export function buildExchangeWeighRoom({d,t,w,h,s,prism,surf}){
   geom('iron',new T.LatheGeometry([[.024,-.027],[.132,-.02],[.274,.013],[.299,.048],[.255,.035],[.108,.005]].map(V),24).translate(x,y-.466,Z),bronze);
  }
  b('limestone',0,h-.139,.013,w-.023,.176,.272,stone);
- return {lot:33,face:'west',archWidth:A.r*2,openDepth:1.43,upperLights:windows.length,noPassage:true,collisionChanged:false,maxProjection:.22};
+ const records=exchangeRecords?fitExchangeRecordsWindows({d,t,prism,surf,w,h}):null;
+ return {lot:33,face:'west',...(records?{records}:{}),archWidth:A.r*2,openDepth:1.43,upperLights:windows.length,noPassage:true,collisionChanged:false,maxProjection:.22};
 }
