@@ -3087,3 +3087,16 @@ the art branch's scoped preview, not a live-game release.
 egress against the native floor. `capture-pump-workroom.mjs` captures
 the doorway and inside from both directions, then uses desktop keyboard
 input to enter the room in Chromium.
+
+### W342: Guild Street's working fronts
+
+Add `&guild-market-street` to the Market Basin preview. The five
+weighing, metalwork, dye, joinery and shopfront setups give the long
+street places to stop. The canopies, tools, trays, baskets and dye
+racks use editable Three.js geometry and share the existing stone
+and cloth palette. Stalls keep more than 4.27 m of lateral reserve
+on each side of the original street center. Native routes stay intact.
+
+Use `capture-guild-market-street.mjs` to compare the same two existing
+camera seats with only this art group toggled. `guild-market-street-test.mjs`
+checks all 75 floor contact samples and 35 full-length clearances.

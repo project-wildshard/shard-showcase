@@ -1,0 +1,61 @@
+{
+  "scope": "Same camera and render session with only the new group toggled. Five working fronts; original native route stays intact.",
+  "geometry": {
+    "receipt": {
+      "stalls": [
+        {
+          "id": "Rook metalwork",
+          "lot": 1,
+          "width": 4.62,
+          "reach": 1.66,
+          "supports": 15
+        },
+        {
+          "id": "Smith finished wares",
+          "lot": 2,
+          "width": 4.71,
+          "reach": 1.68,
+          "supports": 15
+        },
+        {
+          "id": "Mercer dye stall",
+          "lot": 3,
+          "width": 4.6,
+          "reach": 1.51,
+          "supports": 15
+        },
+        {
+          "id": "Joinery deliveries",
+          "lot": 4,
+          "width": 4.92,
+          "reach": 1.49,
+          "supports": 15
+        },
+        {
+          "id": "Weigh House loading",
+          "lot": 5,
+          "width": 4.92,
+          "reach": 1.57,
+          "supports": 15
+        }
+      ],
+      "leftClearance": 4.276,
+      "useNativeRoute": true,
+      "visualOnly": true
+    },
+    "longClearanceRays": 35
+  },
+  "nativeRouteSamples": 1929,
+  "frames": {
+    "market-shared-axis": {
+      "changedPixelsOver3Rgb": 2985,
+      "before": "9bc5b781b84865d559f74e7cde956daf6efdbb9b246e317a3e64023523a5cc3b",
+      "after": "796afbed3671044a61aa08e2ef76662eb3ffb7c13fb55e113930a03b4fc5f5d8"
+    },
+    "town-civic-west": {
+      "changedPixelsOver3Rgb": 4081,
+      "before": "4d481a4543224c5f4aaa72293a6081cc83c7e8e8852b10cc163f022267e51793",
+      "after": "9741c21d9285e276df16dc617c48538055261f52f1c09587fce0354d42992787"
+    }
+  }
+}
