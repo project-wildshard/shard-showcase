@@ -1,0 +1,624 @@
+{
+  "scope": "Built the Range Gate tally gallery over the retained signed beam, and renovated the track to Watercourt as one stone surface, with worn cart paths, separate drainage courses and wider stone aprons. Matched walking-height Chromium; native support and geometry unchanged.",
+  "nativeAssetSHA256": "a44a46cd472c11b2a37b78fbdeda7a6908b6e754af8f4a458a150fb395c0f2f5",
+  "routeProbeSamples": 1929,
+  "canonicalPortraitMatches": true,
+  "geometryTest": {
+    "proof": {
+      "bounds": {
+        "x": [
+          -43.15,
+          -28.85
+        ],
+        "z": [
+          30,
+          69.5
+        ],
+        "y": [
+          -0.12,
+          0.245
+        ]
+      },
+      "donors": [
+        {
+          "name": "ZIP_|_West_ground_extension_(seam_y15)",
+          "group": "Scene",
+          "source": "meadow"
+        },
+        {
+          "name": "source_ground_plane_and_added_circulation",
+          "group": "TOWN_|_source_ground_plane_and_added_circulation",
+          "source": "W0b sand"
+        },
+        {
+          "name": "source_ground_plane_and_added_circulation_2",
+          "group": "TOWN_|_source_ground_plane_and_added_circulation",
+          "source": "W0b path"
+        },
+        {
+          "name": "CLIMB_|_southern_ground_extension_y_-60_to_-128",
+          "group": "Scene",
+          "source": "meadow"
+        },
+        {
+          "name": "green_footprint_with_pedestrian_square_and_curbs_1",
+          "group": "RANGE_LAND_|_green_footprint_with_pedestrian_square_and_curbs",
+          "source": "RANGE LAND pathstone"
+        }
+      ],
+      "styledMaterials": 4,
+      "samples": 147,
+      "active": 133,
+      "materialOnly": true,
+      "geometryChanged": false
+    },
+    "seats": {
+      "range-in": {
+        "eye": [
+          -36,
+          1.7,
+          64
+        ],
+        "aim": [
+          -36,
+          2.7,
+          46
+        ],
+        "f": 60,
+        "ground": 0.04100000113248825,
+        "source": "green_footprint_with_pedestrian_square_and_curbs_1"
+      },
+      "range-threshold-arch": {
+        "eye": [
+          -36,
+          1.72,
+          43.6
+        ],
+        "aim": [
+          -36,
+          3.14,
+          60
+        ],
+        "f": 72,
+        "ground": 0.07000000029802311,
+        "source": "source_ground_plane_and_added_circulation_2"
+      },
+      "range-watercourt-gate": {
+        "eye": [
+          -36.02,
+          1.77,
+          31.4
+        ],
+        "aim": [
+          -36.78,
+          2.35,
+          52
+        ],
+        "f": 62,
+        "ground": 0.07000000029802311,
+        "source": "source_ground_plane_and_added_circulation_2"
+      },
+      "range-watercourt-plaza": {
+        "eye": [
+          -36.05,
+          1.77,
+          47.81
+        ],
+        "aim": [
+          -35.83,
+          2.64,
+          27.7
+        ],
+        "f": 61,
+        "ground": 0.07000000029802333,
+        "source": "source_ground_plane_and_added_circulation_2"
+      },
+      "w319-west-gate-outside": {
+        "eye": [
+          -147.8,
+          1.7560000017285347,
+          -2.7
+        ],
+        "aim": [
+          -128,
+          3.8,
+          0.5
+        ],
+        "f": 56,
+        "ground": 0.0560000017285347,
+        "source": "ZIP_|_West_Gate_exterior_approach"
+      }
+    },
+    "gallery": {
+      "sourceHeader": [
+        "east_south_walls_and_three_gates_2",
+        "east_south_walls_and_three_gates_2",
+        "east_south_walls_and_three_gates_2"
+      ],
+      "windows": 14,
+      "roofLaps": 504,
+      "minimumY": 7.002999782562256,
+      "maximumY": 10.404500007629395,
+      "batches": {
+        "limestone": 12,
+        "oak": 3322,
+        "plaster": 336,
+        "glass": 336,
+        "tile": 1478
+      },
+      "originalBeamAndLabelsRetained": true,
+      "nativeCollisionChanged": false
+    },
+    "clear": [
+      [
+        -5.5,
+        -1.5
+      ],
+      [
+        -5.5,
+        1.5
+      ],
+      [
+        -3.25,
+        -1.5
+      ],
+      [
+        -3.25,
+        1.5
+      ],
+      [
+        0,
+        -1.5
+      ],
+      [
+        0,
+        1.5
+      ],
+      [
+        3.25,
+        -1.5
+      ],
+      [
+        3.25,
+        1.5
+      ],
+      [
+        5.5,
+        -1.5
+      ],
+      [
+        5.5,
+        1.5
+      ]
+    ],
+    "above": [
+      [
+        -5.5,
+        -1.5,
+        58.73500061035156
+      ],
+      [
+        -5.5,
+        1.5,
+        61.26499938964844
+      ],
+      [
+        -3.25,
+        -1.5,
+        58.73500061035156
+      ],
+      [
+        -3.25,
+        1.5,
+        61.26499938964844
+      ],
+      [
+        0,
+        -1.5,
+        58.73500061035156
+      ],
+      [
+        0,
+        1.5,
+        61.26499938964844
+      ],
+      [
+        3.25,
+        -1.5,
+        58.73500061035156
+      ],
+      [
+        3.25,
+        1.5,
+        61.26499938964844
+      ],
+      [
+        5.5,
+        -1.5,
+        58.73500061035156
+      ],
+      [
+        5.5,
+        1.5,
+        61.26499938964844
+      ]
+    ]
+  },
+  "scene": {
+    "bounds": {
+      "x": [
+        -43.15,
+        -28.85
+      ],
+      "z": [
+        30,
+        69.5
+      ],
+      "y": [
+        -0.12,
+        0.245
+      ]
+    },
+    "donors": [
+      {
+        "name": "ZIP_|_West_ground_extension_(seam_y15)",
+        "group": "Verified W0b Range predecessor",
+        "source": "meadow \u00b7 Continuous gate paving \u00b7 outer verge grass \u00b7 West outworks grass \u00b7 Movers trade finish \u00b7 curtain drain verge \u00b7 curtain footway edge \u00b7 exterior road reach"
+      },
+      {
+        "name": "source_ground_plane_and_added_circulation",
+        "group": "TOWN_|_source_ground_plane_and_added_circulation",
+        "source": "W0b sand \u00b7 Continuous gate paving \u00b7 Stable east cut setts \u00b7 Movers trade finish \u00b7 curtain footway edge \u00b7 seated limestone \u00b7 junction setts \u00b7 north delivery bedding \u00b7 South Cross yard beds \u00b7 Rope Loft and Wheelwright setts \u00b7 Stable ground infill \u00b7 Northwest cart court \u00b7 cross-lane saddle \u00b7 Market wall saddles \u00b7 Cloth Court grit and contact shade \u00b7 Seated work street \u00b7 town street stitching"
+      },
+      {
+        "name": "source_ground_plane_and_added_circulation_2",
+        "group": "TOWN_|_source_ground_plane_and_added_circulation",
+        "source": "W0b path \u00b7 Continuous gate paving \u00b7 seated limestone \u00b7 junction setts \u00b7 Seated work street \u00b7 town street stitching"
+      },
+      {
+        "name": "CLIMB_|_southern_ground_extension_y_-60_to_-128",
+        "group": "Verified W0b Range predecessor",
+        "source": "meadow \u00b7 Continuous gate paving \u00b7 outer verge grass \u00b7 West outworks grass \u00b7 Movers trade finish \u00b7 curtain drain verge \u00b7 curtain footway edge \u00b7 Southern gate fabric \u00b7 Stable paddock turf and hoof track \u00b7 exterior road reach"
+      },
+      {
+        "name": "yard_78x54m_-_open_8m_alley_-_Range_Gate_approach_1",
+        "group": "PHYS_|_yard_78x54m_-_open_8m_alley_-_Range_Gate_approach",
+        "source": "PHYS sand \u00b7 Continuous gate paving"
+      },
+      {
+        "name": "yard_78x54m_-_open_8m_alley_-_Range_Gate_approach_2",
+        "group": "PHYS_|_yard_78x54m_-_open_8m_alley_-_Range_Gate_approach",
+        "source": "PHYS line \u00b7 Continuous gate paving"
+      },
+      {
+        "name": "green_footprint_with_pedestrian_square_and_curbs",
+        "group": "RANGE_LAND_|_green_footprint_with_pedestrian_square_and_curbs",
+        "source": "RANGE LAND grass \u00b7 Continuous gate paving \u00b7 curtain drain verge \u00b7 exterior road reach"
+      },
+      {
+        "name": "green_footprint_with_pedestrian_square_and_curbs_1",
+        "group": "RANGE_LAND_|_green_footprint_with_pedestrian_square_and_curbs",
+        "source": "RANGE LAND pathstone \u00b7 Continuous gate paving"
+      },
+      {
+        "name": "Rebuilt block road",
+        "group": "Range watercourt, five lots and fitted stone gutters",
+        "source": ""
+      },
+      {
+        "name": "Rebuilt block road",
+        "group": "Outer west promenade and East Gate footway",
+        "source": " \u00b7 Market wall saddles \u00b7 Seated work street \u00b7 town street stitching"
+      },
+      {
+        "name": "Rebuilt block limestone",
+        "group": "Outer west promenade and East Gate footway",
+        "source": " \u00b7 Market wall saddles \u00b7 Seated work street"
+      },
+      {
+        "name": "Rebuilt block road",
+        "group": "Range Gate lime flags and the worn gutter at the road shoulder",
+        "source": ""
+      },
+      {
+        "name": "Rebuilt block limestone",
+        "group": "Range Gate lime flags and the worn gutter at the road shoulder",
+        "source": ""
+      },
+      {
+        "name": "Rebuilt block road",
+        "group": "Repair threshold seams and bare verge junctions on existing streets",
+        "source": " \u00b7 Market wall saddles \u00b7 Seated work street \u00b7 town street stitching"
+      },
+      {
+        "name": "Rebuilt block limestone",
+        "group": "Repair threshold seams and bare verge junctions on existing streets",
+        "source": " \u00b7 Market wall saddles \u00b7 Seated work street"
+      },
+      {
+        "name": "Rebuilt block road",
+        "group": "Repair threshold seams and bare verge junctions on existing streets",
+        "source": " \u00b7 Market wall saddles \u00b7 Seated work street \u00b7 town street stitching"
+      },
+      {
+        "name": "Rebuilt block road",
+        "group": "Range Gate weathered cart saddle from court to meadow",
+        "source": ""
+      },
+      {
+        "name": "Rebuilt block road",
+        "group": "Repair threshold seams and bare verge junctions on existing streets",
+        "source": ""
+      },
+      {
+        "name": "Rebuilt block limestone",
+        "group": "Repair threshold seams and bare verge junctions on existing streets",
+        "source": ""
+      }
+    ],
+    "styledMaterials": 19,
+    "samples": 147,
+    "active": 133,
+    "materialOnly": true,
+    "geometryChanged": false
+  },
+  "gallery": {
+    "sourceHeader": [
+      "east_south_walls_and_three_gates_2",
+      "east_south_walls_and_three_gates_2",
+      "east_south_walls_and_three_gates_2"
+    ],
+    "windows": 14,
+    "roofLaps": 504,
+    "minimumY": 7.002999782562256,
+    "maximumY": 10.404500007629395,
+    "batches": {
+      "limestone": 12,
+      "oak": 3322,
+      "plaster": 336,
+      "glass": 336,
+      "tile": 1478
+    },
+    "originalBeamAndLabelsRetained": true,
+    "nativeCollisionChanged": false
+  },
+  "cameraSupport": {
+    "range-in": {
+      "eye": [
+        -36,
+        1.7,
+        64
+      ],
+      "aim": [
+        -36,
+        2.7,
+        46
+      ],
+      "f": 60,
+      "ground": 0.04100000113248825,
+      "source": "green_footprint_with_pedestrian_square_and_curbs_1"
+    },
+    "range-threshold-arch": {
+      "eye": [
+        -36,
+        1.72,
+        43.6
+      ],
+      "aim": [
+        -36,
+        3.14,
+        60
+      ],
+      "f": 72,
+      "ground": 0.07000000029802311,
+      "source": "source_ground_plane_and_added_circulation_2"
+    },
+    "range-watercourt-gate": {
+      "eye": [
+        -36.02,
+        1.77,
+        31.4
+      ],
+      "aim": [
+        -36.78,
+        2.35,
+        52
+      ],
+      "f": 62,
+      "ground": 0.07000000029802311,
+      "source": "source_ground_plane_and_added_circulation_2"
+    },
+    "range-watercourt-plaza": {
+      "eye": [
+        -36.05,
+        1.77,
+        47.81
+      ],
+      "aim": [
+        -35.83,
+        2.64,
+        27.7
+      ],
+      "f": 61,
+      "ground": 0.07000000029802333,
+      "source": "source_ground_plane_and_added_circulation_2"
+    },
+    "w319-west-gate-outside": {
+      "eye": [
+        -147.8,
+        1.7560000017285347,
+        -2.7
+      ],
+      "aim": [
+        -128,
+        3.8,
+        0.5
+      ],
+      "f": 56,
+      "ground": 0.0560000017285347,
+      "source": "ZIP_|_West_Gate_exterior_approach"
+    }
+  },
+  "frames": {
+    "range-in": {
+      "desktop": {
+        "beforeSHA256": "23854b1c38d000f9391196a6ffa42ea6717ff58cbc0bd5710c1cca41deeee740",
+        "afterSHA256": "729601716d793b3d54dc9d5dd852e96392f442379a418812fec409034c9ad13c",
+        "changedRgbPixels": 75495,
+        "exactRgbUnchanged": false,
+        "bounds": [
+          0,
+          0,
+          1279,
+          649
+        ]
+      },
+      "portrait": {
+        "beforeSHA256": "c22f66839ec01ee14de33ec2a342ae6b2d8989b50bf5bb458d0b0c2a4b961463",
+        "afterSHA256": "ee43cf64c8261e6e137626c711e5894fd0b4850dff499eb4f462808c33801200",
+        "changedRgbPixels": 22616,
+        "exactRgbUnchanged": false,
+        "bounds": [
+          0,
+          445,
+          389,
+          640
+        ]
+      }
+    },
+    "range-threshold-arch": {
+      "desktop": {
+        "beforeSHA256": "234a0f2e92fbb8c301d00a074dd8ae64736177a50403c860fa5e24914898b2ff",
+        "afterSHA256": "e4c8cc58320d13c248dd2291ab4d1d7a8fc3f5643fa01da2f9ffca893f568e93",
+        "changedRgbPixels": 302071,
+        "exactRgbUnchanged": false,
+        "bounds": [
+          0,
+          153,
+          1279,
+          739
+        ]
+      },
+      "portrait": {
+        "beforeSHA256": "6c5a4c3f378e62900095a698e054b4eca146199750d42ca49f2e0342c42f0f2b",
+        "afterSHA256": "533a91c2f76f9e2ed589189774a0e8867cee32302ca314bbd8baf1d5dea0cbfe",
+        "changedRgbPixels": 116496,
+        "exactRgbUnchanged": false,
+        "bounds": [
+          0,
+          157,
+          389,
+          759
+        ]
+      }
+    },
+    "range-watercourt-gate": {
+      "desktop": {
+        "beforeSHA256": "e5e92c9a902e2e500ad6fae9da72c505208d7c9da2e42ecafc25bbce2fc44fbd",
+        "afterSHA256": "3ec84d3b1d75bb4701c7b5fb0af5582480811f5c04b658f251548493f67535c2",
+        "changedRgbPixels": 309928,
+        "exactRgbUnchanged": false,
+        "bounds": [
+          0,
+          200,
+          1279,
+          739
+        ]
+      },
+      "portrait": {
+        "beforeSHA256": "659afe2b4ee61530766505209cb3955cba0c36eda02e68e5e37676bae20b1cd3",
+        "afterSHA256": "481ebdc0654abd8887f8539cfd4fa6504226e9fb2836b00a7261616627e94ac7",
+        "changedRgbPixels": 126134,
+        "exactRgbUnchanged": false,
+        "bounds": [
+          0,
+          206,
+          389,
+          759
+        ]
+      }
+    },
+    "range-watercourt-plaza": {
+      "desktop": {
+        "beforeSHA256": "747218cfdd59338dfd52c717c2a3cbc1df74061a3c9ccdaa01268ec69d2225bf",
+        "afterSHA256": "e0ca7daf528e5f53b02383d53bd2a01f1519983b1e584002078bc295d3689239",
+        "changedRgbPixels": 270769,
+        "exactRgbUnchanged": false,
+        "bounds": [
+          0,
+          444,
+          1279,
+          739
+        ]
+      },
+      "portrait": {
+        "beforeSHA256": "03997da95a898d81072ff06042d48b228416cc95edf1e20b14109ef521038ef8",
+        "afterSHA256": "a4d45933e59ab92d9cd453c310d9a47447b9e5faeb31d3f9c262956194faf5f0",
+        "changedRgbPixels": 92274,
+        "exactRgbUnchanged": false,
+        "bounds": [
+          0,
+          457,
+          389,
+          759
+        ]
+      }
+    },
+    "w319-west-gate-outside": {
+      "desktop": {
+        "beforeSHA256": "9a3edd2c701983546ba3bee9ada8c6f869fc963ba872b9c2990b350b3a30e3bc",
+        "afterSHA256": "9a3edd2c701983546ba3bee9ada8c6f869fc963ba872b9c2990b350b3a30e3bc",
+        "changedRgbPixels": 0,
+        "exactRgbUnchanged": true,
+        "bounds": null
+      },
+      "portrait": {
+        "beforeSHA256": "74b1756404fe29910b94f87eff5abca82d2a76d583c709b9760440c0ee851e94",
+        "afterSHA256": "74b1756404fe29910b94f87eff5abca82d2a76d583c709b9760440c0ee851e94",
+        "changedRgbPixels": 0,
+        "exactRgbUnchanged": true,
+        "bounds": null
+      }
+    }
+  },
+  "regrades": [
+    {
+      "lot": "W0b-GATE-RANGE",
+      "facet": "arch and threshold",
+      "key": "range-threshold-arch",
+      "before": 4.3,
+      "after": 4.7,
+      "reason": "The timber gallery with seven deep window openings replaces the flat hood at the end of the street. The meadow beyond and the base around both piers still lack depth."
+    },
+    {
+      "lot": "W0b-GATE-RANGE",
+      "facet": "outside looking in",
+      "key": "range-in",
+      "before": 4.2,
+      "after": 4.2,
+      "reason": "This close view crops out the gallery. The paved run now changes scale on the way into town, but the long elevations and empty central approach still dominate."
+    },
+    {
+      "lot": "W0b-DIST-RANGE-WATERCOURT",
+      "facet": "south toward gate",
+      "key": "range-watercourt-gate",
+      "before": 4.2,
+      "after": 4.6,
+      "reason": "The deeper gate silhouette carries through both layouts. Setts break up the uniform stone grid, but the lane is still empty between the shopfronts."
+    },
+    {
+      "lot": "W0b-DIST-RANGE-WATERCOURT",
+      "facet": "north toward square",
+      "key": "range-watercourt-plaza",
+      "before": 4.3,
+      "after": 4.4,
+      "reason": "Smaller irregular setts and darker drainage courses connect the street to its margins. The same bare stretch and distant plaza still dominate."
+    }
+  ],
+  "coverage": {
+    "total": 431,
+    "belowFive": 260,
+    "ungraded": 170,
+    "cleared": 1
+  }
+}

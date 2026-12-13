@@ -2804,3 +2804,18 @@ Run `node demos/west-town-breadth/west-gate-arcade-test.mjs` with Three.js
 available from `demos/node_modules` to check the authored pier caps,
 source beam headroom, and new span clearances. Camera and comparison
 evidence is in `west-gate-arcade-proof.json`.
+
+## W320 · Range Gate and Watercourt stone route
+
+Add `&range-court-stonework` to the joined West Town walking review after the
+preceding flags. A shared procedural stone field layers the gate apron,
+street setts, and Watercourt landing on their original surfaces. With
+`&range-gate-throat` active it also replaces the low slate hood with a
+recessed timber tally gallery on the retained original header. The existing
+ground profile and collision remain unchanged. The new gutters and eroded
+setts are surface shading, not a second layer of street geometry.
+
+Run `node demos/west-town-breadth/range-court-stonework-test.mjs` with Three.js
+available from `demos/node_modules` to validate surface bounds, gallery clearance and
+native support for the review seats. Matched views and coverage changes are
+recorded in `range-court-stonework-proof.json`.

@@ -1,3 +1,4 @@
+import {buildRangeTallyGallery} from "./range-tally-gallery.mjs";
 import * as T from 'three';
 import {drafter,prism,surf} from './rebuilt-block.mjs';
 
@@ -7,7 +8,7 @@ const chiselled=(x,y,w,h,k)=>{
  const l=x-w*.5,r=x+w*.5,b=y-h*.5,t=y+h*.5,e=.021+.024*R(k);
  return [[l+e,b+.008],[r-e,b+.002],[r,b+e],[r-.011,t-e],[r-e,t-.004],[l+e,t],[l,t-e],[l+.002,b+e]];
 };
-export function fitRangeGateThroat({scene,base,floorY}){
+export function fitRangeGateThroat({scene,base,floorY,tallyGallery=false}){
  const d=drafter(),ray=new T.Raycaster(),solids=[],translation=new T.Matrix4().makeTranslation(X,0,Y);
  base.traverse(o=>{if(o.isMesh)solids.push(o);});
  const support=[],caps=[],flanks=[];
@@ -82,6 +83,7 @@ export function fitRangeGateThroat({scene,base,floorY}){
    headerStones++;
   }
  }
+ if(!tallyGallery){
  const low=7.01,span=7.36,n=21;
  for(let i=0;i<n;i++){
   const x=((i+.5)/n-.5)*span*2,k=91+i*171;
@@ -102,8 +104,10 @@ export function fitRangeGateThroat({scene,base,floorY}){
    box('iron',s*7.14,low+.39,z,.182,.36,.215,C('#5e5b50'),false);
   }
  }
+ }
+ const gallery=tallyGallery?buildRangeTallyGallery({scene,header:caps}):null;
  const root=new T.Group();root.name='Range Gate reconstructed stone flanks and slate weather hood';
  const batches=d.attach(root);scene.add(root);
  return {protectedWidth:12,protectedBeamUnderside:true,originalBeamAndLabelsRetained:true,stone,tile,headerStones,
-  originalHeader:caps,flanks,originalFloor:support,batches,visualOnly:true,collidersChanged:false};
+  ...(gallery?{gallery}:{}),originalHeader:caps,flanks,originalFloor:support,batches,visualOnly:true,collidersChanged:false};
 }
