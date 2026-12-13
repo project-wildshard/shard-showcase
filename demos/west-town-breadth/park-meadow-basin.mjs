@@ -32,7 +32,14 @@ export function buildParkMeadowBasin({scene,visibleGround,sampleNative,standalon
   const a0=valid?nearBorder*.97:0;
   const y=Number.isFinite(a)&&a<1.31?a:Number.isFinite(native)?native:0;
   verts.push(x,y+.014,z);tones.push(c.r,c.g,c.b,a0);samples.push(valid);
-  if(valid){n++;if(i%2===0&&j%2===0&&a0>.62&&wetRoad<.71&&seam<.71&&R(i,j)> .43)spots.push([x,y,z,i,j]);}
+  if(valid){
+   n++;
+   if(i%2===0&&j%2===0&&a0>.62&&wetRoad<.71&&seam<.71&&R(i,j)>.43){
+    const xx=x+(R(i,j,32)-.5)*1.02,zz=z+(R(i,j,44)-.5)*1.08;
+    const g=visibleGround(xx,zz),native=sampleNative(xx,zz);
+    if(Number.isFinite(g)&&Number.isFinite(native)&&g>=-.235&&g<=1.26&&Math.abs(g-native)<.76&&!standaloneObstacle?.(xx,zz))spots.push([xx,g,zz,i,j]);
+   }
+  }
   else masked++;
   if(i&&j){const k=j*(nx+1)+i,a=k-(nx+1);if(samples[k]&&samples[k-1]&&samples[a]&&samples[a-1])ids.push(a-1,k-1,a,a,k-1,k);}
  }

@@ -3139,3 +3139,10 @@ of the old hard boundary. An editable procedural overlay samples the
 existing visible ground, retains the protected Park road and applies a
 world-scale color transition with rooted grass. No native geometry,
 collision, or published game changes.
+
+### Park orchard windbreak
+Add `&park-conservatory&park-meadow-basin&park-orchard-windbreak` to
+test the orchard skyline. The pruned pear crowns and crooked scaffold
+trunks are editable Three.js geometry. The meadow grass is seeded with
+jitter and resampled against the existing ground and route exclusions.
+This is a visual review, not a new route, collider, or deployment.
