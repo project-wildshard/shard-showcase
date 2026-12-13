@@ -4,7 +4,7 @@ const C=s=>new T.Color(s);
 const hash=x=>{const v=Math.sin(x*79.221+.61)*43758.545;return v-Math.floor(v);};
 const tile=(a,b,y,h,k)=>[[a+k,y+.011],[b-k,y+.019],[b,y+.057],[b-.013,h-.064],[b-k,h-.016],[a+k,h-.025],[a,h-.060],[a+.006,y+.063]];
 
-export function buildZipServiceReturn({d,w,t,edge,low,prism}){
+export function buildZipServiceReturn({d,w,t,edge,low,prism,cornerNiche=null}){
  const rear=edge==='north';
  if(!rear&&edge!=='east')throw Error('Only the two Zip service faces are supported');
  if(Math.abs(w-(rear?17.99:18.94))>.02||low.length!==2)throw Error('Zip service envelope drifted');
@@ -12,9 +12,10 @@ export function buildZipServiceReturn({d,w,t,edge,low,prism}){
  const stone=C(rear?'#93846d':'#9d9584'),lime=C(rear?'#ae9c80':'#aaa38e'),timber=C('#5d4c3b'),heart=C('#78634c');
  const foot=-w*.5+.017,end=w*.5-.016,cap=rear?3.57:3.68;
  const openings=low.map(({x,foot,width,height,door})=>({a:x-width*.5,b:x+width*.5,y:foot,h:foot+height,door}));
- const spans=(a,b,y,h,pad=.11)=>{
+ const spans=(a,b,y,h,pad=.11,includeCorner=true)=>{
   let s=[[a,b]];
-  for(const q of openings){
+  const limits=includeCorner&&cornerNiche&&h>cornerNiche.y-.10&&y<cornerNiche.h+.13?[...openings,cornerNiche]:openings;
+  for(const q of limits){
    if(y>=q.h+.099||h<=q.y-.08)continue;
    s=s.flatMap(([u,v])=>v<=q.a-pad||u>=q.b+pad?[[u,v]]:[[u,Math.min(v,q.a-pad)],[Math.max(u,q.b+pad),v]].filter(([l,r])=>r-l>.095));
   }
@@ -56,7 +57,7 @@ export function buildZipServiceReturn({d,w,t,edge,low,prism}){
   }
  }
  for(const x of rear?[-8.35,-5.15,-.23,7.87]:[-8.81,-2.18,1.13,7.92]){
-  if(!spans(x-.22,x+.22,.03,cap,.155).some(([l,r])=>l<=x-.22+1e-4&&r>=x+.22-1e-4))continue;
+  if(!spans(x-.22,x+.22,.03,cap,.155,false).some(([l,r])=>l<=x-.22+1e-4&&r>=x+.22-1e-4))continue;
   if(rear){
    box('oak',x,2.34,.065,.224,2.15,.205,timber);
    poly('limestone',[[x-.22,.015],[x+.22,.015],[x+.146,1.33],[x-.145,1.33]],-.041,.143,stone);
@@ -70,5 +71,5 @@ export function buildZipServiceReturn({d,w,t,edge,low,prism}){
  }
  box(rear?'oak':'limestone',0,cap-.052,.098,w-.031,.145,.231,rear?timber:stone);
  poly(rear?'oak':'limestone',[[foot,cap+.086],[end,cap+.091],[end-.028,cap+.151],[foot+.032,cap+.156]],-.052,.169,rear?heart:lime);
- return {edge,courses,boards,piers,braceCount,capY:cap,maximumProjection:.214,originalOpenings:openings};
+ return {edge,courses,boards,piers,braceCount,capY:cap,maximumProjection:.214,originalOpenings:openings,...(cornerNiche?{cornerNiche}:{})};
 }

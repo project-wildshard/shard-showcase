@@ -2960,3 +2960,16 @@ are retained.
 Compare `stable-east-north` and `audit-dyehouse-southeast` at player
 height. Run `node demos/west-town-breadth/stable-dyer-workwalls-test.mjs`
 to check recessed space, original camera support, and clear lane rays.
+
+### W334: Zip flank store and Smith southeast dispatch counter
+
+Add `&zip-smith-corners` to the joined town walk. On Zip House's east
+face, three actual openings cut into the blank end of the workwall and
+receive recessed storage and vents. The Smith's southeast corner gets
+a low arched parcel counter cut into its south wall; the existing
+stockroom, access door, hoist and paving stay in place. No public
+surface, collision or gameplay interaction changes.
+
+Compare `vacant6-corner` and the supported `w334-smith-southeast` seat.
+Run `node demos/west-town-breadth/zip-smith-corners-test.mjs` for the
+camera support, sightlines, recess depth and clear pavement checks.

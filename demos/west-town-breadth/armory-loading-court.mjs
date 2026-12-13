@@ -1,3 +1,4 @@
+import {smithDispatchCut,fitSmithDispatchHatch} from './zip-smith-corners.mjs';
 import {buildLoadingHood} from './market-loading-fronts.mjs';
 import * as T from 'three';
 import {drafter,prism,surf} from './rebuilt-block.mjs';
@@ -27,7 +28,7 @@ const saddles=[
  {id:'Armory court flared west join',axis:'z',length:[21.84,25.11],first:[-73.53,-68.32],last:[-73.10,-69.20],seed:1057,step:.41,line:null,base:'#a09886',grout:'#807968',edge:'#8b846f',low:.019,high:.026,min:35,edgeWiggle:.3,proofStride:2}
 ];
 
-export function replaceArmoryLoadingCourt({scene,base,floorY,sealTrade=false,marketLoadingFronts=false}){
+export function replaceArmoryLoadingCourt({scene,base,floorY,sealTrade=false,marketLoadingFronts=false,zipSmithCorners=false}){
  const old=['LOT_02_shop','LOT_02_shop_1','LOT_02_shop_2','LOT_02_shop_4','LOT_02_shop_5'].map(n=>base.getObjectByName(n));
  if(old.some(x=>!x?.isMesh))throw Error('Expected full original Armory shell');
  const cuts=old.map((o,j)=>prune(o,pts=>j===0?
@@ -57,6 +58,7 @@ export function replaceArmoryLoadingCourt({scene,base,floorY,sealTrade=false,mar
  // remains. Leave actual space around its jambs and keep the original lintel.
  const oldDoor=rect(-3.24,.13,-.43,2.53);
  sh.holes.push(new T.Path(oldDoor.map(D)));
+ if(zipSmithCorners)sh.holes.push(new T.Path(smithDispatchCut.map(D)));
  for(const q of insets)sh.holes.push(new T.Path(opening(q).map(D)));
  d.add('plaster',new T.ExtrudeGeometry(sh,{depth:.475,bevelEnabled:false}).translate(0,0,-.413),plaster,M,.017);
  b('oak',-1.83,1.318,-.423,2.924,2.44,.089,wood.clone().multiplyScalar(.68));
@@ -95,16 +97,20 @@ export function replaceArmoryLoadingCourt({scene,base,floorY,sealTrade=false,mar
  }
  for(let j=0;j<9;j++)for(let x=-7.084,i=0;x<7.02;i++){
   const k=j*131+i*433,n=Math.min(7.08,x+.32+.49*rand(k)),a=.065+j*.265,c=.306+j*.265,e=.023+.023*rand(k+8);
-  if(n-x>.092&&(n<-3.57||x>-.125))p('limestone',[[x+e,a],[n-e,a+.009],[n,a+.062],[n-.018,c-.004],[x+e,c],[x,a+.084]],.039,.078+.061*rand(k+9),stone.clone().lerp(lime,.16+.48*rand(k+23)));
+  if(n-x>.092&&(n<-3.57||x>-.125)){
+   if(zipSmithCorners&&c>1.09&&x<6.775&&n>3.023)d.reserveShadingSeeds(1);
+   else p('limestone',[[x+e,a],[n-e,a+.009],[n,a+.062],[n-.018,c-.004],[x+e,c],[x,a+.084]],.039,.078+.061*rand(k+9),stone.clone().lerp(lime,.16+.48*rand(k+23)));
+  }
   x=n+.021;
  }
  for(const y of [2.768,6.773,8.834])b('limestone',0,y,.129,14.23,.157,.280,lime.clone().lerp(stone,.26));
  const loadingHood=marketLoadingFronts?d.preserveShading(()=>{},()=>buildLoadingHood({d,t:M,prism,surf,site:'armory'})):null;
+ const dispatchHatch=zipSmithCorners?d.preserveShading(()=>{},()=>fitSmithDispatchHatch({d,t:M,prism,surf})):null;
  const root=new T.Group();root.name='Armory rear loading chambers and set-down court';
  const batches=d.attach(root);scene.add(root);
  const a=new T.Box3().setFromObject(root,true);
  if(a.min.x<-71.67||a.max.x>-57.32||a.max.z>(loadingHood?20.76:19.91)||a.max.y>9.01)throw Error('Armory rear leaves original envelope');
- return {rear:{lot:2,face:'south',removedRenderTriangles:cuts,loadingLoft:1,apertures:7,...(sealTrade?{concealedDonorFacesRemoved:true}:{}),
+ return {rear:{lot:2,face:'south',removedRenderTriangles:cuts,loadingLoft:1,apertures:zipSmithCorners?8:7,...(dispatchHatch?{dispatchHatch}:{}),...(sealTrade?{concealedDonorFacesRemoved:true}:{}),
     reservedDoor:[-66.33,19.6],maxProjection:a.max.z-rear,...(loadingHood?{loadingHood}:{}),originalInteractionsKept:true,collisionChanged:false,batches},
    apron:fitThresholdSeams({scene,floorY},saddles)};
 }

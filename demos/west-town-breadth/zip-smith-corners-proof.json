@@ -1,0 +1,230 @@
+{
+  "scope": "Rebuilt the south-east corners using fitted Zip House work rooms and a Smith dispatch counter. Compared player-height Chromium on unchanged original paths and collision.",
+  "nativeAssetSHA256": "a44a46cd472c11b2a37b78fbdeda7a6908b6e754af8f4a458a150fb395c0f2f5",
+  "routeProbeSamples": 1929,
+  "canonicalPortraitMatches": true,
+  "geometryTest": {
+    "rooms": {
+      "cornerWorkRooms": 3,
+      "backDepth": 0.625,
+      "maxProjection": 0.166,
+      "insetPottery": 3,
+      "originalOpeningsKept": true
+    },
+    "dispatch": {
+      "lowerDispatchHatch": true,
+      "aperture": 3.38,
+      "width": 3.38,
+      "backDepth": 0.637,
+      "recessedParcels": 3,
+      "untouchedDoor": true
+    },
+    "clear": 413,
+    "depth": 8,
+    "seats": {
+      "vacant6-corner": {
+        "eye": [
+          -99.2824855787278,
+          1.756,
+          -0.2824855787278
+        ],
+        "aim": [
+          -105.73,
+          3.12,
+          -6.73
+        ],
+        "f": 64,
+        "ground": 0.0560000017285347,
+        "source": "ZIP_|_Main_Street_measured_section"
+      },
+      "w334-smith-southeast": {
+        "eye": [
+          -56.83,
+          1.7120000001043083,
+          25.6
+        ],
+        "aim": [
+          -59.04,
+          3.12,
+          19.44
+        ],
+        "f": 64,
+        "ground": 0.012000000104308128,
+        "source": "source_ground_plane_and_added_circulation"
+      },
+      "range-in": {
+        "eye": [
+          -36,
+          1.7,
+          64
+        ],
+        "aim": [
+          -36,
+          2.7,
+          46
+        ],
+        "f": 60,
+        "ground": 0.04100000113248825,
+        "source": "green_footprint_with_pedestrian_square_and_curbs_1"
+      }
+    }
+  },
+  "scene": {
+    "zip": {
+      "cornerWorkRooms": 3,
+      "backDepth": 0.625,
+      "maxProjection": 0.166,
+      "insetPottery": 3,
+      "originalOpeningsKept": true
+    },
+    "smith": {
+      "lowerDispatchHatch": true,
+      "aperture": 3.38,
+      "width": 3.38,
+      "backDepth": 0.637,
+      "recessedParcels": 3,
+      "untouchedDoor": true
+    }
+  },
+  "cameraSupport": {
+    "vacant6-corner": {
+      "eye": [
+        -99.2824855787278,
+        1.756,
+        -0.2824855787278
+      ],
+      "aim": [
+        -105.73,
+        3.12,
+        -6.73
+      ],
+      "f": 64,
+      "ground": 0.0560000017285347,
+      "source": "ZIP_|_Main_Street_measured_section"
+    },
+    "w334-smith-southeast": {
+      "eye": [
+        -56.83,
+        1.7120000001043083,
+        25.6
+      ],
+      "aim": [
+        -59.04,
+        3.12,
+        19.44
+      ],
+      "f": 64,
+      "ground": 0.012000000104308128,
+      "source": "source_ground_plane_and_added_circulation"
+    },
+    "range-in": {
+      "eye": [
+        -36,
+        1.7,
+        64
+      ],
+      "aim": [
+        -36,
+        2.7,
+        46
+      ],
+      "f": 60,
+      "ground": 0.04100000113248825,
+      "source": "green_footprint_with_pedestrian_square_and_curbs_1"
+    }
+  },
+  "frames": {
+    "vacant6-corner": {
+      "desktop": {
+        "beforeSHA256": "20684c50323ba73b2500a82f6751f796ad370e8cb958e2fa7a19e5f2402c1e0c",
+        "afterSHA256": "5ed86247732f953a3d612cee07501b03940118aa65e13ee06d92c67ad5c929cd",
+        "changedRgbPixels": 25483,
+        "exactRgbUnchanged": false,
+        "bounds": [
+          642,
+          8,
+          991,
+          512
+        ]
+      },
+      "portrait": {
+        "beforeSHA256": "2a6262aefa6b95e36125769c4efbac7e2d5ed3ed565bdcc1d11e290639f6f30f",
+        "afterSHA256": "219947f18348b6bcefbcd3b4c9db338aa3da07b368d00557628a6643b928795b",
+        "changedRgbPixels": 26334,
+        "exactRgbUnchanged": false,
+        "bounds": [
+          195,
+          31,
+          389,
+          530
+        ]
+      }
+    },
+    "w334-smith-southeast": {
+      "desktop": {
+        "beforeSHA256": "ea89e69090b0816e131674fb3bd760cb6ad706362efe132bd2a12727131f4038",
+        "afterSHA256": "f3518a28509a98d461208a82dc5b32e66634b023edde867df1932238b2faf368",
+        "changedRgbPixels": 59249,
+        "exactRgbUnchanged": false,
+        "bounds": [
+          307,
+          58,
+          795,
+          606
+        ]
+      },
+      "portrait": {
+        "beforeSHA256": "878d23a816c1826b4a9589042d0e9bcdb37da2785f19a222d4409164bbdf6c60",
+        "afterSHA256": "0f4261e7096f7b45bfa447c617071d5e48ab4015709421dcbdf0201bef180fc0",
+        "changedRgbPixels": 58515,
+        "exactRgbUnchanged": false,
+        "bounds": [
+          0,
+          88,
+          355,
+          609
+        ]
+      }
+    },
+    "range-in": {
+      "desktop": {
+        "beforeSHA256": "f3a3c8c920c205a3ff04186e3f993dbd3c9d6582f9c85924cea03fd120a0dd61",
+        "afterSHA256": "f3a3c8c920c205a3ff04186e3f993dbd3c9d6582f9c85924cea03fd120a0dd61",
+        "changedRgbPixels": 0,
+        "exactRgbUnchanged": true,
+        "bounds": null
+      },
+      "portrait": {
+        "beforeSHA256": "cf9ee4b4230ee1ee74cd534dceeb4d88bff6ee40c022dea6d1502b6c4b8015ff",
+        "afterSHA256": "cf9ee4b4230ee1ee74cd534dceeb4d88bff6ee40c022dea6d1502b6c4b8015ff",
+        "changedRgbPixels": 0,
+        "exactRgbUnchanged": true,
+        "bounds": null
+      }
+    }
+  },
+  "regrades": [
+    {
+      "lot": "W0b-LOT-06",
+      "facet": "south-east",
+      "key": "vacant6-corner",
+      "before": 4.2,
+      "after": 4.6,
+      "reason": "Three cut openings give the east return a vertical rhythm and show pottery storage at street height. Openings and depth hold up on phone; the abrupt forecourt turn and blank stretches remain."
+    },
+    {
+      "lot": "W0b-LOT-02",
+      "facet": "south-east",
+      "key": "w334-smith-southeast",
+      "before": null,
+      "after": 4.4,
+      "reason": "First verified corner seat. A broad inset timber parcel counter now cuts through the formerly blank south plinth. The east return remains visible at right, but tight angle and generic surrounding stone still dominate."
+    }
+  ],
+  "coverage": {
+    "total": 431,
+    "belowFive": 262,
+    "ungraded": 168,
+    "cleared": 1
+  }
+}
