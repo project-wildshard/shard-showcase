@@ -3220,3 +3220,9 @@ Add `&range-trial-verge` to the wider art preview. Meadow shading and
 120.5 m of discontinuous dry-laid stones and sedges tie the trial
 yard’s two outer edges into the southern landscape. Native paths,
 terrain geometry and yard equipment are unchanged.
+
+### Northern riding start hall
+Add `&north-course-start-hall` to the wider art preview. Staggered roof
+slates, wrought edges and a green copper ridge crown tie the start
+gantry to the Stable district's craft palette. All course timing,
+markers, the original gate opening and gameplay geometry remain unchanged.

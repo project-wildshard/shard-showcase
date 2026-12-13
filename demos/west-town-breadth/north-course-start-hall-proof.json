@@ -1,0 +1,38 @@
+{
+  "geometry": {
+    "sceneryOnly": true,
+    "originalGeometry": true,
+    "oldUpperBound": 6.954,
+    "recladSlots": 7,
+    "roofSlats": 96,
+    "copperCapPieces": 32,
+    "timerRetained": true,
+    "playOpeningChanged": false,
+    "retainedSignage": 44
+  },
+  "browser": {
+    "sceneryOnly": true,
+    "originalGeometry": true,
+    "oldUpperBound": 6.954,
+    "recladSlots": 7,
+    "roofSlats": 96,
+    "copperCapPieces": 32,
+    "timerRetained": true,
+    "playOpeningChanged": false
+  },
+  "routeSamples": 1929,
+  "frames": {
+    "before-north-course-start-chute.png": "5e3bfb7e8214b47b33948bee40d7142bcf119c74e7f0656242a2a743ac9c7f96",
+    "after-north-course-start-chute.png": "97609633d1b7e4d6f485d6a1022fa811e88ed47a2752ec18af5c5e396c8cf5fe",
+    "before-north-course-start-timed-start.png": "54b1897242a2a518f10f524436a1a17d87dcb522f28d002be1dab36f5a2ed64f",
+    "after-north-course-start-timed-start.png": "aa325e03ad1542ade037fcf16d882e7f6243cbbd2d810008feb5dd96201101d7",
+    "before-north-course-start-west-return.png": "ad928ecb65ad0a98573f1562ec0a667a81e05a24c9846e0f00a74b8e75fb66a9",
+    "after-north-course-start-west-return.png": "a35b1825fe70f8347fa374269b424e059666929605f7f0cbe3e5f8b02ef1a10c"
+  },
+  "comparison": "Same camera and original geometry; only the roof and original gantry material finishes are toggled. Timer, challenge markers, ground and track opening are unchanged.",
+  "changedPixelsOverThreeRGB": {
+    "chute": 7102,
+    "timed-start": 34416,
+    "west-return": 35165
+  }
+}
