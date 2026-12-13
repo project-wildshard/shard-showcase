@@ -1,0 +1,98 @@
+{
+  "scope": "Enterable art-preview chamber. Both thresholds use original native source; scoped walk-controller collisions and opening only.",
+  "routeReceiptUnchanged": true,
+  "nativeRouteSamples": 1929,
+  "desktopReceipt": {
+    "mask": {
+      "meshSlots": 12,
+      "materialCount": 12,
+      "frame": {
+        "x": -42.04,
+        "z": 25.92,
+        "span": 1.96,
+        "sill": 0.224,
+        "spring": 2.35,
+        "rise": 0.73
+      }
+    },
+    "room": {
+      "floor": 0.228,
+      "ceiling": 4.46,
+      "openDoorway": true
+    },
+    "bounds": {
+      "minX": -50.6,
+      "maxX": -41.96,
+      "minZ": 22.78,
+      "maxZ": 30.04
+    },
+    "props": "working pump, brass transmission, pressure branch, stocked shelves",
+    "nativeCollisionChanged": false
+  },
+  "geometryTest": {
+    "receipt": {
+      "mask": {
+        "meshSlots": 5,
+        "materialCount": 5,
+        "frame": {
+          "x": -42.04,
+          "z": 25.92,
+          "span": 1.96,
+          "sill": 0.224,
+          "spring": 2.35,
+          "rise": 0.73
+        }
+      },
+      "room": {
+        "floor": 0.228,
+        "ceiling": 4.46,
+        "openDoorway": true
+      },
+      "bounds": {
+        "minX": -50.6,
+        "maxX": -41.96,
+        "minZ": 22.78,
+        "maxZ": 30.04
+      },
+      "props": "working pump, brass transmission, pressure branch, stocked shelves",
+      "nativeCollisionChanged": false
+    },
+    "portalEntrance": [
+      -44.99800000000001,
+      25.92
+    ],
+    "controlReach": [
+      -44.99800000000001,
+      28.52300000000001
+    ],
+    "blockedAtPumpX": -46.094000000000015,
+    "returnedX": -41.6415,
+    "wallSamples": 5,
+    "closedShaftRadiansPerSecond": 0.23249999999999993
+  },
+  "chromiumKeyboard": {
+    "before": {
+      "x": -41.62,
+      "z": 25.92,
+      "yaw": -1.5707963267948966,
+      "pitch": 0,
+      "active": false,
+      "opened": true
+    },
+    "player": {
+      "x": -42.99,
+      "z": 25.92,
+      "y": 0.231,
+      "yaw": -1.5707963267948966,
+      "pitch": 0,
+      "active": true,
+      "opened": true
+    },
+    "operation": "keyboard crossed the Pump House threshold"
+  },
+  "captureSha256": {
+    "threshold": "d8827789150b1bc9295cb0a1c40e35adee1ced1ce4efe3af21a6b78d54d908c6",
+    "inside": "20f3e8a24e8456a1daf4cfffc029ea630053accfda594707fcc89d8cdc114de2",
+    "back-to-canal": "79b7bf79d6ce2251a075767f0f67c1b4c944fb205c5aabf72e3fc999ae0bbe98"
+  }
+}

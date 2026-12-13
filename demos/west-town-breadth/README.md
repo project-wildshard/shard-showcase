@@ -3072,3 +3072,18 @@ editable code. Native road geometry, collision and fog are not changed.
 Run `node demos/west-town-breadth/basin-catchment-test.mjs` to check
 native clearance, lateral continuity and tree-root support. For the
 wide review, use the original `skyline` and `beacon` shot paths.
+
+### W341: The Pump House machinery room
+
+Use the Watercourt preview query plus
+`&basin-catchment&pump-workroom&watercourt-play`. Choose **Walk the
+Watercourt** and move through the arch. The chamber is a full stone
+and timber interior with working benches, illuminated shelves, a running
+shaft and a throttle tied to the same sluice. Approach its control and
+press E. The west wall and machinery cannot be walked through. This is
+the art branch's scoped preview, not a live-game release.
+
+`pump-workroom-test.mjs` checks ingress, control reach, obstruction and
+egress against the native floor. `capture-pump-workroom.mjs` captures
+the doorway and inside from both directions, then uses desktop keyboard
+input to enter the room in Chromium.
