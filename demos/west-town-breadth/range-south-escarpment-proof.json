@@ -1,0 +1,48 @@
+{
+  "geometry": {
+    "sceneryOnly": true,
+    "x": [
+      -177,
+      78
+    ],
+    "z": [
+      247.98,
+      345
+    ],
+    "nativeLimitZ": 248,
+    "peak": 47.74,
+    "triangles": 41552,
+    "anchors": 159,
+    "nativeBelowGroundAnchors": 1446
+  },
+  "browser": {
+    "sceneryOnly": true,
+    "x": [
+      -177,
+      78
+    ],
+    "z": [
+      247.98,
+      345
+    ],
+    "nativeLimitZ": 248,
+    "peak": 47.74,
+    "triangles": 41552,
+    "anchors": 159
+  },
+  "routeSamples": 1929,
+  "frames": {
+    "before-range-ridge-threshold.png": "bf18954046702cb153e9b816193f22959a7e6e471febbee82890a97494486340",
+    "after-range-ridge-threshold.png": "e444c0535133f112345c3ae5f109f91539603ce875f7f3a34e740a0daf307011",
+    "before-range-ridge-south-walk.png": "cd3c15f80cf86041994c1bf9600a5eb08db5e1b716e26781f24e47d1bd6a6819",
+    "after-range-ridge-south-walk.png": "5fdf85c51e8f02fa015309667203687765472eb993f9dddd80632dc26987e283",
+    "before-range-ridge-whole-basin.png": "4434934916796b0db1f0437320e3db02a20f045a0f193f5130e132b592777d7c",
+    "after-range-ridge-whole-basin.png": "d46332133ef422b04d83b12cf06f921c917495e394eff9c9df44bdc492911558"
+  },
+  "comparison": "Same camera and original geometry; only the southern visual escarpment outside the native envelope is toggled.",
+  "changedPixelsOverThreeRGB": {
+    "threshold": 16383,
+    "south-walk": 9887,
+    "whole-basin": 47726
+  }
+}

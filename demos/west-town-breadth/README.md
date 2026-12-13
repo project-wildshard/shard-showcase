@@ -3165,3 +3165,10 @@ Add `&range-rain-gardens` to the wider art preview. Two shallow stone
 collectors, wet surfaces and rooted rushes carry the Watercourt motif
 out through the gate. Both footprints are tested beyond the full
 native route. This is a visual study, not a new collider or deployment.
+
+### South Range escarpment
+Add `&range-south-escarpment` to the wider art preview. A continuous
+weathered skyline and its wooded crown stand beyond the native ground
+edge at z=248. The model, shade and seeded root placement can be edited
+in the Three.js source. No original ground, route, collision or live
+deployment is changed.
