@@ -2840,3 +2840,9 @@ See `east-yard-eaves-proof.json` for the matched walking-height review.
 Enable `&stable-hay-receiving` on the West Town walkthrough with `&stable-trade-base&stable-hay-loft&arrival-workshop-masses&two-trade-rear-walls`. Compare `stable-rear-face`, `ward-26-west`, and `stable26-north-west-return` at supported eye height. The south Stable bay retains its original opening and becomes a two-leaf hay door with recessed vent bars. Three arched bays and a corbelled timber sill replace the upper west weighing-room face; both lower openings, the roof and the public cartway stay in place.
 
 `stable-hay-receiving.mjs` is the editable geometry source. `node demos/west-town-breadth/stable-hay-receiving-test.mjs` uses the tracked baseline GLB and the repository's Three.js dependency to verify recess, corbel, clearance and native-ground evidence. The matched frame hashes and regrades are in `stable-hay-receiving-proof.json`. No scene exports, screenshots or asset binaries are required to reproduce the change.
+
+### W323: South Cross craft fronts
+
+Enable `&south-cross-craft-fronts` with `&south-cross&south-trade-masses&south-court-trade-faces&kiln-north-workbase&corner-work-edges`. The north entrances retain their measured opening, arch and sill. The sawyer has a timber grille above the split door; the kiln has an iron louvre head. The road surface uses worn setts that grade into larger work flags, with a shaded drainage course instead of another raised strip. The source ground and collision shapes are not changed.
+
+Use `lot-36-north-east`, `lot-37-north-west`, `audit-kilnhouse-northeast` and the West Gate control. `node demos/west-town-breadth/south-cross-craft-fronts-test.mjs` tests fitted placement and preserved surrounds against the tracked GLB. `south-cross-craft-fronts-proof.json` contains the exact browser evidence and regrades.

@@ -166,7 +166,7 @@ function archRing(d,center,foot,r,body,t,baseTone,seed){
   d.add('limestone',prism(path,-.06,i===7?.146:.108+.017*R(seed+i*11)),baseTone.clone().multiplyScalar(.84+.29*R(seed+i*12)),t);
  }
 }
-function frontWall(d,w,h,t,s,{doors=true,back=false,short=false,shop=null,foundation=null,serviceFace=null,baseY=0,bandBreak=null,workyardBase=null}={}){
+function frontWall(d,w,h,t,s,{doors=true,back=false,short=false,shop=null,foundation=null,serviceFace=null,baseY=0,bandBreak=null,workyardBase=null,craftEntrance=null}={}){
  const plaster=C(s.wall),base=C(s.base),oak=C(s.oak),trim=C(s.trim),door=C(s.door),dim=C('#242a25');
  const windowW=short?1.09:1.15,windowH=1.62,doorR=.90,doorFoot=1.74;
  const windows=[];
@@ -220,15 +220,21 @@ function frontWall(d,w,h,t,s,{doors=true,back=false,short=false,shop=null,founda
   }
  }
  if(doors){
-  d.add('oak',prism(doorPoly,-.344,-.208),door,t);
-  archRing(d,0,doorFoot,doorR,.30,t,base.clone().lerp(trim,.39),s.id*10);
-  const n=13,panel=doorR*2/n;
-  for(let i=0;i<n;i++){
-   const x=(i+.5)*panel-doorR,arc=doorFoot+Math.sqrt(Math.max(.01,doorR*doorR-x*x))-.036;
-   frameBox('oak',panel-.014,arc-.081,.056,x,(arc+.081)/2,-.163,door.clone().multiplyScalar(.81+.30*R(s.id*19+i*24)));
+  if(craftEntrance){
+   d.reserveShadingSeeds(1);
+   archRing(d,0,doorFoot,doorR,.30,t,base.clone().lerp(trim,.39),s.id*10);
+   d.preserveShading(q=>q.reserveShadingSeeds(16),()=>craftEntrance({d,t,doorPoly,radius:doorR,spring:doorFoot,prism}));
+  }else{
+   d.add('oak',prism(doorPoly,-.344,-.208),door,t);
+   archRing(d,0,doorFoot,doorR,.30,t,base.clone().lerp(trim,.39),s.id*10);
+   const n=13,panel=doorR*2/n;
+   for(let i=0;i<n;i++){
+    const x=(i+.5)*panel-doorR,arc=doorFoot+Math.sqrt(Math.max(.01,doorR*doorR-x*x))-.036;
+    frameBox('oak',panel-.014,arc-.081,.056,x,(arc+.081)/2,-.163,door.clone().multiplyScalar(.81+.30*R(s.id*19+i*24)));
+   }
+   for(const y of [.73,1.26])frameBox('iron',1.75,.058,.033,0,y,-.112,C('#4b483c'));
+   frameBox('iron',.063,.11,.071,.31,1.10,-.095,C('#a48a61'));
   }
-  for(const y of [.73,1.26])frameBox('iron',1.75,.058,.033,0,y,-.112,C('#4b483c'));
-  frameBox('iron',.063,.11,.071,.31,1.10,-.095,C('#a48a61'));
   frameBox('limestone',2.23,.078,.530,0,.049,-.015,base.clone().lerp(trim,.4));
  }
  for(const p of windows){

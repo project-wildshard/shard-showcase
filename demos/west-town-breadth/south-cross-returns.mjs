@@ -1,3 +1,4 @@
+import {buildCraftEntrance} from './south-cross-craft-fronts.mjs';
 import {fitSawyerDryingReturn} from "./south-cross-working-returns.mjs";
 import {kilnLoadingScreen} from "./kiln-south-loading-screen.mjs";
 import {sculptKilnEastButtresses} from './kiln-east-buttresses.mjs';
@@ -52,7 +53,7 @@ function finishCorner(d,s,edge,w,t){
   for(let i=0;i<3;i++)box('iron',x,1.10+i*1.58,.143,.141,.051,.111,metal);
  }
 }
-export function rebuildSouthCrossReturns({scene,base,lots,floorY,sawyerNorth=false,tradeEaveBearings=false,southCourtWorkshops=false,sealTrade=false,kilnEastButtresses=false,kilnSouthLoading=false,southCrossWorkingReturns=false,kilnNorthBase=false}){
+export function rebuildSouthCrossReturns({scene,base,lots,floorY,sawyerNorth=false,tradeEaveBearings=false,southCourtWorkshops=false,sealTrade=false,kilnEastButtresses=false,kilnSouthLoading=false,southCrossWorkingReturns=false,kilnNorthBase=false,craftFronts=false}){
  const hidden=new Map();
  base.traverse(o=>{
   if(!o.isMesh)return;
@@ -65,14 +66,18 @@ export function rebuildSouthCrossReturns({scene,base,lots,floorY,sawyerNorth=fal
   const l=lots[s.id-1];
   if(!l||l.kind!=='house')throw Error('Unexpected South Cross placement');
   const d=drafter(),ret=[];
+  let entrance=null;
+  const northWall=craftFronts?(m,u,h,t0,plan,opt)=>frontWall(m,u,h,t0,plan,{...opt,craftEntrance:typeof m.preserveShading==="function"?q=>{entrance=buildCraftEntrance({...q,lot:s.id});return entrance;}:null}):frontWall;
   for(const [edge,yaw,x,z,w] of face(l)){
    const t=new T.Matrix4().makeRotationY(yaw).setPosition(x,0,z);
    if(sawyerNorth&&s.id===36&&edge==='north'){
-    ret.push({edge,originalFront:[x,z],width:w,originalCenterDoor:true,wing:sawyerNorthWing({d,t,w,h:l.h,s,prism,frontWall})});
+    const wing=sawyerNorthWing({d,t,w,h:l.h,s,prism,frontWall:northWall});
+    ret.push({edge,originalFront:[x,z],width:w,originalCenterDoor:true,wing,...(entrance?{entrance}:{})});
     continue;
    }
    if(southCourtWorkshops&&s.id===37&&edge==='north'){
-    ret.push({edge,originalFront:[x,z],width:w,originalCenterDoor:true,production:setKilnClerestory({d,t,w,h:l.h,s,frontWall,prism,sealTrade,lowerWorkbase:kilnNorthBase?kilnNorthWorkbase({d,t,w,s,prism}):null})});
+    const production=setKilnClerestory({d,t,w,h:l.h,s,frontWall:northWall,prism,sealTrade,lowerWorkbase:kilnNorthBase?kilnNorthWorkbase({d,t,w,s,prism}):null});
+    ret.push({edge,originalFront:[x,z],width:w,originalCenterDoor:true,production,...(entrance?{entrance}:{})});
     continue;
    }
    if(kilnEastButtresses&&s.id===37&&edge==='east'){

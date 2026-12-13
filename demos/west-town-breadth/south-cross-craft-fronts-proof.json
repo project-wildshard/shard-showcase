@@ -1,0 +1,623 @@
+{
+  "scope": "Joined worn setts to the two North South Cross work aprons with a shallow visual gutter; fitted distinct closed vented leaves inside both unchanged entrances. Matched walking-height staged Chromium; no playable deployment.",
+  "nativeAssetSHA256": "a44a46cd472c11b2a37b78fbdeda7a6908b6e754af8f4a458a150fb395c0f2f5",
+  "routeProbeSamples": 1929,
+  "canonicalPortraitMatches": true,
+  "geometryTest": {
+    "court": {
+      "scope": [
+        [
+          -77.8,
+          -0.13,
+          28.8
+        ],
+        [
+          -53.1,
+          0.24,
+          36.22
+        ]
+      ],
+      "receivers": [
+        [
+          "source_ground_plane_and_added_circulation",
+          "TOWN_|_source_ground_plane_and_added_circulation"
+        ],
+        [
+          "source_ground_plane_and_added_circulation_2",
+          "TOWN_|_source_ground_plane_and_added_circulation"
+        ],
+        [
+          "Rebuilt block road",
+          "Work edges: Sailmaker folded corner and South Cross apron"
+        ]
+      ],
+      "samples": 256,
+      "heightRange": [
+        0.012000000104308128,
+        0.07199999690055858
+      ],
+      "materialOnly": true,
+      "collisionChanged": false
+    },
+    "geometry": [
+      {
+        "lot": 36,
+        "entrance": {
+          "lot": 36,
+          "doorRadius": 0.9,
+          "rebuiltLeaves": 2,
+          "vent": "timber grille",
+          "backingDepth": 0.49,
+          "originalSillAndRing": true,
+          "collisionChanged": false
+        },
+        "panels": [
+          {
+            "x": -0.72,
+            "y": 0.43,
+            "depth": 0.15050155639648466,
+            "before": 0.13499862670898466
+          },
+          {
+            "x": -0.72,
+            "y": 0.64,
+            "depth": 0.26552230834960966,
+            "before": 0.13499862670898466
+          },
+          {
+            "x": -0.72,
+            "y": 1.28,
+            "depth": 0.26552230834960966,
+            "before": 0.09550125122070341
+          },
+          {
+            "x": -0.49,
+            "y": 0.43,
+            "depth": 0.15050155639648466,
+            "before": 0.20800048828125028
+          },
+          {
+            "x": -0.49,
+            "y": 0.64,
+            "depth": 0.27194244384765653,
+            "before": 0.20800048828125028
+          },
+          {
+            "x": -0.49,
+            "y": 1.28,
+            "depth": 0.27194244384765653,
+            "before": 0.09550125122070341
+          },
+          {
+            "x": -0.29,
+            "y": 0.43,
+            "depth": 0.26392013549804716,
+            "before": 0.13499862670898466
+          },
+          {
+            "x": -0.29,
+            "y": 0.64,
+            "depth": 0.26392013549804716,
+            "before": 0.13499862670898466
+          },
+          {
+            "x": -0.29,
+            "y": 1.28,
+            "depth": 0.16500122070312528,
+            "before": 0.09550125122070341
+          },
+          {
+            "x": 0.29,
+            "y": 0.43,
+            "depth": 0.26406890869140653,
+            "before": 0.13499862670898466
+          },
+          {
+            "x": 0.29,
+            "y": 0.64,
+            "depth": 0.26406890869140653,
+            "before": 0.13499862670898466
+          },
+          {
+            "x": 0.29,
+            "y": 1.28,
+            "depth": 0.16500122070312528,
+            "before": 0.09550125122070341
+          },
+          {
+            "x": 0.49,
+            "y": 0.43,
+            "depth": 0.15050155639648466,
+            "before": 0.20800048828125028
+          },
+          {
+            "x": 0.49,
+            "y": 0.64,
+            "depth": 0.27196151733398466,
+            "before": 0.20800048828125028
+          },
+          {
+            "x": 0.49,
+            "y": 1.28,
+            "depth": 0.27196151733398466,
+            "before": 0.09550125122070341
+          },
+          {
+            "x": 0.72,
+            "y": 0.43,
+            "depth": 0.15050155639648466,
+            "before": 0.13499862670898466
+          },
+          {
+            "x": 0.72,
+            "y": 0.64,
+            "depth": 0.26536590576171903,
+            "before": 0.13499862670898466
+          },
+          {
+            "x": 0.72,
+            "y": 1.28,
+            "depth": 0.26536590576171903,
+            "before": 0.09550125122070341
+          }
+        ],
+        "unchanged": [
+          [
+            0,
+            0.057,
+            1.2500003051757815
+          ],
+          [
+            -1.052,
+            1.85,
+            1.3886111450195315
+          ],
+          [
+            1.052,
+            1.85,
+            1.381618804931641
+          ],
+          [
+            -0.8,
+            2.3,
+            1.3772357177734378
+          ],
+          [
+            0.8,
+            2.3,
+            1.378006286621094
+          ],
+          [
+            -1.35,
+            2.45,
+            1.5060008239746097
+          ],
+          [
+            1.39,
+            2.78,
+            1.5060008239746097
+          ]
+        ]
+      },
+      {
+        "lot": 37,
+        "entrance": {
+          "lot": 37,
+          "doorRadius": 0.9,
+          "rebuiltLeaves": 2,
+          "vent": "iron louvres",
+          "backingDepth": 0.49,
+          "originalSillAndRing": true,
+          "collisionChanged": false
+        },
+        "panels": [
+          {
+            "x": -0.72,
+            "y": 0.43,
+            "depth": 0.4899981689453128,
+            "before": 0.13499862670898466
+          },
+          {
+            "x": -0.72,
+            "y": 0.64,
+            "depth": 0.4899981689453128,
+            "before": 0.13499862670898466
+          },
+          {
+            "x": -0.72,
+            "y": 1.28,
+            "depth": 0.15050155639648466,
+            "before": 0.09550125122070341
+          },
+          {
+            "x": -0.49,
+            "y": 0.43,
+            "depth": 0.4899981689453128,
+            "before": 0.20800048828125028
+          },
+          {
+            "x": -0.49,
+            "y": 0.64,
+            "depth": 0.16483910710584126,
+            "before": 0.20800048828125028
+          },
+          {
+            "x": -0.49,
+            "y": 1.28,
+            "depth": 0.15050155639648466,
+            "before": 0.09550125122070341
+          },
+          {
+            "x": -0.29,
+            "y": 0.43,
+            "depth": 0.16520280425866218,
+            "before": 0.13499862670898466
+          },
+          {
+            "x": -0.29,
+            "y": 0.64,
+            "depth": 0.26392013549804716,
+            "before": 0.13499862670898466
+          },
+          {
+            "x": -0.29,
+            "y": 1.28,
+            "depth": 0.26392013549804716,
+            "before": 0.09550125122070341
+          },
+          {
+            "x": 0.29,
+            "y": 0.43,
+            "depth": 0.16520392564986963,
+            "before": 0.13499862670898466
+          },
+          {
+            "x": 0.29,
+            "y": 0.64,
+            "depth": 0.2627795410156253,
+            "before": 0.13499862670898466
+          },
+          {
+            "x": 0.29,
+            "y": 1.28,
+            "depth": 0.2627795410156253,
+            "before": 0.09550125122070341
+          },
+          {
+            "x": 0.49,
+            "y": 0.43,
+            "depth": 0.27196151733398466,
+            "before": 0.20800048828125028
+          },
+          {
+            "x": 0.49,
+            "y": 0.64,
+            "depth": 0.1648392785097812,
+            "before": 0.20800048828125028
+          },
+          {
+            "x": 0.49,
+            "y": 1.28,
+            "depth": 0.15050155639648466,
+            "before": 0.09550125122070341
+          },
+          {
+            "x": 0.72,
+            "y": 0.43,
+            "depth": 0.26536590576171903,
+            "before": 0.13499862670898466
+          },
+          {
+            "x": 0.72,
+            "y": 0.64,
+            "depth": 0.26536590576171903,
+            "before": 0.13499862670898466
+          },
+          {
+            "x": 0.72,
+            "y": 1.28,
+            "depth": 0.15050155639648466,
+            "before": 0.09550125122070341
+          }
+        ],
+        "unchanged": [
+          [
+            0,
+            0.057,
+            1.2500003051757815
+          ],
+          [
+            -1.052,
+            1.85,
+            1.3762248229980472
+          ],
+          [
+            1.052,
+            1.85,
+            1.3902171325683597
+          ],
+          [
+            -0.8,
+            2.3,
+            1.3830645751953128
+          ],
+          [
+            0.8,
+            2.3,
+            1.3823779296875003
+          ],
+          [
+            -1.35,
+            2.45,
+            1.5060008239746097
+          ],
+          [
+            1.39,
+            2.78,
+            1.5060008239746097
+          ]
+        ]
+      }
+    ],
+    "cameraSupport": {
+      "lot-36-north-east": {
+        "eye": [
+          -59.74619661578395,
+          1.712000000104308,
+          27.818774541671644
+        ],
+        "aim": [
+          -64.73,
+          3.12,
+          35.73
+        ],
+        "f": 64,
+        "ground": 0.012000000104308128
+      },
+      "lot-37-north-west": {
+        "eye": [
+          -70.5083618254432,
+          1.712000000104308,
+          28.0733329828988
+        ],
+        "aim": [
+          -65.27,
+          3.12,
+          35.73
+        ],
+        "f": 64,
+        "ground": 0.012000000104308128
+      },
+      "audit-kilnhouse-northeast": {
+        "eye": [
+          -51.58,
+          1.7719999969005586,
+          32.8
+        ],
+        "aim": [
+          -54.78,
+          4.57,
+          36.03
+        ],
+        "f": 70,
+        "ground": 0.07199999690055858
+      },
+      "w319-west-gate-outside": {
+        "eye": [
+          -147.8,
+          1.7560000017285347,
+          -2.7
+        ],
+        "aim": [
+          -128,
+          3.8,
+          0.5
+        ],
+        "f": 56,
+        "ground": 0.0560000017285347
+      }
+    },
+    "nativeVisualDonorsUnchanged": true
+  },
+  "scene": {
+    "craftCourt": {
+      "scope": [
+        [
+          -77.8,
+          -0.13,
+          28.8
+        ],
+        [
+          -53.1,
+          0.24,
+          36.22
+        ]
+      ],
+      "receivers": [
+        [
+          "source_ground_plane_and_added_circulation",
+          "TOWN_|_source_ground_plane_and_added_circulation"
+        ],
+        [
+          "source_ground_plane_and_added_circulation_2",
+          "TOWN_|_source_ground_plane_and_added_circulation"
+        ],
+        [
+          "Rebuilt block road",
+          "Range watercourt, five lots and fitted stone gutters"
+        ],
+        [
+          "Rebuilt block road",
+          "Outer west promenade and East Gate footway"
+        ],
+        [
+          "Rebuilt block road",
+          "Grounded grit yards with worn freestone paths"
+        ],
+        [
+          "Rebuilt block road",
+          "Repair threshold seams and bare verge junctions on existing streets"
+        ],
+        [
+          "Rebuilt block road",
+          "Repair threshold seams and bare verge junctions on existing streets"
+        ],
+        [
+          "Rebuilt block road",
+          "Work edges: Sailmaker folded corner and South Cross apron"
+        ],
+        [
+          "Rebuilt block road",
+          "Repair threshold seams and bare verge junctions on existing streets"
+        ]
+      ],
+      "samples": 256,
+      "heightRange": [
+        0.012000000104308128,
+        0.07199999690055858
+      ],
+      "materialOnly": true,
+      "collisionChanged": false
+    },
+    "doors": {
+      "36": {
+        "lot": 36,
+        "doorRadius": 0.9,
+        "rebuiltLeaves": 2,
+        "vent": "timber grille",
+        "backingDepth": 0.49,
+        "originalSillAndRing": true,
+        "collisionChanged": false
+      },
+      "37": {
+        "lot": 37,
+        "doorRadius": 0.9,
+        "rebuiltLeaves": 2,
+        "vent": "iron louvres",
+        "backingDepth": 0.49,
+        "originalSillAndRing": true,
+        "collisionChanged": false
+      }
+    }
+  },
+  "frames": {
+    "lot-36-north-east": {
+      "desktop": {
+        "beforeSHA256": "7c0940436a7817b1f9d06ef10baa3ba26c207406f3b4db63de8e6292e37d3dd6",
+        "afterSHA256": "990f9ff10c2cbc5024a1046e2f5a12b62a81119948d50858d3f9aaf64c48d23a",
+        "changedRgbPixels": 239678,
+        "exactRgbUnchanged": false,
+        "bounds": [
+          0,
+          378,
+          1279,
+          739
+        ]
+      },
+      "portrait": {
+        "beforeSHA256": "2f3287132d90e396e97dd7c011676bb0ff04f9436f6eb23faca33fd76649064e",
+        "afterSHA256": "099411085312d20c240dd859a6a209f38a9686d147a29181ed505a5e84cdf17f",
+        "changedRgbPixels": 66385,
+        "exactRgbUnchanged": false,
+        "bounds": [
+          0,
+          556,
+          389,
+          759
+        ]
+      }
+    },
+    "lot-37-north-west": {
+      "desktop": {
+        "beforeSHA256": "e9b62a6a8b5fb7d126a4b7b548eb13f004a3f0c67deb66da3616340ef51ceb05",
+        "afterSHA256": "ae4f71f27e0b8f2e3296198f0359ff82990484d24243cc36ffbcd9d7c71cfc55",
+        "changedRgbPixels": 240792,
+        "exactRgbUnchanged": false,
+        "bounds": [
+          0,
+          375,
+          1279,
+          739
+        ]
+      },
+      "portrait": {
+        "beforeSHA256": "9f00168295e3db5aa0106619550acc6a65ecca9ab0bc416f47ed199a01297fa0",
+        "afterSHA256": "ade52b6ec71bdfdc1d195b6bc47fc22d8b8252d33bd2fa935f8a2bc9fd5edc58",
+        "changedRgbPixels": 65201,
+        "exactRgbUnchanged": false,
+        "bounds": [
+          0,
+          557,
+          389,
+          759
+        ]
+      }
+    },
+    "audit-kilnhouse-northeast": {
+      "desktop": {
+        "beforeSHA256": "2c9a2fd9b410781d1f805d0134c5299a7fd840aa5e27cea6a8c631f5467b3869",
+        "afterSHA256": "a3b8d26c4c10ba35ea5ffaf1428db29cfbf6dd2634b62e6b11be73bac18c388f",
+        "changedRgbPixels": 5607,
+        "exactRgbUnchanged": false,
+        "bounds": [
+          796,
+          621,
+          1092,
+          739
+        ]
+      },
+      "portrait": {
+        "beforeSHA256": "9ed3d462531c927c5a8e973eb7cfc18ebd7dc27f230c5b26835b1ac9de54b6c2",
+        "afterSHA256": "9f85400140f09e30620625add83c9065268f9a28a363643e5100f7be68911bc1",
+        "changedRgbPixels": 2757,
+        "exactRgbUnchanged": false,
+        "bounds": [
+          355,
+          637,
+          389,
+          759
+        ]
+      }
+    },
+    "w319-west-gate-outside": {
+      "desktop": {
+        "beforeSHA256": "9a3edd2c701983546ba3bee9ada8c6f869fc963ba872b9c2990b350b3a30e3bc",
+        "afterSHA256": "9a3edd2c701983546ba3bee9ada8c6f869fc963ba872b9c2990b350b3a30e3bc",
+        "changedRgbPixels": 0,
+        "exactRgbUnchanged": true,
+        "bounds": null
+      },
+      "portrait": {
+        "beforeSHA256": "74b1756404fe29910b94f87eff5abca82d2a76d583c709b9760440c0ee851e94",
+        "afterSHA256": "74b1756404fe29910b94f87eff5abca82d2a76d583c709b9760440c0ee851e94",
+        "changedRgbPixels": 0,
+        "exactRgbUnchanged": true,
+        "bounds": null
+      }
+    }
+  },
+  "regrades": [
+    {
+      "lot": "W0b-LOT-36",
+      "facet": "north-east",
+      "key": "lot-36-north-east",
+      "before": 4.2,
+      "after": 4.6,
+      "reason": "The pale edge stripe no longer divides the paving from the apron. The sawyer door has a timber grille and split leaves, although the portrait crop centers the old corner, not the door."
+    },
+    {
+      "lot": "W0b-LOT-37",
+      "facet": "north-west",
+      "key": "lot-37-north-west",
+      "before": 4.2,
+      "after": 4.6,
+      "reason": "Worn setts carry across both frontages and the narrower kiln door reads as a separate iron-ventilated entrance. The upper wall and narrow building gap are still flat or repetitive."
+    }
+  ],
+  "coverage": {
+    "total": 431,
+    "belowFive": 260,
+    "ungraded": 170,
+    "cleared": 1
+  }
+}
