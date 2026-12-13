@@ -1,0 +1,58 @@
+{
+  "geometry": {
+    "sceneryOnly": true,
+    "nativeRailMeshes": 210,
+    "nativeMaterialSlots": 3,
+    "piers": [
+      [
+        -42.812,
+        -72.08
+      ],
+      [
+        -29.224,
+        -72.08
+      ]
+    ],
+    "stones": 42,
+    "protectedRouteInterval": [
+      -42,
+      -30
+    ],
+    "probes": 1216
+  },
+  "browser": {
+    "sceneryOnly": true,
+    "nativeRailMeshes": 210,
+    "nativeMaterialSlots": 3,
+    "piers": [
+      [
+        -42.812,
+        -72.08
+      ],
+      [
+        -29.224,
+        -72.08
+      ]
+    ],
+    "stones": 42,
+    "protectedRouteInterval": [
+      -42,
+      -30
+    ]
+  },
+  "routeSamples": 1929,
+  "frames": {
+    "before-stable-threshold-open-gate.png": "c450a0354e32366d31a6b25cbf18151467ebf6255df4992437461a5f6c02c160",
+    "after-stable-threshold-open-gate.png": "4f2d253edaadd0e14cd1ba6e358e9fbe7a491e4d872e90ee01614c726a5c21d5",
+    "before-stable-threshold-paddock-facing-town.png": "a43d0ea12d9d71866c9346821843f173ba246f3ab7d9737e9d0cfbfe4c4b5379",
+    "after-stable-threshold-paddock-facing-town.png": "a036f8c0eb53ced2a2f24e5666a9e40674379319239e92d261d6940a2861a340",
+    "before-stable-threshold-timber-siding.png": "136675f13af2c6c31803056f1f6f626eee3084afd9189d1b7a4b093efb590780",
+    "after-stable-threshold-timber-siding.png": "ff98e1e49bbaec2c903124d39513fd9d9b60bc4c6b71f7980af4de8b79a896ca"
+  },
+  "comparison": "Same camera and original geometry; only the hand-set piers and the native rail dressing are toggled. The central lane and fence geometry remain unchanged.",
+  "changedPixelsOverThreeRGB": {
+    "open-gate": 26811,
+    "paddock-facing-town": 20170,
+    "timber-siding": 49844
+  }
+}

@@ -3202,3 +3202,9 @@ Add `&range-trial-fabric` to the wider art preview. The exercise yard has
 worked flagstones, iron and brass trim, oak ramps and reinforced sides.
 Its original equipment and 24 m ramp retain their original collision
 and geometry. The change is render-only.
+
+### North paddock threshold
+Add `&stable-paddock-threshold` to the wider art preview. Hand-set ashlar
+piers mark the edge of the original stable-to-paddock lane. The native
+wooden rail meshes retain their dimensions and use a weathered wood
+surface. No original route or collision is changed.
