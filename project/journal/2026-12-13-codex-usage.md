@@ -23,3 +23,6 @@ need to do something ismilar for measuring astra & sol codex sessions"*.
   spend explains and the rest is "(not in rollouts)".
 - Dollars and meter disagree by room (Driftwood $52 = 6.8%, Signal Dunes
   $58 = 2.8%), so the docs show both rather than pick one.
+
+- Later the same day (A48): CS1 in the stats plan now also covers the
+  Mac mini's Codex, which `--save` picks up there.
