@@ -1,3 +1,4 @@
+import {stableWestHayGallery} from './stable-hay-receiving.mjs';
 import {buildStableFootwall} from './service-frontage-joins.mjs';
 import {buildRearTradeUpper} from './two-trade-rear-walls.mjs';
 import {buildStableBearings} from './stable-bearing-walls.mjs';
@@ -229,7 +230,7 @@ function workyardGround(d,floorY,replaceRearSetts){
  }
  return sections;
 }
-export function renovateStableYard({scene,base,lots,floorY,replaceRearSetts=false,fittedEastRoofs=false,coachLoft=false,tradeBase=false,frontagePlinths=false,twoServiceFaces=false,hayLoft=false,coachCheeks=false,stableParkWorkfloors=false,arrivalWorkshopMasses=false,farrierAndZip=false,westVentilation=false,roofHallsEnabled=false,bearingWalls=false,twoTradeRearWalls=false,serviceFrontageJoins=false}){
+export function renovateStableYard({scene,base,lots,floorY,replaceRearSetts=false,fittedEastRoofs=false,coachLoft=false,tradeBase=false,frontagePlinths=false,twoServiceFaces=false,hayLoft=false,coachCheeks=false,stableParkWorkfloors=false,arrivalWorkshopMasses=false,farrierAndZip=false,westVentilation=false,roofHallsEnabled=false,bearingWalls=false,twoTradeRearWalls=false,serviceFrontageJoins=false,hayReceiving=false}){
  const bearingFaces=[];
  const plinths=[],serviceFaces=[],hayFaces=[],cheekReceipts=[],workfloorReceipts=[];
  const picked=new Set(yards.map(s=>s.id)),lookup=new Map(),hidden=[],proof=[],back=[],roofFits=[],tradeFaces=[];
@@ -250,7 +251,7 @@ export function renovateStableYard({scene,base,lots,floorY,replaceRearSetts=fals
   const rear=Math.abs(g.x+19)<.04,ww=rear?b.max.x-b.min.x:b.max.z-b.min.z;
   const t=new T.Matrix4().makeRotationY(rear?0:-Math.PI/2).setPosition(rear?g.x:b.min.x,0,rear?b.max.z:g.z);
   const workBay=rear&&arrivalWorkshopMasses?d.preserveShading(count=>knownStable(count,t,'rear',ww,b.max.y),
-   ()=>stableWorkBay({d,t,w:ww,h:b.max.y,prism,surf})):null;
+   ()=>stableWorkBay({d,t,w:ww,h:b.max.y,prism,surf,hayReceiving})):null;
   const westWall=!rear&&westVentilation?d.preserveShading(count=>knownStable(count,t,'west',ww,b.max.y),
    ()=>buildStableWestVentilation({d,t,w:ww,h:b.max.y,prism,surf})):null;
   if(!workBay&&!westWall)knownStable(d,t,rear?'rear':'west',ww,b.max.y);
@@ -270,7 +271,10 @@ export function renovateStableYard({scene,base,lots,floorY,replaceRearSetts=fals
    else if(stableParkWorkfloors&&s.id===22&&face==='south')workfloorReceipts.push(buildStableParkWorkfloor({d,t,w:ww,h:l.h,s,frontWall,prism}));
    else if(tradeBase&&s.id===26&&['south','west'].includes(face))tradeFaces.push(twoTradeRearWalls?
     d.preserveShading(count=>tradeWall(count,ww,l.h,t,s,face,prism),()=>tradeWall(d,ww,l.h,t,s,face,prism,
-      args=>buildRearTradeUpper({...args,surf,id:26}))) : tradeWall(d,ww,l.h,t,s,face,prism));
+      args=>{
+       const old=q=>buildRearTradeUpper({...args,d:q,surf,id:26});
+       return hayReceiving&&face==='west'?d.preserveShading(old,()=>stableWestHayGallery({...args,surf})):old(d);
+     })) : tradeWall(d,ww,l.h,t,s,face,prism));
    else frontWall(d,ww,l.h,t,s,{doors:face==='north'||face==='south',short:face==='east'||face==='west',back:face==='north'});
   }
   const {fittedHips}=roof(d,{...s,seatChimney:true,fitHipEdges:(fittedEastRoofs&&s.id===26)||(coachLoft&&s.id===22)},l.h,w,k,new T.Matrix4().makeTranslation(cx,0,cz));

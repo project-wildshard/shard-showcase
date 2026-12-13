@@ -1,0 +1,355 @@
+{
+  "scope": "Recessed three arched openings and their projecting loading gallery into the west weighing room, and replaced the south stable shutter with a split ventilated door. Matched walking-height staged Chromium; no playable deployment.",
+  "nativeAssetSHA256": "a44a46cd472c11b2a37b78fbdeda7a6908b6e754af8f4a458a150fb395c0f2f5",
+  "routeProbeSamples": 1929,
+  "canonicalPortraitMatches": true,
+  "geometryTest": {
+    "west": {
+      "lot": 26,
+      "face": "west",
+      "apertures": 3,
+      "recess": 0.346,
+      "corbels": 4,
+      "projection": 0.539,
+      "minimumSocket": 3.26,
+      "retainedLowerOpenings": 2,
+      "retainedRoof": true
+    },
+    "rear": {
+      "doors": 2,
+      "recess": 0.375,
+      "ventBars": 13,
+      "planks": 30,
+      "closed": true
+    },
+    "cameraSupport": {
+      "stable-rear-face": {
+        "eye": [
+          -22.2,
+          1.7,
+          -35.35
+        ],
+        "aim": [
+          -19.8,
+          2.84,
+          -38.7
+        ],
+        "f": 64,
+        "ground": 0.012000000104308128
+      },
+      "stable26-north-west-return": {
+        "eye": [
+          -35.05,
+          1.772,
+          -35.14
+        ],
+        "aim": [
+          -28.12,
+          3.78,
+          -30.68
+        ],
+        "f": 71,
+        "ground": 0.05000000074505817
+      },
+      "ward-26-west": {
+        "eye": [
+          -40.5,
+          1.7500000007450582,
+          -25.5
+        ],
+        "aim": [
+          -30,
+          2.2800000000000002,
+          -25.5
+        ],
+        "f": 66,
+        "ground": 0.05000000074505817
+      },
+      "w319-west-gate-outside": {
+        "eye": [
+          -147.8,
+          1.7560000017285347,
+          -2.7
+        ],
+        "aim": [
+          -128,
+          3.8,
+          0.5
+        ],
+        "f": 56,
+        "ground": 0.0560000017285347
+      }
+    },
+    "westRecessRays": [
+      -29.253999710083008,
+      -29.253999710083008,
+      -29.253999710083008,
+      -29.253999710083008,
+      -29.253999710083008,
+      -29.253999710083008,
+      -29.374500274658203,
+      -29.374500274658203,
+      -29.374500274658203,
+      -29.374500274658203,
+      -29.374500274658203,
+      -29.374500274658203,
+      -29.253999710083008,
+      -29.253999710083008,
+      -29.253999710083008,
+      -29.253999710083008
+    ],
+    "westCorbelRays": [
+      -29.78700065612793,
+      -29.78700065612793,
+      -29.78700065612793,
+      -29.78700065612793
+    ],
+    "unchangedLowerRays": [
+      -29.25349998474121,
+      -29.010000228881836,
+      -29.25349998474121,
+      -29.25349998474121,
+      -29.25349998474121,
+      -29.25349998474121,
+      -29.25349998474121,
+      -29.25349998474121,
+      -29.25349998474121,
+      -29.25349998474121,
+      -29.25349998474121,
+      -29.25349998474121,
+      -29.010000228881836,
+      -29.010000228881836,
+      -29.25349998474121,
+      -29.25349998474121,
+      -29.25349998474121,
+      -29.25349998474121,
+      -29.010000228881836,
+      -29.010000228881836
+    ],
+    "doorRays": [
+      {
+        "x": -20.48,
+        "lower": -38.60808181762695,
+        "upper": -38.80999755859375
+      },
+      {
+        "x": -19.43,
+        "lower": -38.611000061035156,
+        "upper": -38.80999755859375
+      },
+      {
+        "x": -18.31,
+        "lower": -38.608009338378906,
+        "upper": -38.80999755859375
+      },
+      {
+        "x": -17.72,
+        "lower": -38.588958740234375,
+        "upper": -38.54100036621094
+      }
+    ],
+    "unchangedStableGroundProbes": 327
+  },
+  "scene": {
+    "west": {
+      "gallery": {
+        "lot": 26,
+        "face": "west",
+        "apertures": 3,
+        "recess": 0.346,
+        "corbels": 4,
+        "projection": 0.539,
+        "minimumSocket": 3.26,
+        "retainedLowerOpenings": 2,
+        "retainedRoof": true
+      },
+      "lot": 26,
+      "face": "west",
+      "trade": "weighing room",
+      "lowerOpenings": 2,
+      "upperOpenings": 0,
+      "masonryBlocks": 125,
+      "centerDoor": false,
+      "wallPlane": [
+        -29.6,
+        0,
+        -25.5
+      ],
+      "maximumProjection": 0.245
+    },
+    "rear": {
+      "footwall": {
+        "side": "rear",
+        "span": 17.399999618530273,
+        "courses": 5,
+        "blocks": 127,
+        "projection": 0.257,
+        "lowestY": 0.034,
+        "originalRearAperturesRetained": true
+      },
+      "source": "Stable_rear_plaster",
+      "bounds": [
+        [
+          -27.699999809265137,
+          0.9499998092651367,
+          -38.54999923706055
+        ],
+        [
+          -10.300000190734863,
+          5.25,
+          -38.04999923706055
+        ]
+      ],
+      "opening": "rear work windows",
+      "workBay": {
+        "splitDoor": {
+          "doors": 2,
+          "recess": 0.375,
+          "ventBars": 13,
+          "planks": 30,
+          "closed": true
+        },
+        "lot": 7,
+        "side": "rear",
+        "openingWidths": [
+          2.48,
+          4.92,
+          2.17
+        ],
+        "recess": 0.76,
+        "voussoirs": 41,
+        "overhang": 0.572,
+        "closed": true,
+        "lowerFootingAndRoofRetained": true
+      }
+    }
+  },
+  "frames": {
+    "stable-rear-face": {
+      "desktop": {
+        "beforeSHA256": "76669c65d3b8862b92f0bcada93102bf9f843016092a5bc7542563d382553707",
+        "afterSHA256": "aecf9d4bba7c2598594bc716a10d11cf50cdb0ca3868afb4dc831be9006fc845",
+        "changedRgbPixels": 164297,
+        "exactRgbUnchanged": false,
+        "bounds": [
+          453,
+          195,
+          949,
+          657
+        ]
+      },
+      "portrait": {
+        "beforeSHA256": "072b8c2a755dde73ea0d3657488719e9a0323ce8286452df2053b73bbc20606d",
+        "afterSHA256": "a550c2d0d35df999bd490b0644302e88ee0014912c59ff696c1921743f5a0532",
+        "changedRgbPixels": 147263,
+        "exactRgbUnchanged": false,
+        "bounds": [
+          2,
+          200,
+          389,
+          675
+        ]
+      }
+    },
+    "stable26-north-west-return": {
+      "desktop": {
+        "beforeSHA256": "2c4e3a7cfb4c64e5ee69d1f489215508ed1d31e711d4dddef85327f2c15dfe61",
+        "afterSHA256": "a4cafc7aad9ca1288a91afde2944135cd3b55c962a638a38a474ab1d08ec690b",
+        "changedRgbPixels": 33430,
+        "exactRgbUnchanged": false,
+        "bounds": [
+          117,
+          210,
+          1041,
+          526
+        ]
+      },
+      "portrait": {
+        "beforeSHA256": "5fa23a0c53ab624fb079bada7fa523012a639ba34a5fe75764544888e04f9862",
+        "afterSHA256": "b7c01a7a80a6d11a2103b986692f033f9d1dda876d805014a701137b5f654907",
+        "changedRgbPixels": 10523,
+        "exactRgbUnchanged": false,
+        "bounds": [
+          254,
+          215,
+          389,
+          408
+        ]
+      }
+    },
+    "ward-26-west": {
+      "desktop": {
+        "beforeSHA256": "990db294916aa35bfc513117eb64ddb86cfb09874c1878d47ab7d952b8c7728b",
+        "afterSHA256": "d051be4583bce75d14830ecafe4c47e440661fb23bc9e626e878f7cecf78f46c",
+        "changedRgbPixels": 55469,
+        "exactRgbUnchanged": false,
+        "bounds": [
+          268,
+          182,
+          913,
+          567
+        ]
+      },
+      "portrait": {
+        "beforeSHA256": "624cb29aa02c365624a9768362ba8a1b619042afad0b3fb1346448ddde16b0f7",
+        "afterSHA256": "640beacf0faa255fffca2823bf4e5a8fe4b52e4a0378a8a42e317a3c343619d8",
+        "changedRgbPixels": 48141,
+        "exactRgbUnchanged": false,
+        "bounds": [
+          0,
+          187,
+          389,
+          328
+        ]
+      }
+    },
+    "w319-west-gate-outside": {
+      "desktop": {
+        "beforeSHA256": "9a3edd2c701983546ba3bee9ada8c6f869fc963ba872b9c2990b350b3a30e3bc",
+        "afterSHA256": "9a3edd2c701983546ba3bee9ada8c6f869fc963ba872b9c2990b350b3a30e3bc",
+        "changedRgbPixels": 0,
+        "exactRgbUnchanged": true,
+        "bounds": null
+      },
+      "portrait": {
+        "beforeSHA256": "74b1756404fe29910b94f87eff5abca82d2a76d583c709b9760440c0ee851e94",
+        "afterSHA256": "74b1756404fe29910b94f87eff5abca82d2a76d583c709b9760440c0ee851e94",
+        "changedRgbPixels": 0,
+        "exactRgbUnchanged": true,
+        "bounds": null
+      }
+    }
+  },
+  "regrades": [
+    {
+      "lot": "W0b-LOT-07",
+      "facet": "south",
+      "key": "stable-rear-face",
+      "before": 4.2,
+      "after": 4.6,
+      "reason": "Split timber leaves, iron hinges and the ventilated upper recess replace the flat shutter. Rough lime and block joints still dominate the close view."
+    },
+    {
+      "lot": "W0b-LOT-26",
+      "facet": "west",
+      "key": "ward-26-west",
+      "before": 4.3,
+      "after": 4.6,
+      "reason": "Three arched recesses with a continuous, supported timber sill give the upper facade depth. Broad repetitive paving and flat glazing keep the wider view below tier."
+    },
+    {
+      "lot": "W0b-LOT-26",
+      "facet": "north-west",
+      "key": "stable26-north-west-return",
+      "before": 4.3,
+      "after": 4.5,
+      "reason": "The side wall reads as a separate loft above the stone stall base. Mobile framing still favors the old north return and shows only one new recess."
+    }
+  ],
+  "coverage": {
+    "total": 431,
+    "belowFive": 260,
+    "ungraded": 170,
+    "cleared": 1
+  }
+}

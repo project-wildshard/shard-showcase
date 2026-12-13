@@ -1,3 +1,4 @@
+import {stableRearSplitDoor} from './stable-hay-receiving.mjs';
 import * as T from 'three';
 const C=s=>new T.Color(s);
 const noise=i=>{const v=Math.sin(i*53.73+.751)*38171.91;return v-Math.floor(v);};
@@ -17,7 +18,7 @@ function segment(x,y,span,a,r,n=26){
  const w=span*.5;
  return [[x-w,y],[x+w,y],...Array.from({length:n+1},(_,i)=>[x+w*Math.cos(Math.PI*i/n),a+r*Math.sin(Math.PI*i/n)])];
 }
-export function stableWorkBay({d,t,w,h,prism,surf}){
+export function stableWorkBay({d,t,w,h,prism,surf,hayReceiving=false}){
  if(w<16||h<5.1||h>5.5)throw Error('Stable rear donor does not fit');
  const posts=C('#574637'),planks=C('#665846'),stone=C('#9a8c75'),lime=C('#ac997b'),slate=C('#68645a'),dark=C('#393830');
  const {box,bar,solid,sheet}=writer(d,t,prism,surf);
@@ -29,7 +30,7 @@ export function stableWorkBay({d,t,w,h,prism,surf}){
  const shape=new T.Shape(path(rect(-w/2,.95,w/2,h)));
  for(const q of openings)shape.holes.push(new T.Path(path(segment(q.x,q.y,q.span,q.a,q.r))));
  d.add('plaster',new T.ExtrudeGeometry(shape,{depth:.36,bevelEnabled:false}).translate(0,0,-.366),lime,t,.017);
- let voussoirs=0;
+ let voussoirs=0,splitDoor=null;
  for(const [i,q] of openings.entries()){
   const {x,span,y,a,r,grille}=q,half=span*.5;
   const p=segment(x,y,span,a,r);
@@ -48,6 +49,9 @@ export function stableWorkBay({d,t,w,h,prism,surf}){
     box('limestone',xo,(from+to)/2,.035,.225+(row%3)*.025,to-from,.163,shade(stone,row*51+i*78+side));
    }
   }
+  if(!grille&&hayReceiving){
+   splitDoor=d.preserveShading(q=>{q.reserveShadingSeeds(20);},()=>stableRearSplitDoor({d,t,prism,x,half,y,spring:a,rise:r}));
+  }else{
   const count=grille?10:17;
   for(let n=0;n<count;n++){
    const u=(n+.5)/count*2-1,z=grille?-.41:-.626,cap=a+r*Math.sqrt(1-u*u),tone=shade(planks,n*123+i*13);
@@ -60,6 +64,7 @@ export function stableWorkBay({d,t,w,h,prism,surf}){
    box('oak',x,2.17,-.559,span-.09,.125,.126,posts);
    box('oak',x,1.49,-.554,span-.09,.109,.116,posts);
    box('oak',x,2.11,-.532,.146,2.1,.105,posts);
+  }
   }
   box('limestone',x,y-.052,.028,span+.46,.131,.397,stone);
  }
@@ -85,7 +90,7 @@ export function stableWorkBay({d,t,w,h,prism,surf}){
   box('oak',x,y-.21,.042,.172,.70,.19,posts);
   bar('oak',[x,y-.46,.05],[x,y-.048,.395],.171,.146,posts);
  }
- return {lot:7,side:'rear',openingWidths:openings.map(q=>q.span),recess:.76,voussoirs,overhang:.572,closed:true,lowerFootingAndRoofRetained:true};
+ return {...(splitDoor?{splitDoor}:{}),lot:7,side:'rear',openingWidths:openings.map(q=>q.span),recess:.76,voussoirs,overhang:.572,closed:true,lowerFootingAndRoofRetained:true};
 }
 
 export function zipStreetCuts(h){

@@ -2834,3 +2834,9 @@ Run `node demos/west-town-breadth/east-yard-eaves-test.mjs` with Three.js
 available from `demos/node_modules`. The roof backs, bounds and original
 supports are checked separately from the scene's whole-town route audit.
 See `east-yard-eaves-proof.json` for the matched walking-height review.
+
+### W322: Stable hay receiving and weighing loft
+
+Enable `&stable-hay-receiving` on the West Town walkthrough with `&stable-trade-base&stable-hay-loft&arrival-workshop-masses&two-trade-rear-walls`. Compare `stable-rear-face`, `ward-26-west`, and `stable26-north-west-return` at supported eye height. The south Stable bay retains its original opening and becomes a two-leaf hay door with recessed vent bars. Three arched bays and a corbelled timber sill replace the upper west weighing-room face; both lower openings, the roof and the public cartway stay in place.
+
+`stable-hay-receiving.mjs` is the editable geometry source. `node demos/west-town-breadth/stable-hay-receiving-test.mjs` uses the tracked baseline GLB and the repository's Three.js dependency to verify recess, corbel, clearance and native-ground evidence. The matched frame hashes and regrades are in `stable-hay-receiving-proof.json`. No scene exports, screenshots or asset binaries are required to reproduce the change.
