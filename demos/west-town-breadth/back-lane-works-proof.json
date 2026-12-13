@@ -1,0 +1,506 @@
+{
+  "scope": "Fitted the south Coach House wall with two recessed axle stores on North Alley joined the northern carriage surface using fan-laid setts, and bent the stone runnel into the blind South Alley turn. Walk surfaces, original collisions, and doors are retained. Matched walking-height Chromium.",
+  "nativeAssetSHA256": "a44a46cd472c11b2a37b78fbdeda7a6908b6e754af8f4a458a150fb395c0f2f5",
+  "routeProbeSamples": 1929,
+  "canonicalPortraitMatches": true,
+  "geometryTest": {
+    "coachStores": {
+      "lot": 22,
+      "side": "south",
+      "storageBays": 2,
+      "openingSpans": [
+        2.91,
+        3.21
+      ],
+      "backingDepth": 0.453,
+      "centerDoorRetained": true,
+      "collidersChanged": false
+    },
+    "surface": {
+      "district": "W0b-ALLEY-S",
+      "xExtent": [
+        -104.8,
+        -97.96
+      ],
+      "stones": 35,
+      "supports": 476,
+      "runnelSections": 28,
+      "maxVisualRise": 0.055,
+      "collidersChanged": false,
+      "triangles": {
+        "road": 238
+      }
+    },
+    "north": {
+      "district": "W0b-ALLEY-N",
+      "extent": [
+        -63.8,
+        -53.17,
+        -35.48,
+        -32.28
+      ],
+      "fanCourses": 9,
+      "setts": 189,
+      "retainedSupports": 1512,
+      "maxRise": 0.0606,
+      "collidersChanged": false,
+      "triangles": {
+        "road": 1134
+      }
+    },
+    "unchangedRays": 456,
+    "surfaceSamples": 145,
+    "recess": [
+      [
+        -4.25,
+        1.38,
+        -0.3210000097751617
+      ],
+      [
+        -4.25,
+        2.1,
+        -0.3210000097751617
+      ],
+      [
+        -4.25,
+        2.3,
+        -0.3210000097751617
+      ],
+      [
+        -3.83,
+        1.38,
+        -0.1620000004768371
+      ],
+      [
+        -3.83,
+        2.1,
+        -0.1620000004768371
+      ],
+      [
+        -3.83,
+        2.3,
+        -0.1620000004768371
+      ],
+      [
+        -3.02,
+        1.38,
+        -0.45300000905990584
+      ],
+      [
+        -3.02,
+        2.1,
+        -0.45300000905990606
+      ],
+      [
+        -3.02,
+        2.3,
+        -0.45300000905990606
+      ],
+      [
+        -2.68,
+        1.38,
+        -0.1620000004768371
+      ],
+      [
+        -2.68,
+        2.1,
+        -0.1620000004768371
+      ],
+      [
+        -2.68,
+        2.3,
+        -0.1620000004768371
+      ],
+      [
+        2.29,
+        1.38,
+        -0.3210000097751616
+      ],
+      [
+        2.29,
+        2.1,
+        -0.3210000097751617
+      ],
+      [
+        2.29,
+        2.3,
+        -0.3210000097751617
+      ],
+      [
+        2.67,
+        1.38,
+        -0.1620000004768371
+      ],
+      [
+        2.67,
+        2.1,
+        -0.1620000004768371
+      ],
+      [
+        2.67,
+        2.3,
+        -0.1620000004768371
+      ],
+      [
+        3.38,
+        1.38,
+        -0.3210000097751618
+      ],
+      [
+        3.38,
+        2.1,
+        -0.3210000097751618
+      ],
+      [
+        3.38,
+        2.3,
+        -0.3210000097751616
+      ],
+      [
+        3.96,
+        1.38,
+        -0.1620000004768371
+      ],
+      [
+        3.96,
+        2.1,
+        -0.1620000004768371
+      ],
+      [
+        3.96,
+        2.3,
+        -0.1620000004768371
+      ],
+      [
+        4.4,
+        1.38,
+        -0.3210000097751616
+      ],
+      [
+        4.4,
+        2.1,
+        -0.3210000097751618
+      ],
+      [
+        4.4,
+        2.3,
+        -0.3210000097751618
+      ]
+    ],
+    "seats": {
+      "alley-n-reverse": {
+        "eye": [
+          -52.5,
+          1.7,
+          -34
+        ],
+        "aim": [
+          -79,
+          2.3,
+          -34
+        ],
+        "f": 61,
+        "ground": 0.07000000029802322
+      },
+      "south-blind-turn": {
+        "eye": [
+          -108.4,
+          1.712,
+          33.8
+        ],
+        "aim": [
+          -100.5,
+          2.12,
+          34.25
+        ],
+        "f": 66,
+        "ground": 0.07199999690055847
+      },
+      "w328-coach-store-approach": {
+        "eye": [
+          -57.8,
+          1.77,
+          -32.7
+        ],
+        "aim": [
+          -51.2,
+          2.19,
+          -35.61
+        ],
+        "f": 70,
+        "ground": 0.07000000029802322
+      },
+      "w328-south-turn-runnel": {
+        "eye": [
+          -104.4,
+          1.7120000001043083,
+          33.44
+        ],
+        "aim": [
+          -99.21,
+          1.38,
+          34.89
+        ],
+        "f": 66,
+        "ground": 0.07199999690055847
+      }
+    },
+    "nativeAssetSHA256": "a44a46cd472c11b2a37b78fbdeda7a6908b6e754af8f4a458a150fb395c0f2f5",
+    "nativeCollisionChanged": false
+  },
+  "scene": {
+    "southBlindTurn": {
+      "district": "W0b-ALLEY-S",
+      "xExtent": [
+        -104.8,
+        -97.96
+      ],
+      "stones": 35,
+      "supports": 476,
+      "runnelSections": 28,
+      "maxVisualRise": 0.055,
+      "collidersChanged": false,
+      "triangles": {
+        "road": 238
+      }
+    },
+    "northJoin": {
+      "district": "W0b-ALLEY-N",
+      "extent": [
+        -63.8,
+        -53.17,
+        -35.48,
+        -32.28
+      ],
+      "fanCourses": 9,
+      "setts": 189,
+      "retainedSupports": 1512,
+      "maxRise": 0.0606,
+      "collidersChanged": false,
+      "triangles": {
+        "road": 1134
+      }
+    },
+    "coachStores": {
+      "lot": 22,
+      "side": "south",
+      "storageBays": 2,
+      "openingSpans": [
+        2.91,
+        3.21
+      ],
+      "backingDepth": 0.453,
+      "centerDoorRetained": true,
+      "collidersChanged": false
+    }
+  },
+  "cameraSupport": {
+    "alley-n-reverse": {
+      "eye": [
+        -52.5,
+        1.7,
+        -34
+      ],
+      "aim": [
+        -79,
+        2.3,
+        -34
+      ],
+      "f": 61,
+      "ground": 0.07000000029802322
+    },
+    "south-blind-turn": {
+      "eye": [
+        -108.4,
+        1.712,
+        33.8
+      ],
+      "aim": [
+        -100.5,
+        2.12,
+        34.25
+      ],
+      "f": 66,
+      "ground": 0.07199999690055847
+    },
+    "w328-coach-store-approach": {
+      "eye": [
+        -57.8,
+        1.77,
+        -32.7
+      ],
+      "aim": [
+        -51.2,
+        2.19,
+        -35.61
+      ],
+      "f": 70,
+      "ground": 0.07000000029802322
+    },
+    "w328-south-turn-runnel": {
+      "eye": [
+        -104.4,
+        1.7120000001043083,
+        33.44
+      ],
+      "aim": [
+        -99.21,
+        1.38,
+        34.89
+      ],
+      "f": 66,
+      "ground": 0.07199999690055847
+    }
+  },
+  "frames": {
+    "alley-n-reverse": {
+      "desktop": {
+        "beforeSHA256": "1079a80ff963aed5b7519aefc9598e9169f6a0bf8de3f66069dc627cf90ca9a6",
+        "afterSHA256": "caa4844ed3a3968d7e4e0d7356448cf58e2f787b9d65f71910286804c756c052",
+        "changedRgbPixels": 37208,
+        "exactRgbUnchanged": false,
+        "bounds": [
+          300,
+          474,
+          939,
+          739
+        ]
+      },
+      "portrait": {
+        "beforeSHA256": "d78128d4451d487fe8c4cc3f79a31472967cafe2f501ac74aa3880ddab11766e",
+        "afterSHA256": "ba7a4499b1d540efcf4b272a41a87774ad5754f482937b0088145ed4d4aa0af3",
+        "changedRgbPixels": 29262,
+        "exactRgbUnchanged": false,
+        "bounds": [
+          0,
+          487,
+          389,
+          759
+        ]
+      }
+    },
+    "south-blind-turn": {
+      "desktop": {
+        "beforeSHA256": "cdfabceff7f03a4226d5121f69ba8d6ef8503daf943d98d30145092ff33da37d",
+        "afterSHA256": "ddd9c02011ee4cc6557a4246f239f1f29dce265a0f5194457cf08458ad7be3df",
+        "changedRgbPixels": 10366,
+        "exactRgbUnchanged": false,
+        "bounds": [
+          654,
+          488,
+          841,
+          658
+        ]
+      },
+      "portrait": {
+        "beforeSHA256": "29ae2c9fc626c23fcac380a017498eb87a057eb2352f7dd9ca69c8b67daf88a0",
+        "afterSHA256": "e3f78aa6bb8f925385cfa157b8cfec401319f5d33f90b70518b6a63bbe550bd2",
+        "changedRgbPixels": 10717,
+        "exactRgbUnchanged": false,
+        "bounds": [
+          210,
+          501,
+          389,
+          675
+        ]
+      }
+    },
+    "town-park": {
+      "desktop": {
+        "beforeSHA256": "0aeb059ea06e430811ef6163c26877e54ce1b476c11cc3157c165fac5aab3480",
+        "afterSHA256": "0aeb059ea06e430811ef6163c26877e54ce1b476c11cc3157c165fac5aab3480",
+        "changedRgbPixels": 0,
+        "exactRgbUnchanged": true,
+        "bounds": null
+      },
+      "portrait": {
+        "beforeSHA256": "4bd61c7aeda276af169b046fa758151a4ff012c7cbd1b0e450b2fe648e49d211",
+        "afterSHA256": "4bd61c7aeda276af169b046fa758151a4ff012c7cbd1b0e450b2fe648e49d211",
+        "changedRgbPixels": 0,
+        "exactRgbUnchanged": true,
+        "bounds": null
+      }
+    },
+    "w328-coach-store-approach": {
+      "desktop": {
+        "beforeSHA256": "d730aae0ad7f963491a73dc69d8cb2baf9c479e249a904e180d0f9b5a3ebff29",
+        "afterSHA256": "7f3b1face716d156877b8c60cc438987128eaf6736a737a3b7b1253af98cd606",
+        "changedRgbPixels": 50487,
+        "bounds": [
+          295,
+          286,
+          931,
+          739
+        ]
+      },
+      "portrait": {
+        "beforeSHA256": "fa36ec1c3c32c2eb6c1d36472a416a33e6ae9c8cab79d542add99db4ffb9747f",
+        "afterSHA256": "e0c5ac2aaf21f19d24c4aecc5e690a11f6feedf17e515bcd19e8035fa02355d6",
+        "changedRgbPixels": 46023,
+        "bounds": [
+          0,
+          323,
+          387,
+          759
+        ]
+      }
+    },
+    "w328-south-turn-runnel": {
+      "desktop": {
+        "beforeSHA256": "87e983318a1e24baad17bc7034974900ee8244eb7220795b456d7e0c6001608c",
+        "afterSHA256": "ca020aeb5a1a6c6f7aa3afd6aa951d32f56b6ca51b2acf2150fc50ce032ed993",
+        "changedRgbPixels": 31504,
+        "bounds": [
+          594,
+          469,
+          1011,
+          739
+        ]
+      },
+      "portrait": {
+        "beforeSHA256": "0e55690d494b21d1b78f972ec4857e4917fb75ac11ada38e68918e2fa0629a5e",
+        "afterSHA256": "0b9589808781df5e0aed94366223afdc7c79603f023568ae65d1b81ff86e1bdf",
+        "changedRgbPixels": 27447,
+        "bounds": [
+          148,
+          482,
+          389,
+          759
+        ]
+      }
+    }
+  },
+  "regrades": [
+    {
+      "lot": "W0b-ALLEY-N",
+      "facet": "westbound",
+      "key": "alley-n-reverse",
+      "before": 4.2,
+      "after": 4.3,
+      "reason": "A wide fan of smaller laid stones breaks up the straight change in size and color at the coach-yard approach. The far terminal is still pale and enclosed."
+    },
+    {
+      "lot": "W0b-LOT-22",
+      "facet": "south",
+      "key": "w328-coach-store-approach",
+      "before": null,
+      "after": 4.6,
+      "reason": "A new supported camera sees both axle stores and the existing door instead of the earlier obstructed frame. The large arched openings and two shutter treatments are readable in both layouts, though upper timber work is still repetitive."
+    },
+    {
+      "lot": "W0b-ALLEY-S",
+      "facet": "blind corners",
+      "key": "south-blind-turn",
+      "detailKey": "w328-south-turn-runnel",
+      "before": 4.2,
+      "after": 4.4,
+      "reason": "A curved stone drain now visibly leads to the far bend. The near shop brackets and blank gap at the junction are still prominent."
+    }
+  ],
+  "coverage": {
+    "total": 431,
+    "belowFive": 261,
+    "ungraded": 169,
+    "cleared": 1
+  }
+}

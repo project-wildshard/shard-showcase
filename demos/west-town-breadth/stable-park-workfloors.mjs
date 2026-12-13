@@ -1,3 +1,4 @@
+import {fitCoachAxleStores} from './back-lane-works.mjs';
 import * as T from 'three';
 import {buildHallNorthWorkbase} from './range-park-workends.mjs';
 
@@ -12,7 +13,7 @@ const config={
 const jit=i=>{const x=Math.sin(i*111.451+.77)*12987.319;return x-Math.floor(x);};
 const rectangle=(l,b,r,t)=>[V(l,b),V(l,t),V(r,t),V(r,b)];
 
-export function buildStableParkWorkfloor({d,t,w,h,s,frontWall,prism,rangeParkWorkends=false}){
+export function buildStableParkWorkfloor({d,t,w,h,s,frontWall,prism,rangeParkWorkends=false,coachAxleStores=false}){
   const plan=config[s.id],coach=s.id===22;
   if(!plan||w<11.8||h!==12)throw Error('Workfloor requires original envelope');
   const split=3.28,depth=coach?.49:.61;
@@ -26,7 +27,8 @@ export function buildStableParkWorkfloor({d,t,w,h,s,frontWall,prism,rangeParkWor
   const northWorkbase=!coach&&rangeParkWorkends?d.preserveShading(
     count=>frontWall(count,w,split,t,{...s,sets:[]},{doors:true,back:true}),
     ()=>buildHallNorthWorkbase({d,t,w,h:split,s:{...s,sets:[]},frontWall,prism})):null;
-  if(!northWorkbase)frontWall(d,w,split,t,{...s,sets:[]},{doors:true,back:!coach});
+  const coachStores=coach&&coachAxleStores?d.preserveShading(q=>frontWall(q,w,split,t,{...s,sets:[]},{doors:true,back:false}),()=>fitCoachAxleStores({d,t,w,h:split,s,frontWall,prism})):null;
+  if(!northWorkbase&&!coachStores)frontWall(d,w,split,t,{...s,sets:[]},{doors:true,back:!coach});
   const outline=new T.Shape(rectangle(-w*.5,split-.085,w*.5,h));
   for(const a of apertures){
     if(a.left<-w*.5+.75||a.right>w*.5-.75||a.bot<split+.45||a.top>h-.70)
@@ -84,5 +86,5 @@ export function buildStableParkWorkfloor({d,t,w,h,s,frontWall,prism,rangeParkWor
   }
   return {lot:s.id,face:coach?'south':'north',label:plan.label,width:w,originalHeight:h,upperFloorSplit:split,
     apertures:apertures.map(a=>[a.left,a.bot,a.right,a.top]),realRecess:depth,panes,louvers,
-    ...(northWorkbase?{northWorkbase}:{}),oldGroundDoor:true,originalGroundAndCollisionKept:true,roofDeckUnchanged:true};
+    ...(coachStores?{coachStores}:{}),...(northWorkbase?{northWorkbase}:{}),oldGroundDoor:true,originalGroundAndCollisionKept:true,roofDeckUnchanged:true};
 }

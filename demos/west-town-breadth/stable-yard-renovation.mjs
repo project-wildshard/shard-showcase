@@ -230,7 +230,7 @@ function workyardGround(d,floorY,replaceRearSetts){
  }
  return sections;
 }
-export function renovateStableYard({scene,base,lots,floorY,replaceRearSetts=false,fittedEastRoofs=false,coachLoft=false,tradeBase=false,frontagePlinths=false,twoServiceFaces=false,hayLoft=false,coachCheeks=false,stableParkWorkfloors=false,arrivalWorkshopMasses=false,farrierAndZip=false,westVentilation=false,roofHallsEnabled=false,bearingWalls=false,twoTradeRearWalls=false,serviceFrontageJoins=false,hayReceiving=false}){
+export function renovateStableYard({scene,base,lots,floorY,replaceRearSetts=false,fittedEastRoofs=false,coachLoft=false,tradeBase=false,frontagePlinths=false,twoServiceFaces=false,hayLoft=false,coachCheeks=false,stableParkWorkfloors=false,arrivalWorkshopMasses=false,farrierAndZip=false,westVentilation=false,roofHallsEnabled=false,bearingWalls=false,twoTradeRearWalls=false,serviceFrontageJoins=false,hayReceiving=false,coachAxleStores=false}){
  const bearingFaces=[];
  const plinths=[],serviceFaces=[],hayFaces=[],cheekReceipts=[],workfloorReceipts=[];
  const picked=new Set(yards.map(s=>s.id)),lookup=new Map(),hidden=[],proof=[],back=[],roofFits=[],tradeFaces=[];
@@ -268,7 +268,7 @@ export function renovateStableYard({scene,base,lots,floorY,replaceRearSetts=fals
    if(face===s.face){const p=coachFace(d,t,s,ww,l.h,{isDoor:face==='north',coachLoft,frontagePlinth:frontagePlinths&&s.id===18,serviceNorth:twoServiceFaces&&s.id===26,serviceReceipt:proof=>serviceFaces.push({face,...proof}),hayLoft:hayLoft&&s.id===26,hayReceipt:proof=>hayFaces.push(proof),coachCheeks:coachCheeks&&s.id===22,cheekProof:proof=>cheekReceipts.push(proof)});if(p)plinths.push({lot:s.id,face,...p});
     if(bearingWalls&&hayLoft&&s.id===26&&face==='north')bearingFaces.push(d.preserveShading(()=>{},()=>buildStableBearings({d,t,w:ww,side:'weigh',prism,surf})));}
    else if(farrierAndZip&&s.id===18&&face==='west')workfloorReceipts.push(d.preserveShading(count=>frontWall(count,ww,l.h,t,s,{doors:false,short:true,back:false}),()=>buildFarrierLaneWall({d,t,w:ww,h:l.h})));
-   else if(stableParkWorkfloors&&s.id===22&&face==='south')workfloorReceipts.push(buildStableParkWorkfloor({d,t,w:ww,h:l.h,s,frontWall,prism}));
+   else if(stableParkWorkfloors&&s.id===22&&face==='south')workfloorReceipts.push(buildStableParkWorkfloor({d,t,w:ww,h:l.h,s,frontWall,prism,coachAxleStores}));
    else if(tradeBase&&s.id===26&&['south','west'].includes(face))tradeFaces.push(twoTradeRearWalls?
     d.preserveShading(count=>tradeWall(count,ww,l.h,t,s,face,prism),()=>tradeWall(d,ww,l.h,t,s,face,prism,
       args=>{

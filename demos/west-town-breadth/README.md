@@ -2884,3 +2884,15 @@ porch. A low iron slotted cap marks the discharge. The setts hug the
 original walking surface; the model, collision and route stay unchanged.
 
 Use `w327-waterworks-door-apron` for a supported view closer to the flags.
+
+### W328: North and South back lanes
+
+Add `&back-lane-works` to the joined town walk. The Coach House's south
+face gains two recessed storage bays under shallow limestone arches on
+the approach from North Alley. The central door and all upper work floors
+stay as built. Nine fan-laid courses stitch the change in pavement widths
+across the westbound approach. On the blind bend in South Alley, a low, bent drainage line
+and staggered border stones follow the original floor, distinct from the
+regular street paving. No doors, passage profiles, collision, or native
+geometry change. The review also exposes two supported detail seats:
+`w328-coach-store-approach` and `w328-south-turn-runnel`.
