@@ -2909,3 +2909,14 @@ geometry and native collision are unchanged.
 
 Compare `park-hall-west-massing` and `range-yard-west-approach` directly;
 `park-in` and `range-in` show how much the same forms read from the gates.
+
+### W330: Mercer crossing and Cross Lane market sails
+
+Add `&market-street-sails` to the joined town walk. Two paired cloth sails
+hang across Main Street outside Mercer and across the southern Cross Lane
+junction. Each panel sags from four independent, surveyed wall anchors.
+Open strips between the panels admit sun, and ropes and stripe borders
+differentiate the two crossings. The lowest point is above 4.7 m; native
+walking surfaces, walls, routes and collisions are unchanged.
+
+Compare `main-north-footway` and `cross-town-junction` at player height.
