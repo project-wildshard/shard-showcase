@@ -1,0 +1,237 @@
+{
+  "scope": "Working Watercourt: full reflective canal cut, two bridges, a pump gallery with a usable sluice, and a scoped player-controlled review. Original routes preserved and original cameras matched.",
+  "nativeAssetSHA256": "a44a46cd472c11b2a37b78fbdeda7a6908b6e754af8f4a458a150fb395c0f2f5",
+  "routeProbeSamples": 1929,
+  "canonicalPortraitCheck": {
+    "equalReceipts": true,
+    "maxChangedRgbPixelsPerFrame": 8,
+    "maxAllowedRgbDelta": 40
+  },
+  "geometryTest": {
+    "receipt": {
+      "mask": {
+        "meshSlots": 4,
+        "shaders": 4,
+        "hideOnly": true
+      },
+      "course": [
+        22.36,
+        58.35
+      ],
+      "waterY": -0.31,
+      "bankCaps": 148,
+      "bridges": [
+        {
+          "center": 34.02,
+          "width": 3.24,
+          "length": 3.210000000000001,
+          "deckMax": 0.199,
+          "deckMin": 0.074,
+          "planks": 21
+        },
+        {
+          "center": 51.85,
+          "width": 2.06,
+          "length": 3.210000000000001,
+          "deckMax": 0.266,
+          "deckMin": 0.074,
+          "planks": 21
+        }
+      ],
+      "pavilion": {
+        "wall": "Pump House east",
+        "length": 6.920000000000002,
+        "projection": 3.280000000000001,
+        "staffedBy": "player at handwheel",
+        "action": "toggle sluice and water flow"
+      },
+      "originalNativeCollisionChanged": false,
+      "look": "real planar reflections, curved wood crossings and stone revetments"
+    },
+    "lane": 970,
+    "water": 248,
+    "cross": {
+      "x": -41.78400000000002,
+      "z": 34.02,
+      "y": 0.07000000029802322,
+      "yaw": -1.5707963267948966,
+      "pitch": 0,
+      "maxY": 0.23792032069085692
+    },
+    "back": {
+      "x": -36.03,
+      "z": 34.02,
+      "y": 0.07000000029802322,
+      "yaw": 1.5707963267948966,
+      "pitch": 0,
+      "maxY": 0.23792032069085692
+    },
+    "blocked": {
+      "x": -39.18100000000001,
+      "z": 41,
+      "y": 0.07000000029802322,
+      "yaw": -1.5707963267948966,
+      "pitch": 0,
+      "maxY": 0.07000000029802333
+    },
+    "fromBank": {
+      "x": -41.78400000000002,
+      "z": 28.265999999999984,
+      "y": 0.24,
+      "yaw": 3.141592653589793,
+      "pitch": 0,
+      "maxY": 0.24
+    },
+    "clockClosed": 0.1499999999999999
+  },
+  "scene": {
+    "mask": {
+      "meshSlots": 16,
+      "shaders": 16,
+      "hideOnly": true
+    },
+    "course": [
+      22.36,
+      58.35
+    ],
+    "waterY": -0.31,
+    "bankCaps": 148,
+    "bridges": [
+      {
+        "center": 34.02,
+        "width": 3.24,
+        "length": 3.210000000000001,
+        "deckMax": 0.199,
+        "deckMin": 0.074,
+        "planks": 21
+      },
+      {
+        "center": 51.85,
+        "width": 2.06,
+        "length": 3.210000000000001,
+        "deckMax": 0.266,
+        "deckMin": 0.074,
+        "planks": 21
+      }
+    ],
+    "pavilion": {
+      "wall": "Pump House east",
+      "length": 6.920000000000002,
+      "projection": 3.280000000000001,
+      "staffedBy": "player at handwheel",
+      "action": "toggle sluice and water flow"
+    },
+    "originalNativeCollisionChanged": false,
+    "look": "real planar reflections, curved wood crossings and stone revetments"
+  },
+  "cameraSupport": [
+    "range-watercourt-eye",
+    "range-watercourt-gate",
+    "range-watercourt-returns"
+  ],
+  "frames": {
+    "range-watercourt-eye": {
+      "desktop": {
+        "beforeSHA256": "f9aaba442e5d487306d5106a4d45568f9e8c790e9016dd2764213c50dc70bf33",
+        "afterSHA256": "94fd770779fb5b75730988dc6dc484ee58e90b80cc4169bc46d5ec07b5941095",
+        "changedRgbPixels": 111950,
+        "exactRgbUnchanged": false,
+        "bounds": [
+          0,
+          460,
+          1279,
+          715
+        ]
+      },
+      "portrait": {
+        "beforeSHA256": "e0d6c5aaa1ed8d5ccc14abe11208cb5750ffe6adb42c260a2afcd9ea56c742b5",
+        "afterSHA256": "c77d244b8e73d5c7e900ddfe57174a28fa627dd3e2a8cb099176a7b9d575ed75",
+        "changedRgbPixels": 29736,
+        "exactRgbUnchanged": false,
+        "bounds": [
+          0,
+          578,
+          389,
+          683
+        ],
+        "exactCaptureSHA256": "c77d244b8e73d5c7e900ddfe57174a28fa627dd3e2a8cb099176a7b9d575ed75",
+        "rgbPixelsDifferentInExactCapture": 0,
+        "maxRgbDeltaInExactCapture": 0
+      }
+    },
+    "range-watercourt-gate": {
+      "desktop": {
+        "beforeSHA256": "e4e6a14a93f50409ebdb45a3d667ec90b7a9e7e9a6b70ec79f9112fc39ba8a72",
+        "afterSHA256": "166f1231465e3f9a7df44650c419a0843b41211a7d11cb960c9743a4556c8a61",
+        "changedRgbPixels": 85317,
+        "exactRgbUnchanged": false,
+        "bounds": [
+          682,
+          400,
+          1279,
+          739
+        ]
+      },
+      "portrait": {
+        "beforeSHA256": "043bf9c9c373637f5fbf9dd59de7f65dff4788df09e284fcad910a60adb58081",
+        "afterSHA256": "0d4808259b6cac58b0c452db5543d28d0e4c72fe6e1f9615ad717900943f9848",
+        "changedRgbPixels": 7231,
+        "exactRgbUnchanged": false,
+        "bounds": [
+          239,
+          411,
+          389,
+          516
+        ],
+        "exactCaptureSHA256": "79d2b16f12fffa1f8d17690e74414b5595fdb8360afbe3f95261ad21eba1d40a",
+        "rgbPixelsDifferentInExactCapture": 1,
+        "maxRgbDeltaInExactCapture": 15
+      }
+    },
+    "range-watercourt-returns": {
+      "desktop": {
+        "beforeSHA256": "5a95396fd637f82e4f8e8ec5de3c572c7ffe45c337e8be59a1a66e205fdee51c",
+        "afterSHA256": "1362d5ff9bcf008d5c2bce8a7430fa9d6088b3ab5770c518eded3a211b42fc08",
+        "changedRgbPixels": 145234,
+        "exactRgbUnchanged": false,
+        "bounds": [
+          96,
+          320,
+          1103,
+          739
+        ]
+      },
+      "portrait": {
+        "beforeSHA256": "32d19dae3b6acb438c2948753c3de856806a81f783f1bb62727e35540e9d48db",
+        "afterSHA256": "368f1345c67aefb2cb31a881db2aa480195146959f75a5916aaf86c80bd3c85e",
+        "changedRgbPixels": 78516,
+        "exactRgbUnchanged": false,
+        "bounds": [
+          0,
+          329,
+          389,
+          759
+        ],
+        "exactCaptureSHA256": "8e8df1c3d47803328c5398b1fe16089c71a574bf343e43234dc2c49329b1d1e3",
+        "rgbPixelsDifferentInExactCapture": 5,
+        "maxRgbDeltaInExactCapture": 38
+      }
+    }
+  },
+  "regrades": [
+    {
+      "lot": "W0b-DIST-RANGE-WATERCOURT",
+      "facet": "south toward gate",
+      "key": "range-watercourt-gate",
+      "before": 4.6,
+      "after": 4.8,
+      "reason": "The watercourse now gives the lane a visible destination and the two wooden crossings add a clear foreground and mid-ground cue. The canal sits far to the side in the phone crop and the street is still sparsely inhabited."
+    }
+  ],
+  "coverage": {
+    "total": 431,
+    "belowFive": 263,
+    "ungraded": 167,
+    "cleared": 1
+  }
+}

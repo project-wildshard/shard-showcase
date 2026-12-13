@@ -3033,3 +3033,29 @@ for source-wall bearings and native path clearances. For a continuous,
 in-engine record, pass the full joined preview URL with `&market-basin`
 to `capture-market-basin.mjs`. The four renders are a camera rail, not
 proof of player-controlled traversal.
+
+### W339: Working Watercourt prototype
+
+On the Market Basin preview add `&working-watercourt`. A 36 m stone
+cut follows the old Range approach on its west side. Two timber
+crossings straddle reflective running water. The pump gallery is
+visible from the central crossing and its handwheel can slow the flow.
+
+Add `&watercourt-play` for the in-engine playtest. Click **Walk the
+Watercourt**. Use WASD and arrow keys, or the on-screen directional
+buttons. Drag to look, approach the handwheel on the west bank, and
+press E or use the sluice button. Press Escape to return to authoring.
+The controller admits the north/south street and both bridges, and
+refuses to walk into water. This temporary controller is not the live
+game. The native source geometry and its collision are untouched.
+
+Compare `range-watercourt-eye`, `range-watercourt-gate` and
+`range-watercourt-returns`. Run `node demos/west-town-breadth/working-watercourt-test.mjs`
+for bridge traversal and return, bank rejection, original pavement
+support, the reachable sluice, and the live flow-speed change.
+
+With the source GLB in `demos/baseline` and the preview served from the
+repository root over HTTP, use the exact staged query in
+`working-watercourt-query.txt`. Append `&watercourt-play` to enable
+movement and the working sluice. The renderer is still the normal
+`demos/west-town-breadth/` entry point.

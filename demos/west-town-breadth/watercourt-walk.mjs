@@ -1,0 +1,83 @@
+// Player-controlled Watercourt slice; does not attach to the live game.
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+const smooth=(x,a,b)=>{const t=clamp((x-a)/(b-a),0,1);return t*t*(3-2*t);};
+const mid=z=>-40.04+.17*Math.sin((z-24)*.27)+.10*Math.sin(z*.71);
+const span=z=>(1.095+.119*Math.sin(z*.29)+.072*Math.sin(z*.87))*Math.min(.84+.42*smooth(z,22.36,23.46),.84+.42*(1-smooth(z,57.15,58.35)),1.0);
+export function watercourtSurface(x,z,floorY){
+ if(x< -42.05||x> -33.15||z<21.70||z>58.84)return null;
+ const ground=floorY(x,z);
+ if(ground===null||!Number.isFinite(ground)||ground<-.08||ground>.37)return null;
+ for(const [cz,w,lift] of [[34.02,3.24,.125],[51.85,2.06,.192]]){
+  if(Math.abs(z-cz)<w*.50-.17&&x>=-41.64&&x<=-38.43)
+   return .113+lift*Math.sin(clamp((x+41.64)/3.21,0,1)*Math.PI)**1.30;
+ }
+ if(z>=22.36&&z<=58.35&&Math.abs(x-mid(z))<=span(z)+.12)return null;
+ if(x< -41.34&&z>24.84&&z<30.78)return .24;
+ return ground;
+}
+const initial=()=>({x:-37.80,z:34.02,yaw:-Math.PI/2,pitch:0});
+export function watercourtStep(s,input,seconds,floorY){
+ const dt=clamp(Number(seconds)||0,0,.05),speed=input.fast?4.36:2.74;
+ const f=(input.forward?1:0)-(input.back?1:0),a=(input.right?1:0)-(input.left?1:0);
+ const yaw=s.yaw+Number(input.turn??0)*dt*1.75+Number(input.dx??0)*.0042;
+ const pitch=clamp(s.pitch-Number(input.dy??0)*.0041,-1.24,1.19),n=Math.hypot(f,a)||1;
+ const vx=(Math.sin(yaw)*f-Math.cos(yaw)*a)*speed/n,vz=(Math.cos(yaw)*f+Math.sin(yaw)*a)*speed/n;
+ let {x,z}=s,y=watercourtSurface(x,z,floorY);
+ if(y===null)return {...initial(),y:floorY(-37.80,34.02)??.07};
+ const nx=x+vx*dt,nz=z+vz*dt,side=watercourtSurface(nx,z,floorY);
+ if(side!==null&&Math.abs(side-y)<=.26){x=nx;y=side;}
+ const advance=watercourtSurface(x,nz,floorY);
+ if(advance!==null&&Math.abs(advance-y)<=.26){z=nz;y=advance;}
+ return {x,z,y,yaw,pitch};
+}
+export const canUseSluice=s=>Math.hypot(s.x+41.69,s.z-28.15)<1.40;
+export function mountWatercourtWalk({floorY,render,toggleWater,tickWater}){
+ const pane=document.createElement('section'),status=document.createElement('div'),row=document.createElement('div');
+ pane.setAttribute('aria-label','Watercourt walk controls');
+ pane.style.cssText='position:fixed;z-index:10;right:12px;bottom:12px;width:min(325px,calc(100vw - 24px));padding:12px;background:#1c2623e8;border:1px solid #c9b38b88;color:#fff8e7;border-radius:8px;box-sizing:border-box;font:14px system-ui';
+ const add=(text,aria=text)=>{const b=document.createElement('button');b.type='button';b.textContent=text;b.setAttribute('aria-label',aria);b.style.cssText='padding:8px;margin:2px;background:#e4d7bc;color:#302d24;border:0;border-radius:3px;touch-action:none;font:inherit';row.append(b);return b;};
+ const play=add('Walk the Watercourt'),use=add('Use sluice');let active=false,opened=true;
+ pane.append(row,status);document.body.append(pane);
+ const held=new Set();let state=initial(),dx=0,dy=0,last=0,startTime=0,drag=null,windowFrame=0;
+ const canvas=document.querySelector('canvas');
+ for(const [title,key,desc] of [['↑','w','forward'],['←','a','left'],['↓','s','back'],['→','d','right']]){
+  const button=add(title,'Walk '+desc);button.hidden=true;
+  button.onpointerdown=e=>{held.add(key);button.setPointerCapture(e.pointerId);};
+  button.onpointerup=button.onpointercancel=()=>held.delete(key);
+ }
+ function placement(){
+  const e=[state.x,(state.y??.07)+1.7,state.z];
+  return {eye:e,aim:[e[0]+Math.sin(state.yaw)*5*Math.cos(state.pitch),e[1]+Math.sin(state.pitch)*5,e[2]+Math.cos(state.yaw)*5*Math.cos(state.pitch)]};
+ }
+ function exchange(){
+  if(!active||!canUseSluice(state))return;
+  opened=toggleWater();status.textContent=opened?'Sluice open. Water is flowing.':'Sluice throttled. Water slows.';
+ }
+ function next(now){
+  if(!active)return;
+  const dt=last?(now-last)/1000:0;last=now;
+  state=watercourtStep(state,{forward:held.has('w')||held.has('arrowup'),back:held.has('s')||held.has('arrowdown'),left:held.has('a'),right:held.has('d'),fast:held.has('shift'),
+   turn:(held.has('arrowright')?-1:0)+(held.has('arrowleft')?1:0),dx,dy},dt,floorY);dx=dy=0;
+  tickWater((now-startTime)/1000);use.disabled=!canUseSluice(state);
+  const c=placement();render(c.eye,c.aim);
+  windowFrame=requestAnimationFrame(next);
+ }
+ play.onclick=()=>{
+  active=!active;play.textContent=active?'Exit walk':'Walk the Watercourt';
+  for(const b of Array.from(row.children).slice(2))b.hidden=!active;
+  if(active){canvas.style.touchAction='none';last=0;startTime=performance.now();windowFrame=requestAnimationFrame(next);
+   status.textContent='WASD or arrows. Drag to look. Use the sluice beside the wheel.';}
+  else{held.clear();cancelAnimationFrame(windowFrame);canvas.style.touchAction='';status.textContent='';}
+ };
+ use.onclick=exchange;use.disabled=true;
+ window.addEventListener('keydown',e=>{
+  if(!active)return;const key=e.key.toLowerCase();
+  if(['w','a','s','d','arrowup','arrowdown','arrowleft','arrowright','shift','e','escape'].includes(key))e.preventDefault();
+  if(key==='e'&&!e.repeat)exchange();else if(key==='escape'&&!e.repeat)play.click();else held.add(key);
+ });
+ window.addEventListener('keyup',e=>held.delete(e.key.toLowerCase()));window.addEventListener('blur',()=>held.clear());
+ canvas.addEventListener('pointerdown',e=>{if(!active)return;drag={id:e.pointerId,x:e.clientX,y:e.clientY};canvas.setPointerCapture(e.pointerId);});
+ canvas.addEventListener('pointermove',e=>{if(!drag||drag.id!==e.pointerId)return;dx+=drag.x-e.clientX;dy+=e.clientY-drag.y;drag.x=e.clientX;drag.y=e.clientY;});
+ canvas.addEventListener('pointerup',()=>{drag=null;});canvas.addEventListener('pointercancel',()=>{drag=null;});
+ return {getState:()=>({...state,active,opened}),placement};
+}
