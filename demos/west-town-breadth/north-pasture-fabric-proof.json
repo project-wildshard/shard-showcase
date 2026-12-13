@@ -1,0 +1,44 @@
+{
+  "geometry": {
+    "renderOnly": true,
+    "originalGroundUnchanged": true,
+    "originalGeometry": "WIP_precinct_ground",
+    "grovePlants": 112,
+    "trees": 10,
+    "plantExtent": [
+      -83.032,
+      -17.149,
+      -138.989,
+      -84.424
+    ],
+    "unchangedSamples": 1527
+  },
+  "browser": {
+    "renderOnly": true,
+    "originalGroundUnchanged": true,
+    "originalGeometry": "WIP_precinct_ground",
+    "grovePlants": 112,
+    "trees": 10,
+    "plantExtent": [
+      -83.032,
+      -17.149,
+      -138.989,
+      -84.424
+    ]
+  },
+  "routeSamples": 1929,
+  "frames": {
+    "before-north-pasture-stable-reveal.png": "2844596fa277bd42cd3dbc859d6788c912c96a8e6297942961867a607ff10a39",
+    "after-north-pasture-stable-reveal.png": "672147d3e0d7bfc25de2380b50da599f95bb7ff55155c984211407f2ba52c736",
+    "before-north-pasture-central-route.png": "a0ee631257823ef7ff7c1ab5b87183f5b4a01df66f5e7922d1acb51a52c0ef07",
+    "after-north-pasture-central-route.png": "8a29c13d2241d2de07aa64b0b06ab20aecbb6108506b89db8158a0a5dce048f3",
+    "before-north-pasture-north-pastures.png": "57f1ac31d6bb585dbec7eeccc22eacc5ce3d9336427f2bd716ca8d34efebc100",
+    "after-north-pasture-north-pastures.png": "cd8dc66e25baf8c57a8b114ba75fca53fe0e43df662dfb03323c0874b12a3021"
+  },
+  "comparison": "Same camera and original geometry; only the original pasture shader and planted boundary shelter belts are toggled. Paths, stone and collision geometry remain unchanged.",
+  "changedPixelsOverThreeRGB": {
+    "stable-reveal": 19132,
+    "central-route": 108436,
+    "north-pastures": 178621
+  }
+}

@@ -3189,3 +3189,10 @@ Add `&park-rounded-crowns` to the wider art preview. The five visible
 Park roadside orchard trees use curved leaves with shorter blades,
 not stacked foliage cards. Their branch and route geometry and the
 separate West windbreak are unchanged.
+
+### North pasture fabric
+Add `&north-pasture-fabric` to the wider art preview. A shaded grazed
+pasture, damp hollows and measured field-edge shelter belts continue
+from Stable Gate into the northern paddock. All plant seats are
+sampled on the original meadow; the original route and ground
+geometry are unchanged.
