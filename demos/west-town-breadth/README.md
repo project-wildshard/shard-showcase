@@ -3172,3 +3172,9 @@ weathered skyline and its wooded crown stand beyond the native ground
 edge at z=248. The model, shade and seeded root placement can be edited
 in the Three.js source. No original ground, route, collision or live
 deployment is changed.
+
+### Range landing stone
+Add `&range-landing-stone-spread` to the wider art preview. Three native
+Range materials now use a continuous terrain-matched stone and earth
+palette with individual stone courses, compacted shoulders and a
+quieter worn curb. Original geometry, paths and collision are unchanged.

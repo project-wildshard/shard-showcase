@@ -1,0 +1,58 @@
+{
+  "geometry": {
+    "sourceSurfaces": [
+      [
+        "green_footprint_with_pedestrian_square_and_curbs_1",
+        "RANGE LAND pathstone",
+        [
+          -81.36,
+          0.01,
+          60,
+          -24.64,
+          0.18,
+          150.39
+        ]
+      ],
+      [
+        "green_footprint_with_pedestrian_square_and_curbs_2",
+        "RANGE LAND sand",
+        [
+          -86,
+          0.01,
+          78,
+          -15.25,
+          0.032,
+          150
+        ]
+      ],
+      [
+        "green_footprint_with_pedestrian_square_and_curbs_3",
+        "RANGE LAND light",
+        [
+          -86.19,
+          0.01,
+          69.78,
+          -19.81,
+          0.19,
+          150.39
+        ]
+      ]
+    ],
+    "at": "Range Gate approach and crossing",
+    "geometryChanged": false,
+    "sceneryOnly": true,
+    "addsVaryings": 0
+  },
+  "routeSamples": 1929,
+  "frames": {
+    "before-range-crossing-arrival.png": "d9940ecb7f0c24b5e878c5f87df853b4c2e7a227482d303451522a16414a95e9",
+    "after-range-crossing-arrival.png": "30e1a0e81f931ba5a9469fafdcec6f5924d0a03f0d27bbe00ad61fac720e3c4b",
+    "before-range-crossing-crossing.png": "55705881b2762e3e073e3011302427fa8789aacd9ca0d50f4150fe82e49b6703",
+    "after-range-crossing-crossing.png": "7ca0207d45b4d807f8e85f05de7a42dca24b2cd7d49a3d65c478310df6b08166"
+  },
+  "changedPixelsOverThreeRGB": {
+    "arrival": 37783,
+    "crossing": 199041
+  },
+  "comparison": "Exact same camera, collision and terrain topology; only the dressing of three original Range surfaces is toggled."
+}
