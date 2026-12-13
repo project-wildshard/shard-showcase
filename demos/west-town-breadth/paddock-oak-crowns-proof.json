@@ -1,0 +1,33 @@
+{
+  "geometry": {
+    "sceneryOnly": true,
+    "nativeStems": 8,
+    "oldCanopies": 16,
+    "modeledLeaves": 36312,
+    "sourceLobes": 1336,
+    "originalStemsUnchanged": true
+  },
+  "browser": {
+    "sceneryOnly": true,
+    "nativeStems": 8,
+    "oldCanopies": 16,
+    "modeledLeaves": 36312,
+    "sourceLobes": 1336,
+    "originalStemsUnchanged": true
+  },
+  "routeSamples": 1929,
+  "frames": {
+    "before-paddock-oak-stable-shade.png": "59112f7e4ab14ed42f94fcc35abbd99ed0db63739f8b9a6581d7402fe27896f6",
+    "after-paddock-oak-stable-shade.png": "f2da0f813ee8fa11df3c7634b9b3418cb95de32b3cf79ffbbc2fd5c6fd19eed3",
+    "before-paddock-oak-paddock-line.png": "fb8e7d4dd492f5efecfa2f41a8ac4536af5eb3a904a01ca4f04a0a1694983f6f",
+    "after-paddock-oak-paddock-line.png": "cde2ffaf4612c3a9aa46b36cf2d6c938cb159b12c555d01b7e21fc5a07038ff5",
+    "before-paddock-oak-chute-shade.png": "885636309c46ee7f304936f0aba6797bf531b92eaf42695d85b2a1309f60d6dd",
+    "after-paddock-oak-chute-shade.png": "4d4d68931690e80f4d0035a9a75a49d7b140806d5fc605b333ef4ab86c7b6399"
+  },
+  "comparison": "Same camera and original geometry; only the native canopies are toggled. Their original trunks and route clearances remain unchanged.",
+  "changedPixelsOverThreeRGB": {
+    "stable-shade": 32752,
+    "paddock-line": 6222,
+    "chute-shade": 38487
+  }
+}

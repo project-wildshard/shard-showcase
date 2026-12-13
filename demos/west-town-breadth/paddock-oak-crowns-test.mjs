@@ -1,0 +1,18 @@
+import * as T from 'three';
+import assert from 'node:assert/strict';
+import {readFile} from 'node:fs/promises';
+import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
+import {buildPaddockOakCrowns} from './paddock-oak-crowns.mjs';
+globalThis.self=globalThis;
+const bytes=await readFile(process.argv[2]??new URL('../baseline/range-landscape-WIP.glb',import.meta.url));
+const {scene:base}=await new GLTFLoader().register(()=>({name:'native-oak-canopy-validation',loadTexture:()=>Promise.resolve(new T.Texture())})).parseAsync(bytes.buffer.slice(bytes.byteOffset,bytes.byteOffset+bytes.byteLength),'');
+const scene=new T.Scene();scene.add(base);
+const states=base.children.map(o=>[o,o.geometry,o.visible]);
+const c=buildPaddockOakCrowns(scene,base);
+assert(c.receipt.originalStemsUnchanged&&c.receipt.nativeStems===8&&c.receipt.oldCanopies===16);
+const high=new T.Box3().setFromObject(scene.getObjectByName('Paddock oaks with modeled lobed crowns at original stems'),true);
+assert(high.min.y>2.40&&high.max.y<6.3);
+assert.equal(scene.getObjectByName("Paddock oaks with modeled lobed crowns at original stems").children.length,8);
+for(const [o,g,v] of states)assert(o.geometry===g&&(!o.name.includes('flared_trunk')||o.visible===v));
+c.toggle(false);for(const [o,g,v] of states)assert(o.geometry===g&&o.visible===v);
+console.log(JSON.stringify(c.receipt));

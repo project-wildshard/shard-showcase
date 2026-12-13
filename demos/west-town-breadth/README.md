@@ -3232,3 +3232,9 @@ Add `&north-course-ground` for a continuous dressing between the paddock,
 chute and original 479 m riding oval. Wheel wear and gravel follow the
 existing track’s exact rounded-rectangle boundaries. Terrain, starting
 marker, track width and all gameplay remain unchanged.
+
+### Paddock oak crowns
+Add `&paddock-oak-crowns` to replace the eight original solid
+crown masses with individually folded lobed leaves. The crown is
+grown from each original footprint; trees retain their original
+trunks, roots and established route clearances.
