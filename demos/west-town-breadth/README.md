@@ -3238,3 +3238,9 @@ Add `&paddock-oak-crowns` to replace the eight original solid
 crown masses with individually folded lobed leaves. The crown is
 grown from each original footprint; trees retain their original
 trunks, roots and established route clearances.
+
+### Movers course materials
+Add `&movers-course-materials` to visually replace blank retaining
+surfaces with block courses and give the equipment an aged metal finish.
+Sixty-five native meshes keep their exact geometry, perimeter, safety
+colors, markers and route behavior.

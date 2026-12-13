@@ -1,0 +1,44 @@
+{
+  "geometry": {
+    "sceneryOnly": true,
+    "originalGeometry": true,
+    "safetyOrangeRetained": true,
+    "materialRoles": {
+      "gravel": 4,
+      "stone": 14,
+      "copper": 29,
+      "pit": 1,
+      "active": 17
+    },
+    "originalMeshes": 65,
+    "unchangedSigns": 6
+  },
+  "browser": {
+    "sceneryOnly": true,
+    "originalGeometry": true,
+    "safetyOrangeRetained": true,
+    "materialRoles": {
+      "gravel": 4,
+      "stone": 14,
+      "copper": 29,
+      "pit": 1,
+      "active": 17
+    },
+    "originalMeshes": 65
+  },
+  "routeSamples": 1929,
+  "frames": {
+    "before-movers-course-station-threshold.png": "940772277102ff9ce1c9c85073670baead75a751b108eca818f2d129c2472ba2",
+    "after-movers-course-station-threshold.png": "6f180e4c5e3af0b20133a047ea0ccaccad1bd0deadf77273225e0be1e70dad36",
+    "before-movers-course-course-face.png": "e86808a5426ddc5d85f5e8d6b00c4cf520f7793afdaae7b0ac7325ddbff37c6f",
+    "after-movers-course-course-face.png": "753dae4cef2040acb2961e2ae1d6fdd5734927a05551ae012f40fdadc836b0bf",
+    "before-movers-course-whole-course.png": "29e53ee1d150d2646ffd94033e197fba875f21a193e3cc74788e2d7db72cf81b",
+    "after-movers-course-whole-course.png": "c5fda6d5e040cf5d1a90683f64e9298d7194a3d713bd4528481a31f2d97d109e"
+  },
+  "comparison": "Same camera and original geometry; only material finishes on the original course meshes are toggled. Original geometry, route and signage remain unchanged.",
+  "changedPixelsOverThreeRGB": {
+    "station-threshold": 86478,
+    "course-face": 163455,
+    "whole-course": 109570
+  }
+}
