@@ -1,0 +1,17 @@
+import assert from 'node:assert/strict';
+import * as T from 'three';
+import {readFile} from 'node:fs/promises';
+import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
+import {rebuildHoverYardSurface} from './hover-yard-surface.mjs';
+globalThis.self=globalThis;
+const r=await readFile(new URL('../baseline/range-landscape-WIP.glb',import.meta.url));
+const {scene:base}=await new GLTFLoader().register(()=>({name:'survey',loadTexture:()=>Promise.resolve(new T.Texture())})).parseAsync(r.buffer.slice(r.byteOffset,r.byteOffset+r.byteLength),'');
+const name='zone_paving_precise_footprint_and_Park_Gate_route';
+const floor=base.getObjectByName(name),g=floor.geometry,m=floor.material;
+const a=rebuildHoverYardSurface({base});assert(a.receipt.sceneryOnly&&a.receipt.addedVaryings===0);
+const s={vertexShader:'void main(){}',fragmentShader:'void main(){\n#include <roughnessmap_fragment>\n}'};
+floor.material.onBeforeCompile(s,undefined);
+assert(s.fragmentShader.includes('vec3 viewP=-vViewPosition')&&!/^ *varying /m.test(s.fragmentShader)&&s.vertexShader==='void main(){}');
+a.toggle(false);assert(floor.geometry===g&&floor.material===m);
+a.toggle(true);assert(floor.geometry===g&&floor.material!==m);
+console.log(JSON.stringify(a.receipt));

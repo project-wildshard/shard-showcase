@@ -3153,3 +3153,9 @@ Add `&park-launch-wall-facing` to the wider art preview. The original
 face is covered by a reversible, inset sandstone facing. Fixture tests
 check all added material against the native bounds. The original
 collision, hover route and published game are unchanged.
+
+### Hover yard ground finish
+Add `&hover-yard-surface` to the wider art preview. It uses the original
+hover-yard mesh, varying the open apron from dry verge through sandy
+wear into stone beside the launch wall. No new varying, mesh, collider,
+route or published build is introduced.

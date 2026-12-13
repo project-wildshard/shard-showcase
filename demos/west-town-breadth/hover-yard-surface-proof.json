@@ -1,0 +1,46 @@
+{
+  "geometry": {
+    "originalSurface": "zone_paving_precise_footprint_and_Park_Gate_route",
+    "originalBounds": [
+      -234,
+      0,
+      112,
+      -100,
+      0,
+      234
+    ],
+    "width": 134,
+    "depth": 122,
+    "visualScope": "west/north apron, procedural stone and sandy verge",
+    "addedVaryings": 0,
+    "sceneryOnly": true
+  },
+  "browser": {
+    "originalSurface": "zone_paving_precise_footprint_and_Park_Gate_route",
+    "originalBounds": [
+      -234,
+      0,
+      112,
+      -100,
+      0,
+      234
+    ],
+    "width": 134,
+    "depth": 122,
+    "visualScope": "west/north apron, procedural stone and sandy verge",
+    "addedVaryings": 0,
+    "sceneryOnly": true
+  },
+  "routeSamples": 1929,
+  "frames": {
+    "before-hover-yard-approach.png": "386c195446904572143b4e93becc1d07e0b649e2c18a5d6da4b0d05c48d08fd8",
+    "after-hover-yard-approach.png": "386c195446904572143b4e93becc1d07e0b649e2c18a5d6da4b0d05c48d08fd8",
+    "before-hover-yard-perimeter.png": "f64ac78cd136d0e9c733b1519dcbce9f7443bd6f258002cf39c92d37291ff30e",
+    "after-hover-yard-perimeter.png": "b0b9851274220b8dbf7b05eb55599dd484b367dedb1136f66bce7b3b937d2853"
+  },
+  "comparison": "Same camera and original geometry. The perimeter shot shows a large material change; the covered approach shot shows no change. The existing material below that approach remains untouched.",
+  "changedPixelsOverThreeRGB": {
+    "approach": 0,
+    "perimeter": 208617
+  }
+}
