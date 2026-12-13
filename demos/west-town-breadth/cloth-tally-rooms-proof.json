@@ -1,0 +1,244 @@
+{
+  "scope": "Rebuilt the Linen Gallery north work lights and the Weigh House south tally bay. Matched player-height staged Chromium with unchanged original asset and collision.",
+  "nativeAssetSHA256": "a44a46cd472c11b2a37b78fbdeda7a6908b6e754af8f4a458a150fb395c0f2f5",
+  "routeProbeSamples": 1929,
+  "canonicalPortraitMatches": true,
+  "geometryTest": {
+    "tally": {
+      "tallyRoomWidth": 5.0600000000000005,
+      "glazedLights": 5,
+      "maxProjection": 0.248,
+      "backDepth": 0.595
+    },
+    "lights": {
+      "rooms": [
+        {
+          "width": 4.01,
+          "lights": 6
+        },
+        {
+          "width": 4.43,
+          "lights": 7
+        }
+      ],
+      "totalLights": 13,
+      "depth": 0.56,
+      "maxProjection": 0.19,
+      "oldDoorsAndLowerAlcovesKept": true
+    },
+    "samples": 819,
+    "recess": 10,
+    "seats": {
+      "w335-weigh-south": {
+        "eye": [
+          -108.35,
+          1.7120000001043083,
+          19.17
+        ],
+        "aim": [
+          -112.6,
+          2.68,
+          17.63
+        ],
+        "f": 73,
+        "ground": 0.012000000104308128,
+        "source": "source_ground_plane_and_added_circulation"
+      },
+      "w290-31-north": {
+        "eye": [
+          -127.1,
+          1.7120000001043079,
+          46.679999999999964
+        ],
+        "aim": [
+          -119.5,
+          3.26,
+          47.9
+        ],
+        "f": 76,
+        "ground": 0.012000000104308017,
+        "source": "source_ground_plane_and_added_circulation"
+      },
+      "range-in": {
+        "eye": [
+          -36,
+          1.7,
+          64
+        ],
+        "aim": [
+          -36,
+          2.7,
+          46
+        ],
+        "f": 60,
+        "ground": 0.04100000113248825,
+        "source": "green_footprint_with_pedestrian_square_and_curbs_1"
+      }
+    }
+  },
+  "scene": {
+    "tally": {
+      "tallyRoomWidth": 5.0600000000000005,
+      "glazedLights": 5,
+      "maxProjection": 0.248,
+      "backDepth": 0.595
+    },
+    "linen": {
+      "rooms": [
+        {
+          "width": 4.01,
+          "lights": 6
+        },
+        {
+          "width": 4.43,
+          "lights": 7
+        }
+      ],
+      "totalLights": 13,
+      "depth": 0.56,
+      "maxProjection": 0.19,
+      "oldDoorsAndLowerAlcovesKept": true
+    }
+  },
+  "cameraSupport": {
+    "w335-weigh-south": {
+      "eye": [
+        -108.35,
+        1.7120000001043083,
+        19.17
+      ],
+      "aim": [
+        -112.6,
+        2.68,
+        17.63
+      ],
+      "f": 73,
+      "ground": 0.012000000104308128,
+      "source": "source_ground_plane_and_added_circulation"
+    },
+    "w290-31-north": {
+      "eye": [
+        -127.1,
+        1.7120000001043079,
+        46.679999999999964
+      ],
+      "aim": [
+        -119.5,
+        3.26,
+        47.9
+      ],
+      "f": 76,
+      "ground": 0.012000000104308017,
+      "source": "source_ground_plane_and_added_circulation"
+    },
+    "range-in": {
+      "eye": [
+        -36,
+        1.7,
+        64
+      ],
+      "aim": [
+        -36,
+        2.7,
+        46
+      ],
+      "f": 60,
+      "ground": 0.04100000113248825,
+      "source": "green_footprint_with_pedestrian_square_and_curbs_1"
+    }
+  },
+  "frames": {
+    "w335-weigh-south": {
+      "desktop": {
+        "beforeSHA256": "d59bd32f96be3717f6c960030bc79a56b5531464629c483d0a10710cfc0eacc8",
+        "afterSHA256": "3c2b10f6162e04684b4a3483435058eab418d9707f00152c6bd3642ad2f90683",
+        "changedRgbPixels": 28104,
+        "exactRgbUnchanged": false,
+        "bounds": [
+          557,
+          0,
+          761,
+          347
+        ]
+      },
+      "portrait": {
+        "beforeSHA256": "e7bfc68bb70f8a1a4abd23f6271a959411c36acc241e54ccb3a767d00cce77f9",
+        "afterSHA256": "5223312ec24c6b2a2c6b6790b4f4c43d17939f281eed936ee9f84a21a8f4d7e7",
+        "changedRgbPixels": 29618,
+        "exactRgbUnchanged": false,
+        "bounds": [
+          110,
+          0,
+          319,
+          356
+        ]
+      }
+    },
+    "w290-31-north": {
+      "desktop": {
+        "beforeSHA256": "844d8e915a7a44b33b5dd6beb72d4b94165450b20b1d312acc3cb828ec9ec47b",
+        "afterSHA256": "f720706251cec8c3eeca261dc8ca755afa70cd48ffc57a3a7b4eb072ab22b457",
+        "changedRgbPixels": 42268,
+        "exactRgbUnchanged": false,
+        "bounds": [
+          601,
+          0,
+          1279,
+          404
+        ]
+      },
+      "portrait": {
+        "beforeSHA256": "9d95c7d14327c96db3179f8dfd2c496d96187cd0e438b39d27588e52356435f3",
+        "afterSHA256": "5afa3fbc3df12541c1bdc7d013585c5a556120c009ea31cb9a4b0259597dd67d",
+        "changedRgbPixels": 39423,
+        "exactRgbUnchanged": false,
+        "bounds": [
+          155,
+          0,
+          389,
+          415
+        ]
+      }
+    },
+    "range-in": {
+      "desktop": {
+        "beforeSHA256": "f3a3c8c920c205a3ff04186e3f993dbd3c9d6582f9c85924cea03fd120a0dd61",
+        "afterSHA256": "f3a3c8c920c205a3ff04186e3f993dbd3c9d6582f9c85924cea03fd120a0dd61",
+        "changedRgbPixels": 0,
+        "exactRgbUnchanged": true,
+        "bounds": null
+      },
+      "portrait": {
+        "beforeSHA256": "cf9ee4b4230ee1ee74cd534dceeb4d88bff6ee40c022dea6d1502b6c4b8015ff",
+        "afterSHA256": "cf9ee4b4230ee1ee74cd534dceeb4d88bff6ee40c022dea6d1502b6c4b8015ff",
+        "changedRgbPixels": 0,
+        "exactRgbUnchanged": true,
+        "bounds": null
+      }
+    }
+  },
+  "regrades": [
+    {
+      "lot": "W0b-LOT-05",
+      "facet": "south",
+      "key": "w335-weigh-south",
+      "before": null,
+      "after": 4.4,
+      "reason": "First supported rear-wall view. The tally bay is now shaped out from the wall with real stone bearings and a recessed glazed center. The door and receipt counter are clear; the enclosed lane still reads dark and narrow."
+    },
+    {
+      "lot": "W0b-LOT-31",
+      "facet": "north",
+      "key": "w290-31-north",
+      "before": 4.3,
+      "after": 4.5,
+      "reason": "Two continuous framed work-light rows replace separate flat windows above the original linen alcoves. The shadow line and deeper upper wall read on phone, but the opposing plaster still fills much of the lane."
+    }
+  ],
+  "coverage": {
+    "total": 431,
+    "belowFive": 263,
+    "ungraded": 167,
+    "cleared": 1
+  }
+}

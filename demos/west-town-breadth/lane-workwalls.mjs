@@ -1,3 +1,4 @@
+import {buildLinenLights,linenLightCuts} from './cloth-tally-rooms.mjs';
 import * as T from 'three';
 import {prism} from './rebuilt-block.mjs';
 
@@ -98,11 +99,11 @@ export function weaveNorthWorkwall({d,t,w,h,s}){
 
 // Two low openings let the narrow linen alley read as a working room.
 // The existing arched entrance remains at u=0 with its original sill.
-export function linenNorthWorkwall({d,t,w,h,s,frontWall}){
+export function linenNorthWorkwall({d,t,w,h,s,frontWall,clothTallyRooms=false}){
  const {clay,ash,wood,p,b,wall,course,frame}=tools(d,t,31003);
  const bays=[{u:-w*.276,r:1.38,b:.66,s:2.30,h:.39},{u:w*.268,r:1.15,b:.73,s:2.27,h:.43}];
  const top=3.28,stone=ash.clone().lerp(C('#8a8e7a'),.59);
- frontWall(d,w,h,t,s,{doors:true,workyardBase:{splitY:top,build:([door])=>{
+ frontWall(d,w,h,t,s,{doors:true,serviceFace:clothTallyRooms?{cuts:linenLightCuts,skipWindows:({cy})=>Math.abs(cy-4.47)<.001}:null,workyardBase:{splitY:top,build:([door])=>{
   wall(w,top,[door,...bays.map(q=>arch(q.u,q.r,q.b,q.s,q.h))],C('#a39b86'),.57);
   for(let j=0;j<11;j++){
    const y=.021+j*.294,blocked=[];
@@ -135,5 +136,6 @@ export function linenNorthWorkwall({d,t,w,h,s,frontWall}){
   }
   b('limestone',w-.02,.151,.226,0,3.20,.049,stone);
  }}});
- return {name:'north',streetDoor:true,trade:'linen airing alcoves',throughCuts:bays.length,visibleRecess:.34,wallDepth:.57,maxProjection:.23,colliderChanged:false};
+ const lights=clothTallyRooms?buildLinenLights({d,t,w,h}):null;
+ return {name:'north',streetDoor:true,...(lights?{lights}:{}),trade:'linen airing alcoves',throughCuts:bays.length,visibleRecess:.34,wallDepth:.57,maxProjection:.23,colliderChanged:false};
 }

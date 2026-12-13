@@ -2973,3 +2973,16 @@ surface, collision or gameplay interaction changes.
 Compare `vacant6-corner` and the supported `w334-smith-southeast` seat.
 Run `node demos/west-town-breadth/zip-smith-corners-test.mjs` for the
 camera support, sightlines, recess depth and clear pavement checks.
+
+### W335: Linen work lights and Weigh House tally room
+
+Add `&cloth-tally-rooms` to the joined town walk. Lot 31's street face
+gains two continuous bands of inset work lights, canted wood ends and
+shelves above the existing cloth alcoves. At the Weigh House, a framed
+tally room gives the south bay a visible interior, a folded metal top
+and a projecting glass front on the existing stone bearing. No door,
+street, original asset or collision data changes.
+
+Compare `w290-31-north` and `w335-weigh-south`. Run
+`node demos/west-town-breadth/cloth-tally-rooms-test.mjs` to test the
+supported seats, recesses and clear path beside both walls.

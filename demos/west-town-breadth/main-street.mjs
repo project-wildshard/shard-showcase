@@ -153,7 +153,7 @@ function layEdges(d,floorY){
  }
  return {bounds,stones,samples,maxOffset:.025};
 }
-export function renovateMainStreet({scene,base,lots,floorY,leaseSides=false,joineryYard=false,weighHouseRear=false,civicRoofSeats=false,marketUpperFronts=false,leaseWest=false,workshopPockets=false,cornerCuts=false,workingCornerBays=false,streetWorkingFronts=false,mercersRainfronts=false,marketLoadingFronts=false,mercerZipWorkwalls=false}){
+export function renovateMainStreet({scene,base,lots,floorY,leaseSides=false,joineryYard=false,weighHouseRear=false,civicRoofSeats=false,marketUpperFronts=false,leaseWest=false,workshopPockets=false,cornerCuts=false,workingCornerBays=false,streetWorkingFronts=false,mercersRainfronts=false,marketLoadingFronts=false,clothTallyRooms=false,mercerZipWorkwalls=false}){
  const ids=new Set(trades.map(h=>h.id)),counts=new Map(),hidden=[];
  const signs=[];
  base.traverse(o=>{
@@ -183,7 +183,8 @@ export function renovateMainStreet({scene,base,lots,floorY,leaseSides=false,join
    }
    else if(joineryYard&&s.id===4&&face==="south")yard.push({lot:s.id,face,...joineryYardElevation({d,t,w:width,h:l.h,s,prism,frontWall})});
    else if(weighHouseRear&&s.id===5&&face==="south"){
-    weigh.push({lot:s.id,face,...buildWeighHouseRear({d,t,w:width,h:l.h,s,prism,frontWall})});
+    const prev=q=>buildWeighHouseRear({d:q,t,w:width,h:l.h,s,prism,frontWall});
+    weigh.push({lot:s.id,face,...(clothTallyRooms?d.preserveShading(prev,()=>buildWeighHouseRear({d,t,w:width,h:l.h,s,prism,frontWall,clothTallyRooms})):prev(d))});
     if(marketLoadingFronts)loadingFronts.push(d.preserveShading(()=>{},()=>buildLoadingHood({d,t,prism,surf,site:"weigh"})));
    }
    else {

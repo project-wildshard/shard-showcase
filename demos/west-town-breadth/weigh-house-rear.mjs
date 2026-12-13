@@ -1,3 +1,4 @@
+import {buildWeighTallyRoom} from './cloth-tally-rooms.mjs';
 import * as T from 'three';
 
 const C=h=>new T.Color(h);
@@ -8,7 +9,7 @@ const rect=(l,y,r,h)=>[[l,y],[r,y],[r,h],[l,h]];
 // An old weigh-house rear is on the enclosed street, not another shop
 // front. A deep receipt counter faces the near turn; high louvres and a
 // recessed shutter sit inside the stone bay. The center door stays put.
-export function buildWeighHouseRear({d,t,w,h,s,prism,frontWall}){
+export function buildWeighHouseRear({d,t,w,h,s,prism,frontWall,clothTallyRooms=false}){
  if(w<14.9||h!==7)throw Error('Wrong original Weigh House rear envelope');
  const width=w/2,oak=C('#604d3b'),mortar=C('#8e816f'),dusk=C('#424239'),limestone=C('#a99679'),clay=C('#a58670'),iron=C('#515047'),wet=C('#77705c');
  const bay={l:2.03,r:6.50,b:1.06,hi:2.37};
@@ -37,7 +38,9 @@ export function buildWeighHouseRear({d,t,w,h,s,prism,frontWall}){
   }
  }
  box('limestone',w-.11,.128,.24,0,2.82,.033,mortar);
+ let tallyRoom=null;
  for(const [i,q] of [bay,vent,loft].entries()){
+  if(i===2&&clothTallyRooms){tallyRoom=buildWeighTallyRoom({d,t,o:q});continue;}
   const span=q.r-q.l,x=(q.l+q.r)/2,hh=q.hi-q.b;
   pa('oak',rect(q.l-.005,q.b-.005,q.r+.005,q.hi+.005),-.48,-.417,dusk,i+32);
   for(const u of [q.l-.087,q.r+.087]){
@@ -74,6 +77,6 @@ export function buildWeighHouseRear({d,t,w,h,s,prism,frontWall}){
   const p=[[x-.13,3.60],[x+.12,3.59],[x+.17,6.23],[x-.166,6.22]];
   pa('limestone',p,-.066,.133,limestone.clone().lerp(mortar,.24+.15*R(j)),820+j);
  }
- return {originalDoor:[0,.048,1.8,2.64],counterBays:1,ventBays:1,shutterBays:1,lowerStoneUnits:ledgers,
+ return {...(tallyRoom?{tallyRoom}:{}),originalDoor:[0,.048,1.8,2.64],counterBays:1,ventBays:1,shutterBays:1,lowerStoneUnits:ledgers,
   maxProjection:.222,originalRoofAndRoute:true};
 }
