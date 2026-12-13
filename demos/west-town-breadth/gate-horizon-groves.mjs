@@ -49,7 +49,20 @@ function leaf(b,center,angle,len,width,tone){
  nodes.forEach((p,k)=>point(b,p,tone.clone().multiplyScalar(k===4?1.07:k===0?.91:1)));
  for(let j=0;j<4;j++)b.i.push(i+j,i+(j+1)%4,i+4);
 }
-function form(bark,crown,zone,origin,h,w,seed){
+// A second editable canopy uses individual folded, curved leaves. The
+// original source branches, root seats and far West crowns are unchanged.
+function fineLeaf(b,center,theta,len,width,tone,k){
+ const along=V(Math.cos(theta),.56*(R(k+17)-.53),Math.sin(theta)).normalize();
+ const side=V(-Math.sin(theta),.52*(R(k+31)-.53),Math.cos(theta)).normalize();
+ const norm=V().crossVectors(side,along).normalize(),base=b.p.length/3;
+ const offsets=[[-1,0,.01],[-.64,-.61,.03],[-.21,-1,.02],[.36,-.78,.06],[1,0,-.20],[.36,.78,.06],[-.21,1,.01],[-.64,.61,.035],[.04,0,.28]];
+ offsets.forEach(([a,s,n],i)=>{
+  const v=center.clone().addScaledVector(along,a*len).addScaledVector(side,s*width).addScaledVector(norm,n*width);
+  point(b,v,tone.clone().multiplyScalar(i===8?1.08:i===4?.88:(.89+.17*R(k+i*157))));
+ });
+ for(let j=0;j<8;j++)b.i.push(base+j,base+(j+1)%8,base+8);
+}
+function form(bark,crown,zone,origin,h,w,seed,fine=null){
  const park=zone==='Park',palette=(park?['#ac8d66','#655e48']:['#675749','#4f4838']).map(C);
  const leaves=(park?['#657548','#8a8745','#a09653','#ac8548','#596c45']:['#435844','#63714c','#747c4c','#5d6d52','#536349']).map(C);
  const drift=V((R(seed+1)-.5)*.80,0,(R(seed+2)-.5)*1.02);
@@ -81,6 +94,20 @@ function form(bark,crown,zone,origin,h,w,seed){
       .lerp(leaves[(i+1)%leaves.length],.21+.37*R(v+50)).multiplyScalar(.87+.25*R(v+37));
     leaf(crown,center,n,len,width,tone);total++;
    }
+   if(fine){
+    for(let p=0;p<62;p++){
+     const v=m+p*113,kf=743+v*13,n=p*2.399963+R(m+65)*3;
+     const along=.38+.62*R(kf),radius=(.13+.72*Math.sqrt(R(kf+13)))*thickness;
+     const lift=(R(kf+58)-.52)*thickness*.78;
+     const shade=R(kf+14),direction=n+.83*Math.sin(m*.628+p*.317);
+     const c=end.clone().lerp(base,1-along).add(V(Math.cos(n)*radius,lift,Math.sin(n)*radius));
+     const a=.064+.093*R(kf+29),breadth=a*(.49+.15*R(kf+63));
+     if(offset(zone,c.x,c.z)<6.95+a)continue;
+     const tone=leaves[(i+j)%leaves.length].clone().lerp(leaves[(j+1+i*7)%leaves.length],.25+.55*shade)
+      .lerp(C('#485944'),.19+.21*(1-along)).multiplyScalar(.77+.31*R(kf+38));
+     fineLeaf(fine,c,direction,a,breadth,tone,kf);
+    }
+   }
    clusters++;
   }
  }
@@ -93,7 +120,7 @@ function mesh(buffer,name,shadow,leaf){
  const mat=new T.MeshStandardMaterial({vertexColors:true,roughness:.96,side:leaf?T.DoubleSide:T.FrontSide});
  const m=new T.Mesh(g,mat);m.name=name;m.castShadow=shadow;m.receiveShadow=true;return m;
 }
-export function buildGateHorizonGroves({scene,base,floorY}){
+export function buildGateHorizonGroves({scene,base,floorY,roundedPark=false}){
  const root=new T.Group(),r=new T.Raycaster(),down=V(0,-1,0),guards=[],raised=[];
  root.name='Park orchard and West windbreak horizon groves';
  scene.updateMatrixWorld(true);
@@ -112,9 +139,9 @@ export function buildGateHorizonGroves({scene,base,floorY}){
   }
   return true;
  }
- const result=[];
+ const result=[];let variants=null;
  for(const {zone,trees} of plots){
-  const bark=bin(),crown=bin(),planted=[];
+  const bark=bin(),crown=bin(),fine=zone==='Park'&&roundedPark?bin():null,planted=[];
   for(const [x0,z0,h,w,k] of trees){
    let spot=null;
    for(const [dx,dz] of [[0,0],[.38,0],[-.38,0],[0,.43],[0,-.43],[.59,.60],[-.58,-.61]]){
@@ -126,19 +153,28 @@ export function buildGateHorizonGroves({scene,base,floorY}){
    }
    if(!spot)continue;
    const {x,z,y,s}=spot,plinth=Math.max(y,s?.point.y??y);
-   const info=form(bark,crown,zone,V(x,plinth-.077,z),h,w,k);
+   const info=form(bark,crown,zone,V(x,plinth-.077,z),h,w,k,fine);
    planted.push({x:fixed(x),z:fixed(z),nativeY:fixed(y),surfaceY:fixed(plinth),surface:s?.object.name??'native land',height:h,...info});
   }
   if(planted.length<5)throw Error(zone+' gate horizon has insufficient surveyed seats: '+planted.length);
   let clearMin=Infinity;
-  for(const layer of [bark,crown])for(let i=0;i<layer.p.length;i+=3){
+  for(const layer of [bark,crown,...(fine?[fine]:[])])for(let i=0;i<layer.p.length;i+=3){
    const q=offset(zone,layer.p[i],layer.p[i+2]);
    if(q<6.88)throw Error(zone+' plant enters the preserved approach '+q);
    clearMin=Math.min(clearMin,q);
   }
   root.add(mesh(bark,zone+' shaped trunks and branches',true,false),mesh(crown,zone+' separate leaf clusters',false,true));
+  if(fine){
+   const legacy=root.getObjectByName('Park separate leaf clusters');
+   const rounded=mesh(fine,'Park curved individual orchard leaves',false,true);
+   root.add(rounded);legacy.visible=false;
+   variants={old:legacy,rounded,leafCount:fine.p.length/27,maxBladeLength:.314};
+  }
   result.push({zone,planted,clearMin:fixed(clearMin),triangles:(bark.i.length+crown.i.length)/3});
  }
  scene.add(root);
- return {result,guardMeshes:guards.length,renderOnly:true,collidersChanged:false};
+ return {result,guardMeshes:guards.length,renderOnly:true,collidersChanged:false,...(variants?{
+  roundedPark:{leafCount:variants.leafCount,maxBladeLength:variants.maxBladeLength},
+  toggleParkCrown:on=>{variants.old.visible=!on;variants.rounded.visible=!!on;},
+ }: {})};
 }

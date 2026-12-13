@@ -3183,3 +3183,9 @@ quieter worn curb. Original geometry, paths and collision are unchanged.
 Add `&range-eastern-folds` to the wider art preview. Rolling meadow, shaped earth and a planted coppice connect the
 southern skyline to the east beyond the native x=3 edge. The original
 ground, route and collision remain unchanged.
+
+### Park orchard crowns
+Add `&park-rounded-crowns` to the wider art preview. The five visible
+Park roadside orchard trees use curved leaves with shorter blades,
+not stacked foliage cards. Their branch and route geometry and the
+separate West windbreak are unchanged.
