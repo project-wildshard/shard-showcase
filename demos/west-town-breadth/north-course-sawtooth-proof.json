@@ -1,0 +1,44 @@
+{
+  "geometry": {
+    "sceneryOnly": true,
+    "originalBoundaryZ": -245,
+    "bounds": [
+      -247.4,
+      2.9,
+      -353.5,
+      -244.99
+    ],
+    "peak": 49.51,
+    "groundTriangles": 67728,
+    "rootedTrees": 116,
+    "seamSamples": 2780
+  },
+  "browser": {
+    "sceneryOnly": true,
+    "originalBoundaryZ": -245,
+    "bounds": [
+      -247.4,
+      2.9,
+      -353.5,
+      -244.99
+    ],
+    "peak": 49.51,
+    "groundTriangles": 67728,
+    "rootedTrees": 116
+  },
+  "routeSamples": 1929,
+  "frames": {
+    "before-north-course-ridge-riding-reveal.png": "736245a75087d8b74968fc1f9920bd2a8e87e1911ed950f15467eeeb54dbcb75",
+    "after-north-course-ridge-riding-reveal.png": "37ed8bf2ed6e1c90f47e54221fbebfffe6f608d1942538ebf8d0fb4262069a1a",
+    "before-north-course-ridge-outer-oval.png": "e1e07389df6f9dc85bcca30d3c2f224d81d951b07a7541097402900b93d3e0a4",
+    "after-north-course-ridge-outer-oval.png": "28ba28209aadd01a62a2a799555ff09f4c4e37b18e1c00ecc3f24b8cd2ecfcee",
+    "before-north-course-ridge-ridge-and-oval.png": "d6ca5a5e19cb93ade3ee60e3a2df9907852e5cc9af182edb946af40a6de2b9c2",
+    "after-north-course-ridge-ridge-and-oval.png": "608b7c18c586fcf31c25cb1f887f31bf1c8293c6402f5472f272aa98d58fde06"
+  },
+  "comparison": "Same camera and original geometry; only the northern ridge outside the original playable scene is toggled.",
+  "changedPixelsOverThreeRGB": {
+    "riding-reveal": 21884,
+    "outer-oval": 246409,
+    "ridge-and-oval": 110620
+  }
+}

@@ -3244,3 +3244,9 @@ Add `&movers-course-materials` to visually replace blank retaining
 surfaces with block courses and give the equipment an aged metal finish.
 Sixty-five native meshes keep their exact geometry, perimeter, safety
 colors, markers and route behavior.
+
+### North riding-course ridge
+Add `&north-course-sawtooth` for the wooded limestone silhouette above
+the outer oval. A shallow saddle separates the two ridges. The
+extension begins below grade at the outer native edge and stays
+outside the original playable terrain.
