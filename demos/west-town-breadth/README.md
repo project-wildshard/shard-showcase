@@ -3131,3 +3131,11 @@ glasshouse sits west of the original Park route and preserves the
 native meadow geometry. Source benches, seeded trays and the curved metal
 frame are procedural. Use `capture-east-approach-pass.mjs` to reproduce its
 two camera angles; the script also accepts the other route features.
+
+### Park meadow basin
+Add `&park-conservatory&park-meadow-basin` to the wider review query.
+The original terrain visually reads as one continuous field on both sides
+of the old hard boundary. An editable procedural overlay samples the
+existing visible ground, retains the protected Park road and applies a
+world-scale color transition with rooted grass. No native geometry,
+collision, or published game changes.

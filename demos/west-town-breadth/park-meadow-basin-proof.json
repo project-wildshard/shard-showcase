@@ -1,0 +1,43 @@
+{
+  "geometry": {
+    "bounds": {
+      "x": [
+        -160.2,
+        -100.9
+      ],
+      "z": [
+        83.8,
+        144.1
+      ]
+    },
+    "sites": 8550,
+    "masked": 1045,
+    "triangles": 16732,
+    "instancedClumps": 297,
+    "visibleOverlayOnly": true
+  },
+  "browser": {
+    "bounds": {
+      "x": [
+        -160.2,
+        -100.9
+      ],
+      "z": [
+        83.8,
+        144.1
+      ]
+    },
+    "sites": 8875,
+    "masked": 720,
+    "triangles": 17232,
+    "instancedClumps": 293,
+    "visibleOverlayOnly": true
+  },
+  "routeSamples": 1929,
+  "frames": {
+    "before-meadow-arrival.png": "2dd77567d21f5b086b83bacf74c7870f4f5aada6125685fd5277f2bb6c76f1d8",
+    "after-meadow-arrival.png": "21f9d8d9af3f8e7e1d817f7d6800e6f1cd1569a6f4a22d25722924746497fd69",
+    "before-meadow-meadow.png": "707cc9e2e3e9d846557f3f25645bb5aa510725e0daa3104c9bd7524a3bbebc61",
+    "after-meadow-meadow.png": "45adc9353b54e1812c4ede23d6e68896a6f6cfe86ff9532dd3aac795fb9b7632"
+  }
+}
