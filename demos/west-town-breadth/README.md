@@ -3016,3 +3016,20 @@ Compare the original `zip-arrival` and `exchange33-north-west` seats on
 desktop and phone. Run `node demos/west-town-breadth/arrival-exchange-canopies-test.mjs`
 to check cable and deck clearance, street clearance, source-wall bearings,
 and overhead roof hits.
+
+### W338: Market Basin art-direction pass
+
+On the joined town walk add `&market-basin`. The same route now sits in
+front of a real procedural rock escarpment, not a background picture.
+Three high spans link the West Gate, Guild Street and Market mouth;
+walk underneath them to the existing obelisk, now framed by the bronze
+Beacon Dial. The late sun and haze share one palette through the route.
+The render-only pass leaves all source routes, movement and collisions
+alone. It does not change the published game or claim final visual parity.
+
+Compare `zip-arrival`, `west-in`, `market-shared-axis` and `civic-entry`
+at the same seats. Run `node demos/west-town-breadth/market-basin-test.mjs`
+for source-wall bearings and native path clearances. For a continuous,
+in-engine record, pass the full joined preview URL with `&market-basin`
+to `capture-market-basin.mjs`. The four renders are a camera rail, not
+proof of player-controlled traversal.

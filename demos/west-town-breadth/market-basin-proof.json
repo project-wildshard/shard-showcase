@@ -1,0 +1,523 @@
+{
+  "scope": "Scene-scale Market Basin art pass: true terrain, Beacon Dial silhouette, three linked overhead street spans, and shared warm/cool grade. Matched unchanged original cameras. Existing artwork and routes preserved.",
+  "nativeAssetSHA256": "a44a46cd472c11b2a37b78fbdeda7a6908b6e754af8f4a458a150fb395c0f2f5",
+  "routeProbeSamples": 1929,
+  "canonicalPortraitMatches": true,
+  "geometryTest": {
+    "geography": {
+      "bounds": [
+        [
+          91.6312,
+          -6,
+          -166
+        ],
+        [
+          200.6442,
+          64.3767,
+          165
+        ]
+      ],
+      "rockVertices": 21172,
+      "vertices": 26264,
+      "triangles": 51264,
+      "sceneScale": true
+    },
+    "street": {
+      "spans": [
+        {
+          "name": "Gate arrival",
+          "x": [
+            -118.1,
+            -112.4
+          ],
+          "width": 13.059999999999999
+        },
+        {
+          "name": "Guild street",
+          "x": [
+            -86.7,
+            -82.1
+          ],
+          "width": 12.04
+        },
+        {
+          "name": "Market mouth",
+          "x": [
+            -70.1,
+            -61.9
+          ],
+          "width": 12.08
+        }
+      ],
+      "anchors": [
+        {
+          "zone": "Gate arrival",
+          "x": -118.1,
+          "y": 6.25,
+          "z": -7.04
+        },
+        {
+          "zone": "Gate arrival",
+          "x": -118.1,
+          "y": 5.93,
+          "z": 6.02
+        },
+        {
+          "zone": "Gate arrival",
+          "x": -112.4,
+          "y": 6.25,
+          "z": -7.04
+        },
+        {
+          "zone": "Gate arrival",
+          "x": -112.4,
+          "y": 5.93,
+          "z": 6.02
+        },
+        {
+          "zone": "Guild street",
+          "x": -86.7,
+          "y": 5.54,
+          "z": -6.02
+        },
+        {
+          "zone": "Guild street",
+          "x": -86.7,
+          "y": 5.43,
+          "z": 6.02
+        },
+        {
+          "zone": "Guild street",
+          "x": -82.1,
+          "y": 5.54,
+          "z": -6.02
+        },
+        {
+          "zone": "Guild street",
+          "x": -82.1,
+          "y": 5.43,
+          "z": 6.02
+        },
+        {
+          "zone": "Market mouth",
+          "x": -70.1,
+          "y": 6.17,
+          "z": -6.04
+        },
+        {
+          "zone": "Market mouth",
+          "x": -70.1,
+          "y": 6.49,
+          "z": 6.04
+        },
+        {
+          "zone": "Market mouth",
+          "x": -61.9,
+          "y": 6.17,
+          "z": -6.04
+        },
+        {
+          "zone": "Market mouth",
+          "x": -61.9,
+          "y": 6.49,
+          "z": 6.04
+        }
+      ],
+      "lanterns": 30,
+      "clothPanels": 7,
+      "overheadMin": 4.618,
+      "batches": {
+        "oak": 2736,
+        "iron": 5352,
+        "limestone": 144,
+        "linen": 39424
+      }
+    },
+    "landmark": {
+      "anchor": "22m_obelisk_source_landmark_3",
+      "center": [
+        -34,
+        22.5,
+        0
+      ],
+      "ringDiameter": 6.46,
+      "originalLensVisible": true
+    },
+    "sunOffset": [
+      -43,
+      31,
+      35
+    ],
+    "fog": [
+      102,
+      407
+    ],
+    "originalRoutesChanged": false,
+    "look": "late sun and stratified river-basin stone",
+    "renderOnly": true,
+    "sourceWallBearingRays": [
+      [
+        -118.1,
+        6.25,
+        -7.04,
+        -7
+      ],
+      [
+        -118.1,
+        5.93,
+        6.02,
+        6.4
+      ],
+      [
+        -112.4,
+        6.25,
+        -7.04,
+        -6.755
+      ],
+      [
+        -112.4,
+        5.93,
+        6.02,
+        6.4
+      ],
+      [
+        -86.7,
+        5.54,
+        -6.02,
+        -6.4
+      ],
+      [
+        -86.7,
+        5.43,
+        6.02,
+        6.4
+      ],
+      [
+        -82.1,
+        5.54,
+        -6.02,
+        -6.4
+      ],
+      [
+        -82.1,
+        5.43,
+        6.02,
+        6.4
+      ],
+      [
+        -70.1,
+        6.17,
+        -6.04,
+        -6.232
+      ],
+      [
+        -70.1,
+        6.49,
+        6.04,
+        6.232
+      ],
+      [
+        -61.9,
+        6.17,
+        -6.04,
+        -6.232
+      ],
+      [
+        -61.9,
+        6.49,
+        6.04,
+        6.232
+      ]
+    ],
+    "clearSightlinesBelow4_25m": 42
+  },
+  "scene": {
+    "geography": {
+      "bounds": [
+        [
+          91.6312,
+          -6,
+          -166
+        ],
+        [
+          200.6442,
+          64.3767,
+          165
+        ]
+      ],
+      "rockVertices": 21172,
+      "vertices": 26264,
+      "triangles": 51264,
+      "sceneScale": true
+    },
+    "street": {
+      "spans": [
+        {
+          "name": "Gate arrival",
+          "x": [
+            -118.1,
+            -112.4
+          ],
+          "width": 13.059999999999999
+        },
+        {
+          "name": "Guild street",
+          "x": [
+            -86.7,
+            -82.1
+          ],
+          "width": 12.04
+        },
+        {
+          "name": "Market mouth",
+          "x": [
+            -70.1,
+            -61.9
+          ],
+          "width": 12.08
+        }
+      ],
+      "anchors": [
+        {
+          "zone": "Gate arrival",
+          "x": -118.1,
+          "y": 6.25,
+          "z": -7.04
+        },
+        {
+          "zone": "Gate arrival",
+          "x": -118.1,
+          "y": 5.93,
+          "z": 6.02
+        },
+        {
+          "zone": "Gate arrival",
+          "x": -112.4,
+          "y": 6.25,
+          "z": -7.04
+        },
+        {
+          "zone": "Gate arrival",
+          "x": -112.4,
+          "y": 5.93,
+          "z": 6.02
+        },
+        {
+          "zone": "Guild street",
+          "x": -86.7,
+          "y": 5.54,
+          "z": -6.02
+        },
+        {
+          "zone": "Guild street",
+          "x": -86.7,
+          "y": 5.43,
+          "z": 6.02
+        },
+        {
+          "zone": "Guild street",
+          "x": -82.1,
+          "y": 5.54,
+          "z": -6.02
+        },
+        {
+          "zone": "Guild street",
+          "x": -82.1,
+          "y": 5.43,
+          "z": 6.02
+        },
+        {
+          "zone": "Market mouth",
+          "x": -70.1,
+          "y": 6.17,
+          "z": -6.04
+        },
+        {
+          "zone": "Market mouth",
+          "x": -70.1,
+          "y": 6.49,
+          "z": 6.04
+        },
+        {
+          "zone": "Market mouth",
+          "x": -61.9,
+          "y": 6.17,
+          "z": -6.04
+        },
+        {
+          "zone": "Market mouth",
+          "x": -61.9,
+          "y": 6.49,
+          "z": 6.04
+        }
+      ],
+      "lanterns": 30,
+      "clothPanels": 7,
+      "overheadMin": 4.618,
+      "batches": {
+        "oak": 2736,
+        "iron": 5352,
+        "limestone": 144,
+        "linen": 39424
+      }
+    },
+    "landmark": {
+      "anchor": "22m_obelisk_source_landmark_3",
+      "center": [
+        -34,
+        22.5,
+        0
+      ],
+      "ringDiameter": 6.46,
+      "originalLensVisible": true
+    },
+    "sunOffset": [
+      -43,
+      31,
+      35
+    ],
+    "fog": [
+      102,
+      407
+    ],
+    "originalRoutesChanged": false,
+    "look": "late sun and stratified river-basin stone",
+    "renderOnly": true
+  },
+  "cameraSupport": [
+    "zip-arrival",
+    "west-in",
+    "market-shared-axis",
+    "civic-entry"
+  ],
+  "frames": {
+    "zip-arrival": {
+      "desktop": {
+        "beforeSHA256": "a1d71d5f110af774f2c785f6684c77a5a531cd4001035845fe7f25436327831f",
+        "afterSHA256": "fde098b222eb475a59af93f35e51392418f7233bba77663db9edd51b3b324a4c",
+        "changedRgbPixels": 874751,
+        "exactRgbUnchanged": false,
+        "bounds": [
+          0,
+          0,
+          1279,
+          739
+        ]
+      },
+      "portrait": {
+        "beforeSHA256": "813c7926e8f02b2b2b23e2d76e25d43249273138fed87823e6209389f8973ec5",
+        "afterSHA256": "7f6aabdb90d85219adde6d68f1019802bc2995842cf3f586c3ed3aef0f4ffee1",
+        "changedRgbPixels": 285679,
+        "exactRgbUnchanged": false,
+        "bounds": [
+          0,
+          0,
+          389,
+          759
+        ]
+      }
+    },
+    "west-in": {
+      "desktop": {
+        "beforeSHA256": "a6bdd4a43ed8acc4644eede46aa28a11304bc591077c585c32ea5944fe77f68a",
+        "afterSHA256": "f3efe26987746e961f5fa40b1ad55f2e9e5e4d31861b3c450c9235b61f829b3a",
+        "changedRgbPixels": 920834,
+        "exactRgbUnchanged": false,
+        "bounds": [
+          0,
+          0,
+          1279,
+          739
+        ]
+      },
+      "portrait": {
+        "beforeSHA256": "ad0fc50fd92d1f523181f289eed35822600a9da616898b2207a35123de4f21db",
+        "afterSHA256": "1a8cd7c802a8e4ebf9988eea2b633ccdbcacd524d893f6866d307c972e027ab5",
+        "changedRgbPixels": 286602,
+        "exactRgbUnchanged": false,
+        "bounds": [
+          0,
+          0,
+          389,
+          759
+        ]
+      }
+    },
+    "market-shared-axis": {
+      "desktop": {
+        "beforeSHA256": "a31ffbddf1ecf0d5e8597c8a33d81cdd79ecdbab9d5386e534cd1fdac0a63d51",
+        "afterSHA256": "2851b35f6b71bdbb0e21c5485504792f4fe5b1002854da1d3ba7d14dd3b69c11",
+        "changedRgbPixels": 944168,
+        "exactRgbUnchanged": false,
+        "bounds": [
+          0,
+          0,
+          1279,
+          739
+        ]
+      },
+      "portrait": {
+        "beforeSHA256": "bd9d3196d78a2c0528a6eaa0fa7c75c965125f7889e1e5fee1a38c59066aef68",
+        "afterSHA256": "742e81612a66ea5d1b57f46b70161ff72711a13c94ce27afae1d07ed394fb818",
+        "changedRgbPixels": 295413,
+        "exactRgbUnchanged": false,
+        "bounds": [
+          0,
+          0,
+          389,
+          759
+        ]
+      }
+    },
+    "civic-entry": {
+      "desktop": {
+        "beforeSHA256": "b911ee15a2dbb8d7973b54d4399923e5d1fe8ca76547f28d58bdf6f204cfa2a1",
+        "afterSHA256": "74124b01e0f804f4ed3df511d0f499b84760500b3358866ffe5896f97cff06ac",
+        "changedRgbPixels": 932133,
+        "exactRgbUnchanged": false,
+        "bounds": [
+          0,
+          0,
+          1279,
+          739
+        ]
+      },
+      "portrait": {
+        "beforeSHA256": "66aa5c4f0e57477660e80562607b86c43c3a39fe3fbe96f8400892ba3421624b",
+        "afterSHA256": "875540d18285f1e53b0dd6409bb4ca1a25c59d366497027ec662c9384dc7db50",
+        "changedRgbPixels": 292574,
+        "exactRgbUnchanged": false,
+        "bounds": [
+          0,
+          0,
+          389,
+          759
+        ]
+      }
+    }
+  },
+  "regrades": [
+    {
+      "lot": "W0b-LOT-06",
+      "facet": "roof arrival",
+      "key": "zip-arrival",
+      "before": 4.3,
+      "after": 4.7,
+      "reason": "A true textured escarpment and bronze circular landmark put several layers behind the roof in both crops. The giant cable, sparse deck and samey distant roofs still dominate the near and middle frame."
+    },
+    {
+      "lot": "W0b-GATE-WEST",
+      "facet": "outside looking in",
+      "key": "west-in",
+      "before": 4.3,
+      "after": 4.8,
+      "reason": "An overhead entry span gives the route a clear foreground; the sequence of colored spans leads toward the Beacon Dial and cliff. The actual street line is still empty of activity and flat around the edges."
+    }
+  ],
+  "coverage": {
+    "total": 431,
+    "belowFive": 263,
+    "ungraded": 167,
+    "cleared": 1
+  }
+}
