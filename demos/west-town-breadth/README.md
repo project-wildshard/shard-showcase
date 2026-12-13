@@ -3059,3 +3059,16 @@ repository root over HTTP, use the exact staged query in
 `working-watercourt-query.txt`. Append `&watercourt-play` to enable
 movement and the working sluice. The renderer is still the normal
 `demos/west-town-breadth/` entry point.
+
+### W340: Shardbreak catchment
+
+Add `&basin-catchment` to the full Market Basin or Watercourt preview
+query. The light strip between the outdoor level and the cliff is
+replaced by actual connected terrain: an underlap below the existing
+East road mesh, broad drainage folds, wooded shoulders and a second
+ridge behind the cliff. The terrain and roots are generated from
+editable code. Native road geometry, collision and fog are not changed.
+
+Run `node demos/west-town-breadth/basin-catchment-test.mjs` to check
+native clearance, lateral continuity and tree-root support. For the
+wide review, use the original `skyline` and `beacon` shot paths.

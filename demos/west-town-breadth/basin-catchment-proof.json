@@ -1,0 +1,56 @@
+{
+  "scope": "Replace the visible open world seam under the cliff with actual contiguous land and trees. Unchanged camera, fog, native route and controls. Staged browser desktop.",
+  "nativeRouteReceiptUnchanged": true,
+  "nativeRouteSamples": 1929,
+  "underlap": {
+    "samples": 432,
+    "underlapMin": 0.1568,
+    "lateral": 272,
+    "rooted": 286,
+    "triangles": 86598,
+    "bounds": [
+      [
+        2.38,
+        -7.4329,
+        -447
+      ],
+      [
+        457,
+        33.9514,
+        447
+      ]
+    ]
+  },
+  "render": {
+    "bounds": [
+      [
+        2.38,
+        -7.4329,
+        -447
+      ],
+      [
+        457,
+        33.9514,
+        447
+      ]
+    ],
+    "triangles": 86598,
+    "vertices": 43736,
+    "nativeRoadUnderlapMeters": 0.48,
+    "farPlaneCoverage": true,
+    "collisionChanged": false,
+    "usesNewFog": false
+  },
+  "frames": {
+    "wide": {
+      "changedPixelsOver3Rgb": 43774,
+      "before": "b368a79419b3693878788e32b2868784ce628b6dfd7d20907ea6a1525454952e",
+      "after": "ceeb1c751b01f8108087cd00b66564045b7e62d2ae69668cda784e5832a04092"
+    },
+    "beacon": {
+      "changedPixelsOver3Rgb": 4230,
+      "before": "562d1ad026c3e62ca4032281755e06784a0f74e6326d6b5445e3487392f589aa",
+      "after": "e4a462cde2eb327b016f40a801377e1f818cbad2b6ca93cfb165c39fc574c02e"
+    }
+  }
+}
