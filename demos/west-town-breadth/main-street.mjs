@@ -1,3 +1,4 @@
+import {buildMercerWestWorkwall} from './mercer-zip-workwalls.mjs';
 import {buildWeighEastWorkfront,buildLoadingHood} from './market-loading-fronts.mjs';
 import {workingBayProfile,fitWorkingBay} from './working-corner-bays.mjs';
 import {mainStreetCorner,closeMainStreetCorner} from './main-street-corner-cuts.mjs';
@@ -152,7 +153,7 @@ function layEdges(d,floorY){
  }
  return {bounds,stones,samples,maxOffset:.025};
 }
-export function renovateMainStreet({scene,base,lots,floorY,leaseSides=false,joineryYard=false,weighHouseRear=false,civicRoofSeats=false,marketUpperFronts=false,leaseWest=false,workshopPockets=false,cornerCuts=false,workingCornerBays=false,streetWorkingFronts=false,mercersRainfronts=false,marketLoadingFronts=false}){
+export function renovateMainStreet({scene,base,lots,floorY,leaseSides=false,joineryYard=false,weighHouseRear=false,civicRoofSeats=false,marketUpperFronts=false,leaseWest=false,workshopPockets=false,cornerCuts=false,workingCornerBays=false,streetWorkingFronts=false,mercersRainfronts=false,marketLoadingFronts=false,mercerZipWorkwalls=false}){
  const ids=new Set(trades.map(h=>h.id)),counts=new Map(),hidden=[];
  const signs=[];
  base.traverse(o=>{
@@ -186,6 +187,9 @@ export function renovateMainStreet({scene,base,lots,floorY,leaseSides=false,join
     if(marketLoadingFronts)loadingFronts.push(d.preserveShading(()=>{},()=>buildLoadingHood({d,t,prism,surf,site:"weigh"})));
    }
    else {
+    if(mercerZipWorkwalls&&s.id===3&&face==='west'){
+     westWalls.push(d.preserveShading(q=>leaseSideWall(q,s,face,width,l.h,t,prism),()=>buildMercerWestWorkwall({d,t,w:width,h:l.h,prism})));continue;
+    }
     if(leaseSides){const side=leaseSideWall(d,s,face,width,l.h,t,prism);if(side){sides.push(side);continue;}}
     const stock=(q,variant=null,recastLower=false)=>{
      const cross=face==='east'||face==='west';

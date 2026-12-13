@@ -1,0 +1,412 @@
+{
+  "scope": "Replace the Mercer west stone side and the first-floor Zip House west hoist opening on their existing envelopes. Preserve the south arcade, original roof, and walking routes.",
+  "nativeAssetSHA256": "a44a46cd472c11b2a37b78fbdeda7a6908b6e754af8f4a458a150fb395c0f2f5",
+  "routeProbeSamples": 1929,
+  "canonicalPortraitMatches": true,
+  "distantControlNote": "The new Zip House hoist is visible at the far left; the right half of the West Gate comparison is pixel-identical at both sizes.",
+  "geometryTest": {
+    "mercer": {
+      "lot": 3,
+      "side": "west",
+      "apertures": 5,
+      "closedDoorAxis": -0.75,
+      "stoneBlocks": 94,
+      "lowerWestOpenings": 3,
+      "upperWindows": 2,
+      "collisionChanged": false
+    },
+    "zip": {
+      "lot": 6,
+      "side": "west",
+      "openingSpan": 2.85,
+      "recess": 0.417,
+      "loadedBeamProjection": 0.89,
+      "roofAndLowerOpeningsRetained": true,
+      "collisionChanged": false
+    },
+    "recess": {
+      "mercer": [
+        [
+          -15.6,
+          1.18,
+          1.640497131347658
+        ],
+        [
+          -15.6,
+          1.38,
+          1.9470004272460955
+        ],
+        [
+          -15.26,
+          1.18,
+          1.640497131347658
+        ],
+        [
+          -15.26,
+          1.38,
+          1.685998840332033
+        ],
+        [
+          -14.87,
+          1.18,
+          1.685998840332033
+        ],
+        [
+          -14.87,
+          1.38,
+          1.685998840332033
+        ],
+        [
+          -9.3,
+          1.18,
+          1.9470004272460955
+        ],
+        [
+          -9.3,
+          1.38,
+          1.9470004272460955
+        ],
+        [
+          -9.03,
+          1.18,
+          1.9470004272460955
+        ],
+        [
+          -9.03,
+          1.38,
+          1.9470004272460955
+        ],
+        [
+          -8.71,
+          1.18,
+          1.9470004272460955
+        ],
+        [
+          -8.71,
+          1.38,
+          1.9470004272460955
+        ]
+      ],
+      "zip": [
+        [
+          -15.83,
+          4.68,
+          1.2720013427734358
+        ],
+        [
+          -15.83,
+          5.03,
+          1.2720013427734358
+        ],
+        [
+          -15.83,
+          5.41,
+          1.2720013427734358
+        ],
+        [
+          -15.68,
+          4.68,
+          1.2720013427734358
+        ],
+        [
+          -15.68,
+          5.03,
+          1.2720013427734358
+        ],
+        [
+          -15.68,
+          5.41,
+          1.2720013427734358
+        ],
+        [
+          -15.5,
+          4.68,
+          1.2720013427734358
+        ],
+        [
+          -15.5,
+          5.03,
+          1.2720013427734358
+        ],
+        [
+          -15.5,
+          5.41,
+          1.2720013427734358
+        ],
+        [
+          -15.29,
+          4.68,
+          1.2720013427734358
+        ],
+        [
+          -15.29,
+          5.03,
+          1.2720013427734358
+        ],
+        [
+          -15.29,
+          5.41,
+          1.2720013427734358
+        ]
+      ]
+    },
+    "unchangedLowerZipRays": 330,
+    "originalDonors": 3025,
+    "seats": {
+      "west-zip-west": {
+        "eye": [
+          -127,
+          1.7,
+          -21.2
+        ],
+        "aim": [
+          -121,
+          3.6,
+          -17.3
+        ],
+        "f": 69,
+        "ground": 0.01200000010430824
+      },
+      "market-tolet3-west-walk": {
+        "eye": [
+          -93.25,
+          1.72,
+          -11
+        ],
+        "aim": [
+          -87.89,
+          2.76,
+          -12.4
+        ],
+        "f": 68,
+        "ground": 0.07000000029802322
+      },
+      "w319-west-gate-outside": {
+        "eye": [
+          -147.8,
+          1.7560000017285347,
+          -2.7
+        ],
+        "aim": [
+          -128,
+          3.8,
+          0.5
+        ],
+        "f": 56,
+        "ground": 0.0560000017285347
+      },
+      "w326-mercer-west-store": {
+        "eye": [
+          -93.25,
+          1.72,
+          -11
+        ],
+        "aim": [
+          -88.64,
+          2.83,
+          -8.79
+        ],
+        "f": 68,
+        "ground": 0.07000000029802322
+      },
+      "w326-zip-west-hoist": {
+        "eye": [
+          -127,
+          1.7,
+          -21.2
+        ],
+        "aim": [
+          -123.9,
+          4.62,
+          -15.68
+        ],
+        "f": 69,
+        "ground": 0.01200000010430824
+      },
+      "corner-lot-03-south-west": {
+        "eye": [
+          -99.20660171779821,
+          1.7560000017285347,
+          4.206601717798213
+        ],
+        "aim": [
+          -88.3,
+          2.66,
+          -6.7
+        ],
+        "f": 67,
+        "ground": 0.0560000017285347
+      }
+    },
+    "nativeAssetSHA256": "a44a46cd472c11b2a37b78fbdeda7a6908b6e754af8f4a458a150fb395c0f2f5",
+    "nativeCollisionChanged": false
+  },
+  "frames": {
+    "corner-lot-03-south-west": {
+      "desktop": {
+        "beforeSHA256": "e051dee4cb09729592ba9b03d43d3e04216251bc284c7be25b7f7c4224e2c89a",
+        "afterSHA256": "1b7e90ba923bc9867f4c551d58ae9280ccaa730398df52df013608e164aa41f0",
+        "changedRgbPixels": 35543,
+        "exactRgbUnchanged": false,
+        "bounds": [
+          289,
+          214,
+          649,
+          477
+        ]
+      },
+      "portrait": {
+        "beforeSHA256": "d3c59e44c4ac61d6e25a80bfd6f06845324af3a5ce122aa7e68977eeb07da14e",
+        "afterSHA256": "3f52b99f2f16c809f00157ed37df5dfe593792599c095a521fe3ff53514eb8d8",
+        "changedRgbPixels": 36375,
+        "exactRgbUnchanged": false,
+        "bounds": [
+          0,
+          220,
+          204,
+          476
+        ]
+      }
+    },
+    "west-zip-west": {
+      "desktop": {
+        "beforeSHA256": "c2c0c41f467952e900d7a9558969a7a3a9032ce5519ded222fec248179be7495",
+        "afterSHA256": "a4c8c8357cb78f7c85cfbc92978c9015179c75cf0b515b06e0ddb5cfc7e56c08",
+        "changedRgbPixels": 51170,
+        "exactRgbUnchanged": false,
+        "bounds": [
+          8,
+          0,
+          1183,
+          435
+        ]
+      },
+      "portrait": {
+        "beforeSHA256": "62709f468d96412f8746ce2ba77e5e083b254cdf01e4650b83924b8d8a08e035",
+        "afterSHA256": "2a0a4a817c46a32f4d1e311b7dc2a1ca1dd9f7f127efdaf2850664d41436018f",
+        "changedRgbPixels": 10127,
+        "exactRgbUnchanged": false,
+        "bounds": [
+          24,
+          0,
+          389,
+          362
+        ]
+      }
+    },
+    "market-tolet3-west-walk": {
+      "desktop": {
+        "beforeSHA256": "e0d9e4830aef45979b90e1ad9cda86c6f2154cf0ced2fdf4da4201b9911d9f17",
+        "afterSHA256": "68a148a77081e29a32aab61d6e2292968ad58838fe8a992eb9dd3bb7f2551467",
+        "changedRgbPixels": 638640,
+        "exactRgbUnchanged": false,
+        "bounds": [
+          120,
+          0,
+          1279,
+          739
+        ]
+      },
+      "portrait": {
+        "beforeSHA256": "12c0b696f35ee8a598cc1ff876a9947f5476debb3b9a877baec851af8e2e6e0d",
+        "afterSHA256": "e5cdb672ebae0157f2d02b7998d95fbecbb8735ed05762487bbf44468d023bdd",
+        "changedRgbPixels": 237286,
+        "exactRgbUnchanged": false,
+        "bounds": [
+          0,
+          0,
+          389,
+          734
+        ]
+      }
+    },
+    "w319-west-gate-outside": {
+      "desktop": {
+        "beforeSHA256": "9a3edd2c701983546ba3bee9ada8c6f869fc963ba872b9c2990b350b3a30e3bc",
+        "afterSHA256": "60ceab23bf8c66bd43f7f178d8d784ba687be1438ca1ab06e71b1836b90f555f",
+        "changedRgbPixels": 5439,
+        "exactRgbUnchanged": false,
+        "bounds": [
+          1,
+          136,
+          483,
+          461
+        ]
+      },
+      "portrait": {
+        "beforeSHA256": "74b1756404fe29910b94f87eff5abca82d2a76d583c709b9760440c0ee851e94",
+        "afterSHA256": "24af5f94cc869aeca2fa5a3b70b0471d5efd1cf1f77beb7661bf353511756a48",
+        "changedRgbPixels": 1964,
+        "exactRgbUnchanged": false,
+        "bounds": [
+          1,
+          389,
+          34,
+          474
+        ]
+      }
+    },
+    "w326-mercer-west-store": {
+      "desktop": {
+        "beforeSHA256": "8e32acad1fed21e845147274ef8f8b2396ccc8562b1df7ba2b6e8c99a935d630",
+        "afterSHA256": "6189585a6f4d73da0abd1ce11d301e741dedff6537b7e9ef55f61db6e1472314",
+        "changedRgbPixels": 471862,
+        "sameStandingPointReframed": true
+      },
+      "portrait": {
+        "beforeSHA256": "6827f52aed3f5c2082463a8cfca8ea4fd89e751343dfabb5132db5fd8d8194a8",
+        "afterSHA256": "c4d7174f566bfe98cdd228b3cbc201c88a0f1303ab364fd24ec840cdefb1ba31",
+        "changedRgbPixels": 207742,
+        "sameStandingPointReframed": true
+      }
+    },
+    "w326-zip-west-hoist": {
+      "desktop": {
+        "beforeSHA256": "cf2ca5ca2b398918443bf4b8546ed7d60f9159fbbf3b89991997eb3691e63831",
+        "afterSHA256": "a683f4b690013a583910bbf3a3d2033c24ea0358614b06caf6b88676b28b383d",
+        "changedRgbPixels": 35273,
+        "sameStandingPointReframed": true
+      },
+      "portrait": {
+        "beforeSHA256": "34d6c56dee54cc5fab76369911fae49dd702dce1577f3fe210775e1cef1be76e",
+        "afterSHA256": "1de845be4b447579644f5fd10f748e9835310f0d31093e93c6fdb56ba3c9a821",
+        "changedRgbPixels": 37003,
+        "sameStandingPointReframed": true
+      }
+    }
+  },
+  "regrades": [
+    {
+      "lot": "W0b-LOT-03",
+      "facet": "south-west",
+      "key": "corner-lot-03-south-west",
+      "before": 4.2,
+      "after": 4.4,
+      "reason": "Broad stone arches and larger recessed glazing distinguish the west workroom from the south arcade. The wide carriageway still dominates the approach."
+    },
+    {
+      "lot": "W0b-LOT-03",
+      "facet": "west",
+      "key": "market-tolet3-west-walk",
+      "detailKey": "w326-mercer-west-store",
+      "before": 4.5,
+      "after": 4.6,
+      "reason": "The larger low openings and paired upper storage windows give the wall better hierarchy. The nearest portrait crop shows only the preserved door; a second aim from the same standing point shows the true bay depth. The patched awning still interrupts the elevation."
+    },
+    {
+      "lot": "W0b-LOT-06",
+      "facet": "west",
+      "key": "west-zip-west",
+      "detailKey": "w326-zip-west-hoist",
+      "before": 4.2,
+      "after": 4.5,
+      "reason": "A full-depth arched loft bay and projecting lifting beam now read as a warehouse. The same standing point is also framed on the bay for portrait. The lower stone bands and blank paving remain."
+    }
+  ],
+  "coverage": {
+    "total": 431,
+    "belowFive": 260,
+    "ungraded": 170,
+    "cleared": 1
+  }
+}

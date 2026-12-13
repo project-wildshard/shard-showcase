@@ -2858,3 +2858,17 @@ Compare `north14-ne-mouth` and `corner-lot-14-south-east` at their existing walk
 Enable `&service-dye-corners` on the joined walk with `&north-service-houses&south-alley-workbays`. The southwest service-house corner now has a stepped ashlar pier joining its two wall planes. The south dye-house loft replaces its external cloth panel and projecting box with three recessed dye-window bays and two upper ventilation lights, leaving the native lower rooms, roof and route unchanged.
 
 Compare `lot-21-south-west` and `corner-lot-28-south-east`; the older northwest dye view and West Gate are controls. Run `node demos/west-town-breadth/service-dye-corners-test.mjs` for fitted support and preserved aperture checks. The regrades and reproducible Chromium capture hashes are in `service-dye-corners-proof.json`.
+
+### W326: Mercer and Zip House west workwalls
+
+Add `&mercer-zip-workwalls` to the joined review. Lot 03's west wall keeps
+the existing door axis and south arcade, but the lower stone workroom now
+has wider recessed storage windows set under segmental arches. The new
+upper openings give the west side a visible hierarchy. At Zip House a deep
+first-floor hoist bay replaces the flat middle window on the warehouse's
+west wall. The south entrance, west ground-floor openings, roof deck, and
+original colliders are unchanged. The source and proof are procedural;
+matched browser screenshots are not part of the repository.
+Use `w326-mercer-west-store` and `w326-zip-west-hoist` to center the
+new forms in portrait without moving either camera's player-height seat.
+The original wider review views remain available for comparing coverage.
