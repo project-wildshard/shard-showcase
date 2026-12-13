@@ -1,0 +1,283 @@
+{
+  "scope": "Fitted two wall-supported standing-seam shelters to the Sailmaker dispatch bays and the Dyer northwest swatch-window corner. Matched walking-height Chromium; original asset and collision unchanged.",
+  "nativeAssetSHA256": "a44a46cd472c11b2a37b78fbdeda7a6908b6e754af8f4a458a150fb395c0f2f5",
+  "routeProbeSamples": 1929,
+  "canonicalPortraitMatches": true,
+  "geometryTest": {
+    "hoods": {
+      "sailmaker": {
+        "lot": 19,
+        "face": "south",
+        "clear": 2.6984778359866834,
+        "ribs": 28,
+        "turns": 6,
+        "span": 9.88,
+        "reach": 0.82,
+        "anchors": 4
+      },
+      "dyer": {
+        "lot": 28,
+        "faces": [
+          "north",
+          "west"
+        ],
+        "hood": {
+          "clear": 2.437091824324766,
+          "ribs": 9,
+          "turns": 6,
+          "span": 2.87,
+          "reach": 0.77,
+          "anchors": 2
+        },
+        "foldedReturn": {
+          "clear": 2.455629427907932,
+          "ribs": 3,
+          "turns": 6,
+          "span": 0.78,
+          "reach": 0.77,
+          "anchors": 1
+        }
+      },
+      "minimumClearance": 2.437091824324766,
+      "triangles": {
+        "oak": 792,
+        "iron": 4326
+      },
+      "stockWindowsKept": true,
+      "stockRouteKept": true,
+      "collidersChanged": false
+    },
+    "streetClearProbes": 462,
+    "seats": {
+      "yard-workshop-19": {
+        "eye": [
+          -93,
+          1.71,
+          -33.64
+        ],
+        "aim": [
+          -85.05,
+          2.16,
+          -35.99
+        ],
+        "f": 67,
+        "ground": 0.07000000029802322,
+        "source": "R02_source_cross_lane_north_fragment"
+      },
+      "lot-28-north-west": {
+        "eye": [
+          -115.5638181771802,
+          1.712000000104308,
+          18.745441558772843
+        ],
+        "aim": [
+          -112.27,
+          3.12,
+          18.73
+        ],
+        "f": 64,
+        "ground": 0.012000000104308128,
+        "source": "source_ground_plane_and_added_circulation"
+      },
+      "range-in": {
+        "eye": [
+          -36,
+          1.7,
+          64
+        ],
+        "aim": [
+          -36,
+          2.7,
+          46
+        ],
+        "f": 60,
+        "ground": 0.04100000113248825,
+        "source": "green_footprint_with_pedestrian_square_and_curbs_1"
+      }
+    }
+  },
+  "scene": {
+    "sailmaker": {
+      "lot": 19,
+      "face": "south",
+      "clear": 2.6984778359866834,
+      "ribs": 28,
+      "turns": 6,
+      "span": 9.88,
+      "reach": 0.82,
+      "anchors": 4
+    },
+    "dyer": {
+      "lot": 28,
+      "faces": [
+        "north",
+        "west"
+      ],
+      "hood": {
+        "clear": 2.437091824324766,
+        "ribs": 9,
+        "turns": 6,
+        "span": 2.87,
+        "reach": 0.77,
+        "anchors": 2
+      },
+      "foldedReturn": {
+        "clear": 2.455629427907932,
+        "ribs": 3,
+        "turns": 6,
+        "span": 0.78,
+        "reach": 0.77,
+        "anchors": 1
+      }
+    },
+    "minimumClearance": 2.437091824324766,
+    "triangles": {
+      "oak": 792,
+      "iron": 4326
+    },
+    "stockWindowsKept": true,
+    "stockRouteKept": true,
+    "collidersChanged": false
+  },
+  "cameraSupport": {
+    "yard-workshop-19": {
+      "eye": [
+        -93,
+        1.71,
+        -33.64
+      ],
+      "aim": [
+        -85.05,
+        2.16,
+        -35.99
+      ],
+      "f": 67,
+      "ground": 0.07000000029802322,
+      "source": "R02_source_cross_lane_north_fragment"
+    },
+    "lot-28-north-west": {
+      "eye": [
+        -115.5638181771802,
+        1.712000000104308,
+        18.745441558772843
+      ],
+      "aim": [
+        -112.27,
+        3.12,
+        18.73
+      ],
+      "f": 64,
+      "ground": 0.012000000104308128,
+      "source": "source_ground_plane_and_added_circulation"
+    },
+    "range-in": {
+      "eye": [
+        -36,
+        1.7,
+        64
+      ],
+      "aim": [
+        -36,
+        2.7,
+        46
+      ],
+      "f": 60,
+      "ground": 0.04100000113248825,
+      "source": "green_footprint_with_pedestrian_square_and_curbs_1"
+    }
+  },
+  "frames": {
+    "yard-workshop-19": {
+      "desktop": {
+        "beforeSHA256": "ffe700523fd3cf1c04173aaab25d1ee5e73e0434249e633de24863305b1fa31f",
+        "afterSHA256": "410e93533d9743ee5ff9eca1a675cbe38b485b95aa10fd11997b16d641c6a97a",
+        "changedRgbPixels": 43993,
+        "exactRgbUnchanged": false,
+        "bounds": [
+          248,
+          78,
+          711,
+          388
+        ]
+      },
+      "portrait": {
+        "beforeSHA256": "ba912d4f6f394e12a0ca5ab2433d08428fb29e3c63899b6e05cb753e9e99630d",
+        "afterSHA256": "4f97a3e396bc139c5a0a26a7b413e368f850f57da3c4d88bbc3f5f8122d3c44b",
+        "changedRgbPixels": 22873,
+        "exactRgbUnchanged": false,
+        "bounds": [
+          0,
+          131,
+          268,
+          399
+        ]
+      }
+    },
+    "lot-28-north-west": {
+      "desktop": {
+        "beforeSHA256": "18d8b7e3fed2687f688a41622bfc8a12400f33fe5171651cf4385ce8fa78b247",
+        "afterSHA256": "235eeb4598f9dfad5a827e18a5ebcf4517885c5c7afa0e918be6775eba6b1f90",
+        "changedRgbPixels": 19901,
+        "exactRgbUnchanged": false,
+        "bounds": [
+          628,
+          363,
+          942,
+          547
+        ]
+      },
+      "portrait": {
+        "beforeSHA256": "123c2a0a2100ef389c28f2e26b3fee22ca2abc1737c51b36834b1204580174d2",
+        "afterSHA256": "4b5e28024a02cd6624eb6bbdf08212ddc31bcfe64b9989ee3a914a0cd81bc7ce",
+        "changedRgbPixels": 14203,
+        "exactRgbUnchanged": false,
+        "bounds": [
+          182,
+          383,
+          389,
+          562
+        ]
+      }
+    },
+    "range-in": {
+      "desktop": {
+        "beforeSHA256": "f3a3c8c920c205a3ff04186e3f993dbd3c9d6582f9c85924cea03fd120a0dd61",
+        "afterSHA256": "f3a3c8c920c205a3ff04186e3f993dbd3c9d6582f9c85924cea03fd120a0dd61",
+        "changedRgbPixels": 0,
+        "exactRgbUnchanged": true,
+        "bounds": null
+      },
+      "portrait": {
+        "beforeSHA256": "cf9ee4b4230ee1ee74cd534dceeb4d88bff6ee40c022dea6d1502b6c4b8015ff",
+        "afterSHA256": "cf9ee4b4230ee1ee74cd534dceeb4d88bff6ee40c022dea6d1502b6c4b8015ff",
+        "changedRgbPixels": 0,
+        "exactRgbUnchanged": true,
+        "bounds": null
+      }
+    }
+  },
+  "regrades": [
+    {
+      "lot": "W0b-LOT-19",
+      "facet": "south-west",
+      "key": "yard-workshop-19",
+      "before": 4.2,
+      "after": 4.4,
+      "reason": "A single standing-seam shelter now ties together the dispatch door and both display bays, with brackets and an underside visible in the phone crop. The cloth display remains flat and the door recess reads shallow."
+    },
+    {
+      "lot": "W0b-LOT-28",
+      "facet": "north-west",
+      "key": "lot-28-north-west",
+      "before": 4.2,
+      "after": 4.3,
+      "reason": "A weather hood now wraps the clipped corner and shelters the swatches. The shape reads on phone, but the cramped approach and large flat upper wall still dominate."
+    }
+  ],
+  "coverage": {
+    "total": 431,
+    "belowFive": 261,
+    "ungraded": 169,
+    "cleared": 1
+  }
+}

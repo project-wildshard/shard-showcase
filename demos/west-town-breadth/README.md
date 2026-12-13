@@ -2932,3 +2932,17 @@ remain unchanged.
 
 Compare `park-out`, `park-exterior-onward` and `west-exterior-onward`
 at the original walking height and framing.
+
+### W332: Sailmaker dispatch and Dyer's corner shelter
+
+Add `&working-front-hoods` to the joined town walk. The Sailmaker's
+south face gets a standing-seam shelter for its entire dispatch bay,
+below the old sail screen. At the Dyer's north-west corner, a shorter
+weather hood shelters the swatch window and turns around the clipped
+wall end. Both shelters are supported at the established façade, not by
+new street posts. Stock doors, roof lines, walking surfaces and collision
+are unchanged.
+
+Compare `yard-workshop-19` and `lot-28-north-west` at player height.
+Run `node demos/west-town-breadth/working-front-hoods-test.mjs` to check
+the original player-height seats, architectural clearance and street rays.
