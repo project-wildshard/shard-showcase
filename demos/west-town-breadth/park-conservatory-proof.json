@@ -1,0 +1,42 @@
+{
+  "geometry": {
+    "site": [
+      -128.6,
+      94.2,
+      108.02000000000001
+    ],
+    "supports": 63,
+    "openingWidth": 2.6,
+    "roofRise": 5.99,
+    "benches": 10,
+    "seedPots": 90,
+    "minRoadSetback": 28.84,
+    "staticGlassPatches": 29,
+    "triangles": 33660,
+    "sceneryOnly": true,
+    "routeSamples": 1656
+  },
+  "browser": {
+    "site": [
+      -128.6,
+      94.2,
+      108.02000000000001
+    ],
+    "supports": 63,
+    "openingWidth": 2.6,
+    "roofRise": 5.99,
+    "benches": 10,
+    "seedPots": 90,
+    "minRoadSetback": 28.84,
+    "staticGlassPatches": 29,
+    "triangles": 33660,
+    "sceneryOnly": true
+  },
+  "routeSamples": 1929,
+  "frames": {
+    "before-park-path.png": "43829577c4ad27f1c454f4fbcf097f95fad0e9d4e8c8330632003111832d4af5",
+    "after-park-path.png": "fa81a321a0b4a164120e71049e4e79f2afb9e909ef63022a1b6c8c79ad15b783",
+    "before-park-meadow.png": "2e627bf1a2eaa942a86ffe49825648e0c936df76e17389dd301f2d7b767c765d",
+    "after-park-meadow.png": "6060fb682a41cbe70b74fc311de37e43c17a442f3ca3efb3bf56825cdda9a430"
+  }
+}

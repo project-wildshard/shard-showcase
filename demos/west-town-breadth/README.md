@@ -3124,3 +3124,10 @@ Add `&shardbreak-passage` to the combined East preview. The previous road ended 
 
 ### east-edge-planting
 Add `&east-edge-planting` to the combined East preview. Seeded brake fern, rosebay and bluegrass along the measured East shoulders; each root is fitted to the actual surface, outside the playable road.
+
+### Park orchard conservatory
+Add `&park-conservatory` to the wider route preview. The detached
+glasshouse sits west of the original Park route and preserves the
+native meadow geometry. Source benches, seeded trays and the curved metal
+frame are procedural. Use `capture-east-approach-pass.mjs` to reproduce its
+two camera angles; the script also accepts the other route features.
