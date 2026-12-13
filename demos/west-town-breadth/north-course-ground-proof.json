@@ -1,0 +1,32 @@
+{
+  "geometry": {
+    "originalGeometry": true,
+    "sceneryOnly": true,
+    "nativeSlots": 8,
+    "ovalLength": 479,
+    "ovalWidth": 12,
+    "nativeBoundaryVertices": 384
+  },
+  "browser": {
+    "originalGeometry": true,
+    "sceneryOnly": true,
+    "nativeSlots": 8,
+    "ovalLength": 479,
+    "ovalWidth": 12
+  },
+  "routeSamples": 1929,
+  "frames": {
+    "before-north-course-ground-paddock-chute.png": "3cf715f1e0ada1716a1f5934a517e87e17f708966dce6153ca24c2dbe33db17d",
+    "after-north-course-ground-paddock-chute.png": "ecf4a5cfd929b542bfc4fa9ebf106450f36f525f2452b867441004aabe20bdb1",
+    "before-north-course-ground-timed-riding-line.png": "160581300a5f37fdee2dd58ad590d1f96b9e05b84937339cda7f48c9df598ea2",
+    "after-north-course-ground-timed-riding-line.png": "8d08ff4a1073ad550ea1cba66f8cf4eda0adef216d637036818965c31d07513a",
+    "before-north-course-ground-oval-turn.png": "3f536c414ccaaaea80363a80a4cb45bec9064f9320a76a6c5a7c588452557fce",
+    "after-north-course-ground-oval-turn.png": "f6bd960d6480be9b235be6b58ef5d6a08def4a83eced7fb8394b39c756438bf5"
+  },
+  "comparison": "Same camera and original geometry; only the eight original route surface material finishes are toggled. Oval dimensions, timer, terrain geometry and challenge markers remain unchanged.",
+  "changedPixelsOverThreeRGB": {
+    "paddock-chute": 146456,
+    "timed-riding-line": 91286,
+    "oval-turn": 95998
+  }
+}

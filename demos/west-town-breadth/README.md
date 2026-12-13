@@ -3226,3 +3226,9 @@ Add `&north-course-start-hall` to the wider art preview. Staggered roof
 slates, wrought edges and a green copper ridge crown tie the start
 gantry to the Stable district's craft palette. All course timing,
 markers, the original gate opening and gameplay geometry remain unchanged.
+
+### Northern riding route surface
+Add `&north-course-ground` for a continuous dressing between the paddock,
+chute and original 479 m riding oval. Wheel wear and gravel follow the
+existing track’s exact rounded-rectangle boundaries. Terrain, starting
+marker, track width and all gameplay remain unchanged.
