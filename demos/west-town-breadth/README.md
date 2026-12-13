@@ -3159,3 +3159,9 @@ Add `&hover-yard-surface` to the wider art preview. It uses the original
 hover-yard mesh, varying the open apron from dry verge through sandy
 wear into stone beside the launch wall. No new varying, mesh, collider,
 route or published build is introduced.
+
+### Range Gate rain gardens
+Add `&range-rain-gardens` to the wider art preview. Two shallow stone
+collectors, wet surfaces and rooted rushes carry the Watercourt motif
+out through the gate. Both footprints are tested beyond the full
+native route. This is a visual study, not a new collider or deployment.

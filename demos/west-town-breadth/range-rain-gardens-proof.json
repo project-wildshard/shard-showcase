@@ -1,0 +1,92 @@
+{
+  "geometry": {
+    "reports": [
+      {
+        "position": [
+          -48.63,
+          0,
+          70.95
+        ],
+        "dimensions": [
+          8.086,
+          6.432
+        ],
+        "stoneCount": 171,
+        "rushes": 63,
+        "footprintSamples": 135,
+        "minimumRouteSetback": 7.442
+      },
+      {
+        "position": [
+          -23.12,
+          0.012,
+          73.5
+        ],
+        "dimensions": [
+          7.024,
+          5.228
+        ],
+        "stoneCount": 171,
+        "rushes": 63,
+        "footprintSamples": 135,
+        "minimumRouteSetback": 8.607
+      }
+    ],
+    "waterScenes": 2,
+    "visualOnly": true,
+    "originalRoutesChanged": false,
+    "nativeRoadVolumeProbes": 672
+  },
+  "browser": {
+    "reports": [
+      {
+        "position": [
+          -48.63,
+          0,
+          70.95
+        ],
+        "dimensions": [
+          8.086,
+          6.432
+        ],
+        "stoneCount": 171,
+        "rushes": 63,
+        "footprintSamples": 135,
+        "minimumRouteSetback": 7.442
+      },
+      {
+        "position": [
+          -23.12,
+          0.012,
+          73.5
+        ],
+        "dimensions": [
+          7.024,
+          5.228
+        ],
+        "stoneCount": 171,
+        "rushes": 63,
+        "footprintSamples": 135,
+        "minimumRouteSetback": 8.607
+      }
+    ],
+    "waterScenes": 2,
+    "visualOnly": true,
+    "originalRoutesChanged": false
+  },
+  "routeSamples": 1929,
+  "frames": {
+    "before-range-garden-gate.png": "c3c028ec0d0083990283effaf05888aa75e9a884a9a4794e5dfbbc76b33c1de4",
+    "after-range-garden-gate.png": "a65074745c4c9f88edf692b29f876d62237edb841dba1f44361c236911c12e1f",
+    "before-range-garden-arrival.png": "3d3078c5353aa33f678f115a20a1ced6bd3170e065ef26063807f5cf16ce2c52",
+    "after-range-garden-arrival.png": "36d0cbebff39ec630f28ca4992d8a7ce6f9f32f702cce1ec8ab44fe4166707ad",
+    "before-range-garden-west.png": "e4717f89d32e1c4c9c210312cb52b907e9210136dc2fbd0b83bea2bfcfd35168",
+    "after-range-garden-west.png": "3d5fb699efaa65a069c8cb42589d0acf87a4ee4f29cc99aff0967db6c8172d6f"
+  },
+  "comparison": "Same camera and original geometry; only the two outside-route water collectors are toggled.",
+  "changedPixelsOverThreeRGB": {
+    "gate": 10228,
+    "arrival": 15101,
+    "west": 54291
+  }
+}
