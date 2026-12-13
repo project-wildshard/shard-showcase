@@ -1,0 +1,48 @@
+{
+  "geometry": {
+    "sceneryOnly": true,
+    "geometryChanged": false,
+    "layerHeight": 10.5,
+    "baseDensity": 0.0104,
+    "sunOffset": [
+      -45,
+      32,
+      -37
+    ],
+    "materials": 1,
+    "screenPasses": 0,
+    "newVaryings": 0
+  },
+  "browser": {
+    "sceneryOnly": true,
+    "geometryChanged": false,
+    "layerHeight": 10.5,
+    "baseDensity": 0.0104,
+    "sunOffset": [
+      -45,
+      32,
+      -37
+    ],
+    "materials": 1230,
+    "screenPasses": 0,
+    "newVaryings": 0
+  },
+  "routeSamples": 1929,
+  "frames": {
+    "before-morning-air-west-arrival.png": "097a8968c4278e2abe71eb4ff599c793c8677d17f489e37c4917c2eb2cd40bca",
+    "after-morning-air-west-arrival.png": "f048f8e1ae4a8633579aa8ce10c07496b5a07e1c8e8ed4daf74b9c0f6faf4c91",
+    "before-morning-air-market.png": "8d5987d1621a77005c5d60d3fff2f8921ba4d73fb3613c32e033cec9a4967e68",
+    "after-morning-air-market.png": "61f5296cc80423176771742f6d23daddb288de6663cc19067a4375ec0992252d",
+    "before-morning-air-park.png": "01f2e4acc57b0b0a6a082f3d687b50784c96207bd98d182873a4793c93d6bf65",
+    "after-morning-air-park.png": "16bed7342d4dce1e77fc4e4b62f2c4dfb4b24a9de23e9b2517a9a286aa1eaeb0",
+    "before-morning-air-range.png": "3e92df7cff3f2835eae9432b2001590d1c3fe12f144e1e3d61b018ba2faf1a20",
+    "after-morning-air-range.png": "45bcf989eaa57b7914eee60b4cccbbbf814e2e1bdccc14bffcf5d5a9da83a5ae"
+  },
+  "comparison": "Same camera and original geometry; only the shared directional light, sky and height-dependent aerial perspective are toggled.",
+  "changedPixelsOverThreeRGB": {
+    "west-arrival": 505277,
+    "market": 479205,
+    "park": 502326,
+    "range": 513866
+  }
+}

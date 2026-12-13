@@ -3208,3 +3208,9 @@ Add `&stable-paddock-threshold` to the wider art preview. Hand-set ashlar
 piers mark the edge of the original stable-to-paddock lane. The native
 wooden rail meshes retain their dimensions and use a weathered wood
 surface. No original route or collision is changed.
+
+### Zone morning air
+Add `&zone-morning-air` for a softer town-wide crosslight with a low
+aerial layer. The shot-independent height-density integration keeps
+ridge tops more readable than the valley floor. No new varying,
+screen pass, geometry, collision, or live deployment is added.
