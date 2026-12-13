@@ -2819,3 +2819,18 @@ Run `node demos/west-town-breadth/range-court-stonework-test.mjs` with Three.js
 available from `demos/node_modules` to validate surface bounds, gallery clearance and
 native support for the review seats. Matched views and coverage changes are
 recorded in `range-court-stonework-proof.json`.
+
+## W321 · East Gate yard eaves
+
+Add `&east-yard-eaves` to the joined West Town review. Lot 26 has a pair of
+short slate shelters; Lot 42 has one standing-seam copper canopy. Both use
+swept oak knees fitted to measured native wall faces. Slotted blind drains
+and flush stone heels finish both ends without cutting the curtain wall.
+The additions are visual
+geometry, not new collision or walking surfaces; the original wall meshes,
+ground and doorways remain intact.
+
+Run `node demos/west-town-breadth/east-yard-eaves-test.mjs` with Three.js
+available from `demos/node_modules`. The roof backs, bounds and original
+supports are checked separately from the scene's whole-town route audit.
+See `east-yard-eaves-proof.json` for the matched walking-height review.
