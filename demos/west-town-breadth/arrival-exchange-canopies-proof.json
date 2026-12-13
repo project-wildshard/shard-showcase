@@ -1,0 +1,304 @@
+{
+  "scope": "Reshaped Zip House arrival and the Exchange northwest corner with a cantilevered copper wing, pad apron and timber gallery. Matched original cable arrival and walking cameras, with native geometry and routes preserved.",
+  "nativeAssetSHA256": "a44a46cd472c11b2a37b78fbdeda7a6908b6e754af8f4a458a150fb395c0f2f5",
+  "routeProbeSamples": 1929,
+  "canonicalPortraitMatches": true,
+  "geometryTest": {
+    "result": {
+      "zip": {
+        "deck": "ZIP_|_Zip_House_rooftop_plane",
+        "bounds": [
+          [
+            -123.81,
+            10.7,
+            -26.5128
+          ],
+          [
+            -107.4683,
+            16.3509,
+            -13.8135
+          ]
+        ],
+        "roofPanels": 324,
+        "ties": [
+          -121.18,
+          -118.53,
+          -115.18,
+          -111.81
+        ],
+        "padRibs": 9,
+        "drains": 42,
+        "clearStrip": [
+          -19.34,
+          -13.68
+        ],
+        "sourceDeckY": 12
+      },
+      "exchange": {
+        "lot": 33,
+        "face": "north",
+        "pin": [
+          -91,
+          21.1
+        ],
+        "roofPanels": 105,
+        "bounds": [
+          [
+            -90.872,
+            4.1464,
+            19.6915
+          ],
+          [
+            -86.538,
+            6.8953,
+            21.2904
+          ]
+        ],
+        "galleryDepth": 1.32,
+        "lowestBracketY": 4.15
+      },
+      "visibleOnly": true,
+      "originalRoutesChanged": false
+    },
+    "deckAndArrivalClear": 526,
+    "northStreetClear": 182,
+    "zipSupport": [
+      [
+        -121.18,
+        -26
+      ],
+      [
+        -118.53,
+        -26
+      ],
+      [
+        -115.18,
+        -26
+      ],
+      [
+        -111.81,
+        -26
+      ]
+    ],
+    "exchangeSupport": [
+      [
+        -89.73,
+        21.198
+      ],
+      [
+        -88.72,
+        21.4
+      ],
+      [
+        -87.71,
+        21.4
+      ],
+      [
+        -86.76,
+        21.195
+      ]
+    ],
+    "roofHeights": [
+      [
+        -120.7,
+        -24.84,
+        15.9236
+      ],
+      [
+        -116.2,
+        -22.32,
+        15.6442
+      ],
+      [
+        -112.15,
+        -23.6,
+        16.2663
+      ],
+      [
+        -90.37,
+        20.3,
+        6.7108
+      ],
+      [
+        -88.86,
+        20.21,
+        6.6276
+      ],
+      [
+        -87.17,
+        20.69,
+        6.7765
+      ]
+    ],
+    "cableTriangles": 1920,
+    "exchangeCameraGround": 0.07
+  },
+  "scene": {
+    "zip": {
+      "deck": "ZIP_|_Zip_House_rooftop_plane",
+      "bounds": [
+        [
+          -123.81,
+          10.7,
+          -26.5128
+        ],
+        [
+          -107.4683,
+          16.3509,
+          -13.8135
+        ]
+      ],
+      "roofPanels": 324,
+      "ties": [
+        -121.18,
+        -118.53,
+        -115.18,
+        -111.81
+      ],
+      "padRibs": 9,
+      "drains": 42,
+      "clearStrip": [
+        -19.34,
+        -13.68
+      ],
+      "sourceDeckY": 12
+    },
+    "exchange": {
+      "lot": 33,
+      "face": "north",
+      "pin": [
+        -91,
+        21.1
+      ],
+      "roofPanels": 105,
+      "bounds": [
+        [
+          -90.872,
+          4.1464,
+          19.6915
+        ],
+        [
+          -86.538,
+          6.8953,
+          21.2904
+        ]
+      ],
+      "galleryDepth": 1.32,
+      "lowestBracketY": 4.15
+    },
+    "visibleOnly": true,
+    "originalRoutesChanged": false
+  },
+  "cameraSupport": {
+    "zip-arrival": {
+      "surface": "air",
+      "eye": [
+        -124.6,
+        16.15,
+        -18.13
+      ]
+    },
+    "exchange33-north-west": {
+      "eye": [
+        -96,
+        1.77,
+        17
+      ],
+      "nativeFloor": 0.07
+    }
+  },
+  "frames": {
+    "zip-arrival": {
+      "desktop": {
+        "beforeSHA256": "92e7e6be12591c14022c7a4fb39889e83f80fe10dc226475340e02d2f2adf7c0",
+        "afterSHA256": "a1d71d5f110af774f2c785f6684c77a5a531cd4001035845fe7f25436327831f",
+        "changedRgbPixels": 92920,
+        "exactRgbUnchanged": false,
+        "bounds": [
+          0,
+          181,
+          1229,
+          739
+        ]
+      },
+      "portrait": {
+        "beforeSHA256": "3761ce9159da4462c406da0ff0504ea8a41933fe12bdac2090777a96ef20ff40",
+        "afterSHA256": "813c7926e8f02b2b2b23e2d76e25d43249273138fed87823e6209389f8973ec5",
+        "changedRgbPixels": 2044,
+        "exactRgbUnchanged": false,
+        "bounds": [
+          0,
+          361,
+          355,
+          744
+        ]
+      }
+    },
+    "exchange33-north-west": {
+      "desktop": {
+        "beforeSHA256": "5d8d05069cda8728505262f7082bc5c1d03f8573e2ea3715e92837b7e5e8d81f",
+        "afterSHA256": "eb02abd38d6320d4e2249e8eb131c84337d8a74aac570c0786c81a6895c40108",
+        "changedRgbPixels": 31676,
+        "exactRgbUnchanged": false,
+        "bounds": [
+          573,
+          76,
+          777,
+          346
+        ]
+      },
+      "portrait": {
+        "beforeSHA256": "4da10f1d96760836871e58903b7ab35c05fad5bf81d329d9e3ba17fb3fa0e56a",
+        "afterSHA256": "7b2c7bf8adcc3446f718c54caa153941dee8db39fbf357ced2e28eb18a8eed69",
+        "changedRgbPixels": 33398,
+        "exactRgbUnchanged": false,
+        "bounds": [
+          126,
+          78,
+          336,
+          355
+        ]
+      }
+    },
+    "range-in": {
+      "desktop": {
+        "beforeSHA256": "f3a3c8c920c205a3ff04186e3f993dbd3c9d6582f9c85924cea03fd120a0dd61",
+        "afterSHA256": "f3a3c8c920c205a3ff04186e3f993dbd3c9d6582f9c85924cea03fd120a0dd61",
+        "changedRgbPixels": 0,
+        "exactRgbUnchanged": true,
+        "bounds": null
+      },
+      "portrait": {
+        "beforeSHA256": "cf9ee4b4230ee1ee74cd534dceeb4d88bff6ee40c022dea6d1502b6c4b8015ff",
+        "afterSHA256": "cf9ee4b4230ee1ee74cd534dceeb4d88bff6ee40c022dea6d1502b6c4b8015ff",
+        "changedRgbPixels": 0,
+        "exactRgbUnchanged": true,
+        "bounds": null
+      }
+    }
+  },
+  "regrades": [
+    {
+      "lot": "W0b-LOT-06",
+      "facet": "roof arrival",
+      "key": "zip-arrival",
+      "before": 4.2,
+      "after": 4.3,
+      "reason": "The curved copper wing gives the broad deck a distinct silhouette and the fitted courses lead to the pad. The roof is outside the phone crop; the deck still has large blank areas."
+    },
+    {
+      "lot": "W0b-LOT-33",
+      "facet": "north-west",
+      "key": "exchange33-north-west",
+      "before": 4.2,
+      "after": 4.6,
+      "reason": "The curved timber gallery and its brackets give the old hoist a taller working silhouette in both crops. The stone returns and long lane still look flat."
+    }
+  ],
+  "coverage": {
+    "total": 431,
+    "belowFive": 263,
+    "ungraded": 167,
+    "cleared": 1
+  }
+}

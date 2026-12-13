@@ -3000,3 +3000,19 @@ Compare the outside-in `west-in` and `park-in` seats. Use `range-in` as
 the unmodified control. Run `node demos/west-town-breadth/gate-paved-landings-test.mjs`
 to check native mesh and route support, and inspect the matched capture statistics
 in the rendering proof.
+
+### W337: Zip House weather wing and Exchange ledger gallery
+
+Add `&arrival-exchange-canopies` to the joined town walk. Rebuild the
+arrival silhouette with a curved copper weather wing seated along the
+Zip House's north roof edge and an applied metal trim within the
+existing landing-pad footprint. Thin drainage courses sit below the
+existing lip. The cable, rail, pad top and clear deck
+remain unchanged. The Exchange gets a braced timber gallery over the
+northwest hoist, with inset lights and a bowed clay roof. No route,
+original mesh, collision data, door or game interaction changes.
+
+Compare the original `zip-arrival` and `exchange33-north-west` seats on
+desktop and phone. Run `node demos/west-town-breadth/arrival-exchange-canopies-test.mjs`
+to check cable and deck clearance, street clearance, source-wall bearings,
+and overhead roof hits.
