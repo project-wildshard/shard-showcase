@@ -2896,3 +2896,16 @@ and staggered border stones follow the original floor, distinct from the
 regular street paving. No doors, passage profiles, collision, or native
 geometry change. The review also exposes two supported detail seats:
 `w328-coach-store-approach` and `w328-south-turn-runnel`.
+
+### W329: Park Hall and Range cooperage shelter roofs
+
+Add `&gate-workyard-roofs` to the joined town walk. Park Hall (lot 39)
+gets a shallow green shelter spanning its west-facing work counters.
+The Range cooperage (lot 44) trades its narrow loading hood for a deeper
+fired-clay roof over all three west bays. The roofs have shaped profiles,
+undersides, brackets seated into measured walls and small hanging
+lanterns. Nothing is placed on the walking surface. Doors, baseline
+geometry and native collision are unchanged.
+
+Compare `park-hall-west-massing` and `range-yard-west-approach` directly;
+`park-in` and `range-in` show how much the same forms read from the gates.

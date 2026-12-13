@@ -1,0 +1,558 @@
+{
+  "scope": "Full working roofs over the west faces of Park Hall and Range cooperage. Native movement and paths unchanged. Matched walking-height Chromium, staged and exact.",
+  "nativeAssetSHA256": "a44a46cd472c11b2a37b78fbdeda7a6908b6e754af8f4a458a150fb395c0f2f5",
+  "routeProbeSamples": 1929,
+  "canonicalPortraitMatches": true,
+  "geometryTest": {
+    "roofProof": {
+      "roofs": [
+        {
+          "id": "Park hall",
+          "lot": 39,
+          "face": "west",
+          "run": 7.979999999999997,
+          "depth": 1.23,
+          "shedTiles": 60,
+          "material": "green copper",
+          "footings": 39,
+          "support": [
+            {
+              "x": 0.3191999999999999,
+              "z": 50.559200000000004,
+              "y": 4.0569138843089,
+              "wall": [
+                -90.81549835205078,
+                -90.58899688720703
+              ]
+            },
+            {
+              "x": 1.8353999999999993,
+              "z": 52.0754,
+              "y": 4.007642450245078,
+              "wall": [
+                -90.81549835205078,
+                -90.58599853515625
+              ]
+            },
+            {
+              "x": 4.069799999999998,
+              "z": 54.3098,
+              "y": 3.983098044247385,
+              "wall": [
+                -90.81549835205078,
+                -90.58599853515625
+              ]
+            },
+            {
+              "x": 6.144599999999998,
+              "z": 56.3846,
+              "y": 4.011587086923279,
+              "wall": [
+                -90.81549835205078,
+                -90.58599853515625
+              ]
+            },
+            {
+              "x": 7.6607999999999965,
+              "z": 57.9008,
+              "y": 4.0636343764273155,
+              "wall": [
+                -90.81549835205078,
+                -90.58899688720703
+              ]
+            }
+          ]
+        },
+        {
+          "id": "Range cooperage",
+          "lot": 44,
+          "face": "west",
+          "run": 7.910000000000004,
+          "depth": 1.14,
+          "shedTiles": 145,
+          "material": "fired clay",
+          "footings": 26,
+          "support": [
+            {
+              "x": 0.3955000000000002,
+              "z": 50.4355,
+              "y": 4.151548445569092,
+              "wall": [
+                -29.509000778198242,
+                -29.509000778198242
+              ]
+            },
+            {
+              "x": 2.6894000000000013,
+              "z": 52.7294,
+              "y": 4.089055173750561,
+              "wall": [
+                -29.509000778198242,
+                -29.509000778198242
+              ]
+            },
+            {
+              "x": 5.141500000000002,
+              "z": 55.1815,
+              "y": 4.090187430574859,
+              "wall": [
+                -29.509000778198242,
+                -29.509000778198242
+              ]
+            },
+            {
+              "x": 7.5145000000000035,
+              "z": 57.554500000000004,
+              "y": 4.1581228400327594,
+              "wall": [
+                -29.509000778198242,
+                -29.509000778198242
+              ]
+            }
+          ]
+        }
+      ],
+      "batches": {
+        "tile": 410,
+        "oak": 1264,
+        "limestone": 108,
+        "iron": 24,
+        "glass": 80
+      },
+      "lowestPoint": 2.888608694076538,
+      "visibleOnly": true,
+      "collidersChanged": false
+    },
+    "seats": {
+      "park-in": {
+        "eye": [
+          -95.2,
+          1.7,
+          65.6
+        ],
+        "aim": [
+          -95,
+          2.42,
+          45
+        ],
+        "f": 65,
+        "ground": 0.030000001192092896,
+        "source": "zone_paving_precise_footprint_and_Park_Gate_route_1"
+      },
+      "park-hall-west-massing": {
+        "eye": [
+          -95.45,
+          1.77,
+          51.3
+        ],
+        "aim": [
+          -90.6,
+          5.16,
+          54.15
+        ],
+        "f": 72,
+        "ground": 0.07000000029802322,
+        "source": "source_ground_plane_and_added_circulation_2"
+      },
+      "range-in": {
+        "eye": [
+          -36,
+          1.7,
+          64
+        ],
+        "aim": [
+          -36,
+          2.7,
+          46
+        ],
+        "f": 60,
+        "ground": 0.04100000113248825,
+        "source": "green_footprint_with_pedestrian_square_and_curbs_1"
+      },
+      "range-yard-west-approach": {
+        "eye": [
+          -34.1,
+          1.76,
+          54.65
+        ],
+        "aim": [
+          -30.02,
+          2.68,
+          54.1
+        ],
+        "f": 70,
+        "ground": 0.07000000029802311,
+        "source": "source_ground_plane_and_added_circulation_2"
+      },
+      "w319-west-gate-outside": {
+        "eye": [
+          -147.8,
+          1.7560000017285347,
+          -2.7
+        ],
+        "aim": [
+          -128,
+          3.8,
+          0.5
+        ],
+        "f": 56,
+        "ground": 0.0560000017285347,
+        "source": "ZIP_|_West_Gate_exterior_approach"
+      }
+    },
+    "clearSamples": 299
+  },
+  "scene": {
+    "roofs": [
+      {
+        "id": "Park hall",
+        "lot": 39,
+        "face": "west",
+        "run": 7.979999999999997,
+        "depth": 1.23,
+        "shedTiles": 60,
+        "material": "green copper",
+        "footings": 39,
+        "support": [
+          {
+            "x": 0.3191999999999999,
+            "z": 50.559200000000004,
+            "y": 4.0569138843089,
+            "wall": [
+              -90.81549835205078,
+              -90.58899688720703
+            ]
+          },
+          {
+            "x": 1.8353999999999993,
+            "z": 52.0754,
+            "y": 4.007642450245078,
+            "wall": [
+              -90.81549835205078,
+              -90.58599853515625
+            ]
+          },
+          {
+            "x": 4.069799999999998,
+            "z": 54.3098,
+            "y": 3.983098044247385,
+            "wall": [
+              -90.81549835205078,
+              -90.58599853515625
+            ]
+          },
+          {
+            "x": 6.144599999999998,
+            "z": 56.3846,
+            "y": 4.011587086923279,
+            "wall": [
+              -90.81549835205078,
+              -90.58599853515625
+            ]
+          },
+          {
+            "x": 7.6607999999999965,
+            "z": 57.9008,
+            "y": 4.0636343764273155,
+            "wall": [
+              -90.81549835205078,
+              -90.58899688720703
+            ]
+          }
+        ]
+      },
+      {
+        "id": "Range cooperage",
+        "lot": 44,
+        "face": "west",
+        "run": 7.910000000000004,
+        "depth": 1.14,
+        "shedTiles": 145,
+        "material": "fired clay",
+        "footings": 26,
+        "support": [
+          {
+            "x": 0.3955000000000002,
+            "z": 50.4355,
+            "y": 4.151548445569092,
+            "wall": [
+              -29.509000778198242,
+              -29.509000778198242
+            ]
+          },
+          {
+            "x": 2.6894000000000013,
+            "z": 52.7294,
+            "y": 4.089055173750561,
+            "wall": [
+              -29.509000778198242,
+              -29.509000778198242
+            ]
+          },
+          {
+            "x": 5.141500000000002,
+            "z": 55.1815,
+            "y": 4.090187430574859,
+            "wall": [
+              -29.509000778198242,
+              -29.509000778198242
+            ]
+          },
+          {
+            "x": 7.5145000000000035,
+            "z": 57.554500000000004,
+            "y": 4.1581228400327594,
+            "wall": [
+              -29.509000778198242,
+              -29.509000778198242
+            ]
+          }
+        ]
+      }
+    ],
+    "batches": {
+      "tile": 410,
+      "oak": 1264,
+      "limestone": 108,
+      "iron": 24,
+      "glass": 80
+    },
+    "lowestPoint": 2.888608694076538,
+    "visibleOnly": true,
+    "collidersChanged": false
+  },
+  "cameraSupport": {
+    "park-in": {
+      "eye": [
+        -95.2,
+        1.7,
+        65.6
+      ],
+      "aim": [
+        -95,
+        2.42,
+        45
+      ],
+      "f": 65,
+      "ground": 0.030000001192092896,
+      "source": "zone_paving_precise_footprint_and_Park_Gate_route_1"
+    },
+    "park-hall-west-massing": {
+      "eye": [
+        -95.45,
+        1.77,
+        51.3
+      ],
+      "aim": [
+        -90.6,
+        5.16,
+        54.15
+      ],
+      "f": 72,
+      "ground": 0.07000000029802322,
+      "source": "source_ground_plane_and_added_circulation_2"
+    },
+    "range-in": {
+      "eye": [
+        -36,
+        1.7,
+        64
+      ],
+      "aim": [
+        -36,
+        2.7,
+        46
+      ],
+      "f": 60,
+      "ground": 0.04100000113248825,
+      "source": "green_footprint_with_pedestrian_square_and_curbs_1"
+    },
+    "range-yard-west-approach": {
+      "eye": [
+        -34.1,
+        1.76,
+        54.65
+      ],
+      "aim": [
+        -30.02,
+        2.68,
+        54.1
+      ],
+      "f": 70,
+      "ground": 0.07000000029802311,
+      "source": "source_ground_plane_and_added_circulation_2"
+    },
+    "w319-west-gate-outside": {
+      "eye": [
+        -147.8,
+        1.7560000017285347,
+        -2.7
+      ],
+      "aim": [
+        -128,
+        3.8,
+        0.5
+      ],
+      "f": 56,
+      "ground": 0.0560000017285347,
+      "source": "ZIP_|_West_Gate_exterior_approach"
+    }
+  },
+  "frames": {
+    "park-in": {
+      "desktop": {
+        "beforeSHA256": "a2fba8e43c1ca97219587f261484e8b5d5c556eb21229895782d846077f462bf",
+        "afterSHA256": "f0598bf9f171619ee990d071e10767cfcb58fb15987629ca0c34a26ae8b88ca1",
+        "changedRgbPixels": 5167,
+        "exactRgbUnchanged": false,
+        "bounds": [
+          759,
+          218,
+          979,
+          326
+        ]
+      },
+      "portrait": {
+        "beforeSHA256": "4770a748f224430e85c3048b78eb15373be3fa469bb7bfddf8681fa58187683b",
+        "afterSHA256": "ca75513f7fc6e83d77f27eab54ee2db2dcfb7091bc64ebf6b8075309c76d969f",
+        "changedRgbPixels": 1197,
+        "exactRgbUnchanged": false,
+        "bounds": [
+          317,
+          294,
+          389,
+          335
+        ]
+      }
+    },
+    "park-hall-west-massing": {
+      "desktop": {
+        "beforeSHA256": "48bc3b2f9149de646552868a226a4c87dc5ef1990d9c357f3d6bef69c54620b6",
+        "afterSHA256": "7418a3ff4d6da3ed484f581ea4d6324ef586b2f3a82ee9d1098e30ca3b93f8e0",
+        "changedRgbPixels": 25784,
+        "exactRgbUnchanged": false,
+        "bounds": [
+          179,
+          339,
+          966,
+          556
+        ]
+      },
+      "portrait": {
+        "beforeSHA256": "1c8787c33d239853d1712a46e33c827500dccbefef994e6748aab7aa9e697fe2",
+        "afterSHA256": "3338691fa511ba4151c55ad7f9b275ecfa4fa051711ed60064c85f78d3d72faa",
+        "changedRgbPixels": 12308,
+        "exactRgbUnchanged": false,
+        "bounds": [
+          0,
+          411,
+          389,
+          536
+        ]
+      }
+    },
+    "range-in": {
+      "desktop": {
+        "beforeSHA256": "110743b391338140c2973fad173c692fec69d4ada00dc8f5f379a613ce189c2b",
+        "afterSHA256": "f3a3c8c920c205a3ff04186e3f993dbd3c9d6582f9c85924cea03fd120a0dd61",
+        "changedRgbPixels": 22208,
+        "exactRgbUnchanged": false,
+        "bounds": [
+          881,
+          157,
+          1279,
+          349
+        ]
+      },
+      "portrait": {
+        "beforeSHA256": "cf9ee4b4230ee1ee74cd534dceeb4d88bff6ee40c022dea6d1502b6c4b8015ff",
+        "afterSHA256": "cf9ee4b4230ee1ee74cd534dceeb4d88bff6ee40c022dea6d1502b6c4b8015ff",
+        "changedRgbPixels": 0,
+        "exactRgbUnchanged": true,
+        "bounds": null
+      }
+    },
+    "range-yard-west-approach": {
+      "desktop": {
+        "beforeSHA256": "8852793cc41e0b92208f7cc38245b27058a41759c95adfa78459dd11007897c6",
+        "afterSHA256": "22d91c57207fe68d56d0269aea9915734e7b964f3c4cf86e1e71e1f8e22d332d",
+        "changedRgbPixels": 67251,
+        "exactRgbUnchanged": false,
+        "bounds": [
+          127,
+          188,
+          1252,
+          370
+        ]
+      },
+      "portrait": {
+        "beforeSHA256": "c1cfc9ec6872548036921783f17cc3d3948ace8ba35aded6e54ce38b8da63646",
+        "afterSHA256": "84964db8d91aaf93419203a26bb7f42d9b82f106762b8a6732e698a7d00cfbb7",
+        "changedRgbPixels": 25834,
+        "exactRgbUnchanged": false,
+        "bounds": [
+          0,
+          225,
+          389,
+          337
+        ]
+      }
+    },
+    "w319-west-gate-outside": {
+      "desktop": {
+        "beforeSHA256": "60ceab23bf8c66bd43f7f178d8d784ba687be1438ca1ab06e71b1836b90f555f",
+        "afterSHA256": "60ceab23bf8c66bd43f7f178d8d784ba687be1438ca1ab06e71b1836b90f555f",
+        "changedRgbPixels": 0,
+        "exactRgbUnchanged": true,
+        "bounds": null
+      },
+      "portrait": {
+        "beforeSHA256": "24af5f94cc869aeca2fa5a3b70b0471d5efd1cf1f77beb7661bf353511756a48",
+        "afterSHA256": "24af5f94cc869aeca2fa5a3b70b0471d5efd1cf1f77beb7661bf353511756a48",
+        "changedRgbPixels": 0,
+        "exactRgbUnchanged": true,
+        "bounds": null
+      }
+    }
+  },
+  "regrades": [
+    {
+      "lot": "W0b-LOT-39",
+      "facet": "west",
+      "key": "park-hall-west-massing",
+      "before": 4.8,
+      "after": 4.9,
+      "reason": "The deep green shelter now joins the three working bays as a repeatable frontage. Its timber underside separates the stone arcade from the upper windows on both layouts. The tall upper wall still dominates."
+    },
+    {
+      "lot": "W0b-LOT-44",
+      "facet": "west",
+      "key": "range-yard-west-approach",
+      "before": 4.6,
+      "after": 4.7,
+      "reason": "The replacement roof covers all three loading bays, with a visible timber underside and a hanging lamp. The blank apron and dark repeated windows are unchanged."
+    },
+    {
+      "lot": "W0b-GATE-PARK",
+      "facet": "outside looking in",
+      "key": "park-in",
+      "before": 4.2,
+      "after": 4.2,
+      "reason": "Park Hall's shelter is visible beside the gate, but nearly all of it is out of frame on phone. The broad setts and abrupt shoulders still dominate this approach."
+    },
+    {
+      "lot": "W0b-GATE-RANGE",
+      "facet": "outside looking in",
+      "key": "range-in",
+      "before": 4.2,
+      "after": 4.2,
+      "reason": "The cooperage roof frames the desktop view on the right. It is completely outside the portrait crop, and the broad empty approach is unchanged."
+    }
+  ],
+  "coverage": {
+    "total": 431,
+    "belowFive": 261,
+    "ungraded": 169,
+    "cleared": 1
+  }
+}
