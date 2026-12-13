@@ -2986,3 +2986,17 @@ street, original asset or collision data changes.
 Compare `w290-31-north` and `w335-weigh-south`. Run
 `node demos/west-town-breadth/cloth-tally-rooms-test.mjs` to test the
 supported seats, recesses and clear path beside both walls.
+
+### W336: West and Park Gate landing courses
+
+Add `&gate-paved-landings` to the joined town walk. The West Gate gets
+a distinct worn limestone carriageway with a dark wheelway and narrow
+runoff channels. The Park Gate gets smaller, splayed setts that flare
+into the town, with a softer olive shoulder. The finish crosses material
+joins in world space and fades into the existing street rather than
+ending on a transverse seam. No geometry or collision data change.
+
+Compare the outside-in `west-in` and `park-in` seats. Use `range-in` as
+the unmodified control. Run `node demos/west-town-breadth/gate-paved-landings-test.mjs`
+to check native mesh and route support, and inspect the matched capture statistics
+in the rendering proof.

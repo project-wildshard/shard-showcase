@@ -1,0 +1,209 @@
+{
+  "scope": "Gave the West and Park Gate landing approaches distinct paved courses and defined shoulders across existing surface joins. No geometry or collision changes. Matched outside-in player-height Chromium.",
+  "nativeAssetSHA256": "a44a46cd472c11b2a37b78fbdeda7a6908b6e754af8f4a458a150fb395c0f2f5",
+  "routeProbeSamples": 1929,
+  "canonicalPortraitMatches": true,
+  "geometryTest": {
+    "landings": [
+      {
+        "gate": "West",
+        "samples": 421,
+        "minY": 0.056,
+        "maxY": 0.0895,
+        "length": 21,
+        "width": 12.26
+      },
+      {
+        "gate": "Park",
+        "samples": 359,
+        "minY": 0,
+        "maxY": 0.07,
+        "length": 22,
+        "width": 12.26
+      }
+    ],
+    "meshes": 9,
+    "materials": 8,
+    "materialOrderUnchanged": true,
+    "geometryChanged": false,
+    "collidersChanged": false,
+    "unchangedRays": 842,
+    "seatGround": [
+      {
+        "id": "west-in",
+        "eye": [
+          -132,
+          1.7,
+          0.8
+        ],
+        "groundY": 0.056
+      },
+      {
+        "id": "park-in",
+        "eye": [
+          -95.2,
+          1.7,
+          65.6
+        ],
+        "groundY": 0.03
+      },
+      {
+        "id": "range-in",
+        "eye": [
+          -36,
+          1.7,
+          64
+        ],
+        "groundY": 0.041
+      }
+    ]
+  },
+  "scene": {
+    "landings": [
+      {
+        "gate": "West",
+        "samples": 421,
+        "minY": 0.056,
+        "maxY": 0.0895,
+        "length": 21,
+        "width": 12.26
+      },
+      {
+        "gate": "Park",
+        "samples": 359,
+        "minY": 0,
+        "maxY": 0.07,
+        "length": 22,
+        "width": 12.26
+      }
+    ],
+    "meshes": 35,
+    "materials": 35,
+    "materialOrderUnchanged": true,
+    "geometryChanged": false,
+    "collidersChanged": false
+  },
+  "cameraSupport": [
+    {
+      "id": "west-in",
+      "eye": [
+        -132,
+        1.7,
+        0.8
+      ],
+      "groundY": 0.056
+    },
+    {
+      "id": "park-in",
+      "eye": [
+        -95.2,
+        1.7,
+        65.6
+      ],
+      "groundY": 0.03
+    },
+    {
+      "id": "range-in",
+      "eye": [
+        -36,
+        1.7,
+        64
+      ],
+      "groundY": 0.041
+    }
+  ],
+  "frames": {
+    "west-in": {
+      "desktop": {
+        "beforeSHA256": "382bb0f085e36885b010eefea257719e9807e4e85d6b237de072ebc0ff3a5a73",
+        "afterSHA256": "a6bdd4a43ed8acc4644eede46aa28a11304bc591077c585c32ea5944fe77f68a",
+        "changedRgbPixels": 288555,
+        "exactRgbUnchanged": false,
+        "bounds": [
+          0,
+          456,
+          1279,
+          739
+        ]
+      },
+      "portrait": {
+        "beforeSHA256": "15144d9f374da91ca581c59b6ade7215424aa7cd2308a26f975f4a2ece0e6478",
+        "afterSHA256": "ad0fc50fd92d1f523181f289eed35822600a9da616898b2207a35123de4f21db",
+        "changedRgbPixels": 103642,
+        "exactRgbUnchanged": false,
+        "bounds": [
+          0,
+          469,
+          389,
+          759
+        ]
+      }
+    },
+    "park-in": {
+      "desktop": {
+        "beforeSHA256": "81e2d6f07aeaffe9a1bdc78108ff15f0bf7f3ad02896f559c26ecdce31e9aabc",
+        "afterSHA256": "e87f6b72b4b5d72645dad261409d86c1d3d2e1e603d66f0fe9c3b297b1b44456",
+        "changedRgbPixels": 264277,
+        "exactRgbUnchanged": false,
+        "bounds": [
+          0,
+          439,
+          1279,
+          739
+        ]
+      },
+      "portrait": {
+        "beforeSHA256": "928867ef3be801309188208877ea400ed956ce1adb4b999b7e68c659e29432ee",
+        "afterSHA256": "321ec26d2b4dcb1e5095dbff95d827d404cfdf11a4d15d86aa2949a85b358a52",
+        "changedRgbPixels": 107975,
+        "exactRgbUnchanged": false,
+        "bounds": [
+          0,
+          451,
+          389,
+          759
+        ]
+      }
+    },
+    "range-in": {
+      "desktop": {
+        "beforeSHA256": "f3a3c8c920c205a3ff04186e3f993dbd3c9d6582f9c85924cea03fd120a0dd61",
+        "afterSHA256": "f3a3c8c920c205a3ff04186e3f993dbd3c9d6582f9c85924cea03fd120a0dd61",
+        "changedRgbPixels": 0,
+        "exactRgbUnchanged": true,
+        "bounds": null
+      },
+      "portrait": {
+        "beforeSHA256": "cf9ee4b4230ee1ee74cd534dceeb4d88bff6ee40c022dea6d1502b6c4b8015ff",
+        "afterSHA256": "cf9ee4b4230ee1ee74cd534dceeb4d88bff6ee40c022dea6d1502b6c4b8015ff",
+        "changedRgbPixels": 0,
+        "exactRgbUnchanged": true,
+        "bounds": null
+      }
+    }
+  },
+  "regrades": [
+    {
+      "lot": "W0b-GATE-WEST",
+      "facet": "outside looking in",
+      "key": "west-in",
+      "before": 4.2,
+      "after": 4.3,
+      "reason": "Subtly weathered courses and dark parallel drainage seams lead from the foreground toward the obelisk. The wide road and inactive shopfronts still dominate."
+    },
+    {
+      "lot": "W0b-GATE-PARK",
+      "facet": "outside looking in",
+      "key": "park-in",
+      "before": 4.2,
+      "after": 4.4,
+      "reason": "Smaller splayed setts and a distinct shoulder give the formerly plain threshold a readable foreground leading into the existing street. Bright grass edges and boxy far fa\u00e7ades still need work."
+    }
+  ],
+  "coverage": {
+    "total": 431,
+    "belowFive": 263,
+    "ungraded": 167,
+    "cleared": 1
+  }
+}
