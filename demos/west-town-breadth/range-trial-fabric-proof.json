@@ -1,0 +1,58 @@
+{
+  "geometry": {
+    "sceneryOnly": true,
+    "originalGeometry": true,
+    "nativeMeshCount": 71,
+    "materialKinds": [
+      "brass",
+      "floor",
+      "line",
+      "sand",
+      "steel",
+      "track",
+      "wood"
+    ],
+    "rampReinforcements": 48,
+    "physicalRamp": [
+      24,
+      4,
+      6
+    ],
+    "verified": 71
+  },
+  "browser": {
+    "sceneryOnly": true,
+    "originalGeometry": true,
+    "nativeMeshCount": 71,
+    "materialKinds": [
+      "brass",
+      "floor",
+      "line",
+      "sand",
+      "steel",
+      "track",
+      "wood"
+    ],
+    "rampReinforcements": 48,
+    "physicalRamp": [
+      24,
+      4,
+      6
+    ]
+  },
+  "routeSamples": 1929,
+  "frames": {
+    "before-range-trial-yard-crossing.png": "7016b5bea4fa4663a2ff8fb74da82ca1496b1c603bdb350fa0ace172bcfe68a3",
+    "after-range-trial-yard-crossing.png": "6833967e119378134f34f483f3ac202cab9d1f6a26d8d42aedea296028ef502c",
+    "before-range-trial-yard-ramp.png": "a471157abb3910316b52ff967810b6022a40ea2c8377e5bc989be3b39936805e",
+    "after-range-trial-yard-ramp.png": "f3651d6a2fe2ab09f58f3458bfa4f2da9d5261045d1f96d4beee49e42e044568",
+    "before-range-trial-yard-whole-yard.png": "1b953baa180a1f30f992800c42e0731eb39b046c7abe44183e1f9d1b898c4e80",
+    "after-range-trial-yard-whole-yard.png": "c975b5ee132ea23e741f73ba243b8b967d009ea15f55dcc017a6817538f2ed39"
+  },
+  "comparison": "Same camera and original geometry; only the trial yard material palette and ramp reinforcement are toggled. Ramps, equipment, floor and native collision are unchanged.",
+  "changedPixelsOverThreeRGB": {
+    "crossing": 222675,
+    "ramp": 222880,
+    "whole-yard": 269610
+  }
+}

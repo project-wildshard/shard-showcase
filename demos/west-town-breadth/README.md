@@ -3196,3 +3196,9 @@ pasture, damp hollows and measured field-edge shelter belts continue
 from Stable Gate into the northern paddock. All plant seats are
 sampled on the original meadow; the original route and ground
 geometry are unchanged.
+
+### Range trial-yard fabric
+Add `&range-trial-fabric` to the wider art preview. The exercise yard has
+worked flagstones, iron and brass trim, oak ramps and reinforced sides.
+Its original equipment and 24 m ramp retain their original collision
+and geometry. The change is render-only.

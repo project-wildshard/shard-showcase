@@ -1,0 +1,21 @@
+import * as T from 'three';
+import assert from 'node:assert/strict';
+import {readFile} from 'node:fs/promises';
+import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
+import {buildRangeTrialFabric} from './range-trial-fabric.mjs';
+globalThis.self=globalThis;
+const bytes=await readFile(process.argv[2]??new URL('../baseline/range-landscape-WIP.glb',import.meta.url));
+const {scene:base}=await new GLTFLoader().register(()=>({name:'range-yard-surface-test',loadTexture:()=>Promise.resolve(new T.Texture())})).parseAsync(bytes.buffer.slice(bytes.byteOffset,bytes.byteOffset+bytes.byteLength),'');
+const old=new Map();base.traverse(o=>{if(o.isMesh)old.set(o,[o.geometry,o.material,o.visible]);});
+const scene=new T.Scene();scene.add(base);const range=buildRangeTrialFabric({scene,base});
+let verified=0;
+for(const [o,[g,m,v]] of old){assert(o.geometry===g&&o.visible===v);if(o.material===m)continue;const s={vertexShader:'vertex restore',fragmentShader:'#include <metalnessmap_fragment>'};
+ o.material.onBeforeCompile(s,undefined);assert(s.vertexShader==='vertex restore'&&s.fragmentShader.includes('smoothstep(174.,181.,r.z)'));verified++;
+}
+assert.equal(verified,range.receipt.nativeMeshCount);
+const donor=base.getObjectByName('ball_ramp_core_exactly_24m_by_4m_by_6m');
+const box=new T.Box3().setFromObject(donor,true).getSize(new T.Vector3()).toArray();assert.deepEqual(box,[24,6,4]);
+const root=scene.getObjectByName('Range trial-yard ramp timber and iron strapping');scene.updateMatrixWorld(true);
+const bounds=new T.Box3().setFromObject(root,true);assert(bounds.min.z>193.85&&bounds.max.z<198.15&&bounds.min.x>-42&&bounds.max.x<-18&&bounds.max.y<6);
+range.toggle(false);assert(!root.visible);for(const [o,[g,m,v]] of old)assert(o.geometry===g&&o.material===m&&o.visible===v);
+console.log(JSON.stringify({...range.receipt,verified}));
