@@ -2852,3 +2852,9 @@ Use `lot-36-north-east`, `lot-37-north-west`, `audit-kilnhouse-northeast` and th
 Enable `&wheelwright-works` with `&movers-supply-returns&northwest-workyard`. On the north side the original loading door and wheel racks are now below a bank of cut stone and oak loft windows with a common corbelled deck. The south stone work apron has a cambered slate shelter and swept oak knees instead of the thin trim and the separate short handover roof. Its original heel stones and lamp remain. No new supports at walking level, no crossing over the cartway, and the original lower openings, roof and collision remain.
 
 Compare `north14-ne-mouth` and `corner-lot-14-south-east` at their existing walking-height positions. `node demos/west-town-breadth/wheelwright-works-test.mjs` checks actual recess depth, roof continuity and preserved lower bays against the native GLB. `wheelwright-works-proof.json` records both layouts and the unchanged West Gate control.
+
+### W325: Service house and dye-loft corners
+
+Enable `&service-dye-corners` on the joined walk with `&north-service-houses&south-alley-workbays`. The southwest service-house corner now has a stepped ashlar pier joining its two wall planes. The south dye-house loft replaces its external cloth panel and projecting box with three recessed dye-window bays and two upper ventilation lights, leaving the native lower rooms, roof and route unchanged.
+
+Compare `lot-21-south-west` and `corner-lot-28-south-east`; the older northwest dye view and West Gate are controls. Run `node demos/west-town-breadth/service-dye-corners-test.mjs` for fitted support and preserved aperture checks. The regrades and reproducible Chromium capture hashes are in `service-dye-corners-proof.json`.

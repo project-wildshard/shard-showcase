@@ -214,7 +214,7 @@ function waterBell(d) {
   box('iron',.63,.065,.05,.19,10.77,-.4,brass);
 }
 
-export function buildClothCourt(d,lots,{seatedVatsLoft=false}={}) {
+export function buildClothCourt(d,lots,{seatedVatsLoft=false,serviceDyeCorners=false}={}) {
   let vatsLoft=null;
   for(const trade of trades){
     const l=lots[trade.lot-1],cx=(l.x0+l.x1)/2;
@@ -224,9 +224,15 @@ export function buildClothCourt(d,lots,{seatedVatsLoft=false}={}) {
     const g=workshopTools(d,frame);
     const width=l.x1-l.x0-.8;
     apron(g,width,trade.offset);
-    dryingRack(g,trade,width);
-    if(seatedVatsLoft&&trade.lot===29)vatsLoft=seatVatsWorkLoft({d,frame,trade});
-    else loomLoft(g,trade);
+    if(serviceDyeCorners&&trade.lot===28){
+      // The new fitted south loft carries its own fabric. Reserve the old
+      // draws' shade indices, but do not stack external boards over its cuts.
+      d.preserveShading(count=>{const old=workshopTools(count,frame);dryingRack(old,trade,width);loomLoft(old,trade);},()=>{});
+    }else{
+      dryingRack(g,trade,width);
+      if(seatedVatsLoft&&trade.lot===29)vatsLoft=seatVatsWorkLoft({d,frame,trade});
+      else loomLoft(g,trade);
+    }
     dyeAwning(g,trade.width-.12,trade.dye);
     // Flared paving skirt beside the central entrance line, with an inset runnel.
     for(let k=0;k<8;k++){

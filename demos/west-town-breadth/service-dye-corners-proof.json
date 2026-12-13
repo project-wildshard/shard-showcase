@@ -1,0 +1,423 @@
+{
+  "scope": "Gave the North Yard service corner a single continuous stepped ashlar bearing. Replaced the south dye-house layered facade clutter with five fitted openings and three recessed lengths of fabric; original lower work rooms, roof and walk unchanged.",
+  "nativeAssetSHA256": "a44a46cd472c11b2a37b78fbdeda7a6908b6e754af8f4a458a150fb395c0f2f5",
+  "routeProbeSamples": 1929,
+  "canonicalPortraitMatches": true,
+  "geometryTest": {
+    "loft": {
+      "lot": 28,
+      "side": "south",
+      "fittedLoftOpenings": 5,
+      "dyedLengths": 3,
+      "bearingSockets": 4,
+      "split": 3.21,
+      "roofRetained": true,
+      "lowerEntrancesRetained": true,
+      "visualOnly": true
+    },
+    "pier": {
+      "lot": 21,
+      "side": "south-west",
+      "courses": 21,
+      "support": [
+        [
+          -64.9,
+          0.012000000104308128,
+          -36.87
+        ],
+        [
+          -64.94,
+          0.012000000104308128,
+          -36.54
+        ],
+        [
+          -64.94,
+          0.012000000104308128,
+          -36.23
+        ],
+        [
+          -64.66,
+          0.012000000104308128,
+          -36.11
+        ],
+        [
+          -64.25,
+          0.012000000104308128,
+          -36.11
+        ],
+        [
+          -63.910000000000004,
+          0.012000000104308128,
+          -36.11
+        ]
+      ],
+      "threeDimensionalJoin": true,
+      "triangles": {
+        "limestone": 2616
+      },
+      "originalWallsRetained": true,
+      "collisionChanged": false
+    },
+    "pierRayHits": [
+      [
+        -64.87899780273438,
+        0.19,
+        -37
+      ],
+      [
+        -64.81306154705274,
+        1.32,
+        -37
+      ],
+      [
+        -64.74761902742482,
+        3.11,
+        -37
+      ],
+      [
+        -64.7334267735669,
+        5.59,
+        -37
+      ],
+      [
+        -64.87899780273438,
+        0.19,
+        -36.65
+      ],
+      [
+        -64.82030487060547,
+        1.32,
+        -36.65
+      ],
+      [
+        -64.75516510009766,
+        3.11,
+        -36.65
+      ],
+      [
+        -64.73967742919922,
+        5.59,
+        -36.65
+      ]
+    ],
+    "recessRays": [
+      [
+        -4.21,
+        4.14,
+        31.259000778198242
+      ],
+      [
+        -4.21,
+        4.56,
+        31.259000778198242
+      ],
+      [
+        -3.96,
+        4.14,
+        31.363000869750977
+      ],
+      [
+        -3.96,
+        4.56,
+        31.363000869750977
+      ],
+      [
+        -3.29,
+        4.14,
+        31.404947423007254
+      ],
+      [
+        -3.29,
+        4.56,
+        31.3990081020723
+      ],
+      [
+        -0.59,
+        4.14,
+        31.411736430928716
+      ],
+      [
+        -0.59,
+        4.56,
+        31.40442332467453
+      ],
+      [
+        -0.35,
+        4.14,
+        31.34351884003883
+      ],
+      [
+        -0.35,
+        4.56,
+        31.350854090888074
+      ],
+      [
+        0.43,
+        4.14,
+        31.259000778198242
+      ],
+      [
+        0.43,
+        4.56,
+        31.259000778198242
+      ],
+      [
+        2.94,
+        4.14,
+        31.425438398348675
+      ],
+      [
+        2.94,
+        4.56,
+        31.41814768105649
+      ],
+      [
+        3.32,
+        4.14,
+        31.4310322483837
+      ],
+      [
+        3.32,
+        4.56,
+        31.422316968198
+      ],
+      [
+        3.84,
+        4.14,
+        31.361194119121787
+      ],
+      [
+        3.84,
+        4.56,
+        31.370383148781055
+      ]
+    ],
+    "unmovedLowerRays": 48,
+    "cameraSupport": {
+      "lot-21-south-west": {
+        "eye": [
+          -70.25380338421604,
+          1.712000000104308,
+          -27.818774541671644
+        ],
+        "aim": [
+          -65.27,
+          3.12,
+          -35.73
+        ],
+        "f": 64,
+        "ground": 0.012000000104308128
+      },
+      "lot-28-north-west": {
+        "eye": [
+          -115.5638181771802,
+          1.712000000104308,
+          18.745441558772843
+        ],
+        "aim": [
+          -112.27,
+          3.12,
+          18.73
+        ],
+        "f": 64,
+        "ground": 0.012000000104308128
+      },
+      "corner-lot-28-south-east": {
+        "eye": [
+          -92.18751083189721,
+          1.7700000002980232,
+          42.206601717798215
+        ],
+        "aim": [
+          -99.7,
+          3.2,
+          31.3
+        ],
+        "f": 67,
+        "ground": 0.07000000029802322
+      },
+      "w319-west-gate-outside": {
+        "eye": [
+          -147.8,
+          1.7560000017285347,
+          -2.7
+        ],
+        "aim": [
+          -128,
+          3.8,
+          0.5
+        ],
+        "f": 56,
+        "ground": 0.0560000017285347
+      }
+    },
+    "unchangedStreetProbes": 111,
+    "nativeCollisionChanged": false
+  },
+  "scene": {
+    "pier": {
+      "lot": 21,
+      "side": "south-west",
+      "courses": 21,
+      "support": [
+        [
+          -64.9,
+          0.012000000104308128,
+          -36.87
+        ],
+        [
+          -64.94,
+          0.012000000104308128,
+          -36.54
+        ],
+        [
+          -64.94,
+          0.012000000104308128,
+          -36.23
+        ],
+        [
+          -64.66,
+          0.012000000104308128,
+          -36.11
+        ],
+        [
+          -64.25,
+          0.012000000104308128,
+          -36.11
+        ],
+        [
+          -63.910000000000004,
+          0.012000000104308128,
+          -36.11
+        ]
+      ],
+      "threeDimensionalJoin": true,
+      "triangles": {
+        "limestone": 2616
+      },
+      "originalWallsRetained": true,
+      "collisionChanged": false
+    },
+    "dyeLoft": {
+      "lot": 28,
+      "side": "south",
+      "fittedLoftOpenings": 5,
+      "dyedLengths": 3,
+      "bearingSockets": 4,
+      "split": 3.21,
+      "roofRetained": true,
+      "lowerEntrancesRetained": true,
+      "visualOnly": true
+    }
+  },
+  "frames": {
+    "lot-21-south-west": {
+      "desktop": {
+        "beforeSHA256": "78f8d4aed899701f2ddf0cfaead665adedbd00a4006ababf8a23dfe437d8d072",
+        "afterSHA256": "9e17e6b3d70202f7b98f476c2d688424708fbefe4de4e5f9d3d37843ea059254",
+        "changedRgbPixels": 25198,
+        "exactRgbUnchanged": false,
+        "bounds": [
+          613,
+          199,
+          709,
+          563
+        ]
+      },
+      "portrait": {
+        "beforeSHA256": "bbf9f34b435bc4707e34513a9e1506138e0b78bab02a9432908182365e34e72e",
+        "afterSHA256": "41201c4ea73833b0f1f69b643c269ff6460a419a55b12af8a72ebb5aa4529ad5",
+        "changedRgbPixels": 26596,
+        "exactRgbUnchanged": false,
+        "bounds": [
+          167,
+          204,
+          266,
+          578
+        ]
+      }
+    },
+    "lot-28-north-west": {
+      "desktop": {
+        "beforeSHA256": "0877d81f62a539b2f372c9be3a16287246d9336f98804952546ce4ed1e4aa47a",
+        "afterSHA256": "0877d81f62a539b2f372c9be3a16287246d9336f98804952546ce4ed1e4aa47a",
+        "changedRgbPixels": 0,
+        "exactRgbUnchanged": true,
+        "bounds": null
+      },
+      "portrait": {
+        "beforeSHA256": "8be8d573b309a46ca8dd5cae393428ef138b9fc1587a6ccba249cd066c6ebc55",
+        "afterSHA256": "8be8d573b309a46ca8dd5cae393428ef138b9fc1587a6ccba249cd066c6ebc55",
+        "changedRgbPixels": 0,
+        "exactRgbUnchanged": true,
+        "bounds": null
+      }
+    },
+    "corner-lot-28-south-east": {
+      "desktop": {
+        "beforeSHA256": "218a6b605705fb55e25f613eed4ae0f9dfa779832958e7eed33468f750cbd9ed",
+        "afterSHA256": "1009c1fd970041d68496df57c6678363ce069101d6ee6cf572e456c48078d174",
+        "changedRgbPixels": 35974,
+        "exactRgbUnchanged": false,
+        "bounds": [
+          460,
+          132,
+          652,
+          498
+        ]
+      },
+      "portrait": {
+        "beforeSHA256": "b30979f06f8941aad7d17bafa99f66d182ad2fbd0950555c235024e0feb0c9b9",
+        "afterSHA256": "9bbb8faf0a6e2662ec704529d403720671d1301f2aede8ae46b05954b6434668",
+        "changedRgbPixels": 37965,
+        "exactRgbUnchanged": false,
+        "bounds": [
+          11,
+          135,
+          207,
+          472
+        ]
+      }
+    },
+    "w319-west-gate-outside": {
+      "desktop": {
+        "beforeSHA256": "9a3edd2c701983546ba3bee9ada8c6f869fc963ba872b9c2990b350b3a30e3bc",
+        "afterSHA256": "9a3edd2c701983546ba3bee9ada8c6f869fc963ba872b9c2990b350b3a30e3bc",
+        "changedRgbPixels": 0,
+        "exactRgbUnchanged": true,
+        "bounds": null
+      },
+      "portrait": {
+        "beforeSHA256": "74b1756404fe29910b94f87eff5abca82d2a76d583c709b9760440c0ee851e94",
+        "afterSHA256": "74b1756404fe29910b94f87eff5abca82d2a76d583c709b9760440c0ee851e94",
+        "changedRgbPixels": 0,
+        "exactRgbUnchanged": true,
+        "bounds": null
+      }
+    }
+  },
+  "regrades": [
+    {
+      "lot": "W0b-LOT-21",
+      "facet": "south-west",
+      "key": "lot-21-south-west",
+      "before": 4.2,
+      "after": 4.4,
+      "reason": "A continuous stone bearing now joins both wall planes to the ground instead of staggered floating edge blocks. The foreground still crops the corner and the paving seam remains."
+    },
+    {
+      "lot": "W0b-LOT-28",
+      "facet": "south-east",
+      "key": "corner-lot-28-south-east",
+      "before": 4.2,
+      "after": 4.4,
+      "reason": "The corner-facing dye window and upper ventilation light now read as part of the wall; the external pointed box no longer overlaps the workshop sightline. The sparse street and distant facades are unchanged."
+    }
+  ],
+  "coverage": {
+    "total": 431,
+    "belowFive": 260,
+    "ungraded": 170,
+    "cleared": 1
+  }
+}

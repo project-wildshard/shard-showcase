@@ -1,3 +1,4 @@
+import {fitDyeSouthLoft} from './service-dye-corners.mjs';
 import {buildPotteryFront} from "./park-pottery-fronts.mjs";
 import {buildDyeCourtLoomHall} from './merchant-workrooms.mjs';
 import {buildParkCornerBinder} from './park-drying-arcades.mjs';
@@ -434,7 +435,7 @@ import {dyeWorkhouseWest} from './park-workshop-returns.mjs';
 import {alleyWorkshop} from './south-alley-workbays.mjs';
 import {dyersSide,dyersApron} from './park-dyers-side.mjs';
 
-export function rebuildSouthWard({scene,base,lots,floorY,clothCourt=false,parkLaneHouses=false,twoServiceFaces=false,parkDrying=false,parkSoffit=false,parkCornerAttic=false,clothLoadingBay=false,seatedVatsLoft=false,parkDyersSide=false,loadingSaddles=false,parkNorthWorkrooms=false,parkLaneMassing=false,southAlleyBays=false,parkWorkshopReturns=false,parkWorkroomCorners=false,parkWorkingCanopies=false,twoTradeRearWalls=false,parkDryingArcades=false,streetWorkingFronts=false,parkTradeRooms=false}){
+export function rebuildSouthWard({scene,base,lots,floorY,clothCourt=false,parkLaneHouses=false,twoServiceFaces=false,parkDrying=false,parkSoffit=false,parkCornerAttic=false,clothLoadingBay=false,seatedVatsLoft=false,parkDyersSide=false,loadingSaddles=false,parkNorthWorkrooms=false,parkLaneMassing=false,southAlleyBays=false,parkWorkshopReturns=false,parkWorkroomCorners=false,parkWorkingCanopies=false,twoTradeRearWalls=false,parkDryingArcades=false,streetWorkingFronts=false,parkTradeRooms=false,serviceDyeCorners=false}){
  const residents=new Map(),selected=[];
  base.traverse(o=>{if(!o.isMesh)return;const lot=tag(o,base);if(ids.has(lot)){selected.push(o);residents.set(lot,(residents.get(lot)??0)+1);}});
  if(residents.size!==4)throw Error('Exact original four lots not found');
@@ -457,9 +458,11 @@ export function rebuildSouthWard({scene,base,lots,floorY,clothCourt=false,parkLa
     const shop=clothCourt?shopOpening(s.id):null;
     q.preserveShading(
      count=>frontWall(count,width,z.h,T0,s,{doors:true,shop}),
-     ()=>{const bay=alleyWorkshop({id:s.id,d:q,t:T0,surf,prism});
-       frontWall(q,width,z.h,T0,s,{doors:true,shop,serviceFace:bay});
-       alleyBays.push(bay.fit());});
+     ()=>{const bay=alleyWorkshop({id:s.id,d:q,t:T0,surf,prism}),split=3.21;
+       if(serviceDyeCorners&&shop&&shop.head>=split)throw Error('Dye loft would cross the retained working bay');
+       frontWall(q,width,serviceDyeCorners?split:z.h,T0,serviceDyeCorners?{...s,sets:[]}:s,{doors:true,shop,serviceFace:bay});
+       const fitted=bay.fit();
+       alleyBays.push(serviceDyeCorners?{...fitted,loft:fitDyeSouthLoft({d:q,t:T0,w:width,h:z.h,split,prism,surf})}:fitted);});
    }
    else if(parkLaneHouses&&s.id===30&&side==='east')parkLaneWalls.push(parkLaneWall({d:q,t:T0,l:z,s,side,w:width,prism,surf,cornerAttic:parkCornerAttic}));
    else if(parkNorthWorkrooms&&side==="north"&&(s.id===28||s.id===30)){
@@ -519,7 +522,7 @@ export function rebuildSouthWard({scene,base,lots,floorY,clothCourt=false,parkLa
   }
   receipts.push({id:s.id,chimney,lotEnvelope:[z.x0,z.x1,z.z0,z.z1],visibleOriginalMeshes:residents.get(s.id),streetFacingDoor:[cx,0,curtain],rearDoor:[cx,0,s.front===1?z.z0+.4:z.z1-.4]});
  }
- const vatsLoft=clothCourt?buildClothCourt(q,lots,{seatedVatsLoft}):null;
+ const vatsLoft=clothCourt?buildClothCourt(q,lots,{seatedVatsLoft,serviceDyeCorners:serviceDyeCorners&&southAlleyBays}):null;
  const preFooting=[],footRay=new T.Raycaster(),footFrom=V(0,0,0),down=V(0,-1,0);
  base.traverse(o=>{if(o.isMesh&&!ids.has(tag(o,base)))preFooting.push(o);});
  const originalStreetY=(x,z)=>{
