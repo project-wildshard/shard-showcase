@@ -1,0 +1,16 @@
+import assert from 'node:assert/strict';
+import * as T from 'three';
+import {fitShardbreakWeather} from './shardbreak-weather.mjs';
+const scene=new T.Scene();
+const sky=new T.Mesh(new T.SphereGeometry(1),new T.MeshBasicMaterial());sky.name='West Town high haze and broken cloud';scene.add(sky);
+const hemi=new T.HemisphereLight('#b1c2c9','#818b7a',1.32),sun=new T.DirectionalLight('#ffebce',2.14);scene.add(sun,hemi);
+scene.fog=new T.Fog('#adb1b0',100,390);const renderer={toneMappingExposure:1.13},before=scene.children.slice(),original=sky.material;
+const w=fitShardbreakWeather({scene,sun,renderer});
+assert(w.receipt.visibility[0]>=100&&w.receipt.visibility[1]>=360);
+assert.equal(w.sunOffset.map(x=>Math.abs(x)).reduce((a,b)=>a+b),114);
+assert(sky.material!==original&&scene.children.every((x,i)=>x===before[i]));
+w.enable(false);assert(sky.material===original&&renderer.toneMappingExposure===1.13&&sun.intensity===2.14);
+assert(hemi.intensity===1.32&&scene.fog.near===100&&scene.fog.far===390);
+w.enable(true);
+assert(sky.material!==original&&sun.intensity===3);
+console.log(JSON.stringify(w.receipt));

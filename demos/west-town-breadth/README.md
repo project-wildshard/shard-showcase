@@ -3115,3 +3115,12 @@ Add `&cliff-cistern` to the existing preview query. Four rock-bearing galleries 
 
 ### W345 Bring the Braided Weir aqueduct to the East road
 Add `&east-water-arch` to the existing preview query. An 86 m stone aqueduct passes over the original East road; procedural voussoirs and metal lamp spires. The native floor remains intact and the road has at least 8.5 m overhead clearance.
+
+### shardbreak-weather
+Add `&shardbreak-weather` to the combined East preview. A broken-cloud after-rain look with light direction and sky that agree; can be switched off for a matching comparison.
+
+### shardbreak-passage
+Add `&shardbreak-passage` to the combined East preview. The previous road ended at a flat cliff. The East gate now frames a recessed 14.96 m rock mouth, with actual carved visual aperture; no original route or collision change.
+
+### east-edge-planting
+Add `&east-edge-planting` to the combined East preview. Seeded brake fern, rosebay and bluegrass along the measured East shoulders; each root is fitted to the actual surface, outside the playable road.

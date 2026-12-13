@@ -1,0 +1,67 @@
+{
+  "nativeRouteSamples": 1929,
+  "features": {
+    "shardbreakWeather": {
+      "preset": "afterRain",
+      "sunOffset": [
+        -56,
+        28,
+        -30
+      ],
+      "exposure": 1.04,
+      "sunIntensity": 3,
+      "visibility": [
+        104,
+        380
+      ],
+      "changesCollision": false,
+      "changesGeometry": false
+    },
+    "shardbreakPass": {
+      "draftWidth": 14.96,
+      "openingTop": 10.21,
+      "mouthX": 98.324,
+      "depth": 18.6,
+      "originalFloor": -0.014,
+      "supports": [
+        [
+          98.324,
+          0.066,
+          -7.58
+        ],
+        [
+          98.324,
+          -0.042,
+          8.44
+        ]
+      ],
+      "stoneTris": 9208,
+      "renderOnly": true
+    },
+    "eastEdgePlanting": {
+      "count": 464,
+      "clumpsPerSpecies": [
+        338,
+        111,
+        15
+      ],
+      "groundChecks": 464,
+      "minimumClear": 6.54,
+      "centresOnly": false,
+      "sceneryOnly": true
+    }
+  },
+  "proofFrameHashes": {
+    "after-weather-trail.png": "56d0f9375b031126c53cc7650e3eae5bd7f00c08628f3e53e92fc8d17e84d04a",
+    "before-weather-trail.png": "097a8968c4278e2abe71eb4ff599c793c8677d17f489e37c4917c2eb2cd40bca",
+    "after-weather-street-basin.png": "7ee24db2c7c0a29da9914bd89bdf9f6d2bd0ce10e12d3ff4bb98c85024cb7e6e",
+    "before-weather-street-basin.png": "2004caf153c6135dbeb15dbb30f0cd972efcbfb44e7a55b7a0eea00e5acf77db",
+    "after-passage-road-reveal.png": "fd0c20a39741bc7bc0fc7f0ebeb1387b70367801715c2f70c2a422d079dbfe65",
+    "before-passage-road-reveal.png": "f5c2802f3aed31176a29c155d8e6bbbe3a4dc6465cf5ea8a289557c73afd8e1d",
+    "after-passage-threshold.png": "dfe8f34464f7950f376fa11ea54e1aa8449831feb3d106233e91fb5458ee7000",
+    "before-passage-threshold.png": "ca7df6803200639a1bd3ecb1b8c40eba0be5690139eb26c8a88f27c6a1697143",
+    "after-planting-shoulder.png": "d9a8c97071663d020ba343b542be021f23a66c4d2e4d1365f9ffb207d40e102e",
+    "before-planting-shoulder.png": "a323eb5e51e3e378e063a6415a0787479707082de990ab1e74339129d4b81d43"
+  },
+  "notClaimed": "Playability of the passage interior or any changes to native collision or the published game."
+}
