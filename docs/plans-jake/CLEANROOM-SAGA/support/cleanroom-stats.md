@@ -8,8 +8,12 @@
 > to 1,456 commits between 12-04 and 12-07, and that run's spend is
 > missing. The **MacBook** (Jake's M5 Max) took over on 12-07 with the
 > Driftwood clean room: $558 of Fable, 93% of a week, between 12-07
-> 23:42 and 12-08 12:31 UTC. Its snapshot was taken 2026-12-08 14:00
-> UTC and is in [stats/macbook.csv](stats/macbook.csv).
+> 23:42 and 12-08 12:31 UTC. Nalati's V2 run followed from 12-12
+> 12:09 UTC: $505 of Fable, 84% of a week, by the 2026-12-13 10:00
+> UTC snapshot, and still going.
+> The MacBook's snapshot is in [stats/macbook.csv](stats/macbook.csv).
+> Codex isn't in these tables; the last 24 hours of it, Signal Dunes'
+> V2 included, are in [fable-usage.md](fable-usage.md).
 >
 > To refresh it, run `python3 -I cleanroom-stats.py --save` (it's in
 > this folder) on each machine that has run clean rooms. It rewrites
@@ -42,8 +46,8 @@ hours to be multi-machine."*
 | Machine    | Fable $ | % of a week | Opus $ | Wall h | Agent h | Fable agent h |
 |------------|--------:|------------:|-------:|-------:|--------:|--------------:|
 | mac-mini   |   4,273 |        712% |  2,597 |  144.3 |   375.8 |         206.6 |
-| macbook    |     558 |         93% |    542 |    9.8 |    64.1 |          26.9 |
-| **total**  |   4,831 |        805% |  3,139 |  154.1 |   439.9 |         233.5 |
+| macbook    |   1,062 |        177% |    939 |   29.3 |   124.5 |          50.0 |
+| **total**  |   5,335 |        889% |  3,536 |  173.6 |   500.3 |         256.6 |
 
 ## Build
 
@@ -52,16 +56,16 @@ Shots are on-disk screenshots, so the Mac mini's 12,000+ aren't here.
 
 | Clean room   |    Code |  Tests |  Files |  Shots | Commits |
 |--------------|--------:|-------:|-------:|-------:|--------:|
-| showcase     |  99,903 |      0 |  2,008 |     14 |   1,000 |
-| brasscap     | 103,133 |      0 |  1,623 |      0 |     577 |
-| driftwood    |  69,575 | 11,678 |  3,795 |    107 |     398 |
-| mossgate     |  74,731 |      0 |  9,721 |      0 |   1,456 |
-| pine-hollow  |  59,181 |  6,809 |  1,333 |      0 |     574 |
-| nalati       |  49,806 |  5,210 |    615 |      0 |     251 |
-| signal-dunes |  51,659 |      0 |    743 |      0 |     142 |
-| sky-reach    |  51,001 |  9,830 |    726 |      0 |     173 |
-| nine-dragon  |  28,155 |  1,999 |    615 |      0 |      74 |
-| **total**    | 587,144 | 35,526 | 21,179 |    121 |   4,645 |
+| showcase     | 101,606 |  1,009 |  2,022 |     14 |   1,003 |
+| brasscap     | 105,017 |      0 |  1,637 |      0 |     579 |
+| nalati       |  83,852 |  9,913 |  1,759 |      0 |     581 |
+| driftwood    |  71,373 | 12,514 |  3,855 |    107 |     411 |
+| mossgate     |  76,393 |      0 |  9,735 |      0 |   1,461 |
+| pine-hollow  |  60,710 |  7,737 |  1,341 |      0 |     576 |
+| signal-dunes |  53,269 |      0 |    757 |      0 |     147 |
+| sky-reach    |  52,918 | 10,956 |    735 |      0 |     176 |
+| nine-dragon  |  29,669 |  2,709 |    626 |      0 |      78 |
+| **total**    | 634,807 | 44,838 | 22,467 |    121 |   5,012 |
 
 ## Spend
 
@@ -69,16 +73,16 @@ The machine columns are Fable $.
 
 | Clean room   |  mac-mini |   macbook | Fable $ | Opus $ | $ per kLOC |
 |--------------|----------:|----------:|--------:|-------:|-----------:|
-| showcase     |     1,174 |         0 |   1,174 |    587 |       11.8 |
-| brasscap     |     1,101 |         0 |   1,101 |    380 |       10.7 |
-| driftwood    |       152 |       558 |     710 |    618 |       10.2 |
-| mossgate     |       533 |         0 |     533 |    605 |        7.1 |
-| pine-hollow  |       471 |         0 |     471 |    551 |        8.0 |
-| nalati       |       301 |         0 |     301 |    152 |        6.0 |
-| signal-dunes |       244 |         0 |     244 |    111 |        4.7 |
-| sky-reach    |       211 |         0 |     211 |    104 |        4.1 |
-| nine-dragon  |        86 |         0 |      86 |     30 |        3.1 |
-| **total**    |     4,273 |       558 |   4,831 |  3,139 |        8.2 |
+| showcase     |     1,174 |         0 |   1,174 |    587 |       11.6 |
+| brasscap     |     1,101 |         0 |   1,101 |    380 |       10.5 |
+| nalati       |       301 |       504 |     805 |    549 |        9.6 |
+| driftwood    |       152 |       558 |     710 |    619 |        9.9 |
+| mossgate     |       533 |         0 |     533 |    605 |        7.0 |
+| pine-hollow  |       471 |         0 |     471 |    551 |        7.8 |
+| signal-dunes |       244 |         0 |     244 |    111 |        4.6 |
+| sky-reach    |       211 |         0 |     211 |    104 |        4.0 |
+| nine-dragon  |        86 |         0 |      86 |     30 |        2.9 |
+| **total**    |     4,273 |     1,062 |   5,335 |  3,536 |        8.4 |
 
 ## Time
 
@@ -86,14 +90,14 @@ The machine columns are Fable $.
 |--------------|-------:|--------:|--------------:|------------:|--------:|
 | showcase     |   26.2 |    98.1 |          57.7 |       7,862 |      55 |
 | brasscap     |   26.0 |    76.5 |          53.5 |       7,590 |      31 |
-| driftwood    |   16.1 |    75.0 |          34.2 |       5,359 |      34 |
+| nalati       |   32.4 |    82.5 |          34.9 |       5,302 |     123 |
+| driftwood    |   16.2 |    75.1 |          34.2 |       5,359 |      38 |
 | mossgate     |   19.8 |    63.0 |          20.1 |       4,025 |      25 |
 | pine-hollow  |   20.4 |    56.7 |          22.0 |       3,276 |      21 |
-| nalati       |   12.9 |    22.1 |          11.8 |       2,184 |      26 |
 | signal-dunes |   15.9 |    23.9 |          17.4 |       1,566 |      28 |
 | sky-reach    |   13.3 |    19.2 |          13.3 |       1,449 |      18 |
 | nine-dragon  |    3.5 |     5.4 |           3.5 |         442 |       9 |
-| **total**    |  154.1 |   439.9 |         233.5 |      33,753 |     247 |
+| **total**    |  173.6 |   500.3 |         256.6 |      36,871 |     348 |
 
 ## Tokens
 
@@ -101,14 +105,14 @@ The machine columns are Fable $.
 |--------------|-----------:|---------------:|----------:|--------------:|
 | showcase     |          – |              – |      6.4* |          0.1* |
 | brasscap     |          – |              – |      2.9* |          0.0* |
-| driftwood    |     965.7* |           5.3* |  1,605.0* |          5.4* |
+| nalati       |     622.7* |           5.5* |    928.5* |          5.3* |
+| driftwood    |     965.7* |           5.3* |  1,606.1* |          5.4* |
 | mossgate     |          – |              – |     22.0* |          0.1* |
 | pine-hollow  |          – |              – |         – |             – |
-| nalati       |          – |              – |         – |             – |
 | signal-dunes |          – |              – |         – |             – |
 | sky-reach    |          – |              – |         – |             – |
 | nine-dragon  |          – |              – |         – |             – |
-| **total**    |     965.7* |           5.3* |  1,636.4* |          5.5* |
+| **total**    |   1,588.4* |          10.8* |  2,566.1* |         10.8* |
 
 \* The MacBook only. The Mac mini's snapshot has no token counts, and
 its transcripts are out of reach. – means no machine recorded any.
@@ -156,4 +160,5 @@ its transcripts are out of reach. – means no machine recorded any.
   it. **out** is output tokens alone.
 - **Other folders.** `driftwood-astra-1` has no transcripts of its own.
   Subagents of the Driftwood clean-room sessions worked it, so its
-  spend is in the Driftwood row. Codex spend is never counted.
+  spend is in the Driftwood row. Codex is never in these tables;
+  `recent-usage.py` reports its tokens for a recent window.
