@@ -1,0 +1,218 @@
+{
+  "geometry": {
+    "root": {
+      "spans": [
+        {
+          "start": -43,
+          "end": -30,
+          "segments": 21,
+          "monumental": false
+        },
+        {
+          "start": -30,
+          "end": -17,
+          "segments": 21,
+          "monumental": false
+        },
+        {
+          "start": -17,
+          "end": -9.3,
+          "segments": 21,
+          "monumental": false
+        },
+        {
+          "start": -9.3,
+          "end": 9.3,
+          "segments": 31,
+          "monumental": true
+        },
+        {
+          "start": 9.3,
+          "end": 20,
+          "segments": 21,
+          "monumental": false
+        },
+        {
+          "start": 20,
+          "end": 32,
+          "segments": 21,
+          "monumental": false
+        },
+        {
+          "start": 32,
+          "end": 43,
+          "segments": 21,
+          "monumental": false
+        }
+      ],
+      "supports": [
+        {
+          "z": -43,
+          "x": 68.9,
+          "bearing": 1.554,
+          "insideEdge": 40.999
+        },
+        {
+          "z": -30,
+          "x": 65.33,
+          "bearing": 2.273,
+          "insideEdge": 27.999
+        },
+        {
+          "z": -17,
+          "x": 63.518,
+          "bearing": 2.437,
+          "insideEdge": 14.999
+        },
+        {
+          "z": -9.3,
+          "x": 63.273,
+          "bearing": 0.023,
+          "insideEdge": 6.885
+        },
+        {
+          "z": 9.3,
+          "x": 65.226,
+          "bearing": 0.023,
+          "insideEdge": 6.885
+        },
+        {
+          "z": 20,
+          "x": 67.98,
+          "bearing": 0.138,
+          "insideEdge": 17.999
+        },
+        {
+          "z": 32,
+          "x": 72.485,
+          "bearing": 0.326,
+          "insideEdge": 29.999
+        },
+        {
+          "z": 43,
+          "x": 77.93,
+          "bearing": 0.588,
+          "insideEdge": 40.999
+        }
+      ],
+      "clearance": 8.813,
+      "extent": [
+        86,
+        16.844,
+        14.641
+      ],
+      "meshCount": 9,
+      "visualOnly": true
+    },
+    "verifiedVolumeRays": 1173
+  },
+  "browser": {
+    "spans": [
+      {
+        "start": -43,
+        "end": -30,
+        "segments": 21,
+        "monumental": false
+      },
+      {
+        "start": -30,
+        "end": -17,
+        "segments": 21,
+        "monumental": false
+      },
+      {
+        "start": -17,
+        "end": -9.3,
+        "segments": 21,
+        "monumental": false
+      },
+      {
+        "start": -9.3,
+        "end": 9.3,
+        "segments": 31,
+        "monumental": true
+      },
+      {
+        "start": 9.3,
+        "end": 20,
+        "segments": 21,
+        "monumental": false
+      },
+      {
+        "start": 20,
+        "end": 32,
+        "segments": 21,
+        "monumental": false
+      },
+      {
+        "start": 32,
+        "end": 43,
+        "segments": 21,
+        "monumental": false
+      }
+    ],
+    "supports": [
+      {
+        "z": -43,
+        "x": 68.9,
+        "bearing": 1.547,
+        "insideEdge": 40.999
+      },
+      {
+        "z": -30,
+        "x": 65.33,
+        "bearing": 2.265,
+        "insideEdge": 27.999
+      },
+      {
+        "z": -17,
+        "x": 63.518,
+        "bearing": 2.438,
+        "insideEdge": 14.999
+      },
+      {
+        "z": -9.3,
+        "x": 63.273,
+        "bearing": 0.035,
+        "insideEdge": 6.885
+      },
+      {
+        "z": 9.3,
+        "x": 65.226,
+        "bearing": 0.036,
+        "insideEdge": 6.885
+      },
+      {
+        "z": 20,
+        "x": 67.98,
+        "bearing": 0.14,
+        "insideEdge": 17.999
+      },
+      {
+        "z": 32,
+        "x": 72.485,
+        "bearing": 0.326,
+        "insideEdge": 29.999
+      },
+      {
+        "z": 43,
+        "x": 77.93,
+        "bearing": 0.594,
+        "insideEdge": 40.999
+      }
+    ],
+    "clearance": 8.813,
+    "extent": [
+      86,
+      16.844,
+      14.641
+    ],
+    "meshCount": 9,
+    "visualOnly": true
+  },
+  "nativeRouteSamples": 1929,
+  "frames": {
+    "foothill": "785ab77c1b656aa6fbaefc90025bc66a4add41003543d8780d2933412ab42896",
+    "road": "16b935a5c3f09f30602eb4b55e0442e9df7ad8fe190f171bf1d1a56ffc1632fa"
+  }
+}

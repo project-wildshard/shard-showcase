@@ -3112,3 +3112,6 @@ checks starting, moving and turning at the West Gate only.
 
 ### W344 Build working stone galleries and spillways into Shardbreak
 Add `&cliff-cistern` to the existing preview query. Four rock-bearing galleries and two visible spillways on the Shardbreak face. This is visual scenery, not a playable interior or a native collision edit.
+
+### W345 Bring the Braided Weir aqueduct to the East road
+Add `&east-water-arch` to the existing preview query. An 86 m stone aqueduct passes over the original East road; procedural voussoirs and metal lamp spires. The native floor remains intact and the road has at least 8.5 m overhead clearance.
