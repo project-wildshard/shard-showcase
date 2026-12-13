@@ -1,5 +1,10 @@
 const el=id=>document.getElementById(id);
 function node(tag,str,parent){const n=document.createElement(tag);if(str)n.textContent=str;if(parent)parent.append(n);return n}
+{
+ const header=document.querySelector('header');
+ if(header){const preview=node('a','In-engine zone studies',header);preview.href='zone-approach/';}
+}
+
 function options(id,vals){new Set(vals).forEach(v=>{const o=node('option',v,el(id));o.value=v})}
 for(const a of DATA.assets.filter(a=>a.concept)){
  const c=node('article','',el('boards'));c.className='concept';

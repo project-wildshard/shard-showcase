@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>In-engine zone studies · Wildshard Art Workshop</title>
+<meta name="description" content="Editable Three.js scene studies along Wildshard's West Gate, Watercourt and East Road.">
+<style>
+:root{font:16px/1.54 system-ui,sans-serif;color-scheme:dark;--ink:#fff1d8;--hint:#c6c6b0;--paper:#17201d;--line:#516059;--accent:#aee0d7}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink)}header,main,footer{width:min(100% - 2rem,74rem);margin:auto}
+header{display:flex;justify-content:space-between;flex-wrap:wrap;gap:.8rem;padding:1.15rem 0;border-bottom:1px solid var(--line)}
+a{color:var(--accent);text-underline-offset:.18em;overflow-wrap:anywhere}a:focus-visible{outline:2px solid #ffc78c;outline-offset:4px}
+main{padding:2.3rem 0 3.8rem}.eyebrow{color:#ffc78c;text-transform:uppercase;letter-spacing:.13em;font-size:.8rem;font-weight:700;margin:0 0 .65rem}
+h1,h2,p{margin:.2em 0 .65em}h1{font-size:clamp(2.65rem,8vw,5.5rem);line-height:1.02;letter-spacing:-.052em}
+.lede,p,li,figcaption{color:var(--hint)}.lede{font-size:1.11rem;max-width:65ch}
+section{margin-top:2rem}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,22rem),1fr));gap:.8rem}
+figure{margin:0;min-width:0;overflow:hidden;border:1px solid var(--line);border-radius:.56rem;background:#222c27}
+img{display:block;width:100%;height:auto;aspect-ratio:16 / 9;object-fit:cover}figcaption{padding:.7rem .8rem}h2{font-size:clamp(1.45rem,4vw,2rem)}
+footer{padding:.8rem 0 1.7rem;border-top:1px solid var(--line);color:var(--hint)}ul{padding-left:1.25rem}
+</style>
+</head>
+<body>
+<header><strong>WILDSHARD / ART WORKSHOP</strong><a href="../">Back to the asset catalog</a></header>
+<main>
+<p class="eyebrow">Three.js previews · December 13</p>
+<h1>In-engine zone studies</h1>
+<p class="lede">These are captures of editable scenes on <code>art</code>, not concept illustrations, exported meshes, or a new playable release. See how the same East Road camera reads before and after adding a destination beneath the aqueduct.</p>
+<section aria-labelledby="east-road">
+<h2 id="east-road">East Road: before and after</h2>
+<div class="grid">
+<figure><a href="east-before.webp"><img src="east-before.webp" width="960" height="540" alt="The stone aqueduct frames a road ending against unbroken rock"></a><figcaption>Before: the road meets a bare cliff face.</figcaption></figure>
+<figure><a href="east-after.webp"><img src="east-after.webp" width="960" height="540" alt="The same road and aqueduct frame a recessed timber gate in the cliff"></a><figcaption>After: an inset timber gate gives the road a destination. The gate is scenery only; it does not extend the playable route.</figcaption></figure>
+</div>
+<p><a href="https://github.com/project-wildshard/shard-showcase/commit/ef107f129137b9cfe051e1e249487b7c6588e948">East approach source and test proof</a> · 464 rooted plants and a matched daylight look.</p>
+</section>
+<section aria-labelledby="waterworks">
+<h2 id="waterworks">Shardbreak waterworks</h2>
+<div class="grid">
+<figure><a href="cliff.webp"><img src="cliff.webp" width="900" height="506" alt="Four carved gallery fronts and narrow watercourses in the Shardbreak cliff" loading="lazy"></a><figcaption>Four rock galleries and two spillways. Their visible openings are cut into the preview’s cliff surface.</figcaption></figure>
+<figure><a href="aqueduct.webp"><img src="aqueduct.webp" width="900" height="506" alt="An elevated seven-arch stone aqueduct crossing the East Road" loading="lazy"></a><figcaption>The 86 m aqueduct spans the original East Road. All 1,929 existing route probes passed.</figcaption></figure>
+</div>
+<p><a href="https://github.com/project-wildshard/shard-showcase/commit/96b4a37d7dcfb7f5b231af94592a537e641522af">Braided Weir source and clearance checks</a>.</p>
+</section>
+<section aria-labelledby="walk">
+<h2 id="walk">West Gate to the Pump House</h2>
+<p><a href="https://github.com/project-wildshard/shard-showcase/commit/71ec9ca25409211ec65587fabb615139015343bd">Open the editable walk preview source</a>. The native-floor controller test covered the full 146 m route. Desktop Chromium checked starting, walking and turning at West Gate, not the full route.</p>
+</section>
+</main>
+<footer>Wildshard Art Workshop · scene studies separate from the live game.</footer>
+</body>
+</html>
