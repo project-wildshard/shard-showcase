@@ -32,6 +32,9 @@ sys.dont_write_bytecode = True  # no __pycache__ left in the docs folder
 spec = importlib.util.spec_from_file_location("fable_usage", HERE / "fable-usage.py")
 fable_usage = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(fable_usage)
+spec = importlib.util.spec_from_file_location("codex_usage", HERE / "codex-usage.py")
+codex_usage = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(codex_usage)
 
 
 def run(*cmd, cwd):
@@ -138,7 +141,10 @@ def room_stats(room):
 # A machine's saved snapshot (stats/<machine>.csv): spend and time per room.
 SAVED = ["room", "fable_usd", "opus_usd", "fable_tokens", "fable_out_tokens", "opus_tokens",
          "opus_out_tokens", "fable_from", "fable_to", "wallclock_h", "agent_h", "fable_agent_h",
-         "fable_turns", "prompts"]
+         "fable_turns", "prompts",
+         # Codex (codex-usage.py): Astra and Sol at list price, its weekly meter's share, time.
+         "astra_usd", "sol_usd", "codex_week_pct", "codex_tokens", "codex_wall_h", "codex_agent_h",
+         "astra_turns", "sol_turns", "codex_prompts"]
 TEXT = ("room", "fable_from", "fable_to")
 SUMS = [k for k in SAVED if k not in TEXT]
 
@@ -150,6 +156,7 @@ def zone_of(room):
 def live():
     """This machine's spend and time per room, from its own transcripts."""
     usd, span, tok = fable_usage.tally()
+    cx = codex_usage.tally()
     rows = {}
     for room in sorted(DEMOS.glob("*-clean-room")):
         z = zone_of(room)
@@ -163,6 +170,15 @@ def live():
                    "wallclock_h": round(t["wall_h"], 2), "agent_h": round(t["agent_h"], 2),
                    "fable_agent_h": round(t["fable_h"], 2), "fable_turns": t["fable_calls"],
                    "prompts": t["prompts"]}
+        c = cx.get(z, {})
+        g = lambda k: c.get(k, 0)
+        rows[z].update({
+            "astra_usd": round(g("astra_usd"), 2), "sol_usd": round(g("sol_usd"), 2),
+            "codex_week_pct": round(g("week_pct"), 2),
+            "codex_tokens": sum(g(f + "_tok") for f in ("astra", "sol", "other")),
+            "codex_wall_h": round(g("wall_h"), 2), "codex_agent_h": round(g("agent_h"), 2),
+            "astra_turns": g("astra_calls"), "sol_turns": g("sol_calls"),
+            "codex_prompts": g("prompts")})
     return rows
 
 
@@ -179,7 +195,7 @@ def save(rows):
 
 def by_machine():
     """{machine: {room: row}}: the other machines' saved snapshots, and this one live."""
-    out = {m: {z: {k: r[k] if k in TEXT else fable_usage.num(r[k]) for k in SAVED}
+    out = {m: {z: {k: r.get(k) if k in TEXT else fable_usage.num(r.get(k)) for k in SAVED}
                for z, r in rows.items()}
            for m, rows in fable_usage.saved().items()}
     here = live()
@@ -295,6 +311,15 @@ def main():
               f"| {mtok(s, 'fable_out_tokens'):>14} | {mtok(s, 'opus_tokens'):>9} "
               f"| {mtok(s, 'opus_out_tokens'):>13} |")
     print("\n\\* Only the machines that recorded tokens; – none did.\n")
+    print("| Clean room   | Astra $ | Sol $ | Codex % | Codex Mtok | Agent h | Prompts |")
+    print("|--------------|--------:|------:|--------:|-----------:|--------:|--------:|")
+    for s in sorted(rows, key=lambda s: -s["astra_usd"] - s["sol_usd"]) + [t]:
+        if not (s["astra_usd"] or s["sol_usd"] or s is t):
+            continue
+        print(f"| {s['room']:<12} | {s['astra_usd']:>7,.0f} | {s['sol_usd']:>5,.0f} "
+              f"| {s['codex_week_pct']:>6.1f}% | {s['codex_tokens'] / 1e6:>10,.1f} "
+              f"| {s['codex_agent_h']:>7,.1f} | {s['codex_prompts']:>7,.0f} |")
+    print("\nCodex % is the room's share of the Codex weekly meter (codex-usage.py).\n")
     print("| Machine    | Fable $ | % of a week | Opus $ | Wall h | Agent h | Fable agent h |")
     print("|------------|--------:|------------:|-------:|-------:|--------:|--------------:|")
     for m in names + ["**total**"]:
