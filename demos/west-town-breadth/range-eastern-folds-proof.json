@@ -1,0 +1,51 @@
+{
+  "geometry": {
+    "sceneryOnly": true,
+    "originalBoundary": [
+      3,
+      248
+    ],
+    "footprint": [
+      2.985,
+      148,
+      136,
+      248.015
+    ],
+    "peak": 13.095,
+    "triangles": 30800,
+    "plantedTrees": 137,
+    "protectedSamples": 1620,
+    "southJoins": 2556
+  },
+  "browser": {
+    "sceneryOnly": true,
+    "originalBoundary": [
+      3,
+      248
+    ],
+    "footprint": [
+      2.985,
+      148,
+      136,
+      248.015
+    ],
+    "peak": 13.095,
+    "triangles": 30800,
+    "plantedTrees": 137
+  },
+  "routeSamples": 1929,
+  "frames": {
+    "before-range-eastern-folds-yard-crossing.png": "15033695c23e95f19d66edd7083b622cd4fd6a960bcac0186c78e0af554dfc16",
+    "after-range-eastern-folds-yard-crossing.png": "7016b5bea4fa4663a2ff8fb74da82ca1496b1c603bdb350fa0ace172bcfe68a3",
+    "before-range-eastern-folds-south-rim.png": "4d46e13aea6e92d2cf3ff077a22491984c1a59538c0f1b2ab2fc2f99ae0a0dc8",
+    "after-range-eastern-folds-south-rim.png": "ff6f93491018da4db01aa694fbab476bf37fed272017f955afbf758c35dd5e68",
+    "before-range-eastern-folds-landing-far.png": "159e5f9fb4208039f71960126dc2807592e5b4b7d6a962dfac18f3368003635a",
+    "after-range-eastern-folds-landing-far.png": "b1ec4c9b41acacb3ca109ce2921cc64ff72cc898343c3fb946d090ac2f8ec8ae"
+  },
+  "comparison": "Same camera and original geometry; only the eastern visual ground outside the native envelope is toggled.",
+  "changedPixelsOverThreeRGB": {
+    "yard-crossing": 18869,
+    "south-rim": 140690,
+    "landing-far": 13476
+  }
+}

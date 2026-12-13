@@ -3178,3 +3178,8 @@ Add `&range-landing-stone-spread` to the wider art preview. Three native
 Range materials now use a continuous terrain-matched stone and earth
 palette with individual stone courses, compacted shoulders and a
 quieter worn curb. Original geometry, paths and collision are unchanged.
+
+### Eastern Range folds
+Add `&range-eastern-folds` to the wider art preview. Rolling meadow, shaped earth and a planted coppice connect the
+southern skyline to the east beyond the native x=3 edge. The original
+ground, route and collision remain unchanged.
