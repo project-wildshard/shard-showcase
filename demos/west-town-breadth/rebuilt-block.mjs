@@ -1,3 +1,4 @@
+import {dyeEastRackRooms} from './stable-dyer-workwalls.mjs';
 import {fitDyeSouthLoft} from './service-dye-corners.mjs';
 import {buildPotteryFront} from "./park-pottery-fronts.mjs";
 import {buildDyeCourtLoomHall} from './merchant-workrooms.mjs';
@@ -673,7 +674,7 @@ function parkSetts(d,floorY,threshold=false){
  }
  return {bounds:[x0,z0,x1,z1],count,maxRaise:.033};
 }
-export function rebuildParkGate({scene,base,lots,floorY,fittedRoofs=false,tradeBase=false,parkLaneHouses=false,civicTrading=false,exchangeGallery=false,exchangeGalleryBacking=false,tradeEaveBearings=false,southCourtWorkshops=false,dyeCourtStair=false,exchangeWorkfloor=false,stableParkWorkfloors=false,wardCrossRoofs=false,wardCivicMasses=false,parkHallVaults=false,exchangeEastWorkwall=false,merchantWorkrooms=false,rangeParkWorkends=false,parkTradeRooms=false,parkPotteryFronts=false,exchangeRecords=false}){
+export function rebuildParkGate({scene,base,lots,floorY,fittedRoofs=false,tradeBase=false,parkLaneHouses=false,civicTrading=false,exchangeGallery=false,exchangeGalleryBacking=false,tradeEaveBearings=false,southCourtWorkshops=false,dyeCourtStair=false,exchangeWorkfloor=false,stableParkWorkfloors=false,wardCrossRoofs=false,wardCivicMasses=false,parkHallVaults=false,exchangeEastWorkwall=false,merchantWorkrooms=false,rangeParkWorkends=false,parkTradeRooms=false,parkPotteryFronts=false,exchangeRecords=false,stableDyerWorkwalls=false}){
  const occupied=new Set(parkHouses.map(x=>x.id)),hidden=[],counts=new Map(),d=drafter(),receipts=[],tradeFaces=[],parkLaneWalls=[],civicTradeFaces=[],exchangeFaces=[],stairFaces=[],workfloorReceipts=[],hallVaultReceipts=[],potteryFronts=[];
  base.traverse(o=>{if(o.isMesh&&occupied.has(tag(o,base))){const i=tag(o,base);counts.set(i,(counts.get(i)??0)+1);hidden.push(o);}});
  if(counts.size!==4)throw new Error('Expected four original Park Gate lots');
@@ -695,7 +696,7 @@ export function rebuildParkGate({scene,base,lots,floorY,fittedRoofs=false,tradeB
     const prev=count=>buildDyeCourtStair({d:count,t,w:width,h:l.h,s,frontWall,prism,surf});
     stairFaces.push(d.preserveShading(prev,()=>{
      frontWall(d,width,3.28,t,{...s,sets:[]},{doors:true});
-     return buildDyeCourtLoomHall({d,t,w:width,h:l.h,face,prism,split:3.28});
+     return buildDyeCourtLoomHall({d,t,w:width,h:l.h,face,prism,split:3.28,southReturn:stableDyerWorkwalls});
     }));
    }
    else if(dyeCourtStair&&s.id===35&&face==='south')stairFaces.push(buildDyeCourtStair({d,t,w:width,h:l.h,s,frontWall,prism,surf}));
@@ -715,6 +716,10 @@ export function rebuildParkGate({scene,base,lots,floorY,fittedRoofs=false,tradeB
    else if(tradeBase&&exchangeEastWorkwall&&s.id===33&&face==='east'){
     tradeFaces.push(d.preserveShading(count=>tradeWall(count,width,l.h,t,s,face,prism),
      ()=>tradeWall(d,width,l.h,t,s,face,prism,buildExchangeEastWorkwall)));
+   }
+   else if(tradeBase&&southCourtWorkshops&&stableDyerWorkwalls&&s.id===35&&face==='east'){
+    tradeFaces.push(d.preserveShading(count=>tradeWall(count,width,l.h,t,s,face,prism,warpDyeHouse),
+     ()=>tradeWall(d,width,l.h,t,s,face,prism,dyeEastRackRooms)));
    }
    else if(tradeBase&&((s.id===33&&['east','south'].includes(face))||(s.id===35&&['north','east'].includes(face))))tradeFaces.push(tradeWall(d,width,l.h,t,s,face,prism,southCourtWorkshops&&s.id===35?warpDyeHouse:exchangeWorkfloor&&s.id===33&&face==='south'?buildExchangeSouthWorkfloor:null));
    else frontWall(d,width,l.h,t,s,{doors:face==='north'||face==='south',short:face==='east'||face==='west',back:face==='north'});

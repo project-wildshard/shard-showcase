@@ -1,4 +1,5 @@
 import * as T from 'three';
+import {refitStableLoft} from './stable-dyer-workwalls.mjs';
 import {drafter,prism,surf} from './rebuilt-block.mjs';
 
 const FR=T.MathUtils.lerp;
@@ -12,7 +13,7 @@ const vents=[{u:-5.37,w:3.08,b:1.37,s:2.79,r:.49},
 const point=(q,t,w=0)=>[q.u+(q.w/2+w)*Math.cos(t),q.s+(q.r+w)*Math.sin(t)];
 const throat=q=>[[q.u-q.w/2,q.b],[q.u+q.w/2,q.b],...Array.from({length:25},(_,j)=>point(q,Math.PI*j/24))];
 
-export function buildStableEastPassage({scene,base}){
+export function buildStableEastPassage({scene,base,stableDyerWorkwalls=false}){
  const panel=base.getObjectByName('Stable_lime_plaster_wall002'),foot=base.getObjectByName('Stable_stone_plinth002');
  if(!panel?.isMesh||!foot?.isMesh||!panel.visible||!foot.visible)throw Error('Stable east render donors missing');
  const b=new T.Box3().setFromObject(panel),f=new T.Box3().setFromObject(foot),z=(b.min.z+b.max.z)/2;
@@ -81,6 +82,10 @@ export function buildStableEastPassage({scene,base}){
  }
  // Upper wall switches to an actual boarded loft. The seam combines a
  // short stone drip, shadow pocket, and fascia seated against the framing.
+ const oldLoft=count=>{
+  const p=(m,a,bb,cc,c)=>count.add(m,prism(a,bb,cc),c,frame,.018);
+  const box=(m,x,y,z,w,h,s,c)=>count.box(m,w,h,s,x,y,z,c,frame);
+  const bar=(m,a,b,w,s,c)=>count.bar(m,a,b,w,s,c,frame);
  box('oak',0,(beam+5.25)/2,-.255,right-left,5.25-beam,.403,color(oak,71));
  for(let x=left+.014,i=0;x<right-.08;i++){
   const r=Math.min(right-.011,x+.154+.141*noise(i*91));
@@ -92,6 +97,12 @@ export function buildStableEastPassage({scene,base}){
   box('oak',x,4.56,.039,.184,1.22,.148,color(oak,113+i*19));
   if(i!==4)bar('oak',[x+.05,4.09,.052],[x+.83,4.95,.052],.117,.132,color(oak,7+i*17));
  }
+ };
+ let loft=null;
+ if(stableDyerWorkwalls){
+  loft=d.preserveShading(oldLoft,()=>refitStableLoft({d,t:frame,prism,left,right,beam}));
+  boards=0;
+ }else oldLoft(d);
  for(let x=left,i=0;x<right-.008;i++){
   const r=Math.min(right,x+.40+.27*noise(i*78));
   sheet('tile',[x,3.91,.165],[r-.007,3.91,.165],[r,4.032,.028],[x,4.032,.028],color(tile,i*87));
@@ -115,7 +126,7 @@ export function buildStableEastPassage({scene,base}){
  }
  const stitch=new T.Group();stitch.name='Stable southwest bonded footing';const corner=q.attach(stitch);scene.add(stitch);
  return {donors:[panel.name,foot.name],eastBounds:[b.min.toArray(),b.max.toArray()],vents,courses,archBlocks,boards,slats,
-  eastTriangles:east,cornerTriangles:corner,cornerCourses:5,ground:finishEastPassage(base),visualOnly:true};
+  ...(loft?{workwall:loft}:{}),eastTriangles:east,cornerTriangles:corner,cornerCourses:5,ground:finishEastPassage(base),visualOnly:true};
 }
 
 function finishEastPassage(base){

@@ -2946,3 +2946,17 @@ are unchanged.
 Compare `yard-workshop-19` and `lot-28-north-west` at player height.
 Run `node demos/west-town-breadth/working-front-hoods-test.mjs` to check
 the original player-height seats, architectural clearance and street rays.
+
+### W333: Stable loft vents and Dyer rack rooms
+
+Add `&stable-dyer-workwalls` to the joined town walk. Three inset louvers
+replace the stable's continuous boarded loft band above the eastern stall
+arches. On lot 35 the Dyer's east elevation gains three recessed, splayed
+cloth rack rooms. Its blind south-east wall return contains a narrow
+arched stair vent with a timber screen, separate from the large loom bay.
+The lower openings, walk surface, roof profile, and original collision
+are retained.
+
+Compare `stable-east-north` and `audit-dyehouse-southeast` at player
+height. Run `node demos/west-town-breadth/stable-dyer-workwalls-test.mjs`
+to check recessed space, original camera support, and clear lane rays.

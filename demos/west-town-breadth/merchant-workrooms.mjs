@@ -1,3 +1,4 @@
+import {dyeSouthReturnCut,fitDyeSouthReturn} from './stable-dyer-workwalls.mjs';
 import * as T from 'three';
 const C=h=>new T.Color(h),v=([x,y])=>new T.Vector2(x,y);
 const rect=(a,b,c,e)=>[[a,b],[c,b],[c,e],[a,e]];
@@ -61,13 +62,13 @@ export function buildCaravanCountingRoom({d,t,w,h,prism}){
 
 // This elevation faces the Dye Court approach. Replace the old uniform
 // upper facade with a recessed stair light and an asymmetrical drying hall.
-export function buildDyeCourtLoomHall({d,t,w,h,face,prism,split}){
+export function buildDyeCourtLoomHall({d,t,w,h,face,prism,split,southReturn=false}){
  if(face!=='south'||Math.abs(w-12.2)>.001||h!==9||split!==3.28)throw Error('Unexpected dye house donor');
  const ash='#9d937e',oak='#615043',dark='#48483d',m='#aca08b';
  const P=(mat,pts,a,b,color)=>d.add(mat,prism(pts,a,b),C(color),t,.021);
  const box=(mat,a,b,c,x,y,z,color)=>d.box(mat,a,b,c,x,y,z,C(color),t);
  const dyed=opening(-2.72,3.95,3.91,6.09,.65),stair=opening(-4.22,-3.15,4.98,7.47,.47);
- shell(d,t,rect(-w/2,split,w/2,h),[dyed,stair],.48,-.48,'#b0a38e');
+ shell(d,t,rect(-w/2,split,w/2,h),[dyed,stair,...(southReturn?[dyeSouthReturnCut]:[])],.48,-.48,'#b0a38e');
  const frames=[[-2.72,3.95,3.91,6.09,.65,.204],[-4.22,-3.15,4.98,7.47,.47,.148]];
  for(const [a,b,lo,y,r,band] of frames){
   const inside=rise(a,b,y,r),outside=rise(a-band,b+band,y,r+band);
@@ -99,5 +100,6 @@ export function buildDyeCourtLoomHall({d,t,w,h,face,prism,split}){
  box('oak',.077,2.43,.14,-3.685,6.22,-.252,oak);
  // A weathered wall plate steps across both rooms into the existing eave.
  box('oak',w,.132,.21,0,h-.129,.019,oak);
- return {lot:35,face,retainedLowerFront:true,recessedRooms:2,maxDepth:.568,clothLengths:3};
+ const sideRoom=southReturn?fitDyeSouthReturn({d,t,prism}):null;
+ return {lot:35,face,...(sideRoom?{sideRoom}:{}),retainedLowerFront:true,recessedRooms:2,maxDepth:.568,clothLengths:3};
 }

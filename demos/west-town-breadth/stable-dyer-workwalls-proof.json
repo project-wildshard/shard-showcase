@@ -1,0 +1,265 @@
+{
+  "scope": "Re-authored the stable east loft and lot 35 Dyer east and southeast work walls. Matched walking-height Chromium; the original asset and collision are unchanged.",
+  "nativeAssetSHA256": "a44a46cd472c11b2a37b78fbdeda7a6908b6e754af8f4a458a150fb395c0f2f5",
+  "routeProbeSamples": 1929,
+  "canonicalPortraitMatches": true,
+  "geometryTest": {
+    "stable": {
+      "framedLoftVents": 3,
+      "minBackingDepth": 0.473,
+      "maxProjection": 0.163
+    },
+    "rack": {
+      "face": "east",
+      "upperRackRooms": 3,
+      "shapedArchStones": 39,
+      "linenLengths": 7,
+      "upperVents": 3,
+      "depth": 0.541,
+      "maxProjection": 0.19,
+      "stockLowerPortals": true
+    },
+    "side": {
+      "eastStairVent": true,
+      "sill": 3.71,
+      "depth": 0.582,
+      "clearWidth": 1.4
+    },
+    "clear": 936,
+    "depth": 12,
+    "seats": {
+      "stable-east-north": {
+        "eye": [
+          -9,
+          1.712,
+          -57
+        ],
+        "aim": [
+          -10.58,
+          2.55,
+          -51.45
+        ],
+        "f": 76,
+        "ground": 0.012000000104308128,
+        "source": "source_ground_plane_and_added_circulation"
+      },
+      "audit-dyehouse-southeast": {
+        "eye": [
+          -77.31,
+          1.712000000104308,
+          48.01
+        ],
+        "aim": [
+          -81.35,
+          4.11,
+          46.35
+        ],
+        "f": 70,
+        "ground": 0.012000000104308128,
+        "source": "source_ground_plane_and_added_circulation"
+      },
+      "west-exterior-onward": {
+        "eye": [
+          -145,
+          1.756,
+          0.22
+        ],
+        "aim": [
+          -184.6,
+          2.25,
+          5
+        ],
+        "f": 62,
+        "ground": 0.0560000017285347,
+        "source": "ZIP_|_West_Gate_exterior_approach"
+      }
+    }
+  },
+  "scene": {
+    "stable": {
+      "framedLoftVents": 3,
+      "minBackingDepth": 0.473,
+      "maxProjection": 0.163
+    },
+    "dyerEast": {
+      "gallery": {
+        "face": "east",
+        "upperRackRooms": 3,
+        "shapedArchStones": 39,
+        "linenLengths": 7,
+        "upperVents": 3,
+        "depth": 0.541,
+        "maxProjection": 0.19,
+        "stockLowerPortals": true
+      },
+      "lot": 35,
+      "face": "east",
+      "trade": "dye hall",
+      "lowerOpenings": 2,
+      "upperOpenings": 0,
+      "masonryBlocks": 125,
+      "centerDoor": false,
+      "wallPlane": [
+        -78.4,
+        0,
+        41.25
+      ],
+      "maximumProjection": 0.245
+    },
+    "dyerSouth": {
+      "lot": 35,
+      "face": "south",
+      "sideRoom": {
+        "eastStairVent": true,
+        "sill": 3.71,
+        "depth": 0.582,
+        "clearWidth": 1.4
+      },
+      "retainedLowerFront": true,
+      "recessedRooms": 2,
+      "maxDepth": 0.568,
+      "clothLengths": 3
+    }
+  },
+  "cameraSupport": {
+    "stable-east-north": {
+      "eye": [
+        -9,
+        1.712,
+        -57
+      ],
+      "aim": [
+        -10.58,
+        2.55,
+        -51.45
+      ],
+      "f": 76,
+      "ground": 0.012000000104308128,
+      "source": "source_ground_plane_and_added_circulation"
+    },
+    "audit-dyehouse-southeast": {
+      "eye": [
+        -77.31,
+        1.712000000104308,
+        48.01
+      ],
+      "aim": [
+        -81.35,
+        4.11,
+        46.35
+      ],
+      "f": 70,
+      "ground": 0.012000000104308128,
+      "source": "source_ground_plane_and_added_circulation"
+    },
+    "west-exterior-onward": {
+      "eye": [
+        -145,
+        1.756,
+        0.22
+      ],
+      "aim": [
+        -184.6,
+        2.25,
+        5
+      ],
+      "f": 62,
+      "ground": 0.0560000017285347,
+      "source": "ZIP_|_West_Gate_exterior_approach"
+    }
+  },
+  "frames": {
+    "stable-east-north": {
+      "desktop": {
+        "beforeSHA256": "f3ed05cb20e2924e8a6a4e8a118316903b2f074615bea5757dfb188a3ad3de1d",
+        "afterSHA256": "b53d271f89219257d390aba5b303b4a8ea109bc5a2e6cc4b36b3f7b026fa4520",
+        "changedRgbPixels": 19507,
+        "exactRgbUnchanged": false,
+        "bounds": [
+          532,
+          0,
+          773,
+          382
+        ]
+      },
+      "portrait": {
+        "beforeSHA256": "c2ecc631ec4106d16909db0b2f23882c45d341b66dbda4ab65129b7209289472",
+        "afterSHA256": "b0a3241f39c65bb7ee2463481c110d2fb3f61b73f1304d7c7a522dc2cff6c1fe",
+        "changedRgbPixels": 20541,
+        "exactRgbUnchanged": false,
+        "bounds": [
+          84,
+          0,
+          332,
+          393
+        ]
+      }
+    },
+    "audit-dyehouse-southeast": {
+      "desktop": {
+        "beforeSHA256": "a117e48fc7bd1c284f324296d6d2f62f212a5fc3056ecdd3f8725749c0eb0a2d",
+        "afterSHA256": "072f7956310935aa645ef622407532a0a070284a1e7f9cd3941b2351aaa6a5bf",
+        "changedRgbPixels": 70808,
+        "exactRgbUnchanged": false,
+        "bounds": [
+          576,
+          0,
+          1050,
+          445
+        ]
+      },
+      "portrait": {
+        "beforeSHA256": "2ea2332be5445b5ffacc3ae070aae83ffff87b07f37be24b16292cec2d1721e5",
+        "afterSHA256": "a72911aba0a2c71a6fb9eacb9b43acfd4c266075e89d51d02510fa8fe4107180",
+        "changedRgbPixels": 48148,
+        "exactRgbUnchanged": false,
+        "bounds": [
+          134,
+          0,
+          389,
+          436
+        ]
+      }
+    },
+    "west-exterior-onward": {
+      "desktop": {
+        "beforeSHA256": "754fa74f218bf733ef2402a5f8bbfd823fae307db6d8819b80b028de836463a1",
+        "afterSHA256": "754fa74f218bf733ef2402a5f8bbfd823fae307db6d8819b80b028de836463a1",
+        "changedRgbPixels": 0,
+        "exactRgbUnchanged": true,
+        "bounds": null
+      },
+      "portrait": {
+        "beforeSHA256": "6218b000730466f86efc7673b15d419f6c0856ec8ed121d7e759205140bcd071",
+        "afterSHA256": "6218b000730466f86efc7673b15d419f6c0856ec8ed121d7e759205140bcd071",
+        "changedRgbPixels": 0,
+        "exactRgbUnchanged": true,
+        "bounds": null
+      }
+    }
+  },
+  "regrades": [
+    {
+      "lot": "W0b-LOT-07",
+      "facet": "north-east",
+      "key": "stable-east-north",
+      "before": 4.2,
+      "after": 4.3,
+      "reason": "Three recessed loft louvers break the flat boarded band and read at the top of the phone capture. The near corner post and narrow passage still dominate. Lower stall openings are unchanged."
+    },
+    {
+      "lot": "W0b-LOT-35",
+      "facet": "south-east",
+      "key": "audit-dyehouse-southeast",
+      "before": 4.2,
+      "after": 4.5,
+      "reason": "A cut stone stair vent and timber lattice replace the broad blank wall above the southeast corner. The new cut reads beside the loom bay in both formats, but the lower wall and lane remain plain. The east rack rooms have no independent grade."
+    }
+  ],
+  "coverage": {
+    "total": 431,
+    "belowFive": 261,
+    "ungraded": 169,
+    "cleared": 1
+  }
+}
