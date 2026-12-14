@@ -416,3 +416,19 @@ stored in the current browser.
 node demos/infinite-frontier/brasswater-spring-court-test.mjs
 node demos/infinite-frontier/capture-brasswater-spring-court.mjs LOCAL_REVIEW_URL OUTPUT_DIR
 ```
+
+
+## Narrow and touch screens
+
+Detail offers Auto, High and Fast rendering modes. Auto can reduce
+raster resolution when the renderer stays slow. Fast also uses the
+smaller shadow map. No mode changes terrain geometry, movement,
+or the resident chunk limit. The choice is retained in that browser.
+
+The regression uses Chromium touch emulation at 390 × 844 CSS
+pixels and DPR 3. It is not a physical iPhone performance benchmark.
+
+```sh
+node demos/infinite-frontier/frontier-render-budget-test.mjs
+node demos/infinite-frontier/capture-frontier-phone-budget.mjs LOCAL_REVIEW_URL OUTPUT_DIR
+```

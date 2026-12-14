@@ -33,11 +33,17 @@
 #expedition-list button:disabled{opacity:.65}#clear-expeditions{margin-top:13px}
 #expedition-hud{position:fixed;top:60px;right:16px;color:#f5e8be;max-width:52vw;text-shadow:0 2px 6px #182b2c;font:600 12px system-ui}
 @media(max-width:700px){#expedition-list{grid-template-columns:1fr}#expedition-hud{top:132px}}
+#graphics-label{position:fixed;right:15px;top:91px;color:#f1ead0;font:600 12px system-ui;
+ border:1px solid #b7ae9168;border-radius:7px;background:#222e2adb;padding:5px 6px}
+#graphics-quality{color:#f2e5c7;background:#263331;border:1px solid #b6b19960;
+ margin-left:3px;border-radius:4px;font:inherit;padding:4px 3px}
+@media(max-width:700px){#graphics-label{top:164px;right:13px}}
 </style>
 <script type="importmap">{"imports":{"three":"../node_modules/three/build/three.module.js"}}</script>
 </head>
 <body>
 <section id="title"><small>Wildshard · Open-world prototype</small><h1>The Unwritten Frontier</h1><div id="telemetry">Loading the valley…</div><div id="waystation" role="status"></div></section>
+<label id="graphics-label">Detail<select id="graphics-quality" aria-label="Graphics detail"><option value="auto">Auto</option><option value="high">High</option><option value="fast">Fast</option></select></label>
 <div id="compass" hidden></div><div id="expedition-hud" hidden aria-live="polite"></div>
 <dialog id="expeditions" aria-labelledby="expeditions-title"><header><h2 id="expeditions-title">Expeditions</h2><button id="close-expeditions" type="button">Close journal</button></header>
 <div id="expedition-list"></div><button id="clear-expeditions" type="button">Stop tracking</button></dialog>

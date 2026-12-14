@@ -1,0 +1,14 @@
+import assert from 'node:assert/strict';
+import {makeRenderBudget,readGraphicsChoice} from './frontier-render-budget.mjs';
+assert.equal(readGraphicsChoice('wrong','high'),'high');
+assert.equal(readGraphicsChoice('fast','high'),'fast');
+const c=makeRenderBudget({base:3,coarse:true}),initial=c.state();
+for(let j=0;j<410;j++)c.sample(78,true);
+const slow=c.state();assert(slow.pixelRatio<initial.pixelRatio&&slow.shadowSide===512);
+for(let j=0;j<2180;j++)c.sample(11,true);
+const recovered=c.state();assert(recovered.pixelRatio>=slow.pixelRatio&&recovered.pixelRatio<=initial.pixelRatio);
+const hi=c.select('high'),lo=c.select('fast');
+assert(hi.pixelRatio>lo.pixelRatio&&lo.pixelRatio<slow.pixelRatio&&lo.shadowSide===512&&hi.shadowSide===1024);
+for(let j=0;j<410;j++)c.sample(190,true);
+assert.deepEqual(c.state(),lo);
+console.log(JSON.stringify({automaticStart:initial.pixelRatio,automaticUnderLoad:slow.pixelRatio,recovered:recovered.pixelRatio,high:hi.pixelRatio,fast:lo.pixelRatio}));
