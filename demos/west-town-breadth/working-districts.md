@@ -17,3 +17,6 @@ To capture evidence against your own local server, run
 `node demos/west-town-breadth/capture-wildshard-working-districts.mjs URL OUTPUT`.
 The script checks the district entries, their original route samples, and
 the stable preview controls. It does not deploy or modify a saved game.
+
+Add `&watercourse-hanging-gardens` to the Civic preview to see the wall-seated
+ceramic troughs without changing the native route.

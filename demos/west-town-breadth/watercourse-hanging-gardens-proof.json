@@ -1,0 +1,71 @@
+{
+  "previewOnly": true,
+  "nativeRoute": {
+    "nativeFloorSamples": 1273,
+    "nativePlayerSteps": 1274,
+    "stalledSteps": 0,
+    "traveledMeters": 87.46,
+    "sluiceReach": true,
+    "notTeleported": true,
+    "starts": "Main Street",
+    "ends": "Pump House"
+  },
+  "signedSources": 1929,
+  "nativeWallEvidence": {
+    "wallGardens": [
+      {
+        "position": [
+          -42.171,
+          3.65,
+          21.9
+        ],
+        "wallSeats": 7,
+        "minDistanceFromNativeWalk": 3.55,
+        "face": -1
+      },
+      {
+        "position": [
+          -29.47,
+          3.44,
+          22.6
+        ],
+        "wallSeats": 7,
+        "minDistanceFromNativeWalk": 6.52,
+        "face": -1
+      },
+      {
+        "position": [
+          -29.862,
+          3.41,
+          26.4
+        ],
+        "wallSeats": 7,
+        "minDistanceFromNativeWalk": 6.13,
+        "face": 1
+      },
+      {
+        "position": [
+          -29.515,
+          3.84,
+          30.2
+        ],
+        "wallSeats": 7,
+        "minDistanceFromNativeWalk": 6.49,
+        "face": -1
+      }
+    ],
+    "originalWallRays": 511,
+    "paintedCeramicBands": 72,
+    "modeledPlantLeaves": 1160,
+    "nativeWalkUnchanged": true,
+    "addedColliders": 0,
+    "renderBatches": 4
+  },
+  "browserSampleProgress": [
+    0.53,
+    0.59,
+    0.65,
+    0.71
+  ],
+  "captureRuntime": "Chromium software raster; no device frame rate measured"
+}
