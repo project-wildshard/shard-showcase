@@ -1,0 +1,3 @@
+# South Range spring catchcourt
+
+The four signed arches now have a working spring drop: a stone and timber sluice, moving fall and low limestone-rimmed catchwater court on the existing bank. The scattered original arches and floor stay intact; the fixture is more than 20 meters from the old promenade. A fitted limestone spur follows and rests on the original graded bank without reauthoring terrain. The staged camera follows that approach; it does not prove player navigation. The optional native review is `?preset=wildshard-south-range-spring-court`. Use the capture driver against the local review server for three fixed viewpoints and two independently rendered water phases.

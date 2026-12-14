@@ -1,3 +1,5 @@
+import {buildRangeSpringCourtApproach} from "./range-spring-court-approach.mjs";
+import {buildRangeSpringCourt} from "./range-spring-court.mjs";
 import {makeNativeFloorGrid} from "./native-floor-grid.mjs";
 import {dressGuildCivicStoneCarpet} from "./guild-civic-stone-carpet.mjs";
 import {dressEastGateWeatherline} from "./east-gate-verge-weatherline.mjs";
@@ -2354,6 +2356,21 @@ if(rangeWaterlineWalk)window.rangeWaterlineReveal=t=>{
  const f=rangeWaterlineWalk.frame(t);
  rangeStoneCatchwaters.time(f.waterClock);
  return {...f,...wardView(f.chapter,f.eye,f.aim,f.fov)};
+};
+const rangeSpringCourt=rangeWaterlineWalk&&opt.has("range-spring-court")?
+ buildRangeSpringCourt(scene,floorY,rangeSpringAqueduct.receipt,rangeExercisePromenade.view):null;
+const rangeSpringCourtApproach=rangeSpringCourt?buildRangeSpringCourtApproach(scene,base,floorY,rangeExercisePromenade.view,rangeSpringCourt):null;
+if(rangeSpringCourtApproach)window.rangeSpringCourtReview=(seat,on,time)=>{
+ const t=Math.max(0,Math.min(1,seat)),p=rangeSpringCourtApproach.curve.getPointAt(t);
+ const y=floorY(p.x,p.z);
+ if(!Number.isFinite(y))throw Error("Spring branch camera is off the native floor");
+ const [sx,sz,angle]=rangeSpringCourt.receipt.originalSpringMount;
+ const end=new T.Box3().setFromObject(rangeSpringCourt.root,true).getCenter(new T.Vector3());
+ const frame={eye:[p.x,y+1.71,p.z],aim:[end.x,2.18+t*.32,end.z],fov:62-t*9.8};
+ rangeSpringCourt.toggle(on);rangeSpringCourtApproach.toggle(on);rangeSpringCourt.time(time);rangeStoneCatchwaters.time(t*22);
+ (crossZoneShadowAtlas??shardbreakWideLight)?.invalidate();
+ return {...frame,...wardView("Range spring catchcourt",frame.eye,frame.aim,frame.fov),springCourt:rangeSpringCourt.receipt,
+   branch:rangeSpringCourtApproach.receipt};
 };
 const rangeBermCrownWoods=rangeWaterlineWalk&&opt.has("range-berm-crown-woods")?
  buildRangeBermCrownWoods(scene,base):null;

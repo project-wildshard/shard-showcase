@@ -1,0 +1,443 @@
+{
+  "seats": [
+    {
+      "t": 0.14,
+      "on": false,
+      "sec": 0,
+      "pose": {
+        "eye": [
+          -53.52880276156467,
+          1.7460000021755695,
+          137.35181109485788
+        ],
+        "aim": [
+          -92.8038215637207,
+          2.2248,
+          137.9590301513672
+        ],
+        "fov": 60.628,
+        "key": "Range spring catchcourt",
+        "draws": 320,
+        "triangles": 1607254,
+        "springCourt": {
+          "originalSpringMount": [
+            -96,
+            143,
+            1.52
+          ],
+          "workingSpringCourt": true,
+          "archedMasonryRetained": true,
+          "nativeFootings": 54,
+          "minimumPathSetback": 41.39,
+          "addedColliders": 0,
+          "animatedSurface": true
+        },
+        "branch": {
+          "signedOriginalFloor": true,
+          "addedColliders": 0,
+          "sourceGroundChecks": 740,
+          "nativeBranchMeters": 42.44,
+          "fittedFlagstones": 264,
+          "joinsOriginalAt": 0.87,
+          "anchors": [
+            -96,
+            143,
+            1.52
+          ]
+        }
+      }
+    },
+    {
+      "t": 0.14,
+      "on": true,
+      "sec": 0,
+      "pose": {
+        "eye": [
+          -53.52880276156467,
+          1.7460000021755695,
+          137.35181109485788
+        ],
+        "aim": [
+          -92.8038215637207,
+          2.2248,
+          137.9590301513672
+        ],
+        "fov": 60.628,
+        "key": "Range spring catchcourt",
+        "draws": 331,
+        "triangles": 1620326,
+        "springCourt": {
+          "originalSpringMount": [
+            -96,
+            143,
+            1.52
+          ],
+          "workingSpringCourt": true,
+          "archedMasonryRetained": true,
+          "nativeFootings": 54,
+          "minimumPathSetback": 41.39,
+          "addedColliders": 0,
+          "animatedSurface": true
+        },
+        "branch": {
+          "signedOriginalFloor": true,
+          "addedColliders": 0,
+          "sourceGroundChecks": 740,
+          "nativeBranchMeters": 42.44,
+          "fittedFlagstones": 264,
+          "joinsOriginalAt": 0.87,
+          "anchors": [
+            -96,
+            143,
+            1.52
+          ]
+        }
+      }
+    },
+    {
+      "t": 0.14,
+      "on": true,
+      "sec": 1.7,
+      "pose": {
+        "eye": [
+          -53.52880276156467,
+          1.7460000021755695,
+          137.35181109485788
+        ],
+        "aim": [
+          -92.8038215637207,
+          2.2248,
+          137.9590301513672
+        ],
+        "fov": 60.628,
+        "key": "Range spring catchcourt",
+        "draws": 331,
+        "triangles": 1620326,
+        "springCourt": {
+          "originalSpringMount": [
+            -96,
+            143,
+            1.52
+          ],
+          "workingSpringCourt": true,
+          "archedMasonryRetained": true,
+          "nativeFootings": 54,
+          "minimumPathSetback": 41.39,
+          "addedColliders": 0,
+          "animatedSurface": true
+        },
+        "branch": {
+          "signedOriginalFloor": true,
+          "addedColliders": 0,
+          "sourceGroundChecks": 740,
+          "nativeBranchMeters": 42.44,
+          "fittedFlagstones": 264,
+          "joinsOriginalAt": 0.87,
+          "anchors": [
+            -96,
+            143,
+            1.52
+          ]
+        }
+      }
+    },
+    {
+      "t": 0.54,
+      "on": false,
+      "sec": 0,
+      "pose": {
+        "eye": [
+          -70.40850363179743,
+          1.722000000104308,
+          139.094448254159
+        ],
+        "aim": [
+          -92.8038215637207,
+          2.3528000000000002,
+          137.9590301513672
+        ],
+        "fov": 56.708,
+        "key": "Range spring catchcourt",
+        "draws": 291,
+        "triangles": 1284050,
+        "springCourt": {
+          "originalSpringMount": [
+            -96,
+            143,
+            1.52
+          ],
+          "workingSpringCourt": true,
+          "archedMasonryRetained": true,
+          "nativeFootings": 54,
+          "minimumPathSetback": 41.39,
+          "addedColliders": 0,
+          "animatedSurface": true
+        },
+        "branch": {
+          "signedOriginalFloor": true,
+          "addedColliders": 0,
+          "sourceGroundChecks": 740,
+          "nativeBranchMeters": 42.44,
+          "fittedFlagstones": 264,
+          "joinsOriginalAt": 0.87,
+          "anchors": [
+            -96,
+            143,
+            1.52
+          ]
+        }
+      }
+    },
+    {
+      "t": 0.54,
+      "on": true,
+      "sec": 0,
+      "pose": {
+        "eye": [
+          -70.40850363179743,
+          1.722000000104308,
+          139.094448254159
+        ],
+        "aim": [
+          -92.8038215637207,
+          2.3528000000000002,
+          137.9590301513672
+        ],
+        "fov": 56.708,
+        "key": "Range spring catchcourt",
+        "draws": 302,
+        "triangles": 1297122,
+        "springCourt": {
+          "originalSpringMount": [
+            -96,
+            143,
+            1.52
+          ],
+          "workingSpringCourt": true,
+          "archedMasonryRetained": true,
+          "nativeFootings": 54,
+          "minimumPathSetback": 41.39,
+          "addedColliders": 0,
+          "animatedSurface": true
+        },
+        "branch": {
+          "signedOriginalFloor": true,
+          "addedColliders": 0,
+          "sourceGroundChecks": 740,
+          "nativeBranchMeters": 42.44,
+          "fittedFlagstones": 264,
+          "joinsOriginalAt": 0.87,
+          "anchors": [
+            -96,
+            143,
+            1.52
+          ]
+        }
+      }
+    },
+    {
+      "t": 0.54,
+      "on": true,
+      "sec": 1.7,
+      "pose": {
+        "eye": [
+          -70.40850363179743,
+          1.722000000104308,
+          139.094448254159
+        ],
+        "aim": [
+          -92.8038215637207,
+          2.3528000000000002,
+          137.9590301513672
+        ],
+        "fov": 56.708,
+        "key": "Range spring catchcourt",
+        "draws": 302,
+        "triangles": 1297122,
+        "springCourt": {
+          "originalSpringMount": [
+            -96,
+            143,
+            1.52
+          ],
+          "workingSpringCourt": true,
+          "archedMasonryRetained": true,
+          "nativeFootings": 54,
+          "minimumPathSetback": 41.39,
+          "addedColliders": 0,
+          "animatedSurface": true
+        },
+        "branch": {
+          "signedOriginalFloor": true,
+          "addedColliders": 0,
+          "sourceGroundChecks": 740,
+          "nativeBranchMeters": 42.44,
+          "fittedFlagstones": 264,
+          "joinsOriginalAt": 0.87,
+          "anchors": [
+            -96,
+            143,
+            1.52
+          ]
+        }
+      }
+    },
+    {
+      "t": 0.88,
+      "on": false,
+      "sec": 0,
+      "pose": {
+        "eye": [
+          -84.82893833976779,
+          1.722000000104308,
+          139.1342286475949
+        ],
+        "aim": [
+          -92.8038215637207,
+          2.4616000000000002,
+          137.9590301513672
+        ],
+        "fov": 53.376,
+        "key": "Range spring catchcourt",
+        "draws": 269,
+        "triangles": 846800,
+        "springCourt": {
+          "originalSpringMount": [
+            -96,
+            143,
+            1.52
+          ],
+          "workingSpringCourt": true,
+          "archedMasonryRetained": true,
+          "nativeFootings": 54,
+          "minimumPathSetback": 41.39,
+          "addedColliders": 0,
+          "animatedSurface": true
+        },
+        "branch": {
+          "signedOriginalFloor": true,
+          "addedColliders": 0,
+          "sourceGroundChecks": 740,
+          "nativeBranchMeters": 42.44,
+          "fittedFlagstones": 264,
+          "joinsOriginalAt": 0.87,
+          "anchors": [
+            -96,
+            143,
+            1.52
+          ]
+        }
+      }
+    },
+    {
+      "t": 0.88,
+      "on": true,
+      "sec": 0,
+      "pose": {
+        "eye": [
+          -84.82893833976779,
+          1.722000000104308,
+          139.1342286475949
+        ],
+        "aim": [
+          -92.8038215637207,
+          2.4616000000000002,
+          137.9590301513672
+        ],
+        "fov": 53.376,
+        "key": "Range spring catchcourt",
+        "draws": 280,
+        "triangles": 859872,
+        "springCourt": {
+          "originalSpringMount": [
+            -96,
+            143,
+            1.52
+          ],
+          "workingSpringCourt": true,
+          "archedMasonryRetained": true,
+          "nativeFootings": 54,
+          "minimumPathSetback": 41.39,
+          "addedColliders": 0,
+          "animatedSurface": true
+        },
+        "branch": {
+          "signedOriginalFloor": true,
+          "addedColliders": 0,
+          "sourceGroundChecks": 740,
+          "nativeBranchMeters": 42.44,
+          "fittedFlagstones": 264,
+          "joinsOriginalAt": 0.87,
+          "anchors": [
+            -96,
+            143,
+            1.52
+          ]
+        }
+      }
+    },
+    {
+      "t": 0.88,
+      "on": true,
+      "sec": 1.7,
+      "pose": {
+        "eye": [
+          -84.82893833976779,
+          1.722000000104308,
+          139.1342286475949
+        ],
+        "aim": [
+          -92.8038215637207,
+          2.4616000000000002,
+          137.9590301513672
+        ],
+        "fov": 53.376,
+        "key": "Range spring catchcourt",
+        "draws": 280,
+        "triangles": 859872,
+        "springCourt": {
+          "originalSpringMount": [
+            -96,
+            143,
+            1.52
+          ],
+          "workingSpringCourt": true,
+          "archedMasonryRetained": true,
+          "nativeFootings": 54,
+          "minimumPathSetback": 41.39,
+          "addedColliders": 0,
+          "animatedSurface": true
+        },
+        "branch": {
+          "signedOriginalFloor": true,
+          "addedColliders": 0,
+          "sourceGroundChecks": 740,
+          "nativeBranchMeters": 42.44,
+          "fittedFlagstones": 264,
+          "joinsOriginalAt": 0.87,
+          "anchors": [
+            -96,
+            143,
+            1.52
+          ]
+        }
+      }
+    }
+  ],
+  "errors": [],
+  "sceneryOnly": true,
+  "changedPixels": [
+    {
+      "renovationOver8RGB": 22231,
+      "movingWaterOver6RGB": 201
+    },
+    {
+      "renovationOver8RGB": 22118,
+      "movingWaterOver6RGB": 811
+    },
+    {
+      "renovationOver8RGB": 32215,
+      "movingWaterOver6RGB": 6353
+    }
+  ]
+}

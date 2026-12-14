@@ -20,6 +20,10 @@ const range=[
 const games=['arrival-play','watercourt-play','review-controls','animate-ward'];
 export function resolveWildshardWorkingDistricts(search){
  const o=new URLSearchParams(search),choice=o.get('preset');
+ if(choice==='wildshard-south-range-spring-court'){
+  o.set('preset','range-wooded-springline');o.set('range-spring-court','');
+  return resolveWildshardWorkingDistricts(o);
+ }
  if(choice==='wildshard-civic-garden-square'){
   o.set('preset','wildshard-civic-copper-gates');
   for(const flag of ['civic-court-planes','civic-mature-planes','civic-garden-square'])o.set(flag,'');
