@@ -1,0 +1,40 @@
+{
+  "scope": "Matched same-camera, same-runtime aesthetic preview; no deployed version.",
+  "geometry": {
+    "sceneryOnly": true,
+    "distinctCloudBodies": 9,
+    "fewerRepeatedElements": true,
+    "originalSkyGeometryUnchanged": true,
+    "originalLightingAndGameplayUnchanged": true,
+    "addedDrawCalls": 0,
+    "extraScreenPasses": 0
+  },
+  "browser": {
+    "sceneryOnly": true,
+    "distinctCloudBodies": 9,
+    "fewerRepeatedElements": true,
+    "originalSkyGeometryUnchanged": true,
+    "originalLightingAndGameplayUnchanged": true,
+    "addedDrawCalls": 0,
+    "extraScreenPasses": 0
+  },
+  "nativeRouteSamples": 1929,
+  "nativeSamplesChanged": false,
+  "frames": {
+    "beacon-and-skyline.png": {
+      "before": "97692627bdbd1da1bb7d7e2f9f2cc02034760635171e30324a383773c26c9fab",
+      "after": "fce38a94f453ed264f4de05db88fb758d144e2c001b26d257884fe55c586c9af",
+      "changedPixelsOverSixRGB": 301461
+    },
+    "sky-from-main-street.png": {
+      "before": "863b32d62f4792e192906b63dda1e4c73faebffefceddc4a2b72fca0ae752bc8",
+      "after": "baff4b0169add0640754531ed448affe080db5434421d4f80ba7b2def9ceea9a",
+      "changedPixelsOverSixRGB": 146933
+    },
+    "wide-zone-view.png": {
+      "before": "c51225f87d2a6a6a81b59e87b27e4ea807192c0dd1de4db3ac7c37c02920b033",
+      "after": "d59c984c8df8866d9ce2bf065fccb88783490850bd20c707c5727f8955af8f6c",
+      "changedPixelsOverSixRGB": 182934
+    }
+  }
+}

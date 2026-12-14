@@ -1,0 +1,14 @@
+import * as T from 'three';
+import assert from 'node:assert/strict';
+import {buildBasinWideWeatherSky} from './basin-wide-weather-sky.mjs';
+const scene=new T.Scene(),geom=new T.SphereGeometry(100,12,12),m=new T.ShaderMaterial({vertexShader:'varying vec3 vSkyTown; void main(){ gl_Position=vec4(0.); }',fragmentShader:'void main(){ gl_FragColor=vec4(0.); }'});
+const sky=new T.Mesh(geom,m);sky.name='West Town high haze and broken cloud';sky.renderOrder=-8;scene.add(sky);
+const a=buildBasinWideWeatherSky(scene),newly=sky.material,r=a.receipt;
+assert.notEqual(newly,m);assert.equal(sky.geometry,geom);assert.equal(sky.renderOrder,-8);
+assert.equal(r.addedDrawCalls,0);assert.equal(r.distinctCloudBodies,9);assert.equal(r.extraScreenPasses,0);
+assert.match(newly.fragmentShader,/float bank\(vec2 p\)/);
+assert.match(newly.fragmentShader,/float loft=/);
+assert.equal(newly.depthWrite,false);assert.equal(scene.children.length,1);
+a.toggle(false);assert.equal(sky.material,m);
+a.toggle(true);assert.equal(sky.material,newly);
+console.log(JSON.stringify(r));

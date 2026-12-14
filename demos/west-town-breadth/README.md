@@ -3429,3 +3429,6 @@ Add `&watercourt-bank-gardens`. Reeds, iris flowers and seed heads follow the su
 
 ### Shardbreak crest and saddle
 Add `&shardbreak-crest-and-saddle`. Seven asymmetric crest profiles frame the waterworks and join the old cap exactly. Terrain below 41.2 m, the roads, gallery openings and water bearings remain in place. This option changes the preview rock after the individual escarpment and runnel review controls have been registered. Remove this option when comparing those older layers in isolation.
+
+### Coherent basin weather
+Add `&basin-wide-weather-sky`. Nine coherent weather masses form an asymmetric cloud bank with stronger volume. Use `&civic-cloud-ceiling` as the baseline for matched comparisons. It reuses the original sky geometry and render pass.
