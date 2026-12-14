@@ -1,0 +1,58 @@
+{
+  "geometry": {
+    "sceneryOnly": true,
+    "nativeCivicPathUnchanged": true,
+    "originalPlinthUnchanged": true,
+    "rootedPlaneCourts": 2,
+    "centres": [
+      [
+        -53.1,
+        0.07,
+        -9.83
+      ],
+      [
+        -50.9,
+        0.07,
+        10.74
+      ]
+    ],
+    "modeledLeaves": 1512,
+    "minimumSetback": 8.56,
+    "drawBatches": 3,
+    "addedColliders": 0
+  },
+  "browser": {
+    "sceneryOnly": true,
+    "nativeCivicPathUnchanged": true,
+    "originalPlinthUnchanged": true,
+    "rootedPlaneCourts": 2,
+    "centres": [
+      [
+        -53.1,
+        0.09,
+        -9.83
+      ],
+      [
+        -50.9,
+        0.09,
+        10.74
+      ]
+    ],
+    "modeledLeaves": 1512,
+    "minimumSetback": 8.56,
+    "drawBatches": 3,
+    "addedColliders": 0
+  },
+  "routeSamples": 1929,
+  "frames": {
+    "before-civic-court-planes-forecourt-reveal.png": "b6394c8c9cb45985d76c6a2c2c88e4adb97b734dddd60942c0dc27f7ac47f8f9",
+    "after-civic-court-planes-forecourt-reveal.png": "79143023b17191dec4ba75a45c82ab57ea0cb13e6596406def169d63c44fe2aa",
+    "before-civic-court-planes-looking-back-between-courts.png": "160b8831eefee92155449f5152b0afddb408b70f39eb749669ab4da9abc6388d",
+    "after-civic-court-planes-looking-back-between-courts.png": "b03eb70ad7af1d24218e02852e87ce6f2a1037e4a095eb8408b618b3b7f2b7cc"
+  },
+  "comparison": "Same camera and original geometry; only the civic-court-planes layer is toggled.",
+  "changedPixelsOverThreeRGB": {
+    "forecourt-reveal": 33208,
+    "looking-back-between-courts": 29439
+  }
+}

@@ -3408,3 +3408,6 @@ Add `&market-working-windows`. Give eight original display bays a warm crafted i
 
 ### Civic beacon cistern
 Add `&civic-beacon-cistern`. Add moving sheets and reflective shallow water wholly within the original 5 by 5 m landmark base.
+
+### Civic court planes
+Add `&civic-court-planes`. Two planted stone courts frame the avenue from the sides, clear of the original walking route and monument.
