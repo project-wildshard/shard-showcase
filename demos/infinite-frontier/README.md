@@ -1104,3 +1104,16 @@ show the change.
 node demos/infinite-frontier/cinder-basin-prisms-test.mjs
 node demos/infinite-frontier/capture-cinder-basin-prisms.mjs LOCAL_REVIEW_URL OUTPUT_DIR
 ```
+
+## Cinder rim traverse
+
+A grade-aware route leaves the market, runs along the basalt fault
+rim and descends into the gallery. The 740 m trail is marked without
+changing terrain or the columns. The controls-only native walk
+covered 746 m over 20 turns and 54 m of actual elevation span, then
+saved the gallery as an atlas destination.
+
+```sh
+node demos/infinite-frontier/cinder-basin-traverse-test.mjs
+node demos/infinite-frontier/capture-cinder-rim-traverse.mjs LOCAL_REVIEW_URL OUTPUT_DIR
+```
