@@ -1,0 +1,51 @@
+{
+  "geometry": {
+    "sceneryOnly": true,
+    "geometryUnchanged": true,
+    "shadowSpan": 78,
+    "originalShadowMap": [
+      2048,
+      2048
+    ],
+    "sunOffset": [
+      -31,
+      35,
+      54
+    ],
+    "alternateNearFog": 81,
+    "alternateFarFog": 285,
+    "newScreenPasses": 0
+  },
+  "browser": {
+    "sceneryOnly": true,
+    "geometryUnchanged": true,
+    "shadowSpan": 78,
+    "originalShadowMap": [
+      2048,
+      2048
+    ],
+    "sunOffset": [
+      -31,
+      35,
+      54
+    ],
+    "alternateNearFog": 81,
+    "alternateFarFog": 285,
+    "newScreenPasses": 0
+  },
+  "routeSamples": 1929,
+  "frames": {
+    "before-junction-crosslight-arrival.png": "29fc6509f443b471d3f1afd28eed69eaa5865807b6a9a38e61f4a8376e5b655f",
+    "after-junction-crosslight-arrival.png": "177c74e8e8da21d2420ca5aeb80485ff52230836ef411d6c29a08818c658a255",
+    "before-junction-crosslight-from-the-bridge.png": "3cd161b860205350f1712ac868a57e86b4eaf896b3efaca723c52377b57569d5",
+    "after-junction-crosslight-from-the-bridge.png": "4e43b680d39cfc3e31b32a2e5d3352569653acaf742e99d9478c8ffcf98ae1ad",
+    "before-junction-crosslight-tank-and-meadow.png": "c105ae2d41db5a37914b22dff2ad0d78b11466c8fc2a79c2a6ea0f59f7eea94d",
+    "after-junction-crosslight-tank-and-meadow.png": "ec4bd759b0c62780bbf09030311ca07d2e3f9c21d34c1611ffeb68f1d8d1c10d"
+  },
+  "comparison": "Same camera and original geometry; only the reversible light, haze and exposure treatment is toggled.",
+  "changedPixelsOverThreeRGB": {
+    "arrival": 508281,
+    "from-the-bridge": 502589,
+    "tank-and-meadow": 503872
+  }
+}

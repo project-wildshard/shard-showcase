@@ -3310,3 +3310,7 @@ the old lift; the cage and bridge geometry, signs and markers stay put.
 Add `&junction-deck-bearings` for worn deck boards and visibly
 seated timber joists, iron bearing brackets, and working lamps.
 The native deck at 18 m, safety rails and bridge stay untouched.
+
+### Junction afternoon crosslight
+Add `&junction-crosslight` for a reversible western light and haze study
+in the existing renderer. No geometry, route, control or site changes.
