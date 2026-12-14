@@ -1,0 +1,27 @@
+import assert from 'node:assert/strict';
+import * as T from 'three';
+import {buildMarketBasin} from './market-basin.mjs';
+import {buildCliffCistern} from './cliff-cistern.mjs';
+import {buildShardbreakEscarpmentRelief} from './shardbreak-escarpment-relief.mjs';
+import {buildShardbreakCrestAndSaddle} from './shardbreak-crest-and-saddle.mjs';
+import {buildShardbreakDolomite} from './shardbreak-dolomite.mjs';
+import {addShardbreakGalleryWeatherHoods} from './shardbreak-gallery-weather-hoods.mjs';
+
+const scene=new T.Scene(),base=new T.Group(),sun=new T.DirectionalLight();
+scene.add(base,sun,new T.HemisphereLight());scene.fog=new T.Fog('#889799');
+const sky=new T.Mesh(new T.BufferGeometry(),new T.ShaderMaterial({uniforms:{warm:{},cool:{},white:{}}}));
+sky.name='West Town high haze and broken cloud';scene.add(sky);
+const mark=new T.Mesh(new T.BoxGeometry(1,1,1));mark.name='22m_obelisk_source_landmark_3';mark.position.set(-34,21.5,0);base.add(mark);
+buildMarketBasin({scene,base,sun,renderer:{}});
+const cistern=buildCliffCistern({scene});
+buildShardbreakEscarpmentRelief(scene);buildShardbreakCrestAndSaddle(scene);buildShardbreakDolomite(scene);
+const native=scene.getObjectByName('Stratified rock and vegetated cap'),g=native.geometry;
+const r=addShardbreakGalleryWeatherHoods(scene,cistern);
+assert.equal(native.geometry,g);
+assert.equal(r.receipt.rows.length,4);
+assert(r.receipt.realRoofPanels>220&& r.receipt.addedDrawCalls===3&&r.receipt.addsColliders===0);
+assert(r.receipt.rows.every(x=>x.nativeRockProbes>23&&x.firstWaterSeparation>2.2));
+const b=new T.Box3().setFromObject(r.group);
+assert(b.min.y>20&&b.max.y<44);
+r.toggle(false);assert(!r.group.visible);r.toggle(true);assert(r.group.visible);
+console.log(JSON.stringify(r.receipt));

@@ -42,3 +42,7 @@ For a reproducible native East recording, pass the local named URL and an
 output directory to `capture-shardbreak-continuous-walk.mjs`. It records 128
 real 800×450 canvas samples across the original camera route. This is a
 scenery preview, not a device performance test or a playable release.
+
+Add `&shardbreak-gallery-weather-hoods` for the four sheltered cliff
+galleries. These fitted copper-and-chestnut hoods are scenery above the
+road; the original rock openings and both spillways remain visible.

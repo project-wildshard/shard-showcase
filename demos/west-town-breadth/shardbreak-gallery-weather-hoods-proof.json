@@ -1,0 +1,123 @@
+{
+  "native": {
+    "sceneryCameraOnly": true,
+    "routeMeters": 87.23,
+    "sampledNativeFloorPositions": 1330,
+    "checkedGeometryRays": 7950,
+    "spanWidth": 2.42,
+    "originalGradeMaxStep": 0.0008,
+    "leafTouches": 0,
+    "testedStaticGroups": [
+      "aqueduct",
+      "native roads",
+      "forges",
+      "upper galleries",
+      "lower settling pools"
+    ],
+    "originalRouteUnchanged": true,
+    "starts": [
+      7.78,
+      1.35
+    ],
+    "endAtPassOnly": [
+      94.94,
+      0.67
+    ],
+    "chapters": [
+      "East Gate",
+      "Road past the forge terraces",
+      "Sightline into the aqueduct",
+      "East Ironwash and the valley",
+      "Under Braided Weir",
+      "Waterkeepers\u2019 steps above the road",
+      "Below the cliff galleries",
+      "Shardbreak Pass threshold"
+    ]
+  },
+  "hoods": {
+    "rows": [
+      {
+        "openingCenter": -51,
+        "roofNose": [
+          99.95,
+          29.31,
+          -50.65
+        ],
+        "nativeRockProbes": 27,
+        "panels": 68,
+        "ribs": 9,
+        "firstWaterSeparation": 8.62
+      },
+      {
+        "openingCenter": -26,
+        "roofNose": [
+          106.83,
+          40.24,
+          -25.55
+        ],
+        "nativeRockProbes": 29,
+        "panels": 76,
+        "ribs": 10,
+        "firstWaterSeparation": 6.07
+      },
+      {
+        "openingCenter": 9,
+        "roofNose": [
+          105.2,
+          34.38,
+          9.29
+        ],
+        "nativeRockProbes": 27,
+        "panels": 68,
+        "ribs": 9,
+        "firstWaterSeparation": 8.32
+      },
+      {
+        "openingCenter": 32,
+        "roofNose": [
+          115.39,
+          42.22,
+          32
+        ],
+        "nativeRockProbes": 28,
+        "panels": 72,
+        "ribs": 9,
+        "firstWaterSeparation": 6.37
+      }
+    ],
+    "originalCliffAndGalleriesRetained": true,
+    "addsColliders": 0,
+    "realRoofPanels": 284,
+    "addedDrawCalls": 3,
+    "outOfNativeRoadEnvelope": true,
+    "materialPalette": [
+      "patinated blue-green copper",
+      "cold chestnut underside"
+    ]
+  },
+  "joined": 1929,
+  "missing": 0,
+  "visualSamples": [
+    {
+      "progress": 0.53,
+      "pixelsChangingMoreThan12of255": 1835
+    },
+    {
+      "progress": 0.67,
+      "pixelsChangingMoreThan12of255": 3444
+    },
+    {
+      "progress": 0.76,
+      "pixelsChangingMoreThan12of255": 5271
+    },
+    {
+      "progress": 0.85,
+      "pixelsChangingMoreThan12of255": 8927
+    },
+    {
+      "progress": 0.92,
+      "pixelsChangingMoreThan12of255": 1037
+    }
+  ],
+  "stagedSceneryOnly": true
+}
