@@ -1,3 +1,4 @@
+import {iceSurfaceCut} from './highfold-ice-route.mjs';
 import * as T from 'three';
 import {TILE,SEED,WATER,hash,noise,land,renderedHeight,NEAR} from './world.mjs';
 const grassColors=['#486e37','#718848','#929b57','#b8aaa0','#536342'].map(s=>new T.Color(s));
@@ -19,6 +20,7 @@ export function coverGorgeChunk(cx,cz,n=NEAR,sample=null){
   const seat=land(x,z),{d,bank,macro}=seat,y=ground(x,z),slope=Math.hypot(ground(x+1.4,z)-y,ground(x,z+1.4)-y)/1.4,
    texture=noise(x*.039,z*.039,SEED+109);
   if(y<WATER+.25)continue;
+  if(iceSurfaceCut(x,z,y))continue;
   if(slope>.46&&hash(a,b,SEED+973)>.88){
    if(Math.abs(y-seat.y)>.98&&slope>.83)continue;
    const c=scree[Math.floor(hash(a+9,b,SEED+982)*scree.length)],

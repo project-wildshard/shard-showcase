@@ -1,3 +1,4 @@
+import {iceGallery} from './highfold-ice-route.mjs';
 import {cairnWatchOrigin} from './blackglass-cairn-route.mjs';
 import {WATER,land,hash} from './world.mjs';
 import {coastEntry} from './blackglass-coast.mjs';
@@ -16,6 +17,7 @@ export const landmarks=[
  {id:'whitecrown',name:'Whitecrown Uplands',x:180,z:-16640},
  {id:'ochre',name:'Ochre Mesas',x:-385,z:17850},
  {id:'highfold',name:'Highfold Peaks',...outerEntry.highfold},
+ {id:'highfold-ice-gallery',name:'Highfold Ice Gallery',x:iceGallery.x,z:iceGallery.z},
  {id:'coralglass',name:'Coralglass Dunes',...outerEntry.coralglass},
  {id:'reedwater',name:'Reedwater Fens',...outerEntry.reedwater},
  {id:'sable-rift',name:'Sable Rift',...outerEntry['sable-rift']},

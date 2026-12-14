@@ -328,3 +328,19 @@ wildlife, not combat enemies or a recorded scene.
 node demos/infinite-frontier/reedwater-flight-test.mjs
 node demos/infinite-frontier/capture-reedwater-flock.mjs LOCAL_REVIEW_URL OUTPUT_DIR
 ```
+
+
+## Through the Highfold Ice Gallery
+
+The gallery is a 132 m through-tunnel beneath a Highfold ridge, with
+a terrain-cut opening at each end. Foot height and wall collision
+change only for a player on the covered route; the ridge above
+remains walkable. Open `?entry=highfold-ice-entry` to approach on foot.
+The survey includes the entrance, but it does not teleport you.
+The natural shell, lamps and hanging ice are reproducible procedural
+source rather than downloaded scenery.
+
+```sh
+node demos/infinite-frontier/highfold-ice-gallery-test.mjs
+node demos/infinite-frontier/capture-highfold-ice-gallery.mjs LOCAL_REVIEW_URL OUTPUT_DIR
+```

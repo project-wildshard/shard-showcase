@@ -1,3 +1,4 @@
+import {iceSurfaceCut} from './highfold-ice-route.mjs';
 import * as T from 'three';
 import {TILE,SEED,hash,noise,land,renderedHeight} from './world.mjs';
 import {climate} from './frontier-climate.mjs';
@@ -14,6 +15,7 @@ export function makeRegionFormations(cx,cz,n,sample=null){
   if(Math.hypot(x+160,z+345)<1500)continue;
   const relief=land(x,z),c=climate(x,z,relief),y=ground(x,z);
   if(y<11||Math.abs(relief.y-y)>8.9)continue;
+  if(iceSurfaceCut(x,z,y))continue;
   const delta=Math.max(...[[1,0],[-1,0],[0,1],[0,-1]].map(([a,b])=>Math.abs(y-ground(x+a*3,z+b*3))));
   if(delta>3.45)continue;
   const red=c.w[1]>.34&&s>.53,ice=c.w[0]>.48&&s>.82,wet=c.w[2]>.62&&s>.83;
