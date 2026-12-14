@@ -1,0 +1,18 @@
+import * as T from 'three';
+import {readFile} from 'node:fs/promises';
+import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
+globalThis.self=globalThis;
+const l=new GLTFLoader().register(()=>({name:'native geometry',loadTexture:()=>Promise.resolve(new T.Texture())}));
+const p=await readFile(process.argv[2]??new URL('../baseline/range-landscape-WIP.glb',import.meta.url));
+const b=(await l.parseAsync(p.buffer.slice(p.byteOffset,p.byteOffset+p.byteLength),'')).scene;
+b.updateMatrixWorld(true);
+import assert from 'node:assert/strict';
+import {buildHoverYardEastWorklanes} from './hover-yard-east-worklanes.mjs';
+const floor=b.getObjectByName('zone_paving_precise_footprint_and_Park_Gate_route'),g=floor.geometry,m=floor.material;
+const r=buildHoverYardEastWorklanes(b);
+assert(r.receipt.nativeTravelGeometryUnchanged&&r.receipt.addedColliders===0&&r.receipt.addedDraws===0);
+assert.equal(floor.geometry,g);assert.notEqual(floor.material,m);
+const sh={vertexShader:'',fragmentShader:'#include <metalnessmap_fragment>'};floor.material.onBeforeCompile(sh);
+assert(sh.fragmentShader.includes('hweN'));
+r.toggle(false);assert.equal(floor.material,m);r.toggle(true);assert.notEqual(floor.material,m);
+console.log(JSON.stringify(r.receipt));

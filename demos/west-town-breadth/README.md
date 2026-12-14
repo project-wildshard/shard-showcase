@@ -3488,3 +3488,6 @@ Add `&park-propagation-yards` together with `&park-conservatory&park-conservator
 
 ### Park conservatory and working grounds
 Add `&park-rain-glass` together with `&park-conservatory`. Angled, pane-specific reflections, paired copper gutters and two seated outlets keep all 29 original panes and door geometry.
+
+### Park Hover yard working courts
+Add `&hover-yard-east-worklanes`. Replaces the eastern blank slab with packed ground, service setts and muted lane enamel. Existing geometry, run-up signs, positions and ride shapes are untouched.

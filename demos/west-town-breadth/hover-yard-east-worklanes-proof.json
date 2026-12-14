@@ -1,0 +1,59 @@
+{
+  "scope": "Matched same-camera, same-runtime aesthetic preview; no deployed version.",
+  "geometry": {
+    "sceneryOnly": true,
+    "nativeTravelGeometryUnchanged": true,
+    "originalYardWidth": 134,
+    "originalYardDepth": 122,
+    "finishedRoles": {
+      "surface": 1,
+      "track": 12,
+      "mark": 6,
+      "enamel": 6
+    },
+    "protectedRampParts": 18,
+    "threeNativeRideRunups": true,
+    "addedColliders": 0,
+    "addedDraws": 0
+  },
+  "browser": {
+    "sceneryOnly": true,
+    "nativeTravelGeometryUnchanged": true,
+    "originalYardWidth": 134,
+    "originalYardDepth": 122,
+    "finishedRoles": {
+      "surface": 1,
+      "track": 12,
+      "mark": 6,
+      "enamel": 6
+    },
+    "protectedRampParts": 18,
+    "threeNativeRideRunups": true,
+    "addedColliders": 0,
+    "addedDraws": 0
+  },
+  "nativeRouteSamples": 1929,
+  "nativeSamplesChanged": false,
+  "frames": {
+    "arrival-from-park-nursery.png": {
+      "before": "e6ea36b4477a9f5c393993fa1559bf7540e250e3b77ea43523d97b1ea7c4dc7c",
+      "after": "02ddc8a01696a13c4d4466b2e789c6aa8ae3e436d0587fc26a3589e8976d8347",
+      "changedPixelsOverSixRGB": 243024
+    },
+    "course-and-nursery-overlook.png": {
+      "before": "0335cc99816626b1cb147c561d633f0fde12925e34d44787b0b0be437bb65ae5",
+      "after": "147dd91067e90884474681f39c4aba79a340e4e22ced05f2957ae3c6591affc6",
+      "changedPixelsOverSixRGB": 232865
+    },
+    "painted-ramp-and-edge.png": {
+      "before": "547514315bf50d63793dd55ab90b24c42c07eb3a54e744d64ad5214f9daaa48f",
+      "after": "c8bd7f2a07c6ec4b9b03c0275d7a9cfb8b23f372aeeacc6b52d914ee086f84ec",
+      "changedPixelsOverSixRGB": 212243
+    },
+    "practice-lane.png": {
+      "before": "bdbec33fb85b94d1735e5e20384e81c3f8db3c98821e6c51c5e9782faff7d483",
+      "after": "abe9027e52b3b6ae6c15ef132869a14288ae805a059d4866f59848551d98b6bd",
+      "changedPixelsOverSixRGB": 234960
+    }
+  }
+}
