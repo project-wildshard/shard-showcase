@@ -1117,3 +1117,15 @@ saved the gallery as an atlas destination.
 node demos/infinite-frontier/cinder-basin-traverse-test.mjs
 node demos/infinite-frontier/capture-cinder-rim-traverse.mjs LOCAL_REVIEW_URL OUTPUT_DIR
 ```
+
+## Cinder vapour
+
+Ten ground-seated sources carry eighty layers of slowly drifting
+vapour. The plumes are an atmospheric effect, not part of player
+collision. Matching native views show the gallery with and without
+the effect at the same camera location.
+
+```sh
+node demos/infinite-frontier/cinder-basin-vapour-test.mjs
+node demos/infinite-frontier/capture-cinder-vapour.mjs LOCAL_REVIEW_URL OUTPUT_DIR
+```
