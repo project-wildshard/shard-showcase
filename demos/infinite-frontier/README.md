@@ -97,3 +97,18 @@ a water simulation, modify the terrain, or define player damage.
 node demos/infinite-frontier/rainwood-cascade-test.mjs
 node demos/infinite-frontier/capture-rainwood-cascade.mjs LOCAL_REVIEW_URL_WITH_QUERY OUTPUT_DIR
 ```
+
+
+## Rooted woodland and terrain material
+
+Branch and leaf meshes are generated once per species and LOD, then
+instanced in streamed tiles. Tree bases use the drawn terrain triangles,
+not the continuous height function. Trees are currently scenery, not
+collision meshes. The terrain material uses slope and world-space detail
+to break up repetitive cliff banding; no terrain heights were changed.
+
+```sh
+node demos/infinite-frontier/frontier-woodlands-test.mjs
+node demos/infinite-frontier/frontier-lithology-test.mjs
+node demos/infinite-frontier/capture-frontier-woodlands.mjs LOCAL_REVIEW_URL OUTPUT_DIR
+```

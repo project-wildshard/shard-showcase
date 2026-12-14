@@ -1,0 +1,51 @@
+// Terrain uses a world-space geological texture. Height variations decide
+// the rock profile; this material supplies strata, fracture, soil grain and
+// a localized wet-rock face beside the rainwood watercourses.
+export function coatFrontierLithology(m,origin){
+ m.onBeforeCompile=s=>{
+  s.uniforms.frontierOrigin={value:origin};
+  s.vertexShader='uniform vec2 frontierOrigin; varying vec3 pFrontier;\n'+s.vertexShader.replace('#include <worldpos_vertex>',
+   '#include <worldpos_vertex>\n pFrontier=(modelMatrix*vec4(transformed,1.)).xyz+vec3(frontierOrigin.x,0.,frontierOrigin.y);');
+  s.fragmentShader=`varying vec3 pFrontier;
+   float lsH(vec2 q){vec3 p=fract(q.xyx*vec3(.1037,.1079,.11369));p+=dot(p,p.zxy+31.23);return fract((p.x+p.y)*p.z);}
+   float lsN(vec2 q){vec2 i=floor(q),u=fract(q);u=u*u*(3.-2.*u);return mix(mix(lsH(i),lsH(i+vec2(1.,0.)),u.x),mix(lsH(i+vec2(0.,1.)),lsH(i+1.),u.x),u.y);}
+   float fBm(vec2 p){return .54*lsN(p)+.27*lsN(p*2.13+vec2(17.2,-9.7))+.13*lsN(p*4.37+63.)+.06*lsN(p*9.14-3.1);}
+   vec2 planeProj(vec3 p,vec3 n){
+    vec2 a=p.zy,b=p.xy;
+    return mix(a,b,abs(n.z)/(abs(n.x)+abs(n.z)+.0001));
+   }
+  `+s.fragmentShader.replace('#include <normal_fragment_begin>',`
+   #include <normal_fragment_begin>
+   {
+    vec3 p=pFrontier;
+    vec3 dx=dFdx(p),dy=dFdy(p),n=normalize(cross(dx,dy));
+    float pw=max(length(dx),length(dy));
+    float slope=1.-smoothstep(.49,.86,abs(n.y));
+    vec2 xz=p.xz;
+    vec2 slab=planeProj(p,n);
+    vec2 warp=vec2(fBm(slab*.016+12.),fBm(slab*.022-37.));
+    float stone=fBm(slab*vec2(.147,.083)+warp*2.7);
+    float plate=fBm(slab*vec2(.045,.056)+warp*6.0);
+    float streak=fBm(slab*vec2(.078,.28)+warp*.75);
+    float layer=.5+.5*sin(p.y*.424+p.x*.043-p.z*.051+warp.x*6.8+plate*2.7);
+    float fractured=smoothstep(.56,.87,layer)*smoothstep(.26,.69,stone)*(.20+.80*streak);
+    float horizontal=fBm(xz*.040),grain=fBm(xz*vec2(.88,1.14));
+    float powder=(lsN(xz*8.3)-.5)*(1.-smoothstep(.06,.51,pw));
+    float pitting=(lsN(slab*1.63)-.5)*(1.-smoothstep(.25,2.75,pw));
+    float damp=smoothstep(2540.,3150.,p.z)*(1.-smoothstep(3720.,4280.,p.z))*(1.-smoothstep(90.,155.,p.y));
+    float mineral=slope*(.49+.36*plate+.15*fractured);
+    vec3 dark=mix(vec3(.136,.127,.105),vec3(.116,.144,.123),damp);
+    vec3 beige=mix(vec3(.341,.314,.271),vec3(.337,.366,.285),damp*.68);
+    vec3 rock=mix(dark,beige,.26+.62*stone+.20*fractured);
+    rock*=.83+.38*plate+.27*pitting;
+    float moss=horizontal*smoothstep(.44,.75,abs(n.y))*(.42+.55*damp);
+    vec3 soil=diffuseColor.rgb*(.79+.34*horizontal+.23*grain+.24*powder);
+    soil=mix(soil,soil*vec3(.72,.94,.69),moss*.47);
+    diffuseColor.rgb=mix(soil,rock,mineral);
+    roughnessFactor=mix(roughnessFactor,clamp(.94-.18*damp*slope+.12*pitting,.68,.99),.85);
+   }
+  `);
+ };
+ m.customProgramCacheKey=()=>'frontier-triplanar-lithology-3';
+ return m;
+}

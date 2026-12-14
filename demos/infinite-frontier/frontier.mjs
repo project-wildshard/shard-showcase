@@ -1,4 +1,6 @@
+import {coatFrontierLithology} from './frontier-lithology.mjs';
 import * as T from 'three';
+import {growFrontierWoodland} from './frontier-woodlands.mjs';
 import {buildRainwoodCascade} from './rainwood-cascade.mjs';
 import {sailStep,makeSurveySail} from './survey-sail.mjs';
 import {createBridgewatchOutpost,outpostCanAdvance,outpostEntry,fire} from './bridgewatch-outpost.mjs';
@@ -7,7 +9,7 @@ import {climate} from './frontier-climate.mjs';
 import {coverGorgeChunk} from './gorge-ground-cover.mjs';
 import {rampY,bridgeEntry,bridgeCanAdvance,HALF_ROUTE,RAMP} from "./wayfarer-traversal.mjs";
 import {createWayfarerArches,ford} from './wayfarer-arches.mjs';
-import {TILE,WATER,SPAWN,windowPlan,land,height,tileHeight,renderedHeight,treeSeeds,move,noise,clip,mix} from './world.mjs';
+import {TILE,WATER,SPAWN,windowPlan,land,height,tileHeight,renderedHeight,move,noise,clip,mix} from './world.mjs';
 
 const renderer=new T.WebGLRenderer({antialias:true,preserveDrawingBuffer:true});
 renderer.setSize(innerWidth,innerHeight);renderer.setPixelRatio(Math.min(devicePixelRatio,1.5));
@@ -39,28 +41,7 @@ for(const [a,b] of [[ford.west-RAMP,ford.west],[ford.east,ford.east+RAMP]]){
  const ramp=new T.Mesh(g,rampSurface);ramp.receiveShadow=true;liveWorld.add(ramp);
 }
 const material=new T.MeshStandardMaterial({vertexColors:true,roughness:.93});
-material.onBeforeCompile=(s)=>{
- s.uniforms.frontierOrigin={value:offset};
- s.vertexShader='uniform vec2 frontierOrigin; varying vec3 pFrontier;\n'+s.vertexShader.replace('#include <worldpos_vertex>',
- '#include <worldpos_vertex>\n pFrontier=(modelMatrix*vec4(transformed,1.)).xyz+vec3(frontierOrigin.x,0.,frontierOrigin.y);');
- s.fragmentShader=`varying vec3 pFrontier;
- float ftHash(vec2 p){vec3 q=fract(p.xyx*vec3(.1131,.1073,.1171));q+=dot(q,q.yzx+21.31);return fract((q.x+q.y)*q.z);}
- float ftN(vec2 q){vec2 a=floor(q),p=fract(q);p=p*p*(3.-2.*p);return mix(mix(ftHash(a),ftHash(a+vec2(1.,0.)),p.x),mix(ftHash(a+vec2(0.,1.)),ftHash(a+1.),p.x),p.y);}
- `+s.fragmentShader.replace('#include <normal_fragment_begin>',`
- #include <normal_fragment_begin>
- {
- vec3 p=pFrontier;vec2 t=p.xz;
- vec3 plane=normalize(cross(dFdx(p),dFdy(p)));
- float rock=1.-smoothstep(.39,.80,abs(plane.y));
- float rooms=ftN(t*.034),strata=ftN(vec2(p.x*.14+p.z*.07,p.y*.19));
- float rib=smoothstep(.44,.81,.5+.5*sin(p.y*.88+p.x*.098+2.9*rooms));
- float mineral=rock*(.26+.35*strata+.23*rib);
- float pix=max(length(dFdx(t)),length(dFdy(t)));
- float grain=(ftN(t*1.9)-.5)*(1.-smoothstep(.36,1.8,pix));
- diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.305,.296,.262),mineral)*(.81+.35*rooms+.33*grain);
- }`);
-};
-material.customProgramCacheKey=()=>'frontier-local-rock-1';
+coatFrontierLithology(material,offset);
 const frost=new T.Color('#b5c0bd'),ochre=new T.Color('#a26e44'),moss=new T.Color('#3d694d');
 const low=new T.Color('#49633d'),lush=new T.Color('#52754b'),dry=new T.Color('#92845c'),stone=new T.Color('#938d75'),high=new T.Color('#b5ad93'),shore=new T.Color('#797762');
 function ground(cx,cz,n){
@@ -86,42 +67,6 @@ function ground(cx,cz,n){
  g.computeBoundingSphere();
  const mesh=new T.Mesh(g,material);mesh.receiveShadow=true;return mesh;
 }
-const bark=new T.MeshStandardMaterial({color:'#5a4734',roughness:.94}),leaf=[
- new T.MeshStandardMaterial({color:'#3d5839',roughness:.87}),
- new T.MeshStandardMaterial({color:'#68723c',roughness:.87}),
- new T.MeshStandardMaterial({color:'#2e503d',roughness:.9})];
-const stem=new T.CylinderGeometry(.039,.087,1,7).translate(0,.5,0);
-function crown(seed){
- const g=new T.IcosahedronGeometry(1,2),p=g.attributes.position;
- for(let i=0;i<p.count;i++){
-  const x=p.getX(i),y=p.getY(i),z=p.getZ(i);
-  const f=.88+.19*noise(13*x+y*5.4+seed,14*z+2.4*y,SEED_ART+seed);
-  p.setXYZ(i,x*f,y*f,z*f);
- }
- g.computeVertexNormals();return g;
-}
-const SEED_ART=289731;
-const shapes=[crown(1),crown(2),crown(3)],m=new T.Matrix4(),q=new T.Quaternion(),v=new T.Vector3(),s=new T.Vector3();
-function makeVeg(cx,cz,r,nSeg){
- const p=treeSeeds(cx,cz).filter(a=>{const c=climate(a.x,a.z);return c.w[0]<.40&&c.w[1]<.52;});
- const group=new T.Group();
- if(!p.length)return group;
- const trunks=new T.InstancedMesh(stem,bark,p.length);
- const lobes=shapes.map((shape,k)=>new T.InstancedMesh(shape,leaf[k],p.length*(r<=2?3:1)));
- const n=[0,0,0];
- for(const [i,a] of p.entries()){
-  const x=a.x-cx*TILE,z=a.z-cz*TILE,h=a.scale,north=a.kind===1,rot=a.rot;
-  const root=renderedHeight(cx,cz,a.x,a.z,nSeg);
-  q.setFromAxisAngle(v.set(0,1,0),rot);
-  trunks.setMatrixAt(i,m.compose(v.set(x,root-.4,z),q,s.set(h*.55,h*.75,h*.55)));
-  for(let w=0;w<3;w++)for(let k=0;k<(r<=2?3:1);k++){
-   const t=(k*.666+w*.333)*Math.PI*2+rot,shift=(w===2?.09:.155)*h*(k===0?.67:1),radius=h*(north?.225:.267)*(w===2?.71:1)-k*.055;
-   lobes[w].setMatrixAt(n[w]++,m.compose(v.set(x+Math.cos(t)*shift,root+h*(.54+.127*w)+k*h*.030,z+Math.sin(t)*shift),q,s.set(radius*1.08,radius*(north?1.31:.68),radius)));
-  }
- }
- group.add(trunks,...lobes);return group;
-}
-
 const water=new T.Mesh(new T.PlaneGeometry(TILE*13,TILE*13).rotateX(-Math.PI/2),new T.ShaderMaterial({
  uniforms:{clock:{value:0},origin:{value:offset},fogColor:{value:new T.Color('#98afba')}},
  vertexShader:`varying vec3 surf; void main(){vec4 q=modelMatrix*vec4(position,1.);surf=q.xyz;gl_Position=projectionMatrix*viewMatrix*q;}`,
@@ -189,12 +134,12 @@ function stream(force=false){
  for(const a of p.tiles){
   if(tiles.has(a.key))continue;
   const group=new T.Group(),mesh=ground(a.x,a.z,a.n);
-  group.position.set(a.x*TILE,0,a.z*TILE);group.add(mesh,makeVeg(a.x,a.z,a.ring,a.n));
+  group.position.set(a.x*TILE,0,a.z*TILE);const woodland=growFrontierWoodland(a.x,a.z,a.n,a.ring);group.add(mesh,woodland.root);
   const detailed=a.ring<=1,detail=detailed?coverGorgeChunk(a.x,a.z,a.n):null;
   if(detail&&(detail.tufts||detail.slabs))group.add(detail.mesh);
   const formed=a.ring<=3,forms=formed?makeRegionFormations(a.x,a.z,a.n):null;
   if(forms)group.add(forms.mesh);
-  liveWorld.add(group);tiles.set(a.key,{group,mesh,n:a.n,detailed,detail,formed,forms});newChunks++;
+  liveWorld.add(group);tiles.set(a.key,{group,mesh,n:a.n,detailed,detail,formed,forms,woodland});newChunks++;
  }
 }
 function look(){
@@ -256,7 +201,7 @@ function frame(now){
  requestAnimationFrame(frame);
 }
 stream(true);look();renderer.render(scene,camera);
-window.frontierState=()=>({player:{...state},region:climate(state.x,state.z).name,active,travelMode:flying?'survey sail':'walking',liveChunks:tiles.size,residentSpanMetres:11*TILE,vegetationTufts:[...tiles.values()].reduce((a,v)=>a+(v.detail?.tufts??0),0),formations:[...tiles.values()].reduce((a,v)=>{a.hoodoos+=v.forms?.hoodoos??0;a.moraines+=v.forms?.moraines??0;a.karst+=v.forms?.karst??0;return a;},{hoodoos:0,moraines:0,karst:0}),
+window.frontierState=()=>({player:{...state},region:climate(state.x,state.z).name,active,travelMode:flying?'survey sail':'walking',liveChunks:tiles.size,residentSpanMetres:11*TILE,rootedTrees:[...tiles.values()].reduce((a,v)=>a+v.woodland.total,0),vegetationTufts:[...tiles.values()].reduce((a,v)=>a+(v.detail?.tufts??0),0),formations:[...tiles.values()].reduce((a,v)=>{a.hoodoos+=v.forms?.hoodoos??0;a.moraines+=v.forms?.moraines??0;a.karst+=v.forms?.karst??0;return a;},{hoodoos:0,moraines:0,karst:0}),
  waystationRecorded:discovered,hearthDistance:Math.hypot(state.x-fire.x,state.z-fire.z),outpost:outpost.receipt,cascade:cascade.receipt,entry:mode==='bridgewatch'?'Bridgewatch Hollow':crossing?'West approach to the arches':vista?'Wayfarer overlook':'Original frontier field',landmark:{...wayfarer.receipt,sceneryOnly:false,crossingIntegrated:true},visitedChunks:[...seen],origin:[offset.x,offset.y],created:newChunks,disposed:gone,fpsTriangles:renderer.info.render.triangles});
 document.documentElement.dataset.ready='true';
 requestAnimationFrame(frame);
