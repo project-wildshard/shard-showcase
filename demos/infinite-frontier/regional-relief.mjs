@@ -1,3 +1,4 @@
+import {whitecrownThermalRelief} from './whitecrown-thermal-field.mjs';
 import {blackglassHeight} from './blackglass-coast.mjs';
 // Regional landform profiles blend into the surrounding seeded heightfield.
 // None of the masks reaches the original Wayfarer play-test coordinates.
@@ -28,5 +29,5 @@ export function regionalRelief(x,z,y,noise){
   const wetland=1.-sm(60,255,Math.abs(x-240-145*Math.sin(z*.00167)));
   next+=wet*(130*karst**1.8-28*wetland);
  }
- return blackglassHeight(x,z,next,noise);
+ return whitecrownThermalRelief(x,z,blackglassHeight(x,z,next,noise));
 }

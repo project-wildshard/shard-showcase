@@ -543,3 +543,15 @@ windbreak is open to the cascade; the side panels remain.
 node demos/infinite-frontier/rainwood-gorge-canopy-test.mjs
 node demos/infinite-frontier/capture-rainwood-gorge-canopy.mjs LOCAL_REVIEW_URL OUTPUT_DIR
 ```
+
+## Whitecrown Steam Terraces
+
+Three thermal pools are embedded in the native hillside at three
+different elevations. The surrounding benches remain walkable.
+Approach on the western bank and record the brass survey marker,
+or inspect the basin from `?entry=whitecrown-steam-vista`.
+
+```sh
+node demos/infinite-frontier/whitecrown-thermal-test.mjs
+node demos/infinite-frontier/capture-whitecrown-thermals.mjs LOCAL_REVIEW_URL OUTPUT_DIR
+```

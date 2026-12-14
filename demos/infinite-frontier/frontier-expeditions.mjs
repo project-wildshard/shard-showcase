@@ -11,6 +11,8 @@ export const expeditions=[
  {id:'highfold-underpass',title:'Beneath Highfold',brief:'Find the way through the glacier rather than climbing over it.',goals:[
    {id:'highfold-through',name:'Walk through the Highfold Ice Gallery',hint:'The path begins at the snowy entrance and exits on the far side.',mark:mark('highfold-ice-gallery')},
   ]},
+ {id:'whitecrown-steam',title:'The Warm Side of Winter',brief:'Follow the snowy bench past three rising mineral baths.',
+  goals:[{id:'whitecrown-thermals-recorded',name:'Record Whitecrown’s steam terraces',hint:'Stay on the western bank and press E at the brass survey marker.',mark:mark('whitecrown-thermals')}]},
  {id:'up-to-skyshard',title:'Above the Clouds',brief:'Fly to the floating shelf and find its archway.',
   goals:[{id:'skyshard-recorded',name:'Record Skyshard Reach',hint:'Raise the survey sail and land from above. The marker stands beside the open arch.',mark:mark('skyshard-reach')}]},
  {id:'rainwood-contours',title:'Across Rainwood',brief:'Follow the contours from the suspended bridge to Fogroot.',
