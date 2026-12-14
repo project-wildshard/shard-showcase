@@ -401,3 +401,18 @@ and `?entry=brasswater-ridge` are inspection seats.
 node demos/infinite-frontier/brasswater-basin-test.mjs
 node demos/infinite-frontier/capture-brasswater-oasis.mjs LOCAL_REVIEW_URL OUTPUT_DIR
 ```
+
+
+## Brasswater Spring Court
+
+Open `?entry=brasswater-spring` on the desert side of the four
+suspended awnings. Walk through the court to the brass wheel and
+press **E** to wake the fountain. This is an animated spring, not
+a fluid simulation. The terraced path goes to the shoreline, and
+the expedition journal recognizes using the wheel. The state is
+stored in the current browser.
+
+```sh
+node demos/infinite-frontier/brasswater-spring-court-test.mjs
+node demos/infinite-frontier/capture-brasswater-spring-court.mjs LOCAL_REVIEW_URL OUTPUT_DIR
+```
