@@ -1325,3 +1325,11 @@ Board from the west trade pier with F, steer and throttle across the live shallo
 ```sh
 node demos/infinite-frontier/capture-saltglass-skiff-crossing.mjs LOCAL_REVIEW_URL OUTPUT_DIR
 ```
+
+## Ivory Gorge stone light
+
+Directional daylight grazes the exposed strata against a cooler sky and shadow fill. The regional shadow offset reduces ground self-shadow risk on the low-angle rock faces. Compare the unchanged camera with `ivoryLight=legacy`; this edit does not alter geometry or collision.
+
+```sh
+node demos/infinite-frontier/capture-ivory-gorge-stone-light.mjs LOCAL_REVIEW_URL OUTPUT_DIR
+```

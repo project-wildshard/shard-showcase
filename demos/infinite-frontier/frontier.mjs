@@ -7,7 +7,7 @@ import {observatory,ivoryObservatoryClear,buildIvoryObservatory} from './ivory-r
 import {ivoryGorgeRimPath,ivoryRimEntry,ivoryRimTracker} from './ivory-gorge-rim-path.mjs';
 import {buildIvoryRimMarks} from './ivory-gorge-rim-marks.mjs';
 import {coatIvoryGorge} from './ivory-gorge-look.mjs';
-import {ivoryGorgeEntry,ivoryGorgeSeat} from './ivory-gorge-field.mjs';
+import {IVORY,ivoryGorgeEntry,ivoryGorgeSeat} from './ivory-gorge-field.mjs';
 import {buildCinderKilnQuarter,cinderKilnsClear} from './cinder-kiln-quarter.mjs';
 import {stillreedBankRoute,stillreedBankEntry} from './stillreed-bank-route.mjs';
 import {makeStillreedBankRoute} from './stillreed-bank-route-look.mjs';
@@ -709,6 +709,7 @@ function stream(force=false){
  const ochreLight=ochreFoldWeight(state.x,state.z)>.52;
  const russet=locationOptions.get('russetLight')==='neutral'?0:russetLightStrength(state.x,state.z);
  const afterRain=locationOptions.get('stillreedLight')==='legacy'?0:stillreedBasin;
+ const ivoryLight=locationOptions.get('ivoryLight')==='legacy'?0:1-smoothTerrain(1540,2690,Math.hypot(state.x-IVORY.x,state.z-IVORY.z));
  const ashLight=locationOptions.get('cinderLight')==='legacy'?0:1-smoothTerrain(660,1540,Math.hypot(state.x-33319,state.z+62790));
  if(ochreLight){
   sun.target.position.set(state.x-offset.x,state.y,state.z-offset.y);
@@ -792,12 +793,23 @@ function stream(force=false){
   const d=sun.position.clone().sub(sun.target.position);
   d.lerp(new T.Vector3(330,123,-184),ashLight*.91);sun.position.copy(sun.target.position).add(d);
  }
- sun.shadow.normalBias=canFollowShadow(state.x,state.z)?.12:.26;
+ if(ivoryLight>.002&&!(blueHour&&!legacyWeather)){
+  const d=sun.position.clone().sub(sun.target.position);
+  d.lerp(new T.Vector3(268,212,-348),ivoryLight*.93);
+  sun.position.copy(sun.target.position).add(d);
+  sun.color.lerp(new T.Color('#ffe1bb'),ivoryLight*.86);sun.intensity+=.44*ivoryLight;
+  skyFill.color.lerp(new T.Color('#9eacc5'),ivoryLight*.91);
+  skyFill.groundColor.lerp(new T.Color('#837968'),ivoryLight*.74);
+  skyFill.intensity-=.59*ivoryLight;
+  scene.fog.density=.00058-.000164*ivoryLight;
+ }
+ sun.shadow.bias=-.00024-ivoryLight*.00031;
+ sun.shadow.normalBias=(canFollowShadow(state.x,state.z)?.12:.26)+ivoryLight*.18;
  centerOuterShadow(true);
  if(!legacyWeather){
   weatherDirection.copy(sun.position).sub(sun.target.position);
   const r=skyRange<1350&&state.y>192?'Skyshard Reach':skyrimeStrength(state.x,state.z)>.62?'Highfold Peaks':climate(state.x,state.z).name;
-  const palette=weatherFor(r,{coast:coastal>.32,lateCoast,oasis:oasis>.32,fold:foldRange<860,rift:rift>.2,fen:fen>.2,desert:windRange<840,blueHour,russet:russet>.57,fenbreak:afterRain>.36,ashlight:ashLight>.48});
+  const palette=weatherFor(r,{coast:coastal>.32,lateCoast,oasis:oasis>.32,fold:foldRange<860,rift:rift>.2,fen:fen>.2,desert:windRange<840,blueHour,russet:russet>.57,fenbreak:afterRain>.36,ashlight:ashLight>.48,dolomite:ivoryLight>.51});
   weatherSky.setLook(palette,weatherDirection);
  }
  renderer.shadowMap.needsUpdate=true;
