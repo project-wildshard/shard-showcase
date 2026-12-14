@@ -1301,3 +1301,11 @@ Two asymmetric gullies break the long, regular walls. The measured cuts are 46 m
 ```sh
 node demos/infinite-frontier/capture-ivory-gorge-tributaries.mjs LOCAL_REVIEW_URL OUTPUT_DIR
 ```
+
+## Saltglass Archipelago
+
+Twelve overlapping tidal banks form a playable littoral far to the southeast. Depth and shoal color come from the same seeded terrain, built off the render thread. The central 10.89 km² survey contains dry dunes, sandy collars and tidal channels; the other regions retain their terrain.
+
+```sh
+node demos/infinite-frontier/capture-saltglass-archipelago.mjs LOCAL_REVIEW_URL OUTPUT_DIR
+```
