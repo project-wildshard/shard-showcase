@@ -76,3 +76,12 @@ a local discovery interaction, not a server-side save or a quest system.
 node demos/infinite-frontier/bridgewatch-outpost-test.mjs
 node demos/infinite-frontier/capture-bridgewatch-discovery.mjs LOCAL_REVIEW_URL_WITH_QUERY OUTPUT_DIR
 ```
+
+## Long-distance survey sail
+
+Press G while exploring to raise or stow the survey sail. Use the same
+steering, Space to climb, C to descend, and Shift to boost. This is an
+explicit prototype travel mode, not a claim about final travel speed.
+It moves the player and native camera continuously and streams the same
+world underfoot. It does not warp between loading screens or override
+the terrain to open a preset corridor.
