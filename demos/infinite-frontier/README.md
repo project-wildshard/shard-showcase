@@ -236,3 +236,18 @@ canopy photographs use existing terrain and player seats.
 node demos/infinite-frontier/fogroot-needle-cards-test.mjs
 node demos/infinite-frontier/capture-fogroot-canopy-study.mjs LOCAL_REVIEW_URL OUTPUT_DIR
 ```
+
+
+## Wayfarer to Blackglass, without a jump cut
+
+The reproducible desktop browser traversal starts at the ordinary
+Frontier spawn, marks Blackglass on the survey, and then flies there
+using standard keyboard and pointer inputs. It stops within 150 m
+of the signal. On the recorded run, distance to the signal fell by
+13.17 km, with 121 resident chunks and 920 distinct streamed terrain
+cells across the trip. The latter is coverage loaded, not distance
+walked or an amount of finished authored art.
+
+```sh
+node demos/infinite-frontier/capture-wayfarer-to-blackglass.mjs LOCAL_REVIEW_URL OUTPUT_DIR
+```
