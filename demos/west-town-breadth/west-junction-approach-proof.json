@@ -1,0 +1,154 @@
+{
+  "scope": "Staged eye-height walk and paired art-review views; not deployed and not a player physics claim.",
+  "native": {
+    "route": {
+      "mode": "continuous staged eye-height camera, not a player-physics test",
+      "length": 45.38,
+      "nativeFloorSamples": 208,
+      "lowestFloor": 0,
+      "highestFloor": 0,
+      "largestNativeStep": 0,
+      "eyeHeight": 1.69,
+      "chapterCount": 6
+    },
+    "corridor": {
+      "samples": 760,
+      "rays": 4530,
+      "solidObstructions": 0,
+      "decorativeKneeHeightLeafContacts": 1,
+      "width": 1.44,
+      "stageOnly": true
+    },
+    "plants": {
+      "sceneryOnly": true,
+      "originalFloorUnchanged": true,
+      "collidersAdded": 0,
+      "greenery": 224,
+      "treeSeats": 32,
+      "sampledSafePositions": 3520,
+      "nativeMeshBarriers": 311,
+      "subareas": [
+        {
+          "id": 11,
+          "faces": 1512,
+          "trees": 9,
+          "rootedNearOriginalGrade": true,
+          "maxDesignRise": 2.65
+        },
+        {
+          "id": 31,
+          "faces": 1492,
+          "trees": 6,
+          "rootedNearOriginalGrade": true,
+          "maxDesignRise": 1.15
+        },
+        {
+          "id": 47,
+          "faces": 1512,
+          "trees": 9,
+          "rootedNearOriginalGrade": true,
+          "maxDesignRise": 3.08
+        },
+        {
+          "id": 79,
+          "faces": 1508,
+          "trees": 8,
+          "rootedNearOriginalGrade": true,
+          "maxDesignRise": 1.72
+        }
+      ],
+      "drawBatches": 9
+    },
+    "materials": {
+      "nativeGeometryUnchanged": true,
+      "roadRestoredToOriginalWhenOff": true,
+      "addedDrawCalls": 0,
+      "addedColliders": 0,
+      "roadWidth": 4,
+      "continuousDressedShoulderPoints": 6
+    }
+  },
+  "browser": {
+    "width": 840,
+    "height": 472,
+    "approach": {
+      "paving": {
+        "nativeGeometryUnchanged": true,
+        "roadRestoredToOriginalWhenOff": true,
+        "addedDrawCalls": 0,
+        "addedColliders": 0,
+        "roadWidth": 4,
+        "continuousDressedShoulderPoints": 6
+      },
+      "planting": {
+        "sceneryOnly": true,
+        "originalFloorUnchanged": true,
+        "collidersAdded": 0,
+        "greenery": 224,
+        "treeSeats": 32,
+        "sampledSafePositions": 3520,
+        "nativeMeshBarriers": 314,
+        "subareas": [
+          {
+            "id": 11,
+            "faces": 1512,
+            "trees": 9,
+            "rootedNearOriginalGrade": true,
+            "maxDesignRise": 2.65
+          },
+          {
+            "id": 31,
+            "faces": 1492,
+            "trees": 6,
+            "rootedNearOriginalGrade": true,
+            "maxDesignRise": 1.15
+          },
+          {
+            "id": 47,
+            "faces": 1512,
+            "trees": 9,
+            "rootedNearOriginalGrade": true,
+            "maxDesignRise": 3.08
+          },
+          {
+            "id": 79,
+            "faces": 1508,
+            "trees": 8,
+            "rootedNearOriginalGrade": true,
+            "maxDesignRise": 1.72
+          }
+        ],
+        "drawBatches": 9
+      },
+      "walk": {
+        "mode": "continuous staged eye-height camera, not a player-physics test",
+        "length": 45.38,
+        "nativeFloorSamples": 208,
+        "lowestFloor": 0,
+        "highestFloor": 0,
+        "largestNativeStep": 0,
+        "eyeHeight": 1.69,
+        "chapterCount": 6
+      }
+    },
+    "joined": 1929,
+    "missing": 0
+  },
+  "pairedDifferences": {
+    "across-both-yards": {
+      "visiblyChangedPixels": 20714
+    },
+    "end": {
+      "visiblyChangedPixels": 418
+    },
+    "entry": {
+      "visiblyChangedPixels": 76958
+    },
+    "from-bridge": {
+      "visiblyChangedPixels": 14322
+    },
+    "yards": {
+      "visiblyChangedPixels": 38989
+    }
+  }
+}
