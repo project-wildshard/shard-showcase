@@ -1,0 +1,41 @@
+{
+  "geometry": {
+    "sceneryOnly": true,
+    "scenicRidgeUnchanged": true,
+    "nativeBoundary": -245,
+    "rootedClumps": 339,
+    "coppiceZ": [
+      -306.86,
+      -249.47
+    ],
+    "drawBatches": 3,
+    "originalTreeMeshesUnchanged": true
+  },
+  "browser": {
+    "sceneryOnly": true,
+    "scenicRidgeUnchanged": true,
+    "nativeBoundary": -245,
+    "rootedClumps": 339,
+    "coppiceZ": [
+      -306.86,
+      -249.47
+    ],
+    "drawBatches": 3,
+    "originalTreeMeshesUnchanged": true
+  },
+  "routeSamples": 1929,
+  "frames": {
+    "before-northern-coppice-bands-north-foot.png": "8a476bff41f843ae94ed304c99c64035372519d7e938dae0fd98ac5685d8bc1d",
+    "after-northern-coppice-bands-north-foot.png": "4d6a44bf3b5f4e6b1d44cee6b768de4d551e2345bbd390ae0ebcfcccb403107d",
+    "before-northern-coppice-bands-coppice-saddle.png": "af5961fd05dcb6d65c953529529f0de35c14d6abdb2075d5194e7557c4807a41",
+    "after-northern-coppice-bands-coppice-saddle.png": "d48fd3020f21a1f3e89f234a1902083f8cbd27f114fa5395f9db4dc97aae8fa4",
+    "before-northern-coppice-bands-weathered-bank.png": "58a2e30e949d4a828d910c15c8639a29dcddbc40102dc3311844980843c99547",
+    "after-northern-coppice-bands-weathered-bank.png": "1581e122f168310c92a3681522cdeb0c62b35ebb58d079788067699e9676dd3f"
+  },
+  "comparison": "Same camera and original geometry; only ground finish and rooted vegetation on the original scenic ridge are toggled.",
+  "changedPixelsOverThreeRGB": {
+    "north-foot": 68128,
+    "coppice-saddle": 46828,
+    "weathered-bank": 92968
+  }
+}

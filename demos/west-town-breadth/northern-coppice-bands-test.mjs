@@ -1,0 +1,14 @@
+import * as T from 'three';
+import assert from 'node:assert/strict';
+import {readFile} from 'node:fs/promises';
+import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
+globalThis.self=globalThis;
+const bytes=await readFile(process.argv[2]??new URL('../baseline/range-landscape-WIP.glb',import.meta.url));
+const {scene:base}=await new GLTFLoader().register(()=>({name:'native bridge',loadTexture:()=>Promise.resolve(new T.Texture())})).parseAsync(bytes.buffer.slice(bytes.byteOffset,bytes.byteOffset+bytes.byteLength),'');
+import {buildNorthCourseSawtooth} from './north-course-sawtooth.mjs';
+import {buildNorthernCoppiceBands} from './northern-coppice-bands.mjs';
+const scene=new T.Scene();scene.add(base);
+const h=buildNorthCourseSawtooth(scene,base).root,rock=h.children.find(o=>!o.isInstancedMesh),g=rock.geometry,m=rock.material;
+const r=buildNorthernCoppiceBands(scene,base);assert(r.receipt.rootedClumps>260&&r.receipt.coppiceZ[1]<-249&&r.receipt.nativeBoundary===-245);assert(r.root.children.length===3&&g===rock.geometry);
+r.toggle(false);assert(!r.root.visible&&m===rock.material);
+console.log(JSON.stringify(r.receipt));

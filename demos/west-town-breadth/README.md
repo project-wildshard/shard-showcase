@@ -3344,3 +3344,8 @@ nine runoff pockets without touching the gate, galleries or falls.
 Add `&northern-ridge-fir-sprays` with `&north-course-sawtooth` to
 replace the rounded scenic crowns with individual fir sprays in three
 batches. The original stems, rooted transforms and native grove stay fixed.
+
+### Northern coppice bands
+Add `&northern-coppice-bands` with `&north-course-sawtooth` for weathered
+turf and grounded low shrubs beyond the original north edge. The existing
+fir stems, ridge geometry and course remain fixed.
