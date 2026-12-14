@@ -53,3 +53,9 @@ existing directional light, no added effects pass, and the same native path.
 
 Add `&east-road-watercatch-runnels` to see moving runoff in three fitted,
 off-road stone catchways. Native grade, road, and collision remain untouched.
+
+`?preset=shardbreak-ironwash-sidelight` combines the named East route,
+cliff gallery roofs, and the lower side sun. Pass this URL with the
+additional flag `&shardbreak-fixed-proof-shadow` to
+`capture-shardbreak-side-lit-walk.mjs` for the reproducible route capture.
+The fixed shadow flag stays opt-in and does not change gameplay by default.

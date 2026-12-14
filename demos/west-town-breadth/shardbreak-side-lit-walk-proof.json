@@ -1,0 +1,81 @@
+{
+  "nativePath": {
+    "sceneryCameraOnly": true,
+    "routeMeters": 87.23,
+    "sampledNativeFloorPositions": 1330,
+    "checkedGeometryRays": 7950,
+    "spanWidth": 2.42,
+    "originalGradeMaxStep": 0.0008,
+    "leafTouches": 0,
+    "testedStaticGroups": [
+      "aqueduct",
+      "native roads",
+      "forges",
+      "upper galleries",
+      "lower settling pools"
+    ],
+    "originalRouteUnchanged": true,
+    "starts": [
+      7.78,
+      1.35
+    ],
+    "endAtPassOnly": [
+      94.94,
+      0.67
+    ],
+    "chapters": [
+      "East Gate",
+      "Road past the forge terraces",
+      "Sightline into the aqueduct",
+      "East Ironwash and the valley",
+      "Under Braided Weir",
+      "Waterkeepers\u2019 steps above the road",
+      "Below the cliff galleries",
+      "Shardbreak Pass threshold"
+    ]
+  },
+  "signedSources": 1929,
+  "missingSources": 0,
+  "coveredGalleryRoofPanels": 284,
+  "lightingTreatment": "long-shadow",
+  "stillMatch": [
+    {
+      "progress": 0.11,
+      "medianRgbDelta": 1.0,
+      "shareUnder10of255": 0.9956
+    },
+    {
+      "progress": 0.28,
+      "medianRgbDelta": 1.0,
+      "shareUnder10of255": 0.9961
+    },
+    {
+      "progress": 0.43,
+      "medianRgbDelta": 1.0,
+      "shareUnder10of255": 0.9972
+    },
+    {
+      "progress": 0.65,
+      "medianRgbDelta": 1.0,
+      "shareUnder10of255": 0.9968
+    },
+    {
+      "progress": 0.82,
+      "medianRgbDelta": 1.0,
+      "shareUnder10of255": 0.9967
+    }
+  ],
+  "proofRecording": {
+    "nativeSamples": 128,
+    "size": [
+      800,
+      450
+    ],
+    "seconds": 16,
+    "decodedFrames": 384,
+    "displayFramesPerSecond": 24
+  },
+  "namedPresetMatchesTestedManualFlags": true,
+  "deviceFrameRateUnmeasured": true,
+  "shooterReleaseUnchanged": true
+}

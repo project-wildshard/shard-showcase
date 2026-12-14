@@ -16,6 +16,12 @@ const ironwash=resolveShardbreakRidgePreset(resolveWildshardWorkingDistricts('?p
 assert(ironwash.has('east-road-coppice-canopy')&&ironwash.has('east-road-shoulder-stonework')&&ironwash.has('braided-weir-weathered-masonry'));
 assert(ironwash.has('east-water-arch')&&ironwash.has('shardbreak-water-motion')&&!ironwash.has('arrival-play'));
 assert(!east.has('east-road-shoulder-stonework')&&!east.has('braided-weir-weathered-masonry'));
+const sided=resolveShardbreakRidgePreset(resolveWildshardWorkingDistricts('?preset=shardbreak-ironwash-sidelight'));
+const manual=resolveShardbreakRidgePreset(resolveWildshardWorkingDistricts('?preset=shardbreak-ironwash-reveal&shardbreak-gallery-weather-hoods&shardbreak-long-shadow-hour'));
+sided.sort();manual.sort();
+assert.equal(sided.toString(),manual.toString());
+assert(!sided.has('shardbreak-fixed-proof-shadow')&&sided.has('shardbreak-long-shadow-hour'));
+assert(!ironwash.has('shardbreak-long-shadow-hour'));
 const stable=resolveWildshardWorkingDistricts('?preset=north-stable-workgrounds&arrival-play');
 assert(stable.has('stable-play')&&stable.has('stable-curtain-frontages')&&stable.has('stable-shepherd-lane')&&!stable.has('arrival-play'));
 assert.throws(()=>resolveWildshardWorkingDistricts('?preset=north-stable-workgrounds&batch=bad'),/signed route/);
@@ -30,4 +36,4 @@ assert.throws(()=>resolveWildshardWorkingDistricts('?preset=range-exercise-groun
 const west=resolveWestJunctionPreset(resolveWildshardWorkingDistricts('?preset=west-junction'));
 assert(west.has('west-junction-review-walk')&&!west.has('east-valley-continuous-watershed'));
 assert.equal(resolveWildshardWorkingDistricts('?batch=west-envelopes&block-study=town-walk').size,2);
-console.log(JSON.stringify({districts:['shardbreak-ironwash-reveal','shardbreak-watershed','north-stable-workgrounds','north-oval-workgrounds','park-nursery-walk','west-junction','range-exercise-grounds','civic-market-reveal'],originalManualFlagsUntouched:true}));
+console.log(JSON.stringify({districts:['shardbreak-ironwash-sidelight','shardbreak-ironwash-reveal','shardbreak-watershed','north-stable-workgrounds','north-oval-workgrounds','park-nursery-walk','west-junction','range-exercise-grounds','civic-market-reveal'],originalManualFlagsUntouched:true}));
