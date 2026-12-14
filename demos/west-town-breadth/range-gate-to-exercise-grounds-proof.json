@@ -1,0 +1,168 @@
+{
+  "native": {
+    "mode": "staged eye-height Three.js camera; not a new playable route",
+    "meters": 98,
+    "chosenSourceSeat": 0,
+    "sourceGroundSamples": 1092,
+    "clearedSideAndCenterRays": 1092,
+    "rejectedRouteCandidates": 0,
+    "terrainChanged": false,
+    "collisionChanged": false,
+    "eyeHeight": 1.72,
+    "nativeSettsSeated": 0,
+    "largestNativeStep": 0,
+    "connectedHandoffs": 7
+  },
+  "browser": {
+    "viewport": {
+      "width": 900,
+      "height": 506
+    },
+    "walk": {
+      "mode": "staged eye-height Three.js camera; not a new playable route",
+      "meters": 98,
+      "chosenSourceSeat": 0,
+      "sourceGroundSamples": 1092,
+      "clearedSideAndCenterRays": 1092,
+      "rejectedRouteCandidates": 0,
+      "terrainChanged": false,
+      "collisionChanged": false,
+      "eyeHeight": 1.72,
+      "nativeSettsSeated": 1,
+      "largestNativeStep": 0.168,
+      "connectedHandoffs": 7
+    },
+    "joined": 1929,
+    "missing": 0,
+    "views": [
+      {
+        "eye": [
+          -36.2,
+          1.81308823979504,
+          52.4
+        ],
+        "aim": [
+          -36.8,
+          3.74,
+          66.4
+        ],
+        "fov": 64,
+        "key": "range-exercise-promenade",
+        "draws": 325,
+        "triangles": 824378
+      },
+      {
+        "eye": [
+          -36.17633316475135,
+          1.7490059224080994,
+          66.60929257421122
+        ],
+        "aim": [
+          -37.65847303206997,
+          2.9998350947521866,
+          79.32485422740524
+        ],
+        "fov": 64.25282434402332,
+        "key": "range-exercise-promenade",
+        "draws": 305,
+        "triangles": 738936
+      },
+      {
+        "eye": [
+          -37.46810777952835,
+          1.760487512644423,
+          83.59015669166807
+        ],
+        "aim": [
+          -47.483135843680024,
+          3.425028064319153,
+          107.6661469570527
+        ],
+        "fov": 66.16677060858946,
+        "key": "range-exercise-promenade",
+        "draws": 318,
+        "triangles": 656986
+      },
+      {
+        "eye": [
+          -40.02474978327836,
+          1.7390209122141471,
+          98.46174374275111
+        ],
+        "aim": [
+          -52.240288476562505,
+          3.115679760742187,
+          125.64988798828124
+        ],
+        "fov": 64.3557158203125,
+        "key": "range-exercise-promenade",
+        "draws": 285,
+        "triangles": 613344
+      },
+      {
+        "eye": [
+          -42.49620208796687,
+          1.7255700785645602,
+          111.65559237584613
+        ],
+        "aim": [
+          -55.30973936899863,
+          4.451042524005487,
+          158.73086419753088
+        ],
+        "fov": 65.86282578875172,
+        "key": "range-exercise-promenade",
+        "draws": 242,
+        "triangles": 485122
+      },
+      {
+        "eye": [
+          -44.14469549453869,
+          1.7382726814190155,
+          123.99009725155409
+        ],
+        "aim": [
+          -58.11677037037037,
+          6.012453518518519,
+          159.52034166666667
+        ],
+        "fov": 62.35403703703703,
+        "key": "range-exercise-promenade",
+        "draws": 237,
+        "triangles": 465666
+      },
+      {
+        "eye": [
+          -47.449619211956914,
+          1.7403316546992071,
+          135.87584573977344
+        ],
+        "aim": [
+          -59.438988937289395,
+          6.685911748171283,
+          163.72012854442343
+        ],
+        "fov": 63.79136023670584,
+        "key": "range-exercise-promenade",
+        "draws": 231,
+        "triangles": 388188
+      },
+      {
+        "eye": [
+          -50.700000000000024,
+          1.748000000864267,
+          148.90000000000003
+        ],
+        "aim": [
+          -61.3,
+          7.61,
+          171.1
+        ],
+        "fov": 67,
+        "key": "range-exercise-promenade",
+        "draws": 212,
+        "triangles": 223852
+      }
+    ]
+  }
+}
