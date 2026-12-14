@@ -1,0 +1,141 @@
+{
+  "signed": 1929,
+  "missing": 0,
+  "route": {
+    "sceneryCameraOnly": true,
+    "routeMeters": 87.23,
+    "sampledNativeFloorPositions": 1330,
+    "checkedGeometryRays": 7950,
+    "spanWidth": 2.42,
+    "originalGradeMaxStep": 0.0008,
+    "leafTouches": 0,
+    "testedStaticGroups": [
+      "aqueduct",
+      "native roads",
+      "forges",
+      "upper galleries",
+      "lower settling pools"
+    ],
+    "originalRouteUnchanged": true,
+    "starts": [
+      7.78,
+      1.35
+    ],
+    "endAtPassOnly": [
+      94.94,
+      0.67
+    ],
+    "chapters": [
+      "East Gate",
+      "Road past the forge terraces",
+      "Sightline into the aqueduct",
+      "East Ironwash and the valley",
+      "Under Braided Weir",
+      "Waterkeepers\u2019 steps above the road",
+      "Below the cliff galleries",
+      "Shardbreak Pass threshold"
+    ]
+  },
+  "yards": {
+    "fittedWorkingCourts": [
+      {
+        "label": "Hammer-yard weather court",
+        "x": 26,
+        "z": -12.1,
+        "ground": 0.28168804608040765,
+        "nativeFoundations": 35,
+        "nearestOriginalTrack": 10.55,
+        "slope": 0.29
+      },
+      {
+        "label": "Ironwash material crossing",
+        "x": 44,
+        "z": 12.1,
+        "ground": 0.744863197963628,
+        "nativeFoundations": 35,
+        "nearestOriginalTrack": 10.58,
+        "slope": 0.4
+      },
+      {
+        "label": "Slag-cutter\u2019s open store",
+        "x": 66,
+        "z": 12.1,
+        "ground": 1.207659222331564,
+        "nativeFoundations": 35,
+        "nearestOriginalTrack": 10.75,
+        "slope": 0.33
+      }
+    ],
+    "modelledClothSections": 540,
+    "nativeTerrainQueries": 560,
+    "unchangedNativeRoad": true,
+    "addedColliders": 0
+  },
+  "stations": {
+    "operatingSpaceTypes": [
+      {
+        "label": "Hammer-yard weather court",
+        "minimumOffset": 11.35,
+        "worktopHeight": 1.02,
+        "fittedScreenCourses": 11
+      },
+      {
+        "label": "Ironwash material crossing",
+        "minimumOffset": 11.35,
+        "worktopHeight": 1.5,
+        "fittedScreenCourses": 11
+      },
+      {
+        "label": "Slag-cutter\u2019s open store",
+        "minimumOffset": 11.35,
+        "worktopHeight": 1.99,
+        "fittedScreenCourses": 11
+      }
+    ],
+    "checkedSiteProbes": 38,
+    "visibleToolsAndMaterialProps": 35,
+    "openFrontedScreens": 3,
+    "screenCourses": 33,
+    "nativeCollisionUnchanged": true,
+    "addedColliders": 0
+  },
+  "shots": [
+    [
+      "Hammer-yard weather court",
+      0.12862547288776796,
+      [
+        26,
+        1.6216880460804077,
+        -12.1
+      ]
+    ],
+    [
+      "Ironwash material crossing",
+      0.3349764989109251,
+      [
+        44,
+        2.084863197963628,
+        12.1
+      ]
+    ],
+    [
+      "Slag-cutter\u2019s open store",
+      0.7018227673965378,
+      [
+        66,
+        2.547659222331564,
+        12.1
+      ]
+    ]
+  ],
+  "rebasedUnderW584MineralPreview": true,
+  "matchedNativeImagesFromFreshRebase": {
+    "before-court-2.jpg": "62a5a472051abc973658314c0251ce6994341e1f0ed6ad54720144a39ae5a042",
+    "before-court-1.jpg": "a8f52e7353680f3a204db4677e2438bbe4c163a56517dcb4f0c1512feca61719",
+    "after-court-0.jpg": "88c1e0ec1a935f59663343e81111262da4eb792f0117313c932fb0121832214d",
+    "after-court-2.jpg": "3bbe8c7e22c9f689e25db62a6c2cf8bb00c2e9da7039e88d1a5b30c2b81dc8ce",
+    "before-court-0.jpg": "d3dfef3e03f3bf6fe33b32fa8492c87e349627935fd591bc23076be53c08179a",
+    "after-court-1.jpg": "cbbbaeab41411df0b36612c50afd2a8c3fa6f20c660c213ab7d2b8fb01ba8531"
+  },
+  "workshopPresetCultivatesIndependentArt": true
+}
