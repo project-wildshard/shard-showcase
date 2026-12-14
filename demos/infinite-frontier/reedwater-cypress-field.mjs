@@ -1,3 +1,4 @@
+import {canopyRouteDistance} from './reedwater-canopy-route.mjs';
 import {hash,groundAtWalk,WATER} from './world.mjs';
 import {localRookery,rookeryWidth} from './reedwater-crossing.mjs';
 export const cypressBasin={x:24812,z:-16863,rx:238,rz:331};
@@ -6,6 +7,7 @@ export function cypressField(){
  for(let j=-17;j<=17;j++)for(let i=-13;i<=13;i++){
   const a=i+13,b=j+17,pr=hash(a,b,706291),r=hash(b,a,706301);
   const x=X+(i+.84*(pr-.5))*S,z=Z+(j+.85*(r-.5))*S;
+  if(canopyRouteDistance(x,z)<8.1)continue;
   const radial=Math.hypot((x-X)/rx,(z-Z)/rz);if(radial>.99)continue;
   const h=groundAtWalk(x,z);if(h<WATER-5.1||h>WATER+10.3)continue;
   const q=localRookery(x,z);

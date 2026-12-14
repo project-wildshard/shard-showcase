@@ -11,6 +11,8 @@ export const expeditions=[
  {id:'highfold-underpass',title:'Beneath Highfold',brief:'Find the way through the glacier rather than climbing over it.',goals:[
    {id:'highfold-through',name:'Walk through the Highfold Ice Gallery',hint:'The path begins at the snowy entrance and exits on the far side.',mark:mark('highfold-ice-gallery')},
   ]},
+ {id:'reedwater-canopy-blind',title:'Through the Cypress',brief:'Follow the older Rookery walk into the backwater and raise its reed blind.',
+  goals:[{id:'reedwater-canopy-blind-opened',name:'Open the Canopy Blind',hint:'After the Rookery gate, take the curved walkway and use the blind lever.',mark:mark('reedwater-canopy-blind')}]},
  {id:'ochre-siltworks',title:'Rust and Running Water',brief:'Cross the caldera’s weathered terraces and open the old intake.',
   goals:[{id:'ochre-siltworks-running',name:'Bring the Ochre flume back to life',hint:'Walk through the two stone arches and open the brass intake lever.',mark:mark('ochre-siltworks')}]},
  {id:'whitecrown-steam',title:'The Warm Side of Winter',brief:'Follow the snowy bench past three rising mineral baths.',

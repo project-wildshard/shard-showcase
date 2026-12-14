@@ -1,3 +1,4 @@
+import {canopyWalkMark} from './reedwater-canopy-route.mjs';
 import {cypressBasin} from './reedwater-cypress-field.mjs';
 import {siltworks} from './ochre-siltworks-field.mjs';
 import {ochreFold} from './ochre-fold-field.mjs';
@@ -39,6 +40,7 @@ export const landmarks=[
  {id:'reedwater',name:'Reedwater Fens',...outerEntry.reedwater},
  {id:'sable-rift',name:'Sable Rift',...outerEntry['sable-rift']},
  {id:'sable-meridian',name:'Sable Meridian Court',x:22724,z:6830},
+ {id:'reedwater-canopy-blind',name:'Reedwater Canopy Blind',...canopyWalkMark()},
  {id:'reedwater-cypress',name:'Reedwater Cypress Backwater',x:cypressBasin.x,z:cypressBasin.z},
  {id:'reedwater-rookery',name:'Reedwater Rookery',x:24865,z:-16645},
 ];

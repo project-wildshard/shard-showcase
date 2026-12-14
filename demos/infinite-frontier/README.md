@@ -718,3 +718,16 @@ including submerged roots, while keeping the Rookery boardwalk open.
 node demos/infinite-frontier/reedwater-cypress-test.mjs
 node demos/infinite-frontier/capture-reedwater-cypress.mjs LOCAL_REVIEW_URL OUTPUT_DIR
 ```
+
+## Cypress observation walk
+
+A curved 120 m extension leaves the original Reedwater Rookery walk
+and crosses the cypress backwater. Its 267 grounded board profiles and
+shore ramp share one walking surface, with rails around the elevated
+sections. Press E by the brass handle to raise the woven observation
+blind. The open state and expedition survive a reload.
+
+```sh
+node demos/infinite-frontier/reedwater-canopy-route-test.mjs
+node demos/infinite-frontier/capture-reedwater-canopy-route.mjs LOCAL_REVIEW_URL OUTPUT_DIR
+```
