@@ -1,3 +1,5 @@
+import {skyrimeSeat,skyrimeStrength} from './skyrime-glacial-trough.mjs';
+import {coatSkyrimeTrough} from './skyrime-trough-look.mjs';
 import {buildCinderFaultArch} from './cinder-fault-arch.mjs';
 import {buildCinderVapour} from './cinder-basin-vapour.mjs';
 import {findCinderRimTrail,cinderTrailEntry} from './cinder-basin-traverse.mjs';
@@ -186,6 +188,7 @@ if(new URLSearchParams(location.search).get("powder")!=="legacy")coatFrontierGla
 const setMarketRoad=coatMarketRoad(material);
 coatRussetEscarpment(material);
 coatCinderBasin(material);
+coatSkyrimeTrough(material);
 coatStillreedFloodplain(material);
 const setCliffPath=coatCliffPath(material);
 const frost=new T.Color('#b5c0bd'),ochre=new T.Color('#a26e44'),moss=new T.Color('#3d694d');
@@ -391,6 +394,8 @@ const expeditions={
   const m=fieldMarket(11,7),r=marketRoad(m);return r?packReviewEntry(m,r):null;
  })():null,
  'frontier-exchange-road':mode==='frontier-exchange-road'?roadReviewEntry():null,
+ 'skyrime-moraine':mode==='skyrime-moraine'?{...skyrimeSeat(-45,232),yaw:1.93,pitch:-.039}:null,
+ 'skyrime-ice-tongue':mode==='skyrime-ice-tongue'?{...skyrimeSeat(-69,562),yaw:1.93,pitch:.023}:null,
  'skyrime-market':mode==='skyrime-market'?marketEntry('approach','skyrime'):null,
  'stillreed-floodplain':mode==='stillreed-floodplain'?{...stillreedSeat(-97,112),yaw:4.51,pitch:-.083}:null,
  'stillreed-causeway-west':mode==='stillreed-causeway-west'?causewayEntry(mode):null,
@@ -711,7 +716,7 @@ function stream(force=false){
  centerOuterShadow(true);
  if(!legacyWeather){
   weatherDirection.copy(sun.position).sub(sun.target.position);
-  const r=skyRange<1350&&state.y>192?'Skyshard Reach':climate(state.x,state.z).name;
+  const r=skyRange<1350&&state.y>192?'Skyshard Reach':skyrimeStrength(state.x,state.z)>.62?'Highfold Peaks':climate(state.x,state.z).name;
   const palette=weatherFor(r,{coast:coastal>.32,lateCoast,oasis:oasis>.32,fold:foldRange<860,rift:rift>.2,fen:fen>.2,desert:windRange<840,blueHour,russet:russet>.57,fenbreak:afterRain>.36,ashlight:ashLight>.48});
   weatherSky.setLook(palette,weatherDirection);
  }

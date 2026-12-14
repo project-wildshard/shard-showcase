@@ -1165,3 +1165,11 @@ This measures geometry drawn, not frame rate.
 node demos/infinite-frontier/stillreed-aerial-foliage-budget-test.mjs
 node demos/infinite-frontier/capture-stillreed-aerial-budget.mjs LOCAL_REVIEW_URL OUTPUT_DIR
 ```
+
+## Skyrime glacial trough
+
+An alpine valley descends from Skyrime Exchange into a pale ice tongue. Moraine walls and shelves break up the terrain, with the market and road outside the changed ground. Three native views show the dry market, moraine and ice tongue.
+
+```sh
+node demos/infinite-frontier/capture-skyrime-glacial-trough.mjs LOCAL_REVIEW_URL OUTPUT_DIR
+```
