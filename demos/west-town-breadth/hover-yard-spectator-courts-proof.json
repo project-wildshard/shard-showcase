@@ -1,0 +1,119 @@
+{
+  "scope": "Matched same-camera, same-runtime aesthetic preview; no deployed version.",
+  "geometry": {
+    "sceneryOnly": true,
+    "unchangedNativeRidingFloor": true,
+    "allThreeRunupsRetained": true,
+    "governedTrialMeshes": 52,
+    "courts": [
+      {
+        "id": "north registration court",
+        "center": [
+          -128.5,
+          0.025,
+          117.5
+        ],
+        "seatedNativeFootprintPoints": 25,
+        "spanMeters": 8.9,
+        "openingClear": true
+      },
+      {
+        "id": "south viewing gallery",
+        "center": [
+          -135.8,
+          0.025,
+          163.5
+        ],
+        "seatedNativeFootprintPoints": 25,
+        "spanMeters": 9.8,
+        "openingClear": true
+      },
+      {
+        "id": "west repair shelter",
+        "center": [
+          -170.7,
+          0.025,
+          119.2
+        ],
+        "seatedNativeFootprintPoints": 25,
+        "spanMeters": 7,
+        "openingClear": true
+      }
+    ],
+    "roofPanels": 1305,
+    "sealedViewFromAboveAndBelow": true,
+    "seatSteps": 180,
+    "drawBatches": 4,
+    "addedColliders": 0
+  },
+  "browser": {
+    "sceneryOnly": true,
+    "unchangedNativeRidingFloor": true,
+    "allThreeRunupsRetained": true,
+    "governedTrialMeshes": 52,
+    "courts": [
+      {
+        "id": "north registration court",
+        "center": [
+          -128.5,
+          0.005,
+          117.5
+        ],
+        "seatedNativeFootprintPoints": 25,
+        "spanMeters": 8.9,
+        "openingClear": true
+      },
+      {
+        "id": "south viewing gallery",
+        "center": [
+          -135.8,
+          0.005,
+          163.5
+        ],
+        "seatedNativeFootprintPoints": 25,
+        "spanMeters": 9.8,
+        "openingClear": true
+      },
+      {
+        "id": "west repair shelter",
+        "center": [
+          -170.7,
+          0.005,
+          119.2
+        ],
+        "seatedNativeFootprintPoints": 25,
+        "spanMeters": 7,
+        "openingClear": true
+      }
+    ],
+    "roofPanels": 1305,
+    "sealedViewFromAboveAndBelow": true,
+    "seatSteps": 180,
+    "drawBatches": 4,
+    "addedColliders": 0
+  },
+  "nativeRouteSamples": 1929,
+  "nativeSamplesChanged": false,
+  "frames": {
+    "arrival-from-park-nursery.png": {
+      "before": "e6ea36b4477a9f5c393993fa1559bf7540e250e3b77ea43523d97b1ea7c4dc7c",
+      "after": "fe5a55d22300a6d96836ee74a8c200e479017c0f5c67a2ed65a129b2ae7bce2b",
+      "changedPixelsOverSixRGB": 201998
+    },
+    "course-and-nursery-overlook.png": {
+      "before": "0335cc99816626b1cb147c561d633f0fde12925e34d44787b0b0be437bb65ae5",
+      "after": "05d657d3b21dcc2e447952f93df0d0bfe4462a443d1f28954280d3c5270fbda2",
+      "changedPixelsOverSixRGB": 24114
+    },
+    "practice-lane.png": {
+      "before": "bdbec33fb85b94d1735e5e20384e81c3f8db3c98821e6c51c5e9782faff7d483",
+      "after": "8df3a5bd24c73ba911ed64af993c02ccbe5f6a12432e37537f15a524c7d58b7f",
+      "changedPixelsOverSixRGB": 11141
+    },
+    "under-registration-canopy.png": {
+      "before": "8fdb7d7a94e291e6d32d65cf3c50724abab2bdd476a6e16b7e751046f22dce86",
+      "after": "f5aa04808d15848fac0561a0545a99505d77eae4a5b6a4c80638ba20d3602ef3",
+      "changedPixelsOverSixRGB": 259892
+    }
+  }
+}

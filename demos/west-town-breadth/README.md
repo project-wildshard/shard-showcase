@@ -3491,3 +3491,6 @@ Add `&park-rain-glass` together with `&park-conservatory`. Angled, pane-specific
 
 ### Park Hover yard working courts
 Add `&hover-yard-east-worklanes`. Replaces the eastern blank slab with packed ground, service setts and muted lane enamel. Existing geometry, run-up signs, positions and ride shapes are untouched.
+
+### Park Hover yard working courts
+Add `&hover-yard-spectator-courts`. Open registration, viewing and repair courts sit beyond the three original ride lanes. Each court rests on 25 sampled native seats, with no collision or riding geometry changes.
