@@ -127,3 +127,18 @@ physics or add a sailing craft. The survey sail can cross the cove.
 node demos/infinite-frontier/blackglass-coast-test.mjs
 node demos/infinite-frontier/capture-blackglass-coast.mjs LOCAL_REVIEW_URL OUTPUT_DIR
 ```
+
+
+## Blackglass signal
+
+Follow the western headland to the tall copper-capped signal tower.
+Use `?entry=blackglass-signal` to start on the approach. At the exterior
+wheel, press **E** or select **Light the signal**. The light and rotating
+beam are visible across the cove; the state is saved in that browser.
+The tower has a blocking foundation and an exterior interaction, not an
+enterable interior. Add `?entry=blackglass-signal-vista` for the wide view.
+
+```sh
+node demos/infinite-frontier/blackglass-signal-test.mjs
+node demos/infinite-frontier/capture-blackglass-signal.mjs LOCAL_REVIEW_URL OUTPUT_DIR
+```

@@ -1,3 +1,4 @@
+import {buildBlackglassSignal,signal,station,signalEntry,signalVisibleSeat,atSignal,signalCanAdvance} from './blackglass-signal.mjs';
 import {buildBlackglassSoundings} from './blackglass-soundings.mjs';
 import {coastEntry,blackglassRegion} from './blackglass-coast.mjs';
 import {coatFrontierLithology} from './frontier-lithology.mjs';
@@ -26,6 +27,7 @@ const tiles=new Map(),offset=new T.Vector2(),liveWorld=new T.Group();
 scene.add(liveWorld);
 const wayfarer=createWayfarerArches();liveWorld.add(wayfarer.mesh);
 const outpost=createBridgewatchOutpost();liveWorld.add(outpost.root);
+let blackglassSignal;
 const cascade=buildRainwoodCascade();liveWorld.add(cascade.root);
 const coals=new T.Mesh(new T.SphereGeometry(.62,17,10),new T.MeshStandardMaterial({color:'#7f4d3c',emissive:'#b33e19',emissiveIntensity:.38,roughness:.91}));
 coals.position.set(fire.x,fire.y-.01,fire.z);coals.scale.set(1,.27,1);liveWorld.add(coals);
@@ -136,6 +138,8 @@ sky.renderOrder=-10;scene.add(sky);
 const mode=new URLSearchParams(location.search).get('entry'),vista=mode==='wayfarer',crossing=mode==='bridge-west';
 const expeditions={
  ...coastEntry,
+ "blackglass-signal":signalEntry,
+ "blackglass-signal-vista":signalVisibleSeat,
  'rainwood':{x:305,z:3490,yaw:3.14159,pitch:-.085},
  'rainwood-falls':{x:214,z:3270,yaw:.923,pitch:.20},
  'ochre':{x:-385,z:17850,yaw:3.45575,pitch:-.085},
@@ -146,6 +150,12 @@ let state={...entry,y:rampY(entry.x,entry.z),vy:0},seen=new Set(),newChunks=0,go
 function stream(force=false){
  const p=windowPlan(state.x,state.z),k=p.cx+':'+p.cz;if(!force&&zone===k)return;
  zone=k;offset.set(p.cx*TILE,p.cz*TILE);seen.add(k);liveWorld.position.set(-offset.x,0,-offset.y);
+ const range=Math.hypot(state.x-signal.x,state.z-signal.z);
+ if(range<2700&&!blackglassSignal){
+  blackglassSignal=buildBlackglassSignal();
+  liveWorld.add(blackglassSignal.root);
+ }
+ if(blackglassSignal)blackglassSignal.root.visible=range<2700;
  const coastal=blackglassRegion(state.x,state.z);water.material.uniforms.coast.value=coastal;sky.material.uniforms.coast.value=coastal;
  if(coastal>.005&&!water.material.uniforms.soundings.value)water.material.uniforms.soundings.value=buildBlackglassSoundings();
  if(coastal>.2){
@@ -182,7 +192,15 @@ function look(){
  camera.lookAt(camera.position.x+Math.sin(y)*Math.cos(p),camera.position.y+Math.sin(p),camera.position.z+Math.cos(y)*Math.cos(p));
  sky.position.copy(camera.position);
 }
-const keys=new Set(),button=document.querySelector('#walk'),launch=document.querySelector('#sail'),ui=document.querySelector('#telemetry'),hearth=document.querySelector('#hearth'),waystation=document.querySelector('#waystation');
+const keys=new Set(),button=document.querySelector('#walk'),launch=document.querySelector('#sail'),ui=document.querySelector('#telemetry'),hearth=document.querySelector('#hearth'),waystation=document.querySelector('#waystation'),switchSignal=document.querySelector('#signal-light');
+let signalOn=false;try{signalOn=localStorage.getItem('wildshard-blackglass-signal')==='1';}catch{}
+const nearSignal=()=>atSignal(state.x,state.z)&&Math.abs(state.y-station.y)<1.55;
+function tendSignal(){
+ if(!active||flying||!nearSignal())return;
+ signalOn=!signalOn;
+ try{localStorage.setItem('wildshard-blackglass-signal',signalOn?'1':'0');}catch{}
+}
+switchSignal.onclick=tendSignal;
 let discovered=false;try{discovered=localStorage.getItem('wildshard-frontier-bridgewatch-discovered')==='1';}catch{}
 const nearFire=()=>Math.hypot(state.x-fire.x,state.z-fire.z)<3.36&&Math.abs(state.y-fire.y)<1.2;
 function recordWaystation(){
@@ -191,7 +209,7 @@ function recordWaystation(){
  try{localStorage.setItem('wildshard-frontier-bridgewatch-discovered','1');}catch{}
 }
 hearth.onclick=recordWaystation;
-window.addEventListener('keydown',e=>{if(e.code==='KeyE'&&!e.repeat)recordWaystation();});
+window.addEventListener('keydown',e=>{if(e.code==='KeyE'&&!e.repeat){recordWaystation();tendSignal();}});
 function toggleSail(){
  if(!active)return;
  flying=!flying;sail.visible=flying;
@@ -221,12 +239,16 @@ function frame(now){
   const input={forward:keys.has('KeyW')||keys.has('ArrowUp'),back:keys.has('KeyS')||keys.has('ArrowDown'),left:keys.has('KeyA')||keys.has('ArrowLeft'),
    right:keys.has('KeyD')||keys.has('ArrowRight'),fast:keys.has('ShiftLeft')||keys.has('ShiftRight'),jump:keys.has('Space'),climb:keys.has('Space'),descend:keys.has('KeyC')};
   const n=Math.max(1,Math.ceil(dt/.049));
-  for(let i=0;i<n;i++)state=flying?sailStep(state,input,dt/n,rampY):move(state,input,dt/n,rampY,(s,x,z)=>bridgeCanAdvance(s,x,z)&&outpostCanAdvance(s,x,z));
+  for(let i=0;i<n;i++)state=flying?sailStep(state,input,dt/n,rampY):move(state,input,dt/n,rampY,(s,x,z)=>bridgeCanAdvance(s,x,z)&&outpostCanAdvance(s,x,z)&&signalCanAdvance(x,z));
   if(flying){sail.rotation.z=.075*Math.sin(t*2.15)+((input.right?1:0)-(input.left?1:0))*.13;sail.position.y=.023*Math.sin(t*5.1);}
  }
  stream();look();
  flame.scale.set(.73+.27*Math.sin(t*9.1),.81+.21*Math.sin(t*7.31+.2),.72+.23*Math.cos(t*8.35));
- waystation.textContent=discovered?'Waystation recorded: Bridgewatch Hollow':nearFire()?'Press E to record Bridgewatch Hollow':'';
+ const tending=nearSignal()&&!flying;
+ switchSignal.hidden=!active||!tending;
+ switchSignal.textContent=signalOn?'Extinguish signal':'Light the signal';
+ blackglassSignal?.tick(t,signalOn);
+ waystation.textContent=tending?(signalOn?'Blackglass signal burning':'Press E to light the Blackglass signal'):discovered?'Waystation recorded: Bridgewatch Hollow':nearFire()?'Press E to record Bridgewatch Hollow':'';
  hearth.hidden=!active||flying||!nearFire()||discovered;
  water.material.uniforms.clock.value=t;sky.material.uniforms.clock.value=t;
  cascade.root.visible=Math.abs(state.z-3340)<2400;cascade.update(t,innerHeight);
@@ -236,6 +258,6 @@ function frame(now){
 }
 stream(true);look();renderer.render(scene,camera);
 window.frontierState=()=>({player:{...state},region:climate(state.x,state.z).name,active,travelMode:flying?'survey sail':'walking',liveChunks:tiles.size,residentSpanMetres:11*TILE,rootedTrees:[...tiles.values()].reduce((a,v)=>a+v.woodland.total,0),vegetationTufts:[...tiles.values()].reduce((a,v)=>a+(v.detail?.tufts??0),0),formations:[...tiles.values()].reduce((a,v)=>{a.hoodoos+=v.forms?.hoodoos??0;a.moraines+=v.forms?.moraines??0;a.karst+=v.forms?.karst??0;return a;},{hoodoos:0,moraines:0,karst:0}),
- waystationRecorded:discovered,hearthDistance:Math.hypot(state.x-fire.x,state.z-fire.z),outpost:outpost.receipt,cascade:cascade.receipt,entry:mode==='bridgewatch'?'Bridgewatch Hollow':crossing?'West approach to the arches':vista?'Wayfarer overlook':'Original frontier field',landmark:{...wayfarer.receipt,sceneryOnly:false,crossingIntegrated:true},visitedChunks:[...seen],origin:[offset.x,offset.y],created:newChunks,disposed:gone,fpsTriangles:renderer.info.render.triangles});
+ signalBurning:signalOn,signalDistance:Math.hypot(state.x-station.x,state.z-station.z),waystationRecorded:discovered,hearthDistance:Math.hypot(state.x-fire.x,state.z-fire.z),outpost:outpost.receipt,cascade:cascade.receipt,entry:mode==='bridgewatch'?'Bridgewatch Hollow':crossing?'West approach to the arches':vista?'Wayfarer overlook':'Original frontier field',landmark:{...wayfarer.receipt,sceneryOnly:false,crossingIntegrated:true},visitedChunks:[...seen],origin:[offset.x,offset.y],created:newChunks,disposed:gone,fpsTriangles:renderer.info.render.triangles});
 document.documentElement.dataset.ready='true';
 requestAnimationFrame(frame);
