@@ -131,6 +131,7 @@ import {buildCivicArmillaryBeacon} from "./civic-armillary-beacon.mjs";
 import {buildWatercourtKeepersCeramics} from "./watercourt-keepers-ceramics.mjs";
 import {buildBasinWideWeatherSky} from "./basin-wide-weather-sky.mjs";
 import {buildShardbreakCrestAndSaddle} from "./shardbreak-crest-and-saddle.mjs";
+import {buildWatercourtCoveredQuays} from "./watercourt-covered-quays.mjs";
 import {buildWatercourtBankGardens} from "./watercourt-bank-gardens.mjs";
 import {buildEastValleyTerraceOrchards} from "./east-valley-terrace-orchards.mjs";
 import {buildCivicMeridianInlay} from "./civic-meridian-inlay.mjs";
@@ -1770,6 +1771,16 @@ if(watercourtKeepersCeramics)window.watercourtKeepersCeramicsReview=(shot,enable
  if(shot=="walkway-to-the-fountain")return wardView(shot,[-37.45,2.08,36.54],[-41.81,2.31,42.9],64);
  if(shot=="south-mural-near-the-wall")return wardView(shot,[-38.46,2.02,44.55],[-42.35,2.8,45.65],59);
  throw Error("Unknown Watercourt ceramic camera "+shot);
+};
+const watercourtQuays=watercourtKeepersCeramics&&opt.has("watercourt-covered-quays")?buildWatercourtCoveredQuays(scene):null;
+if(watercourtQuays)window.watercourtQuaysReview=(shot,on=true)=>{
+ watercourtQuays.toggle(on);
+ const pts={crossing:[[-37.22,1.92,34.01],[-42.12,2.67,41.4],64],
+  street:[[-36.75,1.98,41.70],[-42.3,2.72,41.7],67],
+  south:[[-36.99,1.94,50.48],[-42.12,2.58,43.42],64],
+  whole:[[-35.87,7.26,44.43],[-42.4,2.02,38.64],65]};
+ const p=pts[shot];if(!p)throw Error('Unknown Watercourt quay camera');
+ return {...wardView(shot,p[0],p[1],p[2]),quays:watercourtQuays.receipt,originalRoutes:joinedProof?.totalSamples,missingRoutes:joinedProof?.missing};
 };
 const civicArmillaryBeacon=joinedWalk&&marketBasin&&opt.has("civic-armillary-beacon")?buildCivicArmillaryBeacon(scene,base):null;
 const civicBeaconStonework=civicArmillaryBeacon&&opt.has("civic-beacon-stonework")?shadeCivicBeaconStonework(base,civicArmillaryBeacon):null;
