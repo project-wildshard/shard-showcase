@@ -1,0 +1,37 @@
+{
+  "route": 1929,
+  "missing": 0,
+  "walk": {
+    "sceneryOnly": true,
+    "unchangedOriginalGround": true,
+    "closestOriginalHouse": [
+      -128.6,
+      94.2
+    ],
+    "chosenApproach": 0,
+    "supportedWalkingWidth": 1.6,
+    "nativeSamples": 315,
+    "maxOriginalRise": 0,
+    "lengthMeters": 27.38,
+    "pavers": 420,
+    "blades": 1365,
+    "drawBatches": 2,
+    "addedColliders": 0
+  },
+  "artChecks": {
+    "pavers": 530,
+    "glass": 29,
+    "shelters": 3,
+    "ridge": 13.903,
+    "runups": true
+  },
+  "mobileInputUsed": true,
+  "width": 390,
+  "height": 844,
+  "movementMeters": 0.32,
+  "touchHeld": true,
+  "controlsExited": true,
+  "consoleErrors": [],
+  "renderedFrameSha256": "093310a2eb7185e87c518b653a7c1cbbca9837427618b3ef5f12b3215a41841e",
+  "scope": "Locally staged browser launch at iPhone-sized viewport. Actual touch movement in Chromium at the original Park approach, plus independent ground support and synthetic solver coverage. Existing live game unchanged."
+}

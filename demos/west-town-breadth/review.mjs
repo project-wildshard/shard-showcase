@@ -1,3 +1,4 @@
+import {PARK_GROUNDS_PRESET,resolveParkGroundsPreset} from "./park-grounds-preset.mjs";
 import {buildParkOrchardProcession} from "./park-orchard-procession.mjs";
 import {buildHoverYardSpectatorCourts} from "./hover-yard-spectator-courts.mjs";
 import {buildHoverYardEastWorklanes} from "./hover-yard-east-worklanes.mjs";
@@ -338,18 +339,18 @@ const floorY=(x,z)=>{
  return ray.intersectObjects(floor,false)[0]?.point.y??null;
 };
 const b0=new T.Box3().setFromObject(base,true);
-const opt=await resolveStableBreadthPreset(await resolveCivicPlayablePreset(location.search));
-if([CIVIC_WATERCOURSE_PRESET,STABLE_BREADTH_PRESET].includes(opt.get("preset"))){
+const opt=await resolveParkGroundsPreset(await resolveStableBreadthPreset(await resolveCivicPlayablePreset(location.search)));
+if([CIVIC_WATERCOURSE_PRESET,STABLE_BREADTH_PRESET,PARK_GROUNDS_PRESET].includes(opt.get("preset"))){
  const touchFit=document.createElement("style");
  touchFit.textContent=`
-  :is([aria-label="Watercourt walk controls"],[aria-label="North Stable walk controls"]){bottom:max(12px,env(safe-area-inset-bottom,12px)) !important;}
-  :is([aria-label="Watercourt walk controls"],[aria-label="North Stable walk controls"]) button{min-width:44px;min-height:44px;box-sizing:border-box;font:inherit;}
-  :is([aria-label="Watercourt walk controls"],[aria-label="North Stable walk controls"]) > div:first-child{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2px;}
-  :is([aria-label="Watercourt walk controls"],[aria-label="North Stable walk controls"]) > div:first-child > button:nth-child(-n+2){grid-column:span 2;}
+  :is([aria-label="Watercourt walk controls"],[aria-label="North Stable walk controls"],[aria-label="Park orchard walk controls"]){bottom:max(12px,env(safe-area-inset-bottom,12px)) !important;}
+  :is([aria-label="Watercourt walk controls"],[aria-label="North Stable walk controls"],[aria-label="Park orchard walk controls"]) button{min-width:44px;min-height:44px;box-sizing:border-box;font:inherit;}
+  :is([aria-label="Watercourt walk controls"],[aria-label="North Stable walk controls"],[aria-label="Park orchard walk controls"]) > div:first-child{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2px;}
+  :is([aria-label="Watercourt walk controls"],[aria-label="North Stable walk controls"],[aria-label="Park orchard walk controls"]) > div:first-child > button:nth-child(-n+2){grid-column:span 2;}
  `;
  touchFit.textContent+=`
-  [aria-label="North Stable walk controls"]>div:first-child>button:first-child{grid-column:1/-1;}
-  [aria-label="North Stable walk controls"] button[hidden]{display:none;}
+   :is([aria-label="North Stable walk controls"],[aria-label="Park orchard walk controls"])>div:first-child>button:first-child{grid-column:1/-1;}
+  :is([aria-label="North Stable walk controls"],[aria-label="Park orchard walk controls"]) button[hidden]{display:none;}
  `;
  document.head.append(touchFit);
 }
@@ -1760,6 +1761,12 @@ if(joinedWalk&&opt.has('stable-play')&&stableFieldCommons&&harvestTerraces){
  const player=mountWatercourtWalk({floorY,experience,render:(eye,aim)=>wardView("north-stable-play",eye,aim,65)});
  window.stablePlayer=player;window.stableTrackProof=()=>experience.proof;
  wardView("north-stable-play",[-37.61,1.74,-112.7],[-34.91,2.62,-94.0],65);
+}else if(joinedWalk&&opt.has('park-orchard-play')&&parkOrchardProcession){
+ const experience=parkOrchardProcession.experience;
+ const p=mountWatercourtWalk({floorY,experience,render:(eye,aim)=>wardView("park-orchard-play",eye,aim,65)});
+ window.parkOrchardPlayer=p;
+ const o=experience.origin,alt=experience.surface(o.x,o.z)+1.7;
+ wardView("park-orchard-play",[o.x,alt,o.z],[o.x+5*Math.sin(o.yaw),alt+.24,o.z+5*Math.cos(o.yaw)],65);
 }else window.reviewAt('range-in');
 if(joinedSurvey&&opt.has('review-controls'))mountTownWalkReview({reviewAt:window.reviewAt,walkTown:window.walkTown,joined:joinedWalk});
 document.documentElement.dataset.ready='true';

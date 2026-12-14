@@ -3497,3 +3497,7 @@ Add `&hover-yard-spectator-courts`. Open registration, viewing and repair courts
 
 ### Park nursery connected approach
 Add &park-orchard-procession alongside the Park conservatory flags. The 27.38 m curved approach meets the existing potting court and retains the original grade, clearance, and riding routes. Plant shoulders stay outside the 1.6 m sampled walking corridor.
+
+### Walk through Park’s working grounds
+Open this local review with `?preset=park-grounds` and choose **Walk to the conservatory**. The preview combines the 27.38 m Orchard approach, both working courtyards, the glasshouse, the calmer eastern Hover course, and all three riding runups as scenery. Drag to look or use WASD and the visible touch controls. The route stops at the conservatory forecourt; it does not add a new riding or shooter mode.
+The complete 1.6 m corridor was independently checked at 315 native footing points. Actual held-touch movement and exit were confirmed in a 390 × 844 Chrome viewport, not on a physical iPhone. The existing published shooter is unchanged.

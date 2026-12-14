@@ -1,0 +1,11 @@
+import assert from 'node:assert/strict';
+import {resolveParkGroundsPreset} from './park-grounds-preset.mjs';
+let calls=0;const R=async()=>{calls++;return 'batch=west-envelopes&block-study=town-walk&park-meadow-verges&range-chalk-coppice&review-controls';};
+const old=await resolveParkGroundsPreset('?preset=north-stable&custom=yes',R);
+assert.equal(calls,0);assert.equal(old.get('custom'),'yes');
+const p=await resolveParkGroundsPreset('?preset=park-grounds&watercourt-play&stable-play&choice=1',R);
+assert.equal(calls,1);assert.equal(p.get('choice'),'1');assert.equal(p.get('block-study'),'town-walk');
+for(const name of ['park-orchard-procession','park-orchard-play','park-rain-glass','hover-yard-spectator-courts','hover-yard-surface','range-coppice-skyline'])assert(p.has(name));
+for(const name of ['arrival-play','watercourt-play','stable-play','review-controls'])assert(!p.has(name));
+await assert.rejects(()=>resolveParkGroundsPreset('?preset=park-grounds&batch=unknown',R),/Cannot change native/);
+console.log(JSON.stringify({backwardsCompatible:true,parkStageKeepsNativeRoad:true,singleWalkController:true}));
