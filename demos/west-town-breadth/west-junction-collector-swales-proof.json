@@ -1,0 +1,100 @@
+{
+  "scope": "Paired staging captures; prior terrain and 45 m camera route retained. Not a deployed scene.",
+  "native": {
+    "collectors": {
+      "sceneryOnly": true,
+      "nativeGroundUnchanged": true,
+      "noNewColliders": true,
+      "bedAndPlacementSamples": 911,
+      "zones": [
+        {
+          "name": "Road shoulder collector",
+          "length": 32,
+          "bankSeats": 261,
+          "stoneCount": 151,
+          "plants": 47,
+          "flowerSpikes": 18
+        },
+        {
+          "name": "Filtration return collector",
+          "length": 26.44,
+          "bankSeats": 261,
+          "stoneCount": 146,
+          "plants": 45,
+          "flowerSpikes": 12
+        }
+      ],
+      "drawBatches": 7,
+      "areasBeyondMainWalk": true
+    },
+    "clearSedges": {
+      "retainedInstances": 474,
+      "removedOverlappingInstances": {
+        "paving": 30,
+        "walkway": 15,
+        "wetBeds": 3
+      },
+      "nativeGroundUnchanged": true,
+      "sameDrawBatchCount": 3
+    }
+  },
+  "browser": {
+    "collectors": {
+      "collectors": {
+        "sceneryOnly": true,
+        "nativeGroundUnchanged": true,
+        "noNewColliders": true,
+        "bedAndPlacementSamples": 911,
+        "zones": [
+          {
+            "name": "Road shoulder collector",
+            "length": 32,
+            "bankSeats": 261,
+            "stoneCount": 151,
+            "plants": 47,
+            "flowerSpikes": 18
+          },
+          {
+            "name": "Filtration return collector",
+            "length": 26.44,
+            "bankSeats": 261,
+            "stoneCount": 146,
+            "plants": 45,
+            "flowerSpikes": 12
+          }
+        ],
+        "drawBatches": 7,
+        "areasBeyondMainWalk": true
+      },
+      "clearSedges": {
+        "retainedInstances": 474,
+        "removedOverlappingInstances": {
+          "paving": 30,
+          "walkway": 15,
+          "wetBeds": 3
+        },
+        "nativeGroundUnchanged": true,
+        "sameDrawBatchCount": 3
+      }
+    },
+    "walk": {
+      "mode": "continuous staged eye-height camera, not a player-physics test",
+      "length": 45.38,
+      "nativeFloorSamples": 208,
+      "lowestFloor": 0,
+      "highestFloor": 0,
+      "largestNativeStep": 0,
+      "eyeHeight": 1.69,
+      "chapterCount": 6
+    },
+    "joined": 1929,
+    "missing": 0
+  },
+  "pixelsChangedOver10": {
+    "courtyard-clean": 9450,
+    "ditch-and-lift": 46705,
+    "filter-side": 76110,
+    "looking-upstream": 62243,
+    "under-the-bridge": 20237
+  }
+}
