@@ -1,3 +1,5 @@
+import {coatIvoryGorge} from './ivory-gorge-look.mjs';
+import {ivoryGorgeEntry} from './ivory-gorge-field.mjs';
 import {buildCinderKilnQuarter,cinderKilnsClear} from './cinder-kiln-quarter.mjs';
 import {stillreedBankRoute,stillreedBankEntry} from './stillreed-bank-route.mjs';
 import {makeStillreedBankRoute} from './stillreed-bank-route-look.mjs';
@@ -202,6 +204,7 @@ if(new URLSearchParams(location.search).get("powder")!=="legacy")coatFrontierGla
 const setMarketRoad=coatMarketRoad(material);
 coatRussetEscarpment(material);
 coatCinderBasin(material);
+coatIvoryGorge(material);
 coatSkyrimeTrough(material);
 coatStillreedFloodplain(material);
 const setCliffPath=coatCliffPath(material);
@@ -427,6 +430,7 @@ const expeditions={
  'cinder-rim-traverse':mode==='cinder-rim-traverse'?cinderTrailEntry():null,
  'cinder-fault-bank':mode==='cinder-fault-bank'?{...cinderBasinSeat(-61,229),yaw:2.998,pitch:.075}:null,
  'cinder-fault-low':mode==='cinder-fault-low'?{...cinderBasinSeat(-20,545),yaw:3.080,pitch:.132}:null,
+ 'ivory-gorge':mode==='ivory-gorge'?ivoryGorgeEntry():null,
  'cinder-kiln-arcade':mode==='cinder-kiln-arcade'?{...cinderBasinSeat(0,23),yaw:3.0348937023616234,pitch:.078}:null,
  'cinder-market':mode==='cinder-market'?marketEntry('approach','cinder'):null,
  'frontier-exchange':mode==='frontier-exchange'?marketEntry():null,

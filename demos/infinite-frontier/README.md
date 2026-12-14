@@ -1261,3 +1261,11 @@ Two open vaulted arcades and four clay kilns extend the Cinder settlement behind
 ```sh
 node demos/infinite-frontier/capture-cinder-kiln-quarter.mjs LOCAL_REVIEW_URL OUTPUT_DIR
 ```
+
+## Ivory Gorge
+
+A dry winding passage in the distant western dune belt, with ledged walls, mineral bands and sand drift on the floor. The 3.5 km surveyed bed is continuous and over 142 m below the shoulders in the tested cross sections. The terrain is the native streamed world, not backdrop scenery.
+
+```sh
+node demos/infinite-frontier/capture-ivory-gorge.mjs LOCAL_REVIEW_URL OUTPUT_DIR
+```
