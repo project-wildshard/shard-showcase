@@ -3275,3 +3275,8 @@ plank collision, crossing elevation and rope boundaries are unchanged.
 Add `&junction-reservoir-apron` for weathered masonry at the base
 of the reservoir, curving catch drains and a moss-to-grass transition.
 The original ground geometry and crossing route remain unchanged.
+
+### Junction roof weatherdeck
+Add `&junction-roof-weatherdeck` for patinated steel, pressed panel seams
+and worn deck guides on the original playable Junction roof. No geometry,
+surface height, guardrails or hook cues move.

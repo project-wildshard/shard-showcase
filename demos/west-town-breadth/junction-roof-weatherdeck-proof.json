@@ -1,0 +1,35 @@
+{
+  "geometry": {
+    "sceneryOnly": true,
+    "untouchedRoofGeometry": true,
+    "roofTop": 18.00000038743019,
+    "diameter": 32,
+    "untouchedGuardCount": 231,
+    "untouchedHookMeshes": 2,
+    "addedMeshes": 0
+  },
+  "browser": {
+    "sceneryOnly": true,
+    "untouchedRoofGeometry": true,
+    "roofTop": 18.00000038743019,
+    "diameter": 32,
+    "untouchedGuardCount": 231,
+    "untouchedHookMeshes": 2,
+    "addedMeshes": 0
+  },
+  "routeSamples": 1929,
+  "frames": {
+    "before-junction-roof-weatherdeck-bridge-landing.png": "f42b5e2be281e66a3c17488155de395bf209a5d6ecbe2e2859218f1bf968983f",
+    "after-junction-roof-weatherdeck-bridge-landing.png": "cbd8d759c52d2382261f93d212dee417b421d2dbfd870e7418d60b7c804d7877",
+    "before-junction-roof-weatherdeck-roof-eye-height.png": "fe9f344f0eb992a0dc890d18a2f41f69acabf4eec79e1b9fc91a4deefd3298a1",
+    "after-junction-roof-weatherdeck-roof-eye-height.png": "8df5f430e70e5df5c7bbf616c1a1a8f3d18184d64220099bd8ab4f7b7d0b10d1",
+    "before-junction-roof-weatherdeck-roof-dovetail.png": "e834f4edfe6744c26fbdf4391acf2ec8ef5df91ab065b8006abef313afba6390",
+    "after-junction-roof-weatherdeck-roof-dovetail.png": "8d4825f3ea217232994c46f1a49c26157aaad132226fb817d8ca19d5bc41b824"
+  },
+  "comparison": "Same camera and original geometry; only the finish on the untouched original roof is toggled.",
+  "changedPixelsOverThreeRGB": {
+    "bridge-landing": 203417,
+    "roof-eye-height": 256205,
+    "roof-dovetail": 178581
+  }
+}
