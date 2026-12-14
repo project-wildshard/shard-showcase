@@ -1,3 +1,4 @@
+import {buildLivingWestTrades} from "./west-living-trades.mjs";
 import {buildEastIronwashWorkstations} from "./east-ironwash-working-stations.mjs";
 import {ironwashShardbreakCliff} from "./shardbreak-ironwashed-cliff.mjs";
 import {buildEastForgeTerraceAwnings} from "./east-forge-terrace-awnings.mjs";
@@ -2261,6 +2262,16 @@ if(westWorkingPorches)window.westWorkingPorchReview=(t,on)=>{
  const frame=window.westCivicWatercourseReview(t);
  return {...frame,porches:westWorkingPorches.receipt,route:westCivicWatercourse.proof};
 };
+const livingWestTrades=westWorkingPorches&&opt.has("west-living-trades")?buildLivingWestTrades(scene,westWorkingPorches,floorY):null;
+if(livingWestTrades)window.westLivingTradeReview=(key,phase,on)=>{
+ const spot=livingWestTrades.stations[key];
+ if(!spot)throw Error('Unknown west trade camera '+key);
+ livingWestTrades.toggle(on);
+ livingWestTrades.change(phase);
+ const sign=Math.sign(spot.z),h=key==='scale'?1.28:key==='cloth'?1.65:1.43;
+ const frame=wardView(key,[spot.x-2.45,spot.y+1.88,spot.z-sign*3.04],[spot.x,spot.y+h,spot.z],57);
+ return {...frame,proof:livingWestTrades.proof,station:spot,route:westCivicWatercourse.proof};
+};
 if(civicDyersVaults||civicStoneRainline)window.civicAfterRainReview=(t,active)=>{
  civicDyersVaults?.toggle(active);
  if(civicDyersVaults)marketBasin?.street?.toggleOriginalMouthCloth(!active);
@@ -2437,6 +2448,19 @@ else if(northOvalInfield)window.northOvalInfieldReview("start-gate-beyond-the-fi
 else window.reviewAt('range-in');
 if(joinedSurvey&&opt.has('review-controls'))mountTownWalkReview({reviewAt:window.reviewAt,walkTown:window.walkTown,joined:joinedWalk});
 document.documentElement.dataset.ready='true';
+if(livingWestTrades&&!opt.has('freeze-trades')){
+ const start=performance.now();
+ let previous=-Infinity;
+ const animateWest=now=>{
+  if(document.visibilityState==='visible'&&now-previous>=40){
+   livingWestTrades.change(((now-start)/5600)%1);
+   renderReview();previous=now;
+  }
+  requestAnimationFrame(animateWest);
+ };
+ requestAnimationFrame(animateWest);
+}
+
 if(blockStudy&&opt.has('animate-ward')){
  const begin=performance.now();
  const tick=now=>{window.walkWard(Math.min(1.,(now-begin)/6500));if(now-begin<6500)requestAnimationFrame(tick);};

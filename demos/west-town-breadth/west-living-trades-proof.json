@@ -1,0 +1,129 @@
+{
+  "cargo": {
+    "key": "cargo",
+    "draws": 2242,
+    "triangles": 6419194,
+    "proof": {
+      "movingStations": 3,
+      "liftTravel": 1.24,
+      "scaledPanLevel": true,
+      "clothPinHeight": 2.45,
+      "addedCollision": 0
+    },
+    "station": {
+      "lot": 6,
+      "x": -114.29,
+      "y": 0.012000000104308128,
+      "z": -6.2704,
+      "minStreetCenterDistance": 5.7404
+    },
+    "route": {
+      "nativeFloorSamples": 2051,
+      "nativePlayerSteps": 2060,
+      "stalledSteps": 0,
+      "traveledMeters": 141.31,
+      "sluiceReach": true,
+      "notTeleported": true,
+      "starts": "West Gate",
+      "ends": "Pump House"
+    }
+  },
+  "scale": {
+    "key": "scale",
+    "draws": 827,
+    "triangles": 6133913,
+    "proof": {
+      "movingStations": 3,
+      "liftTravel": 1.24,
+      "scaledPanLevel": true,
+      "clothPinHeight": 2.45,
+      "addedCollision": 0
+    },
+    "station": {
+      "lot": 5,
+      "x": -114.05,
+      "y": 0.08950000256299973,
+      "z": 5.2992,
+      "minStreetCenterDistance": 4.7692
+    },
+    "route": {
+      "nativeFloorSamples": 2051,
+      "nativePlayerSteps": 2060,
+      "stalledSteps": 0,
+      "traveledMeters": 141.31,
+      "sluiceReach": true,
+      "notTeleported": true,
+      "starts": "West Gate",
+      "ends": "Pump House"
+    }
+  },
+  "cloth": {
+    "key": "cloth",
+    "draws": 731,
+    "triangles": 5879802,
+    "proof": {
+      "movingStations": 3,
+      "liftTravel": 1.24,
+      "scaledPanLevel": true,
+      "clothPinHeight": 2.45,
+      "addedCollision": 0
+    },
+    "station": {
+      "lot": 4,
+      "x": -83.49,
+      "y": 0.08950000256299984,
+      "z": 5.352,
+      "minStreetCenterDistance": 4.822
+    },
+    "route": {
+      "nativeFloorSamples": 2051,
+      "nativePlayerSteps": 2060,
+      "stalledSteps": 0,
+      "traveledMeters": 141.31,
+      "sluiceReach": true,
+      "notTeleported": true,
+      "starts": "West Gate",
+      "ends": "Pump House"
+    }
+  },
+  "nativeFrames": {
+    "dimensions": [
+      760,
+      428
+    ],
+    "checks": {
+      "cargo": {
+        "geometry": {
+          "changedPixelsAbove12": 13187,
+          "meanRGBDelta": 1.765
+        },
+        "motion": {
+          "changedPixelsAbove12": 11737,
+          "meanRGBDelta": 1.485
+        }
+      },
+      "scale": {
+        "geometry": {
+          "changedPixelsAbove12": 9135,
+          "meanRGBDelta": 1.446
+        },
+        "motion": {
+          "changedPixelsAbove12": 3752,
+          "meanRGBDelta": 0.487
+        }
+      },
+      "cloth": {
+        "geometry": {
+          "changedPixelsAbove12": 28154,
+          "meanRGBDelta": 3.362
+        },
+        "motion": {
+          "changedPixelsAbove12": 10112,
+          "meanRGBDelta": 1.015
+        }
+      }
+    },
+    "fixedViewPerTrade": true,
+    "consoleErrors": 0
+  }
+}
