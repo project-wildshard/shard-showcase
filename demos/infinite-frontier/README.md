@@ -519,3 +519,15 @@ the expedition. The highest shelf is 442 m above the sea datum.
 node demos/infinite-frontier/skyshard-reach-test.mjs
 node demos/infinite-frontier/capture-skyshard-landing.mjs LOCAL_REVIEW_URL OUTPUT_DIR
 ```
+
+## Coralglass and Brasswater surface pass
+
+Wind-cut sand bands cross the dune field at three scales: broad dune
+colour, lee-side mineral crust, and foot-level ripples. The fine layers
+filter out as their projected footprint shrinks. Compare with
+`?sand=legacy` at the same viewpoint. This is a material pass; neither
+terrain heights nor walking collision are changed.
+
+```sh
+node demos/infinite-frontier/capture-desert-wind-pass.mjs LOCAL_REVIEW_URL OUTPUT_DIR
+```
