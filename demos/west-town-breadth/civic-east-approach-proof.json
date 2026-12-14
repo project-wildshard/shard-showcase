@@ -1,0 +1,20 @@
+{
+  "nativePrologueMeters": 33.34,
+  "totalCameraMeters": 120.57,
+  "floorSamples": 765,
+  "clearanceRays": 4560,
+  "nativeSeamDifference": 0,
+  "largestGradeStep": 0.082,
+  "retainedEastRail": 87.23,
+  "scenicCameraOnly": true,
+  "geometryAndCollidersChanged": false,
+  "canvasEvidence": {
+    "viewCount": 9,
+    "dimensions": [
+      760,
+      428
+    ],
+    "consoleErrors": 0,
+    "fixedOutdoorSunAcrossFrames": true
+  }
+}

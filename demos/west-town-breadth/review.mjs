@@ -1,3 +1,4 @@
+import {planCivicEastApproach} from "./civic-east-approach.mjs";
 import {buildParkSouthWatershed} from "./park-southern-watershed-reveal.mjs";
 import {buildParkMeadowShoulders} from "./park-threshold-meadow-shoulders.mjs";
 import {buildParkThresholdWillows} from "./park-threshold-willow-folds.mjs";
@@ -2048,6 +2049,11 @@ if(shardbreakRoadReveal)window.shardbreakEastRoadReveal=fraction=>{
  const frame=shardbreakRoadReveal.shot(fraction);
  return {...frame,...wardView("shardbreak-east-road-reveal",frame.eye,frame.aim,frame.fov)};
 };
+const civicEastApproach=shardbreakRoadReveal&&opt.has("civic-east-approach")?planCivicEastApproach(scene,floorY,eastProof.floorEast,shardbreakRoadReveal):null;
+if(civicEastApproach)window.civicEastApproachReview=t=>{
+ const frame=civicEastApproach.shot(t);
+ return {...frame,...wardView(frame.chapter,frame.eye,frame.aim,frame.fov),route:civicEastApproach.receipt};
+};
 if(shardbreakRidgeHamlet&&opt.has("shardbreak-wide-composition-light")){
  shardbreakWideLight=buildShardbreakWideCompositionLight(scene,sun,renderer,{
   staticShadows:opt.has("shardbreak-fixed-proof-shadow"),
@@ -2472,6 +2478,7 @@ else if(joinedWalk&&opt.has('park-orchard-play')&&parkOrchardProcession){
  const place=player.placement();wardView("west-junction-player",place.eye,place.aim,65);
 }else if(westJunctionAfterRain)window.westJunctionAfterRainReview(0,true);
 else if(westJunctionWalk)window.westJunctionSceneWalk(0);
+else if(civicEastApproach)window.civicEastApproachReview(0);
 else if(shardbreakRoadReveal)window.shardbreakEastRoadReveal(0);
 else if(shardbreakRidgeHamlet)window.shardbreakHamletReview("ridge-from-east-gate",true);
 else if(northOvalInfield)window.northOvalInfieldReview("start-gate-beyond-the-fields",true);

@@ -20,6 +20,11 @@ const range=[
 const games=['arrival-play','watercourt-play','review-controls','animate-ward'];
 export function resolveWildshardWorkingDistricts(search){
  const o=new URLSearchParams(search),choice=o.get('preset');
+ if(choice==='civic-east-to-shardbreak'){
+  o.set('preset','shardbreak-copper-morning');
+  o.set('civic-east-approach','');
+  return resolveWildshardWorkingDistricts(o);
+ }
  if(choice==='green-street-towns'||choice==='cross-town-sky-galleries'||choice==='cross-town-signed-road'||choice==='cross-town-angled-sun'||choice==='cross-town-rainwater-courts'||choice==='cross-town-warehouses'||choice==='cross-town-park-willows'||choice==='cross-town-park-meadow'||choice==='cross-town-park-horizon'){
   if(choice==='cross-town-angled-sun'||choice==='cross-town-rainwater-courts'||choice==='cross-town-warehouses'||choice==='cross-town-park-willows'||choice==='cross-town-park-meadow'||choice==='cross-town-park-horizon')for(const k of ['cross-town-gallery-roofs','cross-town-road-courses','cross-town-oblique-light'])o.set(k,'');
   if(choice==='cross-town-rainwater-courts'||choice==='cross-town-warehouses'||choice==='cross-town-park-willows'||choice==='cross-town-park-meadow'||choice==='cross-town-park-horizon')o.set('cross-town-water-stops','');
