@@ -505,3 +505,17 @@ ledger to track the start, then advance on foot through the trail.
 node demos/infinite-frontier/rainwood-trail-test.mjs
 node demos/infinite-frontier/capture-rainwood-contour-trail.mjs LOCAL_REVIEW_URL OUTPUT_DIR
 ```
+
+## Skyshard Reach
+
+Eight floating stone islands create an aerial destination beyond Sable.
+Approach from below with the survey sail, climb above a grass shelf,
+then descend and stow the sail to continue on foot. The landing floor
+only applies near or above the shelf; travel underneath is not blocked
+by invisible terrain. Record the marker at the first arch to finish
+the expedition. The highest shelf is 442 m above the sea datum.
+
+```sh
+node demos/infinite-frontier/skyshard-reach-test.mjs
+node demos/infinite-frontier/capture-skyshard-landing.mjs LOCAL_REVIEW_URL OUTPUT_DIR
+```

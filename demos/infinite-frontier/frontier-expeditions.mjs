@@ -11,6 +11,8 @@ export const expeditions=[
  {id:'highfold-underpass',title:'Beneath Highfold',brief:'Find the way through the glacier rather than climbing over it.',goals:[
    {id:'highfold-through',name:'Walk through the Highfold Ice Gallery',hint:'The path begins at the snowy entrance and exits on the far side.',mark:mark('highfold-ice-gallery')},
   ]},
+ {id:'up-to-skyshard',title:'Above the Clouds',brief:'Fly to the floating shelf and find its archway.',
+  goals:[{id:'skyshard-recorded',name:'Record Skyshard Reach',hint:'Raise the survey sail and land from above. The marker stands beside the open arch.',mark:mark('skyshard-reach')}]},
  {id:'rainwood-contours',title:'Across Rainwood',brief:'Follow the contours from the suspended bridge to Fogroot.',
   goals:[{id:'rainwood-trail-traversed',name:'Walk to Fogroot from the Threadbridge',hint:'Pick up the pale trail after the east bridge portal and follow the signs.',mark:mark('rainwood-threadbridge')}]},
  {id:'fen-and-rift',title:'Reeds and Stars',brief:'Follow the lifted gates and turning rings.',goals:[

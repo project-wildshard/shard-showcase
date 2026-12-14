@@ -3,6 +3,7 @@
 import * as T from 'three';
 
 const regimes={
+  skyreach:{sky:'#45678d',horizon:'#c2bfd0',sunrise:'#f6b37d',cloud:'#d8d7e4',under:'#81839d',fog:'#a4abc3',water:'#9ba8bc',cover:.49,heat:.18},
  valley:{sky:'#426d97',horizon:'#b3c5cf',sunrise:'#dfaf78',cloud:'#d5dbe0',under:'#8d9cac',fog:'#a0b7bf',water:'#8aaab8',cover:.44,heat:.08},
  rainwood:{sky:'#426575',horizon:'#9db6ad',sunrise:'#d2ad72',cloud:'#bdccbe',under:'#6b8583',fog:'#88a49f',water:'#7eaaa0',cover:.67,heat:.06},
  mountains:{sky:'#325784',horizon:'#b2c4ce',sunrise:'#edd7b4',cloud:'#e1e7eb',under:'#7c93a7',fog:'#a5bbc7',water:'#8cb1be',cover:.52,heat:.05},
@@ -16,7 +17,8 @@ const regimes={
 
 export function weatherFor(region,{coast=false,lateCoast=true,oasis=false,fold=false,rift=false,fen=false,desert=false}={}){
  let k='valley';
- if(coast||region==='Blackglass Coast')k=lateCoast?'coast':'seaDay';
+ if(region==='Skyshard Reach')k='skyreach';
+ else if(coast||region==='Blackglass Coast')k=lateCoast?'coast':'seaDay';
  else if(oasis||region==='Brasswater Oasis')k='oasis';
  else if(fold||region==='Highfold Peaks'||region==='Whitecrown uplands')k='mountains';
  else if(fen||region==='Reedwater Fens')k='fen';
