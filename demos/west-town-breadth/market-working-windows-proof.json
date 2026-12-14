@@ -1,0 +1,40 @@
+{
+  "geometry": {
+    "sceneryOnly": true,
+    "originalShopFrontsAndSignsKept": true,
+    "originalNativeStreetUnchanged": true,
+    "pairedWorkingShopfronts": 2,
+    "windowBays": 8,
+    "ceramicVessels": 12,
+    "turnedStockDisplays": 12,
+    "warmDisplayLights": 8,
+    "emittingLocalPatches": 2,
+    "addedColliders": 0,
+    "drawBatches": 3
+  },
+  "browser": {
+    "sceneryOnly": true,
+    "originalShopFrontsAndSignsKept": true,
+    "originalNativeStreetUnchanged": true,
+    "pairedWorkingShopfronts": 2,
+    "windowBays": 8,
+    "ceramicVessels": 12,
+    "turnedStockDisplays": 12,
+    "warmDisplayLights": 8,
+    "emittingLocalPatches": 2,
+    "addedColliders": 0,
+    "drawBatches": 3
+  },
+  "routeSamples": 1929,
+  "frames": {
+    "before-market-working-windows-on-the-facing-street.png": "5d30aaaceee25c89ee1bf556869ef6ff3fb842ec7bf7028c1a6d3521c837f779",
+    "after-market-working-windows-on-the-facing-street.png": "cae71157f4b224409cc31bd96b6e5a24e3d7b567c5358d27f4735ad185ee4c23",
+    "before-market-working-windows-tinker-rook-at-eye-height.png": "0f5306ee12fd6f52072a49a99de9188cb30f86bf450bc8fd6356cdf632f82652",
+    "after-market-working-windows-tinker-rook-at-eye-height.png": "84f7edd0d38c0ec3728962a955c0f3f7461ab8593a9bcf3e09687f20d0fc9626"
+  },
+  "comparison": "Same camera and original geometry; only the market-working-windows layer is toggled.",
+  "changedPixelsOverThreeRGB": {
+    "on-the-facing-street": 87869,
+    "tinker-rook-at-eye-height": 378939
+  }
+}

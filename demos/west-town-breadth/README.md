@@ -3402,3 +3402,6 @@ Add `&range-trial-rails`. Remake the six original rails on their existing lines;
 
 ### Civic canopy courts
 Add `&civic-canopy-courts`. Rebuild the three plaza canopies as colored sailcloth roofs, keeping the native plaza path, original posts, and benches unchanged.
+
+### Market working windows
+Add `&market-working-windows`. Give eight original display bays a warm crafted interior edge while preserving original signs, frames, and the native road.
