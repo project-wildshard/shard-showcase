@@ -20,6 +20,11 @@ const range=[
 const games=['arrival-play','watercourt-play','review-controls','animate-ward'];
 export function resolveWildshardWorkingDistricts(search){
  const o=new URLSearchParams(search),choice=o.get('preset');
+ if(choice==='wildshard-civic-copper-gates'){
+  o.set('preset','wildshard-working-guild-to-civic');
+  o.set('civic-gatehouse-lantern-roofs','');
+  return resolveWildshardWorkingDistricts(o);
+ }
  if(choice==='wildshard-park-nursery-player'){
   o.set('preset','park-east-orchard');o.set('park-nursery-player','');return resolveWildshardWorkingDistricts(o);
  }

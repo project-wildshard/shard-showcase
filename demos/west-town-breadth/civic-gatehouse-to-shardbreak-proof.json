@@ -1,0 +1,107 @@
+{
+  "roofProof": {
+    "sceneryOnly": true,
+    "originalRoofAndDoorsKept": true,
+    "originalCentralDeckKept": true,
+    "roofEaveAbove11mDatum": 2.75,
+    "nativeGameplayAndRoutesUnchanged": true,
+    "verifiedMasonryBearings": [
+      [
+        -14.82,
+        11.229,
+        -16.32
+      ],
+      [
+        -14.82,
+        11.229,
+        -12.5
+      ],
+      [
+        -14.82,
+        11.229,
+        -8.68
+      ],
+      [
+        -10.16,
+        11.229,
+        -16.32
+      ],
+      [
+        -10.16,
+        11.229,
+        -12.5
+      ],
+      [
+        -10.16,
+        11.229,
+        -8.68
+      ],
+      [
+        -14.82,
+        11.229,
+        8.68
+      ],
+      [
+        -14.82,
+        11.229,
+        12.5
+      ],
+      [
+        -14.82,
+        11.229,
+        16.32
+      ],
+      [
+        -10.16,
+        11.229,
+        8.68
+      ],
+      [
+        -10.16,
+        11.229,
+        12.5
+      ],
+      [
+        -10.16,
+        11.229,
+        16.32
+      ]
+    ],
+    "timberFrames": 12,
+    "foldedCopperSheets": 672,
+    "highestRoof": 16.18,
+    "addedColliders": 0,
+    "drawBatches": 3
+  },
+  "matchedScenes": [
+    {
+      "to": 0.282,
+      "camera": [
+        -65.65311817131693,
+        1.7860000017285347,
+        0.33621423219606233
+      ],
+      "changedOver8RGB": 2298
+    },
+    {
+      "to": 0.408,
+      "camera": [
+        -38.471357461809106,
+        1.8200000035762787,
+        4.014038988738498
+      ],
+      "changedOver8RGB": 4747
+    },
+    {
+      "to": 0.572,
+      "camera": [
+        -3.0442964755967203,
+        1.73,
+        0.70663763296022
+      ],
+      "changedOver8RGB": 0
+    }
+  ],
+  "ambientOcclusionExperimentNotEnabled": true,
+  "notes": "The gatehouse additions passed the original floor, shape and native-view checks. Kept existing lighting rather than the unwanted distance fade from the contact shading trial."
+}
