@@ -117,7 +117,7 @@ function bodyGeometry(style) {
 }
 const bodies=[0,1,2].map(bodyGeometry);
 
-function buildBeast(type,scale){
+export function buildFrontierUngulate(type,scale){
  const mesh=new T.SkinnedMesh(bodies[type],material);
  mesh.name='Brasswater oryx, bone-skinned';
  const bones=[];
@@ -153,7 +153,7 @@ function buildBeast(type,scale){
 }
 export function buildBrasswaterHerd(){
  const root=new T.Group();root.name='Brasswater oryx herd';
- const actors=oryxHomes.map(h=>{const a=buildBeast(h.colour,h.scale);root.add(a.mesh);return {h,...a};});
+ const actors=oryxHomes.map(h=>{const a=buildFrontierUngulate(h.colour,h.scale);root.add(a.mesh);return {h,...a};});
  let first=-1,latest=[];
  function tick(t,player,active){
   if(active&&first<0&&nearOryx(player.x,player.z,player.y))first=t;

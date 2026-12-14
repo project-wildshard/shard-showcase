@@ -777,3 +777,16 @@ or change physics.
 node demos/infinite-frontier/frontier-blue-hour-test.mjs
 node demos/infinite-frontier/capture-frontier-blue-hour.mjs LOCAL_REVIEW_URL OUTPUT_DIR
 ```
+
+## Far-field wild herds
+
+Uncharted terrain cells can host small herds with four regional body
+proportions and coat tints on a shared ungulate rig. Six animals graze,
+turn away when approached, and choose dry, walkable steps. Keep at most
+one group loaded around the player. The older Brasswater herd remains
+separate.
+
+```sh
+node demos/infinite-frontier/frontier-migration-test.mjs
+node demos/infinite-frontier/capture-frontier-migration.mjs LOCAL_REVIEW_URL OUTPUT_DIR
+```
