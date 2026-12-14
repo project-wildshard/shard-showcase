@@ -1,0 +1,165 @@
+{
+  "native": {
+    "sceneryCameraOnly": true,
+    "routeMeters": 87.23,
+    "sampledNativeFloorPositions": 1330,
+    "checkedGeometryRays": 7950,
+    "spanWidth": 2.42,
+    "originalGradeMaxStep": 0.0008,
+    "leafTouches": 0,
+    "testedStaticGroups": [
+      "aqueduct",
+      "native roads",
+      "forges",
+      "upper galleries",
+      "lower settling pools"
+    ],
+    "originalRouteUnchanged": true,
+    "starts": [
+      7.78,
+      1.35
+    ],
+    "endAtPassOnly": [
+      94.94,
+      0.67
+    ],
+    "chapters": [
+      "East Gate",
+      "Road past the forge terraces",
+      "Sightline into the aqueduct",
+      "East Ironwash and the valley",
+      "Under Braided Weir",
+      "Waterkeepers\u2019 steps above the road",
+      "Below the cliff galleries",
+      "Shardbreak Pass threshold"
+    ]
+  },
+  "paving": {
+    "rows": [
+      {
+        "range": [
+          16,
+          27
+        ],
+        "side": -1,
+        "mounted": 8,
+        "signedFloorProbes": 203
+      },
+      {
+        "range": [
+          16,
+          27
+        ],
+        "side": 1,
+        "mounted": 10,
+        "signedFloorProbes": 254
+      },
+      {
+        "range": [
+          29,
+          43
+        ],
+        "side": -1,
+        "mounted": 15,
+        "signedFloorProbes": 381
+      },
+      {
+        "range": [
+          29,
+          43
+        ],
+        "side": 1,
+        "mounted": 12,
+        "signedFloorProbes": 305
+      },
+      {
+        "range": [
+          46,
+          58
+        ],
+        "side": -1,
+        "mounted": 12,
+        "signedFloorProbes": 302
+      },
+      {
+        "range": [
+          46,
+          58
+        ],
+        "side": 1,
+        "mounted": 9,
+        "signedFloorProbes": 229
+      },
+      {
+        "range": [
+          61,
+          75
+        ],
+        "side": -1,
+        "mounted": 10,
+        "signedFloorProbes": 257
+      },
+      {
+        "range": [
+          61,
+          75
+        ],
+        "side": 1,
+        "mounted": 7,
+        "signedFloorProbes": 185
+      },
+      {
+        "range": [
+          77,
+          90
+        ],
+        "side": -1,
+        "mounted": 12,
+        "signedFloorProbes": 302
+      },
+      {
+        "range": [
+          77,
+          90
+        ],
+        "side": 1,
+        "mounted": 9,
+        "signedFloorProbes": 230
+      }
+    ],
+    "looks": [
+      "washed clay",
+      "compacted shale",
+      "exposed gravel"
+    ],
+    "nativeRoadUnchanged": true,
+    "addedColliders": 0,
+    "mounted": 104
+  },
+  "joined": 1929,
+  "missing": 0,
+  "comparison": [
+    {
+      "roughRoadProgress": 0.13,
+      "lowerFramePixelsChangedOver11of255": 34273
+    },
+    {
+      "roughRoadProgress": 0.29,
+      "lowerFramePixelsChangedOver11of255": 24421
+    },
+    {
+      "roughRoadProgress": 0.47,
+      "lowerFramePixelsChangedOver11of255": 22659
+    },
+    {
+      "roughRoadProgress": 0.67,
+      "lowerFramePixelsChangedOver11of255": 0
+    },
+    {
+      "roughRoadProgress": 0.83,
+      "lowerFramePixelsChangedOver11of255": 0
+    }
+  ],
+  "previewOnly": true,
+  "deviceFrameRateUnmeasured": true
+}

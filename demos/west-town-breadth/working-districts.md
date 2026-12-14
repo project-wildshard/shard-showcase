@@ -27,3 +27,8 @@ GPU cost are not validated.
 
 Add `&east-road-coppice-canopy` to the Shardbreak preview for the near-road
 tree groves. The original road, terrain and collision layout stay unchanged.
+
+Add `&east-road-shoulder-stonework` for the Shardbreak road dressing. It
+keeps the signed road mesh and grade, mixing washed clay, driven shale,
+and exposed gravel across the original surface. The irregular roadside
+setts are placed against the native terrain, away from the route.
