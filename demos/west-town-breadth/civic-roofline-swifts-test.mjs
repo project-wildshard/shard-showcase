@@ -1,0 +1,10 @@
+import assert from 'node:assert/strict';
+import * as T from 'three';
+import {addCivicRooflineSwifts} from './civic-roofline-swifts.mjs';
+const scene=new T.Scene(),p=addCivicRooflineSwifts(scene),m=p.root.children[0],a=new T.Matrix4(),b=new T.Matrix4();
+m.getMatrixAt(2,a);p.time(1.3);m.getMatrixAt(2,b);
+assert(!a.equals(b)&&p.timeSeconds===1.3&&p.receipt.birdInstances===13);
+assert(p.receipt.minimumCenterlineAltitude>=15.7&&p.receipt.closestHorizontalToBeacon>=9.4);
+assert(p.receipt.authoredColliders===0&&p.receipt.drawBatches===1);
+p.toggle(false);assert(!p.root.visible);p.toggle(true);assert(p.root.visible);
+console.log(JSON.stringify(p.receipt,null,2));

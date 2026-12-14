@@ -1,0 +1,36 @@
+{
+  "native": {
+    "birdInstances": 13,
+    "routeProbeCount": 156,
+    "overheadLoopMeters": 157.72,
+    "minimumCenterlineAltitude": 16.2,
+    "closestHorizontalToBeacon": 11.97,
+    "wingFlex": true,
+    "phaseDistinct": true,
+    "drawBatches": 1,
+    "authoredColliders": 0
+  },
+  "browser": {
+    "flock": {
+      "birdInstances": 13,
+      "routeProbeCount": 156,
+      "overheadLoopMeters": 157.72,
+      "minimumCenterlineAltitude": 16.2,
+      "closestHorizontalToBeacon": 11.97,
+      "wingFlex": true,
+      "phaseDistinct": true,
+      "drawBatches": 1,
+      "authoredColliders": 0
+    },
+    "joined": 1929,
+    "missing": 0
+  },
+  "sameCameraPixelsDiff9": {
+    "0": 0,
+    "1.45": 0,
+    "2.8": 0,
+    "4.6": 122,
+    "6.1": 153,
+    "7.2": 132
+  }
+}
