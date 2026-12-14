@@ -1,0 +1,16 @@
+import assert from 'node:assert/strict';
+import * as T from 'three';
+import {buildEastWaterArch} from './east-water-arch.mjs';
+import {weatherBraidedWeirMasonry} from './braided-weir-weathered-masonry.mjs';
+const scene=new T.Scene(),n=buildEastWaterArch({scene,sampleEast:()=>0});
+const a=scene.getObjectByName('East verge · Braided Weir aqueduct'),before=a.children.map(o=>[o.geometry,o.material]);
+const r=weatherBraidedWeirMasonry(scene);
+assert(r.receipt.originalStoneVertices>5000&&r.receipt.addedDrawCalls===0&&n.clearance>=8.55);
+const stone=a.getObjectByName('Rebuilt block limestone');
+const f={uniforms:{},vertexShader:'#include <worldpos_vertex>',fragmentShader:'#include <roughnessmap_fragment>\n#include <normal_fragment_maps>'};
+stone.material.onBeforeCompile(f,{});
+assert(f.fragmentShader.includes('vRebuiltWorld')&&f.fragmentShader.includes('wornWeir'));
+r.toggle(false);assert.equal(f.uniforms.wildshardWeirWeather.value,0);
+r.toggle(true);assert.equal(f.uniforms.wildshardWeirWeather.value,1);
+assert(a.children.every((o,i)=>o.geometry===before[i][0]&&o.material===before[i][1]));
+console.log(JSON.stringify(r.receipt));

@@ -32,3 +32,7 @@ Add `&east-road-shoulder-stonework` for the Shardbreak road dressing. It
 keeps the signed road mesh and grade, mixing washed clay, driven shale,
 and exposed gravel across the original surface. The irregular roadside
 setts are placed against the native terrain, away from the route.
+
+Add `&braided-weir-weathered-masonry` to compare water-stained and dry
+stone on the existing Braided Weir aqueduct. The masonry courses and
+original crossing remain unchanged.
