@@ -1,0 +1,125 @@
+{
+  "native": {
+    "sceneryOnly": true,
+    "legacyDisplayLayer": "north wooded rim",
+    "positionsWhereOldBackdropObscuredInfield": 325,
+    "surveyedLocationsWithLegacyBackdropOff": 520,
+    "maximumLegacyInfieldRise": 10.12,
+    "originalRaceOvalUnchanged": true,
+    "originalMeadowMeshUnchanged": true,
+    "otherWesternRidgeStillVisible": true,
+    "addedColliders": 0,
+    "addedDraws": 0
+  },
+  "browser": {
+    "clear": {
+      "sceneryOnly": true,
+      "legacyDisplayLayer": "north wooded rim",
+      "positionsWhereOldBackdropObscuredInfield": 325,
+      "surveyedLocationsWithLegacyBackdropOff": 520,
+      "maximumLegacyInfieldRise": 10.12,
+      "originalRaceOvalUnchanged": true,
+      "originalMeadowMeshUnchanged": true,
+      "otherWesternRidgeStillVisible": true,
+      "addedColliders": 0,
+      "addedDraws": 0
+    },
+    "infield": {
+      "sceneryOnly": true,
+      "originalRaceTrackUnchanged": true,
+      "originalCourseCuesUnchanged": true,
+      "spectators": [
+        {
+          "name": "Starter\u2019s open keeper shed",
+          "center": [
+            -97.2,
+            0,
+            -170
+          ],
+          "sourceFootingSamples": 45,
+          "width": 8.88,
+          "roofM": 3.69
+        },
+        {
+          "name": "Rider\u2019s shaded gallery",
+          "center": [
+            -140.7,
+            1.1102230246251565e-16,
+            -207.05
+          ],
+          "sourceFootingSamples": 45,
+          "width": 15.1,
+          "roofM": 4.15
+        },
+        {
+          "name": "The circuit marshals\u2019 loft",
+          "center": [
+            -190.8,
+            1.1102230246251565e-16,
+            -193.45
+          ],
+          "sourceFootingSamples": 45,
+          "width": 9.3,
+          "roofM": 4.51
+        }
+      ],
+      "sculptedBanks": [
+        {
+          "bankKey": 17,
+          "height": 2.25,
+          "originalFloorPockets": 8
+        },
+        {
+          "bankKey": 34,
+          "height": 2.55,
+          "originalFloorPockets": 10
+        },
+        {
+          "bankKey": 92,
+          "height": 2.22,
+          "originalFloorPockets": 11
+        }
+      ],
+      "originalFloorProbes": 3758,
+      "turfTrees": 29,
+      "shinglePieces": 576,
+      "edgeTiles": 408,
+      "seatBacks": 24,
+      "unchangedOvalMeters": 479,
+      "minCourseBoundaryClearance": 12,
+      "renderBatches": 6,
+      "collidersAdded": 0
+    },
+    "track": {
+      "originalGeometry": true,
+      "sceneryOnly": true,
+      "nativeSlots": 8,
+      "ovalLength": 479,
+      "ovalWidth": 12
+    },
+    "joined": 1929,
+    "missing": 0
+  },
+  "sameCameraComparisons": {
+    "first-turn-and-marshals": {
+      "pixelsDifference12OrMore": 38556,
+      "pixelCount": 455400,
+      "meanAbsoluteRGB": 4.151
+    },
+    "from-inside-the-circuit": {
+      "pixelsDifference12OrMore": 3738,
+      "pixelCount": 455400,
+      "meanAbsoluteRGB": 0.355
+    },
+    "over-the-whole-oval": {
+      "pixelsDifference12OrMore": 160210,
+      "pixelCount": 455400,
+      "meanAbsoluteRGB": 10.143
+    },
+    "start-gate-beyond-the-fields": {
+      "pixelsDifference12OrMore": 29846,
+      "pixelCount": 455400,
+      "meanAbsoluteRGB": 2.075
+    }
+  }
+}
