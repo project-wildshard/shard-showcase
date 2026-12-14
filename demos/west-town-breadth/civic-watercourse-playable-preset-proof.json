@@ -1,0 +1,32 @@
+{
+  "route": 1929,
+  "missing": 0,
+  "walk": {
+    "nativeFloorSamples": 1273,
+    "nativePlayerSteps": 1274,
+    "stalledSteps": 0,
+    "traveledMeters": 87.46,
+    "sluiceReach": true,
+    "notTeleported": true,
+    "starts": "Main Street",
+    "ends": "Pump House"
+  },
+  "artChecks": {
+    "meridian": 0,
+    "orchard": 86,
+    "bank": 71,
+    "cliff": 23103,
+    "sky": 9,
+    "charts": 2,
+    "crown": 4
+  },
+  "mobileInputUsed": true,
+  "width": 390,
+  "height": 844,
+  "movementMeters": 0.776,
+  "touchHeld": true,
+  "controlsExited": true,
+  "consoleErrors": [],
+  "renderedFrameSha256": "51f3baca252388f02f5a501afeaedf935a4b055a2e5a63edbb89470baca07bd5",
+  "scope": "Locally staged browser launch at iPhone-sized viewport. Native-start touch verified here, full selected route simulated rather than driven by touch. Existing live game unchanged."
+}

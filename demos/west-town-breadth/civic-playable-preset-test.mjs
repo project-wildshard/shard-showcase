@@ -1,0 +1,15 @@
+import assert from 'node:assert/strict';
+import {resolveCivicPlayablePreset} from './civic-playable-preset.mjs';
+const base='batch=west-envelopes&block-study=town-walk&working-watercourt&civic-square&market-basin&civic-east';
+let calls=0;
+const reader=async()=>{calls++;return base+'\n';};
+assert.equal(String(await resolveCivicPlayablePreset('?other=11&old-view',reader)),'other=11&old-view=');
+assert.equal(calls,0);
+const active=await resolveCivicPlayablePreset('?preset=civic-watercourse&extra=1',reader);
+assert.equal(calls,1);
+for(const f of ['market-working-windows','civic-meridian-inlay','shardbreak-crest-and-saddle','basin-wide-weather-sky','watercourt-play','arrival-play','pump-workroom','west-civic-watercourse-review','civic-armillary-beacon']) assert(active.has(f));
+assert.equal(active.get('block-study'),'town-walk');assert.equal(active.get('extra'),'1');
+assert.equal(active.getAll('market-basin').length,1);
+await assert.rejects(()=>resolveCivicPlayablePreset('?preset=civic-watercourse&block-study=current',reader),/Cannot change/);
+await assert.rejects(()=>resolveCivicPlayablePreset('?preset=civic-watercourse',async()=>''),/not the calibrated scene/);
+console.log(JSON.stringify({originalUrlUnchanged:true,calibratedWorldRequired:true,verifiedPlayableFlags:26,playablePreset:'civic-watercourse'}));

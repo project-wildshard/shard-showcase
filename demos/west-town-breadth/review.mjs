@@ -1,3 +1,4 @@
+import {CIVIC_WATERCOURSE_PRESET,resolveCivicPlayablePreset} from "./civic-playable-preset.mjs";
 import {planWestCivicWatercourse} from "./west-civic-watercourse-walk.mjs";
 import {buildCivicArmillaryBeacon} from "./civic-armillary-beacon.mjs";
 import {buildWatercourtKeepersCeramics} from "./watercourt-keepers-ceramics.mjs";
@@ -320,7 +321,17 @@ const floorY=(x,z)=>{
  return ray.intersectObjects(floor,false)[0]?.point.y??null;
 };
 const b0=new T.Box3().setFromObject(base,true);
-const opt=new URLSearchParams(location.search);
+const opt=await resolveCivicPlayablePreset(location.search);
+if(opt.get("preset")===CIVIC_WATERCOURSE_PRESET){
+ const touchFit=document.createElement("style");
+ touchFit.textContent=`
+  [aria-label="Watercourt walk controls"]{bottom:max(12px,env(safe-area-inset-bottom,12px)) !important;}
+  [aria-label="Watercourt walk controls"] button{min-width:44px;min-height:44px;box-sizing:border-box;font:inherit;}
+  [aria-label="Watercourt walk controls"] > div:first-child{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2px;}
+  [aria-label="Watercourt walk controls"] > div:first-child > button:nth-child(-n+2){grid-column:span 2;}
+ `;
+ document.head.append(touchFit);
+}
 const eastOutside=opt.has('east-outside');
 const blockStudy=opt.has('block-study');
 const blockLook=opt.get('block-study');

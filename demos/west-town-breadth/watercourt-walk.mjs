@@ -52,7 +52,7 @@ export function mountWatercourtWalk({floorY,render,toggleWater,tickWater,workroo
  pane.style.cssText='position:fixed;z-index:10;right:12px;bottom:12px;width:min(325px,calc(100vw - 24px));padding:12px;background:#1c2623e8;border:1px solid #c9b38b88;color:#fff8e7;border-radius:8px;box-sizing:border-box;font:14px system-ui';
  const add=(text,aria=text)=>{const b=document.createElement('button');b.type='button';b.textContent=text;b.setAttribute('aria-label',aria);b.style.cssText='padding:8px;margin:2px;background:#e4d7bc;color:#302d24;border:0;border-radius:3px;touch-action:none;font:inherit';row.append(b);return b;};
  const startLabel=arrival?'Walk from West Gate':'Walk the Watercourt';
- const play=add(startLabel),use=add('Use sluice');let active=false,opened=true,lastWay='';
+ const play=add(startLabel),use=add('Use sluice');play.setAttribute('aria-pressed','false');let active=false,opened=true,lastWay='';
  pane.append(row,status);document.body.append(pane);
  const held=new Set();let state=arrival?{...arrivalStart}:workroom?{...initial(),x:-41.62,z:25.92}:initial(),dx=0,dy=0,last=0,startTime=0,drag=null,windowFrame=0;
  const canvas=document.querySelector('canvas');
@@ -80,7 +80,7 @@ export function mountWatercourtWalk({floorY,render,toggleWater,tickWater,workroo
   windowFrame=requestAnimationFrame(next);
  }
  play.onclick=()=>{
-  active=!active;play.textContent=active?'Exit walk':startLabel;
+  active=!active;play.textContent=active?'Exit walk':startLabel;play.setAttribute('aria-label',play.textContent);play.setAttribute('aria-pressed',String(active));
   for(const b of Array.from(row.children).slice(2))b.hidden=!active;
   if(active){canvas.style.touchAction='none';last=0;startTime=performance.now();windowFrame=requestAnimationFrame(next);
    status.textContent='WASD or arrows. Drag to look. Use the sluice beside the wheel.';}
