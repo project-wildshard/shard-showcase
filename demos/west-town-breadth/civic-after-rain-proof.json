@@ -1,0 +1,267 @@
+{
+  "key": "Main Street to Pump House continuous review",
+  "draws": 1018,
+  "triangles": 5087790,
+  "route": {
+    "nativeFloorSamples": 1273,
+    "nativePlayerSteps": 1274,
+    "stalledSteps": 0,
+    "traveledMeters": 87.46,
+    "sluiceReach": true,
+    "notTeleported": true,
+    "starts": "Main Street",
+    "ends": "Pump House"
+  },
+  "vaults": {
+    "seats": [
+      {
+        "id": "verdigris",
+        "sourceBearings": [
+          [
+            -70.9,
+            6.55,
+            -6.4
+          ],
+          [
+            -70.9,
+            6.86,
+            6.198
+          ],
+          [
+            -67.04,
+            6.55,
+            -6.247
+          ],
+          [
+            -67.04,
+            6.86,
+            6.232
+          ],
+          [
+            -66.45,
+            6.09,
+            -6.181
+          ],
+          [
+            -66.45,
+            6.86,
+            6.198
+          ]
+        ],
+        "bounds": [
+          [
+            -71.02000000000001,
+            6.2731,
+            -5.5426600938797
+          ],
+          [
+            -66.33,
+            7.598620133317804,
+            5.378229871368408
+          ]
+        ]
+      },
+      {
+        "id": "madder",
+        "sourceBearings": [
+          [
+            -65.9,
+            5.98,
+            -6.189
+          ],
+          [
+            -65.9,
+            6.21,
+            6.232
+          ],
+          [
+            -62.78,
+            6.49,
+            -6.247
+          ],
+          [
+            -62.78,
+            6.21,
+            6.198
+          ],
+          [
+            -62.17,
+            6.63,
+            -6.28
+          ],
+          [
+            -62.17,
+            6.21,
+            5.894
+          ]
+        ],
+        "bounds": [
+          [
+            -66.02000000000001,
+            6.1469,
+            -5.43586493549347
+          ],
+          [
+            -62.050000000000004,
+            7.51579016984323,
+            5.379969874000549
+          ]
+        ]
+      },
+      {
+        "id": "lichen",
+        "sourceBearings": [
+          [
+            -61.89,
+            6.73,
+            -6.4
+          ],
+          [
+            -61.89,
+            6.3,
+            5.606
+          ],
+          [
+            -58.81,
+            6.73,
+            -6.4
+          ],
+          [
+            -58.81,
+            6.3,
+            6.198
+          ],
+          [
+            -58.11,
+            6.73,
+            -6.4
+          ],
+          [
+            -58.11,
+            6.3,
+            6.198
+          ]
+        ],
+        "bounds": [
+          [
+            -62.01,
+            6.2629,
+            -5.560406936313911
+          ],
+          [
+            -57.99,
+            7.473360144275432,
+            5.340659952735901
+          ]
+        ]
+      }
+    ],
+    "minimumWalkClearance": 6.083,
+    "measuredWalkPositions": 185,
+    "fabricTriangles": 20160,
+    "materials": 3,
+    "drawBatches": 3,
+    "addedColliders": 0,
+    "mainStreetSegment": [
+      -70.9,
+      -58.11
+    ]
+  },
+  "stone": {
+    "bounds": {
+      "west": -94,
+      "east": -29,
+      "north": -13,
+      "south": 35
+    },
+    "wetFromDrainageNotPerMesh": true,
+    "materials": 10,
+    "stoneDrawBatches": 10,
+    "namedBatches": [
+      "Fitted civic paving and four-sided stone plinth",
+      "Rebuilt block road",
+      "Rebuilt block limestone",
+      "Rebuilt block bed"
+    ],
+    "addedGeometry": 0,
+    "addedDrawCalls": 0,
+    "addedColliders": 0,
+    "relativeRoughness": true
+  },
+  "light": {
+    "sourceDirectionalLightReused": true,
+    "stableWorldShadowOrigin": [
+      -57.5,
+      6.2,
+      14.9
+    ],
+    "sunDirection": [
+      -29,
+      36,
+      -40
+    ],
+    "shadowWorldSize": [
+      122,
+      101
+    ],
+    "shadowResolution": 3072,
+    "shaderPassesAdded": 0,
+    "collidersAdded": 0
+  },
+  "preview": "?preset=civic-after-rain",
+  "baseline": "?preset=civic-market-reveal",
+  "proofFrames": {
+    "nativeCanvas": [
+      760,
+      428
+    ],
+    "matchedPairs": 6,
+    "progress": [
+      0,
+      0.105,
+      0.265,
+      0.5,
+      0.74,
+      0.94
+    ],
+    "changes": [
+      {
+        "seat": 0,
+        "pixelsOver8Rgb": 231832,
+        "averageRGBDifference": 28.27
+      },
+      {
+        "seat": 1,
+        "pixelsOver8Rgb": 149562,
+        "averageRGBDifference": 19.46
+      },
+      {
+        "seat": 2,
+        "pixelsOver8Rgb": 156415,
+        "averageRGBDifference": 13.0
+      },
+      {
+        "seat": 3,
+        "pixelsOver8Rgb": 215157,
+        "averageRGBDifference": 23.16
+      },
+      {
+        "seat": 4,
+        "pixelsOver8Rgb": 24803,
+        "averageRGBDifference": 5.65
+      },
+      {
+        "seat": 5,
+        "pixelsOver8Rgb": 759,
+        "averageRGBDifference": 2.04
+      }
+    ],
+    "browserConsoleErrors": 0
+  },
+  "sourceBaseline": {
+    "joinedPoints": 1929,
+    "missing": 0
+  },
+  "nativeGroundAndGameplayGeometryChanged": false,
+  "pathChanged": false
+}

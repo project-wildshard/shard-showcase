@@ -7,6 +7,10 @@ import {resolveWestJunctionPreset} from './west-junction-environment-preset.mjs'
 const civic=resolveWildshardWorkingDistricts('?preset=civic-market-reveal');
 assert.equal(civic.get('preset'),'civic-watercourse');
 assert(civic.has('main-street-loom-palette')&&civic.has('civic-market-reveal')&&civic.has('main-street-roof-lanterns')&&civic.has('civic-avenue-materials')&&civic.has('civic-roofline-swifts'));
+const afterRain=resolveWildshardWorkingDistricts('?preset=civic-after-rain');
+assert.equal(afterRain.get('preset'),'civic-watercourse');
+for(const flag of ['civic-market-reveal','civic-stone-rainline','civic-dyers-vaults','civic-reveal-directional-light'])assert(afterRain.has(flag));
+for(const flag of ['civic-stone-rainline','civic-dyers-vaults','civic-reveal-directional-light'])assert(!civic.has(flag));
 const test=resolveWildshardWorkingDistricts('?preset=shardbreak-watershed');
 const east=resolveShardbreakRidgePreset(test);
 assert.equal(east.get('preset'),'shardbreak-ridge');

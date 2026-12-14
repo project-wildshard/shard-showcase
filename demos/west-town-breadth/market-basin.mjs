@@ -81,10 +81,12 @@ const spans=[
  {name:'Guild street',x:[-86.7,-82.1],edge:[-6.02,6.02],mount:[5.54,5.43],rise:2.38,cloth:'#ad633a',band:'#e2bb76',layout:'street'},
  {name:'Market mouth',x:[-70.1,-61.9],edge:[-6.04,6.04],mount:[6.17,6.49],rise:2.80,cloth:'#376c62',band:'#d0aa65',layout:'market'},
 ];
-function arches(scene){
+function arches(scene,splitMarketCloth){
  const root=new T.Group();root.name='Market basin: three cantilevered guild spans';scene.add(root);
  const metal=C('#4c5146'),bright=C('#b18a53'),dark=C('#3d372b'),oak=C('#613c2d');
  const d=drafter(),anchors=[];let lanterns=0,clothPanels=0;
+ const split=splitMarketCloth?{draft:drafter(),root:new T.Group()}:null;
+ if(split){split.root.name='Original paired market mouth cloth';root.add(split.root);}
  const glow=new T.Group(),glowGeo=new T.SphereGeometry(.158,10,8);
  const glowMat=new T.MeshBasicMaterial({color:'#ffc17f',toneMapped:false});
  glow.name='Warm glass lanterns';root.add(glow);
@@ -135,16 +137,17 @@ function arches(scene){
    for(let mode=0;mode<2;mode++){
     const s=I[mode],inds=[];
     for(let j=0;j<s.length;j+=3)inds.push(s[j],s[j+1],s[j+2],s[j]+n,s[j+2]+n,s[j+1]+n);
-    d.add('linen',surf([...P,...P],inds),C(mode?q.band:q.cloth),null,.021,671+mode+i);
+    (split&&q.layout==='market'?split.draft:d).add('linen',surf([...P,...P],inds),C(mode?q.band:q.cloth),null,.021,671+mode+i);
    }
    clothPanels++;
   }
  }
  const batches=d.attach(root);
+ if(split)split.draft.attach(split.root);
  scene.updateMatrixWorld(true);
  const b=new T.Box3().setFromObject(root,true);
  if(b.min.y<4.6)throw Error('Guild spans enter the walking clearance');
- return {spans:spans.map(({name,x,edge})=>({name,x,width:edge[1]-edge[0]})),anchors,lanterns,clothPanels,overheadMin:round(b.min.y),batches};
+ return {spans:spans.map(({name,x,edge})=>({name,x,width:edge[1]-edge[0]})),anchors,lanterns,clothPanels,overheadMin:round(b.min.y),batches,toggleOriginalMouthCloth:split?show=>{split.root.visible=!!show;}:null};
 }
 
 function crown(scene,base){
@@ -184,8 +187,8 @@ function crown(scene,base){
  function brightMetal(){return C('#ab8c5d');}
 }
 
-export function buildMarketBasin({scene,base,sun,renderer}){
- const geography=escarpment(scene),street=arches(scene),landmark=crown(scene,base);
+export function buildMarketBasin({scene,base,sun,renderer,splitMarketCloth=false}){
+ const geography=escarpment(scene),street=arches(scene,splitMarketCloth),landmark=crown(scene,base);
  const hemi=scene.children.find(o=>o.isHemisphereLight),sky=scene.getObjectByName('West Town high haze and broken cloud');
  if(!hemi||!sky||!scene.fog)throw Error('Expected original town lights and sky');
  hemi.color.set('#b4cce0');hemi.groundColor.set('#8a7460');hemi.intensity=.90;

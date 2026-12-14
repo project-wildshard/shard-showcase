@@ -91,6 +91,8 @@ import {buildStableDressedThresholdPiers} from "./stable-dressed-threshold-piers
 import {buildStablePaddockGroundcloth} from "./stable-paddock-groundcloth.mjs";
 import {buildStableFieldCommons} from "./stable-field-commons.mjs";
 import {CIVIC_WATERCOURSE_PRESET,resolveCivicPlayablePreset} from "./civic-playable-preset.mjs";
+import {hangCivicDyersVaults} from "./civic-dyers-vaults.mjs";
+import {fitCivicStoneRainline} from "./civic-stone-rainline.mjs";
 import {planWestCivicWatercourse} from "./west-civic-watercourse-walk.mjs";
 import {buildCivicArmillaryBeacon} from "./civic-armillary-beacon.mjs";
 import {buildWatercourtKeepersCeramics} from "./watercourt-keepers-ceramics.mjs";
@@ -1019,7 +1021,7 @@ const workingFrontHoods=joinedWalk&&opt.has("working-front-hoods")?buildWorkingF
 const gatePavedLandings=joinedWalk&&opt.has("gate-paved-landings")?surfaceGatePavedLandings({scene,floorY}):null;
 const arrivalExchangeCanopies=joinedWalk&&opt.has("arrival-exchange-canopies")?buildArrivalExchangeCanopies({scene,base,lots:townLots}):null;
 let weatherLook=null,weatherShown=false;
-const marketBasin=joinedWalk&&opt.has("market-basin")?buildMarketBasin({scene,base,sun,renderer}):null;
+const marketBasin=joinedWalk&&opt.has("market-basin")?buildMarketBasin({scene,base,sun,renderer,splitMarketCloth:opt.has("civic-dyers-vaults")}):null;
 if(marketBasin)window.marketBasinCamera=(shot,u)=>{
  const q=Math.min(1,Math.max(0,Number(u))),s=q*q*(3-2*q);
  const lerp=(a,b)=>a.map((x,i)=>T.MathUtils.lerp(x,b[i],s));
@@ -2192,6 +2194,21 @@ if(mainStreetLoomPalette)window.mainStreetLoomPaletteReview=(key,on)=>{
 const civicAvenueMaterials=westCivicWatercourse&&opt.has("civic-avenue-materials")?harmonizeCivicAvenueMaterials(scene):null;
 if(civicAvenueMaterials)window.civicAvenueMaterialReview=(t,on)=>{
  civicAvenueMaterials.toggle(on);return window.westCivicWatercourseReview(t);
+};
+const civicStoneRainline=westCivicWatercourse&&opt.has("civic-stone-rainline")?fitCivicStoneRainline(scene):null;
+if(civicStoneRainline)window.civicStoneRainlineReview=(t,on)=>{
+ civicStoneRainline.toggle(on);const frame=window.westCivicWatercourseReview(t);
+ return {...frame,stone:civicStoneRainline.receipt,route:westCivicWatercourse.proof};
+};
+const civicDyersVaults=westCivicWatercourse&&opt.has("civic-dyers-vaults")?hangCivicDyersVaults(scene,base,floorY,westCivicWatercourse,townLots):null;
+if(civicDyersVaults)marketBasin?.street?.toggleOriginalMouthCloth(false);
+if(civicDyersVaults||civicStoneRainline)window.civicAfterRainReview=(t,active)=>{
+ civicDyersVaults?.toggle(active);
+ if(civicDyersVaults)marketBasin?.street?.toggleOriginalMouthCloth(!active);
+ civicStoneRainline?.toggle(active);
+ civicRevealLight?.toggle(active);
+ const frame=window.westCivicWatercourseReview(t);
+ return {...frame,route:westCivicWatercourse.proof,vaults:civicDyersVaults?.receipt,stone:civicStoneRainline?.receipt,light:civicRevealLight?.receipt};
 };
 const civicRooflineSwifts=(civicSquare||civicCanopyCourts)&&opt.has("civic-roofline-swifts")?addCivicRooflineSwifts(scene):null;
 if(civicRooflineSwifts)window.civicRooflineSwiftsReview=(key,t,on)=>{
