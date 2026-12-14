@@ -1,0 +1,90 @@
+{
+  "courts": [
+    {
+      "name": "North rain well",
+      "z": -26.37,
+      "x": -100.13,
+      "foot": 0.012,
+      "height": 3.35,
+      "wallPavilion": true
+    },
+    {
+      "name": "Trade court fountain seat",
+      "z": -12.84,
+      "x": -91.05,
+      "foot": 0.07,
+      "height": 3.13,
+      "wallPavilion": true
+    },
+    {
+      "name": "Dyers wash pavilion",
+      "z": 12.3,
+      "x": -100.16,
+      "foot": 0.012,
+      "height": 3.74,
+      "wallPavilion": true
+    }
+  ],
+  "shapeSurfaces": 540,
+  "columns": 9,
+  "castProofs": 24,
+  "minStreetSetback": 2.53,
+  "retainedRoute": {
+    "key": "moversPark",
+    "length": 142,
+    "samples": 693,
+    "supportRange": [
+      0.012000000104308017,
+      0.09000000357627869
+    ],
+    "missing": 0
+  },
+  "noFloorEditing": true,
+  "addedColliderCount": 0,
+  "drawBatches": 5,
+  "nativeFrames": {
+    "viewport": [
+      760,
+      428
+    ],
+    "matchedPositions": 6,
+    "stats": [
+      {
+        "seat": 0,
+        "beforeAfterPixelsAbove8": 11932,
+        "averageRGBChange": 2.753
+      },
+      {
+        "seat": 1,
+        "beforeAfterPixelsAbove8": 14566,
+        "averageRGBChange": 3.362
+      },
+      {
+        "seat": 2,
+        "beforeAfterPixelsAbove8": 11231,
+        "averageRGBChange": 1.751
+      },
+      {
+        "seat": 3,
+        "beforeAfterPixelsAbove8": 38080,
+        "averageRGBChange": 6.609
+      },
+      {
+        "seat": 4,
+        "beforeAfterPixelsAbove8": 20272,
+        "averageRGBChange": 3.263
+      },
+      {
+        "seat": 5,
+        "beforeAfterPixelsAbove8": 9483,
+        "averageRGBChange": 0.731
+      }
+    ],
+    "selectedViews": [
+      1,
+      3,
+      4
+    ],
+    "consoleErrors": 0
+  }
+}

@@ -1,3 +1,4 @@
+import {buildCrossTownWaterStops} from "./cross-town-water-stops.mjs";
 import {composeCrossTownObliqueLight} from "./cross-town-oblique-light.mjs";
 import {dressCrossTownRoadCourses} from "./cross-town-road-courses.mjs";
 import {buildCrossTownGalleryRoofs} from "./cross-town-gallery-roofs.mjs";
@@ -2480,6 +2481,14 @@ if(northSouthGreenStreet&&opt.has('cross-town-oblique-light')){
   return {...frame,light:crossTownObliqueLight.receipt};
  };
 }
+const crossTownWaterStops=northSouthGreenStreet&&opt.has('cross-town-water-stops')?buildCrossTownWaterStops(scene,townLots,floorY):null;
+if(crossTownWaterStops)window.crossTownWaterStopsReview=(t,on)=>{
+ crossTownWaterStops.toggle(on);
+ if(crossTownObliqueLight)crossTownObliqueLight.toggle(true,on!==window.waterCourtLastVisibility);
+ window.waterCourtLastVisibility=on;
+ const frame=window.northSouthGreenStreetReview(t,true);
+ return {...frame,courts:crossTownWaterStops.receipt};
+};
 if(northSouthGreenStreet){
  window.northSouthGreenStreetReview=(t,on)=>{
   northSouthGreenStreet.toggle(on);
