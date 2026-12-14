@@ -543,7 +543,7 @@ function stream(force=false){
   setMarketRoad(null);
  }
  if(!marketExchange&&nearExchange){
-  marketExchange=buildMarketExchange(nearExchange,locationOptions.get("setts")==="legacy",locationOptions.get("roof")==="legacy");liveWorld.add(marketExchange.root);
+  marketExchange=buildMarketExchange(nearExchange,locationOptions.get("setts")==="legacy",locationOptions.get("roof")==="legacy",locationOptions.get("settsWear")==="legacy");liveWorld.add(marketExchange.root);
   const road=marketRoad(nearExchange);if(road){roadMarkers=buildRoadMarkers(road);liveWorld.add(roadMarkers.root);}
   setMarketRoad(road);
   if(nearExchange.id==='market:11:7'){

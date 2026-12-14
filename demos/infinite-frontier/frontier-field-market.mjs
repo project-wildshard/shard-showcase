@@ -74,7 +74,7 @@ clothMaterial.onBeforeCompile=s=>{
 clothMaterial.customProgramCacheKey=()=>'outland-market-weave-1';
 const lanternMaterial=new T.MeshStandardMaterial({vertexColors:true,side:T.DoubleSide,roughness:.41,emissive:'#e68533',emissiveIntensity:.42});
 
-export function buildMarketExchange(m,legacySetts=false,legacyRoofs=false){
+export function buildMarketExchange(m,legacySetts=false,legacyRoofs=false,legacyWear=false){
  const root=new T.Group();root.name=m.name+' · dry-ground salt road market';root.position.set(m.x,m.y,m.z);root.rotation.y=m.yaw;
  const S=batch(),R=batch(),F=batch(),G=batch(),cloth=clothSets[m.kind].map(ink),stone=rockSets[m.kind].map(ink);
  const floor=(u,v)=>marketGround(m,u,v)-m.y;
@@ -100,11 +100,20 @@ export function buildMarketExchange(m,legacySetts=false,legacyRoofs=false){
  if(!legacySetts)for(const q of seatStreetSetts(m.seed)){
   const [x,z]=q.centre,c=shade(stone[1],.64+q.colour*.48).lerp(stone[0],.08+.19*q.bury);
   const rockShade=q.bury*.058;
-  const top=V(x,yAt(x,z)+.026+rockShade,z);
-  const ring=q.vertices.map(([a,b])=>V(a,yAt(a,b)-.009,b));
+  // Edge rows sink into the sediment irregularly, rather than stopping
+  // like a flat board laid across the dirt. This is purely surface art.
+  const wear=(u,v)=>{
+   if(legacyWear)return 0;
+   const a=Math.max(0,1-(v+22.93)/4.8),b=Math.max(0,1-(25.10-v)/3.9);
+   const noise=.49+.36*Math.sin(u*.81+v*.73+.17)+.15*Math.cos(u*3.61-v*.205);
+   const edge=Math.max(0,(Math.abs(u)-1.49)/1.07);
+   return .19*(a*a+b*b)*(.47+noise*.71)+.082*edge*edge*noise+.016*q.bury;
+  };
+  const top=V(x,yAt(x,z)+.026+rockShade-wear(x,z),z);
+  const ring=q.vertices.map(([a,b])=>V(a,yAt(a,b)-.009-wear(a,b),b));
   const crown=q.vertices.map(([a,b],i)=>{
    const U=lerp(a,x,.04),V0=lerp(b,z,.04),relief=.027+rockShade*.45+.018*hash(i,q.i,m.seed+q.j);
-   return V(U,yAt(U,V0)+relief,V0);
+   return V(U,yAt(U,V0)+relief-wear(U,V0),V0);
   });
   for(let j=0;j<ring.length;j++){
    const k=(j+1)%ring.length;

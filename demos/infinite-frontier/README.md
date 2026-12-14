@@ -1237,3 +1237,11 @@ A dry, grade-limited path descends from Stillreed Exchange to the west causeway 
 ```sh
 node demos/infinite-frontier/capture-stillreed-bank-route.mjs LOCAL_REVIEW_URL OUTPUT_DIR
 ```
+
+## Paving that meets earth
+
+The outer courses and ends of exchange paving now submerge unevenly into the surrounding terrain, without removing any native support or changing player collision.
+
+```sh
+node demos/infinite-frontier/capture-frontier-street-sett-wear.mjs LOCAL_REVIEW_URL OUTPUT_DIR
+```
