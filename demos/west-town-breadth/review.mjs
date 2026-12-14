@@ -1,3 +1,4 @@
+import {buildEastGateRainSills} from "./east-gate-rain-sills.mjs";
 import {buildEastGateRainhouses} from "./east-gate-caravan-rainhouses.mjs";
 import {planCivicEastApproach} from "./civic-east-approach.mjs";
 import {buildParkSouthWatershed} from "./park-southern-watershed-reveal.mjs";
@@ -2052,6 +2053,8 @@ if(shardbreakRoadReveal)window.shardbreakEastRoadReveal=fraction=>{
 };
 const civicEastApproach=shardbreakRoadReveal&&opt.has("civic-east-approach")?planCivicEastApproach(scene,floorY,eastProof.floorEast,shardbreakRoadReveal):null;
 if(civicEastApproach)window.civicEastApproachReview=t=>{
+ eastRoadWatercatchRunnels?.time(t*28);
+ dynamicEastWater?.time(t*28);
  const frame=civicEastApproach.shot(t);
  return {...frame,...wardView(frame.chapter,frame.eye,frame.aim,frame.fov),route:civicEastApproach.receipt};
 };
@@ -2062,6 +2065,13 @@ if(eastGateRainhouses)window.eastGateRainhousesReview=(t,on)=>{
  shardbreakWideLight?.invalidate();
  const frame=window.civicEastApproachReview(t);
  return {...frame,rainhouses:eastGateRainhouses.receipt};
+};
+const eastGateRainSills=civicEastApproach&&opt.has("east-gate-rain-sills")?buildEastGateRainSills(scene,floorY,civicEastApproach.receipt):null;
+if(eastGateRainSills)window.eastGateRainSillsReview=(t,on)=>{
+ eastGateRainSills.toggle(on);
+ shardbreakWideLight?.invalidate();
+ const frame=window.civicEastApproachReview(t);
+ return {...frame,rainSill:eastGateRainSills.receipt,gateMasonry:eastGateMasonry?.protectedWidth};
 };
 if(shardbreakRidgeHamlet&&opt.has("shardbreak-wide-composition-light")){
  shardbreakWideLight=buildShardbreakWideCompositionLight(scene,sun,renderer,{

@@ -1,0 +1,58 @@
+{
+  "route": {
+    "nativePrologueMeters": 33.34,
+    "totalCameraMeters": 120.57,
+    "floorSamples": 765,
+    "clearanceRays": 4560,
+    "nativeSeamDifference": 0,
+    "largestGradeStep": 0.082,
+    "retainedEastRail": 87.23,
+    "scenicCameraOnly": true,
+    "geometryAndCollidersChanged": false
+  },
+  "rainSills": {
+    "collectors": [
+      {
+        "side": "north pier",
+        "seat": [
+          -6.59,
+          0,
+          -5.14
+        ],
+        "archFace": -6.938
+      },
+      {
+        "side": "south pier",
+        "seat": [
+          -6.59,
+          0,
+          5.14
+        ],
+        "archFace": -6.935
+      }
+    ],
+    "originalGroundSupports": 10,
+    "groundProbes": 10,
+    "shapedSillStones": 48,
+    "minToOriginalCenter": 4.68,
+    "noRouteOrColliderChanges": true
+  },
+  "gateMasonry": 12,
+  "nativeFrames": {
+    "viewport": [
+      760,
+      428
+    ],
+    "pairs": 6,
+    "collectorChangedPixelsOver8": [
+      3010,
+      7849,
+      0,
+      0,
+      0,
+      0
+    ],
+    "timberComparison": "Same initial camera before the stone preset from W624; background also includes W625 shelters in the newer view",
+    "consoleErrorsThroughStillReceipt": 0
+  }
+}
