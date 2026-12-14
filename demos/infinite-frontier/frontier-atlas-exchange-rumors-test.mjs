@@ -1,0 +1,13 @@
+import assert from 'node:assert/strict';
+import {chartExchangeRumors} from './frontier-atlas-exchange-rumors.mjs';
+const local={x:73026,z:47387,width:298,height:180,span:54000};
+const a=chartExchangeRumors(local);
+assert(a.length>=4&&a.length<=8&&a[0].id==='market:11:7');
+assert(a.every(q=>q.rumor&&Math.abs(q.x-local.x)<local.span/2));
+const b=chartExchangeRumors(local,['market:11:7']);
+assert(!b.some(q=>q.id==='market:11:7'));
+const c=chartExchangeRumors({x:-285,z:-425,width:298,height:180,span:160000});
+assert(c.some(q=>q.id==='market:11:7')&&c.length<=8);
+assert(chartExchangeRumors({x:0,z:0,width:298,height:180,span:1600}).length===0);
+assert(new Set(a.map(q=>q.id)).size===a.length);
+console.log(JSON.stringify({visibleLocalRumors:a.length,wideOverviewRumors:c.length,visitedMarketRemoved:true}));

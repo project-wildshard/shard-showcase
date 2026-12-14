@@ -1027,3 +1027,16 @@ point.
 node demos/infinite-frontier/stillreed-waterfowl-test.mjs
 node demos/infinite-frontier/capture-stillreed-waterfowl.mjs LOCAL_REVIEW_URL OUTPUT_DIR
 ```
+
+## Discovering exchanges
+
+The atlas background worker proposes nearby seeded markets and
+highlights them as unvisited triangles. A player can select the
+rumor as a waypoint. Walk into the market and the new known landmark
+replaces the rumor without duplicate pins. The world is not enumerated
+before drawing it.
+
+```sh
+node demos/infinite-frontier/frontier-atlas-exchange-rumors-test.mjs
+node demos/infinite-frontier/capture-frontier-atlas-exchanges.mjs LOCAL_REVIEW_URL OUTPUT_DIR
+```
