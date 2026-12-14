@@ -1229,3 +1229,11 @@ Native-ground firs mark the higher banks above the glacier. The path is kept cle
 ```sh
 node demos/infinite-frontier/capture-skyrime-snowline-firs.mjs LOCAL_REVIEW_URL OUTPUT_DIR
 ```
+
+## From market to marsh
+
+A dry, grade-limited path descends from Stillreed Exchange to the west causeway landing. The ochre-and-cedar stakes mark the bends across the original slope. Terrain, floodwater and the causeway are unaltered.
+
+```sh
+node demos/infinite-frontier/capture-stillreed-bank-route.mjs LOCAL_REVIEW_URL OUTPUT_DIR
+```
