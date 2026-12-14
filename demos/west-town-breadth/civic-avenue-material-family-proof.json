@@ -1,0 +1,68 @@
+{
+  "native": {
+    "visualContinuity": [
+      "Main Street",
+      "Guild Market",
+      "Civic threshold"
+    ],
+    "nativeMeshesUnchanged": true,
+    "compatibleSurfaceBatches": 14,
+    "surfaceFamilies": [
+      "copper",
+      "lime",
+      "metal",
+      "oak",
+      "paving",
+      "roof",
+      "stone"
+    ],
+    "civicFlagstoneIncluded": false,
+    "worldSpaceBands": true,
+    "additionalDraws": 0,
+    "additionalColliders": 0
+  },
+  "browser": {
+    "material": {
+      "visualContinuity": [
+        "Main Street",
+        "Guild Market",
+        "Civic threshold"
+      ],
+      "nativeMeshesUnchanged": true,
+      "compatibleSurfaceBatches": 33,
+      "surfaceFamilies": [
+        "civicPaving",
+        "lime",
+        "metal",
+        "oak",
+        "paving",
+        "roof",
+        "stone"
+      ],
+      "civicFlagstoneIncluded": true,
+      "worldSpaceBands": true,
+      "additionalDraws": 0,
+      "additionalColliders": 0
+    },
+    "walk": {
+      "nativeFloorSamples": 1273,
+      "nativePlayerSteps": 1274,
+      "stalledSteps": 0,
+      "traveledMeters": 87.46,
+      "sluiceReach": true,
+      "notTeleported": true,
+      "starts": "Main Street",
+      "ends": "Pump House"
+    },
+    "joined": 1929,
+    "missing": 0
+  },
+  "sameCameraPixelsDiff9": {
+    "0.11": 13316,
+    "0.23": 12340,
+    "0.35": 21162,
+    "0.46": 14648,
+    "0.58": 0,
+    "0": 12225
+  }
+}
