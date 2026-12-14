@@ -1091,3 +1091,16 @@ show the market, rim, and inner fault.
 node demos/infinite-frontier/cinder-basin-test.mjs
 node demos/infinite-frontier/capture-cinder-basin.mjs LOCAL_REVIEW_URL OUTPUT_DIR
 ```
+
+## Cinder’s basalt groups
+
+The fault basin carries 78 native-ground basalt columns, split between
+selected ledges rather than scattered over the road. The tallest rises
+over 26 m from its own foundation. They use one baked mesh, with
+collision limited to the column feet. Two matched native viewpoints
+show the change.
+
+```sh
+node demos/infinite-frontier/cinder-basin-prisms-test.mjs
+node demos/infinite-frontier/capture-cinder-basin-prisms.mjs LOCAL_REVIEW_URL OUTPUT_DIR
+```
