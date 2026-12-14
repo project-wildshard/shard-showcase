@@ -1,0 +1,39 @@
+{
+  "geometry": {
+    "sceneryOnly": true,
+    "nativeNorthBoundary": -245,
+    "overviewStructures": 2,
+    "roofPanels": 88,
+    "rockFittedFoundations": 81,
+    "supportMembers": 128,
+    "originalPineStemsUnchanged": true,
+    "addedColliders": 0,
+    "meshBatches": 12
+  },
+  "browser": {
+    "sceneryOnly": true,
+    "nativeNorthBoundary": -245,
+    "overviewStructures": 2,
+    "roofPanels": 88,
+    "rockFittedFoundations": 81,
+    "supportMembers": 128,
+    "originalPineStemsUnchanged": true,
+    "addedColliders": 0,
+    "meshBatches": 12
+  },
+  "routeSamples": 1929,
+  "frames": {
+    "before-northern-oval-overlooks-west-overlook.png": "3b0b3461f44f866bbd04a5c893154792c39f996469e3b5964e3bb476f8411b46",
+    "after-northern-oval-overlooks-west-overlook.png": "42c228672187a91496dbacc19d698ba634b06febe006ca3aead83213dfaecd86",
+    "before-northern-oval-overlooks-east-overlook.png": "bec46457bea576a29a78cd81422038d5f7688f8810f1a62ad7192c08796de048",
+    "after-northern-oval-overlooks-east-overlook.png": "9f2cda896f79a954b4e9725c7ca9bf99063de2115f19e8c3649c863a496cc631",
+    "before-northern-oval-overlooks-whole-oval-bank.png": "c5594aa5b5d16280075f48a6f6f587fc7cc5ff53628e7a8a48811d4529696c08",
+    "after-northern-oval-overlooks-whole-oval-bank.png": "588846b9e0045725dcc9d80db0c2bebcc0e24100e3efdcf7ac9a9394c35a8d01"
+  },
+  "comparison": "Same camera and original geometry; only two dressed spectator overlooks outside the original playable court are toggled.",
+  "changedPixelsOverThreeRGB": {
+    "west-overlook": 12491,
+    "east-overlook": 15357,
+    "whole-oval-bank": 4982
+  }
+}

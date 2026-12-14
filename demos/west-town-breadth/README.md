@@ -3349,3 +3349,8 @@ batches. The original stems, rooted transforms and native grove stay fixed.
 Add `&northern-coppice-bands` with `&north-course-sawtooth` for weathered
 turf and grounded low shrubs beyond the original north edge. The existing
 fir stems, ridge geometry and course remain fixed.
+
+### Northern oval overlooks
+Add `&northern-oval-overlooks` with `&north-course-sawtooth` for two
+timber and stone overlooks beyond the original north edge. The riding
+oval, timer, collision and native fir stems remain unchanged.

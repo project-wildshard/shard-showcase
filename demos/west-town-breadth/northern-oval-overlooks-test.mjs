@@ -1,0 +1,16 @@
+import * as T from 'three';
+import assert from 'node:assert/strict';
+import {readFile} from 'node:fs/promises';
+import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
+globalThis.self=globalThis;
+const bytes=await readFile(process.argv[2]??new URL('../baseline/range-landscape-WIP.glb',import.meta.url));
+const {scene:base}=await new GLTFLoader().register(()=>({name:'native bridge',loadTexture:()=>Promise.resolve(new T.Texture())})).parseAsync(bytes.buffer.slice(bytes.byteOffset,bytes.byteOffset+bytes.byteLength),'');
+import {buildNorthCourseSawtooth} from './north-course-sawtooth.mjs';
+import {buildNorthernOvalOverlooks} from './northern-oval-overlooks.mjs';
+const scene=new T.Scene();scene.add(base);const h=buildNorthCourseSawtooth(scene,base);
+const before=new Map();scene.traverse(o=>{if(o.isMesh)before.set(o,[o.geometry,o.material,o.visible]);});
+const s=buildNorthernOvalOverlooks(scene,base),bounds=new T.Box3().setFromObject(s.root,true);
+assert(s.receipt.roofPanels===88&&s.receipt.overviewStructures===2&&bounds.max.z < -247.9);
+for(const [o,[g,m,v]] of before)assert(g===o.geometry&&m===o.material&&v===o.visible);
+s.toggle(false);assert(!s.root.visible);
+console.log(JSON.stringify(s.receipt));
