@@ -3319,3 +3319,8 @@ in the existing renderer. No geometry, route, control or site changes.
 Add `&west-junction-sedges` beside `&west-junction-catchment` for two
 drainage belts of tapered sedges. Instances are anchored to the native
 grade and screened against nearby course structures and path overlays.
+
+### Shardbreak spill aprons
+Add `&shardbreak-spill-aprons` beside `&cliff-cistern` for dark wet rock,
+textured spill flows, and translucent catch aprons beneath the two falls.
+The cliff and all original route surfaces are unchanged.

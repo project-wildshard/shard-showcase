@@ -1,0 +1,33 @@
+{
+  "geometry": {
+    "sceneryOnly": true,
+    "sourceRockUnchanged": true,
+    "originalStreams": 2,
+    "foamingAprons": 2,
+    "apronVertices": 1078,
+    "underlyingCollidersTouched": 0
+  },
+  "browser": {
+    "sceneryOnly": true,
+    "sourceRockUnchanged": true,
+    "originalStreams": 2,
+    "foamingAprons": 2,
+    "apronVertices": 1078,
+    "underlyingCollidersTouched": 0
+  },
+  "routeSamples": 1929,
+  "frames": {
+    "before-shardbreak-spill-aprons-cistern-road.png": "cd4437dea99686f01d243b6b03eec3cd130dd23f8ca796cf6b408943e1635e23",
+    "after-shardbreak-spill-aprons-cistern-road.png": "e54d501e70e347216b563fd035fb07aeeb1c8d55c316faeeecee9196e60f0621",
+    "before-shardbreak-spill-aprons-south-fall-apron.png": "6bf44a0d8fafb8a541f0ca6cbaf284a82fd51d7aa3177c044bc37d5c2cae6b36",
+    "after-shardbreak-spill-aprons-south-fall-apron.png": "c338bb52432d1f0a7b5d7ea4a50d68b9e7b2652176057113d87c1e23c99286f2",
+    "before-shardbreak-spill-aprons-cliff-overview.png": "9fa532def674e969dab2274b06f699275795998510d4f9fe5657a0a93dabfdc1",
+    "after-shardbreak-spill-aprons-cliff-overview.png": "cd7aee8f4aa1bcab5b9238de371e881ee4b7cc7f2be75fa7dd67b93fa918edb3"
+  },
+  "comparison": "Same camera and original geometry; only the Shardbreak spill surfaces, wet-rock finish and foaming aprons are toggled.",
+  "changedPixelsOverThreeRGB": {
+    "cistern-road": 12401,
+    "south-fall-apron": 10123,
+    "cliff-overview": 25584
+  }
+}
