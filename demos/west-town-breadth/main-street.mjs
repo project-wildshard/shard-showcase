@@ -1,3 +1,4 @@
+import {draftOpenTrade} from "./main-street-open-trades.mjs";
 import {buildMercerWestWorkwall} from './mercer-zip-workwalls.mjs';
 import {buildWeighEastWorkfront,buildLoadingHood} from './market-loading-fronts.mjs';
 import {workingBayProfile,fitWorkingBay} from './working-corner-bays.mjs';
@@ -25,7 +26,7 @@ function opening(x,w,foot,spring){
  for(let i=1;i<=22;i++){const a=Math.PI*i/22;p.push([x+w/2*Math.cos(a),spring+w*.35*Math.sin(a)]);}
  return p;
 }
-function shop(d,s,w,h,t,upperHall=false,workshop=null,workingFront=null,joinerySpan=null){
+function shop(d,s,w,h,t,upperHall=false,workshop=null,workingFront=null,joinerySpan=null,openTrades=null){
  const arcade=s.layout==='arcade',jetty=s.layout==='jetty',loggia=s.layout==='loggia';
  const wall=C(s.wall),stone=C(s.base),oak=C(s.oak),trim=C(s.trim),dark=C('#37342a');
  const b=(m,a,y,z,x,cy,cz,c)=>d.box(m,a,y,z,x,cy,cz,c,t);
@@ -70,7 +71,10 @@ function shop(d,s,w,h,t,upperHall=false,workshop=null,workingFront=null,joineryS
     if(jetty&&i===1){for(let k=0;k<3;k++) b('oak',.10+k*.026,.54-k*.077,.12,x-.42+k*.36,foot+.49,-.60,trim);}
    }
   };
-  if(workingFront&&!q.door){
+  if(openTrades&&!q.door&&!workingFront){
+   d.preserveShading(stock,()=>stock(openTrades.stock));
+   openTrades.bays.push(draftOpenTrade({d:openTrades.draft,t,q,id:s.id,i,prism}));
+  }else if(workingFront&&!q.door){
    const ref=workshop?draft=>fitMarketWorkshopPocket({d:draft,t,q,id:s.id,i,prism,surf}):stock;
    workingFront.counters.push(d.preserveShading(ref,()=>buildWeighCounter({d,t,q:weighOpening(q),i,prism,surf})));
   }else if(workshop)workshop.push(d.preserveShading(stock,()=>fitMarketWorkshopPocket({d,t,q,id:s.id,i,prism,surf})));
@@ -153,7 +157,7 @@ function layEdges(d,floorY){
  }
  return {bounds,stones,samples,maxOffset:.025};
 }
-export function renovateMainStreet({scene,base,lots,floorY,leaseSides=false,joineryYard=false,weighHouseRear=false,civicRoofSeats=false,marketUpperFronts=false,leaseWest=false,workshopPockets=false,cornerCuts=false,workingCornerBays=false,streetWorkingFronts=false,mercersRainfronts=false,marketLoadingFronts=false,clothTallyRooms=false,mercerZipWorkwalls=false}){
+export function renovateMainStreet({scene,base,lots,floorY,leaseSides=false,joineryYard=false,weighHouseRear=false,civicRoofSeats=false,marketUpperFronts=false,leaseWest=false,workshopPockets=false,cornerCuts=false,workingCornerBays=false,streetWorkingFronts=false,mercersRainfronts=false,marketLoadingFronts=false,clothTallyRooms=false,mercerZipWorkwalls=false,openGuildTrades=false}){
  const ids=new Set(trades.map(h=>h.id)),counts=new Map(),hidden=[];
  const signs=[];
  base.traverse(o=>{
@@ -166,6 +170,7 @@ export function renovateMainStreet({scene,base,lots,floorY,leaseSides=false,join
  });
  if(counts.size!==trades.length)throw Error('Missing an original Main Street lot');
  const joinerySpan=[];
+ const openTrades=openGuildTrades?{stock:drafter(),draft:drafter(),bays:[]}:null;
  const workingFront=streetWorkingFronts?{lot:5,face:"north",counters:[],eave:null}:null;
  const d=drafter(),work=[],sides=[],yard=[],weigh=[],roofSeats=[],upperHalls=[],westWalls=[],pockets=[],corners=[],cornerBays=[],rainfronts=[],loadingFronts=[]; d.notices=[];
  for(const s of trades){
@@ -176,7 +181,7 @@ export function renovateMainStreet({scene,base,lots,floorY,leaseSides=false,join
    d.setCornerClip(corner&&['north','west'].includes(face)?corner.signed:null);
    if(face===s.front){
     const work=workshopPockets&&[4,5].includes(s.id)?[]:null;
-    const upper=shop(d,s,width,l.h,t,marketUpperFronts&&s.id===3,work,s.id===5?workingFront:null,streetWorkingFronts&&s.id===4?joinerySpan:null);
+    const upper=shop(d,s,width,l.h,t,marketUpperFronts&&s.id===3,work,s.id===5?workingFront:null,streetWorkingFronts&&s.id===4?joinerySpan:null,openTrades);
     if(upper)upperHalls.push(upper);
     if(mercersRainfronts&&s.id===3)rainfronts.push(d.preserveShading(()=>{},()=>mercerSouthRainHood({d,t,w:width,floorY,prism,surf})));
     if(work)pockets.push({lot:s.id,face,work});
@@ -244,6 +249,17 @@ export function renovateMainStreet({scene,base,lots,floorY,leaseSides=false,join
  const triangles=d.attach(group);
  if(pockets.length)for(const m of group.children)tintMarketPocketBounce(m);
  group.add(...d.notices);scene.add(group);
+ if(openTrades){
+  const old=new T.Group(),display=new T.Group();
+  old.name="Main Street original recessed closures";
+  display.name="Main Street guild sample interiors";
+  const oldTriangles=openTrades.stock.attach(old),showTriangles=openTrades.draft.attach(display);
+  group.add(old,display);old.visible=false;
+  group.userData.openTrades={
+   receipt:{bays:openTrades.bays,oldTriangles,showTriangles,originalSupports:supports.length,originalLeaseLabelsRetained:true,changedColliders:0},
+   toggle(on){display.visible=on;old.visible=!on;}
+  };
+ }
  for(const o of hidden)o.visible=false;
  return {...(loadingFronts.length?{loadingFronts}:{}),...(rainfronts.length?{rainfronts}:{}),...(joinerySpan.length?{joinerySpan}:{}),...(workingFront?{workingFront}:{}),...(cornerBays.length?{cornerBays}:{}),...(corners.length?{corners}:{}),...(upperHalls.length?{upperHalls}:{}),work,...(civicRoofSeats?{roofSeats}:{}),preservedLots:[1,2,6],supportCount:supports.length,retiredSigns:signs,edges,triangles,...(leaseSides?{leaseSides:sides}:{}),...(joineryYard?{joineryYard:yard}:{}),...(weighHouseRear?{weighHouseRear:weigh}:{}),...(westWalls.length?{westWalls}:{}),...(pockets.length?{pockets}:{}),nativeGeometryChanged:false};
 }

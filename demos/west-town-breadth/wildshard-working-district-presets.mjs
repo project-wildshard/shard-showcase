@@ -20,6 +20,14 @@ const range=[
 const games=['arrival-play','watercourt-play','review-controls','animate-ward'];
 export function resolveWildshardWorkingDistricts(search){
  const o=new URLSearchParams(search),choice=o.get('preset');
+ if(choice==='wildshard-working-guild-to-civic'){
+  o.set('preset','wildshard-open-guild-trades');
+  o.set('civic-open-market','');o.set('service-board-fronts','');
+  return resolveWildshardWorkingDistricts(o);
+ }
+ if(choice==='wildshard-open-guild-trades'){
+  o.set('preset','wildshard-guild-lime-streets');o.set('main-street-open-trades','');return resolveWildshardWorkingDistricts(o);
+ }
  if(choice==='wildshard-guild-lime-streets'){
   o.set('preset','wildshard-weathered-streets');o.set('guild-lime-wall-dressing','');return resolveWildshardWorkingDistricts(o);
  }

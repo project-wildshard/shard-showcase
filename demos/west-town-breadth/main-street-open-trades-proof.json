@@ -1,0 +1,106 @@
+{
+  "openTrades": {
+    "bays": [
+      {
+        "lot": 3,
+        "bay": 0,
+        "trade": "mercer",
+        "aperture": 2.76,
+        "depth": 1.22,
+        "displayPieces": 7,
+        "frontEdgeMax": 0.035,
+        "nativeCollisionChanged": false
+      },
+      {
+        "lot": 3,
+        "bay": 2,
+        "trade": "mercer",
+        "aperture": 2.76,
+        "depth": 1.22,
+        "displayPieces": 7,
+        "frontEdgeMax": 0.035,
+        "nativeCollisionChanged": false
+      },
+      {
+        "lot": 4,
+        "bay": 0,
+        "trade": "joinery",
+        "aperture": 2.75,
+        "depth": 1.22,
+        "displayPieces": 15,
+        "frontEdgeMax": 0.035,
+        "nativeCollisionChanged": false
+      },
+      {
+        "lot": 4,
+        "bay": 2,
+        "trade": "joinery",
+        "aperture": 3.32,
+        "depth": 1.22,
+        "displayPieces": 15,
+        "frontEdgeMax": 0.035,
+        "nativeCollisionChanged": false
+      },
+      {
+        "lot": 5,
+        "bay": 0,
+        "trade": "weigh",
+        "aperture": 2.65,
+        "depth": 1.22,
+        "displayPieces": 8,
+        "frontEdgeMax": 0.035,
+        "nativeCollisionChanged": false
+      },
+      {
+        "lot": 5,
+        "bay": 2,
+        "trade": "weigh",
+        "aperture": 2.65,
+        "depth": 1.22,
+        "displayPieces": 8,
+        "frontEdgeMax": 0.035,
+        "nativeCollisionChanged": false
+      }
+    ],
+    "oldTriangles": {
+      "oak": 1392,
+      "limestone": 672
+    },
+    "showTriangles": {
+      "plaster": 384,
+      "limestone": 72,
+      "oak": 1280,
+      "iron": 5168,
+      "linen": 6276,
+      "tile": 3888
+    },
+    "originalSupports": 438,
+    "originalLeaseLabelsRetained": true,
+    "changedColliders": 0
+  },
+  "market": {
+    "originalColliders": true,
+    "stalls": [
+      "west pottery display",
+      "east textile stall"
+    ],
+    "boards": [
+      "QUEST BOARD",
+      "CONTRACTS",
+      "TROPHIES",
+      "FEATS"
+    ],
+    "retainedLabels": true
+  },
+  "consoleErrors": [],
+  "viewport": [
+    760,
+    428
+  ],
+  "matchedInteriorPixelsOver8RGB": {
+    "mercer": 12607,
+    "joinery": 22707,
+    "weigh": 21948,
+    "travel": 7100
+  }
+}
