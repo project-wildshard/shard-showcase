@@ -1,0 +1,16 @@
+import assert from 'node:assert/strict';
+import * as T from 'three';
+import {buildShardbreakWideCompositionLight} from './shardbreak-wide-composition-light.mjs';
+const scene=new T.Scene(),sun=new T.DirectionalLight('#fff2d7',2.1),fill=new T.HemisphereLight('#d0ccbd','#848473',.91);
+scene.add(sun,fill);
+const render={shadowMap:{autoUpdate:true,needsUpdate:false},toneMappingExposure:1.09};
+const original=sun.shadow.mapSize.toArray(),old=sun.color.getHexString(),f=fill.intensity;
+const effect=buildShardbreakWideCompositionLight(scene,sun,render,{staticShadows:true});
+assert.deepEqual(sun.shadow.mapSize.toArray(),[2048,2048]);assert(effect.place([-56,28,-30]));
+const a=sun.target.position.toArray();
+assert.deepEqual(a,effect.receipt.aimAnchor);
+assert.deepEqual(sun.position.clone().sub(sun.target.position).toArray().map(v=>+v.toFixed(3)),[-56,28,-30]);
+effect.after();assert(!render.shadowMap.autoUpdate);
+effect.invalidate();assert(render.shadowMap.autoUpdate&&render.shadowMap.needsUpdate);
+effect.toggle(false);assert(!effect.place());assert.equal(fill.intensity,f);assert.equal(sun.color.getHexString(),old);assert.deepEqual(sun.shadow.mapSize.toArray(),original);
+console.log(JSON.stringify(effect.receipt,null,2));

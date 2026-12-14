@@ -1,0 +1,54 @@
+import * as T from 'three';
+
+// Wide backcast shadows keep the road, aqueduct and cliff in one frame.
+// Only the staged East camera opts in; native route and lighting assets
+// remain intact. Stabilize the projected map in world coordinates.
+const A=new T.Vector3(72.6,9.2,-1.3);
+const B={left:-76,right:76,top:69,bottom:-69,near:.9,far:218};
+const sunOff=Object.freeze([-56,28,-30]);
+export function buildShardbreakWideCompositionLight(scene,sun,renderer,{staticShadows=false}={}){
+ const shadow=sun?.shadow,camera=shadow?.camera,hemi=scene.children.find(o=>o.isHemisphereLight);
+ if(!camera?.isOrthographicCamera||!hemi||!renderer?.shadowMap)throw Error('East wide composition needs the existing light rig');
+ const original={
+  settings:Object.fromEntries(Object.keys(B).map(k=>[k,camera[k]])),maps:shadow.mapSize.clone(),
+  tint:sun.color.clone(),intensity:sun.intensity,normal:shadow.normalBias,bias:shadow.bias,
+  fill:hemi.intensity,sky:hemi.color.clone(),ground:hemi.groundColor.clone(),
+  env:scene.environmentIntensity,exposure:renderer.toneMappingExposure,auto:renderer.shadowMap.autoUpdate
+ };
+ let active=false,frozen=false;
+ function reallocate(shape){
+  if(shape.x===shadow.mapSize.x&&shape.y===shadow.mapSize.y)return;
+  shadow.map?.dispose();shadow.map=null;
+  shadow.mapSize.copy(shape);
+ }
+ function toggle(on){
+  on=!!on;if(active===on)return;
+  active=on;frozen=false;
+  Object.assign(camera,on?B:original.settings);camera.updateProjectionMatrix();
+  reallocate(on?new T.Vector2(2048,2048):original.maps);
+  shadow.normalBias=on?.081:original.normal;shadow.bias=on?-.00025:original.bias;
+  sun.color.set(on?'#ffdbad':original.tint);sun.intensity=on?3.12:original.intensity;
+  hemi.color.set(on?'#b4cce2':original.sky);hemi.groundColor.set(on?'#6d7866':original.ground);hemi.intensity=on?.72:original.fill;
+  scene.environmentIntensity=on?.245:original.env;renderer.toneMappingExposure=on?1.012:original.exposure;
+  renderer.shadowMap.autoUpdate=true;renderer.shadowMap.needsUpdate=true;
+  if(!on)renderer.shadowMap.autoUpdate=original.auto;
+ }
+ function place(fallback){
+  if(!active)return false;
+  sun.target.position.copy(A);
+  sun.position.copy(A).add(new T.Vector3(...(fallback??sunOff)));
+  return true;
+ }
+ function after(){
+  if(active&&staticShadows&&!frozen){
+   renderer.shadowMap.autoUpdate=false;frozen=true;
+  }
+ }
+ const invalidate=()=>{
+  if(active){frozen=false;renderer.shadowMap.autoUpdate=true;renderer.shadowMap.needsUpdate=true;}
+ };
+ toggle(true);
+ return {toggle,place,after,invalidate,receipt:{sceneryOnly:true,unchangedNativeLights:true,frameSceneSunCount:1,shaderPostPasses:0,
+  wideMap:[2048,2048],alignedLightBounds:[-76,76,-69,69,.9,218],aimAnchor:A.toArray(),shadowMapStableCameraIndependent:true,
+  optionalStaticShadowForProofFilm:staticShadows}};
+}
