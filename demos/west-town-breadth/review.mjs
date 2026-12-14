@@ -1,6 +1,7 @@
 import {dressEastGateWeatherline} from "./east-gate-verge-weatherline.mjs";
 import {buildEastGateRainSills} from "./east-gate-rain-sills.mjs";
 import {buildEastGateRainhouses} from "./east-gate-caravan-rainhouses.mjs";
+import {planWestToShardbreakPrologue} from "./west-to-shardbreak-prologue.mjs";
 import {planCivicEastApproach} from "./civic-east-approach.mjs";
 import {buildParkSouthWatershed} from "./park-southern-watershed-reveal.mjs";
 import {buildParkMeadowShoulders} from "./park-threshold-meadow-shoulders.mjs";
@@ -2054,6 +2055,16 @@ if(shardbreakRoadReveal)window.shardbreakEastRoadReveal=fraction=>{
  return {...frame,...wardView("shardbreak-east-road-reveal",frame.eye,frame.aim,frame.fov)};
 };
 const civicEastApproach=shardbreakRoadReveal&&opt.has("civic-east-approach")?planCivicEastApproach(scene,floorY,eastProof.floorEast,shardbreakRoadReveal):null;
+const westShardbreakTour=civicEastApproach&&opt.has("west-to-shardbreak-prologue")?
+ planWestToShardbreakPrologue(scene,floorY,civicEastApproach):null;
+if(westShardbreakTour)window.westToShardbreakTour=t=>{
+ const frame=westShardbreakTour.shot(t);
+ wardAwningWind?.time(t*57);
+ shardbreakSpillwayAir?.time(t*57);
+ eastRoadWatercatchRunnels?.time(t*57);
+ dynamicEastWater?.time(t*57);
+ return {...frame,...wardView(frame.chapter,frame.eye,frame.aim,frame.fov),tour:westShardbreakTour.receipt};
+};
 const shardbreakSpillwayAir=civicEastApproach&&cliffCistern&&opt.has("shardbreak-spillway-air")?addShardbreakSpillwayAir(scene):null;
 if(civicEastApproach)window.civicEastApproachReview=(t,clock=t*28)=>{
  shardbreakSpillwayAir?.time(clock);
@@ -2517,6 +2528,7 @@ else if(joinedWalk&&opt.has('park-orchard-play')&&parkOrchardProcession){
  const place=player.placement();wardView("west-junction-player",place.eye,place.aim,65);
 }else if(westJunctionAfterRain)window.westJunctionAfterRainReview(0,true);
 else if(westJunctionWalk)window.westJunctionSceneWalk(0);
+else if(westShardbreakTour)window.westToShardbreakTour(0);
 else if(civicEastApproach)window.civicEastApproachReview(0);
 else if(shardbreakRoadReveal)window.shardbreakEastRoadReveal(0);
 else if(shardbreakRidgeHamlet)window.shardbreakHamletReview("ridge-from-east-gate",true);
