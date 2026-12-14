@@ -1,0 +1,39 @@
+import {landmarks} from './frontier-atlas-model.mjs';
+const mark=(id)=>landmarks.find(a=>a.id===id);
+export const expeditions=[
+ {id:'salt-road',title:'The Salt Road',brief:'Follow the hearths from the valley to a far shore.',
+  goals:[
+   {id:'bridgewatch-recorded',name:'Record Bridgewatch Hollow',hint:'Walk to the hearth and press E.',mark:{...mark('bridgewatch'),x:-202.1,z:-318.24}},
+   {id:'blackglass-lit',name:'Light the Blackglass Signal',hint:'Turn the signal wheel on the western headland.',mark:mark('blackglass')},
+   {id:'cairn-mooring',name:'Moor the skiff at Cairn Watch',hint:'Board at Blackglass Quay. Slow down at the far ramp and press F.',mark:mark('blackglass-harbor')},
+   {id:'cairn-recorded',name:'Record Cairn Watch',hint:'Follow the cliff ramp and press E at the marker.',mark:mark('cairn-watch')},
+  ]},
+ {id:'highfold-underpass',title:'Beneath Highfold',brief:'Find the way through the glacier rather than climbing over it.',goals:[
+   {id:'highfold-through',name:'Walk through the Highfold Ice Gallery',hint:'The path begins at the snowy entrance and exits on the far side.',mark:mark('highfold-ice-gallery')},
+  ]},
+ {id:'fen-and-rift',title:'Reeds and Stars',brief:'Follow the lifted gates and turning rings.',goals:[
+   {id:'rookery-through',name:'Open and cross the Reedwater gate',hint:'Use the wheel on the boardwalk, then walk through the open gate.',mark:mark('reedwater-rookery')},
+   {id:'meridian-aligned',name:'Align the rings at Sable Meridian',hint:'Enter the court and use the wheel beside the plinth.',mark:mark('sable-meridian')},
+  ]},
+ {id:'wind-garden',title:'Over the Dunes',brief:'Look down on Coralglass from the wind garden.',
+  goals:[{id:'coralglass-skydeck',name:'Reach the Wind Garden balcony by lift',hint:'Board the carriage, raise it, and step onto the balcony.',mark:mark('coralglass-wind-garden')}]}
+];
+const keys=new Set(expeditions.flatMap(x=>x.goals.map(q=>q.id)));
+export function makeExpeditionLedger(saved={}){
+ const done=new Set(Array.isArray(saved.completed)?saved.completed.filter(k=>keys.has(k)):[]);
+ let active=expeditions.some(x=>x.id===saved.active)?saved.active:null;
+ function state(){
+  return {active,completed:[...done],routes:expeditions.map(r=>{
+   const next=r.goals.find(g=>!done.has(g.id))??null;
+   return {...r,next,complete:next===null,routesDone:r.goals.filter(g=>done.has(g.id)).length};
+  })};
+ }
+ return {complete(key){
+   if(!keys.has(key)||done.has(key))return false;
+   done.add(key);return true;
+  },
+  track(id){const old=active;if(id===null||expeditions.some(q=>q.id===id))active=id;return old!==active;},
+  current(){return state().routes.find(r=>r.id===active)??null;},state,
+  serial(){return {completed:[...done],active};}
+ };
+}

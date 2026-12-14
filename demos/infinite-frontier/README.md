@@ -369,3 +369,19 @@ all shown in the native run. The viewing shortcut
 node demos/infinite-frontier/coralglass-lift-test.mjs
 node demos/infinite-frontier/capture-coralglass-lift.mjs LOCAL_REVIEW_URL OUTPUT_DIR
 ```
+
+
+## Expeditions
+
+Press **J** to track one of four local expeditions. Actual visits
+and interactions mark its stages and update the compass. The first
+Salt Road stage is Bridgewatch's hearth; this unlocks the next bearing
+to Blackglass, not a warp. A far-shore skiff landing, a complete walk
+under Highfold, passing the raised Reedwater gate, turning the Sable
+rings, and riding to the Coralglass balcony are tracked separately.
+Records and tracking settings save in the current browser.
+
+```sh
+node demos/infinite-frontier/frontier-expeditions-test.mjs
+node demos/infinite-frontier/capture-frontier-expeditions.mjs LOCAL_REVIEW_URL OUTPUT_DIR
+```

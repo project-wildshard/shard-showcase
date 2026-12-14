@@ -55,7 +55,7 @@ export function attachFrontierAtlas(player,showCompass){
   showCompass({name:target.name,heading:Math.round(heading)%360,relative:b.relative,distance:b.walk,text:format(b.walk),x:target.x,z:target.z});
  }
  const show=()=>{
-  if(pop.open)pop.close();else{pop.showModal();view();}
+  if(pop.open)pop.close();else{document.querySelector('#expeditions')?.close();pop.showModal();view();}
  };
  open.onclick=show;
  left.onclick=()=>{if(zoom<atlasSpans.length-1){zoom++;view();}};
@@ -68,5 +68,5 @@ export function attachFrontierAtlas(player,showCompass){
   target={name:'Survey pin',...q};update();finishCanvas();pop.close();
  };
  window.addEventListener('keydown',e=>{if(e.code==='KeyM'&&!e.repeat){e.preventDefault();show();}});
- return {update,isOpen:()=>pop.open,target:()=>target,mapReady:()=>lastImage!==null,span:()=>atlasSpans[zoom]};
+ return {update,isOpen:()=>pop.open,target:()=>target,mapReady:()=>lastImage!==null,span:()=>atlasSpans[zoom],closeMap:()=>pop.close(),selectWaypoint:setTarget,clearTarget:()=>setTarget(null)};
 }

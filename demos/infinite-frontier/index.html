@@ -22,12 +22,25 @@
 #atlas-zoom{display:flex;gap:5px;flex-wrap:wrap;margin-top:9px}#frontier-atlas button:disabled{opacity:.5}
 @media(max-width:705px){#atlas-body{grid-template-columns:1fr}#atlas-landmarks{max-height:175px}#frontier-atlas h2{font-size:24px}#compass{top:95px}}
 #tip{pointer-events:none}@media(max-width:850px){#tip{left:16px;right:auto;bottom:67px;max-width:calc(100vw - 32px)}}
+#expeditions{max-width:min(660px,93vw);width:93vw;max-height:91vh;background:#e7dfc8;
+ color:#302b22;border:1px solid #857354;border-radius:10px;padding:18px;box-shadow:0 24px 100px #191a1399}
+#expeditions::backdrop{background:#192729b8}
+#expeditions header{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:13px}
+#expeditions h2{margin:0;font:31px Georgia,serif}
+#expedition-list{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+#expedition-list section{background:#f4eddc;border:1px solid #b8a986;padding:11px;border-radius:7px}
+#expedition-list h3{margin:0;font:700 16px Georgia,serif}#expedition-list p{margin:7px 0;color:#615443}
+#expedition-list button:disabled{opacity:.65}#clear-expeditions{margin-top:13px}
+#expedition-hud{position:fixed;top:60px;right:16px;color:#f5e8be;max-width:52vw;text-shadow:0 2px 6px #182b2c;font:600 12px system-ui}
+@media(max-width:700px){#expedition-list{grid-template-columns:1fr}#expedition-hud{top:132px}}
 </style>
 <script type="importmap">{"imports":{"three":"../node_modules/three/build/three.module.js"}}</script>
 </head>
 <body>
 <section id="title"><small>Wildshard · Open-world prototype</small><h1>The Unwritten Frontier</h1><div id="telemetry">Loading the valley…</div><div id="waystation" role="status"></div></section>
-<div id="compass" hidden></div>
+<div id="compass" hidden></div><div id="expedition-hud" hidden aria-live="polite"></div>
+<dialog id="expeditions" aria-labelledby="expeditions-title"><header><h2 id="expeditions-title">Expeditions</h2><button id="close-expeditions" type="button">Close journal</button></header>
+<div id="expedition-list"></div><button id="clear-expeditions" type="button">Stop tracking</button></dialog>
 <dialog id="frontier-atlas" aria-labelledby="atlas-title">
  <header><div><h2 id="atlas-title">Frontier survey</h2><div id="atlas-note" aria-live="polite">Terrain survey</div></div>
  <button id="close-atlas" type="button">Close map</button></header>
@@ -38,8 +51,8 @@
   <div id="atlas-landmarks" aria-label="Select a landmark"></div>
  </div>
 </dialog>
-<div id="controls"><button id="open-atlas" type="button">Survey map</button><button id="walk" type="button">Walk the frontier</button><button id="sail" type="button" hidden>Raise survey sail</button><button id="hearth" type="button" hidden>Record waystation</button><button id="signal-light" type="button" hidden>Light the signal</button><button id="vessel" type="button" hidden>Board the skiff</button><button id="rookery-gate" type="button" hidden>Raise the reed gate</button><button id="meridian-wheel" type="button" hidden>Turn the rings</button><button id="cairn-signal" type="button" hidden>Record Cairn Watch</button><button id="wind-lift" type="button" hidden>Raise the wind lift</button><button class="touch" data-k="KeyW" type="button">↑</button><button class="touch" data-k="KeyA" type="button">←</button><button class="touch" data-k="KeyS" type="button">↓</button><button class="touch" data-k="KeyD" type="button">→</button><button class="touch" data-k="ShiftLeft" type="button">Boost</button><button class="touch" data-k="Space" type="button">↑ Alt</button><button class="touch" data-k="KeyC" type="button">↓ Alt</button></div>
-<span id="tip">WASD · Shift to run · Space to jump/climb · C descends · G raises the sail · E interacts · F boards/moors · M opens map · Drag to look</span>
+<div id="controls"><button id="open-atlas" type="button">Survey map</button><button id="open-expeditions" type="button">Expeditions</button><button id="walk" type="button">Walk the frontier</button><button id="sail" type="button" hidden>Raise survey sail</button><button id="hearth" type="button" hidden>Record waystation</button><button id="signal-light" type="button" hidden>Light the signal</button><button id="vessel" type="button" hidden>Board the skiff</button><button id="rookery-gate" type="button" hidden>Raise the reed gate</button><button id="meridian-wheel" type="button" hidden>Turn the rings</button><button id="cairn-signal" type="button" hidden>Record Cairn Watch</button><button id="wind-lift" type="button" hidden>Raise the wind lift</button><button class="touch" data-k="KeyW" type="button">↑</button><button class="touch" data-k="KeyA" type="button">←</button><button class="touch" data-k="KeyS" type="button">↓</button><button class="touch" data-k="KeyD" type="button">→</button><button class="touch" data-k="ShiftLeft" type="button">Boost</button><button class="touch" data-k="Space" type="button">↑ Alt</button><button class="touch" data-k="KeyC" type="button">↓ Alt</button></div>
+<span id="tip">WASD · Shift to run · Space to jump/climb · C descends · G raises the sail · E interacts · F boards/moors · M opens map · J opens journal · Drag to look</span>
 <script type="module" src="./frontier.mjs"></script>
 </body>
 </html>
