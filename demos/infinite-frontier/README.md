@@ -1309,3 +1309,11 @@ Twelve overlapping tidal banks form a playable littoral far to the southeast. De
 ```sh
 node demos/infinite-frontier/capture-saltglass-archipelago.mjs LOCAL_REVIEW_URL OUTPUT_DIR
 ```
+
+## Saltglass tide trade pier
+
+A 114 m timber route runs off the western island into the channel. The tide shelter, rail lines and braces are grounded to the original shoals. The center stays clear for walking; the pier does not provide a boat yet.
+
+```sh
+node demos/infinite-frontier/capture-saltglass-trade-pier.mjs LOCAL_REVIEW_URL OUTPUT_DIR
+```
