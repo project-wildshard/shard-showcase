@@ -20,6 +20,9 @@ const range=[
 const games=['arrival-play','watercourt-play','review-controls','animate-ward'];
 export function resolveWildshardWorkingDistricts(search){
  const o=new URLSearchParams(search),choice=o.get('preset');
+ if(choice==='civic-beacon-through-town'){
+  o.set('preset','wildshard-west-shadow-zones');o.set('civic-armillary-beacon','');o.set('civic-beacon-stonework','');return resolveWildshardWorkingDistricts(o);
+ }
  if(choice==='wildshard-west-shadow-zones'){
   o.set('preset','guild-shops-to-shardbreak');o.set('cross-zone-west-shadows','');return resolveWildshardWorkingDistricts(o);
  }

@@ -118,6 +118,7 @@ import {hangCivicDyersVaults} from "./civic-dyers-vaults.mjs";
 import {buildWestWorkingPorches} from "./west-working-porches.mjs";
 import {fitCivicStoneRainline} from "./civic-stone-rainline.mjs";
 import {planWestCivicWatercourse} from "./west-civic-watercourse-walk.mjs";
+import {shadeCivicBeaconStonework} from "./civic-beacon-stonework.mjs";
 import {buildCivicArmillaryBeacon} from "./civic-armillary-beacon.mjs";
 import {buildWatercourtKeepersCeramics} from "./watercourt-keepers-ceramics.mjs";
 import {buildBasinWideWeatherSky} from "./basin-wide-weather-sky.mjs";
@@ -1747,6 +1748,17 @@ if(watercourtKeepersCeramics)window.watercourtKeepersCeramicsReview=(shot,enable
  throw Error("Unknown Watercourt ceramic camera "+shot);
 };
 const civicArmillaryBeacon=joinedWalk&&marketBasin&&opt.has("civic-armillary-beacon")?buildCivicArmillaryBeacon(scene,base):null;
+const civicBeaconStonework=civicArmillaryBeacon&&opt.has("civic-beacon-stonework")?shadeCivicBeaconStonework(base,civicArmillaryBeacon):null;
+if(civicBeaconStonework)window.civicBeaconStoneworkReview=(shot,on)=>{
+ civicArmillaryBeacon.toggle(on);civicBeaconStonework.toggle(on);
+ (crossZoneShadowAtlas??shardbreakWideLight)?.invalidate();
+ const positions={
+  street:[[-75.20,1.80,.42],[-35.2,7.5,.2]],court:[[-43.61,2.98,6.79],[-34,7.8,0]],
+  crown:[[-62.13,10.70,-9.92],[-34,21.81,.2]],departure:[[-24.4,1.81,.17],[-34.2,8.64,.2]]
+ };
+ const f=positions[shot];if(!f)throw Error("Unknown Civic Beacon chapter "+shot);
+ return {...wardView(shot,f[0],f[1],64),beacon:civicBeaconStonework.receipt,armillary:civicArmillaryBeacon.receipt};
+};
 if(civicArmillaryBeacon)window.civicArmillaryBeaconReview=(shot,enabled)=>{
  civicArmillaryBeacon.toggle(enabled);
  if(shot=="beacon-from-civic-gate")return wardView(shot,[-52.68,11.85,4.47],[-34.09,21.35,.08],50);

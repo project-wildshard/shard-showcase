@@ -1,0 +1,2 @@
+# The Civic Beacon, from street level to crown
+`?preset=civic-beacon-through-town` gives the original 22 m Beacon a weathered ashlar footing, pale slate body, bronze bands and the existing curved armillary crown. The cyan source lens, the full 5-by-5-metre original envelope, the roadway and every collider stay. The procedural finish has original-geometry surface relief and needs no bitmap textures.

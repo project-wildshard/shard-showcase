@@ -1,0 +1,40 @@
+{
+  "proof": {
+    "beacon": {
+      "height": 22,
+      "footprint": [
+        5,
+        5
+      ],
+      "physicalLensRetained": true,
+      "finishBatches": 4,
+      "newGeometry": 0,
+      "newLights": 0,
+      "colliderEdits": 0,
+      "retrofit": "weathered limestone, bronze, and lime slate"
+    },
+    "armillary": {
+      "sceneryOnly": true,
+      "nativeLensVisible": true,
+      "originalLandmarkUnchanged": true,
+      "reversibleOriginalCrown": true,
+      "independentMetalRings": 4,
+      "directionalInlays": 48,
+      "drawBatches": 3,
+      "addedColliders": 0,
+      "widestDiameterMeters": 6.839
+    }
+  },
+  "consoleErrors": [],
+  "viewport": [
+    760,
+    428
+  ],
+  "matchedNativeChangedPixelsOver8RGB": {
+    "street": 4858,
+    "court": 37121,
+    "crown": 8447,
+    "departure": 34616
+  },
+  "whatChanged": "Original Beacon materials plus the existing armillary\u2019s four-ring visual crown. Same geometry base and original cyan lens, no collider changes."
+}
