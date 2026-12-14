@@ -1077,3 +1077,17 @@ numbers describe geometry, not measured frame rates.
 node demos/infinite-frontier/stillreed-vegetation-budget-test.mjs
 node demos/infinite-frontier/capture-stillreed-vegetation-budget.mjs LOCAL_REVIEW_URL OUTPUT_DIR
 ```
+
+## Cinder fault country
+
+A second far-country landform, distinct from the Stillreed delta and
+the Russet escarpment. Cinder's native ground forms a bowl with dark
+stepped rims and lower channels, about 20–232 m of measured terrain
+heights in the surveyed rectangle. The original market and approach
+route are outside the edited envelope. Three native vantage points
+show the market, rim, and inner fault.
+
+```sh
+node demos/infinite-frontier/cinder-basin-test.mjs
+node demos/infinite-frontier/capture-cinder-basin.mjs LOCAL_REVIEW_URL OUTPUT_DIR
+```

@@ -1,3 +1,5 @@
+import {cinderBasinSeat} from './cinder-basin-field.mjs';
+import {coatCinderBasin} from './cinder-basin-look.mjs';
 import {signalDeckFloor,signalDeckAllows,stillreedSignalEntry} from './stillreed-signal-field.mjs';
 import {buildStillreedSignalTower} from './stillreed-signal-tower.mjs';
 import {buildStillreedWaterfowl} from './stillreed-waterfowl.mjs';
@@ -178,6 +180,7 @@ coatDuneCaravan(material);coatOchreFold(material);if(new URLSearchParams(locatio
 if(new URLSearchParams(location.search).get("powder")!=="legacy")coatFrontierGlacialPowder(material,new URLSearchParams(location.search).get("powder")==="bands");
 const setMarketRoad=coatMarketRoad(material);
 coatRussetEscarpment(material);
+coatCinderBasin(material);
 coatStillreedFloodplain(material);
 const setCliffPath=coatCliffPath(material);
 const frost=new T.Color('#b5c0bd'),ochre=new T.Color('#a26e44'),moss=new T.Color('#3d694d');
@@ -392,6 +395,8 @@ const expeditions={
  'stillreed-bird-blind':mode==='stillreed-bird-blind'?{...stillreedSeat(-151,607),yaw:.15,pitch:.104}:null,
  'stillreed-shoals':mode==='stillreed-shoals'?{...stillreedSeat(-94,417),yaw:4.58,pitch:-.053}:null,
  'stillreed-market':mode==='stillreed-market'?marketEntry('approach','stillreed'):null,
+ 'cinder-fault-bank':mode==='cinder-fault-bank'?{...cinderBasinSeat(-61,229),yaw:2.998,pitch:.075}:null,
+ 'cinder-fault-low':mode==='cinder-fault-low'?{...cinderBasinSeat(-20,545),yaw:3.080,pitch:.132}:null,
  'cinder-market':mode==='cinder-market'?marketEntry('approach','cinder'):null,
  'frontier-exchange':mode==='frontier-exchange'?marketEntry():null,
  'frontier-exchange-court':mode==='frontier-exchange-court'?marketEntry('court'):null,
