@@ -1,0 +1,90 @@
+{
+  "scope": "World-space graded aerosol effect; matched cameras in Chromium. No changes to terrain, route, draw count or published demo.",
+  "browser": {
+    "air": {
+      "sceneryOnly": true,
+      "rockAndFloorsUnchanged": true,
+      "existingSunAndSkyUnchanged": true,
+      "integrationSamples": 5,
+      "noNewDraws": true,
+      "screenPasses": 0,
+      "gradedMaterials": 216,
+      "gradedMeshes": 568,
+      "surfaceTypes": {
+        "plasterOrWood": 522,
+        "worldOrRock": 12,
+        "vegetation": 34
+      },
+      "protectedNearDistance": 26,
+      "airborneLayers": [
+        "built-up valley grade",
+        "moist upslope shelf",
+        "thin high background veil"
+      ]
+    },
+    "hamlet": {
+      "sceneryOnly": true,
+      "unchangedExistingRock": true,
+      "existingCisternUnchanged": true,
+      "buildings": [
+        {
+          "name": "Bell Loft",
+          "center": [
+            132.1,
+            45.72,
+            -33.5
+          ],
+          "supportSamples": 72,
+          "sectionRise": 3.34
+        },
+        {
+          "name": "Sluice Ledger House",
+          "center": [
+            140.2,
+            59.65,
+            -20.5
+          ],
+          "supportSamples": 72,
+          "sectionRise": 6.72
+        },
+        {
+          "name": "Gutter Hall",
+          "center": [
+            147.8,
+            56.88,
+            -12.1
+          ],
+          "supportSamples": 72,
+          "sectionRise": 5.88
+        },
+        {
+          "name": "South Watch Shelter",
+          "center": [
+            162.02,
+            68.32,
+            24.5
+          ],
+          "supportSamples": 72,
+          "sectionRise": 7.04
+        }
+      ],
+      "slateCount": 1472,
+      "masonry": 1411,
+      "exteriorWindowLightPanes": 24,
+      "cornices": 88,
+      "retainingStones": 100,
+      "addedColliders": 0,
+      "drawBatches": 6,
+      "triangles": 32112
+    },
+    "joined": 1929,
+    "missing": 0
+  },
+  "pixelsChangedOver5": {
+    "across-the-forge-yards": 149403,
+    "below-the-galleries": 137126,
+    "ridge-from-east-gate": 134897,
+    "waterworks-from-civic": 89133,
+    "weather-lofts-and-stairs": 8199
+  }
+}
