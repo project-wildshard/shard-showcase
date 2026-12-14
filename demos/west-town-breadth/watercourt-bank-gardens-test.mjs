@@ -1,0 +1,11 @@
+import assert from 'node:assert/strict';
+import * as T from 'three';
+import {buildWatercourtBankGardens} from './watercourt-bank-gardens.mjs';
+const s=new T.Scene(),g=new T.Group(),w=new T.Mesh(new T.PlaneGeometry(2,36));
+g.name='Working Watercourt · raised bridge and cut stone basin';w.name='Working Watercourt · animated planar reflection';w.position.y=-.31;
+g.add(w);s.add(g);const geom=w.geometry,a=buildWatercourtBankGardens(s),r=a.receipt;
+assert.equal(geom,w.geometry);assert.ok(r.twoBridgeSpansClear&&r.pumpHouseApronClear&&r.nativeTraversalUnchanged&&r.rootedPockets>=55);
+assert.ok(r.modeledReedBlades>=250);assert.equal(r.addedColliders,0);assert.equal(r.drawBatches,2);
+a.toggle(false);assert.equal(a.root.visible,false);
+a.toggle(true);assert.equal(a.root.visible,true);
+console.log(JSON.stringify(r));

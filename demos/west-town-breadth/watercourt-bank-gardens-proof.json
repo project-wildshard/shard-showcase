@@ -1,0 +1,48 @@
+{
+  "scope": "Matched same-camera, same-runtime aesthetic preview; no deployed version.",
+  "geometry": {
+    "sceneryOnly": true,
+    "originalConduitAndCrossingsUnchanged": true,
+    "rootedPockets": 71,
+    "modeledReedBlades": 383,
+    "flowerAndSeedHeads": 41,
+    "originalConduitLengthMeters": 35.99,
+    "twoBridgeSpansClear": true,
+    "pumpHouseApronClear": true,
+    "nativeTraversalUnchanged": true,
+    "addedColliders": 0,
+    "drawBatches": 2
+  },
+  "browser": {
+    "sceneryOnly": true,
+    "originalConduitAndCrossingsUnchanged": true,
+    "rootedPockets": 71,
+    "modeledReedBlades": 383,
+    "flowerAndSeedHeads": 41,
+    "originalConduitLengthMeters": 35.99,
+    "twoBridgeSpansClear": true,
+    "pumpHouseApronClear": true,
+    "nativeTraversalUnchanged": true,
+    "addedColliders": 0,
+    "drawBatches": 2
+  },
+  "nativeRouteSamples": 1929,
+  "nativeSamplesChanged": false,
+  "frames": {
+    "canal-from-pump-bridge.png": {
+      "before": "bc1c9c642f2f13cbd9d46ca30fff6a1cc010ef050d4bb0fc6272768bd76fc708",
+      "after": "a95225b9d03630813f0f87c8fc9940ef0640d9f67782f01af3395952560a5308",
+      "changedPixelsOverSixRGB": 9659
+    },
+    "southern-bank-by-original-bridge.png": {
+      "before": "43bd30d9d4badb975357984170883cfc0e7ad2c9b58c549a0f90fba2d258fa36",
+      "after": "9a165618c72ff9633ea1bc355d213aa1ff268ec680486568b349f9e32751743f",
+      "changedPixelsOverSixRGB": 5875
+    },
+    "workyard-runoff-overlook.png": {
+      "before": "3ad778d2ed3b83aa4a9bc6a71e63dfc1efa3371b1670881039a089ffef23ffb7",
+      "after": "0f7d2ccf0887e4fb0c6a8d9df8169309bd15ae52869b1c58dd76e653beb00056",
+      "changedPixelsOverSixRGB": 5306
+    }
+  }
+}

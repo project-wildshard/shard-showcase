@@ -3423,3 +3423,6 @@ Add `&civic-meridian-inlay` to the existing civic-square review. A dark-limeston
 
 ### East Valley orchard terraces
 Add `&east-valley-terrace-orchards`. Six planted drifts take their bearings from the original East terrain, with handmade compound-leaf sprites and matching ground color. The central approach and aqueduct stay clear.
+
+### Watercourt bank gardens
+Add `&watercourt-bank-gardens`. Reeds, iris flowers and seed heads follow the submerged edge of the original 36 m canal. Both bridges, the Pump House apron, and the native walker are unchanged.
