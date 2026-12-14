@@ -1,0 +1,39 @@
+{
+  "geometry": {
+    "sceneryOnly": true,
+    "changedCliffVertices": 11574,
+    "protectedFixtureVertices": 1534,
+    "unchangedCapVertices": 5092,
+    "largestReliefMeters": 4.588,
+    "protectedGalleries": 4,
+    "protectedSpillways": 2,
+    "protectedEastRoad": true,
+    "addedMeshes": 0
+  },
+  "browser": {
+    "sceneryOnly": true,
+    "changedCliffVertices": 11574,
+    "protectedFixtureVertices": 1534,
+    "unchangedCapVertices": 5092,
+    "largestReliefMeters": 4.588,
+    "protectedGalleries": 4,
+    "protectedSpillways": 2,
+    "protectedEastRoad": true,
+    "addedMeshes": 0
+  },
+  "routeSamples": 1929,
+  "frames": {
+    "before-shardbreak-escarpment-relief-portal-face.png": "1e70092c7cd6159fd399cdbdf96bbebedd46c9614e8978674809e8723c18c071",
+    "after-shardbreak-escarpment-relief-portal-face.png": "a0db06b6e5085fc10ee3562cfa706bfe5180dfd5c1a179d4479d08c1ca5dd89f",
+    "before-shardbreak-escarpment-relief-galleries-wide.png": "0e8e3abed80a700a9fc6b1b33cc7467d56f766d889bbe63b2571a9542b06f1b0",
+    "after-shardbreak-escarpment-relief-galleries-wide.png": "3f6c34f7d146cce3a2528287eec4ebeddf1dd87f53ff8edcb8372db102f4d89d",
+    "before-shardbreak-escarpment-relief-south-cut.png": "4fe4d2ea8f0b1b1abc421bbba4ff9d748b6ec9e674b0116d4de7e6b59a662bf5",
+    "after-shardbreak-escarpment-relief-south-cut.png": "f3c211d45c023d37423156d20fdd25745e37d1cfc13adc983c7fde0fc670b443"
+  },
+  "comparison": "Same camera and original geometry; only the visible cliff relief is toggled, preserving approach, wet streaks, and all original gallery seats.",
+  "changedPixelsOverThreeRGB": {
+    "portal-face": 137723,
+    "galleries-wide": 134426,
+    "south-cut": 278951
+  }
+}

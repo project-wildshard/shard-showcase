@@ -3329,3 +3329,8 @@ The cliff and all original route surfaces are unchanged.
 Add `&braided-weir-channel` with `&east-water-arch` for a wet limestone
 waterline and visible chalk ripples over the original 86 m water surface.
 The seven arches, original road clearance and signal hoods do not move.
+
+### Shardbreak escarpment relief
+Add `&shardbreak-escarpment-relief` beside `&cliff-cistern` for wider
+scenic recesses and a less repetitive cliff face. The East Road seam,
+four galleries, two spillways and source cap remain fixed.
