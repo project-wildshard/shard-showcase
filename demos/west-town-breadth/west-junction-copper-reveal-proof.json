@@ -1,0 +1,75 @@
+{
+  "signed": 1929,
+  "missing": 0,
+  "route": {
+    "nativeRouteMetres": 45.38,
+    "nativeFloorSamples": 208,
+    "lockedOriginalCameraPositions": true,
+    "movingWheelAndWater": true,
+    "stagedSingleScene": true,
+    "newColliders": 0,
+    "noCuts": true
+  },
+  "wheel": {
+    "realPaddles": 25,
+    "wheelDiameter": 5.44,
+    "originalFloorPatchSamples": 60,
+    "probedGroundPoints": 60,
+    "clearRouteMetres": 16.33,
+    "visibleFromOriginalWalkAngles": 4,
+    "nativeGroundUnchanged": true,
+    "addedColliders": 0,
+    "drawBatches": 6,
+    "animatedWater": true,
+    "location": [
+      -168.6,
+      -107.4
+    ],
+    "animated": true
+  },
+  "roofs": {
+    "originalTimberSeatFramesRetained": true,
+    "originalPipesAndWalkwaysRetained": true,
+    "continuousCopperRoofs": 2,
+    "standingSeams": 76,
+    "metalSurfaceArea": 113.34,
+    "originalRoofAsReferenceRetained": true,
+    "newDraws": 4,
+    "addedColliders": 0
+  },
+  "sourceFrames": 96,
+  "sourceFps": 8,
+  "duration": 12,
+  "resolution": [
+    800,
+    450
+  ],
+  "oneRealScene": true,
+  "decodedPresentationFrames": 288,
+  "nativeFrameProof": [
+    {
+      "sourceFrame": 0,
+      "sha256": "61b92a45b0b6199268032363afd8d00afa9cfa57c525709a01430d590a66f21d"
+    },
+    {
+      "sourceFrame": 21,
+      "sha256": "5566ad0954e38ae7e0eba12262da6425cc0943cc0a5cc9bc3f18c971308a7339"
+    },
+    {
+      "sourceFrame": 42,
+      "sha256": "d07ad0f24fd074def16789db972f521b365ba42d23fa514891f4e307701309de"
+    },
+    {
+      "sourceFrame": 61,
+      "sha256": "92999aae66b20695f8eea910790ce869c27d946bc303d53d1edeced2cdd75b84"
+    },
+    {
+      "sourceFrame": 78,
+      "sha256": "7ec85324884089e307475202dbf6834e52336aea71c7698ce03a977dc1c722c3"
+    },
+    {
+      "sourceFrame": 95,
+      "sha256": "5d1fb665b7520d898b2669752a61e5dab9af9e0bf853e8c3812749502ae126fc"
+    }
+  ]
+}
