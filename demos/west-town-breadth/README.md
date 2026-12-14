@@ -3458,3 +3458,6 @@ Add `&stable-dressed-threshold-piers` alongside `&stable-paddock-threshold`. Two
 
 ### Curved verge foliage
 Add `&rounded-verge-planting` with `&stable-paddock-approach`. Replaces the two planted overlay meshes on their original 3,139 blade seats rather than touching navigation or native terrain. The two batches model folded, curved blades rather than upright diamonds.
+
+### Worked hay meadows
+Add `&harvest-terraces` with the North Stable review. Eight curving field swaths and six seated haycocks sit beyond the active hoof track; all native surface and traversal remain in place.

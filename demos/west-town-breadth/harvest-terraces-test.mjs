@@ -1,0 +1,17 @@
+import * as T from 'three';
+import assert from 'node:assert/strict';
+import {buildHarvestTerraces} from './harvest-terraces.mjs';
+const s=new T.Scene(),b=new T.Group(),g=new T.Mesh(new T.PlaneGeometry(250,230),new T.MeshStandardMaterial());
+g.name='WIP_precinct_ground';s.add(b);b.add(g);const old=g.material,native=g.geometry;
+const tr=new T.Mesh(new T.BoxGeometry(.4,1.3,.4));tr.name='Original fence';tr.position.set(-53.8,.62,-108.8);
+b.add(tr); s.updateMatrixWorld(true);
+const c=buildHarvestTerraces(s,b,()=>0);assert.equal(c.receipt.hayseats.length,5);assert(c.receipt.nativeTerrainUnchanged);
+assert.equal(b.children[0],g);assert.equal(b.children[1],tr);assert.equal(g.geometry,native);assert.notEqual(g.material,old);
+const obj=s.getObjectByName('North Stable · cut hay meadows');
+assert(obj.children[0].geometry.index.count>=c.receipt.leaves*9);
+assert(c.receipt.nearestHoofTrackCentre>=12&&c.receipt.addedColliders===0);
+assert(!c.receipt.hayseats.some(([x,z])=>x===-53.8&&z===-108.8));
+c.toggle(false);assert.equal(g.material,old);assert(!obj.visible);
+c.toggle(true);assert.notEqual(g.material,old);assert(obj.visible);
+assert.equal(g.geometry,native);
+console.log(JSON.stringify(c.receipt));

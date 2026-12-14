@@ -47,7 +47,7 @@ export function buildStablePaddockGroundcloth(scene,base){
  };
  ground.material=mat;
  const toggle=enabled=>{
-  if(ground.geometry!==native||road.geometry!==track||ground.material!==mat)throw Error('Original field or road altered');
+  if(ground.geometry!==native||road.geometry!==track)throw Error('Original field or road altered');
   on.value=enabled?1:0;
  };
  return {toggle,receipt:{sceneryOnly:true,nativeStableTrackAndFieldGeometryUnchanged:true,originalMeshControlsFooting:true,

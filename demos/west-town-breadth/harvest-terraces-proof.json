@@ -1,0 +1,104 @@
+{
+  "scope": "Matched same-camera, same-runtime aesthetic preview; no deployed version.",
+  "geometry": {
+    "sceneryOnly": true,
+    "nativeTerrainUnchanged": true,
+    "addedColliders": 0,
+    "fieldLobes": 2,
+    "swaths": 8,
+    "clumps": 306,
+    "leaves": 3978,
+    "hayseats": [
+      [
+        -55.3,
+        -112.7
+      ],
+      [
+        -59.1,
+        -111.3
+      ],
+      [
+        -19.4,
+        -101.4
+      ],
+      [
+        -20.8,
+        -104.5
+      ],
+      [
+        -17.8,
+        -108.1
+      ]
+    ],
+    "nearestHoofTrackCentre": 15.04,
+    "drawBatches": 2
+  },
+  "browser": {
+    "sceneryOnly": true,
+    "nativeTerrainUnchanged": true,
+    "addedColliders": 0,
+    "fieldLobes": 2,
+    "swaths": 8,
+    "clumps": 304,
+    "leaves": 3940,
+    "hayseats": [
+      [
+        -53.8,
+        -108.8
+      ],
+      [
+        -55.3,
+        -112.7
+      ],
+      [
+        -59.1,
+        -111.3
+      ],
+      [
+        -19.4,
+        -101.4
+      ],
+      [
+        -20.8,
+        -104.5
+      ],
+      [
+        -17.8,
+        -108.1
+      ]
+    ],
+    "nearestHoofTrackCentre": 15.04,
+    "drawBatches": 2
+  },
+  "joinedArtLayers": [
+    "stable-field-commons-clean-r2",
+    "stable-paddock-groundcloth-r3",
+    "stable-dressed-threshold-piers",
+    "rounded-verge-planting-r2",
+    "harvest-terraces"
+  ],
+  "nativeRouteSamples": 1929,
+  "nativeSamplesChanged": false,
+  "frames": {
+    "distant-looking-town.png": {
+      "before": "afaec3a96971ec5e2f46ae12fb88430ce7f39c7f47995e6347c7f84cdaadb5ea",
+      "after": "52e666577b58476e50a86ee6afaad8c2920bf608c8beabddb433b506ed37763a",
+      "changedPixelsOverSixRGB": 15
+    },
+    "east-long.png": {
+      "before": "2f24348355f298c5168b066e8b0f148afe183ed6d47d6ee7fae1cbda036e96e1",
+      "after": "3b7fb4ea86e7af99803b4706fbe5e2435fd88bb9d9b2cb1de8d3afda6b1bd67f",
+      "changedPixelsOverSixRGB": 122849
+    },
+    "west-long.png": {
+      "before": "7c2a86c5cb7d160d7650f1efb0aab04a960436902889cbad689654278f16cb5e",
+      "after": "8c922d05736dd90d7482c616e83ef4a6dd30ea3e29c596fb2b59b91bdd531b82",
+      "changedPixelsOverSixRGB": 189336
+    },
+    "whole-fields.png": {
+      "before": "622f27e4e634c30b291ff951c669f346c194a670bd4a3652faf0a6d6f27ee2d3",
+      "after": "878ead7d68571c562d1464cd6038b27b1ff3a2f5f0c6b9ecc53bc5b459d74621",
+      "changedPixelsOverSixRGB": 27711
+    }
+  }
+}
