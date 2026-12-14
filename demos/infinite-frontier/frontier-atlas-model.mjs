@@ -1,0 +1,75 @@
+import {WATER,land,hash} from './world.mjs';
+import {coastEntry} from './blackglass-coast.mjs';
+import {outerEntry} from './outer-entry.mjs';
+
+export const WORLD_VISIT_LIMIT=1e8;
+export const atlasSpans=[1600,4800,16000,54000,160000];
+export const landmarks=[
+ {id:'wayfarer',name:'Wayfarer Arches',x:-40,z:-360},
+ {id:'bridgewatch',name:'Bridgewatch Hollow',x:-208,z:-320},
+ {id:'rainwood',name:'Rainwood Cascades',x:214,z:3270},
+ {id:'blackglass',name:'Blackglass Signal',x:9912,z:8100},
+ {id:'blackglass-harbor',name:'Blackglass Quay',x:10120,z:8201},
+ {id:'blackglass-rim',name:'The Sunken Teeth',...coastEntry['blackglass-rim']},
+ {id:'whitecrown',name:'Whitecrown Uplands',x:180,z:-16640},
+ {id:'ochre',name:'Ochre Mesas',x:-385,z:17850},
+ {id:'highfold',name:'Highfold Peaks',...outerEntry.highfold},
+ {id:'coralglass',name:'Coralglass Dunes',...outerEntry.coralglass},
+ {id:'reedwater',name:'Reedwater Fens',...outerEntry.reedwater},
+ {id:'sable-rift',name:'Sable Rift',...outerEntry['sable-rift']},
+];
+export const radians=a=>a*Math.PI/180;
+export const roundBearing=a=>((a+Math.PI)%(2*Math.PI)+2*Math.PI)%(2*Math.PI)-Math.PI;
+export function atlasToWorld({x,z,span,height,width},u,v){
+ return {x:x+(u/width-.5)*span,z:z+(.5-v/height)*span*height/width};
+}
+export function atlasToPixel({x,z,span,height,width},worldX,worldZ){
+ return {u:(.5+(worldX-x)/span)*width,v:height*.5-(worldZ-z)*width/span};
+}
+export function bearingTo(origin,target){
+ const dx=target.x-origin.x,dz=target.z-origin.z,bearing=Math.atan2(dx,dz),walk=Math.hypot(dx,dz);
+ return {bearing,walk,relative:roundBearing(bearing-origin.yaw)};
+}
+const colour=[[130,147,119],[176,128,78],[77,104,81],[131,118,103]];
+const low=[107,128,102],deep=[39,76,92],shallow=[76,132,121],bright=[202,207,195];
+const lerp=(a,b,t)=>a+(b-a)*t,sat=t=>Math.max(0,Math.min(1,t));
+export function drawFrontierAtlas({x,z,span,width,height}){
+ const layout={x,z,span,width,height};
+ if(!Number.isFinite(x)||!Number.isFinite(z)||Math.max(Math.abs(x),Math.abs(z))>WORLD_VISIT_LIMIT||
+ !atlasSpans.includes(span)||width<100||width>420||height<80||height>300)throw RangeError('Atlas view out of range');
+ const h=new Float32Array(width*height),basis=new Uint8Array(width*height*3),pixel=new Uint8ClampedArray(width*height*4);
+ for(let j=0;j<height;j++)for(let i=0;i<width;i++){
+  const p=atlasToWorld(layout,i+.5,j+.5),q=land(p.x,p.z),k=j*width+i;
+  h[k]=q.y;
+  for(let b=0;b<3;b++){
+   let pigment=low[b];
+   if(q.macro?.weight>0){
+    const add=q.macro.blend.reduce((a,n,v)=>a+colour[v][b]*n,0);
+    pigment=lerp(pigment,add,q.macro.weight);
+   }
+   basis[3*k+b]=pigment;
+  }
+ }
+ for(let j=0;j<height;j++)for(let i=0;i<width;i++){
+  const k=j*width+i,y=h[k],detail=(hash(i,j,327671)-.5)*3;
+  const slope=(h[k-(i>0?1:0)]-h[k+(i+1<width?1:0)] +h[k+(j+1<height?width:0)]-h[k-(j>0?width:0)])/(span/width);
+  const hShade=sat(.52+slope*.73);
+  const high=sat((y-99)/219);
+  const metres=span/width;
+  const graph=y>WATER&&Math.floor(y/40)>Math.floor(h[k-(i>0?1:0)]/40);
+  const grid=(i%Math.ceil(width/5)===0||j%Math.ceil(width/5)===0)?.94:1;
+  for(let b=0;b<3;b++){
+   let c;
+   if(y<WATER){
+    c=lerp(deep[b],shallow[b],sat(1-(WATER-y)/36));
+    if(y>WATER-1.5)c+=10;
+   }else{
+    c=lerp(basis[3*k+b],bright[b],high*.81)*(.81+.52*hShade);
+    if(graph&&metres<76)c*=.83;
+   }
+   pixel[k*4+b]=c*grid+detail;
+  }
+  pixel[k*4+3]=255;
+ }
+ return pixel;
+}

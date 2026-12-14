@@ -6,13 +6,39 @@
 <title>Wildshard • The Unwritten Frontier</title>
 <style>
 :root{color-scheme:dark;font:14px/1.48 system-ui,sans-serif}*{box-sizing:border-box}body{margin:0;overflow:hidden;background:#7c9fac;color:#fff7df}canvas{display:block;touch-action:none}#title{position:fixed;top:18px;left:18px;pointer-events:none;text-shadow:0 2px 12px #152d31b0}#title small{letter-spacing:.22em;color:#e7d3a4;text-transform:uppercase;font-weight:700}h1{margin:0;font:clamp(24px,5vw,49px)/1.09 Georgia,serif;letter-spacing:-.04em}#telemetry{font-size:12px;color:#f3ebda}#controls{position:fixed;bottom:16px;left:16px;display:flex;gap:6px;align-items:end}button{background:#1d2927d9;color:#f5efda;border:1px solid #b1b9a85c;border-radius:7px;padding:9px 13px;font:inherit;min-height:40px;touch-action:none}button:focus-visible{outline:2px solid #f6d292}.touch{display:none}#tip{position:fixed;bottom:22px;right:15px;text-shadow:0 2px 10px #1e302e;color:#fff5d9;font-size:12px}@media(pointer:coarse){.touch{display:inline-block}#controls{flex-wrap:wrap;max-width:93vw}#tip{display:none}}
+#compass{position:fixed;top:18px;right:16px;background:#1d2927d9;border:1px solid #a68b587d;
+ border-radius:8px;padding:9px 12px;font:600 12px system-ui;max-width:49vw}
+#frontier-atlas{max-width:min(1000px,94vw);width:94vw;max-height:92vh;
+ background:#e8e2cf;color:#272724;border:1px solid #857354;border-radius:12px;padding:18px;
+ box-shadow:0 22px 110px #10191b99}
+#frontier-atlas::backdrop{background:#182729b4;backdrop-filter:blur(3px)}
+#frontier-atlas header{display:flex;align-items:center;justify-content:space-between;gap:10px}
+#frontier-atlas h2{font:34px Georgia,serif;margin:0}#atlas-note{font-size:12px;color:#524938}
+#atlas-canvas{width:100%;height:auto;display:block;border:1px solid #6b6255;
+ border-radius:6px;cursor:crosshair;background:#486958}
+#atlas-body{display:grid;grid-template-columns:2.32fr 1fr;gap:12px;margin-top:12px}
+#atlas-landmarks{display:flex;max-height:410px;overflow:auto;flex-direction:column;gap:4px}
+#atlas-landmarks button{text-align:left;min-height:34px;color:#353024;background:#f8f3e5;border-color:#b9aa8b}
+#atlas-zoom{display:flex;gap:5px;flex-wrap:wrap;margin-top:9px}#frontier-atlas button:disabled{opacity:.5}
+@media(max-width:705px){#atlas-body{grid-template-columns:1fr}#atlas-landmarks{max-height:175px}#frontier-atlas h2{font-size:24px}#compass{top:95px}}
 </style>
 <script type="importmap">{"imports":{"three":"../node_modules/three/build/three.module.js"}}</script>
 </head>
 <body>
 <section id="title"><small>Wildshard · Open-world prototype</small><h1>The Unwritten Frontier</h1><div id="telemetry">Loading the valley…</div><div id="waystation" role="status"></div></section>
-<div id="controls"><button id="walk" type="button">Walk the frontier</button><button id="sail" type="button" hidden>Raise survey sail</button><button id="hearth" type="button" hidden>Record waystation</button><button id="signal-light" type="button" hidden>Light the signal</button><button id="vessel" type="button" hidden>Board the skiff</button><button class="touch" data-k="KeyW" type="button">↑</button><button class="touch" data-k="KeyA" type="button">←</button><button class="touch" data-k="KeyS" type="button">↓</button><button class="touch" data-k="KeyD" type="button">→</button><button class="touch" data-k="ShiftLeft" type="button">Boost</button><button class="touch" data-k="Space" type="button">↑ Alt</button><button class="touch" data-k="KeyC" type="button">↓ Alt</button></div>
-<span id="tip">WASD · Shift to run · Space to jump/climb · C descends · G raises the sail · E interacts · F boards/moors · Drag to look</span>
+<div id="compass" hidden></div>
+<dialog id="frontier-atlas" aria-labelledby="atlas-title">
+ <header><div><h2 id="atlas-title">Frontier survey</h2><div id="atlas-note" aria-live="polite">Terrain survey</div></div>
+ <button id="close-atlas" type="button">Close map</button></header>
+ <div id="atlas-body">
+  <div><canvas id="atlas-canvas" width="596" height="360" aria-label="Elevation and water map, north up"></canvas>
+  <div id="atlas-zoom"><button id="atlas-in" type="button">Zoom in</button><button id="atlas-out" type="button">Zoom out</button>
+  <button id="clear-atlas" type="button">Clear marker</button></div></div>
+  <div id="atlas-landmarks" aria-label="Select a landmark"></div>
+ </div>
+</dialog>
+<div id="controls"><button id="open-atlas" type="button">Survey map</button><button id="walk" type="button">Walk the frontier</button><button id="sail" type="button" hidden>Raise survey sail</button><button id="hearth" type="button" hidden>Record waystation</button><button id="signal-light" type="button" hidden>Light the signal</button><button id="vessel" type="button" hidden>Board the skiff</button><button class="touch" data-k="KeyW" type="button">↑</button><button class="touch" data-k="KeyA" type="button">←</button><button class="touch" data-k="KeyS" type="button">↓</button><button class="touch" data-k="KeyD" type="button">→</button><button class="touch" data-k="ShiftLeft" type="button">Boost</button><button class="touch" data-k="Space" type="button">↑ Alt</button><button class="touch" data-k="KeyC" type="button">↓ Alt</button></div>
+<span id="tip">WASD · Shift to run · Space to jump/climb · C descends · G raises the sail · E interacts · F boards/moors · M opens map · Drag to look</span>
 <script type="module" src="./frontier.mjs"></script>
 </body>
 </html>

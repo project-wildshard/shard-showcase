@@ -193,3 +193,18 @@ the overlapping hull. Neither change alters the hull collision rules.
 node demos/infinite-frontier/blackglass-saltmeadow-test.mjs
 node demos/infinite-frontier/capture-blackglass-weather.mjs LOCAL_REVIEW_URL OUTPUT_DIR
 ```
+
+
+## Survey map and compass
+
+Press **M** to open the in-game survey. It shades the same elevation
+field on a worker, at scales up to 160 km across. Pick a landmark or
+click the terrain to put its bearing and distance on the compass.
+Selecting a point does not move the player, set a course automatically,
+or load the remote terrain. An arrow indicates the turn direction;
+movement remains on the normal controls.
+
+```sh
+node demos/infinite-frontier/frontier-atlas-test.mjs
+node demos/infinite-frontier/capture-frontier-atlas.mjs LOCAL_REVIEW_URL OUTPUT_DIR
+```

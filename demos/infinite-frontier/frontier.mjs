@@ -1,3 +1,4 @@
+import {attachFrontierAtlas} from './frontier-atlas.mjs';
 import {makeSaltMeadow,breezeTime} from './blackglass-saltmeadow.mjs';
 import {quay,dockEntry,berth,berthWalk,quaySurface,canEmbark,canDisembark,hullAdmissible,skiffStep} from './blackglass-skiff-route.mjs';
 import {makeBlackglassPier,makeBlackglassSkiff} from './blackglass-skiff.mjs';
@@ -266,6 +267,13 @@ function look(){
  sky.position.copy(camera.position);
 }
 const keys=new Set(),button=document.querySelector('#walk'),launch=document.querySelector('#sail'),ui=document.querySelector('#telemetry'),hearth=document.querySelector('#hearth'),waystation=document.querySelector('#waystation'),switchSignal=document.querySelector('#signal-light'),vesselButton=document.querySelector('#vessel');
+const compass=document.querySelector('#compass'),atlas=attachFrontierAtlas(()=>state,p=>{
+ if(!p){compass.hidden=true;return;}compass.hidden=false;
+ const relative=Math.abs(p.relative),indicator=relative<.14?'↑':p.relative<0?'←':'→';
+ compass.textContent=indicator+'  '+p.name+'  ·  '+p.text+'  /  '+String(p.heading).padStart(3,'0')+'°';
+});
+window.addEventListener('keydown',e=>{if(e.code==='KeyM'&&!e.repeat)keys.clear();});
+document.querySelector('#open-atlas').addEventListener('click',()=>keys.clear());
 let signalOn=false;try{signalOn=localStorage.getItem('wildshard-blackglass-signal')==='1';}catch{}
 const nearSignal=()=>atSignal(state.x,state.z)&&Math.abs(state.y-station.y)<1.55;
 function tendSignal(){
@@ -308,7 +316,7 @@ function toggleSail(){
 launch.onclick=toggleSail;
 window.addEventListener('keydown',e=>{if(e.code==='KeyG'&&!e.repeat)toggleSail();});
 const onkey=e=>['KeyC','KeyW' ,'KeyA','KeyS','KeyD','ShiftLeft','ShiftRight','Space','ArrowUp','ArrowDown','ArrowLeft','ArrowRight'].includes(e.code);
-window.addEventListener('keydown',e=>{if(active&&onkey(e)){keys.add(e.code);e.preventDefault();}});
+window.addEventListener('keydown',e=>{if(active&&!atlas.isOpen()&&onkey(e)){keys.add(e.code);e.preventDefault();}});
 window.addEventListener('keyup',e=>keys.delete(e.code));window.addEventListener('blur',()=>keys.clear());
 button.onclick=()=>{active=!active;button.textContent=active?'Pause exploration':'Walk the frontier';launch.hidden=!active;if(!active)keys.clear();};
 const cv=renderer.domElement;
@@ -324,14 +332,14 @@ document.querySelectorAll('[data-k]').forEach(el=>{
 window.addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight);});
 function frame(now){
  const dt=last?Math.min(.22,(now-last)/1000):0;last=now;t+=dt;
- if(active){
+ if(active&&!atlas.isOpen()){
   const input={forward:keys.has('KeyW')||keys.has('ArrowUp'),back:keys.has('KeyS')||keys.has('ArrowDown'),left:keys.has('KeyA')||keys.has('ArrowLeft'),
    right:keys.has('KeyD')||keys.has('ArrowRight'),fast:keys.has('ShiftLeft')||keys.has('ShiftRight'),jump:keys.has('Space'),climb:keys.has('Space'),descend:keys.has('KeyC')};
   const n=Math.max(1,Math.ceil(dt/.049));
   for(let i=0;i<n;i++)state=aboard?skiffStep(state,input,dt/n,rampY,t):flying?sailStep(state,input,dt/n,rampY):move(state,input,dt/n,footHeight,(s,x,z)=>bridgeCanAdvance(s,x,z)&&outpostCanAdvance(s,x,z)&&signalCanAdvance(x,z));
   if(flying){sail.rotation.z=.075*Math.sin(t*2.15)+((input.right?1:0)-(input.left?1:0))*.13;sail.position.y=.023*Math.sin(t*5.1);}
  }
- stream();look();
+ stream();look();atlas.update();
  flame.scale.set(.73+.27*Math.sin(t*9.1),.81+.21*Math.sin(t*7.31+.2),.72+.23*Math.cos(t*8.35));
  const vesselOn=!!skiff?.root.visible;
  if(vesselOn){
@@ -358,7 +366,7 @@ function frame(now){
  requestAnimationFrame(frame);
 }
 stream(true);look();renderer.render(scene,camera);
-window.frontierState=()=>({player:{...state},region:climate(state.x,state.z).name,active,travelMode:aboard?'skiff':flying?'survey sail':'walking',boatCanBoard:active&&!flying&&!aboard&&nearBerth(),boatCanMoor:active&&aboard&&moorable(),boatBerth:berth,liveChunks:tiles.size,residentSpanMetres:11*TILE,rootedTrees:[...tiles.values()].reduce((a,v)=>a+v.woodland.total,0),saltMeadow:[...tiles.values()].reduce((a,v)=>a.map((n,i)=>n+(v.saline?.counts[i]??0)),[0,0,0,0]),vegetationTufts:[...tiles.values()].reduce((a,v)=>a+(v.detail?.tufts??0),0),formations:[...tiles.values()].reduce((a,v)=>{a.hoodoos+=v.forms?.hoodoos??0;a.moraines+=v.forms?.moraines??0;a.karst+=v.forms?.karst??0;return a;},{hoodoos:0,moraines:0,karst:0}),
+window.frontierState=()=>({player:{...state},region:climate(state.x,state.z).name,active,travelMode:aboard?'skiff':flying?'survey sail':'walking',boatCanBoard:active&&!flying&&!aboard&&nearBerth(),boatCanMoor:active&&aboard&&moorable(),boatBerth:berth,atlas:{open:atlas.isOpen(),ready:atlas.mapReady(),span:atlas.span(),target:atlas.target()},liveChunks:tiles.size,residentSpanMetres:11*TILE,rootedTrees:[...tiles.values()].reduce((a,v)=>a+v.woodland.total,0),saltMeadow:[...tiles.values()].reduce((a,v)=>a.map((n,i)=>n+(v.saline?.counts[i]??0)),[0,0,0,0]),vegetationTufts:[...tiles.values()].reduce((a,v)=>a+(v.detail?.tufts??0),0),formations:[...tiles.values()].reduce((a,v)=>{a.hoodoos+=v.forms?.hoodoos??0;a.moraines+=v.forms?.moraines??0;a.karst+=v.forms?.karst??0;return a;},{hoodoos:0,moraines:0,karst:0}),
  signalBurning:signalOn,signalDistance:Math.hypot(state.x-station.x,state.z-station.z),waystationRecorded:discovered,hearthDistance:Math.hypot(state.x-fire.x,state.z-fire.z),outpost:outpost.receipt,cascade:cascade.receipt,entry:mode==='bridgewatch'?'Bridgewatch Hollow':crossing?'West approach to the arches':vista?'Wayfarer overlook':'Original frontier field',landmark:{...wayfarer.receipt,sceneryOnly:false,crossingIntegrated:true},visitedChunks:[...seen],originChanges,origin:[offset.x,offset.y],created:newChunks,disposed:gone,fpsTriangles:renderer.info.render.triangles});
 document.documentElement.dataset.ready='true';
 requestAnimationFrame(frame);
