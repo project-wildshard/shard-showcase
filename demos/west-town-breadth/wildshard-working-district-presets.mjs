@@ -20,11 +20,12 @@ const range=[
 const games=['arrival-play','watercourt-play','review-controls','animate-ward'];
 export function resolveWildshardWorkingDistricts(search){
  const o=new URLSearchParams(search),choice=o.get('preset');
- if(choice==='civic-market-reveal'||choice==='civic-after-rain'||choice==='civic-shade-and-water'){
+ if(choice==='civic-market-reveal'||choice==='civic-after-rain'||choice==='civic-shade-and-water'||choice==='civic-working-watercourse'){
   o.set('preset','civic-watercourse');
   for(const flag of ['civic-market-reveal','market-street-sails','ward-awning-wind','main-street-roof-lanterns','main-street-loom-palette','civic-avenue-materials','civic-roofline-swifts'])o.set(flag,'');
   if(choice!=='civic-market-reveal')for(const flag of ['civic-reveal-directional-light','civic-stone-rainline','civic-dyers-vaults'])o.set(flag,'');
-  if(choice==='civic-shade-and-water')for(const flag of ['civic-mature-planes','civic-pump-masonry'])o.set(flag,'');
+  if(choice==='civic-shade-and-water'||choice==='civic-working-watercourse')for(const flag of ['civic-mature-planes','civic-pump-masonry'])o.set(flag,'');
+  if(choice==='civic-working-watercourse')o.set('civic-watercourt-bridgework','');
  }else if(choice==='shardbreak-watershed'||choice==='shardbreak-ironwash-reveal'||choice==='shardbreak-ironwash-sidelight'||choice==='shardbreak-forge-terraces'||choice==='shardbreak-mineral-faces'||choice==='shardbreak-light-studies'||choice==='shardbreak-copper-morning'||choice==='shardbreak-working-forges'){
   o.set('preset','shardbreak-ridge');
   for(const k of watershed)o.set(k,'');

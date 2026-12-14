@@ -1036,7 +1036,7 @@ if(marketBasin)window.marketBasinCamera=(shot,u)=>{
  if(shot==="beacon")return wardView(shot,lerp([-56,8.8,-10.2],[-46,18.5,-4.9]),[-32,18.8,1],55);
  throw Error("Unknown Market Basin review shot "+shot);
 };
-const workingWatercourt=marketBasin&&opt.has("working-watercourt")?buildWorkingWatercourt({scene}):null;
+const workingWatercourt=marketBasin&&opt.has("working-watercourt")?buildWorkingWatercourt({scene,civicBridgework:opt.has("civic-watercourt-bridgework")}):null;
 const pumpWorkroom=workingWatercourt&&opt.has("pump-workroom")?buildPumpWorkroom({scene}):null;
 if(pumpWorkroom)window.pumpWorkroomCamera=(key)=>{
  if(key==='threshold')return wardView(key,[-41.56,1.94,25.74],[-48.32,2.18,27.66],72);
@@ -2221,6 +2221,11 @@ if(civicMaturePlanes&&civicPumpMasonry)window.civicShadeAndWaterReview=(t,on)=>{
 };
 const civicDyersVaults=westCivicWatercourse&&opt.has("civic-dyers-vaults")?hangCivicDyersVaults(scene,base,floorY,westCivicWatercourse,townLots):null;
 if(civicDyersVaults)marketBasin?.street?.toggleOriginalMouthCloth(false);
+if(westCivicWatercourse&&opt.has("civic-watercourt-bridgework"))window.civicWatercourtJoineryReview=(t,on)=>{
+ workingWatercourt.toggleBridgework(on);
+ const frame=window.westCivicWatercourseReview(t);
+ return {...frame,bridges:workingWatercourt.receipt.bridges,route:westCivicWatercourse.proof};
+};
 if(civicDyersVaults||civicStoneRainline)window.civicAfterRainReview=(t,active)=>{
  civicDyersVaults?.toggle(active);
  if(civicDyersVaults)marketBasin?.street?.toggleOriginalMouthCloth(!active);

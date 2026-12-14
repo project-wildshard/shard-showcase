@@ -1,0 +1,103 @@
+{
+  "bridges": [
+    {
+      "center": 34.02,
+      "width": 3.24,
+      "length": 3.210000000000001,
+      "deckMax": 0.199,
+      "deckMin": 0.074,
+      "planks": 21,
+      "joinery": {
+        "endpoints": [
+          -41.64,
+          -38.43,
+          32.400000000000006,
+          35.64
+        ],
+        "topRails": 2,
+        "additionalColliders": 0,
+        "unchangedDeck": true,
+        "rings": 8,
+        "braces": 16,
+        "bolts": 20
+      }
+    },
+    {
+      "center": 51.85,
+      "width": 2.06,
+      "length": 3.210000000000001,
+      "deckMax": 0.266,
+      "deckMin": 0.074,
+      "planks": 21,
+      "joinery": {
+        "endpoints": [
+          -41.64,
+          -38.43,
+          50.82,
+          52.88
+        ],
+        "topRails": 2,
+        "additionalColliders": 0,
+        "unchangedDeck": true,
+        "rings": 8,
+        "braces": 16,
+        "bolts": 20
+      }
+    }
+  ],
+  "route": {
+    "nativeFloorSamples": 1273,
+    "nativePlayerSteps": 1274,
+    "stalledSteps": 0,
+    "traveledMeters": 87.46,
+    "sluiceReach": true,
+    "notTeleported": true,
+    "starts": "Main Street",
+    "ends": "Pump House"
+  },
+  "artPreview": "?preset=civic-working-watercourse",
+  "comparison": "?preset=civic-shade-and-water",
+  "proofFrames": {
+    "matchedPairs": 4,
+    "progress": [
+      0.7,
+      0.76,
+      0.8,
+      0.865
+    ],
+    "nativeCanvas": [
+      760,
+      428
+    ],
+    "changes": [
+      {
+        "seat": 0,
+        "pixelsOver8Rgb": 7664,
+        "averageRGBDifference": 0.76
+      },
+      {
+        "seat": 1,
+        "pixelsOver8Rgb": 29337,
+        "averageRGBDifference": 3.35
+      },
+      {
+        "seat": 2,
+        "pixelsOver8Rgb": 35481,
+        "averageRGBDifference": 3.13
+      },
+      {
+        "seat": 3,
+        "pixelsOver8Rgb": 0,
+        "averageRGBDifference": 0.0
+      }
+    ],
+    "browserConsoleErrors": 0
+  },
+  "originalCrossingsRechecked": {
+    "nearMovedAcrossAndBack": true,
+    "farMovedAcrossAndBack": true,
+    "untouchedLaneSamples": 970,
+    "blockedWaterInteriorSamples": 248,
+    "originalSluiceVerified": true
+  }
+}

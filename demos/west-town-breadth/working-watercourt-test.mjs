@@ -19,10 +19,23 @@ const floor=(x,z)=>{
  ray.set(p.set(x,.60,z),dn);ray.far=.90;
  return ray.intersectObjects(pool.filter(([,b])=>b.min.x<=x&&b.max.x>=x&&b.min.z<=z&&b.max.z>=z).map(([o])=>o),false)[0]?.point.y??null;
 };
-const test=buildWorkingWatercourt({scene});scene.updateMatrixWorld(true);
+const replacement=process.argv.includes("--civic-joinery");
+const test=buildWorkingWatercourt({scene,civicBridgework:replacement});scene.updateMatrixWorld(true);
 assert.equal(test.receipt.bridges.length,2);
 assert.equal(test.receipt.originalNativeCollisionChanged,false);
 assert(test.receipt.bankCaps>120);assert(test.receipt.mask.meshSlots>=3);
+if(replacement){
+ const fresh=scene.getObjectByName('Civic iron and open timber crossing rails'),stock=scene.getObjectByName('Original paired Watercourt bridge rails');
+ assert(fresh.visible&&!stock.visible);
+ const stats=test.receipt.bridges.map(b=>b.joinery);
+ assert(stats.every(b=>b.topRails===2&&b.rings===8&&b.braces===16&&b.bolts===20&&b.unchangedDeck&&b.additionalColliders===0));
+ const bounds=new T.Box3().setFromObject(fresh,true);
+ assert(bounds.min.x>=-41.85&&bounds.max.x<=-38.25);
+ assert(bounds.min.y>-.38&&bounds.max.y<1.45);
+ test.toggleBridgework(false);assert(!fresh.visible&&stock.visible);
+ test.toggleBridgework(true);assert(fresh.visible&&!stock.visible);
+ test.toggleBridgework(false);assert(!fresh.visible&&stock.visible);
+}
 let lane=0,water=0;
 for(let z=21.95;z<58.76;z+=.19)for(const x of [-37.55,-36.75,-36,-35.25,-34.49]){
  assert.equal(watercourtSurface(x,z,floor),floor(x,z));lane++;
@@ -40,6 +53,10 @@ const cross=traverse({x:-36.03,z:34.02},-Math.PI/2,2.10);
 assert(cross.x< -41.5&&cross.maxY>.210&&cross.maxY<.252,JSON.stringify(cross));
 const back=traverse(cross,Math.PI/2,2.1);
 assert(back.x> -36.15&&Math.abs(back.z-34.02)<1e-5);
+const southCross=traverse({x:-36.03,z:51.85},-Math.PI/2,2.1);
+assert(southCross.x< -41.5&&southCross.maxY>.26&&southCross.maxY<.32,JSON.stringify(southCross));
+const southBack=traverse(southCross,Math.PI/2,2.1);
+assert(southBack.x> -36.15&&Math.abs(southBack.z-51.85)<1e-5);
 const blocked=traverse({x:-36.03,z:41},-Math.PI/2,3);
 assert(blocked.x> -39.35&&blocked.x< -38.5&&watercourtSurface(blocked.x-.071,41,floor)===null,JSON.stringify(blocked));
 const fromBank=traverse(cross,Math.PI,2.10);
@@ -53,4 +70,4 @@ assert.equal(test.toggle(),true);
 for(const [o,[g,m,v,t]] of refs){
  assert.equal(o.geometry,g);assert.equal(o.material,m);assert.equal(o.visible,v);assert.deepEqual(o.matrixWorld.elements,t);
 }
-console.log(JSON.stringify({receipt:test.receipt,lane,water,cross,back,blocked,fromBank,clockClosed:slow}));
+console.log(JSON.stringify({receipt:test.receipt,lane,water,cross,back,southCross,southBack,blocked,fromBank,clockClosed:slow}));

@@ -1,5 +1,6 @@
 import * as T from 'three';
 import {Reflector} from 'three/addons/objects/Reflector.js';
+import {carveCivicCrossingRails} from './civic-watercourt-bridgework.mjs';
 import {drafter,surf,prism} from './rebuilt-block.mjs';
 
 const C=h=>new T.Color(h),V=(...p)=>new T.Vector3(...p);
@@ -137,7 +138,7 @@ function buildBank(d){
  }
  return steps.length;
 }
-function buildBridge(d,q){
+function buildBridge(d,q,oldRails=d,newRails=null){
  const x0=-41.64,x1=-38.43,n=21,z0=q.z-q.width*.5,z1=q.z+q.width*.5;
  const y=x=>.074+q.lift*Math.sin(clamp((x-x0)/(x1-x0),0,1)*Math.PI)**1.30;
  const rail=C('#743d2c'),beam=C('#584333'),wear=C('#9b744d');
@@ -150,17 +151,18 @@ function buildBridge(d,q){
   for(let i=0;i<36;i++){
    const a=L(x0,x1,i/36),b=L(x0,x1,(i+1)/36);
    for(const [p,w,h,c] of [[-.155,.22,.36,beam],[.945,.095,.12,rail],[.43,.067,.081,wear]]){
-    d.bar('oak',[a,y(a)+p,z],[b,y(b)+p,z],w,h,c);
+    (p<0?d:oldRails).bar('oak',[a,y(a)+p,z],[b,y(b)+p,z],w,h,c);
    }
   }
   for(let i=0;i<=7;i++){
    const x=L(x0,x1,i/7),Y=y(x),w=i===0||i===7?.14:.092;
-   d.box('oak',w,.91,w,x,Y+.45,z,rail);
-   d.add('iron',new T.SphereGeometry(w*.71,9,6).scale(1,.75,1).translate(x,Y+.990,z),C('#826446'),null,.028,403+i);
+   oldRails.box('oak',w,.91,w,x,Y+.45,z,rail);
+   oldRails.add('iron',new T.SphereGeometry(w*.71,9,6).scale(1,.75,1).translate(x,Y+.990,z),C('#826446'),null,.028,403+i);
   }
  }
  for(const x of [x0,x1])d.box('limestone',.23,.135,q.width+.33,x,.072,q.z,C('#91856e'));
- return {center:q.z,width:q.width,length:x1-x0,deckMax:.074+q.lift,deckMin:.074,planks:n};
+ const joinery=newRails?carveCivicCrossingRails(newRails,{x0,x1,y,z0,z1,seed:q.seed}):null;
+ return {center:q.z,width:q.width,length:x1-x0,deckMax:.074+q.lift,deckMin:.074,planks:n,...(joinery?{joinery}:{})};
 }
 function pumpPavilion(root){
  const d=drafter(),frame=C('#563b2e'),copper=C('#64877b'),bronze=C('#9d7950');
@@ -212,14 +214,23 @@ function pumpPavilion(root){
  return {wheelGroup,pavilion:{wall:'Pump House east',length:z1-z0,projection:x1-x0,staffedBy:'player at handwheel',action:'toggle sluice and water flow'}};
 }
 
-export function buildWorkingWatercourt({scene}){
+export function buildWorkingWatercourt({scene,civicBridgework=false}){
  const mask=cutWatercourtFloor(scene),root=new T.Group();root.name='Working Watercourt · raised bridge and cut stone basin';scene.add(root);
  const d=drafter(),bankCaps=buildBank(d);
- const bridges=crossings.map(q=>buildBridge(d,q));d.attach(root);
+ const oldRails=civicBridgework?{draft:drafter(),root:new T.Group()}:null;
+ const newRails=civicBridgework?{draft:drafter(),root:new T.Group()}:null;
+ const bridges=crossings.map(q=>buildBridge(d,q,oldRails?.draft??d,newRails?.draft));d.attach(root);
+ if(oldRails&&newRails){
+  oldRails.root.name='Original paired Watercourt bridge rails';
+  newRails.root.name='Civic iron and open timber crossing rails';
+  root.add(oldRails.root,newRails.root);
+  oldRails.draft.attach(oldRails.root);newRails.draft.attach(newRails.root);oldRails.root.visible=false;
+ }
+ const toggleBridgework=on=>{if(newRails&&oldRails){newRails.root.visible=!!on;oldRails.root.visible=!on;}};
  const reflect=waterSurface(root),{wheelGroup,pavilion}=pumpPavilion(root);
  let opened=true,clock=0,last=0;
  const setTime=t=>{if(t<last)clock=t;else clock+=(t-last)*(opened?1:.15);last=t;reflect.material.uniforms.clock.value=clock;};
  const toggle=()=>{opened=!opened;wheelGroup.rotation.x+=Math.PI*.44;return opened;};
- return {setTime,toggle,receipt:{mask,course:[start,end],waterY,bankCaps,bridges,pavilion,
+ return {setTime,toggle,toggleBridgework,receipt:{mask,course:[start,end],waterY,bankCaps,bridges,pavilion,
   originalNativeCollisionChanged:false,look:'real planar reflections, curved wood crossings and stone revetments'}};
 }
