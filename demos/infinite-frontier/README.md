@@ -765,3 +765,15 @@ The leaf change is visual; trunk locations and collision are unchanged.
 node demos/infinite-frontier/reedwater-cypress-leaf-atlas-test.mjs
 node demos/infinite-frontier/capture-cypress-leaf-atlas.mjs LOCAL_REVIEW_URL OUTPUT_DIR
 ```
+
+## Blue hour
+
+Press T or choose the sky button to switch between daylight and blue
+hour. Cold regions show layered auroral curtains over the rendered
+landscape. The setting is kept locally and does not move the player
+or change physics.
+
+```sh
+node demos/infinite-frontier/frontier-blue-hour-test.mjs
+node demos/infinite-frontier/capture-frontier-blue-hour.mjs LOCAL_REVIEW_URL OUTPUT_DIR
+```

@@ -16,7 +16,7 @@ const regimes={
  seaDay:{sky:'#366e98',horizon:'#b8cbd2',sunrise:'#e1c094',cloud:'#dfebec',under:'#8eaab5',fog:'#a3bdc1',water:'#97b8c9',cover:.37,heat:.08},
 };
 
-export function weatherFor(region,{coast=false,lateCoast=true,oasis=false,fold=false,rift=false,fen=false,desert=false}={}){
+export function weatherFor(region,{coast=false,lateCoast=true,oasis=false,fold=false,rift=false,fen=false,desert=false,blueHour=false}={}){
  let k='valley';
  if(region==='Skyshard Reach')k='skyreach';
  else if(region==='Ochre Fold')k='ochre';
@@ -27,7 +27,12 @@ export function weatherFor(region,{coast=false,lateCoast=true,oasis=false,fold=f
  else if(rift||region==='Sable Rift')k='rift';
  else if(desert||region==='Coralglass Dunes'||region==='Ochre waste')k='dunes';
  else if(region==='Rainwood watershed')k='rainwood';
- return {id:k,...regimes[k]};
+ const base={id:k,...regimes[k],blue:0,aurora:0};
+ if(!blueHour)return base;
+ const cold=k==='mountains'||k==='skyreach';
+ return {...base,id:k+'-blue',sky:cold?'#1d3456':'#203551',horizon:cold?'#5a6e9e':'#65788b',
+  sunrise:'#94a9d0',cloud:'#778dac',under:'#374d72',fog:cold?'#4d6281':'#52657c',
+  water:cold?'#506682':'#596d84',cover:base.cover*.64,heat:base.heat*.19,blue:1,aurora:cold?.94:0};
 }
 
 export function makeFrontierWeatherSky(origin){
@@ -36,14 +41,14 @@ export function makeFrontierWeatherSky(origin){
   worldOrigin:{value:origin},wdClock:{value:0},surfaceSun:{value:new T.Vector3(-.5,.55,-.4).normalize()},
   worldEye:{value:new T.Vector3()},zenith:{value:new T.Color(palette.sky)},horizon:{value:new T.Color(palette.horizon)},
   sunlit:{value:new T.Color(palette.sunrise)},cloudLit:{value:new T.Color(palette.cloud)},cloudDark:{value:new T.Color(palette.under)},
-  cover:{value:palette.cover},thermal:{value:palette.heat},cheap:{value:0}
+  cover:{value:palette.cover},thermal:{value:palette.heat},cheap:{value:0},blue:{value:0},aurora:{value:0}
  };
  const m=new T.ShaderMaterial({side:T.BackSide,depthWrite:false,uniforms,vertexShader:`
   varying vec3 castDirection;
   void main(){castDirection=position;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`,
  fragmentShader:`
   varying vec3 castDirection;uniform vec3 surfaceSun,worldEye,zenith,horizon,sunlit,cloudLit,cloudDark;
-  uniform vec2 worldOrigin;uniform float wdClock,cover,thermal,cheap;
+  uniform vec2 worldOrigin;uniform float wdClock,cover,thermal,cheap,blue,aurora;
   float skHash(vec2 q){vec3 p=fract(q.xyx*vec3(.1031,.11369,.13787));p+=dot(p,p.yzx+19.19);return fract((p.x+p.y)*p.z);}
   float skN(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(skHash(i),skHash(i+vec2(1.,0.)),f.x),mix(skHash(i+vec2(0.,1.)),skHash(i+1.),f.x),f.y);}
   float billow(vec2 p){
@@ -57,7 +62,7 @@ export function makeFrontierWeatherSky(origin){
    float aureole=(.07+.12*thermal)*pow(mu,9.5)+.17*pow(mu,43.);
    vec3 ambient=mix(zenith*.77,horizon*1.38,haze);
    ambient+=sunlit*aureole*(.48+.62*haze)+sunlit*disc*2.47;
-   vec2 g=worldEye.xz+worldOrigin;
+   vec2 g=worldEye.xz+worldOrigin;float clearAir=1.;
    if(high>.009){
     vec2 drift=vec2(wdClock*.0056,-wdClock*.0028);
     vec2 base=(r.xz/(high+.132))*.77+g*.000285+drift;
@@ -79,7 +84,27 @@ export function makeFrontierWeatherSky(origin){
      bill=mix(bill,horizon*1.21,haze*.47);
      accum+=through*bill*alpha;through*=1.-alpha;
     }
-    ambient=ambient*(.24+.76*through)+accum*.86;
+    ambient=ambient*(.24+.76*through)+accum*.86;clearAir=through;
+   }
+   if(blue>.003&&high>.026){
+    float az=atan(r.x,r.z);
+    float moon=smoothstep(.99965,.99989,dot(r,normalize(vec3(-.255,.425,.863))));
+    float halo=pow(max(0.,dot(r,normalize(vec3(-.255,.425,.863)))),34.);
+    ambient+=blue*clearAir*vec3(.62,.74,1.)*(.14*halo+moon*.72);
+    vec2 cel=vec2(az,asin(high))*vec2(284.,218.);
+    vec2 ci=floor(cel),ctr=fract(cel)-.5;
+    float seed=skHash(ci),stars=(1.-smoothstep(.048,.192,length(ctr)))*smoothstep(.982,.9995,seed);
+    ambient+=vec3(.35,.57,.81)*stars*smoothstep(.075,.29,high)*clearAir*blue;
+    if(aurora>.002){
+     float wave=.295+.066*sin(az*2.73+wdClock*.075)+.043*sin(az*6.04-wdClock*.050);
+     float hemi=smoothstep(.04,.42,.78+.69*cos(az-2.12));
+     float curtain=high-wave;
+     float filaments=.56+.27*sin(az*91.+4.1*sin(az*5.1+wdClock*.18))+.14*sin(az*238.+high*26.);
+     float light=exp(-max(curtain,0.)*7.9)*smoothstep(-.017,.021,curtain)*(1.-smoothstep(.22,.38,curtain));
+     float second=exp(-max(curtain-.072,0.)*15.2)*smoothstep(.064,.097,curtain)*smoothstep(.30,.64,skN(vec2(az*10.8,wdClock*.06)));
+     vec3 ribbon=mix(vec3(.038,.34,.232),vec3(.103,.209,.356),smoothstep(.018,.252,curtain));
+     ambient+=(ribbon*light*filaments+vec3(.082,.20,.28)*second*.62)*hemi*aurora*clearAir*.84;
+    }
    }
    gl_FragColor=vec4(ambient,1.);
    #include <tonemapping_fragment>
@@ -103,7 +128,7 @@ export function makeFrontierWeatherSky(origin){
     for(const p of Object.keys(goals))uniforms[p].value.copy(goals[p]);
     uniforms.surfaceSun.value.copy(goalDirection);
     fog.copy(fogTarget);reflection.copy(reflectionTarget);
-    uniforms.cover.value=regime.cover;uniforms.thermal.value=regime.heat;initialized=true;
+    uniforms.cover.value=regime.cover;uniforms.thermal.value=regime.heat;uniforms.blue.value=regime.blue??0;uniforms.aurora.value=regime.aurora??0;initialized=true;
    }
   },
   frame(t,camera,light) {
@@ -115,6 +140,8 @@ export function makeFrontierWeatherSky(origin){
     uniforms.surfaceSun.value.lerp(goalDirection,f).normalize();
     uniforms.cover.value=T.MathUtils.lerp(uniforms.cover.value,current.cover,f);
     uniforms.thermal.value=T.MathUtils.lerp(uniforms.thermal.value,current.heat,f);
+    uniforms.blue.value=T.MathUtils.lerp(uniforms.blue.value,current.blue??0,f);
+    uniforms.aurora.value=T.MathUtils.lerp(uniforms.aurora.value,current.aurora??0,f);
     fog.lerp(fogTarget,f);reflection.lerp(reflectionTarget,f);
    }
   },
