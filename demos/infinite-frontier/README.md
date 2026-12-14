@@ -1277,3 +1277,11 @@ Indigo pennants on anchored stone posts mark a natural bypass to the high rim. T
 ```sh
 node demos/infinite-frontier/capture-ivory-rim-path.mjs LOCAL_REVIEW_URL OUTPUT_DIR
 ```
+
+## The Sun Rooms
+
+Banded dolomite arches embrace an open bronze instrument on the high rim. Each pier stands on the existing ridge. The west approach still connects directly from the indigo route and remains clear into the court.
+
+```sh
+node demos/infinite-frontier/capture-ivory-sun-rooms.mjs LOCAL_REVIEW_URL OUTPUT_DIR
+```
