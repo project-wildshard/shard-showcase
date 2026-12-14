@@ -1357,3 +1357,11 @@ Wind ripples and uneven eelgrass patches replace the regular dotted pattern. Sho
 ```sh
 node demos/infinite-frontier/capture-saltglass-water-light.mjs LOCAL_REVIEW_URL OUTPUT_DIR
 ```
+
+## Broken dolomite shelves
+
+Low wedges of pale rock follow the foot of the chalk walls. This replaces the generic red desert pillars inside the gorge, while leaving a seventy-metre center walking corridor and the tributary entrances open. Regional formations elsewhere are preserved.
+
+```sh
+node demos/infinite-frontier/capture-ivory-talus.mjs LOCAL_REVIEW_URL OUTPUT_DIR
+```
