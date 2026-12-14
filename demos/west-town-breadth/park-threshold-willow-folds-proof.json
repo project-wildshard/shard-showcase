@@ -1,0 +1,130 @@
+{
+  "key": "willows",
+  "times": [
+    0.805,
+    0.863,
+    0.903,
+    0.939,
+    0.97,
+    0.986
+  ],
+  "receipt": {
+    "treeSeats": [
+      {
+        "x": -106.7,
+        "z": 68.9,
+        "floor": 0,
+        "height": 5.8
+      },
+      {
+        "x": -110.2,
+        "z": 74.8,
+        "floor": 0,
+        "height": 7.3
+      },
+      {
+        "x": -108.9,
+        "z": 82.4,
+        "floor": 0,
+        "height": 6.1
+      },
+      {
+        "x": -113.3,
+        "z": 87.6,
+        "floor": 0,
+        "height": 8.1
+      },
+      {
+        "x": -107.9,
+        "z": 94.5,
+        "floor": 0,
+        "height": 5.4
+      },
+      {
+        "x": -81.4,
+        "z": 76.2,
+        "floor": 0.012,
+        "height": 5.5
+      },
+      {
+        "x": -84.4,
+        "z": 81,
+        "floor": 0.032,
+        "height": 7.6
+      },
+      {
+        "x": -77.9,
+        "z": 86.6,
+        "floor": 0.012,
+        "height": 6.4
+      },
+      {
+        "x": -79.4,
+        "z": 93.6,
+        "floor": 0.012,
+        "height": 7.4
+      }
+    ],
+    "limbs": 887,
+    "leaves": 7110,
+    "originalFloorChecks": 55,
+    "nativePathGuards": 6,
+    "minTrunkClearance": 10.6,
+    "route": {
+      "key": "moversPark",
+      "length": 142,
+      "samples": 693,
+      "supportRange": [
+        0.012000000104308017,
+        0.09000000357627869
+      ],
+      "missing": 0
+    },
+    "geometryUnchanged": true,
+    "addedCollision": 0
+  },
+  "native": true,
+  "consoleErrors": 0,
+  "pairedNativeFrames": {
+    "viewSize": [
+      760,
+      428
+    ],
+    "selected": [
+      3,
+      4
+    ],
+    "stats": [
+      {
+        "i": 0,
+        "over8": 3440,
+        "meanRGB": 0.491
+      },
+      {
+        "i": 1,
+        "over8": 21438,
+        "meanRGB": 4.397
+      },
+      {
+        "i": 2,
+        "over8": 29700,
+        "meanRGB": 5.336
+      },
+      {
+        "i": 3,
+        "over8": 31832,
+        "meanRGB": 5.342
+      },
+      {
+        "i": 4,
+        "over8": 33737,
+        "meanRGB": 5.982
+      },
+      {
+        "i": 5,
+        "over8": 27604,
+        "meanRGB": 4.455
+      }
+    ]
+  }
+}

@@ -1,3 +1,4 @@
+import {buildParkThresholdWillows} from "./park-threshold-willow-folds.mjs";
 import {rebuildCrossTownWarehouseFronts} from "./cross-town-warehouse-fronts.mjs";
 import {buildCrossTownWaterStops} from "./cross-town-water-stops.mjs";
 import {composeCrossTownObliqueLight} from "./cross-town-oblique-light.mjs";
@@ -2511,6 +2512,15 @@ if(crossTownWarehouseFronts)window.crossTownWarehouseReview=(t,on)=>{
  warehouseFrontVisibility=on;
  const frame=window.northSouthGreenStreetReview(t,true);
  return {...frame,fronts:crossTownWarehouseFronts.receipt};
+};
+const parkThresholdWillows=northSouthGreenStreet&&opt.has('park-threshold-willow-folds')?buildParkThresholdWillows(scene,base,floorY):null;
+let parkWillowsWeatherVisibility=true;
+if(parkThresholdWillows)window.parkThresholdWillowsReview=(t,on)=>{
+ parkThresholdWillows.toggle(on);
+ crossTownObliqueLight?.toggle(true,on!==parkWillowsWeatherVisibility);
+ parkWillowsWeatherVisibility=on;
+ const frame=window.northSouthGreenStreetReview(t,true);
+ return {...frame,willows:parkThresholdWillows.receipt};
 };
 if(northSouthGreenStreet){
  window.northSouthGreenStreetReview=(t,on)=>{
