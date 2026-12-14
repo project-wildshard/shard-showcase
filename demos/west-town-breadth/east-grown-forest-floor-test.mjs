@@ -1,0 +1,22 @@
+import assert from 'node:assert/strict';
+import * as T from 'three';
+import {growEastForestFloor} from './east-grown-forest-floor.mjs';
+const scene=new T.Scene(),geo=new T.PlaneGeometry(9,9),road=new T.MeshStandardMaterial(),
+ forest=new T.MeshStandardMaterial({vertexColors:true});
+let compiled=0;
+forest.onBeforeCompile=()=>{compiled++};
+const names=['Clipped existing East road terrain','South valley foothills and long blue ridges','North valley foothills and long blue ridges','Far moor behind the original Shardbreak ridge'];
+const meshes=names.map((n,i)=>{const m=new T.Mesh(geo,i?forest:road);m.name=n;scene.add(m);return m;});
+const g=growEastForestFloor(scene);
+assert.equal(g.receipt.sourceMaterials,2);assert.equal(g.receipt.addedDraws,0);
+assert.notEqual(meshes[1].material,forest);assert.equal(meshes[1].material,meshes[3].material);
+const code={vertexShader:'#include <begin_vertex>',fragmentShader:'#include <normal_fragment_maps>'};
+meshes[1].material.onBeforeCompile(code);
+assert.equal(compiled,1);
+assert.match(code.vertexShader,/modelMatrix/);assert.match(code.fragmentShader,/roughnessFactor/);
+g.toggle(false);
+assert.deepEqual(meshes.map(m=>m.material),[road,forest,forest,forest]);
+assert(meshes.every(m=>m.geometry===geo));
+g.toggle(true);assert.notEqual(meshes[0].material,road);
+scene.remove(meshes[0]);assert.throws(()=>growEastForestFloor(scene),/required/);
+console.log(JSON.stringify(g.receipt));

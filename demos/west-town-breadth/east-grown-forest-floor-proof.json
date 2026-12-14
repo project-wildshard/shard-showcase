@@ -1,0 +1,97 @@
+{
+  "native": {
+    "terrainSurfaces": 4,
+    "sourceMaterials": 2,
+    "geometryUnchanged": true,
+    "materialsOnly": true,
+    "anchoredToWorldSpace": true,
+    "roadPaletteRetained": true,
+    "addedDraws": 0,
+    "addedColliders": 0
+  },
+  "browser": {
+    "floor": {
+      "terrainSurfaces": 4,
+      "sourceMaterials": 2,
+      "geometryUnchanged": true,
+      "materialsOnly": true,
+      "anchoredToWorldSpace": true,
+      "roadPaletteRetained": true,
+      "addedDraws": 0,
+      "addedColliders": 0
+    },
+    "watershed": {
+      "sceneryOnly": true,
+      "nativeGroundAndCliffUnchanged": true,
+      "nativeRouteUnchanged": true,
+      "patchTriangles": 64400,
+      "originalEdgeSampleCount": 785,
+      "maxOriginalEdgeDeviation": 0.023,
+      "forestTrees": 629,
+      "foliagePatches": 6,
+      "renderBatches": 15,
+      "scope": [
+        {
+          "name": "South valley foothills and long blue ridges",
+          "min": [
+            3,
+            -0.2,
+            62
+          ],
+          "max": [
+            358,
+            77.2,
+            310
+          ]
+        },
+        {
+          "name": "North valley foothills and long blue ridges",
+          "min": [
+            3,
+            -0.1,
+            -310
+          ],
+          "max": [
+            358,
+            76.3,
+            -62
+          ]
+        },
+        {
+          "name": "Far moor behind the original Shardbreak ridge",
+          "min": [
+            110,
+            -0.2,
+            -62
+          ],
+          "max": [
+            358,
+            61.1,
+            62
+          ]
+        }
+      ],
+      "addedColliders": 0
+    },
+    "joined": 1929,
+    "missing": 0
+  },
+  "sameCameraDeltas": {
+    "across-the-ridge": {
+      "pixelsDiff12": 68592,
+      "meanAbsoluteRgb": 4.56
+    },
+    "east-valley-wide": {
+      "pixelsDiff12": 42885,
+      "meanAbsoluteRgb": 2.633
+    },
+    "orchard-spur": {
+      "pixelsDiff12": 75112,
+      "meanAbsoluteRgb": 4.697
+    },
+    "ridge-from-east-gate": {
+      "pixelsDiff12": 21360,
+      "meanAbsoluteRgb": 2.017
+    }
+  }
+}
