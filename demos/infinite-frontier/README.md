@@ -914,3 +914,16 @@ the lookout to the local atlas.
 node demos/infinite-frontier/russet-cliff-path-test.mjs
 node demos/infinite-frontier/capture-russet-cliff-path.mjs LOCAL_REVIEW_URL OUTPUT_DIR
 ```
+
+## Fitted street stone
+
+The exchange builder seats an irregular fitted masonry grid against
+the ground rather than scattering thick identical stones. The Russet
+lane has 389 individual pieces in the same draw batch as the old lane.
+Two matched camera pairs verify the street change without moving the
+camera or changing collision.
+
+```sh
+node demos/infinite-frontier/frontier-street-setts-test.mjs
+node demos/infinite-frontier/capture-frontier-street-setts.mjs LOCAL_REVIEW_URL OUTPUT_DIR
+```

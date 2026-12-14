@@ -1,3 +1,4 @@
+import {seatStreetSetts} from './frontier-street-setts.mjs';
 import * as T from 'three';
 import {hash} from './world.mjs';
 import {marketGateV,marketStalls,marketGround} from './frontier-market-field.mjs';
@@ -72,7 +73,7 @@ clothMaterial.onBeforeCompile=s=>{
 clothMaterial.customProgramCacheKey=()=>'outland-market-weave-1';
 const lanternMaterial=new T.MeshStandardMaterial({vertexColors:true,side:T.DoubleSide,roughness:.41,emissive:'#e68533',emissiveIntensity:.42});
 
-export function buildMarketExchange(m){
+export function buildMarketExchange(m,legacySetts=false){
  const root=new T.Group();root.name=m.name+' · dry-ground salt road market';root.position.set(m.x,m.y,m.z);root.rotation.y=m.yaw;
  const S=batch(),R=batch(),F=batch(),G=batch(),cloth=clothSets[m.kind].map(ink),stone=rockSets[m.kind].map(ink);
  const floor=(u,v)=>marketGround(m,u,v)-m.y;
@@ -88,12 +89,29 @@ export function buildMarketExchange(m){
   for(let i=0;i<7;i++){const k=(i+1)%7;S.quad(ring[i],ring[k],inner[k],inner[i],shade(c,.8));S.tri(inner[i],inner[k],top,c);}
   stones++;
  }
- for(let j=0;j<40;j++){
+ if(legacySetts)for(let j=0;j<40;j++){
   const z=-22.5+j*1.19;
   for(let i=-2;i<=2;i++){
    const u=i*.81+(hash(j,i,m.seed)-.5)*.30,k=z+(hash(i,j,m.seed+3)-.5)*.30;
    flagstone(u,k,.64+.71*hash(i,j,m.seed+5),.82+.53*hash(j,i,m.seed+8),j+i);
   }
+ }
+ if(!legacySetts)for(const q of seatStreetSetts(m.seed)){
+  const [x,z]=q.centre,c=shade(stone[1],.64+q.colour*.48).lerp(stone[0],.08+.19*q.bury);
+  const rockShade=q.bury*.058;
+  const top=V(x,yAt(x,z)+.026+rockShade,z);
+  const ring=q.vertices.map(([a,b])=>V(a,yAt(a,b)-.009,b));
+  const crown=q.vertices.map(([a,b],i)=>{
+   const U=lerp(a,x,.04),V0=lerp(b,z,.04),relief=.027+rockShade*.45+.018*hash(i,q.i,m.seed+q.j);
+   return V(U,yAt(U,V0)+relief,V0);
+  });
+  for(let j=0;j<ring.length;j++){
+   const k=(j+1)%ring.length;
+   const stain=shade(c,.95+.11*hash(q.i,j,m.seed+41*q.j));
+   S.quad(ring[j],ring[k],crown[k],crown[j],shade(stain,.68));
+   S.tri(crown[j],crown[k],top,stain,shade(stain,1.025),c);
+  }
+  stones++;
  }
  function post(x,z,t,r=.13){const y=yAt(x,z);S.tube(V(x,y-.10,z),V(x,t,z),r,r*.86,timber,true,9);S.tube(V(x,y-.11,z),V(x,y+.35,z),r*1.7,r*1.5,stone[0]);return y;}
  function lite(x,y,z,j){
