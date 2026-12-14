@@ -1,0 +1,93 @@
+{
+  "scope": "Matched same-camera, same-runtime aesthetic preview; no deployed version.",
+  "geometry": {
+    "sceneryOnly": true,
+    "nativeTankAndTerrainUnchanged": true,
+    "serviceYards": [
+      {
+        "use": "lower valve bay",
+        "center": [
+          -178.8,
+          0.014,
+          -93.2
+        ],
+        "nativeFootings": 35,
+        "centralBridgeCorridorUnchanged": true
+      },
+      {
+        "use": "silt and filter court",
+        "center": [
+          -177.1,
+          0.014,
+          -115.1
+        ],
+        "nativeFootings": 35,
+        "centralBridgeCorridorUnchanged": true
+      }
+    ],
+    "coveredTiles": 460,
+    "valveHeaders": 2,
+    "filterTubs": 2,
+    "headerLength": 17.243,
+    "drivewaySeats": 70,
+    "drawBatches": 5,
+    "addedColliders": 0
+  },
+  "browser": {
+    "sceneryOnly": true,
+    "nativeTankAndTerrainUnchanged": true,
+    "serviceYards": [
+      {
+        "use": "lower valve bay",
+        "center": [
+          -178.8,
+          0,
+          -93.2
+        ],
+        "nativeFootings": 35,
+        "centralBridgeCorridorUnchanged": true
+      },
+      {
+        "use": "silt and filter court",
+        "center": [
+          -177.1,
+          0,
+          -115.1
+        ],
+        "nativeFootings": 35,
+        "centralBridgeCorridorUnchanged": true
+      }
+    ],
+    "coveredTiles": 460,
+    "valveHeaders": 2,
+    "filterTubs": 2,
+    "headerLength": 17.243,
+    "drivewaySeats": 70,
+    "drawBatches": 5,
+    "addedColliders": 0
+  },
+  "nativeRouteSamples": 1929,
+  "nativeSamplesChanged": false,
+  "frames": {
+    "bridge-deck-overlook.png": {
+      "before": "a1aaf0c3b8a05a7426eec3efb4a3da9dd6465cde5d69415c21436414490a17e7",
+      "after": "e57520655f69df0a66df816193b03b7fb93d86fc0e2990d44c5f59807d191cf8",
+      "changedPixelsOverSixRGB": 25059
+    },
+    "ground-to-pressure-bay.png": {
+      "before": "666df90d2a912c8fe0f260cdc3bc27f7962bae9997e97dde7e8bc02f1f516e8b",
+      "after": "5133595882e3b678ec20e49d9389511923997cbc8a4b3914cb54d18b4c31cb21",
+      "changedPixelsOverSixRGB": 7580
+    },
+    "lower-bridge-shoulder.png": {
+      "before": "9c6f5e85559859c9da3e719412a21052add130c0e66791e016c9d60411e76f86",
+      "after": "02ec1c790fc5b10490f1bfaa74ebfcf58363a236b818a0c3a3981cd1956e8a94",
+      "changedPixelsOverSixRGB": 131277
+    },
+    "tank-and-filter-court.png": {
+      "before": "3219d07444aac946fba12c37d0a826c692959f5328a439e45fe7f33b432bf551",
+      "after": "2955a53215712e6f28b1eeeeddb42c8bd3321822687e3c245fbb4f69479e82b0",
+      "changedPixelsOverSixRGB": 125956
+    }
+  }
+}

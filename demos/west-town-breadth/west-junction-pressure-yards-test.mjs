@@ -1,0 +1,18 @@
+import * as T from 'three';
+import {readFile} from 'node:fs/promises';
+import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
+globalThis.self=globalThis;
+const l=new GLTFLoader().register(()=>({name:'native geometry',loadTexture:()=>Promise.resolve(new T.Texture())}));
+const p=await readFile(process.argv[2]??new URL('../baseline/range-landscape-WIP.glb',import.meta.url));
+const b=(await l.parseAsync(p.buffer.slice(p.byteOffset,p.byteOffset+p.byteLength),'')).scene;
+b.updateMatrixWorld(true);
+import assert from 'node:assert/strict';
+import {buildWestJunctionPressureYards} from './west-junction-pressure-yards.mjs';
+const scene=new T.Scene();scene.add(b);
+const tank=b.getObjectByName('JUNCTION_|_landmark_tank_shell'),g=tank.geometry;
+const r=buildWestJunctionPressureYards(scene,b,()=>.014);
+assert.equal(r.receipt.serviceYards.length,2);assert.equal(r.receipt.valveHeaders,2);assert.equal(r.receipt.filterTubs,2);
+assert.equal(r.receipt.drivewaySeats,70);assert.equal(tank.geometry,g);assert.equal(r.receipt.addedColliders,0);
+const p2=scene.getObjectByName('West Junction · tandem pressure and filtration courts');r.toggle(false);assert(!p2.visible);
+r.toggle(true);assert(p2.visible);
+console.log(JSON.stringify(r.receipt));

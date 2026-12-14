@@ -3501,3 +3501,6 @@ Add &park-orchard-procession alongside the Park conservatory flags. The 27.38 m 
 ### Walk through Park’s working grounds
 Open this local review with `?preset=park-grounds` and choose **Walk to the conservatory**. The preview combines the 27.38 m Orchard approach, both working courtyards, the glasshouse, the calmer eastern Hover course, and all three riding runups as scenery. Drag to look or use WASD and the visible touch controls. The route stops at the conservatory forecourt; it does not add a new riding or shooter mode.
 The complete 1.6 m corridor was independently checked at 315 native footing points. Actual held-touch movement and exit were confirmed in a 390 × 844 Chrome viewport, not on a physical iPhone. The existing published shooter is unchanged.
+
+### West Junction pressure and filtration yards
+Add &west-junction-pressure-yards alongside &reservoir-and-sailworks. Two seated workyards frame the tower and original tank from the ground and bridge. Both valve headers and two filter tubs sit outside the original usable travel corridor; no collision, tank, deck, or path geometry changes.
