@@ -901,3 +901,16 @@ review compares the same gate and road views with scrub on and off.
 node demos/infinite-frontier/frontier-exchange-botany-test.mjs
 node demos/infinite-frontier/capture-frontier-exchange-botany.mjs LOCAL_REVIEW_URL OUTPUT_DIR
 ```
+
+## Russet bluff trail
+
+A contour route searches native slopes above Russet Exchange: about
+562 m of walkable trail with 70 m of vertical gain. A texture mask
+and 15 cairns mark it without changing collision. The native keyboard
+and mouse playtest reaches the lookout from the market end and adds
+the lookout to the local atlas.
+
+```sh
+node demos/infinite-frontier/russet-cliff-path-test.mjs
+node demos/infinite-frontier/capture-russet-cliff-path.mjs LOCAL_REVIEW_URL OUTPUT_DIR
+```
