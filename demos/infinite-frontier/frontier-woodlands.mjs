@@ -69,13 +69,14 @@ function treePrototype(kind,detail){
  return [wood.mesh(),leaf.mesh()];
 }
 const assets=Array.from({length:3},(_,kind)=>[treePrototype(kind,false),treePrototype(kind,true)]);
-export function growFrontierWoodland(cx,cz,n,ring){
+export function growFrontierWoodland(cx,cz,n,ring,sample=null){
  const root=new T.Group(),placed=treeSeeds(cx,cz),groups=[[],[],[]];
  let total=0;
  for(const a of placed){
   const r=climate(a.x,a.z);
-  if(r.w[0]>.45||r.w[1]>.57)continue;
-  const type=r.w[2]>.36?1:r.w[1]>.33?2:0;
+  const outer=r.macro?.weight>.60;
+  if(!outer&&(r.w[0]>.45||r.w[1]>.57))continue;
+  const type=outer?r.macro.blend[2]>.35?1:r.macro.blend[1]>.20?2:0:r.w[2]>.36?1:r.w[1]>.33?2:0;
   groups[type].push(a);total++;
   const seed=Math.floor(a.x*3)^Math.floor(a.z*5);
   if(type===1&&ring<=1&&hash(seed,59,SEED+582)>.29){
@@ -94,7 +95,7 @@ export function growFrontierWoodland(cx,cz,n,ring){
   const dw=new T.InstancedMesh(assets[i][active][0],matWood,list.length),dl=new T.InstancedMesh(assets[i][active][1],matLeaf,list.length);
   dw.receiveShadow=true;dl.receiveShadow=true;
   for(const [j,a] of list.entries()){
-   const y=renderedHeight(cx,cz,a.x,a.z,n)-.17,variation=.77+.43*hash(Math.floor(a.x),Math.floor(a.z),SEED+581);
+   const y=(sample?sample(a.x,a.z):renderedHeight(cx,cz,a.x,a.z,n))-.17,variation=.77+.43*hash(Math.floor(a.x),Math.floor(a.z),SEED+581);
    q.setFromAxisAngle(up,a.rot);
    p.set(a.x-cx*TILE,y,a.z-cz*TILE);scale.set(a.scale*variation,a.scale*(i===1?1.32:.92),a.scale*variation);
    m.compose(p,q,scale);dw.setMatrixAt(j,m);dl.setMatrixAt(j,m);

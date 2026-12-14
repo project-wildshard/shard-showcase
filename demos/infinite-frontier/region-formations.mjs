@@ -4,16 +4,17 @@ import {climate} from './frontier-climate.mjs';
 const colors=[new T.Color('#a36342'),new T.Color('#b68a60'),new T.Color('#b6956f'),new T.Color('#987056'),new T.Color('#8e7358')];
 const frost=[new T.Color('#8f999d'),new T.Color('#bdc4c1'),new T.Color('#798388')],green=[new T.Color('#64664f'),new T.Color('#767b60'),new T.Color('#9e9170')];
 const mat=new T.MeshStandardMaterial({vertexColors:true,roughness:.92,side:T.DoubleSide});
-export function makeRegionFormations(cx,cz,n){
+export function makeRegionFormations(cx,cz,n,sample=null){
+ const ground=sample??((x,z)=>renderedHeight(cx,cz,x,z,n));
  const px=cx*TILE,pz=cz*TILE,ps=[],co=[],ix=[];
  let hoodoos=0,moraines=0,karst=0;
  for(let r=0;r<6;r++)for(let q=0;q<6;q++){
   const D=cx*6+q,Z=cz*6+r,s=hash(D,Z,SEED+271);
   const x=px+(q+.09+.83*hash(D,Z,SEED+273))*TILE/6,z=pz+(r+.10+.80*hash(D,Z,SEED+274))*TILE/6;
   if(Math.hypot(x+160,z+345)<1500)continue;
-  const relief=land(x,z),c=climate(x,z,relief),y=renderedHeight(cx,cz,x,z,n);
+  const relief=land(x,z),c=climate(x,z,relief),y=ground(x,z);
   if(y<11||Math.abs(relief.y-y)>8.9)continue;
-  const delta=Math.max(...[[1,0],[-1,0],[0,1],[0,-1]].map(([a,b])=>Math.abs(y-renderedHeight(cx,cz,x+a*3,z+b*3,n))));
+  const delta=Math.max(...[[1,0],[-1,0],[0,1],[0,-1]].map(([a,b])=>Math.abs(y-ground(x+a*3,z+b*3))));
   if(delta>3.45)continue;
   const red=c.w[1]>.34&&s>.53,ice=c.w[0]>.48&&s>.82,wet=c.w[2]>.62&&s>.83;
   if(!red&&!ice&&!wet)continue;
@@ -29,7 +30,7 @@ export function makeRegionFormations(cx,cz,n){
    const dx=v*w*.93*Math.cos(rotation),dz=v*w*.93*Math.sin(rotation);
    const u=x+dx,j=z+dz;
    if(u<px+2||u>px+TILE-2||j<pz+2||j>pz+TILE-2)continue;
-   const base=renderedHeight(cx,cz,u,j,n)-Math.min(2.4,w*.49);
+   const base=ground(u,j)-Math.min(2.4,w*.49);
    if(Math.abs(base-y)>5.2)continue;
    const at=ps.length/3,sides=red?12:10;
    for(const [a,[t,factor]] of step.entries())for(let k=0;k<sides;k++){

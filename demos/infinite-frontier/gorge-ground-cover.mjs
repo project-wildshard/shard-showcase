@@ -8,19 +8,19 @@ function build(label,positions,colors,index){
  g.computeVertexNormals();g.computeBoundingSphere();
  const m=new T.Mesh(g,clayMat);m.name=label;m.receiveShadow=true;return m;
 }
-export function coverGorgeChunk(cx,cz,n=NEAR){
+export function coverGorgeChunk(cx,cz,n=NEAR,sample=null){
  const P=[],C=[],I=[],x0=cx*TILE,z0=cz*TILE;
  let tufts=0,slabs=0;
- const ground=(x,z)=>renderedHeight(cx,cz,x,z,n);
+ const ground=sample??((x,z)=>renderedHeight(cx,cz,x,z,n));
  const add=(x,y,z,c)=>{P.push(x-x0,y,z-z0);C.push(...c.toArray());return P.length/3-1;};
  for(let j=0;j<44;j++)for(let i=0;i<44;i++){
   const a=cx*44+i,b=cz*44+j;
   const x=x0+(i+.10+.80*hash(a,b,SEED+971))*TILE/44,z=z0+(j+.10+.80*hash(a,b,SEED+972))*TILE/44;
-  const {d,bank}=land(x,z),y=ground(x,z),slope=Math.hypot(ground(x+1.4,z)-y,ground(x,z+1.4)-y)/1.4,
+  const seat=land(x,z),{d,bank,macro}=seat,y=ground(x,z),slope=Math.hypot(ground(x+1.4,z)-y,ground(x,z+1.4)-y)/1.4,
    texture=noise(x*.039,z*.039,SEED+109);
   if(y<WATER+.25)continue;
   if(slope>.46&&hash(a,b,SEED+973)>.88){
-   if(Math.abs(y-land(x,z).y)>.98&&slope>.83)continue;
+   if(Math.abs(y-seat.y)>.98&&slope>.83)continue;
    const c=scree[Math.floor(hash(a+9,b,SEED+982)*scree.length)],
     r=.22+.85*hash(a,b,SEED+983),h=.14+.42*hash(a,b,SEED+984),ids=[];
    for(let k=0;k<6;k++){
@@ -32,12 +32,16 @@ export function coverGorgeChunk(cx,cz,n=NEAR){
    for(let i=0;i<6;i++)I.push(ids[i],peak,ids[(i+1)%6]);slabs++;
    continue;
   }
-  const riverMargin=Math.abs(d-bank)<80;
+  const snow=(macro?.weight??0)>.5&&macro.blend[0]>.40&&y>200;
+  const sand=(macro?.weight??0)>.5&&macro.blend[1]>.62;
+  if(snow||(sand&&hash(a,b,SEED+997)<.98))continue;
+  const fen=(macro?.weight??0)>.5&&macro.blend[2]>.63&&y<WATER+5.5;
+  const riverMargin=fen||Math.abs(d-bank)<80;
   if(slope>.53||texture<.28||hash(a,b,SEED+986)<(riverMargin?.21:.49))continue;
   for(let k=0;k<5;k++){
    const u=x+(hash(a+k,b,SEED+987)-.5)*1.83,v=z+(hash(a,b+k,SEED+988)-.5)*1.83;
    const y0=ground(u,v),t=hash(a+k,b,SEED+990)*Math.PI*2,xh=Math.cos(t),zh=Math.sin(t);
-   const h=(.16+.44*hash(a,b+k,SEED+991))*(riverMargin?1.21:1),w=.025+.049*hash(a+k,b,SEED+992);
+   const h=(.16+.44*hash(a,b+k,SEED+991))*(fen?2.90:riverMargin?1.21:1),w=.025+.049*hash(a+k,b,SEED+992);
    const c=grassColors[Math.floor(hash(a,b+k,SEED+993)*grassColors.length)];
    const lo=c.clone().multiplyScalar(.69),mid=c.clone().multiplyScalar(.93),hi=c.clone().lerp(grassColors[3],.31);
    const e=add(u-xh*w,y0-.025,v-zh*w,lo),f=add(u+xh*w,y0-.025,v+zh*w,lo);

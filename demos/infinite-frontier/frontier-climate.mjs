@@ -1,3 +1,4 @@
+import {outerNames} from './continental-field.mjs';
 import {blackglassRegion} from './blackglass-coast.mjs';
 import {clip,noise,land,SEED} from './world.mjs';
 const ease=(a,b,t)=>{t=clip((t-a)/(b-a));return t*t*(3-2*t);};
@@ -16,5 +17,6 @@ export function climate(x,z,p=land(x,z)){
  const w=[high/total,dry/total,moss/total,grass/total];
  const name=w[0]>.33?'Whitecrown uplands':w[1]>.29?'Ochre waste':w[2]>.30?'Rainwood watershed':'Amber Vale';
  const maritime=blackglassRegion(x,z);
- return {name:maritime>.51?'Blackglass Coast':name,w,wet,heat,maritime};
+ const outside=p.macro?.weight>.53;
+ return {name:outside?outerNames[p.macro.kind]:maritime>.51?'Blackglass Coast':name,w,wet,heat,maritime,macro:p.macro};
 }

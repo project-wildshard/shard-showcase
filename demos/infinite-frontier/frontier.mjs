@@ -1,3 +1,5 @@
+import {terrainTriangles} from './terrain-triangles.mjs';
+import {outerEntry} from './outer-entry.mjs';
 import {buildBlackglassSignal,signal,station,signalEntry,signalVisibleSeat,atSignal,signalCanAdvance} from './blackglass-signal.mjs';
 import {buildBlackglassSoundings} from './blackglass-soundings.mjs';
 import {coastEntry,blackglassRegion} from './blackglass-coast.mjs';
@@ -47,17 +49,30 @@ for(const [a,b] of [[ford.west-RAMP,ford.west],[ford.east,ford.east+RAMP]]){
 const material=new T.MeshStandardMaterial({vertexColors:true,roughness:.93});
 coatFrontierLithology(material,offset);
 const frost=new T.Color('#b5c0bd'),ochre=new T.Color('#a26e44'),moss=new T.Color('#3d694d');
+const macroTones=[['#737857','#575b62','#b8cad1'],['#bd8d50','#b1734c','#cca17c'],['#466346','#527556','#809379'],['#605c4d','#535056','#89817c']].map(a=>a.map(p=>new T.Color(p)));
 const lava=new T.Color('#474440'),peat=new T.Color('#647246'),coastSand=new T.Color('#857c69');
 const low=new T.Color('#49633d'),lush=new T.Color('#52754b'),dry=new T.Color('#92845c'),stone=new T.Color('#938d75'),high=new T.Color('#b5ad93'),shore=new T.Color('#797762');
+const smoothTerrain=(a,b,y)=>{const q=clip((y-a)/(b-a));return q*q*(3-2*q);};
 function ground(cx,cz,n){
  const p=[],colors=[],ix=[];
  for(let j=0;j<=n;j++)for(let i=0;i<=n;i++){
-  const x=(cx+i/n)*TILE,z=(cz+j/n)*TILE,v=land(x,z),y=tileHeight(cx,cz,i,j,n);
+  const x=(cx+i/n)*TILE,z=(cz+j/n)*TILE,v=land(x,z),y=i&&j&&i<n&&j<n?v.y:tileHeight(cx,cz,i,j,n);
   const c=low.clone().lerp(lush,clip(v.moisture*1.27)).lerp(dry,noise(x*.004,z*.004)*.49);
   const eco=climate(x,z,v),w=eco.w;
   c.lerp(moss,w[2]*.76).lerp(ochre,w[1]*.82).lerp(frost,w[0]*.88);
   if(y<WATER+10)c.lerp(shore,clip((WATER+10-y)/13)*.78);
   c.lerp(stone,clip((y-66)/71)*.68*(1.-w[0]*.6)).lerp(high,clip((y-135)/82)*.60*(1.-w[0]*.58));
+  if(eco.macro?.weight>0){
+   const tint=new T.Color(0,0,0);
+   for(let k=0;k<4;k++)if(eco.macro.blend[k]>.00001){
+    const [shade,cliff,snow]=macroTones[k];
+    const strata=k===0?smoothTerrain(98,270,y):smoothTerrain(32,158,y);
+    const pigment=shade.clone().lerp(cliff,strata*.88).lerp(snow,smoothTerrain(160,333,y)*.83);
+    tint.add(pigment.multiplyScalar(eco.macro.blend[k]));
+   }
+   tint.multiplyScalar(.87+noise(x*.005,z*.005)*.28);
+   c.lerp(tint,eco.macro.weight);
+  }
   if(eco.maritime>0){
    const coast=lava.clone().lerp(peat,clip((y-10)/55)*.62+noise(x*.008,z*.008)*.14);
    coast.lerp(coastSand,Math.exp(-((y-11)**2)/69)*.79);
@@ -137,6 +152,7 @@ sky.renderOrder=-10;scene.add(sky);
 
 const mode=new URLSearchParams(location.search).get('entry'),vista=mode==='wayfarer',crossing=mode==='bridge-west';
 const expeditions={
+ ...outerEntry,
  ...coastEntry,
  "blackglass-signal":signalEntry,
  "blackglass-signal-vista":signalVisibleSeat,
@@ -146,10 +162,12 @@ const expeditions={
  'whitecrown':{x:180,z:-16640,yaw:0,pitch:-.085},
 };
 const entry=mode==='bridgewatch'?outpostEntry:expeditions[mode]??(crossing?bridgeEntry:vista?{x:-76,z:-215,yaw:Math.atan2(ford.x+76,ford.z+215),pitch:-.028}:SPAWN);
-let state={...entry,y:rampY(entry.x,entry.z),vy:0},seen=new Set(),newChunks=0,gone=0,zone='',active=false,flying=false,drag,last=0,t=0;
+let state={...entry,y:rampY(entry.x,entry.z),vy:0},seen=new Set(),originChanges=0,newChunks=0,gone=0,zone='',active=false,flying=false,drag,last=0,t=0;
 function stream(force=false){
  const p=windowPlan(state.x,state.z),k=p.cx+':'+p.cz;if(!force&&zone===k)return;
- zone=k;offset.set(p.cx*TILE,p.cz*TILE);seen.add(k);liveWorld.position.set(-offset.x,0,-offset.y);
+ zone=k;offset.set(p.cx*TILE,p.cz*TILE);seen.delete(k);seen.add(k);originChanges++;
+ if(seen.size>1024)seen.delete(seen.keys().next().value);
+ liveWorld.position.set(-offset.x,0,-offset.y);
  const range=Math.hypot(state.x-signal.x,state.z-signal.z);
  if(range<2700&&!blackglassSignal){
   blackglassSignal=buildBlackglassSignal();
@@ -178,10 +196,11 @@ function stream(force=false){
  for(const a of p.tiles){
   if(tiles.has(a.key))continue;
   const group=new T.Group(),mesh=ground(a.x,a.z,a.n);
-  group.position.set(a.x*TILE,0,a.z*TILE);const woodland=growFrontierWoodland(a.x,a.z,a.n,a.ring);group.add(mesh,woodland.root);
-  const detailed=a.ring<=1,detail=detailed?coverGorgeChunk(a.x,a.z,a.n):null;
+  const sit=terrainTriangles(mesh.geometry.attributes.position,a.x,a.z,a.n);
+  group.position.set(a.x*TILE,0,a.z*TILE);const woodland=growFrontierWoodland(a.x,a.z,a.n,a.ring,sit);group.add(mesh,woodland.root);
+  const detailed=a.ring<=1,detail=detailed?coverGorgeChunk(a.x,a.z,a.n,sit):null;
   if(detail&&(detail.tufts||detail.slabs))group.add(detail.mesh);
-  const formed=a.ring<=3,forms=formed?makeRegionFormations(a.x,a.z,a.n):null;
+  const formed=a.ring<=3,forms=formed?makeRegionFormations(a.x,a.z,a.n,sit):null;
   if(forms)group.add(forms.mesh);
   liveWorld.add(group);tiles.set(a.key,{group,mesh,n:a.n,detailed,detail,formed,forms,woodland});newChunks++;
  }
@@ -258,6 +277,6 @@ function frame(now){
 }
 stream(true);look();renderer.render(scene,camera);
 window.frontierState=()=>({player:{...state},region:climate(state.x,state.z).name,active,travelMode:flying?'survey sail':'walking',liveChunks:tiles.size,residentSpanMetres:11*TILE,rootedTrees:[...tiles.values()].reduce((a,v)=>a+v.woodland.total,0),vegetationTufts:[...tiles.values()].reduce((a,v)=>a+(v.detail?.tufts??0),0),formations:[...tiles.values()].reduce((a,v)=>{a.hoodoos+=v.forms?.hoodoos??0;a.moraines+=v.forms?.moraines??0;a.karst+=v.forms?.karst??0;return a;},{hoodoos:0,moraines:0,karst:0}),
- signalBurning:signalOn,signalDistance:Math.hypot(state.x-station.x,state.z-station.z),waystationRecorded:discovered,hearthDistance:Math.hypot(state.x-fire.x,state.z-fire.z),outpost:outpost.receipt,cascade:cascade.receipt,entry:mode==='bridgewatch'?'Bridgewatch Hollow':crossing?'West approach to the arches':vista?'Wayfarer overlook':'Original frontier field',landmark:{...wayfarer.receipt,sceneryOnly:false,crossingIntegrated:true},visitedChunks:[...seen],origin:[offset.x,offset.y],created:newChunks,disposed:gone,fpsTriangles:renderer.info.render.triangles});
+ signalBurning:signalOn,signalDistance:Math.hypot(state.x-station.x,state.z-station.z),waystationRecorded:discovered,hearthDistance:Math.hypot(state.x-fire.x,state.z-fire.z),outpost:outpost.receipt,cascade:cascade.receipt,entry:mode==='bridgewatch'?'Bridgewatch Hollow':crossing?'West approach to the arches':vista?'Wayfarer overlook':'Original frontier field',landmark:{...wayfarer.receipt,sceneryOnly:false,crossingIntegrated:true},visitedChunks:[...seen],originChanges,origin:[offset.x,offset.y],created:newChunks,disposed:gone,fpsTriangles:renderer.info.render.triangles});
 document.documentElement.dataset.ready='true';
 requestAnimationFrame(frame);
