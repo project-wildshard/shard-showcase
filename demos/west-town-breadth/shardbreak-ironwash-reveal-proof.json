@@ -1,0 +1,68 @@
+{
+  "path": {
+    "sceneryCameraOnly": true,
+    "routeMeters": 87.23,
+    "sampledNativeFloorPositions": 1330,
+    "checkedGeometryRays": 7950,
+    "spanWidth": 2.42,
+    "originalGradeMaxStep": 0.0008,
+    "leafTouches": 0,
+    "testedStaticGroups": [
+      "aqueduct",
+      "native roads",
+      "forges",
+      "upper galleries",
+      "lower settling pools"
+    ],
+    "originalRouteUnchanged": true,
+    "starts": [
+      7.78,
+      1.35
+    ],
+    "endAtPassOnly": [
+      94.94,
+      0.67
+    ],
+    "chapters": [
+      "East Gate",
+      "Road past the forge terraces",
+      "Sightline into the aqueduct",
+      "East Ironwash and the valley",
+      "Under Braided Weir",
+      "Waterkeepers\u2019 steps above the road",
+      "Below the cliff galleries",
+      "Shardbreak Pass threshold"
+    ]
+  },
+  "namedPreview": "?preset=shardbreak-ironwash-reveal",
+  "originalRouteUnchanged": true,
+  "signedSamples": 1929,
+  "missing": 0,
+  "newTreeCount": 16,
+  "roadbedRows": 10,
+  "weir": {
+    "originalStoneVertices": 40104,
+    "originalGeometryUnchanged": true,
+    "unrelatedBatches": 8,
+    "addedDrawCalls": 0,
+    "addedColliders": 0,
+    "finish": [
+      "preserved original masonry courses",
+      "mineral seepage under the flume",
+      "ground damp at the footing",
+      "broken pale salt seams"
+    ]
+  },
+  "originalWaterFalls": 2,
+  "capture": {
+    "nativeSamples": 128,
+    "nativeSampleRate": 8,
+    "encodedFrames": 384,
+    "encodedFps": 24,
+    "durationSeconds": 16,
+    "width": 800,
+    "height": 450
+  },
+  "devicePerformanceUnmeasured": true,
+  "stagedSceneryOnly": true
+}

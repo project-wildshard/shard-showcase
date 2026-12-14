@@ -12,6 +12,10 @@ const east=resolveShardbreakRidgePreset(test);
 assert.equal(east.get('preset'),'shardbreak-ridge');
 assert(east.has('east-grown-forest-floor')&&east.has('shardbreak-weathered-cliff-outcrop')&&east.has('shardbreak-water-motion'));
 assert(east.has('east-water-arch')&&east.has('shardbreak-keeper-switchbacks')&&east.has('east-ironwash-settling-pools')&&east.has('shardbreak-east-road-reveal'));
+const ironwash=resolveShardbreakRidgePreset(resolveWildshardWorkingDistricts('?preset=shardbreak-ironwash-reveal&arrival-play'));
+assert(ironwash.has('east-road-coppice-canopy')&&ironwash.has('east-road-shoulder-stonework')&&ironwash.has('braided-weir-weathered-masonry'));
+assert(ironwash.has('east-water-arch')&&ironwash.has('shardbreak-water-motion')&&!ironwash.has('arrival-play'));
+assert(!east.has('east-road-shoulder-stonework')&&!east.has('braided-weir-weathered-masonry'));
 const stable=resolveWildshardWorkingDistricts('?preset=north-stable-workgrounds&arrival-play');
 assert(stable.has('stable-play')&&stable.has('stable-curtain-frontages')&&stable.has('stable-shepherd-lane')&&!stable.has('arrival-play'));
 assert.throws(()=>resolveWildshardWorkingDistricts('?preset=north-stable-workgrounds&batch=bad'),/signed route/);
@@ -26,4 +30,4 @@ assert.throws(()=>resolveWildshardWorkingDistricts('?preset=range-exercise-groun
 const west=resolveWestJunctionPreset(resolveWildshardWorkingDistricts('?preset=west-junction'));
 assert(west.has('west-junction-review-walk')&&!west.has('east-valley-continuous-watershed'));
 assert.equal(resolveWildshardWorkingDistricts('?batch=west-envelopes&block-study=town-walk').size,2);
-console.log(JSON.stringify({districts:['shardbreak-watershed','north-stable-workgrounds','north-oval-workgrounds','park-nursery-walk','west-junction','range-exercise-grounds','civic-market-reveal'],originalManualFlagsUntouched:true}));
+console.log(JSON.stringify({districts:['shardbreak-ironwash-reveal','shardbreak-watershed','north-stable-workgrounds','north-oval-workgrounds','park-nursery-walk','west-junction','range-exercise-grounds','civic-market-reveal'],originalManualFlagsUntouched:true}));

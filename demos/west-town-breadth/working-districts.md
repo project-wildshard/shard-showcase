@@ -12,6 +12,7 @@ Choose one of these queries. These are authoring previews, not releases.
 | `?preset=north-oval-workgrounds` | Original signed riding oval and restored infield meadows. |
 | `?preset=range-exercise-grounds` | Staged 98 m walk from Range Gate past the planted commons, original paving, and exercise fields. |
 | `?preset=shardbreak-watershed` | Staged East Road approach through the forest floor, wooded cliffs and animated spillways and ponds to the closed pass. |
+| `?preset=shardbreak-ironwash-reveal` | Native 87.23 m staged walk from East Gate to the closed pass, with rooted trees, the worn roadbed, weathered aqueduct and animated spillways. |
 
 To capture evidence against your own local server, run
 `node demos/west-town-breadth/capture-wildshard-working-districts.mjs URL OUTPUT`.
@@ -36,3 +37,8 @@ setts are placed against the native terrain, away from the route.
 Add `&braided-weir-weathered-masonry` to compare water-stained and dry
 stone on the existing Braided Weir aqueduct. The masonry courses and
 original crossing remain unchanged.
+
+For a reproducible native East recording, pass the local named URL and an
+output directory to `capture-shardbreak-continuous-walk.mjs`. It records 128
+real 800×450 canvas samples across the original camera route. This is a
+scenery preview, not a device performance test or a playable release.
