@@ -40,7 +40,7 @@ const finish=`
  roughnessFactor=.955-.18*trail*rain;
 `;
 export function ovalSignedRadius(x,z){return Math.hypot(x-T.MathUtils.clamp(x,-182,-62),z+186)-38;}
-export function buildNorthCourseGround(base){
+export function buildNorthCourseGround(base,{brokenGravel=false}={}){
  base.updateMatrixWorld(true);const rows=[];
  for(const [name,[a,b,c,d,kind]] of Object.entries(pinned)){
   const o=base.getObjectByName(name);
@@ -48,7 +48,7 @@ export function buildNorthCourseGround(base){
   const box=new T.Box3().setFromObject(o,true);
   if([box.min.x-a,box.max.x-b,box.min.z-c,box.max.z-d].some(n=>Math.abs(n)>.025))throw Error('Native course polygon moved '+name);
   const old=o.material,ma=old.clone(),g=o.geometry;
-  ma.customProgramCacheKey=()=>old.customProgramCacheKey()+'/north-gravel-v1/'+name;
+  ma.customProgramCacheKey=()=>old.customProgramCacheKey()+'/north-gravel-v1/'+name+(brokenGravel?'/broken-weather':'');
   let profile='';
   if(kind==='oval')profile=`
    float lateral=length(vec2(p.x-clamp(p.x,-182.,-62.),p.y+186.))-38.;
@@ -64,7 +64,25 @@ export function buildNorthCourseGround(base){
    float edge=smoothstep(${((b-a)*.38).toFixed(2)},${((b-a)*.49).toFixed(2)},q+.27*(scuff-.5));
   `;
   else profile='float tread=.087*scuff; float edge=.65+.28*wide;';
-  ma.onBeforeCompile=(s,r)=>{old.onBeforeCompile(s,r);s.fragmentShader=noise+s.fragmentShader.replace('#include <metalnessmap_fragment>',`{${core}${profile}${finish}}\n#include <metalnessmap_fragment>`);};
+  const actual=brokenGravel?`
+    float scour=ncN(p*vec2(.442,.603)+8.7);
+    float gravelPocket=smoothstep(.40,.80, .54*scour+.29*wide+.17*boot);
+    float friable=(1.-smoothstep(.15,1.1,abs(edge-.52)))*.51*gravelPocket;
+    float shallow=.53+.47*ncN(vec2(p.x*.21+p.y*.142,p.y*.57));
+    float drift=smoothstep(.36,.79,scuff*.44+.56*scour);
+    float damp=drift*(.46+.54*scour)*(.23+.75*shallow)*(1.-edge*.64);
+    vec3 dampBed=vec3(.119,.096,.061);
+    vec3 crumb=mix(vec3(.214,.201,.129),vec3(.338,.294,.209),scour);
+    color=mix(color,dampBed,.46*damp*(.60+.40*boot));
+    color=mix(color,crumb,.25*gravelPocket+.13*friable);
+    float seeds=smoothstep(.69,.87,ncN(p*vec2(7.9,12.1)))*smoothstep(.47,.86,gravelPocket)*fine;
+    float darkGravel=smoothstep(.53,.82,crumbles)*fine*(.22+.78*boot);
+    color=mix(color,vec3(.141,.124,.101),.41*darkGravel);
+    color=mix(color,vec3(.503,.464,.366),.58*seeds);
+    diffuseColor.rgb=color;
+    roughnessFactor=mix(roughnessFactor,.74,damp*.67);
+   `:'';
+  ma.onBeforeCompile=(s,r)=>{old.onBeforeCompile(s,r);s.fragmentShader=noise+s.fragmentShader.replace('#include <metalnessmap_fragment>',`{${core}${profile}${finish}${actual}}\n#include <metalnessmap_fragment>`);};
   rows.push([o,g,old,ma]);
  }
  const toggle=on=>{for(const [o,g,old,ma] of rows){if(o.geometry!==g)throw Error('Original course geometry changed');o.material=on?ma:old;}};

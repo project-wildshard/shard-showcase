@@ -1,0 +1,46 @@
+{
+  "signed": 1929,
+  "missing": 0,
+  "route": {
+    "meters": 76.87,
+    "nativeFloorSamples": 1128,
+    "geometryClearanceRays": 6750,
+    "largestStep": 0.01,
+    "signedRoadMeshes": [
+      "Stable_to_paddock_approach",
+      "Paddock_central_route",
+      "Paddock_to_oval_chute_12m"
+    ],
+    "editedColliders": 0,
+    "changesGameplay": false,
+    "scope": "single native scene camera take"
+  },
+  "meadow": {
+    "signedGeometryRetained": true,
+    "meadowDrifts": 4,
+    "terrainRays": 1204,
+    "rootedTufts": 1204,
+    "modeledBlades": 9657,
+    "clearanceMetres": 1.86,
+    "threeOriginalRoutesPreserved": true,
+    "addedColliders": 0,
+    "extraDraws": 4
+  },
+  "angles": [
+    0.14,
+    0.28,
+    0.46,
+    0.62,
+    0.82,
+    1
+  ],
+  "matchedPixelDifferencesOverSixRGB": [
+    140028,
+    125266,
+    147326,
+    156902,
+    158701,
+    153198
+  ],
+  "scope": "Broken aggregate on the original track and seeded grass on the signed landscape. Recompiled and inspected in six matched native progressive route views."
+}
