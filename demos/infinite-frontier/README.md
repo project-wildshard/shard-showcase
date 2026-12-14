@@ -251,3 +251,25 @@ walked or an amount of finished authored art.
 ```sh
 node demos/infinite-frontier/capture-wayfarer-to-blackglass.mjs LOCAL_REVIEW_URL OUTPUT_DIR
 ```
+
+
+## Reedwater Rookery and the outer landforms
+
+Use `?entry=reedwater-rookery` to start on the bank. About 234 m of
+walkable boardwalk crosses the shallows, with four roofed buildings and
+local reed beds. The gate stops the player until they approach its
+wheel, press **E**, and give the gate time to lift. That choice is
+stored locally, not in a cloud save. The buildings are scenery with
+blocking footprints; there is no operating water lock, shop or NPC
+simulation yet.
+
+Beyond the protected landmark sites, the macro-region lookup bends
+the original cell borders into irregular belts. Additional physical
+channels feed the outer fens. Established inspection seats are not
+moved by that change.
+
+```sh
+node demos/infinite-frontier/continental-warp-test.mjs
+node demos/infinite-frontier/reedwater-rookery-test.mjs
+node demos/infinite-frontier/capture-reedwater-rookery.mjs LOCAL_REVIEW_URL OUTPUT_DIR
+```

@@ -1,3 +1,4 @@
+import {geomorphKey} from './continental-warp.mjs';
 // The outer world is a seeded mosaic, not extensions of one river corridor.
 // Each geological cell can be sampled without allocating any map or reading
 // neighbour state. 3x3 feature candidates are enough with bounded jitter.
@@ -23,7 +24,7 @@ export function lockedProvince(x,z){
  if(Math.abs(x)<6800&&Math.abs(z)>9500&&Math.abs(z)<24400)k=Math.max(k,1-sm(.72,1,Math.hypot(x/6800,(Math.abs(z)-16950)/7450)));
  return k;
 }
-function shape(f,x,z,N,waterway){
+function shape(f,x,z,N,waterway,uncharted){
  const x0=x-f.x,z0=z-f.z,u=x0*f.ca+z0*f.sa,v=-x0*f.sa+z0*f.ca;
  const crumb=N(x*.0069-10,z*.0069-73,G+217)-.5;
  const macro=N(x*.00077+47,z*.00077-26,G+211);
@@ -47,7 +48,10 @@ function shape(f,x,z,N,waterway){
   const basin=macro*.61+N(x*.00031-100,z*.00039-317,G+241)*.39;
   const peatStep=sm(.32,.61,basin);
   const rill=6.3*Math.pow(crease,2);
-  return [-13+46*peatStep+rill+4*crumb-waterway*13,.69+sm(.27,.54,basin)*.23];
+  const winding=u+399*Math.sin(v*.00162+f.s*10.7)+219*Math.sin(v*.0034-11.8*f.s)+240*warp;
+  const alders=45+35*N(u*.0017-42.6,v*.00231+13.5,G+243);
+  const channels=(1-sm(.52,1.65,Math.abs(winding)/alders))*(10+14*peatStep)*uncharted;
+  return [-13+46*peatStep+rill+4*crumb-waterway*13-channels,.69+sm(.27,.54,basin)*.23];
  }
  const slip=u+350*Math.sin(v*.0011+f.s*9.4)+160*warp;
  const scarp=sm(-220,-30,slip),canal=Math.exp(-((slip-38)**2)/19500);
@@ -72,17 +76,17 @@ function cachedFeatures(X,Z,H){
 export function continent(x,z,y,oldWet,H,N){
  const k=lockedProvince(x,z);
  if(k>=1)return null;
- const X=Math.floor(x/CONTINENT_CELL),Z=Math.floor(z/CONTINENT_CELL);
+ const warp=geomorphKey(x,z,N),X=Math.floor(warp.x/CONTINENT_CELL),Z=Math.floor(warp.z/CONTINENT_CELL);
  // First rank by squared distance. Spatial blending happens on distance
  // gaps rather than interval ownership, including at Voronoi triple points.
  const sites=cachedFeatures(X,Z,H);
- for(const f of sites){const a=x-f.x,b=z-f.z;f.d=a*a+b*b;}
+ for(const f of sites){const a=warp.x-f.x,b=warp.z-f.z;f.d=a*a+b*b;}
  sites.sort((a,b)=>a.d-b.d||a.order-b.order);
  const r=Math.sqrt(sites[0].d),groove=1-sm(80,400,Math.sqrt(sites[1].d)-r);
  let weight=0,relief=0,moisture=0;const blend=[0,0,0,0];
  for(const f of sites){
   const gap=Math.sqrt(f.d)-r;if(gap>=1060)break;
-  const w=1-sm(0,1060,gap),[h,m]=shape(f,x,z,N,groove);
+  const w=1-sm(0,1060,gap),[h,m]=shape(f,x,z,N,groove,warp.m);
   weight+=w;relief+=h*w;moisture+=m*w;blend[f.type]+=w;
  }
  const kind=sites[0].type;
