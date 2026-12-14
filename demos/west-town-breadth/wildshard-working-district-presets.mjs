@@ -20,6 +20,11 @@ const range=[
 const games=['arrival-play','watercourt-play','review-controls','animate-ward'];
 export function resolveWildshardWorkingDistricts(search){
  const o=new URLSearchParams(search),choice=o.get('preset');
+ if(choice==='wildshard-journey-via-watercourt'){
+  o.set('preset','wildshard-journey');
+  for(const f of ['journey-civic-watercourt-fork','working-watercourt','pump-workroom','civic-watercourt-bridgework'])o.set(f,'');
+  return resolveWildshardWorkingDistricts(o);
+ }
  if(choice==='wildshard-journey'){
   o.set('preset','wildshard-coppice-leaves');o.set('wildshard-through-town-play','');return resolveWildshardWorkingDistricts(o);
  }

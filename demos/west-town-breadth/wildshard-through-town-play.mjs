@@ -1,4 +1,6 @@
 import * as T from 'three';
+import {arrivalSurface} from './arrival-walk.mjs';
+import {watercourtSurface} from './watercourt-walk.mjs';
 const V=(...p)=>new T.Vector3(...p);
 const start={x:-130.27,z:.21,yaw:Math.PI/2,pitch:.02};
 const binsize=4,signature=(x,z)=>x+325*z;
@@ -20,7 +22,7 @@ const looks=x=>x<-104?'West Gate · follow the old road east.':
 
 // Independent exploration in a signed native street corridor. No camera rail,
 // generated colliders, teleport hotkeys, combat rules, or gameplay modifications.
-export function throughTownExperience(scene,westFloor,eastFloor,signedTour){
+export function throughTownExperience(scene,westFloor,eastFloor,signedTour,{watercourt=false,entry="west"}={}){
  if(typeof westFloor!=='function'||typeof eastFloor!=='function'||signedTour?.totalTourMeters<222)
   throw Error('Need the combined original West Town and East Road');
  const bins=new Map(),colliderRows=[],B=new T.Box3(),ray=new T.Raycaster(),safe=.24;
@@ -50,7 +52,15 @@ export function throughTownExperience(scene,westFloor,eastFloor,signedTour){
    (westFloor(x,z)??(x>2.85?eastFloor(x,z):null));
   return Number.isFinite(y)&&y>=-.10&&y<=.47?y:null;
  }
+ function nativeWatercourse(x,z){
+  if(!watercourt||z<2.41||x<-50.33||x>-33.15)return null;
+  // The original published art walkthrough has already signed both bridges,
+  // the canal banks, the entrance neck, and the equipment obstructions.
+  return watercourtSurface(x,z,westFloor,true)??arrivalSurface(x,z,westFloor);
+ }
  function surface(x,z){
+  const oldRoute=nativeWatercourse(x,z);
+  if(oldRoute!==null)return oldRoute;
   const key=`${Math.round(x*512)}:${Math.round(z*512)}`;
   if(touches.has(key))return touches.get(key);
   if(touches.size>1200)touches.clear();
@@ -68,9 +78,15 @@ export function throughTownExperience(scene,westFloor,eastFloor,signedTour){
   }
   touches.set(key,h);return h;
  }
- const y=surface(start.x,start.z);
- if(y===null)throw Error('Original West Gate entry is no longer walkable');
- return {origin:{...start,y},surface,controlsLabel:'Walk across Wildshard controls',label:'Walk across Wildshard',adaptiveTime:true,renderOnlyWhenMoved:true,
-  progress:s=>looks(s.x),proof:{originalMeshes:colliderRows.length,bodyClearanceRadius:safe,knownSceneLimits:[-131.1,93.25],
+ const entryName=watercourt&&entry==="canal"?"canal":"west";
+ const arrival=entryName==="canal"?{x:-37.47,z:34.02,yaw:-Math.PI/2,pitch:.029}:start;
+ const y=surface(arrival.x,arrival.z);
+ if(y===null)throw Error('Original Wildshard art preview entry is no longer walkable: '+entryName);
+ return {origin:{...arrival,y},surface,controlsLabel:'Walk across Wildshard controls',label:'Walk across Wildshard',adaptiveTime:true,renderOnlyWhenMoved:true,
+  progress:s=>watercourt&&s.z>7.35?
+   (s.x<-41.8?'Pump House · original workroom and bronze handwheel.':
+    s.z>21.8?'Watercourt · cross a timber bridge to the workroom.':'Civic fork · head south down the work lane.'):
+   looks(s.x),proof:{originalMeshes:colliderRows.length,bodyClearanceRadius:safe,knownSceneLimits:[-131.1,93.25],
+   originalWatercourtFork:watercourt,entryName,
    nativeSceneFloors:true,userControlled:true,hasCollisionSampler:true,liveGameplayChanged:false}};
 }

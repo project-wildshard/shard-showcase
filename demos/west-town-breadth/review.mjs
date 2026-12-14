@@ -2596,9 +2596,11 @@ else if(joinedWalk&&opt.has('park-orchard-play')&&parkOrchardProcession){
 }else if(westJunctionAfterRain)window.westJunctionAfterRainReview(0,true);
 else if(westJunctionWalk)window.westJunctionSceneWalk(0);
 else if(westShardbreakTour&&opt.has("wildshard-through-town-play")){
- const allow=throughTownExperience(scene,floorY,eastProof.floorEast,westShardbreakTour.receipt);
+ const allow=throughTownExperience(scene,floorY,eastProof.floorEast,westShardbreakTour.receipt,
+  {watercourt:!!pumpWorkroom&&opt.has("journey-civic-watercourt-fork"),entry:opt.get("journey-start")??"west"});
  const player=mountWatercourtWalk({floorY,experience:allow,render:(eye,aim)=>wardView("Wildshard native walk",eye,aim,64),
-  tickWater:t=>{wardAwningWind?.time(t);shardbreakSpillwayAir?.time(t);shardbreakSpillwayPools?.time(t);dynamicEastWater?.time(t);eastRoadWatercatchRunnels?.time(t);}});
+  tickWater:t=>{wardAwningWind?.time(t);shardbreakSpillwayAir?.time(t);shardbreakSpillwayPools?.time(t);dynamicEastWater?.time(t);eastRoadWatercatchRunnels?.time(t);
+   if(allow.proof.originalWatercourtFork){workingWatercourt?.setTime(t);pumpWorkroom?.tick(t);}}});
  const screenFit=document.createElement("style");
  screenFit.textContent='[aria-label="Walk across Wildshard controls"]{bottom:max(12px,env(safe-area-inset-bottom,12px))!important}[aria-label="Walk across Wildshard controls"] button{min-width:44px;min-height:44px}';
  document.head.append(screenFit);

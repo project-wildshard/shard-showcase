@@ -1,0 +1,66 @@
+{
+  "start": {
+    "x": -37.47,
+    "z": 34.02,
+    "yaw": -1.5707963267948966,
+    "pitch": 0.029,
+    "y": 0.07000000029802311,
+    "active": false,
+    "opened": true
+  },
+  "bridge": {
+    "x": -41.10050000000001,
+    "z": 34.02,
+    "y": 0.16426912884499034,
+    "yaw": -1.5707963267948966,
+    "pitch": 0.029,
+    "active": true,
+    "opened": true
+  },
+  "bank": {
+    "x": -41.528333658349624,
+    "z": 25.908662907683173,
+    "y": 0.24,
+    "yaw": -3.0953963267948983,
+    "pitch": 0.029,
+    "active": true,
+    "opened": true
+  },
+  "workroom": {
+    "x": -43.925812512430696,
+    "z": 25.898593437287467,
+    "y": 0.231,
+    "yaw": -1.5749963267948994,
+    "pitch": 0.029,
+    "active": true,
+    "opened": true
+  },
+  "proof": {
+    "originalMeshes": 102,
+    "bodyClearanceRadius": 0.24,
+    "knownSceneLimits": [
+      -131.1,
+      93.25
+    ],
+    "originalWatercourtFork": true,
+    "entryName": "canal",
+    "nativeSceneFloors": true,
+    "userControlled": true,
+    "hasCollisionSampler": true,
+    "liveGameplayChanged": false
+  },
+  "errors": [],
+  "genuineBrowserKeyAndPointerInput": true,
+  "optionalSceneryCameras": [
+    "threshold",
+    "inside",
+    "back-to-canal"
+  ],
+  "preservedStockSurface": true,
+  "localArtPreviewNotPublished": true,
+  "originalGLBSolverMirror": {
+    "signedStates": 711,
+    "nativeRoomReached": true,
+    "waterAndEquipmentObstructionsKept": true
+  }
+}
