@@ -555,3 +555,19 @@ or inspect the basin from `?entry=whitecrown-steam-vista`.
 node demos/infinite-frontier/whitecrown-thermal-test.mjs
 node demos/infinite-frontier/capture-whitecrown-thermals.mjs LOCAL_REVIEW_URL OUTPUT_DIR
 ```
+
+## Far-field surveys
+
+Uncharted terrain can contain a survey site selected deterministically
+within an 8 km cell. The site must be dry, moderately level, outside
+authored landmarks, and suited to its climate. Four construction types
+distinguish ice, sand, fens and rift. Survey markers can be approached
+on foot and recorded; the most recent recorded sites appear on the
+map. Only the nearest local structure is loaded. The tests use
+separate inspection starts and do not imply that the routes between
+these starts have all been walked or flown.
+
+```sh
+node demos/infinite-frontier/frontier-survey-cells-test.mjs
+node demos/infinite-frontier/capture-frontier-field-surveys.mjs LOCAL_REVIEW_URL OUTPUT_DIR
+```

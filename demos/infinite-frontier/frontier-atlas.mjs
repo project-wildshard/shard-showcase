@@ -1,6 +1,6 @@
 import {atlasToPixel,atlasToWorld,atlasSpans,landmarks,bearingTo} from './frontier-atlas-model.mjs';
 const format=m=>m<1000?Math.round(m)+' m':(m/1000).toFixed(1)+' km';
-export function attachFrontierAtlas(player,showCompass){
+export function attachFrontierAtlas(player,showCompass,fieldSurvey=()=>[]){
  const pop=document.querySelector('#frontier-atlas'),plot=document.querySelector('#atlas-canvas'),ctx=plot.getContext('2d'),markers=document.querySelector('#atlas-landmarks');
  const note=document.querySelector('#atlas-note'),left=document.querySelector('#atlas-out'),right=document.querySelector('#atlas-in'),open=document.querySelector('#open-atlas');
  let zoom=3,generation=0,origin=null,target=null,worker,lastImage=null,lastLayout=null;
@@ -19,6 +19,7 @@ export function attachFrontierAtlas(player,showCompass){
   ctx.imageSmoothingEnabled=true;
   ctx.drawImage(lastImage,0,0,plot.width,plot.height);
   for(const a of landmarks)pin(a,'#a07843',zoom<=1?a.name:null);
+  for(const a of fieldSurvey())pin(a,'#4f7668',zoom<=1?a.name:null);
   pin(player(),'#eac763','You');
   if(target)pin(target,'#a33a36','Marker');
  }
@@ -43,7 +44,7 @@ export function attachFrontierAtlas(player,showCompass){
   generation++;worker.postMessage({generation,layout:origin});
   left.disabled=zoom===atlasSpans.length-1;right.disabled=zoom===0;
   markers.replaceChildren();
-  for(const a of landmarks.map(a=>({...a,m:bearingTo(p,a).walk})).sort((a,b)=>a.m-b.m)){
+  for(const a of [...landmarks,...fieldSurvey()].map(a=>({...a,m:bearingTo(p,a).walk})).sort((a,b)=>a.m-b.m)){
    const b=document.createElement('button');b.type='button';b.dataset.landmark=a.id;
    b.textContent=a.name+' · '+format(a.m);b.onclick=()=>{setTarget(a);pop.close();};markers.append(b);
   }
