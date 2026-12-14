@@ -31,14 +31,17 @@ export function watercourtSurface(x,z,floorY,workroom=false){
 }
 const initial=()=>({x:-37.80,z:34.02,yaw:-Math.PI/2,pitch:0});
 export function watercourtStep(s,input,seconds,floorY,workroom=false,arrival=false){
+ const surface=(a,b)=>watercourtSurface(a,b,floorY,workroom)??(arrival?arrivalSurface(a,b,floorY):null);
+ return stepNativeWalk(s,input,seconds,surface,()=>{const p=arrival?arrivalStart:initial();return {...p,y:floorY(p.x,p.z)??.07};});
+}
+export function stepNativeWalk(s,input,seconds,surface,recover){
  const dt=clamp(Number(seconds)||0,0,.05),speed=input.fast?4.36:2.74;
  const f=(input.forward?1:0)-(input.back?1:0),a=(input.right?1:0)-(input.left?1:0);
  const yaw=s.yaw+Number(input.turn??0)*dt*1.75+Number(input.dx??0)*.0042;
  const pitch=clamp(s.pitch-Number(input.dy??0)*.0041,-1.24,1.19),n=Math.hypot(f,a)||1;
  const vx=(Math.sin(yaw)*f-Math.cos(yaw)*a)*speed/n,vz=(Math.cos(yaw)*f+Math.sin(yaw)*a)*speed/n;
- const surface=(a,b)=>watercourtSurface(a,b,floorY,workroom)??(arrival?arrivalSurface(a,b,floorY):null);
  let {x,z}=s,y=surface(x,z);
- if(y===null){const p=arrival?arrivalStart:initial();return {...p,y:floorY(p.x,p.z)??.07};}
+ if(y===null)return recover();
  const nx=x+vx*dt,nz=z+vz*dt,side=surface(nx,z);
  if(side!==null&&Math.abs(side-y)<=.26){x=nx;y=side;}
  const advance=surface(x,nz);
@@ -46,15 +49,15 @@ export function watercourtStep(s,input,seconds,floorY,workroom=false,arrival=fal
  return {x,z,y,yaw,pitch};
 }
 export const canUseSluice=(s,workroom=false)=>Math.hypot(s.x+41.69,s.z-28.15)<1.40||workroom&&Math.hypot(s.x+45.16,s.z-28.64)<1.38;
-export function mountWatercourtWalk({floorY,render,toggleWater,tickWater,workroom=false,arrival=false}){
+export function mountWatercourtWalk({floorY,render,toggleWater,tickWater=()=>{},workroom=false,arrival=false,experience=null}){
  const pane=document.createElement('section'),status=document.createElement('div'),row=document.createElement('div');
- pane.setAttribute('aria-label','Watercourt walk controls');
+ pane.setAttribute('aria-label',experience?.controlsLabel??'Watercourt walk controls');
  pane.style.cssText='position:fixed;z-index:10;right:12px;bottom:12px;width:min(325px,calc(100vw - 24px));padding:12px;background:#1c2623e8;border:1px solid #c9b38b88;color:#fff8e7;border-radius:8px;box-sizing:border-box;font:14px system-ui';
  const add=(text,aria=text)=>{const b=document.createElement('button');b.type='button';b.textContent=text;b.setAttribute('aria-label',aria);b.style.cssText='padding:8px;margin:2px;background:#e4d7bc;color:#302d24;border:0;border-radius:3px;touch-action:none;font:inherit';row.append(b);return b;};
- const startLabel=arrival?'Walk from West Gate':'Walk the Watercourt';
- const play=add(startLabel),use=add('Use sluice');play.setAttribute('aria-pressed','false');let active=false,opened=true,lastWay='';
+ const startLabel=experience?.label??(arrival?'Walk from West Gate':'Walk the Watercourt');
+ const play=add(startLabel),use=add('Use sluice');use.hidden=!!experience;play.setAttribute('aria-pressed','false');let active=false,opened=true,lastWay='';
  pane.append(row,status);document.body.append(pane);
- const held=new Set();let state=arrival?{...arrivalStart}:workroom?{...initial(),x:-41.62,z:25.92}:initial(),dx=0,dy=0,last=0,startTime=0,drag=null,windowFrame=0;
+ const held=new Set();let state=experience?{...experience.origin}:arrival?{...arrivalStart}:workroom?{...initial(),x:-41.62,z:25.92}:initial(),dx=0,dy=0,last=0,startTime=0,drag=null,windowFrame=0;
  const canvas=document.querySelector('canvas');
  for(const [title,key,desc] of [['↑','w','forward'],['←','a','left'],['↓','s','back'],['→','d','right']]){
   const button=add(title,'Walk '+desc);button.hidden=true;
@@ -66,16 +69,20 @@ export function mountWatercourtWalk({floorY,render,toggleWater,tickWater,workroo
   return {eye:e,aim:[e[0]+Math.sin(state.yaw)*5*Math.cos(state.pitch),e[1]+Math.sin(state.pitch)*5,e[2]+Math.cos(state.yaw)*5*Math.cos(state.pitch)]};
  }
  function exchange(){
-  if(!active||!canUseSluice(state,workroom))return;
+  if(!active||experience||!canUseSluice(state,workroom))return;
   opened=toggleWater();status.textContent=opened?'Sluice open. Water is flowing.':'Sluice throttled. Water slows.';
  }
  function next(now){
   if(!active)return;
   const dt=last?(now-last)/1000:0;last=now;
-  state=watercourtStep(state,{forward:held.has('w')||held.has('arrowup'),back:held.has('s')||held.has('arrowdown'),left:held.has('a'),right:held.has('d'),fast:held.has('shift'),
-   turn:(held.has('arrowright')?-1:0)+(held.has('arrowleft')?1:0),dx,dy},dt,floorY,workroom,arrival);dx=dy=0;
-  tickWater((now-startTime)/1000);use.disabled=!canUseSluice(state,workroom);
-  if(arrival){const n=arrivalProgress(state);if(n!==lastWay){status.textContent=n;lastWay=n;}}
+  const input={forward:held.has('w')||held.has('arrowup'),back:held.has('s')||held.has('arrowdown'),left:held.has('a'),right:held.has('d'),fast:held.has('shift'),
+   turn:(held.has('arrowright')?-1:0)+(held.has('arrowleft')?1:0),dx,dy};
+  state=experience?stepNativeWalk(state,input,dt,experience.surface,()=>{
+   const p=experience.origin;return {...p,y:experience.surface(p.x,p.z)};
+  }):watercourtStep(state,input,dt,floorY,workroom,arrival);
+  dx=dy=0;
+  tickWater((now-startTime)/1000);use.disabled=!!experience||!canUseSluice(state,workroom);
+  if(experience||arrival){const n=(experience?.progress??arrivalProgress)(state);if(n!==lastWay){status.textContent=n;lastWay=n;}}
   const c=placement();render(c.eye,c.aim);
   windowFrame=requestAnimationFrame(next);
  }
@@ -83,7 +90,7 @@ export function mountWatercourtWalk({floorY,render,toggleWater,tickWater,workroo
   active=!active;play.textContent=active?'Exit walk':startLabel;play.setAttribute('aria-label',play.textContent);play.setAttribute('aria-pressed',String(active));
   for(const b of Array.from(row.children).slice(2))b.hidden=!active;
   if(active){canvas.style.touchAction='none';last=0;startTime=performance.now();windowFrame=requestAnimationFrame(next);
-   status.textContent='WASD or arrows. Drag to look. Use the sluice beside the wheel.';}
+   status.textContent=experience?'WASD or arrows. Drag to look.':'WASD or arrows. Drag to look. Use the sluice beside the wheel.';}
   else{held.clear();cancelAnimationFrame(windowFrame);canvas.style.touchAction='';status.textContent='';}
  };
  use.onclick=exchange;use.disabled=true;

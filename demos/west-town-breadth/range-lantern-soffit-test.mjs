@@ -3,7 +3,7 @@ import {readFile} from 'node:fs/promises';
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
 globalThis.self=globalThis;
 const l=new GLTFLoader().register(()=>({name:'native geometry',loadTexture:()=>Promise.resolve(new T.Texture())}));
-const p=await readFile(process.argv[2]??'work465/candidate/demos/baseline/range-landscape-WIP.glb');
+const p=await readFile(process.argv[2]??new URL('../baseline/range-landscape-WIP.glb',import.meta.url));
 const b=(await l.parseAsync(p.buffer.slice(p.byteOffset,p.byteOffset+p.byteLength),'')).scene;
 b.updateMatrixWorld(true);
 import assert from 'node:assert/strict';

@@ -1,0 +1,29 @@
+{
+  "route": 1929,
+  "missing": 0,
+  "walk": {
+    "testedTrackMeters": 45.6,
+    "groundSamples": 549,
+    "range": [
+      0.05000000074505795,
+      0.059999998658895604
+    ],
+    "nativeFloorOnly": true
+  },
+  "artChecks": {
+    "piers": 32,
+    "foliage": 10315,
+    "hay": 6,
+    "lowBanks": true,
+    "cliff": 26264
+  },
+  "mobileInputUsed": true,
+  "width": 390,
+  "height": 844,
+  "movementMeters": 0.708,
+  "touchHeld": true,
+  "controlsExited": true,
+  "consoleErrors": [],
+  "renderedFrameSha256": "cf6cf48243e724ba74210a1c118a4ed4d36321d9c167d7f729a3dc27dd9bcf2e",
+  "scope": "Locally staged browser launch at iPhone-sized viewport. Actual touch movement in Chromium at the north field start, plus independent ground support and synthetic solver coverage. Existing live game unchanged."
+}
