@@ -1,0 +1,85 @@
+{
+  "scope": "Interactive staged Three.js walk, not a rollout to the shooter. Native solver tested full route; browser touch checked actual held-forward input and exit, not a full phone playthrough.",
+  "native": {
+    "walk": {
+      "scope": "Local staged first-person keyboard or touch walk, not the live shooter.",
+      "routeMeters": 45.38,
+      "verifiedNativeEnvelopeWidth": 2.61,
+      "safeOffsetInterval": [
+        -1.317,
+        0.787
+      ],
+      "nativeFloorSeats": 880,
+      "routeChange": false,
+      "starts": [
+        -149.89597653918923,
+        -88.956475957953
+      ],
+      "ends": [
+        -192.3,
+        -95.5
+      ]
+    },
+    "corridor": {
+      "samples": 1064,
+      "rays": 6342,
+      "solidObstructions": 0,
+      "decorativeKneeHeightLeafContacts": 0,
+      "width": 2.61
+    },
+    "movement": {
+      "nativeSteps": 610,
+      "totalMeters": 45.13,
+      "stalls": 0,
+      "endedWithin": 0.12
+    }
+  },
+  "browser": {
+    "view": {
+      "width": 390,
+      "height": 844
+    },
+    "testedUsing": "mobile-emulated Chromium touch input",
+    "start": {
+      "x": -149.89597653918923,
+      "z": -88.956475957953,
+      "y": 0,
+      "yaw": -1.7015616730433263,
+      "pitch": 0.015,
+      "active": false,
+      "opened": true
+    },
+    "afterTouch": {
+      "x": -151.0054388151104,
+      "z": -89.10238780313277,
+      "y": 0,
+      "yaw": -1.7015616730433263,
+      "pitch": 0.015,
+      "active": true,
+      "opened": true
+    },
+    "exited": true,
+    "touchMovedMeters": 1.119,
+    "player": {
+      "scope": "Local staged first-person keyboard or touch walk, not the live shooter.",
+      "routeMeters": 45.38,
+      "verifiedNativeEnvelopeWidth": 2.61,
+      "safeOffsetInterval": [
+        -1.317,
+        0.787
+      ],
+      "nativeFloorSeats": 880,
+      "routeChange": false,
+      "starts": [
+        -149.89597653918923,
+        -88.956475957953
+      ],
+      "ends": [
+        -192.3,
+        -95.5
+      ]
+    },
+    "joined": 1929,
+    "missing": 0
+  }
+}

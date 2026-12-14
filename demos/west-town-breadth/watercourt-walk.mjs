@@ -77,13 +77,21 @@ export function mountWatercourtWalk({floorY,render,toggleWater,tickWater=()=>{},
   const dt=last?(now-last)/1000:0;last=now;
   const input={forward:held.has('w')||held.has('arrowup'),back:held.has('s')||held.has('arrowdown'),left:held.has('a'),right:held.has('d'),fast:held.has('shift'),
    turn:(held.has('arrowright')?-1:0)+(held.has('arrowleft')?1:0),dx,dy};
-  state=experience?stepNativeWalk(state,input,dt,experience.surface,()=>{
+  const previous=state;
+  if(experience?.adaptiveTime){
+   const wait=clamp(dt,0,.175),chunks=Math.max(1,Math.ceil(wait/.045));
+   const per={...input,dx:input.dx/chunks,dy:input.dy/chunks};
+   const recover=()=>{const p=experience.origin;return {...p,y:experience.surface(p.x,p.z)};};
+   for(let i=0;i<chunks;i++)state=stepNativeWalk(state,per,wait/chunks,experience.surface,recover);
+  }else state=experience?stepNativeWalk(state,input,dt,experience.surface,()=>{
    const p=experience.origin;return {...p,y:experience.surface(p.x,p.z)};
   }):watercourtStep(state,input,dt,floorY,workroom,arrival);
   dx=dy=0;
   tickWater((now-startTime)/1000);use.disabled=!!experience||!canUseSluice(state,workroom);
   if(experience||arrival){const n=(experience?.progress??arrivalProgress)(state);if(n!==lastWay){status.textContent=n;lastWay=n;}}
-  const c=placement();render(c.eye,c.aim);
+  if(!experience?.renderOnlyWhenMoved||dt===0||!['x','y','z','yaw','pitch'].every(k=>previous[k]===state[k])){
+   const c=placement();render(c.eye,c.aim);
+  }
   windowFrame=requestAnimationFrame(next);
  }
  play.onclick=()=>{
