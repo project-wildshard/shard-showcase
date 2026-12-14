@@ -3393,3 +3393,6 @@ Add `&range-berm-erosion`. Expose weathered limestone along the existing 78 m be
 
 ### Range garden seats
 Add `&range-garden-seats`. Use the four original seating footprints for carved stone and cedar seating. The original collision and approach remain unchanged.
+
+### Range trial observer gallery
+Add `&range-trial-observer-gallery`. Five open timber bays and curved patinated roofing sit outside the preserved practice-yard footprint.

@@ -1,0 +1,41 @@
+{
+  "geometry": {
+    "sceneryOnly": true,
+    "originalCourseUnchanged": true,
+    "galleryLength": 22.36,
+    "originalCourseSetback": 7.98,
+    "supportedGridSamples": 390,
+    "openBays": 5,
+    "roofPanels": 688,
+    "stonePads": 231,
+    "addedColliders": 0,
+    "drawBatches": 3
+  },
+  "browser": {
+    "sceneryOnly": true,
+    "originalCourseUnchanged": true,
+    "galleryLength": 22.36,
+    "originalCourseSetback": 7.98,
+    "supportedGridSamples": 390,
+    "openBays": 5,
+    "roofPanels": 688,
+    "stonePads": 231,
+    "addedColliders": 0,
+    "drawBatches": 3
+  },
+  "routeSamples": 1929,
+  "frames": {
+    "before-range-trial-observer-gallery-practice-lane-reveal.png": "8c5f0cc67768f8c6b94f2f00da01a35921994f94af4a1ae299b3f63bb4b2b95f",
+    "after-range-trial-observer-gallery-practice-lane-reveal.png": "86d9bd346869a51806167e12287dc3c5a224132cba00ba4bfc92e86eb1177b49",
+    "before-range-trial-observer-gallery-looking-down-the-gallery.png": "7766917913f02207f32635c6a43456ced3470af7475b8a2963f9fc0d642b2fb9",
+    "after-range-trial-observer-gallery-looking-down-the-gallery.png": "4935d25a897a0a3a6ad2c171c3e2c52809f27d26215d4b617b863d1f5985c7af",
+    "before-range-trial-observer-gallery-whole-yard-and-gallery.png": "58526347f4de9008b712d39723dcb924f463c7328f6c653a59246c2c2eda2530",
+    "after-range-trial-observer-gallery-whole-yard-and-gallery.png": "15e40d70894ed86639501789ef82d348d1f1e9c5b8ce37a407c964bb5c3b744a"
+  },
+  "comparison": "Same camera and original geometry; only the range-trial-observer-gallery layer is toggled.",
+  "changedPixelsOverThreeRGB": {
+    "practice-lane-reveal": 37694,
+    "looking-down-the-gallery": 67592,
+    "whole-yard-and-gallery": 14702
+  }
+}
