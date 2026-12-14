@@ -132,6 +132,8 @@ import {buildWatercourtKeepersCeramics} from "./watercourt-keepers-ceramics.mjs"
 import {buildBasinWideWeatherSky} from "./basin-wide-weather-sky.mjs";
 import {buildShardbreakCrestAndSaddle} from "./shardbreak-crest-and-saddle.mjs";
 import {paintWatercourtQuayStone} from "./watercourt-quay-stone.mjs";
+import {rangeFootpathExperience,findRangeFootpathOccupancy} from "./watercourt-range-footpath.mjs";
+import {composeWatercourtRangeReveal} from "./watercourt-range-reveal.mjs";
 import {buildRangeQuayWoodedAvenue} from "./range-quay-wooded-avenue.mjs";
 import {buildWatercourtCoveredQuays} from "./watercourt-covered-quays.mjs";
 import {buildWatercourtBankGardens} from "./watercourt-bank-gardens.mjs";
@@ -1802,6 +1804,31 @@ if(watercourtQuayStone)window.watercourtQuayStoneReview=(seat,on)=>{
  watercourtQuayStone.toggle(on);
  return {...window.watercourtQuaysReview(seat,true),stone:watercourtQuayStone.receipt};
 };
+const watercourtRangeReveal=rangeQuayWoodedAvenue&&opt.has('watercourt-range-reveal')?
+ composeWatercourtRangeReveal(planRangeGateToExerciseGrounds(scene,base,floorY),floorY):null;
+if(watercourtRangeReveal)window.watercourtRangeReveal=(t)=>{
+ const p=watercourtRangeReveal.frame(t);
+ return {...wardView("Watercourt to South Range continuous scene camera",p.eye,p.aim,p.fov),
+  ...p,path:watercourtRangeReveal.receipt,originalRoutes:joinedProof?.totalSamples,missingRoutes:joinedProof?.missing};
+};
+if(watercourtRangeReveal){
+ let rangeFootpath=null;
+ window.mountWatercourtRangeFootpath=()=>{
+  if(rangeFootpath)return rangeFootpath.proof;
+  const ex=rangeFootpathExperience(watercourtRangeReveal,floorY,findRangeFootpathOccupancy(scene,base));
+  const experience={...ex,onStop:null,adaptiveTime:true,renderOnlyWhenMoved:true};
+  let rendered=0;
+  const player=mountWatercourtWalk({floorY,experience,render:(eye,aim)=>{
+   renderer.shadowMap.autoUpdate=false;
+   if(rendered++%18===0)renderer.shadowMap.needsUpdate=true;
+   return wardView("Player walk from the Watercourt",eye,aim,62);
+  }});
+  rangeFootpath={getState:player.getState,placement:player.placement,proof:ex.receipt};
+  window.watercourtRangePlayer=rangeFootpath;
+  return ex.receipt;
+ };
+ if(opt.has('watercourt-range-play'))window.mountWatercourtRangeFootpath();
+}
 const civicArmillaryBeacon=joinedWalk&&marketBasin&&opt.has("civic-armillary-beacon")?buildCivicArmillaryBeacon(scene,base):null;
 const civicBeaconStonework=civicArmillaryBeacon&&opt.has("civic-beacon-stonework")?shadeCivicBeaconStonework(base,civicArmillaryBeacon):null;
 if(civicBeaconStonework)window.civicBeaconStoneworkReview=(shot,on)=>{
