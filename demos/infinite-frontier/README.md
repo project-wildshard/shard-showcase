@@ -1285,3 +1285,11 @@ Banded dolomite arches embrace an open bronze instrument on the high rim. Each p
 ```sh
 node demos/infinite-frontier/capture-ivory-sun-rooms.mjs LOCAL_REVIEW_URL OUTPUT_DIR
 ```
+
+## Crosswind cruise
+
+Track an expedition or set a waypoint in the Atlas, raise the survey sail, then press B or choose Cruise to Atlas waypoint. The sail flies continuously across live streamed terrain, slows near the pin and stays in the air. Steering manually cancels cruise. This does not land, teleport, or complete foot challenges.
+
+```sh
+node demos/infinite-frontier/capture-frontier-crosswind-cruise.mjs LOCAL_REVIEW_URL OUTPUT_DIR
+```
