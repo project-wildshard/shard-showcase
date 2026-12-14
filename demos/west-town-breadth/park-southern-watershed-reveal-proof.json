@@ -1,0 +1,68 @@
+{
+  "layers": [
+    {
+      "name": "South meadow pale foothills",
+      "extentZ": [
+        250.25,
+        301.25
+      ],
+      "peak": 45.55,
+      "triangles": 4400
+    },
+    {
+      "name": "Far slate watershed",
+      "extentZ": [
+        290.5,
+        339.5
+      ],
+      "peak": 58.09,
+      "triangles": 4400
+    }
+  ],
+  "originalZEdge": 248,
+  "nearLayerGap": 2.25,
+  "landscapeOnly": true,
+  "affectedNativeTriangles": 0,
+  "addedColliders": 0,
+  "nativeFrames": {
+    "resolution": [
+      760,
+      428
+    ],
+    "sameEyeAndWorldLight": true,
+    "sameNativeGeometry": true,
+    "pairs": [
+      {
+        "camera": 0,
+        "pixelsOver8": 7358,
+        "meanDiff": 0.378
+      },
+      {
+        "camera": 1,
+        "pixelsOver8": 11559,
+        "meanDiff": 0.621
+      },
+      {
+        "camera": 2,
+        "pixelsOver8": 12231,
+        "meanDiff": 0.653
+      },
+      {
+        "camera": 3,
+        "pixelsOver8": 12921,
+        "meanDiff": 0.675
+      },
+      {
+        "camera": 4,
+        "pixelsOver8": 13755,
+        "meanDiff": 0.71
+      },
+      {
+        "camera": 5,
+        "pixelsOver8": 17389,
+        "meanDiff": 0.841
+      }
+    ],
+    "consoleErrors": 0
+  }
+}

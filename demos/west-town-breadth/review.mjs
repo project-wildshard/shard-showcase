@@ -1,3 +1,4 @@
+import {buildParkSouthWatershed} from "./park-southern-watershed-reveal.mjs";
 import {buildParkMeadowShoulders} from "./park-threshold-meadow-shoulders.mjs";
 import {buildParkThresholdWillows} from "./park-threshold-willow-folds.mjs";
 import {rebuildCrossTownWarehouseFronts} from "./cross-town-warehouse-fronts.mjs";
@@ -2531,6 +2532,12 @@ if(parkMeadowShoulders)window.parkMeadowShouldersReview=(t,on)=>{
  parkMeadowShoulderVisibility=on;
  const frame=window.northSouthGreenStreetReview(t,true);
  return {...frame,meadow:parkMeadowShoulders.receipt};
+};
+const parkSouthWatershed=parkMeadowShoulders&&opt.has('park-southern-watershed-reveal')?buildParkSouthWatershed(scene,b0):null;
+if(parkSouthWatershed)window.parkSouthWatershedReview=(t,on)=>{
+ parkSouthWatershed.toggle(on);
+ const frame=window.parkMeadowShouldersReview(t,true);
+ return {...frame,horizon:parkSouthWatershed.receipt};
 };
 if(northSouthGreenStreet){
  window.northSouthGreenStreetReview=(t,on)=>{
