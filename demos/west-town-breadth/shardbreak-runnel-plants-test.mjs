@@ -1,0 +1,22 @@
+import assert from 'node:assert/strict';
+import * as T from 'three';
+import {buildMarketBasin} from './market-basin.mjs';
+import {buildCliffCistern} from './cliff-cistern.mjs';
+const scene=new T.Scene(), base=new T.Group(), t=(...x)=>new T.Vector3(...x);
+scene.add(base,new T.HemisphereLight());
+scene.fog=new T.Fog('#889799');
+const sun=new T.DirectionalLight();scene.add(sun);
+const sky=new T.Mesh(new T.BufferGeometry(),new T.ShaderMaterial({uniforms:{warm:{},cool:{},white:{}}}));
+sky.name='West Town high haze and broken cloud';scene.add(sky);
+const lens=new T.Mesh(new T.BoxGeometry(1,1,1));lens.name='22m_obelisk_source_landmark_3';lens.position.set(-34,21.5,0);base.add(lens);
+buildMarketBasin({scene,base,sun,renderer:{}});
+import {buildShardbreakRunnelPlants} from './shardbreak-runnel-plants.mjs';
+import {buildShardbreakEscarpmentRelief} from './shardbreak-escarpment-relief.mjs';
+buildCliffCistern({scene});
+if(process.argv.includes('--relief'))buildShardbreakEscarpmentRelief(scene);
+const cliff=scene.getObjectByName('Stratified rock and vegetated cap'),g=cliff.geometry,m=cliff.material;
+const a=buildShardbreakRunnelPlants(scene);assert.equal(a.receipt.distinctRunnelBands,9);assert(a.receipt.modeledLeaves>3600&&g===cliff.geometry&&m===cliff.material);
+const ray=new T.Raycaster(),dir=new T.Vector3(1,0,0);
+for(let k=0;k<28;k++){const y=5+(k%7)*2.4,z=-82.4+k*5.19;ray.set(new T.Vector3(50,y,z),dir);const h=ray.intersectObject(cliff,false)[0]?.point.x;assert(Math.abs(a.probeCliff(y,z)-h)<.0002);}
+assert.equal(a.root.children.length,2);a.toggle(false);assert.equal(a.root.visible,false);assert(g===cliff.geometry);
+console.log(JSON.stringify(a.receipt));

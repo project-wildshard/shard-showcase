@@ -3334,3 +3334,8 @@ The seven arches, original road clearance and signal hoods do not move.
 Add `&shardbreak-escarpment-relief` beside `&cliff-cistern` for wider
 scenic recesses and a less repetitive cliff face. The East Road seam,
 four galleries, two spillways and source cap remain fixed.
+
+### Shardbreak runnel plants
+Add `&shardbreak-runnel-plants` beside `&cliff-cistern` and optionally
+`&shardbreak-escarpment-relief` to grow trailing, rooted vegetation in
+nine runoff pockets without touching the gate, galleries or falls.

@@ -1,0 +1,39 @@
+{
+  "geometry": {
+    "sceneryOnly": true,
+    "sourceTerrainUnchanged": true,
+    "distinctRunnelBands": 9,
+    "rootedTrails": 111,
+    "modeledLeaves": 8400,
+    "cliffRayProbes": 9769,
+    "skippedObstructions": 21,
+    "protectedCisternOpenings": 4,
+    "drawBatches": 2
+  },
+  "browser": {
+    "sceneryOnly": true,
+    "sourceTerrainUnchanged": true,
+    "distinctRunnelBands": 9,
+    "rootedTrails": 111,
+    "modeledLeaves": 8400,
+    "cliffRayProbes": 9769,
+    "skippedObstructions": 21,
+    "protectedCisternOpenings": 4,
+    "drawBatches": 2
+  },
+  "routeSamples": 1929,
+  "frames": {
+    "before-shardbreak-runnel-plants-wet-stone-foot.png": "a5a85a6a43449709c0a0b708fe4ba7b223ba0fb948611c7c66b32be5b234fc64",
+    "after-shardbreak-runnel-plants-wet-stone-foot.png": "a7676afc862112b45ec7adee21f1aa035f7915c8b8ebec3b98f3d78bf36fee45",
+    "before-shardbreak-runnel-plants-planted-cistern.png": "a44a8b4cac8269603b396a65479b5e844ad8fb145650a499b5f3c8e99d1302b3",
+    "after-shardbreak-runnel-plants-planted-cistern.png": "77c77478bd36cba0e40a39c4a556ed958cabc9e911ee0b9b8d044615e04d7579",
+    "before-shardbreak-runnel-plants-south-water-pocket.png": "0dd1258a58fa80d2ae8b89776ddc4673682aa1723e908abf792e161983a7053d",
+    "after-shardbreak-runnel-plants-south-water-pocket.png": "4ce602d0e4e237e7422f7e4b2fb75c06e36db2331b7705386c7410852002c5df"
+  },
+  "comparison": "Same camera and original geometry; only rooted trailing cliff vegetation in protected runnels is toggled.",
+  "changedPixelsOverThreeRGB": {
+    "wet-stone-foot": 17661,
+    "planted-cistern": 9591,
+    "south-water-pocket": 12355
+  }
+}
