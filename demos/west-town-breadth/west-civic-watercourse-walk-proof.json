@@ -1,0 +1,150 @@
+{
+  "scope": "Underlying staged traversal, not a live-game or phone acceptance test.",
+  "browserNativeRoute": {
+    "nativeFloorSamples": 1273,
+    "nativePlayerSteps": 1274,
+    "stalledSteps": 0,
+    "traveledMeters": 87.46,
+    "sluiceReach": true,
+    "notTeleported": true,
+    "starts": "Main Street",
+    "ends": "Pump House"
+  },
+  "nativeRecordedCheckpoints": [
+    {
+      "eye": [
+        -76.4,
+        1.7360000017285346,
+        0.4
+      ],
+      "aim": [
+        -35,
+        5.4,
+        0.1
+      ],
+      "fov": 65
+    },
+    {
+      "eye": [
+        -49.07049149976844,
+        1.7601420089496407,
+        0.5188395665359191
+      ],
+      "aim": [
+        -34.2,
+        6.1,
+        0.12
+      ],
+      "fov": 66
+    },
+    {
+      "eye": [
+        -37.81807343167965,
+        1.7580124005601578,
+        2.665004001988181
+      ],
+      "aim": [
+        -33.88,
+        5.18,
+        1.2000000000000002
+      ],
+      "fov": 66
+    },
+    {
+      "eye": [
+        -37.53640030922851,
+        1.7827288854351397,
+        5.04590015723911
+      ],
+      "aim": [
+        -34.23,
+        2.6,
+        12.3
+      ],
+      "fov": 65
+    },
+    {
+      "eye": [
+        -36.73154298402698,
+        1.7703329619237713,
+        15.973244717800323
+      ],
+      "aim": [
+        -37.92,
+        2.64,
+        32.8
+      ],
+      "fov": 64
+    },
+    {
+      "eye": [
+        -37.25758496394056,
+        1.7346692212671464,
+        33.986295178967545
+      ],
+      "aim": [
+        -44.15,
+        1.45,
+        32.63
+      ],
+      "fov": 66
+    },
+    {
+      "eye": [
+        -41.36867574042582,
+        1.819977974115252,
+        32.6936898390013
+      ],
+      "aim": [
+        -42.51,
+        2.1,
+        24.9
+      ],
+      "fov": 62
+    },
+    {
+      "eye": [
+        -42.33081230990306,
+        1.925048600716646,
+        25.928553138911838
+      ],
+      "aim": [
+        -48,
+        1.55,
+        25.9
+      ],
+      "fov": 66
+    },
+    {
+      "eye": [
+        -45.17898676056581,
+        1.8989596485901523,
+        27.784443218224766
+      ],
+      "aim": [
+        -47.58,
+        1.89,
+        27
+      ],
+      "fov": 66
+    }
+  ],
+  "nativeRouteSamples": 1929,
+  "syntheticFloorFixture": {
+    "nativeFloorSamples": 1273,
+    "nativePlayerSteps": 1274,
+    "stalledSteps": 0,
+    "traveledMeters": 87.43,
+    "sluiceReach": true,
+    "notTeleported": true,
+    "starts": "Main Street",
+    "ends": "Pump House"
+  },
+  "preservesNativeCollision": true,
+  "source": "The camera follows positions produced by watercourtStep and uses arrivalSurface/watercourtSurface for probes.",
+  "continuousCapture": {
+    "frames": 135,
+    "durationSeconds": 15.0,
+    "sha256": "38ee3b592ecf311fbef501c35c143b2a2c2ea512784aa7b8853c0fc3f9cea659"
+  }
+}

@@ -3438,3 +3438,7 @@ Add `&watercourt-keepers-ceramics`. Two inset hand-glazed charts sit on the exis
 
 ### Civic armillary Beacon
 Add `&civic-armillary-beacon`. The open crown uses four nested bronze and patinated rings and curved mounting feet. The existing cyan lens, pole and fountain stay unchanged and the previous crown is restored during a matched comparison.
+
+### Main Street to Pump House continuous review
+Append `&pump-workroom&west-civic-watercourse-review&civic-meridian-inlay` to the working Watercourt query. For the complete Civic treatment append `&civic-canopy-courts&market-working-windows&civic-beacon-cistern&civic-court-planes&civic-cloud-ceiling&civic-gatehouse-lantern-roofs`. In the browser, `westCivicWatercourseReview(t)` draws the existing native controller's sampled camera at progress `t` in [0, 1], from the market canopy to a usable pump control position. The review does not open a new playable route or change the walk solver.
+To reproduce the paced local film, pass that exact local preview URL and an output directory to `node capture-west-civic-watercourse.mjs`. It exports 135 actual Three.js frames at 960×540 for 9 fps review. Run `ffmpeg -framerate 9 -i <out>/frame-%03d.jpg -vf fps=18,format=yuv420p -c:v libx264 -movflags +faststart <out>/walk.mp4`. Generated frames and MP4 are not tracked.
