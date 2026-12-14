@@ -3482,3 +3482,6 @@ Open this local preview with `?preset=north-stable`, then choose **Walk the Nort
 
 ### Range Gate architectural and terrain finish
 Add `&range-coppice-skyline` with `&range-berm&range-chalk-coppice`. Reshapes the visible crown and re-seats the original coppice and rocks. The native 78 m ridge collision, low slopes, toes, and exact footprint remain in place.
+
+### Park conservatory and working grounds
+Add `&park-propagation-yards` together with `&park-conservatory&park-conservatory-working-floor`. Adds seated outdoor paving, potting benches, and irrigation basins at both ends, without adding collision or changing the original 2.6 m doors.

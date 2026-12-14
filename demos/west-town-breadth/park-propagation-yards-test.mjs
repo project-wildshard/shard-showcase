@@ -1,0 +1,17 @@
+import * as T from 'three';
+import assert from 'node:assert/strict';
+import {buildParkConservatory} from './park-conservatory.mjs';
+import {buildParkPropagationYards} from './park-propagation-yards.mjs';
+const scene=new T.Scene(),base=new T.Group();
+const native=new T.Mesh(new T.PlaneGeometry(300,300),new T.MeshStandardMaterial());native.name='WIP_precinct_ground';
+base.add(native);scene.add(base);const floorY=()=>.014,old=native.geometry;
+const h=buildParkConservatory({scene,floorY});
+assert.equal(h.supports,63);assert.equal(h.openingWidth,2.6);
+const g=scene.getObjectByName('Park orchard · vaulted propagation house'),original=g.children.slice();
+const p=buildParkPropagationYards(scene,base,floorY),r=p.receipt;
+assert(r.originalTerrainUnchanged&&r.originalGlasshouseUnchanged&&r.addedColliders===0&&r.courts.length===2);
+assert(r.pavers>=265&&r.propagatedTables>=2&&r.waterBasins>=1);
+assert.deepEqual(g.children,original);assert.equal(native.geometry,old);
+const o=scene.getObjectByName('Park glasshouse · outdoor propagation and irrigation courts');
+assert(o?.visible&&o.children.length===r.drawBatches);p.toggle(false);assert(!o.visible);p.toggle(true);assert(o.visible);
+console.log(JSON.stringify(r));

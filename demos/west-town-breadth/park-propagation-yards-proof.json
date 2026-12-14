@@ -1,0 +1,161 @@
+{
+  "scope": "Matched same-camera, same-runtime aesthetic preview; no deployed version.",
+  "geometry": {
+    "sceneryOnly": true,
+    "originalTerrainUnchanged": true,
+    "originalGlasshouseUnchanged": true,
+    "courts": [
+      {
+        "door": "north",
+        "pavers": 265,
+        "candidatePavers": 265,
+        "workingBays": [
+          [
+            "potting table",
+            -119.08,
+            89.45
+          ],
+          [
+            "irrigation basin",
+            -109.18,
+            90.85
+          ],
+          [
+            "potting table",
+            -109.03,
+            88.75
+          ]
+        ],
+        "minimumClearEntranceMeters": 2.6
+      },
+      {
+        "door": "south",
+        "pavers": 265,
+        "candidatePavers": 265,
+        "workingBays": [
+          [
+            "potting table",
+            -118.65,
+            111.77
+          ],
+          [
+            "irrigation basin",
+            -119.18,
+            113.67
+          ],
+          [
+            "potting table",
+            -110.35,
+            112.67
+          ],
+          [
+            "irrigation basin",
+            -108.86,
+            111.51
+          ]
+        ],
+        "minimumClearEntranceMeters": 2.6
+      }
+    ],
+    "pavers": 530,
+    "pavedApproxSquareMeters": 127.093,
+    "seedlingLeaves": 320,
+    "originalServiceSeats": 63,
+    "propagatedTables": 4,
+    "waterBasins": 3,
+    "drawBatches": 5,
+    "paverAndNurseryTriangles": 7408,
+    "addedColliders": 0
+  },
+  "browser": {
+    "sceneryOnly": true,
+    "originalTerrainUnchanged": true,
+    "originalGlasshouseUnchanged": true,
+    "courts": [
+      {
+        "door": "north",
+        "pavers": 265,
+        "candidatePavers": 265,
+        "workingBays": [
+          [
+            "potting table",
+            -133.58,
+            89.4
+          ],
+          [
+            "irrigation basin",
+            -123.68,
+            90.8
+          ],
+          [
+            "potting table",
+            -123.53,
+            88.7
+          ]
+        ],
+        "minimumClearEntranceMeters": 2.6
+      },
+      {
+        "door": "south",
+        "pavers": 265,
+        "candidatePavers": 265,
+        "workingBays": [
+          [
+            "potting table",
+            -133.15,
+            111.72
+          ],
+          [
+            "irrigation basin",
+            -133.68,
+            113.62
+          ],
+          [
+            "potting table",
+            -124.85,
+            112.62
+          ],
+          [
+            "irrigation basin",
+            -123.36,
+            111.46
+          ]
+        ],
+        "minimumClearEntranceMeters": 2.6
+      }
+    ],
+    "pavers": 530,
+    "pavedApproxSquareMeters": 127.093,
+    "seedlingLeaves": 320,
+    "originalServiceSeats": 63,
+    "propagatedTables": 4,
+    "waterBasins": 3,
+    "drawBatches": 5,
+    "paverAndNurseryTriangles": 7408,
+    "addedColliders": 0
+  },
+  "nativeRouteSamples": 1929,
+  "nativeSamplesChanged": false,
+  "frames": {
+    "full-propagation-yard.png": {
+      "before": "1d4885a188d0d0643b5c4be4e083aabd2c9e2f5bfdb74a2209fa9bfa2ff56631",
+      "after": "debefd12abdb935f4b78e35d3e24e662bea73fc47bf55da3aabc0316d98c8346",
+      "changedPixelsOverSixRGB": 20993
+    },
+    "north-court-arrival.png": {
+      "before": "5a8e53f1841741a24a6ac91c077c62bde41c3920feb8031c787c1f158fb1ce60",
+      "after": "c7a3fbb45308f18115e6f2d922ef56288a7bef7f1c829944e74d20665a50edb8",
+      "changedPixelsOverSixRGB": 141866
+    },
+    "south-irrigation-court.png": {
+      "before": "de4f51eae60150e3f666908f837a94c56ac766aa17b15be912a12ad7d2dbe0d1",
+      "after": "9da7d4802bcd69973b61af8ceadd96e24bb091c6f237a745260948a6f6f149f1",
+      "changedPixelsOverSixRGB": 83759
+    },
+    "toward-the-orchard.png": {
+      "before": "bdab96d149b7d73f41b58a5313dd57f89002a1794a650604d061cf62e13852e6",
+      "after": "610579234a47746bd12fb5541a7d1bf5cb2977f72a881fb6159079f091a58cdc",
+      "changedPixelsOverSixRGB": 173298
+    }
+  }
+}
