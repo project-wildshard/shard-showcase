@@ -1,4 +1,5 @@
-import {getSkyrimeRefuge,refugeDeckFloor,refugeCanAdvance,refugeEntry} from './skyrime-refuge-field.mjs';
+import {makeStillreedCrossingTracker} from './frontier-far-expeditions.mjs';
+import {getSkyrimeRefuge,refugeDeckFloor,refugeCanAdvance,refugeEntry,refugeLocal} from './skyrime-refuge-field.mjs';
 import {buildSkyrimeRefuge} from './skyrime-refuge.mjs';
 import {buildSkyrimeWindFlurries} from './skyrime-wind-flurries.mjs';
 import {planSkyrimeMoraine,skyrimeTrailEntry} from './skyrime-moraine-trail.mjs';
@@ -13,16 +14,16 @@ import {buildCinderTrail} from './cinder-basin-traverse-look.mjs';
 import {buildCinderPrisms} from './cinder-basin-prisms.mjs';
 import {cinderBasinSeat} from './cinder-basin-field.mjs';
 import {coatCinderBasin} from './cinder-basin-look.mjs';
-import {signalDeckFloor,signalDeckAllows,stillreedSignalEntry} from './stillreed-signal-field.mjs';
+import {signalDeckFloor,signalDeckAllows,stillreedSignalEntry,stillreedSignal} from './stillreed-signal-field.mjs';
 import {buildStillreedSignalTower} from './stillreed-signal-tower.mjs';
 import {buildStillreedWaterfowl} from './stillreed-waterfowl.mjs';
 import {makeStillreedVegetation} from './stillreed-vegetation.mjs';
 import {makeStillreedSoundings} from './stillreed-soundings.mjs';
 import {stillreedWaterVariables,stillreedWaterColours} from './stillreed-water-look.mjs';
-import {causewayEntry,causewayFloor,causewayAllows} from './stillreed-causeway-field.mjs';
+import {causeway,causewayLocal,causewayHeight,causewayEntry,causewayFloor,causewayAllows} from './stillreed-causeway-field.mjs';
 import {buildStillreedCauseway} from './stillreed-causeway.mjs';
 import {buildRussetSurveyCourt,nearRussetScope,russetCourtSite} from './russet-survey-court.mjs';
-import {stillreedSeat,stillreedWater} from './stillreed-floodplain.mjs';
+import {stillreedSeat,stillreedWater,stillreedLocal} from './stillreed-floodplain.mjs';
 import {coatStillreedFloodplain} from './stillreed-floodplain-look.mjs';
 import {solveRussetCliff,cliffPathSeat} from './russet-cliff-path.mjs';
 import {coatCliffPath,placeCliffPath} from './russet-cliff-path-look.mjs';
@@ -817,6 +818,7 @@ const compass=document.querySelector('#compass'),atlas=attachFrontierAtlas(()=>s
  compass.textContent=indicator+'  '+p.name+'  ·  '+p.text+'  /  '+String(p.heading).padStart(3,'0')+'°';
 },()=>[...recordedSurvey.values(),...marketNotebook.values()]);
 const journeyLog=attachExpeditions(atlas);
+const stillreedCrossing=makeStillreedCrossingTracker(causeway.lo,causeway.hi);
 let underpassProgress=0,rookeryPassStarted=false,windRideStarted=false,trailProgress=-1;
 window.addEventListener('keydown',e=>{if((e.code==='KeyM'||e.code==='KeyJ')&&!e.repeat)keys.clear();});
 document.querySelector('#open-atlas').addEventListener('click',()=>keys.clear());
@@ -1021,16 +1023,35 @@ function frame(now){
   stepSpeed=dt>.00001?Math.hypot(state.x-prevX,state.z-prevZ)/dt:0;hardRun=input.fast;
   if(flying){sail.rotation.z=.075*Math.sin(t*2.15)+((input.right?1:0)-(input.left?1:0))*.13;sail.position.y=.023*Math.sin(t*5.1);}
  }
+ if(stillreedCauseway){
+  const c=causewayLocal(state.x,state.z);
+  if(stillreedCrossing(c.u,c.side,state.y>=causewayHeight(c.u)-.50,active&&!flying&&!aboard&&!swimming))
+   journeyLog.complete('stillreed-crossed-on-foot');
+ }
  if(active&&!flying&&!aboard){
+  if(stillreedSignalTower){
+   const q=stillreedLocal(state.x,state.z);
+   if(q.u>stillreedSignal.top+1&&q.u<stillreedSignal.end-.5&&Math.abs(q.v-stillreedSignal.centre)<4.85&&state.y>stillreedSignal.y-.42)
+    journeyLog.complete('stillreed-floodwatch-reached');
+  }
+  if(skyrimeRefuge){
+   const q=refugeLocal(skyrimeRefuge.site,state.x,state.z),site=skyrimeRefuge.site;
+   if(q.v> -site.l+.40&&q.v<site.l-.4&&Math.abs(q.u)<site.w-.51&&Math.abs(state.y-site.floor)<1.2)
+    journeyLog.complete('skyrime-refuge-entered');
+  }
   if(skyrimeTrail){
    const last=skyrimeTrail.trail.points.at(-1);
-   if(Math.hypot(state.x-last.x,state.z-last.z)<8&&Math.abs(state.y-last.y)<3)
+   if(Math.hypot(state.x-last.x,state.z-last.z)<8&&Math.abs(state.y-last.y)<3){
     recordMarket({...last,id:'market:-7:-9:moraine',name:'Skyrime Moraine Shelf'});
+    journeyLog.complete('skyrime-moraine-reached');
+   }
   }
   if(cinderTrail){
    const last=cinderTrail.trail.points.at(-1);
-   if(Math.hypot(state.x-last.x,state.z-last.z)<8&&Math.abs(state.y-last.y)<2.9)
+   if(Math.hypot(state.x-last.x,state.z-last.z)<8&&Math.abs(state.y-last.y)<2.9){
     recordMarket({...last,id:'market:5:-11:fault',name:'Cinder Fault Gallery'});
+    journeyLog.complete('cinder-fault-gallery-reached');
+   }
   }
   if(russetCliffTrail){
    const p=russetCliffTrail.status.endpoint;
@@ -1039,7 +1060,10 @@ function frame(now){
   }
   if(marketExchange){
    const {u,v}=marketLocal(marketExchange.site,state.x,state.z);
-   if(Math.abs(u)<12&&v>marketGateV+1.3&&v<24&&Math.abs(state.y-footHeight(state.x,state.z))<2.15)recordMarket(marketExchange.site);
+   if(Math.abs(u)<12&&v>marketGateV+1.3&&v<24&&Math.abs(state.y-footHeight(state.x,state.z))<2.15){
+    recordMarket(marketExchange.site);
+    if(marketExchange.site.id==='market:5:-11')journeyLog.complete('cinder-exchange-recorded');
+   }
   }
   if(caravan?.root.visible){
    const put=caravanNearest(state.x,state.z);

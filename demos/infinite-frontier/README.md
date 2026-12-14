@@ -1205,3 +1205,11 @@ A frost-roofed larch refuge sits beside the moraine trail. The front ramp and de
 ```sh
 node demos/infinite-frontier/capture-skyrime-refuge.mjs LOCAL_REVIEW_URL OUTPUT_DIR
 ```
+
+## Far-country expeditions
+
+The three new journeys cover the Stillreed crossing and tower, descent into Cinder Fault, and the search for Skyrime's refuge. Each supports persistent progress. The Stillreed bridge checks continuous on-foot travel from the west instead of accepting arrival at the east end.
+
+```sh
+node demos/infinite-frontier/capture-frontier-far-expeditions.mjs LOCAL_REVIEW_URL OUTPUT_DIR
+```

@@ -1,6 +1,8 @@
+import {farExpeditions} from './frontier-far-expeditions.mjs';
 import {landmarks} from './frontier-atlas-model.mjs';
 const mark=(id)=>landmarks.find(a=>a.id===id);
 export const expeditions=[
+ ...farExpeditions,
  {id:'salt-road',title:'The Salt Road',brief:'Follow the hearths from the valley to a far shore.',
   goals:[
    {id:'bridgewatch-recorded',name:'Record Bridgewatch Hollow',hint:'Walk to the hearth and press E.',mark:{...mark('bridgewatch'),x:-202.1,z:-318.24}},

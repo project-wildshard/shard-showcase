@@ -1,0 +1,18 @@
+import assert from 'node:assert/strict';
+import {makeStillreedCrossingTracker,farExpeditions} from './frontier-far-expeditions.mjs';
+import {makeExpeditionLedger} from './frontier-expeditions.mjs';
+const f=makeStillreedCrossingTracker(-207,161);
+assert(!f(164,0,true,true)&&!f(-207,0,true,false));
+assert(!f(-209,0,true,true)&&!f(-179,0,true,true));
+const g=makeStillreedCrossingTracker(-207,161);
+let clear=0;for(let u=-213;u<=165;u+=.75)clear+=+g(u,Math.sin(u/25),true,true);
+assert(clear===1&&!g(165,0,true,true));
+const h=makeStillreedCrossingTracker(-207,161);
+for(let u=-212;u<20;u+=2)h(u,0,u< -64||u> -60,true);
+assert(!h(164,0,true,true));
+const a=makeExpeditionLedger();
+assert(a.track('stillreed-flood-watch')&&a.current().next.id==='stillreed-crossed-on-foot');
+assert(a.complete('stillreed-crossed-on-foot')&&a.current().next.id==='stillreed-floodwatch-reached');
+assert(a.complete('stillreed-floodwatch-reached')&&a.current().complete);
+const b=makeExpeditionLedger(a.serial());assert(b.current().complete&&farExpeditions.length===3);
+console.log(JSON.stringify({linkedExpeditions:3,orderedBridgeTraversalRequired:true,journeyStateRelaunch:true}));

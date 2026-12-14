@@ -9,13 +9,14 @@ export function attachExpeditions(atlas){
   list.replaceChildren();
   const state=ledger.state();
   for(const r of state.routes){
-   const card=document.createElement('section'),h=document.createElement('h3'),blurb=document.createElement('p'),track=document.createElement('button');
+   const card=document.createElement('section'),h=document.createElement('h3'),blurb=document.createElement('p'),track=document.createElement('button'),help=document.createElement('p');
    h.textContent=r.title;blurb.textContent=r.complete?'Expedition recorded.':(r.next?.name??r.brief);
    track.type='button';track.dataset.route=r.id;
    track.textContent=r.complete?'Complete':r.id===state.active?'Tracking '+r.routesDone+'/'+r.goals.length:'Track '+r.routesDone+'/'+r.goals.length;
    track.disabled=r.complete;
    track.onclick=()=>{if(ledger.track(r.id))save();apply();pop.close();};
-   card.append(h,blurb,track);list.append(card);
+   help.textContent=r.next?.hint??'';help.style.opacity='.74';
+   card.append(h,blurb);if(help.textContent)card.append(help);card.append(track);list.append(card);
   }
  }
  const save=()=>{try{localStorage.setItem(key,JSON.stringify(ledger.serial()));}catch{}};

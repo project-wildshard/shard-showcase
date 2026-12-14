@@ -1,0 +1,29 @@
+const at=(id,name,x,z)=>({id,name,x,z});
+export const farExpeditions=[
+ {id:'stillreed-flood-watch',title:'Across the Floodplain',brief:'Follow Stillreed’s old cedar causeway to the floodwatch.',goals:[
+   {id:'stillreed-crossed-on-foot',name:'Walk the Stillreed causeway from west to east',hint:'Join it at the west bank. Stay on the boardwalk all the way to the far bank.',mark:at('stillreed-causeway-west','Stillreed west bank',73941.039,108653.706)},
+   {id:'stillreed-floodwatch-reached',name:'Reach the floodwatch deck',hint:'After the causeway, take the raised approach under the tall reed roof.',mark:at('stillreed-floodwatch','Floodwatch tower',73841.458,109082.302)}
+ ]},
+ {id:'cinder-inner-fault',title:'Into the Cinder Fault',brief:'Leave the exchange and descend from the basalt rim into the gallery.',goals:[
+   {id:'cinder-exchange-recorded',name:'Discover Cinder Exchange',hint:'Walk through the market gate to chart the exchange.',mark:at('market:5:-11','Cinder Exchange',33271,-62348)},
+   {id:'cinder-fault-gallery-reached',name:'Reach the inner fault gallery on foot',hint:'Follow the copper posts from behind the exchange, through the arch and down to the vapour basin.',mark:at('market:5:-11:fault','Cinder Fault Gallery',33353.285,-62947.245)}
+ ]},
+ {id:'skyrime-moraine-refuge',title:'Shelter Above the Ice',brief:'Follow the poles through the Skyrime glacial trough to its shelter.',goals:[
+   {id:'skyrime-moraine-reached',name:'Reach the Skyrime moraine shelf',hint:'Follow the pale trail out of Skyrime Exchange and through the blue ice.',mark:at('market:-7:-9:moraine','Skyrime Moraine Shelf',-37727.48,-50184.16)},
+   {id:'skyrime-refuge-entered',name:'Enter the Morainelight Refuge',hint:'Go up the short front ramp toward the amber-lit windows.',mark:at('skyrime-refuge','Morainelight Refuge',-37741.573,-50187.717)}
+ ]}
+];
+// Track progress in metres along a single deck. Entering by flight or
+// first appearing on the east bank cannot complete the crossing.
+export function makeStillreedCrossingTracker(lo,hi){
+ let armed=false,last=lo;
+ return (u,side,aboveDeck,isWalking)=>{
+  if(!isWalking||!Number.isFinite(u)||Math.abs(side)>2.20||u<lo-15||u>hi+9){armed=false;return false;}
+  if(u>=lo-10&&u<=lo+5){armed=true;last=u;}
+  if(!armed)return false;
+  if(Math.abs(u-last)>8||u<last-6||(u>lo+6&&u<hi-5&&!aboveDeck)){armed=false;return false;}
+  last=Math.max(last,u);
+  if(u>=hi+2){armed=false;return true;}
+  return false;
+ };
+}
