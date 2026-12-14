@@ -131,6 +131,7 @@ import {buildCivicArmillaryBeacon} from "./civic-armillary-beacon.mjs";
 import {buildWatercourtKeepersCeramics} from "./watercourt-keepers-ceramics.mjs";
 import {buildBasinWideWeatherSky} from "./basin-wide-weather-sky.mjs";
 import {buildShardbreakCrestAndSaddle} from "./shardbreak-crest-and-saddle.mjs";
+import {paintWatercourtQuayStone} from "./watercourt-quay-stone.mjs";
 import {buildRangeQuayWoodedAvenue} from "./range-quay-wooded-avenue.mjs";
 import {buildWatercourtCoveredQuays} from "./watercourt-covered-quays.mjs";
 import {buildWatercourtBankGardens} from "./watercourt-bank-gardens.mjs";
@@ -1795,6 +1796,11 @@ if(rangeQuayWoodedAvenue)window.rangeQuayAvenueReview=(shot,on=true)=>{
  const p=pts[shot];if(!p)throw Error('Unknown wooded avenue camera');
  return {...wardView(shot,p[0],p[1],p[2]),avenue:rangeQuayWoodedAvenue.receipt,
  ridge:rangeSouthEscarpment.receipt,originalRoutes:joinedProof?.totalSamples,missingRoutes:joinedProof?.missing};
+};
+const watercourtQuayStone=rangeQuayWoodedAvenue&&opt.has('watercourt-quay-stone')?paintWatercourtQuayStone(scene,floorY):null;
+if(watercourtQuayStone)window.watercourtQuayStoneReview=(seat,on)=>{
+ watercourtQuayStone.toggle(on);
+ return {...window.watercourtQuaysReview(seat,true),stone:watercourtQuayStone.receipt};
 };
 const civicArmillaryBeacon=joinedWalk&&marketBasin&&opt.has("civic-armillary-beacon")?buildCivicArmillaryBeacon(scene,base):null;
 const civicBeaconStonework=civicArmillaryBeacon&&opt.has("civic-beacon-stonework")?shadeCivicBeaconStonework(base,civicArmillaryBeacon):null;

@@ -20,6 +20,10 @@ const range=[
 const games=['arrival-play','watercourt-play','review-controls','animate-ward'];
 export function resolveWildshardWorkingDistricts(search){
  const o=new URLSearchParams(search),choice=o.get('preset');
+ if(choice==='wildshard-after-rain-watercourt'){
+  o.set('preset','wildshard-watercourt-to-range');o.set('watercourt-quay-stone','');
+  return resolveWildshardWorkingDistricts(o);
+ }
  if(choice==='wildshard-watercourt-to-range'){
   o.set('preset','wildshard-watercourt-covered-quays');
   for(const k of ['range-south-escarpment','range-quay-wooded-avenue','range-landing-stone-spread','range-rain-gardens'])o.set(k,'');
