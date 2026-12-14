@@ -1,0 +1,43 @@
+{
+  "geometry": {
+    "sceneryOnly": true,
+    "nativeLiftUnchanged": true,
+    "existingCuesUnchanged": true,
+    "cageHeight": 6,
+    "oldHeadHeight": 18.8,
+    "overheadPulleys": 4,
+    "visibleGuideCables": 4,
+    "roofPanels": 24,
+    "bolts": 16,
+    "geometriesVisible": 147,
+    "drawBatches": 7
+  },
+  "browser": {
+    "sceneryOnly": true,
+    "nativeLiftUnchanged": true,
+    "existingCuesUnchanged": true,
+    "cageHeight": 6,
+    "oldHeadHeight": 18.8,
+    "overheadPulleys": 4,
+    "visibleGuideCables": 4,
+    "roofPanels": 24,
+    "bolts": 16,
+    "geometriesVisible": 147,
+    "drawBatches": 7
+  },
+  "routeSamples": 1929,
+  "frames": {
+    "before-junction-lift-headhouse-approach-below-lift.png": "159f020ae08948b9da1bcd4167469147a2b3b4428c7603963f15d3a72105a58c",
+    "after-junction-lift-headhouse-approach-below-lift.png": "9a67b86b13ea41290d7347037114899c40b80bb4bd6fd6280eef7c933171e00e",
+    "before-junction-lift-headhouse-lift-skyline.png": "7486aacff842dd02f1f66851d40b26155e30eda56866438f3a63111c95c9e804",
+    "after-junction-lift-headhouse-lift-skyline.png": "3a9b2dda5a4fbd9189ec8b7bd832bd99fb0be0d4bde02927d4eb46da7275ec26",
+    "before-junction-lift-headhouse-reservoir-to-lift.png": "5379c9473e5a390c5274ec6d4af625554689fd28aa709f722ee8b727c231ddf6",
+    "after-junction-lift-headhouse-reservoir-to-lift.png": "69d31b6b66d691df041160d1a5561e6a8d010c21dba262fdf40032565b8a68cc"
+  },
+  "comparison": "Same camera and original geometry; only the visible lift cap, external guide cables and slab finishes are toggled.",
+  "changedPixelsOverThreeRGB": {
+    "approach-below-lift": 11101,
+    "lift-skyline": 11235,
+    "reservoir-to-lift": 6382
+  }
+}

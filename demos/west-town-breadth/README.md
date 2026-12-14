@@ -3300,3 +3300,8 @@ and crossing stay fixed; the canopy stays behind the original world edge.
 Add `&west-junction-catchment` for damp swales, broken grass and earthy
 runoff tones from the arrival corridor into the Junction. It preserves
 the original playable ground, path overlays and the stone apron.
+
+### Junction lift headhouse
+Add `&junction-lift-headhouse` to build an open-sided pulley house
+above the existing Station 5 head beam. External guide cables frame
+the old lift; the cage and bridge geometry, signs and markers stay put.
