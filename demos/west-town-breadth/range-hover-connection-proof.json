@@ -1,0 +1,789 @@
+{
+  "results": [
+    {
+      "seat": "springView",
+      "on": false,
+      "recipe": {
+        "eye": [
+          -84.82893833976779,
+          1.722000000104308,
+          139.1342286475949
+        ],
+        "aim": [
+          -92.8038215637207,
+          2.4616000000000002,
+          137.9590301513672
+        ],
+        "fov": 53.376,
+        "key": "Range spring catchcourt",
+        "draws": 280,
+        "triangles": 859872,
+        "springCourt": {
+          "originalSpringMount": [
+            -96,
+            143,
+            1.52
+          ],
+          "workingSpringCourt": true,
+          "archedMasonryRetained": true,
+          "nativeFootings": 54,
+          "minimumPathSetback": 41.39,
+          "addedColliders": 0,
+          "animatedSurface": true
+        },
+        "branch": {
+          "signedOriginalFloor": true,
+          "addedColliders": 0,
+          "sourceGroundChecks": 740,
+          "nativeBranchMeters": 42.44,
+          "fittedFlagstones": 264,
+          "joinsOriginalAt": 0.87,
+          "anchors": [
+            -96,
+            143,
+            1.52
+          ]
+        },
+        "courts": {
+          "sceneryOnly": true,
+          "unchangedNativeRidingFloor": true,
+          "allThreeRunupsRetained": true,
+          "governedTrialMeshes": 52,
+          "courts": [
+            {
+              "id": "north registration court",
+              "center": [
+                -128.5,
+                0.005,
+                117.5
+              ],
+              "seatedNativeFootprintPoints": 25,
+              "spanMeters": 8.9,
+              "openingClear": true
+            },
+            {
+              "id": "south viewing gallery",
+              "center": [
+                -135.8,
+                0.005,
+                163.5
+              ],
+              "seatedNativeFootprintPoints": 25,
+              "spanMeters": 9.8,
+              "openingClear": true
+            },
+            {
+              "id": "west repair shelter",
+              "center": [
+                -170.7,
+                0.005,
+                119.2
+              ],
+              "seatedNativeFootprintPoints": 25,
+              "spanMeters": 7,
+              "openingClear": true
+            }
+          ],
+          "roofPanels": 1305,
+          "sealedViewFromAboveAndBelow": true,
+          "seatSteps": 180,
+          "drawBatches": 4,
+          "addedColliders": 0
+        },
+        "lanes": {
+          "sceneryOnly": true,
+          "nativeTravelGeometryUnchanged": true,
+          "originalYardWidth": 134,
+          "originalYardDepth": 122,
+          "finishedRoles": {
+            "surface": 1,
+            "track": 12,
+            "mark": 6,
+            "enamel": 6
+          },
+          "protectedRampParts": 18,
+          "threeNativeRideRunups": true,
+          "addedColliders": 0,
+          "addedDraws": 0
+        },
+        "ridingFloor": {
+          "originalSurface": "zone_paving_precise_footprint_and_Park_Gate_route",
+          "originalBounds": [
+            -234,
+            0,
+            112,
+            -100,
+            0,
+            234
+          ],
+          "width": 134,
+          "depth": 122,
+          "visualScope": "west/north apron, procedural stone and sandy verge",
+          "addedVaryings": 0,
+          "sceneryOnly": true
+        },
+        "mainSpringRemains": true
+      }
+    },
+    {
+      "seat": "springView",
+      "on": true,
+      "recipe": {
+        "eye": [
+          -84.82893833976779,
+          1.722000000104308,
+          139.1342286475949
+        ],
+        "aim": [
+          -92.8038215637207,
+          2.4616000000000002,
+          137.9590301513672
+        ],
+        "fov": 53.376,
+        "key": "Range spring catchcourt",
+        "draws": 288,
+        "triangles": 881436,
+        "springCourt": {
+          "originalSpringMount": [
+            -96,
+            143,
+            1.52
+          ],
+          "workingSpringCourt": true,
+          "archedMasonryRetained": true,
+          "nativeFootings": 54,
+          "minimumPathSetback": 41.39,
+          "addedColliders": 0,
+          "animatedSurface": true
+        },
+        "branch": {
+          "signedOriginalFloor": true,
+          "addedColliders": 0,
+          "sourceGroundChecks": 740,
+          "nativeBranchMeters": 42.44,
+          "fittedFlagstones": 264,
+          "joinsOriginalAt": 0.87,
+          "anchors": [
+            -96,
+            143,
+            1.52
+          ]
+        },
+        "courts": {
+          "sceneryOnly": true,
+          "unchangedNativeRidingFloor": true,
+          "allThreeRunupsRetained": true,
+          "governedTrialMeshes": 52,
+          "courts": [
+            {
+              "id": "north registration court",
+              "center": [
+                -128.5,
+                0.005,
+                117.5
+              ],
+              "seatedNativeFootprintPoints": 25,
+              "spanMeters": 8.9,
+              "openingClear": true
+            },
+            {
+              "id": "south viewing gallery",
+              "center": [
+                -135.8,
+                0.005,
+                163.5
+              ],
+              "seatedNativeFootprintPoints": 25,
+              "spanMeters": 9.8,
+              "openingClear": true
+            },
+            {
+              "id": "west repair shelter",
+              "center": [
+                -170.7,
+                0.005,
+                119.2
+              ],
+              "seatedNativeFootprintPoints": 25,
+              "spanMeters": 7,
+              "openingClear": true
+            }
+          ],
+          "roofPanels": 1305,
+          "sealedViewFromAboveAndBelow": true,
+          "seatSteps": 180,
+          "drawBatches": 4,
+          "addedColliders": 0
+        },
+        "lanes": {
+          "sceneryOnly": true,
+          "nativeTravelGeometryUnchanged": true,
+          "originalYardWidth": 134,
+          "originalYardDepth": 122,
+          "finishedRoles": {
+            "surface": 1,
+            "track": 12,
+            "mark": 6,
+            "enamel": 6
+          },
+          "protectedRampParts": 18,
+          "threeNativeRideRunups": true,
+          "addedColliders": 0,
+          "addedDraws": 0
+        },
+        "ridingFloor": {
+          "originalSurface": "zone_paving_precise_footprint_and_Park_Gate_route",
+          "originalBounds": [
+            -234,
+            0,
+            112,
+            -100,
+            0,
+            234
+          ],
+          "width": 134,
+          "depth": 122,
+          "visualScope": "west/north apron, procedural stone and sandy verge",
+          "addedVaryings": 0,
+          "sceneryOnly": true
+        },
+        "mainSpringRemains": true
+      }
+    },
+    {
+      "seat": "behindSpring",
+      "on": false,
+      "recipe": {
+        "key": "behindSpring",
+        "draws": 205,
+        "triangles": 678974,
+        "courts": {
+          "sceneryOnly": true,
+          "unchangedNativeRidingFloor": true,
+          "allThreeRunupsRetained": true,
+          "governedTrialMeshes": 52,
+          "courts": [
+            {
+              "id": "north registration court",
+              "center": [
+                -128.5,
+                0.005,
+                117.5
+              ],
+              "seatedNativeFootprintPoints": 25,
+              "spanMeters": 8.9,
+              "openingClear": true
+            },
+            {
+              "id": "south viewing gallery",
+              "center": [
+                -135.8,
+                0.005,
+                163.5
+              ],
+              "seatedNativeFootprintPoints": 25,
+              "spanMeters": 9.8,
+              "openingClear": true
+            },
+            {
+              "id": "west repair shelter",
+              "center": [
+                -170.7,
+                0.005,
+                119.2
+              ],
+              "seatedNativeFootprintPoints": 25,
+              "spanMeters": 7,
+              "openingClear": true
+            }
+          ],
+          "roofPanels": 1305,
+          "sealedViewFromAboveAndBelow": true,
+          "seatSteps": 180,
+          "drawBatches": 4,
+          "addedColliders": 0
+        },
+        "lanes": {
+          "sceneryOnly": true,
+          "nativeTravelGeometryUnchanged": true,
+          "originalYardWidth": 134,
+          "originalYardDepth": 122,
+          "finishedRoles": {
+            "surface": 1,
+            "track": 12,
+            "mark": 6,
+            "enamel": 6
+          },
+          "protectedRampParts": 18,
+          "threeNativeRideRunups": true,
+          "addedColliders": 0,
+          "addedDraws": 0
+        },
+        "ridingFloor": {
+          "originalSurface": "zone_paving_precise_footprint_and_Park_Gate_route",
+          "originalBounds": [
+            -234,
+            0,
+            112,
+            -100,
+            0,
+            234
+          ],
+          "width": 134,
+          "depth": 122,
+          "visualScope": "west/north apron, procedural stone and sandy verge",
+          "addedVaryings": 0,
+          "sceneryOnly": true
+        },
+        "mainSpringRemains": true
+      }
+    },
+    {
+      "seat": "behindSpring",
+      "on": true,
+      "recipe": {
+        "key": "behindSpring",
+        "draws": 213,
+        "triangles": 700538,
+        "courts": {
+          "sceneryOnly": true,
+          "unchangedNativeRidingFloor": true,
+          "allThreeRunupsRetained": true,
+          "governedTrialMeshes": 52,
+          "courts": [
+            {
+              "id": "north registration court",
+              "center": [
+                -128.5,
+                0.005,
+                117.5
+              ],
+              "seatedNativeFootprintPoints": 25,
+              "spanMeters": 8.9,
+              "openingClear": true
+            },
+            {
+              "id": "south viewing gallery",
+              "center": [
+                -135.8,
+                0.005,
+                163.5
+              ],
+              "seatedNativeFootprintPoints": 25,
+              "spanMeters": 9.8,
+              "openingClear": true
+            },
+            {
+              "id": "west repair shelter",
+              "center": [
+                -170.7,
+                0.005,
+                119.2
+              ],
+              "seatedNativeFootprintPoints": 25,
+              "spanMeters": 7,
+              "openingClear": true
+            }
+          ],
+          "roofPanels": 1305,
+          "sealedViewFromAboveAndBelow": true,
+          "seatSteps": 180,
+          "drawBatches": 4,
+          "addedColliders": 0
+        },
+        "lanes": {
+          "sceneryOnly": true,
+          "nativeTravelGeometryUnchanged": true,
+          "originalYardWidth": 134,
+          "originalYardDepth": 122,
+          "finishedRoles": {
+            "surface": 1,
+            "track": 12,
+            "mark": 6,
+            "enamel": 6
+          },
+          "protectedRampParts": 18,
+          "threeNativeRideRunups": true,
+          "addedColliders": 0,
+          "addedDraws": 0
+        },
+        "ridingFloor": {
+          "originalSurface": "zone_paving_precise_footprint_and_Park_Gate_route",
+          "originalBounds": [
+            -234,
+            0,
+            112,
+            -100,
+            0,
+            234
+          ],
+          "width": 134,
+          "depth": 122,
+          "visualScope": "west/north apron, procedural stone and sandy verge",
+          "addedVaryings": 0,
+          "sceneryOnly": true
+        },
+        "mainSpringRemains": true
+      }
+    },
+    {
+      "seat": "arrival",
+      "on": false,
+      "recipe": {
+        "key": "arrival",
+        "draws": 204,
+        "triangles": 686646,
+        "courts": {
+          "sceneryOnly": true,
+          "unchangedNativeRidingFloor": true,
+          "allThreeRunupsRetained": true,
+          "governedTrialMeshes": 52,
+          "courts": [
+            {
+              "id": "north registration court",
+              "center": [
+                -128.5,
+                0.005,
+                117.5
+              ],
+              "seatedNativeFootprintPoints": 25,
+              "spanMeters": 8.9,
+              "openingClear": true
+            },
+            {
+              "id": "south viewing gallery",
+              "center": [
+                -135.8,
+                0.005,
+                163.5
+              ],
+              "seatedNativeFootprintPoints": 25,
+              "spanMeters": 9.8,
+              "openingClear": true
+            },
+            {
+              "id": "west repair shelter",
+              "center": [
+                -170.7,
+                0.005,
+                119.2
+              ],
+              "seatedNativeFootprintPoints": 25,
+              "spanMeters": 7,
+              "openingClear": true
+            }
+          ],
+          "roofPanels": 1305,
+          "sealedViewFromAboveAndBelow": true,
+          "seatSteps": 180,
+          "drawBatches": 4,
+          "addedColliders": 0
+        },
+        "lanes": {
+          "sceneryOnly": true,
+          "nativeTravelGeometryUnchanged": true,
+          "originalYardWidth": 134,
+          "originalYardDepth": 122,
+          "finishedRoles": {
+            "surface": 1,
+            "track": 12,
+            "mark": 6,
+            "enamel": 6
+          },
+          "protectedRampParts": 18,
+          "threeNativeRideRunups": true,
+          "addedColliders": 0,
+          "addedDraws": 0
+        },
+        "ridingFloor": {
+          "originalSurface": "zone_paving_precise_footprint_and_Park_Gate_route",
+          "originalBounds": [
+            -234,
+            0,
+            112,
+            -100,
+            0,
+            234
+          ],
+          "width": 134,
+          "depth": 122,
+          "visualScope": "west/north apron, procedural stone and sandy verge",
+          "addedVaryings": 0,
+          "sceneryOnly": true
+        },
+        "mainSpringRemains": true
+      }
+    },
+    {
+      "seat": "arrival",
+      "on": true,
+      "recipe": {
+        "key": "arrival",
+        "draws": 212,
+        "triangles": 708210,
+        "courts": {
+          "sceneryOnly": true,
+          "unchangedNativeRidingFloor": true,
+          "allThreeRunupsRetained": true,
+          "governedTrialMeshes": 52,
+          "courts": [
+            {
+              "id": "north registration court",
+              "center": [
+                -128.5,
+                0.005,
+                117.5
+              ],
+              "seatedNativeFootprintPoints": 25,
+              "spanMeters": 8.9,
+              "openingClear": true
+            },
+            {
+              "id": "south viewing gallery",
+              "center": [
+                -135.8,
+                0.005,
+                163.5
+              ],
+              "seatedNativeFootprintPoints": 25,
+              "spanMeters": 9.8,
+              "openingClear": true
+            },
+            {
+              "id": "west repair shelter",
+              "center": [
+                -170.7,
+                0.005,
+                119.2
+              ],
+              "seatedNativeFootprintPoints": 25,
+              "spanMeters": 7,
+              "openingClear": true
+            }
+          ],
+          "roofPanels": 1305,
+          "sealedViewFromAboveAndBelow": true,
+          "seatSteps": 180,
+          "drawBatches": 4,
+          "addedColliders": 0
+        },
+        "lanes": {
+          "sceneryOnly": true,
+          "nativeTravelGeometryUnchanged": true,
+          "originalYardWidth": 134,
+          "originalYardDepth": 122,
+          "finishedRoles": {
+            "surface": 1,
+            "track": 12,
+            "mark": 6,
+            "enamel": 6
+          },
+          "protectedRampParts": 18,
+          "threeNativeRideRunups": true,
+          "addedColliders": 0,
+          "addedDraws": 0
+        },
+        "ridingFloor": {
+          "originalSurface": "zone_paving_precise_footprint_and_Park_Gate_route",
+          "originalBounds": [
+            -234,
+            0,
+            112,
+            -100,
+            0,
+            234
+          ],
+          "width": 134,
+          "depth": 122,
+          "visualScope": "west/north apron, procedural stone and sandy verge",
+          "addedVaryings": 0,
+          "sceneryOnly": true
+        },
+        "mainSpringRemains": true
+      }
+    },
+    {
+      "seat": "publicCourt",
+      "on": false,
+      "recipe": {
+        "key": "publicCourt",
+        "draws": 162,
+        "triangles": 482856,
+        "courts": {
+          "sceneryOnly": true,
+          "unchangedNativeRidingFloor": true,
+          "allThreeRunupsRetained": true,
+          "governedTrialMeshes": 52,
+          "courts": [
+            {
+              "id": "north registration court",
+              "center": [
+                -128.5,
+                0.005,
+                117.5
+              ],
+              "seatedNativeFootprintPoints": 25,
+              "spanMeters": 8.9,
+              "openingClear": true
+            },
+            {
+              "id": "south viewing gallery",
+              "center": [
+                -135.8,
+                0.005,
+                163.5
+              ],
+              "seatedNativeFootprintPoints": 25,
+              "spanMeters": 9.8,
+              "openingClear": true
+            },
+            {
+              "id": "west repair shelter",
+              "center": [
+                -170.7,
+                0.005,
+                119.2
+              ],
+              "seatedNativeFootprintPoints": 25,
+              "spanMeters": 7,
+              "openingClear": true
+            }
+          ],
+          "roofPanels": 1305,
+          "sealedViewFromAboveAndBelow": true,
+          "seatSteps": 180,
+          "drawBatches": 4,
+          "addedColliders": 0
+        },
+        "lanes": {
+          "sceneryOnly": true,
+          "nativeTravelGeometryUnchanged": true,
+          "originalYardWidth": 134,
+          "originalYardDepth": 122,
+          "finishedRoles": {
+            "surface": 1,
+            "track": 12,
+            "mark": 6,
+            "enamel": 6
+          },
+          "protectedRampParts": 18,
+          "threeNativeRideRunups": true,
+          "addedColliders": 0,
+          "addedDraws": 0
+        },
+        "ridingFloor": {
+          "originalSurface": "zone_paving_precise_footprint_and_Park_Gate_route",
+          "originalBounds": [
+            -234,
+            0,
+            112,
+            -100,
+            0,
+            234
+          ],
+          "width": 134,
+          "depth": 122,
+          "visualScope": "west/north apron, procedural stone and sandy verge",
+          "addedVaryings": 0,
+          "sceneryOnly": true
+        },
+        "mainSpringRemains": true
+      }
+    },
+    {
+      "seat": "publicCourt",
+      "on": true,
+      "recipe": {
+        "key": "publicCourt",
+        "draws": 170,
+        "triangles": 504420,
+        "courts": {
+          "sceneryOnly": true,
+          "unchangedNativeRidingFloor": true,
+          "allThreeRunupsRetained": true,
+          "governedTrialMeshes": 52,
+          "courts": [
+            {
+              "id": "north registration court",
+              "center": [
+                -128.5,
+                0.005,
+                117.5
+              ],
+              "seatedNativeFootprintPoints": 25,
+              "spanMeters": 8.9,
+              "openingClear": true
+            },
+            {
+              "id": "south viewing gallery",
+              "center": [
+                -135.8,
+                0.005,
+                163.5
+              ],
+              "seatedNativeFootprintPoints": 25,
+              "spanMeters": 9.8,
+              "openingClear": true
+            },
+            {
+              "id": "west repair shelter",
+              "center": [
+                -170.7,
+                0.005,
+                119.2
+              ],
+              "seatedNativeFootprintPoints": 25,
+              "spanMeters": 7,
+              "openingClear": true
+            }
+          ],
+          "roofPanels": 1305,
+          "sealedViewFromAboveAndBelow": true,
+          "seatSteps": 180,
+          "drawBatches": 4,
+          "addedColliders": 0
+        },
+        "lanes": {
+          "sceneryOnly": true,
+          "nativeTravelGeometryUnchanged": true,
+          "originalYardWidth": 134,
+          "originalYardDepth": 122,
+          "finishedRoles": {
+            "surface": 1,
+            "track": 12,
+            "mark": 6,
+            "enamel": 6
+          },
+          "protectedRampParts": 18,
+          "threeNativeRideRunups": true,
+          "addedColliders": 0,
+          "addedDraws": 0
+        },
+        "ridingFloor": {
+          "originalSurface": "zone_paving_precise_footprint_and_Park_Gate_route",
+          "originalBounds": [
+            -234,
+            0,
+            112,
+            -100,
+            0,
+            234
+          ],
+          "width": 134,
+          "depth": 122,
+          "visualScope": "west/north apron, procedural stone and sandy verge",
+          "addedVaryings": 0,
+          "sceneryOnly": true
+        },
+        "mainSpringRemains": true
+      }
+    }
+  ],
+  "errors": [],
+  "sceneryOnly": true,
+  "matchedPixelsOver8RGB": {
+    "springView": 16148,
+    "behindSpring": 75861,
+    "arrival": 153384
+  }
+}

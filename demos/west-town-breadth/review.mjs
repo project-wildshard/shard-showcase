@@ -2372,6 +2372,20 @@ if(rangeSpringCourtApproach)window.rangeSpringCourtReview=(seat,on,time)=>{
  return {...frame,...wardView("Range spring catchcourt",frame.eye,frame.aim,frame.fov),springCourt:rangeSpringCourt.receipt,
    branch:rangeSpringCourtApproach.receipt};
 };
+if(rangeSpringCourtApproach&&hoverYardSurface&&hoverYardEastWorklanes&&hoverYardSpectatorCourts)
+ window.rangeHoverConnectionReview=(seat,on)=>{
+  // Toggle existing weathering and three fixed courts together. The aqueduct
+  // path and working spring stay in place in both halves of the comparison.
+  hoverYardSurface.toggle(on);hoverYardEastWorklanes.toggle(on);hoverYardSpectatorCourts.toggle(on);
+  const climate=(crossZoneShadowAtlas??shardbreakWideLight);climate?.invalidate();
+  const v={behindSpring:[[-97.85,2.44,136.84],[-135.90,3.26,144.21],62],
+    arrival:[[-113.6,1.87,130.32],[-154.34,2.26,143.01],66],
+    publicCourt:[[-125.34,3.2,117.70],[-153.75,2.97,141.55],65]};
+  const q=v[seat];
+  const frame=q?wardView(seat,q[0],q[1],q[2]):window.rangeSpringCourtReview(.88,true,1.0);
+  return {...frame,courts:hoverYardSpectatorCourts.receipt,lanes:hoverYardEastWorklanes.receipt,
+   ridingFloor:hoverYardSurface.receipt,mainSpringRemains:true};
+ };
 const rangeBermCrownWoods=rangeWaterlineWalk&&opt.has("range-berm-crown-woods")?
  buildRangeBermCrownWoods(scene,base):null;
 if(rangeBermCrownWoods)window.rangeBermCrownWoodsReview=(progress,on,aim=null)=>{
