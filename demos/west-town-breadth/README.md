@@ -3411,3 +3411,6 @@ Add `&civic-beacon-cistern`. Add moving sheets and reflective shallow water whol
 
 ### Civic court planes
 Add `&civic-court-planes`. Two planted stone courts frame the avenue from the sides, clear of the original walking route and monument.
+
+### Civic court planes
+Add `&civic-cloud-ceiling`. A layered cloud ceiling and separated aerial depth replace the original flat painted sky, without adding a draw call or changing native routes.

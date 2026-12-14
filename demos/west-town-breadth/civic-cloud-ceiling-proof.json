@@ -1,0 +1,34 @@
+{
+  "geometry": {
+    "layerOctaves": 4,
+    "secondaryOctaves": 3,
+    "originalSkyDrawCalls": 1,
+    "newSkyDrawCalls": 0,
+    "sceneryOnly": true,
+    "originalSkyGeometryUnchanged": true,
+    "originalTerrainAndGameplayUnchanged": true,
+    "extraScreenPasses": 0
+  },
+  "browser": {
+    "layerOctaves": 4,
+    "secondaryOctaves": 3,
+    "originalSkyDrawCalls": 1,
+    "newSkyDrawCalls": 0,
+    "sceneryOnly": true,
+    "originalSkyGeometryUnchanged": true,
+    "originalTerrainAndGameplayUnchanged": true,
+    "extraScreenPasses": 0
+  },
+  "routeSamples": 1929,
+  "frames": {
+    "before-civic-cloud-ceiling-civic-clouds-above-roofs.png": "89529bd166a06ae67b56a83b1261f83c6fe96b32e76b8207a55b683c86fe30b2",
+    "after-civic-cloud-ceiling-civic-clouds-above-roofs.png": "05a90a3c33e18f9eab7d0967e289585e612d7ffe1e14fd153d5a107835f41fe3",
+    "before-civic-cloud-ceiling-main-street-and-skyline.png": "f150030b975b76a790800b4ce5974f215bc74b23bc639407ecb3a9ec57d02044",
+    "after-civic-cloud-ceiling-main-street-and-skyline.png": "85af7b241fe330a0ca4e66a98716a71279d39e84c87a6fb2c2119f697a2dd33a"
+  },
+  "comparison": "Same camera and original geometry; only the civic-cloud-ceiling layer is toggled.",
+  "changedPixelsOverThreeRGB": {
+    "civic-clouds-above-roofs": 233059,
+    "main-street-and-skyline": 48292
+  }
+}

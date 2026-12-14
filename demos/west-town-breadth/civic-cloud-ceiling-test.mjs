@@ -1,0 +1,12 @@
+import * as T from 'three';
+import assert from 'node:assert/strict';
+import {buildCivicCloudCeiling} from './civic-cloud-ceiling.mjs';
+const scene=new T.Scene();
+const sky=new T.Mesh(new T.SphereGeometry(280,36,16),new T.ShaderMaterial({vertexShader:'varying vec3 vSkyTown; void main(){vSkyTown=position; gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',side:T.BackSide,depthWrite:false}));
+sky.name='West Town high haze and broken cloud';sky.renderOrder=-100;scene.add(sky);
+const g=sky.geometry,m=sky.material,r=buildCivicCloudCeiling(scene);
+assert(r.receipt.originalSkyGeometryUnchanged&&r.receipt.sceneryOnly);
+assert.equal(r.receipt.extraScreenPasses,0);assert.equal(r.receipt.newSkyDrawCalls,0);
+assert(sky.geometry===g&&sky.material!==m&&sky.renderOrder===-100&&!sky.material.depthWrite);
+r.toggle(false);assert(sky.material===m&&sky.geometry===g);
+console.log(JSON.stringify(r.receipt));
