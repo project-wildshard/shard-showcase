@@ -813,3 +813,15 @@ research capture only; terrain geometry and collision are unchanged.
 ```sh
 node demos/infinite-frontier/capture-frontier-snowdrifts.mjs LOCAL_REVIEW_URL OUTPUT_DIR
 ```
+
+## Animated third-person swimming
+
+V keeps the surveyor visible while crossing open water. The rig
+blends into a swimming stroke, treads upright if you stop, and blends
+back to walking on the bank. It shares the first-person swim
+integrator. The wake uses short, interrupted ripples.
+
+```sh
+node demos/infinite-frontier/frontier-swimmer-rig-test.mjs
+node demos/infinite-frontier/capture-ochre-swimmer-rig.mjs LOCAL_REVIEW_URL OUTPUT_DIR
+```

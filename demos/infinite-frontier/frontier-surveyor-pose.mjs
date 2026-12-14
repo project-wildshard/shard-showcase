@@ -18,3 +18,14 @@ export function surveyorPose(pace,t,yaw,air=false,fast=false){
 export function viewFor(mode,{tunnel=false,sail=false,skiff=false}={}){
  return mode==='third'&&!tunnel&&!sail&&!skiff?'third':'first';
 }
+
+// A horizontal travelling pose, with an alternating flutter kick. Stationary
+// swimmers shift to upright treading without moving the camera or collider.
+export function surveyorSwimPose(pace,t){
+ const gain=clip(pace/6.6),cycle=t*tau*(.70+.35*gain),kick=t*tau*(1.55+.54*gain);
+ return {gain,cycle,bodyPitch:.22+1.12*gain+Math.cos(cycle)*.070,
+  bob:.038*Math.sin(cycle*2)+.022*Math.cos(cycle),flutter:Math.sin(kick)*(.14+.29*gain),
+  sweep:(.31+.93*gain)*(.54+.46*Math.sin(cycle)),
+  reach:(.51+1.11*gain)*(.63+.37*Math.cos(cycle)),
+  bend:.54+.48*Math.sin(cycle-.98),headTilt:-.26-.84*gain};
+}

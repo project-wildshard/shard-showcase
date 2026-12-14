@@ -1,6 +1,6 @@
 import * as T from 'three';
-import {hash,SEED} from './world.mjs';
-import {surveyorPose} from './frontier-surveyor-pose.mjs';
+import {hash,SEED,WATER} from './world.mjs';
+import {surveyorPose,surveyorSwimPose} from './frontier-surveyor-pose.mjs';
 const V=(x,y,z)=>new T.Vector3(x,y,z),C=c=>new T.Color(c),TAU=Math.PI*2;
 const top=[C('#56675c'),C('#4a5a50'),C('#777d61'),C('#9a8b68')];
 const leather=[C('#593d2e'),C('#6d513b'),C('#795c41'),C('#43382f')];
@@ -163,7 +163,11 @@ export function makeFrontierSurveyor(){
  }
  mesh.updateMatrixWorld(true);mesh.bind(new T.Skeleton(bones));mesh.normalizeSkinWeights();mesh.frustumCulled=false;mesh.castShadow=true;mesh.receiveShadow=true;
  let last;
- function tick(state,t,dt,speed,fast){
+ mesh.rotation.order='YXZ';
+ let swimBlend=0;
+ function tick(state,t,dt,speed,fast,swimming=false){
+  swimBlend+=((swimming?1:0)-swimBlend)*Math.min(1,dt*9);
+
   const air=Math.abs(state.vy??0)>.72,pose=surveyorPose(speed,t,state.yaw,air,fast);
   mesh.position.set(state.x,state.y,state.z);mesh.rotation.y=state.yaw;
   root.position.y=pose.breathe+Math.abs(pose.sine)*.029*pose.gain;
@@ -178,7 +182,26 @@ export function makeFrontierSurveyor(){
    bones[leg+1].rotation.x=Math.max(0,sign*pose.kneePhase)*pose.kneeLift+pose.hop*.56;
    bones[leg+2].rotation.x=-.24*(bones[leg].rotation.x+bones[leg+1].rotation.x);
   }
-  last={gain:pose.gain,cycle:pose.cycle,faceYaw:pose.faceYaw,air};
+
+  const wet=swimBlend,w=surveyorSwimPose(speed,t);
+  mesh.rotation.x=L(0,w.bodyPitch,wet);
+  mesh.position.y=L(mesh.position.y,WATER-.54+w.bob+w.gain*.35,wet);
+  root.position.y=L(root.position.y,0,wet);
+  spine.rotation.x=L(spine.rotation.x,-.025+.09*Math.sin(w.cycle),wet);
+  neck.rotation.x=L(neck.rotation.x,w.headTilt*.32,wet);
+  head.rotation.x=L(0,w.headTilt*.68,wet);
+  cloak.rotation.x=L(cloak.rotation.x,-.16+.12*Math.sin(w.cycle-.3),wet);
+  for(let i=0;i<2;i++){
+   const sign=i?1:-1,arm=5+i*3,leg=11+i*3;
+   bones[arm].rotation.x=L(bones[arm].rotation.x,-w.reach,wet);
+   bones[arm].rotation.z=L(bones[arm].rotation.z,sign*w.sweep,wet);
+   bones[arm+1].rotation.x=L(bones[arm+1].rotation.x,-w.bend,wet);
+   bones[leg].rotation.x=L(bones[leg].rotation.x,sign*w.flutter,wet);
+   bones[leg+1].rotation.x=L(bones[leg+1].rotation.x,Math.max(0,w.flutter*sign)*.47+.11,wet);
+   bones[leg+2].rotation.x=L(bones[leg+2].rotation.x,.31,wet);
+  }
+  last={gain:pose.gain,cycle:pose.cycle,faceYaw:pose.faceYaw,air,swimming,swimBlend:wet,bodyPitch:mesh.rotation.x,stroke:w.cycle};
+
  }
  return {root:mesh,tick,state:()=>last??null,bones:bones.length};
 }

@@ -270,8 +270,11 @@ const water=new T.Mesh(new T.PlaneGeometry(TILE*13,TILE*13).rotateX(-Math.PI/2),
   float along=dot(off,swimmer.zw),across=dot(off,vec2(swimmer.w,-swimmer.z));
   float tail=clamp(-along,0.,10.),width=.65+tail*.66;
   float fade=(1.-smoothstep(5.,12.,tail))*(1.-smoothstep(.4,1.2,along))*exp(-abs(across)/(width+.21));
-  float wake=smoothstep(.62,.99,sin(across*4.11-along*.49-clock*5.17));
-  rgb+=vec3(.068,.119,.126)*fade*wake*swimWake*.66;
+  float sideR=abs(across);
+  float rip=.65*sin(along*1.62+sideR*5.8-clock*4.9)+.23*sin(across*17.8+along*11.3-clock*12.6);
+  float arms=smoothstep(.32,.72,rip)*exp(-pow((sideR-.53-tail*.23)/( .23+.13*tail),2.));
+  float foam=arms*(.41+.59*pow(max(.03,sin(across*36.7+along*7.2+clock*9.8)),2.));
+  rgb+=vec3(.15,.22,.21)*fade*foam*swimWake*.66;
  }
  if(mirrorActive>.001){
   vec4 q=mirrorProject*vec4(surf,1.);
@@ -558,7 +561,6 @@ function stream(force=false){
  }
 }
 function followViewMode(){
- if(swimming)return 'first';
  return viewFor(viewMode,{tunnel:inIceGallery(state),sail:flying,skiff:aboard});
 }
 function look(){
@@ -573,16 +575,17 @@ function look(){
    camera.lookAt(state.x-offset.x,state.y+1.18,state.z-offset.y);
    sky.position.copy(camera.position);return;
   }
-  const u=Math.sin(y),v=Math.cos(y),d=5.77,side=.67;
+  const u=Math.sin(y),v=Math.cos(y),d=swimming?3.74:5.77,side=swimming?2.20:.67;
   let range=d;
   for(let q=1;q<d;q+=.56){
    const ground=groundAtWalk(state.x-u*q+v*side,state.z-v*q-u*side);
    if(ground>state.y+2.12+q*.13){range=Math.max(.86,q-.52);break;}
   }
   const X=state.x-u*range+v*side,Z=state.z-v*range-u*side;
-  const ascent=state.y+2.83+Math.min(1.9,-p*2.3),Y=Math.max(ascent,groundAtWalk(X,Z)+.65);
+  const ascent=swimming?WATER+1.83+Math.min(1.6,-p*1.8):state.y+2.83+Math.min(1.9,-p*2.3),Y=Math.max(ascent,groundAtWalk(X,Z)+.65);
   camera.position.set(X-offset.x,Y,Z-offset.y);
-  camera.lookAt(state.x-offset.x+u*5.48,state.y+1.53+Math.sin(p)*14.7,state.z-offset.y+v*5.48);
+  const aim=swimming?1.47:5.48;
+  camera.lookAt(state.x-offset.x+u*aim,(swimming?WATER+.25:state.y+1.53)+Math.sin(p)*(swimming?8.4:14.7),state.z-offset.y+v*aim);
   sky.position.copy(camera.position);return;
  }else camera.position.set(state.x-offset.x,state.y+1.72,state.z-offset.y);
  camera.lookAt(camera.position.x+Math.sin(y)*Math.cos(p),camera.position.y+Math.sin(p),camera.position.z+Math.cos(y)*Math.cos(p));
@@ -831,7 +834,7 @@ function frame(now){
  surveyorSpeed+= (stepSpeed-surveyorSpeed)*Math.min(1,dt*7.2);
  if(surveyor){
   surveyor.root.visible=followViewMode()==='third';
-  if(surveyor.root.visible)surveyor.tick(state,t,dt,surveyorSpeed,hardRun);
+  if(surveyor.root.visible)surveyor.tick(state,t,dt,surveyorSpeed,hardRun,swimming);
  }
  stream();look();atlas.update();
  if(!legacyWeather){

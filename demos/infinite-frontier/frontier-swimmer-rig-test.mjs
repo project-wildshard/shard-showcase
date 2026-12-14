@@ -1,0 +1,18 @@
+import assert from 'node:assert/strict';
+import {makeFrontierSurveyor} from './frontier-surveyor.mjs';
+import {surveyorSwimPose} from './frontier-surveyor-pose.mjs';
+const p={x:-1180,y:5.83,z:19450,yaw:Math.PI/2,vy:0};
+const g=makeFrontierSurveyor(),r=g.root;
+for(let i=0;i<42;i++)g.tick(p,i*.04,.04,7.6,false,true);
+const a=g.state(),j=r.skeleton.bones[5].rotation.x;
+g.tick(p,1.94,.04,9,false,true);
+const b=g.state();
+assert(a.swimBlend>.98&&b.bodyPitch>1.23&&b.stroke>a.stroke);
+assert(Math.abs(r.skeleton.bones[5].rotation.x-j)>.1);
+assert(Math.abs(r.skeleton.bones[11].rotation.x-r.skeleton.bones[14].rotation.x)>.12);
+assert.equal(r.position.x,p.x);assert.equal(r.position.z,p.z);
+const idle=surveyorSwimPose(0,2.9),swim=surveyorSwimPose(9,2.9);
+assert(idle.bodyPitch<.30&&swim.bodyPitch>1.22);
+for(let i=0;i<42;i++)g.tick(p,2+i*.04,.04,0,false,false);
+assert(g.state().swimBlend<.001);
+console.log(JSON.stringify({weightedSkeletonBones:g.bones,animatedLimbMotion:true,treadsAtIdle:true,walkBlendRestored:true}));
