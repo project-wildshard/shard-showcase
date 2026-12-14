@@ -1253,3 +1253,11 @@ Smoothing is constrained by the angle between joined rock surfaces. It softens t
 ```sh
 node demos/infinite-frontier/capture-frontier-rock-normals.mjs LOCAL_REVIEW_URL OUTPUT_DIR
 ```
+
+## Cinder kiln quarter
+
+Two open vaulted arcades and four clay kilns extend the Cinder settlement behind the original market. Timber supports and ledges match the native ground; the route through the central aisle remains walkable.
+
+```sh
+node demos/infinite-frontier/capture-cinder-kiln-quarter.mjs LOCAL_REVIEW_URL OUTPUT_DIR
+```
