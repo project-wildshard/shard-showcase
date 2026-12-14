@@ -1,0 +1,17 @@
+import assert from 'node:assert/strict';
+import * as T from 'three';
+import {buildRangeWindbreakElms} from './range-windbreak-elms.mjs';
+const scene=new T.Scene(),base=new T.Group();scene.add(base);
+const ground=new T.Mesh(new T.BoxGeometry(250,.7,230));ground.name='WIP_precinct_ground';base.add(ground);
+const sign=new T.Mesh(new T.BoxGeometry(.8,1.5,.6));sign.name='Original Garden path sign';sign.position.set(-22.5,.75,77.8);base.add(sign);
+const g=ground.geometry;
+const a=buildRangeWindbreakElms(scene,base,()=>0);
+assert.equal(a.receipt.trees.length,3);assert.equal(a.receipt.drawBatches,2);assert.equal(a.receipt.newColliders,0);assert.equal(ground.geometry,g);
+assert.notDeepEqual(a.receipt.trees[0].seat,[-22.5,0,77.8]);
+assert(a.receipt.leafCount>=7500&&a.receipt.roots>=20&&a.receipt.branches===225);
+assert(a.receipt.trees.every(({seat,plannedRadius})=>Math.abs(seat[0]+36)>plannedRadius+6.5));
+const root=scene.getObjectByName('Range Common · wind-split field elms');
+assert(root?.visible&&root.children.length===2);
+for(const m of root.children)for(const n of m.geometry.attributes.position.array)assert(Number.isFinite(n));
+a.toggle(false);assert(!root.visible&&base.children.includes(sign));a.toggle(true);assert(root.visible);
+console.log(JSON.stringify(a.receipt));

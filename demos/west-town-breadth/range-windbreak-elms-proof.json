@@ -1,0 +1,121 @@
+{
+  "scope": "Matched same-camera, same-runtime aesthetic preview; no deployed version.",
+  "geometry": {
+    "sceneryOnly": true,
+    "preservedTerrain": true,
+    "newColliders": 0,
+    "drawBatches": 2,
+    "trees": [
+      {
+        "rootSprays": 8,
+        "kind": "amber field elm",
+        "seat": [
+          -22.5,
+          0,
+          82.6
+        ],
+        "originalRootSamples": 10,
+        "height": 9.65,
+        "plannedRadius": 5.07
+      },
+      {
+        "rootSprays": 8,
+        "kind": "silver fastigiate elm",
+        "seat": [
+          -49.5,
+          0,
+          82.6
+        ],
+        "originalRootSamples": 10,
+        "height": 7.4,
+        "plannedRadius": 3.47
+      },
+      {
+        "rootSprays": 8,
+        "kind": "young copper common elm",
+        "seat": [
+          -16.5,
+          0,
+          98.6
+        ],
+        "originalRootSamples": 10,
+        "height": 6.18,
+        "plannedRadius": 3.36
+      }
+    ],
+    "branches": 225,
+    "roots": 24,
+    "leafCount": 7503
+  },
+  "browser": {
+    "sceneryOnly": true,
+    "preservedTerrain": true,
+    "newColliders": 0,
+    "drawBatches": 2,
+    "trees": [
+      {
+        "rootSprays": 8,
+        "kind": "amber field elm",
+        "seat": [
+          -22.5,
+          0.01200000010430824,
+          77.8
+        ],
+        "originalRootSamples": 10,
+        "height": 9.65,
+        "plannedRadius": 5.07
+      },
+      {
+        "rootSprays": 7,
+        "kind": "silver fastigiate elm",
+        "seat": [
+          -49.5,
+          0.012000000104308017,
+          82.6
+        ],
+        "originalRootSamples": 10,
+        "height": 7.4,
+        "plannedRadius": 3.47
+      },
+      {
+        "rootSprays": 8,
+        "kind": "young copper common elm",
+        "seat": [
+          -16.5,
+          0.012000000104308017,
+          98.6
+        ],
+        "originalRootSamples": 10,
+        "height": 6.18,
+        "plannedRadius": 3.36
+      }
+    ],
+    "branches": 225,
+    "roots": 23,
+    "leafCount": 7503
+  },
+  "nativeRouteSamples": 1929,
+  "nativeSamplesChanged": false,
+  "frames": {
+    "from-watercourt.png": {
+      "before": "29fec9575a04cc36ad8f2346c4148f4cc2afb1a05a4b1e1d9a7641ae63f27cbb",
+      "after": "d4ba6978eb3d8f95addac991c15dc51dbebd35542cafd1e7ada47c3531a16447",
+      "changedPixelsOverSixRGB": 7563
+    },
+    "range-outlook.png": {
+      "before": "55bd1f7a926be2fa5a98619f0e6e552fce41c05d20e7017b96bb501501a95263",
+      "after": "af7331bf9351699044bf7d520654f626b4fdf0add782152107e8a8dd3660de6d",
+      "changedPixelsOverSixRGB": 12636
+    },
+    "range-shoulder.png": {
+      "before": "a8d77b63563250f8d26607b6d666c86a4367cc68453b87052fb132e9fcfa8804",
+      "after": "c4392d00e291b231bece6af40759c9b7b4e21b847a9967ace677d948935290f2",
+      "changedPixelsOverSixRGB": 35727
+    },
+    "toward-town.png": {
+      "before": "0e3c91f9fd632d1599bbd1a8fc779c9b3a0c20a82f9b173214fd19cd5640dc94",
+      "after": "a2f3994215a3997579ae3881291395ea7aedacaa9c21184bc7ca66b6c6e3fabc",
+      "changedPixelsOverSixRGB": 40
+    }
+  }
+}

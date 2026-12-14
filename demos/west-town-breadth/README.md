@@ -3467,3 +3467,6 @@ Add `&shardbreak-dolomite` alongside `&cliff-cistern`. Layered stone and two run
 
 ### Shardbreak gallery connectors
 Add `&shardbreak-keepers-stairs` alongside `&cliff-cistern`. Ninety-two treads join the two gallery pairs around the two spillways on their original rock bearings. This is scenery only; the upper stairs do not add a playable route.
+
+### Range Common field elms
+Add `&range-windbreak-elms` to the joined review. Three wind-split elms give the open common identifiable silhouettes beyond the arch. Ten bearing samples per tree, seven or eight formed roots, and unchanged native routes and gardening assets.
