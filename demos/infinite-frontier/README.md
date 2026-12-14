@@ -864,3 +864,16 @@ verify the geometry at native terrain heights.
 node demos/infinite-frontier/russet-escarpment-test.mjs
 node demos/infinite-frontier/capture-russet-escarpment.mjs LOCAL_REVIEW_URL OUTPUT_DIR
 ```
+
+## Far-country shadow centering
+
+The shadow camera follows a snapped position near the player in the
+outer world. It no longer stays over the original crossing when
+walking tens of kilometres away. Russet’s own side lighting uses a
+separate daylight palette. The exact camera comparison isolates the
+shadow change before showing the local daylight grade.
+
+```sh
+node demos/infinite-frontier/frontier-shadow-centering-test.mjs
+node demos/infinite-frontier/capture-frontier-outer-shadow.mjs LOCAL_REVIEW_URL OUTPUT_DIR
+```

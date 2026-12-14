@@ -1,3 +1,4 @@
+import {canFollowShadow,shadowSeat,russetLightStrength} from './frontier-shadow-centering.mjs';
 import {russetEscarpmentSeat} from './russet-escarpment-entry.mjs';
 import {coatRussetEscarpment} from './russet-escarpment-look.mjs';
 import {marketRoad,roadReviewEntry} from './frontier-market-road.mjs';
@@ -412,6 +413,21 @@ let threadTime=0,airSurvey=false,blueHour=locationOptions.get('skyTime')==='blue
 
 const footHeight=(x,z)=>canopyFloor(x,z,skyLandingFor(x,z,threadGround(x,z,springFloor(x,z,windLiftY(x,z,iceFloorFor(x,z,cairnDeck(x,z,meridianDeck(x,z,rookeryDeckAt(x,z,quaySurface(x,z,rampY(x,z))))),currentWalkY),currentWalkY,windLift.h)),threadTime),currentWalkY));
 let state={...entry,y:footHeight(entry.x,entry.z),vy:0},seen=new Set(),originChanges=0,newChunks=0,gone=0,zone='',active=false,flying=false,aboard=false,swimming=false,drag,last=0,t=0;
+let shadowAnchorKey=null,shadowTargetDistance=0;
+const shadowVector=new T.Vector3();
+function centerOuterShadow(force=false){
+ if(locationOptions.get('shadows')==='legacy'||!canFollowShadow(state.x,state.z)){
+  shadowTargetDistance=Math.hypot(state.x-offset.x-sun.target.position.x,state.z-offset.y-sun.target.position.z);
+  return;
+ }
+ const target=shadowSeat(state.x,state.y,state.z);
+ shadowTargetDistance=Math.hypot(state.x-target.x,state.z-target.z);
+ if(!force&&target.key===shadowAnchorKey)return;
+ shadowAnchorKey=target.key;shadowVector.copy(sun.position).sub(sun.target.position);
+ sun.target.position.set(target.x-offset.x,target.y,target.z-offset.y);
+ sun.position.copy(sun.target.position).add(shadowVector);
+ renderer.shadowMap.needsUpdate=true;
+}
 function stream(force=false){
  const aerial=aerialSurveyBudget(airSurvey,flying,flying?state.y-rampY(state.x,state.z):0,locationOptions.get('aerial')!=='legacy');
  const p=windowPlan(state.x,state.z,aerial),k=p.cx+':'+p.cz;
@@ -511,6 +527,7 @@ function stream(force=false){
  water.material.uniforms.fogColor.value.copy(scene.fog.color);
  if(coastal>.005&&!water.material.uniforms.soundings.value)water.material.uniforms.soundings.value=buildBlackglassSoundings();
  const ochreLight=ochreFoldWeight(state.x,state.z)>.52;
+ const russet=locationOptions.get('russetLight')==='neutral'?0:russetLightStrength(state.x,state.z);
  if(ochreLight){
   sun.target.position.set(state.x-offset.x,state.y,state.z-offset.y);
   scene.fog.density=.00040;
@@ -549,6 +566,12 @@ function stream(force=false){
   scene.fog.density=.00066;
   sun.color.set('#ffe5b8');
  }
+ if(russet>.002&&!(blueHour&&!legacyWeather)){
+  sun.color.lerp(new T.Color('#ffcb99'),russet*.88);sun.intensity+=russet*.25;
+  skyFill.color.lerp(new T.Color('#a1bddc'),russet*.76);
+  skyFill.groundColor.lerp(new T.Color('#836254'),russet*.71);
+  skyFill.intensity-=russet*.74;scene.fog.density-=russet*.00023;
+ }
  if(blueHour&&!legacyWeather){
   sun.target.position.set(state.x-offset.x,state.y,state.z-offset.y);
   sun.color.set('#a8bbff');sun.intensity=1.36;
@@ -557,10 +580,17 @@ function stream(force=false){
   scene.fog.density=.00055;
  }
  sun.position.copy(sun.target.position).add(blueHour&&!legacyWeather?new T.Vector3(-225,195,128):ochreLight?new T.Vector3(-267,155,282):new T.Vector3(-322-55*golden,268-164*golden,-268+9*golden));
+ shadowAnchorKey=null;
+ if(russet>.002&&!(blueHour&&!legacyWeather)){
+  const direction=sun.position.clone().sub(sun.target.position);
+  direction.lerp(new T.Vector3(352,154,105),russet);sun.position.copy(sun.target.position).add(direction);
+ }
+ sun.shadow.normalBias=canFollowShadow(state.x,state.z)?.12:.26;
+ centerOuterShadow(true);
  if(!legacyWeather){
   weatherDirection.copy(sun.position).sub(sun.target.position);
   const r=skyRange<1350&&state.y>192?'Skyshard Reach':climate(state.x,state.z).name;
-  const palette=weatherFor(r,{coast:coastal>.32,lateCoast,oasis:oasis>.32,fold:foldRange<860,rift:rift>.2,fen:fen>.2,desert:windRange<840,blueHour});
+  const palette=weatherFor(r,{coast:coastal>.32,lateCoast,oasis:oasis>.32,fold:foldRange<860,rift:rift>.2,fen:fen>.2,desert:windRange<840,blueHour,russet:russet>.57});
   weatherSky.setLook(palette,weatherDirection);
  }
  renderer.shadowMap.needsUpdate=true;
@@ -873,7 +903,7 @@ function frame(now){
   surveyor.root.visible=followViewMode()==='third';
   if(surveyor.root.visible)surveyor.tick(state,t,dt,surveyorSpeed,hardRun,swimming);
  }
- stream();look();atlas.update();
+ stream();centerOuterShadow();look();atlas.update();
  if(!legacyWeather){
   weatherSky.frame(t,camera,graphics.state().shadowSide===512);
   scene.fog.color.copy(weatherSky.fog());
@@ -968,7 +998,7 @@ if(!legacyWeather){
  water.material.uniforms.fogColor.value.copy(weatherSky.fog());water.material.uniforms.skyReflection.value.copy(weatherSky.reflection());
 }
 updateHorizon();updateWaterMirror();renderer.render(scene,camera);
-window.frontierState=()=>({player:{...state},marketExchange:marketExchange?{...marketExchange.receipt,id:marketExchange.site.id,name:marketExchange.site.name,site:marketExchange.site,recorded:marketNotebook.has(marketExchange.site.id),relative:marketLocal(marketExchange.site,state.x,state.z)}:null,marketNotebook:marketNotebook.size,marketRoad:roadMarkers?.receipt??null,migration:migration?.status()??null,cypress:cypressGrove?.root.visible?cypressGrove.receipt:null,canopyWalk:canopyWalk?.root.visible?{...canopyWalk.receipt,open:reedwaterBlindOpen,blindLift:canopyWalk.blind(),byBlind:nearCanopyBlind(state.x,state.z,state.y)}:null,waterMirror:waterMirror.status(),terrainLatticeCache:latticeHeightStats(),airTravelBudget:airSurvey,drawnTerrainVertices:[...tiles.values()].reduce((a,q)=>a+q.mesh.geometry.attributes.position.count,0),siltworks:siltWheel?.root.visible?{...siltWheel.receipt,working:siltActive,wheelAngle:siltWheel.angle(),canTurn:nearSiltTurn(state.x,state.z)}:null,caravan:caravan?.root.visible?{...caravan.receipt,length:caravanLength,progress:caravanCurrent,nearest:caravanNearest(state.x,state.z)}:null,horizon:horizonField.receipt(),fieldSurvey:fieldSite?{...fieldSite.site,canRecord:canSurvey(fieldSite.site,state.x,state.z,state.y),recorded:recordedSurvey.has(fieldSite.site.id)}:null,surveyedFieldCount:recordedSurvey.size,whitecrown:thermalGully?.root.visible?{...thermalGully.receipt,canRecord:nearThermalSurvey(state.x,state.z)}:null,skyshard:skyReach?.root.visible?{...skyReach.receipt,onSkyDeck:skyDeckAt(state.x,state.z,state.y),recorded:skyRecorded,nearMark:nearSkyMark(state.x,state.z,state.y)}:null,view:followViewMode(),surveyor:surveyor?.root.visible?{bones:surveyor.bones,pose:surveyor.state()}:null,weather:legacyWeather?'legacy':weatherSky.current().id,blueHour,graphics:{...graphics.state(),drawingBuffer:[renderer.domElement.width,renderer.domElement.height]},expeditions:journeyLog.state(),region:climate(state.x,state.z).name,active,travelMode:aboard?'skiff':flying?'survey sail':swimming?'swimming':'walking',boatCanBoard:active&&!flying&&!aboard&&nearBerth(),boatCanMoor:active&&aboard&&moorable(),boatBerth:dockedAtCairn?cairnPort:berth,dockedAtCairn,cairnRecorded,cairn:cairnWatch?.receipt??null,cairnMoorable:aboard&&atCairnMooring(),rainwoodTrail:rainwoodMarks?.root.visible?{...rainwoodMarks.receipt,length:trailMetres,progress:trailProgress,nearest:nearestRainwoodTrail(state.x,state.z)}:null,threadbridge:threadbridge?.root.visible?{...threadbridge.receipt,onDeck:threadIsOccupied(state),motionClock:threadTime}:null,springCourt:springCourt?.root.visible?{...springCourt.receipt,on:springOn,fill:springCourt.spring.state(),nearWheel:nearSpringWheel(state.x,state.z,state.y)}:null,windGarden:coralGarden?.root.visible?{h:windLift.h,velocity:windLift.v,target:windTarget,canTurn:canTurnLift(state.x,state.z,state.y,windLift.h),onSkyDeck:onSkyDeck(state.x,state.z,state.y),...coralGarden.receipt}:null,iceGallery:iceCave?.root.visible?{inside:inIceGallery(state),local:iceLocal(state.x,state.z),...iceCave.receipt,...highfoldStorm.receipt}:null,rookeryGateOpen:rookeryOpen,rookeryGateClear:!!rookery?.gate.clear,rookery:rookery?.receipt??null,reedwaterFlock:reedFlock?.root.visible?reedFlock.state():null,meridianAligned,meridianCourt:astrarium?.receipt??null,atlas:{open:atlas.isOpen(),ready:atlas.mapReady(),span:atlas.span(),target:atlas.target()},liveChunks:tiles.size,residentSpanMetres:11*TILE,rootedTrees:[...tiles.values()].reduce((a,v)=>a+v.woodland.total,0),brasswaterHerd:oryxHerd?.root.visible?oryxHerd.state():null,brasswaterPalms:[...tiles.values()].reduce((a,v)=>a+(v.palms?.total??0),0),fogrootTrees:[...tiles.values()].reduce((a,v)=>a+(v.forest?.total??0),0),fogrootFerns:[...tiles.values()].reduce((a,v)=>a+(v.understory?.count??0),0),saltMeadow:[...tiles.values()].reduce((a,v)=>a.map((n,i)=>n+(v.saline?.counts[i]??0)),[0,0,0,0]),vegetationTufts:[...tiles.values()].reduce((a,v)=>a+(v.detail?.tufts??0),0),formations:[...tiles.values()].reduce((a,v)=>{a.hoodoos+=v.forms?.hoodoos??0;a.moraines+=v.forms?.moraines??0;a.karst+=v.forms?.karst??0;return a;},{hoodoos:0,moraines:0,karst:0}),
+window.frontierState=()=>({player:{...state},shadowAnchor:{key:shadowAnchorKey,distance:shadowTargetDistance},marketExchange:marketExchange?{...marketExchange.receipt,id:marketExchange.site.id,name:marketExchange.site.name,site:marketExchange.site,recorded:marketNotebook.has(marketExchange.site.id),relative:marketLocal(marketExchange.site,state.x,state.z)}:null,marketNotebook:marketNotebook.size,marketRoad:roadMarkers?.receipt??null,migration:migration?.status()??null,cypress:cypressGrove?.root.visible?cypressGrove.receipt:null,canopyWalk:canopyWalk?.root.visible?{...canopyWalk.receipt,open:reedwaterBlindOpen,blindLift:canopyWalk.blind(),byBlind:nearCanopyBlind(state.x,state.z,state.y)}:null,waterMirror:waterMirror.status(),terrainLatticeCache:latticeHeightStats(),airTravelBudget:airSurvey,drawnTerrainVertices:[...tiles.values()].reduce((a,q)=>a+q.mesh.geometry.attributes.position.count,0),siltworks:siltWheel?.root.visible?{...siltWheel.receipt,working:siltActive,wheelAngle:siltWheel.angle(),canTurn:nearSiltTurn(state.x,state.z)}:null,caravan:caravan?.root.visible?{...caravan.receipt,length:caravanLength,progress:caravanCurrent,nearest:caravanNearest(state.x,state.z)}:null,horizon:horizonField.receipt(),fieldSurvey:fieldSite?{...fieldSite.site,canRecord:canSurvey(fieldSite.site,state.x,state.z,state.y),recorded:recordedSurvey.has(fieldSite.site.id)}:null,surveyedFieldCount:recordedSurvey.size,whitecrown:thermalGully?.root.visible?{...thermalGully.receipt,canRecord:nearThermalSurvey(state.x,state.z)}:null,skyshard:skyReach?.root.visible?{...skyReach.receipt,onSkyDeck:skyDeckAt(state.x,state.z,state.y),recorded:skyRecorded,nearMark:nearSkyMark(state.x,state.z,state.y)}:null,view:followViewMode(),surveyor:surveyor?.root.visible?{bones:surveyor.bones,pose:surveyor.state()}:null,weather:legacyWeather?'legacy':weatherSky.current().id,blueHour,graphics:{...graphics.state(),drawingBuffer:[renderer.domElement.width,renderer.domElement.height]},expeditions:journeyLog.state(),region:climate(state.x,state.z).name,active,travelMode:aboard?'skiff':flying?'survey sail':swimming?'swimming':'walking',boatCanBoard:active&&!flying&&!aboard&&nearBerth(),boatCanMoor:active&&aboard&&moorable(),boatBerth:dockedAtCairn?cairnPort:berth,dockedAtCairn,cairnRecorded,cairn:cairnWatch?.receipt??null,cairnMoorable:aboard&&atCairnMooring(),rainwoodTrail:rainwoodMarks?.root.visible?{...rainwoodMarks.receipt,length:trailMetres,progress:trailProgress,nearest:nearestRainwoodTrail(state.x,state.z)}:null,threadbridge:threadbridge?.root.visible?{...threadbridge.receipt,onDeck:threadIsOccupied(state),motionClock:threadTime}:null,springCourt:springCourt?.root.visible?{...springCourt.receipt,on:springOn,fill:springCourt.spring.state(),nearWheel:nearSpringWheel(state.x,state.z,state.y)}:null,windGarden:coralGarden?.root.visible?{h:windLift.h,velocity:windLift.v,target:windTarget,canTurn:canTurnLift(state.x,state.z,state.y,windLift.h),onSkyDeck:onSkyDeck(state.x,state.z,state.y),...coralGarden.receipt}:null,iceGallery:iceCave?.root.visible?{inside:inIceGallery(state),local:iceLocal(state.x,state.z),...iceCave.receipt,...highfoldStorm.receipt}:null,rookeryGateOpen:rookeryOpen,rookeryGateClear:!!rookery?.gate.clear,rookery:rookery?.receipt??null,reedwaterFlock:reedFlock?.root.visible?reedFlock.state():null,meridianAligned,meridianCourt:astrarium?.receipt??null,atlas:{open:atlas.isOpen(),ready:atlas.mapReady(),span:atlas.span(),target:atlas.target()},liveChunks:tiles.size,residentSpanMetres:11*TILE,rootedTrees:[...tiles.values()].reduce((a,v)=>a+v.woodland.total,0),brasswaterHerd:oryxHerd?.root.visible?oryxHerd.state():null,brasswaterPalms:[...tiles.values()].reduce((a,v)=>a+(v.palms?.total??0),0),fogrootTrees:[...tiles.values()].reduce((a,v)=>a+(v.forest?.total??0),0),fogrootFerns:[...tiles.values()].reduce((a,v)=>a+(v.understory?.count??0),0),saltMeadow:[...tiles.values()].reduce((a,v)=>a.map((n,i)=>n+(v.saline?.counts[i]??0)),[0,0,0,0]),vegetationTufts:[...tiles.values()].reduce((a,v)=>a+(v.detail?.tufts??0),0),formations:[...tiles.values()].reduce((a,v)=>{a.hoodoos+=v.forms?.hoodoos??0;a.moraines+=v.forms?.moraines??0;a.karst+=v.forms?.karst??0;return a;},{hoodoos:0,moraines:0,karst:0}),
  signalBurning:signalOn,signalDistance:Math.hypot(state.x-station.x,state.z-station.z),waystationRecorded:discovered,hearthDistance:Math.hypot(state.x-fire.x,state.z-fire.z),outpost:outpost.receipt,cascade:cascade.receipt,entry:mode==='bridgewatch'?'Bridgewatch Hollow':crossing?'West approach to the arches':vista?'Wayfarer overlook':'Original frontier field',landmark:{...wayfarer.receipt,sceneryOnly:false,crossingIntegrated:true},visitedChunks:[...seen],originChanges,origin:[offset.x,offset.y],created:newChunks,disposed:gone,fpsTriangles:renderer.info.render.triangles});
 document.documentElement.dataset.ready='true';
 requestAnimationFrame(frame);
