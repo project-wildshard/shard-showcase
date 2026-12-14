@@ -1129,3 +1129,15 @@ the effect at the same camera location.
 node demos/infinite-frontier/cinder-basin-vapour-test.mjs
 node demos/infinite-frontier/capture-cinder-vapour.mjs LOCAL_REVIEW_URL OUTPUT_DIR
 ```
+
+## Basalt arch on the Cinder trail
+
+A 19.5 m clear arch spans the existing descent. The arch's feet are
+seated independently on native terrain with smaller broken tors around
+them. The controls-only test walks under the opening from two trail
+bends, with no terrain replacement or scripted movement.
+
+```sh
+node demos/infinite-frontier/cinder-fault-arch-test.mjs
+node demos/infinite-frontier/capture-cinder-fault-arch.mjs LOCAL_REVIEW_URL OUTPUT_DIR
+```
