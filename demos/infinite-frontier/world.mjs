@@ -1,0 +1,77 @@
+// All inputs are absolute metre coordinates, independent of scene origin,
+// drawing tessellation and load order. No old town geometry is used.
+export const TILE=256, WATER=7, SEED=9275173, NEAR=32, FAR=16, RADIUS=5;
+export const SPAWN={x:-285,z:-425,yaw:1.02,pitch:-.17};
+export const mix=(a,b,t)=>a+(b-a)*t,clip=(t,a=0,b=1)=>Math.max(a,Math.min(b,t));
+const smooth=(a,b,t)=>{const u=clip((t-a)/(b-a));return u*u*(3-2*u);};
+export function hash(x,z,s=SEED){
+ let h=(Math.imul(x|0,374761393)+Math.imul(z|0,668265263)+Math.imul(s|0,700001))|0;
+ h=Math.imul(h^(h>>>13),1274126177);return ((h^(h>>>16))>>>0)/4294967296;
+}
+export function noise(x,z,seed=SEED){
+ const i=Math.floor(x),k=Math.floor(z),a=smooth(0,1,x-i),b=smooth(0,1,z-k);
+ return mix(mix(hash(i,k,seed),hash(i+1,k,seed),a),mix(hash(i,k+1,seed),hash(i+1,k+1,seed),a),b);
+}
+const fb=(x,z)=>noise(x,z)*.57+noise(x*2.11+31,z*2.11-36,SEED+11)*.27+noise(x*4.65-13,z*4.65+83,SEED+21)*.11+noise(x*9.7,z*9.7,SEED+37)*.05;
+export function riverX(z){return 42+169*Math.sin((z+286)*.0021)+66*Math.sin(z*.0061)+116*(noise(7,z*.00071,SEED+2)-.5);}
+export function land(x,z){
+ const spine=riverX(z),d=Math.abs(x-spine),width=23+15*noise(10,z*.004,SEED+7);
+ const moisture=fb(x*.00081+53,z*.00081-144);
+ const escarp=fb(x*.00157+7,z*.00157+12),hills=fb(x*.0043-34,z*.0043+19);
+ const east=spine+730+371*Math.sin(z*.00128),west=spine-640+201*Math.sin((z+78)*.00142);
+ const belt=Math.max(Math.exp(-((x-east)**2)/245000),Math.exp(-((x-west)**2)/162000));
+ const crag=1-Math.abs(1-2*fb(x*.0031+7,z*.0031+21));
+ const crest=Math.pow(clip(.44*escarp+.56*crag),2.22);
+ const above=8+210*crest*belt+31*hills+11*(noise(x*.013,z*.013)-.5);
+ const levee=smooth(width*.79,width+26,d),low=-3.1+5.1*smooth(4,width,d)+1.2*(noise(x*.012,z*.012)-.5);
+ const bank=5.0*Math.exp(-((d-width-7)**2)/870)*(1-.55*moisture);
+ const y=mix(low,above,levee)+bank;
+ const forest=d>width+15&&d<2100&&y<121&&moisture*.58+fb(x*.007,z*.007)*.42>.424;
+ return {y,d,forest,bank:width,moisture,ridge:belt,crag};
+}
+export const height=(x,z)=>land(x,z).y;
+
+// Odd samples on a fine chunk edge are interpolated between its even
+// samples. At a coarse/fine interface both surfaces thus share the same line.
+export function tileHeight(cx,cz,i,j,n){
+ const x=(cx+i/n)*TILE,z=(cz+j/n)*TILE;
+ if(n===NEAR&&((i===0||i===n)&&j%2===1))return (height(x,z-TILE/n)+height(x,z+TILE/n))/2;
+ if(n===NEAR&&((j===0||j===n)&&i%2===1))return (height(x-TILE/n,z)+height(x+TILE/n,z))/2;
+ return height(x,z);
+}
+export function windowPlan(x,z){
+ const cx=Math.floor(x/TILE),cz=Math.floor(z/TILE),out=[];
+ for(let j=-RADIUS;j<=RADIUS;j++)for(let i=-RADIUS;i<=RADIUS;i++){
+  const ring=Math.max(Math.abs(i),Math.abs(j)),X=cx+i,Z=cz+j;
+  out.push({x:X,z:Z,n:ring<=2?NEAR:FAR,key:X+':'+Z,ring,d:i*i+j*j});
+ }
+ return {cx,cz,tiles:out.sort((a,b)=>a.d-b.d)};
+}
+export function treeSeeds(cx,cz){
+ const output=[];
+ for(let j=0;j<6;j++)for(let i=0;i<6;i++){
+  const X=cx*6+i,Z=cz*6+j;
+  const x=(cx+(i+.08+.84*hash(X,Z,SEED+71))/6)*TILE,z=(cz+(j+.08+.84*hash(X,Z,SEED+72))/6)*TILE;
+  const p=land(x,z),s=3.1+6.2*hash(X,Z,SEED+73);
+  const grade=Math.hypot(height(x+3,z)-p.y,height(x,z+3)-p.y);
+  if(!p.forest||p.y<WATER+3||grade>2.65||hash(X,Z,SEED+74)<.20)continue;
+  output.push({x,z,y:p.y,scale:s,kind:hash(X,Z,SEED+75)>.78?1:0,rot:hash(X,Z,SEED+76)*Math.PI*2});
+ }
+ return output;
+}
+
+export function move(state,input,seconds){
+ const dt=clip(seconds,0,.065),yaw=state.yaw,pitch=state.pitch;
+ let x=state.x,z=state.z,y=state.y,vy=state.vy??0;
+ const top=(a,b)=>Math.max(WATER-.8,height(a,b)),under=top(x,z),grounded=y<=under+.04;
+ const [a,b]=[+input.forward- +input.back,+input.right- +input.left];
+ const n=Math.hypot(a,b)||1,speed=(input.fast?31:9.6)*(height(x,z)<WATER?.44:1);
+ const dx=(Math.sin(yaw)*a+Math.cos(yaw)*b)/n*speed*dt,dz=(Math.cos(yaw)*a-Math.sin(yaw)*b)/n*speed*dt;
+ let g=under;
+ if(top(x+dx,z)-g<=1.12){x+=dx;g=top(x,z);}
+ if(top(x,z+dz)-g<=1.12){z+=dz;g=top(x,z);}
+ if(input.jump&&grounded&&height(x,z)>WATER)vy=5.6;
+ vy-=16.8*dt;y+=vy*dt;
+ if(y<=g){y=g;vy=0;}
+ return {x,z,y,vy,yaw,pitch};
+}
