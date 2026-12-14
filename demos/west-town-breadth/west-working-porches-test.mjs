@@ -26,7 +26,7 @@ const scene=new T.Scene();scene.add(base);
 const lots=JSON.parse(await readFile(new URL('../baseline/town-lots.json',import.meta.url)));
 const route=planWestCivicWatercourse(native,{fromWestGate:true});
 const p=buildWestWorkingPorches(scene,lots,native),r=p.receipt;
-assert(r.sites.length>=3&&r.roofPanels>230&&r.archCount>=7);
+assert(r.sites.length>=3&&r.roofPanels>230&&r.archCount+r.braces>=10);
 assert(r.sites.some(s=>s.wall<0)&&r.sites.some(s=>s.wall>0));
 assert(r.minimumStreetClearance>4.19&&r.originalStreetRetained&&!r.addedCollision);
 assert.deepEqual(route.proof,planWestCivicWatercourse(native,{fromWestGate:true}).proof);

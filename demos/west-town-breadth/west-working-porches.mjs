@@ -8,6 +8,66 @@ const profiles=[
  {lot:4,use:'Joinery sorting porch',side:1,x:-83.30,w:5.48,h:3.02,edge:4.65,depth:1.24,roof:'#775448',metal:'#aa8b5d',beam:'#514335',phase:3}
 ];
 const rand=(a,b)=>{const x=Math.sin(a*37.117+b*59.157+.73)*41491.3;return x-Math.floor(x);};
+function dressWorkBay(d,p,x,y,z,lateral){
+ const oak=C(p.beam),elm=C('#957a55'),iron=C('#4c4d43'),bronze=C('#a88048');
+ const box=(key,xx,Y,zz,w,h,k,color)=>d.box(key,w,h,k,xx,Y,zz,color);
+ const bar=(key,a,b,w,depth,color)=>d.bar(key,a,b,w,depth,color);
+ const zz=z+lateral*.09;
+ if(p.phase===0){
+  for(const [i,w,h,k,dx,dz] of [[0,.68,.46,.46,-.13,0],[1,.43,.32,.37,.28,.012],[2,.53,.31,.39,-.18,.042]]){
+   const yy=y+(i===2?.46:0);
+   box('oak',x+dx,yy+h/2,zz+dz,w,h,k,i===1?oak:elm);
+   for(const side of [-1,1])box('iron',x+dx+side*(w/2-.063),yy+h*.53,zz+dz,.055,h*.96,k+.027,iron);
+   box('oak',x+dx,yy+h-.071,zz+dz-lateral*k*.5,w-.07,.103,.035,oak);
+  }
+  const pulley=new T.TorusGeometry(.149,.047,8,28).translate(x,y+2.40,z);
+  d.add('iron',pulley,bronze,null,.021,31);
+  bar('iron',[x,y+2.52,z],[x,y+2.95,z],.025,.025,iron);
+  const coil=new T.TorusGeometry(.105,.029,7,22).rotateX(Math.PI/2).translate(x+.54,y+.105,zz);
+  d.add('oak',coil,elm,null,.03,41);
+  return 5;
+ }
+ // Work counters are recessed behind the continuous pedestrian clearance.
+ box('oak',x,y+.89,zz,1.06,.109,.61,elm);
+ for(const side of [-1,1]){
+  box('oak',x+side*.40,y+.44,zz,.11,.87,.505,oak);
+  box('oak',x+side*.40,y+.22,zz,.17,.085,.51,oak);
+ }
+ if(p.phase===1){
+  const c=z-lateral*.095,h=y+1.50, span=.37;
+  bar('iron',[x,y+.94,c],[x,h,c],.05,.052,bronze);
+  bar('iron',[x-span,h-.040,c],[x+span,h+.027,c],.036,.039,bronze);
+  for(const side of [-1,1]){
+   const xx=x+side*span,k=h+(side>0?.025:-.04);
+   for(const e of [-1,1])bar('iron',[xx,k,c],[xx+e*.093,y+1.086,c+e*.057],.013,.013,iron);
+   const pan=new T.LatheGeometry([[0,0],[.117,0],[.153,.035],[.161,.059],[.147,.049],[.10,.014],[0,.012]].map(a=>new T.Vector2(...a)),26).translate(xx,y+1.058,c);
+   d.add('iron',pan,bronze,null,.024,95+side);
+  }
+  box('plaster',x+.43,y+.953,zz-.19,.203,.029,.187,C('#c5ae83'));
+  return 4;
+ }
+ if(p.phase===2){
+  const dyes=['#945648','#b0a075','#647f72','#72515d'].map(C);
+  for(let i=0;i<4;i++){
+   const roll=.115+.02*rand(i,12),len=.43+.062*i,zr=zz+lateral*(.202-i*.14);
+   const yy=y+1.00+(i===3?.155:0),xx=x+(i%2-.5)*.39;
+   const tube=new T.CylinderGeometry(roll,roll*.88,len,22).rotateZ(Math.PI/2).translate(xx,yy,zr);
+   d.add('linen',tube,dyes[i],null,.037,p.lot*31+i);
+   for(const side of [-1,1]){
+    const edge=new T.TorusGeometry(roll*.83,.019,6,20).rotateY(Math.PI/2).translate(xx+side*len*.45,yy,zr);
+    d.add('linen',edge,dyes[(i+1)%4],null,.03,79+i);
+   }
+  }
+  return 4;
+ }
+ for(let i=0;i<4;i++){
+  const a=x+(.11*i-.21),h=.84+.139*i;
+  bar('oak',[a,y+.1,zz+lateral*.44],[a+.064,y+h,zz+lateral*.16],.104,.07,elm.clone().multiplyScalar(.78+i*.07));
+ }
+ box('oak',x+.32,y+.973,zz+.054,.34,.084,.275,oak);
+ box('iron',x+.35,y+1.026,zz+.10,.12,.031,.18,iron);
+ return 6;
+}
 export function buildWestWorkingPorches(scene,lots,floorY){
  if(!Array.isArray(lots)||typeof floorY!=='function')throw Error('The native West lots and grade are required');
  scene.updateMatrixWorld(true);
@@ -23,7 +83,7 @@ export function buildWestWorkingPorches(scene,lots,floorY){
   obstacles.push([o,b]);
  });
  const shadow=v=>v.clone().multiplyScalar(.82);
- let roofPanels=0,groundChecks=0,archCount=0,stockCount=0,minPath=Infinity;
+ let roofPanels=0,groundChecks=0,archCount=0,braces=0,stockCount=0,minPath=Infinity;
  for(const p of profiles){
   const lot=lots[p.lot-1],wall=p.side<0?lot?.z1:lot?.z0;
   if(!lot||Math.abs(wall)!==(p.lot===6?7:6)||p.x-p.w/2<lot.x0||p.x+p.w/2>lot.x1)throw Error('Unexpected West working bay datum '+p.use);
@@ -34,7 +94,13 @@ export function buildWestWorkingPorches(scene,lots,floorY){
    if(!Number.isFinite(y)||y<-.08||y>.32)throw Error('Missing original trade floor: '+[x,z,y]);
    return y;
   };
-  const at=(u,v)=>[p.x+u,p.h+.64*v+.18*(1-(u/half)**2)+(p.phase%2?.11:-.04)*Math.sin(v*Math.PI),L(z0,z1,v)];
+  const at=(u,v)=>{
+   const c=Math.min(1,Math.abs(u/half)),d=p.phase;
+   const shape=d===0?.09*(1-c*c)+.70*v:d===1?.31*(1-c**2.1)+.49*v:
+    d===2?.20*(1-c*c)+.56*v-.16*Math.sin(v*Math.PI)+.054*Math.cos(u*8.7)*(1-v)**2:
+    .40*(1-c)+.46*v;
+   return [p.x+u,p.h+shape,L(z0,z1,v)];
+  };
   for(let k=0;k<4;k++){
    const u=L(-half+.23,half-.23,k/3);
    let seat=null;
@@ -62,37 +128,35 @@ export function buildWestWorkingPorches(scene,lots,floorY){
    const n=Math.ceil(p.w/.19),u=L(-half,half,(i+.04)/n),v=L(-half,half,(i+.96)/n);
    const a=j/3,b=(j+1)/3+.017*(j<2),c=[at(u,a),at(v,a),at(v,b),at(u,b)].map(w=>[w[0],w[1]+.023*j,w[2]]);
    const t=roof.clone().lerp(seam,.17*rand(i,j+p.lot)).multiplyScalar(.80+.38*rand(i,j));
-   d.add(p.phase%2?'tile':'iron',surf([...c.flat(),...c.flat()],[0,1,2,0,2,3,4,6,5,4,7,6]),t,null,.037,i*11+p.lot);
-   if(i%3===0)d.bar('iron',c[0],c[3],.019,.020,seam);
+   d.add(['iron','tile','linen','tile'][p.phase],surf([...c.flat(),...c.flat()],[0,1,2,0,2,3,4,6,5,4,7,6]),t,null,.037,i*11+p.lot);
+   if(p.phase!==2&&i%(p.phase===0?3:5)===0)d.bar('iron',c[0],c[3],.019,.020,seam);
    roofPanels++;
   }
   // True vaulted openings along the eaves, without closing the existing doors.
   for(let q=1;q<lines.length;q++){
    const a=lines[q-1][0],b=lines[q][0],r=(b-a)*.5,mid=(a+b)*.5,h=p.h-.39;
-   for(let i=0;i<16;i++){
-    const t=i*Math.PI/16,tt=(i+1)*Math.PI/16;
-    d.bar('oak',[mid+r*Math.cos(t),h+.42*Math.sin(t),z0],[mid+r*Math.cos(tt),h+.42*Math.sin(tt),z0],.115,.109,old);
+   if(p.phase===1||p.phase===2){
+    const tone=p.phase===1?trim:old, rise=p.phase===1?.43:.27;
+    for(let i=0;i<16;i++){
+     const t=i*Math.PI/16,tt=(i+1)*Math.PI/16;
+     d.bar(p.phase===1?'limestone':'oak',[mid+r*Math.cos(t),h+rise*Math.sin(t),z0],[mid+r*Math.cos(tt),h+rise*Math.sin(tt),z0],p.phase===1?.144:.076,.109,tone);
+    }
+    archCount++;
+   }else{
+    const A=[a,h-.22,z0],B=[b,h-.22,z0],P=[mid,h+.35,z0];
+    for(const from of [A,B])d.bar('oak',from,P,p.phase===3?.134:.091,.098,old);
+    braces+=2;
    }
-   archCount++;
   }
   d.bar('oak',at(-half,0),at(half,0),.157,.153,shadow(old));
-  // Keep only stock tucked behind the post line, leaving the main route untouched.
-  for(const [i,u] of [-half*.75,half*.67].entries()){
-   const x=p.x+u,z=L(z0,z1,.59),y=baseY(x,z);
-   d.box('oak',.87,.12,.56,x,y+.67,z,old);
-   for(const s of [-1,1])d.box('oak',.112,.65,.48,x+s*.33,y+.33,z,shadow(old));
-   for(let n=0;n<4;n++){
-    const H=.15+.22*rand(n,i+p.lot),radius=.10+.04*rand(n,3);
-    const rim=[[0,0],[radius*.77,0],[radius,H*.24],[radius*.88,H*.65],[radius*.65,H*.9],[radius*.67,H],[radius*.48,H]].map(q=>new T.Vector2(...q));
-    const color=C(['#865441','#617770','#9b9668','#b69371'][n]);
-    d.add('tile',new T.LatheGeometry(rim,14).translate(x+(n%2-.5)*.32,y+.74,z+(n<2?-.135:.135)),color,null,.024,120+i*14+n);
-    stockCount++;
-   }
+  for(const u of [-half*.70,half*.66]){
+   const x=p.x+u,z=L(z0,z1,.62),y=baseY(x,z);
+   stockCount+=dressWorkBay(d,p,x,y,z,p.side);
   }
   seats.push({lot:p.lot,use:p.use,wall,edge:z0,seats:lines.map(v=>v.map(x=>+x.toFixed(3)))});
  }
  if(seats.length<3||minPath<4.19)throw Error('West trade porches could not sit outside the original walk');
  const batches=d.attach(root);scene.add(root);
- return {root,toggle:on=>{root.visible=!!on;},receipt:{sites:seats,groundChecks,roofPanels,archCount,stockCount,
+ return {root,toggle:on=>{root.visible=!!on;},receipt:{sites:seats,groundChecks,roofPanels,archCount,braces,stockCount,
   minimumStreetClearance:+minPath.toFixed(3),drawBatches:Object.keys(batches).length,addedCollision:0,originalStreetRetained:true}};
 }

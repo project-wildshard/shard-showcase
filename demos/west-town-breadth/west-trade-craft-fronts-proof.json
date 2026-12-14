@@ -1,0 +1,159 @@
+{
+  "key": "Main Street to Pump House continuous review",
+  "draws": 1674,
+  "triangles": 6842610,
+  "porches": {
+    "sites": [
+      {
+        "lot": 6,
+        "use": "Zip loading porch",
+        "wall": -7,
+        "edge": -5.48,
+        "seats": [
+          [
+            -117.645,
+            0.09,
+            -5.48
+          ],
+          [
+            -115.415,
+            0.09,
+            -5.48
+          ],
+          [
+            -113.185,
+            0.09,
+            -5.48
+          ],
+          [
+            -110.955,
+            0.09,
+            -5.48
+          ]
+        ]
+      },
+      {
+        "lot": 5,
+        "use": "Weigh House receipt arcade",
+        "wall": 6,
+        "edge": 4.54,
+        "seats": [
+          [
+            -117.535,
+            0.056,
+            4.54
+          ],
+          [
+            -116.022,
+            0.056,
+            4.54
+          ],
+          [
+            -110.845,
+            0.056,
+            4.54
+          ]
+        ]
+      },
+      {
+        "lot": 4,
+        "use": "Joinery sorting porch",
+        "wall": 6,
+        "edge": 4.65,
+        "seats": [
+          [
+            -85.81,
+            0.056,
+            4.65
+          ],
+          [
+            -84.137,
+            0.056,
+            4.65
+          ],
+          [
+            -82.463,
+            0.056,
+            4.65
+          ]
+        ]
+      }
+    ],
+    "groundChecks": 58,
+    "roofPanels": 309,
+    "archCount": 2,
+    "braces": 10,
+    "stockCount": 30,
+    "minimumStreetClearance": 4.289,
+    "drawBatches": 5,
+    "addedCollision": 0,
+    "originalStreetRetained": true
+  },
+  "route": {
+    "nativeFloorSamples": 2051,
+    "nativePlayerSteps": 2060,
+    "stalledSteps": 0,
+    "traveledMeters": 141.31,
+    "sluiceReach": true,
+    "notTeleported": true,
+    "starts": "West Gate",
+    "ends": "Pump House"
+  },
+  "preview": "?preset=civic-west-trade-approach",
+  "proofFrames": {
+    "nativeCanvas": [
+      760,
+      428
+    ],
+    "angles": [
+      0.04,
+      0.09,
+      0.15,
+      0.23,
+      0.31,
+      0.39
+    ],
+    "porchesOnOff": [
+      {
+        "seat": 0,
+        "pixelsOver8Rgb": 23339,
+        "averageRGBDifference": 3.02
+      },
+      {
+        "seat": 1,
+        "pixelsOver8Rgb": 16841,
+        "averageRGBDifference": 2.68
+      },
+      {
+        "seat": 2,
+        "pixelsOver8Rgb": 1430,
+        "averageRGBDifference": 0.15
+      },
+      {
+        "seat": 3,
+        "pixelsOver8Rgb": 4698,
+        "averageRGBDifference": 0.54
+      },
+      {
+        "seat": 4,
+        "pixelsOver8Rgb": 15288,
+        "averageRGBDifference": 2.27
+      },
+      {
+        "seat": 5,
+        "pixelsOver8Rgb": 98,
+        "averageRGBDifference": 0.01
+      }
+    ],
+    "priorDesignChangesAbove8Rgb": [
+      11016,
+      7895,
+      719,
+      2296,
+      4837,
+      286
+    ],
+    "fixedSunShadowCapture": "refreshed when porch visibility changes; native source motion and original footprints retained",
+    "browserConsoleErrors": 0
+  }
+}
