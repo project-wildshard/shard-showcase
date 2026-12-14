@@ -1,0 +1,95 @@
+{
+  "signed": 1929,
+  "missing": 0,
+  "route": {
+    "mode": "continuous staged eye-height camera, not a player-physics test",
+    "length": 45.38,
+    "nativeFloorSamples": 208,
+    "lowestFloor": 0,
+    "highestFloor": 0,
+    "largestNativeStep": 0,
+    "eyeHeight": 1.69,
+    "chapterCount": 6
+  },
+  "wheel": {
+    "realPaddles": 25,
+    "wheelDiameter": 5.44,
+    "originalFloorPatchSamples": 60,
+    "probedGroundPoints": 60,
+    "clearRouteMetres": 16.33,
+    "visibleFromOriginalWalkAngles": 4,
+    "nativeGroundUnchanged": true,
+    "addedColliders": 0,
+    "drawBatches": 6,
+    "animatedWater": true,
+    "location": [
+      -168.6,
+      -107.4
+    ],
+    "animated": true
+  },
+  "roofs": {
+    "originalTimberSeatFramesRetained": true,
+    "originalPipesAndWalkwaysRetained": true,
+    "continuousCopperRoofs": 2,
+    "standingSeams": 76,
+    "metalSurfaceArea": 113.34,
+    "originalRoofAsReferenceRetained": true,
+    "newDraws": 4,
+    "addedColliders": 0
+  },
+  "vapour": {
+    "plumes": 4,
+    "puffs": 44,
+    "amortizedBatches": 3,
+    "changedOriginalPipeGeometry": false,
+    "editedNativeRoute": false,
+    "addedColliders": 0
+  },
+  "frames": [
+    [
+      "working-yard-wide",
+      0.24
+    ],
+    [
+      "yard-and-wheel",
+      0.5
+    ],
+    [
+      "under-the-copper-court",
+      0.73
+    ],
+    [
+      "turn-back-to-the-reservoir",
+      0.9
+    ]
+  ],
+  "phaseOnlyPixelDifference": 4599,
+  "matchedNativeComparisons": [
+    {
+      "view": "working-yard-wide",
+      "pixelsOverSixRGB": 3879,
+      "before": "4ddb1eafe95e63ad31e64b85f7d3bdb667bf8097b55935092f17d24cec5dc5e5",
+      "after": "5296518a720c594820df48e539ebdc986aa5dfb3f6f39b7882fe53577775362c"
+    },
+    {
+      "view": "yard-and-wheel",
+      "pixelsOverSixRGB": 7387,
+      "before": "ec1e5dfd7a51f2b8eb6bf04c6c1c6693268bf80753a9e06134e304b2ff5a055a",
+      "after": "787ba4240efa20b23f0e417f69eb9c3a1e560b360a26c71db7808f43388685aa"
+    },
+    {
+      "view": "under-the-copper-court",
+      "pixelsOverSixRGB": 78736,
+      "before": "79232cd347c2593ad69653b4c6ea45437af6b641b5da66ec96ad1d4b6450984d",
+      "after": "9a9c11fc5c2e08f4aa05c08440c117b8f9e2af937296ad1eae7af14bbe24f907"
+    },
+    {
+      "view": "turn-back-to-the-reservoir",
+      "pixelsOverSixRGB": 3229,
+      "before": "3faab4d9c9c28b3cee571e70ad280bddc4f3b6f845c29fef526469546450e6cb",
+      "after": "bc1e09ee659d4a3c7fb3f3f61d71d9ebcbb82d53421416f2d7c2bf8177b59ebe"
+    }
+  ],
+  "scope": "Translucent procedural vapour sprites over native workyards. Wheel phase and scene camera pinned while testing vapour at two different times."
+}
