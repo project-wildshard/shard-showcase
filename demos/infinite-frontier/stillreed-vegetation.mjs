@@ -22,17 +22,18 @@ export function stillreedReedSeats(){
  for(let k=0;k<300;k++)put(-183+324*hash(k,41,base),632+(hash(k,42,base)-.5)*69,k+4801);
  return bins;
 }
-function asset(type){
+function asset(type,lite=false){
+ const blades=lite?8:14,curveSteps=lite?4:7,nHeads=lite?3:5,headSides=lite?5:7,rings=lite?3:5;
  const P=[],F=[],K=[];
  const add=(x,y,z,col)=>{const j=P.length/3;P.push(x,y,z);K.push(...col.toArray());return j;};
  const shades=['#536844','#77864e','#929d5e','#b49161'].map(C);
  const T0=(k)=>hash(k,type+38,50359);
- for(let j=0;j<14;j++){
+ for(let j=0;j<blades;j++){
   const a=j*2.399963,x=Math.sin(a),z=Math.cos(a),r=.03+.32*T0(j),h=.91+.87*T0(j+48),
    wx=.073+.039*T0(j+93),curve=.30+.29*T0(j+18),col=shades[(j+type)%shades.length];
   const bank=.91+.23*hash(j,type,199717);let row=[];
-  for(let k=0;k<=7;k++){
-   const t=k/7,lean=curve*t*t,Y=h*t*(1.-.078*t*t),n=.09+.86*Math.sin(Math.PI*t*.95),
+  for(let k=0;k<=curveSteps;k++){
+   const t=k/curveSteps,lean=curve*t*t,Y=h*t*(1.-.078*t*t),n=.09+.86*Math.sin(Math.PI*t*.95),
     span=wx*n*(1.-t*.97),X=x*(r+lean)+Math.sin(a*1.7+t)*t*.11,Z=z*(r+lean),
     tint=col.clone().multiplyScalar(bank*(.67+.57*t));
    const A=add(X-z*span,Y,Z+x*span,tint),B=add(X,Y+.021*Math.sin(t*Math.PI),Z,tint.clone().multiplyScalar(1.15)),D=add(X+z*span,Y,Z-x*span,tint);
@@ -41,16 +42,16 @@ function asset(type){
  }
  if(type){
   const stalk=C('#7d7250'),tips=C('#766144');
-  for(let i=0;i<5;i++){
-   const a=i*tau/5,h=1.8+T0(15+i)*.53,rx=Math.cos(a)*(.16+.12*T0(i+60)),rz=Math.sin(a)*(.16+.12*T0(i+60));
-   for(let s=0;s<7;s++){
-    const q=s*tau/7,b=(s+1)*tau/7;
+  for(let i=0;i<nHeads;i++){
+   const a=i*tau/nHeads,h=1.8+T0(15+i)*.53,rx=Math.cos(a)*(.16+.12*T0(i+60)),rz=Math.sin(a)*(.16+.12*T0(i+60));
+   for(let s=0;s<headSides;s++){
+    const q=s*tau/headSides,b=(s+1)*tau/headSides;
     const point=(r,v,k,col)=>add(rx+Math.cos(k)*r+rx*v*.111,v,rz+Math.sin(k)*r+rz*v*.11,col);
     const A=point(.022,0,q,stalk),B=point(.022,0,b,stalk),E=point(.017,h,b,stalk),D=point(.017,h,q,stalk);
     F.push(A,B,E,A,E,D);
-    for(let k=0;k<5;k++){
-     const end=.38,wa=.066*Math.sin((k+.38)/5.47*Math.PI),wb=.066*Math.sin((k+1.4)/5.47*Math.PI),
-      a0=point(wa,h+k/5*end,q,tips),a1=point(wa,h+k/5*end,b,tips),b0=point(wb,h+(k+1)/5*end,q,tips),b1=point(wb,h+(k+1)/5*end,b,tips);
+    for(let k=0;k<rings;k++){
+     const end=.38,wa=.066*Math.sin((k+.38)/(rings+.47)*Math.PI),wb=.066*Math.sin((k+1.4)/(rings+.47)*Math.PI),
+      a0=point(wa,h+k/rings*end,q,tips),a1=point(wa,h+k/rings*end,b,tips),b0=point(wb,h+(k+1)/rings*end,q,tips),b1=point(wb,h+(k+1)/rings*end,b,tips);
      F.push(a0,a1,b1,a0,b1,b0);
     }
    }
@@ -71,7 +72,7 @@ m.onBeforeCompile=s=>{
  `);
 };
 m.customProgramCacheKey=()=>'stillreed-instanced-wind-1';
-const reedMeshes=[asset(0),asset(1)];
+const reedMeshes=[asset(0),asset(1)],liteMeshes=[asset(0,true),asset(1,true)];
 export function makeStillreedVegetation(){
  const root=new T.Group(),seats=stillreedReedSeats(),origin=stillreedSeat(0,632);
  root.position.set(origin.x,0,origin.z);root.name='Stillreed native shore reed colonies';
@@ -86,6 +87,12 @@ export function makeStillreedVegetation(){
   });
   inst.computeBoundingSphere();inst.receiveShadow=true;root.add(inst);
  }
- return {root,update(t){wind.value=t;},status:{shorelineClumps:seats[0].length,seedHeadClumps:seats[1].length,drawBatches:2},
-  dispose(){root.children.forEach(x=>x.dispose());}};
+ const count=()=>root.children.reduce((a,b)=>a+b.geometry.index.count/3*b.count,0);
+ const status={shorelineClumps:seats[0].length,seedHeadClumps:seats[1].length,drawBatches:2,quality:'full',foliageTriangles:count()};
+ return {root,status,update(t,lite=false){
+  wind.value=t;
+  const q=lite?'simple':'full';if(status.quality===q)return;
+  for(const [i,inst] of root.children.entries()){inst.geometry=(lite?liteMeshes:reedMeshes)[i];inst.computeBoundingSphere();}
+  status.quality=q;status.foliageTriangles=count();
+ },dispose(){root.children.forEach(x=>x.dispose());}};
 }

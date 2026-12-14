@@ -1,0 +1,10 @@
+import assert from 'node:assert/strict';
+import {makeStillreedVegetation} from './stillreed-vegetation.mjs';
+const b=makeStillreedVegetation(),orig=b.root.children.map(q=>[...q.instanceMatrix.array]),a={...b.status};
+b.update(.17,true);const c={...b.status};
+assert(a.quality==='full'&&c.quality==='simple'&&c.foliageTriangles<a.foliageTriangles*.52);
+for(let i=0;i<orig.length;i++)assert.deepEqual([...b.root.children[i].instanceMatrix.array],orig[i]);
+assert(a.shorelineClumps===c.shorelineClumps&&a.seedHeadClumps===c.seedHeadClumps);
+b.update(.4,false);assert.deepEqual(b.status,a);
+b.dispose();
+console.log(JSON.stringify({full:a.foliageTriangles,simple:c.foliageTriangles,placementsIdentical:true,drawBatches:a.drawBatches}));

@@ -1025,7 +1025,7 @@ function frame(now){
  if(oryxHerd?.root.visible)oryxHerd.tick(t,state,active&&!flying);
  if(migration)migration.frame(t,dt,state,active&&!flying&&!aboard);
  if(packTrain)packTrain.frame(t,dt);
- if(stillreedVegetation)stillreedVegetation.update(t);
+ if(stillreedVegetation)stillreedVegetation.update(t,graphics.state().shadowSide===512);
  if(stillreedBirds)stillreedBirds.update(t);
  iceCandle.intensity=inIceGallery(state)&&!flying?2.2:0;
  if(highfoldStorm?.root.visible)highfoldStorm.update(t,innerHeight,state);

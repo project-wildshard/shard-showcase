@@ -1064,3 +1064,16 @@ views isolate the change; terrain and player collision do not change.
 ```sh
 node demos/infinite-frontier/capture-stillreed-waterline-mirror.mjs LOCAL_REVIEW_URL OUTPUT_DIR
 ```
+
+## Wetland foliage drawing budget
+
+Fast changes reed geometry detail, not the number or locations of
+plants. In the native Stillreed test it uses 141,232 reed triangles
+instead of 451,528 with the same 764 clumps in two batches. Switching
+back restores the original geometry without player movement. Those
+numbers describe geometry, not measured frame rates.
+
+```sh
+node demos/infinite-frontier/stillreed-vegetation-budget-test.mjs
+node demos/infinite-frontier/capture-stillreed-vegetation-budget.mjs LOCAL_REVIEW_URL OUTPUT_DIR
+```
