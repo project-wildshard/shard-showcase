@@ -20,6 +20,11 @@ const range=[
 const games=['arrival-play','watercourt-play','review-controls','animate-ward'];
 export function resolveWildshardWorkingDistricts(search){
  const o=new URLSearchParams(search),choice=o.get('preset');
+ if(choice==='wildshard-west-gate-trade-precinct'){
+  o.set('preset','wildshard-civic-garden-square');
+  for(const k of ['west-arrival-trade-precinct','arrival-exchange-canopies','arrival-workshop-masses','farrier-and-zip','west-gate-arcade'])o.set(k,'');
+  return resolveWildshardWorkingDistricts(o);
+ }
  if(choice==='wildshard-terraced-riding-amphitheatre'){
   o.set('preset','wildshard-hover-south-terraces');o.set('hover-stone-riding-bowl','');
   return resolveWildshardWorkingDistricts(o);

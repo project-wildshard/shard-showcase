@@ -1,0 +1,359 @@
+{
+  "seats": [
+    {
+      "seat": "threshold",
+      "r": {
+        "key": "threshold",
+        "draws": 2185,
+        "triangles": 10262147,
+        "door": {
+          "source": "ZIP_|_Zip_House_street_doorway",
+          "originalBounds": [
+            [
+              -116.32499694824219,
+              0,
+              -6.980000019073486
+            ],
+            [
+              -113.67500305175781,
+              2.9200000762939453,
+              -6.579999923706055
+            ]
+          ],
+          "originalMeshRetained": true,
+          "geometryChanged": false,
+          "jambs": 2,
+          "originalDoorWidth": 2.65,
+          "openJambSpan": 2.76,
+          "lowestHeader": 3.02,
+          "changedWalkway": false
+        },
+        "canopies": {
+          "zip": {
+            "deck": "ZIP_|_Zip_House_rooftop_plane",
+            "bounds": [
+              [
+                -123.81,
+                10.7,
+                -26.5128
+              ],
+              [
+                -107.4683,
+                16.3509,
+                -13.8135
+              ]
+            ],
+            "roofPanels": 324,
+            "ties": [
+              -121.18,
+              -118.53,
+              -115.18,
+              -111.81
+            ],
+            "padRibs": 9,
+            "drains": 42,
+            "clearStrip": [
+              -19.34,
+              -13.68
+            ],
+            "sourceDeckY": 12
+          },
+          "exchange": {
+            "lot": 33,
+            "face": "north",
+            "pin": [
+              -91,
+              21.1
+            ],
+            "roofPanels": 105,
+            "bounds": [
+              [
+                -90.872,
+                4.1464,
+                19.6915
+              ],
+              [
+                -86.538,
+                6.8953,
+                21.2904
+              ]
+            ],
+            "galleryDepth": 1.32,
+            "lowestBracketY": 4.15
+          },
+          "visibleOnly": true,
+          "originalRoutesChanged": false
+        },
+        "originalRoutes": 1929,
+        "missingRoutes": 0
+      }
+    },
+    {
+      "seat": "warehouse",
+      "r": {
+        "key": "warehouse",
+        "draws": 3256,
+        "triangles": 2821989,
+        "door": {
+          "source": "ZIP_|_Zip_House_street_doorway",
+          "originalBounds": [
+            [
+              -116.32499694824219,
+              0,
+              -6.980000019073486
+            ],
+            [
+              -113.67500305175781,
+              2.9200000762939453,
+              -6.579999923706055
+            ]
+          ],
+          "originalMeshRetained": true,
+          "geometryChanged": false,
+          "jambs": 2,
+          "originalDoorWidth": 2.65,
+          "openJambSpan": 2.76,
+          "lowestHeader": 3.02,
+          "changedWalkway": false
+        },
+        "canopies": {
+          "zip": {
+            "deck": "ZIP_|_Zip_House_rooftop_plane",
+            "bounds": [
+              [
+                -123.81,
+                10.7,
+                -26.5128
+              ],
+              [
+                -107.4683,
+                16.3509,
+                -13.8135
+              ]
+            ],
+            "roofPanels": 324,
+            "ties": [
+              -121.18,
+              -118.53,
+              -115.18,
+              -111.81
+            ],
+            "padRibs": 9,
+            "drains": 42,
+            "clearStrip": [
+              -19.34,
+              -13.68
+            ],
+            "sourceDeckY": 12
+          },
+          "exchange": {
+            "lot": 33,
+            "face": "north",
+            "pin": [
+              -91,
+              21.1
+            ],
+            "roofPanels": 105,
+            "bounds": [
+              [
+                -90.872,
+                4.1464,
+                19.6915
+              ],
+              [
+                -86.538,
+                6.8953,
+                21.2904
+              ]
+            ],
+            "galleryDepth": 1.32,
+            "lowestBracketY": 4.15
+          },
+          "visibleOnly": true,
+          "originalRoutesChanged": false
+        },
+        "originalRoutes": 1929,
+        "missingRoutes": 0
+      }
+    },
+    {
+      "seat": "acrossTown",
+      "r": {
+        "key": "acrossTown",
+        "draws": 1959,
+        "triangles": 10299989,
+        "door": {
+          "source": "ZIP_|_Zip_House_street_doorway",
+          "originalBounds": [
+            [
+              -116.32499694824219,
+              0,
+              -6.980000019073486
+            ],
+            [
+              -113.67500305175781,
+              2.9200000762939453,
+              -6.579999923706055
+            ]
+          ],
+          "originalMeshRetained": true,
+          "geometryChanged": false,
+          "jambs": 2,
+          "originalDoorWidth": 2.65,
+          "openJambSpan": 2.76,
+          "lowestHeader": 3.02,
+          "changedWalkway": false
+        },
+        "canopies": {
+          "zip": {
+            "deck": "ZIP_|_Zip_House_rooftop_plane",
+            "bounds": [
+              [
+                -123.81,
+                10.7,
+                -26.5128
+              ],
+              [
+                -107.4683,
+                16.3509,
+                -13.8135
+              ]
+            ],
+            "roofPanels": 324,
+            "ties": [
+              -121.18,
+              -118.53,
+              -115.18,
+              -111.81
+            ],
+            "padRibs": 9,
+            "drains": 42,
+            "clearStrip": [
+              -19.34,
+              -13.68
+            ],
+            "sourceDeckY": 12
+          },
+          "exchange": {
+            "lot": 33,
+            "face": "north",
+            "pin": [
+              -91,
+              21.1
+            ],
+            "roofPanels": 105,
+            "bounds": [
+              [
+                -90.872,
+                4.1464,
+                19.6915
+              ],
+              [
+                -86.538,
+                6.8953,
+                21.2904
+              ]
+            ],
+            "galleryDepth": 1.32,
+            "lowestBracketY": 4.15
+          },
+          "visibleOnly": true,
+          "originalRoutesChanged": false
+        },
+        "originalRoutes": 1929,
+        "missingRoutes": 0
+      }
+    },
+    {
+      "seat": "roofDock",
+      "r": {
+        "key": "roofDock",
+        "draws": 2686,
+        "triangles": 5384678,
+        "door": {
+          "source": "ZIP_|_Zip_House_street_doorway",
+          "originalBounds": [
+            [
+              -116.32499694824219,
+              0,
+              -6.980000019073486
+            ],
+            [
+              -113.67500305175781,
+              2.9200000762939453,
+              -6.579999923706055
+            ]
+          ],
+          "originalMeshRetained": true,
+          "geometryChanged": false,
+          "jambs": 2,
+          "originalDoorWidth": 2.65,
+          "openJambSpan": 2.76,
+          "lowestHeader": 3.02,
+          "changedWalkway": false
+        },
+        "canopies": {
+          "zip": {
+            "deck": "ZIP_|_Zip_House_rooftop_plane",
+            "bounds": [
+              [
+                -123.81,
+                10.7,
+                -26.5128
+              ],
+              [
+                -107.4683,
+                16.3509,
+                -13.8135
+              ]
+            ],
+            "roofPanels": 324,
+            "ties": [
+              -121.18,
+              -118.53,
+              -115.18,
+              -111.81
+            ],
+            "padRibs": 9,
+            "drains": 42,
+            "clearStrip": [
+              -19.34,
+              -13.68
+            ],
+            "sourceDeckY": 12
+          },
+          "exchange": {
+            "lot": 33,
+            "face": "north",
+            "pin": [
+              -91,
+              21.1
+            ],
+            "roofPanels": 105,
+            "bounds": [
+              [
+                -90.872,
+                4.1464,
+                19.6915
+              ],
+              [
+                -86.538,
+                6.8953,
+                21.2904
+              ]
+            ],
+            "galleryDepth": 1.32,
+            "lowestBracketY": 4.15
+          },
+          "visibleOnly": true,
+          "originalRoutesChanged": false
+        },
+        "originalRoutes": 1929,
+        "missingRoutes": 0
+      }
+    }
+  ],
+  "errors": [],
+  "sceneryOnly": true,
+  "scope": "Optional composition on the 229 m art route. Four fixed native views, no gameplay or deployment."
+}
