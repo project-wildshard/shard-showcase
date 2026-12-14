@@ -3470,3 +3470,6 @@ Add `&shardbreak-keepers-stairs` alongside `&cliff-cistern`. Ninety-two treads j
 
 ### Range Common field elms
 Add `&range-windbreak-elms` to the joined review. Three wind-split elms give the open common identifiable silhouettes beyond the arch. Ten bearing samples per tree, seven or eight formed roots, and unchanged native routes and gardening assets.
+
+### North Stable walking sightlines
+Add `&stable-pasture-sightlines` with `&stable-lane-pasture` and `&harvest-terraces`. Reprofiles the two cosmetic berms and wears the outer verge so the working paddocks are visible from the original hoof track; neither collision nor road geometry changes.

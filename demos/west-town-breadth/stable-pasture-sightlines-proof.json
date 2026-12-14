@@ -1,0 +1,75 @@
+{
+  "scope": "Matched same-camera, same-runtime aesthetic preview; no deployed version.",
+  "geometry": {
+    "sceneryOnly": true,
+    "keptNativePathGeometry": true,
+    "newColliderCount": 0,
+    "newDraws": 0,
+    "reshapedPastureBanks": [
+      {
+        "name": "west pasture hollow",
+        "reprofiledVertices": 1303,
+        "preservedOriginalVertices": 305,
+        "oldCrest": 1.824,
+        "newCrest": 0.612,
+        "minimumOffsetFromHoofTrack": 5.851
+      },
+      {
+        "name": "east pasture bend",
+        "reprofiledVertices": 1207,
+        "preservedOriginalVertices": 401,
+        "oldCrest": 1.893,
+        "newCrest": 0.674,
+        "minimumOffsetFromHoofTrack": 6.483
+      }
+    ]
+  },
+  "browser": {
+    "sceneryOnly": true,
+    "keptNativePathGeometry": true,
+    "newColliderCount": 0,
+    "newDraws": 0,
+    "reshapedPastureBanks": [
+      {
+        "name": "west pasture hollow",
+        "reprofiledVertices": 1303,
+        "preservedOriginalVertices": 305,
+        "oldCrest": 1.824,
+        "newCrest": 0.612,
+        "minimumOffsetFromHoofTrack": 5.851
+      },
+      {
+        "name": "east pasture bend",
+        "reprofiledVertices": 1207,
+        "preservedOriginalVertices": 401,
+        "oldCrest": 1.893,
+        "newCrest": 0.674,
+        "minimumOffsetFromHoofTrack": 6.483
+      }
+    ]
+  },
+  "nativeRouteSamples": 1929,
+  "nativeSamplesChanged": false,
+  "frames": {
+    "east-field-across-hoof-track.png": {
+      "before": "96b36a3d0a86df9f1c61286f7d5ed7b8149d317c7cdce0d3dc3d6514bf6010fe",
+      "after": "c55c5b90c4650623831c66816cce16b17ca903edb9d037ed524bb7bc86d00711",
+      "changedPixelsOverSixRGB": 101565
+    },
+    "field-crest-overhead.png": {
+      "before": "d77dadb48f82c6d16d71b2a7c15811145b5ce15ff8a15c2cbcea1ce4de59d0e0",
+      "after": "27600819d25844635efeb539a0eb6fcfc4a7a1bb07562a3b56d9945d3e4d2f76",
+      "changedPixelsOverSixRGB": 67540
+    },
+    "halfway-looking-in.png": {
+      "before": "fb7c3642744183c3752d894f0862ed9b17545562e8b0c751f02d0dcc18313ce2",
+      "after": "ff8ddd26e83fc3d39ff6bf5e9a3ece76bf85ef940cf54e5252baa637f99104e6",
+      "changedPixelsOverSixRGB": 49625
+    },
+    "pasture-through-gate.png": {
+      "before": "6ff8c04b1c6de05be2875e06efcce93a75e4cd5361d6c9d6ea5b29152b90b4a0",
+      "after": "f9465e6cae79cdeefbb941fbfd0ca33c5f19fe41a9a3993a2dec000aaed0824a",
+      "changedPixelsOverSixRGB": 53614
+    }
+  }
+}
