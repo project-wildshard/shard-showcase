@@ -81,14 +81,14 @@ function rockFinish(shell,old){
  };
  return m;
 }
-export function buildShardbreakRockPocketWoodland(scene){
+export function buildShardbreakRockPocketWoodland(scene,keepOut=null){
  const shell=scene.getObjectByName('Stratified rock and vegetated cap'),hamlet=scene.getObjectByName('Shardbreak’s ridge hamlet · four weather stations above the cistern');
  if(!shell?.isMesh||!hamlet?.isGroup||shell.geometry.attributes.position.count!==26264)throw Error('The signed ridge and existing hamlet seats are required');
  scene.updateMatrixWorld(true);
  const native=shell.geometry,original=shell.material,changed=rockFinish(shell,original);
  const group=new T.Group();group.name='Shardbreak · wooded streaks and weather-darkened rock';
  const sideRay=new T.Raycaster(v(52,0,0),v(1,0,0),0,138),downRay=new T.Raycaster(v(0,104,0),v(0,-1,0),0,102);
- const wood=[],spray=[[],[],[]],nests=[],cliffReport=[],ridgeReport=[];
+ const wood=[],spray=[[],[],[]],nests=[],cliffReport=[],ridgeReport=[];let keptClear=0;
  const house=[];
  for(const [x,z,w] of [[132.1,-33.5,6.7],[140.2,-20.5,8.3],[147.8,-12.1,5.9],[162.02,24.5,6.8]])house.push({x,z,w});
  const seatSafe=(x,z,plus=0)=>house.every(h=>Math.hypot(x-h.x,z-h.z)>h.w+plus);
@@ -114,6 +114,7 @@ export function buildShardbreakRockPocketWoodland(scene){
    sideRay.ray.origin.set(52,y,z);
    const hit=sideRay.intersectObject(shell,false)[0];
    if(!hit?.face?.normal||hit.point.x<78||hit.point.x>141||!seatSafe(hit.point.x,z))continue;
+   if(keepOut?.(hit.point.x,z,1.70)){keptClear++;continue;}
    const norm=hit.face.normal.clone().transformDirection(shell.matrixWorld);
    if(norm.x>0)norm.negate();
    // Conifers require a true shelf. Narrow roots stay vines on the steep slots.
@@ -130,6 +131,7 @@ export function buildShardbreakRockPocketWoodland(scene){
   for(let n=0;n<target*22&&count<target;n++){
    const k=8600+b*801+n,x=T.MathUtils.lerp(x0,x1,R(k,1)),z=T.MathUtils.lerp(z0,z1,R(k,16));
    if(!seatSafe(x,z,.75)||crest.some(p=>Math.hypot(p.x-x,p.z-z)<2.99))continue;
+   if(keepOut?.(x,z,2.88)){keptClear++;continue;}
    downRay.ray.origin.set(x,104,z);
    const hit=downRay.intersectObject(shell,false)[0];
    if(!hit?.face?.normal||hit.point.y<35||hit.point.y>72.8||hit.face.normal.y<.51)continue;
@@ -174,6 +176,6 @@ export function buildShardbreakRockPocketWoodland(scene){
  const toggle=on=>{if(native!==shell.geometry)throw Error('The original cliff geometry was edited');shell.material=on?changed:original;group.visible=!!on;};
  toggle(true);
  return {root:group,toggle,receipt:{sceneryOnly:true,originalCliffAndCisternUnchanged:true,originalRoadUnchanged:true,plantedCliffPockets:nests.length,
-  crestTrees:crest.length,leafLobes:spray.reduce((n,x)=>n+x.length,0),frustumCullableLeafTriangles:trianglesFoliage,branches:wood.length,cliffBands:cliffReport,ridgeBands:ridgeReport,
+  crestTrees:crest.length,avoidedSwitchbackSeats:keptClear,leafLobes:spray.reduce((n,x)=>n+x.length,0),frustumCullableLeafTriangles:trianglesFoliage,branches:wood.length,cliffBands:cliffReport,ridgeBands:ridgeReport,
   addedColliders:0,drawBatches:group.children.length}};
 }

@@ -1,0 +1,154 @@
+{
+  "scope": "Ridge-lodge landings, stone treads and pinned trestles are scenic. Original terrain and travel rules unchanged.",
+  "native": {
+    "sceneryOnly": true,
+    "originalRockAndRoadUnchanged": true,
+    "nativeLodgeLandings": 4,
+    "sections": [
+      {
+        "name": "Bell Loft ascent",
+        "meters": 27.75,
+        "treads": 82,
+        "signedSupports": 20,
+        "railRuns": 56,
+        "highestVisibleSupport": 7.75,
+        "from": "Bell Loft",
+        "to": "Sluice Ledger House",
+        "width": 1.57
+      },
+      {
+        "name": "Ledger crossing",
+        "meters": 5.24,
+        "treads": 15,
+        "signedSupports": 6,
+        "railRuns": 10,
+        "highestVisibleSupport": 5.34,
+        "from": "Sluice Ledger House",
+        "to": "Gutter Hall",
+        "width": 1.76
+      },
+      {
+        "name": "South Watch switchback",
+        "meters": 38.07,
+        "treads": 112,
+        "signedSupports": 28,
+        "railRuns": 76,
+        "highestVisibleSupport": 6.51,
+        "from": "Gutter Hall",
+        "to": "South Watch Shelter",
+        "width": 1.51
+      }
+    ],
+    "rayProbes": 717,
+    "addedColliders": 0,
+    "drawBatches": 3
+  },
+  "browser": {
+    "switchbacks": {
+      "sceneryOnly": true,
+      "originalRockAndRoadUnchanged": true,
+      "nativeLodgeLandings": 4,
+      "sections": [
+        {
+          "name": "Bell Loft ascent",
+          "meters": 27.75,
+          "treads": 82,
+          "signedSupports": 20,
+          "railRuns": 56,
+          "highestVisibleSupport": 7.75,
+          "from": "Bell Loft",
+          "to": "Sluice Ledger House",
+          "width": 1.57
+        },
+        {
+          "name": "Ledger crossing",
+          "meters": 5.24,
+          "treads": 15,
+          "signedSupports": 6,
+          "railRuns": 10,
+          "highestVisibleSupport": 5.34,
+          "from": "Sluice Ledger House",
+          "to": "Gutter Hall",
+          "width": 1.76
+        },
+        {
+          "name": "South Watch switchback",
+          "meters": 38.07,
+          "treads": 112,
+          "signedSupports": 28,
+          "railRuns": 76,
+          "highestVisibleSupport": 6.51,
+          "from": "Gutter Hall",
+          "to": "South Watch Shelter",
+          "width": 1.51
+        }
+      ],
+      "rayProbes": 717,
+      "addedColliders": 0,
+      "drawBatches": 3
+    },
+    "hamlet": {
+      "sceneryOnly": true,
+      "unchangedExistingRock": true,
+      "existingCisternUnchanged": true,
+      "buildings": [
+        {
+          "name": "Bell Loft",
+          "center": [
+            132.1,
+            45.72,
+            -33.5
+          ],
+          "supportSamples": 72,
+          "sectionRise": 3.34
+        },
+        {
+          "name": "Sluice Ledger House",
+          "center": [
+            140.2,
+            59.65,
+            -20.5
+          ],
+          "supportSamples": 72,
+          "sectionRise": 6.72
+        },
+        {
+          "name": "Gutter Hall",
+          "center": [
+            147.8,
+            56.88,
+            -12.1
+          ],
+          "supportSamples": 72,
+          "sectionRise": 5.88
+        },
+        {
+          "name": "South Watch Shelter",
+          "center": [
+            162.02,
+            68.32,
+            24.5
+          ],
+          "supportSamples": 72,
+          "sectionRise": 7.04
+        }
+      ],
+      "slateCount": 1472,
+      "masonry": 1411,
+      "exteriorWindowLightPanes": 23,
+      "cornices": 88,
+      "retainingStones": 100,
+      "addedColliders": 0,
+      "drawBatches": 6,
+      "triangles": 32086
+    },
+    "joined": 1929,
+    "missing": 0
+  },
+  "pixelsChangedOver5": {
+    "from-above-the-lofts": 19059,
+    "ridge-crossing": 42455,
+    "toward-south-watch": 28243,
+    "weather-lofts-and-stairs": 8088
+  }
+}

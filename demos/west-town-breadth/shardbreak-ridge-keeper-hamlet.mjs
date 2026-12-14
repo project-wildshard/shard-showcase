@@ -127,6 +127,15 @@ export function buildShardbreakRidgeKeeperHamlet(scene){
    const X=end*sx*.5;
    for(let k=0;k<6;k++){
     const a0=-head+k*sz/6,a1=a0+sz/6,gap=k===1||k===3||k===4;
+    if(j===2&&end===-1&&(k===2||k===3)){
+     wall.quad(P(X,2.31,a0),P(X,2.31,a1),P(X,eaves,a1),P(X,eaves,a0),plaster[(j+k)%5]);
+     const recess=X+.17;
+     glass.quad(P(recess,.12,a0+.011),P(recess,.12,a1-.011),P(recess,2.34,a1-.011),P(recess,2.34,a0+.011),C('#4c4032'));
+     if(k===2)bars(frame,P(X,.13,a0+.02),P(X,2.40,a0+.02),.14,.15,oak[2]);
+     if(k===3)bars(frame,P(X,.13,a1-.02),P(X,2.40,a1-.02),.14,.15,oak[2]);
+     bars(frame,P(X,2.32,a0),P(X,2.32,a1),.17,.16,oak[2]);
+     continue;
+    }
     if(gap){
      wall.quad(P(X,.16,a0),P(X,.16,a1),P(X,1.08,a1),P(X,1.08,a0),plaster[(k+j)%5]);
      wall.quad(P(X,eaves-1.22,a0),P(X,eaves-1.22,a1),P(X,eaves,a1),P(X,eaves,a0),plaster[(k+1+j)%5]);
@@ -148,7 +157,7 @@ export function buildShardbreakRidgeKeeperHamlet(scene){
    const Z0=end*head;
    for(let i=0;i<7;i++){
     const x=L(Lbound,Rbound,i/7),xx=L(Lbound,Rbound,(i+1)/7);
-    if(i!==3||j===0){
+    if(i!==3||(j===0&&end>0)){
      wall.quad(P(x,.13,Z0),P(xx,.13,Z0),P(xx,eaves,Z0),P(x,eaves,Z0),plaster[(j+i)%5]);
     }else{
      wall.quad(P(x,2.36,Z0),P(xx,2.36,Z0),P(xx,eaves,Z0),P(x,eaves,Z0),plaster[(j+i)%5]);
