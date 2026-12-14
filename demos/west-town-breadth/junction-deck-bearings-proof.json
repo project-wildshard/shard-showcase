@@ -1,0 +1,41 @@
+{
+  "geometry": {
+    "sceneryOnly": true,
+    "deckMeshUnchanged": true,
+    "height": 18,
+    "deckWidth": 8,
+    "deckDepth": 10,
+    "bearingSaddles": 4,
+    "pins": 76,
+    "oilLanterns": 4,
+    "structuralMembers": 38,
+    "drawBatches": 5
+  },
+  "browser": {
+    "sceneryOnly": true,
+    "deckMeshUnchanged": true,
+    "height": 18,
+    "deckWidth": 8,
+    "deckDepth": 10,
+    "bearingSaddles": 4,
+    "pins": 76,
+    "oilLanterns": 4,
+    "structuralMembers": 38,
+    "drawBatches": 5
+  },
+  "routeSamples": 1929,
+  "frames": {
+    "before-junction-deck-bearings-deck-from-bridge.png": "0cb86b98fa0e85528f70525d445789498ac25fa1047805db7c2826a00cc49e0d",
+    "after-junction-deck-bearings-deck-from-bridge.png": "724f2de61853382934a8de86aab1d244f5431435fd8cbadc4ecddfedf868b819",
+    "before-junction-deck-bearings-deck-from-yard.png": "144446287dbba122e3aa261cd1e46143d97b6f8670043f26d1e00e7fac7d234c",
+    "after-junction-deck-bearings-deck-from-yard.png": "5ff12ae49657c574d354d645b298c30de9e18c79b4606e5301d70f996c5f2d6b",
+    "before-junction-deck-bearings-deck-bearings-close.png": "b0616f0f5cad7318b01bb4793d5e9122cb287b3e82115ad5f0255c51d3e6913e",
+    "after-junction-deck-bearings-deck-bearings-close.png": "90b54f438bce61c115ed9c0474acc12a0c79e404255c8ed0afdfe9bb13da45f5"
+  },
+  "comparison": "Same camera and original geometry; only the Station 6 weathered deck and under-deck bearing assemblies are toggled.",
+  "changedPixelsOverThreeRGB": {
+    "deck-from-bridge": 49102,
+    "deck-from-yard": 4854,
+    "deck-bearings-close": 36276
+  }
+}

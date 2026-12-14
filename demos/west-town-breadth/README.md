@@ -3305,3 +3305,8 @@ the original playable ground, path overlays and the stone apron.
 Add `&junction-lift-headhouse` to build an open-sided pulley house
 above the existing Station 5 head beam. External guide cables frame
 the old lift; the cage and bridge geometry, signs and markers stay put.
+
+### Junction top-deck bearings
+Add `&junction-deck-bearings` for worn deck boards and visibly
+seated timber joists, iron bearing brackets, and working lamps.
+The native deck at 18 m, safety rails and bridge stay untouched.
