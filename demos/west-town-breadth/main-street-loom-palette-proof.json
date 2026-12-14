@@ -1,0 +1,38 @@
+{
+  "native": {
+    "loomSails": 4,
+    "originalWindGeometryAndShadow": true,
+    "addedColliders": 0,
+    "addedDraws": 0,
+    "dyeFamilies": [
+      "deep reed teal",
+      "fired clay",
+      "river slate",
+      "orchard olive"
+    ],
+    "fabricPattern": "continuous dyed hems with a centered woven motif"
+  },
+  "browser": {
+    "sails": {
+      "loomSails": 4,
+      "originalWindGeometryAndShadow": true,
+      "addedColliders": 0,
+      "addedDraws": 0,
+      "dyeFamilies": [
+        "deep reed teal",
+        "fired clay",
+        "river slate",
+        "orchard olive"
+      ],
+      "fabricPattern": "continuous dyed hems with a centered woven motif"
+    },
+    "joined": 1929,
+    "missing": 0
+  },
+  "sameCameraPixelsDiff12": {
+    "loom-from-below": 0,
+    "market-entry": 24045,
+    "loom-from-bay": 0,
+    "cloth-and-skyline": 8053
+  }
+}

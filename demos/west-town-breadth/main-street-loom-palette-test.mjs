@@ -1,0 +1,15 @@
+import assert from 'node:assert/strict';
+import * as T from 'three';
+import {animateWardAwnings} from './ward-awning-wind.mjs';
+import {dyeMainStreetSails} from './main-street-loom-palette.mjs';
+const scene=new T.Scene(),group=new T.Group();group.name='Main Street and Cross Lane tensioned market sails';scene.add(group);
+for(let i=0;i<4;i++)group.add(new T.Mesh(new T.PlaneGeometry(12,3,36,20),new T.MeshStandardMaterial({vertexColors:true,side:T.DoubleSide})));
+animateWardAwnings(scene);
+const old=group.children.map(o=>({mesh:o,g:o.geometry,m:o.material,d:o.customDepthMaterial}));
+const palette=dyeMainStreetSails(scene);
+assert(palette.receipt.loomSails===4&&palette.receipt.addedDraws===0&&palette.receipt.originalWindGeometryAndShadow);
+const shader={vertexShader:'#include <begin_vertex>',fragmentShader:'#include <color_fragment>',uniforms:{}};
+group.children[0].material.onBeforeCompile(shader);assert(shader.vertexShader.includes('wardWindUV')&&shader.fragmentShader.includes('bannerA'));
+palette.toggle(false);assert(old.every(o=>o.mesh.material===o.m&&o.mesh.geometry===o.g&&o.mesh.customDepthMaterial===o.d));
+palette.toggle(true);assert(old.every(o=>o.mesh.material!==o.m&&o.mesh.geometry===o.g&&o.mesh.customDepthMaterial===o.d));
+console.log(JSON.stringify(palette.receipt,null,2));
