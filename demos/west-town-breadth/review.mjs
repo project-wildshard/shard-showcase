@@ -2604,7 +2604,12 @@ else if(westShardbreakTour&&opt.has("wildshard-through-town-play")){
  document.head.append(screenFit);
  window.wildshardThroughTown=player;
  window.wildshardThroughTownProof=()=>allow.proof;
- const first=player.placement();wardView("Wildshard native walk",first.eye,first.aim,64);
+ window.wildshardThroughTownFrame=()=>{
+  const state=player.getState(),pose=player.placement();
+  if(state.active)throw Error("Pause the art walk before taking a synchronized proof frame");
+  return {...pose,...wardView("Walk preview: current player camera",pose.eye,pose.aim,64),state};
+ };
+ window.wildshardThroughTownFrame();
 }
 else if(westShardbreakTour)window.westToShardbreakTour(0);
 else if(civicEastApproach)window.civicEastApproachReview(0);

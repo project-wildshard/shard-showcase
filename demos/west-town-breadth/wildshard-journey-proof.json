@@ -1,0 +1,63 @@
+{
+  "before": {
+    "x": -130.27,
+    "z": 0.21,
+    "yaw": 1.5707963267948966,
+    "pitch": 0.02,
+    "y": 0.0560000017285347,
+    "active": false,
+    "opened": true
+  },
+  "east": {
+    "x": -127.712758,
+    "z": 0.21,
+    "y": 0.0560000017285347,
+    "yaw": 1.5707963267948966,
+    "pitch": 0.02,
+    "active": true,
+    "opened": true
+  },
+  "lateral": {
+    "x": -127.23325800000002,
+    "z": 0.8492419999999681,
+    "y": 0.0560000017285347,
+    "yaw": 1.5707963267948966,
+    "pitch": 0.02,
+    "active": true,
+    "opened": true
+  },
+  "settledBeforeTurn": {
+    "x": -127.23325800000002,
+    "z": 1.328741999999968,
+    "y": 0.0560000017285347,
+    "yaw": 1.5707963267948966,
+    "pitch": 0.02,
+    "active": true,
+    "opened": true
+  },
+  "turn": {
+    "x": -127.23325800000002,
+    "z": 1.328741999999968,
+    "y": 0.0560000017285347,
+    "yaw": 1.877046326794897,
+    "pitch": 0.02,
+    "active": true,
+    "opened": true
+  },
+  "proof": {
+    "originalMeshes": 102,
+    "bodyClearanceRadius": 0.24,
+    "knownSceneLimits": [
+      -131.1,
+      93.25
+    ],
+    "nativeSceneFloors": true,
+    "userControlled": true,
+    "hasCollisionSampler": true,
+    "liveGameplayChanged": false
+  },
+  "heldActualBrowserKeys": true,
+  "wholeRouteManuallyWalked": false,
+  "errors": [],
+  "scope": "Actual Chromium keyboard input at West Gate with the latest artwork and the opt-in journey preset. Camera film separate. Public gameplay unchanged."
+}

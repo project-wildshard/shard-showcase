@@ -29,18 +29,32 @@ try{
  }
  const east=await pressUntil('w',s=>s.x>before.x+2);
  const lateral=await pressUntil('d',s=>s.z>east.z+.62);
- const turn=await pressUntil('ArrowLeft',s=>s.yaw>lateral.yaw+.24);
- assert(Math.abs(turn.x-lateral.x)<.2&&Math.abs(turn.z-lateral.z)<.2);
+ // Compare the turn against the state after real browser keyup and a few
+ // settled frames, not the first sample with a strafe still in progress.
+ let still=await state();
+ for(let i=0;i<30;i++){
+  await new Promise(r=>setTimeout(r,330));
+  const last=await state(), stable=Math.hypot(last.x-still.x,last.z-still.z)<.0001;
+  still=last;
+  if(stable&&i>=1)break;
+ }
+ const turn=await pressUntil('ArrowLeft',s=>s.yaw>still.yaw+.24);
+ assert(Math.abs(turn.x-still.x)<.065&&Math.abs(turn.z-still.z)<.065,
+  JSON.stringify({lateral,settledBeforeTurn:still,turn}));
  await p.evaluate(()=>[...document.querySelectorAll('button')].find(e=>e.getAttribute('aria-label')==='Exit walk').click());
  assert(!(await state()).active);assert.deepEqual(errors,[]);
- const receipt={before,east,lateral,turn,proof,heldActualBrowserKeys:true,wholeRouteManuallyWalked:false,errors};
+ const receipt={before,east,lateral,settledBeforeTurn:still,turn,proof,heldActualBrowserKeys:true,wholeRouteManuallyWalked:false,errors};
  await writeFile(out+'/receipt.json',JSON.stringify(receipt,null,2)+String.fromCharCode(10));
  // Some software WebGL compositors hold the screenshot/readback after
  // keyboard input. Keep the measured input proof independent of readback.
  if(process.env.WILDSHARD_PIXELS==='1'){
-  const jpg=await p.evaluate(()=>document.querySelector('canvas').toDataURL('image/jpeg',.89).split(',')[1]);
-  assert(jpg.length>15000,'Expected actual preview pixels after key input');
+  const {jpg,view}=await p.evaluate(()=>{
+   const view=window.wildshardThroughTownFrame();
+   return {view,jpg:document.querySelector('canvas').toDataURL('image/jpeg',.89).split(',')[1]};
+  });
+  assert(jpg.length>15000&&view.state.yaw>=turn.yaw,'Expected synchronized preview pixels after key input');
   await writeFile(out+'/after-real-input.jpg',Buffer.from(jpg,'base64'));
+  await writeFile(out+'/camera-at-measured-player-state.json',JSON.stringify(view,null,2)+String.fromCharCode(10));
  }
  assert.deepEqual(errors,[]);
 }finally{await browser.close();}
