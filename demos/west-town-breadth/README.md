@@ -3295,3 +3295,8 @@ The ridge silhouette, tree roots, and playable ground remain unchanged.
 Add `&west-reservoir-ravine` with `&west-ridge-horizon` for a deciduous
 woodland rooted on the western scenic ridge. The original ground, tank
 and crossing stay fixed; the canopy stays behind the original world edge.
+
+### West Junction catchment
+Add `&west-junction-catchment` for damp swales, broken grass and earthy
+runoff tones from the arrival corridor into the Junction. It preserves
+the original playable ground, path overlays and the stone apron.

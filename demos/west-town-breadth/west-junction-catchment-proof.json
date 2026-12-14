@@ -1,0 +1,45 @@
+{
+  "geometry": {
+    "sceneryOnly": true,
+    "originalGroundMesh": "WIP_precinct_ground",
+    "originalGeometryUnchanged": true,
+    "addedMeshes": 0,
+    "areaXZ": [
+      -247,
+      -192,
+      -110,
+      -25
+    ],
+    "protectedReservoirRadius": 24,
+    "originalTraversalUnchanged": true
+  },
+  "browser": {
+    "sceneryOnly": true,
+    "originalGroundMesh": "WIP_precinct_ground",
+    "originalGeometryUnchanged": true,
+    "addedMeshes": 0,
+    "areaXZ": [
+      -247,
+      -192,
+      -110,
+      -25
+    ],
+    "protectedReservoirRadius": 24,
+    "originalTraversalUnchanged": true
+  },
+  "routeSamples": 1929,
+  "frames": {
+    "before-west-junction-catchment-arrival-view.png": "6e8fdaf9ca61074473954cad99fad1a49bb780d1bba60855be6e3534030ef03c",
+    "after-west-junction-catchment-arrival-view.png": "b5b555b03ec0db8cb525936c2c0d987942fa65a66b3fb90ebeac7fc8fcf9c5ae",
+    "before-west-junction-catchment-ground-to-reservoir.png": "171836f19962932a830947caa8c33c14e948144fd8bc92c93e547127522060eb",
+    "after-west-junction-catchment-ground-to-reservoir.png": "01fe75ff295a86ecf41c56ca63861277925e8cdc45e294968c2621cadf3af831",
+    "before-west-junction-catchment-outer-catchment.png": "f2f52f86d457bddc98f7b21931bba16089d7923f6e0d5e09b44d751ec15fe895",
+    "after-west-junction-catchment-outer-catchment.png": "ed891a8441f17a757e01bbe98eee50dddb9f93a6a80b0a2f69fab4ad890ae931"
+  },
+  "comparison": "Same camera and original geometry; only the wide meadow finish on the unchanged original ground is toggled.",
+  "changedPixelsOverThreeRGB": {
+    "arrival-view": 15211,
+    "ground-to-reservoir": 214857,
+    "outer-catchment": 165271
+  }
+}
