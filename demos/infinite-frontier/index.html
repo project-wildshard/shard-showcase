@@ -10,9 +10,9 @@
 <script type="importmap">{"imports":{"three":"../node_modules/three/build/three.module.js"}}</script>
 </head>
 <body>
-<section id="title"><small>Wildshard · Open-world prototype</small><h1>The Unwritten Frontier</h1><div id="telemetry">Loading the valley…</div></section>
-<div id="controls"><button id="walk" type="button">Walk the frontier</button><button class="touch" data-k="KeyW" type="button">↑</button><button class="touch" data-k="KeyA" type="button">←</button><button class="touch" data-k="KeyS" type="button">↓</button><button class="touch" data-k="KeyD" type="button">→</button><button class="touch" data-k="ShiftLeft" type="button">Run</button></div>
-<span id="tip">WASD · Shift to run · Space to jump · Drag to look</span>
+<section id="title"><small>Wildshard · Open-world prototype</small><h1>The Unwritten Frontier</h1><div id="telemetry">Loading the valley…</div><div id="waystation" role="status"></div></section>
+<div id="controls"><button id="walk" type="button">Walk the frontier</button><button id="hearth" type="button" hidden>Record waystation</button><button class="touch" data-k="KeyW" type="button">↑</button><button class="touch" data-k="KeyA" type="button">←</button><button class="touch" data-k="KeyS" type="button">↓</button><button class="touch" data-k="KeyD" type="button">→</button><button class="touch" data-k="ShiftLeft" type="button">Run</button></div>
+<span id="tip">WASD · Shift to run · Space to jump · E at the hearth · Drag to look</span>
 <script type="module" src="./frontier.mjs"></script>
 </body>
 </html>

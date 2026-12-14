@@ -63,3 +63,16 @@ node demos/infinite-frontier/regional-relief-test.mjs
 node demos/infinite-frontier/frontier-climate-test.mjs
 node demos/infinite-frontier/capture-frontier-regions.mjs LOCAL_REVIEW_URL OUTPUT_DIR
 ```
+
+## Bridgewatch Hollow
+
+Add `?entry=bridgewatch` to start outside the first settled outpost. Walk
+to the hearth and press **E** to record it. The marker survives reload in
+the same browser. The three structures, seating, and approach are generated
+from editable source, with collision at house walls and the hearth. This is
+a local discovery interaction, not a server-side save or a quest system.
+
+```sh
+node demos/infinite-frontier/bridgewatch-outpost-test.mjs
+node demos/infinite-frontier/capture-bridgewatch-discovery.mjs LOCAL_REVIEW_URL_WITH_QUERY OUTPUT_DIR
+```

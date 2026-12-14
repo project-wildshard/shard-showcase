@@ -1,0 +1,10 @@
+import assert from 'node:assert/strict';
+import {createBridgewatchOutpost,fire,outpostCanAdvance,outpostEntry} from './bridgewatch-outpost.mjs';
+const a=createBridgewatchOutpost(),r=a.receipt;
+assert(r.structures.length===3&&r.seatSamples===27&&r.roofShingles>=2600&&r.originalHeightfieldUnchanged);
+assert(a.root.children.length===2);
+assert(!outpostCanAdvance(outpostEntry,fire.x,fire.z));
+assert(outpostCanAdvance(outpostEntry,fire.x+1.5,fire.z));
+assert(!outpostCanAdvance(outpostEntry,-207.2,-332.4));
+assert(outpostCanAdvance(outpostEntry,outpostEntry.x,outpostEntry.z));
+console.log(JSON.stringify(r));
