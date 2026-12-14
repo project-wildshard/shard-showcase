@@ -460,3 +460,19 @@ normal input; its final portrait uses a nearby inspection seat.
 node demos/infinite-frontier/brasswater-oryx-test.mjs
 node demos/infinite-frontier/capture-brasswater-oryx.mjs LOCAL_REVIEW_URL OUTPUT_DIR
 ```
+
+
+## The Salt Surveyor
+
+Press **V** to switch between first person and a following camera
+with the rigged Salt Surveyor. The third-person avatar follows
+actual walking and running input. The skiff, survey sail and
+covered ice corridor retain first-person views while in use.
+A native walk on the Brasswater shore verifies movement and
+switching back. Add `&surveyor=portrait` to a scene for a static
+in-engine look at the editable model.
+
+```sh
+node demos/infinite-frontier/frontier-surveyor-test.mjs
+node demos/infinite-frontier/capture-frontier-surveyor.mjs LOCAL_REVIEW_URL OUTPUT_DIR
+```
