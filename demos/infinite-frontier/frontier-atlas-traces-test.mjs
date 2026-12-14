@@ -1,0 +1,12 @@
+import assert from 'node:assert/strict';
+import {surveySite,chartedSurveySites} from './frontier-survey-cells.mjs';
+const s=surveySite(12,17);
+const layout={x:s.x-27,z:s.z+14,span:54000,width:298,height:180};
+const list=chartedSurveySites(layout),again=chartedSurveySites(layout);
+assert(list.length>2&&list.length<=9&&list[0].id===s.id);
+assert.deepEqual(list,again);
+assert(list.every(k=>k.unrecorded&&k.name==='Unsurveyed field trace'&&!('kind'in k)));
+assert(!chartedSurveySites(layout,[s]).some(q=>q.id===s.id));
+assert(chartedSurveySites({...layout,span:1600}).length===1);
+assert(chartedSurveySites({...layout,width:NaN}).length===0);
+console.log(JSON.stringify({visibleTraces:list.length,nearestDistance:list[0].distance,namedLandmarkOnlyAfterSurvey:true}));

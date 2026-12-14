@@ -533,7 +533,7 @@ const compass=document.querySelector('#compass'),atlas=attachFrontierAtlas(()=>s
  if(!p){compass.hidden=true;return;}compass.hidden=false;
  const relative=Math.abs(p.relative),indicator=relative<.14?'↑':p.relative<0?'←':'→';
  compass.textContent=indicator+'  '+p.name+'  ·  '+p.text+'  /  '+String(p.heading).padStart(3,'0')+'°';
-},()=>[...recordedSurvey.values()].slice(-20));
+},()=>[...recordedSurvey.values()]);
 const journeyLog=attachExpeditions(atlas);
 let underpassProgress=0,rookeryPassStarted=false,windRideStarted=false,trailProgress=-1;
 window.addEventListener('keydown',e=>{if((e.code==='KeyM'||e.code==='KeyJ')&&!e.repeat)keys.clear();});
@@ -572,6 +572,7 @@ function recordFieldSurvey(){
  recordedSurvey.delete(id);recordedSurvey.set(id,{id,name,x,z,kind});
  while(recordedSurvey.size>96)recordedSurvey.delete(recordedSurvey.keys().next().value);
  fieldSite.setRecorded();
+ if(atlas.target()?.id===id)atlas.selectWaypoint({id,name,x,z,kind});
  try{localStorage.setItem('wildshard-field-surveys',JSON.stringify([...recordedSurvey.values()]));}catch{}
 }
 surveyButton.onclick=recordFieldSurvey;

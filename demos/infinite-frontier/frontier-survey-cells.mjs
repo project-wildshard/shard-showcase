@@ -60,3 +60,19 @@ export function surveyEntry(code){
  }
  return best;
 }
+
+// Return only navigable traces inside the visible atlas viewport. The
+// queried neighborhood stays bounded even at the widest map zoom.
+export function chartedSurveySites({x,z,span,width,height},known=[],cap=9){
+ if(![x,z,span,width,height].every(Number.isFinite)||span<=0||width<=0||height<=0)return [];
+ const prior=new Set(known.map(s=>s.id)),out=[];
+ const U=span*.491,V=span*height/width*.483;
+ const X=Math.floor(x/SURVEY_CELL),Z=Math.floor(z/SURVEY_CELL);
+ for(let j=Z-2;j<=Z+2;j++)for(let i=X-2;i<=X+2;i++){
+  if(i*SURVEY_CELL>x+U||(i+1)*SURVEY_CELL<x-U||j*SURVEY_CELL>z+V||(j+1)*SURVEY_CELL<z-V)continue;
+  const s=surveySite(i,j);
+  if(!s||prior.has(s.id)||Math.abs(s.x-x)>U||Math.abs(s.z-z)>V)continue;
+  out.push({id:s.id,x:s.x,z:s.z,name:'Unsurveyed field trace',distance:Math.hypot(s.x-x,s.z-z),unrecorded:true});
+ }
+ return out.sort((a,b)=>a.distance-b.distance||a.id.localeCompare(b.id)).slice(0,Math.max(0,Math.min(12,cap)));
+}

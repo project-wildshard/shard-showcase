@@ -660,3 +660,16 @@ collision. Compare at the same vantage using `siltFloor=legacy`.
 ```sh
 node demos/infinite-frontier/capture-siltworks-floor.mjs LOCAL_REVIEW_URL OUTPUT_DIR
 ```
+
+## Atlas discovery
+
+Nearby unsurveyed traces appear as blue diamonds inside the map's
+visible footprint. Pick a trace to set a compass bearing, then reach
+and read the marker on foot. Discovering it replaces the anonymous
+trace with the landmark's permanent name. This records places; it
+doesn't teleport or compute an automatic walking route.
+
+```sh
+node demos/infinite-frontier/frontier-atlas-traces-test.mjs
+node demos/infinite-frontier/capture-atlas-traces.mjs LOCAL_REVIEW_URL OUTPUT_DIR
+```
