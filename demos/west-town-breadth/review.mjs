@@ -1,3 +1,4 @@
+import {buildHoverSouthTerrainBelt} from "./hover-south-terrain-belt.mjs";
 import {buildHoverWestCoppiceHorizon} from "./hover-west-coppice-horizon.mjs";
 import {buildRangeSpringCourtApproach} from "./range-spring-court-approach.mjs";
 import {buildRangeSpringCourt} from "./range-spring-court.mjs";
@@ -2410,6 +2411,17 @@ if(hoverWestCoppice)window.hoverWestCoppiceReview=(seat,on)=>{
  const q=camera[seat];
  const frame=q?wardView(seat,q[0],q[1],q[2]):window.rangeSpringCourtReview(.88,true,1.0);
  return {...frame,horizon:hoverWestCoppice.receipt};
+};
+const hoverSouthTerraceBelt=hoverWestCoppice&&opt.has("hover-south-terrain-belt")?
+ buildHoverSouthTerrainBelt(scene,base):null;
+if(hoverSouthTerraceBelt)window.hoverSouthLandscapeReview=(seat,on)=>{
+ hoverSouthTerraceBelt.toggle(on);
+ const cameras={largeLanding:[[-171.8,4.63,175.4],[-201.9,6.6,241.14],66],
+  courseEdge:[[-198.43,2.06,209.02],[-214.8,3.93,241.65],62],
+  acrossFromShelter:[[-137.28,2.37,151.58],[-169.45,3.69,239.60],66],
+  overlook:[[-177.69,19.85,175.63],[-214.7,5.79,239.98],69]};
+ const q=cameras[seat];if(!q)throw Error("Unknown southern course camera");
+ return {...wardView(seat,q[0],q[1],q[2]),belt:hoverSouthTerraceBelt.receipt};
 };
 const rangeBermCrownWoods=rangeWaterlineWalk&&opt.has("range-berm-crown-woods")?
  buildRangeBermCrownWoods(scene,base):null;

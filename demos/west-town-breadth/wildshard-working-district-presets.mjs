@@ -20,6 +20,10 @@ const range=[
 const games=['arrival-play','watercourt-play','review-controls','animate-ward'];
 export function resolveWildshardWorkingDistricts(search){
  const o=new URLSearchParams(search),choice=o.get('preset');
+ if(choice==='wildshard-hover-south-terraces'){
+  o.set('preset','wildshard-hover-west-coppice');o.set('hover-south-terrain-belt','');
+  return resolveWildshardWorkingDistricts(o);
+ }
  if(choice==='wildshard-hover-west-coppice'){
   o.set('preset','wildshard-range-working-riding-yard');o.set('hover-west-coppice-horizon','');
   return resolveWildshardWorkingDistricts(o);

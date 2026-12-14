@@ -1,0 +1,212 @@
+{
+  "poses": [
+    {
+      "seat": "largeLanding",
+      "on": false,
+      "r": {
+        "key": "largeLanding",
+        "draws": 71,
+        "triangles": 902566,
+        "belt": {
+          "nativeOriginalGroundSamples": 1887,
+          "originalCourseKept": true,
+          "originalGroundKept": true,
+          "addedColliders": 0,
+          "courseReserve": 1.17,
+          "treeCount": 45,
+          "layeredCrowns": 450,
+          "drawBatches": 3,
+          "area": [
+            -246,
+            -147.2,
+            235.17,
+            247.3
+          ]
+        }
+      }
+    },
+    {
+      "seat": "largeLanding",
+      "on": true,
+      "r": {
+        "key": "largeLanding",
+        "draws": 76,
+        "triangles": 952086,
+        "belt": {
+          "nativeOriginalGroundSamples": 1887,
+          "originalCourseKept": true,
+          "originalGroundKept": true,
+          "addedColliders": 0,
+          "courseReserve": 1.17,
+          "treeCount": 45,
+          "layeredCrowns": 450,
+          "drawBatches": 3,
+          "area": [
+            -246,
+            -147.2,
+            235.17,
+            247.3
+          ]
+        }
+      }
+    },
+    {
+      "seat": "courseEdge",
+      "on": false,
+      "r": {
+        "key": "courseEdge",
+        "draws": 38,
+        "triangles": 876832,
+        "belt": {
+          "nativeOriginalGroundSamples": 1887,
+          "originalCourseKept": true,
+          "originalGroundKept": true,
+          "addedColliders": 0,
+          "courseReserve": 1.17,
+          "treeCount": 45,
+          "layeredCrowns": 450,
+          "drawBatches": 3,
+          "area": [
+            -246,
+            -147.2,
+            235.17,
+            247.3
+          ]
+        }
+      }
+    },
+    {
+      "seat": "courseEdge",
+      "on": true,
+      "r": {
+        "key": "courseEdge",
+        "draws": 43,
+        "triangles": 926352,
+        "belt": {
+          "nativeOriginalGroundSamples": 1887,
+          "originalCourseKept": true,
+          "originalGroundKept": true,
+          "addedColliders": 0,
+          "courseReserve": 1.17,
+          "treeCount": 45,
+          "layeredCrowns": 450,
+          "drawBatches": 3,
+          "area": [
+            -246,
+            -147.2,
+            235.17,
+            247.3
+          ]
+        }
+      }
+    },
+    {
+      "seat": "acrossFromShelter",
+      "on": false,
+      "r": {
+        "key": "acrossFromShelter",
+        "draws": 151,
+        "triangles": 1027172,
+        "belt": {
+          "nativeOriginalGroundSamples": 1887,
+          "originalCourseKept": true,
+          "originalGroundKept": true,
+          "addedColliders": 0,
+          "courseReserve": 1.17,
+          "treeCount": 45,
+          "layeredCrowns": 450,
+          "drawBatches": 3,
+          "area": [
+            -246,
+            -147.2,
+            235.17,
+            247.3
+          ]
+        }
+      }
+    },
+    {
+      "seat": "acrossFromShelter",
+      "on": true,
+      "r": {
+        "key": "acrossFromShelter",
+        "draws": 154,
+        "triangles": 1069932,
+        "belt": {
+          "nativeOriginalGroundSamples": 1887,
+          "originalCourseKept": true,
+          "originalGroundKept": true,
+          "addedColliders": 0,
+          "courseReserve": 1.17,
+          "treeCount": 45,
+          "layeredCrowns": 450,
+          "drawBatches": 3,
+          "area": [
+            -246,
+            -147.2,
+            235.17,
+            247.3
+          ]
+        }
+      }
+    },
+    {
+      "seat": "overlook",
+      "on": false,
+      "r": {
+        "key": "overlook",
+        "draws": 69,
+        "triangles": 902470,
+        "belt": {
+          "nativeOriginalGroundSamples": 1887,
+          "originalCourseKept": true,
+          "originalGroundKept": true,
+          "addedColliders": 0,
+          "courseReserve": 1.17,
+          "treeCount": 45,
+          "layeredCrowns": 450,
+          "drawBatches": 3,
+          "area": [
+            -246,
+            -147.2,
+            235.17,
+            247.3
+          ]
+        }
+      }
+    },
+    {
+      "seat": "overlook",
+      "on": true,
+      "r": {
+        "key": "overlook",
+        "draws": 74,
+        "triangles": 951990,
+        "belt": {
+          "nativeOriginalGroundSamples": 1887,
+          "originalCourseKept": true,
+          "originalGroundKept": true,
+          "addedColliders": 0,
+          "courseReserve": 1.17,
+          "treeCount": 45,
+          "layeredCrowns": 450,
+          "drawBatches": 3,
+          "area": [
+            -246,
+            -147.2,
+            235.17,
+            247.3
+          ]
+        }
+      }
+    }
+  ],
+  "errors": [],
+  "sceneryOnly": true,
+  "abChangedOver8RGB": {
+    "largeLanding": 14753,
+    "courseEdge": 26131,
+    "acrossFromShelter": 4606,
+    "overlook": 20672
+  }
+}
