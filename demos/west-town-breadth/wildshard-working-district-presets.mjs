@@ -52,12 +52,13 @@ export function resolveWildshardWorkingDistricts(search){
    'north-riding-meadow','north-oval-turf-and-hardwood','north-oval-swept-meadow','north-oval-south-leg'])o.set(k,'');
   if(['north-riding-longlight','north-oval-working-gates'].includes(choice))o.set('north-riding-longlight','');
   if(choice==='north-oval-working-gates')o.set('north-oval-working-gates','');
- }else if(choice==='range-exercise-grounds'){
+ }else if(choice==='range-exercise-grounds'||choice==='range-catchwater-walk'){
   for(const [k,v] of [['batch','west-envelopes'],['block-study','town-walk']]){
    if(o.has(k)&&o.get(k)!==v)throw Error('This Range preview retains the signed route and town geometry');
    o.set(k,v);
   }
   for(const flag of range)o.set(flag,'');
+  if(choice==='range-catchwater-walk')o.set('range-stone-catchwaters','');
   for(const flag of [...games,'stable-play','park-orchard-play','west-junction-play'])o.delete(flag);
  }else if(choice==='north-oval-workgrounds'){
   o.set('north-oval-turf-and-hardwood','');o.set('north-oval-swept-meadow','');

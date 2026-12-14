@@ -1,0 +1,134 @@
+{
+  "signed": 1929,
+  "missing": 0,
+  "route": {
+    "mode": "staged eye-height Three.js camera; not a new playable route",
+    "meters": 98,
+    "chosenSourceSeat": 0,
+    "sourceGroundSamples": 1092,
+    "clearedSideAndCenterRays": 1092,
+    "rejectedRouteCandidates": 0,
+    "terrainChanged": false,
+    "collisionChanged": false,
+    "eyeHeight": 1.72,
+    "nativeSettsSeated": 1,
+    "largestNativeStep": 0.168,
+    "connectedHandoffs": 7
+  },
+  "catchwaters": {
+    "signedPavingAndTerrainRetained": true,
+    "rows": [
+      {
+        "name": "Upper gathering rill",
+        "centre": [
+          -54.4,
+          68.7
+        ],
+        "nativeFootingRays": 75,
+        "clearanceMetres": 16.81,
+        "lengthMetres": 9.7,
+        "wettedBankQuads": 98
+      },
+      {
+        "name": "Middle retaining pool",
+        "centre": [
+          -34.6,
+          102.1
+        ],
+        "nativeFootingRays": 75,
+        "clearanceMetres": 4.67,
+        "lengthMetres": 11,
+        "wettedBankQuads": 98
+      },
+      {
+        "name": "Lower trough at the exercise turn",
+        "centre": [
+          -37.6,
+          126.7
+        ],
+        "nativeFootingRays": 75,
+        "clearanceMetres": 4.58,
+        "lengthMetres": 10.3,
+        "wettedBankQuads": 98
+      }
+    ],
+    "totalPredictedGroundQueries": 261,
+    "fittedWaterLengthMetres": 31,
+    "animatedSurfaceBatches": 1,
+    "extraDraws": 3,
+    "addedColliders": 0
+  },
+  "frames": [
+    [
+      "whole-basin-0",
+      0.14,
+      [
+        -54.4,
+        0.98,
+        68.7
+      ]
+    ],
+    [
+      "whole-basin-1",
+      0.42,
+      [
+        -34.6,
+        0.98,
+        102.1
+      ]
+    ],
+    [
+      "whole-basin-2",
+      0.72,
+      [
+        -37.6,
+        0.98,
+        126.7
+      ]
+    ],
+    [
+      "upper-layout-on-the-walk",
+      0.35,
+      null
+    ],
+    [
+      "lower-layout-on-the-walk",
+      0.71,
+      null
+    ]
+  ],
+  "matchedNativeComparisons": [
+    {
+      "view": "whole-basin-0",
+      "pixelsOverSixRGB": 1482,
+      "before": "b8662bfc1dda8e641b8ae135f2be449975e386e10070883bbcdd88d2c71c0743",
+      "after": "259a4fa8a82b621608be49521d0496d5ced4b528b4a917e1642bc46abd665a41"
+    },
+    {
+      "view": "whole-basin-1",
+      "pixelsOverSixRGB": 14102,
+      "before": "92f0eda8de684d85da3b37429b90945a77d1ce1456f68b7a92938a5f97c0c36b",
+      "after": "eecc01f7b50a9b971950cde41530edc6df29fa2360caa0ee06894d882335503c"
+    },
+    {
+      "view": "whole-basin-2",
+      "pixelsOverSixRGB": 25528,
+      "before": "85b3d7b0a3156a8996ec62cc86c693dd7fb540667ce07b411c3d2a83d56331a5",
+      "after": "7c8c9b20069054788c860c48b91c1e46338d5e8869c40acca7ee7f3bd936b7e0"
+    },
+    {
+      "view": "upper-layout-on-the-walk",
+      "pixelsOverSixRGB": 6402,
+      "before": "6d260cb9af5923d35c7ba1692356736c48ea2728c934a5901a2d0819d7fa0da5",
+      "after": "e06fba112233a9963ffd31df85332ee136e1d7fe7e963b7a6d9a78a1b50ab402"
+    },
+    {
+      "view": "lower-layout-on-the-walk",
+      "pixelsOverSixRGB": 0,
+      "before": "206d2a40ed37ac73bb04be1d27d2bb39f7080ae97d888f0a668755c73ce60565",
+      "after": "206d2a40ed37ac73bb04be1d27d2bb39f7080ae97d888f0a668755c73ce60565"
+    }
+  ],
+  "fixedCameraWaterTimePixelDifference": 2253,
+  "scope": "Matched preview only. The lower wide camera is left as an occlusion negative control, not a visibility claim."
+}
