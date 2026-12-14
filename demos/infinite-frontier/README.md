@@ -673,3 +673,14 @@ doesn't teleport or compute an automatic walking route.
 node demos/infinite-frontier/frontier-atlas-traces-test.mjs
 node demos/infinite-frontier/capture-atlas-traces.mjs LOCAL_REVIEW_URL OUTPUT_DIR
 ```
+
+## Continuous Wayfarer-to-Ochre route verification
+
+The browser harness starts at ordinary Wayfarer spawn, picks the
+Siltworks bearing from the Atlas, uses real survey-sail input to
+cross the streamed world, lands at Ochre, then walks to the intake
+and opens it. No test-only movement or camera teleport is used.
+
+```sh
+node demos/infinite-frontier/capture-wayfarer-to-ochre.mjs LOCAL_REVIEW_URL OUTPUT_DIR
+```
