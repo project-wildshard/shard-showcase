@@ -754,3 +754,14 @@ Compare the same view with `powder=legacy`.
 ```sh
 node demos/infinite-frontier/capture-frontier-glacial-powder.mjs LOCAL_REVIEW_URL OUTPUT_DIR
 ```
+
+## Cypress fronds
+
+Both cypress models use editable procedural branch cards. Each carries
+an alternating, alpha-cut frond mask rather than a solid sheet.
+The leaf change is visual; trunk locations and collision are unchanged.
+
+```sh
+node demos/infinite-frontier/reedwater-cypress-leaf-atlas-test.mjs
+node demos/infinite-frontier/capture-cypress-leaf-atlas.mjs LOCAL_REVIEW_URL OUTPUT_DIR
+```

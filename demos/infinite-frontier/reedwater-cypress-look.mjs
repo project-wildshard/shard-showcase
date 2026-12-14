@@ -1,9 +1,12 @@
+import {makeCypressLeafAtlas} from './reedwater-cypress-leaf-atlas.mjs';
 import * as T from 'three';
 import {WATER,hash} from './world.mjs';
 import {cypressField} from './reedwater-cypress-field.mjs';
 const C=v=>new T.Color(v),V=(x,y,z)=>new T.Vector3(x,y,z),tau=Math.PI*2;
 const bark=new T.MeshStandardMaterial({vertexColors:true,roughness:.91,side:T.DoubleSide});
-const leaves=new T.MeshStandardMaterial({vertexColors:true,roughness:.88,side:T.DoubleSide});
+const leafAtlas=makeCypressLeafAtlas();
+const legacyLeaves=typeof location!=='undefined'&&new URLSearchParams(location.search).get('leafStyle')==='legacy';
+const leaves=new T.MeshStandardMaterial({vertexColors:true,map:legacyLeaves?null:leafAtlas.map,alphaTest:legacyLeaves?0:.31,roughness:.88,side:T.DoubleSide});
 const moss=new T.MeshStandardMaterial({vertexColors:true,roughness:.95,side:T.DoubleSide});
 const barkTone=['#3d3831','#675742','#483e31','#765f43','#3c4a39'].map(C);
 const leafTone=['#394540','#3e5f4d','#617751','#78885a','#2e4b44','#597050'].map(C);
@@ -30,11 +33,11 @@ bark.onBeforeCompile=s=>{
 };
 bark.customProgramCacheKey=()=>'reedwater-cypress-brushed-bark';
 function meshBuffer(){
- const pre=[],col=[],ix=[];
- const at=(p,c)=>{const i=pre.length/3;pre.push(...p.toArray());col.push(...c.toArray());return i;};
+ const pre=[],col=[],ix=[],uv=[];
+ const at=(p,c,x=0,y=0)=>{const i=pre.length/3;pre.push(...p.toArray());col.push(...c.toArray());uv.push(x,y);return i;};
  const q=(a,b,c,d)=>ix.push(a,b,c,a,c,d);
  const tr=(a,b,c)=>ix.push(a,b,c);
- const bake=()=>{const g=new T.BufferGeometry().setAttribute('position',new T.Float32BufferAttribute(pre,3)).setAttribute('color',new T.Float32BufferAttribute(col,3)).setIndex(ix);g.computeVertexNormals();g.computeBoundingSphere();return g;};
+ const bake=()=>{const g=new T.BufferGeometry().setAttribute('position',new T.Float32BufferAttribute(pre,3)).setAttribute('color',new T.Float32BufferAttribute(col,3)).setAttribute('uv',new T.Float32BufferAttribute(uv,2)).setIndex(ix);g.computeVertexNormals();g.computeBoundingSphere();return g;};
  return {at,q,tr,bake};
 }
 function woodySpline(buf,knots,radii,seed,sides=7){
@@ -61,9 +64,9 @@ function crownLeaf(buf,root,yaw,length,width,rise,seed){
   q.y+=rise*Math.sin(m*Math.PI)-length*.13*m*m;
   const c=palette(leafTone,j+seed,12);
   const row=[
-   buf.at(q.clone().addScaledVector(side,-k).add(V(0,-.23*k,0)),c.clone().lerp(c0,.55)),
-   buf.at(q.clone().add(V(0,.19+.41*k,0)),c0.clone().lerp(c,.51)),
-   buf.at(q.clone().addScaledVector(side,k).add(V(0,-.18*k,0)),c.clone().multiplyScalar(.88))
+   buf.at(q.clone().addScaledVector(side,-k).add(V(0,-.23*k,0)),c.clone().lerp(c0,.55),m,0),
+   buf.at(q.clone().add(V(0,.19+.41*k,0)),c0.clone().lerp(c,.51),m,.5),
+   buf.at(q.clone().addScaledVector(side,k).add(V(0,-.18*k,0)),c.clone().multiplyScalar(.88),m,1)
   ];
   if(last)for(let i=0;i<2;i++)buf.q(last[i],last[i+1],row[i+1],row[i]);last=row;
  }
@@ -112,5 +115,5 @@ export function buildCypressBasin(){
    });g.computeBoundingSphere();
   }
  }
- return {root,receipt:{rootedCypress:rows.length,floodedRoots:rows.filter(p=>p.y<WATER).length,nativeSites:rows.length,instancedDraws:root.children.length},clear(x,z){return rows.every(q=>(x-q.x)**2+(z-q.z)**2>(q.s*.53)**2);}};
+ return {root,receipt:{rootedCypress:rows.length,floodedRoots:rows.filter(p=>p.y<WATER).length,nativeSites:rows.length,instancedDraws:root.children.length,leafMaskCoverage:leafAtlas.coverage},clear(x,z){return rows.every(q=>(x-q.x)**2+(z-q.z)**2>(q.s*.53)**2);}};
 }
