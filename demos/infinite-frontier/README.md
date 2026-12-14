@@ -354,3 +354,18 @@ the same player controls.
 ```sh
 node demos/infinite-frontier/highfold-spindrift-test.mjs
 ```
+
+
+## The Coralglass Wind Garden
+
+Use `?entry=coralglass-lift` to approach the Wind Garden from the
+dunes. Step onto the lower deck's central carriage and press **E**.
+The platform carries the player 17.8 m up to a walkable outer balcony.
+The rotating canvas assembly, sandstone galleries and step-off are
+all shown in the native run. The viewing shortcut
+`?entry=coralglass-wind-vista` does not ride the lift.
+
+```sh
+node demos/infinite-frontier/coralglass-lift-test.mjs
+node demos/infinite-frontier/capture-coralglass-lift.mjs LOCAL_REVIEW_URL OUTPUT_DIR
+```
