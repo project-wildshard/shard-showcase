@@ -1,0 +1,143 @@
+{
+  "signed": 1929,
+  "missing": 0,
+  "route": {
+    "sceneryCameraOnly": true,
+    "routeMeters": 87.23,
+    "sampledNativeFloorPositions": 1330,
+    "checkedGeometryRays": 7950,
+    "spanWidth": 2.42,
+    "originalGradeMaxStep": 0.0008,
+    "leafTouches": 0,
+    "testedStaticGroups": [
+      "aqueduct",
+      "native roads",
+      "forges",
+      "upper galleries",
+      "lower settling pools"
+    ],
+    "originalRouteUnchanged": true,
+    "starts": [
+      7.78,
+      1.35
+    ],
+    "endAtPassOnly": [
+      94.94,
+      0.67
+    ],
+    "chapters": [
+      "East Gate",
+      "Road past the forge terraces",
+      "Sightline into the aqueduct",
+      "East Ironwash and the valley",
+      "Under Braided Weir",
+      "Waterkeepers\u2019 steps above the road",
+      "Below the cliff galleries",
+      "Shardbreak Pass threshold"
+    ]
+  },
+  "yards": {
+    "fittedWorkingCourts": [
+      {
+        "label": "Hammer-yard weather court",
+        "x": 26,
+        "z": -12.1,
+        "ground": 0.28168804608040765,
+        "nativeFoundations": 35,
+        "nearestOriginalTrack": 10.55,
+        "slope": 0.29
+      },
+      {
+        "label": "Ironwash material crossing",
+        "x": 44,
+        "z": 12.1,
+        "ground": 0.744863197963628,
+        "nativeFoundations": 35,
+        "nearestOriginalTrack": 10.58,
+        "slope": 0.4
+      },
+      {
+        "label": "Slag-cutter\u2019s open store",
+        "x": 66,
+        "z": 12.1,
+        "ground": 1.207659222331564,
+        "nativeFoundations": 35,
+        "nearestOriginalTrack": 10.75,
+        "slope": 0.33
+      }
+    ],
+    "modelledClothSections": 540,
+    "nativeTerrainQueries": 560,
+    "unchangedNativeRoad": true,
+    "addedColliders": 0
+  },
+  "cliff": {
+    "originalCliffVertices": 26264,
+    "materialMeshes": 1,
+    "styledWatercourseSeams": 2,
+    "originalCliffGeometryRetained": true,
+    "addedDraws": 0,
+    "addedColliders": 0
+  },
+  "shots": [
+    [
+      "below the aqueduct",
+      0.54,
+      [
+        115,
+        25,
+        -8
+      ]
+    ],
+    [
+      "cliff and falls",
+      0.7,
+      [
+        108,
+        24,
+        12
+      ]
+    ],
+    [
+      "wide sculpted cliff",
+      0.84,
+      [
+        107,
+        22,
+        -13
+      ]
+    ],
+    [
+      "toward closed pass",
+      0.95,
+      null
+    ]
+  ],
+  "matchedNativeComparisons": [
+    {
+      "name": "below the aqueduct",
+      "pixelsOverSixRGB": 57199,
+      "before": "e2a931476ce80d649143361b5d4713d3e647b0c8797223c5962f3fc80e179ae5",
+      "after": "210b395d38d447073c52ee1f7cbc63a984b35aa298ef995b5d4ad73ad2ae7814"
+    },
+    {
+      "name": "cliff and falls",
+      "pixelsOverSixRGB": 90932,
+      "before": "e1306cfc59e7c8ce883b0643da9bd308ce6a8b4ad0071aa4ea776b9d4f1e52b7",
+      "after": "01db57b0904577e6d5e2bff469a4a634cb4002212c9c774272b9f88eb61b8f81"
+    },
+    {
+      "name": "wide sculpted cliff",
+      "pixelsOverSixRGB": 105204,
+      "before": "d443bf4a293a3501a06b8db484d8746a67bd930dfc360f54855ee7aba030ea52",
+      "after": "70a4438e752f6607b55f484a4201d615e506c16b4de81b82adf09d46634542df"
+    },
+    {
+      "name": "toward closed pass",
+      "pixelsOverSixRGB": 53734,
+      "before": "97326c458a7dedafd134c2e356274521b5e514a0c00ff723c812cc436fbcab88",
+      "after": "f43aad1567a7f6a9fbde733d48540798a0236236bee692eb8f7b077ff13533ee"
+    }
+  ],
+  "scope": "Native matched cliff shots, iron staining and foliage dampness on original terrain and no silhouette, gallery, collision or hydrology alterations. Overtook original shader stage, not new lighting pass."
+}
