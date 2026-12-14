@@ -1,0 +1,82 @@
+{
+  "scope": "Matched same-camera, same-runtime aesthetic preview; no deployed version.",
+  "geometry": {
+    "sceneryOnly": true,
+    "originalWallSlotsAndRoutesUnchanged": true,
+    "ceramicPanels": [
+      {
+        "name": "Cistern rain gauge",
+        "center": [
+          -42.4,
+          2.83,
+          37.91
+        ],
+        "width": 1.96,
+        "minY": 2.37
+      },
+      {
+        "name": "Canal flow and sluice hours",
+        "center": [
+          -42.4,
+          2.84,
+          45.63
+        ],
+        "width": 2.03,
+        "minY": 2.375
+      }
+    ],
+    "glazedTesserae": 528,
+    "wallProofRays": 50,
+    "addedColliders": 0,
+    "drawBatches": 2
+  },
+  "browser": {
+    "sceneryOnly": true,
+    "originalWallSlotsAndRoutesUnchanged": true,
+    "ceramicPanels": [
+      {
+        "name": "Cistern rain gauge",
+        "center": [
+          -42.4,
+          2.83,
+          37.91
+        ],
+        "width": 1.96,
+        "minY": 2.37
+      },
+      {
+        "name": "Canal flow and sluice hours",
+        "center": [
+          -42.4,
+          2.84,
+          45.63
+        ],
+        "width": 2.03,
+        "minY": 2.375
+      }
+    ],
+    "glazedTesserae": 528,
+    "wallProofRays": 50,
+    "addedColliders": 0,
+    "drawBatches": 2
+  },
+  "nativeRouteSamples": 1929,
+  "nativeSamplesChanged": false,
+  "frames": {
+    "both-panels-on-the-fountain-wall.png": {
+      "before": "f448a21866220b6ab49efe3288f4de7a2a3c109da8adaf34b701a7c0a851b8e7",
+      "after": "30304d170ea71f862c93b928dba8e0d514ecb668842ae10ed1130815be70f411",
+      "changedPixelsOverSixRGB": 19913
+    },
+    "south-mural-near-the-wall.png": {
+      "before": "c9ece436ef39e82d88892b1ed6368dc6d85b2ac1cfc33322b454c8da3b4c7946",
+      "after": "fe529b158cd04145a857598307b6be91143370bd7390f29614acabf64731d467",
+      "changedPixelsOverSixRGB": 25158
+    },
+    "walkway-to-the-fountain.png": {
+      "before": "8add0cd06850abf7ec915510853534254e15272bc84d82a62b9975a7df206020",
+      "after": "57fa72bd0c4789f08ecf68f6ed176d83857495260a0b610e06daedad6ab51569",
+      "changedPixelsOverSixRGB": 25349
+    }
+  }
+}

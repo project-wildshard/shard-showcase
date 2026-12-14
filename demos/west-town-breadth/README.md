@@ -3432,3 +3432,6 @@ Add `&shardbreak-crest-and-saddle`. Seven asymmetric crest profiles frame the wa
 
 ### Coherent basin weather
 Add `&basin-wide-weather-sky`. Nine coherent weather masses form an asymmetric cloud bank with stronger volume. Use `&civic-cloud-ceiling` as the baseline for matched comparisons. It reuses the original sky geometry and render pass.
+
+### Waterkeepers’ glazed charts
+Add `&watercourt-keepers-ceramics`. Two inset hand-glazed charts sit on the existing fountain wall. A raycast grid seats each panel without covering the active fountain, doors, or waterway.
