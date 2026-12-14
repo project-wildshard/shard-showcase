@@ -1349,3 +1349,11 @@ Eighteen shoreline clusters contain 860 grounded red mangroves and 4,300 modelle
 ```sh
 node demos/infinite-frontier/capture-saltglass-mangrove-belt.mjs LOCAL_REVIEW_URL OUTPUT_DIR
 ```
+
+## Saltglass water light
+
+Wind ripples and uneven eelgrass patches replace the regular dotted pattern. Shore wash follows actual water depth, with directional reflection and camera-facing glint fading at grazing angles. This is a visual change only; bathymetry and boat physics remain exact.
+
+```sh
+node demos/infinite-frontier/capture-saltglass-water-light.mjs LOCAL_REVIEW_URL OUTPUT_DIR
+```

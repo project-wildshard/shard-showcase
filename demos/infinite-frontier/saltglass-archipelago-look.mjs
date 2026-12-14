@@ -11,7 +11,15 @@ export function saltglassSoundings(){
   };
  });
 }
-export const saltglassWaterDecl='uniform sampler2D saltglassSoundings; uniform float saltglassWet;';
+export const saltglassWaterDecl=`
+ uniform sampler2D saltglassSoundings;
+ uniform float saltglassWet;
+ float sgHash(vec2 p){vec3 v=fract(vec3(p.x,p.y,p.x)*vec3(.1173,.1031,.1099));v+=dot(v,v.yzx+27.13);return fract((v.x+v.y)*v.z);}
+ float sgNoise(vec2 p){
+  vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);
+  return mix(mix(sgHash(i),sgHash(i+vec2(1,0)),f.x),mix(sgHash(i+vec2(0,1)),sgHash(i+vec2(1)),f.x),f.y);
+ }
+`;
 export const saltglassWaterHook=`
  if(saltglassWet>.001){
   vec2 ll=p-vec2(${SALTGLASS.x.toFixed(1)},${SALTGLASS.z.toFixed(1)});
@@ -19,15 +27,27 @@ export const saltglassWaterHook=`
   float m=(1.-smoothstep(1540.,2380.,abs(q.x)))*(1.-smoothstep(1860.,2465.,abs(q.y)));
   if(m>.001){
    vec2 uv=clamp(q/5200.+.5,.004,.996);
-   float depth=texture2D(saltglassSoundings,uv).r*23.-9.;
-   float shallows=1.-smoothstep(.62,6.9,depth);
-   float crests=.62*sin(q.x*.105+q.y*.12-clock*1.04)+.31*sin(q.x*.277-q.y*.165+clock*1.23);
-   float seagrass=smoothstep(.02,.08,crests*.09+.017)*(1.-shallows);
-   vec3 ink=mix(vec3(.021,.220,.259),vec3(.152,.442,.377),shallows*.88);
-   ink=mix(ink,vec3(.374,.609,.485),pow(shallows,3.)*.73);
-   ink+=vec3(.33,.38,.32)*pow(max(0.,crests),5.)*shallows*.21-vec3(.013,.051,.039)*seagrass;
-   ink=mix(ink,skyReflection,f*.28)+vec3(.98,.76,.49)*sun*.44;
-   rgb=mix(rgb,ink,m*.93);
+   float depth=max(0.,texture2D(saltglassSoundings,uv).r*23.-9.);
+   float fine=1.-smoothstep(.20,2.35,max(length(dFdx(q)),length(dFdy(q))));
+   float wide=1.-smoothstep(1.1,14.,max(length(dFdx(q)),length(dFdy(q))));
+   vec2 bend=vec2(sgNoise(q*.035+15.),sgNoise(q*.025-26.))*4.8;
+   vec3 waves=vec3(dot(q+bend,vec2(.49,.34)),dot(q-bend,vec2(-.73,.69)),dot(q+1.8*bend,vec2(1.35,.91))) - clock*vec3(.71,-1.24,1.78);
+   vec2 chord=.064*vec2(.82,.57)*cos(waves.x)*wide+.036*vec2(-.73,.69)*cos(waves.y)*fine+.018*vec2(1.35,.91)*cos(waves.z)*fine;
+   vec3 N=normalize(vec3(chord.x,1.,chord.y)),eye=normalize(cameraPosition-surf);
+   float reflectance=.022+.56*pow(max(0.,1.-dot(N,eye)),4.);
+   float ripple=.54*sin(waves.x)*wide+.30*sin(waves.y)*fine+.16*sin(waves.z)*fine;
+   float shallows=1.-smoothstep(.42,6.85,depth);
+   float grain=sgNoise(q*.031)*.57+sgNoise(q*.074-39.)*.28+sgNoise(q*.129+11.)*.15;
+   float eelField=smoothstep(.43,.76,grain)*smoothstep(.85,2.45,depth)*(1.-smoothstep(4.3,6.7,depth));
+   vec3 pigment=mix(vec3(.012,.152,.221),vec3(.208,.508,.397),shallows*.90);
+   pigment=mix(pigment,vec3(.427,.625,.435),pow(shallows,4.)*.69);
+   pigment=mix(pigment,vec3(.077,.258,.232),eelField*.48);
+   pigment*=.96+.105*grain+.044*ripple;
+   float wash=(1.-smoothstep(.35,1.06,depth))*smoothstep(.47,.81,grain+.13*wide*ripple);
+   float shimmer=pow(max(.0,dot(reflect(-eye,N),normalize(waterSun))),44.);
+   vec3 ink=mix(pigment,skyReflection,reflectance*.78);
+   ink+=vec3(.74,.80,.64)*wash*(.11+.04*fine*ripple)+vec3(.94,.76,.51)*shimmer*.43;
+   rgb=mix(rgb,ink,m*.94);
   }
  }
 `;
