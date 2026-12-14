@@ -46,3 +46,20 @@ The nearby gorge grasses and slate fragments root against the actual
 drawn terrain triangles, including at fine/coarse edges; the art-only
 passes add no new ground collision surfaces. See
 `gorge-ground-cover-test.mjs` for deterministic seating checks.
+
+## Distant provinces
+
+Use `?entry=rainwood`, `?entry=ochre`, or `?entry=whitecrown` to load
+three different locations. They share the same streaming world and
+have different landforms, not different meshes built into the camera
+modes: wet karst, stratified mesas, and glacial uplift. These starting
+locations are inspection shortcuts, not a claim of a documented
+end-to-end walk between the provinces. The open-world gameplay today
+is exploration and the tested Wayfarer crossing; the standalone
+natural stone formations are environmental art, not physical barriers.
+
+```sh
+node demos/infinite-frontier/regional-relief-test.mjs
+node demos/infinite-frontier/frontier-climate-test.mjs
+node demos/infinite-frontier/capture-frontier-regions.mjs LOCAL_REVIEW_URL OUTPUT_DIR
+```

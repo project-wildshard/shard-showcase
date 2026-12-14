@@ -1,6 +1,7 @@
+import {regionalRelief} from "./regional-relief.mjs";
 // All inputs are absolute metre coordinates, independent of scene origin,
 // drawing tessellation and load order. No old town geometry is used.
-export const TILE=256, WATER=7, SEED=9275173, NEAR=32, FAR=16, RADIUS=5;
+export const TILE=256, WATER=7, SEED=9275173, NEAR=64, MID=32, FAR=16, RADIUS=5;
 export const SPAWN={x:-285,z:-425,yaw:1.02,pitch:-.17};
 export const mix=(a,b,t)=>a+(b-a)*t,clip=(t,a=0,b=1)=>Math.max(a,Math.min(b,t));
 const smooth=(a,b,t)=>{const u=clip((t-a)/(b-a));return u*u*(3-2*u);};
@@ -25,7 +26,8 @@ export function land(x,z){
  const above=8+210*crest*belt+31*hills+11*(noise(x*.013,z*.013)-.5);
  const levee=smooth(width*.79,width+26,d),low=-3.1+5.1*smooth(4,width,d)+1.2*(noise(x*.012,z*.012)-.5);
  const bank=5.0*Math.exp(-((d-width-7)**2)/870)*(1-.55*moisture);
- const y=mix(low,above,levee)+bank;
+ const primary=mix(low,above,levee)+bank;
+ const y=regionalRelief(x,z,primary,noise);
  const forest=d>width+15&&d<2100&&y<121&&moisture*.58+fb(x*.007,z*.007)*.42>.424;
  return {y,d,forest,bank:width,moisture,ridge:belt,crag};
 }
@@ -35,8 +37,17 @@ export const height=(x,z)=>land(x,z).y;
 // samples. At a coarse/fine interface both surfaces thus share the same line.
 export function tileHeight(cx,cz,i,j,n){
  const x=(cx+i/n)*TILE,z=(cz+j/n)*TILE;
- if(n===NEAR&&((i===0||i===n)&&j%2===1))return (height(x,z-TILE/n)+height(x,z+TILE/n))/2;
- if(n===NEAR&&((j===0||j===n)&&i%2===1))return (height(x-TILE/n,z)+height(x+TILE/n,z))/2;
+ if(n>FAR){
+  const ratio=n/FAR;
+  if((i===0||i===n)&&j%ratio!==0){
+   const lo=Math.floor(j/ratio)*ratio;
+   return mix(height(x,(cz+lo/n)*TILE),height(x,(cz+(lo+ratio)/n)*TILE),(j-lo)/ratio);
+  }
+  if((j===0||j===n)&&i%ratio!==0){
+   const lo=Math.floor(i/ratio)*ratio;
+   return mix(height((cx+lo/n)*TILE,z),height((cx+(lo+ratio)/n)*TILE,z),(i-lo)/ratio);
+  }
+ }
  return height(x,z);
 }
 // Match the triangles we actually draw, including shared-edge interpolation.
@@ -48,11 +59,15 @@ export function renderedHeight(cx,cz,x,z,n){
  const a=tileHeight(cx,cz,i,j,n),b=tileHeight(cx,cz,i+1,j,n),c=tileHeight(cx,cz,i,j+1,n),d=tileHeight(cx,cz,i+1,j+1,n);
  return u+v<=1?a+(b-a)*u+(c-a)*v:d+(c-d)*(1-u)+(b-d)*(1-v);
 }
+export function groundAtWalk(x,z){
+ const cx=Math.floor(x/TILE),cz=Math.floor(z/TILE);
+ return renderedHeight(cx,cz,x,z,NEAR);
+}
 export function windowPlan(x,z){
  const cx=Math.floor(x/TILE),cz=Math.floor(z/TILE),out=[];
  for(let j=-RADIUS;j<=RADIUS;j++)for(let i=-RADIUS;i<=RADIUS;i++){
   const ring=Math.max(Math.abs(i),Math.abs(j)),X=cx+i,Z=cz+j;
-  out.push({x:X,z:Z,n:ring<=2?NEAR:FAR,key:X+':'+Z,ring,d:i*i+j*j});
+  out.push({x:X,z:Z,n:ring<=1?NEAR:ring<=2?MID:FAR,key:X+':'+Z,ring,d:i*i+j*j});
  }
  return {cx,cz,tiles:out.sort((a,b)=>a.d-b.d)};
 }
