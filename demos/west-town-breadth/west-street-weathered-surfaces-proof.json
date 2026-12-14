@@ -1,0 +1,107 @@
+{
+  "key": "Main Street to Pump House continuous review",
+  "draws": 1684,
+  "triangles": 6857514,
+  "material": {
+    "surfaceBatches": 15,
+    "scopes": [
+      "West Gate and four Zip House warehouse faces",
+      "Main Street lease lots: dressed approaches, different roof frames",
+      "West Gate trade street \u00b7 signed working porch sequence"
+    ],
+    "families": [
+      "iron",
+      "lime",
+      "oak",
+      "stone",
+      "tile"
+    ],
+    "geometricNormalRelief": true,
+    "projection": "meter-scale world projection with distance-filtered grain",
+    "originalGeometry": true,
+    "worldScope": [
+      -131,
+      -67
+    ],
+    "extraDraws": 0,
+    "addedCollision": 0
+  },
+  "route": {
+    "nativeFloorSamples": 2051,
+    "nativePlayerSteps": 2060,
+    "stalledSteps": 0,
+    "traveledMeters": 141.31,
+    "sluiceReach": true,
+    "notTeleported": true,
+    "starts": "West Gate",
+    "ends": "Pump House"
+  },
+  "nativeFrames": {
+    "dimensions": [
+      760,
+      428
+    ],
+    "scope": "Fixed sun and camera; same geometry and lighting; only material toggled, trade motion disabled on both states",
+    "comparisons": [
+      {
+        "index": 0,
+        "pixelsAbove8": 75559,
+        "averageDelta": 3.719,
+        "lumaBefore": 101.67,
+        "lumaAfter": 99.6,
+        "veryDarkBefore": 37413,
+        "veryDarkAfter": 39555
+      },
+      {
+        "index": 1,
+        "pixelsAbove8": 74098,
+        "averageDelta": 3.446,
+        "lumaBefore": 111.78,
+        "lumaAfter": 111.03,
+        "veryDarkBefore": 12968,
+        "veryDarkAfter": 15458
+      },
+      {
+        "index": 2,
+        "pixelsAbove8": 29455,
+        "averageDelta": 1.425,
+        "lumaBefore": 125.86,
+        "lumaAfter": 125.19,
+        "veryDarkBefore": 2636,
+        "veryDarkAfter": 3006
+      },
+      {
+        "index": 3,
+        "pixelsAbove8": 70519,
+        "averageDelta": 3.403,
+        "lumaBefore": 119.14,
+        "lumaAfter": 117.31,
+        "veryDarkBefore": 6259,
+        "veryDarkAfter": 7313
+      },
+      {
+        "index": 4,
+        "pixelsAbove8": 52047,
+        "averageDelta": 2.657,
+        "lumaBefore": 94.19,
+        "lumaAfter": 92.91,
+        "veryDarkBefore": 17360,
+        "veryDarkAfter": 18129
+      },
+      {
+        "index": 5,
+        "pixelsAbove8": 95,
+        "averageDelta": 0.011,
+        "lumaBefore": 102.05,
+        "lumaAfter": 102.05,
+        "veryDarkBefore": 6340,
+        "veryDarkAfter": 6340
+      }
+    ],
+    "selected": [
+      0,
+      1
+    ],
+    "consoleErrors": 0
+  }
+}

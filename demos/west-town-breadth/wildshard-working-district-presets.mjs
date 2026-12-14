@@ -26,15 +26,16 @@ export function resolveWildshardWorkingDistricts(search){
    o.set(k,v);
   }
   for(const k of ['north-south-green-street','ward-morning','main-street','northwest-lanes','park-lane-houses','park-lane-massing','town-infinite-sky','review-controls'])o.set(k,'');
- }else if(choice==='civic-market-reveal'||choice==='civic-after-rain'||choice==='civic-shade-and-water'||choice==='civic-working-watercourse'||choice==='civic-west-gate-to-pump'||choice==='civic-west-trade-approach'||choice==='civic-west-living-trades'){
+ }else if(choice==='civic-market-reveal'||choice==='civic-after-rain'||choice==='civic-shade-and-water'||choice==='civic-working-watercourse'||choice==='civic-west-gate-to-pump'||choice==='civic-west-trade-approach'||choice==='civic-west-living-trades'||choice==='civic-west-weathered-markets'){
   o.set('preset','civic-watercourse');
   for(const flag of ['civic-market-reveal','market-street-sails','ward-awning-wind','main-street-roof-lanterns','main-street-loom-palette','civic-avenue-materials','civic-roofline-swifts'])o.set(flag,'');
   if(choice!=='civic-market-reveal')for(const flag of ['civic-reveal-directional-light','civic-stone-rainline','civic-dyers-vaults'])o.set(flag,'');
-  if(choice==='civic-shade-and-water'||choice==='civic-working-watercourse'||choice==='civic-west-gate-to-pump'||choice==='civic-west-trade-approach'||choice==='civic-west-living-trades')for(const flag of ['civic-mature-planes','civic-pump-masonry'])o.set(flag,'');
-  if(choice==='civic-working-watercourse'||choice==='civic-west-gate-to-pump'||choice==='civic-west-trade-approach'||choice==='civic-west-living-trades')o.set('civic-watercourt-bridgework','');
-  if(choice==='civic-west-gate-to-pump'||choice==='civic-west-trade-approach'||choice==='civic-west-living-trades')o.set('civic-west-gate-prologue','');
-  if(choice==='civic-west-trade-approach'||choice==='civic-west-living-trades')o.set('west-street-working-porches','');
+  if(choice==='civic-shade-and-water'||choice==='civic-working-watercourse'||choice==='civic-west-gate-to-pump'||choice==='civic-west-trade-approach'||choice==='civic-west-living-trades'||choice==='civic-west-weathered-markets')for(const flag of ['civic-mature-planes','civic-pump-masonry'])o.set(flag,'');
+  if(choice==='civic-working-watercourse'||choice==='civic-west-gate-to-pump'||choice==='civic-west-trade-approach'||choice==='civic-west-living-trades'||choice==='civic-west-weathered-markets')o.set('civic-watercourt-bridgework','');
+  if(choice==='civic-west-gate-to-pump'||choice==='civic-west-trade-approach'||choice==='civic-west-living-trades'||choice==='civic-west-weathered-markets')o.set('civic-west-gate-prologue','');
+  if(choice==='civic-west-trade-approach'||choice==='civic-west-living-trades'||choice==='civic-west-weathered-markets')o.set('west-street-working-porches','');
   if(choice==='civic-west-living-trades')o.set('west-living-trades','');
+  if(choice==='civic-west-weathered-markets')o.set('west-street-weathered-surfaces','');
  }else if(choice==='shardbreak-watershed'||choice==='shardbreak-ironwash-reveal'||choice==='shardbreak-ironwash-sidelight'||choice==='shardbreak-forge-terraces'||choice==='shardbreak-mineral-faces'||choice==='shardbreak-light-studies'||choice==='shardbreak-copper-morning'||choice==='shardbreak-working-forges'){
   o.set('preset','shardbreak-ridge');
   for(const k of watershed)o.set(k,'');

@@ -1,3 +1,4 @@
+import {repairWestStreetSurfaces} from "./west-street-weathered-surfaces.mjs";
 import {fitGreenStreet} from "./north-south-green-street.mjs";
 import {buildLivingWestTrades} from "./west-living-trades.mjs";
 import {buildEastIronwashWorkstations} from "./east-ironwash-working-stations.mjs";
@@ -2272,6 +2273,12 @@ if(livingWestTrades)window.westLivingTradeReview=(key,phase,on)=>{
  const sign=Math.sign(spot.z),h=key==='scale'?1.28:key==='cloth'?1.65:1.43;
  const frame=wardView(key,[spot.x-2.45,spot.y+1.88,spot.z-sign*3.04],[spot.x,spot.y+h,spot.z],57);
  return {...frame,proof:livingWestTrades.proof,station:spot,route:westCivicWatercourse.proof};
+};
+const westStreetSurfaces=westWorkingPorches&&opt.has("west-street-weathered-surfaces")?repairWestStreetSurfaces(scene):null;
+if(westStreetSurfaces)window.westStreetSurfaceReview=(t,on)=>{
+ westStreetSurfaces.toggle(on);
+ const frame=window.westCivicWatercourseReview(t);
+ return {...frame,material:westStreetSurfaces.receipt,route:westCivicWatercourse.proof};
 };
 if(civicDyersVaults||civicStoneRainline)window.civicAfterRainReview=(t,active)=>{
  civicDyersVaults?.toggle(active);
