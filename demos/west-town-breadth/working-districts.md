@@ -78,3 +78,7 @@ with the two shade courts, 12 native-grounded broadleaf trees, and four
 garden banks. The staged film starts one camera sample inside the route
 to avoid the legacy bank filling its opening frame. The original Park
 walk layout and gameplay are unchanged.
+
+With the North Stable gate enabled, add `&stable-north-field-service-houses`
+for two off-road work shelters with visible forage and tack. They keep the
+existing training lanes and both original piers intact.

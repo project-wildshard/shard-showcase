@@ -1,0 +1,159 @@
+{
+  "signed": 1929,
+  "missing": 0,
+  "piers": {
+    "sceneryOnly": true,
+    "seatedReplacementPiers": [
+      [
+        -42.812,
+        -72.08
+      ],
+      [
+        -29.224,
+        -72.08
+      ]
+    ],
+    "nativeFenceMeshesKept": 350,
+    "preservedLaneBounds": [
+      -42,
+      -30
+    ],
+    "modeledCourses": 32,
+    "addedColliders": 0,
+    "drawBatches": 2
+  },
+  "gate": {
+    "originalPiersAndNativeGroundRetained": true,
+    "headroomOverOriginalLane": 5.627,
+    "nativeLaneBoundaries": [
+      -42,
+      -30
+    ],
+    "nativePierMarkers": [
+      {
+        "x": -42.812,
+        "z": -72.08,
+        "seatedPierHeight": 2.39,
+        "originalFloor": 0
+      },
+      {
+        "x": -29.224,
+        "z": -72.08,
+        "seatedPierHeight": 2.39,
+        "originalFloor": 0
+      }
+    ],
+    "modelledRoofScales": 400,
+    "spanMeters": 14.72,
+    "addedDrawCalls": 3,
+    "addedColliders": 0
+  },
+  "houses": {
+    "rows": [
+      {
+        "name": "Forage shelter",
+        "center": [
+          -55.7,
+          0,
+          -92.7
+        ],
+        "nativeFootprintRays": 49,
+        "closedBackStaves": 74,
+        "realRoofTiles": 324,
+        "clearOriginalHoofTrackMeters": 15.42
+      },
+      {
+        "name": "Tack and weather store",
+        "center": [
+          -21.1,
+          0,
+          -109.2
+        ],
+        "nativeFootprintRays": 49,
+        "closedBackStaves": 74,
+        "realRoofTiles": 324,
+        "clearOriginalHoofTrackMeters": 12.35
+      }
+    ],
+    "realShelters": 2,
+    "originalRoadAndTerrainRetained": true,
+    "pastureTrainingUnchanged": true,
+    "openSouthernWorkDoors": 2,
+    "realForageAndTackDisplays": true,
+    "addedColliders": 0,
+    "addedDrawBatches": 5
+  },
+  "angles": [
+    [
+      "gate-into-the-field",
+      [
+        -36.1,
+        1.75,
+        -70.3
+      ],
+      [
+        -37.4,
+        3.1,
+        -110.1
+      ]
+    ],
+    [
+      "west-forage-approach",
+      [
+        -39.6,
+        1.74,
+        -80.9
+      ],
+      [
+        -52.1,
+        2.7,
+        -97.3
+      ]
+    ],
+    [
+      "east-tack-from-the-track",
+      [
+        -33.5,
+        2.18,
+        -91.8
+      ],
+      [
+        -24.2,
+        2.8,
+        -111.8
+      ]
+    ],
+    [
+      "beyond-both-shelters",
+      [
+        -37.2,
+        1.82,
+        -115.7
+      ],
+      [
+        -34.7,
+        2.6,
+        -89.1
+      ]
+    ]
+  ],
+  "matchedViews": [
+    {
+      "angle": "gate-into-the-field",
+      "changedPixelsOver11of255": 17598
+    },
+    {
+      "angle": "west-forage-approach",
+      "changedPixelsOver11of255": 17488
+    },
+    {
+      "angle": "east-tack-from-the-track",
+      "changedPixelsOver11of255": 13360
+    },
+    {
+      "angle": "beyond-both-shelters",
+      "changedPixelsOver11of255": 11431
+    }
+  ],
+  "stagedSceneryOnly": true
+}
