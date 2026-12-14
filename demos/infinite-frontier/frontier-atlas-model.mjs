@@ -1,3 +1,4 @@
+import {brasswater} from './brasswater-basin.mjs';
 import {windGarden} from './coralglass-lift-route.mjs';
 import {iceGallery} from './highfold-ice-route.mjs';
 import {cairnWatchOrigin} from './blackglass-cairn-route.mjs';
@@ -21,6 +22,7 @@ export const landmarks=[
  {id:'highfold-ice-gallery',name:'Highfold Ice Gallery',x:iceGallery.x,z:iceGallery.z},
  {id:'coralglass',name:'Coralglass Dunes',...outerEntry.coralglass},
  {id:'coralglass-wind-garden',name:'Coralglass Wind Garden',x:windGarden.x,z:windGarden.z},
+ {id:'brasswater-oasis',name:'Brasswater Oasis',x:brasswater.x,z:brasswater.z},
  {id:'reedwater',name:'Reedwater Fens',...outerEntry.reedwater},
  {id:'sable-rift',name:'Sable Rift',...outerEntry['sable-rift']},
  {id:'sable-meridian',name:'Sable Meridian Court',x:22724,z:6830},

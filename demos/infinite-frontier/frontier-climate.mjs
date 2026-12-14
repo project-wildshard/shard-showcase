@@ -18,5 +18,5 @@ export function climate(x,z,p=land(x,z)){
  const name=w[0]>.33?'Whitecrown uplands':w[1]>.29?'Ochre waste':w[2]>.30?'Rainwood watershed':'Amber Vale';
  const maritime=blackglassRegion(x,z);
  const outside=p.macro?.weight>.53;
- return {name:outside?outerNames[p.macro.kind]:maritime>.51?'Blackglass Coast':name,w,wet,heat,maritime,macro:p.macro};
+ return {name:p.oasis>.36?'Brasswater Oasis':outside?outerNames[p.macro.kind]:maritime>.51?'Blackglass Coast':name,w,wet,heat,maritime,macro:p.macro,oasis:p.oasis,oasisShore:p.oasisShore};
 }

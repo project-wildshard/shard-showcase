@@ -385,3 +385,19 @@ Records and tracking settings save in the current browser.
 node demos/infinite-frontier/frontier-expeditions-test.mjs
 node demos/infinite-frontier/capture-frontier-expeditions.mjs LOCAL_REVIEW_URL OUTPUT_DIR
 ```
+
+
+## Brasswater Oasis
+
+Brasswater is a seeded oasis inset into Coralglass. Its shore,
+shallows and palm belts are sampled in the same terrain coordinate
+space as the dunes. The water's shallow colour comes from a local
+depth texture, and the trees use curved, instanced trunks and
+animated leaf geometry. Open `?entry=brasswater-bank` to walk the
+western bank at ordinary terrain level; `?entry=brasswater-shore`
+and `?entry=brasswater-ridge` are inspection seats.
+
+```sh
+node demos/infinite-frontier/brasswater-basin-test.mjs
+node demos/infinite-frontier/capture-brasswater-oasis.mjs LOCAL_REVIEW_URL OUTPUT_DIR
+```
