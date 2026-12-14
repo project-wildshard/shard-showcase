@@ -1,0 +1,17 @@
+import * as T from 'three';
+import assert from 'node:assert/strict';
+import {buildEastValleyTerraceOrchards} from './east-valley-terrace-orchards.mjs';
+import {terrain} from '../east-gate-verge/terrain.mjs';
+const scene=new T.Scene();
+const donor=terrain();donor.rotation.y=-Math.PI/2;donor.name='Clipped existing East road terrain';
+const cliff=new T.Mesh(new T.BoxGeometry(12,20,120));cliff.position.set(100,10,0);cliff.name='Stratified rock and vegetated cap';
+scene.add(donor,cliff);const a=donor.geometry,b=cliff.geometry,source=donor.material;
+const v=buildEastValleyTerraceOrchards(scene),r=v.receipt;
+assert.equal(a,donor.geometry);assert.equal(b,cliff.geometry);
+assert(r.globalGeometryAndRoadUnchanged&&r.sceneryOnly&&r.rootedTerraces.length===6);
+assert(r.rootedTrees>=74&&r.triangles<85000&&r.drawBatches===3&&r.addedColliders===0);
+assert(r.verifiedFootings.every(([x,y,z])=>x>=22&&x<=87&&Math.abs(z)>=29&&Math.abs(z)<=58&&y<5.8&&y>-.4));
+assert(r.compoundLeafMaterial&&r.siteScaleSoil);assert.notEqual(donor.material,source);
+assert(v.root.children[1].material.map.isDataTexture);
+v.toggle(false);assert.equal(v.root.visible,false);v.toggle(true);assert.equal(v.root.visible,true);
+console.log(JSON.stringify(r));

@@ -3420,3 +3420,6 @@ Add `&civic-gatehouse-lantern-roofs`. Two open copper roof lanterns rest on chec
 
 ### Civic meridian inlay
 Add `&civic-meridian-inlay` to the existing civic-square review. A dark-limestone survey ring and bronze centerline are applied inside the original flagstone mesh shader, with no new geometry or draw calls.
+
+### East Valley orchard terraces
+Add `&east-valley-terrace-orchards`. Six planted drifts take their bearings from the original East terrain, with handmade compound-leaf sprites and matching ground color. The central approach and aqueduct stay clear.
