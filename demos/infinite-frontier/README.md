@@ -163,3 +163,18 @@ node demos/infinite-frontier/continental-field-test.mjs
 node demos/infinite-frontier/terrain-triangles-test.mjs
 node demos/infinite-frontier/capture-outer-provinces.mjs LOCAL_REVIEW_URL OUTPUT_DIR
 ```
+
+
+## The first sea route
+
+Open `?entry=blackglass-pier` to start on the quay. Walk toward the
+mooring, then press **F** or select **Board the skiff**. W/S control
+throttle and reverse; A/D steer. Shift raises full sail. To disembark,
+return close to the mooring, slow down, and press **F**. The boat is
+steered by the player, not an animation, and stops where its hull would
+touch a shoal. The hull and quay are editable procedural source.
+
+```sh
+node demos/infinite-frontier/blackglass-skiff-test.mjs
+node demos/infinite-frontier/capture-blackglass-skiff.mjs LOCAL_REVIEW_URL OUTPUT_DIR
+```
