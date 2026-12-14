@@ -298,3 +298,18 @@ or travel. Capture the same local viewpoints to inspect the change.
 node demos/infinite-frontier/frontier-surface-craft-test.mjs
 node demos/infinite-frontier/capture-frontier-surface-craft.mjs LOCAL_REVIEW_URL OUTPUT_DIR
 ```
+
+
+## Across the cove to Cairn Watch
+
+The skiff now has two berths. Follow the marked route out of Blackglass,
+slow within reach of the far landing, and press **F**. The far shore
+has a walkable ramp up the bluff and a small watch house. Record Cairn
+Watch with **E** at its marker, then return to the skiff for a reverse
+crossing. The discovered marker and moored boat position persist in
+that browser. The new map icon is a bearing, not a travel shortcut.
+
+```sh
+node demos/infinite-frontier/blackglass-cairn-watch-test.mjs
+node demos/infinite-frontier/capture-blackglass-cairn-watch.mjs LOCAL_REVIEW_URL OUTPUT_DIR
+```

@@ -1,3 +1,4 @@
+import {cairnWatchOrigin} from './blackglass-cairn-route.mjs';
 import {WATER,land,hash} from './world.mjs';
 import {coastEntry} from './blackglass-coast.mjs';
 import {outerEntry} from './outer-entry.mjs';
@@ -10,6 +11,7 @@ export const landmarks=[
  {id:'rainwood',name:'Rainwood Cascades',x:214,z:3270},
  {id:'blackglass',name:'Blackglass Signal',x:9912,z:8100},
  {id:'blackglass-harbor',name:'Blackglass Quay',x:10120,z:8201},
+ {id:'cairn-watch',name:'Cairn Watch Landing',...cairnWatchOrigin},
  {id:'blackglass-rim',name:'The Sunken Teeth',...coastEntry['blackglass-rim']},
  {id:'whitecrown',name:'Whitecrown Uplands',x:180,z:-16640},
  {id:'ochre',name:'Ochre Mesas',x:-385,z:17850},
