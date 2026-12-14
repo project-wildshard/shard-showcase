@@ -104,7 +104,7 @@ function patch(prior){
 }
 export function fitWestMarketCarriageway({scene,floorY}){
  const {x,z,y}=carriagewayBounds,limit=new T.Box3(new T.Vector3(x[0],y[0],z[0]),new T.Vector3(x[1],y[1],z[1]));
- const shared=new Map(),targets=[],b=new T.Box3();
+ const shared=new Map(),targets=[],variants=[],b=new T.Box3();
  scene.updateMatrixWorld(true);
  scene.traverseVisible(o=>{
   if(!o.isMesh||o.isInstancedMesh||!o.geometry?.attributes?.position||Array.isArray(o.material)||!o.material?.isMeshStandardMaterial||o.material.transparent)return;
@@ -117,6 +117,7 @@ export function fitWestMarketCarriageway({scene,floorY}){
   const prior=o.material;
   if(!shared.has(prior))shared.set(prior,patch(prior));
   o.material=shared.get(prior);
+  variants.push([o,prior,o.material,o.geometry]);
   targets.push({name:n,parent:o.parent?.name,previous:prior.name});
  });
  if(targets.length<4||!targets.some(t=>t.name==='ZIP_|_Main_Street_measured_section'))throw Error('Main Street carriageway donors missing');
@@ -127,5 +128,9 @@ export function fitWestMarketCarriageway({scene,floorY}){
   seats.push(y0);
  }
  return {bounds:carriagewayBounds,meshCount:targets.length,materials:shared.size,targets,supportSamples:seats.length,
-  heightRange:[Math.min(...seats),Math.max(...seats)],junctionBlend:true,materialOnly:true,collisionChanged:false};
+  heightRange:[Math.min(...seats),Math.max(...seats)],junctionBlend:true,materialOnly:true,collisionChanged:false,
+  toggle(on){for(const [mesh,prior,finish,original] of variants){
+   if(mesh.geometry!==original)throw Error('Carriageway comparison needs the same original geometry');
+   mesh.material=on?finish:prior;
+  }} };
 }

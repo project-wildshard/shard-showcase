@@ -1,0 +1,77 @@
+{
+  "carriageway": {
+    "bounds": {
+      "x": [
+        -129,
+        -73.6
+      ],
+      "z": [
+        -6.4,
+        6.4
+      ],
+      "y": [
+        -0.14,
+        0.24
+      ]
+    },
+    "meshCount": 7,
+    "materials": 7,
+    "targets": [
+      {
+        "name": "ZIP_|_Main_Street_measured_section",
+        "parent": "Verified W0b Range predecessor",
+        "previous": "ZIP town path \u00b7 Continuous gate paving"
+      },
+      {
+        "name": "source_ground_plane_and_added_circulation",
+        "parent": "TOWN_|_source_ground_plane_and_added_circulation",
+        "previous": "W0b sand \u00b7 Continuous gate paving"
+      },
+      {
+        "name": "source_ground_plane_and_added_circulation_2",
+        "parent": "TOWN_|_source_ground_plane_and_added_circulation",
+        "previous": "W0b path \u00b7 Continuous gate paving"
+      },
+      {
+        "name": "source_ground_plane_and_added_circulation_3",
+        "parent": "TOWN_|_source_ground_plane_and_added_circulation",
+        "previous": "W0b trim \u00b7 Continuous gate paving"
+      },
+      {
+        "name": "source_ground_plane_and_added_circulation_4",
+        "parent": "TOWN_|_source_ground_plane_and_added_circulation",
+        "previous": "W0b stone \u00b7 Continuous gate paving"
+      },
+      {
+        "name": "Rebuilt block road",
+        "parent": "Main Street lease lots: dressed approaches, different roof frames",
+        "previous": ""
+      },
+      {
+        "name": "Rebuilt block road",
+        "parent": "West Gate and four Zip House warehouse faces",
+        "previous": ""
+      }
+    ],
+    "supportSamples": 781,
+    "heightRange": [
+      0.05600000172853459,
+      0.08950000256299984
+    ],
+    "junctionBlend": true,
+    "materialOnly": true,
+    "collisionChanged": false
+  },
+  "viewport": [
+    760,
+    428
+  ],
+  "consoleErrors": [],
+  "pairedPixelsOver8RGB": {
+    "gate": 69491,
+    "yards": 80953,
+    "guild": 69986,
+    "boundary": 0
+  },
+  "scope": "Existing worn West Market carriageway adapted to the combined keyboard journey preview. Original floor positions and collisions preserved."
+}

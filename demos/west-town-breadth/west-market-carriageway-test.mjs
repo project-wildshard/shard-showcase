@@ -54,3 +54,8 @@ for(const k of ['vacant6-corner','corner-lot-03-south-west','main-west-pedestria
  seats[k]={...p,ground:g};
 }
 console.log(JSON.stringify({proof,seats,nativeMeshes:native.length,priorHookCalls:called,recheckedSupports:before.length},null,2));
+const finished=road.material;
+proof.toggle(false);
+assert(native.every(([mesh,shape,world,prior])=>mesh.geometry===shape&&mesh.material===prior));
+proof.toggle(true);assert.equal(road.material,finished);
+assert.equal(carriagewayMask(-79.2,0)<=1,true);

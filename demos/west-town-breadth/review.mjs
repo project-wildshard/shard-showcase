@@ -1051,6 +1051,15 @@ const moversDispatchRoad=moversDispatchFeet?joinMoversDispatchRoad(scene):null;
 const eastWoodlandVerge=joinedWalk&&eastProof&&opt.has('east-woodland-verge')?buildEastWoodlandVerge({scene,sample:eastProof.sampleEast}):null;
 const eastWoodlandRoad=eastWoodlandVerge?easeEastWoodlandRoad(scene):null;
 const westMarketCarriageway=joinedWalk&&opt.has('west-market-carriageway')?fitWestMarketCarriageway({scene,floorY}):null;
+if(westMarketCarriageway&&opt.has("journey-west-weathered-road"))window.wildshardWestRoadFinishReview=(shot,on)=>{
+ westMarketCarriageway.toggle(on);
+ (crossZoneShadowAtlas??shardbreakWideLight)?.invalidate();
+ const seats={gate:[[ -125,2.03,.91],[-108,4.26,.36]],yards:[[-114.7,1.91,-2.87],[-94.6,3.39,.96]],
+  guild:[[-87.8,1.89,1.73],[-71.9,3.55,.85]],boundary:[[-74.3,1.9,.75],[-59.4,4.25,1.23]]};
+ const pos=seats[shot];if(!pos)throw Error("Unknown West carriageway comparison "+shot);
+ const {toggle,...measurements}=westMarketCarriageway;
+ return {...wardView(shot,pos[0],pos[1],65),carriageway:measurements};
+};
 if(eastYardEavesLayer)scene.add(eastYardEavesLayer);
 const craftCourt=joinedWalk&&opt.has('south-cross-craft-fronts')?joinSouthCrossCraftCourt({scene,floorY}):null;
 const serviceCornerPier=joinedWalk&&opt.has('service-dye-corners')&&northServiceHouses?fitServiceCornerPier({scene,lots:townLots,floorY,drafter:servicePierDraft}):null;
