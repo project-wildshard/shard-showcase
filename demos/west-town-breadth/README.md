@@ -3494,3 +3494,6 @@ Add `&hover-yard-east-worklanes`. Replaces the eastern blank slab with packed gr
 
 ### Park Hover yard working courts
 Add `&hover-yard-spectator-courts`. Open registration, viewing and repair courts sit beyond the three original ride lanes. Each court rests on 25 sampled native seats, with no collision or riding geometry changes.
+
+### Park nursery connected approach
+Add &park-orchard-procession alongside the Park conservatory flags. The 27.38 m curved approach meets the existing potting court and retains the original grade, clearance, and riding routes. Plant shoulders stay outside the 1.6 m sampled walking corridor.

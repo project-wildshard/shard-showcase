@@ -1,0 +1,15 @@
+import * as T from 'three';
+import assert from 'node:assert/strict';
+import {buildParkConservatory} from './park-conservatory.mjs';
+import {buildParkOrchardProcession} from './park-orchard-procession.mjs';
+const scene=new T.Scene(),base=new T.Group(),g=new T.Mesh(new T.PlaneGeometry(410,410),new T.MeshStandardMaterial());g.name='WIP_precinct_ground';
+scene.add(base);base.add(g);const ground=g.geometry,floorY=()=>.02;
+const h=buildParkConservatory({scene,floorY,pathRay:x=>x>-122.8});
+assert.deepEqual(h.site.slice(0,2),[-128.6,94.2]);
+const r=buildParkOrchardProcession(scene,base,floorY),native=r.receipt;
+assert(native.nativeSamples===315&&native.lengthMeters>20&&native.unchangedOriginalGround&&native.addedColliders===0);
+assert.equal(ground,g.geometry);assert.equal(r.experience.surface(r.experience.origin.x,r.experience.origin.z),.02);assert.equal(r.experience.surface(-128.6,100),null);const root=scene.getObjectByName('Park conservatory · orchard walk and planted shoulders');
+const p=root.getObjectByName('Rebuilt block limestone').geometry.attributes.normal;
+assert(p.getY(0)>.75);
+r.toggle(false);assert(!root.visible);r.toggle(true);assert(root.visible);
+console.log(JSON.stringify(native));

@@ -1,0 +1,61 @@
+{
+  "scope": "Matched same-camera, same-runtime aesthetic preview; no deployed version.",
+  "geometry": {
+    "sceneryOnly": true,
+    "unchangedOriginalGround": true,
+    "closestOriginalHouse": [
+      -128.6,
+      94.2
+    ],
+    "chosenApproach": 0,
+    "supportedWalkingWidth": 1.6,
+    "nativeSamples": 315,
+    "maxOriginalRise": 0,
+    "lengthMeters": 27.38,
+    "pavers": 420,
+    "blades": 1365,
+    "drawBatches": 2,
+    "addedColliders": 0
+  },
+  "browser": {
+    "sceneryOnly": true,
+    "unchangedOriginalGround": true,
+    "closestOriginalHouse": [
+      -128.6,
+      94.2
+    ],
+    "chosenApproach": 0,
+    "supportedWalkingWidth": 1.6,
+    "nativeSamples": 315,
+    "maxOriginalRise": 0,
+    "lengthMeters": 27.38,
+    "pavers": 420,
+    "blades": 1365,
+    "drawBatches": 2,
+    "addedColliders": 0
+  },
+  "nativeRouteSamples": 1929,
+  "nativeSamplesChanged": false,
+  "frames": {
+    "arrival-at-the-nursery.png": {
+      "before": "fedde7a0ea62bb407deda07867f94c1924a194a9de0964e576a6a743f132a726",
+      "after": "d9792f24172268c10fd9b2992895ee54e84e0284d0a94db302809a36b7d18035",
+      "changedPixelsOverSixRGB": 11840
+    },
+    "back-to-the-park-road.png": {
+      "before": "c17385b55b6949529fc64e13e42de5046c546f59fc3e66af526c7b5a7bed0dc8",
+      "after": "f2617c0a994bf91c96e9e5357e8d1985e79b999760a2c73932c41ad9dffaa3ff",
+      "changedPixelsOverSixRGB": 36879
+    },
+    "breathing-room-overhead.png": {
+      "before": "c8edbdba499ef0509131fc57f1068ef6126942b7bdc2370c6ce38f7e2904c676",
+      "after": "09cd8ecf1d1f776935f6a097ac34e7c81d299cc2524b1b05325b1f452c7daa4c",
+      "changedPixelsOverSixRGB": 32232
+    },
+    "garden-walk-start.png": {
+      "before": "fd4e4fc119bfb75db2c6fb3f4cc865ef745852279d56ed620a9dee5121587dfb",
+      "after": "5ce2ff3c004269ec9e6c8dfef6723dd590f26915140b3711e6cf8889a05d5e11",
+      "changedPixelsOverSixRGB": 48317
+    }
+  }
+}
