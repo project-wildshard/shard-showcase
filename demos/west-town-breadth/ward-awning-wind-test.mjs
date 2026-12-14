@@ -1,0 +1,16 @@
+import assert from 'node:assert/strict';
+import * as T from 'three';
+import {animateWardAwnings} from './ward-awning-wind.mjs';
+const scene=new T.Scene();
+const market=new T.Group();market.name='Main Street and Cross Lane tensioned market sails';scene.add(market);
+for(let i=0;i<3;i++)market.add(new T.Mesh(new T.PlaneGeometry(10,4,36,20),new T.MeshStandardMaterial({vertexColors:true,side:T.DoubleSide})));
+const native=market.children.map(o=>o.geometry);
+const stage=animateWardAwnings(scene);
+assert(stage.receipt.pinPreservingSheets===3&&stage.receipt.addedColliders===0);
+const object=market.children[0],mask=object.geometry.attributes.wardWindUV;
+assert.equal(mask.getZ(0),0);assert(mask.getZ(18*21+10)>.999);
+const shader={vertexShader:'#include <begin_vertex>',fragmentShader:'#include <color_fragment>',uniforms:{}};
+object.material.onBeforeCompile(shader);stage.time(3.7);
+assert(Math.abs(shader.uniforms.wardGustSeconds.value-3.7)<.001&&shader.vertexShader.includes('transformed.y'));
+stage.toggle(false);assert(market.children.every((o,i)=>o.geometry===native[i]));stage.toggle(true);
+console.log(JSON.stringify(stage.receipt,null,2));
