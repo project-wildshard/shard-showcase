@@ -1,0 +1,43 @@
+{
+  "geometry": {
+    "sceneryOnly": true,
+    "nativeFloorUnchanged": true,
+    "originalEntryWidths": 2.6,
+    "originalGlasshouseUnchanged": true,
+    "receivedShadows": true,
+    "centralPavers": 68,
+    "sideBricks": 462,
+    "drainCovers": 44,
+    "reversibleDecorativeClumps": 1,
+    "drawBatches": 1,
+    "addedColliders": 0
+  },
+  "browser": {
+    "sceneryOnly": true,
+    "nativeFloorUnchanged": true,
+    "originalEntryWidths": 2.6,
+    "originalGlasshouseUnchanged": true,
+    "receivedShadows": true,
+    "centralPavers": 68,
+    "sideBricks": 462,
+    "drainCovers": 44,
+    "reversibleDecorativeClumps": 40,
+    "drawBatches": 1,
+    "addedColliders": 0
+  },
+  "routeSamples": 1929,
+  "frames": {
+    "before-park-conservatory-working-floor-long-aisle.png": "bad11064e5f5c1c54b781745fec57c8ca985baf527f9297d55f0afe1034cdef6",
+    "after-park-conservatory-working-floor-long-aisle.png": "51a18effabc6e6744a16fd91f48a7d3ed5a9794a1b8b621afcdd94f45f268cac",
+    "before-park-conservatory-working-floor-bench-bay.png": "575f2bda56d7a09428ad0260190b1dd2cf706c8e7da1f555a4e64b6b8c03bfc6",
+    "after-park-conservatory-working-floor-bench-bay.png": "201277b8c4fd122331489b1b906c950ed33144dced89feb0cb148b62d50cd68d",
+    "before-park-conservatory-working-floor-apron-and-threshold.png": "7af9eba39addc0482356a8b3560dcab6a821a8ea5a269636147babe4a5e87489",
+    "after-park-conservatory-working-floor-apron-and-threshold.png": "388526db8af1444d782fec4667a472b565fb21366cdb4a1db3d86321ee0dc51d"
+  },
+  "comparison": "Same camera and original geometry; only the fitted floor and originally decorative greenhouse interior sprouts are toggled.",
+  "changedPixelsOverThreeRGB": {
+    "long-aisle": 137665,
+    "bench-bay": 139047,
+    "apron-and-threshold": 49249
+  }
+}

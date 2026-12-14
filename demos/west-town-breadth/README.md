@@ -3379,3 +3379,8 @@ the glasshouse without moving original paths, doors, or ground.
 Add `&park-fallow-meadow` with `&park-conservatory`. Three terrain-rooted
 meanders of wild oat and cream yarrow break up the broad empty outer
 meadow, with the rectangular nursery and original native route left clear.
+
+### Park conservatory working floor
+Add `&park-conservatory-working-floor` with `&park-conservatory`. Offsets
+and stonework are sampled from the original native ground. The entrance
+width and all original collision meshes are unchanged.
