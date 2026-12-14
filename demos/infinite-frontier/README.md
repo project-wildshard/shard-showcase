@@ -707,3 +707,14 @@ the original sampler. No terrain geometry or collision changes.
 node demos/infinite-frontier/frontier-lattice-height-test.mjs
 node demos/infinite-frontier/capture-frontier-lattice-height.mjs LOCAL_REVIEW_URL OUTPUT_DIR
 ```
+
+## Reedwater Cypress Backwater
+
+The lagoon now has two cypress forms with buttressed roots, layer-cut
+crowns, and hanging moss. Sites follow the native bed and shoreline,
+including submerged roots, while keeping the Rookery boardwalk open.
+
+```sh
+node demos/infinite-frontier/reedwater-cypress-test.mjs
+node demos/infinite-frontier/capture-reedwater-cypress.mjs LOCAL_REVIEW_URL OUTPUT_DIR
+```

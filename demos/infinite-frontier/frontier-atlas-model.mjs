@@ -1,3 +1,4 @@
+import {cypressBasin} from './reedwater-cypress-field.mjs';
 import {siltworks} from './ochre-siltworks-field.mjs';
 import {ochreFold} from './ochre-fold-field.mjs';
 import {thermalSurvey} from './whitecrown-thermal-field.mjs';
@@ -38,6 +39,7 @@ export const landmarks=[
  {id:'reedwater',name:'Reedwater Fens',...outerEntry.reedwater},
  {id:'sable-rift',name:'Sable Rift',...outerEntry['sable-rift']},
  {id:'sable-meridian',name:'Sable Meridian Court',x:22724,z:6830},
+ {id:'reedwater-cypress',name:'Reedwater Cypress Backwater',x:cypressBasin.x,z:cypressBasin.z},
  {id:'reedwater-rookery',name:'Reedwater Rookery',x:24865,z:-16645},
 ];
 export const radians=a=>a*Math.PI/180;
