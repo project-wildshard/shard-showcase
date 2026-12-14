@@ -20,6 +20,9 @@ const range=[
 const games=['arrival-play','watercourt-play','review-controls','animate-ward'];
 export function resolveWildshardWorkingDistricts(search){
  const o=new URLSearchParams(search),choice=o.get('preset');
+ if(choice==='wildshard-coppice-leaves'){
+  o.set('preset','civic-beacon-through-town');o.set('east-coppice-leaf-structure','');return resolveWildshardWorkingDistricts(o);
+ }
  if(choice==='civic-beacon-through-town'){
   o.set('preset','wildshard-west-shadow-zones');o.set('civic-armillary-beacon','');o.set('civic-beacon-stonework','');return resolveWildshardWorkingDistricts(o);
  }

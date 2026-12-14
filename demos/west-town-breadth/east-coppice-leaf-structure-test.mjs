@@ -1,0 +1,30 @@
+import assert from 'node:assert/strict';
+import * as T from 'three';
+import {buildEastRoadCoppiceCanopy} from './east-road-coppice-canopy.mjs';
+const scene=new T.Scene(),floor=new T.Mesh(new T.PlaneGeometry(315,215),new T.MeshStandardMaterial({side:T.DoubleSide}));
+ floor.name='Clipped existing East road terrain';floor.rotation.x=-Math.PI/2;scene.add(floor);
+const orchards=new T.Group();orchards.name='East Valley panorama · two flanks of broadleaf terraces';scene.add(orchards);
+const source=floor.geometry,a=buildEastRoadCoppiceCanopy(scene),r=a.receipt;
+assert(r.rootedNearTrees>=11&&r.minCanopyRoadCenterMeters>=7.44&&r.plantedSites.length===6);
+assert(r.renderBatches<=4&&r.addedColliders===0&&floor.geometry===source&&r.originalRoadAndTerrainUnchanged);
+import {refineEastCoppiceLeaves} from './east-coppice-leaf-structure.mjs';
+const a0=a.root.children.filter(x=>x.name.startsWith('East canopy drifts /'));
+const old=a0.map(m=>[m.geometry,m.material,m.instanceMatrix.array.slice()]);
+const x=refineEastCoppiceLeaves(scene,a);
+assert(x.receipt.estimatedModelledLeaves>16000&&x.receipt.matchedSunDepthMask&&x.receipt.rootPositionsChanged===false);
+for(const [i,o] of a0.entries()){
+ const g=o.geometry;
+ assert.equal(g.attributes.position.count,old[i][0].attributes.position.count);
+ assert.equal(g.index.count,old[i][0].index.count);
+ assert.equal(g.getAttribute('signedLeaf').count,g.attributes.position.count);
+ assert.deepEqual(o.instanceMatrix.array,old[i][2]);
+ const shader=()=>({vertexShader:'#include <begin_vertex>',fragmentShader:'#include <clipping_planes_fragment>\n#include <metalnessmap_fragment>'});
+ const colors=shader(),depth=shader();
+ o.material.onBeforeCompile(colors);o.customDepthMaterial.onBeforeCompile(depth);
+ for(const s of [colors,depth])assert(s.fragmentShader.includes('if(end<-.016)discard;')&&s.vertexShader.includes('botanical=signedLeaf;'));
+ assert(!depth.fragmentShader.includes('diffuseColor.rgb*=leaves'));
+}
+x.toggle(false);assert(a0.every((m,i)=>m.geometry===old[i][0]&&m.material===old[i][1]));
+x.toggle(true);assert(a0.every((m,i)=>m.geometry!==old[i][0]&&m.material!==old[i][1]));
+assert.equal(r.addedColliders,0);
+console.log(JSON.stringify(x.receipt));

@@ -1,0 +1,25 @@
+{
+  "leafStructure": {
+    "nativeTreeCount": 16,
+    "leafFamilies": 3,
+    "estimatedModelledLeaves": 24564,
+    "shapeChangedByMaterial": true,
+    "extraTriangles": 0,
+    "addedDrawCalls": 0,
+    "matchedSunDepthMask": true,
+    "rootPositionsChanged": false,
+    "collidersAdded": 0
+  },
+  "consoleErrors": [],
+  "viewport": [
+    760,
+    428
+  ],
+  "actualNativePixelsOver8RGB": {
+    "awnings": 40913,
+    "south": 45788,
+    "north": 77339,
+    "far": 9957
+  },
+  "scope": "Tighter edge shape, veins and more readable green in the original roadside crowns, not a new forest or canopy silhouette replacement."
+}

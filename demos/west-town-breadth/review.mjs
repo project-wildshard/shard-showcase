@@ -43,6 +43,7 @@ import {addEastRoadWatercatchRunnels} from "./east-road-watercatch-runnels.mjs";
 import {addShardbreakGalleryWeatherHoods} from "./shardbreak-gallery-weather-hoods.mjs";
 import {weatherBraidedWeirMasonry} from "./braided-weir-weathered-masonry.mjs";
 import {buildEastRoadShoulderStonework} from "./east-road-shoulder-stonework.mjs";
+import {refineEastCoppiceLeaves} from "./east-coppice-leaf-structure.mjs";
 import {buildEastRoadCoppiceCanopy} from "./east-road-coppice-canopy.mjs";
 import {composeCivicRevealLight} from "./civic-reveal-directional-light.mjs";
 import {hangWatercourseGardens} from "./watercourse-hanging-gardens.mjs";
@@ -2434,6 +2435,16 @@ if(westCivicWatercourse&&opt.has("civic-reveal-directional-light")){
  };
 }
 const eastRoadCoppiceCanopy=shardbreakRoadReveal&&eastValleyTerraceOrchards&&opt.has("east-road-coppice-canopy")?buildEastRoadCoppiceCanopy(scene):null;
+const eastCoppiceLeafStructure=eastRoadCoppiceCanopy&&opt.has("east-coppice-leaf-structure")?refineEastCoppiceLeaves(scene,eastRoadCoppiceCanopy):null;
+if(eastCoppiceLeafStructure)window.eastCoppiceLeafStructureReview=(shot,on)=>{
+ eastCoppiceLeafStructure.toggle(on);(crossZoneShadowAtlas??shardbreakWideLight)?.invalidate();
+ const seats={
+  awnings:[[19.21,2.61,-2.24],[32.79,6.4,-13.69]],south:[[38.38,4.14,5.87],[47.11,6.01,15.97]],
+  north:[[46.72,4.75,-7.86],[60.13,8.61,-15.42]],far:[[64.1,7.06,2.81],[76.64,8.42,-16.26]]
+ };
+ const q=seats[shot];if(!q)throw Error("Unknown East woodland view "+shot);
+ return {...wardView(shot,q[0],q[1],67),coppiceLeaves:eastCoppiceLeafStructure.receipt};
+};
 if(eastRoadCoppiceCanopy)window.eastRoadCoppiceCanopyReview=(t,on)=>{
  eastRoadCoppiceCanopy.toggle(on);return window.shardbreakEastRoadReveal(t);
 };
