@@ -803,3 +803,13 @@ relocating the player, then walks up the far shore.
 node demos/infinite-frontier/frontier-surface-swim-test.mjs
 node demos/infinite-frontier/capture-ochre-surface-swim.mjs LOCAL_REVIEW_URL OUTPUT_DIR
 ```
+
+## Unbroken mountain silhouettes
+
+Snow drift varies with elevation, terrain exposure, wind and interrupted
+patches of rock. The old repeated bands remain available to the matched
+research capture only; terrain geometry and collision are unchanged.
+
+```sh
+node demos/infinite-frontier/capture-frontier-snowdrifts.mjs LOCAL_REVIEW_URL OUTPUT_DIR
+```
