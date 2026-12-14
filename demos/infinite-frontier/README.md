@@ -1053,3 +1053,14 @@ under the deck.
 node demos/infinite-frontier/stillreed-signal-tower-test.mjs
 node demos/infinite-frontier/capture-stillreed-signal-tower.mjs LOCAL_REVIEW_URL OUTPUT_DIR
 ```
+
+## Stillreed waterline reflections
+
+On High, the Stillreed waterline can reflect actual terrain and
+structure. The 448×252 reflection pass is bounded by the camera's
+location and height and is disabled by Fast mode. Matched native
+views isolate the change; terrain and player collision do not change.
+
+```sh
+node demos/infinite-frontier/capture-stillreed-waterline-mirror.mjs LOCAL_REVIEW_URL OUTPUT_DIR
+```

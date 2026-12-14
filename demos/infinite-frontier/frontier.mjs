@@ -320,7 +320,7 @@ const water=new T.Mesh(new T.PlaneGeometry(TILE*13,TILE*13).rotateX(-Math.PI/2),
   if(q.w>.01){
    vec2 uv=q.xy/q.w+vec2(.007*a+.003*c,.009*b+.004*a)/(1.+.003*d);
    float bounds=smoothstep(.020,.089,min(min(uv.x,uv.y),min(1.-uv.x,1.-uv.y)));
-   float waterLink=(1.-smoothstep(215.,907.,d))*bounds*(.32+.31*f);
+   float waterLink=(1.-smoothstep(215.,907.,d))*bounds*(.32+.31*f+.17*stillreedWet*f);
    vec3 landscape=texture2D(mirrorMap,clamp(uv,0.,1.)).rgb;
    rgb=mix(rgb,landscape*vec3(.84,.95,.93),waterLink*mirrorActive);
   }
@@ -388,6 +388,7 @@ const expeditions={
  'stillreed-causeway-west':mode==='stillreed-causeway-west'?causewayEntry(mode):null,
  'stillreed-signal-tower':mode==='stillreed-signal-tower'?stillreedSignalEntry():null,
  'stillreed-causeway-east':mode==='stillreed-causeway-east'?causewayEntry(mode):null,
+ 'stillreed-waterline':mode==='stillreed-waterline'?{...stillreedSeat(-173,619),yaw:-.055,pitch:-.092}:null,
  'stillreed-bird-blind':mode==='stillreed-bird-blind'?{...stillreedSeat(-151,607),yaw:.15,pitch:.104}:null,
  'stillreed-shoals':mode==='stillreed-shoals'?{...stillreedSeat(-94,417),yaw:4.58,pitch:-.053}:null,
  'stillreed-market':mode==='stillreed-market'?marketEntry('approach','stillreed'):null,
@@ -1083,7 +1084,8 @@ function frame(now){
  requestAnimationFrame(frame);
 }
 function updateWaterMirror(){
- const inWetland=inCypressBasin(state.x,state.z);
+ const stillreedReflector=locationOptions.get('stillreedMirror')!=='legacy'&&stillreedWater(state.x,state.z)>.64&&state.y<WATER+24;
+ const inWetland=inCypressBasin(state.x,state.z)||stillreedReflector;
  const inBasin=brasswaterRadius(state.x,state.z)>.27||ochreFoldWeight(state.x,state.z)>.60;
  const quality=graphics.state();
  const wanted=locationOptions.get('mirror')!=='legacy'&&state.y>WATER+.66&&state.y<WATER+64&&
