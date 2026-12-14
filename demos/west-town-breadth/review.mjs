@@ -191,6 +191,7 @@ import {installShardbreakPassage} from "./shardbreak-passage.mjs";
 import {fitShardbreakWeather} from "./shardbreak-weather.mjs";
 import {buildEastWaterArch} from "./east-water-arch.mjs";
 import {buildCliffCistern} from "./cliff-cistern.mjs";
+import {rebuildGuildShopfronts} from "./guild-rebuilt-shopfronts.mjs";
 import {buildGuildMarketStreet} from "./guild-market-street.mjs";
 import {buildPumpWorkroom} from "./pump-workroom.mjs";
 import {buildBasinCatchment} from "./basin-catchment.mjs";
@@ -1101,6 +1102,15 @@ if(cliffCistern)window.cliffCisternReview=(shot,visible)=>{
  if(shot==="switchyard")return wardView(shot,[39,16,-26],[109,29,-12],51);
  if(shot==="basin")return wardView(shot,[-81,36,-38],[91,29,-7],48);
  throw Error("Unknown Shardbreak Cistern view "+shot);
+};
+const guildRebuiltShopfronts=marketBasin&&opt.has("guild-joined-shopfronts")?
+ rebuildGuildShopfronts(scene,base,townLots,floorY):null;
+if(guildRebuiltShopfronts)window.guildShopfrontsReview=(id,on)=>{
+ guildRebuiltShopfronts.toggle(on);shardbreakWideLight?.invalidate();
+ const seats={north:[[-74.95,1.78,.14],[-63.94,1.84,-6.68]],south:[[-74.95,1.78,.14],[-62.94,1.84,6.68]],
+  axial:[[-75.20,1.80,.42],[-34.2,6.88,.20]],street:[[-63.74,2.01,.57],[-56.19,4.66,.03]]};
+ const p=seats[id];if(!p)throw Error("Unknown guild shopfront view "+id);
+ return {...wardView(id,p[0],p[1],66),shopfronts:guildRebuiltShopfronts.receipt};
 };
 const guildMarketStreet=marketBasin&&opt.has("guild-market-street")?buildGuildMarketStreet({scene,floorY,lots:townLots}):null;
 if(guildMarketStreet)window.guildMarketReview=(visible,camera)=>{scene.getObjectByName("Guild Market: five working frontages").visible=!!visible;return window.reviewAt(camera);};

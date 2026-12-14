@@ -1,0 +1,41 @@
+{
+  "storefronts": {
+    "fronts": [
+      {
+        "lot": 1,
+        "label": "Rook instrument-maker",
+        "signedOriginalMeshes": 7,
+        "streetSupportSamples": 14,
+        "recessedAlcoves": 4,
+        "fixtureSeatDepth": 0.715,
+        "originalRoofAndColliderRetained": true
+      },
+      {
+        "lot": 2,
+        "label": "Guild smith shop",
+        "signedOriginalMeshes": 7,
+        "streetSupportSamples": 14,
+        "recessedAlcoves": 4,
+        "fixtureSeatDepth": 0.715,
+        "originalRoofAndColliderRetained": true
+      }
+    ],
+    "pairedArchOpenings": 10,
+    "designedDisplayObjects": 72,
+    "inputFixturesAreNotInteractable": true,
+    "nativeMeshesChanged": 0,
+    "collidersAdded": 0
+  },
+  "consoleErrors": [],
+  "viewport": [
+    760,
+    428
+  ],
+  "actualNativeABAffectedPixelsOver8": {
+    "north": 28659,
+    "south": 33808,
+    "axial": 90191,
+    "street": 28755
+  },
+  "scope": "Shallow decorative workshop alcoves, not a new enterable gameplay interior."
+}
