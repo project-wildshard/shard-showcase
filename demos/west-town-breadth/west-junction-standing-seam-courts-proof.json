@@ -1,0 +1,122 @@
+{
+  "signed": 1929,
+  "missing": 0,
+  "route": {
+    "mode": "continuous staged eye-height camera, not a player-physics test",
+    "length": 45.38,
+    "nativeFloorSamples": 208,
+    "lowestFloor": 0,
+    "highestFloor": 0,
+    "largestNativeStep": 0,
+    "eyeHeight": 1.69,
+    "chapterCount": 6
+  },
+  "wheel": {
+    "realPaddles": 25,
+    "wheelDiameter": 5.44,
+    "originalFloorPatchSamples": 60,
+    "probedGroundPoints": 60,
+    "clearRouteMetres": 16.33,
+    "visibleFromOriginalWalkAngles": 4,
+    "nativeGroundUnchanged": true,
+    "addedColliders": 0,
+    "drawBatches": 6,
+    "animatedWater": true,
+    "location": [
+      -168.6,
+      -107.4
+    ],
+    "animated": true
+  },
+  "roofs": {
+    "originalTimberSeatFramesRetained": true,
+    "originalPipesAndWalkwaysRetained": true,
+    "continuousCopperRoofs": 2,
+    "standingSeams": 76,
+    "metalSurfaceArea": 113.34,
+    "originalRoofAsReferenceRetained": true,
+    "newDraws": 4,
+    "addedColliders": 0
+  },
+  "frames": [
+    [
+      "from-the-native-tank-road",
+      [
+        -170.8,
+        1.88,
+        -89.54
+      ],
+      [
+        -178.8,
+        2.3,
+        -93.2
+      ]
+    ],
+    [
+      "working-pipes-under-the-cover",
+      [
+        -183.45,
+        1.89,
+        -90.42
+      ],
+      [
+        -175.6,
+        2.21,
+        -94.03
+      ]
+    ],
+    [
+      "filter-court-return",
+      [
+        -187.33,
+        2.53,
+        -107.53
+      ],
+      [
+        -177.1,
+        2.89,
+        -115.1
+      ]
+    ],
+    [
+      "weather-deck-above-the-courts",
+      [
+        -170.4,
+        8.9,
+        -87.2
+      ],
+      [
+        -176.5,
+        2.8,
+        -96.13
+      ]
+    ]
+  ],
+  "matchedNativeComparisons": [
+    {
+      "view": "from-the-native-tank-road",
+      "pixelsOverSixRGB": 34842,
+      "before": "c3440cac2b44b3094178bffc14569e2d5436f3df211b5646b2e9788fd28184e1",
+      "after": "e6372ab23bf50f2106539cc7333452a16412610622ff8560a144e31859b221d2"
+    },
+    {
+      "view": "working-pipes-under-the-cover",
+      "pixelsOverSixRGB": 58754,
+      "before": "cacb6a19cc88749bacb5a438d4b7eb4df803bbafab5d1a7e9c533333f2026505",
+      "after": "3fd4ec9147b2fb46209a5955b8aaa5053945998e764ee068db496ce5984b1c99"
+    },
+    {
+      "view": "filter-court-return",
+      "pixelsOverSixRGB": 7341,
+      "before": "3ccdf6caccceb261554e8033655f3d55fb916dd964bf867646d16b3e68d511e6",
+      "after": "cb55ac135d6e292662a54cc88d1c8fde7bb1c33abb3879e09ce6edf9801dfb06"
+    },
+    {
+      "view": "weather-deck-above-the-courts",
+      "pixelsOverSixRGB": 52325,
+      "before": "52a242eee859b99548dd391a8cc48c160cd8aecadd0df684ddf6e0ce5970325d",
+      "after": "4480e73e7d5a1e1a7d10901a70ccc629dc6c815d12bd99d36711e2ffa2a86ebe"
+    }
+  ],
+  "scope": "Two staged copper roof skins plus standing seams. Original supports, pipe runs, filtering tubs and path untouched."
+}
