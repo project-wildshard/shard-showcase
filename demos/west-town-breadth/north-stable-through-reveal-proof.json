@@ -1,0 +1,183 @@
+{
+  "signed": 1929,
+  "missing": 0,
+  "route": {
+    "meters": 76.87,
+    "nativeFloorSamples": 1128,
+    "geometryClearanceRays": 6750,
+    "largestStep": 0.01,
+    "signedRoadMeshes": [
+      "Stable_to_paddock_approach",
+      "Paddock_central_route",
+      "Paddock_to_oval_chute_12m"
+    ],
+    "editedColliders": 0,
+    "changesGameplay": false,
+    "scope": "single native scene camera take"
+  },
+  "gate": {
+    "originalPiersAndNativeGroundRetained": true,
+    "headroomOverOriginalLane": 5.627,
+    "nativeLaneBoundaries": [
+      -42,
+      -30
+    ],
+    "nativePierMarkers": [
+      {
+        "x": -42.812,
+        "z": -72.08,
+        "seatedPierHeight": 2.39,
+        "originalFloor": 0
+      },
+      {
+        "x": -29.224,
+        "z": -72.08,
+        "seatedPierHeight": 2.39,
+        "originalFloor": 0
+      }
+    ],
+    "modelledRoofScales": 400,
+    "spanMeters": 14.72,
+    "addedDrawCalls": 3,
+    "addedColliders": 0
+  },
+  "houses": {
+    "rows": [
+      {
+        "name": "Forage shelter",
+        "center": [
+          -55.7,
+          0,
+          -92.7
+        ],
+        "nativeFootprintRays": 49,
+        "closedBackStaves": 74,
+        "realRoofTiles": 324,
+        "clearOriginalHoofTrackMeters": 15.42
+      },
+      {
+        "name": "Tack and weather store",
+        "center": [
+          -21.1,
+          0,
+          -109.2
+        ],
+        "nativeFootprintRays": 49,
+        "closedBackStaves": 74,
+        "realRoofTiles": 324,
+        "clearOriginalHoofTrackMeters": 12.35
+      }
+    ],
+    "realShelters": 2,
+    "originalRoadAndTerrainRetained": true,
+    "pastureTrainingUnchanged": true,
+    "openSouthernWorkDoors": 2,
+    "realForageAndTackDisplays": true,
+    "addedColliders": 0,
+    "addedDrawBatches": 5
+  },
+  "windbreak": {
+    "matureTrees": 8,
+    "individuallyFoldedLeaves": 39424,
+    "grassStems": 2128,
+    "exactNativeFloorRays": 314,
+    "originalTrackClearance": 7.02,
+    "originalGroundAndRouteRetained": true,
+    "addedColliders": 0,
+    "drawBatches": 6,
+    "sites": [
+      [
+        {
+          "x": -57.2,
+          "z": -104.4,
+          "metres": 7.4,
+          "originalFloor": 0,
+          "roadGap": 15.2
+        },
+        {
+          "x": -53,
+          "z": -112.6,
+          "metres": 9.5,
+          "originalFloor": 0,
+          "roadGap": 11
+        },
+        {
+          "x": -58.5,
+          "z": -128.1,
+          "metres": 7.2,
+          "originalFloor": 0,
+          "roadGap": 13.09
+        },
+        {
+          "x": -52.2,
+          "z": -128.7,
+          "metres": 5.7,
+          "originalFloor": 0,
+          "roadGap": 7.02
+        }
+      ],
+      [
+        {
+          "x": -24.8,
+          "z": -88.5,
+          "metres": 7.8,
+          "originalFloor": 0,
+          "roadGap": 9.2
+        },
+        {
+          "x": -19,
+          "z": -94.3,
+          "metres": 9.4,
+          "originalFloor": 0,
+          "roadGap": 15
+        },
+        {
+          "x": -24.7,
+          "z": -124.2,
+          "metres": 8.8,
+          "originalFloor": 0,
+          "roadGap": 9.3
+        },
+        {
+          "x": -19,
+          "z": -129.3,
+          "metres": 6.6,
+          "originalFloor": 0,
+          "roadGap": 15
+        }
+      ]
+    ]
+  },
+  "watershed": {
+    "folds": [
+      {
+        "northEdge": -329,
+        "southEdge": -250,
+        "peakMeters": 51.68,
+        "triangles": 12320
+      },
+      {
+        "northEdge": -403,
+        "southEdge": -327,
+        "peakMeters": 95.54,
+        "triangles": 12320
+      }
+    ],
+    "nativeNorthEdge": -245,
+    "visualOnly": true,
+    "addedColliders": 0,
+    "drawBatches": 2
+  },
+  "frames": 216,
+  "sourceFPS": 12,
+  "resolution": [
+    800,
+    450
+  ],
+  "verification": {
+    "presentationSeconds": 18,
+    "decodedPresentationFrames": 432,
+    "notLiveDeployment": true,
+    "actualNativeSourceFrames": 216
+  }
+}
