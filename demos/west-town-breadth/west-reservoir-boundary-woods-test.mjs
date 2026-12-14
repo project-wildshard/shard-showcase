@@ -1,0 +1,16 @@
+import assert from 'node:assert/strict';
+import * as T from 'three';
+import {buildWestReservoirBoundaryWoods} from './west-reservoir-boundary-woods.mjs';
+import {buildWestJunctionShelterbelt} from './west-junction-shelterbelt.mjs';
+const scene=new T.Scene(),base=new T.Group(),floor=new T.Mesh(new T.PlaneGeometry(600,600),new T.MeshStandardMaterial());
+floor.name='WIP_precinct_ground';floor.rotation.x=-Math.PI*.5;base.add(floor);scene.add(base);
+const fakeWorks=new T.Group();fakeWorks.name='West original equipment yard';scene.add(fakeWorks);
+const platform=new T.Mesh(new T.BoxGeometry(3,.35,3));platform.position.set(-207,.175,-107);platform.name='West reservoir footing';fakeWorks.add(platform);
+const n=floor.geometry,put=()=>0;
+buildWestJunctionShelterbelt(scene,base,put);
+const a=buildWestReservoirBoundaryWoods(scene,base,put),r=a.receipt;
+assert(r.rootedTrees>=46&&r.groves.length===5);
+assert(r.shortestToSignedWalk>8.9&&r.simultaneousDraws===4);
+assert(floor.geometry===n&&r.addedColliders===0);
+a.toggle(false);assert(!a.root.visible);a.toggle(true);assert(a.root.visible);
+console.log(JSON.stringify(r,null,2));

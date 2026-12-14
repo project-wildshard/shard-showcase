@@ -1,0 +1,160 @@
+{
+  "native": {
+    "retainedNativeGround": true,
+    "groves": [
+      {
+        "stand": 1,
+        "anchoredTrees": 11
+      },
+      {
+        "stand": 2,
+        "anchoredTrees": 12
+      },
+      {
+        "stand": 3,
+        "anchoredTrees": 12
+      },
+      {
+        "stand": 4,
+        "anchoredTrees": 13
+      },
+      {
+        "stand": 5,
+        "anchoredTrees": 12
+      }
+    ],
+    "rootedTrees": 60,
+    "rootSeatsChecked": 300,
+    "rejectedSites": 883,
+    "shortestToSignedWalk": 15.57,
+    "originalWalkRouteProbes": 111,
+    "simultaneousDraws": 4,
+    "addedColliders": 0
+  },
+  "browser": {
+    "woods": {
+      "retainedNativeGround": true,
+      "groves": [
+        {
+          "stand": 1,
+          "anchoredTrees": 11
+        },
+        {
+          "stand": 2,
+          "anchoredTrees": 12
+        },
+        {
+          "stand": 3,
+          "anchoredTrees": 12
+        },
+        {
+          "stand": 4,
+          "anchoredTrees": 13
+        },
+        {
+          "stand": 5,
+          "anchoredTrees": 12
+        }
+      ],
+      "rootedTrees": 60,
+      "rootSeatsChecked": 300,
+      "rejectedSites": 883,
+      "shortestToSignedWalk": 15.57,
+      "originalWalkRouteProbes": 111,
+      "simultaneousDraws": 4,
+      "addedColliders": 0
+    },
+    "walk": {
+      "paving": {
+        "nativeGeometryUnchanged": true,
+        "roadRestoredToOriginalWhenOff": true,
+        "addedDrawCalls": 0,
+        "addedColliders": 0,
+        "roadWidth": 4,
+        "continuousDressedShoulderPoints": 6
+      },
+      "planting": {
+        "sceneryOnly": true,
+        "originalFloorUnchanged": true,
+        "collidersAdded": 0,
+        "greenery": 224,
+        "treeSeats": 32,
+        "sampledSafePositions": 3520,
+        "nativeMeshBarriers": 314,
+        "subareas": [
+          {
+            "id": 11,
+            "faces": 1512,
+            "trees": 9,
+            "rootedNearOriginalGrade": true,
+            "maxDesignRise": 2.65
+          },
+          {
+            "id": 31,
+            "faces": 1492,
+            "trees": 6,
+            "rootedNearOriginalGrade": true,
+            "maxDesignRise": 1.15
+          },
+          {
+            "id": 47,
+            "faces": 1512,
+            "trees": 9,
+            "rootedNearOriginalGrade": true,
+            "maxDesignRise": 3.08
+          },
+          {
+            "id": 79,
+            "faces": 1508,
+            "trees": 8,
+            "rootedNearOriginalGrade": true,
+            "maxDesignRise": 1.72
+          }
+        ],
+        "drawBatches": 9
+      },
+      "walk": {
+        "mode": "continuous staged eye-height camera, not a player-physics test",
+        "length": 45.38,
+        "nativeFloorSamples": 208,
+        "lowestFloor": 0,
+        "highestFloor": 0,
+        "largestNativeStep": 0,
+        "eyeHeight": 1.69,
+        "chapterCount": 6
+      }
+    },
+    "joined": 1929,
+    "missing": 0
+  },
+  "sameCameraDeltas": {
+    "0.06": {
+      "pixelsDiff12": 10561,
+      "meanAbsoluteRgb": 2.076
+    },
+    "0.27": {
+      "pixelsDiff12": 3578,
+      "meanAbsoluteRgb": 0.343
+    },
+    "0.5": {
+      "pixelsDiff12": 5269,
+      "meanAbsoluteRgb": 0.477
+    },
+    "0.74": {
+      "pixelsDiff12": 13480,
+      "meanAbsoluteRgb": 3.562
+    },
+    "0.94": {
+      "pixelsDiff12": 12208,
+      "meanAbsoluteRgb": 3.209
+    },
+    "north-shoulder": {
+      "pixelsDiff12": 99606,
+      "meanAbsoluteRgb": 17.472
+    },
+    "ridge-wide": {
+      "pixelsDiff12": 66107,
+      "meanAbsoluteRgb": 7.419
+    }
+  }
+}
