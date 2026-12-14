@@ -963,3 +963,17 @@ view. Zoom never changes the player's location or walking collision.
 ```sh
 node demos/infinite-frontier/capture-russet-survey-court.mjs LOCAL_REVIEW_URL OUTPUT_DIR
 ```
+
+## Stillreed causeway
+
+A 368 m timber causeway spans the floodplain with 69 ground-seated
+piers, amber marker lamps and three open reed shelters, using three
+mesh batches. Enter and leave from the original dry ground. Elevated
+deck support does not fill the channel or raise swimmers underneath.
+The native keyboard and mouse test walked about 392 m from bank to
+bank and sampled water below the player's feet.
+
+```sh
+node demos/infinite-frontier/stillreed-causeway-test.mjs
+node demos/infinite-frontier/capture-stillreed-causeway.mjs LOCAL_REVIEW_URL OUTPUT_DIR
+```
