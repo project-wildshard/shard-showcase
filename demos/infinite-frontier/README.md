@@ -1181,3 +1181,11 @@ Fractured blue ice fins sit on actual shelf terrain. Frost and glancing light ch
 ```sh
 node demos/infinite-frontier/capture-skyrime-seracs.mjs LOCAL_REVIEW_URL OUTPUT_DIR
 ```
+
+## Skyrime moraine traverse
+
+A grade-limited route leaves Skyrime Exchange for the moraine shelf. Its pale trail and tall poles mark the path through the seracs without cutting or filling the terrain. Actual keyboard and pointer travel reaches the shelf and adds its atlas pin.
+
+```sh
+node demos/infinite-frontier/capture-skyrime-moraine-traverse.mjs LOCAL_REVIEW_URL OUTPUT_DIR
+```

@@ -23,25 +23,25 @@ export function packCliffMask(path){
  return {tex,data,bounds:new T.Vector4(x0,z0,x1-x0,z1-z0)};
 }
 export function coatCliffPath(m){
- const old=m.onBeforeCompile.bind(m),key=m.customProgramCacheKey.bind(m),shown={value:0},bound={value:new T.Vector4()},mask={value:null};
+ const old=m.onBeforeCompile.bind(m),key=m.customProgramCacheKey.bind(m),shown={value:0},bound={value:new T.Vector4()},mask={value:null},trailTint={value:new T.Vector3(.381,.265,.172)};
  m.onBeforeCompile=s=>{
   old(s);
-  Object.assign(s.uniforms,{cliffPathOn:shown,cliffPathBounds:bound,cliffPathMask:mask});
+  Object.assign(s.uniforms,{cliffPathOn:shown,cliffPathBounds:bound,cliffPathMask:mask,cliffPathTint:trailTint});
   const hook='#include <normal_fragment_maps>';
-  s.fragmentShader='uniform float cliffPathOn;uniform vec4 cliffPathBounds;uniform sampler2D cliffPathMask;\n'+s.fragmentShader.replace(hook,hook+`
+  s.fragmentShader='uniform float cliffPathOn;uniform vec4 cliffPathBounds;uniform sampler2D cliffPathMask;uniform vec3 cliffPathTint;\n'+s.fragmentShader.replace(hook,hook+`
    if(cliffPathOn>.5){
     vec2 uv=(pFrontier.xz-cliffPathBounds.xy)/cliffPathBounds.zw;
     if(all(greaterThan(uv,vec2(0.)))&&all(lessThan(uv,vec2(1.)))){
      float p=texture2D(cliffPathMask,uv).r;
      float grad=lsN(pFrontier.xz*.65);
      float blend=smoothstep(.20,.84,p*(.80+.33*grad));
-     diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.381,.265,.172)*(.74+.33*grad),blend*.56);
+     diffuseColor.rgb=mix(diffuseColor.rgb,cliffPathTint*(.74+.33*grad),blend*.56);
     }
    }
   `);
  };
- m.customProgramCacheKey=()=>key()+':russet-cliff-foot-path-1';
- return q=>{shown.value=+!!q;mask.value=q?.tex??null;if(q)bound.value.copy(q.bounds);};
+ m.customProgramCacheKey=()=>key()+':native-cliff-path-tint-2';
+ return q=>{shown.value=+!!q;mask.value=q?.tex??null;if(q){bound.value.copy(q.bounds);trailTint.value.set(...(q.tint??[.381,.265,.172]));}};
 }
 export function placeCliffPath(path){
  const g=new T.Group(),N=Math.floor(path.length/37);
