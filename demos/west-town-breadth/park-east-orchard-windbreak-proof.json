@@ -1,0 +1,132 @@
+{
+  "route": {
+    "sceneryCameraOnly": true,
+    "meters": 51.44,
+    "reviewedNativeFloorSamples": 717,
+    "checkedGeometryRays": 4284,
+    "plantEdgeContacts": 0,
+    "chapters": [
+      "Park Gate road",
+      "Stone orchard path",
+      "Nursery roof appears",
+      "Nursery forecourt",
+      "The glasshouse entry",
+      "The working planters",
+      "Planting benches and wet stone",
+      "The irrigation court"
+    ],
+    "finalLandmark": "Park irrigation and working nursery court",
+    "changesCollision": false
+  },
+  "windbreak": {
+    "trees": 7,
+    "stems": 469,
+    "leaves": 3465,
+    "groundProbes": 72,
+    "sourcePositions": [
+      [
+        -119.3,
+        0,
+        99.4,
+        6.8,
+        0
+      ],
+      [
+        -116.96,
+        0,
+        103.13,
+        7.9,
+        1
+      ],
+      [
+        -111.8,
+        0.005,
+        115.4,
+        8.1,
+        6
+      ],
+      [
+        -106.5,
+        0.005,
+        113.5,
+        7.8,
+        7
+      ],
+      [
+        -109.7,
+        0.005,
+        121.3,
+        8.3,
+        9
+      ],
+      [
+        -113.34,
+        0.005,
+        123.97,
+        6.1,
+        10
+      ],
+      [
+        -121.2,
+        0.005,
+        121,
+        5.7,
+        11
+      ]
+    ],
+    "minTrunkSetback": 9.146,
+    "keptExistingWalk": true,
+    "addedColliders": 0,
+    "originalWalkMeters": 51.44
+  },
+  "preview": "?preset=park-east-orchard",
+  "comparison": "?preset=park-orchard-sunbreak",
+  "proofFrames": {
+    "nativeCanvas": [
+      760,
+      428
+    ],
+    "matchedPairs": 6,
+    "progress": [
+      0.12,
+      0.22,
+      0.32,
+      0.48,
+      0.61,
+      0.82
+    ],
+    "changes": [
+      {
+        "seat": 0,
+        "pixelsOver8Rgb": 4176,
+        "averageRGBDifference": 1.07
+      },
+      {
+        "seat": 1,
+        "pixelsOver8Rgb": 45,
+        "averageRGBDifference": 0.0
+      },
+      {
+        "seat": 2,
+        "pixelsOver8Rgb": 19850,
+        "averageRGBDifference": 4.98
+      },
+      {
+        "seat": 3,
+        "pixelsOver8Rgb": 20301,
+        "averageRGBDifference": 4.11
+      },
+      {
+        "seat": 4,
+        "pixelsOver8Rgb": 23292,
+        "averageRGBDifference": 3.34
+      },
+      {
+        "seat": 5,
+        "pixelsOver8Rgb": 11649,
+        "averageRGBDifference": 1.57
+      }
+    ],
+    "browserConsoleErrors": 0
+  }
+}

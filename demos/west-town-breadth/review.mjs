@@ -49,6 +49,7 @@ import {buildSweptNorthMeadow} from "./north-oval-swept-meadow.mjs";
 import {clearNorthOvalWorkingSightlines} from "./north-oval-clear-working-sightlines.mjs";
 import {refineNorthOvalTurfAndHardwood} from "./north-oval-turf-and-hardwood.mjs";
 import {buildNorthStableCurtainFrontages} from "./north-stable-curtain-frontages.mjs";
+import {plantParkOrchardWindbreak} from "./park-east-orchard-windbreak.mjs";
 import {fitParkOrchardLoam} from "./park-orchard-loam-and-meadow.mjs";
 import {composeParkGardenSunbreak} from "./park-garden-sunbreak.mjs";
 import {fitOrchardTerrainFolds} from "./park-orchard-terrain-folds.mjs";
@@ -2091,6 +2092,13 @@ if(parkGardenThroughWalk&&opt.has("park-garden-sunbreak")){
   return {...frame,look:parkGardenSunbreak.receipt,meadow:meadow.receipt,route:parkGardenThroughWalk.receipt};
  };
 }
+const parkEastOrchardWindbreak=parkGardenThroughWalk&&opt.has("park-east-orchard-windbreak")?
+ plantParkOrchardWindbreak(scene,floorY,parkGardenThroughWalk):null;
+if(parkEastOrchardWindbreak)window.parkEastOrchardWindbreakReview=(t,on)=>{
+ parkEastOrchardWindbreak.toggle(on);
+ const frame=window.parkGardenThroughWalk(t);
+ return {...frame,windbreak:parkEastOrchardWindbreak.receipt,route:parkGardenThroughWalk.receipt};
+};
 const stableCurtainFrontages=joinedWalk&&opt.has("stable-curtain-frontages")?buildNorthStableCurtainFrontages(scene,base):null;
 if(stableCurtainFrontages)window.stableCurtainFrontagesReview=(shot,on)=>{
  stableCurtainFrontages.toggle(on);
