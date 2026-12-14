@@ -939,3 +939,16 @@ bounded streaming budget. The walkable market plans are unchanged.
 node demos/infinite-frontier/frontier-regional-exchange-roofs-test.mjs
 node demos/infinite-frontier/capture-frontier-regional-exchange-roofs.mjs LOCAL_REVIEW_URL OUTPUT_DIR
 ```
+
+## Stillreed floodplain
+
+Downstream of Stillreed Exchange, the original terrace descends into
+a low floodplain with a meandering channel, two braided side channels,
+and higher shoals. That water is part of the regular physics surface.
+Terrain and the existing road are preserved at the exchange itself.
+Three native camera positions verify the shoreline and the dry terrace.
+
+```sh
+node demos/infinite-frontier/stillreed-floodplain-test.mjs
+node demos/infinite-frontier/capture-stillreed-floodplain.mjs LOCAL_REVIEW_URL OUTPUT_DIR
+```

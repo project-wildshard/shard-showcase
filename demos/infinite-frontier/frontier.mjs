@@ -1,3 +1,5 @@
+import {stillreedSeat,stillreedWater} from './stillreed-floodplain.mjs';
+import {coatStillreedFloodplain} from './stillreed-floodplain-look.mjs';
 import {solveRussetCliff,cliffPathSeat} from './russet-cliff-path.mjs';
 import {coatCliffPath,placeCliffPath} from './russet-cliff-path-look.mjs';
 import {buildExchangeBotany} from './frontier-exchange-botany.mjs';
@@ -166,6 +168,7 @@ coatDuneCaravan(material);coatOchreFold(material);if(new URLSearchParams(locatio
 if(new URLSearchParams(location.search).get("powder")!=="legacy")coatFrontierGlacialPowder(material,new URLSearchParams(location.search).get("powder")==="bands");
 const setMarketRoad=coatMarketRoad(material);
 coatRussetEscarpment(material);
+coatStillreedFloodplain(material);
 const setCliffPath=coatCliffPath(material);
 const frost=new T.Color('#b5c0bd'),ochre=new T.Color('#a26e44'),moss=new T.Color('#3d694d');
 const macroTones=[['#737857','#575b62','#b8cad1'],['#bd8d50','#b1734c','#cca17c'],['#466346','#527556','#809379'],['#605c4d','#535056','#89817c']].map(a=>a.map(p=>new T.Color(p)));
@@ -369,6 +372,8 @@ const expeditions={
  })():null,
  'frontier-exchange-road':mode==='frontier-exchange-road'?roadReviewEntry():null,
  'skyrime-market':mode==='skyrime-market'?marketEntry('approach','skyrime'):null,
+ 'stillreed-floodplain':mode==='stillreed-floodplain'?{...stillreedSeat(-97,112),yaw:4.51,pitch:-.083}:null,
+ 'stillreed-shoals':mode==='stillreed-shoals'?{...stillreedSeat(-94,417),yaw:4.58,pitch:-.053}:null,
  'stillreed-market':mode==='stillreed-market'?marketEntry('approach','stillreed'):null,
  'cinder-market':mode==='cinder-market'?marketEntry('approach','cinder'):null,
  'frontier-exchange':mode==='frontier-exchange'?marketEntry():null,
@@ -542,7 +547,7 @@ function stream(force=false){
  const fenDist=Math.hypot(state.x-reedwaterRookery.x,state.z-reedwaterRookery.z),fen=1-smoothTerrain(440,1680,fenDist);
  if(fenDist<1850&&!rookery){rookery=createReedwaterRookery();reedFlock=buildReedwaterFlock();liveWorld.add(rookery.root,reedFlock.root);}
  if(rookery){rookery.root.visible=fenDist<1850;reedFlock.root.visible=fenDist<1150;}
- water.material.uniforms.fen.value=fen;
+ water.material.uniforms.fen.value=Math.max(fen,stillreedWater(state.x,state.z));
  const coastal=blackglassRegion(state.x,state.z),golden=lateCoast?coastal:0;
  water.material.uniforms.coast.value=coastal;sky.material.uniforms.coast.value=coastal;
  water.material.uniforms.gloam.value=golden;sky.material.uniforms.gloam.value=golden;
