@@ -1,0 +1,35 @@
+{
+  "geometry": {
+    "sceneryOnly": true,
+    "originalGeometry": true,
+    "wholePrecinctSlab": true,
+    "northEdge": -245,
+    "southFeather": -128,
+    "exactOvalBoundaryRetained": true,
+    "ovalBoundaryVertices": 384,
+    "materialChanges": 1
+  },
+  "browser": {
+    "sceneryOnly": true,
+    "originalGeometry": true,
+    "wholePrecinctSlab": true,
+    "northEdge": -245,
+    "southFeather": -128,
+    "exactOvalBoundaryRetained": true
+  },
+  "routeSamples": 1929,
+  "frames": {
+    "before-north-riding-meadow-oval-shoulder.png": "0c9815894be993afc9e5f7d5483fd3ef315e0fd8f222dbf573909a9eb8f84cdf",
+    "after-north-riding-meadow-oval-shoulder.png": "cd489919bf096aaa5b45102ece6ab39e275c2216a59a8b0792c5811ecb4f25af",
+    "before-north-riding-meadow-near-pasture.png": "f58ec0146ef5c6b0ff17a80d30825db5b18a39f1f328053d6231a75219d385e4",
+    "after-north-riding-meadow-near-pasture.png": "d9621fde6528e28594c581e562ea54f29b204b67d7326bc317df36c95c6d28c0",
+    "before-north-riding-meadow-whole-oval.png": "faa1b4d0e772ed991e390fc297cebbd4efbbc733566f302d649924e404c0dee8",
+    "after-north-riding-meadow-whole-oval.png": "a850a74edfe479d953ca15a4d2fbb3cf16fb03c2529ec4d348ee9080c2b56aaf"
+  },
+  "comparison": "Same camera and original geometry; only the northern precinct meadow material is toggled. The oval-shoulder angle is deliberately dominated by the unchanged native berm; it is a negative control, not a coverage result.",
+  "changedPixelsOverThreeRGB": {
+    "oval-shoulder": 2073,
+    "near-pasture": 13957,
+    "whole-oval": 60617
+  }
+}

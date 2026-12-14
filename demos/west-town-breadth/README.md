@@ -3250,3 +3250,8 @@ Add `&north-course-sawtooth` for the wooded limestone silhouette above
 the outer oval. A shallow saddle separates the two ridges. The
 extension begins below grade at the outer native edge and stays
 outside the original playable terrain.
+
+### Northern riding meadow
+Add `&north-riding-meadow` to shade the original grass slab around the
+oval with weathered bands, coarse straw and damp-looking edges. The
+terrain vertices and all exact riding-course boundaries stay unchanged.
