@@ -31,7 +31,8 @@
     "anchoredFromOriginalStems": 5,
     "visibleCanopyClusters": 240,
     "shapedBranchSections": 135,
-    "newGroundMaterials": 6,
+    "newGroundMaterials": 8,
+    "primaryPromenadeGrassMaterialIncluded": true,
     "untouchedSignedPavingGeometry": true,
     "keptOriginalSeatMeshes": true,
     "sceneryOnly": true,
@@ -70,7 +71,8 @@
       "anchoredFromOriginalStems": 0,
       "visibleCanopyClusters": 240,
       "shapedBranchSections": 135,
-      "newGroundMaterials": 6,
+      "newGroundMaterials": 8,
+      "primaryPromenadeGrassMaterialIncluded": true,
       "untouchedSignedPavingGeometry": true,
       "keptOriginalSeatMeshes": true,
       "sceneryOnly": true,
@@ -93,12 +95,12 @@
     "joined": 1929,
     "missing": 0
   },
-  "sameCameraPixelsDiff12": {
-    "0.67": 101902,
-    "0.5": 207358,
-    "0.81": 32554,
-    "0.32": 54519,
-    "0.94": 62590,
-    "0.16": 24632
+  "sameCameraChangesToPrimaryDonorsComparedToFirstPass": {
+    "0.16": 99118,
+    "0.32": 138823,
+    "0.5": 67407,
+    "0.67": 123506,
+    "0.81": 112472,
+    "0.94": 35111
   }
 }

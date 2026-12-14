@@ -13,7 +13,7 @@ const g=ground.geometry,p=tracks.geometry,m=tracks.material,c=base.getObjectByNa
 const ray=new T.Raycaster(),down=new T.Vector3(0,-1,0);
 function floor(x,z){ray.set(new T.Vector3(x,.65,z),down);ray.far=1.05;return ray.intersectObject(ground,false)[0]?.point.y??null;}
 const a=renovateRangePromenadeLandscape(scene,base,floor),r=a.receipt;
-assert.equal(r.replacedPolygonProxyTrees,5);assert.equal(r.newGroundMaterials,6);assert(r.visibleCanopyClusters>=200&&r.addedColliders===0);
+assert.equal(r.replacedPolygonProxyTrees,5);assert.equal(r.newGroundMaterials,8);assert(r.visibleCanopyClusters>=200&&r.addedColliders===0);
 assert.equal(ground.geometry,g);assert.equal(tracks.geometry,p);assert(!c.visible);
 a.toggle(false);assert(c.visible&&c.geometry===geometry&&tracks.material===m);a.toggle(true);
 console.log(JSON.stringify(r,null,2));

@@ -4,8 +4,8 @@ const rng=(i,j)=>{const x=Math.sin(i*133.142+j*114.221+16.27)*43588.03;return x-
 const signed=[[-67,112,8.1],[-62,115,8.7],[-40,129.5,7.7],[-36,131,6.4],[-42.8,102,7.2]];
 const notes=['#2e4e39','#446746','#5e7949','#849455','#9ca865','#34564e'].map(C);
 const pathNames=['yard_78x54m_-_open_8m_alley_-_Range_Gate_approach_1',
- 'green_footprint_with_pedestrian_square_and_curbs_2','inferred_garden_loop_and_three_planted_meadow_islands_2'];
-const lawnNames=['WIP_precinct_ground','inferred_garden_loop_and_three_planted_meadow_islands','inferred_garden_loop_and_three_planted_meadow_islands_1'];
+ 'green_footprint_with_pedestrian_square_and_curbs_1','green_footprint_with_pedestrian_square_and_curbs_2','inferred_garden_loop_and_three_planted_meadow_islands_2'];
+const lawnNames=['WIP_precinct_ground','green_footprint_with_pedestrian_square_and_curbs','inferred_garden_loop_and_three_planted_meadow_islands','inferred_garden_loop_and_three_planted_meadow_islands_1'];
 const src='five_sculpted_shade_trees_and_seat_blocks';
 const shared=`
 varying vec3 rangeWalkWorld;
@@ -41,7 +41,7 @@ diffuseColor.rgb=mix(diffuseColor.rgb,cover,.90*scope);
 roughnessFactor=mix(roughnessFactor,.885+.084*edge,scope);
 `;
 function finish(old,mode){
- const m=old.clone();m.customProgramCacheKey=()=>old.customProgramCacheKey()+'|range-promenade-ground-1|'+mode;
+ const m=old.clone();m.customProgramCacheKey=()=>old.customProgramCacheKey()+'|range-promenade-ground-2|'+mode;
  m.onBeforeCompile=(s,r)=>{
   old.onBeforeCompile(s,r);
   s.vertexShader='varying vec3 rangeWalkWorld;\n'+s.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\nrangeWalkWorld=(modelMatrix*vec4(transformed,1.)).xyz;');
@@ -123,6 +123,6 @@ export function renovateRangePromenadeLandscape(scene,base,floorY){
  }
  toggle(true);
  return {toggle,root:g,receipt:{replacedPolygonProxyTrees:centers.length,sourceFootings:centers.map(([x,y,z])=>[x,Q(y),z]),
-  anchoredFromOriginalStems,visibleCanopyClusters:sprays.length,shapedBranchSections:sticks.length,newGroundMaterials:donors.length,untouchedSignedPavingGeometry:true,
+  anchoredFromOriginalStems,visibleCanopyClusters:sprays.length,shapedBranchSections:sticks.length,newGroundMaterials:donors.length,primaryPromenadeGrassMaterialIncluded:true,untouchedSignedPavingGeometry:true,
   keptOriginalSeatMeshes:true,sceneryOnly:true,addedColliders:0}};
 }

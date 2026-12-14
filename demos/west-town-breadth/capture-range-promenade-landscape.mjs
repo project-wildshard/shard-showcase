@@ -14,7 +14,7 @@ try{
  }
  const r=await page.evaluate(()=>{const q=window.reviewReceipt();return {landscape:q.rangePromenadeLandscape,walk:q.rangeExercisePromenade,joined:q.joinedProof.totalSamples,missing:q.joinedProof.missing};});
  assert(r.joined===1929&&!r.missing);
- assert(r.landscape.replacedPolygonProxyTrees===5&&r.landscape.newGroundMaterials===6&&r.walk.meters>94);
+ assert(r.landscape.replacedPolygonProxyTrees===5&&r.landscape.newGroundMaterials===8&&r.walk.meters>94);
  for(const key of [.16,.32,.50,.67,.81,.94])for(const enabled of [false,true]){
   await page.evaluate(([k,on])=>window.rangePromenadeLandscapeReview(k,on),[key,enabled]);
   await page.screenshot({path:out+'/'+(enabled?'after':'before')+'-'+key+'.jpg',type:'jpeg',quality:90,timeout:90000});
