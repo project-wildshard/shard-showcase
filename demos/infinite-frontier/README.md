@@ -877,3 +877,15 @@ shadow change before showing the local daylight grade.
 node demos/infinite-frontier/frontier-shadow-centering-test.mjs
 node demos/infinite-frontier/capture-frontier-outer-shadow.mjs LOCAL_REVIEW_URL OUTPUT_DIR
 ```
+
+## Pack trains
+
+A walking guide and three skinned cargo oryx follow the grade-limited
+road into the exchange, with cloth, crates and jars attached to
+moving spine bones. A player can step off the centerline to give them
+room. Each exchange derives its own route and local ground contact.
+
+```sh
+node demos/infinite-frontier/frontier-pack-train-test.mjs
+node demos/infinite-frontier/capture-frontier-pack-train.mjs LOCAL_REVIEW_URL OUTPUT_DIR
+```
