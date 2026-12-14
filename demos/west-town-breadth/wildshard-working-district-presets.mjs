@@ -20,6 +20,9 @@ const range=[
 const games=['arrival-play','watercourt-play','review-controls','animate-ward'];
 export function resolveWildshardWorkingDistricts(search){
  const o=new URLSearchParams(search),choice=o.get('preset');
+ if(choice==='east-gate-to-spillway'){
+  o.set('preset','east-gate-weatherline');o.set('shardbreak-spillway-air','');o.set('shardbreak-spill-aprons','');return resolveWildshardWorkingDistricts(o);
+ }
  if(choice==='civic-east-to-shardbreak'||choice==='east-gate-rainhouses'||choice==='east-gate-rain-sills'||choice==='east-gate-weatherline'){
   if(choice==='east-gate-weatherline')for(const k of ['east-gate-weatherline','east-gate-verges'])o.set(k,'');
   if(choice==='east-gate-rain-sills'||choice==='east-gate-weatherline')for(const k of ['east-gate-rain-sills','east-gate-masonry','east-gate-rainhouses'])o.set(k,'');

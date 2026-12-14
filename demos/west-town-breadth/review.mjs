@@ -145,6 +145,7 @@ import {buildNorthernRidgeFirSprays} from "./northern-ridge-fir-sprays.mjs";
 import {buildShardbreakRunnelPlants} from "./shardbreak-runnel-plants.mjs";
 import {buildShardbreakEscarpmentRelief} from "./shardbreak-escarpment-relief.mjs";
 import {buildBraidedWeirChannel} from "./braided-weir-channel.mjs";
+import {addShardbreakSpillwayAir} from "./shardbreak-spillway-air.mjs";
 import {buildShardbreakSpillAprons} from "./shardbreak-spill-aprons.mjs";
 import {buildWestJunctionSedges} from "./west-junction-sedges.mjs";
 import {buildJunctionCrosslight} from "./junction-crosslight.mjs";
@@ -2053,11 +2054,22 @@ if(shardbreakRoadReveal)window.shardbreakEastRoadReveal=fraction=>{
  return {...frame,...wardView("shardbreak-east-road-reveal",frame.eye,frame.aim,frame.fov)};
 };
 const civicEastApproach=shardbreakRoadReveal&&opt.has("civic-east-approach")?planCivicEastApproach(scene,floorY,eastProof.floorEast,shardbreakRoadReveal):null;
-if(civicEastApproach)window.civicEastApproachReview=t=>{
+const shardbreakSpillwayAir=civicEastApproach&&cliffCistern&&opt.has("shardbreak-spillway-air")?addShardbreakSpillwayAir(scene):null;
+if(civicEastApproach)window.civicEastApproachReview=(t,clock=t*28)=>{
+ shardbreakSpillwayAir?.time(clock);
  eastRoadWatercatchRunnels?.time(t*28);
  dynamicEastWater?.time(t*28);
  const frame=civicEastApproach.shot(t);
  return {...frame,...wardView(frame.chapter,frame.eye,frame.aim,frame.fov),route:civicEastApproach.receipt};
+};
+if(shardbreakSpillwayAir)window.shardbreakSpillwayAirReview=(shot,on,clock=10)=>{
+ shardbreakSpillwayAir.toggle(on);shardbreakSpillwayAir.time(clock);
+ let frame;
+ if(shot==="north lip")frame=wardView(shot,[83.75,3.48,-34.32],[95.22,3.1,-38.05],62);
+ else if(shot==="south lip")frame=wardView(shot,[87.4,3.64,27.2],[100.6,3.2,21.13],62);
+ else if(shot==="road")frame=window.civicEastApproachReview(0.89,clock);
+ else throw Error("Unknown spillway air view "+shot);
+ return {...frame,spillwayAir:shardbreakSpillwayAir.receipt};
 };
 const eastGateRainhouses=civicEastApproach&&opt.has("east-gate-rainhouses")?
  buildEastGateRainhouses(scene,eastProof.floorEast,civicEastApproach.receipt):null;

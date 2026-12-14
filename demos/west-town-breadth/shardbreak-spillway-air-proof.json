@@ -1,0 +1,46 @@
+{
+  "spillwayAir": {
+    "signedFallFeet": [
+      [
+        95.226,
+        0.24,
+        -38.023
+      ],
+      [
+        100.622,
+        0.24,
+        21.13
+      ]
+    ],
+    "particles": 292,
+    "drawCalls": 1,
+    "sourceWaterChanged": false,
+    "sourceGroundChanged": false,
+    "addedColliders": 0
+  },
+  "scenes": [
+    "north lip",
+    "south lip",
+    "road"
+  ],
+  "nativeEvidence": {
+    "viewport": [
+      760,
+      428
+    ],
+    "fixedCameraPositions": 3,
+    "changeOver8RGB": [
+      7476,
+      9409,
+      0
+    ],
+    "motionOver8RGBAtMatchedCamera": [
+      3044,
+      858,
+      0
+    ],
+    "roadSeatWhetherFallsInFrame": false,
+    "secondsBetweenMotionSamples": 0.77,
+    "consoleErrors": 0
+  }
+}
