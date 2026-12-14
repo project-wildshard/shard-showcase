@@ -1,0 +1,39 @@
+{
+  "geometry": {
+    "sceneryOnly": true,
+    "originalSeatGeometryUnchanged": true,
+    "originalFootprints": 4,
+    "originalSeatTopPreserved": true,
+    "hewnStoneFeet": 8,
+    "cedarSlats": 12,
+    "ironStraps": 8,
+    "drawBatches": 3,
+    "addedColliders": 0
+  },
+  "browser": {
+    "sceneryOnly": true,
+    "originalSeatGeometryUnchanged": true,
+    "originalFootprints": 4,
+    "originalSeatTopPreserved": true,
+    "hewnStoneFeet": 8,
+    "cedarSlats": 12,
+    "ironStraps": 8,
+    "drawBatches": 3,
+    "addedColliders": 0
+  },
+  "routeSamples": 1929,
+  "frames": {
+    "before-range-garden-seats-east-walking-seat.png": "58f01d988e5d0034fa2ab01a35d62bf159918f4314d3a4e985c4d7152660f79c",
+    "after-range-garden-seats-east-walking-seat.png": "8eb944dc3cdc3108df32321cc4fd5dc81778cde9be920c65c2c4c60d576179c7",
+    "before-range-garden-seats-central-walking-seat.png": "fd42b2e1199b4d846231d6030359971e302f72bf60a5c7143ecbe5e542e9c908",
+    "after-range-garden-seats-central-walking-seat.png": "d06c13586f879b24e3f0f31c45d578dbb37be4affad79e8f2977554a7b36ab9c",
+    "before-range-garden-seats-west-walking-seat.png": "99d4e36e6b28cb78fd971018f133937694115e098d98f6a107f3f242266cf098",
+    "after-range-garden-seats-west-walking-seat.png": "c14b3e1e46e1244769bd0071b2ade1db1c634cd7b079523c455eba7e040d1d06"
+  },
+  "comparison": "Same camera and original geometry; only the range-garden-seats layer is toggled.",
+  "changedPixelsOverThreeRGB": {
+    "east-walking-seat": 28203,
+    "central-walking-seat": 32148,
+    "west-walking-seat": 26567
+  }
+}

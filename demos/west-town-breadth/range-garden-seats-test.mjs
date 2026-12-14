@@ -1,0 +1,18 @@
+import * as T from 'three';
+import {readFile} from 'node:fs/promises';
+import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
+globalThis.self=globalThis;
+const loader=new GLTFLoader().register(()=>({name:'read-only donors',loadTexture:()=>Promise.resolve(new T.Texture())}));
+const bytes=await readFile(process.argv[2]??new URL("../baseline/range-landscape-WIP.glb",import.meta.url)),doc=await loader.parseAsync(bytes.buffer.slice(bytes.byteOffset,bytes.byteOffset+bytes.byteLength),'');
+doc.scene.updateMatrixWorld(true);
+import assert from 'node:assert/strict';
+import {buildRangeGardenSeats} from './range-garden-seats.mjs';
+const scene=new T.Scene(),base=doc.scene;scene.add(base);
+const n='five_sculpted_shade_trees_and_seat_blocks';
+const src=[4,5].map(i=>{const o=base.getObjectByName(n+'_'+i);return [o,o.geometry,o.visible];});
+const r=buildRangeGardenSeats(scene,base),f=r.receipt;
+assert(f.sceneryOnly&&f.originalSeatGeometryUnchanged&&f.originalSeatTopPreserved);
+assert.deepEqual([f.originalFootprints,f.hewnStoneFeet,f.cedarSlats,f.drawBatches,f.addedColliders],[4,8,12,3,0]);
+for(const [o,g] of src)assert(o.geometry===g&&!o.visible);
+r.toggle(false);assert(!r.root.visible);for(const [o,g,v] of src)assert(o.geometry===g&&o.visible===v);
+console.log(JSON.stringify(f));

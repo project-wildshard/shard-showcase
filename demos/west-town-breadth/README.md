@@ -3390,3 +3390,6 @@ Add `&range-meadow-islands`. Lay varied ground cover within the three original m
 
 ### Range berm erosion
 Add `&range-berm-erosion`. Expose weathered limestone along the existing 78 m berm without changing the original terrain or traversal.
+
+### Range garden seats
+Add `&range-garden-seats`. Use the four original seating footprints for carved stone and cedar seating. The original collision and approach remain unchanged.
