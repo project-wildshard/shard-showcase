@@ -1,0 +1,175 @@
+{
+  "signed": 1929,
+  "missing": 0,
+  "approach": {
+    "meters": 76.87,
+    "nativeFloorSamples": 1128,
+    "geometryClearanceRays": 6750,
+    "largestStep": 0.01,
+    "signedRoadMeshes": [
+      "Stable_to_paddock_approach",
+      "Paddock_central_route",
+      "Paddock_to_oval_chute_12m"
+    ],
+    "editedColliders": 0,
+    "changesGameplay": false,
+    "scope": "single native scene camera take"
+  },
+  "oval": {
+    "metres": 120.47,
+    "signedFloorSamples": 1524,
+    "geometryClearanceRays": 9126,
+    "signedOvalLength": 479,
+    "maximumFloorStep": 0.01,
+    "editedColliders": 0
+  },
+  "ribbons": {
+    "signedGeometryRetained": true,
+    "meadowDrifts": 4,
+    "terrainRays": 1204,
+    "rootedTufts": 1204,
+    "modeledBlades": 9657,
+    "clearanceMetres": 1.86,
+    "threeOriginalRoutesPreserved": true,
+    "addedColliders": 0,
+    "extraDraws": 4
+  },
+  "infield": {
+    "sceneryOnly": true,
+    "originalRaceTrackUnchanged": true,
+    "originalCourseCuesUnchanged": true,
+    "spectators": [
+      {
+        "name": "Starter\u2019s open keeper shed",
+        "center": [
+          -97.2,
+          0,
+          -170
+        ],
+        "sourceFootingSamples": 45,
+        "width": 8.88,
+        "roofM": 3.69
+      },
+      {
+        "name": "Rider\u2019s shaded gallery",
+        "center": [
+          -140.7,
+          1.1102230246251565e-16,
+          -207.05
+        ],
+        "sourceFootingSamples": 45,
+        "width": 15.1,
+        "roofM": 4.15
+      },
+      {
+        "name": "The circuit marshals\u2019 loft",
+        "center": [
+          -190.8,
+          1.1102230246251565e-16,
+          -193.45
+        ],
+        "sourceFootingSamples": 45,
+        "width": 9.3,
+        "roofM": 4.51
+      }
+    ],
+    "sculptedBanks": [
+      {
+        "bankKey": 17,
+        "height": 2.25,
+        "originalFloorPockets": 8
+      },
+      {
+        "bankKey": 34,
+        "height": 2.55,
+        "originalFloorPockets": 10
+      },
+      {
+        "bankKey": 92,
+        "height": 2.22,
+        "originalFloorPockets": 11
+      }
+    ],
+    "originalFloorProbes": 3758,
+    "turfTrees": 29,
+    "shinglePieces": 576,
+    "edgeTiles": 408,
+    "seatBacks": 24,
+    "unchangedOvalMeters": 479,
+    "minCourseBoundaryClearance": 12,
+    "renderBatches": 6,
+    "collidersAdded": 0
+  },
+  "meadow": {
+    "drifts": 4,
+    "rootedTufts": 1019,
+    "excludedSites": 825,
+    "handedBlades": 5073,
+    "minSignedBoundaryClearance": 9.23,
+    "preservedNativeCourseMeters": 479,
+    "addedDraws": 4,
+    "addedColliders": 0
+  },
+  "native": [
+    {
+      "name": "north-gate",
+      "t": 0,
+      "key": "Through the stable gateway",
+      "draws": 1328,
+      "triangles": 1923842,
+      "nativeJpegSHA256": "38bdc20df70d064418ce8351e6e1382cfd41c3d4c4dd2aec87e16137f7015bf1"
+    },
+    {
+      "name": "first-field",
+      "t": 0.15,
+      "key": "Forage shelter and coppice",
+      "draws": 1129,
+      "triangles": 1740893,
+      "nativeJpegSHA256": "a4ea471e8eb6cb4c7c7e3acddcdd7eebac8c369a2df221e81fc8ad8cfeeae9c4"
+    },
+    {
+      "name": "joining-the-oval",
+      "t": 0.385,
+      "key": "The oval chute",
+      "draws": 525,
+      "triangles": 1059991,
+      "nativeJpegSHA256": "f59a8f009fc3328ca7ed590a2f9d68360f8e8cf76cb1148c1a85a657b0fac65a"
+    },
+    {
+      "name": "start-hall",
+      "t": 0.5,
+      "key": "The circuit unfolds west",
+      "draws": 1604,
+      "triangles": 1203123,
+      "nativeJpegSHA256": "05f2c90ea2ab917d3ed0adf7f2d7eb8de49ed442cf82e0667dbf2a608b6760e9"
+    },
+    {
+      "name": "deep-infield",
+      "t": 0.67,
+      "key": "Starter\u2019s shelter behind the track",
+      "draws": 883,
+      "triangles": 787014,
+      "nativeJpegSHA256": "686f1fe121a5d3482c9570a29fe2c3fce16b5bd00918ad5717a8e2382e217b2f"
+    },
+    {
+      "name": "along-the-straight",
+      "t": 0.83,
+      "key": "Marshals\u2019 hills behind the growing meadow",
+      "draws": 570,
+      "triangles": 563297,
+      "nativeJpegSHA256": "58a87df2986b241ae6476c02fee390037715aeb029edc58a27fba16141477baf"
+    },
+    {
+      "name": "approaching-the-far-turn",
+      "t": 1,
+      "key": "The final approach to the far turn",
+      "draws": 556,
+      "triangles": 339338,
+      "nativeJpegSHA256": "a6578be2a6d4140755e0efe15eba49bfbe22188c28a2eb7e4600ff520fa6903b"
+    }
+  ],
+  "combinedMetres": 197.34,
+  "combinedNativeFloorSamples": 2652,
+  "combinedGeometryClearanceRays": 15876,
+  "usesExistingTrainingRouteAndMechanics": true
+}
