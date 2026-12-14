@@ -1,0 +1,42 @@
+{
+  "native": {
+    "originalBushFootings": 22,
+    "shapedCanopyLeaves": 4752,
+    "originalGeometryRetained": true,
+    "renderBatches": 2,
+    "addedColliders": 0
+  },
+  "browser": {
+    "beds": {
+      "originalBushFootings": 22,
+      "shapedCanopyLeaves": 4752,
+      "originalGeometryRetained": true,
+      "renderBatches": 2,
+      "addedColliders": 0
+    },
+    "walk": {
+      "mode": "staged eye-height Three.js camera; not a new playable route",
+      "meters": 98,
+      "chosenSourceSeat": 0,
+      "sourceGroundSamples": 1092,
+      "clearedSideAndCenterRays": 1092,
+      "rejectedRouteCandidates": 0,
+      "terrainChanged": false,
+      "collisionChanged": false,
+      "eyeHeight": 1.72,
+      "nativeSettsSeated": 1,
+      "largestNativeStep": 0.168,
+      "connectedHandoffs": 7
+    },
+    "joined": 1929,
+    "missing": 0
+  },
+  "sameCameraPixelsDiff12": {
+    "0.67": 2313,
+    "0.5": 1220,
+    "0.81": 5086,
+    "0.32": 14072,
+    "0.94": 6695,
+    "0.16": 4676
+  }
+}
