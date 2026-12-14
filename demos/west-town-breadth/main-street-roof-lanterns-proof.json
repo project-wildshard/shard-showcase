@@ -1,0 +1,98 @@
+{
+  "native": {
+    "sourceNativeRouteAndPavingUnchanged": true,
+    "lanterns": [
+      {
+        "name": "Joiners\u2019 copper air lantern",
+        "originalLot": 4,
+        "verifiedRoofSeats": 25,
+        "footprint": [
+          -82,
+          12
+        ],
+        "highest": 10.78,
+        "roofSpan": 0
+      },
+      {
+        "name": "Rook\u2019s pale slate roof monitor",
+        "originalLot": 1,
+        "verifiedRoofSeats": 25,
+        "footprint": [
+          -64.5,
+          -13
+        ],
+        "highest": 13.05,
+        "roofSpan": 0
+      },
+      {
+        "name": "Civic-facing clay smoke vent",
+        "originalLot": 2,
+        "verifiedRoofSeats": 25,
+        "footprint": [
+          -63.4,
+          12.1
+        ],
+        "highest": 13.02,
+        "roofSpan": 0
+      }
+    ],
+    "roofRayQueries": 75,
+    "slateCopperAndClayPieces": 1248,
+    "ventSlats": 192,
+    "renderBatches": 4,
+    "addedColliders": 0
+  },
+  "browser": {
+    "roofs": {
+      "sourceNativeRouteAndPavingUnchanged": true,
+      "lanterns": [
+        {
+          "name": "Joiners\u2019 copper air lantern",
+          "originalLot": 4,
+          "verifiedRoofSeats": 25,
+          "footprint": [
+            -82,
+            12
+          ],
+          "highest": 12.09,
+          "roofSpan": 0.57
+        },
+        {
+          "name": "Rook\u2019s pale slate roof monitor",
+          "originalLot": 1,
+          "verifiedRoofSeats": 25,
+          "footprint": [
+            -64.5,
+            -13
+          ],
+          "highest": 12.52,
+          "roofSpan": 0
+        },
+        {
+          "name": "Civic-facing clay smoke vent",
+          "originalLot": 2,
+          "verifiedRoofSeats": 25,
+          "footprint": [
+            -63.4,
+            12.1
+          ],
+          "highest": 12.49,
+          "roofSpan": 0
+        }
+      ],
+      "roofRayQueries": 75,
+      "slateCopperAndClayPieces": 1248,
+      "ventSlats": 192,
+      "renderBatches": 4,
+      "addedColliders": 0
+    },
+    "joined": 1929,
+    "missing": 0
+  },
+  "sameCameraPixelsDiff12": {
+    "toward-civic-from-interior": 0,
+    "between-the-rook-fronts": 0,
+    "main-street-from-approach": 8032,
+    "whole-market-axis": 18294
+  }
+}
