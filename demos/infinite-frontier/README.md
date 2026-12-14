@@ -85,3 +85,15 @@ explicit prototype travel mode, not a claim about final travel speed.
 It moves the player and native camera continuously and streams the same
 world underfoot. It does not warp between loading screens or override
 the terrain to open a preset corridor.
+
+## Rainwood cascades
+
+Use `?entry=rainwood-falls` to enter opposite the cascades. Two moving water sheets descend
+from the actual rendered limestone heightfield to the river, with
+bounded local plunge mist. This is animated scenery. It does not create
+a water simulation, modify the terrain, or define player damage.
+
+```sh
+node demos/infinite-frontier/rainwood-cascade-test.mjs
+node demos/infinite-frontier/capture-rainwood-cascade.mjs LOCAL_REVIEW_URL_WITH_QUERY OUTPUT_DIR
+```

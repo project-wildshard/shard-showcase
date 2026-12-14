@@ -1,4 +1,5 @@
 import * as T from 'three';
+import {buildRainwoodCascade} from './rainwood-cascade.mjs';
 import {sailStep,makeSurveySail} from './survey-sail.mjs';
 import {createBridgewatchOutpost,outpostCanAdvance,outpostEntry,fire} from './bridgewatch-outpost.mjs';
 import {makeRegionFormations} from './region-formations.mjs';
@@ -21,6 +22,7 @@ const tiles=new Map(),offset=new T.Vector2(),liveWorld=new T.Group();
 scene.add(liveWorld);
 const wayfarer=createWayfarerArches();liveWorld.add(wayfarer.mesh);
 const outpost=createBridgewatchOutpost();liveWorld.add(outpost.root);
+const cascade=buildRainwoodCascade();liveWorld.add(cascade.root);
 const coals=new T.Mesh(new T.SphereGeometry(.62,17,10),new T.MeshStandardMaterial({color:'#7f4d3c',emissive:'#b33e19',emissiveIntensity:.38,roughness:.91}));
 coals.position.set(fire.x,fire.y-.01,fire.z);coals.scale.set(1,.27,1);liveWorld.add(coals);
 const flame=new T.Mesh(new T.ConeGeometry(.385,.55,13).translate(0,.21,0),new T.MeshBasicMaterial({color:'#e08a3a',transparent:true,opacity:.76,side:T.DoubleSide}));
@@ -166,6 +168,7 @@ sky.renderOrder=-10;scene.add(sky);
 const mode=new URLSearchParams(location.search).get('entry'),vista=mode==='wayfarer',crossing=mode==='bridge-west';
 const expeditions={
  'rainwood':{x:305,z:3490,yaw:3.14159,pitch:-.085},
+ 'rainwood-falls':{x:214,z:3270,yaw:.923,pitch:.20},
  'ochre':{x:-385,z:17850,yaw:3.45575,pitch:-.085},
  'whitecrown':{x:180,z:-16640,yaw:0,pitch:-.085},
 };
@@ -247,12 +250,13 @@ function frame(now){
  waystation.textContent=discovered?'Waystation recorded: Bridgewatch Hollow':nearFire()?'Press E to record Bridgewatch Hollow':'';
  hearth.hidden=!active||flying||!nearFire()||discovered;
  water.material.uniforms.clock.value=t;sky.material.uniforms.clock.value=t;
+ cascade.root.visible=Math.abs(state.z-3340)<2400;cascade.update(t,innerHeight);
  renderer.render(scene,camera);
  ui.textContent=climate(state.x,state.z).name+' · '+tiles.size+' live terrain chunks · '+Math.round(state.x)+', '+Math.round(state.z)+' m';
  requestAnimationFrame(frame);
 }
 stream(true);look();renderer.render(scene,camera);
 window.frontierState=()=>({player:{...state},region:climate(state.x,state.z).name,active,travelMode:flying?'survey sail':'walking',liveChunks:tiles.size,residentSpanMetres:11*TILE,vegetationTufts:[...tiles.values()].reduce((a,v)=>a+(v.detail?.tufts??0),0),formations:[...tiles.values()].reduce((a,v)=>{a.hoodoos+=v.forms?.hoodoos??0;a.moraines+=v.forms?.moraines??0;a.karst+=v.forms?.karst??0;return a;},{hoodoos:0,moraines:0,karst:0}),
- waystationRecorded:discovered,hearthDistance:Math.hypot(state.x-fire.x,state.z-fire.z),outpost:outpost.receipt,entry:mode==='bridgewatch'?'Bridgewatch Hollow':crossing?'West approach to the arches':vista?'Wayfarer overlook':'Original frontier field',landmark:{...wayfarer.receipt,sceneryOnly:false,crossingIntegrated:true},visitedChunks:[...seen],origin:[offset.x,offset.y],created:newChunks,disposed:gone,fpsTriangles:renderer.info.render.triangles});
+ waystationRecorded:discovered,hearthDistance:Math.hypot(state.x-fire.x,state.z-fire.z),outpost:outpost.receipt,cascade:cascade.receipt,entry:mode==='bridgewatch'?'Bridgewatch Hollow':crossing?'West approach to the arches':vista?'Wayfarer overlook':'Original frontier field',landmark:{...wayfarer.receipt,sceneryOnly:false,crossingIntegrated:true},visitedChunks:[...seen],origin:[offset.x,offset.y],created:newChunks,disposed:gone,fpsTriangles:renderer.info.render.triangles});
 document.documentElement.dataset.ready='true';
 requestAnimationFrame(frame);
