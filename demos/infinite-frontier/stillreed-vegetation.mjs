@@ -88,11 +88,15 @@ export function makeStillreedVegetation(){
   inst.computeBoundingSphere();inst.receiveShadow=true;root.add(inst);
  }
  const count=()=>root.children.reduce((a,b)=>a+b.geometry.index.count/3*b.count,0);
- const status={shorelineClumps:seats[0].length,seedHeadClumps:seats[1].length,drawBatches:2,quality:'full',foliageTriangles:count()};
- return {root,status,update(t,lite=false){
+ const status={shorelineClumps:seats[0].length,seedHeadClumps:seats[1].length,drawBatches:2,quality:'full',drawnClumps:seats[0].length+seats[1].length,foliageTriangles:count()};
+ return {root,status,update(t,lite=false,aerial=false){
   wind.value=t;
-  const q=lite?'simple':'full';if(status.quality===q)return;
-  for(const [i,inst] of root.children.entries()){inst.geometry=(lite?liteMeshes:reedMeshes)[i];inst.computeBoundingSphere();}
-  status.quality=q;status.foliageTriangles=count();
+  const q=aerial?'aerial':lite?'simple':'full';if(status.quality===q)return;
+  for(const [i,inst] of root.children.entries()){
+   inst.geometry=(lite||aerial?liteMeshes:reedMeshes)[i];
+   inst.count=aerial?Math.floor(seats[i].length*.42):seats[i].length;
+   inst.computeBoundingSphere();
+  }
+  status.quality=q;status.drawnClumps=root.children.reduce((a,x)=>a+x.count,0);status.foliageTriangles=count();
  },dispose(){root.children.forEach(x=>x.dispose());}};
 }

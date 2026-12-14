@@ -1067,8 +1067,9 @@ function frame(now){
  windButton.textContent=windTarget?'Lower the wind lift':'Raise the wind lift';
  if(oryxHerd?.root.visible)oryxHerd.tick(t,state,active&&!flying);
  if(migration)migration.frame(t,dt,state,active&&!flying&&!aboard);
- if(packTrain)packTrain.frame(t,dt);
- if(stillreedVegetation)stillreedVegetation.update(t,graphics.state().shadowSide===512);
+ if(packTrain){packTrain.root.visible=!airSurvey;if(!airSurvey)packTrain.frame(t,dt);}
+ if(marketBotany)marketBotany.root.visible=!airSurvey;
+ if(stillreedVegetation)stillreedVegetation.update(t,graphics.state().shadowSide===512,airSurvey);
  if(stillreedBirds)stillreedBirds.update(t);
  if(cinderVapour)cinderVapour.update(t);
  iceCandle.intensity=inIceGallery(state)&&!flying?2.2:0;

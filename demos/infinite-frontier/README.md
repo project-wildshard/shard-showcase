@@ -1152,3 +1152,16 @@ regional light as a control.
 ```sh
 node demos/infinite-frontier/capture-cinder-ashlight.mjs LOCAL_REVIEW_URL OUTPUT_DIR
 ```
+
+## Aerial detail at Stillreed
+
+Above the existing aerial threshold, low-detail vegetation keeps the
+wetland readable at distance. The native survey sail flight reduced
+drawn reed triangles from 451,528 to 59,200 while keeping 121 live
+terrain chunks. Descending restored the original scene geometry.
+This measures geometry drawn, not frame rate.
+
+```sh
+node demos/infinite-frontier/stillreed-aerial-foliage-budget-test.mjs
+node demos/infinite-frontier/capture-stillreed-aerial-budget.mjs LOCAL_REVIEW_URL OUTPUT_DIR
+```
