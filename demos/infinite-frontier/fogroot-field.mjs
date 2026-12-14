@@ -1,8 +1,10 @@
 const clamp=x=>Math.max(0,Math.min(1,x));
 const smooth=(a,b,p)=>{const r=clamp((p-a)/(b-a));return r*r*(3-2*r);};
 export function fogrootStrength(x,z) {
- if(x<470||x>1730||z<2900||z>4730)return 0;
- return (1-smooth(.66,1,Math.hypot((x-1100)/630,(z-3815)/915)));
+ const woods=1-smooth(.66,1,Math.hypot((x-1100)/630,(z-3815)/915));
+ const west=.72*(1-smooth(.56,1,Math.hypot((x-50)/630,(z-3365)/565)));
+ const east=.88*(1-smooth(.54,1,Math.hypot((x-516)/550,(z-3710)/656)));
+ return Math.max(woods,west,east);
 }
 // The trail cuts diagonally across the contours; two shelves overlap as
 // near and far trails without a spline mesh floating above the ground.

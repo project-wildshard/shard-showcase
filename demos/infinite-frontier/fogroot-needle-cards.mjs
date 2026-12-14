@@ -44,6 +44,24 @@ const texture=composeNeedleSheet();
 export const canopyCardMat=new T.MeshStandardMaterial({
  map:texture,alphaTest:.455,alphaToCoverage:true,vertexColors:true,roughness:.94,side:T.DoubleSide
 });
+// Allow coverage of thin needles to survive distant mip footprints.
+canopyCardMat.onBeforeCompile=s=>{
+ s.fragmentShader=s.fragmentShader.replace('#include <alphatest_fragment>',`
+  #ifdef USE_ALPHATEST
+   float needleCut=alphaTest;
+   #ifdef USE_MAP
+    needleCut-=min(.24,max(0.,length(fwidth(vMapUv))-.018)*1.28);
+   #endif
+   #ifdef ALPHA_TO_COVERAGE
+    diffuseColor.a=smoothstep(needleCut,needleCut+fwidth(diffuseColor.a),diffuseColor.a);
+    if(diffuseColor.a==0.0)discard;
+   #else
+    if(diffuseColor.a<needleCut)discard;
+   #endif
+  #endif
+ `);
+};
+canopyCardMat.customProgramCacheKey=()=>'distant-needle-coverage-1';
 export function needleCardBuilder(){
  const positions=[],uv=[],rgb=[],ix=[];
  const add=(p,u,v,c)=>{const k=positions.length/3;positions.push(p.x,p.y,p.z);uv.push(u,v);rgb.push(...c.toArray());return k;};

@@ -134,17 +134,17 @@ function towers(root){
 }
 function watchBay(root){
  const p=stock(root,windcloth,'Folded windbreak panels over the waterfall overlook');
- for(let j=0;j<3;j++){
+ for(const j of [0,2]){
   const x=thread.x-13+j*4.0,y=threadDeck(x,0)-threadSwayInitial(x);
   const z0=z-threadWidth(x)+.12;
-  const P=(u,v)=>V(x+u*3.6,y+1.06+v*1.27-.27*Math.sin(u*3.14159),z0+.32*Math.sin(Math.PI*v)*Math.sin(Math.PI*u));
+  const P=(u,v)=>V(x+u*3.6,y+.49+v*.78-.27*Math.sin(u*3.14159),z0+.32*Math.sin(Math.PI*v)*Math.sin(Math.PI*u));
   for(let a=0;a<19;a++)for(let b=0;b<7;b++){
    const u=a/19,U=(a+1)/19,v=b/7,V0=(b+1)/7,k=tint(j*91+a,b,[C('#3e6d5c'),C('#507363'),C('#8b926b'),C('#446e69')]);
    p.draw(P(u,v),P(U,v),P(U,V0),P(u,V0),k);
   }
  }
  p.bake(true);
- return 3;
+ return 2;
 }
 export function buildThreadbridge(){
  const root=new T.Group();root.name='Rainwood Threadbridge';

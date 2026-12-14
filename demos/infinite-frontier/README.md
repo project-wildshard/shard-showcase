@@ -531,3 +531,15 @@ terrain heights nor walking collision are changed.
 ```sh
 node demos/infinite-frontier/capture-desert-wind-pass.mjs LOCAL_REVIEW_URL OUTPUT_DIR
 ```
+
+## Rainwood riparian canopy
+
+Two ravine woodland belts continue into Fogroot. The trees, shaded
+duff, bridge opening, and contour trail share exclusion distances so
+the main crossing and wayfinding sightlines stay clear. The central
+windbreak is open to the cascade; the side panels remain.
+
+```sh
+node demos/infinite-frontier/rainwood-gorge-canopy-test.mjs
+node demos/infinite-frontier/capture-rainwood-gorge-canopy.mjs LOCAL_REVIEW_URL OUTPUT_DIR
+```

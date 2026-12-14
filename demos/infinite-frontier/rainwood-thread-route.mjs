@@ -7,6 +7,11 @@ export const thread={x,z,west,east,span,ramp,left,right};
 export const threadStart={x:west-34.1,z,yaw:Math.PI/2,pitch:.033};
 export const threadLookout={x:x-9.7,z:z-1.37,yaw:2.951,pitch:-.081};
 export const threadEast={x:east+17.1,z,yaw:-Math.PI/2,pitch:-.013};
+// Keep a clear rider sightline between portals and a wider approach fan for crowns.
+export function rainwoodBridgePlantBuffer(x,z){
+ const d=Math.max(0,west-ramp-13-x,x-(east+ramp+13));
+ return Math.hypot(d,Math.max(0,Math.abs(z-thread.z)-4.2));
+}
 export const threadWidth=(x)=>2.52+2.14*Math.exp(-((x-thread.x+6.0)**2)/65);
 export function threadSway(x,t=0){
  const f=clip((x-west)/span),mid=Math.sin(Math.PI*f);

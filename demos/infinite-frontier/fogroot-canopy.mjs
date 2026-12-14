@@ -1,3 +1,4 @@
+import {rainwoodBridgePlantBuffer} from './rainwood-thread-route.mjs';
 import {rainwoodTrailDistance} from './rainwood-trail-math.mjs';
 import {needleCardBuilder,canopyCardMat} from './fogroot-needle-cards.mjs';
 import * as T from 'three';
@@ -86,21 +87,26 @@ function sequoia(kind,detail){
   const q=t=>V(u*t+.11*Math.sin(t),0,v*t);
   bole(logs,[q(.59).add(V(0,1.90,0)),q(rr*.39).add(V(0,.37,0)),q(rr*.65).add(V(0,.02,0)),q(rr).add(V(0,-.92,0))],[.49,.39,.21,.015],seed+i*13,detail?8:5);
  }
- const branchN=detail?19:11;
+ const branchN=detail?23:16;
  for(let i=0;i<branchN;i++){
-  const a=i*2.399963+(hash(i,seed,SEED+1685)-.5)*.83,h=.36+.60*i/branchN;
+  const a=i*2.399963+(hash(i,seed,SEED+1685)-.5)*.83,h=.26+.70*i/branchN;
   const fw=V(Math.cos(a),0,Math.sin(a)),o=bendH(h),length=(.83+.26*hash(i,seed,SEED+1687))*(4.4+5.8*Math.sin(Math.PI*h))*(1.04-h*.79);
   const hitches=[o,o.clone().addScaledVector(fw,length*.38).add(V(0,-.38,0)),
    o.clone().addScaledVector(fw,length*.74).add(V(0,-.69,0)),o.clone().addScaledVector(fw,length).add(V(0,.49,0))];
   bole(logs,hitches,[.22*(1.-h*.39),.13,.067,.014],seed+i,detail?6:5);
   const across=V(-fw.z,.045,fw.x).normalize(),cup=.75+.29*hash(i,seed,SEED+2103);
   const crown=new T.Color('#d1d6b2').lerp(new T.Color('#9fc0a6'),.55*h).multiplyScalar(.91+.15*hash(i,kind,SEED+2109));
-  cards.append(o.clone().addScaledVector(fw,length*.22).add(V(0,.08,0)),fw,across,length*.83,1.63*cup,.44,crown,.38);
+  cards.append(o.clone().addScaledVector(fw,length*.22).add(V(0,.08,0)),fw,across,length*.83,2.07*cup,.55,crown,.43);
   for(let k=0;k<(detail?3:2);k++){
    const u=.35+.22*k,dir=a+(k%2?1:-1)*(.46+k*.15),b=V(Math.cos(dir),.041,Math.sin(dir));
    const p=o.clone().addScaledVector(fw,length*u).add(V(0,-.22-u*.23,0));
    const side=V(-b.z,.05,b.x).normalize();
-   cards.append(p,b,side,3.2*(1.-.37*h)*cup,1.27*cup,.61,crown,.21);
+   cards.append(p,b,side,3.2*(1.-.37*h)*cup,1.51*cup,.71,crown,.29);
+  }
+  if(i%3!==0){
+   const dr=a+.23*(i%2?-1:1),ff=V(Math.cos(dr),.12,Math.sin(dr));
+   const s=V(-ff.z,.64,ff.x).normalize(),b=o.clone().addScaledVector(fw,length*.41).add(V(0,.38,0));
+   cards.append(b,ff,s,length*.68,1.7*cup,.72,crown.clone().multiplyScalar(.74),.55);
   }
   const fans=detail?7:3;
   for(let j=0;j<fans;j++){
@@ -128,7 +134,7 @@ export function rootedFogroot(cx,cz,n,ring,ground=null){
   const X=cx*rows+i,Z=cz*rows+j,xx=hash(X,Z,SEED+1691),zz=hash(X,Z,SEED+1692);
   const x=(cx+(i+.11+xx*.78)/rows)*TILE,z=(cz+(j+.12+zz*.77)/rows)*TILE,g=at(x,z);
   if(fogrootStrength(x,z)<.045||g<WATER+12||g>144||forestPathAt(x,z)<9)continue;
-  if(rainwoodTrailDistance(x,z)<6.2)continue;
+  if(rainwoodTrailDistance(x,z)<6.2||rainwoodBridgePlantBuffer(x,z)<9.4)continue;
   const slope=Math.max(Math.abs(at(x+3,z)-g),Math.abs(at(x,z+3)-g)),p=fogrootStrength(x,z);
   const glade=noise(x*.009+32,z*.0091-76,SEED+1693);
   const cluster=p*(.70+.35*glade);
@@ -147,7 +153,7 @@ export function rootedFogroot(cx,cz,n,ring,ground=null){
   if(!rows.length)continue;
   for(const [part,g] of prototypes[i][nearest].entries()){
    const mesh=new T.InstancedMesh(g,part===2?canopyCardMat:part===1?needles:barkMat,rows.length);
-   mesh.receiveShadow=true;mesh.castShadow=nearest&&part===0;
+   mesh.receiveShadow=true;mesh.castShadow=nearest&&(part===0||part===2);
    rows.forEach((f,j)=>{
     q.setFromAxisAngle(up,f.a);
     m.compose(V(f.x-cx*TILE,f.y,f.z-cz*TILE),q,V(f.s,f.h,f.s));mesh.setMatrixAt(j,m);

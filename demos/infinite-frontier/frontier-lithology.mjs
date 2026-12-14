@@ -48,6 +48,9 @@ export function coatFrontierLithology(m,origin){
     soil=mix(soil,soil*vec3(.72,.94,.69),moss*.47);
     vec3 terrain=mix(soil,rock,mineral);
     float wood=1.-smoothstep(.66,1.,length((xz-vec2(1100.,3815.))/vec2(630.,915.)));
+    float rainwest=(1.-smoothstep(.56,1.,length((xz-vec2(50.,3365.))/vec2(630.,565.))))*.72;
+    float raineast=(1.-smoothstep(.54,1.,length((xz-vec2(516.,3710.))/vec2(550.,656.))))*.88;
+    wood=max(wood,max(rainwest,raineast))*(1.-.62*slope);
     float turn=1116.+24.*sin((p.z-3570.)*.0081)+15.*sin((p.z-3495.)*.014);
     float walk=(1.-smoothstep(1.65,3.25,abs(p.x-turn+(stone-.44)*1.65)))*wood;
     vec3 humus=mix(vec3(.058,.038,.027),vec3(.153,.104,.062),grain*.78+horizontal*.22);
@@ -59,6 +62,6 @@ export function coatFrontierLithology(m,origin){
    }
   `);
  };
- m.customProgramCacheKey=()=>'frontier-triplanar-lithology-5';
+ m.customProgramCacheKey=()=>'frontier-triplanar-lithology-6';
  return m;
 }
