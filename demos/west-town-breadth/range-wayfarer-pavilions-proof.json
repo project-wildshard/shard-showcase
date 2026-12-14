@@ -1,0 +1,112 @@
+{
+  "native": {
+    "pavilions": [
+      {
+        "name": "Gate tea shelter",
+        "placement": [
+          -49,
+          0,
+          72
+        ],
+        "minRouteClearance": 8.92,
+        "checkedFooting": 49,
+        "terrainGauge": 0
+      },
+      {
+        "name": "South commons resting hall",
+        "placement": [
+          -32.9,
+          0,
+          114
+        ],
+        "minRouteClearance": 5.77,
+        "checkedFooting": 49,
+        "terrainGauge": 0
+      },
+      {
+        "name": "Field marshals\u2019 belvedere",
+        "placement": [
+          -62.2,
+          0,
+          140.1
+        ],
+        "minRouteClearance": 9.17,
+        "checkedFooting": 49,
+        "terrainGauge": 0
+      }
+    ],
+    "footingRays": 147,
+    "laidFloorSlabs": 351,
+    "sculptedRoofTiles": 1092,
+    "authoredColliders": 0,
+    "addedDraws": 3
+  },
+  "browser": {
+    "pavilions": {
+      "pavilions": [
+        {
+          "name": "Gate tea shelter",
+          "placement": [
+            -49,
+            0.012,
+            72
+          ],
+          "minRouteClearance": 8.92,
+          "checkedFooting": 49,
+          "terrainGauge": 0
+        },
+        {
+          "name": "South commons resting hall",
+          "placement": [
+            -32.9,
+            0.012,
+            114
+          ],
+          "minRouteClearance": 5.77,
+          "checkedFooting": 49,
+          "terrainGauge": 0
+        },
+        {
+          "name": "Field marshals\u2019 belvedere",
+          "placement": [
+            -57.7,
+            0.036,
+            141.7
+          ],
+          "minRouteClearance": 4.43,
+          "checkedFooting": 49,
+          "terrainGauge": 0.024
+        }
+      ],
+      "footingRays": 149,
+      "laidFloorSlabs": 351,
+      "sculptedRoofTiles": 1092,
+      "authoredColliders": 0,
+      "addedDraws": 3
+    },
+    "walk": {
+      "mode": "staged eye-height Three.js camera; not a new playable route",
+      "meters": 98,
+      "chosenSourceSeat": 0,
+      "sourceGroundSamples": 1092,
+      "clearedSideAndCenterRays": 1092,
+      "rejectedRouteCandidates": 0,
+      "terrainChanged": false,
+      "collisionChanged": false,
+      "eyeHeight": 1.72,
+      "nativeSettsSeated": 1,
+      "largestNativeStep": 0.168,
+      "connectedHandoffs": 7
+    },
+    "joined": 1929,
+    "missing": 0
+  },
+  "sameCameraPixelsDiff12": {
+    "0.67": 4625,
+    "0.5": 37950,
+    "0.81": 22920,
+    "0.32": 6986,
+    "0.94": 0,
+    "0.16": 2492
+  }
+}

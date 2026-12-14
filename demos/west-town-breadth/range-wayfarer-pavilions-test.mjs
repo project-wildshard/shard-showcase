@@ -1,0 +1,12 @@
+import assert from 'node:assert/strict';
+import * as T from 'three';
+import {planRangeGateToExerciseGrounds} from './range-gate-to-exercise-grounds.mjs';
+import {buildRangeWayfarerPavilions} from './range-wayfarer-pavilions.mjs';
+const b=new T.Group(),s=new T.Scene(),floor=new T.Mesh(new T.PlaneGeometry(500,500),new T.MeshStandardMaterial());
+floor.name='WIP_precinct_ground';floor.rotation.x=-Math.PI/2;b.add(floor);s.add(b);
+const g=new T.Group();g.name='Range approach · graded sunlit commons and fern-covered banks';s.add(g);
+const old=floor.geometry,func=()=>0,w=planRangeGateToExerciseGrounds(s,b,func),p=buildRangeWayfarerPavilions(s,b,func,w.view),r=p.receipt;
+assert(r.pavilions.length===3&&r.pavilions.every(x=>x.checkedFooting===49&&x.minRouteClearance>=3.90));
+assert(r.sculptedRoofTiles===1092&&r.laidFloorSlabs===351&&r.authoredColliders===0);
+p.toggle(false);assert(!p.root.visible&&floor.geometry===old);p.toggle(true);assert(p.root.visible);
+console.log(JSON.stringify(r,null,2));
