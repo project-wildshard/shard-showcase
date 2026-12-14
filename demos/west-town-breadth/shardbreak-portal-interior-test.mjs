@@ -1,0 +1,35 @@
+import assert from 'node:assert/strict';
+import * as T from 'three';
+import {buildMarketBasin} from './market-basin.mjs';
+import {buildCliffCistern} from './cliff-cistern.mjs';
+import {installShardbreakPassage} from './shardbreak-passage.mjs';
+import {groundY} from '../east-gate-verge/terrain.mjs';
+const scene=new T.Scene(),base=new T.Group();
+scene.add(base,new T.HemisphereLight());
+scene.fog=new T.Fog('#889799');
+const sun=new T.DirectionalLight();scene.add(sun);
+const sky=new T.Mesh(new T.BufferGeometry(),new T.ShaderMaterial({uniforms:{warm:{},cool:{},white:{}}}));
+sky.name='West Town high haze and broken cloud';scene.add(sky);
+const lens=new T.Mesh(new T.BoxGeometry(1,1,1));lens.name='22m_obelisk_source_landmark_3';lens.position.set(-34,21.5,0);base.add(lens);
+buildMarketBasin({scene,base,sun,renderer:{}});
+buildCliffCistern({scene});
+const portal=installShardbreakPassage({scene,sampleEast:(x,z)=>x>110?null:groundY(z,-x)-.014});
+assert(portal.receipt.renderOnly&&portal.receipt.depth>=18.6&&portal.receipt.draftWidth>14.9&&portal.receipt.supports.every(s=>Math.abs(s[2])>7.5));
+const rock=scene.getObjectByName('Stratified rock and vegetated cap');
+import {shadeShardbreakPortalInterior} from './shardbreak-portal-interior.mjs';
+const root=scene.getObjectByName('Shardbreak Pass · East road rock portal');
+const types=root.children.filter(o=>['Rebuilt block limestone','Rebuilt block oak','Rebuilt block iron','Rebuilt block road'].includes(o.name));
+const before=types.map(o=>[o.geometry,o.material]);
+const shade=shadeShardbreakPortalInterior(scene,portal);
+assert(shade.receipt.roughnessAndNormals&&shade.receipt.originalMaterialHooks&&shade.receipt.changedMeshes===0);
+for(const [j,mesh] of types.entries()){
+ assert.equal(mesh.geometry,before[j][0]);
+ assert.notEqual(mesh.material,before[j][1]);
+ const fake={uniforms:{},vertexShader:'#include <begin_vertex>',fragmentShader:'#include <color_fragment>\n#include <roughnessmap_fragment>\n#include <metalnessmap_fragment>\n#include <normal_fragment_maps>'};
+ mesh.material.onBeforeCompile(fake);
+ assert(fake.fragmentShader.includes('shPortalDet')&&fake.vertexShader.includes('shPortalPoint='));
+ assert(fake.uniforms.shPortalEnds.value.x===portal.receipt.mouthX);
+}
+shade.toggle(false);assert(types.every((o,j)=>o.material===before[j][1]));
+shade.toggle(true);assert(types.every((o,j)=>o.material!==before[j][1]));
+console.log(JSON.stringify(shade.receipt));

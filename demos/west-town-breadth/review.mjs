@@ -184,6 +184,7 @@ import {buildParkOrchardWindbreak} from "./park-orchard-windbreak.mjs";
 import {buildParkMeadowBasin} from "./park-meadow-basin.mjs";
 import {buildParkConservatory} from "./park-conservatory.mjs";
 import {buildEastEdgePlanting} from "./east-edge-planting.mjs";
+import {shadeShardbreakPortalInterior} from "./shardbreak-portal-interior.mjs";
 import {installShardbreakPassage} from "./shardbreak-passage.mjs";
 import {fitShardbreakWeather} from "./shardbreak-weather.mjs";
 import {buildEastWaterArch} from "./east-water-arch.mjs";
@@ -2055,6 +2056,15 @@ if(shardbreakRoadReveal)window.shardbreakEastRoadReveal=fraction=>{
  return {...frame,...wardView("shardbreak-east-road-reveal",frame.eye,frame.aim,frame.fov)};
 };
 const civicEastApproach=shardbreakRoadReveal&&opt.has("civic-east-approach")?planCivicEastApproach(scene,floorY,eastProof.floorEast,shardbreakRoadReveal):null;
+const shardbreakPortalFinish=shardbreakPass&&opt.has("shardbreak-portal-finish")?
+ shadeShardbreakPortalInterior(scene,shardbreakPass):null;
+if(shardbreakPortalFinish)window.shardbreakPortalFinishReview=(id,on)=>{
+ shardbreakPortalFinish.toggle(on);
+ const mouth=shardbreakPortalFinish.receipt.originalMouth,back=shardbreakPortalFinish.receipt.originalBack;
+ const p=id==="vault"?[mouth+5.65,2.14,.34]:id==="threshold"?[mouth-3.5,2.04,.47]:id==="distant"?[mouth-15.4,2.0,.56]:null;
+ if(!p)throw Error("Unknown Shardbreak stone chamber view "+id);
+ return {...wardView(id,p,[back,4.15,.43],63),finish:shardbreakPortalFinish.receipt};
+};
 const westShardbreakTour=civicEastApproach&&opt.has("west-to-shardbreak-prologue")?
  planWestToShardbreakPrologue(scene,floorY,civicEastApproach):null;
 if(westShardbreakTour)window.westToShardbreakTour=t=>{

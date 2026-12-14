@@ -20,6 +20,9 @@ const range=[
 const games=['arrival-play','watercourt-play','review-controls','animate-ward'];
 export function resolveWildshardWorkingDistricts(search){
  const o=new URLSearchParams(search),choice=o.get('preset');
+ if(choice==='west-to-shardbreak-weathered-vault'){
+  o.set('preset','west-gate-to-shardbreak');o.set('shardbreak-portal-finish','');return resolveWildshardWorkingDistricts(o);
+ }
  if(choice==='west-gate-to-shardbreak'){
   for(const f of ['west-to-shardbreak-prologue','west-arrival','market-street-sails','ward-awning-wind','main-street-loom-palette',
    'main-street-roof-lanterns','east-ironwash-working-stations'])o.set(f,'');

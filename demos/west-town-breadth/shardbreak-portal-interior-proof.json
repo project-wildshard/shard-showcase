@@ -1,0 +1,29 @@
+{
+  "finish": {
+    "originalMouth": 98.324,
+    "originalBack": 116.924,
+    "surfaceKinds": [
+      "limestone",
+      "iron",
+      "oak",
+      "road"
+    ],
+    "roughnessAndNormals": true,
+    "originalMaterialHooks": true,
+    "definedOutsidePortal": false,
+    "changedMeshes": 0,
+    "extraDrawCalls": 0,
+    "collisionChanges": 0
+  },
+  "viewport": [
+    760,
+    428
+  ],
+  "consoleErrors": [],
+  "pixelCountsOver8RGB": {
+    "distant": 41236,
+    "threshold": 221566,
+    "vault": 275572
+  },
+  "proofScope": "Matched native in-engine frames; rendering only, no changes to the original vault or player collision."
+}
