@@ -287,3 +287,14 @@ Meridian Court and Reedwater Rookery are marked on the survey.
 node demos/infinite-frontier/sable-meridian-test.mjs
 node demos/infinite-frontier/capture-sable-meridian.mjs LOCAL_REVIEW_URL OUTPUT_DIR
 ```
+
+
+Blackglass and Reedwater now share procedural timber grain, damp
+weathering, and woven cloth instead of flat pigment alone. The
+materials do not add texture downloads or change geometry, collision,
+or travel. Capture the same local viewpoints to inspect the change.
+
+```sh
+node demos/infinite-frontier/frontier-surface-craft-test.mjs
+node demos/infinite-frontier/capture-frontier-surface-craft.mjs LOCAL_REVIEW_URL OUTPUT_DIR
+```

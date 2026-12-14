@@ -1,3 +1,4 @@
+import {tidalTimber,sailWeave} from './frontier-surface-craft.mjs';
 import {growReedwaterBanks} from './reedwater-plants.mjs';
 import * as T from 'three';
 import {hash,SEED,WATER,groundAtWalk} from './world.mjs';
@@ -10,9 +11,9 @@ const mold=[C('#745b3f'),C('#473e32'),C('#aa8b5e')];
 const clay=[C('#775646'),C('#987256'),C('#9c7555')];
 const brass=new T.MeshStandardMaterial({color:'#987747',metalness:.46,roughness:.68});
 const rope=new T.MeshStandardMaterial({color:'#9a8659',roughness:.94});
-const fabric=new T.MeshStandardMaterial({vertexColors:true,side:T.DoubleSide,roughness:.91});
-const oak=new T.MeshStandardMaterial({vertexColors:true,side:T.DoubleSide,roughness:.91});
-const stucco=new T.MeshStandardMaterial({vertexColors:true,side:T.DoubleSide,roughness:.89});
+const fabric=sailWeave(new T.MeshStandardMaterial({vertexColors:true,side:T.DoubleSide,roughness:.91}));
+const oak=tidalTimber(new T.MeshStandardMaterial({vertexColors:true,side:T.DoubleSide,roughness:.91}),{submergedY:7.0,abrasion:1.1});
+const stucco=tidalTimber(new T.MeshStandardMaterial({vertexColors:true,side:T.DoubleSide,roughness:.89}),{submergedY:7.0,abrasion:.89});
 const tiles=new T.MeshStandardMaterial({vertexColors:true,roughness:.83,side:T.DoubleSide});
 const glow=new T.MeshBasicMaterial({color:'#f7c579'});
 const tint=(palette,i,j)=>palette[Math.floor(hash(i,j,SEED+2309)*palette.length)].clone().multiplyScalar(.84+.25*hash(j,i,SEED+2310));

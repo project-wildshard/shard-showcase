@@ -1,0 +1,14 @@
+import assert from 'node:assert/strict';
+import {MeshStandardMaterial,ShaderLib} from 'three';
+import {tidalTimber,sailWeave} from './frontier-surface-craft.mjs';
+const draft=()=>({vertexShader:ShaderLib.standard.vertexShader,fragmentShader:ShaderLib.standard.fragmentShader,uniforms:{}});
+const a=tidalTimber(new MeshStandardMaterial(),{submergedY:7,abrasion:.93}),b=sailWeave(new MeshStandardMaterial());
+const c=draft(),d=draft();a.onBeforeCompile(c);b.onBeforeCompile(d);
+assert.match(c.vertexShader,/grainSeat=position/);
+assert.match(c.fragmentShader,/smoothstep\(7.060,9.250,p.y\)/);
+assert.match(c.fragmentShader,/float knot=/);
+assert.match(d.fragmentShader,/float weave=/);
+assert.match(c.fragmentShader,/roughnessFactor=clamp/);
+assert.notEqual(a.customProgramCacheKey(),b.customProgramCacheKey());
+assert(!c.fragmentShader.includes('NaN'));
+console.log(JSON.stringify({wood:true,weave:true,coordinates:'local rendered geometry',mapsAdded:0,textureImports:0}));

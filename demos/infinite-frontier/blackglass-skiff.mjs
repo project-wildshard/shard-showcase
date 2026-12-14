@@ -1,12 +1,13 @@
+import {tidalTimber,sailWeave} from './frontier-surface-craft.mjs';
 import * as T from 'three';
 import {SEED,WATER,hash,groundAtWalk} from './world.mjs';
 import {quay,quayDeck,pierLeft,pierRight,fromQuay,berth,toQuay,waterLift} from './blackglass-skiff-route.mjs';
 const M=(color,roughness=.85,metalness=0)=>new T.MeshStandardMaterial({color,roughness,metalness});
 const V=(x,y,z)=>new T.Vector3(x,y,z);
-const cord=M('#8e7d56'),bronze=M('#a78349',.49,.61),pitch=M('#313330'),oak=M('#8c633b'),tarp=M('#5c6863');
+const cord=M('#8e7d56'),bronze=M('#a78349',.49,.61),pitch=M('#313330'),oak=tidalTimber(M('#8c633b'),{abrasion:.7}),tarp=M('#5c6863');
 const woodPal=['#6d513b','#855d3d','#74583e','#9b7650','#795f47','#605343'].map(c=>new T.Color(c));
-const waxed=new T.MeshStandardMaterial({vertexColors:true,roughness:.81,side:T.DoubleSide});
-const twill=new T.MeshStandardMaterial({vertexColors:true,roughness:.83,side:T.DoubleSide});
+const waxed=tidalTimber(new T.MeshStandardMaterial({vertexColors:true,roughness:.81,side:T.DoubleSide}),{abrasion:.79});
+const twill=sailWeave(new T.MeshStandardMaterial({vertexColors:true,roughness:.83,side:T.DoubleSide}));
 function craft(root,g,m,x=0,y=0,z=0){const o=new T.Mesh(g,m);o.position.set(x,y,z);o.receiveShadow=true;root.add(o);return o;}
 function spindle(root,a,b,r,material,ends=r){
  const d=b.clone().sub(a),p=a.clone().addScaledVector(d,.5);
