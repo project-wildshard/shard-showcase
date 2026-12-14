@@ -1,0 +1,47 @@
+{
+  "geometry": {
+    "sceneryOnly": true,
+    "nativeMeadowUnchanged": true,
+    "conservatoryFrameUnchanged": true,
+    "originalPots": 90,
+    "modeledLeaves": 1890,
+    "doorOpeningPreserved": 2.6,
+    "addedColliders": 0,
+    "drawBatches": 1,
+    "site": [
+      -128.6,
+      94.2,
+      108.02
+    ]
+  },
+  "browser": {
+    "sceneryOnly": true,
+    "nativeMeadowUnchanged": true,
+    "conservatoryFrameUnchanged": true,
+    "originalPots": 90,
+    "modeledLeaves": 1890,
+    "doorOpeningPreserved": 2.6,
+    "addedColliders": 0,
+    "drawBatches": 1,
+    "site": [
+      -128.6,
+      94.2,
+      108.02
+    ]
+  },
+  "routeSamples": 1929,
+  "frames": {
+    "before-park-propagation-beds-nursery-front.png": "300f5a329fa5dbcb510f5a24beee913c68f88348c59aaf46273a6dddf95018a2",
+    "after-park-propagation-beds-nursery-front.png": "b139eead50f3c4fa3535da535aa612489efef07fd01104626e51355c7c547536",
+    "before-park-propagation-beds-working-benches.png": "6f7a4d25d78d57dc16e4178996593f3e199a99b50c637d67c694bc74e2bf8948",
+    "after-park-propagation-beds-working-benches.png": "1b5fce7f6d9e804dcb79b64570dcc714fb3334d03088ffab95bf97288c4dde32",
+    "before-park-propagation-beds-orchard-overview.png": "1e7de694761ffda2d20e3aec124edeee0745085c318f6858f7aa41059f2ebf41",
+    "after-park-propagation-beds-orchard-overview.png": "8447827915d8dd22e829cf60c5d530107107f9d8a850028163811187223eacaa"
+  },
+  "comparison": "Same camera and original geometry; only grown canopy in the original trays is toggled.",
+  "changedPixelsOverThreeRGB": {
+    "nursery-front": 5915,
+    "working-benches": 18941,
+    "orchard-overview": 2735
+  }
+}

@@ -3364,3 +3364,8 @@ clearance remain untouched.
 Add `&east-furnace-service-courts` for two new copper-roof support
 courts around the original furnace assets, well outside the road.
 Native footings, path widths, collision and original furnace meshes stay.
+
+### Park propagation beds
+Add `&park-propagation-beds` with `&park-conservatory`. The original
+ninety pots are densely planted on the original raised benches.
+The conservatory frame, doorways and native meadow remain fixed.
