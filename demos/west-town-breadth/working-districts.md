@@ -67,3 +67,8 @@ route; they do not change the glass or block the original doorways.
 Add `&park-nursery-back-garden-woods` for four low terraces and 12 grounded
 broadleaf silhouettes beyond the new shade courts. The glasshouse,
 existing foreground orchard, and original native Park path stay intact.
+
+Add `&stable-saddle-gate-arch` to the North Stable preview for the curved
+wooden roof spanning the existing paddock threshold. The two stock
+limestone piers, native track, rails, and 5.627 m of measured visual headroom
+are retained. No new gameplay collider is installed.

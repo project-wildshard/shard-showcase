@@ -1,0 +1,124 @@
+{
+  "signed": 1929,
+  "missing": 0,
+  "piers": {
+    "sceneryOnly": true,
+    "seatedReplacementPiers": [
+      [
+        -42.812,
+        -72.08
+      ],
+      [
+        -29.224,
+        -72.08
+      ]
+    ],
+    "nativeFenceMeshesKept": 350,
+    "preservedLaneBounds": [
+      -42,
+      -30
+    ],
+    "modeledCourses": 32,
+    "addedColliders": 0,
+    "drawBatches": 2
+  },
+  "gate": {
+    "originalPiersAndNativeGroundRetained": true,
+    "headroomOverOriginalLane": 5.627,
+    "nativeLaneBoundaries": [
+      -42,
+      -30
+    ],
+    "nativePierMarkers": [
+      {
+        "x": -42.812,
+        "z": -72.08,
+        "seatedPierHeight": 2.39,
+        "originalFloor": 0
+      },
+      {
+        "x": -29.224,
+        "z": -72.08,
+        "seatedPierHeight": 2.39,
+        "originalFloor": 0
+      }
+    ],
+    "modelledRoofScales": 400,
+    "spanMeters": 14.72,
+    "addedDrawCalls": 3,
+    "addedColliders": 0
+  },
+  "angles": [
+    [
+      "roadside-wide",
+      [
+        -36.01,
+        1.69,
+        -61.5
+      ],
+      [
+        -36.04,
+        3.96,
+        -77.7
+      ]
+    ],
+    [
+      "roadside-rider",
+      [
+        -36.22,
+        2.25,
+        -65.3
+      ],
+      [
+        -36,
+        4,
+        -78
+      ]
+    ],
+    [
+      "west-rail-angle",
+      [
+        -39.76,
+        1.72,
+        -65.26
+      ],
+      [
+        -34.4,
+        4.14,
+        -76.4
+      ]
+    ],
+    [
+      "paddock-return",
+      [
+        -33.4,
+        1.84,
+        -82.5
+      ],
+      [
+        -36.4,
+        3.9,
+        -68.8
+      ]
+    ]
+  ],
+  "matchedViews": [
+    {
+      "angle": "roadside-wide",
+      "changedPixelsOver12of255": 59420
+    },
+    {
+      "angle": "roadside-rider",
+      "changedPixelsOver12of255": 131310
+    },
+    {
+      "angle": "west-rail-angle",
+      "changedPixelsOver12of255": 105143
+    },
+    {
+      "angle": "paddock-return",
+      "changedPixelsOver12of255": 75629
+    }
+  ],
+  "stagedSceneryOnly": true
+}
