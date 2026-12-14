@@ -1,16 +1,18 @@
 import * as T from 'three';
+import {createWayfarerArches,ford} from './wayfarer-arches.mjs';
 import {TILE,WATER,SPAWN,windowPlan,land,height,tileHeight,treeSeeds,move,noise,clip,mix} from './world.mjs';
 
 const renderer=new T.WebGLRenderer({antialias:true,preserveDrawingBuffer:true});
 renderer.setSize(innerWidth,innerHeight);renderer.setPixelRatio(Math.min(devicePixelRatio,1.5));
-renderer.outputColorSpace=T.SRGBColorSpace;renderer.toneMapping=T.ACESFilmicToneMapping;renderer.toneMappingExposure=1.10;
+renderer.outputColorSpace=T.SRGBColorSpace;renderer.toneMapping=T.ACESFilmicToneMapping;renderer.toneMappingExposure=1.10;renderer.shadowMap.enabled=true;renderer.shadowMap.autoUpdate=false;
 document.body.prepend(renderer.domElement);
 const scene=new T.Scene(),camera=new T.PerspectiveCamera(62,innerWidth/innerHeight,.38,3300);
 scene.fog=new T.FogExp2('#98afba',.00066);
 scene.add(new T.HemisphereLight('#d6e6f0','#6e7360',1.98));
-const sun=new T.DirectionalLight('#ffe5b8',2.37);sun.position.set(-440,360,-240);scene.add(sun);
+const sun=new T.DirectionalLight('#ffe5b8',2.37);sun.position.set(-440,360,-240);sun.castShadow=true;sun.shadow.mapSize.set(1024,1024);sun.shadow.normalBias=.26;sun.shadow.bias=-.00024;Object.assign(sun.shadow.camera,{left:-190,right:190,top:144,bottom:-144,near:2,far:710});sun.shadow.camera.updateProjectionMatrix();scene.add(sun,sun.target);
 const tiles=new Map(),offset=new T.Vector2(),liveWorld=new T.Group();
 scene.add(liveWorld);
+const wayfarer=createWayfarerArches();liveWorld.add(wayfarer.mesh);
 const material=new T.MeshStandardMaterial({vertexColors:true,roughness:.93});
 material.onBeforeCompile=(s)=>{
  s.uniforms.frontierOrigin={value:offset};
@@ -54,7 +56,7 @@ function ground(cx,cz,n){
   normal.setXYZ(j*(n+1)+i,a/l,4/l,b/l);
  }
  g.computeBoundingSphere();
- return new T.Mesh(g,material);
+ const mesh=new T.Mesh(g,material);mesh.receiveShadow=true;return mesh;
 }
 const bark=new T.MeshStandardMaterial({color:'#5a4734',roughness:.94}),leaf=[
  new T.MeshStandardMaterial({color:'#3d5839',roughness:.87}),
@@ -134,10 +136,15 @@ const sky=new T.Mesh(new T.SphereGeometry(3130,52,27),new T.ShaderMaterial({
 }));
 sky.renderOrder=-10;scene.add(sky);
 
-let state={...SPAWN,y:height(SPAWN.x,SPAWN.z),vy:0},seen=new Set(),newChunks=0,gone=0,zone='',active=false,drag,last=0,t=0;
+const vista=new URLSearchParams(location.search).get('entry')==='wayfarer';
+const entry=vista?{x:-76,z:-215,yaw:Math.atan2(ford.x+76,ford.z+215),pitch:-.028}:SPAWN;
+let state={...entry,y:height(entry.x,entry.z),vy:0},seen=new Set(),newChunks=0,gone=0,zone='',active=false,drag,last=0,t=0;
 function stream(force=false){
  const p=windowPlan(state.x,state.z),k=p.cx+':'+p.cz;if(!force&&zone===k)return;
  zone=k;offset.set(p.cx*TILE,p.cz*TILE);seen.add(k);liveWorld.position.set(-offset.x,0,-offset.y);
+ sun.target.position.set(ford.x-offset.x,21,ford.z-offset.y);
+ sun.position.copy(sun.target.position).add(new T.Vector3(-322,268,-268));
+ renderer.shadowMap.needsUpdate=true;
  const needed=new Map(p.tiles.map(a=>[a.key,a]));
  for(const [k,old] of tiles){
   const a=needed.get(k);
@@ -189,6 +196,6 @@ function frame(now){
 }
 stream(true);look();renderer.render(scene,camera);
 window.frontierState=()=>({player:{...state},active,liveChunks:tiles.size,residentSpanMetres:11*TILE,
- visitedChunks:[...seen],origin:[offset.x,offset.y],created:newChunks,disposed:gone,fpsTriangles:renderer.info.render.triangles});
+ entry:vista?'Wayfarer overlook':'Original frontier field',landmark:wayfarer.receipt,visitedChunks:[...seen],origin:[offset.x,offset.y],created:newChunks,disposed:gone,fpsTriangles:renderer.info.render.triangles});
 document.documentElement.dataset.ready='true';
 requestAnimationFrame(frame);

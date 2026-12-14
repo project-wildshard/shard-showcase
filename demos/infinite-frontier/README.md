@@ -25,3 +25,15 @@ node demos/infinite-frontier/capture-frontier.mjs LOCAL_REVIEW_URL OUTPUT_DIR
 The native test applies real Shift+W input, records the initial and
 final terrain origins, and checks that streamed chunks get created and
 disposed while the resident count stays capped. It does not deploy a site.
+
+## Wayfarer overlook
+
+Add `?entry=wayfarer` to start at an authored view of the first
+landmark. The Wayfarer arches are independently generated and seated to
+the new heightfield. The five spans are scenery for now; there is no
+walkable bridge deck yet. There are no imported old town structures.
+
+```sh
+node demos/infinite-frontier/wayfarer-arches-test.mjs
+node demos/infinite-frontier/capture-wayfarer-arches.mjs LOCAL_REVIEW_URL_WITH_QUERY OUTPUT_DIR
+```
