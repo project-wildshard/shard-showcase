@@ -952,3 +952,14 @@ Three native camera positions verify the shoreline and the dry terrace.
 node demos/infinite-frontier/stillreed-floodplain-test.mjs
 node demos/infinite-frontier/capture-stillreed-floodplain.mjs LOCAL_REVIEW_URL OUTPUT_DIR
 ```
+
+## Russet survey court
+
+The bluff has a shelter with a brass survey scope. Press E near the
+scope to aim toward Russet Exchange and switch from 62° view to 27°.
+Press E again, move away, or change transport to restore the normal
+view. Zoom never changes the player's location or walking collision.
+
+```sh
+node demos/infinite-frontier/capture-russet-survey-court.mjs LOCAL_REVIEW_URL OUTPUT_DIR
+```
