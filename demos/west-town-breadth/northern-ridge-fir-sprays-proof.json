@@ -1,0 +1,43 @@
+{
+  "geometry": {
+    "sceneryOnly": true,
+    "originalStemsUntouched": true,
+    "rootTransformsPreserved": true,
+    "scenicFirPairs": 116,
+    "drawBatches": 3,
+    "trianglesByTemplate": [
+      2112,
+      2112,
+      2112
+    ],
+    "nativeGroveUntouched": true
+  },
+  "browser": {
+    "sceneryOnly": true,
+    "originalStemsUntouched": true,
+    "rootTransformsPreserved": true,
+    "scenicFirPairs": 116,
+    "drawBatches": 3,
+    "trianglesByTemplate": [
+      2112,
+      2112,
+      2112
+    ],
+    "nativeGroveUntouched": true
+  },
+  "routeSamples": 1929,
+  "frames": {
+    "before-northern-ridge-fir-sprays-lower-fir-edge.png": "4ab89506ab205d605ce1dfcdecca99244507b553861ff86a86fab41a1f23c9c2",
+    "after-northern-ridge-fir-sprays-lower-fir-edge.png": "5e19b48f2f03b2ada4748760568e3a1dd6540003d4726eb858b72a6407b085b5",
+    "before-northern-ridge-fir-sprays-saddle-wide.png": "50660ac083008ec5683c5023c4305514ef102441f873ed963d1a9e27d80981d3",
+    "after-northern-ridge-fir-sprays-saddle-wide.png": "09b1747b45c152ce384a52cd3e7ddbc0eaadb84ec58c97129a7c512970e09df7",
+    "before-northern-ridge-fir-sprays-east-firs.png": "cc4cd31d26f536e68288d874a6dd1336cd8ef3380c8dd24e1fa5eef0067d852c",
+    "after-northern-ridge-fir-sprays-east-firs.png": "6bc1ae5f18764003575bdfbd1a6586da7d22ba2c4eebb8e513dffb8542eb837c"
+  },
+  "comparison": "Same camera and original geometry; only the scenic pine foliage is toggled; its original stems, roots and native grove stay unchanged.",
+  "changedPixelsOverThreeRGB": {
+    "lower-fir-edge": 16181,
+    "saddle-wide": 7727,
+    "east-firs": 38530
+  }
+}

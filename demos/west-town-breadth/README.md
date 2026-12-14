@@ -3339,3 +3339,8 @@ four galleries, two spillways and source cap remain fixed.
 Add `&shardbreak-runnel-plants` beside `&cliff-cistern` and optionally
 `&shardbreak-escarpment-relief` to grow trailing, rooted vegetation in
 nine runoff pockets without touching the gate, galleries or falls.
+
+### Northern ridge fir sprays
+Add `&northern-ridge-fir-sprays` with `&north-course-sawtooth` to
+replace the rounded scenic crowns with individual fir sprays in three
+batches. The original stems, rooted transforms and native grove stay fixed.
