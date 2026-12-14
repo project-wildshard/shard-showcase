@@ -1,0 +1,123 @@
+{
+  "signed": 1929,
+  "missing": 0,
+  "windbreak": {
+    "matureTrees": 8,
+    "individuallyFoldedLeaves": 39424,
+    "grassStems": 2128,
+    "exactNativeFloorRays": 314,
+    "originalTrackClearance": 7.02,
+    "originalGroundAndRouteRetained": true,
+    "addedColliders": 0,
+    "drawBatches": 6,
+    "sites": [
+      [
+        {
+          "x": -57.2,
+          "z": -104.4,
+          "metres": 7.4,
+          "originalFloor": 0,
+          "roadGap": 15.2
+        },
+        {
+          "x": -53,
+          "z": -112.6,
+          "metres": 9.5,
+          "originalFloor": 0,
+          "roadGap": 11
+        },
+        {
+          "x": -58.5,
+          "z": -128.1,
+          "metres": 7.2,
+          "originalFloor": 0,
+          "roadGap": 13.09
+        },
+        {
+          "x": -52.2,
+          "z": -128.7,
+          "metres": 5.7,
+          "originalFloor": 0,
+          "roadGap": 7.02
+        }
+      ],
+      [
+        {
+          "x": -24.8,
+          "z": -88.5,
+          "metres": 7.8,
+          "originalFloor": 0,
+          "roadGap": 9.2
+        },
+        {
+          "x": -19,
+          "z": -94.3,
+          "metres": 9.4,
+          "originalFloor": 0,
+          "roadGap": 15
+        },
+        {
+          "x": -24.7,
+          "z": -124.2,
+          "metres": 8.8,
+          "originalFloor": 0,
+          "roadGap": 9.3
+        },
+        {
+          "x": -19,
+          "z": -129.3,
+          "metres": 6.6,
+          "originalFloor": 0,
+          "roadGap": 15
+        }
+      ]
+    ]
+  },
+  "watershed": {
+    "folds": [
+      {
+        "northEdge": -329,
+        "southEdge": -250,
+        "peakMeters": 51.68,
+        "triangles": 12320
+      },
+      {
+        "northEdge": -403,
+        "southEdge": -327,
+        "peakMeters": 95.54,
+        "triangles": 12320
+      }
+    ],
+    "nativeNorthEdge": -245,
+    "visualOnly": true,
+    "addedColliders": 0,
+    "drawBatches": 2
+  },
+  "scope": "Before/after with same in-engine camera for each scene. The two skyline folds start five metres past the whole native world boundary.",
+  "photos": [
+    {
+      "view": "gate-to-pasture",
+      "changedPixelsOverSixRGB": 27308,
+      "beforeSHA256": "870ebf17e579e3e443df3deeb6e42ddea5ab4028a02a3d9052e79532d44bd095",
+      "afterSHA256": "ecfe1b2fc8bad8c361871d8e53910461864180c79691e3d9e06c5f6714f28656"
+    },
+    {
+      "view": "pasture-middle",
+      "changedPixelsOverSixRGB": 45572,
+      "beforeSHA256": "e48d166343384755a4e7b7577bdf781ab611ecbf2bc3e7f8c844fa19c18c8f32",
+      "afterSHA256": "dce86a78558293ed2e1cc04feebcc98f45c1cd83955317f0c188997f2ea783d7"
+    },
+    {
+      "view": "oval-approach",
+      "changedPixelsOverSixRGB": 60631,
+      "beforeSHA256": "ddcf0cd48d579a5aff99f94c1625699a514c97c61640bf6287d55ec2f6db25ce",
+      "afterSHA256": "1b615b7f1775bb5d8c466f5e37b18d2471b5c3c37a7db1d672f2715065bd9897"
+    },
+    {
+      "view": "east-of-road",
+      "changedPixelsOverSixRGB": 40897,
+      "beforeSHA256": "aa8c78a8057329db6089fc1c63133be81480cddbec17af8422e360b9ee044550",
+      "afterSHA256": "05777faa5140caefeae299841d0662d3c6389ca628965cba5c0d7bf410fd6441"
+    }
+  ]
+}

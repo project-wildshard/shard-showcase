@@ -36,14 +36,15 @@ export function resolveWildshardWorkingDistricts(search){
   if(choice==='park-growing-court-reveal'){
    for(const k of ['park-growing-court-reveal-active','park-nursery-shelter-courts','park-nursery-back-garden-woods'])o.set(k,'');
   }
- }else if(choice==='north-stable-workgrounds'||choice==='stable-field-windbreak-reveal'){
+ }else if(choice==='north-stable-workgrounds'||choice==='stable-field-windbreak-reveal'||choice==='north-pasture-watershed-reveal'){
   for(const [k,v] of [['batch','west-envelopes'],['block-study','town-walk']]){
    if(o.has(k)&&o.get(k)!==v)throw Error('This North Stable preview retains the signed route and town geometry');
    o.set(k,v);
   }
   for(const k of stable)o.set(k,'');
-  if(choice==='stable-field-windbreak-reveal')for(const flag of ['stable-saddle-gate-arch','stable-north-field-service-houses','stable-field-windbreak'])o.set(flag,'');
+  if((choice==='stable-field-windbreak-reveal'||choice==='north-pasture-watershed-reveal'))for(const flag of ['stable-saddle-gate-arch','stable-north-field-service-houses','stable-field-windbreak'])o.set(flag,'');
   for(const k of games)o.delete(k);
+  if(choice==='north-pasture-watershed-reveal')o.set('north-pasture-watershed','');
  }else if(choice==='range-exercise-grounds'){
   for(const [k,v] of [['batch','west-envelopes'],['block-study','town-walk']]){
    if(o.has(k)&&o.get(k)!==v)throw Error('This Range preview retains the signed route and town geometry');
