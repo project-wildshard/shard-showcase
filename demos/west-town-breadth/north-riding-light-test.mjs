@@ -1,0 +1,14 @@
+import assert from 'node:assert/strict';
+import * as T from 'three';
+import {setNorthRidingLight} from './north-riding-light.mjs';
+const scene=new T.Scene(),sun=new T.DirectionalLight('#fff4e9',2.14),hemi=new T.HemisphereLight('#c6d7e8','#a59a87',1.11);
+scene.add(sun,hemi,sun.target);
+const r={toneMappingExposure:1.03,shadowMap:{needsUpdate:false,autoUpdate:true},capabilities:{maxTextureSize:8192}};
+const light=setNorthRidingLight(scene,sun,r);
+assert.equal(light.receipt.newPasses,0);
+assert(light.place()&&r.shadowMap.needsUpdate&&sun.shadow.needsUpdate);
+light.after();assert(light.place()&&!r.shadowMap.needsUpdate);
+assert.deepEqual(sun.target.position.toArray(),[-93,3.4,-117]);assert.deepEqual(sun.shadow.mapSize.toArray(),[4096,4096]);
+light.toggle(false);assert(!light.place());assert.equal(r.toneMappingExposure,1.03);assert.equal(sun.intensity,2.14);assert.equal(hemi.intensity,1.11);
+assert.deepEqual(sun.shadow.mapSize.toArray(),[512,512]);
+console.log(JSON.stringify(light.receipt));

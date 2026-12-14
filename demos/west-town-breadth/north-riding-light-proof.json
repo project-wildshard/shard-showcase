@@ -1,0 +1,185 @@
+{
+  "signed": 1929,
+  "missing": 0,
+  "approach": {
+    "meters": 76.87,
+    "nativeFloorSamples": 1128,
+    "geometryClearanceRays": 6750,
+    "largestStep": 0.01,
+    "signedRoadMeshes": [
+      "Stable_to_paddock_approach",
+      "Paddock_central_route",
+      "Paddock_to_oval_chute_12m"
+    ],
+    "editedColliders": 0,
+    "changesGameplay": false,
+    "scope": "single native scene camera take"
+  },
+  "oval": {
+    "metres": 120.47,
+    "signedFloorSamples": 1524,
+    "geometryClearanceRays": 9126,
+    "signedOvalLength": 479,
+    "maximumFloorStep": 0.01,
+    "editedColliders": 0
+  },
+  "light": {
+    "existingSunAndSkyReused": true,
+    "shadowAnchor": [
+      -93,
+      3.4,
+      -117
+    ],
+    "sunOffset": [
+      -88,
+      40,
+      -24
+    ],
+    "fixedWorldShadow": true,
+    "shadowAtlas": [
+      4096,
+      4096
+    ],
+    "newPasses": 0,
+    "signedRouteUnchanged": true,
+    "addedColliders": 0
+  },
+  "native": [
+    {
+      "name": "first-field",
+      "t": 0.12,
+      "on": false,
+      "key": "Windbreak shadows on the hoof road",
+      "draws": 1252,
+      "triangles": 1730511
+    },
+    {
+      "name": "first-field",
+      "t": 0.12,
+      "on": true,
+      "key": "Windbreak shadows on the hoof road",
+      "draws": 2560,
+      "triangles": 2407885
+    },
+    {
+      "name": "far-field",
+      "t": 0.28,
+      "on": false,
+      "key": "Tack store and far windbreak",
+      "draws": 709,
+      "triangles": 1165878
+    },
+    {
+      "name": "far-field",
+      "t": 0.28,
+      "on": true,
+      "key": "Tack store and far windbreak",
+      "draws": 2168,
+      "triangles": 1991455
+    },
+    {
+      "name": "joining-the-oval",
+      "t": 0.385,
+      "on": false,
+      "key": "The oval chute",
+      "draws": 525,
+      "triangles": 1059991
+    },
+    {
+      "name": "joining-the-oval",
+      "t": 0.385,
+      "on": true,
+      "key": "The oval chute",
+      "draws": 2144,
+      "triangles": 1904336
+    },
+    {
+      "name": "start-hall",
+      "t": 0.5,
+      "on": false,
+      "key": "The circuit unfolds west",
+      "draws": 1604,
+      "triangles": 1203123
+    },
+    {
+      "name": "start-hall",
+      "t": 0.5,
+      "on": true,
+      "key": "The circuit unfolds west",
+      "draws": 3279,
+      "triangles": 2064708
+    },
+    {
+      "name": "deep-infield",
+      "t": 0.67,
+      "on": false,
+      "key": "Starter\u2019s shelter behind the track",
+      "draws": 883,
+      "triangles": 787014
+    },
+    {
+      "name": "deep-infield",
+      "t": 0.67,
+      "on": true,
+      "key": "Starter\u2019s shelter behind the track",
+      "draws": 2595,
+      "triangles": 1742256
+    },
+    {
+      "name": "approaching-the-far-turn",
+      "t": 1,
+      "on": false,
+      "key": "The final approach to the far turn",
+      "draws": 556,
+      "triangles": 339338
+    },
+    {
+      "name": "approaching-the-far-turn",
+      "t": 1,
+      "on": true,
+      "key": "The final approach to the far turn",
+      "draws": 2374,
+      "triangles": 1443961
+    }
+  ],
+  "matchedNativeComparisons": [
+    {
+      "view": "first-field",
+      "pixelsOverSixRGB": 211794,
+      "before": "f161b96fc27294ca72f2b1f0d0372de611b1645d7226bc4d3fb130bea6cc61be",
+      "after": "d293e6334ec5b81c6370ee38702dc33fb6eb5ee42fde9c0524cb906a9e0a7a61"
+    },
+    {
+      "view": "far-field",
+      "pixelsOverSixRGB": 228352,
+      "before": "a72ee953faef3eee36fef4ed4b513349b487f6fd26e137d8d5a0089275e09318",
+      "after": "32db0af84f19b3761e4d9082492b637c88257fb5977598d27020aa9c7ec14776"
+    },
+    {
+      "view": "joining-the-oval",
+      "pixelsOverSixRGB": 203168,
+      "before": "f59a8f009fc3328ca7ed590a2f9d68360f8e8cf76cb1148c1a85a657b0fac65a",
+      "after": "40bf271fe761d66f43dfca4e27baf977ab831f0289c6dd6d245904aa8000e2d6"
+    },
+    {
+      "view": "start-hall",
+      "pixelsOverSixRGB": 224992,
+      "before": "05f2c90ea2ab917d3ed0adf7f2d7eb8de49ed442cf82e0667dbf2a608b6760e9",
+      "after": "851d14a73a8707b6a68f3ebabe447bdd1b111e44db4701a5a0f260a981899f0d"
+    },
+    {
+      "view": "deep-infield",
+      "pixelsOverSixRGB": 176268,
+      "before": "686f1fe121a5d3482c9570a29fe2c3fce16b5bd00918ad5717a8e2382e217b2f",
+      "after": "add8fdf4ac2266f33ac01d3243f5e37225810468af8c89ad147c487436582988"
+    },
+    {
+      "view": "approaching-the-far-turn",
+      "pixelsOverSixRGB": 210853,
+      "before": "a6578be2a6d4140755e0efe15eba49bfbe22188c28a2eb7e4600ff520fa6903b",
+      "after": "365122e4efb05c96e7f0ebe51b842fb4aa9bc8b086d62da8829730faa37aeca3"
+    }
+  ],
+  "previewOnly": true,
+  "devicePerformanceUnmeasured": true
+}
