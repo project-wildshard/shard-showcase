@@ -3396,3 +3396,6 @@ Add `&range-garden-seats`. Use the four original seating footprints for carved s
 
 ### Range trial observer gallery
 Add `&range-trial-observer-gallery`. Five open timber bays and curved patinated roofing sit outside the preserved practice-yard footprint.
+
+### Range trial rails
+Add `&range-trial-rails`. Remake the six original rails on their existing lines; the yard openings, amber cues and collision remain unchanged.

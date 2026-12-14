@@ -1,0 +1,41 @@
+{
+  "geometry": {
+    "sceneryOnly": true,
+    "originalCourseUnchanged": true,
+    "originalRailCollisionUnchanged": true,
+    "nativeOpeningsUnchanged": true,
+    "guardrailRuns": 6,
+    "guardrailMeters": 78.65,
+    "stoneFootingsAndPosts": 50,
+    "visibleAmberCaps": 44,
+    "addedColliders": 0,
+    "drawBatches": 3
+  },
+  "browser": {
+    "sceneryOnly": true,
+    "originalCourseUnchanged": true,
+    "originalRailCollisionUnchanged": true,
+    "nativeOpeningsUnchanged": true,
+    "guardrailRuns": 6,
+    "guardrailMeters": 78.65,
+    "stoneFootingsAndPosts": 50,
+    "visibleAmberCaps": 44,
+    "addedColliders": 0,
+    "drawBatches": 3
+  },
+  "routeSamples": 1929,
+  "frames": {
+    "before-range-trial-rails-west-trial-rail.png": "4d0a5a82fd32ac569772e9960117acd7e004e42a5c0723cba0a18dbdffc3b47d",
+    "after-range-trial-rails-west-trial-rail.png": "153f11434514ac3567ae9a68de4450d8da12afb5f655f9078b080e2dcaebe8cb",
+    "before-range-trial-rails-southern-openings.png": "9f459f0ae9e42b2c09cd019fc3845f8830285b7a996eac166543435834a8b0fe",
+    "after-range-trial-rails-southern-openings.png": "f59190d6f92c967c2483c180eb7022ef1821f083b5224e6940c02f5d3a8b6797",
+    "before-range-trial-rails-yard-bounds.png": "58eebdc446eea6511d2c0f5b66248e9ac9c778aa739e40c201f5494dec5b2ab8",
+    "after-range-trial-rails-yard-bounds.png": "66224fc7ee0afc16c086ec278d414fd78c12b6d3f8bcb369931592fa4122ea3c"
+  },
+  "comparison": "Same camera and original geometry; only the range-trial-rails layer is toggled.",
+  "changedPixelsOverThreeRGB": {
+    "west-trial-rail": 33097,
+    "southern-openings": 68981,
+    "yard-bounds": 12433
+  }
+}

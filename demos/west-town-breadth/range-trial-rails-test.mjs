@@ -1,0 +1,18 @@
+import * as T from 'three';
+import {readFile} from 'node:fs/promises';
+import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
+globalThis.self=globalThis;
+const loader=new GLTFLoader().register(()=>({name:'read-only donors',loadTexture:()=>Promise.resolve(new T.Texture())}));
+const bytes=await readFile(process.argv[2]??new URL("../baseline/range-landscape-WIP.glb",import.meta.url)),doc=await loader.parseAsync(bytes.buffer.slice(bytes.byteOffset,bytes.byteOffset+bytes.byteLength),'');
+doc.scene.updateMatrixWorld(true);
+import assert from 'node:assert/strict';
+import {buildRangeTrialRails} from './range-trial-rails.mjs';
+const scene=new T.Scene(),base=doc.scene;scene.add(base);scene.updateMatrixWorld(true);
+const p='yard_78x54m_-_open_8m_alley_-_Range_Gate_approach';
+const original=['','_4','_5'].map(s=>{const o=base.getObjectByName(p+s);return [o,o.geometry,o.material,o.visible];});
+const a=buildRangeTrialRails(scene,base),r=a.receipt;
+assert(r.originalCourseUnchanged&&r.nativeOpeningsUnchanged&&r.originalRailCollisionUnchanged&&r.sceneryOnly&&r.guardrailRuns===6&&r.guardrailMeters>75&&r.stoneFootingsAndPosts>=42);
+assert(r.addedColliders===0&&r.drawBatches===3);
+a.toggle(false);assert(!a.root.visible);
+for(const [o,g,m,v] of original)assert(o.geometry===g&&o.material===m&&o.visible===v);
+console.log(JSON.stringify(r));
