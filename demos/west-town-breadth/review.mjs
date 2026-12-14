@@ -97,6 +97,7 @@ import {buildStableFieldCommons} from "./stable-field-commons.mjs";
 import {CIVIC_WATERCOURSE_PRESET,resolveCivicPlayablePreset} from "./civic-playable-preset.mjs";
 import {ageCivicPumpMasonry} from "./civic-pump-masonry.mjs";
 import {hangCivicDyersVaults} from "./civic-dyers-vaults.mjs";
+import {buildWestWorkingPorches} from "./west-working-porches.mjs";
 import {fitCivicStoneRainline} from "./civic-stone-rainline.mjs";
 import {planWestCivicWatercourse} from "./west-civic-watercourse-walk.mjs";
 import {buildCivicArmillaryBeacon} from "./civic-armillary-beacon.mjs";
@@ -2253,6 +2254,12 @@ if(westCivicWatercourse&&opt.has("civic-watercourt-bridgework"))window.civicWate
  workingWatercourt.toggleBridgework(on);
  const frame=window.westCivicWatercourseReview(t);
  return {...frame,bridges:workingWatercourt.receipt.bridges,route:westCivicWatercourse.proof};
+};
+const westWorkingPorches=westCivicWatercourse&&opt.has("west-street-working-porches")?buildWestWorkingPorches(scene,townLots,floorY):null;
+if(westWorkingPorches)window.westWorkingPorchReview=(t,on)=>{
+ westWorkingPorches.toggle(on);
+ const frame=window.westCivicWatercourseReview(t);
+ return {...frame,porches:westWorkingPorches.receipt,route:westCivicWatercourse.proof};
 };
 if(civicDyersVaults||civicStoneRainline)window.civicAfterRainReview=(t,active)=>{
  civicDyersVaults?.toggle(active);
