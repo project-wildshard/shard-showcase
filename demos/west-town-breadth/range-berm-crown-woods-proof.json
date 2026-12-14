@@ -1,0 +1,155 @@
+{
+  "signed": 1929,
+  "missing": 0,
+  "route": {
+    "mode": "staged eye-height Three.js camera; not a new playable route",
+    "meters": 98,
+    "chosenSourceSeat": 0,
+    "sourceGroundSamples": 1092,
+    "clearedSideAndCenterRays": 1092,
+    "rejectedRouteCandidates": 0,
+    "terrainChanged": false,
+    "collisionChanged": false,
+    "eyeHeight": 1.72,
+    "nativeSettsSeated": 1,
+    "largestNativeStep": 0.168,
+    "connectedHandoffs": 7
+  },
+  "catchwaters": {
+    "signedPavingAndTerrainRetained": true,
+    "rows": [
+      {
+        "name": "Upper gathering rill",
+        "centre": [
+          -54.4,
+          68.7
+        ],
+        "nativeFootingRays": 75,
+        "clearanceMetres": 16.81,
+        "lengthMetres": 9.7,
+        "wettedBankQuads": 98
+      },
+      {
+        "name": "Middle retaining pool",
+        "centre": [
+          -34.6,
+          102.1
+        ],
+        "nativeFootingRays": 75,
+        "clearanceMetres": 4.67,
+        "lengthMetres": 11,
+        "wettedBankQuads": 98
+      },
+      {
+        "name": "Lower trough at the exercise turn",
+        "centre": [
+          -37.6,
+          126.7
+        ],
+        "nativeFootingRays": 75,
+        "clearanceMetres": 4.58,
+        "lengthMetres": 10.3,
+        "wettedBankQuads": 98
+      }
+    ],
+    "totalPredictedGroundQueries": 261,
+    "fittedWaterLengthMetres": 31,
+    "animatedSurfaceBatches": 1,
+    "extraDraws": 3,
+    "addedColliders": 0
+  },
+  "arch": {
+    "nativeFootingSamples": 140,
+    "sceneClearanceProbes": 1213,
+    "clearOriginalApproachSightlines": 2,
+    "nearestOriginalWalkMetres": 44.24,
+    "mount": [
+      -96,
+      143,
+      1.52
+    ],
+    "masonryArches": 4,
+    "cutVoussoirs": 92,
+    "artSpanMetres": 21.8,
+    "riseMetres": 5.6,
+    "originalTerrainAndPathRetained": true,
+    "addedColliders": 0,
+    "drawBatches": 3
+  },
+  "woods": {
+    "signed78MetreBerm": true,
+    "sourceGeometryUntouched": true,
+    "crownBands": 5,
+    "hardwoods": 20,
+    "understoryShrubs": 95,
+    "nativeRootRaySamples": 1230,
+    "individuallyFoldedLeaves": 60192,
+    "addedColliders": 0,
+    "addedDraws": 3
+  },
+  "frames": [
+    [
+      "from-gate-road",
+      0.64,
+      [
+        -51,
+        8.1,
+        162
+      ]
+    ],
+    [
+      "broad-slope",
+      0.8,
+      [
+        -63.4,
+        8.3,
+        162.5
+      ]
+    ],
+    [
+      "overlook-together",
+      0.94,
+      [
+        -72.2,
+        6.7,
+        154
+      ]
+    ],
+    [
+      "western-shoulder",
+      1,
+      [
+        -76,
+        8.5,
+        161
+      ]
+    ]
+  ],
+  "matchedNativeComparisons": [
+    {
+      "view": "from-gate-road",
+      "pixelsOverSixRGB": 33023,
+      "before": "5996e9d9c52b1dc020692f15c2657b40f53ce82e7cd5a318ef79671931a315f3",
+      "after": "632780fa8d25f2cfbcd83e6186f75d9aaf0fb09382f266f137cebba6d6f15efe"
+    },
+    {
+      "view": "broad-slope",
+      "pixelsOverSixRGB": 71842,
+      "before": "3e9422f62d3006118fb689d95ca0eeb5a76a8575bd56a987184d6a68b36c3221",
+      "after": "1704d4cca176ed6eb840787b8a1eb027df063cd002f79d456957b1fb64b91ddf"
+    },
+    {
+      "view": "overlook-together",
+      "pixelsOverSixRGB": 81243,
+      "before": "0e389783412eb44fc9b9b827f7cfe92b7dd8eab947df40ec91881d70142b0f52",
+      "after": "b8988eecfae658497fc58d63e1fc19a5bc49baf383091a99b8457bc8c85a8306"
+    },
+    {
+      "view": "western-shoulder",
+      "pixelsOverSixRGB": 117769,
+      "before": "5fe7edf6130c741ee1c728bf3cfff6d826b2a2181341c3b6bd8fccfde343c938",
+      "after": "bfe18620c3989688c86776e5a11e48b95f863a5c14666d6f0ebe7b3277955488"
+    }
+  ],
+  "scope": "Four native camera views. More varied low branches and retinted sloping rock on the verified 78-metre berm show an actual skyline change; original terrain, models and collisions were not altered."
+}

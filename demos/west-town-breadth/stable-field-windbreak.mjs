@@ -159,3 +159,6 @@ export function buildStableFieldWindbreak(scene,base,floorY){
 function tonesGrass(j,k){
  return C(j?'#576647':'#505b3e').lerp(C(j?'#847c54':'#817653'),k);
 }
+
+// Shared mesh construction for the two revised woodland districts.
+export {Surface as WoodlandSurface,crown as plantWoodlandCrown,branch as makeWoodlandBranch};
