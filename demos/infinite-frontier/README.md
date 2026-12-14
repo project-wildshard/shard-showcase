@@ -1213,3 +1213,11 @@ The three new journeys cover the Stillreed crossing and tower, descent into Cind
 ```sh
 node demos/infinite-frontier/capture-frontier-far-expeditions.mjs LOCAL_REVIEW_URL OUTPUT_DIR
 ```
+
+## Stillreed lantern relay
+
+Use E from the floodwatch deck to light the causeway. The warm light travels back across the wetlands, while the elevated glass signal stays lit until switched off. The decision survives a reload and completes the last expedition goal.
+
+```sh
+node demos/infinite-frontier/capture-stillreed-lamp-relay.mjs LOCAL_REVIEW_URL OUTPUT_DIR
+```

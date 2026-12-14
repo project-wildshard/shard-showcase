@@ -1,0 +1,10 @@
+import assert from 'node:assert/strict';
+import {signalPoint} from './stillreed-signal-field.mjs';
+import {makeStillreedRelay,canReachStillreedRelay} from './stillreed-relay.mjs';
+const r=makeStillreedRelay(false);
+assert(!r.state(0).lit&&r.amount(0)===0);
+assert(r.toggle(3)&&r.amount(3)===0&&Math.abs(r.amount(4.4)-.5)<1e-10&&r.amount(6)===1);
+assert(!r.toggle(7)&&r.amount(7)===1&&r.amount(10)===0);
+assert(makeStillreedRelay(true).amount(0)===1);
+const q=signalPoint(225);assert(canReachStillreedRelay(q)&&!canReachStillreedRelay({...q,y:q.y-9})&&!canReachStillreedRelay(signalPoint(178)));
+console.log(JSON.stringify({lanternTimingSeconds:2.8,onOff:true,groundAccessCannotOperate:true}));

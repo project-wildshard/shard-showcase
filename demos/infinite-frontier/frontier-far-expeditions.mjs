@@ -2,7 +2,8 @@ const at=(id,name,x,z)=>({id,name,x,z});
 export const farExpeditions=[
  {id:'stillreed-flood-watch',title:'Across the Floodplain',brief:'Follow Stillreed’s old cedar causeway to the floodwatch.',goals:[
    {id:'stillreed-crossed-on-foot',name:'Walk the Stillreed causeway from west to east',hint:'Join it at the west bank. Stay on the boardwalk all the way to the far bank.',mark:at('stillreed-causeway-west','Stillreed west bank',73941.039,108653.706)},
-   {id:'stillreed-floodwatch-reached',name:'Reach the floodwatch deck',hint:'After the causeway, take the raised approach under the tall reed roof.',mark:at('stillreed-floodwatch','Floodwatch tower',73841.458,109082.302)}
+   {id:'stillreed-floodwatch-reached',name:'Reach the floodwatch deck',hint:'After the causeway, take the raised approach under the tall reed roof.',mark:at('stillreed-floodwatch','Floodwatch tower',73841.458,109082.302)},
+   {id:'stillreed-relay-lit',name:'Light the causeway lamps',hint:'Use E on the floodwatch deck to send light back over the bridge.',mark:at('stillreed-floodwatch','Floodwatch tower',73841.458,109082.302)}
  ]},
  {id:'cinder-inner-fault',title:'Into the Cinder Fault',brief:'Leave the exchange and descend from the basalt rim into the gallery.',goals:[
    {id:'cinder-exchange-recorded',name:'Discover Cinder Exchange',hint:'Walk through the market gate to chart the exchange.',mark:at('market:5:-11','Cinder Exchange',33271,-62348)},

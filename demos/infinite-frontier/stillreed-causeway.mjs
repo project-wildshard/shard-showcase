@@ -15,7 +15,19 @@ boardMat.onBeforeCompile=s=>{
  `);
 };
 boardMat.customProgramCacheKey=()=>'stillreed-weathered-timber-2';
-const amber=new T.MeshStandardMaterial({vertexColors:true,side:T.DoubleSide,roughness:.43,emissive:'#ddaa60',emissiveIntensity:.49});
+const lanternPulse={value:0};
+export function stillreedCausewayGlow(pulse){lanternPulse.value=pulse;}
+const amber=new T.MeshStandardMaterial({vertexColors:true,side:T.DoubleSide,roughness:.43,emissive:'#ffc278',emissiveIntensity:1.36});
+amber.onBeforeCompile=s=>{
+ s.uniforms.lanternPulse=lanternPulse;
+ s.vertexShader='varying vec3 causewayLampP;\n'+s.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\n causewayLampP=position;');
+ s.fragmentShader='varying vec3 causewayLampP;uniform float lanternPulse;\n'+s.fragmentShader.replace('#include <emissivemap_fragment>',`#include <emissivemap_fragment>
+  float east=dot(causewayLampP.xz,vec2(-.219102,.975702))/368.;
+  float passed=smoothstep(0.,.076,lanternPulse*1.08+east-1.);
+  totalEmissiveRadiance*=.10+.90*passed;
+ `);
+};
+amber.customProgramCacheKey=()=>'stillreed-causeway-lamp-relay-1';
 function geometryBuffer(){
  const P=[],F=[],RGB=[],N=[];
  function tri(a,b,c,v){

@@ -94,6 +94,6 @@ export function buildStillreedSignalTower(){
  }
  const a=W.bake('Tower frame, stair ramp and cedar work',materials[0]),b=R.bake('Laminated rain roof and copper ties',materials[1]),d=Glass.bake('Amber glass of the water signal',materials[2]);
  root.add(a,b,d);
- return {root,receipt:{boards,foundations,tiles,roofHeight:29.6,watchDeckHeight:S.y,batches:3},
+ return {root,light(value){materials[2].emissiveIntensity=.11+value*1.54;},receipt:{boards,foundations,tiles,roofHeight:29.6,watchDeckHeight:S.y,batches:3},
   dispose(){for(const q of [a,b,d])q.geometry.dispose();}};
 }

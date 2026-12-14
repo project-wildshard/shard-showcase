@@ -13,6 +13,6 @@ assert(!h(164,0,true,true));
 const a=makeExpeditionLedger();
 assert(a.track('stillreed-flood-watch')&&a.current().next.id==='stillreed-crossed-on-foot');
 assert(a.complete('stillreed-crossed-on-foot')&&a.current().next.id==='stillreed-floodwatch-reached');
-assert(a.complete('stillreed-floodwatch-reached')&&a.current().complete);
+assert(a.complete('stillreed-floodwatch-reached')&&a.current().next.id==='stillreed-relay-lit'&&a.complete('stillreed-relay-lit')&&a.current().complete);
 const b=makeExpeditionLedger(a.serial());assert(b.current().complete&&farExpeditions.length===3);
 console.log(JSON.stringify({linkedExpeditions:3,orderedBridgeTraversalRequired:true,journeyStateRelaunch:true}));
