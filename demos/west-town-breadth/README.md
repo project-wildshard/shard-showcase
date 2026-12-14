@@ -3426,3 +3426,6 @@ Add `&east-valley-terrace-orchards`. Six planted drifts take their bearings from
 
 ### Watercourt bank gardens
 Add `&watercourt-bank-gardens`. Reeds, iris flowers and seed heads follow the submerged edge of the original 36 m canal. Both bridges, the Pump House apron, and the native walker are unchanged.
+
+### Shardbreak crest and saddle
+Add `&shardbreak-crest-and-saddle`. Seven asymmetric crest profiles frame the waterworks and join the old cap exactly. Terrain below 41.2 m, the roads, gallery openings and water bearings remain in place. This option changes the preview rock after the individual escarpment and runnel review controls have been registered. Remove this option when comparing those older layers in isolation.

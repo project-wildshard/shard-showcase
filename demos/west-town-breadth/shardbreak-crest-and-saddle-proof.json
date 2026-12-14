@@ -1,0 +1,48 @@
+{
+  "scope": "Matched same-camera, same-runtime aesthetic preview; no deployed version.",
+  "geometry": {
+    "sceneryOnly": true,
+    "lowerCliffAndGalleriesUnchanged": true,
+    "didNotModifyRoad": true,
+    "protectedVertexCount": 23103,
+    "crestVerticesMoved": 2641,
+    "largestCrestChangeMeters": 16.475,
+    "oldCapSeamExact": true,
+    "highestPointMeters": 77.5,
+    "crestProfiles": 7,
+    "addedDrawCalls": 0,
+    "addedColliders": 0
+  },
+  "browser": {
+    "sceneryOnly": true,
+    "lowerCliffAndGalleriesUnchanged": true,
+    "didNotModifyRoad": true,
+    "protectedVertexCount": 23103,
+    "crestVerticesMoved": 2641,
+    "largestCrestChangeMeters": 16.475,
+    "oldCapSeamExact": true,
+    "highestPointMeters": 77.5,
+    "crestProfiles": 7,
+    "addedDrawCalls": 0,
+    "addedColliders": 0
+  },
+  "nativeRouteSamples": 1929,
+  "nativeSamplesChanged": false,
+  "frames": {
+    "city-and-the-crest.png": {
+      "before": "654082a0c0710738946aab9d2d24e78712bf532f660208af5725ac7d158b6f30",
+      "after": "366cd8fd8aa7d809b0544d4ec9314443fc5e779923f3236932ec9f2091b258b5",
+      "changedPixelsOverSixRGB": 6207
+    },
+    "east-gate-looking-to-shardbreak.png": {
+      "before": "fc0a7b0f623d6dc900352fcef55b509ed7bc7d592558e52b9e5ad2cf240d347f",
+      "after": "c7920be30b20fb546a5d0a01919555c85294406929d3bff30062d9781bb32d6b",
+      "changedPixelsOverSixRGB": 5005
+    },
+    "from-the-valley-foot.png": {
+      "before": "952e011de2b4f674a5e61db04d6cfb71d587cfdd6357d2bde37a049d37585a9b",
+      "after": "4f6cae90957e25d6abdc76ff86869842ffe9e7acc0bb84281d612e2d6456f5d1",
+      "changedPixelsOverSixRGB": 619
+    }
+  }
+}
