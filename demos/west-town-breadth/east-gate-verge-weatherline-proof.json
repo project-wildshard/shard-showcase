@@ -1,0 +1,54 @@
+{
+  "route": {
+    "nativePrologueMeters": 33.34,
+    "totalCameraMeters": 120.57,
+    "floorSamples": 765,
+    "clearanceRays": 4560,
+    "nativeSeamDifference": 0,
+    "largestGradeStep": 0.082,
+    "retainedEastRail": 87.23,
+    "scenicCameraOnly": true,
+    "geometryAndCollidersChanged": false
+  },
+  "weatherline": {
+    "nativeDonors": [
+      "Clipped existing East road terrain",
+      "Clipped existing East verge"
+    ],
+    "areaX": [
+      3,
+      29
+    ],
+    "gradedMaterialNormals": true,
+    "keptPreviousShaderHook": true,
+    "untouchedNativeMeshes": true,
+    "extraDrawCalls": 0,
+    "addedCollision": 0
+  },
+  "nativeReview": {
+    "variant": "east-gate-weatherline",
+    "viewport": [
+      760,
+      428
+    ],
+    "pairs": 6,
+    "matchingCameraFractions": [
+      0.17,
+      0.201,
+      0.232,
+      0.268,
+      0.303,
+      0.339
+    ],
+    "pixelsOver8RGB": [
+      3498,
+      7397,
+      14172,
+      17429,
+      29421,
+      40584
+    ],
+    "consoleErrors": 0,
+    "tracksExistingGameplay": false
+  }
+}

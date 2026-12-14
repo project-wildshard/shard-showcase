@@ -1,0 +1,17 @@
+import { terrain,verge } from '../east-gate-verge/terrain.mjs';
+import {dressEastGateWeatherline} from './east-gate-verge-weatherline.mjs';
+import * as T from 'three';
+import assert from 'node:assert/strict';
+const s=new T.Scene(),a=terrain(),b=verge();
+a.name='Clipped existing East road terrain';b.name='Clipped existing East verge';s.add(a,b);
+const material=a.material,geometry=a.geometry;
+const layer=dressEastGateWeatherline(s,{totalCameraMeters:120.57,nativePrologueMeters:33.34});
+assert(layer.receipt.untouchedNativeMeshes&&!layer.receipt.extraDrawCalls&&!layer.receipt.addedCollision);
+assert.equal(a.geometry,geometry);
+assert.notEqual(a.material,material);
+const shader={vertexShader:T.ShaderLib.standard.vertexShader,fragmentShader:T.ShaderLib.standard.fragmentShader};
+a.material.onBeforeCompile(shader);
+assert(shader.vertexShader.includes('varying vec3 edGateWorld'));
+assert(shader.fragmentShader.includes('dFdx(edGateHeight)')&&shader.fragmentShader.includes('float edGateHeight=0.'));
+layer.toggle(false);assert.equal(a.material,material);assert.equal(a.geometry,geometry);
+console.log(JSON.stringify(layer.receipt));

@@ -1,3 +1,4 @@
+import {dressEastGateWeatherline} from "./east-gate-verge-weatherline.mjs";
 import {buildEastGateRainSills} from "./east-gate-rain-sills.mjs";
 import {buildEastGateRainhouses} from "./east-gate-caravan-rainhouses.mjs";
 import {planCivicEastApproach} from "./civic-east-approach.mjs";
@@ -2072,6 +2073,13 @@ if(eastGateRainSills)window.eastGateRainSillsReview=(t,on)=>{
  shardbreakWideLight?.invalidate();
  const frame=window.civicEastApproachReview(t);
  return {...frame,rainSill:eastGateRainSills.receipt,gateMasonry:eastGateMasonry?.protectedWidth};
+};
+const eastGateWeatherline=civicEastApproach&&opt.has("east-gate-weatherline")?
+ dressEastGateWeatherline(scene,civicEastApproach.receipt):null;
+if(eastGateWeatherline)window.eastGateWeatherlineReview=(t,on)=>{
+ eastGateWeatherline.toggle(on);
+ const frame=window.civicEastApproachReview(t);
+ return {...frame,weatherline:eastGateWeatherline.receipt};
 };
 if(shardbreakRidgeHamlet&&opt.has("shardbreak-wide-composition-light")){
  shardbreakWideLight=buildShardbreakWideCompositionLight(scene,sun,renderer,{
