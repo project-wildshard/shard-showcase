@@ -1,0 +1,4 @@
+# Walk across Wildshard
+Launch the review with `?preset=wildshard-through-town-play`, then choose **Walk across Wildshard**. Use **WASD** to move, **Shift** to run, arrow keys or drag to turn, and **Esc** to leave. The touch movement buttons are at least 44 px on the same controls panel.
+
+This is a standalone art preview for the original West Gate, Guild Street, Civic Square and East Road, with independent player control. It ends before the decorative gate at Shardbreak. It is not a combat demo and does not change the published shooter. The stock walking solver uses original floor triangles and a limited body-radius probe, with no new colliders. The geometry-only test steps all the way across the route, while the separately measured Chromium key test covers actual forward movement, strafe and turning at the West end.

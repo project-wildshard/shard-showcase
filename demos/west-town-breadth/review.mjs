@@ -1,6 +1,7 @@
 import {dressEastGateWeatherline} from "./east-gate-verge-weatherline.mjs";
 import {buildEastGateRainSills} from "./east-gate-rain-sills.mjs";
 import {buildEastGateRainhouses} from "./east-gate-caravan-rainhouses.mjs";
+import {throughTownExperience} from "./wildshard-through-town-play.mjs";
 import {planWestToShardbreakPrologue} from "./west-to-shardbreak-prologue.mjs";
 import {planCivicEastApproach} from "./civic-east-approach.mjs";
 import {buildParkSouthWatershed} from "./park-southern-watershed-reveal.mjs";
@@ -2551,6 +2552,17 @@ else if(joinedWalk&&opt.has('park-orchard-play')&&parkOrchardProcession){
  const place=player.placement();wardView("west-junction-player",place.eye,place.aim,65);
 }else if(westJunctionAfterRain)window.westJunctionAfterRainReview(0,true);
 else if(westJunctionWalk)window.westJunctionSceneWalk(0);
+else if(westShardbreakTour&&opt.has("wildshard-through-town-play")){
+ const allow=throughTownExperience(scene,floorY,eastProof.floorEast,westShardbreakTour.receipt);
+ const player=mountWatercourtWalk({floorY,experience:allow,render:(eye,aim)=>wardView("Wildshard native walk",eye,aim,64),
+  tickWater:t=>{wardAwningWind?.time(t);shardbreakSpillwayAir?.time(t);shardbreakSpillwayPools?.time(t);dynamicEastWater?.time(t);eastRoadWatercatchRunnels?.time(t);}});
+ const screenFit=document.createElement("style");
+ screenFit.textContent='[aria-label="Walk across Wildshard controls"]{bottom:max(12px,env(safe-area-inset-bottom,12px))!important}[aria-label="Walk across Wildshard controls"] button{min-width:44px;min-height:44px}';
+ document.head.append(screenFit);
+ window.wildshardThroughTown=player;
+ window.wildshardThroughTownProof=()=>allow.proof;
+ const first=player.placement();wardView("Wildshard native walk",first.eye,first.aim,64);
+}
 else if(westShardbreakTour)window.westToShardbreakTour(0);
 else if(civicEastApproach)window.civicEastApproachReview(0);
 else if(shardbreakRoadReveal)window.shardbreakEastRoadReveal(0);

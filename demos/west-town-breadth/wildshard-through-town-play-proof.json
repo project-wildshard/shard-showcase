@@ -1,0 +1,80 @@
+{
+  "before": {
+    "x": -130.27,
+    "z": 0.21,
+    "yaw": 1.5707963267948966,
+    "pitch": 0.02,
+    "y": 0.0560000017285347,
+    "active": false,
+    "opened": true
+  },
+  "east": {
+    "x": -127.62151600000004,
+    "z": 0.21,
+    "y": 0.0560000017285347,
+    "yaw": 1.5707963267948966,
+    "pitch": 0.02,
+    "active": true,
+    "opened": true
+  },
+  "lateral": {
+    "x": -127.14201600000007,
+    "z": 0.849515999999984,
+    "y": 0.0560000017285347,
+    "yaw": 1.5707963267948966,
+    "pitch": 0.02,
+    "active": true,
+    "opened": true
+  },
+  "turn": {
+    "x": -127.14201600000007,
+    "z": 0.849515999999984,
+    "y": 0.0560000017285347,
+    "yaw": 1.906096326794856,
+    "pitch": 0.02,
+    "active": true,
+    "opened": true
+  },
+  "proof": {
+    "originalMeshes": 76,
+    "bodyClearanceRadius": 0.24,
+    "knownSceneLimits": [
+      -131.1,
+      93.25
+    ],
+    "nativeSceneFloors": true,
+    "userControlled": true,
+    "hasCollisionSampler": true,
+    "liveGameplayChanged": false
+  },
+  "heldActualBrowserKeys": true,
+  "wholeRouteManuallyWalked": false,
+  "errors": [],
+  "originalDonorSolverTraverse": {
+    "exactWestMesh": true,
+    "exactEastNativeDonor": true,
+    "measurements": {
+      "originalMeshes": 50,
+      "bodyClearanceRadius": 0.24,
+      "knownSceneLimits": [
+        -131.1,
+        93.25
+      ],
+      "nativeSceneFloors": true,
+      "userControlled": true,
+      "hasCollisionSampler": true,
+      "liveGameplayChanged": false
+    },
+    "solverSteps": 2077,
+    "walkMeters": 226.39,
+    "end": {
+      "x": 92.5175099109493,
+      "z": 0.5301485710462769,
+      "y": -0.02800000043213302,
+      "yaw": 1.5725974023827403,
+      "pitch": 0.02
+    },
+    "browserKeyInput": false
+  },
+  "keyboardViewCaptureRequired": false
+}

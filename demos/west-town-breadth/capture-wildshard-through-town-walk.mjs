@@ -1,0 +1,46 @@
+import assert from 'node:assert/strict';
+import {chromium} from 'playwright';
+import {mkdir,writeFile} from 'node:fs/promises';
+const [url,out]=process.argv.slice(2);
+await mkdir(out,{recursive:true});
+const browser=await chromium.launch({executablePath:process.env.CHROMIUM_BINARY,args:JSON.parse(process.env.CHROMIUM_EXTRA_ARGS??'[]')});
+try{
+ const p=await browser.newPage({viewport:{width:760,height:428}});
+ const errors=[];p.on('pageerror',e=>errors.push(e.message));p.on('console',m=>{if(m.type()==='error')errors.push(m.text());});
+ await p.goto(url,{waitUntil:'domcontentloaded',timeout:120000});
+ const ready=Date.now()+550000;
+ while(!await p.evaluate(()=>document.documentElement.dataset.ready==='true')){
+  if(errors.length||Date.now()>ready)throw Error(errors.join('\n')||'Through town preview is not ready');
+  await new Promise(r=>setTimeout(r,450));
+ }
+ const state=()=>p.evaluate(()=>window.wildshardThroughTown.getState());
+ const before=await state(),proof=await p.evaluate(()=>window.wildshardThroughTownProof());
+ assert(!before.active&&proof.userControlled&&proof.nativeSceneFloors&&proof.originalMeshes>20);
+ await p.getByRole('button',{name:'Walk across Wildshard',exact:true}).click();
+ async function pressUntil(k,test){
+  const deadline=Date.now()+45000;await p.keyboard.down(k);
+  try{
+   while(Date.now()<deadline){
+    if(errors.length)throw Error(errors.join('\n'));
+    const s=await state();if(test(s))return s;await new Promise(r=>setTimeout(r,300));
+   }
+  }finally{await p.keyboard.up(k);}
+  throw Error('Movement did not respond to '+k);
+ }
+ const east=await pressUntil('w',s=>s.x>before.x+2);
+ const lateral=await pressUntil('d',s=>s.z>east.z+.62);
+ const turn=await pressUntil('ArrowLeft',s=>s.yaw>lateral.yaw+.24);
+ assert(Math.abs(turn.x-lateral.x)<.2&&Math.abs(turn.z-lateral.z)<.2);
+ await p.evaluate(()=>[...document.querySelectorAll('button')].find(e=>e.getAttribute('aria-label')==='Exit walk').click());
+ assert(!(await state()).active);assert.deepEqual(errors,[]);
+ const receipt={before,east,lateral,turn,proof,heldActualBrowserKeys:true,wholeRouteManuallyWalked:false,errors};
+ await writeFile(out+'/receipt.json',JSON.stringify(receipt,null,2)+String.fromCharCode(10));
+ // Some software WebGL compositors hold the screenshot/readback after
+ // keyboard input. Keep the measured input proof independent of readback.
+ if(process.env.WILDSHARD_PIXELS==='1'){
+  const jpg=await p.evaluate(()=>document.querySelector('canvas').toDataURL('image/jpeg',.89).split(',')[1]);
+  assert(jpg.length>15000,'Expected actual preview pixels after key input');
+  await writeFile(out+'/after-real-input.jpg',Buffer.from(jpg,'base64'));
+ }
+ assert.deepEqual(errors,[]);
+}finally{await browser.close();}
