@@ -1,3 +1,4 @@
+import {saltglassLandfall,saltglassTransit} from './saltglass-transit-ledger.mjs';
 import {saltglassFerryEntry,saltglassDocks,saltglassBearings,saltglassFerryFloor,saltglassAtDock,saltglassMooring,saltglassHull,saltglassReady,buildSaltglassLanding,makeSaltglassFerry} from './saltglass-ferry-route.mjs';
 import {SGP,saltglassTradePierEntry,buildSaltglassTradePier,saltglassPierFloor,saltglassPierAllows} from './saltglass-trade-pier.mjs';
 import {saltglassEntry,SALTGLASS} from './saltglass-archipelago-field.mjs';
@@ -967,7 +968,7 @@ function turnWindLift(){
  if(windTarget&&windLift.h<.12)windRideStarted=true;
 }
 windButton.onclick=turnWindLift;
-let dockedAtCairn=false,cairnRecorded=false,saltglassAfloat=false,saltglassAtPort=0;
+let dockedAtCairn=false,cairnRecorded=false,saltglassAfloat=false,saltglassAtPort=0,saltglassCurrentTrip;
 try{saltglassAtPort=localStorage.getItem('wildshard-saltglass-ferry')==='east'?1:0;}catch{}
 const saltglassCanBoard=()=>saltglassAtDock(saltglassAtPort,state.x,state.z,state.y);
 
@@ -1037,7 +1038,8 @@ function toggleBoat(){
  if(saltglassAfloat){
   const port=saltglassMooring(state);
   if(port<0)return;
-  saltglassAtPort=port;aboard=false;saltglassAfloat=false;
+  if(saltglassCurrentTrip?.reachedEast(port))journeyLog.complete('saltglass-crossed-east');
+  saltglassAtPort=port;aboard=false;saltglassAfloat=false;saltglassCurrentTrip=undefined;
   const f=saltglassDocks[port].foot;currentWalkY=8.12;
   state={...f,y:footHeight(f.x,f.z),yaw:saltglassBearings[1-port],pitch:-.08,vy:0};
   try{localStorage.setItem('wildshard-saltglass-ferry',port?'east':'west');}catch{}
@@ -1047,6 +1049,8 @@ function toggleBoat(){
   const q=saltglassDocks[saltglassAtPort],yaw=saltglassBearings[saltglassAtPort];
   aboard=true;saltglassAfloat=true;
   state={x:q.x,z:q.z,y:WATER,yaw,bearing:yaw,pitch:-.16,vy:0,vesselSpeed:0,vesselRudder:0};
+  saltglassCurrentTrip=saltglassTransit(state,saltglassAtPort===0);
+  if(saltglassAtPort===0)journeyLog.complete('saltglass-boarded-west');
   return;
  }
  if(aboard){
@@ -1133,9 +1137,13 @@ function frame(now){
     state=swimming?surfaceSwimStep(state,input,dt/n,footHeight,permit):move(state,input,dt/n,footHeight,permit);
    }
   }
+  if(saltglassAfloat&&saltglassCurrentTrip)saltglassCurrentTrip.advance(state);
   stepSpeed=dt>.00001?Math.hypot(state.x-prevX,state.z-prevZ)/dt:0;hardRun=input.fast;
   if(flying){sail.rotation.z=.075*Math.sin(t*2.15)+((input.right?1:0)-(input.left?1:0))*.13;sail.position.y=.023*Math.sin(t*5.1);}
  }
+ if(active&&!flying&&!aboard&&!swimming&&Math.hypot(state.x-saltglassLandfall.x,state.z-saltglassLandfall.z)<8
+   &&Math.abs(state.y-footHeight(state.x,state.z))<1.4&&journeyLog.state().completed.includes('saltglass-crossed-east'))
+  journeyLog.complete('saltglass-landfall');
  if(ivoryRimProgress?.(state,active&&!flying&&!aboard&&!swimming))journeyLog.complete('ivory-gorge-climbed');
  if(stillreedCauseway){
   const c=causewayLocal(state.x,state.z);

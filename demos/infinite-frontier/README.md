@@ -1333,3 +1333,11 @@ Directional daylight grazes the exposed strata against a cooler sky and shadow f
 ```sh
 node demos/infinite-frontier/capture-ivory-gorge-stone-light.mjs LOCAL_REVIEW_URL OUTPUT_DIR
 ```
+
+## Through the Saltglass Tides
+
+The expedition journal tracks west-pier boarding, consecutive native travel across the channel, and landfall on foot. The pin progresses to the next objective in the same session. Starting a skiff on East Spit or moving instantly across the channel cannot complete the voyage.
+
+```sh
+node demos/infinite-frontier/capture-saltglass-transit-ledger.mjs LOCAL_REVIEW_URL OUTPUT_DIR
+```

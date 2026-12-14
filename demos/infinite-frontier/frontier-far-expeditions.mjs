@@ -1,5 +1,12 @@
+import {saltglassSeat} from './saltglass-archipelago-field.mjs';
 const at=(id,name,x,z)=>({id,name,x,z});
+const trade=saltglassSeat(-396,-620),spit=saltglassSeat(335,-620),rise=saltglassSeat(420,-620);
 export const farExpeditions=[
+ {id:'saltglass-tidal-crossing',title:'Through the Saltglass Tides',brief:'Take the courier skiff between the inhabited islands.',goals:[
+  {id:'saltglass-boarded-west',name:'Board on the west trade pier',hint:'Walk to the end of the trade pier and press F by the indigo pennant.',mark:at('saltglass-west-departure','Saltglass west departure',trade.x,trade.z)},
+  {id:'saltglass-crossed-east',name:'Pilot the skiff to East Spit',hint:'Follow the open channel under power. Ease off and press F at East Spit.',mark:at('saltglass-east-berth','East Spit berth',spit.x,spit.z)},
+  {id:'saltglass-landfall',name:'Reach East Spit on foot',hint:'Follow the rising timber ramp off the berth and onto solid ground.',mark:at('saltglass-east-landfall','East Spit shore',rise.x,rise.z)}
+ ]},
  {id:'ivory-gorge-high-rim',title:'The Indigo Switchbacks',brief:'Climb from the western canyon floor to the high rim.',goals:[
    {id:'ivory-gorge-climbed',name:'Climb the Ivory Gorge on foot',hint:'Follow the indigo flags from the low saddle to the rim. The route heads down-canyon before the ascent.',mark:at('ivory-gorge-rim-start','Indigo Switchbacks',-151698.59,31674)}
  ]},
