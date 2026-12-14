@@ -1,0 +1,152 @@
+{
+  "scope": "Scenery joins tested against the existing East ground, paired staging images. No new collision or gameplay release.",
+  "native": {
+    "sceneryOnly": true,
+    "nativeGroundAndCliffUnchanged": true,
+    "nativeRouteUnchanged": true,
+    "patchTriangles": 64400,
+    "originalEdgeSampleCount": 785,
+    "maxOriginalEdgeDeviation": 0.023,
+    "forestTrees": 629,
+    "foliagePatches": 6,
+    "renderBatches": 15,
+    "scope": [
+      {
+        "name": "South valley foothills and long blue ridges",
+        "min": [
+          3,
+          -0.2,
+          62
+        ],
+        "max": [
+          358,
+          77.2,
+          310
+        ]
+      },
+      {
+        "name": "North valley foothills and long blue ridges",
+        "min": [
+          3,
+          -0.1,
+          -310
+        ],
+        "max": [
+          358,
+          76.3,
+          -62
+        ]
+      },
+      {
+        "name": "Far moor behind the original Shardbreak ridge",
+        "min": [
+          110,
+          -0.2,
+          -62
+        ],
+        "max": [
+          358,
+          61.1,
+          62
+        ]
+      }
+    ],
+    "addedColliders": 0
+  },
+  "browser": {
+    "watershed": {
+      "sceneryOnly": true,
+      "nativeGroundAndCliffUnchanged": true,
+      "nativeRouteUnchanged": true,
+      "patchTriangles": 64400,
+      "originalEdgeSampleCount": 785,
+      "maxOriginalEdgeDeviation": 0.023,
+      "forestTrees": 629,
+      "foliagePatches": 6,
+      "renderBatches": 15,
+      "scope": [
+        {
+          "name": "South valley foothills and long blue ridges",
+          "min": [
+            3,
+            -0.2,
+            62
+          ],
+          "max": [
+            358,
+            77.2,
+            310
+          ]
+        },
+        {
+          "name": "North valley foothills and long blue ridges",
+          "min": [
+            3,
+            -0.1,
+            -310
+          ],
+          "max": [
+            358,
+            76.3,
+            -62
+          ]
+        },
+        {
+          "name": "Far moor behind the original Shardbreak ridge",
+          "min": [
+            110,
+            -0.2,
+            -62
+          ],
+          "max": [
+            358,
+            61.1,
+            62
+          ]
+        }
+      ],
+      "addedColliders": 0
+    },
+    "woodland": {
+      "sceneryOnly": true,
+      "originalCliffAndCisternUnchanged": true,
+      "originalRoadUnchanged": true,
+      "plantedCliffPockets": 168,
+      "crestTrees": 93,
+      "leafLobes": 2043,
+      "frustumCullableLeafTriangles": 1505488,
+      "branches": 1953,
+      "cliffBands": [
+        19,
+        13,
+        17,
+        16,
+        14,
+        19,
+        30,
+        18,
+        22
+      ],
+      "ridgeBands": [
+        15,
+        8,
+        12,
+        10,
+        12,
+        18,
+        18
+      ],
+      "addedColliders": 0,
+      "drawBatches": 24
+    },
+    "joined": 1929,
+    "missing": 0
+  },
+  "pixelsChangedOver5": {
+    "across-the-ridge": 119764,
+    "east-valley-wide": 44166,
+    "orchard-spur": 69764,
+    "ridge-from-east-gate": 18030,
+    "waterworks-from-civic": 87240
+  }
+}
