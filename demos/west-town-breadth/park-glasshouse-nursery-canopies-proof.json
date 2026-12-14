@@ -1,0 +1,73 @@
+{
+  "native": {
+    "originalGlassPatches": 29,
+    "originalTables": 10,
+    "originalPots": 90,
+    "sculptedLeafBlades": 830,
+    "tallCitrusCanopies": 14,
+    "shortCanopies": 76,
+    "minHalfAisleMeters": 1.9,
+    "proceduralFoliageMotion": true,
+    "sourceGroundUnchanged": true,
+    "addedDraws": 2,
+    "addedColliders": 0
+  },
+  "browser": {
+    "nursery": {
+      "originalGlassPatches": 29,
+      "originalTables": 10,
+      "originalPots": 90,
+      "sculptedLeafBlades": 830,
+      "tallCitrusCanopies": 14,
+      "shortCanopies": 76,
+      "minHalfAisleMeters": 1.9,
+      "proceduralFoliageMotion": true,
+      "sourceGroundUnchanged": true,
+      "addedDraws": 2,
+      "addedColliders": 0
+    },
+    "walk": {
+      "sceneryCameraOnly": true,
+      "meters": 51.44,
+      "reviewedNativeFloorSamples": 717,
+      "checkedGeometryRays": 4284,
+      "plantEdgeContacts": 0,
+      "chapters": [
+        "Park Gate road",
+        "Stone orchard path",
+        "Nursery roof appears",
+        "Nursery forecourt",
+        "The glasshouse entry",
+        "The working planters",
+        "Planting benches and wet stone",
+        "The irrigation court"
+      ],
+      "finalLandmark": "Park irrigation and working nursery court",
+      "changesCollision": false
+    },
+    "joined": 1929,
+    "missing": 0
+  },
+  "sameCameraDeltas": {
+    "0.58": {
+      "pixelsDiff12": 8772,
+      "meanAbsoluteRgb": 1.005
+    },
+    "0.67": {
+      "pixelsDiff12": 33088,
+      "meanAbsoluteRgb": 4.572
+    },
+    "0.77": {
+      "pixelsDiff12": 37760,
+      "meanAbsoluteRgb": 5.102
+    },
+    "0.88": {
+      "pixelsDiff12": 5874,
+      "meanAbsoluteRgb": 0.634
+    },
+    "0.96": {
+      "pixelsDiff12": 0,
+      "meanAbsoluteRgb": 0.0
+    }
+  }
+}
