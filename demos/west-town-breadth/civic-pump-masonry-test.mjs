@@ -1,0 +1,24 @@
+import assert from 'node:assert/strict';
+import * as T from 'three';
+import {ageCivicPumpMasonry} from './civic-pump-masonry.mjs';
+const scene=new T.Scene(),mat=new T.MeshStandardMaterial(),geo=new T.BoxGeometry();
+const create=name=>{
+ const g=new T.Group(),wall=new T.Mesh(geo,mat),wood=new T.Mesh(geo,mat);
+ g.name=name;wall.name='Rebuilt block plaster';wood.name='Rebuilt block oak';
+ g.add(wall,wood);scene.add(g);return [wall,wood];
+};
+const [a,w]=create('Watercourt pump house: enterable machinery room');
+const [b,z]=create('Working Watercourt · raised bridge and cut stone basin');
+let inherited=0;
+mat.onBeforeCompile=()=>inherited++;
+const {toggle,receipt}=ageCivicPumpMasonry(scene);
+assert.equal(receipt.scopes.length,2);assert.equal(receipt.masonryBatches,2);
+assert.equal(receipt.extraDraws,0);assert.equal(receipt.colliders,0);
+assert.equal(a.material,b.material);assert.notEqual(a.material,mat);assert.equal(w.material,mat);assert.equal(z.material,mat);
+const s={vertexShader:'#include <begin_vertex>',fragmentShader:'#include <metalnessmap_fragment>'};
+a.material.onBeforeCompile(s,null);
+assert.equal(inherited,1);
+assert(s.vertexShader.includes('modelMatrix')&&s.fragmentShader.includes('worldFilter'));
+toggle(false);assert.equal(a.material,mat);assert.equal(b.material,mat);
+assert.equal(b.geometry,geo);
+console.log(JSON.stringify(receipt));

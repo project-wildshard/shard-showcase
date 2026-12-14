@@ -22,7 +22,7 @@ function twig(points,r0,r1,tint,layer){
  const g=new T.BufferGeometry().setAttribute('position',new T.Float32BufferAttribute(P,3)).setIndex(F);g.computeVertexNormals();
  layer.add(g,tint);
 }
-export function buildCivicCourtPlanes(scene,base,floorY){
+export function buildCivicCourtPlanes(scene,base,floorY,{mature=false}={}){
  const focus=base.getObjectByName('22m_obelisk_source_landmark');
  if(!focus?.isMesh||typeof floorY!=='function')throw Error('Expected Civic plaza and native plinth');
  scene.updateMatrixWorld(true);
@@ -85,23 +85,38 @@ export function buildCivicCourtPlanes(scene,base,floorY){
    stone.add(new T.BoxGeometry(.27,.096,.127).rotateY(-a+Math.PI/2).translate(...u.toArray()),rock.clone().multiplyScalar(.83+.18*R(tree,j)));
   }
   stone.add(new T.CircleGeometry(.899,32).rotateX(-Math.PI/2).translate(x,y+.221,z),C('#71634b'));
-  const split=soil.clone().add(V(.09,2.27,-.16));
-  twig([soil,soil.clone().add(V(-.081,.56,.04)),soil.clone().add(V(.14,1.29,-.12)),split],.237,.15,trunk,trunks);
-  for(let i=0;i<9;i++){
+  const ribbon=mature?(tree===0?1.17:-.94):0;
+  const split=soil.clone().add(V(.09+ribbon*.43,mature?1.93:2.27,-.16+(mature?(tree===0?-.42:.32):0)));
+  twig([soil,soil.clone().add(V(-.081,.56,.04)),soil.clone().add(V(.14+ribbon*.26,1.29,-.12)),split],mature?.294:.237,.15,trunk,trunks);
+  if(mature)for(let i=0;i<5;i++){
+   const a=i*tau/5+tree*.28,d=V(Math.cos(a),0,Math.sin(a));
+   const s=soil.clone().addScaledVector(d,.68);s.y-=.053;
+   const m=soil.clone().addScaledVector(d,.32);m.y+=.047;
+   const b=soil.clone().addScaledVector(d,.14);b.y+=.36;
+   twig([s,m,b],.094,.052,trunk.clone().multiplyScalar(.89+.07*i),trunks);
+  }
+  for(let i=0;i<(mature?12:9);i++){
    const a=i*2.39996+tree*.89+R(tree,i)*.48;
-   const h=2.2+R(i,tree,7)*1.62,l=1.01+.84*R(i,tree,4),dx=Math.cos(a),dz=Math.sin(a);
+   const outer=mature&&i%4===2;
+   const h=outer?1.21+.84*R(i,tree,7):2.2+R(i,tree,7)*(mature?2.03:1.62);
+   const l=(mature?1.54:1.01)+(mature?1.34:.84)*R(i,tree,4),dx=Math.cos(a),dz=Math.sin(a);
    const from=split.clone().add(V(.06*dx,(i%3-1)*.19,.06*dz));
-   const bend=from.clone().add(V(dx*l*.43,h*.57,dz*l*.43));
+   const bend=from.clone().add(V(dx*l*(outer?.54:.43),h*.57,dz*l*(outer?.54:.43)));
    const end=from.clone().add(V(dx*l,h,dz*l));
    twig([from,bend,end],.121-.013*(i%3),.024,trunk.clone().multiplyScalar(.86+.22*R(tree,i)),trunks);
-   for(let j=0;j<6;j++){
-    const angle=a-L(-1.7,1.7,j/5)+.21*R(i,j),d=.68+.41*R(j,i,tree),origin=bend.clone().lerp(end,.32+.55*R(i,j,26));
+   for(let j=0;j<(mature?8:6);j++){
+    const angle=a-L(-1.7,1.7,j/5)+.21*R(i,j),d=.68+(mature?.69:.41)*R(j,i,tree),origin=bend.clone().lerp(end,.32+.55*R(i,j,26));
     const stroke=origin.clone().add(V(d*Math.cos(angle),.29+.40*R(j,i+6),d*Math.sin(angle)));
     twig([origin,origin.clone().lerp(stroke,.48),stroke],.029,.005,trunk,trunks);
-    for(let k=0;k<14;k++){
-     const random=R(i*29+j,k,tree),phi=k*2.39996+R(k,j,tree)*.53,dep=.11+.34*Math.sqrt(R(k,j,i)),position=origin.clone().lerp(stroke,.38+.67*random)
-      .add(V(dep*Math.cos(phi),.22*(R(i+tree,k,j)-.52),dep*Math.sin(phi)));
-     leaf(position,phi,.13+.25*R(k,i,j),types[Math.floor(R(k+j,i,tree)*types.length)],i*900+j*70+k);leaves++;
+    for(let k=0;k<(mature?37:14);k++){
+     const random=R(i*29+j,k,tree),phi=k*2.39996+R(k,j,tree)*.53,dep=.11+(mature?.69:.34)*Math.sqrt(R(k,j,i)),position=origin.clone().lerp(stroke,.38+.67*random)
+      .add(V(dep*Math.cos(phi),(mature?.69:.22)*(R(i+tree,k,j)-.52),dep*Math.sin(phi)));
+     const leafTone=types[Math.floor(R(k+j,i,tree)*types.length)].clone();
+     if(mature){
+      const gold=R(i,k,tree)*(.22+.31*Math.max(0,Math.min(1,(position.y-y-3.6)/3.)));
+      leafTone.lerp(C(tree===0?'#90965b':'#80934b'),gold).multiplyScalar(.79+.37*R(i+j,k,tree));
+     }
+     leaf(position,phi,mature?.15+.25*R(k,i,j):.13+.25*R(k,i,j),leafTone,i*900+j*70+k);leaves++;
     }
    }
   }
@@ -111,5 +126,5 @@ export function buildCivicCourtPlanes(scene,base,floorY){
  const root=new T.Group();root.name='Civic threshold · planted stone forecourts framing the avenue';root.add(stone.get(),trunks.get(),foliage);scene.add(root);
  const original=focus.geometry;
  const toggle=on=>{if(focus.geometry!==original)throw Error('Protected Civic asset changed');root.visible=!!on;};
- return {root,toggle,receipt:{sceneryOnly:true,nativeCivicPathUnchanged:true,originalPlinthUnchanged:true,rootedPlaneCourts:centres.length,centres:centres.map(a=>a.map(x=>+x.toFixed(3))),modeledLeaves:leaves,minimumSetback:+Math.min(...centres.map(a=>Math.abs(a[2])-1.27)).toFixed(3),drawBatches:3,addedColliders:0}};
+ return {root,toggle,receipt:{sceneryOnly:true,nativeCivicPathUnchanged:true,originalPlinthUnchanged:true,rootedPlaneCourts:centres.length,matureCanopy:mature,centres:centres.map(a=>a.map(x=>+x.toFixed(3))),modeledLeaves:leaves,minimumSetback:+Math.min(...centres.map(a=>Math.abs(a[2])-1.27)).toFixed(3),drawBatches:3,addedColliders:0}};
 }

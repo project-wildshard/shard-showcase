@@ -91,6 +91,7 @@ import {buildStableDressedThresholdPiers} from "./stable-dressed-threshold-piers
 import {buildStablePaddockGroundcloth} from "./stable-paddock-groundcloth.mjs";
 import {buildStableFieldCommons} from "./stable-field-commons.mjs";
 import {CIVIC_WATERCOURSE_PRESET,resolveCivicPlayablePreset} from "./civic-playable-preset.mjs";
+import {ageCivicPumpMasonry} from "./civic-pump-masonry.mjs";
 import {hangCivicDyersVaults} from "./civic-dyers-vaults.mjs";
 import {fitCivicStoneRainline} from "./civic-stone-rainline.mjs";
 import {planWestCivicWatercourse} from "./west-civic-watercourse-walk.mjs";
@@ -1610,6 +1611,19 @@ if(civicBeaconCistern)window.civicBeaconCisternReview=(shot,enabled)=>{
  throw Error("Unknown civic-beacon-cistern camera "+shot);
 };
 const civicCourtPlanes=joinedWalk&&opt.has("civic-court-planes")?buildCivicCourtPlanes(scene,base,floorY):null;
+let civicMaturePlanes=null;
+if(civicCourtPlanes&&opt.has("civic-mature-planes")){
+ civicCourtPlanes.toggle(false);
+ civicMaturePlanes=buildCivicCourtPlanes(scene,base,floorY,{mature:true});
+ window.civicMaturePlanesReview=(t,active)=>{
+  civicCourtPlanes.toggle(!active);civicMaturePlanes.toggle(active);
+  const before=civicCourtPlanes.receipt,after=civicMaturePlanes.receipt;
+  if(JSON.stringify(before.centres)!==JSON.stringify(after.centres))throw Error("Civic planters moved");
+  const frame=window.westCivicWatercourseReview(t);
+  return {...frame,before,after};
+ };
+}
+
 if(civicCourtPlanes)window.civicCourtPlanesReview=(shot,enabled)=>{
  civicCourtPlanes.toggle(enabled);
  if(shot=="forecourt-reveal")return wardView(shot,[-62.68, 2.05, 0.79],[-34.15, 5.21, 0.43],67);
@@ -2199,6 +2213,11 @@ const civicStoneRainline=westCivicWatercourse&&opt.has("civic-stone-rainline")?f
 if(civicStoneRainline)window.civicStoneRainlineReview=(t,on)=>{
  civicStoneRainline.toggle(on);const frame=window.westCivicWatercourseReview(t);
  return {...frame,stone:civicStoneRainline.receipt,route:westCivicWatercourse.proof};
+};
+const civicPumpMasonry=westCivicWatercourse&&opt.has("civic-pump-masonry")?ageCivicPumpMasonry(scene):null;
+if(civicMaturePlanes&&civicPumpMasonry)window.civicShadeAndWaterReview=(t,on)=>{
+ civicPumpMasonry.toggle(on);const frame=window.civicMaturePlanesReview(t,on);
+ return {...frame,masonry:civicPumpMasonry.receipt,route:westCivicWatercourse.proof};
 };
 const civicDyersVaults=westCivicWatercourse&&opt.has("civic-dyers-vaults")?hangCivicDyersVaults(scene,base,floorY,westCivicWatercourse,townLots):null;
 if(civicDyersVaults)marketBasin?.street?.toggleOriginalMouthCloth(false);

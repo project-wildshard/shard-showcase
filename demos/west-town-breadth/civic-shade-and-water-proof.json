@@ -1,0 +1,120 @@
+{
+  "before": {
+    "sceneryOnly": true,
+    "nativeCivicPathUnchanged": true,
+    "originalPlinthUnchanged": true,
+    "rootedPlaneCourts": 2,
+    "matureCanopy": false,
+    "centres": [
+      [
+        -53.1,
+        0.09,
+        -9.83
+      ],
+      [
+        -50.9,
+        0.09,
+        10.74
+      ]
+    ],
+    "modeledLeaves": 1512,
+    "minimumSetback": 8.56,
+    "drawBatches": 3,
+    "addedColliders": 0
+  },
+  "after": {
+    "sceneryOnly": true,
+    "nativeCivicPathUnchanged": true,
+    "originalPlinthUnchanged": true,
+    "rootedPlaneCourts": 2,
+    "matureCanopy": true,
+    "centres": [
+      [
+        -53.1,
+        0.09,
+        -9.83
+      ],
+      [
+        -50.9,
+        0.09,
+        10.74
+      ]
+    ],
+    "modeledLeaves": 7104,
+    "minimumSetback": 8.56,
+    "drawBatches": 3,
+    "addedColliders": 0
+  },
+  "masonry": {
+    "masonryBatches": 6,
+    "originalFamilies": 6,
+    "scopes": [
+      "Watercourt pump house: enterable machinery room",
+      "Working Watercourt \u00b7 raised bridge and cut stone basin"
+    ],
+    "marksInWorldSpace": true,
+    "nativeMaterialReversible": true,
+    "extraDraws": 0,
+    "colliders": 0
+  },
+  "route": {
+    "nativeFloorSamples": 1273,
+    "nativePlayerSteps": 1274,
+    "stalledSteps": 0,
+    "traveledMeters": 87.46,
+    "sluiceReach": true,
+    "notTeleported": true,
+    "starts": "Main Street",
+    "ends": "Pump House"
+  },
+  "preview": "?preset=civic-shade-and-water",
+  "comparison": "?preset=civic-after-rain",
+  "proofFrames": {
+    "nativeCanvas": [
+      760,
+      428
+    ],
+    "matchedPairs": 6,
+    "progress": [
+      0.14,
+      0.18,
+      0.21,
+      0.65,
+      0.76,
+      1
+    ],
+    "changes": [
+      {
+        "seat": 0,
+        "pixelsOver8Rgb": 25006,
+        "averageRGBDifference": 4.34
+      },
+      {
+        "seat": 1,
+        "pixelsOver8Rgb": 34979,
+        "averageRGBDifference": 6.74
+      },
+      {
+        "seat": 2,
+        "pixelsOver8Rgb": 19485,
+        "averageRGBDifference": 3.92
+      },
+      {
+        "seat": 3,
+        "pixelsOver8Rgb": 28388,
+        "averageRGBDifference": 1.57
+      },
+      {
+        "seat": 4,
+        "pixelsOver8Rgb": 37602,
+        "averageRGBDifference": 2.12
+      },
+      {
+        "seat": 5,
+        "pixelsOver8Rgb": 56150,
+        "averageRGBDifference": 2.65
+      }
+    ],
+    "browserConsoleErrors": 0
+  }
+}
