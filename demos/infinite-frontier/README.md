@@ -889,3 +889,15 @@ room. Each exchange derives its own route and local ground contact.
 node demos/infinite-frontier/frontier-pack-train-test.mjs
 node demos/infinite-frontier/capture-frontier-pack-train.mjs LOCAL_REVIEW_URL OUTPUT_DIR
 ```
+
+## Dry-country vegetation around exchanges
+
+Seasonal clumps of blade plants and river stones root on the drawn
+ground, outside the road and market walking lanes. The Russet site
+has 390 placements in four instanced batches. The paired native
+review compares the same gate and road views with scrub on and off.
+
+```sh
+node demos/infinite-frontier/frontier-exchange-botany-test.mjs
+node demos/infinite-frontier/capture-frontier-exchange-botany.mjs LOCAL_REVIEW_URL OUTPUT_DIR
+```
