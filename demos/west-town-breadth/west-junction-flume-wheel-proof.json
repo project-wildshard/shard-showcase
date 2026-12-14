@@ -1,0 +1,96 @@
+{
+  "signed": 1929,
+  "missing": 0,
+  "route": {
+    "mode": "continuous staged eye-height camera, not a player-physics test",
+    "length": 45.38,
+    "nativeFloorSamples": 208,
+    "lowestFloor": 0,
+    "highestFloor": 0,
+    "largestNativeStep": 0,
+    "eyeHeight": 1.69,
+    "chapterCount": 6
+  },
+  "wheel": {
+    "realPaddles": 25,
+    "wheelDiameter": 5.44,
+    "originalFloorPatchSamples": 60,
+    "probedGroundPoints": 60,
+    "clearRouteMetres": 16.33,
+    "visibleFromOriginalWalkAngles": 4,
+    "nativeGroundUnchanged": true,
+    "addedColliders": 0,
+    "drawBatches": 6,
+    "animatedWater": true,
+    "location": [
+      -168.6,
+      -107.4
+    ],
+    "animated": true
+  },
+  "frames": [
+    [
+      "first-view-from-road",
+      0.28,
+      [
+        -168.6,
+        3.28,
+        -107.4
+      ]
+    ],
+    [
+      "middle-of-works",
+      0.49,
+      [
+        -168.6,
+        3.5,
+        -107.4
+      ]
+    ],
+    [
+      "turn-from-the-original-road",
+      0.72,
+      [
+        -168.6,
+        3.7,
+        -107.4
+      ]
+    ],
+    [
+      "landmark-on-return",
+      0.93,
+      [
+        -168.6,
+        3.1,
+        -107.4
+      ]
+    ]
+  ],
+  "nativeMotionDifference": 11752,
+  "matchedNativeComparisons": [
+    {
+      "view": "first-view-from-road",
+      "pixelsOverSixRGB": 16020,
+      "before": "a10f66bb254cb3980988b7e91c0a0d1008e28488b50fc9c3f0d67a70901c1825",
+      "after": "a71135de2f929bad37e1695a71de03ae1d638ab6c37b0417cd3965a7ae77d0ac"
+    },
+    {
+      "view": "middle-of-works",
+      "pixelsOverSixRGB": 15987,
+      "before": "3d39e058de825458a53c9142966af30a4a75e0e415dc1c5cdfd3994881729d3f",
+      "after": "1cb01dd8d9c25855ff594f04453ebef64e53bcdc8f8fb6310c8d9995f76fef5a"
+    },
+    {
+      "view": "turn-from-the-original-road",
+      "pixelsOverSixRGB": 7905,
+      "before": "c9e5c480925f14900109950af03f9d2802d1816c3955a713e78c212aa220ff75",
+      "after": "a2665f359cd6dc6510ec6ac9e7928e72e0817745efc85d77632fd1d8e6a2d9f7"
+    },
+    {
+      "view": "landmark-on-return",
+      "pixelsOverSixRGB": 7549,
+      "before": "463d967ddd8f9d9a3ead17f845d24eada8df7be118df324ca9b6e3212503ef62",
+      "after": "41eace38c4b17856147dd0f683cdc5299d91aaab2cbf7edd08f2f6f4d8de73b8"
+    }
+  ]
+}
