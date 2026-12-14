@@ -60,17 +60,17 @@ export function treeSeeds(cx,cz){
  return output;
 }
 
-export function move(state,input,seconds){
+export function move(state,input,seconds,surface=height,allow=()=>true){
  const dt=clip(seconds,0,.065),yaw=state.yaw,pitch=state.pitch;
  let x=state.x,z=state.z,y=state.y,vy=state.vy??0;
- const top=(a,b)=>Math.max(WATER-.8,height(a,b)),under=top(x,z),grounded=y<=under+.04;
+ const top=(a,b)=>Math.max(WATER-.8,surface(a,b)),under=top(x,z),grounded=y<=under+.04;
  const [a,b]=[+input.forward- +input.back,+input.right- +input.left];
- const n=Math.hypot(a,b)||1,speed=(input.fast?31:9.6)*(height(x,z)<WATER?.44:1);
+ const n=Math.hypot(a,b)||1,speed=(input.fast?31:9.6)*(surface(x,z)<WATER?.44:1);
  const dx=(Math.sin(yaw)*a+Math.cos(yaw)*b)/n*speed*dt,dz=(Math.cos(yaw)*a-Math.sin(yaw)*b)/n*speed*dt;
  let g=under;
- if(top(x+dx,z)-g<=1.12){x+=dx;g=top(x,z);}
- if(top(x,z+dz)-g<=1.12){z+=dz;g=top(x,z);}
- if(input.jump&&grounded&&height(x,z)>WATER)vy=5.6;
+ if(top(x+dx,z)-g<=1.12&&allow(state,x+dx,z)){x+=dx;g=top(x,z);}
+ if(top(x,z+dz)-g<=1.12&&allow(state,x,z+dz)){z+=dz;g=top(x,z);}
+ if(input.jump&&grounded&&surface(x,z)>WATER)vy=5.6;
  vy-=16.8*dt;y+=vy*dt;
  if(y<=g){y=g;vy=0;}
  return {x,z,y,vy,yaw,pitch};

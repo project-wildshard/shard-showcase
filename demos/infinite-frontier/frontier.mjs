@@ -1,4 +1,5 @@
 import * as T from 'three';
+import {rampY,bridgeEntry,bridgeCanAdvance,HALF_ROUTE,RAMP} from "./wayfarer-traversal.mjs";
 import {createWayfarerArches,ford} from './wayfarer-arches.mjs';
 import {TILE,WATER,SPAWN,windowPlan,land,height,tileHeight,treeSeeds,move,noise,clip,mix} from './world.mjs';
 
@@ -13,6 +14,17 @@ const sun=new T.DirectionalLight('#ffe5b8',2.37);sun.position.set(-440,360,-240)
 const tiles=new Map(),offset=new T.Vector2(),liveWorld=new T.Group();
 scene.add(liveWorld);
 const wayfarer=createWayfarerArches();liveWorld.add(wayfarer.mesh);
+const rampSurface=new T.MeshStandardMaterial({color:'#a2967f',roughness:.93,side:T.DoubleSide});
+for(const [a,b] of [[ford.west-RAMP,ford.west],[ford.east,ford.east+RAMP]]){
+ const pos=[],ix=[];
+ for(let i=0;i<=32;i++){
+  const x=mix(a,b,i/32);
+  for(const dz of [-HALF_ROUTE,0,HALF_ROUTE])pos.push(x,rampY(x,ford.z+dz)+.025,ford.z+dz);
+  if(i)for(let j=0;j<2;j++){const k=i*3+j;ix.push(k-3,k,k-2,k,k+1,k-2);}
+ }
+ const g=new T.BufferGeometry().setAttribute('position',new T.Float32BufferAttribute(pos,3)).setIndex(ix);g.computeVertexNormals();
+ const ramp=new T.Mesh(g,rampSurface);ramp.receiveShadow=true;liveWorld.add(ramp);
+}
 const material=new T.MeshStandardMaterial({vertexColors:true,roughness:.93});
 material.onBeforeCompile=(s)=>{
  s.uniforms.frontierOrigin={value:offset};
@@ -136,9 +148,9 @@ const sky=new T.Mesh(new T.SphereGeometry(3130,52,27),new T.ShaderMaterial({
 }));
 sky.renderOrder=-10;scene.add(sky);
 
-const vista=new URLSearchParams(location.search).get('entry')==='wayfarer';
-const entry=vista?{x:-76,z:-215,yaw:Math.atan2(ford.x+76,ford.z+215),pitch:-.028}:SPAWN;
-let state={...entry,y:height(entry.x,entry.z),vy:0},seen=new Set(),newChunks=0,gone=0,zone='',active=false,drag,last=0,t=0;
+const mode=new URLSearchParams(location.search).get('entry'),vista=mode==='wayfarer',crossing=mode==='bridge-west';
+const entry=crossing?bridgeEntry:vista?{x:-76,z:-215,yaw:Math.atan2(ford.x+76,ford.z+215),pitch:-.028}:SPAWN;
+let state={...entry,y:rampY(entry.x,entry.z),vy:0},seen=new Set(),newChunks=0,gone=0,zone='',active=false,drag,last=0,t=0;
 function stream(force=false){
  const p=windowPlan(state.x,state.z),k=p.cx+':'+p.cz;if(!force&&zone===k)return;
  zone=k;offset.set(p.cx*TILE,p.cz*TILE);seen.add(k);liveWorld.position.set(-offset.x,0,-offset.y);
@@ -186,7 +198,7 @@ function frame(now){
   const input={forward:keys.has('KeyW')||keys.has('ArrowUp'),back:keys.has('KeyS')||keys.has('ArrowDown'),left:keys.has('KeyA')||keys.has('ArrowLeft'),
    right:keys.has('KeyD')||keys.has('ArrowRight'),fast:keys.has('ShiftLeft')||keys.has('ShiftRight'),jump:keys.has('Space')};
   const n=Math.max(1,Math.ceil(dt/.049));
-  for(let i=0;i<n;i++)state=move(state,input,dt/n);
+  for(let i=0;i<n;i++)state=move(state,input,dt/n,rampY,bridgeCanAdvance);
  }
  stream();look();
  water.material.uniforms.clock.value=t;sky.material.uniforms.clock.value=t;
@@ -196,6 +208,6 @@ function frame(now){
 }
 stream(true);look();renderer.render(scene,camera);
 window.frontierState=()=>({player:{...state},active,liveChunks:tiles.size,residentSpanMetres:11*TILE,
- entry:vista?'Wayfarer overlook':'Original frontier field',landmark:wayfarer.receipt,visitedChunks:[...seen],origin:[offset.x,offset.y],created:newChunks,disposed:gone,fpsTriangles:renderer.info.render.triangles});
+ entry:crossing?'West approach to the arches':vista?'Wayfarer overlook':'Original frontier field',landmark:{...wayfarer.receipt,sceneryOnly:false,crossingIntegrated:true},visitedChunks:[...seen],origin:[offset.x,offset.y],created:newChunks,disposed:gone,fpsTriangles:renderer.info.render.triangles});
 document.documentElement.dataset.ready='true';
 requestAnimationFrame(frame);

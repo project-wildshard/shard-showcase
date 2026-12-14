@@ -30,10 +30,14 @@ disposed while the resident count stays capped. It does not deploy a site.
 
 Add `?entry=wayfarer` to start at an authored view of the first
 landmark. The Wayfarer arches are independently generated and seated to
-the new heightfield. The five spans are scenery for now; there is no
-walkable bridge deck yet. There are no imported old town structures.
+the new heightfield. The five spans share a walkable deck. Add `?entry=bridge-west` to start
+on the west approach and cross with the ordinary controls. There are no imported old town structures.
 
 ```sh
 node demos/infinite-frontier/wayfarer-arches-test.mjs
 node demos/infinite-frontier/capture-wayfarer-arches.mjs LOCAL_REVIEW_URL_WITH_QUERY OUTPUT_DIR
 ```
+
+The deck height, both terrain-seated approaches and the rail boundary
+are checked in `wayfarer-traversal-test.mjs`. `capture-wayfarer-crossing.mjs`
+verifies the passage with real keyboard input in Chromium.
