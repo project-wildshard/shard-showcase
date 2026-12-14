@@ -72,3 +72,9 @@ Add `&stable-saddle-gate-arch` to the North Stable preview for the curved
 wooden roof spanning the existing paddock threshold. The two stock
 limestone piers, native track, rails, and 5.627 m of measured visual headroom
 are retained. No new gameplay collider is installed.
+
+`?preset=park-growing-court-reveal` frames the existing greenhouse walk
+with the two shade courts, 12 native-grounded broadleaf trees, and four
+garden banks. The staged film starts one camera sample inside the route
+to avoid the legacy bank filling its opening frame. The original Park
+walk layout and gameplay are unchanged.

@@ -2159,7 +2159,7 @@ if(joinedWalk&&opt.has('stable-play')&&stableFieldCommons&&harvestTerraces){
  }
 }
 else if(rangeExercisePromenade)window.rangeExercisePromenade(0);
-else if(parkGardenThroughWalk)window.parkGardenThroughWalk(0);
+else if(parkGardenThroughWalk)window.parkGardenThroughWalk(opt.has("park-growing-court-reveal-active")?1/95:0);
 else if(joinedWalk&&opt.has('park-orchard-play')&&parkOrchardProcession){
  const experience=parkOrchardProcession.experience;
  const p=mountWatercourtWalk({floorY,experience,render:(eye,aim)=>wardView("park-orchard-play",eye,aim,65)});

@@ -1,0 +1,38 @@
+{
+  "nativeRoute": {
+    "sceneryCameraOnly": true,
+    "meters": 51.44,
+    "reviewedNativeFloorSamples": 717,
+    "checkedGeometryRays": 4284,
+    "plantEdgeContacts": 0,
+    "chapters": [
+      "Park Gate road",
+      "Stone orchard path",
+      "Nursery roof appears",
+      "Nursery forecourt",
+      "The glasshouse entry",
+      "The working planters",
+      "Planting benches and wet stone",
+      "The irrigation court"
+    ],
+    "finalLandmark": "Park irrigation and working nursery court",
+    "changesCollision": false
+  },
+  "missingSources": 0,
+  "joinedSources": 1929,
+  "shadeCourts": 2,
+  "groundedTrees": 12,
+  "recordingPresentation": {
+    "removedObstructedOpeningFrame": 0,
+    "retainedNativeFrames": 95,
+    "lastNativeFrameHoldSeconds": 0.125,
+    "routeSceneLengthMeters": 51.44,
+    "nativePathUnchanged": true
+  },
+  "encodedFrames": 288,
+  "seconds": 12,
+  "namedPreview": "?preset=park-growing-court-reveal",
+  "routeAndGameplayUnchanged": true,
+  "originalGlassPanes": 29,
+  "sceneryPreviewOnly": true
+}

@@ -27,6 +27,9 @@ assert(stable.has('stable-play')&&stable.has('stable-curtain-frontages')&&stable
 assert.throws(()=>resolveWildshardWorkingDistricts('?preset=north-stable-workgrounds&batch=bad'),/signed route/);
 const park=await resolveParkGroundsPreset(resolveWildshardWorkingDistricts('?preset=park-nursery-walk'),async()=>'batch=west-envelopes&block-study=town-walk&park-meadow-verges&range-chalk-coppice');
 assert(park.has('park-living-nursery')&&park.has('park-garden-through-walk')&&park.has('park-orchard-procession')&&park.has('park-rain-glass'));
+const growing=await resolveParkGroundsPreset(resolveWildshardWorkingDistricts('?preset=park-growing-court-reveal'),async()=>'batch=west-envelopes&block-study=town-walk&park-meadow-verges&range-chalk-coppice');
+assert(growing.has('park-nursery-shelter-courts')&&growing.has('park-nursery-back-garden-woods')&&growing.has('park-growing-court-reveal-active'));
+assert(growing.has('park-garden-through-walk')&&growing.has('park-living-nursery')&&!park.has('park-nursery-back-garden-woods'));
 const oval=resolveNorthOvalWorkgroundsPreset(resolveWildshardWorkingDistricts('?preset=north-oval-workgrounds&arrival-play'));
 assert(oval.has('north-oval-swept-meadow')&&oval.has('north-oval-infield-landscape')&&oval.has('north-oval-turf-and-hardwood')&&!oval.has('arrival-play'));
 const range=resolveWildshardWorkingDistricts('?preset=range-exercise-grounds&arrival-play&stable-play');
@@ -36,4 +39,4 @@ assert.throws(()=>resolveWildshardWorkingDistricts('?preset=range-exercise-groun
 const west=resolveWestJunctionPreset(resolveWildshardWorkingDistricts('?preset=west-junction'));
 assert(west.has('west-junction-review-walk')&&!west.has('east-valley-continuous-watershed'));
 assert.equal(resolveWildshardWorkingDistricts('?batch=west-envelopes&block-study=town-walk').size,2);
-console.log(JSON.stringify({districts:['shardbreak-ironwash-sidelight','shardbreak-ironwash-reveal','shardbreak-watershed','north-stable-workgrounds','north-oval-workgrounds','park-nursery-walk','west-junction','range-exercise-grounds','civic-market-reveal'],originalManualFlagsUntouched:true}));
+console.log(JSON.stringify({districts:['park-growing-court-reveal','shardbreak-ironwash-sidelight','shardbreak-ironwash-reveal','shardbreak-watershed','north-stable-workgrounds','north-oval-workgrounds','park-nursery-walk','west-junction','range-exercise-grounds','civic-market-reveal'],originalManualFlagsUntouched:true}));
