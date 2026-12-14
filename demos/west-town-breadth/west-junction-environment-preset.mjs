@@ -4,7 +4,7 @@ const flags=Object.freeze([
  'junction-tank-fabric','junction-bridge-trusses','junction-reservoir-apron','junction-roof-weatherdeck',
  'junction-lift-headhouse','junction-deck-bearings','junction-crosslight','west-reservoir-ravine',
  'west-reservoir-footslopes','west-junction-catchment','west-junction-sedges','west-junction-pressure-yards',
- 'west-junction-service-ground','west-junction-approach-fabric','west-junction-shelterbelt','west-junction-review-walk','west-junction-collector-swales'
+ 'west-junction-service-ground','west-junction-approach-fabric','west-junction-shelterbelt','west-junction-review-walk','west-junction-collector-swales','west-junction-lift-works','west-tower-crown'
 ]);
 const disabled=new Set(['watercourt-play','arrival-play','review-controls','stable-play','park-orchard-play','animate-ward']);
 export function resolveWestJunctionPreset(search){

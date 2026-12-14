@@ -1,0 +1,122 @@
+{
+  "scope": "Paired visuals from unchanged native routes, not a new release. Original station lettering is seated on physical mounts.",
+  "native": {
+    "lift": {
+      "sceneryOnly": true,
+      "nativeCageAndDeckUnchanged": true,
+      "collidersAdded": 0,
+      "stationIdentitiesRetained": [
+        {
+          "station": 4,
+          "panelCenter": [
+            -147.05,
+            1.68,
+            -95.77
+          ],
+          "support": "freestanding grounded on original approach"
+        },
+        {
+          "station": 5,
+          "panelCenter": [
+            -157,
+            11.38,
+            -97.49
+          ],
+          "support": "hanging from two fastened upper-lift outriggers"
+        },
+        {
+          "station": 6,
+          "panelCenter": [
+            -164,
+            18.98,
+            -98.01
+          ],
+          "support": "mounted above the existing deck band"
+        }
+      ],
+      "signalMetalParts": 9,
+      "structuralMounts": 30,
+      "guideSlats": 96,
+      "standingSeams": 28,
+      "signalLamps": 8,
+      "canopyFootings": 4,
+      "combinedDrawBatches": 7
+    },
+    "lookout": {
+      "intactNativeMeshes": 2,
+      "towerSignalsPreserved": true,
+      "roofRidge": 57.25,
+      "slates": 1076
+    }
+  },
+  "browser": {
+    "works": {
+      "lift": {
+        "sceneryOnly": true,
+        "nativeCageAndDeckUnchanged": true,
+        "collidersAdded": 0,
+        "stationIdentitiesRetained": [
+          {
+            "station": 4,
+            "panelCenter": [
+              -147.05,
+              1.68,
+              -95.77
+            ],
+            "support": "freestanding grounded on original approach"
+          },
+          {
+            "station": 5,
+            "panelCenter": [
+              -157,
+              11.38,
+              -97.49
+            ],
+            "support": "hanging from two fastened upper-lift outriggers"
+          },
+          {
+            "station": 6,
+            "panelCenter": [
+              -164,
+              18.98,
+              -98.01
+            ],
+            "support": "mounted above the existing deck band"
+          }
+        ],
+        "signalMetalParts": 9,
+        "structuralMounts": 30,
+        "guideSlats": 96,
+        "standingSeams": 28,
+        "signalLamps": 8,
+        "canopyFootings": 4,
+        "combinedDrawBatches": 7
+      },
+      "lookout": {
+        "intactNativeMeshes": 2,
+        "towerSignalsPreserved": true,
+        "roofRidge": 57.25,
+        "slates": 1076
+      }
+    },
+    "walk": {
+      "mode": "continuous staged eye-height camera, not a player-physics test",
+      "length": 45.38,
+      "nativeFloorSamples": 208,
+      "lowestFloor": 0,
+      "highestFloor": 0,
+      "largestNativeStep": 0,
+      "eyeHeight": 1.69,
+      "chapterCount": 6
+    },
+    "joined": 1929,
+    "missing": 0
+  },
+  "pixelsChangedOver10": {
+    "bridge-and-lookout": 21069,
+    "counterweight-and-glass": 53385,
+    "from-the-stone-road": 39983,
+    "grounded-stops": 32986,
+    "workyard-return": 5664
+  }
+}

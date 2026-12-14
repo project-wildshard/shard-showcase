@@ -84,8 +84,8 @@ export function buildWestTowerCrown(scene,base){
   if(!o.isMesh||!o.name.includes('West_grapple_tower_|_'))return;
   const old=o.material,role=exact[old.name.split(' · ')[0]];if(!role){preserved++;return;}
   const g=o.geometry,m=old.clone();
-  m.customProgramCacheKey=()=>old.customProgramCacheKey()+'/west-tower-crown-v1/'+role;
-  m.onBeforeCompile=(s,r)=>{old.onBeforeCompile(s,r);s.fragmentShader=shader+s.fragmentShader.replace('#include <metalnessmap_fragment>',`#include <metalnessmap_fragment>\n{${context}${finish[role]}}`);};
+  m.customProgramCacheKey=()=>old.customProgramCacheKey()+'/west-tower-crown-v2/'+role;
+  m.onBeforeCompile=(s,r)=>{old.onBeforeCompile(s,r);s.fragmentShader=shader+s.fragmentShader.replace('#include <normal_fragment_begin>',`#include <normal_fragment_begin>\n{${context}${finish[role]}}`);};
   affected.push([o,g,old,m]);
  });
  if(affected.length!==4||preserved!==7)throw Error('Original West tower material/cue roster changed: '+JSON.stringify([affected.length,preserved]));
