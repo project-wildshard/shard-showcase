@@ -1,3 +1,4 @@
+import {blackglassRegion} from './blackglass-coast.mjs';
 import {clip,noise,land,SEED} from './world.mjs';
 const ease=(a,b,t)=>{t=clip((t-a)/(b-a));return t*t*(3-2*t);};
 export function climate(x,z,p=land(x,z)){
@@ -14,5 +15,6 @@ export function climate(x,z,p=land(x,z)){
  const grass=Math.max(.05,1.-(high+dry+moss)*.85),total=high+dry+moss+grass;
  const w=[high/total,dry/total,moss/total,grass/total];
  const name=w[0]>.33?'Whitecrown uplands':w[1]>.29?'Ochre waste':w[2]>.30?'Rainwood watershed':'Amber Vale';
- return {name,w,wet,heat};
+ const maritime=blackglassRegion(x,z);
+ return {name:maritime>.51?'Blackglass Coast':name,w,wet,heat,maritime};
 }

@@ -33,10 +33,15 @@ export function coatFrontierLithology(m,origin){
     float powder=(lsN(xz*8.3)-.5)*(1.-smoothstep(.06,.51,pw));
     float pitting=(lsN(slab*1.63)-.5)*(1.-smoothstep(.25,2.75,pw));
     float damp=smoothstep(2540.,3150.,p.z)*(1.-smoothstep(3720.,4280.,p.z))*(1.-smoothstep(90.,155.,p.y));
+    float coast=1.-smoothstep(.73,1.,length((xz-vec2(10080.,8160.))/vec2(4200.,3400.)));
     float mineral=slope*(.49+.36*plate+.15*fractured);
     vec3 dark=mix(vec3(.136,.127,.105),vec3(.116,.144,.123),damp);
     vec3 beige=mix(vec3(.341,.314,.271),vec3(.337,.366,.285),damp*.68);
     vec3 rock=mix(dark,beige,.26+.62*stone+.20*fractured);
+    vec3 basalt=mix(vec3(.073,.070,.067),vec3(.196,.188,.159),stone);
+    float flutes=sin(slab.x*1.86+warp.x*5.3+p.y*.016)*.5+.5;
+    basalt*=.74+.26*smoothstep(.06,.28,flutes)+.17*plate;
+    rock=mix(rock,basalt,coast);
     rock*=.83+.38*plate+.27*pitting;
     float moss=horizontal*smoothstep(.44,.75,abs(n.y))*(.42+.55*damp);
     vec3 soil=diffuseColor.rgb*(.79+.34*horizontal+.23*grain+.24*powder);

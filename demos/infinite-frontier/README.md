@@ -112,3 +112,18 @@ node demos/infinite-frontier/frontier-woodlands-test.mjs
 node demos/infinite-frontier/frontier-lithology-test.mjs
 node demos/infinite-frontier/capture-frontier-woodlands.mjs LOCAL_REVIEW_URL OUTPUT_DIR
 ```
+
+
+## Blackglass Coast
+
+Add `?entry=blackglass-landing`, `?entry=blackglass-overlook`, or
+`?entry=blackglass-rim` to inspect this province, about 13 km from the
+oldest Frontier spawn. The Sunken Teeth and adjacent cliffs are part of
+the sampled, mappable terrain. The sea material derives foam and shallow
+colour from a fixed local depth texture. It does not change water
+physics or add a sailing craft. The survey sail can cross the cove.
+
+```sh
+node demos/infinite-frontier/blackglass-coast-test.mjs
+node demos/infinite-frontier/capture-blackglass-coast.mjs LOCAL_REVIEW_URL OUTPUT_DIR
+```

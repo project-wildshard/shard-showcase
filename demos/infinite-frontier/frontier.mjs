@@ -1,3 +1,5 @@
+import {buildBlackglassSoundings} from './blackglass-soundings.mjs';
+import {coastEntry,blackglassRegion} from './blackglass-coast.mjs';
 import {coatFrontierLithology} from './frontier-lithology.mjs';
 import * as T from 'three';
 import {growFrontierWoodland} from './frontier-woodlands.mjs';
@@ -43,6 +45,7 @@ for(const [a,b] of [[ford.west-RAMP,ford.west],[ford.east,ford.east+RAMP]]){
 const material=new T.MeshStandardMaterial({vertexColors:true,roughness:.93});
 coatFrontierLithology(material,offset);
 const frost=new T.Color('#b5c0bd'),ochre=new T.Color('#a26e44'),moss=new T.Color('#3d694d');
+const lava=new T.Color('#474440'),peat=new T.Color('#647246'),coastSand=new T.Color('#857c69');
 const low=new T.Color('#49633d'),lush=new T.Color('#52754b'),dry=new T.Color('#92845c'),stone=new T.Color('#938d75'),high=new T.Color('#b5ad93'),shore=new T.Color('#797762');
 function ground(cx,cz,n){
  const p=[],colors=[],ix=[];
@@ -53,6 +56,11 @@ function ground(cx,cz,n){
   c.lerp(moss,w[2]*.76).lerp(ochre,w[1]*.82).lerp(frost,w[0]*.88);
   if(y<WATER+10)c.lerp(shore,clip((WATER+10-y)/13)*.78);
   c.lerp(stone,clip((y-66)/71)*.68*(1.-w[0]*.6)).lerp(high,clip((y-135)/82)*.60*(1.-w[0]*.58));
+  if(eco.maritime>0){
+   const coast=lava.clone().lerp(peat,clip((y-10)/55)*.62+noise(x*.008,z*.008)*.14);
+   coast.lerp(coastSand,Math.exp(-((y-11)**2)/69)*.79);
+   c.lerp(coast,eco.maritime);
+  }
   if(i&&j){const k=j*(n+1)+i,a=k-n-1;ix.push(a-1,k-1,a,a,k-1,k);}
   p.push(i*TILE/n,y,j*TILE/n);colors.push(...c.toArray());
  }
@@ -68,9 +76,9 @@ function ground(cx,cz,n){
  const mesh=new T.Mesh(g,material);mesh.receiveShadow=true;return mesh;
 }
 const water=new T.Mesh(new T.PlaneGeometry(TILE*13,TILE*13).rotateX(-Math.PI/2),new T.ShaderMaterial({
- uniforms:{clock:{value:0},origin:{value:offset},fogColor:{value:new T.Color('#98afba')}},
+ uniforms:{clock:{value:0},origin:{value:offset},fogColor:{value:new T.Color('#98afba')},coast:{value:0},soundings:{value:null}},
  vertexShader:`varying vec3 surf; void main(){vec4 q=modelMatrix*vec4(position,1.);surf=q.xyz;gl_Position=projectionMatrix*viewMatrix*q;}`,
- fragmentShader:`uniform float clock;uniform vec2 origin;uniform vec3 fogColor;varying vec3 surf;
+ fragmentShader:`uniform float clock;uniform vec2 origin;uniform vec3 fogColor;uniform float coast;uniform sampler2D soundings;varying vec3 surf;
  void main(){
  vec2 p=surf.xz+origin;
  float a=sin(p.x*.232+p.y*.27-clock*1.1),b=sin(p.x*.13-p.y*.34-clock*.71),c=sin(p.x*.92+p.y*.63-clock*1.8);
@@ -80,6 +88,20 @@ const water=new T.Mesh(new T.PlaneGeometry(TILE*13,TILE*13).rotateX(-Math.PI/2),
  float stream=.5+.5*sin(p.y*.135+(p.x*.04+a*.27)+clock*.5);
  float glint=pow(max(0.,a*b*c),6.)*(1.-f);
  vec3 rgb=mix(vec3(.049,.174,.145)+vec3(.048,.075,.063)*stream,vec3(.24,.405,.467),f*.79)+vec3(.57,.5,.32)*sun+vec3(.10,.17,.15)*glint;
+ float storm=.58*sin(p.x*.072+p.y*.094-clock*.94)+.27*sin(p.x*.193-p.y*.071+clock*1.23)+.15*sin(p.y*.64+p.x*.52-clock*1.9);
+ if(coast>.005){
+  vec2 uv=(p-vec2(6740.,5420.))/vec2(6680.,5480.);
+  float sounding=texture2D(soundings,clamp(uv,0.,1.)).r*120.-60.;
+  vec2 v=vec2(p.x*.082+p.y*.066,p.y*.19-p.x*.12);
+  float crests=sin(v.x+sin(v.y*.77+sin(v.x*.41)*.24)*.87+sin(v.x*.61-v.y*.54)*.62-clock*.78);
+  crests=pow(max(0.,crests),6.);
+  float shoal=exp(-max(0.,sounding)/13.);
+  float wash=clamp(1.16-max(0.,sounding)/3.1,0.,1.)*.54+crests*shoal*.39;
+  vec3 ocean=mix(vec3(.019,.091,.137)+vec3(.018,.052,.046)*(.48+.52*storm),vec3(.031,.231,.208),shoal*.88);
+  ocean=mix(ocean,vec3(.27,.39,.46),f*.67);
+  ocean+=vec3(.62,.73,.69)*wash+vec3(.83,.67,.39)*sun*.55;
+  rgb=mix(rgb,ocean,coast);
+ }
  float d=distance(cameraPosition,surf);
  rgb=mix(rgb,fogColor,1.-exp(-d*d*.0000004356));
  gl_FragColor=vec4(rgb,1.);
@@ -89,14 +111,15 @@ const water=new T.Mesh(new T.PlaneGeometry(TILE*13,TILE*13).rotateX(-Math.PI/2),
 }));
 water.position.y=WATER;scene.add(water);
 const sky=new T.Mesh(new T.SphereGeometry(3130,52,27),new T.ShaderMaterial({
- side:T.BackSide,depthWrite:false,uniforms:{clock:{value:0}},
+ side:T.BackSide,depthWrite:false,uniforms:{clock:{value:0},coast:{value:0}},
  vertexShader:`varying vec3 d;void main(){d=position;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`,
- fragmentShader:`varying vec3 d;uniform float clock;
+ fragmentShader:`varying vec3 d;uniform float clock;uniform float coast;
  float h(vec2 q){vec3 p=fract(q.xyx*vec3(.1031,.11369,.13787));p+=dot(p,p.yzx+19.19);return fract((p.x+p.y)*p.z);}
  float n(vec2 p){vec2 u=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(u),h(u+vec2(1.,0.)),f.x),mix(h(u+vec2(0.,1.)),h(u+1.),f.x),f.y);}
  void main(){
  vec3 v=normalize(d);float u=clamp(v.y,0.,1.);
  vec3 col=mix(vec3(.59,.70,.72),vec3(.139,.336,.52),pow(u,.55));
+ col=mix(col,mix(vec3(.63,.74,.78),vec3(.091,.24,.39),pow(u,.50)),coast);
  vec3 ss=normalize(vec3(-.59,.48,-.41));float s=clamp(dot(v,ss),0.,1.);
  col+=vec3(.86,.59,.35)*pow(s,14.)*.40+vec3(.9,.76,.50)*smoothstep(.9991,.9997,s);
  if(u>.018){vec2 p=v.xz/(u+.18)*3.0+vec2(clock*.0074,.04);
@@ -112,6 +135,7 @@ sky.renderOrder=-10;scene.add(sky);
 
 const mode=new URLSearchParams(location.search).get('entry'),vista=mode==='wayfarer',crossing=mode==='bridge-west';
 const expeditions={
+ ...coastEntry,
  'rainwood':{x:305,z:3490,yaw:3.14159,pitch:-.085},
  'rainwood-falls':{x:214,z:3270,yaw:.923,pitch:.20},
  'ochre':{x:-385,z:17850,yaw:3.45575,pitch:-.085},
@@ -122,7 +146,17 @@ let state={...entry,y:rampY(entry.x,entry.z),vy:0},seen=new Set(),newChunks=0,go
 function stream(force=false){
  const p=windowPlan(state.x,state.z),k=p.cx+':'+p.cz;if(!force&&zone===k)return;
  zone=k;offset.set(p.cx*TILE,p.cz*TILE);seen.add(k);liveWorld.position.set(-offset.x,0,-offset.y);
- sun.target.position.set(ford.x-offset.x,21,ford.z-offset.y);
+ const coastal=blackglassRegion(state.x,state.z);water.material.uniforms.coast.value=coastal;sky.material.uniforms.coast.value=coastal;
+ if(coastal>.005&&!water.material.uniforms.soundings.value)water.material.uniforms.soundings.value=buildBlackglassSoundings();
+ if(coastal>.2){
+  sun.target.position.set(state.x-offset.x,state.y,state.z-offset.y);
+  scene.fog.density=.00049;
+  sun.color.set('#ffd9b1');
+ }else{
+  sun.target.position.set(ford.x-offset.x,21,ford.z-offset.y);
+  scene.fog.density=.00066;
+  sun.color.set('#ffe5b8');
+ }
  sun.position.copy(sun.target.position).add(new T.Vector3(-322,268,-268));
  renderer.shadowMap.needsUpdate=true;
  const needed=new Map(p.tiles.map(a=>[a.key,a]));
