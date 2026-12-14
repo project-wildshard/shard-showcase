@@ -1245,3 +1245,11 @@ The outer courses and ends of exchange paving now submerge unevenly into the sur
 ```sh
 node demos/infinite-frontier/capture-frontier-street-sett-wear.mjs LOCAL_REVIEW_URL OUTPUT_DIR
 ```
+
+## Shading on natural forms
+
+Smoothing is constrained by the angle between joined rock surfaces. It softens triangulation artifacts across the Cinder arch, basalt columns, and Skyrime ice fins while leaving the actual fractures, vertices, and collision positions intact.
+
+```sh
+node demos/infinite-frontier/capture-frontier-rock-normals.mjs LOCAL_REVIEW_URL OUTPUT_DIR
+```

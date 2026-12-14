@@ -565,20 +565,20 @@ function stream(force=false){
  if(nearCauseway&&!stillreedSignalTower){stillreedSignalTower=buildStillreedSignalTower();liveWorld.add(stillreedSignalTower.root);}
  if(!nearCauseway&&stillreedSignalTower){liveWorld.remove(stillreedSignalTower.root);stillreedSignalTower.dispose();stillreedSignalTower=null;}
  const nearPrisms=Math.hypot(state.x-33325,state.z+62960)<1240&&locationOptions.get('cinderPrisms')!=='legacy';
- if(nearPrisms&&!cinderPrisms){cinderPrisms=buildCinderPrisms();liveWorld.add(cinderPrisms.root);}
+ if(nearPrisms&&!cinderPrisms){cinderPrisms=buildCinderPrisms(locationOptions.get('rockCreases')!=='legacy');liveWorld.add(cinderPrisms.root);}
  if(!nearPrisms&&cinderPrisms){liveWorld.remove(cinderPrisms.root);cinderPrisms.dispose();cinderPrisms=null;}
  const cinderTrailRegion=Math.hypot(state.x-33325,state.z+62840)<1090;
  if(cinderTrailRegion&&!cinderTrail){const t=findCinderRimTrail();if(t){cinderTrail=buildCinderTrail(t);liveWorld.add(cinderTrail.root);}}
  if(cinderTrailRegion&&cinderTrail)setCliffPath(cinderTrail.raster);
  if(cinderTrailRegion&&cinderTrail&&!cinderFaultArch&&locationOptions.get('cinderArch')!=='legacy'){
-  cinderFaultArch=buildCinderFaultArch(cinderTrail.trail);liveWorld.add(cinderFaultArch.root);}
+  cinderFaultArch=buildCinderFaultArch(cinderTrail.trail,locationOptions.get('rockCreases')!=='legacy');liveWorld.add(cinderFaultArch.root);}
  if(!cinderTrailRegion&&cinderFaultArch){liveWorld.remove(cinderFaultArch.root);cinderFaultArch.dispose();cinderFaultArch=null;}
  if(!cinderTrailRegion&&cinderTrail){liveWorld.remove(cinderTrail.root);cinderTrail.dispose();cinderTrail=null;setCliffPath(null);}
  const showVapour=cinderTrailRegion&&locationOptions.get('cinderVapour')!=='legacy';
  if(showVapour&&!cinderVapour){cinderVapour=buildCinderVapour();liveWorld.add(cinderVapour.root);}
  if(!showVapour&&cinderVapour){liveWorld.remove(cinderVapour.root);cinderVapour.dispose();cinderVapour=null;}
  const nearIce=Math.hypot(state.x+37734,state.z+50131)<1200&&locationOptions.get('skyrimeSeracs')!=='legacy';
- if(nearIce&&!skyrimeSeracs){skyrimeSeracs=buildSkyrimeSeracs();liveWorld.add(skyrimeSeracs.root);}
+ if(nearIce&&!skyrimeSeracs){skyrimeSeracs=buildSkyrimeSeracs(locationOptions.get('rockCreases')!=='legacy');liveWorld.add(skyrimeSeracs.root);}
  if(!nearIce&&skyrimeSeracs){liveWorld.remove(skyrimeSeracs.root);skyrimeSeracs.dispose();skyrimeSeracs=null;}
  const inIceTrail=Math.hypot(state.x+38020,state.z+50017)<1270;
  if(inIceTrail&&!skyrimeTrail){const t=planSkyrimeMoraine();if(t){skyrimeTrail=makeSkyrimeTrail(t);liveWorld.add(skyrimeTrail.root);}}

@@ -1,3 +1,4 @@
+import {softenRockNormals} from './frontier-rock-normals.mjs';
 import * as T from 'three';
 import {groundAtWalk,hash} from './world.mjs';
 import {skyrimeSeat,skyrimeLocal} from './skyrime-glacial-trough.mjs';
@@ -33,7 +34,7 @@ export function skyrimeSeracSites(){
  }
  return out;
 }
-export function buildSkyrimeSeracs(){
+export function buildSkyrimeSeracs(smooth=true){
  const sites=skyrimeSeracSites(),o=skyrimeSeat(0,656),P=[],RGB=[],F=[],N=[];
  const tri=(a,b,c,tone)=>{const j=P.length/3,n=b.clone().sub(a).cross(c.clone().sub(a)).normalize();
   for(const v of [a,b,c]){P.push(...v.toArray());N.push(...n.toArray());RGB.push(...tone.toArray());}F.push(j,j+1,j+2);
@@ -59,6 +60,7 @@ export function buildSkyrimeSeracs(){
  }
  const g=new T.BufferGeometry().setAttribute('position',new T.Float32BufferAttribute(P,3)).setAttribute('normal',new T.Float32BufferAttribute(N,3))
  .setAttribute('color',new T.Float32BufferAttribute(RGB,3)).setIndex(F);
+ if(smooth)softenRockNormals(g);
  g.computeBoundingSphere();
  const m=new T.Mesh(g,mat);m.position.set(o.x,0,o.z);m.name='Fractured blue-ice seracs';m.castShadow=m.receiveShadow=true;
  return {root:m,stats:{iceFins:sites.length,highestFin:Math.max(...sites.map(s=>s.h)),batches:1},clear(a,x,z){

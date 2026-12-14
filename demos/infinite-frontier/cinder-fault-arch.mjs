@@ -1,3 +1,4 @@
+import {softenRockNormals} from './frontier-rock-normals.mjs';
 import * as T from 'three';
 import {groundAtWalk,hash} from './world.mjs';
 import {cliffPathSeat} from './russet-cliff-path.mjs';
@@ -19,7 +20,7 @@ export function cinderArchSite(trail){
  const e=cliffPathSeat(trail,415),n=cliffPathSeat(trail,420),v=Math.atan2(n.x-e.x,n.z-e.z);
  return {...e,yaw:v,width:24.6,rise:16.8,depth:4.15};
 }
-export function buildCinderFaultArch(trail){
+export function buildCinderFaultArch(trail,smooth=true){
  const a=cinderArchSite(trail),root=new T.Group();root.name='Natural basalt span beside the Cinder fault';root.rotation.y=a.yaw;root.position.set(a.x,0,a.z);
  const coords=(x,z)=>({x:a.x+x*Math.cos(a.yaw)+z*Math.sin(a.yaw),z:a.z-x*Math.sin(a.yaw)+z*Math.cos(a.yaw)});
  const ground=(x,z)=>{const p=coords(x,z);return groundAtWalk(p.x,p.z);};
@@ -58,6 +59,7 @@ export function buildCinderFaultArch(trail){
  }
  const g=new T.BufferGeometry().setAttribute('position',new T.Float32BufferAttribute(p,3)).setAttribute('normal',new T.Float32BufferAttribute(N,3))
   .setAttribute('color',new T.Float32BufferAttribute(RGB,3)).setIndex(I);
+ if(smooth)softenRockNormals(g);
  g.computeBoundingSphere();
  const arch=new T.Mesh(g,mat);arch.castShadow=arch.receiveShadow=true;root.add(arch);
  const patches=[coords(-12.30,0),coords(12.30,0)];

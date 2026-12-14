@@ -1,3 +1,4 @@
+import {softenRockNormals} from './frontier-rock-normals.mjs';
 import * as T from 'three';
 import {groundAtWalk,hash,WATER} from './world.mjs';
 import {cinderBasinSeat} from './cinder-basin-field.mjs';
@@ -38,7 +39,7 @@ m.onBeforeCompile=s=>{
  `);
 };
 m.customProgramCacheKey=()=>'cinder-basin-prism-stone-1';
-export function buildCinderPrisms(){
+export function buildCinderPrisms(smooth=true){
  const seats=cinderPrismSites(),o=cinderBasinSeat(0,610),P=[],RGB=[],N=[],I=[];
  function tri(a,b,c,h){
   const U=(b[1]-a[1])*(c[2]-a[2])-(b[2]-a[2])*(c[1]-a[1]),V=(b[2]-a[2])*(c[0]-a[0])-(b[0]-a[0])*(c[2]-a[2]),W=(b[0]-a[0])*(c[1]-a[1])-(b[1]-a[1])*(c[0]-a[0]),q=Math.hypot(U,V,W)||1,n=P.length/3;
@@ -66,6 +67,7 @@ export function buildCinderPrisms(){
  }
  const g=new T.BufferGeometry().setAttribute('position',new T.Float32BufferAttribute(P,3)).setAttribute('normal',new T.Float32BufferAttribute(N,3))
  .setAttribute('color',new T.Float32BufferAttribute(RGB,3)).setIndex(I);
+ if(smooth)softenRockNormals(g);
  g.computeBoundingSphere();
  const mesh=new T.Mesh(g,m);mesh.name='Weathered basalt organ pipes';mesh.position.set(o.x,0,o.z);mesh.castShadow=mesh.receiveShadow=true;
  return {root:mesh,seats,status:{columns:seats.length,highestPrism:Math.max(...seats.map(x=>x.h)),drawBatches:1},
