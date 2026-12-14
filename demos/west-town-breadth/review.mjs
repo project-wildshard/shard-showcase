@@ -1,3 +1,4 @@
+import {makeNativeFloorGrid} from "./native-floor-grid.mjs";
 import {dressGuildCivicStoneCarpet} from "./guild-civic-stone-carpet.mjs";
 import {dressEastGateWeatherline} from "./east-gate-verge-weatherline.mjs";
 import {buildEastGateRainSills} from "./east-gate-rain-sills.mjs";
@@ -442,9 +443,15 @@ base.traverse(o=>{
 });
 const ray=new T.Raycaster();
 const down=new T.Vector3(0,-1,0), top=new T.Vector3();
-const floorY=(x,z)=>{
+const legacyFloorY=(x,z)=>{
  ray.set(top.set(x,.63,z),down);ray.far=1.0;
  return ray.intersectObjects(floor,false)[0]?.point.y??null;
+};
+const floorIndex=makeNativeFloorGrid(floor);
+const floorY=new URLSearchParams(location.search).has("legacy-floor-review")?legacyFloorY:floorIndex.floorY;
+window.nativeFloorGridReview=(x,z)=>{
+ const authored=floorY(x,z),legacy=legacyFloorY(x,z);
+ return {authored,legacy,exact:authored===legacy,grid:floorIndex.receipt()};
 };
 const b0=new T.Box3().setFromObject(base,true);
 const opt=resolveNorthOvalWorkgroundsPreset(resolveShardbreakRidgePreset(resolveWestJunctionPreset(await resolveParkGroundsPreset(await resolveStableBreadthPreset(await resolveCivicPlayablePreset(resolveWildshardWorkingDistricts(location.search)))))));
