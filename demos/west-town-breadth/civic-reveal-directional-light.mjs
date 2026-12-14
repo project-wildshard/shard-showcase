@@ -1,7 +1,9 @@
 import * as T from 'three';
-const focus=new T.Vector3(-57.5,6.2,14.9), vector=new T.Vector3(-29,36,-40);
-const bounds={left:-61,right:61,top:49,bottom:-52,near:.72,far:165};
-export function composeCivicRevealLight(scene,sun,renderer){
+const closeFocus=new T.Vector3(-57.5,6.2,14.9), vector=new T.Vector3(-29,36,-40);
+const closeBounds={left:-61,right:61,top:49,bottom:-52,near:.72,far:165};
+export function composeCivicRevealLight(scene,sun,renderer,{includeWestGate=false}={}){
+ const focus=includeWestGate?new T.Vector3(-81.2,5.5,12.):closeFocus;
+ const bounds=includeWestGate?{left:-79,right:79,top:58,bottom:-61,near:.72,far:185}:closeBounds;
  const hemi=scene.children.find(o=>o.isHemisphereLight),p=sun?.shadow?.camera;
  if(!hemi?.color||!p?.isOrthographicCamera||!renderer?.shadowMap)throw Error('The signed plaza lighting rig is required');
  const shadow=sun.shadow,original={

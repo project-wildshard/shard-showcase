@@ -3,13 +3,13 @@ import {watercourtSurface,watercourtStep,canUseSluice} from './watercourt-walk.m
 
 // Inputs and measured render seats, not teleport points. Use stock movement
 // and the stock Watercourt bridge/ramp sampler through the whole sequence.
-const route=Object.freeze([
+const civicRoute=Object.freeze([
  [-76.4,.40],[-61.7,.31],[-49.0,.52],[-40.25,1.12],[-37.81,2.67],
  [-37.53,5.1],[-37.16,8.5],[-36.73,16.0],[-36.49,22.65],[-36.50,32.0],
  [-37.27,34.02],[-41.04,34.02],[-41.38,32.65],[-41.59,29.86],
  [-41.58,26.25],[-42.35,25.92],[-44.77,25.92],[-45.19,27.83],
 ]);
-const goals=Object.freeze([
+const civicGoals=Object.freeze([
  {k:0,aim:[-35.0,5.4,.10],f:65},
  {k:2,aim:[-34.2,6.1,.12],f:66},
  {k:4,aim:[-33.88,5.18,1.2],f:66},
@@ -20,8 +20,19 @@ const goals=Object.freeze([
  {k:15,aim:[-48.0,1.55,25.9],f:66},
  {k:17,aim:[-47.58,1.89,27.0],f:66},
 ]);
+const gatePrologue=Object.freeze([
+ [-130.27,.21],[-124.90,.21],[-116.42,.29],[-106.51,.37],[-96.80,.42],[-86.18,.44]
+]);
+const gateViews=Object.freeze([
+ {k:0,aim:[-114.5,3.51,.31],f:67},
+ {k:2,aim:[-94.8,4.36,.41],f:66},
+ {k:4,aim:[-71.2,4.95,.45],f:65}
+]);
 function smooth(t){return t*t*(3-2*t);}
-export function planWestCivicWatercourse(floorY){
+export function planWestCivicWatercourse(floorY,{fromWestGate=false}={}){
+ const added=fromWestGate?gatePrologue.length:0;
+ const route=fromWestGate?gatePrologue.concat(civicRoute):civicRoute;
+ const goals=fromWestGate?gateViews.concat(civicGoals.map(q=>({...q,k:q.k+added}))):civicGoals;
  if(typeof floorY!=='function')throw new TypeError('Expected the staged ground sampler');
  const surface=(x,z)=>watercourtSurface(x,z,floorY,true)??arrivalSurface(x,z,floorY);
  const first=route[0],start=surface(...first);
@@ -57,8 +68,8 @@ export function planWestCivicWatercourse(floorY){
   // The existing entrance is 1.96 m wide. Lead the camera through the
   // center of the doorway from the north bank before looking inside,
   // instead of aiming through the adjacent wall during the turn.
-  if(index>=knots[12]&&index<=knots[15]){
-   const inT=smooth(Math.min(1,(index-knots[12])/Math.max(1,(knots[13]-knots[12])*.83)));
+  if(index>=knots[12+added]&&index<=knots[15+added]){
+   const inT=smooth(Math.min(1,(index-knots[12+added])/Math.max(1,(knots[13+added]-knots[12+added])*.83)));
    const outT=smooth(Math.min(1,Math.max(0,(26.50-p.z)/.54)));
    const portalAim=[-42.09,2.03,25.89],q=inT*(1-outT);
    aim=aim.map((n,i)=>n+(portalAim[i]-n)*q);
@@ -67,7 +78,7 @@ export function planWestCivicWatercourse(floorY){
   return {eye,aim,fov:a.f+(b.f-a.f)*t};
  };
  return {camera,states,knots,proof:{nativeFloorSamples:probes,nativePlayerSteps:states.length-1,stalledSteps:stalled,
-  traveledMeters:+length.toFixed(2),sluiceReach:true,notTeleported:true,starts:'Main Street',ends:'Pump House'}};
+  traveledMeters:+length.toFixed(2),sluiceReach:true,notTeleported:true,starts:fromWestGate?'West Gate':'Main Street',ends:'Pump House'}};
 }
 export function compareWestCivicWatercourse(floorY){
  const path=planWestCivicWatercourse(floorY);

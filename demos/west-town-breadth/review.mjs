@@ -1707,7 +1707,7 @@ if(civicArmillaryBeacon)window.civicArmillaryBeaconReview=(shot,enabled)=>{
  if(shot=="oblique-crown-and-roofs")return wardView(shot,[-44.45,16.44,-16.11],[-33.83,22.15,.65],50);
  throw Error("Unknown armillary beacon camera "+shot);
 };
-const westCivicWatercourse=joinedWalk&&pumpWorkroom&&opt.has("west-civic-watercourse-review")?planWestCivicWatercourse(floorY):null;
+const westCivicWatercourse=joinedWalk&&pumpWorkroom&&opt.has("west-civic-watercourse-review")?planWestCivicWatercourse(floorY,{fromWestGate:opt.has("civic-west-gate-prologue")}):null;
 if(westCivicWatercourse)window.westCivicWatercourseReview=value=>{
  const t=Number(value);
  if(!Number.isFinite(t)||t<0||t>1)throw Error("Watercourse progress must be in [0,1]");
@@ -2237,7 +2237,7 @@ const civicAvenueMaterials=westCivicWatercourse&&opt.has("civic-avenue-materials
 if(civicAvenueMaterials)window.civicAvenueMaterialReview=(t,on)=>{
  civicAvenueMaterials.toggle(on);return window.westCivicWatercourseReview(t);
 };
-const civicStoneRainline=westCivicWatercourse&&opt.has("civic-stone-rainline")?fitCivicStoneRainline(scene):null;
+const civicStoneRainline=westCivicWatercourse&&opt.has("civic-stone-rainline")?fitCivicStoneRainline(scene,{includeWestGate:opt.has("civic-west-gate-prologue")}):null;
 if(civicStoneRainline)window.civicStoneRainlineReview=(t,on)=>{
  civicStoneRainline.toggle(on);const frame=window.westCivicWatercourseReview(t);
  return {...frame,stone:civicStoneRainline.receipt,route:westCivicWatercourse.proof};
@@ -2276,7 +2276,7 @@ if(watercourseHangingGardens)window.watercourseHangingGardensReview=(t,on)=>{
  watercourseHangingGardens.toggle(on);return window.westCivicWatercourseReview(t);
 };
 if(westCivicWatercourse&&opt.has("civic-reveal-directional-light")){
- civicRevealLight=composeCivicRevealLight(scene,sun,renderer);
+ civicRevealLight=composeCivicRevealLight(scene,sun,renderer,{includeWestGate:opt.has("civic-west-gate-prologue")});
  window.civicRevealDirectionalLightReview=(t,on)=>{
   civicRevealLight.toggle(on);return window.westCivicWatercourseReview(t);
  };

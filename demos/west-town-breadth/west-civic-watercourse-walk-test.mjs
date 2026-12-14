@@ -16,3 +16,10 @@ assert.throws(()=>plan.camera(plan.states.length),/Unknown route sample/);
 assert.throws(()=>planWestCivicWatercourse((x,z)=> x>-59&&x<-56&&Math.abs(z)<2?null:.07),/Native route is not open/);
 assert.throws(()=>planWestCivicWatercourse(()=>null),/starting point is missing/);
 console.log(JSON.stringify(plan.proof));
+const whole=planWestCivicWatercourse(()=>.07,{fromWestGate:true});
+assert(whole.proof.traveledMeters>140&&whole.proof.traveledMeters<145);
+assert(whole.proof.nativeFloorSamples>=2000&&whole.proof.nativePlayerSteps>=2000&&whole.proof.stalledSteps===0);
+assert(whole.proof.starts==='West Gate'&&whole.proof.ends==='Pump House'&&whole.proof.notTeleported&&whole.proof.sluiceReach);
+assert.equal(whole.camera(0).eye[0],-130.27);
+for(let i=0;i<whole.states.length;i++){const f=whole.camera(i);assert([...f.eye,...f.aim,f.fov].every(Number.isFinite));}
+console.log(JSON.stringify(whole.proof));

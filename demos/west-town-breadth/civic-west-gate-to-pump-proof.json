@@ -1,0 +1,55 @@
+{
+  "route": {
+    "nativeFloorSamples": 2051,
+    "nativePlayerSteps": 2060,
+    "stalledSteps": 0,
+    "traveledMeters": 141.31,
+    "sluiceReach": true,
+    "notTeleported": true,
+    "starts": "West Gate",
+    "ends": "Pump House"
+  },
+  "originalRoute": {
+    "nativeFloorSamples": 1273,
+    "nativePlayerSteps": 1274,
+    "stalledSteps": 0,
+    "traveledMeters": 87.46,
+    "sluiceReach": true,
+    "notTeleported": true,
+    "starts": "Main Street",
+    "ends": "Pump House"
+  },
+  "namedPreview": "?preset=civic-west-gate-to-pump",
+  "previewUsesOriginalRoutePhysics": true,
+  "firstMatchedVisualChecks": {
+    "nativeCanvas": [
+      760,
+      428
+    ],
+    "pairs": 3,
+    "progress": [
+      0,
+      0.065,
+      0.16
+    ],
+    "changes": [
+      {
+        "seat": 0,
+        "pixelsOver8Rgb": 191595,
+        "averageRGBDifference": 18.1
+      },
+      {
+        "seat": 1,
+        "pixelsOver8Rgb": 180422,
+        "averageRGBDifference": 19.46
+      },
+      {
+        "seat": 2,
+        "pixelsOver8Rgb": 113237,
+        "averageRGBDifference": 11.8
+      }
+    ],
+    "scope": "West arrival entrance and Guild Street approach; no claim of a complete nine-view proof"
+  },
+  "originalFloorAndGameControlsUnchanged": true
+}

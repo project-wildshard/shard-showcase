@@ -1,8 +1,10 @@
+import * as T from 'three';
 // Follow drainage, not building IDs: the same rain line crosses Main Street,
 // the civic south apron and the Watercourt approach without modifying the floor.
 export const civicRainlineLimits=Object.freeze({west:-94,east:-29,north:-13,south:35});
 const prefix=`
 varying vec3 crWorld;
+uniform vec2 crWestFade;
 float crHash(vec2 p) { vec3 a=fract(vec3(p.xyx)*vec3(.1031,.1030,.0973)); a+=dot(a,a.yzx+33.33); return fract((a.x+a.y)*a.z); }
 float crNoise(vec2 p) {
  vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);
@@ -12,7 +14,7 @@ float crNoise(vec2 p) {
 const surface=`
 vec3 crN=normalize(cross(dFdx(crWorld),dFdy(crWorld)));
 vec2 crXZ=crWorld.xz;
-float crMask=smoothstep(-94.,-79.,crWorld.x)*(1.-smoothstep(-35.,-29.,crWorld.x))
+float crMask=smoothstep(crWestFade.x,crWestFade.y,crWorld.x)*(1.-smoothstep(-35.,-29.,crWorld.x))
  *smoothstep(-13.,-7.,crWorld.z)*(1.-smoothstep(31.,35.,crWorld.z))
  *smoothstep(.69,.94,abs(crN.y))*(1.-smoothstep(.37,.68,crWorld.y));
 float crCivic=smoothstep(-55.,-45.,crWorld.x);
@@ -35,7 +37,9 @@ vec3 crMod=mix(crDry,crWet,crDamp)*(.94+.115*crPerFoot+.08*crGrain);
 diffuseColor.rgb*=mix(vec3(1.),crMod,crMask*.87);
 roughnessFactor=mix(roughnessFactor,mix(.89,.40,crDamp),crMask*.76);
 `;
-export function fitCivicStoneRainline(scene) {
+export function fitCivicStoneRainline(scene,{includeWestGate=false}={}) {
+ const limit=includeWestGate?{...civicRainlineLimits,west:-137}:civicRainlineLimits;
+ const westTransition=new T.Vector2(limit.west,includeWestGate?-122.5:-79);
  const layers=[];
  scene.updateMatrixWorld(true);
  scene.traverse(o=>{
@@ -44,7 +48,7 @@ export function fitCivicStoneRainline(scene) {
   const identity=o.name+' '+o.parent?.name;
   if(!/flagstone|footway|paving|setts|paved|apron|carriageway/i.test(identity)||/roof|fountain|pool|water surface/i.test(o.name))return;
   o.geometry.computeBoundingBox();
-  const box=o.geometry.boundingBox.clone().applyMatrix4(o.matrixWorld),l=civicRainlineLimits;
+  const box=o.geometry.boundingBox.clone().applyMatrix4(o.matrixWorld),l=limit;
   if(box.min.x>=l.east||box.max.x<=l.west||box.min.z>=l.south||box.max.z<=l.north||box.min.y>=.55)return;
   layers.push({o,original,geometry:o.geometry,name:o.name});
  });
@@ -58,6 +62,7 @@ export function fitCivicStoneRainline(scene) {
    material.customProgramCacheKey=()=>original.customProgramCacheKey()+'|civic-stone-rainline-v1';
    material.onBeforeCompile=(s,r)=>{
     original.onBeforeCompile(s,r);
+    s.uniforms??={};s.uniforms.crWestFade={value:westTransition};
     s.vertexShader='varying vec3 crWorld;\n'+s.vertexShader.replace('#include <begin_vertex>',
       '#include <begin_vertex>\ncrWorld=(modelMatrix*vec4(transformed,1.)).xyz;');
     // Insert after previous surface dressing (with roughness already available).
@@ -74,7 +79,7 @@ export function fitCivicStoneRainline(scene) {
  }};
  toggle(true);
  return {toggle,receipt:{
-  bounds:civicRainlineLimits,wetFromDrainageNotPerMesh:true,materials:variants.size,stoneDrawBatches:layers.length,
+  bounds:limit,wetFromDrainageNotPerMesh:true,materials:variants.size,stoneDrawBatches:layers.length,
   namedBatches:[...new Set(layers.map(r=>r.name))],addedGeometry:0,addedDrawCalls:0,addedColliders:0,relativeRoughness:true
  }};
 }
