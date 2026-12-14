@@ -571,3 +571,17 @@ these starts have all been walked or flown.
 node demos/infinite-frontier/frontier-survey-cells-test.mjs
 node demos/infinite-frontier/capture-frontier-field-surveys.mjs LOCAL_REVIEW_URL OUTPUT_DIR
 ```
+
+## Far horizon while sighting from altitude
+
+A lightweight continuation of the same geological field draws up to
+24 km out from the live chunks in each cardinal direction. It matches
+all 704 edge samples at the near seam. It is visual only: no extra
+collision or resident world chunks. The far terrain activates during
+high-altitude flight and from above high island shelves. For a matched
+inspection, use `horizon=wide` and `horizon=legacy`.
+
+```sh
+node demos/infinite-frontier/frontier-horizon-test.mjs
+node demos/infinite-frontier/capture-frontier-horizon-pass.mjs LOCAL_REVIEW_URL OUTPUT_DIR
+```
