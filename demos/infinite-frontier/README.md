@@ -178,3 +178,18 @@ touch a shoal. The hull and quay are editable procedural source.
 node demos/infinite-frontier/blackglass-skiff-test.mjs
 node demos/infinite-frontier/capture-blackglass-skiff.mjs LOCAL_REVIEW_URL OUTPUT_DIR
 ```
+
+
+## Salt meadow and coastal light
+
+Sea oats, salt brush, thrift, and wrack stones are seeded and
+rooted across the coastal terrain. The local light and water response
+change on entering the coast; add `&light=day` for a high-day lighting
+comparison at precisely the same player position. The skiff camera now
+renders over the shoulder, and a local waterline cut clips water out of
+the overlapping hull. Neither change alters the hull collision rules.
+
+```sh
+node demos/infinite-frontier/blackglass-saltmeadow-test.mjs
+node demos/infinite-frontier/capture-blackglass-weather.mjs LOCAL_REVIEW_URL OUTPUT_DIR
+```
