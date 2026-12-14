@@ -21,6 +21,8 @@ export const expeditions=[
    {id:'rookery-through',name:'Open and cross the Reedwater gate',hint:'Use the wheel on the boardwalk, then walk through the open gate.',mark:mark('reedwater-rookery')},
    {id:'meridian-aligned',name:'Align the rings at Sable Meridian',hint:'Enter the court and use the wheel beside the plinth.',mark:mark('sable-meridian')},
   ]},
+ {id:'dune-caravan',title:'The Caravan Trace',brief:'Cross the hard-packed dune track from Coralglass to Brasswater.',
+  goals:[{id:'dune-caravan-finished',name:'Follow the shelter posts to the Spring Court',hint:'Start at the Coralglass Wind Garden and stay with the stone-and-timber wayposts.',mark:mark('coralglass-wind-garden')}]},
  {id:'brasswater-keeper',title:'Water in the Dunes',brief:'Find the shaded court and bring its spring back to life.',
   goals:[{id:'brasswater-flowing',name:'Open the Brasswater spring',hint:'Follow the terrace to the brass wheel at the spring court.',mark:mark('brasswater-spring')}]},
  {id:'wind-garden',title:'Over the Dunes',brief:'Look down on Coralglass from the wind garden.',

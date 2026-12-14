@@ -597,3 +597,17 @@ vertical scale without blocking the landing line.
 node demos/infinite-frontier/skyshard-erosion-test.mjs
 node demos/infinite-frontier/capture-skyshard-erosion.mjs LOCAL_REVIEW_URL OUTPUT_DIR
 ```
+
+## Caravan Trace
+
+The 812 m ridge path connects the Wind Garden approach to the
+Brasswater Spring Court. Three broad shade sails and eleven coloured
+wayposts distinguish the open route from the dunes. The ground follows
+the native field, with the hard-packed tracks integrated into the sand
+shader. Record the expedition by making the walk without leaving the
+marked contour.
+
+```sh
+node demos/infinite-frontier/dune-caravan-test.mjs
+node demos/infinite-frontier/capture-dune-caravan.mjs LOCAL_REVIEW_URL OUTPUT_DIR
+```
