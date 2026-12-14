@@ -1,0 +1,16 @@
+import * as T from 'three';
+import assert from 'node:assert/strict';
+import {buildStablePaddockGroundcloth} from './stable-paddock-groundcloth.mjs';
+const stage=new T.Scene(),b=new T.Group();
+const v=new T.Mesh(new T.BoxGeometry(215,.7,210),new T.MeshStandardMaterial());
+const h=new T.Mesh(new T.BoxGeometry(12,.06,12),new T.MeshStandardMaterial());
+v.name='WIP_precinct_ground';h.name='Stable_to_paddock_approach';
+b.add(v,h);stage.add(b);const original=v.geometry,m=v.material,road=h.geometry;
+const a=buildStablePaddockGroundcloth(stage,b),s={uniforms:{},vertexShader:'#include <begin_vertex>',fragmentShader:'#include <color_fragment>'};
+v.material.onBeforeCompile(s,{});assert.match(s.fragmentShader,/smoothstep\(6.77,9.1/);
+assert.equal(s.uniforms.usePastoralGroundcloth.value,1);
+assert.equal(v.geometry,original);assert.equal(h.geometry,road);assert.notEqual(v.material,m);
+assert.equal(b.children.length,2);assert.equal(a.receipt.addedDrawCalls,0);assert.equal(a.receipt.addedColliders,0);
+a.toggle(false);assert.equal(s.uniforms.usePastoralGroundcloth.value,0);
+a.toggle(true);assert.equal(s.uniforms.usePastoralGroundcloth.value,1);
+console.log(JSON.stringify(a.receipt));

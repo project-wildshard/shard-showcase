@@ -3449,3 +3449,6 @@ The selected path was separately checked from Main Street into the Pump House. T
 
 ### North Stable field commons
 Add `&stable-field-commons`. A rounded limestone trough and open forage shelter give the North Stable field two distinct working bays. Both seat to original terrain, entirely outside the existing hoof track and fence runs.
+
+### Stable commons ground
+Add `&stable-paddock-groundcloth` with `&stable-field-commons`. The original field material now distinguishes pasture, damp verges, and the two lightly worn work approaches. The mesh, central route, and track remain unchanged.

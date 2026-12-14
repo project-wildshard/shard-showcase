@@ -1,0 +1,35 @@
+{
+  "scope": "Matched same-camera, same-runtime aesthetic preview; no deployed version.",
+  "geometry": {
+    "sceneryOnly": true,
+    "nativeStableTrackAndFieldGeometryUnchanged": true,
+    "originalMeshControlsFooting": true,
+    "decoratedWorkingApproaches": 2,
+    "paddockSpanMeters": 53,
+    "addedDrawCalls": 0,
+    "addedColliders": 0
+  },
+  "browser": {
+    "sceneryOnly": true,
+    "nativeStableTrackAndFieldGeometryUnchanged": true,
+    "originalMeshControlsFooting": true,
+    "decoratedWorkingApproaches": 2,
+    "paddockSpanMeters": 53,
+    "addedDrawCalls": 0,
+    "addedColliders": 0
+  },
+  "nativeRouteSamples": 1929,
+  "nativeSamplesChanged": false,
+  "frames": {
+    "forage-field-from-gate.png": {
+      "before": "1dd954ac5bbd13adef2a5878f302900fdee840943c2911b855781089b31f93d7",
+      "after": "d6e6bf968599bab755d267da6c0bd5d1f6a6121adcba2bfcc6128683570f2e28",
+      "changedPixelsOverSixRGB": 52073
+    },
+    "watering-side-of-north-gate.png": {
+      "before": "0efd28a3313130ac4227c5752a1150d477c110704e9c92677fcab0f752c80f6c",
+      "after": "5ac7d8b598c3cbb999ab7bdf0c201bf9456ba681c728e7adbe610227deb070c8",
+      "changedPixelsOverSixRGB": 33505
+    }
+  }
+}
