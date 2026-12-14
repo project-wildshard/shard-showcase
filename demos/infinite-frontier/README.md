@@ -850,3 +850,17 @@ mouse test follows its final stretch and walks 107 m into the court.
 node demos/infinite-frontier/frontier-market-road-test.mjs
 node demos/infinite-frontier/capture-frontier-market-road.mjs LOCAL_REVIEW_URL OUTPUT_DIR
 ```
+
+## Russet escarpment
+
+A roughly 1.5 by 1.2 km terrain envelope behind Russet Exchange
+introduces five weathered sandstone masses with irregular horizontal
+beds and exposed runoff gullies. Up to ~303 m of native terrain
+relief rises beyond the town. The exchange foundation and Cairn Road
+are outside the edited envelope. Lookout and cliff-foot entries
+verify the geometry at native terrain heights.
+
+```sh
+node demos/infinite-frontier/russet-escarpment-test.mjs
+node demos/infinite-frontier/capture-russet-escarpment.mjs LOCAL_REVIEW_URL OUTPUT_DIR
+```

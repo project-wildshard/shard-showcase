@@ -1,3 +1,5 @@
+import {russetEscarpmentSeat} from './russet-escarpment-entry.mjs';
+import {coatRussetEscarpment} from './russet-escarpment-look.mjs';
 import {marketRoad,roadReviewEntry} from './frontier-market-road.mjs';
 import {coatMarketRoad,buildRoadMarkers} from './frontier-market-road-look.mjs';
 import {buildMarketExchange} from './frontier-field-market.mjs';
@@ -157,6 +159,7 @@ if(new URLSearchParams(location.search).get("sand")!=="legacy")coatDesertWind(ma
 coatDuneCaravan(material);coatOchreFold(material);if(new URLSearchParams(location.search).get("siltFloor")!=="legacy")coatSiltworksFloor(material);
 if(new URLSearchParams(location.search).get("powder")!=="legacy")coatFrontierGlacialPowder(material,new URLSearchParams(location.search).get("powder")==="bands");
 const setMarketRoad=coatMarketRoad(material);
+coatRussetEscarpment(material);
 const frost=new T.Color('#b5c0bd'),ochre=new T.Color('#a26e44'),moss=new T.Color('#3d694d');
 const macroTones=[['#737857','#575b62','#b8cad1'],['#bd8d50','#b1734c','#cca17c'],['#466346','#527556','#809379'],['#605c4d','#535056','#89817c']].map(a=>a.map(p=>new T.Color(p)));
 const lakeLoam=new T.Color('#526b44'),lakeSand=new T.Color('#9a8357'),lakeWet=new T.Color('#62634e');
@@ -346,6 +349,8 @@ const locationOptions=new URLSearchParams(location.search),lateCoast=locationOpt
 const mode=locationOptions.get('entry'),vista=mode==='wayfarer',crossing=mode==='bridge-west';
 const expeditions={
  ...outerEntry,
+ 'russet-overlook':mode==='russet-overlook'?russetEscarpmentSeat(mode):null,
+ 'russet-cliff-foot':mode==='russet-cliff-foot'?russetEscarpmentSeat(mode):null,
  'frontier-exchange-road':mode==='frontier-exchange-road'?roadReviewEntry():null,
  'frontier-exchange':mode==='frontier-exchange'?marketEntry():null,
  'frontier-exchange-court':mode==='frontier-exchange-court'?marketEntry('court'):null,
