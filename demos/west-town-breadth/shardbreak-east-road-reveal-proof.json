@@ -1,0 +1,218 @@
+{
+  "scope": "Real continuous camera pass over existing terrain. This stages a camera, not a player-controlled route or new public release.",
+  "native": {
+    "sceneryCameraOnly": true,
+    "routeMeters": 87.23,
+    "sampledNativeFloorPositions": 1330,
+    "checkedGeometryRays": 7950,
+    "spanWidth": 2.42,
+    "originalGradeMaxStep": 0,
+    "leafTouches": 0,
+    "testedStaticGroups": [
+      "aqueduct",
+      "upper galleries",
+      "lower settling pools"
+    ],
+    "originalRouteUnchanged": true,
+    "starts": [
+      7.78,
+      1.35
+    ],
+    "endAtPassOnly": [
+      94.94,
+      0.67
+    ],
+    "chapters": [
+      "East Gate",
+      "Road past the forge terraces",
+      "Sightline into the aqueduct",
+      "East Ironwash and the valley",
+      "Under Braided Weir",
+      "Waterkeepers\u2019 steps above the road",
+      "Below the cliff galleries",
+      "Shardbreak Pass threshold"
+    ]
+  },
+  "browser": {
+    "viewport": {
+      "width": 900,
+      "height": 506
+    },
+    "walk": {
+      "sceneryCameraOnly": true,
+      "routeMeters": 87.23,
+      "sampledNativeFloorPositions": 1330,
+      "checkedGeometryRays": 7950,
+      "spanWidth": 2.42,
+      "originalGradeMaxStep": 0.0008,
+      "leafTouches": 0,
+      "testedStaticGroups": [
+        "aqueduct",
+        "native roads",
+        "forges",
+        "upper galleries",
+        "lower settling pools"
+      ],
+      "originalRouteUnchanged": true,
+      "starts": [
+        7.78,
+        1.35
+      ],
+      "endAtPassOnly": [
+        94.94,
+        0.67
+      ],
+      "chapters": [
+        "East Gate",
+        "Road past the forge terraces",
+        "Sightline into the aqueduct",
+        "East Ironwash and the valley",
+        "Under Braided Weir",
+        "Waterkeepers\u2019 steps above the road",
+        "Below the cliff galleries",
+        "Shardbreak Pass threshold"
+      ]
+    },
+    "joined": 1929,
+    "originalEastRoadProbes": 240,
+    "missing": 0,
+    "views": [
+      {
+        "eye": [
+          7.78,
+          1.7221603959845697,
+          1.35
+        ],
+        "aim": [
+          32.15,
+          9.12,
+          3.07
+        ],
+        "fov": 67,
+        "chapter": "East Gate",
+        "key": "shardbreak-east-road-reveal",
+        "draws": 380,
+        "triangles": 4373130
+      },
+      {
+        "eye": [
+          20.423797821932833,
+          1.7221511452081557,
+          1.016627656006478
+        ],
+        "aim": [
+          63.65,
+          10.63,
+          8.71
+        ],
+        "fov": 64,
+        "chapter": "East Gate",
+        "key": "shardbreak-east-road-reveal",
+        "draws": 379,
+        "triangles": 4224657
+      },
+      {
+        "eye": [
+          35.5868735127252,
+          1.7249677446472051,
+          0.35075128515272863
+        ],
+        "aim": [
+          95.36,
+          19.84,
+          11.43
+        ],
+        "fov": 61,
+        "chapter": "Road past the forge terraces",
+        "key": "shardbreak-east-road-reveal",
+        "draws": 294,
+        "triangles": 4022344
+      },
+      {
+        "eye": [
+          49.005771311017355,
+          1.7219438681056987,
+          0.6552723614170833
+        ],
+        "aim": [
+          104.01,
+          21.82,
+          10.33
+        ],
+        "fov": 62,
+        "chapter": "Sightline into the aqueduct",
+        "key": "shardbreak-east-road-reveal",
+        "draws": 189,
+        "triangles": 3950603
+      },
+      {
+        "eye": [
+          60.941513160968,
+          1.7204530614335474,
+          1.2184033698712409
+        ],
+        "aim": [
+          111.55,
+          31.6,
+          6.5
+        ],
+        "fov": 67,
+        "chapter": "East Ironwash and the valley",
+        "key": "shardbreak-east-road-reveal",
+        "draws": 157,
+        "triangles": 3918866
+      },
+      {
+        "eye": [
+          72.01220837959615,
+          1.711952250665054,
+          0.8449003545439857
+        ],
+        "aim": [
+          130.01,
+          36.83,
+          -3.26
+        ],
+        "fov": 68,
+        "chapter": "Under Braided Weir",
+        "key": "shardbreak-east-road-reveal",
+        "draws": 136,
+        "triangles": 3511522
+      },
+      {
+        "eye": [
+          82.99398626862798,
+          1.7077684059677303,
+          0.4030529144572825
+        ],
+        "aim": [
+          117.45,
+          17.02,
+          -2.5
+        ],
+        "fov": 62,
+        "chapter": "Waterkeepers\u2019 steps above the road",
+        "key": "shardbreak-east-road-reveal",
+        "draws": 119,
+        "triangles": 3198536
+      },
+      {
+        "eye": [
+          94.93999999999998,
+          1.7221218546843307,
+          0.6700000000000002
+        ],
+        "aim": [
+          111.73,
+          6.89,
+          0.48
+        ],
+        "fov": 64,
+        "chapter": "Shardbreak Pass threshold",
+        "key": "shardbreak-east-road-reveal",
+        "draws": 103,
+        "triangles": 3091393
+      }
+    ]
+  }
+}
