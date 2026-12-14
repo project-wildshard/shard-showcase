@@ -1189,3 +1189,11 @@ A grade-limited route leaves Skyrime Exchange for the moraine shelf. Its pale tr
 ```sh
 node demos/infinite-frontier/capture-skyrime-moraine-traverse.mjs LOCAL_REVIEW_URL OUTPUT_DIR
 ```
+
+## Skyrime wind flurries
+
+Light snow follows the wind across the camera neighbourhood in the Skyrime region. Flurries are an atmospheric draw and do not alter navigation.
+
+```sh
+node demos/infinite-frontier/capture-skyrime-wind-flurries.mjs LOCAL_REVIEW_URL OUTPUT_DIR
+```
