@@ -1173,3 +1173,11 @@ An alpine valley descends from Skyrime Exchange into a pale ice tongue. Moraine 
 ```sh
 node demos/infinite-frontier/capture-skyrime-glacial-trough.mjs LOCAL_REVIEW_URL OUTPUT_DIR
 ```
+
+## Skyrime seracs
+
+Fractured blue ice fins sit on actual shelf terrain. Frost and glancing light change the rock's appearance along the ice tongue. The formations are shown in a pair of identical native camera positions.
+
+```sh
+node demos/infinite-frontier/capture-skyrime-seracs.mjs LOCAL_REVIEW_URL OUTPUT_DIR
+```
