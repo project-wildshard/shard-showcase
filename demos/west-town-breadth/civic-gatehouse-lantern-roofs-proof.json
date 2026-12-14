@@ -1,0 +1,165 @@
+{
+  "geometry": {
+    "sceneryOnly": true,
+    "originalRoofAndDoorsKept": true,
+    "originalCentralDeckKept": true,
+    "roofEaveAbove11mDatum": 2.75,
+    "nativeGameplayAndRoutesUnchanged": true,
+    "verifiedMasonryBearings": [
+      [
+        -14.82,
+        11.315,
+        -16.32
+      ],
+      [
+        -14.82,
+        11.315,
+        -12.5
+      ],
+      [
+        -14.82,
+        11.315,
+        -8.68
+      ],
+      [
+        -10.16,
+        11.315,
+        -16.32
+      ],
+      [
+        -10.16,
+        11.315,
+        -12.5
+      ],
+      [
+        -10.16,
+        11.315,
+        -8.68
+      ],
+      [
+        -14.82,
+        11.315,
+        8.68
+      ],
+      [
+        -14.82,
+        11.315,
+        12.5
+      ],
+      [
+        -14.82,
+        11.315,
+        16.32
+      ],
+      [
+        -10.16,
+        11.315,
+        8.68
+      ],
+      [
+        -10.16,
+        11.315,
+        12.5
+      ],
+      [
+        -10.16,
+        11.315,
+        16.32
+      ]
+    ],
+    "timberFrames": 12,
+    "foldedCopperSheets": 672,
+    "highestRoof": 16.18,
+    "addedColliders": 0,
+    "drawBatches": 3
+  },
+  "browser": {
+    "sceneryOnly": true,
+    "originalRoofAndDoorsKept": true,
+    "originalCentralDeckKept": true,
+    "roofEaveAbove11mDatum": 2.75,
+    "nativeGameplayAndRoutesUnchanged": true,
+    "verifiedMasonryBearings": [
+      [
+        -14.82,
+        11.32,
+        -16.32
+      ],
+      [
+        -14.82,
+        11.284,
+        -12.5
+      ],
+      [
+        -14.82,
+        11.315,
+        -8.68
+      ],
+      [
+        -10.16,
+        11.319,
+        -16.32
+      ],
+      [
+        -10.16,
+        11.212,
+        -12.5
+      ],
+      [
+        -10.16,
+        11.319,
+        -8.68
+      ],
+      [
+        -14.82,
+        11.301,
+        8.68
+      ],
+      [
+        -14.82,
+        11.311,
+        12.5
+      ],
+      [
+        -14.82,
+        11.314,
+        16.32
+      ],
+      [
+        -10.16,
+        11.322,
+        8.68
+      ],
+      [
+        -10.16,
+        11.29,
+        12.5
+      ],
+      [
+        -10.16,
+        11.317,
+        16.32
+      ]
+    ],
+    "timberFrames": 12,
+    "foldedCopperSheets": 672,
+    "highestRoof": 16.18,
+    "addedColliders": 0,
+    "drawBatches": 3
+  },
+  "routeSamples": 1929,
+  "frames": {
+    "before-civic-gatehouse-lantern-roofs-square-tower-silhouette.png": "99afdf4d17199c08bab0b47a24ca80077f5d495cef184b5fe344ecb565f27355",
+    "after-civic-gatehouse-lantern-roofs-square-tower-silhouette.png": "bdc80fe97fc3710254a295bb2c9db631611fafeb80e175195a9fac1200b7e091",
+    "before-civic-gatehouse-lantern-roofs-roofline-from-merchant-court.png": "76e857725776928503a6136e6ab206dcd825afab4601179268f55b47c0049702",
+    "after-civic-gatehouse-lantern-roofs-roofline-from-merchant-court.png": "3e5824fc7fa73156840d314167e481ede92fa5533740216b091393e26cd7c327",
+    "before-civic-gatehouse-lantern-roofs-paired-towers-overlook.png": "2a4b12943c459e9b2ba3200996842d2f2c7a8cead162278b987ed4ea9b93c304",
+    "after-civic-gatehouse-lantern-roofs-paired-towers-overlook.png": "32168bfbde57a6a95b46f4feab894deda3d8180d1ded1fd0b4aca97b3afabc25"
+  },
+  "comparison": "Same camera and original geometry; only the civic-gatehouse-lantern-roofs layer is toggled.",
+  "changedPixelsOverThreeRGB": {
+    "square-tower-silhouette": 5654,
+    "roofline-from-merchant-court": 17603,
+    "paired-towers-overlook": 8103
+  }
+}

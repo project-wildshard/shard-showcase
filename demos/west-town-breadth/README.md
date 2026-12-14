@@ -3414,3 +3414,6 @@ Add `&civic-court-planes`. Two planted stone courts frame the avenue from the si
 
 ### Civic court planes
 Add `&civic-cloud-ceiling`. A layered cloud ceiling and separated aerial depth replace the original flat painted sky, without adding a draw call or changing native routes.
+
+### Civic court planes
+Add `&civic-gatehouse-lantern-roofs`. Two open copper roof lanterns rest on checked bearings without changing the original decks, doors or walking route.
