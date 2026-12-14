@@ -3270,3 +3270,8 @@ below the original roof crossing. Nothing on the playable deck moves.
 Add `&junction-bridge-trusses` for the 20.41 m under-deck timber span,
 weathered original cedar planks and six stationary lanterns. All original
 plank collision, crossing elevation and rope boundaries are unchanged.
+
+### Junction reservoir apron
+Add `&junction-reservoir-apron` for weathered masonry at the base
+of the reservoir, curving catch drains and a moss-to-grass transition.
+The original ground geometry and crossing route remain unchanged.

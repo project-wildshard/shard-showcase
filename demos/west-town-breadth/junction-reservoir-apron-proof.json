@@ -1,0 +1,51 @@
+{
+  "geometry": {
+    "sceneryOnly": true,
+    "originalGroundSurface": "WIP_precinct_ground",
+    "groundGeometryUntouched": true,
+    "footprintXZ": [
+      -243,
+      -134,
+      -184,
+      -71
+    ],
+    "radialSettsBand": [
+      16.15,
+      24.5
+    ],
+    "reservoirRadius": 16,
+    "addedMeshes": 0
+  },
+  "browser": {
+    "sceneryOnly": true,
+    "originalGroundSurface": "WIP_precinct_ground",
+    "groundGeometryUntouched": true,
+    "footprintXZ": [
+      -243,
+      -134,
+      -184,
+      -71
+    ],
+    "radialSettsBand": [
+      16.15,
+      24.5
+    ],
+    "reservoirRadius": 16,
+    "addedMeshes": 0
+  },
+  "routeSamples": 1929,
+  "frames": {
+    "before-junction-reservoir-apron-south-service-way.png": "24eed3bfbf41b03b47241accd3608a0c733def36b532ad1285c890e9e3a54c4c",
+    "after-junction-reservoir-apron-south-service-way.png": "a69c074b83c0ac0abef4ff5870dd6a1125090c1a2029438abec28414d7f273f4",
+    "before-junction-reservoir-apron-west-apron.png": "813d3cabaa0a47f99e1e59eed8d071cee1fa64b9dbe446815e0a71450c2e4781",
+    "after-junction-reservoir-apron-west-apron.png": "f224fe24058e87e26620d0f7bdbf832dbd40687033d74f2028ef2766062f4b88",
+    "before-junction-reservoir-apron-reservoir-overlook.png": "321500d5afb5639328014395615937991de8172743ec34b4e2c5b2bda788d9b4",
+    "after-junction-reservoir-apron-reservoir-overlook.png": "11288e5813623ffe1dd6f29741b199cc46a4f9a1c330148d091287c376a7a980"
+  },
+  "comparison": "Same camera and original geometry; only the finish on the untouched native reservoir ground is toggled.",
+  "changedPixelsOverThreeRGB": {
+    "south-service-way": 244028,
+    "west-apron": 257985,
+    "reservoir-overlook": 207566
+  }
+}
