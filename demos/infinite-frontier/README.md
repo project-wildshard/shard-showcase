@@ -743,3 +743,14 @@ change the water height or navigation.
 ```sh
 node demos/infinite-frontier/capture-frontier-water-mirrors.mjs LOCAL_REVIEW_URL OUTPUT_DIR
 ```
+
+## Glacial powder beds
+
+Highfold and Whitecrown have wind-shaped snow that thins on exposed
+faces and around the heated mineral pools. The powder is shaded in
+world coordinates, without a second terrain surface or collision change.
+Compare the same view with `powder=legacy`.
+
+```sh
+node demos/infinite-frontier/capture-frontier-glacial-powder.mjs LOCAL_REVIEW_URL OUTPUT_DIR
+```

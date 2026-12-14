@@ -1,3 +1,4 @@
+import {coatFrontierGlacialPowder} from './frontier-glacial-powder.mjs';
 import {makeFrontierWaterMirror} from './frontier-water-mirror.mjs';
 import {canopyRouteStart,canopyBlindVista,canopyFloor,canopyAllowed,nearCanopyBlind} from './reedwater-canopy-route.mjs';
 import {buildCanopyWalk} from './reedwater-canopy-walk.mjs';
@@ -138,6 +139,7 @@ const material=new T.MeshStandardMaterial({vertexColors:true,roughness:.93});
 coatRainwoodTrail(terrainIcePortals(coatFrontierLithology(material,offset)));
 if(new URLSearchParams(location.search).get("sand")!=="legacy")coatDesertWind(material);
 coatDuneCaravan(material);coatOchreFold(material);if(new URLSearchParams(location.search).get("siltFloor")!=="legacy")coatSiltworksFloor(material);
+if(new URLSearchParams(location.search).get("powder")!=="legacy")coatFrontierGlacialPowder(material);
 const frost=new T.Color('#b5c0bd'),ochre=new T.Color('#a26e44'),moss=new T.Color('#3d694d');
 const macroTones=[['#737857','#575b62','#b8cad1'],['#bd8d50','#b1734c','#cca17c'],['#466346','#527556','#809379'],['#605c4d','#535056','#89817c']].map(a=>a.map(p=>new T.Color(p)));
 const lakeLoam=new T.Color('#526b44'),lakeSand=new T.Color('#9a8357'),lakeWet=new T.Color('#62634e');
