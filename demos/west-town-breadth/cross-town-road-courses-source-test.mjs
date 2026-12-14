@@ -1,0 +1,14 @@
+import assert from 'node:assert/strict';
+import {readFile} from 'node:fs/promises';
+import * as T from 'three';
+import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
+import {dressCrossTownRoadCourses} from './cross-town-road-courses.mjs';
+globalThis.self??=globalThis;
+globalThis.createImageBitmap??=(async()=>({width:1,height:1,close(){}}));
+globalThis.ProgressEvent??=class ProgressEvent{constructor(kind,v){this.type=kind;Object.assign(this,v);}};
+const glb=await readFile(new URL('../baseline/range-landscape-WIP.glb',import.meta.url));
+const loaded=await new GLTFLoader().parseAsync(glb.buffer.slice(glb.byteOffset,glb.byteOffset+glb.byteLength),'');
+const scene=new T.Scene();scene.add(loaded.scene);
+const t=dressCrossTownRoadCourses(scene,{route:{length:142,samples:693}});
+assert(t.receipt.materialBatches>=4&&t.receipt.additionalDraws===0);
+console.log(JSON.stringify(t.receipt));

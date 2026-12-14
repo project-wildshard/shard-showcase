@@ -1,3 +1,4 @@
+import {dressCrossTownRoadCourses} from "./cross-town-road-courses.mjs";
 import {buildCrossTownGalleryRoofs} from "./cross-town-gallery-roofs.mjs";
 import {repairWestStreetSurfaces} from "./west-street-weathered-surfaces.mjs";
 import {fitGreenStreet} from "./north-south-green-street.mjs";
@@ -2462,6 +2463,12 @@ if(crossTownGalleryRoofs)window.crossTownGalleryReview=(t,on)=>{
  crossTownGalleryRoofs.toggle(on);
  const frame=window.northSouthGreenStreetReview(t,true);
  return {...frame,galleries:crossTownGalleryRoofs.receipt};
+};
+const crossTownRoadCourses=northSouthGreenStreet&&opt.has('cross-town-road-courses')?dressCrossTownRoadCourses(scene,northSouthGreenStreet.receipt):null;
+if(crossTownRoadCourses)window.crossTownRoadCourseReview=(t,on)=>{
+ crossTownRoadCourses.toggle(on);
+ const frame=window.northSouthGreenStreetReview(t,true);
+ return {...frame,course:crossTownRoadCourses.receipt};
 };
 if(northSouthGreenStreet){
  window.northSouthGreenStreetReview=(t,on)=>{

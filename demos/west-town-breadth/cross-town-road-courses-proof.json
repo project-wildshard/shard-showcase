@@ -1,0 +1,112 @@
+{
+  "preview": "cross-town-sky-galleries",
+  "key": "course",
+  "steps": [
+    0.055,
+    0.093,
+    0.149,
+    0.63,
+    0.69,
+    0.735
+  ],
+  "receipt": {
+    "visualFootprint": {
+      "west": -99.25,
+      "east": -90.75,
+      "north": -65,
+      "south": 70
+    },
+    "retainedRail": {
+      "key": "moversPark",
+      "length": 142,
+      "samples": 693,
+      "supportRange": [
+        0.012000000104308017,
+        0.09000000357627869
+      ],
+      "missing": 0
+    },
+    "materialBatches": 21,
+    "materialFamilies": 21,
+    "roadParts": [
+      "R02_source_cross_lane_north_fragment",
+      "MOVERS_|_gate-to-start_gravel_threshold",
+      "ZIP_|_Main_Street_measured_section",
+      "source_ground_plane_and_added_circulation",
+      "source_ground_plane_and_added_circulation_2",
+      "source_ground_plane_and_added_circulation_3",
+      "source_ground_plane_and_added_circulation_4",
+      "zone_paving_precise_footprint_and_Park_Gate_route_1",
+      "Layered broadleaf canopy and low verge herbs",
+      "Rebuilt block road",
+      "Rebuilt block limestone",
+      "Rebuilt block oak",
+      "Rebuilt block iron",
+      "Rebuilt block bed",
+      "Rebuilt block plaster"
+    ],
+    "zones": [
+      "Movers wheel-worn limestone",
+      "upper town saddle",
+      "Dyers wet bluestone and rainline"
+    ],
+    "projectedRelief": true,
+    "originalGeometry": true,
+    "additionalDraws": 0,
+    "additionalColliders": 0
+  },
+  "noConsoleErrors": true,
+  "nativeFrames": {
+    "width": 760,
+    "height": 428,
+    "selection": [
+      0,
+      3
+    ],
+    "sameCameraAndOriginalFloor": true,
+    "stats": [
+      {
+        "index": 0,
+        "pixelsOver8": 21658,
+        "meanRGBDelta": 1.123,
+        "lumaBefore": 87.29,
+        "lumaAfter": 87.57
+      },
+      {
+        "index": 1,
+        "pixelsOver8": 17648,
+        "meanRGBDelta": 1.068,
+        "lumaBefore": 102.33,
+        "lumaAfter": 102.38
+      },
+      {
+        "index": 2,
+        "pixelsOver8": 17815,
+        "meanRGBDelta": 1.078,
+        "lumaBefore": 93.44,
+        "lumaAfter": 93.44
+      },
+      {
+        "index": 3,
+        "pixelsOver8": 19099,
+        "meanRGBDelta": 1.265,
+        "lumaBefore": 99.17,
+        "lumaAfter": 98.47
+      },
+      {
+        "index": 4,
+        "pixelsOver8": 18549,
+        "meanRGBDelta": 1.225,
+        "lumaBefore": 94.32,
+        "lumaAfter": 93.63
+      },
+      {
+        "index": 5,
+        "pixelsOver8": 17343,
+        "meanRGBDelta": 1.139,
+        "lumaBefore": 87.08,
+        "lumaAfter": 86.57
+      }
+    ]
+  }
+}

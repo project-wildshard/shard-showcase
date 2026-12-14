@@ -20,7 +20,8 @@ const range=[
 const games=['arrival-play','watercourt-play','review-controls','animate-ward'];
 export function resolveWildshardWorkingDistricts(search){
  const o=new URLSearchParams(search),choice=o.get('preset');
- if(choice==='green-street-towns'||choice==='cross-town-sky-galleries'){
+ if(choice==='green-street-towns'||choice==='cross-town-sky-galleries'||choice==='cross-town-signed-road'){
+  if(choice==='cross-town-signed-road')o.set('cross-town-road-courses','');
   if(choice==='cross-town-sky-galleries')o.set('cross-town-gallery-roofs','');
   for(const [k,v] of [['batch','west-envelopes'],['block-study','town-walk']]){
    if(o.has(k)&&o.get(k)!==v)throw Error('The green street retains the signed town route');
