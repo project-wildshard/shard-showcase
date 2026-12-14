@@ -1365,3 +1365,11 @@ Low wedges of pale rock follow the foot of the chalk walls. This replaces the ge
 ```sh
 node demos/infinite-frontier/capture-ivory-talus.mjs LOCAL_REVIEW_URL OUTPUT_DIR
 ```
+
+## East Spit beacon
+
+A 28.78 m masonry tower marks the landing above the east ramp. Its bronze lantern rotates and lights the shoreline at blue hour. The skiff and walking routes remain open.
+
+```sh
+node demos/infinite-frontier/capture-saltglass-east-beacon.mjs LOCAL_REVIEW_URL OUTPUT_DIR
+```
