@@ -313,3 +313,18 @@ that browser. The new map icon is a bearing, not a travel shortcut.
 node demos/infinite-frontier/blackglass-cairn-watch-test.mjs
 node demos/infinite-frontier/capture-blackglass-cairn-watch.mjs LOCAL_REVIEW_URL OUTPUT_DIR
 ```
+
+
+## Reedwater's wading cranes
+
+A flock of nine procedural cranes roosts just off the rookery
+boardwalk. Approaching on foot sets off a staggered takeoff; the
+birds use a continuous path and independently articulated wings,
+necks and legs. Use `?entry=reedwater-birdwatch` to start on the
+boardwalk just outside their flight radius. These are reactive
+wildlife, not combat enemies or a recorded scene.
+
+```sh
+node demos/infinite-frontier/reedwater-flight-test.mjs
+node demos/infinite-frontier/capture-reedwater-flock.mjs LOCAL_REVIEW_URL OUTPUT_DIR
+```
