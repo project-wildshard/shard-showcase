@@ -1,0 +1,62 @@
+{
+  "browser": {
+    "shardbreak-watershed": {
+      "signed": 1929,
+      "missing": 0,
+      "active": [
+        "shardbreakEastRoadReveal",
+        "eastIronwash",
+        "eastContinuousWatershed"
+      ],
+      "interactive": false
+    },
+    "north-stable-workgrounds": {
+      "signed": 1929,
+      "missing": 0,
+      "active": [
+        "stableCurtainFrontages",
+        "stableWorkingLane"
+      ],
+      "interactive": true
+    },
+    "north-oval-workgrounds": {
+      "signed": 1929,
+      "missing": 0,
+      "active": [
+        "northOvalInfield",
+        "northOvalClearGround",
+        "northOvalTurfAndHardwood"
+      ],
+      "interactive": false
+    },
+    "park-nursery-walk": {
+      "signed": 1929,
+      "missing": 0,
+      "active": [
+        "parkGardenThroughWalk",
+        "parkOrchardProcession"
+      ],
+      "interactive": false
+    },
+    "west-junction": {
+      "signed": 1929,
+      "missing": 0,
+      "active": [
+        "westJunctionApproach",
+        "westJunctionCollectors",
+        "westJunctionLiftWorks"
+      ],
+      "interactive": false
+    }
+  },
+  "native": {
+    "districts": [
+      "shardbreak-watershed",
+      "north-stable-workgrounds",
+      "north-oval-workgrounds",
+      "park-nursery-walk",
+      "west-junction"
+    ],
+    "originalManualFlagsUntouched": true
+  }
+}

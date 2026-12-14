@@ -1,3 +1,4 @@
+import {resolveWildshardWorkingDistricts} from "./wildshard-working-district-presets.mjs";
 import {buildSweptNorthMeadow} from "./north-oval-swept-meadow.mjs";
 import {clearNorthOvalWorkingSightlines} from "./north-oval-clear-working-sightlines.mjs";
 import {refineNorthOvalTurfAndHardwood} from "./north-oval-turf-and-hardwood.mjs";
@@ -366,7 +367,7 @@ const floorY=(x,z)=>{
  return ray.intersectObjects(floor,false)[0]?.point.y??null;
 };
 const b0=new T.Box3().setFromObject(base,true);
-const opt=resolveNorthOvalWorkgroundsPreset(resolveShardbreakRidgePreset(resolveWestJunctionPreset(await resolveParkGroundsPreset(await resolveStableBreadthPreset(await resolveCivicPlayablePreset(location.search))))));
+const opt=resolveNorthOvalWorkgroundsPreset(resolveShardbreakRidgePreset(resolveWestJunctionPreset(await resolveParkGroundsPreset(await resolveStableBreadthPreset(await resolveCivicPlayablePreset(resolveWildshardWorkingDistricts(location.search)))))));
 if([CIVIC_WATERCOURSE_PRESET,STABLE_BREADTH_PRESET,PARK_GROUNDS_PRESET].includes(opt.get("preset"))){
  const touchFit=document.createElement("style");
  touchFit.textContent=`
