@@ -3369,3 +3369,8 @@ Native footings, path widths, collision and original furnace meshes stay.
 Add `&park-propagation-beds` with `&park-conservatory`. The original
 ninety pots are densely planted on the original raised benches.
 The conservatory frame, doorways and native meadow remain fixed.
+
+### Park outdoor nursery rows
+Add `&park-nursery-garden-rows` with `&park-conservatory`.
+Open raised furrows and dense cuttings fill the spare apron beside
+the glasshouse without moving original paths, doors, or ground.

@@ -1,0 +1,36 @@
+{
+  "geometry": {
+    "sceneryOnly": true,
+    "nativeMeadowUnchanged": true,
+    "originalGlasshouseUntouched": true,
+    "nurseryRows": 4,
+    "groundedStarts": 128,
+    "groundSupportSamples": 3080,
+    "originalDoorwayUnchanged": true,
+    "addedColliders": 0,
+    "drawBatches": 2
+  },
+  "browser": {
+    "sceneryOnly": true,
+    "nativeMeadowUnchanged": true,
+    "originalGlasshouseUntouched": true,
+    "nurseryRows": 4,
+    "groundedStarts": 128,
+    "groundSupportSamples": 3080,
+    "originalDoorwayUnchanged": true,
+    "addedColliders": 0,
+    "drawBatches": 2
+  },
+  "routeSamples": 1929,
+  "frames": {
+    "before-park-nursery-garden-rows-garden-row-walk.png": "12e724175ded565f931b395b10f782f5e3c489344b5bb1771934eded6fcf31ff",
+    "after-park-nursery-garden-rows-garden-row-walk.png": "2f38fd9909286225d829a7c51d21451906a5731ecbc88ba7d9d6816e85563837",
+    "before-park-nursery-garden-rows-nursery-wide.png": "df01779a446fc52d7bfd4ea97694fb3208258543d3be9bd05725778ce717838f",
+    "after-park-nursery-garden-rows-nursery-wide.png": "95027113c8f7df0962c67f353a817c1bb0619a086b2aec4bf2d81719d4af95e7"
+  },
+  "comparison": "Same camera and original geometry; only the new supported outdoor garden rows are toggled.",
+  "changedPixelsOverThreeRGB": {
+    "garden-row-walk": 17465,
+    "nursery-wide": 4116
+  }
+}
