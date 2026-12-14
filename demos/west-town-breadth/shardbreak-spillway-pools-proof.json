@@ -1,0 +1,69 @@
+{
+  "basins": {
+    "basins": [
+      {
+        "name": "north",
+        "level": 1.577,
+        "foot": [
+          95.226,
+          0.24,
+          -38.023
+        ],
+        "retainedWetSamples": 423,
+        "signedRoadReserve": 36.721,
+        "sourceElevation": [
+          0.812,
+          1.49
+        ],
+        "visibleWetAreaApproxM2": 74.2
+      },
+      {
+        "name": "south",
+        "level": 0.358,
+        "foot": [
+          100.622,
+          0.24,
+          21.13
+        ],
+        "retainedWetSamples": 502,
+        "signedRoadReserve": 12.838,
+        "sourceElevation": [
+          -0.053,
+          0.272
+        ],
+        "visibleWetAreaApproxM2": 74.4
+      }
+    ],
+    "nativeFloorSamples": 2450,
+    "nativeRiverGeometryChanged": false,
+    "virtualSkyResponse": true,
+    "physicalDrainageSimulation": false,
+    "collidersChanged": 0,
+    "drawCalls": 2
+  },
+  "consoleErrors": [],
+  "viewport": [
+    760,
+    428
+  ],
+  "staticCameraMotionDeltaSeconds": 0.81,
+  "matchedFloorWater": {
+    "north": {
+      "waterChangeOver8": 7878,
+      "combinedWaterAndSprayMotionOver8": 913
+    },
+    "south": {
+      "waterChangeOver8": 10644,
+      "combinedWaterAndSprayMotionOver8": 629
+    },
+    "threshold": {
+      "waterChangeOver8": 7048,
+      "combinedWaterAndSprayMotionOver8": 1244
+    },
+    "overlook": {
+      "waterChangeOver8": 5024,
+      "combinedWaterAndSprayMotionOver8": 1314
+    }
+  },
+  "sceneEffect": "Scenic receiving surfaces. No hydrology simulation, floor changes or collision changes."
+}

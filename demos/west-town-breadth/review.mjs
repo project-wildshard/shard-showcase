@@ -146,6 +146,7 @@ import {buildNorthernRidgeFirSprays} from "./northern-ridge-fir-sprays.mjs";
 import {buildShardbreakRunnelPlants} from "./shardbreak-runnel-plants.mjs";
 import {buildShardbreakEscarpmentRelief} from "./shardbreak-escarpment-relief.mjs";
 import {buildBraidedWeirChannel} from "./braided-weir-channel.mjs";
+import {stageShardbreakSpillwayPools} from "./shardbreak-spillway-pools.mjs";
 import {addShardbreakSpillwayAir} from "./shardbreak-spillway-air.mjs";
 import {buildShardbreakSpillAprons} from "./shardbreak-spill-aprons.mjs";
 import {buildWestJunctionSedges} from "./west-junction-sedges.mjs";
@@ -2065,11 +2066,22 @@ if(shardbreakPortalFinish)window.shardbreakPortalFinishReview=(id,on)=>{
  if(!p)throw Error("Unknown Shardbreak stone chamber view "+id);
  return {...wardView(id,p,[back,4.15,.43],63),finish:shardbreakPortalFinish.receipt};
 };
+const shardbreakSpillwayPools=civicEastApproach&&eastProof&&opt.has("shardbreak-spillway-pools")?
+ stageShardbreakSpillwayPools(scene,eastProof.sampleEast):null;
+if(shardbreakSpillwayPools)window.shardbreakSpillwayPoolsReview=(shot,on,phase=2.25)=>{
+ shardbreakSpillwayPools.toggle(on);shardbreakSpillwayPools.time(phase);
+ shardbreakSpillwayAir?.time(phase);
+ const cameras={north:[[82.45,6.96,-34.11],[94,2.42,-40.17]],south:[[83.11,5.8,25.81],[97,1.28,19.61]],
+  threshold:[[92.36,2.73,3.95],[103.57,3.5,20.31]],overlook:[[77,20,-8],[99.6,4.4,-10.69]]};
+ const aim=cameras[shot];if(!aim)throw Error("Unknown spillway basin view "+shot);
+ return {...wardView(shot,aim[0],aim[1],67),pools:shardbreakSpillwayPools.receipt};
+};
 const westShardbreakTour=civicEastApproach&&opt.has("west-to-shardbreak-prologue")?
  planWestToShardbreakPrologue(scene,floorY,civicEastApproach):null;
 if(westShardbreakTour)window.westToShardbreakTour=t=>{
  const frame=westShardbreakTour.shot(t);
  wardAwningWind?.time(t*57);
+ shardbreakSpillwayPools?.time(t*57);
  shardbreakSpillwayAir?.time(t*57);
  eastRoadWatercatchRunnels?.time(t*57);
  dynamicEastWater?.time(t*57);
@@ -2078,6 +2090,7 @@ if(westShardbreakTour)window.westToShardbreakTour=t=>{
 const shardbreakSpillwayAir=civicEastApproach&&cliffCistern&&opt.has("shardbreak-spillway-air")?addShardbreakSpillwayAir(scene):null;
 if(civicEastApproach)window.civicEastApproachReview=(t,clock=t*28)=>{
  shardbreakSpillwayAir?.time(clock);
+ shardbreakSpillwayPools?.time(clock);
  eastRoadWatercatchRunnels?.time(t*28);
  dynamicEastWater?.time(t*28);
  const frame=civicEastApproach.shot(t);
