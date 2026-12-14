@@ -1,0 +1,666 @@
+{
+  "visualArtCommit": "b2d12c6ddf81c9ac1f42685cfc04f96578dbd476",
+  "sameArtworkKeyboardPreviewCommit": "0d1a16eb7cfdc2382ce5ee3d16d6f3611509b51c",
+  "nativeDistinctFrames": 72,
+  "presentationFrames": 432,
+  "durationSeconds": 18,
+  "viewport": [
+    640,
+    360
+  ],
+  "routeMeters": 229.15,
+  "cameraFootageOnly": true,
+  "fileIsSeparateFromGit": true,
+  "sourceRawFrameChainSHA256": "a25c4021873c451d47680fd0982c538354c2d07f968a317ea555e91905da9aa9",
+  "verifiedFilmSHA256": "36afb1322321c1d29e24efe898bf1a62a18c17aefc6f0bc36de09ae5efaa1d84",
+  "routeSamples": [
+    {
+      "eye": [
+        -130.27,
+        1.7860000017285347,
+        0.21
+      ],
+      "chapter": "West Gate and trader road",
+      "span": 229.15
+    },
+    {
+      "eye": [
+        -127.04336187523784,
+        1.7860000017285347,
+        0.2075865994002175
+      ],
+      "chapter": "West Gate and trader road",
+      "span": 229.15
+    },
+    {
+      "eye": [
+        -123.81854948740852,
+        1.7860000017285347,
+        0.2129696520524369
+      ],
+      "chapter": "West Gate and trader road",
+      "span": 229.15
+    },
+    {
+      "eye": [
+        -120.59116638015917,
+        1.7860000017285347,
+        0.22454174713301356
+      ],
+      "chapter": "West Gate and trader road",
+      "span": 229.15
+    },
+    {
+      "eye": [
+        -117.3606013493593,
+        1.7860000017285347,
+        0.2392603645611028
+      ],
+      "chapter": "West Gate and trader road",
+      "span": 229.15
+    },
+    {
+      "eye": [
+        -114.13210111296314,
+        1.7860000017285347,
+        0.257001205788344
+      ],
+      "chapter": "West Gate and trader road",
+      "span": 229.15
+    },
+    {
+      "eye": [
+        -110.90121705261313,
+        1.7860000017285347,
+        0.27850177503424367
+      ],
+      "chapter": "West Gate and trader road",
+      "span": 229.15
+    },
+    {
+      "eye": [
+        -107.67821952747332,
+        1.7860000017285347,
+        0.30915654297553063
+      ],
+      "chapter": "West Gate and trader road",
+      "span": 229.15
+    },
+    {
+      "eye": [
+        -104.45106869133647,
+        1.7860000017285347,
+        0.3486184097349454
+      ],
+      "chapter": "West Gate and trader road",
+      "span": 229.15
+    },
+    {
+      "eye": [
+        -101.22398492839379,
+        1.7860000017285347,
+        0.38701625238609677
+      ],
+      "chapter": "West Gate and trader road",
+      "span": 229.15
+    },
+    {
+      "eye": [
+        -97.99670210606686,
+        1.7860000017285347,
+        0.41449704710933355
+      ],
+      "chapter": "West Gate and trader road",
+      "span": 229.15
+    },
+    {
+      "eye": [
+        -94.76935872800796,
+        1.7860000017285347,
+        0.4230548223133303
+      ],
+      "chapter": "West Gate and trader road",
+      "span": 229.15
+    },
+    {
+      "eye": [
+        -91.5417876463338,
+        1.7860000017285347,
+        0.4160064340237511
+      ],
+      "chapter": "West Gate and trader road",
+      "span": 229.15
+    },
+    {
+      "eye": [
+        -88.31428141470361,
+        1.7876762274670306,
+        0.40021501087929534
+      ],
+      "chapter": "Guild Street beneath the awnings",
+      "span": 229.15
+    },
+    {
+      "eye": [
+        -85.08676935881716,
+        1.7860000017285347,
+        0.3821417748330079
+      ],
+      "chapter": "Guild Street beneath the awnings",
+      "span": 229.15
+    },
+    {
+      "eye": [
+        -81.85935034844105,
+        1.7860000017285347,
+        0.36794630940011025
+      ],
+      "chapter": "Guild Street beneath the awnings",
+      "span": 229.15
+    },
+    {
+      "eye": [
+        -78.63198377668847,
+        1.7860000017285347,
+        0.35092186652360274
+      ],
+      "chapter": "Guild Street beneath the awnings",
+      "span": 229.15
+    },
+    {
+      "eye": [
+        -75.40481764586688,
+        1.7860000017285347,
+        0.3315067269569327
+      ],
+      "chapter": "Guild Street beneath the awnings",
+      "span": 229.15
+    },
+    {
+      "eye": [
+        -72.17760363112512,
+        1.7860000017285347,
+        0.3178381469465729
+      ],
+      "chapter": "Guild Street beneath the awnings",
+      "span": 229.15
+    },
+    {
+      "eye": [
+        -68.95095696327758,
+        1.7860000017285347,
+        0.3177369718249287
+      ],
+      "chapter": "Guild Street beneath the awnings",
+      "span": 229.15
+    },
+    {
+      "eye": [
+        -65.72417245271824,
+        1.7860000017285347,
+        0.3356570971602137
+      ],
+      "chapter": "Guild Street beneath the awnings",
+      "span": 229.15
+    },
+    {
+      "eye": [
+        -62.49527115691197,
+        1.7860000017285347,
+        0.36638313133363853
+      ],
+      "chapter": "Guild Street beneath the awnings",
+      "span": 229.15
+    },
+    {
+      "eye": [
+        -59.266934765211246,
+        1.7860000017285347,
+        0.40612085837109324
+      ],
+      "chapter": "Guild Street beneath the awnings",
+      "span": 229.15
+    },
+    {
+      "eye": [
+        -56.04043104196886,
+        1.798709659081637,
+        0.45271570623683965
+      ],
+      "chapter": "Guild Street beneath the awnings",
+      "span": 229.15
+    },
+    {
+      "eye": [
+        -52.79894954932283,
+        1.8200000035762787,
+        0.5048367224250538
+      ],
+      "chapter": "Guild Street beneath the awnings",
+      "span": 229.15
+    },
+    {
+      "eye": [
+        -49.585658803723405,
+        1.8200000035762787,
+        0.5412655034973832
+      ],
+      "chapter": "Around the Beacon Dial",
+      "span": 229.15
+    },
+    {
+      "eye": [
+        -46.35866054325124,
+        1.8200000035762787,
+        0.6041551926601388
+      ],
+      "chapter": "Around the Beacon Dial",
+      "span": 229.15
+    },
+    {
+      "eye": [
+        -43.134431206449435,
+        1.8200000035762787,
+        0.7110686083694577
+      ],
+      "chapter": "Around the Beacon Dial",
+      "span": 229.15
+    },
+    {
+      "eye": [
+        -40.05586209922164,
+        1.8200000035762787,
+        1.3735471860903454
+      ],
+      "chapter": "Around the Beacon Dial",
+      "span": 229.15
+    },
+    {
+      "eye": [
+        -38.38900305853829,
+        1.8200000035762787,
+        4.076235475347316
+      ],
+      "chapter": "Around the Beacon Dial",
+      "span": 229.15
+    },
+    {
+      "eye": [
+        -35.43145969578338,
+        1.8200000035762787,
+        5.305898245111361
+      ],
+      "chapter": "Around the Beacon Dial",
+      "span": 229.15
+    },
+    {
+      "eye": [
+        -32.221313689060075,
+        1.8200000035762787,
+        5.31142010865691
+      ],
+      "chapter": "Around the Beacon Dial",
+      "span": 229.15
+    },
+    {
+      "eye": [
+        -29.278070580396133,
+        1.8200000035762787,
+        4.041722164171283
+      ],
+      "chapter": "Around the Beacon Dial",
+      "span": 229.15
+    },
+    {
+      "eye": [
+        -26.89281833116549,
+        1.8200000035762787,
+        1.8847129352210459
+      ],
+      "chapter": "Around the Beacon Dial",
+      "span": 229.15
+    },
+    {
+      "eye": [
+        -24.345560152430643,
+        1.8200000035762787,
+        0.31979489766144525
+      ],
+      "chapter": "Leaving Civic Square",
+      "span": 229.15
+    },
+    {
+      "eye": [
+        -21.11940467688403,
+        1.8200000035762787,
+        0.22892825843197837
+      ],
+      "chapter": "Leaving Civic Square",
+      "span": 229.15
+    },
+    {
+      "eye": [
+        -17.892976010103443,
+        1.8200000035762787,
+        0.1479598482447756
+      ],
+      "chapter": "Leaving Civic Square",
+      "span": 229.15
+    },
+    {
+      "eye": [
+        -14.666087472031162,
+        1.8120000022649765,
+        0.09104241282931953
+      ],
+      "chapter": "Leaving Civic Square",
+      "span": 229.15
+    },
+    {
+      "eye": [
+        -11.439026558446926,
+        1.8120000022649765,
+        0.041651974087614535
+      ],
+      "chapter": "Leaving Civic Square",
+      "span": 229.15
+    },
+    {
+      "eye": [
+        -8.213244923499632,
+        1.8120000022649765,
+        0.12335575540540067
+      ],
+      "chapter": "Through the East Gate",
+      "span": 229.15
+    },
+    {
+      "eye": [
+        -5.005899853978115,
+        1.73,
+        0.4763714836287144
+      ],
+      "chapter": "Through the East Gate",
+      "span": 229.15
+    },
+    {
+      "eye": [
+        -1.7967657030357245,
+        1.73,
+        0.8147670628916144
+      ],
+      "chapter": "Through the East Gate",
+      "span": 229.15
+    },
+    {
+      "eye": [
+        1.422299513638374,
+        1.73,
+        1.047273445595886
+      ],
+      "chapter": "Through the East Gate",
+      "span": 229.15
+    },
+    {
+      "eye": [
+        4.6447774765501615,
+        1.7287311850292142,
+        1.2242809213913213
+      ],
+      "chapter": "Through the East Gate",
+      "span": 229.15
+    },
+    {
+      "eye": [
+        7.869653178751498,
+        1.726721641705297,
+        1.3478518985961327
+      ],
+      "chapter": "East Gate",
+      "span": 229.15
+    },
+    {
+      "eye": [
+        11.096215895382723,
+        1.7254479373285045,
+        1.2749307479994652
+      ],
+      "chapter": "East Gate",
+      "span": 229.15
+    },
+    {
+      "eye": [
+        14.322775734085944,
+        1.721023011571428,
+        1.2007271860332902
+      ],
+      "chapter": "East Gate",
+      "span": 229.15
+    },
+    {
+      "eye": [
+        17.54895817865876,
+        1.7124375996346226,
+        1.1115506387609138
+      ],
+      "chapter": "East Gate",
+      "span": 229.15
+    },
+    {
+      "eye": [
+        20.77457479479358,
+        1.7071218813775082,
+        1.004321552095636
+      ],
+      "chapter": "Road past the forge terraces",
+      "span": 229.15
+    },
+    {
+      "eye": [
+        23.999805973379,
+        1.7099548065850638,
+        0.8865679955461908
+      ],
+      "chapter": "Road past the forge terraces",
+      "span": 229.15
+    },
+    {
+      "eye": [
+        27.224964635703085,
+        1.7183362186719067,
+        0.7654265736693574
+      ],
+      "chapter": "Road past the forge terraces",
+      "span": 229.15
+    },
+    {
+      "eye": [
+        30.448945334883003,
+        1.7245733681880133,
+        0.6164378611822361
+      ],
+      "chapter": "Road past the forge terraces",
+      "span": 229.15
+    },
+    {
+      "eye": [
+        33.67173047769443,
+        1.722941583918957,
+        0.4438702695794774
+      ],
+      "chapter": "Road past the forge terraces",
+      "span": 229.15
+    },
+    {
+      "eye": [
+        36.895865507953275,
+        1.714938573817562,
+        0.2975591166064583
+      ],
+      "chapter": "Sightline into the aqueduct",
+      "span": 229.15
+    },
+    {
+      "eye": [
+        40.122537786473714,
+        1.7079097769241918,
+        0.22834132557037318
+      ],
+      "chapter": "Sightline into the aqueduct",
+      "span": 229.15
+    },
+    {
+      "eye": [
+        43.34879484986113,
+        1.7083064657542135,
+        0.29647085995018396
+      ],
+      "chapter": "Sightline into the aqueduct",
+      "span": 229.15
+    },
+    {
+      "eye": [
+        46.57072898600095,
+        1.7157645456005117,
+        0.4824587008409644
+      ],
+      "chapter": "Sightline into the aqueduct",
+      "span": 229.15
+    },
+    {
+      "eye": [
+        49.790153618112804,
+        1.7234387332290206,
+        0.7100857032494567
+      ],
+      "chapter": "East Ironwash and the valley",
+      "span": 229.15
+    },
+    {
+      "eye": [
+        53.01226716613362,
+        1.7242853942202718,
+        0.8950327982643767
+      ],
+      "chapter": "East Ironwash and the valley",
+      "span": 229.15
+    },
+    {
+      "eye": [
+        56.23506687009234,
+        1.7175274338786097,
+        1.0656800825526922
+      ],
+      "chapter": "East Ironwash and the valley",
+      "span": 229.15
+    },
+    {
+      "eye": [
+        59.459767008814936,
+        1.709367541579399,
+        1.19450187066949
+      ],
+      "chapter": "East Ironwash and the valley",
+      "span": 229.15
+    },
+    {
+      "eye": [
+        62.6868991608791,
+        1.707295148261799,
+        1.2102550182754908
+      ],
+      "chapter": "Under Braided Weir",
+      "span": 229.15
+    },
+    {
+      "eye": [
+        65.91282897765021,
+        1.7132123680790101,
+        1.1147921018793139
+      ],
+      "chapter": "Under Braided Weir",
+      "span": 229.15
+    },
+    {
+      "eye": [
+        69.13705229260795,
+        1.7216881723424455,
+        0.9703592932086427
+      ],
+      "chapter": "Under Braided Weir",
+      "span": 229.15
+    },
+    {
+      "eye": [
+        72.3606816083082,
+        1.7249431752027367,
+        0.8317999824561182
+      ],
+      "chapter": "Waterkeepers\u2019 steps above the road",
+      "span": 229.15
+    },
+    {
+      "eye": [
+        75.58588404540299,
+        1.7199898226291461,
+        0.6928694504387257
+      ],
+      "chapter": "Waterkeepers\u2019 steps above the road",
+      "span": 229.15
+    },
+    {
+      "eye": [
+        78.80976066655697,
+        1.7113744726686768,
+        0.541298251869795
+      ],
+      "chapter": "Waterkeepers\u2019 steps above the road",
+      "span": 229.15
+    },
+    {
+      "eye": [
+        82.03504005883441,
+        1.7070045910303882,
+        0.42405470096101183
+      ],
+      "chapter": "Waterkeepers\u2019 steps above the road",
+      "span": 229.15
+    },
+    {
+      "eye": [
+        85.26212981871596,
+        1.7108910059877618,
+        0.39044414560802726
+      ],
+      "chapter": "Below the cliff galleries",
+      "span": 229.15
+    },
+    {
+      "eye": [
+        88.4888376390773,
+        1.7194666316826963,
+        0.45314977833232317
+      ],
+      "chapter": "Below the cliff galleries",
+      "span": 229.15
+    },
+    {
+      "eye": [
+        91.7143081956803,
+        1.7248604627088455,
+        0.5648477064325811
+      ],
+      "chapter": "Below the cliff galleries",
+      "span": 229.15
+    },
+    {
+      "eye": [
+        94.93999999999998,
+        1.7221218546843307,
+        0.6700000000000002
+      ],
+      "chapter": "Shardbreak Pass threshold",
+      "span": 229.15
+    }
+  ]
+}
