@@ -1,0 +1,55 @@
+{
+  "previewOnly": true,
+  "devicePerformanceUnmeasured": true,
+  "nativeRoute": {
+    "nativeFloorSamples": 1273,
+    "nativePlayerSteps": 1274,
+    "stalledSteps": 0,
+    "traveledMeters": 87.46,
+    "sluiceReach": true,
+    "notTeleported": true,
+    "starts": "Main Street",
+    "ends": "Pump House"
+  },
+  "signedSources": 1929,
+  "oneExistingDirectionalLight": {
+    "sourceDirectionalLightReused": true,
+    "stableWorldShadowOrigin": [
+      -57.5,
+      6.2,
+      14.9
+    ],
+    "sunDirection": [
+      -29,
+      36,
+      -40
+    ],
+    "shadowWorldSize": [
+      122,
+      101
+    ],
+    "shadowResolution": 3072,
+    "shaderPassesAdded": 0,
+    "collidersAdded": 0
+  },
+  "matchedNativeCanvasComparisons": [
+    {
+      "progress": 0.0,
+      "width": 740,
+      "height": 416,
+      "pixelsChangingMoreThan10Of255": 178163
+    },
+    {
+      "progress": 0.29,
+      "width": 740,
+      "height": 416,
+      "pixelsChangingMoreThan10Of255": 137126
+    },
+    {
+      "progress": 0.57,
+      "width": 740,
+      "height": 416,
+      "pixelsChangingMoreThan10Of255": 183391
+    }
+  ]
+}
