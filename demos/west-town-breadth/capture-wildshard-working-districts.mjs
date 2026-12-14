@@ -11,7 +11,7 @@ const rows=[
  ['north-oval-workgrounds',['northOvalInfield','northOvalClearGround','northOvalTurfAndHardwood','sweptNorthMeadow'],false],
  ['park-nursery-walk',['parkGardenThroughWalk','parkOrchardProcession','parkLivingNursery'],false],
  ['west-junction',['westJunctionApproach','westJunctionCollectors','westJunctionLiftWorks'],false],
- ['range-exercise-grounds',['rangeExercisePromenade','rangePromenadeLandscape','rangeCanopyBeds','rangeTerracedCommons'],false]
+ ['range-exercise-grounds',['rangeExercisePromenade','rangePromenadeLandscape','rangeCanopyBeds','rangeTerracedCommons','rangeWayfarerPavilions'],false]
 ];
 rows[0][1][0]='shardbreakEastRoadReveal';
 const result={};

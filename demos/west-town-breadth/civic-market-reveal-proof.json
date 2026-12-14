@@ -1,0 +1,70 @@
+{
+  "setup": "Headless Chromium canvas, stock native geometry; optional lighting, gardens and contact relief disabled during the baseline capture",
+  "previewOnly": true,
+  "artClient": "?preset=civic-market-reveal",
+  "nativeRoute": {
+    "nativeFloorSamples": 1273,
+    "nativePlayerSteps": 1274,
+    "stalledSteps": 0,
+    "traveledMeters": 87.46,
+    "sluiceReach": true,
+    "notTeleported": true,
+    "starts": "Main Street",
+    "ends": "Pump House"
+  },
+  "signedSources": 1929,
+  "missingSources": 0,
+  "eyelevelCaptureSamples": [
+    {
+      "progress": 0.0,
+      "width": 740,
+      "height": 416
+    },
+    {
+      "progress": 0.29,
+      "width": 740,
+      "height": 416
+    },
+    {
+      "progress": 0.57,
+      "width": 740,
+      "height": 416
+    },
+    {
+      "progress": 0.76,
+      "width": 740,
+      "height": 416
+    },
+    {
+      "progress": 1.0,
+      "width": 740,
+      "height": 416
+    }
+  ],
+  "roofLanterns": 3,
+  "dyedOverheadCanvases": 4,
+  "scenicSwifts": 13,
+  "interactiveGameplayControlsHiddenInStagedWalk": true,
+  "namedRangePreview": {
+    "signed": 1929,
+    "missing": 0,
+    "active": [
+      "rangeExercisePromenade",
+      "rangePromenadeLandscape",
+      "rangeCanopyBeds",
+      "rangeTerracedCommons",
+      "rangeWayfarerPavilions"
+    ],
+    "interactive": false
+  },
+  "eastWaterAlreadyChecked": {
+    "nativeWaterGeometryUnchanged": true,
+    "surfaces": 3,
+    "originalFalls": 2,
+    "originalPondSurfaces": 1,
+    "separatelyPacedFoamAndRipples": true,
+    "addedDraws": 0,
+    "addedColliders": 0
+  },
+  "terrainOrCollisionGeometryChanged": false
+}

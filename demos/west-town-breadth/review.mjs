@@ -383,6 +383,9 @@ const floorY=(x,z)=>{
 };
 const b0=new T.Box3().setFromObject(base,true);
 const opt=resolveNorthOvalWorkgroundsPreset(resolveShardbreakRidgePreset(resolveWestJunctionPreset(await resolveParkGroundsPreset(await resolveStableBreadthPreset(await resolveCivicPlayablePreset(resolveWildshardWorkingDistricts(location.search)))))));
+if(opt.has("civic-market-reveal")){
+ for(const flag of ["arrival-play","watercourt-play","stable-play","park-orchard-play","west-junction-play"])opt.delete(flag);
+}
 if([CIVIC_WATERCOURSE_PRESET,STABLE_BREADTH_PRESET,PARK_GROUNDS_PRESET].includes(opt.get("preset"))){
  const touchFit=document.createElement("style");
  touchFit.textContent=`
@@ -1656,6 +1659,7 @@ if(westCivicWatercourse)window.westCivicWatercourseReview=value=>{
  if(!Number.isFinite(t)||t<0||t>1)throw Error("Watercourse progress must be in [0,1]");
  const step=Math.round(t*(westCivicWatercourse.states.length-1)),phase=step*.025;
  workingWatercourt.setTime(phase);
+ wardAwningWind?.time(phase);civicRooflineSwifts?.time(phase);
  const wheel=scene.getObjectByName("Turning cast-bronze pump flywheel");
  if(wheel)wheel.rotation.x=phase*1.55;
  const {eye,aim,fov}=westCivicWatercourse.camera(step);
@@ -2081,7 +2085,19 @@ if(joinedWalk&&opt.has('stable-play')&&stableFieldCommons&&harvestTerraces){
  const player=mountWatercourtWalk({floorY,experience,render:(eye,aim)=>wardView("north-stable-play",eye,aim,65)});
  window.stablePlayer=player;window.stableTrackProof=()=>experience.proof;
  wardView("north-stable-play",[-37.61,1.74,-112.7],[-34.91,2.62,-94.0],65);
-}else if(rangeExercisePromenade)window.rangeExercisePromenade(0);
+}else if(westCivicWatercourse&&opt.has("civic-market-reveal")){
+ window.westCivicWatercourseReview(0);
+ if(opt.has("autoplay-reveal")){
+  const t0=performance.now();
+  const play=now=>{
+   const t=Math.min(1,(now-t0)/19000);
+   window.westCivicWatercourseReview(t);
+   if(t<1)requestAnimationFrame(play);
+  };
+  requestAnimationFrame(play);
+ }
+}
+else if(rangeExercisePromenade)window.rangeExercisePromenade(0);
 else if(parkGardenThroughWalk)window.parkGardenThroughWalk(0);
 else if(joinedWalk&&opt.has('park-orchard-play')&&parkOrchardProcession){
  const experience=parkOrchardProcession.experience;

@@ -4,7 +4,7 @@ const watershed=[
  'shardbreak-rock-pocket-woodland','east-valley-continuous-watershed',
  'shardbreak-keeper-switchbacks','east-ironwash-settling-pools',
  'shardbreak-east-road-reveal','shardbreak-wide-composition-light','shardbreak-layered-valley-air',
- 'east-grown-forest-floor','shardbreak-weathered-cliff-outcrop'
+ 'east-grown-forest-floor','shardbreak-weathered-cliff-outcrop','shardbreak-water-motion'
 ];
 const stable=[
  'ward-morning','main-street','town-infinite-sky','basin-wide-weather-sky','west-ridge-horizon','west-tower-crown',
@@ -15,12 +15,15 @@ const stable=[
 const range=[
  'ward-morning','main-street','town-infinite-sky','basin-wide-weather-sky','range-berm','range-chalk-coppice',
  'range-coppice-skyline','range-garden-seats','range-berm-erosion','range-meadow-islands','range-exercise-promenade',
- 'range-promenade-landscape','range-native-shrub-canopies','range-terraced-commons'
+ 'range-promenade-landscape','range-native-shrub-canopies','range-terraced-commons','range-wayfarer-pavilions'
 ];
 const games=['arrival-play','watercourt-play','review-controls','animate-ward'];
 export function resolveWildshardWorkingDistricts(search){
  const o=new URLSearchParams(search),choice=o.get('preset');
- if(choice==='shardbreak-watershed'){
+ if(choice==='civic-market-reveal'){
+  o.set('preset','civic-watercourse');
+  for(const flag of ['civic-market-reveal','market-street-sails','ward-awning-wind','main-street-roof-lanterns','main-street-loom-palette','civic-avenue-materials','civic-roofline-swifts'])o.set(flag,'');
+ }else if(choice==='shardbreak-watershed'){
   o.set('preset','shardbreak-ridge');
   for(const k of watershed)o.set(k,'');
  }else if(choice==='park-nursery-walk'){
