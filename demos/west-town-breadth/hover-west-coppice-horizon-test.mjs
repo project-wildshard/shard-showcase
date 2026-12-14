@@ -1,0 +1,18 @@
+import assert from 'node:assert/strict';
+import * as T from 'three';
+import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
+import {readFile} from 'node:fs/promises';
+import {buildHoverWestCoppiceHorizon} from './hover-west-coppice-horizon.mjs';
+globalThis.self=globalThis;
+const p=process.argv[2]??new URL('../baseline/range-landscape-WIP.glb',import.meta.url);
+const b=await readFile(p),g=(await new GLTFLoader().register(()=>({name:'native bake',loadTexture:()=>Promise.resolve(new T.Texture())})).parseAsync(b.buffer.slice(b.byteOffset,b.byteOffset+b.byteLength),'')).scene;
+const scene=new T.Scene();scene.add(g);scene.updateMatrixWorld(true);
+const base=[];
+g.traverse(o=>{if(o.isMesh&&/HOVER|quarter_pipe|launch_wall|funbox|paving_precise/.test(o.name+' '+o.parent?.name))base.push([o,o.geometry,o.material]);});
+const r=buildHoverWestCoppiceHorizon(scene,g),q=r.receipt;
+assert(q.plantedTrees>=60&&q.groveCrownClusters>1900&&q.originalGroundSamples>=1500&&q.nativeFloorPreserved&&q.closestCourseReserve>=.4&&q.addedColliders===0);
+assert(q.signedEnvelope[0]>-247&&q.signedEnvelope[1]<-234&&base.length>=60);
+assert(base.every(([o,g,m])=>o.geometry===g&&o.material===m));
+assert.equal(r.root.children.length,4);
+r.toggle(false);assert(!r.root.visible);r.toggle(true);assert(r.root.visible);
+console.log(JSON.stringify(q));

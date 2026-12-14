@@ -1,3 +1,4 @@
+import {buildHoverWestCoppiceHorizon} from "./hover-west-coppice-horizon.mjs";
 import {buildRangeSpringCourtApproach} from "./range-spring-court-approach.mjs";
 import {buildRangeSpringCourt} from "./range-spring-court.mjs";
 import {makeNativeFloorGrid} from "./native-floor-grid.mjs";
@@ -2399,6 +2400,17 @@ if(rangeSpringCourtApproach&&hoverYardSurface&&hoverYardEastWorklanes&&hoverYard
   return {...frame,courts:hoverYardSpectatorCourts.receipt,lanes:hoverYardEastWorklanes.receipt,
    ridingFloor:hoverYardSurface.receipt,mainSpringRemains:true};
  };
+const hoverWestCoppice=rangeSpringCourtApproach&&hoverYardSpectatorCourts&&opt.has("hover-west-coppice-horizon")?buildHoverWestCoppiceHorizon(scene,base):null;
+if(hoverWestCoppice)window.hoverWestCoppiceReview=(seat,on)=>{
+ hoverWestCoppice.toggle(on);
+ (crossZoneShadowAtlas??shardbreakWideLight)?.invalidate();
+ const camera={approach:[[-120.45,1.92,137.44],[-232.59,3.44,161.58],65],
+  launch:[[-169.70,2.18,145.49],[-239.8,4.41,148.16],61],
+  overlook:[[-148.87,11.84,164.3],[-231.97,6.35,172.56],67]};
+ const q=camera[seat];
+ const frame=q?wardView(seat,q[0],q[1],q[2]):window.rangeSpringCourtReview(.88,true,1.0);
+ return {...frame,horizon:hoverWestCoppice.receipt};
+};
 const rangeBermCrownWoods=rangeWaterlineWalk&&opt.has("range-berm-crown-woods")?
  buildRangeBermCrownWoods(scene,base):null;
 if(rangeBermCrownWoods)window.rangeBermCrownWoodsReview=(progress,on,aim=null)=>{

@@ -1,0 +1,294 @@
+{
+  "poses": [
+    {
+      "seat": "spring",
+      "on": false,
+      "r": {
+        "eye": [
+          -84.82893833976779,
+          1.722000000104308,
+          139.1342286475949
+        ],
+        "aim": [
+          -92.8038215637207,
+          2.4616000000000002,
+          137.9590301513672
+        ],
+        "fov": 53.376,
+        "key": "Range spring catchcourt",
+        "draws": 288,
+        "triangles": 881436,
+        "springCourt": {
+          "originalSpringMount": [
+            -96,
+            143,
+            1.52
+          ],
+          "workingSpringCourt": true,
+          "archedMasonryRetained": true,
+          "nativeFootings": 54,
+          "minimumPathSetback": 41.39,
+          "addedColliders": 0,
+          "animatedSurface": true
+        },
+        "branch": {
+          "signedOriginalFloor": true,
+          "addedColliders": 0,
+          "sourceGroundChecks": 740,
+          "nativeBranchMeters": 42.44,
+          "fittedFlagstones": 264,
+          "joinsOriginalAt": 0.87,
+          "anchors": [
+            -96,
+            143,
+            1.52
+          ]
+        },
+        "horizon": {
+          "nativeFloorPreserved": true,
+          "nativeCoursePreserved": true,
+          "originalGroundSamples": 1581,
+          "plantedTrees": 70,
+          "understory": 112,
+          "groveCrownClusters": 2240,
+          "terrainDrawBatches": 4,
+          "closestCourseReserve": 1.14,
+          "signedEnvelope": [
+            -246.15,
+            -235.14,
+            115.2,
+            235.24
+          ],
+          "addedColliders": 0
+        }
+      }
+    },
+    {
+      "seat": "spring",
+      "on": true,
+      "r": {
+        "eye": [
+          -84.82893833976779,
+          1.722000000104308,
+          139.1342286475949
+        ],
+        "aim": [
+          -92.8038215637207,
+          2.4616000000000002,
+          137.9590301513672
+        ],
+        "fov": 53.376,
+        "key": "Range spring catchcourt",
+        "draws": 292,
+        "triangles": 1316140,
+        "springCourt": {
+          "originalSpringMount": [
+            -96,
+            143,
+            1.52
+          ],
+          "workingSpringCourt": true,
+          "archedMasonryRetained": true,
+          "nativeFootings": 54,
+          "minimumPathSetback": 41.39,
+          "addedColliders": 0,
+          "animatedSurface": true
+        },
+        "branch": {
+          "signedOriginalFloor": true,
+          "addedColliders": 0,
+          "sourceGroundChecks": 740,
+          "nativeBranchMeters": 42.44,
+          "fittedFlagstones": 264,
+          "joinsOriginalAt": 0.87,
+          "anchors": [
+            -96,
+            143,
+            1.52
+          ]
+        },
+        "horizon": {
+          "nativeFloorPreserved": true,
+          "nativeCoursePreserved": true,
+          "originalGroundSamples": 1581,
+          "plantedTrees": 70,
+          "understory": 112,
+          "groveCrownClusters": 2240,
+          "terrainDrawBatches": 4,
+          "closestCourseReserve": 1.14,
+          "signedEnvelope": [
+            -246.15,
+            -235.14,
+            115.2,
+            235.24
+          ],
+          "addedColliders": 0
+        }
+      }
+    },
+    {
+      "seat": "approach",
+      "on": false,
+      "r": {
+        "key": "approach",
+        "draws": 218,
+        "triangles": 685075,
+        "horizon": {
+          "nativeFloorPreserved": true,
+          "nativeCoursePreserved": true,
+          "originalGroundSamples": 1581,
+          "plantedTrees": 70,
+          "understory": 112,
+          "groveCrownClusters": 2240,
+          "terrainDrawBatches": 4,
+          "closestCourseReserve": 1.14,
+          "signedEnvelope": [
+            -246.15,
+            -235.14,
+            115.2,
+            235.24
+          ],
+          "addedColliders": 0
+        }
+      }
+    },
+    {
+      "seat": "approach",
+      "on": true,
+      "r": {
+        "key": "approach",
+        "draws": 226,
+        "triangles": 1554483,
+        "horizon": {
+          "nativeFloorPreserved": true,
+          "nativeCoursePreserved": true,
+          "originalGroundSamples": 1581,
+          "plantedTrees": 70,
+          "understory": 112,
+          "groveCrownClusters": 2240,
+          "terrainDrawBatches": 4,
+          "closestCourseReserve": 1.14,
+          "signedEnvelope": [
+            -246.15,
+            -235.14,
+            115.2,
+            235.24
+          ],
+          "addedColliders": 0
+        }
+      }
+    },
+    {
+      "seat": "launch",
+      "on": false,
+      "r": {
+        "key": "launch",
+        "draws": 98,
+        "triangles": 91148,
+        "horizon": {
+          "nativeFloorPreserved": true,
+          "nativeCoursePreserved": true,
+          "originalGroundSamples": 1581,
+          "plantedTrees": 70,
+          "understory": 112,
+          "groveCrownClusters": 2240,
+          "terrainDrawBatches": 4,
+          "closestCourseReserve": 1.14,
+          "signedEnvelope": [
+            -246.15,
+            -235.14,
+            115.2,
+            235.24
+          ],
+          "addedColliders": 0
+        }
+      }
+    },
+    {
+      "seat": "launch",
+      "on": true,
+      "r": {
+        "key": "launch",
+        "draws": 106,
+        "triangles": 960556,
+        "horizon": {
+          "nativeFloorPreserved": true,
+          "nativeCoursePreserved": true,
+          "originalGroundSamples": 1581,
+          "plantedTrees": 70,
+          "understory": 112,
+          "groveCrownClusters": 2240,
+          "terrainDrawBatches": 4,
+          "closestCourseReserve": 1.14,
+          "signedEnvelope": [
+            -246.15,
+            -235.14,
+            115.2,
+            235.24
+          ],
+          "addedColliders": 0
+        }
+      }
+    },
+    {
+      "seat": "overlook",
+      "on": false,
+      "r": {
+        "key": "overlook",
+        "draws": 122,
+        "triangles": 155446,
+        "horizon": {
+          "nativeFloorPreserved": true,
+          "nativeCoursePreserved": true,
+          "originalGroundSamples": 1581,
+          "plantedTrees": 70,
+          "understory": 112,
+          "groveCrownClusters": 2240,
+          "terrainDrawBatches": 4,
+          "closestCourseReserve": 1.14,
+          "signedEnvelope": [
+            -246.15,
+            -235.14,
+            115.2,
+            235.24
+          ],
+          "addedColliders": 0
+        }
+      }
+    },
+    {
+      "seat": "overlook",
+      "on": true,
+      "r": {
+        "key": "overlook",
+        "draws": 130,
+        "triangles": 1024854,
+        "horizon": {
+          "nativeFloorPreserved": true,
+          "nativeCoursePreserved": true,
+          "originalGroundSamples": 1581,
+          "plantedTrees": 70,
+          "understory": 112,
+          "groveCrownClusters": 2240,
+          "terrainDrawBatches": 4,
+          "closestCourseReserve": 1.14,
+          "signedEnvelope": [
+            -246.15,
+            -235.14,
+            115.2,
+            235.24
+          ],
+          "addedColliders": 0
+        }
+      }
+    }
+  ],
+  "errors": [],
+  "sceneryOnly": true,
+  "abPixelsOver8RGB": {
+    "spring": 2832,
+    "approach": 4473,
+    "launch": 15284,
+    "overlook": 10909
+  }
+}
