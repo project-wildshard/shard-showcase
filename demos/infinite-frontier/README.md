@@ -649,3 +649,14 @@ architecture in the larger caldera.
 node demos/infinite-frontier/ochre-siltworks-test.mjs
 node demos/infinite-frontier/capture-ochre-siltworks.mjs LOCAL_REVIEW_URL OUTPUT_DIR
 ```
+
+## Siltworks worn lane
+
+A hard-packed track ties both arches to the intake. Crushed stone shows
+between two worn ruts, fading to the native mineral earth at the edges.
+The material is band-limited in the distance and doesn't change
+collision. Compare at the same vantage using `siltFloor=legacy`.
+
+```sh
+node demos/infinite-frontier/capture-siltworks-floor.mjs LOCAL_REVIEW_URL OUTPUT_DIR
+```
