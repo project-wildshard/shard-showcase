@@ -1,0 +1,129 @@
+{
+  "signed": 1929,
+  "missing": 0,
+  "route": {
+    "mode": "staged eye-height Three.js camera; not a new playable route",
+    "meters": 98,
+    "chosenSourceSeat": 0,
+    "sourceGroundSamples": 1092,
+    "clearedSideAndCenterRays": 1092,
+    "rejectedRouteCandidates": 0,
+    "terrainChanged": false,
+    "collisionChanged": false,
+    "eyeHeight": 1.72,
+    "nativeSettsSeated": 1,
+    "largestNativeStep": 0.168,
+    "connectedHandoffs": 7
+  },
+  "catchwaters": {
+    "signedPavingAndTerrainRetained": true,
+    "rows": [
+      {
+        "name": "Upper gathering rill",
+        "centre": [
+          -54.4,
+          68.7
+        ],
+        "nativeFootingRays": 75,
+        "clearanceMetres": 16.81,
+        "lengthMetres": 9.7,
+        "wettedBankQuads": 98
+      },
+      {
+        "name": "Middle retaining pool",
+        "centre": [
+          -34.6,
+          102.1
+        ],
+        "nativeFootingRays": 75,
+        "clearanceMetres": 4.67,
+        "lengthMetres": 11,
+        "wettedBankQuads": 98
+      },
+      {
+        "name": "Lower trough at the exercise turn",
+        "centre": [
+          -37.6,
+          126.7
+        ],
+        "nativeFootingRays": 75,
+        "clearanceMetres": 4.58,
+        "lengthMetres": 10.3,
+        "wettedBankQuads": 98
+      }
+    ],
+    "totalPredictedGroundQueries": 261,
+    "fittedWaterLengthMetres": 31,
+    "animatedSurfaceBatches": 1,
+    "extraDraws": 3,
+    "addedColliders": 0
+  },
+  "arch": {
+    "nativeFootingSamples": 140,
+    "sceneClearanceProbes": 1213,
+    "clearOriginalApproachSightlines": 2,
+    "nearestOriginalWalkMetres": 44.24,
+    "mount": [
+      -96,
+      143,
+      1.52
+    ],
+    "masonryArches": 4,
+    "cutVoussoirs": 92,
+    "artSpanMetres": 21.8,
+    "riseMetres": 5.6,
+    "originalTerrainAndPathRetained": true,
+    "addedColliders": 0,
+    "drawBatches": 3
+  },
+  "frames": [
+    [
+      "marshals-approach",
+      0.8,
+      [
+        -93.9,
+        2.9,
+        143
+      ]
+    ],
+    [
+      "last-turn",
+      0.93,
+      [
+        -96,
+        3.04,
+        143
+      ]
+    ],
+    [
+      "vaults-from-the-signed-path",
+      1,
+      [
+        -97.1,
+        3.04,
+        143
+      ]
+    ]
+  ],
+  "matchedNativeComparisons": [
+    {
+      "view": "marshals-approach",
+      "pixelsOverSixRGB": 5956,
+      "before": "682d310b8850782086654d3c1e2f7411641ddcf03609bb6cdbcf9633b70a3df7",
+      "after": "9f78066fe8711b7ec85a400ed3b4ac30a71307aac694a185c35e0d0ed8b8eaae"
+    },
+    {
+      "view": "last-turn",
+      "pixelsOverSixRGB": 5831,
+      "before": "635d74dcd8a0323d6e9ecc4e2902fcdd3cdddb6f2cf9f699b617342b27b921df",
+      "after": "5fdbe5eaf4ed0fdbba1ed1850e041f7427bc49d1ec41a029a9125bbf5cc307eb"
+    },
+    {
+      "view": "vaults-from-the-signed-path",
+      "pixelsOverSixRGB": 6285,
+      "before": "77ecb9eb02df03a94fbb5b2217625c73e65eded46f04dfc9ba04819860c94d53",
+      "after": "cb1751459a27a5680761d75bb4eeefd68b985776167cdbe797ed49646cd18cfa"
+    }
+  ],
+  "scope": "Three views from unchanged South Range camera seats. The vaults were rotated to face the approach instead of hiding behind the native hillside or being seen end-on."
+}
