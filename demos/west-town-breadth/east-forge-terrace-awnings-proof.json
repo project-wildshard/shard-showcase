@@ -1,0 +1,124 @@
+{
+  "signed": 1929,
+  "missing": 0,
+  "route": {
+    "sceneryCameraOnly": true,
+    "routeMeters": 87.23,
+    "sampledNativeFloorPositions": 1330,
+    "checkedGeometryRays": 7950,
+    "spanWidth": 2.42,
+    "originalGradeMaxStep": 0.0008,
+    "leafTouches": 0,
+    "testedStaticGroups": [
+      "aqueduct",
+      "native roads",
+      "forges",
+      "upper galleries",
+      "lower settling pools"
+    ],
+    "originalRouteUnchanged": true,
+    "starts": [
+      7.78,
+      1.35
+    ],
+    "endAtPassOnly": [
+      94.94,
+      0.67
+    ],
+    "chapters": [
+      "East Gate",
+      "Road past the forge terraces",
+      "Sightline into the aqueduct",
+      "East Ironwash and the valley",
+      "Under Braided Weir",
+      "Waterkeepers\u2019 steps above the road",
+      "Below the cliff galleries",
+      "Shardbreak Pass threshold"
+    ]
+  },
+  "yards": {
+    "fittedWorkingCourts": [
+      {
+        "label": "Hammer-yard weather court",
+        "x": 26,
+        "z": -12.1,
+        "ground": 0.28168804608040765,
+        "nativeFoundations": 35,
+        "nearestOriginalTrack": 10.55,
+        "slope": 0.29
+      },
+      {
+        "label": "Ironwash material crossing",
+        "x": 44,
+        "z": 12.1,
+        "ground": 0.744863197963628,
+        "nativeFoundations": 35,
+        "nearestOriginalTrack": 10.58,
+        "slope": 0.4
+      },
+      {
+        "label": "Slag-cutter\u2019s open store",
+        "x": 66,
+        "z": 12.1,
+        "ground": 1.207659222331564,
+        "nativeFoundations": 35,
+        "nearestOriginalTrack": 10.75,
+        "slope": 0.33
+      }
+    ],
+    "modelledClothSections": 540,
+    "nativeTerrainQueries": 560,
+    "unchangedNativeRoad": true,
+    "addedColliders": 0
+  },
+  "shots": [
+    [
+      "Hammer-yard weather court",
+      0.07130574343689097,
+      [
+        26,
+        2.281688046080408,
+        -12.1
+      ]
+    ],
+    [
+      "Ironwash material crossing",
+      0.27765676946004814,
+      [
+        44,
+        2.744863197963628,
+        12.1
+      ]
+    ],
+    [
+      "Slag-cutter\u2019s open store",
+      0.5298635790439069,
+      [
+        66,
+        3.2076592223315643,
+        12.1
+      ]
+    ]
+  ],
+  "matchedNativeComparisons": [
+    {
+      "name": "Hammer-yard weather court",
+      "pixelsOverSixRGB": 7984,
+      "before": "bfda926e41e68bf0c704afc1a3f22f84e3d897e0ca8b04b1b8efed71b4a24013",
+      "after": "4c786f8ef9fd7f6cb39902d7b84f48cb7efd411a9b3198459cdd5b8d5238c4c0"
+    },
+    {
+      "name": "Ironwash material crossing",
+      "pixelsOverSixRGB": 12072,
+      "before": "af76bf428de08fd4109f98bf5ca60178c855a73e1e0d48cb731f9659a877fc0c",
+      "after": "d62ed51501b2dea12ccdb66a6a02f01dd895f7e4b275d95518385dd8b27e8117"
+    },
+    {
+      "name": "Slag-cutter\u2019s open store",
+      "pixelsOverSixRGB": 4688,
+      "before": "eb7a65dc06cc119424f6a1db168a3367a86f8e5daefc347b3dd8ab6ee3ca3b7d",
+      "after": "e853dce2f707875f42da2977bb01ba669c03f1dcd94dcfbf391b5c08f693e2c7"
+    }
+  ],
+  "scope": "Three red-earth terrace awnings were seated independently on signed original slopes, off the original road, with the original terrain checked under each support and no new collision."
+}

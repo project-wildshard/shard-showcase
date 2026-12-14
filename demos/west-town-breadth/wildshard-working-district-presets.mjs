@@ -23,14 +23,15 @@ export function resolveWildshardWorkingDistricts(search){
  if(choice==='civic-market-reveal'){
   o.set('preset','civic-watercourse');
   for(const flag of ['civic-market-reveal','market-street-sails','ward-awning-wind','main-street-roof-lanterns','main-street-loom-palette','civic-avenue-materials','civic-roofline-swifts'])o.set(flag,'');
- }else if(choice==='shardbreak-watershed'||choice==='shardbreak-ironwash-reveal'||choice==='shardbreak-ironwash-sidelight'){
+ }else if(choice==='shardbreak-watershed'||choice==='shardbreak-ironwash-reveal'||choice==='shardbreak-ironwash-sidelight'||choice==='shardbreak-forge-terraces'){
   o.set('preset','shardbreak-ridge');
   for(const k of watershed)o.set(k,'');
-  if(choice==='shardbreak-ironwash-reveal'||choice==='shardbreak-ironwash-sidelight'){
+  if(choice==='shardbreak-ironwash-reveal'||choice==='shardbreak-ironwash-sidelight'||choice==='shardbreak-forge-terraces'){
    for(const k of ['east-road-coppice-canopy','east-road-shoulder-stonework','braided-weir-weathered-masonry'])o.set(k,'');
    for(const k of games)o.delete(k);
-   if(choice==='shardbreak-ironwash-sidelight')for(const flag of ['shardbreak-gallery-weather-hoods','shardbreak-long-shadow-hour'])o.set(flag,'');
+   if(choice==='shardbreak-ironwash-sidelight'||choice==='shardbreak-forge-terraces')for(const flag of ['shardbreak-gallery-weather-hoods','shardbreak-long-shadow-hour'])o.set(flag,'');
   }
+  if(choice==='shardbreak-forge-terraces')for(const k of ['east-forge-terrace-awnings','east-road-watercatch-runnels'])o.set(k,'');
  }else if(choice==='park-nursery-walk'||choice==='park-growing-court-reveal'){
   o.set('preset','park-grounds');o.set('park-garden-through-walk','');o.set('park-living-nursery','');
   if(choice==='park-growing-court-reveal'){
