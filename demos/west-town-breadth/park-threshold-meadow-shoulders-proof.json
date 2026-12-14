@@ -1,0 +1,72 @@
+{
+  "banks": [
+    {
+      "name": "West reed meadow",
+      "checkedVertices": 851,
+      "triangles": 1560
+    },
+    {
+      "name": "East willow fold",
+      "checkedVertices": 45,
+      "triangles": 56
+    }
+  ],
+  "terrainFaces": 1616,
+  "grassStems": 1365,
+  "originalGroundSamples": 896,
+  "treeSeatCountRetained": 9,
+  "highestFold": 1.754,
+  "protectedNativeSurfaces": 12,
+  "route": {
+    "key": "moversPark",
+    "length": 142,
+    "samples": 693,
+    "supportRange": [
+      0.012000000104308017,
+      0.09000000357627869
+    ],
+    "missing": 0
+  },
+  "addedColliderCount": 0,
+  "originalMeadowRetained": true,
+  "nativeFrames": {
+    "viewport": [
+      760,
+      428
+    ],
+    "countPairs": 6,
+    "differences": [
+      [
+        1310,
+        0,
+        0.16
+      ],
+      [
+        10301,
+        1,
+        1.11
+      ],
+      [
+        13248,
+        2,
+        1.45
+      ],
+      [
+        11548,
+        3,
+        1.28
+      ],
+      [
+        11871,
+        4,
+        1.36
+      ],
+      [
+        11628,
+        5,
+        1.38
+      ]
+    ],
+    "consoleErrors": 0
+  }
+}
