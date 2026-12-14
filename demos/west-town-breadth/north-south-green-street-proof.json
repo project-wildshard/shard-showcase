@@ -1,0 +1,135 @@
+{
+  "seats": [
+    {
+      "ward": "Movers",
+      "wall": -99,
+      "start": -54.2,
+      "len": 4.3,
+      "height": 4.8,
+      "floor": 0.07,
+      "setback": 2.92
+    },
+    {
+      "ward": "Movers",
+      "wall": -91,
+      "start": -51.6,
+      "len": 3.6,
+      "height": 3.8,
+      "floor": 0.07,
+      "setback": 2.92
+    },
+    {
+      "ward": "Movers",
+      "wall": -99,
+      "start": -41.7,
+      "len": 4.6,
+      "height": 5.9,
+      "floor": 0.07,
+      "setback": 2.92
+    },
+    {
+      "ward": "Dyers",
+      "wall": -99,
+      "start": 25.8,
+      "len": 4.5,
+      "height": 4.55,
+      "floor": 0.07,
+      "setback": 2.92
+    },
+    {
+      "ward": "Dyers",
+      "wall": -91,
+      "start": 27.9,
+      "len": 4.7,
+      "height": 3.6,
+      "floor": 0.07,
+      "setback": 2.92
+    },
+    {
+      "ward": "Dyers",
+      "wall": -99,
+      "start": 41.9,
+      "len": 4.3,
+      "height": 5.28,
+      "floor": 0.07,
+      "setback": 2.92
+    },
+    {
+      "ward": "Dyers",
+      "wall": -91,
+      "start": 43.5,
+      "len": 3.9,
+      "height": 4.71,
+      "floor": 0.07,
+      "setback": 2.92
+    }
+  ],
+  "probes": 30,
+  "minSetback": 2.92,
+  "route": {
+    "key": "moversPark",
+    "length": 142,
+    "samples": 693,
+    "supportRange": [
+      0.012000000104308017,
+      0.09000000357627869
+    ],
+    "missing": 0
+  },
+  "allOriginalTownFloorSamples": 1929,
+  "leafInstances": 6237,
+  "bloomInstances": 90,
+  "addedCollision": 0,
+  "routeUnchanged": true,
+  "nativeFrames": {
+    "resolution": [
+      760,
+      428
+    ],
+    "pairedRoutePositions": [
+      0.055,
+      0.093,
+      0.149,
+      0.63,
+      0.69,
+      0.735
+    ],
+    "nativePixelDifference": [
+      {
+        "index": 0,
+        "over8RGB": 63548,
+        "meanRGBDelta": 9.3
+      },
+      {
+        "index": 1,
+        "over8RGB": 44280,
+        "meanRGBDelta": 6.013
+      },
+      {
+        "index": 2,
+        "over8RGB": 65134,
+        "meanRGBDelta": 10.312
+      },
+      {
+        "index": 3,
+        "over8RGB": 93499,
+        "meanRGBDelta": 16.509
+      },
+      {
+        "index": 4,
+        "over8RGB": 13049,
+        "meanRGBDelta": 1.607
+      },
+      {
+        "index": 5,
+        "over8RGB": 88252,
+        "meanRGBDelta": 11.729
+      }
+    ],
+    "selectedForComparison": [
+      2,
+      3
+    ],
+    "consoleErrors": 0
+  }
+}

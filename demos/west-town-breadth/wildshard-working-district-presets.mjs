@@ -20,7 +20,13 @@ const range=[
 const games=['arrival-play','watercourt-play','review-controls','animate-ward'];
 export function resolveWildshardWorkingDistricts(search){
  const o=new URLSearchParams(search),choice=o.get('preset');
- if(choice==='civic-market-reveal'||choice==='civic-after-rain'||choice==='civic-shade-and-water'||choice==='civic-working-watercourse'||choice==='civic-west-gate-to-pump'||choice==='civic-west-trade-approach'||choice==='civic-west-living-trades'){
+ if(choice==='green-street-towns'){
+  for(const [k,v] of [['batch','west-envelopes'],['block-study','town-walk']]){
+   if(o.has(k)&&o.get(k)!==v)throw Error('The green street retains the signed town route');
+   o.set(k,v);
+  }
+  for(const k of ['north-south-green-street','ward-morning','main-street','northwest-lanes','park-lane-houses','park-lane-massing','town-infinite-sky','review-controls'])o.set(k,'');
+ }else if(choice==='civic-market-reveal'||choice==='civic-after-rain'||choice==='civic-shade-and-water'||choice==='civic-working-watercourse'||choice==='civic-west-gate-to-pump'||choice==='civic-west-trade-approach'||choice==='civic-west-living-trades'){
   o.set('preset','civic-watercourse');
   for(const flag of ['civic-market-reveal','market-street-sails','ward-awning-wind','main-street-roof-lanterns','main-street-loom-palette','civic-avenue-materials','civic-roofline-swifts'])o.set(flag,'');
   if(choice!=='civic-market-reveal')for(const flag of ['civic-reveal-directional-light','civic-stone-rainline','civic-dyers-vaults'])o.set(flag,'');

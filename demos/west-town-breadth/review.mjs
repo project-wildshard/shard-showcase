@@ -1,3 +1,4 @@
+import {fitGreenStreet} from "./north-south-green-street.mjs";
 import {buildLivingWestTrades} from "./west-living-trades.mjs";
 import {buildEastIronwashWorkstations} from "./east-ironwash-working-stations.mjs";
 import {ironwashShardbreakCliff} from "./shardbreak-ironwashed-cliff.mjs";
@@ -2447,6 +2448,15 @@ else if(shardbreakRidgeHamlet)window.shardbreakHamletReview("ridge-from-east-gat
 else if(northOvalInfield)window.northOvalInfieldReview("start-gate-beyond-the-fields",true);
 else window.reviewAt('range-in');
 if(joinedSurvey&&opt.has('review-controls'))mountTownWalkReview({reviewAt:window.reviewAt,walkTown:window.walkTown,joined:joinedWalk});
+const northSouthGreenStreet=joinedWalk&&opt.has('north-south-green-street')?fitGreenStreet(scene,townLots,floorY):null;
+if(northSouthGreenStreet){
+ window.northSouthGreenStreetReview=(t,on)=>{
+  northSouthGreenStreet.toggle(on);
+  const frame=window.walkTown('moversPark',t);
+  return {...frame,greenStreet:northSouthGreenStreet.receipt};
+ };
+ window.northSouthGreenStreetReview(.065,true);
+}
 document.documentElement.dataset.ready='true';
 if(livingWestTrades&&!opt.has('freeze-trades')){
  const start=performance.now();
