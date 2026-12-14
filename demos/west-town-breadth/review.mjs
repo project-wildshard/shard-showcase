@@ -1939,7 +1939,15 @@ if(shardbreakRoadReveal)window.shardbreakEastRoadReveal=fraction=>{
  return {...frame,...wardView("shardbreak-east-road-reveal",frame.eye,frame.aim,frame.fov)};
 };
 if(shardbreakRidgeHamlet&&opt.has("shardbreak-wide-composition-light")){
- shardbreakWideLight=buildShardbreakWideCompositionLight(scene,sun,renderer,{staticShadows:opt.has("shardbreak-fixed-proof-shadow")});
+ shardbreakWideLight=buildShardbreakWideCompositionLight(scene,sun,renderer,{
+  staticShadows:opt.has("shardbreak-fixed-proof-shadow"),
+  treatment:opt.has("shardbreak-long-shadow-hour")?"long-shadow":"wide"
+ });
+ if(shardbreakRoadReveal)window.shardbreakLightingRouteReview=(t,on)=>{
+  if(opt.has("shardbreak-long-shadow-hour"))shardbreakWideLight.setTreatment(on?"long-shadow":"wide");
+  else shardbreakWideLight.toggle(on);
+  shardbreakWideLight.invalidate();return window.shardbreakEastRoadReveal(t);
+ };
  window.shardbreakWideLightReview=(shot,on)=>{
   shardbreakWideLight.toggle(on);
   shardbreakWideLight.invalidate();

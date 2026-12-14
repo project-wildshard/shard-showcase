@@ -46,3 +46,7 @@ scenery preview, not a device performance test or a playable release.
 Add `&shardbreak-gallery-weather-hoods` for the four sheltered cliff
 galleries. These fitted copper-and-chestnut hoods are scenery above the
 road; the original rock openings and both spillways remain visible.
+
+Add `&shardbreak-long-shadow-hour` for a lower side sun on the named East
+reveal. The regular scene stays unchanged. Browser comparison uses one
+existing directional light, no added effects pass, and the same native path.

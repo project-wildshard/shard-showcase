@@ -1,0 +1,93 @@
+{
+  "native": {
+    "sceneryCameraOnly": true,
+    "routeMeters": 87.23,
+    "sampledNativeFloorPositions": 1330,
+    "checkedGeometryRays": 7950,
+    "spanWidth": 2.42,
+    "originalGradeMaxStep": 0.0008,
+    "leafTouches": 0,
+    "testedStaticGroups": [
+      "aqueduct",
+      "native roads",
+      "forges",
+      "upper galleries",
+      "lower settling pools"
+    ],
+    "originalRouteUnchanged": true,
+    "starts": [
+      7.78,
+      1.35
+    ],
+    "endAtPassOnly": [
+      94.94,
+      0.67
+    ],
+    "chapters": [
+      "East Gate",
+      "Road past the forge terraces",
+      "Sightline into the aqueduct",
+      "East Ironwash and the valley",
+      "Under Braided Weir",
+      "Waterkeepers\u2019 steps above the road",
+      "Below the cliff galleries",
+      "Shardbreak Pass threshold"
+    ]
+  },
+  "light": {
+    "sceneryOnly": true,
+    "unchangedNativeLights": true,
+    "frameSceneSunCount": 1,
+    "shaderPostPasses": 0,
+    "wideMap": [
+      2048,
+      2048
+    ],
+    "alignedLightBounds": [
+      -76,
+      76,
+      -69,
+      69,
+      0.9,
+      218
+    ],
+    "aimAnchor": [
+      72.6,
+      9.2,
+      -1.3
+    ],
+    "shadowMapStableCameraIndependent": true,
+    "optionalStaticShadowForProofFilm": false,
+    "lightingTreatment": "long-shadow",
+    "forcedSunOffset": [
+      -51,
+      18,
+      39
+    ]
+  },
+  "joined": 1929,
+  "missing": 0,
+  "comparisons": [
+    {
+      "progress": 0.11,
+      "changedPixelsOver12of255": 127052
+    },
+    {
+      "progress": 0.28,
+      "changedPixelsOver12of255": 130652
+    },
+    {
+      "progress": 0.43,
+      "changedPixelsOver12of255": 157899
+    },
+    {
+      "progress": 0.65,
+      "changedPixelsOver12of255": 112619
+    },
+    {
+      "progress": 0.82,
+      "changedPixelsOver12of255": 177823
+    }
+  ],
+  "nativeGameplayLightingUnchanged": true
+}

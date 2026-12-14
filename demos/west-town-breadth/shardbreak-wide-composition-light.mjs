@@ -6,7 +6,14 @@ import * as T from 'three';
 const A=new T.Vector3(72.6,9.2,-1.3);
 const B={left:-76,right:76,top:69,bottom:-69,near:.9,far:218};
 const sunOff=Object.freeze([-56,28,-30]);
-export function buildShardbreakWideCompositionLight(scene,sun,renderer,{staticShadows=false}={}){
+const lateSun=Object.freeze([-51,18,39]);
+const looks=Object.freeze({
+ wide:{offset:null,sun:'#ffdbad',strength:3.12,sky:'#b4cce2',ground:'#6d7866',fill:.72,env:.245,exposure:1.012},
+ 'long-shadow':{offset:lateSun,sun:'#ffe1b6',strength:2.68,sky:'#97b9de',ground:'#635f50',fill:.89,env:.264,exposure:1.018}
+});
+export function buildShardbreakWideCompositionLight(scene,sun,renderer,{staticShadows=false,treatment="wide"}={}){
+ let recipe=looks[treatment];
+ if(!recipe)throw Error("Unknown staged Shardbreak lighting treatment");
  const shadow=sun?.shadow,camera=shadow?.camera,hemi=scene.children.find(o=>o.isHemisphereLight);
  if(!camera?.isOrthographicCamera||!hemi||!renderer?.shadowMap)throw Error('East wide composition needs the existing light rig');
  const original={
@@ -27,16 +34,16 @@ export function buildShardbreakWideCompositionLight(scene,sun,renderer,{staticSh
   Object.assign(camera,on?B:original.settings);camera.updateProjectionMatrix();
   reallocate(on?new T.Vector2(2048,2048):original.maps);
   shadow.normalBias=on?.081:original.normal;shadow.bias=on?-.00025:original.bias;
-  sun.color.set(on?'#ffdbad':original.tint);sun.intensity=on?3.12:original.intensity;
-  hemi.color.set(on?'#b4cce2':original.sky);hemi.groundColor.set(on?'#6d7866':original.ground);hemi.intensity=on?.72:original.fill;
-  scene.environmentIntensity=on?.245:original.env;renderer.toneMappingExposure=on?1.012:original.exposure;
+  sun.color.set(on?recipe.sun:original.tint);sun.intensity=on?recipe.strength:original.intensity;
+  hemi.color.set(on?recipe.sky:original.sky);hemi.groundColor.set(on?recipe.ground:original.ground);hemi.intensity=on?recipe.fill:original.fill;
+  scene.environmentIntensity=on?recipe.env:original.env;renderer.toneMappingExposure=on?recipe.exposure:original.exposure;
   renderer.shadowMap.autoUpdate=true;renderer.shadowMap.needsUpdate=true;
   if(!on)renderer.shadowMap.autoUpdate=original.auto;
  }
  function place(fallback){
   if(!active)return false;
   sun.target.position.copy(A);
-  sun.position.copy(A).add(new T.Vector3(...(fallback??sunOff)));
+  sun.position.copy(A).add(new T.Vector3(...(recipe.offset??fallback??sunOff)));
   return true;
  }
  function after(){
@@ -48,7 +55,15 @@ export function buildShardbreakWideCompositionLight(scene,sun,renderer,{staticSh
   if(active){frozen=false;renderer.shadowMap.autoUpdate=true;renderer.shadowMap.needsUpdate=true;}
  };
  toggle(true);
- return {toggle,place,after,invalidate,receipt:{sceneryOnly:true,unchangedNativeLights:true,frameSceneSunCount:1,shaderPostPasses:0,
+ function setTreatment(next){
+  if(!looks[next])throw Error('Unknown staged Shardbreak lighting treatment');
+  if(treatment===next)return;
+  const on=active;
+  if(on)toggle(false);
+  treatment=next;recipe=looks[next];
+  if(on)toggle(true);
+ }
+ return {toggle,place,after,invalidate,setTreatment,receipt:{sceneryOnly:true,unchangedNativeLights:true,frameSceneSunCount:1,shaderPostPasses:0,
   wideMap:[2048,2048],alignedLightBounds:[-76,76,-69,69,.9,218],aimAnchor:A.toArray(),shadowMapStableCameraIndependent:true,
-  optionalStaticShadowForProofFilm:staticShadows}};
+  optionalStaticShadowForProofFilm:staticShadows,get lightingTreatment(){return treatment;},get forcedSunOffset(){return recipe.offset;}}};
 }
