@@ -208,3 +208,19 @@ movement remains on the normal controls.
 node demos/infinite-frontier/frontier-atlas-test.mjs
 node demos/infinite-frontier/capture-frontier-atlas.mjs LOCAL_REVIEW_URL OUTPUT_DIR
 ```
+
+
+## Fogroot woodland
+
+Follow the trail east of Rainwood to see taller grove trees and a
+separate fern understory. Start on the trail with
+`?entry=fogroot-trail`, or inspect `?entry=fogroot-shoulder` and
+`?entry=fogroot-high`. Trees and ferns are seeded, slope-filtered,
+and seated against the drawn terrain. Trees of the mature grove have
+blocking trunks; the ferns are foliage only. The trail uses the native
+terrain, not an overlay collider.
+
+```sh
+node demos/infinite-frontier/fogroot-test.mjs
+node demos/infinite-frontier/capture-fogroot.mjs LOCAL_REVIEW_URL OUTPUT_DIR
+```

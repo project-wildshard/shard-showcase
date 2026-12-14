@@ -1,3 +1,6 @@
+import {forestFloor} from './fogroot-floor.mjs';
+import {fogrootStrength,forestEntry} from './fogroot-field.mjs';
+import {rootedFogroot} from './fogroot-canopy.mjs';
 import {attachFrontierAtlas} from './frontier-atlas.mjs';
 import {makeSaltMeadow,breezeTime} from './blackglass-saltmeadow.mjs';
 import {quay,dockEntry,berth,berthWalk,quaySurface,canEmbark,canDisembark,hullAdmissible,skiffStep} from './blackglass-skiff-route.mjs';
@@ -185,6 +188,7 @@ const expeditions={
  ...outerEntry,
  "blackglass-pier":dockEntry,
  ...coastEntry,
+ ...forestEntry,
  "blackglass-signal":signalEntry,
  "blackglass-signal-vista":signalVisibleSeat,
  'rainwood':{x:305,z:3490,yaw:3.14159,pitch:-.085},
@@ -212,6 +216,7 @@ function stream(force=false){
   liveWorld.add(pier,skiff.root);
  }
  if(pier){pier.visible=dockRange<1900;skiff.root.visible=aboard||dockRange<1700;}
+ const undervine=fogrootStrength(state.x,state.z);
  const coastal=blackglassRegion(state.x,state.z),golden=lateCoast?coastal:0;
  water.material.uniforms.coast.value=coastal;sky.material.uniforms.coast.value=coastal;
  water.material.uniforms.gloam.value=golden;sky.material.uniforms.gloam.value=golden;
@@ -220,10 +225,16 @@ function stream(force=false){
  skyFill.groundColor.set('#6e7360').lerp(new T.Color('#544238'),golden*.73);
  skyFill.intensity=1.98-.62*golden;
  sun.intensity=2.37+.37*golden;
- scene.fog.color.set('#98afba').lerp(new T.Color('#8f82a1'),golden*.63);
+ scene.fog.color.set('#98afba').lerp(new T.Color('#8f82a1'),golden*.63).lerp(new T.Color('#8ca99d'),undervine*.64);
  water.material.uniforms.fogColor.value.copy(scene.fog.color);
  if(coastal>.005&&!water.material.uniforms.soundings.value)water.material.uniforms.soundings.value=buildBlackglassSoundings();
- if(coastal>.2){
+ if(undervine>.18){
+  sun.target.position.set(state.x-offset.x,state.y,state.z-offset.y);
+  scene.fog.density=.00070+.00062*undervine;
+  skyFill.color.lerp(new T.Color('#c6d8d4'),undervine*.57);
+  skyFill.intensity=1.18;
+  sun.color.set('#ffd9a9');sun.intensity=2.7;
+ }else if(coastal>.2){
   sun.target.position.set(state.x-offset.x,state.y,state.z-offset.y);
   scene.fog.density=.00049;
   sun.color.set('#ffd9b1').lerp(new T.Color('#ffb66e'),golden);
@@ -237,14 +248,19 @@ function stream(force=false){
  const needed=new Map(p.tiles.map(a=>[a.key,a]));
  for(const [k,old] of tiles){
   const a=needed.get(k);
-  if(a&&old.n===a.n&&old.detailed===(a.ring<=1)&&old.formed===(a.ring<=3))continue;
+  if(a&&old.n===a.n&&old.detailed===(a.ring<=1)&&old.formed===(a.ring<=3)&&(!old.forest||old.forestBand===a.ring))continue;
   liveWorld.remove(old.group);old.mesh.geometry.dispose();old.detail?.mesh.geometry.dispose();old.forms?.mesh.geometry.dispose();old.group.traverse(o=>{if(o.isInstancedMesh)o.dispose();});tiles.delete(k);gone++;
  }
  for(const a of p.tiles){
   if(tiles.has(a.key))continue;
   const group=new T.Group(),mesh=ground(a.x,a.z,a.n);
   const sit=terrainTriangles(mesh.geometry.attributes.position,a.x,a.z,a.n);
-  group.position.set(a.x*TILE,0,a.z*TILE);const woodland=growFrontierWoodland(a.x,a.z,a.n,a.ring,sit);group.add(mesh,woodland.root);
+  group.position.set(a.x*TILE,0,a.z*TILE);
+  const forest=fogrootStrength((a.x+.5)*TILE,(a.z+.5)*TILE)>.04?rootedFogroot(a.x,a.z,a.n,a.ring,sit):null;
+  const woodland=forest?.total>5?{total:0,root:new T.Group()}:growFrontierWoodland(a.x,a.z,a.n,a.ring,sit);
+  group.add(mesh,woodland.root);if(forest)group.add(forest.root);
+  const understory=forest?.total?forestFloor(a.x,a.z,a.n,a.ring,sit):null;
+  if(understory)group.add(understory.root);
   const detailed=a.ring<=1;
   const maritime=blackglassRegion((a.x+.5)*TILE,(a.z+.5)*TILE);
   const saline=maritime>.52?makeSaltMeadow(a.x,a.z,a.n,a.ring,sit):null;
@@ -253,7 +269,7 @@ function stream(force=false){
   if(detail&&(detail.tufts||detail.slabs))group.add(detail.mesh);
   const formed=a.ring<=3,forms=formed?makeRegionFormations(a.x,a.z,a.n,sit):null;
   if(forms)group.add(forms.mesh);
-  liveWorld.add(group);tiles.set(a.key,{group,mesh,n:a.n,detailed,detail,formed,forms,woodland,saline});newChunks++;
+  liveWorld.add(group);tiles.set(a.key,{group,mesh,n:a.n,detailed,detail,formed,forms,woodland,saline,forest,understory,forestBand:a.ring});newChunks++;
  }
 }
 function look(){
@@ -330,13 +346,22 @@ document.querySelectorAll('[data-k]').forEach(el=>{
  el.onpointerup=el.onpointercancel=()=>keys.delete(k);
 });
 window.addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight);});
+function stayClearOfTrunks(x,z){
+ const X=Math.floor(x/TILE),Z=Math.floor(z/TILE);
+ for(let j=-1;j<=1;j++)for(let i=-1;i<=1;i++){
+  const stems=tiles.get((X+i)+':'+(Z+j))?.forest?.stems;
+  if(!stems)continue;
+  for(const b of stems)if((x-b.x)**2+(z-b.z)**2<b.r*b.r)return false;
+ }
+ return true;
+}
 function frame(now){
  const dt=last?Math.min(.22,(now-last)/1000):0;last=now;t+=dt;
  if(active&&!atlas.isOpen()){
   const input={forward:keys.has('KeyW')||keys.has('ArrowUp'),back:keys.has('KeyS')||keys.has('ArrowDown'),left:keys.has('KeyA')||keys.has('ArrowLeft'),
    right:keys.has('KeyD')||keys.has('ArrowRight'),fast:keys.has('ShiftLeft')||keys.has('ShiftRight'),jump:keys.has('Space'),climb:keys.has('Space'),descend:keys.has('KeyC')};
   const n=Math.max(1,Math.ceil(dt/.049));
-  for(let i=0;i<n;i++)state=aboard?skiffStep(state,input,dt/n,rampY,t):flying?sailStep(state,input,dt/n,rampY):move(state,input,dt/n,footHeight,(s,x,z)=>bridgeCanAdvance(s,x,z)&&outpostCanAdvance(s,x,z)&&signalCanAdvance(x,z));
+  for(let i=0;i<n;i++)state=aboard?skiffStep(state,input,dt/n,rampY,t):flying?sailStep(state,input,dt/n,rampY):move(state,input,dt/n,footHeight,(s,x,z)=>bridgeCanAdvance(s,x,z)&&outpostCanAdvance(s,x,z)&&signalCanAdvance(x,z)&&stayClearOfTrunks(x,z));
   if(flying){sail.rotation.z=.075*Math.sin(t*2.15)+((input.right?1:0)-(input.left?1:0))*.13;sail.position.y=.023*Math.sin(t*5.1);}
  }
  stream();look();atlas.update();
@@ -366,7 +391,7 @@ function frame(now){
  requestAnimationFrame(frame);
 }
 stream(true);look();renderer.render(scene,camera);
-window.frontierState=()=>({player:{...state},region:climate(state.x,state.z).name,active,travelMode:aboard?'skiff':flying?'survey sail':'walking',boatCanBoard:active&&!flying&&!aboard&&nearBerth(),boatCanMoor:active&&aboard&&moorable(),boatBerth:berth,atlas:{open:atlas.isOpen(),ready:atlas.mapReady(),span:atlas.span(),target:atlas.target()},liveChunks:tiles.size,residentSpanMetres:11*TILE,rootedTrees:[...tiles.values()].reduce((a,v)=>a+v.woodland.total,0),saltMeadow:[...tiles.values()].reduce((a,v)=>a.map((n,i)=>n+(v.saline?.counts[i]??0)),[0,0,0,0]),vegetationTufts:[...tiles.values()].reduce((a,v)=>a+(v.detail?.tufts??0),0),formations:[...tiles.values()].reduce((a,v)=>{a.hoodoos+=v.forms?.hoodoos??0;a.moraines+=v.forms?.moraines??0;a.karst+=v.forms?.karst??0;return a;},{hoodoos:0,moraines:0,karst:0}),
+window.frontierState=()=>({player:{...state},region:climate(state.x,state.z).name,active,travelMode:aboard?'skiff':flying?'survey sail':'walking',boatCanBoard:active&&!flying&&!aboard&&nearBerth(),boatCanMoor:active&&aboard&&moorable(),boatBerth:berth,atlas:{open:atlas.isOpen(),ready:atlas.mapReady(),span:atlas.span(),target:atlas.target()},liveChunks:tiles.size,residentSpanMetres:11*TILE,rootedTrees:[...tiles.values()].reduce((a,v)=>a+v.woodland.total,0),fogrootTrees:[...tiles.values()].reduce((a,v)=>a+(v.forest?.total??0),0),fogrootFerns:[...tiles.values()].reduce((a,v)=>a+(v.understory?.count??0),0),saltMeadow:[...tiles.values()].reduce((a,v)=>a.map((n,i)=>n+(v.saline?.counts[i]??0)),[0,0,0,0]),vegetationTufts:[...tiles.values()].reduce((a,v)=>a+(v.detail?.tufts??0),0),formations:[...tiles.values()].reduce((a,v)=>{a.hoodoos+=v.forms?.hoodoos??0;a.moraines+=v.forms?.moraines??0;a.karst+=v.forms?.karst??0;return a;},{hoodoos:0,moraines:0,karst:0}),
  signalBurning:signalOn,signalDistance:Math.hypot(state.x-station.x,state.z-station.z),waystationRecorded:discovered,hearthDistance:Math.hypot(state.x-fire.x,state.z-fire.z),outpost:outpost.receipt,cascade:cascade.receipt,entry:mode==='bridgewatch'?'Bridgewatch Hollow':crossing?'West approach to the arches':vista?'Wayfarer overlook':'Original frontier field',landmark:{...wayfarer.receipt,sceneryOnly:false,crossingIntegrated:true},visitedChunks:[...seen],originChanges,origin:[offset.x,offset.y],created:newChunks,disposed:gone,fpsTriangles:renderer.info.render.triangles});
 document.documentElement.dataset.ready='true';
 requestAnimationFrame(frame);
