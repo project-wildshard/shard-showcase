@@ -71,8 +71,9 @@ export function marketAllows(m,x,z){
  }
  return true;
 }
-export function marketEntry(variant='approach'){
- const m=fieldMarket(11,7);if(!m)return null;
+export function marketEntry(variant='approach',fixture='russet'){
+ const k={russet:[11,7],skyrime:[-7,-9],stillreed:[12,17],cinder:[5,-11]}[fixture]??[11,7];
+ const m=fieldMarket(...k);if(!m)return null;
  const inside=variant==='court',q=marketWorld(m,inside?-1.45:0,inside?8.2:-27);
  return {...q,yaw:m.yaw+(inside?.43:0),pitch:inside?-.075:.028,marketId:m.id};
 }

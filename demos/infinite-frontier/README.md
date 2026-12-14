@@ -927,3 +927,15 @@ camera or changing collision.
 node demos/infinite-frontier/frontier-street-setts-test.mjs
 node demos/infinite-frontier/capture-frontier-street-setts.mjs LOCAL_REVIEW_URL OUTPUT_DIR
 ```
+
+## Regional roof construction
+
+The four outland climate archetypes have separate canopy forms:
+Skyrime's laminated arch, Russet's shade sail, Stillreed's braided reed
+hip, and Cinder's split cap. Native views load all four with the same
+bounded streaming budget. The walkable market plans are unchanged.
+
+```sh
+node demos/infinite-frontier/frontier-regional-exchange-roofs-test.mjs
+node demos/infinite-frontier/capture-frontier-regional-exchange-roofs.mjs LOCAL_REVIEW_URL OUTPUT_DIR
+```

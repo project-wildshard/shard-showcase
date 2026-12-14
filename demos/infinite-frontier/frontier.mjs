@@ -368,6 +368,9 @@ const expeditions={
   const m=fieldMarket(11,7),r=marketRoad(m);return r?packReviewEntry(m,r):null;
  })():null,
  'frontier-exchange-road':mode==='frontier-exchange-road'?roadReviewEntry():null,
+ 'skyrime-market':mode==='skyrime-market'?marketEntry('approach','skyrime'):null,
+ 'stillreed-market':mode==='stillreed-market'?marketEntry('approach','stillreed'):null,
+ 'cinder-market':mode==='cinder-market'?marketEntry('approach','cinder'):null,
  'frontier-exchange':mode==='frontier-exchange'?marketEntry():null,
  'frontier-exchange-court':mode==='frontier-exchange-court'?marketEntry('court'):null,
  'far-wildlife':mode==='far-wildlife'?migrationFixture():null,
@@ -483,7 +486,7 @@ function stream(force=false){
   setMarketRoad(null);
  }
  if(!marketExchange&&nearExchange){
-  marketExchange=buildMarketExchange(nearExchange,locationOptions.get("setts")==="legacy");liveWorld.add(marketExchange.root);
+  marketExchange=buildMarketExchange(nearExchange,locationOptions.get("setts")==="legacy",locationOptions.get("roof")==="legacy");liveWorld.add(marketExchange.root);
   const road=marketRoad(nearExchange);if(road){roadMarkers=buildRoadMarkers(road);liveWorld.add(roadMarkers.root);}
   setMarketRoad(road);
   if(nearExchange.id==='market:11:7'){

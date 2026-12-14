@@ -1,3 +1,4 @@
+import {exchangeRoof,exchangeRoofName} from './frontier-regional-exchange-roofs.mjs';
 import {seatStreetSetts} from './frontier-street-setts.mjs';
 import * as T from 'three';
 import {hash} from './world.mjs';
@@ -73,7 +74,7 @@ clothMaterial.onBeforeCompile=s=>{
 clothMaterial.customProgramCacheKey=()=>'outland-market-weave-1';
 const lanternMaterial=new T.MeshStandardMaterial({vertexColors:true,side:T.DoubleSide,roughness:.41,emissive:'#e68533',emissiveIntensity:.42});
 
-export function buildMarketExchange(m,legacySetts=false){
+export function buildMarketExchange(m,legacySetts=false,legacyRoofs=false){
  const root=new T.Group();root.name=m.name+' · dry-ground salt road market';root.position.set(m.x,m.y,m.z);root.rotation.y=m.yaw;
  const S=batch(),R=batch(),F=batch(),G=batch(),cloth=clothSets[m.kind].map(ink),stone=rockSets[m.kind].map(ink);
  const floor=(u,v)=>marketGround(m,u,v)-m.y;
@@ -146,15 +147,22 @@ export function buildMarketExchange(m,legacySetts=false){
   const bedH=Math.max(yAt(near,v-l*.5),yAt(near,v+l*.5),yAt(far,v));const crown=bedH+3.9+.21*j;
   // Crosswise saddle-cut canopy. The visible edge folds above a clear bay.
   function skin(a,b){
-   const x=lerp(near,far,a),z=v+b*l*.602+Math.sin(a*Math.PI)*.23;
-   return V(x,crown+.72*Math.cos((a-.20)*Math.PI)-.51*Math.abs(b)**1.85+.23*Math.sin(b*5.3+j)*Math.sin(a*Math.PI)
-    +Math.cos(b*13*Math.PI+.8*a)*(.032+.084*(1-a)),z);
+   const x=lerp(near,far,a),[y,z]=exchangeRoof(m.kind,a,b,l,crown,j,legacyRoofs);
+   return V(x,y,v+z);
   }
   for(let row=0;row<22;row++)for(let k=0;k<27;k++){
    const a=row/22,b=(row+1)/22,s0=lerp(-1,1,k/27),s1=lerp(-1,1,(k+1)/27),edge=k<1||k>25||row<1;
    const q=edge?cloth[2]:(k+j*2)%12<3?cloth[3]:cloth[j%2];
    const c=shade(q,.88+.15*hash(row,k,m.seed)+.07*Math.sin(s0*13*Math.PI));
-   F.quad(skin(a,s0),skin(a,s1),skin(b,s1),skin(b,s0),c);panels++;
+   const hard=!legacyRoofs&&(m.kind===0||m.kind===3),sheet=hard?R:F;
+   const hue=m.kind===0&&!legacyRoofs?c.clone().lerp(stone[1],.46+.27*Math.sin(a*Math.PI)) :c;
+   const faces=[skin(a,s0),skin(a,s1),skin(b,s1),skin(b,s0)];
+   if(hard){
+    faces[0].y-=.027;faces[1].y-=.026;faces[2].y+=.027;faces[3].y+=.027;
+    if((row%5===0&&m.kind===0)||(row%4===0&&m.kind===3))
+     S.tube(faces[0],faces[1],.037,.035,m.kind===0?stone[0]:brass,false,5);
+   }
+   sheet.quad(...faces,hue);panels++;
   }
   for(const end of [-1,1]){
    let last=skin(0,end);
@@ -169,6 +177,19 @@ export function buildMarketExchange(m,legacySetts=false){
    S.tube(V(near,y+.63,Z),V(near+s*.82,A.y-.18,Z),.066,.055,timber,true,8);
    S.tube(V(far,y1+.51,Z),V(far-s*.72,B.y-.16,Z),.091,.051,timber,true,8);
    lite(near+s*.38,A.y-.87,Z,-1);
+  }
+  if(!legacyRoofs&&m.kind===0){
+   for(const side of [-1,1]){
+    const z=v+side*l*.504,collar=skin(.42,side*.8);
+    S.tube(V(near,yAt(near,z)+1.6,z),collar,.106,.081,timber,true,8);
+    S.tube(V(far,yAt(far,z)+1.5,z),collar,.108,.085,timber,true,8);
+   }
+  }
+  if(!legacyRoofs&&m.kind===2){
+   for(const side of [-1,1])for(let k=0;k<18;k++){
+    const b=lerp(-.96,.96,(k+.5)/18),a=side>0?.04:.96,h=skin(a,b),end=h.clone().add(V(side*.14,-.22-.32*hash(k,j,m.seed),.06));
+    R.tube(h,end,.023,.009,shade(cloth[2],.83+.32*hash(j,k,m.seed)),true,5);
+   }
   }
   // Boarded rear wall, low counter and display: not a solid box behind a facade.
   const back=far-s*.16,len=l*.995,h=1.77+.15*j;
@@ -202,5 +223,5 @@ export function buildMarketExchange(m,legacySetts=false){
   G.tri(q(a,.85,y+.92),q(b,.85,y+.92),V(ux,y+.92,vz),ink('#5e8282'));
  }
  root.add(S.finish('Terrain-seated slate, cedar, cast fittings',formMaterial),R.finish('Hem rods, ceramics and sacks',formMaterial),F.finish('Saddle-cut woven canopies',clothMaterial),G.finish('Amber glass and cistern basin',lanternMaterial));
- return {root,site:m,receipt:{nativeSeats,stones,panels,wares,stalls:marketStalls.length,drawBatches:root.children.length}};
+ return {root,site:m,receipt:{nativeSeats,stones,panels,wares,stalls:marketStalls.length,drawBatches:root.children.length,roofProfile:legacyRoofs?'saddle-cut shade sail':exchangeRoofName[m.kind]}};
 }
