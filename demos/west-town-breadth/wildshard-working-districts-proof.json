@@ -6,7 +6,9 @@
       "active": [
         "shardbreakEastRoadReveal",
         "eastIronwash",
-        "eastContinuousWatershed"
+        "eastContinuousWatershed",
+        "eastGrownFloor",
+        "shardbreakCliffFinish"
       ],
       "interactive": false
     },
@@ -25,7 +27,8 @@
       "active": [
         "northOvalInfield",
         "northOvalClearGround",
-        "northOvalTurfAndHardwood"
+        "northOvalTurfAndHardwood",
+        "sweptNorthMeadow"
       ],
       "interactive": false
     },
@@ -34,7 +37,8 @@
       "missing": 0,
       "active": [
         "parkGardenThroughWalk",
-        "parkOrchardProcession"
+        "parkOrchardProcession",
+        "parkLivingNursery"
       ],
       "interactive": false
     },

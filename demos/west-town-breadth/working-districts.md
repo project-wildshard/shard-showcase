@@ -6,10 +6,10 @@ Choose one of these queries. These are authoring previews, not releases.
 | Query | View |
 | --- | --- |
 | `?preset=west-junction` | Camera inspection of the reservoir, filtration courts and lift. |
-| `?preset=park-nursery-walk` | Staged Park Road walk through the growing area and conservatory. |
+| `?preset=park-nursery-walk` | Staged Park Road walk through the growing area and planted conservatory. |
 | `?preset=north-stable-workgrounds` | Playable original path beside the paddock and renovated Stable Road frontage. |
-| `?preset=north-oval-workgrounds` | Original signed riding oval and restored infield. |
-| `?preset=shardbreak-watershed` | Staged East Road approach through the woodland and waterworks to the closed pass. |
+| `?preset=north-oval-workgrounds` | Original signed riding oval and restored infield meadows. |
+| `?preset=shardbreak-watershed` | Staged East Road approach through the forest floor, wooded cliffs and waterworks to the closed pass. |
 
 To capture evidence against your own local server, run
 `node demos/west-town-breadth/capture-wildshard-working-districts.mjs URL OUTPUT`.

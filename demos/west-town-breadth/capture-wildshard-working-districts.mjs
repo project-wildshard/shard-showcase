@@ -1,21 +1,22 @@
 import assert from 'node:assert/strict';
 import {chromium} from 'playwright';
 import {mkdir,writeFile} from 'node:fs/promises';
-const [base,out]=process.argv.slice(2);
+const [base,out,...only]=process.argv.slice(2);
 if(!base||!out)throw Error('Usage: local review URL and output directory');
 await mkdir(out,{recursive:true});
 const browser=await chromium.launch({executablePath:process.env.CHROMIUM_BINARY,args:[...JSON.parse(process.env.CHROMIUM_EXTRA_ARGS??'[]'),'--enable-unsafe-swiftshader']});
 const rows=[
- ['shardbreak-watershed',['shardbreakRoadReveal' /* browser key below */, 'eastIronwash','eastContinuousWatershed'],false],
+ ['shardbreak-watershed',['shardbreakRoadReveal' /* browser key below */, 'eastIronwash','eastContinuousWatershed','eastGrownFloor','shardbreakCliffFinish'],false],
  ['north-stable-workgrounds',['stableCurtainFrontages','stableWorkingLane'],true],
- ['north-oval-workgrounds',['northOvalInfield','northOvalClearGround','northOvalTurfAndHardwood'],false],
- ['park-nursery-walk',['parkGardenThroughWalk','parkOrchardProcession'],false],
+ ['north-oval-workgrounds',['northOvalInfield','northOvalClearGround','northOvalTurfAndHardwood','sweptNorthMeadow'],false],
+ ['park-nursery-walk',['parkGardenThroughWalk','parkOrchardProcession','parkLivingNursery'],false],
  ['west-junction',['westJunctionApproach','westJunctionCollectors','westJunctionLiftWorks'],false]
 ];
 rows[0][1][0]='shardbreakEastRoadReveal';
 const result={};
 try{
  for(const [preset,keys,interactive] of rows){
+  if(only.length&&!only.includes(preset))continue;
   const p=await browser.newPage({viewport:{width:850,height:478}});
   try{
    const err=[];p.on('pageerror',e=>err.push(String(e)));p.on('console',m=>{if(m.type()==='error')err.push(m.text());});
@@ -31,6 +32,9 @@ try{
    },keys);
    assert.deepEqual(observed.active,keys,preset);assert.equal(observed.interactive,interactive,preset);
    if(interactive)assert.equal(observed.signed,1929);
+   if(preset==='park-nursery-walk')await p.evaluate(()=>window.parkGardenThroughWalk(.77));
+   if(preset==='north-oval-workgrounds')await p.evaluate(()=>window.northOvalInfieldReview('over-the-whole-oval',true));
+   if(preset==='shardbreak-watershed')await p.evaluate(()=>window.shardbreakEastRoadReveal(.73));
    await p.screenshot({path:out+'/'+preset+'.jpg',type:'jpeg',quality:86,timeout:90000});
    assert.deepEqual(err,[],preset);result[preset]=observed;console.log(preset,JSON.stringify(observed));
    await writeFile(out+'/receipt.json',JSON.stringify(result,null,2)+'\n');

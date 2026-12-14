@@ -7,14 +7,15 @@ import {resolveWestJunctionPreset} from './west-junction-environment-preset.mjs'
 const test=resolveWildshardWorkingDistricts('?preset=shardbreak-watershed');
 const east=resolveShardbreakRidgePreset(test);
 assert.equal(east.get('preset'),'shardbreak-ridge');
+assert(east.has('east-grown-forest-floor')&&east.has('shardbreak-weathered-cliff-outcrop'));
 assert(east.has('east-water-arch')&&east.has('shardbreak-keeper-switchbacks')&&east.has('east-ironwash-settling-pools')&&east.has('shardbreak-east-road-reveal'));
 const stable=resolveWildshardWorkingDistricts('?preset=north-stable-workgrounds&arrival-play');
 assert(stable.has('stable-play')&&stable.has('stable-curtain-frontages')&&stable.has('stable-shepherd-lane')&&!stable.has('arrival-play'));
 assert.throws(()=>resolveWildshardWorkingDistricts('?preset=north-stable-workgrounds&batch=bad'),/signed route/);
 const park=await resolveParkGroundsPreset(resolveWildshardWorkingDistricts('?preset=park-nursery-walk'),async()=>'batch=west-envelopes&block-study=town-walk&park-meadow-verges&range-chalk-coppice');
-assert(park.has('park-garden-through-walk')&&park.has('park-orchard-procession')&&park.has('park-rain-glass'));
+assert(park.has('park-living-nursery')&&park.has('park-garden-through-walk')&&park.has('park-orchard-procession')&&park.has('park-rain-glass'));
 const oval=resolveNorthOvalWorkgroundsPreset(resolveWildshardWorkingDistricts('?preset=north-oval-workgrounds&arrival-play'));
-assert(oval.has('north-oval-infield-landscape')&&oval.has('north-oval-turf-and-hardwood')&&!oval.has('arrival-play'));
+assert(oval.has('north-oval-swept-meadow')&&oval.has('north-oval-infield-landscape')&&oval.has('north-oval-turf-and-hardwood')&&!oval.has('arrival-play'));
 const west=resolveWestJunctionPreset(resolveWildshardWorkingDistricts('?preset=west-junction'));
 assert(west.has('west-junction-review-walk')&&!west.has('east-valley-continuous-watershed'));
 assert.equal(resolveWildshardWorkingDistricts('?batch=west-envelopes&block-study=town-walk').size,2);
