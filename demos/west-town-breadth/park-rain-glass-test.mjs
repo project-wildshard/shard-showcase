@@ -1,0 +1,16 @@
+import * as T from 'three';
+import assert from 'node:assert/strict';
+import {buildParkConservatory} from './park-conservatory.mjs';
+import {buildParkRainGlass} from './park-rain-glass.mjs';
+const s=new T.Scene(),b=new T.Group(),g=new T.Mesh(new T.PlaneGeometry(400,400),new T.MeshStandardMaterial());g.name='WIP_precinct_ground';
+s.add(b);b.add(g);const h=buildParkConservatory({scene:s,floorY:()=>.03});
+const p=s.getObjectByName('Park orchard · vaulted propagation house');
+const glass=p.children.filter(o=>o.material?.isMeshPhysicalMaterial),geo=glass.map(o=>o.geometry),first=glass[0].material;
+const r=buildParkRainGlass(s,b,()=>.03);
+assert.equal(r.receipt.glassPaneCount,29);
+assert.equal(r.receipt.newColliders,0);assert.equal(r.receipt.gutterSegments,56);
+assert.equal(r.receipt.roofGutterLength,27.64);assert.equal(r.receipt.pipeSeats.length,2);
+assert(r.receipt.drainCorners.every(c=>c.preservesClearDoors&&Math.abs(c.base[0]-h.site[0])>4.9));
+assert.deepEqual(glass.map(o=>o.geometry),geo);assert(glass.every(o=>o.material!==first));
+r.toggle(false);assert(glass.every(o=>o.material===first));r.toggle(true);assert(glass.every(o=>o.material!==first));
+console.log(JSON.stringify(r.receipt));

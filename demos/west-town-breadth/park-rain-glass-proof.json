@@ -1,0 +1,117 @@
+{
+  "scope": "Matched same-camera, same-runtime aesthetic preview; no deployed version.",
+  "geometry": {
+    "sceneryOnly": true,
+    "glassPaneCount": 29,
+    "sourceHouseGeometryUnchanged": true,
+    "originalPathAndDoorsPreserved": true,
+    "roofGutterLength": 27.64,
+    "gutterSegments": 56,
+    "pipeSeats": [
+      [
+        -118.987,
+        0.03,
+        93.985
+      ],
+      [
+        -109.213,
+        0.03,
+        108.335
+      ]
+    ],
+    "drainCorners": [
+      {
+        "side": -1,
+        "pitch": 0.138,
+        "base": [
+          -119.131,
+          0.03,
+          93.985
+        ],
+        "preservesClearDoors": true
+      },
+      {
+        "side": 1,
+        "pitch": 0.138,
+        "base": [
+          -109.069,
+          0.03,
+          108.335
+        ],
+        "preservesClearDoors": true
+      }
+    ],
+    "originalGlassTriangles": 1208,
+    "newColliders": 0,
+    "drawBatches": 2
+  },
+  "browser": {
+    "sceneryOnly": true,
+    "glassPaneCount": 29,
+    "sourceHouseGeometryUnchanged": true,
+    "originalPathAndDoorsPreserved": true,
+    "roofGutterLength": 27.64,
+    "gutterSegments": 56,
+    "pipeSeats": [
+      [
+        -133.487,
+        0,
+        93.935
+      ],
+      [
+        -123.713,
+        0,
+        108.285
+      ]
+    ],
+    "drainCorners": [
+      {
+        "side": -1,
+        "pitch": 0.138,
+        "base": [
+          -133.631,
+          0,
+          93.935
+        ],
+        "preservesClearDoors": true
+      },
+      {
+        "side": 1,
+        "pitch": 0.138,
+        "base": [
+          -123.569,
+          0,
+          108.285
+        ],
+        "preservesClearDoors": true
+      }
+    ],
+    "originalGlassTriangles": 1208,
+    "newColliders": 0,
+    "drawBatches": 2
+  },
+  "nativeRouteSamples": 1929,
+  "nativeSamplesChanged": false,
+  "frames": {
+    "from-the-orchard.png": {
+      "before": "4877aeec64c27ce6c5e3735ec6b3dd219cef2c5d55264a664e8f3a657f0ba056",
+      "after": "f14ca1ed12a76b82ad631ee924b2d4ddb6059ced39cc90c4c38ccdd11abc4f4c",
+      "changedPixelsOverSixRGB": 92478
+    },
+    "full-side-and-roof.png": {
+      "before": "837c51c1ed333a9fa6abe89e0a4f5c1158322e3df94fde5f7ed98cfce81f90ee",
+      "after": "48e0eac8036edfba5ec8d4ca1b7f46b5a662e820c27d8c7aebf34a60153a04c5",
+      "changedPixelsOverSixRGB": 124349
+    },
+    "glazing-and-landscape.png": {
+      "before": "0d5cfa86cfa0ec6a9ac6040cbd9dde13fe815be4412410b2953688c090126546",
+      "after": "5141690e3915e016fff4ad5943e26199cfc23e3bd79c2569867bc7742dfc0ff0",
+      "changedPixelsOverSixRGB": 29710
+    },
+    "inside-working-light.png": {
+      "before": "af8cb66d8c6f9290481034337e710a5bba733f3147c89096138bbfa06305e368",
+      "after": "58270045c052528cccf5c49eb07bc16bde26858a4c1261d5a5b3f9cc87ab39f2",
+      "changedPixelsOverSixRGB": 254015
+    }
+  }
+}

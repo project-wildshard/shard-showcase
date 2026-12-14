@@ -3485,3 +3485,6 @@ Add `&range-coppice-skyline` with `&range-berm&range-chalk-coppice`. Reshapes th
 
 ### Park conservatory and working grounds
 Add `&park-propagation-yards` together with `&park-conservatory&park-conservatory-working-floor`. Adds seated outdoor paving, potting benches, and irrigation basins at both ends, without adding collision or changing the original 2.6 m doors.
+
+### Park conservatory and working grounds
+Add `&park-rain-glass` together with `&park-conservatory`. Angled, pane-specific reflections, paired copper gutters and two seated outlets keep all 29 original panes and door geometry.
