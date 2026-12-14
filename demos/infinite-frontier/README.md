@@ -825,3 +825,16 @@ integrator. The wake uses short, interrupted ripples.
 node demos/infinite-frontier/frontier-swimmer-rig-test.mjs
 node demos/infinite-frontier/capture-ochre-swimmer-rig.mjs LOCAL_REVIEW_URL OUTPUT_DIR
 ```
+
+## Outland exchanges
+
+Selected 6.144 km world cells seat a small market against native grade
+instead of flattening a pad. Four regional palettes use the same
+fabric, cedar and pottery builders. Cross a gate on foot and the
+exchange name is entered in the local atlas. Unloaded markets dispose
+their four mesh buffers and regenerate from the world seed.
+
+```sh
+node demos/infinite-frontier/frontier-field-market-test.mjs
+node demos/infinite-frontier/capture-frontier-field-market.mjs LOCAL_REVIEW_URL OUTPUT_DIR
+```
