@@ -731,3 +731,15 @@ blind. The open state and expedition survive a reload.
 node demos/infinite-frontier/reedwater-canopy-route-test.mjs
 node demos/infinite-frontier/capture-reedwater-canopy-route.mjs LOCAL_REVIEW_URL OUTPUT_DIR
 ```
+
+## Live water reflections
+
+Reedwater, the Brasswater basin, and Ochre Fold have a rate-limited
+planar reflection of the actual nearby scene at walking height.
+High graphics enables it; Fast continues to use the lightweight
+weather-and-wave reflections. It is a visual layer and does not
+change the water height or navigation.
+
+```sh
+node demos/infinite-frontier/capture-frontier-water-mirrors.mjs LOCAL_REVIEW_URL OUTPUT_DIR
+```
