@@ -838,3 +838,15 @@ their four mesh buffers and regenerate from the world seed.
 node demos/infinite-frontier/frontier-field-market-test.mjs
 node demos/infinite-frontier/capture-frontier-field-market.mjs LOCAL_REVIEW_URL OUTPUT_DIR
 ```
+
+## Cairn roads
+
+A route search picks a dry, grade-limited approach to each exchange
+that has a feasible seat. It does not edit terrain. The Russet
+approach runs 322 m with 10 stacked cairns; the native keyboard and
+mouse test follows its final stretch and walks 107 m into the court.
+
+```sh
+node demos/infinite-frontier/frontier-market-road-test.mjs
+node demos/infinite-frontier/capture-frontier-market-road.mjs LOCAL_REVIEW_URL OUTPUT_DIR
+```
