@@ -3314,3 +3314,8 @@ The native deck at 18 m, safety rails and bridge stay untouched.
 ### Junction afternoon crosslight
 Add `&junction-crosslight` for a reversible western light and haze study
 in the existing renderer. No geometry, route, control or site changes.
+
+### West Junction sedge beds
+Add `&west-junction-sedges` beside `&west-junction-catchment` for two
+drainage belts of tapered sedges. Instances are anchored to the native
+grade and screened against nearby course structures and path overlays.

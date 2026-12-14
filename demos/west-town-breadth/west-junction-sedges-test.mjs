@@ -1,0 +1,16 @@
+import * as T from 'three';
+import assert from 'node:assert/strict';
+import {readFile} from 'node:fs/promises';
+import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
+globalThis.self=globalThis;
+const bytes=await readFile(process.argv[2]??new URL('../baseline/range-landscape-WIP.glb',import.meta.url));
+const {scene:base}=await new GLTFLoader().register(()=>({name:'native bridge',loadTexture:()=>Promise.resolve(new T.Texture())})).parseAsync(bytes.buffer.slice(bytes.byteOffset,bytes.byteOffset+bytes.byteLength),'');
+import {buildWestJunctionSedges} from './west-junction-sedges.mjs';
+const scene=new T.Scene();scene.add(base);
+const meshes=new Map();
+base.traverse(o=>{if(o.isMesh)meshes.set(o,[o.geometry,o.material,o.visible]);});
+const r=buildWestJunctionSedges(scene,base);
+assert(r.receipt.vegetationClumps>130&&r.receipt.tallestClump<.75&&r.receipt.vegetationClumps>360&&r.root.children.length===3);
+for(const [o,[g,m,v]] of meshes)assert(g===o.geometry&&m===o.material&&v===o.visible);
+r.toggle(false);assert(!r.root.visible);
+console.log(JSON.stringify(r.receipt));

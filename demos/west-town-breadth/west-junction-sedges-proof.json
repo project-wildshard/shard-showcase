@@ -1,0 +1,41 @@
+{
+  "geometry": {
+    "sceneryOnly": true,
+    "nativeGroundUnchanged": true,
+    "vegetationClumps": 522,
+    "watershedBands": 2,
+    "nativeMeshesChecked": 179,
+    "blockedExamples": 46,
+    "tallestClump": 0.695,
+    "sceneBatches": 3,
+    "minimumReservoirClearance": 23.75,
+    "apronOutsideCrescent": true
+  },
+  "browser": {
+    "sceneryOnly": true,
+    "nativeGroundUnchanged": true,
+    "vegetationClumps": 522,
+    "watershedBands": 2,
+    "nativeMeshesChecked": 179,
+    "blockedExamples": 46,
+    "tallestClump": 0.695,
+    "sceneBatches": 3,
+    "minimumReservoirClearance": 23.75,
+    "apronOutsideCrescent": true
+  },
+  "routeSamples": 1929,
+  "frames": {
+    "before-west-junction-sedges-low-swale.png": "a527a2781c9bcf511c6095ff7dbe16c366e9b1af23c502d1de50b98bccdbf0c8",
+    "after-west-junction-sedges-low-swale.png": "0b6f22c1856dff0c981f16c70ec44ba5884d465b73bd8f90957c4c3de74c6708",
+    "before-west-junction-sedges-reservoir-shoulder.png": "eb972644d4a663bafb6e7aeaaee3cda47fca43e49c7b53c8ddcabe6c277227ad",
+    "after-west-junction-sedges-reservoir-shoulder.png": "cf58534fa90920bed5b6285db2df4fff0c148c6721acabe5c2a33cda17b53596",
+    "before-west-junction-sedges-two-swale-view.png": "e4538d3f62e0780b7f1f044490d7394be606d884051b1fabfe75a917886f2f87",
+    "after-west-junction-sedges-two-swale-view.png": "696c971b357c3b52c92c288333ae875d92a6c9187252ffee9a04e81b16e6b38d"
+  },
+  "comparison": "Same camera and original geometry; only the rooted sedges outside existing track furniture are toggled.",
+  "changedPixelsOverThreeRGB": {
+    "low-swale": 16553,
+    "reservoir-shoulder": 7645,
+    "two-swale-view": 2961
+  }
+}
