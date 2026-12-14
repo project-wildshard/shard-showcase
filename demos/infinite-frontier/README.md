@@ -224,3 +224,15 @@ terrain, not an overlay collider.
 node demos/infinite-frontier/fogroot-test.mjs
 node demos/infinite-frontier/capture-fogroot.mjs LOCAL_REVIEW_URL OUTPUT_DIR
 ```
+
+
+Fogroot canopy detail uses an original procedural needle texture with
+alpha-tested, bent branch cards layered over the stem geometry. Bark
+and forest floor are also generated. Lower-detail fern meshes keep the
+rise in rendering cost bounded outside the immediate tile. The two
+canopy photographs use existing terrain and player seats.
+
+```sh
+node demos/infinite-frontier/fogroot-needle-cards-test.mjs
+node demos/infinite-frontier/capture-fogroot-canopy-study.mjs LOCAL_REVIEW_URL OUTPUT_DIR
+```

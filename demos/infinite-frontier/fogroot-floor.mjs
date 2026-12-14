@@ -3,22 +3,23 @@ import {TILE,SEED,hash,noise,renderedHeight} from './world.mjs';
 import {fogrootStrength,forestPathAt} from './fogroot-field.mjs';
 const C=x=>new T.Color(x),V=(a,b,c)=>new T.Vector3(a,b,c);
 const eco=new T.MeshStandardMaterial({vertexColors:true,side:T.DoubleSide,roughness:.89});
-function fronds(kind){
+function fronds(kind,detail){
  const P=[],C=[],I=[],rgb=[new T.Color('#2e6945'),new T.Color('#819050'),new T.Color('#9d9d51')];
  const add=(p,c)=>{const q=P.length/3;P.push(...p.toArray());C.push(...c.toArray());return q;};
- for(let i=0;i<9;i++){
-  const a=(i+.31)*Math.PI*2/9+(hash(i,kind,188684)-.5)*.36,L=.62+.51*hash(i,kind+1,188687),z=Math.sin(a),x=Math.cos(a);
+ const fans=detail?9:5,steps=detail?10:6;
+ for(let i=0;i<fans;i++){
+  const a=(i+.31)*Math.PI*2/fans+(hash(i,kind,188684)-.5)*.36,L=.62+.51*hash(i,kind+1,188687),z=Math.sin(a),x=Math.cos(a);
   const height=.37+.41*hash(i,kind+2,188689);
   const at=t=>V(x*(.24*t+.73*t*t)*L,Math.sin(t*2.18)*height+.14*t,z*(.24*t+.73*t*t)*L);
   let last=null;
-  for(let j=0;j<=10;j++){
-   const t=j/10,p=at(t),w=.020*(1-.67*t),a1=V(-z*w,0,x*w);
+  for(let j=0;j<=steps;j++){
+   const t=j/steps,p=at(t),w=.020*(1-.67*t),a1=V(-z*w,0,x*w);
    const col=rgb[kind].clone().multiplyScalar(.57+.42*t);
    const l=add(p.clone().add(a1),col),r=add(p.clone().sub(a1),col);
    if(last)I.push(last[0],last[1],l,last[1],r,l);
    last=[l,r];
-   if(j<1||j>9)continue;
-   const s=at(t+.07),f=p.clone().lerp(s,.52);
+   if(j<1||j>=steps)continue;
+   const s=at(t+.74/steps),f=p.clone().lerp(s,.52);
    for(const k of [-1,1]){
     const span=(.11+.13*Math.sin(Math.PI*t))*(1.19-.71*t)*L;
     const tip=f.clone().add(V(-z*k*span+x*span*.24,.027- .26*t*span,x*k*span+z*span*.24));
@@ -30,7 +31,7 @@ function fronds(kind){
  }
  const g=new T.BufferGeometry().setAttribute('position',new T.Float32BufferAttribute(P,3)).setAttribute('color', new T.Float32BufferAttribute(C,3)).setIndex(I);g.computeVertexNormals();return g;
 }
-const assets=[0,1,2].map(fronds);
+const assets=[0,1,2].map(k=>[fronds(k,false),fronds(k,true)]);
 export function forestFloor(cx,cz,n,ring,ground=null){
  const root=new T.Group(),N=40,rows=[[],[],[]];
  if(ring>1||fogrootStrength((cx+.5)*TILE,(cz+.5)*TILE)<.14)return {root,count:0};
@@ -50,7 +51,7 @@ export function forestFloor(cx,cz,n,ring,ground=null){
  let count=0;
  rows.forEach((a,k)=>{
   if(!a.length)return;
-  const g=new T.InstancedMesh(assets[k],eco,a.length);a.forEach((p,i)=>{
+  const g=new T.InstancedMesh(assets[k][ring===0?1:0],eco,a.length);a.forEach((p,i)=>{
    q.setFromAxisAngle(up,p.r);
    M.compose(V(p.x-cx*TILE,p.h-.028,p.z-cz*TILE),q,V(p.s,p.s*.94,p.s));
    g.setMatrixAt(i,M);

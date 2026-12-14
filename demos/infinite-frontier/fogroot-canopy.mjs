@@ -1,3 +1,4 @@
+import {needleCardBuilder,canopyCardMat} from './fogroot-needle-cards.mjs';
 import * as T from 'three';
 import {TILE,SEED,hash,noise,WATER,renderedHeight} from './world.mjs';
 import {fogrootStrength,forestPathAt} from './fogroot-field.mjs';
@@ -5,6 +6,28 @@ const V=(x,y,z)=>new T.Vector3(x,y,z),C=x=>new T.Color(x),tau=Math.PI*2;
 const bark=[C('#4b362b'),C('#79513e'),C('#705143'),C('#594437'),C('#958473')];
 const leaves=[C('#243a2b'),C('#37503b'),C('#586446'),C('#6d7951'),C('#415d54'),C('#8b8b58')];
 const barkMat=new T.MeshStandardMaterial({vertexColors:true,roughness:.95});
+barkMat.onBeforeCompile=s=>{
+ s.vertexShader='varying vec3 barkSeat;\n'+s.vertexShader.replace('#include <begin_vertex>',
+ '#include <begin_vertex>\n barkSeat=position;');
+ s.fragmentShader=`varying vec3 barkSeat;
+ float barkH(vec2 p){vec3 q=fract(p.xyx*vec3(.1031,.11369,.13787));q+=dot(q,q.yzx+19.19);return fract((q.x+q.y)*q.z);}
+ float barkN(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(barkH(i),barkH(i+vec2(1.,0.)),f.x),mix(barkH(i+vec2(0.,1.)),barkH(i+1.),f.x),f.y);}
+ `+s.fragmentShader.replace('#include <color_fragment>',`
+ #include <color_fragment>
+ {
+  vec3 p=barkSeat;float u=atan(p.x,p.z)*9.24;
+  vec2 b=vec2(u+barkN(vec2(u*.44,p.y*.65))*.91,p.y*.30);
+  float stripe=.5+.5*sin(b.x*5.32+barkN(b*.83)*2.52);
+  float broad=barkN(b*vec2(.44,.85));
+  float crack=smoothstep(.61,.88,stripe)*(.31+.62*broad);
+  float pixel=max(length(dFdx(p)),length(dFdy(p)));
+  float fine=(barkN(b*vec2(2.1,4.1))-.5)*(1.-smoothstep(.055,.25,pixel));
+  diffuseColor.rgb*=mix(.81,1.14,broad)*(.84+.25*crack+.18*fine);
+  diffuseColor.rgb=mix(diffuseColor.rgb,diffuseColor.rgb*vec3(.75,1.08,.73),exp(-max(0.,p.y)*.19)*broad*.43);
+ }
+ `);
+};
+barkMat.customProgramCacheKey=()=>'fogroot-damp-bark-1';
 const needles=new T.MeshStandardMaterial({vertexColors:true,roughness:.91,side:T.DoubleSide});
 function carrier(){
  const p=[],c=[],ix=[];
@@ -50,7 +73,7 @@ function evergreenSpray(g,base,angle,long,w,seed,detail){
  }
 }
 function sequoia(kind,detail){
- const seed=67171+kind*3661,logs=carrier(),fronds=carrier();
+ const seed=67171+kind*3661,logs=carrier(),fronds=carrier(),cards=needleCardBuilder();
  const wz=(hash(seed,3,199)-.5)*4.0,wx=(hash(seed,7,201)-.5)*3.5;
  const bendH=h=>V(h*h*wx,h*34.2,h*h*wz);
  const lift=[-.30,.02,1.20,2.45,5.56,9.85,15.25,21.1,27.5,32.96,34.14].map(a=>bendH(a/34.2));
@@ -69,6 +92,15 @@ function sequoia(kind,detail){
   const hitches=[o,o.clone().addScaledVector(fw,length*.38).add(V(0,-.38,0)),
    o.clone().addScaledVector(fw,length*.74).add(V(0,-.69,0)),o.clone().addScaledVector(fw,length).add(V(0,.49,0))];
   bole(logs,hitches,[.22*(1.-h*.39),.13,.067,.014],seed+i,detail?6:5);
+  const across=V(-fw.z,.045,fw.x).normalize(),cup=.75+.29*hash(i,seed,SEED+2103);
+  const crown=new T.Color('#d1d6b2').lerp(new T.Color('#9fc0a6'),.55*h).multiplyScalar(.91+.15*hash(i,kind,SEED+2109));
+  cards.append(o.clone().addScaledVector(fw,length*.22).add(V(0,.08,0)),fw,across,length*.83,1.63*cup,.44,crown,.38);
+  for(let k=0;k<(detail?3:2);k++){
+   const u=.35+.22*k,dir=a+(k%2?1:-1)*(.46+k*.15),b=V(Math.cos(dir),.041,Math.sin(dir));
+   const p=o.clone().addScaledVector(fw,length*u).add(V(0,-.22-u*.23,0));
+   const side=V(-b.z,.05,b.x).normalize();
+   cards.append(p,b,side,3.2*(1.-.37*h)*cup,1.27*cup,.61,crown,.21);
+  }
   const fans=detail?7:3;
   for(let j=0;j<fans;j++){
    const t=.22+.78*j/fans,k=hash(seed+13*i,j,SEED+1688);
@@ -84,7 +116,7 @@ function sequoia(kind,detail){
   const a=i*2.39996,o=bendH(.88+i*.005),k=hash(seed,i,164433);
   evergreenSpray(fronds,o,a,1.4+k*.89,(1.1-.045*i)*.38,seed-i,detail);
  }
- return [logs.geometry(),fronds.geometry()];
+ return [logs.geometry(),fronds.geometry(),cards.bake()];
 }
 const prototypes=Array.from({length:4},(_,i)=>[sequoia(i,false),sequoia(i,true)]);
 export function rootedFogroot(cx,cz,n,ring,ground=null){
@@ -112,7 +144,7 @@ export function rootedFogroot(cx,cz,n,ring,ground=null){
  for(const [i,rows] of groups.entries()){
   if(!rows.length)continue;
   for(const [part,g] of prototypes[i][nearest].entries()){
-   const mesh=new T.InstancedMesh(g,part?needles:barkMat,rows.length);
+   const mesh=new T.InstancedMesh(g,part===2?canopyCardMat:part===1?needles:barkMat,rows.length);
    mesh.receiveShadow=true;mesh.castShadow=nearest&&part===0;
    rows.forEach((f,j)=>{
     q.setFromAxisAngle(up,f.a);
