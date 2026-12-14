@@ -37,7 +37,7 @@ export function resolveWildshardWorkingDistricts(search){
    for(const k of ['park-growing-court-reveal-active','park-nursery-shelter-courts','park-nursery-back-garden-woods'])o.set(k,'');
   }
  }else if(['north-stable-workgrounds','stable-field-windbreak-reveal','north-pasture-watershed-reveal',
-  'north-stable-through-reveal','north-paddock-meadow-reveal','north-oval-southern-reveal','north-riding-longlight'].includes(choice)){
+  'north-stable-through-reveal','north-paddock-meadow-reveal','north-oval-southern-reveal','north-riding-longlight','north-oval-working-gates'].includes(choice)){
   for(const [k,v] of [['batch','west-envelopes'],['block-study','town-walk']]){
    if(o.has(k)&&o.get(k)!==v)throw Error('This North Stable preview retains the signed route and town geometry');
    o.set(k,v);
@@ -45,12 +45,13 @@ export function resolveWildshardWorkingDistricts(search){
   for(const k of stable)o.set(k,'');
   for(const k of games)o.delete(k);
   if(choice!=='north-stable-workgrounds')for(const k of ['stable-saddle-gate-arch','stable-north-field-service-houses','stable-field-windbreak'])o.set(k,'');
-  if(['north-pasture-watershed-reveal','north-stable-through-reveal','north-paddock-meadow-reveal','north-oval-southern-reveal','north-riding-longlight'].includes(choice))o.set('north-pasture-watershed','');
-  if(['north-stable-through-reveal','north-paddock-meadow-reveal','north-oval-southern-reveal','north-riding-longlight'].includes(choice))o.set('north-stable-through-reveal','');
-  if(['north-paddock-meadow-reveal','north-oval-southern-reveal','north-riding-longlight'].includes(choice))for(const k of ['north-course-ground','north-paddock-meadow-ribbons'])o.set(k,'');
-  if(['north-oval-southern-reveal','north-riding-longlight'].includes(choice))for(const k of ['north-course-start-hall','north-course-sawtooth','north-oval-infield-landscape',
+  if(['north-pasture-watershed-reveal','north-stable-through-reveal','north-paddock-meadow-reveal','north-oval-southern-reveal','north-riding-longlight','north-oval-working-gates'].includes(choice))o.set('north-pasture-watershed','');
+  if(['north-stable-through-reveal','north-paddock-meadow-reveal','north-oval-southern-reveal','north-riding-longlight','north-oval-working-gates'].includes(choice))o.set('north-stable-through-reveal','');
+  if(['north-paddock-meadow-reveal','north-oval-southern-reveal','north-riding-longlight','north-oval-working-gates'].includes(choice))for(const k of ['north-course-ground','north-paddock-meadow-ribbons'])o.set(k,'');
+  if(['north-oval-southern-reveal','north-riding-longlight','north-oval-working-gates'].includes(choice))for(const k of ['north-course-start-hall','north-course-sawtooth','north-oval-infield-landscape',
    'north-riding-meadow','north-oval-turf-and-hardwood','north-oval-swept-meadow','north-oval-south-leg'])o.set(k,'');
-  if(choice==='north-riding-longlight')o.set('north-riding-longlight','');
+  if(['north-riding-longlight','north-oval-working-gates'].includes(choice))o.set('north-riding-longlight','');
+  if(choice==='north-oval-working-gates')o.set('north-oval-working-gates','');
  }else if(choice==='range-exercise-grounds'){
   for(const [k,v] of [['batch','west-envelopes'],['block-study','town-walk']]){
    if(o.has(k)&&o.get(k)!==v)throw Error('This Range preview retains the signed route and town geometry');

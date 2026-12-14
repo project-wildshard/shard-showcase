@@ -39,6 +39,6 @@ export function setNorthRidingLight(scene,sun,renderer){
   dirty=false;shadow.needsUpdate=false;renderer.shadowMap.needsUpdate=false;
  }
  toggle(true);
- return {toggle,place,after,receipt:{existingSunAndSkyReused:true,shadowAnchor:pivot.toArray(),sunOffset:side.toArray(),fixedWorldShadow:true,
+ return {toggle,place,after,invalidate:()=>{dirty=active;},receipt:{existingSunAndSkyReused:true,shadowAnchor:pivot.toArray(),sunOffset:side.toArray(),fixedWorldShadow:true,
   shadowAtlas:[res,res],newPasses:0,signedRouteUnchanged:true,addedColliders:0}};
 }

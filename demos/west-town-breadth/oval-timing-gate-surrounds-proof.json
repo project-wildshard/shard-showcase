@@ -1,0 +1,303 @@
+{
+  "signed": 1929,
+  "missing": 0,
+  "approach": {
+    "meters": 76.87,
+    "nativeFloorSamples": 1128,
+    "geometryClearanceRays": 6750,
+    "largestStep": 0.01,
+    "signedRoadMeshes": [
+      "Stable_to_paddock_approach",
+      "Paddock_central_route",
+      "Paddock_to_oval_chute_12m"
+    ],
+    "editedColliders": 0,
+    "changesGameplay": false,
+    "scope": "single native scene camera take"
+  },
+  "oval": {
+    "metres": 120.47,
+    "signedFloorSamples": 1524,
+    "geometryClearanceRays": 9126,
+    "signedOvalLength": 479,
+    "maximumFloorStep": 0.01,
+    "editedColliders": 0
+  },
+  "light": {
+    "existingSunAndSkyReused": true,
+    "shadowAnchor": [
+      -93,
+      3.4,
+      -117
+    ],
+    "sunOffset": [
+      -88,
+      40,
+      -24
+    ],
+    "fixedWorldShadow": true,
+    "shadowAtlas": [
+      4096,
+      4096
+    ],
+    "newPasses": 0,
+    "signedRouteUnchanged": true,
+    "addedColliders": 0
+  },
+  "gates": {
+    "originalCueMeshesRetained": 32,
+    "newBronzeGateSurrounds": 8,
+    "modelledCurvedPlates": 296,
+    "exactNativeSupports": [
+      [
+        -145,
+        0.04,
+        -149.19
+      ],
+      [
+        -145,
+        0.04,
+        -146.81
+      ],
+      [
+        -105,
+        0.04,
+        -149.19
+      ],
+      [
+        -105,
+        0.04,
+        -146.81
+      ],
+      [
+        -29.19,
+        0.04,
+        -169
+      ],
+      [
+        -26.81,
+        0.04,
+        -169
+      ],
+      [
+        -29.19,
+        0.04,
+        -203
+      ],
+      [
+        -26.81,
+        0.04,
+        -203
+      ],
+      [
+        -100,
+        0.04,
+        -225.19
+      ],
+      [
+        -100,
+        0.04,
+        -222.81
+      ],
+      [
+        -145,
+        0.04,
+        -225.19
+      ],
+      [
+        -145,
+        0.04,
+        -222.81
+      ],
+      [
+        -217.19,
+        0.04,
+        -203
+      ],
+      [
+        -214.81,
+        0.04,
+        -203
+      ],
+      [
+        -217.19,
+        0.04,
+        -169
+      ],
+      [
+        -214.81,
+        0.04,
+        -169
+      ]
+    ],
+    "existingCueOpenDiameterUnchanged": true,
+    "addedColliders": 0,
+    "newBatches": 3
+  },
+  "native": [
+    {
+      "name": "south-course-first-gate",
+      "eye": [
+        -98.6,
+        1.81,
+        -151.21
+      ],
+      "aim": [
+        -105.5,
+        1.91,
+        -148
+      ],
+      "on": false,
+      "key": "oval-timing-surrounds",
+      "draws": 3314,
+      "triangles": 1896495
+    },
+    {
+      "name": "south-course-first-gate",
+      "eye": [
+        -98.6,
+        1.81,
+        -151.21
+      ],
+      "aim": [
+        -105.5,
+        1.91,
+        -148
+      ],
+      "on": true,
+      "key": "oval-timing-surrounds",
+      "draws": 3320,
+      "triangles": 1950447
+    },
+    {
+      "name": "south-course-second-gate",
+      "eye": [
+        -138.4,
+        1.8,
+        -152.3
+      ],
+      "aim": [
+        -145,
+        2.07,
+        -148
+      ],
+      "on": false,
+      "key": "oval-timing-surrounds",
+      "draws": 3166,
+      "triangles": 1714025
+    },
+    {
+      "name": "south-course-second-gate",
+      "eye": [
+        -138.4,
+        1.8,
+        -152.3
+      ],
+      "aim": [
+        -145,
+        2.07,
+        -148
+      ],
+      "on": true,
+      "key": "oval-timing-surrounds",
+      "draws": 3172,
+      "triangles": 1767977
+    },
+    {
+      "name": "the-east-bend",
+      "eye": [
+        -32.3,
+        1.81,
+        -161.3
+      ],
+      "aim": [
+        -28.8,
+        2.07,
+        -171.7
+      ],
+      "on": false,
+      "key": "oval-timing-surrounds",
+      "draws": 1938,
+      "triangles": 1302397
+    },
+    {
+      "name": "the-east-bend",
+      "eye": [
+        -32.3,
+        1.81,
+        -161.3
+      ],
+      "aim": [
+        -28.8,
+        2.07,
+        -171.7
+      ],
+      "on": true,
+      "key": "oval-timing-surrounds",
+      "draws": 1944,
+      "triangles": 1356349
+    },
+    {
+      "name": "across-the-north-straight",
+      "eye": [
+        -91.1,
+        2.34,
+        -220.07
+      ],
+      "aim": [
+        -101.83,
+        2.04,
+        -224
+      ],
+      "on": false,
+      "key": "oval-timing-surrounds",
+      "draws": 2071,
+      "triangles": 1751278
+    },
+    {
+      "name": "across-the-north-straight",
+      "eye": [
+        -91.1,
+        2.34,
+        -220.07
+      ],
+      "aim": [
+        -101.83,
+        2.04,
+        -224
+      ],
+      "on": true,
+      "key": "oval-timing-surrounds",
+      "draws": 2077,
+      "triangles": 1805230
+    }
+  ],
+  "matchedNativeComparisons": [
+    {
+      "view": "south-course-first-gate",
+      "pixelsOverSixRGB": 16338,
+      "before": "060cebee6bed6a08df8bb3bdaccf53009ac3ad0e50f81c294337358a7ebc6697",
+      "after": "be8b5950e8400f5a18f36eb42e533c93cbdb881bbaec82f58f58ef7b820d28c3"
+    },
+    {
+      "view": "south-course-second-gate",
+      "pixelsOverSixRGB": 15415,
+      "before": "b1f1364f9368cf47a5071e9d9a9837871edd77017483363b1f97d6d74ff4e84b",
+      "after": "853914953c54dda8c10346996a274aa91e841af27583f425251e1df1a2ebcc4c"
+    },
+    {
+      "view": "the-east-bend",
+      "pixelsOverSixRGB": 9512,
+      "before": "dbce79da79de64e107973d96a467db0ca753d6b07094a50bc63adf46c4d66c24",
+      "after": "4f059b296bb7714443aa7e59c81a4582806af816306533f1ada030c09fe2dfd6"
+    },
+    {
+      "view": "across-the-north-straight",
+      "pixelsOverSixRGB": 6178,
+      "before": "c52acccf9daaa3a8dcf7500be71e01e1f5dbb22cd6eb8a784bc7b00dd3cae200",
+      "after": "949e0d5f8ae0e90736cdddbc8d127074f8d01813eaad34f3e21e0bc5f4127aab"
+    }
+  ],
+  "previewOnly": true,
+  "scope": "Bronze surrounds cast shadow; original visual cue geometry, native track and camera route retained."
+}

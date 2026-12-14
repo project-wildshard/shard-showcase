@@ -20,6 +20,7 @@ export function makeNorthOvalSouthLeg(scene,base,floor){
  for(const group of [base,...[
   'North Oval · track marshals’ field commons and planted infield',
   'North course roof, ironwork and timber cabinet of the start hall',
+  'Riding oval · bronze timing arch surrounds around original cues',
   'North Oval · wind-combed meadow seedheads in four broad natural drifts'
  ].map(n=>scene.getObjectByName(n)).filter(Boolean)])group.traverseVisible(o=>{
   if(!o.isMesh||o.isInstancedMesh||o===track||o===chute)return;
