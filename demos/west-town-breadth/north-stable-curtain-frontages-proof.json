@@ -1,0 +1,97 @@
+{
+  "native": {
+    "sceneryOnly": true,
+    "nativeFacadesKept": true,
+    "originalTraversalUnchanged": true,
+    "facadeSpans": [
+      {
+        "nativeLot": 16,
+        "weatherEaveDepth": 0.81,
+        "upperWindows": 3,
+        "form": "recessed and shuttered upper bays"
+      },
+      {
+        "nativeLot": 17,
+        "weatherEaveDepth": 1.33,
+        "upperWindows": 3,
+        "form": "recessed and shuttered upper bays"
+      },
+      {
+        "nativeLot": 18,
+        "weatherEaveDepth": 1.58,
+        "upperWindows": 2,
+        "form": "braced upper balconies"
+      }
+    ],
+    "shingledPanels": 408,
+    "shapedWindowArchPieces": 128,
+    "shutterLeaves": 112,
+    "visibleEaveRafters": 72,
+    "clearanceAboveOriginalStreet": 6.47,
+    "visualBatches": 5,
+    "addedColliders": 0
+  },
+  "browser": {
+    "frontages": {
+      "sceneryOnly": true,
+      "nativeFacadesKept": true,
+      "originalTraversalUnchanged": true,
+      "facadeSpans": [
+        {
+          "nativeLot": 16,
+          "weatherEaveDepth": 0.81,
+          "upperWindows": 3,
+          "form": "recessed and shuttered upper bays"
+        },
+        {
+          "nativeLot": 17,
+          "weatherEaveDepth": 1.33,
+          "upperWindows": 3,
+          "form": "recessed and shuttered upper bays"
+        },
+        {
+          "nativeLot": 18,
+          "weatherEaveDepth": 1.58,
+          "upperWindows": 2,
+          "form": "braced upper balconies"
+        }
+      ],
+      "shingledPanels": 408,
+      "shapedWindowArchPieces": 128,
+      "shutterLeaves": 112,
+      "visibleEaveRafters": 72,
+      "clearanceAboveOriginalStreet": 6.47,
+      "visualBatches": 5,
+      "addedColliders": 0
+    },
+    "joined": 1929,
+    "missing": 0
+  },
+  "sameCameraComparisons": {
+    "from-the-west-pasture": {
+      "pixelsDifference12OrMore": 32213,
+      "pixelCount": 455400,
+      "meanAbsoluteRGB": 3.938
+    },
+    "over-the-stable-threshold": {
+      "pixelsDifference12OrMore": 11624,
+      "pixelCount": 455400,
+      "meanAbsoluteRGB": 1.044
+    },
+    "shot-from-the-fence-line": {
+      "pixelsDifference12OrMore": 21713,
+      "pixelCount": 455400,
+      "meanAbsoluteRGB": 2.254
+    },
+    "stable-road-and-town-roofs": {
+      "pixelsDifference12OrMore": 7696,
+      "pixelCount": 455400,
+      "meanAbsoluteRGB": 0.743
+    },
+    "workfront-height": {
+      "pixelsDifference12OrMore": 51597,
+      "pixelCount": 455400,
+      "meanAbsoluteRGB": 4.783
+    }
+  }
+}
