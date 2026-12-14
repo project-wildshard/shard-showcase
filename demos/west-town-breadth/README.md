@@ -3506,3 +3506,6 @@ The complete 1.6 m corridor was independently checked at 315 native footing poin
 Add &west-junction-pressure-yards alongside &reservoir-and-sailworks. Two seated workyards frame the tower and original tank from the ground and bridge. Both valve headers and two filter tubs sit outside the original usable travel corridor; no collision, tank, deck, or path geometry changes.
 
 The Park crossing removes only the overlapping decorative tufts from the original seeded verge. Stone paving and the 27.38 m route remain in their original positions.
+
+### West Junction linked service ground
+Add &west-junction-service-ground with &reservoir-and-sailworks and &west-junction-pressure-yards. The original native floor picks up connecting stone setts, a worn tank apron and drainage color where both working courts meet the bridge. No original route or support mesh changes.

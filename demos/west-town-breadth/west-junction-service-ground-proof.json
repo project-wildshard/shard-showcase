@@ -1,0 +1,52 @@
+{
+  "scope": "Matched same-camera, same-runtime aesthetic preview; no deployed version.",
+  "geometry": {
+    "materialOnly": true,
+    "originalGroundUnchanged": true,
+    "originalTankUnchanged": true,
+    "linkingWorkYards": 2,
+    "nativeBridgeFootingsUntouched": true,
+    "paintScopeXZ": [
+      -239,
+      -140,
+      -148,
+      -70
+    ],
+    "addedDraws": 0,
+    "addedColliders": 0
+  },
+  "browser": {
+    "materialOnly": true,
+    "originalGroundUnchanged": true,
+    "originalTankUnchanged": true,
+    "linkingWorkYards": 2,
+    "nativeBridgeFootingsUntouched": true,
+    "paintScopeXZ": [
+      -239,
+      -140,
+      -148,
+      -70
+    ],
+    "addedDraws": 0,
+    "addedColliders": 0
+  },
+  "nativeRouteSamples": 1929,
+  "nativeSamplesChanged": false,
+  "frames": {
+    "from-headhouse-approach.png": {
+      "before": "ceba715551de5d446b50bc04ddb7f1b6b19d3bc625e18b18e4a0ede8b9082386",
+      "after": "015d09bb26dfc1e1186734f80728b80d74a6e765457b06aaedc97711441b4e34",
+      "changedPixelsOverSixRGB": 160024
+    },
+    "from-lift-gallery.png": {
+      "before": "6c2f911e02bb1e80cd714d28e58ea6412657114cb7537d03e9fa90b1bbddd62d",
+      "after": "6c2f911e02bb1e80cd714d28e58ea6412657114cb7537d03e9fa90b1bbddd62d",
+      "changedPixelsOverSixRGB": 0
+    },
+    "from-tank-apron.png": {
+      "before": "2c9f3d91da9d07dd04db3266f2f9278460029ee92bfd2fa78dbb0b6dbcbb83be",
+      "after": "8c08dbcf652111090457b85f89fa976d13d773e66b484a3ef13020973eac907d",
+      "changedPixelsOverSixRGB": 165749
+    }
+  }
+}
