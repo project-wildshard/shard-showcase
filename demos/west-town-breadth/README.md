@@ -3446,3 +3446,6 @@ To reproduce the paced local film, pass that exact local preview URL and an outp
 ### Play the upgraded Civic Watercourse preview
 Open the same local review page with `?preset=civic-watercourse`, then choose **Walk from West Gate**. The preset joins the original arrival and Watercourt review with the verified market, plaza, canal, East Valley and skyline art. Use WASD or the visible touch buttons; look by dragging. Find the bronze throttle in the Pump House to control the existing sluice. This is the repository's native review walk, not the live shooter or a new combat mode.
 The selected path was separately checked from Main Street into the Pump House. The browser preset was also verified at a 390×844 viewport with held touch input at West Gate. This does not claim full touch traversal on a physical iPhone.
+
+### North Stable field commons
+Add `&stable-field-commons`. A rounded limestone trough and open forage shelter give the North Stable field two distinct working bays. Both seat to original terrain, entirely outside the existing hoof track and fence runs.

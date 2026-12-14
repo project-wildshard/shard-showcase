@@ -1,0 +1,17 @@
+import assert from 'node:assert/strict';
+import {readFile} from 'node:fs/promises';
+import * as T from 'three';
+import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
+import {buildStableFieldCommons} from './stable-field-commons.mjs';
+globalThis.self=globalThis;
+const n=await readFile(process.argv[2]??new URL('../baseline/range-landscape-WIP.glb',import.meta.url));
+const loader=new GLTFLoader().register(()=>({name:'geometry-only',loadTexture:()=>Promise.resolve(new T.Texture())}));
+const base=(await loader.parseAsync(n.buffer.slice(n.byteOffset,n.byteOffset+n.byteLength),'')).scene,s=new T.Scene(),o=[],ray=new T.Raycaster(),down=new T.Vector3(0,-1,0);
+base.traverse(m=>{if(m.isMesh)o.push(m);});s.add(base);s.updateMatrixWorld(true);
+const before=o.map(m=>m.geometry),floorY=(x,z)=>{ray.set(new T.Vector3(x,.63,z),down);ray.far=1;return ray.intersectObjects(o,false)[0]?.point.y??null;};
+const q=await buildStableFieldCommons(s,base,floorY),r=q.receipt;
+assert(r.sceneryOnly&&r.stableTrackAndFencesUnchanged&&r.checkedOriginalGroundSeats===70&&r.restYards===2&&r.nativeCollidersAdded===0);
+assert(o.every((m,i)=>m.geometry===before[i]));
+assert(q.root.children.length===4&&r.ashlar>150&&r.roofPanels===375);
+q.toggle(false);assert(!q.root.visible);q.toggle(true);assert(q.root.visible);
+console.log(JSON.stringify(r));

@@ -1,0 +1,68 @@
+{
+  "scope": "Matched same-camera, same-runtime aesthetic preview; no deployed version.",
+  "geometry": {
+    "sceneryOnly": true,
+    "stableTrackAndFencesUnchanged": true,
+    "checkedOriginalGroundSeats": 70,
+    "restYards": 2,
+    "ashlar": 336,
+    "roofPanels": 375,
+    "continuousCopperSkin": true,
+    "stationCenters": [
+      [
+        -46.55,
+        3.1720657846433043e-18,
+        -70.2
+      ],
+      [
+        -25.18,
+        6.3441315692866086e-18,
+        -73.89
+      ]
+    ],
+    "nativeCollidersAdded": 0,
+    "drawBatches": 4
+  },
+  "browser": {
+    "sceneryOnly": true,
+    "stableTrackAndFencesUnchanged": true,
+    "checkedOriginalGroundSeats": 70,
+    "restYards": 2,
+    "ashlar": 336,
+    "roofPanels": 375,
+    "continuousCopperSkin": true,
+    "stationCenters": [
+      [
+        -46.55,
+        3.1720657846433043e-18,
+        -70.2
+      ],
+      [
+        -25.18,
+        6.3441315692866086e-18,
+        -73.89
+      ]
+    ],
+    "nativeCollidersAdded": 0,
+    "drawBatches": 4
+  },
+  "nativeRouteSamples": 1929,
+  "nativeSamplesChanged": false,
+  "frames": {
+    "forage-shed-from-stable-lane.png": {
+      "before": "e95e2319c03dd1e3faa718e6a350300b6455e077f6030374cf473c2efaa53ac7",
+      "after": "b9d234e49de38148d9c0b7e649c981976dd88474352047c3a6d382983add9389",
+      "changedPixelsOverSixRGB": 49581
+    },
+    "north-gate-to-pasture.png": {
+      "before": "e3c756ec6ad6eae9732c6c5bdca9a86c5acccc559e0269f30f143610a4c950c4",
+      "after": "972d70080aff1efc69c715f512a9c4b917c3a8115f5a66bc2482eb63d07b96af",
+      "changedPixelsOverSixRGB": 24785
+    },
+    "watering-yard-from-hoof-track.png": {
+      "before": "2ece6c690e030ee5f54bb9747d967d73c34b13d2c1c690120c2f207071c9647b",
+      "after": "f515f7318b733706b3e4d84a80bdf28427eab3f0319185513c3b90522565eca9",
+      "changedPixelsOverSixRGB": 11378
+    }
+  }
+}
