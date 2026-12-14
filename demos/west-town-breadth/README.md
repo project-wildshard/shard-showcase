@@ -3405,3 +3405,6 @@ Add `&civic-canopy-courts`. Rebuild the three plaza canopies as colored sailclot
 
 ### Market working windows
 Add `&market-working-windows`. Give eight original display bays a warm crafted interior edge while preserving original signs, frames, and the native road.
+
+### Civic beacon cistern
+Add `&civic-beacon-cistern`. Add moving sheets and reflective shallow water wholly within the original 5 by 5 m landmark base.

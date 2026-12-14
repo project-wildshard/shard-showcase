@@ -1,0 +1,44 @@
+{
+  "geometry": {
+    "sceneryOnly": true,
+    "nativePlinthUnchanged": true,
+    "nativeRouteUnchanged": true,
+    "originalFootprintMeters": [
+      5,
+      5
+    ],
+    "waterCrest": 1.327,
+    "waterSheets": 8,
+    "visibleSheetWidthMeters": 4.128,
+    "shallowWaterQuarters": 4,
+    "bronzeReturnGrates": 8,
+    "addedColliders": 0
+  },
+  "browser": {
+    "sceneryOnly": true,
+    "nativePlinthUnchanged": true,
+    "nativeRouteUnchanged": true,
+    "originalFootprintMeters": [
+      5,
+      5
+    ],
+    "waterCrest": 1.327,
+    "waterSheets": 8,
+    "visibleSheetWidthMeters": 4.128,
+    "shallowWaterQuarters": 4,
+    "bronzeReturnGrates": 8,
+    "addedColliders": 0
+  },
+  "routeSamples": 1929,
+  "frames": {
+    "before-civic-beacon-cistern-main-street-approach.png": "e7b53016df5d22e5f30927b79060bf4a308e0fcbd20885704e89afbc4d84c128",
+    "after-civic-beacon-cistern-main-street-approach.png": "6ae9e7ca2b7c2ea055ac5b97e1cbbbba061ef2fed61b6650194f414a9d0980f2",
+    "before-civic-beacon-cistern-cistern-at-walk-height.png": "1763e21a337c317acff35e90dcd6217f1e18c411dacfba7cccb951dcbbb88571",
+    "after-civic-beacon-cistern-cistern-at-walk-height.png": "10a5f152d0c33b402d98608e46bbc845be485c6ed67c98222276ed14ac161a90"
+  },
+  "comparison": "Same camera and original geometry; only the civic-beacon-cistern layer is toggled.",
+  "changedPixelsOverThreeRGB": {
+    "main-street-approach": 3413,
+    "cistern-at-walk-height": 23025
+  }
+}

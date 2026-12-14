@@ -1,0 +1,16 @@
+import * as T from 'three';
+import {readFile} from 'node:fs/promises';
+import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
+globalThis.self=globalThis;
+const loader=new GLTFLoader().register(()=>({name:'read-only donors',loadTexture:()=>Promise.resolve(new T.Texture())}));
+const bytes=await readFile(process.argv[2]??new URL("../baseline/range-landscape-WIP.glb",import.meta.url)),doc=await loader.parseAsync(bytes.buffer.slice(bytes.byteOffset,bytes.byteOffset+bytes.byteLength),'');
+doc.scene.updateMatrixWorld(true);
+import assert from 'node:assert/strict';
+import {buildCivicBeaconCistern} from './civic-beacon-cistern.mjs';
+const s=new T.Scene(),b=doc.scene;s.add(b);s.updateMatrixWorld(true);
+const flag=b.getObjectByName('22m_obelisk_source_landmark'),g=flag.geometry,v=flag.visible;
+const a=buildCivicBeaconCistern(s,b),r=a.receipt;
+assert(r.sceneryOnly&&r.nativePlinthUnchanged&&r.nativeRouteUnchanged);
+assert(r.waterSheets===8&&r.shallowWaterQuarters===4&&r.visibleSheetWidthMeters>4.0&&r.bronzeReturnGrates===8&&r.addedColliders===0);
+a.toggle(false);assert(!a.root.visible&&flag.geometry===g&&flag.visible===v);
+console.log(JSON.stringify(r));
