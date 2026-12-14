@@ -23,17 +23,19 @@ export function resolveWildshardWorkingDistricts(search){
  if(choice==='civic-market-reveal'){
   o.set('preset','civic-watercourse');
   for(const flag of ['civic-market-reveal','market-street-sails','ward-awning-wind','main-street-roof-lanterns','main-street-loom-palette','civic-avenue-materials','civic-roofline-swifts'])o.set(flag,'');
- }else if(choice==='shardbreak-watershed'||choice==='shardbreak-ironwash-reveal'||choice==='shardbreak-ironwash-sidelight'||choice==='shardbreak-forge-terraces'||choice==='shardbreak-mineral-faces'||choice==='shardbreak-working-forges'){
+ }else if(choice==='shardbreak-watershed'||choice==='shardbreak-ironwash-reveal'||choice==='shardbreak-ironwash-sidelight'||choice==='shardbreak-forge-terraces'||choice==='shardbreak-mineral-faces'||choice==='shardbreak-light-studies'||choice==='shardbreak-copper-morning'||choice==='shardbreak-working-forges'){
   o.set('preset','shardbreak-ridge');
   for(const k of watershed)o.set(k,'');
-  if(choice==='shardbreak-ironwash-reveal'||choice==='shardbreak-ironwash-sidelight'||choice==='shardbreak-forge-terraces'||choice==='shardbreak-mineral-faces'||choice==='shardbreak-working-forges'){
+  if(choice==='shardbreak-ironwash-reveal'||choice==='shardbreak-ironwash-sidelight'||choice==='shardbreak-forge-terraces'||choice==='shardbreak-mineral-faces'||choice==='shardbreak-light-studies'||choice==='shardbreak-copper-morning'||choice==='shardbreak-working-forges'){
    for(const k of ['east-road-coppice-canopy','east-road-shoulder-stonework','braided-weir-weathered-masonry'])o.set(k,'');
    for(const k of games)o.delete(k);
-   if(choice==='shardbreak-ironwash-sidelight'||choice==='shardbreak-forge-terraces'||choice==='shardbreak-mineral-faces'||choice==='shardbreak-working-forges')for(const flag of ['shardbreak-gallery-weather-hoods','shardbreak-long-shadow-hour'])o.set(flag,'');
+   if(choice==='shardbreak-ironwash-sidelight'||choice==='shardbreak-forge-terraces'||choice==='shardbreak-mineral-faces'||choice==='shardbreak-light-studies'||choice==='shardbreak-copper-morning'||choice==='shardbreak-working-forges')for(const flag of ['shardbreak-gallery-weather-hoods','shardbreak-long-shadow-hour'])o.set(flag,'');
   }
-  if(choice==='shardbreak-forge-terraces'||choice==='shardbreak-mineral-faces'||choice==='shardbreak-working-forges')for(const k of ['east-forge-terrace-awnings','east-road-watercatch-runnels'])o.set(k,'');
-  if(choice==='shardbreak-mineral-faces')o.set('shardbreak-ironwashed-cliff','');
+  if(choice==='shardbreak-forge-terraces'||choice==='shardbreak-mineral-faces'||choice==='shardbreak-light-studies'||choice==='shardbreak-copper-morning'||choice==='shardbreak-working-forges')for(const k of ['east-forge-terrace-awnings','east-road-watercatch-runnels'])o.set(k,'');
+  if(choice==='shardbreak-mineral-faces'||choice==='shardbreak-light-studies'||choice==='shardbreak-copper-morning')o.set('shardbreak-ironwashed-cliff','');
   if(choice==='shardbreak-working-forges')o.set('east-ironwash-working-stations','');
+  if(choice==='shardbreak-light-studies'||choice==='shardbreak-copper-morning')o.set('shardbreak-light-studies','');
+  if(choice==='shardbreak-copper-morning')o.set('shardbreak-copper-morning','');
  }else if(choice==='park-nursery-walk'||choice==='park-growing-court-reveal'){
   o.set('preset','park-grounds');o.set('park-garden-through-walk','');o.set('park-living-nursery','');
   if(choice==='park-growing-court-reveal'){

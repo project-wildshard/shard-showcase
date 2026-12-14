@@ -9,7 +9,9 @@ const sunOff=Object.freeze([-56,28,-30]);
 const lateSun=Object.freeze([-51,18,39]);
 const looks=Object.freeze({
  wide:{offset:null,sun:'#ffdbad',strength:3.12,sky:'#b4cce2',ground:'#6d7866',fill:.72,env:.245,exposure:1.012},
- 'long-shadow':{offset:lateSun,sun:'#ffe1b6',strength:2.68,sky:'#97b9de',ground:'#635f50',fill:.89,env:.264,exposure:1.018}
+ 'long-shadow':{offset:lateSun,sun:'#ffe1b6',strength:2.68,sky:'#97b9de',ground:'#635f50',fill:.89,env:.264,exposure:1.018},
+ 'weather-break':{offset:Object.freeze([-29,34,-48]),sun:'#f9c592',strength:3.59,sky:'#88b8da',ground:'#736e65',fill:.94,env:.273,exposure:1.009},
+ 'copper-morning':{offset:Object.freeze([-31,13,57]),sun:'#ffbd7e',strength:4.06,sky:'#79a5d4',ground:'#655948',fill:.98,env:.299,exposure:1.001}
 });
 export function buildShardbreakWideCompositionLight(scene,sun,renderer,{staticShadows=false,treatment="wide"}={}){
  let recipe=looks[treatment];

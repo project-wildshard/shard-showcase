@@ -1,0 +1,273 @@
+{
+  "signed": 1929,
+  "missing": 0,
+  "route": {
+    "sceneryCameraOnly": true,
+    "routeMeters": 87.23,
+    "sampledNativeFloorPositions": 1330,
+    "checkedGeometryRays": 7950,
+    "spanWidth": 2.42,
+    "originalGradeMaxStep": 0.0008,
+    "leafTouches": 0,
+    "testedStaticGroups": [
+      "aqueduct",
+      "native roads",
+      "forges",
+      "upper galleries",
+      "lower settling pools"
+    ],
+    "originalRouteUnchanged": true,
+    "starts": [
+      7.78,
+      1.35
+    ],
+    "endAtPassOnly": [
+      94.94,
+      0.67
+    ],
+    "chapters": [
+      "East Gate",
+      "Road past the forge terraces",
+      "Sightline into the aqueduct",
+      "East Ironwash and the valley",
+      "Under Braided Weir",
+      "Waterkeepers\u2019 steps above the road",
+      "Below the cliff galleries",
+      "Shardbreak Pass threshold"
+    ]
+  },
+  "yards": {
+    "fittedWorkingCourts": [
+      {
+        "label": "Hammer-yard weather court",
+        "x": 26,
+        "z": -12.1,
+        "ground": 0.28168804608040765,
+        "nativeFoundations": 35,
+        "nearestOriginalTrack": 10.55,
+        "slope": 0.29
+      },
+      {
+        "label": "Ironwash material crossing",
+        "x": 44,
+        "z": 12.1,
+        "ground": 0.744863197963628,
+        "nativeFoundations": 35,
+        "nearestOriginalTrack": 10.58,
+        "slope": 0.4
+      },
+      {
+        "label": "Slag-cutter\u2019s open store",
+        "x": 66,
+        "z": 12.1,
+        "ground": 1.207659222331564,
+        "nativeFoundations": 35,
+        "nearestOriginalTrack": 10.75,
+        "slope": 0.33
+      }
+    ],
+    "modelledClothSections": 540,
+    "nativeTerrainQueries": 560,
+    "unchangedNativeRoad": true,
+    "addedColliders": 0
+  },
+  "cliff": {
+    "originalCliffVertices": 26264,
+    "materialMeshes": 1,
+    "styledWatercourseSeams": 2,
+    "originalCliffGeometryRetained": true,
+    "addedDraws": 0,
+    "addedColliders": 0
+  },
+  "shots": [
+    [
+      "below the aqueduct",
+      0.54,
+      [
+        115,
+        25,
+        -8
+      ]
+    ],
+    [
+      "cliff and falls",
+      0.7,
+      [
+        108,
+        24,
+        12
+      ]
+    ],
+    [
+      "wide sculpted cliff",
+      0.84,
+      [
+        107,
+        22,
+        -13
+      ]
+    ],
+    [
+      "toward closed pass",
+      0.95,
+      null
+    ]
+  ],
+  "chosen": "copper-morning",
+  "selectionFits": "Warm light separates the near aqueduct arch and gallery roofs from the native cliff clefts without hiding the approach.",
+  "matchedNativeImages": [
+    {
+      "name": "below the aqueduct",
+      "treatments": {
+        "long-shadow": {
+          "sha256": "678755ed027dca19d9777f2be3916013c5ce8c73f2c3101c8ca199069fecd605",
+          "changedPixelsVsBaseline": 0
+        },
+        "weather-break": {
+          "sha256": "86203a856ef10f76bba1031081ded41ee0b9f4bae585f15841066ffd84224cce",
+          "changedPixelsVsBaseline": 313733
+        },
+        "copper-morning": {
+          "sha256": "760945fef2d408cc3aae4b0186756a9bc45663d5ad9aea55c09c3a4022d39f4e",
+          "changedPixelsVsBaseline": 261147
+        }
+      }
+    },
+    {
+      "name": "cliff and falls",
+      "treatments": {
+        "long-shadow": {
+          "sha256": "bdc4c79df034f8afd546d4aee33b7bb04464213e699f0484020798406055a70d",
+          "changedPixelsVsBaseline": 0
+        },
+        "weather-break": {
+          "sha256": "98b87e24e24943f2564503bce4a8d15def318504317c5a70435f1e98dfa9334d",
+          "changedPixelsVsBaseline": 207656
+        },
+        "copper-morning": {
+          "sha256": "6535c8c6a3a6601904cda6605bca7f7229a7fb84065a11a9769bb77d1e21ad45",
+          "changedPixelsVsBaseline": 170250
+        }
+      }
+    },
+    {
+      "name": "wide sculpted cliff",
+      "treatments": {
+        "long-shadow": {
+          "sha256": "1d348bc76f247a3d45d69c0c0e57b46f1eeec922ddd505c04ea9e12ac67d5da3",
+          "changedPixelsVsBaseline": 0
+        },
+        "weather-break": {
+          "sha256": "529335074a117f6a52147f6b60f108cddb48a1c546f5afe1bef5355dad0f85b9",
+          "changedPixelsVsBaseline": 201209
+        },
+        "copper-morning": {
+          "sha256": "ababed7deb84ee3a3555d62922f839c2f4f995627ca92a09dd26f3dc559dfeab",
+          "changedPixelsVsBaseline": 174244
+        }
+      }
+    },
+    {
+      "name": "toward closed pass",
+      "treatments": {
+        "long-shadow": {
+          "sha256": "f0b5a911fdfce0e87efb85bacd4a2783a3ee51b9a2ddae22bdcb7f727e7b92a4",
+          "changedPixelsVsBaseline": 0
+        },
+        "weather-break": {
+          "sha256": "702dee6f68a545d6abe7e2df2dcd9fdb212c9fe21b9a12c410df0f4ae829d2a8",
+          "changedPixelsVsBaseline": 289958
+        },
+        "copper-morning": {
+          "sha256": "da289844bed2fb10db6c1110ca7695218bb0dec4046b63d10e96e49b2b31be8a",
+          "changedPixelsVsBaseline": 192642
+        }
+      }
+    }
+  ],
+  "rebasedNamedPreview": {
+    "signed": 1929,
+    "missing": 0,
+    "route": {
+      "sceneryCameraOnly": true,
+      "routeMeters": 87.23,
+      "sampledNativeFloorPositions": 1330,
+      "checkedGeometryRays": 7950,
+      "spanWidth": 2.42,
+      "originalGradeMaxStep": 0.0008,
+      "leafTouches": 0,
+      "testedStaticGroups": [
+        "aqueduct",
+        "native roads",
+        "forges",
+        "upper galleries",
+        "lower settling pools"
+      ],
+      "originalRouteUnchanged": true,
+      "starts": [
+        7.78,
+        1.35
+      ],
+      "endAtPassOnly": [
+        94.94,
+        0.67
+      ],
+      "chapters": [
+        "East Gate",
+        "Road past the forge terraces",
+        "Sightline into the aqueduct",
+        "East Ironwash and the valley",
+        "Under Braided Weir",
+        "Waterkeepers\u2019 steps above the road",
+        "Below the cliff galleries",
+        "Shardbreak Pass threshold"
+      ]
+    },
+    "cliff": {
+      "originalCliffVertices": 26264,
+      "materialMeshes": 1,
+      "styledWatercourseSeams": 2,
+      "originalCliffGeometryRetained": true,
+      "addedDraws": 0,
+      "addedColliders": 0
+    },
+    "tone": {
+      "sceneryOnly": true,
+      "unchangedNativeLights": true,
+      "frameSceneSunCount": 1,
+      "shaderPostPasses": 0,
+      "wideMap": [
+        2048,
+        2048
+      ],
+      "alignedLightBounds": [
+        -76,
+        76,
+        -69,
+        69,
+        0.9,
+        218
+      ],
+      "aimAnchor": [
+        72.6,
+        9.2,
+        -1.3
+      ],
+      "shadowMapStableCameraIndependent": true,
+      "optionalStaticShadowForProofFilm": false,
+      "lightingTreatment": "copper-morning",
+      "forcedSunOffset": [
+        -31,
+        13,
+        57
+      ]
+    },
+    "independentWorkstations": true
+  },
+  "namedPreviewMatchesStudyEndingWithin8RGB": 1.0,
+  "selectedFinalNativeRouteViews": {
+    "copper-morning-0.95.jpg": "da289844bed2fb10db6c1110ca7695218bb0dec4046b63d10e96e49b2b31be8a",
+    "copper-morning-0.72.jpg": "361ab513c8a7e87b3a10ea7f78c07c335f4c0ef7bdc97461186f40d8b694068a"
+  },
+  "previewOnly": true
+}

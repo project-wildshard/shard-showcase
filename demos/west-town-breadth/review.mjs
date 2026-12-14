@@ -2255,6 +2255,12 @@ if(shardbreakIronwashCliff)window.shardbreakIronwashCliffReview=(p,on,aim)=>{
  shardbreakIronwashCliff.toggle(on);
  return window.eastForgeTerraceAwningsReview(p,true,aim);
 };
+if(shardbreakIronwashCliff&&shardbreakWideLight&&opt.has("shardbreak-light-studies"))window.shardbreakCliffLightStudy=(p,treatment,aim=null)=>{
+ if(!['long-shadow','weather-break','copper-morning'].includes(treatment))throw Error('Unknown East light study');
+ shardbreakWideLight.setTreatment(treatment);
+ return window.shardbreakIronwashCliffReview(p,true,aim);
+};
+if(shardbreakIronwashCliff&&shardbreakWideLight&&opt.has("shardbreak-copper-morning"))shardbreakWideLight.setTreatment("copper-morning");
 const northStableFieldServiceHouses=stableThresholdSaddleGate&&opt.has("stable-north-field-service-houses")?
  buildNorthStableFieldServiceHouses(scene,base,floorY):null;
 if(northStableFieldServiceHouses)window.northStableFieldServiceHousesReview=(eye,aim,on)=>{
