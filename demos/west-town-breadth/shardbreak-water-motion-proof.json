@@ -1,0 +1,70 @@
+{
+  "native": {
+    "nativeWaterGeometryUnchanged": true,
+    "surfaces": 3,
+    "originalFalls": 2,
+    "originalPondSurfaces": 1,
+    "separatelyPacedFoamAndRipples": true,
+    "addedDraws": 0,
+    "addedColliders": 0
+  },
+  "browser": {
+    "water": {
+      "nativeWaterGeometryUnchanged": true,
+      "surfaces": 3,
+      "originalFalls": 2,
+      "originalPondSurfaces": 1,
+      "separatelyPacedFoamAndRipples": true,
+      "addedDraws": 0,
+      "addedColliders": 0
+    },
+    "ponds": {
+      "sceneryOnly": true,
+      "nativeTerrainAndRoadUnchanged": true,
+      "standingWaterArea": 263.38,
+      "ponds": [
+        {
+          "name": "Ironwash holding pool",
+          "waterLevel": 0.548,
+          "shoreSeats": 67
+        },
+        {
+          "name": "Wet-meadow filter",
+          "waterLevel": 0.427,
+          "shoreSeats": 49
+        }
+      ],
+      "waterFaces": 1916,
+      "rockEdges": 47,
+      "plantedShorelineSeats": 69,
+      "originalOrchardRootsRetained": 86,
+      "boardwalkLength": 18.43,
+      "originalObstacleClearances": 171,
+      "mountedPierPairs": 10,
+      "railRuns": 9,
+      "coveredDrainRacks": 2,
+      "drawBatches": 6,
+      "collisionChanges": 0,
+      "sourceFloorSamples": 4721
+    },
+    "joined": 1929,
+    "missing": 0
+  },
+  "sameCameraPixelsChangingAtDifferentTimes": {
+    "within-the-valley": {
+      "wet-0-vs-static": 14660,
+      "wet-1-vs-wet-0": 10521,
+      "wet-2-vs-wet-0": 6467
+    },
+    "holding-pool": {
+      "wet-0-vs-static": 19682,
+      "wet-1-vs-wet-0": 26612,
+      "wet-2-vs-wet-0": 26058
+    },
+    "boardwalk-with-weir": {
+      "wet-0-vs-static": 24079,
+      "wet-1-vs-wet-0": 11849,
+      "wet-2-vs-wet-0": 11015
+    }
+  }
+}
