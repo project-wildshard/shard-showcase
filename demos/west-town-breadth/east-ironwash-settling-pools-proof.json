@@ -1,0 +1,125 @@
+{
+  "scope": "In-engine staging. The stand-alone test omits orchard trees; final browser contours carve around all verified orchard roots. No changes to existing surfaces.",
+  "native": {
+    "sceneryOnly": true,
+    "nativeTerrainAndRoadUnchanged": true,
+    "standingWaterArea": 289.01,
+    "ponds": [
+      {
+        "name": "Ironwash holding pool",
+        "waterLevel": 0.548,
+        "shoreSeats": 71
+      },
+      {
+        "name": "Wet-meadow filter",
+        "waterLevel": 0.427,
+        "shoreSeats": 51
+      }
+    ],
+    "waterFaces": 1974,
+    "rockEdges": 51,
+    "plantedShorelineSeats": 71,
+    "originalOrchardRootsRetained": 0,
+    "boardwalkLength": 18.43,
+    "originalObstacleClearances": 171,
+    "mountedPierPairs": 10,
+    "railRuns": 9,
+    "coveredDrainRacks": 2,
+    "drawBatches": 6,
+    "collisionChanges": 0,
+    "sourceFloorSamples": 4721
+  },
+  "browser": {
+    "ironwash": {
+      "sceneryOnly": true,
+      "nativeTerrainAndRoadUnchanged": true,
+      "standingWaterArea": 263.38,
+      "ponds": [
+        {
+          "name": "Ironwash holding pool",
+          "waterLevel": 0.548,
+          "shoreSeats": 67
+        },
+        {
+          "name": "Wet-meadow filter",
+          "waterLevel": 0.427,
+          "shoreSeats": 49
+        }
+      ],
+      "waterFaces": 1916,
+      "rockEdges": 47,
+      "plantedShorelineSeats": 69,
+      "originalOrchardRootsRetained": 86,
+      "boardwalkLength": 18.43,
+      "originalObstacleClearances": 171,
+      "mountedPierPairs": 10,
+      "railRuns": 9,
+      "coveredDrainRacks": 2,
+      "drawBatches": 6,
+      "collisionChanges": 0,
+      "sourceFloorSamples": 4721
+    },
+    "watershed": {
+      "sceneryOnly": true,
+      "nativeGroundAndCliffUnchanged": true,
+      "nativeRouteUnchanged": true,
+      "patchTriangles": 64400,
+      "originalEdgeSampleCount": 785,
+      "maxOriginalEdgeDeviation": 0.023,
+      "forestTrees": 629,
+      "foliagePatches": 6,
+      "renderBatches": 15,
+      "scope": [
+        {
+          "name": "South valley foothills and long blue ridges",
+          "min": [
+            3,
+            -0.2,
+            62
+          ],
+          "max": [
+            358,
+            77.2,
+            310
+          ]
+        },
+        {
+          "name": "North valley foothills and long blue ridges",
+          "min": [
+            3,
+            -0.1,
+            -310
+          ],
+          "max": [
+            358,
+            76.3,
+            -62
+          ]
+        },
+        {
+          "name": "Far moor behind the original Shardbreak ridge",
+          "min": [
+            110,
+            -0.2,
+            -62
+          ],
+          "max": [
+            358,
+            61.1,
+            62
+          ]
+        }
+      ],
+      "addedColliders": 0
+    },
+    "joined": 1929,
+    "missing": 0
+  },
+  "pixelsChangedOver8": {
+    "boardwalk-with-weir": 100101,
+    "filter-meadow": 15188,
+    "from-the-gravel-works": 16458,
+    "holding-pool": 141580,
+    "watershed-relationship": 41261
+  }
+}
