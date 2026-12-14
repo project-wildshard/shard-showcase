@@ -790,3 +790,16 @@ separate.
 node demos/infinite-frontier/frontier-migration-test.mjs
 node demos/infinite-frontier/capture-frontier-migration.mjs LOCAL_REVIEW_URL OUTPUT_DIR
 ```
+
+## Open water crossing
+
+Walking into deep terrain water switches to surface swimming. The
+surveyor stays just above the surface, leaves a wake, and walks out at
+a graded bank. Footing on elevated paths and boarded boats is unchanged.
+The native keyboard test swims 150 m across Ochre’s catchwater without
+relocating the player, then walks up the far shore.
+
+```sh
+node demos/infinite-frontier/frontier-surface-swim-test.mjs
+node demos/infinite-frontier/capture-ochre-surface-swim.mjs LOCAL_REVIEW_URL OUTPUT_DIR
+```
