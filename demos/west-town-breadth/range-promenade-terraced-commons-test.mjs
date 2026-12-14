@@ -1,0 +1,11 @@
+import assert from 'node:assert/strict';
+import * as T from 'three';
+import {planRangeGateToExerciseGrounds} from './range-gate-to-exercise-grounds.mjs';
+import {growRangeTerracedCommons} from './range-promenade-terraced-commons.mjs';
+const b=new T.Group(),s=new T.Scene(),terrain=new T.Mesh(new T.PlaneGeometry(500,500),new T.MeshStandardMaterial());
+terrain.name='WIP_precinct_ground';terrain.rotation.x=-Math.PI/2;b.add(terrain);s.add(b);
+const g0=terrain.geometry,w=planRangeGateToExerciseGrounds(s,b,()=>0),m=growRangeTerracedCommons(s,b,()=>0,w.view);
+assert(m.receipt.surveyedBanks===5&&m.receipt.terrainTriangles>4700&&m.receipt.rootedPlantStems>=2300);
+assert(m.receipt.minDistanceFromWalk>=4.7&&m.receipt.originalFloorPreserved&&m.receipt.addedColliders===0);
+m.toggle(false);assert(!m.root.visible&&terrain.geometry===g0);m.toggle(true);assert(m.root.visible);
+console.log(JSON.stringify(m.receipt,null,2));

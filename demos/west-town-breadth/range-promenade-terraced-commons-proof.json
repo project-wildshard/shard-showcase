@@ -1,0 +1,54 @@
+{
+  "native": {
+    "surveyedBanks": 5,
+    "terrainTriangles": 10200,
+    "protectedGroundSamples": 7680,
+    "excludedGroundSeats": 0,
+    "rootedPlantStems": 5220,
+    "exposedChalkStones": 216,
+    "minDistanceFromWalk": 5.86,
+    "routeSamples": 175,
+    "addedDraws": 3,
+    "addedColliders": 0,
+    "originalFloorPreserved": true
+  },
+  "browser": {
+    "terraces": {
+      "surveyedBanks": 5,
+      "terrainTriangles": 10192,
+      "protectedGroundSamples": 7678,
+      "excludedGroundSeats": 1,
+      "rootedPlantStems": 5215,
+      "exposedChalkStones": 216,
+      "minDistanceFromWalk": 5.86,
+      "routeSamples": 175,
+      "addedDraws": 3,
+      "addedColliders": 0,
+      "originalFloorPreserved": true
+    },
+    "walk": {
+      "mode": "staged eye-height Three.js camera; not a new playable route",
+      "meters": 98,
+      "chosenSourceSeat": 0,
+      "sourceGroundSamples": 1092,
+      "clearedSideAndCenterRays": 1092,
+      "rejectedRouteCandidates": 0,
+      "terrainChanged": false,
+      "collisionChanged": false,
+      "eyeHeight": 1.72,
+      "nativeSettsSeated": 1,
+      "largestNativeStep": 0.168,
+      "connectedHandoffs": 7
+    },
+    "joined": 1929,
+    "missing": 0
+  },
+  "sameCameraPixelsDiff12": {
+    "0.67": 10611,
+    "0.5": 4913,
+    "0.81": 3664,
+    "0.32": 11350,
+    "0.94": 0,
+    "0.16": 9061
+  }
+}
