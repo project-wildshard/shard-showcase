@@ -1,0 +1,147 @@
+{
+  "signed": 1929,
+  "missing": 0,
+  "route": {
+    "mode": "staged eye-height Three.js camera; not a new playable route",
+    "meters": 98,
+    "chosenSourceSeat": 0,
+    "sourceGroundSamples": 1092,
+    "clearedSideAndCenterRays": 1092,
+    "rejectedRouteCandidates": 0,
+    "terrainChanged": false,
+    "collisionChanged": false,
+    "eyeHeight": 1.72,
+    "nativeSettsSeated": 1,
+    "largestNativeStep": 0.168,
+    "connectedHandoffs": 7
+  },
+  "catchwaters": {
+    "signedPavingAndTerrainRetained": true,
+    "rows": [
+      {
+        "name": "Upper gathering rill",
+        "centre": [
+          -54.4,
+          68.7
+        ],
+        "nativeFootingRays": 75,
+        "clearanceMetres": 16.81,
+        "lengthMetres": 9.7,
+        "wettedBankQuads": 98
+      },
+      {
+        "name": "Middle retaining pool",
+        "centre": [
+          -34.6,
+          102.1
+        ],
+        "nativeFootingRays": 75,
+        "clearanceMetres": 4.67,
+        "lengthMetres": 11,
+        "wettedBankQuads": 98
+      },
+      {
+        "name": "Lower trough at the exercise turn",
+        "centre": [
+          -37.6,
+          126.7
+        ],
+        "nativeFootingRays": 75,
+        "clearanceMetres": 4.58,
+        "lengthMetres": 10.3,
+        "wettedBankQuads": 98
+      }
+    ],
+    "totalPredictedGroundQueries": 261,
+    "fittedWaterLengthMetres": 31,
+    "animatedSurfaceBatches": 1,
+    "extraDraws": 3,
+    "addedColliders": 0
+  },
+  "gardens": {
+    "rootedDrifts": [
+      280,
+      236,
+      264
+    ],
+    "rootedTufts": 780,
+    "floweringStems": 360,
+    "groundRays": 780,
+    "clearOriginalRouteMetres": 2.95,
+    "originalFootwayUnchanged": true,
+    "addedColliders": 0,
+    "extraDraws": 2
+  },
+  "frames": [
+    [
+      "whole-basin-0",
+      0.14,
+      [
+        -54.4,
+        0.98,
+        68.7
+      ]
+    ],
+    [
+      "whole-basin-1",
+      0.42,
+      [
+        -34.6,
+        0.98,
+        102.1
+      ]
+    ],
+    [
+      "whole-basin-2",
+      0.72,
+      [
+        -37.6,
+        0.98,
+        126.7
+      ]
+    ],
+    [
+      "upper-layout-on-the-walk",
+      0.35,
+      null
+    ],
+    [
+      "lower-layout-on-the-walk",
+      0.71,
+      null
+    ]
+  ],
+  "matchedNativeComparisons": [
+    {
+      "view": "whole-basin-0",
+      "pixelsOverSixRGB": 3836,
+      "before": "c5fc6750e7f681d1cfc6fe064f182e2c26dbdfc27a5d82848a33018e5c1117d1",
+      "after": "5f54e32c91ad2e4ee66fe96ce8d980d8f485f2291b658708fa9791be9f4aaca1"
+    },
+    {
+      "view": "whole-basin-1",
+      "pixelsOverSixRGB": 26323,
+      "before": "eecc01f7b50a9b971950cde41530edc6df29fa2360caa0ee06894d882335503c",
+      "after": "24bcb727cab6f5c8a8224b775ee5bbd730f91388f3841d22bfe0f92120c8b824"
+    },
+    {
+      "view": "whole-basin-2",
+      "pixelsOverSixRGB": 61156,
+      "before": "7c8c9b20069054788c860c48b91c1e46338d5e8869c40acca7ee7f3bd936b7e0",
+      "after": "4d4916806e0eba7298636b1f13c751c8f4d5cbcf173e273719aa18a1da05340e"
+    },
+    {
+      "view": "upper-layout-on-the-walk",
+      "pixelsOverSixRGB": 8862,
+      "before": "8457d124c1d0ff1858a7731eb2428d72d45c2f2e6da241628932e049cb774063",
+      "after": "8b0c140caa60785d774007a63a0699925c631b208a85432d45e6617818142758"
+    },
+    {
+      "view": "lower-layout-on-the-walk",
+      "pixelsOverSixRGB": 5866,
+      "before": "584cf6ac997d970271957b312b4dcb3e737cb9c4fe08b60341b0acb6a59f0199",
+      "after": "c99b8b830ba75df02b7d425e85ba3f9d6da0788d23214a640f69ede5542d6710"
+    }
+  ],
+  "scope": "Wetland bunches grounded beside the same original Range walk. Only the planted edges toggle in these five native context views."
+}
