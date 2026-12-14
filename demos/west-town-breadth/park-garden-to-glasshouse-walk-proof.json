@@ -1,0 +1,188 @@
+{
+  "scope": "Continuous staged camera pass on existing Park road, orchard paving, glasshouse threshold and irrigation court. No added collisions or new gameplay release.",
+  "native": {
+    "sceneryCameraOnly": true,
+    "meters": 51.44,
+    "reviewedNativeFloorSamples": 717,
+    "checkedGeometryRays": 4284,
+    "plantEdgeContacts": 0,
+    "chapters": [
+      "Park Gate road",
+      "Stone orchard path",
+      "Nursery roof appears",
+      "Nursery forecourt",
+      "The glasshouse entry",
+      "The working planters",
+      "Planting benches and wet stone",
+      "The irrigation court"
+    ],
+    "finalLandmark": "Park irrigation and working nursery court",
+    "changesCollision": false
+  },
+  "browser": {
+    "viewport": {
+      "width": 840,
+      "height": 472
+    },
+    "walk": {
+      "sceneryCameraOnly": true,
+      "meters": 51.44,
+      "reviewedNativeFloorSamples": 717,
+      "checkedGeometryRays": 4284,
+      "plantEdgeContacts": 0,
+      "chapters": [
+        "Park Gate road",
+        "Stone orchard path",
+        "Nursery roof appears",
+        "Nursery forecourt",
+        "The glasshouse entry",
+        "The working planters",
+        "Planting benches and wet stone",
+        "The irrigation court"
+      ],
+      "finalLandmark": "Park irrigation and working nursery court",
+      "changesCollision": false
+    },
+    "joined": 1929,
+    "orchardFloorProbes": 315,
+    "missing": 0,
+    "views": [
+      {
+        "eye": [
+          -106.2,
+          1.68,
+          94.2
+        ],
+        "aim": [
+          -122,
+          2.2,
+          86.16
+        ],
+        "fov": 65,
+        "chapter": "Park Gate road",
+        "key": "park-garden-through-walk",
+        "draws": 1535,
+        "triangles": 2340526
+      },
+      {
+        "eye": [
+          -113.06758957648834,
+          1.7221449429058746,
+          91.41298242847243
+        ],
+        "aim": [
+          -127.82225222908095,
+          2.037770061728395,
+          89.47670096021949
+        ],
+        "fov": 64.09872256515774,
+        "chapter": "Park Gate road",
+        "key": "park-garden-through-walk",
+        "draws": 418,
+        "triangles": 1469408
+      },
+      {
+        "eye": [
+          -119.48978962082387,
+          1.6742141573907685,
+          85.2323543918888
+        ],
+        "aim": [
+          -128.6335974622771,
+          3.512938175582991,
+          95.33435968106997
+        ],
+        "fov": 63.13201268861454,
+        "chapter": "Stone orchard path",
+        "key": "park-garden-through-walk",
+        "draws": 327,
+        "triangles": 1139708
+      },
+      {
+        "eye": [
+          -127.0969740607721,
+          1.7062261222918662,
+          84.30396526559595
+        ],
+        "aim": [
+          -128.52440267851853,
+          3.350157700740741,
+          100.42436596148148
+        ],
+        "fov": 63,
+        "chapter": "Nursery roof appears",
+        "key": "park-garden-through-walk",
+        "draws": 445,
+        "triangles": 1190129
+      },
+      {
+        "eye": [
+          -128.53792362477088,
+          1.677844598449895,
+          90.5200489990542
+        ],
+        "aim": [
+          -128.5864815657715,
+          3.1675739644970413,
+          105.14220755575785
+        ],
+        "fov": 63.86481565771507,
+        "chapter": "Nursery forecourt",
+        "key": "park-garden-through-walk",
+        "draws": 462,
+        "triangles": 1181625
+      },
+      {
+        "eye": [
+          -128.45809936532743,
+          1.733631184286267,
+          97.05262860819299
+        ],
+        "aim": [
+          -127.91169117888029,
+          2.3945390987710518,
+          107.89207854346836
+        ],
+        "fov": 63.160598998634505,
+        "chapter": "The glasshouse entry",
+        "key": "park-garden-through-walk",
+        "draws": 435,
+        "triangles": 1206309
+      },
+      {
+        "eye": [
+          -128.5271090123393,
+          1.7312862147325399,
+          103.53327805408232
+        ],
+        "aim": [
+          -127.8235453125,
+          2.546108125,
+          113.3599653125
+        ],
+        "fov": 63,
+        "chapter": "The working planters",
+        "key": "park-garden-through-walk",
+        "draws": 406,
+        "triangles": 998075
+      },
+      {
+        "eye": [
+          -128.63,
+          1.6870106803899088,
+          110.57999999999998
+        ],
+        "aim": [
+          -130.06,
+          2.42,
+          116.5
+        ],
+        "fov": 65,
+        "chapter": "The irrigation court",
+        "key": "park-garden-through-walk",
+        "draws": 281,
+        "triangles": 720419
+      }
+    ]
+  }
+}

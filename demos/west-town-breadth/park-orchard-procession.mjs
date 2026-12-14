@@ -159,7 +159,7 @@ export function buildParkOrchardProcession(scene,base,floorY){
  const toggle=on=>{root.visible=!!on;
   if(decorative){const {plant,old,alt}=decorative;plant.geometry=on?alt:old;}
  };toggle(true);
- return {toggle,experience,receipt:{sceneryOnly:true,unchangedOriginalGround:true,closestOriginalHouse:[-128.6,94.2],chosenApproach:routeIndex,
+ return {toggle,experience,originalCurve:curve,receipt:{sceneryOnly:true,unchangedOriginalGround:true,closestOriginalHouse:[-128.6,94.2],chosenApproach:routeIndex,
   supportedWalkingWidth:1.6,nativeSamples:checked,maxOriginalRise:Math.round(risers*1000)/1000,
   lengthMeters:+length.toFixed(2),pavers:stones,blades:plants,clearedPlantedTufts:decorative?.cleared??0,retainedOriginalPlantedTufts:decorative?.preserved??null,drawBatches:Object.keys(stats).length,addedColliders:0}};
 }
