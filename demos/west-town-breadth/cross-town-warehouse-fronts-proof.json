@@ -1,0 +1,85 @@
+{
+  "key": "fronts",
+  "times": [
+    0.228,
+    0.267,
+    0.312,
+    0.355,
+    0.397,
+    0.447
+  ],
+  "receipt": {
+    "facades": [
+      {
+        "name": "Zip east freight wall",
+        "span": 18.59,
+        "exactSightlineContacts": 20,
+        "finalWallX": -105.976,
+        "bays": 5,
+        "originalLot": 6
+      }
+    ],
+    "structuralRoofTiles": 312,
+    "sculptedArchBlocks": 95,
+    "windowReliefs": 10,
+    "signedGroundPosts": 3,
+    "contactRays": 20,
+    "unchangedRoute": {
+      "key": "moversPark",
+      "length": 142,
+      "samples": 693,
+      "supportRange": [
+        0.012000000104308017,
+        0.09000000357627869
+      ],
+      "missing": 0
+    },
+    "minStreetCenterDistance": 9.62,
+    "originalHostGeometry": true,
+    "addedCollision": 0
+  },
+  "native": true,
+  "consoleErrors": 0,
+  "pairedNativeFrames": {
+    "viewSize": [
+      760,
+      428
+    ],
+    "selected": [
+      0,
+      1
+    ],
+    "stats": [
+      {
+        "i": 0,
+        "over8": 20866,
+        "meanRGB": 3.715
+      },
+      {
+        "i": 1,
+        "over8": 19476,
+        "meanRGB": 3.58
+      },
+      {
+        "i": 2,
+        "over8": 19205,
+        "meanRGB": 3.525
+      },
+      {
+        "i": 3,
+        "over8": 1880,
+        "meanRGB": 0.318
+      },
+      {
+        "i": 4,
+        "over8": 0,
+        "meanRGB": 0.0
+      },
+      {
+        "i": 5,
+        "over8": 0,
+        "meanRGB": 0.0
+      }
+    ]
+  }
+}

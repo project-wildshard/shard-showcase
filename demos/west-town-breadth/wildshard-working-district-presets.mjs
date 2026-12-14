@@ -20,9 +20,10 @@ const range=[
 const games=['arrival-play','watercourt-play','review-controls','animate-ward'];
 export function resolveWildshardWorkingDistricts(search){
  const o=new URLSearchParams(search),choice=o.get('preset');
- if(choice==='green-street-towns'||choice==='cross-town-sky-galleries'||choice==='cross-town-signed-road'||choice==='cross-town-angled-sun'||choice==='cross-town-rainwater-courts'){
-  if(choice==='cross-town-angled-sun'||choice==='cross-town-rainwater-courts')for(const k of ['cross-town-gallery-roofs','cross-town-road-courses','cross-town-oblique-light'])o.set(k,'');
-  if(choice==='cross-town-rainwater-courts')o.set('cross-town-water-stops','');
+ if(choice==='green-street-towns'||choice==='cross-town-sky-galleries'||choice==='cross-town-signed-road'||choice==='cross-town-angled-sun'||choice==='cross-town-rainwater-courts'||choice==='cross-town-warehouses'){
+  if(choice==='cross-town-angled-sun'||choice==='cross-town-rainwater-courts'||choice==='cross-town-warehouses')for(const k of ['cross-town-gallery-roofs','cross-town-road-courses','cross-town-oblique-light'])o.set(k,'');
+  if(choice==='cross-town-rainwater-courts'||choice==='cross-town-warehouses')o.set('cross-town-water-stops','');
+  if(choice==='cross-town-warehouses')o.set('cross-town-warehouse-fronts','');
   if(choice==='cross-town-signed-road')o.set('cross-town-road-courses','');
   if(choice==='cross-town-sky-galleries')o.set('cross-town-gallery-roofs','');
   for(const [k,v] of [['batch','west-envelopes'],['block-study','town-walk']]){
