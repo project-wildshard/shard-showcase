@@ -3461,3 +3461,6 @@ Add `&rounded-verge-planting` with `&stable-paddock-approach`. Replaces the two 
 
 ### Worked hay meadows
 Add `&harvest-terraces` with the North Stable review. Eight curving field swaths and six seated haycocks sit beyond the active hoof track; all native surface and traversal remain in place.
+
+### Shardbreak limestone
+Add `&shardbreak-dolomite` alongside `&cliff-cistern`. Layered stone and two runoff stain systems use the original mesh and material cuts. Coarse bedding survives at the East Gate; close faces gain distance-faded relief.

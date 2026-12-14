@@ -1,0 +1,40 @@
+{
+  "scope": "Matched same-camera, same-runtime aesthetic preview; no deployed version.",
+  "geometry": {
+    "materialOnly": true,
+    "unchangedTerrainVertices": 26264,
+    "originalLedgeObjects": 1,
+    "watercoursesTinted": 2,
+    "newDrawCalls": 0,
+    "addedColliders": 0,
+    "subMeterBumpDistanceGated": true
+  },
+  "browser": {
+    "materialOnly": true,
+    "unchangedTerrainVertices": 26264,
+    "originalLedgeObjects": 17,
+    "watercoursesTinted": 2,
+    "newDrawCalls": 0,
+    "addedColliders": 0,
+    "subMeterBumpDistanceGated": true
+  },
+  "nativeRouteSamples": 1929,
+  "nativeSamplesChanged": false,
+  "frames": {
+    "city-and-the-crest.png": {
+      "before": "6fdabc1abead9d8df51815f12f020d95e109a99c7a1cf16f54475b8ee0858515",
+      "after": "c134055fa7d1f8efdf8122de7dea0cde442c51f091a7f6fcb7f917e3b75c17c7",
+      "changedPixelsOverSixRGB": 68304
+    },
+    "east-gate-looking-to-shardbreak.png": {
+      "before": "d9dccbfc18e0482489726302752ece6aabbcca8e7da18648f91e694844546584",
+      "after": "4271ffcac625be30ccfe7624d3594498d07afc4911b158679d1f68a996063886",
+      "changedPixelsOverSixRGB": 61142
+    },
+    "from-the-valley-foot.png": {
+      "before": "e19398d4a02bdc411c20133c0c8e4a1ae47f2177f25e7b5c7cd13e93f537423d",
+      "after": "c7be69e65a4ad14b55bfcb3849acab8f0837d9a1e69dc624c7337675cb3b1305",
+      "changedPixelsOverSixRGB": 79396
+    }
+  }
+}

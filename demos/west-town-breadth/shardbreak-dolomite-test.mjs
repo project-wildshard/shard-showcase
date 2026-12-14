@@ -1,0 +1,18 @@
+import assert from 'node:assert/strict';
+import * as T from 'three';
+import {buildShardbreakDolomite} from './shardbreak-dolomite.mjs';
+const s=new T.Scene(),g=new T.BufferGeometry().setAttribute('position',new T.BufferAttribute(new Float32Array(26264*3),3)),m=new T.MeshStandardMaterial();
+m.customProgramCacheKey=()=> 'signed-test-recess';
+let calls=0;
+m.onBeforeCompile=s=>{calls++;s.fragmentShader='// signed recess marker\n'+s.fragmentShader;};
+const c=new T.Mesh(g,m);c.name='Stratified rock and vegetated cap';s.add(c);
+const r=new T.Group();r.name='Shardbreak Cistern · galleries and waterkeepers’ ledges';s.add(r,new T.Object3D());r.add(new T.Object3D());
+const v=buildShardbreakDolomite(s);
+assert(v.receipt.materialOnly&&v.receipt.addedColliders===0&&v.receipt.newDrawCalls===0);
+assert.equal(c.geometry,g);assert.notEqual(c.material,m);assert.equal(r.children.length,1);
+const shader={uniforms:{},vertexShader:'#include <begin_vertex>',fragmentShader:'#include <metalnessmap_fragment>\n#include <normal_fragment_maps>'};
+c.material.onBeforeCompile(shader);assert.equal(calls,1);assert(shader.fragmentShader.includes('// signed recess marker'));assert(shader.fragmentShader.includes('sbxFacing'));
+assert(shader.vertexShader.includes('sbxBaseN'));assert.equal(shader.uniforms.sbxReveal.value,1);
+v.toggle(false);assert.equal(c.material,m);assert.equal(shader.uniforms.sbxReveal.value,0);
+v.toggle(true);assert.equal(shader.uniforms.sbxReveal.value,1);assert.equal(c.geometry,g);
+console.log(JSON.stringify(v.receipt));

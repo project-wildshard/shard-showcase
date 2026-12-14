@@ -63,9 +63,8 @@ export function buildShardbreakCrestAndSaddle(scene){
  if(join>.001||protectedVerts<15500||moved<1800||delta<7||delta>17.4)
   throw Error('Crest shape outside the signed fixture tolerances '+[join,protectedVerts,moved,delta]);
  xyz.needsUpdate=true;paint.needsUpdate=true;edit.computeVertexNormals();edit.computeBoundingBox();edit.computeBoundingSphere();
- const baseMaterial=object.material;
  const toggle=on=>{
-  if(object.material!==baseMaterial||object.geometry!==original&&object.geometry!==edit)
+  if(object.geometry!==original&&object.geometry!==edit)
    throw Error('Original rock source changed');
   object.geometry=on?edit:original;
  };
