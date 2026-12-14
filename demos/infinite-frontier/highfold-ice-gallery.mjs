@@ -73,10 +73,13 @@ function shell(root){
   }
  }
  for(let j=0;j<=181;j++){
-  const s=-8+(iceGallery.length+16)*j/181,x=galleryCurve(s),w=galleryWidth(s),row=[];deck.push(row);
+  const s=-8+(iceGallery.length+16)*j/181,x=galleryCurve(s);
+  const cent=1.-T.MathUtils.smoothstep(Math.min(s,iceGallery.length-s),-8,4),w=galleryWidth(s)*(1.-.49*cent);
+  const row=[];deck.push(row);
   for(let k=0;k<=14;k++){
    const z=k/14*2-1,u=x+z*w*.993,y=insideBed(u,s);
    const t=pale[4].clone().lerp(pale[2],.27+.27*Math.abs(z)+.12*hash(j,k,SEED+2845)).multiplyScalar(.84+.27*hash(k>>1,j>>2,SEED+2848));
+   t.lerp(new T.Color('#c1d1d4'),Math.min(.92,cent*(.34+.69*Math.abs(z))+.26*cent*hash(j,k,SEED+2873)));
    row.push(track.vertex(V(u,y+.035+(Math.abs(z)>.8?.08:0),s),t));
    if(j&&k){const last=deck[j-1];track.quad(last[k-1],row[k-1],row[k],last[k]);}
   }

@@ -9,7 +9,7 @@ export function iceBed(s){return mix(grade[0],grade[1],clip(s/length))+.048*Math
 export const galleryCurve=s=>.54*Math.sin(s*.081)+.29*Math.sin(s*.199);
 export const galleryWidth=s=>4.17+.63*Math.sin(s*.129)+.34*Math.cos(s*.233);
 export const galleryRoof=s=>5.86+.74*Math.sin(s*.111+.5)+.31*Math.cos(s*.217);
-export const iceApproach={...iceWorld(0,-15.4),yaw,pitch:-.019};
+export const iceApproach={...iceWorld(0,-15.4),yaw,pitch:.018};
 export const iceVista={...iceWorld(-.64,61.1),yaw:yaw+.14,pitch:.061};
 export const iceExit={...iceWorld(0,151.4),yaw:yaw-Math.PI,pitch:-.055};
 export const canEmerge=(s)=>s>length+8;
@@ -65,7 +65,24 @@ export function terrainIcePortals(material){
     }
    }
   `);
+  shader.fragmentShader=shader.fragmentShader.replace('#include <normal_fragment_begin>',`
+   #include <normal_fragment_begin>
+   {
+    vec2 p=pFrontier.xz-vec2(${x.toFixed(1)},${z.toFixed(1)});
+    if(abs(p.x)<177.&&abs(p.y)<132.){
+     float s=p.x*${a}+p.y*(${b}),u=p.x*(${b})-p.y*${a};
+     float nearPortal=min(abs(s+10.),abs(s-${(length+15).toFixed(1)}));
+     float flank=abs(u+sin(s*.11)*2.8);
+     float glacial=(1.-smoothstep(13.,61.,nearPortal))*(1.-smoothstep(7.,35.,flank));
+     float f=lsN(vec2(s*.14,u*.52)),ridge=lsN(vec2(s*.239,u*.247));
+     float coat=glacial*smoothstep(.25,.67,ridge+f*.29);
+     vec3 frost=mix(vec3(.27,.39,.46),vec3(.54,.67,.71),f*.81);
+     diffuseColor.rgb=mix(diffuseColor.rgb,frost,coat*.65);
+     roughnessFactor=mix(roughnessFactor,.54+.19*f,coat);
+    }
+   }
+  `);
  };
- material.customProgramCacheKey=()=>key()+':highfold-ice-portal1';
+ material.customProgramCacheKey=()=>key()+':highfold-ice-portal2';
  return material;
 }

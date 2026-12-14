@@ -344,3 +344,13 @@ source rather than downloaded scenery.
 node demos/infinite-frontier/highfold-ice-gallery-test.mjs
 node demos/infinite-frontier/capture-highfold-ice-gallery.mjs LOCAL_REVIEW_URL OUTPUT_DIR
 ```
+
+
+Both ends of the Ice Gallery now have rooted fractured ice towers,
+snow blended into the passage surface, and bounded spindrift. The
+wind effect stays outside. The center route is still open and uses
+the same player controls.
+
+```sh
+node demos/infinite-frontier/highfold-spindrift-test.mjs
+```
