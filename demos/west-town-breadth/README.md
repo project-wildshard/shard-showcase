@@ -3479,3 +3479,6 @@ Add `&range-lantern-soffit` with `&range-gate-throat`. Reworks the signed beam u
 
 ### Walk the rebuilt North Stable
 Open this local preview with `?preset=north-stable`, then choose **Walk the North Stable**. Follow the original hoof track between the two rebuilt fields and drag to look left or right. Visible buttons work on touch screens; a keyboard can use WASD or arrows. The staging route and its 45.6 m of original footings were checked; real Chromium held-touch input was confirmed at a 390 × 844 viewport. This is a staged art review walk, not a new mode or an update to the live shooter.
+
+### Range Gate architectural and terrain finish
+Add `&range-coppice-skyline` with `&range-berm&range-chalk-coppice`. Reshapes the visible crown and re-seats the original coppice and rocks. The native 78 m ridge collision, low slopes, toes, and exact footprint remain in place.

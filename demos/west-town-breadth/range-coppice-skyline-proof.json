@@ -1,0 +1,48 @@
+{
+  "scope": "Matched same-camera, same-runtime aesthetic preview; no deployed version.",
+  "geometry": {
+    "sceneryOnly": true,
+    "nativeCollisionUnchanged": true,
+    "originalToeAndLowSlopeVertices": 4126,
+    "reshapedCrownVertices": 5673,
+    "reseatedExistingInstances": 103,
+    "rigidCoppiceReseated": 98,
+    "drapedChalkVertices": 3010,
+    "highestCrest": 13.903,
+    "terrainLength": 78,
+    "newColliders": 0,
+    "addedDraws": 0
+  },
+  "browser": {
+    "sceneryOnly": true,
+    "nativeCollisionUnchanged": true,
+    "originalToeAndLowSlopeVertices": 4126,
+    "reshapedCrownVertices": 5673,
+    "reseatedExistingInstances": 103,
+    "rigidCoppiceReseated": 98,
+    "drapedChalkVertices": 3010,
+    "highestCrest": 13.903,
+    "terrainLength": 78,
+    "newColliders": 0,
+    "addedDraws": 0
+  },
+  "nativeRouteSamples": 1929,
+  "nativeSamplesChanged": false,
+  "frames": {
+    "path-beyond-gardens.png": {
+      "before": "d20e77373798166e6743b4a0a4eba4d6c0f04c951002385f9e4c2ace1d6de9ee",
+      "after": "b90fff1619e895bb6ebd127711a6dcc701ce50e3a0b167ef0d8d1d01b60307f4",
+      "changedPixelsOverSixRGB": 21917
+    },
+    "range-gate-overlook.png": {
+      "before": "5150196f3416ab7140d060ce54147331555c919908c99a45a319191ff5ec8a46",
+      "after": "47f273d6566e3f8fd24ba9ac37cad9d2742455dcbd7f4e66e9a5871a81b3b836",
+      "changedPixelsOverSixRGB": 7775
+    },
+    "ridge-base.png": {
+      "before": "ce5ed6df34431bd55571bacec39eac98859d54b2fef2c2301e96052dec3aac1b",
+      "after": "d2815c33ee4dab022c84b11fd4e648581b41a2126b96b2aeb33a284d76e326d5",
+      "changedPixelsOverSixRGB": 119632
+    }
+  }
+}
