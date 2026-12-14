@@ -34,6 +34,15 @@ export function watercourtStep(s,input,seconds,floorY,workroom=false,arrival=fal
  const surface=(a,b)=>watercourtSurface(a,b,floorY,workroom)??(arrival?arrivalSurface(a,b,floorY):null);
  return stepNativeWalk(s,input,seconds,surface,()=>{const p=arrival?arrivalStart:initial();return {...p,y:floorY(p.x,p.z)??.07};});
 }
+// A delayed display frame can take several bounded stock collision steps.
+// The art preview uses this on slow devices; default Watercourt stays unchanged.
+export function stepWatercourtFrame(state,input,seconds,floorY,workroom=false,arrival=false,adaptive=false){
+ if(!adaptive)return watercourtStep(state,input,seconds,floorY,workroom,arrival);
+ const wait=clamp(Number(seconds)||0,0,.175),chunks=Math.max(1,Math.ceil(wait/.045));
+ const per={...input,dx:(Number(input.dx)||0)/chunks,dy:(Number(input.dy)||0)/chunks};
+ for(let i=0;i<chunks;i++)state=watercourtStep(state,per,wait/chunks,floorY,workroom,arrival);
+ return state;
+}
 export function stepNativeWalk(s,input,seconds,surface,recover){
  const dt=clamp(Number(seconds)||0,0,.05),speed=input.fast?4.36:2.74;
  const f=(input.forward?1:0)-(input.back?1:0),a=(input.right?1:0)-(input.left?1:0);
@@ -49,7 +58,7 @@ export function stepNativeWalk(s,input,seconds,surface,recover){
  return {x,z,y,yaw,pitch};
 }
 export const canUseSluice=(s,workroom=false)=>Math.hypot(s.x+41.69,s.z-28.15)<1.40||workroom&&Math.hypot(s.x+45.16,s.z-28.64)<1.38;
-export function mountWatercourtWalk({floorY,render,toggleWater,tickWater=()=>{},workroom=false,arrival=false,experience=null}){
+export function mountWatercourtWalk({floorY,render,toggleWater,tickWater=()=>{},workroom=false,arrival=false,experience=null,adaptiveArrivalFrame=false}){
  const pane=document.createElement('section'),status=document.createElement('div'),row=document.createElement('div');
  pane.setAttribute('aria-label',experience?.controlsLabel??'Watercourt walk controls');
  pane.style.cssText='position:fixed;z-index:10;right:12px;bottom:12px;width:min(325px,calc(100vw - 24px));padding:12px;background:#1c2623e8;border:1px solid #c9b38b88;color:#fff8e7;border-radius:8px;box-sizing:border-box;font:14px system-ui';
@@ -85,7 +94,7 @@ export function mountWatercourtWalk({floorY,render,toggleWater,tickWater=()=>{},
    for(let i=0;i<chunks;i++)state=stepNativeWalk(state,per,wait/chunks,experience.surface,recover);
   }else state=experience?stepNativeWalk(state,input,dt,experience.surface,()=>{
    const p=experience.origin;return {...p,y:experience.surface(p.x,p.z)};
-  }):watercourtStep(state,input,dt,floorY,workroom,arrival);
+  }):stepWatercourtFrame(state,input,dt,floorY,workroom,arrival,adaptiveArrivalFrame);
   dx=dy=0;
   tickWater((now-startTime)/1000);use.disabled=!!experience||!canUseSluice(state,workroom);
   if(experience||arrival){const n=(experience?.progress??arrivalProgress)(state);if(n!==lastWay){status.textContent=n;lastWay=n;}}

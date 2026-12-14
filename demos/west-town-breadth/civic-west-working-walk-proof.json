@@ -1,0 +1,51 @@
+{
+  "facts": {
+    "walk": {
+      "nativeFloorSamples": 2051,
+      "nativePlayerSteps": 2060,
+      "stalledSteps": 0,
+      "traveledMeters": 141.31,
+      "sluiceReach": true,
+      "notTeleported": true,
+      "starts": "West Gate",
+      "ends": "Pump House"
+    },
+    "sample": 1929,
+    "inner": [
+      390,
+      844
+    ],
+    "hasControls": true,
+    "hasTradeClock": true
+  },
+  "orig": {
+    "x": -130.27,
+    "z": 0.21,
+    "y": 0.0560000017285347,
+    "yaw": 1.5707963267948966,
+    "pitch": 0,
+    "active": true,
+    "opened": true
+  },
+  "touched": {
+    "x": -127.87249999999989,
+    "z": 0.21,
+    "y": 0.0560000017285347,
+    "yaw": 1.5707963267948966,
+    "pitch": 0,
+    "active": true,
+    "opened": true
+  },
+  "moved": 2.3975000000001216,
+  "heldTouch": true,
+  "browserCompletedInputAssertionsBeforeCompositor": true,
+  "nativeKeyboardReachedXMinimumExclusive": -115.4,
+  "nativeKeyboardTravelFromTouchStartAtLeast": 14.87,
+  "browserViewport": [
+    390,
+    844
+  ],
+  "note": "The running Chromium check passed past both move assertions at the first working porch. A later screenshot timed out in software Chromium. Exact touch displacement is captured; the keyboard endpoint is a verified lower bound, not a recovered state. Exit was not reached in that run. The capture now persists movement and uses the drawing buffer after stopping instead.",
+  "productionPreviewOnlyNoLiveDeployment": true,
+  "oldPlayerDefaultsRetained": true
+}

@@ -430,7 +430,10 @@ const floorY=(x,z)=>{
 const b0=new T.Box3().setFromObject(base,true);
 const opt=resolveNorthOvalWorkgroundsPreset(resolveShardbreakRidgePreset(resolveWestJunctionPreset(await resolveParkGroundsPreset(await resolveStableBreadthPreset(await resolveCivicPlayablePreset(resolveWildshardWorkingDistricts(location.search)))))));
 if(opt.has("civic-market-reveal")){
- for(const flag of ["arrival-play","watercourt-play","stable-play","park-orchard-play","west-junction-play"])opt.delete(flag);
+ for(const flag of ["arrival-play","watercourt-play","stable-play","park-orchard-play","west-junction-play"]){
+  if(opt.has("west-living-walk")&&(flag==="arrival-play"||flag==="watercourt-play"))continue;
+  opt.delete(flag);
+ }
 }
 if([CIVIC_WATERCOURSE_PRESET,STABLE_BREADTH_PRESET,PARK_GROUNDS_PRESET].includes(opt.get("preset"))){
  const touchFit=document.createElement("style");
@@ -764,10 +767,17 @@ let shardbreakWideLight=null;
 let civicRevealLight=null;
 let northRidingLight=null;
 let crossTownObliqueLight=null;
+let westWorkingWalkShadowFrames=0;
 let parkGardenSunbreak=null;
 const wardView=(key,eye,aim,f)=>{
  camera.position.fromArray(eye);camera.fov=f;camera.updateProjectionMatrix();camera.lookAt(...aim);
  const a=eye[0],b=eye[2];const [sx,sy,sz]=(junctionCrosslight?.active?junctionCrosslight.sunOffset:null)??(zoneMorningAir?.active?zoneMorningAir.sunOffset:null)??(weatherShown?weatherLook?.sunOffset:null)??marketBasin?.sunOffset??townContact?.sunOffset??wardLighting?.sunOffset??[-25,44,23];if(!crossTownObliqueLight?.place()&&!northRidingLight?.place()&&!civicRevealLight?.place()&&!parkGardenSunbreak?.place()&&!shardbreakWideLight?.place([sx,sy,sz])){sun.target.position.set(a,0,b);sun.position.set(a+sx,sy,b+sz);}
+ if(key==="working-watercourt"&&opt.has("west-living-walk")){
+  // The signed town sun is fixed. Refresh occasional moving trade/water
+  // shadows rather than rebuilding the whole city shadow on every control frame.
+  renderer.shadowMap.autoUpdate=false;
+  renderer.shadowMap.needsUpdate=(westWorkingWalkShadowFrames++%18)===0;
+ }
  scene.updateMatrixWorld(true);
  renderReview();shardbreakWideLight?.after();northRidingLight?.after();
  return {key,draws:renderer.info.render.calls,triangles:renderer.info.render.triangles};
@@ -1059,7 +1069,10 @@ if(pumpWorkroom)window.pumpWorkroomCamera=(key)=>{
  throw Error('Unknown pump workroom camera '+key);
 };
 if(workingWatercourt&&opt.has("watercourt-play")){
- const player=mountWatercourtWalk({floorY,render:(eye,aim)=>wardView("working-watercourt",eye,aim,66),workroom:!!pumpWorkroom,arrival:opt.has('arrival-play'),toggleWater:()=>{const open=workingWatercourt.toggle();pumpWorkroom?.throttle(open);return open;},tickWater:t=>{workingWatercourt.setTime(t);pumpWorkroom?.tick(t);}});window.watercourtPlayer=player;
+ const player=mountWatercourtWalk({floorY,render:(eye,aim)=>{
+  if(opt.has("west-living-walk"))window.advanceWestStreetTrades?.(performance.now());
+  return wardView("working-watercourt",eye,aim,66);
+ },workroom:!!pumpWorkroom,arrival:opt.has('arrival-play'),adaptiveArrivalFrame:opt.has("west-living-walk"),toggleWater:()=>{const open=workingWatercourt.toggle();pumpWorkroom?.throttle(open);return open;},tickWater:t=>{workingWatercourt.setTime(t);pumpWorkroom?.tick(t);}});window.watercourtPlayer=player;
 }
 const basinCatchment=marketBasin&&opt.has("basin-catchment")?buildBasinCatchment({scene}):null;
 const eastWaterArch=eastProof&&marketBasin&&opt.has("east-water-arch")?buildEastWaterArch({scene,sampleEast:eastProof.sampleEast}):null;
@@ -2500,9 +2513,10 @@ if(northSouthGreenStreet){
 document.documentElement.dataset.ready='true';
 if(livingWestTrades&&!opt.has('freeze-trades')){
  const start=performance.now();
+ if(opt.has("west-living-walk"))window.advanceWestStreetTrades=now=>livingWestTrades.change(((now-start)/5600)%1);
  let previous=-Infinity;
  const animateWest=now=>{
-  if(document.visibilityState==='visible'&&now-previous>=40){
+  if(document.visibilityState==='visible'&&now-previous>=40&&!window.watercourtPlayer?.getState()?.active){
    livingWestTrades.change(((now-start)/5600)%1);
    renderReview();previous=now;
   }
