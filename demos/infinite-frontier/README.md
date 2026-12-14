@@ -990,3 +990,16 @@ bridge, and camera changes.
 node demos/infinite-frontier/stillreed-water-look-test.mjs
 node demos/infinite-frontier/capture-stillreed-soundings.mjs LOCAL_REVIEW_URL OUTPUT_DIR
 ```
+
+## Stillreed bank vegetation
+
+The marsh grows rooted colonies of blades and cattail-like seed heads
+where the native lakebed is shallow enough. A shared breeze deforms
+the upper blades while their roots stay fixed. About 764 placements
+use two instanced batches. Dry walking surfaces and the water level
+are unchanged.
+
+```sh
+node demos/infinite-frontier/stillreed-vegetation-test.mjs
+node demos/infinite-frontier/capture-stillreed-vegetation.mjs LOCAL_REVIEW_URL OUTPUT_DIR
+```
