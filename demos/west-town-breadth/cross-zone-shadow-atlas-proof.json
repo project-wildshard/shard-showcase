@@ -1,0 +1,255 @@
+{
+  "records": [
+    {
+      "seat": 0,
+      "t": 0.045,
+      "on": false,
+      "eye": [
+        -119.96064775009492,
+        1.7860000017285347,
+        0.22718379868596528
+      ],
+      "proof": {
+        "westEffect": "Native directional shadow placement",
+        "stepsMeters": [
+          12,
+          9
+        ],
+        "westLocalBounds": {
+          "left": -66,
+          "right": 66,
+          "top": 67,
+          "bottom": -67,
+          "near": 0.92,
+          "far": 209
+        },
+        "endsAtX": -5.5,
+        "mapReallocations": 0,
+        "newLights": 0,
+        "changesToGameplay": 0,
+        "activeWestCells": 1
+      }
+    },
+    {
+      "seat": 0,
+      "t": 0.045,
+      "on": true,
+      "eye": [
+        -119.96064775009492,
+        1.7860000017285347,
+        0.22718379868596528
+      ],
+      "proof": {
+        "westEffect": "Native directional shadow placement",
+        "stepsMeters": [
+          12,
+          9
+        ],
+        "westLocalBounds": {
+          "left": -66,
+          "right": 66,
+          "top": 67,
+          "bottom": -67,
+          "near": 0.92,
+          "far": 209
+        },
+        "endsAtX": -5.5,
+        "mapReallocations": 0,
+        "newLights": 0,
+        "changesToGameplay": 0,
+        "activeWestCells": 2
+      }
+    },
+    {
+      "seat": 1,
+      "t": 0.242,
+      "on": false,
+      "eye": [
+        -74.81742965082172,
+        1.7860000017285347,
+        0.32835395564624925
+      ],
+      "proof": {
+        "westEffect": "Native directional shadow placement",
+        "stepsMeters": [
+          12,
+          9
+        ],
+        "westLocalBounds": {
+          "left": -66,
+          "right": 66,
+          "top": 67,
+          "bottom": -67,
+          "near": 0.92,
+          "far": 209
+        },
+        "endsAtX": -5.5,
+        "mapReallocations": 0,
+        "newLights": 0,
+        "changesToGameplay": 0,
+        "activeWestCells": 2
+      }
+    },
+    {
+      "seat": 1,
+      "t": 0.242,
+      "on": true,
+      "eye": [
+        -74.81742965082172,
+        1.7860000017285347,
+        0.32835395564624925
+      ],
+      "proof": {
+        "westEffect": "Native directional shadow placement",
+        "stepsMeters": [
+          12,
+          9
+        ],
+        "westLocalBounds": {
+          "left": -66,
+          "right": 66,
+          "top": 67,
+          "bottom": -67,
+          "near": 0.92,
+          "far": 209
+        },
+        "endsAtX": -5.5,
+        "mapReallocations": 0,
+        "newLights": 0,
+        "changesToGameplay": 0,
+        "activeWestCells": 3
+      }
+    },
+    {
+      "seat": 2,
+      "t": 0.4,
+      "on": false,
+      "eye": [
+        -39.45504317673283,
+        1.8200000035762787,
+        2.506717104099336
+      ],
+      "proof": {
+        "westEffect": "Native directional shadow placement",
+        "stepsMeters": [
+          12,
+          9
+        ],
+        "westLocalBounds": {
+          "left": -66,
+          "right": 66,
+          "top": 67,
+          "bottom": -67,
+          "near": 0.92,
+          "far": 209
+        },
+        "endsAtX": -5.5,
+        "mapReallocations": 0,
+        "newLights": 0,
+        "changesToGameplay": 0,
+        "activeWestCells": 3
+      }
+    },
+    {
+      "seat": 2,
+      "t": 0.4,
+      "on": true,
+      "eye": [
+        -39.45504317673283,
+        1.8200000035762787,
+        2.506717104099336
+      ],
+      "proof": {
+        "westEffect": "Native directional shadow placement",
+        "stepsMeters": [
+          12,
+          9
+        ],
+        "westLocalBounds": {
+          "left": -66,
+          "right": 66,
+          "top": 67,
+          "bottom": -67,
+          "near": 0.92,
+          "far": 209
+        },
+        "endsAtX": -5.5,
+        "mapReallocations": 0,
+        "newLights": 0,
+        "changesToGameplay": 0,
+        "activeWestCells": 4
+      }
+    },
+    {
+      "seat": 3,
+      "t": 0.725,
+      "on": false,
+      "eye": [
+        31.979687561110758,
+        1.7074175864633883,
+        0.5341724768997911
+      ],
+      "proof": {
+        "westEffect": "Native directional shadow placement",
+        "stepsMeters": [
+          12,
+          9
+        ],
+        "westLocalBounds": {
+          "left": -66,
+          "right": 66,
+          "top": 67,
+          "bottom": -67,
+          "near": 0.92,
+          "far": 209
+        },
+        "endsAtX": -5.5,
+        "mapReallocations": 0,
+        "newLights": 0,
+        "changesToGameplay": 0,
+        "activeWestCells": 4
+      }
+    },
+    {
+      "seat": 3,
+      "t": 0.725,
+      "on": true,
+      "eye": [
+        31.979687561110758,
+        1.7074175864633883,
+        0.5341724768997911
+      ],
+      "proof": {
+        "westEffect": "Native directional shadow placement",
+        "stepsMeters": [
+          12,
+          9
+        ],
+        "westLocalBounds": {
+          "left": -66,
+          "right": 66,
+          "top": 67,
+          "bottom": -67,
+          "near": 0.92,
+          "far": 209
+        },
+        "endsAtX": -5.5,
+        "mapReallocations": 0,
+        "newLights": 0,
+        "changesToGameplay": 0,
+        "activeWestCells": 4
+      }
+    }
+  ],
+  "viewport": [
+    760,
+    428
+  ],
+  "consoleErrors": [],
+  "matchedPixelsOver8RGB": {
+    "West gate approach": 167540,
+    "Guild Street": 165706,
+    "Civic Square": 177734,
+    "East lighting control": 0
+  }
+}

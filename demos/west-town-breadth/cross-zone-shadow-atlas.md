@@ -1,0 +1,2 @@
+# Cast shadows through West Town
+The `?preset=wildshard-west-shadow-zones` variant brings the same copper-morning directional shadow camera into the West Gate, Guild Street and Civic Square. The companion East lighting stays fixed to its original anchor after the road exits town. Direction, color, intensity and shadow texture resolution are unchanged. West camera cells are snapped 12 m along the road and 9 m across it, so moving a small amount doesn't rebuild the shadow map. This is a staging light, not a new ambient field or a gameplay light.

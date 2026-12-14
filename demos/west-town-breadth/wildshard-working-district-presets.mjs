@@ -20,6 +20,9 @@ const range=[
 const games=['arrival-play','watercourt-play','review-controls','animate-ward'];
 export function resolveWildshardWorkingDistricts(search){
  const o=new URLSearchParams(search),choice=o.get('preset');
+ if(choice==='wildshard-west-shadow-zones'){
+  o.set('preset','guild-shops-to-shardbreak');o.set('cross-zone-west-shadows','');return resolveWildshardWorkingDistricts(o);
+ }
  if(choice==='guild-shops-to-shardbreak'){
   o.set('preset','west-to-shardbreak-spillway-basins');o.set('guild-joined-shopfronts','');o.set('guild-market-street','');return resolveWildshardWorkingDistricts(o);
  }

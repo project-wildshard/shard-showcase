@@ -75,6 +75,7 @@ import {buildNorthOvalInfieldLandscape} from "./north-oval-infield-landscape.mjs
 import {resolveNorthOvalWorkgroundsPreset} from "./north-oval-workgrounds-preset.mjs";
 import {buildStableShepherdLane} from "./stable-shepherd-lane-stone-and-hedge.mjs";
 import {buildStableWorkingVergeFabric} from "./stable-working-verge-fabric.mjs";
+import {useCrossZoneShadowAtlas} from "./cross-zone-shadow-atlas.mjs";
 import {buildShardbreakWideCompositionLight} from "./shardbreak-wide-composition-light.mjs";
 import {planShardbreakEastRoadReveal} from "./shardbreak-east-road-reveal.mjs";
 import {buildEastIronwashSettlingPools} from "./east-ironwash-settling-pools.mjs";
@@ -778,6 +779,7 @@ window.lotSurvey=()=>representative();
 let zoneMorningAir=null;
 let junctionCrosslight=null;
 let shardbreakWideLight=null;
+let crossZoneShadowAtlas=null;
 let civicRevealLight=null;
 let northRidingLight=null;
 let crossTownObliqueLight=null;
@@ -785,7 +787,7 @@ let westWorkingWalkShadowFrames=0;
 let parkGardenSunbreak=null;
 const wardView=(key,eye,aim,f)=>{
  camera.position.fromArray(eye);camera.fov=f;camera.updateProjectionMatrix();camera.lookAt(...aim);
- const a=eye[0],b=eye[2];const [sx,sy,sz]=(junctionCrosslight?.active?junctionCrosslight.sunOffset:null)??(zoneMorningAir?.active?zoneMorningAir.sunOffset:null)??(weatherShown?weatherLook?.sunOffset:null)??marketBasin?.sunOffset??townContact?.sunOffset??wardLighting?.sunOffset??[-25,44,23];if(!crossTownObliqueLight?.place()&&!northRidingLight?.place()&&!civicRevealLight?.place()&&!parkGardenSunbreak?.place()&&!shardbreakWideLight?.place([sx,sy,sz])){sun.target.position.set(a,0,b);sun.position.set(a+sx,sy,b+sz);}
+ const a=eye[0],b=eye[2];const [sx,sy,sz]=(junctionCrosslight?.active?junctionCrosslight.sunOffset:null)??(zoneMorningAir?.active?zoneMorningAir.sunOffset:null)??(weatherShown?weatherLook?.sunOffset:null)??marketBasin?.sunOffset??townContact?.sunOffset??wardLighting?.sunOffset??[-25,44,23];if(!crossTownObliqueLight?.place()&&!northRidingLight?.place()&&!civicRevealLight?.place()&&!parkGardenSunbreak?.place()&&!crossZoneShadowAtlas?.place(eye,[sx,sy,sz])&&!shardbreakWideLight?.place([sx,sy,sz])){sun.target.position.set(a,0,b);sun.position.set(a+sx,sy,b+sz);}
  if(key==="working-watercourt"&&opt.has("west-living-walk")){
   // The signed town sun is fixed. Refresh occasional moving trade/water
   // shadows rather than rebuilding the whole city shadow on every control frame.
@@ -1106,7 +1108,7 @@ if(cliffCistern)window.cliffCisternReview=(shot,visible)=>{
 const guildRebuiltShopfronts=marketBasin&&opt.has("guild-joined-shopfronts")?
  rebuildGuildShopfronts(scene,base,townLots,floorY):null;
 if(guildRebuiltShopfronts)window.guildShopfrontsReview=(id,on)=>{
- guildRebuiltShopfronts.toggle(on);shardbreakWideLight?.invalidate();
+ guildRebuiltShopfronts.toggle(on);(crossZoneShadowAtlas??shardbreakWideLight)?.invalidate();
  const seats={north:[[-74.95,1.78,.14],[-63.94,1.84,-6.68]],south:[[-74.95,1.78,.14],[-62.94,1.84,6.68]],
   axial:[[-75.20,1.80,.42],[-34.2,6.88,.20]],street:[[-63.74,2.01,.57],[-56.19,4.66,.03]]};
  const p=seats[id];if(!p)throw Error("Unknown guild shopfront view "+id);
@@ -2468,6 +2470,14 @@ if(shardbreakIronwashCliff&&shardbreakWideLight&&opt.has("shardbreak-light-studi
  return window.shardbreakIronwashCliffReview(p,true,aim);
 };
 if(shardbreakIronwashCliff&&shardbreakWideLight&&opt.has("shardbreak-copper-morning"))shardbreakWideLight.setTreatment("copper-morning");
+if(westShardbreakTour&&shardbreakWideLight&&opt.has("cross-zone-west-shadows")){
+ crossZoneShadowAtlas=useCrossZoneShadowAtlas(sun,renderer,shardbreakWideLight);
+ window.crossZoneWestShadowsReview=(t,on)=>{
+  crossZoneShadowAtlas.toggle(on);
+  const f=window.westToShardbreakTour(t);
+  return {...f,westShadows:crossZoneShadowAtlas.receipt};
+ };
+}
 const northStableFieldServiceHouses=stableThresholdSaddleGate&&opt.has("stable-north-field-service-houses")?
  buildNorthStableFieldServiceHouses(scene,base,floorY):null;
 if(northStableFieldServiceHouses)window.northStableFieldServiceHousesReview=(eye,aim,on)=>{
