@@ -1,0 +1,39 @@
+import assert from 'node:assert/strict';
+import {mkdir,writeFile} from 'node:fs/promises';
+import {chromium} from 'playwright';
+const [url,out]=process.argv.slice(2);
+assert.equal(new URL(url).searchParams.get('preset'),'cross-town-sky-galleries');
+await mkdir(out,{recursive:true});
+const browser=await chromium.launch({executablePath:process.env.CHROMIUM_BINARY,
+ args:[...JSON.parse(process.env.CHROMIUM_EXTRA_ARGS??'[]'),'--enable-unsafe-swiftshader']});
+try{
+ const page=await browser.newPage({viewport:{width:760,height:428},deviceScaleFactor:1});
+ const issues=[];
+ page.on('pageerror',e=>issues.push(e.message));
+ page.on('console',m=>{if(m.type()==='error')issues.push(m.text());});
+ await page.goto(url,{waitUntil:'domcontentloaded',timeout:120000});
+ const end=Date.now()+480000;
+ while(!await page.evaluate(()=>document.documentElement.dataset.ready==='true')){
+  if(issues.length||Date.now()>end)throw Error(issues.join('\n')||'Sky galleries did not initialize');
+  await new Promise(r=>setTimeout(r,400));
+ }
+ let receipt;
+ for(const [i,t] of [.085,.117,.147,.615,.671,.719].entries())for(const enabled of [false,true]){
+  const {jpeg,frame}=await page.evaluate(([t,on])=>{
+   const frame=window.crossTownGalleryReview(t,on);
+   return {frame,jpeg:document.querySelector('canvas').toDataURL('image/jpeg',.90).split(',')[1]};
+  },[t,enabled]);
+  const p=frame.galleries;
+  receipt??=p;assert.deepEqual(receipt,p);
+  assert.equal(p.route.length,142);
+  assert.equal(p.route.samples,693);
+  assert.equal(frame.greenStreet.allOriginalTownFloorSamples,1929);
+  assert.equal(p.roofs.length,2);assert(p.roofs.every(r=>r.hostContacts.every(q=>q>=2)));
+  assert(p.minimumOriginalPathSetback>=2.99&&p.minimumOverhead>=4.60);
+  assert(p.addedCollision===0&&frame.eye[0]===-95);
+  assert(jpeg.length>20000);
+  await writeFile(out+'/seat-'+i+(enabled?'-spanned':'-base')+'.jpg',Buffer.from(jpeg,'base64'));
+ }
+ assert.deepEqual(issues,[]);
+ await writeFile(out+'/receipt.json',JSON.stringify(receipt,null,2)+'\n');
+}finally{await browser.close();}

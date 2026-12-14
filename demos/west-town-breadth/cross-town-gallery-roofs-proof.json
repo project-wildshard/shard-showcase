@@ -1,0 +1,107 @@
+{
+  "preview": "cross-town-sky-galleries",
+  "key": "galleries",
+  "steps": [
+    0.085,
+    0.117,
+    0.147,
+    0.615,
+    0.671,
+    0.719
+  ],
+  "receipt": {
+    "roofs": [
+      {
+        "name": "Movers rope dispatch",
+        "z": -44.05,
+        "bend": "timber rope bridge",
+        "hostContacts": [
+          4,
+          4
+        ],
+        "crown": 8.81,
+        "clearance": 4.89
+      },
+      {
+        "name": "Dyers covered gallery",
+        "z": 39.18,
+        "bend": "shallow stone gallery",
+        "hostContacts": [
+          3,
+          3
+        ],
+        "crown": 8.79,
+        "clearance": 4.66
+      }
+    ],
+    "founded": 4,
+    "roofPanels": 696,
+    "minimumOriginalPathSetback": 3.16,
+    "minimumOverhead": 4.66,
+    "route": {
+      "key": "moversPark",
+      "length": 142,
+      "samples": 693,
+      "supportRange": [
+        0.012000000104308017,
+        0.09000000357627869
+      ],
+      "missing": 0
+    },
+    "addedCollision": 0
+  },
+  "noConsoleErrors": true,
+  "nativeFrames": {
+    "width": 760,
+    "height": 428,
+    "selection": [
+      1,
+      5
+    ],
+    "sameCameraAndOriginalFloor": true,
+    "stats": [
+      {
+        "index": 0,
+        "pixelsOver8": 38383,
+        "meanRGBDelta": 9.48,
+        "lumaBefore": 96.35,
+        "lumaAfter": 87.56
+      },
+      {
+        "index": 1,
+        "pixelsOver8": 67474,
+        "meanRGBDelta": 15.161,
+        "lumaBefore": 96.58,
+        "lumaAfter": 82.75
+      },
+      {
+        "index": 2,
+        "pixelsOver8": 35954,
+        "meanRGBDelta": 4.459,
+        "lumaBefore": 93.05,
+        "lumaAfter": 90.63
+      },
+      {
+        "index": 3,
+        "pixelsOver8": 14031,
+        "meanRGBDelta": 2.996,
+        "lumaBefore": 107.48,
+        "lumaAfter": 104.85
+      },
+      {
+        "index": 4,
+        "pixelsOver8": 42568,
+        "meanRGBDelta": 9.204,
+        "lumaBefore": 92.37,
+        "lumaAfter": 84.16
+      },
+      {
+        "index": 5,
+        "pixelsOver8": 80618,
+        "meanRGBDelta": 11.74,
+        "lumaBefore": 92.1,
+        "lumaAfter": 85.0
+      }
+    ]
+  }
+}

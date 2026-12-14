@@ -1,3 +1,4 @@
+import {buildCrossTownGalleryRoofs} from "./cross-town-gallery-roofs.mjs";
 import {repairWestStreetSurfaces} from "./west-street-weathered-surfaces.mjs";
 import {fitGreenStreet} from "./north-south-green-street.mjs";
 import {buildLivingWestTrades} from "./west-living-trades.mjs";
@@ -2456,6 +2457,12 @@ else if(northOvalInfield)window.northOvalInfieldReview("start-gate-beyond-the-fi
 else window.reviewAt('range-in');
 if(joinedSurvey&&opt.has('review-controls'))mountTownWalkReview({reviewAt:window.reviewAt,walkTown:window.walkTown,joined:joinedWalk});
 const northSouthGreenStreet=joinedWalk&&opt.has('north-south-green-street')?fitGreenStreet(scene,townLots,floorY):null;
+const crossTownGalleryRoofs=northSouthGreenStreet&&opt.has('cross-town-gallery-roofs')?buildCrossTownGalleryRoofs(scene,townLots,floorY):null;
+if(crossTownGalleryRoofs)window.crossTownGalleryReview=(t,on)=>{
+ crossTownGalleryRoofs.toggle(on);
+ const frame=window.northSouthGreenStreetReview(t,true);
+ return {...frame,galleries:crossTownGalleryRoofs.receipt};
+};
 if(northSouthGreenStreet){
  window.northSouthGreenStreetReview=(t,on)=>{
   northSouthGreenStreet.toggle(on);
