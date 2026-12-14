@@ -1,0 +1,127 @@
+{
+  "signed": 1929,
+  "missing": 0,
+  "route": {
+    "original98MetrePath": true,
+    "originalFloorSamples": 1092,
+    "originalClearanceChecks": 1092,
+    "cameraOnly": true,
+    "collisionsChanged": false,
+    "compositionKeyframes": 8,
+    "usesCuts": false
+  },
+  "water": {
+    "signedPavingAndTerrainRetained": true,
+    "rows": [
+      {
+        "name": "Upper gathering rill",
+        "centre": [
+          -54.4,
+          68.7
+        ],
+        "nativeFootingRays": 75,
+        "clearanceMetres": 16.81,
+        "lengthMetres": 9.7,
+        "wettedBankQuads": 98
+      },
+      {
+        "name": "Middle retaining pool",
+        "centre": [
+          -34.6,
+          102.1
+        ],
+        "nativeFootingRays": 75,
+        "clearanceMetres": 4.67,
+        "lengthMetres": 11,
+        "wettedBankQuads": 98
+      },
+      {
+        "name": "Lower trough at the exercise turn",
+        "centre": [
+          -37.6,
+          126.7
+        ],
+        "nativeFootingRays": 75,
+        "clearanceMetres": 4.58,
+        "lengthMetres": 10.3,
+        "wettedBankQuads": 98
+      }
+    ],
+    "totalPredictedGroundQueries": 261,
+    "fittedWaterLengthMetres": 31,
+    "animatedSurfaceBatches": 1,
+    "extraDraws": 3,
+    "addedColliders": 0
+  },
+  "arch": {
+    "nativeFootingSamples": 140,
+    "sceneClearanceProbes": 1213,
+    "clearOriginalApproachSightlines": 2,
+    "nearestOriginalWalkMetres": 44.24,
+    "mount": [
+      -96,
+      143,
+      1.52
+    ],
+    "masonryArches": 4,
+    "cutVoussoirs": 92,
+    "artSpanMetres": 21.8,
+    "riseMetres": 5.6,
+    "originalTerrainAndPathRetained": true,
+    "addedColliders": 0,
+    "drawBatches": 3
+  },
+  "planting": {
+    "rootedDrifts": [
+      280,
+      236,
+      264
+    ],
+    "rootedTufts": 780,
+    "floweringStems": 360,
+    "groundRays": 780,
+    "clearOriginalRouteMetres": 2.95,
+    "originalFootwayUnchanged": true,
+    "addedColliders": 0,
+    "extraDraws": 2
+  },
+  "sourceFrames": 192,
+  "sourceFps": 8,
+  "duration": 24,
+  "resolution": [
+    800,
+    450
+  ],
+  "oneRealScene": true,
+  "decodedPresentationFrames": 576,
+  "sampledSceneStills": [
+    {
+      "sourceFrame": 0,
+      "sha256": "5ddbc933c29f01e7eeed0d3c7e3962e74b89dbfaf67303ff62eed0559042408a"
+    },
+    {
+      "sourceFrame": 37,
+      "sha256": "ea4e2cb73633883ea7aa0a3c7532fcd3cca327c978579d860ae83fef11f410f7"
+    },
+    {
+      "sourceFrame": 64,
+      "sha256": "4eb810825c121ab5f4c6315d4059459a26c6db772c88809dbdf0f785d7747b45"
+    },
+    {
+      "sourceFrame": 87,
+      "sha256": "62f4d92cfb068e8aa6c1850777aa612c847d769c71496e360084fc1516d9c4ad"
+    },
+    {
+      "sourceFrame": 120,
+      "sha256": "b521a026b394e1895ccf92e2082b1e45edde0f234e90fc69a99e0da4e7a11ca4"
+    },
+    {
+      "sourceFrame": 156,
+      "sha256": "ad97214d97fd4b93e0455a00a8f1126615f67657b0b83092060792a4f1bd0f86"
+    },
+    {
+      "sourceFrame": 191,
+      "sha256": "210d8b13afdcad6d602d4dc9a55fb232a91cc2073433a26ff4a36539af51c1cf"
+    }
+  ]
+}
