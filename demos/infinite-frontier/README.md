@@ -585,3 +585,15 @@ inspection, use `horizon=wide` and `horizon=legacy`.
 node demos/infinite-frontier/frontier-horizon-test.mjs
 node demos/infinite-frontier/capture-frontier-horizon-pass.mjs LOCAL_REVIEW_URL OUTPUT_DIR
 ```
+
+## Skyshard rock families
+
+The eight islands use different erosion profiles, including tabular
+cliffs, long broken strata and hanging ribs. The erosion is below the
+unchanged walking cap. Low drifting cloud patches show some of their
+vertical scale without blocking the landing line.
+
+```sh
+node demos/infinite-frontier/skyshard-erosion-test.mjs
+node demos/infinite-frontier/capture-skyshard-erosion.mjs LOCAL_REVIEW_URL OUTPUT_DIR
+```

@@ -1,3 +1,4 @@
+import {skyErosion,strataLayers} from './skyshard-erosion.mjs';
 import * as T from 'three';
 import {SEED,hash,noise} from './world.mjs';
 import {skyshard,skyIslands,skyEdge,skyCap,skyWorld,skyMark} from './skyshard-reach-field.mjs';
@@ -24,15 +25,16 @@ skin.onBeforeCompile=s=>{
    float u=mix(p.x,p.z,abs(n.x)/(abs(n.x)+abs(n.z)+.0001));
    vec2 q=vec2(u*.21,p.y*.25);
    float thick=shN(q*.74+29.37),line=shN(q*1.94+thick*.58),grain=shN(q*vec2(2.6,5.41));
-   float crack=pow(max(0.,sin(p.y*.45+thick*9.4)),10.)*smoothstep(.50,.81,line);
+   float crack=pow(max(0.,sin((p.y+.35*p.x-.18*p.z)*.32+thick*4.1)),13.)*smoothstep(.39,.70,line);
    float base=.73+.23*thick+.26*line+.16*grain;
    diffuseColor.rgb*=base;
-   diffuseColor.rgb+=vec3(.024,.095,.087)*crack*.54;
+   diffuseColor.rgb*=1.-.47*crack;
+   diffuseColor.rgb+=vec3(.022,.061,.063)*smoothstep(.46,.79,line)*(.17+.41*crack);
    roughnessFactor=clamp(.93-.19*thick+.11*grain,.64,.98);
   }
   `);
 };
-skin.customProgramCacheKey=()=>'skyshard-layered-strata1';
+skin.customProgramCacheKey=()=>'skyshard-layered-strata2';
 function stack(root,mat,label){
  const P=[],C=[],I=[],tri=(a,b,c)=>I.push(a,b,c);
  const v=(p,x)=>{const i=P.length/3;P.push(...p.toArray());C.push(...x.toArray());return i;};
@@ -65,14 +67,14 @@ function island(f,root){
   if(j===1)top.tri(centre,ring[M-1],ring[0]);else top.q(last[M-1],ring[M-1],ring[0],last[0]);last=ring;
  }
  top.finish(f.id<3);
- const rings=[0,.045,.16,.292,.46,.61,.74,.85,.96,1.05],width=[1.0,1.01,.94,.88,.73,.60,.52,.38,.21,.019];
+ const rings=strataLayers;
  last=[];
  for(const [i,leg] of rings.entries()){
   const row=[];
   for(let j=0;j<M;j++){
-   const p=edge[j],a=p.a,scale=width[i]*(1.+(i===0?0:.17*Math.sin(a*4.0-f.id+taper(i))+.092*Math.sin(a*8.+i*.91)));
-   const drift=leg*leg*f.rx*.29,y=i===0?p.y:p.y-leg*f.deep+(hash(i,j+f.id*19,SEED+3851)-.5)*leg*18.0;
-   const u=p.u*scale+drift*Math.sin(f.id*.62+.97),z=p.z*scale+drift*.68*Math.cos(f.id+.23);
+   const p=edge[j],profile=skyErosion(f,i,p.a,p.u,p.z);
+   const y=p.y-profile.drop+(hash(i,j+f.id*19,SEED+3851)-.5)*leg*7.5;
+   const u=profile.x,z=profile.z;
    const t=tint(i%4===1?glimmer:slate,j,i+f.id*95).lerp(slate[0],leg*.23);
    row.push(cliff.v(V(u,y,z),t));
    if(i&&j)cliff.q(last[j-1],last[j],row[j],row[j-1]);
@@ -100,7 +102,6 @@ function island(f,root){
   g0.finish();
  }
 }
-const taper=i=>.57*i;
 function archBridge(root){
  const base=skyIslands[0],p=skyWorld(base,22.7,4.0),y=skyCap(base,22.7,4,.28);
  const q=new T.Group();q.position.set(p.x,y,p.z);q.rotation.y=.517;root.add(q);
@@ -138,7 +139,7 @@ function archBridge(root){
 function driftingCloud(root){
  const p=[],attrs=[];
  for(let j=0;j<320;j++){
-  const x=(hash(j,4,SEED+3873)-.5)*1450,z=(hash(j,7,SEED+3875)-.5)*1280,y=137+207*hash(j,19,SEED+3877);
+  const x=(hash(j,4,SEED+3873)-.5)*1450,z=(hash(j,7,SEED+3875)-.5)*1280,y=152+157*hash(j,19,SEED+3877)+9*Math.sin(x*.004+z*.0056);
   p.push(skyshard.x+x,y,skyshard.z+z);
   attrs.push(hash(j,36,SEED+3878),hash(j,44,SEED+3882),j/320);
  }
@@ -150,14 +151,17 @@ function driftingCloud(root){
    vec3 p=position+vec3(95.*a-36.,7.*sin(a*3.14+bloomSeed.z),43.*a-17.);
    vec4 v=modelViewMatrix*vec4(p,1.);
    float d=max(1.,-v.z);
-   gl_PointSize=clamp(screen*(8.+42.*bloomSeed.y)/d,2.,104.);
-   w=sin(a*3.14159)*.34*smoothstep(31.,180.,d)*(1.-smoothstep(758.,1548.,d));
+   gl_PointSize=clamp(screen*(22.+87.*bloomSeed.y)/d,3.,162.);
+   w=sin(a*3.14159)*.30*smoothstep(31.,180.,d)*(1.-smoothstep(758.,1548.,d));
    gl_Position=projectionMatrix*v;
   }`,
   fragmentShader:`varying float w;void main(){
-   vec2 p=gl_PointCoord-.5;float r=length(vec2(p.x*.80,p.y*1.49));
-   float a=(1.-smoothstep(.13,.52,r))*w;
-   gl_FragColor=vec4(.75,.84,.89,a);
+   vec2 p=gl_PointCoord-.5;
+   float n=.066*sin(p.x*17.+p.y*24.)+.034*cos(p.x*31.-p.y*11.);
+   float r=length(vec2(p.x*.83,p.y*1.64+n));
+   float a=(1.-smoothstep(.07,.43,r))*w*(.86+.14*sin(15.*p.x+9.4*p.y));
+   vec3 shade=mix(vec3(.51,.60,.65),vec3(.82,.86,.89),smoothstep(-.24,.25,p.y+n));
+   gl_FragColor=vec4(shade,a);
    #include <tonemapping_fragment>
    #include <colorspace_fragment>
   }`
