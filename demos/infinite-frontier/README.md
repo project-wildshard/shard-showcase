@@ -1040,3 +1040,16 @@ before drawing it.
 node demos/infinite-frontier/frontier-atlas-exchange-rumors-test.mjs
 node demos/infinite-frontier/capture-frontier-atlas-exchanges.mjs LOCAL_REVIEW_URL OUTPUT_DIR
 ```
+
+## Floodwatch tower
+
+At the eastern landing, an open cedar tower rises above a separate
+tidal cut. An approach ramp leads to its raised watch deck and curved
+laminated roof. The native input test walks 52.5 m from the original
+bank, gains 9 m, and looks back across the causeway. The channel remains
+under the deck.
+
+```sh
+node demos/infinite-frontier/stillreed-signal-tower-test.mjs
+node demos/infinite-frontier/capture-stillreed-signal-tower.mjs LOCAL_REVIEW_URL OUTPUT_DIR
+```
