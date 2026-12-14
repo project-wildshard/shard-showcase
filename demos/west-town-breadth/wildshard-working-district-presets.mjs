@@ -12,6 +12,11 @@ const stable=[
  'stable-paddock-groundcloth','stable-dressed-threshold-piers','stable-field-commons','rounded-verge-planting',
  'harvest-terraces','stable-pasture-sightlines','stable-shepherd-lane','stable-curtain-frontages','stable-play'
 ];
+const range=[
+ 'ward-morning','main-street','town-infinite-sky','basin-wide-weather-sky','range-berm','range-chalk-coppice',
+ 'range-coppice-skyline','range-garden-seats','range-berm-erosion','range-meadow-islands','range-exercise-promenade',
+ 'range-promenade-landscape','range-native-shrub-canopies','range-terraced-commons'
+];
 const games=['arrival-play','watercourt-play','review-controls','animate-ward'];
 export function resolveWildshardWorkingDistricts(search){
  const o=new URLSearchParams(search),choice=o.get('preset');
@@ -27,6 +32,13 @@ export function resolveWildshardWorkingDistricts(search){
   }
   for(const k of stable)o.set(k,'');
   for(const k of games)o.delete(k);
+ }else if(choice==='range-exercise-grounds'){
+  for(const [k,v] of [['batch','west-envelopes'],['block-study','town-walk']]){
+   if(o.has(k)&&o.get(k)!==v)throw Error('This Range preview retains the signed route and town geometry');
+   o.set(k,v);
+  }
+  for(const flag of range)o.set(flag,'');
+  for(const flag of [...games,'stable-play','park-orchard-play','west-junction-play'])o.delete(flag);
  }else if(choice==='north-oval-workgrounds'){
   o.set('north-oval-turf-and-hardwood','');o.set('north-oval-swept-meadow','');
  }

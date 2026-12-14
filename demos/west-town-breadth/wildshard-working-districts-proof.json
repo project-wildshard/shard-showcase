@@ -51,6 +51,17 @@
         "westJunctionLiftWorks"
       ],
       "interactive": false
+    },
+    "range-exercise-grounds": {
+      "signed": 1929,
+      "missing": 0,
+      "active": [
+        "rangeExercisePromenade",
+        "rangePromenadeLandscape",
+        "rangeCanopyBeds",
+        "rangeTerracedCommons"
+      ],
+      "interactive": false
     }
   },
   "native": {
@@ -59,7 +70,8 @@
       "north-stable-workgrounds",
       "north-oval-workgrounds",
       "park-nursery-walk",
-      "west-junction"
+      "west-junction",
+      "range-exercise-grounds"
     ],
     "originalManualFlagsUntouched": true
   }

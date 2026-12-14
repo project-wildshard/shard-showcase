@@ -10,7 +10,8 @@ const rows=[
  ['north-stable-workgrounds',['stableCurtainFrontages','stableWorkingLane'],true],
  ['north-oval-workgrounds',['northOvalInfield','northOvalClearGround','northOvalTurfAndHardwood','sweptNorthMeadow'],false],
  ['park-nursery-walk',['parkGardenThroughWalk','parkOrchardProcession','parkLivingNursery'],false],
- ['west-junction',['westJunctionApproach','westJunctionCollectors','westJunctionLiftWorks'],false]
+ ['west-junction',['westJunctionApproach','westJunctionCollectors','westJunctionLiftWorks'],false],
+ ['range-exercise-grounds',['rangeExercisePromenade','rangePromenadeLandscape','rangeCanopyBeds','rangeTerracedCommons'],false]
 ];
 rows[0][1][0]='shardbreakEastRoadReveal';
 const result={};
@@ -32,6 +33,7 @@ try{
    },keys);
    assert.deepEqual(observed.active,keys,preset);assert.equal(observed.interactive,interactive,preset);
    if(interactive)assert.equal(observed.signed,1929);
+   if(preset==='range-exercise-grounds')await p.evaluate(()=>window.rangeExercisePromenade(.49));
    if(preset==='park-nursery-walk')await p.evaluate(()=>window.parkGardenThroughWalk(.77));
    if(preset==='north-oval-workgrounds')await p.evaluate(()=>window.northOvalInfieldReview('over-the-whole-oval',true));
    if(preset==='shardbreak-watershed')await p.evaluate(()=>window.shardbreakEastRoadReveal(.73));

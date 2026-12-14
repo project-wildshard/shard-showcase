@@ -16,7 +16,11 @@ const park=await resolveParkGroundsPreset(resolveWildshardWorkingDistricts('?pre
 assert(park.has('park-living-nursery')&&park.has('park-garden-through-walk')&&park.has('park-orchard-procession')&&park.has('park-rain-glass'));
 const oval=resolveNorthOvalWorkgroundsPreset(resolveWildshardWorkingDistricts('?preset=north-oval-workgrounds&arrival-play'));
 assert(oval.has('north-oval-swept-meadow')&&oval.has('north-oval-infield-landscape')&&oval.has('north-oval-turf-and-hardwood')&&!oval.has('arrival-play'));
+const range=resolveWildshardWorkingDistricts('?preset=range-exercise-grounds&arrival-play&stable-play');
+assert(range.has('range-exercise-promenade')&&range.has('range-promenade-landscape')&&range.has('range-terraced-commons'));
+assert(!range.has('stable-play')&&!range.has('arrival-play'));
+assert.throws(()=>resolveWildshardWorkingDistricts('?preset=range-exercise-grounds&batch=bad'),/signed route/);
 const west=resolveWestJunctionPreset(resolveWildshardWorkingDistricts('?preset=west-junction'));
 assert(west.has('west-junction-review-walk')&&!west.has('east-valley-continuous-watershed'));
 assert.equal(resolveWildshardWorkingDistricts('?batch=west-envelopes&block-study=town-walk').size,2);
-console.log(JSON.stringify({districts:['shardbreak-watershed','north-stable-workgrounds','north-oval-workgrounds','park-nursery-walk','west-junction'],originalManualFlagsUntouched:true}));
+console.log(JSON.stringify({districts:['shardbreak-watershed','north-stable-workgrounds','north-oval-workgrounds','park-nursery-walk','west-junction','range-exercise-grounds'],originalManualFlagsUntouched:true}));
