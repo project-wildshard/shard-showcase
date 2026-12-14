@@ -1,5 +1,8 @@
 const at=(id,name,x,z)=>({id,name,x,z});
 export const farExpeditions=[
+ {id:'ivory-gorge-high-rim',title:'The Indigo Switchbacks',brief:'Climb from the western canyon floor to the high rim.',goals:[
+   {id:'ivory-gorge-climbed',name:'Climb the Ivory Gorge on foot',hint:'Follow the indigo flags from the low saddle to the rim. The route heads down-canyon before the ascent.',mark:at('ivory-gorge-rim-start','Indigo Switchbacks',-151698.59,31674)}
+ ]},
  {id:'stillreed-flood-watch',title:'Across the Floodplain',brief:'Follow Stillreed’s old cedar causeway to the floodwatch.',goals:[
    {id:'stillreed-crossed-on-foot',name:'Walk the Stillreed causeway from west to east',hint:'Join it at the west bank. Stay on the boardwalk all the way to the far bank.',mark:at('stillreed-causeway-west','Stillreed west bank',73941.039,108653.706)},
    {id:'stillreed-floodwatch-reached',name:'Reach the floodwatch deck',hint:'After the causeway, take the raised approach under the tall reed roof.',mark:at('stillreed-floodwatch','Floodwatch tower',73841.458,109082.302)},

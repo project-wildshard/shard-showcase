@@ -1269,3 +1269,11 @@ A dry winding passage in the distant western dune belt, with ledged walls, miner
 ```sh
 node demos/infinite-frontier/capture-ivory-gorge.mjs LOCAL_REVIEW_URL OUTPUT_DIR
 ```
+
+## Ivory Gorge rim route
+
+Indigo pennants on anchored stone posts mark a natural bypass to the high rim. The path follows existing terrain with no new paving, ramps, collision overrides or teleport segments. The expedition records the climb only after the ordered gates are reached on foot.
+
+```sh
+node demos/infinite-frontier/capture-ivory-rim-path.mjs LOCAL_REVIEW_URL OUTPUT_DIR
+```
