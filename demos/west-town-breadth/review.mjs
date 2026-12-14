@@ -131,6 +131,7 @@ import {buildCivicArmillaryBeacon} from "./civic-armillary-beacon.mjs";
 import {buildWatercourtKeepersCeramics} from "./watercourt-keepers-ceramics.mjs";
 import {buildBasinWideWeatherSky} from "./basin-wide-weather-sky.mjs";
 import {buildShardbreakCrestAndSaddle} from "./shardbreak-crest-and-saddle.mjs";
+import {buildRangeQuayWoodedAvenue} from "./range-quay-wooded-avenue.mjs";
 import {buildWatercourtCoveredQuays} from "./watercourt-covered-quays.mjs";
 import {buildWatercourtBankGardens} from "./watercourt-bank-gardens.mjs";
 import {buildEastValleyTerraceOrchards} from "./east-valley-terrace-orchards.mjs";
@@ -1781,6 +1782,19 @@ if(watercourtQuays)window.watercourtQuaysReview=(shot,on=true)=>{
   whole:[[-35.87,7.26,44.43],[-42.4,2.02,38.64],65]};
  const p=pts[shot];if(!p)throw Error('Unknown Watercourt quay camera');
  return {...wardView(shot,p[0],p[1],p[2]),quays:watercourtQuays.receipt,originalRoutes:joinedProof?.totalSamples,missingRoutes:joinedProof?.missing};
+};
+const rangeQuayWoodedAvenue=watercourtQuays&&rangeSouthEscarpment&&opt.has('range-quay-wooded-avenue')?
+ buildRangeQuayWoodedAvenue(scene,base,floorY):null;
+if(rangeQuayWoodedAvenue)window.rangeQuayAvenueReview=(shot,on=true)=>{
+ rangeQuayWoodedAvenue.toggle(on);rangeSouthEscarpment.root.visible=on;
+ const pts={
+  route:[[-37.22,1.92,34.01],[-36.0,2.25,61.00],60],
+  threshold:[[-35.9,1.81,57.35],[-36.1,4.82,111],65],
+  landing:[[-36.5,1.97,70.14],[-45.3,4.05,111],64],
+  basin:[[-47.2,9.90,102.17],[-29.4,11,220],62]};
+ const p=pts[shot];if(!p)throw Error('Unknown wooded avenue camera');
+ return {...wardView(shot,p[0],p[1],p[2]),avenue:rangeQuayWoodedAvenue.receipt,
+ ridge:rangeSouthEscarpment.receipt,originalRoutes:joinedProof?.totalSamples,missingRoutes:joinedProof?.missing};
 };
 const civicArmillaryBeacon=joinedWalk&&marketBasin&&opt.has("civic-armillary-beacon")?buildCivicArmillaryBeacon(scene,base):null;
 const civicBeaconStonework=civicArmillaryBeacon&&opt.has("civic-beacon-stonework")?shadeCivicBeaconStonework(base,civicArmillaryBeacon):null;
