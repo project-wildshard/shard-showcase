@@ -1,0 +1,18 @@
+import * as T from 'three';
+import assert from 'node:assert/strict';
+import {readFile} from 'node:fs/promises';
+import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
+globalThis.self=globalThis;
+const bytes=await readFile(process.argv[2]??new URL('../baseline/range-landscape-WIP.glb',import.meta.url));
+const {scene:base}=await new GLTFLoader().register(()=>({name:'native bridge',loadTexture:()=>Promise.resolve(new T.Texture())})).parseAsync(bytes.buffer.slice(bytes.byteOffset,bytes.byteOffset+bytes.byteLength),'');
+import {buildWestRidgeHorizon} from './west-ridge-horizon.mjs';
+import {buildWestReservoirFootslopes} from './west-reservoir-footslopes.mjs';
+const scene=new T.Scene();scene.add(base);
+const bounds=new T.Box3().setFromObject(base,true),before=new Map();
+base.traverse(o=>{if(o.isMesh)before.set(o,[o.geometry,o.material,o.visible]);});
+buildWestRidgeHorizon({scene,nativeBounds:bounds});
+const r=buildWestReservoirFootslopes(scene,base);
+assert(r.root.geometry.boundingBox.max.x<bounds.min.x&&r.receipt.fullLength===148&&r.receipt.sourceTerrainSamples===149);
+for(const [o,[g,m,v]] of before)assert(g===o.geometry&&m===o.material&&v===o.visible);
+r.toggle(false);assert.equal(r.root.visible,false);
+console.log(JSON.stringify(r.receipt));

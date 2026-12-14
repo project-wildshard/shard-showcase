@@ -1,0 +1,51 @@
+{
+  "geometry": {
+    "sceneryOnly": true,
+    "untouchedNativeGround": true,
+    "nativeWestBoundary": -247,
+    "sourceTerrainSamples": 149,
+    "undisplacedNativeEdgeSamples": 149,
+    "fullLength": 148,
+    "triangles": 7992,
+    "footprint": [
+      -252.8,
+      -194,
+      -247.008,
+      -46
+    ],
+    "peak": 3.32,
+    "ridgeJoinPeak": 3.39
+  },
+  "browser": {
+    "sceneryOnly": true,
+    "untouchedNativeGround": true,
+    "nativeWestBoundary": -247,
+    "sourceTerrainSamples": 149,
+    "undisplacedNativeEdgeSamples": 149,
+    "fullLength": 148,
+    "triangles": 7992,
+    "footprint": [
+      -252.8,
+      -194,
+      -247.008,
+      -46
+    ],
+    "peak": 3.32,
+    "ridgeJoinPeak": 3.39
+  },
+  "routeSamples": 1929,
+  "frames": {
+    "before-west-reservoir-footslopes-tower-outer-valley.png": "7696592b726198b11928f42a6dca5a0a28148c656d0d5c2ef54e49c1f4343e2d",
+    "after-west-reservoir-footslopes-tower-outer-valley.png": "10f13ef4e2bd2b1287448b39c9c32807577b408549a4560a518593b3e12e7da4",
+    "before-west-reservoir-footslopes-reservoir-balcony.png": "05235522e34992db0ec0a56d7e1c30116435db74c9012f2310aec05878374913",
+    "after-west-reservoir-footslopes-reservoir-balcony.png": "5a5784bdd671ab3660c993ff99b185e11f24634ab02e5e218f1dbe881184ec6a",
+    "before-west-reservoir-footslopes-walk-outside-tank.png": "75c35a05189162399c5c0aaa9a5c3cc05cd8b04537d639c2c38d428e7ecf1564",
+    "after-west-reservoir-footslopes-walk-outside-tank.png": "10850cfe1e95a9b1400ed81c677b8c515cd95fea6e69f2e0bfda08b542535d32"
+  },
+  "comparison": "Same camera and original geometry; only the new vestibule of ground outside the native boundary is toggled.",
+  "changedPixelsOverThreeRGB": {
+    "tower-outer-valley": 7121,
+    "reservoir-balcony": 6295,
+    "walk-outside-tank": 34002
+  }
+}

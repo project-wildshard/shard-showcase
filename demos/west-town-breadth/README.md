@@ -3280,3 +3280,8 @@ The original ground geometry and crossing route remain unchanged.
 Add `&junction-roof-weatherdeck` for patinated steel, pressed panel seams
 and worn deck guides on the original playable Junction roof. No geometry,
 surface height, guardrails or hook cues move.
+
+### West reservoir footslopes
+Add `&west-reservoir-footslopes` with `&west-ridge-horizon` for a shaped
+valley toe beyond the original world edge. It joins the backdrop to the
+ground without changing the native terrain or traversal.
