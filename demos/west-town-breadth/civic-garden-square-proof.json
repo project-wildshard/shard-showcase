@@ -1,0 +1,364 @@
+{
+  "square": {
+    "coveredTrees": {
+      "sceneryOnly": true,
+      "nativeCivicPathUnchanged": true,
+      "originalPlinthUnchanged": true,
+      "rootedPlaneCourts": 2,
+      "matureCanopy": true,
+      "centres": [
+        [
+          -53.1,
+          0.09,
+          -9.83
+        ],
+        [
+          -50.9,
+          0.09,
+          10.74
+        ]
+      ],
+      "modeledLeaves": 7104,
+      "minimumSetback": 8.56,
+      "drawBatches": 3,
+      "addedColliders": 0
+    },
+    "stone": {
+      "scope": {
+        "x": [
+          -80.3,
+          -9.8
+        ],
+        "z": [
+          -13,
+          13
+        ],
+        "y": [
+          -0.14,
+          0.24
+        ]
+      },
+      "groundSamples": 193,
+      "materialBatches": 6,
+      "radialSettsAroundBeacon": true,
+      "oldMeshesStay": true,
+      "collisionChanged": false
+    }
+  },
+  "indexedFloorControl": [
+    {
+      "x": -130.27,
+      "z": 0.21,
+      "authored": 0.0560000017285347,
+      "legacy": 0.0560000017285347,
+      "exact": true,
+      "grid": {
+        "originalMeshes": 3025,
+        "indexedMeshes": 1380,
+        "gridCells": 2016,
+        "queries": 46708,
+        "totalCandidateMeshes": 197499,
+        "maxRayHeight": 0.63,
+        "maxRayRange": 1,
+        "replacedTriangles": 0
+      }
+    },
+    {
+      "x": -115,
+      "z": 0.35,
+      "authored": 0.0560000017285347,
+      "legacy": 0.0560000017285347,
+      "exact": true,
+      "grid": {
+        "originalMeshes": 3025,
+        "indexedMeshes": 1380,
+        "gridCells": 2016,
+        "queries": 46709,
+        "totalCandidateMeshes": 197506,
+        "maxRayHeight": 0.63,
+        "maxRayRange": 1,
+        "replacedTriangles": 0
+      }
+    },
+    {
+      "x": -75.1,
+      "z": 0.26,
+      "authored": 0.0560000017285347,
+      "legacy": 0.0560000017285347,
+      "exact": true,
+      "grid": {
+        "originalMeshes": 3025,
+        "indexedMeshes": 1380,
+        "gridCells": 2016,
+        "queries": 46710,
+        "totalCandidateMeshes": 197513,
+        "maxRayHeight": 0.63,
+        "maxRayRange": 1,
+        "replacedTriangles": 0
+      }
+    },
+    {
+      "x": -58.76,
+      "z": 0.42,
+      "authored": 0.0560000017285347,
+      "legacy": 0.0560000017285347,
+      "exact": true,
+      "grid": {
+        "originalMeshes": 3025,
+        "indexedMeshes": 1380,
+        "gridCells": 2016,
+        "queries": 46711,
+        "totalCandidateMeshes": 197519,
+        "maxRayHeight": 0.63,
+        "maxRayRange": 1,
+        "replacedTriangles": 0
+      }
+    },
+    {
+      "x": -45.27,
+      "z": 0.35,
+      "authored": 0.09000000357627869,
+      "legacy": 0.09000000357627869,
+      "exact": true,
+      "grid": {
+        "originalMeshes": 3025,
+        "indexedMeshes": 1380,
+        "gridCells": 2016,
+        "queries": 46712,
+        "totalCandidateMeshes": 197527,
+        "maxRayHeight": 0.63,
+        "maxRayRange": 1,
+        "replacedTriangles": 0
+      }
+    },
+    {
+      "x": -40.7,
+      "z": 3.85,
+      "authored": 0.09000000357627858,
+      "legacy": 0.09000000357627858,
+      "exact": true,
+      "grid": {
+        "originalMeshes": 3025,
+        "indexedMeshes": 1380,
+        "gridCells": 2016,
+        "queries": 46713,
+        "totalCandidateMeshes": 197535,
+        "maxRayHeight": 0.63,
+        "maxRayRange": 1,
+        "replacedTriangles": 0
+      }
+    },
+    {
+      "x": -36.76,
+      "z": 3.85,
+      "authored": 0.09000000357627869,
+      "legacy": 0.09000000357627869,
+      "exact": true,
+      "grid": {
+        "originalMeshes": 3025,
+        "indexedMeshes": 1380,
+        "gridCells": 2016,
+        "queries": 46714,
+        "totalCandidateMeshes": 197543,
+        "maxRayHeight": 0.63,
+        "maxRayRange": 1,
+        "replacedTriangles": 0
+      }
+    },
+    {
+      "x": -34,
+      "z": 2.5,
+      "authored": 0.0989999994635582,
+      "legacy": 0.0989999994635582,
+      "exact": true,
+      "grid": {
+        "originalMeshes": 3025,
+        "indexedMeshes": 1380,
+        "gridCells": 2016,
+        "queries": 46715,
+        "totalCandidateMeshes": 197552,
+        "maxRayHeight": 0.63,
+        "maxRayRange": 1,
+        "replacedTriangles": 0
+      }
+    },
+    {
+      "x": -33.8,
+      "z": 3.86,
+      "authored": 0.09000000357627869,
+      "legacy": 0.09000000357627869,
+      "exact": true,
+      "grid": {
+        "originalMeshes": 3025,
+        "indexedMeshes": 1380,
+        "gridCells": 2016,
+        "queries": 46716,
+        "totalCandidateMeshes": 197560,
+        "maxRayHeight": 0.63,
+        "maxRayRange": 1,
+        "replacedTriangles": 0
+      }
+    },
+    {
+      "x": -30.1,
+      "z": 3.89,
+      "authored": 0.09000000357627869,
+      "legacy": 0.09000000357627869,
+      "exact": true,
+      "grid": {
+        "originalMeshes": 3025,
+        "indexedMeshes": 1380,
+        "gridCells": 2016,
+        "queries": 46717,
+        "totalCandidateMeshes": 197568,
+        "maxRayHeight": 0.63,
+        "maxRayRange": 1,
+        "replacedTriangles": 0
+      }
+    },
+    {
+      "x": -26.9,
+      "z": 3.88,
+      "authored": 0.09000000357627869,
+      "legacy": 0.09000000357627869,
+      "exact": true,
+      "grid": {
+        "originalMeshes": 3025,
+        "indexedMeshes": 1380,
+        "gridCells": 2016,
+        "queries": 46718,
+        "totalCandidateMeshes": 197575,
+        "maxRayHeight": 0.63,
+        "maxRayRange": 1,
+        "replacedTriangles": 0
+      }
+    },
+    {
+      "x": -18.97,
+      "z": 0.43,
+      "authored": 0.09000000357627869,
+      "legacy": 0.09000000357627869,
+      "exact": true,
+      "grid": {
+        "originalMeshes": 3025,
+        "indexedMeshes": 1380,
+        "gridCells": 2016,
+        "queries": 46719,
+        "totalCandidateMeshes": 197581,
+        "maxRayHeight": 0.63,
+        "maxRayRange": 1,
+        "replacedTriangles": 0
+      }
+    },
+    {
+      "x": -37.47,
+      "z": 34.02,
+      "authored": 0.07000000029802311,
+      "legacy": 0.07000000029802311,
+      "exact": true,
+      "grid": {
+        "originalMeshes": 3025,
+        "indexedMeshes": 1380,
+        "gridCells": 2016,
+        "queries": 46720,
+        "totalCandidateMeshes": 197585,
+        "maxRayHeight": 0.63,
+        "maxRayRange": 1,
+        "replacedTriangles": 0
+      }
+    },
+    {
+      "x": -44.7,
+      "z": 25.88,
+      "authored": 0.5550000071525574,
+      "legacy": 0.5550000071525574,
+      "exact": true,
+      "grid": {
+        "originalMeshes": 3025,
+        "indexedMeshes": 1380,
+        "gridCells": 2016,
+        "queries": 46721,
+        "totalCandidateMeshes": 197593,
+        "maxRayHeight": 0.63,
+        "maxRayRange": 1,
+        "replacedTriangles": 0
+      }
+    },
+    {
+      "x": -35.4,
+      "z": -39.18,
+      "authored": 0.05000000074505806,
+      "legacy": 0.05000000074505806,
+      "exact": true,
+      "grid": {
+        "originalMeshes": 3025,
+        "indexedMeshes": 1380,
+        "gridCells": 2016,
+        "queries": 46722,
+        "totalCandidateMeshes": 197597,
+        "maxRayHeight": 0.63,
+        "maxRayRange": 1,
+        "replacedTriangles": 0
+      }
+    },
+    {
+      "x": -98,
+      "z": 102,
+      "authored": 0.030000001192092896,
+      "legacy": 0.030000001192092896,
+      "exact": true,
+      "grid": {
+        "originalMeshes": 3025,
+        "indexedMeshes": 1380,
+        "gridCells": 2016,
+        "queries": 46723,
+        "totalCandidateMeshes": 197601,
+        "maxRayHeight": 0.63,
+        "maxRayRange": 1,
+        "replacedTriangles": 0
+      }
+    },
+    {
+      "x": 2.95,
+      "z": 1.14,
+      "authored": 0,
+      "legacy": 0,
+      "exact": true,
+      "grid": {
+        "originalMeshes": 3025,
+        "indexedMeshes": 1380,
+        "gridCells": 2016,
+        "queries": 46724,
+        "totalCandidateMeshes": 197602,
+        "maxRayHeight": 0.63,
+        "maxRayRange": 1,
+        "replacedTriangles": 0
+      }
+    },
+    {
+      "x": 663,
+      "z": 769,
+      "authored": null,
+      "legacy": null,
+      "exact": true,
+      "grid": {
+        "originalMeshes": 3025,
+        "indexedMeshes": 1380,
+        "gridCells": 2016,
+        "queries": 46725,
+        "totalCandidateMeshes": 197602,
+        "maxRayHeight": 0.63,
+        "maxRayRange": 1,
+        "replacedTriangles": 0
+      }
+    }
+  ],
+  "consoleErrors": [],
+  "surfaceAndCourtPixelsOver8RGB": {
+    "walkWest": 115375,
+    "courts": 287575,
+    "nearBeacon": 78052,
+    "easternBack": 76590
+  },
+  "scope": "Matched native scenery cameras. Existing floor and gameplay unchanged. No public deploy."
+}
