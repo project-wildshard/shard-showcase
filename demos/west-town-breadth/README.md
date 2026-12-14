@@ -3504,3 +3504,5 @@ The complete 1.6 m corridor was independently checked at 315 native footing poin
 
 ### West Junction pressure and filtration yards
 Add &west-junction-pressure-yards alongside &reservoir-and-sailworks. Two seated workyards frame the tower and original tank from the ground and bridge. Both valve headers and two filter tubs sit outside the original usable travel corridor; no collision, tank, deck, or path geometry changes.
+
+The Park crossing removes only the overlapping decorative tufts from the original seeded verge. Stone paving and the 27.38 m route remain in their original positions.

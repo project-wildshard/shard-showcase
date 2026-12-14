@@ -107,24 +107,59 @@ export function buildParkOrchardProcession(scene,base,floorY){
  if(leaves)leaves.material.side=T.DoubleSide;
  scene.add(root);
  const nodes=curve.getSpacedPoints(Math.ceil(length*3)),start=nodes[4],aim=nodes[8];
- function walkingSurface(x,z){
-  // Small standing clearance on both sides of the original centreline.
-  // Use the exact corridor we sampled, not a rectangular free-roam area.
+ function pathDistance(x,z){
   let m=Infinity;
   for(let j=1;j<nodes.length;j++){
    const a=nodes[j-1],b=nodes[j],dx=b.x-a.x,dz=b.z-a.z;
    const u=Math.min(1,Math.max(0,((x-a.x)*dx+(z-a.z)*dz)/(dx*dx+dz*dz)));
    m=Math.min(m,Math.hypot(x-a.x-u*dx,z-a.z-u*dz));
   }
-  return m<=.80?get(x,z):null;
+  return m;
  }
+ function walkingSurface(x,z){
+  // The original signed native flooring sets walking height; these new
+  // pavers are low visual material only.
+  return pathDistance(x,z)<=.80?get(x,z):null;
+ }
+ function clearTufts(){
+  const plant=scene.getObjectByName('Park meadow verge staggered grass blades');
+  if(!plant?.isMesh)return null;
+  const old=plant.geometry,p=old.attributes.position;
+  if(old.index||p.count%45||!old.attributes.normal||!old.attributes.color)
+   throw Error('Park meadow tuft source no longer uses five nine-vertex blades');
+  const keep=[],take=[];
+  plant.updateWorldMatrix(true,false);
+  for(let i=0;i<p.count;i+=45){
+   const v=V(0,0,0);
+   for(let j=0;j<5;j++){
+    const a=V(p.getX(i+j*9),p.getY(i+j*9),p.getZ(i+j*9));
+    const b=V(p.getX(i+j*9+1),p.getY(i+j*9+1),p.getZ(i+j*9+1));
+    v.add(a).add(b);
+   }
+   v.multiplyScalar(.1).applyMatrix4(plant.matrixWorld);
+   (v.x>=-130.3&&v.x<=-104.8&&v.z>=78.0&&v.z<=96.7&&pathDistance(v.x,v.z)<=1.17?take:keep).push(i);
+  }
+  if(!take.length)return null;
+  if(take.length>130)throw Error('Unscoped grass removal on the Park approach '+take.length);
+  const alt=new T.BufferGeometry();
+  for(const [k,a] of Object.entries(old.attributes)){
+   const rd=a.itemSize,data=new a.array.constructor(keep.length*45*rd);
+   for(const [i,v] of keep.entries())data.set(a.array.subarray(v*rd,(v+45)*rd),i*45*rd);
+   alt.setAttribute(k,new T.BufferAttribute(data,rd,a.normalized));
+  }
+  alt.computeBoundingBox();alt.computeBoundingSphere();
+  return {plant,old,alt,cleared:take.length,preserved:keep.length};
+ }
+ const decorative=clearTufts();
  const experience={
   origin:{x:start.x,z:start.z,yaw:Math.atan2(aim.x-start.x,aim.z-start.z),pitch:0},
   surface:walkingSurface,label:'Walk to the conservatory',controlsLabel:'Park orchard walk controls',
   progress(p){return p.x>-115?'Park Gate road. Follow the stone path into the orchard.':p.x>-123?'Orchard bend. Follow the planted edge toward the glasshouse.':'Conservatory forecourt. The staged walk ends at the working yard.';}
  };
- const toggle=on=>{root.visible=!!on;};toggle(true);
+ const toggle=on=>{root.visible=!!on;
+  if(decorative){const {plant,old,alt}=decorative;plant.geometry=on?alt:old;}
+ };toggle(true);
  return {toggle,experience,receipt:{sceneryOnly:true,unchangedOriginalGround:true,closestOriginalHouse:[-128.6,94.2],chosenApproach:routeIndex,
   supportedWalkingWidth:1.6,nativeSamples:checked,maxOriginalRise:Math.round(risers*1000)/1000,
-  lengthMeters:+length.toFixed(2),pavers:stones,blades:plants,drawBatches:Object.keys(stats).length,addedColliders:0}};
+  lengthMeters:+length.toFixed(2),pavers:stones,blades:plants,clearedPlantedTufts:decorative?.cleared??0,retainedOriginalPlantedTufts:decorative?.preserved??null,drawBatches:Object.keys(stats).length,addedColliders:0}};
 }

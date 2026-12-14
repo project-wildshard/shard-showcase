@@ -1,0 +1,76 @@
+{
+  "reviewScope": "Matched earlier and updated actual Park rendering. Neither original terrain nor route coordinates changed.",
+  "fixture": {
+    "sceneryOnly": true,
+    "unchangedOriginalGround": true,
+    "closestOriginalHouse": [
+      -128.6,
+      94.2
+    ],
+    "chosenApproach": 0,
+    "supportedWalkingWidth": 1.6,
+    "nativeSamples": 315,
+    "maxOriginalRise": 0,
+    "lengthMeters": 27.38,
+    "pavers": 420,
+    "blades": 1365,
+    "clearedPlantedTufts": 1,
+    "retainedOriginalPlantedTufts": 1,
+    "drawBatches": 2,
+    "addedColliders": 0
+  },
+  "browserBefore": {
+    "sceneryOnly": true,
+    "unchangedOriginalGround": true,
+    "closestOriginalHouse": [
+      -128.6,
+      94.2
+    ],
+    "chosenApproach": 0,
+    "supportedWalkingWidth": 1.6,
+    "nativeSamples": 315,
+    "maxOriginalRise": 0,
+    "lengthMeters": 27.38,
+    "pavers": 420,
+    "blades": 1365,
+    "drawBatches": 2,
+    "addedColliders": 0
+  },
+  "browserAfter": {
+    "sceneryOnly": true,
+    "unchangedOriginalGround": true,
+    "closestOriginalHouse": [
+      -128.6,
+      94.2
+    ],
+    "chosenApproach": 0,
+    "supportedWalkingWidth": 1.6,
+    "nativeSamples": 315,
+    "maxOriginalRise": 0,
+    "lengthMeters": 27.38,
+    "pavers": 420,
+    "blades": 1365,
+    "clearedPlantedTufts": 83,
+    "retainedOriginalPlantedTufts": 1894,
+    "drawBatches": 2,
+    "addedColliders": 0
+  },
+  "comparison": {
+    "after-park-orchard-clear-preview-along-the-curve.png": {
+      "beforeSHA256": "d543437e393f802791419fbd58d9d44b5991c0db624e501a568aed9b033a3983",
+      "afterSHA256": "821816c5578930b4aedfa2bdc4525b23d7c2a0c52285bd82de3657fdcc537915",
+      "changedPixels": 1572
+    },
+    "after-park-orchard-clear-preview-cultivated-verges.png": {
+      "beforeSHA256": "48a2eb30b2ba205a50a8587a56dff7ea40c14395e9d07eba41867f114797ede3",
+      "afterSHA256": "cf7567c8b7c5b197a501c2d235ce3c3d2f8c87292d0f4d6c73f472764244eee1",
+      "changedPixels": 2811
+    },
+    "after-park-orchard-clear-preview-near-the-start.png": {
+      "beforeSHA256": "2e121701c909b865c9a32e8fd5963c842f542f87b7c27a970ec69ab27494dcff",
+      "afterSHA256": "46c73097de791262bfd8f6e8e8de5657dca2febf63d89a3f1bdca72c6641ee69",
+      "changedPixels": 3374
+    }
+  },
+  "originalGroundSamples": 1929
+}
