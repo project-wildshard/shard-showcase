@@ -1,0 +1,124 @@
+{
+  "route": {
+    "sceneryCameraOnly": true,
+    "meters": 51.44,
+    "reviewedNativeFloorSamples": 717,
+    "checkedGeometryRays": 4284,
+    "plantEdgeContacts": 0,
+    "chapters": [
+      "Park Gate road",
+      "Stone orchard path",
+      "Nursery roof appears",
+      "Nursery forecourt",
+      "The glasshouse entry",
+      "The working planters",
+      "Planting benches and wet stone",
+      "The irrigation court"
+    ],
+    "finalLandmark": "Park irrigation and working nursery court",
+    "changesCollision": false
+  },
+  "terraces": {
+    "rows": [
+      {
+        "fraction": [
+          0.103,
+          0.21
+        ],
+        "side": -1,
+        "stones": 13
+      },
+      {
+        "fraction": [
+          0.218,
+          0.353
+        ],
+        "side": 1,
+        "stones": 15
+      },
+      {
+        "fraction": [
+          0.318,
+          0.415
+        ],
+        "side": -1,
+        "stones": 19
+      },
+      {
+        "fraction": [
+          0.415,
+          0.504
+        ],
+        "side": 1,
+        "stones": 17
+      },
+      {
+        "fraction": [
+          0.468,
+          0.548
+        ],
+        "side": -1,
+        "stones": 15
+      }
+    ],
+    "stones": 79,
+    "seats": 90,
+    "floorChecks": 200,
+    "minSeatSetback": 1.74,
+    "geometryEdgeSetback": 1.578,
+    "foliage": 395,
+    "originalFloorUntouched": true,
+    "addedColliders": 0,
+    "originalWalkMeters": 51.44
+  },
+  "artPreview": "?preset=park-orchard-rainfolds",
+  "comparison": "?preset=park-growing-court-reveal",
+  "proofFrames": {
+    "matchedPairs": 6,
+    "progress": [
+      0.12,
+      0.22,
+      0.32,
+      0.44,
+      0.51,
+      0.59
+    ],
+    "nativeCanvas": [
+      760,
+      428
+    ],
+    "changes": [
+      {
+        "seat": 0,
+        "pixelsOver8Rgb": 24555,
+        "averageRGBDifference": 2.64
+      },
+      {
+        "seat": 1,
+        "pixelsOver8Rgb": 10412,
+        "averageRGBDifference": 1.12
+      },
+      {
+        "seat": 2,
+        "pixelsOver8Rgb": 15206,
+        "averageRGBDifference": 2.5
+      },
+      {
+        "seat": 3,
+        "pixelsOver8Rgb": 3906,
+        "averageRGBDifference": 0.67
+      },
+      {
+        "seat": 4,
+        "pixelsOver8Rgb": 0,
+        "averageRGBDifference": 0.0
+      },
+      {
+        "seat": 5,
+        "pixelsOver8Rgb": 0,
+        "averageRGBDifference": 0.0
+      }
+    ],
+    "browserConsoleErrors": 0
+  }
+}

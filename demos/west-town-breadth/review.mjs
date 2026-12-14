@@ -49,6 +49,7 @@ import {buildSweptNorthMeadow} from "./north-oval-swept-meadow.mjs";
 import {clearNorthOvalWorkingSightlines} from "./north-oval-clear-working-sightlines.mjs";
 import {refineNorthOvalTurfAndHardwood} from "./north-oval-turf-and-hardwood.mjs";
 import {buildNorthStableCurtainFrontages} from "./north-stable-curtain-frontages.mjs";
+import {fitOrchardTerrainFolds} from "./park-orchard-terrain-folds.mjs";
 import {makeParkGardenWalk} from "./park-garden-to-glasshouse-walk.mjs";
 import {buildNorthOvalInfieldLandscape} from "./north-oval-infield-landscape.mjs";
 import {resolveNorthOvalWorkgroundsPreset} from "./north-oval-workgrounds-preset.mjs";
@@ -2070,6 +2071,13 @@ const parkNurseryBackGardenWoods=parkGardenThroughWalk&&opt.has("park-nursery-ba
 if(parkGardenThroughWalk)window.parkGardenThroughWalk=t=>{
  const r=parkGardenThroughWalk.frame(t);parkLivingNursery?.at(t*14.0);
  return {...r,...wardView("park-garden-through-walk",r.eye,r.aim,r.fov)};
+};
+const parkOrchardTerrainFolds=parkGardenThroughWalk&&opt.has("park-orchard-terrain-folds")?
+ fitOrchardTerrainFolds(scene,floorY,parkGardenThroughWalk):null;
+if(parkOrchardTerrainFolds)window.parkOrchardTerrainFoldsReview=(t,on)=>{
+ parkOrchardTerrainFolds.toggle(on);
+ const frame=window.parkGardenThroughWalk(t);
+ return {...frame,terraces:parkOrchardTerrainFolds.receipt,route:parkGardenThroughWalk.receipt};
 };
 const stableCurtainFrontages=joinedWalk&&opt.has("stable-curtain-frontages")?buildNorthStableCurtainFrontages(scene,base):null;
 if(stableCurtainFrontages)window.stableCurtainFrontagesReview=(shot,on)=>{
