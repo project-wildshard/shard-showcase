@@ -1,0 +1,17 @@
+import assert from 'node:assert/strict';
+import * as T from 'three';
+import {readFile} from 'node:fs/promises';
+import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
+import {buildStablePaddockThreshold} from './stable-paddock-threshold.mjs';
+import {buildStableDressedThresholdPiers} from './stable-dressed-threshold-piers.mjs';
+globalThis.self=globalThis;
+const l=new GLTFLoader().register(()=>({name:'native ground without materials',loadTexture:()=>Promise.resolve(new T.Texture())}));
+const p=await readFile(process.argv[2]??new URL('../baseline/range-landscape-WIP.glb',import.meta.url));
+const base=(await l.parseAsync(p.buffer.slice(p.byteOffset,p.byteOffset+p.byteLength),'')).scene,s=new T.Scene();s.add(base);s.updateMatrixWorld(true);
+buildStablePaddockThreshold({scene:s,base});const n=s.getObjectByName('Paddock entrance ashlar piers and aged field rails'),geo=n.children[0].geometry;
+const r=buildStableDressedThresholdPiers(s,base);
+assert(!n.visible&&r.root.visible&&r.receipt.seatedReplacementPiers.length===2&&r.receipt.addedColliders===0);
+assert(r.receipt.nativeFenceMeshesKept>=120);assert.equal(r.receipt.modeledCourses,32);assert.deepEqual(r.receipt.preservedLaneBounds,[-42,-30]);
+r.toggle(false);assert(n.visible&&!r.root.visible);
+r.toggle(true);assert(!n.visible&&r.root.visible);assert.equal(n.children[0].geometry,geo);
+console.log(JSON.stringify(r.receipt));

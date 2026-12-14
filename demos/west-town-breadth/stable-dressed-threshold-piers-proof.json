@@ -1,0 +1,64 @@
+{
+  "scope": "Matched same-camera, same-runtime aesthetic preview; no deployed version.",
+  "geometry": {
+    "sceneryOnly": true,
+    "seatedReplacementPiers": [
+      [
+        -42.812,
+        -72.08
+      ],
+      [
+        -29.224,
+        -72.08
+      ]
+    ],
+    "nativeFenceMeshesKept": 350,
+    "preservedLaneBounds": [
+      -42,
+      -30
+    ],
+    "modeledCourses": 32,
+    "addedColliders": 0,
+    "drawBatches": 2
+  },
+  "browser": {
+    "sceneryOnly": true,
+    "seatedReplacementPiers": [
+      [
+        -42.812,
+        -72.08
+      ],
+      [
+        -29.224,
+        -72.08
+      ]
+    ],
+    "nativeFenceMeshesKept": 350,
+    "preservedLaneBounds": [
+      -42,
+      -30
+    ],
+    "modeledCourses": 32,
+    "addedColliders": 0,
+    "drawBatches": 2
+  },
+  "nativeRouteSamples": 1929,
+  "nativeSamplesChanged": false,
+  "frames": {
+    "pasture-side-return.png": {
+      "before": "4ed0e13777b930f0d2880a3774d423f9af59405611086727639275b5a8368cd1",
+      "after": "99b0312e2cf295e98e49d66aa83b3ff5d56b069de6be17f8943cd513cf6235fc",
+      "changedPixelsOverSixRGB": 4879
+    },
+    "threshold-from-approach.png": {
+      "before": "3dd8949475900bab90e38766fc829f849305fca4021fe2d0fda206192e41e01d",
+      "after": "2d992a49b9121fd5df9e6813e9ba2f5861c9b67abae8bb4aef49fc47504de2e6",
+      "changedPixelsOverSixRGB": 5792
+    },
+    "western-rail-abutment.png": {
+      "before": "07ff25386270f34b89ab9f5a0c6e6bba1df35acfb127dd10897af636c2786e06",
+      "after": "212a3ae66d2540be466ee0f23c59203c1170b31abfe5195c89d61d66e874f32b",
+      "changedPixelsOverSixRGB": 24814
+    }
+  }
+}

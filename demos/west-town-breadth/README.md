@@ -3452,3 +3452,6 @@ Add `&stable-field-commons`. A rounded limestone trough and open forage shelter 
 
 ### Stable commons ground
 Add `&stable-paddock-groundcloth` with `&stable-field-commons`. The original field material now distinguishes pasture, damp verges, and the two lightly worn work approaches. The mesh, central route, and track remain unchanged.
+
+### North Stable threshold masonry
+Add `&stable-dressed-threshold-piers` alongside `&stable-paddock-threshold`. Two tapered bonded stone piers replace the stacked art stones while retaining all 350 source rail meshes and the 12 m hoof track.
