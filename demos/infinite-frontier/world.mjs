@@ -38,7 +38,21 @@ export function land(x,z){
  const canopy=macro&&macro.weight>.60?(y<154&&y>WATER+4&&saturation*.68+fb(x*.007,z*.007)*.32>.46+.23*macro.blend[1]):forest;
  return {y,d,forest:canopy&&!(desert?.w>.35)&&ochreFoldWeight(x,z)<.63,bank:width,moisture:saturation,ridge:belt,crag,macro,oasis:desert?.w??0,oasisShore:desert?.edge??3};
 }
-export const height=(x,z)=>land(x,z).y;
+// Rendered tile edges, ground contact and normal samples reuse the same
+// even-metre lattice. Cache its exact scalar heights, never a quantized
+// estimate, and leave arbitrary positions on the original sampler.
+const LATTICE_HEIGHT_LIMIT=65536,latticeHeight=new Map();
+let latticeHeightHits=0,latticeHeightMisses=0;
+export function height(x,z){
+ if(!Number.isSafeInteger(x)||!Number.isSafeInteger(z)||x%2!==0||z%2!==0)return land(x,z).y;
+ const key=x+':'+z,known=latticeHeight.get(key);
+ if(known!==undefined){latticeHeightHits++;return known;}
+ const y=land(x,z).y;latticeHeightMisses++;
+ if(latticeHeight.size>=LATTICE_HEIGHT_LIMIT)
+  latticeHeight.delete(latticeHeight.keys().next().value);
+ latticeHeight.set(key,y);return y;
+}
+export const latticeHeightStats=()=>({samples:latticeHeight.size,limit:LATTICE_HEIGHT_LIMIT,hits:latticeHeightHits,misses:latticeHeightMisses});
 
 // Odd samples on a fine chunk edge are interpolated between its even
 // samples. At a coarse/fine interface both surfaces thus share the same line.

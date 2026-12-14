@@ -696,3 +696,14 @@ change; walking detail is restored during descent. Use
 node demos/infinite-frontier/frontier-air-travel-budget-test.mjs
 node demos/infinite-frontier/capture-frontier-air-travel-budget.mjs LOCAL_REVIEW_URL OUTPUT_DIR
 ```
+
+## Exact terrain lattice reuse
+
+Height queries at the shared even-metre lattice reuse exact scalar
+results in a bounded cache. Arbitrary off-grid queries still use
+the original sampler. No terrain geometry or collision changes.
+
+```sh
+node demos/infinite-frontier/frontier-lattice-height-test.mjs
+node demos/infinite-frontier/capture-frontier-lattice-height.mjs LOCAL_REVIEW_URL OUTPUT_DIR
+```
