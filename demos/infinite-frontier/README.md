@@ -611,3 +611,14 @@ marked contour.
 node demos/infinite-frontier/dune-caravan-test.mjs
 node demos/infinite-frontier/capture-dune-caravan.mjs LOCAL_REVIEW_URL OUTPUT_DIR
 ```
+
+## Skyshard meadow lighting
+
+All eight grass caps now wind upward, so light and shadow offsets use
+outward normals. The local grass and earth colour patterns stay fixed
+through scene-origin rebases. The height, footprint, and collision
+surface are unchanged.
+
+```sh
+node demos/infinite-frontier/skyshard-sun-facing-test.mjs
+```

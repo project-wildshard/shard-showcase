@@ -35,6 +35,30 @@ skin.onBeforeCompile=s=>{
   `);
 };
 skin.customProgramCacheKey=()=>'skyshard-layered-strata2';
+// Local coordinates keep the meadow pattern fixed during world-origin rebases.
+meadow.onBeforeCompile=s=>{
+ s.vertexShader='varying vec3 meadowSeat;\n'+s.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\n meadowSeat=position;');
+ s.fragmentShader=`varying vec3 meadowSeat;
+ float mdH(vec2 q){vec3 v=fract(q.xyx*vec3(.10317,.1072,.11763));v+=dot(v,v.zxy+23.46);return fract((v.x+v.y)*v.z);}
+ float mdN(vec2 q){vec2 i=floor(q),r=fract(q);r=r*r*(3.-2.*r);return mix(mix(mdH(i),mdH(i+vec2(1.,0.)),r.x),mix(mdH(i+vec2(0.,1.)),mdH(i+1.),r.x),r.y);}
+ `+s.fragmentShader.replace('#include <color_fragment>',`
+  #include <color_fragment>
+  {
+   vec2 p=meadowSeat.xz;
+   float sc=mdN(p*.17+vec2(6.31,8.5)),sh=mdN(p*.053);
+   float grit=mdN(p*vec2(4.3,5.1));
+   float fw=max(length(dFdx(p)),length(dFdy(p)));
+   float resolved=1.-smoothstep(.065,.45,fw);
+   float blades=mdN((p+vec2(sc,.8*sh)*.65)*vec2(13.8,8.1));
+   float bare=smoothstep(.57,.83,sc*.76+sh*.28)*.61;
+   vec3 cover=diffuseColor.rgb*(.88+.35*sh+(blades-.5)*resolved*.29);
+   vec3 soil=mix(vec3(.129,.108,.064),vec3(.262,.217,.121),sc*.55+grit*.32);
+   diffuseColor.rgb=mix(cover,soil,bare);
+  }
+ `);
+};
+meadow.customProgramCacheKey=()=>'skyshard-meadow-weathered-mat-1';
+
 function stack(root,mat,label){
  const P=[],C=[],I=[],tri=(a,b,c)=>I.push(a,b,c);
  const v=(p,x)=>{const i=P.length/3;P.push(...p.toArray());C.push(...x.toArray());return i;};
@@ -62,9 +86,9 @@ function island(f,root){
    const grass=palette[0].clone().lerp(palette[3],aF*.87).lerp(palette[2],bF*.27);
    ring.push(top.v(V(u,y,z),grass));
    if(j===Ln)edge.push({u,z,y,a});
-   if(k&&j===1)top.tri(centre,ring[k-1],ring[k]);else if(k)top.q(last[k-1],ring[k-1],ring[k],last[k]);
+   if(k&&j===1)top.tri(centre,ring[k],ring[k-1]);else if(k)top.q(last[k-1],last[k],ring[k],ring[k-1]);
   }
-  if(j===1)top.tri(centre,ring[M-1],ring[0]);else top.q(last[M-1],ring[M-1],ring[0],last[0]);last=ring;
+  if(j===1)top.tri(centre,ring[0],ring[M-1]);else top.q(last[M-1],last[0],ring[0],ring[M-1]);last=ring;
  }
  top.finish(f.id<3);
  const rings=strataLayers;
