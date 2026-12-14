@@ -1,0 +1,28 @@
+{
+  "guildWalls": {
+    "affectedBatches": 5,
+    "sourceBatches": {
+      "original": 0,
+      "rebuilt": 5
+    },
+    "signedSpanX": [
+      -125,
+      -57
+    ],
+    "preservedNativeMesh": true,
+    "newGeometryOrColliders": 0,
+    "newDrawCalls": 0
+  },
+  "consoleErrors": [],
+  "viewport": [
+    760,
+    428
+  ],
+  "pixelsOver8RGB": {
+    "arrival": 59507,
+    "guild": 68875,
+    "smith": 0,
+    "axis": 0
+  },
+  "scope": "Material cleanup on existing facades across the original Guild approach, not a second remodelling of the storefronts."
+}

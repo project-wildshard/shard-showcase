@@ -20,6 +20,9 @@ const range=[
 const games=['arrival-play','watercourt-play','review-controls','animate-ward'];
 export function resolveWildshardWorkingDistricts(search){
  const o=new URLSearchParams(search),choice=o.get('preset');
+ if(choice==='wildshard-guild-lime-streets'){
+  o.set('preset','wildshard-weathered-streets');o.set('guild-lime-wall-dressing','');return resolveWildshardWorkingDistricts(o);
+ }
  if(choice==='wildshard-weathered-streets'){
   o.set('preset','wildshard-journey-via-watercourt');
   for(const f of ['journey-west-weathered-road','west-market-carriageway'])o.set(f,'');
