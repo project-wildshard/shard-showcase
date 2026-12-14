@@ -1,0 +1,102 @@
+{
+  "signed": 1929,
+  "missing": 0,
+  "route": {
+    "mode": "continuous staged eye-height camera, not a player-physics test",
+    "length": 45.38,
+    "nativeFloorSamples": 208,
+    "lowestFloor": 0,
+    "highestFloor": 0,
+    "largestNativeStep": 0,
+    "eyeHeight": 1.69,
+    "chapterCount": 6
+  },
+  "wheel": {
+    "realPaddles": 25,
+    "wheelDiameter": 5.44,
+    "originalFloorPatchSamples": 60,
+    "probedGroundPoints": 60,
+    "clearRouteMetres": 16.33,
+    "visibleFromOriginalWalkAngles": 4,
+    "nativeGroundUnchanged": true,
+    "addedColliders": 0,
+    "drawBatches": 6,
+    "animatedWater": true,
+    "location": [
+      -168.6,
+      -107.4
+    ],
+    "animated": true
+  },
+  "roofs": {
+    "originalTimberSeatFramesRetained": true,
+    "originalPipesAndWalkwaysRetained": true,
+    "continuousCopperRoofs": 2,
+    "standingSeams": 76,
+    "metalSurfaceArea": 113.34,
+    "originalRoofAsReferenceRetained": true,
+    "newDraws": 4,
+    "addedColliders": 0
+  },
+  "vapour": {
+    "plumes": 4,
+    "puffs": 44,
+    "amortizedBatches": 3,
+    "changedOriginalPipeGeometry": false,
+    "editedNativeRoute": false,
+    "addedColliders": 0
+  },
+  "rain": {
+    "nativeMeshesRestoredExactlyWhenOff": 3,
+    "sceneryLengthMetres": 45.38,
+    "nativeOriginalGeometryRetained": true,
+    "puddlesAreShadingOnly": true,
+    "newDraws": 0,
+    "newColliders": 0
+  },
+  "frames": [
+    [
+      "working-yard-wide",
+      0.24
+    ],
+    [
+      "yard-and-wheel",
+      0.5
+    ],
+    [
+      "under-the-copper-court",
+      0.73
+    ],
+    [
+      "turn-back-to-the-reservoir",
+      0.9
+    ]
+  ],
+  "matchedNativeComparisons": [
+    {
+      "view": "working-yard-wide",
+      "pixelsOverSixRGB": 155080,
+      "before": "c361cc29c08231a51d119ce7523630658ddfc032945ff4a37a7a0d0b90f901e3",
+      "after": "7bf16de452370e12f5b9985637e19ae0caddcdad70c496dd116e75a981f2f980"
+    },
+    {
+      "view": "yard-and-wheel",
+      "pixelsOverSixRGB": 132458,
+      "before": "4cdd727cf52076838c9d7e9443452be43d74319200a57e985d7adfd88cc26d78",
+      "after": "85ea2fae55dfedb7f1011cfa5e2790807541c152227235c38ddb710631fee82a"
+    },
+    {
+      "view": "under-the-copper-court",
+      "pixelsOverSixRGB": 80959,
+      "before": "e37a0e18cdb30e045a530ab38423dbf428d4fae803658169dfa556d9168bceb0",
+      "after": "b4660aae284dae25a00190d4b2e13daac979e5836eaab8d457b273ec7655010b"
+    },
+    {
+      "view": "turn-back-to-the-reservoir",
+      "pixelsOverSixRGB": 110441,
+      "before": "f1ec1fce98f371b5b0223b6bb9a92fbb14f13d008681211137d0ec4417f89d7b",
+      "after": "1c52e603228cc595140be247fd06d5a4696ca7da54250855c90c737bb1d34d18"
+    }
+  ],
+  "scope": "Western after-rain material view; dark patches are shading, not a new water surface or physics, on the unchanged route."
+}

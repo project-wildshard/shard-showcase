@@ -64,11 +64,12 @@ export function resolveWildshardWorkingDistricts(search){
   if(choice==='range-living-springline'||choice==='range-springline-camera'||choice==='range-wooded-springline')o.set('range-catchwater-bank-gardens','');
   if(choice==='range-springline-camera'||choice==='range-wooded-springline')o.set('range-waterline-walk','');
   if(choice==='range-wooded-springline')o.set('range-berm-crown-woods','');
- }else if(choice==='west-junction-flume-reveal'||choice==='west-junction-copper-works'||choice==='west-junction-copper-reveal'||choice==='west-junction-working-vapour'){
+ }else if(choice==='west-junction-flume-reveal'||choice==='west-junction-copper-works'||choice==='west-junction-copper-reveal'||choice==='west-junction-working-vapour'||choice==='west-junction-after-rain'){
   o.set('preset','west-junction');o.set('west-junction-flume-wheel','');
-  if(choice==='west-junction-copper-works'||choice==='west-junction-copper-reveal'||choice==='west-junction-working-vapour')o.set('west-junction-standing-seam-courts','');
-  if(choice==='west-junction-copper-reveal'||choice==='west-junction-working-vapour')o.set('west-junction-copper-reveal','');
-  if(choice==='west-junction-working-vapour')o.set('west-junction-working-vapour','');
+  if(choice==='west-junction-copper-works'||choice==='west-junction-copper-reveal'||choice==='west-junction-working-vapour'||choice==='west-junction-after-rain')o.set('west-junction-standing-seam-courts','');
+  if(choice==='west-junction-copper-reveal'||choice==='west-junction-working-vapour'||choice==='west-junction-after-rain')o.set('west-junction-copper-reveal','');
+  if(choice==='west-junction-working-vapour'||choice==='west-junction-after-rain')o.set('west-junction-working-vapour','');
+  if(choice==='west-junction-after-rain')o.set('west-junction-after-rain','');
  }else if(choice==='north-oval-workgrounds'){
   o.set('north-oval-turf-and-hardwood','');o.set('north-oval-swept-meadow','');
  }
