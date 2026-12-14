@@ -1,0 +1,104 @@
+{
+  "native": {
+    "replacedPolygonProxyTrees": 5,
+    "sourceFootings": [
+      [
+        -67,
+        0.016,
+        112
+      ],
+      [
+        -62,
+        0.016,
+        115
+      ],
+      [
+        -40,
+        0.016,
+        129.5
+      ],
+      [
+        -36,
+        0.016,
+        131
+      ],
+      [
+        -42.8,
+        0.016,
+        102
+      ]
+    ],
+    "anchoredFromOriginalStems": 5,
+    "visibleCanopyClusters": 240,
+    "shapedBranchSections": 135,
+    "newGroundMaterials": 6,
+    "untouchedSignedPavingGeometry": true,
+    "keptOriginalSeatMeshes": true,
+    "sceneryOnly": true,
+    "addedColliders": 0
+  },
+  "browser": {
+    "landscape": {
+      "replacedPolygonProxyTrees": 5,
+      "sourceFootings": [
+        [
+          -67,
+          0.02,
+          112
+        ],
+        [
+          -62,
+          0.02,
+          115
+        ],
+        [
+          -40,
+          0.02,
+          129.5
+        ],
+        [
+          -36,
+          0.02,
+          131
+        ],
+        [
+          -42.8,
+          0.02,
+          102
+        ]
+      ],
+      "anchoredFromOriginalStems": 0,
+      "visibleCanopyClusters": 240,
+      "shapedBranchSections": 135,
+      "newGroundMaterials": 6,
+      "untouchedSignedPavingGeometry": true,
+      "keptOriginalSeatMeshes": true,
+      "sceneryOnly": true,
+      "addedColliders": 0
+    },
+    "walk": {
+      "mode": "staged eye-height Three.js camera; not a new playable route",
+      "meters": 98,
+      "chosenSourceSeat": 0,
+      "sourceGroundSamples": 1092,
+      "clearedSideAndCenterRays": 1092,
+      "rejectedRouteCandidates": 0,
+      "terrainChanged": false,
+      "collisionChanged": false,
+      "eyeHeight": 1.72,
+      "nativeSettsSeated": 1,
+      "largestNativeStep": 0.168,
+      "connectedHandoffs": 7
+    },
+    "joined": 1929,
+    "missing": 0
+  },
+  "sameCameraPixelsDiff12": {
+    "0.67": 101902,
+    "0.5": 207358,
+    "0.81": 32554,
+    "0.32": 54519,
+    "0.94": 62590,
+    "0.16": 24632
+  }
+}
