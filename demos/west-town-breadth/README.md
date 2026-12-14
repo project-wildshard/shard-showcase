@@ -3473,3 +3473,6 @@ Add `&range-windbreak-elms` to the joined review. Three wind-split elms give the
 
 ### North Stable walking sightlines
 Add `&stable-pasture-sightlines` with `&stable-lane-pasture` and `&harvest-terraces`. Reprofiles the two cosmetic berms and wears the outer verge so the working paddocks are visible from the original hoof track; neither collision nor road geometry changes.
+
+### Range Gate architectural and terrain finish
+Add `&range-lantern-soffit` with `&range-gate-throat`. Reworks the signed beam underside without changing its 6.245 m headroom, lettering, supporting meshes, or clearance.

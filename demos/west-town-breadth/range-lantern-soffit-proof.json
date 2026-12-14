@@ -1,0 +1,42 @@
+{
+  "scope": "Matched same-camera, same-runtime aesthetic preview; no deployed version.",
+  "geometry": {
+    "materialOnly": true,
+    "originalBeamName": "east_south_walls_and_three_gates_2",
+    "verifiedUnderfaceProbes": 35,
+    "nativeHeadHeight": 6.245,
+    "interpretedCofferRows": 14,
+    "untouchedSign": true,
+    "addedDraws": 0,
+    "addedColliders": 0
+  },
+  "browser": {
+    "materialOnly": true,
+    "originalBeamName": "east_south_walls_and_three_gates_2",
+    "verifiedUnderfaceProbes": 35,
+    "nativeHeadHeight": 6.245,
+    "interpretedCofferRows": 14,
+    "untouchedSign": true,
+    "addedDraws": 0,
+    "addedColliders": 0
+  },
+  "nativeRouteSamples": 1929,
+  "nativeSamplesChanged": false,
+  "frames": {
+    "from-range-side.png": {
+      "before": "28bfbdb1ed21fbcbadfefb105426bea91e21e45f57cd7ba890711473f14b57d0",
+      "after": "a6288cac98d76204002cd04bcf9ebd2d35b8834d31da5961c1a5d653e86e3191",
+      "changedPixelsOverSixRGB": 58132
+    },
+    "through-the-arch.png": {
+      "before": "d38af46f9b5804d24776347e60d660b0771a0e86c41feec70bc1bbc1fcd04f90",
+      "after": "0f3b371cf36866ddab8f34e30d79c99f80ac04e75a5147d99ee083e42ea08610",
+      "changedPixelsOverSixRGB": 32860
+    },
+    "under-the-tally-gallery.png": {
+      "before": "4b8ddacfa65874f250414961ce0f9ec999caa35d6dc7d733f7e85ee824c21356",
+      "after": "c19c33028e8cea6ee68c12cfb34096438bb59b11a15380ce9b909c7b9e5e5165",
+      "changedPixelsOverSixRGB": 62754
+    }
+  }
+}
