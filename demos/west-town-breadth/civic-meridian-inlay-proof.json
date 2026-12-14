@@ -1,0 +1,43 @@
+{
+  "geometry": {
+    "nativePavingAndGeometryUnchanged": true,
+    "existingStoneJointsPreserved": true,
+    "addedDrawCalls": 0,
+    "addedColliders": 0,
+    "outerDiameterMeters": 11.72,
+    "center": [
+      -34,
+      0
+    ],
+    "axis": "Main Street to civic gate",
+    "radialNotches": 32
+  },
+  "browser": {
+    "nativePavingAndGeometryUnchanged": true,
+    "existingStoneJointsPreserved": true,
+    "addedDrawCalls": 0,
+    "addedColliders": 0,
+    "outerDiameterMeters": 11.72,
+    "center": [
+      -34,
+      0
+    ],
+    "axis": "Main Street to civic gate",
+    "radialNotches": 32
+  },
+  "routeSamples": 1929,
+  "frames": {
+    "before-civic-meridian-inlay-open-square-from-main-street.png": "963472a2ee017ece9297cf6689d5cfc8a74636c77dd4cd1b7d50c698f2638cfb",
+    "after-civic-meridian-inlay-open-square-from-main-street.png": "f9bbccee2469824da3fafd3ef95136fff0bbff9e29b6a92f2e14d73d184f69a4",
+    "before-civic-meridian-inlay-water-and-circle-at-eye-level.png": "b506cecfed878073c7641c70c3109fc56f80a121602d75efd620d8baf8b6adac",
+    "after-civic-meridian-inlay-water-and-circle-at-eye-level.png": "142dfdbd0745e75c14c2835bdeff8c988a5ec6addee68c09fe0beb84899e85c0",
+    "before-civic-meridian-inlay-plaza-form-overlook.png": "b1d75df4361fc6ba87eddef0ee197071eb929195c7d6e8e18e59458c60f38f55",
+    "after-civic-meridian-inlay-plaza-form-overlook.png": "942d32ca8e9f2d3d957b4e857b534ca4fd4de1907d3f475e5c10d65d0f0ee1f1"
+  },
+  "comparison": "Same camera and original geometry; only the civic-meridian-inlay layer is toggled.",
+  "changedPixelsOverThreeRGB": {
+    "open-square-from-main-street": 9549,
+    "water-and-circle-at-eye-level": 52052,
+    "plaza-form-overlook": 10480
+  }
+}

@@ -3417,3 +3417,6 @@ Add `&civic-cloud-ceiling`. A layered cloud ceiling and separated aerial depth r
 
 ### Civic court planes
 Add `&civic-gatehouse-lantern-roofs`. Two open copper roof lanterns rest on checked bearings without changing the original decks, doors or walking route.
+
+### Civic meridian inlay
+Add `&civic-meridian-inlay` to the existing civic-square review. A dark-limestone survey ring and bronze centerline are applied inside the original flagstone mesh shader, with no new geometry or draw calls.
