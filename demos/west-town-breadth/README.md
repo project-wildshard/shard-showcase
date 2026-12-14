@@ -3464,3 +3464,6 @@ Add `&harvest-terraces` with the North Stable review. Eight curving field swaths
 
 ### Shardbreak limestone
 Add `&shardbreak-dolomite` alongside `&cliff-cistern`. Layered stone and two runoff stain systems use the original mesh and material cuts. Coarse bedding survives at the East Gate; close faces gain distance-faded relief.
+
+### Shardbreak gallery connectors
+Add `&shardbreak-keepers-stairs` alongside `&cliff-cistern`. Ninety-two treads join the two gallery pairs around the two spillways on their original rock bearings. This is scenery only; the upper stairs do not add a playable route.

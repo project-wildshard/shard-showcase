@@ -1,0 +1,94 @@
+{
+  "scope": "Matched same-camera, same-runtime aesthetic preview; no deployed version.",
+  "geometry": {
+    "sceneryOnly": true,
+    "noAddedColliders": true,
+    "sampleCount": 584,
+    "preservedGateAndGalleries": true,
+    "addedDrawBatches": 3,
+    "stairs": [
+      {
+        "run": "West gallery",
+        "originalGalleryLevels": [
+          23,
+          31.5
+        ],
+        "steps": 46,
+        "originalRockBearings": 6,
+        "minimumSeatWidth": 1.942,
+        "originalSpillwayClear": true
+      },
+      {
+        "run": "East gallery",
+        "originalGalleryLevels": [
+          28.2,
+          35.5
+        ],
+        "steps": 46,
+        "originalRockBearings": 6,
+        "minimumSeatWidth": 2.015,
+        "originalSpillwayClear": true
+      }
+    ]
+  },
+  "browser": {
+    "sceneryOnly": true,
+    "noAddedColliders": true,
+    "sampleCount": 584,
+    "preservedGateAndGalleries": true,
+    "addedDrawBatches": 3,
+    "stairs": [
+      {
+        "run": "West gallery",
+        "originalGalleryLevels": [
+          23,
+          31.5
+        ],
+        "steps": 46,
+        "originalRockBearings": 6,
+        "minimumSeatWidth": 1.942,
+        "originalSpillwayClear": true
+      },
+      {
+        "run": "East gallery",
+        "originalGalleryLevels": [
+          28.2,
+          35.5
+        ],
+        "steps": 46,
+        "originalRockBearings": 6,
+        "minimumSeatWidth": 2.015,
+        "originalSpillwayClear": true
+      }
+    ]
+  },
+  "nativeRouteSamples": 1929,
+  "nativeSamplesChanged": false,
+  "frames": {
+    "city-and-the-crest.png": {
+      "before": "6fdabc1abead9d8df51815f12f020d95e109a99c7a1cf16f54475b8ee0858515",
+      "after": "a91bf3d4acc93b890a5481a4e426991ead0b9981c20ceae9a46fb4a63ac1f0b4",
+      "changedPixelsOverSixRGB": 669
+    },
+    "east-gate-looking-to-shardbreak.png": {
+      "before": "d9dccbfc18e0482489726302752ece6aabbcca8e7da18648f91e694844546584",
+      "after": "e4df0be5a1a7783bde38e77ca41f95619b391081ccdae2a0df3a610d5a3cb332",
+      "changedPixelsOverSixRGB": 1188
+    },
+    "east-keepers-cross.png": {
+      "before": "a806a8934e1d83cebd1c5f8793d7c58d2969e141f2f6f2140ce78e5a374147c8",
+      "after": "45191af3e8d8bb6495af0f969579820f9e3100633a8e4197fbe305cdfacadf7a",
+      "changedPixelsOverSixRGB": 4459
+    },
+    "from-the-valley-foot.png": {
+      "before": "e19398d4a02bdc411c20133c0c8e4a1ae47f2177f25e7b5c7cd13e93f537423d",
+      "after": "76270ef2690571fd68488d3f7d5025cdc8dd13b8dc36580d5ea1f04f927a1332",
+      "changedPixelsOverSixRGB": 213
+    },
+    "west-keepers-cross.png": {
+      "before": "c5b52179e7bb39e34303e8ba10c2ba932b3b9dc3360baa4cb9574d69819f21ff",
+      "after": "faa5317b6f72263406133091fce592e1d1efaff73fc684583567296050cc7033",
+      "changedPixelsOverSixRGB": 4461
+    }
+  }
+}
