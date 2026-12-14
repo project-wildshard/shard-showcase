@@ -1014,3 +1014,16 @@ lighting in the running scene. The bridge and shoreline remain intact.
 ```sh
 node demos/infinite-frontier/capture-stillreed-light-break.mjs LOCAL_REVIEW_URL OUTPUT_DIR
 ```
+
+## Waterfowl flights
+
+Fourteen original procedural bird meshes circle two watercourses.
+Body and wings share three instanced draw batches, with individually
+banking flight and phase-shifted wingbeats. Native camera input tracks
+the flock while the untouched player stays at the wetland observation
+point.
+
+```sh
+node demos/infinite-frontier/stillreed-waterfowl-test.mjs
+node demos/infinite-frontier/capture-stillreed-waterfowl.mjs LOCAL_REVIEW_URL OUTPUT_DIR
+```
