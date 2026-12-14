@@ -1,0 +1,73 @@
+{
+  "geometry": {
+    "sceneryOnly": true,
+    "nativePlazaRoutesUnchanged": true,
+    "originalShelterPostsAndBenchesUnchanged": true,
+    "originalClothReversible": true,
+    "roofPitches": [
+      {
+        "name": "Guild petitions",
+        "rise": 1.35,
+        "clothTriangles": 3536
+      },
+      {
+        "name": "Merchant registry",
+        "rise": 1.42,
+        "clothTriangles": 3536
+      },
+      {
+        "name": "East waiting court",
+        "rise": 1.18,
+        "clothTriangles": 3536
+      }
+    ],
+    "sourceSupportPoints": 12,
+    "lowestEave": 2.957,
+    "highestCrest": 4.432,
+    "addedColliders": 0,
+    "drawBatches": 3
+  },
+  "browser": {
+    "sceneryOnly": true,
+    "nativePlazaRoutesUnchanged": true,
+    "originalShelterPostsAndBenchesUnchanged": true,
+    "originalClothReversible": true,
+    "roofPitches": [
+      {
+        "name": "Guild petitions",
+        "rise": 1.35,
+        "clothTriangles": 3536
+      },
+      {
+        "name": "Merchant registry",
+        "rise": 1.42,
+        "clothTriangles": 3536
+      },
+      {
+        "name": "East waiting court",
+        "rise": 1.18,
+        "clothTriangles": 3536
+      }
+    ],
+    "sourceSupportPoints": 12,
+    "lowestEave": 2.977,
+    "highestCrest": 4.452,
+    "addedColliders": 0,
+    "drawBatches": 3
+  },
+  "routeSamples": 1929,
+  "frames": {
+    "before-civic-canopy-courts-civic-shelter-approach.png": "a07a55726f5137d7905f6ed4132beb28b38c3ebf8f659a5d4dd1551dd243edea",
+    "after-civic-canopy-courts-civic-shelter-approach.png": "8f5dece6825a1cdf3b9f8e10a5ddf09d3fa60938bdbc7d967f6fdb83ee949231",
+    "before-civic-canopy-courts-shelter-edge.png": "6af6cff6ba4c19aa05a887ee5eb96ee0ec226b50678b7e8a8c0179b782c1ea71",
+    "after-civic-canopy-courts-shelter-edge.png": "eca0421606261f253a64955523292331d2d3c550bc15b55ac05174e406bd31c1",
+    "before-civic-canopy-courts-civic-overlook.png": "3e971233818fbaf99a019637179d0c05a3b76df37f102b59b126e84a5b1be1bc",
+    "after-civic-canopy-courts-civic-overlook.png": "542b6930567a053a89657dd62e6ecc801b356df8a35d92ce95bab0ea0c7eb072"
+  },
+  "comparison": "Same camera and original geometry; only the civic-canopy-courts layer is toggled.",
+  "changedPixelsOverThreeRGB": {
+    "civic-shelter-approach": 18971,
+    "shelter-edge": 45652,
+    "civic-overlook": 10729
+  }
+}

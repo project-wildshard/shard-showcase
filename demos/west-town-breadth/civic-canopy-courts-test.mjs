@@ -1,0 +1,12 @@
+import * as T from 'three';
+import assert from 'node:assert/strict';
+import {buildCivicCanopyCourts} from './civic-canopy-courts.mjs';
+const scene=new T.Scene(),base=new T.Group(),source=new T.Group();scene.add(base,source);
+source.name='Civic edge shelters outside the central plaza routes';
+const cloth=new T.Mesh(new T.BoxGeometry(1,1,1),new T.MeshStandardMaterial({name:'Plaza shelters canvas'}));source.add(cloth);
+const a=buildCivicCanopyCourts(scene,base,()=>.07),r=a.receipt;
+assert(r.sceneryOnly&&r.originalShelterPostsAndBenchesUnchanged&&r.originalClothReversible&&r.nativePlazaRoutesUnchanged);
+assert.equal(r.sourceSupportPoints,12);assert(r.highestCrest>4.20&&r.lowestEave>2.78&&r.drawBatches===3&&r.addedColliders===0);
+assert.equal(r.roofPitches.length,3);assert(!cloth.visible);
+a.toggle(false);assert(cloth.visible&&!a.root.visible);
+console.log(JSON.stringify(r));

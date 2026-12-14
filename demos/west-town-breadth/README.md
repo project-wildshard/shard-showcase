@@ -3399,3 +3399,6 @@ Add `&range-trial-observer-gallery`. Five open timber bays and curved patinated 
 
 ### Range trial rails
 Add `&range-trial-rails`. Remake the six original rails on their existing lines; the yard openings, amber cues and collision remain unchanged.
+
+### Civic canopy courts
+Add `&civic-canopy-courts`. Rebuild the three plaza canopies as colored sailcloth roofs, keeping the native plaza path, original posts, and benches unchanged.
