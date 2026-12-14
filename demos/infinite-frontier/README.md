@@ -635,3 +635,17 @@ and mineral water in the basin.
 node demos/infinite-frontier/ochre-fold-test.mjs
 node demos/infinite-frontier/capture-ochre-fold.mjs LOCAL_REVIEW_URL OUTPUT_DIR
 ```
+
+## Ochre Siltworks
+
+Three carved terrace shells, two walk-through stone arches, and three
+shade sails frame a route to the historic intake. At the brass lever,
+press E to start or stop the flume and wheel. Its flow is a visual
+effect; this is not a fluid simulation. The recorded expedition and
+wheel switch survive a reload. Use the basin overview to find the
+architecture in the larger caldera.
+
+```sh
+node demos/infinite-frontier/ochre-siltworks-test.mjs
+node demos/infinite-frontier/capture-ochre-siltworks.mjs LOCAL_REVIEW_URL OUTPUT_DIR
+```

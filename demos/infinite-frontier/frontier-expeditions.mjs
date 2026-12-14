@@ -11,6 +11,8 @@ export const expeditions=[
  {id:'highfold-underpass',title:'Beneath Highfold',brief:'Find the way through the glacier rather than climbing over it.',goals:[
    {id:'highfold-through',name:'Walk through the Highfold Ice Gallery',hint:'The path begins at the snowy entrance and exits on the far side.',mark:mark('highfold-ice-gallery')},
   ]},
+ {id:'ochre-siltworks',title:'Rust and Running Water',brief:'Cross the caldera’s weathered terraces and open the old intake.',
+  goals:[{id:'ochre-siltworks-running',name:'Bring the Ochre flume back to life',hint:'Walk through the two stone arches and open the brass intake lever.',mark:mark('ochre-siltworks')}]},
  {id:'whitecrown-steam',title:'The Warm Side of Winter',brief:'Follow the snowy bench past three rising mineral baths.',
   goals:[{id:'whitecrown-thermals-recorded',name:'Record Whitecrown’s steam terraces',hint:'Stay on the western bank and press E at the brass survey marker.',mark:mark('whitecrown-thermals')}]},
  {id:'up-to-skyshard',title:'Above the Clouds',brief:'Fly to the floating shelf and find its archway.',
