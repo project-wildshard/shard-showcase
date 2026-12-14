@@ -1003,3 +1003,14 @@ are unchanged.
 node demos/infinite-frontier/stillreed-vegetation-test.mjs
 node demos/infinite-frontier/capture-stillreed-vegetation.mjs LOCAL_REVIEW_URL OUTPUT_DIR
 ```
+
+## Light after rain
+
+Stillreed fades into its own break in the clouds above the wetland:
+warmer side light, cooler cloud shadow and local haze. Unlike a
+filter applied to a screenshot, it changes the rendered sky and
+lighting in the running scene. The bridge and shoreline remain intact.
+
+```sh
+node demos/infinite-frontier/capture-stillreed-light-break.mjs LOCAL_REVIEW_URL OUTPUT_DIR
+```

@@ -587,6 +587,7 @@ function stream(force=false){
  if(coastal>.005&&!water.material.uniforms.soundings.value)water.material.uniforms.soundings.value=buildBlackglassSoundings();
  const ochreLight=ochreFoldWeight(state.x,state.z)>.52;
  const russet=locationOptions.get('russetLight')==='neutral'?0:russetLightStrength(state.x,state.z);
+ const afterRain=locationOptions.get('stillreedLight')==='legacy'?0:stillreedBasin;
  if(ochreLight){
   sun.target.position.set(state.x-offset.x,state.y,state.z-offset.y);
   scene.fog.density=.00040;
@@ -631,6 +632,15 @@ function stream(force=false){
   skyFill.groundColor.lerp(new T.Color('#836254'),russet*.71);
   skyFill.intensity-=russet*.74;scene.fog.density-=russet*.00023;
  }
+ if(afterRain>.002&&!(blueHour&&!legacyWeather)){
+  scene.fog.density=.00064+afterRain*.00024;
+  sun.color.lerp(new T.Color('#ffc999'),afterRain*.83);
+  sun.intensity+=afterRain*.35;
+  skyFill.color.lerp(new T.Color('#b7d4df'),afterRain*.78);
+  skyFill.groundColor.lerp(new T.Color('#52664c'),afterRain*.83);
+  skyFill.intensity-=afterRain*.43;
+  water.material.uniforms.waterSun.value.lerp(new T.Vector3(.82,.39,-.29),afterRain);
+ }
  if(blueHour&&!legacyWeather){
   sun.target.position.set(state.x-offset.x,state.y,state.z-offset.y);
   sun.color.set('#a8bbff');sun.intensity=1.36;
@@ -644,12 +654,16 @@ function stream(force=false){
   const direction=sun.position.clone().sub(sun.target.position);
   direction.lerp(new T.Vector3(352,154,105),russet);sun.position.copy(sun.target.position).add(direction);
  }
+ if(afterRain>.002&&!(blueHour&&!legacyWeather)){
+  const v=sun.position.clone().sub(sun.target.position);
+  v.lerp(new T.Vector3(321,179,-104),afterRain*.91);sun.position.copy(sun.target.position).add(v);
+ }
  sun.shadow.normalBias=canFollowShadow(state.x,state.z)?.12:.26;
  centerOuterShadow(true);
  if(!legacyWeather){
   weatherDirection.copy(sun.position).sub(sun.target.position);
   const r=skyRange<1350&&state.y>192?'Skyshard Reach':climate(state.x,state.z).name;
-  const palette=weatherFor(r,{coast:coastal>.32,lateCoast,oasis:oasis>.32,fold:foldRange<860,rift:rift>.2,fen:fen>.2,desert:windRange<840,blueHour,russet:russet>.57});
+  const palette=weatherFor(r,{coast:coastal>.32,lateCoast,oasis:oasis>.32,fold:foldRange<860,rift:rift>.2,fen:fen>.2,desert:windRange<840,blueHour,russet:russet>.57,fenbreak:afterRain>.36});
   weatherSky.setLook(palette,weatherDirection);
  }
  renderer.shadowMap.needsUpdate=true;

@@ -11,15 +11,17 @@ const regimes={
  russet:{sky:'#396d99',horizon:'#d9c4a9',sunrise:'#ffc783',cloud:'#eadfd2',under:'#90869c',fog:'#b7a6a1',water:'#b1a499',cover:.35,heat:.23},
  dunes:{sky:'#4f7698',horizon:'#dac4a4',sunrise:'#f0bc75',cloud:'#e6d7bd',under:'#a89e8b',fog:'#bfae90',water:'#aeb397',cover:.24,heat:.18},
  oasis:{sky:'#457c9c',horizon:'#bacfca',sunrise:'#e5ba80',cloud:'#dce6d4',under:'#909e88',fog:'#abc4b7',water:'#9bb7ac',cover:.31,heat:.13},
+ fenbreak:{sky:'#4f7488',horizon:'#b6c6b9',sunrise:'#ffcd91',cloud:'#d5decf',under:'#70838a',fog:'#a2b9ad',water:'#829d9b',cover:.67,heat:.11},
  fen:{sky:'#4f7b8d',horizon:'#c1cfc4',sunrise:'#ddba8c',cloud:'#d5e0cc',under:'#8faba1',fog:'#9ab5ab',water:'#91b1a4',cover:.53,heat:.10},
  rift:{sky:'#4d658b',horizon:'#b7afad',sunrise:'#e1aa6e',cloud:'#d3cbba',under:'#8f8fa4',fog:'#a6a6b2',water:'#8b94a9',cover:.44,heat:.13},
  coast:{sky:'#2c5076',horizon:'#beaaa3',sunrise:'#f2a36c',cloud:'#d3b9ae',under:'#776e85',fog:'#9d92a6',water:'#8e97ac',cover:.55,heat:.29},
  seaDay:{sky:'#366e98',horizon:'#b8cbd2',sunrise:'#e1c094',cloud:'#dfebec',under:'#8eaab5',fog:'#a3bdc1',water:'#97b8c9',cover:.37,heat:.08},
 };
 
-export function weatherFor(region,{coast=false,lateCoast=true,oasis=false,fold=false,rift=false,fen=false,desert=false,blueHour=false,russet=false}={}){
+export function weatherFor(region,{coast=false,lateCoast=true,oasis=false,fold=false,rift=false,fen=false,desert=false,blueHour=false,russet=false,fenbreak=false}={}){
  let k='valley';
- if(russet)k='russet';
+ if(fenbreak)k='fenbreak';
+ else if(russet)k='russet';
  else if(region==='Skyshard Reach')k='skyreach';
  else if(region==='Ochre Fold')k='ochre';
  else if(coast||region==='Blackglass Coast')k=lateCoast?'coast':'seaDay';
