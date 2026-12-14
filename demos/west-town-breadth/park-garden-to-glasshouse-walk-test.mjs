@@ -34,4 +34,20 @@ buildParkPropagationYards(scene,base,floor);
 const path=buildParkOrchardProcession(scene,base,floor),p0=makeParkGardenWalk(scene,path,floor),q=p0.receipt;
 assert(q.meters>49&&q.reviewedNativeFloorSamples>600&&q.checkedGeometryRays>4100&&!q.changesCollision);
 assert(p0.frame(0).eye[2]<95&&p0.frame(1).eye[2]>109);
-console.log(JSON.stringify(q,null,2));
+const gates=p0.walk(),player=p0.walk({entry:'forecourt'});
+for(const e of [gates,player]){
+ const {x,z,y}=e.origin;
+ assert.equal(e.surface(x,z),y);
+ assert.equal(e.surface(x+21,z),null);
+ assert(e.proof.independentInput&&e.proof.actualObstacleMeshes>10&&e.proof.addedColliders===0);
+}
+let readings=0,offRoute=0,worstFloor=0;
+for(let i=0;i<=178;i++){
+ const a=p0.frame(i/178).eye,x=a[0],z=a[2],y=player.surface(x,z);
+ assert(Number.isFinite(y),[i,x,z,y]);
+ worstFloor=Math.max(worstFloor,Math.abs(y+1.68-a[1]));
+ if(player.surface(x-3.8,z)===null)offRoute++;
+ readings++;
+}
+assert(offRoute>=170&&worstFloor<.145,[offRoute,worstFloor]);
+console.log(JSON.stringify({nativeCamera:q,actualBodySupported:readings,offRouteControls:offRoute,worstFloor,origin:player.origin},null,2));

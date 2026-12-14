@@ -2617,6 +2617,19 @@ if(joinedWalk&&opt.has('stable-play')&&stableFieldCommons&&harvestTerraces){
  }
 }
 else if(rangeExercisePromenade)window.rangeExercisePromenade(0);
+else if(parkGardenThroughWalk&&opt.has("park-nursery-player")){
+ const experience=parkGardenThroughWalk.walk({entry:opt.get("park-walk-entry")??"gate"});
+ const player=mountWatercourtWalk({floorY,experience,render:(eye,aim)=>wardView("Park nursery player",eye,aim,65),
+  tickWater:t=>parkLivingNursery?.at(t)});
+ window.parkNurseryPlayer=player;
+ window.parkNurseryPlayerProof=()=>experience.proof;
+ window.parkNurseryPlayerFrame=()=>{
+  const pose=player.placement(),state=player.getState();
+  if(state.active)throw Error("Pause before capturing a measured Park player frame");
+  return {...pose,state,...wardView("Park nursery player",pose.eye,pose.aim,65)};
+ };
+ window.parkNurseryPlayerFrame();
+}
 else if(parkGardenThroughWalk)window.parkGardenThroughWalk(opt.has("park-growing-court-reveal-active")?1/95:0);
 else if(joinedWalk&&opt.has('park-orchard-play')&&parkOrchardProcession){
  const experience=parkOrchardProcession.experience;

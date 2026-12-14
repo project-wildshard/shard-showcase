@@ -1,0 +1,52 @@
+{
+  "proof": {
+    "nativeFloor": true,
+    "independentInput": true,
+    "sceneryCameraOnly": false,
+    "routeMeters": 51.44,
+    "signedHalfWidth": 0.4,
+    "actualObstacleMeshes": 29,
+    "addedColliders": 0,
+    "entry": "forecourt"
+  },
+  "start": {
+    "x": -128.55819281876228,
+    "y": 0,
+    "z": 88.20526257328913,
+    "yaw": 0.016513406552450958,
+    "pitch": 0.018,
+    "active": false,
+    "opened": true
+  },
+  "entry": {
+    "x": -128.47483070410087,
+    "z": 98.47965039607021,
+    "y": 0.0449835913592751,
+    "yaw": 0.00811340655245096,
+    "pitch": 0.018,
+    "active": false,
+    "opened": true
+  },
+  "benches": {
+    "x": -128.54008581455474,
+    "z": 105.99162497198063,
+    "y": 0.04407405978219492,
+    "yaw": -0.008686593447549039,
+    "pitch": 0.018,
+    "active": false,
+    "opened": true
+  },
+  "yard": {
+    "x": -128.61225580008036,
+    "z": 110.21499238737857,
+    "y": 0,
+    "yaw": -0.017086593447549037,
+    "pitch": 0.018,
+    "active": false,
+    "opened": true
+  },
+  "consoleErrors": [],
+  "measuredMovement": 22.00972981408944,
+  "authenticKeyboardAndMouse": true,
+  "wholeParkWalkPlayerDrivenInProof": false
+}

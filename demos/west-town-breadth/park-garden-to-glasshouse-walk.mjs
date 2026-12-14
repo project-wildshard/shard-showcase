@@ -1,3 +1,4 @@
+import {createParkGardenPlayer} from "./park-garden-player.mjs";
 import * as T from 'three';
 const V=(x=0,y=0,z=0)=>new T.Vector3(x,y,z),lerp=T.MathUtils.lerp,clamp=T.MathUtils.clamp;
 const standingHeight=1.68;
@@ -75,7 +76,7 @@ export function makeParkGardenWalk(scene,approach,floorY){
   return {eye:[p.x,y+standingHeight+.010*Math.sin(t*routeMeters*6),p.z],aim:a[1].map((h,j)=>lerp(h,b[1][j],mix)),
    fov:lerp(a[2],b[2],mix),chapter:(t===1?b:a)[3]};
  }
- return {frame,receipt:{sceneryCameraOnly:true,meters:+routeMeters.toFixed(2),
+ return {frame,walk:options=>createParkGardenPlayer({route,floorAt:floor,solids},options),receipt:{sceneryCameraOnly:true,meters:+routeMeters.toFixed(2),
   reviewedNativeFloorSamples:checks,checkedGeometryRays:clearances,plantEdgeContacts:botany,chapters:sight.map(x=>x[3]),
   finalLandmark:'Park irrigation and working nursery court',changesCollision:false}};
 }
