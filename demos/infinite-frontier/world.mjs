@@ -70,11 +70,11 @@ export function groundAtWalk(x,z){
  const cx=Math.floor(x/TILE),cz=Math.floor(z/TILE);
  return renderedHeight(cx,cz,x,z,NEAR);
 }
-export function windowPlan(x,z){
+export function windowPlan(x,z,aerial=false){
  const cx=Math.floor(x/TILE),cz=Math.floor(z/TILE),out=[];
  for(let j=-RADIUS;j<=RADIUS;j++)for(let i=-RADIUS;i<=RADIUS;i++){
   const ring=Math.max(Math.abs(i),Math.abs(j)),X=cx+i,Z=cz+j;
-  out.push({x:X,z:Z,n:ring<=1?NEAR:ring<=2?MID:FAR,key:X+':'+Z,ring,d:i*i+j*j});
+  out.push({x:X,z:Z,n:aerial?(ring<=1?MID:FAR):(ring<=1?NEAR:ring<=2?MID:FAR),key:X+':'+Z,ring,d:i*i+j*j});
  }
  return {cx,cz,tiles:out.sort((a,b)=>a.d-b.d)};
 }

@@ -1,0 +1,14 @@
+import assert from 'node:assert/strict';
+import {groundAtWalk,windowPlan} from './world.mjs';
+import {aerialSurveyBudget,drawnTileBudget} from './frontier-air-travel-budget.mjs';
+const a=windowPlan(-3287,6212),b=windowPlan(-3287,6212,true);
+assert.equal(a.tiles.length,121);assert.deepEqual(a.tiles.map(v=>v.key),b.tiles.map(v=>v.key));
+const v=l=>l.tiles.reduce((sum,t)=>sum+(t.n+1)**2,0);
+const high=v(a),air=v(b);
+assert(air/high<.57&&b.tiles.every(k=>k.n<=32));
+assert(drawnTileBudget(a.tiles[0]).detailed&&!drawnTileBudget(b.tiles[0],true).detailed);
+assert(aerialSurveyBudget(false,true,171)&&!aerialSurveyBudget(false,true,160));
+assert(aerialSurveyBudget(true,true,160)&&!aerialSurveyBudget(true,true,127));
+assert(!aerialSurveyBudget(true,false,1024)&&!aerialSurveyBudget(true,true,1024,false));
+const former=groundAtWalk(-3320,6220);windowPlan(-3320,6220,true);assert.equal(groundAtWalk(-3320,6220),former);
+console.log(JSON.stringify({groundVertices:high,flightVertices:air,percentFewerVertices:(1-air/high)*100,sameTileKeys:true,collisionSampleUnchanged:true}));

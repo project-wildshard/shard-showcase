@@ -684,3 +684,15 @@ and opens it. No test-only movement or camera teleport is used.
 ```sh
 node demos/infinite-frontier/capture-wayfarer-to-ochre.mjs LOCAL_REVIEW_URL OUTPUT_DIR
 ```
+
+## Air travel detail budget
+
+High survey-sail flight keeps the same 121 resident tiles and reduces
+drawn tessellation and understory. Native collision heights do not
+change; walking detail is restored during descent. Use
+`aerial=legacy` for the previous flight draw budget.
+
+```sh
+node demos/infinite-frontier/frontier-air-travel-budget-test.mjs
+node demos/infinite-frontier/capture-frontier-air-travel-budget.mjs LOCAL_REVIEW_URL OUTPUT_DIR
+```
