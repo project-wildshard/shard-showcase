@@ -1,0 +1,39 @@
+{
+  "geometry": {
+    "sceneryOnly": true,
+    "sourceWestEdge": -247,
+    "originalGroundUnchanged": true,
+    "rootedTrees": 63,
+    "crownClusters": 441,
+    "taperedBranches": 1008,
+    "tallestTree": 7.66,
+    "maxCanopyX": -249.79,
+    "rootsOnExistingScenicRidge": 63
+  },
+  "browser": {
+    "sceneryOnly": true,
+    "sourceWestEdge": -247,
+    "originalGroundUnchanged": true,
+    "rootedTrees": 63,
+    "crownClusters": 441,
+    "taperedBranches": 1008,
+    "tallestTree": 7.66,
+    "maxCanopyX": -249.79,
+    "rootsOnExistingScenicRidge": 63
+  },
+  "routeSamples": 1929,
+  "frames": {
+    "before-west-reservoir-ravine-west-forested-slope.png": "f5e3604a6efa7f6df8e9bdfa0de9e958d562041c302eb0daa60ecf995ced6642",
+    "after-west-reservoir-ravine-west-forested-slope.png": "2ab83f5fec3195214da016bfface78e715630004f48a1a99efd347ad4b052aa4",
+    "before-west-reservoir-ravine-tank-and-scarp.png": "4f5ad3d7b9e6c9b40825bbc171f098f02518e070502e3d6d88df984c8ef10ad7",
+    "after-west-reservoir-ravine-tank-and-scarp.png": "458388e5aad297346017121ef16b54b8c9c33f5b3bc1eb83d7e4eded9e8abca4",
+    "before-west-reservoir-ravine-rim-through-branches.png": "59ab3a5560b3f14e9039a723cebd913de9ccf85d86fdb03f56fa5176043ff26c",
+    "after-west-reservoir-ravine-rim-through-branches.png": "c713da9130105f6d1b4c0c6894f7e6f40428be78dc0292a9d8226823f1254673"
+  },
+  "comparison": "Same camera and original geometry; only the West ravine woodland rooted outside the native boundary is toggled.",
+  "changedPixelsOverThreeRGB": {
+    "west-forested-slope": 60949,
+    "tank-and-scarp": 10044,
+    "rim-through-branches": 78036
+  }
+}

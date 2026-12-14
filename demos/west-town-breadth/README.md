@@ -3290,3 +3290,8 @@ ground without changing the native terrain or traversal.
 Add `&north-ridge-lithology` with `&north-course-sawtooth` for
 continuous broken limestone and vegetated shelves on the northern ridge.
 The ridge silhouette, tree roots, and playable ground remain unchanged.
+
+### West reservoir ravine
+Add `&west-reservoir-ravine` with `&west-ridge-horizon` for a deciduous
+woodland rooted on the western scenic ridge. The original ground, tank
+and crossing stay fixed; the canopy stays behind the original world edge.
