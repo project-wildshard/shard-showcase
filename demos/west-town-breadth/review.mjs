@@ -1,3 +1,4 @@
+import {composeCrossTownObliqueLight} from "./cross-town-oblique-light.mjs";
 import {dressCrossTownRoadCourses} from "./cross-town-road-courses.mjs";
 import {buildCrossTownGalleryRoofs} from "./cross-town-gallery-roofs.mjs";
 import {repairWestStreetSurfaces} from "./west-street-weathered-surfaces.mjs";
@@ -761,10 +762,11 @@ let junctionCrosslight=null;
 let shardbreakWideLight=null;
 let civicRevealLight=null;
 let northRidingLight=null;
+let crossTownObliqueLight=null;
 let parkGardenSunbreak=null;
 const wardView=(key,eye,aim,f)=>{
  camera.position.fromArray(eye);camera.fov=f;camera.updateProjectionMatrix();camera.lookAt(...aim);
- const a=eye[0],b=eye[2];const [sx,sy,sz]=(junctionCrosslight?.active?junctionCrosslight.sunOffset:null)??(zoneMorningAir?.active?zoneMorningAir.sunOffset:null)??(weatherShown?weatherLook?.sunOffset:null)??marketBasin?.sunOffset??townContact?.sunOffset??wardLighting?.sunOffset??[-25,44,23];if(!northRidingLight?.place()&&!civicRevealLight?.place()&&!parkGardenSunbreak?.place()&&!shardbreakWideLight?.place([sx,sy,sz])){sun.target.position.set(a,0,b);sun.position.set(a+sx,sy,b+sz);}
+ const a=eye[0],b=eye[2];const [sx,sy,sz]=(junctionCrosslight?.active?junctionCrosslight.sunOffset:null)??(zoneMorningAir?.active?zoneMorningAir.sunOffset:null)??(weatherShown?weatherLook?.sunOffset:null)??marketBasin?.sunOffset??townContact?.sunOffset??wardLighting?.sunOffset??[-25,44,23];if(!crossTownObliqueLight?.place()&&!northRidingLight?.place()&&!civicRevealLight?.place()&&!parkGardenSunbreak?.place()&&!shardbreakWideLight?.place([sx,sy,sz])){sun.target.position.set(a,0,b);sun.position.set(a+sx,sy,b+sz);}
  scene.updateMatrixWorld(true);
  renderReview();shardbreakWideLight?.after();northRidingLight?.after();
  return {key,draws:renderer.info.render.calls,triangles:renderer.info.render.triangles};
@@ -2470,6 +2472,14 @@ if(crossTownRoadCourses)window.crossTownRoadCourseReview=(t,on)=>{
  const frame=window.northSouthGreenStreetReview(t,true);
  return {...frame,course:crossTownRoadCourses.receipt};
 };
+if(northSouthGreenStreet&&opt.has('cross-town-oblique-light')){
+ crossTownObliqueLight=composeCrossTownObliqueLight(scene,sun,renderer,northSouthGreenStreet.receipt.route);
+ window.crossTownObliqueLightReview=(t,on)=>{
+  crossTownObliqueLight.toggle(on,false);
+  const frame=window.northSouthGreenStreetReview(t,true);
+  return {...frame,light:crossTownObliqueLight.receipt};
+ };
+}
 if(northSouthGreenStreet){
  window.northSouthGreenStreetReview=(t,on)=>{
   northSouthGreenStreet.toggle(on);

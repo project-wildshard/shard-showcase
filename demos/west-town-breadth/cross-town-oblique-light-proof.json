@@ -1,0 +1,83 @@
+{
+  "sharedShadowOrigin": [
+    -96.4,
+    3,
+    1.2
+  ],
+  "worldSunOffset": [
+    -41,
+    44,
+    -57
+  ],
+  "shadowCoverage": [
+    166,
+    136
+  ],
+  "shadowResolution": 3072,
+  "fixedForWholeWalk": true,
+  "originalRailMeters": 142,
+  "originalFloorSamples": 693,
+  "fog": [
+    58,
+    207
+  ],
+  "originalGeometriesUntouched": true,
+  "originalCollisionRetained": true,
+  "newDrawBatches": 0,
+  "nativeFrames": {
+    "resolution": [
+      760,
+      428
+    ],
+    "sameCameraAndGeometry": true,
+    "pairs": [
+      {
+        "seat": 0,
+        "pixelsAbove8": 225903,
+        "lumaBefore": 83.04,
+        "lumaAfter": 103.18,
+        "brightClipAbove244": 0
+      },
+      {
+        "seat": 1,
+        "pixelsAbove8": 256345,
+        "lumaBefore": 91.48,
+        "lumaAfter": 104.71,
+        "brightClipAbove244": 18
+      },
+      {
+        "seat": 2,
+        "pixelsAbove8": 194690,
+        "lumaBefore": 91.61,
+        "lumaAfter": 97.52,
+        "brightClipAbove244": 0
+      },
+      {
+        "seat": 3,
+        "pixelsAbove8": 252961,
+        "lumaBefore": 95.06,
+        "lumaAfter": 109.5,
+        "brightClipAbove244": 0
+      },
+      {
+        "seat": 4,
+        "pixelsAbove8": 247032,
+        "lumaBefore": 81.42,
+        "lumaAfter": 105.06,
+        "brightClipAbove244": 0
+      },
+      {
+        "seat": 5,
+        "pixelsAbove8": 220280,
+        "lumaBefore": 87.95,
+        "lumaAfter": 101.67,
+        "brightClipAbove244": 0
+      }
+    ],
+    "selected": [
+      1,
+      4
+    ],
+    "consoleErrors": 0
+  }
+}

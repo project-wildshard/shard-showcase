@@ -1,0 +1,17 @@
+import assert from 'node:assert/strict';
+import * as T from 'three';
+import {composeCrossTownObliqueLight} from './cross-town-oblique-light.mjs';
+const scene=new T.Scene(),sun=new T.DirectionalLight('#ffffff',2),h=new T.HemisphereLight('#ffffee','#555544',1.1);
+scene.add(sun,sun.target,h);scene.fog=new T.Fog('#bec8c4',84,221);scene.environmentIntensity=.29;
+const renderer={toneMappingExposure:1.017,shadowMap:{autoUpdate:true,needsUpdate:false},capabilities:{maxTextureSize:4096}};
+assert.throws(()=>composeCrossTownObliqueLight(scene,sun,renderer,{length:120,samples:693}),/Signed cross-town/);
+const layer=composeCrossTownObliqueLight(scene,sun,renderer,{length:142,samples:693});
+assert(layer.active&&layer.place()&&!renderer.shadowMap.autoUpdate&&renderer.shadowMap.needsUpdate);
+assert.equal(scene.fog.near,58);assert.equal(scene.fog.far,207);assert.equal(sun.shadow.mapSize.x,3072);
+assert.deepEqual(sun.position.clone().sub(sun.target.position).toArray().map(x=>Math.round(x)),[-41,44,-57]);
+renderer.shadowMap.needsUpdate=false;layer.toggle(true,false);assert(!renderer.shadowMap.needsUpdate);
+layer.toggle(false);
+assert(!layer.active&&!layer.place());assert.equal(scene.fog.near,84);assert.equal(scene.fog.far,221);
+assert.equal(renderer.toneMappingExposure,1.017);assert.equal(scene.environmentIntensity,.29);
+assert.equal(h.intensity,1.1);assert.equal(sun.intensity,2);assert(renderer.shadowMap.autoUpdate);
+console.log('142m fixed sun / shadow box; original fog, lights, colour and shadow state restored exactly');
