@@ -63,3 +63,7 @@ The fixed shadow flag stays opt-in and does not change gameplay by default.
 Add `&park-nursery-shelter-courts` to compare the two new shade courts
 beyond the Park greenhouse. Their planters and roofs sit around the native
 route; they do not change the glass or block the original doorways.
+
+Add `&park-nursery-back-garden-woods` for four low terraces and 12 grounded
+broadleaf silhouettes beyond the new shade courts. The glasshouse,
+existing foreground orchard, and original native Park path stay intact.

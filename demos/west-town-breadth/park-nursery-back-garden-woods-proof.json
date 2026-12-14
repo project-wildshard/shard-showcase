@@ -1,0 +1,218 @@
+{
+  "native": {
+    "sceneryCameraOnly": true,
+    "meters": 51.44,
+    "reviewedNativeFloorSamples": 717,
+    "checkedGeometryRays": 4284,
+    "plantEdgeContacts": 0,
+    "chapters": [
+      "Park Gate road",
+      "Stone orchard path",
+      "Nursery roof appears",
+      "Nursery forecourt",
+      "The glasshouse entry",
+      "The working planters",
+      "Planting benches and wet stone",
+      "The irrigation court"
+    ],
+    "finalLandmark": "Park irrigation and working nursery court",
+    "changesCollision": false
+  },
+  "woods": {
+    "rows": [
+      {
+        "center": [
+          -148.7,
+          124.2
+        ],
+        "halfWidth": 6.7,
+        "halfDepth": 2.65,
+        "shapeHeight": 0.58,
+        "nativeSupportProbes": 300
+      },
+      {
+        "center": [
+          -138.9,
+          127.6
+        ],
+        "halfWidth": 6.4,
+        "halfDepth": 1.97,
+        "shapeHeight": 0.91,
+        "nativeSupportProbes": 300
+      },
+      {
+        "center": [
+          -121.3,
+          124.6
+        ],
+        "halfWidth": 4.6,
+        "halfDepth": 2.3,
+        "shapeHeight": 0.72,
+        "nativeSupportProbes": 300
+      },
+      {
+        "center": [
+          -112.3,
+          128.5
+        ],
+        "halfWidth": 5.7,
+        "halfDepth": 1.95,
+        "shapeHeight": 0.81,
+        "nativeSupportProbes": 300
+      }
+    ],
+    "supports": [
+      {
+        "position": [
+          -151.2,
+          0.267,
+          124.2
+        ],
+        "treeHeight": 7.5,
+        "crownReach": 2.5,
+        "routeOffset": 20.1
+      },
+      {
+        "position": [
+          -147.6,
+          0.47,
+          125.1
+        ],
+        "treeHeight": 8.8,
+        "crownReach": 3,
+        "routeOffset": 16
+      },
+      {
+        "position": [
+          -145,
+          0.237,
+          123.5
+        ],
+        "treeHeight": 5.65,
+        "crownReach": 2.35,
+        "routeOffset": 14.05
+      },
+      {
+        "position": [
+          -141.8,
+          0.122,
+          126.3
+        ],
+        "treeHeight": 8.15,
+        "crownReach": 3.1,
+        "routeOffset": 10.1
+      },
+      {
+        "position": [
+          -138.4,
+          0.706,
+          128
+        ],
+        "treeHeight": 6.2,
+        "crownReach": 2.45,
+        "routeOffset": 7.35
+      },
+      {
+        "position": [
+          -135.5,
+          0.399,
+          127.5
+        ],
+        "treeHeight": 8.6,
+        "crownReach": 2.72,
+        "routeOffset": 4.18
+      },
+      {
+        "position": [
+          -124,
+          0.227,
+          124.9
+        ],
+        "treeHeight": 6.6,
+        "crownReach": 2.36,
+        "routeOffset": 2.24
+      },
+      {
+        "position": [
+          -121.1,
+          0.44,
+          125.2
+        ],
+        "treeHeight": 8.55,
+        "crownReach": 2.93,
+        "routeOffset": 4.57
+      },
+      {
+        "position": [
+          -117,
+          0.01,
+          124.6
+        ],
+        "treeHeight": 6.7,
+        "crownReach": 2.55,
+        "routeOffset": 9.05
+      },
+      {
+        "position": [
+          -114.2,
+          0.333,
+          127.9
+        ],
+        "treeHeight": 8.7,
+        "crownReach": 3.08,
+        "routeOffset": 11.32
+      },
+      {
+        "position": [
+          -111.4,
+          0.415,
+          128.5
+        ],
+        "treeHeight": 6.95,
+        "crownReach": 2.44,
+        "routeOffset": 14.76
+      },
+      {
+        "position": [
+          -108.1,
+          0.095,
+          129.1
+        ],
+        "treeHeight": 7.8,
+        "crownReach": 2.69,
+        "routeOffset": 17.81
+      }
+    ],
+    "sculptedLeaves": 11228,
+    "nativeSupportProbes": 1264,
+    "practicalWidthMeters": 48,
+    "originalRouteAndTerrainUnchanged": true,
+    "addedDraws": 3,
+    "addedColliders": 0
+  },
+  "joined": 1929,
+  "missing": 0,
+  "matchedViews": [
+    {
+      "progress": 0.44,
+      "pixelsChangingOver12of255": 13191
+    },
+    {
+      "progress": 0.58,
+      "pixelsChangingOver12of255": 12723
+    },
+    {
+      "progress": 0.71,
+      "pixelsChangingOver12of255": 23557
+    },
+    {
+      "progress": 0.86,
+      "pixelsChangingOver12of255": 40677
+    },
+    {
+      "progress": 0.97,
+      "pixelsChangingOver12of255": 66725
+    }
+  ],
+  "stagedSceneryOnly": true
+}
