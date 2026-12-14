@@ -446,3 +446,17 @@ modes use the same world geometry, collisions and regions.
 node demos/infinite-frontier/frontier-weather-test.mjs
 node demos/infinite-frontier/capture-frontier-weather.mjs LOCAL_REVIEW_URL OUTPUT_DIR
 ```
+
+
+## Brasswater oryx
+
+Six skinned oryx graze in the palm belt. They have an editable
+17-bone rig, articulated gait, and a player-proximity reaction that
+moves the herd across the dunes. The animals are neutral wildlife,
+not combat characters. The live capture walks toward the herd with
+normal input; its final portrait uses a nearby inspection seat.
+
+```sh
+node demos/infinite-frontier/brasswater-oryx-test.mjs
+node demos/infinite-frontier/capture-brasswater-oryx.mjs LOCAL_REVIEW_URL OUTPUT_DIR
+```
