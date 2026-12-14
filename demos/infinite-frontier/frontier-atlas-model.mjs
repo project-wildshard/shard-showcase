@@ -17,6 +17,8 @@ export const landmarks=[
  {id:'coralglass',name:'Coralglass Dunes',...outerEntry.coralglass},
  {id:'reedwater',name:'Reedwater Fens',...outerEntry.reedwater},
  {id:'sable-rift',name:'Sable Rift',...outerEntry['sable-rift']},
+ {id:'sable-meridian',name:'Sable Meridian Court',x:22724,z:6830},
+ {id:'reedwater-rookery',name:'Reedwater Rookery',x:24865,z:-16645},
 ];
 export const radians=a=>a*Math.PI/180;
 export const roundBearing=a=>((a+Math.PI)%(2*Math.PI)+2*Math.PI)%(2*Math.PI)-Math.PI;

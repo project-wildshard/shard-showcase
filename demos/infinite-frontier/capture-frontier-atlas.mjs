@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import {landmarks} from './frontier-atlas-model.mjs';
 import {chromium} from 'playwright';
 import {mkdir,writeFile} from 'node:fs/promises';
 const [url,out]=process.argv.slice(2);await mkdir(out,{recursive:true});
@@ -22,7 +23,7 @@ try{
  await p.keyboard.press('m');
  await wait(()=>p.evaluate(()=>window.frontierState().atlas.open&&window.frontierState().atlas.ready));
  assert(await p.getByRole('dialog',{name:'Frontier survey'}).isVisible());
- assert.equal(await p.locator('[data-landmark]').count(),12);
+ assert.equal(await p.locator('[data-landmark]').count(),landmarks.length);
  await p.screenshot({path:out+'/Wildshard-Frontier-Survey.jpg',type:'jpeg',quality:93,timeout:95000});
  await p.locator('[data-landmark="blackglass"]').click();
  await wait(async()=>!(await state()).atlas.open,10000);

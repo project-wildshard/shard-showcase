@@ -1,3 +1,5 @@
+import {meridian,meridianEntry,meridianVista,meridianDeck,atMeridianWheel,meridianAllows} from './sable-meridian-field.mjs';
+import {buildSableMeridian} from './sable-meridian.mjs';
 import {reedwaterRookery,reedwaterWalk,reedwaterVista,rookeryDeckAt,rookeryAllowed,atReedwaterGate} from './reedwater-crossing.mjs';
 import {createReedwaterRookery} from './reedwater-rookery.mjs';
 import {forestFloor} from './fogroot-floor.mjs';
@@ -39,7 +41,7 @@ scene.add(liveWorld);
 const wayfarer=createWayfarerArches();liveWorld.add(wayfarer.mesh);
 const outpost=createBridgewatchOutpost();liveWorld.add(outpost.root);
 let blackglassSignal;
-let skiff,pier,rookery;
+let skiff,pier,rookery,astrarium;
 const cascade=buildRainwoodCascade();liveWorld.add(cascade.root);
 const coals=new T.Mesh(new T.SphereGeometry(.62,17,10),new T.MeshStandardMaterial({color:'#7f4d3c',emissive:'#b33e19',emissiveIntensity:.38,roughness:.91}));
 coals.position.set(fire.x,fire.y-.01,fire.z);coals.scale.set(1,.27,1);liveWorld.add(coals);
@@ -197,6 +199,8 @@ const expeditions={
  ...forestEntry,
  "reedwater-rookery":reedwaterWalk,
  "reedwater-vista":reedwaterVista,
+ "meridian-court":meridianEntry,
+ "meridian-vista":meridianVista,
  "blackglass-signal":signalEntry,
  "blackglass-signal-vista":signalVisibleSeat,
  'rainwood':{x:305,z:3490,yaw:3.14159,pitch:-.085},
@@ -205,7 +209,7 @@ const expeditions={
  'whitecrown':{x:180,z:-16640,yaw:0,pitch:-.085},
 };
 const entry=mode==='bridgewatch'?outpostEntry:expeditions[mode]??(crossing?bridgeEntry:vista?{x:-76,z:-215,yaw:Math.atan2(ford.x+76,ford.z+215),pitch:-.028}:SPAWN);
-const footHeight=(x,z)=>rookeryDeckAt(x,z,quaySurface(x,z,rampY(x,z)));
+const footHeight=(x,z)=>meridianDeck(x,z,rookeryDeckAt(x,z,quaySurface(x,z,rampY(x,z))));
 let state={...entry,y:footHeight(entry.x,entry.z),vy:0},seen=new Set(),originChanges=0,newChunks=0,gone=0,zone='',active=false,flying=false,aboard=false,drag,last=0,t=0;
 function stream(force=false){
  const p=windowPlan(state.x,state.z),k=p.cx+':'+p.cz;if(!force&&zone===k)return;
@@ -225,6 +229,9 @@ function stream(force=false){
  }
  if(pier){pier.visible=dockRange<1900;skiff.root.visible=aboard||dockRange<1700;}
  const undervine=fogrootStrength(state.x,state.z);
+ const meridianRange=Math.hypot(state.x-meridian.x,state.z-meridian.z),rift=1-smoothTerrain(220,1340,meridianRange);
+ if(meridianRange<1820&&!astrarium){astrarium=buildSableMeridian();liveWorld.add(astrarium.root);}
+ if(astrarium)astrarium.root.visible=meridianRange<1820;
  const fenDist=Math.hypot(state.x-reedwaterRookery.x,state.z-reedwaterRookery.z),fen=1-smoothTerrain(440,1680,fenDist);
  if(fenDist<1850&&!rookery){rookery=createReedwaterRookery();liveWorld.add(rookery.root);}
  if(rookery)rookery.root.visible=fenDist<1850;
@@ -246,6 +253,9 @@ function stream(force=false){
   skyFill.color.lerp(new T.Color('#c6d8d4'),undervine*.57);
   skyFill.intensity=1.18;
   sun.color.set('#ffd9a9');sun.intensity=2.7;
+ }else if(rift>.2){
+  sun.target.position.set(state.x-offset.x,state.y,state.z-offset.y);scene.fog.density=.00057;
+  skyFill.intensity=1.48;sun.intensity=2.61;sun.color.set('#ffd4a2');
  }else if(fen>.2){
   sun.target.position.set(state.x-offset.x,state.y,state.z-offset.y);scene.fog.density=.00087;
   skyFill.intensity=1.83;sun.intensity=2.08;sun.color.set('#ffdfbb');
@@ -297,7 +307,7 @@ function look(){
  camera.lookAt(camera.position.x+Math.sin(y)*Math.cos(p),camera.position.y+Math.sin(p),camera.position.z+Math.cos(y)*Math.cos(p));
  sky.position.copy(camera.position);
 }
-const keys=new Set(),button=document.querySelector('#walk'),launch=document.querySelector('#sail'),ui=document.querySelector('#telemetry'),hearth=document.querySelector('#hearth'),waystation=document.querySelector('#waystation'),switchSignal=document.querySelector('#signal-light'),vesselButton=document.querySelector('#vessel'),rookeryButton=document.querySelector('#rookery-gate');
+const keys=new Set(),button=document.querySelector('#walk'),launch=document.querySelector('#sail'),ui=document.querySelector('#telemetry'),hearth=document.querySelector('#hearth'),waystation=document.querySelector('#waystation'),switchSignal=document.querySelector('#signal-light'),vesselButton=document.querySelector('#vessel'),rookeryButton=document.querySelector('#rookery-gate'),meridianButton=document.querySelector('#meridian-wheel');
 const compass=document.querySelector('#compass'),atlas=attachFrontierAtlas(()=>state,p=>{
  if(!p){compass.hidden=true;return;}compass.hidden=false;
  const relative=Math.abs(p.relative),indicator=relative<.14?'↑':p.relative<0?'←':'→';
@@ -305,6 +315,13 @@ const compass=document.querySelector('#compass'),atlas=attachFrontierAtlas(()=>s
 });
 window.addEventListener('keydown',e=>{if(e.code==='KeyM'&&!e.repeat)keys.clear();});
 document.querySelector('#open-atlas').addEventListener('click',()=>keys.clear());
+let meridianAligned=false;try{meridianAligned=localStorage.getItem('wildshard-sable-meridian-aligned')==='1';}catch{}
+function alignMeridian(){
+ if(!active||flying||aboard||!atMeridianWheel(state.x,state.z,state.y))return;
+ meridianAligned=!meridianAligned;
+ try{localStorage.setItem('wildshard-sable-meridian-aligned',meridianAligned?'1':'0');}catch{}
+}
+meridianButton.onclick=alignMeridian;
 let rookeryOpen=false;try{rookeryOpen=localStorage.getItem('wildshard-rookery-reed-gate')==='1';}catch{}
 function turnRookeryGate(){
  if(!active||flying||aboard||!atReedwaterGate(state.x,state.z,state.y))return;
@@ -328,7 +345,7 @@ function recordWaystation(){
  try{localStorage.setItem('wildshard-frontier-bridgewatch-discovered','1');}catch{}
 }
 hearth.onclick=recordWaystation;
-window.addEventListener('keydown',e=>{if(e.code==='KeyE'&&!e.repeat){recordWaystation();tendSignal();turnRookeryGate();}});
+window.addEventListener('keydown',e=>{if(e.code==='KeyE'&&!e.repeat){recordWaystation();tendSignal();turnRookeryGate();alignMeridian();}});
 const nearBerth=()=>canEmbark(state.x,state.z,state.y);
 const moorable=()=>canDisembark(state.x,state.z,state.vesselSpeed);
 function toggleBoat(){
@@ -383,7 +400,7 @@ function frame(now){
   const input={forward:keys.has('KeyW')||keys.has('ArrowUp'),back:keys.has('KeyS')||keys.has('ArrowDown'),left:keys.has('KeyA')||keys.has('ArrowLeft'),
    right:keys.has('KeyD')||keys.has('ArrowRight'),fast:keys.has('ShiftLeft')||keys.has('ShiftRight'),jump:keys.has('Space'),climb:keys.has('Space'),descend:keys.has('KeyC')};
   const n=Math.max(1,Math.ceil(dt/.049));
-  for(let i=0;i<n;i++)state=aboard?skiffStep(state,input,dt/n,rampY,t):flying?sailStep(state,input,dt/n,rampY):move(state,input,dt/n,footHeight,(s,x,z)=>bridgeCanAdvance(s,x,z)&&outpostCanAdvance(s,x,z)&&signalCanAdvance(x,z)&&stayClearOfTrunks(x,z)&&rookeryAllowed(s,x,z,rookeryOpen&&!!rookery?.gate.clear));
+  for(let i=0;i<n;i++)state=aboard?skiffStep(state,input,dt/n,rampY,t):flying?sailStep(state,input,dt/n,rampY):move(state,input,dt/n,footHeight,(s,x,z)=>bridgeCanAdvance(s,x,z)&&outpostCanAdvance(s,x,z)&&signalCanAdvance(x,z)&&stayClearOfTrunks(x,z)&&rookeryAllowed(s,x,z,rookeryOpen&&!!rookery?.gate.clear)&&meridianAllows(x,z));
   if(flying){sail.rotation.z=.075*Math.sin(t*2.15)+((input.right?1:0)-(input.left?1:0))*.13;sail.position.y=.023*Math.sin(t*5.1);}
  }
  stream();look();atlas.update();
@@ -400,6 +417,9 @@ function frame(now){
  const canBoard=active&&!flying&&!aboard&&nearBerth(),canMoor=active&&aboard&&moorable();
  vesselButton.hidden=!(canBoard||canMoor);
  vesselButton.textContent=aboard?'Moor the skiff':'Board the skiff';
+ const atMeridian=active&&!flying&&!aboard&&atMeridianWheel(state.x,state.z,state.y);
+ meridianButton.hidden=!atMeridian;meridianButton.textContent=meridianAligned?'Release the rings':'Turn the rings';
+ if(astrarium?.root.visible)astrarium.orrery.tick(t,dt,meridianAligned);
  const fenGate=active&&!flying&&!aboard&&atReedwaterGate(state.x,state.z,state.y);
  rookeryButton.hidden=!fenGate;rookeryButton.textContent=rookeryOpen?'Lower the reed gate':'Raise the reed gate';
  if(rookery?.root.visible)rookery.gate.tick(t,dt,rookeryOpen);
@@ -407,7 +427,7 @@ function frame(now){
  switchSignal.hidden=!active||!tending;
  switchSignal.textContent=signalOn?'Extinguish signal':'Light the signal';
  blackglassSignal?.tick(t,signalOn);
- waystation.textContent=fenGate?(rookeryOpen?'Reed gate clearing the boardwalk':'E raises the reed gate'):aboard?'Skiff · W/S throttle · A/D steer':canBoard?'Press F to board the skiff':tending?(signalOn?'Blackglass signal burning':'Press E to light the Blackglass signal'):discovered?'Waystation recorded: Bridgewatch Hollow':nearFire()?'Press E to record Bridgewatch Hollow':'';
+ waystation.textContent=atMeridian?(meridianAligned?'Meridian rings aligned':'E turns the meridian rings'):fenGate?(rookeryOpen?'Reed gate clearing the boardwalk':'E raises the reed gate'):aboard?'Skiff · W/S throttle · A/D steer':canBoard?'Press F to board the skiff':tending?(signalOn?'Blackglass signal burning':'Press E to light the Blackglass signal'):discovered?'Waystation recorded: Bridgewatch Hollow':nearFire()?'Press E to record Bridgewatch Hollow':'';
  hearth.hidden=!active||flying||!nearFire()||discovered;
  breezeTime.value=t;water.material.uniforms.clock.value=t;sky.material.uniforms.clock.value=t;
  cascade.root.visible=Math.abs(state.z-3340)<2400;cascade.update(t,innerHeight);
@@ -416,7 +436,7 @@ function frame(now){
  requestAnimationFrame(frame);
 }
 stream(true);look();renderer.render(scene,camera);
-window.frontierState=()=>({player:{...state},region:climate(state.x,state.z).name,active,travelMode:aboard?'skiff':flying?'survey sail':'walking',boatCanBoard:active&&!flying&&!aboard&&nearBerth(),boatCanMoor:active&&aboard&&moorable(),boatBerth:berth,rookeryGateOpen:rookeryOpen,rookeryGateClear:!!rookery?.gate.clear,rookery:rookery?.receipt??null,atlas:{open:atlas.isOpen(),ready:atlas.mapReady(),span:atlas.span(),target:atlas.target()},liveChunks:tiles.size,residentSpanMetres:11*TILE,rootedTrees:[...tiles.values()].reduce((a,v)=>a+v.woodland.total,0),fogrootTrees:[...tiles.values()].reduce((a,v)=>a+(v.forest?.total??0),0),fogrootFerns:[...tiles.values()].reduce((a,v)=>a+(v.understory?.count??0),0),saltMeadow:[...tiles.values()].reduce((a,v)=>a.map((n,i)=>n+(v.saline?.counts[i]??0)),[0,0,0,0]),vegetationTufts:[...tiles.values()].reduce((a,v)=>a+(v.detail?.tufts??0),0),formations:[...tiles.values()].reduce((a,v)=>{a.hoodoos+=v.forms?.hoodoos??0;a.moraines+=v.forms?.moraines??0;a.karst+=v.forms?.karst??0;return a;},{hoodoos:0,moraines:0,karst:0}),
+window.frontierState=()=>({player:{...state},region:climate(state.x,state.z).name,active,travelMode:aboard?'skiff':flying?'survey sail':'walking',boatCanBoard:active&&!flying&&!aboard&&nearBerth(),boatCanMoor:active&&aboard&&moorable(),boatBerth:berth,rookeryGateOpen:rookeryOpen,rookeryGateClear:!!rookery?.gate.clear,rookery:rookery?.receipt??null,meridianAligned,meridianCourt:astrarium?.receipt??null,atlas:{open:atlas.isOpen(),ready:atlas.mapReady(),span:atlas.span(),target:atlas.target()},liveChunks:tiles.size,residentSpanMetres:11*TILE,rootedTrees:[...tiles.values()].reduce((a,v)=>a+v.woodland.total,0),fogrootTrees:[...tiles.values()].reduce((a,v)=>a+(v.forest?.total??0),0),fogrootFerns:[...tiles.values()].reduce((a,v)=>a+(v.understory?.count??0),0),saltMeadow:[...tiles.values()].reduce((a,v)=>a.map((n,i)=>n+(v.saline?.counts[i]??0)),[0,0,0,0]),vegetationTufts:[...tiles.values()].reduce((a,v)=>a+(v.detail?.tufts??0),0),formations:[...tiles.values()].reduce((a,v)=>{a.hoodoos+=v.forms?.hoodoos??0;a.moraines+=v.forms?.moraines??0;a.karst+=v.forms?.karst??0;return a;},{hoodoos:0,moraines:0,karst:0}),
  signalBurning:signalOn,signalDistance:Math.hypot(state.x-station.x,state.z-station.z),waystationRecorded:discovered,hearthDistance:Math.hypot(state.x-fire.x,state.z-fire.z),outpost:outpost.receipt,cascade:cascade.receipt,entry:mode==='bridgewatch'?'Bridgewatch Hollow':crossing?'West approach to the arches':vista?'Wayfarer overlook':'Original frontier field',landmark:{...wayfarer.receipt,sceneryOnly:false,crossingIntegrated:true},visitedChunks:[...seen],originChanges,origin:[offset.x,offset.y],created:newChunks,disposed:gone,fpsTriangles:renderer.info.render.triangles});
 document.documentElement.dataset.ready='true';
 requestAnimationFrame(frame);

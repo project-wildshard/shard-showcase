@@ -273,3 +273,17 @@ node demos/infinite-frontier/continental-warp-test.mjs
 node demos/infinite-frontier/reedwater-rookery-test.mjs
 node demos/infinite-frontier/capture-reedwater-rookery.mjs LOCAL_REVIEW_URL OUTPUT_DIR
 ```
+
+
+## Sable Meridian Court
+
+Use `?entry=meridian-court` to approach the 77 m hilltop court, or
+`?entry=meridian-vista` for the inner view. The outer wall has three
+traversable gates. The handwheel at the central plinth turns the
+astrarium rings, with alignment stored locally across reload. Both
+Meridian Court and Reedwater Rookery are marked on the survey.
+
+```sh
+node demos/infinite-frontier/sable-meridian-test.mjs
+node demos/infinite-frontier/capture-sable-meridian.mjs LOCAL_REVIEW_URL OUTPUT_DIR
+```
