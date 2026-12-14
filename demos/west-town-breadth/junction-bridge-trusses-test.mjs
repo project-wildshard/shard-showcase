@@ -1,0 +1,17 @@
+import * as T from 'three';
+import assert from 'node:assert/strict';
+import {readFile} from 'node:fs/promises';
+import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
+import {buildJunctionBridgeTrusses} from './junction-bridge-trusses.mjs';
+globalThis.self=globalThis;
+const bytes=await readFile(process.argv[2]??new URL('../baseline/range-landscape-WIP.glb',import.meta.url));
+const {scene:base}=await new GLTFLoader().register(()=>({name:'native bridge',loadTexture:()=>Promise.resolve(new T.Texture())})).parseAsync(bytes.buffer.slice(bytes.byteOffset,bytes.byteOffset+bytes.byteLength),'');
+const scene=new T.Scene();scene.add(base);const before=new Map();
+base.traverse(o=>{if(o.isMesh)before.set(o,[o.geometry,o.material,o.visible]);});
+const r=buildJunctionBridgeTrusses(scene,base);
+const t=scene.getObjectByName('Junction bridge suspended timber trusses below original crossing');scene.updateMatrixWorld(true);
+const b=new T.Box3().setFromObject(t,true);
+assert(b.max.y<17.49&&b.min.x> -189.7&&b.max.x< -168.8&&b.min.y>14.32);
+let n=0;for(const [o,[g,m,v]] of before){assert(g===o.geometry&&v===o.visible);if(m!==o.material)n++;}assert(n===54&&r.receipt.nativeRopesRetained===144);
+r.toggle(false);for(const [o,[g,m,v]] of before)assert(g===o.geometry&&m===o.material&&v===o.visible);
+console.log(JSON.stringify(r.receipt));

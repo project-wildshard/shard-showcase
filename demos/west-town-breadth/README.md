@@ -3265,3 +3265,8 @@ tower, placement, route, teal cues and original pennant are unchanged.
 Add `&junction-tank-fabric` for the original Junction tank shell with
 weathered copper, layered iron hoops and brass brackets that remain
 below the original roof crossing. Nothing on the playable deck moves.
+
+### Junction bridge trusses
+Add `&junction-bridge-trusses` for the 20.41 m under-deck timber span,
+weathered original cedar planks and six stationary lanterns. All original
+plank collision, crossing elevation and rope boundaries are unchanged.

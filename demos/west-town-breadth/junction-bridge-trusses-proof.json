@@ -1,0 +1,35 @@
+{
+  "geometry": {
+    "sceneryOnly": true,
+    "nativePlankGeometryUnchanged": true,
+    "nativeRopesRetained": 144,
+    "shadePlanks": 54,
+    "addedMembers": 102,
+    "lanterns": 6,
+    "span": 20.41
+  },
+  "browser": {
+    "sceneryOnly": true,
+    "nativePlankGeometryUnchanged": true,
+    "nativeRopesRetained": 144,
+    "shadePlanks": 54,
+    "addedMembers": 102,
+    "lanterns": 6,
+    "span": 20.41
+  },
+  "routeSamples": 1929,
+  "frames": {
+    "before-junction-bridge-trusses-reservoir-approach.png": "50611c9d0366cfbc313d6c84ddfd4e220c13be24b05693c103c442ae1c16507b",
+    "after-junction-bridge-trusses-reservoir-approach.png": "7245c730d6a9225e6b55c77c3d763a726e4b0fdc46b53b67954408c39fce1dc1",
+    "before-junction-bridge-trusses-bridge-from-below.png": "6957c56d5271df383c81c72e6d01f18a351d2cd6f095f2f4b090e6a3294f4c4d",
+    "after-junction-bridge-trusses-bridge-from-below.png": "a56c5d49559c21c7c017a644b00160006f356787de8335eab36a3aa6e0595893",
+    "before-junction-bridge-trusses-crossing.png": "676ef066d720d95399c41fc6748160ca29c28682754ab19252903bffc78d1a8f",
+    "after-junction-bridge-trusses-crossing.png": "79a90dd426aae191e25367a3791878b49df89df003aa0e0610833b64bdc9c104"
+  },
+  "comparison": "Same camera and original geometry; only the under-deck bridge trusses, lanterns and dressing of original planks are toggled.",
+  "changedPixelsOverThreeRGB": {
+    "reservoir-approach": 14703,
+    "bridge-from-below": 46419,
+    "crossing": 50100
+  }
+}
