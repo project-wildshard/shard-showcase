@@ -1,0 +1,113 @@
+{
+  "route": {
+    "sceneryCameraOnly": true,
+    "meters": 51.44,
+    "reviewedNativeFloorSamples": 717,
+    "checkedGeometryRays": 4284,
+    "plantEdgeContacts": 0,
+    "chapters": [
+      "Park Gate road",
+      "Stone orchard path",
+      "Nursery roof appears",
+      "Nursery forecourt",
+      "The glasshouse entry",
+      "The working planters",
+      "Planting benches and wet stone",
+      "The irrigation court"
+    ],
+    "finalLandmark": "Park irrigation and working nursery court",
+    "changesCollision": false
+  },
+  "look": {
+    "originalDirectionalLightReused": true,
+    "focus": [
+      -123.2,
+      0,
+      97.1
+    ],
+    "direction": [
+      -36.4,
+      24.6,
+      -22.8
+    ],
+    "fogRangeMeters": [
+      90,
+      305
+    ],
+    "shadowEnvelopeMeters": [
+      96,
+      76
+    ],
+    "originalShadowMapResolution": [
+      2048,
+      2048
+    ],
+    "skiesAndNativeWorldGeometryUnchanged": true,
+    "additionalDraws": 0,
+    "additionalColliders": 0
+  },
+  "meadow": {
+    "worldScope": {
+      "x0": -151,
+      "x1": -99,
+      "z0": 74,
+      "z1": 122
+    },
+    "retainedGroundBatches": 3,
+    "laneProfilePoints": 13,
+    "firstSceneMeters": 30.35,
+    "originalGroundAndPathGeometryUnchanged": true,
+    "extraDraws": 0,
+    "extraCollision": 0
+  },
+  "preview": "?preset=park-orchard-sunbreak",
+  "comparison": "?preset=park-orchard-rainfolds",
+  "proofFrames": {
+    "nativeCanvas": [
+      760,
+      428
+    ],
+    "matchedPairs": 6,
+    "progress": [
+      0.08,
+      0.18,
+      0.36,
+      0.51,
+      0.72,
+      0.94
+    ],
+    "changes": [
+      {
+        "seat": 0,
+        "pixelsOver8Rgb": 199976,
+        "averageRGBDifference": 12.35
+      },
+      {
+        "seat": 1,
+        "pixelsOver8Rgb": 189749,
+        "averageRGBDifference": 11.81
+      },
+      {
+        "seat": 2,
+        "pixelsOver8Rgb": 162960,
+        "averageRGBDifference": 12.39
+      },
+      {
+        "seat": 3,
+        "pixelsOver8Rgb": 169198,
+        "averageRGBDifference": 12.07
+      },
+      {
+        "seat": 4,
+        "pixelsOver8Rgb": 201186,
+        "averageRGBDifference": 13.41
+      },
+      {
+        "seat": 5,
+        "pixelsOver8Rgb": 190976,
+        "averageRGBDifference": 11.34
+      }
+    ],
+    "browserConsoleErrors": 0
+  }
+}

@@ -39,12 +39,13 @@ export function resolveWildshardWorkingDistricts(search){
   if(choice==='shardbreak-working-forges')o.set('east-ironwash-working-stations','');
   if(choice==='shardbreak-light-studies'||choice==='shardbreak-copper-morning')o.set('shardbreak-light-studies','');
   if(choice==='shardbreak-copper-morning')o.set('shardbreak-copper-morning','');
- }else if(choice==='park-nursery-walk'||choice==='park-growing-court-reveal'||choice==='park-orchard-rainfolds'){
+ }else if(choice==='park-nursery-walk'||choice==='park-growing-court-reveal'||choice==='park-orchard-rainfolds'||choice==='park-orchard-sunbreak'){
   o.set('preset','park-grounds');o.set('park-garden-through-walk','');o.set('park-living-nursery','');
   if(choice!=='park-nursery-walk'){
    for(const k of ['park-growing-court-reveal-active','park-nursery-shelter-courts','park-nursery-back-garden-woods'])o.set(k,'');
   }
-  if(choice==='park-orchard-rainfolds')o.set('park-orchard-terrain-folds','');
+  if(choice==='park-orchard-rainfolds'||choice==='park-orchard-sunbreak')o.set('park-orchard-terrain-folds','');
+  if(choice==='park-orchard-sunbreak')o.set('park-garden-sunbreak','');
  }else if(['north-stable-workgrounds','stable-field-windbreak-reveal','north-pasture-watershed-reveal',
   'north-stable-through-reveal','north-paddock-meadow-reveal','north-oval-southern-reveal','north-riding-longlight','north-oval-working-gates'].includes(choice)){
   for(const [k,v] of [['batch','west-envelopes'],['block-study','town-walk']]){

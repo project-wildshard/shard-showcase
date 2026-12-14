@@ -1,0 +1,15 @@
+import assert from 'node:assert/strict';
+import * as T from 'three';
+import {composeParkGardenSunbreak} from './park-garden-sunbreak.mjs';
+const scene=new T.Scene(),sun=new T.DirectionalLight('#fbdbb0',3),ambient=new T.HemisphereLight('#b7c5d1','#696850',.8);
+scene.add(sun,ambient,sun.target);scene.fog=new T.Fog('#d5e4eb',94,387);
+const renderer={toneMappingExposure:1,shadowMap:{needsUpdate:false}};
+const originals={fog:scene.fog.near,sun:sun.color.clone(),shadow:sun.shadow.camera.left,fills:ambient.intensity,pos:sun.position.clone()};
+const look=composeParkGardenSunbreak(scene,sun,renderer);
+assert(look.place()&&look.receipt.additionalDraws===0&&look.receipt.additionalColliders===0);
+assert.equal(scene.fog.near,90);assert.equal(sun.shadow.camera.left,-48);
+assert.deepEqual(sun.target.position.toArray(),look.receipt.focus);
+look.toggle(false);assert(!look.place()&&renderer.shadowMap.needsUpdate);
+assert.equal(scene.fog.near,originals.fog);assert.equal(sun.shadow.camera.left,originals.shadow);assert.equal(ambient.intensity,originals.fills);
+assert(sun.color.equals(originals.sun)&&sun.position.equals(originals.pos));
+console.log(JSON.stringify(look.receipt));

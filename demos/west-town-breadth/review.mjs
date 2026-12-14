@@ -49,6 +49,8 @@ import {buildSweptNorthMeadow} from "./north-oval-swept-meadow.mjs";
 import {clearNorthOvalWorkingSightlines} from "./north-oval-clear-working-sightlines.mjs";
 import {refineNorthOvalTurfAndHardwood} from "./north-oval-turf-and-hardwood.mjs";
 import {buildNorthStableCurtainFrontages} from "./north-stable-curtain-frontages.mjs";
+import {fitParkOrchardLoam} from "./park-orchard-loam-and-meadow.mjs";
+import {composeParkGardenSunbreak} from "./park-garden-sunbreak.mjs";
 import {fitOrchardTerrainFolds} from "./park-orchard-terrain-folds.mjs";
 import {makeParkGardenWalk} from "./park-garden-to-glasshouse-walk.mjs";
 import {buildNorthOvalInfieldLandscape} from "./north-oval-infield-landscape.mjs";
@@ -752,9 +754,10 @@ let junctionCrosslight=null;
 let shardbreakWideLight=null;
 let civicRevealLight=null;
 let northRidingLight=null;
+let parkGardenSunbreak=null;
 const wardView=(key,eye,aim,f)=>{
  camera.position.fromArray(eye);camera.fov=f;camera.updateProjectionMatrix();camera.lookAt(...aim);
- const a=eye[0],b=eye[2];const [sx,sy,sz]=(junctionCrosslight?.active?junctionCrosslight.sunOffset:null)??(zoneMorningAir?.active?zoneMorningAir.sunOffset:null)??(weatherShown?weatherLook?.sunOffset:null)??marketBasin?.sunOffset??townContact?.sunOffset??wardLighting?.sunOffset??[-25,44,23];if(!northRidingLight?.place()&&!civicRevealLight?.place()&&!shardbreakWideLight?.place([sx,sy,sz])){sun.target.position.set(a,0,b);sun.position.set(a+sx,sy,b+sz);}
+ const a=eye[0],b=eye[2];const [sx,sy,sz]=(junctionCrosslight?.active?junctionCrosslight.sunOffset:null)??(zoneMorningAir?.active?zoneMorningAir.sunOffset:null)??(weatherShown?weatherLook?.sunOffset:null)??marketBasin?.sunOffset??townContact?.sunOffset??wardLighting?.sunOffset??[-25,44,23];if(!northRidingLight?.place()&&!civicRevealLight?.place()&&!parkGardenSunbreak?.place()&&!shardbreakWideLight?.place([sx,sy,sz])){sun.target.position.set(a,0,b);sun.position.set(a+sx,sy,b+sz);}
  scene.updateMatrixWorld(true);
  renderReview();shardbreakWideLight?.after();northRidingLight?.after();
  return {key,draws:renderer.info.render.calls,triangles:renderer.info.render.triangles};
@@ -2079,6 +2082,15 @@ if(parkOrchardTerrainFolds)window.parkOrchardTerrainFoldsReview=(t,on)=>{
  const frame=window.parkGardenThroughWalk(t);
  return {...frame,terraces:parkOrchardTerrainFolds.receipt,route:parkGardenThroughWalk.receipt};
 };
+if(parkGardenThroughWalk&&opt.has("park-garden-sunbreak")){
+ parkGardenSunbreak=composeParkGardenSunbreak(scene,sun,renderer);
+ const meadow=fitParkOrchardLoam(scene,base,parkGardenThroughWalk);
+ window.parkGardenSunbreakReview=(t,on)=>{
+  parkGardenSunbreak.toggle(on);meadow.toggle(on);
+  const frame=window.parkGardenThroughWalk(t);
+  return {...frame,look:parkGardenSunbreak.receipt,meadow:meadow.receipt,route:parkGardenThroughWalk.receipt};
+ };
+}
 const stableCurtainFrontages=joinedWalk&&opt.has("stable-curtain-frontages")?buildNorthStableCurtainFrontages(scene,base):null;
 if(stableCurtainFrontages)window.stableCurtainFrontagesReview=(shot,on)=>{
  stableCurtainFrontages.toggle(on);
