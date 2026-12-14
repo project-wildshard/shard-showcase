@@ -1,0 +1,67 @@
+{
+  "scope": "Matched same-camera, same-runtime aesthetic preview; no deployed version.",
+  "geometry": {
+    "visualOnly": true,
+    "nativeGroundUnchanged": true,
+    "nativeCollidersAdded": 0,
+    "drawBatches": 2,
+    "layers": [
+      {
+        "name": "Low verge planting outside the gate approaches",
+        "originalSeats": 1,
+        "ribbons": 4,
+        "triangles": 56
+      },
+      {
+        "name": "Ground-seated bent sedges in irregular wet patches",
+        "originalSeats": 1,
+        "ribbons": 4,
+        "triangles": 56
+      }
+    ]
+  },
+  "browser": {
+    "visualOnly": true,
+    "nativeGroundUnchanged": true,
+    "nativeCollidersAdded": 0,
+    "drawBatches": 2,
+    "layers": [
+      {
+        "name": "Low verge planting outside the gate approaches",
+        "originalSeats": 1062,
+        "ribbons": 3490,
+        "triangles": 48860
+      },
+      {
+        "name": "Ground-seated bent sedges in irregular wet patches",
+        "originalSeats": 2077,
+        "ribbons": 6825,
+        "triangles": 95550
+      }
+    ]
+  },
+  "nativeRouteSamples": 1929,
+  "nativeSamplesChanged": false,
+  "frames": {
+    "forage-side.png": {
+      "before": "12e8b77b15b55c3dcdee19b83125e2f1c5517d5b50e06658a2495da3fd3bc21b",
+      "after": "e316dd4e88d9062cddbac2e67dc5476a51c88b6fe783bcbc99a465fe0c0b5b05",
+      "changedPixelsOverSixRGB": 31760
+    },
+    "range-roadside.png": {
+      "before": "73fdf15e436e92b8119bb4d3fd3ef403fc1e294b9c314fbec1ae9c7a1d7b909e",
+      "after": "affef37e17c04a03b0dab5b2e53d6e284861d0181ab437a9b15aaa2b43c94b9a",
+      "changedPixelsOverSixRGB": 16721
+    },
+    "stable-side.png": {
+      "before": "b64f08019598a47f9cd04e1cb7abf3f773c631cd5ae631e1d807e9cd3330b715",
+      "after": "7c3737fbcf6e3e1ce2062fbba20b6508f1350ce3bbe0c51f97c08316ae3ce06d",
+      "changedPixelsOverSixRGB": 4164
+    },
+    "west-gate-shoulder.png": {
+      "before": "96e332a0db0098233fb807d4baa44f2551af9c06bc2c759e854cccb0c1889319",
+      "after": "14c03916deafb492a4637d016c0ec2638356c03d9997c4fd92dde8be5fc329f5",
+      "changedPixelsOverSixRGB": 4881
+    }
+  }
+}

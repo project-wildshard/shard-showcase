@@ -3455,3 +3455,6 @@ Add `&stable-paddock-groundcloth` with `&stable-field-commons`. The original fie
 
 ### North Stable threshold masonry
 Add `&stable-dressed-threshold-piers` alongside `&stable-paddock-threshold`. Two tapered bonded stone piers replace the stacked art stones while retaining all 350 source rail meshes and the 12 m hoof track.
+
+### Curved verge foliage
+Add `&rounded-verge-planting` with `&stable-paddock-approach`. Replaces the two planted overlay meshes on their original 3,139 blade seats rather than touching navigation or native terrain. The two batches model folded, curved blades rather than upright diamonds.
