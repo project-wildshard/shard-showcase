@@ -1,0 +1,38 @@
+{
+  "geometry": {
+    "sceneryOnly": true,
+    "nativeGeometryUnchanged": true,
+    "nativeCueMeshesPreserved": 7,
+    "recladMeshes": 4,
+    "roofSlates": 1076,
+    "originalDeckTop": 47.05,
+    "roofEaves": 51.36,
+    "roofRidge": 57.25,
+    "clearance": 1296
+  },
+  "browser": {
+    "sceneryOnly": true,
+    "nativeGeometryUnchanged": true,
+    "nativeCueMeshesPreserved": 7,
+    "recladMeshes": 4,
+    "roofSlates": 1076,
+    "originalDeckTop": 47.05,
+    "roofEaves": 51.36,
+    "roofRidge": 57.25
+  },
+  "routeSamples": 1929,
+  "frames": {
+    "before-west-tower-crown-west-ascent.png": "93772f6b6aaf71ba1997d77274a0f037c83272421054d06c26685936d73db025",
+    "after-west-tower-crown-west-ascent.png": "ce062c5c996830d96dcfefc80eb93b0938ffcef136d78c7d0f589197edb6c7be",
+    "before-west-tower-crown-west-roofline.png": "0e6d47fcf012395dbc0826dad98d4610eabe242b0d6ed12a975b3822c22fbc72",
+    "after-west-tower-crown-west-roofline.png": "f01aabb714dffb2651c62b546e33105448f738d70eaafba4f3b4b5643f8eb9d5",
+    "before-west-tower-crown-north-return.png": "ceaf7fc952cabbfa714bc58757661385a35f1ce245cc6dd1da01d8069d092d9d",
+    "after-west-tower-crown-north-return.png": "e8390f8852e7c78eed36e346e6341f174e394411a0dd8d4636b0074890c0764d"
+  },
+  "comparison": "Same camera and original geometry; only West tower material finishes and its non-playable slate cap are toggled.",
+  "changedPixelsOverThreeRGB": {
+    "west-ascent": 29126,
+    "west-roofline": 38448,
+    "north-return": 7521
+  }
+}

@@ -3255,3 +3255,8 @@ outside the original playable terrain.
 Add `&north-riding-meadow` to shade the original grass slab around the
 oval with weathered bands, coarse straw and damp-looking edges. The
 terrain vertices and all exact riding-course boundaries stay unchanged.
+
+### West grapple-tower crown
+Add `&west-tower-crown` for a slate cap, visible rafters and a more
+weathered structural palette on the West skyline. The native grapple
+tower, placement, route, teal cues and original pennant are unchanged.
