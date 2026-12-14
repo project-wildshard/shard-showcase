@@ -50,3 +50,6 @@ road; the original rock openings and both spillways remain visible.
 Add `&shardbreak-long-shadow-hour` for a lower side sun on the named East
 reveal. The regular scene stays unchanged. Browser comparison uses one
 existing directional light, no added effects pass, and the same native path.
+
+Add `&east-road-watercatch-runnels` to see moving runoff in three fitted,
+off-road stone catchways. Native grade, road, and collision remain untouched.

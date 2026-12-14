@@ -1,0 +1,91 @@
+{
+  "native": {
+    "sceneryCameraOnly": true,
+    "routeMeters": 87.23,
+    "sampledNativeFloorPositions": 1330,
+    "checkedGeometryRays": 7950,
+    "spanWidth": 2.42,
+    "originalGradeMaxStep": 0.0008,
+    "leafTouches": 0,
+    "testedStaticGroups": [
+      "aqueduct",
+      "native roads",
+      "forges",
+      "upper galleries",
+      "lower settling pools"
+    ],
+    "originalRouteUnchanged": true,
+    "starts": [
+      7.78,
+      1.35
+    ],
+    "endAtPassOnly": [
+      94.94,
+      0.67
+    ],
+    "chapters": [
+      "East Gate",
+      "Road past the forge terraces",
+      "Sightline into the aqueduct",
+      "East Ironwash and the valley",
+      "Under Braided Weir",
+      "Waterkeepers\u2019 steps above the road",
+      "Below the cliff galleries",
+      "Shardbreak Pass threshold"
+    ]
+  },
+  "catchways": {
+    "rows": [
+      {
+        "name": "Forge-side west collector",
+        "length": 18,
+        "terrainChecks": 175,
+        "nativeRoadKept": true
+      },
+      {
+        "name": "Aqueduct east runoff seat",
+        "length": 16,
+        "terrainChecks": 180,
+        "nativeRoadKept": true
+      },
+      {
+        "name": "Pass-side gravel catchway",
+        "length": 15,
+        "terrainChecks": 150,
+        "nativeRoadKept": true
+      }
+    ],
+    "metres": 49,
+    "realTerrainChecks": 505,
+    "closestRoadCenter": 6.518,
+    "originalRoadAndTerrainUnchanged": true,
+    "addedDraws": 3,
+    "addedColliders": 0,
+    "visualRunoffNotNewGameplay": true
+  },
+  "joined": 1929,
+  "missing": 0,
+  "matchedViews": [
+    {
+      "progress": 0.21,
+      "pixelsChangingOver10of255": 2383
+    },
+    {
+      "progress": 0.37,
+      "pixelsChangingOver10of255": 6301
+    },
+    {
+      "progress": 0.48,
+      "pixelsChangingOver10of255": 4834
+    },
+    {
+      "progress": 0.59,
+      "pixelsChangingOver10of255": 155
+    },
+    {
+      "progress": 0.7,
+      "pixelsChangingOver10of255": 0
+    }
+  ],
+  "stagedPreviewOnly": true
+}
