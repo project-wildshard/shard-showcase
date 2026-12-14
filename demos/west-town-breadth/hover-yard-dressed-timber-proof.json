@@ -1,0 +1,235 @@
+{
+  "poses": [
+    {
+      "s": "approach",
+      "on": false,
+      "r": {
+        "key": "approach",
+        "draws": 212,
+        "triangles": 410006,
+        "lanes": {
+          "sceneryOnly": true,
+          "nativeTravelGeometryUnchanged": true,
+          "originalYardWidth": 134,
+          "originalYardDepth": 122,
+          "finishedRoles": {
+            "surface": 1,
+            "track": 12,
+            "mark": 6,
+            "enamel": 6,
+            "birch": 3,
+            "wall": 12
+          },
+          "protectedRampParts": 18,
+          "threeNativeRideRunups": true,
+          "addedColliders": 0,
+          "addedDraws": 0
+        },
+        "geometryChanged": false
+      }
+    },
+    {
+      "s": "approach",
+      "on": true,
+      "r": {
+        "key": "approach",
+        "draws": 212,
+        "triangles": 410006,
+        "lanes": {
+          "sceneryOnly": true,
+          "nativeTravelGeometryUnchanged": true,
+          "originalYardWidth": 134,
+          "originalYardDepth": 122,
+          "finishedRoles": {
+            "surface": 1,
+            "track": 12,
+            "mark": 6,
+            "enamel": 6,
+            "birch": 3,
+            "wall": 12
+          },
+          "protectedRampParts": 18,
+          "threeNativeRideRunups": true,
+          "addedColliders": 0,
+          "addedDraws": 0
+        },
+        "geometryChanged": false
+      }
+    },
+    {
+      "s": "farRamps",
+      "on": false,
+      "r": {
+        "key": "farRamps",
+        "draws": 208,
+        "triangles": 207760,
+        "lanes": {
+          "sceneryOnly": true,
+          "nativeTravelGeometryUnchanged": true,
+          "originalYardWidth": 134,
+          "originalYardDepth": 122,
+          "finishedRoles": {
+            "surface": 1,
+            "track": 12,
+            "mark": 6,
+            "enamel": 6,
+            "birch": 3,
+            "wall": 12
+          },
+          "protectedRampParts": 18,
+          "threeNativeRideRunups": true,
+          "addedColliders": 0,
+          "addedDraws": 0
+        },
+        "geometryChanged": false
+      }
+    },
+    {
+      "s": "farRamps",
+      "on": true,
+      "r": {
+        "key": "farRamps",
+        "draws": 208,
+        "triangles": 207760,
+        "lanes": {
+          "sceneryOnly": true,
+          "nativeTravelGeometryUnchanged": true,
+          "originalYardWidth": 134,
+          "originalYardDepth": 122,
+          "finishedRoles": {
+            "surface": 1,
+            "track": 12,
+            "mark": 6,
+            "enamel": 6,
+            "birch": 3,
+            "wall": 12
+          },
+          "protectedRampParts": 18,
+          "threeNativeRideRunups": true,
+          "addedColliders": 0,
+          "addedDraws": 0
+        },
+        "geometryChanged": false
+      }
+    },
+    {
+      "s": "springBackdrop",
+      "on": false,
+      "r": {
+        "key": "springBackdrop",
+        "draws": 290,
+        "triangles": 881510,
+        "lanes": {
+          "sceneryOnly": true,
+          "nativeTravelGeometryUnchanged": true,
+          "originalYardWidth": 134,
+          "originalYardDepth": 122,
+          "finishedRoles": {
+            "surface": 1,
+            "track": 12,
+            "mark": 6,
+            "enamel": 6,
+            "birch": 3,
+            "wall": 12
+          },
+          "protectedRampParts": 18,
+          "threeNativeRideRunups": true,
+          "addedColliders": 0,
+          "addedDraws": 0
+        },
+        "geometryChanged": false
+      }
+    },
+    {
+      "s": "springBackdrop",
+      "on": true,
+      "r": {
+        "key": "springBackdrop",
+        "draws": 290,
+        "triangles": 881510,
+        "lanes": {
+          "sceneryOnly": true,
+          "nativeTravelGeometryUnchanged": true,
+          "originalYardWidth": 134,
+          "originalYardDepth": 122,
+          "finishedRoles": {
+            "surface": 1,
+            "track": 12,
+            "mark": 6,
+            "enamel": 6,
+            "birch": 3,
+            "wall": 12
+          },
+          "protectedRampParts": 18,
+          "threeNativeRideRunups": true,
+          "addedColliders": 0,
+          "addedDraws": 0
+        },
+        "geometryChanged": false
+      }
+    },
+    {
+      "s": "ridge",
+      "on": false,
+      "r": {
+        "key": "ridge",
+        "draws": 1339,
+        "triangles": 763440,
+        "lanes": {
+          "sceneryOnly": true,
+          "nativeTravelGeometryUnchanged": true,
+          "originalYardWidth": 134,
+          "originalYardDepth": 122,
+          "finishedRoles": {
+            "surface": 1,
+            "track": 12,
+            "mark": 6,
+            "enamel": 6,
+            "birch": 3,
+            "wall": 12
+          },
+          "protectedRampParts": 18,
+          "threeNativeRideRunups": true,
+          "addedColliders": 0,
+          "addedDraws": 0
+        },
+        "geometryChanged": false
+      }
+    },
+    {
+      "s": "ridge",
+      "on": true,
+      "r": {
+        "key": "ridge",
+        "draws": 1339,
+        "triangles": 763440,
+        "lanes": {
+          "sceneryOnly": true,
+          "nativeTravelGeometryUnchanged": true,
+          "originalYardWidth": 134,
+          "originalYardDepth": 122,
+          "finishedRoles": {
+            "surface": 1,
+            "track": 12,
+            "mark": 6,
+            "enamel": 6,
+            "birch": 3,
+            "wall": 12
+          },
+          "protectedRampParts": 18,
+          "threeNativeRideRunups": true,
+          "addedColliders": 0,
+          "addedDraws": 0
+        },
+        "geometryChanged": false
+      }
+    }
+  ],
+  "errors": [],
+  "matchedPixelsOver8RGB": {
+    "approach": 8321,
+    "farRamps": 14940,
+    "springBackdrop": 2480,
+    "ridge": 10848
+  }
+}

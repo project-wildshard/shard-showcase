@@ -1920,6 +1920,19 @@ if(hoverYardEastWorklanes)window.hoverYardEastWorklanesReview=(shot,enabled)=>{
  throw Error("Unknown hover-yard-east-worklanes camera "+shot);
 };
 const hoverYardSpectatorCourts=joinedWalk&&opt.has("hover-yard-spectator-courts")?buildHoverYardSpectatorCourts(scene,base,floorY):null;
+if(hoverYardEastWorklanes&&hoverYardSpectatorCourts&&opt.has("hover-yard-weathered-timber")){
+ hoverYardEastWorklanes.selectWeathered(true);
+ window.hoverTimberWorklanesReview=(seat,on)=>{
+  hoverYardEastWorklanes.selectWeathered(on);
+  const poses={approach:[[-130.42,1.82,143.26],[-159.50,2.23,142.86],64],
+   farRamps:[[-140.75,2.46,143.55],[-159.4,3.0,142.6],67],
+   springBackdrop:[[-84.83,1.722,139.135],[-94.67,2.49,137.93],53],
+   ridge:[[-132.63,11.92,159.3],[-159.77,3.05,142.2],72]};
+  const r=poses[seat];if(!r)throw Error("Unknown signed riding canvas seat "+seat);
+  return {...wardView(seat,r[0],r[1],r[2]),lanes:hoverYardEastWorklanes.receipt,geometryChanged:false};
+ };
+}
+
 if(hoverYardSpectatorCourts)window.hoverYardSpectatorCourtsReview=(shot,enabled)=>{
  hoverYardSpectatorCourts.toggle(enabled);
  if(shot=="arrival-from-park-nursery")return wardView(shot,[-126.55, 1.87, 116.7],[-143.7, 1.91, 138.4],65);

@@ -6,9 +6,9 @@ const noise=`
 float hweH(vec2 p){vec3 q=fract(p.xyx*vec3(.1131,.1247,.1073));q+=dot(q,q.yxz+23.3);return fract((q.x+q.y)*q.z);}
 float hweN(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(hweH(i),hweH(i+vec2(1,0)),f.x),mix(hweH(i+vec2(0,1)),hweH(i+1.),f.x),f.y);}
 `;
-function grade(source,role){
+function grade(source,role,weathered=false){
  const m=source.clone();
- m.customProgramCacheKey=()=>source.customProgramCacheKey()+'|hover-east-works-v1/'+role;
+ m.customProgramCacheKey=()=>source.customProgramCacheKey()+'|hover-east-works-v2/'+role+'/'+Number(weathered);
  m.onBeforeCompile=(s,r)=>{
   source.onBeforeCompile(s,r);
   const s0=`
@@ -60,6 +60,30 @@ function grade(source,role){
    vec3 oxide=mix(vec3(.306,.345,.266),vec3(.506,.461,.328),grit*.62+.12);
    diffuseColor.rgb=mix(diffuseColor.rgb,oxide,.69);
    roughnessFactor=.89;
+  `:weathered&&role==='wall'?`
+   float tone=hweN(u*.14+p.y*.28),grit=hweN(vec2(u.x+p.y*.69,u.y)*7.23);
+   float joint=1.-smoothstep(.011,.036+min(d*.31,.05),abs(fract(p.y/.31)-.5));
+   vec3 weatherStone=mix(vec3(.207,.174,.133),vec3(.43,.368,.268),.18+.67*tone);
+   diffuseColor.rgb=mix(diffuseColor.rgb,weatherStone*(.86+.22*grit-joint*.21),.95);
+   roughnessFactor=.83+.09*grit;
+  `:weathered?`
+   float course=floor((u.y+.07)/.322);
+   float xJ=fract((u.y+.07)/.322);
+   float seam=smoothstep(.016,.065+min(d*.31,.035),min(xJ,1.-xJ));
+   float board=hweH(vec2(course,17.1));
+   float broad=hweN(vec2(u.x*.41,u.y*2.16)+7.);
+   float woodline=hweN(vec2(u.x*.69,u.y*38.7))*(1.-smoothstep(.024,.113,d));
+   float fiber=sin(u.y*179.+hweN(u*vec2(.29,29.2))*8.1+board*5.0)*.033;
+   vec3 timber=mix(vec3(.127,.104,.082),vec3(.314,.250,.174),.19+.56*board+.15*broad);
+   timber*=.84+.14*woodline+.16*broad+fiber;
+   timber=mix(timber,timber*.63,1.-seam);
+   float soot=hweN(vec2(u.x*.13,u.y*1.22)+12.31);
+   timber=mix(timber,timber*vec3(.76,.80,.79),smoothstep(.61,.83,soot)*.42);
+   // Keep a faint height band in each original riding lane, not a neon face.
+   float marker=1.-smoothstep(.032,.073,abs(mod(u.y-132.+.16,11.)-.16));
+   timber=mix(timber,vec3(.331,.243,.139),marker*.56);
+   diffuseColor.rgb=mix(diffuseColor.rgb,timber,.94);
+   roughnessFactor=.80+.12*board;
   `:`
    float patina=hweN(vec2(u.y*.69,p.y*.77)+u.x*.117);
    float brush=hweN(vec2(u.x*1.4,p.y*19.3));
@@ -78,16 +102,22 @@ export function buildHoverYardEastWorklanes(base){
  base.updateMatrixWorld(true);
  const b=new T.Box3().setFromObject(g,true);
  if([...b.min.toArray(),...b.max.toArray()].some((n,i)=>Math.abs(n-bounds[i])>.021))throw Error('Native HOVER yard bounds changed');
- const plans=[],cache=new Map(),roles={surface:0,track:0,mark:0,enamel:0};
+ const plans=[],cache=new Map(),roles={surface:0,track:0,mark:0,enamel:0,birch:0,wall:0};let selected=false;
  function tag(o,role){
   const old=o.material,key=old.uuid+'/'+role;
-  if(!cache.has(key))cache.set(key,grade(old,role));
-  plans.push([o,o.geometry,old,cache.get(key)]);roles[role]++;
+  if(!cache.has(key))cache.set(key,(role==='birch'||role==='wall')?old:grade(old,role));
+  const special=key+'/weathered';
+  if(['enamel','birch','wall'].includes(role)&&!cache.has(special))cache.set(special,grade(old,role,true));
+  plans.push([o,o.geometry,old,cache.get(key),cache.get(special)??null]);roles[role]++;
  }
  tag(g,'surface');
  const protectedRampParts=[];
  base.traverse(o=>{
-  if(!o.isMesh||!srcNames.test(o.name))return;
+  if(!o.isMesh)return;
+  const label=o.name+' '+o.parent?.name;
+  if(/HOVER_\|_(?:launch_wall|launch_channel|quarter_pipe|four-ramp_funbox)/.test(label)&&
+    /^HOVER (?:orange|lightorange|darkorange)$/.test(o.material?.name??'')){tag(o,'wall');return;}
+  if(!srcNames.test(o.name))return;
   if(!o.material?.isMeshStandardMaterial)throw Error('Unexpected native ramp material');
   const m=o.material.name;
   if(/^HOVER_\|_run-up_/.test(o.name)){
@@ -95,16 +125,18 @@ export function buildHoverYardEastWorklanes(base){
    else if(/chevron|warm ivory mark/i.test(m))tag(o,'mark');
   }else{
    if(/fired orange|worn enamel/i.test(m))tag(o,'enamel');
+   else if(/laminated birch riding panels/i.test(m)){tag(o,'birch');protectedRampParts.push([o,o.geometry]);}
    else protectedRampParts.push([o,o.geometry]);
   }
  });
  if(roles.track<12||roles.mark<6||roles.enamel<6||protectedRampParts.length<14)throw Error('Native Hover run-up and ramp surfaces are incomplete '+JSON.stringify(roles));
  const toggle=on=>{
   if(protectedRampParts.some(([a,b])=>a.geometry!==b))throw Error('A protected ramp source changed');
-  for(const [m,g,a,b] of plans){if(m.geometry!==g)throw Error('Activity route geometry cannot change');m.material=on?b:a;}
+  for(const [m,g,a,b,c] of plans){if(m.geometry!==g)throw Error('Activity route geometry cannot change');m.material=on?(selected&&c?c:b):a;}
  };
  toggle(true);
- return {toggle,receipt:{sceneryOnly:true,nativeTravelGeometryUnchanged:true,originalYardWidth:134,
+ const selectWeathered=on=>{selected=!!on;toggle(true);};
+ return {toggle,selectWeathered,receipt:{sceneryOnly:true,nativeTravelGeometryUnchanged:true,originalYardWidth:134,
   originalYardDepth:122,finishedRoles:roles,protectedRampParts:protectedRampParts.length,
   threeNativeRideRunups:true,addedColliders:0,addedDraws:0}};
 }
