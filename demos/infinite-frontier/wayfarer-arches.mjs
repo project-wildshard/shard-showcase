@@ -43,6 +43,12 @@ export function createWayfarerArches(){
     block(q[r]+.021,y0+.018,q[r+1]-.021,y1-.018,z-depth,z+depth,tone(i*707+j*49+r));blocks++;
    }
   }
+  // From the impost to the deck, lock each neighboring spandrel into
+  // a continuous pier head instead of giving it a visible vertical seam.
+  for(let yy=spring+1.13,j=0;yy<deck-.66;yy+=1.34,j++){
+   const hi=Math.min(deck-.63,yy+1.355);
+   block(x-1.48,yy,x+1.48,hi,z-3.16,z+3.16,tone(9091+i*57+j));blocks++;
+  }
   pierCount++;
  }
  for(let j=0;j<5;j++){

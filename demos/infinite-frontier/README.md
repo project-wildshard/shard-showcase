@@ -41,3 +41,8 @@ node demos/infinite-frontier/capture-wayfarer-arches.mjs LOCAL_REVIEW_URL_WITH_Q
 The deck height, both terrain-seated approaches and the rail boundary
 are checked in `wayfarer-traversal-test.mjs`. `capture-wayfarer-crossing.mjs`
 verifies the passage with real keyboard input in Chromium.
+
+The nearby gorge grasses and slate fragments root against the actual
+drawn terrain triangles, including at fine/coarse edges; the art-only
+passes add no new ground collision surfaces. See
+`gorge-ground-cover-test.mjs` for deterministic seating checks.

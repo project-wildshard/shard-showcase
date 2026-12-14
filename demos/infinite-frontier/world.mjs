@@ -39,6 +39,15 @@ export function tileHeight(cx,cz,i,j,n){
  if(n===NEAR&&((j===0||j===n)&&i%2===1))return (height(x-TILE/n,z)+height(x+TILE/n,z))/2;
  return height(x,z);
 }
+// Match the triangles we actually draw, including shared-edge interpolation.
+// Plant/stone roots must sit on this surface, not the continuous function
+// under it: the two can differ across a steep river bank.
+export function renderedHeight(cx,cz,x,z,n){
+ const dx=clip((x/TILE-cx)*n,0,n),dz=clip((z/TILE-cz)*n,0,n);
+ const i=Math.min(n-1,Math.floor(dx)),j=Math.min(n-1,Math.floor(dz)),u=dx-i,v=dz-j;
+ const a=tileHeight(cx,cz,i,j,n),b=tileHeight(cx,cz,i+1,j,n),c=tileHeight(cx,cz,i,j+1,n),d=tileHeight(cx,cz,i+1,j+1,n);
+ return u+v<=1?a+(b-a)*u+(c-a)*v:d+(c-d)*(1-u)+(b-d)*(1-v);
+}
 export function windowPlan(x,z){
  const cx=Math.floor(x/TILE),cz=Math.floor(z/TILE),out=[];
  for(let j=-RADIUS;j<=RADIUS;j++)for(let i=-RADIUS;i<=RADIUS;i++){

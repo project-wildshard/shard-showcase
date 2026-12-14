@@ -1,7 +1,8 @@
 import * as T from 'three';
+import {coverGorgeChunk} from './gorge-ground-cover.mjs';
 import {rampY,bridgeEntry,bridgeCanAdvance,HALF_ROUTE,RAMP} from "./wayfarer-traversal.mjs";
 import {createWayfarerArches,ford} from './wayfarer-arches.mjs';
-import {TILE,WATER,SPAWN,windowPlan,land,height,tileHeight,treeSeeds,move,noise,clip,mix} from './world.mjs';
+import {TILE,WATER,SPAWN,windowPlan,land,height,tileHeight,renderedHeight,treeSeeds,move,noise,clip,mix} from './world.mjs';
 
 const renderer=new T.WebGLRenderer({antialias:true,preserveDrawingBuffer:true});
 renderer.setSize(innerWidth,innerHeight);renderer.setPixelRatio(Math.min(devicePixelRatio,1.5));
@@ -48,12 +49,12 @@ material.onBeforeCompile=(s)=>{
  }`);
 };
 material.customProgramCacheKey=()=>'frontier-local-rock-1';
-const low=new T.Color('#56613d'),lush=new T.Color('#60724c'),dry=new T.Color('#a89562'),stone=new T.Color('#938d75'),high=new T.Color('#b5ad93'),shore=new T.Color('#797762');
+const low=new T.Color('#49633d'),lush=new T.Color('#52754b'),dry=new T.Color('#92845c'),stone=new T.Color('#938d75'),high=new T.Color('#b5ad93'),shore=new T.Color('#797762');
 function ground(cx,cz,n){
  const p=[],colors=[],ix=[];
  for(let j=0;j<=n;j++)for(let i=0;i<=n;i++){
   const x=(cx+i/n)*TILE,z=(cz+j/n)*TILE,v=land(x,z),y=tileHeight(cx,cz,i,j,n);
-  const c=low.clone().lerp(lush,clip(v.moisture*1.27)).lerp(dry,noise(x*.004,z*.004)*.59);
+  const c=low.clone().lerp(lush,clip(v.moisture*1.27)).lerp(dry,noise(x*.004,z*.004)*.49);
   if(y<WATER+10)c.lerp(shore,clip((WATER+10-y)/13)*.78);
   c.lerp(stone,clip((y-66)/71)*.78).lerp(high,clip((y-135)/82)*.76);
   if(i&&j){const k=j*(n+1)+i,a=k-n-1;ix.push(a-1,k-1,a,a,k-1,k);}
@@ -86,7 +87,7 @@ function crown(seed){
 }
 const SEED_ART=289731;
 const shapes=[crown(1),crown(2),crown(3)],m=new T.Matrix4(),q=new T.Quaternion(),v=new T.Vector3(),s=new T.Vector3();
-function makeVeg(cx,cz,r){
+function makeVeg(cx,cz,r,nSeg){
  const p=treeSeeds(cx,cz);
  const group=new T.Group();
  if(!p.length)return group;
@@ -95,11 +96,12 @@ function makeVeg(cx,cz,r){
  const n=[0,0,0];
  for(const [i,a] of p.entries()){
   const x=a.x-cx*TILE,z=a.z-cz*TILE,h=a.scale,north=a.kind===1,rot=a.rot;
+  const root=renderedHeight(cx,cz,a.x,a.z,nSeg);
   q.setFromAxisAngle(v.set(0,1,0),rot);
-  trunks.setMatrixAt(i,m.compose(v.set(x,a.y-.4,z),q,s.set(h*.55,h*.75,h*.55)));
+  trunks.setMatrixAt(i,m.compose(v.set(x,root-.4,z),q,s.set(h*.55,h*.75,h*.55)));
   for(let w=0;w<3;w++)for(let k=0;k<(r<=2?3:1);k++){
    const t=(k*.666+w*.333)*Math.PI*2+rot,shift=(w===2?.09:.155)*h*(k===0?.67:1),radius=h*(north?.225:.267)*(w===2?.71:1)-k*.055;
-   lobes[w].setMatrixAt(n[w]++,m.compose(v.set(x+Math.cos(t)*shift,a.y+h*(.54+.127*w)+k*h*.030,z+Math.sin(t)*shift),q,s.set(radius*1.08,radius*(north?1.31:.68),radius)));
+   lobes[w].setMatrixAt(n[w]++,m.compose(v.set(x+Math.cos(t)*shift,root+h*(.54+.127*w)+k*h*.030,z+Math.sin(t)*shift),q,s.set(radius*1.08,radius*(north?1.31:.68),radius)));
   }
  }
  group.add(trunks,...lobes);return group;
@@ -117,7 +119,7 @@ const water=new T.Mesh(new T.PlaneGeometry(TILE*13,TILE*13).rotateX(-Math.PI/2),
  float f=pow(1.-clamp(dot(N,V),0.,1.),3.1),sun=pow(max(0.,dot(reflect(-normalize(vec3(-.65,.5,-.4)),N),V)),105.);
  float stream=.5+.5*sin(p.y*.135+(p.x*.04+a*.27)+clock*.5);
  float glint=pow(max(0.,a*b*c),6.)*(1.-f);
- vec3 rgb=mix(vec3(.101,.292,.262)+vec3(.06,.10,.07)*stream,vec3(.36,.57,.63),f*.81)+vec3(.57,.5,.32)*sun+vec3(.10,.17,.15)*glint;
+ vec3 rgb=mix(vec3(.049,.174,.145)+vec3(.048,.075,.063)*stream,vec3(.24,.405,.467),f*.79)+vec3(.57,.5,.32)*sun+vec3(.10,.17,.15)*glint;
  float d=distance(cameraPosition,surf);
  rgb=mix(rgb,fogColor,1.-exp(-d*d*.0000004356));
  gl_FragColor=vec4(rgb,1.);
@@ -160,14 +162,16 @@ function stream(force=false){
  const needed=new Map(p.tiles.map(a=>[a.key,a]));
  for(const [k,old] of tiles){
   const a=needed.get(k);
-  if(a&&old.n===a.n)continue;
-  liveWorld.remove(old.group);old.mesh.geometry.dispose();old.group.traverse(o=>{if(o.isInstancedMesh)o.dispose();});tiles.delete(k);gone++;
+  if(a&&old.n===a.n&&old.detailed===(a.ring<=1))continue;
+  liveWorld.remove(old.group);old.mesh.geometry.dispose();old.detail?.mesh.geometry.dispose();old.group.traverse(o=>{if(o.isInstancedMesh)o.dispose();});tiles.delete(k);gone++;
  }
  for(const a of p.tiles){
   if(tiles.has(a.key))continue;
   const group=new T.Group(),mesh=ground(a.x,a.z,a.n);
-  group.position.set(a.x*TILE,0,a.z*TILE);group.add(mesh,makeVeg(a.x,a.z,a.ring));liveWorld.add(group);
-  tiles.set(a.key,{group,mesh,n:a.n});newChunks++;
+  group.position.set(a.x*TILE,0,a.z*TILE);group.add(mesh,makeVeg(a.x,a.z,a.ring,a.n));
+  const detailed=a.ring<=1,detail=detailed?coverGorgeChunk(a.x,a.z,a.n):null;
+  if(detail&&(detail.tufts||detail.slabs))group.add(detail.mesh);
+  liveWorld.add(group);tiles.set(a.key,{group,mesh,n:a.n,detailed,detail});newChunks++;
  }
 }
 function look(){
@@ -207,7 +211,7 @@ function frame(now){
  requestAnimationFrame(frame);
 }
 stream(true);look();renderer.render(scene,camera);
-window.frontierState=()=>({player:{...state},active,liveChunks:tiles.size,residentSpanMetres:11*TILE,
+window.frontierState=()=>({player:{...state},active,liveChunks:tiles.size,residentSpanMetres:11*TILE,vegetationTufts:[...tiles.values()].reduce((a,v)=>a+(v.detail?.tufts??0),0),
  entry:crossing?'West approach to the arches':vista?'Wayfarer overlook':'Original frontier field',landmark:{...wayfarer.receipt,sceneryOnly:false,crossingIntegrated:true},visitedChunks:[...seen],origin:[offset.x,offset.y],created:newChunks,disposed:gone,fpsTriangles:renderer.info.render.triangles});
 document.documentElement.dataset.ready='true';
 requestAnimationFrame(frame);
