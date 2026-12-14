@@ -1,0 +1,287 @@
+{
+  "signed": 1929,
+  "missing": 0,
+  "approach": {
+    "meters": 76.87,
+    "nativeFloorSamples": 1128,
+    "geometryClearanceRays": 6750,
+    "largestStep": 0.01,
+    "signedRoadMeshes": [
+      "Stable_to_paddock_approach",
+      "Paddock_central_route",
+      "Paddock_to_oval_chute_12m"
+    ],
+    "editedColliders": 0,
+    "changesGameplay": false,
+    "scope": "single native scene camera take"
+  },
+  "oval": {
+    "metres": 120.47,
+    "signedFloorSamples": 1524,
+    "geometryClearanceRays": 9126,
+    "signedOvalLength": 479,
+    "maximumFloorStep": 0.01,
+    "editedColliders": 0
+  },
+  "gates": {
+    "originalCueMeshesRetained": 32,
+    "newBronzeGateSurrounds": 8,
+    "modelledCurvedPlates": 296,
+    "exactNativeSupports": [
+      [
+        -145,
+        0.04,
+        -149.19
+      ],
+      [
+        -145,
+        0.04,
+        -146.81
+      ],
+      [
+        -105,
+        0.04,
+        -149.19
+      ],
+      [
+        -105,
+        0.04,
+        -146.81
+      ],
+      [
+        -29.19,
+        0.04,
+        -169
+      ],
+      [
+        -26.81,
+        0.04,
+        -169
+      ],
+      [
+        -29.19,
+        0.04,
+        -203
+      ],
+      [
+        -26.81,
+        0.04,
+        -203
+      ],
+      [
+        -100,
+        0.04,
+        -225.19
+      ],
+      [
+        -100,
+        0.04,
+        -222.81
+      ],
+      [
+        -145,
+        0.04,
+        -225.19
+      ],
+      [
+        -145,
+        0.04,
+        -222.81
+      ],
+      [
+        -217.19,
+        0.04,
+        -203
+      ],
+      [
+        -214.81,
+        0.04,
+        -203
+      ],
+      [
+        -217.19,
+        0.04,
+        -169
+      ],
+      [
+        -214.81,
+        0.04,
+        -169
+      ]
+    ],
+    "existingCueOpenDiameterUnchanged": true,
+    "addedColliders": 0,
+    "newBatches": 3
+  },
+  "lighting": {
+    "existingSunAndSkyReused": true,
+    "shadowAnchor": [
+      -93,
+      3.4,
+      -117
+    ],
+    "sunOffset": [
+      -88,
+      40,
+      -24
+    ],
+    "fixedWorldShadow": true,
+    "shadowAtlas": [
+      4096,
+      4096
+    ],
+    "newPasses": 0,
+    "signedRouteUnchanged": true,
+    "addedColliders": 0
+  },
+  "watershed": {
+    "folds": [
+      {
+        "northEdge": -329,
+        "southEdge": -250,
+        "peakMeters": 51.68,
+        "triangles": 12320
+      },
+      {
+        "northEdge": -403,
+        "southEdge": -327,
+        "peakMeters": 95.54,
+        "triangles": 12320
+      }
+    ],
+    "nativeNorthEdge": -245,
+    "visualOnly": true,
+    "addedColliders": 0,
+    "drawBatches": 2
+  },
+  "windbreak": {
+    "matureTrees": 8,
+    "individuallyFoldedLeaves": 39424,
+    "grassStems": 2128,
+    "exactNativeFloorRays": 314,
+    "originalTrackClearance": 7.02,
+    "originalGroundAndRouteRetained": true,
+    "addedColliders": 0,
+    "drawBatches": 6,
+    "sites": [
+      [
+        {
+          "x": -57.2,
+          "z": -104.4,
+          "metres": 7.4,
+          "originalFloor": 0,
+          "roadGap": 15.2
+        },
+        {
+          "x": -53,
+          "z": -112.6,
+          "metres": 9.5,
+          "originalFloor": 0,
+          "roadGap": 11
+        },
+        {
+          "x": -58.5,
+          "z": -128.1,
+          "metres": 7.2,
+          "originalFloor": 0,
+          "roadGap": 13.09
+        },
+        {
+          "x": -52.2,
+          "z": -128.7,
+          "metres": 5.7,
+          "originalFloor": 0,
+          "roadGap": 7.02
+        }
+      ],
+      [
+        {
+          "x": -24.8,
+          "z": -88.5,
+          "metres": 7.8,
+          "originalFloor": 0,
+          "roadGap": 9.2
+        },
+        {
+          "x": -19,
+          "z": -94.3,
+          "metres": 9.4,
+          "originalFloor": 0,
+          "roadGap": 15
+        },
+        {
+          "x": -24.7,
+          "z": -124.2,
+          "metres": 8.8,
+          "originalFloor": 0,
+          "roadGap": 9.3
+        },
+        {
+          "x": -19,
+          "z": -129.3,
+          "metres": 6.6,
+          "originalFloor": 0,
+          "roadGap": 15
+        }
+      ]
+    ]
+  },
+  "preset": "north-oval-working-gates",
+  "sourceFrames": 360,
+  "sourceFPS": 10,
+  "durationSeconds": 36,
+  "viewport": [
+    960,
+    540
+  ],
+  "totalNativeMetres": 197.34,
+  "nativeFloorSamples": 2652,
+  "checkedGeometryRays": 15876,
+  "oneScene": true,
+  "usesCuts": false,
+  "presentationSeconds": 36,
+  "decodedPresentationFrames": 1080,
+  "renderEvidenceNotPlayableRelease": true,
+  "randomReviewFrames": [
+    {
+      "frame": "frame-032.jpg",
+      "sha256": "246ffe3026f2ef6e19fa59562f6235ec2b5ae36d44fe4d4ddbe5b8e52c2540d8"
+    },
+    {
+      "frame": "frame-041.jpg",
+      "sha256": "d048aa7a3d1411bdd6e7a05e5e4d46cda0d2d7a55f63118d372c81a0a49df895"
+    },
+    {
+      "frame": "frame-095.jpg",
+      "sha256": "2f355aa9d21fbe64e07ecb856f1d693da31d953c8b47fa7b7913bb78f23286b1"
+    },
+    {
+      "frame": "frame-132.jpg",
+      "sha256": "bb3249ef98c379101db4ad0988cca4e49673d18e72ce33fd2f1b05dbc413246e"
+    },
+    {
+      "frame": "frame-176.jpg",
+      "sha256": "951e3cec103865cb242e2ba3c60d4cad2e1206bd41125ba4e25276c29b95fa4b"
+    },
+    {
+      "frame": "frame-185.jpg",
+      "sha256": "03ae1414cdd12e55365d9c55c769b2672011142a5c07f71c0e33c46dd2d1ad08"
+    },
+    {
+      "frame": "frame-222.jpg",
+      "sha256": "e1d4193e4b9ca82428ecb0e2dbfe818c6f5ab5ac8e957aa0a2b78e78c4df6ed7"
+    },
+    {
+      "frame": "frame-261.jpg",
+      "sha256": "afd91a335812edaba281ab63638156d02e8b187b1a6f7f6057d49499ecda0685"
+    },
+    {
+      "frame": "frame-288.jpg",
+      "sha256": "a8ed177a7c9b5f28407fa8d20d0bae244861d60520922af6b7f5a510eecac11e"
+    },
+    {
+      "frame": "frame-329.jpg",
+      "sha256": "65fe87d253948fd257f277818079418bcb6d8967d42b8f986a68aeeb71e8cd34"
+    }
+  ]
+}
