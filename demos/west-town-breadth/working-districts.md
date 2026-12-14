@@ -24,3 +24,6 @@ ceramic troughs without changing the native route.
 Add `&civic-reveal-directional-light` to try the fixed afternoon direction
 instead of the tracking review light. This is opt-in; frame rate and mobile
 GPU cost are not validated.
+
+Add `&east-road-coppice-canopy` to the Shardbreak preview for the near-road
+tree groves. The original road, terrain and collision layout stay unchanged.

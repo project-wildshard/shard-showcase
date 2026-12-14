@@ -1,0 +1,127 @@
+{
+  "forest": {
+    "rootedNearTrees": 16,
+    "plantedSites": [
+      {
+        "site": 1,
+        "rootedTrees": 3
+      },
+      {
+        "site": 2,
+        "rootedTrees": 3
+      },
+      {
+        "site": 3,
+        "rootedTrees": 3
+      },
+      {
+        "site": 4,
+        "rootedTrees": 2
+      },
+      {
+        "site": 5,
+        "rootedTrees": 3
+      },
+      {
+        "site": 6,
+        "rootedTrees": 2
+      }
+    ],
+    "originalTerrainRayChecks": 64,
+    "excludedSites": 6,
+    "minCanopyRoadCenterMeters": 8.86,
+    "closestTreeToRoadCenter": 12.47,
+    "originalRoadAndTerrainUnchanged": true,
+    "addedColliders": 0,
+    "renderBatches": 4
+  },
+  "walk": {
+    "sceneryCameraOnly": true,
+    "routeMeters": 87.23,
+    "sampledNativeFloorPositions": 1330,
+    "checkedGeometryRays": 7950,
+    "spanWidth": 2.42,
+    "originalGradeMaxStep": 0.0008,
+    "leafTouches": 0,
+    "testedStaticGroups": [
+      "aqueduct",
+      "native roads",
+      "forges",
+      "upper galleries",
+      "lower settling pools"
+    ],
+    "originalRouteUnchanged": true,
+    "starts": [
+      7.78,
+      1.35
+    ],
+    "endAtPassOnly": [
+      94.94,
+      0.67
+    ],
+    "chapters": [
+      "East Gate",
+      "Road past the forge terraces",
+      "Sightline into the aqueduct",
+      "East Ironwash and the valley",
+      "Under Braided Weir",
+      "Waterkeepers\u2019 steps above the road",
+      "Below the cliff galleries",
+      "Shardbreak Pass threshold"
+    ]
+  },
+  "joined": 1929,
+  "missing": 0,
+  "matchedVisualSamples": [
+    {
+      "progress": 0.13,
+      "dimensions": [
+        900,
+        506
+      ],
+      "changedPixelsOver14of255": 73281
+    },
+    {
+      "progress": 0.21,
+      "dimensions": [
+        900,
+        506
+      ],
+      "changedPixelsOver14of255": 76803
+    },
+    {
+      "progress": 0.31,
+      "dimensions": [
+        900,
+        506
+      ],
+      "changedPixelsOver14of255": 56970
+    },
+    {
+      "progress": 0.42,
+      "dimensions": [
+        900,
+        506
+      ],
+      "changedPixelsOver14of255": 44001
+    },
+    {
+      "progress": 0.54,
+      "dimensions": [
+        900,
+        506
+      ],
+      "changedPixelsOver14of255": 28897
+    },
+    {
+      "progress": 0.68,
+      "dimensions": [
+        900,
+        506
+      ],
+      "changedPixelsOver14of255": 43781
+    }
+  ],
+  "deviceFrameRateUnmeasured": true,
+  "previewOnly": true
+}

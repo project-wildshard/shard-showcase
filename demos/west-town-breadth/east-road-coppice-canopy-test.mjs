@@ -1,0 +1,11 @@
+import assert from 'node:assert/strict';
+import * as T from 'three';
+import {buildEastRoadCoppiceCanopy} from './east-road-coppice-canopy.mjs';
+const scene=new T.Scene(),floor=new T.Mesh(new T.PlaneGeometry(315,215),new T.MeshStandardMaterial({side:T.DoubleSide}));
+ floor.name='Clipped existing East road terrain';floor.rotation.x=-Math.PI/2;scene.add(floor);
+const orchards=new T.Group();orchards.name='East Valley panorama · two flanks of broadleaf terraces';scene.add(orchards);
+const source=floor.geometry,a=buildEastRoadCoppiceCanopy(scene),r=a.receipt;
+assert(r.rootedNearTrees>=11&&r.minCanopyRoadCenterMeters>=7.44&&r.plantedSites.length===6);
+assert(r.renderBatches<=4&&r.addedColliders===0&&floor.geometry===source&&r.originalRoadAndTerrainUnchanged);
+a.toggle(false);assert(!a.root.visible);a.toggle(true);assert(a.root.visible);
+console.log(JSON.stringify(r,null,2));
