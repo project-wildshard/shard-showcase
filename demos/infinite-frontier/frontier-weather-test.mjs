@@ -1,0 +1,18 @@
+import assert from 'node:assert/strict';
+import {Vector2,Vector3} from 'three';
+import {makeFrontierWeatherSky,weatherFor} from './frontier-weather.mjs';
+const eye=new Vector2(11540,-17909),sun=new Vector3(-322,268,-268).normalize();
+const wx=makeFrontierWeatherSky(eye),cam={position:new Vector3(25,91,23)};
+const out=[weatherFor('Brasswater Oasis'),weatherFor('Highfold Peaks'),weatherFor('Blackglass Coast'),weatherFor('Reedwater Fens'),weatherFor('Rainwood watershed')];
+assert.equal(new Set(out.map(p=>p.id)).size,5);
+const coast=out[2],legacyFog=coast.fog.slice(1);
+wx.setLook(coast,sun);wx.frame(0,cam,false);assert.equal(wx.fog().getHexString(),legacyFog);
+wx.setLook(out[1],sun);wx.frame(.15,cam,false);
+assert.notEqual(wx.fog().getHexString(),legacyFog);
+assert.notEqual(wx.fog().getHexString(),out[1].fog.slice(1));
+for(let i=1;i<220;i++)wx.frame(i*.1,cam,true);
+assert.equal(wx.fog().getHexString(),out[1].fog.slice(1));
+assert.match(wx.root.material.fragmentShader,/billow/);
+assert.match(wx.root.material.fragmentShader,/surfaceSun/);
+assert.equal(wx.root.material.uniforms.worldOrigin.value,eye);
+console.log(JSON.stringify({presets:out.map(p=>p.id),positionIndependentOfRebase:true,smoothFog:true}));

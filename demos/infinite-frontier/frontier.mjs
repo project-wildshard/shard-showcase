@@ -1,3 +1,4 @@
+import {makeFrontierWeatherSky,weatherFor} from './frontier-weather.mjs';
 import {readGraphicsChoice,makeRenderBudget} from './frontier-render-budget.mjs';
 import {springPosition,springEntry,springInterior,springShore,springFloor,springAllows,nearSpringWheel} from './brasswater-spring-route.mjs';
 import {buildSpringCourt} from './brasswater-spring-court.mjs';
@@ -148,9 +149,9 @@ function ground(cx,cz,n){
  const mesh=new T.Mesh(g,material);mesh.receiveShadow=true;return mesh;
 }
 const water=new T.Mesh(new T.PlaneGeometry(TILE*13,TILE*13).rotateX(-Math.PI/2),new T.ShaderMaterial({
- uniforms:{clock:{value:0},origin:{value:offset},fogColor:{value:new T.Color('#98afba')},coast:{value:0},soundings:{value:null},gloam:{value:0},fen:{value:0},oasis:{value:0},oasisDepth:{value:null},boatShell:{value:new T.Vector4()},boatSeaOffset:{value:0},boatWet:{value:0},waterSun:{value:new T.Vector3(-.65,.5,-.4)}},
+ uniforms:{clock:{value:0},origin:{value:offset},fogColor:{value:new T.Color('#98afba')},skyReflection:{value:new T.Color('#98afba')},modernSky:{value:0},coast:{value:0},soundings:{value:null},gloam:{value:0},fen:{value:0},oasis:{value:0},oasisDepth:{value:null},boatShell:{value:new T.Vector4()},boatSeaOffset:{value:0},boatWet:{value:0},waterSun:{value:new T.Vector3(-.65,.5,-.4)}},
  vertexShader:`varying vec3 surf; void main(){vec4 q=modelMatrix*vec4(position,1.);surf=q.xyz;gl_Position=projectionMatrix*viewMatrix*q;}`,
- fragmentShader:`uniform float clock;uniform vec2 origin;uniform vec3 fogColor;uniform float coast;uniform sampler2D soundings;uniform float gloam;uniform vec3 waterSun;uniform vec4 boatShell;uniform float boatSeaOffset,boatWet,fen,oasis;uniform sampler2D oasisDepth;varying vec3 surf;
+ fragmentShader:`uniform float clock;uniform vec2 origin;uniform vec3 fogColor,skyReflection;uniform float coast,modernSky;uniform sampler2D soundings;uniform float gloam;uniform vec3 waterSun;uniform vec4 boatShell;uniform float boatSeaOffset,boatWet,fen,oasis;uniform sampler2D oasisDepth;varying vec3 surf;
  void main(){
  vec2 p=surf.xz+origin;
  if(boatWet>.5){
@@ -207,6 +208,7 @@ const water=new T.Mesh(new T.PlaneGeometry(TILE*13,TILE*13).rotateX(-Math.PI/2),
   rgb=mix(rgb,ocean,coast);
  }
  float d=distance(cameraPosition,surf);
+ rgb=mix(rgb,skyReflection*.58+.15*rgb,modernSky*f*.31);
  rgb=mix(rgb,fogColor,1.-exp(-d*d*mix(.0000004356,.000000263,gloam)));
  gl_FragColor=vec4(rgb,1.);
  #include <tonemapping_fragment>
@@ -243,6 +245,10 @@ const sky=new T.Mesh(new T.SphereGeometry(3130,52,27),new T.ShaderMaterial({
  }`
 }));
 sky.renderOrder=-10;scene.add(sky);
+const legacyWeather=renderURL.get('weather')==='legacy',weatherSky=makeFrontierWeatherSky(offset);
+weatherSky.root.visible=!legacyWeather;sky.visible=legacyWeather;scene.add(weatherSky.root);
+water.material.uniforms.modernSky.value=legacyWeather?0:1;
+const weatherDirection=new T.Vector3();
 
 const locationOptions=new URLSearchParams(location.search),lateCoast=locationOptions.get('light')!=='day';
 const mode=locationOptions.get('entry'),vista=mode==='wayfarer',crossing=mode==='bridge-west';
@@ -365,6 +371,12 @@ function stream(force=false){
   sun.color.set('#ffe5b8');
  }
  sun.position.copy(sun.target.position).add(new T.Vector3(-322-55*golden,268-164*golden,-268+9*golden));
+ if(!legacyWeather){
+  weatherDirection.copy(sun.position).sub(sun.target.position);
+  const r=climate(state.x,state.z).name;
+  const palette=weatherFor(r,{coast:coastal>.32,lateCoast,oasis:oasis>.32,fold:foldRange<860,rift:rift>.2,fen:fen>.2,desert:windRange<840});
+  weatherSky.setLook(palette,weatherDirection);
+ }
  renderer.shadowMap.needsUpdate=true;
  const needed=new Map(p.tiles.map(a=>[a.key,a]));
  for(const [k,old] of tiles){
@@ -561,6 +573,12 @@ function frame(now){
   }
  }else if(flying||aboard)underpassProgress=0;
  stream();look();atlas.update();
+ if(!legacyWeather){
+  weatherSky.frame(t,camera,graphics.state().shadowSide===512);
+  scene.fog.color.copy(weatherSky.fog());
+  water.material.uniforms.fogColor.value.copy(weatherSky.fog());
+  water.material.uniforms.skyReflection.value.copy(weatherSky.reflection());
+ }
  if(coralGarden?.root.visible)coralGarden.update(t,windLift.h);
  const turnWater=active&&!flying&&!aboard&&nearSpringWheel(state.x,state.z,state.y);
  springButton.hidden=!turnWater;springButton.textContent=springOn?'Close the spring wheel':'Open the spring wheel';
@@ -606,8 +624,14 @@ function frame(now){
  ui.textContent=climate(state.x,state.z).name+' · '+tiles.size+' live terrain chunks · '+Math.round(state.x)+', '+Math.round(state.z)+' m';
  requestAnimationFrame(frame);
 }
-stream(true);look();renderer.render(scene,camera);
-window.frontierState=()=>({player:{...state},graphics:{...graphics.state(),drawingBuffer:[renderer.domElement.width,renderer.domElement.height]},expeditions:journeyLog.state(),region:climate(state.x,state.z).name,active,travelMode:aboard?'skiff':flying?'survey sail':'walking',boatCanBoard:active&&!flying&&!aboard&&nearBerth(),boatCanMoor:active&&aboard&&moorable(),boatBerth:dockedAtCairn?cairnPort:berth,dockedAtCairn,cairnRecorded,cairn:cairnWatch?.receipt??null,cairnMoorable:aboard&&atCairnMooring(),springCourt:springCourt?.root.visible?{...springCourt.receipt,on:springOn,fill:springCourt.spring.state(),nearWheel:nearSpringWheel(state.x,state.z,state.y)}:null,windGarden:coralGarden?.root.visible?{h:windLift.h,velocity:windLift.v,target:windTarget,canTurn:canTurnLift(state.x,state.z,state.y,windLift.h),onSkyDeck:onSkyDeck(state.x,state.z,state.y),...coralGarden.receipt}:null,iceGallery:iceCave?.root.visible?{inside:inIceGallery(state),local:iceLocal(state.x,state.z),...iceCave.receipt,...highfoldStorm.receipt}:null,rookeryGateOpen:rookeryOpen,rookeryGateClear:!!rookery?.gate.clear,rookery:rookery?.receipt??null,reedwaterFlock:reedFlock?.root.visible?reedFlock.state():null,meridianAligned,meridianCourt:astrarium?.receipt??null,atlas:{open:atlas.isOpen(),ready:atlas.mapReady(),span:atlas.span(),target:atlas.target()},liveChunks:tiles.size,residentSpanMetres:11*TILE,rootedTrees:[...tiles.values()].reduce((a,v)=>a+v.woodland.total,0),brasswaterPalms:[...tiles.values()].reduce((a,v)=>a+(v.palms?.total??0),0),fogrootTrees:[...tiles.values()].reduce((a,v)=>a+(v.forest?.total??0),0),fogrootFerns:[...tiles.values()].reduce((a,v)=>a+(v.understory?.count??0),0),saltMeadow:[...tiles.values()].reduce((a,v)=>a.map((n,i)=>n+(v.saline?.counts[i]??0)),[0,0,0,0]),vegetationTufts:[...tiles.values()].reduce((a,v)=>a+(v.detail?.tufts??0),0),formations:[...tiles.values()].reduce((a,v)=>{a.hoodoos+=v.forms?.hoodoos??0;a.moraines+=v.forms?.moraines??0;a.karst+=v.forms?.karst??0;return a;},{hoodoos:0,moraines:0,karst:0}),
+stream(true);look();
+if(!legacyWeather){
+ weatherSky.frame(0,camera,graphics.state().shadowSide===512);
+ scene.fog.color.copy(weatherSky.fog());
+ water.material.uniforms.fogColor.value.copy(weatherSky.fog());water.material.uniforms.skyReflection.value.copy(weatherSky.reflection());
+}
+renderer.render(scene,camera);
+window.frontierState=()=>({player:{...state},weather:legacyWeather?'legacy':weatherSky.current().id,graphics:{...graphics.state(),drawingBuffer:[renderer.domElement.width,renderer.domElement.height]},expeditions:journeyLog.state(),region:climate(state.x,state.z).name,active,travelMode:aboard?'skiff':flying?'survey sail':'walking',boatCanBoard:active&&!flying&&!aboard&&nearBerth(),boatCanMoor:active&&aboard&&moorable(),boatBerth:dockedAtCairn?cairnPort:berth,dockedAtCairn,cairnRecorded,cairn:cairnWatch?.receipt??null,cairnMoorable:aboard&&atCairnMooring(),springCourt:springCourt?.root.visible?{...springCourt.receipt,on:springOn,fill:springCourt.spring.state(),nearWheel:nearSpringWheel(state.x,state.z,state.y)}:null,windGarden:coralGarden?.root.visible?{h:windLift.h,velocity:windLift.v,target:windTarget,canTurn:canTurnLift(state.x,state.z,state.y,windLift.h),onSkyDeck:onSkyDeck(state.x,state.z,state.y),...coralGarden.receipt}:null,iceGallery:iceCave?.root.visible?{inside:inIceGallery(state),local:iceLocal(state.x,state.z),...iceCave.receipt,...highfoldStorm.receipt}:null,rookeryGateOpen:rookeryOpen,rookeryGateClear:!!rookery?.gate.clear,rookery:rookery?.receipt??null,reedwaterFlock:reedFlock?.root.visible?reedFlock.state():null,meridianAligned,meridianCourt:astrarium?.receipt??null,atlas:{open:atlas.isOpen(),ready:atlas.mapReady(),span:atlas.span(),target:atlas.target()},liveChunks:tiles.size,residentSpanMetres:11*TILE,rootedTrees:[...tiles.values()].reduce((a,v)=>a+v.woodland.total,0),brasswaterPalms:[...tiles.values()].reduce((a,v)=>a+(v.palms?.total??0),0),fogrootTrees:[...tiles.values()].reduce((a,v)=>a+(v.forest?.total??0),0),fogrootFerns:[...tiles.values()].reduce((a,v)=>a+(v.understory?.count??0),0),saltMeadow:[...tiles.values()].reduce((a,v)=>a.map((n,i)=>n+(v.saline?.counts[i]??0)),[0,0,0,0]),vegetationTufts:[...tiles.values()].reduce((a,v)=>a+(v.detail?.tufts??0),0),formations:[...tiles.values()].reduce((a,v)=>{a.hoodoos+=v.forms?.hoodoos??0;a.moraines+=v.forms?.moraines??0;a.karst+=v.forms?.karst??0;return a;},{hoodoos:0,moraines:0,karst:0}),
  signalBurning:signalOn,signalDistance:Math.hypot(state.x-station.x,state.z-station.z),waystationRecorded:discovered,hearthDistance:Math.hypot(state.x-fire.x,state.z-fire.z),outpost:outpost.receipt,cascade:cascade.receipt,entry:mode==='bridgewatch'?'Bridgewatch Hollow':crossing?'West approach to the arches':vista?'Wayfarer overlook':'Original frontier field',landmark:{...wayfarer.receipt,sceneryOnly:false,crossingIntegrated:true},visitedChunks:[...seen],originChanges,origin:[offset.x,offset.y],created:newChunks,disposed:gone,fpsTriangles:renderer.info.render.triangles});
 document.documentElement.dataset.ready='true';
 requestAnimationFrame(frame);

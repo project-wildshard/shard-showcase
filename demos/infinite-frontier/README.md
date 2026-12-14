@@ -432,3 +432,17 @@ pixels and DPR 3. It is not a physical iPhone performance benchmark.
 node demos/infinite-frontier/frontier-render-budget-test.mjs
 node demos/infinite-frontier/capture-frontier-phone-budget.mjs LOCAL_REVIEW_URL OUTPUT_DIR
 ```
+
+
+## Regional atmosphere
+
+The sky's animated cloud layers use world coordinates, so re-centering
+the camera does not reset the weather. Haze, cloud light and water
+reflection colours transition with the terrain. Add `&weather=legacy`
+for a same-player-position comparison to the earlier lighting. Both
+modes use the same world geometry, collisions and regions.
+
+```sh
+node demos/infinite-frontier/frontier-weather-test.mjs
+node demos/infinite-frontier/capture-frontier-weather.mjs LOCAL_REVIEW_URL OUTPUT_DIR
+```
