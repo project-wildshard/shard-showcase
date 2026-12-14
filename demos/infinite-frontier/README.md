@@ -1221,3 +1221,11 @@ Use E from the floodwatch deck to light the causeway. The warm light travels bac
 ```sh
 node demos/infinite-frontier/capture-stillreed-lamp-relay.mjs LOCAL_REVIEW_URL OUTPUT_DIR
 ```
+
+## Snowline fir groves
+
+Native-ground firs mark the higher banks above the glacier. The path is kept clear and flight uses the simpler branch geometry without altering the positions. Native matched images show the terrain before and after planting.
+
+```sh
+node demos/infinite-frontier/capture-skyrime-snowline-firs.mjs LOCAL_REVIEW_URL OUTPUT_DIR
+```
