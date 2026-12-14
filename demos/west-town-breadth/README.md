@@ -3359,3 +3359,8 @@ oval, timer, collision and native fir stems remain unchanged.
 Add `&east-road-laminated-stone` for eroded limestone and lichen
 on the outer shoulders. The original road, curb triangles and playable
 clearance remain untouched.
+
+### East furnace service courts
+Add `&east-furnace-service-courts` for two new copper-roof support
+courts around the original furnace assets, well outside the road.
+Native footings, path widths, collision and original furnace meshes stay.

@@ -1,0 +1,41 @@
+{
+  "geometry": {
+    "sceneryOnly": true,
+    "originalFurnaces": 2,
+    "protectedEastRoad": true,
+    "clearRouteWidth": 12.5,
+    "scenicCourts": 2,
+    "footProbes": 198,
+    "pavingPieces": 146,
+    "roofPanels": 84,
+    "supportMembers": 20,
+    "drawBatches": 12
+  },
+  "browser": {
+    "sceneryOnly": true,
+    "originalFurnaces": 2,
+    "protectedEastRoad": true,
+    "clearRouteWidth": 12.5,
+    "scenicCourts": 2,
+    "footProbes": 178,
+    "pavingPieces": 126,
+    "roofPanels": 84,
+    "supportMembers": 20,
+    "drawBatches": 12
+  },
+  "routeSamples": 1929,
+  "frames": {
+    "before-east-furnace-service-courts-west-yard-arrival.png": "a2a03a6ea0ac4e4d2a497a982bab69fbaf30677bac128d1c051caa20c22aa0de",
+    "after-east-furnace-service-courts-west-yard-arrival.png": "39097aebb46c175294ab48fb0d20dfe649009e929886bd5e1dfdd65891cb80d4",
+    "before-east-furnace-service-courts-east-forge-court.png": "ce4a97399ad4cec42e55951acf96307c54f0edef0dacc861fbe9e0d79936ff64",
+    "after-east-furnace-service-courts-east-forge-court.png": "c64f915acfddbae2d71cfa12c67da3115ef6d64b8d607faa517a97c2230decd8",
+    "before-east-furnace-service-courts-civic-works-wide.png": "d323ac4bff8a43ecdf4c2c3fcfdb881353331550377490e7107beaafbdd70d8b",
+    "after-east-furnace-service-courts-civic-works-wide.png": "a20a06d165f9def6b740c7ed0743dd83273b5a8d963498478b65d9e2caa3fc8c"
+  },
+  "comparison": "Same camera and original geometry; only the newly authored service courts outside the native roadway are toggled.",
+  "changedPixelsOverThreeRGB": {
+    "west-yard-arrival": 36710,
+    "east-forge-court": 74528,
+    "civic-works-wide": 20670
+  }
+}
