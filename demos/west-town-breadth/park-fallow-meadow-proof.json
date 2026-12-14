@@ -1,0 +1,45 @@
+{
+  "geometry": {
+    "sceneryOnly": true,
+    "noRoadChanges": true,
+    "nativeMeadowUnchanged": true,
+    "groundedOatClumps": 467,
+    "groundedYarrowClumps": 145,
+    "meanderSupport": [
+      202,
+      193,
+      217
+    ],
+    "addedColliders": 0,
+    "drawBatches": 2
+  },
+  "browser": {
+    "sceneryOnly": true,
+    "noRoadChanges": true,
+    "nativeMeadowUnchanged": true,
+    "groundedOatClumps": 470,
+    "groundedYarrowClumps": 145,
+    "meanderSupport": [
+      202,
+      196,
+      217
+    ],
+    "addedColliders": 0,
+    "drawBatches": 2
+  },
+  "routeSamples": 1929,
+  "frames": {
+    "before-park-fallow-meadow-outer-path.png": "733dd25f489190a70393e15b081b13747c612853c1c527d3bf4b1b28a82533c4",
+    "after-park-fallow-meadow-outer-path.png": "9b8fe97f74277f36186726baca804391b83880dc26e29ed529b3cbc8697c1f30",
+    "before-park-fallow-meadow-fallow-eye-height.png": "fbb46d85795eaab3ab1b5c918b2a0c7c1ac18a8316887d3f49f4f95fb75a6316",
+    "after-park-fallow-meadow-fallow-eye-height.png": "abcada4f7ee6788a5ae42bdf6c01cc8badf1629a4f5f9d6b8fabd5ecd65d3027",
+    "before-park-fallow-meadow-three-meanders.png": "b6585e05323630aab1620bb240d8622ccf8bb62ad2917391e44110936195cc70",
+    "after-park-fallow-meadow-three-meanders.png": "9ca00cfaa40e0a9109ec4364876c1185ff3233a9579fea5010d25da6093657fd"
+  },
+  "comparison": "Same camera and original geometry; only the three planted fallow meanders are toggled.",
+  "changedPixelsOverThreeRGB": {
+    "outer-path": 11606,
+    "fallow-eye-height": 30956,
+    "three-meanders": 19029
+  }
+}

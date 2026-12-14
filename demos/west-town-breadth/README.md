@@ -3374,3 +3374,8 @@ The conservatory frame, doorways and native meadow remain fixed.
 Add `&park-nursery-garden-rows` with `&park-conservatory`.
 Open raised furrows and dense cuttings fill the spare apron beside
 the glasshouse without moving original paths, doors, or ground.
+
+### Park fallow meadow
+Add `&park-fallow-meadow` with `&park-conservatory`. Three terrain-rooted
+meanders of wild oat and cream yarrow break up the broad empty outer
+meadow, with the rectangular nursery and original native route left clear.
