@@ -3354,3 +3354,8 @@ fir stems, ridge geometry and course remain fixed.
 Add `&northern-oval-overlooks` with `&north-course-sawtooth` for two
 timber and stone overlooks beyond the original north edge. The riding
 oval, timer, collision and native fir stems remain unchanged.
+
+### Layered East Road scree
+Add `&east-road-laminated-stone` for eroded limestone and lichen
+on the outer shoulders. The original road, curb triangles and playable
+clearance remain untouched.

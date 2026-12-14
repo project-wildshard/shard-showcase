@@ -1,0 +1,12 @@
+import * as T from 'three';
+import assert from 'node:assert/strict';
+import {terrain,verge} from '../east-gate-verge/terrain.mjs';
+import {buildEastRoadLaminatedStone} from './east-road-laminated-stone.mjs';
+const scene=new T.Scene(),parent=new T.Group();parent.rotation.y=-Math.PI/2;
+const outer=terrain(),edge=verge();outer.name='Clipped existing East road terrain';edge.name='Clipped existing East verge';
+parent.add(outer,edge);scene.add(parent);const road=outer.geometry,og=edge.geometry;
+const r=buildEastRoadLaminatedStone(scene);assert(r.receipt.rootedScreeForms>190);
+assert(outer.geometry===road&&edge.geometry!==og&&r.receipt.preservedCurbTriangles>=1500);
+for(const m of r.root.children)assert.equal(m.isInstancedMesh,true);
+r.toggle(false);assert(outer.geometry===road&&edge.geometry===og&&!r.root.visible);
+console.log(JSON.stringify(r.receipt));

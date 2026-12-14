@@ -1,0 +1,37 @@
+{
+  "geometry": {
+    "sceneryOnly": true,
+    "roadGroundUnchanged": true,
+    "preservedCurbTriangles": 1608,
+    "replacedScreeTriangles": 6520,
+    "rootedScreeForms": 218,
+    "drawBatches": 4,
+    "roadHalfWidth": 6.25,
+    "addedColliders": 0
+  },
+  "browser": {
+    "sceneryOnly": true,
+    "roadGroundUnchanged": true,
+    "preservedCurbTriangles": 1588,
+    "replacedScreeTriangles": 6520,
+    "rootedScreeForms": 218,
+    "drawBatches": 4,
+    "roadHalfWidth": 6.25,
+    "addedColliders": 0
+  },
+  "routeSamples": 1929,
+  "frames": {
+    "before-east-road-laminated-stone-east-way-arrival.png": "cd0d57e45b66ddb06c40a95dcde0fc2a7ee11c36a6a55a5c8d0a41d1a9981a82",
+    "after-east-road-laminated-stone-east-way-arrival.png": "d69c8d59397b9b6c61112d61cda498c13c71b3a6d6b34989353de2313f8df431",
+    "before-east-road-laminated-stone-weir-side-stones.png": "949888ceb6b5960e6af6c580ac26fde37013bca89df08b7aba34769d7202bb8e",
+    "after-east-road-laminated-stone-weir-side-stones.png": "ea945fece603f7517829280df013fc710daeb422e0d0e578202a4e724a4d80bc",
+    "before-east-road-laminated-stone-river-verge-wide.png": "76a04ce18880a11311cd6520e7ad4c420d6cd570de9148cbe8be9fd75ca08a2c",
+    "after-east-road-laminated-stone-river-verge-wide.png": "76f91eec00b7e28b9c4e6794f0dd9fdf20be58ab103384ee00999f82763ba751"
+  },
+  "comparison": "Same camera and original geometry; only the re-authored road-verge scree is toggled; original curbs and road ground remain.",
+  "changedPixelsOverThreeRGB": {
+    "east-way-arrival": 22762,
+    "weir-side-stones": 63804,
+    "river-verge-wide": 28763
+  }
+}
