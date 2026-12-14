@@ -1141,3 +1141,14 @@ bends, with no terrain replacement or scripted movement.
 node demos/infinite-frontier/cinder-fault-arch-test.mjs
 node demos/infinite-frontier/capture-cinder-fault-arch.mjs LOCAL_REVIEW_URL OUTPUT_DIR
 ```
+
+## Ashlight over the fault
+
+The Cinder Fault area has a local sky and distinct grazing warm light
+against cool ash and basalt. The test compares the same native player
+poses both at the arch approach and below the rim, with the previous
+regional light as a control.
+
+```sh
+node demos/infinite-frontier/capture-cinder-ashlight.mjs LOCAL_REVIEW_URL OUTPUT_DIR
+```
