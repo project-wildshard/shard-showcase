@@ -3324,3 +3324,8 @@ grade and screened against nearby course structures and path overlays.
 Add `&shardbreak-spill-aprons` beside `&cliff-cistern` for dark wet rock,
 textured spill flows, and translucent catch aprons beneath the two falls.
 The cliff and all original route surfaces are unchanged.
+
+### Braided Weir flume
+Add `&braided-weir-channel` with `&east-water-arch` for a wet limestone
+waterline and visible chalk ripples over the original 86 m water surface.
+The seven arches, original road clearance and signal hoods do not move.

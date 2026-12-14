@@ -1,0 +1,33 @@
+{
+  "geometry": {
+    "sceneryOnly": true,
+    "originalMeshLayoutUnchanged": true,
+    "changedSurfaces": 2,
+    "waterChannelLength": 86,
+    "originalWaterVertices": 1593,
+    "addedMeshes": 0
+  },
+  "browser": {
+    "sceneryOnly": true,
+    "originalMeshLayoutUnchanged": true,
+    "changedSurfaces": 2,
+    "waterChannelLength": 86,
+    "originalWaterVertices": 1593,
+    "addedMeshes": 0
+  },
+  "routeSamples": 1929,
+  "frames": {
+    "before-braided-weir-channel-arch-road-throat.png": "89eddc45240ec6fb6331a8a2d4dd747f764ea08fb20b9672c4d21c2804f68d0f",
+    "after-braided-weir-channel-arch-road-throat.png": "0e555a9bcf416090b4159812b0a38dde7de681f5723f986b1f073ff7c06262ae",
+    "before-braided-weir-channel-whole-weir.png": "fd99813cdb0af987a29850eb6a558dd8b053a1290ad85d48e8cdda2024c59739",
+    "after-braided-weir-channel-whole-weir.png": "9f080952796bf294d9ba6c9dd10e9e2385197176c21edfa34713862478b4d793",
+    "before-braided-weir-channel-water-course.png": "a421ea6e4fa39f33fa411091348b43159e56ec29ef813ad5e421dcca08fb9242",
+    "after-braided-weir-channel-water-course.png": "642ab6a7d8088e71871e520b83e6935cbe017bf86ede0615e9feb6489b45a4eb"
+  },
+  "comparison": "Same camera and original geometry; only the surface treatments on the original Braided Weir limestone and water mesh are toggled.",
+  "changedPixelsOverThreeRGB": {
+    "arch-road-throat": 71685,
+    "whole-weir": 55680,
+    "water-course": 44650
+  }
+}
