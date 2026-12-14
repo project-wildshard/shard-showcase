@@ -1,0 +1,170 @@
+{
+  "signed": 1929,
+  "missing": 0,
+  "gate": {
+    "originalPiersAndNativeGroundRetained": true,
+    "headroomOverOriginalLane": 5.627,
+    "nativeLaneBoundaries": [
+      -42,
+      -30
+    ],
+    "nativePierMarkers": [
+      {
+        "x": -42.812,
+        "z": -72.08,
+        "seatedPierHeight": 2.39,
+        "originalFloor": 0
+      },
+      {
+        "x": -29.224,
+        "z": -72.08,
+        "seatedPierHeight": 2.39,
+        "originalFloor": 0
+      }
+    ],
+    "modelledRoofScales": 400,
+    "spanMeters": 14.72,
+    "addedDrawCalls": 3,
+    "addedColliders": 0
+  },
+  "houses": {
+    "rows": [
+      {
+        "name": "Forage shelter",
+        "center": [
+          -55.7,
+          0,
+          -92.7
+        ],
+        "nativeFootprintRays": 49,
+        "closedBackStaves": 74,
+        "realRoofTiles": 324,
+        "clearOriginalHoofTrackMeters": 15.42
+      },
+      {
+        "name": "Tack and weather store",
+        "center": [
+          -21.1,
+          0,
+          -109.2
+        ],
+        "nativeFootprintRays": 49,
+        "closedBackStaves": 74,
+        "realRoofTiles": 324,
+        "clearOriginalHoofTrackMeters": 12.35
+      }
+    ],
+    "realShelters": 2,
+    "originalRoadAndTerrainRetained": true,
+    "pastureTrainingUnchanged": true,
+    "openSouthernWorkDoors": 2,
+    "realForageAndTackDisplays": true,
+    "addedColliders": 0,
+    "addedDrawBatches": 5
+  },
+  "windbreak": {
+    "matureTrees": 8,
+    "individuallyFoldedLeaves": 39424,
+    "grassStems": 2128,
+    "exactNativeFloorRays": 314,
+    "originalTrackClearance": 7.02,
+    "originalGroundAndRouteRetained": true,
+    "addedColliders": 0,
+    "drawBatches": 6,
+    "sites": [
+      [
+        {
+          "x": -57.2,
+          "z": -104.4,
+          "metres": 7.4,
+          "originalFloor": 0,
+          "roadGap": 15.2
+        },
+        {
+          "x": -53,
+          "z": -112.6,
+          "metres": 9.5,
+          "originalFloor": 0,
+          "roadGap": 11
+        },
+        {
+          "x": -58.5,
+          "z": -128.1,
+          "metres": 7.2,
+          "originalFloor": 0,
+          "roadGap": 13.09
+        },
+        {
+          "x": -52.2,
+          "z": -128.7,
+          "metres": 5.7,
+          "originalFloor": 0,
+          "roadGap": 7.02
+        }
+      ],
+      [
+        {
+          "x": -24.8,
+          "z": -88.5,
+          "metres": 7.8,
+          "originalFloor": 0,
+          "roadGap": 9.2
+        },
+        {
+          "x": -19,
+          "z": -94.3,
+          "metres": 9.4,
+          "originalFloor": 0,
+          "roadGap": 15
+        },
+        {
+          "x": -24.7,
+          "z": -124.2,
+          "metres": 8.8,
+          "originalFloor": 0,
+          "roadGap": 9.3
+        },
+        {
+          "x": -19,
+          "z": -129.3,
+          "metres": 6.6,
+          "originalFloor": 0,
+          "roadGap": 15
+        }
+      ]
+    ]
+  },
+  "purpose": "Five matched native engine views; signed pasture, original track, original training visuals and collider inputs unchanged.",
+  "photos": [
+    {
+      "view": "gate-to-pasture",
+      "changedPixelsOverSixRGB": 41503,
+      "beforeSHA256": "4ee6da37a6b1983f98be56470880ee2790acd337a184370f7a9a2bd097f15863",
+      "afterSHA256": "870ebf17e579e3e443df3deeb6e42ddea5ab4028a02a3d9052e79532d44bd095"
+    },
+    {
+      "view": "first-turn",
+      "changedPixelsOverSixRGB": 88056,
+      "beforeSHA256": "8c4603bc1066f26502329786ceb45c2296cc40a15a7322a3d8617895d1a988dd",
+      "afterSHA256": "64c3c4a4bb6a88a3c9f6e9d5aa286bf1a9871479e22bd2fb92d7ec4c0c292a1b"
+    },
+    {
+      "view": "far-side-of-forage",
+      "changedPixelsOverSixRGB": 37697,
+      "beforeSHA256": "87107b69f03f58c0e969828c423aa26e65cebcb76b87808e99b0cd3861f0c76a",
+      "afterSHA256": "8c6cee5c640c9aaf48c5ca0156e044ee73a625cac82c6175219e7f47671af282"
+    },
+    {
+      "view": "tack-and-far-hedge",
+      "changedPixelsOverSixRGB": 14458,
+      "beforeSHA256": "645f76f84c47ec36b4f59579df09cf8489bf538794f8849ad371f60ae277ea6d",
+      "afterSHA256": "93c8b45fadca5ab7b4cef95ab0cb18d554f04561d343853923b118bd7d8d3653"
+    },
+    {
+      "view": "north-return",
+      "changedPixelsOverSixRGB": 15522,
+      "beforeSHA256": "a21b9641c008a1cf54e7136b6d0ee5f7dbaa1a920ddc94d8184f0bcf5b46dac4",
+      "afterSHA256": "13ae2377e623dc860141205004d139355dfe3ad69ab7901b252a8435e3cd3e78"
+    }
+  ]
+}
