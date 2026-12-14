@@ -3260,3 +3260,8 @@ terrain vertices and all exact riding-course boundaries stay unchanged.
 Add `&west-tower-crown` for a slate cap, visible rafters and a more
 weathered structural palette on the West skyline. The native grapple
 tower, placement, route, teal cues and original pennant are unchanged.
+
+### Junction reservoir fabric
+Add `&junction-tank-fabric` for the original Junction tank shell with
+weathered copper, layered iron hoops and brass brackets that remain
+below the original roof crossing. Nothing on the playable deck moves.

@@ -1,0 +1,36 @@
+{
+  "geometry": {
+    "sceneryOnly": true,
+    "originalTankGeometry": true,
+    "cuesRetained": true,
+    "originalTop": 17.7,
+    "hoopSegments": 144,
+    "gussetPlates": 48,
+    "brassPins": 96,
+    "roofPathClearanceSamples": 1505
+  },
+  "browser": {
+    "sceneryOnly": true,
+    "originalTankGeometry": true,
+    "cuesRetained": true,
+    "originalTop": 17.7,
+    "hoopSegments": 144,
+    "gussetPlates": 48,
+    "brassPins": 96
+  },
+  "routeSamples": 1929,
+  "frames": {
+    "before-junction-tank-fabric-distant-landmark.png": "9eb9de4d3fcfcaf9fc811a8007a65ba97e52b3c2f15a6c96cbc8722273f6387e",
+    "after-junction-tank-fabric-distant-landmark.png": "f181b8d453e505ce0d29a022fbfc2ac371c4071f21fe48dd035134f2fc0f1c91",
+    "before-junction-tank-fabric-reservoir-arrival.png": "8b3cd1f55a62538d7f92a68b33e3fbc636b15b7749dad8ccba2f5ec9418bd53d",
+    "after-junction-tank-fabric-reservoir-arrival.png": "21dd22805b98291ed691425cfef25223c11340fb3999b51cc77761d36049cd22",
+    "before-junction-tank-fabric-roof-ring.png": "c44f8eb84f38802529e4ec7d5b744d10b51e12d4d6507aabd95566e8359267bd",
+    "after-junction-tank-fabric-roof-ring.png": "e4585005f5dfce6bd2e5bb8bfba4a00c9f3fd9bc9a455a135842c51689ac6a1c"
+  },
+  "comparison": "Same camera and original geometry; only the reservoir shell dressing and non-playable exterior detailing are toggled.",
+  "changedPixelsOverThreeRGB": {
+    "distant-landmark": 7939,
+    "reservoir-arrival": 54658,
+    "roof-ring": 89375
+  }
+}
