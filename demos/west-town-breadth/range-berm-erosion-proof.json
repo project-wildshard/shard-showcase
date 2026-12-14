@@ -1,0 +1,37 @@
+{
+  "geometry": {
+    "sceneryOnly": true,
+    "originalBermTriangles": 19200,
+    "originalGeometryUnchanged": true,
+    "nativeCollisionUnchanged": true,
+    "bermLength": 78,
+    "embeddedRockLedges": 159,
+    "addedColliders": 0,
+    "drawBatches": 1
+  },
+  "browser": {
+    "sceneryOnly": true,
+    "originalBermTriangles": 19200,
+    "originalGeometryUnchanged": true,
+    "nativeCollisionUnchanged": true,
+    "bermLength": 78,
+    "embeddedRockLedges": 159,
+    "addedColliders": 0,
+    "drawBatches": 1
+  },
+  "routeSamples": 1929,
+  "frames": {
+    "before-range-berm-erosion-berm-approach.png": "6508f915844b3eb6690b92dca24aae8e5d96a1aefec98af5ae52be8420f5e949",
+    "after-range-berm-erosion-berm-approach.png": "ba7155dec70bbb7c205cdae283cbf629062e912c4165183154021f2472afaa09",
+    "before-range-berm-erosion-ridge-at-road-height.png": "782e6b984af88de1b6ec1da4d35a7edf82788407c27015582d640d3b6e430fb3",
+    "after-range-berm-erosion-ridge-at-road-height.png": "f9f9d590c745c3874ea884d2e967deb93bcd8f397603d5b05696f5d72153dcf5",
+    "before-range-berm-erosion-ridge-and-yard.png": "f0f4a0e1618e6f6e3500992477677a6012611e7573dd3041280bd91d5058dba1",
+    "after-range-berm-erosion-ridge-and-yard.png": "ee98368865a22cefef2afbdb2d9cd833c7c789e1a72512a9064d746b3202533d"
+  },
+  "comparison": "Same camera and original geometry; only the range-berm-erosion layer is toggled.",
+  "changedPixelsOverThreeRGB": {
+    "berm-approach": 142849,
+    "ridge-at-road-height": 50603,
+    "ridge-and-yard": 34107
+  }
+}

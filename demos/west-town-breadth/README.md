@@ -3387,3 +3387,6 @@ width and all original collision meshes are unchanged.
 
 ### Range meadow islands
 Add `&range-meadow-islands`. Lay varied ground cover within the three original meadow islands. Keep walking stone and original routes unchanged.
+
+### Range berm erosion
+Add `&range-berm-erosion`. Expose weathered limestone along the existing 78 m berm without changing the original terrain or traversal.
