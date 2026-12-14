@@ -3384,3 +3384,6 @@ meadow, with the rectangular nursery and original native route left clear.
 Add `&park-conservatory-working-floor` with `&park-conservatory`. Offsets
 and stonework are sampled from the original native ground. The entrance
 width and all original collision meshes are unchanged.
+
+### Range meadow islands
+Add `&range-meadow-islands`. Lay varied ground cover within the three original meadow islands. Keep walking stone and original routes unchanged.

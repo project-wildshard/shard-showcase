@@ -1,0 +1,55 @@
+{
+  "geometry": {
+    "sceneryOnly": true,
+    "originalIslandsUnchanged": true,
+    "originalPathGeometryAndMaterialUnchanged": true,
+    "paintedNativeGroundSurfaces": 2,
+    "islandRootCounts": [
+      220,
+      100,
+      361
+    ],
+    "rootedSpeciesCounts": [
+      179,
+      398,
+      104
+    ],
+    "totalRootedClumps": 681,
+    "drawBatches": 3,
+    "addedColliders": 0
+  },
+  "browser": {
+    "sceneryOnly": true,
+    "originalIslandsUnchanged": true,
+    "originalPathGeometryAndMaterialUnchanged": true,
+    "paintedNativeGroundSurfaces": 2,
+    "islandRootCounts": [
+      220,
+      100,
+      361
+    ],
+    "rootedSpeciesCounts": [
+      179,
+      398,
+      104
+    ],
+    "totalRootedClumps": 681,
+    "drawBatches": 3,
+    "addedColliders": 0
+  },
+  "routeSamples": 1929,
+  "frames": {
+    "before-range-meadow-islands-path-through-islands.png": "bf58e63bd1dc2052b3378ba9c4e4d34738e8ae736606b82b4d6db358908fa5f3",
+    "after-range-meadow-islands-path-through-islands.png": "b242c8cdc6c66b31862a139f249be5009f0b558c8fcd451a433efd965f717728",
+    "before-range-meadow-islands-western-seat.png": "f67d1b3ca8806cd9922c44262e0b3e60bb35b032c69d61f3f611880fac4fcdab",
+    "after-range-meadow-islands-western-seat.png": "306ee8c7708c2e3ed0107f95c5ec2f22d996044eee7db4ff17926f5c8dd581e9",
+    "before-range-meadow-islands-three-island-reveal.png": "9482ef6f7e6baee01b9ce26902324853c5c41d721f32aa3c91511e636f7e2ba7",
+    "after-range-meadow-islands-three-island-reveal.png": "675607c37c57269244a56e4f8360e6f87d8bb6514cbbb22ac57e287c0d9dab20"
+  },
+  "comparison": "Same camera and original geometry; only the range-meadow-islands layer is toggled.",
+  "changedPixelsOverThreeRGB": {
+    "path-through-islands": 57885,
+    "western-seat": 218956,
+    "three-island-reveal": 71433
+  }
+}
