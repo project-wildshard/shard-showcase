@@ -1317,3 +1317,11 @@ A 114 m timber route runs off the western island into the channel. The tide shel
 ```sh
 node demos/infinite-frontier/capture-saltglass-trade-pier.mjs LOCAL_REVIEW_URL OUTPUT_DIR
 ```
+
+## Saltglass courier skiff
+
+Board from the west trade pier with F, steer and throttle across the live shallows, then moor at East Spit and continue on foot. The skiff waits at its last berth. This uses the ordinary hull, depth and throttle model, not transport between loading points.
+
+```sh
+node demos/infinite-frontier/capture-saltglass-skiff-crossing.mjs LOCAL_REVIEW_URL OUTPUT_DIR
+```
