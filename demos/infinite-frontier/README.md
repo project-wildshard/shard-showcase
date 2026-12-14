@@ -977,3 +977,16 @@ bank and sampled water below the player's feet.
 node demos/infinite-frontier/stillreed-causeway-test.mjs
 node demos/infinite-frontier/capture-stillreed-causeway.mjs LOCAL_REVIEW_URL OUTPUT_DIR
 ```
+
+## Soundings and shallows
+
+Stillreed water is shaded from a signed depth map sampled against
+the same terrain used for movement. Shoals catch brown-green sediment,
+shallow ripples and a waterline tint while the deeper channel stays
+cool. Two matched native views isolate the water shader from terrain,
+bridge, and camera changes.
+
+```sh
+node demos/infinite-frontier/stillreed-water-look-test.mjs
+node demos/infinite-frontier/capture-stillreed-soundings.mjs LOCAL_REVIEW_URL OUTPUT_DIR
+```
