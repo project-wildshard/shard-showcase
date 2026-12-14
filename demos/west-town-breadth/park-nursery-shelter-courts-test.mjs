@@ -1,0 +1,13 @@
+import assert from 'node:assert/strict';
+import * as T from 'three';
+import {buildParkConservatory} from './park-conservatory.mjs';
+import {buildParkNurseryShelterCourts} from './park-nursery-shelter-courts.mjs';
+const scene=new T.Scene(),b=new T.Group(),land=new T.Mesh(new T.PlaneGeometry(460,460),new T.MeshStandardMaterial());
+land.name='WIP_precinct_ground';land.rotateX(-Math.PI/2);b.add(land);scene.add(b);
+const floor=(x,z)=>.11*Math.sin((x+128)*.13+z*.14)+.055;
+buildParkConservatory({scene,floorY:floor,pathRay:(x,z)=>Math.abs(x+128.6)>5.325||z<93.849});
+const old=land.geometry,r=buildParkNurseryShelterCourts(scene,b,floor);
+assert(land.geometry===old&&r.receipt.originalRouteUnchanged&&r.receipt.additionColliders===0&&r.receipt.newNativeGroundedShelterCourts===2);
+assert(r.receipt.sites.every(x=>x.closestRouteCenter>4.12&&x.sculptedLeaves===176&&x.panels===256&&x.nativeGroundChecks>=16));
+r.toggle(false);assert(!r.root.visible);r.toggle(true);assert(r.root.visible);
+console.log(JSON.stringify(r.receipt));

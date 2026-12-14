@@ -59,3 +59,7 @@ cliff gallery roofs, and the lower side sun. Pass this URL with the
 additional flag `&shardbreak-fixed-proof-shadow` to
 `capture-shardbreak-side-lit-walk.mjs` for the reproducible route capture.
 The fixed shadow flag stays opt-in and does not change gameplay by default.
+
+Add `&park-nursery-shelter-courts` to compare the two new shade courts
+beyond the Park greenhouse. Their planters and roofs sit around the native
+route; they do not change the glass or block the original doorways.
