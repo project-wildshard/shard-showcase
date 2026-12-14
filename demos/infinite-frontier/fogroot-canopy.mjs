@@ -1,3 +1,4 @@
+import {rainwoodTrailDistance} from './rainwood-trail-math.mjs';
 import {needleCardBuilder,canopyCardMat} from './fogroot-needle-cards.mjs';
 import * as T from 'three';
 import {TILE,SEED,hash,noise,WATER,renderedHeight} from './world.mjs';
@@ -127,6 +128,7 @@ export function rootedFogroot(cx,cz,n,ring,ground=null){
   const X=cx*rows+i,Z=cz*rows+j,xx=hash(X,Z,SEED+1691),zz=hash(X,Z,SEED+1692);
   const x=(cx+(i+.11+xx*.78)/rows)*TILE,z=(cz+(j+.12+zz*.77)/rows)*TILE,g=at(x,z);
   if(fogrootStrength(x,z)<.045||g<WATER+12||g>144||forestPathAt(x,z)<9)continue;
+  if(rainwoodTrailDistance(x,z)<6.2)continue;
   const slope=Math.max(Math.abs(at(x+3,z)-g),Math.abs(at(x,z+3)-g)),p=fogrootStrength(x,z);
   const glade=noise(x*.009+32,z*.0091-76,SEED+1693);
   const cluster=p*(.70+.35*glade);

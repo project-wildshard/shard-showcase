@@ -1,3 +1,4 @@
+import {rainwoodTrailDistance} from './rainwood-trail-math.mjs';
 import {iceSurfaceCut} from './highfold-ice-route.mjs';
 import * as T from 'three';
 import {TILE,SEED,WATER,hash,noise,land,renderedHeight,NEAR} from './world.mjs';
@@ -21,6 +22,7 @@ export function coverGorgeChunk(cx,cz,n=NEAR,sample=null){
    texture=noise(x*.039,z*.039,SEED+109);
   if(y<WATER+.25)continue;
   if(iceSurfaceCut(x,z,y))continue;
+  if(rainwoodTrailDistance(x,z)<2.68)continue;
   if(slope>.46&&hash(a,b,SEED+973)>.88){
    if(Math.abs(y-seat.y)>.98&&slope>.83)continue;
    const c=scree[Math.floor(hash(a+9,b,SEED+982)*scree.length)],

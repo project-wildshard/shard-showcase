@@ -11,6 +11,8 @@ export const expeditions=[
  {id:'highfold-underpass',title:'Beneath Highfold',brief:'Find the way through the glacier rather than climbing over it.',goals:[
    {id:'highfold-through',name:'Walk through the Highfold Ice Gallery',hint:'The path begins at the snowy entrance and exits on the far side.',mark:mark('highfold-ice-gallery')},
   ]},
+ {id:'rainwood-contours',title:'Across Rainwood',brief:'Follow the contours from the suspended bridge to Fogroot.',
+  goals:[{id:'rainwood-trail-traversed',name:'Walk to Fogroot from the Threadbridge',hint:'Pick up the pale trail after the east bridge portal and follow the signs.',mark:mark('rainwood-threadbridge')}]},
  {id:'fen-and-rift',title:'Reeds and Stars',brief:'Follow the lifted gates and turning rings.',goals:[
    {id:'rookery-through',name:'Open and cross the Reedwater gate',hint:'Use the wheel on the boardwalk, then walk through the open gate.',mark:mark('reedwater-rookery')},
    {id:'meridian-aligned',name:'Align the rings at Sable Meridian',hint:'Enter the court and use the wheel beside the plinth.',mark:mark('sable-meridian')},

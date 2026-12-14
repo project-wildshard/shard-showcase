@@ -1,3 +1,4 @@
+import {rainwoodTrailDistance} from './rainwood-trail-math.mjs';
 import * as T from 'three';
 import {TILE,SEED,hash,noise,renderedHeight} from './world.mjs';
 import {fogrootStrength,forestPathAt} from './fogroot-field.mjs';
@@ -40,6 +41,7 @@ export function forestFloor(cx,cz,n,ring,ground=null){
   const J=cx*N+i,K=cz*N+j,z=(cz+(j+.10+.80*hash(J,K,SEED+1733))/N)*TILE,x=(cx+(i+.11+.78*hash(J,K,SEED+1735))/N)*TILE;
   const edge=forestPathAt(x,z),f=fogrootStrength(x,z),h=y(x,z);
   if(edge<3.9||h<12||f<.17)continue;
+  if(rainwoodTrailDistance(x,z)<2.87)continue;
   const slope=Math.max(Math.abs(y(x+.81,z)-h),Math.abs(y(x,z+.81)-h));
   if(slope>.49)continue;
   const r=hash(J,K,SEED+1741),t=noise(x*.017,z*.014,SEED+1745);

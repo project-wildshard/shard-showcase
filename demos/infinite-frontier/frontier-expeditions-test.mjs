@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import {expeditions,makeExpeditionLedger} from './frontier-expeditions.mjs';
-assert(expeditions.length===5&&expeditions.every(x=>x.goals.every(g=>g.mark&&g.mark.x&&g.mark.z)));
+assert(expeditions.length===6&&expeditions.every(x=>x.goals.every(g=>g.mark&&g.mark.x&&g.mark.z)));
 const q=makeExpeditionLedger({active:'salt-road',completed:['imposter']});
 assert.equal(q.state().completed.length,0);
 assert.equal(q.current().next.id,'bridgewatch-recorded');

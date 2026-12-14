@@ -1,3 +1,4 @@
+import {rainwoodTrailDistance} from './rainwood-trail-math.mjs';
 import {brasswaterField} from './brasswater-basin.mjs';
 import {continent} from './continental-field.mjs';
 import {regionalRelief} from "./regional-relief.mjs";
@@ -84,6 +85,7 @@ export function treeSeeds(cx,cz){
   const p=land(x,z),s=3.1+6.2*hash(X,Z,SEED+73);
   const grade=Math.hypot(height(x+3,z)-p.y,height(x,z+3)-p.y);
   if(!p.forest||p.y<WATER+3||grade>2.65||hash(X,Z,SEED+74)<.20)continue;
+  if(rainwoodTrailDistance(x,z)<5.2)continue;
   output.push({x,z,y:p.y,scale:s,kind:hash(X,Z,SEED+75)>.78?1:0,rot:hash(X,Z,SEED+76)*Math.PI*2});
  }
  return output;

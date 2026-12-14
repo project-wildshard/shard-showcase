@@ -490,3 +490,18 @@ the landing.
 node demos/infinite-frontier/rainwood-threadbridge-test.mjs
 node demos/infinite-frontier/capture-rainwood-threadbridge.mjs LOCAL_REVIEW_URL OUTPUT_DIR
 ```
+
+## Rainwood to Fogroot contour trail
+
+An 855 m signed foot route runs from the east bridge landing to
+Fogroot. Its eight legs follow the native terrain, generated from an
+A* grade search and retained as editable world-coordinate knots.
+Trail colour goes into the native terrain material; it is not a
+floating mesh, and there is no terrain-height or collision override.
+Plant placement leaves the walking strip clear. Use the expeditions
+ledger to track the start, then advance on foot through the trail.
+
+```sh
+node demos/infinite-frontier/rainwood-trail-test.mjs
+node demos/infinite-frontier/capture-rainwood-contour-trail.mjs LOCAL_REVIEW_URL OUTPUT_DIR
+```
