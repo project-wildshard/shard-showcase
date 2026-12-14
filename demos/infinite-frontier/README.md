@@ -1197,3 +1197,11 @@ Light snow follows the wind across the camera neighbourhood in the Skyrime regio
 ```sh
 node demos/infinite-frontier/capture-skyrime-wind-flurries.mjs LOCAL_REVIEW_URL OUTPUT_DIR
 ```
+
+## Morainelight Refuge
+
+A frost-roofed larch refuge sits beside the moraine trail. The front ramp and deck are physical, and the native test enters the amber-lit refuge entirely on foot.
+
+```sh
+node demos/infinite-frontier/capture-skyrime-refuge.mjs LOCAL_REVIEW_URL OUTPUT_DIR
+```
