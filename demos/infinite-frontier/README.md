@@ -1341,3 +1341,11 @@ The expedition journal tracks west-pier boarding, consecutive native travel acro
 ```sh
 node demos/infinite-frontier/capture-saltglass-transit-ledger.mjs LOCAL_REVIEW_URL OUTPUT_DIR
 ```
+
+## Saltglass mangrove belts
+
+Eighteen shoreline clusters contain 860 grounded red mangroves and 4,300 modelled roots. Detailed root fans and crowns stream in near the player; aerial survey retains silhouettes in the world. Ferry and trade-pier approaches are left clear.
+
+```sh
+node demos/infinite-frontier/capture-saltglass-mangrove-belt.mjs LOCAL_REVIEW_URL OUTPUT_DIR
+```
