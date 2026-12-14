@@ -622,3 +622,16 @@ surface are unchanged.
 ```sh
 node demos/infinite-frontier/skyshard-sun-facing-test.mjs
 ```
+
+## Ochre Fold caldera
+
+The Ochre province has a continuous basin carved into the native
+heightfield. The western rim, eroded notch and mineral catchwater
+frame one landform with more than 200 m of verified relief. Its exposed
+slope faces use dipping ochre and ash layers, with separate matte silt
+and mineral water in the basin.
+
+```sh
+node demos/infinite-frontier/ochre-fold-test.mjs
+node demos/infinite-frontier/capture-ochre-fold.mjs LOCAL_REVIEW_URL OUTPUT_DIR
+```

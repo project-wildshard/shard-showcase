@@ -1,3 +1,5 @@
+import {ochreFoldWeight,ochreFoldWestRim,ochreFoldEastNotch,ochreFoldBasin} from './ochre-fold-field.mjs';
+import {coatOchreFold} from './ochre-fold-material.mjs';
 import {caravanNearest,caravanLength,caravanStart} from './dune-caravan-route.mjs';
 import {coatDuneCaravan,buildDuneCaravan} from './dune-caravan-look.mjs';
 import {makeFrontierHorizon} from './frontier-horizon.mjs';
@@ -122,7 +124,7 @@ for(const [a,b] of [[ford.west-RAMP,ford.west],[ford.east,ford.east+RAMP]]){
 const material=new T.MeshStandardMaterial({vertexColors:true,roughness:.93});
 coatRainwoodTrail(terrainIcePortals(coatFrontierLithology(material,offset)));
 if(new URLSearchParams(location.search).get("sand")!=="legacy")coatDesertWind(material);
-coatDuneCaravan(material);
+coatDuneCaravan(material);coatOchreFold(material);
 const frost=new T.Color('#b5c0bd'),ochre=new T.Color('#a26e44'),moss=new T.Color('#3d694d');
 const macroTones=[['#737857','#575b62','#b8cad1'],['#bd8d50','#b1734c','#cca17c'],['#466346','#527556','#809379'],['#605c4d','#535056','#89817c']].map(a=>a.map(p=>new T.Color(p)));
 const lakeLoam=new T.Color('#526b44'),lakeSand=new T.Color('#9a8357'),lakeWet=new T.Color('#62634e');
@@ -217,6 +219,16 @@ const water=new T.Mesh(new T.PlaneGeometry(TILE*13,TILE*13).rotateX(-Math.PI/2),
   shade+=vec3(.35,.40,.26)*near*sparkle*.08+vec3(.55,.46,.25)*sun*.58;
   rgb=mix(rgb,shade,oasis);
  }
+ // Alkaline mineral pools take colour from the Ochre basin, not the open sea.
+ vec2 foldWater=(p-vec2(-1080.,19480.))/vec2(754.,1008.);
+ float foldPool=1.-smoothstep(.59,.91,length(foldWater));
+ if(foldPool>.001){
+  float ribbon=.5+.5*sin(p.y*.093+p.x*.186+clock*.65+a*.7);
+  float glimmer=smoothstep(.90,1.,ribbon)*.104;
+  vec3 shade=mix(vec3(.035,.212,.173),vec3(.107,.353,.268),stream*.38+.17*b);
+  shade=mix(shade,vec3(.42,.44,.36),f*.53)+vec3(.56,.61,.40)*glimmer;
+  rgb=mix(rgb,shade,foldPool*.90);
+ }
  float storm=.58*sin(p.x*.072+p.y*.094-clock*.94)+.27*sin(p.x*.193-p.y*.071+clock*1.23)+.15*sin(p.y*.64+p.x*.52-clock*1.9);
  if(coast>.005){
   vec2 uv=(p-vec2(6740.,5420.))/vec2(6680.,5480.);
@@ -279,6 +291,9 @@ const locationOptions=new URLSearchParams(location.search),lateCoast=locationOpt
 const mode=locationOptions.get('entry'),vista=mode==='wayfarer',crossing=mode==='bridge-west';
 const expeditions={
  ...outerEntry,
+ 'ochre-fold-rim':ochreFoldWestRim,
+ 'ochre-fold-notch':ochreFoldEastNotch,
+ 'ochre-fold-basin':ochreFoldBasin,
  "blackglass-pier":dockEntry,
  "cairn-watch":cairnVisit,
  "cairn-watch-vista":cairnVista,
@@ -396,7 +411,13 @@ function stream(force=false){
  scene.fog.color.set('#98afba').lerp(new T.Color('#a0b5a2'),fen*.61).lerp(new T.Color('#8f82a1'),golden*.63).lerp(new T.Color('#8ca99d'),undervine*.64);
  water.material.uniforms.fogColor.value.copy(scene.fog.color);
  if(coastal>.005&&!water.material.uniforms.soundings.value)water.material.uniforms.soundings.value=buildBlackglassSoundings();
- if(undervine>.18){
+ const ochreLight=ochreFoldWeight(state.x,state.z)>.52;
+ if(ochreLight){
+  sun.target.position.set(state.x-offset.x,state.y,state.z-offset.y);
+  scene.fog.density=.00040;
+  skyFill.color.set('#c3d3ee');skyFill.groundColor.set('#836153');skyFill.intensity=1.22;
+  sun.color.set('#ffcb96');sun.intensity=2.68;
+ }else if(undervine>.18){
   sun.target.position.set(state.x-offset.x,state.y,state.z-offset.y);
   scene.fog.density=.00070+.00062*undervine;
   skyFill.color.lerp(new T.Color('#c6d8d4'),undervine*.57);
@@ -429,7 +450,7 @@ function stream(force=false){
   scene.fog.density=.00066;
   sun.color.set('#ffe5b8');
  }
- sun.position.copy(sun.target.position).add(new T.Vector3(-322-55*golden,268-164*golden,-268+9*golden));
+ sun.position.copy(sun.target.position).add(ochreLight?new T.Vector3(-267,155,282):new T.Vector3(-322-55*golden,268-164*golden,-268+9*golden));
  if(!legacyWeather){
   weatherDirection.copy(sun.position).sub(sun.target.position);
   const r=skyRange<1350&&state.y>192?'Skyshard Reach':climate(state.x,state.z).name;

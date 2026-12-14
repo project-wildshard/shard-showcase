@@ -1,3 +1,4 @@
+import {ochreFoldWeight} from './ochre-fold-field.mjs';
 import {rainwoodTrailDistance} from './rainwood-trail-math.mjs';
 import {brasswaterField} from './brasswater-basin.mjs';
 import {continent} from './continental-field.mjs';
@@ -35,7 +36,7 @@ export function land(x,z){
  const saturation=desert?mix(macro?.moisture??moisture,.734,desert.w):macro?.moisture??moisture;
  const forest=d>width+15&&d<2100&&y<121&&moisture*.58+fb(x*.007,z*.007)*.42>.424;
  const canopy=macro&&macro.weight>.60?(y<154&&y>WATER+4&&saturation*.68+fb(x*.007,z*.007)*.32>.46+.23*macro.blend[1]):forest;
- return {y,d,forest:canopy&&!(desert?.w>.35),bank:width,moisture:saturation,ridge:belt,crag,macro,oasis:desert?.w??0,oasisShore:desert?.edge??3};
+ return {y,d,forest:canopy&&!(desert?.w>.35)&&ochreFoldWeight(x,z)<.63,bank:width,moisture:saturation,ridge:belt,crag,macro,oasis:desert?.w??0,oasisShore:desert?.edge??3};
 }
 export const height=(x,z)=>land(x,z).y;
 

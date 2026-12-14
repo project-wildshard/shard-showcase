@@ -1,3 +1,4 @@
+import {ochreFold} from './ochre-fold-field.mjs';
 import {thermalSurvey} from './whitecrown-thermal-field.mjs';
 import {skyshard} from './skyshard-reach-field.mjs';
 import {thread} from './rainwood-thread-route.mjs';
@@ -24,6 +25,7 @@ export const landmarks=[
  {id:'blackglass-rim',name:'The Sunken Teeth',...coastEntry['blackglass-rim']},
  {id:'whitecrown-thermals',name:'Whitecrown Steam Terraces',...thermalSurvey},
  {id:'whitecrown',name:'Whitecrown Uplands',x:180,z:-16640},
+ {id:'ochre-fold',name:'Ochre Fold Caldera',x:ochreFold.x,z:ochreFold.z},
  {id:'ochre',name:'Ochre Mesas',x:-385,z:17850},
  {id:'highfold',name:'Highfold Peaks',...outerEntry.highfold},
  {id:'highfold-ice-gallery',name:'Highfold Ice Gallery',x:iceGallery.x,z:iceGallery.z},
