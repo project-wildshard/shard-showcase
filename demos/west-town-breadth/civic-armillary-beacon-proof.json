@@ -1,0 +1,44 @@
+{
+  "scope": "Matched same-camera, same-runtime aesthetic preview; no deployed version.",
+  "geometry": {
+    "sceneryOnly": true,
+    "nativeLensVisible": true,
+    "originalLandmarkUnchanged": true,
+    "reversibleOriginalCrown": true,
+    "independentMetalRings": 4,
+    "directionalInlays": 48,
+    "drawBatches": 3,
+    "addedColliders": 0,
+    "widestDiameterMeters": 6.839
+  },
+  "browser": {
+    "sceneryOnly": true,
+    "nativeLensVisible": true,
+    "originalLandmarkUnchanged": true,
+    "reversibleOriginalCrown": true,
+    "independentMetalRings": 4,
+    "directionalInlays": 48,
+    "drawBatches": 3,
+    "addedColliders": 0,
+    "widestDiameterMeters": 6.839
+  },
+  "nativeRouteSamples": 1929,
+  "nativeSamplesChanged": false,
+  "frames": {
+    "beacon-from-civic-gate.png": {
+      "before": "a87647a4fc7879501de3950c305b272ba674843798d763a2928f5a013489d5b5",
+      "after": "190409407cc03f583890d5ada7e2bfe06d798a897424a3626851cf44c3e332a0",
+      "changedPixelsOverSixRGB": 10529
+    },
+    "eye-level-from-market.png": {
+      "before": "26d6d73e890571c20586729cf4e87a15d46899f7089400d819cacfa34b798ef0",
+      "after": "2609c9d133db8414948e644ffb6a76fe35d5e0d51fbe508ddeafdb9b4fe8c553",
+      "changedPixelsOverSixRGB": 3781
+    },
+    "oblique-crown-and-roofs.png": {
+      "before": "a9cc0b35e9af71e5a887b42574caa975872504ed0b05c0d0c14cd5230eb94ae3",
+      "after": "b3f15a136c2a0912263b0903afbd007b9910103b261b9efb2ee008eb00e92ef3",
+      "changedPixelsOverSixRGB": 10638
+    }
+  }
+}

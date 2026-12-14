@@ -3435,3 +3435,6 @@ Add `&basin-wide-weather-sky`. Nine coherent weather masses form an asymmetric c
 
 ### Waterkeepers’ glazed charts
 Add `&watercourt-keepers-ceramics`. Two inset hand-glazed charts sit on the existing fountain wall. A raycast grid seats each panel without covering the active fountain, doors, or waterway.
+
+### Civic armillary Beacon
+Add `&civic-armillary-beacon`. The open crown uses four nested bronze and patinated rings and curved mounting feet. The existing cyan lens, pole and fountain stay unchanged and the previous crown is restored during a matched comparison.

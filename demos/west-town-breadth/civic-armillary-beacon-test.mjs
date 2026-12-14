@@ -1,0 +1,12 @@
+import assert from 'node:assert/strict';
+import * as T from 'three';
+import {buildCivicArmillaryBeacon} from './civic-armillary-beacon.mjs';
+const s=new T.Scene(),base=new T.Group(),est=new T.Group();est.name='Market basin: bronze Beacon Dial';
+const lens=new T.Mesh(new T.BoxGeometry(.9,.7,.9));lens.position.set(-34,21.65,0);
+lens.name='22m_obelisk_source_landmark_3';base.add(lens);s.add(base,est);const g=lens.geometry;
+const a=buildCivicArmillaryBeacon(s,base),f=a.receipt;
+assert(f.nativeLensVisible&&f.originalLandmarkUnchanged&&f.sceneryOnly&&f.reversibleOriginalCrown);
+assert.equal(a.root.children.length,3);assert.equal(f.addedColliders,0);
+assert.equal(lens.geometry,g);assert.deepEqual(lens.position.toArray(),[-34,21.65,0]);assert.equal(f.independentMetalRings,4);
+assert(!est.visible);a.toggle(false);assert(est.visible);a.toggle(true);assert(!est.visible);
+assert(lens.visible);console.log(JSON.stringify(f));
