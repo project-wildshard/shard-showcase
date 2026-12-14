@@ -1,0 +1,21 @@
+import * as T from 'three';
+import assert from 'node:assert/strict';
+import {readFile} from 'node:fs/promises';
+import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
+globalThis.self=globalThis;
+const bytes=await readFile(process.argv[2]??new URL('../baseline/range-landscape-WIP.glb',import.meta.url));
+const {scene:base}=await new GLTFLoader().register(()=>({name:'native bridge',loadTexture:()=>Promise.resolve(new T.Texture())})).parseAsync(bytes.buffer.slice(bytes.byteOffset,bytes.byteOffset+bytes.byteLength),'');
+import {buildNorthCourseSawtooth} from './north-course-sawtooth.mjs';
+import {buildNorthRidgeLithology} from './north-ridge-lithology.mjs';
+const scene=new T.Scene();scene.add(base);
+buildNorthCourseSawtooth(scene,base);
+const before=new Map();
+scene.traverse(o=>{if(o.isMesh)before.set(o,[o.geometry,o.material,o.visible]);});
+const r=buildNorthRidgeLithology(scene);
+assert(r.receipt.oldRidgeTriangles>67000&&r.receipt.maxZ< -244.98);
+let changed=0;
+for(const [o,[g,m,v]] of before){assert(g===o.geometry&&v===o.visible);if(m!==o.material){changed++;assert(o.name.startsWith('Northern limestone fold'));}}
+assert.equal(changed,1);
+r.toggle(false);
+for(const [o,[g,m,v]] of before)assert(g===o.geometry&&m===o.material&&v===o.visible);
+console.log(JSON.stringify(r.receipt));

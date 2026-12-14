@@ -3285,3 +3285,8 @@ surface height, guardrails or hook cues move.
 Add `&west-reservoir-footslopes` with `&west-ridge-horizon` for a shaped
 valley toe beyond the original world edge. It joins the backdrop to the
 ground without changing the native terrain or traversal.
+
+### Northern limestone lithology
+Add `&north-ridge-lithology` with `&north-course-sawtooth` for
+continuous broken limestone and vegetated shelves on the northern ridge.
+The ridge silhouette, tree roots, and playable ground remain unchanged.

@@ -1,0 +1,33 @@
+{
+  "geometry": {
+    "sceneryOnly": true,
+    "nativeGroundUntouched": true,
+    "existingRidgePreserved": true,
+    "oldRidgeTriangles": 67728,
+    "maxZ": -244.99000549316406,
+    "addedMeshes": 0
+  },
+  "browser": {
+    "sceneryOnly": true,
+    "nativeGroundUntouched": true,
+    "existingRidgePreserved": true,
+    "oldRidgeTriangles": 67728,
+    "maxZ": -244.99000549316406,
+    "addedMeshes": 0
+  },
+  "routeSamples": 1929,
+  "frames": {
+    "before-north-ridge-lithology-outer-oval-face.png": "66864422ec61634723b46a4d80967c21c5192c0a3541536cda7853f72d78d59a",
+    "after-north-ridge-lithology-outer-oval-face.png": "2808ff82162c1bf7183686e6fc90365a2d3be8665d8f26c64ea50334575a5267",
+    "before-north-ridge-lithology-north-ridge-wide.png": "50200363f21c24fa0b4e281b81e1d1a7595e325f5a26b4ca46a65efd9a3f24ac",
+    "after-north-ridge-lithology-north-ridge-wide.png": "913c7b68817ef1cbe668909af1bc9f51745e7f9d4b9e2b1b4edee25cb68c66c2",
+    "before-north-ridge-lithology-pass-east-side.png": "f1d48c892116d6686188c5681fd59561a6d0f767935a8bc03b639d2dd0bc3816",
+    "after-north-ridge-lithology-pass-east-side.png": "fc5d260f7e7889ff509c46176d3659d1d966bce6ec5cffa0d450af5b191c522d"
+  },
+  "comparison": "Same camera and original geometry; only the ridge material beyond the original world boundary is toggled.",
+  "changedPixelsOverThreeRGB": {
+    "outer-oval-face": 244703,
+    "north-ridge-wide": 124289,
+    "pass-east-side": 295322
+  }
+}
