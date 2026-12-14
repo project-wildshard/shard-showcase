@@ -1,0 +1,133 @@
+{
+  "scope": "Native rock seats and matched browser images, no collision changes or release.",
+  "native": {
+    "sceneryOnly": true,
+    "originalCliffAndCisternUnchanged": true,
+    "originalRoadUnchanged": true,
+    "plantedCliffPockets": 168,
+    "crestTrees": 93,
+    "leafLobes": 2043,
+    "frustumCullableLeafTriangles": 1505488,
+    "branches": 1953,
+    "cliffBands": [
+      19,
+      13,
+      17,
+      16,
+      14,
+      19,
+      30,
+      18,
+      22
+    ],
+    "ridgeBands": [
+      15,
+      8,
+      12,
+      10,
+      12,
+      18,
+      18
+    ],
+    "addedColliders": 0,
+    "drawBatches": 24
+  },
+  "browser": {
+    "woodland": {
+      "sceneryOnly": true,
+      "originalCliffAndCisternUnchanged": true,
+      "originalRoadUnchanged": true,
+      "plantedCliffPockets": 168,
+      "crestTrees": 93,
+      "leafLobes": 2043,
+      "frustumCullableLeafTriangles": 1505488,
+      "branches": 1953,
+      "cliffBands": [
+        19,
+        13,
+        17,
+        16,
+        14,
+        19,
+        30,
+        18,
+        22
+      ],
+      "ridgeBands": [
+        15,
+        8,
+        12,
+        10,
+        12,
+        18,
+        18
+      ],
+      "addedColliders": 0,
+      "drawBatches": 24
+    },
+    "hamlet": {
+      "sceneryOnly": true,
+      "unchangedExistingRock": true,
+      "existingCisternUnchanged": true,
+      "buildings": [
+        {
+          "name": "Bell Loft",
+          "center": [
+            132.1,
+            45.72,
+            -33.5
+          ],
+          "supportSamples": 72,
+          "sectionRise": 3.34
+        },
+        {
+          "name": "Sluice Ledger House",
+          "center": [
+            140.2,
+            59.65,
+            -20.5
+          ],
+          "supportSamples": 72,
+          "sectionRise": 6.72
+        },
+        {
+          "name": "Gutter Hall",
+          "center": [
+            147.8,
+            56.88,
+            -12.1
+          ],
+          "supportSamples": 72,
+          "sectionRise": 5.88
+        },
+        {
+          "name": "South Watch Shelter",
+          "center": [
+            162.02,
+            68.32,
+            24.5
+          ],
+          "supportSamples": 72,
+          "sectionRise": 7.04
+        }
+      ],
+      "slateCount": 1472,
+      "masonry": 1411,
+      "exteriorWindowLightPanes": 24,
+      "cornices": 88,
+      "retainingStones": 100,
+      "addedColliders": 0,
+      "drawBatches": 6,
+      "triangles": 32112
+    },
+    "joined": 1929,
+    "missing": 0
+  },
+  "pixelsChangedOver5": {
+    "across-the-forge-yards": 87898,
+    "elevation-from-the-valley": 165052,
+    "from-the-stone-bridge": 229008,
+    "ridge-from-east-gate": 69090,
+    "weather-lofts-and-stairs": 164408
+  }
+}
