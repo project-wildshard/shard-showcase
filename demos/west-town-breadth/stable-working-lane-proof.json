@@ -1,0 +1,178 @@
+{
+  "scope": "Focused local North Stable browser scene, unchanged original hoof path. The more complete browser scene excludes four stones next to additional static obstacles. Nothing deployed.",
+  "native": {
+    "lane": {
+      "sceneryOnly": true,
+      "nativeTrackAndFencesUnchanged": true,
+      "seatProbes": 1715,
+      "hedgeClumps": 39,
+      "walls": [
+        {
+          "length": 9.9,
+          "stones": 54,
+          "copings": 14,
+          "centerX": -46.9,
+          "side": "west"
+        },
+        {
+          "length": 12.7,
+          "stones": 69,
+          "copings": 18,
+          "centerX": -50.25,
+          "side": "west"
+        },
+        {
+          "length": 8.9,
+          "stones": 27,
+          "copings": 7,
+          "centerX": -47.65,
+          "side": "west"
+        },
+        {
+          "length": 11.8,
+          "stones": 66,
+          "copings": 18,
+          "centerX": -27.15,
+          "side": "east"
+        },
+        {
+          "length": 15.7,
+          "stones": 81,
+          "copings": 22,
+          "centerX": -23.65,
+          "side": "east"
+        },
+        {
+          "length": 6,
+          "stones": 27,
+          "copings": 7,
+          "centerX": -25.95,
+          "side": "east"
+        }
+      ],
+      "wallStones": 410,
+      "batchCount": 3,
+      "addedColliders": 0
+    },
+    "verge": {
+      "sceneryOnly": true,
+      "originalFootingUnchanged": true,
+      "threeStableRouteSurfaces": true,
+      "terrainAndBermSurfaces": 3,
+      "sourceObjects": [
+        "WIP_precinct_ground",
+        "west pasture hollow",
+        "east pasture bend",
+        "Paddock_central_route",
+        "Stable_to_paddock_approach",
+        "Paddock_to_oval_chute_12m"
+      ],
+      "paintSpanMeters": 87,
+      "nativePathAxesRetained": true,
+      "addedDraws": 0,
+      "addedColliders": 0
+    },
+    "nativeTrack": {
+      "testedTrackMeters": 45.6,
+      "groundSamples": 549,
+      "range": [
+        0.05000000074505795,
+        0.059999998658895604
+      ],
+      "nativeFloorOnly": true
+    }
+  },
+  "browser": {
+    "stable": {
+      "lane": {
+        "sceneryOnly": true,
+        "nativeTrackAndFencesUnchanged": true,
+        "seatProbes": 1709,
+        "hedgeClumps": 39,
+        "walls": [
+          {
+            "length": 9.9,
+            "stones": 54,
+            "copings": 14,
+            "centerX": -46.9,
+            "side": "west"
+          },
+          {
+            "length": 12.7,
+            "stones": 69,
+            "copings": 18,
+            "centerX": -50.25,
+            "side": "west"
+          },
+          {
+            "length": 8.9,
+            "stones": 27,
+            "copings": 7,
+            "centerX": -47.65,
+            "side": "west"
+          },
+          {
+            "length": 11.8,
+            "stones": 66,
+            "copings": 18,
+            "centerX": -27.15,
+            "side": "east"
+          },
+          {
+            "length": 15.7,
+            "stones": 81,
+            "copings": 22,
+            "centerX": -23.65,
+            "side": "east"
+          },
+          {
+            "length": 6,
+            "stones": 24,
+            "copings": 6,
+            "centerX": -25.95,
+            "side": "east"
+          }
+        ],
+        "wallStones": 406,
+        "batchCount": 3,
+        "addedColliders": 0
+      },
+      "verge": {
+        "sceneryOnly": true,
+        "originalFootingUnchanged": true,
+        "threeStableRouteSurfaces": true,
+        "terrainAndBermSurfaces": 3,
+        "sourceObjects": [
+          "WIP_precinct_ground",
+          "west pasture hollow",
+          "east pasture bend",
+          "Paddock_central_route",
+          "Stable_to_paddock_approach",
+          "Paddock_to_oval_chute_12m"
+        ],
+        "paintSpanMeters": 87,
+        "nativePathAxesRetained": true,
+        "addedDraws": 0,
+        "addedColliders": 0
+      }
+    },
+    "track": {
+      "testedTrackMeters": 45.6,
+      "groundSamples": 549,
+      "range": [
+        0.05000000074505795,
+        0.059999998658895604
+      ],
+      "nativeFloorOnly": true
+    },
+    "joined": 1929,
+    "missing": 0
+  },
+  "pixelsChangedOver5": {
+    "courtyard-and-hoof-track": 144505,
+    "east-hedge-and-fence": 140036,
+    "from-town-toward-pastures": 166816,
+    "town-facing-track": 141881,
+    "west-field-gateway": 133096
+  }
+}

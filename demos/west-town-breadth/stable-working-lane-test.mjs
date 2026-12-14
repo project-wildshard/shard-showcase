@@ -1,0 +1,42 @@
+import assert from 'node:assert/strict';
+import * as T from 'three';
+import {readFile} from 'node:fs/promises';
+import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
+import {resolveWestJunctionPreset} from './west-junction-environment-preset.mjs';
+import {junctionPosition,planWestJunctionWalk} from './west-junction-approach-walk.mjs';
+import {buildWestJunctionApproachFabric} from './west-junction-approach-fabric.mjs';
+import {buildWestJunctionShelterbelt} from './west-junction-shelterbelt.mjs';
+import {buildWestJunctionPressureYards} from './west-junction-pressure-yards.mjs';
+import {buildJunctionLiftHeadhouse} from './junction-lift-headhouse.mjs';
+import {buildJunctionDeckBearings} from './junction-deck-bearings.mjs';
+import {buildJunctionBridgeTrusses} from './junction-bridge-trusses.mjs';
+import {buildWestJunctionSedges} from './west-junction-sedges.mjs';
+globalThis.self=globalThis;
+const p=await readFile(process.argv[2]??new URL('../baseline/range-landscape-WIP.glb',import.meta.url));
+const loader=new GLTFLoader().register(()=>({name:'native geometry',loadTexture:()=>Promise.resolve(new T.Texture())}));
+const base=(await loader.parseAsync(p.buffer.slice(p.byteOffset,p.byteOffset+p.byteLength),'')).scene;
+const scene=new T.Scene();scene.add(base);scene.updateMatrixWorld(true);
+const ray=new T.Raycaster(),down=new T.Vector3(0,-1,0),donors=[];
+base.traverse(o=>{if(o.isMesh)donors.push([o,new T.Box3().setFromObject(o)]);});
+function floor(x,z){
+ ray.set(new T.Vector3(x,.63,z),down);ray.far=1;
+ const pick=donors.filter(([,b])=>b.min.x<=x&&b.max.x>=x&&b.min.z<=z&&b.max.z>=z&&b.min.y<=.63&&b.max.y>=-.37).map(([o])=>o);
+ return ray.intersectObjects(pick,false)[0]?.point.y??null;
+}
+
+import {shapeStablePasture} from './stable-lane-and-pasture.mjs';
+import {buildStablePastureSightlines} from './stable-pasture-sightlines.mjs';
+import {buildStablePaddockGroundcloth} from './stable-paddock-groundcloth.mjs';
+import {buildStableShepherdLane} from './stable-shepherd-lane-stone-and-hedge.mjs';
+import {buildStableWorkingVergeFabric} from './stable-working-verge-fabric.mjs';
+import {verifyStableTrack} from './stable-breadth-preset.mjs';
+shapeStablePasture({scene,base,floorY:floor});buildStablePaddockGroundcloth(scene,base);buildStablePastureSightlines(scene,base,floor);
+const n0=verifyStableTrack(floor);
+const lane=buildStableShepherdLane(scene,base,floor),verge=buildStableWorkingVergeFabric(scene,base);
+const n1=verifyStableTrack(floor);
+assert.deepEqual(n0,n1);
+assert(lane.receipt.walls.length===6&&lane.receipt.wallStones>=360&&lane.receipt.addedColliders===0);
+assert.equal(verge.receipt.sourceObjects.length,6);assert(verge.receipt.nativePathAxesRetained);
+lane.toggle(false);verge.toggle(false);assert(!lane.root.visible);
+lane.toggle(true);verge.toggle(true);assert(lane.root.visible);
+console.log(JSON.stringify({lane:lane.receipt,verge:verge.receipt,nativeTrack:n1},null,2));
