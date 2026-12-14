@@ -1293,3 +1293,11 @@ Track an expedition or set a waypoint in the Atlas, raise the survey sail, then 
 ```sh
 node demos/infinite-frontier/capture-frontier-crosswind-cruise.mjs LOCAL_REVIEW_URL OUTPUT_DIR
 ```
+
+## Ivory Gorge tributaries
+
+Two asymmetric gullies break the long, regular walls. The measured cuts are 46 m and 58 m below their flanks. Strata split through mottled rock and shaded clefts; the exact dry centerline and high rim trail are unchanged.
+
+```sh
+node demos/infinite-frontier/capture-ivory-gorge-tributaries.mjs LOCAL_REVIEW_URL OUTPUT_DIR
+```

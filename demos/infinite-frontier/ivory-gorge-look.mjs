@@ -17,19 +17,24 @@ export function coatIvoryGorge(m){
      float veins=.45*fBm(vec2(pq.y*.014+ip.y*.13,pq.x*.054));
      float beds=ip.y*.115+.095*sin(pq.y*.019)+veins;
      float clay=1.-smoothstep(.045,.159,abs(fract(beds)-.38));
+     float broken=lsN(vec2(pq.y*.081+pq.x*.037,ip.y*.111));
+     float slab=fBm(vec2(pq.y*.027+ip.y*.015,pq.x*.016-ip.y*.014));
      float carved=lsN(vec2(pq.y*.12+pq.x*.017,ip.y*.065));
+     float faces=smoothstep(.31,.71,slab)*smoothstep(.24,.64,broken);
+     float gullies=1.-smoothstep(.11,.32,abs(broken-.23));
      float grains=fBm(pq*.084);
      vec3 ivory=mix(vec3(.35,.264,.177),vec3(.73,.652,.475),carved*.42+grains*.53);
      vec3 ocher=mix(vec3(.282,.111,.046),vec3(.43,.24,.145),carved);
-     vec3 shell=mix(ivory,ocher,clay*.63);
+     vec3 shell=mix(ivory,ocher,clay*(.29+.39*faces));
+     shell=mix(shell,vec3(.298,.263,.221),gullies*cliff*.29);
      float drift=sin(pq.y*.73+pq.x*.32+fBm(pq*.041)*1.8);
      float range=1.-smoothstep(.034,.128,length(fwidth(pq)));
-     vec3 floorShade=mix(vec3(.235,.181,.108),vec3(.374,.306,.196),grains)*(1.+range*drift*.065);
+     vec3 floorShade=mix(vec3(.206,.153,.093),vec3(.414,.326,.196),.50*grains+.50*slab)*(1.+range*drift*.045);
      diffuseColor.rgb=mix(diffuseColor.rgb,mix(floorShade,shell,cliff),bank*edge*.97);
      roughnessFactor=mix(roughnessFactor,.91-.10*clay*cliff,bank*edge*.78);
     }
    }
   `);
  };
- m.customProgramCacheKey=()=>cache()+':ivory-gorge-dolomite-1';
+ m.customProgramCacheKey=()=>cache()+':ivory-gorge-dolomite-2';
 }

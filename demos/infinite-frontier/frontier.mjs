@@ -3,7 +3,7 @@ import {observatory,ivoryObservatoryClear,buildIvoryObservatory} from './ivory-r
 import {ivoryGorgeRimPath,ivoryRimEntry,ivoryRimTracker} from './ivory-gorge-rim-path.mjs';
 import {buildIvoryRimMarks} from './ivory-gorge-rim-marks.mjs';
 import {coatIvoryGorge} from './ivory-gorge-look.mjs';
-import {ivoryGorgeEntry} from './ivory-gorge-field.mjs';
+import {ivoryGorgeEntry,ivoryGorgeSeat} from './ivory-gorge-field.mjs';
 import {buildCinderKilnQuarter,cinderKilnsClear} from './cinder-kiln-quarter.mjs';
 import {stillreedBankRoute,stillreedBankEntry} from './stillreed-bank-route.mjs';
 import {makeStillreedBankRoute} from './stillreed-bank-route-look.mjs';
@@ -437,6 +437,8 @@ const expeditions={
  'ivory-sun-rooms':mode==='ivory-sun-rooms'?{x:observatory.x-33,z:observatory.z-10.3,yaw:Math.PI*.50,pitch:.037}:null,
  'ivory-gorge-rim':mode==='ivory-gorge-rim'?ivoryRimEntry():null,
  'ivory-gorge':mode==='ivory-gorge'?ivoryGorgeEntry():null,
+ 'ivory-west-tributary':mode==='ivory-west-tributary'?{...ivoryGorgeSeat(-490,19),yaw:-.54,pitch:.15}:null,
+ 'ivory-east-tributary':mode==='ivory-east-tributary'?{...ivoryGorgeSeat(280,-17),yaw:.67,pitch:.17}:null,
  'cinder-kiln-arcade':mode==='cinder-kiln-arcade'?{...cinderBasinSeat(0,23),yaw:3.0348937023616234,pitch:.078}:null,
  'cinder-market':mode==='cinder-market'?marketEntry('approach','cinder'):null,
  'frontier-exchange':mode==='frontier-exchange'?marketEntry():null,
