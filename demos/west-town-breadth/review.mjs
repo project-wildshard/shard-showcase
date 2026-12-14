@@ -1,3 +1,4 @@
+import {buildHoverStoneRidingBowl} from "./hover-stone-riding-bowl.mjs";
 import {buildHoverSouthTerrainBelt} from "./hover-south-terrain-belt.mjs";
 import {buildHoverWestCoppiceHorizon} from "./hover-west-coppice-horizon.mjs";
 import {buildRangeSpringCourtApproach} from "./range-spring-court-approach.mjs";
@@ -2422,6 +2423,16 @@ if(hoverSouthTerraceBelt)window.hoverSouthLandscapeReview=(seat,on)=>{
   overlook:[[-177.69,19.85,175.63],[-214.7,5.79,239.98],69]};
  const q=cameras[seat];if(!q)throw Error("Unknown southern course camera");
  return {...wardView(seat,q[0],q[1],q[2]),belt:hoverSouthTerraceBelt.receipt};
+};
+const ridingStoneBowl=hoverSouthTerraceBelt&&opt.has("hover-stone-riding-bowl")?buildHoverStoneRidingBowl(base):null;
+if(ridingStoneBowl)window.ridingStoneBowlReview=(seat,on)=>{
+ ridingStoneBowl.toggle(on);
+ const cams={rails:[[-181.6,2.11,192.14],[-211.8,1.93,216.2],62],
+  perimeter:[[-196.8,2.12,216.1],[-216.3,2.84,215.62],63],
+  bowlSide:[[-230.4,2.83,209.32],[-211.7,2.60,216.1],66],
+  overlook:[[-192.7,15.24,195.42],[-212.3,1.35,215.52],69]};
+ const q=cams[seat];if(!q)throw Error("Unknown riding bowl camera");
+ return {...wardView(seat,q[0],q[1],q[2]),nativeBowl:ridingStoneBowl.receipt};
 };
 const rangeBermCrownWoods=rangeWaterlineWalk&&opt.has("range-berm-crown-woods")?
  buildRangeBermCrownWoods(scene,base):null;

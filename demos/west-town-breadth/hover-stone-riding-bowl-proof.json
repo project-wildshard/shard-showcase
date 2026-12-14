@@ -1,0 +1,196 @@
+{
+  "poses": [
+    {
+      "seat": "rails",
+      "on": false,
+      "r": {
+        "key": "rails",
+        "draws": 54,
+        "triangles": 938980,
+        "nativeBowl": {
+          "nativeBowlDiameter": 24,
+          "nativeLipHeight": 3.5,
+          "originalCentre": [
+            -212,
+            216
+          ],
+          "bowlMaterialSlots": 4,
+          "apronFinishUsesExistingYard": true,
+          "originalCollisionShapePreserved": true,
+          "originalRailsUntouched": true,
+          "addedColliders": 0,
+          "materialEvidenceOnly": true
+        }
+      }
+    },
+    {
+      "seat": "rails",
+      "on": true,
+      "r": {
+        "key": "rails",
+        "draws": 54,
+        "triangles": 938980,
+        "nativeBowl": {
+          "nativeBowlDiameter": 24,
+          "nativeLipHeight": 3.5,
+          "originalCentre": [
+            -212,
+            216
+          ],
+          "bowlMaterialSlots": 4,
+          "apronFinishUsesExistingYard": true,
+          "originalCollisionShapePreserved": true,
+          "originalRailsUntouched": true,
+          "addedColliders": 0,
+          "materialEvidenceOnly": true
+        }
+      }
+    },
+    {
+      "seat": "perimeter",
+      "on": false,
+      "r": {
+        "key": "perimeter",
+        "draws": 39,
+        "triangles": 924426,
+        "nativeBowl": {
+          "nativeBowlDiameter": 24,
+          "nativeLipHeight": 3.5,
+          "originalCentre": [
+            -212,
+            216
+          ],
+          "bowlMaterialSlots": 4,
+          "apronFinishUsesExistingYard": true,
+          "originalCollisionShapePreserved": true,
+          "originalRailsUntouched": true,
+          "addedColliders": 0,
+          "materialEvidenceOnly": true
+        }
+      }
+    },
+    {
+      "seat": "perimeter",
+      "on": true,
+      "r": {
+        "key": "perimeter",
+        "draws": 39,
+        "triangles": 924426,
+        "nativeBowl": {
+          "nativeBowlDiameter": 24,
+          "nativeLipHeight": 3.5,
+          "originalCentre": [
+            -212,
+            216
+          ],
+          "bowlMaterialSlots": 4,
+          "apronFinishUsesExistingYard": true,
+          "originalCollisionShapePreserved": true,
+          "originalRailsUntouched": true,
+          "addedColliders": 0,
+          "materialEvidenceOnly": true
+        }
+      }
+    },
+    {
+      "seat": "bowlSide",
+      "on": false,
+      "r": {
+        "key": "bowlSide",
+        "draws": 242,
+        "triangles": 1792730,
+        "nativeBowl": {
+          "nativeBowlDiameter": 24,
+          "nativeLipHeight": 3.5,
+          "originalCentre": [
+            -212,
+            216
+          ],
+          "bowlMaterialSlots": 4,
+          "apronFinishUsesExistingYard": true,
+          "originalCollisionShapePreserved": true,
+          "originalRailsUntouched": true,
+          "addedColliders": 0,
+          "materialEvidenceOnly": true
+        }
+      }
+    },
+    {
+      "seat": "bowlSide",
+      "on": true,
+      "r": {
+        "key": "bowlSide",
+        "draws": 242,
+        "triangles": 1792730,
+        "nativeBowl": {
+          "nativeBowlDiameter": 24,
+          "nativeLipHeight": 3.5,
+          "originalCentre": [
+            -212,
+            216
+          ],
+          "bowlMaterialSlots": 4,
+          "apronFinishUsesExistingYard": true,
+          "originalCollisionShapePreserved": true,
+          "originalRailsUntouched": true,
+          "addedColliders": 0,
+          "materialEvidenceOnly": true
+        }
+      }
+    },
+    {
+      "seat": "overlook",
+      "on": false,
+      "r": {
+        "key": "overlook",
+        "draws": 50,
+        "triangles": 928198,
+        "nativeBowl": {
+          "nativeBowlDiameter": 24,
+          "nativeLipHeight": 3.5,
+          "originalCentre": [
+            -212,
+            216
+          ],
+          "bowlMaterialSlots": 4,
+          "apronFinishUsesExistingYard": true,
+          "originalCollisionShapePreserved": true,
+          "originalRailsUntouched": true,
+          "addedColliders": 0,
+          "materialEvidenceOnly": true
+        }
+      }
+    },
+    {
+      "seat": "overlook",
+      "on": true,
+      "r": {
+        "key": "overlook",
+        "draws": 50,
+        "triangles": 928198,
+        "nativeBowl": {
+          "nativeBowlDiameter": 24,
+          "nativeLipHeight": 3.5,
+          "originalCentre": [
+            -212,
+            216
+          ],
+          "bowlMaterialSlots": 4,
+          "apronFinishUsesExistingYard": true,
+          "originalCollisionShapePreserved": true,
+          "originalRailsUntouched": true,
+          "addedColliders": 0,
+          "materialEvidenceOnly": true
+        }
+      }
+    }
+  ],
+  "errors": [],
+  "sceneryOnly": true,
+  "abPixelsOver8RGB": {
+    "rails": 13826,
+    "perimeter": 277291,
+    "bowlSide": 167925,
+    "overlook": 68649
+  }
+}
