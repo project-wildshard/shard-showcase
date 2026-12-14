@@ -1,0 +1,99 @@
+{
+  "route": {
+    "nativePrologueMeters": 33.34,
+    "totalCameraMeters": 120.57,
+    "floorSamples": 765,
+    "clearanceRays": 4560,
+    "nativeSeamDifference": 0,
+    "largestGradeStep": 0.082,
+    "retainedEastRail": 87.23,
+    "scenicCameraOnly": true,
+    "geometryAndCollidersChanged": false
+  },
+  "shelters": {
+    "houses": [
+      {
+        "name": "North survey shelter",
+        "x": 19.1,
+        "z": -6.8,
+        "height": 3.52,
+        "footprints": [
+          [
+            16.438,
+            -0.03,
+            -7.8
+          ],
+          [
+            21.762,
+            -0.029,
+            -7.8
+          ],
+          [
+            16.438,
+            -0.014,
+            -5.8
+          ],
+          [
+            21.762,
+            -0.014,
+            -5.8
+          ]
+        ]
+      },
+      {
+        "name": "South rain and cargo house",
+        "x": 26.4,
+        "z": 8.85,
+        "height": 3.96,
+        "footprints": [
+          [
+            23.421,
+            0.063,
+            7.765
+          ],
+          [
+            29.379,
+            0.078,
+            7.765
+          ],
+          [
+            23.421,
+            0.376,
+            9.935
+          ],
+          [
+            29.379,
+            0.411,
+            9.935
+          ]
+        ]
+      }
+    ],
+    "seatedLegs": 8,
+    "footprintProbes": 16,
+    "roofPieces": 244,
+    "minOriginalRoadSetback": 6.52,
+    "originalRouteUnchanged": true,
+    "addedCollision": 0
+  },
+  "matchedNativeViews": {
+    "viewport": [
+      760,
+      428
+    ],
+    "pairs": 6,
+    "changedPixelsOver8": [
+      13144,
+      17003,
+      13822,
+      21291,
+      34173,
+      9966
+    ],
+    "selected": [
+      3,
+      4
+    ],
+    "consoleErrors": 0
+  }
+}

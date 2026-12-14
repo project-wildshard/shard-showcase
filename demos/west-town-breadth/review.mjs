@@ -1,3 +1,4 @@
+import {buildEastGateRainhouses} from "./east-gate-caravan-rainhouses.mjs";
 import {planCivicEastApproach} from "./civic-east-approach.mjs";
 import {buildParkSouthWatershed} from "./park-southern-watershed-reveal.mjs";
 import {buildParkMeadowShoulders} from "./park-threshold-meadow-shoulders.mjs";
@@ -2053,6 +2054,14 @@ const civicEastApproach=shardbreakRoadReveal&&opt.has("civic-east-approach")?pla
 if(civicEastApproach)window.civicEastApproachReview=t=>{
  const frame=civicEastApproach.shot(t);
  return {...frame,...wardView(frame.chapter,frame.eye,frame.aim,frame.fov),route:civicEastApproach.receipt};
+};
+const eastGateRainhouses=civicEastApproach&&opt.has("east-gate-rainhouses")?
+ buildEastGateRainhouses(scene,eastProof.floorEast,civicEastApproach.receipt):null;
+if(eastGateRainhouses)window.eastGateRainhousesReview=(t,on)=>{
+ eastGateRainhouses.toggle(on);
+ shardbreakWideLight?.invalidate();
+ const frame=window.civicEastApproachReview(t);
+ return {...frame,rainhouses:eastGateRainhouses.receipt};
 };
 if(shardbreakRidgeHamlet&&opt.has("shardbreak-wide-composition-light")){
  shardbreakWideLight=buildShardbreakWideCompositionLight(scene,sun,renderer,{

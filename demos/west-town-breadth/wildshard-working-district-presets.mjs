@@ -20,7 +20,8 @@ const range=[
 const games=['arrival-play','watercourt-play','review-controls','animate-ward'];
 export function resolveWildshardWorkingDistricts(search){
  const o=new URLSearchParams(search),choice=o.get('preset');
- if(choice==='civic-east-to-shardbreak'){
+ if(choice==='civic-east-to-shardbreak'||choice==='east-gate-rainhouses'){
+  if(choice==='east-gate-rainhouses')o.set('east-gate-rainhouses','');
   o.set('preset','shardbreak-copper-morning');
   o.set('civic-east-approach','');
   return resolveWildshardWorkingDistricts(o);

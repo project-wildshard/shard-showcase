@@ -1,0 +1,16 @@
+import assert from 'node:assert/strict';
+import * as T from 'three';
+import {terrain} from '../east-gate-verge/terrain.mjs';
+import {makeEastTerrainProbe} from './east-terrain-probe.mjs';
+import {buildEastGateRainhouses} from './east-gate-caravan-rainhouses.mjs';
+const s=new T.Scene(),east=terrain();east.rotation.y=-Math.PI/2;s.add(east);
+east.name='Clipped existing East road terrain';
+const floor=makeEastTerrainProbe(east,[3,105,-49,49]);
+const l=buildEastGateRainhouses(s,(x,z)=>floor(x,z,.65,1.2),{nativePrologueMeters:33.34});
+assert.equal(l.receipt.houses.length,2);
+assert.equal(l.receipt.seatedLegs,8);
+assert(l.receipt.roofPieces>230&&l.receipt.footprintProbes>=16&&l.receipt.minOriginalRoadSetback>=4.15);
+assert(l.receipt.originalRouteUnchanged&&!l.receipt.addedCollision);
+l.toggle(false);assert(!l.root.visible);
+assert.throws(()=>buildEastGateRainhouses(new T.Scene(),()=>null,{nativePrologueMeters:33.34}),/No East Gate/);
+console.log(JSON.stringify(l.receipt));
