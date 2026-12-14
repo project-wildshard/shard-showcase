@@ -476,3 +476,17 @@ in-engine look at the editable model.
 node demos/infinite-frontier/frontier-surveyor-test.mjs
 node demos/infinite-frontier/capture-frontier-surveyor.mjs LOCAL_REVIEW_URL OUTPUT_DIR
 ```
+
+## Rainwood Threadbridge
+
+A 128 m cedar-and-ironwood suspension crossing spans the Rainwood river
+gorge. The ropes, deck, collision floor and edge restraints share one
+time-varying sag model. Walk through from the west with
+`?entry=rainwood-thread`; use `?entry=rainwood-thread-lookout` for a
+static look down toward the original cascade. The trailhead is east of
+the landing.
+
+```sh
+node demos/infinite-frontier/rainwood-threadbridge-test.mjs
+node demos/infinite-frontier/capture-rainwood-threadbridge.mjs LOCAL_REVIEW_URL OUTPUT_DIR
+```

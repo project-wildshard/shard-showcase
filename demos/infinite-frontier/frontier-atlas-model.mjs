@@ -1,3 +1,4 @@
+import {thread} from './rainwood-thread-route.mjs';
 import {springPosition} from './brasswater-spring-route.mjs';
 import {brasswater} from './brasswater-basin.mjs';
 import {windGarden} from './coralglass-lift-route.mjs';
@@ -13,6 +14,7 @@ export const landmarks=[
  {id:'wayfarer',name:'Wayfarer Arches',x:-40,z:-360},
  {id:'bridgewatch',name:'Bridgewatch Hollow',x:-208,z:-320},
  {id:'rainwood',name:'Rainwood Cascades',x:214,z:3270},
+ {id:'rainwood-threadbridge',name:'Rainwood Threadbridge',x:thread.west,z:thread.z},
  {id:'blackglass',name:'Blackglass Signal',x:9912,z:8100},
  {id:'blackglass-harbor',name:'Blackglass Quay',x:10120,z:8201},
  {id:'cairn-watch',name:'Cairn Watch Landing',...cairnWatchOrigin},
