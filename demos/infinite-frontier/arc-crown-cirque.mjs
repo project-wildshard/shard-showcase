@@ -44,3 +44,8 @@ export function crownReviewSeat(){
  const to=crownSeat(-.76,-.70);
  return {...crownShoulder,yaw:Math.atan2(to.x-crownShoulder.x,to.z-crownShoulder.z),pitch:-.057};
 }
+export const crownNorthRim={id:'arc-crown-north-rim',name:'Crown Cirque · North Lip',...crownSeat(.017,1.019)};
+export function crownNorthLook(){
+ const b=crownSeat(.018,.29);
+ return {...crownNorthRim,yaw:Math.atan2(b.x-crownNorthRim.x,b.z-crownNorthRim.z),pitch:-.153};
+}

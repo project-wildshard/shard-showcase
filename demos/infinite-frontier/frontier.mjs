@@ -1,6 +1,6 @@
 import {buildCrownFaultOrgan,crownFaultClear,crownOrganNear} from './arc-crown-fault-organ.mjs';
 import {buildCrownRimTrail,crownTrailVisible} from './arc-crown-rim-trail-look.mjs';
-import {crownLocal,crownReviewSeat} from './arc-crown-cirque.mjs';
+import {crownLocal,crownNorthLook,crownReviewSeat} from './arc-crown-cirque.mjs';
 import {makeFrontierSoundscape} from './frontier-soundscape.mjs';
 import {buildGlassReedBanks,glassReedBankNear,glassReedBankReviewSeat} from './glasscoil-reed-banks.mjs';
 import {buildGlassShoreBeacons,glassShoreNear} from './glasscoil-shore-beacons.mjs';
@@ -492,6 +492,7 @@ const expeditions={
  'cinderway':mode==='cinderway'?cinderwayEntry():null,
  'arc-windgate':mode==='arc-windgate'?windGateSeat():null,
  'arc-crown-cirque':mode==='arc-crown-cirque'?crownReviewSeat():null,
+ 'arc-crown-north-rim':mode==='arc-crown-north-rim'?crownNorthLook():null,
  'arc-ashwind':mode==='arc-ashwind'?ashwindRouteSeat():null,
  'arc-survey-sill':mode==='arc-survey-sill'?sillReviewSeat():null,
  'glasscoil-shelf-water':mode==='glasscoil-shelf-water'?glassCoilWetStart:null,

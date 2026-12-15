@@ -1817,3 +1817,11 @@ The fault exposures use shared elevations for subtle iron seams, accumulated ash
 ```sh
 node demos/infinite-frontier/capture-native-local-w878.mjs LOCAL_REVIEW_URL OUTPUT_DIR
 ```
+
+## Crown North Lip
+
+The Atlas now marks a high foothold on the north side of the broken volcano. This separate viewpoint looks down into the full collapse, without moving or resizing the terrain.
+
+```sh
+node demos/infinite-frontier/capture-native-local-w879.mjs LOCAL_REVIEW_URL OUTPUT_DIR
+```
