@@ -1,3 +1,4 @@
+import {finishArcMasonry} from './arc-worked-stone.mjs';
 import {buildSillNeedlefield} from './arc-sill-needlefield.mjs';
 import {SILL_U as U,SILL_V as V,SILL_SITE as site,sillMapPin} from './arc-vault-sill-site.mjs';
 export {sillMapPin};
@@ -67,7 +68,7 @@ export function buildVaultSill(){
   face(p(a,t,w),p(b,t,w),p(b,t1,w-.11),p(a,t1,w-.11),paint(i,row,row===5?4:3));
  }
  const ringParts=[];
- const ringMaterial=new T.MeshStandardMaterial({vertexColors:true,side:T.DoubleSide,roughness:.53,metalness:.21});
+ const ringMaterial=finishArcMasonry(new T.MeshStandardMaterial({vertexColors:true,side:T.DoubleSide,roughness:.53,metalness:.21}),{patina:.62,weather:.54});
  for(let k=0;k<3;k++){
   const start=P.length/3,startIndex=I.length;
   const tilt=.23+k*.64,yaw=.62+k*.81,a0=Math.cos(yaw),a1=Math.sin(yaw),s0=Math.sin(tilt),s1=Math.cos(tilt);
@@ -91,7 +92,7 @@ export function buildVaultSill(){
  let armed=false,phase=0;
  const g=new T.BufferGeometry().setAttribute('position',new T.Float32BufferAttribute(P,3)).setAttribute('color',new T.Float32BufferAttribute(C0,3)).setIndex(I);
  g.computeVertexNormals();g.computeBoundingSphere();
- const mat=new T.MeshStandardMaterial({vertexColors:true,side:T.DoubleSide,roughness:.78,metalness:.04});
+ const mat=finishArcMasonry(new T.MeshStandardMaterial({vertexColors:true,side:T.DoubleSide,roughness:.78,metalness:.04}),{patina:.12});
  const m=new T.Mesh(g,mat);m.castShadow=m.receiveShadow=true;root.add(m);
  const field=buildSillNeedlefield();root.add(field.mesh);
  return {root,receipt:{setts,stoneSeats:grades,raisedBlocks:openFrames,surveyRings:3,azimuthTicks:ticks,...field.receipt},

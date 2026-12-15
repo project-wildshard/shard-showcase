@@ -1,3 +1,4 @@
+import {finishArcMasonry} from './arc-worked-stone.mjs';
 import * as T from 'three';
 import {glassCoilSeat,glassCoilLocal,GLASSCOIL} from './glasscoil-caldera.mjs';
 import {groundAtWalk,hash} from './world.mjs';
@@ -77,7 +78,7 @@ export function buildWindGate(){
  }
  const g=new T.BufferGeometry().setAttribute('position',new T.Float32BufferAttribute(p,3)).setAttribute('color',new T.Float32BufferAttribute(c,3)).setIndex(ix);
  g.computeVertexNormals();g.computeBoundingSphere();
- const mat=new T.MeshStandardMaterial({vertexColors:true,side:T.DoubleSide,roughness:.85});
+ const mat=finishArcMasonry(new T.MeshStandardMaterial({vertexColors:true,side:T.DoubleSide,roughness:.85}),{patina:.20});
  const m=new T.Mesh(g,mat);m.castShadow=m.receiveShadow=true;root.add(m);
  return {root,receipt:{arches:3,piers,stoneSlices:voussoir,bronzeLouvres:louvres},dispose(){g.dispose();mat.dispose();}};
 }

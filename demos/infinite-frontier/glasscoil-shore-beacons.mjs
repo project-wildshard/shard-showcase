@@ -1,3 +1,4 @@
+import {finishArcMasonry} from './arc-worked-stone.mjs';
 import * as T from 'three';
 import {glassCoilSeat,GLASSCOIL} from './glasscoil-caldera.mjs';
 import {groundAtWalk,hash} from './world.mjs';
@@ -29,7 +30,7 @@ export function buildGlassShoreBeacons(){
  }
  const g=new T.BufferGeometry().setAttribute('position',new T.Float32BufferAttribute(P,3)).setAttribute('color',new T.Float32BufferAttribute(C,3)).setIndex(I);
  g.computeVertexNormals();g.computeBoundingSphere();
- const material=new T.MeshStandardMaterial({vertexColors:true,side:T.DoubleSide,roughness:.86,metalness:.14});
+ const material=finishArcMasonry(new T.MeshStandardMaterial({vertexColors:true,side:T.DoubleSide,roughness:.86,metalness:.14}),{patina:.51,weather:1.2});
  const mesh=new T.Mesh(g,material);mesh.castShadow=mesh.receiveShadow=true;root.add(mesh);
  return {root,receipt:{shoreBeacons:marks,clearLane:27.5},dispose(){g.dispose();material.dispose();}};
 }

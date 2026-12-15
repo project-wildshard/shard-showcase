@@ -1755,3 +1755,13 @@ The release review explicitly enables sound using the game control and verifies 
 ```sh
 node demos/infinite-frontier/capture-native-local-w871.mjs LOCAL_REVIEW_URL OUTPUT_DIR
 ```
+
+## Weathered survey stone
+
+The windcut gates, survey terrace and shoreline marks share a spatially coherent finish rather than uniform vertex colors. Vertical rust and salt stains, patina, microrelief and distance-faded roughness stay fixed during streaming and origin changes.
+
+The native release review renders the PBR finish and checks there are no WebGL errors while walking across the ridge.
+
+```sh
+node demos/infinite-frontier/capture-native-local-w872.mjs LOCAL_REVIEW_URL OUTPUT_DIR
+```
