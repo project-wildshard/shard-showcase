@@ -15,7 +15,7 @@ export const nacreIslets=[
  {s:1121,v:-1498,a:236,b:159,h:127,roll:.29},
  {s:2098,v:-1198,a:377,b:175,h:191,roll:.38},
  {s:2980,v:-1580,a:229,b:177,h:102,roll:-.22}
-].map(p=>({...p,c:Math.cos(p.roll),m:Math.sin(p.roll)}));
+].map((p,i)=>({...p,i,c:Math.cos(p.roll),m:Math.sin(p.roll)}));
 export function nacreIsletRadius(p,s,v){
  const u=s-p.s,w=v-p.v,A=(p.c*u-p.m*w)/p.a,B=(p.m*u+p.c*w)/p.b;
  const direction=Math.atan2(B,A);
@@ -58,8 +58,17 @@ export function nacreHeight(x,z,orig,N){
  let h=coast+mantle*(41+54*exposed+167*caveAntic**2)*erosion+noise*(2.7+7.2*mantle)-1.25;
  for(const p of nacreIslets){
   if(Math.abs(s-p.s)>p.a*1.65||Math.abs(v-p.v)>p.b*1.9)continue;
-  const d=nacreIsletRadius(p,s,v),toe=1-sm(.76,1.24,d),head=1-sm(.46,.84,d),spire=(d<.69?1-sm(.15,.69,d):0),
-     height=-16+27*toe+(p.h-32)*head+(17+24*N(s*.016,v*.012))*spire;
+  const d=nacreIsletRadius(p,s,v),toe=1-sm(.76,1.24,d),u=(s-p.s)/p.a,w=(v-p.v)/p.b;
+  const erosion=N(s*.018+13,v*.0179+31),cracks=1-Math.abs(2*N(s*.012+v*.0057-53,v*.028+17)-1),
+    steepFlute=1-Math.abs(2*N(s*.034-v*.0051+7,v*.0104-12)-1);
+  const crag=sm(.19,.84,d)*(1-sm(.66,1.06,d)),
+    head=1-sm(.40,.90,d+.116*cracks*crag),
+    split=(1-sm(.13,.53,Math.hypot((u+.30)*1.1,(w-.24)*.9))),
+    haystack=(1-sm(.11,.49,Math.hypot((u-.13)*1.31,(w+.38)*1.13))),
+    mat=(1-sm(.06,.62,Math.hypot(u-.15,w+.12))),
+    topline=p.i%3===0?.40+.60*split:p.i%3===1?.37+.27*mat+.39*split+.28*haystack:.40+.63*haystack;
+  const archRock=(p.h-27)*head*(.63+.45*topline)+crag*(27*erosion+8*Math.cos(d*34+u*8.9)-37*steepFlute**5),
+    height=-16+27*toe+archRock+31*mat*topline;
   h=Math.max(h,height);
  }
  const dw=Math.abs(v-nacreWalk(s)),road=25+3.8*Math.sin(s*.00136)+2.01*Math.sin(s*.00381-.44);

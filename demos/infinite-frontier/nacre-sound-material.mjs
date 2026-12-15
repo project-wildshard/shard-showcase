@@ -52,8 +52,13 @@ export function coatNacreRock(material){
      float growth=fBm(q*.0124+31.),washing=fBm(q*vec2(.081,.039)-58.);
      float grit=mix(lsN(q*.63+27.),.5,smoothstep(.12,1.8,pix));
      float lime=.5+.5*sin(.28*p.y+.041*q.x+.038*q.y+4.8*growth);
-     vec3 calcite=mix(vec3(.244,.255,.232),vec3(.634,.595,.477),washing*.61+.39*lime);
+     float scour=fBm(vec2(.044*q.x+.022*q.y,.009*p.y-.011*q.y)+17.);
+     float chips=smoothstep(.58,.86,fBm(q*.095-11.)*.65+grit*.35);
+     float grainMix=mix(lsN(q*1.92-7.),.51,smoothstep(.083,.48,pix));
+     vec3 calcite=mix(vec3(.244,.255,.232),vec3(.634,.595,.477),washing*.44+.38*lime+.18*scour);
+     calcite*=.78+.38*scour+.13*grainMix;
      vec3 sand=mix(vec3(.39,.323,.198),vec3(.648,.585,.400),grit*.27+growth*.45+washing*.28);
+     sand*=.84+.21*grit+.20*washing+.13*grainMix-.19*chips;
      vec3 coastal=mix(vec3(.086,.14,.060),vec3(.252,.33,.116),growth*.75+.25*grit);
      float turf=smoothstep(34.,53.,p.y)*(1.-smoothstep(137.,210.,p.y));
      float tide=min(smoothstep(7.0,9.16,p.y)+.10,1.);
@@ -71,5 +76,5 @@ export function coatNacreRock(material){
    }
   `);
  };
- material.customProgramCacheKey=()=>cache()+':nacre-carbonate-tidal-shelves-and-narrows';
+ material.customProgramCacheKey=()=>cache()+':nacre-salt-carved-cliffs-and-shingle';
 }

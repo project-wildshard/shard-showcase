@@ -2369,3 +2369,11 @@ A curved limestone beacon and bronze lens cage stand above the tidal channel. Th
 ```sh
 node demos/infinite-frontier/capture-nacre-pearl-lantern.mjs LOCAL_REVIEW_URL OUTPUT_DIR
 ```
+
+## Salt-carved coast
+
+Separate rock profiles and erosional flutes shape Nacre's eight heads. Limestone flakes and thin salt-grass leaves root in the rendered shore, while the tide bar feathers smoothly into the mainland road.
+
+```sh
+node demos/infinite-frontier/capture-nacre-shingle-native.mjs LOCAL_REVIEW_URL OUTPUT_DIR
+```
