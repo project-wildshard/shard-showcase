@@ -1541,3 +1541,11 @@ Two intersecting basalt rims and low lake basins fold into the far eastern world
 ```sh
 node demos/infinite-frontier/capture-glasscoil-rim.mjs LOCAL_REVIEW_URL OUTPUT_DIR
 ```
+
+## Glasscoil lake shelf
+
+Lakes use native water level and real bathymetry streamed into their mineral and shallow-water shading. The south shelf is an actual gradual shore, with no move-mode teleport or fixed encounter script.
+
+```sh
+node demos/infinite-frontier/capture-glasscoil-lakes.mjs LOCAL_REVIEW_URL OUTPUT_DIR
+```
