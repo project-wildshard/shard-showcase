@@ -3225,3 +3225,11 @@ A lower, offset crown and exposed sediment wedges replace the round arch exterio
 ```sh
 node demos/infinite-frontier/capture-frostglass-folded-arch-native.mjs LOCAL_REVIEW_URL OUTPUT_DIR
 ```
+
+### Frostglass: scale on the limestone tops
+
+Wind-shaped scrub is planted only on flatter existing shelves. A small flock crosses the open water and sandstone arch while the harbor trail, island silhouettes and skiff course remain clear.
+
+```sh
+node demos/infinite-frontier/capture-frostglass-cliff-scrub-native.mjs LOCAL_REVIEW_URL OUTPUT_DIR
+```
