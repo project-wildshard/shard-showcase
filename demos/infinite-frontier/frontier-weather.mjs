@@ -3,7 +3,7 @@
 import * as T from 'three';
 
 const regimes={
- morrow:{sky:'#3e6e84',horizon:'#abbfb4',sunrise:'#f0cf9f',cloud:'#e4e7da',under:'#82918c',fog:'#8ca899',water:'#678a81',cover:.55,heat:.032},
+ morrow:{sky:'#244b67',horizon:'#acb7a8',sunrise:'#ffce94',cloud:'#e5d8bf',under:'#52697b',fog:'#889d9d',water:'#608890',cover:.39,heat:.061},
  nacre:{sky:'#3676a0',horizon:'#bfd4d2',sunrise:'#fff1ba',cloud:'#f7eee3',under:'#879fa8',fog:'#a9c1c5',water:'#82afae',cover:.29,heat:.034},
  veilbreak:{sky:'#3e6890',horizon:'#c1bfbd',sunrise:'#ffe1ad',cloud:'#eedacc',under:'#8790aa',fog:'#afa4a3',water:'#947d78',cover:.19,heat:.083},
  opalSun:{sky:'#2879a5',horizon:'#b6d9e1',sunrise:'#ffe7af',cloud:'#f9f5dc',under:'#a6bbcf',fog:'#b8d4d4',water:'#a9d7d3',cover:.26,heat:.038},

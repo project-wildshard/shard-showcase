@@ -2537,3 +2537,11 @@ A foot trail connects Fallbank Shelf to the high tarn without a travel menu. It 
 ```sh
 node demos/infinite-frontier/capture-morrowpine-headwater-trail-native.mjs LOCAL_REVIEW_URL OUTPUT_DIR
 ```
+
+## The Morrowpine walk
+
+Eight planted stands, grounded glacial rock, open spruce foliage and warmer raking light define a connected walk by Longwater. The exact height cache keeps a full terrain window; the local Atlas traces the same watershed path. The browser review walks the scene with the same renderer and controls as the game.
+
+```sh
+node demos/infinite-frontier/capture-morrowpine-revamp-matching-view.mjs LOCAL_REVIEW_URL OUTPUT_DIR
+```

@@ -1,9 +1,15 @@
+import {morrowSpanSeat,morrowSpanLength} from './morrowpine-ropebridge-field.mjs';
+import {fallbankAt,MORROW_FALLBANK_LENGTH} from './morrowpine-fallbank-field.mjs';
+import {headwaterTrailAt,HEADWATER_TRAIL_LENGTH} from './morrowpine-headwater-trail-field.mjs';
 // Chart the same real path control points used by terrain and collision.
 import {glassCoilSeat} from './glasscoil-caldera.mjs';
 import {cinderwayPoint,CINDERWAY_LENGTH} from './arc-cinderway.mjs';
 import {fernSeat} from './fernreach-fall-line.mjs';
 import {fernTrailPoint,FERN_TRAIL_METRES} from './fernreach-high-route.mjs';
 const catalog=[
+ {id:'atlas-morrow-rainsong',name:'Rainsong Bridge',colour:'#9d5332',length:morrowSpanLength,point:m=>morrowSpanSeat(m)},
+ {id:'atlas-morrow-fallbank',name:'Fallbank Shelf',colour:'#736743',length:MORROW_FALLBANK_LENGTH,point:fallbankAt},
+ {id:'atlas-morrow-watershed',name:'Watershed Trail',colour:'#375746',length:HEADWATER_TRAIL_LENGTH,point:headwaterTrailAt},
  {id:'atlas-cinderway',name:'Cinderway',colour:'#8f582b',length:CINDERWAY_LENGTH,point:m=>{const q=cinderwayPoint(m);return glassCoilSeat(q.u,q.v);}},
  {id:'atlas-fern-west-climb',name:'Fernreach West Climb',colour:'#547c55',length:FERN_TRAIL_METRES,point:m=>{const q=fernTrailPoint(m);return fernSeat(q.u,q.v);}}
 ];

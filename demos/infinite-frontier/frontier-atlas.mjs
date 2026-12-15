@@ -5,7 +5,7 @@ const format=m=>m<1000?Math.round(m)+' m':(m/1000).toFixed(1)+' km';
 export function attachFrontierAtlas(player,showCompass,fieldSurvey=()=>[]){
  const pop=document.querySelector('#frontier-atlas'),plot=document.querySelector('#atlas-canvas'),ctx=plot.getContext('2d'),markers=document.querySelector('#atlas-landmarks');
  const note=document.querySelector('#atlas-note'),left=document.querySelector('#atlas-out'),right=document.querySelector('#atlas-in'),open=document.querySelector('#open-atlas');
- let zoom=3,generation=0,origin=null,target=null,worker,lastImage=null,lastLayout=null,traces=[],localKnown=[],rumors=[],rumorsReady=false;
+ let zoom=3,generation=0,origin=null,target=null,worker,lastImage=null,lastLayout=null,traces=[],localKnown=[],rumors=[],rumorsReady=false,visibleGraded=[];
  const pin=(a,s,label)=>{
   const p=atlasToPixel(origin,a.x,a.z),scale=plot.width/origin.width;
   if(p.u<4||p.v<4||p.u>origin.width-4||p.v>origin.height-4)return;
@@ -33,12 +33,14 @@ export function attachFrontierAtlas(player,showCompass,fieldSurvey=()=>[]){
    ctx.save();ctx.strokeStyle='#af5f3a';ctx.lineWidth=1.9;ctx.setLineDash([5,5]);ctx.beginPath();
    ctx.moveTo(a.u*k,a.v*k);ctx.lineTo(b.u*k,b.v*k);ctx.stroke();ctx.restore();
   }
+  visibleGraded=[];
   if(origin.span<=16000){
    const scale=plot.width/origin.width;
    ctx.save();
    for(const route of gradedRoutes){
     const p=route.points.map(a=>atlasToPixel(origin,a.x,a.z));
     if(!p.some(q=>q.u>=0&&q.u<=origin.width&&q.v>=0&&q.v<=origin.height))continue;
+    visibleGraded.push(route.id);
     ctx.beginPath();
     for(const [i,q] of p.entries())i?ctx.lineTo(q.u*scale,q.v*scale):ctx.moveTo(q.u*scale,q.v*scale);
     ctx.lineCap='round';ctx.lineJoin='round';ctx.strokeStyle='#eae0c3';ctx.lineWidth=4.9;ctx.stroke();
@@ -102,6 +104,7 @@ export function attachFrontierAtlas(player,showCompass,fieldSurvey=()=>[]){
   origin={x:p.x,z:p.z,width,height,span};
   localKnown=fieldSurvey();traces=chartedSurveySites(origin,localKnown);rumors=[];rumorsReady=false;
   note.textContent='Drawing a local terrain survey…';
+  visibleGraded=[];
   generation++;worker.postMessage({generation,layout:origin,known:localKnown.map(o=>o.id)});
   left.disabled=zoom===atlasSpans.length-1;right.disabled=zoom===0;
   listMarkers();
@@ -132,5 +135,5 @@ export function attachFrontierAtlas(player,showCompass,fieldSurvey=()=>[]){
   setTarget(nearest??{name:'Survey pin',...q});pop.close();
  };
  window.addEventListener('keydown',e=>{if(e.code==='KeyM'&&!e.repeat){e.preventDefault();show();}});
- return {update,isOpen:()=>pop.open,target:()=>target,mapReady:()=>lastImage!==null,rumorCount:()=>rumors.length,rumorsReady:()=>rumorsReady,span:()=>atlasSpans[zoom],closeMap:()=>pop.close(),selectWaypoint:setTarget,clearTarget:()=>setTarget(null)};
+ return {update,visibleGraded:()=>visibleGraded.slice(),isOpen:()=>pop.open,target:()=>target,mapReady:()=>lastImage!==null,rumorCount:()=>rumors.length,rumorsReady:()=>rumorsReady,span:()=>atlasSpans[zoom],closeMap:()=>pop.close(),selectWaypoint:setTarget,clearTarget:()=>setTarget(null)};
 }

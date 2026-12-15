@@ -60,7 +60,7 @@ export function land(x,z){
 // Rendered tile edges, ground contact and normal samples reuse the same
 // even-metre lattice. Cache its exact scalar heights, never a quantized
 // estimate, and leave arbitrary positions on the original sampler.
-const LATTICE_HEIGHT_LIMIT=65536,latticeHeight=new Map();
+const LATTICE_HEIGHT_LIMIT=114688,latticeHeight=new Map();
 let latticeHeightHits=0,latticeHeightMisses=0;
 export function height(x,z){
  if(!Number.isSafeInteger(x)||!Number.isSafeInteger(z)||x%2!==0||z%2!==0)return land(x,z).y;
