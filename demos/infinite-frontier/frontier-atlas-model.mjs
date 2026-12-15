@@ -1,3 +1,6 @@
+import {GLASSCOIL,glassCoilReviewSeat} from './glasscoil-caldera.mjs';
+import {FERNREACH,fernSeat,fernValleyCentre} from './fernreach-fall-line.mjs';
+import {SALTGLASS,saltglassSeat} from './saltglass-archipelago-field.mjs';
 import {canopyWalkMark} from './reedwater-canopy-route.mjs';
 import {cypressBasin} from './reedwater-cypress-field.mjs';
 import {siltworks} from './ochre-siltworks-field.mjs';
@@ -15,8 +18,17 @@ import {coastEntry} from './blackglass-coast.mjs';
 import {outerEntry} from './outer-entry.mjs';
 
 export const WORLD_VISIT_LIMIT=1e8;
-export const atlasSpans=[1600,4800,16000,54000,160000];
+export const atlasSpans=[1600,4800,16000,54000,160000,420000,720000,1440000];
+export const CONTINENTAL_ATLAS_SPAN=720000;
+export const continentalLandmarks=[
+ {id:'glasscoil-caldera',name:'Glasscoil Caldera',...glassCoilReviewSeat(),major:true,tint:'#459193'},
+ {id:'fernreach-watershed',name:'Fernreach',...fernSeat(fernValleyCentre(-420)-43,-420),major:true,tint:'#527c52'},
+ {id:'ivory-gorge-region',name:'Ivory Gorge',x:-151698.59,z:31674,major:true,tint:'#765da0'},
+ {id:'saltglass-east-spit',name:'Saltglass',...saltglassSeat(420,-620),major:true,tint:'#7e5740'},
+ {id:'stillreed-flood-region',name:'Stillreed',x:73941.039,z:108653.706,major:true,tint:'#536f82'}
+];
 export const landmarks=[
+ ...continentalLandmarks,
  {id:'wayfarer',name:'Wayfarer Arches',x:-40,z:-360},
  {id:'bridgewatch',name:'Bridgewatch Hollow',x:-208,z:-320},
  {id:'rainwood',name:'Rainwood Cascades',x:214,z:3270},

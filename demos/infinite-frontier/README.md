@@ -1565,3 +1565,11 @@ Jointed basalt columns root into both crater lakes and break their long shorelin
 ```sh
 node demos/infinite-frontier/capture-glasscoil-cliffs.mjs LOCAL_REVIEW_URL OUTPUT_DIR
 ```
+
+## Continental Atlas
+
+The 720 km view shows the same seeded geography as the local survey. Ivory Gorge, Stillreed, Saltglass, Fernreach and Glasscoil are all charted and selectable without moving the player. Zoom farther out or return to footsteps at any time.
+
+```sh
+node demos/infinite-frontier/capture-frontier-continental-map.mjs LOCAL_REVIEW_URL OUTPUT_DIR
+```

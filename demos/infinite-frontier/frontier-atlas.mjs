@@ -1,5 +1,5 @@
 import {chartedSurveySites} from './frontier-survey-cells.mjs';
-import {atlasToPixel,atlasToWorld,atlasSpans,landmarks,bearingTo} from './frontier-atlas-model.mjs';
+import {atlasToPixel,atlasToWorld,atlasSpans,continentalLandmarks,CONTINENTAL_ATLAS_SPAN,landmarks,bearingTo} from './frontier-atlas-model.mjs';
 const format=m=>m<1000?Math.round(m)+' m':(m/1000).toFixed(1)+' km';
 export function attachFrontierAtlas(player,showCompass,fieldSurvey=()=>[]){
  const pop=document.querySelector('#frontier-atlas'),plot=document.querySelector('#atlas-canvas'),ctx=plot.getContext('2d'),markers=document.querySelector('#atlas-landmarks');
@@ -15,15 +15,24 @@ export function attachFrontierAtlas(player,showCompass,fieldSurvey=()=>[]){
   else ctx.arc(x,y,label?4.2:3,0,Math.PI*2);
   ctx.fill();
   ctx.strokeStyle='#ece4ce';ctx.lineWidth=1.13;ctx.stroke();
-  if(label&&p.u*scale+118<plot.width){
-   ctx.fillStyle='#181c19';ctx.font='600 13px system-ui';ctx.fillText(label,x+8,y-3);
+  if(label){
+   ctx.lineWidth=2.75;ctx.lineJoin='round';ctx.strokeStyle='#ebddbd';
+   ctx.font=(a.major?'bold 14px Georgia':'600 13px system-ui');
+   const labelWidth=ctx.measureText(label).width,textX=x+8+labelWidth+4<plot.width?x+8:x-8-labelWidth;
+   ctx.strokeText(label,textX,y-3);ctx.fillStyle='#20251d';ctx.fillText(label,textX,y-3);
   }
  };
  function finishCanvas(){
   if(!lastImage||!origin||!lastLayout||lastLayout.span!==origin.span)return;
   ctx.imageSmoothingEnabled=true;
   ctx.drawImage(lastImage,0,0,plot.width,plot.height);
-  for(const a of landmarks)pin(a,'#a07843',zoom<=1?a.name:null);
+  const continental=origin.span>160000;
+  if(continental&&target){
+   const a=atlasToPixel(origin,player().x,player().z),b=atlasToPixel(origin,target.x,target.z),k=plot.width/origin.width;
+   ctx.save();ctx.strokeStyle='#af5f3a';ctx.lineWidth=1.9;ctx.setLineDash([5,5]);ctx.beginPath();
+   ctx.moveTo(a.u*k,a.v*k);ctx.lineTo(b.u*k,b.v*k);ctx.stroke();ctx.restore();
+  }
+  for(const a of continental?continentalLandmarks:landmarks)pin(a,a.tint??'#a07843',a.major||zoom<=1?a.name:null);
   for(const a of localKnown)pin(a,'#4f7668',zoom<=1?a.name:null);
   for(const a of traces)pin(a,'#6d859e',null);
   for(const a of rumors)pin(a,'#795749',zoom<=1?a.name:null);
@@ -33,7 +42,9 @@ export function attachFrontierAtlas(player,showCompass,fieldSurvey=()=>[]){
  function listMarkers(){
   const p=player();
   markers.replaceChildren();
-  for(const a of [...landmarks,...localKnown,...traces,...rumors].map(a=>({...a,m:bearingTo(p,a).walk})).sort((a,b)=>a.m-b.m)){
+  const continent=atlasSpans[zoom]>160000;
+  const visible=continent?[...continentalLandmarks,...landmarks.filter(a=>!a.major)]:[...landmarks,...localKnown,...traces,...rumors];
+  for(const a of visible.map(a=>({...a,m:bearingTo(p,a).walk})).sort((a,b)=>(continent?Number(!!b.major)-Number(!!a.major):0)||a.m-b.m)){
    const b=document.createElement('button');b.type='button';b.dataset.landmark=a.id;
    if(a.unrecorded)b.dataset.trace='untouched';
    if(a.rumor)b.dataset.rumor='exchange';
@@ -49,7 +60,7 @@ export function attachFrontierAtlas(player,showCompass,fieldSurvey=()=>[]){
     if(data.error){note.textContent=data.error;return;}
     if(data.rumors){
      rumors=data.rumors;rumorsReady=true;finishCanvas();listMarkers();
-     note.textContent=(origin.span/1000)+' km across · diamonds are field traces · triangles are unvisited exchanges';
+     note.textContent=origin.span>160000?(origin.span/1000)+' km across · select a named province to plot a heading':(origin.span/1000)+' km across · diamonds are field traces · triangles are unvisited exchanges';
      return;
     }
     lastLayout=data.layout;
@@ -79,6 +90,7 @@ export function attachFrontierAtlas(player,showCompass,fieldSurvey=()=>[]){
   if(pop.open)pop.close();else{document.querySelector('#expeditions')?.close();pop.showModal();view();}
  };
  open.onclick=show;
+ document.querySelector('#atlas-continental').onclick=()=>{zoom=atlasSpans.indexOf(CONTINENTAL_ATLAS_SPAN);view();};
  left.onclick=()=>{if(zoom<atlasSpans.length-1){zoom++;view();}};
  right.onclick=()=>{if(zoom>0){zoom--;view();}};
  document.querySelector('#close-atlas').onclick=()=>pop.close();
