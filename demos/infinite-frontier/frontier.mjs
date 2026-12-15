@@ -2397,6 +2397,10 @@ function updateWaterMirror(){
  const quality=graphics.state();
  const longwater=longwaterMirrorAt(state.x,state.z,state.y,WATER,swimming);
  const frostMirror=frostglassMirrorAt(state.x,state.z,state.y,WATER,swimming);
+ // The skiff hull sits at the waterline while the player's eyes are above
+ // it. Use the actual camera elevation for this specific boat so close
+ // shoreline and rigging can be reflected during first-person travel.
+ const frostDeckMirror=frostSkiffAfloat&&frostglassMirrorAt(state.x,state.z,camera.position.y,WATER,false);
  if(renderURL.get('frost-wash')!=='off'&&frostglassZone(state.x,state.z)>.50){
   if(!frostSoundings)frostSoundings=makeFrostSoundings();
   if(!frostSoundingsReady&&frostSoundings.fill()){
@@ -2405,9 +2409,10 @@ function updateWaterMirror(){
   }
  }
  water.material.uniforms.longwaterMirror.value=+longwater;
- const wanted=locationOptions.get('mirror')!=='legacy'&&state.y>WATER+.66&&state.y<WATER+64&&
-  (inWetland||inBasin||longwater||frostMirror)&&(quality.mode==='high'||(quality.mode==='auto'&&quality.shadowSide>=768&&quality.pixelRatio>=.95))&&!flying;
- water.material.uniforms.mirrorActive.value=waterMirror.refresh(renderer,scene,camera,water,t,wanted,longwater?.41:frostMirror?.30:.205)?1:0;
+ const groundEligible=state.y>WATER+.66&&state.y<WATER+64&&(inWetland||inBasin||longwater||frostMirror);
+ const wanted=locationOptions.get('mirror')!=='legacy'&&(groundEligible||frostDeckMirror)&&
+  (quality.mode==='high'||(quality.mode==='auto'&&quality.shadowSide>=768&&quality.pixelRatio>=.95))&&!flying;
+ water.material.uniforms.mirrorActive.value=waterMirror.refresh(renderer,scene,camera,water,t,wanted,longwater?.41:frostDeckMirror?.38:frostMirror?.30:.205)?1:0;
 }
 function worldPlaceName(x,z){
  const p=glassCoilLocal(x,z);

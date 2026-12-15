@@ -3401,3 +3401,11 @@ Six off-lane staging bays give the lower harbor a working rhythm. Woven baskets,
 ```sh
 node demos/infinite-frontier/capture-frostglass-lower-harbor-loading-native.mjs LOCAL_REVIEW_URL OUTPUT_DIR
 ```
+
+### Frostglass: the view from the skiff deck
+
+On high graphics, the skiff’s above-water camera now qualifies for the same planar mirror as the shore. This is a rendering change, not a navigation or handling change.
+
+```sh
+node demos/infinite-frontier/capture-frostglass-harbor-skiff-reflection-native.mjs LOCAL_REVIEW_URL OUTPUT_DIR
+```
