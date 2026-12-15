@@ -1,0 +1,10 @@
+import assert from 'node:assert/strict';
+import {staveTwilight,staveLightSeat as p} from './nacre-stavehaven-light-field.mjs';
+import {weatherFor} from './frontier-weather.mjs';
+const values=[0,500,800,1100,1400,1900,2400].map(n=>staveTwilight(p.x+n,p.z));
+assert(values[0]===1&&values.at(-1)===0&&values.every((q,i)=>!i||q<=values[i-1]));
+assert(staveTwilight(p.x,p.z,0)===0);
+assert(weatherFor('Nacre Sound',{outerCopper:1}).id==='outer-nacre');
+assert(weatherFor('Nacre Sound',{outerCopper:1,blueHour:true}).id==='nacre-blue');
+assert.deepEqual(weatherFor('Morrowpine Basin',{outerCopper:1}),weatherFor('Morrowpine Basin'));
+console.log(JSON.stringify({values,outsideUnaffected:true,blueHourPreserved:true}));

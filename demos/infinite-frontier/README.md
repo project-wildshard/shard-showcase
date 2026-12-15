@@ -2753,3 +2753,11 @@ A repair shed, net loft, store and smokehouse face the first turn on the inland 
 ```sh
 node demos/infinite-frontier/capture-nacre-stavehaven-fishery-native.mjs LOCAL_REVIEW_URL OUTPUT_DIR
 ```
+
+### Outer Nacre: warm west light
+
+A low local sun, copper light and blue haze reveal the dock timbers and limestone layers. The change fades across the Sound while mainland regions and blue-hour mode retain their own lighting.
+
+```sh
+node demos/infinite-frontier/capture-nacre-stavehaven-west-light-native.mjs LOCAL_REVIEW_URL OUTPUT_DIR
+```
