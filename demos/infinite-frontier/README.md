@@ -2033,3 +2033,11 @@ Silver, shallow water follows the actual local grade beside gravel fans. Eleven 
 ```sh
 node demos/infinite-frontier/capture-kestrel-runnel.mjs LOCAL_REVIEW_URL OUTPUT_DIR
 ```
+
+## Juniper on the gravel banks
+
+Rooted trees lean with the exposed corridor. Their forked boughs carry close-range needle geometry; distant bands drop the more detailed needles to bound rendering costs. Water and the playable floor remain clear.
+
+```sh
+node demos/infinite-frontier/capture-kestrel-juniper.mjs LOCAL_REVIEW_URL OUTPUT_DIR
+```

@@ -1,0 +1,10 @@
+import assert from 'node:assert/strict';
+import {buildKestrelJunipers,kestrelJuniperClear,kestrelJuniperSites} from './kestrel-juniper.mjs';
+import {kestrelArrival} from './kestrel-gates.mjs';
+const p=kestrelArrival(),a=buildKestrelJunipers();
+assert(kestrelJuniperSites().every(b=>b.trees.every(t=>Math.abs(t.d)>=23)));
+a.tick(2,p.x,p.z,0);const r=a.receipt;
+assert(r.kestrelJunipers>380&&r.kestrelJuniperNeedleFans===240*r.kestrelJunipers);
+assert(a.state().juniperVisible>=1&&a.state().juniperVisible<6);
+const trunk=kestrelJuniperSites().find(b=>b.trees.length).trees[0];assert(!kestrelJuniperClear(trunk.x,trunk.z));assert(kestrelJuniperClear(p.x,p.z));
+console.log({...r,...a.state()});a.dispose();
