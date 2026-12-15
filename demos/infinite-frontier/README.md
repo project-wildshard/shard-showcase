@@ -2969,3 +2969,11 @@ A 67 m timber-decked bridge crosses the lower rift continuation, supported by tw
 ```sh
 node demos/infinite-frontier/capture-thunderglass-blue-span-native.mjs LOCAL_REVIEW_URL OUTPUT_DIR
 ```
+
+### Thunderglass: Windcrest switchbacks
+
+A 1.47 km climb starts at the Faultspan’s far bank and gains nearly 198 m to a named crest. The path is graded into the same height field, while material and Atlas marks trace the switchbacks.
+
+```sh
+node demos/infinite-frontier/capture-thunderglass-windcrest-native.mjs LOCAL_REVIEW_URL OUTPUT_DIR
+```

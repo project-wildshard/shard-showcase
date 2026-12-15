@@ -1,6 +1,6 @@
 import {buildBlueFaultspan} from './thunderglass-blue-span.mjs';
 import {buildThunderPines,thunderPineBand} from './thunderglass-wind-pines.mjs';
-import {thunderglassZone,thunderWalkEntry,THUNDER_MARK,blueFaultEntry,blueFaultSeat,blueSpanEntry,blueSpanFloor,blueSpanClear,blueSpanNear} from './thunderglass-basin-field.mjs';
+import {thunderglassZone,thunderWalkEntry,THUNDER_MARK,blueFaultEntry,blueFaultSeat,blueSpanEntry,blueSpanFloor,blueSpanClear,blueSpanNear,windcrestEntry} from './thunderglass-basin-field.mjs';
 import {coatThunderglass} from './thunderglass-basin-material.mjs';
 import {buildChalkWayhouse,chalkWayhouseNear,chalkWayhouseFloor,chalkWayhouseClear,chalkWayhouseEntry} from './emberbraid-chalk-wayhouse.mjs';
 import {buildGypsumScrub,gypsumScrubBand} from './emberbraid-gypsum-scrub.mjs';
@@ -635,6 +635,7 @@ const expeditions={
  'emberbraid-gypsum-north-review':mode==='emberbraid-gypsum-north-review'?gypsumSaddleReviewEntry(7590):null,
  'emberbraid-gypsum-saddle':mode==='emberbraid-gypsum-saddle'?gypsumSaddleReviewEntry():null,
  'thunderglass-wind-pines':mode==='thunderglass-wind-pines'?thunderPineReviewEntry():null,
+ 'thunderglass-windcrest':mode==='thunderglass-windcrest'?windcrestEntry():null,
  'thunderglass-blue-span':mode==='thunderglass-blue-span'?blueSpanEntry():null,
  'thunderglass-blue-fault':mode==='thunderglass-blue-fault'?blueFaultEntry():null,
  'thunderglass-lip':mode==='thunderglass-lip'?thunderWalkEntry():null,

@@ -35,6 +35,63 @@ export function blueSpanClear(state,x,z){
  return true;
 }
 export const blueSpanNear=(x,z)=>Math.hypot(x-BLUE_SPAN_MARK.x,z-BLUE_SPAN_MARK.z)<555;
+
+const lookoutControls=[
+ [1984,BLUE_SPAN.v,50.08],[2104,75,53],[2215,230,61],[2278,318,76],
+ [2182,420,100],[2225,495,124],[2335,541,132],[2411,633,149],
+ [2332,724,164],[2238,744,178],[2208,815,198],[2102,853,219],[2033,879,240],
+ [2038,911,247],[2049,919,247.8]
+];
+function smoothLookout(nodes){
+ const curve=[];
+ for(let i=0;i<nodes.length-1;i++){
+  const a=nodes[Math.max(0,i-1)],b=nodes[i],c=nodes[i+1],d=nodes[Math.min(i+2,nodes.length-1)];
+  const length=Math.hypot(c[0]-b[0],c[1]-b[1]);
+  const steps=Math.max(4,Math.ceil(length/10));
+  for(let j=0;j<steps;j++){
+   const t=j/steps,t2=t*t,t3=t2*t;
+   curve.push(b.map((p,k)=>.5*((2*p)+(-a[k]+c[k])*t+(2*a[k]-5*p+4*c[k]-d[k])*t2+(-a[k]+3*p-3*c[k]+d[k])*t3)));
+  }
+ }
+ curve.push(nodes.at(-1).slice());return curve;
+}
+export const THUNDER_LOOKOUT=smoothLookout(lookoutControls);
+let lookoutDistance=0;
+const lookoutSpans=THUNDER_LOOKOUT.slice(1).map((b,i)=>{
+ const a=THUNDER_LOOKOUT[i],ds=b[0]-a[0],dv=b[1]-a[1],length=Math.hypot(ds,dv),along=lookoutDistance;lookoutDistance+=length;
+ return {a,b,ds,dv,length,along};
+});
+export const THUNDER_LOOKOUT_LENGTH=lookoutDistance;
+const lookBins=new Map(),lookKey=(s,v)=>s+':'+v;
+for(const k of lookoutSpans){
+ const {a,b}=k;
+ for(let i=Math.floor((Math.min(a[0],b[0])-46)/64);i<=Math.floor((Math.max(a[0],b[0])+46)/64);i++)
+  for(let j=Math.floor((Math.min(a[1],b[1])-46)/64);j<=Math.floor((Math.max(a[1],b[1])+46)/64);j++){
+   const key=lookKey(i,j);if(!lookBins.has(key))lookBins.set(key,[]);lookBins.get(key).push(k);
+  }
+}
+export function thunderLookoutAt(s,v){
+ const rows=lookBins.get(lookKey(Math.floor(s/64),Math.floor(v/64)));if(!rows)return null;
+ let m=null;
+ for(const {a,b,ds,dv,length,along} of rows){
+  const d=s-a[0],f=v-a[1],t=clip((d*ds+f*dv)/(length*length)),dist=Math.hypot(d-ds*t,f-dv*t);
+  if(dist<46&&(!m||dist<m.dist))m={dist,y:mix(a[2],b[2],t),along:along+t*length};
+ }
+ return m;
+}
+export function thunderLookoutStep(metre){
+ const d=Math.max(0,Math.min(THUNDER_LOOKOUT_LENGTH,metre));
+ const k=lookoutSpans.find(k=>k.along+k.length>=d)??lookoutSpans.at(-1),t=(d-k.along)/k.length;
+ return thunderSeat(k.a[0]+k.ds*t,k.a[1]+k.dv*t);
+}
+export const THUNDER_LOOKOUT_MARK={id:'thunderglass-windcrest',name:'Thunderglass · Windcrest',...thunderLookoutStep(THUNDER_LOOKOUT_LENGTH-12),tint:'#bbc6b3'};
+export const windcrestEntry=()=>{const a=thunderLookoutStep(0),b=thunderLookoutStep(34);return {...a,yaw:Math.atan2(b.x-a.x,b.z-a.z),pitch:-.085};};
+function gradeWindcrest(s,v,y){
+ if(s<1932||s>2460||v< -64||v>966)return y;
+ const route=thunderLookoutAt(s,v),t=route?1-sm(15.6,45.1,route.dist):0;
+ return route?mix(y,route.y,t):y;
+}
+
 function cutBlueSpan(s,v,y){
  if(s<1780||s>2260||Math.abs(v-BLUE_SPAN.v)>420)return y;
  const w=v-BLUE_SPAN.v,o=s-blueSpanVein(v),d=Math.abs(o),ax=Math.abs(w);
@@ -105,6 +162,7 @@ export function thunderHeight(x,z,bed,N){
  y=mix(y,thunderTrackY(s),tread);
  y=setBlueFault(s,v,y,N);
  y=cutBlueSpan(s,v,y);
+ y=gradeWindcrest(s,v,y);
  return mix(bed,y,edge);
 }
 const across=(a,b)=>1.7*a-1.1*b;

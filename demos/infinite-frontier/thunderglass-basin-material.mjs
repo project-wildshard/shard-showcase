@@ -1,5 +1,10 @@
-import {THUNDER} from './thunderglass-basin-field.mjs';
+import {THUNDER,THUNDER_LOOKOUT} from './thunderglass-basin-field.mjs';
 const n=x=>x.toFixed(7),c=n(Math.cos(THUNDER.yaw)),s=n(Math.sin(THUNDER.yaw));
+const k=THUNDER_LOOKOUT.filter((_,i)=>i%5===0||i===THUNDER_LOOKOUT.length-1);
+const road=k.slice(1).map((b,i)=>{
+ const a=k[i],u=b[0]-a[0],v=b[1]-a[1],q=u*u+v*v;
+ return `{vec2 dx=G-vec2(${n(a[0])},${n(a[1])}),ee=vec2(${n(u)},${n(v)});vec2 rr=dx-ee*clamp(dot(dx,ee)/${n(q)},0.,1.);grade=min(grade,dot(rr,rr));}`;
+}).join('');
 export function coatThunderglass(material){
  const old=material.onBeforeCompile.bind(material),cache=material.customProgramCacheKey.bind(material);
  material.onBeforeCompile=shader=>{
@@ -46,11 +51,16 @@ export function coatThunderglass(material){
       rock=mix(rock,faultStone,fault*smoothstep(26.,51.,gap)*(.44+.56*stoneFace));
       float route=(1.-smoothstep(2.5,7.,gap+.31*sin(G.x*.07)))*smoothstep(303.,440.,G.x)*(1.-smoothstep(1850.,2008.,G.x));
       rock=mix(rock,mix(vec3(.232,.251,.236),vec3(.438,.449,.370),.61*pockets+.36*grain),route*.91);
+      if(G.x>1950.&&G.x<2444.&&G.y>-39.&&G.y<943.){
+       float grade=555.;${road}
+       float walk=1.-smoothstep(3.7,32.,grade);
+       rock=mix(rock,mix(vec3(.256,.269,.237),vec3(.476,.480,.387),.50*pockets+.32*grain),walk*.83);
+      }
       diffuseColor.rgb=mix(diffuseColor.rgb,rock,edge*.98);
       roughnessFactor=mix(roughnessFactor,.90-.13*ore,edge);
      }
     }
    }`);
  };
- material.customProgramCacheKey=()=>cache()+':thunderglass-oxidized-slate-blue-fault';
+ material.customProgramCacheKey=()=>cache()+':thunderglass-oxidized-slate-blue-fault-windcrest';
 }

@@ -1,4 +1,4 @@
-import {thunderTrackSeat,blueFaultSeat,BLUE_FAULT_START,BLUE_FAULT_END,blueSpanSeat,BLUE_SPAN} from './thunderglass-basin-field.mjs';
+import {thunderTrackSeat,blueFaultSeat,BLUE_FAULT_START,BLUE_FAULT_END,blueSpanSeat,BLUE_SPAN,THUNDER_LOOKOUT_LENGTH,thunderLookoutStep} from './thunderglass-basin-field.mjs';
 import {gypsumRouteSeat,gypsumNorth,gypsumSouth} from './emberbraid-fan-field.mjs';
 import {rustSeat} from './emberbraid-rustspan-field.mjs';
 import {emberRimPoint,EMBER_DESCENT,EMBER_DESCENT_LENGTH,EMBER_TOWPATH,EMBER_TOW_LENGTH,EMBER_QUARRY,EMBER_QUARRY_LENGTH,emberSeat,chalkReachSeat} from './emberbraid-fan-field.mjs';
@@ -73,3 +73,5 @@ const blueFaultWalk=Array.from({length:74},(_,i)=>blueFaultSeat(BLUE_FAULT_START
 gradedRoutes.push({id:'atlas-thunderglass-blue-fault',name:'Thunderglass · Blue Fault descent',colour:'#8aa5a8',length:blueFaultWalk.slice(1).reduce((m,q,i)=>m+Math.hypot(q.x-blueFaultWalk[i].x,q.z-blueFaultWalk[i].z),0),points:blueFaultWalk});
 
 gradedRoutes.push({id:'atlas-thunderglass-faultspan',name:'Thunderglass · Faultspan',colour:'#98a7a1',length:2*BLUE_SPAN.half,points:[blueSpanSeat(-BLUE_SPAN.half),blueSpanSeat(BLUE_SPAN.half)]});
+
+gradedRoutes.push({id:'atlas-thunderglass-windcrest',name:'Thunderglass · Windcrest switchbacks',colour:'#bec4a6',length:THUNDER_LOOKOUT_LENGTH,points:Array.from({length:107},(_,i)=>thunderLookoutStep(i*THUNDER_LOOKOUT_LENGTH/106))});
