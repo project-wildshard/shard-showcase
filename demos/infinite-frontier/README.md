@@ -2921,3 +2921,11 @@ Two layered shrub profiles root in the slope along the saddle. Three local strip
 ```sh
 node demos/infinite-frontier/capture-emberbraid-gypsum-scrub-native.mjs LOCAL_REVIEW_URL OUTPUT_DIR
 ```
+
+### Chalk Reach: Windway House
+
+A roofed shelter marks the arrival on the chalk bench. Enter by the shallow timber step, walk across the raised floor, and look down-valley beneath the canopy. The overland route stays open past the house.
+
+```sh
+node demos/infinite-frontier/capture-emberbraid-chalk-wayhouse-native.mjs LOCAL_REVIEW_URL OUTPUT_DIR
+```
