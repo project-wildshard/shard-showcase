@@ -55,6 +55,22 @@ export function coatFrontierLithology(m,origin,useRebasedNormals=true){
     vec3 soil=diffuseColor.rgb*(.79+.34*horizontal+.23*grain+.24*powder);
     soil=mix(soil,soil*vec3(.72,.94,.69),moss*.47);
     vec3 terrain=mix(soil,rock,mineral);
+    vec2 needle=p.xz-vec2(-197898.7,23679.2);
+    float needleAccent=(1.-smoothstep(.57,1.,length(needle/vec2(224.,208.))))*smoothstep(16.,47.,p.y)*slope;
+    if(needleAccent>.005){
+     // Wet faults cut across the real terraces rather than masking a round
+     // shoulder; bed curves and warm caps read at a kilometre, fine grains
+     // fade out with footprint to preserve calm distant edges.
+     float layerY=(p.y+.096*needle.x-.061*needle.y+warp.x*4.1)*.132;
+     float ledge=.5+.5*cos(layerY*6.283);
+     float seam=smoothstep(.71,.96,ledge)*(.55+.45*stone);
+     float weather=smoothstep(.23,.72,stone*.68+plate*.32);
+     vec3 dusk=mix(vec3(.13,.141,.139),vec3(.313,.285,.235),weather);
+     dusk*=1.-seam*.42;
+     float hue=smoothstep(.27,.88,fract(layerY*.31))*.52+.16*fractured;
+     dusk=mix(dusk,dusk*vec3(1.12,.95,.76),hue);
+     terrain=mix(terrain,dusk,needleAccent*.77);
+    }
     float wood=1.-smoothstep(.66,1.,length((xz-vec2(1100.,3815.))/vec2(630.,915.)));
     float rainwest=(1.-smoothstep(.56,1.,length((xz-vec2(50.,3365.))/vec2(630.,565.))))*.72;
     float raineast=(1.-smoothstep(.54,1.,length((xz-vec2(516.,3710.))/vec2(550.,656.))))*.88;
@@ -81,6 +97,6 @@ export function coatFrontierLithology(m,origin,useRebasedNormals=true){
    }
   `);
  };
- m.customProgramCacheKey=()=>'frontier-triplanar-lithology-7-frostglass';
+ m.customProgramCacheKey=()=>'frontier-triplanar-lithology-8-fold-bench';
  return m;
 }

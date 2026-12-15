@@ -3201,3 +3201,11 @@ Metre-scale swell feeds analytic water normals, controlled glint and real scene 
 ```sh
 node demos/infinite-frontier/capture-frostglass-chart-court-swell-native.mjs LOCAL_REVIEW_URL OUTPUT_DIR
 ```
+
+### Frostglass: Needle Island’s folded benches
+
+Cut real asymmetric sediment benches into the existing island profile, with an oblique fault and broad rock layers. The original shoreline skirt and Needle Quay approach remain intact.
+
+```sh
+node demos/infinite-frontier/capture-frostglass-needle-fold-native.mjs LOCAL_REVIEW_URL OUTPUT_DIR
+```

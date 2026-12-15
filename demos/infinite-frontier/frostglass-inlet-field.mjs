@@ -1,5 +1,5 @@
 import {lanternArchBed,LANTERN_ARCH} from './frostglass-lantern-arch-field.mjs';
-import {frostStackRelief} from './frostglass-stack-profiles.mjs';
+import {frostStackRelief,needleFoldBench} from './frostglass-stack-profiles.mjs';
 export const FROSTGLASS=Object.freeze({x:-198370.73727220483,z:24114.011448790123,yaw:.83});
 const {x:X,z:Z,yaw}=FROSTGLASS,C=Math.cos(yaw),S=Math.sin(yaw),cl=t=>Math.max(0,Math.min(1,t));
 const sm=(a,b,t)=>{const x=cl((t-a)/(b-a));return x*x*(3-2*x);};
@@ -110,7 +110,11 @@ function stackStone(s,b,h,N){
   if(r>1.21)continue;
   const cut=1-Math.abs(2*N(s*.052+81,b*.018-16)-1),base=(1-sm(.59,1.18,r))*38;
   const shoulder=1-sm(.31,.83,r+.052*Math.sin(5*t)),crown=1-sm(.09,.51,r+.053*Math.cos(t*4));
-  y=Math.max(y,h+base+shoulder*(a.h*.78-12*cut**4)+crown*24);
+  const ordinary=base+shoulder*(a.h*.78-12*cut**4)+crown*24;
+  // South landing and the Needle approach remain on the original bed.
+  const permission=1-sm(0.,1.,(Math.hypot(s-690,b-(-62-frostAxis(s)))-89)/52);
+  const sculpted=i===5?needleFoldBench(u,v,a.h,N,ordinary):ordinary;
+  y=Math.max(y,h+mix(sculpted,ordinary,i===5?permission:0.));
  }
  return y;
 }

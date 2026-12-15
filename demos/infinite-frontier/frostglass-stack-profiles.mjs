@@ -37,3 +37,28 @@ export function frostStackRelief(i,u,v,height,N){
  const cleft=channel*10.2*smooth(.39,.79,r)*(1-smooth(.81,1.08,r));
  return Math.max(0,foot+shelf+face+rim-brow*(shear*f.cut+fracture)-cleft+brow*p*(f.tilt*64));
 }
+
+// Needle Island's storm-cut headland holds three continuous sediment
+// benches. Mix back to the existing bathymetry on the outer skirt: the
+// airside silhouette may change, but the navigable sound and quay do not.
+export function needleFoldBench(u,v,height,N,prior){
+ const warpedU=u+.124*v+.043*Math.sin(5*v),warpedV=v-.057*Math.cos(2.4*u);
+ const a=Math.atan2(warpedV,warpedU);
+ const r=(Math.abs(warpedU)**2.6+Math.abs(warpedV)**2.6)**(1/2.6)/(1+.068*Math.sin(3*a+.43)+.05*Math.sin(7*a-1.7));
+ if(r>=1.03)return prior;
+ const variation=N(u*8.21-11.8,v*8.47+71.3)-.5;
+ const seam=Math.sin(v*5.5-u*4.1+.57)*.022+variation*.032;
+ const mouth=1-smooth(.040,.168,Math.abs(u-.15+.29*v+.06*Math.cos(9*v)));
+ const terrace=(lo,hi,z)=>1-smooth(lo,hi,z);
+ const apron=31*terrace(.78,.99,r+seam);
+ const lower=45*terrace(.633,.765,r+seam+.133*mouth);
+ const upper=48*terrace(.423,.554,r+seam+.186*mouth);
+ const east=(u-.247+v*.21)/.64,north=(v-.20+u*.17)/.66;
+ const shoulder=(Math.abs(east)**2.2+Math.abs(north)**2.2)**(1/2.2);
+ const crown=height*.49*terrace(.365,.633,shoulder+seam+.23*mouth)*terrace(.54,.87,r);
+ const west=Math.hypot((u+.34+v*.08)/.37,(v-.12)/.51);
+ const promontory=height*.29*terrace(.25,.78,west+seam)*terrace(.72,.92,r);
+ const channels=4.6*variation*terrace(.66,.93,r)*(1-.48*mouth);
+ const shelf=apron+lower+upper+crown+promontory+channels;
+ return Math.max(0,prior*(1-terrace(.74,1.03,r))+shelf*terrace(.74,1.03,r));
+}
