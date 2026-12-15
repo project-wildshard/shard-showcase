@@ -2481,3 +2481,11 @@ Clusters of weathered slate and tapered fallen cedar are grounded on the sampled
 ```sh
 node demos/infinite-frontier/capture-morrowpine-bank-materials-native.mjs LOCAL_REVIEW_URL OUTPUT_DIR
 ```
+
+## Wet loam and shale underfoot
+
+Fine stones, curled litter and wetter mud follow the same river gradient as the actual terrain. The new short-range detail fades below the pixel footprint rather than shimmering during movement.
+
+```sh
+node demos/infinite-frontier/capture-morrowpine-leaf-litter-native.mjs LOCAL_REVIEW_URL OUTPUT_DIR
+```

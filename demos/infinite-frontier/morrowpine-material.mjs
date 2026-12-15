@@ -43,11 +43,33 @@ export function coatMorrowpine(material){
      vec3 ground=mix(mix(moss,shale,face*.78),mud,(1.-smoothstep(13.,62.,bank))*.86);
      float tread=abs(q.y-(waterline+width+80.+34.*sin(q.x*.00168+.79)));
      ground=mix(ground,mud*1.42,(1.-smoothstep(2.9,8.1,tread))*.86);
-     diffuseColor.rgb=mix(diffuseColor.rgb,ground*(.85+.29*silk),zone*.97);
-     roughnessFactor=mix(roughnessFactor,.91-.31*(1.-smoothstep(2.,26.,bank))*silk,zone);
+     // Preserve the bank-scale palette, then reveal a stable mix of mineral and litter at foot height.
+     vec2 province=q+vec2(lsN(q*.31+5.),lsN(q*.37-12.))*.28;
+     vec2 sampleP=province*3.7;
+     vec2 cell=floor(sampleP),uv=fract(sampleP);
+     vec2 centre=vec2(lsN(cell+4.6),lsN(cell-3.7))*.62+.19;
+     vec2 deltaCell=uv-centre;
+     float radius=length(deltaCell*vec2(.83,1.09));
+     float sampleAA=max(fwidth(sampleP.x),fwidth(sampleP.y));
+     float chips=(1.-smoothstep(.19,.23+sampleAA*.35,radius))*(1.-smoothstep(.62,2.7,sampleAA));
+     float chipLight=lsN(cell*.61+17.);
+     float gravel=smoothstep(.34,.72,needles*.7+.3*loam)*chips;
+     float track=(1.-smoothstep(2.6,8.8,tread));
+     float wetter=1.-smoothstep(3.,30.,bank);
+     float threadFade=1.-smoothstep(.17,.64,spread);
+     float fibre=sin(province.x*41.2+province.y*25.6+6.*lsN(province*3.4));
+     float fibres=(.5+.5*fibre)*threadFade;
+     float dried=smoothstep(.40,.63,needles)*(.46+.54*vegetation);
+     vec3 leafLitter=mix(vec3(.067,.056,.029),vec3(.215,.155,.068),.58*loam+.42*silk);
+     ground=mix(ground,leafLitter,.42*dried*(1.-face)*(1.-wetter*.85));
+     ground=mix(ground,vec3(.25,.265,.235)*(.63+.63*chipLight),gravel*(.51+.27*track));
+     ground*=1.-.26*wetter*(1.-.35*silk);
+     ground*=.89+.20*silk+.12*fibres*(1.-face);
+     diffuseColor.rgb=mix(diffuseColor.rgb,ground,zone*.97);
+     roughnessFactor=mix(roughnessFactor,.94-.37*wetter*silk-.085*gravel,zone);
     }
    }
   `);
  };
- material.customProgramCacheKey=()=>cache()+':morrowpine-shale-and-wet-loam';
+ material.customProgramCacheKey=()=>cache()+':morrowpine-shale-litter-and-shingle-v2';
 }
