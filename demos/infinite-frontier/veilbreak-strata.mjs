@@ -1,6 +1,6 @@
 import {VEIL} from './veilbreak-field.mjs';
 const k=n=>n.toFixed(9),C=Math.cos(VEIL.yaw),S=Math.sin(VEIL.yaw);
-export const veilStrataRevision='ironstone-strata-dry-valley';
+export const veilStrataRevision='brecciated-ironstone-alluvial-fans';
 export function coatVeilbreak(m){
  const old=m.onBeforeCompile.bind(m),cache=m.customProgramCacheKey.bind(m);
  m.onBeforeCompile=sh=>{
@@ -17,20 +17,33 @@ export function coatVeilbreak(m){
       vec3 ddx=dFdx(frontierDerivativePosition()),ddy=dFdy(frontierDerivativePosition());
       float pix=max(length(ddx),length(ddy)),slope=1.-abs(normalize(cross(ddx,ddy)+vec3(0.,1e-12,0.)).y);
       float dust=lsN(q*vec2(.048,.037)+9.),slab=fBm(q*vec2(.0082,.0192)-31.1);
-      float stepY=p.y+.018*q.x-.051*(q.y-channel)+5.4*slab;
+      float stain=fBm(vec2(q.x*.024,(p.y+q.y*.25)*.0051)-18.);
+      float gully=fBm(vec2(q.x*.046+2.3*slab,q.y*.024-p.y*.013)+17.5);
+      float mass=fBm(q*.0084+vec2(31.4,61.3));
+      float fall=1.-smoothstep(.12,.51,gully);
+      float stepY=p.y+.014*q.x-.064*(q.y-channel)+8.8*slab+13.3*mass;
       float stripe=sin(stepY*.289+.54*sin(stepY*.089));
-      float chalk=smoothstep(.56,.94,stripe),iron=smoothstep(.21,.87,sin(stepY*.131+1.2));
+      float chalk=smoothstep(.51,.96,stripe)*(.18+.82*smoothstep(.27,.79,stain));
+      float bigBed=smoothstep(.18,.80,sin(stepY*.045+1.2));
+      float iron=mix(bigBed,smoothstep(.21,.87,sin(stepY*.143+1.2)),.31);
       float grout=1.-smoothstep(.04,.34,abs(sin(stepY*.44)));
-      float grain=mix(lsN(q*.43+53.),.5,smoothstep(.26,1.8,pix));
+      float grain=mix(lsN(q*.52+53.),.5,smoothstep(.24,1.9,pix));
+      float crumbs=mix(lsN(q*2.36-37.),.53,smoothstep(.076,.46,pix));
+      float bigChips=smoothstep(.62,.88,fBm(q*.79+vec2(7.,63.)))*(.53+.47*fall);
+      float flatCrust=mix(fBm(q*.083+17.),mass,.20);
+      float drainage=smoothstep(.15,.68,fBm(q*vec2(.044,.0178)+vec2(87.3,13.5)));
       vec3 rock=mix(vec3(.253,.095,.053),vec3(.409,.210,.111),iron*.75+dust*.25);
       rock=mix(rock,vec3(.565,.389,.220),chalk*.78);
-      rock*=1.-.29*grout*(.44+.56*slab);
-      vec3 silt=mix(vec3(.217,.133,.083),vec3(.421,.277,.152),dust*.38+slab*.62);
+      rock*=1.-.21*grout*(.26+.74*slab);
+      rock*=.82+.27*stain+.23*gully-.16*fall;
+      rock=mix(rock,vec3(.145,.108,.086),.37*fall*smoothstep(.25,.83,slope));
+      vec3 silt=mix(vec3(.146,.098,.062),vec3(.458,.312,.192),flatCrust*.35+slab*.47+mass*.18);
+      silt*=.82+.22*drainage+.25*grain+.16*crumbs-.24*bigChips;
       float cliff=smoothstep(.07,.57,slope)*(.82+.18*slab);
       float road=abs(q.y-(channel-69.+29.*sin(q.x*.0027+.4)));
       vec3 hue=mix(silt,rock,max(cliff,.29*smoothstep(220.,370.,offset)));
       hue=mix(hue,vec3(.390,.268,.156),(1.-smoothstep(2.8,8.5,road))*(1.-smoothstep(3650.,4180.,abs(q.x)))*.81);
-      diffuseColor.rgb=mix(diffuseColor.rgb,hue*(.88+.22*grain),zone*.98);
+      diffuseColor.rgb=mix(diffuseColor.rgb,hue*(.79+.23*grain+.14*crumbs+.08*stain),zone*.98);
       roughnessFactor=mix(roughnessFactor,.89+.07*dust,zone*.95);
      }
     }

@@ -1,3 +1,4 @@
+import {veilZone} from './veilbreak-field.mjs';
 import {opalWaterAt} from './opal-terraces.mjs';
 import {addCloudSchist,cloudSchistSite} from './cloudroot-schist.mjs';
 import {glassCoilLocal} from './glasscoil-caldera.mjs';
@@ -24,7 +25,7 @@ export function makeRegionFormations(cx,cz,n,sample=null){
  for(let r=0;r<6;r++)for(let q=0;q<6;q++){
   const D=cx*6+q,Z=cz*6+r,s=hash(D,Z,SEED+271);
   const x=px+(q+.09+.83*hash(D,Z,SEED+273))*TILE/6,z=pz+(r+.10+.80*hash(D,Z,SEED+274))*TILE/6;
-  if(Math.hypot(x+160,z+345)<1500||opalWaterAt(x,z))continue;
+  if(Math.hypot(x+160,z+345)<1500||opalWaterAt(x,z)||veilZone(x,z)>.42)continue;
   const relief=land(x,z),c=climate(x,z,relief),y=ground(x,z);
   if(y<11||Math.abs(relief.y-y)>8.9)continue;
   if(iceSurfaceCut(x,z,y))continue;

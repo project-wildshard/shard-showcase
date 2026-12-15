@@ -2297,3 +2297,11 @@ The main valley path runs below the eroded sandstone span. Four striated buttres
 ```sh
 node demos/infinite-frontier/capture-veilbreak-rain-window.mjs LOCAL_REVIEW_URL OUTPUT_DIR
 ```
+
+## Scree fans and weathered seams
+
+Weathering breaks the cliff strata at different scales instead of laying uniform stripes across the walls. Each visible talus fan has rooted flakes and gravel on the same terrain mesh the player walks, with the road kept clear. Generic spires and grass do not appear in this part of the canyon.
+
+```sh
+node demos/infinite-frontier/capture-veilbreak-scree-native.mjs LOCAL_REVIEW_URL OUTPUT_DIR
+```
