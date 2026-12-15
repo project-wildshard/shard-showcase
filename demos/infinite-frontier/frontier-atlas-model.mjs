@@ -88,6 +88,42 @@ export function drawFrontierAtlas({x,z,span,width,height}){
    basis[3*k+b]=pigment;
   }
  }
+ if(span>160000){
+  // Continental rendering averages actual height and wet fraction over a
+  // physical footprint instead of assigning one raw biome to each pixel.
+  const blur=new Float32Array(h.length),water=new Float32Array(h.length);
+  const px=span/width,rad=Math.max(2,Math.min(8,Math.round(11200/px)));
+  for(let y=0;y<height;y++)for(let x=0;x<width;x++){
+   let k=0,H=0,W=0;
+   for(let sy=-rad;sy<=rad;sy++)for(let sx=-rad;sx<=rad;sx++){
+    const q=Math.max(0,Math.min(height-1,y+sy))*width+Math.max(0,Math.min(width-1,x+sx)),
+       w=(rad+1-Math.abs(sx))*(rad+1-Math.abs(sy));
+    H+=h[q]*w;W+=(h[q]<WATER?1:0)*w;k+=w;
+   }
+   blur[y*width+x]=H/k;water[y*width+x]=W/k;
+  }
+  const ranges=[[112,139,119],[158,166,131],[194,180,140],[216,197,164],[236,229,204]];
+  const aqua=[73,115,128],shallows=[117,154,151],loam=[132,146,119],salt=[177,190,163];
+  for(let j=0;j<height;j++)for(let i=0;i<width;i++){
+   const k=j*width+i,y=blur[k],n=i?blur[k-1]:y,e=i+1<width?blur[k+1]:y;
+   const s=j?blur[k-width]:y,w=j+1<height?blur[k+width]:y;
+   const heightBand=Math.min(ranges.length-1,Math.max(0,(y-18)/47)),band=Math.floor(heightBand);
+   const hill=heightBand-band,shade=sat(.51+(n-e+s-w)*8.4/px),wet=water[k];
+   const near=Math.min(1,wet*1.40),grid=(i%Math.ceil(width/6)===0||j%Math.ceil(height/4)===0)?.954:1;
+   const contour=y>42&&Math.floor(y/28)!==Math.floor(n/28)&&Math.abs(y-n)>3.1;
+   for(let b=0;b<3;b++){
+    let soil=lerp(ranges[band][b],ranges[Math.min(4,band+1)][b],hill);
+    soil=lerp(soil,loam[b],sat((12-y)/35)*.52);
+    if(contour)soil*=.936;
+    let sea=lerp(shallows[b],aqua[b],sat((wet-.43)/.45));
+    sea=lerp(sea,salt[b],sat(1.-Math.abs(wet-.32)*9.)*.34);
+    const c=lerp(soil*(.78+shade*.39),sea,near);
+    pixel[k*4+b]=c*grid;
+   }
+   pixel[k*4+3]=255;
+  }
+  return pixel;
+ }
  for(let j=0;j<height;j++)for(let i=0;i<width;i++){
   const k=j*width+i,y=h[k],detail=(hash(i,j,327671)-.5)*3;
   const slope=(h[k-(i>0?1:0)]-h[k+(i+1<width?1:0)] +h[k+(j+1<height?width:0)]-h[k-(j>0?width:0)])/(span/width);

@@ -1581,3 +1581,11 @@ Ground noise still uses absolute world coordinates, but geometric derivatives us
 ```sh
 node demos/infinite-frontier/capture-frontier-rebased-normals.mjs LOCAL_REVIEW_URL OUTPUT_DIR
 ```
+
+## Continental relief
+
+The Atlas averages real elevation and wet-area fraction at continent scales. A north arrow and 100 km scale make the chart readable without inventing new terrain or altering the close-range survey.
+
+```sh
+node demos/infinite-frontier/capture-frontier-continental-map.mjs LOCAL_REVIEW_URL OUTPUT_DIR
+```

@@ -38,6 +38,18 @@ export function attachFrontierAtlas(player,showCompass,fieldSurvey=()=>[]){
   for(const a of rumors)pin(a,'#795749',zoom<=1?a.name:null);
   pin(player(),'#eac763','You');
   if(target)pin(target,'#a33a36','Marker');
+  if(continental){
+   const scale=plot.width*100000/origin.span;
+   const x=19,y=plot.height-19;
+   ctx.fillStyle='#f1e7cb';ctx.fillRect(x-5,y-17,Math.max(scale,48)+10,24);
+   ctx.strokeStyle='#414d45';ctx.lineWidth=1.3;ctx.beginPath();
+   ctx.moveTo(x,y-3);ctx.lineTo(x,y+3);ctx.moveTo(x,y);ctx.lineTo(x+scale,y);
+   ctx.moveTo(x+scale,y-3);ctx.lineTo(x+scale,y+3);ctx.stroke();
+   ctx.fillStyle='#252f28';ctx.font='600 10px system-ui';ctx.fillText('100 km',x,y-6);
+   ctx.fillStyle='#f1e7cb';ctx.fillRect(plot.width-30,11,18,30);
+   ctx.fillStyle='#29362e';ctx.font='bold 11px Georgia';ctx.fillText('N',plot.width-25,23);
+   ctx.beginPath();ctx.moveTo(plot.width-21,26);ctx.lineTo(plot.width-25,35);ctx.lineTo(plot.width-17,35);ctx.closePath();ctx.fill();
+  }
  }
  function listMarkers(){
   const p=player();
