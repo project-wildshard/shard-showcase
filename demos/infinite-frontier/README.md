@@ -3121,3 +3121,11 @@ A retaining apron with course-laid masonry, a roofed timber gallery, small light
 ```sh
 node demos/infinite-frontier/capture-frostglass-coldwater-overlook-native.mjs LOCAL_REVIEW_URL OUTPUT_DIR
 ```
+
+### Frostglass: sailmakers along the harbor descent
+
+Three shops face the existing walk opposite the harbor gallery. They have inset and occupied-looking timber openings, individual upper windows, ledges, awnings and tiled roof profiles grounded in the existing slope.
+
+```sh
+node demos/infinite-frontier/capture-frostglass-sailmakers-row-native.mjs LOCAL_REVIEW_URL OUTPUT_DIR
+```
