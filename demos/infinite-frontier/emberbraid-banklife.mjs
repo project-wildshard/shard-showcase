@@ -1,3 +1,4 @@
+import {makeWillowSprayRGBA} from './emberbraid-willow-cards.mjs';
 import {EMBER_STATION} from './emberbraid-gauge-field.mjs';
 import * as T from 'three';
 import {WATER,groundAtWalk,hash} from './world.mjs';
@@ -6,6 +7,14 @@ const H=(a,b)=>hash(a,b,171231),V=(x=0,y=0,z=0)=>new T.Vector3(x,y,z);
 const baseY=(s,v)=>{const p=emberSeat(s,v);return groundAtWalk(p.x,p.z);};
 const region=emberSeat(-310,0);
 const bankWind={value:0};
+let willowMap;
+function willowSprayMap(){
+ if(willowMap)return willowMap;
+ const {width,height,pixels}=makeWillowSprayRGBA();
+ willowMap=new T.DataTexture(pixels,width,height,T.RGBAFormat);
+ willowMap.colorSpace=T.SRGBColorSpace;willowMap.generateMipmaps=true;willowMap.minFilter=T.LinearMipmapLinearFilter;willowMap.magFilter=T.LinearFilter;willowMap.needsUpdate=true;
+ return willowMap;
+}
 export const setEmberBankWind=t=>{bankWind.value=t;};
 export const emberBankLifeNear=(x,z)=>Math.hypot(x-region.x,z-region.z)<2260;
 export function emberBraidPlants(){
@@ -88,7 +97,7 @@ export function buildEmberBraidBankLife(){
   clumps.setColorAt(i,a.wet?c('#e4ebc6'):c('#e0c5a2'));
  }
  clumps.computeBoundingSphere();clumps.receiveShadow=true;root.add(clumps);
- const P=[],COL=[],F=[];
+ const P=[],COL=[],UV=[],F=[];
  const wood=new T.CylinderGeometry(.52,.63,1,7);
  const woodMat=new T.MeshStandardMaterial({roughness:.96});
  const tube=(a,b,d,tint)=>{
@@ -113,11 +122,15 @@ export function buildEmberBraidBankLife(){
     P.push(...x0.toArray(),x0.x+w*ez,x0.y-dy*.48,x0.z-w*ex,x0.x+.40*rad*ex,x0.y-dy,x0.z+.40*rad*ez,
       x0.x-w*ez,x0.y-dy*.44,x0.z+w*ex);
     COL.push(...col.clone().multiplyScalar(1.16).toArray(),...col.toArray(),...col.clone().multiplyScalar(.86).toArray(),...col.toArray());
+    UV.push(.5,0,1,.46,.5,1,0,.46);
     F.push(start,start+1,start+2,start,start+2,start+3);
    }
   }
  }
- const crown=sheetGeo(P,COL,F),leaves=new T.Mesh(crown,mat);leaves.receiveShadow=true;root.add(leaves);
+ const crown=sheetGeo(P,COL,F).setAttribute('uv',new T.Float32BufferAttribute(UV,2));
+ const willowMat=new T.MeshStandardMaterial({map:willowSprayMap(),vertexColors:true,roughness:.92,alphaTest:.30,side:T.DoubleSide,alphaToCoverage:true});
+ willowMat.onBeforeCompile=mat.onBeforeCompile;willowMat.customProgramCacheKey=()=> 'emberbraid-discrete-willow-lancets-v1';
+ const leaves=new T.Mesh(crown,willowMat);leaves.receiveShadow=true;root.add(leaves);
  const trunks=new T.InstancedMesh(wood,woodMat,rows.length);
  for(let i=0;i<rows.length;i++){
   const [p,s,q,k]=rows[i];o.position.copy(p);o.scale.copy(s);o.quaternion.copy(q);o.updateMatrix();trunks.setMatrixAt(i,o.matrix);trunks.setColorAt(i,k);
@@ -126,7 +139,7 @@ export function buildEmberBraidBankLife(){
  return {root,clear(state,x,z){
   if(!emberBankLifeNear(x,z))return true;
   return fields.trees.every(t=>{const a=emberSeat(t.s,t.v);return Math.hypot(x-a.x,z-a.z)>.24*t.scale;});
- },receipt:{reedFans:fields.roots.length,willows:fields.trees.length,leafSheets:F.length/6,draws:3},dispose(){
-  clumps.dispose();trunks.dispose();reed.dispose();wood.dispose();crown.dispose();mat.dispose();woodMat.dispose();
+ },receipt:{reedFans:fields.roots.length,willows:fields.trees.length,leafSheets:F.length/6,individualLeafMask:true,draws:3},dispose(){
+  clumps.dispose();trunks.dispose();reed.dispose();wood.dispose();crown.dispose();mat.dispose();willowMat.dispose();woodMat.dispose();
  }};
 }

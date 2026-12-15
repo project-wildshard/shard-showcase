@@ -154,3 +154,8 @@ export function emberTowEntry(){
  const a=emberTowPoint(0),b=emberTowPoint(10);return {...a,yaw:Math.atan2(b.x-a.x,b.z-a.z),pitch:-.05};
 }
 export const EMBER_REED_GATE={id:'emberbraid-reed-gate',name:'Emberbraid · Reed Gate',...emberTowPoint(EMBER_TOW_LENGTH),tint:'#aab276'};
+
+export function emberWillowVistaEntry(){
+ const a=emberTowPoint(EMBER_TOW_LENGTH-63),b=emberTowPoint(EMBER_TOW_LENGTH-49);
+ return {...a,yaw:Math.atan2(b.x-a.x,b.z-a.z),pitch:-.037};
+}

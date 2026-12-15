@@ -2825,3 +2825,11 @@ A real shaded survey station lies beyond the towpath. A bronze 52-mark dial stan
 ```sh
 node demos/infinite-frontier/capture-emberbraid-sluice-gauge-native.mjs LOCAL_REVIEW_URL OUTPUT_DIR
 ```
+
+### Emberbraid: willow leaflets
+
+Cut foliage cards come from small individually generated lance-shaped leaves and veins, not a solid diamond. The same wind moves the open willow foliage; stems and trails are unchanged.
+
+```sh
+node demos/infinite-frontier/capture-emberbraid-willow-leaflets-native.mjs LOCAL_REVIEW_URL OUTPUT_DIR
+```
