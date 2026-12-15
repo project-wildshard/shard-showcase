@@ -1557,3 +1557,11 @@ The Atlas charts the western rim and then the south shelf. Walk on the high rim 
 ```sh
 node demos/infinite-frontier/capture-glasscoil-expedition.mjs LOCAL_REVIEW_URL OUTPUT_DIR
 ```
+
+## Organ Cliffs
+
+Jointed basalt columns root into both crater lakes and break their long shoreline silhouettes. The existing rim route and the gradual south swimming shelf remain clear.
+
+```sh
+node demos/infinite-frontier/capture-glasscoil-cliffs.mjs LOCAL_REVIEW_URL OUTPUT_DIR
+```
