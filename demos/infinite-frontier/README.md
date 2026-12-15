@@ -1717,3 +1717,11 @@ Local survey zoom traces both graded routes from their real control points. Mark
 ```sh
 node demos/infinite-frontier/capture-arc-graded-route-map.mjs LOCAL_REVIEW_URL OUTPUT_DIR
 ```
+
+## Marking the Glasscoil shelf
+
+Copper-edged shore marks frame the clear landing and swimming lane. Native release review verifies 16 real shore markers and a player-controlled walk on the landing shelf. The longer continuous rim-to-sail-to-swim script is supplied separately as an extended review, not implied by this local receipt.
+
+```sh
+node demos/infinite-frontier/capture-native-local-w868.mjs LOCAL_REVIEW_URL OUTPUT_DIR
+```
