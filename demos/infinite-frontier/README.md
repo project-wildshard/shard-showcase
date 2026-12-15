@@ -2009,3 +2009,11 @@ Both waterfall lips meet the valley through asymmetric schist walls. Stream foam
 ```sh
 node demos/infinite-frontier/capture-cloudroot-fallstone.mjs LOCAL_REVIEW_URL OUTPUT_DIR
 ```
+
+## Kestrel Gates
+
+Beyond Cloudroot lies a continuous slate cleft with three physical gates, extending the eastern map. Angular bands rise over 400 m above the local floor at the taller bends. Atlas and player collision use the same terrain as the visible cliffs. The entry review verifies movement in the western reach; the geometric test checks a roughly 6.56 km connected floor, not a completed foot traversal.
+
+```sh
+node demos/infinite-frontier/capture-kestrel-gates.mjs LOCAL_REVIEW_URL OUTPUT_DIR
+```

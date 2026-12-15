@@ -1,3 +1,4 @@
+import {KESTREL_LANDMARK} from './kestrel-gates.mjs';
 import {cloudBrookLandmark,cloudFallLandmark,cloudMillLandmark,cloudRootLandmark,cloudRootVistaLandmark} from './cloudroot-vale.mjs';
 import {crownSteamLandmark} from './arc-crown-steam-site.mjs';
 import {crownRimLookout} from './arc-crown-rim-trail.mjs';
@@ -27,6 +28,7 @@ export const WORLD_VISIT_LIMIT=1e8;
 export const atlasSpans=[1600,4800,16000,54000,160000,420000,720000,1440000];
 export const CONTINENTAL_ATLAS_SPAN=720000;
 export const continentalLandmarks=[
+ KESTREL_LANDMARK,
  {id:'glasscoil-caldera',name:'Glasscoil Caldera',...glassCoilReviewSeat(),major:true,tint:'#459193'},
  {id:'fernreach-watershed',name:'Fernreach',...fernSeat(fernValleyCentre(-420)-43,-420),major:true,tint:'#527c52'},
  {id:'ivory-gorge-region',name:'Ivory Gorge',x:-151698.59,z:31674,major:true,tint:'#765da0'},

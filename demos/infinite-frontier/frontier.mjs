@@ -1,3 +1,5 @@
+import {coatKestrelStrata} from './kestrel-strata.mjs';
+import {isKestrelGates,kestrelArrival} from './kestrel-gates.mjs';
 import {buildCloudFallstone,cloudFallstoneNear} from './cloudroot-fallstone.mjs';
 import {coatCloudrootGround,cloudrootGroundRevision} from './cloudroot-ground-look.mjs';
 import {buildCloudFallsWay,cloudFallsWayNear,cloudFallsWaySeat} from './cloudroot-falls-way.mjs';
@@ -265,6 +267,7 @@ coatFernreachCliffs(material);
 coatGlasscoil(material);
 coatArcBasalt(material);
 coatCloudrootGround(material);
+coatKestrelStrata(material);
 coatSaltglassSand(material);
 coatSkyrimeTrough(material);
 coatStillreedFloodplain(material);
@@ -515,6 +518,7 @@ const expeditions={
  'cloudroot-bridge-riverside':mode==='cloudroot-bridge-riverside'?cloudBridgeRiversideSeat():null,
  'cloudroot-bridge':mode==='cloudroot-bridge'?cloudBridgeReviewSeat():null,
  'cloudroot-post-road':mode==='cloudroot-post-road'?cloudPostRoadSeat():null,
+ 'kestrel-gates':mode==='kestrel-gates'?kestrelArrival():null,
  'cloudroot-folded-falls':mode==='cloudroot-folded-falls'?cloudFallSeat():null,
  'cloudroot-falls-road':mode==='cloudroot-falls-road'?cloudFallsWaySeat():null,
  'cloudroot-mill':mode==='cloudroot-mill'?cloudMillEntry():null,
@@ -1677,6 +1681,7 @@ function updateWaterMirror(){
 function worldPlaceName(x,z){
  const p=glassCoilLocal(x,z);
  if(Math.hypot(p.u,p.v)<3600)return 'Glasscoil Caldera';
+ if(isKestrelGates(x,z))return 'Kestrel Gates';
  if(isCloudRootVale(p.u,p.v))return 'Cloudroot Vale';
  if(crownLocal(p.u,p.v).r<1.55)return 'Crown Cirque';
  if(p.u>7400&&p.u<69400&&Math.abs(p.v-glassArcAxis(p.u))<18500)return 'Eastern Volcanic Arc';
