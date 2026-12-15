@@ -2865,3 +2865,11 @@ Detached shale shards collect on the lower sides of the Red Ramparts, and smalle
 ```sh
 node demos/infinite-frontier/capture-emberbraid-quarry-talus-native.mjs LOCAL_REVIEW_URL OUTPUT_DIR
 ```
+
+### Emberbraid: the Copper Quarry works
+
+A carrier runs along a 51 m sagging cable between two grounded timber towers. The wheels turn with the carrier, clear of the high rock, and the quarry foot trail remains open. Verify the upper route on foot and use the survey sail for the workings overview.
+
+```sh
+node demos/infinite-frontier/capture-emberbraid-quarry-hoist-native.mjs LOCAL_REVIEW_URL OUTPUT_DIR
+```
