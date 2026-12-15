@@ -1405,3 +1405,11 @@ A 32 m clinker-hulled cutter with two curved stitched lateen sails rocks at its 
 ```sh
 node demos/infinite-frontier/capture-saltglass-anchorage-cutter.mjs LOCAL_REVIEW_URL OUTPUT_DIR
 ```
+
+## East Spit wind houses
+
+Four market arcades run along the rise behind the landing, with glazed ceramic bins and curved seamed roofs. The bays face the approach and the established ramp-to-shore route stays open.
+
+```sh
+node demos/infinite-frontier/capture-saltglass-east-arcades.mjs LOCAL_REVIEW_URL OUTPUT_DIR
+```
