@@ -1801,3 +1801,11 @@ Ten groups of tapered, jointed columns trace the broken edge of an older lava fl
 ```sh
 node demos/infinite-frontier/capture-native-local-w876.mjs LOCAL_REVIEW_URL OUTPUT_DIR
 ```
+
+## Shore profile and light
+
+The amber reed banks use long, curved leaf blades and slender seed heads. Slow water bands vary the lake reflections without washing the near shore flat.
+
+```sh
+node demos/infinite-frontier/capture-native-local-w877.mjs LOCAL_REVIEW_URL OUTPUT_DIR
+```

@@ -7,7 +7,7 @@ const M=Math.PI*2,SEED=210873;
 const H=(u,v)=>{const s=glassCoilSeat(u,v);return groundAtWalk(s.x,s.z)};
 const lakes=[[-530,-420,1560,1055,0],[1425,-1140,1060,724,.609]];
 const limits=[[.18,.76],[1.06,2.31],[2.51,3.81],[4.1,5.77]];
-const colors=['#353c2b','#505837','#6c633b','#958055','#c69d6c','#75422f','#b5946b'].map(c=>new T.Color(c));
+const colors=['#353c2b','#505837','#6c633b','#826c4e','#ae8b56','#68462e','#947747'].map(c=>new T.Color(c));
 export function surveyReedBanks(){
  const beds=[];
  for(const [lake,[x,z,rx,rz,bearing]] of lakes.entries()){
@@ -64,20 +64,32 @@ export function buildGlassReedBanks(){
     b.i.push(j,j+1,j+2,j,j+2,j+3);
    }
    stems++;
-   const a=.42+.22*rich,ey=y+a*h,ex=x+a*a*co*grow,ez=z+a*a*si*grow;
-   const j=add(ex,ey,ez,base,.3*h);
-   add(ex+.35*co-.085*si,ey+.29,ez+.35*si+.085*co,tone,.45*h);
-   add(ex+.68*co,ey+.51,ez+.68*si,colors[3],.68*h);
-   add(ex+.35*co+.050*si,ey+.45,ez+.35*si-.05*co,tone,.39*h);
-   b.i.push(j,j+1,j+2,j,j+2,j+3);
+   const a=.38+.27*rich,ey=y+a*h,ex=x+a*a*co*grow,ez=z+a*a*si*grow;
+   const L=.41+.48*rich,lean=.20+.25*hash(k,n,178013),start=b.v.length/3;
+   for(let j=0;j<=5;j++){
+    const t=j/5,width=.065*Math.pow(Math.sin(Math.PI*(.16+.84*t)),.76)+.0015;
+    const bend=L*t,rx=ex+bend*co-lean*t*t*si,rz=ez+bend*si+lean*t*t*co;
+    const ry=ey+(.75*t-.59*t*t)*L+(q%2?.12:0)*t;
+    const tint=tone.clone().lerp(colors[3],t*t*.40);
+    add(rx-width*si,ry,rz+width*co,tint,(.31+.45*t)*h);
+    add(rx+width*si,ry+.018*Math.sin(t*Math.PI),rz-width*co,tint,(.31+.45*t)*h);
+    if(j){const k=start+2*(j-1);b.i.push(k,k+1,k+3,k,k+3,k+2);}
+   }
    if(q%3===1){
-    const color=colors[5].clone().lerp(colors[4],rich),tipx=x+co*grow,tipz=z+si*grow,tipy=y+h-.1;
-    for(let s=0;s<4;s++){
-     const a=s*M/4,b0=(s+1)*M/4,r=.104+.038*rich;
-     const j=add(tipx+r*Math.cos(a),tipy-.05,tipz+r*Math.sin(a),color,h);
-     add(tipx+r*Math.cos(b0),tipy-.05,tipz+r*Math.sin(b0),color,h);
-     add(tipx+.09*co,tipy+.37,tipz+.09*si,colors[6],h*1.19);
-     b.i.push(j,j+1,j+2);
+    const color=colors[5].clone().lerp(colors[4],rich),tipx=x+co*grow,tipz=z+si*grow,tipy=y+h-.09;
+    const where=[[-.16,.018],[-.09,.044],[.065,.056],[.20,.042],[.30,.022],[.36,.003]];
+    const o=b.v.length/3,chem=.69+.39*rich;
+    for(let ring=0;ring<where.length;ring++){
+     const [dy,r]=where[ring],t=ring/(where.length-1);
+     const pigment=color.clone().lerp(colors[6],t*t*.78);
+     for(let s=0;s<5;s++){
+      const a=s*M/5,n=.85+.33*hash(k,ring*7+s+q,SEED+9);
+      add(tipx+dy*.37*co+r*n*Math.cos(a),tipy+dy*chem,tipz+dy*.37*si+r*n*Math.sin(a),pigment,h*(1+.18*t));
+     }
+     if(ring)for(let s=0;s<5;s++){
+      const a=o+(ring-1)*5+s,c=o+(ring-1)*5+(s+1)%5;
+      b.i.push(a,c,c+5,a,c+5,a+5);
+     }
     }
     heads++;
    }
