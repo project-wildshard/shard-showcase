@@ -1,29 +1,14 @@
 // A dry shelf off the shallow pool lips. Follow the route’s same
 // outline in the local Atlas, movement review, and terrain-backed model.
 import * as T from 'three';
-import {opalSeat,opalLocal} from './opal-terraces.mjs';
+import {OPAL_RIM_RANGE,opalRimTrail} from './opal-west-rim-field.mjs';
+export {OPAL_RIM_RANGE,opalRimTrail,opalRimSideDistance,OPAL_RIM_MARK,opalRimEntry} from './opal-west-rim-field.mjs';
 import {groundAtWalk,hash} from './world.mjs';
-export const OPAL_RIM_RANGE=[-3500,3450];
 const [first,last]=OPAL_RIM_RANGE;
-const cap=x=>Math.max(0,Math.min(1,x));
 const r=(i,j)=>hash(i,j,14520);
 const pigments=['#b0a787','#bcb49a','#99947f','#c4bc9d','#797b65','#c3a36e'].map(x=>new T.Color(x));
-export function opalRimTrail(s){
- const q=cap((s-first)/(last-first)),t=-990-74*Math.sin(q*7*Math.PI)**2-54*Math.sin(q*3*Math.PI)+22*Math.sin(s*.013);
- return {...opalSeat(s,t),s,t};
-}
-export function opalRimSideDistance(x,z){
- const q=opalLocal(x,z);if(q.s<first-17||q.s>last+17)return Infinity;
- const p=opalRimTrail(q.s),d=(opalRimTrail(q.s+.7).t-opalRimTrail(q.s-.7).t)/1.4;
- return Math.abs(p.t-q.t)/Math.hypot(1,d);
-}
 const O=opalRimTrail(first),M=opalRimTrail((first+last)*.5);
 export const opalRimNear=(x,z)=>Math.hypot(x-M.x,z-M.z)<4590;
-export const OPAL_RIM_MARK={id:'opal-far-rim',name:'Opal · Upper White Rim',...opalRimTrail(last)};
-export function opalRimEntry(){
- const a=opalRimTrail(-2090),b=opalRimTrail(-2060);
- return {...a,yaw:Math.atan2(b.x-a.x,b.z-a.z),pitch:-.078};
-}
 export function buildOpalRimPath(){
  const root=new T.Group();root.name='Opal · the seven-rim trail';root.position.set(O.x,0,O.z);
  const m=new T.MeshStandardMaterial({vertexColors:true,side:T.DoubleSide,roughness:.90,polygonOffset:true,polygonOffsetFactor:-1});

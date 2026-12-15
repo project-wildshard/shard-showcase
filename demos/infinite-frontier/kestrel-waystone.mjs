@@ -1,19 +1,15 @@
 import * as T from 'three';
 import {glassCoilLocal} from './glasscoil-caldera.mjs';
-import {kestrelLocalInArc,kestrelCenter,kestrelSeat} from './kestrel-gates.mjs';
+import {kestrelLocalInArc} from './kestrel-gates.mjs';
+import {KESTREL_WAYSTONE,KESTREL_WAYSTONE_S,KESTREL_WAYSTONE_T,waystoneLocalSeat,kestrelWaystoneEntry} from './kestrel-waystone-field.mjs';
+export {KESTREL_WAYSTONE,kestrelWaystoneEntry} from './kestrel-waystone-field.mjs';
 import {groundAtWalk,hash} from './world.mjs';
-const S=-1110,D=kestrelCenter(S)+28;
-const seat=(s,t)=>kestrelSeat(S+s,D+t);
-export const KESTREL_WAYSTONE={id:'kestrel-waystone',name:'Kestrel · Mile Arch',...seat(0,0)};
+const S=KESTREL_WAYSTONE_S,D=KESTREL_WAYSTONE_T,seat=waystoneLocalSeat;
 const O=KESTREL_WAYSTONE,tablet=seat(11.2,4.0);
 const hues=['#54605c','#77807a','#495955','#686d63','#899188','#3d4a48','#726d53'].map(c=>new T.Color(c));
 const P=(s,t)=>{const a=seat(s,t);return groundAtWalk(a.x,a.z);};
 export const kestrelWaystoneNear=(x,z)=>Math.hypot(x-O.x,z-O.z)<860;
 export const canTraceKestrelWaystone=(x,z)=>Math.hypot(x-tablet.x,z-tablet.z)<4.35;
-export function kestrelWaystoneEntry(){
- const a=seat(-28,0),b=seat(8.8,2.9);
- return {...a,yaw:Math.atan2(b.x-a.x,b.z-a.z),pitch:.012};
-}
 export function clearKestrelWaystone(x,z){
  if(Math.hypot(x-O.x,z-O.z)>22)return true;
  const a=glassCoilLocal(x,z),q=kestrelLocalInArc(a.u,a.v),s=q.s-S,t=q.t-D;

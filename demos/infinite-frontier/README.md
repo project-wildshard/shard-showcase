@@ -2153,3 +2153,11 @@ A connected limestone ridge rises across the north side of Opal in the same terr
 ```sh
 node demos/infinite-frontier/capture-opal-northern-reef.mjs LOCAL_REVIEW_URL OUTPUT_DIR
 ```
+
+## Atlas rendering
+
+The map worker loads only shared geographic data, not the game’s rendering modules or browser-only import map. The native check waits for the real terrain chart, selects the Opal marker, closes the Atlas and verifies the new target.
+
+```sh
+node demos/infinite-frontier/capture-opal-atlas-target.mjs LOCAL_REVIEW_URL OUTPUT_DIR
+```
