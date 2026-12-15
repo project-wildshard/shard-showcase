@@ -1413,3 +1413,11 @@ Four market arcades run along the rise behind the landing, with glazed ceramic b
 ```sh
 node demos/infinite-frontier/capture-saltglass-east-arcades.mjs LOCAL_REVIEW_URL OUTPUT_DIR
 ```
+
+## Fernreach fall line
+
+This far-western watershed has an ascendant sequence of two shale ledges, a 3.96 km surveyed bed and green native banks. The lower dry channel is walkable. The boundary blends back into the seeded terrain; the other regions retain their tested ground.
+
+```sh
+node demos/infinite-frontier/capture-fernreach-watershed.mjs LOCAL_REVIEW_URL OUTPUT_DIR
+```

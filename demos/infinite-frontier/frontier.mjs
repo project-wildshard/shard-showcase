@@ -1,3 +1,5 @@
+import {fernreachEntry} from './fernreach-fall-line.mjs';
+import {coatFernreachCliffs} from './fernreach-cliff-look.mjs';
 import {saltglassArcadesAllow,buildEastSpitArcades} from './saltglass-east-arcades.mjs';
 import {saltglassCutter,saltglassCutterClear,buildSaltglassAnchorageCutter} from './saltglass-anchorage-cutter.mjs';
 import {saltglassPalmsClear,buildSaltglassDunePalms} from './saltglass-dune-palms.mjs';
@@ -220,6 +222,7 @@ const setMarketRoad=coatMarketRoad(material);
 coatRussetEscarpment(material);
 coatCinderBasin(material);
 coatIvoryGorge(material);
+coatFernreachCliffs(material);
 coatSaltglassSand(material);
 coatSkyrimeTrough(material);
 coatStillreedFloodplain(material);
@@ -452,6 +455,7 @@ const expeditions={
  'ivory-sun-rooms':mode==='ivory-sun-rooms'?{x:observatory.x-33,z:observatory.z-10.3,yaw:Math.PI*.50,pitch:.037}:null,
  'ivory-gorge-rim':mode==='ivory-gorge-rim'?ivoryRimEntry():null,
  'ivory-gorge':mode==='ivory-gorge'?ivoryGorgeEntry():null,
+ 'fernreach-fall-line':mode==='fernreach-fall-line'?fernreachEntry():null,
  'saltglass-islands':mode==='saltglass-islands'?saltglassEntry():null,
  'saltglass-trade-pier':mode==='saltglass-trade-pier'?saltglassTradePierEntry():null,
  'saltglass-ferry':mode==='saltglass-ferry'?saltglassFerryEntry:null,

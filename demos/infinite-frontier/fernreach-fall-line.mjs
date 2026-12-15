@@ -1,0 +1,38 @@
+// Fernreach's seeded watershed occupies one collar in the far western
+// highlands. Coordinate-dependent, deterministic and independent of LOD.
+export const FERNREACH={x:-188425,z:-75870,RX:3400,RZ:3510,yaw:.37};
+const c=Math.cos(FERNREACH.yaw),s=Math.sin(FERNREACH.yaw),mix=(a,b,t)=>a+(b-a)*t;
+const clamp=q=>Math.min(1,Math.max(0,q));
+const sm=(a,b,t)=>{const q=clamp((t-a)/(b-a));return q*q*(3-2*q);};
+export function fernLocal(x,z){
+ const dx=x-FERNREACH.x,dz=z-FERNREACH.z;return {u:c*dx-s*dz,v:s*dx+c*dz};
+}
+export function fernSeat(u,v){return{x:FERNREACH.x+c*u+s*v,z:FERNREACH.z-s*u+c*v};}
+export const fernValleyCentre=v=>142*Math.sin(v/438+.4)+83*Math.sin(v/692-1.1)+27*Math.sin(v/179);
+export function fernChannelLevel(v){
+ // Two distinct ledges with a broad, sloped intermediate apron.
+ return (23.5+96*(1-sm(-835,-565,v))+73*(1-sm(-1580,-1430,v))+
+   11*(1-sm(490,1340,v))+4*Math.sin(v/293));
+}
+export function fernreachHeight(x,z,h,N){
+ const {u,v}=fernLocal(x,z);if(Math.abs(u)>FERNREACH.RX||Math.abs(v)>FERNREACH.RZ)return h;
+ const influence=(1-sm(2060,3300,Math.abs(u)))*(1-sm(2200,3510,Math.abs(v)));
+ if(influence<=0)return h;
+ const centre=fernValleyCentre(v),side=u-centre,d=Math.abs(side);
+ const north=1-sm(-660,560,v);
+ const banks=68+37*N(u*.0029+84,v*.0023-19)+15*Math.cos(v/770)+25*north;
+ const throat=28+76*(1-sm(-940,-566,v))+.58*(north*38+11)+15*Math.sin(v/340);
+ const ledge=sm(Math.max(25,throat),Math.max(215,throat+390),d);
+ const torn=N(u*.014+71,v*.011-88),rock=N(u*.0041+137,v*.0062-72);
+ const ridg=1.-Math.abs(2*N(d*.0031,v*.0029+22)-1);
+ const wall=124+65*banks/120+73*Math.pow(ridg,3.1);
+ const core=fernChannelLevel(v)+(torn-.52)*4.7;
+ const overhang=26*rock*sm(78,245,d)*(1-sm(321,473,d))*Math.sin(v*.013+u*.007);
+ const peak=core+wall*ledge+overhang;
+ const basin=mix(peak,h,sm(420,1880,d)*.81);
+ return mix(h,basin,influence*.99);
+}
+export function fernreachEntry(){
+ const v=302,u=fernValleyCentre(v)-24,a=fernSeat(u,v),b=fernSeat(fernValleyCentre(-477),-477);
+ return {...a,yaw:Math.atan2(b.x-a.x,b.z-a.z),pitch:.045};
+}
