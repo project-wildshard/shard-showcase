@@ -1921,3 +1921,11 @@ The map now leads east of the Crown into a long sheltered valley. Its open floor
 ```sh
 node demos/infinite-frontier/capture-native-local-w892.mjs LOCAL_REVIEW_URL OUTPUT_DIR
 ```
+
+## Cloudroot canopy
+
+Bent trunks and layered crowns follow the basin shelters. Trees grow from the real terrain, have solid trunks, and leave the walking shelf clear. Visible batches follow the player instead of loading the entire forest at full detail.
+
+```sh
+node demos/infinite-frontier/capture-native-local-w893.mjs LOCAL_REVIEW_URL OUTPUT_DIR
+```
