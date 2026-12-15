@@ -3057,3 +3057,11 @@ Wind-trained cedars frame the existing approach. Their crooked trunks, swept bra
 ```sh
 node demos/infinite-frontier/capture-frostglass-cedar-bank-native.mjs LOCAL_REVIEW_URL OUTPUT_DIR
 ```
+
+### Frostglass: the near shore
+
+Coldwater now has a patchwork of cold moss, low scrub and water-sorted shale instead of an unbroken gray slope. The close ground has real rooted geometry and metre-scale material detail but keeps the actual footpath and market clear.
+
+```sh
+node demos/infinite-frontier/capture-frostglass-coldwater-shingle-native.mjs LOCAL_REVIEW_URL OUTPUT_DIR
+```

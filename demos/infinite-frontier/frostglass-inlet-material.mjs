@@ -48,11 +48,26 @@ export function coatFrostglass(material){
        float mark=1.-smoothstep(3.8,43.,lane);
        rock=mix(rock,mix(vec3(.224,.276,.239),vec3(.452,.507,.426),.41*rough+.31*grit),mark*.94);
       }
+      // A three-scale gravel and scrub mosaic belongs to the dry shore,
+      // not a giant seamless neutral surface beneath the foreground.
+      float bank=(smoothstep(375.,482.,m.x)*(1.-smoothstep(676.,764.,m.x))*
+        smoothstep(-905.,-827.,m.y)*(1.-smoothstep(-658.,-611.,m.y)))*
+        smoothstep(7.6,12.6,y)*(1.-smoothstep(41.,51.,y))*(1.-smoothstep(.46,.82,slope));
+      if(bank>.001){
+       float mottled=fBm(m*vec2(.215,.146)+vec2(8.1,6.4));
+       float fresh=fBm(m*vec2(.583,.412)+vec2(41.,95.));
+       float stone=mix(lsN(m*vec2(7.3,9.4)+vec2(12.,48.)),.53,smoothstep(.046,.24,f));
+       float cluster=smoothstep(.34,.72,mottled+.15*rough);
+       vec3 shingle=mix(vec3(.168,.189,.164),vec3(.429,.412,.312),.44*mottled+.24*fresh+.26*stone);
+       vec3 moss=mix(vec3(.130,.209,.119),vec3(.412,.427,.237),.59*fresh+.26*stone);
+       shingle=mix(shingle,moss,cluster*.76);
+       rock=mix(rock,shingle,bank*.94);
+      }
       diffuseColor.rgb=mix(diffuseColor.rgb,rock,fade*.99);
       roughnessFactor=mix(roughnessFactor,.92-.21*wet,fade);
      }
     }
    }`);
  };
- material.customProgramCacheKey=()=>cache()+':frostglass-wet-slate-cold-slip-profiled-stacks';
+ material.customProgramCacheKey=()=>cache()+':frostglass-wet-slate-cold-slip-profiled-stacks-shingle-bank';
 }
