@@ -1429,3 +1429,11 @@ A four-kilometre physical water surface follows the two escarpment drops and the
 ```sh
 node demos/infinite-frontier/capture-fernreach-whitewater.mjs LOCAL_REVIEW_URL OUTPUT_DIR
 ```
+
+## Fernreach cedar banks
+
+Twenty-four families of tiered cedar geometry follow the native benches around the whitewater. Detail changes by viewer distance and sail altitude; the creek and its dry-side foot corridor remain unobstructed.
+
+```sh
+node demos/infinite-frontier/capture-fernreach-cedar-banks.mjs LOCAL_REVIEW_URL OUTPUT_DIR
+```
