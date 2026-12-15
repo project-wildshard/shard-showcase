@@ -3,7 +3,7 @@ import {GLASSCOIL} from './glasscoil-caldera.mjs';
 // read the same geological field out to 24 km without creating collision,
 // trees or physics outside the active chunk window.
 import * as T from 'three';
-import {land,TILE,WATER,tileHeight,FAR} from './world.mjs';
+import {land,TILE,WATER,tileHeight,renderedHeight,FAR} from './world.mjs';
 import {climate} from './frontier-climate.mjs';
 const radii=[5.5*TILE,6.25*TILE,7.4*TILE,9.1*TILE,11.4*TILE,14.3*TILE,17.8*TILE,22.3*TILE,27.4*TILE,33*TILE,41*TILE,51*TILE,64*TILE,78*TILE,94*TILE];
 const cuts=176;
@@ -60,12 +60,15 @@ export function makeFrontierHorizon(){
   if(!enabled||current===cx+':'+cz)return;
   current=cx+':'+cz;
   glassMode=!!groundMat&&Math.hypot((cx+.5)*TILE-GLASSCOIL.x,(cz+.5)*TILE-GLASSCOIL.z)<3250;
-  const levels=glassMode?wide:radii,count=glassMode?300:cuts,inner=count*4;
+  const levels=glassMode?wide:radii,count=glassMode?352:cuts,inner=count*4;
   const P=[],C=[],I=[],nearEnd=15;let split=0;
   for(let ri=0;ri<levels.length;ri++)for(let j=0;j<(ri===0?inner:count);j++){
    const p=horizonRingPoint(cx,cz,ri,j,ri===0?inner:count,levels),s=farSurface(p.x,p.z);
    const volcanic=glassMode&&Math.hypot(p.x-GLASSCOIL.x,p.z-GLASSCOIL.z)<5460;
-   const y=ri===0?(volcanic?edge(cx,cz,p.x,p.z):Math.max(WATER+.029,edge(cx,cz,p.x,p.z))):(volcanic?s.bed:s.y);
+   // The enhanced perimeter has exactly two samples per far-grid
+   // interval. Use the actual streamed triangles at both samples, not a
+   // rounded vertex height or a vertical offset that leaves a light leak.
+   const y=ri===0?(volcanic?renderedHeight(Math.floor(p.x/TILE),Math.floor(p.z/TILE),p.x,p.z,FAR):Math.max(WATER+.029,edge(cx,cz,p.x,p.z))):(volcanic?s.bed:s.y);
    if(ri===nearEnd&&j===0)split=I.length;
    P.push(p.x,y,p.z);C.push(...s.c.toArray());
    if(ri===1){

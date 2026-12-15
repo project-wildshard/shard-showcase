@@ -1613,3 +1613,11 @@ Local clear sky, cool haze and warm diagonal sunlight reveal the valley relief t
 ```sh
 node demos/infinite-frontier/capture-glasscoil-clear-basin.mjs LOCAL_REVIEW_URL OUTPUT_DIR
 ```
+
+## Caldera terrain stitch
+
+The middle terrain bands interpolate the exact far-chunk boundary instead of rounding to the nearest height, closing the thin light leaks seen in oblique flight.
+
+```sh
+node demos/infinite-frontier/capture-glasscoil-exact-edge.mjs LOCAL_REVIEW_URL OUTPUT_DIR
+```
