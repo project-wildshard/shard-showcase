@@ -1,0 +1,10 @@
+import assert from 'node:assert/strict';
+import {buildOpalIbises,opalIbisesEntry} from './opal-ibises.mjs';
+import {opalSeat,opalBasins,opalBasinOffset} from './opal-terraces.mjs';
+const a=opalIbisesEntry(),p=opalSeat(...opalBasinOffset(opalBasins[2],-1.45,1.009)),g=buildOpalIbises();
+assert(g.receipt.opalIbisFlocks===6&&g.receipt.opalIbisBirds>40);
+g.tick(10,a.x,a.z,true);assert(g.state().ibisesAloft===0&&g.state().visibleIbises>=6);
+g.tick(11,p.x,p.z,true);g.tick(14,p.x,p.z,true);
+assert(g.state().ibisesAloft>5);
+g.tick(26,p.x,p.z,false);assert(g.state().ibisesAloft===0);
+console.log({...g.receipt,...g.state()});g.dispose();

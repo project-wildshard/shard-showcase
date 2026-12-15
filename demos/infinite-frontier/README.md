@@ -2217,3 +2217,11 @@ A walkway climbs from the rooted bank out above the 154 m lake where its footing
 ```sh
 node demos/infinite-frontier/capture-opal-reed-pier.mjs LOCAL_REVIEW_URL OUTPUT_DIR
 ```
+
+## Ibises on the white banks
+
+Ibises have articulated wing fans and legs and start at grounded positions above the pool lips. When a walker approaches a flock it takes off and settles back at the bay. The native review walks up to the bank and catches the actual flight response.
+
+```sh
+node demos/infinite-frontier/capture-opal-ibis-approach.mjs LOCAL_REVIEW_URL OUTPUT_DIR
+```
