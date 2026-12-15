@@ -3,7 +3,7 @@
 import * as T from 'three';
 
 const regimes={
- frostglass:{sky:'#285374',horizon:'#aac6cc',sunrise:'#ffdab2',cloud:'#e7eee8',under:'#6b8b9c',fog:'#a5c2c8',water:'#6d9ea8',cover:.47,heat:.017},
+ frostglass:{sky:'#275c87',horizon:'#b9c0bf',sunrise:'#ffb577',cloud:'#f3e6d7',under:'#5a7798',fog:'#91aab9',water:'#427d86',cover:.23,heat:.020},
  thunderglass:{sky:'#26486e',horizon:'#a8bac4',sunrise:'#ffdda4',cloud:'#e2e9e5',under:'#597182',fog:'#9eafbd',water:'#7ca3b5',cover:.53,heat:.023},
  morrow:{sky:'#244b67',horizon:'#acb7a8',sunrise:'#ffce94',cloud:'#e5d8bf',under:'#52697b',fog:'#889d9d',water:'#608890',cover:.39,heat:.061},
  ember:{sky:'#2b5571',horizon:'#d8bbaa',sunrise:'#ffad74',cloud:'#e6c8af',under:'#7f8c9e',fog:'#aa9e9a',water:'#789598',cover:.31,heat:.19},

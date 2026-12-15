@@ -1,3 +1,4 @@
+import {frostStackRelief} from './frostglass-stack-profiles.mjs';
 export const FROSTGLASS=Object.freeze({x:-198370.73727220483,z:24114.011448790123,yaw:.83});
 const {x:X,z:Z,yaw}=FROSTGLASS,C=Math.cos(yaw),S=Math.sin(yaw),cl=t=>Math.max(0,Math.min(1,t));
 const sm=(a,b,t)=>{const x=cl((t-a)/(b-a));return x*x*(3-2*x);};
@@ -98,9 +99,11 @@ export const FROST_STACKS=[
 ].map(([s,v,a,b,h,z])=>({s,v,a,b,h,c:Math.cos(z),u:Math.sin(z)}));
 function stackStone(s,b,h,N){
  let y=h;
- for(const a of FROST_STACKS){
+ for(const [i,a] of FROST_STACKS.entries()){
   const x=s-a.s,z=b-a.v;if(Math.abs(x)>a.a*1.31||Math.abs(z)>a.b*1.40)continue;
   const u=(x*a.c-z*a.u)/a.a,v=(x*a.u+z*a.c)/a.b,t=Math.atan2(v,u);
+  const relief=frostStackRelief(i,u,v,a.h,N);
+  if(relief!==null){y=Math.max(y,h+relief);continue;}
   const r=Math.hypot(u,v)/(1+.14*Math.cos(t*3+.5)+.081*Math.sin(t*5+.6*a.u));
   if(r>1.21)continue;
   const cut=1-Math.abs(2*N(s*.052+81,b*.018-16)-1),base=(1-sm(.59,1.18,r))*38;

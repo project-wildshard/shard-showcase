@@ -27,6 +27,12 @@ export function coatFrostglass(material){
       vec3 iron=mix(vec3(.083,.157,.170),vec3(.398,.441,.444),.26+.31*backdrop+.27*seams);
       iron=mix(iron,vec3(.63,.549,.415),.51*smoothstep(.89,.988,seams)*slope);
       iron*=1.-.28*slope*smoothstep(.48,.95,str);
+      float foldPhase=y*.31+m.x*.082-m.y*.241+2.9*rough;
+      float terrace=.5+.5*cos(foldPhase+.36*cos(foldPhase*2.3));
+      float fracture=1.-abs(2.*fBm(m*vec2(.089,.028)+vec2(y*.021,-y*.056))-1.);
+      iron*=1.-.45*smoothstep(.49,.92,fracture)*slope;
+      iron=mix(iron,mix(vec3(.085,.118,.136),vec3(.485,.503,.417),terrace*.54+.40*backdrop),.60*slope);
+      iron=mix(iron,vec3(.683,.583,.432),.52*smoothstep(.91,.99,terrace)*slope*backdrop);
       vec3 tundra=mix(vec3(.118,.199,.160),vec3(.401,.435,.297),.36+.31*rough+.20*grit);
       vec3 rock=mix(tundra,iron,.28+.58*slope);
       float wet=1.-smoothstep(8.1,15.3,y);
@@ -48,5 +54,5 @@ export function coatFrostglass(material){
     }
    }`);
  };
- material.customProgramCacheKey=()=>cache()+':frostglass-wet-slate-cold-slip';
+ material.customProgramCacheKey=()=>cache()+':frostglass-wet-slate-cold-slip-profiled-stacks';
 }

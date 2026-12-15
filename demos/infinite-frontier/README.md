@@ -3017,3 +3017,11 @@ Board the Splitter at Coldwater with F, steer across the inlet, slow beside Need
 ```sh
 node demos/infinite-frontier/capture-frostglass-inlet-skiff-native.mjs LOCAL_REVIEW_URL OUTPUT_DIR
 ```
+
+### Frostglass: Coldwater visual rebuild
+
+The existing route now leads into a shore composition with distinct rock silhouettes, two nearer headlands and a red timber lockhouse. Low warm light separates the near shore from blue distance. High graphics can reflect the actual landscape and buildings in moving teal water. The graded paths, quays and skiff connection retain their existing links.
+
+```sh
+node demos/infinite-frontier/capture-frostglass-coldwater-reflections-native.mjs LOCAL_REVIEW_URL OUTPUT_DIR
+```
