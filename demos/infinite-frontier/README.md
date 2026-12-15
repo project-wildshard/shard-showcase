@@ -1645,3 +1645,11 @@ Track the saddle from the Atlas. The three arches count only when crossed contin
 ```sh
 node demos/infinite-frontier/capture-arc-windgate-expedition.mjs LOCAL_REVIEW_URL OUTPUT_DIR
 ```
+
+## Ashwind Station
+
+Six shaded canvas bays, dressed stone cisterns and low counters mark the start of the Cinderway. The existing footpath runs through the clear central aisle.
+
+```sh
+node demos/infinite-frontier/capture-arc-ashwind.mjs LOCAL_REVIEW_URL OUTPUT_DIR
+```
