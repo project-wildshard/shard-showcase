@@ -3129,3 +3129,11 @@ Three shops face the existing walk opposite the harbor gallery. They have inset 
 ```sh
 node demos/infinite-frontier/capture-frostglass-sailmakers-row-native.mjs LOCAL_REVIEW_URL OUTPUT_DIR
 ```
+
+### Frostglass: harbor daylight and ground material
+
+A stroke of directional sea light and increased reflected fill are centred on the harbor street. Limestone, slate and patchy moss share physically scaled colour, roughness and microheight; the existing harbor view and native route remain unchanged.
+
+```sh
+node demos/infinite-frontier/capture-frostglass-harbor-daylight-native.mjs LOCAL_REVIEW_URL OUTPUT_DIR
+```

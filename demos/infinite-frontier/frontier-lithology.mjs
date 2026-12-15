@@ -1,3 +1,4 @@
+import {HARBOR_STONE_GLSL} from './frostglass-harbor-stone.mjs';
 // Terrain uses a world-space geological texture. Height variations decide
 // the rock profile; this material supplies strata, fracture, soil grain and
 // a localized wet-rock face beside the rainwood watercourses.
@@ -9,6 +10,7 @@ export function coatFrontierLithology(m,origin,useRebasedNormals=true){
    '#include <worldpos_vertex>\n pFrontierFrame=(modelMatrix*vec4(transformed,1.)).xyz;\n pFrontier=pFrontierFrame+vec3(frontierOrigin.x,0.,frontierOrigin.y);');
   s.fragmentShader=`varying vec3 pFrontier;
    varying vec3 pFrontierFrame;
+   ${HARBOR_STONE_GLSL}
    uniform float rebasedTerrainNormals;
    vec3 frontierDerivativePosition(){return rebasedTerrainNormals>.5?pFrontierFrame:pFrontier;}
 
@@ -63,11 +65,22 @@ export function coatFrontierLithology(m,origin,useRebasedNormals=true){
     float litter=smoothstep(.30,.62,horizontal+grain*.19)*(.40+.35*soil.g);
     vec3 duff=mix(humus,terrain*vec3(.73,.84,.68),litter);
     duff=mix(duff,mix(vec3(.102,.074,.047),vec3(.239,.180,.111),grain*.74+powder*.16),walk*.87);
+    vec2 hw=xz-vec2(-198683.,23366.);
+    float landing=(1.-smoothstep(.54,1.,length(hw/vec2(224.,155.))))*(1.-smoothstep(56.,71.,p.y))*smoothstep(8.,15.,p.y);
+    if(landing>.004){
+     vec4 surf=hsSurface(vec3(hw.x,p.y,hw.y),n,pw);
+     float garden=smoothstep(.32,.70,.62*fBm(hw*.073+20.)+.31*fBm(hw*.26-11.)+.27*surf.w);
+     float exposed=1.-smoothstep(.34,.73,garden);
+     vec3 slate=mix(vec3(.102,.116,.105),vec3(.267,.252,.213),.19+.70*stone)*surf.x;
+     vec3 herb=mix(vec3(.088,.115,.073),vec3(.236,.249,.128),.27+.66*grain);
+     terrain=mix(terrain,mix(slate,herb,garden*.84*(1.-slope*.76)),landing*.93);
+     normal=hsNormal(normal,surf.y*landing*(.72+.54*exposed),vViewPosition);
+    }
     diffuseColor.rgb=mix(terrain,duff,wood*.93);
     roughnessFactor=mix(roughnessFactor,clamp(.94-.18*damp*slope+.12*pitting,.68,.99),.85);
    }
   `);
  };
- m.customProgramCacheKey=()=>'frontier-triplanar-lithology-6';
+ m.customProgramCacheKey=()=>'frontier-triplanar-lithology-7-frostglass';
  return m;
 }

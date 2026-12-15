@@ -1,3 +1,4 @@
+import {coatColdwaterAshlar} from './frostglass-harbor-stone.mjs';
 import * as T from 'three';
 import {coldwaterStep,coldwaterAt,frostglassLocal} from './frostglass-inlet-field.mjs';
 import {groundAtWalk} from './world.mjs';
@@ -137,7 +138,7 @@ export function buildColdwaterOverlook(){
   part(x,3.37,-3.12,.55,.08,.065,cap);
  }
  const geometry=(pos,col)=>{const g=new T.BufferGeometry().setAttribute('position',new T.Float32BufferAttribute(pos,3)).setAttribute('color',new T.Float32BufferAttribute(col,3));g.computeVertexNormals();g.computeBoundingSphere();return g;};
- const g=geometry(positions,colors),mat=new T.MeshStandardMaterial({vertexColors:true,roughness:.90,side:T.DoubleSide});
+ const g=geometry(positions,colors),mat=coatColdwaterAshlar(new T.MeshStandardMaterial({vertexColors:true,roughness:.90,side:T.DoubleSide}),{weight:.84});
  const masonry=new T.Mesh(g,mat);masonry.receiveShadow=true;masonry.castShadow=true;root.add(masonry);
  const lg=geometry(lightP,lightC),lm=new T.MeshBasicMaterial({vertexColors:true,side:T.DoubleSide});
  root.add(new T.Mesh(lg,lm));

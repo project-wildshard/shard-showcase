@@ -1,3 +1,4 @@
+import {coatColdwaterAshlar} from './frostglass-harbor-stone.mjs';
 import * as T from 'three';
 import {coldwaterStep} from './frostglass-inlet-field.mjs';
 import {groundAtWalk} from './world.mjs';
@@ -59,7 +60,7 @@ export function buildThresholdSetts(){
   plants++;
  }
  const geom=new T.BufferGeometry().setAttribute('position',new T.Float32BufferAttribute(pos,3)).setAttribute('color',new T.Float32BufferAttribute(cl,3));geom.computeVertexNormals();geom.computeBoundingSphere();
- const mat=new T.MeshStandardMaterial({vertexColors:true,roughness:.91,side:T.DoubleSide});
+ const mat=coatColdwaterAshlar(new T.MeshStandardMaterial({vertexColors:true,roughness:.91,side:T.DoubleSide}),{weight:.66});
  const m=new T.Mesh(geom,mat);m.receiveShadow=true;root.add(m);
  const plant=new T.BufferGeometry();
  const flatP=[],flatC=[];for(let i=0;i<verts.length;i+=2){flatP.push(...verts[i]);flatC.push(...verts[i+1].toArray());}
