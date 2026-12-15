@@ -2313,3 +2313,11 @@ A separate local sky, sun direction and haze give the far cliffs depth without f
 ```sh
 node demos/infinite-frontier/capture-veilbreak-morning.mjs LOCAL_REVIEW_URL OUTPUT_DIR
 ```
+
+## A continuous continent leg
+
+Start in Opal, plot Veilbreak on the Continental Atlas, and engage the standard crosswind sail. The native review streams terrain continuously to aerial arrival. Touchdown is a separate optional check.
+
+```sh
+node demos/infinite-frontier/capture-opal-veilbreak-continuous.mjs LOCAL_REVIEW_URL OUTPUT_DIR
+```
