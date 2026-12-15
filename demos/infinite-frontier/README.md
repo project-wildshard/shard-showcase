@@ -3153,3 +3153,11 @@ The downhill route now looks toward a distinct tiered harbor tower that sits on 
 ```sh
 node demos/infinite-frontier/capture-frostglass-chart-relay-native.mjs LOCAL_REVIEW_URL OUTPUT_DIR
 ```
+
+### Frostglass: courtyard trees and street depth
+
+Seven rooted trees follow the contours of the harbor descent. Seeded tapering branches and individual curved leaves break up the roofline without narrowing the existing route.
+
+```sh
+node demos/infinite-frontier/capture-frostglass-quince-courts-native.mjs LOCAL_REVIEW_URL OUTPUT_DIR
+```
