@@ -35,7 +35,9 @@ export function coatOpalTravertine(m){
       vec3 calcite=vec3(.76,.755,.638)*(.70+.29*chine);
       vec3 wetSilt=mix(vec3(.097,.244,.222),vec3(.328,.451,.34),grains*.78);
       vec3 weedy=mix(vec3(.083,.147,.046),vec3(.266,.29,.123),hollows*.74);
-      vec3 stone=mix(chalk,calcite,steep*.31+foam*.39);
+      float reef=smoothstep(1220.,1840.,q.y)*smoothstep(202.,338.,a.y);
+      vec3 wall=mix(vec3(.29,.36,.339),vec3(.77,.758,.63),smoothstep(.18,.78,chine*.43+.49*hollows));
+      vec3 stone=mix(mix(chalk,calcite,steep*.31+foam*.39),wall,reef*.82);
       vec3 col=mix(weedy,stone,smoothstep(.37,.74,hollows+foam*.57+steep*.22));
       col=mix(col,wetSilt,wet*foam*.59);
       col*=.89+.22*grains;
@@ -46,5 +48,5 @@ export function coatOpalTravertine(m){
    }
   `);
  };
- m.customProgramCacheKey=()=>cache()+':opal-sinter-shelves-v3';
+ m.customProgramCacheKey=()=>cache()+':opal-sinter-shelves-v4';
 }

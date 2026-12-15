@@ -1,0 +1,11 @@
+import assert from 'node:assert/strict';
+import {groundAtWalk} from './world.mjs';
+import {opalSeat,opalVistaEntry} from './opal-terraces.mjs';
+const H=(s,t)=>{const p=opalSeat(s,t);return groundAtWalk(p.x,p.z);};
+const samples=[];
+for(let s=-2700;s<3200;s+=160)for(let t=1390;t<2420;t+=80)samples.push({s,t,h:H(s,t),base:H(s,1000)});
+const q=opalVistaEntry(),r=groundAtWalk(q.x,q.z);
+assert(r>200&&r<235);
+const relief=Math.max(...samples.map(a=>a.h-a.base)),summit=Math.max(...samples.map(a=>a.h));
+assert(relief>115&&summit>330,JSON.stringify({relief,summit}));
+console.log({relief,summit,checkSamples:samples.length,viewpoint:r});

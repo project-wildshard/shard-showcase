@@ -75,7 +75,14 @@ export function opalField(x,z,original,N){
  const shoulder=sm(550,1400,d)*(1-sm(1820,2840,d));
  const shelf=10*Math.sin(s*.0027+.14*Math.sin(t*.0018+2.2))+
   55*shoulder+47*shoulder*(N(s*.0031+35,t*.0046-88)**2)+11*n;
- const h=180+s*.022+shelf+6*channels;
+ const edge=1280+220*Math.sin(s*.00107+.31)+127*Math.sin(s*.00264-.17);
+ const e=t-edge;
+ const pad=sm(-130,270,e)*(1-sm(800,1730,e))*(1-sm(2660,4180,Math.abs(s)));
+ const fracture=1-Math.abs(2*N(s*.00734+t*.0039-83,t*.00433+7)-1);
+ const scars=1-Math.abs(2*N(s*.023+13,t*.0103+57)-1);
+ const crest=(58+57*N(s*.00225+22,t*.0016-9)+149*Math.pow(fracture,3.25))*pad;
+ const gullies=1-.45*Math.pow(scars,6.4);
+ const h=180+s*.022+shelf+6*channels+crest*gullies;
  let blend=0,raw=0,sum=0;
  for(const b of opalBasins){
   if(Math.abs(s-b.s)>b.a*1.65||Math.abs(t-b.t)>b.b*1.85)continue;

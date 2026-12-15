@@ -2145,3 +2145,11 @@ Six connected whitewater channels follow carved outlets down the 137-m stepped w
 ```sh
 node demos/infinite-frontier/capture-opal-spillways.mjs LOCAL_REVIEW_URL OUTPUT_DIR
 ```
+
+## Opal’s northern reef
+
+A connected limestone ridge rises across the north side of Opal in the same terrain that supports player footing and appears on the Atlas. It changes the living skyline across several pools without moving the dry path, swim entry, or seven physical shore heights.
+
+```sh
+node demos/infinite-frontier/capture-opal-northern-reef.mjs LOCAL_REVIEW_URL OUTPUT_DIR
+```
