@@ -14,7 +14,7 @@ export function coatFrontierGlacialPowder(m,old=false){
     float highfield=1.-smoothstep(.63,1.,length(high)),whitefield=1.-smoothstep(.67,1.,length(white));
     float bound=max(highfield,whitefield);
     if(bound>.003){
-     vec3 wn=normalize(cross(dFdx(p),dFdy(p)));
+     vec3 wn=normalize(cross(dFdx(frontierDerivativePosition()),dFdy(frontierDerivativePosition()))+vec3(0.,1e-12,0.));
      if(wn.y<0.)wn=-wn;
      float tier=smoothstep(67.,164.,p.y);
      vec2 wind=vec2(.913,.408),side=vec2(-.408,.913);

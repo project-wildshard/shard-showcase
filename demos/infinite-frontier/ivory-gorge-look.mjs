@@ -12,7 +12,7 @@ export function coatIvoryGorge(m){
     float bank=(1.-smoothstep(1450.,1770.,abs(pq.x)))*(1.-smoothstep(1810.,2730.,abs(pq.y)));
     if(bank>.001&&crossVal<1070.){
      float edge=1.-smoothstep(610.,1050.,crossVal);
-     vec3 dn=normalize(cross(dFdx(ip),dFdy(ip)));
+     vec3 dn=normalize(cross(dFdx(frontierDerivativePosition()),dFdy(frontierDerivativePosition()))+vec3(0.,1e-12,0.));
      float cliff=max(1.-smoothstep(.52,.87,abs(dn.y)),smoothstep(40.,151.,ip.y)*.64);
      float veins=.45*fBm(vec2(pq.y*.014+ip.y*.13,pq.x*.054));
      float beds=ip.y*.115+.095*sin(pq.y*.019)+veins;

@@ -1,12 +1,17 @@
 // Terrain uses a world-space geological texture. Height variations decide
 // the rock profile; this material supplies strata, fracture, soil grain and
 // a localized wet-rock face beside the rainwood watercourses.
-export function coatFrontierLithology(m,origin){
+export function coatFrontierLithology(m,origin,useRebasedNormals=true){
  m.onBeforeCompile=s=>{
   s.uniforms.frontierOrigin={value:origin};
-  s.vertexShader='uniform vec2 frontierOrigin; varying vec3 pFrontier;\n'+s.vertexShader.replace('#include <worldpos_vertex>',
-   '#include <worldpos_vertex>\n pFrontier=(modelMatrix*vec4(transformed,1.)).xyz+vec3(frontierOrigin.x,0.,frontierOrigin.y);');
+  s.uniforms.rebasedTerrainNormals={value:useRebasedNormals?1:0};
+  s.vertexShader='uniform vec2 frontierOrigin; varying vec3 pFrontier; varying vec3 pFrontierFrame;\n'+s.vertexShader.replace('#include <worldpos_vertex>',
+   '#include <worldpos_vertex>\n pFrontierFrame=(modelMatrix*vec4(transformed,1.)).xyz;\n pFrontier=pFrontierFrame+vec3(frontierOrigin.x,0.,frontierOrigin.y);');
   s.fragmentShader=`varying vec3 pFrontier;
+   varying vec3 pFrontierFrame;
+   uniform float rebasedTerrainNormals;
+   vec3 frontierDerivativePosition(){return rebasedTerrainNormals>.5?pFrontierFrame:pFrontier;}
+
    float lsH(vec2 q){vec3 p=fract(q.xyx*vec3(.1037,.1079,.11369));p+=dot(p,p.zxy+31.23);return fract((p.x+p.y)*p.z);}
    float lsN(vec2 q){vec2 i=floor(q),u=fract(q);u=u*u*(3.-2.*u);return mix(mix(lsH(i),lsH(i+vec2(1.,0.)),u.x),mix(lsH(i+vec2(0.,1.)),lsH(i+1.),u.x),u.y);}
    float fBm(vec2 p){return .54*lsN(p)+.27*lsN(p*2.13+vec2(17.2,-9.7))+.13*lsN(p*4.37+63.)+.06*lsN(p*9.14-3.1);}
@@ -18,7 +23,8 @@ export function coatFrontierLithology(m,origin){
    #include <normal_fragment_begin>
    {
     vec3 p=pFrontier;
-    vec3 dx=dFdx(p),dy=dFdy(p),n=normalize(cross(dx,dy));
+    vec3 fp=frontierDerivativePosition();
+    vec3 dx=dFdx(fp),dy=dFdy(fp),n=normalize(cross(dx,dy)+vec3(0.,1e-12,0.));
     float pw=max(length(dx),length(dy));
     float slope=1.-smoothstep(.49,.86,abs(n.y));
     vec2 xz=p.xz;

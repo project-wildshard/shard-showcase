@@ -11,7 +11,7 @@ export function coatSkyrimeTrough(m){
     float bound=(1.-smoothstep(525.,900.,abs(u)))*(1.-smoothstep(1190.,1570.,v))*smoothstep(130.,310.,v);
     float frost=(1.-smoothstep(335.,920.,abs(u)))*(1.-smoothstep(1360.,1780.,abs(v)))*.31;
     if(max(bound,frost)>.001){
-     vec3 N=normalize(cross(dFdx(p),dFdy(p)));
+     vec3 N=normalize(cross(dFdx(frontierDerivativePosition()),dFdy(frontierDerivativePosition()))+vec3(0.,1e-12,0.));
      float wall=1.-smoothstep(.52,.91,abs(N.y));
      float grains=fBm(g*.043);
      float streak=lsN(vec2(u*.096+v*.018,p.y*.168)),plaster=lsN(vec2(u*.034,v*.018)+grains*.34);

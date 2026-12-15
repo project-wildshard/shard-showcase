@@ -1573,3 +1573,11 @@ The 720 km view shows the same seeded geography as the local survey. Ivory Gorge
 ```sh
 node demos/infinite-frontier/capture-frontier-continental-map.mjs LOCAL_REVIEW_URL OUTPUT_DIR
 ```
+
+## Stable Far Terrain
+
+Ground noise still uses absolute world coordinates, but geometric derivatives use camera-relative coordinates before large offsets are added. This preserves terrain relief without high-contrast quantization at far locations.
+
+```sh
+node demos/infinite-frontier/capture-frontier-rebased-normals.mjs LOCAL_REVIEW_URL OUTPUT_DIR
+```

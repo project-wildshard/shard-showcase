@@ -8,10 +8,13 @@ const shader={vertexShader:ShaderLib.standard.vertexShader,fragmentShader:Shader
 mat.onBeforeCompile(shader);
 assert.match(shader.vertexShader,/modelMatrix\*vec4\(transformed,1\.\)/);
 assert.equal(shader.uniforms.frontierOrigin.value,origin);
+assert.equal(shader.uniforms.rebasedTerrainNormals.value,1);
+assert.match(shader.vertexShader,/pFrontierFrame=\(modelMatrix/);
+assert.match(shader.fragmentShader,/pFrontierFrame:pFrontier/);
 origin.set(2**18,-(2**18));
 assert.equal(shader.uniforms.frontierOrigin.value.x,2**18);
 assert.equal(shader.uniforms.frontierOrigin.value.y,-(2**18));
 assert.match(shader.fragmentShader,/roughnessFactor=mix/);
-assert.match(shader.fragmentShader,/dFdx\(p\)/);
+assert.match(shader.fragmentShader,/dFdx\(fp\)/);
 assert.match(mat.customProgramCacheKey(),/frontier-.*lithology/);
 console.log('Material patches real Three.js templates with a shared mutable world origin.');

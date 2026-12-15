@@ -10,7 +10,7 @@ export function coatGlasscoil(m){
    vec2 q=vec2(dot(w,vec2(.94275,.33349)),dot(w,vec2(-.33349,.94275)));
    float blend=1.-smoothstep(3750.,5520.,length(q));
    if(blend>.003){
-    float ridge=1.-smoothstep(.34,.82,abs(normalize(cross(dFdx(p),dFdy(p))).y));
+    float ridge=1.-smoothstep(.34,.82,abs(normalize(cross(dFdx(frontierDerivativePosition()),dFdy(frontierDerivativePosition()))+vec3(0.,1e-12,0.)).y));
     float flow=fBm(q*.051-11.)*.63+lsN(q*.241+71.)*.37;
     float ash=fBm(q*.009+22.)*.63+lsN(q*.071-29.)*.37;
     float band=.5+.5*sin(p.y*.54+(q.x+q.y*.68)*.031+4.2*lsN(q*.062));

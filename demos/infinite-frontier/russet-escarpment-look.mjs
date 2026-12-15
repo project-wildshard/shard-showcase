@@ -10,7 +10,7 @@ export function coatRussetEscarpment(m){
     float u=dot(q,vec2(-.716441,-.697648)),v=dot(q,vec2(.697648,-.716441));
     float bound=smoothstep(122.,238.,v)*(1.-smoothstep(1000.,1260.,v))*(1.-smoothstep(490.,700.,abs(u)));
     if(bound>.003){
-     vec3 up=normalize(cross(dFdx(p),dFdy(p)));
+     vec3 up=normalize(cross(dFdx(frontierDerivativePosition()),dFdy(frontierDerivativePosition()))+vec3(0.,1e-12,0.));
      float slope=1.-smoothstep(.42,.87,abs(up.y)),cloud=fBm(q*.027);
      float seam=p.y*.062+u*.0041-v*.00194+(cloud-.43)*.36-.24*lsN(q*.009);
      float bed=floor(seam),line=fract(seam);

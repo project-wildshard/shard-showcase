@@ -11,7 +11,7 @@ export function coatFernreachCliffs(m){
    float region=(1.-smoothstep(2010.,3300.,abs(q.x)))*(1.-smoothstep(2170.,3510.,abs(q.y)));
    if(region>.003){
     float treeN=fBm(q*.031+19.)*.59+lsN(q*.091-22.)*.41;
-    vec3 n=normalize(cross(dFdx(p),dFdy(p)));
+    vec3 n=normalize(cross(dFdx(frontierDerivativePosition()),dFdy(frontierDerivativePosition()))+vec3(0.,1e-12,0.));
     float steep=1.-smoothstep(.30,.81,abs(n.y)),soil=smoothstep(.13,.55,treeN)*smoothstep(25.,79.,p.y);
     float drip=lsN(vec2(q.x*.084+q.y*.14,p.y*.014))*fBm(vec2(q.y*.047,p.y*.041));
     float strata=.5+.5*sin(p.y*.29+4.1*lsN(q*.019+3.));

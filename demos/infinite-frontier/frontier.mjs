@@ -225,7 +225,7 @@ for(const [a,b] of [[ford.west-RAMP,ford.west],[ford.east,ford.east+RAMP]]){
  const ramp=new T.Mesh(g,rampSurface);ramp.receiveShadow=true;liveWorld.add(ramp);
 }
 const material=new T.MeshStandardMaterial({vertexColors:true,roughness:.93});
-coatRainwoodTrail(terrainIcePortals(coatFrontierLithology(material,offset)));
+coatRainwoodTrail(terrainIcePortals(coatFrontierLithology(material,offset,renderURL.get("terrain-normals")!=="legacy")));
 if(new URLSearchParams(location.search).get("sand")!=="legacy")coatDesertWind(material);
 coatDuneCaravan(material);coatOchreFold(material);if(new URLSearchParams(location.search).get("siltFloor")!=="legacy")coatSiltworksFloor(material);
 if(new URLSearchParams(location.search).get("powder")!=="legacy")coatFrontierGlacialPowder(material,new URLSearchParams(location.search).get("powder")==="bands");
