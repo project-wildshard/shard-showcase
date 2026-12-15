@@ -1501,3 +1501,11 @@ Local mist sheets intersect at the foot of each waterfall. The mist rides the wa
 ```sh
 node demos/infinite-frontier/capture-fernreach-spray.mjs LOCAL_REVIEW_URL OUTPUT_DIR
 ```
+
+## Bridge Vaults
+
+Solid masonry spandrels now join the bridge deck to the arch rings and native banks. The original feet, stone paving, oak rails and player crossing stay seated at the same points.
+
+```sh
+node demos/infinite-frontier/capture-fernreach-bridge-spandrels.mjs LOCAL_REVIEW_URL OUTPUT_DIR
+```
