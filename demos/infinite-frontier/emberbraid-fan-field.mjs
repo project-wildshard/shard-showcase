@@ -189,3 +189,8 @@ export function emberQuarryAtDistance(x){
  return emberSeat(a.a.s+a.ds*t,a.a.v+a.dv*t);
 }
 export const EMBER_QUARRY_PEAK={id:'emberbraid-copper-quarry',name:'Emberbraid · Copper Quarry',...emberQuarryAtDistance(EMBER_QUARRY_LENGTH),tint:'#c48a68'};
+
+export function emberQuarryScoutEntry(){
+ const p=emberQuarryAtDistance(EMBER_QUARRY_LENGTH-111),q=emberQuarryAtDistance(EMBER_QUARRY_LENGTH-83);
+ return {...p,yaw:Math.atan2(q.x-p.x,q.z-p.z),pitch:-.064};
+}

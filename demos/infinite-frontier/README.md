@@ -2857,3 +2857,11 @@ A 2.32 km graded shelf road leads from the west bridgehead up the Red Ramparts. 
 ```sh
 node demos/infinite-frontier/capture-emberbraid-quarry-expedition-native.mjs LOCAL_REVIEW_URL OUTPUT_DIR
 ```
+
+### Emberbraid: rockfall benches
+
+Detached shale shards collect on the lower sides of the Red Ramparts, and smaller chips appear in the near ground. Four shape families sit on the actual slopes; the full Copper Quarry path stays open.
+
+```sh
+node demos/infinite-frontier/capture-emberbraid-quarry-talus-native.mjs LOCAL_REVIEW_URL OUTPUT_DIR
+```

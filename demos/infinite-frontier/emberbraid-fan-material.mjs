@@ -69,6 +69,12 @@ export function coatEmberFan(material){
       float ledge=smoothstep(.76,.97,iron)*(.24+.76*smoothstep(74.,233.,pY));
       pillars=mix(pillars,vec3(.643,.449,.289),ledge*.65);
       clay=mix(clay,pillars,canyon*.91);
+      float shingle=lsN(q*vec2(1.92,2.13)+vec2(19.9,88.7));
+      float fractures=smoothstep(.43,.84,fBm(q*vec2(.089,.118)+vec2(92.,29.)));
+      float bankRock=(1.-smoothstep(.13,1.28,breadth))*smoothstep(440.,585.,-b0)*(1.-smoothstep(840.,995.,-b0));
+      float chip=smoothstep(.70,.94,shingle)*(.27+.73*fractures)*(1.-face*.48);
+      clay=mix(clay,mix(ash,oxide*.72,shingle*.62),bankRock*chip*.62);
+      clay*=1.-bankRock*.32*fractures*(.31+.69*face);
       float slips=smoothstep(.77,.98,thin)*(.23+.77*face);
       clay=mix(clay,ash*.91,slips*.26);
       clay*=.84+.22*grain-.29*face*smoothstep(.59,.86,cut);
