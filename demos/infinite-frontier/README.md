@@ -1857,3 +1857,11 @@ Native keyboard verification on the Glasscoil build at 2017236c3690e5fcb6ef64045
 ```sh
 node demos/infinite-frontier/capture-glasscoil-complete-session.mjs LOCAL_REVIEW_URL OUTPUT_DIR
 ```
+
+## Readable surface swimming
+
+The first-person camera rises relative to the water plane when swimming, not relative to the submerged collision capsule. The native review walks into the lake, verifies the real eye clearance, switches to third person, and keeps swimming.
+
+```sh
+node demos/infinite-frontier/capture-glasscoil-swim-eye.mjs LOCAL_REVIEW_URL OUTPUT_DIR
+```
