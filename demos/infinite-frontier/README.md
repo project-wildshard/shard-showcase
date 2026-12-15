@@ -1745,3 +1745,13 @@ The release review checks visible amber reedbanks across both lakes and real key
 ```sh
 node demos/infinite-frontier/capture-native-local-w870.mjs LOCAL_REVIEW_URL OUTPUT_DIR
 ```
+
+## Hearing the Frontier
+
+Game Sound is off until selected. A stereo wind and water bed follows elevation, shelter, heading and travel. Footsteps depend on actual grounded movement, and swimming has its own splash cadence. All sound is synthesized locally; nothing is downloaded.
+
+The release review explicitly enables sound using the game control and verifies triggered footsteps on real keyboard-controlled movement.
+
+```sh
+node demos/infinite-frontier/capture-native-local-w871.mjs LOCAL_REVIEW_URL OUTPUT_DIR
+```
