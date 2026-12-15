@@ -3113,3 +3113,11 @@ Seven separate roofs follow the existing hillside levels, with three profiles, r
 ```sh
 node demos/infinite-frontier/capture-frostglass-coldwater-hillside-native.mjs LOCAL_REVIEW_URL OUTPUT_DIR
 ```
+
+### Frostglass: the lantern overlook
+
+A retaining apron with course-laid masonry, a roofed timber gallery, small lights and slope plants now frames the existing cliff and arch vista. The existing six-metre walking lane through the gate and onward is unchanged.
+
+```sh
+node demos/infinite-frontier/capture-frostglass-coldwater-overlook-native.mjs LOCAL_REVIEW_URL OUTPUT_DIR
+```
