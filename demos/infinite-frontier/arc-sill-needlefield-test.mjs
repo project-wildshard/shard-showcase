@@ -1,0 +1,12 @@
+import assert from 'node:assert/strict';
+import {buildSillNeedlefield,sillFieldSites} from './arc-sill-needlefield.mjs';
+const sites=sillFieldSites(),built=buildSillNeedlefield(),r=built.receipt;
+assert(r.needleFieldPatches===8&&r.needleFieldPlants===1695&&r.needleFieldPlumes===636);
+assert.deepEqual(sites,sillFieldSites());
+assert(sites.every(({x,z,y})=>Number.isFinite(y)&&Math.hypot(x,z)>42&&!(Math.abs(z)<12&&x>-124&&x<139)));
+assert.equal(new Set(sites.map(s=>s.field)).size,8);
+const g=built.mesh.geometry;
+assert(g.attributes.position.count===g.attributes.flex.count&&g.attributes.flex.count===g.attributes.color.count);
+assert(g.index.count/3<101000);
+built.dispose();
+console.log(JSON.stringify({...r,triangles:g.index.count/3}));

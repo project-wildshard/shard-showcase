@@ -1434,7 +1434,7 @@ function frame(now){
  if(saddlePlants)saddlePlants.update(state.x,state.z);
  if(ashwindStation)ashwindStation.tick(t);
  if(arcSurveySill){
-  arcSurveySill.tick(t,dt);
+  arcSurveySill.tick(t,dt,state.x,state.z);
   if(arcSurveySill.state().complete)journeyLog.complete('arc-sill-calibrated');
  }
  surveySillControl.hidden=!canAlignSurveySill();

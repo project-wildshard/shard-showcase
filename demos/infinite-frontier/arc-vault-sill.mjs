@@ -1,3 +1,4 @@
+import {buildSillNeedlefield} from './arc-sill-needlefield.mjs';
 import {SILL_U as U,SILL_V as V,SILL_SITE as site,sillMapPin} from './arc-vault-sill-site.mjs';
 export {sillMapPin};
 import * as T from 'three';
@@ -92,9 +93,11 @@ export function buildVaultSill(){
  g.computeVertexNormals();g.computeBoundingSphere();
  const mat=new T.MeshStandardMaterial({vertexColors:true,side:T.DoubleSide,roughness:.78,metalness:.04});
  const m=new T.Mesh(g,mat);m.castShadow=m.receiveShadow=true;root.add(m);
- return {root,receipt:{setts,stoneSeats:grades,raisedBlocks:openFrames,surveyRings:3,azimuthTicks:ticks},
+ const field=buildSillNeedlefield();root.add(field.mesh);
+ return {root,receipt:{setts,stoneSeats:grades,raisedBlocks:openFrames,surveyRings:3,azimuthTicks:ticks,...field.receipt},
   engage(immediate=false){if(armed)return false;armed=true;if(immediate)phase=1;return true;},
-  tick(t,dt){
+  tick(t,dt,x,z){
+   field.mesh.visible=Math.hypot(x-site.x,z-site.z)<560;field.tick(t);
    if(armed)phase=Math.min(1,phase+Math.max(0,dt)*.32);
    for(let k=0;k<ringParts.length;k++){
     const m=ringParts[k],p=phase*phase*(3-2*phase),w=(1-p);
@@ -104,6 +107,6 @@ export function buildVaultSill(){
    beam.visible=phase>.72;glowMat.opacity=.12*Math.max(0,(phase-.72)/.28);
   },
   state(){return {engaged:armed,phase,complete:phase>=1};},
-  dispose(){g.dispose();mat.dispose();for(const m of ringParts)m.geometry.dispose();ringMaterial.dispose();beamGeo.dispose();glowMat.dispose();}
+  dispose(){field.dispose();g.dispose();mat.dispose();for(const m of ringParts)m.geometry.dispose();ringMaterial.dispose();beamGeo.dispose();glowMat.dispose();}
  };
 }

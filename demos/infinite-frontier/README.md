@@ -1725,3 +1725,13 @@ Copper-edged shore marks frame the clear landing and swimming lane. Native relea
 ```sh
 node demos/infinite-frontier/capture-native-local-w868.mjs LOCAL_REVIEW_URL OUTPUT_DIR
 ```
+
+## A living survey ridge
+
+Eight wind-combed foothill plant communities break out of the basalt around the Survey Sill. Seeded plants keep their position, bow in phase across the ridge, and leave both the walking cut and the survey instrument clear.
+
+The release review renders the wind-combed plant fields around the ridge and traverses its open cut by keyboard.
+
+```sh
+node demos/infinite-frontier/capture-native-local-w869.mjs LOCAL_REVIEW_URL OUTPUT_DIR
+```
