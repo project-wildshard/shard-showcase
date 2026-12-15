@@ -1977,3 +1977,11 @@ Stable sail travel queues near-first terrain changes instead of replacing an ent
 ```sh
 node demos/infinite-frontier/capture-frontier-stream-swaps.mjs LOCAL_REVIEW_URL OUTPUT_DIR
 ```
+
+## Stonebrook meadow beds
+
+Dense, wind-reactive low vegetation animates the stream corridor. Seeds keep the bridge, mill and footpath clear, and the render only shows nearby terrain bands or hides the blades from a high sail.
+
+```sh
+node demos/infinite-frontier/capture-cloudroot-sedge.mjs LOCAL_REVIEW_URL OUTPUT_DIR
+```
