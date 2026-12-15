@@ -7,6 +7,10 @@ Y0=get(lo)+.11,Y1=get(hi)+.11;
 const clamp=(x,n=0,m=1)=>Math.min(m,Math.max(n,x));
 const V=(x,y,z)=>new T.Vector3(x,y,z),C=x=>new T.Color(x),stone=C('#6d7567'),moss=C('#655d43'),timber=C('#5e4d39');
 const material=new T.MeshStandardMaterial({vertexColors:true,roughness:.86,side:T.DoubleSide});
+export const fernBridgeRoute={lo,hi,width};
+export function fernBridgeLocal(x,z){
+ const a=fernLocal(x,z);return {u:a.u-mid,side:a.v-v};
+}
 export function fernBridgeDeck(u){
  const q=clamp((u-lo)/(hi-lo));
  return Y0+(Y1-Y0)*q+3.95*Math.pow(Math.sin(q*Math.PI),1.12);

@@ -1,4 +1,4 @@
-import {fernBridgeEntry,fernBridgeFloor,fernBridgeAllows,buildFernreachStonebridge} from './fernreach-stonebridge.mjs';
+import {fernBridgeEntry,fernBridgeRoute,fernBridgeLocal,fernBridgeDeck,fernBridgeFloor,fernBridgeAllows,buildFernreachStonebridge} from './fernreach-stonebridge.mjs';
 import {buildFernreachCedarBanks,fernCedarClear} from './fernreach-broadfan-cedars.mjs';
 import {buildFernreachWhitewater} from './fernreach-whitewater.mjs';
 import {FERNREACH,fernreachEntry,fernSeat,fernValleyCentre} from './fernreach-fall-line.mjs';
@@ -944,6 +944,7 @@ const compass=document.querySelector('#compass'),atlas=attachFrontierAtlas(()=>s
 },()=>[...recordedSurvey.values(),...marketNotebook.values()]);
 const journeyLog=attachExpeditions(atlas);
 const stillreedCrossing=makeStillreedCrossingTracker(causeway.lo,causeway.hi);
+const fernCrossing=makeStillreedCrossingTracker(fernBridgeRoute.lo,fernBridgeRoute.hi);
 let underpassProgress=0,rookeryPassStarted=false,windRideStarted=false,trailProgress=-1;
 window.addEventListener('keydown',e=>{if((e.code==='KeyM'||e.code==='KeyJ')&&!e.repeat)keys.clear();});
 document.querySelector('#open-atlas').addEventListener('click',()=>keys.clear());
@@ -1196,6 +1197,11 @@ function frame(now){
  if(active&&!flying&&!aboard&&!swimming&&Math.hypot(state.x-saltglassLandfall.x,state.z-saltglassLandfall.z)<8
    &&Math.abs(state.y-footHeight(state.x,state.z))<1.4&&journeyLog.state().completed.includes('saltglass-crossed-east'))
   journeyLog.complete('saltglass-landfall');
+ if(fernreachStonebridge){
+  const q=fernBridgeLocal(state.x,state.z);
+  if(fernCrossing(q.u,q.side,Math.abs(state.y-fernBridgeDeck(q.u))<.51,active&&!flying&&!aboard&&!swimming))
+    journeyLog.complete('fernreach-crossed-stonebridge');
+ }else fernCrossing(NaN,NaN,false,false);
  if(ivoryRimProgress?.(state,active&&!flying&&!aboard&&!swimming))journeyLog.complete('ivory-gorge-climbed');
  if(stillreedCauseway){
   const c=causewayLocal(state.x,state.z);

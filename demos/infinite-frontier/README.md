@@ -1477,3 +1477,11 @@ Three discontinuously weathered shelves shape both sides of the valley. The orig
 ```sh
 node demos/infinite-frontier/capture-fernreach-watershed.mjs LOCAL_REVIEW_URL OUTPUT_DIR
 ```
+
+## Where the Green River Falls
+
+Track Fernreach from the Atlas to chart the lower bridge, about 203 km from the original valley. Walking along the whole deck clears the expedition; flying or starting beyond the bridge does not.
+
+```sh
+node demos/infinite-frontier/capture-fernreach-expedition.mjs LOCAL_REVIEW_URL OUTPUT_DIR
+```

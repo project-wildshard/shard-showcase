@@ -16,5 +16,9 @@ assert(a.complete('stillreed-crossed-on-foot')&&a.current().next.id==='stillreed
 assert(a.complete('stillreed-floodwatch-reached')&&a.current().next.id==='stillreed-relay-lit'&&a.complete('stillreed-relay-lit')&&a.current().complete);
 const b=makeExpeditionLedger(a.serial()),ids=new Set(farExpeditions.map(x=>x.id));
 assert(b.current().complete&&ids.size===farExpeditions.length);
-for(const k of ['stillreed-flood-watch','cinder-inner-fault','skyrime-moraine-refuge','ivory-gorge-high-rim','saltglass-tidal-crossing'])assert(ids.has(k));
+for(const k of ['fernreach-lower-crossing','stillreed-flood-watch','cinder-inner-fault','skyrime-moraine-refuge','ivory-gorge-high-rim','saltglass-tidal-crossing'])assert(ids.has(k));
+const r=makeExpeditionLedger();assert(r.track('fernreach-lower-crossing'));
+assert(r.current().next.mark.id==='fernreach-bridge-west');
+assert(Math.hypot(r.current().next.mark.x,r.current().next.mark.z)>200000);
+assert(r.complete('fernreach-crossed-stonebridge')&&makeExpeditionLedger(r.serial()).current().complete);
 console.log(JSON.stringify({linkedExpeditions:ids.size,orderedBridgeTraversalRequired:true,journeyStateRelaunch:true}));

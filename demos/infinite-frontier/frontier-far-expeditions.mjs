@@ -1,7 +1,13 @@
+import {fernBridgeEntry} from './fernreach-stonebridge.mjs';
 import {saltglassSeat} from './saltglass-archipelago-field.mjs';
 const at=(id,name,x,z)=>({id,name,x,z});
 const trade=saltglassSeat(-396,-620),spit=saltglassSeat(335,-620),rise=saltglassSeat(420,-620);
+const crossing=fernBridgeEntry();
 export const farExpeditions=[
+ {id:'fernreach-lower-crossing',title:'Where the Green River Falls',brief:'Sail to Fernreach and cross the lower gorge on foot.',
+  goals:[{id:'fernreach-crossed-stonebridge',name:'Cross the Fernreach stone bridge west to east',
+  hint:'Land by the west bridge steps. Cross the stone deck on foot without leaving its railings.',
+  mark:at('fernreach-bridge-west','Fernreach lower crossing',crossing.x,crossing.z)}]},
  {id:'saltglass-tidal-crossing',title:'Through the Saltglass Tides',brief:'Take the courier skiff between the inhabited islands.',goals:[
   {id:'saltglass-boarded-west',name:'Board on the west trade pier',hint:'Walk to the end of the trade pier and press F by the indigo pennant.',mark:at('saltglass-west-departure','Saltglass west departure',trade.x,trade.z)},
   {id:'saltglass-crossed-east',name:'Pilot the skiff to East Spit',hint:'Follow the open channel under power. Ease off and press F at East Spit.',mark:at('saltglass-east-berth','East Spit berth',spit.x,spit.z)},
