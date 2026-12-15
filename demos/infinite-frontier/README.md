@@ -2281,3 +2281,11 @@ Start at the southern trailhead marked in the Atlas, or use `?entry=opal-rim-hea
 ```sh
 node demos/infinite-frontier/capture-opal-seven-rim-full-walk.mjs LOCAL_REVIEW_URL OUTPUT_DIR
 ```
+
+## Veilbreak Escarpment
+
+The Atlas marks a new outer-continent valley, well beyond Opal. A graded dry road curves below ironstone buttresses and exposed ochre seams. The procedural relief and colour are tied to world coordinates, including through terrain chunk changes. Enter with `?entry=veilbreak` for local review.
+
+```sh
+node demos/infinite-frontier/capture-veilbreak-iron-valley.mjs LOCAL_REVIEW_URL OUTPUT_DIR
+```

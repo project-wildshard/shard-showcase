@@ -1,3 +1,5 @@
+import {veilEntry,veilZone} from './veilbreak-field.mjs';
+import {coatVeilbreak} from './veilbreak-strata.mjs';
 import {buildOpalReeds,opalReedsNear} from './opal-reedbeds.mjs';
 import {buildOpalPunt} from './opal-punt.mjs';
 import {OPAL_PUNT,OPAL_PUNT_WALK,opalPuntEntry,opalPuntNear,opalPuntCanBoard,opalPuntCanMoor,opalPuntStep} from './opal-punt-route.mjs';
@@ -291,6 +293,7 @@ coatArcBasalt(material);
 coatCloudrootGround(material);
 coatKestrelStrata(material);
 coatOpalTravertine(material);
+coatVeilbreak(material);
 coatSaltglassSand(material);
 coatSkyrimeTrough(material);
 coatStillreedFloodplain(material);
@@ -548,6 +551,7 @@ const expeditions={
  'opal-punt-landing':mode==='opal-punt-landing'?opalPuntEntry():null,
  'opal-reed-pier':mode==='opal-reed-pier'?opalPierEntry():null,
  'opal-gauge':mode==='opal-gauge'?opalGaugeEntry():null,
+ 'veilbreak':mode==='veilbreak'?veilEntry():null,
  'opal-rim-head':mode==='opal-rim-head'?opalRimHead():null,
  'opal-rim-trail':mode==='opal-rim-trail'?opalRimEntry():null,
  'opal-chalk-spillway':mode==='opal-chalk-spillway'?opalSpillEntry():null,
@@ -1197,6 +1201,18 @@ function stream(force=false){
   scene.fog.density=scene.fog.density*(1-.83*opalSun)+.000228*opalSun;
   water.material.uniforms.waterSun.value.lerp(pearly.normalize(),opalSun);
  }
+ const veilSun=veilZone(state.x,state.z);
+ if(veilSun>.001&&!(blueHour&&!legacyWeather)){
+  const raking=sun.position.clone().sub(sun.target.position).lerp(new T.Vector3(210,139,-317),veilSun*.93);
+  sun.position.copy(sun.target.position).add(raking);
+  sun.color.lerp(new T.Color('#ffd0a0'),veilSun*.95);
+  sun.intensity+=.61*veilSun;
+  skyFill.color.lerp(new T.Color('#aebcd5'),veilSun*.83);
+  skyFill.groundColor.lerp(new T.Color('#57433e'),veilSun*.75);
+  skyFill.intensity-=.22*veilSun;
+  scene.fog.density=scene.fog.density*(1-.90*veilSun)+.000179*veilSun;
+  water.material.uniforms.waterSun.value.lerp(raking.normalize(),veilSun);
+ }
  sun.shadow.bias=-.00024-ivoryLight*.00031;
  sun.shadow.normalBias=(canFollowShadow(state.x,state.z)?.12:.26)+ivoryLight*.18;
  centerOuterShadow(true);
@@ -1827,6 +1843,7 @@ function updateWaterMirror(){
 function worldPlaceName(x,z){
  const p=glassCoilLocal(x,z);
  if(Math.hypot(p.u,p.v)<3600)return 'Glasscoil Caldera';
+ if(veilZone(x,z)>.44)return 'Veilbreak Escarpment';
  if(opalZone(x,z)>.47)return 'Opal Terraces';
  if(isKestrelGates(x,z))return 'Kestrel Gates';
  if(isCloudRootVale(p.u,p.v))return 'Cloudroot Vale';

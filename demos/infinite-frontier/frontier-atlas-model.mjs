@@ -1,3 +1,4 @@
+import {VEIL_WEST,VEIL_GATE} from './veilbreak-field.mjs';
 import {OPAL_REED_PIER} from './opal-reed-pier-field.mjs';
 import {opalGauges} from './opal-gauge-field.mjs';
 import {OPAL_RIM_MARK,opalRimHead} from './opal-west-rim-field.mjs';
@@ -34,6 +35,7 @@ export const WORLD_VISIT_LIMIT=1e8;
 export const atlasSpans=[1600,4800,16000,54000,160000,420000,720000,1440000];
 export const CONTINENTAL_ATLAS_SPAN=720000;
 export const continentalLandmarks=[
+ VEIL_WEST,
  KESTREL_LANDMARK,
  OPAL_LANDMARK,
  {id:'glasscoil-caldera',name:'Glasscoil Caldera',...glassCoilReviewSeat(),major:true,tint:'#459193'},
@@ -44,6 +46,7 @@ export const continentalLandmarks=[
 ];
 export const landmarks=[
  ...continentalLandmarks,
+ VEIL_GATE,
  KESTREL_RIM,
  KESTREL_WAYSTONE,
  KESTREL_EAST_GATE,
