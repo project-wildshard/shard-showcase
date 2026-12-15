@@ -55,8 +55,20 @@ export function buildQuinceCourts(){
   const base=V(p.x-origin.x,p.y-.14,p.z-origin.z),h=p.h;
   const trunk=t=>base.clone().addScaledVector(Y,t*h).addScaledVector(wind,1.08*p.bend*t**1.5).addScaledVector(dir(i*2.31),.51*Math.sin(5.9*t)*t);
   const rad=t=>.033+h*.053*(1-t)**1.68;
-  for(let k=0;k<12;k++){
-   tube(trunk(k/12),trunk((k+1)/12),rad(k/12),rad((k+1)/12),wood.clone().lerp(lift,.13+.24*rand(i,k)),i+k*9,8);
+  // Reuse each ring at both sides of its join. Independently capped
+  // cylinders opened seams on the inner side of a bent trunk at eye level.
+  const spine=[];
+  for(let k=0;k<=12;k++){
+   const t=k/12,base=trunk(t),axis=trunk(Math.min(1,t+.02)).sub(trunk(Math.max(0,t-.02))).normalize();
+   const u=axis.clone().cross(Z).normalize(),v=axis.clone().cross(u).normalize();
+   spine.push(Array.from({length:10},(_,j)=>{
+    const a=j*Math.PI/5,rr=rad(t)*(.90+.16*rand(i,j)+.03*Math.cos(3*a+t*3));
+    return base.clone().addScaledVector(u,rr*Math.cos(a)).addScaledVector(v,rr*Math.sin(a));
+   }));
+  }
+  for(let k=0;k<12;k++)for(let j=0;j<10;j++){
+   const m=(j+1)%10,t=wood.clone().lerp(lift,.16+.34*rand(i,j)).multiplyScalar(.92+.16*rand(k,j));
+   tri(0,spine[k][j],spine[k][m],spine[k+1][m],t);tri(0,spine[k][j],spine[k+1][m],spine[k+1][j],t);
   }
   for(let j=0;j<17;j++){
    const t=.27+j*.039,i0=i*37+j,theta=j*2.399963+i*1.02;

@@ -3177,3 +3177,11 @@ Three storefronts use individually shaped paper lamps, diffuse window paper, cer
 ```sh
 node demos/infinite-frontier/capture-frostglass-sailmakers-paper-native.mjs LOCAL_REVIEW_URL OUTPUT_DIR
 ```
+
+### Frostglass: the Chart Court terrace
+
+The walk bends onto a genuine stone terrace near the Chart Relay. Compass-shaped stone courses, a shallow charting basin and a sea-facing retaining edge follow the original heightfield while leaving the through route open. Continuous tree rings and a continuous relay fascia close two visible geometry seams at player height.
+
+```sh
+node demos/infinite-frontier/capture-frostglass-chart-court-native.mjs LOCAL_REVIEW_URL OUTPUT_DIR
+```

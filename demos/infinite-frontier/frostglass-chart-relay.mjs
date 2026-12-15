@@ -61,6 +61,9 @@ export function buildChartRelay(){
   }
   beam(radial(i,6.27,1.24),radial(i,6.18,9.59),.42,.43,lacquer);
   beam(radial(i,6.24,7.43),radial(i+1,6.24,7.43),.23,.23,wood);
+  // Continuous fascia meets the lower roof at its eave instead of leaving
+  // literal daylight through the column bay beneath the copper profile.
+  surface(radial(i,6.11,8.79),radial(i+1,6.11,8.79),radial(i+1,6.71,10.43),radial(i,6.71,10.43),dark);
  }
  ring(6.26,8.68,.25,lacquer);ring(6.27,6.12,.31,dark);
  ring(5.19,13.01,.24,lacquer);ring(5.06,18.45,.22,copper);
