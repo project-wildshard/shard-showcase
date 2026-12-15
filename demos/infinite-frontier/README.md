@@ -2913,3 +2913,11 @@ Above the saddle, runoff carves two asymmetrical sandstone masses out of the sam
 ```sh
 node demos/infinite-frontier/capture-emberbraid-gypsum-crowns-native.mjs LOCAL_REVIEW_URL OUTPUT_DIR
 ```
+
+### Gypsum Saddle: rooted scrub along the footpath
+
+Two layered shrub profiles root in the slope along the saddle. Three local strips are drawn in two batches; the route lane remains clear.
+
+```sh
+node demos/infinite-frontier/capture-emberbraid-gypsum-scrub-native.mjs LOCAL_REVIEW_URL OUTPUT_DIR
+```
