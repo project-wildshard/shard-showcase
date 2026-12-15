@@ -35,3 +35,13 @@ catches a bolt, and the boss dusk shows the mountain breaking up.
 
 The reviewers then started side by side on `2cbb10ae`: Opus as a
 subagent, Codex (GPT 6.2 sol, high) as `codex exec` under hc.
+
+## The drafts
+
+Both landed about an hour in, and closer than any pair so far: Opus
+7.24, Codex 7.17 (R1 merged 5.94). No criterion differs by 3 or
+more; both left only U4 and P6 at `?` (no phone, shared machine). They
+agree on the shape: the Singer, whip climbs and Uzur-Tor carry it;
+loose slopes, a camera that buries itself in rock and golems, and
+early fights against over-level foes hold polish back (6.67 and
+6.50). Both needed the room's debug and bots to reach the ending.
