@@ -52,7 +52,7 @@ def saved():
     """The other machines' snapshots: {machine: {room: row}}, row values as strings."""
     out = {}
     for f in sorted(STATS.glob("*.csv")):
-        if f.stem != machine():
+        if f.stem != machine() and "-codex-" not in f.stem:  # not the Codex timelines
             with f.open() as fh:
                 out[f.stem] = {r["room"]: r for r in csv.DictReader(fh)}
     return out
