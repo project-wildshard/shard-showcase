@@ -3041,3 +3041,11 @@ The walkable market now uses separate metre-space wood and plaster. Wear and fin
 ```sh
 node demos/infinite-frontier/capture-frostglass-tidal-market-materials-native.mjs LOCAL_REVIEW_URL OUTPUT_DIR
 ```
+
+### Frostglass: Lantern Arch
+
+A single asymmetrical 224 m stone arch gives the inlet a recognizable skyline. The stone column bases are part of the actual basin terrain, and open water remains underneath. It can be seen from the approach and now has an Atlas marker.
+
+```sh
+node demos/infinite-frontier/capture-frostglass-lantern-arch-native.mjs LOCAL_REVIEW_URL OUTPUT_DIR
+```

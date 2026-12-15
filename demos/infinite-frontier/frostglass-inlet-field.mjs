@@ -1,3 +1,4 @@
+import {lanternArchBed,LANTERN_ARCH} from './frostglass-lantern-arch-field.mjs';
 import {frostStackRelief} from './frostglass-stack-profiles.mjs';
 export const FROSTGLASS=Object.freeze({x:-198370.73727220483,z:24114.011448790123,yaw:.83});
 const {x:X,z:Z,yaw}=FROSTGLASS,C=Math.cos(yaw),S=Math.sin(yaw),cl=t=>Math.max(0,Math.min(1,t));
@@ -90,6 +91,7 @@ export function frostQuayClear(state,x,z){
 }
 
 
+export const LANTERN_ARCH_MARK={id:'frostglass-lantern-arch',name:'Frostglass · Lantern Arch',...frostglassSeat(LANTERN_ARCH.s,LANTERN_ARCH.v),tint:'#ceb098'};
 export const FROSTGLASS_MARK={id:'frostglass-inlet',name:'Frostglass Inlet',...frostShoreSeat(-430),major:true,tint:'#8eb6bd'};
 export const frostglassWalkEntry=()=>{const a=frostShoreSeat(-820),b=frostShoreSeat(-768);return {...a,yaw:Math.atan2(b.x-a.x,b.z-a.z),pitch:-.06};};
 export const FROST_STACKS=[
@@ -139,5 +141,5 @@ export function frostglassHeight(x,z,bed,N){
  const landing=FROST_QUAYS[1],u=s-landing.s,w=v-landing.v;
  const center=(1-sm(3.5,38,Math.abs(u)))*sm(-7.6,.3,w)*(1-sm(22,61,w));
  land=mix(land,9.41+.53*sm(7.5,25,w),center);
- return mix(bed,land,edge);
+ return mix(bed,lanternArchBed(s,v,land),edge);
 }
