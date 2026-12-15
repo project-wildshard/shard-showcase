@@ -1,3 +1,4 @@
+import {makeBrushedDialRGBA} from './emberbraid-brushed-dial.mjs';
 import assert from 'node:assert/strict';
 import {gaugeSeat,gaugeCanRead,gaugeClear,EMBER_GAUGE_RECORDED,gaugeApproachEntry,gaugePosts} from './emberbraid-gauge-field.mjs';
 import {groundAtWalk,WATER} from './world.mjs';
@@ -13,5 +14,9 @@ for(const a of gaugePosts){
 }
 const j=makeExpeditionLedger();assert(j.complete(EMBER_GAUGE_RECORDED)&&!j.complete(EMBER_GAUGE_RECORDED));
 assert(makeExpeditionLedger(j.serial()).state().completed.includes(EMBER_GAUGE_RECORDED));
-const q=buildEmberSluiceGauge();assert(q.receipt.dialTicks===52&&q.receipt.canopyFaces>1200&&q.receipt.draws===4);
-console.log(JSON.stringify({...q.receipt,approachMetres:Math.hypot(then.x-start.x,then.z-start.z),saved:true}));q.dispose();
+const q=buildEmberSluiceGauge();assert(q.receipt.dialTicks===52&&q.receipt.canopyFaces>1200&&q.receipt.draws<=11&&q.receipt.brushedFace);
+const texture=makeBrushedDialRGBA();assert(texture.pixels.length===384*384*4);
+const angle=q.needleAngle();q.record(true);
+for(let i=0;i<38;i++)q.tick(.043);
+assert(angle>.60&&q.needleAngle()<-1.01);
+console.log(JSON.stringify({...q.receipt,needleMoves:true,approachMetres:Math.hypot(then.x-start.x,then.z-start.z),saved:true}));q.dispose();

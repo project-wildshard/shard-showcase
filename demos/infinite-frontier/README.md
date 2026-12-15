@@ -2841,3 +2841,11 @@ A 198 m, five-bay stone bridge joins the eastern towpath bank to the lower west 
 ```sh
 node demos/infinite-frontier/capture-emberbraid-rustspan-native.mjs LOCAL_REVIEW_URL OUTPUT_DIR
 ```
+
+### Emberbraid: the working waterline dial
+
+The old flat face is now a brushed and lettered instrument with a turned metal rim. The pointer settles to a reading when the player presses E and returns to that reading when the state is restored. Low curved masonry replaces the larger blank stones around the shelter.
+
+```sh
+node demos/infinite-frontier/capture-emberbraid-brushed-waterline-native.mjs LOCAL_REVIEW_URL OUTPUT_DIR
+```

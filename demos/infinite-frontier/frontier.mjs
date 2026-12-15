@@ -927,7 +927,7 @@ function stream(force=false){
  if(rustClose&&!emberRustspan){emberRustspan=buildEmberRustspan();liveWorld.add(emberRustspan.root);}
  if(emberRustspan&&!rustClose){liveWorld.remove(emberRustspan.root);emberRustspan.dispose();emberRustspan=null;}
  const gauged=gaugeNear(state.x,state.z);
- if(gauged&&!emberGauge){emberGauge=buildEmberSluiceGauge();liveWorld.add(emberGauge.root);}
+ if(gauged&&!emberGauge){emberGauge=buildEmberSluiceGauge();emberGauge.record(journeyLog.state().completed.includes(EMBER_GAUGE_RECORDED));liveWorld.add(emberGauge.root);}
  if(emberGauge&&!gauged){liveWorld.remove(emberGauge.root);emberGauge.dispose();emberGauge=null;}
  const bankLifeClose=emberBankLifeNear(state.x,state.z);
  if(bankLifeClose&&!emberBankLife){emberBankLife=buildEmberBraidBankLife();liveWorld.add(emberBankLife.root);}
@@ -1693,7 +1693,7 @@ function turnCloudMill(){
 }
 function interactInWorld(){if(!active||atlas.isOpen()||journeyLog.open())return;
  if(emberGauge&&!flying&&!swimming&&!aboard&&gaugeCanRead(state,emberGauge.ground)){
-  journeyLog.complete(EMBER_GAUGE_RECORDED);return;
+  journeyLog.complete(EMBER_GAUGE_RECORDED);emberGauge.record(true);return;
  }
 
  if(nacreSaltMarket&&!flying&&!swimming&&!aboard&&nacreMarketCanRead(state,nacreSaltMarket.ledgerGround)){
@@ -2111,6 +2111,7 @@ function frame(now){
  if(swimming)water.material.uniforms.swimmer.value.set(state.x,state.z,Math.sin(state.yaw),Math.cos(state.yaw));
  if(morrowZone(state.x,state.z)>.40)setMorrowCanopyWind(t);
  if(emberBankLife)setEmberBankWind(t);
+ if(emberGauge)emberGauge.tick(dt);
  if(morrowMist)morrowMist.set(t);
  if(morrowTarn)morrowTarn.tick(t);
  if(tarnSurveyor)tarnSurveyor.tick(dt);
@@ -2187,7 +2188,7 @@ if(!legacyWeather){
  water.material.uniforms.fogColor.value.copy(weatherSky.fog());water.material.uniforms.skyReflection.value.copy(weatherSky.reflection());
 }
 updateHorizon();updateWaterMirror();renderer.render(scene,camera);
-window.frontierState=()=>({rustspan:emberRustspan?.receipt??null,emberGauge:emberGauge?{...emberGauge.receipt,canRead:gaugeCanRead(state,emberGauge.ground)}:null,emberBankLife:emberBankLife?.receipt??null,staveFishery:staveFishery?.receipt??null,staveStrata:staveStrata?.receipt??null,ridgeRest:ridgeRest?{...ridgeRest.receipt,onDeck:ridgeRestOn(state)}:null,nacreOuterHarp:nacreOuterHarp?.receipt??null,watershedJourney:watershedJourney.state(),nacreRoadTravellers:nacreRoadTravellers?{...nacreRoadTravellers.receipt,...nacreRoadTravellers.state(),near:localNacreSpeaker()?.id??null}:null,nacreTalk:nacreTalk?{id:nacreTalk.id,name:nacreTalk.name,line:nacreTalk.line}:null,nacreFairwayBuoys:nacreFairwayBuoys?{...nacreFairwayBuoys.receipt,...nacreFairwayBuoys.state()}:null,nacreCoastSkiff:{aboard:nacreSkiffAfloat,port:nacreSkiffPort,passage:nacreCurrentPassage?.state()??null,canBoard:!!nacreCoastSkiff&&!aboard&&nacreSkiffCanBoard(state,nacreSkiffPort),canMoor:nacreSkiffAfloat?nacreSkiffMoor(state):-1},nacreLanding:nacreLanding?.receipt??null,nacreSaltMarket:nacreSaltMarket?{...nacreSaltMarket.receipt,...nacreSaltMarket.state(),canRead:nacreMarketCanRead(state,nacreSaltMarket.ledgerGround)}:null,tarnSurveyor:tarnSurveyor?{...tarnSurveyor.receipt,...tarnSurveyor.state(),canRecord:tarnSurveyorCanRecord(state,tarnSurveyor.ground)}:null,morrowTrailRocks:morrowTrailRocks?.receipt??null,headwaterTrail:headwaterTrail?.receipt??null,morrowTarn:morrowTarn?.state()??null,fallbank:fallbank?.receipt??null,morrowMist:morrowMist?.state()??null,morrowFalls:morrowFalls?{...morrowFalls.receipt,...morrowFalls.state()}:null,morrowFernFloor:[...tiles.values()].reduce((t,v)=>{
+window.frontierState=()=>({rustspan:emberRustspan?.receipt??null,emberGauge:emberGauge?{...emberGauge.receipt,needleAngle:emberGauge.needleAngle(),canRead:gaugeCanRead(state,emberGauge.ground)}:null,emberBankLife:emberBankLife?.receipt??null,staveFishery:staveFishery?.receipt??null,staveStrata:staveStrata?.receipt??null,ridgeRest:ridgeRest?{...ridgeRest.receipt,onDeck:ridgeRestOn(state)}:null,nacreOuterHarp:nacreOuterHarp?.receipt??null,watershedJourney:watershedJourney.state(),nacreRoadTravellers:nacreRoadTravellers?{...nacreRoadTravellers.receipt,...nacreRoadTravellers.state(),near:localNacreSpeaker()?.id??null}:null,nacreTalk:nacreTalk?{id:nacreTalk.id,name:nacreTalk.name,line:nacreTalk.line}:null,nacreFairwayBuoys:nacreFairwayBuoys?{...nacreFairwayBuoys.receipt,...nacreFairwayBuoys.state()}:null,nacreCoastSkiff:{aboard:nacreSkiffAfloat,port:nacreSkiffPort,passage:nacreCurrentPassage?.state()??null,canBoard:!!nacreCoastSkiff&&!aboard&&nacreSkiffCanBoard(state,nacreSkiffPort),canMoor:nacreSkiffAfloat?nacreSkiffMoor(state):-1},nacreLanding:nacreLanding?.receipt??null,nacreSaltMarket:nacreSaltMarket?{...nacreSaltMarket.receipt,...nacreSaltMarket.state(),canRead:nacreMarketCanRead(state,nacreSaltMarket.ledgerGround)}:null,tarnSurveyor:tarnSurveyor?{...tarnSurveyor.receipt,...tarnSurveyor.state(),canRecord:tarnSurveyorCanRecord(state,tarnSurveyor.ground)}:null,morrowTrailRocks:morrowTrailRocks?.receipt??null,headwaterTrail:headwaterTrail?.receipt??null,morrowTarn:morrowTarn?.state()??null,fallbank:fallbank?.receipt??null,morrowMist:morrowMist?.state()??null,morrowFalls:morrowFalls?{...morrowFalls.receipt,...morrowFalls.state()}:null,morrowFernFloor:[...tiles.values()].reduce((t,v)=>{
  const a=v.morrowFerns;if(a){t.ferns+=a.ferns;t.pinnae+=a.pinnae;t.grass+=a.grass;t.stones+=a.stones;t.deadwood+=a.deadwood;t.compactFronds+=a.compactFronds;}return t;
  },{ferns:0,pinnae:0,grass:0,stones:0,deadwood:0,compactFronds:0}),morrowBridge:morrowBridge?{...morrowBridge.receipt,...morrowSpanLocal(state.x,state.z)}:null,morrowPines:[...tiles.values()].reduce((t,v)=>{
  const p=v.morrowPines;if(p){t.adults+=p.adults;t.young+=p.young;t.sprays+=p.sprays;t.compact+=p.compact;t.stagedStems+=p.stagedStems??0;t.sculptedSprays+=p.sculptedSprays??0;t.tarnCrowns+=p.tarnCrowns??0;}return t;
