@@ -2073,3 +2073,11 @@ A ground-level road leaves the Mile Arch register and follows the opposite strea
 ```sh
 node demos/infinite-frontier/capture-kestrel-east-road.mjs LOCAL_REVIEW_URL OUTPUT_DIR
 ```
+
+## Kestrel dawn
+
+Across the slate cut, warm low sunlight sits against a cool fill and longer-distance mist. The light fades into the continental atmosphere near the open ends. The real East Gate road entry is reviewed with this sky active and ordinary walking controls.
+
+```sh
+node demos/infinite-frontier/capture-kestrel-dawn.mjs LOCAL_REVIEW_URL OUTPUT_DIR
+```

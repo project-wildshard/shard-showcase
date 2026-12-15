@@ -5,7 +5,7 @@ import {buildKestrelWaystone,kestrelWaystoneNear,kestrelWaystoneEntry,canTraceKe
 import {buildKestrelJunipers,kestrelJuniperClear,kestrelJuniperNear} from './kestrel-juniper.mjs';
 import {buildKestrelRunnel,kestrelRunnelNear} from './kestrel-runnel.mjs';
 import {coatKestrelStrata} from './kestrel-strata.mjs';
-import {isKestrelGates,kestrelArrival,kestrelRimSeat} from './kestrel-gates.mjs';
+import {isKestrelGates,kestrelArrival,kestrelRimSeat,kestrelLightStrength} from './kestrel-gates.mjs';
 import {buildCloudFallstone,cloudFallstoneNear} from './cloudroot-fallstone.mjs';
 import {coatCloudrootGround,cloudrootGroundRevision} from './cloudroot-ground-look.mjs';
 import {buildCloudFallsWay,cloudFallsWayNear,cloudFallsWaySeat} from './cloudroot-falls-way.mjs';
@@ -1115,13 +1115,25 @@ function stream(force=false){
   skyFill.intensity+=.16*cloudVeil;
   scene.fog.density=.00053+.000085*cloudVeil;
  }
+ const kestrelDawn=kestrelLightStrength(state.x,state.z);
+ if(kestrelDawn>.001&&!(blueHour&&!legacyWeather)){
+  const dawn=sun.position.clone().sub(sun.target.position).lerp(new T.Vector3(287,151,-191),kestrelDawn*.94);
+  sun.position.copy(sun.target.position).add(dawn);
+  sun.color.lerp(new T.Color('#ffcb91'),kestrelDawn*.94);
+  sun.intensity+=.49*kestrelDawn;
+  skyFill.color.lerp(new T.Color('#769ecb'),kestrelDawn*.91);
+  skyFill.groundColor.lerp(new T.Color('#776659'),kestrelDawn*.74);
+  skyFill.intensity-=.31*kestrelDawn;
+  scene.fog.density=scene.fog.density*(1-.79*kestrelDawn)+.00030*kestrelDawn;
+  water.material.uniforms.waterSun.value.lerp(dawn.normalize(),kestrelDawn);
+ }
  sun.shadow.bias=-.00024-ivoryLight*.00031;
  sun.shadow.normalBias=(canFollowShadow(state.x,state.z)?.12:.26)+ivoryLight*.18;
  centerOuterShadow(true);
  if(!legacyWeather){
   weatherDirection.copy(sun.position).sub(sun.target.position);
   const r=skyRange<1350&&state.y>192?'Skyshard Reach':skyrimeStrength(state.x,state.z)>.62?'Highfold Peaks':climate(state.x,state.z).name;
-  const palette=weatherFor(r,{coast:coastal>.32,lateCoast,oasis:oasis>.32,fold:foldRange<860,rift:rift>.2,fen:fen>.2,desert:windRange<840,blueHour,russet:russet>.57,fenbreak:afterRain>.36,ashlight:ashLight>.48,dolomite:ivoryLight>.51,windward:saltglassLight>.53,fernbreak:fernBlend>.49&&renderURL.get('fern-sky')!=='plain',glassrise:glassSky>.49,ashwind:arcLook>.56,cloudroot:cloudVeil>.41});
+  const palette=weatherFor(r,{coast:coastal>.32,lateCoast,oasis:oasis>.32,fold:foldRange<860,rift:rift>.2,fen:fen>.2,desert:windRange<840,blueHour,russet:russet>.57,fenbreak:afterRain>.36,ashlight:ashLight>.48,dolomite:ivoryLight>.51,windward:saltglassLight>.53,fernbreak:fernBlend>.49&&renderURL.get('fern-sky')!=='plain',glassrise:glassSky>.49,ashwind:arcLook>.56,cloudroot:cloudVeil>.41,kestrelDawn:kestrelDawn>.38});
   weatherSky.setLook(palette,weatherDirection);
  }
  renderer.shadowMap.needsUpdate=true;

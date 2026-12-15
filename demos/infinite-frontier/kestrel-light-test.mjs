@@ -1,0 +1,10 @@
+import assert from 'node:assert/strict';
+import {kestrelSeat,kestrelCenter,kestrelLightStrength,kestrelArrival} from './kestrel-gates.mjs';
+import {weatherFor} from './frontier-weather.mjs';
+const a=kestrelArrival(),strength=kestrelLightStrength(a.x,a.z);
+const nearby=kestrelSeat(3050,kestrelCenter(3050)+70);
+const far=kestrelSeat(5000,kestrelCenter(5000));
+const v=kestrelLightStrength(nearby.x,nearby.z);
+assert(strength>.92&&v>.3&&v<.96&&kestrelLightStrength(far.x,far.z)===0);
+assert(weatherFor('Kestrel Gates',{kestrelDawn:true}).id==='kestrelDawn');
+console.log({strength,edgeBlend:v});

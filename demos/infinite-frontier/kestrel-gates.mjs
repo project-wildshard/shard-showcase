@@ -65,3 +65,9 @@ export function kestrelRimSeat(){
  const a=KESTREL_RIM,b=kestrelSeat(-1110,kestrelCenter(-1110)+87);
  return {...a,yaw:Math.atan2(b.x-a.x,b.z-a.z),pitch:-.255};
 }
+
+export function kestrelLightStrength(x,z){
+ if(Math.abs(x-O.x)>5900||Math.abs(z-O.z)>5900)return 0;
+ const a=glassCoilLocal(x,z),b=kestrelLocalInArc(a.u,a.v),d=Math.abs(b.t-kestrelCenter(b.s));
+ return (1-sm(2590,3920,Math.abs(b.s)))*(1-sm(1690,3410,d));
+}
