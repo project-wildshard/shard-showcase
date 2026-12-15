@@ -3,6 +3,7 @@
 import * as T from 'three';
 
 const regimes={
+ ashwind:{sky:'#326386',horizon:'#c0c9c3',sunrise:'#ffd090',cloud:'#e8e5d3',under:'#8b97a1',fog:'#adc0c1',water:'#9db4b0',cover:.31,heat:.08},
  glassrise:{sky:'#28587d',horizon:'#afc8cf',sunrise:'#ffcca0',cloud:'#f0ded0',under:'#848fa8',fog:'#8da9ba',water:'#6d9caf',cover:.23,heat:.085},
  fernbreak:{sky:'#285c88',horizon:'#b6ccc4',sunrise:'#ffd19b',cloud:'#eef0df',under:'#738e9f',fog:'#94b1ad',water:'#86b2ae',cover:.39,heat:.07},
   windward:{sky:'#326d9c',horizon:'#adc9cb',sunrise:'#ffc58f',cloud:'#e1e7dc',under:'#8ea4ac',fog:'#90b5b8',water:'#7cabb5',cover:.27,heat:.09},
@@ -23,9 +24,10 @@ const regimes={
  seaDay:{sky:'#366e98',horizon:'#b8cbd2',sunrise:'#e1c094',cloud:'#dfebec',under:'#8eaab5',fog:'#a3bdc1',water:'#97b8c9',cover:.37,heat:.08},
 };
 
-export function weatherFor(region,{coast=false,lateCoast=true,oasis=false,fold=false,rift=false,fen=false,desert=false,blueHour=false,russet=false,fenbreak=false,ashlight=false,dolomite=false,windward=false,fernbreak=false,glassrise=false}={}){
+export function weatherFor(region,{coast=false,lateCoast=true,oasis=false,fold=false,rift=false,fen=false,desert=false,blueHour=false,russet=false,fenbreak=false,ashlight=false,dolomite=false,windward=false,fernbreak=false,glassrise=false,ashwind=false}={}){
  let k='valley';
- if(glassrise)k='glassrise';
+ if(ashwind)k='ashwind';
+ else if(glassrise)k='glassrise';
  else if(fernbreak)k='fernbreak';
  else if(windward)k='windward';
  else if(dolomite)k='dolomite';

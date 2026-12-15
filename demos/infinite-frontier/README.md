@@ -1653,3 +1653,11 @@ Six shaded canvas bays, dressed stone cisterns and low counters mark the start o
 ```sh
 node demos/infinite-frontier/capture-arc-ashwind.mjs LOCAL_REVIEW_URL OUTPUT_DIR
 ```
+
+## Ashwind colour and sky
+
+Layered iron oxides, weathered scree and cool distant air give the Cinderway and the Eastern Arc a palette separate from the caldera and earlier regions.
+
+```sh
+node demos/infinite-frontier/capture-arc-basalt-livery.mjs LOCAL_REVIEW_URL OUTPUT_DIR
+```
