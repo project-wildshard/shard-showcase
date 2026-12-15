@@ -1,3 +1,4 @@
+import {buildFrostglassPortIdentity} from './frostglass-port-identity.mjs';
 import {coatFrostglassMarketWood,FROSTGLASS_MARKET_SURFACE} from './frostglass-market-surfaces.mjs';
 import * as T from 'three';
 import {groundAtWalk} from './world.mjs';
@@ -134,5 +135,6 @@ export function buildTidalMarket(){
   items[i].forEach(({p,s,co,r},j)=>{q.position.copy(p);q.scale.copy(s);q.quaternion.copy(r);q.updateMatrix();a.setMatrixAt(j,q.matrix);a.setColorAt(j,co);});
   a.castShadow=true;a.receiveShadow=true;a.computeBoundingSphere();g.add(a);modes.push(a);
  }
- return {root:g,receipt:{stalls:stalls.length,walkways:decks.length,drawCalls:g.children.length,surface:FROSTGLASS_MARKET_SURFACE},dispose(){modes.forEach(a=>a.dispose());[...G,...M,...geo,...mat].forEach(a=>a.dispose());}};
+ const crest=buildFrostglassPortIdentity(.61);crest.root.position.set(-3.93,4.5,-2.17);g.add(crest.root);
+ return {root:g,receipt:{stalls:stalls.length,walkways:decks.length,drawCalls:g.children.length-1+crest.receipt.draws,identity:crest.receipt,surface:FROSTGLASS_MARKET_SURFACE},dispose(){crest.dispose();modes.forEach(a=>a.dispose());[...G,...M,...geo,...mat].forEach(a=>a.dispose());}};
 }

@@ -11,5 +11,5 @@ for(let d=-692;d< -666;d+=.5){
 }
 const q=frostglassSeat(591,-662);
 assert(max<.95&&on>31&&tidalMarketFloor(b.x,b.z,9.6,9.6)===9.6&&!tidalMarketClear(q.x,q.z));
-assert(r.receipt.stalls===3&&r.receipt.drawCalls===9);
+assert(r.receipt.stalls===3&&r.receipt.drawCalls===18);
 console.log(JSON.stringify({max,on,...r.receipt}));r.dispose();

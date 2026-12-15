@@ -3097,3 +3097,11 @@ A sheltered red timber threshold and three staggered plaster-and-timber roof mas
 ```sh
 node demos/infinite-frontier/capture-frostglass-threshold-setts-native.mjs LOCAL_REVIEW_URL OUTPUT_DIR
 ```
+
+### Frostglass: a shared harbor mark
+
+An original hand-laid crystal seal and woven banners now connect the upper gate to the market. The same world palette identifies the harbor from the route, and the threshold remains passable.
+
+```sh
+node demos/infinite-frontier/capture-frostglass-port-sigil-native.mjs LOCAL_REVIEW_URL OUTPUT_DIR
+```

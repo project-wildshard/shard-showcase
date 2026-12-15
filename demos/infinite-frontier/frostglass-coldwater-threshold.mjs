@@ -1,3 +1,4 @@
+import {buildFrostglassPortIdentity} from './frostglass-port-identity.mjs';
 import * as T from 'three';
 import {coldwaterStep} from './frostglass-inlet-field.mjs';
 import {groundAtWalk} from './world.mjs';
@@ -106,11 +107,13 @@ export function buildColdwaterThreshold(){
  const boxG=new T.BoxGeometry(),cyl=new T.CylinderGeometry(.47,.54,1,8),lampG=new T.CylinderGeometry(.41,.53,1,9);
  const wm=new T.MeshStandardMaterial({roughness:.89,emissive:'#303838',emissiveIntensity:.13}),metal=new T.MeshStandardMaterial({roughness:.77}),lamp=new T.MeshStandardMaterial({roughness:.41,emissive:'#ff9e4a',emissiveIntensity:1.35});
  coatFrostglassMarketWood(wm);boxG.setAttribute('aMarketSurface',new T.InstancedBufferAttribute(Float32Array.from(batch[0],x=>x.kind),1));
+ for(const x of [-.39,.39])beam(0,v(x,5.54,-4.96),v(x,5.57,-6.68),.095,.127,wood);
+ const crest=buildFrostglassPortIdentity(.82);crest.root.position.set(0,5.10,-6.66);root.add(crest.root);
  const blocks=[],G=[boxG,cyl,lampG],M=[wm,metal,lamp];
  for(let i=0;i<batch.length;i++){
   const r=new T.InstancedMesh(G[i],M[i],batch[i].length);
   batch[i].forEach((b,j)=>{Q.position.copy(b.p);Q.scale.copy(b.s);Q.quaternion.copy(b.r);Q.updateMatrix();r.setMatrixAt(j,Q.matrix);r.setColorAt(j,b.c);});
   r.castShadow=i<2;r.receiveShadow=i<2;r.computeBoundingSphere();root.add(r);blocks.push(r);
  }
- return {root,receipt:{masses:3,coveredOpeningMetres:10.7,draws:8,terrainDatum:base},dispose(){blocks.forEach(x=>x.dispose());[...owned,...G,...M].forEach(x=>x.dispose());}};
+ return {root,receipt:{masses:3,coveredOpeningMetres:10.7,draws:8+crest.receipt.draws,identity:crest.receipt,terrainDatum:base},dispose(){crest.dispose();blocks.forEach(x=>x.dispose());[...owned,...G,...M].forEach(x=>x.dispose());}};
 }
