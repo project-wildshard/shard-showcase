@@ -3257,3 +3257,11 @@ A sheltered red gate and two timber coast houses give the old pier a true destin
 ```sh
 node demos/infinite-frontier/capture-frostglass-needle-arrival-native.mjs LOCAL_REVIEW_URL OUTPUT_DIR
 ```
+
+### Needle Island: switchbacks to a waterfront lookout
+
+A 119 m coast path rises 31 m from the court around the existing cliff. A small shelter and rails frame the view back across the path, rather than leaving the pier as a dead end.
+
+```sh
+node demos/infinite-frontier/capture-frostglass-needle-climb-native.mjs LOCAL_REVIEW_URL OUTPUT_DIR
+```

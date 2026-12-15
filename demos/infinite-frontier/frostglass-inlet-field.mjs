@@ -1,3 +1,4 @@
+import {needleClimbGrade} from './frostglass-needle-climb-field.mjs';
 import {lanternArchBed,LANTERN_ARCH} from './frostglass-lantern-arch-field.mjs';
 import {frostStackRelief,needleFoldBench} from './frostglass-stack-profiles.mjs';
 export const FROSTGLASS=Object.freeze({x:-198370.73727220483,z:24114.011448790123,yaw:.83});
@@ -145,5 +146,6 @@ export function frostglassHeight(x,z,bed,N){
  const landing=FROST_QUAYS[1],u=s-landing.s,w=v-landing.v;
  const center=(1-sm(3.5,38,Math.abs(u)))*sm(-7.6,.3,w)*(1-sm(22,61,w));
  land=mix(land,9.41+.53*sm(7.5,25,w),center);
+ land=needleClimbGrade(s-landing.s,(v-landing.v)*landing.dir,land);
  return mix(bed,lanternArchBed(s,v,land),edge);
 }
