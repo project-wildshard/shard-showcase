@@ -2041,3 +2041,11 @@ Rooted trees lean with the exposed corridor. Their forked boughs carry close-ran
 ```sh
 node demos/infinite-frontier/capture-kestrel-juniper.mjs LOCAL_REVIEW_URL OUTPUT_DIR
 ```
+
+## The Mile Arch
+
+The road passes through a freestanding slate opening, with a tablet beyond the arch. Its legs and tablet block footing but the passage stays clear. Trace the register to add the expedition goal to the saved travel journal.
+
+```sh
+node demos/infinite-frontier/capture-kestrel-mile-arch.mjs LOCAL_REVIEW_URL OUTPUT_DIR
+```

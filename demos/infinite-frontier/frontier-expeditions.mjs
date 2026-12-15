@@ -4,6 +4,8 @@ import {landmarks} from './frontier-atlas-model.mjs';
 const mark=(id)=>landmarks.find(a=>a.id===id);
 export const expeditions=[
  ...farExpeditions,
+ {id:'kestrel-mile-arch',title:'A Mile in Slate',brief:'Find the old Mile Arch in the western reach of Kestrel Gates.',goals:[{id:'kestrel-mile-etched',name:'Trace the slate register',hint:'Walk through the stone opening and press E at the tablet beyond it.',mark:mark('kestrel-waystone')}]},
+
  {id:'shop-below-the-firs',title:'The Willow Mill',brief:'Walk down to the mill and put its waterwheel in motion.',goals:[{id:'cloudroot-mill-open',name:'Start the Willow Mill wheel',hint:'Approach the mill from its open bank and press E.',mark:mark('cloudroot-watermill')}]},
  {id:'across-the-eastern-arc',title:'Across the Eastern Arc',brief:'Set a bearing from the survey rings to the broken volcano.',
   goals:[
