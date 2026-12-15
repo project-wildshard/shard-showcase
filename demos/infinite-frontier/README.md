@@ -2553,3 +2553,11 @@ The high tarn excludes rooted plants from its real waterline in the close canopy
 ```sh
 node demos/infinite-frontier/capture-morrowpine-tarn-dry-planting-native.mjs LOCAL_REVIEW_URL OUTPUT_DIR
 ```
+
+## Close leaves, lighter distance detail
+
+The planted spruce stands use folded needle geometry at close range. Distant fern fronds are simplified without moving the plant placements. The tarn retains its clean waterline at every distance.
+
+```sh
+node demos/infinite-frontier/capture-morrowpine-physical-spruce-native.mjs LOCAL_REVIEW_URL OUTPUT_DIR
+```

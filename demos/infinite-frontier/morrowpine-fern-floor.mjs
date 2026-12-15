@@ -8,14 +8,27 @@ import {morrowSpanLocal,morrowSpanLength} from './morrowpine-ropebridge-field.mj
 const R=(a,b,c)=>hash(a,b,SEED+738176+c);
 const FLORA=['#2d512e','#3f6b3b','#677b42','#9b9e5a','#75834a','#3a6c49'].map(c=>new T.Color(c));
 const mat=new T.MeshStandardMaterial({vertexColors:true,roughness:.91,side:T.DoubleSide});
-export function morrowFernFloor(cx,cz,n=NEAR,sample=null){
+export function morrowFernFloor(cx,cz,n=NEAR,sample=null,compact=false){
  const X=cx*TILE,Z=cz*TILE;
  if(morrowZone(X+TILE*.5,Z+TILE*.5)<.55)return null;
  const ground=sample??((x,z)=>renderedHeight(cx,cz,x,z,n)),P=[],C=[],I=[];
- let ferns=0,pinnae=0,grass=0,stones=0,deadwood=0;
+ let ferns=0,pinnae=0,grass=0,stones=0,deadwood=0,compactFronds=0;
  const point=(x,y,z,c)=>{P.push(x-X,y,z-Z);C.push(...c.toArray());return P.length/3-1;};
  function frond(x,y,z,L,H,theta,arch,pigment,id){
   const sx=Math.cos(theta),sz=Math.sin(theta),D=8,c0=FLORA[pigment],c1=FLORA[(pigment+2)%FLORA.length];
+  if(compact){
+   // Preserve the plant's envelope and placement in the outer near ring;
+   // do not tessellate individual pinnae that are smaller than the pixel.
+   const slices=4;
+   for(let j=0;j<=slices;j++){
+    const u=j/slices,stem=L*u,up=H*Math.sin(u*Math.PI*.82)+u*.104*L,
+     wide=L*(.021+.126*Math.sin(u*Math.PI)**.86)*(1-.57*u),X=x+sx*stem,Z=z+sz*stem,
+     colour=c0.clone().lerp(c1,.25+u*.44);
+    const a=point(X-sz*wide,y+up,Z+sx*wide,colour),b=point(X+sz*wide,y+up-.034,Z-sx*wide,colour);
+    if(j)I.push(a-2,a,b,a-2,b,b-2);
+   }
+   compactFronds++;return;
+  }
   for(let j=0;j<=D;j++){
    const u=j/D,wide=.042*L*(1-u*.73),stem=L*u,up=H*Math.sin(u*Math.PI*.82)+(u*.104)*L;
    const X=x+sx*stem,Z=z+sz*stem;
@@ -126,5 +139,5 @@ export function morrowFernFloor(cx,cz,n=NEAR,sample=null){
  if(!I.length)return null;
  const geo=new T.BufferGeometry().setAttribute('position',new T.Float32BufferAttribute(P,3)).setAttribute('color',new T.Float32BufferAttribute(C,3)).setIndex(I);geo.computeVertexNormals();
  const mesh=new T.Mesh(geo,mat);mesh.receiveShadow=true;mesh.name='Morrowpine · ferns and reed margin';
- return {mesh,ferns,grass,pinnae,stones,deadwood,dispose(){geo.dispose();}};
+ return {mesh,ferns,grass,pinnae,stones,deadwood,compactFronds,dispose(){geo.dispose();}};
 }

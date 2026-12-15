@@ -1,0 +1,11 @@
+import assert from 'node:assert/strict';
+import {growMorrowCanopy} from './morrowpine-canopy.mjs';
+import {TILE} from './world.mjs';
+import {morrowEntry} from './morrowpine-basin-field.mjs';
+const q=morrowEntry(),x=Math.floor(q.x/TILE),z=Math.floor(q.z/TILE);
+const a=growMorrowCanopy(x,z,64,0),b=growMorrowCanopy(x,z,64,2);
+assert.deepEqual(a.stems,b.stems);assert(a.sculptedSprays>2000&&b.sculptedSprays===0);
+const mesh=a.root.getObjectByName('Three-dimensional spruce needles');
+assert(mesh&&mesh.geometry.index.count===a.sculptedSprays*30);
+console.log(JSON.stringify({roots:a.stems.length,staged:a.stagedStems,physicalSprays:a.sculptedSprays,physicalTriangles:mesh.geometry.index.count/3}));
+a.dispose();b.dispose();

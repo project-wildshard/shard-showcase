@@ -12,6 +12,7 @@ const R=(a,b,k)=>hash(a,b,SEED+84181+k);
 const bark=['#5e4b3d','#77634d','#4d473d','#8c7254'].map(c=>new T.Color(c));
 const needle=['#233e30','#345946','#48765a','#7a925b','#426c50'].map(c=>new T.Color(c));
 const trunkMat=new T.MeshStandardMaterial({vertexColors:true,roughness:.94});
+const needleMeshMat=new T.MeshStandardMaterial({vertexColors:true,roughness:.88,side:T.DoubleSide});
 let alpha;
 function needlesTexture(){
  if(alpha)return alpha;
@@ -86,15 +87,15 @@ function growTreeLine(cx,cz,ground){
  if(!P.length)return null;
  const geo=new T.BufferGeometry().setAttribute('position',new T.Float32BufferAttribute(P,3)).setAttribute('color',new T.Float32BufferAttribute(C,3)).setAttribute('uv',new T.Float32BufferAttribute(UV,2)).setIndex(F);
  geo.computeVertexNormals();const mesh=new T.Mesh(geo,treeLineMaterial()),root=new T.Group();root.add(mesh);
- return {root,stems:[],adults,young,sprays:0,compact:0,stagedStems,dispose(){geo.dispose();}};
+ return {root,stems:[],adults,young,sprays:0,compact:0,stagedStems,sculptedSprays:0,dispose(){geo.dispose();}};
 }
 export function growMorrowCanopy(cx,cz,n=NEAR,lod=0,sample=null){
  const X=cx*TILE,Z=cz*TILE;
  if(morrowZone(X+TILE*.5,Z+TILE*.5)<.46)return null;
  const ground=sample??((x,z)=>renderedHeight(cx,cz,x,z,n));
  if(lod>=3)return growTreeLine(cx,cz,ground);
- const A=[],D=[],J=[],B=[],E=[],UV=[],K=[],stems=[];
- let adults=0,young=0,sprays=0,stagedStems=0;
+ const A=[],D=[],J=[],B=[],E=[],UV=[],K=[],L=[],G=[],H=[],stems=[];
+ let adults=0,young=0,sprays=0,stagedStems=0,sculptedSprays=0;
  const cell=lod>2?4:6;
  function twig(p,q,r,h,id){
   const a=new T.Vector3().subVectors(q,p).normalize(),up=Math.abs(a.y)>.93?radial(1,0,0):radial(0,1,0);
@@ -122,6 +123,30 @@ export function growMorrowCanopy(cx,cz,n=NEAR,lod=0,sample=null){
    B.push(p.x,p.y,p.z);E.push(...c.toArray());UV.push(sign>0?1:0,v);
   }
   K.push(n,n+1,n+2,n+2,n+1,n+3,n+2,n+3,n+4,n+4,n+3,n+5);sprays++;
+ }
+ function solidSpray(p,q,arm,angle,tint,seed){
+  const d=q.clone().sub(p).normalize(),up=radial(0,1,0),
+   side=new T.Vector3().crossVectors(d,up).normalize(),lift=new T.Vector3().crossVectors(side,d).normalize();
+  const contrast=tint.clone().lerp(needle[3],.13);
+  for(let f=0;f<6;f++){
+   const j=(f+.30)/6,hand=f%2?-1:1,
+    bend=(.66+.33*R(seed,f,132))*arm*(.40-.22*j),sprig=p.clone().lerp(q,.17+.77*j);
+   for(let k=0;k<5;k++){
+    const u=(k+.65)/5,index=seed*13+f*5+k,n=k%2?-1:1,
+      origin=sprig.clone().addScaledVector(side,hand*bend*u).addScaledVector(d,arm*.075*u),
+      end=origin.clone().addScaledVector(side,hand*arm*(.09+.055*R(index,3,836)))
+       .addScaledVector(d,arm*(.067+.039*R(index,5,685)))
+       .addScaledVector(lift,arm*(.011+n*.075*(1-u)+.055*Math.sin(angle+u*2.1)));
+    const central=origin.clone().lerp(end,.58),w=arm*(.015+.019*(1-u))*(.66+.53*R(index,5,894)),
+      leafSide=d.clone().lerp(lift,n*.48).normalize(),z=L.length/3;
+    const shades=[tint.clone().multiplyScalar(.74+.14*R(index,2,553)),contrast.clone().multiplyScalar(.77+.33*R(index,2,556)),contrast.clone().multiplyScalar(.87+.32*R(index,2,611)),tint];
+    for(const [i,v] of [origin,central.clone().addScaledVector(leafSide,-w),end,central.clone().addScaledVector(leafSide,w)].entries()){
+     L.push(v.x,v.y,v.z);G.push(...shades[i].toArray());
+    }
+    H.push(z,z+1,z+2,z,z+2,z+3);
+   }
+   sculptedSprays++;
+  }
  }
  for(const {a,b,x,z,age,seed,staged} of candidateStems(cx,cz,cell)){
   const spill=morrowCascadeLocal(x,z),span=morrowSpanLocal(x,z);
@@ -151,11 +176,17 @@ export function growMorrowCanopy(cx,cz,n=NEAR,lod=0,sample=null){
     const m=start.clone().add(radial(arm*.54*si,-.20*arm,arm*.54*co)),end=start.clone().add(radial(arm*si,-.26*arm+.12*arm*t,arm*co));
     if(!compact){twig(start,m,base*.20*(1-t),base*.12*(1-t),(seed+k+l)&1023);twig(m,end,base*.12*(1-t),.021,(seed+k+l+1)&1023);}
     const tint=needle[(k+l+(seed&3))%needle.length];
-    card(start.clone().lerp(m,.29),end,arm*.35,angle,tint);
-    card(m,end.clone().add(radial(si*arm*.22,arm*.21,co*arm*.22)),arm*.33,angle+1.38,tint);
-    if(!compact){
-     card(start.clone().lerp(m,.65),end.clone().add(radial(co*.26*arm,.19*arm,-si*.26*arm)),arm*.34,angle-.73,tint);
-     card(m,end.clone().add(radial(-co*.25*arm,-.14*arm,si*.25*arm)),arm*.30,angle+3.02,tint);
+    if(staged&&lod===0){
+     solidSpray(m,end,arm,angle,tint,seed+k*19+l);
+     // Keep one narrow porous section deeper inside the branch, not a large plane at the tip.
+     card(start.clone().lerp(m,.31),m.clone().lerp(end,.66),arm*.18,angle+1.06,tint);
+    }else{
+     card(start.clone().lerp(m,.29),end,arm*.35,angle,tint);
+     card(m,end.clone().add(radial(si*arm*.22,arm*.21,co*arm*.22)),arm*.33,angle+1.38,tint);
+     if(!compact){
+      card(start.clone().lerp(m,.65),end.clone().add(radial(co*.26*arm,.19*arm,-si*.26*arm)),arm*.34,angle-.73,tint);
+      card(m,end.clone().add(radial(-co*.25*arm,-.14*arm,si*.25*arm)),arm*.30,angle+3.02,tint);
+     }
     }
    }
   }
@@ -168,5 +199,7 @@ export function growMorrowCanopy(cx,cz,n=NEAR,lod=0,sample=null){
  const trunks=new T.Mesh(body(A,D,J),trunkMat),canopy=new T.Mesh(body(B,E,K,UV),foliage());
  trunks.castShadow=lod<3;trunks.receiveShadow=true;canopy.castShadow=lod<2;canopy.receiveShadow=true;
  const root=new T.Group();root.name='Morrowpine · needle sprays and tapered trunks';root.add(trunks,canopy);
- return {root,stems,adults,young,sprays,compact:lod>=2?adults+young:0,stagedStems,dispose(){trunks.geometry.dispose();canopy.geometry.dispose();}};
+ const solids=H.length?new T.Mesh(body(L,G,H),needleMeshMat):null;
+ if(solids){solids.name='Three-dimensional spruce needles';solids.receiveShadow=true;root.add(solids);}
+ return {root,stems,adults,young,sprays,compact:lod>=2?adults+young:0,stagedStems,sculptedSprays,dispose(){trunks.geometry.dispose();canopy.geometry.dispose();solids?.geometry.dispose();}};
 }
