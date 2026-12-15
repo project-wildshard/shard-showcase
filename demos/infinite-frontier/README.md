@@ -2689,3 +2689,11 @@ On the bridge and low banks, High draws live terrain and tree reflections with a
 ```sh
 node demos/infinite-frontier/capture-morrowpine-longwater-reflection-native.mjs LOCAL_REVIEW_URL OUTPUT_DIR
 ```
+
+### Nacre: wave-cut Outer Harp
+
+The arch now rises from an uneven buttress to a visibly off-centre crown, with dipping strata and a slender sea leg. Shoal footprints and the low water passage stay as charted.
+
+```sh
+node demos/infinite-frontier/capture-nacre-outer-harp-native.mjs LOCAL_REVIEW_URL OUTPUT_DIR
+```

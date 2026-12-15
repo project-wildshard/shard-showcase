@@ -19,7 +19,16 @@ for(let i=0;i<100;i++){
 }
 assert(walked>25&&p.y>WATER+57);
 const a=buildNacreOuterHarp(),mesh=a.root.children[0];
-assert(a.receipt.arches===1&&a.receipt.stacks===5&&a.receipt.faces<4200);
+assert(a.receipt.arches===1&&a.receipt.stacks===5&&a.receipt.faces<4550);
 assert(mesh.geometry.attributes.color.count===mesh.geometry.attributes.position.count);
 console.log(JSON.stringify({...a.receipt,wedgedLegs:2,clearWaterUnderArch:true,clifftopWalk:walked,standingHeight:p.y}));
+const verts=mesh.geometry.attributes.position;
+let top=0,topX=0,waterSpan=[];
+for(let j=0;j<45*26;j++){
+ const x=verts.getX(j), y=verts.getY(j);
+ if(y>top){top=y;topX=x;}
+ if(y>WATER-8&&y<WATER+6)waterSpan.push(Math.abs(x));
+}
+assert(top>69&&topX<-13,'asymmetric crown should sit over the buttress');
+assert(waterSpan.length>0&&Math.min(...waterSpan)>24,'does not fill the low central opening');
 a.dispose();
