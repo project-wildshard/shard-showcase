@@ -3369,3 +3369,11 @@ Tilted fault blocks, deep saddles and layered hard-rock towers reshape the skyli
 ```sh
 node demos/infinite-frontier/capture-frostglass-cathedral-ridge-native.mjs LOCAL_REVIEW_URL OUTPUT_DIR
 ```
+
+### Frostglass: shelterbelts at the foot of the ridge
+
+Dense cedar bands establish a middle distance between the lower harbor and the high exposed rock. The crowns use individually shaped radial foliage, not stacked cone shells, and placement is slope-aware and off existing roads.
+
+```sh
+node demos/infinite-frontier/capture-frostglass-harbor-cedar-belt-native.mjs LOCAL_REVIEW_URL OUTPUT_DIR
+```

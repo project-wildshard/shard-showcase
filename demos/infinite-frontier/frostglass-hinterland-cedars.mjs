@@ -6,7 +6,10 @@ const BARK=C('#5d4d3e'),DARK=C('#27443c'),MOSS=C('#57674c'),LIGHT=C('#65835b');
 const groves=[
  {s:245,v:-995,a:77,b:85,c:15},{s:343,v:-1092,a:82,b:76,c:23},{s:486,v:-1004,a:77,b:66,c:16},
  {s:526,v:-1165,a:91,b:77,c:21},{s:647,v:-1040,a:89,b:70,c:15},{s:686,v:-1247,a:98,b:69,c:16},
- {s:142,v:-1143,a:70,b:54,c:12}
+ {s:142,v:-1143,a:70,b:54,c:12},
+ {s:237,v:-815,a:108,b:43,c:26},{s:380,v:-871,a:130,b:55,c:39},
+ {s:574,v:-851,a:130,b:49,c:42},{s:688,v:-904,a:99,b:57,c:25},
+ {s:760,v:-1031,a:102,b:76,c:28},{s:925,v:-1094,a:98,b:78,c:27}
 ];
 const R=(a,b)=>{const v=Math.sin(a*73.461+b*38.871)*59491.224;return v-Math.floor(v);};
 export function hinterlandCedarsNear(x,z){
@@ -19,9 +22,9 @@ export function hinterlandCedarSites(){
   for(let i=0;i<420&&sites.length<g.c;i++){
    const radius=Math.sqrt(R(i,k+2)),a=R(i+41,k)*Math.PI*2,s=g.s+g.a*Math.cos(a)*radius,v=g.v+g.b*Math.sin(a)*radius;
    const p=frostglassSeat(s,v),y=height(p.x,p.z),raw=groundAtWalk(p.x,p.z),track=coldwaterAt(s,v);
-   if(y<25||Math.abs(y-raw)>6.2||(track&&track.d<13)||all.some(x=>Math.hypot(x.s-s,x.v-v)<6.8)||sites.some(x=>Math.hypot(x.s-s,x.v-v)<7.2))continue;
+   if(y<24||(k>6&&v> -775)||Math.abs(y-raw)>6.5||(track&&track.d<13)||all.some(x=>Math.hypot(x.s-s,x.v-v)<6.8)||sites.some(x=>Math.hypot(x.s-s,x.v-v)<7.2))continue;
    if(Math.hypot(height(p.x+2,p.z)-height(p.x-2,p.z),height(p.x,p.z+2)-height(p.x,p.z-2))/4>1.12)continue;
-   sites.push({s,v,y:Math.min(y,raw)-.78,h:6+12*R(i+5,k),key:k*447+i,k});
+   sites.push({s,v,y:Math.min(y,raw)-.78,h:(k>6?6.8:6)+(k>6?16.5:12)*R(i+5,k),key:k*447+i,k});
   }
   all.push(...sites);
  }
@@ -41,17 +44,25 @@ export function buildHinterlandCedars(){
    const shade=BARK.clone().multiplyScalar(.83+.26*R(j,key));
    tri(A,B,C,shade);tri(A,C,D,shade);
   }
-  const tone=DARK.clone().lerp(MOSS,R(key,19)*.72).lerp(LIGHT,R(key,7)*.20),levels=7+(key%2);
+  const tone=DARK.clone().lerp(MOSS,R(key,19)*.59).lerp(LIGHT,.12+R(key,7)*.31);
+  const levels=5+(key%2),lean=.67+.57*R(key,36);
   for(let j=0;j<levels;j++){
-   const k=.26+j*.095,centre=stem(k),radius=h*(.267-.215*k)*(.83+.23*R(key,j)),ang=.89*j+.4*R(key+1,22);
-   for(let i=0;i<11;i++){
-    const a=i*Math.PI*2/11+ang,b=(i+1)*Math.PI*2/11+ang;
-    const outer=(r,i)=>centre.clone().add(V(Math.cos(r)*radius*(.77+.35*R(key+i,j)),.18+.40*Math.sin(r*3.2+key+j),Math.sin(r)*radius*(.79+.39*R(key+i,j+35))));
-    const A=outer(a,i),B=outer(b,(i+1)%11);
-    const tip=centre.clone().add(V(.35,h*(.255-.12*k),.04));
-    const spine=centre.clone().add(V(-.13,-h*.023,.05));
-    const color=tone.clone().multiplyScalar(.76+.33*R(i+key,j)+.21*k);
-    tri(tip,A,B,color,1);tri(spine,B,A,color.clone().multiplyScalar(.75),1);
+   const k=.24+j*.132,centre=stem(k),radius=h*(.313-.243*k)*(.86+.27*R(key,j));
+   const whorl=1.24*j+.51*R(key+1,22),arms=5+(key+j)%2;
+   for(let b=0;b<arms;b++){
+    const a=b*Math.PI*2/arms+whorl,extent=radius*(.68+.54*R(key+j,b)),guide=V(Math.cos(a),0,Math.sin(a)),across=V(-Math.sin(a),0,Math.cos(a));
+    const axis=(t)=>centre.clone().addScaledVector(guide,extent*t).add(V(lean*t*t,-radius*(.18*t+.09*Math.sin(t*4.5)),.21*t));
+    const membrane=(x,wing)=>axis(x).addScaledVector(across,wing*radius*(.28+.10*R(j+b,key))*Math.sin(Math.PI*x)**.55).add(V(0,-Math.abs(wing)*radius*.10,0));
+    const shade=tone.clone().lerp(LIGHT,.10*j/levels).multiplyScalar(.84+.23*R(key+b,j+8));
+    const peak=axis(.46).add(V(0,radius*.29,0));
+    for(let i=0;i<3;i++){
+     const t=i/3,y=(i+1)/3;
+     const q=(x,i)=>membrane(x,(.80+.20*R(i+key,b))*(i%2===0?1:.78));
+     const f=(x,i)=>membrane(x,-(.86+.14*R(j+key,i))*(i%2===0?.84:1.02));
+     tri(peak,q(t,i),q(y,i+1),shade,1);
+     tri(peak,f(y,i+1),f(t,i),shade.clone().multiplyScalar(.89),1);
+     if(i===1)tri(peak,q(y,i+1),f(y,i+1),shade.clone().multiplyScalar(.79),1);
+    }
    }
   }
  }
@@ -63,5 +74,5 @@ export function buildHinterlandCedars(){
   const layer=new T.Mesh(g,m);layer.receiveShadow=true;layer.castShadow=i===0;
   root.add(layer);parts.push(g,m);
  }
- return {root,receipt:{trees:sites.length,groves:groves.length,draws:2,cutSlopeAware:true},dispose(){parts.forEach(g=>g.dispose());}};
+ return {root,receipt:{trees:sites.length,groves:groves.length,draws:2,cutSlopeAware:true,scallopedCrown:true},dispose(){parts.forEach(g=>g.dispose());}};
 }
