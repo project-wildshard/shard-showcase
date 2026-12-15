@@ -1,5 +1,5 @@
 import {rustSeat} from './emberbraid-rustspan-field.mjs';
-import {emberRimPoint,EMBER_DESCENT,EMBER_DESCENT_LENGTH,EMBER_TOWPATH,EMBER_TOW_LENGTH,EMBER_QUARRY,EMBER_QUARRY_LENGTH,emberSeat} from './emberbraid-fan-field.mjs';
+import {emberRimPoint,EMBER_DESCENT,EMBER_DESCENT_LENGTH,EMBER_TOWPATH,EMBER_TOW_LENGTH,EMBER_QUARRY,EMBER_QUARRY_LENGTH,emberSeat,chalkReachSeat} from './emberbraid-fan-field.mjs';
 import {STAVEHAVEN_TRACE} from './nacre-sound-field.mjs';
 import {staveTraceLength} from './nacre-stavehaven-field.mjs';
 import {NACRE_COAST_COURSE,NACRE_HARP_COURSE,NACRE_STAVE_COURSE} from './nacre-coast-skiff-route.mjs';
@@ -55,3 +55,7 @@ gradedRoutes.push({id:'atlas-emberbraid-rustspan',name:'Emberbraid · Rustspan',
 
 gradedRoutes.push({id:'atlas-emberbraid-copper-quarry',name:'Emberbraid · Copper Quarry Road',colour:'#b07361',
  length:EMBER_QUARRY_LENGTH,points:EMBER_QUARRY.map(q=>emberSeat(q.s,q.v))});
+
+const chalkRoute=Array.from({length:35},(_,i)=>chalkReachSeat(8775+i*20));
+gradedRoutes.push({id:'atlas-emberbraid-chalk-reach',name:'Emberbraid · Chalk Reach bench',colour:'#d6b79b',
+ length:chalkRoute.slice(1).reduce((m,q,i)=>m+Math.hypot(q.x-chalkRoute[i].x,q.z-chalkRoute[i].z),0),points:chalkRoute});

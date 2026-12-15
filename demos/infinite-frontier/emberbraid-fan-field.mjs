@@ -54,6 +54,24 @@ function redMassif(s,w,h,N){
  }
  return h;
 }
+export const EMBER_CHALK_REACH=Object.freeze({s:9100,v:580,bench:102});
+export const chalkBench=s=>emberAxis(s)+EMBER_CHALK_REACH.v+28*Math.sin((s-9100)*.0036)+11*Math.sin((s-9100)*.011);
+function chalkReach(s,v,h,N){
+ const u=s-EMBER_CHALK_REACH.s,w=v-emberAxis(s);
+ if(Math.abs(u)>1880||w<322||w>1680)return h;
+ const blendIn=(1-sm(1280,1880,Math.abs(u)))*sm(359,468,w)*(1-sm(1430,1680,w));
+ const pillars=1-Math.abs(2*N(s*.0019-80,w*.0028+6)-1);
+ const beds=1-Math.abs(2*N(s*.015+w*.0063+41,w*.0112+37)-1);
+ const ceiling=18+99*sm(375,627,w)+66*sm(670,860,w)+40*sm(890,1190,w);
+ const slabs=(1-sm(180,980,Math.abs(u+184)))*(1-sm(925,1375,w))*sm(574,772,w);
+ const chine=slabs*(19+43*pillars**2.9)*(.71+.29*beds);
+ const warped=ceiling+chine-22*slabs*beds**3;
+ const base=blend(h,warped,blendIn);
+ const d=Math.abs(v-chalkBench(s));
+ const path=(1-sm(6.2,49,d))*sm(-460,-350,u)*(1-sm(385,500,u));
+ const y=EMBER_CHALK_REACH.bench+9*Math.sin(u*.0019)+3.6*Math.sin(u*.0045+.19);
+ return blend(base,y,path);
+}
 export function emberBraidHeight(x,z,bed,N){
  if(Math.abs(x-X)>13510||Math.abs(z-Z)>11400)return bed;
  const {s,v}=emberLocal(x,z),w=zone(s,v);
@@ -74,6 +92,7 @@ export function emberBraidHeight(x,z,bed,N){
   h=blend(Math.min(h,channel),h,g);
  }
  h=redMassif(s,v-axis,h,N);
+ h=chalkReach(s,v,h,N);
  const vTrail=Math.abs(v-emberRimV(s));
  const tread=(1-sm(4.4,35,vTrail))*sm(-5250,-4600,s)*(1-sm(4410,4820,s));
  h=blend(h,emberTrailY(s),tread);
@@ -84,6 +103,12 @@ export function emberBraidHeight(x,z,bed,N){
  const quarryPath=emberQuarryAt(s,v);
  if(quarryPath)h=blend(h,quarryPath.y,1-sm(6.2,48.9,quarryPath.dist));
  return blend(bed,h,w);
+}
+export const chalkReachSeat=s=>emberSeat(s,chalkBench(s));
+export const EMBER_CHALK_MARK={id:'emberbraid-chalk-reach',name:'Emberbraid · Chalk Reach',...chalkReachSeat(9094),major:true,tint:'#dbbd9b'};
+export function emberQuarryFlightEntry(){
+ const a=emberQuarryAtDistance(EMBER_QUARRY_LENGTH-13),b=EMBER_CHALK_MARK;
+ return {...a,yaw:Math.atan2(b.x-a.x,b.z-a.z),pitch:-.047};
 }
 export const EMBER_FAN_MARK={id:'emberbraid-fan',name:'Emberbraid Fan',...emberSeat(86,emberRimV(86)),major:true,tint:'#be7454'};
 export const EMBER_FAN_JUNCTION={id:'emberbraid-junction',name:'Emberbraid · Three Waters',...emberSeat(-305,emberAxis(-305)),tint:'#a9795a'};

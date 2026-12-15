@@ -98,6 +98,16 @@ export function coatEmberFan(material){
        float pathStone=(1.-smoothstep(14.,38.,road))*(.84+.16*grain);
        clay=mix(clay,mix(vec3(.277,.177,.121),vec3(.616,.426,.264),macro*.47+grain*.38),pathStone*.92);
       }
+      float chalk=(1.-smoothstep(1250.,1840.,abs(q.x-9100.)))*smoothstep(342.,511.,b0)*(1.-smoothstep(1360.,1680.,b0));
+      if(chalk>.001){
+       float sediment=.48+.52*sin((pY+.077*q.x-.123*b0)*.29+4.4*macro);
+       float sockets=1.-abs(2.*fBm(q*vec2(.088,.17)+vec2(59.,81.))-1.);
+       vec3 white=mix(vec3(.282,.277,.233),vec3(.610,.562,.422),.62*sediment+.38*cut);
+       white*=.89+.17*grain-.34*face*smoothstep(.48,.93,sockets);
+       float lip=1.-smoothstep(3.9,8.4,abs(q.y-terrace-580.-28.*sin((q.x-9100.)*.0036)-11.*sin((q.x-9100.)*.011)));
+       white=mix(white,ash*.88,lip*.76);
+       clay=mix(clay,white,chalk*.94);
+      }
       diffuseColor.rgb=mix(diffuseColor.rgb,clay,province*.985);
       roughnessFactor=mix(roughnessFactor,.93-.14*(1.-smoothstep(8.7,14.,pY)),province);
      }

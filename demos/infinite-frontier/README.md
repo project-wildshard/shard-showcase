@@ -2873,3 +2873,11 @@ A carrier runs along a 51 m sagging cable between two grounded timber towers. Th
 ```sh
 node demos/infinite-frontier/capture-emberbraid-quarry-hoist-native.mjs LOCAL_REVIEW_URL OUTPUT_DIR
 ```
+
+### Emberbraid: quarry to Chalk Reach
+
+The far gypsum shelves sit beyond a new 8.6 km Atlas-guided survey flight from Copper Quarry. The chalk bench rises above the same continuous river bed. Follow the marker, descend with the sail under control, and explore the bench on foot.
+
+```sh
+node demos/infinite-frontier/capture-emberbraid-chalk-reach-native.mjs LOCAL_REVIEW_URL OUTPUT_DIR
+```
