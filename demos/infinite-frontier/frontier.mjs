@@ -2,7 +2,7 @@ import {buildOpalSpillways,opalSpillwaysNear} from './opal-spillways.mjs';
 import {buildOpalRimPath,opalRimNear,opalRimEntry,opalRimSideDistance} from './opal-west-rim.mjs';
 import {buildOpalSinterVerges,opalSinterNear} from './opal-sinter-verges.mjs';
 import {coatOpalTravertine} from './opal-travertine.mjs';
-import {opalZone,opalArrival,opalSwimEntry,opalWaterAt,opalVistaEntry,opalSpillEntry} from './opal-terraces.mjs';
+import {opalZone,opalArrival,opalSwimEntry,opalWaterAt,opalVistaEntry,opalSpillEntry,opalNorthOverlook} from './opal-terraces.mjs';
 import {buildOpalLakes,opalLakesNear} from './opal-lakes.mjs';
 import {buildKestrelRoad,kestrelRoadNear} from './kestrel-road.mjs';
 import {kestrelRoadEntry,kestrelRoadStanding} from './kestrel-road-field.mjs';
@@ -532,6 +532,7 @@ const expeditions={
  'cloudroot-bridge':mode==='cloudroot-bridge'?cloudBridgeReviewSeat():null,
  'cloudroot-post-road':mode==='cloudroot-post-road'?cloudPostRoadSeat():null,
  'kestrel-west-rim':mode==='kestrel-west-rim'?kestrelRimSeat():null,
+ 'opal-north-lookout':mode==='opal-north-lookout'?opalNorthOverlook():null,
  'opal-chalk-vista':mode==='opal-chalk-vista'?opalVistaEntry():null,
  'opal-rim-trail':mode==='opal-rim-trail'?opalRimEntry():null,
  'opal-chalk-spillway':mode==='opal-chalk-spillway'?opalSpillEntry():null,

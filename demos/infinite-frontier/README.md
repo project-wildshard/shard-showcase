@@ -2169,3 +2169,11 @@ Select Opal Terraces in the in-game Atlas, raise the sail from Kestrel, travel c
 ```sh
 node demos/infinite-frontier/capture-kestrel-to-opal.mjs LOCAL_REVIEW_URL OUTPUT_DIR
 ```
+
+## White Reef Overlook
+
+The Atlas now marks a walkable ledge high on the north reef. The native camera can look back across Opal’s real terrain and elevated pools from the ledge.
+
+```sh
+node demos/infinite-frontier/capture-opal-north-overlook.mjs LOCAL_REVIEW_URL OUTPUT_DIR
+```

@@ -126,3 +126,9 @@ export function opalVistaEntry(){
  const a=OPAL_VISTA,b=opalSeat(-350,-150);
  return {...a,yaw:Math.atan2(b.x-a.x,b.z-a.z),pitch:-.165};
 }
+
+export const OPAL_NORTH_LOOK={id:'opal-north-lookout',name:'Opal · White Reef Overlook',...opalSeat(-380,1600)};
+export function opalNorthOverlook(){
+ const a=OPAL_NORTH_LOOK,b=opalSeat(-105,100);
+ return {...a,yaw:Math.atan2(b.x-a.x,b.z-a.z),pitch:-.212};
+}
