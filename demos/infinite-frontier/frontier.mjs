@@ -902,13 +902,25 @@ function stream(force=false){
   scene.fog.density=.00065+fernBlend*.00015;
   water.material.uniforms.waterSun.value.lerp(d.normalize(),fernBlend);
  }
+ const glassSky=glassWater*(renderURL.get('glass-sky')==='plain'?0:1);
+ if(glassSky>.01&&!(blueHour&&!legacyWeather)){
+  const sunVec=sun.position.clone().sub(sun.target.position).lerp(new T.Vector3(289,178,205),glassSky*.97);
+  sun.position.copy(sun.target.position).add(sunVec);
+  sun.color.lerp(new T.Color('#ffcc9a'),glassSky*.94);
+  sun.intensity+=glassSky*.47;
+  skyFill.color.lerp(new T.Color('#83abcb'),glassSky*.80);
+  skyFill.groundColor.lerp(new T.Color('#6b6460'),glassSky*.68);
+  skyFill.intensity-=.56*glassSky;
+  scene.fog.density=.00058-glassSky*.000385;
+  water.material.uniforms.waterSun.value.lerp(sunVec.normalize(),glassSky);
+ }
  sun.shadow.bias=-.00024-ivoryLight*.00031;
  sun.shadow.normalBias=(canFollowShadow(state.x,state.z)?.12:.26)+ivoryLight*.18;
  centerOuterShadow(true);
  if(!legacyWeather){
   weatherDirection.copy(sun.position).sub(sun.target.position);
   const r=skyRange<1350&&state.y>192?'Skyshard Reach':skyrimeStrength(state.x,state.z)>.62?'Highfold Peaks':climate(state.x,state.z).name;
-  const palette=weatherFor(r,{coast:coastal>.32,lateCoast,oasis:oasis>.32,fold:foldRange<860,rift:rift>.2,fen:fen>.2,desert:windRange<840,blueHour,russet:russet>.57,fenbreak:afterRain>.36,ashlight:ashLight>.48,dolomite:ivoryLight>.51,windward:saltglassLight>.53,fernbreak:fernBlend>.49&&renderURL.get('fern-sky')!=='plain'});
+  const palette=weatherFor(r,{coast:coastal>.32,lateCoast,oasis:oasis>.32,fold:foldRange<860,rift:rift>.2,fen:fen>.2,desert:windRange<840,blueHour,russet:russet>.57,fenbreak:afterRain>.36,ashlight:ashLight>.48,dolomite:ivoryLight>.51,windward:saltglassLight>.53,fernbreak:fernBlend>.49&&renderURL.get('fern-sky')!=='plain',glassrise:glassSky>.49});
   weatherSky.setLook(palette,weatherDirection);
  }
  renderer.shadowMap.needsUpdate=true;

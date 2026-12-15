@@ -1605,3 +1605,11 @@ Three peaks share a broad oblique ridge and split into a long drainage belt. The
 ```sh
 node demos/infinite-frontier/capture-glasscoil-arc-ridge.mjs LOCAL_REVIEW_URL OUTPUT_DIR
 ```
+
+## Clear caldera air
+
+Local clear sky, cool haze and warm diagonal sunlight reveal the valley relief that was obscured in the wider aerial view. The effect fades back to the common atmosphere beyond the crater.
+
+```sh
+node demos/infinite-frontier/capture-glasscoil-clear-basin.mjs LOCAL_REVIEW_URL OUTPUT_DIR
+```
