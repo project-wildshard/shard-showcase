@@ -1,0 +1,12 @@
+import assert from 'node:assert/strict';
+import {frostMarineDepth,frostMarineDensity} from './frostglass-marine-layer.mjs';
+import {frostglassSeat} from './frostglass-inlet-field.mjs';
+const pose=(s,v,y)=>({...frostglassSeat(s,v),y});
+const court=pose(403,-714,31),near=pose(464,-560,34),fold=pose(638,55,75),high=pose(638,55,700),far=pose(900,320,80);
+assert(frostMarineDepth(court,near)<.033);
+assert(frostMarineDepth(court,fold)>.07&&frostMarineDepth(court,fold)<.23);
+assert(frostMarineDepth(court,far)>frostMarineDepth(court,fold));
+assert(frostMarineDepth(court,high)<frostMarineDepth(court,fold));
+assert.equal(frostMarineDepth(pose(-20000,0,25),fold),0);
+const wetBench=pose(415,65,17);assert(frostMarineDensity(wetBench.x,wetBench.y,wetBench.z)>.7);
+console.log({fold:frostMarineDepth(court,fold),distant:frostMarineDepth(court,far)});

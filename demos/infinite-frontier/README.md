@@ -3209,3 +3209,11 @@ Cut real asymmetric sediment benches into the existing island profile, with an o
 ```sh
 node demos/infinite-frontier/capture-frostglass-needle-fold-native.mjs LOCAL_REVIEW_URL OUTPUT_DIR
 ```
+
+### Frostglass: air between the harbor and the cliffs
+
+Depth is integrated through a local marine layer in world coordinates. Near buildings keep their contrast, while the farther cliffs and water draw the same coastal air from playing viewpoints; frost-mist=off allows a direct comparison.
+
+```sh
+node demos/infinite-frontier/capture-frostglass-marine-layer-native.mjs LOCAL_REVIEW_URL OUTPUT_DIR
+```

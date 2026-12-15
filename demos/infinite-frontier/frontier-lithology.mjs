@@ -1,16 +1,21 @@
+import {FROST_MARINE_LAYER_GLSL} from './frostglass-marine-layer.mjs';
 import {HARBOR_STONE_GLSL} from './frostglass-harbor-stone.mjs';
 // Terrain uses a world-space geological texture. Height variations decide
 // the rock profile; this material supplies strata, fracture, soil grain and
 // a localized wet-rock face beside the rainwood watercourses.
-export function coatFrontierLithology(m,origin,useRebasedNormals=true){
+export function coatFrontierLithology(m,origin,useRebasedNormals=true,useMarineLayer=true){
  m.onBeforeCompile=s=>{
   s.uniforms.frontierOrigin={value:origin};
+  s.uniforms.frostMarineLayerEnabled={value:useMarineLayer?1:0};
   s.uniforms.rebasedTerrainNormals={value:useRebasedNormals?1:0};
   s.vertexShader='uniform vec2 frontierOrigin; varying vec3 pFrontier; varying vec3 pFrontierFrame;\n'+s.vertexShader.replace('#include <worldpos_vertex>',
    '#include <worldpos_vertex>\n pFrontierFrame=(modelMatrix*vec4(transformed,1.)).xyz;\n pFrontier=pFrontierFrame+vec3(frontierOrigin.x,0.,frontierOrigin.y);');
   s.fragmentShader=`varying vec3 pFrontier;
    varying vec3 pFrontierFrame;
    ${HARBOR_STONE_GLSL}
+   ${FROST_MARINE_LAYER_GLSL}
+   uniform vec2 frontierOrigin;
+   uniform float frostMarineLayerEnabled;
    uniform float rebasedTerrainNormals;
    vec3 frontierDerivativePosition(){return rebasedTerrainNormals>.5?pFrontierFrame:pFrontier;}
 
@@ -95,8 +100,17 @@ export function coatFrontierLithology(m,origin,useRebasedNormals=true){
     diffuseColor.rgb=mix(terrain,duff,wood*.93);
     roughnessFactor=mix(roughnessFactor,clamp(.94-.18*damp*slope+.12*pitting,.68,.99),.85);
    }
+  `).replace('#include <fog_fragment>',`
+   #include <fog_fragment>
+   #ifdef USE_FOG
+   if(frostMarineLayerEnabled>.5){
+    vec3 wEye=cameraPosition+vec3(frontierOrigin.x,0.,frontierOrigin.y);
+    float marine=frostMarineOpticalDepth(wEye,pFrontier);
+    gl_FragColor.rgb=mix(gl_FragColor.rgb,fogColor,marine*.76);
+   }
+   #endif
   `);
  };
- m.customProgramCacheKey=()=>'frontier-triplanar-lithology-8-fold-bench';
+ m.customProgramCacheKey=()=>'frontier-triplanar-lithology-9-sea-air';
  return m;
 }
