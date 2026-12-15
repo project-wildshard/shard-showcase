@@ -2785,3 +2785,11 @@ A 1.41 km dry switchback drops from the high trail into a braided river bar. The
 ```sh
 node demos/infinite-frontier/capture-emberbraid-saffron-native.mjs LOCAL_REVIEW_URL OUTPUT_DIR
 ```
+
+### Emberbraid: reed fans and willow benches
+
+Reeds found above the waterline form dense fans on the silt bars; open willow crowns lean out over the channel. The bank life has a light moving wind and clear space for the existing dry foot route.
+
+```sh
+node demos/infinite-frontier/capture-emberbraid-willow-banks-native.mjs LOCAL_REVIEW_URL OUTPUT_DIR
+```

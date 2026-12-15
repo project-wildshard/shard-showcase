@@ -86,3 +86,8 @@ export function emberDescentEntry(){
  const a=emberDescentPoint(0),b=emberDescentPoint(14);return {...a,yaw:Math.atan2(b.x-a.x,b.z-a.z),pitch:-.094};
 }
 export const EMBER_SAFFRON_BAR={id:'emberbraid-saffron-bar',name:'Emberbraid · Saffron Bar',...emberDescentPoint(EMBER_DESCENT_LENGTH),tint:'#c59d61'};
+
+export function emberSaffronEntry(){
+ const a=emberDescentPoint(EMBER_DESCENT_LENGTH-95),b=emberDescentPoint(EMBER_DESCENT_LENGTH-71);
+ return {...a,yaw:Math.atan2(b.x-a.x,b.z-a.z),pitch:-.073};
+}
