@@ -1,3 +1,4 @@
+import {thunderGravel} from './thunderglass-ground-detail.mjs';
 import {THUNDER,THUNDER_LOOKOUT} from './thunderglass-basin-field.mjs';
 const n=x=>x.toFixed(7),c=n(Math.cos(THUNDER.yaw)),s=n(Math.sin(THUNDER.yaw));
 const k=THUNDER_LOOKOUT.filter((_,i)=>i%5===0||i===THUNDER_LOOKOUT.length-1);
@@ -56,11 +57,12 @@ export function coatThunderglass(material){
        float walk=1.-smoothstep(3.7,32.,grade);
        rock=mix(rock,mix(vec3(.256,.269,.237),vec3(.476,.480,.387),.50*pockets+.32*grain),walk*.83);
       }
+      ${thunderGravel}
       diffuseColor.rgb=mix(diffuseColor.rgb,rock,edge*.98);
       roughnessFactor=mix(roughnessFactor,.90-.13*ore,edge);
      }
     }
    }`);
  };
- material.customProgramCacheKey=()=>cache()+':thunderglass-oxidized-slate-blue-fault-windcrest';
+ material.customProgramCacheKey=()=>cache()+':thunderglass-oxidized-slate-blue-fault-windcrest-fracture';
 }

@@ -2993,3 +2993,11 @@ A shaped 576 m footpath leaves the western shelf and descends about 41 m to a ba
 ```sh
 node demos/infinite-frontier/capture-frostglass-coldwater-native.mjs LOCAL_REVIEW_URL OUTPUT_DIR
 ```
+
+### Thunderglass: gravel and fractured stone at walking distance
+
+Physical-scale flakes and fissures tint the trail and neighbouring shale, with filtered high-frequency detail fading by pixel footprint instead of crawling in the distance. Walking collision and grades are unchanged.
+
+```sh
+node demos/infinite-frontier/capture-thunderglass-ground-detail-native.mjs LOCAL_REVIEW_URL OUTPUT_DIR
+```
