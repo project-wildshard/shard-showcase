@@ -1621,3 +1621,11 @@ The middle terrain bands interpolate the exact far-chunk boundary instead of rou
 ```sh
 node demos/infinite-frontier/capture-glasscoil-exact-edge.mjs LOCAL_REVIEW_URL OUTPUT_DIR
 ```
+
+## The Cinderway
+
+A continuous 2.77 km footpath climbs 164 m to the upper saddle. Filled terraces and an actual ground integration keep it walkable; Nearly fifty small basalt waystones mark the grades.
+
+```sh
+node demos/infinite-frontier/capture-arc-cinderway.mjs LOCAL_REVIEW_URL OUTPUT_DIR
+```
