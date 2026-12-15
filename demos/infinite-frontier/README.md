@@ -1453,3 +1453,11 @@ The shore palms keep their native anchors, collision and fronds. The trunks use 
 ```sh
 node demos/infinite-frontier/capture-saltglass-palm-bark.mjs LOCAL_REVIEW_URL OUTPUT_DIR
 ```
+
+## Wind house envelope
+
+The rear wall now has a continuous plaster bed with real recessed shutter openings. Ceramic storage is grouped by bay and has curved, open rims. The ramp and original crossing stay clear.
+
+```sh
+node demos/infinite-frontier/capture-saltglass-east-arcades.mjs LOCAL_REVIEW_URL OUTPUT_DIR
+```

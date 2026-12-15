@@ -5,6 +5,9 @@ const houses=[{u:420,v:-633,l:12.4,w:10.2,h:4.7},{u:438,v:-635,l:15.2,w:11.3,h:5
  {u:461,v:-632,l:19.1,w:10.7,h:5.0},{u:485,v:-634,l:17.6,w:11.0,h:5.9}];
 const anchor=saltglassSeat(450,-634),tau=Math.PI*2,V=(x,y,z)=>new T.Vector3(x,y,z);
 const paint=['#9f9e86','#bcaa8f','#cfbc9e','#684b3a','#725943','#375b60','#906044','#b69364','#6e6955'].map(c=>new T.Color(c));
+// The shell is continuous at walking distance. Actual shutter openings are
+// cut in the backing rather than revealing bright sky through each joint.
+const shellPaint=['#8b7458','#a58b68','#ae9673','#805d46','#604934','#74807b'].map(c=>new T.Color(c));
 const mat=new T.MeshStandardMaterial({vertexColors:true,roughness:.88,side:T.DoubleSide});
 const h=(u,v)=>{const p=saltglassSeat(u,v);return groundAtWalk(p.x,p.z);};
 export function saltglassArcadesAllow(x,z){
@@ -45,15 +48,35 @@ export function buildEastSpitArcades(){
    join(roof(u,j/18),roof(v,j/18),roof(v,(j+1.06)/18),roof(u,(j+1.06)/18),paint[5+(id%2)].clone().multiplyScalar(noise(i+id,j)));tiles++;
   }
   for(const u of [-p.l*.44,0,p.l*.44]){pole(p.u+u,fr,high,3);pole(p.u+u,e,high,4);}
-  const runs=38;
-  for(let j=0;j<runs;j++) {
-   const u=p.u-ext+j/runs*2*ext,v=p.u-ext+(j+.94)/runs*2*ext;
-   const gu=h(u,e),gv=h(v,e);
-   for(let i=0;i<9;i++){
-    const dy=(high-gu+1.0)/9,dy2=(high-gv+1.0)/9;
-    if(i>2&&i<6&&j%9>2&&j%9<6)continue;
-    join(Q(u,gu-.45+i*dy,e),Q(v,gv-.45+i*dy2,e),Q(v,gv-.46+(i+.94)*dy2,e),Q(u,gu-.46+(i+.94)*dy,e),
-       paint[(i+j)%3].clone().multiplyScalar(noise(i+j,id)));masonry++;
+  const runs=38, course=9, left=p.u-ext, width=2*ext;
+  const skin=(f,t,z)=>{const x=left+f*width,g=h(x,e);return Q(x,g-.5+(high+1-g)*t,z);};
+  const open=(row,column)=>row>2&&row<6&&column%9>2&&column%9<6;
+  for(let row=0;row<course;row++){
+   for(let col=0;col<runs;col++){
+    if(open(row,col))continue;
+    const x=col/runs,x2=(col+1)/runs,y=row/course,y2=(row+1)/course;
+    const stone=shellPaint[0].clone().lerp(shellPaint[2],.30+.19*hash(col,Math.floor(row/2),731));
+    join(skin(x,y,e-.035),skin(x2,y,e-.035),skin(x2,y2,e-.035),skin(x,y2,e-.035),stone);
+    const cuts=1+((row+col+id)%7===0?1:0);
+    for(let k=0;k<cuts;k++){
+     const l=(col+k/cuts+.021)/runs,r=(col+(k+1)/cuts-.021)/runs;
+     const skew=(hash(col,row,701)-.5)*.014/course;
+     const d0=.022+.055*hash(col,row,618),tone=shellPaint[1].clone()
+       .lerp(shellPaint[(col%23===0)?3:2],hash(col,row,482)*.54)
+       .multiplyScalar(.89+.20*hash(col,id+row*4,723));
+     join(skin(l,y+.024/course,e+d0),skin(r,y+.018/course+skew,e+d0),
+          skin(r,y2-.019/course,e+d0),skin(l,y2-.022/course+skew,e+d0),tone);masonry++;
+    }
+    // Deep timber reveals at only the edges of the real shutter openings.
+    const jamb=shellPaint[4];
+    for(const [edge,f] of [[col-1,x],[col+1,x2]]){
+     if(edge<0||edge>=runs||!open(row,edge))continue;
+     join(skin(f,y,e+.26),skin(f,y,e-.22),skin(f,y2,e-.22),skin(f,y2,e+.26),jamb);
+    }
+    if(open(row+1,col)||open(row-1,col)){
+     const t=open(row+1,col)?y2:y;
+     join(skin(x,t,e+.26),skin(x2,t,e+.26),skin(x2,t,e-.22),skin(x,t,e-.22),jamb);
+    }
    }
   }
   for(const a of [-1,1])for(let j=0;j<11;j++){
@@ -61,15 +84,20 @@ export function buildEastSpitArcades(){
    if(j>3&&j<7)continue;
    join(top.clone().setY(high+.1),top,next,next.clone().setY(high+.1),paint[8].clone().multiplyScalar(noise(id,j)));
   }
-  for(let j=0;j<16;j++){
-   const u=p.u-ext+(j+.27)/16*2*ext,v=p.v+p.w*.31,g=h(u,v);
-   const w=.16+.41*hash(j,id,81752);
-   // Low ceramic bins are tucked against a side of each frontage.
-   for(let k=0;k<7;k++){
-    const a=k*tau/7,b=(k+1)*tau/7;
-    const pos=(a,y,r)=>Q(u+Math.cos(a)*r,y,v+Math.sin(a)*r);
-    join(pos(a,g-.05,w*.68),pos(b,g-.05,w*.68),pos(b,g+.50+.4*w,w),pos(a,g+.50+.4*w,w),
-      paint[j%3+6].clone().multiplyScalar(noise(k,j)));
+  for(let j=0;j<11;j++){
+   const bay=j<5?-.36:j<8?.14:.36;
+   const u=p.u+p.l*bay+(hash(j,id,3212)-.5)*1.2;
+   const v=p.v+p.w*(.13+.23*hash(j,id,9222)),g=h(u,v),w=.16+.36*hash(j,id,81752);
+   const aheight=.40+.49*hash(id,j,5916);
+   const profile=[[0,.48],[.13,.71],[.42,.99],[.68,1],[.87,.72],[.95,.57],[1,.64],[1,.48],[.9,.45],[.54,.42]];
+   for(let k=0;k<14;k++){
+    const a=k*tau/14,b=(k+1)*tau/14;
+    const pos=(a,[y,r])=>Q(u+Math.cos(a)*w*r,g-.022+y*aheight,v+Math.sin(a)*w*r);
+    for(let band=0;band<profile.length-1;band++){
+     const color=paint[j%3+6].clone().lerp(shellPaint[5],band===3||band===6?.48:.10)
+       .multiplyScalar(.92+.13*hash(j,band,2231));
+     join(pos(a,profile[band]),pos(b,profile[band]),pos(b,profile[band+1]),pos(a,profile[band+1]),color);
+    }
    }
   }
  }
