@@ -1,4 +1,4 @@
-import {NACRE_COAST_COURSE} from './nacre-coast-skiff-route.mjs';
+import {NACRE_COAST_COURSE,NACRE_HARP_COURSE} from './nacre-coast-skiff-route.mjs';
 import {morrowSpanSeat,morrowSpanLength} from './morrowpine-ropebridge-field.mjs';
 import {fallbankAt,MORROW_FALLBANK_LENGTH} from './morrowpine-fallbank-field.mjs';
 import {headwaterTrailAt,HEADWATER_TRAIL_LENGTH} from './morrowpine-headwater-trail-field.mjs';
@@ -22,6 +22,9 @@ export const gradedRoutes=catalog.map(a=>{
 gradedRoutes.push({id:'atlas-nacre-skiff',name:'Inner Narrows sailing line',colour:'#396c78',
  length:NACRE_COAST_COURSE.slice(1).reduce((m,q,i)=>m+Math.hypot(q.x-NACRE_COAST_COURSE[i].x,q.z-NACRE_COAST_COURSE[i].z),0),
  points:NACRE_COAST_COURSE,water:true});
+gradedRoutes.push({id:'atlas-nacre-outer-harp',name:'Outer Harp sailing line',colour:'#457c89',
+ length:NACRE_HARP_COURSE.slice(1).reduce((m,q,i)=>m+Math.hypot(q.x-NACRE_HARP_COURSE[i].x,q.z-NACRE_HARP_COURSE[i].z),0),
+ points:NACRE_HARP_COURSE,water:true});
 export const arcRoadLandmarks=[
  {id:'arc-ashwind-road',name:'Ashwind Station',...glassCoilSeat(17135,5867)},
  {id:'arc-windgate-road',name:'Three Wind Gates',...glassCoilSeat(19847,5791)}

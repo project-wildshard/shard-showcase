@@ -2713,3 +2713,11 @@ Surf follows the mapped shoal feet, then breaks into soft patches and short stri
 ```sh
 node demos/infinite-frontier/capture-nacre-broken-surf-native.mjs LOCAL_REVIEW_URL OUTPUT_DIR
 ```
+
+### Nacre: beneath the Outer Harp
+
+A new Atlas line joins Salt Landing, the west side of Shell Islet and the open strait below the arch. The expedition requires a continuous skiff passage through the approach, under the span and out to the seaward side. The Inner Narrows route remains independent.
+
+```sh
+node demos/infinite-frontier/capture-nacre-harp-voyage-native.mjs LOCAL_REVIEW_URL OUTPUT_DIR
+```

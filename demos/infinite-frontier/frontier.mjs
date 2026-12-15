@@ -5,7 +5,7 @@ import {makeWatershedJourney} from './morrowpine-watershed-journey.mjs';
 import {buildNacreRoadTravellers,nacreTravellersNear} from './nacre-road-travellers.mjs';
 import {nacreFairwayNear} from './nacre-fairway-field.mjs';
 import {buildNacreFairwayBuoys} from './nacre-fairway-buoys.mjs';
-import {nacreSkiffDocks,nacreSkiffEntry,nacreSkiffNear,nacreSkiffCanBoard,nacreSkiffMoor,nacreSkiffHull,nacreCoastPassage} from './nacre-coast-skiff-route.mjs';
+import {nacreSkiffDocks,nacreSkiffEntry,nacreSkiffNear,nacreSkiffCanBoard,nacreSkiffMoor,nacreSkiffHull,nacreCoastPassage,NACRE_HARP_STRAIT} from './nacre-coast-skiff-route.mjs';
 import {landingJettyFor,landingJettyEntry,nacreJettyFloor,nacreJettyClear} from './nacre-landing-jetty-field.mjs';
 import {buildNacreLandingJetty} from './nacre-landing-jetty.mjs';
 import {nacreSaltMarketNear,nacreSaltMarketEntry,nacreMarketAllows,nacreMarketCanRead} from './nacre-salt-market-field.mjs';
@@ -1786,7 +1786,10 @@ function frame(now){
   }
   watershedJourney.advance(state,!flying&&!aboard&&!swimming&&morrowZone(state.x,state.z)>.58);
   if(saltglassAfloat&&saltglassCurrentTrip)saltglassCurrentTrip.advance(state);
-  if(nacreSkiffAfloat&&nacreCurrentPassage)nacreCurrentPassage.advance(state);
+  if(nacreSkiffAfloat&&nacreCurrentPassage){
+   nacreCurrentPassage.advance(state);
+   if(nacreCurrentPassage.harpPassed())journeyLog.complete(NACRE_HARP_STRAIT);
+  }
   if(!flying&&!aboard&&nacreZone(state.x,state.z)>.45){
    const bar=nacreBarLocal(state.x,state.z);
    if(Math.abs(bar.offset)<19&&bar.t>-.02&&bar.t<.095)nacreEntered=true;
