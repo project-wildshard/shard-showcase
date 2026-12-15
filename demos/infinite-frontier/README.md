@@ -1685,3 +1685,11 @@ The Atlas can mark the Survey Sill from Ashwind. The player can raise the sail, 
 ```sh
 node demos/infinite-frontier/capture-arc-sill-airway.mjs LOCAL_REVIEW_URL OUTPUT_DIR
 ```
+
+## Ashwind windcloth
+
+Canopies move across the same timebase as the rest of the world. Fixed corners stay secured, and five independent cloth signals mark the road into the station.
+
+```sh
+node demos/infinite-frontier/capture-arc-ashwind-cloth.mjs LOCAL_REVIEW_URL OUTPUT_DIR
+```

@@ -17,14 +17,17 @@ export function ashwindRouteSeat(){
  const p=glassCoilSeat(U-66,V),q=glassCoilSeat(U+7,V-3);
  return {...p,yaw:Math.atan2(q.x-p.x,q.z-p.z),pitch:.016};
 }
+export function ashwindClothWeight(a,b){
+ return Math.max(0,Math.sin(a*Math.PI))*Math.pow(Math.max(0,Math.sin(b*Math.PI)),.75);
+}
 export function buildAshwind(){
  const root=new T.Group();root.position.set(site.x,0,site.z);root.rotation.y=GLASSCOIL.yaw;
  root.name='Ashwind · saddle tents and way-station';
- const P=[],C=[],IX=[];let panels=0,posts=0,stalls=0;
+ const P=[],C=[],IX=[],WIND=[];let panels=0,posts=0,stalls=0,flags=0;
  const paint=(a,b,id)=>colors[id].clone().multiplyScalar(.82+.28*hash(a,b,seed));
- const face=(a,b,c,d,col)=>{
+ const face=(a,b,c,d,col,weights=[0,0,0,0])=>{
   const j=P.length/3;
-  for(const q of [a,b,c,d]){P.push(...q);C.push(...col.toArray());} IX.push(j,j+1,j+2,j,j+2,j+3);
+  for(const [i,q] of [a,b,c,d].entries()){P.push(...q);C.push(...col.toArray());WIND.push(weights[i]);} IX.push(j,j+1,j+2,j,j+2,j+3);
  };
  const groundBox=(x,z,W,D,H,id)=>{
   const yy=land(x,z)-.08;
@@ -52,7 +55,7 @@ export function buildAshwind(){
   for(let j=0;j<24;j++)for(let i=0;i<16;i++){
    const a=j/24,b=(j+1)/24,d=i/16,e=(i+1)/16;
    const band=(i+id)%7===0?1:id%2===0?0:5;
-   face(canopy(a,d),canopy(b,d),canopy(b,e),canopy(a,e),paint(j,i+id*21,band));panels++;
+   face(canopy(a,d),canopy(b,d),canopy(b,e),canopy(a,e),paint(j,i+id*21,band),[ashwindClothWeight(a,d),ashwindClothWeight(b,d),ashwindClothWeight(b,e),ashwindClothWeight(a,e)]);panels++;
   }
   for(const [x,z] of corners)post(x,z,base+3.19,id);
   for(const sign of [-1,1]){
@@ -70,9 +73,30 @@ export function buildAshwind(){
    face(Q(a,r,.62),Q(b,r,.62),Q(b,r-.53,.60),Q(a,r-.53,.60),paint(k,8,9));
   }
  }
- const g=new T.BufferGeometry().setAttribute('position',new T.Float32BufferAttribute(P,3)).setAttribute('color',new T.Float32BufferAttribute(C,3)).setIndex(IX);
+ for(const [id,[x,z]] of [[-44,22],[-28,-14],[5,19],[42,-12],[60,20]].entries()){
+  const top=land(x,z)+6.5+id*.24,side=id%2===0?1:-1;
+  post(x,z,top+1.0,id+40);
+  for(let j=0;j<13;j++){
+   const a=j/13,b=(j+1)/13;
+   const q=(h,k)=>[x+side*3.9*h,top-.14*h-k*(1.30-.57*h),z+Math.sin(h*5.1+id)*.31*h];
+   face(q(a,0),q(b,0),q(b,1),q(a,1),paint(j,id,id%2===0?4:10),[1.4*a,1.4*b,1.4*b,1.4*a]);
+  }
+  flags++;
+ }
+ const g=new T.BufferGeometry().setAttribute('position',new T.Float32BufferAttribute(P,3)).setAttribute('color',new T.Float32BufferAttribute(C,3)).setAttribute('fabricMotion',new T.Float32BufferAttribute(WIND,1)).setIndex(IX);
  g.computeVertexNormals();g.computeBoundingSphere();
  const mat=new T.MeshStandardMaterial({vertexColors:true,side:T.DoubleSide,roughness:.91});
+ const clock={value:0};
+ mat.onBeforeCompile=s=>{
+  s.uniforms.ashwindClock=clock;
+  s.vertexShader='uniform float ashwindClock; attribute float fabricMotion;\n'+s.vertexShader.replace('#include <begin_vertex>',`#include <begin_vertex>
+   float gust=sin(position.x*.73+position.z*.67-ashwindClock*2.42);
+   float kick=.61*sin(position.x*.37-position.z*.32-ashwindClock*1.24);
+   transformed.y+=fabricMotion*(gust*.16+kick*.11);
+   transformed.z+=fabricMotion*(gust*.23+kick*.14);
+   transformed.x+=fabricMotion*.058*kick;`);
+ };
+ mat.customProgramCacheKey=()=> 'arc-suspended-cloth-pulses';
  const group=new T.Mesh(g,mat);group.castShadow=group.receiveShadow=true;root.add(group);
- return {root,receipt:{canopies:E.length,clothPanels:panels,posts,stalls,cisterns:4},dispose(){g.dispose();mat.dispose();}};
+ return {root,receipt:{canopies:E.length,clothPanels:panels,posts,stalls,cisterns:4,flags},tick(t){clock.value=t;},get clock(){return clock.value;},dispose(){g.dispose();mat.dispose();}};
 }
