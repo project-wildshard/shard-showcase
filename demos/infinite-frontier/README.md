@@ -1629,3 +1629,11 @@ A continuous 2.77 km footpath climbs 164 m to the upper saddle. Filled terraces 
 ```sh
 node demos/infinite-frontier/capture-arc-cinderway.mjs LOCAL_REVIEW_URL OUTPUT_DIR
 ```
+
+## Wind Gate Saddle
+
+Three differently proportioned arch vaults frame the path into the high saddle. Dressed basalt settles into the native ground and the louvres hang clear above the actual walking aisle.
+
+```sh
+node demos/infinite-frontier/capture-arc-windgate.mjs LOCAL_REVIEW_URL OUTPUT_DIR
+```
