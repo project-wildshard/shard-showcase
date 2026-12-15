@@ -20,14 +20,47 @@ export function sailmakersClear(x,z){
 }
 export function buildSailmakersRow(){
  const root=new T.Group();root.position.set(base.x,0,base.z);
- const P=[],A=[],LP=[],LA=[],Q=[],plants=[],obj=new T.Object3D(),empty=new T.Quaternion();
+ const P=[],A=[],LP=[],LA=[],LU=[],Q=[],obj=new T.Object3D(),empty=new T.Quaternion();
  const rock=C('#726e63'),bone=C('#cbb797'),umber=C('#382722'),iron=C('#4d4440'),red=C('#8b412f'),ochre=C('#b48b4a'),green=C('#516d61');
  const plaster=[C('#cbb797'),C('#dbc19c'),C('#b9a385')],roofColors=[C('#47716a'),C('#944e3a'),C('#a96d49')];
  function tri(a,b,c,color,live=false){const p=live?LP:P,t=live?LA:A;for(const v of [a,b,c]){p.push(...v.toArray());t.push(color.r,color.g,color.b);}}
- function quad(a,b,c,d,color,live=false){tri(a,b,c,color,live);tri(a,c,d,color,live);}
+ function quad(a,b,c,d,color,live=false,seed=0,strip=null){
+  tri(a,b,c,color,live);tri(a,c,d,color,live);
+  if(live){const [x0,x1]=strip??[0,1];LU.push(x0,0,seed,x1,0,seed,x1,1,seed,x0,0,seed,x1,1,seed,x0,1,seed);}
+ }
  function add(p,s,t,q=empty,k=0){Q.push({p,s,t,q,k});}
  function joint(a,b,n,d,t){const v=b.clone().sub(a);add(a.clone().lerp(b,.5),V(n,v.length(),d),t,new T.Quaternion().setFromUnitVectors(Y,v.normalize()));}
- let recesses=0,lanterns=0,awnings=0,windowLights=0,tiles=0;
+ let recesses=0,lanterns=0,awnings=0,windowLights=0,tiles=0,stoneware=0,canvasRolls=0,shopFlags=0;
+ // A thrown ceramic profile with a separate rim and shaded interior; the
+ // containers and canvas are part of the visible recess, not decals on it.
+ function jar(p,x,y,z,r,h,c,seed){
+  const nodes=[[.62,0],[.84,.06],[.94,.22],[1,.46],[.95,.63],[.78,.82],[.54,.91],[.57,.97],[.58,1],[.49,1.01],[.45,.97],[.48,.92],[.37,.84],[.25,.21]];
+  for(let j=0;j<nodes.length-1;j++)for(let i=0;i<16;i++){
+   const a=i*Math.PI/8,b=(i+1)*Math.PI/8;
+   const at=(a,pair)=>p(x+Math.cos(a)*r*pair[0],y+pair[1]*h,z+Math.sin(a)*r*pair[0]);
+   const tint=c.clone().multiplyScalar(.82+.24*rng(i,seed)+(j===7?.28:j>8?-.22:0));
+   quad(at(a,nodes[j]),at(b,nodes[j]),at(b,nodes[j+1]),at(a,nodes[j+1]),tint);
+  }
+  stoneware++;
+ }
+ function roll(p,x,y,z,r,length,c,seed){
+  const o=(t,h,k)=>p(x+t*length,y+Math.cos(h)*r*k,z+Math.sin(h)*r*k+t*.08*Math.sin(seed));
+  for(let i=0;i<16;i++){
+   const a=i*Math.PI/8,b=(i+1)*Math.PI/8;
+   quad(o(-.5,a,1),o(-.5,b,1),o(.5,b,1),o(.5,a,1),c.clone().multiplyScalar(.90+.20*rng(i,seed)));
+   for(const f of [-.5,.5])for(let j=0;j<4;j++){
+    const u=j/4,v=(j+1)/4;
+    const tint=c.clone().lerp(bone,.17+.17*(j%2)).multiplyScalar(.87+.19*rng(i+j,seed));
+    quad(o(f,a,u),o(f,b,u),o(f,b,v),o(f,a,v),tint);
+   }
+  }
+  const tie=C('#a29370');
+  for(const x of [-.23,.23])for(let i=0;i<16;i++){
+   const a=i*Math.PI/8,b=(i+1)*Math.PI/8;
+   quad(o(x-.023,a,1.013),o(x-.023,b,1.013),o(x+.023,b,1.013),o(x+.023,a,1.013),tie);
+  }
+  canvasRolls++;
+ }
  for(const q of row){
   const {w,d,h,bays,kind}=q,W=w*.5,D=d*.5,dx=w/bays,rise=2.55+.31*kind,center=V(q.x-base.x,q.y,q.z-base.z);
   const p=(x,y,z)=>center.clone().addScaledVector(q.t,x).addScaledVector(q.s,z).add(V(0,y,0));
@@ -68,7 +101,7 @@ export function buildSailmakersRow(){
    inset(x,(upper+lower)/2,depth-.025,dx-.39,upper-lower,.087,umber);
    const lit=kind===1||i%2===0;
    const tint=lit?C('#e8b779').clone().multiplyScalar(.66+.16*rng(i,kind)):C('#38585a');
-   quad(p(x-window/2,lower,depth+.036),p(x+window/2,lower,depth+.036),p(x+window/2,upper,depth+.036),p(x-window/2,upper,depth+.036),tint,lit);
+   quad(p(x-window/2,lower,depth+.036),p(x+window/2,lower,depth+.036),p(x+window/2,upper,depth+.036),p(x-window/2,upper,depth+.036),tint,lit,i*.121+kind*.238);
    if(lit)windowLights++;
    for(const j of [-2,-1,0,1,2])inset(x+j*window*.244,(upper+lower)/2,depth+.093,.044,upper-lower,.039,umber);
    inset(x,upper-.22,depth+.09,window,.062,.049,umber);
@@ -88,7 +121,23 @@ export function buildSailmakersRow(){
     recesses++;
     inset(x+half*.16,1.38,D-.62,half*1.5,.93,.44,beamColor);
     inset(x+half*.16,1.90,D-.61,half*1.61,.14,.66,umber);
-    for(let k=0;k<5;k++)inset(x-half*.48+k*.25,2.05+(k%2)*.07,D-.64,.18,.25+(k%2)*.14,.23,[bone,ochre,green,red,rock][k],1);
+    if(kind===0||i===2){
+     for(let k=0;k<3;k++)roll(p,x-half*.27+k*.47,2.11+(k%2)*.17,D-.49-k*.09,.13+.017*k,.52+.14*(k%2),[bone,red,green][k],i*6+k);
+     jar(p,x+half*.57,1.972,D-.40,.14,.45,ochre,i+kind*3);
+    }else{
+     jar(p,x-half*.34,1.975,D-.45,.24,.47,green,kind*6+i);
+     jar(p,x+(half*.10),1.972,D-.41,.21,.55,red,kind+i+17);
+     jar(p,x+half*.53,1.972,D-.69,.18,.65,bone,kind+i+57);
+    }
+    const signY=doorTop+.23,signZ=D+.42;
+    inset(x,signY+.02,signZ-.044,half*1.22,.24,.138,umber);
+    for(let k=0;k<5;k++){
+     const u=x+(k-2)*half*.168;
+     const h=.09+.053*rng(i+2*k,kind);
+     const a=p(u-.042,signY-h*.47,signZ+.032),b=p(u+.043,signY-h*.47,signZ+.032);
+     const c=p(u+.043,signY+h*.47,signZ+.032),d=p(u-.042,signY+h*.47,signZ+.032);
+     quad(a,b,c,d,[bone,ochre,bone][kind]);
+    }
    }else{
     for(let k=0;k<8;k++)inset(x+(k-3.5)*half*.237,(doorTop+.67)/2,zBack+.21,half*.223,doorTop-.67,.12,kind?green:beamColor);
     inset(x,1.53,zBack+.31,half*1.94,.076,.11,umber);
@@ -96,10 +145,17 @@ export function buildSailmakersRow(){
    if(i===0||kind===1||i===bays-1){
     const a=x-half*.84,z=D+.36,sy=balcony-.48;
     inset(a,sy+.09,z,.064,.55,.062,umber);
-    for(const h of [sy-.23,sy-.93])inset(a,h,z,.44,.095,.35,umber);
-    for(const s of [-1,1])inset(a+s*.17,sy-.58,z,.045,.69,.28,iron);
-    const L=C('#ffc67f');
-    quad(p(a-.165,sy-.9,z+.167),p(a+.165,sy-.9,z+.167),p(a+.165,sy-.25,z+.167),p(a-.165,sy-.25,z+.167),L,true);lanterns++;
+    const radius=kind===1?.235:.172,L=C('#ffbd72'),L2=C('#eaa659');
+    const pan=(t,u)=>{const r=radius*(.71+.31*Math.sin(u*Math.PI)**.75);return p(a+Math.cos(t)*r,sy-.91+u*.65,z+Math.sin(t)*r);};
+    for(let j=0;j<18;j++){
+     const t=j*Math.PI/9,h=(j+1)*Math.PI/9;
+     for(let k=0;k<6;k++){
+      const u=k/6,v=(k+1)/6;
+      quad(pan(t,u),pan(h,u),pan(h,v),pan(t,v),L.clone().lerp(L2,.14+.21*rng(j,k)),true,1.35+u*.22,[j/18,(j+1)/18]);
+     }
+     for(const u of [0,.15,.33,.52,.71,.87,1])joint(pan(t,u),pan(h,u),u===0||u===1?.041:.016,.024,umber);
+    }
+    lanterns++;
    }
    if(open){
     const edge=(u,v)=>p(x+u*half,.40+doorTop-.67*v+.09*Math.sin(u*11)*v-.135*v*v,D+.32+1.14*v);
@@ -111,6 +167,19 @@ export function buildSailmakersRow(){
     for(const s of [-1,1])joint(p(x+s*half,doorTop+.4,D+.2),edge(s,1),.084,.073,umber);
     awnings++;
    }
+  }
+  for(const k of [-1,1]){
+   const a=k*(W-.75),z=D+1.08,top=h*.55,tall=1.8+.3*kind;
+   joint(p(a-.38,top,z),p(a+.38,top,z),.05,.07,umber);
+   joint(p(a,top,z-.54),p(a,top,z+.09),.086,.09,beamColor);
+   const banner=(u,v)=>p(a+(u-.5)*(.71-.17*v),top-v*tall+.082*v*v*Math.sin(u*7),z+v*(.22*k+.10*Math.sin(u*6.0+v*5.5)));
+   for(let j=0;j<16;j++)for(let m=0;m<20;m++){
+    const u=j/16,v=m/20,xc=(u-.46),yc=(v-.43),r=Math.hypot(xc,yc*.74);
+    const rim=(j<2||j>13||m===18),glyph=Math.abs(xc+yc*.7)<.079&&Math.abs(yc)<.23;
+    const c=(rim||glyph&&r<.21?[bone,ochre,bone][kind]:r<.21?umber:[green,red,ochre][kind]).clone().multiplyScalar(.92+.15*rng(j,m)*.73);
+    quad(banner(u,v),banner(u+1/16,v),banner(u+1/16,v+1/20),banner(u,v+1/20),c);
+   }
+   shopFlags++;
   }
   for(const s of [-1,1]){
    const a=p(s*(W-.44),0,D+.39),potY=a.y+.28;
@@ -145,10 +214,26 @@ export function buildSailmakersRow(){
  }
  function geo(p,c){const g=new T.BufferGeometry().setAttribute('position',new T.Float32BufferAttribute(p,3)).setAttribute('color',new T.Float32BufferAttribute(c,3));g.computeVertexNormals();g.computeBoundingSphere();return g;}
  const g=geo(P,A),m=new T.MeshStandardMaterial({vertexColors:true,roughness:.92,side:T.DoubleSide}),lg=geo(LP,LA),lm=new T.MeshBasicMaterial({vertexColors:true,side:T.DoubleSide});
+ lg.setAttribute('loomPane',new T.Float32BufferAttribute(LU,3));
+ lm.onBeforeCompile=s=>{
+  s.vertexShader='varying vec3 vLoom; attribute vec3 loomPane;\n'+s.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\n vLoom=loomPane;');
+  s.fragmentShader='varying vec3 vLoom;\n'+s.fragmentShader.replace('#include <color_fragment>',`
+   #include <color_fragment>
+   vec2 uv=vLoom.xy;
+   float lamp=step(1.,vLoom.z),grain=sin(uv.x*1018.+sin(uv.y*123.))*sin(uv.y*851.+sin(uv.x*14.));
+   float pixel=max(length(dFdx(uv)),length(dFdy(uv)));
+   float fiber=.032*grain*(1.-smoothstep(.0007,.0038,pixel));
+   float back=exp(-1.06*length((uv-vec2(.55,.34))*vec2(1.12,1.22)))*.37+.46;
+   float fold=.91+.09*sin(uv.x*27.+5.2*vLoom.z+.51*sin(uv.y*13.));
+   float seam=1.-smoothstep(.006,.023,abs(fract(uv.y*4.02)-.52));
+   diffuseColor.rgb*=(mix(back*fold, .71+.22*sin(uv.x*6.283)+.07*cos(vLoom.z*18.),lamp)+fiber-.046*seam);
+  `);
+ };
+ lm.customProgramCacheKey=()=> 'sailmakers-paper-and-silk-light';
  const skin=new T.Mesh(g,m);skin.castShadow=true;skin.receiveShadow=true;root.add(skin,new T.Mesh(lg,lm));
  const bg=new T.BoxGeometry(),bm=new T.MeshStandardMaterial({roughness:.84});coatFrostglassMarketWood(bm);
  bg.setAttribute('aMarketSurface',new T.InstancedBufferAttribute(Float32Array.from(Q,a=>a.k),1));
  const bat=new T.InstancedMesh(bg,bm,Q.length);Q.forEach((a,i)=>{obj.position.copy(a.p);obj.scale.copy(a.s);obj.quaternion.copy(a.q);obj.updateMatrix();bat.setMatrixAt(i,obj.matrix);bat.setColorAt(i,a.t);});
  bat.castShadow=true;bat.receiveShadow=true;bat.computeBoundingSphere();root.add(bat);
- return {root,receipt:{shopfronts:row.length,recesses,awnings,lanterns,windowLights,tileFacets:tiles,draws:3},dispose(){bat.dispose();[g,m,lg,lm,bg,bm].forEach(q=>q.dispose());}};
+ return {root,receipt:{shopfronts:row.length,recesses,awnings,lanterns,windowLights,stoneware,canvasRolls,shopFlags,tileFacets:tiles,draws:3},dispose(){bat.dispose();[g,m,lg,lm,bg,bm].forEach(q=>q.dispose());}};
 }

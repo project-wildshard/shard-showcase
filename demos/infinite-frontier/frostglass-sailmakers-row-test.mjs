@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import {buildSailmakersRow,sailmakersClear} from './frostglass-sailmakers-row.mjs';
 import {coldwaterStep} from './frostglass-inlet-field.mjs';
 const o=buildSailmakersRow();
-assert.deepEqual(o.receipt,{shopfronts:3,recesses:7,awnings:7,lanterns:8,windowLights:8,tileFacets:4070,draws:3});
+assert(o.receipt.shopfronts===3&&o.receipt.recesses===7&&o.receipt.awnings===7&&o.receipt.lanterns===8&&o.receipt.windowLights===8&&o.receipt.tileFacets===4070&&o.receipt.draws===3&&o.receipt.shopFlags===6&&o.receipt.stoneware>10&&o.receipt.canvasRolls>4);
 assert.equal(o.root.children.length,3);
 for(let d=200;d<289;d+=.25){
  const p=coldwaterStep(d),a=coldwaterStep(d-.28),b=coldwaterStep(d+.28),dx=b.x-a.x,dz=b.z-a.z,k=Math.hypot(dx,dz);

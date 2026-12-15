@@ -3169,3 +3169,11 @@ The region’s ray-marched coastal cloud slab shades its own base and tracks vie
 ```sh
 node demos/infinite-frontier/capture-frostglass-chart-street-clouds-native.mjs LOCAL_REVIEW_URL OUTPUT_DIR
 ```
+
+### Frostglass: the sailmakers at work
+
+Three storefronts use individually shaped paper lamps, diffuse window paper, ceramic vessels, tied rolls of cloth and harbour signal flags. The unchanged descent remains open between the workshops and sea gallery.
+
+```sh
+node demos/infinite-frontier/capture-frostglass-sailmakers-paper-native.mjs LOCAL_REVIEW_URL OUTPUT_DIR
+```
