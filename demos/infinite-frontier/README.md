@@ -2593,3 +2593,11 @@ Salt Landing and Glass Beach gain real raised deck surfaces with anchored piles 
 ```sh
 node demos/infinite-frontier/capture-nacre-landing-jetty-native.mjs LOCAL_REVIEW_URL OUTPUT_DIR
 ```
+
+## Fast terrain profile
+
+Fast mode keeps all 121 terrain cells and the same navigation. It draws full grass and loose detail only in the player cell, and uses cheaper forest farther out. Switching to High fills the detail back in without moving the player.
+
+```sh
+node demos/infinite-frontier/capture-frontier-fast-world-profile-native.mjs LOCAL_REVIEW_URL OUTPUT_DIR
+```
