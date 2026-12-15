@@ -1,3 +1,5 @@
+import {morrowSpanEntry,morrowSpanLocal} from './morrowpine-ropebridge-field.mjs';
+import {buildMorrowBridge,morrowBridgeNear,morrowBridgeFloor,morrowBridgeClear} from './morrowpine-ropebridge.mjs';
 import {growMorrowCanopy} from './morrowpine-canopy.mjs';
 import {morrowZone,morrowEntry} from './morrowpine-basin-field.mjs';
 import {coatMorrowpine,morrowWaterColours} from './morrowpine-material.mjs';
@@ -256,7 +258,7 @@ const wayfarer=createWayfarerArches();liveWorld.add(wayfarer.mesh);
 const outpost=createBridgewatchOutpost();liveWorld.add(outpost.root);
 let blackglassSignal;
 const horizonField=makeFrontierHorizon();liveWorld.add(horizonField.root);
-let nacreGannets,nacreLantern,veilClimb,nacreGrotto,veilArch,skiff,pier,rookery,astrarium,cairnWatch,reedFlock,iceCave,highfoldStorm,coralGarden,springCourt,oryxHerd,surveyor,threadbridge,rainwoodMarks,skyReach,thermalGully,fieldSite,caravan,siltWheel,cypressGrove,canopyWalk,migration,marketExchange,roadMarkers,packTrain,marketBotany,russetCliffTrail,russetSurveyCourt,stillreedCauseway,stillreedVegetation,stillreedBirds,stillreedSignalTower,cinderPrisms,cinderTrail,cinderVapour,cinderFaultArch,cinderKilnQuarter,skyrimeSeracs,skyrimeTrail,skyrimeFlurries,skyrimeRefuge,skyrimeFirGrove,stillreedBank,ivoryRim,ivoryRimProgress,ivoryObservatory,saltglassPier,saltglassLanding,saltglassBoat,saltglassMangrove,eastSpitBeacon,saltglassDunePalms,saltglassAnchoredCutter,eastSpitArcades,fernreachWhitewater,fernreachCedarBanks,fernreachStonebridge,fernreachSedges,fernreachClimb,glassCoilOrganCliffs,cinderway,arcWindGate,ashwindStation,saddlePlants,arcSurveySill,glassShoreBeacons,glassReedBanks,crownRimTrail,crownFaultOrgan,crownFescue,crownSteamField,cloudrootCanopy,cloudStonebrook,cloudBridge,cloudFernBanks,cloudMill,cloudPostRoad,cloudSedge,cloudFallsWay,cloudFallstone,kestrelRunnel,kestrelJunipers,kestrelWaystone,kestrelTalus,kestrelRoad,opalLakes,opalSinter,opalRimPath,opalSpillways,opalGauges,opalCypress,opalPier,opalIbises,opalPunt,opalReedBeds;
+let morrowBridge,nacreGannets,nacreLantern,veilClimb,nacreGrotto,veilArch,skiff,pier,rookery,astrarium,cairnWatch,reedFlock,iceCave,highfoldStorm,coralGarden,springCourt,oryxHerd,surveyor,threadbridge,rainwoodMarks,skyReach,thermalGully,fieldSite,caravan,siltWheel,cypressGrove,canopyWalk,migration,marketExchange,roadMarkers,packTrain,marketBotany,russetCliffTrail,russetSurveyCourt,stillreedCauseway,stillreedVegetation,stillreedBirds,stillreedSignalTower,cinderPrisms,cinderTrail,cinderVapour,cinderFaultArch,cinderKilnQuarter,skyrimeSeracs,skyrimeTrail,skyrimeFlurries,skyrimeRefuge,skyrimeFirGrove,stillreedBank,ivoryRim,ivoryRimProgress,ivoryObservatory,saltglassPier,saltglassLanding,saltglassBoat,saltglassMangrove,eastSpitBeacon,saltglassDunePalms,saltglassAnchoredCutter,eastSpitArcades,fernreachWhitewater,fernreachCedarBanks,fernreachStonebridge,fernreachSedges,fernreachClimb,glassCoilOrganCliffs,cinderway,arcWindGate,ashwindStation,saddlePlants,arcSurveySill,glassShoreBeacons,glassReedBanks,crownRimTrail,crownFaultOrgan,crownFescue,crownSteamField,cloudrootCanopy,cloudStonebrook,cloudBridge,cloudFernBanks,cloudMill,cloudPostRoad,cloudSedge,cloudFallsWay,cloudFallstone,kestrelRunnel,kestrelJunipers,kestrelWaystone,kestrelTalus,kestrelRoad,opalLakes,opalSinter,opalRimPath,opalSpillways,opalGauges,opalCypress,opalPier,opalIbises,opalPunt,opalReedBeds;
 let takingSurvey=false,stillreedRelaySaved=false;
 try{stillreedRelaySaved=localStorage.getItem('wildshard-stillreed-relay')==='lit';}catch{}
 const stillreedRelay=makeStillreedRelay(stillreedRelaySaved);
@@ -576,6 +578,7 @@ const expeditions={
  'nacre-pearl-lantern':mode==='nacre-pearl-lantern'?nacreLanternEntry():null,
  'nacre-pearl-narrows':mode==='nacre-pearl-narrows'?nacreBarEntry():null,
  'nacre-seabirds':mode==='nacre-seabirds'?nacreGannetEntry():null,
+ 'morrowpine-rainsong-bridge':mode==='morrowpine-rainsong-bridge'?morrowSpanEntry():null,
  'morrowpine':mode==='morrowpine'?morrowEntry():null,
  'nacre-sound':mode==='nacre-sound'?nacreEntry():null,
  'veilbreak-upper-bench':mode==='veilbreak-upper-bench'?veilClimbUpperEntry():null,
@@ -669,7 +672,7 @@ let threadTime=0,airSurvey=false,blueHour=locationOptions.get('skyTime')==='blue
  if(!locationOptions.has('skyTime')){try{blueHour=localStorage.getItem('wildshard-blue-hour')==='on';}catch{}}
 
 const nativeFootHeight=(x,z)=>refugeDeckFloor(skyrimeRefuge?.site,x,z,signalDeckFloor(x,z,causewayFloor(x,z,canopyFloor(x,z,skyLandingFor(x,z,threadGround(x,z,springFloor(x,z,windLiftY(x,z,iceFloorFor(x,z,cairnDeck(x,z,meridianDeck(x,z,rookeryDeckAt(x,z,quaySurface(x,z,rampY(x,z))))),currentWalkY),currentWalkY,windLift.h)),threadTime),currentWalkY)),currentWalkY),currentWalkY),currentWalkY);
-const footHeight=(x,z)=>opalPierFloor(x,z,cloudBridgeFloor(x,z,fernBridgeFloor(x,z,saltglassFerryFloor(x,z,saltglassPierFloor(x,z,nativeFootHeight(x,z),currentWalkY),currentWalkY),currentWalkY)),currentWalkY);
+const footHeight=(x,z)=>morrowBridgeFloor(x,z,opalPierFloor(x,z,cloudBridgeFloor(x,z,fernBridgeFloor(x,z,saltglassFerryFloor(x,z,saltglassPierFloor(x,z,nativeFootHeight(x,z),currentWalkY),currentWalkY),currentWalkY)),currentWalkY),currentWalkY);
 let state={...entry,y:footHeight(entry.x,entry.z),vy:0},seen=new Set(),originChanges=0,newChunks=0,gone=0,zone='',active=false,flying=false,aboard=false,swimming=false,drag,last=0,t=0;
 let shadowAnchorKey=null,shadowTargetDistance=0;
 const shadowVector=new T.Vector3();
@@ -850,6 +853,9 @@ function stream(force=false){
  const cloudMillClose=cloudMillNear(state.x,state.z);
  if(cloudMillClose&&!cloudMill){cloudMill=buildCloudMill(journeyLog.state().completed.includes('cloudroot-mill-open'));liveWorld.add(cloudMill.root);}
  if(!cloudMillClose&&cloudMill){liveWorld.remove(cloudMill.root);cloudMill.dispose();cloudMill=null;}
+ const bridgeClose=morrowBridgeNear(state.x,state.z);
+ if(bridgeClose&&!morrowBridge){morrowBridge=buildMorrowBridge();liveWorld.add(morrowBridge.root);}
+ if(!bridgeClose&&morrowBridge){liveWorld.remove(morrowBridge.root);morrowBridge.dispose();morrowBridge=null;}
  const gannetsClose=nacreGannetNear(state.x,state.z);
  if(gannetsClose&&!nacreGannets){nacreGannets=buildNacreGannets();liveWorld.add(nacreGannets.root);}
  if(!gannetsClose&&nacreGannets){liveWorld.remove(nacreGannets.root);nacreGannets.dispose();nacreGannets=null;}
@@ -1640,7 +1646,7 @@ function frame(now){
   const n=Math.max(1,Math.ceil(dt/.049));
   for(let i=0;i<n;i++){
    currentWalkY=state.y;
-   const permit=(s,x,z)=>(!nacreLantern||nacreLanternAllows(s,x,z))&&(!nacreGrotto||grottoPassable(x,s.y,z,nacreGrotto.base))&&(!veilArch||veilArchClear(x,z))&&bridgeCanAdvance(s,x,z)&&outpostCanAdvance(s,x,z)&&signalCanAdvance(x,z)&&stayClearOfTrunks(x,z)&&rookeryAllowed(s,x,z,rookeryOpen&&!!rookery?.gate.clear)&&meridianAllows(x,z)&&cairnDeckAllows(s,x,z)&&icePlayerAllowed(s,x,z)&&spindriftAllows(s,x,z)&&windLiftAllows(s,x,z,windLift.h)&&springAllows(s,x,z)&&threadAllows(s,x,z,threadTime)&&siltworksClear(x,z)&&canopyAllowed(s,x,z)&&(!skyrimeFirGrove||skyrimeFirGrove.clear(s,x,z))&&(!skyrimeSeracs||skyrimeSeracs.clear(s,x,z))&&(!ivoryObservatory||ivoryObservatoryClear(x,z))&&(!saltglassPier||saltglassPierAllows(s,x,z))&&(!eastSpitBeacon||saltglassBeaconClear(x,z))&&(!saltglassDunePalms||saltglassPalmsClear(x,z))&&(!saltglassAnchoredCutter||saltglassCutterClear(x,z))&&(!eastSpitArcades||saltglassArcadesAllow(x,z))&&(!fernreachCedarBanks||fernCedarClear(x,z))&&(!fernreachStonebridge||fernBridgeAllows(s,x,z))&&(!cloudrootCanopy||cloudCanopyWalkClear(x,z))&&(!kestrelJunipers||kestrelJuniperClear(x,z))&&(!kestrelWaystone||clearKestrelWaystone(x,z))&&(!opalGauges||opalGaugeClear(x,z))&&(!opalCypress||opalCypressClear(x,z))&&(!opalPier||opalPierClear(s,x,z))&&(!crownFaultOrgan||crownFaultClear(x,z))&&(!arcWindGate||windGateClear(x,z))&&(!ashwindStation||ashwindRouteAllows(x,z))&&(!arcSurveySill||sillAllows(x,z))&&(!cinderKilnQuarter||cinderKilnsClear(s,x,z))&&(!cinderFaultArch||cinderFaultArch.clear(s,x,z))&&(!cinderPrisms||cinderPrisms.clear(s,x,z))&&causewayAllows(s,x,z)&&signalDeckAllows(s,x,z)&&refugeCanAdvance(skyrimeRefuge?.site,s,x,z)&&marketAllows(marketExchange?.site,x,z)&&(!packTrain||packTrain.clear(s,x,z))&&(!cypressGrove?.root.visible||cypressGrove.clear(x,z));
+   const permit=(s,x,z)=>(!morrowBridge||morrowBridgeClear(s,x,z))&&(!nacreLantern||nacreLanternAllows(s,x,z))&&(!nacreGrotto||grottoPassable(x,s.y,z,nacreGrotto.base))&&(!veilArch||veilArchClear(x,z))&&bridgeCanAdvance(s,x,z)&&outpostCanAdvance(s,x,z)&&signalCanAdvance(x,z)&&stayClearOfTrunks(x,z)&&rookeryAllowed(s,x,z,rookeryOpen&&!!rookery?.gate.clear)&&meridianAllows(x,z)&&cairnDeckAllows(s,x,z)&&icePlayerAllowed(s,x,z)&&spindriftAllows(s,x,z)&&windLiftAllows(s,x,z,windLift.h)&&springAllows(s,x,z)&&threadAllows(s,x,z,threadTime)&&siltworksClear(x,z)&&canopyAllowed(s,x,z)&&(!skyrimeFirGrove||skyrimeFirGrove.clear(s,x,z))&&(!skyrimeSeracs||skyrimeSeracs.clear(s,x,z))&&(!ivoryObservatory||ivoryObservatoryClear(x,z))&&(!saltglassPier||saltglassPierAllows(s,x,z))&&(!eastSpitBeacon||saltglassBeaconClear(x,z))&&(!saltglassDunePalms||saltglassPalmsClear(x,z))&&(!saltglassAnchoredCutter||saltglassCutterClear(x,z))&&(!eastSpitArcades||saltglassArcadesAllow(x,z))&&(!fernreachCedarBanks||fernCedarClear(x,z))&&(!fernreachStonebridge||fernBridgeAllows(s,x,z))&&(!cloudrootCanopy||cloudCanopyWalkClear(x,z))&&(!kestrelJunipers||kestrelJuniperClear(x,z))&&(!kestrelWaystone||clearKestrelWaystone(x,z))&&(!opalGauges||opalGaugeClear(x,z))&&(!opalCypress||opalCypressClear(x,z))&&(!opalPier||opalPierClear(s,x,z))&&(!crownFaultOrgan||crownFaultClear(x,z))&&(!arcWindGate||windGateClear(x,z))&&(!ashwindStation||ashwindRouteAllows(x,z))&&(!arcSurveySill||sillAllows(x,z))&&(!cinderKilnQuarter||cinderKilnsClear(s,x,z))&&(!cinderFaultArch||cinderFaultArch.clear(s,x,z))&&(!cinderPrisms||cinderPrisms.clear(s,x,z))&&causewayAllows(s,x,z)&&signalDeckAllows(s,x,z)&&refugeCanAdvance(skyrimeRefuge?.site,s,x,z)&&marketAllows(marketExchange?.site,x,z)&&(!packTrain||packTrain.clear(s,x,z))&&(!cypressGrove?.root.visible||cypressGrove.clear(x,z));
    if(crosswindPin&&flying&&!aboard){
     swimming=false;
     const r=crosswindCruiseStep(state,crosswindPin,dt/n,(x,z)=>skyLandingFor(x,z,rampY(x,z),state.y));
@@ -1956,7 +1962,7 @@ if(!legacyWeather){
  water.material.uniforms.fogColor.value.copy(weatherSky.fog());water.material.uniforms.skyReflection.value.copy(weatherSky.reflection());
 }
 updateHorizon();updateWaterMirror();renderer.render(scene,camera);
-window.frontierState=()=>({morrowPines:[...tiles.values()].reduce((t,v)=>{
+window.frontierState=()=>({morrowBridge:morrowBridge?{...morrowBridge.receipt,...morrowSpanLocal(state.x,state.z)}:null,morrowPines:[...tiles.values()].reduce((t,v)=>{
  const p=v.morrowPines;if(p){t.adults+=p.adults;t.young+=p.young;t.sprays+=p.sprays;}return t;
  },{adults:0,young:0,sprays:0}),nacreGannets:nacreGannets?{...nacreGannets.receipt,...nacreGannets.state()}:null,cameraRig:{fov:camera.fov,aspect:camera.aspect},nacreShingle:[...tiles.values()].reduce((t,a)=>{
  const q=a.nacreShingle;if(q){t.flake+=q.flake;t.grass+=q.grass;}return t;

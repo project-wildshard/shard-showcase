@@ -2417,3 +2417,11 @@ Longwater meanders through an outer-continent basin. A dry shelf follows the riv
 ```sh
 node demos/infinite-frontier/capture-morrowpine-longwater-native.mjs LOCAL_REVIEW_URL OUTPUT_DIR
 ```
+
+## Rainsong Bridge
+
+A 344 m cedar footbridge links both banks of Longwater. Sagging ropes, rooted supports and the plank deck share the actual walkable span. The native review walks from dry bank into the other forest without boarding a vessel or reloading.
+
+```sh
+node demos/infinite-frontier/capture-morrowpine-rainsong-bridge-native.mjs LOCAL_REVIEW_URL OUTPUT_DIR
+```

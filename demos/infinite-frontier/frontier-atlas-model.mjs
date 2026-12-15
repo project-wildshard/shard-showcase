@@ -1,3 +1,4 @@
+import {MORROW_SPAN} from './morrowpine-ropebridge-field.mjs';
 import {MORROW_PASS,MORROW_MERE} from './morrowpine-basin-field.mjs';
 import {NACRE_LANTERN} from './nacre-lantern-field.mjs';
 import {VEIL_CLIMB_START,VEIL_CLIMB_END} from './veilbreak-climb-field.mjs';
@@ -54,6 +55,7 @@ export const continentalLandmarks=[
 export const landmarks=[
  ...continentalLandmarks,
  MORROW_MERE,
+ MORROW_SPAN,
  NACRE_HEAD,
  NACRE_LANTERN,
  NACRE_BAR_ENTRY,
