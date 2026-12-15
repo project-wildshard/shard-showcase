@@ -88,6 +88,18 @@ export function coatFrontierLithology(m,origin,useRebasedNormals=true,useMarineL
      vec3 dry=mix(cold,cold*vec3(1.15,1.02,.83),smoothstep(68.,141.,p.y)*.66);
      terrain=mix(terrain,dry,basaltPatch*.79);
     }
+    vec2 deltaF=xz-vec2(-198370.737,24114.011);
+    vec2 breakF=vec2(dot(deltaF,vec2(.674876,-.737931)),dot(deltaF,vec2(.737931,.674876)));
+    float ridgePatch=smoothstep(-755.,-488.,breakF.x)*(1.-smoothstep(1134.,1455.,breakF.x))*
+      smoothstep(1116.,1253.,-breakF.y)*(1.-smoothstep(1697.,1838.,-breakF.y))*smoothstep(88.,125.,p.y)*slope;
+    if(ridgePatch>.005){
+     float buckle=(p.y*.115-breakF.x*.029+breakF.y*.018)+(warp.x-.5)*4.6;
+     float shale=smoothstep(.45,.87,.5+.5*cos(buckle*2.73))*.40;
+     float frostRim=clamp(.14+.65*stone+.18*fractured,0.,1.);
+     vec3 ridgeStone=mix(vec3(.145,.17,.175),vec3(.347,.319,.27),frostRim)*(1.-shale);
+     ridgeStone=mix(ridgeStone,ridgeStone*vec3(1.1,1.02,.89),.53*plate);
+     terrain=mix(terrain,ridgeStone,ridgePatch*.80);
+    }
     float wood=1.-smoothstep(.66,1.,length((xz-vec2(1100.,3815.))/vec2(630.,915.)));
     float rainwest=(1.-smoothstep(.56,1.,length((xz-vec2(50.,3365.))/vec2(630.,565.))))*.72;
     float raineast=(1.-smoothstep(.54,1.,length((xz-vec2(516.,3710.))/vec2(550.,656.))))*.88;
@@ -123,6 +135,6 @@ export function coatFrontierLithology(m,origin,useRebasedNormals=true,useMarineL
    #endif
   `);
  };
- m.customProgramCacheKey=()=>'frontier-triplanar-lithology-10-rift-ledges';
+ m.customProgramCacheKey=()=>'frontier-triplanar-lithology-11-coast-fault';
  return m;
 }

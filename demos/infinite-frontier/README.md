@@ -3273,3 +3273,11 @@ Clear the original terrain lip from the deck approach and retain the old landwar
 ```sh
 node demos/infinite-frontier/capture-frostglass-needle-planks-native.mjs LOCAL_REVIEW_URL OUTPUT_DIR
 ```
+
+### Frostglass: the slate backwall above town
+
+A coastal fault links several stepped rock faces in the existing hinterland. The original harbor trail remains unchanged. The nearby geometry budget is shared with the sea stacks rather than adding terrain cells.
+
+```sh
+node demos/infinite-frontier/capture-frostglass-backwall-native.mjs LOCAL_REVIEW_URL OUTPUT_DIR
+```

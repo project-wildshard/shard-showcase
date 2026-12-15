@@ -1,3 +1,4 @@
+import {frostRidgeHeight} from './frostglass-seaward-ridge.mjs';
 import {needleClimbGrade} from './frostglass-needle-climb-field.mjs';
 import {lanternArchBed,LANTERN_ARCH} from './frostglass-lantern-arch-field.mjs';
 import {frostStackRelief,needleFoldBench} from './frostglass-stack-profiles.mjs';
@@ -137,6 +138,7 @@ export function frostglassHeight(x,z,bed,N){
  land=mix(land,Math.min(land,-8.2+1.9*n+1.3*detail),lead);
  const path=(1-sm(13.6,65,Math.abs(v-frostSouthShoulder(s))))*sm(-1510,-1260,s)*(1-sm(750,1060,s));
  land=mix(land,frostShoreY(s),path);
+ land=frostRidgeHeight(s,v,land,N);
  const slip=coldwaterAt(s,v);
  if(slip){
   const ribbon=(1-sm(13.5,44.8,slip.d));

@@ -1,3 +1,4 @@
+import {FROST_RIDGE_TILES} from './frostglass-seaward-ridge.mjs';
 import {frostglassHeight,frostglassZone,frostglassSeat,FROST_STACKS,frostAxis} from './frostglass-inlet-field.mjs';
 import {thunderHeight,thunderglassZone} from './thunderglass-basin-field.mjs';
 import {emberBraidHeight,emberBraidZone} from './emberbraid-fan-field.mjs';
@@ -106,9 +107,10 @@ export function groundAtWalk(x,z){
  const cx=Math.floor(x/TILE),cz=Math.floor(z/TILE);
  return renderedHeight(cx,cz,x,z,NEAR);
 }
-const frostglassLodAnchors=FROST_STACKS.map(s=>{
- const a=frostglassSeat(s.s,s.v+frostAxis(s.s));return {...a,range:Math.max(s.a,s.b)*.81};
-});
+const frostglassLodAnchors=[
+ ...FROST_STACKS.map(s=>{const a=frostglassSeat(s.s,s.v+frostAxis(s.s));return {...a,range:Math.max(s.a,s.b)*.81};}),
+ ...FROST_RIDGE_TILES.map(q=>({...frostglassSeat(q.s,q.v),range:q.range}))
+];
 export function windowPlan(x,z,aerial=false,authoredDetail=false){
  const cx=Math.floor(x/TILE),cz=Math.floor(z/TILE),out=[];
  for(let j=-RADIUS;j<=RADIUS;j++)for(let i=-RADIUS;i<=RADIUS;i++){
