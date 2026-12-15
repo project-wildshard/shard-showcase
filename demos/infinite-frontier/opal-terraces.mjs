@@ -83,3 +83,9 @@ export function opalSwimEntry(){
  const b=opalBasins[1],a=opalSeat(...opalBasinOffset(b,Math.PI*1.59,1.082)),p=opalSeat(...opalBasinOffset(b,Math.PI*1.59,.79));
  return {...a,yaw:Math.atan2(p.x-a.x,p.z-a.z),pitch:-.10};
 }
+
+export const OPAL_VISTA={id:'opal-chalk-vista',name:'Opal · Chalk Vista',...opalSeat(-1330,-1265)};
+export function opalVistaEntry(){
+ const a=OPAL_VISTA,b=opalSeat(-350,-150);
+ return {...a,yaw:Math.atan2(b.x-a.x,b.z-a.z),pitch:-.165};
+}

@@ -6,7 +6,8 @@ const basinGLSL=opalBasins.map(b=>{const reach=opalBasinReach(b);return `{ vec2 
  float a=atan(p.y,p.x);
  float f=1.+.093*sin(3.*a+${v(b.d)})+.044*sin(7.*a+${v(2.1*b.d)})+.026*cos(11.*a-${v(b.d)});
  float dx=${v(b.a*b.co)}*f*cos(a)-(${v(b.b*b.si)})*f*sin(a);
- float limit=(dx<0.? ${v(reach.lo)} : ${v(reach.hi)})-18.*pow(sin(a*3.0+${v(b.d)}),2.);
+ float cur=sin(a*3.0+${v(b.d)});
+ float limit=(dx<0.? ${v(reach.lo)} : ${v(reach.hi)})-18.*cur*cur;
  float r=length(p)/(f*min(1.,limit/(abs(dx)+1.e-6)));
  float t=abs(r-1.);if(t<edge){edge=t;bank=r;bed=${v(b.y)};} }`;}).join('\n');
 export function coatOpalTravertine(m){
@@ -45,5 +46,5 @@ export function coatOpalTravertine(m){
    }
   `);
  };
- m.customProgramCacheKey=()=>cache()+':opal-sinter-shelves-v2';
+ m.customProgramCacheKey=()=>cache()+':opal-sinter-shelves-v3';
 }

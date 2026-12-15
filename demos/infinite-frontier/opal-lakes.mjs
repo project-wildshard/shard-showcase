@@ -9,8 +9,8 @@ export function buildOpalLakes(){
  const m=new T.MeshStandardMaterial({side:T.DoubleSide,roughness:.33,metalness:.19}),flow={value:0},wake={value:0},drift={value:new T.Vector4()};
  m.onBeforeCompile=s=>{
   s.uniforms.opalRipples=flow;s.uniforms.opalWake=wake;s.uniforms.opalSwimmer=drift;
-  s.vertexShader='varying vec2 opalUV; varying vec2 opalXY;\n'+s.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\n opalUV=uv; opalXY=position.xz;');
-  s.fragmentShader='varying vec2 opalUV; varying vec2 opalXY; uniform float opalRipples,opalWake; uniform vec4 opalSwimmer;\n'+s.fragmentShader.replace('#include <color_fragment>',`#include <color_fragment>
+  s.vertexShader='varying vec2 opalUV; varying vec2 opalXY; varying vec3 opalWorld;\n'+s.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\n opalUV=uv; opalXY=position.xz; opalWorld=(modelMatrix*vec4(position,1.)).xyz;');
+  s.fragmentShader='varying vec2 opalUV; varying vec2 opalXY; varying vec3 opalWorld; uniform float opalRipples,opalWake; uniform vec4 opalSwimmer;\n'+s.fragmentShader.replace('#include <color_fragment>',`#include <color_fragment>
    vec2 q=opalUV;
    float rim=smoothstep(.47,.995,length(q));
    float wave=sin(q.x*76.7+q.y*118.2+opalRipples*2.27+1.42*sin(q.y*21.9));
@@ -21,7 +21,10 @@ export function buildOpalLakes(){
    vec2 K=opalXY-opalSwimmer.xy;
    float T=dot(K,opalSwimmer.zw),X=dot(K,vec2(opalSwimmer.w,-opalSwimmer.z));float dist=length(K);
    float foam=opalWake*exp(-X*X*.089)*exp(-abs(T)*.094)*pow(.5+.5*sin(-dist*3.1+opalRipples*11.6+.88*T),4.);
-   diffuseColor.rgb=mix(rich,shallow,rim)+glint*.26+foam*vec3(.35,.51,.41);
+   vec3 look=normalize(cameraPosition-opalWorld);
+   float sky=pow(max(0.,1.-abs(look.y)),2.5)*.61;
+   vec3 caustic=mix(rich,shallow,rim)+glint*.26;
+   diffuseColor.rgb=mix(caustic,vec3(.235,.515,.560)+oscillate*.10,sky)+foam*vec3(.35,.51,.41);
   `);
  };
  const basins=[];let triangles=0;

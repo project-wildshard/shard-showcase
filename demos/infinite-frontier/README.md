@@ -2129,3 +2129,11 @@ Between the first and last Opal pools, a marked footpath follows dry ground rath
 ```sh
 node demos/infinite-frontier/capture-opal-rim-path.mjs LOCAL_REVIEW_URL OUTPUT_DIR
 ```
+
+## Chalk Vista
+
+The Opal slopes and lakes have a regional sun, cool horizon and directional water glints. The Atlas marks a native lookout about 216 m above sea level. The camera looks over the actual terrain rather than a pre-rendered view.
+
+```sh
+node demos/infinite-frontier/capture-opal-chalk-vista.mjs LOCAL_REVIEW_URL OUTPUT_DIR
+```
