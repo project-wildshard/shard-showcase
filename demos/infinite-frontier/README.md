@@ -2233,3 +2233,11 @@ A world-anchored procedural normal detail and irregular micro-colour break up th
 ```sh
 node demos/infinite-frontier/capture-opal-microrelief.mjs LOCAL_REVIEW_URL OUTPUT_DIR
 ```
+
+## Dry-footed terrain detail
+
+Generic terrestrial tufts, trees and formations now check the local elevated lake footprint. Props remain rooted on dry banks instead of appearing as stray debris through the high water. The proper cypresses and ibises continue to use authored bank placement.
+
+```sh
+node demos/infinite-frontier/capture-opal-open-water.mjs LOCAL_REVIEW_URL OUTPUT_DIR
+```

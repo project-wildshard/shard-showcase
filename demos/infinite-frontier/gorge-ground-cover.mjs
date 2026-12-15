@@ -1,3 +1,4 @@
+import {opalWaterAt} from './opal-terraces.mjs';
 import {rainwoodTrailDistance} from './rainwood-trail-math.mjs';
 import {iceSurfaceCut} from './highfold-ice-route.mjs';
 import * as T from 'three';
@@ -18,6 +19,7 @@ export function coverGorgeChunk(cx,cz,n=NEAR,sample=null){
  for(let j=0;j<44;j++)for(let i=0;i<44;i++){
   const a=cx*44+i,b=cz*44+j;
   const x=x0+(i+.10+.80*hash(a,b,SEED+971))*TILE/44,z=z0+(j+.10+.80*hash(a,b,SEED+972))*TILE/44;
+  if(opalWaterAt(x,z))continue;
   const seat=land(x,z),{d,bank,macro}=seat,y=ground(x,z),slope=Math.hypot(ground(x+1.4,z)-y,ground(x,z+1.4)-y)/1.4,
    texture=noise(x*.039,z*.039,SEED+109);
   if(y<WATER+.25)continue;
@@ -44,6 +46,7 @@ export function coverGorgeChunk(cx,cz,n=NEAR,sample=null){
   if(slope>.53||texture<.28||hash(a,b,SEED+986)<(riverMargin?.21:.49))continue;
   for(let k=0;k<5;k++){
    const u=x+(hash(a+k,b,SEED+987)-.5)*1.83,v=z+(hash(a,b+k,SEED+988)-.5)*1.83;
+   if(opalWaterAt(u,v))continue;
    const y0=ground(u,v),t=hash(a+k,b,SEED+990)*Math.PI*2,xh=Math.cos(t),zh=Math.sin(t);
    const h=(.16+.44*hash(a,b+k,SEED+991))*(fen?2.90:riverMargin?1.21:1),w=.025+.049*hash(a+k,b,SEED+992);
    const c=grassColors[Math.floor(hash(a,b+k,SEED+993)*grassColors.length)];

@@ -1,0 +1,11 @@
+import assert from 'node:assert/strict';
+import {opalBasins,opalSeat,opalWaterAt} from './opal-terraces.mjs';
+import {TILE,treeSeeds} from './world.mjs';
+import {coverGorgeChunk} from './gorge-ground-cover.mjs';
+import {makeRegionFormations} from './region-formations.mjs';
+const p=opalSeat(opalBasins[2].s,opalBasins[2].t),x=Math.floor(p.x/TILE),z=Math.floor(p.z/TILE);
+assert(treeSeeds(x,z).length===0);
+const w=coverGorgeChunk(x,z);assert(w.tufts===0&&w.slabs===0);w.mesh.geometry.dispose();
+assert(makeRegionFormations(x,z,16)===null);
+for(let dx=-2;dx<=2;dx++)for(let dz=-2;dz<=2;dz++)for(const q of treeSeeds(x+dx,z+dz))assert(!opalWaterAt(q.x,q.z));
+console.log({poolTile:[x,z],rootedDryScenery:true});

@@ -1,4 +1,4 @@
-import {opalField} from './opal-terraces.mjs';
+import {opalField,opalWaterAt} from './opal-terraces.mjs';
 import {kestrelField} from './kestrel-gates.mjs';
 import {glassArcHeight} from './glasscoil-volcanic-arc.mjs';
 import {glassCoilHeight} from './glasscoil-caldera.mjs';
@@ -108,6 +108,7 @@ export function treeSeeds(cx,cz){
  for(let j=0;j<6;j++)for(let i=0;i<6;i++){
   const X=cx*6+i,Z=cz*6+j;
   const x=(cx+(i+.08+.84*hash(X,Z,SEED+71))/6)*TILE,z=(cz+(j+.08+.84*hash(X,Z,SEED+72))/6)*TILE;
+  if(opalWaterAt(x,z))continue;
   const p=land(x,z),s=3.1+6.2*hash(X,Z,SEED+73);
   const grade=Math.hypot(height(x+3,z)-p.y,height(x,z+3)-p.y);
   if(!p.forest||p.y<WATER+3||grade>2.65||hash(X,Z,SEED+74)<.20)continue;
