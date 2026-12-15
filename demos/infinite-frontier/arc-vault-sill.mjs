@@ -13,6 +13,10 @@ export function sillAllows(x,z){
  if((u-7)**2+(v+16)**2<5.5**2)return false;
  return !outer.some(([p,q])=>(u-p)**2+(v-q)**2<3.25**2);
 }
+export function sillControlNear(x,z){
+ const p=glassCoilLocal(x,z);
+ return Math.hypot(p.u-U-6,p.v-V+7)<11.3;
+}
 export function sillReviewSeat(){
  const a=glassCoilSeat(U-61,V),b=glassCoilSeat(U+23,V);
  return {...a,yaw:Math.atan2(b.x-a.x,b.z-a.z),pitch:-.036};
@@ -61,7 +65,10 @@ export function buildVaultSill(){
   const w=2.8-.095*row,t=y+1.13*row,t1=t+1.13;
   face(p(a,t,w),p(b,t,w),p(b,t1,w-.11),p(a,t1,w-.11),paint(i,row,row===5?4:3));
  }
+ const ringParts=[];
+ const ringMaterial=new T.MeshStandardMaterial({vertexColors:true,side:T.DoubleSide,roughness:.53,metalness:.21});
  for(let k=0;k<3;k++){
+  const start=P.length/3,startIndex=I.length;
   const tilt=.23+k*.64,yaw=.62+k*.81,a0=Math.cos(yaw),a1=Math.sin(yaw),s0=Math.sin(tilt),s1=Math.cos(tilt);
   const ring=(a,r,v)=>[X+r*(Math.cos(a)*a0+Math.sin(a)*s0*a1)+v*a1,head+r*Math.sin(a)*s1,Z+r*(Math.cos(a)*a1-Math.sin(a)*s0*a0)-v*a0];
   for(let i=0;i<96;i++){
@@ -71,10 +78,32 @@ export function buildVaultSill(){
    face(ring(a,w+.39,-d),ring(b,w+.39,-d),ring(b,w+.39,d),ring(a,w+.39,d),col);
    if(i%4===0){face(ring(a,w+.39,-d-.03),ring(a+.027,w+.39,-d-.03),ring(a+.027,w+.81,-d-.03),ring(a,w+.81,-d-.03),paint(i,k,5));ticks++;}
   }
+  const points=P.splice(start*3),pigment=C0.splice(start*3),indices=I.splice(startIndex).map(n=>n-start);
+  for(let i=0;i<points.length;i+=3){points[i]-=X;points[i+1]-=head;points[i+2]-=Z;}
+  const g=new T.BufferGeometry().setAttribute('position',new T.Float32BufferAttribute(points,3)).setAttribute('color',new T.Float32BufferAttribute(pigment,3)).setIndex(indices);
+  g.computeVertexNormals();g.computeBoundingSphere();
+  const m=new T.Mesh(g,ringMaterial);m.position.set(X,head,Z);m.castShadow=m.receiveShadow=true;root.add(m);ringParts.push(m);
  }
+ const glowMat=new T.MeshBasicMaterial({color:'#84e5dd',transparent:true,opacity:.14,depthWrite:false});
+ const beamGeo=new T.CylinderGeometry(.039,.21,18,14,1,true);
+ const beam=new T.Mesh(beamGeo,glowMat);beam.position.set(X,head+7.3,Z);beam.visible=false;root.add(beam);
+ let armed=false,phase=0;
  const g=new T.BufferGeometry().setAttribute('position',new T.Float32BufferAttribute(P,3)).setAttribute('color',new T.Float32BufferAttribute(C0,3)).setIndex(I);
  g.computeVertexNormals();g.computeBoundingSphere();
  const mat=new T.MeshStandardMaterial({vertexColors:true,side:T.DoubleSide,roughness:.78,metalness:.04});
  const m=new T.Mesh(g,mat);m.castShadow=m.receiveShadow=true;root.add(m);
- return {root,receipt:{setts,stoneSeats:grades,raisedBlocks:openFrames,surveyRings:3,azimuthTicks:ticks},dispose(){g.dispose();mat.dispose();}};
+ return {root,receipt:{setts,stoneSeats:grades,raisedBlocks:openFrames,surveyRings:3,azimuthTicks:ticks},
+  engage(immediate=false){if(armed)return false;armed=true;if(immediate)phase=1;return true;},
+  tick(t,dt){
+   if(armed)phase=Math.min(1,phase+Math.max(0,dt)*.32);
+   for(let k=0;k<ringParts.length;k++){
+    const m=ringParts[k],p=phase*phase*(3-2*phase),w=(1-p);
+    m.rotation.set((.63-k*.17)*Math.PI*p+.067*Math.sin(t*.57+k)*w,
+      (k-1)*1.3*p+.09*Math.sin(t*.46+k)*w,(2-k)*.54*p);
+   }
+   beam.visible=phase>.72;glowMat.opacity=.12*Math.max(0,(phase-.72)/.28);
+  },
+  state(){return {engaged:armed,phase,complete:phase>=1};},
+  dispose(){g.dispose();mat.dispose();for(const m of ringParts)m.geometry.dispose();ringMaterial.dispose();beamGeo.dispose();glowMat.dispose();}
+ };
 }

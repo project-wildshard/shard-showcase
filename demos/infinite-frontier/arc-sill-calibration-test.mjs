@@ -1,0 +1,13 @@
+import assert from 'node:assert/strict';
+import {buildVaultSill,sillControlNear} from './arc-vault-sill.mjs';
+import {glassCoilSeat} from './glasscoil-caldera.mjs';
+import {makeExpeditionLedger} from './frontier-expeditions.mjs';
+const a=buildVaultSill(),before=a.state();
+assert(!before.engaged&&before.phase===0);
+a.tick(7,.17);assert(!a.state().complete);
+assert(a.engage()&&!a.engage());
+for(let j=0;j<100;j++)a.tick(j*.06,.06);
+assert.deepEqual(a.state(),{engaged:true,phase:1,complete:true});
+const p=glassCoilSeat(25344,4528);assert(sillControlNear(p.x,p.z));
+const j=makeExpeditionLedger();assert(j.track('arc-sightlines')&&j.current().next.mark.id==='arc-first-sill');assert(j.complete('arc-sill-calibrated')&&j.current().complete);
+a.dispose(); console.log('The ring position eases to completion, the control point is native and the Atlas ledger accepts calibration.');

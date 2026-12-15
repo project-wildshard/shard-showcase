@@ -1,8 +1,12 @@
+import {sillMapPin} from './arc-vault-sill-site.mjs';
 import {farExpeditions} from './frontier-far-expeditions.mjs';
 import {landmarks} from './frontier-atlas-model.mjs';
 const mark=(id)=>landmarks.find(a=>a.id===id);
 export const expeditions=[
  ...farExpeditions,
+ {id:'arc-sightlines',title:'The First Arc Sightline',brief:'Land on the high survey terrace and send a calibration beam up the eastern sky.',
+  goals:[{id:'arc-sill-calibrated',name:'Align the First Arc survey rings',hint:'Land beside the slate survey circle. Step up to the base of the bronze rings and press E.',mark:sillMapPin}]},
+
  {id:'salt-road',title:'The Salt Road',brief:'Follow the hearths from the valley to a far shore.',
   goals:[
    {id:'bridgewatch-recorded',name:'Record Bridgewatch Hollow',hint:'Walk to the hearth and press E.',mark:{...mark('bridgewatch'),x:-202.1,z:-318.24}},

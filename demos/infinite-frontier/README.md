@@ -1693,3 +1693,11 @@ Canopies move across the same timebase as the rest of the world. Fixed corners s
 ```sh
 node demos/infinite-frontier/capture-arc-ashwind-cloth.mjs LOCAL_REVIEW_URL OUTPUT_DIR
 ```
+
+## Survey calibration
+
+Approach the instrument from the slate court and press E. The three actual rings turn into alignment; a signal beam appears and the Atlas journal records the completed sightline.
+
+```sh
+node demos/infinite-frontier/capture-arc-sill-calibration.mjs LOCAL_REVIEW_URL OUTPUT_DIR
+```
