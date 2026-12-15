@@ -3321,3 +3321,11 @@ The terrace beds grow curved, layered salt-tolerant leaflets with separate lacqu
 ```sh
 node demos/infinite-frontier/capture-frostglass-needle-salt-planters-native.mjs LOCAL_REVIEW_URL OUTPUT_DIR
 ```
+
+### Frostglass: the lower harbor street
+
+Eight staggered houses fill the established descent between the main shops and the quay. Recessed working fronts, slit-lit lofts, varied roof forms and a continuous slate lane give both sides of the descent a town-scale composition.
+
+```sh
+node demos/infinite-frontier/capture-frostglass-lower-harbor-native.mjs LOCAL_REVIEW_URL OUTPUT_DIR
+```
