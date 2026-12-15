@@ -2705,3 +2705,11 @@ Forest stands fill the far shore in deliberate groups, leaving the outlet and tr
 ```sh
 node demos/infinite-frontier/capture-morrowpine-tarn-woodland-native.mjs LOCAL_REVIEW_URL OUTPUT_DIR
 ```
+
+### Nacre: broken surf around the Outer Harp
+
+Surf follows the mapped shoal feet, then breaks into soft patches and short strips instead of bright bands across the channel. Darker water widens the visual separation between the islets. Physical water, shoal and travel routes are unchanged.
+
+```sh
+node demos/infinite-frontier/capture-nacre-broken-surf-native.mjs LOCAL_REVIEW_URL OUTPUT_DIR
+```

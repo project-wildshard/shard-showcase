@@ -1,4 +1,5 @@
 import {NACRE,NACRE_BAR,nacreIslets} from './nacre-sound-field.mjs';
+import {NACRE_HARP,NACRE_HARP_LEGS,NACRE_HARP_STACKS} from './nacre-outer-harp-field.mjs';
 const f=n=>n.toFixed(9),C=f(Math.cos(NACRE.yaw)),S=f(Math.sin(NACRE.yaw));
 const local=`
  vec2 delta=p.xz-vec2(${f(NACRE.x)},${f(NACRE.z)});
@@ -17,7 +18,7 @@ export const nacreWaterColours=`{
    vec2 loc=vec2(dot(xy,vec2(${f(v.c)},${f(-v.m)})),dot(xy,vec2(${f(v.m)},${f(v.c)})))/vec2(${f(v.a)},${f(v.b)});
    float direction=atan(loc.y,loc.x);
    float rr=length(loc)/(1.+.112*cos(direction*3.+${f(v.roll)})+.069*sin(direction*5.));
-   depth=min(depth,18.*(rr-1.02));
+   depth=min(depth,max(0.,24.*smoothstep(.975,1.48,rr)-.6)+max(0.,rr-1.48)*32.);
   }`).join('')}
   float t=(q.y-${f(NACRE_BAR.mainland)})/(${f(NACRE_BAR.islet-NACRE_BAR.mainland)});
   if(t>.03&&t<1.048){
@@ -27,28 +28,39 @@ export const nacreWaterColours=`{
    float bank=9.21+4.33*(1.-smoothstep(.03,.185,t))+30.*smoothstep(.798,.971,t)-6.51*trough+.83*cos(t*26.)-.0071*off*off;
    depth=mix(depth,7.-bank,line*.94);
   }
-  float surfLine=1.-smoothstep(.01,4.3,max(0.,depth));
-  float shelf=exp(-max(0.,depth)/10.3);
-  vec3 sea=mix(vec3(.009,.079,.115),vec3(.052,.314,.260),shelf*.87);
-  float lane=q.x*.044+q.y*.025+1.7*sin(q.x*.00531)-clock*1.28;
-  float curl=sin(lane+.65*sin(q.y*.092+sin(lane*.62)))*(.53+.47*sin(q.y*.124-q.x*.034));
-  float white=smoothstep(.34,.82,curl)*shelf;
-  // Wave crests approach shore along the local depth contours. The foam
-  // breaks in alternating stretches and trails behind a narrower white lip.
+  if(abs(q.x-(${f(NACRE_HARP.s)}))<245.&&abs(q.y-(${f(NACRE_HARP.v)}))<144.){
+   ${[...NACRE_HARP_LEGS,...NACRE_HARP_STACKS].map(a=>`{
+    vec2 footvec=(q-vec2(${f(NACRE_HARP.s+a.s)},${f(NACRE_HARP.v+a.v)}))*vec2(1.,1.18)/${f(a.r)};
+    float foot=length(footvec);
+    if(foot<1.18)depth=min(depth,-4.1+36.*smoothstep(.48,1.18,foot));
+   }`).join('')}
+  }
   float featureDepth=max(0.,depth);
-  float phase=.96*featureDepth+clock*1.19+.65*sin(q.x*.0069+.69)+.23*sin(q.x*.038+featureDepth*.73);
-  float foamWave=.5+.5*sin(phase);
-  float compression=1.-smoothstep(10.8,23.5,featureDepth);
-  float thread=.5+.5*sin(q.x*.31+1.43*sin(q.x*.117-featureDepth*.49)+featureDepth*.77);
-  float breakPoint=.64+.36*sin(q.x*.067+1.29*cos(q.y*.048));
-  float fracture=smoothstep(.21,.67,thread*.5+breakPoint*.50);
-  float fade=1.-smoothstep(.31,1.76,fwidth(phase));
-  float lip=smoothstep(.86,.992,foamWave)*(1.-smoothstep(4.5,20.5,featureDepth))*fracture*fade;
-  float apron=smoothstep(.64,.95,foamWave)*(1.-smoothstep(2.5,11.3,featureDepth))*(.32+.68*thread)*fade;
-  float underflow=smoothstep(.18,.77,foamWave)*.18*compression*(.48+.52*breakPoint);
-  sea*=1.-underflow;
-  sea+=vec3(.47,.61,.58)*white*.12+vec3(.39,.58,.55)*surfLine*.19+vec3(.51,.64,.58)*sun*.55;
-  sea=mix(sea,vec3(.641,.771,.731),clamp(lip*.57+apron*.24,0.,.81));
+  float surfaceAA=max(length(dFdx(q)),length(dFdy(q)));
+  float shelf=exp(-featureDepth/11.8);
+  vec3 sea=mix(vec3(.009,.076,.108),vec3(.029,.234,.198),shelf*.82);
+  vec2 p0=q*vec2(.078,.131)+vec2(clock*.08,clock*-.108);
+  // Tile-free turbulent cells break the surf across the entire vista, not just at whitecaps.
+  vec2 cell=floor(p0),g=fract(p0);g=g*g*(3.-2.*g);
+  vec4 ir=fract(sin(dot(cell,vec2(127.1,311.7))+vec4(0.,127.1,311.7,438.8))*43758.5453);
+  float drift=mix(mix(ir.x,ir.y,g.x),mix(ir.z,ir.w,g.x),g.y);
+  float puffs=.5+.5*sin(q.x*.179-q.y*.287+6.1*drift-clock*.61);
+  float waterTangle=clamp(drift*.75+puffs*.25,0.,1.);
+  float crisp=1.-smoothstep(.46,3.16,surfaceAA);
+  // Tight, short, broken lines; nothing is painted as a bright full-width stripe offshore.
+  float reach=1.-smoothstep(2.7,12.6,featureDepth);
+  float run=.76*featureDepth+clock*1.79+2.45*drift+.34*sin(q.x*.085+q.y*.119);
+  float pulse=.5+.5*sin(run);
+  float fringe=smoothstep(.51,.91,waterTangle);
+  float foam=smoothstep(.82,.997,pulse)*fringe*reach*(.39+.61*crisp);
+  float lacy=smoothstep(.39,.72,waterTangle)*smoothstep(.72,.98,pulse)*(1.-smoothstep(.4,3.8,featureDepth));
+  float seam=(1.-smoothstep(.38,1.61,featureDepth))*(.08+.14*waterTangle);
+  float swell=q.x*.063+q.y*.095+clock*-.74+1.35*drift;
+  float rip=cos(swell)*(1.-smoothstep(.35,2.05,fwidth(swell)));
+  float blueW=.5+.5*sin(q.x*.019+q.y*.014+clock*.21+drift);
+  sea*=.95+.13*blueW+.075*rip;
+  sea+=vec3(.37,.46,.43)*sun*.42;
+  sea=mix(sea,vec3(.518,.610,.555),clamp(foam*.42+lacy*.23+seam,0.,.52));
 
   // Near-water reflected ribbons remain visible between the deep-water tint and
   // the sky at grazing angles. Derivative filtering prevents horizon moiré.
@@ -60,9 +72,9 @@ export const nacreWaterColours=`{
   float textureW=sin(chop)*chopAA;
   float passingGlints=smoothstep(.66,.97,ramps)*(.54+.46*textureW);
   float vistaFade=1.-smoothstep(235.,1050.,distance(cameraPosition,surf));
-  sea*=1.+(.22*ramps+.12*textureW)*vistaFade;
+  sea*=1.+(.105*ramps+.062*textureW)*vistaFade;
   vec3 lightStrip=mix(vec3(.175,.322,.325),vec3(.382,.530,.538),sun);
-  sea=mix(sea,lightStrip,passingGlints*(.10+.20*f)*vistaFade*(.66+.34*shelf));
+  sea=mix(sea,lightStrip,passingGlints*(.06+.13*f)*vistaFade*(.66+.34*shelf));
   float reflection=clamp(f*(.61-.20*ramps*vistaFade),0.,1.);
   rgb=mix(rgb,mix(sea,vec3(.24,.42,.46),reflection),zone);
  }
