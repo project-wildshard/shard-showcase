@@ -1,3 +1,4 @@
+import {crownSeat} from './arc-crown-cirque.mjs';
 import {GLASSCOIL,glassCoilLocal} from './glasscoil-caldera.mjs';
 // The walk mesh stops at the streamed window; these sparse distance bands
 // read the same geological field out to 24 km without creating collision,
@@ -8,6 +9,7 @@ import {climate} from './frontier-climate.mjs';
 import {glassArcAxis} from './glasscoil-volcanic-arc.mjs';
 const radii=[5.5*TILE,6.25*TILE,7.4*TILE,9.1*TILE,11.4*TILE,14.3*TILE,17.8*TILE,22.3*TILE,27.4*TILE,33*TILE,41*TILE,51*TILE,64*TILE,78*TILE,94*TILE];
 const cuts=176;
+const crownCentre=crownSeat(0,0);
 const wide=[5.5,5.82,6.14,6.51,6.95,7.51,8.18,8.96,9.91,11.03,12.36,13.97,15.88,18.3,21.6,27.4,33,41,51,64,78,94].map(x=>x*TILE);
 const terra=['#687c67','#b08758','#657e67','#877b6b'].map(v=>new T.Color(v));
 const frost=new T.Color('#afc5ca'),sea=new T.Color('#527f8b'),grass=new T.Color('#657651'),slate=new T.Color('#747d82');
@@ -65,18 +67,21 @@ function edge(cx,cz,x,z){
  return tileHeight(a,b,i,j,FAR)-.07;
 }
 export function makeFrontierHorizon(){
- const root=new T.Group();root.name='Sparse same-field frontier horizon';let mesh,current='',groundMat=null,glassMode=false;
+ const root=new T.Group();root.name='Sparse same-field frontier horizon';let mesh,current='',groundMat=null,glassMode=false,crownMode=false;
  return {root,detailWith(m){groundMat=m;},update(cx,cz,enabled,mist){
   root.visible=enabled;
   if(mat.userData.uniforms)mat.userData.uniforms.horizonMist.value.copy(mist);
   if(!enabled||current===cx+':'+cz)return;
   current=cx+':'+cz;
   glassMode=!!groundMat&&Math.hypot((cx+.5)*TILE-GLASSCOIL.x,(cz+.5)*TILE-GLASSCOIL.z)<3250;
-  const levels=glassMode?wide:radii,count=glassMode?352:cuts,inner=count*4;
+  crownMode=!!groundMat&&Math.hypot((cx+.5)*TILE-crownCentre.x,(cz+.5)*TILE-crownCentre.z)<3840;
+  const detail=glassMode||crownMode;
+  const levels=detail?wide:radii,count=detail?352:cuts,inner=count*4;
   const P=[],C=[],I=[],nearEnd=15;let split=0;
   for(let ri=0;ri<levels.length;ri++)for(let j=0;j<(ri===0?inner:count);j++){
    const p=horizonRingPoint(cx,cz,ri,j,ri===0?inner:count,levels),s=farSurface(p.x,p.z);
-   const volcanic=glassMode&&Math.hypot(p.x-GLASSCOIL.x,p.z-GLASSCOIL.z)<5460;
+   const volcanic=(glassMode&&Math.hypot(p.x-GLASSCOIL.x,p.z-GLASSCOIL.z)<5460)||
+    (crownMode&&Math.hypot(p.x-crownCentre.x,p.z-crownCentre.z)<6770);
    // The enhanced perimeter has exactly two samples per far-grid
    // interval. Use the actual streamed triangles at both samples, not a
    // rounded vertex height or a vertical offset that leaves a light leak.
@@ -94,8 +99,8 @@ export function makeFrontierHorizon(){
   }
   const g=new T.BufferGeometry().setAttribute('position',new T.Float32BufferAttribute(P,3)).setAttribute('color',new T.Float32BufferAttribute(C,3)).setIndex(I);
   g.computeVertexNormals();g.computeBoundingSphere();
-  if(glassMode){g.addGroup(0,split,0);g.addGroup(split,I.length-split,1);}
+  if(detail){g.addGroup(0,split,0);g.addGroup(split,I.length-split,1);}
   if(mesh){root.remove(mesh);mesh.geometry.dispose();}
-  mesh=new T.Mesh(g,glassMode?[groundMat,mat]:mat);mesh.receiveShadow=glassMode;root.add(mesh);
- },receipt(){return {visible:root.visible&&!!mesh,outerRadius:radii.at(-1),triangles:mesh?mesh.geometry.index.count/3:0,retainedHeightSamples:horizonCache.size,calderaDetail:glassMode};}};
+  mesh=new T.Mesh(g,detail?[groundMat,mat]:mat);mesh.receiveShadow=detail;root.add(mesh);
+ },receipt(){return {visible:root.visible&&!!mesh,outerRadius:radii.at(-1),triangles:mesh?mesh.geometry.index.count/3:0,retainedHeightSamples:horizonCache.size,calderaDetail:glassMode,crownDetail:crownMode};}};
 }

@@ -1873,3 +1873,11 @@ The native player test on the Crown build at fde256d4273b332a31f62cdcc284d2fae60
 ```sh
 node demos/infinite-frontier/capture-arc-to-crown-native-flight.mjs LOCAL_REVIEW_URL OUTPUT_DIR
 ```
+
+## Crown’s distant slopes
+
+The enhanced distant bands wrap around the Crown as well as the two Glasscoil lakes. They join the real streamed triangle edges and preserve the local terrain material across the first several kilometres of the visible crater.
+
+```sh
+node demos/infinite-frontier/capture-crown-detail-airview.mjs LOCAL_REVIEW_URL OUTPUT_DIR
+```
