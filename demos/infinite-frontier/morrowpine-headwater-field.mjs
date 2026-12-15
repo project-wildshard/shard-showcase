@@ -35,6 +35,10 @@ export function morrowTarnWaterAt(x,z){
  const q=tarnLocal(x,z);
  return q&&q.rho<1.09?{y:MORROW_TARN_Y,id:MORROW_HEADWATER.id}:null;
 }
+export function morrowTarnPlantGround(x,z,y,margin=1.12){
+ const lake=morrowTarnWaterAt(x,z);
+ return !lake||y>=lake.y+margin;
+}
 export function morrowTarnEntry(){
  const a=tarnPoint(-.51,1.118),p=tarnPoint(-.66,.52);
  return {...a,yaw:Math.atan2(p.x-a.x,p.z-a.z),pitch:-.065};

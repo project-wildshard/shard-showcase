@@ -2545,3 +2545,11 @@ Eight planted stands, grounded glacial rock, open spruce foliage and warmer raki
 ```sh
 node demos/infinite-frontier/capture-morrowpine-revamp-matching-view.mjs LOCAL_REVIEW_URL OUTPUT_DIR
 ```
+
+## Dry planting at Greyglass
+
+The high tarn excludes rooted plants from its real waterline in the close canopy, the distant tree tier, and the fern floor. Water height and walking/swimming behavior are unchanged.
+
+```sh
+node demos/infinite-frontier/capture-morrowpine-tarn-dry-planting-native.mjs LOCAL_REVIEW_URL OUTPUT_DIR
+```

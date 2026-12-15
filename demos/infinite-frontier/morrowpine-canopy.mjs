@@ -1,3 +1,4 @@
+import {morrowTarnPlantGround} from './morrowpine-headwater-field.mjs';
 import {makeMorrowSpruceRGBA} from './morrowpine-spruce-needles.mjs';
 import {walkCanopyForTile,walkCanopySeparates} from './morrowpine-walk-canopy-field.mjs';
 import {headwaterTrailLocal} from './morrowpine-headwater-trail-field.mjs';
@@ -71,7 +72,7 @@ function growTreeLine(cx,cz,ground){
  for(const {a,b,x,z,age,staged} of candidateStems(cx,cz,N)){
   const q=morrowLocal(x,z),edge=Math.abs(q.v-morrowChannel(q.s))-morrowWetRadius(q.s),h0=ground(x,z),
    rough=Math.hypot(h0-ground(x+3,z),h0-ground(x,z+3))/3;
-  if(edge<9||h0<WATER+1.4||h0>249||rough>.72||Math.abs(q.v-morrowTrail(q.s))<8.9||
+  if(!morrowTarnPlantGround(x,z,h0)||edge<9||h0<WATER+1.4||h0>249||rough>.72||Math.abs(q.v-morrowTrail(q.s))<8.9||
     (!staged&&R(a,b,8)<.61-noise(q.s*.00343+16,q.v*.00388-43,SEED+84181)*.56))continue;
   if(staged)stagedStems++;
   const h=14.6+33.5*age**1.62,w=h*.175,color=new T.Color('#bfccac').multiplyScalar(.88+.23*R(a,b,12));
@@ -129,7 +130,7 @@ export function growMorrowCanopy(cx,cz,n=NEAR,lod=0,sample=null){
    road=Math.abs(c.v-morrowTrail(c.s)),y=ground(x,z),
    slope=Math.hypot(y-ground(x+4,z),y-ground(x,z+4))/4,
    forest=noise(c.s*.00343+16,c.v*.00388-43,SEED+84181);
-  if(water<7.2||road<9.4||y<=WATER+1.3||y>248||slope>.72||
+  if(!morrowTarnPlantGround(x,z,y)||water<7.2||road<9.4||y<=WATER+1.3||y>248||slope>.72||
    (!staged&&R(a,b,8)<.61-forest*.56+Math.max(0,slope-.43)*.54))continue;
   if(staged)stagedStems++;
   const h=14.3+33.7*age**1.61,base=.55+age*.94,

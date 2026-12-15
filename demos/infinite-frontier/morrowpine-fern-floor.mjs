@@ -1,3 +1,4 @@
+import {morrowTarnPlantGround} from './morrowpine-headwater-field.mjs';
 import {headwaterTrailLocal} from './morrowpine-headwater-trail-field.mjs';
 import {fallbankLocal} from './morrowpine-fallbank-field.mjs';
 import * as T from 'three';
@@ -79,7 +80,7 @@ export function morrowFernFloor(cx,cz,n=NEAR,sample=null){
   const a=cx*N+i,b=cz*N+j,x=X+(i+.13+.74*R(a,b,1))*TILE/N,z=Z+(j+.13+.74*R(a,b,2))*TILE/N;
   const q=morrowLocal(x,z),d=Math.abs(q.v-morrowChannel(q.s))-morrowWetRadius(q.s),road=Math.abs(q.v-morrowTrail(q.s)),
    bridge=morrowSpanLocal(x,z),h=ground(x,z);
-  if((fallbankLocal(x,z)?.offset??Infinity)<3.6||(headwaterTrailLocal(x,z)?.offset??Infinity)<2.5||d<6.5||road<4.9||d>440||h<WATER+1.8||Math.abs(bridge.v)<5.1&&bridge.s>-21&&bridge.s<morrowSpanLength+16)continue;
+  if(!morrowTarnPlantGround(x,z,h,.58)||(fallbankLocal(x,z)?.offset??Infinity)<3.6||(headwaterTrailLocal(x,z)?.offset??Infinity)<2.5||d<6.5||road<4.9||d>440||h<WATER+1.8||Math.abs(bridge.v)<5.1&&bridge.s>-21&&bridge.s<morrowSpanLength+16)continue;
   const slope=Math.hypot(h-ground(x+2,z),h-ground(x,z+2))/2,
    patch=noise(q.s*.0125+14,q.v*.0159-830,SEED+835),weed=R(a,b,11);
   if(slope>.57||weed<.74-.55*patch)continue;
