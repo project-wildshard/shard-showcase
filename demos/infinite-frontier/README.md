@@ -1865,3 +1865,11 @@ The first-person camera rises relative to the water plane when swimming, not rel
 ```sh
 node demos/infinite-frontier/capture-glasscoil-swim-eye.mjs LOCAL_REVIEW_URL OUTPUT_DIR
 ```
+
+## Expedition from First Arc to Crown
+
+The native player test on the Crown build at fde256d4273b332a31f62cdcc284d2fae603c3aa travelled 14,486.52 m from First Arc, crossed 71 terrain centres, descended and stowed the sail on the Crown's walking surface without changing pages.
+
+```sh
+node demos/infinite-frontier/capture-arc-to-crown-native-flight.mjs LOCAL_REVIEW_URL OUTPUT_DIR
+```
