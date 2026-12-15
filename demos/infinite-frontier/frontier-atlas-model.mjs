@@ -36,7 +36,7 @@ import {outerEntry} from './outer-entry.mjs';
 
 export const WORLD_VISIT_LIMIT=1e8;
 export const atlasSpans=[1600,4800,16000,54000,160000,420000,720000,1440000];
-export const CONTINENTAL_ATLAS_SPAN=720000;
+export const CONTINENTAL_ATLAS_SPAN=1440000;
 export const continentalLandmarks=[
  NACRE_VISTA,
  VEIL_WEST,

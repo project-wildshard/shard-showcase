@@ -2345,3 +2345,11 @@ A cairned 1.91 km route follows switchbacks from the valley toward its eastern r
 ```sh
 node demos/infinite-frontier/capture-veilbreak-upper-bench-native.mjs LOCAL_REVIEW_URL OUTPUT_DIR
 ```
+
+## The 1,440 km Continental Atlas
+
+The larger continental chart includes the outer-world provinces from default spawn. Its map still samples the live terrain field and selects a waypoint without moving the player; the 720 km intermediate zoom remains available.
+
+```sh
+node demos/infinite-frontier/capture-frontier-continental-map.mjs LOCAL_REVIEW_URL OUTPUT_DIR
+```

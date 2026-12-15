@@ -1,3 +1,4 @@
+import {CONTINENTAL_ATLAS_SPAN} from './frontier-atlas-model.mjs';
 import assert from 'node:assert/strict';
 import {chromium} from 'playwright';
 import {mkdir,writeFile} from 'node:fs/promises';
@@ -34,7 +35,7 @@ try{
  }
  await p.keyboard.press('m');
  await p.locator('#atlas-continental').click();
- await p.waitForFunction(()=>{const f=window.frontierState().atlas;return f.open&&f.ready&&f.span===720000;},{},{timeout:180000});
+ await p.waitForFunction(span=>{const f=window.frontierState().atlas;return f.open&&f.ready&&f.span===span;},CONTINENTAL_ATLAS_SPAN,{timeout:180000});
  // Atlas landmark list is refreshed alongside the worker. Activate its
  // existing button atomically rather than retaining a stale element handle.
  const picked=await p.evaluate(()=>{
