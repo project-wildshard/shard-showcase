@@ -3049,3 +3049,11 @@ A single asymmetrical 224 m stone arch gives the inlet a recognizable skyline. T
 ```sh
 node demos/infinite-frontier/capture-frostglass-lantern-arch-native.mjs LOCAL_REVIEW_URL OUTPUT_DIR
 ```
+
+### Frostglass: salt cedar on the Coldwater approach
+
+Wind-trained cedars frame the existing approach. Their crooked trunks, swept branches and layered needles are physical Three.js geometry in two draw calls, rooted in dry terrain and clear of the graded route.
+
+```sh
+node demos/infinite-frontier/capture-frostglass-cedar-bank-native.mjs LOCAL_REVIEW_URL OUTPUT_DIR
+```
