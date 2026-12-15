@@ -56,6 +56,19 @@ function redMassif(s,w,h,N){
 }
 export const EMBER_CHALK_REACH=Object.freeze({s:9100,v:580,bench:102});
 export const chalkBench=s=>emberAxis(s)+EMBER_CHALK_REACH.v+28*Math.sin((s-9100)*.0036)+11*Math.sin((s-9100)*.011);
+export const gypsumNorth=8870,gypsumSouth=4260;
+export const gypsumRouteV=s=>blend(emberRimV(s),chalkBench(s),sm(4260,8870,s))+sm(4680,5150,s)*(1-sm(8200,8700,s))*(23*Math.sin(s*.00321)+11*Math.sin(s*.0079));
+export const gypsumRouteSeat=s=>emberSeat(s,gypsumRouteV(s));
+const gypsumProfile=[[4260,emberTrailY(4260)],[4560,emberTrailY(4560)],[4860,111],[5300,118],[5810,117],[6280,105],[6550,96],[6850,89],[7130,73],[7400,76],[7740,108],[8010,116],[8250,109],[8540,97],[8770,96.25],[8870,97.21]];
+function gypsumTrail(s,v,y){
+ if(s<gypsumSouth||s>gypsumNorth)return y;
+ const d=Math.abs(v-gypsumRouteV(s));if(d>56)return y;
+ const end=(s<4500?sm(4260,4500,s):1)*(1-sm(8780,8870,s));
+ let i=1;while(i<gypsumProfile.length-1&&s>gypsumProfile[i][0])i++;
+ const [a,h0]=gypsumProfile[i-1],[b,h1]=gypsumProfile[i];
+ const h=blend(h0,h1,sm(a,b,s))+.09*Math.cos(d*.52);
+ return blend(y,h,(1-sm(5.2,56,d))*end);
+}
 function chalkReach(s,v,h,N){
  const u=s-EMBER_CHALK_REACH.s,w=v-emberAxis(s);
  if(Math.abs(u)>1880||w<322||w>1680)return h;
@@ -96,6 +109,7 @@ export function emberBraidHeight(x,z,bed,N){
  const vTrail=Math.abs(v-emberRimV(s));
  const tread=(1-sm(4.4,35,vTrail))*sm(-5250,-4600,s)*(1-sm(4410,4820,s));
  h=blend(h,emberTrailY(s),tread);
+ h=gypsumTrail(s,v,h);
  const d=emberDescentAt(s,v);
  if(d)h=blend(h,d.y,1-sm(4.,31.,d.dist));
  const towpath=emberTowAt(s,v);

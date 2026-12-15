@@ -2897,3 +2897,11 @@ Both the textured inner horizon and the cheaper outer rings now share the same a
 ```sh
 node demos/infinite-frontier/capture-emberbraid-exact-channel-seams-native.mjs LOCAL_REVIEW_URL OUTPUT_DIR
 ```
+
+### Emberbraid: the Gypsum Saddle foot trail
+
+Rim and chalk shelf now connect on foot, not only through the air. The Atlas traces the 4.78 km track through a 73 m saddle and into the chalk bench, with both joins physically continuous. The inland trail stays above the wet river bed. The native reviewer can also start on the upper leg (pass `north` after the output directory) to validate the final approach and chalk-shelf arrival separately.
+
+```sh
+node demos/infinite-frontier/capture-emberbraid-gypsum-saddle-native.mjs LOCAL_REVIEW_URL OUTPUT_DIR
+```

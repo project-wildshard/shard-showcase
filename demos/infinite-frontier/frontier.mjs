@@ -1,3 +1,4 @@
+import {gypsumRouteSeat,gypsumSouth} from './emberbraid-fan-field.mjs';
 import {buildChalkWindow,chalkWindowNear,chalkWindowReviewEntry} from './emberbraid-chalk-window.mjs';
 import {emberHoistNear,buildEmberHoist} from './emberbraid-quarry-hoist.mjs';
 import {emberTalusNear,buildEmberTalus} from './emberbraid-quarry-talus.mjs';
@@ -298,6 +299,7 @@ const wayfarer=createWayfarerArches();liveWorld.add(wayfarer.mesh);
 const outpost=createBridgewatchOutpost();liveWorld.add(outpost.root);
 let blackglassSignal;
 const horizonField=makeFrontierHorizon();liveWorld.add(horizonField.root);
+const gypsumSaddleReviewEntry=(s=gypsumSouth-9)=>{const a=gypsumRouteSeat(s),b=gypsumRouteSeat(s+33);return {...a,yaw:Math.atan2(b.x-a.x,b.z-a.z),pitch:-.04};};
 let chalkWindow,emberHoist,emberTalus,emberRustspan,emberGauge,emberBankLife,staveFishery,staveStrata,nacreOuterHarp,ridgeRest,nacreRoadTravellers,nacreFairwayBuoys,nacreCoastSkiff,nacreLanding,nacreSaltMarket,tarnSurveyor,morrowTrailRocks,headwaterTrail,morrowTarn,fallbank,morrowMist,morrowFalls,morrowBridge,nacreGannets,nacreLantern,veilClimb,nacreGrotto,veilArch,skiff,pier,rookery,astrarium,cairnWatch,reedFlock,iceCave,highfoldStorm,coralGarden,springCourt,oryxHerd,surveyor,threadbridge,rainwoodMarks,skyReach,thermalGully,fieldSite,caravan,siltWheel,cypressGrove,canopyWalk,migration,marketExchange,roadMarkers,packTrain,marketBotany,russetCliffTrail,russetSurveyCourt,stillreedCauseway,stillreedVegetation,stillreedBirds,stillreedSignalTower,cinderPrisms,cinderTrail,cinderVapour,cinderFaultArch,cinderKilnQuarter,skyrimeSeracs,skyrimeTrail,skyrimeFlurries,skyrimeRefuge,skyrimeFirGrove,stillreedBank,ivoryRim,ivoryRimProgress,ivoryObservatory,saltglassPier,saltglassLanding,saltglassBoat,saltglassMangrove,eastSpitBeacon,saltglassDunePalms,saltglassAnchoredCutter,eastSpitArcades,fernreachWhitewater,fernreachCedarBanks,fernreachStonebridge,fernreachSedges,fernreachClimb,glassCoilOrganCliffs,cinderway,arcWindGate,ashwindStation,saddlePlants,arcSurveySill,glassShoreBeacons,glassReedBanks,crownRimTrail,crownFaultOrgan,crownFescue,crownSteamField,cloudrootCanopy,cloudStonebrook,cloudBridge,cloudFernBanks,cloudMill,cloudPostRoad,cloudSedge,cloudFallsWay,cloudFallstone,kestrelRunnel,kestrelJunipers,kestrelWaystone,kestrelTalus,kestrelRoad,opalLakes,opalSinter,opalRimPath,opalSpillways,opalGauges,opalCypress,opalPier,opalIbises,opalPunt,opalReedBeds;
 let takingSurvey=false,stillreedRelaySaved=false;
 try{stillreedRelaySaved=localStorage.getItem('wildshard-stillreed-relay')==='lit';}catch{}
@@ -620,6 +622,8 @@ const expeditions={
  'opal-reed-pier':mode==='opal-reed-pier'?opalPierEntry():null,
  'opal-gauge':mode==='opal-gauge'?opalGaugeEntry():null,
  'veilbreak-rain-window':mode==='veilbreak-rain-window'?openRainWindow():null,
+ 'emberbraid-gypsum-north-review':mode==='emberbraid-gypsum-north-review'?gypsumSaddleReviewEntry(7590):null,
+ 'emberbraid-gypsum-saddle':mode==='emberbraid-gypsum-saddle'?gypsumSaddleReviewEntry():null,
  'emberbraid-chalk-window':mode==='emberbraid-chalk-window'?chalkWindowReviewEntry():null,
  'emberbraid-quarry-flight':mode==='emberbraid-quarry-flight'?emberQuarryFlightEntry():null,
  'emberbraid-quarry-scout':mode==='emberbraid-quarry-scout'?emberQuarryScoutEntry():null,
