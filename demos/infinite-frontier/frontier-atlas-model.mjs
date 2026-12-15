@@ -1,3 +1,4 @@
+import {NACRE_LANTERN} from './nacre-lantern-field.mjs';
 import {VEIL_CLIMB_START,VEIL_CLIMB_END} from './veilbreak-climb-field.mjs';
 import {NACRE_GROTTO} from './nacre-grotto-field.mjs';
 import {NACRE_VISTA,NACRE_HEAD,NACRE_BAR_ENTRY,NACRE_BAR_END} from './nacre-sound-field.mjs';
@@ -51,6 +52,7 @@ export const continentalLandmarks=[
 export const landmarks=[
  ...continentalLandmarks,
  NACRE_HEAD,
+ NACRE_LANTERN,
  NACRE_BAR_ENTRY,
  NACRE_BAR_END,
  NACRE_GROTTO,

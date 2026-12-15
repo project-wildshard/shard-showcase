@@ -2361,3 +2361,11 @@ A shingle bar leaves the mainland, dips below the tide through a swimmable chann
 ```sh
 node demos/infinite-frontier/capture-nacre-narrows-native.mjs LOCAL_REVIEW_URL OUTPUT_DIR
 ```
+
+## Pearl Lantern
+
+A curved limestone beacon and bronze lens cage stand above the tidal channel. The door is an actual opening with collision on the stone walls. Walk up from the shore and press E within reach to light it and record the discovery.
+
+```sh
+node demos/infinite-frontier/capture-nacre-pearl-lantern.mjs LOCAL_REVIEW_URL OUTPUT_DIR
+```

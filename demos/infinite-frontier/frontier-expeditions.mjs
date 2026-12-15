@@ -5,6 +5,9 @@ import {landmarks} from './frontier-atlas-model.mjs';
 const mark=(id)=>landmarks.find(a=>a.id===id);
 export const expeditions=[
  ...farExpeditions,
+ {id:'nacre-keeper',title:'The Pearl Light',brief:'Walk up to the Pearl Lantern on Nacre’s coast and light its bronze lens.',
+  goals:[{id:'nacre-pearl-lantern-lit',name:'Light the Pearl Lantern',hint:'Approach the arched opening on foot and press E next to the entrance.',mark:mark('nacre-pearl-lantern')}]},
+
  {id:'nacre-pearl-narrows',title:'Across the Pearl Narrows',
   brief:'Follow a shingle bar out of Nacre, swim the channel, then walk onto Shell Islet.',
   goals:[{id:'nacre-shell-islet-landing',name:'Make landfall on Shell Islet',
