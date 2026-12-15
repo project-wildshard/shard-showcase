@@ -2401,3 +2401,11 @@ Six resident flocks bank over the shore and plunge to feed over the water. White
 ```sh
 node demos/infinite-frontier/capture-nacre-gannets-native.mjs LOCAL_REVIEW_URL OUTPUT_DIR
 ```
+
+## Full Ladder review
+
+Walk the entire cairned route from valley to Skyledge using the same ordinary controls as a player. The native review checks position continuity, road clearance and elevation gain throughout the ascent.
+
+```sh
+node demos/infinite-frontier/capture-veilbreak-full-ladder-native.mjs LOCAL_REVIEW_URL OUTPUT_DIR
+```
