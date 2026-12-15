@@ -1,3 +1,4 @@
+import {NACRE_GROTTO} from './nacre-grotto-field.mjs';
 import {NACRE_VISTA,NACRE_HEAD} from './nacre-sound-field.mjs';
 import {VEIL_WEST,VEIL_GATE,VEIL_STONE_WINDOW} from './veilbreak-field.mjs';
 import {OPAL_REED_PIER} from './opal-reed-pier-field.mjs';
@@ -49,6 +50,7 @@ export const continentalLandmarks=[
 export const landmarks=[
  ...continentalLandmarks,
  NACRE_HEAD,
+ NACRE_GROTTO,
  VEIL_GATE,
  VEIL_STONE_WINDOW,
  KESTREL_RIM,

@@ -2329,3 +2329,11 @@ A new outer-world sound consists of eight limestone islets, tidal shallows, grad
 ```sh
 node demos/infinite-frontier/capture-nacre-sound-native.mjs LOCAL_REVIEW_URL OUTPUT_DIR
 ```
+
+## Pearl Grotto
+
+A smooth implicit limestone surface encloses a winding, walk-through sea cave just off the Nacre coast road. The rendered shell and collision both use the same procedural volume. The native review enters from daylight, passes the inner chamber, and leaves by the far mouth without teleporting.
+
+```sh
+node demos/infinite-frontier/capture-nacre-grotto-native.mjs LOCAL_REVIEW_URL OUTPUT_DIR
+```
