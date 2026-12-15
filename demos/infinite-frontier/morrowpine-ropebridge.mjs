@@ -26,7 +26,7 @@ export function morrowBridgeClear(state,x,z){
 }
 export function buildMorrowBridge(){
  const root=new T.Group();root.position.set(O.x,0,O.z);root.name='Morrowpine · Rainsong Bridge';
- const V=[],C=[],F=[],wires=[];
+ const V=[],C=[],F=[];
  function put(P,s,v,y){const q=morrowSpanSeat(s,v);P.push(q.x-O.x,y,q.z-O.z);}
  function face(a,b,c,d,ink){const n=V.length/3;for(const p of [a,b,c,d]){put(V,...p);C.push(...ink.toArray());}F.push(n,n+1,n+2,n,n+2,n+3);}
  function beam(s,v,base,halfA,halfB,top,id){
@@ -45,13 +45,38 @@ export function buildMorrowBridge(){
   const q=s/L;
   return morrowBridgeY(s)+ (2.85-1.17*Math.sin(Math.PI*q))-low;
  };
+ const bands=[new T.Color('#64523d'),new T.Color('#7e694b'),new T.Color('#8d7959')];
+ let ropeFaces=0;
+ function strand(a,b,r,id){
+  const ds=b[0]-a[0],dv=b[1]-a[1],dy=b[2]-a[2],ln=Math.hypot(ds,dv,dy);
+  if(ln<.02)return;
+  const d=new T.Vector3(ds,dv,dy).multiplyScalar(1/ln),u=d.clone().cross(Math.abs(d.z)>.92?new T.Vector3(1,0,0):new T.Vector3(0,0,1)).normalize(),w=d.clone().cross(u);
+  const K=7;
+  // Tie each span to the same world-space frame so adjacent sections share orientation.
+  const ring=(v,n)=>{
+   const f=n*Math.PI*2/K+w.lengthSq()*.13;
+   return [v[0]+r*(u.x*Math.cos(f)+w.x*Math.sin(f)),v[1]+r*(u.y*Math.cos(f)+w.y*Math.sin(f)),v[2]+r*(u.z*Math.cos(f)+w.z*Math.sin(f))];
+  };
+  for(let i=0;i<K;i++){
+   const colour=bands[i%bands.length].clone().multiplyScalar(.87+.17*R(id,i));
+   face(ring(a,i),ring(a,i+1),ring(b,i+1),ring(b,i),colour);ropeFaces++;
+  }
+ }
  for(const k of [-1,1]){
-  for(let s=0;s<=L;s+=3.1){
-   const next=Math.min(L,s+3.1);
-   const z=k*(edge(s)-.095),w=k*(edge(next)-.095);
-   for(const h of [0,.61,1.08]){put(wires,s,z,cable(s,h));put(wires,next,w,cable(next,h));}
-   if(s>2.8&&s<L-2.8){
-    put(wires,s,z,cable(s));put(wires,s,z,morrowBridgeY(s)-.16);stays++;
+  const guide=s=>k*(edge(s)-.095);
+  const point=(s,h)=>[s,guide(s),cable(s,h)];
+  for(let s=0;s<L;s+=2.15){
+   const next=Math.min(L,s+2.15);
+   for(const h of [0,.61,1.08])strand(point(s,h),point(next,h),h===0?.058:.034,Math.floor(s)*3+Math.floor(h*20));
+  }
+  for(let s=3.1;s<L-2.8;s+=3.1){
+   strand(point(s,0),[s,guide(s),morrowBridgeY(s)-.16],.029,Math.floor(s)*11);stays++;
+   for(const h of [0,.61,1.08]){
+    const [x,v,y]=point(s,h);
+    for(let turn=0;turn<3;turn++){
+     const major=h===0?.071:.045,th=turn*2*Math.PI/3,th2=(turn+1)*2*Math.PI/3;
+     strand([x-.06+turn*.027,v+major*Math.cos(th),y+major*Math.sin(th)],[x-.033+turn*.027,v+major*Math.cos(th2),y+major*Math.sin(th2)],.019,turn+Math.floor(x));
+    }
    }
   }
   for(const s of [1.35,5.86,L-5.86,L-1.35]){
@@ -76,7 +101,5 @@ export function buildMorrowBridge(){
   `);
  };
  const wood=new T.Mesh(deck,matt);wood.receiveShadow=true;root.add(wood);
- const wire=new T.BufferGeometry().setAttribute('position',new T.Float32BufferAttribute(wires,3)),mat=new T.LineBasicMaterial({color:Reeds[1]});
- const strands=new T.LineSegments(wire,mat);root.add(strands);
- return {root,receipt:{span:L,planks,risers,ropeStays:stays},dispose(){deck.dispose();matt.dispose();wire.dispose();mat.dispose();}};
+ return {root,receipt:{span:L,planks,risers,ropeStays:stays,ropeFaces},dispose(){deck.dispose();matt.dispose();}};
 }

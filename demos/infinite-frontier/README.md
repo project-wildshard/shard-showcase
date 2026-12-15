@@ -2489,3 +2489,11 @@ Fine stones, curled litter and wetter mud follow the same river gradient as the 
 ```sh
 node demos/infinite-frontier/capture-morrowpine-leaf-litter-native.mjs LOCAL_REVIEW_URL OUTPUT_DIR
 ```
+
+## Rainsong cables
+
+Volumetric main cables, hangers, handrails and lashings sit against the same walkable deck. Their silhouette reads at crossing distance rather than relying on single-pixel lines.
+
+```sh
+node demos/infinite-frontier/capture-rainsong-woven-cables-native.mjs LOCAL_REVIEW_URL OUTPUT_DIR
+```
