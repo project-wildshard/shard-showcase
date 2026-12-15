@@ -2761,3 +2761,11 @@ A low local sun, copper light and blue haze reveal the dock timbers and limeston
 ```sh
 node demos/infinite-frontier/capture-nacre-stavehaven-west-light-native.mjs LOCAL_REVIEW_URL OUTPUT_DIR
 ```
+
+### Outer Nacre: continuous sea to the horizon
+
+The dense distance mesh joins the streamed shore at shared samples and keeps the actual bed below the water. One larger sea surface extends beyond the square walking window while outside regions keep the original render budget.
+
+```sh
+node demos/infinite-frontier/capture-nacre-joined-ocean-native.mjs LOCAL_REVIEW_URL OUTPUT_DIR
+```

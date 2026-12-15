@@ -1,3 +1,4 @@
+import {NACRE,nacreZone} from './nacre-sound-field.mjs';
 import {isKestrelGates,kestrelSeat} from './kestrel-gates.mjs';
 import {cloudRootSeat,cloudRootShelter} from './cloudroot-vale.mjs';
 import {crownSeat} from './arc-crown-cirque.mjs';
@@ -78,7 +79,7 @@ function edge(cx,cz,x,z){
  return tileHeight(a,b,i,j,FAR)-.07;
 }
 export function makeFrontierHorizon(){
- const root=new T.Group();root.name='Sparse same-field frontier horizon';let mesh,current='',groundMat=null,glassMode=false,crownMode=false,cloudMode=false,kestrelMode=false;
+ const root=new T.Group();root.name='Sparse same-field frontier horizon';let mesh,current='',groundMat=null,glassMode=false,crownMode=false,cloudMode=false,kestrelMode=false,nacreMode=false;
  return {root,detailWith(m){groundMat=m;},update(cx,cz,enabled,mist){
   root.visible=enabled;
   if(mat.userData.uniforms)mat.userData.uniforms.horizonMist.value.copy(mist);
@@ -88,7 +89,8 @@ export function makeFrontierHorizon(){
   crownMode=!!groundMat&&Math.hypot((cx+.5)*TILE-crownCentre.x,(cz+.5)*TILE-crownCentre.z)<3840;
   cloudMode=!!groundMat&&Math.hypot((cx+.5)*TILE-cloudCentre.x,(cz+.5)*TILE-cloudCentre.z)<4530;
   kestrelMode=!!groundMat&&Math.hypot((cx+.5)*TILE-kestrelCentre.x,(cz+.5)*TILE-kestrelCentre.z)<4640;
-  const detail=glassMode||crownMode||cloudMode||kestrelMode;
+  nacreMode=!!groundMat&&nacreZone((cx+.5)*TILE,(cz+.5)*TILE)>.48;
+  const detail=glassMode||crownMode||cloudMode||kestrelMode||nacreMode;
   const levels=detail?wide:radii,count=detail?352:cuts,inner=count*4;
   const P=[],C=[],I=[],nearEnd=15;let split=0;
   for(let ri=0;ri<levels.length;ri++)for(let j=0;j<(ri===0?inner:count);j++){
@@ -96,7 +98,8 @@ export function makeFrontierHorizon(){
    const volcanic=(glassMode&&Math.hypot(p.x-GLASSCOIL.x,p.z-GLASSCOIL.z)<5460)||
     (crownMode&&Math.hypot(p.x-crownCentre.x,p.z-crownCentre.z)<6770)||
     (cloudMode&&Math.hypot(p.x-cloudCentre.x,p.z-cloudCentre.z)<7350)||
-    (kestrelMode&&Math.hypot(p.x-kestrelCentre.x,p.z-kestrelCentre.z)<7120);
+    (kestrelMode&&Math.hypot(p.x-kestrelCentre.x,p.z-kestrelCentre.z)<7120)||
+    (nacreMode&&Math.hypot(p.x-NACRE.x,p.z-NACRE.z)<11200);
    // The enhanced perimeter has exactly two samples per far-grid
    // interval. Use the actual streamed triangles at both samples, not a
    // rounded vertex height or a vertical offset that leaves a light leak.
@@ -117,5 +120,5 @@ export function makeFrontierHorizon(){
   if(detail){g.addGroup(0,split,0);g.addGroup(split,I.length-split,1);}
   if(mesh){root.remove(mesh);mesh.geometry.dispose();}
   mesh=new T.Mesh(g,detail?[groundMat,mat]:mat);mesh.receiveShadow=detail;root.add(mesh);
- },receipt(){return {visible:root.visible&&!!mesh,outerRadius:radii.at(-1),triangles:mesh?mesh.geometry.index.count/3:0,retainedHeightSamples:horizonCache.size,calderaDetail:glassMode,crownDetail:crownMode,cloudDetail:cloudMode,kestrelDetail:kestrelMode};}};
+ },receipt(){return {visible:root.visible&&!!mesh,outerRadius:radii.at(-1),triangles:mesh?mesh.geometry.index.count/3:0,retainedHeightSamples:horizonCache.size,calderaDetail:glassMode,crownDetail:crownMode,cloudDetail:cloudMode,kestrelDetail:kestrelMode,nacreDetail:nacreMode};}};
 }
