@@ -3393,3 +3393,11 @@ Between the cedar grove and exposed cliff, the material now blends warm heather,
 ```sh
 node demos/infinite-frontier/capture-frostglass-foothill-cover-native.mjs LOCAL_REVIEW_URL OUTPUT_DIR
 ```
+
+### Frostglass: working harbor frontage
+
+Six off-lane staging bays give the lower harbor a working rhythm. Woven baskets, coiled ropes, and wooden carts sit clear of the street and respect on-foot clearance.
+
+```sh
+node demos/infinite-frontier/capture-frostglass-lower-harbor-loading-native.mjs LOCAL_REVIEW_URL OUTPUT_DIR
+```
