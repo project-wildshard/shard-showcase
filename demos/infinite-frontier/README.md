@@ -1765,3 +1765,13 @@ The native release review renders the PBR finish and checks there are no WebGL e
 ```sh
 node demos/infinite-frontier/capture-native-local-w872.mjs LOCAL_REVIEW_URL OUTPUT_DIR
 ```
+
+## Crown Cirque
+
+East of the First Arc survey ridge, the next volcano is a broken amphitheatre rather than another dome. The Atlas and walking surface share the same sculpted rim, deep floor and breached shoulder. It remains within the sail envelope from the western survey ridge.
+
+Native verification covers walking into the cirque shoulder with the new terrain and region active. A separate deterministic simulator checks the sail envelope east from the First Arc.
+
+```sh
+node demos/infinite-frontier/capture-native-local-w873.mjs LOCAL_REVIEW_URL OUTPUT_DIR
+```

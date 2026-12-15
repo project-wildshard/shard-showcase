@@ -1,3 +1,4 @@
+import {crownLocal,crownReviewSeat} from './arc-crown-cirque.mjs';
 import {makeFrontierSoundscape} from './frontier-soundscape.mjs';
 import {buildGlassReedBanks,glassReedBankNear,glassReedBankReviewSeat} from './glasscoil-reed-banks.mjs';
 import {buildGlassShoreBeacons,glassShoreNear} from './glasscoil-shore-beacons.mjs';
@@ -488,6 +489,7 @@ const expeditions={
  'glasscoil-east-arc':mode==='glasscoil-east-arc'?glassArcReviewSeat():null,
  'cinderway':mode==='cinderway'?cinderwayEntry():null,
  'arc-windgate':mode==='arc-windgate'?windGateSeat():null,
+ 'arc-crown-cirque':mode==='arc-crown-cirque'?crownReviewSeat():null,
  'arc-ashwind':mode==='arc-ashwind'?ashwindRouteSeat():null,
  'arc-survey-sill':mode==='arc-survey-sill'?sillReviewSeat():null,
  'glasscoil-shelf-water':mode==='glasscoil-shelf-water'?glassCoilWetStart:null,
@@ -1549,6 +1551,7 @@ function updateWaterMirror(){
 function worldPlaceName(x,z){
  const p=glassCoilLocal(x,z);
  if(Math.hypot(p.u,p.v)<3600)return 'Glasscoil Caldera';
+ if(crownLocal(p.u,p.v).r<1.55)return 'Crown Cirque';
  if(p.u>7400&&p.u<69400&&Math.abs(p.v-glassArcAxis(p.u))<18500)return 'Eastern Volcanic Arc';
  const f=fernLocal(x,z);
  if(Math.abs(f.u)<2650&&Math.abs(f.v)<2750)return 'Fernreach';

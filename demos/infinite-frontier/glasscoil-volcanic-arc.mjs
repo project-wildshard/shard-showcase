@@ -1,3 +1,4 @@
+import {crownCirqueHeight} from './arc-crown-cirque.mjs';
 import {saddleButtresses} from './arc-saddle-buttresses.mjs';
 import {cinderwayBed} from './arc-cinderway.mjs';
 import {glassCoilLocal,glassCoilSeat} from './glasscoil-caldera.mjs';
@@ -31,7 +32,7 @@ export function glassArcHeight(x,z,original,N){
  const split=(51+133*echelon+34*strength)*flank*(.58+.42*Math.sin(u/5910)**2);
  const cut=59*gullies*(.41+.59*main);
  const terraced=22*(.5+.5*Math.sin(v*.0018+u*.00098+3.4*strength))*flank;
- return cinderwayBed(u,v,mix(original,base+summit+split-cut+terraced,reach*shoulder)+saddleButtresses(u,v,N));
+ return cinderwayBed(u,v,crownCirqueHeight(u,v,mix(original,base+summit+split-cut+terraced,reach*shoulder)+saddleButtresses(u,v,N),N));
 }
 export function glassArcReviewSeat(){
  const u=17200,v=glassArcAxis(u)+7400,a=glassCoilSeat(u,v),q=glassCoilSeat(u+350,v-100);

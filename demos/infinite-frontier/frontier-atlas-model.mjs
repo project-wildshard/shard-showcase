@@ -1,3 +1,4 @@
+import {crownLandmark} from './arc-crown-cirque.mjs';
 import {arcRoadLandmarks} from './frontier-graded-routes.mjs';
 import {sillMapPin} from './arc-vault-sill-site.mjs';
 import {GLASSCOIL,glassCoilReviewSeat} from './glasscoil-caldera.mjs';
@@ -33,6 +34,7 @@ export const landmarks=[
  ...continentalLandmarks,
  ...arcRoadLandmarks,
  sillMapPin,
+ crownLandmark,
  {id:'wayfarer',name:'Wayfarer Arches',x:-40,z:-360},
  {id:'bridgewatch',name:'Bridgewatch Hollow',x:-208,z:-320},
  {id:'rainwood',name:'Rainwood Cascades',x:214,z:3270},
