@@ -2961,3 +2961,11 @@ Asymmetrical pines establish a wind direction and eye-level scale in the fault. 
 ```sh
 node demos/infinite-frontier/capture-thunderglass-wind-pines-native.mjs LOCAL_REVIEW_URL OUTPUT_DIR
 ```
+
+### Thunderglass: Faultspan
+
+A 67 m timber-decked bridge crosses the lower rift continuation, supported by two stone arches with rooted piers. Walk from the Blue Fault descent across the deck and onto the far bank. The Atlas marks the same physical span.
+
+```sh
+node demos/infinite-frontier/capture-thunderglass-blue-span-native.mjs LOCAL_REVIEW_URL OUTPUT_DIR
+```

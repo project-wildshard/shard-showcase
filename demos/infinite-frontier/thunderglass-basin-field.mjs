@@ -17,6 +17,39 @@ export const BLUE_FAULT_START=290,BLUE_FAULT_END=1850;
 export const blueFaultV=s=>mix(thunderBench(s),thunderLine(s)-46+23*Math.sin((s-1037)*.0062),sm(350,1380,s));
 export const blueFaultY=s=>mix(thunderTrackY(s),48+3.6*Math.sin((s-1340)*.0042),sm(405,1540,s));
 export const blueFaultSeat=s=>thunderSeat(s,blueFaultV(s));
+export const BLUE_SPAN=Object.freeze({s:1942,v:blueFaultV(1942),deck:50.18,half:33.5});
+export const blueSpanVein=v=>BLUE_SPAN.s+13*Math.sin((v-BLUE_SPAN.v)*.0146)+9*Math.sin((v-BLUE_SPAN.v)*.0285);
+export const blueSpanSeat=(a,b=0)=>thunderSeat(BLUE_SPAN.s+a,BLUE_SPAN.v+b);
+export const BLUE_SPAN_MARK={id:'thunderglass-blue-span',name:'Thunderglass · Faultspan',...blueSpanSeat(0),tint:'#8aabb0'};
+export const blueSpanEntry=()=>{const a=blueFaultSeat(1857),b=blueFaultSeat(1902);return {...a,yaw:Math.atan2(b.x-a.x,b.z-a.z),pitch:-.05};};
+export function blueSpanLocal(x,z){const p=thunderLocal(x,z);return {u:p.s-BLUE_SPAN.s,w:p.v-BLUE_SPAN.v};}
+export function blueSpanFloor(x,z,bed,current){
+ const a=blueSpanLocal(x,z);
+ return Math.abs(a.u)<BLUE_SPAN.half&&Math.abs(a.w)<3.50&&current>=BLUE_SPAN.deck-1.25?Math.max(bed,BLUE_SPAN.deck):bed;
+}
+export function blueSpanClear(state,x,z){
+ if(state.y<BLUE_SPAN.deck-.40||state.y>BLUE_SPAN.deck+1.14)return true;
+ if(Math.hypot(x-BLUE_SPAN_MARK.x,z-BLUE_SPAN_MARK.z)>54)return true;
+ const a=blueSpanLocal(state.x,state.z),b=blueSpanLocal(x,z);
+ if(Math.abs(a.u)<BLUE_SPAN.half-1.3&&Math.abs(a.w)<3.75&&Math.abs(b.u)<BLUE_SPAN.half-1.1&&Math.abs(b.w)>3.26)return false;
+ return true;
+}
+export const blueSpanNear=(x,z)=>Math.hypot(x-BLUE_SPAN_MARK.x,z-BLUE_SPAN_MARK.z)<555;
+function cutBlueSpan(s,v,y){
+ if(s<1780||s>2260||Math.abs(v-BLUE_SPAN.v)>420)return y;
+ const w=v-BLUE_SPAN.v,o=s-blueSpanVein(v),d=Math.abs(o),ax=Math.abs(w);
+ const pit=(1-sm(280.,420.,ax))*(1-sm(14+3*Math.sin(w*.059),34+5*Math.cos(w*.081),d));
+ const texture=2.35*Math.sin(w*.091+o*.17)*Math.sin(o*.047-w*.10);
+ const bottom=y-22-7.1*Math.cos(w*.008)**2+texture;
+ y=mix(y,bottom,pit);
+ const west=(1-sm(2.3,17.,Math.abs(v- BLUE_SPAN.v+(1-sm(1850.,1909.,s))*(BLUE_SPAN.v-blueFaultV(s)))))*sm(1849,1881,s)*(1-sm(1907,1915,s));
+ const east=(1-sm(3.45,18.,Math.abs(w-11*sm(1963,2162,s))))*sm(1970,1983,s)*(1-sm(2102,2180,s));
+ y=mix(y,BLUE_SPAN.deck-.08,west);
+ y=mix(y,BLUE_SPAN.deck-.10-8.9*sm(1980,2176,s),east);
+ const edge=Math.abs(s-BLUE_SPAN.s),bearing=(1-sm(4.4,16,Math.abs(w)))*sm(25.2,31.2,edge)*(1-sm(42.7,55.4,edge));
+ return mix(y,BLUE_SPAN.deck-.115,bearing);
+}
+
 export const BLUE_FAULT_MARK={id:'thunderglass-blue-fault',name:'Thunderglass · Blue Fault',...blueFaultSeat(1720),tint:'#8c9ca5'};
 export const blueFaultEntry=()=>{const a=blueFaultSeat(265),b=blueFaultSeat(302);return {...a,yaw:Math.atan2(b.x-a.x,b.z-a.z),pitch:-.07};};
 function setBlueFault(s,v,y,N){
@@ -71,6 +104,7 @@ export function thunderHeight(x,z,bed,N){
  const tread=(1-sm(13.4,59,Math.abs(v-thunderBench(s))))*sm(-1620,-1310,s)*(1-sm(760,1040,s));
  y=mix(y,thunderTrackY(s),tread);
  y=setBlueFault(s,v,y,N);
+ y=cutBlueSpan(s,v,y);
  return mix(bed,y,edge);
 }
 const across=(a,b)=>1.7*a-1.1*b;
