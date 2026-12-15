@@ -3345,3 +3345,11 @@ Break up the smooth rock shader with bedding, fractures and lichen. Keep the cli
 ```sh
 node demos/infinite-frontier/capture-frostglass-needle-shale-native.mjs LOCAL_REVIEW_URL OUTPUT_DIR
 ```
+
+### Frostglass: founded retaining terraces seen from the sound
+
+The lower harbor stands above five continuous masonry stretches across two tiers. Broad battered faces connect buried toes to backed crowns with a few inset salt drains. The retaining structures remain off the walking and skiff routes.
+
+```sh
+node demos/infinite-frontier/capture-frostglass-harbor-seawalls-native.mjs LOCAL_REVIEW_URL OUTPUT_DIR
+```
