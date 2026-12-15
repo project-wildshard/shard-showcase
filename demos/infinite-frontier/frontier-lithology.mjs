@@ -76,6 +76,18 @@ export function coatFrontierLithology(m,origin,useRebasedNormals=true,useMarineL
      dusk=mix(dusk,dusk*vec3(1.12,.95,.76),hue);
      terrain=mix(terrain,dusk,needleAccent*.77);
     }
+    vec2 basaltFace=p.xz-vec2(-197605.7,23497.6);
+    float basaltPatch=(1.-smoothstep(.61,1.,length(basaltFace/vec2(230.,218.))))*
+      smoothstep(13.,39.,p.y)*slope;
+    if(basaltPatch>.004){
+     float path=basaltFace.x*.043-basaltFace.y*.029+p.y*.238;
+     float lip=smoothstep(.68,.96,.5+.5*cos(path+warp.x*3.29));
+     float glaze=clamp(.24+.66*plate+.16*fractured,0.,1.);
+     vec3 cold=mix(vec3(.104,.134,.142),vec3(.292,.284,.241),glaze);
+     cold*=1.-lip*.32;
+     vec3 dry=mix(cold,cold*vec3(1.15,1.02,.83),smoothstep(68.,141.,p.y)*.66);
+     terrain=mix(terrain,dry,basaltPatch*.79);
+    }
     float wood=1.-smoothstep(.66,1.,length((xz-vec2(1100.,3815.))/vec2(630.,915.)));
     float rainwest=(1.-smoothstep(.56,1.,length((xz-vec2(50.,3365.))/vec2(630.,565.))))*.72;
     float raineast=(1.-smoothstep(.54,1.,length((xz-vec2(516.,3710.))/vec2(550.,656.))))*.88;
@@ -111,6 +123,6 @@ export function coatFrontierLithology(m,origin,useRebasedNormals=true,useMarineL
    #endif
   `);
  };
- m.customProgramCacheKey=()=>'frontier-triplanar-lithology-9-sea-air';
+ m.customProgramCacheKey=()=>'frontier-triplanar-lithology-10-rift-ledges';
  return m;
 }

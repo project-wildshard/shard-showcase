@@ -3233,3 +3233,11 @@ Wind-shaped scrub is planted only on flatter existing shelves. A small flock cro
 ```sh
 node demos/infinite-frontier/capture-frostglass-cliff-scrub-native.mjs LOCAL_REVIEW_URL OUTPUT_DIR
 ```
+
+### Frostglass: the basalt rift headland
+
+A deep, oblique geological split separates the broad outer shelf from its higher spur. Cool wet faces and dry upper beds build a distinct second silhouette, without filling the existing water or boat course.
+
+```sh
+node demos/infinite-frontier/capture-frostglass-basalt-rift-native.mjs LOCAL_REVIEW_URL OUTPUT_DIR
+```

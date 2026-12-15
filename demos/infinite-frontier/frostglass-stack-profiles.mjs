@@ -35,7 +35,21 @@ export function frostStackRelief(i,u,v,height,N){
  const shear=(1-smooth(.050,.154,Math.abs(p-f.notch-.12*Math.sin(q*4.4+f.scarp))))*smooth(-.75,.09,q);
  const fracture=(hatch**4)*10+(strata-.52)*8;
  const cleft=channel*10.2*smooth(.39,.79,r)*(1-smooth(.81,1.08,r));
- return Math.max(0,foot+shelf+face+rim-brow*(shear*f.cut+fracture)-cleft+brow*p*(f.tilt*64));
+ const mass=foot+shelf+face+rim-brow*(shear*f.cut+fracture)-cleft+brow*p*(f.tilt*64);
+ if(i===6){
+  // One deep, asymmetric rift continues through the cliff to its crown.
+  // Keep the low perimeter unchanged: these planes belong to the existing
+  // island, above the boat course and below the older offshore peaks.
+  const throat=Math.abs(p+.15+.31*q+.085*Math.sin(q*5.16));
+  const slot=(1-smooth(.045,.20,throat))*smooth(-.83,-.26,q)*(1-smooth(.71,.99,r));
+  const rib=(1-smooth(.12,.40,Math.abs(p-.38-q*.14)))*smooth(-.41,.03,q)*(1-smooth(.59,.94,r));
+  const terrace=smooth(.18,.46,r)*(1-smooth(.69,.91,r));
+  const planeA=(1-smooth(.59,.74,r+.11*p-.06*q))*8.3;
+  const planeB=(1-smooth(.47,.58,r-.09*p+.038*Math.sin(q*5.0)))*7.5;
+  const shoulder=(.72+.28*N(p*5.1-41.3,q*3.2+8.1));
+  return Math.max(0,mass-57*slot-19.6*smooth(.18,.59,p)*brow+31*rib*shoulder+terrace*(planeA+planeB));
+ }
+ return Math.max(0,mass);
 }
 
 // Needle Island's storm-cut headland holds three continuous sediment
