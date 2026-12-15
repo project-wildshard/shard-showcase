@@ -2881,3 +2881,11 @@ The far gypsum shelves sit beyond a new 8.6 km Atlas-guided survey flight from C
 ```sh
 node demos/infinite-frontier/capture-emberbraid-chalk-reach-native.mjs LOCAL_REVIEW_URL OUTPUT_DIR
 ```
+
+### Chalk Reach: the Chalk Window
+
+A continuous stone arch straddles the bench trail. Ribbed, layered chalk geometry converges on two buried feet, with over nine metres of clearance inside the trail corridor. Walk through the window to follow both sides of the shelf.
+
+```sh
+node demos/infinite-frontier/capture-emberbraid-chalk-window-native.mjs LOCAL_REVIEW_URL OUTPUT_DIR
+```
