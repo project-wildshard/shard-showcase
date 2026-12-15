@@ -3009,3 +3009,11 @@ Coldwater and Needle Island now have walkable timber landings with pile supports
 ```sh
 node demos/infinite-frontier/capture-frostglass-twin-quays-native.mjs LOCAL_REVIEW_URL OUTPUT_DIR
 ```
+
+### Frostglass: cross to Needle Quay by skiff
+
+Board the Splitter at Coldwater with F, steer across the inlet, slow beside Needle Quay, then press F to moor. Landing on the opposite walkway registers the crossing in the expedition journal.
+
+```sh
+node demos/infinite-frontier/capture-frostglass-inlet-skiff-native.mjs LOCAL_REVIEW_URL OUTPUT_DIR
+```

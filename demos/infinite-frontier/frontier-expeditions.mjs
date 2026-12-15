@@ -1,3 +1,4 @@
+import {FROST_SKIFF_CROSSING} from './frostglass-inlet-skiff-route.mjs';
 import {EMBER_QUARRY_TRAVERSED} from './emberbraid-quarry-expedition.mjs';
 import {RUSTSPAN} from './emberbraid-rustspan-field.mjs';
 import {EMBER_GAUGE_RECORDED,EMBER_STATION} from './emberbraid-gauge-field.mjs';
@@ -9,6 +10,9 @@ import {landmarks} from './frontier-atlas-model.mjs';
 const mark=(id)=>landmarks.find(a=>a.id===id);
 export const expeditions=[
  ...farExpeditions,
+ {id:'frostglass-needle-crossing',title:'Over Frostglass',brief:'Cross the inlet between the timber quays beneath the Needle Islands.',
+  goals:[{id:FROST_SKIFF_CROSSING,name:'Moor at Needle Quay',hint:'Press F to board at Coldwater Quay. Steer across the middle of the lake, slow down beside the opposite dock, then press F to moor.',mark:mark('frostglass-coldwater-quay')}]},
+
  {id:'emberbraid-quarry-expedition',title:'The Road to Copper Quarry',
   brief:'Cross Rustspan from the east bank and climb the long quarry road to the ledge.',
   goals:[{id:EMBER_QUARRY_TRAVERSED,name:'Walk from Rustspan to Copper Quarry',hint:'Start on the east side of Rustspan. Cross on foot and follow the marked road all the way to the top.',mark:RUSTSPAN}]},
