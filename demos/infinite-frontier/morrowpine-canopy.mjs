@@ -1,3 +1,4 @@
+import {morrowCascadeLocal} from './morrowpine-cascade-field.mjs';
 import {morrowSpanLocal,morrowSpanLength} from './morrowpine-ropebridge-field.mjs';
 import * as T from 'three';
 import {TILE,hash,noise,SEED,renderedHeight,NEAR,WATER} from './world.mjs';
@@ -113,8 +114,8 @@ export function growMorrowCanopy(cx,cz,n=NEAR,lod=0,sample=null){
  }
  for(let j=0;j<cell;j++)for(let i=0;i<cell;i++){
   const a=cx*cell+i,b=cz*cell+j,x=X+(i+.15+.70*R(a,b,1))*TILE/cell,z=Z+(j+.14+.72*R(a,b,2))*TILE/cell;
-  const span=morrowSpanLocal(x,z);
-  if(morrowZone(x,z)<.6||span.s>-35&&span.s<morrowSpanLength+35&&Math.abs(span.v)<8.5)continue;
+  const spill=morrowCascadeLocal(x,z),span=morrowSpanLocal(x,z);
+  if(morrowZone(x,z)<.6||spill.k>-30&&spill.k<1150&&Math.abs(spill.side)<19||span.s>-35&&span.s<morrowSpanLength+35&&Math.abs(span.v)<8.5)continue;
   const c=morrowLocal(x,z),water=Math.abs(c.v-morrowChannel(c.s))-morrowWetRadius(c.s),
    road=Math.abs(c.v-morrowTrail(c.s)),y=ground(x,z),
    slope=Math.hypot(y-ground(x+4,z),y-ground(x,z+4))/4,

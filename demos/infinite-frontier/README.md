@@ -2441,3 +2441,11 @@ Denser pine crowns vary by age and branch habit. Rooted multi-frond ferns fill t
 ```sh
 node demos/infinite-frontier/capture-morrowpine-fern-floor-native.mjs LOCAL_REVIEW_URL OUTPUT_DIR
 ```
+
+## Feather Falls
+
+A 1.17 km watercourse drops roughly 197 metres from the shale shelf into Longwater. The channel is part of the collision terrain; water ribbons and sparse spray follow the same downstream profile. The native view walks the actual river bank and looks back across the valley.
+
+```sh
+node demos/infinite-frontier/capture-morrowpine-feather-falls-native.mjs LOCAL_REVIEW_URL OUTPUT_DIR
+```
