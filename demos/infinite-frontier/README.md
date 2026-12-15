@@ -3065,3 +3065,11 @@ Coldwater now has a patchwork of cold moss, low scrub and water-sorted shale ins
 ```sh
 node demos/infinite-frontier/capture-frostglass-coldwater-shingle-native.mjs LOCAL_REVIEW_URL OUTPUT_DIR
 ```
+
+### Frostglass: a clearing coastal sky
+
+Frostglass now uses a moving, lower sea-cloud deck with a broken sunlit rim and deeper blue clear air. It blends into surrounding regions and appears in actual high-quality water reflections.
+
+```sh
+node demos/infinite-frontier/capture-frostglass-clearing-coastal-sky-native.mjs LOCAL_REVIEW_URL OUTPUT_DIR
+```

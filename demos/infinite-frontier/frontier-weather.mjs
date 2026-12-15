@@ -86,14 +86,14 @@ export function makeFrontierWeatherSky(origin){
   worldOrigin:{value:origin},wdClock:{value:0},surfaceSun:{value:new T.Vector3(-.5,.55,-.4).normalize()},
   worldEye:{value:new T.Vector3()},zenith:{value:new T.Color(palette.sky)},horizon:{value:new T.Color(palette.horizon)},
   sunlit:{value:new T.Color(palette.sunrise)},cloudLit:{value:new T.Color(palette.cloud)},cloudDark:{value:new T.Color(palette.under)},
-  cover:{value:palette.cover},thermal:{value:palette.heat},cheap:{value:0},blue:{value:0},aurora:{value:0}
+  cover:{value:palette.cover},thermal:{value:palette.heat},frostSky:{value:0},cheap:{value:0},blue:{value:0},aurora:{value:0}
  };
  const m=new T.ShaderMaterial({side:T.BackSide,depthWrite:false,uniforms,vertexShader:`
   varying vec3 castDirection;
   void main(){castDirection=position;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`,
  fragmentShader:`
   varying vec3 castDirection;uniform vec3 surfaceSun,worldEye,zenith,horizon,sunlit,cloudLit,cloudDark;
-  uniform vec2 worldOrigin;uniform float wdClock,cover,thermal,cheap,blue,aurora;
+  uniform vec2 worldOrigin;uniform float wdClock,cover,thermal,cheap,blue,aurora,frostSky;
   float skHash(vec2 q){vec3 p=fract(q.xyx*vec3(.1031,.11369,.13787));p+=dot(p,p.yzx+19.19);return fract((p.x+p.y)*p.z);}
   float skN(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(skHash(i),skHash(i+vec2(1.,0.)),f.x),mix(skHash(i+vec2(0.,1.)),skHash(i+1.),f.x),f.y);}
   float billow(vec2 p){
@@ -130,6 +130,38 @@ export function makeFrontierWeatherSky(origin){
      accum+=through*bill*alpha;through*=1.-alpha;
     }
     ambient=ambient*(.24+.76*through)+accum*.86;clearAir=through;
+   }
+   if(frostSky>.002&&high>.006){
+    // A separate moving sea-cloud deck: elongated streets, dark lower
+    // roll and sunlight on the broken upwind lip.
+    vec2 axis=vec2(dot(r.xz,vec2(.736,-.677)),dot(r.xz,vec2(.677,.736)));
+    float deckThrough=1.;
+    vec3 deckSum=vec3(0.);
+    for(int level=0;level<2;level++){
+     if(level==1&&cheap>.5)continue;
+     float z=float(level);
+     vec2 gP=axis/max(.055,high+.031)*vec2(.91,2.48)*(1.+.28*z)+
+      g*.000205+vec2(wdClock*.0062+z*27.38,-wdClock*.0045+z*18.36);
+     float warp=skN(gP*vec2(.44,1.42)+25.1)-.47;
+     gP.y+=.73*warp;
+     float body=billow(gP+vec2(-.81,0.))+skN(gP*vec2(2.47,1.90)+31.)*.083;
+     float toward=billow(gP+vec2(.11,-.18));
+     float edge=clamp((body-toward)*3.23+.09,0.,1.);
+     float density=smoothstep(.566+.04*z,.725+.04*z,body);
+     float band=1.-smoothstep(.15+.10*z,.58+.036*z,high);
+     float low=smoothstep(.010,.058,high);
+     float f=density*band*low*(.67-.19*z);
+     vec3 shadow=mix(vec3(.085,.147,.193), cloudDark*.75,.44);
+     vec3 lit=mix(cloudLit*1.33,sunlit*1.03,.13+.36*mu);
+     vec3 vapor=mix(shadow,lit,smoothstep(.57,.81,body)*.66+edge*.30);
+     vapor=mix(vapor,horizon*1.29,exp(-high*10.2)*.70);
+     deckSum+=deckThrough*vapor*f;
+     deckThrough*=1.-f;
+    }
+    vec3 bias=mix(vec3(.102,.230,.359),vec3(.312,.479,.566),exp(-high*16.));
+    vec3 cold=mix(ambient,bias,.29*clearAir);
+    ambient=mix(ambient,cold*(.15+.85*deckThrough)+deckSum,clamp(frostSky,0.,1.)*.91);
+    clearAir*=deckThrough;
    }
    if(blue>.003&&high>.026){
     float az=atan(r.x,r.z);
@@ -173,7 +205,7 @@ export function makeFrontierWeatherSky(origin){
     for(const p of Object.keys(goals))uniforms[p].value.copy(goals[p]);
     uniforms.surfaceSun.value.copy(goalDirection);
     fog.copy(fogTarget);reflection.copy(reflectionTarget);
-    uniforms.cover.value=regime.cover;uniforms.thermal.value=regime.heat;uniforms.blue.value=regime.blue??0;uniforms.aurora.value=regime.aurora??0;initialized=true;
+    uniforms.cover.value=regime.cover;uniforms.thermal.value=regime.heat;uniforms.frostSky.value=regime.id==='frostglass'?1:0;uniforms.blue.value=regime.blue??0;uniforms.aurora.value=regime.aurora??0;initialized=true;
    }
   },
   frame(t,camera,light) {
@@ -185,12 +217,14 @@ export function makeFrontierWeatherSky(origin){
     uniforms.surfaceSun.value.lerp(goalDirection,f).normalize();
     uniforms.cover.value=T.MathUtils.lerp(uniforms.cover.value,current.cover,f);
     uniforms.thermal.value=T.MathUtils.lerp(uniforms.thermal.value,current.heat,f);
+    uniforms.frostSky.value=T.MathUtils.lerp(uniforms.frostSky.value,current.id==='frostglass'?1:0,f);
     uniforms.blue.value=T.MathUtils.lerp(uniforms.blue.value,current.blue??0,f);
     uniforms.aurora.value=T.MathUtils.lerp(uniforms.aurora.value,current.aurora??0,f);
     fog.lerp(fogTarget,f);reflection.lerp(reflectionTarget,f);
    }
   },
   current:()=>current,
+  coastalSky:()=>uniforms.frostSky.value,
   fog:()=>fog,
   reflection:()=>reflection
  };
