@@ -13,3 +13,8 @@ One thing to watch: FM11 found Nalati's landscape and desktop takes
 stretched sideways (the camera's view offset forces an aspect of 1).
 The media lane checks whether V2 fixed it and reports; it touches only
 `tools/media/` and `docs/media/`, never the game. Ports 5440 to 5443.
+
+Jake then added: once Nalati R2 is in, redo Sky Reach and Nine Dragon's
+BORROW-R1 against the catalogue with both V2 rooms in it (ZR25). He also
+raised the Opus subagent cap to five today, so those four writers and
+two mergers can run together.
