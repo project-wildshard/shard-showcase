@@ -707,6 +707,7 @@ function stream(force=false){
  water.material.uniforms.stillreedWet.value=shadedStillreed;
  const saltedShade=1-smoothTerrain(3030,3800,Math.hypot(state.x-SALTGLASS.x,state.z-SALTGLASS.z));
  water.material.uniforms.saltglassWet.value=water.material.uniforms.saltglassSoundings.value?saltedShade:0;
+ const saltglassLight=locationOptions.get('saltglassLight')==='legacy'?0:saltedShade;
  if(saltedShade>.008&&!saltglassDepthRequested){saltglassDepthRequested=true;saltglassSoundings().then(t=>{water.material.uniforms.saltglassSoundings.value=t;water.material.uniforms.saltglassWet.value=1-smoothTerrain(3030,3800,Math.hypot(state.x-SALTGLASS.x,state.z-SALTGLASS.z));},e=>{console.warn(e.message);});}
  if(shadedStillreed>.008&&!water.material.uniforms.stillreedSoundings.value)
   water.material.uniforms.stillreedSoundings.value=makeStillreedSoundings();
@@ -818,13 +819,24 @@ function stream(force=false){
   skyFill.intensity-=.59*ivoryLight;
   scene.fog.density=.00058-.000164*ivoryLight;
  }
+ if(saltglassLight>.01&&!(blueHour&&!legacyWeather)){
+  const dir=sun.position.clone().sub(sun.target.position);
+  dir.lerp(new T.Vector3(191,154,-394),saltglassLight*.92);sun.position.copy(sun.target.position).add(dir);
+  sun.color.lerp(new T.Color('#ffe2af'),saltglassLight*.68);
+  sun.intensity+=.71*saltglassLight;
+  skyFill.color.lerp(new T.Color('#9cbadc'),saltglassLight*.87);
+  skyFill.groundColor.lerp(new T.Color('#6c7963'),saltglassLight*.71);
+  skyFill.intensity-=saltglassLight*.48;
+  scene.fog.density=.00055-.00017*saltglassLight;
+  water.material.uniforms.waterSun.value.lerp(dir.normalize(),saltglassLight);
+ }
  sun.shadow.bias=-.00024-ivoryLight*.00031;
  sun.shadow.normalBias=(canFollowShadow(state.x,state.z)?.12:.26)+ivoryLight*.18;
  centerOuterShadow(true);
  if(!legacyWeather){
   weatherDirection.copy(sun.position).sub(sun.target.position);
   const r=skyRange<1350&&state.y>192?'Skyshard Reach':skyrimeStrength(state.x,state.z)>.62?'Highfold Peaks':climate(state.x,state.z).name;
-  const palette=weatherFor(r,{coast:coastal>.32,lateCoast,oasis:oasis>.32,fold:foldRange<860,rift:rift>.2,fen:fen>.2,desert:windRange<840,blueHour,russet:russet>.57,fenbreak:afterRain>.36,ashlight:ashLight>.48,dolomite:ivoryLight>.51});
+  const palette=weatherFor(r,{coast:coastal>.32,lateCoast,oasis:oasis>.32,fold:foldRange<860,rift:rift>.2,fen:fen>.2,desert:windRange<840,blueHour,russet:russet>.57,fenbreak:afterRain>.36,ashlight:ashLight>.48,dolomite:ivoryLight>.51,windward:saltglassLight>.53});
   weatherSky.setLook(palette,weatherDirection);
  }
  renderer.shadowMap.needsUpdate=true;

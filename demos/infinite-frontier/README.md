@@ -1389,3 +1389,11 @@ Five groups of bent fan palms define the coast near the beacon. Each trunk is ro
 ```sh
 node demos/infinite-frontier/capture-saltglass-dune-palms.mjs LOCAL_REVIEW_URL OUTPUT_DIR
 ```
+
+## Saltglass windward daylight
+
+A cooler maritime sky and warmer shoreline sun replace the inland weather preset. The sea highlights follow the real sun direction; blue hour, terrain and skiff physics remain unchanged.
+
+```sh
+node demos/infinite-frontier/capture-saltglass-maritime-light.mjs LOCAL_REVIEW_URL OUTPUT_DIR
+```
