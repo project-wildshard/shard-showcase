@@ -2113,3 +2113,11 @@ The seven authored pool levels feed the normal game’s swimming and camera logi
 ```sh
 node demos/infinite-frontier/capture-opal-swim-and-shore.mjs LOCAL_REVIEW_URL OUTPUT_DIR
 ```
+
+## Chalk at the water’s edge
+
+The natural curves are lined with rooted, damp-to-dry calcite bands derived from the actual basin lips. Sinter is culled per lake, and the real dry-to-wet approach remains open.
+
+```sh
+node demos/infinite-frontier/capture-opal-sinter-verges.mjs LOCAL_REVIEW_URL OUTPUT_DIR
+```
