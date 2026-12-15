@@ -1661,3 +1661,11 @@ Layered iron oxides, weathered scree and cool distant air give the Cinderway and
 ```sh
 node demos/infinite-frontier/capture-arc-basalt-livery.mjs LOCAL_REVIEW_URL OUTPUT_DIR
 ```
+
+## Windward shrubs and masonry
+
+Rough heather and broom root into the saddle shoulders and stream in small batches. Continuous mortar seats and dressed collars tie the basalt voussoirs into their piers. The through aisle stays clear. Four rooted shoulders rise about 70 m around the saddle, framing the pass without changing the actual central trail grade.
+
+```sh
+node demos/infinite-frontier/capture-arc-saddle-shrubland.mjs LOCAL_REVIEW_URL OUTPUT_DIR
+```

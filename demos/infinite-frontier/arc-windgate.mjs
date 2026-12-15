@@ -23,6 +23,7 @@ export function buildWindGate(){
   ix.push(k,k+1,k+2,k,k+2,k+3);
  }
  const shade=(i,j,k=0)=>palette[k].clone().multiplyScalar(.76+.31*hash(i,j,seed+2));
+ const paintMortar=(a,b)=>shade(a,b,0).multiplyScalar(.71);
  for(const [id,u] of [-39,0,41].entries()){
   const width=8.6+id*.46,rise=10.5+id*1.2,depth=2.7+id*.35;
   const spring=Math.max(terrain(u,-11.7),terrain(u,11.7))+5.34;
@@ -39,12 +40,20 @@ export function buildWindGate(){
      face(q(phi,y,1),q(theta,y,1),q(theta,z,.993),q(phi,z,.993),shade(k+row,id,row%7===0?2:0));
     }
    }
+   const v0=side*width,lo=Math.min(v0-.9,v-1.18),hi=Math.max(v0+.9,v+1.18);
+   const t0=spring-.37,t1=spring+.54,left=u-depth-1.15,right=u+depth+1.15;
+   for(const k of [lo,hi])face([left,t0,k],[right,t0,k],[right,t1,k],[left,t1,k],shade(id,26,2));
+   for(const k of [left,right])face([k,t0,lo],[k,t0,hi],[k,t1,hi],[k,t1,lo],shade(id,26,1));
+   face([left,t1,lo],[left,t1,hi],[right,t1,hi],[right,t1,lo],shade(id,27,1));
    piers++;
   }
   const X=(t,r,s)=>[u+s,spring+Math.sin(t)*rise*r,Math.cos(t)*width*r];
   for(let j=0;j<55;j++){
    const a=j*Math.PI/55+.0018,b=(j+1)*Math.PI/55-.0018,thick=1.21+.025*Math.cos(j*.37);
    const color=shade(j,id,j%9===0?2:1);
+   const mortar=paintMortar(j,id);
+   face(X(j*Math.PI/55,1.025,-depth+.046),X((j+1)*Math.PI/55,1.025,-depth+.046),X((j+1)*Math.PI/55,thick-.015,-depth+.046),X(j*Math.PI/55,thick-.015,-depth+.046),mortar);
+   face(X(j*Math.PI/55,thick-.015,depth-.046),X((j+1)*Math.PI/55,thick-.015,depth-.046),X((j+1)*Math.PI/55,1.025,depth-.046),X(j*Math.PI/55,1.025,depth-.046),mortar);
    for(const s of [-depth,depth]){
     face(X(a,1,s),X(b,1,s),X(b,thick,s),X(a,thick,s),color);
    }
