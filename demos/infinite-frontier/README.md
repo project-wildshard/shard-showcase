@@ -2793,3 +2793,11 @@ Reeds found above the waterline form dense fans on the silt bars; open willow cr
 ```sh
 node demos/infinite-frontier/capture-emberbraid-willow-banks-native.mjs LOCAL_REVIEW_URL OUTPUT_DIR
 ```
+
+### Emberbraid: Red Ramparts
+
+A 4 km belt of fluted west-bank rock rises into twelve broken summits. Talus and bands track the same terrain rendered in the distance. The flood channels, rim road and descent grades remain intact. The native review walks the rim and raises the survey sail above the basin.
+
+```sh
+node demos/infinite-frontier/capture-emberbraid-red-ramparts-native.mjs LOCAL_REVIEW_URL OUTPUT_DIR
+```

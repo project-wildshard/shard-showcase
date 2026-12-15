@@ -49,6 +49,16 @@ export function coatEmberFan(material){
       vec3 oxide=mix(vec3(.179,.066,.043),vec3(.612,.300,.155),oxidation);
       vec3 ash=mix(vec3(.302,.236,.178),vec3(.647,.465,.289),.62*macro+.38*grain);
       vec3 clay=mix(ash,oxide,smoothstep(14.,64.,pY)*(.42+.56*face));
+      float canyon=(1.-smoothstep(1350.,2040.,abs(q.x)))*smoothstep(455.,610.,-b0)*(1.-smoothstep(951.,1280.,-b0));
+      float shaleBand=pY*.178+.14*q.y+.05*q.x+4.6*macro;
+      float iron=.5+.5*sin(shaleBand+.59*sin(shaleBand*1.91));
+      float incision=1.-abs(2.*fBm(q*vec2(.022,.039)+vec2(88.,16.))-1.);
+      float mask=(.44+.56*face)*(.66+.34*smoothstep(60.,175.,pY));
+      vec3 pillars=mix(vec3(.201,.071,.053),vec3(.621,.294,.164),.26+.44*iron+.30*macro);
+      pillars*=1.-.44*smoothstep(.57,.92,incision)*mask;
+      float ledge=smoothstep(.76,.97,iron)*(.24+.76*smoothstep(74.,233.,pY));
+      pillars=mix(pillars,vec3(.643,.449,.289),ledge*.65);
+      clay=mix(clay,pillars,canyon*.91);
       float slips=smoothstep(.77,.98,thin)*(.23+.77*face);
       clay=mix(clay,ash*.91,slips*.26);
       clay*=.84+.22*grain-.29*face*smoothstep(.59,.86,cut);

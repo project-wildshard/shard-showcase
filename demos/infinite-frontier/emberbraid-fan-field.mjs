@@ -22,6 +22,38 @@ export function emberBranches(s){
 }
 export const emberRimV=s=>emberAxis(s)+721+73*Math.sin(s*.0014-.3);
 export const emberTrailY=s=>114+12*Math.sin(s*.00165)+7*Math.sin(s*.00451+.27);
+// Erosion is anisotropic here: hard caps form broken spines over
+// broad slumped aprons. All of these sites sit beyond the wet channels.
+export const EMBER_RED_MASSIF=[
+ [-1480,-705,196,178,108,.27],[-1075,-692,168,148,153,.47],[-836,-746,134,111,186,.64],
+ [-570,-811,204,169,143,.30],[-269,-698,171,130,122,.44],
+ [110,-674,149,130,167,.34],[373,-787,213,174,198,.54],[587,-713,139,160,230,.62],
+ [827,-823,159,134,181,.48],[1036,-965,264,184,156,.29],
+ [1548,-786,136,132,161,.46],[1781,-890,193,169,116,.33],
+].map(([s,v,a,b,h,yaw])=>({s,v,a,b,h,c:Math.cos(yaw),q:Math.sin(yaw)}));
+function redMassif(s,w,h,N){
+ if(s< -1930||s>2170||w> -445||w< -1320)return h;
+ const apron=(1-sm(840,1270,Math.abs(w)))*sm(465,642,Math.abs(w)),
+  grain=1-Math.abs(2*N(s*.014+w*.009,w*.0068-72)-1);
+ h+=apron*(36+49*grain**2)*(.34+.66*(1-sm(.41,.89,N(s*.0044+21,w*.0053))));
+ for(const p of EMBER_RED_MASSIF){
+  const ds=s-p.s,dw=w-p.v;
+  if(Math.abs(ds)>p.a*1.53||Math.abs(dw)>p.b*1.58)continue;
+  const a=(ds*p.c-dw*p.q)/p.a,b=(ds*p.q+dw*p.c)/p.b,t=Math.atan2(b,a);
+  const l=1+.14*Math.sin(3*t+p.q*9)+.079*Math.cos(5*t-.97)+.046*Math.sin(9*t+.3);
+  const r=Math.hypot(a,b)/l;
+  if(r>1.21)continue;
+  const wing=(1-sm(.25,1.2,r))*38;
+  const flutes=(1-Math.abs(2*N(s*.047+w*.021+51,w*.012-89)-1))**4;
+  const ramp=(1-sm(.17,.768,r-.073*Math.sin(t*4+1.7)))*(.82+.18*Math.cos(a*3.1-b*2.6));
+  const table=(1-sm(.59,.97,r))*22+wing;
+  const cap=(1-sm(.05,.39,r))*(12+15*flutes);
+  const cut=flutes*sm(.19,.39,r)*(1-sm(.72,.98,r));
+  const stem=(1-sm(.87,1.1,r))*54;
+  h=Math.max(h,41+stem+table+(p.h-60)*(ramp-cut*.31)+cap);
+ }
+ return h;
+}
 export function emberBraidHeight(x,z,bed,N){
  if(Math.abs(x-X)>13510||Math.abs(z-Z)>11400)return bed;
  const {s,v}=emberLocal(x,z),w=zone(s,v);
@@ -40,6 +72,7 @@ export function emberBraidHeight(x,z,bed,N){
   const channel=-8+2.8*Math.sin(v*.097+s*.007);
   h=blend(Math.min(h,channel),h,g);
  }
+ h=redMassif(s,v-axis,h,N);
  const vTrail=Math.abs(v-emberRimV(s));
  const tread=(1-sm(4.4,35,vTrail))*sm(-5250,-4600,s)*(1-sm(4410,4820,s));
  h=blend(h,emberTrailY(s),tread);
