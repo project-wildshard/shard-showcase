@@ -3329,3 +3329,11 @@ Eight staggered houses fill the established descent between the main shops and t
 ```sh
 node demos/infinite-frontier/capture-frostglass-lower-harbor-native.mjs LOCAL_REVIEW_URL OUTPUT_DIR
 ```
+
+### Frostglass: the Weavers’ Gallery over the lower street
+
+A covered timber gallery ties the two rooflines together overhead. Sheltered lanterns frame the street below, with six metres of clearance and a tested path through the pillars. The native route goes under, not across, the deck.
+
+```sh
+node demos/infinite-frontier/capture-frostglass-lower-harbor-gallery-native.mjs LOCAL_REVIEW_URL OUTPUT_DIR
+```
