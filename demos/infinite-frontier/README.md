@@ -2849,3 +2849,11 @@ The old flat face is now a brushed and lettered instrument with a turned metal r
 ```sh
 node demos/infinite-frontier/capture-emberbraid-brushed-waterline-native.mjs LOCAL_REVIEW_URL OUTPUT_DIR
 ```
+
+### Emberbraid: from Rustspan to Copper Quarry
+
+A 2.32 km graded shelf road leads from the west bridgehead up the Red Ramparts. The expedition records only a continuous walk from the opposite bank across Rustspan and past both quarry benches. The trail reaches 205 m above sea level.
+
+```sh
+node demos/infinite-frontier/capture-emberbraid-quarry-expedition-native.mjs LOCAL_REVIEW_URL OUTPUT_DIR
+```

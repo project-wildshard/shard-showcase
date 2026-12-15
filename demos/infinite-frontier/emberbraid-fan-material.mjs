@@ -1,4 +1,4 @@
-import {EMBERBRAID,EMBER_DESCENT,EMBER_TOWPATH} from './emberbraid-fan-field.mjs';
+import {EMBERBRAID,EMBER_DESCENT,EMBER_TOWPATH,EMBER_QUARRY} from './emberbraid-fan-field.mjs';
 const f=v=>v.toFixed(8),c=f(Math.cos(EMBERBRAID.yaw)),s=f(Math.sin(EMBERBRAID.yaw));
 const geometry=`
  vec2 d0=worldP-vec2(${f(EMBERBRAID.x)},${f(EMBERBRAID.z)});
@@ -16,6 +16,11 @@ const towRoad=EMBER_TOWPATH.slice(1).map((b,i)=>{
  const a=EMBER_TOWPATH[i],ds=b.s-a.s,dv=b.v-a.v;
  return `{vec2 r=q-vec2(${f(a.s)},${f(a.v)}),e=vec2(${f(ds)},${f(dv)});
   vec2 m=r-e*clamp(dot(r,e)/${f(ds*ds+dv*dv)},0.,1.);track=min(track,dot(m,m));}`;
+}).join('');
+const quarryRoad=EMBER_QUARRY.slice(1).map((b,i)=>{
+ const a=EMBER_QUARRY[i],ds=b.s-a.s,dv=b.v-a.v;
+ return `{vec2 r=q-vec2(${f(a.s)},${f(a.v)}),e=vec2(${f(ds)},${f(dv)});
+  vec2 m=r-e*clamp(dot(r,e)/${f(ds*ds+dv*dv)},0.,1.);road=min(road,dot(m,m));}`;
 }).join('');
 export const emberFanWater=`{
  vec2 worldP=p;${geometry}
@@ -81,6 +86,11 @@ export function coatEmberFan(material){
        float track=525.;${towRoad}
        float tread=1.-smoothstep(4.6,16.6,track);
        clay=mix(clay,mix(vec3(.248,.164,.102),vec3(.502,.344,.210),grain*.63+macro*.30),tread*.84);
+      }
+      if(q.x> -1274.&&q.x<652.&&q.y> -1050.&&q.y< -130.){
+       float road=799.;${quarryRoad}
+       float pathStone=(1.-smoothstep(14.,38.,road))*(.84+.16*grain);
+       clay=mix(clay,mix(vec3(.277,.177,.121),vec3(.616,.426,.264),macro*.47+grain*.38),pathStone*.92);
       }
       diffuseColor.rgb=mix(diffuseColor.rgb,clay,province*.985);
       roughnessFactor=mix(roughnessFactor,.93-.14*(1.-smoothstep(8.7,14.,pY)),province);

@@ -81,6 +81,8 @@ export function emberBraidHeight(x,z,bed,N){
  if(d)h=blend(h,d.y,1-sm(4.,31.,d.dist));
  const towpath=emberTowAt(s,v);
  if(towpath)h=blend(h,towpath.y,1-sm(2.6,14.3,towpath.dist));
+ const quarryPath=emberQuarryAt(s,v);
+ if(quarryPath)h=blend(h,quarryPath.y,1-sm(6.2,48.9,quarryPath.dist));
  return blend(bed,h,w);
 }
 export const EMBER_FAN_MARK={id:'emberbraid-fan',name:'Emberbraid Fan',...emberSeat(86,emberRimV(86)),major:true,tint:'#be7454'};
@@ -159,3 +161,31 @@ export function emberWillowVistaEntry(){
  const a=emberTowPoint(EMBER_TOW_LENGTH-63),b=emberTowPoint(EMBER_TOW_LENGTH-49);
  return {...a,yaw:Math.atan2(b.x-a.x,b.z-a.z),pitch:-.037};
 }
+
+// West of the bridge: a succession of cut benches avoids both the wet
+// channel and the steepest knuckles of the red massif.
+export const EMBER_QUARRY=[
+ [-1151,-106,16.6],[-1210,-170,17.5],[-1130,-240,18.4],[-1015,-312,22],
+ [-930,-368,32],[-1040,-423,47],[-915,-495,60],[-779,-538,72],
+ [-681,-565,93],[-523,-570,99],[-404,-601,112],[-260,-595,119],
+ [-178,-629,130],[-29,-614,132],[118,-612,141],[221,-669,153],
+ [346,-673,163],[503,-687,181],[602,-692,206]
+].map(([s,v,y])=>({s,v:emberAxis(s)+v,y}));
+const quarry=EMBER_QUARRY.slice(1).map((b,i)=>{
+ const a=EMBER_QUARRY[i],ds=b.s-a.s,dv=b.v-a.v,len=Math.hypot(ds,dv);return {a,b,ds,dv,len};
+});
+export const EMBER_QUARRY_LENGTH=quarry.reduce((a,q)=>{q.before=a;return a+q.len;},0);
+export function emberQuarryAt(s,v){
+ if(s< -1275||s>657||v> -130||v< -1070)return null;
+ let near=null,best=2576;
+ for(const a of quarry){
+  const u=s-a.a.s,w=v-a.a.v,t=clip((u*a.ds+w*a.dv)/(a.len*a.len)),d=(u-a.ds*t)**2+(w-a.dv*t)**2;
+  if(d<best){best=d;near={dist:Math.sqrt(d),along:a.before+t*a.len,y:blend(a.a.y,a.b.y,t)};}
+ }
+ return near;
+}
+export function emberQuarryAtDistance(x){
+ const y=clip(x/EMBER_QUARRY_LENGTH)*EMBER_QUARRY_LENGTH,a=quarry.find(k=>y<=k.before+k.len)??quarry.at(-1),t=(y-a.before)/a.len;
+ return emberSeat(a.a.s+a.ds*t,a.a.v+a.dv*t);
+}
+export const EMBER_QUARRY_PEAK={id:'emberbraid-copper-quarry',name:'Emberbraid · Copper Quarry',...emberQuarryAtDistance(EMBER_QUARRY_LENGTH),tint:'#c48a68'};

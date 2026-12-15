@@ -1,5 +1,5 @@
 import {rustSeat} from './emberbraid-rustspan-field.mjs';
-import {emberRimPoint,EMBER_DESCENT,EMBER_DESCENT_LENGTH,EMBER_TOWPATH,EMBER_TOW_LENGTH,emberSeat} from './emberbraid-fan-field.mjs';
+import {emberRimPoint,EMBER_DESCENT,EMBER_DESCENT_LENGTH,EMBER_TOWPATH,EMBER_TOW_LENGTH,EMBER_QUARRY,EMBER_QUARRY_LENGTH,emberSeat} from './emberbraid-fan-field.mjs';
 import {STAVEHAVEN_TRACE} from './nacre-sound-field.mjs';
 import {staveTraceLength} from './nacre-stavehaven-field.mjs';
 import {NACRE_COAST_COURSE,NACRE_HARP_COURSE,NACRE_STAVE_COURSE} from './nacre-coast-skiff-route.mjs';
@@ -52,3 +52,6 @@ gradedRoutes.push({id:'atlas-emberbraid-reed-gate',name:'Emberbraid · Reed Gate
  length:EMBER_TOW_LENGTH,points:EMBER_TOWPATH.map(q=>emberSeat(q.s,q.v))});
 
 gradedRoutes.push({id:'atlas-emberbraid-rustspan',name:'Emberbraid · Rustspan',colour:'#b18566',length:198,points:[rustSeat(0,99),rustSeat(0,-99)]});
+
+gradedRoutes.push({id:'atlas-emberbraid-copper-quarry',name:'Emberbraid · Copper Quarry Road',colour:'#b07361',
+ length:EMBER_QUARRY_LENGTH,points:EMBER_QUARRY.map(q=>emberSeat(q.s,q.v))});
