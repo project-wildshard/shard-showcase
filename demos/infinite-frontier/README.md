@@ -2601,3 +2601,11 @@ Fast mode keeps all 121 terrain cells and the same navigation. It draws full gra
 ```sh
 node demos/infinite-frontier/capture-frontier-fast-world-profile-native.mjs LOCAL_REVIEW_URL OUTPUT_DIR
 ```
+
+### Nacre Sound: copper landing roofs and breaking shallows
+
+At Salt Landing and Glass Beach, curved copper standing seams, exposed ribs, and low gutters replace flat plank roofs. Water has feathered lines of shore break and broader wind-driven dark and light bands outside the shoal. The 149 m and 143 m decks retain their previous traversal and collision. The native review makes a continuous walk down Salt Landing and turns into the roof and then out over the sea.
+
+```sh
+node demos/infinite-frontier/capture-nacre-copper-canopy-native.mjs LOCAL_REVIEW_URL OUTPUT_DIR
+```

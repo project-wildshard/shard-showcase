@@ -9,6 +9,7 @@ export function buildNacreLandingJetty(a){
   peg=new T.CylinderGeometry(.5,.56,1,8),wire=new T.CylinderGeometry(.5,.5,1,6);
  root.name=a.name;root.position.set(O.x,0,O.z);root.rotation.y=NACRE.yaw;
  const surf=new T.MeshStandardMaterial({roughness:.92}),rail=new T.MeshStandardMaterial({roughness:.90});
+ const copper=new T.MeshStandardMaterial({roughness:.68,metalness:.24,side:T.DoubleSide,vertexColors:true});
  const trees=[],planks=[],lash=[],o=new T.Object3D(),up=new T.Vector3(0,1,0);
  const V=(x,y,z)=>new T.Vector3(x,y,z);
  const q=(d,l=0)=>{const z=nacreJettySeat(a,d,l);return groundAtWalk(z.x,z.z);};
@@ -39,21 +40,64 @@ export function buildNacreLandingJetty(a){
   }
   bar(planks,V(-a.w,y-.28,d),V(a.w,y-.28,d),.32,.25,tint(0,j));
  }
- for(const d of [a.end+10,a.end+25])for(const x of [-a.w+.25,a.w-.25]){
-  const y=nacreJettyDeck(a,d);
-  bar(trees,V(x,y-.64,d),V(x,y+3.31,d),.24,.22,tint(0,1));
-  bar(trees,V(x,y+3.31,d),V(x*.62,y+3.62,d),.18,.18,tint(1,11));
+ // The roof is a roll-formed copper shell, not a row of boards. Its
+ // bowed profile and flared corners are shared by skin, ribs and gutters.
+ const z0=a.end+8.6,z1=a.end+26.5,xEdge=a.w+.74,bays=28,ribs=20;
+ const roof=(u,z)=>V(u*xEdge,11.79+1.02*(1-u*u)+.27*Math.pow(Math.abs(u),5)
+   +.16*Math.pow(Math.abs((2*z-z0-z1)/(z1-z0)),4)*Math.abs(u)**2,z);
+ const gverts=[],gcols=[],gidx=[];
+ const green=['#315a4b','#417262','#608477','#305c57','#7a8f6c'].map(c=>new T.Color(c));
+ for(let j=0;j<bays;j++){
+  const za=z0+(z1-z0)*j/bays,zb=z0+(z1-z0)*(j+1)/bays;
+  for(let k=0;k<ribs;k++){
+   const ua=2*k/ribs-1,ub=2*(k+1)/ribs-1,base=gverts.length/3;
+   for(const [u,z,edge] of [[ua,za,0],[ub,za,0],[ub,zb,1],[ua,zb,1]]){
+    const v=roof(u,z);
+    gverts.push(v.x,v.y,v.z);
+    const c=green[(j+Math.round(random(j,35)*5))%green.length].clone()
+     .lerp(green[4],Math.abs(u)**5*.32).multiplyScalar(.80+.15*random(j,83)+.14*edge);
+    gcols.push(c.r,c.g,c.b);
+   }
+   gidx.push(base,base+2,base+1,base,base+3,base+2);
+  }
+  let before=roof(-1,za).add(V(0,.025,0));
+  for(let k=1;k<=ribs;k++){
+   const after=roof(2*k/ribs-1,za).add(V(0,.025,0));
+   bar(lash,before,after,.044,.045,green[1]);before=after;
+  }
  }
- for(let j=0;j<35;j++)for(const s of [-1,1]){
-  const d=a.end+9.4+j*.481,side=s*a.w*.47,rot=new T.Quaternion().setFromAxisAngle(V(0,0,1),s*-.164);
-  planks.push({p:V(side,12.40,d),size:V(a.w+1.38,.115,.52),rot,c:tint(3,j)});
+ for(const dir of [-1,1]){
+  for(let j=0;j<10;j++){
+   const f=j/10,b=(j+1)/10;
+   bar(lash,roof(dir,z0+(z1-z0)*f),roof(dir,z0+(z1-z0)*b),.101,.095,green[0]);
+  }
+  for(const d of [z0+.93,(z0+z1)*.5,z1-.82]){
+   const x=dir*(a.w-.27),y=nacreJettyDeck(a,d),top=roof(x/xEdge,d).y-.08;
+   bar(trees,V(x,y-.31,d),V(x,top,d),.25,.23,tint(0,1));
+   for(const sign of [-1,1]){
+    bar(planks,V(x,y+2.25,d),V(x,top-.14,d+sign*.89),.113,.13,tint(1,11));
+   }
+   bar(planks,V(x,top-.61,d),V(x*.66,roof(x*.66/xEdge,d).y-.18,d),.166,.17,tint(0,3));
+  }
  }
+ for(const d of [z0+.93,(z0+z1)*.5,z1-.82]){
+  let before=roof(-.98,d).add(V(0,-.108,0));
+  for(let k=1;k<=ribs;k++){
+   const after=roof(-.98+1.96*k/ribs,d).add(V(0,-.108,0));
+   bar(planks,before,after,.135,.146,tint(0,k));before=after;
+  }
+ }
+ const shell=new T.BufferGeometry();
+ shell.setAttribute('position',new T.Float32BufferAttribute(gverts,3));
+ shell.setAttribute('color',new T.Float32BufferAttribute(gcols,3));
+ shell.setIndex(gidx);shell.computeVertexNormals();
+ const canopy=new T.Mesh(shell,copper);canopy.castShadow=canopy.receiveShadow=true;root.add(canopy);
  function mesh(g,m,a){
   const out=new T.InstancedMesh(g,m,a.length);
   a.forEach(({p,size,rot,c},i)=>{o.position.copy(p);o.scale.copy(size);o.quaternion.copy(rot);o.updateMatrix();out.setMatrixAt(i,o.matrix);out.setColorAt(i,c);});
   out.castShadow=out.receiveShadow=true;out.computeBoundingSphere();root.add(out);return out;
  }
  const all=[mesh(box,surf,planks),mesh(peg,surf,trees),mesh(wire,rail,lash)];
- return {root,receipt:{id:a.id,length:D,boards:n,supports:trees.length,drawCalls:all.length},
-  dispose(){for(const o of all)o.dispose();for(const x of [box,peg,wire,surf,rail])x.dispose();}};
+ return {root,receipt:{id:a.id,length:D,boards:n,supports:trees.length,copperBays:bays,roofClearSpan:2*xEdge,drawCalls:all.length+1},
+  dispose(){for(const o of all)o.dispose();for(const x of [box,peg,wire,surf,rail,shell,copper])x.dispose();}};
 }

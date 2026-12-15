@@ -33,8 +33,38 @@ export const nacreWaterColours=`{
   float lane=q.x*.044+q.y*.025+1.7*sin(q.x*.00531)-clock*1.28;
   float curl=sin(lane+.65*sin(q.y*.092+sin(lane*.62)))*(.53+.47*sin(q.y*.124-q.x*.034));
   float white=smoothstep(.34,.82,curl)*shelf;
-  sea+=vec3(.43,.62,.51)*white*.23+vec3(.45,.58,.53)*surfLine*.37+vec3(.49,.61,.48)*sun*.67;
-  rgb=mix(rgb,mix(sea,vec3(.24,.45,.49),f*.63),zone);
+  // Wave crests approach shore along the local depth contours. The foam
+  // breaks in alternating stretches and trails behind a narrower white lip.
+  float featureDepth=max(0.,depth);
+  float phase=.96*featureDepth+clock*1.19+.65*sin(q.x*.0069+.69)+.23*sin(q.x*.038+featureDepth*.73);
+  float foamWave=.5+.5*sin(phase);
+  float compression=1.-smoothstep(10.8,23.5,featureDepth);
+  float thread=.5+.5*sin(q.x*.31+1.43*sin(q.x*.117-featureDepth*.49)+featureDepth*.77);
+  float breakPoint=.64+.36*sin(q.x*.067+1.29*cos(q.y*.048));
+  float fracture=smoothstep(.21,.67,thread*.5+breakPoint*.50);
+  float fade=1.-smoothstep(.31,1.76,fwidth(phase));
+  float lip=smoothstep(.86,.992,foamWave)*(1.-smoothstep(4.5,20.5,featureDepth))*fracture*fade;
+  float apron=smoothstep(.64,.95,foamWave)*(1.-smoothstep(2.5,11.3,featureDepth))*(.32+.68*thread)*fade;
+  float underflow=smoothstep(.18,.77,foamWave)*.18*compression*(.48+.52*breakPoint);
+  sea*=1.-underflow;
+  sea+=vec3(.47,.61,.58)*white*.12+vec3(.39,.58,.55)*surfLine*.19+vec3(.51,.64,.58)*sun*.55;
+  sea=mix(sea,vec3(.641,.771,.731),clamp(lip*.57+apron*.24,0.,.81));
+
+  // Near-water reflected ribbons remain visible between the deep-water tint and
+  // the sky at grazing angles. Derivative filtering prevents horizon moiré.
+  float broad=q.x*.067+q.y*.107-clock*1.7+.78*sin(q.x*.012-q.y*.026+clock*.38);
+  float chop=q.x*.211-q.y*.172+clock*2.39+.54*sin(broad*.81);
+  float broadAA=1.-smoothstep(.31,2.31,fwidth(broad));
+  float chopAA=1.-smoothstep(.26,2.13,fwidth(chop));
+  float ramps=cos(broad)*broadAA;
+  float textureW=sin(chop)*chopAA;
+  float passingGlints=smoothstep(.66,.97,ramps)*(.54+.46*textureW);
+  float vistaFade=1.-smoothstep(235.,1050.,distance(cameraPosition,surf));
+  sea*=1.+(.22*ramps+.12*textureW)*vistaFade;
+  vec3 lightStrip=mix(vec3(.175,.322,.325),vec3(.382,.530,.538),sun);
+  sea=mix(sea,lightStrip,passingGlints*(.10+.20*f)*vistaFade*(.66+.34*shelf));
+  float reflection=clamp(f*(.61-.20*ramps*vistaFade),0.,1.);
+  rgb=mix(rgb,mix(sea,vec3(.24,.42,.46),reflection),zone);
  }
 }`;
 export function coatNacreRock(material){
