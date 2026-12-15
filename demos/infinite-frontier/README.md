@@ -2097,3 +2097,11 @@ Each pool keeps a different height and a distinct chalk lip. The terrain, materi
 ```sh
 node demos/infinite-frontier/capture-opal-watershed.mjs LOCAL_REVIEW_URL OUTPUT_DIR
 ```
+
+## Mile Arch to East Gate on foot
+
+The travel review steers with the canvas and sprints with the ordinary movement keys. It follows the actual road to the East Gate marker without modifying player position or loading another scene and saves the last section as gameplay.
+
+```sh
+node demos/infinite-frontier/capture-kestrel-road-end-to-end.mjs LOCAL_REVIEW_URL OUTPUT_DIR
+```
