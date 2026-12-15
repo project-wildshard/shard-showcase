@@ -1969,3 +1969,11 @@ Stonebrook now has rooted fern banks, irregular leaf silhouettes, folded schist,
 ```sh
 node demos/infinite-frontier/capture-cloudroot-folded-falls.mjs LOCAL_REVIEW_URL OUTPUT_DIR
 ```
+
+## Incremental terrain swaps
+
+Stable sail travel queues near-first terrain changes instead of replacing an entire window in one render. The draw window keeps 121 live cells while old edge cells are replaced, with up to three rebuilds per frame. Existing walking and mode-change loading remain synchronous. This is a bounded-work change, not a benchmark of FPS.
+
+```sh
+node demos/infinite-frontier/capture-frontier-stream-swaps.mjs LOCAL_REVIEW_URL OUTPUT_DIR
+```
