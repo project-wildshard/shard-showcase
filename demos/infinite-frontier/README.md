@@ -1677,3 +1677,11 @@ A native-seated survey circle and bronze instruments look over the first volcani
 ```sh
 node demos/infinite-frontier/capture-arc-survey-sill.mjs LOCAL_REVIEW_URL OUTPUT_DIR
 ```
+
+## First Arc Airway
+
+The Atlas can mark the Survey Sill from Ashwind. The player can raise the sail, follow the course across the ridge, and then descend and dismount on real terrain.
+
+```sh
+node demos/infinite-frontier/capture-arc-sill-airway.mjs LOCAL_REVIEW_URL OUTPUT_DIR
+```

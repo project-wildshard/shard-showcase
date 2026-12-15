@@ -1,3 +1,4 @@
+import {sillMapPin} from './arc-vault-sill-site.mjs';
 import {GLASSCOIL,glassCoilReviewSeat} from './glasscoil-caldera.mjs';
 import {FERNREACH,fernSeat,fernValleyCentre} from './fernreach-fall-line.mjs';
 import {SALTGLASS,saltglassSeat} from './saltglass-archipelago-field.mjs';
@@ -29,6 +30,7 @@ export const continentalLandmarks=[
 ];
 export const landmarks=[
  ...continentalLandmarks,
+ sillMapPin,
  {id:'wayfarer',name:'Wayfarer Arches',x:-40,z:-360},
  {id:'bridgewatch',name:'Bridgewatch Hollow',x:-208,z:-320},
  {id:'rainwood',name:'Rainwood Cascades',x:214,z:3270},
