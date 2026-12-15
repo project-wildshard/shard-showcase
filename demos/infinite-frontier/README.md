@@ -2081,3 +2081,11 @@ Across the slate cut, warm low sunlight sits against a cool fill and longer-dist
 ```sh
 node demos/infinite-frontier/capture-kestrel-dawn.mjs LOCAL_REVIEW_URL OUTPUT_DIR
 ```
+
+## Opal Terraces
+
+Beyond Kestrel, seven actual travertine basins rise across a 6.38 km chain. Each lake has its own altitude and clear limestone rim. The real western dry-bank approach is walkable; this version does not add swimming in the elevated lakes.
+
+```sh
+node demos/infinite-frontier/capture-opal-terraces.mjs LOCAL_REVIEW_URL OUTPUT_DIR
+```

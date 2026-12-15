@@ -1,3 +1,4 @@
+import {OPAL_LANDMARK} from './opal-terraces.mjs';
 import {KESTREL_EAST_GATE} from './kestrel-road-field.mjs';
 import {KESTREL_WAYSTONE} from './kestrel-waystone.mjs';
 import {KESTREL_LANDMARK,KESTREL_RIM} from './kestrel-gates.mjs';
@@ -31,6 +32,7 @@ export const atlasSpans=[1600,4800,16000,54000,160000,420000,720000,1440000];
 export const CONTINENTAL_ATLAS_SPAN=720000;
 export const continentalLandmarks=[
  KESTREL_LANDMARK,
+ OPAL_LANDMARK,
  {id:'glasscoil-caldera',name:'Glasscoil Caldera',...glassCoilReviewSeat(),major:true,tint:'#459193'},
  {id:'fernreach-watershed',name:'Fernreach',...fernSeat(fernValleyCentre(-420)-43,-420),major:true,tint:'#527c52'},
  {id:'ivory-gorge-region',name:'Ivory Gorge',x:-151698.59,z:31674,major:true,tint:'#765da0'},

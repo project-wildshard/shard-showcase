@@ -1,0 +1,59 @@
+// A chain of high travertine pools beyond Kestrel. Every basin has a
+// continuous rim and its own gravity level in the shared terrain field.
+import {glassCoilLocal,glassCoilSeat} from './glasscoil-caldera.mjs';
+export const OPAL={u:82710,v:27350,yaw:-.27};
+const O=glassCoilSeat(OPAL.u,OPAL.v),C=Math.cos(OPAL.yaw),S=Math.sin(OPAL.yaw);
+const sm=(a,b,n)=>{const x=Math.max(0,Math.min(1,(n-a)/(b-a)));return x*x*(3-2*x);};
+export function opalLocal(x,z){
+ const a=glassCoilLocal(x,z),u=a.u-OPAL.u,v=a.v-OPAL.v;return {s:C*u-S*v,t:S*u+C*v};
+}
+export function opalSeat(s,t){return glassCoilSeat(OPAL.u+C*s+S*t,OPAL.v-S*s+C*t);}
+export const opalBasins=[
+ {s:-3220,t:-249,a:739,b:495,y:115,turn:-.21,d:.43},
+ {s:-2180,t:98,a:696,b:570,y:135,turn:.37,d:1.49},
+ {s:-1160,t:-149,a:659,b:551,y:154,turn:-.32,d:2.49},
+ {s:-68,t:101,a:771,b:604,y:181,turn:.13,d:3.11},
+ {s:1110,t:247,a:667,b:546,y:208,turn:.38,d:4.43},
+ {s:2140,t:-83,a:646,b:575,y:231,turn:-.26,d:5.38},
+ {s:3160,t:211,a:718,b:462,y:252,turn:.41,d:6.33}
+].map((b,i)=>({...b,i,co:Math.cos(b.turn),si:Math.sin(b.turn)}));
+const lobe=(t,k)=>1+.093*Math.sin(3*t+k)+.044*Math.sin(7*t+2.1*k)+.026*Math.cos(11*t-k);
+export function opalBasinOffset(b,t,r=1){
+ const h=lobe(t,b.d)*r,x=b.a*h*Math.cos(t),z=b.b*h*Math.sin(t);
+ return [b.s+b.co*x-b.si*z,b.t+b.si*x+b.co*z];
+}
+export function opalBasinRadius(b,s,t){
+ const x=s-b.s,z=t-b.t,u=(b.co*x+b.si*z)/b.a,v=(-b.si*x+b.co*z)/b.b;
+ return Math.hypot(u,v)/lobe(Math.atan2(v,u),b.d);
+}
+export function opalField(x,z,original,N){
+ if(Math.abs(x-O.x)>5500||Math.abs(z-O.z)>4890)return original;
+ const {s,t}=opalLocal(x,z),a=Math.abs(s),d=Math.abs(t);
+ const weight=(1-sm(3650,5120,a))*(1-sm(1660,3580,d));
+ if(!weight)return original;
+ const n=N(s*.00063-26,t*.00114+99),channels=N(s*.00812-44,t*.00682+57);
+ const shoulder=sm(550,1400,d)*(1-sm(1820,2840,d));
+ const shelf=10*Math.sin(s*.0027+.14*Math.sin(t*.0018+2.2))+
+  55*shoulder+47*shoulder*(N(s*.0031+35,t*.0046-88)**2)+11*n;
+ let h=180+s*.022+shelf+6*channels;
+ for(const b of opalBasins){
+  if(Math.abs(s-b.s)>b.a*1.65||Math.abs(t-b.t)>b.b*1.85)continue;
+  const R=opalBasinRadius(b,s,t),mask=1-sm(.94,1.36,R);
+  if(!mask)continue;
+  const bottom=b.y-21-(1-sm(.01,.55,R))*(18+b.i*1.7)+2.9*(channels-.5);
+  const rim=b.y+1.5+(3.9+2.9*channels)*Math.sin(sm(.82,1.33,R)*Math.PI);
+  const walls=bottom+(rim-bottom)*sm(.59,.967,R);
+  h=h+(walls-h)*mask;
+ }
+ return original+(h-original)*weight;
+}
+export function opalZone(x,z){
+ if(Math.abs(x-O.x)>5400||Math.abs(z-O.z)>4500)return 0;
+ const {s,t}=opalLocal(x,z);
+ return (1-sm(3490,4560,Math.abs(s)))*(1-sm(1790,3120,Math.abs(t)));
+}
+export const OPAL_LANDMARK={id:'opal-terraces',name:'Opal Terraces',...opalSeat(-2060,-858),major:true,tint:'#76b6ad'};
+export function opalArrival(){
+ const a=OPAL_LANDMARK,b=opalSeat(-1760,-100);
+ return {...a,yaw:Math.atan2(b.x-a.x,b.z-a.z),pitch:-.08};
+}
