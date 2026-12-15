@@ -2185,3 +2185,11 @@ Brass-topped gauges mark the low, middle and high terraces. Approach each from t
 ```sh
 node demos/infinite-frontier/capture-opal-gauge.mjs LOCAL_REVIEW_URL OUTPUT_DIR
 ```
+
+## Above the high pools
+
+This review takes off from the playable dry Opal bank, gains altitude with the normal sail controls and looks down through the actual live game camera at the visible pools and cascading dividers.
+
+```sh
+node demos/infinite-frontier/capture-opal-sail-overview.mjs LOCAL_REVIEW_URL OUTPUT_DIR
+```
