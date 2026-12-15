@@ -2353,3 +2353,11 @@ The larger continental chart includes the outer-world provinces from default spa
 ```sh
 node demos/infinite-frontier/capture-frontier-continental-map.mjs LOCAL_REVIEW_URL OUTPUT_DIR
 ```
+
+## Pearl Narrows
+
+A shingle bar leaves the mainland, dips below the tide through a swimmable channel, and climbs onto Shell Islet. The actual terrain and local water shading share the bar depth. The expedition note records only a real land–water–land crossing through the marked channel.
+
+```sh
+node demos/infinite-frontier/capture-nacre-narrows-native.mjs LOCAL_REVIEW_URL OUTPUT_DIR
+```

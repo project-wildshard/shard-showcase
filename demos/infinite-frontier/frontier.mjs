@@ -2,7 +2,7 @@ import {veilClimbEntry,veilClimbClosest,veilClimbUpperEntry} from './veilbreak-c
 import {buildVeilClimb,veilClimbNear} from './veilbreak-climb-route.mjs';
 import {grottoEntry,grottoNear,grottoPassable,grottoLocal} from './nacre-grotto-field.mjs';
 import {buildPearlGrotto} from './nacre-pearl-grotto.mjs';
-import {nacreZone,nacreEntry} from './nacre-sound-field.mjs';
+import {nacreZone,nacreEntry,nacreBarEntry,nacreBarLocal} from './nacre-sound-field.mjs';
 import {coatNacreRock,nacreWaterColours} from './nacre-sound-material.mjs';
 import {veilGroundCell,veinScreeChunk} from './veilbreak-scree.mjs';
 import {buildVeilArch,veilArchNear,veilArchClear,openRainWindow} from './veilbreak-hole-in-the-wall.mjs';
@@ -563,6 +563,7 @@ const expeditions={
  'opal-gauge':mode==='opal-gauge'?opalGaugeEntry():null,
  'veilbreak-rain-window':mode==='veilbreak-rain-window'?openRainWindow():null,
  'nacre-pearl-grotto':mode==='nacre-pearl-grotto'?grottoEntry():null,
+ 'nacre-pearl-narrows':mode==='nacre-pearl-narrows'?nacreBarEntry():null,
  'nacre-sound':mode==='nacre-sound'?nacreEntry():null,
  'veilbreak-upper-bench':mode==='veilbreak-upper-bench'?veilClimbUpperEntry():null,
  'veilbreak-ladder':mode==='veilbreak-ladder'?veilClimbEntry():null,
@@ -1416,6 +1417,7 @@ function turnWindLift(){
  if(windTarget&&windLift.h<.12)windRideStarted=true;
 }
 windButton.onclick=turnWindLift;
+let nacreEntered=false,nacreSwum=false;
 let dockedAtCairn=false,cairnRecorded=false,saltglassAfloat=false,saltglassAtPort=0,saltglassCurrentTrip,opalPuntAfloat=false;
 try{saltglassAtPort=localStorage.getItem('wildshard-saltglass-ferry')==='east'?1:0;}catch{}
 const saltglassCanBoard=()=>saltglassAtDock(saltglassAtPort,state.x,state.z,state.y);
@@ -1612,6 +1614,12 @@ function frame(now){
    }
   }
   if(saltglassAfloat&&saltglassCurrentTrip)saltglassCurrentTrip.advance(state);
+  if(!flying&&!aboard&&nacreZone(state.x,state.z)>.45){
+   const bar=nacreBarLocal(state.x,state.z);
+   if(Math.abs(bar.offset)<19&&bar.t>-.02&&bar.t<.095)nacreEntered=true;
+   if(nacreEntered&&swimming&&Math.abs(bar.offset)<29&&bar.t>.50&&bar.t<.73)nacreSwum=true;
+   if(nacreSwum&&!swimming&&Math.abs(bar.offset)<18&&bar.t>.929&&bar.t<1.018)journeyLog.complete('nacre-shell-islet-landing');
+  }
   if(opalPuntAfloat&&Math.hypot(state.x-OPAL_PUNT.x,state.z-OPAL_PUNT.z)>151)journeyLog.complete('opal-punt-on-the-lake');
   stepSpeed=dt>.00001?Math.hypot(state.x-prevX,state.z-prevZ)/dt:0;hardRun=input.fast;
   if(flying){sail.rotation.z=.075*Math.sin(t*2.15)+((input.right?1:0)-(input.left?1:0))*.13;sail.position.y=.023*Math.sin(t*5.1);}

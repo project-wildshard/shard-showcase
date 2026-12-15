@@ -1,4 +1,4 @@
-import {NACRE,nacreIslets} from './nacre-sound-field.mjs';
+import {NACRE,NACRE_BAR,nacreIslets} from './nacre-sound-field.mjs';
 const f=n=>n.toFixed(9),C=f(Math.cos(NACRE.yaw)),S=f(Math.sin(NACRE.yaw));
 const local=`
  vec2 delta=p.xz-vec2(${f(NACRE.x)},${f(NACRE.z)});
@@ -19,6 +19,14 @@ export const nacreWaterColours=`{
    float rr=length(loc)/(1.+.112*cos(direction*3.+${f(v.roll)})+.069*sin(direction*5.));
    depth=min(depth,18.*(rr-1.02));
   }`).join('')}
+  float t=(q.y-${f(NACRE_BAR.mainland)})/(${f(NACRE_BAR.islet-NACRE_BAR.mainland)});
+  if(t>.03&&t<1.048){
+   float barS=${f(NACRE_BAR.s)}+63.*sin(3.141592654*t)-38.*sin(6.283185307*t);
+   float off=q.x-barS,line=1.-smoothstep(7.,66.,abs(off));
+   float trough=smoothstep(.503,.558,t)*(1.-smoothstep(.652,.708,t));
+   float bank=9.21+4.33*(1.-smoothstep(.03,.185,t))+30.*smoothstep(.798,.971,t)-6.51*trough+.83*cos(t*26.)-.0071*off*off;
+   depth=mix(depth,7.-bank,line*.94);
+  }
   float surfLine=1.-smoothstep(.01,4.3,max(0.,depth));
   float shelf=exp(-max(0.,depth)/10.3);
   vec3 sea=mix(vec3(.009,.079,.115),vec3(.052,.314,.260),shelf*.87);
@@ -53,11 +61,15 @@ export function coatNacreRock(material){
      colour=mix(colour,calcite,max(steep*.91,(1.-turf)*smoothstep(65.,120.,p.y)*.51));
      float chalkPath=abs(q.y-(bend+158.+25.*sin(q.x*.00189+.42)));
      colour=mix(colour,sand*.88,(1.-smoothstep(2.4,8.2,chalkPath))*.92);
+     float bt=(q.y-${f(NACRE_BAR.mainland)})/(${f(NACRE_BAR.islet-NACRE_BAR.mainland)});
+     float barOff=abs(q.x-(${f(NACRE_BAR.s)}+63.*sin(3.141592654*bt)-38.*sin(6.283185307*bt)));
+     float skerry=(1.-smoothstep(6.,16.,barOff))*smoothstep(-.025,.035,bt)*(1.-smoothstep(.94,1.03,bt));
+     colour=mix(colour,mix(sand,calcite,.18+.19*grit),skerry*.84);
      diffuseColor.rgb=mix(diffuseColor.rgb,colour*tide*(.90+.19*grit),zone*.98);
      roughnessFactor=mix(roughnessFactor,.91-.25*(1.-tide),zone);
     }
    }
   `);
  };
- material.customProgramCacheKey=()=>cache()+':nacre-carbonate-tidal-shelves';
+ material.customProgramCacheKey=()=>cache()+':nacre-carbonate-tidal-shelves-and-narrows';
 }

@@ -26,6 +26,26 @@ export function nacreZone(x,z){
  const {s,v}=nacreLocal(x,z);
  return(1-sm(4300,5380,Math.abs(s)))*(1-sm(2400,3480,Math.abs(v)));
 }
+export const NACRE_BAR={s:-1385,mainland:nacreShore(-1385)+108,islet:-747};
+export const nacreBarAxis=t=>NACRE_BAR.s+63*Math.sin(Math.PI*t)-38*Math.sin(t*2*Math.PI);
+export function nacreBarLocal(x,z){
+ const q=nacreLocal(x,z),t=(q.v-NACRE_BAR.mainland)/(NACRE_BAR.islet-NACRE_BAR.mainland);
+ return {t,offset:q.s-nacreBarAxis(t),...q};
+}
+export function nacreBarSeat(t,lateral=0){
+ const v=NACRE_BAR.mainland+(NACRE_BAR.islet-NACRE_BAR.mainland)*t;
+ return {...nacreSeat(nacreBarAxis(t)+lateral,v),t};
+}
+export function nacreBarLevel(t,off=0){
+ const trough=sm(.503,.558,t)*(1-sm(.652,.708,t));
+ return 9.21+4.33*(1-sm(.03,.185,t))+30*sm(.798,.971,t)-6.51*trough+ .83*Math.cos(t*26.)-.0071*off**2;
+}
+export const NACRE_BAR_ENTRY={id:'nacre-pearl-narrows',name:'Nacre · Pearl Narrows',...nacreBarSeat(.012)};
+export const NACRE_BAR_END={id:'nacre-shell-islet',name:'Nacre · Shell Islet Landing',...nacreBarSeat(.961)};
+export function nacreBarEntry(){
+ const a=NACRE_BAR_ENTRY,b=nacreBarSeat(.042);
+ return {...a,yaw:Math.atan2(b.x-a.x,b.z-a.z),pitch:-.104};
+}
 export function nacreHeight(x,z,orig,N){
  const strength=nacreZone(x,z);if(!strength)return orig;
  const {s,v}=nacreLocal(x,z),r=v-nacreShore(s),noise=N(s*.0054+36,v*.0058+26);
@@ -45,6 +65,12 @@ export function nacreHeight(x,z,orig,N){
  const dw=Math.abs(v-nacreWalk(s)),road=25+3.8*Math.sin(s*.00136)+2.01*Math.sin(s*.00381-.44);
  const path=(1-sm(4.5,27,dw))*sm(-4120,-3510,s)*(1-sm(3320,4130,s));
  h+=(road-h)*path;
+ const t=(v-NACRE_BAR.mainland)/(NACRE_BAR.islet-NACRE_BAR.mainland);
+ if(t>=-.08&&t<=1.06){
+  const off=s-nacreBarAxis(t),width=42+22*Math.sin(t*6.28)**2;
+  const blend=(1-sm(8.1,width,Math.abs(off)))*sm(-.012,.033,t)*(1-sm(.975,1.06,t));
+  h+=(nacreBarLevel(t,off)-h)*blend;
+ }
  return orig+(h-orig)*strength;
 }
 export const NACRE_VISTA={id:'nacre-sound',name:'Nacre Sound',...nacreSeat(-1580,nacreWalk(-1580)),major:true,tint:'#639b92'};
