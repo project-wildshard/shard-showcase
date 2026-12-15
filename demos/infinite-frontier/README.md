@@ -2497,3 +2497,11 @@ Volumetric main cables, hangers, handrails and lashings sit against the same wal
 ```sh
 node demos/infinite-frontier/capture-rainsong-woven-cables-native.mjs LOCAL_REVIEW_URL OUTPUT_DIR
 ```
+
+## Fallbank Shelf
+
+A graded, marked trail begins at the far end of Rainsong and continues up to an Atlas overlook above Feather Falls. Stone cairns mark the turns. Walk the whole shelf under native controls.
+
+```sh
+node demos/infinite-frontier/capture-morrowpine-fallbank-native.mjs LOCAL_REVIEW_URL OUTPUT_DIR
+```
