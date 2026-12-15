@@ -2273,3 +2273,11 @@ Two windcloth awnings shade hand-woven baskets, rolled tether lines and hanging 
 ```sh
 node demos/infinite-frontier/capture-opal-pier-cargo.mjs LOCAL_REVIEW_URL OUTPUT_DIR
 ```
+
+## Seven-Rim traverse
+
+Start at the southern trailhead marked in the Atlas, or use `?entry=opal-rim-head`. The route follows dry chalk around the seven basins to the upper rim. The gameplay review traces the marked route through ordinary keyboard movement and mouse steering in one session, without warp, flight or resets.
+
+```sh
+node demos/infinite-frontier/capture-opal-seven-rim-full-walk.mjs LOCAL_REVIEW_URL OUTPUT_DIR
+```

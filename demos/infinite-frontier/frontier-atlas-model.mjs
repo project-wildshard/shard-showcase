@@ -1,6 +1,6 @@
 import {OPAL_REED_PIER} from './opal-reed-pier-field.mjs';
 import {opalGauges} from './opal-gauge-field.mjs';
-import {OPAL_RIM_MARK} from './opal-west-rim-field.mjs';
+import {OPAL_RIM_MARK,opalRimHead} from './opal-west-rim-field.mjs';
 import {OPAL_LANDMARK,OPAL_VISTA,OPAL_SPILL_MARK,OPAL_NORTH_LOOK} from './opal-terraces.mjs';
 import {KESTREL_EAST_GATE} from './kestrel-road-field.mjs';
 import {KESTREL_WAYSTONE} from './kestrel-waystone-field.mjs';
@@ -47,6 +47,7 @@ export const landmarks=[
  KESTREL_RIM,
  KESTREL_WAYSTONE,
  KESTREL_EAST_GATE,
+ {id:'opal-rim-head',name:'Opal · Seven-Rim Trailhead',...opalRimHead()},
  OPAL_RIM_MARK,
  ...opalGauges,
  OPAL_VISTA,
