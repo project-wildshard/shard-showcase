@@ -94,7 +94,7 @@ footer{color:var(--muted);font-size:14px;padding:0 0 40px}
   <div id="note" hidden></div>
  </details>
 </main>
-<footer><div class="wrap">Merged blind reviews (one Opus and one Codex reviewer per room, merged by a third), 56 criteria in six categories. Latest round per room: Cratefall R3, Mossgate R3, Brasscap R2, Driftwood R2, Pine Hollow R2; Nalati, Nine Dragon, Signal Dunes and Sky Reach R1. Compiled 8 December 2026.</div></footer>
+<footer><div class="wrap">Merged blind reviews (one Opus and one Codex reviewer per room, merged by a third), 56 criteria in six categories. Latest round per room: Cratefall R3, Mossgate R3, Signal Dunes R2, Brasscap R2, Driftwood R2, Pine Hollow R2; Nalati, Nine Dragon and Sky Reach R1. Compiled 15 December 2026.</div></footer>
 <script>
 {
 const DATA = /*DATA*/null;
@@ -112,7 +112,7 @@ function col(v){
 const R = DATA.rooms, C = DATA.cats;
 const SHORT = {G: 'Graphics', W: 'World', M: 'MMO', A: 'Animation', U: 'UI and HUD', P: 'Polish'};
 document.getElementById('dek').textContent =
-  `Cratefall leads at ${f2(R[0].overall)}, the only room over 7. Driftwood, just remastered, jumps from last to fourth. Polish is the weakest category everywhere except Nalati, where it is the HUD.`;
+  `Signal Dunes, just remastered to V2, jumps from eighth to first at ${f2(R[0].overall)}, edging Cratefall; they are the two rooms over 7. Polish is the weakest category everywhere except Nalati, where it is the HUD.`;
 
 document.getElementById('pods').innerHTML = DATA.top.map(t => `
  <div class="pod"><h3>${esc(t.name)}</h3><ol>${t.rows.map(r =>

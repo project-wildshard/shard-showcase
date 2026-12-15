@@ -45,3 +45,27 @@ agree on the shape: the Singer, whip climbs and Uzur-Tor carry it;
 loose slopes, a camera that buries itself in rock and golems, and
 early fights against over-level foes hold polish back (6.67 and
 6.50). Both needed the room's debug and bots to reach the ending.
+
+## Merged: 7.10, first of nine
+
+The merger didn't need to play: nothing split by 3, and the one
+2-point gap (W8, exploring pays) went to 7 on Codex's captures of a
+cache, a shard and a rubbing paying out. It took polish to 6.50 and
+P7 to 6, because neither run reached the ending on its own: Opus used
+the room's debug jump and bots, Codex its Chapter 9 save, staged
+travel, two debug heals and a debug turn for the crown prompt. That
+is the headline for the next run, more than any score.
+
+At 7.10 Dunes edges Cratefall R3 (7.02) for first, from eighth. It
+leads graphics, animation, and ties UI and polish; world and MMO are
+third. In the room as `docs/REVIEW-R2.md` (`37bab67`); `review_copy`
+needed the merged header's SHA in backticks, and its "BORROW beside
+this file" line was softened since no R2 brief exists yet. The pairs
+only rewrapped (no Dunes pair), so they were restored. The scores
+page got a new Dunes paragraph, Mossgate's "best-animated" line
+corrected, and the intro; republished at the same link (it is public)
+and sent as a file. The board took the new data and catalogue.
+
+Scratch: the Codex build copy (477 MB) is gone; the ~150 MB of O/ and
+C/ captures the review cites stay in `tmp/zone-review/` until Jake
+has read it (its `.owner` says so).
