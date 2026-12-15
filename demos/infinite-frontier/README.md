@@ -1897,3 +1897,11 @@ This unseeded native review tracks the voyage in the game journal, walks to the 
 ```sh
 node demos/infinite-frontier/capture-crown-complete-expedition.mjs LOCAL_REVIEW_URL OUTPUT_DIR
 ```
+
+## Steam fault
+
+A charted fault line in the Crown basin produces wind-bent columns of steam. The field stays visible from the rim, and the player can walk the actual floor beside it.
+
+```sh
+node demos/infinite-frontier/capture-native-local-w890.mjs LOCAL_REVIEW_URL OUTPUT_DIR
+```

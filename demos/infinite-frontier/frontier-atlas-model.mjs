@@ -1,3 +1,4 @@
+import {crownSteamLandmark} from './arc-crown-steam-site.mjs';
 import {crownRimLookout} from './arc-crown-rim-trail.mjs';
 import {crownLandmark,crownNorthRim} from './arc-crown-cirque.mjs';
 import {arcRoadLandmarks} from './frontier-graded-routes.mjs';
@@ -37,6 +38,7 @@ export const landmarks=[
  sillMapPin,
  crownLandmark,
  crownNorthRim,
+ crownSteamLandmark,
  crownRimLookout,
  {id:'wayfarer',name:'Wayfarer Arches',x:-40,z:-360},
  {id:'bridgewatch',name:'Bridgewatch Hollow',x:-208,z:-320},
