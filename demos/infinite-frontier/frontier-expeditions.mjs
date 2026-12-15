@@ -5,6 +5,8 @@ import {landmarks} from './frontier-atlas-model.mjs';
 const mark=(id)=>landmarks.find(a=>a.id===id);
 export const expeditions=[
  ...farExpeditions,
+ {id:'opal-punting-from-reed-pier',title:'Across the High Water',brief:'Take the punt out on the third lake.',goals:[{id:'opal-punt-on-the-lake',name:'Take the Opal punt out from Reed Pier',hint:'Walk to the shelter, board with F, and pole at least 150 m out on the level lake.',mark:mark('opal-reed-pier')}]},
+
  {id:'opal-terrace-survey',title:'Three Levels of Opal',brief:'Follow the dry rim and record the three stepped watermarks.',goals:opalGauges.map(p=>({id:p.id,name:'Record '+p.title+' at '+p.level+' m',hint:'Walk up to the brass-topped gauge and press E.',mark:p}))},
  {id:'kestrel-mile-arch',title:'A Mile in Slate',brief:'Find the old Mile Arch in the western reach of Kestrel Gates.',goals:[{id:'kestrel-mile-etched',name:'Trace the slate register',hint:'Walk through the stone opening and press E at the tablet beyond it.',mark:mark('kestrel-waystone')}]},
 

@@ -2249,3 +2249,11 @@ The near groves generate a seeded, mipmapped twig and needle cutout instead of r
 ```sh
 node demos/infinite-frontier/capture-opal-needle-cutouts.mjs LOCAL_REVIEW_URL OUTPUT_DIR
 ```
+
+## A punt on the high lake
+
+At Reed Pier, F boards an articulated punt on the actual 154 m water surface. Movement and hull samples stay inside the live lake. The real game review boards, crosses open water, returns to the slip and steps back onto the pier.
+
+```sh
+node demos/infinite-frontier/capture-opal-punt-native.mjs LOCAL_REVIEW_URL OUTPUT_DIR
+```
