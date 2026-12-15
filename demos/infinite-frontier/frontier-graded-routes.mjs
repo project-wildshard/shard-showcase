@@ -1,3 +1,4 @@
+import {emberRimPoint} from './emberbraid-fan-field.mjs';
 import {STAVEHAVEN_TRACE} from './nacre-sound-field.mjs';
 import {staveTraceLength} from './nacre-stavehaven-field.mjs';
 import {NACRE_COAST_COURSE,NACRE_HARP_COURSE,NACRE_STAVE_COURSE} from './nacre-coast-skiff-route.mjs';
@@ -38,3 +39,7 @@ export const arcRoadLandmarks=[
  {id:'arc-ashwind-road',name:'Ashwind Station',...glassCoilSeat(17135,5867)},
  {id:'arc-windgate-road',name:'Three Wind Gates',...glassCoilSeat(19847,5791)}
 ];
+
+const emberRimLine=Array.from({length:92},(_,i)=>emberRimPoint(-4600+i*99));
+gradedRoutes.push({id:'atlas-emberbraid-east-rim',name:'Emberbraid Banded Rim',colour:'#ac7b63',
+ length:emberRimLine.slice(1).reduce((m,q,i)=>m+Math.hypot(q.x-emberRimLine[i].x,q.z-emberRimLine[i].z),0),points:emberRimLine});

@@ -1,3 +1,5 @@
+import {coatEmberFan,emberFanWater} from './emberbraid-fan-material.mjs';
+import {emberBraidZone,emberRimEntry} from './emberbraid-fan-field.mjs';
 import {staveTwilight} from './nacre-stavehaven-light-field.mjs';
 import {staveFisheryNear,buildStaveFishery} from './nacre-stavehaven-fishery.mjs';
 import {staveStrataNear,buildStaveStrata} from './nacre-stavehaven-strata.mjs';
@@ -342,6 +344,7 @@ coatKestrelStrata(material);
 coatOpalTravertine(material);
 coatVeilbreak(material);
 coatNacreRock(material);
+coatEmberFan(material);
 coatMorrowpine(material);
 coatSaltglassSand(material);
 coatSkyrimeTrough(material);
@@ -477,6 +480,7 @@ const water=new T.Mesh(new T.PlaneGeometry(TILE*13,TILE*13).rotateX(-Math.PI/2),
  ${saltglassWaterHook}
  ${glassCoilWaterHook}
  ${nacreWaterColours}
+ ${emberFanWater}
  float longwaterSurfaceMask=0.;
  ${morrowWaterColours}
  float d=distance(cameraPosition,surf);
@@ -607,6 +611,7 @@ const expeditions={
  'opal-reed-pier':mode==='opal-reed-pier'?opalPierEntry():null,
  'opal-gauge':mode==='opal-gauge'?opalGaugeEntry():null,
  'veilbreak-rain-window':mode==='veilbreak-rain-window'?openRainWindow():null,
+ 'emberbraid-rim':mode==='emberbraid-rim'?emberRimEntry():null,
  'nacre-stavehaven':mode==='nacre-stavehaven'?stavehavenEntry():null,
  'nacre-outer-harp':mode==='nacre-outer-harp'?nacreHarpEntry():null,
  'nacre-pearl-grotto':mode==='nacre-pearl-grotto'?grottoEntry():null,
@@ -1389,6 +1394,18 @@ function stream(force=false){
   scene.fog.density=scene.fog.density*(1.-outerCopper)+.000211*outerCopper;
   water.material.uniforms.waterSun.value.lerp(light.normalize(),outerCopper);
  }
+ const ember=emberBraidZone(state.x,state.z);
+ if(ember>.001&&!(blueHour&&!legacyWeather)){
+  const beam=sun.position.clone().sub(sun.target.position).lerp(new T.Vector3(264,156,265),ember*.97);
+  sun.position.copy(sun.target.position).add(beam);
+  sun.color.lerp(new T.Color('#ffcc9d'),ember*.89);
+  sun.intensity+=.53*ember;
+  skyFill.color.lerp(new T.Color('#94b3d4'),ember*.86);
+  skyFill.groundColor.lerp(new T.Color('#736458'),ember*.81);
+  skyFill.intensity*=1-.16*ember;
+  scene.fog.density=scene.fog.density*(1.-ember)+.000192*ember;
+  water.material.uniforms.waterSun.value.lerp(beam.normalize(),ember);
+ }
  const veilSun=veilZone(state.x,state.z);
  if(veilSun>.001&&!(blueHour&&!legacyWeather)){
   const raking=sun.position.clone().sub(sun.target.position).lerp(new T.Vector3(-270,207,236),veilSun*.96);
@@ -1407,7 +1424,7 @@ function stream(force=false){
  if(!legacyWeather){
   weatherDirection.copy(sun.position).sub(sun.target.position);
   const r=skyRange<1350&&state.y>192?'Skyshard Reach':skyrimeStrength(state.x,state.z)>.62?'Highfold Peaks':climate(state.x,state.z).name;
-  const palette=weatherFor(r,{coast:coastal>.32,lateCoast,oasis:oasis>.32,fold:foldRange<860,rift:rift>.2,fen:fen>.2,desert:windRange<840,blueHour,russet:russet>.57,fenbreak:afterRain>.36,ashlight:ashLight>.48,dolomite:ivoryLight>.51,windward:saltglassLight>.53,fernbreak:fernBlend>.49&&renderURL.get('fern-sky')!=='plain',glassrise:glassSky>.49,ashwind:arcLook>.56,cloudroot:cloudVeil>.41,kestrelDawn:kestrelDawn>.38,opalSun:opalSun>.40,veilbreak:veilSun>.43,nacre:nacreSea>.43,outerCopper,morrow:pineWeather>.43});
+  const palette=weatherFor(r,{coast:coastal>.32,lateCoast,oasis:oasis>.32,fold:foldRange<860,rift:rift>.2,fen:fen>.2,desert:windRange<840,blueHour,russet:russet>.57,fenbreak:afterRain>.36,ashlight:ashLight>.48,dolomite:ivoryLight>.51,windward:saltglassLight>.53,fernbreak:fernBlend>.49&&renderURL.get('fern-sky')!=='plain',glassrise:glassSky>.49,ashwind:arcLook>.56,cloudroot:cloudVeil>.41,kestrelDawn:kestrelDawn>.38,opalSun:opalSun>.40,veilbreak:veilSun>.43,nacre:nacreSea>.43,outerCopper,ember:ember>.45,morrow:pineWeather>.43});
   weatherSky.setLook(palette,weatherDirection);
  }
  renderer.shadowMap.needsUpdate=true;
@@ -2116,6 +2133,7 @@ function worldPlaceName(x,z){
  if(Math.hypot(p.u,p.v)<3600)return 'Glasscoil Caldera';
  if(morrowZone(x,z)>.43)return 'Morrowpine Basin';
  if(nacreZone(x,z)>.46)return 'Nacre Sound';
+ if(emberBraidZone(x,z)>.48)return 'Emberbraid Fan';
  if(veilZone(x,z)>.44)return 'Veilbreak Escarpment';
  if(opalZone(x,z)>.47)return 'Opal Terraces';
  if(isKestrelGates(x,z))return 'Kestrel Gates';

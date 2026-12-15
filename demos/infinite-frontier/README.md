@@ -2769,3 +2769,11 @@ The dense distance mesh joins the streamed shore at shared samples and keeps the
 ```sh
 node demos/infinite-frontier/capture-nacre-joined-ocean-native.mjs LOCAL_REVIEW_URL OUTPUT_DIR
 ```
+
+### Emberbraid Fan
+
+Far beyond Ivory Gorge, three rivers split around pale bars inside a rust-red sediment fan. The channel has 20 km of sampled wet bed and a 9.27 km mapped rim. The near approach uses the same terrain for actual walking, streaming and the Atlas, with a separate folded-rock palette.
+
+```sh
+node demos/infinite-frontier/capture-emberbraid-rim-native.mjs LOCAL_REVIEW_URL OUTPUT_DIR
+```

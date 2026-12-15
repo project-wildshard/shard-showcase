@@ -1,0 +1,54 @@
+export const EMBERBRAID=Object.freeze({x:-226360,z:57600,yaw:.69,span:22800,width:7490});
+const {x:X,z:Z,yaw}=EMBERBRAID,C=Math.cos(yaw),S=Math.sin(yaw);
+const clip=t=>Math.max(0,Math.min(1,t)),sm=(a,b,t)=>{const x=clip((t-a)/(b-a));return x*x*(3-2*x);};
+const blend=(a,b,t)=>a+(b-a)*t;
+export const emberSeat=(s,v)=>({x:X+C*s+S*v,z:Z-S*s+C*v});
+export function emberLocal(x,z){const a=x-X,b=z-Z;return {s:C*a-S*b,v:S*a+C*b};}
+export const emberAxis=s=>207*Math.sin(s*.000716+.33)+121*Math.sin(s*.00169-1.24)+46*Math.sin(s*.00398+.10);
+export const emberEast=s=>205+83*Math.sin(s*.00108+.52)+106*Math.sin(s*.000412+.61);
+export const emberWest=s=>182+45*Math.sin(s*.00139+2.25)+102*Math.cos(s*.00038+.62);
+export function emberWidth(s){
+ const a=Math.sin(s*.00115+.60),b=Math.sin(s*.00383+.83);
+ return 44+17*a*a+15*b*b;
+}
+function zone(s,v){return (1-sm(10100,12320,Math.abs(s)))*(1-sm(2328,4310,Math.abs(v-emberAxis(s))));}
+export function emberBraidZone(x,z){
+ if(Math.abs(x-X)>13510||Math.abs(z-Z)>11400)return 0;
+ const {s,v}=emberLocal(x,z);return zone(s,v);
+}
+export function emberBranches(s){
+ const axis=emberAxis(s),a=sm(.34,.61,Math.sin(s*.000283+.72)),b=sm(.35,.71,Math.cos(s*.000419-1.12));
+ return [{v:axis,w:emberWidth(s)},{v:axis+emberEast(s)*a,w:(38+14*Math.sin(s*.00176))*a},{v:axis-emberWest(s)*b,w:(36+11*Math.cos(s*.00171))*b}];
+}
+export const emberRimV=s=>emberAxis(s)+721+73*Math.sin(s*.0014-.3);
+export const emberTrailY=s=>114+12*Math.sin(s*.00165)+7*Math.sin(s*.00451+.27);
+export function emberBraidHeight(x,z,bed,N){
+ if(Math.abs(x-X)>13510||Math.abs(z-Z)>11400)return bed;
+ const {s,v}=emberLocal(x,z),w=zone(s,v);
+ if(w<.0001)return bed;
+ const axis=emberAxis(s),bank=Math.abs(v-axis),bench=N(s*.0011-61,v*.00154+13),ash=N(s*.017+14,v*.019-55);
+ const vein=1-Math.abs(2*N(s*.00393+91,v*.0061-17)-1);
+ const shoulder=sm(336,958,bank),continental=sm(957,1850,bank);
+ const shelf=sm(342+31*Math.sin(s*.013),421+23*Math.cos(s*.009),bank);
+ const scallop=sm(599+43*Math.sin(s*.0044),692+56*Math.cos(s*.00393+.5),bank);
+ const butteWeight=Math.max(0,1-Math.abs(2*N(s*.000881-.23,v*.00132+15)-1));
+ const spires=continental*(17+139*butteWeight**4)*(1-sm(2240,4150,bank));
+ let h=15+8*bench+45*shoulder+26*shelf+37*scallop+spires+((1+vein*12)*shoulder+1.3)*(ash-.5);
+ for(const q of emberBranches(s)){
+  if(q.w<3)continue;
+  const d=Math.abs(v-q.v),g=sm(q.w*.76,q.w*1.46,d);
+  const channel=-8+2.8*Math.sin(v*.097+s*.007);
+  h=blend(Math.min(h,channel),h,g);
+ }
+ const vTrail=Math.abs(v-emberRimV(s));
+ const tread=(1-sm(4.4,35,vTrail))*sm(-5250,-4600,s)*(1-sm(4410,4820,s));
+ h=blend(h,emberTrailY(s),tread);
+ return blend(bed,h,w);
+}
+export const EMBER_FAN_MARK={id:'emberbraid-fan',name:'Emberbraid Fan',...emberSeat(86,emberRimV(86)),major:true,tint:'#be7454'};
+export const EMBER_FAN_JUNCTION={id:'emberbraid-junction',name:'Emberbraid · Three Waters',...emberSeat(-305,emberAxis(-305)),tint:'#a9795a'};
+export const emberRimPoint=s=>emberSeat(s,emberRimV(s));
+export function emberRimEntry(){
+ const a=emberRimPoint(-170),b=emberRimPoint(-112);
+ return {...a,yaw:Math.atan2(b.x-a.x,b.z-a.z),pitch:-.09};
+}

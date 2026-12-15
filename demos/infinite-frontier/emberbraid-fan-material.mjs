@@ -1,0 +1,62 @@
+import {EMBERBRAID} from './emberbraid-fan-field.mjs';
+const f=v=>v.toFixed(8),c=f(Math.cos(EMBERBRAID.yaw)),s=f(Math.sin(EMBERBRAID.yaw));
+const geometry=`
+ vec2 d0=worldP-vec2(${f(EMBERBRAID.x)},${f(EMBERBRAID.z)});
+ vec2 q=vec2(dot(d0,vec2(${c},-${s})),dot(d0,vec2(${s},${c})));
+ float terrace=207.*sin(q.x*.000716+.33)+121.*sin(q.x*.00169-1.24)+46.*sin(q.x*.00398+.10);
+ float b0=q.y-terrace, bank=abs(b0);
+ float province=(1.-smoothstep(10100.,12320.,abs(q.x)))*(1.-smoothstep(2328.,4310.,bank));
+`;
+export const emberFanWater=`{
+ vec2 worldP=p;${geometry}
+ if(province>.001){
+  float bars=.5+.5*sin(q.x*.032+q.y*.057-clock*.42+.62*sin(q.x*.086-q.y*.014));
+  float turbid=.5+.5*sin(q.x*.00383-q.y*.011+clock*.135);
+  vec3 flow=mix(vec3(.029,.124,.139),vec3(.178,.206,.143),turbid*.55);
+  flow*=.95+.10*bars;
+  flow=mix(flow,vec3(.30,.405,.430),f*.79);
+  flow+=vec3(.69,.412,.26)*sun*.71;
+  rgb=mix(rgb,flow,province);
+ }
+}`;
+export function coatEmberFan(material){
+ const prior=material.onBeforeCompile.bind(material),cache=material.customProgramCacheKey.bind(material);
+ material.onBeforeCompile=shader=>{
+  prior(shader);const key='#include <normal_fragment_maps>';
+  shader.fragmentShader=shader.fragmentShader.replace(key,key+`
+   {
+    vec2 worldP=pFrontier.xz;
+    if(abs(worldP.x-(${f(EMBERBRAID.x)}))<13520.&&abs(worldP.y-(${f(EMBERBRAID.z)}))<11420.){
+     ${geometry}
+     if(province>.001){
+      vec3 x0=dFdx(frontierDerivativePosition()),y0=dFdy(frontierDerivativePosition());
+      vec3 normal=normalize(cross(x0,y0)+vec3(0.,1.e-11,0.));
+      float face=1.-smoothstep(.24,.79,abs(normal.y));
+      float breadth=max(length(x0),length(y0)),pY=pFrontier.y;
+      float macro=fBm(q*vec2(.0057,.011)+vec2(17.,67.));
+      float cut=fBm(q*vec2(.044,.027)+vec2(3.,15.));
+      float grain=mix(lsN(q*.83-49.),.5,smoothstep(.22,1.6,breadth));
+      float tilt=pY+.063*q.y-.047*q.x+macro*11.9;
+      float pack=(.25+.03*macro)*tilt+.65*sin(tilt*.185);
+      float bands=.5+.5*sin(pack),thin=.5+.5*sin(pack*2.68+.84*cut);
+      float plaster=mix(bands,.51,smoothstep(.3,2.18,fwidth(pack)));
+      float oxidation=.47*macro+.26*plaster+.27*cut;
+      vec3 oxide=mix(vec3(.179,.066,.043),vec3(.612,.300,.155),oxidation);
+      vec3 ash=mix(vec3(.302,.236,.178),vec3(.647,.465,.289),.62*macro+.38*grain);
+      vec3 clay=mix(ash,oxide,smoothstep(14.,64.,pY)*(.42+.56*face));
+      float slips=smoothstep(.77,.98,thin)*(.23+.77*face);
+      clay=mix(clay,ash*.91,slips*.26);
+      clay*=.84+.22*grain-.29*face*smoothstep(.59,.86,cut);
+      vec3 sedge=mix(vec3(.142,.181,.086),vec3(.357,.334,.147),macro);
+      clay=mix(clay,sedge,.56*smoothstep(15.,30.,pY)*(1.-smoothstep(38.,58.,pY))*smoothstep(.45,.75,cut)*(1.-face));
+      float path=abs(q.y-(terrace+721.+73.*sin(q.x*.0014-.3)));
+      clay=mix(clay,ash*.94,(1.-smoothstep(3.2,6.4,path))*smoothstep(-4700.,-4440.,q.x)*(1.-smoothstep(4300.,4570.,q.x)));
+      diffuseColor.rgb=mix(diffuseColor.rgb,clay,province*.985);
+      roughnessFactor=mix(roughnessFactor,.93-.14*(1.-smoothstep(8.7,14.,pY)),province);
+     }
+    }
+   }
+  `);
+ };
+ material.customProgramCacheKey=()=>cache()+':emberbraid-banded-oxide-sediments';
+}

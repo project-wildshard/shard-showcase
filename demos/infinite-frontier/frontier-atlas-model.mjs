@@ -1,3 +1,4 @@
+import {EMBER_FAN_MARK,EMBER_FAN_JUNCTION} from './emberbraid-fan-field.mjs';
 import {STAVEHAVEN_MARK,STAVEHAVEN_RIM} from './nacre-sound-field.mjs';
 import {MORROW_RIDGE_REST} from './morrowpine-ridge-rest-field.mjs';
 import {NACRE_HARP_MARK} from './nacre-sound-field.mjs';
@@ -51,6 +52,7 @@ export const WORLD_VISIT_LIMIT=1e8;
 export const atlasSpans=[1600,4800,16000,54000,160000,420000,720000,1440000];
 export const CONTINENTAL_ATLAS_SPAN=1440000;
 export const continentalLandmarks=[
+ EMBER_FAN_MARK,
  MORROW_PASS,
  NACRE_VISTA,
  NACRE_HARP_MARK,
@@ -66,6 +68,7 @@ export const continentalLandmarks=[
 ];
 export const landmarks=[
  ...continentalLandmarks,
+ EMBER_FAN_JUNCTION,
  MORROW_MERE,
  MORROW_SPAN,
  MORROW_FEATHER_FALL,
