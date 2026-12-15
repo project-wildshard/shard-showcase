@@ -3161,3 +3161,11 @@ Seven rooted trees follow the contours of the harbor descent. Seeded tapering br
 ```sh
 node demos/infinite-frontier/capture-frostglass-quince-courts-native.mjs LOCAL_REVIEW_URL OUTPUT_DIR
 ```
+
+### Frostglass: finite-depth coastal clouds
+
+The region’s ray-marched coastal cloud slab shades its own base and tracks viewpoint and weather time. The old planar deck remains available via frost-sky=flat for comparison.
+
+```sh
+node demos/infinite-frontier/capture-frostglass-chart-street-clouds-native.mjs LOCAL_REVIEW_URL OUTPUT_DIR
+```

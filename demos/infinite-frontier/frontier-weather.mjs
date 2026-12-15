@@ -80,25 +80,38 @@ export function weatherFor(region,{coast=false,lateCoast=true,oasis=false,fold=f
   water:cold?'#506682':'#596d84',cover:base.cover*.64,heat:base.heat*.19,blue:1,aurora:cold?.94:0};
 }
 
-export function makeFrontierWeatherSky(origin){
+export function makeFrontierWeatherSky(origin,{frostVolume=true}={}){
  const palette=weatherFor('Amber Vale');
  const uniforms={
   worldOrigin:{value:origin},wdClock:{value:0},surfaceSun:{value:new T.Vector3(-.5,.55,-.4).normalize()},
   worldEye:{value:new T.Vector3()},zenith:{value:new T.Color(palette.sky)},horizon:{value:new T.Color(palette.horizon)},
   sunlit:{value:new T.Color(palette.sunrise)},cloudLit:{value:new T.Color(palette.cloud)},cloudDark:{value:new T.Color(palette.under)},
-  cover:{value:palette.cover},thermal:{value:palette.heat},frostSky:{value:0},cheap:{value:0},blue:{value:0},aurora:{value:0}
+  cover:{value:palette.cover},thermal:{value:palette.heat},frostSky:{value:0},frostVolume:{value:frostVolume?1:0},cheap:{value:0},blue:{value:0},aurora:{value:0}
  };
  const m=new T.ShaderMaterial({side:T.BackSide,depthWrite:false,uniforms,vertexShader:`
   varying vec3 castDirection;
   void main(){castDirection=position;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`,
  fragmentShader:`
   varying vec3 castDirection;uniform vec3 surfaceSun,worldEye,zenith,horizon,sunlit,cloudLit,cloudDark;
-  uniform vec2 worldOrigin;uniform float wdClock,cover,thermal,cheap,blue,aurora,frostSky;
+  uniform vec2 worldOrigin;uniform float wdClock,cover,thermal,cheap,blue,aurora,frostSky,frostVolume;
   float skHash(vec2 q){vec3 p=fract(q.xyx*vec3(.1031,.11369,.13787));p+=dot(p,p.yzx+19.19);return fract((p.x+p.y)*p.z);}
   float skN(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(skHash(i),skHash(i+vec2(1.,0.)),f.x),mix(skHash(i+vec2(0.,1.)),skHash(i+1.),f.x),f.y);}
   float billow(vec2 p){
    vec2 a=vec2(skN(p*.38-28.1),skN(p*.38+72.3));
    return skN(p+a*.49)*.57+skN(p*2.23+5.23)*.25+skN(p*4.63-11.1)*.12+skN(p*9.2+39.5)*.06*(1.-cheap);
+  }
+  float frostCloudDensity(vec3 p,float coarse){
+   vec2 drift=vec2(wdClock*.0044,-wdClock*.0026);
+   vec2 uv=p.xz*.00128+drift;
+   vec2 warp=vec2(skN(uv*.84+13.1),skN(uv*.72-8.7))-.5;
+   uv+=warp*.33;
+   float wet=skN(uv*.44+34.3),packet=skN(uv+vec2(41.3,-12.4)+vec2(p.y*.0014,-p.y*.00034));
+   float cell=skN(uv*2.36+vec2(14.*coarse,-12.7)+vec2(p.y*.0039,-p.y*.0021));
+   float rib=skN(uv*5.05+vec2(-8.3,15.7)-vec2(p.y*.0049,p.y*.0056));
+   float room=(.59*packet+.29*cell+.10*rib+.17*wet)-.038;
+   float foot=439.+177.*(wet-.5),cap=818.+151.*(packet-.48);
+   float edge=smoothstep(foot,foot+78.,p.y)*(1.-smoothstep(cap-93.,cap,p.y));
+   return smoothstep(.54,.78,room)*edge;
   }
   void main(){
    vec3 r=normalize(castDirection);float high=max(r.y,0.);
@@ -108,7 +121,7 @@ export function makeFrontierWeatherSky(origin){
    vec3 ambient=mix(zenith*.77,horizon*1.38,haze);
    ambient+=sunlit*aureole*(.48+.62*haze)+sunlit*disc*2.47;
    vec2 g=worldEye.xz+worldOrigin;float clearAir=1.;
-   if(high>.009){
+   if(high>.009&&(frostVolume<.5||frostSky<.99)){
     vec2 drift=vec2(wdClock*.0056,-wdClock*.0028);
     vec2 base=(r.xz/(high+.132))*.77+g*.000285+drift;
     float coverage=.68-(cover*.33);
@@ -131,7 +144,7 @@ export function makeFrontierWeatherSky(origin){
     }
     ambient=ambient*(.24+.76*through)+accum*.86;clearAir=through;
    }
-   if(frostSky>.002&&high>.006){
+   if(frostSky>.002&&high>.006&&frostVolume<.5){
     // A separate moving sea-cloud deck: elongated streets, dark lower
     // roll and sunlight on the broken upwind lip.
     vec2 axis=vec2(dot(r.xz,vec2(.736,-.677)),dot(r.xz,vec2(.677,.736)));
@@ -162,6 +175,36 @@ export function makeFrontierWeatherSky(origin){
     vec3 cold=mix(ambient,bias,.29*clearAir);
     ambient=mix(ambient,cold*(.15+.85*deckThrough)+deckSum,clamp(frostSky,0.,1.)*.91);
     clearAir*=deckThrough;
+   }
+   if(frostVolume>.5&&frostSky>.002&&high>.009){
+    // Mid-altitude lobes have parallax, finite depth, a lit upper flank and
+    // cool bases; a separate low haze sheet keeps the waterline continuous.
+    float start=max(0.,(355.-worldEye.y)/max(.009,high));
+    float end=min(13500.,(866.-worldEye.y)/max(.009,high));
+    float mn=mix(9.,5.,step(.5,cheap)),stride=max(0.,end-start)/mn;
+    float transmission=1.;vec3 incoming=vec3(0.);
+    if(end>start)for(int k=0;k<9;k++){
+     if(float(k)>=mn||transmission<.031)break;
+     float s=start+(float(k)+.535)*stride;
+     vec3 sampleP=vec3(g.x,worldEye.y,g.y)+r*s;
+     float d=frostCloudDensity(sampleP,0.);
+     if(d>.016){
+      float sunFog=frostCloudDensity(sampleP+surfaceSun*108.,0.);
+      float floor=smoothstep(432.,754.,sampleP.y);
+      float scatter=exp(-2.9*sunFog)*(.57+.43*floor);
+      float a=1.-exp(-d*min(stride,490.)*.0068);
+      vec3 cool=cloudDark*.83,white=cloudLit*1.32+sunlit*.20*pow(mu,5.);
+      vec3 sampleLight=mix(cool,white,.27+.68*scatter);
+      sampleLight=mix(sampleLight,horizon*1.29,.49*(1.-exp(-s*.000158)));
+      incoming+=transmission*sampleLight*a;
+      transmission*=1.-a;
+     }
+    }
+    float low=1.-smoothstep(.025,.231,high);
+    vec3 seaAir=mix(ambient*vec3(.92,.99,1.05),horizon*1.31,low*.30);
+    vec3 slab=seaAir*transmission+incoming;
+    ambient=mix(ambient,slab,frostSky*(.80+.20*smoothstep(.022,.115,high)));
+    clearAir*=transmission;
    }
    if(blue>.003&&high>.026){
     float az=atan(r.x,r.z);
@@ -225,6 +268,7 @@ export function makeFrontierWeatherSky(origin){
   },
   current:()=>current,
   coastalSky:()=>uniforms.frostSky.value,
+  coastalVolume:()=>!!uniforms.frostVolume.value&&uniforms.frostSky.value>.5,
   fog:()=>fog,
   reflection:()=>reflection
  };
