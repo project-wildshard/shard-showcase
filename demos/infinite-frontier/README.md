@@ -2569,3 +2569,11 @@ An open timber and slate pavilion gives the walk a destination. Approach the bra
 ```sh
 node demos/infinite-frontier/capture-morrowpine-water-survey-native.mjs LOCAL_REVIEW_URL OUTPUT_DIR
 ```
+
+## Clean shallows
+
+Generic terrain cover now follows the high tarn waterline too. Reeds and scree remain on the dry banks without peeking through open water.
+
+```sh
+node demos/infinite-frontier/capture-morrowpine-tarn-gorge-cover-native.mjs LOCAL_REVIEW_URL OUTPUT_DIR
+```

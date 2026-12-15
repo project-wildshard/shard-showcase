@@ -1,3 +1,4 @@
+import {morrowTarnPlantGround} from './morrowpine-headwater-field.mjs';
 import {nacreZone,nacreLocal,nacreShore} from './nacre-sound-field.mjs';
 import {opalWaterAt} from './opal-terraces.mjs';
 import {rainwoodTrailDistance} from './rainwood-trail-math.mjs';
@@ -24,7 +25,7 @@ export function coverGorgeChunk(cx,cz,n=NEAR,sample=null){
   if(nacreZone(x,z)>.55){const q=nacreLocal(x,z);if(Math.abs(q.v-nacreShore(q.s))<210)continue;}
   const seat=land(x,z),{d,bank,macro}=seat,y=ground(x,z),slope=Math.hypot(ground(x+1.4,z)-y,ground(x,z+1.4)-y)/1.4,
    texture=noise(x*.039,z*.039,SEED+109);
-  if(y<WATER+.25)continue;
+  if(y<WATER+.25||!morrowTarnPlantGround(x,z,y,.61))continue;
   if(iceSurfaceCut(x,z,y))continue;
   if(rainwoodTrailDistance(x,z)<2.68)continue;
   if(slope>.46&&hash(a,b,SEED+973)>.88){
@@ -49,7 +50,8 @@ export function coverGorgeChunk(cx,cz,n=NEAR,sample=null){
   for(let k=0;k<5;k++){
    const u=x+(hash(a+k,b,SEED+987)-.5)*1.83,v=z+(hash(a,b+k,SEED+988)-.5)*1.83;
    if(opalWaterAt(u,v))continue;
-   const y0=ground(u,v),t=hash(a+k,b,SEED+990)*Math.PI*2,xh=Math.cos(t),zh=Math.sin(t);
+   const y0=ground(u,v);if(!morrowTarnPlantGround(u,v,y0,.39))continue;
+   const t=hash(a+k,b,SEED+990)*Math.PI*2,xh=Math.cos(t),zh=Math.sin(t);
    const h=(.16+.44*hash(a,b+k,SEED+991))*(fen?2.90:riverMargin?1.21:1),w=.025+.049*hash(a+k,b,SEED+992);
    const c=grassColors[Math.floor(hash(a,b+k,SEED+993)*grassColors.length)];
    const lo=c.clone().multiplyScalar(.69),mid=c.clone().multiplyScalar(.93),hi=c.clone().lerp(grassColors[3],.31);
