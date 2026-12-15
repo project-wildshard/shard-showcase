@@ -14,6 +14,8 @@ export function fernChannelLevel(v){
  return (23.5+96*(1-sm(-835,-565,v))+73*(1-sm(-1580,-1430,v))+
    11*(1-sm(490,1340,v))+4*Math.sin(v/293));
 }
+export function fernWaterHalfWidth(v){return 9.5+2.7*Math.sin(v/180+1.2)+1.08*Math.cos(v/61-1.1);}
+export function fernWaterElevation(v){return fernChannelLevel(v)+1.5;}
 export function fernreachHeight(x,z,h,N){
  const {u,v}=fernLocal(x,z);if(Math.abs(u)>FERNREACH.RX||Math.abs(v)>FERNREACH.RZ)return h;
  const influence=(1-sm(2060,3300,Math.abs(u)))*(1-sm(2200,3510,Math.abs(v)));
@@ -30,7 +32,11 @@ export function fernreachHeight(x,z,h,N){
  const overhang=26*rock*sm(78,245,d)*(1-sm(321,473,d))*Math.sin(v*.013+u*.007);
  const peak=core+wall*ledge+overhang;
  const basin=mix(peak,h,sm(420,1880,d)*.81);
- return mix(h,basin,influence*.99);
+ const base=mix(h,basin,influence*.99);
+ const channelWidth=fernWaterHalfWidth(v),corridor=1-sm(channelWidth+4.6,channelWidth+13.6,d),
+ measure=(1-sm(1880,2080,Math.abs(v)))*corridor;
+ const wet=fernWaterElevation(v)-.55+1.42*sm(.69,.94,d/(channelWidth+2.1));
+ return mix(base,wet,measure);
 }
 export function fernreachEntry(){
  const v=302,u=fernValleyCentre(v)-24,a=fernSeat(u,v),b=fernSeat(fernValleyCentre(-477),-477);

@@ -1421,3 +1421,11 @@ This far-western watershed has an ascendant sequence of two shale ledges, a 3.96
 ```sh
 node demos/infinite-frontier/capture-fernreach-watershed.mjs LOCAL_REVIEW_URL OUTPUT_DIR
 ```
+
+## Fernreach silver-run
+
+A four-kilometre physical water surface follows the two escarpment drops and the shallow channel. Native central water depths are about 0.26–0.57 m in the survey. Flow follows the long axis and grows to foam on the falls; the previous dry banks remain accessible.
+
+```sh
+node demos/infinite-frontier/capture-fernreach-whitewater.mjs LOCAL_REVIEW_URL OUTPUT_DIR
+```
