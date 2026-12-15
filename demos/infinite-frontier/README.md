@@ -2465,3 +2465,11 @@ Crosswind cruise sheds height progressively over the last 6.28 km rather than wa
 ```sh
 node demos/infinite-frontier/capture-veilbreak-calm-sail-landing.mjs LOCAL_REVIEW_URL OUTPUT_DIR
 ```
+
+## Mist on Longwater
+
+Low, independently moving haze follows the bend of the river and fades as the player climbs. It adds depth between close ferns, the water, the dark far bank and the shale skyline. Ground and bridge collision remain unchanged.
+
+```sh
+node demos/infinite-frontier/capture-morrowpine-low-mist-native.mjs LOCAL_REVIEW_URL OUTPUT_DIR
+```
