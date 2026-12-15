@@ -2953,3 +2953,11 @@ Low layered slate replaces the unrelated orange hoodoos. Fault-scattered pieces 
 ```sh
 node demos/infinite-frontier/capture-thunderglass-fault-rocks-native.mjs LOCAL_REVIEW_URL OUTPUT_DIR
 ```
+
+### Thunderglass: wind-combed pines
+
+Asymmetrical pines establish a wind direction and eye-level scale in the fault. Three instanced profiles are stitched across the walk, with trunks placed on actual terrain and off the route lane.
+
+```sh
+node demos/infinite-frontier/capture-thunderglass-wind-pines-native.mjs LOCAL_REVIEW_URL OUTPUT_DIR
+```
