@@ -3025,3 +3025,11 @@ The existing route now leads into a shore composition with distinct rock silhoue
 ```sh
 node demos/infinite-frontier/capture-frostglass-coldwater-reflections-native.mjs LOCAL_REVIEW_URL OUTPUT_DIR
 ```
+
+### Frostglass: the Coldwater tidal market
+
+Three timber shops with separate roof profiles, verandas and working waterfront details give Coldwater an inhabited shoreline. The old trail connects to walkable rooted boardwalks; shop walls are real obstacles and the existing quay and skiff lane stay open.
+
+```sh
+node demos/infinite-frontier/capture-frostglass-tidal-market-native.mjs LOCAL_REVIEW_URL OUTPUT_DIR
+```
