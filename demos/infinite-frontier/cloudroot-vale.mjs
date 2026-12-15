@@ -43,3 +43,8 @@ export function cloudBrookSeat(){
  const a=cloudBrookLandmark,b=cloudRootSeat(-1455,cloudRootBed(-1455)+12);
  return {...a,yaw:Math.atan2(b.x-a.x,b.z-a.z),pitch:-.075};
 }
+export function cloudRootShelter(u,v){
+ if(Math.abs(u-CLOUDROOT.u)>5400||Math.abs(v-CLOUDROOT.v)>4720)return 0;
+ const a=cloudRootLocal(u,v),d=Math.abs(a.t-cloudRootBed(a.s));
+ return (1-sm(3190,4720,Math.abs(a.s)))*(1-sm(2130,3940,d));
+}

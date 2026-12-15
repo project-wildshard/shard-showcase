@@ -1953,3 +1953,11 @@ The central crossing has two barrel arches and stone-sett ramps. The player actu
 ```sh
 node demos/infinite-frontier/capture-native-local-w896.mjs LOCAL_REVIEW_URL OUTPUT_DIR
 ```
+
+## Cloudbreak over Cloudroot
+
+The woodland has a cooler cloud layer, soft green valley fog and warm low sun entering the east-facing cuts. The light and atmosphere taper into the surrounding open Arc rather than changing at chunk borders.
+
+```sh
+node demos/infinite-frontier/capture-native-local-w898.mjs LOCAL_REVIEW_URL OUTPUT_DIR
+```
