@@ -2385,3 +2385,11 @@ On touch screens movement and actions are kept in reachable lower corners, separ
 ```sh
 node demos/infinite-frontier/capture-frontier-touch-portrait.mjs LOCAL_REVIEW_URL OUTPUT_DIR
 ```
+
+## Pearl Grotto galleries
+
+Three side chambers and six calcite pendants turn the passage into an irregular set of vaults. Damp rock changes its roughness and grain at the same world position. The visible shell and collision remain the same scalar field; the native review walks through the whole passage again.
+
+```sh
+node demos/infinite-frontier/capture-nacre-grotto-galleries-native.mjs LOCAL_REVIEW_URL OUTPUT_DIR
+```
