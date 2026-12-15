@@ -13,9 +13,17 @@ export function buildOpalLakes(){
   s.fragmentShader='varying vec2 opalUV; varying vec2 opalXY; varying vec3 opalWorld; uniform float opalRipples,opalWake; uniform vec4 opalSwimmer;\n'+s.fragmentShader.replace('#include <color_fragment>',`#include <color_fragment>
    vec2 q=opalUV;
    float rim=smoothstep(.47,.995,length(q));
-   float wave=sin(q.x*76.7+q.y*118.2+opalRipples*2.27+1.42*sin(q.y*21.9));
-   float oscillate=.5+.5*sin(q.y*64.1-q.x*19.7+opalRipples*1.16);
-   float glint=pow(max(0.,wave*oscillate),4.);
+   vec2 place=opalXY;
+   float drift=opalRipples;
+   float wind=sin(dot(place,vec2(.023,.016))+drift*.21)*cos(dot(place,vec2(.015,-.027)));
+   float bent=sin(dot(place,vec2(.106,.224))+.95*sin(dot(place,vec2(.028,.017)))-drift*1.48);
+   float sideWave=sin(dot(place,vec2(.194,-.089))+wind*2.51+drift*.92);
+   float small=sin(dot(place,vec2(.471,.587))+drift*3.41+bent*.98);
+   float trace=max(length(dFdx(place)),length(dFdy(place)));
+   float fine=1.-smoothstep(.58,3.11,trace);
+   float windlines=.46*bent+.34*sideWave+.20*small*fine;
+   float oscillate=.49+.51*(.62*wind+.24*bent+.14*sideWave);
+   float glint=smoothstep(.47,.94,windlines)*(.15+.34*fine)*(.48+.39*oscillate);
    vec3 rich=mix(vec3(.042,.209,.257),vec3(.157,.424,.386),oscillate*.39);
    vec3 shallow=mix(vec3(.202,.468,.440),vec3(.642,.695,.518),rim*.72);
    vec2 K=opalXY-opalSwimmer.xy;
@@ -23,7 +31,7 @@ export function buildOpalLakes(){
    float foam=opalWake*exp(-X*X*.089)*exp(-abs(T)*.094)*pow(.5+.5*sin(-dist*3.1+opalRipples*11.6+.88*T),4.);
    vec3 look=normalize(cameraPosition-opalWorld);
    float sky=pow(max(0.,1.-abs(look.y)),2.5)*.61;
-   vec3 caustic=mix(rich,shallow,rim)+glint*.26;
+   vec3 caustic=mix(rich,shallow,rim)+glint*.23;
    diffuseColor.rgb=mix(caustic,vec3(.235,.515,.560)+oscillate*.10,sky)+foam*vec3(.35,.51,.41);
   `);
  };

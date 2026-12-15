@@ -2193,3 +2193,11 @@ This review takes off from the playable dry Opal bank, gains altitude with the n
 ```sh
 node demos/infinite-frontier/capture-opal-sail-overview.mjs LOCAL_REVIEW_URL OUTPUT_DIR
 ```
+
+## Wind on the high lakes
+
+Interfering ripples scatter the highlights across each lake. The fine component fades at distance rather than repeating as a high-contrast pattern across the whole lake. The before/after review uses the ordinary sail launch from the same Opal bank.
+
+```sh
+node demos/infinite-frontier/capture-opal-wind-ruffle-review.mjs LOCAL_REVIEW_URL OUTPUT_DIR
+```
