@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Wildshard • The Unwritten Frontier</title>
 <style>
 :root{color-scheme:dark;font:14px/1.48 system-ui,sans-serif}*{box-sizing:border-box}body{margin:0;overflow:hidden;background:#7c9fac;color:#fff7df}canvas{display:block;touch-action:none}#title{position:fixed;top:18px;left:18px;pointer-events:none;text-shadow:0 2px 12px #152d31b0}#title small{letter-spacing:.22em;color:#e7d3a4;text-transform:uppercase;font-weight:700}h1{margin:0;font:clamp(24px,5vw,49px)/1.09 Georgia,serif;letter-spacing:-.04em}#telemetry{font-size:12px;color:#f3ebda}#controls{position:fixed;bottom:16px;left:16px;display:flex;gap:6px;align-items:end}button{background:#1d2927d9;color:#f5efda;border:1px solid #b1b9a85c;border-radius:7px;padding:9px 13px;font:inherit;min-height:40px;touch-action:none}button:focus-visible{outline:2px solid #f6d292}.touch{display:none}#tip{position:fixed;bottom:22px;right:15px;text-shadow:0 2px 10px #1e302e;color:#fff5d9;font-size:12px}@media(pointer:coarse){.touch{display:inline-block}#controls{flex-wrap:wrap;max-width:93vw}#tip{display:none}}
@@ -39,12 +39,33 @@
 #graphics-quality{color:#f2e5c7;background:#263331;border:1px solid #b6b19960;
  margin-left:3px;border-radius:4px;font:inherit;padding:4px 3px}
 @media(max-width:700px){#graphics-label{top:164px;right:13px}}
+#touch-drive,#touch-tools{display:none}
+@media(pointer:coarse){
+ html[data-playing="true"] #touch-drive,html[data-playing="true"] #touch-tools{display:grid;position:fixed;z-index:4;gap:5px;user-select:none;-webkit-user-select:none}
+ #touch-drive{left:max(12px,env(safe-area-inset-left));bottom:max(17px,env(safe-area-inset-bottom));grid-template-columns:repeat(3,46px);grid-template-areas:". up ." "left down right"}
+ #touch-tools{right:max(12px,env(safe-area-inset-right));bottom:max(17px,env(safe-area-inset-bottom));grid-template-columns:repeat(2,46px)}
+ #touch-drive button,#touch-tools button{min-height:46px;padding:3px 4px;font-size:13px;background:#182521b3}
+ #touch-drive [data-k="KeyW"]{grid-area:up}
+ #touch-drive [data-k="KeyA"]{grid-area:left}
+ #touch-drive [data-k="KeyS"]{grid-area:down}
+ #touch-drive [data-k="KeyD"]{grid-area:right}
+ #controls{bottom:auto;top:calc(max(10px,env(safe-area-inset-top)) + 164px);left:max(12px,env(safe-area-inset-left));right:max(12px,env(safe-area-inset-right));max-width:none}
+ #controls button{font-size:12px;padding:5px 7px;min-height:32px}
+ #controls #graphics-label{position:static;align-self:stretch;display:flex;align-items:center;padding:2px 5px;min-height:32px}
+ #controls #graphics-quality{margin-left:5px;padding:3px 2px}
+ #title{top:max(11px,env(safe-area-inset-top));left:max(12px,env(safe-area-inset-left))}
+ #telemetry{display:none}
+}
+@media(pointer:coarse) and (orientation:landscape){
+ #controls{top:auto;bottom:max(14px,env(safe-area-inset-bottom));left:170px;right:124px}
+ #title{top:12px}
+}
 </style>
 <script type="importmap">{"imports":{"three":"../node_modules/three/build/three.module.js"}}</script>
 </head>
 <body>
 <section id="title"><small>Wildshard · Open-world prototype</small><h1>The Unwritten Frontier</h1><div id="telemetry">Loading the valley…</div><div id="waystation" role="status"></div></section>
-<label id="graphics-label">Detail<select id="graphics-quality" aria-label="Graphics detail"><option value="auto">Auto</option><option value="high">High</option><option value="fast">Fast</option></select></label>
+
 <div id="compass" hidden></div><div id="expedition-hud" hidden aria-live="polite"></div>
 <dialog id="expeditions" aria-labelledby="expeditions-title"><header><h2 id="expeditions-title">Expeditions</h2><button id="close-expeditions" type="button">Close journal</button></header>
 <div id="expedition-list"></div><button id="clear-expeditions" type="button">Stop tracking</button></dialog>
@@ -59,7 +80,19 @@
   <div id="atlas-landmarks" aria-label="Select a landmark"></div>
  </div>
 </dialog>
-<div id="controls"><button id="open-atlas" type="button">Survey map</button><button id="sky-time" type="button">Switch to blue hour</button><button id="frontier-sound" type="button" aria-label="Game sound" aria-pressed="false" hidden>Sound off</button><button id="camera-view" type="button">Third person</button><button id="open-expeditions" type="button">Expeditions</button><button id="walk" type="button">Walk the frontier</button><button id="sail" type="button" hidden>Raise survey sail</button><button id="hearth" type="button" hidden>Record waystation</button><button id="signal-light" type="button" hidden>Light the signal</button><button id="vessel" type="button" hidden>Board the skiff</button><button id="rookery-gate" type="button" hidden>Raise the reed gate</button><button id="meridian-wheel" type="button" hidden>Turn the rings</button><button id="cairn-signal" type="button" hidden>Record Cairn Watch</button><button id="wind-lift" type="button" hidden>Raise the wind lift</button><button id="spring-wheel" type="button" hidden>Open the spring wheel</button><button id="canopy-blind" type="button" hidden>Raise the reed blind</button><button id="silt-wheel" type="button" hidden>Open the siltworks flume</button><button id="field-survey-sign" type="button" hidden>Record field survey</button><button id="whitecrown-steam-sign" type="button" hidden>Survey the steam terraces</button><button id="skyshard-sign" type="button" hidden>Record Skyshard</button><button class="touch" data-k="KeyW" type="button">↑</button><button class="touch" data-k="KeyA" type="button">←</button><button class="touch" data-k="KeyS" type="button">↓</button><button class="touch" data-k="KeyD" type="button">→</button><button class="touch" data-k="ShiftLeft" type="button">Boost</button><button class="touch" data-k="Space" type="button">↑ Alt</button><button class="touch" data-k="KeyC" type="button">↓ Alt</button></div>
+<div id="controls"><button id="open-atlas" type="button">Survey map</button><button id="sky-time" type="button">Switch to blue hour</button><button id="frontier-sound" type="button" aria-label="Game sound" aria-pressed="false" hidden>Sound off</button><button id="camera-view" type="button">Third person</button><button id="open-expeditions" type="button">Expeditions</button><button id="walk" type="button">Walk the frontier</button><button id="sail" type="button" hidden>Raise survey sail</button><button id="hearth" type="button" hidden>Record waystation</button><button id="signal-light" type="button" hidden>Light the signal</button><button id="vessel" type="button" hidden>Board the skiff</button><button id="rookery-gate" type="button" hidden>Raise the reed gate</button><button id="meridian-wheel" type="button" hidden>Turn the rings</button><button id="cairn-signal" type="button" hidden>Record Cairn Watch</button><button id="wind-lift" type="button" hidden>Raise the wind lift</button><button id="spring-wheel" type="button" hidden>Open the spring wheel</button><button id="canopy-blind" type="button" hidden>Raise the reed blind</button><button id="silt-wheel" type="button" hidden>Open the siltworks flume</button><button id="field-survey-sign" type="button" hidden>Record field survey</button><button id="whitecrown-steam-sign" type="button" hidden>Survey the steam terraces</button><button id="skyshard-sign" type="button" hidden>Record Skyshard</button><label id="graphics-label">Detail<select id="graphics-quality" aria-label="Graphics detail"><option value="auto">Auto</option><option value="high">High</option><option value="fast">Fast</option></select></label></div>
+<div id="touch-drive" aria-label="Movement">
+ <button data-k="KeyW" type="button" aria-label="Move forward">↑</button>
+ <button data-k="KeyA" type="button" aria-label="Move left">←</button>
+ <button data-k="KeyS" type="button" aria-label="Move backward">↓</button>
+ <button data-k="KeyD" type="button" aria-label="Move right">→</button>
+</div>
+<div id="touch-tools" aria-label="Actions">
+ <button type="button" id="touch-use">Use</button>
+ <button data-k="Space" type="button" aria-label="Jump or climb">Jump</button>
+ <button data-k="ShiftLeft" type="button" aria-label="Run or boost">Boost</button>
+ <button data-k="KeyC" type="button" aria-label="Descend">Down</button>
+</div>
 <span id="tip">WASD · Shift to run · Space to jump/climb · C descends · G raises the sail · E interacts · F boards/moors · M opens map · J opens journal · V switches view · Drag to look</span>
 <script type="module" src="./frontier.mjs"></script>
 </body>

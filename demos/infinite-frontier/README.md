@@ -2377,3 +2377,11 @@ Separate rock profiles and erosional flutes shape Nacre's eight heads. Limestone
 ```sh
 node demos/infinite-frontier/capture-nacre-shingle-native.mjs LOCAL_REVIEW_URL OUTPUT_DIR
 ```
+
+## Phone controls
+
+On touch screens movement and actions are kept in reachable lower corners, separate from camera drag. Portrait uses a wider lens to keep landmarks in view. The browser review uses a 393 × 852 iPhone-style viewport and real touch events to walk and look.
+
+```sh
+node demos/infinite-frontier/capture-frontier-touch-portrait.mjs LOCAL_REVIEW_URL OUTPUT_DIR
+```
