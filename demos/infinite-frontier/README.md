@@ -1889,3 +1889,11 @@ Players can track the crossing in Expeditions. The journal carries the survey-ri
 ```sh
 node demos/infinite-frontier/capture-crown-arc-expedition.mjs LOCAL_REVIEW_URL OUTPUT_DIR
 ```
+
+## Full Eastern Arc expedition review
+
+This unseeded native review tracks the voyage in the game journal, walks to the First Arc rings, aligns them, follows the selected bearing in the real sail, lands on the Crown shoulder and records the player's grounded arrival without a reload.
+
+```sh
+node demos/infinite-frontier/capture-crown-complete-expedition.mjs LOCAL_REVIEW_URL OUTPUT_DIR
+```
