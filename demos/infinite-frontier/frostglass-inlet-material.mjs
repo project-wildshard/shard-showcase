@@ -27,12 +27,15 @@ export function coatFrostglass(material){
       vec3 iron=mix(vec3(.083,.157,.170),vec3(.398,.441,.444),.26+.31*backdrop+.27*seams);
       iron=mix(iron,vec3(.63,.549,.415),.51*smoothstep(.89,.988,seams)*slope);
       iron*=1.-.28*slope*smoothstep(.48,.95,str);
-      float foldPhase=y*.31+m.x*.082-m.y*.241+2.9*rough;
-      float terrace=.5+.5*cos(foldPhase+.36*cos(foldPhase*2.3));
-      float fracture=1.-abs(2.*fBm(m*vec2(.089,.028)+vec2(y*.021,-y*.056))-1.);
-      iron*=1.-.45*smoothstep(.49,.92,fracture)*slope;
-      iron=mix(iron,mix(vec3(.085,.118,.136),vec3(.485,.503,.417),terrace*.54+.40*backdrop),.60*slope);
-      iron=mix(iron,vec3(.683,.583,.432),.52*smoothstep(.91,.99,terrace)*slope*backdrop);
+      float breakup=fBm(vec2(m.x*.026+m.y*.009,y*.070+m.y*.012));
+      float broadJoint=1.-abs(2.*fBm(vec2(m.x*.062+m.y*.031+y*.009,m.y*.078+y*.016))-1.);
+      float beds=y*.219+m.x*.071-m.y*.093+5.1*breakup+.94*sin(y*.058+m.x*.037);
+      float terrace=mix(.49,.5+.5*cos(beds+.26*cos(beds*2.11)),1.-smoothstep(.31,1.37,fwidth(beds)));
+      float fracture=1.-abs(2.*fBm(m*vec2(.064,.030)+vec2(y*.016,-y*.043))-1.);
+      iron*=1.-.40*smoothstep(.55,.92,fracture)*slope;
+      iron=mix(iron,mix(vec3(.096,.132,.154),vec3(.473,.465,.383),terrace*.36+.30*breakup+.26*backdrop),.64*slope);
+      iron*=1.-.26*smoothstep(.57,.95,broadJoint)*slope;
+      iron=mix(iron,vec3(.648,.569,.416),.33*smoothstep(.92,.99,terrace)*slope*smoothstep(.42,.69,breakup));
       vec3 tundra=mix(vec3(.118,.199,.160),vec3(.401,.435,.297),.36+.31*rough+.20*grit);
       vec3 rock=mix(tundra,iron,.28+.58*slope);
       float wet=1.-smoothstep(8.1,15.3,y);
@@ -69,5 +72,5 @@ export function coatFrostglass(material){
     }
    }`);
  };
- material.customProgramCacheKey=()=>cache()+':frostglass-wet-slate-cold-slip-profiled-stacks-shingle-bank';
+ material.customProgramCacheKey=()=>cache()+':frostglass-wet-slate-cold-slip-broken-cliff-stacks-shingle-bank';
 }

@@ -23,10 +23,17 @@ export function frostStackRelief(i,u,v,height,N){
  const ledge=1-smooth(.91,1.20,r+.042*Math.cos(theta*4.2));
  const foot=f.plate*ledge;
  const shelf=(1-smooth(f.wall-.205,f.wall+.13,r))*12;
- const brow=(1-smooth(f.lip-.06,f.wall,r+.042*Math.sin(theta*11.)));
+ // Broad vertical fractures displace the actual rock face. Bias these to
+ // its shoulders so changes read in profile, rather than texturing a cone.
+ const crownWarp=N(p*5.1+71.8,q*1.75+f.scarp*5.7);
+ const gully=1-Math.abs(2*N(p*5.7-27.2+.65*q,q*1.71+39.3+f.scarp)-1);
+ const channel=smooth(.54,.87,gully)*(.32+.68*smooth(.26,.76,crownWarp));
+ const split=(channel-.34)*(.066+.039*Math.abs(f.tilt));
+ const brow=(1-smooth(f.lip-.054,f.wall,r+.049*Math.sin(theta*11.)+split));
  const face=height*.85*brow;
  const rim=(1-smooth(.22,f.lip-.03,r))*f.crown;
  const shear=(1-smooth(.050,.154,Math.abs(p-f.notch-.12*Math.sin(q*4.4+f.scarp))))*smooth(-.75,.09,q);
  const fracture=(hatch**4)*10+(strata-.52)*8;
- return Math.max(0,foot+shelf+face+rim-brow*(shear*f.cut+fracture)+brow*p*(f.tilt*64));
+ const cleft=channel*10.2*smooth(.39,.79,r)*(1-smooth(.81,1.08,r));
+ return Math.max(0,foot+shelf+face+rim-brow*(shear*f.cut+fracture)-cleft+brow*p*(f.tilt*64));
 }

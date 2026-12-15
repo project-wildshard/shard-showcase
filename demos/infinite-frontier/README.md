@@ -3073,3 +3073,11 @@ Frostglass now uses a moving, lower sea-cloud deck with a broken sunlit rim and 
 ```sh
 node demos/infinite-frontier/capture-frostglass-clearing-coastal-sky-native.mjs LOCAL_REVIEW_URL OUTPUT_DIR
 ```
+
+### Frostglass: broken coastal rock faces
+
+Geometric gullies and asymmetrical fractures break up the exposed sea-stack faces. Their mineral seams vary with the surroundings instead of running as evenly spaced painted stripes. The navigable water and the connected shoreline routes are unchanged.
+
+```sh
+node demos/infinite-frontier/capture-frostglass-fractured-sea-cliffs-native.mjs LOCAL_REVIEW_URL OUTPUT_DIR
+```
