@@ -3193,3 +3193,11 @@ Two reusable near-field light sources illuminate the actual counter stock and ti
 ```sh
 node demos/infinite-frontier/capture-frostglass-sailmakers-lit-interiors-native.mjs LOCAL_REVIEW_URL OUTPUT_DIR
 ```
+
+### Frostglass: wind swell on the harbor glass
+
+Metre-scale swell feeds analytic water normals, controlled glint and real scene reflection distortion in the existing inlet. The frost-water=flat review switch preserves the earlier surface for comparison.
+
+```sh
+node demos/infinite-frontier/capture-frostglass-chart-court-swell-native.mjs LOCAL_REVIEW_URL OUTPUT_DIR
+```

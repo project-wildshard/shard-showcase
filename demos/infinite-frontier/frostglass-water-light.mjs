@@ -32,6 +32,32 @@ export const frostglassWaterLight=`
     vec3 water=mix(shelf,deep,clear);
     water=mix(water,vec3(.21,.345,.40),ff*.53);
     water+=vec3(.78,.606,.405)*streak*.75+vec3(.34,.42,.401)*glints*.31*micro;
+    if(frostWaves>.5){
+     // Metre-scale wind swell and a weaker cross-sea. Their analytic slopes
+     // tilt the projected local reflection as well as the glint; there is
+     // no separate waving noise pasted onto calm specular water.
+     vec2 a=vec2(.119,.222),b=vec2(.341,-.171),c=vec2(-.636,.973),e=vec2(1.69,.920);
+     float p0=dot(a,loc)-clock*1.08+.35*sin(loc.y*.035);
+     float p1=dot(b,loc)-clock*.845+.21*sin(p0*.79);
+     float p2=dot(c,loc)-clock*1.78+.41*sin(p1);
+     float p3=dot(e,loc)-clock*2.25+.34*sin(p0);
+     float fine=1.-smoothstep(.22,.86,footprint);
+     float medium=1.-smoothstep(.61,2.77,footprint);
+     vec2 slope=.174*a*cos(p0)+.084*b*cos(p1)+.044*c*cos(p2)*medium+.014*e*cos(p3)*fine;
+     frostChop=slope*frostWaterMask;
+     vec3 nw=normalize(vec3(-slope.x,1.,-slope.y));
+     float eye=max(0.,dot(nw,V)),lit=max(0.,dot(reflect(-normalize(waterSun),nw),V));
+     float f0=pow(1.-eye,4.0);
+     frostFresnel=f0;
+     float lane=.56+.44*sin(loc.x*.047+loc.y*.059+1.18*sin(p0*.32));
+     vec3 brine=mix(vec3(.016,.081,.092),vec3(.035,.115,.119),lane);
+     vec3 shoal=mix(vec3(.038,.146,.120),vec3(.062,.197,.147),.58+.42*sin(p0));
+     vec3 base=mix(shoal,brine,clear);
+     vec3 haze=mix(vec3(.168,.274,.29),vec3(.212,.315,.35),.51+.49*sin(p0*.57));
+     float lobe=.27*pow(lit,45.)+.44*pow(lit,116.);
+     water=mix(base,haze,f0*.52)+vec3(.85,.692,.461)*lobe;
+     frostRoughness=.025+.035*medium*abs(cos(p1))+.014*fine*(.6+.4*cos(p2));
+    }
     rgb=mix(rgb,water,frostWaterMask);
    }
   }
