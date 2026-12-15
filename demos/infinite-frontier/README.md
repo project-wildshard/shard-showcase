@@ -2025,3 +2025,11 @@ Kestrel’s physical cut now has irregular cliff setbacks and an Atlas marker fo
 ```sh
 node demos/infinite-frontier/capture-cloudroot-to-kestrel.mjs LOCAL_REVIEW_URL OUTPUT_DIR
 ```
+
+## Kestrel runnel
+
+Silver, shallow water follows the actual local grade beside gravel fans. Eleven or more small bands have independent culling, with no separate high swimming plane. The browser review walks the western reach and checks that nearby stream bands are live.
+
+```sh
+node demos/infinite-frontier/capture-kestrel-runnel.mjs LOCAL_REVIEW_URL OUTPUT_DIR
+```
