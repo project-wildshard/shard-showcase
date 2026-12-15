@@ -2945,3 +2945,11 @@ Peel off the Slate Lip onto a 1.66 km graded path from the bench into Blue Fault
 ```sh
 node demos/infinite-frontier/capture-thunderglass-blue-fault-native.mjs LOCAL_REVIEW_URL OUTPUT_DIR
 ```
+
+### Thunderglass: fractured slate along the footpaths
+
+Low layered slate replaces the unrelated orange hoodoos. Fault-scattered pieces are grouped into the terrain draw, follow the actual terrain triangles, and stay back from both graded footpaths.
+
+```sh
+node demos/infinite-frontier/capture-thunderglass-fault-rocks-native.mjs LOCAL_REVIEW_URL OUTPUT_DIR
+```
