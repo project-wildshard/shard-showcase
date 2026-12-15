@@ -1549,3 +1549,11 @@ Lakes use native water level and real bathymetry streamed into their mineral and
 ```sh
 node demos/infinite-frontier/capture-glasscoil-lakes.mjs LOCAL_REVIEW_URL OUTPUT_DIR
 ```
+
+## The Two Glasscoil Lakes
+
+The Atlas charts the western rim and then the south shelf. Walk on the high rim first, swim from real footing, then return to land. The game does not count a flown or fast-travelled pass as completed.
+
+```sh
+node demos/infinite-frontier/capture-glasscoil-expedition.mjs LOCAL_REVIEW_URL OUTPUT_DIR
+```

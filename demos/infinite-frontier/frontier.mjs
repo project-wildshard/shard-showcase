@@ -1,5 +1,6 @@
+import {makeGlassCoilTracker} from './glasscoil-expedition.mjs';
 import {glassCoilSoundings,glassCoilWetStart,glassCoilWaterDecl,glassCoilWaterHook} from './glasscoil-water.mjs';
-import {glassCoilReviewSeat,GLASSCOIL} from './glasscoil-caldera.mjs';
+import {glassCoilReviewSeat,glassCoilLocal,GLASSCOIL} from './glasscoil-caldera.mjs';
 import {coatGlasscoil} from './glasscoil-minerals.mjs';
 import {fernTrailPoint} from './fernreach-high-route.mjs';
 import {buildFernreachClimbGravel} from './fernreach-climb-gravel.mjs';
@@ -982,6 +983,7 @@ const compass=document.querySelector('#compass'),atlas=attachFrontierAtlas(()=>s
 const journeyLog=attachExpeditions(atlas);
 const stillreedCrossing=makeStillreedCrossingTracker(causeway.lo,causeway.hi);
 const fernCrossing=makeStillreedCrossingTracker(fernBridgeRoute.lo,fernBridgeRoute.hi);
+const glassSwim=makeGlassCoilTracker();
 let underpassProgress=0,rookeryPassStarted=false,windRideStarted=false,trailProgress=-1;
 window.addEventListener('keydown',e=>{if((e.code==='KeyM'||e.code==='KeyJ')&&!e.repeat)keys.clear();});
 document.querySelector('#open-atlas').addEventListener('click',()=>keys.clear());
@@ -1234,6 +1236,14 @@ function frame(now){
  if(active&&!flying&&!aboard&&!swimming&&Math.hypot(state.x-saltglassLandfall.x,state.z-saltglassLandfall.z)<8
    &&Math.abs(state.y-footHeight(state.x,state.z))<1.4&&journeyLog.state().completed.includes('saltglass-crossed-east'))
   journeyLog.complete('saltglass-landfall');
+ if(Math.hypot(state.x-GLASSCOIL.x,state.z-GLASSCOIL.z)<3200){
+  const co=glassCoilLocal(state.x,state.z),can=active&&!aboard&&!flying;
+  if(can&&!swimming&&state.y>330&&Math.hypot(co.u+998,co.v+1578)<46)
+    journeyLog.complete('glasscoil-rim-footreach');
+  const hasRim=journeyLog.state().completed.includes('glasscoil-rim-footreach');
+  if(glassSwim({v:co.v,d:co.u+550},can?(swimming?'swimming':'walking'):'other',hasRim))
+    journeyLog.complete('glasscoil-lake-shore-swim');
+ }else glassSwim({v:NaN,d:NaN},'other',false);
  if(fernreachStonebridge){
   const q=fernBridgeLocal(state.x,state.z);
   if(fernCrossing(q.u,q.side,Math.abs(state.y-fernBridgeDeck(q.u))<.51,active&&!flying&&!aboard&&!swimming))
