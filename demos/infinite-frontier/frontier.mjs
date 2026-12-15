@@ -1,3 +1,5 @@
+import {nacreZone,nacreEntry} from './nacre-sound-field.mjs';
+import {coatNacreRock,nacreWaterColours} from './nacre-sound-material.mjs';
 import {veilGroundCell,veinScreeChunk} from './veilbreak-scree.mjs';
 import {buildVeilArch,veilArchNear,veilArchClear,openRainWindow} from './veilbreak-hole-in-the-wall.mjs';
 import {veilEntry,veilZone} from './veilbreak-field.mjs';
@@ -296,6 +298,7 @@ coatCloudrootGround(material);
 coatKestrelStrata(material);
 coatOpalTravertine(material);
 coatVeilbreak(material);
+coatNacreRock(material);
 coatSaltglassSand(material);
 coatSkyrimeTrough(material);
 coatStillreedFloodplain(material);
@@ -429,6 +432,7 @@ const water=new T.Mesh(new T.PlaneGeometry(TILE*13,TILE*13).rotateX(-Math.PI/2),
  }
  ${saltglassWaterHook}
  ${glassCoilWaterHook}
+ ${nacreWaterColours}
  float d=distance(cameraPosition,surf);
  if(swimWake>.001){
   vec2 off=p-swimmer.xy;
@@ -554,6 +558,7 @@ const expeditions={
  'opal-reed-pier':mode==='opal-reed-pier'?opalPierEntry():null,
  'opal-gauge':mode==='opal-gauge'?opalGaugeEntry():null,
  'veilbreak-rain-window':mode==='veilbreak-rain-window'?openRainWindow():null,
+ 'nacre-sound':mode==='nacre-sound'?nacreEntry():null,
  'veilbreak':mode==='veilbreak'?veilEntry():null,
  'opal-rim-head':mode==='opal-rim-head'?opalRimHead():null,
  'opal-rim-trail':mode==='opal-rim-trail'?opalRimEntry():null,
@@ -1207,6 +1212,17 @@ function stream(force=false){
   scene.fog.density=scene.fog.density*(1-.83*opalSun)+.000228*opalSun;
   water.material.uniforms.waterSun.value.lerp(pearly.normalize(),opalSun);
  }
+ const nacreSea=nacreZone(state.x,state.z);
+ if(nacreSea>.001&&!(blueHour&&!legacyWeather)){
+  const light=sun.position.clone().sub(sun.target.position).lerp(new T.Vector3(-180,268,-254),nacreSea*.89);
+  sun.position.copy(sun.target.position).add(light);
+  sun.color.lerp(new T.Color('#fff0ce'),nacreSea*.81);
+  sun.intensity+=.52*nacreSea;
+  skyFill.color.lerp(new T.Color('#90bad9'),nacreSea*.82);
+  skyFill.groundColor.lerp(new T.Color('#59695d'),nacreSea*.76);
+  scene.fog.density=scene.fog.density*(1.-.85*nacreSea)+.000185*nacreSea;
+  water.material.uniforms.waterSun.value.lerp(light.normalize(),nacreSea);
+ }
  const veilSun=veilZone(state.x,state.z);
  if(veilSun>.001&&!(blueHour&&!legacyWeather)){
   const raking=sun.position.clone().sub(sun.target.position).lerp(new T.Vector3(-270,207,236),veilSun*.96);
@@ -1225,7 +1241,7 @@ function stream(force=false){
  if(!legacyWeather){
   weatherDirection.copy(sun.position).sub(sun.target.position);
   const r=skyRange<1350&&state.y>192?'Skyshard Reach':skyrimeStrength(state.x,state.z)>.62?'Highfold Peaks':climate(state.x,state.z).name;
-  const palette=weatherFor(r,{coast:coastal>.32,lateCoast,oasis:oasis>.32,fold:foldRange<860,rift:rift>.2,fen:fen>.2,desert:windRange<840,blueHour,russet:russet>.57,fenbreak:afterRain>.36,ashlight:ashLight>.48,dolomite:ivoryLight>.51,windward:saltglassLight>.53,fernbreak:fernBlend>.49&&renderURL.get('fern-sky')!=='plain',glassrise:glassSky>.49,ashwind:arcLook>.56,cloudroot:cloudVeil>.41,kestrelDawn:kestrelDawn>.38,opalSun:opalSun>.40,veilbreak:veilSun>.43});
+  const palette=weatherFor(r,{coast:coastal>.32,lateCoast,oasis:oasis>.32,fold:foldRange<860,rift:rift>.2,fen:fen>.2,desert:windRange<840,blueHour,russet:russet>.57,fenbreak:afterRain>.36,ashlight:ashLight>.48,dolomite:ivoryLight>.51,windward:saltglassLight>.53,fernbreak:fernBlend>.49&&renderURL.get('fern-sky')!=='plain',glassrise:glassSky>.49,ashwind:arcLook>.56,cloudroot:cloudVeil>.41,kestrelDawn:kestrelDawn>.38,opalSun:opalSun>.40,veilbreak:veilSun>.43,nacre:nacreSea>.43});
   weatherSky.setLook(palette,weatherDirection);
  }
  renderer.shadowMap.needsUpdate=true;
@@ -1849,6 +1865,7 @@ function updateWaterMirror(){
 function worldPlaceName(x,z){
  const p=glassCoilLocal(x,z);
  if(Math.hypot(p.u,p.v)<3600)return 'Glasscoil Caldera';
+ if(nacreZone(x,z)>.46)return 'Nacre Sound';
  if(veilZone(x,z)>.44)return 'Veilbreak Escarpment';
  if(opalZone(x,z)>.47)return 'Opal Terraces';
  if(isKestrelGates(x,z))return 'Kestrel Gates';

@@ -2321,3 +2321,11 @@ Start in Opal, plot Veilbreak on the Continental Atlas, and engage the standard 
 ```sh
 node demos/infinite-frontier/capture-opal-veilbreak-continuous.mjs LOCAL_REVIEW_URL OUTPUT_DIR
 ```
+
+## Nacre Sound
+
+A new outer-world sound consists of eight limestone islets, tidal shallows, graded coastal ledges, and a long mainland headland. Nacre's colour changes from deep blue to clear jade near the exposed rock. Actual height controls which ground is offshore and which route is dry. Enter at `?entry=nacre-sound` for local review.
+
+```sh
+node demos/infinite-frontier/capture-nacre-sound-native.mjs LOCAL_REVIEW_URL OUTPUT_DIR
+```

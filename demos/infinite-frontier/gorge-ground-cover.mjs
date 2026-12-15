@@ -1,3 +1,4 @@
+import {nacreZone,nacreLocal,nacreShore} from './nacre-sound-field.mjs';
 import {opalWaterAt} from './opal-terraces.mjs';
 import {rainwoodTrailDistance} from './rainwood-trail-math.mjs';
 import {iceSurfaceCut} from './highfold-ice-route.mjs';
@@ -20,6 +21,7 @@ export function coverGorgeChunk(cx,cz,n=NEAR,sample=null){
   const a=cx*44+i,b=cz*44+j;
   const x=x0+(i+.10+.80*hash(a,b,SEED+971))*TILE/44,z=z0+(j+.10+.80*hash(a,b,SEED+972))*TILE/44;
   if(opalWaterAt(x,z))continue;
+  if(nacreZone(x,z)>.55){const q=nacreLocal(x,z);if(Math.abs(q.v-nacreShore(q.s))<210)continue;}
   const seat=land(x,z),{d,bank,macro}=seat,y=ground(x,z),slope=Math.hypot(ground(x+1.4,z)-y,ground(x,z+1.4)-y)/1.4,
    texture=noise(x*.039,z*.039,SEED+109);
   if(y<WATER+.25)continue;

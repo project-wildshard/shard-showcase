@@ -1,3 +1,4 @@
+import {NACRE_VISTA,NACRE_HEAD} from './nacre-sound-field.mjs';
 import {VEIL_WEST,VEIL_GATE,VEIL_STONE_WINDOW} from './veilbreak-field.mjs';
 import {OPAL_REED_PIER} from './opal-reed-pier-field.mjs';
 import {opalGauges} from './opal-gauge-field.mjs';
@@ -35,6 +36,7 @@ export const WORLD_VISIT_LIMIT=1e8;
 export const atlasSpans=[1600,4800,16000,54000,160000,420000,720000,1440000];
 export const CONTINENTAL_ATLAS_SPAN=720000;
 export const continentalLandmarks=[
+ NACRE_VISTA,
  VEIL_WEST,
  KESTREL_LANDMARK,
  OPAL_LANDMARK,
@@ -46,6 +48,7 @@ export const continentalLandmarks=[
 ];
 export const landmarks=[
  ...continentalLandmarks,
+ NACRE_HEAD,
  VEIL_GATE,
  VEIL_STONE_WINDOW,
  KESTREL_RIM,
