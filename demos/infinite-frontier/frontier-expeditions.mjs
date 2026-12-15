@@ -5,6 +5,9 @@ import {landmarks} from './frontier-atlas-model.mjs';
 const mark=(id)=>landmarks.find(a=>a.id===id);
 export const expeditions=[
  ...farExpeditions,
+ {id:'nacre-tide-ledger',title:'The Salt Market Ledger',brief:'Follow Nacre’s coastal road through the canvas stalls and read the tide record.',
+  goals:[{id:'nacre-salt-ledger-recorded',name:'Record the market tide ledger',hint:'Approach the brass ledger marker by the blue canopy on foot and press E.',mark:mark('nacre-salt-market-ledger')}]},
+
  {id:'greyglass-survey',title:'The Greyglass Waterline',brief:'Reach the high tarn and take a reading at the open timber pavilion.',
   goals:[{id:'greyglass-water-survey-recorded',name:'Record the Greyglass waterline',hint:'Approach the brass dial on foot and press E to record its bearing.',mark:mark('morrowpine-tarn-surveyor')}]},
 

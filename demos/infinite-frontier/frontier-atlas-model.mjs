@@ -1,3 +1,4 @@
+import {NACRE_SALT_MARKET,NACRE_MARKET_LEDGER} from './nacre-salt-market-field.mjs';
 import {TARN_SURVEYOR} from './morrowpine-surveyor-field.mjs';
 import {MORROW_HEADWATER} from './morrowpine-headwater-field.mjs';
 import {MORROW_FALLBANK} from './morrowpine-fallbank-field.mjs';
@@ -64,6 +65,8 @@ export const landmarks=[
  MORROW_FALLBANK,
  MORROW_HEADWATER,
  TARN_SURVEYOR,
+ NACRE_SALT_MARKET,
+ NACRE_MARKET_LEDGER,
  NACRE_HEAD,
  NACRE_LANTERN,
  NACRE_BAR_ENTRY,

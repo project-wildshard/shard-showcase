@@ -2577,3 +2577,11 @@ Generic terrain cover now follows the high tarn waterline too. Reeds and scree r
 ```sh
 node demos/infinite-frontier/capture-morrowpine-tarn-gorge-cover-native.mjs LOCAL_REVIEW_URL OUTPUT_DIR
 ```
+
+## Nacre Salt Market
+
+Seven wind-tensioned sails mark a habitable stretch of the coastal road. The open stalls preserve the walking corridor, and the blue-canopy tide ledger gives the player a reason to stop and record the shore.
+
+```sh
+node demos/infinite-frontier/capture-nacre-salt-market-native.mjs LOCAL_REVIEW_URL OUTPUT_DIR
+```
