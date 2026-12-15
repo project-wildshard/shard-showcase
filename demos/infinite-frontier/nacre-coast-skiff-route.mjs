@@ -24,6 +24,15 @@ export const NACRE_HARP_COURSE=[
  nacreSeat(NACRE_HARP.s,NACRE_HARP.v+135),nacreSeat(NACRE_HARP.s,NACRE_HARP.v-72)
 ];
 export const NACRE_HARP_STRAIT='nacre-outer-harp-by-skiff';
+const stave=landingJetties[2];
+export const NACRE_STAVE_LANDING='nacre-stavehaven-landfall';
+export const NACRE_STAVE_COURSE=[
+ ...NACRE_HARP_COURSE,
+ nacreSeat(-1808,-1378),nacreSeat(-1934,-1443),
+ nacreJettySeat(stave,stave.end-27,8.8),nacreJettySeat(stave,stave.end+2,8.1),
+ nacreSkiffDocks[2]
+];
+
 export const nacreHelmWaypointReach=leg=>leg===1?9:leg>=4?5:17;
 export const NACRE_NARROWS_CHANNEL={id:'nacre-ferry-narrows-channel',name:'Nacre · Inner Narrows Channel',x:bar.x,z:bar.z};
 export function nacreSkiffEntry(which=0){
@@ -37,7 +46,7 @@ export function nacreSkiffHull(x,z,bearing,surface=groundAtWalk){
  if(nacreZone(x,z)<.55||!hullAdmissible(x,z,bearing,surface))return false;
  const p=nacreLocal(x,z);
  for(const a of landingJetties){
-  const d=p.v-a.shore;
+  const d=(p.v-a.shore)*(a.axis??1);
   if(Math.abs(p.s-a.s)<a.w+2.21&&d>a.end-4.5&&d<a.start+6.3)return false;
  }
  return true;
@@ -53,5 +62,5 @@ export function nacreCoastPassage(start){
   if(harpLeg===0&&ds<30&&dv>61&&dv<106)harpLeg=1;
   if(harpLeg===1&&ds<21&&Math.abs(dv)<20)harpLeg=2;
   if(harpLeg===2&&ds<27&&dv<-53&&dv>-104)harpLeg=3;
- },harpPassed(){return harpLeg===3&&distance>1230;},passed(port){return start===0&&port===1&&distance>1130&&through;},state(){return{distance,through,harpLeg};}};
+ },harpPassed(){return harpLeg===3&&distance>1230;},landedStave(port){return port===2&&harpLeg===3&&distance>1700;},passed(port){return start===0&&port===1&&distance>1130&&through;},state(){return{distance,through,harpLeg};}};
 }

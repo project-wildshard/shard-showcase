@@ -1,6 +1,6 @@
 import {STAVEHAVEN_TRACE} from './nacre-sound-field.mjs';
 import {staveTraceLength} from './nacre-stavehaven-field.mjs';
-import {NACRE_COAST_COURSE,NACRE_HARP_COURSE} from './nacre-coast-skiff-route.mjs';
+import {NACRE_COAST_COURSE,NACRE_HARP_COURSE,NACRE_STAVE_COURSE} from './nacre-coast-skiff-route.mjs';
 import {morrowSpanSeat,morrowSpanLength} from './morrowpine-ropebridge-field.mjs';
 import {fallbankAt,MORROW_FALLBANK_LENGTH} from './morrowpine-fallbank-field.mjs';
 import {headwaterTrailAt,HEADWATER_TRAIL_LENGTH} from './morrowpine-headwater-trail-field.mjs';
@@ -27,6 +27,10 @@ gradedRoutes.push({id:'atlas-nacre-skiff',name:'Inner Narrows sailing line',colo
 gradedRoutes.push({id:'atlas-nacre-outer-harp',name:'Outer Harp sailing line',colour:'#457c89',
  length:NACRE_HARP_COURSE.slice(1).reduce((m,q,i)=>m+Math.hypot(q.x-NACRE_HARP_COURSE[i].x,q.z-NACRE_HARP_COURSE[i].z),0),
  points:NACRE_HARP_COURSE,water:true});
+const nave=NACRE_STAVE_COURSE.slice(NACRE_HARP_COURSE.length-1);
+gradedRoutes.push({id:'atlas-nacre-stavehaven-sailing',name:'Stavehaven outer water',colour:'#4d7775',
+ length:nave.slice(1).reduce((m,q,i)=>m+Math.hypot(q.x-nave[i].x,q.z-nave[i].z),0),points:nave,water:true});
+
 gradedRoutes.push({id:'atlas-nacre-stavehaven-rim',name:'Stavehaven Copper Rim trail',colour:'#a9856e',
  length:staveTraceLength,points:STAVEHAVEN_TRACE});
 

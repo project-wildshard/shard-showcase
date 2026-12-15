@@ -2729,3 +2729,11 @@ This outlying limestone island rises from a wet cove to folded bluffs. A graded 
 ```sh
 node demos/infinite-frontier/capture-nacre-stavehaven-native.mjs LOCAL_REVIEW_URL OUTPUT_DIR
 ```
+
+### Outer Nacre: make landfall at Stavehaven
+
+Sail through the Outer Harp, then steer through open water to the island’s north-facing 75 m timber landing. Slow at the covered mooring and step onto the dock; the landward end joins the Copper Rim trail. The western and eastern Nacre docks retain their original layout.
+
+```sh
+node demos/infinite-frontier/capture-nacre-stavehaven-landfall-native.mjs LOCAL_REVIEW_URL OUTPUT_DIR
+```

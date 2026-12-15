@@ -6,7 +6,7 @@ import {makeWatershedJourney} from './morrowpine-watershed-journey.mjs';
 import {buildNacreRoadTravellers,nacreTravellersNear} from './nacre-road-travellers.mjs';
 import {nacreFairwayNear} from './nacre-fairway-field.mjs';
 import {buildNacreFairwayBuoys} from './nacre-fairway-buoys.mjs';
-import {nacreSkiffDocks,nacreSkiffEntry,nacreSkiffNear,nacreSkiffCanBoard,nacreSkiffMoor,nacreSkiffHull,nacreCoastPassage,NACRE_HARP_STRAIT} from './nacre-coast-skiff-route.mjs';
+import {nacreSkiffDocks,nacreSkiffEntry,nacreSkiffNear,nacreSkiffCanBoard,nacreSkiffMoor,nacreSkiffHull,nacreCoastPassage,NACRE_HARP_STRAIT,NACRE_STAVE_LANDING} from './nacre-coast-skiff-route.mjs';
 import {landingJettyFor,landingJettyEntry,nacreJettyFloor,nacreJettyClear} from './nacre-landing-jetty-field.mjs';
 import {buildNacreLandingJetty} from './nacre-landing-jetty.mjs';
 import {nacreSaltMarketNear,nacreSaltMarketEntry,nacreMarketAllows,nacreMarketCanRead} from './nacre-salt-market-field.mjs';
@@ -1556,7 +1556,7 @@ windButton.onclick=turnWindLift;
 let nacreEntered=false,nacreSwum=false;
 let dockedAtCairn=false,cairnRecorded=false,saltglassAfloat=false,saltglassAtPort=0,saltglassCurrentTrip,opalPuntAfloat=false;
 let nacreSkiffAfloat=false,nacreSkiffPort=0,nacreCurrentPassage;
-try{nacreSkiffPort=localStorage.getItem('wildshard-nacre-skiff-port')==='east'?1:0;}catch{}
+try{const where=localStorage.getItem('wildshard-nacre-skiff-port');nacreSkiffPort=where==='east'?1:where==='stavehaven'?2:0;}catch{}
 
 try{saltglassAtPort=localStorage.getItem('wildshard-saltglass-ferry')==='east'?1:0;}catch{}
 const saltglassCanBoard=()=>saltglassAtDock(saltglassAtPort,state.x,state.z,state.y);
@@ -1659,10 +1659,11 @@ function toggleBoat(){
  if(nacreSkiffAfloat){
   const i=nacreSkiffMoor(state);if(i<0)return;
   if(nacreCurrentPassage?.passed(i))journeyLog.complete('nacre-narrows-crossed-by-skiff');
+  if(nacreCurrentPassage?.landedStave(i))journeyLog.complete(NACRE_STAVE_LANDING);
   nacreSkiffPort=i;nacreSkiffAfloat=false;aboard=false;nacreCurrentPassage=undefined;
   const a=nacreSkiffDocks[i];currentWalkY=a.deck;
   state={...a.foot,y:footHeight(a.foot.x,a.foot.z),yaw:a.bearing+Math.PI,pitch:-.04,vy:0};
-  try{localStorage.setItem('wildshard-nacre-skiff-port',i?'east':'west');}catch{}
+  try{localStorage.setItem('wildshard-nacre-skiff-port',['west','east','stavehaven'][i]);}catch{}
   return;
  }
  if(!aboard&&nacreCoastSkiff&&nacreSkiffCanBoard(state,nacreSkiffPort)){

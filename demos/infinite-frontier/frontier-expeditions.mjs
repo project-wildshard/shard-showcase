@@ -1,4 +1,4 @@
-import {NACRE_HARP_STRAIT} from './nacre-coast-skiff-route.mjs';
+import {NACRE_HARP_STRAIT,NACRE_STAVE_LANDING} from './nacre-coast-skiff-route.mjs';
 import {opalGauges} from './opal-gauge-field.mjs';
 import {sillMapPin} from './arc-vault-sill-site.mjs';
 import {farExpeditions} from './frontier-far-expeditions.mjs';
@@ -12,6 +12,9 @@ export const expeditions=[
  {id:'nacre-outer-harp-expedition',title:'Under the Outer Harp',brief:'Sail out from Salt Landing past the western edge of Shell Islet and pass beneath the stone arch.',
   goals:[{id:NACRE_HARP_STRAIT,name:'Sail beneath the Outer Harp',hint:'Board at Salt Landing with F. Follow the Outer Harp line in the Atlas and sail between the shoal feet, towards the open sea.',mark:mark('nacre-landing-west')}]},
 
+ {id:'nacre-stavehaven-expedition',title:'Landfall at Stavehaven',
+  brief:'Sail beneath the Outer Harp and follow the outer water to Stavehaven Landing.',
+  goals:[{id:NACRE_STAVE_LANDING,name:'Moor on the far island',hint:'From Salt Landing, go under the Outer Harp, follow the Stavehaven line and slow beside the covered dock. Press F to moor.',mark:mark('nacre-landing-west')}]},
  {id:'nacre-tide-ledger',title:'The Salt Market Ledger',brief:'Follow Nacre’s coastal road through the canvas stalls and read the tide record.',
   goals:[{id:'nacre-salt-ledger-recorded',name:'Record the market tide ledger',hint:'Approach the brass ledger marker by the blue canopy on foot and press E.',mark:mark('nacre-salt-market-ledger')}]},
 

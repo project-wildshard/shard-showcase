@@ -7,7 +7,7 @@ const random=(a,b)=>hash(a,b,769081);
 export function buildNacreLandingJetty(a){
  const root=new T.Group(),O=nacreJettySeat(a,0),D=a.start-a.end,n=Math.ceil(D/.41),box=new T.BoxGeometry(1,1,1),
   peg=new T.CylinderGeometry(.5,.56,1,8),wire=new T.CylinderGeometry(.5,.5,1,6);
- root.name=a.name;root.position.set(O.x,0,O.z);root.rotation.y=NACRE.yaw;
+ root.name=a.name;root.position.set(O.x,0,O.z);root.rotation.y=NACRE.yaw+(a.axis===-1?Math.PI:0);
  const surf=new T.MeshStandardMaterial({roughness:.92}),rail=new T.MeshStandardMaterial({roughness:.90});
  const copper=new T.MeshStandardMaterial({roughness:.68,metalness:.24,side:T.DoubleSide,vertexColors:true});
  const trees=[],planks=[],lash=[],o=new T.Object3D(),up=new T.Vector3(0,1,0);
