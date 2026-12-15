@@ -1,4 +1,4 @@
-import {frostglassHeight,frostglassZone} from './frostglass-inlet-field.mjs';
+import {frostglassHeight,frostglassZone,frostglassSeat,FROST_STACKS,frostAxis} from './frostglass-inlet-field.mjs';
 import {thunderHeight,thunderglassZone} from './thunderglass-basin-field.mjs';
 import {emberBraidHeight,emberBraidZone} from './emberbraid-fan-field.mjs';
 import {gradeHeadwaterTrail} from './morrowpine-headwater-trail-field.mjs';
@@ -106,11 +106,27 @@ export function groundAtWalk(x,z){
  const cx=Math.floor(x/TILE),cz=Math.floor(z/TILE);
  return renderedHeight(cx,cz,x,z,NEAR);
 }
-export function windowPlan(x,z,aerial=false){
+const frostglassLodAnchors=FROST_STACKS.map(s=>{
+ const a=frostglassSeat(s.s,s.v+frostAxis(s.s));return {...a,range:Math.max(s.a,s.b)*.81};
+});
+export function windowPlan(x,z,aerial=false,authoredDetail=false){
  const cx=Math.floor(x/TILE),cz=Math.floor(z/TILE),out=[];
  for(let j=-RADIUS;j<=RADIUS;j++)for(let i=-RADIUS;i<=RADIUS;i++){
   const ring=Math.max(Math.abs(i),Math.abs(j)),X=cx+i,Z=cz+j;
   out.push({x:X,z:Z,n:aerial?(ring<=1?MID:FAR):(ring<=1?NEAR:ring<=2?MID:FAR),key:X+':'+Z,ring,d:i*i+j*j});
+ }
+ if(authoredDetail&&!aerial&&frostglassZone(x,z)>.54){
+  const choices=[];
+  for(const a of out){
+   if(a.n>=NEAR)continue;
+   const px=(a.x+.5)*TILE,pz=(a.z+.5)*TILE;
+   const clear=Math.min(...frostglassLodAnchors.map(t=>Math.hypot(px-t.x,pz-t.z)-t.range));
+   if(clear>125)continue;
+   const dist=Math.hypot(px-x,pz-z);if(dist>1860)continue;
+   choices.push({a,score:clear+dist*.074});
+  }
+  choices.sort((a,b)=>a.score-b.score||a.a.d-b.a.d);
+  choices.slice(0,12).forEach(({a},i)=>{const n=i<7?48:32;if(n>a.n){a.n=n;a.hero=true;}});
  }
  return {cx,cz,tiles:out.sort((a,b)=>a.d-b.d)};
 }

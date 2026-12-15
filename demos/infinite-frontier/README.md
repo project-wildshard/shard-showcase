@@ -3081,3 +3081,11 @@ Geometric gullies and asymmetrical fractures break up the exposed sea-stack face
 ```sh
 node demos/infinite-frontier/capture-frostglass-fractured-sea-cliffs-native.mjs LOCAL_REVIEW_URL OUTPUT_DIR
 ```
+
+### Frostglass: more geometry where the cliffs need it
+
+On high graphics settings, the shoreline streaming plan now gives up to twelve authored rock cells higher mesh resolution while keeping the terrain window at 121 cells. It preserves shared-edge interpolation and leaves normal and flight budgets unchanged.
+
+```sh
+node demos/infinite-frontier/capture-frostglass-shore-detail-native.mjs LOCAL_REVIEW_URL OUTPUT_DIR
+```
