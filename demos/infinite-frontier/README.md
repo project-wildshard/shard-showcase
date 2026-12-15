@@ -2161,3 +2161,11 @@ The map worker loads only shared geographic data, not the game’s rendering mod
 ```sh
 node demos/infinite-frontier/capture-opal-atlas-target.mjs LOCAL_REVIEW_URL OUTPUT_DIR
 ```
+
+## From Kestrel to the high terraces
+
+Select Opal Terraces in the in-game Atlas, raise the sail from Kestrel, travel continuously through the live bounded terrain window, and land on a dry Opal shelf. The review takes its final steps in the same session.
+
+```sh
+node demos/infinite-frontier/capture-kestrel-to-opal.mjs LOCAL_REVIEW_URL OUTPUT_DIR
+```
