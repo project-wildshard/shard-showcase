@@ -27,6 +27,28 @@ export function coatArcBasalt(m){
      burnt=mix(burnt,vec3(.199,.224,.217),smoothstep(450.,699.,p.y)*shelve*.56);
      diffuseColor.rgb=mix(diffuseColor.rgb,burnt*(.87+.21*grain+.37*grit),region*.98);
      roughnessFactor=mix(roughnessFactor,.88-.36*slope*smoothstep(.72,.97,layers),region*.84);
+     // Same local drainage field as the CPU land function. Moss stays
+     // on the protected benches; exposed cliffs retain the parent rock.
+     vec2 fold=q-vec2(54540.,17780.);
+     vec2 field=mat2(.98200424,-.1888589,.1888589,.98200424)*fold;
+     float river=290.*sin(field.x/1000.+.56)+440.*sin(field.x/2380.-.35);
+     float distanceToWater=abs(field.y-river);
+     if(abs(field.x)<4750.&&distanceToWater<4030.){
+      float cover=(1.-smoothstep(3260.,4700.,abs(field.x)))*(1.-smoothstep(2800.,4020.,distanceToWater));
+      float mossPatches=fBm(field*vec2(.013,.019)+17.)*.73+lsN(field*.081+19.)*.27;
+      float pores=lsN(slab*.74+23.)*(1.-smoothstep(.06,1.05,edge));
+      vec3 moss=mix(vec3(.063,.119,.060),vec3(.217,.267,.109),mossPatches*.83+pores*.12);
+      vec3 stone=mix(vec3(.057,.080,.072),vec3(.224,.206,.169),shelve*.83);
+      float mulch=smoothstep(.21,.78,fBm(field*.039+49.));
+      vec3 floorTint=mix(moss,vec3(.142,.134,.075),mulch*.42);
+      floorTint=mix(floorTint,vec3(.104,.086,.047),(1.-smoothstep(17.,67.,distanceToWater))*.61);
+      float path=(1.-smoothstep(9.,19.,abs(field.y-river-145.)))*smoothstep(.13,.68,mossPatches);
+      vec3 valley=mix(floorTint,stone,slope*.82);
+      valley=mix(valley,vec3(.248,.198,.127),path*.67);
+      diffuseColor.rgb=mix(diffuseColor.rgb,valley,cover*.98);
+      roughnessFactor=mix(roughnessFactor,.91-.23*(1.-smoothstep(42.,235.,distanceToWater)),cover);
+     }
+
      // The exposed collapse cuts through pale welded ash over red iron
      // seams. Use a world-locked vertical section and basin-scale colour
      // grading so the amphitheatre reads from both opposite rim and foot.
@@ -58,5 +80,5 @@ export function coatArcBasalt(m){
   }
   `);
  };
- m.customProgramCacheKey=()=>prior()+':arc-mineral-cirque-r2';
+ m.customProgramCacheKey=()=>prior()+':arc-cloudroot-moss-r3';
 }

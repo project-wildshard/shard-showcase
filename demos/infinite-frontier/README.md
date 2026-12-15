@@ -1929,3 +1929,11 @@ Bent trunks and layered crowns follow the basin shelters. Trees grow from the re
 ```sh
 node demos/infinite-frontier/capture-native-local-w893.mjs LOCAL_REVIEW_URL OUTPUT_DIR
 ```
+
+## Damp Cloudroot benches
+
+Moss and damp leaf litter gather in the sheltered parts of the vale while the steeper cuts show stone. The palette follows the same drainage coordinates as the terrain and leaves a readable line for the path.
+
+```sh
+node demos/infinite-frontier/capture-native-local-w894.mjs LOCAL_REVIEW_URL OUTPUT_DIR
+```
