@@ -2633,3 +2633,11 @@ Three asymmetrical fir silhouettes hold more canopy at distance, from the same t
 ```sh
 node demos/infinite-frontier/capture-morrowpine-aged-bark-native.mjs LOCAL_REVIEW_URL OUTPUT_DIR
 ```
+
+### Nacre: visible marks for the real fairway
+
+Two different buoy silhouettes identify the Inner Narrows. The diamond on the outer side of Glass Beach marks the roomier approach before turning toward the pier. All stand clear of the charted sailing line and bob with the local water.
+
+```sh
+node demos/infinite-frontier/capture-nacre-fairway-buoys-native.mjs LOCAL_REVIEW_URL OUTPUT_DIR
+```
