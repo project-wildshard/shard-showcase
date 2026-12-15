@@ -1,10 +1,11 @@
-import {GLASSCOIL} from './glasscoil-caldera.mjs';
+import {GLASSCOIL,glassCoilLocal} from './glasscoil-caldera.mjs';
 // The walk mesh stops at the streamed window; these sparse distance bands
 // read the same geological field out to 24 km without creating collision,
 // trees or physics outside the active chunk window.
 import * as T from 'three';
 import {land,TILE,WATER,tileHeight,renderedHeight,FAR} from './world.mjs';
 import {climate} from './frontier-climate.mjs';
+import {glassArcAxis} from './glasscoil-volcanic-arc.mjs';
 const radii=[5.5*TILE,6.25*TILE,7.4*TILE,9.1*TILE,11.4*TILE,14.3*TILE,17.8*TILE,22.3*TILE,27.4*TILE,33*TILE,41*TILE,51*TILE,64*TILE,78*TILE,94*TILE];
 const cuts=176;
 const wide=[5.5,5.82,6.14,6.51,6.95,7.51,8.18,8.96,9.91,11.03,12.36,13.97,15.88,18.3,21.6,27.4,33,41,51,64,78,94].map(x=>x*TILE);
@@ -12,26 +13,26 @@ const terra=['#687c67','#b08758','#657e67','#877b6b'].map(v=>new T.Color(v));
 const frost=new T.Color('#afc5ca'),sea=new T.Color('#527f8b'),grass=new T.Color('#657651'),slate=new T.Color('#747d82');
 const mat=new T.MeshBasicMaterial({vertexColors:true,side:T.DoubleSide,fog:false});
 const horizonCache=new Map();
+const arcAsh=new T.Color('#8a7761'),arcHigh=new T.Color('#665b58'),arcGlass=new T.Color('#586164');
 const fade=(a,b,x)=>{const q=Math.min(1,Math.max(0,(x-a)/(b-a)));return q*q*(3-2*q);};
 mat.onBeforeCompile=s=>{
  s.uniforms.horizonMist={value:new T.Color('#a8b7ba')};
  s.uniforms.horizonLight={value:new T.Color('#fff0db')};
  mat.userData.uniforms=s.uniforms;
- s.vertexShader='varying vec3 farSceneP;\n'+s.vertexShader.replace('#include <worldpos_vertex>','#include <worldpos_vertex>\n farSceneP=(modelMatrix*vec4(transformed,1.)).xyz;');
- s.fragmentShader='varying vec3 farSceneP; uniform vec3 horizonMist; uniform vec3 horizonLight;\n'+s.fragmentShader.replace('#include <color_fragment>',`
+ s.vertexShader='varying vec3 farSceneP; varying vec3 farSmoothN;\n'+s.vertexShader.replace('#include <worldpos_vertex>','#include <worldpos_vertex>\n farSceneP=(modelMatrix*vec4(transformed,1.)).xyz;\n farSmoothN=normalize(mat3(modelMatrix)*normal);');
+ s.fragmentShader='varying vec3 farSceneP; varying vec3 farSmoothN; uniform vec3 horizonMist; uniform vec3 horizonLight;\n'+s.fragmentShader.replace('#include <color_fragment>',`
  #include <color_fragment>
  vec3 q=farSceneP-cameraPosition;
  float d=length(q.xz);
  float low=smoothstep(75.,515.,farSceneP.y);
  float haze=clamp(1.-exp(-d*(.00011-.000026*low)),0.,.92);
- float b=max(.14,length(cross(dFdx(farSceneP),dFdy(farSceneP))));
- vec3 N=normalize(cross(dFdx(farSceneP),dFdy(farSceneP))+.000001);
+ vec3 N=normalize(farSmoothN+vec3(0.,.0001,0.));
  N*=N.y<0.?-1.:1.;
- float lit=.61+.39*max(0.,dot(N,normalize(vec3(-.58,.57,-.36))));
+ float lit=.67+.33*max(0.,dot(N,normalize(vec3(-.58,.57,-.36))));
  diffuseColor.rgb=mix(diffuseColor.rgb*lit*horizonLight,horizonMist,haze);
  `);
 };
-mat.customProgramCacheKey=()=>'frontier-terrain-horizon-2';
+mat.customProgramCacheKey=()=>'frontier-terrain-horizon-smooth-3';
 export function horizonRingPoint(cx,cz,ri,j,steps=cuts,levels=radii){
  const t=4*(j%steps)/steps,face=Math.floor(t),f=(t-face)*2-1,r=levels[ri],u=[f,1,-f,-1][face],v=[-1,f,1,-f][face];
  return {x:(cx+.5)*TILE+r*u,z:(cz+.5)*TILE+r*v};
@@ -43,6 +44,17 @@ function farSurface(x,z){
  const h=land(a,b),loc=climate(a,b,h),c=grass.clone();
  for(let i=0;i<4;i++)c.lerp(terra[i],(loc.macro?.blend[i]??0)*.76);
  c.lerp(slate,fade(110,340,h.y)*.59).lerp(frost,fade(200,355,h.y)*Math.max(.13,loc.w[0]));
+ const arc=glassCoilLocal(a,b);
+ if(arc.u>6700&&arc.u<71100){
+  const flank=1-fade(11000,20700,Math.abs(arc.v-glassArcAxis(arc.u)));
+  const mass=fade(6700,13400,arc.u)*(1-fade(60900,71100,arc.u))*flank;
+  if(mass>.004){
+   const tint=arcAsh.clone().lerp(arcHigh,fade(190,425,h.y))
+    .lerp(arcGlass,fade(490,775,h.y)*.47);
+   c.lerp(tint,mass*.92);
+  }
+ }
+
  if(h.y<WATER+1.2)c.lerp(sea,1.-fade(WATER-.4,WATER+1.2,h.y));
  q={y:Math.max(WATER+.038,h.y),bed:h.y,c};
  if(horizonCache.size>=44000)horizonCache.delete(horizonCache.keys().next().value);

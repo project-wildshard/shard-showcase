@@ -1841,3 +1841,11 @@ Wind-combed fescue softens the shoulders while its plants stay off the paving. T
 ```sh
 node demos/infinite-frontier/capture-native-local-w881.mjs LOCAL_REVIEW_URL OUTPUT_DIR
 ```
+
+## Continuous distant lighting
+
+The same far-field terrain geometry now lights with shared, smoothly interpolated vertex normals. The Eastern Arc keeps its basalt palette into the distance, instead of switching to grey triangulated facets. Review uses normal player sail controls from the Crown North Lip.
+
+```sh
+node demos/infinite-frontier/capture-crown-smooth-horizon.mjs LOCAL_REVIEW_URL OUTPUT_DIR
+```
