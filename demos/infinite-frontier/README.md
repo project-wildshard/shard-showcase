@@ -2529,3 +2529,11 @@ A highland tarn feeds the upper Feather Falls channel. Its terrain bowl, shallow
 ```sh
 node demos/infinite-frontier/capture-morrowpine-headwater-native.mjs LOCAL_REVIEW_URL OUTPUT_DIR
 ```
+
+## Watershed Trail
+
+A foot trail connects Fallbank Shelf to the high tarn without a travel menu. It climbs 166 m through shaped switchbacks, with cedar trail stakes and a playable dry shoreline.
+
+```sh
+node demos/infinite-frontier/capture-morrowpine-headwater-trail-native.mjs LOCAL_REVIEW_URL OUTPUT_DIR
+```
