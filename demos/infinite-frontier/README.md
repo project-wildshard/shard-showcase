@@ -2521,3 +2521,11 @@ The middle ring uses fewer visible branch tiers while preserving each rooted tru
 ```sh
 node demos/infinite-frontier/capture-morrowpine-canopy-lod-native.mjs LOCAL_REVIEW_URL OUTPUT_DIR
 ```
+
+## Greyglass Tarn
+
+A highland tarn feeds the upper Feather Falls channel. Its terrain bowl, shallow walking shore, and higher swim surface share the same shore profile. The Atlas charts the headwater without teleporting the player.
+
+```sh
+node demos/infinite-frontier/capture-morrowpine-headwater-native.mjs LOCAL_REVIEW_URL OUTPUT_DIR
+```

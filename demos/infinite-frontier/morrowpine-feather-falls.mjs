@@ -1,6 +1,7 @@
 import * as T from 'three';
 import {MORROW_FEATHER_FALL,morrowCascadePoint,morrowCascadeY,morrowCascadeWidth,MORROW_CASCADE_LENGTH} from './morrowpine-cascade-field.mjs';
 import {hash,WATER} from './world.mjs';
+import {MORROW_TARN_Y} from './morrowpine-headwater-field.mjs';
 const O=MORROW_FEATHER_FALL;
 export const morrowFallsNear=(x,z)=>Math.hypot(x-O.x,z-O.z)<2130;
 const inks=['#abbab1','#7eaba2','#cee5d3','#63918d'].map(c=>new T.Color(c));
@@ -9,7 +10,7 @@ export function buildFeatherFalls(){
  const P=[],C=[],U=[],F=[],count=Math.ceil(MORROW_CASCADE_LENGTH/2.45),W=8,clock={value:0};
  for(let i=0;i<=count;i++)for(let j=0;j<=W;j++){
   const k=-28+MORROW_CASCADE_LENGTH*i/count,l=j/W*2-1,
-   width=morrowCascadeWidth(k)*(.88+.12*Math.sin(k*.057)),off=l*width*.83,q=morrowCascadePoint(k,off),y=q.y-.06+.25*(1-l*l),
+   width=morrowCascadeWidth(k)*(.88+.12*Math.sin(k*.057)),off=l*width*.83,q=morrowCascadePoint(k,off),y=Math.min(q.y,MORROW_TARN_Y-.085)-.06+.25*(1-l*l),
    cr=Math.max(0,morrowCascadeY(k+3)-morrowCascadeY(k-3)),u=(i*(W+1)+j),
    shade=inks[1].clone().lerp(inks[3],Math.abs(l)**2*.90).lerp(inks[2],Math.min(.72,cr*.28));
   P.push(q.x-O.x,y,q.z-O.z);C.push(...shade.toArray());U.push(j/W,k);
@@ -30,7 +31,7 @@ export function buildFeatherFalls(){
    float foothold=(1.-smoothstep(.27,1.44,fwidth(phase)));
    float foam=.26+.40*spine+.37*shine*(.37+.63*foothold);
    diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.733,.853,.842),foam*.78);
-   diffuseColor.a*=(1.-smoothstep(.68,1.,abs(2.*s-1.+.041*sin(k*.43+phase*.22))));
+   diffuseColor.a*=(1.-smoothstep(.68,1.,abs(2.*s-1.+.041*sin(k*.43+phase*.22))))*(1.-smoothstep(1101.,1130.,k));
   `);
  };
  const fall=new T.Mesh(g,mat);fall.receiveShadow=true;fall.renderOrder=2;root.add(fall);
