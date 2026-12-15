@@ -3361,3 +3361,11 @@ All eight houses now have projecting glazed end bays, boarding, proud roof drain
 ```sh
 node demos/infinite-frontier/capture-frostglass-lower-harbor-facades-native.mjs LOCAL_REVIEW_URL OUTPUT_DIR
 ```
+
+### Frostglass: the fault behind the harbor
+
+Tilted fault blocks, deep saddles and layered hard-rock towers reshape the skyline behind the existing town. No new world area, no change to the harbor path or skiff channel.
+
+```sh
+node demos/infinite-frontier/capture-frostglass-cathedral-ridge-native.mjs LOCAL_REVIEW_URL OUTPUT_DIR
+```

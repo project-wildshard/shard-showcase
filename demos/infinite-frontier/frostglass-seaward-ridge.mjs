@@ -23,20 +23,34 @@ export function frostRidgeHeight(s,v,base,N){
  const slot=Math.max(slitA,slitB*.82,slitC*.68);
  const footing=28*smooth(20,136,f-19*slot);
  const fault=61*smooth(118,212,f-45*slot)*(1-smooth(400,624,d));
- // Five uneven rock crests bend with the fault rather than sharing one
- // horizontal top. Soft-union the unequal peaks so adjacent saddles and
- // cirques read continuously, with no regular layer-cake silhouette.
- const axial=(s-12*Math.sin(d*.012)-.17*(d-310));
- const peak=(side,depth,steep,width,lift)=>{
-  const q=Math.abs((axial-side)/width),z=Math.abs((d-depth)/steep);
-  return lift*Math.exp(-Math.pow(q,1.52)-Math.pow(z,1.7));
- };
- const shapes=[
-  peak(-423,302,126,97,91),peak(-185,299,133,68,106),
-  peak(190,328,144,163,117),peak(479,296,131,77,153),
-  peak(756,355,127,181,129),peak(1118,339,115,76,99)
+ // Three tilted fault blocks and four uneven towers, not conic mounds.
+ // Bias the landform face toward town. The profiles are wide enough to
+ // survive the streaming mesh and retain the notches from the bay.
+ const blocks=[
+  [-423,304,126,117,120,.29],[-214,336,118,78,161,-.19],
+  [100,348,152,142,137,.24],[420,321,143,134,196,.33],
+  [668,366,143,169,174,-.17],[883,337,120,86,122,.30],
+  [1121,354,111,81,135,-.22]
  ];
- const crest=.78*Math.pow(shapes.reduce((v,a)=>v+a*a*a,0),1/3);
+ let rack=0,ribs=0;
+ for(const [axis,depth,deep,wide,lift,dip] of blocks){
+  const p=(s-axis-(d-depth)*dip)/wide,q=(d-depth)/deep;
+  if(Math.abs(p)>=1.38||Math.abs(q)>=1.28)continue;
+  const lean=p+.17*q,roll=q+.11*p;
+  const distort=(N(s*.015+24,v*.012-17)-.5)*.13;
+  const ledge=Math.max(Math.abs(lean)*(.92+.07*roll),Math.abs(roll))+.07*Math.abs(lean*roll)+distort;
+  const second=1-smooth(.69,.97,ledge),surface=1-smooth(.31,.72,ledge+.084*Math.cos(lean*7.12));
+  const low=17*(1-smooth(.84,1.20,ledge)),bench=(lift*.42)*second;
+  const slot=(1-smooth(.047,.184,Math.abs(lean-.26+.26*roll+.035*Math.sin(roll*19))))*smooth(-1.03,-.61,roll);
+  const tower=lift*.61*surface*(1-.56*slot);
+  const fins=1.-Math.abs(2.*N(s*.030+23.6+q*.7,v*.0051-31)-1.);
+  const rib=smooth(.47,.89,fins)*(1-smooth(.63,.98,ledge))*smooth(-.99,-.42,roll);
+  const bias=(14*lean+9*roll)*surface;
+  const part=low+bench+tower+bias-30*slot*second;
+  if(part>0)rack+=part**3;
+  ribs=Math.max(ribs,rib*17);
+ }
+ const crest=.83*Math.cbrt(rack)+ribs;
  const strata=(1-smooth(.36,.66,N(s*.0072+42.7,v*.011+tide(s))))*(9+10*Math.cos(s*.0147))*smooth(155,276,d);
  const plunge=(39+13*Math.sin(d*.022))*slot*smooth(97,197,d)*(1-smooth(360,550,d));
  const texture=(9*(N(s*.026+11,v*.021-23)-.5)+12*(N(s*.011-27,v*.015+49)-.5))*smooth(88,181,d);
