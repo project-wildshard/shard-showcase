@@ -1881,3 +1881,11 @@ The enhanced distant bands wrap around the Crown as well as the two Glasscoil la
 ```sh
 node demos/infinite-frontier/capture-crown-detail-airview.mjs LOCAL_REVIEW_URL OUTPUT_DIR
 ```
+
+## Across the Eastern Arc
+
+Players can track the crossing in Expeditions. The journal carries the survey-ring calibration over to a real Crown waypoint and only records arrival after walking on the Crown shoulder. The native grounding review seeds the independently verified calibration, then uses actual Crown foot controls and checks the persisted result.
+
+```sh
+node demos/infinite-frontier/capture-crown-arc-expedition.mjs LOCAL_REVIEW_URL OUTPUT_DIR
+```

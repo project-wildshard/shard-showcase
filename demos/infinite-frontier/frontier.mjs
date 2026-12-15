@@ -1,7 +1,7 @@
 import {buildCrownFescue,crownFescueNear} from './arc-crown-rim-fescue.mjs';
 import {buildCrownFaultOrgan,crownFaultClear,crownOrganNear} from './arc-crown-fault-organ.mjs';
 import {buildCrownRimTrail,crownTrailVisible} from './arc-crown-rim-trail-look.mjs';
-import {crownLocal,crownNorthLook,crownReviewSeat} from './arc-crown-cirque.mjs';
+import {crownLandmark,crownLocal,crownNorthLook,crownReviewSeat} from './arc-crown-cirque.mjs';
 import {makeFrontierSoundscape} from './frontier-soundscape.mjs';
 import {buildGlassReedBanks,glassReedBankNear,glassReedBankReviewSeat} from './glasscoil-reed-banks.mjs';
 import {buildGlassShoreBeacons,glassShoreNear} from './glasscoil-shore-beacons.mjs';
@@ -1344,6 +1344,9 @@ function frame(now){
   soundscape.tick(dt,{mode,nearWater,shelter,speed:stepSpeed,altitude:state.y,yaw:state.yaw,
    grounded:active&&(swimming||(!aboard&&!flying&&Math.abs(state.y-footHeight(state.x,state.z))<.44))});
  }
+ if(active&&!flying&&!aboard&&!swimming&&stepSpeed>.18&&Math.hypot(state.x-crownLandmark.x,state.z-crownLandmark.z)<117
+   &&Math.abs(state.y-footHeight(state.x,state.z))<.39&&journeyLog.state().completed.includes('arc-sill-calibrated'))
+  journeyLog.complete('arc-crown-foot-arrival');
  if(active&&!flying&&!aboard&&!swimming&&Math.hypot(state.x-saltglassLandfall.x,state.z-saltglassLandfall.z)<8
    &&Math.abs(state.y-footHeight(state.x,state.z))<1.4&&journeyLog.state().completed.includes('saltglass-crossed-east'))
   journeyLog.complete('saltglass-landfall');

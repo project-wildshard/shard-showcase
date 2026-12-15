@@ -4,6 +4,11 @@ import {landmarks} from './frontier-atlas-model.mjs';
 const mark=(id)=>landmarks.find(a=>a.id===id);
 export const expeditions=[
  ...farExpeditions,
+ {id:'across-the-eastern-arc',title:'Across the Eastern Arc',brief:'Set a bearing from the survey rings to the broken volcano.',
+  goals:[
+   {id:'arc-sill-calibrated',name:'Align the First Arc survey rings',hint:'Land by the slate circle, walk up to the brass rings and press E.',mark:sillMapPin},
+   {id:'arc-crown-foot-arrival',name:'Land and walk at the Crown Cirque',hint:'Raise the sail and chart the Crown. Land on the marked shoulder and walk a few steps on the ground.',mark:mark('arc-crown-cirque')},
+  ]},
  {id:'arc-sightlines',title:'The First Arc Sightline',brief:'Land on the high survey terrace and send a calibration beam up the eastern sky.',
   goals:[{id:'arc-sill-calibrated',name:'Align the First Arc survey rings',hint:'Land beside the slate survey circle. Step up to the base of the bronze rings and press E.',mark:sillMapPin}]},
 

@@ -1,0 +1,11 @@
+import assert from 'node:assert/strict';
+import {makeExpeditionLedger} from './frontier-expeditions.mjs';
+const a=makeExpeditionLedger();
+assert(a.track('across-the-eastern-arc'));
+assert.equal(a.current().next.id,'arc-sill-calibrated');
+assert(a.complete('arc-sill-calibrated'));
+assert.equal(a.current().next.mark.id,'arc-crown-cirque');
+assert(a.complete('arc-crown-foot-arrival'));
+assert(a.current().complete&&a.current().routesDone===2);
+assert(makeExpeditionLedger(a.serial()).current().complete);
+console.log('The native journal tracks and persists both real Eastern Arc objectives.');
