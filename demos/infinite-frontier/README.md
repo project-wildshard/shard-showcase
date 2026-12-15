@@ -1775,3 +1775,13 @@ Native verification covers walking into the cirque shoulder with the new terrain
 ```sh
 node demos/infinite-frontier/capture-native-local-w873.mjs LOCAL_REVIEW_URL OUTPUT_DIR
 ```
+
+## Mineral walls
+
+Pale welded ash, black glass and red iron run through the same tilted world-space section on the cirque walls. The pattern softens into the surrounding Arc and does not restart at tile borders.
+
+Native release review boots the mineral shader and walks its rim without WebGL or JavaScript errors.
+
+```sh
+node demos/infinite-frontier/capture-native-local-w874.mjs LOCAL_REVIEW_URL OUTPUT_DIR
+```

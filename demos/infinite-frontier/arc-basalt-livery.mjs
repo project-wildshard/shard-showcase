@@ -27,10 +27,36 @@ export function coatArcBasalt(m){
      burnt=mix(burnt,vec3(.199,.224,.217),smoothstep(450.,699.,p.y)*shelve*.56);
      diffuseColor.rgb=mix(diffuseColor.rgb,burnt*(.87+.21*grain+.37*grit),region*.98);
      roughnessFactor=mix(roughnessFactor,.88-.36*slope*smoothstep(.72,.97,layers),region*.84);
+     // The exposed collapse cuts through pale welded ash over red iron
+     // seams. Use a world-locked vertical section and basin-scale colour
+     // grading so the amphitheatre reads from both opposite rim and foot.
+     vec2 volcanic=q-vec2(42410.,6790.);
+     vec2 spin=mat2(.90896575,.4168708,-.4168708,.90896575)*volcanic;
+     float crown=length(spin/vec2(2530.,1810.));
+     if(crown<1.58){
+      float mass=1.-smoothstep(1.21,1.58,crown);
+      float strataP=p.y+volcanic.x*.017+volcanic.y*.008+35.*(fBm(spin*.0039)-.5);
+      float lavabed=.5+.5*cos(strataP*.173);
+      float chalkBand=smoothstep(.56,.86,lavabed);
+      float hematite=smoothstep(.66,.93,.5+.5*cos(strataP*.089+1.4));
+      float saltWash=smoothstep(.48,.77,fBm(spin*vec2(.0033,.00094)+46.));
+      float erode=smoothstep(.30,.78,fBm(vec2(slab.x*.162,slab.y*.288)-37.));
+      vec3 glass=mix(vec3(.058,.075,.081),vec3(.163,.188,.169),erode);
+      vec3 ochrous=mix(vec3(.236,.086,.043),vec3(.406,.214,.098),grain);
+      vec3 ash=mix(vec3(.277,.267,.203),vec3(.492,.460,.334),saltWash);
+      vec3 cliff=mix(glass,ochrous,hematite*.91);
+      cliff=mix(cliff,ash,chalkBand*(.72+.19*saltWash));
+      float interior=(1.-smoothstep(.34,.86,crown))*smoothstep(505.,570.,p.y);
+      vec3 deposits=mix(vec3(.189,.142,.092),vec3(.327,.323,.162),grain*.51+saltWash*.28);
+      vec3 exposure=mix(deposits,cliff,clamp(.42+.62*slope-.33*interior,0.,1.));
+      diffuseColor.rgb=mix(diffuseColor.rgb,exposure*(.92+grit*.40),mass*.96);
+      roughnessFactor=mix(roughnessFactor,.91-.18*erode-.11*hematite,mass);
+     }
+
     }
    }
   }
   `);
  };
- m.customProgramCacheKey=()=>prior()+':arc-oxidized-basalt-r1';
+ m.customProgramCacheKey=()=>prior()+':arc-mineral-cirque-r2';
 }
