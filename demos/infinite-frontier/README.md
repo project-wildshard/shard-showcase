@@ -2697,3 +2697,11 @@ The arch now rises from an uneven buttress to a visibly off-centre crown, with d
 ```sh
 node demos/infinite-frontier/capture-nacre-outer-harp-native.mjs LOCAL_REVIEW_URL OUTPUT_DIR
 ```
+
+### Greyglass: far-shore woodland
+
+Forest stands fill the far shore in deliberate groups, leaving the outlet and trails clear. The mid-distance sculpted spruce crowns keep their uneven silhouettes across the lake; distant stands retain the cheaper crossed-card representation. Living stems stay above the water and off the walking trail.
+
+```sh
+node demos/infinite-frontier/capture-morrowpine-tarn-woodland-native.mjs LOCAL_REVIEW_URL OUTPUT_DIR
+```
