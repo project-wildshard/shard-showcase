@@ -1,4 +1,4 @@
-import {emberBraidZone,emberLocal,emberAxis} from './emberbraid-fan-field.mjs';
+import {EMBERBRAID,emberBraidZone,emberLocal,emberAxis} from './emberbraid-fan-field.mjs';
 import {NACRE,nacreZone} from './nacre-sound-field.mjs';
 import {isKestrelGates,kestrelSeat} from './kestrel-gates.mjs';
 import {cloudRootSeat,cloudRootShelter} from './cloudroot-vale.mjs';
@@ -24,13 +24,35 @@ const kestrelRubble=new T.Color('#8d8a71'),kestrelSlate=new T.Color('#61757b');
 const valeMoss=new T.Color('#576b48'),valeRock=new T.Color('#5e6455');
 const arcAsh=new T.Color('#8a7761'),arcHigh=new T.Color('#665b58'),arcGlass=new T.Color('#586164');
 const fade=(a,b,x)=>{const q=Math.min(1,Math.max(0,(x-a)/(b-a)));return q*q*(3-2*q);};
+const emberHorizonOrigin={value:new T.Vector2()};
+const E1=Math.cos(EMBERBRAID.yaw).toFixed(9),E2=Math.sin(EMBERBRAID.yaw).toFixed(9);
+const emberHorizonCut=`
+ vec2 oceanP=farSceneP.xz+emberHorizonOrigin-vec2(${Number(EMBERBRAID.x).toFixed(1)},${Number(EMBERBRAID.z).toFixed(1)});
+ if(abs(oceanP.x)<13510.&&abs(oceanP.y)<11400.){
+  vec2 loc=vec2(dot(oceanP,vec2(${E1},-${E2})),dot(oceanP,vec2(${E2},${E1})));
+  float s=loc.x;
+  if(abs(s)<11380.){
+   float a=207.*sin(s*.000716+.33)+121.*sin(s*.00169-1.24)+46.*sin(s*.00398+.10);
+   float A=sin(s*.00115+.60),B=sin(s*.00383+.83),main=44.+17.*A*A+15.*B*B;
+   float ep=smoothstep(.34,.61,sin(s*.000283+.72)),wp=smoothstep(.35,.71,cos(s*.000419-1.12));
+   float eastern=(205.+83.*sin(s*.00108+.52)+106.*sin(s*.000412+.61))*ep;
+   float western=(182.+45.*sin(s*.00139+2.25)+102.*cos(s*.00038+.62))*wp;
+   float ew=(38.+14.*sin(s*.00176))*ep,ww=(36.+11.*cos(s*.00171))*wp;
+   float bu=loc.y-a, taper=1.-smoothstep(10200.,11380.,abs(s));
+   float bed=min(abs(bu)-main*(.78+.35*taper),min(ew>5.?abs(bu-eastern)-ew*1.09:999.,ww>5.?abs(bu+western)-ww*1.09:999.));
+   if(bed<0.&&taper>.045&&farSceneP.y<43.)discard;
+  }
+ }
+`;
 mat.onBeforeCompile=s=>{
+ s.uniforms.emberHorizonOrigin=emberHorizonOrigin;
  s.uniforms.horizonMist={value:new T.Color('#a8b7ba')};
  s.uniforms.horizonLight={value:new T.Color('#fff0db')};
  mat.userData.uniforms=s.uniforms;
  s.vertexShader='varying vec3 farSceneP; varying vec3 farSmoothN;\n'+s.vertexShader.replace('#include <worldpos_vertex>','#include <worldpos_vertex>\n farSceneP=(modelMatrix*vec4(transformed,1.)).xyz;\n farSmoothN=normalize(mat3(modelMatrix)*normal);');
- s.fragmentShader='varying vec3 farSceneP; varying vec3 farSmoothN; uniform vec3 horizonMist; uniform vec3 horizonLight;\n'+s.fragmentShader.replace('#include <color_fragment>',`
+ s.fragmentShader='varying vec3 farSceneP; varying vec3 farSmoothN; uniform vec3 horizonMist; uniform vec3 horizonLight; uniform vec2 emberHorizonOrigin;\n'+s.fragmentShader.replace('#include <color_fragment>',`
  #include <color_fragment>
+ ${emberHorizonCut}
  vec3 q=farSceneP-cameraPosition;
  float d=length(q.xz);
  float low=smoothstep(75.,515.,farSceneP.y);
@@ -41,7 +63,7 @@ mat.onBeforeCompile=s=>{
  diffuseColor.rgb=mix(diffuseColor.rgb*lit*horizonLight,horizonMist,haze);
  `);
 };
-mat.customProgramCacheKey=()=>'frontier-terrain-horizon-smooth-3';
+mat.customProgramCacheKey=()=>'frontier-terrain-horizon-with-exact-ember-beds-4';
 export function horizonRingPoint(cx,cz,ri,j,steps=cuts,levels=radii){
  const t=4*(j%steps)/steps,face=Math.floor(t),f=(t-face)*2-1,r=levels[ri],u=[f,1,-f,-1][face],v=[-1,f,1,-f][face];
  return {x:(cx+.5)*TILE+r*u,z:(cz+.5)*TILE+r*v};
@@ -87,9 +109,23 @@ function edge(cx,cz,x,z){
  const a=Math.floor(x/TILE),b=Math.floor(z/TILE),i=Math.round((x/TILE-a)*FAR),j=Math.round((z/TILE-b)*FAR);
  return tileHeight(a,b,i,j,FAR)-.07;
 }
+// The nearest horizon bands use the same detailed material as the walking
+// tiles. Cut its river coverage too, but only on this horizon-only clone.
+function emberNearCutMaterial(ground){
+ const m=ground.clone();
+ m.onBeforeCompile=(s,r)=>{
+  ground.onBeforeCompile(s,r);
+  s.uniforms.emberHorizonOrigin=emberHorizonOrigin;
+  s.vertexShader='varying vec3 emberHorizonP;\n'+s.vertexShader.replace('#include <worldpos_vertex>','#include <worldpos_vertex>\n emberHorizonP=(modelMatrix*vec4(transformed,1.)).xyz;');
+  s.fragmentShader='varying vec3 emberHorizonP; uniform vec2 emberHorizonOrigin;\n'+s.fragmentShader.replace('#include <color_fragment>',
+   '#include <color_fragment>\n'+emberHorizonCut.replaceAll('farSceneP','emberHorizonP'));
+ };
+ m.customProgramCacheKey=()=>ground.customProgramCacheKey()+':horizon-only-ember-channel';
+ return m;
+}
 export function makeFrontierHorizon(){
- const root=new T.Group();root.name='Sparse same-field frontier horizon';let mesh,current='',groundMat=null,glassMode=false,crownMode=false,cloudMode=false,kestrelMode=false,nacreMode=false,emberMode=false;
- return {root,detailWith(m){groundMat=m;},update(cx,cz,enabled,mist){
+ const root=new T.Group();root.name='Sparse same-field frontier horizon';let mesh,current='',groundMat=null,emberGroundMat=null,glassMode=false,crownMode=false,cloudMode=false,kestrelMode=false,nacreMode=false,emberMode=false;
+ return {root,detailWith(m,origin){groundMat=m;if(emberGroundMat)emberGroundMat.dispose();emberGroundMat=null;if(origin)emberHorizonOrigin.value=origin;},update(cx,cz,enabled,mist){
   root.visible=enabled;
   if(mat.userData.uniforms)mat.userData.uniforms.horizonMist.value.copy(mist);
   if(!enabled||current===cx+':'+cz)return;
@@ -102,7 +138,7 @@ export function makeFrontierHorizon(){
   emberMode=!!groundMat&&emberBraidZone((cx+.5)*TILE,(cz+.5)*TILE)>.48;
   const detail=glassMode||crownMode||cloudMode||kestrelMode||nacreMode||emberMode;
   const levels=detail?wide:radii,count=detail?352:cuts,inner=count*4;
-  const P=[],C=[],I=[],nearEnd=15;let split=0;
+  const P=[],C=[],I=[],nearEnd=emberMode?10:15;let split=0;
   for(let ri=0;ri<levels.length;ri++)for(let j=0;j<(ri===0?inner:count);j++){
    const p=horizonRingPoint(cx,cz,ri,j,ri===0?inner:count,levels),s=farSurface(p.x,p.z);
    const volcanic=(glassMode&&Math.hypot(p.x-GLASSCOIL.x,p.z-GLASSCOIL.z)<5460)||
@@ -115,8 +151,13 @@ export function makeFrontierHorizon(){
    // interval. Use the actual streamed triangles at both samples, not a
    // rounded vertex height or a vertical offset that leaves a light leak.
    const y=ri===0?(volcanic?renderedHeight(Math.floor(p.x/TILE),Math.floor(p.z/TILE),p.x,p.z,FAR):Math.max(WATER+.029,edge(cx,cz,p.x,p.z))):(volcanic?s.bed:s.y);
+   // Coarse eroded triangles may straddle a narrow bend and leave white holes
+   // in an otherwise dry bank. Seal those interpolated faces, then let the
+   // same analytic channel footprint cut only the correct wet bands.
+   const drawY=emberMode&&ri>=1&&emberBraidZone(p.x,p.z)>.025?Math.max(WATER+.035,y):y;
+
    if(ri===nearEnd&&j===0)split=I.length;
-   P.push(p.x,y,p.z);C.push(...s.c.toArray());
+   P.push(p.x,drawY,p.z);C.push(...s.c.toArray());
    if(ri===1){
     const one=j*4,three=inner+j,four=inner+(j+1)%count;
     for(let k=0;k<4;k++)I.push((one+k)%inner,(one+k+1)%inner,three);
@@ -130,6 +171,7 @@ export function makeFrontierHorizon(){
   g.computeVertexNormals();g.computeBoundingSphere();
   if(detail){g.addGroup(0,split,0);g.addGroup(split,I.length-split,1);}
   if(mesh){root.remove(mesh);mesh.geometry.dispose();}
-  mesh=new T.Mesh(g,detail?[groundMat,mat]:mat);mesh.receiveShadow=detail;root.add(mesh);
- },receipt(){return {visible:root.visible&&!!mesh,outerRadius:radii.at(-1),triangles:mesh?mesh.geometry.index.count/3:0,retainedHeightSamples:horizonCache.size,calderaDetail:glassMode,crownDetail:crownMode,cloudDetail:cloudMode,kestrelDetail:kestrelMode,nacreDetail:nacreMode,emberDetail:emberMode};}};
+  if(emberMode&&!emberGroundMat)emberGroundMat=emberNearCutMaterial(groundMat);
+  mesh=new T.Mesh(g,detail?[emberMode?emberGroundMat:groundMat,mat]:mat);mesh.receiveShadow=detail;root.add(mesh);
+ },receipt(){return {visible:root.visible&&!!mesh,outerRadius:radii.at(-1),triangles:mesh?mesh.geometry.index.count/3:0,retainedHeightSamples:horizonCache.size,calderaDetail:glassMode,crownDetail:crownMode,cloudDetail:cloudMode,kestrelDetail:kestrelMode,nacreDetail:nacreMode,emberDetail:emberMode,emberAnalyticChannels:emberMode,emberNearAnalyticChannels:emberMode&&!!emberGroundMat};}};
 }

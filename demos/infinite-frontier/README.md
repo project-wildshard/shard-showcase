@@ -2889,3 +2889,11 @@ A continuous stone arch straddles the bench trail. Ribbed, layered chalk geometr
 ```sh
 node demos/infinite-frontier/capture-emberbraid-chalk-window-native.mjs LOCAL_REVIEW_URL OUTPUT_DIR
 ```
+
+### Emberbraid: channels across both horizon bands
+
+Both the textured inner horizon and the cheaper outer rings now share the same analytic wet-channel cuts. Only the horizon materials change; the ground and close-water interaction remain intact.
+
+```sh
+node demos/infinite-frontier/capture-emberbraid-exact-channel-seams-native.mjs LOCAL_REVIEW_URL OUTPUT_DIR
+```
