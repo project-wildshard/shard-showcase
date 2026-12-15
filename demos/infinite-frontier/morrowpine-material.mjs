@@ -11,13 +11,25 @@ export const morrowWaterColours=`{
  vec3 basinPoint=vec3(p.x,0.,p.y);
  ${world.replace("p.xz","basinPoint.xz")}
  if(zone>.001){
-  float clearWater=1.-smoothstep(.1,1.,shore/max(1.,width));
-  float reflected=.49+.29*sin(q.x*.027-clock*.94+sin(q.y*.049)*.89)+.22*cos(q.y*.091+clock*1.12);
-  vec3 mystery=mix(vec3(.012,.115,.118),vec3(.044,.219,.175),clamp(reflected,.0,1.));
-  vec3 edges=mix(vec3(.146,.242,.148),vec3(.239,.361,.226),.5+.5*cos(q.x*.17-q.y*.104+clock));
-  vec3 shade=mix(edges,mystery,clearWater*.86);
-  shade=mix(shade,vec3(.258,.415,.421),f*.65);
-  shade+=vec3(.51,.48,.27)*sun*.39;
+  float depth=1.-smoothstep(.11,1.01,shore/max(1.,width));
+  float bank=shore-width;
+  vec2 drift=vec2(q.x*.42-clock*.62,q.y*.91);
+  float uw=drift.x+drift.y*.32+2.17*sin(q.y*.142+q.x*.037-clock*.21);
+  float vw=drift.y-drift.x*.59+1.63*sin(q.x*.073-q.y*.071+clock*.34);
+  float wave1=sin(uw),wave2=sin(vw);
+  float fine=1.-smoothstep(.25,1.8,max(fwidth(uw),fwidth(vw)));
+  float w1=sin(q.x*.024-clock*.36+sin(q.y*.047)*1.41);
+  float w2=sin(q.x*.073+q.y*.062-clock*.19);
+  float reflection=clamp(.56+.18*w1+.12*w2+fine*(.065*wave1+.043*wave2),0.,1.);
+  vec3 channel=mix(vec3(.013,.067,.077),vec3(.036,.164,.136),reflection);
+  vec3 edges=mix(vec3(.098,.129,.082),vec3(.196,.228,.146),reflection);
+  vec3 shade=mix(edges,channel,depth*.96);
+  // Fine ripples glint in strips without adding bright bands to the calm mid-channel.
+  float glints=pow(max(0.,.5+.5*(wave1*.61+wave2*.39)),5.)*fine;
+  float scum=(1.-smoothstep(.6,4.7,abs(bank)))*smoothstep(.70,.99,sin(q.x*.237+q.y*.37+clock*.29)+.17*wave1);
+  shade=mix(shade,vec3(.249,.361,.381),clamp(f*.68+.041*fine*wave1,0.,.76));
+  shade+=sun*(vec3(.47,.44,.31)*.25+glints*vec3(.18,.21,.18));
+  shade=mix(shade,vec3(.29,.39,.34),scum*.37);
   rgb=mix(rgb,shade,zone);
  }
 }`;

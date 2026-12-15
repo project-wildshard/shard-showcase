@@ -2505,3 +2505,11 @@ A graded, marked trail begins at the far end of Rainsong and continues up to an 
 ```sh
 node demos/infinite-frontier/capture-morrowpine-fallbank-native.mjs LOCAL_REVIEW_URL OUTPUT_DIR
 ```
+
+## Longwater current
+
+Cross-current ripples, a darker channel and broken shore wash replace flat basin colour. Screen-space filtering keeps the smallest highlights from boiling at walking distance.
+
+```sh
+node demos/infinite-frontier/capture-morrowpine-longwater-current-native.mjs LOCAL_REVIEW_URL OUTPUT_DIR
+```
