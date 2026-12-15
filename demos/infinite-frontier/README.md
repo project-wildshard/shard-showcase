@@ -3289,3 +3289,11 @@ A paved apron, sheltered side planters and low red sea-facing rail give the look
 ```sh
 node demos/infinite-frontier/capture-frostglass-needle-belvedere-native.mjs LOCAL_REVIEW_URL OUTPUT_DIR
 ```
+
+### Frostglass: cedar stands below the slate backwall
+
+Seven slope-aware groves break the bare hillside behind the harbor. Bent trunks and asymmetric crowns provide a midground between the town and the fault ridge, without blocking the established walking route.
+
+```sh
+node demos/infinite-frontier/capture-frostglass-hinterland-native.mjs LOCAL_REVIEW_URL OUTPUT_DIR
+```
