@@ -1945,3 +1945,11 @@ A shallow watercourse descends through Cloudroot. Its banks come from the same g
 ```sh
 node demos/infinite-frontier/capture-native-local-w895.mjs LOCAL_REVIEW_URL OUTPUT_DIR
 ```
+
+## A bridge across Stonebrook
+
+The central crossing has two barrel arches and stone-sett ramps. The player actually walks on the raised deck rather than on the water or the valley floor below it.
+
+```sh
+node demos/infinite-frontier/capture-native-local-w896.mjs LOCAL_REVIEW_URL OUTPUT_DIR
+```

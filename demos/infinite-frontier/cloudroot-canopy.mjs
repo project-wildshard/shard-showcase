@@ -17,7 +17,7 @@ export function cloudCanopyGrounding(){
    const n=i*487+j,s=from+span*H(n,11),sb=cloudRootBed(s);
    const side=j%2?1:-1,edge=13+1570*H(n,23)**3.35,t=sb+145+side*edge;
    const th=.54+.22*Math.sin(s*.0061+side*.4)+.16*Math.sin(edge*.025+s*.00744);
-   if(Math.abs(t-sb)<21||H(n,5)>th)continue;
+   if(Math.abs(t-sb)<21||H(n,5)>th||Math.abs(s+1450)<8.1&&Math.abs(t-cloudRootBed(-1450))<39)continue;
    const p=cloudRootSeat(s,t),y=groundAtWalk(p.x,p.z);
    const grade=Math.hypot(groundAtWalk(p.x+1,p.z)-y,groundAtWalk(p.x,p.z+1)-y);
    if(y<65||y>630||grade>.61)continue;
