@@ -3089,3 +3089,11 @@ On high graphics settings, the shoreline streaming plan now gives up to twelve a
 ```sh
 node demos/infinite-frontier/capture-frostglass-shore-detail-native.mjs LOCAL_REVIEW_URL OUTPUT_DIR
 ```
+
+### Frostglass: the inhabited upper harbor route
+
+A sheltered red timber threshold and three staggered plaster-and-timber roof masses follow the existing downhill player route. Eighty-four metres of irregular flagstone, low verge grass and rooted foundations connect this opening to the hillside. It remains a continuous walk toward the harbor reveal.
+
+```sh
+node demos/infinite-frontier/capture-frostglass-threshold-setts-native.mjs LOCAL_REVIEW_URL OUTPUT_DIR
+```
