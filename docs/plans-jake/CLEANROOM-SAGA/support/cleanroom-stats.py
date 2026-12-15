@@ -142,7 +142,8 @@ def room_stats(room):
 SAVED = ["room", "fable_usd", "opus_usd", "fable_tokens", "fable_out_tokens", "opus_tokens",
          "opus_out_tokens", "fable_from", "fable_to", "wallclock_h", "agent_h", "fable_agent_h",
          "fable_turns", "prompts",
-         # Codex (codex-usage.py): Astra and Sol at list price, its weekly meter's share, time.
+         # Codex (codex-usage.py): Astra and Sol at list price, time, and codex_week_pct, the meter
+         # shared over this machine's rollouts alone (the totals use codex_usage.merged()).
          "astra_usd", "sol_usd", "codex_week_pct", "codex_tokens", "codex_wall_h", "codex_agent_h",
          "astra_turns", "sol_turns", "codex_prompts"]
 TEXT = ("room", "fable_from", "fable_to")
@@ -190,7 +191,9 @@ def save(rows):
         w = csv.DictWriter(fh, SAVED, lineterminator="\n")
         w.writeheader()
         w.writerows(sorted(rows.values(), key=lambda r: (-r["fable_usd"], r["room"])))
-    print(f"wrote {path.relative_to(HERE)}", file=sys.stderr)
+    codex_usage.save_timeline()  # the Codex meter is shared across machines from these
+    print(f"wrote {path.relative_to(HERE)} and its -codex-spend.csv and -codex-meter.csv",
+          file=sys.stderr)
 
 
 def by_machine():
@@ -209,7 +212,9 @@ def combine(machines):
     A cell a machine didn't record (blank in its CSV, like the Mac mini's
     tokens) adds nothing; the room's `partial` set names those columns.
     Wallclock adds up too: machines that never ran at the same time
-    can't double count.
+    can't double count. Codex % doesn't add up: every machine reads the
+    same account meter, so main() replaces it with codex_usage.merged()'s
+    share, the meter shared once over every machine's timeline.
     """
     rooms = {}
     for rows in machines.values():
@@ -255,6 +260,10 @@ def main():
     if "--save" in sys.argv:
         save(here)
     rooms = combine(machines)
+    shared, _ = codex_usage.merged()
+    for z, c in rooms.items():
+        c["codex_week_pct"] = shared.get(z, {}).get("week_pct", 0)
+        c["partial"].discard("codex_week_pct")
     for room in sorted(DEMOS.glob("*-clean-room")):  # live() gave every checkout a row
         rooms[zone_of(room)].update(room_stats(room))  # code and commits: this machine's checkout
     for s in rooms.values():

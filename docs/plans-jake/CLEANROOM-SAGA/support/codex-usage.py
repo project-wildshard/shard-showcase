@@ -12,15 +12,23 @@ Codex, unlike Fable, records its weekly meter (rate_limits.primary.used_percent,
 account-wide). Each rise of the meter is shared among the rooms by the Codex $
 they spent since the previous rise, so % of a week is measured, not assumed.
 
-  python3 -I codex-usage.py [--since ISO]   # markdown table for fable-usage.md (default: START)
+  python3 -I codex-usage.py [--since ISO]   # markdown tables for fable-usage.md (default: START)
 
-A rise with no Codex spent in these rollouts since the last one is
-"(not in rollouts)": the same account used elsewhere (the Mac mini's Astra
-runs, the web). Rollouts compressed to .jsonl.zst are read too.
+Every machine's rollouts read the same account meter, so the meter can't be
+shared per machine and added up: two machines running Codex at once would
+both claim the same rise. Each machine saves its timeline instead
+(cleanroom-stats.py --save): stats/<machine>-codex-spend.csv, list-price $
+per minute per room, and stats/<machine>-codex-meter.csv, the meter's new
+highs. merged() shares the meter once over every machine's timeline.
+A rise with no Codex spent in any timeline since the last one is
+"(not in rollouts)": the account used elsewhere (the web, a machine that
+never saved). Rollouts compressed to .jsonl.zst are read too.
 """
 import bisect
 import collections
+import csv
 import datetime
+import importlib.util
 import json
 import math
 import pathlib
@@ -31,6 +39,11 @@ import tempfile
 from compression import zstd
 
 HERE = pathlib.Path(__file__).resolve().parent
+STATS = HERE / "stats"
+sys.dont_write_bytecode = True
+spec = importlib.util.spec_from_file_location("fable_usage", HERE / "fable-usage.py")
+fable_usage = importlib.util.module_from_spec(spec)  # machine() and its ALIASES
+spec.loader.exec_module(fable_usage)
 CODEX = pathlib.Path.home() / ".codex" / "sessions"
 CLAUDE = pathlib.Path.home() / ".claude" / "projects"
 DEMOS = pathlib.Path.home() / "projects" / "game-demos"
@@ -203,7 +216,7 @@ def tally(since=None):
             c[fam + "_tok"] += u.get("total_tokens", 0) or 0
             c[fam + "_out"] += u.get("output_tokens", 0) or 0
             c[fam + "_calls"] += 1
-            spend.append((ts(t), room or "(not a clean room)", usd))
+            spend.append((ts(t), room or "(not a clean room)", usd, fam))
         if not used:
             continue
         secs, sp = active(s["times"], since)
@@ -219,20 +232,116 @@ def tally(since=None):
                 end = b
         out[room]["wall_h"] = wall / 3600
     share_meter(out, meter, spend, since)
+    global TIMELINE
+    TIMELINE = compact(spend, meter)
     return {r: c for r, c in out.items() if any(c.values())}
+
+
+TIMELINE = None  # this machine's compact timeline, set by tally()
+
+
+def compact(spend, meter):
+    """The saved form of a timeline: $ per (minute, room, family), and the meter's new highs.
+
+    Every machine's timeline, this one's included, is rounded the same way
+    before merged() shares the meter, so the result doesn't depend on which
+    machine runs it. Only a reading that sets a new high in its window can
+    start or end a rise, so the others are dropped.
+    """
+    by = collections.Counter()
+    for t, room, usd, fam in spend:
+        if usd:
+            by[(int(t) // 60 * 60, room, fam)] += usd
+    highs, top = [], {}
+    for t, pct, reset in sorted(set(meter)):
+        w = reset // 600
+        if w not in top or pct > top[w]:
+            top[w] = pct
+            highs.append((int(t), pct, reset))
+    return by, highs
+
+
+def save_timeline():
+    """Write this machine's timeline to stats/ for the other machines to merge."""
+    by, highs = TIMELINE
+    name = fable_usage.machine()
+    STATS.mkdir(exist_ok=True)
+    rows = collections.defaultdict(lambda: [0.0, 0.0])
+    for (t, room, fam), usd in by.items():
+        if fam in ("astra", "sol"):
+            rows[(t, room)][fam == "sol"] += usd
+    iso = lambda t: datetime.datetime.fromtimestamp(t, datetime.UTC).strftime("%Y-%m-%dT%H:%M:%SZ")
+    with (STATS / f"{name}-codex-spend.csv").open("w", newline="") as fh:
+        w = csv.writer(fh, lineterminator="\n")
+        w.writerow(["minute", "room", "astra_usd", "sol_usd"])
+        for (t, room), (a, s) in sorted(rows.items()):
+            w.writerow([iso(t)[:16], room, round(a, 4), round(s, 4)])
+    with (STATS / f"{name}-codex-meter.csv").open("w", newline="") as fh:
+        w = csv.writer(fh, lineterminator="\n")
+        w.writerow(["time", "used_pct", "resets_at"])
+        for t, pct, reset in highs:
+            w.writerow([iso(t), pct, reset])
+
+
+def saved_timelines():
+    """{machine: (spend, meter)} from every other machine's saved files."""
+    out = {}
+    for f in sorted(STATS.glob("*-codex-spend.csv")):
+        name = f.name.removesuffix("-codex-spend.csv")
+        if name == fable_usage.machine():
+            continue
+        spend = []
+        with f.open() as fh:
+            for r in csv.DictReader(fh):
+                t = ts(r["minute"] + ":00Z")
+                for fam in ("astra", "sol"):
+                    if float(r[fam + "_usd"]):
+                        spend.append((t, r["room"], float(r[fam + "_usd"]), fam))
+        meter = []
+        m = STATS / f"{name}-codex-meter.csv"
+        if m.exists():
+            with m.open() as fh:
+                meter = [(ts(r["time"]), float(r["used_pct"]), int(r["resets_at"])) for r in csv.DictReader(fh)]
+        out[name] = (spend, meter)
+    return out
+
+
+def merged(since=None):
+    """Every machine's Codex, meter shared once: ({room: Counter}, {machine: {room: $}}).
+
+    Counters hold astra_usd, sol_usd and week_pct. Needs tally() run first
+    (this machine's timeline); the others come from stats/.
+    """
+    since = ts(START) if since is None else since
+    by, highs = TIMELINE
+    timelines = {fable_usage.machine(): ([(t, room, usd, fam) for (t, room, fam), usd in by.items()],
+                                         highs)}
+    timelines.update(saved_timelines())
+    out, machines, spend, meter = collections.defaultdict(collections.Counter), {}, [], []
+    for name, (sp, me) in timelines.items():
+        machines[name] = collections.Counter()
+        for t, room, usd, fam in sp:
+            if t < since:
+                continue
+            out[room][fam + "_usd"] += usd
+            machines[name][room] += usd
+            spend.append((t, room, usd, fam))
+        meter += me
+    share_meter(out, meter, spend, since)
+    return out, machines
 
 
 def share_meter(out, meter, spend, since):
     """Share each rise of the weekly meter among rooms by the Codex $ each spent since the last rise.
 
-    Readings come every few seconds while anything runs, so this machine's own
-    spend moves the meter 1% at a time. A bigger jump means spend these rollouts
-    can't see (the Mac mini's Astra runs went 3% to 45% between two MacBook
-    readings): this machine gets what its spend explains, at the $ per 1% its
-    1% steps show, and the rest is "(not in rollouts)".
+    Readings come every few seconds while anything runs, so the spend in view
+    moves the meter 1% at a time. A bigger jump means spend these timelines
+    can't see (before the Mac mini's was merged, its Astra runs went 3% to 45%
+    between two MacBook readings): the rooms get what their spend explains, at
+    the $ per 1% the 1% steps show, and the rest is "(not in rollouts)".
     """
     spend.sort()
-    times = [t for t, _, _ in spend]
+    times = [t for t, *_ in spend]
     windows = collections.defaultdict(list)
     for t, pct, reset in sorted(set(meter)):
         windows[reset // 600].append((t, pct))  # resets_at jitters by a second or a minute
@@ -243,7 +352,7 @@ def share_meter(out, meter, spend, since):
             if top is not None and pct > top and t >= since:
                 lo, hi = bisect.bisect_right(times, last_t), bisect.bisect_right(times, t)
                 by = collections.Counter()
-                for _, room, usd in spend[lo:hi]:
+                for _, room, usd, _ in spend[lo:hi]:
                     by[room] += usd
                 rises.append((pct - top, by))
             if top is None or pct > top:
@@ -267,29 +376,40 @@ def main():
     if "--since" in sys.argv:
         since = ts(sys.argv[sys.argv.index("--since") + 1])
     rooms = tally(since)
+    every, machines = merged(since)
+    names = sorted(machines, key=lambda m: (m == fable_usage.machine(), m))  # this machine last
+    key = lambda r: (r.startswith("("), -every[r]["astra_usd"] - every[r]["sol_usd"])
+    t = collections.Counter()
+    for r in every:
+        t.update(every[r])
+    cols = "".join(f" {m[:9]:>9} |" for m in names)
+    print(f"| Clean room         |{cols} Astra $ | Sol $ | Codex $ | % of a week |")
+    print(f"|--------------------|{'----------:|' * len(names)}--------:|------:|--------:|------------:|")
+    for r in sorted(every, key=key) + ["**total**"]:
+        c = every.get(r, t)
+        cells = "".join(f" {(machines[m][r] if r in every else sum(machines[m].values())):>9,.0f} |"
+                        for m in names)
+        print(f"| {r:<18} |{cells} {c['astra_usd']:>7,.0f} | {c['sol_usd']:>5,.0f} "
+              f"| {c['astra_usd'] + c['sol_usd']:>7,.0f} | {c['week_pct']:>10.1f}% |")
+    usd = t["astra_usd"] + t["sol_usd"]
+    seen = t["week_pct"] - every.get("(not in rollouts)", {}).get("week_pct", 0)
+    if seen:
+        print(f"\n${usd / seen * 100:,.0f} of list-price Codex per 100% of the weekly meter"
+              f" (${usd:,.0f} over the {seen:.0f}% every machine's rollouts moved it).")
+    print(f"\nThis machine ({fable_usage.machine()}) only:\n")
     order = sorted(rooms, key=lambda r: (r.startswith("("), -rooms[r]["astra_usd"] - rooms[r]["sol_usd"]))
     t = collections.Counter()
     for r in rooms:
         t.update(rooms[r])
-    print("| Clean room         | Astra $ | Sol $ | Codex $ | % of a week |  Mtok |")
-    print("|--------------------|--------:|------:|--------:|------------:|------:|")
+    print("| Clean room         | Runs | Wall h | Agent h | Astra # |  Sol # |  Mtok | Prompts |")
+    print("|--------------------|-----:|-------:|--------:|--------:|-------:|------:|--------:|")
     for r in order + ["**total**"]:
         c = rooms.get(r, t)
+        if r == "(not in rollouts)":
+            continue
         tok = sum(c[f + "_tok"] for f in ("astra", "sol", "other"))
-        print(f"| {r:<18} | {c['astra_usd']:>7,.0f} | {c['sol_usd']:>5,.0f} "
-              f"| {c['astra_usd'] + c['sol_usd']:>7,.0f} | {c['week_pct']:>10.1f}% | {tok / 1e6:>5,.0f} |")
-    print()
-    print("| Clean room         | Runs | Wall h | Agent h | Astra # |  Sol # | Prompts |")
-    print("|--------------------|-----:|-------:|--------:|--------:|-------:|--------:|")
-    for r in order + ["**total**"]:
-        c = rooms.get(r, t)
         print(f"| {r:<18} | {c['sessions']:>4,} | {c['wall_h']:>6,.1f} | {c['agent_h']:>7,.1f} "
-              f"| {c['astra_calls']:>7,} | {c['sol_calls']:>6,} | {c['prompts']:>7,} |")
-    usd = t["astra_usd"] + t["sol_usd"]
-    here = t["week_pct"] - rooms.get("(not in rollouts)", {}).get("week_pct", 0)
-    if here:
-        print(f"\n${usd / here * 100:,.0f} of list-price Codex per 100% of the weekly meter"
-              f" (${usd:,.0f} over the {here:.0f}% this machine's rollouts moved it).")
+              f"| {c['astra_calls']:>7,} | {c['sol_calls']:>6,} | {tok / 1e6:>5,.0f} | {c['prompts']:>7,} |")
 
 
 if __name__ == "__main__":

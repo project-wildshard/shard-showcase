@@ -31,7 +31,7 @@ ROOT = pathlib.Path.home() / ".claude" / "projects"
 PREFIX = re.sub(r"[^A-Za-z0-9]", "-", str(DEMOS)) + "-"
 STATS = HERE / "stats"
 # Hostnames to the short names the stats/ files use.
-ALIASES = {"jakes-personal-macbook-m5-max": "macbook"}
+ALIASES = {"jakes-personal-macbook-m5-max": "macbook", "jakes-mac-mini": "mac-mini"}
 
 # $/MTok list price: input, output, cache write 5m, cache write 1h, cache read.
 RATES = {
