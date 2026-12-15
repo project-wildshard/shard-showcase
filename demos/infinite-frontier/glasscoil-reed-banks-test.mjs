@@ -1,0 +1,12 @@
+import assert from 'node:assert/strict';
+import {buildGlassReedBanks,surveyReedBanks,glassReedBankReviewSeat} from './glasscoil-reed-banks.mjs';
+import {groundAtWalk,WATER} from './world.mjs';
+const b=surveyReedBanks(),r=buildGlassReedBanks(),q=glassReedBankReviewSeat();
+assert.equal(b.length,98);
+assert(b.flatMap(a=>a.sites).every(a=>a.y>=WATER-2.4&&a.y<=WATER+3.8&&(Math.abs(a.u+550)>=39||a.v<=67)));
+assert.equal(r.receipt.reedLakes,2);
+assert(r.receipt.reeds>8900&&r.receipt.reedBatches<34);
+assert(groundAtWalk(q.x,q.z)>WATER);
+r.tick(12,q.x,q.z);
+assert(r.state()>4&&r.state()<r.receipt.reedBatches);
+console.log(r.receipt,r.state());r.dispose();

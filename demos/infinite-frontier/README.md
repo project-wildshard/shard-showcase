@@ -1735,3 +1735,13 @@ The release review renders the wind-combed plant fields around the ridge and tra
 ```sh
 node demos/infinite-frontier/capture-native-local-w869.mjs LOCAL_REVIEW_URL OUTPUT_DIR
 ```
+
+## The amber banks
+
+Rushes follow the surveyed waterline across both crater lakes, bow in a shared wind field, and leave gaps between habitats and along the marked south shelf. Reed batches fade out of the draw set where players cannot see local detail.
+
+The release review checks visible amber reedbanks across both lakes and real keyboard walking on the south shore. A longer swimming test is separate.
+
+```sh
+node demos/infinite-frontier/capture-native-local-w870.mjs LOCAL_REVIEW_URL OUTPUT_DIR
+```
