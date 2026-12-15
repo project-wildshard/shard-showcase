@@ -3033,3 +3033,11 @@ Three timber shops with separate roof profiles, verandas and working waterfront 
 ```sh
 node demos/infinite-frontier/capture-frostglass-tidal-market-native.mjs LOCAL_REVIEW_URL OUTPUT_DIR
 ```
+
+### Frostglass: wood and lime plaster
+
+The walkable market now uses separate metre-space wood and plaster. Wear and fine grain influence colour, roughness and the apparent surface normal together, with pixel-footprint filtering at walking distances.
+
+```sh
+node demos/infinite-frontier/capture-frostglass-tidal-market-materials-native.mjs LOCAL_REVIEW_URL OUTPUT_DIR
+```

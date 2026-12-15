@@ -1,3 +1,4 @@
+import {coatFrostglassMarketWood,FROSTGLASS_MARKET_SURFACE} from './frostglass-market-surfaces.mjs';
 import * as T from 'three';
 import {groundAtWalk} from './world.mjs';
 import {FROSTGLASS,frostglassSeat,frostglassLocal} from './frostglass-inlet-field.mjs';
@@ -30,7 +31,7 @@ export function buildTidalMarket(){
  const g=new T.Group(),b=seat(0,0);g.position.set(b.x,Y,b.z);g.rotation.y=FROSTGLASS.yaw;
  const items=[[],[],[]],mat=[],geo=[],modes=[],q=new T.Object3D();
  const wood=c('#5b3b2f'),end=c('#2c2726'),silver=c('#9e8c70'),iron=c('#4d595b'),salt=c('#9e4e38'),matte=c('#ac8d55'),teal=c('#3e625a');
- const add=(i,p,s,co,r=new T.Quaternion())=>items[i].push({p,s,co,r});
+ const add=(i,p,s,co,r=new T.Quaternion(),kind=0)=>items[i].push({p,s,co,r,kind});
  const box=(x,y,z,w,h,d,co)=>add(0,v(x,y,z),v(w,h,d),co);
  function spar(i,a,b,w,t,co){const d=b.clone().sub(a);add(i,a.clone().lerp(b,.5),v(w,d.length(),t),co,new T.Quaternion().setFromUnitVectors(UP,d.clone().normalize()));}
  // Continuous planks and rooted timber. Water passage stays well clear.
@@ -46,20 +47,20 @@ export function buildTidalMarket(){
   const p=(x,y,z)=>v(s.x+co*x+si*z,y,s.z+co*z-si*x);
   const yrot=new T.Quaternion().setFromAxisAngle(UP,s.angle),t=c(s.roof),wall=c(s.plaster);
   const W=s.w/2,D=s.d/2;
-  const local=(x,y,z,w,h,d,color)=>add(0,p(x,y,z),v(w,h,d),color,yrot);
+  const local=(x,y,z,w,h,d,color,kind=0)=>add(0,p(x,y,z),v(w,h,d),color,yrot,kind);
   local(0,.22,0,2*W+.15,.46,2*D+.28,wood);
-  local(0,s.h/2,D-.08,2*W,s.h,.22,wall);
+  local(0,s.h/2,D-.08,2*W,s.h,.22,wall,1);
   local(0,s.h/2,-D+.43,2*W,s.h,.15,end);
-  local(0,s.h-.47,-D,s.w,.99,.23,wall);
-  local(0,.63,-D,s.w,1.27,.23,wall);
+  local(0,s.h-.47,-D,s.w,.99,.23,wall,1);
+  local(0,.63,-D,s.w,1.27,.23,wall,1);
   for(const side of [-1,1]){
-   local(side*(W-.07),s.h/2,0,.22,s.h,2*D,wall);
+   local(side*(W-.07),s.h/2,0,.22,s.h,2*D,wall,1);
    for(let z=-D+.35;z<=D;z+=1.46)local(side*(W+.066),s.h/2,z,.15,s.h,.12,wood);
    for(const y of [.73,s.h*.54,s.h-.46])local(side*(W+.088),y,0,.15,.13,2*D,wood);
    local(side*(W+.15),s.h*.61,.42,.19,1.04,1.81,end);
    for(let z=-.13;z<1.03;z+=.40)local(side*(W+.271),s.h*.61,z,.12,1.02,.055,wood);
   }
-  for(let x=-W+.35;x<W;x+=1.94)local(x,2.08,-D-.03,.38,2.94,.26,wall);
+  for(let x=-W+.35;x<W;x+=1.94)local(x,2.08,-D-.03,.38,2.94,.26,wall,1);
   for(const sign of [-1,1]){
    for(let x=-W+.2;x<W+.15;x+=1.58)spar(0,p(x,.18,sign*(D+.08)),p(x,s.h+.46,sign*(D+.08)),.14,.19,wood);
    for(const y of [.59,2.59,s.h-.33])spar(0,p(-W-.17,y,sign*(D+.14)),p(W+.16,y,sign*(D+.14)),.154,.15,wood);
@@ -126,25 +127,12 @@ export function buildTidalMarket(){
  }
  const G=[new T.BoxGeometry(),new T.CylinderGeometry(.46,.57,1,8),new T.CylinderGeometry(.48,.5,1,8)];
  const M=[new T.MeshStandardMaterial({roughness:.88,emissive:'#273138',emissiveIntensity:.18}),new T.MeshStandardMaterial({roughness:.9}),new T.MeshStandardMaterial({roughness:.71,metalness:.26})];
- M[0].onBeforeCompile=shader=>{
-  shader.vertexShader='varying vec3 tidalSurface;\n'+shader.vertexShader.replace('#include <begin_vertex>',[
-   '#include <begin_vertex>', 'tidalSurface=position;', '#ifdef USE_INSTANCING',
-   ' tidalSurface=(instanceMatrix*vec4(position,1.)).xyz;', '#endif'
-  ].join('\n'));
-  shader.fragmentShader='varying vec3 tidalSurface;\n'+shader.fragmentShader.replace('#include <color_fragment>',[
-   '#include <color_fragment>', '{vec3 p=tidalSurface;',
-   'float m=max(length(dFdx(p)),length(dFdy(p)));',
-   'float old=sin(p.x*4.6+p.z*3.7+.52*sin(p.y*7.2))*cos(p.z*11.1+p.y*5.73);',
-   'float wear=.91+.11*sin(p.x*1.49-p.y*1.87+p.z*.91)+.10*old*(1.-smoothstep(.03,.24,m));',
-   'float pore=.5+.5*sin(p.x*29.+p.z*31.2)*sin(p.y*21.7-p.z*24.);',
-   'diffuseColor.rgb*=wear*(.88+.19*mix(pore,.53,smoothstep(.018,.074,m)));}'
-  ].join('\n'));
- };
- M[0].customProgramCacheKey=()=> 'tidal-aged-timber-and-painted-plaster';
+ coatFrostglassMarketWood(M[0]);
+ G[0].setAttribute('aMarketSurface',new T.InstancedBufferAttribute(Float32Array.from(items[0],p=>p.kind),1));
  for(let i=0;i<G.length;i++){
   const a=new T.InstancedMesh(G[i],M[i],items[i].length);
   items[i].forEach(({p,s,co,r},j)=>{q.position.copy(p);q.scale.copy(s);q.quaternion.copy(r);q.updateMatrix();a.setMatrixAt(j,q.matrix);a.setColorAt(j,co);});
   a.castShadow=true;a.receiveShadow=true;a.computeBoundingSphere();g.add(a);modes.push(a);
  }
- return {root:g,receipt:{stalls:stalls.length,walkways:decks.length,drawCalls:g.children.length},dispose(){modes.forEach(a=>a.dispose());[...G,...M,...geo,...mat].forEach(a=>a.dispose());}};
+ return {root:g,receipt:{stalls:stalls.length,walkways:decks.length,drawCalls:g.children.length,surface:FROSTGLASS_MARKET_SURFACE},dispose(){modes.forEach(a=>a.dispose());[...G,...M,...geo,...mat].forEach(a=>a.dispose());}};
 }
