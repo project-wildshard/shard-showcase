@@ -3385,3 +3385,11 @@ Two animated mountain channels meet above the cedar belt. Geometry samples the e
 ```sh
 node demos/infinite-frontier/capture-frostglass-ridge-cascade-native.mjs LOCAL_REVIEW_URL OUTPUT_DIR
 ```
+
+### Frostglass: foothill ground cover
+
+Between the cedar grove and exposed cliff, the material now blends warm heather, shaded soil and scattered gravel. The mask leaves the high rock, walkable harbor and shoreline untouched.
+
+```sh
+node demos/infinite-frontier/capture-frostglass-foothill-cover-native.mjs LOCAL_REVIEW_URL OUTPUT_DIR
+```

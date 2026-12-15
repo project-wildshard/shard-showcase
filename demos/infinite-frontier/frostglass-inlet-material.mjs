@@ -100,11 +100,35 @@ export function coatFrostglass(material){
        newRock=mix(newRock,vec3(.183,.228,.157),smoothstep(.68,.82,rift)*(1.-slope*.92)*.73);
        rock=mix(rock,newRock,ridgeCut*.94);
       }
+      // Organic grazing land between the urban edge and the exposed fault.
+      // Paint canopy soil, heather and wind-scoured gravel in metre units;
+      // the ridge and the harbour streets are masked out of the treatment.
+      float foothill=(smoothstep(100.,218.,m.x)*(1.-smoothstep(805.,1000.,m.x)))*
+       smoothstep(-1260.,-1150.,m.y)*(1.-smoothstep(-822.,-768.,m.y))*
+       smoothstep(20.,34.,y)*(1.-smoothstep(121.,152.,y));
+      if(foothill>.002){
+       vec2 q=vec2(m.x*.018,m.y*.023);
+       float warp=fBm(q*.48+vec2(17.1,48.2));
+       vec2 r=q+vec2(.82,-.71)*warp;
+       float coverNoise=fBm(r+vec2(72.6,27.1));
+       float seam=1.-abs(2.*fBm(vec2(.081*m.x-.017*m.y,.067*m.y+.024*m.x)+16.2)-1.);
+       float backscatter=fBm(vec2(m.x*.0042,m.y*.0096)+vec2(52.7,15.4));
+       float cedar=smoothstep(.40,.75,coverNoise*.68+backscatter*.32)*(1.-slope*.81);
+       float heather=smoothstep(.47,.73,.73*fBm(r*1.97+vec2(7.2,-18.3))+.27*warp);
+       float granules=mix(.50,lsN(r*23.+33.6),1.-smoothstep(.20,1.85,f));
+       vec3 gravel=mix(vec3(.225,.241,.193),vec3(.388,.369,.280),.37*backscatter+.32*coverNoise+.20*granules);
+       vec3 warm=mix(vec3(.217,.148,.110),vec3(.409,.274,.161),.41*coverNoise+.40*heather+.13*granules);
+       vec3 shaded=mix(vec3(.096,.150,.093),vec3(.236,.302,.152),.42*coverNoise+.34*backscatter+.18*granules);
+       gravel=mix(gravel,warm,heather*(1.-cedar)*.78);
+       gravel=mix(gravel,shaded,cedar*.90);
+       gravel*=1.-.22*smoothstep(.63,.91,seam)*smoothstep(.42,.70,backscatter);
+       rock=mix(rock,gravel,foothill*(1.-slope*.32)*.93);
+      }
       diffuseColor.rgb=mix(diffuseColor.rgb,rock,fade*.99);
       roughnessFactor=mix(roughnessFactor,.92-.21*wet,fade);
      }
     }
    }`);
  };
- material.customProgramCacheKey=()=>cache()+':frostglass-wet-slate-cold-slip-broken-cliff-stacks-shingle-bank-needle-shale-cathedral-ridge';
+ material.customProgramCacheKey=()=>cache()+':frostglass-wet-slate-cold-slip-broken-cliff-stacks-shingle-bank-needle-shale-cathedral-ridge-foothill-cover';
 }
