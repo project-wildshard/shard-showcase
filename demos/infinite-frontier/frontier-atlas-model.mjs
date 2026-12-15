@@ -1,3 +1,4 @@
+import {crownRimLookout} from './arc-crown-rim-trail.mjs';
 import {crownLandmark} from './arc-crown-cirque.mjs';
 import {arcRoadLandmarks} from './frontier-graded-routes.mjs';
 import {sillMapPin} from './arc-vault-sill-site.mjs';
@@ -35,6 +36,7 @@ export const landmarks=[
  ...arcRoadLandmarks,
  sillMapPin,
  crownLandmark,
+ crownRimLookout,
  {id:'wayfarer',name:'Wayfarer Arches',x:-40,z:-360},
  {id:'bridgewatch',name:'Bridgewatch Hollow',x:-208,z:-320},
  {id:'rainwood',name:'Rainwood Cascades',x:214,z:3270},

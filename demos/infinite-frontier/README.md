@@ -1785,3 +1785,11 @@ Native release review boots the mineral shader and walks its rim without WebGL o
 ```sh
 node demos/infinite-frontier/capture-native-local-w874.mjs LOCAL_REVIEW_URL OUTPUT_DIR
 ```
+
+## Crown Rim · Overlook
+
+A 1.4 km survey footpath ties the broken shoulder to the open overlook. Quarried setts and small waymarks hug the actual terrain, and the Atlas locates the far end.
+
+```sh
+node demos/infinite-frontier/capture-crown-rim-trail.mjs LOCAL_REVIEW_URL OUTPUT_DIR
+```
