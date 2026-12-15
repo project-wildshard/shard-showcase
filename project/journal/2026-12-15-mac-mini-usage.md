@@ -35,3 +35,14 @@ codex"*.
   there, so its commit came to origin through the Mac mini
   (`git fetch macbook:...`, fast-forward, push). Two tables were
   narrowed to fit 80 columns.
+- Then a dashboard for Twitter (CS2): https://claude.ai/artifact/5rjKXDM6t8uKcQZpkGYtxQ.
+  Jake wanted total dollars, weeklies of Fable and of Codex, cost per
+  room in both, and each room's version: $14,434 list, 13.1 weeklies
+  (9.9 Fable, 3.2 Codex), 7 of 9 rooms on V2 or later. Versions come
+  from showcase.wildshard.io's zones.json, with Nalati's V2 by Jake's
+  word; tagging by machine was wrong (Pine Hollow and Mossgate went V2
+  on the Mac mini). Opus has no weekly: transcripts hold no meter.
+- The Codex meter isn't linear in list price across models: Astra 6.2
+  is a steady ~$774 per weekly, and Signal Dunes' 6.3 about 3x that,
+  as Tibo says. The timelines only split Astra from Sol, so measuring
+  per model is CS3.

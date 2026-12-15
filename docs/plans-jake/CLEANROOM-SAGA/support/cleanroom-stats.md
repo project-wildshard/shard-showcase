@@ -20,7 +20,12 @@
 > the three files, then print the tables on the machine with the most
 > up-to-date clean-room checkouts and paste them in. Over SSH, run it
 > in a login shell (`zsh -lc`): it needs Homebrew's python3 and cloc.
-> The Clean Room Stats dashboard
+> Both machines, for sharing: the Clean-room usage dashboard
+> (https://claude.ai/artifact/5rjKXDM6t8uKcQZpkGYtxQ, private to Jake),
+> dollars and weeklies per room with each room's version. Its data
+> comes from `python3 -I cleanroom-usage-dashboard.py <dir>` over the
+> saved stats.
+> The older Clean Room Stats dashboard
 > (https://claude.ai/artifact/4Q2cgSZtvm8uLR9BrNDkrt, private to
 > Jake) shows the Mac mini's part only. It belongs to an account the
 > MacBook's Claude Code can't reach. Its data
@@ -29,7 +34,7 @@
 > machines) and `python3 -I cleanroom-hourly.py` (one row per room per
 > hour, this machine only), and its page is
 > [cleanroom-dashboard.html](cleanroom-dashboard.html).
-> Open work (a two-machine dashboard) is in
+> Open work (the Codex meter per model) is in
 > [the stats plan](../2026-12-08-opus-cleanroom-stats-PLAN.md).
 > The older 12-01 dashboard
 > (https://claude.ai/artifact/1t9grTKtPKg3B52me6XnBz) belongs to an
