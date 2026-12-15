@@ -1485,3 +1485,11 @@ Track Fernreach from the Atlas to chart the lower bridge, about 203 km from the 
 ```sh
 node demos/infinite-frontier/capture-fernreach-expedition.mjs LOCAL_REVIEW_URL OUTPUT_DIR
 ```
+
+## Cedar Boughs
+
+Trees use separate drooping leaf fans instead of stacked cones. There are still coarse foliage groups at sail distance and real trunks at walking distance.
+
+```sh
+node demos/infinite-frontier/capture-fernreach-boughs.mjs LOCAL_REVIEW_URL OUTPUT_DIR
+```
