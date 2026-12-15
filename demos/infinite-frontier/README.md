@@ -1437,3 +1437,11 @@ Twenty-four families of tiered cedar geometry follow the native benches around t
 ```sh
 node demos/infinite-frontier/capture-fernreach-cedar-banks.mjs LOCAL_REVIEW_URL OUTPUT_DIR
 ```
+
+## Fernreach lower crossing
+
+A 76 m bridge joins the banks below the lower drop. The cedar rail line follows the real deck and the stone feet seat to the native channel. The original bank path and waterfalls remain open.
+
+```sh
+node demos/infinite-frontier/capture-fernreach-stonebridge.mjs LOCAL_REVIEW_URL OUTPUT_DIR
+```
