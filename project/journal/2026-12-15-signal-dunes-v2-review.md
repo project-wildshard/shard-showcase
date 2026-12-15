@@ -16,3 +16,22 @@ another to stay inside the two-lane MacBook rule: media alone (3
 browsers), then the Opus and Codex reviewers side by side, then the
 merger. Ports 5430 (media), 5431 (its audio render), 5432 (Opus),
 5433 (Codex).
+
+## The re-shoot
+
+The lane re-shot everything in about 33 minutes of shooting (51 for
+the whole lane): 153 stills in three views, 16 clips (whip-pull
+dropped, the lancer never stayed in the whip's reach), both trailers
+in both aspects. Room `48d3b80f..2cbb10ae`, check passes, ~110 MB.
+
+The find worth keeping: V2 added a weather pin for media, and it
+silently beat the adapter, so the seven-moods clip sat on one sky and
+the sandstorm never came. The adapter now keeps the pin in step and
+hands the weather back for happenings. qa flagged every take as
+"changed" (true after a remaster) and caught none of the real faults;
+the lane found them by looking at frame strips. Those lessons are
+FM19. Two old "not yet" entries are gone: a lightning still now
+catches a bolt, and the boss dusk shows the mountain breaking up.
+
+The reviewers then started side by side on `2cbb10ae`: Opus as a
+subagent, Codex (GPT 6.2 sol, high) as `codex exec` under hc.
