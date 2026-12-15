@@ -1,3 +1,4 @@
+import {stavehavenEntry} from './nacre-sound-field.mjs';
 import {ridgeRestEntry,ridgeRestNear,ridgeRestFloor,ridgeRestClear,ridgeRestOn} from './morrowpine-ridge-rest-field.mjs';
 import {buildRidgeRest} from './morrowpine-ridge-rest.mjs';
 import {buildNacreOuterHarp,nacreHarpEntry,nacreHarpNear} from './nacre-outer-harp.mjs';
@@ -603,6 +604,7 @@ const expeditions={
  'opal-reed-pier':mode==='opal-reed-pier'?opalPierEntry():null,
  'opal-gauge':mode==='opal-gauge'?opalGaugeEntry():null,
  'veilbreak-rain-window':mode==='veilbreak-rain-window'?openRainWindow():null,
+ 'nacre-stavehaven':mode==='nacre-stavehaven'?stavehavenEntry():null,
  'nacre-outer-harp':mode==='nacre-outer-harp'?nacreHarpEntry():null,
  'nacre-pearl-grotto':mode==='nacre-pearl-grotto'?grottoEntry():null,
  'nacre-pearl-lantern':mode==='nacre-pearl-lantern'?nacreLanternEntry():null,

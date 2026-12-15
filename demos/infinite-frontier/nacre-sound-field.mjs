@@ -1,3 +1,4 @@
+import {stavehavenHeight,gradeStaveTrace,STAVE_TRACE,STAVE_COVE} from './nacre-stavehaven-field.mjs';
 import {nacreHarpShoal,NACRE_HARP} from './nacre-outer-harp-field.mjs';
 export const NACRE={x:471260,z:-25960,yaw:-.57};
 const {x:X,z:Z,yaw}=NACRE,C=Math.cos(yaw),S=Math.sin(yaw);
@@ -73,6 +74,7 @@ export function nacreHeight(x,z,orig,N){
   h=Math.max(h,height);
  }
  h=nacreHarpShoal(s,v,h);
+ h=gradeStaveTrace(s,v,stavehavenHeight(s,v,h,N));
  const dw=Math.abs(v-nacreWalk(s)),road=25+3.8*Math.sin(s*.00136)+2.01*Math.sin(s*.00381-.44);
  const path=(1-sm(4.5,27,dw))*sm(-4120,-3510,s)*(1-sm(3320,4130,s));
  h+=(road-h)*path;
@@ -84,6 +86,13 @@ export function nacreHeight(x,z,orig,N){
  }
  return orig+(h-orig)*strength;
 }
+export function stavehavenEntry(){
+ const a=nacreSeat(STAVE_TRACE[0].s,STAVE_TRACE[0].v),b=nacreSeat(STAVE_TRACE[1].s,STAVE_TRACE[1].v);
+ return {...a,yaw:Math.atan2(b.x-a.x,b.z-a.z),pitch:-.06};
+}
+export const STAVEHAVEN_TRACE=STAVE_TRACE.map(p=>nacreSeat(p.s,p.v));
+export const STAVEHAVEN_RIM={id:'nacre-stavehaven-rim',name:'Stavehaven · The Copper Rim',...STAVEHAVEN_TRACE.at(-1),tint:'#b08768'};
+export const STAVEHAVEN_MARK={id:'nacre-stavehaven',name:'Outer Nacre · Stavehaven',...nacreSeat(STAVE_COVE.s,STAVE_COVE.v),tint:'#b28f73'};
 export const NACRE_HARP_MARK={id:'nacre-outer-harp',name:'Nacre · Outer Harp Arch',...nacreSeat(NACRE_HARP.s,NACRE_HARP.v),tint:'#a59568'};
 export const NACRE_VISTA={id:'nacre-sound',name:'Nacre Sound',...nacreSeat(-1580,nacreWalk(-1580)),major:true,tint:'#639b92'};
 export const NACRE_HEAD={id:'nacre-pearl-head',name:'Nacre · Pearl Head',...nacreSeat(-184,nacreWalk(-184))};

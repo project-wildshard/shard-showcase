@@ -1,3 +1,4 @@
+import {STAVEHAVEN_MARK,STAVEHAVEN_RIM} from './nacre-sound-field.mjs';
 import {MORROW_RIDGE_REST} from './morrowpine-ridge-rest-field.mjs';
 import {NACRE_HARP_MARK} from './nacre-sound-field.mjs';
 import {NACRE_NARROWS_CHANNEL} from './nacre-coast-skiff-route.mjs';
@@ -53,6 +54,7 @@ export const continentalLandmarks=[
  MORROW_PASS,
  NACRE_VISTA,
  NACRE_HARP_MARK,
+ STAVEHAVEN_MARK, STAVEHAVEN_RIM,
  VEIL_WEST,
  KESTREL_LANDMARK,
  OPAL_LANDMARK,

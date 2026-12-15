@@ -2721,3 +2721,11 @@ A new Atlas line joins Salt Landing, the west side of Shell Islet and the open s
 ```sh
 node demos/infinite-frontier/capture-nacre-harp-voyage-native.mjs LOCAL_REVIEW_URL OUTPUT_DIR
 ```
+
+### Outer Nacre: Stavehaven and the Copper Rim
+
+This outlying limestone island rises from a wet cove to folded bluffs. A graded 569 m switchback gains 104 m from the landing shelf to the Copper Rim, with a carved trail surface, cliff bedding, and surf drawn from its own shelf. The original Shell Islet shore is unchanged.
+
+```sh
+node demos/infinite-frontier/capture-nacre-stavehaven-native.mjs LOCAL_REVIEW_URL OUTPUT_DIR
+```

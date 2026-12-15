@@ -1,3 +1,4 @@
+import {STAVEHAVEN,STAVE_COVE,STAVE_TRACE} from './nacre-stavehaven-field.mjs';
 import {NACRE,NACRE_BAR,nacreIslets} from './nacre-sound-field.mjs';
 import {NACRE_HARP,NACRE_HARP_LEGS,NACRE_HARP_STACKS} from './nacre-outer-harp-field.mjs';
 const f=n=>n.toFixed(9),C=f(Math.cos(NACRE.yaw)),S=f(Math.sin(NACRE.yaw));
@@ -8,6 +9,18 @@ const local=`
  float bend=285.*cos((q.x-450.)*.00086)-185.*sin(q.x*.00142+.68)+84.*sin(q.x*.00213-.42);
  float r=q.y-bend;`
  .replaceAll('--','+');
+const islandOrigin=`vec2(${f(STAVEHAVEN.s)},${f(STAVEHAVEN.v)})`;
+const islandRound=`
+ vec2 eb=(q-${islandOrigin})/vec2(${f(STAVEHAVEN.a)},${f(STAVEHAVEN.b)});
+ float theta=atan(eb.y,eb.x);
+ float era=length(vec2(eb.x+.165*eb.y,eb.y))/(1.+.112*sin(theta*3.+.8)+.076*cos(theta*5.-1.3));
+`;
+const stoveTrail=STAVE_TRACE.slice(1).map((b,i)=>{
+ const a=STAVE_TRACE[i],ds=b.s-a.s,dv=b.v-a.v;
+ return `{vec2 wa=q-vec2(${f(a.s)},${f(a.v)}),d=vec2(${f(ds)},${f(dv)});
+  vec2 gap=wa-d*clamp(dot(wa,d)/${f(ds*ds+dv*dv)},0.,1.);
+  d2=min(d2,dot(gap,gap));}`;
+}).join('');
 export const nacreWaterColours=`{
  vec3 nacreWorld=vec3(p.x,0.,p.y);
  ${local.replace("p.xz","nacreWorld.xz")}
@@ -34,6 +47,13 @@ export const nacreWaterColours=`{
     float foot=length(footvec);
     if(foot<1.18)depth=min(depth,-4.1+36.*smoothstep(.48,1.18,foot));
    }`).join('')}
+  }
+  if(length((q-${islandOrigin})/vec2(470.,345.))<1.18){
+   ${islandRound}
+   float bay=length((q-vec2(${f(STAVE_COVE.s)},${f(STAVE_COVE.v)}))/vec2(88.,105.));
+   float endbed=max(0.,25.*smoothstep(.96,1.35,era)-.4)+max(0.,era-1.35)*43.;
+   endbed=mix(endbed,max(endbed,12.5),1.-smoothstep(.55,1.13,bay));
+   depth=min(depth,endbed);
   }
   float featureDepth=max(0.,depth);
   float surfaceAA=max(length(dFdx(q)),length(dFdy(q)));
@@ -112,11 +132,30 @@ export function coatNacreRock(material){
      float barOff=abs(q.x-(${f(NACRE_BAR.s)}+63.*sin(3.141592654*bt)-38.*sin(6.283185307*bt)));
      float skerry=(1.-smoothstep(6.,16.,barOff))*smoothstep(-.025,.035,bt)*(1.-smoothstep(.94,1.03,bt));
      colour=mix(colour,mix(sand,calcite,.18+.19*grit),skerry*.84);
+     if(length((q-${islandOrigin})/vec2(460.,335.))<1.14){
+      ${islandRound}
+      float stave=1.-smoothstep(.98,1.24,era);
+      float faults=fBm(q*.049+vec2(18.,67.)),dust=fBm(q*.165-31.);
+      float strata=.5+.5*sin((p.y+.16*(q.x-(-1768.))-.19*(q.y-(-1758.)))*.29+4.9*faults);
+      float cap=smoothstep(.39,.73,faults)*(.44+.56*(1.-steep));
+      vec3 warm=mix(vec3(.150,.114,.101),vec3(.553,.365,.188),.43*strata+.40*faults+.17*dust);
+      vec3 thin=mix(vec3(.091,.117,.071),vec3(.288,.315,.173),.56*growth+.44*dust);
+      float ledge=stave*(.18+.82*max(steep,smoothstep(.65,.89,strata)));
+      vec3 island=mix(thin,warm,clamp(ledge+.12*(1.-cap),0.,1.));
+      island=mix(island,vec3(.61,.49,.37),smoothstep(.83,.98,strata)*steep*.29);
+      if(p.y>9.&&p.y<121.){
+       float d2=1600.;
+       ${stoveTrail}
+       float gritRoad=(1.-smoothstep(8.,21.5,d2))*(.85+.15*grit);
+       island=mix(island,mix(vec3(.256,.185,.123),vec3(.481,.392,.279),.58*grit+.42*dust),gritRoad);
+      }
+      colour=mix(colour,island,stave);
+     }
      diffuseColor.rgb=mix(diffuseColor.rgb,colour*tide*(.90+.19*grit),zone*.98);
      roughnessFactor=mix(roughnessFactor,.91-.25*(1.-tide),zone);
     }
    }
   `);
  };
- material.customProgramCacheKey=()=>cache()+':nacre-salt-carved-cliffs-and-shingle';
+ material.customProgramCacheKey=()=>cache()+':nacre-salt-carved-cliffs-and-stavehaven';
 }
