@@ -1,3 +1,4 @@
+import {OPAL_REED_PIER} from './opal-reed-pier-field.mjs';
 import {opalGauges} from './opal-gauge-field.mjs';
 import {OPAL_RIM_MARK} from './opal-west-rim-field.mjs';
 import {OPAL_LANDMARK,OPAL_VISTA,OPAL_SPILL_MARK,OPAL_NORTH_LOOK} from './opal-terraces.mjs';
@@ -49,6 +50,7 @@ export const landmarks=[
  OPAL_RIM_MARK,
  ...opalGauges,
  OPAL_VISTA,
+ OPAL_REED_PIER,
  OPAL_NORTH_LOOK,
  OPAL_SPILL_MARK,
  ...arcRoadLandmarks,

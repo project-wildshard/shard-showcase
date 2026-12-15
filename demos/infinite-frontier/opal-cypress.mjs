@@ -1,3 +1,4 @@
+import {opalPierLocal} from './opal-reed-pier-field.mjs';
 // Fractured roots and wind-shaped tiers, built in basin-local groups.
 // Keep the dry trail, the swim entrance, and the working gauges clear.
 import * as T from 'three';
@@ -15,6 +16,7 @@ export function opalCypressSites(){
   const q=opalSeat(b.s,b.t),items=[];
   for(let j=0;j<269;j++){
    const i=b.i*277+j,t=tau*r(i,1),rho=1.052+.41*r(i,4)**1.9,sp=opalBasinOffset(b,t,rho),p=opalSeat(...sp);
+   const walkway=opalPierLocal(p.x,p.z);if(walkway.s>-25&&walkway.s<101&&Math.abs(walkway.v)<10.2)continue;
    const patch=.57+.27*Math.sin(t*9.0+b.i*.85)+.13*Math.sin(t*23.0+b.i);
    if(r(i,2)>patch||opalWaterAt(p.x,p.z)||opalRimSideDistance(p.x,p.z)<4.6||
        Math.hypot(p.x-A.x,p.z-A.z)<22||opalGauges.some(q=>Math.hypot(p.x-q.x,p.z-q.z)<8))continue;

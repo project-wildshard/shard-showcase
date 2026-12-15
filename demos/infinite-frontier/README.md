@@ -2209,3 +2209,11 @@ Wind-shaped trunks root onto the real limestone shore. The detailed leaf fans dr
 ```sh
 node demos/infinite-frontier/capture-opal-cypress.mjs LOCAL_REVIEW_URL OUTPUT_DIR
 ```
+
+## Reed Pier
+
+A walkway climbs from the rooted bank out above the 154 m lake where its footings reach the actual lake bed. Its side rails constrain movement while swimmers do not step magically through the deck. The native review walks from dry land to the sheltered platform over water.
+
+```sh
+node demos/infinite-frontier/capture-opal-reed-pier.mjs LOCAL_REVIEW_URL OUTPUT_DIR
+```
