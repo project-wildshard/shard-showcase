@@ -1,0 +1,12 @@
+import assert from 'node:assert/strict';
+import {buildRidgeCascade,ridgeCascadeNear} from './frostglass-ridge-cascade.mjs';
+import {frostglassSeat} from './frostglass-inlet-field.mjs';
+const clock={value:0},res=buildRidgeCascade(clock),g=res.root.children[0].geometry;
+assert.equal(res.receipt.streams,2);
+assert(res.receipt.length>=600&&res.receipt.drop>=205&&res.receipt.draws===1&&res.receipt.groundAware);
+assert(g.attributes.position.array.every(Number.isFinite)&&g.attributes.uv.array.every(Number.isFinite));
+const p=frostglassSeat(560,-1275);
+assert(ridgeCascadeNear(p.x,p.z)&&!ridgeCascadeNear(p.x+7500,p.z));
+assert.equal(res.root.children[0].material.uniforms.time,clock);
+res.dispose();
+console.log('Both high-ridge snowmelt channels share one animated draw and the coast clock.');

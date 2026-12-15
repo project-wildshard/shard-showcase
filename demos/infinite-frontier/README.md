@@ -3377,3 +3377,11 @@ Dense cedar bands establish a middle distance between the lower harbor and the h
 ```sh
 node demos/infinite-frontier/capture-frostglass-harbor-cedar-belt-native.mjs LOCAL_REVIEW_URL OUTPUT_DIR
 ```
+
+### Frostglass: snowmelt below the cathedral saddles
+
+Two animated mountain channels meet above the cedar belt. Geometry samples the existing ridgeline, and the cascade shares the water clock. It does not change ground heights, collisions, the harbor route or map bounds.
+
+```sh
+node demos/infinite-frontier/capture-frostglass-ridge-cascade-native.mjs LOCAL_REVIEW_URL OUTPUT_DIR
+```
