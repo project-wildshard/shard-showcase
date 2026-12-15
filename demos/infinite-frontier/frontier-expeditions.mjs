@@ -5,6 +5,9 @@ import {landmarks} from './frontier-atlas-model.mjs';
 const mark=(id)=>landmarks.find(a=>a.id===id);
 export const expeditions=[
  ...farExpeditions,
+ {id:'greyglass-survey',title:'The Greyglass Waterline',brief:'Reach the high tarn and take a reading at the open timber pavilion.',
+  goals:[{id:'greyglass-water-survey-recorded',name:'Record the Greyglass waterline',hint:'Approach the brass dial on foot and press E to record its bearing.',mark:mark('morrowpine-tarn-surveyor')}]},
+
  {id:'nacre-keeper',title:'The Pearl Light',brief:'Walk up to the Pearl Lantern on Nacre’s coast and light its bronze lens.',
   goals:[{id:'nacre-pearl-lantern-lit',name:'Light the Pearl Lantern',hint:'Approach the arched opening on foot and press E next to the entrance.',mark:mark('nacre-pearl-lantern')}]},
 

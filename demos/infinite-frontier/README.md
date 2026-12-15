@@ -2561,3 +2561,11 @@ The planted spruce stands use folded needle geometry at close range. Distant fer
 ```sh
 node demos/infinite-frontier/capture-morrowpine-physical-spruce-native.mjs LOCAL_REVIEW_URL OUTPUT_DIR
 ```
+
+## Greyglass Water Survey
+
+An open timber and slate pavilion gives the walk a destination. Approach the brass dial on foot and press E to record the water survey in Expeditions. The dial visibly turns and the journal keeps the result.
+
+```sh
+node demos/infinite-frontier/capture-morrowpine-water-survey-native.mjs LOCAL_REVIEW_URL OUTPUT_DIR
+```

@@ -1,3 +1,4 @@
+import {TARN_SURVEYOR} from './morrowpine-surveyor-field.mjs';
 import {MORROW_HEADWATER} from './morrowpine-headwater-field.mjs';
 import {MORROW_FALLBANK} from './morrowpine-fallbank-field.mjs';
 import {MORROW_FEATHER_FALL} from './morrowpine-cascade-field.mjs';
@@ -62,6 +63,7 @@ export const landmarks=[
  MORROW_FEATHER_FALL,
  MORROW_FALLBANK,
  MORROW_HEADWATER,
+ TARN_SURVEYOR,
  NACRE_HEAD,
  NACRE_LANTERN,
  NACRE_BAR_ENTRY,
