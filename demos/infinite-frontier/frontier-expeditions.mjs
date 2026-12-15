@@ -1,3 +1,4 @@
+import {EMBER_GAUGE_RECORDED,EMBER_STATION} from './emberbraid-gauge-field.mjs';
 import {NACRE_HARP_STRAIT,NACRE_STAVE_LANDING} from './nacre-coast-skiff-route.mjs';
 import {opalGauges} from './opal-gauge-field.mjs';
 import {sillMapPin} from './arc-vault-sill-site.mjs';
@@ -6,6 +7,10 @@ import {landmarks} from './frontier-atlas-model.mjs';
 const mark=(id)=>landmarks.find(a=>a.id===id);
 export const expeditions=[
  ...farExpeditions,
+ {id:'emberbraid-sluice-expedition',title:'A Reading at Reed Gate',
+  brief:'Follow the Saffron Bar towpath into the willow bend and read the gauge under the canvas.',
+  goals:[{id:EMBER_GAUGE_RECORDED,name:'Record the Sluice Gauge waterline',hint:'Approach the bronze face on foot and press E.',mark:EMBER_STATION}]},
+
  {id:'nacre-boat-passage',title:'Through the Inner Narrows',brief:'Take the Nacre skiff from Salt Landing through the channel and moor at Glass Beach.',
   goals:[{id:'nacre-narrows-crossed-by-skiff',name:'Cross the Nacre Narrows by skiff',hint:'Board on the Salt Landing deck with F. Follow the marked channel and moor at Glass Beach with F.',mark:mark('nacre-landing-west')}]},
 

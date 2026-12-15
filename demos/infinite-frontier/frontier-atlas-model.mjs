@@ -1,3 +1,4 @@
+import {EMBER_STATION} from './emberbraid-gauge-field.mjs';
 import {EMBER_FAN_MARK,EMBER_FAN_JUNCTION,EMBER_SAFFRON_BAR,EMBER_REED_GATE} from './emberbraid-fan-field.mjs';
 import {STAVEHAVEN_MARK,STAVEHAVEN_RIM} from './nacre-sound-field.mjs';
 import {MORROW_RIDGE_REST} from './morrowpine-ridge-rest-field.mjs';
@@ -68,7 +69,7 @@ export const continentalLandmarks=[
 ];
 export const landmarks=[
  ...continentalLandmarks,
- EMBER_FAN_JUNCTION, EMBER_SAFFRON_BAR, EMBER_REED_GATE,
+ EMBER_FAN_JUNCTION, EMBER_SAFFRON_BAR, EMBER_REED_GATE, EMBER_STATION,
  MORROW_MERE,
  MORROW_SPAN,
  MORROW_FEATHER_FALL,

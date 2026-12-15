@@ -2817,3 +2817,11 @@ The detailed horizon keeps Emberbraid’s bed submerged and its distant rust col
 ```sh
 node demos/infinite-frontier/capture-emberbraid-continuous-channel-native.mjs LOCAL_REVIEW_URL OUTPUT_DIR
 ```
+
+### Emberbraid: a reading at Reed Gate
+
+A real shaded survey station lies beyond the towpath. A bronze 52-mark dial stands underneath a bowed cloth canopy. You can approach on foot and record the river reading with E; it remains in the expedition journal.
+
+```sh
+node demos/infinite-frontier/capture-emberbraid-sluice-gauge-native.mjs LOCAL_REVIEW_URL OUTPUT_DIR
+```

@@ -1,3 +1,4 @@
+import {EMBER_STATION} from './emberbraid-gauge-field.mjs';
 import * as T from 'three';
 import {WATER,groundAtWalk,hash} from './world.mjs';
 import {EMBERBRAID,emberSeat,emberAxis,emberBranches,emberDescentAt,emberTowAt} from './emberbraid-fan-field.mjs';
@@ -39,7 +40,8 @@ export function emberBraidPlants(){
   if(y>WATER+2.8&&(emberTowAt(s,v)?.dist??Infinity)>8.2)
    trees.push({s,v,y,seed:83393+j*607,scale:.92+.33*H(j,61)});
  }
- return {roots,trees};
+ const open=(t,r)=>{const p=emberSeat(t.s,t.v);return Math.hypot(p.x-EMBER_STATION.x,p.z-EMBER_STATION.z)>r;};
+ return {roots:roots.filter(t=>open(t,4.9)),trees:trees.filter(t=>open(t,7.4))};
 }
 const blend=(a,b,u)=>a.clone().lerp(b,u),c=s=>new T.Color(s);
 const shade={green:c('#4e6646'),olive:c('#77734a'),sun:c('#a49a5d'),brown:c('#5b4536'),damp:c('#81715a'),down:c('#776942'),light:c('#bca66b')};
