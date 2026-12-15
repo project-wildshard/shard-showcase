@@ -69,3 +69,13 @@ and sent as a file. The board took the new data and catalogue.
 Scratch: the Codex build copy (477 MB) is gone; the ~150 MB of O/ and
 C/ captures the review cites stay in `tmp/zone-review/` until Jake
 has read it (its `.owner` says so).
+
+## BORROW-R2
+
+Jake said yes to the brief. Same triple as Mossgate R3's: two blind
+writers (Opus subagent, Codex under hc), read-only, so no browser
+load, each allowed the room's BORROW-R1 to mark what is still open.
+Dunes is now the catalogue's best on several criteria itself, so the
+writers are told to borrow only where someone else, or the outside
+bar, beats it. Polish first: the brief has to make the ending
+reachable on an ordinary run.
