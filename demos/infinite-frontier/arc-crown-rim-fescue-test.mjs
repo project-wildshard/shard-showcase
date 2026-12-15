@@ -1,0 +1,10 @@
+import assert from 'node:assert/strict';
+import {surveyCrownFescue,buildCrownFescue} from './arc-crown-rim-fescue.mjs';
+import {nearestCrownTrail,crownTrailAt} from './arc-crown-rim-trail.mjs';
+const q=surveyCrownFescue(),r=buildCrownFescue(),out=q.sites.flatMap(x=>x.out);
+assert(out.length>1400&&q.nearTrail>450);
+assert(out.every(x=>nearestCrownTrail(x.x,x.z).distance>2.30&&Number.isFinite(x.y)));
+assert(out.length===r.receipt.fescuePlants&&out.length*7===r.receipt.fescueLeaves);
+const p=crownTrailAt(0);r.tick(12,p.x,p.z);
+assert(r.root.children.filter(m=>m.visible).length<4);
+console.log(JSON.stringify(r.receipt));r.dispose();

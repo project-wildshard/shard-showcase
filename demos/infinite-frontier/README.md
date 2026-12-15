@@ -1833,3 +1833,11 @@ The mapped survey trail retains its real grade, but its four lanes use chipped a
 ```sh
 node demos/infinite-frontier/capture-native-local-w880.mjs LOCAL_REVIEW_URL OUTPUT_DIR
 ```
+
+## Crown trail fescue
+
+Wind-combed fescue softens the shoulders while its plants stay off the paving. The same update now advances the Glasscoil shore wind and culls the distant reed banks.
+
+```sh
+node demos/infinite-frontier/capture-native-local-w881.mjs LOCAL_REVIEW_URL OUTPUT_DIR
+```
