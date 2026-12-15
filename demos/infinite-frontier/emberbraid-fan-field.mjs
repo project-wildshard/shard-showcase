@@ -69,6 +69,30 @@ function gypsumTrail(s,v,y){
  const h=blend(h0,h1,sm(a,b,s))+.09*Math.cos(d*.52);
  return blend(y,h,(1-sm(5.2,56,d))*end);
 }
+// Above the pass, two caprock domes share a resistant seam and are
+// cut by runoff. The raised toe fades well outside the walking route.
+export const GYPSUM_CROWNS=Object.freeze({s:7295,bank:909,west:7250,east:7443});
+export const GYPSUM_CROWNS_MARK={id:'emberbraid-gypsum-crowns',name:'Emberbraid · Gypsum Crowns',...gypsumRouteSeat(7280),tint:'#ddbb8b'};
+export const gypsumCrownsReviewEntry=()=>{const a=gypsumRouteSeat(7065),b=gypsumRouteSeat(7103);return {...a,yaw:Math.atan2(b.x-a.x,b.z-a.z),pitch:-.055};};
+function gypsumCrowns(s,v,h,N){
+ const u=s-GYPSUM_CROWNS.s,b=v-emberAxis(s),w=b-GYPSUM_CROWNS.bank;
+ if(Math.abs(u)>510||w< -157||w>370)return h;
+ const fan=(1-sm(209,510,Math.abs(u)))*sm(-157,-41,w)*(1-sm(189,370,w));
+ const toe=fan*(21+18*N(s*.007,b*.007));
+ let land=h+toe;
+ for(const [k,a,z,ra,rb,peak] of [[0,7250,913,157,127,260],[1,7443,998,124,159,238]]){
+  const x=(s-a)/ra,y=(b-z)/rb,angle=Math.atan2(y,x);
+  const r=Math.hypot(x,y)/(1+.12*Math.sin(angle*3+.73+k)+.095*Math.cos(angle*5+2*k));
+  if(r>1.31)continue;
+  const gull=1-Math.abs(2*N(s*.061+b*.009+19,b*.013-77*k)-1);
+  const girdle=25*(1-sm(.58,.88,r))+(8+6*Math.sin(angle*7))*(1-sm(.99,1.31,r));
+  const stage=(1-sm(.34,1.34,r)),shoulder=sm(.11,.87,stage),ridge=sm(.35,.60,stage);
+  const top=104+stage*(peak-104)*(.94+.11*Math.cos(angle*2+.9)*r)+girdle;
+  const scars=18*gull*gull**2*shoulder*(1-ridge*.33);
+  land=Math.max(land,blend(h,top-scars,(1-sm(1.11,1.31,r))*fan));
+ }
+ return land;
+}
 function chalkReach(s,v,h,N){
  const u=s-EMBER_CHALK_REACH.s,w=v-emberAxis(s);
  if(Math.abs(u)>1880||w<322||w>1680)return h;
@@ -105,6 +129,7 @@ export function emberBraidHeight(x,z,bed,N){
   h=blend(Math.min(h,channel),h,g);
  }
  h=redMassif(s,v-axis,h,N);
+ h=gypsumCrowns(s,v,h,N);
  h=chalkReach(s,v,h,N);
  const vTrail=Math.abs(v-emberRimV(s));
  const tread=(1-sm(4.4,35,vTrail))*sm(-5250,-4600,s)*(1-sm(4410,4820,s));

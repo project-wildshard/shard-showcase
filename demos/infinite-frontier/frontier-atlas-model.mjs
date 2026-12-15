@@ -1,3 +1,4 @@
+import {GYPSUM_CROWNS_MARK} from './emberbraid-fan-field.mjs';
 import {RUSTSPAN} from './emberbraid-rustspan-field.mjs';
 import {EMBER_STATION} from './emberbraid-gauge-field.mjs';
 import {EMBER_FAN_MARK,EMBER_FAN_JUNCTION,EMBER_SAFFRON_BAR,EMBER_REED_GATE,EMBER_QUARRY_PEAK,EMBER_CHALK_MARK} from './emberbraid-fan-field.mjs';
@@ -54,7 +55,7 @@ export const WORLD_VISIT_LIMIT=1e8;
 export const atlasSpans=[1600,4800,16000,54000,160000,420000,720000,1440000];
 export const CONTINENTAL_ATLAS_SPAN=1440000;
 export const continentalLandmarks=[
- EMBER_FAN_MARK, EMBER_CHALK_MARK,
+ EMBER_FAN_MARK, GYPSUM_CROWNS_MARK,EMBER_CHALK_MARK,
  MORROW_PASS,
  NACRE_VISTA,
  NACRE_HARP_MARK,

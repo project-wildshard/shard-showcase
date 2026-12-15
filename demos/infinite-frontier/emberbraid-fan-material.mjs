@@ -98,6 +98,19 @@ export function coatEmberFan(material){
        float pathStone=(1.-smoothstep(14.,38.,road))*(.84+.16*grain);
        clay=mix(clay,mix(vec3(.277,.177,.121),vec3(.616,.426,.264),macro*.47+grain*.38),pathStone*.92);
       }
+      float crowns=(1.-smoothstep(179.,525.,abs(q.x-7295.)))*smoothstep(744.,886.,b0)*(1.-smoothstep(1090.,1280.,b0));
+      if(crowns>.001){
+       float bedClock=(pY+.049*q.x-.116*b0)*.185;
+       float seams=.5+.5*sin(bedClock+.56*sin(bedClock*2.5)+cut*.63);
+       float rims=smoothstep(.81,.98,seams);
+       float sip=smoothstep(.47,.90,1.-abs(2.*fBm(q*vec2(.096,.022)+vec2(114.,89.))-1.));
+       vec3 sediment=mix(vec3(.252,.142,.105),vec3(.553,.345,.228),.35+.32*seams+.22*macro);
+       vec3 chalkCap=mix(vec3(.387,.362,.301),vec3(.672,.620,.483),.45+.29*cut+.22*grain);
+       float cap=smoothstep(172.,206.,pY+rims*8.+macro*12.);
+       sediment=mix(sediment,chalkCap,cap*.95+rims*.045);
+       sediment*=1.-.29*sip*face;
+       clay=mix(clay,sediment,crowns*.95);
+      }
       float gypsumV=mix(721.+73.*sin(q.x*.0014-.3),580.+28.*sin((q.x-9100.)*.0036)+11.*sin((q.x-9100.)*.011),
          smoothstep(4260.,8870.,q.x))+smoothstep(4680.,5150.,q.x)*(1.-smoothstep(8200.,8700.,q.x))*(23.*sin(q.x*.00321)+11.*sin(q.x*.0079));
       float gypsumD=abs(b0-gypsumV+.27*sin(q.x*.79)+.43*sin(q.x*.10));
@@ -121,5 +134,5 @@ export function coatEmberFan(material){
    }
   `);
  };
- material.customProgramCacheKey=()=>cache()+':emberbraid-banded-oxide-gypsum-trail';
+ material.customProgramCacheKey=()=>cache()+':emberbraid-banded-oxide-gypsum-crowns';
 }

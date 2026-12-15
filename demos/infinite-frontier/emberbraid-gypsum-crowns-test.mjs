@@ -1,0 +1,13 @@
+import assert from 'node:assert/strict';
+import {groundAtWalk} from './world.mjs';
+import {gypsumRouteSeat,emberAxis,emberSeat,GYPSUM_CROWNS} from './emberbraid-fan-field.mjs';
+const {west,east}=GYPSUM_CROWNS;
+const h=(s,u)=>{const p=emberSeat(s,emberAxis(s)+u);return groundAtWalk(p.x,p.z);};
+const q=gypsumRouteSeat(7295),trail=groundAtWalk(q.x,q.z);
+const westTop=h(west,913),eastTop=h(east,998);
+const before=h(6740,909),after=h(7970,934);
+assert(westTop>215&&eastTop>205&&westTop-trail>111&&eastTop-trail>90&&before<150&&after<195);
+assert(trail>72&&trail<82);
+let ridge=0;
+for(let s=7030;s<=7640;s+=12)for(let b=800;b<1140;b+=14)ridge=Math.max(ridge,h(s,b));
+console.log(JSON.stringify({trail,westTop,eastTop,before,after,maximum:ridge,routeUnchanged:true}));

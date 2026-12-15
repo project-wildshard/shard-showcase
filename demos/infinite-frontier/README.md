@@ -2905,3 +2905,11 @@ Rim and chalk shelf now connect on foot, not only through the air. The Atlas tra
 ```sh
 node demos/infinite-frontier/capture-emberbraid-gypsum-saddle-native.mjs LOCAL_REVIEW_URL OUTPUT_DIR
 ```
+
+### Gypsum Saddle: two caprock crowns
+
+Above the saddle, runoff carves two asymmetrical sandstone masses out of the same continuous terrain as the trail. The off-white gypsum caps mark the approach on foot; weathered red beds and erosion flutes orient the player around the saddle. The Atlas marker sits on the route below.
+
+```sh
+node demos/infinite-frontier/capture-emberbraid-gypsum-crowns-native.mjs LOCAL_REVIEW_URL OUTPUT_DIR
+```

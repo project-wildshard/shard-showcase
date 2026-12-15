@@ -1,4 +1,4 @@
-import {gypsumRouteSeat,gypsumSouth} from './emberbraid-fan-field.mjs';
+import {gypsumRouteSeat,gypsumSouth,gypsumCrownsReviewEntry} from './emberbraid-fan-field.mjs';
 import {buildChalkWindow,chalkWindowNear,chalkWindowReviewEntry} from './emberbraid-chalk-window.mjs';
 import {emberHoistNear,buildEmberHoist} from './emberbraid-quarry-hoist.mjs';
 import {emberTalusNear,buildEmberTalus} from './emberbraid-quarry-talus.mjs';
@@ -622,6 +622,7 @@ const expeditions={
  'opal-reed-pier':mode==='opal-reed-pier'?opalPierEntry():null,
  'opal-gauge':mode==='opal-gauge'?opalGaugeEntry():null,
  'veilbreak-rain-window':mode==='veilbreak-rain-window'?openRainWindow():null,
+ 'emberbraid-gypsum-crowns':mode==='emberbraid-gypsum-crowns'?gypsumCrownsReviewEntry():null,
  'emberbraid-gypsum-north-review':mode==='emberbraid-gypsum-north-review'?gypsumSaddleReviewEntry(7590):null,
  'emberbraid-gypsum-saddle':mode==='emberbraid-gypsum-saddle'?gypsumSaddleReviewEntry():null,
  'emberbraid-chalk-window':mode==='emberbraid-chalk-window'?chalkWindowReviewEntry():null,
