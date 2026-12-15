@@ -3281,3 +3281,11 @@ A coastal fault links several stepped rock faces in the existing hinterland. The
 ```sh
 node demos/infinite-frontier/capture-frostglass-backwall-native.mjs LOCAL_REVIEW_URL OUTPUT_DIR
 ```
+
+### Needle Island: the belvedere above the quay
+
+A paved apron, sheltered side planters and low red sea-facing rail give the lookout a real foreground. The west entrance stays open to the switchback and the cliff-side rail is solid to walking controls.
+
+```sh
+node demos/infinite-frontier/capture-frostglass-needle-belvedere-native.mjs LOCAL_REVIEW_URL OUTPUT_DIR
+```
