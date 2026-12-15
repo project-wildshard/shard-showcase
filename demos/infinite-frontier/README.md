@@ -1669,3 +1669,11 @@ Rough heather and broom root into the saddle shoulders and stream in small batch
 ```sh
 node demos/infinite-frontier/capture-arc-saddle-shrubland.mjs LOCAL_REVIEW_URL OUTPUT_DIR
 ```
+
+## First Arc Survey Sill
+
+A native-seated survey circle and bronze instruments look over the first volcanic spine. A clear central walk crosses the slate court and stays outside the instrument base.
+
+```sh
+node demos/infinite-frontier/capture-arc-survey-sill.mjs LOCAL_REVIEW_URL OUTPUT_DIR
+```
