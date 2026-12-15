@@ -1397,3 +1397,11 @@ A cooler maritime sky and warmer shoreline sun replace the inland weather preset
 ```sh
 node demos/infinite-frontier/capture-saltglass-maritime-light.mjs LOCAL_REVIEW_URL OUTPUT_DIR
 ```
+
+## East Spit anchorage
+
+A 32 m clinker-hulled cutter with two curved stitched lateen sails rocks at its mooring. The vessel occupies a genuine deep patch and stays clear of the normal courier crossing.
+
+```sh
+node demos/infinite-frontier/capture-saltglass-anchorage-cutter.mjs LOCAL_REVIEW_URL OUTPUT_DIR
+```
