@@ -1,7 +1,7 @@
 // Eroded folded schist. Continuous sheets, angled fracture faces and
 // asymmetrical moss deposits, not the exposed rounded ash strata of Crown.
 import {Color} from 'three';
-import {cloudRootLocal,cloudRootBed,cloudPostRoadDistance,isCloudRootVale} from './cloudroot-vale.mjs';
+import {cloudRootLocal,cloudRootBed,cloudFallsWayDistance,cloudPostRoadDistance,isCloudRootVale} from './cloudroot-vale.mjs';
 import {hash} from './world.mjs';
 const moss=new Color('#4e6341'),damp=new Color('#273b39');
 const slate=['#546160','#5c6960','#7c7c6e','#484f4d','#6d7468'].map(x=>new Color(x));
@@ -10,7 +10,7 @@ export function cloudSchistSite(u,v,s){
  const p=cloudRootLocal(u,v),d=p.t-cloudRootBed(p.s);
  const bridge=Math.hypot(p.s+1450,d*.78)<86, mill=Math.hypot(p.s+1192,(d-30)*.9)<62;
  // Keep the paths, the water and the two new landmarks free of rock obstructions.
- return {...p,riparian:Math.abs(d)<68,eligible:!bridge&&!mill&&Math.abs(d)>22&&cloudPostRoadDistance(p.s,p.t)>10&&(Math.abs(d)>68?s>.42:s>.68)};
+ return {...p,riparian:Math.abs(d)<68,eligible:!bridge&&!mill&&Math.abs(d)>22&&Math.min(cloudPostRoadDistance(p.s,p.t),cloudFallsWayDistance(p.s,p.t))>10&&(Math.abs(d)>68?s>.42:s>.68)};
 }
 export function addCloudSchist({P,C,I,x,z,cx,cz,h,ground,d,zid,riparian}){
  const rnd=(i,j)=>hash(i,j,662191),sz=rnd(d,zid);

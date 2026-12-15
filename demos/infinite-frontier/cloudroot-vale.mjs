@@ -93,3 +93,21 @@ export function cloudFallSeat(){
  const a=cloudFallLandmark,b=cloudRootSeat(CLOUDFALL.s+14,cloudRootBed(CLOUDFALL.s+14)-2);
  return {...a,yaw:Math.atan2(b.x-a.x,b.z-a.z),pitch:.096};
 }
+
+// Long overland way from Willow Mill to the falls. This is sampled in game
+// coordinates by the ground path, marker field and vegetation clearance.
+const FALLS_WAY_START=-1201,FALLS_WAY_END=1908;
+export const cloudFallsWayRange=[FALLS_WAY_START,FALLS_WAY_END];
+export function cloudFallsWayPoint(s){
+ const f=(s-FALLS_WAY_START)/(FALLS_WAY_END-FALLS_WAY_START),ordinary=cloudRootBed(s)+
+  40+18*Math.sin(f*Math.PI)+13*Math.sin(2*Math.PI*5*f)**2+6*Math.sin(2*Math.PI*8*f)*Math.sin(f*Math.PI);
+ const mouth=cloudRootBed(-1192)+33,forecourt=(1-sm(0,18,s-FALLS_WAY_START));
+ const t=ordinary*(1-forecourt)+mouth*forecourt+12*Math.sin(Math.PI*sm(0,35,s-FALLS_WAY_START));
+ return {...cloudRootSeat(s,t),s,t};
+}
+export function cloudFallsWayDistance(s,t){
+ if(s<FALLS_WAY_START-16||s>FALLS_WAY_END+16)return Infinity;
+ const a=cloudFallsWayPoint(Math.max(FALLS_WAY_START,Math.min(FALLS_WAY_END,s)));
+ const dz=(cloudFallsWayPoint(a.s+1).t-cloudFallsWayPoint(a.s-1).t)*.5;
+ return Math.hypot(Math.max(FALLS_WAY_START-s,0,s-FALLS_WAY_END),(a.t-t)/Math.hypot(1,dz));
+}

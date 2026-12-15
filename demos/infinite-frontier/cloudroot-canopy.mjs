@@ -1,5 +1,5 @@
 import * as T from 'three';
-import {cloudPostRoadDistance,cloudRootBed,cloudRootSeat} from './cloudroot-vale.mjs';
+import {cloudFallsWayDistance,cloudPostRoadDistance,cloudRootBed,cloudRootSeat} from './cloudroot-vale.mjs';
 import {groundAtWalk,hash} from './world.mjs';
 const origin=cloudRootSeat(0,0),seed=401992,M=Math.PI*2;
 const leafTones=['#34492e','#456037','#4e6840','#35533b','#56714a','#666d46','#6e7949'].map(c=>new T.Color(c));
@@ -17,7 +17,7 @@ export function cloudCanopyGrounding(){
    const n=i*487+j,s=from+span*H(n,11),sb=cloudRootBed(s);
    const side=j%2?1:-1,edge=13+1570*H(n,23)**3.35,t=sb+145+side*edge;
    const th=.54+.22*Math.sin(s*.0061+side*.4)+.16*Math.sin(edge*.025+s*.00744);
-   if(cloudPostRoadDistance(s,t)<3.35||Math.abs(s+1192)<25&&Math.abs(t-cloudRootBed(-1192)-30)<19||Math.abs(t-sb)<21||H(n,5)>th||Math.abs(s+1450)<8.1&&Math.abs(t-cloudRootBed(-1450))<39)continue;
+   if(Math.min(cloudPostRoadDistance(s,t),cloudFallsWayDistance(s,t))<3.35||Math.abs(s+1192)<25&&Math.abs(t-cloudRootBed(-1192)-30)<19||Math.abs(t-sb)<21||H(n,5)>th||Math.abs(s+1450)<8.1&&Math.abs(t-cloudRootBed(-1450))<39)continue;
    const p=cloudRootSeat(s,t),y=groundAtWalk(p.x,p.z);
    const grade=Math.hypot(groundAtWalk(p.x+1,p.z)-y,groundAtWalk(p.x,p.z+1)-y);
    if(y<65||y>630||grade>.61)continue;

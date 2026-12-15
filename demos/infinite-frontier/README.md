@@ -1985,3 +1985,11 @@ Dense, wind-reactive low vegetation animates the stream corridor. Seeds keep the
 ```sh
 node demos/infinite-frontier/capture-cloudroot-sedge.mjs LOCAL_REVIEW_URL OUTPUT_DIR
 ```
+
+## The road to Folded Falls
+
+A roughly 3.3 km terrain-backed path leads from the mill control to the lower falls viewpoint. Waystones and close-range ground meshes follow the physical bends. The review checks real walking at the mill-side entrance, not a claim that it traversed the whole road.
+
+```sh
+node demos/infinite-frontier/capture-cloudroot-falls-road.mjs LOCAL_REVIEW_URL OUTPUT_DIR
+```

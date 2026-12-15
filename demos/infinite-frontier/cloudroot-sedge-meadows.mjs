@@ -1,5 +1,5 @@
 import * as T from 'three';
-import {CLOUDFALL,cloudPostRoadDistance,cloudRootBed,cloudRootSeat} from './cloudroot-vale.mjs';
+import {CLOUDFALL,cloudFallsWayDistance,cloudPostRoadDistance,cloudRootBed,cloudRootSeat} from './cloudroot-vale.mjs';
 import {groundAtWalk,hash} from './world.mjs';
 const base=cloudRootSeat(0,0),H=(i,j)=>hash(i,j,917382);
 const colors=['#789056','#849654','#6f8743','#526f45','#966c53','#9e9566'].map(x=>new T.Color(x));
@@ -14,7 +14,7 @@ export function cloudSedgeSeeds(){
    const i=b*743+n,s=a+H(i,1)*340,d=8+91*H(i,7)**1.7,side=n%2?-1:1,t=cloudRootBed(s)+side*d;
    const reed=.53+.28*Math.sin(s*.067+side*8+d*.18)+.15*Math.sin(s*.044-d*.18);
    if(H(i,8)>reed||Math.abs(s+1450)<8&&Math.abs(t-cloudRootBed(-1450))<43||
-     Math.abs(s+1192)<19&&Math.abs(t-cloudRootBed(-1192)-30)<16||cloudPostRoadDistance(s,t)<2.7)continue;
+     Math.abs(s+1192)<19&&Math.abs(t-cloudRootBed(-1192)-30)<16||Math.min(cloudPostRoadDistance(s,t),cloudFallsWayDistance(s,t))<2.7)continue;
    const v=cloudRootSeat(s,t),y=groundAtWalk(v.x,v.z),bed=cloudRootSeat(s,cloudRootBed(s));
    const bank=y-groundAtWalk(bed.x,bed.z);
    if(bank<.83||bank>20.5||s>CLOUDFALL.s-30&&s<CLOUDFALL.s+82&&Math.abs(d)<27)continue;

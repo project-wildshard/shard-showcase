@@ -1,5 +1,5 @@
 import * as T from 'three';
-import {cloudPostRoadDistance,cloudRootBed,cloudRootSeat,cloudRootLandmark} from './cloudroot-vale.mjs';
+import {cloudFallsWayDistance,cloudPostRoadDistance,cloudRootBed,cloudRootSeat,cloudRootLandmark} from './cloudroot-vale.mjs';
 import {groundAtWalk,hash} from './world.mjs';
 const base=cloudRootSeat(0,0),seed=943712,TAU=Math.PI*2;
 const inks=['#344a35','#4d663f','#577148','#69804b','#84934d','#486a49'].map(c=>new T.Color(c));
@@ -13,7 +13,7 @@ export function cloudFernSites(){
   for(let j=0;j<185;j++){
    const n=i*193+j,s=start+630*H(n,4),side=j%2?1:-1;
    const gap=21+238*H(n,7)**2.8,t=cloudRootBed(s)+side*gap;
-   if(cloudPostRoadDistance(s,t)<2.7||Math.abs(side*gap-145)<13||H(n,13)>.40+.20*Math.sin(s*.045+side*.5))continue;
+   if(Math.min(cloudPostRoadDistance(s,t),cloudFallsWayDistance(s,t))<2.7||Math.abs(side*gap-145)<13||H(n,13)>.40+.20*Math.sin(s*.045+side*.5))continue;
    const q=cloudRootSeat(s,t),y=groundAtWalk(q.x,q.z);
    if(y<61||y>399)continue;
    plants.push({...q,y,n,size:.56+H(n,8)*.99,gap});
