@@ -1701,3 +1701,11 @@ Approach the instrument from the slate court and press E. The three actual rings
 ```sh
 node demos/infinite-frontier/capture-arc-sill-calibration.mjs LOCAL_REVIEW_URL OUTPUT_DIR
 ```
+
+## Oxidized outcrops
+
+The Eastern Arc uses weathered lava plates rather than the generic chalk and ochre spires. The generation remains tile-local and stays away from roads, the station, and the high survey court.
+
+```sh
+node demos/infinite-frontier/capture-arc-basalt-outcrops.mjs LOCAL_REVIEW_URL OUTPUT_DIR
+```

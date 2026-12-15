@@ -1,3 +1,6 @@
+import {glassCoilLocal} from './glasscoil-caldera.mjs';
+import {glassArcAxis} from './glasscoil-volcanic-arc.mjs';
+import {cinderwayNear} from './arc-cinderway.mjs';
 import {fernTrailNear} from './fernreach-high-route.mjs';
 import {fernLocal,fernValleyCentre} from './fernreach-fall-line.mjs';
 import {ivoryTalusStyle} from './ivory-talus-field.mjs';
@@ -9,11 +12,13 @@ const colors=[new T.Color('#a36342'),new T.Color('#b68a60'),new T.Color('#b6956f
 const chalk=['#9f9280','#a9a290','#c7bda4','#aea89c','#d0c5ac'].map(x=>new T.Color(x));
 const frost=[new T.Color('#8f999d'),new T.Color('#bdc4c1'),new T.Color('#798388')],green=[new T.Color('#64664f'),new T.Color('#767b60'),new T.Color('#9e9170')];
 const shale=['#303936','#4c5550','#5b635b','#5e6255','#394640'].map(x=>new T.Color(x));
+const MATH_TAU=2*Math.PI;
+const arcRock=['#4c5154','#64615a','#837057','#4f605b','#353e46','#8c7658'].map(x=>new T.Color(x));
 const mat=new T.MeshStandardMaterial({vertexColors:true,roughness:.92,side:T.DoubleSide});
 export function makeRegionFormations(cx,cz,n,sample=null){
  const ground=sample??((x,z)=>renderedHeight(cx,cz,x,z,n));
  const px=cx*TILE,pz=cz*TILE,ps=[],co=[],ix=[];
- let hoodoos=0,moraines=0,karst=0,ivoryTalus=0,fernShale=0;
+ let hoodoos=0,moraines=0,karst=0,ivoryTalus=0,fernShale=0,arcOutcrops=0;
  for(let r=0;r<6;r++)for(let q=0;q<6;q++){
   const D=cx*6+q,Z=cz*6+r,s=hash(D,Z,SEED+271);
   const x=px+(q+.09+.83*hash(D,Z,SEED+273))*TILE/6,z=pz+(r+.10+.80*hash(D,Z,SEED+274))*TILE/6;
@@ -23,6 +28,35 @@ export function makeRegionFormations(cx,cz,n,sample=null){
   if(iceSurfaceCut(x,z,y))continue;
   const delta=Math.max(...[[1,0],[-1,0],[0,1],[0,-1]].map(([a,b])=>Math.abs(y-ground(x+a*3,z+b*3))));
   if(delta>3.45)continue;
+  const arc=glassCoilLocal(x,z),spread=arc.v-glassArcAxis(arc.u);
+  if(arc.u>7600&&arc.u<69200&&Math.abs(spread)<18300){
+   // Replace unrelated chalk spires with weathered plates on both limbs of
+   // the volcanic arc. They don't bleed into the actual graded footpaths.
+   if(s<.56||(cinderwayNear(arc.u,arc.v)?.distance??Infinity)<17)continue;
+   if(Math.hypot((arc.u-17198)*.8,arc.v-5867)<103||
+      Math.hypot(arc.u-19912,arc.v-5791)<112||
+      Math.hypot(arc.u-25338,arc.v-4528)<89)continue;
+   const rand=hash(D,Z,SEED+771921),w=1.5+12.5*rand**1.8,l=w*(.31+.31*s),
+    theta=.47+.77*Math.sin(spread*.00048)+.39*hash(Z,D,SEED+77123),ct=Math.cos(theta),st=Math.sin(theta);
+   if(x-px<w+2||px+TILE-x<w+2||z-pz<w+2||pz+TILE-z<w+2)continue;
+   const height=.8+8.75*rand*rand, pieces=2+Math.floor(s*3),sides=9;
+   for(let bed=0;bed<pieces;bed++){
+    const n=ps.length/3,sz=1-bed*.181;
+    for(let row=0;row<3;row++)for(let k=0;k<sides;k++){
+     const a=MATH_TAU*k/sides+.048*bed,fr=.73+.28*hash(D+k,Z+bed,SEED+77129);
+     const t=row/2,bevel=row===2?.81:1,dx=w*sz*fr*Math.cos(a)*bevel,dz=l*sz*fr*Math.sin(a)*bevel,
+      X=x+dx*ct-dz*st+bed*.41*ct,Z0=z+dx*st+dz*ct+bed*.41*st;
+     const Y=row===0&&bed===0?ground(X,Z0)-.26:y+height*(bed+t)/(pieces+1)+dx*.11-dz*.07;
+     ps.push(X-px,Y,Z0-pz);const ink=arcRock[(bed+row+(D&1))%arcRock.length].clone().multiplyScalar(.81+.29*hash(D+k,Z+row,SEED+27127));
+     co.push(...ink.toArray());
+     if(row){const i=n+row*sides+k,j=n+row*sides+(k+1)%sides;ix.push(i-sides,j-sides,i,i,j-sides,j);}
+    }
+    const crown=ps.length/3;
+    ps.push(x-px+bed*.41*ct,y+height*(bed+1)/(pieces+1)+.025,z-pz+bed*.41*st);co.push(...arcRock[(bed+2)%arcRock.length].toArray());
+    for(let k=0;k<sides;k++)ix.push(n+2*sides+k,n+2*sides+(k+1)%sides,crown);
+   }
+   arcOutcrops++;continue;
+  }
   const basin=fernLocal(x,z),off=basin.u-fernValleyCentre(basin.v);
   if(Math.abs(basin.u)<1900&&Math.abs(basin.v)<2140){
    // Wetter rock breaks parallel to the bank, as thin sheets rather than
@@ -119,5 +153,5 @@ export function makeRegionFormations(cx,cz,n,sample=null){
  const g=new T.BufferGeometry().setAttribute('position',new T.Float32BufferAttribute(ps,3)).setAttribute('color',new T.Float32BufferAttribute(co,3)).setIndex(ix);
  g.computeVertexNormals();g.computeBoundingSphere();
  const mesh=new T.Mesh(g,mat);mesh.name='Geology · layered hoodoos, glacial scree, rainwood karst';mesh.receiveShadow=true;
- return {mesh,hoodoos,moraines,karst,ivoryTalus,fernShale};
+ return {mesh,hoodoos,moraines,karst,ivoryTalus,fernShale,arcOutcrops};
 }
