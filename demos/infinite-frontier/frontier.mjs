@@ -1,4 +1,4 @@
-import {FROSTGLASS_MARK,frostglassZone,frostglassWalkEntry} from './frostglass-inlet-field.mjs';
+import {FROSTGLASS_MARK,frostglassZone,frostglassWalkEntry,coldwaterEntry} from './frostglass-inlet-field.mjs';
 import {coatFrostglass} from './frostglass-inlet-material.mjs';
 import {buildBlueFaultspan} from './thunderglass-blue-span.mjs';
 import {buildThunderPines,thunderPineBand} from './thunderglass-wind-pines.mjs';
@@ -639,6 +639,7 @@ const expeditions={
  'emberbraid-gypsum-north-review':mode==='emberbraid-gypsum-north-review'?gypsumSaddleReviewEntry(7590):null,
  'emberbraid-gypsum-saddle':mode==='emberbraid-gypsum-saddle'?gypsumSaddleReviewEntry():null,
  'thunderglass-wind-pines':mode==='thunderglass-wind-pines'?thunderPineReviewEntry():null,
+ 'frostglass-coldwater-slip':mode==='frostglass-coldwater-slip'?coldwaterEntry():null,
  'frostglass-shore':mode==='frostglass-shore'?frostglassWalkEntry():null,
  'windcrest-frostglass-flight':mode==='windcrest-frostglass-flight'?windcrestToFrostglassFlight():null,
  'thunderglass-windcrest':mode==='thunderglass-windcrest'?windcrestEntry():null,

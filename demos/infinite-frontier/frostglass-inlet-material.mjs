@@ -1,5 +1,10 @@
-import {FROSTGLASS} from './frostglass-inlet-field.mjs';
+import {FROSTGLASS,COLDWATER_WAY} from './frostglass-inlet-field.mjs';
 const fmt=x=>x.toFixed(7),c=fmt(Math.cos(FROSTGLASS.yaw)),s=fmt(Math.sin(FROSTGLASS.yaw));
+const coldWay=COLDWATER_WAY.filter((_,i)=>i%4===0||i===COLDWATER_WAY.length-1);
+const coldSlip=coldWay.slice(1).map((b,i)=>{
+ const a=coldWay[i],u=b[0]-a[0],v=b[1]-a[1],q=u*u+v*v;
+ return `{vec2 dx=m-vec2(${fmt(a[0])},${fmt(a[1])}),ee=vec2(${fmt(u)},${fmt(v)});vec2 rr=dx-ee*clamp(dot(dx,ee)/${fmt(q)},0.,1.);lane=min(lane,dot(rr,rr));}`;
+}).join('');
 export function coatFrostglass(material){
  const old=material.onBeforeCompile.bind(material),cache=material.customProgramCacheKey.bind(material);
  material.onBeforeCompile=shader=>{
@@ -32,11 +37,16 @@ export function coatFrostglass(material){
       float tread=1.-smoothstep(2.7,7.,abs(m.y-shoulder+.48*sin(m.x*.077)));
       tread*=smoothstep(-1470.,-1210.,m.x)*(1.-smoothstep(750.,1000.,m.x));
       rock=mix(rock,vec3(.381,.402,.317)*(.73+.26*rough+.20*grit),tread*.95);
+      if(m.x>269.&&m.x<706.&&m.y>-937.&&m.y<-647.){
+       float lane=476.;${coldSlip}
+       float mark=1.-smoothstep(3.8,43.,lane);
+       rock=mix(rock,mix(vec3(.224,.276,.239),vec3(.452,.507,.426),.41*rough+.31*grit),mark*.94);
+      }
       diffuseColor.rgb=mix(diffuseColor.rgb,rock,fade*.99);
       roughnessFactor=mix(roughnessFactor,.92-.21*wet,fade);
      }
     }
    }`);
  };
- material.customProgramCacheKey=()=>cache()+':frostglass-wet-slate';
+ material.customProgramCacheKey=()=>cache()+':frostglass-wet-slate-cold-slip';
 }

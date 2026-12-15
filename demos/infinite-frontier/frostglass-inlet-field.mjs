@@ -13,6 +13,49 @@ export const frostAxis=s=>159*Math.sin(s*.00145)+112*Math.sin(s*.00381+.41);
 export const frostSouthShoulder=s=>frostAxis(s)-1210-125*Math.sin(s*.00196-2.1)-75*Math.cos(s*.00412);
 export const frostShoreY=s=>42+6.8*Math.sin(s*.00225+.81)+4.2*Math.sin(s*.0062);
 export const frostShoreSeat=s=>frostglassSeat(s,frostSouthShoulder(s));
+
+const coldwaterWay=[
+ [437,frostSouthShoulder(437),frostShoreY(437)],
+ [382,-864,49.4],[311,-815,44.0],[301,-771,37.6],
+ [366,-739,31.4],[464,-720,23.0],[546,-728,17.0],
+ [592,-706,12.0],[629,-682,9.85],[659,-686,9.45]
+];
+function fitColdwaterWay(nodes){
+ const curve=[];
+ for(let i=0;i<nodes.length-1;i++){
+  const a=nodes[Math.max(0,i-1)],b=nodes[i],c=nodes[i+1],d=nodes[Math.min(i+2,nodes.length-1)];
+  const length=Math.hypot(c[0]-b[0],c[1]-b[1]),div=Math.max(6,Math.ceil(length/7));
+  for(let j=0;j<div;j++){
+   const t=j/div,t2=t*t,t3=t2*t;
+   curve.push(b.map((v,k)=>.5*(2*v+(-a[k]+c[k])*t+(2*a[k]-5*v+4*c[k]-d[k])*t2+(-a[k]+3*v-3*c[k]+d[k])*t3)));
+  }
+ }
+ curve.push(nodes.at(-1));return curve;
+}
+export const COLDWATER_WAY=fitColdwaterWay(coldwaterWay);
+let wayLen=0;
+const coldSegments=COLDWATER_WAY.slice(1).map((b,i)=>{
+ const a=COLDWATER_WAY[i],x=b[0]-a[0],z=b[1]-a[1],len=Math.hypot(x,z),arc=wayLen;wayLen+=len;return {a,b,x,z,len,arc};
+});
+export const COLDWATER_METRES=wayLen;
+export function coldwaterAt(s,v){
+ if(s<254||s>711||v< -965||v> -644)return null;
+ let q=null;
+ for(const {a,b,x,z,len,arc} of coldSegments){
+  const u=s-a[0],w=v-a[1];if(Math.abs(u)>68||Math.abs(w)>68)continue;
+  const t=cl((u*x+w*z)/(len*len)),d=Math.hypot(u-x*t,w-z*t);
+  if(d<45&&(!q||d<q.d))q={d,y:mix(a[2],b[2],t),arc:arc+t*len};
+ }
+ return q;
+}
+export function coldwaterStep(d){
+ d=Math.max(0,Math.min(COLDWATER_METRES,d));
+ const s=coldSegments.find(s=>d<=s.arc+s.len)??coldSegments.at(-1),t=(d-s.arc)/s.len;
+ return frostglassSeat(s.a[0]+t*s.x,s.a[1]+t*s.z);
+}
+export const COLDWATER_MARK={id:'frostglass-coldwater-slip',name:'Frostglass · Coldwater Slip',...coldwaterStep(COLDWATER_METRES-13),tint:'#b0c7b3'};
+export const coldwaterEntry=()=>{const a=coldwaterStep(0),b=coldwaterStep(29);return {...a,yaw:Math.atan2(b.x-a.x,b.z-a.z),pitch:-.073};};
+
 export const FROSTGLASS_MARK={id:'frostglass-inlet',name:'Frostglass Inlet',...frostShoreSeat(-430),major:true,tint:'#8eb6bd'};
 export const frostglassWalkEntry=()=>{const a=frostShoreSeat(-820),b=frostShoreSeat(-768);return {...a,yaw:Math.atan2(b.x-a.x,b.z-a.z),pitch:-.06};};
 export const FROST_STACKS=[
@@ -51,5 +94,10 @@ export function frostglassHeight(x,z,bed,N){
  land=mix(land,Math.min(land,-8.2+1.9*n+1.3*detail),lead);
  const path=(1-sm(13.6,65,Math.abs(v-frostSouthShoulder(s))))*sm(-1510,-1260,s)*(1-sm(750,1060,s));
  land=mix(land,frostShoreY(s),path);
+ const slip=coldwaterAt(s,v);
+ if(slip){
+  const ribbon=(1-sm(13.5,44.8,slip.d));
+  land=mix(land,slip.y,ribbon);
+ }
  return mix(bed,land,edge);
 }

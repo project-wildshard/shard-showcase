@@ -1,4 +1,4 @@
-import {frostShoreSeat} from './frostglass-inlet-field.mjs';
+import {frostShoreSeat,coldwaterStep,COLDWATER_METRES} from './frostglass-inlet-field.mjs';
 import {thunderTrackSeat,blueFaultSeat,BLUE_FAULT_START,BLUE_FAULT_END,blueSpanSeat,BLUE_SPAN,THUNDER_LOOKOUT_LENGTH,thunderLookoutStep} from './thunderglass-basin-field.mjs';
 import {gypsumRouteSeat,gypsumNorth,gypsumSouth} from './emberbraid-fan-field.mjs';
 import {rustSeat} from './emberbraid-rustspan-field.mjs';
@@ -79,3 +79,5 @@ gradedRoutes.push({id:'atlas-thunderglass-windcrest',name:'Thunderglass · Windc
 
 const inletTrail=Array.from({length:87},(_,i)=>frostShoreSeat(-1120+i*20));
 gradedRoutes.push({id:'atlas-frostglass-shore',name:'Frostglass · Western shoreline',colour:'#8eb8b6',length:inletTrail.slice(1).reduce((m,q,i)=>m+Math.hypot(q.x-inletTrail[i].x,q.z-inletTrail[i].z),0),points:inletTrail});
+
+gradedRoutes.push({id:'atlas-frostglass-coldwater',name:'Frostglass · Coldwater Slip',colour:'#9aa9a5',length:COLDWATER_METRES,points:Array.from({length:63},(_,i)=>coldwaterStep(COLDWATER_METRES*i/62))});

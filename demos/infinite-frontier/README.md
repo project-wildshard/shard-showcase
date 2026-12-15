@@ -2985,3 +2985,11 @@ Continue from the Windcrest lookout into a glacial inlet with nine asymmetrical 
 ```sh
 node demos/infinite-frontier/capture-frostglass-inlet-native.mjs LOCAL_REVIEW_URL OUTPUT_DIR
 ```
+
+### Frostglass: the Coldwater Slip descent
+
+A shaped 576 m footpath leaves the western shelf and descends about 41 m to a bank a little above the actual inlet waterline. The route is marked in the Atlas and stays continuously walkable onto the shingle.
+
+```sh
+node demos/infinite-frontier/capture-frostglass-coldwater-native.mjs LOCAL_REVIEW_URL OUTPUT_DIR
+```
