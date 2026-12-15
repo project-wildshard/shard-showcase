@@ -2737,3 +2737,11 @@ Sail through the Outer Harp, then steer through open water to the island’s nor
 ```sh
 node demos/infinite-frontier/capture-nacre-stavehaven-landfall-native.mjs LOCAL_REVIEW_URL OUTPUT_DIR
 ```
+
+### Stavehaven: exposed copper ribs
+
+Low, undercut folds stand beside the Copper Rim path, with angled bedding, dark roots and tight silhouettes. Ribs are one local mesh and the main trail keeps its prior grades and clearance. The native review lifts the survey sail from the island and uses player controls for the offshore view.
+
+```sh
+node demos/infinite-frontier/capture-nacre-stavehaven-air-survey-native.mjs LOCAL_REVIEW_URL OUTPUT_DIR
+```
