@@ -1637,3 +1637,11 @@ Three differently proportioned arch vaults frame the path into the high saddle. 
 ```sh
 node demos/infinite-frontier/capture-arc-windgate.mjs LOCAL_REVIEW_URL OUTPUT_DIR
 ```
+
+## The Three Wind Gates
+
+Track the saddle from the Atlas. The three arches count only when crossed continuously from their western entrance on foot.
+
+```sh
+node demos/infinite-frontier/capture-arc-windgate-expedition.mjs LOCAL_REVIEW_URL OUTPUT_DIR
+```

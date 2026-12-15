@@ -1,0 +1,14 @@
+import assert from 'node:assert/strict';
+import {makeWindGateTracker,windGateExpedition} from './arc-windgate-expedition.mjs';
+assert.equal(windGateExpedition.goals[0].mark.id,'arc-windgate-trailhead');
+const bad=makeWindGateTracker();
+assert(!bad(19847,5791,true)&&!bad(19970,5791,true));
+const side=makeWindGateTracker();let done=0;
+for(let u=19847;u<=19972;u+=.3)done+=+side(u,u>19900&&u<19912?5801:5791,true);
+assert.equal(done,0);
+const air=makeWindGateTracker();let wings=0;
+for(let u=19847;u<=19972;u+=.3)wings+=+air(u,5791,u<19900||u>19906);
+assert.equal(wings,0);
+const a=makeWindGateTracker();let success=0;
+for(let u=19847;u<=19972;u+=.42)success+=+a(u,5791+Math.sin(u)*.4,true);
+assert.equal(success,1);console.log('Saddle completion requires an uninterrupted ground-level crossing through all three gates.');

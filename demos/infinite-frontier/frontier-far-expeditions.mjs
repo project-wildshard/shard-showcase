@@ -1,3 +1,4 @@
+import {windGateExpedition} from './arc-windgate-expedition.mjs';
 import {glassCoilExpedition} from './glasscoil-expedition.mjs';
 import {fernBridgeEntry} from './fernreach-stonebridge.mjs';
 import {saltglassSeat} from './saltglass-archipelago-field.mjs';
@@ -5,6 +6,7 @@ const at=(id,name,x,z)=>({id,name,x,z});
 const trade=saltglassSeat(-396,-620),spit=saltglassSeat(335,-620),rise=saltglassSeat(420,-620);
 const crossing=fernBridgeEntry();
 export const farExpeditions=[
+ windGateExpedition,
  glassCoilExpedition,
  {id:'fernreach-lower-crossing',title:'Where the Green River Falls',brief:'Sail to Fernreach and cross the lower gorge on foot.',
   goals:[{id:'fernreach-crossed-stonebridge',name:'Cross the Fernreach stone bridge west to east',

@@ -1,3 +1,4 @@
+import {makeWindGateTracker} from './arc-windgate-expedition.mjs';
 import {buildWindGate,windGateVisible,windGateSeat,windGateClear} from './arc-windgate.mjs';
 import {buildCinderway,cinderwayEntry,cinderwayVisible} from './arc-cinderway-mesh.mjs';
 import {glassArcReviewSeat} from './glasscoil-volcanic-arc.mjs';
@@ -1014,6 +1015,7 @@ const journeyLog=attachExpeditions(atlas);
 const stillreedCrossing=makeStillreedCrossingTracker(causeway.lo,causeway.hi);
 const fernCrossing=makeStillreedCrossingTracker(fernBridgeRoute.lo,fernBridgeRoute.hi);
 const glassSwim=makeGlassCoilTracker();
+const windGateWalk=makeWindGateTracker();
 let underpassProgress=0,rookeryPassStarted=false,windRideStarted=false,trailProgress=-1;
 window.addEventListener('keydown',e=>{if((e.code==='KeyM'||e.code==='KeyJ')&&!e.repeat)keys.clear();});
 document.querySelector('#open-atlas').addEventListener('click',()=>keys.clear());
@@ -1274,6 +1276,11 @@ function frame(now){
   if(glassSwim({v:co.v,d:co.u+550},can?(swimming?'swimming':'walking'):'other',hasRim))
     journeyLog.complete('glasscoil-lake-shore-swim');
  }else glassSwim({v:NaN,d:NaN},'other',false);
+ if(arcWindGate){
+  const q=glassCoilLocal(state.x,state.z);
+  if(windGateWalk(q.u,q.v,active&&!aboard&&!flying&&!swimming))
+    journeyLog.complete('arc-windgate-crossed');
+ }else windGateWalk(NaN,NaN,false);
  if(fernreachStonebridge){
   const q=fernBridgeLocal(state.x,state.z);
   if(fernCrossing(q.u,q.side,Math.abs(state.y-fernBridgeDeck(q.u))<.51,active&&!flying&&!aboard&&!swimming))
