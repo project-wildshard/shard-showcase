@@ -3217,3 +3217,11 @@ Depth is integrated through a local marine layer in world coordinates. Near buil
 ```sh
 node demos/infinite-frontier/capture-frostglass-marine-layer-native.mjs LOCAL_REVIEW_URL OUTPUT_DIR
 ```
+
+### Frostglass: layered limestone over Lantern Arch
+
+A lower, offset crown and exposed sediment wedges replace the round arch exterior. The opening and seabed remain passable; the material follows the folds in warm and cool limestone layers.
+
+```sh
+node demos/infinite-frontier/capture-frostglass-folded-arch-native.mjs LOCAL_REVIEW_URL OUTPUT_DIR
+```
