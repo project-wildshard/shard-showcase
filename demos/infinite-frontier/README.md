@@ -1849,3 +1849,11 @@ The same far-field terrain geometry now lights with shared, smoothly interpolate
 ```sh
 node demos/infinite-frontier/capture-crown-smooth-horizon.mjs LOCAL_REVIEW_URL OUTPUT_DIR
 ```
+
+## One session from rim to water and back
+
+Native keyboard verification on the Glasscoil build at 2017236c3690e5fcb6ef6404513b893b52c594f9 walked the rim, flew 1,812.87 m, landed on the real shelf, swam the lake shallows, and returned to walking. All modes ran in the same loaded world with no JavaScript or WebGL errors. The runnable review records each phase and the expedition completion.
+
+```sh
+node demos/infinite-frontier/capture-glasscoil-complete-session.mjs LOCAL_REVIEW_URL OUTPUT_DIR
+```
