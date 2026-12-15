@@ -1381,3 +1381,11 @@ The skiff draws a tapered moving wake when under way. The two foam arms use the 
 ```sh
 node demos/infinite-frontier/capture-saltglass-skiff-wake.mjs LOCAL_REVIEW_URL OUTPUT_DIR
 ```
+
+## East Spit dune palms
+
+Five groups of bent fan palms define the coast near the beacon. Each trunk is rooted in native ground and every path from the skiff landing remains open.
+
+```sh
+node demos/infinite-frontier/capture-saltglass-dune-palms.mjs LOCAL_REVIEW_URL OUTPUT_DIR
+```
