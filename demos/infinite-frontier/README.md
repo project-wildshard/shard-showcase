@@ -2745,3 +2745,11 @@ Low, undercut folds stand beside the Copper Rim path, with angled bedding, dark 
 ```sh
 node demos/infinite-frontier/capture-nacre-stavehaven-air-survey-native.mjs LOCAL_REVIEW_URL OUTPUT_DIR
 ```
+
+### Stavehaven: the working shore
+
+A repair shed, net loft, store and smokehouse face the first turn on the inland trail. The timber is weathered, rooftops are individually lapped and the drying racks are open. Building collision stays outside the walkable trail.
+
+```sh
+node demos/infinite-frontier/capture-nacre-stavehaven-fishery-native.mjs LOCAL_REVIEW_URL OUTPUT_DIR
+```
