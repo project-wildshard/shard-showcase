@@ -1,3 +1,5 @@
+import {thunderglassZone,thunderWalkEntry,THUNDER_MARK} from './thunderglass-basin-field.mjs';
+import {coatThunderglass} from './thunderglass-basin-material.mjs';
 import {buildChalkWayhouse,chalkWayhouseNear,chalkWayhouseFloor,chalkWayhouseClear,chalkWayhouseEntry} from './emberbraid-chalk-wayhouse.mjs';
 import {buildGypsumScrub,gypsumScrubBand} from './emberbraid-gypsum-scrub.mjs';
 import {gypsumRouteSeat,gypsumSouth,gypsumCrownsReviewEntry} from './emberbraid-fan-field.mjs';
@@ -11,7 +13,7 @@ import {buildEmberSluiceGauge} from './emberbraid-sluice-gauge.mjs';
 import {gaugeApproachEntry,gaugeNear,gaugeCanRead,gaugeClear,EMBER_GAUGE_RECORDED} from './emberbraid-gauge-field.mjs';
 import {emberBankLifeNear,buildEmberBraidBankLife,setEmberBankWind} from './emberbraid-banklife.mjs';
 import {coatEmberFan,emberFanWater} from './emberbraid-fan-material.mjs';
-import {emberBraidZone,emberRimEntry,emberDescentEntry,emberSaffronEntry,emberTowEntry,emberWillowVistaEntry,emberQuarryScoutEntry,emberQuarryFlightEntry} from './emberbraid-fan-field.mjs';
+import {EMBER_CHALK_MARK,emberBraidZone,emberRimEntry,emberDescentEntry,emberSaffronEntry,emberTowEntry,emberWillowVistaEntry,emberQuarryScoutEntry,emberQuarryFlightEntry} from './emberbraid-fan-field.mjs';
 import {staveTwilight} from './nacre-stavehaven-light-field.mjs';
 import {staveFisheryNear,buildStaveFishery} from './nacre-stavehaven-fishery.mjs';
 import {staveStrataNear,buildStaveStrata} from './nacre-stavehaven-strata.mjs';
@@ -301,6 +303,7 @@ const wayfarer=createWayfarerArches();liveWorld.add(wayfarer.mesh);
 const outpost=createBridgewatchOutpost();liveWorld.add(outpost.root);
 let blackglassSignal;
 const horizonField=makeFrontierHorizon();liveWorld.add(horizonField.root);
+const chalkToThunderFlight=()=>{const a=EMBER_CHALK_MARK,b=THUNDER_MARK;return {...a,yaw:Math.atan2(b.x-a.x,b.z-a.z),pitch:-.04};};
 const gypsumSaddleReviewEntry=(s=gypsumSouth-9)=>{const a=gypsumRouteSeat(s),b=gypsumRouteSeat(s+33);return {...a,yaw:Math.atan2(b.x-a.x,b.z-a.z),pitch:-.04};};
 let chalkWayhouse,gypsumScrub,chalkWindow,emberHoist,emberTalus,emberRustspan,emberGauge,emberBankLife,staveFishery,staveStrata,nacreOuterHarp,ridgeRest,nacreRoadTravellers,nacreFairwayBuoys,nacreCoastSkiff,nacreLanding,nacreSaltMarket,tarnSurveyor,morrowTrailRocks,headwaterTrail,morrowTarn,fallbank,morrowMist,morrowFalls,morrowBridge,nacreGannets,nacreLantern,veilClimb,nacreGrotto,veilArch,skiff,pier,rookery,astrarium,cairnWatch,reedFlock,iceCave,highfoldStorm,coralGarden,springCourt,oryxHerd,surveyor,threadbridge,rainwoodMarks,skyReach,thermalGully,fieldSite,caravan,siltWheel,cypressGrove,canopyWalk,migration,marketExchange,roadMarkers,packTrain,marketBotany,russetCliffTrail,russetSurveyCourt,stillreedCauseway,stillreedVegetation,stillreedBirds,stillreedSignalTower,cinderPrisms,cinderTrail,cinderVapour,cinderFaultArch,cinderKilnQuarter,skyrimeSeracs,skyrimeTrail,skyrimeFlurries,skyrimeRefuge,skyrimeFirGrove,stillreedBank,ivoryRim,ivoryRimProgress,ivoryObservatory,saltglassPier,saltglassLanding,saltglassBoat,saltglassMangrove,eastSpitBeacon,saltglassDunePalms,saltglassAnchoredCutter,eastSpitArcades,fernreachWhitewater,fernreachCedarBanks,fernreachStonebridge,fernreachSedges,fernreachClimb,glassCoilOrganCliffs,cinderway,arcWindGate,ashwindStation,saddlePlants,arcSurveySill,glassShoreBeacons,glassReedBanks,crownRimTrail,crownFaultOrgan,crownFescue,crownSteamField,cloudrootCanopy,cloudStonebrook,cloudBridge,cloudFernBanks,cloudMill,cloudPostRoad,cloudSedge,cloudFallsWay,cloudFallstone,kestrelRunnel,kestrelJunipers,kestrelWaystone,kestrelTalus,kestrelRoad,opalLakes,opalSinter,opalRimPath,opalSpillways,opalGauges,opalCypress,opalPier,opalIbises,opalPunt,opalReedBeds;
 let takingSurvey=false,stillreedRelaySaved=false;
@@ -363,6 +366,7 @@ coatSaltglassSand(material);
 coatSkyrimeTrough(material);
 coatStillreedFloodplain(material);
 const setCliffPath=coatCliffPath(material);
+coatThunderglass(material);
 horizonField.detailWith(material,offset);
 const frost=new T.Color('#b5c0bd'),ochre=new T.Color('#a26e44'),moss=new T.Color('#3d694d');
 const macroTones=[['#737857','#575b62','#b8cad1'],['#bd8d50','#b1734c','#cca17c'],['#466346','#527556','#809379'],['#605c4d','#535056','#89817c']].map(a=>a.map(p=>new T.Color(p)));
@@ -627,7 +631,9 @@ const expeditions={
  'emberbraid-gypsum-crowns':mode==='emberbraid-gypsum-crowns'?gypsumCrownsReviewEntry():null,
  'emberbraid-gypsum-north-review':mode==='emberbraid-gypsum-north-review'?gypsumSaddleReviewEntry(7590):null,
  'emberbraid-gypsum-saddle':mode==='emberbraid-gypsum-saddle'?gypsumSaddleReviewEntry():null,
+ 'thunderglass-lip':mode==='thunderglass-lip'?thunderWalkEntry():null,
  'emberbraid-chalk-wayhouse':mode==='emberbraid-chalk-wayhouse'?chalkWayhouseEntry():null,
+ 'emberbraid-chalk-flight':mode==='emberbraid-chalk-flight'?chalkToThunderFlight():null,
  'emberbraid-chalk-window':mode==='emberbraid-chalk-window'?chalkWindowReviewEntry():null,
  'emberbraid-quarry-flight':mode==='emberbraid-quarry-flight'?emberQuarryFlightEntry():null,
  'emberbraid-quarry-scout':mode==='emberbraid-quarry-scout'?emberQuarryScoutEntry():null,
@@ -1445,6 +1451,18 @@ function stream(force=false){
   scene.fog.density=scene.fog.density*(1.-outerCopper)+.000211*outerCopper;
   water.material.uniforms.waterSun.value.lerp(light.normalize(),outerCopper);
  }
+ const thunderLight=thunderglassZone(state.x,state.z);
+ if(thunderLight>.001&&!(blueHour&&!legacyWeather)){
+  const beam=sun.position.clone().sub(sun.target.position).lerp(new T.Vector3(-304,146,190),thunderLight*.97);
+  sun.position.copy(sun.target.position).add(beam);
+  sun.color.lerp(new T.Color('#fbdda9'),thunderLight*.94);
+  sun.intensity+=.54*thunderLight;
+  skyFill.color.lerp(new T.Color('#9ab6d9'),thunderLight*.95);
+  skyFill.groundColor.lerp(new T.Color('#525a58'),thunderLight*.88);
+  skyFill.intensity*=1-.16*thunderLight;
+  scene.fog.density=scene.fog.density*(1.-thunderLight)+.000184*thunderLight;
+  water.material.uniforms.waterSun.value.lerp(beam.normalize(),thunderLight);
+ }
  const ember=emberBraidZone(state.x,state.z);
  if(ember>.001&&!(blueHour&&!legacyWeather)){
   const beam=sun.position.clone().sub(sun.target.position).lerp(new T.Vector3(264,156,265),ember*.97);
@@ -1475,7 +1493,7 @@ function stream(force=false){
  if(!legacyWeather){
   weatherDirection.copy(sun.position).sub(sun.target.position);
   const r=skyRange<1350&&state.y>192?'Skyshard Reach':skyrimeStrength(state.x,state.z)>.62?'Highfold Peaks':climate(state.x,state.z).name;
-  const palette=weatherFor(r,{coast:coastal>.32,lateCoast,oasis:oasis>.32,fold:foldRange<860,rift:rift>.2,fen:fen>.2,desert:windRange<840,blueHour,russet:russet>.57,fenbreak:afterRain>.36,ashlight:ashLight>.48,dolomite:ivoryLight>.51,windward:saltglassLight>.53,fernbreak:fernBlend>.49&&renderURL.get('fern-sky')!=='plain',glassrise:glassSky>.49,ashwind:arcLook>.56,cloudroot:cloudVeil>.41,kestrelDawn:kestrelDawn>.38,opalSun:opalSun>.40,veilbreak:veilSun>.43,nacre:nacreSea>.43,outerCopper,ember:ember>.45,morrow:pineWeather>.43});
+  const palette=weatherFor(r,{coast:coastal>.32,lateCoast,oasis:oasis>.32,fold:foldRange<860,rift:rift>.2,fen:fen>.2,desert:windRange<840,blueHour,russet:russet>.57,fenbreak:afterRain>.36,ashlight:ashLight>.48,dolomite:ivoryLight>.51,windward:saltglassLight>.53,fernbreak:fernBlend>.49&&renderURL.get('fern-sky')!=='plain',glassrise:glassSky>.49,ashwind:arcLook>.56,cloudroot:cloudVeil>.41,kestrelDawn:kestrelDawn>.38,opalSun:opalSun>.40,veilbreak:veilSun>.43,nacre:nacreSea>.43,outerCopper,ember:ember>.45,thunderglass:thunderLight>.45,morrow:pineWeather>.43});
   weatherSky.setLook(palette,weatherDirection);
  }
  renderer.shadowMap.needsUpdate=true;
@@ -2194,6 +2212,7 @@ function worldPlaceName(x,z){
  if(Math.hypot(p.u,p.v)<3600)return 'Glasscoil Caldera';
  if(morrowZone(x,z)>.43)return 'Morrowpine Basin';
  if(nacreZone(x,z)>.46)return 'Nacre Sound';
+ if(thunderglassZone(x,z)>.45)return 'Thunderglass Basin';
  if(emberBraidZone(x,z)>.48)return 'Emberbraid Fan';
  if(veilZone(x,z)>.44)return 'Veilbreak Escarpment';
  if(opalZone(x,z)>.47)return 'Opal Terraces';

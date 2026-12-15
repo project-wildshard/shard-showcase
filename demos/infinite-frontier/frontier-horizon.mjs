@@ -1,3 +1,4 @@
+import {thunderglassZone} from './thunderglass-basin-field.mjs';
 import {EMBERBRAID,emberBraidZone,emberLocal,emberAxis} from './emberbraid-fan-field.mjs';
 import {NACRE,nacreZone} from './nacre-sound-field.mjs';
 import {isKestrelGates,kestrelSeat} from './kestrel-gates.mjs';
@@ -100,6 +101,8 @@ function farSurface(x,z){
      .lerp(emberSalt,(1-fade(184,660,e0))*.52);
   c.lerp(russet,ember*.98);
  }
+ const thunder=thunderglassZone(a,b);
+ if(thunder>.008)c.lerp(new T.Color('#82846b').lerp(new T.Color('#59666d'),fade(83,339,h.y)).lerp(new T.Color('#a4b1ad'),fade(264,427,h.y)*.71),thunder*.95);
  if(h.y<WATER+1.2)c.lerp(sea,1.-fade(WATER-.4,WATER+1.2,h.y));
  q={y:Math.max(WATER+.038,h.y),bed:h.y,c};
  if(horizonCache.size>=44000)horizonCache.delete(horizonCache.keys().next().value);
@@ -124,7 +127,7 @@ function emberNearCutMaterial(ground){
  return m;
 }
 export function makeFrontierHorizon(){
- const root=new T.Group();root.name='Sparse same-field frontier horizon';let mesh,current='',groundMat=null,emberGroundMat=null,glassMode=false,crownMode=false,cloudMode=false,kestrelMode=false,nacreMode=false,emberMode=false;
+ const root=new T.Group();root.name='Sparse same-field frontier horizon';let mesh,current='',groundMat=null,emberGroundMat=null,glassMode=false,crownMode=false,cloudMode=false,kestrelMode=false,nacreMode=false,emberMode=false,thunderMode=false;
  return {root,detailWith(m,origin){groundMat=m;if(emberGroundMat)emberGroundMat.dispose();emberGroundMat=null;if(origin)emberHorizonOrigin.value=origin;},update(cx,cz,enabled,mist){
   root.visible=enabled;
   if(mat.userData.uniforms)mat.userData.uniforms.horizonMist.value.copy(mist);
@@ -136,7 +139,8 @@ export function makeFrontierHorizon(){
   kestrelMode=!!groundMat&&Math.hypot((cx+.5)*TILE-kestrelCentre.x,(cz+.5)*TILE-kestrelCentre.z)<4640;
   nacreMode=!!groundMat&&nacreZone((cx+.5)*TILE,(cz+.5)*TILE)>.48;
   emberMode=!!groundMat&&emberBraidZone((cx+.5)*TILE,(cz+.5)*TILE)>.48;
-  const detail=glassMode||crownMode||cloudMode||kestrelMode||nacreMode||emberMode;
+  thunderMode=!!groundMat&&thunderglassZone((cx+.5)*TILE,(cz+.5)*TILE)>.37;
+  const detail=glassMode||crownMode||cloudMode||kestrelMode||nacreMode||emberMode||thunderMode;
   const levels=detail?wide:radii,count=detail?352:cuts,inner=count*4;
   const P=[],C=[],I=[],nearEnd=emberMode?10:15;let split=0;
   for(let ri=0;ri<levels.length;ri++)for(let j=0;j<(ri===0?inner:count);j++){
@@ -146,6 +150,7 @@ export function makeFrontierHorizon(){
     (cloudMode&&Math.hypot(p.x-cloudCentre.x,p.z-cloudCentre.z)<7350)||
     (kestrelMode&&Math.hypot(p.x-kestrelCentre.x,p.z-kestrelCentre.z)<7120)||
     (nacreMode&&Math.hypot(p.x-NACRE.x,p.z-NACRE.z)<11200)||
+    (thunderMode&&thunderglassZone(p.x,p.z)>.01)||
     (emberMode&&emberBraidZone(p.x,p.z)>.012&&Math.hypot(p.x-(cx+.5)*TILE,p.z-(cz+.5)*TILE)<11800);
    // The enhanced perimeter has exactly two samples per far-grid
    // interval. Use the actual streamed triangles at both samples, not a
@@ -173,5 +178,5 @@ export function makeFrontierHorizon(){
   if(mesh){root.remove(mesh);mesh.geometry.dispose();}
   if(emberMode&&!emberGroundMat)emberGroundMat=emberNearCutMaterial(groundMat);
   mesh=new T.Mesh(g,detail?[emberMode?emberGroundMat:groundMat,mat]:mat);mesh.receiveShadow=detail;root.add(mesh);
- },receipt(){return {visible:root.visible&&!!mesh,outerRadius:radii.at(-1),triangles:mesh?mesh.geometry.index.count/3:0,retainedHeightSamples:horizonCache.size,calderaDetail:glassMode,crownDetail:crownMode,cloudDetail:cloudMode,kestrelDetail:kestrelMode,nacreDetail:nacreMode,emberDetail:emberMode,emberAnalyticChannels:emberMode,emberNearAnalyticChannels:emberMode&&!!emberGroundMat};}};
+ },receipt(){return {visible:root.visible&&!!mesh,outerRadius:radii.at(-1),triangles:mesh?mesh.geometry.index.count/3:0,retainedHeightSamples:horizonCache.size,calderaDetail:glassMode,crownDetail:crownMode,cloudDetail:cloudMode,kestrelDetail:kestrelMode,nacreDetail:nacreMode,emberDetail:emberMode,emberAnalyticChannels:emberMode,emberNearAnalyticChannels:emberMode&&!!emberGroundMat,thunderDetail:thunderMode};}};
 }

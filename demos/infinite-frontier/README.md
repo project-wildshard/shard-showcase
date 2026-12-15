@@ -2929,3 +2929,11 @@ A roofed shelter marks the arrival on the chalk bench. Enter by the shallow timb
 ```sh
 node demos/infinite-frontier/capture-emberbraid-chalk-wayhouse-native.mjs LOCAL_REVIEW_URL OUTPUT_DIR
 ```
+
+### Thunderglass Basin
+
+Beyond Chalk Reach, a long Atlas-guided flight crosses into new slate country. Follow the graded Slate Lip above a dry basin, under linked weathered ridges and mineral seams. The coarse horizon uses the same height field all the way out.
+
+```sh
+node demos/infinite-frontier/capture-thunderglass-basin-native.mjs LOCAL_REVIEW_URL OUTPUT_DIR
+```
