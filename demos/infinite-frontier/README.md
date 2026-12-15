@@ -2137,3 +2137,11 @@ The Opal slopes and lakes have a regional sun, cool horizon and directional wate
 ```sh
 node demos/infinite-frontier/capture-opal-chalk-vista.mjs LOCAL_REVIEW_URL OUTPUT_DIR
 ```
+
+## Slipstone Falls
+
+Six connected whitewater channels follow carved outlets down the 137-m stepped watershed. Outside these intentional notches the seven pool lips stay intact. The new Atlas marker points to the real cascading cut.
+
+```sh
+node demos/infinite-frontier/capture-opal-spillways.mjs LOCAL_REVIEW_URL OUTPUT_DIR
+```

@@ -36,6 +36,36 @@ export function opalBasinRadius(b,s,t){
  const a=Math.atan2(v,u),lim=gate(b,a).scale;
  return Math.hypot(u,v)/(lobe(a,b.d)*lim);
 }
+function angleTo(b,q){
+ const dx=q.s-b.s,dz=q.t-b.t;
+ return Math.atan2((-b.si*dx+b.co*dz)/b.b,(b.co*dx+b.si*dz)/b.a);
+}
+export const opalSpillways=opalBasins.slice(0,-1).map((b,i)=>{
+ const q=opalBasins[i+1],a=opalBasinOffset(b,angleTo(b,q),.954),z=opalBasinOffset(q,angleTo(q,b),.954);
+ return {i,a,z,dx:z[0]-a[0],dz:z[1]-a[1],span:Math.hypot(z[0]-a[0],z[1]-a[1]),low:b.y,high:q.y};
+});
+export function opalSpillPoint(ch,t,lateral=0){
+ t=Math.max(0,Math.min(1,t));const v=lateral+8.5*Math.sin(t*Math.PI)*(ch.i%2?1:-1);
+ const s=ch.a[0]+ch.dx*t-ch.dz*v/ch.span,z=ch.a[1]+ch.dz*t+ch.dx*v/ch.span;
+ const level=ch.low+(ch.high-ch.low)*(.22*sm(0,.36,t)+.61*sm(.28,.78,t)+.17*sm(.67,1,t));
+ return {s,t:z,...opalSeat(s,z),level};
+}
+function opalSpillBed(s,t,bed){
+ for(const ch of opalSpillways){
+  if(Math.abs(s-(ch.a[0]+ch.z[0])*.5)>ch.span*.84||Math.abs(t-(ch.a[1]+ch.z[1])*.5)>ch.span*.84)continue;
+  const local=((s-ch.a[0])*ch.dx+(t-ch.a[1])*ch.dz)/(ch.span*ch.span);
+  if(local<-.12||local>1.12)continue;
+  const seat=opalSpillPoint(ch,local),off=Math.hypot(s-seat.s,t-seat.t);
+  const w=(1-sm(6.6,19.4,off))*sm(-.12,.063,local)*(1-sm(.951,1.12,local));
+  if(w>.001)bed=bed+(seat.level-.92+.34*sm(0,9,off)-bed)*w;
+ }
+ return bed;
+}
+export const OPAL_SPILL_MARK={id:'opal-chalk-spillway',name:'Opal · Slipstone Falls',...opalSpillPoint(opalSpillways[1],.44,-36)};
+export function opalSpillEntry(){
+ const a=OPAL_SPILL_MARK,b=opalSpillPoint(opalSpillways[1],.66,-5);
+ return {...a,yaw:Math.atan2(b.x-a.x,b.z-a.z),pitch:-.10};
+}
 export function opalField(x,z,original,N){
  if(Math.abs(x-O.x)>5500||Math.abs(z-O.z)>4890)return original;
  const {s,t}=opalLocal(x,z),a=Math.abs(s),d=Math.abs(t);
@@ -57,7 +87,7 @@ export function opalField(x,z,original,N){
   const w=mask**4;raw+=w*walls;sum+=w;blend=Math.max(blend,mask);
  }
  const cut=sum>0?h+(raw/sum-h)*blend:h;
- return original+(cut-original)*weight;
+ return original+(opalSpillBed(s,t,cut)-original)*weight;
 }
 export function opalZone(x,z){
  if(Math.abs(x-O.x)>5400||Math.abs(z-O.z)>4500)return 0;
