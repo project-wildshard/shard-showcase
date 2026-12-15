@@ -1,3 +1,4 @@
+import {FROST_SHORE_GLSL} from './frostglass-bathymetry.mjs';
 import {FROSTGLASS,frostglassZone} from './frostglass-inlet-field.mjs';
 const f=n=>n.toFixed(7);
 export function frostglassMirrorAt(x,z,y,water,swimming){
@@ -58,6 +59,7 @@ export const frostglassWaterLight=`
      water=mix(base,haze,f0*.52)+vec3(.85,.692,.461)*lobe;
      frostRoughness=.025+.035*medium*abs(cos(p1))+.014*fine*(.6+.4*cos(p2));
     }
+    ${FROST_SHORE_GLSL}
     rgb=mix(rgb,water,frostWaterMask);
    }
   }

@@ -1,0 +1,11 @@
+import assert from 'node:assert/strict';
+import {encodeFrostDepth,decodeFrostDepth,makeFrostSoundings,FROST_SOUNDINGS,frostHeightDepth} from './frostglass-bathymetry.mjs';
+import {frostglassSeat} from './frostglass-inlet-field.mjs';
+for(const d of [-12,-2,0,1,5,17,66])assert(Math.abs(decodeFrostDepth(encodeFrostDepth(d))-d)<.16);
+assert.equal(decodeFrostDepth(encodeFrostDepth(-220)),-12);
+const g=makeFrostSoundings();assert.equal(g.count(),0);assert.equal(g.fill(),false);assert.equal(g.count(),3);
+const {s,v,w,d,n}=FROST_SOUNDINGS,p=frostglassSeat(s+(.5)*w/n,v+(.5)*d/n);
+assert.equal(g.texture.image.data[0],encodeFrostDepth(frostHeightDepth(p.x,p.z)));
+assert(g.fill(n)&&g.count()===n);
+assert(new Set(g.texture.image.data).size>80);assert(g.texture.image.data.includes(0));
+g.dispose();console.log('160 × 160 soundings from actual ground; shoal depths, saturation and incremental upload passed.');

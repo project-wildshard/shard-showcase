@@ -3241,3 +3241,11 @@ A deep, oblique geological split separates the broad outer shelf from its higher
 ```sh
 node demos/infinite-frontier/capture-frostglass-basalt-rift-native.mjs LOCAL_REVIEW_URL OUTPUT_DIR
 ```
+
+### Frostglass: bands of shoal water and wash
+
+The harbor water samples a 160-by-160 bathymetry map computed from its existing terrain. Real submerged shelf depth drives pale wash, green shallows and softened local reflections; frost-wash=off isolates the change.
+
+```sh
+node demos/infinite-frontier/capture-frostglass-shoal-tide-native.mjs LOCAL_REVIEW_URL OUTPUT_DIR
+```
