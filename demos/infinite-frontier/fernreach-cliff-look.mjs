@@ -17,7 +17,15 @@ export function coatFernreachCliffs(m){
     float strata=.5+.5*sin(p.y*.29+4.1*lsN(q*.019+3.));
     vec3 moss=mix(vec3(.056,.098,.057),vec3(.188,.263,.121),soil*.79+drip*.13);
     vec3 shale=mix(vec3(.083,.101,.105),vec3(.288,.284,.250),drip*.49+strata*.41);
-    vec3 rock=mix(moss,shale,steep*(1.-.27*drip));
+    float c=142.*sin(q.y/438.+.4)+83.*sin(q.y/692.-1.1)+27.*sin(q.y/179.);
+    float d=abs(q.x-c);
+    float wet=(1.-smoothstep(15.,79.,d))*(.36+.44*drip);
+    float tess=fBm(q*.107+19.)*.65+lsN(q*.359+30.)*.35;
+    float streak=.5+.5*sin(q.x*.32+q.y*.11-p.y*.49+2.5*lsN(q*.083));
+    moss=mix(moss,moss*vec3(.66,.76,.84),wet);
+    moss*=.87+.30*tess;
+    shale*=.78+.32*tess+.17*streak;
+    vec3 rock=mix(moss,shale,steep*(1.-.22*drip));
     diffuseColor.rgb=mix(diffuseColor.rgb,rock,region*.90);
     roughnessFactor=mix(roughnessFactor,.91-.10*steep*drip,region*.88);
    }

@@ -1525,3 +1525,11 @@ The bridge’s west bank now links to the upper watershed with a graded 1.52 km 
 ```sh
 node demos/infinite-frontier/capture-fernreach-west-climb.mjs LOCAL_REVIEW_URL OUTPUT_DIR
 ```
+
+## Fernreach sunlight after rain
+
+A local cool sky and warm diagonal sunlight pull apart the valley slopes. Wet ground around the creek is separate from dry exposed shale, with scale-dependent surface breakup. Weather in the previous regions is unchanged.
+
+```sh
+node demos/infinite-frontier/capture-fernreach-sunbreak.mjs LOCAL_REVIEW_URL OUTPUT_DIR
+```

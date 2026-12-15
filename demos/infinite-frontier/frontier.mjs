@@ -4,7 +4,7 @@ import {buildFernreachSedgeFringe} from './fernreach-sedge-fringe.mjs';
 import {fernBridgeEntry,fernBridgeRoute,fernBridgeLocal,fernBridgeDeck,fernBridgeFloor,fernBridgeAllows,buildFernreachStonebridge} from './fernreach-stonebridge.mjs';
 import {buildFernreachCedarBanks,fernCedarClear} from './fernreach-broadfan-cedars.mjs';
 import {buildFernreachWhitewater} from './fernreach-whitewater.mjs';
-import {FERNREACH,fernreachEntry,fernSeat,fernValleyCentre} from './fernreach-fall-line.mjs';
+import {FERNREACH,fernLocal,fernreachEntry,fernSeat,fernValleyCentre} from './fernreach-fall-line.mjs';
 import {coatFernreachCliffs} from './fernreach-cliff-look.mjs';
 import {saltglassArcadesAllow,buildEastSpitArcades} from './saltglass-east-arcades.mjs';
 import {saltglassCutter,saltglassCutterClear,buildSaltglassAnchorageCutter} from './saltglass-anchorage-cutter.mjs';
@@ -866,13 +866,27 @@ function stream(force=false){
   scene.fog.density=.00055-.00017*saltglassLight;
   water.material.uniforms.waterSun.value.lerp(dir.normalize(),saltglassLight);
  }
+ const fernEye=fernLocal(state.x,state.z);
+ const fernLight=Math.max(0,1-Math.max(Math.abs(fernEye.u)/3150,Math.abs(fernEye.v)/3320));
+ const fernBlend=clip(fernLight*2.45,0,1);
+ if(fernBlend>.002&&!(blueHour&&!legacyWeather)&&renderURL.get('fern-sky')!=='plain'){
+  const d=sun.position.clone().sub(sun.target.position).lerp(new T.Vector3(-143,232,339),fernBlend);
+  sun.position.copy(sun.target.position).add(d);
+  sun.color.lerp(new T.Color('#ffe1ac'),fernBlend*.95);
+  sun.intensity+=.31*fernBlend;
+  skyFill.color.lerp(new T.Color('#6d9fc9'),fernBlend*.75);
+  skyFill.groundColor.lerp(new T.Color('#647b64'),fernBlend*.80);
+  skyFill.intensity-=.35*fernBlend;
+  scene.fog.density=.00065+fernBlend*.00015;
+  water.material.uniforms.waterSun.value.lerp(d.normalize(),fernBlend);
+ }
  sun.shadow.bias=-.00024-ivoryLight*.00031;
  sun.shadow.normalBias=(canFollowShadow(state.x,state.z)?.12:.26)+ivoryLight*.18;
  centerOuterShadow(true);
  if(!legacyWeather){
   weatherDirection.copy(sun.position).sub(sun.target.position);
   const r=skyRange<1350&&state.y>192?'Skyshard Reach':skyrimeStrength(state.x,state.z)>.62?'Highfold Peaks':climate(state.x,state.z).name;
-  const palette=weatherFor(r,{coast:coastal>.32,lateCoast,oasis:oasis>.32,fold:foldRange<860,rift:rift>.2,fen:fen>.2,desert:windRange<840,blueHour,russet:russet>.57,fenbreak:afterRain>.36,ashlight:ashLight>.48,dolomite:ivoryLight>.51,windward:saltglassLight>.53});
+  const palette=weatherFor(r,{coast:coastal>.32,lateCoast,oasis:oasis>.32,fold:foldRange<860,rift:rift>.2,fen:fen>.2,desert:windRange<840,blueHour,russet:russet>.57,fenbreak:afterRain>.36,ashlight:ashLight>.48,dolomite:ivoryLight>.51,windward:saltglassLight>.53,fernbreak:fernBlend>.49&&renderURL.get('fern-sky')!=='plain'});
   weatherSky.setLook(palette,weatherDirection);
  }
  renderer.shadowMap.needsUpdate=true;
