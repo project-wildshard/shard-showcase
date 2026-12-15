@@ -1793,3 +1793,11 @@ A 1.4 km survey footpath ties the broken shoulder to the open overlook. Quarried
 ```sh
 node demos/infinite-frontier/capture-crown-rim-trail.mjs LOCAL_REVIEW_URL OUTPUT_DIR
 ```
+
+## Fault organs
+
+Ten groups of tapered, jointed columns trace the broken edge of an older lava flow. Individual footprints block movement, and the mapped footpath stays clear.
+
+```sh
+node demos/infinite-frontier/capture-native-local-w876.mjs LOCAL_REVIEW_URL OUTPUT_DIR
+```
