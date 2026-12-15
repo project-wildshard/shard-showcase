@@ -2065,3 +2065,11 @@ A rooted side-band of irregular slate splinters follows the actual banks. Rock s
 ```sh
 node demos/infinite-frontier/capture-kestrel-talus.mjs LOCAL_REVIEW_URL OUTPUT_DIR
 ```
+
+## The East Gate road
+
+A ground-level road leaves the Mile Arch register and follows the opposite stream bank to an Atlas-marked eastern pass. Its thirty rooted stakes and worn track use the actual height field; rocks and juniper trunks stay back from the road. The native entry review verifies the first walking section, not a full end-to-end hike.
+
+```sh
+node demos/infinite-frontier/capture-kestrel-east-road.mjs LOCAL_REVIEW_URL OUTPUT_DIR
+```

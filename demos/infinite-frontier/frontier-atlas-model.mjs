@@ -1,3 +1,4 @@
+import {KESTREL_EAST_GATE} from './kestrel-road-field.mjs';
 import {KESTREL_WAYSTONE} from './kestrel-waystone.mjs';
 import {KESTREL_LANDMARK,KESTREL_RIM} from './kestrel-gates.mjs';
 import {cloudBrookLandmark,cloudFallLandmark,cloudMillLandmark,cloudRootLandmark,cloudRootVistaLandmark} from './cloudroot-vale.mjs';
@@ -40,6 +41,7 @@ export const landmarks=[
  ...continentalLandmarks,
  KESTREL_RIM,
  KESTREL_WAYSTONE,
+ KESTREL_EAST_GATE,
  ...arcRoadLandmarks,
  sillMapPin,
  crownLandmark,

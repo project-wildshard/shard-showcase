@@ -1,3 +1,4 @@
+import {kestrelRoadSideDistance} from './kestrel-road-field.mjs';
 // Wind-cropped, rooted juniper grows on gravel banks and fractured shoulders.
 // The close boughs keep their own forks and needles without building every
 // needle in the resident valley.
@@ -19,7 +20,7 @@ export function kestrelJuniperSites(){
    const n=g*113+i,s=start+418*H(n,11),side=i%2?-1:1;
    const d=side*(19+170*H(n,2)**1.4+33*Math.sin(s*.014+side)**2);
    const grove=.54+.37*Math.sin(s*.11+side*4.11)*Math.sin(d*.15+side*.8);
-   if(H(n,1)>grove||Math.abs(d)<23||Math.abs(s+1110)<48&&Math.abs(d-28)<17)continue;
+   if(H(n,1)>grove||kestrelRoadSideDistance(s,kestrelCenter(s)+d)<3.1||Math.abs(d)<23||Math.abs(s+1110)<48&&Math.abs(d-28)<17)continue;
    const q=world(s,d),y=groundAtWalk(q.x,q.z);
    const grade=Math.hypot(y-groundAtWalk(q.x+1,q.z),y-groundAtWalk(q.x,q.z+1));
    if(grade>.47||y<52||y>480)continue;

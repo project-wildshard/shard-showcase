@@ -1,3 +1,4 @@
+import {kestrelRoadSideDistance} from './kestrel-road-field.mjs';
 // Rooted scree from the local slate banks. Continuous fractured rocks
 // use four shared contours; barren valley colours are no longer the only
 // cue for distance from the path to the large cliff faces.
@@ -15,7 +16,7 @@ export function kestrelTalusSites(){
   for(let j=0;j<173;j++){
    const n=k*179+j,s=s0+H(n,9)*STEP,side=j%2?-1:1;
    const d=side*(24+188*H(n,5)**1.4+9*Math.sin(s*.057));
-   if(Math.abs(d)<24||Math.abs(s+1110)<52&&Math.abs(d-28)<20||H(n,8)>.56+.31*Math.sin(s*.18+d*.10))continue;
+   if(Math.abs(d)<24||kestrelRoadSideDistance(s,kestrelCenter(s)+d)<5.7||Math.abs(s+1110)<52&&Math.abs(d-28)<20||H(n,8)>.56+.31*Math.sin(s*.18+d*.10))continue;
    const q=from(s,d),y=groundAtWalk(q.x,q.z),dx=groundAtWalk(q.x+1,q.z)-y,dz=groundAtWalk(q.x,q.z+1)-y;
    if(Math.hypot(dx,dz)>1.42||y<55||y>540)continue;
    const margin=Math.max(0,Math.min(1,(Math.abs(d)-31)/100));
