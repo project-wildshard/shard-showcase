@@ -1,6 +1,7 @@
 // A sheltered, eastward valley beyond Crown. Rendering, Atlas and player
 // footing use the same continuous U/V field and the same taper at the edge.
 import {glassCoilSeat} from './glasscoil-caldera.mjs';
+export const CLOUDFALL={s:1986,drop:31.8};
 export const CLOUDROOT={u:54540,v:17780,yaw:-.19,halfLength:4700,halfWidth:4020};
 const C=Math.cos(CLOUDROOT.yaw),S=Math.sin(CLOUDROOT.yaw);
 const clamp=x=>Math.max(0,Math.min(1,x));
@@ -25,7 +26,10 @@ export function cloudRootProfile(u,v,original,N){
  const benches=sm(155,380,Math.abs(off))*(1-sm(590,890,Math.abs(off)));
  const base=177+.038*s+grain*21+hills*19;
  const brook=(1-sm(3200,3960,Math.abs(s)))*(1-sm(3.,24.,Math.abs(off)))*5.45;
- const profile=base+face*broad*(157+99*hills+34*ashBands)+benches*(18+22*grain)-brook;
+ const head=CLOUDFALL.s+(.23*off+2.6*Math.sin(off*.13))*sm(14,46,Math.abs(off));
+ const shelf=(17.7*sm(head-6,head+14,s)+14.1*sm(head+41,head+57,s))*(1-sm(2310,3820,s))*(1-sm(100,343,Math.abs(off)));
+ const scour=4.8*Math.exp(-((s-head+45)**2)/1410)*(1-sm(10,73,Math.abs(off)));
+ const profile=base+face*broad*(157+99*hills+34*ashBands)+benches*(18+22*grain)-brook+shelf-scour;
  return original+(profile-original)*weight;
 }
 export function isCloudRootVale(u,v){
@@ -47,4 +51,45 @@ export function cloudRootShelter(u,v){
  if(Math.abs(u-CLOUDROOT.u)>5400||Math.abs(v-CLOUDROOT.v)>4720)return 0;
  const a=cloudRootLocal(u,v),d=Math.abs(a.t-cloudRootBed(a.s));
  return (1-sm(3190,4720,Math.abs(a.s)))*(1-sm(2130,3940,d));
+}
+export const cloudRootVistaLandmark={id:'cloudroot-high-shoulder',name:'Cloudroot · High Shoulder',...cloudRootSeat(-680,cloudRootBed(-680)+1640)};
+export function cloudRootVista(){
+ const a=cloudRootVistaLandmark,b=cloudRootSeat(190,cloudRootBed(190));
+ return {...a,yaw:Math.atan2(b.x-a.x,b.z-a.z),pitch:-.162};
+}
+export function cloudRootBrookSound(u,v){
+ const p=cloudRootLocal(u,v),d=Math.abs(p.t-cloudRootBed(p.s));
+ const range=(1-sm(23,118,d))*sm(-3570,-3250,p.s)*(1-sm(2500,2760,p.s));
+ const riffle=.70+.22*Math.sin(.019*p.s+.3)**2+.08*Math.sin(.047*p.s)**2;
+ return range*riffle;
+}
+export const cloudMillLandmark={id:'cloudroot-watermill',name:'Stonebrook · Willow Mill',...cloudRootSeat(-1192,cloudRootBed(-1192)+30)};
+
+// Physical way between the east bridge approach and the mill control.
+// Piecewise cubic Hermite handles blue-water setback and makes the
+// intersecting paths meet perpendicular to the bridge.
+const POST_ROAD=[[-1450,cloudRootBed(-1450)+29],[-1445,cloudRootBed(-1445)+42],[-1422,cloudRootBed(-1422)+53],[-1374,cloudRootBed(-1374)+41],[-1324,cloudRootBed(-1324)+34],[-1274,cloudRootBed(-1274)+48],[-1231,cloudRootBed(-1231)+48],[-1201,cloudRootBed(-1192)+33]];
+const tangent=(i,k)=>(POST_ROAD[Math.min(i+1,POST_ROAD.length-1)][k]-POST_ROAD[Math.max(0,i-1)][k])*(i===0||i===POST_ROAD.length-1?1:.49);
+export function cloudPostRoadPoint(u){
+ u=Math.max(0,Math.min(POST_ROAD.length-1,u));
+ const i=Math.min(POST_ROAD.length-2,Math.floor(u)),p=u-i,p2=p*p,p3=p2*p;
+ const value=k=>(2*p3-3*p2+1)*POST_ROAD[i][k]+(p3-2*p2+p)*tangent(i,k)+(-2*p3+3*p2)*POST_ROAD[i+1][k]+(p3-p2)*tangent(i+1,k);
+ return {s:value(0),t:value(1),...cloudRootSeat(value(0),value(1))};
+}
+export const cloudPostRoadSegments=POST_ROAD.length-1;
+const roadSpacing=.1,roadSamples=Array.from({length:71},(_,i)=>cloudPostRoadPoint(i*roadSpacing));
+export function cloudPostRoadDistance(s,t){
+ if(s< -1462||s> -1188)return Infinity;
+ let result=Infinity;
+ for(let i=1;i<roadSamples.length;i++){
+  const a=roadSamples[i-1],b=roadSamples[i],x=b.s-a.s,z=b.t-a.t;
+  const f=clamp(((s-a.s)*x+(t-a.t)*z)/(x*x+z*z));
+  result=Math.min(result,Math.hypot(s-a.s-x*f,t-a.t-z*f));
+ }
+ return result;
+}
+export const cloudFallLandmark={id:'cloudroot-folded-falls',name:'Stonebrook · Folded Falls',...cloudRootSeat(CLOUDFALL.s-78,cloudRootBed(CLOUDFALL.s-78)+42)};
+export function cloudFallSeat(){
+ const a=cloudFallLandmark,b=cloudRootSeat(CLOUDFALL.s+14,cloudRootBed(CLOUDFALL.s+14)-2);
+ return {...a,yaw:Math.atan2(b.x-a.x,b.z-a.z),pitch:.096};
 }

@@ -4,6 +4,7 @@ import {landmarks} from './frontier-atlas-model.mjs';
 const mark=(id)=>landmarks.find(a=>a.id===id);
 export const expeditions=[
  ...farExpeditions,
+ {id:'shop-below-the-firs',title:'The Willow Mill',brief:'Walk down to the mill and put its waterwheel in motion.',goals:[{id:'cloudroot-mill-open',name:'Start the Willow Mill wheel',hint:'Approach the mill from its open bank and press E.',mark:mark('cloudroot-watermill')}]},
  {id:'across-the-eastern-arc',title:'Across the Eastern Arc',brief:'Set a bearing from the survey rings to the broken volcano.',
   goals:[
    {id:'arc-sill-calibrated',name:'Align the First Arc survey rings',hint:'Land by the slate circle, walk up to the brass rings and press E.',mark:sillMapPin},

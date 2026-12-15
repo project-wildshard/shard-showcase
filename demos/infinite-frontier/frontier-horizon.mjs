@@ -1,3 +1,4 @@
+import {cloudRootSeat,cloudRootShelter} from './cloudroot-vale.mjs';
 import {crownSeat} from './arc-crown-cirque.mjs';
 import {GLASSCOIL,glassCoilLocal} from './glasscoil-caldera.mjs';
 // The walk mesh stops at the streamed window; these sparse distance bands
@@ -9,12 +10,13 @@ import {climate} from './frontier-climate.mjs';
 import {glassArcAxis} from './glasscoil-volcanic-arc.mjs';
 const radii=[5.5*TILE,6.25*TILE,7.4*TILE,9.1*TILE,11.4*TILE,14.3*TILE,17.8*TILE,22.3*TILE,27.4*TILE,33*TILE,41*TILE,51*TILE,64*TILE,78*TILE,94*TILE];
 const cuts=176;
-const crownCentre=crownSeat(0,0);
+const crownCentre=crownSeat(0,0),cloudCentre=cloudRootSeat(0,0);
 const wide=[5.5,5.82,6.14,6.51,6.95,7.51,8.18,8.96,9.91,11.03,12.36,13.97,15.88,18.3,21.6,27.4,33,41,51,64,78,94].map(x=>x*TILE);
 const terra=['#687c67','#b08758','#657e67','#877b6b'].map(v=>new T.Color(v));
 const frost=new T.Color('#afc5ca'),sea=new T.Color('#527f8b'),grass=new T.Color('#657651'),slate=new T.Color('#747d82');
 const mat=new T.MeshBasicMaterial({vertexColors:true,side:T.DoubleSide,fog:false});
 const horizonCache=new Map();
+const valeMoss=new T.Color('#576b48'),valeRock=new T.Color('#5e6455');
 const arcAsh=new T.Color('#8a7761'),arcHigh=new T.Color('#665b58'),arcGlass=new T.Color('#586164');
 const fade=(a,b,x)=>{const q=Math.min(1,Math.max(0,(x-a)/(b-a)));return q*q*(3-2*q);};
 mat.onBeforeCompile=s=>{
@@ -54,6 +56,12 @@ function farSurface(x,z){
    const tint=arcAsh.clone().lerp(arcHigh,fade(190,425,h.y))
     .lerp(arcGlass,fade(490,775,h.y)*.47);
    c.lerp(tint,mass*.92);
+   const wet=cloudRootShelter(arc.u,arc.v);
+   if(wet>.001){
+    const humid=valeMoss.clone().lerp(valeRock,fade(245,468,h.y)*.83);
+    c.lerp(humid,wet*.93);
+   }
+
   }
  }
 
@@ -67,7 +75,7 @@ function edge(cx,cz,x,z){
  return tileHeight(a,b,i,j,FAR)-.07;
 }
 export function makeFrontierHorizon(){
- const root=new T.Group();root.name='Sparse same-field frontier horizon';let mesh,current='',groundMat=null,glassMode=false,crownMode=false;
+ const root=new T.Group();root.name='Sparse same-field frontier horizon';let mesh,current='',groundMat=null,glassMode=false,crownMode=false,cloudMode=false;
  return {root,detailWith(m){groundMat=m;},update(cx,cz,enabled,mist){
   root.visible=enabled;
   if(mat.userData.uniforms)mat.userData.uniforms.horizonMist.value.copy(mist);
@@ -75,13 +83,15 @@ export function makeFrontierHorizon(){
   current=cx+':'+cz;
   glassMode=!!groundMat&&Math.hypot((cx+.5)*TILE-GLASSCOIL.x,(cz+.5)*TILE-GLASSCOIL.z)<3250;
   crownMode=!!groundMat&&Math.hypot((cx+.5)*TILE-crownCentre.x,(cz+.5)*TILE-crownCentre.z)<3840;
-  const detail=glassMode||crownMode;
+  cloudMode=!!groundMat&&Math.hypot((cx+.5)*TILE-cloudCentre.x,(cz+.5)*TILE-cloudCentre.z)<4530;
+  const detail=glassMode||crownMode||cloudMode;
   const levels=detail?wide:radii,count=detail?352:cuts,inner=count*4;
   const P=[],C=[],I=[],nearEnd=15;let split=0;
   for(let ri=0;ri<levels.length;ri++)for(let j=0;j<(ri===0?inner:count);j++){
    const p=horizonRingPoint(cx,cz,ri,j,ri===0?inner:count,levels),s=farSurface(p.x,p.z);
    const volcanic=(glassMode&&Math.hypot(p.x-GLASSCOIL.x,p.z-GLASSCOIL.z)<5460)||
-    (crownMode&&Math.hypot(p.x-crownCentre.x,p.z-crownCentre.z)<6770);
+    (crownMode&&Math.hypot(p.x-crownCentre.x,p.z-crownCentre.z)<6770)||
+    (cloudMode&&Math.hypot(p.x-cloudCentre.x,p.z-cloudCentre.z)<7350);
    // The enhanced perimeter has exactly two samples per far-grid
    // interval. Use the actual streamed triangles at both samples, not a
    // rounded vertex height or a vertical offset that leaves a light leak.
@@ -102,5 +112,5 @@ export function makeFrontierHorizon(){
   if(detail){g.addGroup(0,split,0);g.addGroup(split,I.length-split,1);}
   if(mesh){root.remove(mesh);mesh.geometry.dispose();}
   mesh=new T.Mesh(g,detail?[groundMat,mat]:mat);mesh.receiveShadow=detail;root.add(mesh);
- },receipt(){return {visible:root.visible&&!!mesh,outerRadius:radii.at(-1),triangles:mesh?mesh.geometry.index.count/3:0,retainedHeightSamples:horizonCache.size,calderaDetail:glassMode,crownDetail:crownMode};}};
+ },receipt(){return {visible:root.visible&&!!mesh,outerRadius:radii.at(-1),triangles:mesh?mesh.geometry.index.count/3:0,retainedHeightSamples:horizonCache.size,calderaDetail:glassMode,crownDetail:crownMode,cloudDetail:cloudMode};}};
 }

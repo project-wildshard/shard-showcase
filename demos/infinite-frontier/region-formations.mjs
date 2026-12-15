@@ -1,3 +1,4 @@
+import {addCloudSchist,cloudSchistSite} from './cloudroot-schist.mjs';
 import {glassCoilLocal} from './glasscoil-caldera.mjs';
 import {glassArcAxis} from './glasscoil-volcanic-arc.mjs';
 import {cinderwayNear} from './arc-cinderway.mjs';
@@ -18,7 +19,7 @@ const mat=new T.MeshStandardMaterial({vertexColors:true,roughness:.92,side:T.Dou
 export function makeRegionFormations(cx,cz,n,sample=null){
  const ground=sample??((x,z)=>renderedHeight(cx,cz,x,z,n));
  const px=cx*TILE,pz=cz*TILE,ps=[],co=[],ix=[];
- let hoodoos=0,moraines=0,karst=0,ivoryTalus=0,fernShale=0,arcOutcrops=0;
+ let hoodoos=0,moraines=0,karst=0,ivoryTalus=0,fernShale=0,arcOutcrops=0,cloudSchist=0;
  for(let r=0;r<6;r++)for(let q=0;q<6;q++){
   const D=cx*6+q,Z=cz*6+r,s=hash(D,Z,SEED+271);
   const x=px+(q+.09+.83*hash(D,Z,SEED+273))*TILE/6,z=pz+(r+.10+.80*hash(D,Z,SEED+274))*TILE/6;
@@ -29,6 +30,13 @@ export function makeRegionFormations(cx,cz,n,sample=null){
   const delta=Math.max(...[[1,0],[-1,0],[0,1],[0,-1]].map(([a,b])=>Math.abs(y-ground(x+a*3,z+b*3))));
   if(delta>3.45)continue;
   const arc=glassCoilLocal(x,z),spread=arc.v-glassArcAxis(arc.u);
+  const schist=cloudSchistSite(arc.u,arc.v,s);
+  if(schist){
+   if(schist.eligible&&x-px>17&&px+TILE-x>17&&z-pz>17&&pz+TILE-z>17){
+    addCloudSchist({P:ps,C:co,I:ix,x,z,cx:px,cz:pz,h:y,ground,d:D,zid:Z,riparian:schist.riparian});cloudSchist++;
+   }
+   continue;
+  }
   if(arc.u>7600&&arc.u<69200&&Math.abs(spread)<18300){
    // Replace unrelated chalk spires with weathered plates on both limbs of
    // the volcanic arc. They don't bleed into the actual graded footpaths.
@@ -153,5 +161,5 @@ export function makeRegionFormations(cx,cz,n,sample=null){
  const g=new T.BufferGeometry().setAttribute('position',new T.Float32BufferAttribute(ps,3)).setAttribute('color',new T.Float32BufferAttribute(co,3)).setIndex(ix);
  g.computeVertexNormals();g.computeBoundingSphere();
  const mesh=new T.Mesh(g,mat);mesh.name='Geology · layered hoodoos, glacial scree, rainwood karst';mesh.receiveShadow=true;
- return {mesh,hoodoos,moraines,karst,ivoryTalus,fernShale,arcOutcrops};
+ return {mesh,hoodoos,moraines,karst,ivoryTalus,fernShale,arcOutcrops,cloudSchist};
 }

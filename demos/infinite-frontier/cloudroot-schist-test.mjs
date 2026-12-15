@@ -1,0 +1,12 @@
+import assert from 'node:assert/strict';
+import {cloudRootBed,cloudRootSeat} from './cloudroot-vale.mjs';
+import {glassCoilLocal} from './glasscoil-caldera.mjs';
+import {cloudSchistSite,addCloudSchist} from './cloudroot-schist.mjs';
+import {groundAtWalk} from './world.mjs';
+const inspect=(s,t)=>{const p=cloudRootSeat(s,t),a=glassCoilLocal(p.x,p.z);return cloudSchistSite(a.u,a.v,.86);};
+assert(inspect(-1450,cloudRootBed(-1450)+19).eligible===false);
+assert(inspect(-1192,cloudRootBed(-1192)+35).eligible===false);
+assert(inspect(-1192,cloudRootBed(-1192)+350).eligible===true);
+const p=cloudRootSeat(-1192,cloudRootBed(-1192)+350),h=groundAtWalk(p.x,p.z),P=[],C=[],I=[];
+const a=addCloudSchist({P,C,I,...p,cx:p.x,cz:p.z,h,ground:groundAtWalk,d:113,zid:29,riparian:false});
+assert(a.rise>1&&I.length===363&&P.length===C.length&&P.every(Number.isFinite));console.log(a);

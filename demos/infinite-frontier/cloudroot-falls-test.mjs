@@ -1,0 +1,10 @@
+import assert from 'node:assert/strict';
+import {CLOUDFALL,cloudRootBed,cloudRootSeat,cloudFallSeat} from './cloudroot-vale.mjs';
+import {buildCloudStonebrook,cloudBrookProfile} from './cloudroot-stonebrook.mjs';
+import {groundAtWalk} from './world.mjs';
+const falls=[-56,14,69].map(d=>{const s=CLOUDFALL.s+d,q=cloudRootSeat(s,cloudRootBed(s));return groundAtWalk(q.x,q.z);});
+const m=buildCloudStonebrook(),q=cloudFallSeat();m.tick(32,q.x,q.z);
+assert(falls[1]-falls[0]>16&&falls[2]-falls[1]>12&&falls[2]-falls[0]>34,JSON.stringify(falls));
+assert(m.receipt.brookWhitewaterRows>=6&&m.receipt.brookWhitewaterRows<=130&&m.state().showing>0,m.receipt.brookWhitewaterRows);
+assert(cloudBrookProfile().every(a=>a.right>1.6&&a.left>1.6));
+console.log({falls,drop:falls[2]-falls[0],...m.receipt});m.dispose();

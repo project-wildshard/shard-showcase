@@ -1961,3 +1961,11 @@ The woodland has a cooler cloud layer, soft green valley fog and warm low sun en
 ```sh
 node demos/infinite-frontier/capture-native-local-w898.mjs LOCAL_REVIEW_URL OUTPUT_DIR
 ```
+
+## Cloudroot Valley: banks and upper falls
+
+Stonebrook now has rooted fern banks, irregular leaf silhouettes, folded schist, a working mill mechanism, and a marked approach from the double-arch bridge. The farther headwater shelves are part of the actual stream and terrain; steep rows carry animated whitewater. The native falls review enters on the real terrain, moves with player input and records the loaded stream. The headwater route and other scenes include separate review scripts; this checkpoint is not a claim that the complete valley was walked in one session.
+
+```sh
+node demos/infinite-frontier/capture-cloudroot-folded-falls.mjs LOCAL_REVIEW_URL OUTPUT_DIR
+```

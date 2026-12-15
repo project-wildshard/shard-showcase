@@ -9,5 +9,5 @@ for(let v=-36;v<=36;v+=.27){
  if(last!==undefined)grade=Math.max(grade,Math.abs(y-last)/.27);
  last=y;clear=Math.max(clear,y-ground);
 }
-assert(m.receipt.bridgeArches===2&&m.receipt.bridgeSetts===360&&grade<.57&&clear>4.7);
+assert(m.receipt.bridgeArches===2&&m.receipt.bridgeSetts===390&&grade<.57&&clear>4.7);
 console.log({...m.receipt,maxGrade:grade,streamClearance:clear});m.dispose();
