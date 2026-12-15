@@ -2225,3 +2225,11 @@ Ibises have articulated wing fans and legs and start at grounded positions above
 ```sh
 node demos/infinite-frontier/capture-opal-ibis-approach.mjs LOCAL_REVIEW_URL OUTPUT_DIR
 ```
+
+## Travertine at walking height
+
+A world-anchored procedural normal detail and irregular micro-colour break up the flat banks and dry rim paths. Fine detail fades by screen footprint rather than turning into distant noise.
+
+```sh
+node demos/infinite-frontier/capture-opal-microrelief.mjs LOCAL_REVIEW_URL OUTPUT_DIR
+```

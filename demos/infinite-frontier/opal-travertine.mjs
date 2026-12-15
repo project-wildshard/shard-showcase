@@ -10,6 +10,7 @@ const basinGLSL=opalBasins.map(b=>{const reach=opalBasinReach(b);return `{ vec2 
  float limit=(dx<0.? ${v(reach.lo)} : ${v(reach.hi)})-18.*cur*cur;
  float r=length(p)/(f*min(1.,limit/(abs(dx)+1.e-6)));
  float t=abs(r-1.);if(t<edge){edge=t;bank=r;bed=${v(b.y)};} }`;}).join('\n');
+export const opalSurfaceRevision='pitted-chalk-and-gravel';
 export function coatOpalTravertine(m){
  const prior=m.onBeforeCompile.bind(m),cache=m.customProgramCacheKey.bind(m);
  m.onBeforeCompile=sh=>{
@@ -40,13 +41,33 @@ export function coatOpalTravertine(m){
       vec3 stone=mix(mix(chalk,calcite,steep*.31+foam*.39),wall,reef*.82);
       vec3 col=mix(weedy,stone,smoothstep(.37,.74,hollows+foam*.57+steep*.22));
       col=mix(col,wetSilt,wet*foam*.59);
-      col*=.89+.22*grains;
+      vec2 face=mix(q,vec2(q.x+q.y*.41,a.y*1.08),steep*.87);
+      vec2 warp=vec2(lsN(face*.148+12.),lsN(face*.188-37.))-.5;
+      vec2 faults=mat2(.84,.54,-.54,.84)*(face+warp*2.79);
+      vec2 polygons=abs(fract(vec2(faults.x*.73,faults.y*1.39)+.16*sin(faults.yx*1.43))-.5);
+      float mineral=smoothstep(.28,.477,max(polygons.x,polygons.y*.96));
+      float dimples=lsN(face*4.2+q*.069);
+      float darkPatch=fBm(q*.113+135.);
+      float coarse=lsN(q*.30-39.);
+      float bedWear=smoothstep(.49,.83,darkPatch*.52+coarse*.48);
+      float detail=1.-smoothstep(.23,1.68,max(length(dp),length(dq)));
+      vec3 compressedBed=mix(vec3(.172,.175,.101),vec3(.445,.415,.285),grains*.73+hollows*.27);
+      col=mix(col,compressedBed,(1.-foam)*bedWear*.53);
+      float amount=province*detail*(.4+.6*foam+.2*steep);
+      col*=.86+.22*grains+amount*(.17*mineral-.10*dimples);
       diffuseColor.rgb=mix(diffuseColor.rgb,col,province*.94);
-      roughnessFactor=mix(roughnessFactor,.92-.22*wet*foam,province*.89);
+      roughnessFactor=mix(roughnessFactor,.91-.22*wet*foam-.069*detail*mineral,province*.89);
+      float micro=amount*(.12*mineral+.073*dimples+.027*grains);
+      vec3 v1=dFdx(-vViewPosition),v2=dFdy(-vViewPosition),R1=cross(v2,normal),R2=cross(normal,v1);
+      float det=dot(v1,R1);
+      if(abs(det)>.0000001){
+       vec3 grad=sign(det)*(dFdx(micro)*R1+dFdy(micro)*R2);
+       normal=normalize(abs(det)*normal-grad);
+      }
      }
     }
    }
   `);
  };
- m.customProgramCacheKey=()=>cache()+':opal-sinter-shelves-v4';
+ m.customProgramCacheKey=()=>cache()+':opal-sinter-physical-microrelief-v5';
 }
