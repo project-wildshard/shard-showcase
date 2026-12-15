@@ -2833,3 +2833,11 @@ Cut foliage cards come from small individually generated lance-shaped leaves and
 ```sh
 node demos/infinite-frontier/capture-emberbraid-willow-leaflets-native.mjs LOCAL_REVIEW_URL OUTPUT_DIR
 ```
+
+### Emberbraid: crossing Rustspan
+
+A 198 m, five-bay stone bridge joins the eastern towpath bank to the lower west terraces. The deck slopes from dry ground over a real submerged bed, with guard rails and independent arch voussoirs. The native review walks across before taking the survey sail for the bridge view.
+
+```sh
+node demos/infinite-frontier/capture-emberbraid-rustspan-native.mjs LOCAL_REVIEW_URL OUTPUT_DIR
+```
