@@ -1,3 +1,4 @@
+import {softenRockNormals} from './frontier-rock-normals.mjs';
 import * as T from 'three';
 import {saltglassSeat,SALTGLASS} from './saltglass-archipelago-field.mjs';
 import {groundAtWalk,WATER,hash} from './world.mjs';
@@ -33,11 +34,13 @@ export function buildSaltglassDunePalms(){
  for(const a of selected){
   const origin=V(a.x-center.x,a.y,a.z-center.z),vec=V(Math.cos(a.angle),0,Math.sin(a.angle));
   const at=t=>origin.clone().addScaledVector(vec,a.lean*t**1.72).add(V(0,a.h*t,0));
-  const RAD=8,ST=19;
-  const vertex=(t,j)=>{const q=j*tau/RAD+t*a.twist,r=(.59-.39*t)*(.86+.19*Math.sin(t*62+a.angle));
+  const RAD=18,ST=37;
+  const vertex=(t,j)=>{const q=j*tau/RAD+t*a.twist,r=(.59-.39*t)*(.965+.034*Math.sin(t*106+a.angle)+.014*Math.cos(j/RAD*tau*4.1+t*14.));
    return at(t).add(V(Math.cos(q)*r,0,Math.sin(q)*r));};
   for(let s=0;s<ST;s++)for(let j=0;j<RAD;j++){
-   const t=s/ST,u=(s+1)/ST,c=tone[s%4===1?1:0].clone().multiplyScalar(.63+.43*hash(j+s,a.seed,seed+9));
+   const t=s/ST,u=(s+1)/ST,mixed=.38+.14*Math.sin(t*101+.31*Math.sin(j*.46+a.angle))
+      +.15*Math.sin(j*.46+a.angle+t*32)+.10*hash(j,s,a.seed+seed+9),
+      c=tone[0].clone().lerp(tone[1],mixed).multiplyScalar(.85+.13*Math.sin(t*16+a.angle)**2);
    f(vertex(t,j),vertex(t,j+1),vertex(u,j+1),vertex(u,j),c);
   }
   const crown=at(1);
@@ -56,6 +59,6 @@ export function buildSaltglassDunePalms(){
   }
  }
  const G=new T.BufferGeometry().setAttribute('position',new T.Float32BufferAttribute(P,3)).setAttribute('color',new T.Float32BufferAttribute(C,3)).setIndex(I);
- G.computeVertexNormals();G.computeBoundingSphere();const mesh=new T.Mesh(G,mat);mesh.castShadow=mesh.receiveShadow=true;root.add(mesh);
+ G.computeVertexNormals();softenRockNormals(G,.87,.62);G.computeBoundingSphere();const mesh=new T.Mesh(G,mat);mesh.castShadow=mesh.receiveShadow=true;root.add(mesh);
  return {root,receipt:{palms:selected.length,frondLeaflets:leaves,clusterSites:clusters.length,draws:1},dispose(){G.dispose();}};
 }

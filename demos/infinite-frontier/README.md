@@ -1445,3 +1445,11 @@ A 76 m bridge joins the banks below the lower drop. The cedar rail line follows 
 ```sh
 node demos/infinite-frontier/capture-fernreach-stonebridge.mjs LOCAL_REVIEW_URL OUTPUT_DIR
 ```
+
+## Saltglass palm bark
+
+The shore palms keep their native anchors, collision and fronds. The trunks use rounded surfaces and narrow growth rings instead of harsh segmented faces.
+
+```sh
+node demos/infinite-frontier/capture-saltglass-palm-bark.mjs LOCAL_REVIEW_URL OUTPUT_DIR
+```
