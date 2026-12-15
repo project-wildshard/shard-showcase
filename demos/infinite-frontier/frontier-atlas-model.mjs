@@ -1,3 +1,4 @@
+import {opalGauges} from './opal-gauge-field.mjs';
 import {OPAL_RIM_MARK} from './opal-west-rim-field.mjs';
 import {OPAL_LANDMARK,OPAL_VISTA,OPAL_SPILL_MARK,OPAL_NORTH_LOOK} from './opal-terraces.mjs';
 import {KESTREL_EAST_GATE} from './kestrel-road-field.mjs';
@@ -46,6 +47,7 @@ export const landmarks=[
  KESTREL_WAYSTONE,
  KESTREL_EAST_GATE,
  OPAL_RIM_MARK,
+ ...opalGauges,
  OPAL_VISTA,
  OPAL_NORTH_LOOK,
  OPAL_SPILL_MARK,

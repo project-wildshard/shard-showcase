@@ -2177,3 +2177,11 @@ The Atlas now marks a walkable ledge high on the north reef. The native camera c
 ```sh
 node demos/infinite-frontier/capture-opal-north-overlook.mjs LOCAL_REVIEW_URL OUTPUT_DIR
 ```
+
+## Three Levels of Opal
+
+Brass-topped gauges mark the low, middle and high terraces. Approach each from the dry rim path and record it in the expedition journal. The lower-gauge review uses the normal E action and verifies the journal survives reloading.
+
+```sh
+node demos/infinite-frontier/capture-opal-gauge.mjs LOCAL_REVIEW_URL OUTPUT_DIR
+```
