@@ -1905,3 +1905,11 @@ A charted fault line in the Crown basin produces wind-bent columns of steam. The
 ```sh
 node demos/infinite-frontier/capture-native-local-w890.mjs LOCAL_REVIEW_URL OUTPUT_DIR
 ```
+
+## Fumarole flats
+
+Uneven sulphur and slate collars trace the ground around the active steam vents. A closer walk starts on the safe side of the basin to make the field apparent at eye level.
+
+```sh
+node demos/infinite-frontier/capture-native-local-w891.mjs LOCAL_REVIEW_URL OUTPUT_DIR
+```
