@@ -17,3 +17,8 @@ export function opalRimEntry(){
  const a=opalRimTrail(-2090),b=opalRimTrail(-2060);
  return {...a,yaw:Math.atan2(b.x-a.x,b.z-a.z),pitch:-.078};
 }
+
+export function opalRimHead(){
+ const [s]=OPAL_RIM_RANGE,a=opalRimTrail(s+7),b=opalRimTrail(s+36);
+ return {...a,yaw:Math.atan2(b.x-a.x,b.z-a.z),pitch:-.076};
+}
