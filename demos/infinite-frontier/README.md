@@ -2241,3 +2241,11 @@ Generic terrestrial tufts, trees and formations now check the local elevated lak
 ```sh
 node demos/infinite-frontier/capture-opal-open-water.mjs LOCAL_REVIEW_URL OUTPUT_DIR
 ```
+
+## Cypress needle silhouettes
+
+The near groves generate a seeded, mipmapped twig and needle cutout instead of rendering their fan triangles as solid leaves. The atlas is synthesized in the game and does not add a texture download.
+
+```sh
+node demos/infinite-frontier/capture-opal-needle-cutouts.mjs LOCAL_REVIEW_URL OUTPUT_DIR
+```

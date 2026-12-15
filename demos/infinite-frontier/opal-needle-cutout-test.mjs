@@ -1,0 +1,11 @@
+import assert from 'node:assert/strict';
+import {makeOpalNeedleCutout} from './opal-needle-cutout.mjs';
+import {buildOpalCypress} from './opal-cypress.mjs';
+const a=makeOpalNeedleCutout(),b=makeOpalNeedleCutout();
+assert(a.active/a.pixels>.17&&a.active/a.pixels<.67&&a.texture.generateMipmaps);
+assert.deepEqual(a.texture.image.data,b.texture.image.data);
+const c=buildOpalCypress(),mesh=c.root.children[1];
+assert(mesh.geometry.attributes.uv.count===mesh.geometry.attributes.position.count);
+assert(mesh.material.alphaTest>.2&&c.receipt.opalCypressNeedlePixels===a.active);
+console.log({atlasCoverage:a.active/a.pixels,glyphPixels:a.active,renderedFans:c.receipt.opalLeafFans});
+a.texture.dispose();b.texture.dispose();c.dispose();

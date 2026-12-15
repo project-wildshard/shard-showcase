@@ -1,3 +1,4 @@
+import {makeOpalNeedleCutout} from './opal-needle-cutout.mjs';
 import {opalPierLocal} from './opal-reed-pier-field.mjs';
 // Fractured roots and wind-shaped tiers, built in basin-local groups.
 // Keep the dry trail, the swim entrance, and the working gauges clear.
@@ -34,7 +35,8 @@ export function opalCypressClear(x,z){
 export function buildOpalCypress(){
  const root=new T.Group();root.name='Opal · wind-bent cypresses';root.position.set(O.x,0,O.z);
  const sticks=new T.MeshStandardMaterial({vertexColors:true,side:T.DoubleSide,roughness:.95});
- const leaves=new T.MeshStandardMaterial({vertexColors:true,side:T.DoubleSide,roughness:.9});
+ const needle=makeOpalNeedleCutout();
+ const leaves=new T.MeshStandardMaterial({vertexColors:true,side:T.DoubleSide,roughness:.9,map:needle.texture,alphaTest:.268});
  const clock={value:0};
  leaves.onBeforeCompile=s=>{
   s.uniforms.opalLeafClock=clock;
@@ -44,7 +46,7 @@ export function buildOpalCypress(){
   `);
  };
  const groups=[];let trees=0,fans=0,forks=0;
- const fresh=()=>({P:[],C:[],I:[],W:[]});
+ const fresh=()=>({P:[],C:[],I:[],W:[],U:[]});
  const put=(a,x,y,z,c,w)=>{
   const i=a.P.length/3;a.P.push(x-O.x,y,z-O.z);a.C.push(...c.toArray());a.W.push(w);return i;
  };
@@ -81,18 +83,18 @@ export function buildOpalCypress(){
       const j=put(B,baseX-sz*w,baseY-w*.30,baseZ+cx*w,ink,.21*progress);
       put(B,baseX+sz*w,baseY+w*.18,baseZ-cx*w,ink,.21*progress);
       put(B,baseX+cx*L*.42,baseY+L*.20,baseZ+sz*L*.42,ink.clone().multiplyScalar(1.11),.48*progress+.16);
-      B.I.push(j,j+1,j+2);fans++;
+      B.I.push(j,j+1,j+2);B.U.push(0,0,1,0,.5,1);fans++;
      }
     }
    }trees++;
   }
   if(!A.I.length)continue;
   const make=(a,m,wind)=>{const g=new T.BufferGeometry().setAttribute('position',new T.Float32BufferAttribute(a.P,3)).setAttribute('color',new T.Float32BufferAttribute(a.C,3)).setIndex(a.I);
-   if(wind)g.setAttribute('crownFlex',new T.Float32BufferAttribute(a.W,1));g.computeVertexNormals();g.computeBoundingSphere();const mesh=new T.Mesh(g,m);mesh.receiveShadow=true;root.add(mesh);return {g,mesh};};
+   if(wind)g.setAttribute('crownFlex',new T.Float32BufferAttribute(a.W,1)).setAttribute('uv',new T.Float32BufferAttribute(a.U,2));g.computeVertexNormals();g.computeBoundingSphere();const mesh=new T.Mesh(g,m);mesh.receiveShadow=true;root.add(mesh);return {g,mesh};};
   groups.push({...g,wood:make(A,sticks,false),crown:make(B,leaves,true)});
  }
  let live=0;
- return {root,receipt:{opalCypresses:trees,opalCypressForks:forks,opalLeafFans:fans,opalGroveBands:groups.length},
+ return {root,receipt:{opalCypresses:trees,opalCypressForks:forks,opalLeafFans:fans,opalGroveBands:groups.length,opalCypressNeedlePixels:needle.active},
   tick(t,x,z,rough){clock.value=t;live=0;for(const g of groups){const d=Math.hypot(g.x-x,g.z-z);g.wood.mesh.visible=d<1420;g.crown.mesh.visible=d<(rough?1010:1320);if(g.crown.mesh.visible)live++;}},
-  state:()=>({opalGrovesLive:live}),dispose(){for(const a of groups){a.wood.g.dispose();a.crown.g.dispose();}sticks.dispose();leaves.dispose();}};
+  state:()=>({opalGrovesLive:live}),dispose(){for(const a of groups){a.wood.g.dispose();a.crown.g.dispose();}sticks.dispose();leaves.dispose();needle.texture.dispose();}};
 }
