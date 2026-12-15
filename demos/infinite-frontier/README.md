@@ -3137,3 +3137,11 @@ A stroke of directional sea light and increased reflected fill are centred on th
 ```sh
 node demos/infinite-frontier/capture-frostglass-harbor-daylight-native.mjs LOCAL_REVIEW_URL OUTPUT_DIR
 ```
+
+### Frostglass: a continuous harbor street
+
+Irregular stonework with dark inset drain slots connects the existing upper flagstones to the shipyard descent. The route, lighter roofs and continuous walking controls are unchanged.
+
+```sh
+node demos/infinite-frontier/capture-frostglass-sailmakers-street-native.mjs LOCAL_REVIEW_URL OUTPUT_DIR
+```
