@@ -2625,3 +2625,11 @@ A continuous escarpment now rises behind Feather Falls. Broad buttresses form di
 ```sh
 node demos/infinite-frontier/capture-morrowpine-cirque-ridge-native.mjs LOCAL_REVIEW_URL OUTPUT_DIR
 ```
+
+### Morrowpine: a forest that holds up from shore to trail
+
+Three asymmetrical fir silhouettes hold more canopy at distance, from the same tree seeds and four triangles per tree. At walking height, ridged bark, mottled moss, and root flares continue the same forest. The native review walks the basin trail and looks into the stand.
+
+```sh
+node demos/infinite-frontier/capture-morrowpine-aged-bark-native.mjs LOCAL_REVIEW_URL OUTPUT_DIR
+```
