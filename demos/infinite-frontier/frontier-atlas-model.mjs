@@ -1,3 +1,4 @@
+import {MORROW_RIDGE_REST} from './morrowpine-ridge-rest-field.mjs';
 import {NACRE_HARP_MARK} from './nacre-sound-field.mjs';
 import {NACRE_NARROWS_CHANNEL} from './nacre-coast-skiff-route.mjs';
 import {landingJetties} from './nacre-landing-jetty-field.mjs';
@@ -69,6 +70,7 @@ export const landmarks=[
  MORROW_FALLBANK,
  MORROW_HEADWATER,
  TARN_SURVEYOR,
+ MORROW_RIDGE_REST,
  NACRE_SALT_MARKET,
  NACRE_MARKET_LEDGER,
  ...landingJetties,

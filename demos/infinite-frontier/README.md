@@ -2673,3 +2673,11 @@ A broad weather-cut arch and five stacks mark the outer side of the Sound, visib
 ```sh
 node demos/infinite-frontier/capture-nacre-outer-harp-native.mjs LOCAL_REVIEW_URL OUTPUT_DIR
 ```
+
+### Morrowpine: a sheltered rest on the watershed
+
+Crown Rest sits beside the trail. The gradual wooden ramp leads under a layered timber roof, onto an elevated lookout with actual walkable flooring and protective rails. The existing main trail grade is unchanged.
+
+```sh
+node demos/infinite-frontier/capture-morrowpine-ridge-rest-native.mjs LOCAL_REVIEW_URL OUTPUT_DIR
+```
