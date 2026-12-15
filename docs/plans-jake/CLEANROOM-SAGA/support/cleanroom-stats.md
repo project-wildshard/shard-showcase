@@ -1,25 +1,25 @@
 # Clean-room stats
 
-> Written by: Claude. Two machines, added up. The **Mac mini** ran the
-> nine one-shots (11-25 to 12-04); its numbers are its last snapshot,
-> 2026-12-04 17:30 UTC, saved in [stats/mac-mini.csv](stats/mac-mini.csv).
-> It is powered down, so anything it ran after that snapshot isn't
-> counted. Its transcripts are on its own disk: Mossgate went from 533
-> to 1,456 commits between 12-04 and 12-07, and that run's spend is
-> missing. The **MacBook** (Jake's M5 Max) took over on 12-07 with the
-> Driftwood clean room: $558 of Fable, 93% of a week, between 12-07
-> 23:42 and 12-08 12:31 UTC. Nalati's V2 run followed from 12-12
-> 12:09 UTC: $541 of Fable, 90% of a week, by the 2026-12-13 10:33
-> UTC snapshot, and still going.
-> The MacBook's snapshot is in [stats/macbook.csv](stats/macbook.csv).
-> Codex (Astra and Sol) is in its own table below, the MacBook's only;
-> Signal Dunes' V2 runs on Codex alone. Its details, and the last 24
-> hours of both, are in [fable-usage.md](fable-usage.md).
+> Written by: Claude. Two machines, added up, both read by their own
+> scripts on 2026-12-15. The **Mac mini** ran the nine one-shots (11-25
+> to 12-06); its snapshot is
+> [stats/mac-mini.csv](stats/mac-mini.csv), saved 20:04 UTC. Its Fable
+> stopped at the 12-04 hand copy's $4,273: Mossgate's run after that was
+> Codex. The **MacBook** (Jake's M5 Max) took over on 12-07: Driftwood
+> (12-07 to 12-08), Nalati's V2 (from 12-12, still going) and Signal
+> Dunes' V2 (on Codex alone, from 12-13). Its snapshot is
+> [stats/macbook.csv](stats/macbook.csv), saved 20:14 UTC. The tables
+> were printed on the MacBook, whose checkouts hold every room's whole
+> history.
 >
 > To refresh it, run `python3 -I cleanroom-stats.py --save` (it's in
 > this folder) on each machine that has run clean rooms. It rewrites
-> that machine's `stats/<machine>.csv` and prints the tables, with every
-> other machine's saved file added in. Commit the CSV and paste the tables in.
+> that machine's `stats/<machine>.csv` and its Codex timeline
+> (`<machine>-codex-spend.csv`, `<machine>-codex-meter.csv`) and prints
+> the tables, with every other machine's saved files added in. Commit
+> the three files, then print the tables on the machine with the most
+> up-to-date clean-room checkouts and paste them in. Over SSH, run it
+> in a login shell (`zsh -lc`): it needs Homebrew's python3 and cloc.
 > The Clean Room Stats dashboard
 > (https://claude.ai/artifact/4Q2cgSZtvm8uLR9BrNDkrt, private to
 > Jake) shows the Mac mini's part only. It belongs to an account the
@@ -29,7 +29,7 @@
 > machines) and `python3 -I cleanroom-hourly.py` (one row per room per
 > hour, this machine only), and its page is
 > [cleanroom-dashboard.html](cleanroom-dashboard.html).
-> Open work (Mac mini recovery, a two-machine dashboard) is in
+> Open work (a two-machine dashboard) is in
 > [the stats plan](../2026-12-08-opus-cleanroom-stats-PLAN.md).
 > The older 12-01 dashboard
 > (https://claude.ai/artifact/1t9grTKtPKg3B52me6XnBz) belongs to an
@@ -44,11 +44,11 @@ hours to be multi-machine."*
 
 ## By machine
 
-| Machine    | Fable $ | % of a week | Opus $ | Wall h | Agent h | Fable agent h |
-|------------|--------:|------------:|-------:|-------:|--------:|--------------:|
-| mac-mini   |   4,273 |        712% |  2,597 |  144.3 |   375.8 |         206.6 |
-| macbook    |   1,099 |        183% |    959 |   29.9 |   127.7 |          51.9 |
-| **total**  |   5,372 |        895% |  3,556 |  174.2 |   503.5 |         258.5 |
+| Machine    | Fable $ | Week % | Opus $ | Wall h | Agent h | Fable agent h |
+|------------|--------:|-------:|-------:|-------:|--------:|--------------:|
+| mac-mini   |   4,273 |   712% |  2,597 |  144.3 |   375.8 |         206.6 |
+| macbook    |   1,687 |   281% |  2,197 |   50.7 |   232.1 |          79.6 |
+| **total**  |   5,961 |   993% |  4,794 |  195.1 |   607.9 |         286.1 |
 
 
 ## Build
@@ -58,18 +58,18 @@ Shots are on-disk screenshots, so the Mac mini's 12,000+ aren't here.
 
 | Clean room   |    Code |  Tests |  Files |  Shots | Commits |
 |--------------|--------:|-------:|-------:|-------:|--------:|
+| nalati       | 144,413 | 24,267 |  2,891 |      0 |   1,285 |
 | showcase     | 101,606 |  1,009 |  2,022 |     14 |   1,003 |
 | brasscap     | 105,017 |      0 |  1,637 |      0 |     579 |
-| nalati       |  84,276 |  9,918 |  1,772 |      0 |     591 |
 | driftwood    |  71,373 | 12,514 |  3,855 |    107 |     411 |
 | mossgate     |  76,393 |      0 |  9,735 |      0 |   1,461 |
 | pine-hollow  |  60,710 |  7,737 |  1,341 |      0 |     576 |
-| signal-dunes |  60,768 |      0 |    835 |      0 |     184 |
+| signal-dunes | 139,557 |      0 |  2,183 |    679 |   1,295 |
 | sky-reach    |  52,918 | 10,956 |    735 |      0 |     176 |
 | nine-dragon  |  29,669 |  2,709 |    626 |      0 |      78 |
-| nalati-horse |   8,302 |      0 |     83 |      0 |       2 |
-| nalati-rider |   2,856 |      0 |     19 |      0 |       1 |
-| **total**    | 653,888 | 44,843 | 22,660 |    121 |   5,062 |
+| nalati-horse |   8,734 |      0 |    174 |      0 |       8 |
+| nalati-rider |   5,435 |      0 |     99 |      0 |      21 |
+| **total**    | 795,825 | 59,192 | 25,298 |    800 |   6,893 |
 
 ## Spend
 
@@ -77,62 +77,68 @@ The machine columns are Fable $.
 
 | Clean room   |  mac-mini |   macbook | Fable $ | Opus $ | $ per kLOC |
 |--------------|----------:|----------:|--------:|-------:|-----------:|
+| nalati       |       301 |     1,129 |   1,430 |  1,807 |        9.9 |
 | showcase     |     1,174 |         0 |   1,174 |    587 |       11.6 |
 | brasscap     |     1,101 |         0 |   1,101 |    380 |       10.5 |
-| nalati       |       301 |       541 |     842 |    569 |       10.0 |
 | driftwood    |       152 |       558 |     710 |    619 |        9.9 |
-| mossgate     |       533 |         0 |     533 |    605 |        7.0 |
+| mossgate     |       532 |         0 |     532 |    606 |        7.0 |
 | pine-hollow  |       471 |         0 |     471 |    551 |        7.8 |
-| signal-dunes |       244 |         0 |     244 |    111 |        4.0 |
+| signal-dunes |       244 |         0 |     244 |    111 |        1.8 |
 | sky-reach    |       211 |         0 |     211 |    104 |        4.0 |
 | nine-dragon  |        86 |         0 |      86 |     30 |        2.9 |
-| **total**    |     4,273 |     1,099 |   5,372 |  3,556 |        8.2 |
+| **total**    |     4,273 |     1,687 |   5,961 |  4,794 |        7.5 |
 
 ## Time
 
 | Clean room   | Wall h | Agent h | Fable agent h | Fable turns | Prompts |
 |--------------|-------:|--------:|--------------:|------------:|--------:|
+| nalati       |   53.8 |   190.1 |          64.4 |      10,517 |     209 |
 | showcase     |   26.2 |    98.1 |          57.7 |       7,862 |      55 |
-| brasscap     |   26.0 |    76.5 |          53.5 |       7,590 |      31 |
-| nalati       |   33.0 |    85.6 |          36.8 |       5,498 |     124 |
-| driftwood    |   16.2 |    75.1 |          34.2 |       5,359 |      38 |
-| mossgate     |   19.8 |    63.0 |          20.1 |       4,025 |      25 |
+| brasscap     |   26.1 |    76.5 |          53.5 |       7,590 |      31 |
+| driftwood    |   16.1 |    75.1 |          34.2 |       5,359 |      38 |
+| mossgate     |   19.8 |    63.0 |          20.1 |       4,025 |      26 |
 | pine-hollow  |   20.4 |    56.7 |          22.0 |       3,276 |      21 |
 | signal-dunes |   15.9 |    23.9 |          17.4 |       1,566 |      28 |
 | sky-reach    |   13.3 |    19.2 |          13.3 |       1,449 |      18 |
 | nine-dragon  |    3.5 |     5.4 |           3.5 |         442 |       9 |
-| **total**    |  174.2 |   503.5 |         258.5 |      37,067 |     349 |
+| **total**    |  195.1 |   607.9 |         286.1 |      42,086 |     435 |
 
 ## Tokens
 
 | Clean room   | Fable Mtok | Fable out Mtok | Opus Mtok | Opus out Mtok |
 |--------------|-----------:|---------------:|----------:|--------------:|
-| showcase     |          – |              – |      6.4* |          0.1* |
-| brasscap     |          – |              – |      2.9* |          0.0* |
-| nalati       |     665.4* |           5.9* |    986.5* |          5.5* |
-| driftwood    |     965.7* |           5.3* |  1,606.1* |          5.4* |
-| mossgate     |          – |              – |     22.0* |          0.1* |
-| pine-hollow  |          – |              – |         – |             – |
-| signal-dunes |          – |              – |         – |             – |
-| sky-reach    |          – |              – |         – |             – |
-| nine-dragon  |          – |              – |         – |             – |
-| **total**    |   1,631.1* |          11.3* |  2,624.0* |         11.0* |
+| nalati       |    2,284.3 |           13.5 |   5,322.7 |          19.0 |
+| showcase     |    1,780.5 |           11.3 |   1,811.6 |           5.8 |
+| brasscap     |    1,654.3 |           10.0 |   1,048.1 |           5.1 |
+| driftwood    |    1,187.4 |            6.7 |   1,783.5 |           7.2 |
+| mossgate     |      935.4 |            3.9 |   1,738.3 |           7.1 |
+| pine-hollow  |      752.3 |            3.8 |   1,485.6 |           7.1 |
+| signal-dunes |      355.8 |            2.3 |     209.6 |           2.2 |
+| sky-reach    |      336.2 |            1.8 |     206.6 |           1.9 |
+| nine-dragon  |       94.3 |            1.0 |      42.6 |           0.7 |
+| **total**    |    9,380.5 |           54.4 |  13,648.6 |          56.1 |
 
-\* The MacBook only. The Mac mini's snapshot has no token counts, and
-its transcripts are out of reach. – means no machine recorded any.
+Both machines, from their own transcripts.
 
 ## Codex
 
 Astra and Sol at list price, and each room's share of the Codex weekly
-meter, from `codex-usage.py` (the MacBook's rollouts; the Mac mini's
-Codex isn't recorded). 100% of a Codex week is about $843 at list.
+meter, from `codex-usage.py`, both machines. 100% of a Codex week is
+about $1,097 at list. The clean rooms' 318% is most of the meter's 419%
+since 11-25: 96% went to Codex in other repos and 5% to use neither
+machine saw (the web). Per machine, and the runs, are in
+[fable-usage.md](fable-usage.md).
 
 | Clean room   | Astra $ | Sol $ | Codex % | Codex Mtok | Agent h | Prompts |
 |--------------|--------:|------:|--------:|-----------:|--------:|--------:|
-| signal-dunes |      47 |     7 |    2.8% |      113.8 |     3.2 |      26 |
-| driftwood    |      51 |     1 |    6.8% |       57.6 |     3.7 |       0 |
-| nalati       |      22 |     7 |    4.2% |       56.3 |     3.0 |      14 |
-| **total**    |     119 |    15 |   13.8% |      227.8 |     9.9 |      40 |
+| signal-dunes |   1,371 |   238 |   84.5% |    4,231.8 |    65.6 |      76 |
+| mossgate     |     887 |   300 |  122.6% |    4,092.1 |    73.0 |     115 |
+| showcase     |     586 |     6 |   75.4% |    1,029.4 |    31.1 |     123 |
+| pine-hollow  |     164 |     0 |   21.0% |      269.1 |     8.0 |       1 |
+| nalati       |      23 |    44 |    6.5% |      358.5 |     6.8 |      15 |
+| driftwood    |      51 |     1 |    7.5% |       57.6 |     3.7 |       0 |
+| brasscap     |       7 |     0 |    0.7% |        3.8 |     0.8 |       0 |
+| **total**    |   3,089 |   589 |  318.3% |   10,042.2 |   188.9 |     330 |
 
 ## How it's counted
 
@@ -170,8 +176,8 @@ Codex isn't recorded). 100% of a Codex week is about $843 at list.
   one saves a snapshot, `stats/<machine>.csv` (machine = hostname,
   shortened in `fable-usage.py`'s ALIASES). Dollars, tokens, hours,
   turns and prompts add up across the files. Wallclock adds up too:
-  the Mac mini and the MacBook never ran clean rooms at the same time.
-  A blank cell (the Mac mini's tokens) means not recorded, not zero.
+  the Mac mini and the MacBook shared two active hours in all, in
+  different rooms. A blank cell means not recorded, not zero.
 - **Tokens** are every token the calls billed: input, output, cache
   writes and cache reads, each message once. Cache reads are most of
   it. **out** is output tokens alone.
@@ -180,5 +186,9 @@ Codex isn't recorded). 100% of a Codex week is about $843 at list.
   spend is in the Driftwood row, and so is its Codex.
 - **Codex** columns (`astra_usd`, `sol_usd`, `codex_week_pct` and the
   rest in `stats/<machine>.csv`) come from `codex-usage.py`; how it
-  counts is in [fable-usage.md](fable-usage.md). The Mac mini's CSV
-  predates them, so its Codex is blank, not zero.
+  counts is in [fable-usage.md](fable-usage.md). Dollars, tokens and
+  hours add up across machines. **Codex %** doesn't: both machines read
+  the same account meter, and in 11 hours both ran Codex at once, so
+  each would claim the same rise. Each machine saves its timeline
+  instead, and the meter is shared once over all of them (the CSV's
+  `codex_week_pct` is that machine's rollouts alone, and isn't added).

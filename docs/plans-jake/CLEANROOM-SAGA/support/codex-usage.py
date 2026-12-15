@@ -382,15 +382,15 @@ def main():
     t = collections.Counter()
     for r in every:
         t.update(every[r])
-    cols = "".join(f" {m[:9]:>9} |" for m in names)
-    print(f"| Clean room         |{cols} Astra $ | Sol $ | Codex $ | % of a week |")
-    print(f"|--------------------|{'----------:|' * len(names)}--------:|------:|--------:|------------:|")
+    cols = "".join(f" {m[:8]:>8} |" for m in names)  # each machine's Codex $
+    print(f"| Clean room         |{cols} Astra $ | Sol $ | Week % |")
+    print(f"|--------------------|{'---------:|' * len(names)}--------:|------:|-------:|")
     for r in sorted(every, key=key) + ["**total**"]:
         c = every.get(r, t)
-        cells = "".join(f" {(machines[m][r] if r in every else sum(machines[m].values())):>9,.0f} |"
+        cells = "".join(f" {(machines[m][r] if r in every else sum(machines[m].values())):>8,.0f} |"
                         for m in names)
         print(f"| {r:<18} |{cells} {c['astra_usd']:>7,.0f} | {c['sol_usd']:>5,.0f} "
-              f"| {c['astra_usd'] + c['sol_usd']:>7,.0f} | {c['week_pct']:>10.1f}% |")
+              f"| {c['week_pct']:>5.1f}% |")
     usd = t["astra_usd"] + t["sol_usd"]
     seen = t["week_pct"] - every.get("(not in rollouts)", {}).get("week_pct", 0)
     if seen:
@@ -401,15 +401,14 @@ def main():
     t = collections.Counter()
     for r in rooms:
         t.update(rooms[r])
-    print("| Clean room         | Runs | Wall h | Agent h | Astra # |  Sol # |  Mtok | Prompts |")
-    print("|--------------------|-----:|-------:|--------:|--------:|-------:|------:|--------:|")
+    print("| Clean room         | Runs | Wall h | Agent h | Astra # |  Sol # | Prompts |")
+    print("|--------------------|-----:|-------:|--------:|--------:|-------:|--------:|")
     for r in order + ["**total**"]:
         c = rooms.get(r, t)
         if r == "(not in rollouts)":
             continue
-        tok = sum(c[f + "_tok"] for f in ("astra", "sol", "other"))
         print(f"| {r:<18} | {c['sessions']:>4,} | {c['wall_h']:>6,.1f} | {c['agent_h']:>7,.1f} "
-              f"| {c['astra_calls']:>7,} | {c['sol_calls']:>6,} | {tok / 1e6:>5,.0f} | {c['prompts']:>7,} |")
+              f"| {c['astra_calls']:>7,} | {c['sol_calls']:>6,} | {c['prompts']:>7,} |")
 
 
 if __name__ == "__main__":

@@ -1,8 +1,8 @@
 # Fable usage per clean room
 
-> Written by: Claude. Two machines, added up: the Mac mini's last
-> snapshot (2026-12-04 17:30 UTC; it's powered down) and the MacBook's
-> (2026-12-13 10:33 UTC). Each machine saves its own,
+> Written by: Claude. Two machines, added up: the Mac mini's snapshot
+> (2026-12-15 20:04 UTC) and the MacBook's (2026-12-15 20:14 UTC). Each
+> machine saves its own,
 > `stats/<machine>.csv`, with `python3 -I cleanroom-stats.py --save`. To
 > refresh this table, run that on each machine, then
 > `python3 -I fable-usage.py` (both are in this folder) and paste the
@@ -18,16 +18,16 @@ Fable dollars.
 
 | Clean room   |   mac-mini |    macbook | Fable $ | % of a week |
 |--------------|-----------:|-----------:|--------:|------------:|
+| nalati       |        301 |      1,130 |   1,431 |        238% |
 | showcase     |      1,174 |          0 |   1,174 |        196% |
-| brasscap     |      1,101 |          0 |   1,101 |        184% |
-| nalati       |        301 |        541 |     842 |        140% |
+| brasscap     |      1,101 |          0 |   1,101 |        183% |
 | driftwood    |        152 |        558 |     710 |        118% |
-| mossgate     |        533 |          0 |     533 |         89% |
-| pine-hollow  |        471 |          0 |     471 |         78% |
+| mossgate     |        532 |          0 |     532 |         89% |
+| pine-hollow  |        471 |          0 |     471 |         79% |
 | signal-dunes |        244 |          0 |     244 |         41% |
 | sky-reach    |        211 |          0 |     211 |         35% |
 | nine-dragon  |         86 |          0 |      86 |         14% |
-| **total**    |      4,273 |      1,099 |   5,372 |        895% |
+| **total**    |      4,273 |      1,688 |   5,961 |        994% |
 
 One weekly Fable allowance taken as $600 at list price (Jake,
 2026-11-30: *"lets assume its like 600$"*).
@@ -36,52 +36,78 @@ One weekly Fable allowance taken as $600 at list price (Jake,
 
 Jake, 2026-12-13: *"basically whatever your doign to measure fable &
 opus claude usage, we need to do something ismilar for measuring astra
-& sol codex sessions"*. `python3 -I codex-usage.py` prints these, from
-the MacBook's Codex rollouts since 11-25 (the first clean room), as of
-2026-12-13 10:35 UTC. The Mac mini's Codex (Pine Hollow's and
-Mossgate's Astra batches, 12-03 and 12-04) is on its own disk and isn't
-here.
+& sol codex sessions"*; 2026-12-15: *"merge the macbook & mini totals
+correctly"*, *"for both claude & codex"*. `python3 -I codex-usage.py`
+prints these, both machines' rollouts since 11-25 (the first clean
+room), as of 2026-12-15 20:14 UTC. The machine columns are Codex $.
 
-| Clean room         | Astra $ | Sol $ | Codex $ | % of a week |  Mtok |
-|--------------------|--------:|------:|--------:|------------:|------:|
-| signal-dunes       |      49 |     8 |      58 |        2.8% |   125 |
-| driftwood          |      51 |     1 |      52 |        6.8% |    58 |
-| nalati             |      21 |     7 |      28 |        4.2% |    56 |
-| (not a clean room) |      44 |   629 |     672 |       82.2% | 4,472 |
-| (not in rollouts)  |       0 |     0 |       0 |       46.0% |     0 |
-| **total**          |     165 |   644 |     810 |      142.0% | 4,712 |
+| Clean room         | mac-mini |  macbook | Astra $ | Sol $ | Week % |
+|--------------------|---------:|---------:|--------:|------:|-------:|
+| signal-dunes       |        0 |    1,610 |   1,371 |   238 |  84.5% |
+| mossgate           |    1,187 |        0 |     887 |   300 | 122.6% |
+| showcase           |      591 |        0 |     586 |     6 |  75.4% |
+| pine-hollow        |      164 |        0 |     164 |     0 |  21.0% |
+| nalati             |        0 |       67 |      23 |    44 |   6.5% |
+| driftwood          |        0 |       52 |      51 |     1 |   7.5% |
+| brasscap           |        7 |        0 |       7 |     0 |   0.7% |
+| (not a clean room) |      191 |      672 |     225 |   638 |  95.7% |
+| (not in rollouts)  |        0 |        0 |       0 |     0 |   5.0% |
+| **total**          |    2,141 |    2,401 |   3,314 | 1,227 | 419.0% |
+
+Per machine. The Mac mini:
 
 | Clean room         | Runs | Wall h | Agent h | Astra # |  Sol # | Prompts |
 |--------------------|-----:|-------:|--------:|--------:|-------:|--------:|
-| signal-dunes       |    4 |    1.5 |     3.3 |     564 |    217 |      26 |
+| mossgate           |   36 |   27.9 |    73.0 |  11,771 | 10,153 |     115 |
+| showcase           |   63 |   24.2 |    31.1 |   6,558 |    526 |     123 |
+| pine-hollow        |    3 |    7.9 |     8.0 |   1,912 |      0 |       1 |
+| brasscap           |   32 |    0.3 |     0.8 |     140 |      0 |       0 |
+| (not a clean room) |  139 |    6.1 |    12.9 |   2,029 |    882 |       4 |
+| **total**          |  273 |   66.4 |   125.8 |  22,410 | 11,561 |     243 |
+
+The MacBook:
+
+| Clean room         | Runs | Wall h | Agent h | Astra # |  Sol # | Prompts |
+|--------------------|-----:|-------:|--------:|--------:|-------:|--------:|
+| signal-dunes       |    9 |   27.1 |    65.6 |  15,933 |  6,985 |      76 |
+| nalati             |   46 |    6.4 |     6.7 |     316 |  1,839 |      15 |
 | driftwood          |  151 |    2.1 |     3.7 |     868 |     32 |       0 |
-| nalati             |   28 |    2.9 |     3.0 |     274 |    404 |      14 |
 | (not a clean room) |  744 |   48.5 |    90.9 |     513 | 21,292 |      20 |
-| **total**          |  927 |   55.0 |   100.9 |   2,219 | 21,945 |      60 |
+| **total**          |  950 |   84.1 |   166.9 |  17,630 | 30,148 |     111 |
 
 Runs are rollouts (sessions, sub-agent threads and jobs); Astra # and
 Sol # are responses.
 
-- **% of a week is measured.** Codex records its weekly meter in every
+- **Week % is measured.** Codex records its weekly meter in every
   rollout, so it doesn't need an assumed allowance like Fable's $600.
   Each rise of the meter is shared among the rooms by the Codex $ each
   spent since the last rise. By that measure, 100% of a Codex week is
-  about **$843** of list-price Codex ($810 over the 96% the MacBook's
-  rollouts moved).
-- **(not in rollouts)** is meter that rose with no MacBook spend to
-  explain it: 3% to 45% on 12-04, while the Mac mini ran its Astra
-  batches, and 48% to 55% on 12-05 to 12-06.
+  about **$1,097** of list-price Codex ($4,542 over the 414% both
+  machines' rollouts moved).
+- **One meter, both machines.** The two machines are on one Codex
+  account and read the same meter (3,594 paired readings agree
+  exactly). In 11 hours both ran Codex at once, so meter shared per
+  machine and added up would count those rises twice. Each machine
+  saves its timeline (`stats/<machine>-codex-spend.csv`, $ per minute
+  per room, and `-codex-meter.csv`, the meter's new highs) and the
+  meter is shared once over both. Every timeline is rounded the same
+  way, so both machines print the same table.
+- **(not in rollouts)** is meter that rose with no spend in either
+  machine's rollouts: 5%, the web or a third device. Each machine
+  alone left 42% to 46% unexplained, the other machine's runs.
 - **(not a clean room)** is Codex in shard-showcase, shard-format,
   engine and other repos: mostly Sol lanes.
-- **Dollars and meter disagree by room.** Driftwood's $52 moved 6.8%,
-  Signal Dunes' $58 only 2.8% (its run is hours old and mostly cache
-  reads). The meter doesn't track list price exactly, so read both.
+- **Dollars and meter disagree by room.** Driftwood's $52 moved 7.5%,
+  Signal Dunes' $1,610 84.5% and Mossgate's $1,187 122.6%. The meter
+  doesn't track list price exactly, so read both.
 - **Driftwood** is 151 small Astra jobs from its Claude session:
   concept-art targets, textures, look-loop gap lists, plus the
   `driftwood-astra-1` folder. **Signal Dunes** is one Codex TUI session
   on gpt-6.3-astra with Sol sub-agents. **Nalati** is Codex helpers to
-  its Claude session: 19 in the room, 7 look-loop jobs from a scratch
-  folder.
+  its Claude session: in the room and look-loop jobs from scratch
+  folders. On the Mac mini, **Mossgate** and **the Showcase** ran
+  Codex beside their Claude sessions (the Showcase from 12-01, Mossgate
+  mostly on 12-06), and **Pine Hollow** one Astra batch on 12-04.
 
 ## Last 24 hours on the MacBook
 

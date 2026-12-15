@@ -1,6 +1,6 @@
 # 2026-12-15: the Mac mini's usage, merged with the MacBook's
 
-> Written by: Claude. State: in progress (CS1 of the stats plan).
+> Written by: Claude. State: pushed; CS1 of the stats plan done.
 
 Jake: *"now we want to run the mac mini version of those scripts too"*,
 *"and merge the macbook & mini totals correctly"*, *"for both claude &
@@ -26,3 +26,12 @@ codex"*.
 - The MacBook saved its snapshot and Codex timeline the same day (to
   12-15): with both timelines merged, the meter no machine explains
   fell from 42-46% to 5%.
+- Docs refreshed from the MacBook's print (its checkouts are current):
+  $5,961 of Fable (993% of a $600 week), $4,794 of Opus, $4,542 of
+  Codex at list across both machines; a Codex week is about $1,097.
+  The Mac mini prints the same merged Codex table to the decimal.
+- Gotchas: over SSH the MacBook needs `zsh -lc` (python3, cloc) or
+  `zsh -ilc` (node, for the git hooks), and it can't push over HTTPS
+  there, so its commit came to origin through the Mac mini
+  (`git fetch macbook:...`, fast-forward, push). Two tables were
+  narrowed to fit 80 columns.

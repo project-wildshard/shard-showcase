@@ -329,13 +329,13 @@ def main():
               f"| {s['codex_week_pct']:>6.1f}% | {s['codex_tokens'] / 1e6:>10,.1f} "
               f"| {s['codex_agent_h']:>7,.1f} | {s['codex_prompts']:>7,.0f} |")
     print("\nCodex % is the room's share of the Codex weekly meter (codex-usage.py).\n")
-    print("| Machine    | Fable $ | % of a week | Opus $ | Wall h | Agent h | Fable agent h |")
-    print("|------------|--------:|------------:|-------:|-------:|--------:|--------------:|")
+    print("| Machine    | Fable $ | Week % | Opus $ | Wall h | Agent h | Fable agent h |")
+    print("|------------|--------:|-------:|-------:|-------:|--------:|--------------:|")
     for m in names + ["**total**"]:
         rs = list(machines[m].values()) if m in machines else [r for x in machines.values()
                                                                for r in x.values()]
         g = lambda k: sum(r[k] or 0 for r in rs)
-        print(f"| {m[:10]:<10} | {g('fable_usd'):>7,.0f} | {100 * g('fable_usd') / 600:>10.0f}% "
+        print(f"| {m[:10]:<10} | {g('fable_usd'):>7,.0f} | {100 * g('fable_usd') / 600:>5.0f}% "
               f"| {g('opus_usd'):>6,.0f} | {g('wallclock_h'):>6,.1f} | {g('agent_h'):>7,.1f} "
               f"| {g('fable_agent_h'):>13,.1f} |")
 
