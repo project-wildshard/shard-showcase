@@ -2105,3 +2105,11 @@ The travel review steers with the canvas and sprints with the ordinary movement 
 ```sh
 node demos/infinite-frontier/capture-kestrel-road-end-to-end.mjs LOCAL_REVIEW_URL OUTPUT_DIR
 ```
+
+## Swimming on the high terraces
+
+The seven authored pool levels feed the normal game’s swimming and camera logic rather than its sea-level plane. Local waves react to a passing swimmer, and the native review walks down the chalk shore, swims at 135 m elevation, then walks back onto dry land without reloading.
+
+```sh
+node demos/infinite-frontier/capture-opal-swim-and-shore.mjs LOCAL_REVIEW_URL OUTPUT_DIR
+```

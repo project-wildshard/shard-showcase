@@ -1,0 +1,11 @@
+import assert from 'node:assert/strict';
+import {opalWaterAt,opalSwimEntry,opalBasins,opalSeat} from './opal-terraces.mjs';
+import {chooseSwimming,surfaceSwimStep} from './frontier-surface-swim.mjs';
+import {groundAtWalk} from './world.mjs';
+const a=opalSwimEntry(),b=opalBasins[1],p=opalSeat(b.s,b.t),h=opalWaterAt(p.x,p.z);
+assert(opalWaterAt(a.x,a.z)===null&&h.id===1&&h.y===135);
+const floor=groundAtWalk(p.x,p.z);assert(chooseSwimming(false,134.9,floor,h.y)&&!chooseSwimming(false,134.9,floor));
+let q={...p,y:130,vx:0,vy:0,yaw:a.yaw,pitch:0};
+for(let i=0;i<45;i++)q=surfaceSwimStep(q,{forward:true,back:false,left:false,right:false,fast:false},.035,groundAtWalk,()=>true,h.y);
+assert(Math.abs(q.y-133.83)<.00002&&Math.hypot(q.x-p.x,q.z-p.z)>10);
+console.log({pool:h.id,surface:h.y,swimmerFoot:q.y,swam:Math.hypot(q.x-p.x,q.z-p.z)});

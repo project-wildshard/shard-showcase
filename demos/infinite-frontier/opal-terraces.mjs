@@ -69,3 +69,17 @@ export function opalArrival(){
  const a=OPAL_LANDMARK,b=opalSeat(-1760,-100);
  return {...a,yaw:Math.atan2(b.x-a.x,b.z-a.z),pitch:-.08};
 }
+
+export function opalWaterAt(x,z){
+ if(Math.abs(x-O.x)>5070||Math.abs(z-O.z)>3180)return null;
+ const {s,t}=opalLocal(x,z);
+ for(const b of opalBasins){
+  if(Math.abs(s-b.s)>b.a*1.23||Math.abs(t-b.t)>b.b*1.45)continue;
+  if(opalBasinRadius(b,s,t)<=.972)return {y:b.y,id:b.i};
+ }
+ return null;
+}
+export function opalSwimEntry(){
+ const b=opalBasins[1],a=opalSeat(...opalBasinOffset(b,Math.PI*1.59,1.082)),p=opalSeat(...opalBasinOffset(b,Math.PI*1.59,.79));
+ return {...a,yaw:Math.atan2(p.x-a.x,p.z-a.z),pitch:-.10};
+}
