@@ -1,5 +1,5 @@
 import {coatEmberFan,emberFanWater} from './emberbraid-fan-material.mjs';
-import {emberBraidZone,emberRimEntry} from './emberbraid-fan-field.mjs';
+import {emberBraidZone,emberRimEntry,emberDescentEntry} from './emberbraid-fan-field.mjs';
 import {staveTwilight} from './nacre-stavehaven-light-field.mjs';
 import {staveFisheryNear,buildStaveFishery} from './nacre-stavehaven-fishery.mjs';
 import {staveStrataNear,buildStaveStrata} from './nacre-stavehaven-strata.mjs';
@@ -611,6 +611,7 @@ const expeditions={
  'opal-reed-pier':mode==='opal-reed-pier'?opalPierEntry():null,
  'opal-gauge':mode==='opal-gauge'?opalGaugeEntry():null,
  'veilbreak-rain-window':mode==='veilbreak-rain-window'?openRainWindow():null,
+ 'emberbraid-descent':mode==='emberbraid-descent'?emberDescentEntry():null,
  'emberbraid-rim':mode==='emberbraid-rim'?emberRimEntry():null,
  'nacre-stavehaven':mode==='nacre-stavehaven'?stavehavenEntry():null,
  'nacre-outer-harp':mode==='nacre-outer-harp'?nacreHarpEntry():null,

@@ -1,4 +1,4 @@
-import {emberRimPoint} from './emberbraid-fan-field.mjs';
+import {emberRimPoint,EMBER_DESCENT,EMBER_DESCENT_LENGTH,emberSeat} from './emberbraid-fan-field.mjs';
 import {STAVEHAVEN_TRACE} from './nacre-sound-field.mjs';
 import {staveTraceLength} from './nacre-stavehaven-field.mjs';
 import {NACRE_COAST_COURSE,NACRE_HARP_COURSE,NACRE_STAVE_COURSE} from './nacre-coast-skiff-route.mjs';
@@ -43,3 +43,6 @@ export const arcRoadLandmarks=[
 const emberRimLine=Array.from({length:92},(_,i)=>emberRimPoint(-4600+i*99));
 gradedRoutes.push({id:'atlas-emberbraid-east-rim',name:'Emberbraid Banded Rim',colour:'#ac7b63',
  length:emberRimLine.slice(1).reduce((m,q,i)=>m+Math.hypot(q.x-emberRimLine[i].x,q.z-emberRimLine[i].z),0),points:emberRimLine});
+
+gradedRoutes.push({id:'atlas-emberbraid-saffron-descent',name:'Emberbraid · Saffron Descent',colour:'#b79567',
+ length:EMBER_DESCENT_LENGTH,points:EMBER_DESCENT.map(q=>emberSeat(q.s,q.v))});

@@ -2777,3 +2777,11 @@ Far beyond Ivory Gorge, three rivers split around pale bars inside a rust-red se
 ```sh
 node demos/infinite-frontier/capture-emberbraid-rim-native.mjs LOCAL_REVIEW_URL OUTPUT_DIR
 ```
+
+### Emberbraid: down to Saffron Bar
+
+A 1.41 km dry switchback drops from the high trail into a braided river bar. The graded earth path stays above the water and the Atlas marks the dry landing.
+
+```sh
+node demos/infinite-frontier/capture-emberbraid-saffron-native.mjs LOCAL_REVIEW_URL OUTPUT_DIR
+```

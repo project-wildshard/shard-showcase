@@ -1,4 +1,4 @@
-import {EMBERBRAID} from './emberbraid-fan-field.mjs';
+import {EMBERBRAID,EMBER_DESCENT} from './emberbraid-fan-field.mjs';
 const f=v=>v.toFixed(8),c=f(Math.cos(EMBERBRAID.yaw)),s=f(Math.sin(EMBERBRAID.yaw));
 const geometry=`
  vec2 d0=worldP-vec2(${f(EMBERBRAID.x)},${f(EMBERBRAID.z)});
@@ -7,6 +7,11 @@ const geometry=`
  float b0=q.y-terrace, bank=abs(b0);
  float province=(1.-smoothstep(10100.,12320.,abs(q.x)))*(1.-smoothstep(2328.,4310.,bank));
 `;
+const road=EMBER_DESCENT.slice(1).map((b,i)=>{
+ const a=EMBER_DESCENT[i],ds=b.s-a.s,dv=b.v-a.v;
+ return `{vec2 r=q-vec2(${f(a.s)},${f(a.v)}),e=vec2(${f(ds)},${f(dv)});
+  vec2 m=r-e*clamp(dot(r,e)/${f(ds*ds+dv*dv)},0.,1.);line=min(line,dot(m,m));}`;
+}).join('');
 export const emberFanWater=`{
  vec2 worldP=p;${geometry}
  if(province>.001){
@@ -51,6 +56,12 @@ export function coatEmberFan(material){
       clay=mix(clay,sedge,.56*smoothstep(15.,30.,pY)*(1.-smoothstep(38.,58.,pY))*smoothstep(.45,.75,cut)*(1.-face));
       float path=abs(q.y-(terrace+721.+73.*sin(q.x*.0014-.3)));
       clay=mix(clay,ash*.94,(1.-smoothstep(3.2,6.4,path))*smoothstep(-4700.,-4440.,q.x)*(1.-smoothstep(4300.,4570.,q.x)));
+      if(q.x>-827.&&q.x<32.&&q.y>-106.&&q.y<905.){
+       float line=777.;
+       ${road}
+       float dust=(1.-smoothstep(8.,33.,line))*(.84+.16*grain);
+       clay=mix(clay,mix(ash,vec3(.660,.464,.277),.28+.15*grain),dust);
+      }
       diffuseColor.rgb=mix(diffuseColor.rgb,clay,province*.985);
       roughnessFactor=mix(roughnessFactor,.93-.14*(1.-smoothstep(8.7,14.,pY)),province);
      }

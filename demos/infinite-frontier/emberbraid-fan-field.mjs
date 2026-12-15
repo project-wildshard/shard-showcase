@@ -43,6 +43,8 @@ export function emberBraidHeight(x,z,bed,N){
  const vTrail=Math.abs(v-emberRimV(s));
  const tread=(1-sm(4.4,35,vTrail))*sm(-5250,-4600,s)*(1-sm(4410,4820,s));
  h=blend(h,emberTrailY(s),tread);
+ const d=emberDescentAt(s,v);
+ if(d)h=blend(h,d.y,1-sm(4.,31.,d.dist));
  return blend(bed,h,w);
 }
 export const EMBER_FAN_MARK={id:'emberbraid-fan',name:'Emberbraid Fan',...emberSeat(86,emberRimV(86)),major:true,tint:'#be7454'};
@@ -52,3 +54,35 @@ export function emberRimEntry(){
  const a=emberRimPoint(-170),b=emberRimPoint(-112);
  return {...a,yaw:Math.atan2(b.x-a.x,b.z-a.z),pitch:-.09};
 }
+
+// A long switchback follows splash-free straths from the rim down to a
+// dry island between the inner channels. It meets the existing rim by grade.
+export const EMBER_DESCENT=[
+ [-58,null,null],[-204,639,99],[-344,587,86],[-282,555,76],
+ [-127,510,64],[-73,466,53],[-216,427,43],[-374,395,34],
+ [-555,355,26],[-660,274,21],[-713,226,18],[-770,169,16]
+].map(([s,v,y])=>({s,v:v===null?emberRimV(s):emberAxis(s)+v,y:y??emberTrailY(s)}));
+const descent=EMBER_DESCENT.slice(1).map((b,i)=>{
+ const a=EMBER_DESCENT[i],ds=b.s-a.s,dv=b.v-a.v,len=Math.hypot(ds,dv);
+ return {a,b,ds,dv,len};
+});
+export const EMBER_DESCENT_LENGTH=descent.reduce((m,x)=>{x.before=m;return m+x.len;},0);
+export function emberDescentLocalPoint(t){
+ const i=clip(t/EMBER_DESCENT_LENGTH)*EMBER_DESCENT_LENGTH;
+ const x=descent.find(q=>i<=q.before+q.len)??descent.at(-1),u=(i-x.before)/x.len;
+ return {s:x.a.s+x.ds*u,v:x.a.v+x.dv*u,y:blend(x.a.y,x.b.y,u)};
+}
+export function emberDescentAt(s,v){
+ if(s<-840||s>28||v< -120||v>909)return null;
+ let q=null,best=1375;
+ for(const x of descent){
+  const ds=s-x.a.s,dv=v-x.a.v,t=clip((ds*x.ds+dv*x.dv)/(x.len*x.len)),k=(ds-x.ds*t)**2+(dv-x.dv*t)**2;
+  if(k<best){best=k;q={y:blend(x.a.y,x.b.y,t),dist:Math.sqrt(k),along:x.before+x.len*t};}
+ }
+ return q;
+}
+export const emberDescentPoint=t=>{const p=emberDescentLocalPoint(t);return emberSeat(p.s,p.v);};
+export function emberDescentEntry(){
+ const a=emberDescentPoint(0),b=emberDescentPoint(14);return {...a,yaw:Math.atan2(b.x-a.x,b.z-a.z),pitch:-.094};
+}
+export const EMBER_SAFFRON_BAR={id:'emberbraid-saffron-bar',name:'Emberbraid · Saffron Bar',...emberDescentPoint(EMBER_DESCENT_LENGTH),tint:'#c59d61'};
