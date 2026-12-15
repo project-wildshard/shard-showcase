@@ -2433,3 +2433,11 @@ Travel between Veilbreak and Nacre through the live terrain using the Continenta
 ```sh
 node demos/infinite-frontier/capture-veilbreak-to-nacre-landing-native.mjs LOCAL_REVIEW_URL OUTPUT_DIR
 ```
+
+## Beneath the Morrowpine canopy
+
+Denser pine crowns vary by age and branch habit. Rooted multi-frond ferns fill the wet ground and leave the river, route and Rainsong Bridge clear. The image proof is native walking-height gameplay.
+
+```sh
+node demos/infinite-frontier/capture-morrowpine-fern-floor-native.mjs LOCAL_REVIEW_URL OUTPUT_DIR
+```

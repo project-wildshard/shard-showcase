@@ -1,3 +1,4 @@
+import {morrowFernFloor} from './morrowpine-fern-floor.mjs';
 import {morrowSpanEntry,morrowSpanLocal} from './morrowpine-ropebridge-field.mjs';
 import {buildMorrowBridge,morrowBridgeNear,morrowBridgeFloor,morrowBridgeClear} from './morrowpine-ropebridge.mjs';
 import {growMorrowCanopy} from './morrowpine-canopy.mjs';
@@ -692,7 +693,7 @@ function centerOuterShadow(force=false){
 let aerialSwaps=[],streamPeakSlice=0,maxStreamPending=0;
 function discardTerrainCell(k){
  const old=tiles.get(k);if(!old)return;
- liveWorld.remove(old.group);old.mesh.geometry.dispose();old.morrowPines?.dispose();old.detail?.mesh.geometry.dispose();old.forms?.mesh.geometry.dispose();old.nacreShingle?.mesh.geometry.dispose();
+ liveWorld.remove(old.group);old.mesh.geometry.dispose();old.morrowPines?.dispose();old.morrowFerns?.dispose();old.detail?.mesh.geometry.dispose();old.forms?.mesh.geometry.dispose();old.nacreShingle?.mesh.geometry.dispose();
  old.group.traverse(o=>{if(o.isInstancedMesh)o.dispose();});tiles.delete(k);gone++;
 }
 function warmTerrainCell(a,aerial){
@@ -709,6 +710,8 @@ function warmTerrainCell(a,aerial){
   const morrowPines=growMorrowCanopy(a.x,a.z,a.n,budget.forestBand,sit);
   if(morrowPines)group.add(morrowPines.root);
   const detailed=budget.detailed;
+  const morrowFerns=detailed?morrowFernFloor(a.x,a.z,a.n,sit):null;
+  if(morrowFerns)group.add(morrowFerns.mesh);
   const maritime=blackglassRegion((a.x+.5)*TILE,(a.z+.5)*TILE);
   const saline=maritime>.52?makeSaltMeadow(a.x,a.z,a.n,a.ring,sit):null;
   if(saline)group.add(saline.root);
@@ -718,7 +721,7 @@ function warmTerrainCell(a,aerial){
   if(nacreShingle)group.add(nacreShingle.mesh);
   const formed=budget.formed,forms=formed?makeRegionFormations(a.x,a.z,a.n,sit):null;
   if(forms)group.add(forms.mesh);
-  liveWorld.add(group);tiles.set(a.key,{group,mesh,n:a.n,detailed,detail,formed,forms,nacreShingle,morrowPines,woodland,saline,forest,understory,palms,forestBand:budget.forestBand});newChunks++;
+  liveWorld.add(group);tiles.set(a.key,{group,mesh,n:a.n,detailed,detail,formed,forms,nacreShingle,morrowPines,morrowFerns,woodland,saline,forest,understory,palms,forestBand:budget.forestBand});newChunks++;
 }
 function finishAerialSwaps(){
  if(!aerialSwaps.length)return;
@@ -1962,7 +1965,9 @@ if(!legacyWeather){
  water.material.uniforms.fogColor.value.copy(weatherSky.fog());water.material.uniforms.skyReflection.value.copy(weatherSky.reflection());
 }
 updateHorizon();updateWaterMirror();renderer.render(scene,camera);
-window.frontierState=()=>({morrowBridge:morrowBridge?{...morrowBridge.receipt,...morrowSpanLocal(state.x,state.z)}:null,morrowPines:[...tiles.values()].reduce((t,v)=>{
+window.frontierState=()=>({morrowFernFloor:[...tiles.values()].reduce((t,v)=>{
+ const a=v.morrowFerns;if(a){t.ferns+=a.ferns;t.pinnae+=a.pinnae;t.grass+=a.grass;}return t;
+ },{ferns:0,pinnae:0,grass:0}),morrowBridge:morrowBridge?{...morrowBridge.receipt,...morrowSpanLocal(state.x,state.z)}:null,morrowPines:[...tiles.values()].reduce((t,v)=>{
  const p=v.morrowPines;if(p){t.adults+=p.adults;t.young+=p.young;t.sprays+=p.sprays;}return t;
  },{adults:0,young:0,sprays:0}),nacreGannets:nacreGannets?{...nacreGannets.receipt,...nacreGannets.state()}:null,cameraRig:{fov:camera.fov,aspect:camera.aspect},nacreShingle:[...tiles.values()].reduce((t,a)=>{
  const q=a.nacreShingle;if(q){t.flake+=q.flake;t.grass+=q.grass;}return t;

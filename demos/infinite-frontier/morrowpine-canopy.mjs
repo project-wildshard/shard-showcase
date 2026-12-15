@@ -4,7 +4,7 @@ import {TILE,hash,noise,SEED,renderedHeight,NEAR,WATER} from './world.mjs';
 import {morrowZone,morrowLocal,morrowChannel,morrowWetRadius,morrowTrail} from './morrowpine-basin-field.mjs';
 const R=(a,b,k)=>hash(a,b,SEED+84181+k);
 const bark=['#5e4b3d','#77634d','#4d473d','#8c7254'].map(c=>new T.Color(c));
-const needle=['#253f37','#2e5142','#407054','#638063','#385348'].map(c=>new T.Color(c));
+const needle=['#233e30','#345946','#48765a','#7a925b','#426c50'].map(c=>new T.Color(c));
 const trunkMat=new T.MeshStandardMaterial({vertexColors:true,roughness:.94});
 let alpha;
 function needlesTexture(){
@@ -27,10 +27,10 @@ function needlesTexture(){
   for(const m of [side,-side]){
    const amp=(19+34*Math.sin((s+.03)*Math.PI)**.71)*(1-.29*s)*(.79+.27*R(i,m,13));
    const xx=N*.493+(R(i,m,31)-.49)*4,dy=12+13*s;
-   line(xx,y,xx+m*amp,y+dy,1.93);
+   line(xx,y,xx+m*amp,y+dy,2.13);
    for(let k=0;k<14;k++){
     const u=k/15,x=xx+m*amp*u,yy=y+dy*u,r=6.1+7.83*Math.sin(u*Math.PI)+4*R(i,k,31);
-    if(R(i,k+m,32)<.89){line(x,yy,x-m*(.42*r),yy+r,1.14);line(x,yy,x+m*.63*r,yy-.62*r,1.06);}
+    if(R(i,k+m,32)<.89){line(x,yy,x-m*(.42*r),yy+r,1.54);line(x,yy,x+m*.72*r,yy-.73*r,1.30);}
    }
   }
  }
@@ -129,21 +129,21 @@ export function growMorrowCanopy(cx,cz,n=NEAR,lod=0,sample=null){
    const u=s/sections,w=(s+1)/sections;
    twig(anchor(u),anchor(w),base*(1-u)**1.29+.034,base*(1-w)**1.29+.024,(seed+s)&1023);
   }
-  const rings=lod>2?4:7,arms=lod>2?3:4;
+  const stand=R(a,b,309),rings=stand>.67?10:8,arms=stand>.67?5:4;
   for(let k=0;k<rings;k++){
-   const t=.195+.76*k/rings;
+   const t=.135+(.77+.04*stand)*k/rings;
    const start=anchor(t);
    for(let l=0;l<arms;l++){
     const angle=theta+2.39996*(k*arms+l)+.28*(R(seed+k,l,18)-.5),si=Math.sin(angle),co=Math.cos(angle);
-    const arm=h*(.147+.075*R(seed+k,l,21))*(.97-t)*(.92+.16*forest);
+    const arm=h*(.152+.093*R(seed+k,l,21))*(.99-t)*(.93+.20*forest)*(.85+.23*stand);
     const m=start.clone().add(radial(arm*.54*si,-.20*arm,arm*.54*co)),end=start.clone().add(radial(arm*si,-.26*arm+.12*arm*t,arm*co));
     if(lod<3){twig(start,m,base*.20*(1-t),base*.12*(1-t),(seed+k+l)&1023);twig(m,end,base*.12*(1-t),.021,(seed+k+l+1)&1023);}
     const tint=needle[(k+l+(seed&3))%needle.length];
-    card(start.clone().lerp(m,.29),end,arm*.38,angle,tint);
-    card(m,end.clone().add(radial(si*arm*.22,arm*.21,co*arm*.22)),arm*.30,angle+1.38,tint);
+    card(start.clone().lerp(m,.29),end,arm*.46,angle,tint);
+    card(m,end.clone().add(radial(si*arm*.22,arm*.21,co*arm*.22)),arm*.38,angle+1.38,tint);
     if(lod<3){
-     card(start.clone().lerp(m,.65),end.clone().add(radial(co*.26*arm,.19*arm,-si*.26*arm)),arm*.29,angle-.73,tint);
-     card(m,end.clone().add(radial(-co*.25*arm,-.14*arm,si*.25*arm)),arm*.22,angle+3.02,tint);
+     card(start.clone().lerp(m,.65),end.clone().add(radial(co*.26*arm,.19*arm,-si*.26*arm)),arm*.34,angle-.73,tint);
+     card(m,end.clone().add(radial(-co*.25*arm,-.14*arm,si*.25*arm)),arm*.30,angle+3.02,tint);
     }
    }
   }
