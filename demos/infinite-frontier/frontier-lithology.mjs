@@ -100,6 +100,23 @@ export function coatFrontierLithology(m,origin,useRebasedNormals=true,useMarineL
      ridgeStone=mix(ridgeStone,ridgeStone*vec3(1.1,1.02,.89),.53*plate);
      terrain=mix(terrain,ridgeStone,ridgePatch*.80);
     }
+    vec2 needleFace=vec2(breakF.x-690.,-breakF.y-62.);
+    float limestoneBed=(1.-smoothstep(.72,1.,length(vec2(needleFace.x/100.,(needleFace.y+61.)/73.))))*
+      smoothstep(17.,36.,p.y)*(1.-smoothstep(116.,154.,p.y))*slope;
+    if(limestoneBed>.003){
+     float aspect=sign(needleFace.x+.15*needleFace.y);
+     float bands=(p.y+.34*needleFace.x-.174*needleFace.y+3.79*fBm(slab*.047+16.3))*.263;
+     float fall=.5+.5*cos(6.2831853*bands);
+     float plates=smoothstep(.47,.88,fall);
+     float wet=exp(-max(0.,p.y-12.)*.019)*(.28+.72*fractured);
+     float chip=lsN(slab*vec2(2.1,1.1)+warp*.8)*.7+lsN(slab*vec2(7.6,5.3))*.3;
+     float edgeTint=smoothstep(.31,.74,stone+.16*plate+.04*aspect);
+     vec3 honey=mix(vec3(.126,.147,.148),vec3(.435,.387,.295),edgeTint);
+     float anti=1.-smoothstep(.045,.39,pw);
+     honey*=.86+.19*plates+.096*chip*anti;
+     honey=mix(honey,honey*vec3(.72,.87,.86),wet*.68);
+     terrain=mix(terrain,honey,limestoneBed*.83);
+    }
     float wood=1.-smoothstep(.66,1.,length((xz-vec2(1100.,3815.))/vec2(630.,915.)));
     float rainwest=(1.-smoothstep(.56,1.,length((xz-vec2(50.,3365.))/vec2(630.,565.))))*.72;
     float raineast=(1.-smoothstep(.54,1.,length((xz-vec2(516.,3710.))/vec2(550.,656.))))*.88;
@@ -135,6 +152,6 @@ export function coatFrontierLithology(m,origin,useRebasedNormals=true,useMarineL
    #endif
   `);
  };
- m.customProgramCacheKey=()=>'frontier-triplanar-lithology-11-coast-fault';
+ m.customProgramCacheKey=()=>'frontier-triplanar-lithology-12-needle-strata';
  return m;
 }

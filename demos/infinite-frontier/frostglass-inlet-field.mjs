@@ -1,3 +1,4 @@
+import {needleExposure} from './frostglass-needle-exposure.mjs';
 import {frostRidgeHeight} from './frostglass-seaward-ridge.mjs';
 import {needleClimbGrade} from './frostglass-needle-climb-field.mjs';
 import {lanternArchBed,LANTERN_ARCH} from './frostglass-lantern-arch-field.mjs';
@@ -148,6 +149,7 @@ export function frostglassHeight(x,z,bed,N){
  const landing=FROST_QUAYS[1],u=s-landing.s,w=v-landing.v;
  const center=(1-sm(3.5,38,Math.abs(u)))*sm(-7.6,.3,w)*(1-sm(22,61,w));
  land=mix(land,9.41+.53*sm(7.5,25,w),center);
+ land=needleExposure(s-landing.s,(v-landing.v)*landing.dir,land,N);
  land=needleClimbGrade(s-landing.s,(v-landing.v)*landing.dir,land);
  // The low natural lip once poked through the first planks at Needle.
  // Trim only the existing arrival gap and leave the courtyard grade,

@@ -3297,3 +3297,11 @@ Seven slope-aware groves break the bare hillside behind the harbor. Bent trunks 
 ```sh
 node demos/infinite-frontier/capture-frostglass-hinterland-native.mjs LOCAL_REVIEW_URL OUTPUT_DIR
 ```
+
+### Needle Island: exposed limestone beside the switchback
+
+The close cliff flanks have actual shallow bedding displacement and metre-scale material grain; the dock, paved tread and its shoulders remain protected. The camera checks the exposure from the first switchback rather than an off-map viewpoint.
+
+```sh
+node demos/infinite-frontier/capture-frostglass-needle-exposure-native.mjs LOCAL_REVIEW_URL OUTPUT_DIR
+```
