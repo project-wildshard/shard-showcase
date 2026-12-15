@@ -2617,3 +2617,11 @@ Board at Salt Landing, steer the spritsail through the real depth channel, and s
 ```sh
 node demos/infinite-frontier/capture-nacre-coast-skiff-native.mjs LOCAL_REVIEW_URL OUTPUT_DIR
 ```
+
+### Morrowpine: a connected glacial headwall
+
+A continuous escarpment now rises behind Feather Falls. Broad buttresses form distinct noses and three scoured gullies break their face. The terrain profile leaves the riverbanks untouched. The game review walks the Feather Falls trail to turn back toward the headwall.
+
+```sh
+node demos/infinite-frontier/capture-morrowpine-cirque-ridge-native.mjs LOCAL_REVIEW_URL OUTPUT_DIR
+```

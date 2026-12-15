@@ -1,3 +1,4 @@
+import {morrowCirqueRidge} from './morrowpine-cirque-ridge-field.mjs';
 export const MORROW={x:449100,z:68100,yaw:.76};
 const C=Math.cos(MORROW.yaw),S=Math.sin(MORROW.yaw);
 export const smoothMorrow=(a,b,t)=>{const u=Math.max(0,Math.min(1,(t-a)/(b-a)));return u*u*(3-2*u);};
@@ -25,7 +26,8 @@ export function morrowField(x,z,base,N){
  const crease=1-Math.abs(2*N(s*.0312-offset*.0029+8.,offset*.01429-19.)-1);
  const rock=(101*slope+225*edge**2.3+106*fracture**4.2)*talus*(1-.37*crease**5);
  const shoulder=(32*unit+25*rip)*slope+rock+6.1*Math.sin((bank+50)*.011+(s*.00471));
- const old=waterBed+(shelf+shoulder-waterBed)*sm(-3,41,bank);
+ const plain=waterBed+(shelf+shoulder-waterBed)*sm(-3,41,bank);
+ const old=morrowCirqueRidge(s,offset,plain,N);
  const trail=morrowTrail(s),d=Math.abs(v-trail),floor=20.8+3.8*Math.cos(s*.00136+.4)+2.4*Math.sin(s*.00299);
  const path=(1-sm(5.3,29,d))*sm(-4420,-4010,s)*(1-sm(3940,4500,s));
  return base+(old+(floor-old)*path-base)*w;
