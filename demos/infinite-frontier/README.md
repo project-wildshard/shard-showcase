@@ -2257,3 +2257,11 @@ At Reed Pier, F boards an articulated punt on the actual 154 m water surface. Mo
 ```sh
 node demos/infinite-frontier/capture-opal-punt-native.mjs LOCAL_REVIEW_URL OUTPUT_DIR
 ```
+
+## Reedbanks
+
+Rooted near-field blades and amber seed heads break up the chalk along all seven lakes. The reeds sway in world-space wind, and stay clear of the swim entrance, footpaths and working punt. High sail mode hides the more detailed blades.
+
+```sh
+node demos/infinite-frontier/capture-opal-reedbeds.mjs LOCAL_REVIEW_URL OUTPUT_DIR
+```
