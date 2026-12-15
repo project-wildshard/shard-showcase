@@ -1,3 +1,4 @@
+import {MORROW_PASS,MORROW_MERE} from './morrowpine-basin-field.mjs';
 import {NACRE_LANTERN} from './nacre-lantern-field.mjs';
 import {VEIL_CLIMB_START,VEIL_CLIMB_END} from './veilbreak-climb-field.mjs';
 import {NACRE_GROTTO} from './nacre-grotto-field.mjs';
@@ -39,6 +40,7 @@ export const WORLD_VISIT_LIMIT=1e8;
 export const atlasSpans=[1600,4800,16000,54000,160000,420000,720000,1440000];
 export const CONTINENTAL_ATLAS_SPAN=1440000;
 export const continentalLandmarks=[
+ MORROW_PASS,
  NACRE_VISTA,
  VEIL_WEST,
  KESTREL_LANDMARK,
@@ -51,6 +53,7 @@ export const continentalLandmarks=[
 ];
 export const landmarks=[
  ...continentalLandmarks,
+ MORROW_MERE,
  NACRE_HEAD,
  NACRE_LANTERN,
  NACRE_BAR_ENTRY,

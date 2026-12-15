@@ -3,6 +3,7 @@
 import * as T from 'three';
 
 const regimes={
+ morrow:{sky:'#416c83',horizon:'#a7bdb3',sunrise:'#f9d6a0',cloud:'#e1e8dc',under:'#849996',fog:'#94afa7',water:'#769e92',cover:.47,heat:.04},
  nacre:{sky:'#3676a0',horizon:'#bfd4d2',sunrise:'#fff1ba',cloud:'#f7eee3',under:'#879fa8',fog:'#a9c1c5',water:'#82afae',cover:.29,heat:.034},
  veilbreak:{sky:'#3e6890',horizon:'#c1bfbd',sunrise:'#ffe1ad',cloud:'#eedacc',under:'#8790aa',fog:'#afa4a3',water:'#947d78',cover:.19,heat:.083},
  opalSun:{sky:'#2879a5',horizon:'#b6d9e1',sunrise:'#ffe7af',cloud:'#f9f5dc',under:'#a6bbcf',fog:'#b8d4d4',water:'#a9d7d3',cover:.26,heat:.038},
@@ -29,9 +30,10 @@ const regimes={
  seaDay:{sky:'#366e98',horizon:'#b8cbd2',sunrise:'#e1c094',cloud:'#dfebec',under:'#8eaab5',fog:'#a3bdc1',water:'#97b8c9',cover:.37,heat:.08},
 };
 
-export function weatherFor(region,{coast=false,lateCoast=true,oasis=false,fold=false,rift=false,fen=false,desert=false,blueHour=false,russet=false,fenbreak=false,ashlight=false,dolomite=false,windward=false,fernbreak=false,glassrise=false,ashwind=false,cloudroot=false,kestrelDawn=false,opalSun=false,veilbreak=false,nacre=false}={}){
+export function weatherFor(region,{coast=false,lateCoast=true,oasis=false,fold=false,rift=false,fen=false,desert=false,blueHour=false,russet=false,fenbreak=false,ashlight=false,dolomite=false,windward=false,fernbreak=false,glassrise=false,ashwind=false,cloudroot=false,kestrelDawn=false,opalSun=false,veilbreak=false,nacre=false,morrow=false}={}){
  let k='valley';
- if(nacre||region==='Nacre Sound')k='nacre';
+ if(morrow||region==='Morrowpine Basin')k='morrow';
+ else if(nacre||region==='Nacre Sound')k='nacre';
  else if(veilbreak||region==='Veilbreak Escarpment')k='veilbreak';
  else if(opalSun)k='opalSun';
  else if(kestrelDawn)k='kestrelDawn';

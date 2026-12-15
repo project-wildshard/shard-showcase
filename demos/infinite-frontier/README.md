@@ -2409,3 +2409,11 @@ Walk the entire cairned route from valley to Skyledge using the same ordinary co
 ```sh
 node demos/infinite-frontier/capture-veilbreak-full-ladder-native.mjs LOCAL_REVIEW_URL OUTPUT_DIR
 ```
+
+## Morrowpine Basin
+
+Longwater meanders through an outer-continent basin. A dry shelf follows the river below shale ribs and an uneven pine canopy. Nearby pines use tapered branch geometry and needle sprays; distant trees become alpha-tested silhouettes. Walk the actual river shelf to review water, roots and sightlines together.
+
+```sh
+node demos/infinite-frontier/capture-morrowpine-longwater-native.mjs LOCAL_REVIEW_URL OUTPUT_DIR
+```
