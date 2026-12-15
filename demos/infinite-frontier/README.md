@@ -1809,3 +1809,11 @@ The amber reed banks use long, curved leaf blades and slender seed heads. Slow w
 ```sh
 node demos/infinite-frontier/capture-native-local-w877.mjs LOCAL_REVIEW_URL OUTPUT_DIR
 ```
+
+## Weathered lava organs
+
+The fault exposures use shared elevations for subtle iron seams, accumulated ash at their feet, and a lighter upper crust. Pigment interpolates across each facet rather than outlining every ring.
+
+```sh
+node demos/infinite-frontier/capture-native-local-w878.mjs LOCAL_REVIEW_URL OUTPUT_DIR
+```
