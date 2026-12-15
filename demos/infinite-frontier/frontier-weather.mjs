@@ -4,6 +4,7 @@ import * as T from 'three';
 
 const regimes={
  frostglass:{sky:'#275c87',horizon:'#b9c0bf',sunrise:'#ffb577',cloud:'#f3e6d7',under:'#5a7798',fog:'#91aab9',water:'#427d86',cover:.23,heat:.020},
+ frostLast:{sky:"#334969",horizon:"#d3a989",sunrise:"#ffc17c",cloud:"#efc5a6",under:"#716587",fog:"#8d8caa",water:"#687780",cover:.36,heat:.076},
  thunderglass:{sky:'#26486e',horizon:'#a8bac4',sunrise:'#ffdda4',cloud:'#e2e9e5',under:'#597182',fog:'#9eafbd',water:'#7ca3b5',cover:.53,heat:.023},
  morrow:{sky:'#244b67',horizon:'#acb7a8',sunrise:'#ffce94',cloud:'#e5d8bf',under:'#52697b',fog:'#889d9d',water:'#608890',cover:.39,heat:.061},
  ember:{sky:'#2b5571',horizon:'#d8bbaa',sunrise:'#ffad74',cloud:'#e6c8af',under:'#7f8c9e',fog:'#aa9e9a',water:'#789598',cover:.31,heat:.19},
@@ -34,7 +35,7 @@ const regimes={
  seaDay:{sky:'#366e98',horizon:'#b8cbd2',sunrise:'#e1c094',cloud:'#dfebec',under:'#8eaab5',fog:'#a3bdc1',water:'#97b8c9',cover:.37,heat:.08},
 };
 
-export function weatherFor(region,{coast=false,lateCoast=true,oasis=false,fold=false,rift=false,fen=false,desert=false,blueHour=false,russet=false,fenbreak=false,ashlight=false,dolomite=false,windward=false,fernbreak=false,glassrise=false,ashwind=false,cloudroot=false,kestrelDawn=false,opalSun=false,veilbreak=false,nacre=false,outerCopper=0,morrow=false,ember=false,thunderglass=false,frostglass=false}={}){
+export function weatherFor(region,{coast=false,lateCoast=true,oasis=false,fold=false,rift=false,fen=false,desert=false,blueHour=false,russet=false,fenbreak=false,ashlight=false,dolomite=false,windward=false,fernbreak=false,glassrise=false,ashwind=false,cloudroot=false,kestrelDawn=false,opalSun=false,veilbreak=false,nacre=false,outerCopper=0,morrow=false,ember=false,thunderglass=false,frostglass=false,frostCopper=false}={}){
  let k='valley';
  if(frostglass||region==='Frostglass Inlet')k='frostglass';
  else if(thunderglass||region==='Thunderglass Basin')k='thunderglass';
@@ -62,7 +63,7 @@ export function weatherFor(region,{coast=false,lateCoast=true,oasis=false,fold=f
  else if(rift||region==='Sable Rift')k='rift';
  else if(desert||region==='Coralglass Dunes'||region==='Ochre waste')k='dunes';
  else if(region==='Rainwood watershed')k='rainwood';
- const base={id:k,...regimes[k],blue:0,aurora:0};
+ const base={id:k,foldClouds:k==="frostglass"&&frostCopper,...(k==="frostglass"&&frostCopper?regimes.frostLast:regimes[k]),blue:0,aurora:0};
  if(!blueHour){
   if(k!=='nacre'||outerCopper<=.001)return base;
   const distance=Math.min(1,Math.max(0,outerCopper)),far=regimes.outerNacre;
@@ -86,14 +87,14 @@ export function makeFrontierWeatherSky(origin,{frostVolume=true}={}){
   worldOrigin:{value:origin},wdClock:{value:0},surfaceSun:{value:new T.Vector3(-.5,.55,-.4).normalize()},
   worldEye:{value:new T.Vector3()},zenith:{value:new T.Color(palette.sky)},horizon:{value:new T.Color(palette.horizon)},
   sunlit:{value:new T.Color(palette.sunrise)},cloudLit:{value:new T.Color(palette.cloud)},cloudDark:{value:new T.Color(palette.under)},
-  cover:{value:palette.cover},thermal:{value:palette.heat},frostSky:{value:0},frostVolume:{value:frostVolume?1:0},cheap:{value:0},blue:{value:0},aurora:{value:0}
+  cover:{value:palette.cover},thermal:{value:palette.heat},frostSky:{value:0},frostVolume:{value:frostVolume?1:0},foldClouds:{value:0},cheap:{value:0},blue:{value:0},aurora:{value:0}
  };
  const m=new T.ShaderMaterial({side:T.BackSide,depthWrite:false,uniforms,vertexShader:`
   varying vec3 castDirection;
   void main(){castDirection=position;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`,
  fragmentShader:`
   varying vec3 castDirection;uniform vec3 surfaceSun,worldEye,zenith,horizon,sunlit,cloudLit,cloudDark;
-  uniform vec2 worldOrigin;uniform float wdClock,cover,thermal,cheap,blue,aurora,frostSky,frostVolume;
+  uniform vec2 worldOrigin;uniform float wdClock,cover,thermal,cheap,blue,aurora,frostSky,frostVolume,foldClouds;
   float skHash(vec2 q){vec3 p=fract(q.xyx*vec3(.1031,.11369,.13787));p+=dot(p,p.yzx+19.19);return fract((p.x+p.y)*p.z);}
   float skN(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(skHash(i),skHash(i+vec2(1.,0.)),f.x),mix(skHash(i+vec2(0.,1.)),skHash(i+1.),f.x),f.y);}
   float billow(vec2 p){
@@ -181,18 +182,19 @@ export function makeFrontierWeatherSky(origin,{frostVolume=true}={}){
     // cool bases; a separate low haze sheet keeps the waterline continuous.
     float start=max(0.,(355.-worldEye.y)/max(.009,high));
     float end=min(13500.,(866.-worldEye.y)/max(.009,high));
-    float mn=mix(9.,5.,step(.5,cheap)),stride=max(0.,end-start)/mn;
+    float mn=mix(mix(9.,5.,step(.5,cheap)),mix(13.,6.,step(.5,cheap)),foldClouds),stride=max(0.,end-start)/mn;
+    float shift=mix(.535,.20+.60*skN(r.xz*22.+18.7),foldClouds);
     float transmission=1.;vec3 incoming=vec3(0.);
-    if(end>start)for(int k=0;k<9;k++){
+    if(end>start)for(int k=0;k<13;k++){
      if(float(k)>=mn||transmission<.031)break;
-     float s=start+(float(k)+.535)*stride;
+     float s=start+(float(k)+shift)*stride;
      vec3 sampleP=vec3(g.x,worldEye.y,g.y)+r*s;
      float d=frostCloudDensity(sampleP,0.);
      if(d>.016){
       float sunFog=frostCloudDensity(sampleP+surfaceSun*108.,0.);
       float floor=smoothstep(432.,754.,sampleP.y);
       float scatter=exp(-2.9*sunFog)*(.57+.43*floor);
-      float a=1.-exp(-d*min(stride,490.)*.0068);
+      float a=1.-exp(-d*min(stride,490.)*mix(.0068,.0063,foldClouds));
       vec3 cool=cloudDark*.83,white=cloudLit*1.32+sunlit*.20*pow(mu,5.);
       vec3 sampleLight=mix(cool,white,.27+.68*scatter);
       sampleLight=mix(sampleLight,horizon*1.29,.49*(1.-exp(-s*.000158)));
@@ -242,6 +244,7 @@ export function makeFrontierWeatherSky(origin,{frostVolume=true}={}){
   root,
   setLook(regime,direction) {
    current=regime;goalDirection.copy(direction).normalize();
+   uniforms.foldClouds.value=regime.foldClouds?1:0;
    for(const [prop,key] of Object.entries(propertySlots))goals[prop].set(regime[key]);
    fogTarget.set(regime.fog);reflectionTarget.set(regime.water);
    if(!initialized){

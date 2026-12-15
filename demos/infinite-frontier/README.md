@@ -3417,3 +3417,11 @@ Turned cedar spindles, capped posts, and tiered stone planters frame the view wi
 ```sh
 node demos/infinite-frontier/capture-frostglass-needle-copper-belvedere-native.mjs LOCAL_REVIEW_URL OUTPUT_DIR
 ```
+
+### Frostglass: optional last-light grade
+
+Use `?frost-light=last-light` to compare warmer oblique key light, softer filled shadows and a finer cloud sample. The standard lighting is unchanged.
+
+```sh
+node demos/infinite-frontier/capture-frostglass-lower-harbor-last-light-native.mjs LOCAL_REVIEW_URL OUTPUT_DIR
+```
