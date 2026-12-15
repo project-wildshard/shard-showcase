@@ -1517,3 +1517,11 @@ Wind-bent fresh-water sedge follows the whole creek. The bank vegetation is seat
 ```sh
 node demos/infinite-frontier/capture-fernreach-sedge-lines.mjs LOCAL_REVIEW_URL OUTPUT_DIR
 ```
+
+## The West Climb
+
+The bridge’s west bank now links to the upper watershed with a graded 1.52 km rise. Loose shale and cedar turn clear of the footing. Thirty-three waystones mark the ascent above both waterfalls.
+
+```sh
+node demos/infinite-frontier/capture-fernreach-west-climb.mjs LOCAL_REVIEW_URL OUTPUT_DIR
+```

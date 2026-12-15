@@ -1,3 +1,4 @@
+import {fernTrailNear} from './fernreach-high-route.mjs';
 import * as T from 'three';
 import {fernLocal,fernSeat,fernValleyCentre} from './fernreach-fall-line.mjs';
 import {groundAtWalk,hash} from './world.mjs';
@@ -13,6 +14,7 @@ export function fernCedarSites(){
    u=fernValleyCentre(v)+sign*d,r=hash(i,j,seeds+4);
   const grove=.45+.21*Math.sin(v*.013)*Math.cos(u*.009)+.10*Math.cos(d*.027+v*.006);
   if(r>grove || d>680)continue;
+  if((fernTrailNear(u,v)?.d??Infinity)<4.5)continue;
   const p=fernSeat(u,v),h=groundAtWalk(p.x,p.z),grade=Math.hypot(groundAtWalk(p.x+3,p.z)-h,groundAtWalk(p.x,p.z+3)-h)/3;
   if(grade>.57||h<24||h>362)continue;
   out.push({x:p.x,z:p.z,h,tree:12.6+14.5*hash(i,j,seeds+6),r:.42+.38*hash(j,i,seeds+9),swivel:tau*hash(i,j,seeds+10)});

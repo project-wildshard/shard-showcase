@@ -1,3 +1,4 @@
+import {furrowFernTrail} from './fernreach-high-route.mjs';
 // Fernreach's seeded watershed occupies one collar in the far western
 // highlands. Coordinate-dependent, deterministic and independent of LOD.
 export const FERNREACH={x:-188425,z:-75870,RX:3400,RZ:3510,yaw:.37};
@@ -49,7 +50,7 @@ export function fernreachHeight(x,z,h,N){
  const channelWidth=fernWaterHalfWidth(v),corridor=1-sm(channelWidth+4.6,channelWidth+13.6,d),
  measure=(1-sm(1880,2080,Math.abs(v)))*corridor;
  const wet=fernWaterElevation(v)-.55+1.42*sm(.69,.94,d/(channelWidth+2.1));
- return mix(base,wet,measure);
+ const native=mix(base,wet,measure);return mix(native,furrowFernTrail(u,v,native),sm(19.2,29,d));
 }
 export function fernreachEntry(){
  const v=302,u=fernValleyCentre(v)-24,a=fernSeat(u,v),b=fernSeat(fernValleyCentre(-477),-477);

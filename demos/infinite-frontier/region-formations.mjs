@@ -1,3 +1,4 @@
+import {fernTrailNear} from './fernreach-high-route.mjs';
 import {fernLocal,fernValleyCentre} from './fernreach-fall-line.mjs';
 import {ivoryTalusStyle} from './ivory-talus-field.mjs';
 import {iceSurfaceCut} from './highfold-ice-route.mjs';
@@ -27,6 +28,7 @@ export function makeRegionFormations(cx,cz,n,sample=null){
    // Wetter rock breaks parallel to the bank, as thin sheets rather than
    // tall ochre pinnacles. No new obstacles on the checked creek routes.
    if(Math.abs(off)<82||Math.abs(off)>578||s<.55)continue;
+   if((fernTrailNear(basin.u,basin.v)?.d??Infinity)<23)continue;
    const random=hash(D,Z,SEED+38671);
    const extent=3.5+13*random**1.7, depth=extent*(.30+.25*s);
    if(x-px<extent+2||px+TILE-x<extent+2||z-pz<extent+2||pz+TILE-z<extent+2)continue;
