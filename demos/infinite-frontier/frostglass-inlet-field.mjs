@@ -1,0 +1,55 @@
+export const FROSTGLASS=Object.freeze({x:-198370.73727220483,z:24114.011448790123,yaw:.83});
+const {x:X,z:Z,yaw}=FROSTGLASS,C=Math.cos(yaw),S=Math.sin(yaw),cl=t=>Math.max(0,Math.min(1,t));
+const sm=(a,b,t)=>{const x=cl((t-a)/(b-a));return x*x*(3-2*x);};
+const mix=(a,b,t)=>a+(b-a)*t;
+export const frostglassSeat=(s,v)=>({x:X+C*s+S*v,z:Z-S*s+C*v});
+export function frostglassLocal(x,z){x-=X;z-=Z;return {s:C*x-S*z,v:S*x+C*z};}
+const zone=(s,v)=>(1-sm(2760,5390,Math.abs(s)))*(1-sm(1780,3460,Math.abs(v)));
+export function frostglassZone(x,z){
+ if(Math.abs(x-X)>6470||Math.abs(z-Z)>6170)return 0;
+ const {s,v}=frostglassLocal(x,z);return zone(s,v);
+}
+export const frostAxis=s=>159*Math.sin(s*.00145)+112*Math.sin(s*.00381+.41);
+export const frostSouthShoulder=s=>frostAxis(s)-1210-125*Math.sin(s*.00196-2.1)-75*Math.cos(s*.00412);
+export const frostShoreY=s=>42+6.8*Math.sin(s*.00225+.81)+4.2*Math.sin(s*.0062);
+export const frostShoreSeat=s=>frostglassSeat(s,frostSouthShoulder(s));
+export const FROSTGLASS_MARK={id:'frostglass-inlet',name:'Frostglass Inlet',...frostShoreSeat(-430),major:true,tint:'#8eb6bd'};
+export const frostglassWalkEntry=()=>{const a=frostShoreSeat(-820),b=frostShoreSeat(-768);return {...a,yaw:Math.atan2(b.x-a.x,b.z-a.z),pitch:-.06};};
+export const FROST_STACKS=[
+ [-1870,232,203,132,101,.36],[-1270,101,144,116,133,.08],[-943,315,178,172,165,.42],
+ [-378,174,208,152,199,.44],[159,296,211,159,139,.82],[638,-106,146,121,113,.64],
+ [973,83,212,176,156,.33],[1653,155,237,157,154,.28],[2176,7,258,177,119,.74]
+].map(([s,v,a,b,h,z])=>({s,v,a,b,h,c:Math.cos(z),u:Math.sin(z)}));
+function stackStone(s,b,h,N){
+ let y=h;
+ for(const a of FROST_STACKS){
+  const x=s-a.s,z=b-a.v;if(Math.abs(x)>a.a*1.31||Math.abs(z)>a.b*1.40)continue;
+  const u=(x*a.c-z*a.u)/a.a,v=(x*a.u+z*a.c)/a.b,t=Math.atan2(v,u);
+  const r=Math.hypot(u,v)/(1+.14*Math.cos(t*3+.5)+.081*Math.sin(t*5+.6*a.u));
+  if(r>1.21)continue;
+  const cut=1-Math.abs(2*N(s*.052+81,b*.018-16)-1),base=(1-sm(.59,1.18,r))*38;
+  const shoulder=1-sm(.31,.83,r+.052*Math.sin(5*t)),crown=1-sm(.09,.51,r+.053*Math.cos(t*4));
+  y=Math.max(y,h+base+shoulder*(a.h*.78-12*cut**4)+crown*24);
+ }
+ return y;
+}
+export function frostglassHeight(x,z,bed,N){
+ if(Math.abs(x-X)>6470||Math.abs(z-Z)>6170)return bed;
+ const {s,v}=frostglassLocal(x,z),edge=zone(s,v);if(edge<.0001)return bed;
+ const b=v-frostAxis(s),d=Math.abs(b);
+ const width=915+124*Math.sin(s*.00076-.44)+63*Math.cos(s*.0033+.4);
+ const n=N(s*.0048-38,b*.0037+93),h=N(s*.00183+17,b*.0018+56),detail=N(s*.031+52,b*.027-11);
+ const r=Math.hypot(s/2590,b/width)/(1+.07*Math.sin(s*.004)+.075*Math.cos(s*.00812+b*.0063));
+ let land=mix(-16+5*n+1.6*detail,21+20*n,sm(.86,1.13,r))+sm(1.03,1.35,r)*(26+39*h);
+ const str=(1-Math.abs(2*N(s*.011+18,b*.019-24)-1))**3;
+ const north=sm(921,1380,b)*(1-sm(1880,2780,b))*(1-sm(1980,3170,Math.abs(s)));
+ land+=north*(35+98*str+98*h)*(.80+.2*Math.sin(s*.0042));
+ land+=sm(1200,1650,d)*(1-sm(2100,3100,d))*(21+49*h)*(1-sm(2410,3730,Math.abs(s)));
+ land=stackStone(s,b,land,N);
+ const inletLead=-509+38*Math.sin(s*.0036+.84)+22*Math.sin(s*.0101);
+ const lead=(1-sm(80,189,Math.abs(b-inletLead)))*(1-sm(2260,2690,Math.abs(s)));
+ land=mix(land,Math.min(land,-8.2+1.9*n+1.3*detail),lead);
+ const path=(1-sm(13.6,65,Math.abs(v-frostSouthShoulder(s))))*sm(-1510,-1260,s)*(1-sm(750,1060,s));
+ land=mix(land,frostShoreY(s),path);
+ return mix(bed,land,edge);
+}

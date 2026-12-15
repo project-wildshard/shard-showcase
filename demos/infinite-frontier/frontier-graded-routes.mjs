@@ -1,3 +1,4 @@
+import {frostShoreSeat} from './frostglass-inlet-field.mjs';
 import {thunderTrackSeat,blueFaultSeat,BLUE_FAULT_START,BLUE_FAULT_END,blueSpanSeat,BLUE_SPAN,THUNDER_LOOKOUT_LENGTH,thunderLookoutStep} from './thunderglass-basin-field.mjs';
 import {gypsumRouteSeat,gypsumNorth,gypsumSouth} from './emberbraid-fan-field.mjs';
 import {rustSeat} from './emberbraid-rustspan-field.mjs';
@@ -75,3 +76,6 @@ gradedRoutes.push({id:'atlas-thunderglass-blue-fault',name:'Thunderglass · Blue
 gradedRoutes.push({id:'atlas-thunderglass-faultspan',name:'Thunderglass · Faultspan',colour:'#98a7a1',length:2*BLUE_SPAN.half,points:[blueSpanSeat(-BLUE_SPAN.half),blueSpanSeat(BLUE_SPAN.half)]});
 
 gradedRoutes.push({id:'atlas-thunderglass-windcrest',name:'Thunderglass · Windcrest switchbacks',colour:'#bec4a6',length:THUNDER_LOOKOUT_LENGTH,points:Array.from({length:107},(_,i)=>thunderLookoutStep(i*THUNDER_LOOKOUT_LENGTH/106))});
+
+const inletTrail=Array.from({length:87},(_,i)=>frostShoreSeat(-1120+i*20));
+gradedRoutes.push({id:'atlas-frostglass-shore',name:'Frostglass · Western shoreline',colour:'#8eb8b6',length:inletTrail.slice(1).reduce((m,q,i)=>m+Math.hypot(q.x-inletTrail[i].x,q.z-inletTrail[i].z),0),points:inletTrail});

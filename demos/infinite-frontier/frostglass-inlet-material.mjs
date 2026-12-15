@@ -1,0 +1,42 @@
+import {FROSTGLASS} from './frostglass-inlet-field.mjs';
+const fmt=x=>x.toFixed(7),c=fmt(Math.cos(FROSTGLASS.yaw)),s=fmt(Math.sin(FROSTGLASS.yaw));
+export function coatFrostglass(material){
+ const old=material.onBeforeCompile.bind(material),cache=material.customProgramCacheKey.bind(material);
+ material.onBeforeCompile=shader=>{
+  old(shader);
+  const q='#include <normal_fragment_maps>';
+  shader.fragmentShader=shader.fragmentShader.replace(q,q+`
+   {
+    vec2 d=pFrontier.xz-vec2(${fmt(FROSTGLASS.x)},${fmt(FROSTGLASS.z)});
+    if(abs(d.x)<6470.&&abs(d.y)<6170.){
+     vec2 m=vec2(dot(d,vec2(${c},-${s})),dot(d,vec2(${s},${c})));
+     float fade=(1.-smoothstep(2760.,5390.,abs(m.x)))*(1.-smoothstep(1780.,3460.,abs(m.y)));
+     if(fade>.003){
+      vec3 gX=dFdx(frontierDerivativePosition()),gY=dFdy(frontierDerivativePosition());
+      float slope=1.-smoothstep(.23,.79,abs(normalize(cross(gX,gY)+vec3(0.,1.e-11,0.)).y));
+      float y=pFrontier.y,rough=fBm(m*vec2(.053,.081)+vec2(13.,32.)),f=max(length(gX),length(gY));
+      float backdrop=fBm(m*vec2(.0063,.0112)+vec2(42.,83.)),grit=mix(lsN(m*1.37+28.),.52,smoothstep(.16,1.4,f));
+      float ribbon=y*.154+m.y*.141+m.x*.071+rough*1.65;
+      float seams=.5+.5*cos(ribbon+.53*sin(ribbon*2.61));
+      float str=1.-abs(2.*fBm(m*vec2(.071,.025)+vec2(82.,7.))-1.);
+      vec3 iron=mix(vec3(.083,.157,.170),vec3(.398,.441,.444),.26+.31*backdrop+.27*seams);
+      iron=mix(iron,vec3(.63,.549,.415),.51*smoothstep(.89,.988,seams)*slope);
+      iron*=1.-.28*slope*smoothstep(.48,.95,str);
+      vec3 tundra=mix(vec3(.118,.199,.160),vec3(.401,.435,.297),.36+.31*rough+.20*grit);
+      vec3 rock=mix(tundra,iron,.28+.58*slope);
+      float wet=1.-smoothstep(8.1,15.3,y);
+      rock=mix(rock,vec3(.070,.150,.147)*(.79+.28*grit+.25*rough),wet*.83);
+      float shell=exp(-pow((y-(13.2+4.2*backdrop))/3.5,2.));
+      rock=mix(rock,vec3(.391,.419,.376)*(.85+.24*grit),shell*(1.-slope*.8)*.87);
+      float shoulder=159.*sin(m.x*.00145)+112.*sin(m.x*.00381+.41)-1210.-125.*sin(m.x*.00196-2.1)-75.*cos(m.x*.00412);
+      float tread=1.-smoothstep(2.7,7.,abs(m.y-shoulder+.48*sin(m.x*.077)));
+      tread*=smoothstep(-1470.,-1210.,m.x)*(1.-smoothstep(750.,1000.,m.x));
+      rock=mix(rock,vec3(.381,.402,.317)*(.73+.26*rough+.20*grit),tread*.95);
+      diffuseColor.rgb=mix(diffuseColor.rgb,rock,fade*.99);
+      roughnessFactor=mix(roughnessFactor,.92-.21*wet,fade);
+     }
+    }
+   }`);
+ };
+ material.customProgramCacheKey=()=>cache()+':frostglass-wet-slate';
+}

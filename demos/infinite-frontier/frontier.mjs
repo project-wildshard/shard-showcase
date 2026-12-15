@@ -1,6 +1,8 @@
+import {FROSTGLASS_MARK,frostglassZone,frostglassWalkEntry} from './frostglass-inlet-field.mjs';
+import {coatFrostglass} from './frostglass-inlet-material.mjs';
 import {buildBlueFaultspan} from './thunderglass-blue-span.mjs';
 import {buildThunderPines,thunderPineBand} from './thunderglass-wind-pines.mjs';
-import {thunderglassZone,thunderWalkEntry,THUNDER_MARK,blueFaultEntry,blueFaultSeat,blueSpanEntry,blueSpanFloor,blueSpanClear,blueSpanNear,windcrestEntry} from './thunderglass-basin-field.mjs';
+import {thunderglassZone,thunderWalkEntry,THUNDER_MARK,blueFaultEntry,blueFaultSeat,blueSpanEntry,blueSpanFloor,blueSpanClear,blueSpanNear,windcrestEntry,THUNDER_LOOKOUT_MARK} from './thunderglass-basin-field.mjs';
 import {coatThunderglass} from './thunderglass-basin-material.mjs';
 import {buildChalkWayhouse,chalkWayhouseNear,chalkWayhouseFloor,chalkWayhouseClear,chalkWayhouseEntry} from './emberbraid-chalk-wayhouse.mjs';
 import {buildGypsumScrub,gypsumScrubBand} from './emberbraid-gypsum-scrub.mjs';
@@ -306,6 +308,7 @@ const outpost=createBridgewatchOutpost();liveWorld.add(outpost.root);
 let blackglassSignal;
 const horizonField=makeFrontierHorizon();liveWorld.add(horizonField.root);
 const thunderPineReviewEntry=()=>{const a=blueFaultSeat(977),b=blueFaultSeat(1004);return {...a,yaw:Math.atan2(b.x-a.x,b.z-a.z),pitch:-.053};};
+const windcrestToFrostglassFlight=()=>{const a=THUNDER_LOOKOUT_MARK,b=FROSTGLASS_MARK;return {...a,yaw:Math.atan2(b.x-a.x,b.z-a.z),pitch:-.067};};
 const chalkToThunderFlight=()=>{const a=EMBER_CHALK_MARK,b=THUNDER_MARK;return {...a,yaw:Math.atan2(b.x-a.x,b.z-a.z),pitch:-.04};};
 const gypsumSaddleReviewEntry=(s=gypsumSouth-9)=>{const a=gypsumRouteSeat(s),b=gypsumRouteSeat(s+33);return {...a,yaw:Math.atan2(b.x-a.x,b.z-a.z),pitch:-.04};};
 let blueFaultspan,thunderPines,chalkWayhouse,gypsumScrub,chalkWindow,emberHoist,emberTalus,emberRustspan,emberGauge,emberBankLife,staveFishery,staveStrata,nacreOuterHarp,ridgeRest,nacreRoadTravellers,nacreFairwayBuoys,nacreCoastSkiff,nacreLanding,nacreSaltMarket,tarnSurveyor,morrowTrailRocks,headwaterTrail,morrowTarn,fallbank,morrowMist,morrowFalls,morrowBridge,nacreGannets,nacreLantern,veilClimb,nacreGrotto,veilArch,skiff,pier,rookery,astrarium,cairnWatch,reedFlock,iceCave,highfoldStorm,coralGarden,springCourt,oryxHerd,surveyor,threadbridge,rainwoodMarks,skyReach,thermalGully,fieldSite,caravan,siltWheel,cypressGrove,canopyWalk,migration,marketExchange,roadMarkers,packTrain,marketBotany,russetCliffTrail,russetSurveyCourt,stillreedCauseway,stillreedVegetation,stillreedBirds,stillreedSignalTower,cinderPrisms,cinderTrail,cinderVapour,cinderFaultArch,cinderKilnQuarter,skyrimeSeracs,skyrimeTrail,skyrimeFlurries,skyrimeRefuge,skyrimeFirGrove,stillreedBank,ivoryRim,ivoryRimProgress,ivoryObservatory,saltglassPier,saltglassLanding,saltglassBoat,saltglassMangrove,eastSpitBeacon,saltglassDunePalms,saltglassAnchoredCutter,eastSpitArcades,fernreachWhitewater,fernreachCedarBanks,fernreachStonebridge,fernreachSedges,fernreachClimb,glassCoilOrganCliffs,cinderway,arcWindGate,ashwindStation,saddlePlants,arcSurveySill,glassShoreBeacons,glassReedBanks,crownRimTrail,crownFaultOrgan,crownFescue,crownSteamField,cloudrootCanopy,cloudStonebrook,cloudBridge,cloudFernBanks,cloudMill,cloudPostRoad,cloudSedge,cloudFallsWay,cloudFallstone,kestrelRunnel,kestrelJunipers,kestrelWaystone,kestrelTalus,kestrelRoad,opalLakes,opalSinter,opalRimPath,opalSpillways,opalGauges,opalCypress,opalPier,opalIbises,opalPunt,opalReedBeds;
@@ -370,6 +373,7 @@ coatSkyrimeTrough(material);
 coatStillreedFloodplain(material);
 const setCliffPath=coatCliffPath(material);
 coatThunderglass(material);
+coatFrostglass(material);
 horizonField.detailWith(material,offset);
 const frost=new T.Color('#b5c0bd'),ochre=new T.Color('#a26e44'),moss=new T.Color('#3d694d');
 const macroTones=[['#737857','#575b62','#b8cad1'],['#bd8d50','#b1734c','#cca17c'],['#466346','#527556','#809379'],['#605c4d','#535056','#89817c']].map(a=>a.map(p=>new T.Color(p)));
@@ -635,6 +639,8 @@ const expeditions={
  'emberbraid-gypsum-north-review':mode==='emberbraid-gypsum-north-review'?gypsumSaddleReviewEntry(7590):null,
  'emberbraid-gypsum-saddle':mode==='emberbraid-gypsum-saddle'?gypsumSaddleReviewEntry():null,
  'thunderglass-wind-pines':mode==='thunderglass-wind-pines'?thunderPineReviewEntry():null,
+ 'frostglass-shore':mode==='frostglass-shore'?frostglassWalkEntry():null,
+ 'windcrest-frostglass-flight':mode==='windcrest-frostglass-flight'?windcrestToFrostglassFlight():null,
  'thunderglass-windcrest':mode==='thunderglass-windcrest'?windcrestEntry():null,
  'thunderglass-blue-span':mode==='thunderglass-blue-span'?blueSpanEntry():null,
  'thunderglass-blue-fault':mode==='thunderglass-blue-fault'?blueFaultEntry():null,
@@ -1238,7 +1244,8 @@ function stream(force=false){
  const gUniforms=water.material.uniforms;
  gUniforms.glassWater.value=glassWater;
  const coastReach=nacreZone(state.x,state.z);
- const lakeReach=1+Math.max(glassWater*2.45,coastReach*7.5,emberBraidZone(state.x,state.z)*7.3);water.scale.set(lakeReach,1,lakeReach);
+ const frostLight=frostglassZone(state.x,state.z);
+ const lakeReach=1+Math.max(glassWater*2.45,coastReach*7.5,emberBraidZone(state.x,state.z)*7.3,frostLight*5.2);water.scale.set(lakeReach,1,lakeReach);
  if(glassWater>.005&&!gUniforms.glassDepth.value)gUniforms.glassDepth.value=glassCoilSoundings();
  const coastal=blackglassRegion(state.x,state.z),golden=lateCoast?coastal:0;
  water.material.uniforms.coast.value=coastal;sky.material.uniforms.coast.value=coastal;
@@ -1464,6 +1471,16 @@ function stream(force=false){
   scene.fog.density=scene.fog.density*(1.-outerCopper)+.000211*outerCopper;
   water.material.uniforms.waterSun.value.lerp(light.normalize(),outerCopper);
  }
+ if(frostLight>.001&&!(blueHour&&!legacyWeather)){
+  const beam=sun.position.clone().sub(sun.target.position).lerp(new T.Vector3(-218,203,238),frostLight*.92);
+  sun.position.copy(sun.target.position).add(beam);
+  sun.color.lerp(new T.Color('#f9e1b9'),frostLight*.82);
+  sun.intensity+=.35*frostLight;
+  skyFill.color.lerp(new T.Color('#a5c3dc'),frostLight*.85);
+  skyFill.groundColor.lerp(new T.Color('#5e7271'),frostLight*.86);
+  scene.fog.density=scene.fog.density*(1.-frostLight)+.000233*frostLight;
+  water.material.uniforms.waterSun.value.lerp(beam.normalize(),frostLight);
+ }
  const thunderLight=thunderglassZone(state.x,state.z);
  if(thunderLight>.001&&!(blueHour&&!legacyWeather)){
   const beam=sun.position.clone().sub(sun.target.position).lerp(new T.Vector3(-304,146,190),thunderLight*.97);
@@ -1506,7 +1523,7 @@ function stream(force=false){
  if(!legacyWeather){
   weatherDirection.copy(sun.position).sub(sun.target.position);
   const r=skyRange<1350&&state.y>192?'Skyshard Reach':skyrimeStrength(state.x,state.z)>.62?'Highfold Peaks':climate(state.x,state.z).name;
-  const palette=weatherFor(r,{coast:coastal>.32,lateCoast,oasis:oasis>.32,fold:foldRange<860,rift:rift>.2,fen:fen>.2,desert:windRange<840,blueHour,russet:russet>.57,fenbreak:afterRain>.36,ashlight:ashLight>.48,dolomite:ivoryLight>.51,windward:saltglassLight>.53,fernbreak:fernBlend>.49&&renderURL.get('fern-sky')!=='plain',glassrise:glassSky>.49,ashwind:arcLook>.56,cloudroot:cloudVeil>.41,kestrelDawn:kestrelDawn>.38,opalSun:opalSun>.40,veilbreak:veilSun>.43,nacre:nacreSea>.43,outerCopper,ember:ember>.45,thunderglass:thunderLight>.45,morrow:pineWeather>.43});
+  const palette=weatherFor(r,{coast:coastal>.32,lateCoast,oasis:oasis>.32,fold:foldRange<860,rift:rift>.2,fen:fen>.2,desert:windRange<840,blueHour,russet:russet>.57,fenbreak:afterRain>.36,ashlight:ashLight>.48,dolomite:ivoryLight>.51,windward:saltglassLight>.53,fernbreak:fernBlend>.49&&renderURL.get('fern-sky')!=='plain',glassrise:glassSky>.49,ashwind:arcLook>.56,cloudroot:cloudVeil>.41,kestrelDawn:kestrelDawn>.38,opalSun:opalSun>.40,veilbreak:veilSun>.43,nacre:nacreSea>.43,outerCopper,frostglass:frostLight>.45,ember:ember>.45,thunderglass:thunderLight>.45,morrow:pineWeather>.43});
   weatherSky.setLook(palette,weatherDirection);
  }
  renderer.shadowMap.needsUpdate=true;
@@ -2225,6 +2242,7 @@ function worldPlaceName(x,z){
  if(Math.hypot(p.u,p.v)<3600)return 'Glasscoil Caldera';
  if(morrowZone(x,z)>.43)return 'Morrowpine Basin';
  if(nacreZone(x,z)>.46)return 'Nacre Sound';
+ if(frostglassZone(x,z)>.45)return 'Frostglass Inlet';
  if(thunderglassZone(x,z)>.45)return 'Thunderglass Basin';
  if(emberBraidZone(x,z)>.48)return 'Emberbraid Fan';
  if(veilZone(x,z)>.44)return 'Veilbreak Escarpment';

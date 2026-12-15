@@ -2977,3 +2977,11 @@ A 1.47 km climb starts at the Faultspan’s far bank and gains nearly 198 m to a
 ```sh
 node demos/infinite-frontier/capture-thunderglass-windcrest-native.mjs LOCAL_REVIEW_URL OUTPUT_DIR
 ```
+
+### Frostglass Inlet
+
+Continue from the Windcrest lookout into a glacial inlet with nine asymmetrical sea stacks and a 1.76 km graded shoreline. The swept waterway is connected, and the same procedural height field drives the local and distant coast.
+
+```sh
+node demos/infinite-frontier/capture-frostglass-inlet-native.mjs LOCAL_REVIEW_URL OUTPUT_DIR
+```

@@ -1,3 +1,4 @@
+import {frostglassHeight,frostglassZone} from './frostglass-inlet-field.mjs';
 import {thunderHeight,thunderglassZone} from './thunderglass-basin-field.mjs';
 import {emberBraidHeight,emberBraidZone} from './emberbraid-fan-field.mjs';
 import {gradeHeadwaterTrail} from './morrowpine-headwater-trail-field.mjs';
@@ -53,11 +54,11 @@ export function land(x,z){
  const bank=5.0*Math.exp(-((d-width-7)**2)/870)*(1-.55*moisture);
  const primary=mix(low,above,levee)+bank;
  const local=regionalRelief(x,z,primary,noise),macro=continent(x,z,local,moisture,hash,noise);
- const desert=brasswaterField(x,z,macro?.y??local,noise),arcHeight=glassArcHeight(x,z,glassCoilHeight(x,z,fernreachHeight(x,z,saltglassIslandsHeight(x,z,ivoryGorgeProfile(x,z,shapeSkyrime(x,z,cinderBasinHeight(x,z,floodedStillreed(x,z,(desert?.y??macro?.y??local)+russetRelief(x,z,noise),noise),noise),noise),noise),noise),noise),noise),noise),otherY=gradeHeadwaterTrail(x,z,shapeMorrowHeadwater(x,z,cutFallbank(x,z,cutMorrowCascade(x,z,morrowField(x,z,nacreHeight(x,z,veilClimbGround(x,z,shapeVeil(x,z,opalField(x,z,kestrelField(x,z,arcHeight,noise),noise),noise)),noise),noise))))),y=thunderHeight(x,z,emberBraidHeight(x,z,otherY,noise),noise);
+ const desert=brasswaterField(x,z,macro?.y??local,noise),arcHeight=glassArcHeight(x,z,glassCoilHeight(x,z,fernreachHeight(x,z,saltglassIslandsHeight(x,z,ivoryGorgeProfile(x,z,shapeSkyrime(x,z,cinderBasinHeight(x,z,floodedStillreed(x,z,(desert?.y??macro?.y??local)+russetRelief(x,z,noise),noise),noise),noise),noise),noise),noise),noise),noise),otherY=gradeHeadwaterTrail(x,z,shapeMorrowHeadwater(x,z,cutFallbank(x,z,cutMorrowCascade(x,z,morrowField(x,z,nacreHeight(x,z,veilClimbGround(x,z,shapeVeil(x,z,opalField(x,z,kestrelField(x,z,arcHeight,noise),noise),noise)),noise),noise))))),y=frostglassHeight(x,z,thunderHeight(x,z,emberBraidHeight(x,z,otherY,noise),noise),noise);
  const saturation=desert?mix(macro?.moisture??moisture,.734,desert.w):macro?.moisture??moisture;
  const forest=d>width+15&&d<2100&&y<121&&moisture*.58+fb(x*.007,z*.007)*.42>.424;
  const canopy=macro&&macro.weight>.60?(y<154&&y>WATER+4&&saturation*.68+fb(x*.007,z*.007)*.32>.46+.23*macro.blend[1]):forest;
- return {y,d,forest:canopy&&thunderglassZone(x,z)<.68&&emberBraidZone(x,z)<.52&&morrowZone(x,z)<.55&&nacreZone(x,z)<.43&&veilZone(x,z)<.27&&!(desert?.w>.35)&&ochreFoldWeight(x,z)<.63,bank:width,moisture:saturation,ridge:belt,crag,macro,oasis:desert?.w??0,oasisShore:desert?.edge??3};
+ return {y,d,forest:canopy&&frostglassZone(x,z)<.61&&thunderglassZone(x,z)<.68&&emberBraidZone(x,z)<.52&&morrowZone(x,z)<.55&&nacreZone(x,z)<.43&&veilZone(x,z)<.27&&!(desert?.w>.35)&&ochreFoldWeight(x,z)<.63,bank:width,moisture:saturation,ridge:belt,crag,macro,oasis:desert?.w??0,oasisShore:desert?.edge??3};
 }
 // Rendered tile edges, ground contact and normal samples reuse the same
 // even-metre lattice. Cache its exact scalar heights, never a quantized
