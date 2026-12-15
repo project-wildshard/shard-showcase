@@ -2057,3 +2057,11 @@ The distance rings follow the same Kestrel height field and slate palette. A clo
 ```sh
 node demos/infinite-frontier/capture-kestrel-horizon.mjs LOCAL_REVIEW_URL OUTPUT_DIR
 ```
+
+## Kestrel’s low scree
+
+A rooted side-band of irregular slate splinters follows the actual banks. Rock sizes and colour vary from the shallow gravel shelf to the higher escarpment. The wet channel and Mile Arch approach are kept open.
+
+```sh
+node demos/infinite-frontier/capture-kestrel-talus.mjs LOCAL_REVIEW_URL OUTPUT_DIR
+```
