@@ -1,0 +1,14 @@
+import assert from 'node:assert/strict';
+import {Color,MeshStandardMaterial} from 'three';
+import {makeFrontierHorizon} from './frontier-horizon.mjs';
+import {TILE,WATER} from './world.mjs';
+import {glassCoilReviewSeat} from './glasscoil-caldera.mjs';
+const seat=glassCoilReviewSeat(),field=makeFrontierHorizon(),mat=new MeshStandardMaterial();
+field.detailWith(mat);
+field.update(Math.floor(seat.x/TILE),Math.floor(seat.z/TILE),true,new Color('#879ba5'));
+const g=field.root.children[0].geometry,points=g.attributes.position,report=field.receipt();
+assert(report.calderaDetail&&report.triangles>12500&&report.triangles<20000);
+assert(g.groups[0].count>15000&&g.groups[1].count>0);
+assert([...points.array].filter((_,i)=>i%3===1).some(y=>y<WATER-4));
+assert(field.root.children[0].material[0]===mat);
+console.log(JSON.stringify({...report,actualSubmergedGround:true,matchedTerrainMaterial:true}));

@@ -1589,3 +1589,11 @@ The Atlas averages real elevation and wet-area fraction at continent scales. A n
 ```sh
 node demos/infinite-frontier/capture-frontier-continental-map.mjs LOCAL_REVIEW_URL OUTPUT_DIR
 ```
+
+## Joined Caldera Horizon
+
+The caldera uses a denser same-field horizon with naturally submerged terrain and one continuous water plane. The active walking and shoreline chunks are unchanged.
+
+```sh
+node demos/infinite-frontier/capture-glasscoil-joined-horizon.mjs LOCAL_REVIEW_URL OUTPUT_DIR
+```

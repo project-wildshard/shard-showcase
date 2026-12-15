@@ -1,3 +1,4 @@
+import {GLASSCOIL} from './glasscoil-caldera.mjs';
 // The walk mesh stops at the streamed window; these sparse distance bands
 // read the same geological field out to 24 km without creating collision,
 // trees or physics outside the active chunk window.
@@ -6,6 +7,7 @@ import {land,TILE,WATER,tileHeight,FAR} from './world.mjs';
 import {climate} from './frontier-climate.mjs';
 const radii=[5.5*TILE,6.25*TILE,7.4*TILE,9.1*TILE,11.4*TILE,14.3*TILE,17.8*TILE,22.3*TILE,27.4*TILE,33*TILE,41*TILE,51*TILE,64*TILE,78*TILE,94*TILE];
 const cuts=176;
+const wide=[5.5,5.82,6.14,6.51,6.95,7.51,8.18,8.96,9.91,11.03,12.36,13.97,15.88,18.3,21.6,27.4,33,41,51,64,78,94].map(x=>x*TILE);
 const terra=['#687c67','#b08758','#657e67','#877b6b'].map(v=>new T.Color(v));
 const frost=new T.Color('#afc5ca'),sea=new T.Color('#527f8b'),grass=new T.Color('#657651'),slate=new T.Color('#747d82');
 const mat=new T.MeshBasicMaterial({vertexColors:true,side:T.DoubleSide,fog:false});
@@ -30,8 +32,8 @@ mat.onBeforeCompile=s=>{
  `);
 };
 mat.customProgramCacheKey=()=>'frontier-terrain-horizon-2';
-export function horizonRingPoint(cx,cz,ri,j,steps=cuts){
- const t=4*(j%steps)/steps,face=Math.floor(t),f=(t-face)*2-1,r=radii[ri],u=[f,1,-f,-1][face],v=[-1,f,1,-f][face];
+export function horizonRingPoint(cx,cz,ri,j,steps=cuts,levels=radii){
+ const t=4*(j%steps)/steps,face=Math.floor(t),f=(t-face)*2-1,r=levels[ri],u=[f,1,-f,-1][face],v=[-1,f,1,-f][face];
  return {x:(cx+.5)*TILE+r*u,z:(cz+.5)*TILE+r*v};
 }
 function farSurface(x,z){
@@ -42,7 +44,7 @@ function farSurface(x,z){
  for(let i=0;i<4;i++)c.lerp(terra[i],(loc.macro?.blend[i]??0)*.76);
  c.lerp(slate,fade(110,340,h.y)*.59).lerp(frost,fade(200,355,h.y)*Math.max(.13,loc.w[0]));
  if(h.y<WATER+1.2)c.lerp(sea,1.-fade(WATER-.4,WATER+1.2,h.y));
- q={y:Math.max(WATER+.038,h.y),c};
+ q={y:Math.max(WATER+.038,h.y),bed:h.y,c};
  if(horizonCache.size>=44000)horizonCache.delete(horizonCache.keys().next().value);
  horizonCache.set(key,q);return q;
 }
@@ -51,28 +53,34 @@ function edge(cx,cz,x,z){
  return tileHeight(a,b,i,j,FAR)-.07;
 }
 export function makeFrontierHorizon(){
- const root=new T.Group();root.name='Sparse same-field frontier horizon';let mesh,current='';
- return {root,update(cx,cz,enabled,mist){
+ const root=new T.Group();root.name='Sparse same-field frontier horizon';let mesh,current='',groundMat=null,glassMode=false;
+ return {root,detailWith(m){groundMat=m;},update(cx,cz,enabled,mist){
   root.visible=enabled;
   if(mat.userData.uniforms)mat.userData.uniforms.horizonMist.value.copy(mist);
   if(!enabled||current===cx+':'+cz)return;
   current=cx+':'+cz;
-  const P=[],C=[],I=[],inner=cuts*4;
-  for(let ri=0;ri<radii.length;ri++)for(let j=0;j<(ri===0?inner:cuts);j++){
-   const p=horizonRingPoint(cx,cz,ri,j,ri===0?inner:cuts),s=farSurface(p.x,p.z),y=ri===0?Math.max(WATER+.029,edge(cx,cz,p.x,p.z)):s.y;
+  glassMode=!!groundMat&&Math.hypot((cx+.5)*TILE-GLASSCOIL.x,(cz+.5)*TILE-GLASSCOIL.z)<3250;
+  const levels=glassMode?wide:radii,count=glassMode?300:cuts,inner=count*4;
+  const P=[],C=[],I=[],nearEnd=15;let split=0;
+  for(let ri=0;ri<levels.length;ri++)for(let j=0;j<(ri===0?inner:count);j++){
+   const p=horizonRingPoint(cx,cz,ri,j,ri===0?inner:count,levels),s=farSurface(p.x,p.z);
+   const volcanic=glassMode&&Math.hypot(p.x-GLASSCOIL.x,p.z-GLASSCOIL.z)<5460;
+   const y=ri===0?(volcanic?edge(cx,cz,p.x,p.z):Math.max(WATER+.029,edge(cx,cz,p.x,p.z))):(volcanic?s.bed:s.y);
+   if(ri===nearEnd&&j===0)split=I.length;
    P.push(p.x,y,p.z);C.push(...s.c.toArray());
    if(ri===1){
-    const one=j*4,three=inner+j,four=inner+(j+1)%cuts;
+    const one=j*4,three=inner+j,four=inner+(j+1)%count;
     for(let k=0;k<4;k++)I.push((one+k)%inner,(one+k+1)%inner,three);
     I.push((one+4)%inner,four,three);
    }else if(ri>1){
-    const one=inner+(ri-2)*cuts+j,two=inner+(ri-2)*cuts+(j+1)%cuts,three=inner+(ri-1)*cuts+j,four=inner+(ri-1)*cuts+(j+1)%cuts;
+    const one=inner+(ri-2)*count+j,two=inner+(ri-2)*count+(j+1)%count,three=inner+(ri-1)*count+j,four=inner+(ri-1)*count+(j+1)%count;
     I.push(one,two,three,two,four,three);
    }
   }
   const g=new T.BufferGeometry().setAttribute('position',new T.Float32BufferAttribute(P,3)).setAttribute('color',new T.Float32BufferAttribute(C,3)).setIndex(I);
-  g.computeBoundingSphere();
+  g.computeVertexNormals();g.computeBoundingSphere();
+  if(glassMode){g.addGroup(0,split,0);g.addGroup(split,I.length-split,1);}
   if(mesh){root.remove(mesh);mesh.geometry.dispose();}
-  mesh=new T.Mesh(g,mat);root.add(mesh);
- },receipt(){return {visible:root.visible&&!!mesh,outerRadius:radii.at(-1),triangles:mesh?mesh.geometry.index.count/3:0,retainedHeightSamples:horizonCache.size};}};
+  mesh=new T.Mesh(g,glassMode?[groundMat,mat]:mat);mesh.receiveShadow=glassMode;root.add(mesh);
+ },receipt(){return {visible:root.visible&&!!mesh,outerRadius:radii.at(-1),triangles:mesh?mesh.geometry.index.count/3:0,retainedHeightSamples:horizonCache.size,calderaDetail:glassMode};}};
 }

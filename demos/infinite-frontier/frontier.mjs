@@ -239,6 +239,7 @@ coatSaltglassSand(material);
 coatSkyrimeTrough(material);
 coatStillreedFloodplain(material);
 const setCliffPath=coatCliffPath(material);
+horizonField.detailWith(material);
 const frost=new T.Color('#b5c0bd'),ochre=new T.Color('#a26e44'),moss=new T.Color('#3d694d');
 const macroTones=[['#737857','#575b62','#b8cad1'],['#bd8d50','#b1734c','#cca17c'],['#466346','#527556','#809379'],['#605c4d','#535056','#89817c']].map(a=>a.map(p=>new T.Color(p)));
 const lakeLoam=new T.Color('#526b44'),lakeSand=new T.Color('#9a8357'),lakeWet=new T.Color('#62634e');
@@ -764,6 +765,7 @@ function stream(force=false){
  const glassWater=1-smoothTerrain(2240,2770,glassRange);
  const gUniforms=water.material.uniforms;
  gUniforms.glassWater.value=glassWater;
+ const lakeReach=1+glassWater*2.45;water.scale.set(lakeReach,1,lakeReach);
  if(glassWater>.005&&!gUniforms.glassDepth.value)gUniforms.glassDepth.value=glassCoilSoundings();
  const coastal=blackglassRegion(state.x,state.z),golden=lateCoast?coastal:0;
  water.material.uniforms.coast.value=coastal;sky.material.uniforms.coast.value=coastal;
