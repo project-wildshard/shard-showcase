@@ -1533,3 +1533,11 @@ A local cool sky and warm diagonal sunlight pull apart the valley slopes. Wet gr
 ```sh
 node demos/infinite-frontier/capture-fernreach-sunbreak.mjs LOCAL_REVIEW_URL OUTPUT_DIR
 ```
+
+## Glasscoil Caldera
+
+Two intersecting basalt rims and low lake basins fold into the far eastern world more than 308 km from the original valley, in geometric distance. The larger rim reaches over 480 m above world datum. Native water and ground share the same world heightfield.
+
+```sh
+node demos/infinite-frontier/capture-glasscoil-rim.mjs LOCAL_REVIEW_URL OUTPUT_DIR
+```

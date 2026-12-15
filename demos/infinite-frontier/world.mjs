@@ -1,3 +1,4 @@
+import {glassCoilHeight} from './glasscoil-caldera.mjs';
 import {fernreachHeight} from './fernreach-fall-line.mjs';
 import {saltglassIslandsHeight} from './saltglass-archipelago-field.mjs';
 import {shapeSkyrime} from './skyrime-glacial-trough.mjs';
@@ -39,7 +40,7 @@ export function land(x,z){
  const bank=5.0*Math.exp(-((d-width-7)**2)/870)*(1-.55*moisture);
  const primary=mix(low,above,levee)+bank;
  const local=regionalRelief(x,z,primary,noise),macro=continent(x,z,local,moisture,hash,noise);
- const desert=brasswaterField(x,z,macro?.y??local,noise),y=fernreachHeight(x,z,saltglassIslandsHeight(x,z,ivoryGorgeProfile(x,z,shapeSkyrime(x,z,cinderBasinHeight(x,z,floodedStillreed(x,z,(desert?.y??macro?.y??local)+russetRelief(x,z,noise),noise),noise),noise),noise),noise),noise);
+ const desert=brasswaterField(x,z,macro?.y??local,noise),y=glassCoilHeight(x,z,fernreachHeight(x,z,saltglassIslandsHeight(x,z,ivoryGorgeProfile(x,z,shapeSkyrime(x,z,cinderBasinHeight(x,z,floodedStillreed(x,z,(desert?.y??macro?.y??local)+russetRelief(x,z,noise),noise),noise),noise),noise),noise),noise),noise);
  const saturation=desert?mix(macro?.moisture??moisture,.734,desert.w):macro?.moisture??moisture;
  const forest=d>width+15&&d<2100&&y<121&&moisture*.58+fb(x*.007,z*.007)*.42>.424;
  const canopy=macro&&macro.weight>.60?(y<154&&y>WATER+4&&saturation*.68+fb(x*.007,z*.007)*.32>.46+.23*macro.blend[1]):forest;
