@@ -3185,3 +3185,11 @@ The walk bends onto a genuine stone terrace near the Chart Relay. Compass-shaped
 ```sh
 node demos/infinite-frontier/capture-frostglass-chart-court-native.mjs LOCAL_REVIEW_URL OUTPUT_DIR
 ```
+
+### Frostglass: light inside the workshops
+
+Two reusable near-field light sources illuminate the actual counter stock and timber reveals. They fade with approach, only shade nearby work surfaces, and do not add permanent lights for every shop.
+
+```sh
+node demos/infinite-frontier/capture-frostglass-sailmakers-lit-interiors-native.mjs LOCAL_REVIEW_URL OUTPUT_DIR
+```

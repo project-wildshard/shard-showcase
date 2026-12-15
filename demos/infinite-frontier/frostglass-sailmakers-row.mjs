@@ -20,7 +20,7 @@ export function sailmakersClear(x,z){
 }
 export function buildSailmakersRow(){
  const root=new T.Group();root.position.set(base.x,0,base.z);
- const P=[],A=[],LP=[],LA=[],LU=[],Q=[],obj=new T.Object3D(),empty=new T.Quaternion();
+ const P=[],A=[],LP=[],LA=[],LU=[],Q=[],shopLightSeats=[],obj=new T.Object3D(),empty=new T.Quaternion();
  const rock=C('#726e63'),bone=C('#cbb797'),umber=C('#382722'),iron=C('#4d4440'),red=C('#8b412f'),ochre=C('#b48b4a'),green=C('#516d61');
  const plaster=[C('#cbb797'),C('#dbc19c'),C('#b9a385')],roofColors=[C('#47716a'),C('#944e3a'),C('#a96d49')];
  function tri(a,b,c,color,live=false){const p=live?LP:P,t=live?LA:A;for(const v of [a,b,c]){p.push(...v.toArray());t.push(color.r,color.g,color.b);}}
@@ -119,6 +119,9 @@ export function buildSailmakersRow(){
    const open=(i+kind)%3!==2;
    if(open){
     recesses++;
+    // A warm shop-side source lies *inside* the recess above the counter.
+    // The lamps shift at walk scale, not per-distance shader recompilation.
+    shopLightSeats.push(p(x+half*.17,2.58,D-.56));
     inset(x+half*.16,1.38,D-.62,half*1.5,.93,.44,beamColor);
     inset(x+half*.16,1.90,D-.61,half*1.61,.14,.66,umber);
     if(kind===0||i===2){
@@ -235,5 +238,32 @@ export function buildSailmakersRow(){
  bg.setAttribute('aMarketSurface',new T.InstancedBufferAttribute(Float32Array.from(Q,a=>a.k),1));
  const bat=new T.InstancedMesh(bg,bm,Q.length);Q.forEach((a,i)=>{obj.position.copy(a.p);obj.scale.copy(a.s);obj.quaternion.copy(a.q);obj.updateMatrix();bat.setMatrixAt(i,obj.matrix);bat.setColorAt(i,a.t);});
  bat.castShadow=true;bat.receiveShadow=true;bat.computeBoundingSphere();root.add(bat);
- return {root,receipt:{shopfronts:row.length,recesses,awnings,lanterns,windowLights,stoneware,canvasRolls,shopFlags,tileFacets:tiles,draws:3},dispose(){bat.dispose();[g,m,lg,lm,bg,bm].forEach(q=>q.dispose());}};
+ const pooledLights=Array.from({length:2},(_,i)=>new T.PointLight(i===0?'#ffe0a9':'#ffdfb8',0,5.8,2));
+ root.add(...pooledLights);
+ let lastX=Infinity,lastZ=Infinity,lastIds=[-1,-1],nominal=[0,0],lit=0;
+ const review=()=>({sources:shopLightSeats.length,pooledPointLights:2,activeNearby:lit});
+ function lightAt(x,z){
+  if(Math.hypot(x-lastX,z-lastZ)<.56)return;
+  lastX=x;lastZ=z;
+  const X=x-base.x,Z=z-base.z,distance=(q)=>Math.hypot(X-q.x,Z-q.z);
+  const best=shopLightSeats.map((p,i)=>({p,i,d:distance(p)})).sort((a,b)=>a.d-b.d).slice(0,2);
+  lit=0;
+  for(let i=0;i<2;i++){
+   const q=best[i],a=pooledLights[i],previous=lastIds[i]===-1?null:shopLightSeats[lastIds[i]];
+   if(q&&q.d<27){
+    if(previous&&distance(previous)<q.d+.9&&lastIds[1-i]!==lastIds[i]&&q.i!==lastIds[1-i]){
+     nominal[i]=Math.max(0,Math.min(1,(27-distance(previous))/14))*10.5;
+    }else{
+     lastIds[i]=q.i;a.position.copy(q.p);nominal[i]=Math.max(0,Math.min(1,(27-q.d)/14))*10.5;
+    }
+    lit++;
+   }else nominal[i]=0;
+  }
+ }
+ function update(x,z,dt){
+  lightAt(x,z);
+  const t=1-Math.exp(-Math.max(0,dt)*8);
+  for(let i=0;i<2;i++)pooledLights[i].intensity+=(nominal[i]-pooledLights[i].intensity)*t;
+ }
+ return {root,review,update,receipt:{shopfronts:row.length,recesses,awnings,lanterns,windowLights,stoneware,canvasRolls,shopFlags,tileFacets:tiles,draws:3},dispose(){bat.dispose();[g,m,lg,lm,bg,bm].forEach(q=>q.dispose());}};
 }
