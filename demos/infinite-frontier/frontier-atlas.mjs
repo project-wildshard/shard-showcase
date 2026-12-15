@@ -1,3 +1,4 @@
+import {gradedRoutes} from './frontier-graded-routes.mjs';
 import {chartedSurveySites} from './frontier-survey-cells.mjs';
 import {atlasToPixel,atlasToWorld,atlasSpans,continentalLandmarks,CONTINENTAL_ATLAS_SPAN,landmarks,bearingTo} from './frontier-atlas-model.mjs';
 const format=m=>m<1000?Math.round(m)+' m':(m/1000).toFixed(1)+' km';
@@ -31,6 +32,19 @@ export function attachFrontierAtlas(player,showCompass,fieldSurvey=()=>[]){
    const a=atlasToPixel(origin,player().x,player().z),b=atlasToPixel(origin,target.x,target.z),k=plot.width/origin.width;
    ctx.save();ctx.strokeStyle='#af5f3a';ctx.lineWidth=1.9;ctx.setLineDash([5,5]);ctx.beginPath();
    ctx.moveTo(a.u*k,a.v*k);ctx.lineTo(b.u*k,b.v*k);ctx.stroke();ctx.restore();
+  }
+  if(origin.span<=16000){
+   const scale=plot.width/origin.width;
+   ctx.save();
+   for(const route of gradedRoutes){
+    const p=route.points.map(a=>atlasToPixel(origin,a.x,a.z));
+    if(!p.some(q=>q.u>=0&&q.u<=origin.width&&q.v>=0&&q.v<=origin.height))continue;
+    ctx.beginPath();
+    for(const [i,q] of p.entries())i?ctx.lineTo(q.u*scale,q.v*scale):ctx.moveTo(q.u*scale,q.v*scale);
+    ctx.lineCap='round';ctx.lineJoin='round';ctx.strokeStyle='#eae0c3';ctx.lineWidth=4.9;ctx.stroke();
+    ctx.strokeStyle=route.colour;ctx.lineWidth=2.17;ctx.stroke();
+   }
+   ctx.restore();
   }
   for(const a of continental?continentalLandmarks:landmarks)pin(a,a.tint??'#a07843',a.major||zoom<=1?a.name:null);
   for(const a of localKnown)pin(a,'#4f7668',zoom<=1?a.name:null);

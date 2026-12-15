@@ -1709,3 +1709,11 @@ The Eastern Arc uses weathered lava plates rather than the generic chalk and och
 ```sh
 node demos/infinite-frontier/capture-arc-basalt-outcrops.mjs LOCAL_REVIEW_URL OUTPUT_DIR
 ```
+
+## Walkable routes on the Atlas
+
+Local survey zoom traces both graded routes from their real control points. Marking Ashwind or the Wind Gates changes the bearing, not the player position.
+
+```sh
+node demos/infinite-frontier/capture-arc-graded-route-map.mjs LOCAL_REVIEW_URL OUTPUT_DIR
+```
