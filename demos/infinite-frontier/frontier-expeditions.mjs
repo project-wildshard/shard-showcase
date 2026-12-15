@@ -11,6 +11,10 @@ export const expeditions=[
  {id:'nacre-tide-ledger',title:'The Salt Market Ledger',brief:'Follow Nacre’s coastal road through the canvas stalls and read the tide record.',
   goals:[{id:'nacre-salt-ledger-recorded',name:'Record the market tide ledger',hint:'Approach the brass ledger marker by the blue canopy on foot and press E.',mark:mark('nacre-salt-market-ledger')}]},
 
+ {id:'morrowpine-watershed',title:'From Rainsong to Greyglass',
+  brief:'Cross the footbridge, climb past Feather Falls, and enter the reading at Greyglass without leaving the ground.',
+  goals:[{id:'morrowpine-watershed-journey',name:'Walk the watershed end to end',hint:'Start at the near Rainsong bridgehead. Stay on foot to Fallbank Shelf and the watershed trail, then record the waterline at Greyglass.',mark:mark('morrowpine-rainsong-bridge')??mark('morrowpine-basin')}]},
+
  {id:'greyglass-survey',title:'The Greyglass Waterline',brief:'Reach the high tarn and take a reading at the open timber pavilion.',
   goals:[{id:'greyglass-water-survey-recorded',name:'Record the Greyglass waterline',hint:'Approach the brass dial on foot and press E to record its bearing.',mark:mark('morrowpine-tarn-surveyor')}]},
 

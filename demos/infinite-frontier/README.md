@@ -2657,3 +2657,11 @@ Scale and north appear at every zoom level. Local trails and sail routes have a 
 ```sh
 node demos/infinite-frontier/capture-nacre-atlas-clear-labels-native.mjs LOCAL_REVIEW_URL OUTPUT_DIR
 ```
+
+### Morrowpine: walk the watershed end to end
+
+Leave the near bridgehead at Rainsong, cross on foot, find the Fallbank shelf, follow the upper trail and record the waterline at Greyglass. The expedition checks progress through each place and only records the journey after the last dial. No air travel, swimming, or skipped passes count.
+
+```sh
+node demos/infinite-frontier/capture-morrowpine-watershed-journey-native.mjs LOCAL_REVIEW_URL OUTPUT_DIR
+```

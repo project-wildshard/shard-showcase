@@ -1,3 +1,4 @@
+import {makeWatershedJourney} from './morrowpine-watershed-journey.mjs';
 import {buildNacreRoadTravellers,nacreTravellersNear} from './nacre-road-travellers.mjs';
 import {nacreFairwayNear} from './nacre-fairway-field.mjs';
 import {buildNacreFairwayBuoys} from './nacre-fairway-buoys.mjs';
@@ -1453,6 +1454,7 @@ const compass=document.querySelector('#compass'),atlas=attachFrontierAtlas(()=>s
  compass.textContent=indicator+'  '+p.name+'  ·  '+p.text+'  /  '+String(p.heading).padStart(3,'0')+'°';
 },()=>[...recordedSurvey.values(),...marketNotebook.values()]);
 const journeyLog=attachExpeditions(atlas);
+const watershedJourney=makeWatershedJourney();
 const stillreedCrossing=makeStillreedCrossingTracker(causeway.lo,causeway.hi);
 const fernCrossing=makeStillreedCrossingTracker(fernBridgeRoute.lo,fernBridgeRoute.hi);
 const glassSwim=makeGlassCoilTracker();
@@ -1622,7 +1624,9 @@ function interactInWorld(){if(!active||atlas.isOpen()||journeyLog.open())return;
   return;
  }
  if(tarnSurveyor&&!flying&&!swimming&&!aboard&&tarnSurveyorCanRecord(state,tarnSurveyor.ground)){
-  tarnSurveyor.setRecorded();journeyLog.complete('greyglass-water-survey-recorded');return;
+  tarnSurveyor.setRecorded();journeyLog.complete('greyglass-water-survey-recorded');
+  if(watershedJourney.takeReading(state))journeyLog.complete('morrowpine-watershed-journey');
+  return;
  }if(active&&nacreLantern&&!flying&&!swimming&&!aboard&&nacreLanternCanUse(state,nacreLantern.ground)){
   nacreLantern.ignite();journeyLog.complete('nacre-pearl-lantern-lit');return;
  }if(traceOpalGauge()||traceKestrelMile()||turnCloudMill()||alignSurveySill()||toggleRussetScope()||toggleStillreedRelay())return;recordWaystation();tendSignal();turnRookeryGate();alignMeridian();recordCairn();turnWindLift();turnSpring();recordSkyshard();recordThermals();recordFieldSurvey();turnSiltworks();openCanopyBlind();}
@@ -1764,6 +1768,7 @@ function frame(now){
     state=swimming?surfaceSwimStep(state,input,step,footHeight,permit,level):move(state,input,step,footHeight,permit);
    }
   }
+  watershedJourney.advance(state,!flying&&!aboard&&!swimming&&morrowZone(state.x,state.z)>.58);
   if(saltglassAfloat&&saltglassCurrentTrip)saltglassCurrentTrip.advance(state);
   if(nacreSkiffAfloat&&nacreCurrentPassage)nacreCurrentPassage.advance(state);
   if(!flying&&!aboard&&nacreZone(state.x,state.z)>.45){
@@ -2091,7 +2096,7 @@ if(!legacyWeather){
  water.material.uniforms.fogColor.value.copy(weatherSky.fog());water.material.uniforms.skyReflection.value.copy(weatherSky.reflection());
 }
 updateHorizon();updateWaterMirror();renderer.render(scene,camera);
-window.frontierState=()=>({nacreRoadTravellers:nacreRoadTravellers?{...nacreRoadTravellers.receipt,...nacreRoadTravellers.state(),near:localNacreSpeaker()?.id??null}:null,nacreTalk:nacreTalk?{id:nacreTalk.id,name:nacreTalk.name,line:nacreTalk.line}:null,nacreFairwayBuoys:nacreFairwayBuoys?{...nacreFairwayBuoys.receipt,...nacreFairwayBuoys.state()}:null,nacreCoastSkiff:{aboard:nacreSkiffAfloat,port:nacreSkiffPort,passage:nacreCurrentPassage?.state()??null,canBoard:!!nacreCoastSkiff&&!aboard&&nacreSkiffCanBoard(state,nacreSkiffPort),canMoor:nacreSkiffAfloat?nacreSkiffMoor(state):-1},nacreLanding:nacreLanding?.receipt??null,nacreSaltMarket:nacreSaltMarket?{...nacreSaltMarket.receipt,...nacreSaltMarket.state(),canRead:nacreMarketCanRead(state,nacreSaltMarket.ledgerGround)}:null,tarnSurveyor:tarnSurveyor?{...tarnSurveyor.receipt,...tarnSurveyor.state(),canRecord:tarnSurveyorCanRecord(state,tarnSurveyor.ground)}:null,morrowTrailRocks:morrowTrailRocks?.receipt??null,headwaterTrail:headwaterTrail?.receipt??null,morrowTarn:morrowTarn?.state()??null,fallbank:fallbank?.receipt??null,morrowMist:morrowMist?.state()??null,morrowFalls:morrowFalls?{...morrowFalls.receipt,...morrowFalls.state()}:null,morrowFernFloor:[...tiles.values()].reduce((t,v)=>{
+window.frontierState=()=>({watershedJourney:watershedJourney.state(),nacreRoadTravellers:nacreRoadTravellers?{...nacreRoadTravellers.receipt,...nacreRoadTravellers.state(),near:localNacreSpeaker()?.id??null}:null,nacreTalk:nacreTalk?{id:nacreTalk.id,name:nacreTalk.name,line:nacreTalk.line}:null,nacreFairwayBuoys:nacreFairwayBuoys?{...nacreFairwayBuoys.receipt,...nacreFairwayBuoys.state()}:null,nacreCoastSkiff:{aboard:nacreSkiffAfloat,port:nacreSkiffPort,passage:nacreCurrentPassage?.state()??null,canBoard:!!nacreCoastSkiff&&!aboard&&nacreSkiffCanBoard(state,nacreSkiffPort),canMoor:nacreSkiffAfloat?nacreSkiffMoor(state):-1},nacreLanding:nacreLanding?.receipt??null,nacreSaltMarket:nacreSaltMarket?{...nacreSaltMarket.receipt,...nacreSaltMarket.state(),canRead:nacreMarketCanRead(state,nacreSaltMarket.ledgerGround)}:null,tarnSurveyor:tarnSurveyor?{...tarnSurveyor.receipt,...tarnSurveyor.state(),canRecord:tarnSurveyorCanRecord(state,tarnSurveyor.ground)}:null,morrowTrailRocks:morrowTrailRocks?.receipt??null,headwaterTrail:headwaterTrail?.receipt??null,morrowTarn:morrowTarn?.state()??null,fallbank:fallbank?.receipt??null,morrowMist:morrowMist?.state()??null,morrowFalls:morrowFalls?{...morrowFalls.receipt,...morrowFalls.state()}:null,morrowFernFloor:[...tiles.values()].reduce((t,v)=>{
  const a=v.morrowFerns;if(a){t.ferns+=a.ferns;t.pinnae+=a.pinnae;t.grass+=a.grass;t.stones+=a.stones;t.deadwood+=a.deadwood;t.compactFronds+=a.compactFronds;}return t;
  },{ferns:0,pinnae:0,grass:0,stones:0,deadwood:0,compactFronds:0}),morrowBridge:morrowBridge?{...morrowBridge.receipt,...morrowSpanLocal(state.x,state.z)}:null,morrowPines:[...tiles.values()].reduce((t,v)=>{
  const p=v.morrowPines;if(p){t.adults+=p.adults;t.young+=p.young;t.sprays+=p.sprays;t.compact+=p.compact;t.stagedStems+=p.stagedStems??0;t.sculptedSprays+=p.sculptedSprays??0;}return t;
