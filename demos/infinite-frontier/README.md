@@ -3409,3 +3409,11 @@ On high graphics, the skiff’s above-water camera now qualifies for the same pl
 ```sh
 node demos/infinite-frontier/capture-frostglass-harbor-skiff-reflection-native.mjs LOCAL_REVIEW_URL OUTPUT_DIR
 ```
+
+### Frostglass: the copper belvedere
+
+Turned cedar spindles, capped posts, and tiered stone planters frame the view without changing the path or adding collision in the lookout.
+
+```sh
+node demos/infinite-frontier/capture-frostglass-needle-copper-belvedere-native.mjs LOCAL_REVIEW_URL OUTPUT_DIR
+```

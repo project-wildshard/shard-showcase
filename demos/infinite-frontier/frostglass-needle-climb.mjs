@@ -71,17 +71,38 @@ export function buildNeedleClimb(){
   const tint=slate[(j*2+i)%6].clone().lerp(weathered,.13).multiplyScalar(.92+.14*r(i,j));
   quad(a,b,c,d,tint);seaFlags++;
  }
- const railU=cap.u+3.95;
+ const railU=cap.u+3.95,copper=C('#a27750'),ebon=C('#482e23'),terra=C('#995e46');
+ let turnedPosts=0,stoneBasins=0;
+ const rise=(p,h)=>p.clone().add(V(0,h,0));
+ function spindle(c,heavy,k){
+  const rings=heavy?[[.142,.08],[.134,.18],[.104,.29],[.101,.62],[.134,.74],[.142,.83]]:
+   [[.056,.19],[.074,.26],[.048,.37],[.094,.50],[.055,.67],[.069,.76],[.048,.82]];
+  for(let j=1;j<rings.length;j++)for(let i=0;i<8;i++){
+   const d=i*Math.PI/4,e=d+Math.PI/4;
+   const at=(r,a)=>c.clone().add(V(Math.cos(a)*r[0],r[1],Math.sin(a)*r[0]));
+   const tint=(j===2||j===rings.length-1?cedar:terra).clone().multiplyScalar(.79+.27*r(i+k,j));
+   quad(at(rings[j-1],d),at(rings[j-1],e),at(rings[j],e),at(rings[j],d),tint,true);
+  }
+  turnedPosts++;
+ }
  for(let i=0;i<24;i++){
   const w=cap.w-5.18+i*10.36/24,x=w+10.36/24;
-  const f=local(w,railU),g=local(x,railU);
-  const stone=slate[(i+2)%6].clone().multiplyScalar(.89+.19*r(i,5));
-  quad(f.clone().add(V(0,-.89,0)),g.clone().add(V(0,-.89,0)),g.clone().add(V(0,.16,0)),f.clone().add(V(0,.16,0)),stone);
-  beam(f.clone().add(V(0,.91,0)),g.clone().add(V(0,.91,0)),.145,.153,cedar);
-  beam(f.clone().add(V(0,.28,0)),g.clone().add(V(0,.28,0)),.091,.125,dark);
-  if(i%6===0){box(f.clone().add(V(0,.49,0)),.245,.98,.24,cedar);box(f.clone().add(V(0,.967,0)),.30,.082,.27,weathered,1);}
-  else box(f.clone().add(V(0,.59,0)),.092,.66,.107,cedar);
-  balusters++;
+  const f=local(w,railU),g=local(x,railU),stone=slate[(i+2)%6].clone().multiplyScalar(.89+.19*r(i,5));
+  const lip=(p,y,z)=>p.clone().add(V(0,y,z));
+  quad(lip(f,-.89,-.045),lip(g,-.89,-.045),lip(g,.14,-.045),lip(f,.14,-.045),stone);
+  quad(lip(f,.145,-.105),lip(g,.145,-.105),lip(g,.17,.102),lip(f,.17,.102),stone.clone().lerp(weathered,.31));
+  const steps=[[.81,-.10],[.89,-.128],[.938,-.089],[.950,.077],[.893,.119],[.81,.094]];
+  for(let j=0;j<steps.length;j++){
+   const [a,b]=steps[j],[c,d]=steps[(j+1)%steps.length],h=j===2?terra:cedar.clone().lerp(ebon,j>0?.29:.18);
+   quad(lip(f,a,b),lip(g,a,b),lip(g,c,d),lip(f,c,d),h,true);
+  }
+  beam(rise(f,.235),rise(g,.235),.089,.113,ebon);
+  if(i%6===0){
+   box(rise(f,.895),.278,.157,.282,ebon);
+   box(rise(f,.99),.318,.065,.315,copper);
+   box(rise(f,1.038),.251,.038,.24,weathered,1);
+  }
+  spindle(f,i%6===0,i);balusters++;
  }
  for(const side of [-1,1]){
   const w=cap.w+side*5.18;
@@ -90,14 +111,21 @@ export function buildNeedleClimb(){
    const u=cap.u+du,a=local(w,u),b=local(w,u+.433);
    beam(a.clone().add(V(0,.91,0)),b.clone().add(V(0,.91,0)),.14,.151,cedar);
    beam(a.clone().add(V(0,.30,0)),b.clone().add(V(0,.30,0)),.095,.108,dark);
-   box(a.clone().add(V(0,.55,0)),i%5===0?.229:.095,.78,.108,cedar);balusters++;
+   spindle(a,i%5===0,i+side*31);balusters++;
   }
   // The side pockets have anchored stone planters and forking, wind-low
   // shrubs. Keep the centre open for movement and the distant skyline.
   for(const u0 of (side<0?[-1.12,3.16]:[-.25,2.22])){
    const x=cap.w+side*4.16,u=cap.u+u0,c=local(x,u),y=c.y+.18;
-   box(c.clone().add(V(0,.17,0)),.93,.36,1.32,slate[2],1);
-   box(c.clone().add(V(0,.339,0)),.988,.09,1.37,weathered,1);
+   const tiers=[[.88,-.08],[.92,.04],[1.01,.10],[1.13,.245],[1.20,.318],[1.170,.362],[.91,.361],[.87,.24]];
+   const rim=(v,i)=>{const a=(i+.5)*Math.PI/8;return c.clone().add(V(Math.cos(a)*v[0]*.45,v[1],Math.sin(a)*v[0]*.62));};
+   for(let k=0;k+1<tiers.length;k++)for(let i=0;i<16;i++){
+    const pigment=k===3?copper:k===4?weathered:k>=6?dark:slate[(i+1)%6].clone().lerp(green,.18);
+    quad(rim(tiers[k],i),rim(tiers[k],i+1),rim(tiers[k+1],i+1),rim(tiers[k+1],i),pigment);
+   }
+   const soil=c.clone().add(V(0,.285,0));
+   for(let i=0;i<16;i++)triangle(soil,rim(tiers.at(-1),i),rim(tiers.at(-1),i+1),dark);
+   stoneBasins++;
    plantLeaves+=seedSaltPlanter(c.clone().add(V(0,.34,0)),Math.round(u0*100)+side*32,
     (a,b,d,t)=>{for(const v of [a,b,d]){plantP.push(...v.toArray());plantC.push(...t.toArray());}});
    plantBeds++;
@@ -131,5 +159,5 @@ export function buildNeedleClimb(){
  const geos=[part(pos,colors,ma),part(roofP,roofC,roofMat),part(plantP,plantC,plantMat),bg];
  const out=new T.InstancedMesh(bg,bm,Q.length);Q.forEach((p,i)=>{obj.position.copy(p.p);obj.scale.set(p.w,p.h,p.d);obj.quaternion.copy(p.rot);obj.updateMatrix();out.setMatrixAt(i,obj.matrix);out.setColorAt(i,p.c);});
  out.castShadow=true;out.receiveShadow=true;out.computeBoundingSphere();root.add(out);
- return {root,receipt:{metres:Math.round(NEEDLE_CLIMB_METRES),ascent:30.8,flags,vergeStones:roughSteps,posts,draws:4,roofedLookout:true,seaFlags,balusters,plantBeds,plantLeaves},dispose(){out.dispose();[...geos,bm,ma,roofMat,plantMat].forEach(a=>a.dispose());}};
+ return {root,receipt:{metres:Math.round(NEEDLE_CLIMB_METRES),ascent:30.8,flags,vergeStones:roughSteps,posts,draws:4,roofedLookout:true,seaFlags,balusters,plantBeds,plantLeaves,turnedPosts,stoneBasins},dispose(){out.dispose();[...geos,bm,ma,roofMat,plantMat].forEach(a=>a.dispose());}};
 }
