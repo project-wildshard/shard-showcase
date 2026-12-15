@@ -3305,3 +3305,11 @@ The close cliff flanks have actual shallow bedding displacement and metre-scale 
 ```sh
 node demos/infinite-frontier/capture-frostglass-needle-exposure-native.mjs LOCAL_REVIEW_URL OUTPUT_DIR
 ```
+
+### Needle Island: a working shore rather than closed façades
+
+The two coast houses have deep open bays, stone thresholds, individually shaped rope baskets and soft warm work lights. They flank the original clear gate and landing route.
+
+```sh
+node demos/infinite-frontier/capture-frostglass-needle-working-wharf-native.mjs LOCAL_REVIEW_URL OUTPUT_DIR
+```
