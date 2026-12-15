@@ -2049,3 +2049,11 @@ The road passes through a freestanding slate opening, with a tablet beyond the a
 ```sh
 node demos/infinite-frontier/capture-kestrel-mile-arch.mjs LOCAL_REVIEW_URL OUTPUT_DIR
 ```
+
+## Kestrel from the sail
+
+The distance rings follow the same Kestrel height field and slate palette. A close high-detail ring samples the actual outer walking triangles. A native launch checks that the detail band is active while the live 121-cell window stays resident.
+
+```sh
+node demos/infinite-frontier/capture-kestrel-horizon.mjs LOCAL_REVIEW_URL OUTPUT_DIR
+```
