@@ -3265,3 +3265,11 @@ A 119 m coast path rises 31 m from the court around the existing cliff. A small 
 ```sh
 node demos/infinite-frontier/capture-frostglass-needle-climb-native.mjs LOCAL_REVIEW_URL OUTPUT_DIR
 ```
+
+### Needle Island: timber from the skiff to the gate
+
+Clear the original terrain lip from the deck approach and retain the old landward grade. Planks use a local wood-grain shader and the same established movement floor.
+
+```sh
+node demos/infinite-frontier/capture-frostglass-needle-planks-native.mjs LOCAL_REVIEW_URL OUTPUT_DIR
+```

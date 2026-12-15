@@ -147,5 +147,15 @@ export function frostglassHeight(x,z,bed,N){
  const center=(1-sm(3.5,38,Math.abs(u)))*sm(-7.6,.3,w)*(1-sm(22,61,w));
  land=mix(land,9.41+.53*sm(7.5,25,w),center);
  land=needleClimbGrade(s-landing.s,(v-landing.v)*landing.dir,land);
+ // The low natural lip once poked through the first planks at Needle.
+ // Trim only the existing arrival gap and leave the courtyard grade,
+ // open skiff sound and the next terrace unchanged.
+ const arrivalU=(v-landing.v)*landing.dir;
+ const arrivalW=s-landing.s-frostQuayBend(1,arrivalU);
+ if(arrivalU>-4.5&&arrivalU<16&&Math.abs(arrivalW)<7.8){
+  const ramp=sm(-4.5,-1.7,arrivalU)*(1-sm(11.0,16.0,arrivalU));
+  const clear=(1-sm(5.3,7.8,Math.abs(arrivalW)))*ramp;
+  land=mix(land,Math.min(land,frostQuayDeck(1,arrivalU)-.315),clear);
+ }
  return mix(bed,lanternArchBed(s,v,land),edge);
 }

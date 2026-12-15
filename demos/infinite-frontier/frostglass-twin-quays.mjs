@@ -1,3 +1,4 @@
+import {coatFrostglassMarketWood} from './frostglass-market-surfaces.mjs';
 import * as T from 'three';
 import {groundAtWalk,hash} from './world.mjs';
 import {FROSTGLASS,FROST_QUAYS,frostQuaySeat,frostQuayBend,frostQuayDeck,frostQuayHalfWidth} from './frostglass-inlet-field.mjs';
@@ -8,6 +9,7 @@ export function buildFrostQuays(){
  const root=new T.Group();
  const G=[new T.BoxGeometry(),new T.CylinderGeometry(.5,.54,1,10),new T.CylinderGeometry(.52,.52,1,7)];
  const M=[new T.MeshStandardMaterial({roughness:.88}),new T.MeshStandardMaterial({roughness:.94}),new T.MeshStandardMaterial({roughness:.78,metalness:.19})];
+ coatFrostglassMarketWood(M[0]);
  const Y=new T.Object3D(),subs=[];
  for(let i=0;i<FROST_QUAYS.length;i++){
   const port=FROST_QUAYS[i],q=new T.Group();root.add(q);
@@ -22,7 +24,8 @@ export function buildFrostQuays(){
   const length=port.span,N=Math.floor((length+2.9)*1.68);
   for(let a=0;a<N;a++){
    const u=-2.7+a*.596,y=height(u),v=bend(u);
-   const timber=wood.clone().lerp(bleached,.42+.52*r(a,i+36));
+   const seaFace=wood.clone().lerp(C('#866b55'),i?.52:.18);
+   const timber=seaFace.lerp(bleached,.34+.47*r(a,i+36)).multiplyScalar(.91+.14*r(a,i+52));
    add(0,V(v,y-.109,u),V(2*half(u)-.13*r(a,19),.217,.574),timber,new T.Quaternion().setFromAxisAngle(UP,.012*Math.sin(a*1.71)));
    if(a%5===0)for(const e of [-2.46,2.46])add(2,V(v+e*half(u)/3.125,y+.009,u),V(.065,.028,.065),iron);
   }
@@ -51,10 +54,13 @@ export function buildFrostQuays(){
   const hu=height(length-1.22),x=bend(length-1.22);
   beam(V(x-2.81,hu+.68,length-1.22),V(x+2.81,hu+.68,length-1.22),.081,.085,rope,1);
   const draws=P.map((rows,k)=>{
-   const m=new T.InstancedMesh(G[k],M[k],rows.length);
+   // Instance-space grain follows actual metre-scale plank joins.
+   const geometry=k===0?G[0].clone():G[k];
+   if(k===0)geometry.setAttribute('aMarketSurface',new T.InstancedBufferAttribute(new Float32Array(rows.length),1));
+   const m=new T.InstancedMesh(geometry,M[k],rows.length);
    rows.forEach((a,j)=>{Y.position.copy(a.p);Y.scale.copy(a.sc);Y.quaternion.copy(a.r);Y.updateMatrix();m.setMatrixAt(j,Y.matrix);m.setColorAt(j,a.c);});
    m.receiveShadow=true;m.castShadow=k===0;m.computeBoundingSphere();q.add(m);return m;
   });subs.push(draws);
  }
- return {root,receipt:{quays:2,metres:FROST_QUAYS.map(q=>q.span),draws:6,connectedUnderfoot:true},dispose(){subs.flat().forEach(x=>x.dispose());G.forEach(g=>g.dispose());M.forEach(m=>m.dispose());}};
+ return {root,receipt:{quays:2,metres:FROST_QUAYS.map(q=>q.span),draws:6,connectedUnderfoot:true,physicalWood:true},dispose(){subs.flat().forEach(x=>x.dispose());subs.forEach(x=>x[0].geometry.dispose());G.forEach(g=>g.dispose());M.forEach(m=>m.dispose());}};
 }
