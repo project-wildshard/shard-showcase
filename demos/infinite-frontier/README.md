@@ -2457,3 +2457,11 @@ Pine sprays now billow in several planes around a branch, not one horizontal she
 ```sh
 node demos/infinite-frontier/capture-morrowpine-closed-canopy-native.mjs LOCAL_REVIEW_URL OUTPUT_DIR
 ```
+
+## Calm approaches
+
+Crosswind cruise sheds height progressively over the last 6.28 km rather than waiting until the player is above the waypoint. Terrain clearance is still sampled live. The Veilbreak flight verifies aerial approach, descent under sail, actual ground contact and resumed walking.
+
+```sh
+node demos/infinite-frontier/capture-veilbreak-calm-sail-landing.mjs LOCAL_REVIEW_URL OUTPUT_DIR
+```

@@ -11,7 +11,10 @@ export function crosswindCruiseStep(s,waypoint,seconds,ground){
  let horizon=-Infinity;
  for(let d=0;d<=560;d+=70)horizon=Math.max(horizon,ground(s.x+xUnit*Math.min(d,distance),s.z+zUnit*Math.min(d,distance)));
  if(!Number.isFinite(horizon))return {s,mode:'blocked',distance,moved:0};
- const clearance=distance>1100?CRUISE_CLEARANCE:bound(72+distance*.25,105,CRUISE_CLEARANCE);
+ // Establish a stable approach before the waypoint. A late switch 1.1 km
+ // out left the sail hundreds of metres above a low beach on arrival.
+ const u=bound((distance-740)/5540,0,1),approach=u*u*(3-2*u);
+ const clearance=106+(CRUISE_CLEARANCE-106)*approach;
  if(horizon+48>985)return {s,mode:'blocked',distance,moved:0};
  const targetAlt=Math.min(985,horizon+clearance),y=s.y+bound(targetAlt-s.y,-MAX_FALL*dt,MAX_RISE*dt);
  const speed=SPEED*bound((y-horizon-40)/190,0,1)*bound(distance/540,.16,1);
