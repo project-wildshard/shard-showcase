@@ -40,7 +40,24 @@ function needlesTexture(){
  return alpha;
 }
 let leaves;
-const foliage=()=>leaves??=(new T.MeshStandardMaterial({map:needlesTexture(),vertexColors:true,roughness:.94,alphaTest:.35,side:T.DoubleSide}));
+const forestWind={value:0};
+export const setMorrowCanopyWind=t=>{forestWind.value=t;};
+const foliage=()=>{
+ if(leaves)return leaves;
+ leaves=new T.MeshStandardMaterial({map:needlesTexture(),vertexColors:true,roughness:.94,alphaTest:.34,side:T.DoubleSide});
+ leaves.onBeforeCompile=sh=>{
+  sh.uniforms.morrowNeedleWind=forestWind;
+  sh.vertexShader='uniform float morrowNeedleWind;\n'+sh.vertexShader.replace('#include <begin_vertex>',`#include <begin_vertex>
+   vec2 stage=vec2(.028*position.x+.031*position.z,.021*position.z-.033*position.x);
+   float gust=.069*sin(morrowNeedleWind*2.4+stage.x+position.y*.12)+.086*sin(morrowNeedleWind*1.08+stage.y);
+   float needles=clamp(uv.y,.0,1.0);
+   transformed.x+=gust*needles;
+   transformed.z+=.62*gust*needles;
+   transformed.y+=.34*gust*needles;
+  `);
+ };
+ return leaves;
+};
 const radial=(x,y,z)=>new T.Vector3(x,y,z);
 let farMaterial;
 function treeLineMaterial(){
@@ -102,9 +119,13 @@ export function growMorrowCanopy(cx,cz,n=NEAR,lod=0,sample=null){
  }
  function card(p,q,w,twist,tint){
   const axis=new T.Vector3().subVectors(q,p).normalize();
-  const d=new T.Vector3().crossVectors(axis,radial(.38*Math.cos(twist),.89,.38*Math.sin(twist))).normalize();
-  const n=B.length/3,u=p.clone().addScaledVector(d,w*.16);
-  const mid=p.clone().lerp(q,.52),wid=.95*w;
+  const base=Math.abs(axis.y)>.92?radial(1,0,0):radial(0,1,0);
+  const horizontal=new T.Vector3().crossVectors(axis,base).normalize();
+  const drape=new T.Vector3().crossVectors(horizontal,axis).normalize();
+  const bend=.89+.918*Math.sin(twist*.817);
+  const d=horizontal.clone().multiplyScalar(Math.cos(bend)).addScaledVector(drape,Math.sin(bend)).normalize();
+  const n=B.length/3,u=p.clone().addScaledVector(d,w*.04);
+  const mid=p.clone().lerp(q,.52).addScaledVector(d,w*.09),wid=1.04*w;
   const c=tint.clone().multiplyScalar(.90+.16*Math.sin(twist));
   for(const [t,v,sign,h] of [[u,0,-1,w*.29],[u,0,1,w*.29],[mid,.52,-1,wid],[mid,.52,1,wid],[q,1,-1,w*.16],[q,1,1,w*.16]]){
    const p=t.clone().addScaledVector(d,h*sign);

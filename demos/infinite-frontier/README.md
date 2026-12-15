@@ -2449,3 +2449,11 @@ A 1.17 km watercourse drops roughly 197 metres from the shale shelf into Longwat
 ```sh
 node demos/infinite-frontier/capture-morrowpine-feather-falls-native.mjs LOCAL_REVIEW_URL OUTPUT_DIR
 ```
+
+## Canopy at walking height
+
+Pine sprays now billow in several planes around a branch, not one horizontal sheet. The foliage leans gently with live wind, and its roots still belong to the original terrain.
+
+```sh
+node demos/infinite-frontier/capture-morrowpine-closed-canopy-native.mjs LOCAL_REVIEW_URL OUTPUT_DIR
+```

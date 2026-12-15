@@ -3,7 +3,7 @@ import {buildFeatherFalls,morrowFallsNear} from './morrowpine-feather-falls.mjs'
 import {morrowFernFloor} from './morrowpine-fern-floor.mjs';
 import {morrowSpanEntry,morrowSpanLocal} from './morrowpine-ropebridge-field.mjs';
 import {buildMorrowBridge,morrowBridgeNear,morrowBridgeFloor,morrowBridgeClear} from './morrowpine-ropebridge.mjs';
-import {growMorrowCanopy} from './morrowpine-canopy.mjs';
+import {growMorrowCanopy,setMorrowCanopyWind} from './morrowpine-canopy.mjs';
 import {morrowZone,morrowEntry} from './morrowpine-basin-field.mjs';
 import {coatMorrowpine,morrowWaterColours} from './morrowpine-material.mjs';
 import {buildNacreGannets,nacreGannetNear,nacreGannetEntry} from './nacre-gannets.mjs';
@@ -1905,6 +1905,7 @@ function frame(now){
  hearth.hidden=!active||flying||!nearFire()||discovered;
  water.material.uniforms.swimWake.value=swimming&&!opalWaterAt(state.x,state.z)?Math.min(1,.19+stepSpeed*.17):0;
  if(swimming)water.material.uniforms.swimmer.value.set(state.x,state.z,Math.sin(state.yaw),Math.cos(state.yaw));
+ if(morrowZone(state.x,state.z)>.40)setMorrowCanopyWind(t);
  if(morrowFalls)morrowFalls.tick(t);
  if(nacreGannets)nacreGannets.tick(t,state.x,state.z,active&&!flying);
  if(nacreLantern)nacreLantern.update(t);
