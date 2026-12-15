@@ -1,3 +1,4 @@
+import {fernLocal,fernValleyCentre} from './fernreach-fall-line.mjs';
 import {ivoryTalusStyle} from './ivory-talus-field.mjs';
 import {iceSurfaceCut} from './highfold-ice-route.mjs';
 import * as T from 'three';
@@ -6,11 +7,12 @@ import {climate} from './frontier-climate.mjs';
 const colors=[new T.Color('#a36342'),new T.Color('#b68a60'),new T.Color('#b6956f'),new T.Color('#987056'),new T.Color('#8e7358')];
 const chalk=['#9f9280','#a9a290','#c7bda4','#aea89c','#d0c5ac'].map(x=>new T.Color(x));
 const frost=[new T.Color('#8f999d'),new T.Color('#bdc4c1'),new T.Color('#798388')],green=[new T.Color('#64664f'),new T.Color('#767b60'),new T.Color('#9e9170')];
+const shale=['#303936','#4c5550','#5b635b','#5e6255','#394640'].map(x=>new T.Color(x));
 const mat=new T.MeshStandardMaterial({vertexColors:true,roughness:.92,side:T.DoubleSide});
 export function makeRegionFormations(cx,cz,n,sample=null){
  const ground=sample??((x,z)=>renderedHeight(cx,cz,x,z,n));
  const px=cx*TILE,pz=cz*TILE,ps=[],co=[],ix=[];
- let hoodoos=0,moraines=0,karst=0,ivoryTalus=0;
+ let hoodoos=0,moraines=0,karst=0,ivoryTalus=0,fernShale=0;
  for(let r=0;r<6;r++)for(let q=0;q<6;q++){
   const D=cx*6+q,Z=cz*6+r,s=hash(D,Z,SEED+271);
   const x=px+(q+.09+.83*hash(D,Z,SEED+273))*TILE/6,z=pz+(r+.10+.80*hash(D,Z,SEED+274))*TILE/6;
@@ -20,6 +22,39 @@ export function makeRegionFormations(cx,cz,n,sample=null){
   if(iceSurfaceCut(x,z,y))continue;
   const delta=Math.max(...[[1,0],[-1,0],[0,1],[0,-1]].map(([a,b])=>Math.abs(y-ground(x+a*3,z+b*3))));
   if(delta>3.45)continue;
+  const basin=fernLocal(x,z),off=basin.u-fernValleyCentre(basin.v);
+  if(Math.abs(basin.u)<1900&&Math.abs(basin.v)<2140){
+   // Wetter rock breaks parallel to the bank, as thin sheets rather than
+   // tall ochre pinnacles. No new obstacles on the checked creek routes.
+   if(Math.abs(off)<82||Math.abs(off)>578||s<.55)continue;
+   const random=hash(D,Z,SEED+38671);
+   const extent=3.5+13*random**1.7, depth=extent*(.30+.25*s);
+   if(x-px<extent+2||px+TILE-x<extent+2||z-pz<extent+2||pz+TILE-z<extent+2)continue;
+   const axis=1.21+.28*Math.sin(basin.v/116)+.17*(s-.5), cs=Math.cos(axis),sn=Math.sin(axis);
+   const shelves=2+Math.floor(random*3),sections=10;
+   for(let bed=0;bed<shelves;bed++){
+    const base=ps.length/3,size=1-bed*.134;
+    for(let row=0;row<3;row++)for(let k=0;k<sections;k++){
+     const th=k*Math.PI*2/sections,edge=.77+.23*hash(D+k,Z+bed,SEED+38672);
+     const t=row/2, A=extent*size*edge*Math.cos(th),B=depth*size*edge*Math.sin(th);
+     const bevel=row===0?1.:row===1?.985:.86;
+     const X=x+bevel*(A*cs-B*sn)+bed*.48*sn,Z0=z+bevel*(A*sn+B*cs)-bed*.48*cs;
+     const hh=(row===0&&bed===0)?ground(X,Z0)-.24:y+(.22+.83*random)*(bed+t)+A*.058-B*.055;
+     ps.push(X-px,hh,Z0-pz);
+     const tint=shale[(bed+(row===1?0:2)+(D&1))%shale.length].clone()
+       .multiplyScalar(.89+.24*hash(D+k,Z+row,SEED+38673));
+     for(const value of tint.toArray())co.push(value);
+     if(row){
+      const a=base+row*sections+k,b=base+row*sections+(k+1)%sections;
+      ix.push(a-sections,b-sections,a,a,b-sections,b);
+     }
+    }
+    const m=ps.length/3;ps.push(x-px+bed*.48*sn,y+(.22+.83*random)*(bed+1.04),z-pz-bed*.48*cs);
+    co.push(...shale[(bed+2)%shale.length].toArray());
+    for(let k=0;k<sections;k++)ix.push(base+2*sections+k,base+2*sections+(k+1)%sections,m);
+   }
+   fernShale++;continue;
+  }
   const talus=ivoryTalusStyle(x,z);
   if(talus){
    if(!talus.want||s<.39)continue;
@@ -82,5 +117,5 @@ export function makeRegionFormations(cx,cz,n,sample=null){
  const g=new T.BufferGeometry().setAttribute('position',new T.Float32BufferAttribute(ps,3)).setAttribute('color',new T.Float32BufferAttribute(co,3)).setIndex(ix);
  g.computeVertexNormals();g.computeBoundingSphere();
  const mesh=new T.Mesh(g,mat);mesh.name='Geology · layered hoodoos, glacial scree, rainwood karst';mesh.receiveShadow=true;
- return {mesh,hoodoos,moraines,karst,ivoryTalus};
+ return {mesh,hoodoos,moraines,karst,ivoryTalus,fernShale};
 }

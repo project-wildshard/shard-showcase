@@ -1461,3 +1461,11 @@ The rear wall now has a continuous plaster bed with real recessed shutter openin
 ```sh
 node demos/infinite-frontier/capture-saltglass-east-arcades.mjs LOCAL_REVIEW_URL OUTPUT_DIR
 ```
+
+## Bedded shale
+
+Low interlocking slate beds follow the watershed shoulders. The central creek approach and bridge stay clear, and the generic ochre columns remain outside this region.
+
+```sh
+node demos/infinite-frontier/capture-fernreach-shale.mjs LOCAL_REVIEW_URL OUTPUT_DIR
+```
