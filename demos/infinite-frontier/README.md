@@ -3249,3 +3249,11 @@ The harbor water samples a 160-by-160 bathymetry map computed from its existing 
 ```sh
 node demos/infinite-frontier/capture-frostglass-shoal-tide-native.mjs LOCAL_REVIEW_URL OUTPUT_DIR
 ```
+
+### Needle Island: the arrival beyond the dock
+
+A sheltered red gate and two timber coast houses give the old pier a true destination. More than 350 stones follow the land grade and leave a five-metre walking lane from deck to court.
+
+```sh
+node demos/infinite-frontier/capture-frostglass-needle-arrival-native.mjs LOCAL_REVIEW_URL OUTPUT_DIR
+```
