@@ -2425,3 +2425,11 @@ A 344 m cedar footbridge links both banks of Longwater. Sagging ropes, rooted su
 ```sh
 node demos/infinite-frontier/capture-morrowpine-rainsong-bridge-native.mjs LOCAL_REVIEW_URL OUTPUT_DIR
 ```
+
+## From the Canyon to the Sound
+
+Travel between Veilbreak and Nacre through the live terrain using the Continental Atlas, descend under the survey sail, then continue on foot. Aerial arrival and actual ground contact are distinct checks in the same native session.
+
+```sh
+node demos/infinite-frontier/capture-veilbreak-to-nacre-landing-native.mjs LOCAL_REVIEW_URL OUTPUT_DIR
+```
