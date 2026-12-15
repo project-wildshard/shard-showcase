@@ -1,6 +1,6 @@
 import * as T from 'three';
 import {WATER,groundAtWalk,hash} from './world.mjs';
-import {EMBERBRAID,emberSeat,emberBranches,emberDescentAt} from './emberbraid-fan-field.mjs';
+import {EMBERBRAID,emberSeat,emberAxis,emberBranches,emberDescentAt,emberTowAt} from './emberbraid-fan-field.mjs';
 const H=(a,b)=>hash(a,b,171231),V=(x=0,y=0,z=0)=>new T.Vector3(x,y,z);
 const baseY=(s,v)=>{const p=emberSeat(s,v);return groundAtWalk(p.x,p.z);};
 const region=emberSeat(-310,0);
@@ -14,18 +14,30 @@ export function emberBraidPlants(){
   for(const [j,b] of arms.entries())for(const sign of [-1,1]){
    if(b.w<18||H(i*11+j,sign)<.29)continue;
    const a=b.v+sign*(b.w*1.48+1.4+27*H(i*27+j,sign)**2),h=baseY(s,a);
-   if(h<WATER+.7||h>37||(emberDescentAt(s,a)?.dist??100)<10.8)continue;
+   if(h<WATER+.7||h>37||(emberDescentAt(s,a)?.dist??100)<10.8||(emberTowAt(s,a)?.dist??100)<4.8)continue;
    for(let k=0;k<3;k++){
     const u=s+(H(i+k,21+j)-.5)*10.8,v=a+(H(i*11+k,18+j)-.5)*8.2,y=baseY(u,v);
-    if(y>WATER+.6&&y<37&&(emberDescentAt(u,v)?.dist??100)>9.8)
+    if(y>WATER+.6&&y<37&&(emberDescentAt(u,v)?.dist??100)>9.8&&(emberTowAt(u,v)?.dist??100)>4.4)
      roots.push({s:u,v,y,seed:i*192+j*23+k+sign,wet:y<17.2,scale:.63+1.0*H(i+k,j+71)});
    }
    if(i%5===1&&trees.length<70&&H(i,j*17+sign)<.59&&h>12.6){
     const v=a+sign*(5.6+8.5*H(i,j)),dy=baseY(s,v);
-    if(dy>12.6&&dy<29&&(emberDescentAt(s,v)?.dist??100)>16.6)
+    if(dy>12.6&&dy<29&&(emberDescentAt(s,v)?.dist??100)>16.6&&(emberTowAt(s,v)?.dist??100)>7.1)
      trees.push({s,v,y:dy,seed:i*291+j*23+sign,scale:.70+.66*H(i*5+j,sign)});
    }
   }
+ }
+ // A deliberately shaped station at Reed Gate: gaps frame the channel
+ // rather than roots growing through the path.
+ for(let j=0;j<31;j++){
+  const s=-1037+(H(j,23)-.49)*98,v=emberAxis(s)+91+(H(j,24)-.46)*17,h=baseY(s,v);
+  if(h>WATER+.6&&(emberTowAt(s,v)?.dist??Infinity)>4.4)
+   roots.push({s,v,y:h,wet:true,seed:51826+j*943,scale:.77+1.12*H(j,25)});
+ }
+ for(const [j,[s,o]] of [[-1030,87],[-1045,101],[-1053,126],[-1022,122],[-993,91],[-1064,97]].entries()){
+  const v=emberAxis(s)+o,y=baseY(s,v);
+  if(y>WATER+2.8&&(emberTowAt(s,v)?.dist??Infinity)>8.2)
+   trees.push({s,v,y,seed:83393+j*607,scale:.92+.33*H(j,61)});
  }
  return {roots,trees};
 }

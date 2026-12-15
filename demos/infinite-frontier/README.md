@@ -2801,3 +2801,11 @@ A 4 km belt of fluted west-bank rock rises into twelve broken summits. Talus and
 ```sh
 node demos/infinite-frontier/capture-emberbraid-red-ramparts-native.mjs LOCAL_REVIEW_URL OUTPUT_DIR
 ```
+
+### Emberbraid: to the Reed Gate
+
+The dry descent continues directly onto a 247 m towpath. It reaches a sheltered low bank among willow roots and taller reeds. Both trails have physical clearance and are marked in the Atlas.
+
+```sh
+node demos/infinite-frontier/capture-emberbraid-reed-gate-native.mjs LOCAL_REVIEW_URL OUTPUT_DIR
+```

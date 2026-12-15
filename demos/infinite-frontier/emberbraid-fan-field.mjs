@@ -62,7 +62,8 @@ export function emberBraidHeight(x,z,bed,N){
  const vein=1-Math.abs(2*N(s*.00393+91,v*.0061-17)-1);
  const shoulder=sm(336,958,bank),continental=sm(957,1850,bank);
  const shelf=sm(342+31*Math.sin(s*.013),421+23*Math.cos(s*.009),bank);
- const scallop=sm(599+43*Math.sin(s*.0044),692+56*Math.cos(s*.00393+.5),bank);
+ const shoe=599+43*Math.sin(s*.0044),crest=Math.max(shoe+27,692+56*Math.cos(s*.00393+.5));
+ const scallop=sm(shoe,crest,bank);
  const butteWeight=Math.max(0,1-Math.abs(2*N(s*.000881-.23,v*.00132+15)-1));
  const spires=continental*(17+139*butteWeight**4)*(1-sm(2240,4150,bank));
  let h=15+8*bench+45*shoulder+26*shelf+37*scallop+spires+((1+vein*12)*shoulder+1.3)*(ash-.5);
@@ -78,6 +79,8 @@ export function emberBraidHeight(x,z,bed,N){
  h=blend(h,emberTrailY(s),tread);
  const d=emberDescentAt(s,v);
  if(d)h=blend(h,d.y,1-sm(4.,31.,d.dist));
+ const towpath=emberTowAt(s,v);
+ if(towpath)h=blend(h,towpath.y,1-sm(2.6,14.3,towpath.dist));
  return blend(bed,h,w);
 }
 export const EMBER_FAN_MARK={id:'emberbraid-fan',name:'Emberbraid Fan',...emberSeat(86,emberRimV(86)),major:true,tint:'#be7454'};
@@ -124,3 +127,30 @@ export function emberSaffronEntry(){
  const a=emberDescentPoint(EMBER_DESCENT_LENGTH-95),b=emberDescentPoint(EMBER_DESCENT_LENGTH-71);
  return {...a,yaw:Math.atan2(b.x-a.x,b.z-a.z),pitch:-.073};
 }
+
+// The bar terminus continues into a bank-level reach rather than a viewpoint stop.
+export const EMBER_TOWPATH=[
+ [-770,169,16],[-818,171,15.8],[-863,160,15.9],[-902,143,15.3],
+ [-934,126,14.4],[-969,111,14.7],[-1012,106,15.7]
+].map(([s,v,y])=>({s,v:emberAxis(s)+v,y}));
+const tow=EMBER_TOWPATH.slice(1).map((b,i)=>{
+ const a=EMBER_TOWPATH[i],ds=b.s-a.s,dv=b.v-a.v,len=Math.hypot(ds,dv);return {a,b,ds,dv,len};
+});
+export const EMBER_TOW_LENGTH=tow.reduce((m,q)=>{q.before=m;return m+q.len;},0);
+export function emberTowAt(s,v){
+ if(s< -1040||s> -744||v< -34||v>103)return null;
+ let q=null,best=610;
+ for(const p of tow){
+  const a=s-p.a.s,b=v-p.a.v,t=clip((a*p.ds+b*p.dv)/(p.len*p.len)),d=(a-t*p.ds)**2+(b-t*p.dv)**2;
+  if(d<best){best=d;q={dist:Math.sqrt(d),along:p.before+t*p.len,y:blend(p.a.y,p.b.y,t)};}
+ }
+ return q;
+}
+export function emberTowPoint(metres){
+ const d=clip(metres/EMBER_TOW_LENGTH)*EMBER_TOW_LENGTH,g=tow.find(q=>d<=q.before+q.len)??tow.at(-1);
+ const t=(d-g.before)/g.len;return emberSeat(g.a.s+g.ds*t,g.a.v+g.dv*t);
+}
+export function emberTowEntry(){
+ const a=emberTowPoint(0),b=emberTowPoint(10);return {...a,yaw:Math.atan2(b.x-a.x,b.z-a.z),pitch:-.05};
+}
+export const EMBER_REED_GATE={id:'emberbraid-reed-gate',name:'Emberbraid · Reed Gate',...emberTowPoint(EMBER_TOW_LENGTH),tint:'#aab276'};

@@ -1,4 +1,4 @@
-import {emberRimPoint,EMBER_DESCENT,EMBER_DESCENT_LENGTH,emberSeat} from './emberbraid-fan-field.mjs';
+import {emberRimPoint,EMBER_DESCENT,EMBER_DESCENT_LENGTH,EMBER_TOWPATH,EMBER_TOW_LENGTH,emberSeat} from './emberbraid-fan-field.mjs';
 import {STAVEHAVEN_TRACE} from './nacre-sound-field.mjs';
 import {staveTraceLength} from './nacre-stavehaven-field.mjs';
 import {NACRE_COAST_COURSE,NACRE_HARP_COURSE,NACRE_STAVE_COURSE} from './nacre-coast-skiff-route.mjs';
@@ -46,3 +46,6 @@ gradedRoutes.push({id:'atlas-emberbraid-east-rim',name:'Emberbraid Banded Rim',c
 
 gradedRoutes.push({id:'atlas-emberbraid-saffron-descent',name:'Emberbraid · Saffron Descent',colour:'#b79567',
  length:EMBER_DESCENT_LENGTH,points:EMBER_DESCENT.map(q=>emberSeat(q.s,q.v))});
+
+gradedRoutes.push({id:'atlas-emberbraid-reed-gate',name:'Emberbraid · Reed Gate Towpath',colour:'#85956b',
+ length:EMBER_TOW_LENGTH,points:EMBER_TOWPATH.map(q=>emberSeat(q.s,q.v))});
