@@ -2089,3 +2089,11 @@ Beyond Kestrel, seven actual travertine basins rise across a 6.38 km chain. Each
 ```sh
 node demos/infinite-frontier/capture-opal-terraces.mjs LOCAL_REVIEW_URL OUTPUT_DIR
 ```
+
+## Travertine divides
+
+Each pool keeps a different height and a distinct chalk lip. The terrain, material and water surface use the same analytic watershed shape. A deterministic test samples over 800 shoreline positions and checks that separate lakes do not overlap.
+
+```sh
+node demos/infinite-frontier/capture-opal-watershed.mjs LOCAL_REVIEW_URL OUTPUT_DIR
+```

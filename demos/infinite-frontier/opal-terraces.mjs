@@ -18,34 +18,46 @@ export const opalBasins=[
  {s:3160,t:211,a:718,b:462,y:252,turn:.41,d:6.33}
 ].map((b,i)=>({...b,i,co:Math.cos(b.turn),si:Math.sin(b.turn)}));
 const lobe=(t,k)=>1+.093*Math.sin(3*t+k)+.044*Math.sin(7*t+2.1*k)+.026*Math.cos(11*t-k);
+export function opalBasinReach(b){
+ const l=opalBasins[b.i-1],r=opalBasins[b.i+1];
+ return {lo:l?(b.s-l.s)*.5-44:1600,hi:r?(r.s-b.s)*.5-44:1600};
+}
+function gate(b,t){
+ const u=b.a*lobe(t,b.d)*Math.cos(t),v=b.b*lobe(t,b.d)*Math.sin(t),x=b.co*u-b.si*v;
+ const span=opalBasinReach(b),allow=(x<0?span.lo:span.hi)-18*Math.sin(t*3.0+b.d)**2;
+ return {scale:Math.min(1,allow/(Math.abs(x)+1.e-7)),u,v};
+}
 export function opalBasinOffset(b,t,r=1){
- const h=lobe(t,b.d)*r,x=b.a*h*Math.cos(t),z=b.b*h*Math.sin(t);
- return [b.s+b.co*x-b.si*z,b.t+b.si*x+b.co*z];
+ const q=gate(b,t),d=r*q.scale;
+ return [b.s+(b.co*q.u-b.si*q.v)*d,b.t+(b.si*q.u+b.co*q.v)*d];
 }
 export function opalBasinRadius(b,s,t){
  const x=s-b.s,z=t-b.t,u=(b.co*x+b.si*z)/b.a,v=(-b.si*x+b.co*z)/b.b;
- return Math.hypot(u,v)/lobe(Math.atan2(v,u),b.d);
+ const a=Math.atan2(v,u),lim=gate(b,a).scale;
+ return Math.hypot(u,v)/(lobe(a,b.d)*lim);
 }
 export function opalField(x,z,original,N){
  if(Math.abs(x-O.x)>5500||Math.abs(z-O.z)>4890)return original;
  const {s,t}=opalLocal(x,z),a=Math.abs(s),d=Math.abs(t);
- const weight=(1-sm(3650,5120,a))*(1-sm(1660,3580,d));
+ const weight=(1-sm(4170,5290,a))*(1-sm(1660,3580,d));
  if(!weight)return original;
  const n=N(s*.00063-26,t*.00114+99),channels=N(s*.00812-44,t*.00682+57);
  const shoulder=sm(550,1400,d)*(1-sm(1820,2840,d));
  const shelf=10*Math.sin(s*.0027+.14*Math.sin(t*.0018+2.2))+
   55*shoulder+47*shoulder*(N(s*.0031+35,t*.0046-88)**2)+11*n;
- let h=180+s*.022+shelf+6*channels;
+ const h=180+s*.022+shelf+6*channels;
+ let blend=0,raw=0,sum=0;
  for(const b of opalBasins){
   if(Math.abs(s-b.s)>b.a*1.65||Math.abs(t-b.t)>b.b*1.85)continue;
   const R=opalBasinRadius(b,s,t),mask=1-sm(.94,1.36,R);
   if(!mask)continue;
   const bottom=b.y-21-(1-sm(.01,.55,R))*(18+b.i*1.7)+2.9*(channels-.5);
-  const rim=b.y+1.5+(3.9+2.9*channels)*Math.sin(sm(.82,1.33,R)*Math.PI);
+  const rim=b.y+3.2+(3.9+2.9*channels)*Math.sin(sm(.82,1.33,R)*Math.PI);
   const walls=bottom+(rim-bottom)*sm(.59,.967,R);
-  h=h+(walls-h)*mask;
+  const w=mask**4;raw+=w*walls;sum+=w;blend=Math.max(blend,mask);
  }
- return original+(h-original)*weight;
+ const cut=sum>0?h+(raw/sum-h)*blend:h;
+ return original+(cut-original)*weight;
 }
 export function opalZone(x,z){
  if(Math.abs(x-O.x)>5400||Math.abs(z-O.z)>4500)return 0;

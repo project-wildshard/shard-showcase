@@ -1,10 +1,14 @@
 import {GLASSCOIL} from './glasscoil-caldera.mjs';
-import {OPAL,opalSeat,opalBasins} from './opal-terraces.mjs';
+import {OPAL,opalSeat,opalBasins,opalBasinReach} from './opal-terraces.mjs';
 const O=opalSeat(0,0),a=OPAL.yaw+GLASSCOIL.yaw,C=Math.cos(a),S=Math.sin(a),v=n=>n.toFixed(8);
-const basinGLSL=opalBasins.map(b=>`{ vec2 w=q-vec2(${v(b.s)},${v(b.t)});
+const basinGLSL=opalBasins.map(b=>{const reach=opalBasinReach(b);return `{ vec2 w=q-vec2(${v(b.s)},${v(b.t)});
  vec2 p=vec2(dot(w,vec2(${v(b.co)},${v(b.si)}))/${v(b.a)},dot(w,vec2(${v(-b.si)},${v(b.co)}))/${v(b.b)});
- float a=atan(p.y,p.x);float r=length(p)/(1.+.093*sin(3.*a+${v(b.d)})+.044*sin(7.*a+${v(2.1*b.d)})+.026*cos(11.*a-${v(b.d)}));
- float t=abs(r-1.);if(t<edge){edge=t;bank=r;bed=${v(b.y)};} }`).join('\n');
+ float a=atan(p.y,p.x);
+ float f=1.+.093*sin(3.*a+${v(b.d)})+.044*sin(7.*a+${v(2.1*b.d)})+.026*cos(11.*a-${v(b.d)});
+ float dx=${v(b.a*b.co)}*f*cos(a)-(${v(b.b*b.si)})*f*sin(a);
+ float limit=(dx<0.? ${v(reach.lo)} : ${v(reach.hi)})-18.*pow(sin(a*3.0+${v(b.d)}),2.);
+ float r=length(p)/(f*min(1.,limit/(abs(dx)+1.e-6)));
+ float t=abs(r-1.);if(t<edge){edge=t;bank=r;bed=${v(b.y)};} }`;}).join('\n');
 export function coatOpalTravertine(m){
  const prior=m.onBeforeCompile.bind(m),cache=m.customProgramCacheKey.bind(m);
  m.onBeforeCompile=sh=>{
@@ -15,7 +19,7 @@ export function coatOpalTravertine(m){
     vec2 p=a.xz-vec2(${v(O.x)},${v(O.z)});
     if(abs(p.x)<5575.&&abs(p.y)<4920.){
      vec2 q=vec2(dot(p,vec2(${v(C)},${v(-S)})),dot(p,vec2(${v(S)},${v(C)})));
-     float province=(1.-smoothstep(3640.,4970.,abs(q.x)))*(1.-smoothstep(1550.,3375.,abs(q.y)));
+     float province=(1.-smoothstep(4100.,5270.,abs(q.x)))*(1.-smoothstep(1550.,3375.,abs(q.y)));
      if(province>.001){
       float edge=100.,bank=100.,bed=120.;
       ${basinGLSL}
@@ -41,5 +45,5 @@ export function coatOpalTravertine(m){
    }
   `);
  };
- m.customProgramCacheKey=()=>cache()+':opal-sinter-shelves-v1';
+ m.customProgramCacheKey=()=>cache()+':opal-sinter-shelves-v2';
 }

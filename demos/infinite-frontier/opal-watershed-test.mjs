@@ -1,0 +1,19 @@
+import {MeshStandardMaterial,ShaderLib} from 'three';
+import {coatOpalTravertine} from './opal-travertine.mjs';
+import assert from 'node:assert/strict';
+import {opalBasins,opalBasinOffset,opalBasinRadius,opalSeat} from './opal-terraces.mjs';
+import {groundAtWalk} from './world.mjs';
+let checked=0,lowestRim=999;
+for(const b of opalBasins)for(let i=0;i<115;i++){
+ const a=i/115*2*Math.PI,[s,t]=opalBasinOffset(b,a,.971);
+ assert(Math.abs(opalBasinRadius(b,s,t)-.971)<.000001);
+ assert(opalBasins.every(g=>g===b||opalBasinRadius(g,s,t)>1.02));
+ const [u,v]=opalBasinOffset(b,a,1.02),w=opalSeat(u,v),y=groundAtWalk(w.x,w.z);
+ lowestRim=Math.min(lowestRim,y-b.y);checked++;
+}
+assert(lowestRim>.08,lowestRim);
+console.log({checked,lowestRim});
+
+const material=new MeshStandardMaterial();coatOpalTravertine(material);
+const source={vertexShader:ShaderLib.standard.vertexShader,fragmentShader:ShaderLib.standard.fragmentShader};material.onBeforeCompile(source);
+assert(!/float dx=.*--/.test(source.fragmentShader),'parenthesize signed shader coefficients');
