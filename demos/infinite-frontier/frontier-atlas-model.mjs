@@ -1,3 +1,4 @@
+import {cloudRootLandmark} from './cloudroot-vale.mjs';
 import {crownSteamLandmark} from './arc-crown-steam-site.mjs';
 import {crownRimLookout} from './arc-crown-rim-trail.mjs';
 import {crownLandmark,crownNorthRim} from './arc-crown-cirque.mjs';
@@ -39,6 +40,7 @@ export const landmarks=[
  crownLandmark,
  crownNorthRim,
  crownSteamLandmark,
+ cloudRootLandmark,
  crownRimLookout,
  {id:'wayfarer',name:'Wayfarer Arches',x:-40,z:-360},
  {id:'bridgewatch',name:'Bridgewatch Hollow',x:-208,z:-320},

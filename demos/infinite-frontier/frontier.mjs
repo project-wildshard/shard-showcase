@@ -1,3 +1,4 @@
+import {cloudRootReviewSeat,isCloudRootVale} from './cloudroot-vale.mjs';
 import {buildCrownSteamField,crownSteamReviewSeat,crownSteamVisible} from './arc-crown-steam-field.mjs';
 import {buildCrownFescue,crownFescueNear} from './arc-crown-rim-fescue.mjs';
 import {buildCrownFaultOrgan,crownFaultClear,crownOrganNear} from './arc-crown-fault-organ.mjs';
@@ -496,6 +497,7 @@ const expeditions={
  'arc-crown-cirque':mode==='arc-crown-cirque'?crownReviewSeat():null,
  'arc-crown-north-rim':mode==='arc-crown-north-rim'?crownNorthLook():null,
  'arc-crown-steam-field':mode==='arc-crown-steam-field'?crownSteamReviewSeat():null,
+ 'cloudroot-vale':mode==='cloudroot-vale'?cloudRootReviewSeat():null,
  'arc-ashwind':mode==='arc-ashwind'?ashwindRouteSeat():null,
  'arc-survey-sill':mode==='arc-survey-sill'?sillReviewSeat():null,
  'glasscoil-shelf-water':mode==='glasscoil-shelf-water'?glassCoilWetStart:null,
@@ -1580,6 +1582,7 @@ function updateWaterMirror(){
 function worldPlaceName(x,z){
  const p=glassCoilLocal(x,z);
  if(Math.hypot(p.u,p.v)<3600)return 'Glasscoil Caldera';
+ if(isCloudRootVale(p.u,p.v))return 'Cloudroot Vale';
  if(crownLocal(p.u,p.v).r<1.55)return 'Crown Cirque';
  if(p.u>7400&&p.u<69400&&Math.abs(p.v-glassArcAxis(p.u))<18500)return 'Eastern Volcanic Arc';
  const f=fernLocal(x,z);

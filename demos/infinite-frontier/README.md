@@ -1913,3 +1913,11 @@ Uneven sulphur and slate collars trace the ground around the active steam vents.
 ```sh
 node demos/infinite-frontier/capture-native-local-w891.mjs LOCAL_REVIEW_URL OUTPUT_DIR
 ```
+
+## Cloudroot Vale
+
+The map now leads east of the Crown into a long sheltered valley. Its open floor, winding benches and higher ridge slopes are one continuous terrain field, shared by walking, rendering and the Atlas.
+
+```sh
+node demos/infinite-frontier/capture-native-local-w892.mjs LOCAL_REVIEW_URL OUTPUT_DIR
+```
