@@ -1373,3 +1373,11 @@ A 28.78 m masonry tower marks the landing above the east ramp. Its bronze lanter
 ```sh
 node demos/infinite-frontier/capture-saltglass-east-beacon.mjs LOCAL_REVIEW_URL OUTPUT_DIR
 ```
+
+## Saltglass skiff wake
+
+The skiff draws a tapered moving wake when under way. The two foam arms use the true boat bearing and blend into the depth-aware water. The wake dies as the skiff slows and is absent when docked.
+
+```sh
+node demos/infinite-frontier/capture-saltglass-skiff-wake.mjs LOCAL_REVIEW_URL OUTPUT_DIR
+```

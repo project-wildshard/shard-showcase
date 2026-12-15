@@ -13,7 +13,7 @@ export function saltglassSoundings(){
 }
 export const saltglassWaterDecl=`
  uniform sampler2D saltglassSoundings;
- uniform float saltglassWet;
+ uniform float saltglassWet,saltglassWake;
  float sgHash(vec2 p){vec3 v=fract(vec3(p.x,p.y,p.x)*vec3(.1173,.1031,.1099));v+=dot(v,v.yzx+27.13);return fract((v.x+v.y)*v.z);}
  float sgNoise(vec2 p){
   vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);
@@ -48,6 +48,23 @@ export const saltglassWaterHook=`
    vec3 ink=mix(pigment,skyReflection,reflectance*.78);
    ink+=vec3(.74,.80,.64)*wash*(.11+.04*fine*ripple)+vec3(.94,.76,.51)*shimmer*.43;
    rgb=mix(rgb,ink,m*.94);
+   if(saltglassWake>.001&&boatWet>.5){
+    vec2 delta=p-boatShell.xy;
+    float stern=-dot(delta,boatShell.zw)-3.20,side=dot(delta,vec2(boatShell.w,-boatShell.z));
+    if(stern>0.&&stern<92.&&abs(side)<37.){
+     float cutoff=smoothstep(0.,3.5,stern)*(1.-smoothstep(57.,92.,stern));
+     float width=.57+stern*.064,edge=abs(side)-.325*stern-.80;
+     float arm=exp(-edge*edge/max(.39,width*width));
+     float central=exp(-side*side/max(.7,1.2+stern*.19))*exp(-stern*.056);
+     float ph=stern*1.34+sgNoise(delta*.32+clock*.11)*3.2+clock*4.28;
+     float tracer=.38+.62*pow(max(0.,sin(ph)),2.4);
+     float flecks=smoothstep(.31,.79,sgNoise(delta*.81+vec2(clock*.72,0.)));
+     float wake=cutoff*(arm*(.30+.53*tracer)+central*(.37+.63*flecks))*saltglassWake;
+     rgb=mix(rgb,vec3(.77,.88,.83),wake*(.35+.20*fine));
+     rgb+=vec3(.084,.112,.088)*cutoff*arm*(1.-tracer)*saltglassWake;
+    }
+   }
+
   }
  }
 `;
