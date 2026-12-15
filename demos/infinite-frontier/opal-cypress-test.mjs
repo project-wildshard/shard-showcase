@@ -1,0 +1,10 @@
+import assert from 'node:assert/strict';
+import {buildOpalCypress,opalCypressSites,opalCypressClear} from './opal-cypress.mjs';
+import {opalSwimEntry,opalWaterAt} from './opal-terraces.mjs';
+import {opalRimSideDistance} from './opal-west-rim-field.mjs';
+const b=opalCypressSites(),g=buildOpalCypress(),q=opalSwimEntry();
+assert(b.length===7&&b.every(x=>x.items.every(p=>!opalWaterAt(p.x,p.z)&&opalRimSideDistance(p.x,p.z)>4.59)));
+assert(opalCypressClear(q.x,q.z)&&!opalCypressClear(b[0].items[0].x,b[0].items[0].z));
+g.tick(2,q.x,q.z,false);
+assert(g.receipt.opalCypresses>500&&g.receipt.opalLeafFans===224*g.receipt.opalCypresses&&g.state().opalGrovesLive>=1);
+console.log({...g.receipt,...g.state()});g.dispose();

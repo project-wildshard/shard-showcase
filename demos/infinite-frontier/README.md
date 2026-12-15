@@ -2201,3 +2201,11 @@ Interfering ripples scatter the highlights across each lake. The fine component 
 ```sh
 node demos/infinite-frontier/capture-opal-wind-ruffle-review.mjs LOCAL_REVIEW_URL OUTPUT_DIR
 ```
+
+## Cypress on the dry lips
+
+Wind-shaped trunks root onto the real limestone shore. The detailed leaf fans draw only within nearby basin groups. The swim opening, terrain-backed rim path and survey gauges are kept clear, and standing trunks block ground movement.
+
+```sh
+node demos/infinite-frontier/capture-opal-cypress.mjs LOCAL_REVIEW_URL OUTPUT_DIR
+```
