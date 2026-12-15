@@ -24,7 +24,8 @@ export function cloudRootProfile(u,v,original,N){
  const ashBands=(1-Math.abs(2*N(s*.0037-144,t*.0028+31)-1))**3.2;
  const benches=sm(155,380,Math.abs(off))*(1-sm(590,890,Math.abs(off)));
  const base=177+.038*s+grain*21+hills*19;
- const profile=base+face*broad*(157+99*hills+34*ashBands)+benches*(18+22*grain);
+ const brook=(1-sm(3200,3960,Math.abs(s)))*(1-sm(3.,24.,Math.abs(off)))*5.45;
+ const profile=base+face*broad*(157+99*hills+34*ashBands)+benches*(18+22*grain)-brook;
  return original+(profile-original)*weight;
 }
 export function isCloudRootVale(u,v){
@@ -36,4 +37,9 @@ export const cloudRootLandmark={id:'cloudroot-vale',name:'Cloudroot Vale',...clo
 export function cloudRootReviewSeat(){
  const p=cloudRootLandmark,q=cloudRootSeat(-1550,cloudRootBed(-1550)+125);
  return {...p,yaw:Math.atan2(q.x-p.x,q.z-p.z),pitch:-.058};
+}
+export const cloudBrookLandmark={id:'cloudroot-stonebrook',name:'Cloudroot · Stonebrook',...cloudRootSeat(-1612,cloudRootBed(-1612)+24)};
+export function cloudBrookSeat(){
+ const a=cloudBrookLandmark,b=cloudRootSeat(-1455,cloudRootBed(-1455)+12);
+ return {...a,yaw:Math.atan2(b.x-a.x,b.z-a.z),pitch:-.075};
 }

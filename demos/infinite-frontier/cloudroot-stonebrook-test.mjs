@@ -1,0 +1,10 @@
+import assert from 'node:assert/strict';
+import {buildCloudStonebrook,cloudBrookProfile} from './cloudroot-stonebrook.mjs';
+import {cloudBrookSeat} from './cloudroot-vale.mjs';
+const r=cloudBrookProfile(),m=buildCloudStonebrook(),p=cloudBrookSeat();
+assert.equal(m.receipt.stonebrookMetres,6330);
+assert(r.length>770&&r.every(x=>x.y>35&&x.left>2&&x.right>2));
+assert(r.at(-1).y-r[0].y>100);
+m.tick(14,p.x,p.z);
+assert(m.state().showing>3&&m.state().showing<m.receipt.brookBatches);
+console.log({...m.receipt,...m.state(),gradient:r.at(-1).y-r[0].y});m.dispose();

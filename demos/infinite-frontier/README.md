@@ -1937,3 +1937,11 @@ Moss and damp leaf litter gather in the sheltered parts of the vale while the st
 ```sh
 node demos/infinite-frontier/capture-native-local-w894.mjs LOCAL_REVIEW_URL OUTPUT_DIR
 ```
+
+## Stonebrook
+
+A shallow watercourse descends through Cloudroot. Its banks come from the same ground field used by walking and the Atlas, and the flowing surface is divided into sections that follow the player.
+
+```sh
+node demos/infinite-frontier/capture-native-local-w895.mjs LOCAL_REVIEW_URL OUTPUT_DIR
+```
