@@ -1,6 +1,6 @@
 import {VEIL} from './veilbreak-field.mjs';
 const k=n=>n.toFixed(9),C=Math.cos(VEIL.yaw),S=Math.sin(VEIL.yaw);
-export const veilStrataRevision='brecciated-ironstone-alluvial-fans';
+export const veilStrataRevision='ironstone-alluvial-fans-physical-relief';
 export function coatVeilbreak(m){
  const old=m.onBeforeCompile.bind(m),cache=m.customProgramCacheKey.bind(m);
  m.onBeforeCompile=sh=>{
@@ -44,7 +44,13 @@ export function coatVeilbreak(m){
       vec3 hue=mix(silt,rock,max(cliff,.29*smoothstep(220.,370.,offset)));
       hue=mix(hue,vec3(.390,.268,.156),(1.-smoothstep(2.8,8.5,road))*(1.-smoothstep(3650.,4180.,abs(q.x)))*.81);
       diffuseColor.rgb=mix(diffuseColor.rgb,hue*(.79+.23*grain+.14*crumbs+.08*stain),zone*.98);
-      roughnessFactor=mix(roughnessFactor,.89+.07*dust,zone*.95);
+      roughnessFactor=mix(roughnessFactor,.86+.08*dust+.04*mass,zone*.95);
+      float footprint=1.-smoothstep(.12,1.72,pix);
+      float gritHeight=((grain-.5)*.155+(crumbs-.5)*.074-bigChips*.212)*footprint*
+        (.74+.26*cliff)*zone*(.81-.34*(1.-smoothstep(2.8,8.5,road)));
+      vec3 ux=dFdx(-vViewPosition),uz=dFdy(-vViewPosition),r1=cross(uz,normal),r2=cross(normal,ux);
+      float k=dot(ux,r1);
+      if(abs(k)>.0000001)normal=normalize(abs(k)*normal-sign(k)*(dFdx(gritHeight)*r1+dFdy(gritHeight)*r2));
      }
     }
    }

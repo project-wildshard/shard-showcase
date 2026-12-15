@@ -2305,3 +2305,11 @@ Weathering breaks the cliff strata at different scales instead of laying uniform
 ```sh
 node demos/infinite-frontier/capture-veilbreak-scree-native.mjs LOCAL_REVIEW_URL OUTPUT_DIR
 ```
+
+## Raking light at Veilbreak
+
+A separate local sky, sun direction and haze give the far cliffs depth without flattening the near wall. Ironstone grain changes surface normals in close view. The native review walks back from the Rain Window to frame the whole formation at eye level.
+
+```sh
+node demos/infinite-frontier/capture-veilbreak-morning.mjs LOCAL_REVIEW_URL OUTPUT_DIR
+```
