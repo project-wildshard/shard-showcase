@@ -1,3 +1,4 @@
+import {placeAtlasLabel,atlasScaleMetres} from './frontier-atlas-label-layout.mjs';
 import {gradedRoutes} from './frontier-graded-routes.mjs';
 import {chartedSurveySites} from './frontier-survey-cells.mjs';
 import {atlasToPixel,atlasToWorld,atlasSpans,continentalLandmarks,CONTINENTAL_ATLAS_SPAN,landmarks,bearingTo} from './frontier-atlas-model.mjs';
@@ -5,7 +6,9 @@ const format=m=>m<1000?Math.round(m)+' m':(m/1000).toFixed(1)+' km';
 export function attachFrontierAtlas(player,showCompass,fieldSurvey=()=>[]){
  const pop=document.querySelector('#frontier-atlas'),plot=document.querySelector('#atlas-canvas'),ctx=plot.getContext('2d'),markers=document.querySelector('#atlas-landmarks');
  const note=document.querySelector('#atlas-note'),left=document.querySelector('#atlas-out'),right=document.querySelector('#atlas-in'),open=document.querySelector('#open-atlas');
+ const routeKey=document.querySelector('#atlas-route-key');
  let zoom=3,generation=0,origin=null,target=null,worker,lastImage=null,lastLayout=null,traces=[],localKnown=[],rumors=[],rumorsReady=false,visibleGraded=[];
+ const labelSlots=[];
  const pin=(a,s,label)=>{
   const p=atlasToPixel(origin,a.x,a.z),scale=plot.width/origin.width;
   if(p.u<4||p.v<4||p.u>origin.width-4||p.v>origin.height-4)return;
@@ -19,15 +22,26 @@ export function attachFrontierAtlas(player,showCompass,fieldSurvey=()=>[]){
   if(label){
    ctx.lineWidth=2.75;ctx.lineJoin='round';ctx.strokeStyle='#ebddbd';
    ctx.font=(a.major?'bold 14px Georgia':'600 13px system-ui');
-   const labelWidth=ctx.measureText(label).width,textX=x+8+labelWidth+4<plot.width?x+8:x-8-labelWidth;
-   ctx.strokeText(label,textX,y-3);ctx.fillStyle='#20251d';ctx.fillText(label,textX,y-3);
+   const slot=placeAtlasLabel(labelSlots,x,y,ctx.measureText(label).width,plot.width,plot.height);
+   if(!slot)return;
+   if(slot.leader){
+    const lx=Math.max(slot.x,Math.min(x,slot.x+slot.w)),ly=Math.max(slot.y,Math.min(y,slot.y+slot.h));
+    ctx.save();ctx.strokeStyle='#675b4a';ctx.lineWidth=.7;ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(lx,ly);ctx.stroke();ctx.restore();
+   }
+   ctx.strokeText(label,slot.x,slot.y+11);ctx.fillStyle='#20251d';ctx.fillText(label,slot.x,slot.y+11);
   }
  };
  function finishCanvas(){
   if(!lastImage||!origin||!lastLayout||lastLayout.span!==origin.span)return;
+  labelSlots.length=0;
   ctx.imageSmoothingEnabled=true;
   ctx.drawImage(lastImage,0,0,plot.width,plot.height);
   const continental=origin.span>160000;
+  const mark=atlasScaleMetres(origin.span),scale=mark*plot.width/origin.span;
+  const scaleLabel=mark<1000?mark+' m':mark/1000+' km';
+  const labelX=18,labelY=plot.height-18;
+  labelSlots.push({x:12,y:labelY-21,w:Math.max(scale,55)+14,h:30});
+  labelSlots.push({x:plot.width-31,y:9,w:24,h:37});
   if(continental&&target){
    const a=atlasToPixel(origin,player().x,player().z),b=atlasToPixel(origin,target.x,target.z),k=plot.width/origin.width;
    ctx.save();ctx.strokeStyle='#af5f3a';ctx.lineWidth=1.9;ctx.setLineDash([5,5]);ctx.beginPath();
@@ -50,24 +64,28 @@ export function attachFrontierAtlas(player,showCompass,fieldSurvey=()=>[]){
    }
    ctx.restore();
   }
-  for(const a of continental?continentalLandmarks:landmarks)pin(a,a.tint??'#a07843',a.major||zoom<=1?a.name:null);
+  if(routeKey)routeKey.hidden=!visibleGraded.length;
+  pin(player(),'#eac763','You');
+  if(target)pin(target,'#a33a36','Marker');
+  const named=continental?continentalLandmarks:landmarks;
+  for(const a of named)if(a.major)pin(a,a.tint??'#a07843',a.name);
+  for(const a of named)if(!a.major)pin(a,a.tint??'#a07843',zoom<=1?a.name:null);
   for(const a of localKnown)pin(a,'#4f7668',zoom<=1?a.name:null);
   for(const a of traces)pin(a,'#6d859e',null);
   for(const a of rumors)pin(a,'#795749',zoom<=1?a.name:null);
-  pin(player(),'#eac763','You');
-  if(target)pin(target,'#a33a36','Marker');
-  if(continental){
-   const scale=plot.width*100000/origin.span;
-   const x=19,y=plot.height-19;
-   ctx.fillStyle='#f1e7cb';ctx.fillRect(x-5,y-17,Math.max(scale,48)+10,24);
-   ctx.strokeStyle='#414d45';ctx.lineWidth=1.3;ctx.beginPath();
-   ctx.moveTo(x,y-3);ctx.lineTo(x,y+3);ctx.moveTo(x,y);ctx.lineTo(x+scale,y);
-   ctx.moveTo(x+scale,y-3);ctx.lineTo(x+scale,y+3);ctx.stroke();
-   ctx.fillStyle='#252f28';ctx.font='600 10px system-ui';ctx.fillText('100 km',x,y-6);
-   ctx.fillStyle='#f1e7cb';ctx.fillRect(plot.width-30,11,18,30);
-   ctx.fillStyle='#29362e';ctx.font='bold 11px Georgia';ctx.fillText('N',plot.width-25,23);
-   ctx.beginPath();ctx.moveTo(plot.width-21,26);ctx.lineTo(plot.width-25,35);ctx.lineTo(plot.width-17,35);ctx.closePath();ctx.fill();
-  }
+  pin(player(),'#eac763',null);
+  if(target)pin(target,'#a33a36',null);
+  ctx.save();
+  const x=labelX,y=labelY;
+  ctx.fillStyle='#f1e7cbe8';ctx.fillRect(x-5,y-17,Math.max(scale,55)+10,24);
+  ctx.strokeStyle='#414d45';ctx.lineWidth=1.3;ctx.beginPath();
+  ctx.moveTo(x,y-3);ctx.lineTo(x,y+3);ctx.moveTo(x,y);ctx.lineTo(x+scale,y);
+  ctx.moveTo(x+scale,y-3);ctx.lineTo(x+scale,y+3);ctx.stroke();
+  ctx.fillStyle='#252f28';ctx.font='600 10px system-ui';ctx.fillText(scaleLabel,x,y-6);
+  ctx.fillStyle='#f1e7cbe8';ctx.fillRect(plot.width-30,11,18,30);
+  ctx.fillStyle='#29362e';ctx.font='bold 11px Georgia';ctx.fillText('N',plot.width-25,23);
+  ctx.beginPath();ctx.moveTo(plot.width-21,26);ctx.lineTo(plot.width-25,35);ctx.lineTo(plot.width-17,35);ctx.closePath();ctx.fill();
+  ctx.restore();
  }
  function listMarkers(){
   const p=player();

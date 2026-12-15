@@ -2649,3 +2649,11 @@ Six differently equipped people occupy the road and market. Three walk independe
 ```sh
 node demos/infinite-frontier/capture-nacre-road-travellers-native.mjs LOCAL_REVIEW_URL OUTPUT_DIR
 ```
+
+### Atlas: route key and a useful scale
+
+Scale and north appear at every zoom level. Local trails and sail routes have a solid or dashed key. The route position and target keep the first labels, dense areas reserve label space, and the landmark list scrolls without squeezing rows. Marking a landmark sets a compass target and leaves the player in place.
+
+```sh
+node demos/infinite-frontier/capture-nacre-atlas-clear-labels-native.mjs LOCAL_REVIEW_URL OUTPUT_DIR
+```

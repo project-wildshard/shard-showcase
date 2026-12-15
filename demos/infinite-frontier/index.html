@@ -18,11 +18,22 @@
 #frontier-atlas h2{font:34px Georgia,serif;margin:0}#atlas-note{font-size:12px;color:#524938}
 #atlas-canvas{width:100%;height:auto;display:block;border:1px solid #6b6255;
  border-radius:6px;cursor:crosshair;background:#486958}
+#atlas-route-key{display:flex;gap:15px;flex-wrap:wrap;margin:5px 0 0;color:#3c4a40;font:650 11px system-ui}
+#atlas-route-key[hidden]{display:none}
+#atlas-route-key span{display:inline-flex;align-items:center;gap:5px}
+#atlas-route-key i{display:inline-block;width:23px;border-top:2px solid #87623f;transform:translateY(1px)}
+#atlas-route-key [data-water] i{border-top-style:dashed;border-top-color:#287780}
 #atlas-body{display:grid;grid-template-columns:2.32fr 1fr;gap:12px;margin-top:12px}
-#atlas-landmarks{display:flex;max-height:410px;overflow:auto;flex-direction:column;gap:4px}
-#atlas-landmarks button{text-align:left;min-height:34px;color:#353024;background:#f8f3e5;border-color:#b9aa8b}
+#atlas-landmarks{display:flex;max-height:clamp(140px,calc(92vh - 137px),410px);overflow:auto;overscroll-behavior:contain;flex-direction:column;gap:4px;padding-right:4px;scrollbar-color:#8d8267 #e4dac0;scrollbar-width:thin}
+#atlas-landmarks button{flex:0 0 auto;text-align:left;min-height:34px;color:#353024;background:#f8f3e5;border-color:#b9aa8b;line-height:1.28;text-wrap:pretty}
+#atlas-landmarks button:hover,#atlas-landmarks button:focus-visible{background:#fff5d9;border-color:#635439;outline-color:#635439}
 #atlas-landmarks button[data-trace]{background:#e8eced;color:#2a3a46;border-color:#899ba6}
 #atlas-zoom{display:flex;gap:5px;flex-wrap:wrap;margin-top:9px}#frontier-atlas button:disabled{opacity:.5}
+@media(max-height:550px){
+ #frontier-atlas{padding:12px}#frontier-atlas h2{font-size:28px}#atlas-body{margin-top:8px}
+ #atlas-zoom{margin-top:6px}#atlas-zoom button{min-height:34px;padding:5px 10px}
+}
+
 @media(max-width:705px){#atlas-body{grid-template-columns:1fr}#atlas-landmarks{max-height:175px}#frontier-atlas h2{font-size:24px}#compass{top:95px}}
 #tip{pointer-events:none}@media(max-width:850px){#tip{left:16px;right:auto;bottom:67px;max-width:calc(100vw - 32px)}}
 #expeditions{max-width:min(660px,93vw);width:93vw;max-height:91vh;background:#e7dfc8;
@@ -77,6 +88,7 @@
  <button id="close-atlas" type="button">Close map</button></header>
  <div id="atlas-body">
   <div><canvas id="atlas-canvas" width="596" height="360" aria-label="Elevation and water map, north up"></canvas>
+  <div id="atlas-route-key" hidden aria-label="Route legend"><span><i></i>On foot</span><span data-water><i></i>On water</span></div>
   <div id="atlas-zoom"><button id="atlas-in" type="button">Zoom in</button><button id="atlas-out" type="button">Zoom out</button>
   <button id="atlas-continental" type="button">Continental view</button>
   <button id="clear-atlas" type="button">Clear marker</button></div></div>
