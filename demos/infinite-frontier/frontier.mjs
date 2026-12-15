@@ -1,3 +1,4 @@
+import {glassArcReviewSeat} from './glasscoil-volcanic-arc.mjs';
 import {buildGlassCoilOrganCliffs} from './glasscoil-organ-cliffs.mjs';
 import {makeGlassCoilTracker} from './glasscoil-expedition.mjs';
 import {glassCoilSoundings,glassCoilWetStart,glassCoilWaterDecl,glassCoilWaterHook} from './glasscoil-water.mjs';
@@ -472,6 +473,7 @@ const expeditions={
  'ivory-gorge':mode==='ivory-gorge'?ivoryGorgeEntry():null,
  'fernreach-fall-line':mode==='fernreach-fall-line'?fernreachEntry():null,
  'glasscoil-rim':mode==='glasscoil-rim'?glassCoilReviewSeat():null,
+ 'glasscoil-east-arc':mode==='glasscoil-east-arc'?glassArcReviewSeat():null,
  'glasscoil-shelf-water':mode==='glasscoil-shelf-water'?glassCoilWetStart:null,
  'fernreach-west-climb':mode==='fernreach-west-climb'?(()=>{
    const f=fernTrailPoint(0),t=fernTrailPoint(20),a=fernSeat(f.u,f.v),b=fernSeat(t.u,t.v);

@@ -1597,3 +1597,11 @@ The caldera uses a denser same-field horizon with naturally submerged terrain an
 ```sh
 node demos/infinite-frontier/capture-glasscoil-joined-horizon.mjs LOCAL_REVIEW_URL OUTPUT_DIR
 ```
+
+## Eastern Volcanic Arc
+
+Three peaks share a broad oblique ridge and split into a long drainage belt. The 64 km arc sits east of Glasscoil, without altering the original calderas or previously charted westward travel.
+
+```sh
+node demos/infinite-frontier/capture-glasscoil-arc-ridge.mjs LOCAL_REVIEW_URL OUTPUT_DIR
+```
