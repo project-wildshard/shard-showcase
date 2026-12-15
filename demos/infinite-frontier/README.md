@@ -1469,3 +1469,11 @@ Low interlocking slate beds follow the watershed shoulders. The central creek ap
 ```sh
 node demos/infinite-frontier/capture-fernreach-shale.mjs LOCAL_REVIEW_URL OUTPUT_DIR
 ```
+
+## Fernreach fault terraces
+
+Three discontinuously weathered shelves shape both sides of the valley. The original creek, lower bridge and main walking corridor are below the band affected by the added relief.
+
+```sh
+node demos/infinite-frontier/capture-fernreach-watershed.mjs LOCAL_REVIEW_URL OUTPUT_DIR
+```

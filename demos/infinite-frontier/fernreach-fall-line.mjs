@@ -30,7 +30,20 @@ export function fernreachHeight(x,z,h,N){
  const wall=124+65*banks/120+73*Math.pow(ridg,3.1);
  const core=fernChannelLevel(v)+(torn-.52)*4.7;
  const overhang=26*rock*sm(78,245,d)*(1-sm(321,473,d))*Math.sin(v*.013+u*.007);
- const peak=core+wall*ledge+overhang;
+ // Several beds are exposed by the same fault. Broken erosion along
+ // their lengths keeps the valley from reading as one smoothed height ramp.
+ const block=(h,N0)=>h+(N0-.5)*12;
+ const foldA=205+34*Math.sin(v/238+.2)+21*(rock-.5);
+ const foldB=341+46*Math.sin(v/309+1.2)+28*(torn-.5);
+ const foldC=481+52*Math.sin(v/440-1.1);
+ const stone1=(sm(foldA-10,foldA+13,d)-sm(foldA+58,foldA+103,d))*block(17,rock);
+ const stone2=(sm(foldB-8,foldB+11,d)-sm(foldB+58,foldB+104,d))*block(24,torn);
+ const stone3=(sm(foldC-4,foldC+18,d)-sm(foldC+80,foldC+141,d))*block(30,Math.sin(v/184)*.31+.53);
+ const couloir=.31+.69*sm(.13,.54,N(u*.014-84,v*.0034+18));
+ const shore=(sm(136,174,d))*(1-sm(625,820,d));
+ const along=1-sm(1610,2130,Math.abs(v));
+ const strata=(stone1+stone2+stone3)*couloir*shore*along;
+ const peak=core+wall*ledge+overhang+strata;
  const basin=mix(peak,h,sm(420,1880,d)*.81);
  const base=mix(h,basin,influence*.99);
  const channelWidth=fernWaterHalfWidth(v),corridor=1-sm(channelWidth+4.6,channelWidth+13.6,d),
