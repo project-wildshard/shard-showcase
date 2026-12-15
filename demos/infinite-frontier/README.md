@@ -2937,3 +2937,11 @@ Beyond Chalk Reach, a long Atlas-guided flight crosses into new slate country. F
 ```sh
 node demos/infinite-frontier/capture-thunderglass-basin-native.mjs LOCAL_REVIEW_URL OUTPUT_DIR
 ```
+
+### Thunderglass: Blue Fault descent
+
+Peel off the Slate Lip onto a 1.66 km graded path from the bench into Blue Fault. The route drops around 81 m between eroded blue-grey slate walls without blocking the lip. The Atlas lists the full footpath and its lower landmark.
+
+```sh
+node demos/infinite-frontier/capture-thunderglass-blue-fault-native.mjs LOCAL_REVIEW_URL OUTPUT_DIR
+```

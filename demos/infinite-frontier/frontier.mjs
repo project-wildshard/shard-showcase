@@ -1,4 +1,4 @@
-import {thunderglassZone,thunderWalkEntry,THUNDER_MARK} from './thunderglass-basin-field.mjs';
+import {thunderglassZone,thunderWalkEntry,THUNDER_MARK,blueFaultEntry} from './thunderglass-basin-field.mjs';
 import {coatThunderglass} from './thunderglass-basin-material.mjs';
 import {buildChalkWayhouse,chalkWayhouseNear,chalkWayhouseFloor,chalkWayhouseClear,chalkWayhouseEntry} from './emberbraid-chalk-wayhouse.mjs';
 import {buildGypsumScrub,gypsumScrubBand} from './emberbraid-gypsum-scrub.mjs';
@@ -631,6 +631,7 @@ const expeditions={
  'emberbraid-gypsum-crowns':mode==='emberbraid-gypsum-crowns'?gypsumCrownsReviewEntry():null,
  'emberbraid-gypsum-north-review':mode==='emberbraid-gypsum-north-review'?gypsumSaddleReviewEntry(7590):null,
  'emberbraid-gypsum-saddle':mode==='emberbraid-gypsum-saddle'?gypsumSaddleReviewEntry():null,
+ 'thunderglass-blue-fault':mode==='thunderglass-blue-fault'?blueFaultEntry():null,
  'thunderglass-lip':mode==='thunderglass-lip'?thunderWalkEntry():null,
  'emberbraid-chalk-wayhouse':mode==='emberbraid-chalk-wayhouse'?chalkWayhouseEntry():null,
  'emberbraid-chalk-flight':mode==='emberbraid-chalk-flight'?chalkToThunderFlight():null,

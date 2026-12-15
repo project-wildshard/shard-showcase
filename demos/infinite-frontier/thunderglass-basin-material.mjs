@@ -34,11 +34,23 @@ export function coatThunderglass(material){
       float tread=abs(G.y-(-487.+158.*sin((G.x+600.)*.00172)+32.*sin(G.x*.0061+.64))+.23*sin(G.x*.29));
       float path=(1.-smoothstep(2.0,6.2,tread))*smoothstep(-1580.,-1280.,G.x)*(1.-smoothstep(750.,1050.,G.x));
       rock=mix(rock,vec3(.388,.35,.271)*(.82+.22*pockets+.13*grain),path*.93);
+      float blueLine=mix(-487.+158.*sin((G.x+600.)*.00172)+32.*sin(G.x*.0061+.64),
+        31.*sin(G.x*.00195)+64.*sin(G.x*.00066)-46.+23.*sin((G.x-1037.)*.0062),smoothstep(350.,1380.,G.x));
+      float gap=abs(G.y-blueLine);
+      float fault=smoothstep(550.,1060.,G.x)*(1.-smoothstep(1750.,2118.,G.x))*(1.-smoothstep(145.,232.,gap));
+      float slateBand=.5+.5*sin(yy*.217+G.x*.047+(G.y-blueLine)*.23+v*3.6);
+      float streak=mix(slateBand,.52,smoothstep(.38,2.10,fwidth(yy*.217+G.x*.047+(G.y-blueLine)*.23)));
+      vec3 faultStone=mix(vec3(.103,.177,.195),vec3(.373,.475,.482),.21+.42*streak+.28*pockets);
+      faultStone*=.84+.23*grain-.33*smoothstep(.63,.90,shear)*stoneFace;
+      faultStone=mix(faultStone,vec3(.576,.552,.394),.43*smoothstep(.86,.981,streak)*(.31+.62*stoneFace));
+      rock=mix(rock,faultStone,fault*smoothstep(26.,51.,gap)*(.44+.56*stoneFace));
+      float route=(1.-smoothstep(2.5,7.,gap+.31*sin(G.x*.07)))*smoothstep(303.,440.,G.x)*(1.-smoothstep(1850.,2008.,G.x));
+      rock=mix(rock,mix(vec3(.232,.251,.236),vec3(.438,.449,.370),.61*pockets+.36*grain),route*.91);
       diffuseColor.rgb=mix(diffuseColor.rgb,rock,edge*.98);
       roughnessFactor=mix(roughnessFactor,.90-.13*ore,edge);
      }
     }
    }`);
  };
- material.customProgramCacheKey=()=>cache()+':thunderglass-oxidized-slate';
+ material.customProgramCacheKey=()=>cache()+':thunderglass-oxidized-slate-blue-fault';
 }

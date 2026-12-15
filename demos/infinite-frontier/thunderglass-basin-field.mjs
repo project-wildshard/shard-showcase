@@ -13,6 +13,31 @@ export const thunderBench=s=>-487+158*Math.sin((s+600)*.00172)+32*Math.sin(s*.00
 export const thunderLine=s=>31*Math.sin(s*.00195)+64*Math.sin(s*.00066);
 export const thunderTrackSeat=s=>thunderSeat(s,thunderBench(s));
 export const thunderTrackY=s=>121+12*Math.sin(s*.00203+.14)+8*Math.cos(s*.00418);
+export const BLUE_FAULT_START=290,BLUE_FAULT_END=1850;
+export const blueFaultV=s=>mix(thunderBench(s),thunderLine(s)-46+23*Math.sin((s-1037)*.0062),sm(350,1380,s));
+export const blueFaultY=s=>mix(thunderTrackY(s),48+3.6*Math.sin((s-1340)*.0042),sm(405,1540,s));
+export const blueFaultSeat=s=>thunderSeat(s,blueFaultV(s));
+export const BLUE_FAULT_MARK={id:'thunderglass-blue-fault',name:'Thunderglass · Blue Fault',...blueFaultSeat(1720),tint:'#8c9ca5'};
+export const blueFaultEntry=()=>{const a=blueFaultSeat(265),b=blueFaultSeat(302);return {...a,yaw:Math.atan2(b.x-a.x,b.z-a.z),pitch:-.07};};
+function setBlueFault(s,v,y,N){
+ if(s<BLUE_FAULT_START||s>BLUE_FAULT_END+270)return y;
+ const dv=v-blueFaultV(s),bank=Math.abs(dv);
+ const shoulder=sm(550,1060,s)*(1-sm(1750,2118,s));
+ if(shoulder>.001&&bank<235){
+  const str=1-Math.abs(2*N(s*.036+v*.004+24,v*.061-7)-1);
+  const ledgePos=42+8*Math.sin(s*.019)+(dv>0?4.1*Math.sin(s*.071):7.2*Math.cos(s*.027));
+  const face=sm(ledgePos-12,ledgePos+7,bank)*(1-sm(143,235,bank));
+  const roof=(dv>0?72:46)+16*Math.sin(s*.014+(dv>0?1.2:-.7))+16*N(s*.014,v*.014);
+  const cliff=blueFaultY(s)+13+roof*face-(str**3)*18*face;
+  const berm=(1-sm(148,232,bank))*sm(24,66,bank);
+  y=mix(y,Math.max(y,cliff),shoulder*berm);
+ }
+ // The route's broad graded crown is independent of triangle interpolation
+ // at cell seams; visible path edge is narrower than the supporting grade.
+ const lane=(1-sm(13.5,55,bank))*sm(BLUE_FAULT_START,403,s)*(1-sm(BLUE_FAULT_END-2,BLUE_FAULT_END+235,s));
+ return mix(y,blueFaultY(s),lane);
+}
+
 export const THUNDER_MARK={id:'thunderglass-basin',name:'Thunderglass Basin',...thunderTrackSeat(-340),major:true,tint:'#86a0a4'};
 export const thunderWalkEntry=()=>{const a=thunderTrackSeat(-650),b=thunderTrackSeat(-575);return {...a,yaw:Math.atan2(b.x-a.x,b.z-a.z),pitch:-.085};};
 export const thunderRidgeCentres=[
@@ -45,6 +70,7 @@ export function thunderHeight(x,z,bed,N){
  }
  const tread=(1-sm(13.4,59,Math.abs(v-thunderBench(s))))*sm(-1620,-1310,s)*(1-sm(760,1040,s));
  y=mix(y,thunderTrackY(s),tread);
+ y=setBlueFault(s,v,y,N);
  return mix(bed,y,edge);
 }
 const across=(a,b)=>1.7*a-1.1*b;
