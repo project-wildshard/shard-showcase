@@ -6,7 +6,7 @@ import {frostQuaySeat} from './frostglass-inlet-field.mjs';
 import {needleLandingClear} from './frostglass-needle-landing.mjs';
 import {groundAtWalk} from './world.mjs';
 const g=buildNeedleClimb();
-assert(g.receipt.metres>=110&&g.receipt.flags>=650&&g.receipt.roofedLookout&&g.receipt.balusters>=36&&g.receipt.plantBeds===4&&g.receipt.seaFlags>=60);
+assert(g.receipt.metres>=110&&g.receipt.flags>=650&&g.receipt.roofedLookout&&g.receipt.balusters>=36&&g.receipt.plantBeds===4&&g.receipt.plantLeaves===384&&g.receipt.draws===4&&g.receipt.seaFlags>=60);
 let start,end,prev,grade=0;
 for(let d=0;d<=NEEDLE_CLIMB_METRES;d+=.5){
  const p=needleClimbWorld(d),r=needleClimbProgress(p.x,p.z),y=groundAtWalk(p.x,p.z);

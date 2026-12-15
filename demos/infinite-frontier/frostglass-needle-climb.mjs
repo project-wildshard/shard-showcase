@@ -1,3 +1,4 @@
+import {seedSaltPlanter} from './frostglass-salt-planter.mjs';
 import * as T from 'three';
 import {FROSTGLASS,FROST_QUAYS,frostQuaySeat,frostQuayLocal} from './frostglass-inlet-field.mjs';
 import {needleClimbStep,needleClimbPoint,NEEDLE_CLIMB_METRES} from './frostglass-needle-climb-field.mjs';
@@ -29,7 +30,7 @@ function at(m,x,h=0){
  const point=local(p.w+x*du*z,p.u-x*dw*z);point.y+=h;return point;
 }
 export function buildNeedleClimb(){
- const root=new T.Group(),pos=[],colors=[],roofP=[],roofC=[],Q=[],obj=new T.Object3D();
+ const root=new T.Group(),pos=[],colors=[],roofP=[],roofC=[],plantP=[],plantC=[],Q=[],obj=new T.Object3D();
  root.position.set(origin.x,0,origin.z);root.rotation.y=FROSTGLASS.yaw;
  function triangle(a,b,c,t,roof=false){const p=roof?roofP:pos,v=roof?roofC:colors;for(const n of [a,b,c]){p.push(...n.toArray());v.push(...t.toArray());}}
  function quad(a,b,c,d,t,e=false){triangle(a,b,c,t,e);triangle(a,c,d,t,e);}
@@ -61,7 +62,7 @@ export function buildNeedleClimb(){
  }
  // The open pavilion stands on a broad front apron. Its low red
  // balustrade gives an honest sense of height in the player camera.
- let seaFlags=0,balusters=0,plantBeds=0;
+ let seaFlags=0,balusters=0,plantBeds=0,plantLeaves=0;
  for(let j=0;j<5;j++)for(let i=0;i<14;i++){
   const u=cap.u+1.86+j*.47,x=cap.w-5.16+(i+.4*(j%2))*.738;
   if(x+.68>cap.w+5.18)continue;
@@ -97,18 +98,8 @@ export function buildNeedleClimb(){
    const x=cap.w+side*4.16,u=cap.u+u0,c=local(x,u),y=c.y+.18;
    box(c.clone().add(V(0,.17,0)),.93,.36,1.32,slate[2],1);
    box(c.clone().add(V(0,.339,0)),.988,.09,1.37,weathered,1);
-   const green=C('#456044'),spring=C('#859069'),shoot=C('#675c3d');
-   for(let i=0;i<12;i++){
-    const a=i*2.39996+u0,base=local(x+Math.cos(a)*.10,u+Math.sin(a)*.17,y+.18);
-    const peak=base.clone().add(V(Math.cos(a)*(.38+.48*r(i,3)),.44+.66*r(i,5),Math.sin(a)*(.37+.49*r(i,7))));
-    beam(base,peak,.019,.027,shoot);
-    for(let j=0;j<4;j++){
-     const q=base.clone().lerp(peak,.21+j*.18),vec=V(Math.cos(a+j*1.27),.30+.32*r(j,i),Math.sin(a+j*1.27));
-     const b=q.clone().addScaledVector(vec,.32+.30*r(i,j)),e=q.clone().lerp(b,.51),span=V(vec.z,.16,-vec.x).multiplyScalar(.065+.04*r(j,i+17));
-     const tint=green.clone().lerp(spring,.22+.57*r(j,i));
-     triangle(q,e.clone().add(span),b,tint,true);triangle(q,b,e.clone().sub(span),tint.clone().multiplyScalar(.84),true);
-    }
-   }
+   plantLeaves+=seedSaltPlanter(c.clone().add(V(0,.34,0)),Math.round(u0*100)+side*32,
+    (a,b,d,t)=>{for(const v of [a,b,d]){plantP.push(...v.toArray());plantC.push(...t.toArray());}});
    plantBeds++;
   }
  }
@@ -134,10 +125,11 @@ export function buildNeedleClimb(){
  }
  const ma=coatColdwaterAshlar(new T.MeshStandardMaterial({vertexColors:true,roughness:.91,side:T.DoubleSide}),{weight:.55});
  const roofMat=new T.MeshStandardMaterial({vertexColors:true,side:T.DoubleSide,roughness:.89});
+ const plantMat=new T.MeshStandardMaterial({vertexColors:true,side:T.DoubleSide,roughness:.81,emissive:'#465e39',emissiveIntensity:.14});
  const bg=new T.BoxGeometry(),bm=new T.MeshStandardMaterial({roughness:.85});coatFrostglassMarketWood(bm);
  bg.setAttribute('aMarketSurface',new T.InstancedBufferAttribute(Float32Array.from(Q,a=>a.kind),1));
- const geos=[part(pos,colors,ma),part(roofP,roofC,roofMat),bg];
+ const geos=[part(pos,colors,ma),part(roofP,roofC,roofMat),part(plantP,plantC,plantMat),bg];
  const out=new T.InstancedMesh(bg,bm,Q.length);Q.forEach((p,i)=>{obj.position.copy(p.p);obj.scale.set(p.w,p.h,p.d);obj.quaternion.copy(p.rot);obj.updateMatrix();out.setMatrixAt(i,obj.matrix);out.setColorAt(i,p.c);});
  out.castShadow=true;out.receiveShadow=true;out.computeBoundingSphere();root.add(out);
- return {root,receipt:{metres:Math.round(NEEDLE_CLIMB_METRES),ascent:30.8,flags,vergeStones:roughSteps,posts,draws:3,roofedLookout:true,seaFlags,balusters,plantBeds},dispose(){out.dispose();[...geos,bm,ma,roofMat].forEach(a=>a.dispose());}};
+ return {root,receipt:{metres:Math.round(NEEDLE_CLIMB_METRES),ascent:30.8,flags,vergeStones:roughSteps,posts,draws:4,roofedLookout:true,seaFlags,balusters,plantBeds,plantLeaves},dispose(){out.dispose();[...geos,bm,ma,roofMat,plantMat].forEach(a=>a.dispose());}};
 }

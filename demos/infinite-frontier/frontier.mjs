@@ -1,5 +1,5 @@
 import {buildHinterlandCedars,hinterlandCedarsNear} from './frostglass-hinterland-cedars.mjs';
-import {needleClimbNear,buildNeedleClimb,needleClimbEntry,needleClimbProgress,needleBelvedereClear} from './frostglass-needle-climb.mjs';
+import {needleClimbNear,buildNeedleClimb,needleClimbEntry,needleClimbProgress,needleBelvedereClear,needleClimbWorld} from './frostglass-needle-climb.mjs';
 import {needleLandingNear,needleLandingClear,buildNeedleLanding} from './frostglass-needle-landing.mjs';
 import {makeFrostSoundings} from './frostglass-bathymetry.mjs';
 import {clifftopScrubNear,buildClifftopScrub} from './frostglass-clifftop-scrub.mjs';
@@ -684,6 +684,7 @@ const expeditions={
  'thunderglass-wind-pines':mode==='thunderglass-wind-pines'?thunderPineReviewEntry():null,
  'frostglass-skiff':mode==='frostglass-skiff'?frostSkiffEntry():null,
  'frostglass-needle-climb':mode==='frostglass-needle-climb'?needleClimbEntry():null,
+ 'frostglass-needle-belvedere':mode==='frostglass-needle-belvedere'?(()=>{const a=needleClimbWorld(101),b=needleClimbWorld(112);return {...a,yaw:Math.atan2(b.x-a.x,b.z-a.z),pitch:-.055};})():null,
  'frostglass-threshold':mode==='frostglass-threshold'?(()=>{const a=coldwaterStep(132),b=coldwaterStep(156);return {...a,yaw:Math.atan2(b.x-a.x,b.z-a.z),pitch:-.055};})():null,
  'frostglass-cedar-bank':mode==='frostglass-cedar-bank'?(()=>{const a=coldwaterStep(COLDWATER_METRES-190),b=coldwaterStep(COLDWATER_METRES-161);return {...a,yaw:Math.atan2(b.x-a.x,b.z-a.z),pitch:-.08};})():null,
  'frostglass-tidal-market':mode==='frostglass-tidal-market'?(()=>{const a=frostglassSeat(620,-692),b=frostglassSeat(620,-665);return {...a,yaw:Math.atan2(b.x-a.x,b.z-a.z),pitch:-.06};})():null,

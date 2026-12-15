@@ -3313,3 +3313,11 @@ The two coast houses have deep open bays, stone thresholds, individually shaped 
 ```sh
 node demos/infinite-frontier/capture-frostglass-needle-working-wharf-native.mjs LOCAL_REVIEW_URL OUTPUT_DIR
 ```
+
+### Needle Island: foliage suited to the overlook
+
+The terrace beds grow curved, layered salt-tolerant leaflets with separate lacquered and diffuse surface response, rather than the earlier silhouette spikes. The route and side openings are unchanged.
+
+```sh
+node demos/infinite-frontier/capture-frostglass-needle-salt-planters-native.mjs LOCAL_REVIEW_URL OUTPUT_DIR
+```
