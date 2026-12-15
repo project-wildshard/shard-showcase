@@ -1,3 +1,4 @@
+import {VEIL_CLIMB_START,VEIL_CLIMB_END} from './veilbreak-climb-field.mjs';
 import {NACRE_GROTTO} from './nacre-grotto-field.mjs';
 import {NACRE_VISTA,NACRE_HEAD} from './nacre-sound-field.mjs';
 import {VEIL_WEST,VEIL_GATE,VEIL_STONE_WINDOW} from './veilbreak-field.mjs';
@@ -53,6 +54,8 @@ export const landmarks=[
  NACRE_GROTTO,
  VEIL_GATE,
  VEIL_STONE_WINDOW,
+ VEIL_CLIMB_START,
+ VEIL_CLIMB_END,
  KESTREL_RIM,
  KESTREL_WAYSTONE,
  KESTREL_EAST_GATE,

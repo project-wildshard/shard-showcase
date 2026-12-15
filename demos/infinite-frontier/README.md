@@ -2337,3 +2337,11 @@ A smooth implicit limestone surface encloses a winding, walk-through sea cave ju
 ```sh
 node demos/infinite-frontier/capture-nacre-grotto-native.mjs LOCAL_REVIEW_URL OUTPUT_DIR
 ```
+
+## The Ladder to Ochre Skyledge
+
+A cairned 1.91 km route follows switchbacks from the valley toward its eastern rim. The native review walks the upper 226 m in a continuous session and climbs nearly 90 metres to the Skyledge. The trail also connects to the Atlas slope and valley marks.
+
+```sh
+node demos/infinite-frontier/capture-veilbreak-upper-bench-native.mjs LOCAL_REVIEW_URL OUTPUT_DIR
+```

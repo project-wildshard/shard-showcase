@@ -1,3 +1,4 @@
+import {veilClimbClosest} from './veilbreak-climb-field.mjs';
 import * as T from 'three';
 import {TILE,SEED,hash,noise,renderedHeight,NEAR} from './world.mjs';
 import {veilZone,veilLocal,veilAxis,veilRoad,smooth} from './veilbreak-field.mjs';
@@ -30,7 +31,7 @@ export function veinScreeChunk(cx,cz,n=NEAR,sample=null) {
   const count=k?24:11;
   for(let j=0;j<count;j++)for(let i=0;i<count;i++){
    const a=cx*count+i,b=cz*count+j,x=x0+(i+.11+.78*rnd(a,b,1+k))*TILE/count,z=z0+(j+.11+.78*rnd(a,b,5+k))*TILE/count;
-   if(veilZone(x,z)<.44)continue;
+   if(veilZone(x,z)<.44||(veilClimbClosest(x,z)?.offset??Infinity)<8.6)continue;
    const q=veilLocal(x,z),fromRoad=Math.abs(q.v-veilRoad(q.s)),fromWall=Math.abs(q.v-veilAxis(q.s)),
          band=noise(q.s*.029+13,q.v*.015-91),h=ground(x,z);
    if(fromRoad<(k?3.3:12.2)||h<19)continue;
