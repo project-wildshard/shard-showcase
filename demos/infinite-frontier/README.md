@@ -3353,3 +3353,11 @@ The lower harbor stands above five continuous masonry stretches across two tiers
 ```sh
 node demos/infinite-frontier/capture-frostglass-harbor-seawalls-native.mjs LOCAL_REVIEW_URL OUTPUT_DIR
 ```
+
+### Frostglass: rebuild the flat end walls
+
+All eight houses now have projecting glazed end bays, boarding, proud roof drainage ribs and bay lighting. The edges of the same route are set with stone, and at most four point lights are active around the player. The gallery roof uses adjacent tile rows, and its eaves have a continuous fascia, rather than overlapping pages of mesh.
+
+```sh
+node demos/infinite-frontier/capture-frostglass-lower-harbor-facades-native.mjs LOCAL_REVIEW_URL OUTPUT_DIR
+```

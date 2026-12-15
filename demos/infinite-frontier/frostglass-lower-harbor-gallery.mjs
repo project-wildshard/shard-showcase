@@ -59,13 +59,24 @@ export function buildLowerHarborGallery(){
  }
  const roof=(u,v)=>{
   const d=Math.abs(2*u-1),s=Math.abs(v);
-  return p(-.86+(len+1.72)*u,deck+3.82+1.81*(1-s**.81)*(1-.58*Math.max(0,d-.71))+.57*d**5*s**4,v*(2.46-.14*d**4));
+  return p(-.86+(len+1.72)*u,deck+3.82+1.81*(1-s**.81)*(1-.58*Math.max(0,d-.71))+.40*d**5*s**4,v*(2.46-.14*d**4));
  };
  for(let j=0;j<47;j++)for(let i=0;i<18;i++){
-  const a=j/47,b=-1+i/9,e=(j+1)/47,f=(i+1)/9;
+  const a=j/47,b=-1+i/9,e=(j+1)/47,f=-1+(i+1)/9;
   quad(roof(a,b),roof(e,b),roof(e,f),roof(a,f),copper.clone().lerp(stone,.12+.19*r(i,6)).multiplyScalar(.86+.22*r(j,i)));panels++;
  }
- for(const z of [-1,0,1])for(let i=0;i<31;i++)beam(roof(i/31,z),roof((i+1)/31,z),.135,.178,z===0?iron:cedar);
+ for(const z of [-1,0,1])for(let i=0;i<31;i++){
+  const a=roof(i/31,z),b=roof((i+1)/31,z);
+  beam(a,b,.125,.182,z===0?iron:cedar);
+  if(z!==0){
+   const drop=V(0,.155,0),rib=.015;
+   quad(a.clone().add(V(0,rib,0)),b.clone().add(V(0,rib,0)),b.clone().sub(drop),a.clone().sub(drop),cedar);
+  }
+ }
+ for(const faceU of [0,1])for(let k=0;k<16;k++){
+  const v=-1+k/8,a=roof(faceU,v),b=roof(faceU,v+1/8);
+  quad(a,b,b.clone().add(V(0,-.17,0)),a.clone().add(V(0,-.17,0)),copper.clone().lerp(cedar,.55));
+ }
  const mats=[new T.MeshStandardMaterial({vertexColors:true,side:T.DoubleSide,roughness:.89}),new T.MeshBasicMaterial({vertexColors:true,side:T.DoubleSide}),new T.MeshStandardMaterial({roughness:.80})],geos=[];
  coatFrostglassMarketWood(mats[2]);
  for(const k of [0,1]){
@@ -75,5 +86,5 @@ export function buildLowerHarborGallery(){
  const bg=new T.BoxGeometry();bg.setAttribute('aMarketSurface',new T.InstancedBufferAttribute(Float32Array.from(Q,a=>a.type),1));geos.push(bg);
  const boxes=new T.InstancedMesh(bg,mats[2],Q.length);Q.forEach((p,i)=>{obj.position.copy(p.at);obj.quaternion.copy(p.rot);obj.scale.set(p.w,p.h,p.d);obj.updateMatrix();boxes.setMatrixAt(i,obj.matrix);boxes.setColorAt(i,p.c);});
  boxes.castShadow=true;boxes.receiveShadow=true;boxes.computeBoundingSphere();root.add(boxes);
- return {root,receipt:{length:Math.round(len),heightAtStreet:deck-groundAtWalk(o.x,o.z),planks,roofTiles:panels,litLanterns:6,pillars:4,walkBelow:true,draws:3},dispose(){boxes.dispose();[...geos,...mats].forEach(g=>g.dispose());}};
+ return {root,receipt:{length:Math.round(len),heightAtStreet:deck-groundAtWalk(o.x,o.z),planks,roofTiles:panels,litLanterns:6,closedEave:true,pillars:4,walkBelow:true,draws:3},dispose(){boxes.dispose();[...geos,...mats].forEach(g=>g.dispose());}};
 }

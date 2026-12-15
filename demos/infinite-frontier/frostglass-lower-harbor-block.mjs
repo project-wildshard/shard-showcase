@@ -29,9 +29,10 @@ export function lowerHarborClear(x,z){
 }
 export function lowerHarborEntry(){const a=coldwaterStep(319),b=coldwaterStep(338);return {...a,yaw:Math.atan2(b.x-a.x,b.z-a.z),pitch:-.075};}
 export function buildLowerHarborBlock(){
- const root=new T.Group(),P=[[],[]],Tints=[[],[]],inst=[],staticRoot=new T.Object3D();
+ const root=new T.Group(),P=[[],[]],Tints=[[],[]],inst=[],staticRoot=new T.Object3D(),lamps=[];
  root.position.set(o.x,0,o.z);
- let slateFlags=0,bays=0,liveWindows=0,panels=0;
+ let lampX=Infinity,lampZ=Infinity,activeLights=0;
+ let slateFlags=0,bays=0,liveWindows=0,panels=0,bayEnds=0,canopyLights=0;
  function f(a,b,c,t,layer=0){for(const v of [a,b,c]){P[layer].push(...v.toArray());Tints[layer].push(...t.toArray());}}
  function quad(a,b,c,d,t,i=0){f(a,b,c,t,i);f(a,c,d,t,i);}
  const box=(p,w,h,d,t,k=0,q=new T.Quaternion())=>inst.push({p,w,h,d,t,k,q});
@@ -49,9 +50,41 @@ export function buildLowerHarborBlock(){
   put(0,h*.55,-D,wide,h*.914,.37,paint,1);
   const h0=h*.45;
   for(const side of [-1,1]){
-   put(side*W,h*.55,0,.35,h*.92,deep,paint,1);
-   put(side*W,h*.54,D+.07,.235,h*.96,.29,wood);
-   put(side*W,h*.54,-D-.12,.235,h*.96,.29,wood);
+   put(side*(W-.11),h0*.26,0,.31,h0*.51,deep,stone,1);
+   const upper=h*.57,stretch=deep*.46;
+   for(const a of [-1,1]){
+    put(side*(W-.135),upper,a*(D-.77),.33,h*.60,1.54,paint,1);
+    put(side*(W+.008),h*.48,a*D,.22,h*.91,.30,wood);
+   }
+   put(side*(W-.13),h*.37,0,.36,h*.22,deep-.92,paint,1);
+   put(side*(W-.13),h*.85,0,.36,h*.30,deep-.84,paint,1);
+   put(side*(W-.24),h*.622,0,.12,h*.29,stretch*1.68,dark);
+   // An angled projecting bay is six distinct faces, not a decal.
+   const perimeter=[[-D*.83,0],[-D*.57,.46],[D*.57,.46],[D*.83,0]];
+   for(let k=0;k<3;k++){
+    const [u,x]=perimeter[k],[v,z]=perimeter[k+1];
+    for(const [bottom,top,pigment] of [[h*.45,h*.54,paint],[h*.54,h*.72,dark],[h*.72,h*.76,wood]]){
+     quad(local(side*(W+x),bottom,u),local(side*(W+z),bottom,v),local(side*(W+z),top,v),local(side*(W+x),top,u),pigment);
+    }
+    const panes=k===1?5:2;
+    for(let q=0;q<panes;q++){
+     const f=(q+.09)/panes,g=(q+.86)/panes,m=(q+1)/panes;
+     const at=t=>u+(v-u)*t,dep=t=>W+.027+x+(z-x)*t;
+     const tint=paper.clone().lerp(colors,.38+.31*r(q+j,k));
+     quad(local(side*dep(f),h*.56,at(f)),local(side*dep(g),h*.56,at(g)),local(side*dep(g),h*.699,at(g)),local(side*dep(f),h*.699,at(f)),tint);
+     beam(local(side*dep(m),h*.534,at(m)),local(side*dep(m),h*.73,at(m)),.12,.098,wood);
+    }
+    quad(local(side*(W+x+.62),h*.82,u),local(side*(W+z+.62),h*.82,v),local(side*(W+z+.75),h*.77,v),local(side*(W+x+.75),h*.77,u),colors);
+   }
+   for(let l=0;l<11;l++){
+    const yy=h*.17+l*h*.025;
+    put(side*(W+.021),yy,0,.082,.095,deep-.028,colors.clone().lerp(wood,.42+.16*r(l,j)));
+   }
+   for(const a of [-1,1]){
+    put(side*(W+.15),h*.36,a*D*.78,.32,.15,.55,wood);
+    beam(local(side*(W+.02),h*.345,a*D*.77),local(side*(W+.55),h*.42,a*D*.77),.13,.15,wood);
+   }
+   bayEnds++;
   }
   put(0,(h+h0)/2,D-.12,wide,h-h0,.30,paint,1);
   put(0,h0+.13,D+.04,wide+.30,.23,.22,wood);
@@ -63,7 +96,7 @@ export function buildLowerHarborBlock(){
    if(shut){
     for(let k=0;k<6;k++)put(x-half+.08+k*half*.34,y,D+.20,.108,.94,.075,colors);
    }else{
-    const t=i%2===j%2?paper:paper.clone().lerp(C('#6c7770'),.58);
+    const t=i%2===j%2?paper.clone().multiplyScalar(.59):paper.clone().lerp(C('#666e66'),.67).multiplyScalar(.76);
     quad(local(x-half+.04,y-.449,D+.179),local(x+half-.04,y-.449,D+.179),local(x+half-.04,y+.449,D+.179),local(x-half+.04,y+.449,D+.179),t,1);liveWindows++;
     for(let k=0;k<=4;k++)put(x-half+k*half*.50,y,D+.225,.047,.96,.071,wood);
    }
@@ -86,6 +119,12 @@ export function buildLowerHarborBlock(){
     }
    }
   }
+  for(const sh of [-1,1]){
+   const x=sh*W*.55;
+   lamps.push(local(x,h0-.58,D-.49));canopyLights++;
+   put(x,h0-.34,D-.46,.29,.40,.30,wood);put(x,h0-.459,D-.32,.18,.225,.054,paper);
+   beam(local(x,h0-.23,D-.46),local(x,h0+.11,D-.46),.062,.052,dark);
+  }
   const flap=(a,b)=>local(a*W*.88,h0+.01-b*.72+.10*Math.cos(a*13+j)*b**1.8,D+.22+b*(j%3===0?1.56:1.16));
   for(let i=0;i<16;i++)for(let j0=0;j0<8;j0++){
    const a=-1+i*.125,b=j0/8;
@@ -103,12 +142,31 @@ export function buildLowerHarborBlock(){
   for(const b of [-1,0,1])for(let j0=0;j0<18;j0++){
    const a=-1+j0/9;beam(ridge(a,b),ridge(a+1/9,b),.116,.18,b===0?dark:colors);
   }
+  // Slight proud drainage ribs cast real profiles across the eave.
+  for(let k=0;k<Math.floor(wide*1.28);k++){
+   const a=-.97+1.94*k/Math.floor(wide*1.28);
+   for(const q0 of [-1,1])for(let t=0;t<6;t++){
+    const u=t/6,w=(t+1)/6;
+    beam(ridge(a,u*q0).add(V(0,.031,0)),ridge(a,w*q0).add(V(0,.031,0)),.095,.086,colors.clone().multiplyScalar(.87+.14*r(k,t)));
+   }
+  }
  }
  for(let k=0;k<7;k++)for(let d=318+(k%3)*.28,j=0;d<447;j++){
   const a=d,b=Math.min(d+.62+.53*r(j,k),447),w=(k-3)*.736,hw=.345;
   const lift=(p,y)=>{p.y+=y;return p;};
   const x=lift(spot(a+.025,w-hw),.065),y=lift(spot(b-.026,w-hw),.067),z=lift(spot(b-.026,w+hw),.058),v=lift(spot(a+.027,w+hw),.065);
   quad(x,y,z,v,stone.clone().lerp(lime,.24+.31*r(j,18)).multiplyScalar(.83+.16*r(j+k,k)));d=b;slateFlags++;
+ }
+ let vergeSetts=0;
+ for(const side of [-1,1])for(let a=335,i=0;a<442;a+=1.11,i++){
+  const center=3.8+.29*Math.sin(i*.062);
+  for(let k=0;k<3;k++){
+   const c=side*(center+k*.73),hw=.34+.046*r(k,i),d=a+.032;
+   if(k===2&&i%7<2)continue;
+   const p=(x,z)=>spot(x,z).add(V(0,.066+.017*k,0));
+   const pigment=stone.clone().lerp(lime,.26+.29*r(k+7,i)).multiplyScalar(.81+.20*r(i,k));
+   quad(p(d,c-hw),p(a+1.041,c-hw+.029),p(a+1.055,c+hw),p(d+.026,c+hw),pigment);vergeSetts++;
+  }
  }
  const m=[
   coatColdwaterAshlar(new T.MeshStandardMaterial({vertexColors:true,roughness:.89,side:T.DoubleSide}),{weight:.50}),
@@ -125,5 +183,23 @@ export function buildLowerHarborBlock(){
  const boxBatch=new T.InstancedMesh(bg,m[2],inst.length);
  inst.forEach((a,i)=>{staticRoot.position.copy(a.p);staticRoot.scale.set(a.w,a.h,a.d);staticRoot.quaternion.copy(a.q);staticRoot.updateMatrix();boxBatch.setMatrixAt(i,staticRoot.matrix);boxBatch.setColorAt(i,a.t);});
  boxBatch.castShadow=true;boxBatch.receiveShadow=true;boxBatch.computeBoundingSphere();root.add(boxBatch);
- return {root,receipt:{houses:sites.length,workingBays:bays,loftWindows:liveWindows,roofPanels:panels,slateFlags,draws:3},dispose(){boxBatch.dispose();[...geos,...m].forEach(a=>a.dispose());}};
+ const pool=new T.Group();
+ const bulbs=Array.from({length:4},()=>{
+  const light=new T.PointLight('#ffc089',0,5.9,2);pool.add(light);return light;
+ });
+ root.add(pool);pool.visible=false;
+ return {root,receipt:{houses:sites.length,workingBays:bays,loftWindows:liveWindows,roofPanels:panels,slateFlags,bayEnds,canopyLights,vergeSetts,draws:3},setLights(x,z){
+  if(Math.hypot(lampX-x,lampZ-z)<2.2)return activeLights;
+  lampX=x;lampZ=z;
+  const d=lamps.map(v=>Math.hypot(v.x+o.x-x,v.z+o.z-z));
+  const order=d.map((_,i)=>i).sort((a,b)=>d[a]-d[b]);
+  pool.visible=d[order[0]]<62;
+  activeLights=0;
+  bulbs.forEach((v,i)=>{
+   const id=order[i],dist=d[id],attenuation=1-T.MathUtils.smoothstep(dist,13,19);
+   v.position.copy(lamps[id]);v.intensity=9.4*attenuation;
+   if(attenuation>0)activeLights++;
+  });
+  return activeLights;
+ },dispose(){boxBatch.dispose();[...geos,...m].forEach(a=>a.dispose());}};
 }

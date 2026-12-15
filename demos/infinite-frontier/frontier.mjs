@@ -2057,6 +2057,7 @@ function stayClearOfTrunks(x,z){
 function frame(now){
  const rawFrame=last?now-last:0,dt=Math.min(.22,rawFrame/1000);last=now;
  if(sailmakersRow)sailmakersRow.update(state.x,state.z,dt);
+ lowerHarbor?.setLights(state.x,state.z);
  if(atlas.isOpen()||journeyLog.open()){requestAnimationFrame(frame);return;}
  if(crosswindPin&&(crosswindPin.x!==atlas.target()?.x||crosswindPin.z!==atlas.target()?.z))cancelCrosswind('waypoint changed');
  if(graphics.sample(rawFrame,active&&document.visibilityState==='visible'))applyGraphics();
