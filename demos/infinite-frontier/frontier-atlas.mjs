@@ -44,7 +44,9 @@ export function attachFrontierAtlas(player,showCompass,fieldSurvey=()=>[]){
     ctx.beginPath();
     for(const [i,q] of p.entries())i?ctx.lineTo(q.u*scale,q.v*scale):ctx.moveTo(q.u*scale,q.v*scale);
     ctx.lineCap='round';ctx.lineJoin='round';ctx.strokeStyle='#eae0c3';ctx.lineWidth=4.9;ctx.stroke();
-    ctx.strokeStyle=route.colour;ctx.lineWidth=2.17;ctx.stroke();
+    if(route.water)ctx.setLineDash([3.5,4]);
+    ctx.strokeStyle=route.colour;ctx.lineWidth=route.water?2.25:2.17;ctx.stroke();
+    if(route.water)ctx.setLineDash([]);
    }
    ctx.restore();
   }

@@ -1,3 +1,4 @@
+import {NACRE_NARROWS_CHANNEL} from './nacre-coast-skiff-route.mjs';
 import {landingJetties} from './nacre-landing-jetty-field.mjs';
 import {NACRE_SALT_MARKET,NACRE_MARKET_LEDGER} from './nacre-salt-market-field.mjs';
 import {TARN_SURVEYOR} from './morrowpine-surveyor-field.mjs';
@@ -69,6 +70,7 @@ export const landmarks=[
  NACRE_SALT_MARKET,
  NACRE_MARKET_LEDGER,
  ...landingJetties,
+ NACRE_NARROWS_CHANNEL,
  NACRE_HEAD,
  NACRE_LANTERN,
  NACRE_BAR_ENTRY,

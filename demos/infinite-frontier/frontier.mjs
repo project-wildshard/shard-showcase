@@ -1,3 +1,4 @@
+import {nacreSkiffDocks,nacreSkiffEntry,nacreSkiffNear,nacreSkiffCanBoard,nacreSkiffMoor,nacreSkiffHull,nacreCoastPassage} from './nacre-coast-skiff-route.mjs';
 import {landingJettyFor,landingJettyEntry,nacreJettyFloor,nacreJettyClear} from './nacre-landing-jetty-field.mjs';
 import {buildNacreLandingJetty} from './nacre-landing-jetty.mjs';
 import {nacreSaltMarketNear,nacreSaltMarketEntry,nacreMarketAllows,nacreMarketCanRead} from './nacre-salt-market-field.mjs';
@@ -217,7 +218,7 @@ import {fogrootStrength,forestEntry} from './fogroot-field.mjs';
 import {rootedFogroot} from './fogroot-canopy.mjs';
 import {attachFrontierAtlas} from './frontier-atlas.mjs';
 import {makeSaltMeadow,breezeTime} from './blackglass-saltmeadow.mjs';
-import {quay,dockEntry,berth,berthWalk,quaySurface,canEmbark,canDisembark,hullAdmissible,skiffStep} from './blackglass-skiff-route.mjs';
+import {quay,dockEntry,berth,berthWalk,quaySurface,canEmbark,canDisembark,hullAdmissible,skiffStep,skiffStepUsingHull,skiffFrameBudget} from './blackglass-skiff-route.mjs';
 import {makeBlackglassPier,makeBlackglassSkiff} from './blackglass-skiff.mjs';
 import {terrainTriangles} from './terrain-triangles.mjs';
 import {outerEntry} from './outer-entry.mjs';
@@ -275,7 +276,7 @@ const wayfarer=createWayfarerArches();liveWorld.add(wayfarer.mesh);
 const outpost=createBridgewatchOutpost();liveWorld.add(outpost.root);
 let blackglassSignal;
 const horizonField=makeFrontierHorizon();liveWorld.add(horizonField.root);
-let nacreLanding,nacreSaltMarket,tarnSurveyor,morrowTrailRocks,headwaterTrail,morrowTarn,fallbank,morrowMist,morrowFalls,morrowBridge,nacreGannets,nacreLantern,veilClimb,nacreGrotto,veilArch,skiff,pier,rookery,astrarium,cairnWatch,reedFlock,iceCave,highfoldStorm,coralGarden,springCourt,oryxHerd,surveyor,threadbridge,rainwoodMarks,skyReach,thermalGully,fieldSite,caravan,siltWheel,cypressGrove,canopyWalk,migration,marketExchange,roadMarkers,packTrain,marketBotany,russetCliffTrail,russetSurveyCourt,stillreedCauseway,stillreedVegetation,stillreedBirds,stillreedSignalTower,cinderPrisms,cinderTrail,cinderVapour,cinderFaultArch,cinderKilnQuarter,skyrimeSeracs,skyrimeTrail,skyrimeFlurries,skyrimeRefuge,skyrimeFirGrove,stillreedBank,ivoryRim,ivoryRimProgress,ivoryObservatory,saltglassPier,saltglassLanding,saltglassBoat,saltglassMangrove,eastSpitBeacon,saltglassDunePalms,saltglassAnchoredCutter,eastSpitArcades,fernreachWhitewater,fernreachCedarBanks,fernreachStonebridge,fernreachSedges,fernreachClimb,glassCoilOrganCliffs,cinderway,arcWindGate,ashwindStation,saddlePlants,arcSurveySill,glassShoreBeacons,glassReedBanks,crownRimTrail,crownFaultOrgan,crownFescue,crownSteamField,cloudrootCanopy,cloudStonebrook,cloudBridge,cloudFernBanks,cloudMill,cloudPostRoad,cloudSedge,cloudFallsWay,cloudFallstone,kestrelRunnel,kestrelJunipers,kestrelWaystone,kestrelTalus,kestrelRoad,opalLakes,opalSinter,opalRimPath,opalSpillways,opalGauges,opalCypress,opalPier,opalIbises,opalPunt,opalReedBeds;
+let nacreCoastSkiff,nacreLanding,nacreSaltMarket,tarnSurveyor,morrowTrailRocks,headwaterTrail,morrowTarn,fallbank,morrowMist,morrowFalls,morrowBridge,nacreGannets,nacreLantern,veilClimb,nacreGrotto,veilArch,skiff,pier,rookery,astrarium,cairnWatch,reedFlock,iceCave,highfoldStorm,coralGarden,springCourt,oryxHerd,surveyor,threadbridge,rainwoodMarks,skyReach,thermalGully,fieldSite,caravan,siltWheel,cypressGrove,canopyWalk,migration,marketExchange,roadMarkers,packTrain,marketBotany,russetCliffTrail,russetSurveyCourt,stillreedCauseway,stillreedVegetation,stillreedBirds,stillreedSignalTower,cinderPrisms,cinderTrail,cinderVapour,cinderFaultArch,cinderKilnQuarter,skyrimeSeracs,skyrimeTrail,skyrimeFlurries,skyrimeRefuge,skyrimeFirGrove,stillreedBank,ivoryRim,ivoryRimProgress,ivoryObservatory,saltglassPier,saltglassLanding,saltglassBoat,saltglassMangrove,eastSpitBeacon,saltglassDunePalms,saltglassAnchoredCutter,eastSpitArcades,fernreachWhitewater,fernreachCedarBanks,fernreachStonebridge,fernreachSedges,fernreachClimb,glassCoilOrganCliffs,cinderway,arcWindGate,ashwindStation,saddlePlants,arcSurveySill,glassShoreBeacons,glassReedBanks,crownRimTrail,crownFaultOrgan,crownFescue,crownSteamField,cloudrootCanopy,cloudStonebrook,cloudBridge,cloudFernBanks,cloudMill,cloudPostRoad,cloudSedge,cloudFallsWay,cloudFallstone,kestrelRunnel,kestrelJunipers,kestrelWaystone,kestrelTalus,kestrelRoad,opalLakes,opalSinter,opalRimPath,opalSpillways,opalGauges,opalCypress,opalPier,opalIbises,opalPunt,opalReedBeds;
 let takingSurvey=false,stillreedRelaySaved=false;
 try{stillreedRelaySaved=localStorage.getItem('wildshard-stillreed-relay')==='lit';}catch{}
 const stillreedRelay=makeStillreedRelay(stillreedRelaySaved);
@@ -606,6 +607,8 @@ const expeditions={
  'nacre-salt-market':mode==='nacre-salt-market'?nacreSaltMarketEntry():null,
  'nacre-landing-west':mode==='nacre-landing-west'?landingJettyEntry(0):null,
  'nacre-landing-east':mode==='nacre-landing-east'?landingJettyEntry(1):null,
+ 'nacre-boat-west':mode==='nacre-boat-west'?nacreSkiffEntry(0):null,
+ 'nacre-boat-east':mode==='nacre-boat-east'?nacreSkiffEntry(1):null,
  'veilbreak-upper-bench':mode==='veilbreak-upper-bench'?veilClimbUpperEntry():null,
  'veilbreak-ladder':mode==='veilbreak-ladder'?veilClimbEntry():null,
  'veilbreak':mode==='veilbreak'?veilEntry():null,
@@ -692,7 +695,7 @@ const expeditions={
 };
 const entry=mode==='bridgewatch'?outpostEntry:(mode?.startsWith('survey-')?surveyEntry(mode.slice(7)):null)??expeditions[mode]??(crossing?bridgeEntry:vista?{x:-76,z:-215,yaw:Math.atan2(ford.x+76,ford.z+215),pitch:-.028}:SPAWN);
 let windLift={h:0,v:0},windTarget=false;
-let currentWalkY=mode==='saltglass-east-light'?10.3:mode==='saltglass-ferry'?8.12:mode==='highfold-ice-core'?iceBed(iceLocal(entry.x,entry.z).s):mode==='skyshard-vista'?skyLandY+3:groundAtWalk(entry.x,entry.z);
+let currentWalkY=mode==='nacre-boat-west'||mode==='nacre-boat-east'?8.57:mode==='saltglass-east-light'?10.3:mode==='saltglass-ferry'?8.12:mode==='highfold-ice-core'?iceBed(iceLocal(entry.x,entry.z).s):mode==='skyshard-vista'?skyLandY+3:groundAtWalk(entry.x,entry.z);
 let threadTime=0,airSurvey=false,blueHour=locationOptions.get('skyTime')==='blue';
  if(!locationOptions.has('skyTime')){try{blueHour=localStorage.getItem('wildshard-blue-hour')==='on';}catch{}}
 
@@ -783,7 +786,7 @@ function stream(force=false){
   pier=makeBlackglassPier();skiff=makeBlackglassSkiff();
   liveWorld.add(pier,skiff.root);
  }
- if(pier){pier.visible=dockRange<1900;skiff.root.visible=(aboard&&!saltglassAfloat&&!opalPuntAfloat)||(dockedAtCairn?cairnRange<1720:dockRange<1700);}
+ if(pier){pier.visible=dockRange<1900;skiff.root.visible=(aboard&&!saltglassAfloat&&!opalPuntAfloat&&!nacreSkiffAfloat)||(dockedAtCairn?cairnRange<1720:dockRange<1700);}
  const undervine=fogrootStrength(state.x,state.z);
  const oasis=brasswaterRadius(state.x,state.z);
  if(oasis>.06&&!oryxHerd){oryxHerd=buildBrasswaterHerd();liveWorld.add(oryxHerd.root);}
@@ -908,6 +911,9 @@ function stream(force=false){
  const gannetsClose=nacreGannetNear(state.x,state.z);
  if(gannetsClose&&!nacreGannets){nacreGannets=buildNacreGannets();liveWorld.add(nacreGannets.root);}
  if(!gannetsClose&&nacreGannets){liveWorld.remove(nacreGannets.root);nacreGannets.dispose();nacreGannets=null;}
+ const nacreSkiffClose=nacreSkiffNear(state.x,state.z);
+ if(nacreSkiffClose&&!nacreCoastSkiff){nacreCoastSkiff=makeBlackglassSkiff();nacreCoastSkiff.root.name='Nacre coastal spritsail';liveWorld.add(nacreCoastSkiff.root);}
+ if(nacreCoastSkiff)nacreCoastSkiff.root.visible=nacreSkiffClose||nacreSkiffAfloat;
  const landing=landingJettyFor(state.x,state.z,485);
  if(nacreLanding&&nacreLanding.receipt.id!==landing?.id){liveWorld.remove(nacreLanding.root);nacreLanding.dispose();nacreLanding=null;}
  if(landing&&!nacreLanding){nacreLanding=buildNacreLandingJetty(landing);liveWorld.add(nacreLanding.root);}
@@ -1517,6 +1523,9 @@ function turnWindLift(){
 windButton.onclick=turnWindLift;
 let nacreEntered=false,nacreSwum=false;
 let dockedAtCairn=false,cairnRecorded=false,saltglassAfloat=false,saltglassAtPort=0,saltglassCurrentTrip,opalPuntAfloat=false;
+let nacreSkiffAfloat=false,nacreSkiffPort=0,nacreCurrentPassage;
+try{nacreSkiffPort=localStorage.getItem('wildshard-nacre-skiff-port')==='east'?1:0;}catch{}
+
 try{saltglassAtPort=localStorage.getItem('wildshard-saltglass-ferry')==='east'?1:0;}catch{}
 const saltglassCanBoard=()=>saltglassAtDock(saltglassAtPort,state.x,state.z,state.y);
 
@@ -1601,12 +1610,27 @@ function interactInWorld(){if(!active||atlas.isOpen()||journeyLog.open())return;
  }if(traceOpalGauge()||traceKestrelMile()||turnCloudMill()||alignSurveySill()||toggleRussetScope()||toggleStillreedRelay())return;recordWaystation();tendSignal();turnRookeryGate();alignMeridian();recordCairn();turnWindLift();turnSpring();recordSkyshard();recordThermals();recordFieldSurvey();turnSiltworks();openCanopyBlind();}
 window.addEventListener('keydown',e=>{if(e.code==='KeyE'&&!e.repeat)interactInWorld();});
 document.querySelector('#touch-use').onclick=interactInWorld;
-const nearBerth=()=>(opalPunt&&opalPuntCanBoard(state))||saltglassCanBoard()||(dockedAtCairn?cairnOnFoot(state.x,state.z,state.y):canEmbark(state.x,state.z,state.y));
+const nearBerth=()=>(nacreCoastSkiff&&nacreSkiffCanBoard(state,nacreSkiffPort))||(opalPunt&&opalPuntCanBoard(state))||saltglassCanBoard()||(dockedAtCairn?cairnOnFoot(state.x,state.z,state.y):canEmbark(state.x,state.z,state.y));
 const atCairnMooring=()=>cairnMoorable(state.x,state.z,state.vesselSpeed);
 const atBlackglassMooring=()=>canDisembark(state.x,state.z,state.vesselSpeed);
-const moorable=()=>opalPuntAfloat?opalPuntCanMoor(state):saltglassAfloat?saltglassMooring(state)>=0:atBlackglassMooring()||atCairnMooring();
+const moorable=()=>nacreSkiffAfloat?nacreSkiffMoor(state)>=0:opalPuntAfloat?opalPuntCanMoor(state):saltglassAfloat?saltglassMooring(state)>=0:atBlackglassMooring()||atCairnMooring();
 function toggleBoat(){
  if(!active||flying)return;
+ if(nacreSkiffAfloat){
+  const i=nacreSkiffMoor(state);if(i<0)return;
+  if(nacreCurrentPassage?.passed(i))journeyLog.complete('nacre-narrows-crossed-by-skiff');
+  nacreSkiffPort=i;nacreSkiffAfloat=false;aboard=false;nacreCurrentPassage=undefined;
+  const a=nacreSkiffDocks[i];currentWalkY=a.deck;
+  state={...a.foot,y:footHeight(a.foot.x,a.foot.z),yaw:a.bearing+Math.PI,pitch:-.04,vy:0};
+  try{localStorage.setItem('wildshard-nacre-skiff-port',i?'east':'west');}catch{}
+  return;
+ }
+ if(!aboard&&nacreCoastSkiff&&nacreSkiffCanBoard(state,nacreSkiffPort)){
+  const a=nacreSkiffDocks[nacreSkiffPort];
+  aboard=true;nacreSkiffAfloat=true;nacreCurrentPassage=nacreCoastPassage(nacreSkiffPort);
+  state={x:a.x,z:a.z,y:WATER,yaw:a.bearing,bearing:a.bearing,pitch:-.16,vy:0,vesselSpeed:0,vesselRudder:0};
+  return;
+ }
  if(opalPuntAfloat){
   if(!opalPuntCanMoor(state))return;
   const w=OPAL_PUNT_WALK;opalPuntAfloat=false;aboard=false;
@@ -1705,23 +1729,25 @@ function frame(now){
  if(active){
   const prevX=state.x,prevZ=state.z, input={forward:keys.has('KeyW')||keys.has('ArrowUp'),back:keys.has('KeyS')||keys.has('ArrowDown'),left:keys.has('KeyA')||keys.has('ArrowLeft'),
    right:keys.has('KeyD')||keys.has('ArrowRight'),fast:keys.has('ShiftLeft')||keys.has('ShiftRight'),jump:keys.has('Space'),climb:keys.has('Space'),descend:keys.has('KeyC')};
-  const n=Math.max(1,Math.ceil(dt/.049));
+  const motionDt=aboard&&!opalPuntAfloat?skiffFrameBudget(rawFrame/1000,document.visibilityState==='visible',input,state.vesselSpeed):dt;
+  const n=Math.max(1,Math.ceil(motionDt/.049)),step=motionDt/n;
   for(let i=0;i<n;i++){
    currentWalkY=state.y;
    const permit=(s,x,z)=>(!morrowBridge||morrowBridgeClear(s,x,z))&&(!nacreLantern||nacreLanternAllows(s,x,z))&&(!nacreSaltMarket||nacreMarketAllows(s,x,z))&&(!nacreLanding||nacreJettyClear(s,x,z))&&(!nacreGrotto||grottoPassable(x,s.y,z,nacreGrotto.base))&&(!veilArch||veilArchClear(x,z))&&bridgeCanAdvance(s,x,z)&&outpostCanAdvance(s,x,z)&&signalCanAdvance(x,z)&&stayClearOfTrunks(x,z)&&(!morrowTrailRocks||morrowTrailRocks.allows(s,x,z))&&(!tarnSurveyor||tarnSurveyorAllows(s,x,z,tarnSurveyor.ground))&&rookeryAllowed(s,x,z,rookeryOpen&&!!rookery?.gate.clear)&&meridianAllows(x,z)&&cairnDeckAllows(s,x,z)&&icePlayerAllowed(s,x,z)&&spindriftAllows(s,x,z)&&windLiftAllows(s,x,z,windLift.h)&&springAllows(s,x,z)&&threadAllows(s,x,z,threadTime)&&siltworksClear(x,z)&&canopyAllowed(s,x,z)&&(!skyrimeFirGrove||skyrimeFirGrove.clear(s,x,z))&&(!skyrimeSeracs||skyrimeSeracs.clear(s,x,z))&&(!ivoryObservatory||ivoryObservatoryClear(x,z))&&(!saltglassPier||saltglassPierAllows(s,x,z))&&(!eastSpitBeacon||saltglassBeaconClear(x,z))&&(!saltglassDunePalms||saltglassPalmsClear(x,z))&&(!saltglassAnchoredCutter||saltglassCutterClear(x,z))&&(!eastSpitArcades||saltglassArcadesAllow(x,z))&&(!fernreachCedarBanks||fernCedarClear(x,z))&&(!fernreachStonebridge||fernBridgeAllows(s,x,z))&&(!cloudrootCanopy||cloudCanopyWalkClear(x,z))&&(!kestrelJunipers||kestrelJuniperClear(x,z))&&(!kestrelWaystone||clearKestrelWaystone(x,z))&&(!opalGauges||opalGaugeClear(x,z))&&(!opalCypress||opalCypressClear(x,z))&&(!opalPier||opalPierClear(s,x,z))&&(!crownFaultOrgan||crownFaultClear(x,z))&&(!arcWindGate||windGateClear(x,z))&&(!ashwindStation||ashwindRouteAllows(x,z))&&(!arcSurveySill||sillAllows(x,z))&&(!cinderKilnQuarter||cinderKilnsClear(s,x,z))&&(!cinderFaultArch||cinderFaultArch.clear(s,x,z))&&(!cinderPrisms||cinderPrisms.clear(s,x,z))&&causewayAllows(s,x,z)&&signalDeckAllows(s,x,z)&&refugeCanAdvance(skyrimeRefuge?.site,s,x,z)&&marketAllows(marketExchange?.site,x,z)&&(!packTrain||packTrain.clear(s,x,z))&&(!cypressGrove?.root.visible||cypressGrove.clear(x,z));
    if(crosswindPin&&flying&&!aboard){
     swimming=false;
-    const r=crosswindCruiseStep(state,crosswindPin,dt/n,(x,z)=>skyLandingFor(x,z,rampY(x,z),state.y));
+    const r=crosswindCruiseStep(state,crosswindPin,step,(x,z)=>skyLandingFor(x,z,rampY(x,z),state.y));
     state=r.s;crosswindStatus=r.mode;
     if(r.mode==='arrival'||r.mode==='blocked')cancelCrosswind(r.mode);
-   }else if(aboard||flying){swimming=false;state=aboard?(opalPuntAfloat?opalPuntStep(state,input,dt/n,t):skiffStep(state,input,dt/n,rampY,t,saltglassAfloat?((x,z,b)=>saltglassHull(x,z,b)&&saltglassCutterClear(x,z)):cairnHullAllows)):sailStep(state,input,dt/n,(x,z)=>skyLandingFor(x,z,rampY(x,z),state.y));}
+   }else if(aboard||flying){swimming=false;state=aboard?(opalPuntAfloat?opalPuntStep(state,input,step,t):nacreSkiffAfloat?skiffStepUsingHull(state,input,step,t,nacreSkiffHull):skiffStep(state,input,step,rampY,t,saltglassAfloat?((x,z,b)=>saltglassHull(x,z,b)&&saltglassCutterClear(x,z)):cairnHullAllows)):sailStep(state,input,step,(x,z)=>skyLandingFor(x,z,rampY(x,z),state.y));}
    else{
     const level=(opalWaterAt(state.x,state.z)??morrowTarnWaterAt(state.x,state.z))?.y??WATER;
     swimming=chooseSwimming(swimming,state.y,footHeight(state.x,state.z),level);
-    state=swimming?surfaceSwimStep(state,input,dt/n,footHeight,permit,level):move(state,input,dt/n,footHeight,permit);
+    state=swimming?surfaceSwimStep(state,input,step,footHeight,permit,level):move(state,input,step,footHeight,permit);
    }
   }
   if(saltglassAfloat&&saltglassCurrentTrip)saltglassCurrentTrip.advance(state);
+  if(nacreSkiffAfloat&&nacreCurrentPassage)nacreCurrentPassage.advance(state);
   if(!flying&&!aboard&&nacreZone(state.x,state.z)>.45){
    const bar=nacreBarLocal(state.x,state.z);
    if(Math.abs(bar.offset)<19&&bar.t>-.02&&bar.t<.095)nacreEntered=true;
@@ -1729,7 +1755,7 @@ function frame(now){
    if(nacreSwum&&!swimming&&Math.abs(bar.offset)<18&&bar.t>.929&&bar.t<1.018)journeyLog.complete('nacre-shell-islet-landing');
   }
   if(opalPuntAfloat&&Math.hypot(state.x-OPAL_PUNT.x,state.z-OPAL_PUNT.z)>151)journeyLog.complete('opal-punt-on-the-lake');
-  stepSpeed=dt>.00001?Math.hypot(state.x-prevX,state.z-prevZ)/dt:0;hardRun=input.fast;
+  stepSpeed=motionDt>.00001?Math.hypot(state.x-prevX,state.z-prevZ)/motionDt:0;hardRun=input.fast;
   if(flying){sail.rotation.z=.075*Math.sin(t*2.15)+((input.right?1:0)-(input.left?1:0))*.13;sail.position.y=.023*Math.sin(t*5.1);}
  }
  if(soundscape.isEnabled()){
@@ -1927,19 +1953,27 @@ function frame(now){
   water.material.uniforms.boatSeaOffset.value=saltglassBoat.root.position.y-WATER;
  }
  const vesselOn=!!skiff?.root.visible;
- if(vesselOn&&!saltVesselOn){
+ if(vesselOn&&!saltVesselOn&&!nacreSkiffAfloat){
   const mooring=dockedAtCairn?cairnPort:berth;
   const x=aboard?state.x:mooring.x,z=aboard?state.z:mooring.z,by=aboard?state.bearing:dockedAtCairn?returnBearing:quay.yaw;
   skiff.update(x,z,by,t,state.vesselSpeed??0,state.vesselRudder??0);
   water.material.uniforms.boatShell.value.set(x,z,Math.sin(by),Math.cos(by));
   water.material.uniforms.boatSeaOffset.value=skiff.root.position.y-WATER;
  }
- water.material.uniforms.boatWet.value=+(vesselOn||saltVesselOn);
+ const nacreVesselOn=!!nacreCoastSkiff?.root.visible;
+ if(nacreVesselOn){
+  const a=nacreSkiffDocks[nacreSkiffPort],x=nacreSkiffAfloat?state.x:a.x,z=nacreSkiffAfloat?state.z:a.z,
+   bearing=nacreSkiffAfloat?state.bearing:a.bearing;
+  nacreCoastSkiff.update(x,z,bearing,t,nacreSkiffAfloat?state.vesselSpeed:0,nacreSkiffAfloat?state.vesselRudder:0);
+  water.material.uniforms.boatShell.value.set(x,z,Math.sin(bearing),Math.cos(bearing));
+  water.material.uniforms.boatSeaOffset.value=nacreCoastSkiff.root.position.y-WATER;
+ }
+ water.material.uniforms.boatWet.value=+(vesselOn||saltVesselOn||nacreVesselOn);
  water.material.uniforms.saltglassWake.value=saltglassAfloat?Math.max(0,Math.min(1,(state.vesselSpeed-1.4)/17)):0;
  launch.hidden=!active||aboard;
  const canBoard=active&&!flying&&!aboard&&nearBerth(),canMoor=active&&aboard&&moorable();
  vesselButton.hidden=!(canBoard||canMoor);
- vesselButton.textContent=opalPuntAfloat?'Moor the Opal punt':!aboard&&opalPunt&&opalPuntCanBoard(state)?'Board the Opal punt':saltglassAfloat?'Moor Saltglass skiff':aboard?(atCairnMooring()?'Moor at Cairn Watch':'Moor the skiff'):'Board the skiff';
+ vesselButton.textContent=nacreSkiffAfloat?'Moor the Nacre skiff':!aboard&&nacreCoastSkiff&&nacreSkiffCanBoard(state,nacreSkiffPort)?'Board the Nacre skiff':opalPuntAfloat?'Moor the Opal punt':!aboard&&opalPunt&&opalPuntCanBoard(state)?'Board the Opal punt':saltglassAfloat?'Moor Saltglass skiff':aboard?(atCairnMooring()?'Moor at Cairn Watch':'Moor the skiff'):'Board the skiff';
  const markCairn=active&&!flying&&!aboard&&atCairnMark(state.x,state.z,state.y);
  cairnButton.hidden=!markCairn||cairnRecorded;
  if(cairnWatch?.root.visible)cairnWatch.marker.tick(t,cairnRecorded);
@@ -2033,7 +2067,7 @@ if(!legacyWeather){
  water.material.uniforms.fogColor.value.copy(weatherSky.fog());water.material.uniforms.skyReflection.value.copy(weatherSky.reflection());
 }
 updateHorizon();updateWaterMirror();renderer.render(scene,camera);
-window.frontierState=()=>({nacreLanding:nacreLanding?.receipt??null,nacreSaltMarket:nacreSaltMarket?{...nacreSaltMarket.receipt,...nacreSaltMarket.state(),canRead:nacreMarketCanRead(state,nacreSaltMarket.ledgerGround)}:null,tarnSurveyor:tarnSurveyor?{...tarnSurveyor.receipt,...tarnSurveyor.state(),canRecord:tarnSurveyorCanRecord(state,tarnSurveyor.ground)}:null,morrowTrailRocks:morrowTrailRocks?.receipt??null,headwaterTrail:headwaterTrail?.receipt??null,morrowTarn:morrowTarn?.state()??null,fallbank:fallbank?.receipt??null,morrowMist:morrowMist?.state()??null,morrowFalls:morrowFalls?{...morrowFalls.receipt,...morrowFalls.state()}:null,morrowFernFloor:[...tiles.values()].reduce((t,v)=>{
+window.frontierState=()=>({nacreCoastSkiff:{aboard:nacreSkiffAfloat,port:nacreSkiffPort,passage:nacreCurrentPassage?.state()??null,canBoard:!!nacreCoastSkiff&&!aboard&&nacreSkiffCanBoard(state,nacreSkiffPort),canMoor:nacreSkiffAfloat?nacreSkiffMoor(state):-1},nacreLanding:nacreLanding?.receipt??null,nacreSaltMarket:nacreSaltMarket?{...nacreSaltMarket.receipt,...nacreSaltMarket.state(),canRead:nacreMarketCanRead(state,nacreSaltMarket.ledgerGround)}:null,tarnSurveyor:tarnSurveyor?{...tarnSurveyor.receipt,...tarnSurveyor.state(),canRecord:tarnSurveyorCanRecord(state,tarnSurveyor.ground)}:null,morrowTrailRocks:morrowTrailRocks?.receipt??null,headwaterTrail:headwaterTrail?.receipt??null,morrowTarn:morrowTarn?.state()??null,fallbank:fallbank?.receipt??null,morrowMist:morrowMist?.state()??null,morrowFalls:morrowFalls?{...morrowFalls.receipt,...morrowFalls.state()}:null,morrowFernFloor:[...tiles.values()].reduce((t,v)=>{
  const a=v.morrowFerns;if(a){t.ferns+=a.ferns;t.pinnae+=a.pinnae;t.grass+=a.grass;t.stones+=a.stones;t.deadwood+=a.deadwood;t.compactFronds+=a.compactFronds;}return t;
  },{ferns:0,pinnae:0,grass:0,stones:0,deadwood:0,compactFronds:0}),morrowBridge:morrowBridge?{...morrowBridge.receipt,...morrowSpanLocal(state.x,state.z)}:null,morrowPines:[...tiles.values()].reduce((t,v)=>{
  const p=v.morrowPines;if(p){t.adults+=p.adults;t.young+=p.young;t.sprays+=p.sprays;t.compact+=p.compact;t.stagedStems+=p.stagedStems??0;t.sculptedSprays+=p.sculptedSprays??0;}return t;

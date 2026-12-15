@@ -5,6 +5,9 @@ import {landmarks} from './frontier-atlas-model.mjs';
 const mark=(id)=>landmarks.find(a=>a.id===id);
 export const expeditions=[
  ...farExpeditions,
+ {id:'nacre-boat-passage',title:'Through the Inner Narrows',brief:'Take the Nacre skiff from Salt Landing through the channel and moor at Glass Beach.',
+  goals:[{id:'nacre-narrows-crossed-by-skiff',name:'Cross the Nacre Narrows by skiff',hint:'Board on the Salt Landing deck with F. Follow the marked channel and moor at Glass Beach with F.',mark:mark('nacre-landing-west')}]},
+
  {id:'nacre-tide-ledger',title:'The Salt Market Ledger',brief:'Follow Nacre’s coastal road through the canvas stalls and read the tide record.',
   goals:[{id:'nacre-salt-ledger-recorded',name:'Record the market tide ledger',hint:'Approach the brass ledger marker by the blue canopy on foot and press E.',mark:mark('nacre-salt-market-ledger')}]},
 

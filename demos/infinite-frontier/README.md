@@ -2609,3 +2609,11 @@ At Salt Landing and Glass Beach, curved copper standing seams, exposed ribs, and
 ```sh
 node demos/infinite-frontier/capture-nacre-copper-canopy-native.mjs LOCAL_REVIEW_URL OUTPUT_DIR
 ```
+
+## Nacre coast skiff
+
+Board at Salt Landing, steer the spritsail through the real depth channel, and stop at Glass Beach to moor. The expedition verifies movement through the narrows and records the landfall. Under straight full sail, the skiff uses bounded extra motion substeps on slow foreground frames. Turns and docking keep the normal conservative cap. The plotted eastern approach stays outside the jetty supports before turning toward the slip.
+
+```sh
+node demos/infinite-frontier/capture-nacre-coast-skiff-native.mjs LOCAL_REVIEW_URL OUTPUT_DIR
+```

@@ -39,14 +39,25 @@ export const hullAdmissible=(x,z,yaw,surface)=>{
  const q=toQuay(x,z);
  return (q.u>4.03||q.u<-3.80||q.v<-10||q.v>31);
 };
+// Below the normal visual frame cap, a foreground skiff already under
+// straight full sail can catch up moderately. Tight steering, starting,
+// docking, neutral and background ticks keep the conservative cap.
+export function skiffFrameBudget(elapsed,visible,input,speed){
+ const dt=Number.isFinite(elapsed)?Math.max(0,elapsed):0;
+ const steady=visible&&input.fast&&input.forward&&!input.back&&!input.left&&!input.right&&speed>=11;
+ return Math.min(dt,steady?.44:.22);
+}
 export const waterLift=(x,z,t)=>Math.sin(x*.031+z*.049-t*1.34)*.072+Math.sin(x*.137-z*.054+t*.89)*.038;
 export function skiffStep(s,p,time,surface,t,landingAllows=()=>true){
+ return skiffStepUsingHull(s,p,time,t,(x,z,b)=>hullAdmissible(x,z,b,surface)&&landingAllows(x,z,b));
+}
+export function skiffStepUsingHull(s,p,time,t,clear){
  const dt=clip(time,0,.065),steer=+p.right- +p.left,power=+p.forward- +p.back,target=power<0?-6.4:power*(p.fast?23:12.5);
  let speed=s.vesselSpeed+(target-s.vesselSpeed)*Math.min(1,dt*(power?1.2:2.15));
  let bearing=s.bearing+steer*dt*(.64+Math.min(Math.abs(speed)/10,1)*.37)*(speed<-.7?-1:1);
- if(!hullAdmissible(s.x,s.z,bearing,surface)||!landingAllows(s.x,s.z,bearing))bearing=s.bearing;
+ if(!clear(s.x,s.z,bearing))bearing=s.bearing;
  let x=s.x+Math.sin(bearing)*speed*dt,z=s.z+Math.cos(bearing)*speed*dt;
- if(!hullAdmissible(x,z,bearing,surface)||!landingAllows(x,z,bearing)){x=s.x;z=s.z;speed=0;}
+ if(!clear(x,z,bearing)){x=s.x;z=s.z;speed=0;}
  const yaw=s.yaw+(bearing-s.bearing);
  return {...s,x,z,bearing,yaw,y:WATER+waterLift(x,z,t),vesselSpeed:speed,vy:0,vesselRudder:steer};
 }
