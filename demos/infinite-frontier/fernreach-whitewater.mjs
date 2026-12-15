@@ -44,6 +44,40 @@ export function buildFernreachWhitewater(){
   }
  `});
  const w=new T.Mesh(g,m);w.name='Terrain-seated flowing stream and sill rapids';root.add(w);
- return {root,receipt:{sections:sectionCount,swathMetres:v1-v0,meshCount:1},
-  tick(t){m.uniforms.flowClock.value=t;},get flowClock(){return m.uniforms.flowClock.value;},dispose(){g.dispose();m.dispose();}};
+ // Airborne spray detaches at each stone sill. Intersecting tapered
+ // sheets give the falling water a real world-space veil at the foot.
+ const mistGeo=new T.PlaneGeometry(2,2), mistMat=new T.ShaderMaterial({
+  transparent:true,depthWrite:false,side:T.DoubleSide,
+  uniforms:{clock:{value:0}},
+  vertexShader:`
+    varying vec2 u;varying float phase;
+    void main(){u=uv;phase=instanceMatrix[3].z*.091+instanceMatrix[3].x*.16;
+      gl_Position=projectionMatrix*modelViewMatrix*instanceMatrix*vec4(position,1.);}
+  `,
+  fragmentShader:`
+    uniform float clock;varying vec2 u;varying float phase;
+    float h(vec2 p){vec3 a=fract(p.xyx*vec3(.1031,.1183,.0923));a+=dot(a,a.yzx+23.91);return fract((a.x+a.y)*a.z);}
+    float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);
+       return mix(mix(h(i),h(i+vec2(1.,0.)),f.x),mix(h(i+vec2(0.,1.)),h(i+vec2(1.)),f.x),f.y);}
+    void main(){
+     vec2 p=u*2.-1.;p.x-=.24*p.y+.08*sin(clock*.53+phase);
+     float mass=1.-smoothstep(.17,.98,length(p*vec2(.91,1.03)));
+     float q=n(vec2(p.x*3.6+phase,p.y*2.8-clock*.38));
+     float curl=q*.74+n(vec2(p.x*7.5+phase*1.4+clock*.14,p.y*6.1-clock*.47))*.26;
+     float edge=smoothstep(.15,.70,curl)*mass*(1.-smoothstep(.29,.98,p.y));
+     float a=edge*.28;
+     gl_FragColor=vec4(mix(vec3(.50,.60,.58),vec3(.79,.83,.77),curl),a);
+     #include <tonemapping_fragment>
+     #include <colorspace_fragment>
+    }`});
+ const mist=new T.InstancedMesh(mistGeo,mistMat,24),dummy=new T.Object3D();
+ for(const [i,t] of [-570,-1438].entries())for(let j=0;j<12;j++){
+  const f=j/11,v=t+24*f,u=fernValleyCentre(v)+Math.sin(j*2.22)*8.+7*f,p=fernSeat(u,v);
+  dummy.position.set(p.x-region.x,fernWaterElevation(v)+5.3+7.1*f,p.z-region.z);
+  dummy.rotation.set(-.12+Math.cos(j)*.07,j*1.93,.18*Math.cos(j*1.64));
+  dummy.scale.set(8+6.2*f,5.4+5.8*f,1);dummy.updateMatrix();mist.setMatrixAt(i*12+j,dummy.matrix);
+ }
+ mist.computeBoundingSphere();mist.renderOrder=3;mist.name='Spray plumes drifting below the two Fernreach drops';root.add(mist);
+ return {root,receipt:{sections:sectionCount,swathMetres:v1-v0,meshCount:1,spraySources:2,sprayLayers:24},
+  tick(t){m.uniforms.flowClock.value=t;mistMat.uniforms.clock.value=t;},get flowClock(){return m.uniforms.flowClock.value;},dispose(){g.dispose();m.dispose();mist.dispose();mistGeo.dispose();mistMat.dispose();}};
 }

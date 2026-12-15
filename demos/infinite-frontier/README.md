@@ -1493,3 +1493,11 @@ Trees use separate drooping leaf fans instead of stacked cones. There are still 
 ```sh
 node demos/infinite-frontier/capture-fernreach-boughs.mjs LOCAL_REVIEW_URL OUTPUT_DIR
 ```
+
+## Spray Pools
+
+Local mist sheets intersect at the foot of each waterfall. The mist rides the water animation clock and leaves the native riverbank crossing clear.
+
+```sh
+node demos/infinite-frontier/capture-fernreach-spray.mjs LOCAL_REVIEW_URL OUTPUT_DIR
+```
