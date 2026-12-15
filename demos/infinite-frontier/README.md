@@ -2473,3 +2473,11 @@ Low, independently moving haze follows the bend of the river and fades as the pl
 ```sh
 node demos/infinite-frontier/capture-morrowpine-low-mist-native.mjs LOCAL_REVIEW_URL OUTPUT_DIR
 ```
+
+## Riverbank materials
+
+Clusters of weathered slate and tapered fallen cedar are grounded on the sampled near terrain, with the bridge and shelf trail kept clear.
+
+```sh
+node demos/infinite-frontier/capture-morrowpine-bank-materials-native.mjs LOCAL_REVIEW_URL OUTPUT_DIR
+```

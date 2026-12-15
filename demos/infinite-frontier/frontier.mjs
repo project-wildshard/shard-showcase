@@ -1979,8 +1979,8 @@ if(!legacyWeather){
 }
 updateHorizon();updateWaterMirror();renderer.render(scene,camera);
 window.frontierState=()=>({morrowMist:morrowMist?.state()??null,morrowFalls:morrowFalls?{...morrowFalls.receipt,...morrowFalls.state()}:null,morrowFernFloor:[...tiles.values()].reduce((t,v)=>{
- const a=v.morrowFerns;if(a){t.ferns+=a.ferns;t.pinnae+=a.pinnae;t.grass+=a.grass;}return t;
- },{ferns:0,pinnae:0,grass:0}),morrowBridge:morrowBridge?{...morrowBridge.receipt,...morrowSpanLocal(state.x,state.z)}:null,morrowPines:[...tiles.values()].reduce((t,v)=>{
+ const a=v.morrowFerns;if(a){t.ferns+=a.ferns;t.pinnae+=a.pinnae;t.grass+=a.grass;t.stones+=a.stones;t.deadwood+=a.deadwood;}return t;
+ },{ferns:0,pinnae:0,grass:0,stones:0,deadwood:0}),morrowBridge:morrowBridge?{...morrowBridge.receipt,...morrowSpanLocal(state.x,state.z)}:null,morrowPines:[...tiles.values()].reduce((t,v)=>{
  const p=v.morrowPines;if(p){t.adults+=p.adults;t.young+=p.young;t.sprays+=p.sprays;}return t;
  },{adults:0,young:0,sprays:0}),nacreGannets:nacreGannets?{...nacreGannets.receipt,...nacreGannets.state()}:null,cameraRig:{fov:camera.fov,aspect:camera.aspect},nacreShingle:[...tiles.values()].reduce((t,a)=>{
  const q=a.nacreShingle;if(q){t.flake+=q.flake;t.grass+=q.grass;}return t;
