@@ -3105,3 +3105,11 @@ An original hand-laid crystal seal and woven banners now connect the upper gate 
 ```sh
 node demos/infinite-frontier/capture-frostglass-port-sigil-native.mjs LOCAL_REVIEW_URL OUTPUT_DIR
 ```
+
+### Frostglass: roofs below the harbor gate
+
+Seven separate roofs follow the existing hillside levels, with three profiles, recessed windows and grounded stone foundations. They flank rather than block the downhill view or the existing native pedestrian route.
+
+```sh
+node demos/infinite-frontier/capture-frostglass-coldwater-hillside-native.mjs LOCAL_REVIEW_URL OUTPUT_DIR
+```
