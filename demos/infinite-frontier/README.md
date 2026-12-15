@@ -3001,3 +3001,11 @@ Physical-scale flakes and fissures tint the trail and neighbouring shale, with f
 ```sh
 node demos/infinite-frontier/capture-thunderglass-ground-detail-native.mjs LOCAL_REVIEW_URL OUTPUT_DIR
 ```
+
+### Frostglass: twin quays
+
+Coldwater and Needle Island now have walkable timber landings with pile supports, rails and graded shore connections. The first quay is a physical continuation of the Coldwater trail above the connected inlet; the Atlas identifies both approaches.
+
+```sh
+node demos/infinite-frontier/capture-frostglass-twin-quays-native.mjs LOCAL_REVIEW_URL OUTPUT_DIR
+```

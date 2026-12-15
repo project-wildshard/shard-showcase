@@ -1,4 +1,4 @@
-import {FROSTGLASS_MARK,COLDWATER_MARK} from './frostglass-inlet-field.mjs';
+import {FROSTGLASS_MARK,COLDWATER_MARK,FROST_QUAYS} from './frostglass-inlet-field.mjs';
 import {THUNDER_MARK,BLUE_FAULT_MARK,BLUE_SPAN_MARK,THUNDER_LOOKOUT_MARK} from './thunderglass-basin-field.mjs';
 import {GYPSUM_CROWNS_MARK} from './emberbraid-fan-field.mjs';
 import {RUSTSPAN} from './emberbraid-rustspan-field.mjs';
@@ -73,7 +73,7 @@ export const continentalLandmarks=[
 ];
 export const landmarks=[
  ...continentalLandmarks,
- BLUE_FAULT_MARK, BLUE_SPAN_MARK, THUNDER_LOOKOUT_MARK, COLDWATER_MARK,
+ BLUE_FAULT_MARK, BLUE_SPAN_MARK, THUNDER_LOOKOUT_MARK, COLDWATER_MARK, ...FROST_QUAYS,
  EMBER_FAN_JUNCTION, EMBER_SAFFRON_BAR, EMBER_REED_GATE, EMBER_STATION, RUSTSPAN, EMBER_QUARRY_PEAK,
  MORROW_MERE,
  MORROW_SPAN,

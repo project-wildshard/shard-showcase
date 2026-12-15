@@ -56,6 +56,39 @@ export function coldwaterStep(d){
 export const COLDWATER_MARK={id:'frostglass-coldwater-slip',name:'Frostglass · Coldwater Slip',...coldwaterStep(COLDWATER_METRES-13),tint:'#b0c7b3'};
 export const coldwaterEntry=()=>{const a=coldwaterStep(0),b=coldwaterStep(29);return {...a,yaw:Math.atan2(b.x-a.x,b.z-a.z),pitch:-.073};};
 
+export const FROST_QUAYS=[
+ {id:'frostglass-coldwater-quay',name:'Frostglass · Coldwater Quay',s:654,v:-679,dir:1,span:54,deck:9.35,footV:-683,tint:'#bee2df'},
+ {id:'frostglass-needle-quay',name:'Frostglass · Needle Quay',s:690,v:-62,dir:-1,span:52,deck:9.36,footV:-60,tint:'#95bcc1'}
+].map(q=>({...q,...frostglassSeat(q.s,q.v)}));
+export const frostQuaySeat=(i,u=0,w=0)=>frostglassSeat(FROST_QUAYS[i].s+w,FROST_QUAYS[i].v+u*FROST_QUAYS[i].dir);
+export const frostQuayNear=(x,z)=>FROST_QUAYS.some(q=>Math.hypot(x-q.x,z-q.z)<830);
+export const frostQuayEntry=()=>{const a=coldwaterStep(COLDWATER_METRES-49),b=coldwaterStep(COLDWATER_METRES-24);return {...a,yaw:Math.atan2(b.x-a.x,b.z-a.z),pitch:-.07};};
+export const frostQuayBend=(port,u)=>.94*Math.sin(u*.083+port*.62)*sm(3,15,u);
+// A wide splayed heel catches ordinary foot traffic off the shore path.
+export const frostQuayHalfWidth=(port,u)=>3.2+(port===0?2.45*(1-sm(11,24,u)):0);
+export const frostQuayDeck=(port,u)=>FROST_QUAYS[port].deck-.49*sm(9.8,48.4,u);
+export function frostQuayLocal(i,x,z){const p=frostglassLocal(x,z),q=FROST_QUAYS[i],u=(p.v-q.v)*q.dir;return {u,w:p.s-q.s-frostQuayBend(i,u)};}
+export function frostQuayFloor(x,z,prior,current){
+ if(!frostQuayNear(x,z))return prior;
+ for(let i=0;i<FROST_QUAYS.length;i++){
+  const a=frostQuayLocal(i,x,z),deck=frostQuayDeck(i,a.u);
+  if(a.u> -3.2&&a.u<FROST_QUAYS[i].span&&Math.abs(a.w)<frostQuayHalfWidth(i,a.u)&&current>=deck-1.1)return Math.max(prior,deck);
+ }
+ return prior;
+}
+export function frostQuayClear(state,x,z){
+ if(!frostQuayNear(x,z))return true;
+ for(let i=0;i<FROST_QUAYS.length;i++){
+  const a=frostQuayLocal(i,state.x,state.z),b=frostQuayLocal(i,x,z),de=frostQuayDeck(i,a.u);
+  if(a.u>1.8&&a.u<FROST_QUAYS[i].span-.5&&Math.abs(a.w)<frostQuayHalfWidth(i,a.u)+.38&&state.y>=de-.28&&state.y<de+1.28){
+   if(b.u>2.1&&b.u<FROST_QUAYS[i].span+.1&&Math.abs(b.w)>frostQuayHalfWidth(i,b.u)-.19)return false;
+   if(b.u>=FROST_QUAYS[i].span)return false;
+  }
+ }
+ return true;
+}
+
+
 export const FROSTGLASS_MARK={id:'frostglass-inlet',name:'Frostglass Inlet',...frostShoreSeat(-430),major:true,tint:'#8eb6bd'};
 export const frostglassWalkEntry=()=>{const a=frostShoreSeat(-820),b=frostShoreSeat(-768);return {...a,yaw:Math.atan2(b.x-a.x,b.z-a.z),pitch:-.06};};
 export const FROST_STACKS=[
@@ -99,5 +132,9 @@ export function frostglassHeight(x,z,bed,N){
   const ribbon=(1-sm(13.5,44.8,slip.d));
   land=mix(land,slip.y,ribbon);
  }
+ // Needle Quay meets an actual low, dry arrival platform on the island.
+ const landing=FROST_QUAYS[1],u=s-landing.s,w=v-landing.v;
+ const center=(1-sm(3.5,38,Math.abs(u)))*sm(-7.6,.3,w)*(1-sm(22,61,w));
+ land=mix(land,9.41+.53*sm(7.5,25,w),center);
  return mix(bed,land,edge);
 }
