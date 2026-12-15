@@ -1,3 +1,4 @@
+import {NACRE_HARP_MARK} from './nacre-sound-field.mjs';
 import {NACRE_NARROWS_CHANNEL} from './nacre-coast-skiff-route.mjs';
 import {landingJetties} from './nacre-landing-jetty-field.mjs';
 import {NACRE_SALT_MARKET,NACRE_MARKET_LEDGER} from './nacre-salt-market-field.mjs';
@@ -50,6 +51,7 @@ export const CONTINENTAL_ATLAS_SPAN=1440000;
 export const continentalLandmarks=[
  MORROW_PASS,
  NACRE_VISTA,
+ NACRE_HARP_MARK,
  VEIL_WEST,
  KESTREL_LANDMARK,
  OPAL_LANDMARK,

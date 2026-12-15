@@ -1,3 +1,4 @@
+import {nacreHarpShoal,NACRE_HARP} from './nacre-outer-harp-field.mjs';
 export const NACRE={x:471260,z:-25960,yaw:-.57};
 const {x:X,z:Z,yaw}=NACRE,C=Math.cos(yaw),S=Math.sin(yaw);
 export const smoothNacre=(a,b,t)=>{const u=Math.max(0,Math.min(1,(t-a)/(b-a)));return u*u*(3-2*u);};
@@ -71,6 +72,7 @@ export function nacreHeight(x,z,orig,N){
     height=-16+27*toe+archRock+31*mat*topline;
   h=Math.max(h,height);
  }
+ h=nacreHarpShoal(s,v,h);
  const dw=Math.abs(v-nacreWalk(s)),road=25+3.8*Math.sin(s*.00136)+2.01*Math.sin(s*.00381-.44);
  const path=(1-sm(4.5,27,dw))*sm(-4120,-3510,s)*(1-sm(3320,4130,s));
  h+=(road-h)*path;
@@ -82,6 +84,7 @@ export function nacreHeight(x,z,orig,N){
  }
  return orig+(h-orig)*strength;
 }
+export const NACRE_HARP_MARK={id:'nacre-outer-harp',name:'Nacre · Outer Harp Arch',...nacreSeat(NACRE_HARP.s,NACRE_HARP.v),tint:'#a59568'};
 export const NACRE_VISTA={id:'nacre-sound',name:'Nacre Sound',...nacreSeat(-1580,nacreWalk(-1580)),major:true,tint:'#639b92'};
 export const NACRE_HEAD={id:'nacre-pearl-head',name:'Nacre · Pearl Head',...nacreSeat(-184,nacreWalk(-184))};
 export function nacreEntry(){

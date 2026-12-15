@@ -2665,3 +2665,11 @@ Leave the near bridgehead at Rainsong, cross on foot, find the Fallbank shelf, f
 ```sh
 node demos/infinite-frontier/capture-morrowpine-watershed-journey-native.mjs LOCAL_REVIEW_URL OUTPUT_DIR
 ```
+
+### Nacre: Outer Harp sea arch
+
+A broad weather-cut arch and five stacks mark the outer side of the Sound, visible from the Shell Islet hillside. Rock feet have real shoal footprints and clear water stays open under the span. The Inner Narrows route is unchanged.
+
+```sh
+node demos/infinite-frontier/capture-nacre-outer-harp-native.mjs LOCAL_REVIEW_URL OUTPUT_DIR
+```
