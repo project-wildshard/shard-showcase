@@ -2001,3 +2001,11 @@ The wading banks darken along the actual Stonebrook curve, while narrow gravel b
 ```sh
 node demos/infinite-frontier/capture-cloudroot-ground-look.mjs LOCAL_REVIEW_URL OUTPUT_DIR
 ```
+
+## The Folded Falls rock cut
+
+Both waterfall lips meet the valley through asymmetric schist walls. Stream foam breaks up along the cut, and local spray billows rise from the fall toes. The spray is culled away from the walkable approach.
+
+```sh
+node demos/infinite-frontier/capture-cloudroot-fallstone.mjs LOCAL_REVIEW_URL OUTPUT_DIR
+```

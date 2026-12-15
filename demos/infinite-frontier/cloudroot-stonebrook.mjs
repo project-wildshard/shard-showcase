@@ -31,9 +31,10 @@ export function buildCloudStonebrook(){
    float flash=pow(current*ripple,5.)*(.24+.33*sin(brookUV.x*3.14159));
    vec3 deep=mix(vec3(.057,.154,.138),vec3(.155,.291,.245),current*.49);
    float fallStrand=pow(.5+.5*sin(97.5*brookUV.x+2.12*sin(brookUV.y*.11+brookClock*3.9)),2.2);
+   float breakup=.55+.45*sin(brookUV.x*34.5+brookClock*3.2+brookUV.y*.58)*sin(brookUV.x*28.91-brookUV.y*1.05+brookClock*6.2);
    float lace=.5+.5*sin(brookUV.y*.73+brookClock*18.5+2.8*sin(brookUV.x*31.3+brookUV.y*.09));
-   float white=smoothstep(.07,.79,cloudWhitewater)*(.44+.42*fallStrand+.14*lace)*(1.-bank*.7);
-   diffuseColor.rgb=mix(mix(deep,vec3(.23,.233,.119),bank*.57)+flash*vec3(.37,.46,.41),vec3(.67,.84,.79),white);
+   float white=smoothstep(.07,.79,cloudWhitewater)*(.26+.29*fallStrand+.28*lace+.24*breakup)*(1.-bank*.7);
+   diffuseColor.rgb=mix(mix(deep,vec3(.23,.233,.119),bank*.57)+flash*vec3(.37,.46,.41),vec3(.70,.80,.77),white);
   `);
  };
  let triangles=0,whitewater=0;const cols=6,batches=[];
