@@ -1,3 +1,4 @@
+import {finishArcMasonry} from './arc-worked-stone.mjs';
 import * as T from 'three';
 import {crownTrailAt,crownTrailLength,nearestCrownTrail} from './arc-crown-rim-trail.mjs';
 import {groundAtWalk,hash} from './world.mjs';
@@ -16,12 +17,30 @@ export function buildCrownRimTrail(){
    const p=crownTrailAt(at);return{x:p.x+s*p.uz,z:p.z-s*p.ux};
   };
   let stone=0,cairns=0;
-  for(let m=from;m<to;m+=1.22){
-   const k=Math.round(m*10),end=Math.min(m+1.205,to),bias=.37*Math.sin(m*.077);
-   for(let j=0;j<4;j++){
-    const l=(j-2)*1.19+bias,r=l+1.15-.091*hash(k,j,550873),lift=.055;
-    const a=point(edge(m,l),lift),b=point(edge(m,r),lift),c=point(edge(end,r),lift),d=point(edge(end,l),lift);
-    quad(a,b,c,d,tone(k+j,j%3===1?1:0));stone++;
+  const drift=m=>.28*Math.sin(m*.074)+.23*Math.sin(m*.0255+1.1);
+  const half=m=>1.72+.22*Math.sin(m*.021+.9)+.15*Math.sin(m*.083);
+  // A continuous dirt cut sits behind the broken edges. The exact
+  // surveyed centre line and elevation do not move when the path frays.
+  for(let m=from;m<to;m+=4.65){
+   const end=Math.min(m+4.65,to),dr=drift(m),ed=drift(end),g=half(m),h=half(end);
+   for(const side of [-1,1]){
+    const low=.017,a=point(edge(m,dr+g*side*.58),low),b=point(edge(m,dr+g*side*1.25),low);
+    const c=point(edge(end,ed+h*side*1.25),low),d=point(edge(end,ed+h*side*.58),low);
+    quad(a,b,c,d,tone(Math.round(m),side===1?0:5).lerp(tones[2],.34));
+   }
+  }
+  for(let j=0;j<4;j++){
+   let i=0;
+   for(let m=from+j*.171;m<to;){
+    const k=Math.round(m*10)+j*871,dr=drift(m),piece=.64+.85*hash(k,3,550874),g=half(m)*.49;
+    const end=Math.min(m+piece-.081,to),ed=drift(end),h=half(end)*.49;
+    const cut=(u,o)=>.17*(hash(k,u,550876)-.5)+o;
+    const a=point(edge(m+piece*.09,dr+cut(1,(j-2)*g)),.043);
+    const b=point(edge(m,dr+cut(2,(j-1)*g)-.035),.047);
+    const c=point(edge(end-piece*.067,ed+cut(3,(j-1)*h)-.035),.045);
+    const d=point(edge(end,ed+cut(4,(j-2)*h)),.041);
+    const col=tone(k+j,i%17===0?3:i%7===0?2:i%4===0?1:0);
+    quad(a,b,c,d,col);stone++;m+=piece;i++;
    }
   }
   for(let m=from+11;m<to;m+=26){
@@ -38,7 +57,7 @@ export function buildCrownRimTrail(){
   const geo=new T.BufferGeometry().setAttribute('position',new T.Float32BufferAttribute(positions,3)).setAttribute('color',new T.Float32BufferAttribute(colors,3)).setIndex(indices);
   geo.computeVertexNormals();geo.computeBoundingSphere();batches.push({from,to,geo,stone,cairns});
  }
- const mat=new T.MeshStandardMaterial({vertexColors:true,side:T.DoubleSide,roughness:.91});
+ const mat=finishArcMasonry(new T.MeshStandardMaterial({vertexColors:true,side:T.DoubleSide,roughness:.91}),{patina:.08,weather:.71});
  for(const b of batches){b.mesh=new T.Mesh(b.geo,mat);b.mesh.receiveShadow=true;root.add(b.mesh);}
  return {root,receipt:{rimTrailMetres:crownTrailLength,rimTrailSetts:batches.reduce((s,b)=>s+b.stone,0),rimTrailCairns:batches.reduce((s,b)=>s+b.cairns,0)},
   tick(x,z){const p=nearestCrownTrail(x,z);for(const b of batches)b.mesh.visible=p.distance<400&&p.metre>=b.from-430&&p.metre<=b.to+430;},

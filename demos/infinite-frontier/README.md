@@ -1825,3 +1825,11 @@ The Atlas now marks a high foothold on the north side of the broken volcano. Thi
 ```sh
 node demos/infinite-frontier/capture-native-local-w879.mjs LOCAL_REVIEW_URL OUTPUT_DIR
 ```
+
+## Worn Crown trail
+
+The mapped survey trail retains its real grade, but its four lanes use chipped and staggered blocks, changing margins, dirt cuts, and weathered stone rather than a regular square grid.
+
+```sh
+node demos/infinite-frontier/capture-native-local-w880.mjs LOCAL_REVIEW_URL OUTPUT_DIR
+```
