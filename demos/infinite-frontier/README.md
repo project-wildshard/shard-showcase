@@ -2265,3 +2265,11 @@ Rooted near-field blades and amber seed heads break up the chalk along all seven
 ```sh
 node demos/infinite-frontier/capture-opal-reedbeds.mjs LOCAL_REVIEW_URL OUTPUT_DIR
 ```
+
+## A working pier
+
+Two windcloth awnings shade hand-woven baskets, rolled tether lines and hanging brass lanterns. Gear sits to the sides, keeping the central approach to the punt clear. Build is procedural and the native review walks the existing deck over the lake.
+
+```sh
+node demos/infinite-frontier/capture-opal-pier-cargo.mjs LOCAL_REVIEW_URL OUTPUT_DIR
+```

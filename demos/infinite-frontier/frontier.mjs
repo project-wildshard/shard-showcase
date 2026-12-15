@@ -1791,6 +1791,7 @@ function frame(now){
  hearth.hidden=!active||flying||!nearFire()||discovered;
  water.material.uniforms.swimWake.value=swimming&&!opalWaterAt(state.x,state.z)?Math.min(1,.19+stepSpeed*.17):0;
  if(swimming)water.material.uniforms.swimmer.value.set(state.x,state.z,Math.sin(state.yaw),Math.cos(state.yaw));
+ if(opalPier)opalPier.update(t);
  if(opalReedBeds)opalReedBeds.tick(t,state.x,state.z,airSurvey);
  if(opalIbises)opalIbises.tick(t,state.x,state.z,active&&!flying&&!aboard&&!swimming);
  if(opalCypress)opalCypress.tick(t,state.x,state.z,airSurvey);
