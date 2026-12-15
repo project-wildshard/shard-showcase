@@ -2121,3 +2121,11 @@ The natural curves are lined with rooted, damp-to-dry calcite bands derived from
 ```sh
 node demos/infinite-frontier/capture-opal-sinter-verges.mjs LOCAL_REVIEW_URL OUTPUT_DIR
 ```
+
+## Seven-rim trail
+
+Between the first and last Opal pools, a marked footpath follows dry ground rather than crossing the separate high water planes. Twenty-nine cairns stand on real terrain, and the upper white rim is marked on the Atlas. The native check verifies the middle approach; the total distance is sampled terrain length.
+
+```sh
+node demos/infinite-frontier/capture-opal-rim-path.mjs LOCAL_REVIEW_URL OUTPUT_DIR
+```

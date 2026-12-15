@@ -1,3 +1,4 @@
+import {OPAL_RIM_MARK} from './opal-west-rim.mjs';
 import {OPAL_LANDMARK} from './opal-terraces.mjs';
 import {KESTREL_EAST_GATE} from './kestrel-road-field.mjs';
 import {KESTREL_WAYSTONE} from './kestrel-waystone.mjs';
@@ -44,6 +45,7 @@ export const landmarks=[
  KESTREL_RIM,
  KESTREL_WAYSTONE,
  KESTREL_EAST_GATE,
+ OPAL_RIM_MARK,
  ...arcRoadLandmarks,
  sillMapPin,
  crownLandmark,
