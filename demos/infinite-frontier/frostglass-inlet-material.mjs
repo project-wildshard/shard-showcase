@@ -124,11 +124,30 @@ export function coatFrostglass(material){
        gravel*=1.-.22*smoothstep(.63,.91,seam)*smoothstep(.42,.70,backscatter);
        rock=mix(rock,gravel,foothill*(1.-slope*.32)*.93);
       }
+      // Ferry-facing land: differentiate the horizontal storm wrack line,
+      // salt-scoured shale, and green drainage seams between stone aprons.
+      float waterfront=(smoothstep(247.,340.,m.x)*(1.-smoothstep(759.,897.,m.x)))*
+       smoothstep(-836.,-778.,m.y)*(1.-smoothstep(-566.,-518.,m.y))*
+       smoothstep(8.5,9.1,y)*(1.-smoothstep(29.5,42.,y));
+      if(waterfront>.003){
+       vec2 wv=vec2(m.x*.071+m.y*.029,m.y*.092-m.x*.036);
+       float ribbons=fBm(wv+vec2(19.8,51.));
+       float seep=fBm(vec2(.039*m.x-.018*m.y,.018*m.y-.030*y)+vec2(4.7,83.4));
+       float wash=1.-smoothstep(9.7,15.1,y);
+       float breakwater=smoothstep(.28,.83,.55*ribbons+.45*rough);
+       float thinWrack=exp(-pow((y-(12.2+1.9*rough))/.83,2.))*(.41+.59*ribbons);
+       vec3 silt=mix(vec3(.118,.163,.149),vec3(.329,.306,.231),breakwater*.73+.21*grit);
+       silt=mix(silt,vec3(.073,.136,.125)*(.81+.26*ribbons),wash*.73);
+       vec3 saltmoss=mix(vec3(.112,.206,.118),vec3(.264,.319,.153),.61*ribbons+.24*rough);
+       silt=mix(silt,saltmoss,smoothstep(.39,.69,seep)*(1.-slope*.46)*(1.-wash*.89)*.85);
+       silt=mix(silt,vec3(.339,.275,.189),thinWrack*.53);
+       rock=mix(rock,silt,waterfront*.89);
+      }
       diffuseColor.rgb=mix(diffuseColor.rgb,rock,fade*.99);
       roughnessFactor=mix(roughnessFactor,.92-.21*wet,fade);
      }
     }
    }`);
  };
- material.customProgramCacheKey=()=>cache()+':frostglass-wet-slate-cold-slip-broken-cliff-stacks-shingle-bank-needle-shale-cathedral-ridge-foothill-cover';
+ material.customProgramCacheKey=()=>cache()+':frostglass-wet-slate-cold-slip-broken-cliff-stacks-shingle-bank-needle-shale-cathedral-ridge-foothill-cover-tide-coast';
 }

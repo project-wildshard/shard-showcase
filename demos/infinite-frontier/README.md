@@ -3425,3 +3425,11 @@ Use `?frost-light=last-light` to compare warmer oblique key light, softer filled
 ```sh
 node demos/infinite-frontier/capture-frostglass-lower-harbor-last-light-native.mjs LOCAL_REVIEW_URL OUTPUT_DIR
 ```
+
+### Frostglass: the tide line below the seawalls
+
+Local depth samples guide the foam over the harbor shelves. Dark damp shale, mossy drainage seams and a salt wrack line break up the bare ground beneath the terraces. Offshore waves and skiff navigation are unchanged.
+
+```sh
+node demos/infinite-frontier/capture-frostglass-harbor-tide-rims-native.mjs LOCAL_REVIEW_URL OUTPUT_DIR
+```
