@@ -23,3 +23,6 @@ codex"*.
   depend on which machine prints it.
 - First Codex read on the Mac mini: $2,141 at list since 11-25, Mossgate
   $1,187, the Showcase $591, Pine Hollow $164.
+- The MacBook saved its snapshot and Codex timeline the same day (to
+  12-15): with both timelines merged, the meter no machine explains
+  fell from 42-46% to 5%.
