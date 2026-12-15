@@ -2681,3 +2681,11 @@ Crown Rest sits beside the trail. The gradual wooden ramp leads under a layered 
 ```sh
 node demos/infinite-frontier/capture-morrowpine-ridge-rest-native.mjs LOCAL_REVIEW_URL OUTPUT_DIR
 ```
+
+### Longwater: reflected cliffs and woods
+
+On the bridge and low banks, High draws live terrain and tree reflections with a broken ripple mask confined to the river. Fast skips the extra render pass. Reflection rendering does not affect walking, swimming or trail heights.
+
+```sh
+node demos/infinite-frontier/capture-morrowpine-longwater-reflection-native.mjs LOCAL_REVIEW_URL OUTPUT_DIR
+```

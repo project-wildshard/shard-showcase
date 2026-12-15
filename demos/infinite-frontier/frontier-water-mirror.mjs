@@ -14,14 +14,14 @@ export function makeFrontierWaterMirror(scene,y){
  const turn=mesh.onBeforeRender.bind(mesh),stamp=new T.Vector3(),face=new T.Quaternion();
  let updated=-Infinity,n=0,on=false,failed=false;
  return {project,texture:mesh.getRenderTarget().texture,
-  refresh(renderer,scene,camera,water,time,wanted){
+  refresh(renderer,scene,camera,water,time,wanted,spacing=.205){
    if(failed||!wanted){
     on=false;return false;
    }
    if(camera.position.y<y+.66)return false;
-   const recently=time-updated<.205;
+   const recently=time-updated<spacing;
    const same=stamp.distanceToSquared(camera.position)<.0004&&1.-Math.abs(face.dot(camera.quaternion))<.00005;
-   if(on&&(recently||same&&time-updated<.75))return true;
+   if(on&&(recently||same&&time-updated<Math.max(.75,spacing*2.1)))return true;
    const hidden=water.visible;water.visible=false;
    try{
     camera.updateMatrixWorld();scene.updateMatrixWorld(true);

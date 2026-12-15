@@ -27,7 +27,7 @@ import {morrowSpanEntry,morrowSpanLocal} from './morrowpine-ropebridge-field.mjs
 import {buildMorrowBridge,morrowBridgeNear,morrowBridgeFloor,morrowBridgeClear} from './morrowpine-ropebridge.mjs';
 import {growMorrowCanopy,setMorrowCanopyWind} from './morrowpine-canopy.mjs';
 import {morrowZone,morrowEntry} from './morrowpine-basin-field.mjs';
-import {coatMorrowpine,morrowWaterColours} from './morrowpine-material.mjs';
+import {coatMorrowpine,morrowWaterColours,longwaterMirrorAt} from './morrowpine-material.mjs';
 import {buildNacreGannets,nacreGannetNear,nacreGannetEntry} from './nacre-gannets.mjs';
 import {growNacreShingle} from './nacre-shingle-banks.mjs';
 import {nacreLanternEntry,nacreLanternNear,nacreLanternCanUse,nacreLanternAllows} from './nacre-lantern-field.mjs';
@@ -397,10 +397,10 @@ function ground(cx,cz,n){
 let saltglassDepthRequested=false;
 const waterMirror=makeFrontierWaterMirror(scene,WATER);
 const water=new T.Mesh(new T.PlaneGeometry(TILE*13,TILE*13).rotateX(-Math.PI/2),new T.ShaderMaterial({
- uniforms:{clock:{value:0},origin:{value:offset},fogColor:{value:new T.Color('#98afba')},skyReflection:{value:new T.Color('#98afba')},modernSky:{value:0},coast:{value:0},soundings:{value:null},stillreedSoundings:{value:null},stillreedWet:{value:0},saltglassSoundings:{value:null},saltglassWet:{value:0},saltglassWake:{value:0},glassWater:{value:0},glassDepth:{value:null},gloam:{value:0},fen:{value:0},oasis:{value:0},oasisDepth:{value:null},mirrorMap:{value:waterMirror.texture},mirrorProject:{value:waterMirror.project},mirrorActive:{value:0},boatShell:{value:new T.Vector4()},boatSeaOffset:{value:0},boatWet:{value:0},swimmer:{value:new T.Vector4()},swimWake:{value:0},waterSun:{value:new T.Vector3(-.65,.5,-.4)}},
+ uniforms:{clock:{value:0},origin:{value:offset},fogColor:{value:new T.Color('#98afba')},skyReflection:{value:new T.Color('#98afba')},modernSky:{value:0},coast:{value:0},soundings:{value:null},stillreedSoundings:{value:null},stillreedWet:{value:0},saltglassSoundings:{value:null},saltglassWet:{value:0},saltglassWake:{value:0},glassWater:{value:0},glassDepth:{value:null},gloam:{value:0},fen:{value:0},oasis:{value:0},oasisDepth:{value:null},mirrorMap:{value:waterMirror.texture},mirrorProject:{value:waterMirror.project},mirrorActive:{value:0},longwaterMirror:{value:0},boatShell:{value:new T.Vector4()},boatSeaOffset:{value:0},boatWet:{value:0},swimmer:{value:new T.Vector4()},swimWake:{value:0},waterSun:{value:new T.Vector3(-.65,.5,-.4)}},
  vertexShader:`varying vec3 surf; void main(){vec4 q=modelMatrix*vec4(position,1.);surf=q.xyz;gl_Position=projectionMatrix*viewMatrix*q;}`,
  fragmentShader:`uniform float clock;uniform vec2 origin;uniform vec3 fogColor,skyReflection;uniform float coast,modernSky;uniform sampler2D soundings;uniform float gloam;uniform vec3 waterSun;uniform vec4 boatShell;uniform float boatSeaOffset,boatWet,fen,oasis;uniform sampler2D oasisDepth;
- uniform sampler2D mirrorMap;uniform mat4 mirrorProject;uniform float mirrorActive,swimWake;uniform vec4 swimmer;varying vec3 surf;
+ uniform sampler2D mirrorMap;uniform mat4 mirrorProject;uniform float mirrorActive,swimWake,longwaterMirror;uniform vec4 swimmer;varying vec3 surf;
  ${stillreedWaterVariables}
  ${saltglassWaterDecl}
  ${glassCoilWaterDecl}
@@ -473,6 +473,7 @@ const water=new T.Mesh(new T.PlaneGeometry(TILE*13,TILE*13).rotateX(-Math.PI/2),
  ${saltglassWaterHook}
  ${glassCoilWaterHook}
  ${nacreWaterColours}
+ float longwaterSurfaceMask=0.;
  ${morrowWaterColours}
  float d=distance(cameraPosition,surf);
  if(swimWake>.001){
@@ -491,7 +492,10 @@ const water=new T.Mesh(new T.PlaneGeometry(TILE*13,TILE*13).rotateX(-Math.PI/2),
   if(q.w>.01){
    vec2 uv=q.xy/q.w+vec2(.007*a+.003*c,.009*b+.004*a)/(1.+.003*d);
    float bounds=smoothstep(.020,.089,min(min(uv.x,uv.y),min(1.-uv.x,1.-uv.y)));
-   float waterLink=(1.-smoothstep(215.,907.,d))*bounds*(.32+.31*f+.17*stillreedWet*f);
+   float normalLink=(1.-smoothstep(215.,907.,d))*(.32+.31*f+.17*stillreedWet*f);
+   float longwaterLink=longwaterSurfaceMask*(1.-smoothstep(280.,1340.,d))*(.22+.62*f);
+   float waterLink=bounds*mix(normalLink,longwaterLink,longwaterMirror);
+   uv+=longwaterMirror*longwaterSurfaceMask*vec2(.003*cos(p.y*.064+clock*.93+b*.4),.0026*sin(p.x*.082-clock*.66+a*.6));
    vec3 landscape=texture2D(mirrorMap,clamp(uv,0.,1.)).rgb;
    rgb=mix(rgb,landscape*vec3(.84,.95,.93),waterLink*mirrorActive);
   }
@@ -2073,9 +2077,11 @@ function updateWaterMirror(){
  const inWetland=inCypressBasin(state.x,state.z)||stillreedReflector;
  const inBasin=brasswaterRadius(state.x,state.z)>.27||ochreFoldWeight(state.x,state.z)>.60;
  const quality=graphics.state();
+ const longwater=longwaterMirrorAt(state.x,state.z,state.y,WATER,swimming);
+ water.material.uniforms.longwaterMirror.value=+longwater;
  const wanted=locationOptions.get('mirror')!=='legacy'&&state.y>WATER+.66&&state.y<WATER+64&&
-  (inWetland||inBasin)&&(quality.mode==='high'||(quality.mode==='auto'&&quality.shadowSide>=768&&quality.pixelRatio>=.95))&&!flying;
- water.material.uniforms.mirrorActive.value=waterMirror.refresh(renderer,scene,camera,water,t,wanted)?1:0;
+  (inWetland||inBasin||longwater)&&(quality.mode==='high'||(quality.mode==='auto'&&quality.shadowSide>=768&&quality.pixelRatio>=.95))&&!flying;
+ water.material.uniforms.mirrorActive.value=waterMirror.refresh(renderer,scene,camera,water,t,wanted,longwater?.41:.205)?1:0;
 }
 function worldPlaceName(x,z){
  const p=glassCoilLocal(x,z);

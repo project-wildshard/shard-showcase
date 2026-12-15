@@ -1,4 +1,4 @@
-import {MORROW} from './morrowpine-basin-field.mjs';
+import {MORROW,morrowZone,morrowLocal,morrowChannel,morrowWetRadius} from './morrowpine-basin-field.mjs';
 const f=v=>v.toFixed(8),C=f(Math.cos(MORROW.yaw)),S=f(Math.sin(MORROW.yaw));
 const world=`vec2 delta=p.xz-vec2(${f(MORROW.x)},${f(MORROW.z)});
  vec2 q=vec2(dot(delta,vec2(${C},-${S})),dot(delta,vec2(${S},${C})));
@@ -7,12 +7,18 @@ const world=`vec2 delta=p.xz-vec2(${f(MORROW.x)},${f(MORROW.z)});
  float A=sin(q.x*.0011-.1),B=sin(q.x*.00343+.87),P0=q.x-790.,P1=q.x+2060.;
  float width=31.+16.*A*A+14.*B*B+57.*exp(-P0*P0/2700000.)+52.*exp(-P1*P1/340000.);
  float zone=(1.-smoothstep(4150.,5800.,abs(q.x)))*(1.-smoothstep(1990.,3990.,shore));`;
+export function longwaterMirrorAt(x,z,y,waterLevel,swimming=false){
+ if(swimming||y<=waterLevel+.66||y>=waterLevel+26||morrowZone(x,z)<=.64)return false;
+ const q=morrowLocal(x,z);
+ return Math.abs(q.v-morrowChannel(q.s))-morrowWetRadius(q.s)<117;
+}
 export const morrowWaterColours=`{
  vec3 basinPoint=vec3(p.x,0.,p.y);
  ${world.replace("p.xz","basinPoint.xz")}
  if(zone>.001){
   float depth=1.-smoothstep(.11,1.01,shore/max(1.,width));
   float bank=shore-width;
+  longwaterSurfaceMask=zone*(1.-smoothstep(1.8,12.5,bank));
   vec2 drift=vec2(q.x*.42-clock*.62,q.y*.91);
   float uw=drift.x+drift.y*.32+2.17*sin(q.y*.142+q.x*.037-clock*.21);
   float vw=drift.y-drift.x*.59+1.63*sin(q.x*.073-q.y*.071+clock*.34);
