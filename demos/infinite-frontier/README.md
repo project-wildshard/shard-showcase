@@ -3337,3 +3337,11 @@ A covered timber gallery ties the two rooflines together overhead. Sheltered lan
 ```sh
 node demos/infinite-frontier/capture-frostglass-lower-harbor-gallery-native.mjs LOCAL_REVIEW_URL OUTPUT_DIR
 ```
+
+### Frostglass: shale strata and shore gravel behind Needle Wharf
+
+Break up the smooth rock shader with bedding, fractures and lichen. Keep the cliff face itself clear of pasted-on stones; small gravel bands are limited to stable lower ground beside the quay. The house access and climb corridor remain unchanged.
+
+```sh
+node demos/infinite-frontier/capture-frostglass-needle-shale-native.mjs LOCAL_REVIEW_URL OUTPUT_DIR
+```

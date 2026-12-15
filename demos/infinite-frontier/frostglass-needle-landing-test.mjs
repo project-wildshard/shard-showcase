@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import{buildNeedleLanding,needleLandingClear}from'./frostglass-needle-landing.mjs';
 import{frostQuaySeat}from'./frostglass-inlet-field.mjs';
 const o=buildNeedleLanding();
+assert(o.receipt.talusAtWaterline>=50&&o.receipt.talusOnSlope===0&&o.receipt.draws===4);
 assert(o.receipt.pierToCourtyard&&o.receipt.shoreHouses===2&&o.receipt.plankToStoneTiles>350&&o.receipt.gateSpan>8&&o.receipt.workingFronts&&o.receipt.baskets===12&&o.receipt.porchLights===2);
 assert(o.root.children.filter(m=>m.isMesh).every(m=>m.geometry.attributes.position.array.every(Number.isFinite)));
 o.root.updateMatrixWorld(true);

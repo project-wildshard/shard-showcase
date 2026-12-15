@@ -66,11 +66,31 @@ export function coatFrostglass(material){
        shingle=mix(shingle,moss,cluster*.76);
        rock=mix(rock,shingle,bank*.94);
       }
+      // Needle sits on slanting marine shale. Slope, dampness and
+      // small bedding breaks determine the map, not camera distance or tiles.
+      vec2 nd=m-vec2(686.,-39.);
+      float needle=(1.-smoothstep(.66,1.25,length(nd/vec2(128.,87.))))*smoothstep(8.9,12.7,y)*(1.-smoothstep(122.,157.,y));
+      if(needle>.002){
+       vec2 sk=vec2(m.x*.093+m.y*.082,y*.109+m.y*.071);
+       float puzzle=fBm(sk+17.1),oxide=fBm(sk*.38+vec2(51.3,9.4));
+       float slip=y*.62+m.x*.14+m.y*.30+(puzzle-.5)*3.;
+       float layer=mix(.5,.5+.5*cos(slip+.33*cos(slip*1.975)),1.-smoothstep(.24,1.64,fwidth(slip)));
+       float vertical=1.-abs(2.*fBm(vec2(m.x*.105+y*.062,m.y*.081-y*.012))-1.);
+       float micro=mix(.5,lsN(sk*16.+33.),1.-smoothstep(.12,1.13,f));
+       float angle=mix(.31,1.,slope),vein=smoothstep(.78,.96,layer)*smoothstep(.12,.62,puzzle);
+       vec3 shale=mix(vec3(.084,.104,.105),vec3(.333,.304,.265),.42*puzzle+.25*oxide+.22*layer);
+       shale=mix(shale,vec3(.415,.306,.192),vein*.62*angle);
+       shale*=1.-smoothstep(.55,.92,vertical)*.28*angle;
+       shale*=.84+.29*micro;
+       vec3 lichen=mix(vec3(.137,.183,.094),vec3(.281,.324,.149),oxide*.72+puzzle*.26);
+       shale=mix(shale,lichen,smoothstep(.48,.71,oxide*.46+puzzle*.51)*(1.-slope*.76)*.82);
+       rock=mix(rock,shale,needle*.94);
+      }
       diffuseColor.rgb=mix(diffuseColor.rgb,rock,fade*.99);
       roughnessFactor=mix(roughnessFactor,.92-.21*wet,fade);
      }
     }
    }`);
  };
- material.customProgramCacheKey=()=>cache()+':frostglass-wet-slate-cold-slip-broken-cliff-stacks-shingle-bank';
+ material.customProgramCacheKey=()=>cache()+':frostglass-wet-slate-cold-slip-broken-cliff-stacks-shingle-bank-needle-shale';
 }

@@ -1,4 +1,5 @@
 import * as T from 'three';
+import {buildNeedleTalus} from './frostglass-needle-talus.mjs';
 import {FROSTGLASS,FROST_QUAYS,frostQuaySeat,frostQuayLocal} from './frostglass-inlet-field.mjs';
 import {groundAtWalk} from './world.mjs';
 import {coatFrostglassMarketWood} from './frostglass-market-surfaces.mjs';
@@ -134,5 +135,6 @@ export function buildNeedleLanding(){
  const bg=new T.BoxGeometry(),bm=new T.MeshStandardMaterial({roughness:.8});coatFrostglassMarketWood(bm);
  bg.setAttribute('aMarketSurface',new T.InstancedBufferAttribute(Float32Array.from(parts,a=>a.k),1));
  const mesh=new T.InstancedMesh(bg,bm,parts.length);parts.forEach((a,i)=>{obj.position.copy(a.at);obj.scale.set(a.w,a.h,a.d);obj.quaternion.copy(a.rot);obj.updateMatrix();mesh.setMatrixAt(i,obj.matrix);mesh.setColorAt(i,a.c);});mesh.castShadow=true;mesh.receiveShadow=true;mesh.computeBoundingSphere();root.add(mesh);
- return {root,receipt:{pierToCourtyard:true,plankToStoneTiles:slabs,retainingBlocks:blocks,gateSpan:8.8,shoreHouses:2,workingFronts:true,baskets,porchLights:lamps.length,draws:3},dispose(){mesh.dispose();[...geos,ms,mr,bg,bm].forEach(v=>v.dispose());}};
+ const talus=buildNeedleTalus(datum,direction);root.add(talus.mesh);
+ return {root,receipt:{pierToCourtyard:true,plankToStoneTiles:slabs,retainingBlocks:blocks,gateSpan:8.8,shoreHouses:2,workingFronts:true,baskets,porchLights:lamps.length,talusAtWaterline:talus.foot,talusOnSlope:talus.high,draws:4},dispose(){talus.dispose();mesh.dispose();[...geos,ms,mr,bg,bm].forEach(v=>v.dispose());}};
 }
