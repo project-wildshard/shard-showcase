@@ -2513,3 +2513,11 @@ Cross-current ripples, a darker channel and broken shore wash replace flat basin
 ```sh
 node demos/infinite-frontier/capture-morrowpine-longwater-current-native.mjs LOCAL_REVIEW_URL OUTPUT_DIR
 ```
+
+## Pine canopy distance tiers
+
+The middle ring uses fewer visible branch tiers while preserving each rooted trunk, canopy envelope, and walk collision. Full needle geometry remains nearest the player.
+
+```sh
+node demos/infinite-frontier/capture-morrowpine-canopy-lod-native.mjs LOCAL_REVIEW_URL OUTPUT_DIR
+```
