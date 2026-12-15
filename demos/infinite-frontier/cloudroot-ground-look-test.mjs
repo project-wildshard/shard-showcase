@@ -1,0 +1,12 @@
+import assert from 'node:assert/strict';
+import {MeshStandardMaterial,ShaderLib} from 'three';
+import {coatFrontierLithology} from './frontier-lithology.mjs';
+import {coatCloudrootGround,cloudrootGroundRevision} from './cloudroot-ground-look.mjs';
+const material=new MeshStandardMaterial();
+coatFrontierLithology(material,{x:0,y:0});coatCloudrootGround(material);
+const s={uniforms:{},vertexShader:ShaderLib.standard.vertexShader,fragmentShader:ShaderLib.standard.fragmentShader};
+material.onBeforeCompile(s);
+assert(material.customProgramCacheKey().includes(cloudrootGroundRevision));
+assert(s.fragmentShader.includes('float stream=290.'));
+assert(s.fragmentShader.includes('dFdx(frontierDerivativePosition())')&&s.fragmentShader.includes('mix(diffuseColor.rgb,color,zone*.92)'));
+assert(s.vertexShader.includes('pFrontierFrame'));console.log(cloudrootGroundRevision);

@@ -1993,3 +1993,11 @@ A roughly 3.3 km terrain-backed path leads from the mill control to the lower fa
 ```sh
 node demos/infinite-frontier/capture-cloudroot-falls-road.mjs LOCAL_REVIEW_URL OUTPUT_DIR
 ```
+
+## The riverbed material
+
+The wading banks darken along the actual Stonebrook curve, while narrow gravel beds, mossy slopes and drier uneven grass replace the uniform ground tint. Samples are anchored to the terrain and use derivative attenuation at distance.
+
+```sh
+node demos/infinite-frontier/capture-cloudroot-ground-look.mjs LOCAL_REVIEW_URL OUTPUT_DIR
+```
