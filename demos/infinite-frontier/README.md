@@ -2017,3 +2017,11 @@ Beyond Cloudroot lies a continuous slate cleft with three physical gates, extend
 ```sh
 node demos/infinite-frontier/capture-kestrel-gates.mjs LOCAL_REVIEW_URL OUTPUT_DIR
 ```
+
+## Sailing east from Cloudroot
+
+Kestrel’s physical cut now has irregular cliff setbacks and an Atlas marker for the West Rim. The native travel review picks Kestrel Gates in the in-game Atlas, sails east through streamed terrain, descends onto the actual canyon floor, then resumes walking in one browser session. The rim has a separate comparison script; the native flight checkpoint is verified independently of that still-frame review.
+
+```sh
+node demos/infinite-frontier/capture-cloudroot-to-kestrel.mjs LOCAL_REVIEW_URL OUTPUT_DIR
+```

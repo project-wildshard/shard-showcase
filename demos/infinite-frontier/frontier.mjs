@@ -1,5 +1,5 @@
 import {coatKestrelStrata} from './kestrel-strata.mjs';
-import {isKestrelGates,kestrelArrival} from './kestrel-gates.mjs';
+import {isKestrelGates,kestrelArrival,kestrelRimSeat} from './kestrel-gates.mjs';
 import {buildCloudFallstone,cloudFallstoneNear} from './cloudroot-fallstone.mjs';
 import {coatCloudrootGround,cloudrootGroundRevision} from './cloudroot-ground-look.mjs';
 import {buildCloudFallsWay,cloudFallsWayNear,cloudFallsWaySeat} from './cloudroot-falls-way.mjs';
@@ -518,6 +518,7 @@ const expeditions={
  'cloudroot-bridge-riverside':mode==='cloudroot-bridge-riverside'?cloudBridgeRiversideSeat():null,
  'cloudroot-bridge':mode==='cloudroot-bridge'?cloudBridgeReviewSeat():null,
  'cloudroot-post-road':mode==='cloudroot-post-road'?cloudPostRoadSeat():null,
+ 'kestrel-west-rim':mode==='kestrel-west-rim'?kestrelRimSeat():null,
  'kestrel-gates':mode==='kestrel-gates'?kestrelArrival():null,
  'cloudroot-folded-falls':mode==='cloudroot-folded-falls'?cloudFallSeat():null,
  'cloudroot-falls-road':mode==='cloudroot-falls-road'?cloudFallsWaySeat():null,

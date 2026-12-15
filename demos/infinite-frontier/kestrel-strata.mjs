@@ -20,13 +20,16 @@ export function coatKestrelStrata(material){
       vec3 n=normalize(cross(dx,dy)+vec3(0.,1.e-12,0.));
       float slope=1.-smoothstep(.38,.91,abs(n.y));
       float screen=max(length(dx),length(dy));
-      float bedding=.5+.5*sin(p.y*.171+u.y*.091-u.x*.041+2.43*fBm(u*.019+3.));
+      float folds=lsN(u*.0059-78.);
+      float seam=sin(p.y*.119+u.y*.045-u.x*.024+5.51*fBm(u*.016+3.));
+      float lichen=fBm(u*.089+83.2);
+      float bedding=mix(.34+.36*folds,.5+.5*seam,.24+.28*lichen);
       float fractured=lsN(vec2(u.x*.11+p.y*.036,u.y*.051+p.y*.041));
       float contrast=1.-smoothstep(3.9,24.8,screen);
       float marks=lsN(vec2(u.x*.52-u.y*.32,p.y*.187+u.y*.14));
-      float mica=(.72+.28*bedding)*(.81+.30*fractured+.14*contrast*marks);
-      vec3 slate=mix(vec3(.068,.112,.13),vec3(.225,.259,.247),pow(bedding,.69)) * mica;
-      vec3 scrub=mix(vec3(.113,.136,.092),vec3(.262,.224,.140),lsN(u*.017+23.)*.71+fractured*.29);
+      float mica=(.84+.16*bedding)*(.82+.31*fractured+.15*contrast*marks);
+      vec3 slate=mix(vec3(.068,.112,.13),vec3(.225,.259,.247),smoothstep(.12,.85,bedding)) * mica;
+      vec3 scrub=mix(vec3(.113,.136,.092),vec3(.246,.205,.129),lsN(u*.017+23.)*.71+fractured*.29);
       float temper=smoothstep(155.,465.,p.y)*(1.-slope*.81);
       vec3 ridge=mix(slate,vec3(.37,.395,.375),temper*.47);
       float scree=smoothstep(.50,.89,fractured)*(.31+.69*slope);
@@ -38,5 +41,5 @@ export function coatKestrelStrata(material){
    }
   `);
  };
- material.customProgramCacheKey=()=>key()+':kestrel-pale-counterbeds-v1';
+ material.customProgramCacheKey=()=>key()+':kestrel-pale-counterbeds-v2';
 }

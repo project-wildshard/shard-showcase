@@ -1,4 +1,4 @@
-import {KESTREL_LANDMARK} from './kestrel-gates.mjs';
+import {KESTREL_LANDMARK,KESTREL_RIM} from './kestrel-gates.mjs';
 import {cloudBrookLandmark,cloudFallLandmark,cloudMillLandmark,cloudRootLandmark,cloudRootVistaLandmark} from './cloudroot-vale.mjs';
 import {crownSteamLandmark} from './arc-crown-steam-site.mjs';
 import {crownRimLookout} from './arc-crown-rim-trail.mjs';
@@ -37,6 +37,7 @@ export const continentalLandmarks=[
 ];
 export const landmarks=[
  ...continentalLandmarks,
+ KESTREL_RIM,
  ...arcRoadLandmarks,
  sillMapPin,
  crownLandmark,
