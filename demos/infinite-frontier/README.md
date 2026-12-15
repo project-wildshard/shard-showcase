@@ -2641,3 +2641,11 @@ Two different buoy silhouettes identify the Inner Narrows. The diamond on the ou
 ```sh
 node demos/infinite-frontier/capture-nacre-fairway-buoys-native.mjs LOCAL_REVIEW_URL OUTPUT_DIR
 ```
+
+### Salt Market: people who know the coast
+
+Six differently equipped people occupy the road and market. Three walk independently; all use the existing rig. Approach a local and press E for a route or landmark tip. The tide ledger keeps priority at the reading station.
+
+```sh
+node demos/infinite-frontier/capture-nacre-road-travellers-native.mjs LOCAL_REVIEW_URL OUTPUT_DIR
+```

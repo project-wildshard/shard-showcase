@@ -6,6 +6,8 @@
 <title>Wildshard • The Unwritten Frontier</title>
 <style>
 :root{color-scheme:dark;font:14px/1.48 system-ui,sans-serif}*{box-sizing:border-box}body{margin:0;overflow:hidden;background:#7c9fac;color:#fff7df}canvas{display:block;touch-action:none}#title{position:fixed;top:18px;left:18px;pointer-events:none;text-shadow:0 2px 12px #152d31b0}#title small{letter-spacing:.22em;color:#e7d3a4;text-transform:uppercase;font-weight:700}h1{margin:0;font:clamp(24px,5vw,49px)/1.09 Georgia,serif;letter-spacing:-.04em}#telemetry{font-size:12px;color:#f3ebda}#controls{position:fixed;bottom:16px;left:16px;display:flex;gap:6px;align-items:end}button{background:#1d2927d9;color:#f5efda;border:1px solid #b1b9a85c;border-radius:7px;padding:9px 13px;font:inherit;min-height:40px;touch-action:none}button:focus-visible{outline:2px solid #f6d292}.touch{display:none}#tip{position:fixed;bottom:22px;right:15px;text-shadow:0 2px 10px #1e302e;color:#fff5d9;font-size:12px}@media(pointer:coarse){.touch{display:inline-block}#controls{flex-wrap:wrap;max-width:93vw}#tip{display:none}}
+#market-speech{position:fixed;bottom:86px;left:50%;transform:translateX(-50%);max-width:min(550px,88vw);width:max-content;padding:10px 15px;background:#172b26e8;color:#f2e9d0;border:1px solid #9c8e635e;border-radius:8px;box-shadow:0 8px 34px #141f1c75;pointer-events:none;font:600 13px/1.35 system-ui}
+@media(pointer:coarse){#market-speech{bottom:116px}}
 #compass{position:fixed;top:18px;right:16px;background:#1d2927d9;border:1px solid #a68b587d;
  border-radius:8px;padding:9px 12px;font:600 12px system-ui;max-width:49vw}
 #frontier-atlas{max-width:min(1000px,94vw);width:94vw;max-height:92vh;
@@ -66,6 +68,7 @@
 <body>
 <section id="title"><small>Wildshard · Open-world prototype</small><h1>The Unwritten Frontier</h1><div id="telemetry">Loading the valley…</div><div id="waystation" role="status"></div></section>
 
+<div id="market-speech" role="status" aria-live="polite" hidden></div>
 <div id="compass" hidden></div><div id="expedition-hud" hidden aria-live="polite"></div>
 <dialog id="expeditions" aria-labelledby="expeditions-title"><header><h2 id="expeditions-title">Expeditions</h2><button id="close-expeditions" type="button">Close journal</button></header>
 <div id="expedition-list"></div><button id="clear-expeditions" type="button">Stop tracking</button></dialog>
