@@ -2289,3 +2289,11 @@ The Atlas marks a new outer-continent valley, well beyond Opal. A graded dry roa
 ```sh
 node demos/infinite-frontier/capture-veilbreak-iron-valley.mjs LOCAL_REVIEW_URL OUTPUT_DIR
 ```
+
+## The Rain Window
+
+The main valley path runs below the eroded sandstone span. Four striated buttresses frame it; the rock feet block passage but leave the road open. Look back from the north side to see the opening against the opposite slope.
+
+```sh
+node demos/infinite-frontier/capture-veilbreak-rain-window.mjs LOCAL_REVIEW_URL OUTPUT_DIR
+```

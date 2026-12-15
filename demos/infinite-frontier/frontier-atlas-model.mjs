@@ -1,4 +1,4 @@
-import {VEIL_WEST,VEIL_GATE} from './veilbreak-field.mjs';
+import {VEIL_WEST,VEIL_GATE,VEIL_STONE_WINDOW} from './veilbreak-field.mjs';
 import {OPAL_REED_PIER} from './opal-reed-pier-field.mjs';
 import {opalGauges} from './opal-gauge-field.mjs';
 import {OPAL_RIM_MARK,opalRimHead} from './opal-west-rim-field.mjs';
@@ -47,6 +47,7 @@ export const continentalLandmarks=[
 export const landmarks=[
  ...continentalLandmarks,
  VEIL_GATE,
+ VEIL_STONE_WINDOW,
  KESTREL_RIM,
  KESTREL_WAYSTONE,
  KESTREL_EAST_GATE,

@@ -41,3 +41,6 @@ export function veilEntry(){
  const a=VEIL_WEST,b=veilSeat(-1220,veilRoad(-1220)+25);
  return {...a,yaw:Math.atan2(b.x-a.x,b.z-a.z),pitch:.043};
 }
+
+export const ARCH_S=-985,ARCH_V=veilRoad(ARCH_S)+24;
+export const VEIL_STONE_WINDOW={id:'veilbreak-rain-window',name:'Veilbreak · Rain Window',...veilSeat(ARCH_S,ARCH_V)};
