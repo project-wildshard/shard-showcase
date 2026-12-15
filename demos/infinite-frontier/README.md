@@ -2393,3 +2393,11 @@ Three side chambers and six calcite pendants turn the passage into an irregular 
 ```sh
 node demos/infinite-frontier/capture-nacre-grotto-galleries-native.mjs LOCAL_REVIEW_URL OUTPUT_DIR
 ```
+
+## Gannets above the Sound
+
+Six resident flocks bank over the shore and plunge to feed over the water. White bodies, ink-tipped outer wing sections and separate hinge animation read at a distance. Flocks near the beach respond to a player's approach.
+
+```sh
+node demos/infinite-frontier/capture-nacre-gannets-native.mjs LOCAL_REVIEW_URL OUTPUT_DIR
+```
