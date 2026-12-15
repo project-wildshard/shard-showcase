@@ -2585,3 +2585,11 @@ Seven wind-tensioned sails mark a habitable stretch of the coastal road. The ope
 ```sh
 node demos/infinite-frontier/capture-nacre-salt-market-native.mjs LOCAL_REVIEW_URL OUTPUT_DIR
 ```
+
+## Nacre landing jetties
+
+Salt Landing and Glass Beach gain real raised deck surfaces with anchored piles and distinct weathered timber. Their Atlas markers lead out over the ocean without teleporting.
+
+```sh
+node demos/infinite-frontier/capture-nacre-landing-jetty-native.mjs LOCAL_REVIEW_URL OUTPUT_DIR
+```
