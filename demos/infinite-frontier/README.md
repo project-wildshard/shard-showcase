@@ -1509,3 +1509,11 @@ Solid masonry spandrels now join the bridge deck to the arch rings and native ba
 ```sh
 node demos/infinite-frontier/capture-fernreach-bridge-spandrels.mjs LOCAL_REVIEW_URL OUTPUT_DIR
 ```
+
+## Sedge banks
+
+Wind-bent fresh-water sedge follows the whole creek. The bank vegetation is seated against the native waterline, and the stone crossing and open foot corridor remain clear.
+
+```sh
+node demos/infinite-frontier/capture-fernreach-sedge-lines.mjs LOCAL_REVIEW_URL OUTPUT_DIR
+```

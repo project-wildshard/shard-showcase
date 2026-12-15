@@ -1,0 +1,11 @@
+import assert from 'node:assert/strict';
+import {fernSedgeSites,buildFernreachSedgeFringe} from './fernreach-sedge-fringe.mjs';
+import {fernreachEntry,fernWaterElevation,fernValleyCentre,fernWaterHalfWidth} from './fernreach-fall-line.mjs';
+const a=fernSedgeSites(),visual=buildFernreachSedgeFringe(),p=fernreachEntry();
+assert(a.length>700);
+assert(a.every(q=>Math.abs(q.v+420)>=15&&Math.abs(q.u-fernValleyCentre(q.v))<20&&Math.abs(q.u-fernValleyCentre(q.v))>fernWaterHalfWidth(q.v)+2&&q.y>fernWaterElevation(q.v)));
+visual.update(p.x,p.z,1,false);
+const atFoot=visual.visibleSegments;assert(atFoot>0&&atFoot<6);
+visual.update(p.x,p.z,1,true);assert(visual.visibleSegments===0);
+console.log(JSON.stringify({...visual.receipt,footSegments:atFoot,aerialSegmentsOff:true}));
+visual.dispose();
