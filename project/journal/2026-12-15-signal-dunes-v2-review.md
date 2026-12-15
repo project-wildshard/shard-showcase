@@ -79,3 +79,13 @@ Dunes is now the catalogue's best on several criteria itself, so the
 writers are told to borrow only where someone else, or the outside
 bar, beats it. Polish first: the brief has to make the ending
 reachable on an ordinary run.
+
+Both writers agreed on the shape (Opus 7.45, Codex 7.37): the
+camera, footing, the first road, phone givers and a quiet fight HUD.
+Three of R1's five borrows are still open (camera, fair fights, the
+fight HUD); the desert folk and a working Lastwater landed. The
+merger folded Codex's "earn the last signal" into fix one, so the
+first thing V3 does is prove a person and a bot can finish without
+debug help. 7.44 projected, every category 7.25 or more; polish only
+clears 7 if those two runs to the credits really happen. ROOM.md is
+400 words, clean, in the room as `docs/BORROW-R2.md` (`65b4827`).

@@ -1005,6 +1005,81 @@
    "P": 6.0
   }
  },
+ "cleanroom-signal-dunes-r2": {
+  "round": 2,
+  "fix_first": [
+   "An ordinary run reaches the credits",
+   "The crown climb holds the climber",
+   "Patience never sticks, and the Dry Run reads",
+   "Routes never loop and the ground agrees with them",
+   "Slides, banks and drops stay in the player's hands",
+   "A happening always ends on its outcome",
+   "The first lash grabs the load",
+   "Talk works without lining up",
+   "Bodies don't pass through the courier",
+   "Cues match the controls in hand",
+   "No unfair death on the first road",
+   "The camera stops burying fights"
+  ],
+  "borrows": [
+   {
+    "title": "A camera that never hides the fight",
+    "criteria": [
+     "G4",
+     "P4",
+     "M7",
+     "W12"
+    ],
+    "source": "outside"
+   },
+   {
+    "title": "Sure footing: a camel that answers, banks that read, edges that hold",
+    "criteria": [
+     "M8",
+     "A2",
+     "W10",
+     "P4"
+    ],
+    "source": "Brasscap R2"
+   },
+   {
+    "title": "A fair first road: attacks take turns",
+    "criteria": [
+     "M7",
+     "W1",
+     "W10"
+    ],
+    "source": "Cratefall R3"
+   },
+   {
+    "title": "A phone minimap, and givers who say come",
+    "criteria": [
+     "U6",
+     "M2",
+     "M3",
+     "U9"
+    ],
+    "source": "Brasscap R2"
+   },
+   {
+    "title": "A HUD that goes quiet in a fight",
+    "criteria": [
+     "U3",
+     "U9",
+     "W11"
+    ],
+    "source": "Mossgate R3"
+   }
+  ],
+  "projected": {
+   "G": 7.5,
+   "W": 7.67,
+   "M": 7.25,
+   "A": 7.38,
+   "U": 7.5,
+   "P": 7.33
+  }
+ },
  "cleanroom-sky-reach": {
   "round": 1,
   "fix_first": [
