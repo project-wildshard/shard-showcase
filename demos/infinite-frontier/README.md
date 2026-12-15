@@ -3145,3 +3145,11 @@ Irregular stonework with dark inset drain slots connects the existing upper flag
 ```sh
 node demos/infinite-frontier/capture-frostglass-sailmakers-street-native.mjs LOCAL_REVIEW_URL OUTPUT_DIR
 ```
+
+### Frostglass: the Chart Relay
+
+The downhill route now looks toward a distinct tiered harbor tower that sits on a stone socket outside the walking line. A lit octagonal chamber sits under copper-trimmed, glazed eaves.
+
+```sh
+node demos/infinite-frontier/capture-frostglass-chart-relay-native.mjs LOCAL_REVIEW_URL OUTPUT_DIR
+```
