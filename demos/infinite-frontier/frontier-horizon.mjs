@@ -1,3 +1,4 @@
+import {emberBraidZone,emberLocal,emberAxis} from './emberbraid-fan-field.mjs';
 import {NACRE,nacreZone} from './nacre-sound-field.mjs';
 import {isKestrelGates,kestrelSeat} from './kestrel-gates.mjs';
 import {cloudRootSeat,cloudRootShelter} from './cloudroot-vale.mjs';
@@ -15,6 +16,7 @@ const cuts=176;
 const crownCentre=crownSeat(0,0),cloudCentre=cloudRootSeat(0,0),kestrelCentre=kestrelSeat(0,0);
 const wide=[5.5,5.82,6.14,6.51,6.95,7.51,8.18,8.96,9.91,11.03,12.36,13.97,15.88,18.3,21.6,27.4,33,41,51,64,78,94].map(x=>x*TILE);
 const terra=['#687c67','#b08758','#657e67','#877b6b'].map(v=>new T.Color(v));
+const emberDune=new T.Color('#af8770'),emberRock=new T.Color('#a06b54'),emberSalt=new T.Color('#c4a790');
 const frost=new T.Color('#afc5ca'),sea=new T.Color('#527f8b'),grass=new T.Color('#657651'),slate=new T.Color('#747d82');
 const mat=new T.MeshBasicMaterial({vertexColors:true,side:T.DoubleSide,fog:false});
 const horizonCache=new Map();
@@ -69,6 +71,13 @@ function farSurface(x,z){
  }
 
  if(isKestrelGates(a,b))c.lerp(kestrelRubble.clone().lerp(kestrelSlate,fade(128,440,h.y)*.92),.87);
+ const ember=emberBraidZone(a,b);
+ if(ember>.008){
+  const q=emberLocal(a,b),e0=Math.abs(q.v-emberAxis(q.s));
+  const russet=emberDune.clone().lerp(emberRock,fade(68,210,h.y)*.91)
+     .lerp(emberSalt,(1-fade(184,660,e0))*.52);
+  c.lerp(russet,ember*.98);
+ }
  if(h.y<WATER+1.2)c.lerp(sea,1.-fade(WATER-.4,WATER+1.2,h.y));
  q={y:Math.max(WATER+.038,h.y),bed:h.y,c};
  if(horizonCache.size>=44000)horizonCache.delete(horizonCache.keys().next().value);
@@ -79,7 +88,7 @@ function edge(cx,cz,x,z){
  return tileHeight(a,b,i,j,FAR)-.07;
 }
 export function makeFrontierHorizon(){
- const root=new T.Group();root.name='Sparse same-field frontier horizon';let mesh,current='',groundMat=null,glassMode=false,crownMode=false,cloudMode=false,kestrelMode=false,nacreMode=false;
+ const root=new T.Group();root.name='Sparse same-field frontier horizon';let mesh,current='',groundMat=null,glassMode=false,crownMode=false,cloudMode=false,kestrelMode=false,nacreMode=false,emberMode=false;
  return {root,detailWith(m){groundMat=m;},update(cx,cz,enabled,mist){
   root.visible=enabled;
   if(mat.userData.uniforms)mat.userData.uniforms.horizonMist.value.copy(mist);
@@ -90,7 +99,8 @@ export function makeFrontierHorizon(){
   cloudMode=!!groundMat&&Math.hypot((cx+.5)*TILE-cloudCentre.x,(cz+.5)*TILE-cloudCentre.z)<4530;
   kestrelMode=!!groundMat&&Math.hypot((cx+.5)*TILE-kestrelCentre.x,(cz+.5)*TILE-kestrelCentre.z)<4640;
   nacreMode=!!groundMat&&nacreZone((cx+.5)*TILE,(cz+.5)*TILE)>.48;
-  const detail=glassMode||crownMode||cloudMode||kestrelMode||nacreMode;
+  emberMode=!!groundMat&&emberBraidZone((cx+.5)*TILE,(cz+.5)*TILE)>.48;
+  const detail=glassMode||crownMode||cloudMode||kestrelMode||nacreMode||emberMode;
   const levels=detail?wide:radii,count=detail?352:cuts,inner=count*4;
   const P=[],C=[],I=[],nearEnd=15;let split=0;
   for(let ri=0;ri<levels.length;ri++)for(let j=0;j<(ri===0?inner:count);j++){
@@ -99,7 +109,8 @@ export function makeFrontierHorizon(){
     (crownMode&&Math.hypot(p.x-crownCentre.x,p.z-crownCentre.z)<6770)||
     (cloudMode&&Math.hypot(p.x-cloudCentre.x,p.z-cloudCentre.z)<7350)||
     (kestrelMode&&Math.hypot(p.x-kestrelCentre.x,p.z-kestrelCentre.z)<7120)||
-    (nacreMode&&Math.hypot(p.x-NACRE.x,p.z-NACRE.z)<11200);
+    (nacreMode&&Math.hypot(p.x-NACRE.x,p.z-NACRE.z)<11200)||
+    (emberMode&&emberBraidZone(p.x,p.z)>.012&&Math.hypot(p.x-(cx+.5)*TILE,p.z-(cz+.5)*TILE)<11800);
    // The enhanced perimeter has exactly two samples per far-grid
    // interval. Use the actual streamed triangles at both samples, not a
    // rounded vertex height or a vertical offset that leaves a light leak.
@@ -120,5 +131,5 @@ export function makeFrontierHorizon(){
   if(detail){g.addGroup(0,split,0);g.addGroup(split,I.length-split,1);}
   if(mesh){root.remove(mesh);mesh.geometry.dispose();}
   mesh=new T.Mesh(g,detail?[groundMat,mat]:mat);mesh.receiveShadow=detail;root.add(mesh);
- },receipt(){return {visible:root.visible&&!!mesh,outerRadius:radii.at(-1),triangles:mesh?mesh.geometry.index.count/3:0,retainedHeightSamples:horizonCache.size,calderaDetail:glassMode,crownDetail:crownMode,cloudDetail:cloudMode,kestrelDetail:kestrelMode,nacreDetail:nacreMode};}};
+ },receipt(){return {visible:root.visible&&!!mesh,outerRadius:radii.at(-1),triangles:mesh?mesh.geometry.index.count/3:0,retainedHeightSamples:horizonCache.size,calderaDetail:glassMode,crownDetail:crownMode,cloudDetail:cloudMode,kestrelDetail:kestrelMode,nacreDetail:nacreMode,emberDetail:emberMode};}};
 }

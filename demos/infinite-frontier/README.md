@@ -2809,3 +2809,11 @@ The dry descent continues directly onto a 247 m towpath. It reaches a sheltered 
 ```sh
 node demos/infinite-frontier/capture-emberbraid-reed-gate-native.mjs LOCAL_REVIEW_URL OUTPUT_DIR
 ```
+
+### Emberbraid: joined channel horizon
+
+The detailed horizon keeps Emberbraid’s bed submerged and its distant rust colour intact. The river uses one surface across the streamed boundary instead of disappearing at the edge of the active walking tiles.
+
+```sh
+node demos/infinite-frontier/capture-emberbraid-continuous-channel-native.mjs LOCAL_REVIEW_URL OUTPUT_DIR
+```

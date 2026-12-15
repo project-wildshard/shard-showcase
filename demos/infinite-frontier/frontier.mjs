@@ -1175,7 +1175,7 @@ function stream(force=false){
  const gUniforms=water.material.uniforms;
  gUniforms.glassWater.value=glassWater;
  const coastReach=nacreZone(state.x,state.z);
- const lakeReach=1+Math.max(glassWater*2.45,coastReach*7.5);water.scale.set(lakeReach,1,lakeReach);
+ const lakeReach=1+Math.max(glassWater*2.45,coastReach*7.5,emberBraidZone(state.x,state.z)*7.3);water.scale.set(lakeReach,1,lakeReach);
  if(glassWater>.005&&!gUniforms.glassDepth.value)gUniforms.glassDepth.value=glassCoilSoundings();
  const coastal=blackglassRegion(state.x,state.z),golden=lateCoast?coastal:0;
  water.material.uniforms.coast.value=coastal;sky.material.uniforms.coast.value=coastal;
