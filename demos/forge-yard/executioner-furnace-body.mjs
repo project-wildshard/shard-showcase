@@ -7,7 +7,7 @@ const color=(hex)=>new T.Color(hex);
 const materials={
  iron:[0x424749,0x9d9b92,.66,.39], edge:[0x777b7c,0xc8c5b6,.71,.33], casing:[0x293033,0x65625f,.62,.56],
  ivory:[0xb79c71,0xffefd5,.22,.41], throat:[0x1c1a19,0x45403a,.25,.77],
- cloth:[0x4c1619,0xad4a38,.03,.91], belt:[0x30211d,0x815638,.11,.77],
+ cloth:[0x542924,0xab654a,.03,.90], lining:[0x342522,0x714b39,.02,.92], belt:[0x30211d,0x815638,.11,.77],
  brass:[0x6c3d1f,0xcda15f,.69,.43], soot:[0x090909,0x1c1a19,.03,.90],
 };
 const noise=(x,y,z)=>.5+.5*Math.sin(67*x+48*y+83*z+6*Math.cos(29*y-34*z));
@@ -22,7 +22,7 @@ export function buildFurnaceExecutioner(scene,{batch=false}={}){
  scene.updateMatrixWorld(true);
  const mats=Object.fromEntries(Object.entries(materials).map(([id,[a,b,metalness,roughness]])=>{
   const material=new T.MeshStandardMaterial({vertexColors:true,metalness,roughness,side:T.DoubleSide});
-  if(['iron','edge','casing','ivory','cloth'].includes(id)){
+  if(['iron','edge','casing','ivory','cloth','lining'].includes(id)){
    material.customProgramCacheKey=()=>`executioner-surface:${id}`;
    material.onBeforeCompile=shader=>{
     shader.vertexShader='attribute vec3 forgeRest; attribute float forgeWear; varying vec3 vFoundryRest; varying float vForgeWear;\n'+shader.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\nvFoundryRest=forgeRest;vForgeWear=forgeWear;');
@@ -48,10 +48,16 @@ export function buildFurnaceExecutioner(scene,{batch=false}={}){
       float grit=smoothstep(.64,.86,detail);
       diffuseColor.rgb*=mix(1.,.25,oxide*.73+grit*.14);
       roughnessFactor=clamp(roughnessFactor+oxide*.36,0.,1.);\n      float surfaceHeight=.0010*mottles-.00034*oxide;
-     `:id==='cloth'?`
-      float lean=.5+.5*sin(620.*(p.y+.35*p.x)+6.*broad);
-      diffuseColor.rgb*=.79+.32*broad+.20*mottles+.19*cutoff*lean;
-      roughnessFactor=clamp(roughnessFactor+.051*lean,0.,1.);\n      float surfaceHeight=.00095*mottles+.00025*cutoff*lean;
+     `:id==='cloth'||id==='lining'?`
+      float lean=.5+.5*sin(548.*(p.y+.36*p.x)+5.*broad);
+      float crossThread=.5+.5*sin(560.*(p.x-.36*p.y)+4.*mottles);
+      float nap=mix(.5,.56*lean+.44*crossThread,cutoff);
+      float worn=clamp(vForgeWear,0.,1.)*.31+.17*forgeNoise(p*vec3(19.,53.,13.));
+      float soot=smoothstep(.44,.82,forgeNoise(p*15.)*.72+mottles*.28);
+      diffuseColor.rgb*=.69+.51*broad+.21*mottles+.16*nap;
+      diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.32,.19,.105),worn*.41);
+      diffuseColor.rgb*=1.-.18*soot;
+      roughnessFactor=clamp(roughnessFactor+.071*nap-.055*worn,0.,1.);\n      float surfaceHeight=.00095*mottles+.00025*cutoff*lean;
      `:`
       float draw=smoothstep(.62,.89,forgeNoise(p*vec3(159.,12.,131.)));
       float lip=clamp(vForgeWear,0.,1.)*(.61+.39*mottles);
@@ -128,7 +134,7 @@ export function buildFurnaceExecutioner(scene,{batch=false}={}){
     vertex.fromBufferAttribute(p,i);
     const coarse=.5+.5*Math.sin(22*vertex.x+13*vertex.y+17*vertex.z);
     const struck=Math.max(0,n.getZ(i))*Math.max(0,n.getY(i)+.29);
-    const strength=finish==='cloth'?.16:.25;
+    const strength=finish==='cloth'||finish==='lining'?.16:.25;
     const contrast=T.MathUtils.clamp(.22+coarse*.21+strength*noise(vertex.x,vertex.y,vertex.z)+.31*struck,0,1);
     paint.copy(swatch.a).lerp(swatch.b,contrast).toArray(data,i*3);
    }
@@ -494,21 +500,21 @@ export function buildFurnaceExecutioner(scene,{batch=false}={}){
  const frontApron=(u,v)=>{
   const q=2*u-1;
   const sweep=-.058-.044*v-.043*v*v;
-  const width=.101-.017*v+.021*Math.sin(Math.PI*v);
+  const width=.114-.013*v+.041*Math.sin(Math.PI*v*.82);
   const foldA=Math.exp(-((u-.39-.10*v)**2)/.019);
   const foldB=Math.exp(-((u-.71+.055*v)**2)/.009);
-  const fold=v*(.044*foldA-.028*foldB+.011*Math.sin(13.1*u+1.6*v));
-  const hem=(.49+.098*(1-u)**1.5+.008*Math.sin(8*u))*v;
+  const fold=v*(.061*foldA-.037*foldB+.009*Math.sin(13.1*u+1.6*v));
+  const hem=(.478+.144*(1-u)**1.33+.011*Math.sin(8*u))*v;
   return [sweep+width*q,1.039-hem+.012*q,
    .160+(.164-.021*q)*Math.pow(v,.87)+fold+.012*Math.sin(Math.PI*v)*q];
  };
  const sideTuck=(u,v)=>{
   const q=2*u-1;
-  return [.011+.142*u-.043*v,1.027-(.31+.093*(1-u))*v,
-   .149+(.173+.052*(1-u))*v**.80+.033*Math.sin(q*2.4+1.6*v)*v];
+  return [.017+.150*u-.049*v,1.027-(.32+.134*(1-u))*v,
+   .147+(.168+.046*(1-u))*v**.86+.037*Math.sin(q*2.4+1.6*v)*v];
  };
  const apronPanels=[surf('Oxblood single cut front apron','apron','cloth',frontApron,35,29),
-  surf('Short turned waist fold','apron','throat',sideTuck,20,19),
+  surf('Short turned waist fold','apron','lining',sideTuck,20,19),
   surf('Turned edge of the apron','apron','throat',(u,v)=>{
    const [x,y,z]=frontApron(u,1);
    return [x,y+.009*v,z-.008*v];
