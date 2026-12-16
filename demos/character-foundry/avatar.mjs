@@ -600,10 +600,11 @@ function formFace(p,s,f,hair,hue,preset,facialHair,eyes){
   }
   const groom=new T.MeshPhysicalMaterial({
    color:H.color,side:T.DoubleSide,roughness:locs?.83:braided||waves?.68:bob?.72:quiff?.64:knot?.69:swept?.66:.74,
-   ior:1.46,specularIntensity:.43,anisotropy:locs?.16:.46,anisotropyRotation:Math.PI*.5,
-   sheen:.22,sheenColor:shade(H.color.getHex(),1.28),sheenRoughness:.77
+   ior:1.44,specularIntensity:.39,specularColor:new T.Color(0xd3c2b0).lerp(H.color,.26),
+   anisotropy:locs?.12:.34,anisotropyRotation:Math.PI*.5,envMapIntensity:.56,
+   sheen:.23,sheenColor:shade(H.color.getHex(),1.36),sheenRoughness:.83
   });
-  groom.alphaTest=.5;groom.alphaToCoverage=true;groom.customProgramCacheKey=()=>'character-foundry-crop-weft7:'+hair;
+  groom.alphaTest=.5;groom.alphaToCoverage=true;groom.customProgramCacheKey=()=>'character-foundry-crop-weft8:'+hair;
   groom.onBeforeCompile=shader=>{
    shader.vertexShader='varying vec2 foundryScalp;\n'+shader.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\nfoundryScalp=uv;');
    shader.fragmentShader='varying vec2 foundryScalp;\n'+shader.fragmentShader.replace('#include <color_fragment>',`#include <color_fragment>
