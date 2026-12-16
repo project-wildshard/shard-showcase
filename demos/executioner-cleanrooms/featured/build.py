@@ -42,14 +42,26 @@ def physical(name,family):
  mat=bpy.data.materials.new(name);mat.use_nodes=True;n=mat.node_tree.nodes;l=mat.node_tree.links
  surf=n.get("Principled BSDF")
  if family=='iron':
-  oxid=np.clip((.55*broad+.29*medium+.16*tiny-.58)*3.4,0,.92)
-  parallel=.5+.5*np.sin(U*2*pi*73+medium*1.3+V*.73)
-  scratch=((value(104,18)>.77)*parallel**11)
-  albedo=(.083+.093*broad+.043*medium+.020*tiny+.076*scratch)[:,:,None]*np.array([.81,.93,1.03])[None,None,:]
-  albedo=albedo*(1-oxid[:,:,None]*.31)+oxid[:,:,None]*np.array([.065,.028,.017])
-  h=.45*medium+.25*tiny+.10*parallel-.26*scratch-.15*oxid
-  rough=.29+.32*oxid+.18*(1-broad)+.064*grain
-  metal=.89-.49*oxid;k=.76
+  # Texture RGB is exported as sRGB bytes, not linear reflectance. Upper
+  # ridges carry cooler burnished iron, the runoff recesses keep blue oxide,
+  # and contact edges give back a narrow band of bright worn metal.
+  mid=value(17,41)
+  pin=value(104,18)
+  hammer=.5*broad+.29*mid+.21*tiny
+  oxide=np.clip((.62*broad+.24*medium+.14*tiny-.54)*3.10,0,.86)
+  oxide=np.clip(.72*oxide+.28*np.exp(-8*np.abs(V-.17))*medium,0,.91)
+  lip=np.exp(-np.minimum.reduce([U,1-U,V,1-V])*29.)*(.37+.63*mid)
+  score=.5+.5*np.sin(U*2*pi*57+V*.72*2*pi+mid*1.87)
+  scratch=(pin>.765)*score**11
+  glint=np.clip(.54*lip+.25*scratch,0,.70)
+  cool=np.array([.286,.333,.372])[None,None,:]
+  warm=np.array([.231,.224,.208])[None,None,:]
+  exposed=np.array([.565,.594,.624])[None,None,:]
+  albedo=cool*(.79+.33*hammer)[:,:,None]*(1-.61*oxide[:,:,None])+warm*(.61*oxide[:,:,None])
+  albedo=albedo*(1-glint[:,:,None])+exposed*glint[:,:,None]
+  h=.21*mid+.12*medium+.19*tiny+.05*score-.15*oxide-.44*scratch
+  rough=np.clip(.44+.29*oxide+.11*(1-hammer)+.032*grain-.21*glint,.30,.76)
+  metal=np.clip(.91-.49*oxide+.16*glint,.49,.94);k=.64
  elif family=='enamel':
   chips=np.clip((.53*broad+.30*tiny+.17*medium-.68)*5.2,0,.90)
   ivory=.62+.14*broad+.093*medium-.04*tiny

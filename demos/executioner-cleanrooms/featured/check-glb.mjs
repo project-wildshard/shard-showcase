@@ -51,6 +51,16 @@ if(options.includes('--impact-delta')){
  assert.deepEqual(b.meshes,a.meshes,'Attack-only revision changed exported geometry');
  assert.deepEqual(b.images,a.images,'Attack-only revision changed embedded textures');
 }
+if(options.includes('--surface-delta')){
+ assert.deepEqual(b.meshes,a.meshes,'Material-only revision changed exported geometry');
+ assert.deepEqual(b.images.map(i=>i.slice(0,2)),a.images.map(i=>i.slice(0,2)),'Texture channels changed identity');
+ const changedMaps=b.images.filter((i,k)=>i[2]!==a.images[k][2]).map(i=>i[0]);
+ assert.deepEqual(changedMaps,[
+  'Hardened furnace iron Base color',
+  'Hardened furnace iron Packed roughness and metallic',
+  'Hardened furnace iron Tangent normals',
+ ]);
+}
 const allowed=new Set(options.includes('--impact-delta')?
  ['Executioner Bellows Break','Executioner Planted Strike and Return']:options.includes('--staged')?
  ['Executioner Bellows Break','Executioner Closed Guard','Executioner Planted Strike and Return','Executioner Stalk']:
@@ -59,4 +69,5 @@ const changed=b.clips.filter((c,i)=>JSON.stringify(c)!==JSON.stringify(a.clips[i
 assert.deepEqual(changed,[...allowed],'Only approved action key buffers may change');
 assert.deepEqual(b.clips.map(c=>c.name),a.clips.map(c=>c.name));
 console.log(JSON.stringify({joints:b.joints.length,clips:b.clips.map(c=>c.name),reworkedClips:changed,
- unchangedAnimationChannels:(8-changed.length)*54,meshAndTextureParity:options.includes('--impact-delta'),bakedPbrMaterials:b.textureMaterials,bytes:b.size},null,2));
+ unchangedAnimationChannels:(8-changed.length)*54,meshGeometryParity:options.includes('--impact-delta')||options.includes('--surface-delta'),
+ embeddedTextureParity:options.includes('--impact-delta'),materialOnly:options.includes('--surface-delta'),bakedPbrMaterials:b.textureMaterials,bytes:b.size},null,2));

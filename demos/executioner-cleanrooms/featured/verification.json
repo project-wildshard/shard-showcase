@@ -40,7 +40,7 @@
     "bakedPbrMaterials": 4,
     "bytes": 5554376
   },
-  "generatedModelSha256": "a491853452b4e7127234251daa29e8f253486b2b94a46a9b054e139f13bdb9db",
+  "generatedModelSha256": "168a5d885ad872b60588915c1182b78d2d03b3cbbb2e03f3fab4f7f87222d631",
   "nativeForgeYard": [
     {
       "attempt": "featured",
@@ -77,7 +77,7 @@
     "errors": []
   },
   "unitTests": 12,
-  "scope": "Local native desktop and emulated 402\u00d7874 touch verification of the reworked attacks. Mesh, PBR textures, guard, gait and turn are identical to the prior weighted release. No external deployment or physical-device claim.",
+  "scope": "Native desktop and emulated 402x874 touch verification of the rebalanced iron finish. Only the iron albedo, normal and packed surface channels changed; geometry, all actions, arena, lighting and hit timing are identical. No physical iPhone or public deployment claim.",
   "nativePortraitTouch": [
     {
       "attempt": "featured",
@@ -88,7 +88,7 @@
       ],
       "trustedChromiumTouch": true,
       "stalkShotMeters": 0.576,
-      "normalGuardWeight": 0.8336,
+      "normalGuardWeight": 0.7143,
       "guardReleasedAtSpecial": true,
       "approachMeters": 1.872,
       "standingNormalStrikeHp": 102,
@@ -98,5 +98,25 @@
       "resetEnemyHp": 57,
       "resetHeroHp": 120
     }
-  ]
+  ],
+  "comparisonToPriorImpactRelease": {
+    "joints": 18,
+    "clips": [
+      "Executioner Bellows Break",
+      "Executioner Closed Guard",
+      "Executioner Defeat",
+      "Executioner Hit",
+      "Executioner Planted Strike and Return",
+      "Executioner Stalk",
+      "Executioner Step Turn L",
+      "Executioner Step Turn R"
+    ],
+    "reworkedClips": [],
+    "unchangedAnimationChannels": 432,
+    "meshGeometryParity": true,
+    "embeddedTextureParity": false,
+    "materialOnly": true,
+    "bakedPbrMaterials": 4,
+    "bytes": 5531888
+  }
 }
