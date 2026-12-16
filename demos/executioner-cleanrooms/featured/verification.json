@@ -10,18 +10,16 @@
     "Executioner Step Turn L",
     "Executioner Step Turn R"
   ],
-  "reworkedClips": [
-    "Executioner Bellows Break"
-  ],
-  "unchangedAnimationChannels": 378,
-  "mantleMorphs": 39,
-  "meshGeometryParity": true,
+  "reworkedClips": [],
+  "unchangedAnimationChannels": 432,
+  "mantleMorphs": 3,
+  "meshGeometryParity": false,
   "embeddedTextureParity": true,
   "materialOnly": false,
   "bakedPbrMaterials": 4,
-  "bytes": 5897440,
-  "comparisonParent": "b6e954c25495f60dcf119e516e555e4ff5d57c7b",
-  "generatedModelSha256": "a26f1c17eb65f1b3484b97556402a024da016bae5962a8a9cbf167d145e36c97",
+  "bytes": 5852476,
+  "comparisonParent": "f2aedd689a3e799573a1a6cd7cfc36a4b72a231e",
+  "generatedModelSha256": "f338de0cfaa8f41029a9a05e9329ce96f5cf25f90087a6f7bb436218ce960bf3",
   "groundContact": {
     "samples": 37,
     "yMin": 0.0038944241221478895,
@@ -34,163 +32,43 @@
       "Russet_mantle_|_wrapped_weighted_diagonal_cape"
     ]
   },
-  "wristTravel": {
-    "before": [
-      {
-        "t": 0.45,
-        "left": [
-          0.366848678296319,
-          1.4641757725766067,
-          0.20126502925009318
+  "stitchBatchParity": {
+    "before": {
+      "stitchDrawParts": 37,
+      "morphMeshes": 39,
+      "rests": {
+        "triangles": 444,
+        "materials": [
+          "Oxidized copper fastening"
         ],
-        "right": [
-          -0.30851931756932605,
-          1.4453945798715362,
-          0.16456671337543233
-        ],
-        "head": [
-          0.03258852935082533,
-          1.5685637417873959,
-          0.05872791134608233
-        ],
-        "yDifference": 0.018781192705070504
+        "geometricSignature": "8d6ee0976fbc58c3aa45daa542b0eaad347f0f872e30d0ede807ae56482771df"
       },
-      {
-        "t": 0.85,
-        "left": [
-          0.4613651969886192,
-          1.6195954517834081,
-          0.10818598708291965
+      "lifted": {
+        "triangles": 444,
+        "materials": [
+          "Oxidized copper fastening"
         ],
-        "right": [
-          -0.41842605065603167,
-          1.6602828510442398,
-          0.12184929477574016
-        ],
-        "head": [
-          0.05177694510031132,
-          1.5321704821179725,
-          -0.020666938045219903
-        ],
-        "yDifference": -0.04068739926083165
-      },
-      {
-        "t": 1.04,
-        "left": [
-          0.49063496607330936,
-          1.6676937273961912,
-          0.07937908486256678
-        ],
-        "right": [
-          -0.44793042314221027,
-          1.7193839615559665,
-          0.10565520985818079
-        ],
-        "head": [
-          0.05771618549675355,
-          1.5191839295301837,
-          -0.04519057033654579
-        ],
-        "yDifference": -0.05169023415977536
-      },
-      {
-        "t": 1.3,
-        "left": [
-          0.3018651759761878,
-          0.7614785206255642,
-          0.47795556578186804
-        ],
-        "right": [
-          -0.24363418040386364,
-          0.7308236442789307,
-          0.5324132641509047
-        ],
-        "head": [
-          0.00034667240286633444,
-          1.320344982969222,
-          0.4122145749139963
-        ],
-        "yDifference": 0.030654876346633553
+        "geometricSignature": "972b96778d1eeeb0b0a5b0dce400d86dd649cfd8bcc71dac1953ba44073351a3"
       }
-    ],
-    "after": [
-      {
-        "t": 0.45,
-        "left": [
-          0.35268269284439474,
-          1.4876806916182315,
-          0.2154161547294442
+    },
+    "after": {
+      "stitchDrawParts": 1,
+      "morphMeshes": 3,
+      "rests": {
+        "triangles": 444,
+        "materials": [
+          "Oxidized copper fastening"
         ],
-        "right": [
-          -0.2881206884630573,
-          1.237129986802186,
-          0.16735381268404578
-        ],
-        "head": [
-          0.03258852935082533,
-          1.5685637417873959,
-          0.05872791134608233
-        ],
-        "yDifference": 0.25055070481604536
+        "geometricSignature": "8d6ee0976fbc58c3aa45daa542b0eaad347f0f872e30d0ede807ae56482771df"
       },
-      {
-        "t": 0.85,
-        "left": [
-          0.4445242915875953,
-          1.709451333972242,
-          0.12325943125161345
+      "lifted": {
+        "triangles": 444,
+        "materials": [
+          "Oxidized copper fastening"
         ],
-        "right": [
-          -0.38742248033356974,
-          1.1666924643936882,
-          0.12043500346181207
-        ],
-        "head": [
-          0.05177694510031132,
-          1.5321704821179725,
-          -0.020666938045219903
-        ],
-        "yDifference": 0.5427588695785537
-      },
-      {
-        "t": 1.04,
-        "left": [
-          0.4712097368199281,
-          1.775988616756323,
-          0.09584929389779825
-        ],
-        "right": [
-          -0.41710135444951824,
-          1.1456373057220208,
-          0.10642456396296325
-        ],
-        "head": [
-          0.05771618549675355,
-          1.5191839295301837,
-          -0.04519057033654579
-        ],
-        "yDifference": 0.6303513110343022
-      },
-      {
-        "t": 1.3,
-        "left": [
-          0.3950386909844844,
-          0.8109556783053579,
-          0.48089454729761383
-        ],
-        "right": [
-          -0.5093343316256497,
-          0.814729017855775,
-          0.397374781583324
-        ],
-        "head": [
-          0.00034667240286633444,
-          1.320344982969222,
-          0.4122145749139963
-        ],
-        "yDifference": -0.003773339550417143
+        "geometricSignature": "972b96778d1eeeb0b0a5b0dce400d86dd649cfd8bcc71dac1953ba44073351a3"
       }
-    ]
+    }
   },
   "nativeForgeYard": [
     {
@@ -201,18 +79,18 @@
         650
       ],
       "trustedChromiumTouch": false,
-      "stalkShotMeters": 0.56,
+      "stalkShotMeters": 0.592,
       "normalGuardWeight": 0.7143,
       "guardReleasedAtSpecial": true,
-      "approachMeters": 1.856,
+      "approachMeters": 1.84,
       "standingNormalStrikeHp": 102,
       "timedSpecialDodgeHp": 102,
       "defeatHeroHp": 102,
       "defeatHeadM": 0.32351,
       "resetEnemyHp": 57,
       "resetHeroHp": 120,
-      "mantleAtStalk": 0.4492,
-      "mantleAtBellows": 0.9241,
+      "mantleAtStalk": 0.4476,
+      "mantleAtBellows": 0.9539,
       "mantleOnFloor": 0
     }
   ],
@@ -225,49 +103,35 @@
         874
       ],
       "trustedChromiumTouch": true,
-      "stalkShotMeters": 0.592,
+      "stalkShotMeters": 0.576,
       "normalGuardWeight": 0.7143,
       "guardReleasedAtSpecial": true,
-      "approachMeters": 1.84,
+      "approachMeters": 1.856,
       "standingNormalStrikeHp": 102,
       "timedSpecialDodgeHp": 102,
       "defeatHeroHp": 102,
       "defeatHeadM": 0.32351,
       "resetEnemyHp": 57,
       "resetHeroHp": 120,
-      "mantleAtStalk": 0.4484,
+      "mantleAtStalk": 0.4554,
       "mantleAtBellows": 0.9642,
       "mantleOnFloor": 0
     }
   ],
-  "nativeLeftFlank": {
-    "appearance": "featured",
-    "flank": "left",
-    "viewport": [
-      1180,
-      700
-    ],
-    "nativeKeyboard": true,
-    "gaitMetres": 1.904,
-    "startedDuringPose": "windup",
-    "completedTurnRadians": -1.5708,
-    "visibleModelPixels": 269.12,
-    "pose": "move",
-    "mantleAfterTurn": 0.5667,
-    "errors": []
-  },
-  "capeClearanceCapsuleProxy": [
-    {
-      "n": 18,
-      "max": 49,
-      "mean": 15.8
+  "frameDrawsNative": {
+    "control": {
+      "stalk": 356,
+      "guard": 354,
+      "guardWeight": 0.7143,
+      "approach": 1.84
     },
-    {
-      "n": 18,
-      "max": 3,
-      "mean": 3
+    "batched": {
+      "stalk": 320,
+      "guard": 318,
+      "guardWeight": 0.7143,
+      "approach": 1.872
     }
-  ],
+  },
   "unitTests": 16,
-  "scope": "The high iron bracer and low red-side counterweight distinguish Bellows from the planted strike. Only the arm joints in the Bellows clip change. The planted feet, body path, warning and damage timing, rig geometry, cloth morph and textures are untouched. Keyboard and emulated portrait touch verify the tell, timed dodge, defeat and restart; an independent left flank verifies the ninety-degree turn and the cloth from behind. Capsule proximity is a diagnostic, not a guarantee."
+  "scope": "The 37 copper stitch meshes share one draw part and chest binding. All 444 stitch triangles match in both neutral and full mantle drag at 10 micrometer precision; other geometry, baked textures and all animation clips are unchanged. The selected native guard frame needs 36 fewer renderer draws in the same yard. This is a draw-count observation, not a physical-device FPS claim."
 }

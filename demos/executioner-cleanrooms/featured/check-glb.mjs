@@ -151,6 +151,14 @@ if(options.includes('--bellows-silhouette-delta')){
    ([joint])=>!/^(upper|fore|hand)[LR]$/.test(joint));
  assert.deepEqual(nonArm(b),nonArm(a),'The actual stance, release timing and body path cannot change');
 }
+if(options.includes('--seam-batch-delta')){
+ const seam=([name])=>name.startsWith('Broken run of blanket stitches');
+ assert.equal(a.meshes.filter(seam).length,37);assert.equal(b.meshes.filter(seam).length,1);
+ assert(a.morphs.length===39&&b.morphs.length===3);
+ assert(JSON.stringify(b.meshes.filter(m=>!seam(m)))===JSON.stringify(a.meshes.filter(m=>!seam(m))),
+  'Only the stitched hem draw submissions may be merged');
+ assert.deepEqual(b.images,a.images);
+}
 const allowed=new Set(options.includes('--bellows-silhouette-delta')?['Executioner Bellows Break']:options.includes('--rear-tail-delta')?['Executioner Defeat']:options.includes('--lead-turn-delta')?['Executioner Step Turn L','Executioner Step Turn R']:options.includes('--silhouette-delta')||options.includes('--defeat-only')||options.includes('--visor-mantle-delta')?['Executioner Defeat']:options.includes('--reaction-delta')?
  ['Executioner Defeat','Executioner Hit']:options.includes('--featured-all')?
  ['Executioner Bellows Break','Executioner Closed Guard','Executioner Defeat','Executioner Hit',
@@ -163,4 +171,4 @@ assert.deepEqual(changed,[...allowed],'Only approved action key buffers may chan
 assert.deepEqual(b.clips.map(c=>c.name),a.clips.map(c=>c.name));
 console.log(JSON.stringify({joints:b.joints.length,clips:b.clips.map(c=>c.name),reworkedClips:changed,
  unchangedAnimationChannels:(8-changed.length)*54,mantleMorphs:b.morphs.length,meshGeometryParity:options.includes('--bellows-silhouette-delta')||options.includes('--lead-turn-delta')||options.includes('--mantle-motion-delta')||options.includes('--impact-delta')||options.includes('--surface-delta')||options.includes('--reaction-delta')||options.includes('--defeat-only'),
- embeddedTextureParity:options.includes('--bellows-silhouette-delta')||options.includes('--rear-tail-delta')||options.includes('--lead-turn-delta')||options.includes('--mantle-motion-delta')||options.includes('--impact-delta')||options.includes('--reaction-delta')||options.includes('--silhouette-delta')||options.includes('--defeat-only')||options.includes('--visor-armour-delta')||options.includes('--visor-mantle-delta')||options.includes('--cuisse-delta'),materialOnly:options.includes('--surface-delta'),bakedPbrMaterials:b.textureMaterials,bytes:b.size},null,2));
+ embeddedTextureParity:options.includes('--seam-batch-delta')||options.includes('--bellows-silhouette-delta')||options.includes('--rear-tail-delta')||options.includes('--lead-turn-delta')||options.includes('--mantle-motion-delta')||options.includes('--impact-delta')||options.includes('--reaction-delta')||options.includes('--silhouette-delta')||options.includes('--defeat-only')||options.includes('--visor-armour-delta')||options.includes('--visor-mantle-delta')||options.includes('--cuisse-delta'),materialOnly:options.includes('--surface-delta'),bakedPbrMaterials:b.textureMaterials,bytes:b.size},null,2));

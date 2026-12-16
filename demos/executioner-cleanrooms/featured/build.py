@@ -378,6 +378,24 @@ for o,b in B:
   v=o.data.vertices[l.vertex_index].co
   uv.data[l.index].uv=((math.atan2(v.y,v.x)%math.tau)/math.tau, v.z*1.21)
  o.data.materials[0]=m
+# All blanket stitches share copper, the same chest joint and the same drag
+# shape. Submit them as one mesh rather than 37 separate draw calls.
+def join_blanket_stitches():
+ entries=[(obj,bone) for obj,bone in B if obj.name.startswith('Broken run of blanket stitches')]
+ if len(entries)!=37 or any(bone!='chest' for _,bone in entries):
+  raise ValueError('The blanket stitches must share their chest binding.')
+ batch=[obj for obj,_ in entries]
+ keep=batch[0]
+ bpy.ops.object.select_all(action='DESELECT')
+ for obj in batch:obj.select_set(True)
+ bpy.context.view_layer.objects.active=keep
+ for entry in entries:B.remove(entry)
+ bpy.ops.object.join()
+ keep.name='Broken run of blanket stitches | batched'
+ keep.data.name=keep.name
+ B.append((keep,'chest'))
+
+join_blanket_stitches()
 def rig_mantle_drag():
  # The yoke stays pinned. Carry one coherent silhouette morph through the
  # wool, turned hem, and its blanket stitches so they cannot part company.
