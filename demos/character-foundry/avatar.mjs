@@ -1,9 +1,10 @@
+import {fitIvory} from './ivory-kit.mjs';
 import {fitFrost} from './frost-kit.mjs';
 import {addLocs} from './loc-groom.mjs';
 import {addWaves} from './wave-groom.mjs';
 import {matchNeckBoundary,joinNeck} from './neck-join.mjs';
 import {fitSunExile} from './sun-exile-kit.mjs';
-import {SUN_EXILE_READY,FROST_READY} from './catalog.mjs';
+import {SUN_EXILE_READY,FROST_READY,IVORY_READY} from './catalog.mjs';
 import {bindLashes} from './lash-groom.mjs';
 import {fitLids} from './eye-motion.mjs';
 import {addFacialStrands} from './facial-groom.mjs';
@@ -799,7 +800,7 @@ export function buildAvatar(options,catalog,classes){
  const gloveMat=gloveStyle?(gloveStyle.id==='salt-marshal'?finish(0x344049,'hide'):material(gloveStyle.family==='plate'?0x434b4c:gloveStyle.cloth,.83,gloveStyle.family==='plate'?.17:0)):null;
  const monkTunic=kit.body==='hollow-monk-body-0';
  const shortSleeve=kit.body==='sun-exile-body-0'||kit.robe==='sun-exile-robe-0'||monkTunic;
- const sleeveMat=shortSleeve?finish(monkTunic?0x938572:0x6a3e31,'cloth'):(kit.body==='salt-marshal-body-0'||kit.robe==='salt-marshal-robe-0')?finish(0x28394a,'cloth'):(kit.body==='frost-shepherd-body-0'||kit.robe==='frost-shepherd-robe-0')?finish(0x394d58,'cloth'):kit.robe==='thornrunner-robe-0'?finish(0x475942,'cloth'):null;
+ const sleeveMat=kit.body==='ivory-arbiter-body-0'?finish(0x32303b,'linen'):shortSleeve?finish(monkTunic?0x938572:0x6a3e31,'cloth'):(kit.body==='salt-marshal-body-0'||kit.robe==='salt-marshal-robe-0')?finish(0x28394a,'cloth'):(kit.body==='frost-shepherd-body-0'||kit.robe==='frost-shepherd-robe-0')?finish(0x394d58,'cloth'):kit.robe==='thornrunner-robe-0'?finish(0x475942,'cloth'):null;
  const naturalUpper=anatomicalUpper(spine,upperSkin,b,L,arms,gloveMat,Boolean(kit.body||kit.robe),sleeveMat,shortSleeve,head,monkTunic);
  const fit=(rows,dx,dz)=>rows.map(([y,x,z,d,c])=>row(y,x+dx,z+dz,d,c));
  const drapes=[];
@@ -809,6 +810,9 @@ export function buildAvatar(options,catalog,classes){
  };
  for(const [slot,id] of Object.entries(kit)){
   const c=byId.get(id);if(!c||c.status!=='prototype')continue;
+  if(c.classId==='ivory-arbiter'&&IVORY_READY.includes(slot)){
+   fitIvory(slot,{spine,b,L,trunk,arms,legs},{loft,row,fit,surface,strip,ball,material,follow});continue;
+  }
   if(c.classId==='frost-shepherd'&&FROST_READY.includes(slot)){
    fitFrost(slot,{spine,b,L,trunk,arms,legs},{loft,row,fit,surface,strip,ball,material,follow});continue;
   }
