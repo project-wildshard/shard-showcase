@@ -1,4 +1,4 @@
-export const MIRROR_READY=Object.freeze(['body','shoulders','boots']);
+export const MIRROR_READY=Object.freeze(['body','pants','robe','gloves','shoulders','boots']);
 export const BONE_READY=Object.freeze(['body','pants','robe','gloves','shoulders','boots']);
 export const CINDER_READY=Object.freeze(['body','pants','robe','gloves','shoulders','boots']);
 export const MIRE_READY=Object.freeze(['body','pants','robe','gloves','shoulders','boots']);

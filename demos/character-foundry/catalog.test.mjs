@@ -6,7 +6,7 @@ test('twenty styles own three tiers of every equipment slot',()=>{
  assert.equal(CATALOG.length,360);
  assert.equal(new Set(CATALOG.map(x=>x.id)).size,360);
  for(const c of CLASSES)for(const s of SLOTS)assert.equal(CATALOG.filter(x=>x.classId===c.id&&x.slot===s).length,3);
- assert.equal(CATALOG.filter(x=>x.status==='prototype').length,111);
+ assert.equal(CATALOG.filter(x=>x.status==='prototype').length,114);
 });
 test('robes replace torso and leg slots and allow other pieces',()=>{
  const kit={body:'b',pants:'p',boots:'s',gloves:'g'};
@@ -84,7 +84,7 @@ test('Bone Gardener has six distinct field pieces',()=>{
  assert.deepEqual(items.map(item=>item.slot),['body','pants','robe','gloves','shoulders','boots']);
 });
 
-test('Mirror Duelist exposes its fitted jacket, shoulders and boots',()=>{
+test('Mirror Duelist has six distinct fitted field pieces',()=>{
  const items=CATALOG.filter(item=>item.classId==='mirror-duelist'&&item.status==='prototype');
- assert.deepEqual(items.map(item=>item.slot),['body','shoulders','boots']);
+ assert.deepEqual(items.map(item=>item.slot),['body','pants','robe','gloves','shoulders','boots']);
 });
