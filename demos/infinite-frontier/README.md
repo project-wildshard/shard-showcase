@@ -3489,3 +3489,11 @@ Four weathered coastal shoulders replace a smooth crescent beyond the old harbor
 ```sh
 node demos/infinite-frontier/capture-frostglass-battered-headlands-native.mjs LOCAL_REVIEW_URL OUTPUT_DIR
 ```
+
+### Frostglass: water outside the skiff
+
+The water shader respects the moving skiff’s pitched and rolled hull, preventing the sea surface and reflections from rendering through the deck. Navigation and visible water outside the hull are unchanged.
+
+```sh
+node demos/infinite-frontier/capture-frostglass-skiff-dry-deck-native.mjs LOCAL_REVIEW_URL OUTPUT_DIR
+```

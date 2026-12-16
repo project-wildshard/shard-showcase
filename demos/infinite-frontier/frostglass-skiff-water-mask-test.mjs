@@ -1,0 +1,12 @@
+import assert from 'node:assert/strict';
+import {Matrix4,Group,Vector3} from 'three';
+import {buildFrostglassSkiff,frostglassWetHalfWidth as wet} from './frostglass-inlet-skiff.mjs';
+assert(wet(0,0)>.65&&wet(0,0)<1.13&&wet(-.17,0)<wet(0,0));
+assert.equal(wet(-.60,0),0);assert.equal(wet(0,-3.3),0);assert.equal(wet(0,3.64),0);
+assert(wet(0,-2.98)<wet(0,-2.2)&&wet(0,3.28)<wet(0,2.0));
+const a=buildFrostglassSkiff(),scene=new Group(),target=new Matrix4();
+scene.position.set(486,0,-873);scene.add(a.root);a.update(-314,777,.926,42,3,.31);
+a.writeHullInverse(target);
+const local=new Vector3(.41,.07,1.72),point=local.clone().applyMatrix4(a.root.children[0].matrixWorld).applyMatrix4(target);
+assert(point.distanceTo(local)<1.e-9);a.dispose();
+console.log('Skiff cutout matches the hull section and the pitched, rolling hull frame.');

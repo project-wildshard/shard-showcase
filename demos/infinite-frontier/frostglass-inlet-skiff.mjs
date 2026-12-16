@@ -4,6 +4,33 @@ import {waterLift} from './blackglass-skiff-route.mjs';
 const V=(x=0,y=0,z=0)=>new T.Vector3(x,y,z),C=s=>new T.Color(s),UP=V(0,1);
 const r=(a,b)=>hash(a,b,982712);
 const timber=C('#3c312e'),rim=C('#97756a'),iron=C('#485d63'),sail=C('#454d60'),linen=C('#b3a795');
+// Keep the clip in the skiff frame so pitch, roll, wave lift and floating
+// origin all agree with the built planks. Width comes from the same section
+// used by hull(), with a narrow safety margin inside the exterior.
+export function frostglassWetHalfWidth(y,z){
+ const t=(z+3.25)/6.83;
+ if(t<=.005||t>=.995)return 0;
+ const s=.069*Math.cos(t*6.28)+.18*t**6,dy=y+.34-s;
+ if(dy<=0)return 0;
+ const breadth=.16+1.02*(Math.sin(Math.PI*t)**.76);
+ const angle=Math.acos(Math.max(-1,Math.min(1,1-dy/.60)));
+ return Math.max(0,breadth*Math.sin(Math.min(1.50,angle))-.026);
+}
+export const FROST_SKIFF_WATER_MASK_GLSL=`
+ if(frostHullMaskActive>.5){
+  vec3 k=(frostHullInverse*vec4(surf,1.)).xyz;
+  float u=(k.z+3.25)/6.83;
+  if(u>.005&&u<.995&&abs(k.x)<1.2){
+   float stem=.069*cos(u*6.28)+.18*pow(u,6.);
+   float height=k.y+.34-stem;
+   if(height>0.){
+    float width=.16+1.02*pow(max(0.,sin(u*3.14159265)),.76);
+    float angle=acos(clamp(1.-height/.60,-1.,1.));
+    if(abs(k.x)<width*sin(min(1.50,angle))-.026)discard;
+   }
+  }
+ }
+`;
 function hull(){
  const ps=[],col=[],ix=[],N=58,rows=8;
  for(let i=0;i<=N;i++)for(let j=0;j<=rows;j++){
@@ -56,7 +83,9 @@ export function buildFrostglassSkiff(){
  });
  const rud=new T.BoxGeometry(.085,1.0,.51),rudMat=new T.MeshStandardMaterial({color:'#49586a',roughness:.83}),rudder=new T.Mesh(rud,rudMat);
  rudder.position.set(0,-.29,-3.14);boat.add(rudder);
- return {root,receipt:{hullMetres:6.83,clothSail:true,visibleParts:5},update(x,z,yaw,t,speed=0,turn=0){
+ return {root,receipt:{hullMetres:6.83,clothSail:true,visibleParts:5},
+  writeHullInverse(target){boat.updateWorldMatrix(true,false);return target.copy(boat.matrixWorld).invert();},
+  update(x,z,yaw,t,speed=0,turn=0){
   root.position.set(x,WATER+waterLift(x,z,t),z);root.rotation.y=yaw;
   boat.rotation.z=.035*Math.sin(t*1.36)-turn*.028;
   boat.rotation.x=.017*Math.sin(t*1.87+1.2);trim.rotation.y=.047*Math.sin(t*3.2)+speed*.0043;
