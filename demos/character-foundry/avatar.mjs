@@ -1,3 +1,4 @@
+import {addCrest} from './crest-groom.mjs';
 import {fitTide} from './tide-kit.mjs';
 import {bindJointSurface} from './joint-surface.mjs';
 import {fitBell} from './bell-kit.mjs';
@@ -559,8 +560,8 @@ function formFace(p,s,f,hair,hue,preset,facialHair,eyes){
 
  }
  if(hair==='Shaved')return;
- if(hair==='Crop'||hair==='Braids'||hair==='Side sweep'||hair==='Waves'||hair==='Locs'||hair==='Bob'||hair==='Quiff'||hair==='Topknot'||hair==='Half-up'){
-  const braided=hair==='Braids',swept=hair==='Side sweep',waves=hair==='Waves',locs=hair==='Locs',bob=hair==='Bob',quiff=hair==='Quiff',knot=hair==='Topknot',half=hair==='Half-up',id=f.join(',')+':'+hair;let cap=cropCache.get(id);
+ if(hair==='Crop'||hair==='Braids'||hair==='Side sweep'||hair==='Waves'||hair==='Locs'||hair==='Bob'||hair==='Quiff'||hair==='Topknot'||hair==='Half-up'||hair==='Twin buns'||hair==='High crest'){
+  const braided=hair==='Braids',swept=hair==='Side sweep',waves=hair==='Waves',locs=hair==='Locs',bob=hair==='Bob',quiff=hair==='Quiff',knot=hair==='Topknot',half=hair==='Half-up',twin=hair==='Twin buns',crest=hair==='High crest',id=f.join(',')+':'+hair;let cap=cropCache.get(id);
   if(!cap){
    const L=40,A=64,verts=[],uv=[],tris=[],origin=new T.Vector3(0,.041,-.011),look=new T.Vector3(),start=new T.Vector3();
    for(let j=0;j<=L;j++)for(let i=0;i<=A;i++){
@@ -572,7 +573,7 @@ function formFace(p,s,f,hair,hue,preset,facialHair,eyes){
     const sideburn=Math.exp(-(((sideAngle-1.12)/.104)**2));
     const breakLine=(.004+.006*face)*Math.sin(29*a+.35*Math.sin(9*a))+.003*Math.sin(47*a);
     const edge=-.20+.54*face-.38*back+.026*Math.sin(a*3)+.010*Math.sin(a*5)+.008*face*Math.sin(a*17)
-     +(braided?.095*center-.030*face+.15*back:0)-.36*fringe-(braided?.042:.168)*sideburn+breakLine+(waves?-.15*face-.08*back:bob?-.226*face-.12*back:locs?-.047*face-.015*back:knot?.039*face+.10*back:half?-.085*face-.085*back:0);
+     +(braided?.095*center-.030*face+.15*back:0)-.36*fringe-(braided?.042:.168)*sideburn+breakLine+(waves?-.15*face-.08*back:bob?-.226*face-.12*back:locs?-.047*face-.015*back:knot?.039*face+.10*back:half?-.085*face-.085*back:twin?-.045*face- .06*back:crest?.099*face+.066*back:0);
     const parted=Math.exp(-((Math.atan2(Math.sin(a-.73),Math.cos(a-.73))/.110)**2))*Math.sin(Math.PI*v);
     const sweep=.0102*Math.exp(-((Math.atan2(Math.sin(a-.70),Math.cos(a-.70))/.74)**2))*Math.sin(Math.PI*v)**.74;
     const el=T.MathUtils.lerp(edge,Math.PI*.499,v);
@@ -614,6 +615,11 @@ function formFace(p,s,f,hair,hue,preset,facialHair,eyes){
     float edge=.004+.022*slowly+.013*fineBoundary;
     float rootPx=max(.0039,.64*fwidth(foundryScalp.y));
     diffuseColor.a*=smoothstep(edge-rootPx,edge+rootPx,foundryScalp.y);
+    ${crest?`
+    float clippedSide=abs(sin(6.283185*foundryScalp.x));
+    float fadeHeight=.62*smoothstep(.42,.98,clippedSide);
+    diffuseColor.a*=smoothstep(fadeHeight-rootPx,fadeHeight+rootPx,foundryScalp.y);
+    `:''}
     float bundlePhase=foundryScalp.x*177.+1.9*sin(foundryScalp.y*6.1)+.46*sin(foundryScalp.x*45.);
     float strandMix=mix(.5,.5+.5*cos(bundlePhase*6.283185),1.-smoothstep(.23,.98,fwidth(bundlePhase)));
     float density=.73+.24*rootShade+.17*mix(.5,comb,antialias)+.13*strandMix;
@@ -626,6 +632,7 @@ function formFace(p,s,f,hair,hue,preset,facialHair,eyes){
   if(waves||bob||half){addWaves(p,H,w,cap,{short:bob,halfUp:half});return;}
   if(locs){addLocs(p,H,cap,w);return;}
   if(knot){addTopknot(p,H,cap);return;}
+  if(twin||crest){addCrest(p,H,cap,twin);return;}
   let locks=cropLocks.get(id);
   if(!locks){
    const P=cap.getAttribute('position'),N=cap.getAttribute('normal'),verts=[],indices=[],color=[];
@@ -657,24 +664,6 @@ function formFace(p,s,f,hair,hue,preset,facialHair,eyes){
   const dye=H.clone();dye.vertexColors=true;dye.roughness=.61;
   const locksMesh=mesh(p,locks.clone(),dye);locksMesh.castShadow=false;return;
 
- }
- const front=(a)=>.041+.015*Math.cos(a)-(.040*(1-Math.max(0,Math.cos(a)))+.012*Math.sin(a*3));
- const v=[],ix=[],N=56,M=15;
- for(let j=0;j<=M;j++)for(let i=0;i<=N;i++){
-  const a=2*Math.PI*i/N,t=j/M,b=.008*Math.max(0,Math.cos(a-.55))*Math.sin(Math.PI*.77*t);
-  const r=Math.cos(t*Math.PI*.499),y=front(a)+(Math.max(.110*k,.124)-front(a))*Math.sin(t*Math.PI*.5)+b;
-  const wave=.002*Math.sin(a*19+t*3);
-  v.push((w+.017+wave)*Math.sin(a)*r,y,(-.008+(.097+wave)*Math.cos(a)*r)-.010*t);
- }
- for(let y=0;y<M;y++)for(let x=0;x<N;x++){const a=y*(N+1)+x,b=a+N+1;ix.push(a,a+1,b,b,a+1,b+1);}
- const g=new T.BufferGeometry().setAttribute('position',new T.Float32BufferAttribute(v,3));g.setIndex(ix);g.computeVertexNormals();mesh(p,g,H);
- if(hair==='Twin buns')for(const side of [-1,1]){
-  ball(p,H,side*w*.89,.074,-.046,.040,.038,.045);
-  strip(p,H,[[side*w*.69,.092,.005],[side*w*.96,.077,-.034],[side*w*.98,.060,-.074]],.013);
- }
- if(hair==='High crest')for(let j=0;j<6;j++){
-  const z=.053-j*.026;
-  const tuft=ball(p,H,0,.112-.006*j,z,.026,.037-.003*j,.035);tuft.rotation.x=-.24;
  }
 
 }
