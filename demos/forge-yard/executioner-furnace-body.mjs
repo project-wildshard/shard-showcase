@@ -8,7 +8,7 @@ const materials={
  iron:[0x424749,0x9d9b92,.66,.39], edge:[0x777b7c,0xc8c5b6,.71,.33], casing:[0x293033,0x65625f,.62,.56],
  ivory:[0xb79c71,0xffefd5,.22,.41], throat:[0x1c1a19,0x45403a,.25,.77],
  cloth:[0x55201f,0xb26350,.03,.91], lining:[0x342522,0x714b39,.02,.92], boot:[0x211914,0x654a3c,.07,.84], belt:[0x30211d,0x815638,.11,.77],
- flesh:[0x633b2d,0xb98467,.0,.78], nails:[0x8b5e50,0xb98a78,.01,.63], brass:[0x6c3d1f,0xcda15f,.69,.43], soot:[0x090909,0x1c1a19,.03,.90],
+ charcoal:[0x2b2926,0x70675d,.48,.55], flesh:[0x633b2d,0xb98467,.0,.78], nails:[0x8b5e50,0xb98a78,.01,.63], brass:[0x6c3d1f,0xcda15f,.69,.43], soot:[0x090909,0x1c1a19,.03,.90],
 };
 const noise=(x,y,z)=>.5+.5*Math.sin(67*x+48*y+83*z+6*Math.cos(29*y-34*z));
 
@@ -243,13 +243,24 @@ export function buildFurnaceExecutioner(scene,{batch=false}={}){
  const collar=pressure.get('chest');
  for(const flank of [-1,1]){
   const fold=(u,v)=>{
-   const q=2*u-1,w=Math.sin(Math.PI*.80*v);
-   const pleat=.032*Math.exp(-((u-.32-.087*v)**2)/.036)-
-      .017*Math.exp(-((u-.66+.041*v)**2)/.030);
-   const taper=Math.sin(Math.PI*v)**.8,mouth=.075-.013*flank;
-   return [flank*(.138+(.051+.017*flank)*v+q*(.057-.015*v)+.025*w),
-    1.748-(.211-.031*flank)*v-.032*q*(1-v)+.025*q*q*v,
-    .088+mouth*w-.043*q+.013*Math.sin(q*3.4)*taper+pleat*taper];
+   // Sew the entire upper cross-section back into the existing hood
+   // facing. The former single horizontal start left its far end as
+   // a detached ribbon beside the chin in a front three-quarter view.
+   const top=cowlFacing(flank<0?.097+.069*u:.903-.069*u,.18+.73*u);
+   const pleat=.020*Math.exp(-((u-.34-.071*v)**2)/.046)-
+      .012*Math.exp(-((u-.67+.051*v)**2)/.035);
+   const width=Math.sin(Math.PI*u), reach=Math.sin(Math.PI*v)**.8;
+   const fall=[
+    flank*(.164+.033*flank+(.078-.014*flank)*u),
+    1.505+.035*flank+.029*u+.024*u*u,
+    .103-.099*u+.017*Math.sin(Math.PI*u),
+   ];
+   const ease=v*v*(3-2*v);
+   return [
+    T.MathUtils.lerp(top[0],fall[0],ease)+flank*(.018*reach+pleat*reach),
+    T.MathUtils.lerp(top[1]-.004,fall[1],v)+.010*width*reach,
+    T.MathUtils.lerp(top[2]-.006,fall[2],ease)+.026*width*reach+pleat*reach,
+   ];
   };
   const cloth=surf('Hanging shaped cowl panel '+flank,'head','throat',fold,foldCols,foldRows);
   cloth.frustumCulled=false;
@@ -303,7 +314,7 @@ export function buildFurnaceExecutioner(scene,{batch=false}={}){
   const [x,y,z]=crown(u,0),[a,b,c]=jaw(u,0);
   return [T.MathUtils.lerp(x,a,v),T.MathUtils.lerp(y,b,v),Math.min(z,c)-.021*Math.sin(Math.PI*v)];
  },36,8);
- surf('Blackened cheek and jaw shell','head','casing',jaw,42,23);
+ surf('Blackened cheek and jaw shell','head','charcoal',jaw,42,23);
  for(const side of [-1,1])surf('Folded side wall of the chin shell','head','casing',(u,v)=>{
   const [x,y,z]=jaw(side<0?0:1,v);
   return [x+side*.019*u,y+.013*u,z-.046*u];
@@ -312,14 +323,30 @@ export function buildFurnaceExecutioner(scene,{batch=false}={}){
  // walls follow the jaw surface; extra metal exists only along lower rims.
  for(let row=0;row<3;row++){
   const grille=(u,v)=>{
-   const q=2*u-1, spread=.77-.13*row;
+   const q=2*u-1, spread=.87-.12*row;
    const taper=Math.max(0,1-q*q)**.62;
    const [x,y,z]=jaw(.5+.5*(q*spread+.10*row),.18+.22*row+(.10+.11*v)*taper+.09*q);
-   return [x,y,z+.003+.004*v*taper];
+   return [x,y,z+.003+.003*v*taper];
   };
   surf('Deep dark swept intake window','head','soot',grille,28,6);
-  tube('Lower folded iron intake rim','head','iron',Array.from({length:20},(_,j)=>grille(j/19,1)),.0019);
+  // Forged lips curl over the recess. The exposed edge separates the
+  // three dark openings at the distance where a small painted line
+  // would disappear, leaving the brow as the brightest face plane.
+  const lip=(u,v)=>{
+   const [x,y,z]=grille(.025+.95*u,1);
+   const curl=Math.sin(Math.PI*v*.89);
+   return [x,y-.013*v,z+.012*curl-.007*v*v];
+  };
+  surf('Turned intake lip '+row,'head','charcoal',lip,34,11);
+  tube('Raked polished lip '+row,'head','iron',Array.from({length:22},(_,j)=>lip(j/21,.63)),.0022);
+ 
  }
+ for(const side of [-1,1])surf('Drawn cheek reinforcement','head','charcoal',(u,v)=>{
+  const q=side<0?.07-.055*u:.93+.055*u;
+  const [x,y,z]=jaw(q,.11+.86*v);
+  const width=Math.sin(Math.PI*u)*Math.sin(Math.PI*v);
+  return [x+side*.010*u,y-.007*u,z+.008*width-.005*u*u];
+ },13,21);
  rails('Mail hood leather backing','neck','throat',[[1.50,0,0,.155,.108],[1.59,-.005,0,.132,.125],[1.667,-.009,-.005,.122,.114]]);
  // One indexed surface per metal, not a draw per link. Thin blackened
  // links over the leather make the longer flexible throat read as mail.
@@ -832,13 +859,13 @@ export function buildFurnaceExecutioner(scene,{batch=false}={}){
  const shell=(u,v)=>{
   const a=-1.57+3.14*u,c=Math.cos(a),t=Math.sin(a);
   const roll=Math.sqrt(Math.max(.065,1-Math.pow(.972*v,2.35)));
-  const tail=Math.exp(-((u-.23)**2)/.027);
+  const tail=Math.exp(-((u-.24)**2)/.038);
   const lip=Math.pow(v,3.4);
   const split=Math.exp(-((u-.54+.11*v)**2)/.011)*lip;
-  const crest=.077*tail*lip-.101*split+.048*lip;
+  const crest=.060*tail*lip-.082*split+.043*lip;
   const x=.257+.198*roll*c-.021*v+.062*tail*lip-.018*split;
   const y=1.412+.273*v+.034*c+.029*t*Math.sin(Math.PI*v)+crest;
-  const z=-.051+.184*roll*t-.038*v*v-.044*tail*lip+.018*split;
+  const z=-.051+.184*roll*t-.031*v*v-.029*tail*lip+.014*split;
   return [x,y,z];
  };
  surf('Domed iron shoulder hood','upperL','casing',shell,44,24);
