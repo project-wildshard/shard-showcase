@@ -27,9 +27,9 @@ export {BODIES,FACES,HAIR,SKIN,FACIAL_HAIR,EYE_TONES};
 const cropCache=new Map(),cropLocks=new Map(),browCache=new Map();
 const hairPalette=[0x211914,0x3f281a,0x692e21,0xac8351,0xa8a6a4];
 const material=(color,roughness=.72,metalness=.0)=>new T.MeshStandardMaterial({color,roughness,metalness,side:T.DoubleSide});
-function skinSurface(color,region,brow=0x211914,facialHair='Clean-shaven'){
+function skinSurface(color,region,brow=0x211914,facialHair='Clean-shaven',hero=false){
  const m=new T.MeshPhysicalMaterial({color,roughness:.65,metalness:0,side:T.DoubleSide,ior:1.39,specularIntensity:.57,clearcoat:.12,clearcoatRoughness:.43});
- m.customProgramCacheKey=()=>'foundry-skin-grain-v10:'+region;
+ m.customProgramCacheKey=()=>'foundry-skin-grain-v11:'+region+':'+hero;
  m.onBeforeCompile=sh=>{
   const faceMap=region==='face';
   if(faceMap){sh.uniforms.faceDetail={value:detailMap};sh.uniforms.browTint={value:new T.Color(brow)};sh.uniforms.beardStrength={value:facialHair==='Short beard'?1:facialHair==='Stubble'?.54:0};}
@@ -86,6 +86,20 @@ function skinSurface(color,region,brow=0x211914,facialHair='Clean-shaven'){
     float spot=smoothstep(.69,.91,flNoise(h*vec3(405.,486.,424.)))*sunPatch;
     float spotAA=1.-smoothstep(.30,1.25,length(fwidth(h))*440.);
     diffuseColor.rgb*=1.-.15*spot*spotAA;
+    ${hero?`
+    // A narrow, already healed cheek mark. The profile break and subtle
+    // color gradient stay with the actual skin, even under moving light.
+    float traceX=.049+.45*(h.y+.019)+.0008*sin(h.y*373.);
+    float traceFall=smoothstep(-.048,-.041,h.y)*(1.-smoothstep(-.004,.003,h.y))*smoothstep(.037,.059,h.z);
+    float trace=exp(-pow((h.x-traceX)/.00122,2.))*traceFall;
+    float borderMark=exp(-pow((h.x-traceX+.00135)/.0023,2.))*traceFall;
+    diffuseColor.rgb*=mix(vec3(1.),vec3(.95,.76,.78),.27*borderMark);
+    diffuseColor.rgb*=mix(vec3(1.),vec3(1.10,1.02,1.035),.46*trace);
+    vec3 freckles=fract(h*vec3(530.,480.,371.))-.5;
+    float freckle=smoothstep(.70,.95,flHash(floor(h*vec3(530.,480.,371.))));
+    freckle*=1.-smoothstep(.085,.21,length(freckles));
+    diffuseColor.rgb*=1.-.23*freckle*spotAA*sunPatch;
+    `:''}
     float lipFront=smoothstep(.077,.093,h.z);
     float lipCrest=-.043+.0019*flZone(vec2(abs(h.x),0.),vec2(.007,0.),vec2(.005,1.))-.004*smoothstep(.014,.030,abs(h.x));
     float upperLip=exp(-pow((h.y-lipCrest)/.0049,2.));
@@ -376,7 +390,7 @@ const sculptMixes={
  Fine:[.03,.03,.08,.15,.31,.40],Angular:[.29,.06,.41,.11,.03,.10],Rounded:[.08,.11,.05,.43,.23,.10],
 };
 function formFace(p,s,f,hair,hue,preset,facialHair,eyes){
- const [w,jaw,len,nose]=f,k=len/.08,B=skinSurface(s,'face',hairPalette[hue]??hairPalette[0],facialHair),H=material(hairPalette[hue]??hairPalette[0],.87);
+ const [w,jaw,len,nose]=f,k=len/.08,B=skinSurface(s,'face',hairPalette[hue]??hairPalette[0],facialHair,preset==='Angular'),H=material(hairPalette[hue]??hairPalette[0],.87);
  // The CC0 head-only topology has sculpted lids, jawline, nose and
  // ears. The template supplies connectivity, not the appearance:
  // our preset deltas remain intentionally subtle and continuous.
@@ -443,9 +457,13 @@ function formFace(p,s,f,hair,hue,preset,facialHair,eyes){
    const chin=bell(x,.003,.033)*bell(y,-.071,.018)*front;
    const edge=bell(Math.abs(x),.056,.024)*bell(y,-.054,.029)*front;
    const cheek=bell(Math.abs(x),.053,.023)*bell(y,-.017,.020)*front;
-   points[i]+=.0032*bridge-.0018*chin+Math.sign(x)*.0026*edge;
-   points[i+1]+=.0027*chin+.0043*cheek*(x<0?.75:1.);
-   points[i+2]+=.0039*bridge+.0053*chin+.0036*cheek-.0022*edge;
+   const cheekBase=bell(Math.abs(x),.045,.020)*bell(y,-.038,.019)*front;
+   const smileRoot=bell(Math.abs(x),.023,.0094)*bell(y,-.030,.017)*front;
+   const browArch=bell(Math.abs(x),.038,.024)*bell(y,.040,.017)*front;
+   const trace=bell(x,.049+.45*(y+.019),.0028)*bell(y,-.023,.016)*front;
+   points[i]+=.0026*bridge-.0018*chin+Math.sign(x)*.0022*edge+(x>0?.0016:-.0009)*cheekBase;
+   points[i+1]+=.0018*chin+.0047*cheek*(x<0?.64:1.)+.0019*browArch*(x>0?.83:-.30);
+   points[i+2]+=.0041*bridge+.0038*chin+.0046*cheek-.0030*edge-.002*cheekBase-.0012*smileRoot-.00091*trace;
   }
 
  }
