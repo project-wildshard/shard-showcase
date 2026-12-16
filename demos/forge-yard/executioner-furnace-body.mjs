@@ -119,30 +119,47 @@ export function buildFurnaceExecutioner(scene){
  };
  // Tall soot-wrapped head with a single large ivory downward slash. Dark
  // sidewalls on the face make the opening a physical recess, not a decal.
- rails('Collapsed cowl','head','throat',[[1.61,0,-.03,.105,.098],[1.70,-.008,-.01,.124,.126],[1.83,-.012,-.015,.140,.131],[1.94,.006,-.025,.099,.100],[1.995,.006,-.048,.014,.018]]);
- const plate=(u,v,lip=0)=>{
-  const q=2*u-1,k=Math.abs(q);
-  const width=.139*(1-.28*v)+.026*Math.sin(Math.PI*v),x=q*width-.026*v;
-  const bottom=1.775-.141*v+.053*k**1.5-.036*q*v;
-  return [x,bottom,.135+.061*(1-k**.92)+.033*v-.021*v*v-lip];
+ // The approved target has a draped hood and a narrow pale brow, not a
+ // full white hockey mask. Cut the dark planes into it before adding steel.
+ const shroud=(u,v)=>{
+  const a=.52+u*(Math.PI*2-1.04);
+  const t=Math.sin(Math.PI*.82*v), sag=.099*v**2;
+  const w=.157-.061*v+.061*t-.125*v**8;
+  const d=.120+.045*t-.108*v**6;
+  const folds=(.014*Math.sin(5*a+3*v)+.008*Math.cos(8*a-4*v))*Math.sin(Math.PI*v)**1.14;
+  const front=Math.max(0,Math.cos(a));
+  return [(w+folds)*Math.sin(a)-.015*v*v,1.492+.478*v+.052*t*front-.032*(1-v)*Math.sin(a),-.030-sag+(d+folds*.70)*Math.cos(a)+.055*front*(1-v*v)];
  };
- const crown=(u,v,lip=0)=>{
+ surf('Tailored swept furnace hood','head','throat',shroud,43,26);
+ for(const u of [0,1]){
+  tube('Reinforced hood edge','head','belt',Array.from({length:22},(_,j)=>shroud(u,j/21)),.006);
+  // Cloth intentionally sweeps past the sides of the grill.
+  const bias=u<.5?-1:1;
+  surf('Hood temple return','head','throat',(u,v)=>{
+   const [x,y,z]=shroud(bias<0?0:1,v);
+   return [x-bias*u*.043*(1-.52*v),y+.014*u,z+.009*u];
+  },8,22);
+ }
+ for(const u of [.32,.53,.70])tube('Long thread seam following the cowl fold','head','casing',Array.from({length:13},(_,j)=>shroud(u+.035*Math.sin(j/6),.14+.74*j/12)),.0026);
+ const crown=(u,v)=>{
   const q=2*u-1,k=Math.abs(q);
-  return [q*(.136-.038*v),1.842+.124*v-.063*k-.042*q+.024*Math.sin(Math.PI*v),.163+.05*(1-k)-.083*v*v-lip];
+  return [q*(.103-.021*v),1.812+.101*v-.034*k-.011*q,.137+.053*(1-k)-.048*v*v];
  };
- for(const [label,fn] of [['Slashed ivory brow',crown],['Slashed ivory jaw',plate]]){
-  surf(label,'head','ivory',fn);
-  for(const x of [0,1])surf(label+' iron return','head','edge',(u,v)=>fn(x,v,u*.027),4,12);
+ surf('Scorched ivory forehead','head','ivory',crown,24,16);
+ tube('Scoured lower edge of enamel','head','edge',Array.from({length:13},(_,j)=>crown(j/12,0)),.004);
+ surf('Dark curved cavity behind the breathing grille','head','soot',(u,v)=>{
+  const q=2*u-1;
+  return [q*(.113-.029*v),1.818-.166*v-.022*q*q,.145+.034*(1-q*q)-.020*v];
+ },22,16);
+ for(let row=0;row<4;row++){
+  const w=.099-.013*row, y=1.785-.029*row;
+  const section=(u,v)=>{
+   const q=2*u-1;
+   return [q*w,y-.014*v-.024*q*q+.008*q,.157+.037*(1-q*q)-.005*row+.010*v];
+  };
+  surf('Rounded mask breathing slat','head','iron',section,20,5);
+  tube('Flush collar of worn visor metal','head','edge',Array.from({length:11},(_,j)=>section(j/10,0)),.0026);
  }
- surf('Black recessed sight','head','soot',(u,v)=>{
-  const [x,y,z]=crown(u,0);const [_,ly]=plate(u,0);
-  return [x,y+(ly-y)*v,z-.024];
- });
- for(const side of [-1,1]){
-  tube('Cut ventilation kerf','head','soot',[[side*.095,1.77,.158],[side*.112,1.738,.153],[side*.102,1.711,.166]],.0074);
-  tube('Recessed mask side brace','head','casing',[[side*.124,1.861,.100],[side*.149,1.815,.096],[side*.138,1.747,.107]],.018);
- }
- tube('Broken left seam','head','soot',[[.048,1.909,.172],[.027,1.868,.197],[.049,1.840,.188]],.0046);
  rails('High collar','neck','belt',[[1.53,0,0,.124,.102],[1.62,-.005,0,.126,.114],[1.67,-.009,-.005,.103,.105]]);
  // The torso has a long tapered sternum, in one plow shape rather than
  // pectoral domes. The material break follows the neck-to-belt bias.
@@ -153,6 +170,20 @@ export function buildFurnaceExecutioner(scene){
    .117+.12*Math.sin(v*2.3)*(1-.74*k)+.043*(1-k**.72)-.025*(v-.4)**2];
  };
  surf('Sloped single breast forge','chest','iron',keel,28,20);
+ // Turn the breast into the visible flank and close it with the dark backing.
+ for(const k of [-1,1]){
+  const travel=k<0?.108:.137;
+  const flank=(u,v)=>{
+   const a=k*(.81+u*.98),x=(.164+travel*v)*Math.sin(a),z=(.142+.072*Math.sin(v*1.9))*Math.cos(a);
+   return [x,1.172+.390*v+.054*Math.sin(Math.PI*u)*v,z-.013*v];
+  };
+  surf('Folded underarm plastron','chest','casing',flank,19,14);
+  tube('Roll into the leather cuff','chest','edge',Array.from({length:9},(_,j)=>flank(.07,.18+.57*j/8)),.0042);
+ }
+ for(let i=0;i<3;i++){
+  const y=1.11+.052*i,r=.158+.013*i;
+  rails('Overlapping lower steel rib '+i,'chest',i===0?'casing':'iron',[[y,0,.006,r,.139],[y+.044,0,.005,r+.018,.158]],-1.28,1.28,22);
+ }
  tube('Burnished breast break','chest','edge',[keel(0,0),keel(.30,.04),keel(.51,0),keel(.76,.039),keel(1,0)],.0052);
  tube('Offset front harness','chest','belt',[[.178,1.492,.16],[.068,1.382,.226],[-.070,1.275,.219],[-.143,1.163,.190]],.020);
  rails('Wide saddler belt','pelvis','belt',[[.983,0,0,.174,.14],[1.019,0,0,.182,.152],[1.089,0,.002,.16,.148]]);
@@ -167,10 +198,21 @@ export function buildFurnaceExecutioner(scene){
   const hem=(.028*Math.cos(7*u)+.017*Math.sin(23*u)+.012*Math.cos(41*u))*v**4;
   return [-.054-span*Math.sin(a),1.653-.05*Math.sin(a)-drop+hem,span*Math.cos(a)-.094*v*rear];
  };
- surf('Crimson mourning mantle','chest','cloth',mantle,36,26);
- tube('Weathered black wool binding','chest','throat',Array.from({length:27},(_,i)=>mantle(i/26,.987)),.0045);
+ const mantleParts=[surf('Crimson mourning mantle','chest','cloth',mantle,36,26),
+  tube('Weathered black wool binding','chest','throat',Array.from({length:27},(_,i)=>mantle(i/26,.987)),.0045)];
  for(const a of [.23,.44,.59]){
-  tube('Gathered spine seam','chest','belt',Array.from({length:8},(_,i)=>mantle(a+.027*(i/7)**1.6,.17+.63*i/7).map((v,k)=>v+(k===2?-.004:0))),.0034);
+  mantleParts.push(tube('Gathered spine seam','chest','belt',Array.from({length:8},(_,i)=>mantle(a+.027*(i/7)**1.6,.17+.63*i/7).map((v,k)=>v+(k===2?-.004:0))),.0034));
+ }
+ // Pin the yoke, moving binding, seams, and wool from the same field.
+ for(const o of mantleParts){
+  const src=o.geometry.attributes.position, delta=new Float32Array(src.count*3);
+  for(let i=0;i<src.count;i++){
+   const x=src.getX(i), y=src.getY(i), z=src.getZ(i);
+   const w=T.MathUtils.smoothstep(1.47-y,0,.47)*T.MathUtils.smoothstep(.093-z,0,.36);
+   delta.set([(-.10+.12*Math.sin(8*x))*w,.155*w,-.196*w],i*3);
+  }
+  o.geometry.morphAttributes.position=[new T.Float32BufferAttribute(delta,3)];
+  o.geometry.morphTargetsRelative=true;o.updateMorphTargets();
  }
  const pocket=(u,v,s)=>{
   const q=2*u-1, r=s<0?1:.73, off=s<0?-.073:.022;
@@ -202,54 +244,47 @@ export function buildFurnaceExecutioner(scene){
   limb('Lasted iron toe with low flat sole','foot','throat',[[.014,.207,.062,.077,.144],[.047,.206,.074,.082,.147],[.089,.206,.065,.079,.137],[.142,.204,.007,.063,.069]]);
   limb('Raised toe shell','foot','iron',[[.036,.206,.076,.080,.141],[.067,.206,.077,.079,.147],[.099,.205,.062,.071,.116]],-.99,.99);
  }
+ // A lowered, sculpted steel shoulder in the target's silhouette;
+ // behind each overlapping rib is a dark recess carrying a real hot face.
  const shell=(u,v)=>{
-  const a=-1.33+2.66*u, c=Math.cos(a), t=Math.sin(a);
-  const x=.319+(.205-.105*v)*c-.061*v;
-  const y=1.471+.394*v+.115*c*(Math.sin(Math.PI*v)**1.6)+.033*t*v;
-  return [x,y,-.023+(.173-.069*v)*t-.102*v*v];
+  const a=-1.46+2.92*u,c=Math.cos(a),t=Math.sin(a);
+  const x=.245+(.258-.088*v)*c-.008*v;
+  const y=1.453+.242*v+.057*c*(Math.sin(Math.PI*v)**1.3)+.018*t*v;
+  return [x,y,-.012+(.159-.019*v)*t-.035*v*v];
  };
- surf('Hooked counterweight carapace','upperL','casing',shell,30,16);
- for(const v of [0,1])surf('Hemmed carapace closure','upperL','iron',(u,t)=>{
-  const [x,y,z]=shell(u,v);return [T.MathUtils.lerp(x,.297,t),y-(v>.5?1:-1)*.035*t,T.MathUtils.lerp(z,-.062,t*.92)];
+ surf('Domed iron shoulder hood','upperL','casing',shell,30,16);
+ for(const v of [0,1])surf('Hemmed shoulder closure','upperL','iron',(u,t)=>{
+  const [x,y,z]=shell(u,v);return [T.MathUtils.lerp(x,.252,t),y-(v>.5?1:-1)*.034*t,T.MathUtils.lerp(z,-.025,t*.92)];
  },24,5);
- // The inset around the furnace's external-facing hinge makes the cap read
- // as a counterweight on the shoulder, not an empty tube.
- for(const j of [0,1])sphere('Hammered carapace hinge pin','upperL','brass',[.419,1.678+j*.083,-.128],[.040,.031,.038]);
- for(const u of [0,1])tube('Rolled shoulder return','upperL','edge',Array.from({length:9},(_,j)=>shell(u,j/8)),.011);
- tube('Chipped shoulder crown','upperL','edge',Array.from({length:12},(_,j)=>shell(j/11,.93)),.010);
+ for(const u of [0,1])tube('Rolled shoulder return','upperL','edge',Array.from({length:9},(_,j)=>shell(u,j/8)),.008);
  for(let i=0;i<3;i++){
-  const x=.454+i*.002,y=1.673-i*.069,z=.014;
-  const hinge=new T.Group();hinge.position.set(x-.026,y+.020,z-.118);hinge.userData.p=hinge.position.toArray();
+  const x=.321+i*.029,y=1.655-i*.067,z=.005;
+  const hinge=new T.Group();hinge.position.set(x-.041,y+.005,z-.008);hinge.userData.p=hinge.position.toArray();
   const name='Furnace louver '+i;hinge.name=name;bind('upperL',hinge,name);const q=hinge.quaternion.clone();
   const line=(u,v)=>{
-   const t=2*u-1;
-   return [x+.073*(1-t*t)+.037*v,y+.035*t-.034*v-.024*t*t,z+.146*t+.037*v];
+   const a=-1.26+2.52*u,c=Math.cos(a),t=Math.sin(a);
+   return [x+(.172+.022*v-.020*i)*c-.029*v,y-.088*v-.048*Math.abs(t)**1.6+.022*c,z+(.163-.008*i+.013*v)*t];
   };
   surf('Black sunken gasket','upperL','soot',(u,v)=>{
    const [px,py,pz]=line(u,v);
-   return [px-.004,py-.040,pz];
-  },18,6);
+   return [px-.015,py-.037,pz];
+  },22,6);
   surf('Recessed live furnace slit','upperL',i===1?'ember':'fire',(u,v)=>{
-   const [px,py,pz]=line(.12+.76*u,v);
-   return [px-.001,py-.045,pz];
-  },18,4);
-  surf('Overlapping rolled iron shutter','upperL','iron',line,22,8,name);
-  for(const u of [.13,.84])tube('Copper pressure yoke','upperL','brass',Array.from({length:7},(_,i)=>{
-   const [x,y,z]=line(u+.015*Math.sin(i*.55),i/6);return [x+.007,y,z];
-  }),.008,name);
-  tube('Burnished shutter cut','upperL','edge',Array.from({length:10},(_,j)=>line(j/9,1)),.0062,name);
+   const [px,py,pz]=line(.1+.80*u,v);
+   return [px-.017,py-.037,pz];
+  },22,4);
+  surf('Overlapping rolled iron shutter','upperL','iron',line,27,9,name);
+  tube('Burnished shutter cut','upperL','edge',Array.from({length:14},(_,j)=>line(j/13,1)),.0061,name);
   shutters.push({hinge,q,sign:1-i*.11});
  }
- // The moving metal has a stationary copper feed tube on the opposite
- // edge; it anchors the silhouette to the upper arm and neck.
- tube('Rear copper return','upperL','brass',[[.232,1.584,-.084],[.215,1.686,-.144],[.262,1.758,-.208],[.363,1.683,-.181],[.396,1.607,-.125]],.018);
- tube('Black insulated bypass','upperL','throat',[[.213,1.549,-.112],[.249,1.474,-.190],[.359,1.487,-.202],[.446,1.553,-.125]],.015);
+ tube('Rear copper return','upperL','brass',[[.222,1.571,-.088],[.253,1.648,-.162],[.337,1.633,-.176],[.408,1.537,-.147]],.014);
  const spill=new T.PointLight(0xff793a,0,1.23,2);
  spill.position.set(.503,1.61,.115);
  bind('upperL',spill);
  const hingeAxis=new T.Vector3(.15,.06,1).normalize(), rot=new T.Quaternion();
  return {
-  update(open,heat,settled){
+  update(open,heat,settled,float=0){
+   for(const o of mantleParts)o.morphTargetInfluences[0]=settled?0:Math.min(1,.74*open+.33*float);
    for(const {hinge,q,sign} of shutters)hinge.quaternion.copy(q).multiply(rot.setFromAxisAngle(hingeAxis,-sign*open*.94));
    fire.emissiveIntensity=settled?.015:.075+1.09*heat;
    ember.emissiveIntensity=settled?.01:.03+1.72*heat;

@@ -102,10 +102,19 @@ try{
  if(furnaceBody){
   // Two authored light directions, not a glowing outline. Keep the floor
   // and telegraph visible, let the steel and wool resolve separately.
-  key.color.setHex(0xffc190);key.intensity=2.6;key.position.set(0.4,4.5,2.1);
-  rim.position.set(6,3,-4);
-  scene.environmentIntensity=.29;
-  render.toneMappingExposure=1.09;
+  key.color.setHex(0xffead2);key.intensity=3.05;key.position.set(3.7,6.4,1.15);
+  rim.position.set(-4,4,-5);rim.color.setHex(0xbbd9fa);rim.intensity=1.62;
+  scene.environmentIntensity=.39;
+  render.toneMappingExposure=1.11;
+  render.shadowMap.enabled=true;
+  render.shadowMap.type=T.PCFShadowMap;
+  key.target.position.set(0,0,-1.2);scene.add(key.target);
+  key.castShadow=true;
+  const shadowRes=innerWidth<600?768:1024;
+  key.shadow.mapSize.set(shadowRes,shadowRes);
+  Object.assign(key.shadow.camera,{left:-5.5,right:5.5,top:5.5,bottom:-5.5,near:.25,far:21});
+  key.shadow.camera.updateProjectionMatrix();
+  key.shadow.bias=-.00023;key.shadow.normalBias=.013;
  }
  if(furnaceLight){
   render.shadowMap.enabled=true;render.shadowMap.type=T.PCFShadowMap;
@@ -123,7 +132,7 @@ try{
  let gantryClock=0;
  const tideNotice=$('tide');
  const dressing=coast?createBreakwaterDressing(scene,COVER):createFoundryDressing(scene,COVER);
- if(furnaceLight)scene.traverse(o=>{
+ if(furnaceLight||furnaceBody)scene.traverse(o=>{
   if(o.isMesh&&o.material&&!o.material.transparent)o.receiveShadow=true;
  });
  if(coast){
@@ -163,7 +172,7 @@ try{
   const hand=g.scene.getObjectByName('grip_R');
   const clips=Object.fromEntries(g.animations.map(a=>[a.name,a]));
   if(!hand||!g.scene.getObjectByName('ground_socket')||heroClips.some(n=>!clips[n]))throw Error('Walker rig or animation missing');
-  if(furnaceLight)g.scene.traverse(o=>{
+  if(furnaceLight||furnaceBody)g.scene.traverse(o=>{
    if(o.isMesh){o.castShadow=true;o.receiveShadow=true;}
   });
   alivePlayer.add(g.scene);hand.add(grip);
@@ -761,7 +770,7 @@ try{
      const t=enemy.bellows?bellowsPhase(enemy):0;
      const rise=clamp((t-.19)/.64,0,1), fall=clamp(1-(t-1.23)/.60,0,1);
      const open=rise*rise*(3-2*rise)*fall;
-     actor.furnaceBody.update(open,open*(.49+.51*clamp((t-.61)/.54,0,1)),down);
+     actor.furnaceBody.update(open,open*(.49+.51*clamp((t-.61)/.54,0,1)),down,actor.stalk?.blend??0);
      wrap.dataset.furnaceOpen=open.toFixed(3);
     }
     actor.contact?.update();
