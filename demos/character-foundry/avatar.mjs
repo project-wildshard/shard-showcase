@@ -1288,7 +1288,7 @@ export function buildAvatar(options,catalog,classes){
  const pose=(phase,walk)=>{
   const a=walk?Math.sin(phase):0;
   const ankleFloor=soleHeight(Boolean(kit.boots));
-  pelvis.position.y=walk?ankleFloor+(.803+.009*Math.cos(2*phase))*L:standHeight(L,Boolean(kit.boots));
+  pelvis.position.y=walk?ankleFloor+(.803+.009*Math.cos(2*phase))*L:standHeight(L,Boolean(kit.boots))-(.010+.0018*Math.sin(phase*.23))*L;
   const breath=walk?0:Math.sin(phase*.28);
   spine.rotation.y=walk?.077*a:.022*Math.sin(phase*.16);
   spine.rotation.z=walk?.021*Math.cos(phase):.012*breath;
@@ -1311,7 +1311,13 @@ export function buildAvatar(options,catalog,classes){
     const target=strideTarget(phase,i,L,ankleFloor);
     const {thigh,shin}=solveLeg(target.y-pelvis.position.y-l.upper.position.y,target.z,L);
     l.upper.rotation.x=thigh;l.lower.rotation.x=shin;l.foot.rotation.x=target.pitch-thigh-shin;
-   }else{l.upper.rotation.x=l.lower.rotation.x=l.foot.rotation.x=0;}
+   }else{
+    // A small lead foot and relaxed knees keep both soles planted
+    // while the torso breathes. The stance uses the same solver as gait.
+    const targetZ=(i?.053:-.046)*L;
+    const {thigh,shin}=solveLeg(ankleFloor-pelvis.position.y-l.upper.position.y,targetZ,L);
+    l.upper.rotation.x=thigh;l.lower.rotation.x=shin;l.foot.rotation.x=-thigh-shin;
+   }
    if(l.legSkin?.surface.visible)l.legSkin.frame();
   });
   arms.forEach((j,i)=>{
