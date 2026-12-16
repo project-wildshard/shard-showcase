@@ -28,7 +28,7 @@ function label(text,id,values,node,callback){
  s.addEventListener('change',()=>callback(s.value));node.append(l);return s;
 }
 function refresh(){
- if(avatar){scene.remove(avatar.root);const mats=new Set();avatar.root.traverse(o=>{if(o.isMesh){o.geometry.dispose();mats.add(o.material);}});for(const m of mats)m.dispose();}
+ if(avatar){scene.remove(avatar.root);const mats=new Set();avatar.root.traverse(o=>{if(o.isMesh){o.geometry.dispose();for(const m of (Array.isArray(o.material)?o.material:[o.material]))mats.add(m);}});for(const m of mats)m.dispose();}
  avatar=buildAvatar(state,CATALOG,CLASSES);scene.add(avatar.root);
  for(const k of ['body','face','hair','tone','hue'])q('#'+k).value=String(state[k]);
  for(const slot of SLOTS)q('#slot-'+slot).value=state.kit[slot]??'';
@@ -37,7 +37,7 @@ function refresh(){
  document.body.dataset.kit=JSON.stringify(state.kit);
 }
 const char=q('#character');
-label('Body preset','body',Object.keys(BODIES).map(x=>[x,x==='Orin'?'Orin · masculine':'Mira · feminine']),char,v=>{state.body=v;refresh();});
+label('Body preset','body',Object.entries(BODIES).map(([id,shape])=>[id,shape.label]),char,v=>{state.body=v;refresh();});
 label('Face','face',Object.keys(FACES).map(x=>[x,x]),char,v=>{state.face=v;refresh();});
 label('Hair','hair',HAIR.map(x=>[x,x]),char,v=>{state.hair=v;refresh();}).value=state.hair;
 label('Skin','tone',SKIN.map((_,i)=>[i,'Tone '+(i+1)]),char,v=>{state.tone=+v;refresh();}).value=String(state.tone);
