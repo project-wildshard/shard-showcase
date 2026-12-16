@@ -3441,3 +3441,11 @@ Over 1,800 beveled stone setts replace the perfectly flat paving quads. Two low 
 ```sh
 node demos/infinite-frontier/capture-frostglass-harbor-worn-setts-native.mjs LOCAL_REVIEW_URL OUTPUT_DIR
 ```
+
+### Frostglass: woven signs in the harbor wind
+
+Seven signs hang from off-lane cedar and iron fittings. The upper edge stays fixed while the cloth moves on the scene clock; the street layout and collision stay unchanged.
+
+```sh
+node demos/infinite-frontier/capture-frostglass-harbor-wind-cloth-native.mjs LOCAL_REVIEW_URL OUTPUT_DIR
+```

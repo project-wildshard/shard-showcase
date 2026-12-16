@@ -1,0 +1,13 @@
+import assert from 'node:assert/strict';
+import {buildHarborWindCloth,harborWindClothNear} from './frostglass-harbor-wind-cloth.mjs';
+import {coldwaterStep} from './frostglass-inlet-field.mjs';
+const time={value:1},a=buildHarborWindCloth(time),mesh=a.root.children[0],g=mesh.geometry;
+assert(a.receipt.banners===7&&a.receipt.clothPanels===1680&&a.receipt.draws===1&&a.receipt.anchored&&a.receipt.clockDriven);
+assert(g.attributes.position.count===g.attributes.clothWind.count&&g.attributes.position.array.every(Number.isFinite));
+const w=g.attributes.clothWind.array;
+for(let i=0;i<w.length;i+=4)assert(w[i]>=0&&w[i]<=1&&w[i+1]>=0&&w[i+1]<=1&&w[i+3]>=0&&w[i+3]<=.311);
+const shader={uniforms:{},vertexShader:'#include <begin_vertex>'};mesh.material.onBeforeCompile(shader);
+assert(shader.uniforms.harborClothTime===time&&shader.vertexShader.includes('transformed.xz+=clothBend*bend'));
+const p=coldwaterStep(386);
+assert(harborWindClothNear(p.x,p.z)&&!harborWindClothNear(p.x+900,p.z));
+a.dispose();console.log(a.receipt);
