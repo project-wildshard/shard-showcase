@@ -1,4 +1,5 @@
 import * as T from 'three';
+import {installStudioLight} from './studio-light.mjs';
 import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
 import {CLASSES,CATALOG,SLOTS,equip} from './catalog.mjs';
 import {BODIES,FACES,HAIR,SKIN,buildAvatar} from './avatar.mjs';
@@ -8,18 +9,19 @@ const state={...DEFAULT_LOADOUT,kit:{},walk:false};
 const scene=new T.Scene(),renderer=new T.WebGLRenderer({antialias:true});
 renderer.setPixelRatio(Math.min(devicePixelRatio,1.75));
 renderer.outputColorSpace=T.SRGBColorSpace;
-renderer.shadowMap.enabled=true;renderer.shadowMap.type=T.PCFShadowMap;renderer.toneMapping=T.ACESFilmicToneMapping;renderer.toneMappingExposure=1.17;
+renderer.shadowMap.enabled=true;renderer.shadowMap.type=T.PCFShadowMap;renderer.toneMapping=T.ACESFilmicToneMapping;renderer.toneMappingExposure=1.07;
 mount.prepend(renderer.domElement);
-scene.background=new T.Color(0x202826);scene.fog=new T.Fog(0x202826,4.2,14);
+scene.background=new T.Color(0x22282b);scene.fog=new T.Fog(0x22282b,4.2,14);
 const camera=new T.PerspectiveCamera(34,1,.045,40);
 camera.position.set(1.35,1.20,3.68);
 const controls=new OrbitControls(camera,renderer.domElement);controls.target.set(0,.78,0);controls.enableDamping=true;controls.minDistance=1.60;controls.maxDistance=8;controls.maxPolarAngle=Math.PI*.57;controls.update();
-const hemi=new T.HemisphereLight(0xe8eff3,0x585046,2.1);scene.add(hemi);
-const key=new T.DirectionalLight(0xffeee0,3.5);key.position.set(2.5,4,3);key.castShadow=true;key.shadow.mapSize.set(1024,1024);key.shadow.camera.left=-2;key.shadow.camera.right=2;key.shadow.camera.top=2;key.shadow.camera.bottom=-2;key.shadow.normalBias=.015;scene.add(key);
-const rim=new T.DirectionalLight(0xb9d5dc,2.4);rim.position.set(-2.7,2.8,-3.7);scene.add(rim);
-const floor=new T.Mesh(new T.PlaneGeometry(25,25),new T.MeshStandardMaterial({color:0x1c2422,roughness:.92}));floor.rotation.x=-Math.PI/2;floor.position.y=-.02;floor.receiveShadow=true;scene.add(floor);
-const pedestal=new T.Mesh(new T.CylinderGeometry(.53,.56,.068,96),new T.MeshStandardMaterial({color:0x3f4945,roughness:.66,metalness:.17}));pedestal.position.y=-.034;pedestal.receiveShadow=true;scene.add(pedestal);
-const grid=new T.GridHelper(10,40,0x354944,0x2c3532);grid.position.y=-.018;scene.add(grid);
+const hemi=new T.HemisphereLight(0xe8eff3,0x635750,.81);scene.add(hemi);
+const key=new T.DirectionalLight(0xffede2,2.55);key.position.set(2.5,4,3);key.castShadow=true;key.shadow.mapSize.set(1024,1024);key.shadow.camera.left=-2;key.shadow.camera.right=2;key.shadow.camera.top=2;key.shadow.camera.bottom=-2;key.shadow.normalBias=.005;scene.add(key);
+const rim=new T.DirectionalLight(0xc3d9ed,1.25);rim.position.set(-2.7,2.8,-3.7);scene.add(rim);
+installStudioLight(scene,renderer);
+const floor=new T.Mesh(new T.PlaneGeometry(25,25),new T.MeshStandardMaterial({color:0x191e20,roughness:.94}));floor.rotation.x=-Math.PI/2;floor.position.y=-.02;floor.receiveShadow=true;scene.add(floor);
+const pedestal=new T.Mesh(new T.CylinderGeometry(.53,.56,.068,96),new T.MeshStandardMaterial({color:0x353e41,roughness:.72,metalness:.08}));pedestal.position.y=-.034;pedestal.receiveShadow=true;scene.add(pedestal);
+
 let avatar;
 const available=CATALOG.filter(x=>x.status==='prototype');
 function label(text,id,values,node,callback){

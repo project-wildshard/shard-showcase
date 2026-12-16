@@ -1,6 +1,10 @@
 // A preview stride in character-local space. The support foot moves at a
 // constant speed relative to the pelvis, as it would on a treadmill.
 const TAU=2*Math.PI,STANCE=.61,REACH=.124;
+// Feet are not scaled with leg length, so support height is in
+// world meters. Derived from the same fitted mesh/template as the rig.
+export const soleHeight=(boots)=>boots?.072:.071;
+export const standHeight=(L,boots)=>soleHeight(boots)+(.047+.393+.394)*L;
 export function strideTarget(phase,side,L,floor){
  const t=((phase/TAU+(side?0:.5))%1+1)%1;
  if(t<STANCE)return {z:(1-2*t/STANCE)*REACH*L,y:floor,pitch:0,stance:true};

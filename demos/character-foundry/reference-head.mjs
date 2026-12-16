@@ -10,6 +10,6 @@ async function load(name,dy,scale=.00001){
  for(let i=0;i<indices.length;i++){indices[i]=view.getUint16(12+count*6+2*i,true);if(indices[i]>=count)throw new Error('Reference index out of bounds');}
  return {positions,indices};
 }
-const [head,upper,male,female,leg]=await Promise.all([load('reference-head.bin',0),load('reference-upper.bin',-.25,.00002),load('upper-male-morph.bin',0),load('upper-female-morph.bin',0),load('reference-leg.bin',-.9,.00002)]);
+const [head,upper,male,female,leg,bodyLower]=await Promise.all([load('reference-head.bin',0),load('reference-upper.bin',-.25,.00002),load('upper-male-morph.bin',0),load('upper-female-morph.bin',0),load('reference-leg.bin',-.9,.00002),load('reference-lower.bin',-.9,.00002)]);
 export const {positions,indices}=head;
-export {upper,male,female,leg};
+export {upper,male,female,leg,bodyLower};

@@ -11,3 +11,8 @@ for(let i=0;i<faceUv.length;i++)faceUv[i]=v.getUint16(8+2*i,true)/65535;
 export const detailMap=await new T.TextureLoader().loadAsync(new URL('./assets/reference-face-albedo.webp',import.meta.url).href);
 detailMap.colorSpace=T.SRGBColorSpace;
 detailMap.anisotropy=4;
+const morphResponse=await fetch(new URL('./assets/reference-face-morphs.bin',import.meta.url));
+if(!morphResponse.ok)throw new Error('Face forms not found');
+const morphData=await morphResponse.arrayBuffer(),mv=new DataView(morphData);
+if(mv.getUint32(0,true)!==0x324d4657||mv.getUint32(4,true)!==count||mv.getUint32(8,true)!==6||morphData.byteLength!==12+18*count)throw new Error('Invalid face forms');
+export const faceMorphs=Array.from({length:6},(_,j)=>Float32Array.from({length:3*count},(_,i)=>mv.getInt8(12+j*3*count+i)/4000));

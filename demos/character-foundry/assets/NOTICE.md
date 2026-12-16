@@ -14,3 +14,7 @@
 `reference-leg.bin` is one leg from the same CC0 topology, cut at Y=1.12 and X=0.38 to exclude the center and the torso. It includes the connected foot, is mirrored for the other side, and uses two fitted joint blends for knee and ankle. Recreate with `python extract-leg-reference.py`.
 
 The optional face material uses only the masked head island of **Mindfront natural adult male skin** by **Mindfront**, explicitly listed CC0 in the [MakeHuman Skins 02 pack](https://static.makehumancommunity.org/assets/assetpacks/skins02.html). The broader skin atlas is not included; body color remains local procedural material. Derive the UV table and compressed face-only map with `python extract-face-material.py BASE_OBJ MINDFRONT_DIFFUSE_PNG`.
+
+`reference-lower.bin` joins the pelvis to both legs and feet for a continuous base garment. It uses the same original CC0 body topology, clips at the torso seam and excludes off-body hand islands. Rebuild with `python extract-lower-reference.py BASE_OBJ`.
+
+`reference-face-morphs.bin` contains six compact, vertex-aligned deltas from the pinned adult macrodetails targets. Fitted face presets blend these deltas without linking head shape to complexion. Deltas near the eyelids and lips are limited to preserve socket and lip contact. Rebuild with `python extract-face-morphs.py BASE_OBJ TARGET_DIR`.
