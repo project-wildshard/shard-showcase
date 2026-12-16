@@ -218,7 +218,7 @@ function anatomicalLower(pelvis,spine,legs,skin,underwear,b,L,booted){
  const tmp=new T.Vector3(),acc=new T.Vector3();
  let previous='';
  return {frame(){
-  const key=[spine.rotation.y,...legs.flatMap(l=>[l.upper.rotation.x,l.lower.rotation.x,l.foot.rotation.x])].join('/');
+  const key=[spine.rotation.y,spine.rotation.z,...legs.flatMap(l=>[l.upper.rotation.x,l.lower.rotation.x,l.foot.rotation.x])].join('/');
   if(key===previous)return;previous=key;spine.updateMatrix();
   const matrices=legs.map(({upper,lower,foot})=>{
    upper.updateMatrix();lower.updateMatrix();foot.updateMatrix();
@@ -580,9 +580,9 @@ export function buildAvatar(options,catalog,classes){
  const root=new T.Group(), pelvis=group(root,'pelvis',0,.93*L,0), spine=group(pelvis,'spine',0,.015*L,0);
  const SK=skinSurface(SKIN[tone]??SKIN[3],'body'),linen=finish(0x454846,'cloth'),binding=finish(0x655b4e,'cloth');
  const trunk=[row(-.035*L,b.hip,.099),row(.068*L,b.waist,.091),row(.184*L,b.chest,.116*b.depth,.009),row(.269*L,b.chest*.97,.110*b.depth,.003),row(.326*L,b.shoulder*.78,.091),row(.349*L,.082,.064),row(.361*L,.049,.045),row(.367*L,.035,.038)];
- const lowerCovered=Boolean(kit.pants||kit.robe);
- if(lowerCovered)loft(spine,linen,[row(-.083*L,b.hip*.91,.084),row(-.051*L,b.hip*1.068,.105),row(-.004*L,b.hip*1.079,.110),row(.045*L,b.waist*1.045,.101)]);
- if(lowerCovered)loft(spine,binding,[row(.022*L,b.hip*1.032,.113),row(.040*L,b.hip*.987,.108),row(.053*L,b.waist*1.109,.103)]);
+ const lowerCovered=Boolean(kit.pants||kit.robe),guardcoat=kit.robe==='ironward-robe-0';
+ if(lowerCovered&&!guardcoat)loft(spine,linen,[row(-.083*L,b.hip*.91,.084),row(-.051*L,b.hip*1.068,.105),row(-.004*L,b.hip*1.079,.110),row(.045*L,b.waist*1.045,.101)]);
+ if(lowerCovered&&!guardcoat)loft(spine,binding,[row(.022*L,b.hip*1.032,.113),row(.040*L,b.hip*.987,.108),row(.053*L,b.waist*1.109,.103)]);
  if(b.feminine)loft(spine,linen,[row(.178*L,b.chest*.98,.118*b.depth,.009),row(.205*L,b.chest*1.025,.127*b.depth,.013),row(.249*L,b.chest*1.022,.119*b.depth,.003)]);
  const head=group(spine,'head',0,.489*L,.012);
  
@@ -614,7 +614,7 @@ export function buildAvatar(options,catalog,classes){
  const fit=(rows,dx,dz)=>rows.map(([y,x,z,d,c])=>row(y,x+dx,z+dz,d,c));
  for(const [slot,id] of Object.entries(kit)){
   const c=byId.get(id);if(!c||c.status!=='prototype')continue;
-  const style=byClass.get(c.classId),plate=style.family==='plate',oracle=style.id==='glass-oracle',marshal=style.id==='salt-marshal',smith=style.id==='ember-smith',monk=style.id==='hollow-monk',reef=style.id==='reef-weaver',moon=style.id==='moon-cantor';
+  const style=byClass.get(c.classId),plate=style.family==='plate',thorn=style.id==='thornrunner',oracle=style.id==='glass-oracle',marshal=style.id==='salt-marshal',smith=style.id==='ember-smith',monk=style.id==='hollow-monk',reef=style.id==='reef-weaver',moon=style.id==='moon-cantor';
   const C=finish(style.cloth,'cloth'),P=finish(plate?0x57656b:style.cloth,plate?'steel':reef?'pearl':smith?'hide':'cloth'),Tg=material(style.metal,.53,plate?.58:reef?.35:.08),D=finish(plate?0x323b40:moon?0x302738:reef?0x274e49:0x492e25,plate?'steel':'hide');
   const scalelet=(p,x,y,z,sx,sy)=>{const v=ball(p,Tg,x,y,z,sx,sy,.007);v.rotation.z=-x*.8;return v;};
   const crescent=(p,x,y,z,r)=>strip(p,Tg,Array.from({length:13},(_,j)=>{const a=-.42+j*3.98/12;return [x+r*Math.cos(a),y+r*Math.sin(a),z+.002*Math.sin(a)];}),r*.105);
@@ -639,6 +639,24 @@ export function buildAvatar(options,catalog,classes){
      loft(a.arm,stitch,[row(-.212*L,b.arm*.96,.055,.003),row(-.200*L,b.arm*.97,.056,.003)]);
      loft(a.arm,quilt,[row(-.213*L,b.arm*.76,.037,.003),row(-.211*L,b.arm*.96,.055,.003)]);
     }
+   }else if(thorn){
+    const bark=finish(0x304133,'hide'),felt=finish(0x514934,'cloth'),welt=finish(0x80623e,'hide');
+    loft(spine,felt,fit(trunk.slice(0,-1),.011,.013));
+    for(const side of [-1,1]){
+     const fold=(u,v)=>{
+      const bearing=side*(.014+u*1.42+.28*v);
+      return [(b.waist+.024+.049*v)*Math.sin(bearing),(-.026+.337*v-.022*u*u)*L,.135*Math.cos(bearing)+.012*Math.sin(Math.PI*v)*(1-u)];
+     };
+     surface(spine,bark,fold,25,15);
+     strip(spine,welt,Array.from({length:20},(_,j)=>fold(.04,j/19)),.0037);
+     strip(spine,Tg,Array.from({length:20},(_,j)=>fold(.94,j/19)),.0020);
+     for(let n=0;n<6;n++){
+      const x=side*(.014+.014*n),y=(.079+.032*n)*L;
+      strip(spine,welt,[[x,y,.136],[x+side*.013,y-.006,.139],[x+side*.024,y-.013,.132]],.0027);
+     }
+    }
+    const belt=loft(spine,welt,[row(-.033*L,b.hip+.025,.115),row(.006*L,b.hip+.024,.122),row(.030*L,b.waist+.036,.121)]);
+    belt.rotation.z=-.042;
    }else loft(spine,P,fit(trunk.slice(0,-1),oracle?.024:.019,oracle?.020:.015));
    loft(spine,D,[row(-.009*L,b.hip+.017,.119),row(.035*L,b.waist+.032,.116)]);
    if(!plate)strip(spine,Tg,[[-b.chest*.68,.253*L,.100],[0,.214*L,.143],[b.chest*.73,.252*L,.098]],.005);
@@ -692,7 +710,8 @@ export function buildAvatar(options,catalog,classes){
    if(plate){
     const cloth=finish(0x4c261f,'cloth'),leather=finish(0x4a3027,'hide'),facing=finish(0x704434,'cloth');
     loft(spine,cloth,fit(trunk.slice(0,-1),.020,.018));
-    loft(spine,leather,[row(-.048*L,b.hip+.027,.130),row(-.007*L,b.waist+.037,.132),row(.028*L,b.waist+.031,.129)]);
+    loft(spine,facing,[row(-.079*L,b.hip+.046,.125),row(-.040*L,b.hip+.042,.137),row(-.001*L,b.hip+.036,.136),row(.033*L,b.waist+.038,.127)]);
+    loft(spine,leather,[row(-.032*L,b.hip+.045,.141),row(-.007*L,b.hip+.044,.142),row(.018*L,b.waist+.048,.137)]);
     const collar=[row(.268*L,.116,.111),row(.324*L,.084,.077,.011),row(.367*L,.066,.058,.010)];
     loft(spine,facing,collar);
     for(const s of [-1,1]){
@@ -700,12 +719,12 @@ export function buildAvatar(options,catalog,classes){
      strip(spine,leather,[[s*.124,.312*L,.081],[s*.116,.209*L,.131],[s*.079,.110*L,.138]],.0048);
     }
     for(const [i,l] of legs.entries()){
-     loft(l.upper,D,fit(l.thigh,.006,.008));loft(l.lower,cloth,fit(l.shin,.006,.006));
+     loft(l.upper,cloth,fit(l.thigh,.005,.006));loft(l.lower,cloth,fit(l.shin,.006,.006));
      const s=i?1:-1;
      const panel=(u,v,back=false)=>{
       const a=(u-.5)*(back?1.69:1.26)+s*(back?-.23:.40);
-      const d=Math.abs(u-.5)*2,r=b.leg*(1.16+.43*v),z=.096+.023*v;
-      const pleat=.012*Math.sin(u*Math.PI*3.2)*Math.sin(.43+v*2.1);
+      const d=Math.abs(u-.5)*2,r=b.leg*(1.08+.51*v),z=.118+.028*v;
+      const pleat=.007*Math.sin(u*Math.PI*3.2)*Math.sin(.43+v*2.1);
       return [r*Math.sin(a),( .044-.401*v+.050*v*d*d)*L,(back?-1:1)*(z*Math.cos(a)+pleat)];
      };
      for(const back of [false,true]){
@@ -714,7 +733,7 @@ export function buildAvatar(options,catalog,classes){
       strip(l.upper,Tg,Array.from({length:18},(_,j)=>panel(j/17,.94,back)),.0028);
      }
     }
-    const buckle=mesh(spine,new T.TorusGeometry(.018,.0030,6,16),Tg,0,-.004*L,.132);buckle.scale.x=1.30;
+    const buckle=mesh(spine,new T.TorusGeometry(.018,.0030,6,16),Tg,0,-.004*L,.146);buckle.scale.x=1.30;
    }else{
     loft(spine,C,fit(trunk.slice(0,-1),.022,.020));
     loft(spine,D,[row(-.032*L,b.hip+.028,.125),row(.021*L,b.waist+.037,.127)]);
@@ -751,6 +770,19 @@ export function buildAvatar(options,catalog,classes){
       surface(a.fore,k===2?D:P,wristGuard,23,8);
       strip(a.fore,Tg,Array.from({length:14},(_,j)=>wristGuard(j/13,.86)),.0018);
      }
+    }else if(thorn){
+     const hide=finish(0x614830,'hide'),felt=finish(0x373b2b,'cloth');
+     loft(a.fore,felt,fit(a.forearm.slice(0,-1),.007,.007));
+     const cuff=(u,v)=>{
+      const q=2*u-1,a=q*1.47;
+      return [(b.arm*.81+.015)*Math.sin(a),(-.208+.150*v+.019*v*(1-q*q))*L,.045*Math.cos(a)+.010*Math.sin(Math.PI*v)];
+     };
+     surface(a.fore,hide,cuff,30,12);
+     for(const r of [.10,.72,.94])strip(a.fore,r===.72?Tg:D,Array.from({length:16},(_,j)=>cuff(j/15,r)),.0035);
+     for(let n=0;n<5;n++){
+      const x=(n%2?1:-1)*.021,y=(-.191+.022*n)*L;
+      strip(a.fore,Tg,[[x,y,.049],[0,y-.012,.057],[-x,y-.021,.049]],.0018);
+     }
     }else{
      loft(a.fore,D,fit(a.forearm.slice(0,3),.014,.012));
      loft(a.fore,Tg,[row(-.098*L,b.arm*.79,.049),row(-.084*L,b.arm*.79,.049)]);
@@ -785,6 +817,19 @@ export function buildAvatar(options,catalog,classes){
       const relief=Array.from({length:13},(_,j)=>plateEdge(.31+.38*j/12,.4+.10*Math.sin(Math.PI*j/12)));
       strip(a.arm,D,relief.map(([x,y,z])=>[x,y,z+.002]),.0027);
      }
+    }
+   }else if(thorn)for(const a of arms){
+    const hide=finish(0x4c422b,'hide'),green=finish(0x3a5137,'hide');
+    for(let leaf=0;leaf<3;leaf++){
+     const lamina=(u,v)=>{
+      const q=2*u-1,fw=(.060+.011*(2-leaf))*Math.sin(Math.PI*v)**.66;
+      const x=a.s*(.014+.027*v+leaf*.008)+q*fw;
+      const y=(.081-v*.134-leaf*.022)*L;
+      return [x,y,.025+.055*Math.sin(.26+v*Math.PI*.68)*(1-.75*q*q)-leaf*.009];
+     };
+     surface(a.arm,leaf===1?hide:green,lamina,27,17);
+     strip(a.arm,Tg,Array.from({length:15},(_,j)=>lamina(.48,j/14)),.0024);
+     for(const q of [.17,.85])strip(a.arm,D,Array.from({length:13},(_,j)=>lamina(q,j/12)),.0021);
     }
    }else for(const a of arms)for(let k=0;k<3;k++){
     const z=k*.026;
@@ -831,6 +876,16 @@ export function buildAvatar(options,catalog,classes){
       surface(l.foot,n===0||n===4?P:D,scale,26,10);
       strip(l.foot,n===4?Tg:P,Array.from({length:22},(_,j)=>scale(j/21,.90)),.0021);
      }
+    }else if(thorn){
+     const suede=finish(0x503a2b,'hide'),cuff=finish(0x3c4432,'hide'),sole=material(0x302921,.98);
+     loft(l.foot,sole,[row(-.071,.052,.109,.049),row(-.057,.056,.110,.050),row(-.051,.054,.108,.053)]);
+     loft(l.foot,suede,[row(-.058,.054,.108,.052),row(-.033,.051,.101,.052),row(.001,.047,.075,.037),row(.046,.038,.049,.005)]);
+     loft(l.lower,suede,[row(-.394*L,.044,.052,.006),row(-.336*L,.049,.056,.004),row(-.232*L,.057,.066,.001),row(-.174*L,.064,.073)]);
+     loft(l.lower,cuff,[row(-.213*L,.062,.073),row(-.184*L,.070,.076),row(-.171*L,.071,.077)]);
+     for(let k=0;k<5;k++){
+      const y=-.355+.029*k,z=.057+.002*k;
+      strip(l.lower,Tg,[[-.023,y*L,z],[.002,(y+.012)*L,z+.009],[.026,(y+.019)*L,z]],.0023);
+     }
     }else{
      loft(l.lower,D,fit(l.shin.slice(0,(oracle||monk)?2:3),.015,.013));
      loft(l.foot,D,[row(-.071,.056,.108,.055),row(-.057,.057,.109,.055),row(-.026,.052,.101,.054),row(.023,.044,.060,.022),row(.050,.036,.048,.002)]);
@@ -853,7 +908,12 @@ export function buildAvatar(options,catalog,classes){
   const a=walk?Math.sin(phase):0;
   const ankleFloor=soleHeight(Boolean(kit.boots));
   pelvis.position.y=walk?ankleFloor+(.803+.009*Math.cos(2*phase))*L:standHeight(L,Boolean(kit.boots));
-  spine.rotation.y=walk?.077*a:0;
+  const breath=walk?0:Math.sin(phase*.28);
+  spine.rotation.y=walk?.077*a:.022*Math.sin(phase*.16);
+  spine.rotation.z=walk?.021*Math.cos(phase):.012*breath;
+  head.rotation.y=walk?-.029*a:.13*Math.sin(phase*.12);
+  head.rotation.x=(walk?.017*Math.cos(2*phase):.032*Math.sin(phase*.17+.8));
+  head.rotation.z=walk?-.015*Math.cos(phase):-.024*Math.sin(phase*.28+.9);
   legs.forEach((l,i)=>{
    if(walk){
     const target=strideTarget(phase,i,L,ankleFloor);
@@ -862,7 +922,13 @@ export function buildAvatar(options,catalog,classes){
    }else{l.upper.rotation.x=l.lower.rotation.x=l.foot.rotation.x=0;}
    if(l.legSkin?.surface.visible)l.legSkin.frame();
   });
-  arms.forEach((j,i)=>{const s=i?1:-1;j.arm.rotation.x=-s*.28*a;j.fore.rotation.x=-.10-(walk?.14*Math.max(0,-s*a):0);});naturalUpper.frame();naturalLower?.frame();
+  arms.forEach((j,i)=>{
+   const s=i?1:-1;
+   j.arm.rotation.x=-s*.28*a+(walk?0:.032*breath+.017*s);
+   j.arm.rotation.z=s*(.14+(walk?.014*Math.abs(a):.009*breath));
+   j.fore.rotation.x=-.10-(walk?.14*Math.max(0,-s*a):.034*(.58+.42*Math.sin(phase*.28+s)));
+   j.hand.rotation.x=walk?.031*Math.sin(phase+s*.24):.040*Math.sin(phase*.21+s);
+  });naturalUpper.frame();naturalLower?.frame();
  };
  pose(0,false);return {root,pose};
 }
