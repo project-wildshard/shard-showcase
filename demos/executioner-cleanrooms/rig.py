@@ -242,6 +242,12 @@ def finish(collection,bindings,anchors,style,output):
                 tilt+=7.4;head-=5.7;lowered+=.022
                 left=Vector((.311,-.237-.046*math.sin(phase),1.272+.025*math.cos(phase)))
                 right=Vector((-.256,-.175+.051*math.sin(phase),1.231-.022*math.cos(phase)))
+                if style.get('carried_furnace_guard',False):
+                    # Open the elbows only on pursuit. The existing idle,
+                    # ordinary guard and strike targets are independent.
+                    stride=math.sin(phase);rock=math.cos(phase)
+                    left=Vector((.345+.014*rock,-.207-.060*stride,1.221+.031*rock))
+                    right=Vector((-.285-.011*rock,-.153+.081*stride,1.179-.024*rock))
             if weighted and style.get('staged_impact',False):
                 lead=Vector((.295,-.272,1.346))
                 rear=Vector((-.225,-.197,1.282))

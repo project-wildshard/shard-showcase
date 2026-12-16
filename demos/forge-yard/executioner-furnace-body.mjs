@@ -5,7 +5,7 @@ import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js';
 
 const color=(hex)=>new T.Color(hex);
 const materials={
- iron:[0x373b3c,0x908882,.76,.43], edge:[0x71716e,0xcbc1ac,.68,.37], casing:[0x212727,0x575c5a,.73,.54],
+ iron:[0x424749,0x9d9b92,.66,.39], edge:[0x777b7c,0xc8c5b6,.71,.33], casing:[0x293033,0x65625f,.62,.56],
  ivory:[0xb79c71,0xffefd5,.22,.41], throat:[0x1c1a19,0x45403a,.25,.77],
  cloth:[0x4c1619,0xad4a38,.03,.91], belt:[0x30211d,0x815638,.11,.77],
  brass:[0x6c3d1f,0xcda15f,.69,.43], soot:[0x090909,0x1c1a19,.03,.90],
@@ -57,11 +57,18 @@ export function buildFurnaceExecutioner(scene){
       float lip=clamp(vForgeWear,0.,1.)*(.61+.39*mottles);
       float gritMask=smoothstep(.57,.82,mottles)*cutoff;
       float scale=smoothstep(.48,.82,.68*broad+.32*mottles);
-      diffuseColor.rgb*=.69+.48*broad+.25*detail+.34*draw;
-      diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.106,.039,.018),scale*.25);
-      diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.38,.37,.33),lip*.52);
-      roughnessFactor=clamp(roughnessFactor+.22*scale-.10*draw-.18*lip,.21,.77);
-      float surfaceHeight=.00114*mottles+.00043*detail-.00050*scale-.00037*gritMask;
+      // Deliberate directional scuffing sits over slow hammer facets;
+      // keep polished bands glassy and coarse scale rough rather than
+      // putting the same uniform fine noise on every bit of hardware.
+      float peen=forgeNoise(p*vec3(80.,64.,83.));
+      float strokes=forgeNoise(p*vec3(142.,23.,119.));
+      float rubbed=smoothstep(.47,.78,.72*draw+.28*strokes);
+      float soot=smoothstep(.56,.82,scale*.79+mottles*.21);
+      diffuseColor.rgb*=.76+.39*broad+.16*detail+.36*rubbed;
+      diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.080,.048,.027),soot*.23);
+      diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.38,.39,.375),lip*.43);
+      roughnessFactor=clamp(roughnessFactor+.20*scale-.125*rubbed-.14*lip,.235,.79);
+      float surfaceHeight=.00095*mottles+.00034*detail+.00062*peen-.00043*scale-.00035*gritMask;
      `}
     `).replace('#include <normal_fragment_maps>',`#include <normal_fragment_maps>
      vec3 px=dFdx(-vViewPosition),py=dFdy(-vViewPosition);
