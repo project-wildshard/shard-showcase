@@ -444,12 +444,12 @@ function formFace(p,s,f,hair,hue,preset,facialHair,eyes){
   }
   referenceGeo.getAttribute('position').needsUpdate=true;normals.needsUpdate=true;
  };
- const globe=new T.MeshPhysicalMaterial({color:0xffffff,roughness:.38,clearcoat:.78,
-  clearcoatRoughness:.18,ior:1.37,metalness:0});
+ const globe=new T.MeshPhysicalMaterial({color:0xffffff,roughness:.35,clearcoat:.69,
+  clearcoatRoughness:.21,ior:1.37,specularIntensity:.72,metalness:0});
  const irisColor=shade(EYE_TONES[eyes]??({Square:0x795638,Heart:0x647980,Fine:0x756b44,Long:0x70817a})[preset]??0x56624a,1);
  const gaze={value:new T.Vector2(.056,.023)};
  p.userData.gaze=gaze.value;
- globe.customProgramCacheKey=()=>'foundry-single-cornea-v3';
+ globe.customProgramCacheKey=()=>'foundry-single-cornea-v4';
  globe.onBeforeCompile=shader=>{
   shader.uniforms.irisTone={value:irisColor};shader.uniforms.ocularGaze=gaze;
   shader.vertexShader='varying vec3 ocularRest;\n'+shader.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\nocularRest=position;');
@@ -468,9 +468,15 @@ function formFace(p,s,f,hair,hue,preset,facialHair,eyes){
    float pupil=1.-smoothstep(.172-w,.172+w,radius);
    stroma=mix(stroma,vec3(.009,.008,.007),pupil);
    float vein=smoothstep(.972,.997,sin(angle*11.+radius*17.+sin(angle*9.)))*smoothstep(.71,.91,radius);
-   vec3 sclera=mix(vec3(.64,.60,.55),vec3(.44,.28,.26),.29*smoothstep(.46,1.,radius)+.13*vein);
+   // Tint and shade the exposed globe from the actual eye-rest point.
+   // Keep upper lid occlusion separate from the pupil and iris pattern.
+   float horizon=smoothstep(.06,.61,ocularRest.y);
+   float lowerRim=smoothstep(.11,.52,-ocularRest.y);
+   float sides=smoothstep(.44,.97,abs(ocularRest.x));
+   vec3 sclera=mix(vec3(.54,.52,.49),vec3(.42,.25,.25),.31*sides+.12*vein+.07*lowerRim);
+   sclera*=.97-.34*horizon-.075*lowerRim;
    float iris=1.-smoothstep(.391-w,.421+w,radius);
-   diffuseColor.rgb=mix(sclera,stroma,iris*step(0.,ocularRest.z));
+   diffuseColor.rgb=mix(sclera,stroma*(1.-.19*horizon),iris*step(0.,ocularRest.z));
   `);
  };
  const sample=new T.Mesh(referenceGeo,B),ray=new T.Raycaster(),rayDirection=new T.Vector3(0,0,-1);
