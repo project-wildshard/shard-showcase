@@ -272,6 +272,11 @@ def finish(collection,bindings,anchors,style,output):
                             right.x-=.057+.009*rock
                             right.y-=.025
                             right.z+=.057+.014*stride
+                        if style.get('unloaded_furnace_arm',False):
+                            # Let the inactive arm hang clear of the hip. Its
+                            # brief counter-swing follows the existing feet;
+                            # the guard and strike keys are not touched.
+                            left=Vector((.367+.017*rock,-.018-.066*stride,1.062+.018*rock))
             if weighted and style.get('staged_impact',False):
                 lead=Vector((.295,-.272,1.346))
                 rear=Vector((-.225,-.197,1.282))
@@ -404,9 +409,19 @@ def finish(collection,bindings,anchors,style,output):
                 update()
                 for sd,q in feet.items():
                     limb('thigh'+sd,'shin'+sd,'foot'+sd,q,(-.045 if sd=='L' else .045,-.39,.01),True,foot_pitch[sd])
-                limb('upperL','foreL','handL',left,(-.25,.04,-.38))
+                lowered_arm=name=='Executioner Stalk' and style.get('unloaded_furnace_arm',False)
+                limb('upperL','foreL','handL',left,(.19,.13,-.31) if lowered_arm else (-.25,.04,-.38))
                 displayed=name=='Executioner Stalk' and style.get('display_leading_palm',False)
                 limb('upperR','foreR','handR',right,(.32,.05,-.47) if displayed else (.31,.07,-.37))
+                if lowered_arm:
+                    relaxed=pose['handL']; h=relaxed.head.copy();fore=pose['foreL'].head.copy()
+                    q=relaxed.matrix.to_quaternion()
+                    direction=(h-fore).normalized().lerp(Vector((.21,-.10,-.97)).normalized(),.79).normalized()
+                    digits=(q@(native['handL']@Vector((0.,-.39,-.92)))).normalized()
+                    rotation=digits.rotation_difference(direction)
+                    twist=Quaternion(direction,math.radians(10.+7.*math.sin(phase)))
+                    relaxed.matrix=Matrix.Translation(h)@(twist@rotation@q).to_matrix().to_4x4()
+                    update()
                 if displayed:
                     palm=pose['handR']; h=palm.head.copy();fore=pose['foreR'].head.copy()
                     fore_axis=(h-fore).normalized()

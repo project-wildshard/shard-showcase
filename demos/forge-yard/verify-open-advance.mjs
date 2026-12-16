@@ -11,7 +11,7 @@ const decode=path=>{
  return new GLTFLoader().parseAsync(b.buffer.slice(b.byteOffset,b.byteOffset+b.byteLength),'');
 };
 const [baselinePath,candidatePath,...flags]=process.argv.slice(2);
-const palmLift=flags.includes('--palm-lift');
+const palmLift=flags.includes('--palm-lift'), freeArm=flags.includes('--free-arm');
 const [base,next]=await Promise.all([decode(baselinePath),decode(candidatePath)]);
 const byName=(rig,n)=>rig.animations.find(c=>c.name===n);
 const clip='Executioner Stalk';
@@ -37,11 +37,14 @@ const sample=rig=>{
  const palm=rig.scene.getObjectByName('handR'),q=new Quaternion();
  rig.scene.updateMatrixWorld(true);
  const digits=new Vector3(0,-.92,.39).applyQuaternion(palm.getWorldQuaternion(q).invert()).normalize();
+ const loose=rig.scene.getObjectByName('handL');
+ const looseDigits=new Vector3(0,-.92,.39).applyQuaternion(loose.getWorldQuaternion(q).invert()).normalize();
  return Array.from({length:41},(_,i)=>{
   act.time=STALK_STEP.firstKey+STALK_STEP.seconds*i/41;
   mix.update(0);rig.scene.updateMatrixWorld(true);
   const point=Object.fromEntries(joints.map(j=>[j,rig.scene.getObjectByName(j).getWorldPosition(v).clone()]));
   point.digitUp=digits.clone().applyQuaternion(palm.getWorldQuaternion(q)).y;
+  point.looseDigitUp=looseDigits.clone().applyQuaternion(loose.getWorldQuaternion(q)).y;
   return point;
  });
 };
@@ -51,11 +54,23 @@ assert(maxFootMotion.footL<.0005&&maxFootMotion.footR<.0005,'the same steps must
 const leadClearance=Math.min(...b.map(p=>p.handR.y-p.handL.y));
 assert(leadClearance>.13,'the advancing red-side hand stays distinct from the lower furnace hand');
 const mean=Math.round(1000*b.reduce((n,p,i)=>n+p.handR.y-a[i].handR.y,0)/b.length)/1000;
-assert(mean>(palmLift?.025:.115));
+if(!freeArm)assert(mean>(palmLift?.025:.115));
 const digitsAbove=Math.min(...b.map(x=>x.digitUp));
 const priorDigitsUpper=Math.max(...a.map(x=>x.digitUp));
 if(palmLift){
  assert(digitsAbove>.42,'the actual authored fingers should point upward throughout pursuit');
  assert(digitsAbove>priorDigitsUpper+.20,'compare the digit axis, not the forearm direction');
 }
-console.log(JSON.stringify({unchangedActions:unchanged.length,maxFootMotion,leadClearance,leadHandLiftMetres:mean,...(palmLift?{digitsAbove,priorDigitsUpper}:{})},null,2));
+const metrics={unchangedActions:unchanged.length,maxFootMotion,leadClearance,leadHandLiftMetres:mean,...(palmLift?{digitsAbove,priorDigitsUpper}:{})};
+if(freeArm){
+ const shoulderSideDrop=Math.min(...b.map((p,i)=>a[i].handL.y-p.handL.y));
+ const wristDrop=Math.max(...b.map(p=>p.looseDigitUp));
+ const leadDelta=Math.max(...b.map((p,i)=>p.handR.distanceTo(a[i].handR)));
+ const hipsDelta=Math.max(...b.map((p,i)=>p.pelvis.distanceTo(a[i].pelvis)));
+ assert(shoulderSideDrop>.03,'pursuit should carry the lower wrist distinct from the chest');
+ assert(wristDrop<-.62,'fingers of the unloaded arm must slope down');
+ assert(leadDelta<.0005&&hipsDelta<.0005,'only the unloaded arm can change');
+ assert(digitsAbove>.42,'the other palm must still read upright');
+ Object.assign(metrics,{shoulderSideDrop,wristDrop,leadDelta,hipsDelta,digitsAbove});
+}
+console.log(JSON.stringify(metrics,null,2));

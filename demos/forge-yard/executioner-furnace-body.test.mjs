@@ -346,3 +346,29 @@ test('the nested cast ribs travel with separate shutters and park on defeat',()=
  body.update(0,0,true);
  assert(travels().every(r=>r<1e-6));
 });
+
+test('the lasted boot remains at the plant height with a broad toe box and narrow heel',()=>{
+ const scene=new T.Group();
+ for(const label of ['head','neck','chest','pelvis','apron','upperL','foreL','handL','thighL','shinL','footL','upperR','foreR','handR','thighR','shinR','footR']){
+  const joint=new T.Group();joint.name=label;scene.add(joint);
+ }
+ buildFurnaceExecutioner(scene);
+ for(const side of ['L','R']){
+  const foot=scene.getObjectByName('foot'+side);
+  const welt=foot.getObjectByName('Low resoled work boot welt');
+  const positions=welt.geometry.attributes.position;
+  const width=(z0,z1)=>{
+   let min=Infinity,max=-Infinity;
+   for(let i=0;i<44;i++){
+    const z=positions.getZ(i);
+    if(z<z0||z>z1)continue;
+    const x=positions.getX(i);min=Math.min(min,x);max=Math.max(max,x);
+   }
+   return max-min;
+  };
+  welt.geometry.computeBoundingBox();
+  assert(Math.abs(welt.geometry.boundingBox.min.y-.014)<.0001,'plant floor matches the previous outsole');
+  assert(width(.108,.165)>width(-.088,-.041)+.01,'toe box should carry a wider last than the heel');
+  assert(foot.getObjectByName('Brushed low-profile toe thimble'),'toe cover is separately fitted');
+ }
+});

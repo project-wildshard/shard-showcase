@@ -8,6 +8,7 @@ const materials={
  iron:[0x424749,0x9d9b92,.66,.39], edge:[0x777b7c,0xc8c5b6,.71,.33], casing:[0x293033,0x65625f,.62,.56],
  ivory:[0xb79c71,0xffefd5,.22,.41], throat:[0x1c1a19,0x45403a,.25,.77],
  saddle:[0x44291b,0xb17e50,.05,.78], thread:[0x74553c,0xc49c71,.01,.94],
+ wool:[0x222321,0x5a544a,.01,.91], selvedge:[0x282522,0x6a5a4a,.01,.91],
  cloth:[0x4c1f18,0xa85a3a,.03,.91], lining:[0x342522,0x714b39,.02,.92], boot:[0x211914,0x654a3c,.07,.84], belt:[0x30211d,0x815638,.11,.77],
  charcoal:[0x2b2926,0x70675d,.48,.55], flesh:[0x633b2d,0xb98467,.0,.78], nails:[0x8b5e50,0xb98a78,.01,.63], brass:[0x6c3d1f,0xcda15f,.69,.43], soot:[0x090909,0x1c1a19,.03,.90],
 };
@@ -23,7 +24,7 @@ export function buildFurnaceExecutioner(scene,{batch=false}={}){
  scene.updateMatrixWorld(true);
  const mats=Object.fromEntries(Object.entries(materials).map(([id,[a,b,metalness,roughness]])=>{
   const material=new T.MeshStandardMaterial({vertexColors:true,metalness,roughness,side:T.DoubleSide});
-  if(['iron','edge','casing','ivory','cloth','lining','saddle'].includes(id)){
+  if(['iron','edge','casing','ivory','cloth','lining','saddle','wool','selvedge'].includes(id)){
    material.customProgramCacheKey=()=>`executioner-surface:${id}`;
    material.onBeforeCompile=shader=>{
     shader.vertexShader='attribute vec3 forgeRest; attribute float forgeWear; varying vec3 vFoundryRest; varying float vForgeWear;\n'+shader.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\nvFoundryRest=forgeRest;vForgeWear=forgeWear;');
@@ -56,14 +57,15 @@ export function buildFurnaceExecutioner(scene,{batch=false}={}){
       diffuseColor.rgb*=.59+.52*crease+.16*pore+.20*polish;
       roughnessFactor=clamp(roughnessFactor+.13*pore-.21*polish,.48,.96);
       float surfaceHeight=.00065*mottles+.00037*pore;
-     `:id==='cloth'||id==='lining'?`
+     `:['cloth','lining','wool','selvedge'].includes(id)?`
       float lean=.5+.5*sin(548.*(p.y+.36*p.x)+5.*broad);
       float crossThread=.5+.5*sin(560.*(p.x-.36*p.y)+4.*mottles);
       float nap=mix(.5,.56*lean+.44*crossThread,cutoff);
       float worn=clamp(vForgeWear,0.,1.)*.31+.17*forgeNoise(p*vec3(19.,53.,13.));
       float soot=smoothstep(.44,.82,forgeNoise(p*15.)*.72+mottles*.28);
       diffuseColor.rgb*=.69+.51*broad+.21*mottles+.16*nap;
-      diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.32,.19,.105),worn*.41);
+      diffuseColor.rgb=mix(diffuseColor.rgb,
+       vec3(${id==='wool'||id==='selvedge'?'.135,.111,.085':'.32,.19,.105'}),worn*.41);
       diffuseColor.rgb*=1.-.18*soot;
       roughnessFactor=clamp(roughnessFactor+.071*nap-.055*worn,0.,1.);\n      float surfaceHeight=.00095*mottles+.00025*cutoff*lean;
      `:`
@@ -142,7 +144,7 @@ export function buildFurnaceExecutioner(scene,{batch=false}={}){
     vertex.fromBufferAttribute(p,i);
     const coarse=.5+.5*Math.sin(22*vertex.x+13*vertex.y+17*vertex.z);
     const struck=Math.max(0,n.getZ(i))*Math.max(0,n.getY(i)+.29);
-    const strength=finish==='cloth'||finish==='lining'?.16:.25;
+    const strength=['cloth','lining','wool','selvedge'].includes(finish)?.16:.25;
     const contrast=T.MathUtils.clamp(.22+coarse*.21+strength*noise(vertex.x,vertex.y,vertex.z)+.31*struck,0,1);
     paint.copy(swatch.a).lerp(swatch.b,contrast).toArray(data,i*3);
    }
@@ -212,7 +214,7 @@ export function buildFurnaceExecutioner(scene,{batch=false}={}){
    1.473+.472*v+.030*front*Math.sin(Math.PI*v)-.055*clothEase*Math.sin(a)+.035*v*v*Math.sin(a),
    -.037-.063*v*v+(d+folds*.90)*Math.cos(a)+.037*front*clothEase];
  };
- surf('Tailored swept furnace hood','head','throat',shroud,43,26);
+ surf('Tailored swept furnace hood','head','wool',shroud,43,26);
  // A separate turned facing brings the front of the cowl up and over
  // the enamel. Its round opening hugs the mask; the rest hangs at the jaw.
  const cowlFacing=(u,v)=>{
@@ -224,10 +226,10 @@ export function buildFurnaceExecutioner(scene,{batch=false}={}){
     (.014*Math.sin(4.2*a+1.7*v)+.008*Math.sin(9*a))*Math.sin(Math.PI*v);
   return [x,y,z];
  };
- surf('Continuous rolled face of the cowl','head','throat',cowlFacing,47,13);
+ surf('Continuous rolled face of the cowl','head','wool',cowlFacing,47,13);
  // Close the join over the skull. The rolls run into the rear shroud
  // rather than leaving two isolated cloth peaks from the combat side.
- surf('Bias-cut bridge across the crown of the cowl','head','throat',(u,v)=>{
+ surf('Bias-cut bridge across the crown of the cowl','head','wool',(u,v)=>{
   const q=2*u-1,front=cowlFacing(.5+.24*q,.94),back=shroud(.50-.33*q,.925);
   const ease=v*v*(3-2*v),fold=(.022-.013*q*q)*Math.sin(Math.PI*v);
   return [T.MathUtils.lerp(front[0],back[0],ease)+.013*q*Math.sin(Math.PI*v),
@@ -238,8 +240,8 @@ export function buildFurnaceExecutioner(scene,{batch=false}={}){
   const [x,y,z]=cowlFacing(u,0);return [x*.96,y-.009*v,z-.027*v];
  },45,5);
  // The finished edge is dyed cloth, not a bright metallic outline.
- tube('Roll in the hood opening','head','throat',Array.from({length:36},(_,j)=>cowlFacing(j/35,.025)),.006);
- for(const u of [.32,.53,.70])tube('Long thread seam following the cowl fold','head','casing',Array.from({length:13},(_,j)=>shroud(u+.035*Math.sin(j/6),.14+.74*j/12)),.0026);
+ tube('Roll in the hood opening','head','selvedge',Array.from({length:36},(_,j)=>cowlFacing(j/35,.025)),.006);
+ for(const u of [.32,.53,.70])tube('Long thread seam following the cowl fold','head','selvedge',Array.from({length:13},(_,j)=>shroud(u+.035*Math.sin(j/6),.14+.74*j/12)),.0026);
  // The mask is a single shallow swept casting: a pale bridge over
  // continuous black vision slit, off-centre scar and a long hollow jaw.
  // The bore behind the overhang is geometry, not painted stripes.
@@ -270,7 +272,7 @@ export function buildFurnaceExecutioner(scene,{batch=false}={}){
     T.MathUtils.lerp(top[2]-.006,fall[2],ease)+.026*width*reach+pleat*reach,
    ];
   };
-  const cloth=surf('Hanging shaped cowl panel '+flank,'head','throat',fold,foldCols,foldRows);
+  const cloth=surf('Hanging shaped cowl panel '+flank,'head','wool',fold,foldCols,foldRows);
   cloth.frustumCulled=false;
   cloth.updateWorldMatrix(true,false);collar.updateWorldMatrix(true,false);
   const restToCollar=new T.Matrix4().copy(collar.matrixWorld).invert().multiply(cloth.matrixWorld);
@@ -878,29 +880,57 @@ export function buildFurnaceExecutioner(scene,{batch=false}={}){
   if(s>0)tube('Hand-drawn raised greave ridge','shinL','iron',
    Array.from({length:22},(_,j)=>forgedShin(.55,.13+.78*j/21)),.0039);
   tube('Worn greave ankle edge','shin'+side,'edge',Array.from({length:18},(_,j)=>forgedShin(j/17,.015)),.0034);
+  // A low, oval kneecup with an outer tongue rather than a
+  // bulbous dome. The surrounding hem drops into the top of the greave.
   const cop=(u,v)=>{
-   const q=2*u-1,a=q*1.48;
-   const high=Math.sin(Math.PI*v);
-   const flare=.016*Math.pow(Math.abs(q),3.4)*high;
-   return [s*.171+(.085+.022*high+flare)*Math.sin(a),
-    .464+.152*v+.037*q*q*(v-.47),
-    .034+(.094+.037*high)*Math.cos(a)-.010*v];
+   const q=2*u-1,a=q*1.43;
+   const bell=Math.pow(Math.sin(Math.PI*v),.79);
+   const offset=Math.exp(-((q-.36*s)**2)/.19);
+   const peak=Math.exp(-((q+.085*s)**2)/.17)*bell;
+   return [s*.169+(.073+.020*bell+.024*offset*bell)*Math.sin(a),
+    .463+.135*v+.030*q*q*(v-.65)+.009*s*q-.011*offset*(1-v),
+    .030+(.091+.017*bell+.018*peak)*Math.cos(a)-.012*v];
   };
-  surf('Rounded kneecup with swept flange','shin'+side,'iron',cop,30,23);
-  tube('Burnished kneecup edge','shin'+side,'edge',Array.from({length:19},(_,i)=>cop(i/18,.034)),.0035);
-  // Rolled shoe last wraps the toe and the narrow counter into the same
-  // silhouette. The original sole and ankle stay on their original joints.
-  limb('Stiff leather heel collar','foot','boot',[[.054,.205,-.023,.057,.068],[.073,.206,-.011,.071,.080],[.136,.204,.005,.062,.071]],-.87,4.45);
-  limb('Worn layered shoe outsole','foot','throat',[[.014,.207,.062,.077,.144],[.038,.206,.074,.082,.147],[.048,.206,.074,.079,.142]]);
-  limb('Lasted warm leather upper','foot','boot',[[.032,.207,.069,.078,.142],[.052,.206,.073,.080,.145],[.092,.206,.057,.076,.132],[.138,.204,.005,.061,.067]]);
+  surf('Rounded kneecup with swept flange','shin'+side,'iron',cop,31,23);
+  for(const v of [.008,.994])surf('Recessed turned kneecup flange','shin'+side,'casing',(u,t)=>{
+   const [x,y,z]=cop(u,v);
+   return [x-.011*t*(2*u-1),y+(v<.5?.007:-.009)*t,z-.015*t];
+  },27,5);
+  tube('Burnished kneecup edge','shin'+side,'edge',Array.from({length:19},(_,i)=>cop(i/18,.034)),.0026);
+  // Shaped shoemaker's last: wide toe box, compression at the waist,
+  // and a separate heel block. The lowest sole height stays unchanged.
+  const last=(u,y,cx,cz,wx,wz)=>{
+   const a=(2*u-1)*Math.PI,c=Math.cos(a),h=Math.sin(a);
+   const toe=Math.max(0,c),rear=Math.max(0,-c);
+   const yaw=.010*toe-.006*rear;
+   return [s*(cx+yaw)+(h===0?0:Math.sign(h)*Math.pow(Math.abs(h),.78))*wx*(.82+.39*toe+.11*rear),
+    y,cz+(c===0?0:Math.sign(c)*Math.pow(Math.abs(c),.72))*wz*(.97-.05*rear)];
+  };
+  const soleRows=[[.014,.205,.058,.076,.153],[.020,.205,.060,.081,.155],[.039,.205,.060,.084,.155],[.046,.205,.062,.079,.153]];
+  const upperRows=[[.040,.205,.062,.077,.149],[.059,.205,.061,.079,.146],[.087,.202,.050,.075,.137],
+   [.108,.202,.015,.063,.096],[.134,.205,-.007,.055,.071]];
+  const shoe=(name,finish,rows)=>surf(name,'foot'+side,finish,(u,v)=>{
+   const t=v*(rows.length-1),i=Math.min(rows.length-2,Math.floor(t)),f=t-i;
+   const row=rows[i].map((x,j)=>T.MathUtils.lerp(x,rows[i+1][j],f));
+   return last(u,...row);
+  },43,24);
+  shoe('Low resoled work boot welt','belt',soleRows);
+  shoe('Latched leather shoe upper','boot',upperRows);
+  limb('Wrapped heel counter','foot','saddle',[[.046,.205,-.022,.056,.078],[.077,.206,-.025,.065,.080],[.139,.205,-.010,.058,.073]],1.14,5.13);
   const toe=(u,v)=>{
-   const q=2*u-1, a=1.47*q,c=Math.cos(a);
-   const crown=(1-q*q)*Math.sin(Math.PI*v*.83);
-   return [s*.206+(.079-.008*v)*Math.sin(a),.057+.048*v+.013*crown,
-    .073+(.151-.059*v)*c-.009*v*v];
+   const q=2*u-1,a=1.35*q,c=Math.cos(a);
+   const swell=(1-q*q)*Math.sin(Math.PI*v*.85);
+   return [s*(.216-.009*v)+.074*Math.sin(a)*(1-.07*v),
+    .051+.045*v+.007*swell-.007*q*q*v,
+    .068+(.151-.049*v)*Math.pow(c,.65)-.004*v*v];
   };
-  surf('Dished, battered safety toecap','foot'+side,'casing',toe,27,14);
-  tube('Bright scuff at the toecap lip','foot'+side,'edge',Array.from({length:17},(_,j)=>toe(j/16,.055)),.0023);
+  surf('Brushed low-profile toe thimble','foot'+side,'casing',toe,27,13);
+  tube('Fine edge of the steel toe thimble','foot'+side,'iron',Array.from({length:17},(_,j)=>toe(j/16,.045)),.0018);
+  for(let n=0;n<3;n++){
+   const z=.072+n*.022,y=.135-n*.013;
+   tube('Recessed waxed tie on the boot tongue','foot'+side,'selvedge',[
+    [s*.205-.022,y-.004,z],[s*.205,y+.004,z+.004],[s*.205+.024,y-.004,z+.012]],.00215);
+  }
  }
  // The foundry's clinker trap: a closed, swept pauldron that peels into
  // three leaves. Set the silhouettes with the leaves themselves, not glow.
@@ -936,6 +966,16 @@ export function buildFurnaceExecutioner(scene,{batch=false}={}){
  for(const u of [0,1])tube('Rolled shoulder return','upperL','edge',Array.from({length:11},(_,j)=>shell(u,j/10)),.005);
  for(const [lo,hi] of [[.07,.35],[.71,.95]])tube('Interrupted highlights on the forged crest','upperL','iron',
   Array.from({length:19},(_,j)=>shell(lo+(hi-lo)*j/18,.997)),.0048);
+ const housing=(u,v)=>{
+  const a=-1.46+2.89*u;
+  const swell=Math.sin(Math.PI*v)**.76;
+  return [.304+.048*v+(.104+.038*swell-.012*v)*Math.cos(a),
+   1.692-.290*v+.027*Math.cos(a)-.012*Math.sin(3*a)*v,
+   -.016+(.128+.018*swell-.017*v)*Math.sin(a)];
+ };
+ surf('Curved cast foundation beneath the furnace leaves','upperL','casing',housing,38,25);
+ for(const u of [.055,.94])tube('Wrapped load ribs on the furnace foundation','upperL','charcoal',
+  Array.from({length:15},(_,j)=>housing(u,.075+.85*j/14)),.0068);
  for(let i=0;i<3;i++){
   const x=.300+i*.017,y=1.655-i*.083,z=.021;
   const hinge=new T.Group();
@@ -947,7 +987,7 @@ export function buildFurnaceExecutioner(scene,{batch=false}={}){
    const sweep=Math.pow(v,.78),tail=Math.max(0,(u-.60)/.40);
    const broken=Math.exp(-((u-.42-.09*i)**2)/.012)*sweep;
    return [x+(.150+.035*sweep-.014*i)*c+.019*keel*sweep+.010*tail,
-    y-.076*v-.038*Math.abs(t)**1.6+.025*c-.064*keel*v+.051*tail*v+.027*broken,
+    y-.090*v-.049*Math.abs(t)**1.6+.025*c-.049*keel*v+.048*tail*v+.027*broken,
     z+(.143-.008*i+.027*v)*t+.028*keel*v+.011*tail];
   };
   surf('Black sunken gasket','upperL','soot',(u,v)=>{
@@ -961,8 +1001,12 @@ export function buildFurnaceExecutioner(scene,{batch=false}={}){
   surf('Overlapping rolled iron shutter','upperL','iron',line,38,13,name);
   surf('Turned underside of shoulder seam','upperL','casing',(u,v)=>{
    const [px,py,pz]=line(u,1);
-   return [px-.012*v,py+.019*v,pz-.008*v];
+   return [px-.018*v,py+.017*v,pz-.013*v];
   },33,5,name);
+  for(const u of [.018,.983])surf('Turned corner of the rolled shutter','upperL','casing',(v,d)=>{
+   const [px,py,pz]=line(u,v);
+   return [px-.014*d,py+.005*d,pz+(u<.5?.018:-.018)*d];
+  },16,5,name);
   tube('Burnished shutter cut','upperL','edge',Array.from({length:17},(_,j)=>line(j/16,1)),.0056,name);
   // Swept inward steel seals nest beneath each closed leaf instead
   // of bulking up the shoulder. The undersides come into silhouette
