@@ -480,6 +480,21 @@ function formFace(p,s,f,hair,hue,preset,facialHair,eyes){
   const strong=preset==='Angular'?1.29:preset==='Heart'?.75:1.;
   points[i+2]+=exposed*strong*(.0061*orbitalRidge-.0047*socket-.0041*templeDrop+.0044*malar-.0021*tearT);
   points[i+1]+=exposed*(.0010*orbitalRidge+.0015*malar);
+  // Calm the neutral expression by dropping the upper lid into the
+  // visible globe, not by shrinking or darkening the whole eyeball.
+  const pupilAxis=orbitalX/.01382;
+  const limbalCross=Math.sqrt(Math.max(0,1-pupilAxis*pupilAxis));
+  if(limbalCross>0&&z>.059&&z<.083){
+   const upperLid=orbitalY>=0;
+   const neutralRim=(upperLid?.0052:-.0044)*limbalCross;
+   const cornealZ=.05845+.01349*Math.sqrt(Math.max(0,1-pupilAxis*pupilAxis-(orbitalY/.0116)**2));
+   const stick=(1-smooth(Math.abs(z-cornealZ),.0026,.0067))*local(orbitalY,neutralRim,upperLid?.0064:.0041)*limbalCross;
+   const gazeShape=preset==='Angular'?.00150:preset==='Fine'?.00118:preset==='Rounded'?.00034:.00088;
+   const adjustment=upperLid?-gazeShape*(x>0?1.06:.89):.00025;
+   points[i+1]+=stick*adjustment;
+   points[i+2]+=.00021*stick;
+  }
+
   // Paired neck tendons run from the lateral jaw towards the lower
   // throat. Lift only the front plane, fade before entering the chin,
   // and leave the vertex count (including the neck bind) unchanged.
@@ -520,8 +535,8 @@ function formFace(p,s,f,hair,hue,preset,facialHair,eyes){
    const browArch=bell(Math.abs(x),.038,.024)*bell(y,.040,.017)*front;
    const trace=bell(x,.049+.45*(y+.019),.0028)*bell(y,-.023,.016)*front;
    points[i]+=.0026*bridge-.0018*chin+Math.sign(x)*.0022*edge+(x>0?.0016:-.0009)*cheekBase;
-   points[i+1]+=.0018*chin+.0047*cheek*(x<0?.64:1.)+.0019*browArch*(x>0?.83:-.30);
-   points[i+2]+=.0041*bridge+.0038*chin+.0046*cheek-.0030*edge-.002*cheekBase-.0012*smileRoot-.00091*trace;
+   points[i+1]+=.0018*chin+.0029*cheek*(x<0?.69:1.)+.0019*browArch*(x>0?.83:-.30);
+   points[i+2]+=.0041*bridge+.0038*chin+.0028*cheek-.0027*edge-.002*cheekBase-.0012*smileRoot-.00091*trace;
   }
 
  }
