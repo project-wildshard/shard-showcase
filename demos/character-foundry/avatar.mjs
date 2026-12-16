@@ -33,14 +33,14 @@ export {BODIES,FACES,HAIR,SKIN,FACIAL_HAIR,EYE_TONES};
 const cropCache=new Map(),cropLocks=new Map(),browCache=new Map();
 const hairPalette=[0x211914,0x3f281a,0x692e21,0xac8351,0xa8a6a4];
 const material=(color,roughness=.72,metalness=.0)=>new T.MeshStandardMaterial({color,roughness,metalness,side:T.DoubleSide});
-function skinSurface(color,region,brow=0x211914,facialHair='Clean-shaven',hero=false,mouthWidth=.027){
+function skinSurface(color,region,brow=0x211914,facialHair='Clean-shaven',hero=false,mouthWidth=.027,browShape=[.017,.0362,.0041,0]){
  const m=new T.MeshPhysicalMaterial({color,roughness:.65,metalness:0,side:T.DoubleSide,ior:1.39,specularIntensity:.57,clearcoat:.12,clearcoatRoughness:.43});
- m.customProgramCacheKey=()=>'foundry-skin-grain-v14:'+region+':'+hero;
+ m.customProgramCacheKey=()=>'foundry-skin-grain-v15:'+region+':'+hero;
  m.onBeforeCompile=sh=>{
   const faceMap=region==='face';
-  if(faceMap){sh.uniforms.mouthWidth={value:mouthWidth};sh.uniforms.faceDetail={value:detailMap};sh.uniforms.browTint={value:new T.Color(brow)};sh.uniforms.beardStrength={value:facialHair==='Short beard'?1:facialHair==='Stubble'?.54:0};}
+  if(faceMap){sh.uniforms.browShape={value:new T.Vector4(...browShape)};sh.uniforms.mouthWidth={value:mouthWidth};sh.uniforms.faceDetail={value:detailMap};sh.uniforms.browTint={value:new T.Color(brow)};sh.uniforms.beardStrength={value:facialHair==='Short beard'?1:facialHair==='Stubble'?.54:0};}
   sh.vertexShader='varying vec3 headRest;\n'+(faceMap?'attribute vec3 headAtlas; varying vec3 faceCoord;\n':'')+sh.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\nheadRest=position;'+(faceMap?'faceCoord=headAtlas;':''));
-  sh.fragmentShader=(faceMap?'varying vec3 faceCoord;uniform sampler2D faceDetail; uniform vec3 browTint; uniform float beardStrength; uniform float mouthWidth;\n':'')+`varying vec3 headRest;
+  sh.fragmentShader=(faceMap?'varying vec3 faceCoord;uniform sampler2D faceDetail; uniform vec3 browTint; uniform float beardStrength; uniform float mouthWidth; uniform vec4 browShape;\n':'')+`varying vec3 headRest;
   float flHash(vec3 p){p=fract(p*.1031);p+=dot(p,p.yzx+31.32);return fract((p.x+p.y)*p.z);}
   float flNoise(vec3 p){vec3 i=floor(p), f=fract(p);f=f*f*(3.-2.*f);
    float lo=mix(mix(flHash(i),flHash(i+vec3(1,0,0)),f.x),mix(flHash(i+vec3(0,1,0)),flHash(i+vec3(1,1,0)),f.x),f.y);
@@ -120,11 +120,15 @@ function skinSurface(color,region,brow=0x211914,facialHair='Clean-shaven',hero=f
     diffuseColor.rgb*=mix(vec3(1.),vec3(1.04,.76,.75)*(1.+lipLines),lowerLip*lipWidth*lipFront*.45);
     float outerEar=ear*(1.-frontal);
     diffuseColor.rgb*=mix(vec3(1.),vec3(1.04,.86,.88),outerEar*.38);
-    float eyebrowT=(abs(h.x)-.0345)/.0187;
-    float browArc=.0327+.00425*(1.-eyebrowT*eyebrowT)-.0034*eyebrowT;
-    float browWidth=.00255*sqrt(max(.0,1.-eyebrowT*eyebrowT))+.00045;
-    float browFade=exp(-pow((h.y-browArc)/browWidth,2.))*(1.-smoothstep(.78,1.,abs(eyebrowT)));
-    diffuseColor.rgb=mix(diffuseColor.rgb,browTint,browFade*frontal*.54);
+    float browU=(abs(h.x)-browShape.x)/browShape.y;
+    float eyebrowT=2.*browU-1.;
+    float browArc=.0328+browShape.z*(1.-eyebrowT*eyebrowT)
+       -.0034*eyebrowT+browShape.w;
+    float browWidth=.00261*sqrt(max(.0,1.-eyebrowT*eyebrowT))+.00045;
+    float browFade=exp(-pow((h.y-browArc)/browWidth,2.))*
+       smoothstep(0.,.13,browU)*(1.-smoothstep(.82,1.,browU));
+    float browGrain=.91+.17*flNoise(vec3(h.x*458.,h.y*226.,h.z*93.));
+    diffuseColor.rgb=mix(diffuseColor.rgb,browTint,browFade*frontal*.57*browGrain);
     float ax=abs(h.x),jawEdge=-.033+.52*(ax-.062)+.004*sin(34.*h.x);
     float beardL=smoothstep(-.112,-.088,h.y)*(1.-smoothstep(jawEdge-.013,jawEdge+.003,h.y))*smoothstep(.010,.042,h.z)*(.58+.42*(1.-smoothstep(.026,.073,ax)));
     float mouth=(1.-smoothstep(.023,.033,ax))*(1.-smoothstep(.008,.014,abs(h.y+.050)));
@@ -421,7 +425,12 @@ const sculptMixes={
 function formFace(p,s,f,hair,hue,preset,facialHair,eyes){
  const widthByPreset={Square:.030,Heart:.025,Long:.026,Broad:.031,Fine:.024,Angular:.027,Rounded:.029};
  const mw=widthByPreset[preset]??.027;
- const [w,jaw,len,nose]=f,k=len/.08,B=skinSurface(s,'face',hairPalette[hue]??hairPalette[0],facialHair,preset==='Angular',mw),H=material(hairPalette[hue]??hairPalette[0],.87);
+ const browShape=({
+  Oval:[.0168,.0371,.0042,0],Square:[.0158,.0389,.00265,-.0005],Heart:[.0184,.0368,.0058,.0010],
+  Long:[.0174,.0349,.0033,.0013],Broad:[.0154,.0401,.0031,-.0008],Fine:[.0198,.0344,.00495,.0015],
+  Angular:[.0160,.0374,.00355,-.0009],Rounded:[.0187,.038,.0046,.0010]
+ })[preset]??[.017,.0362,.0041,0];
+ const [w,jaw,len,nose]=f,k=len/.08,B=skinSurface(s,'face',hairPalette[hue]??hairPalette[0],facialHair,preset==='Angular',mw,browShape),H=material(hairPalette[hue]??hairPalette[0],.87);
  // The CC0 head-only topology has sculpted lids, jawline, nose and
  // ears. The template supplies connectivity, not the appearance:
  // our preset deltas remain intentionally subtle and continuous.
@@ -637,21 +646,24 @@ function formFace(p,s,f,hair,hue,preset,facialHair,eyes){
   const browId=preset+':'+side;
   let browGeo=browCache.get(browId);
   if(!browGeo){
-   const peak=preset==='Angular'?.0048:preset==='Rounded'?.0036:.0041;
+   const [browStart,browSpan,peak,browRaise]=browShape;
    const brow=(u,v)=>{
     const t=2*u-1,w=.0017+.0020*Math.sin(Math.PI*u)**.57,delta=side*.00045*Math.sin(2.4*u);
-    return [side*(.017+.0362*u),.033+peak*(1-t*t)-.0034*t+v*w+delta];
+    return [side*(browStart+browSpan*u),.0328+peak*(1-t*t)-.0034*t+browRaise+v*w+delta];
    };
    const rnd=(i)=>((Math.sin(i*127.1+side*17.1)*43758.5453)%1+1)%1;
    const verts=[],indices=[],colors=[];
-   for(let i=0;i<276;i++){
-    const u=.013+.971*rnd(9*i+1),spread=rnd(9*i+2)+rnd(9*i+3)-1;
-    const thin=.000076+.000069*rnd(9*i+6);
+   for(let i=0;i<310;i++){
+    const slot=i%62,row=Math.floor(i/62);
+    const u=.011+.973*(slot+.2+.62*rnd(9*i+1))/62;
+    const archTaper=.32+.68*Math.pow(Math.sin(Math.PI*u),.48);
+    const spread=archTaper*((row-2)*.32+.24*(rnd(9*i+2)-.5)+.08*Math.sin(slot*2.4));
+    const thin=.000067+.000052*rnd(9*i+6);
     const [x,y]=brow(u,spread*.95-.19);
-    const length=(.0024+.0034*rnd(9*i+5))*(1-.47*u);
+    const length=(.0024+.0034*rnd(9*i+5))*(1-.47*u)*(.68+.32*T.MathUtils.smoothstep(u,.0,.18));
     const moveX=side*length*(.23+.77*T.MathUtils.smoothstep(u,.12,.81));
     const moveY=length*(.83*(1-u)**1.53-.21*u);
-    const dye=.58+.49*rnd(9*i+7),index=verts.length/3;
+    const dye=.70+.30*rnd(9*i+7),index=verts.length/3;
     for(let n=0;n<=5;n++){
      const t=n/5,xx=x+moveX*t**1.21,yy=y+moveY*t-.0012*t*t*(.3+.7*u);
      const tx=1.21*moveX*Math.max(.03,t)**.21,ty=moveY-.0024*t*(.3+.7*u),span=Math.max(1e-7,Math.hypot(tx,ty));
