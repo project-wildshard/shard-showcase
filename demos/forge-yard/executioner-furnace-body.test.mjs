@@ -403,6 +403,10 @@ test('the rear cuirass and harness cover the undercoat without floating into the
  const at=i=>cloth.getY(i);
  assert(at(0)<1.09,'rear waist panel begins at its belt holster rather than mid-back');
  assert(Math.min(...Array.from({length:26},(_,i)=>at(24*26+i)))>.34);
+ const delta=panel.geometry.morphAttributes.position[0];
+ const d=i=>Math.hypot(delta.getX(i),delta.getY(i),delta.getZ(i));
+ assert(Array.from({length:26},(_,i)=>d(i)).every(n=>n<1e-6),'belt attachment must not float off the cinch');
+ assert(Math.max(...Array.from({length:26},(_,i)=>d(24*26+i)))>.09,'the hem still trails the motion');
 });
 
 test('steam warns before release and clears without altering the native ring',()=>{

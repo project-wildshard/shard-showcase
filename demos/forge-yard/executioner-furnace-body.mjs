@@ -51,8 +51,13 @@ export function buildFurnaceExecutioner(scene,{batch=false}={}){
       float oxide=smoothstep(.55,.80,.66*broad+.34*mottles);
       float grit=smoothstep(.63,.87,detail);
       float mottledRim=clamp(vForgeWear,0.,1.)*smoothstep(.45,.79,.52*mottles+.48*detail);
+      float warp=.0036*sin(57.*p.y)+.003*(broad-.5);
+      float seam=abs(p.x-(.030-.49*(p.y-1.801)+warp));
+      float fault=(1.-smoothstep(.0018,.0094,seam))*smoothstep(1.811,1.845,p.y)*
+       (1.-smoothstep(1.889,1.918,p.y));
       diffuseColor.rgb*=mix(1.,.32,oxide*.59+grit*.12+mottledRim*.21);
-      roughnessFactor=clamp(roughnessFactor+oxide*.30+mottledRim*.20,0.,1.);\n      float surfaceHeight=.0010*mottles-.00034*oxide;
+      diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.154,.121,.092),.44*fault);
+      roughnessFactor=clamp(roughnessFactor+oxide*.30+mottledRim*.20+.18*fault,0.,1.);\n      float surfaceHeight=.0010*mottles-.00034*oxide;
      `:id==='saddle'?`
       float polish=clamp(vForgeWear,0.,1.)*(.56+.44*broad);
       float pore=mix(.5,forgeNoise(p*vec3(370.,291.,337.)),cutoff);
@@ -335,11 +340,12 @@ export function buildFurnaceExecutioner(scene,{batch=false}={}){
  const crown=(u,v)=>{
   const q=2*u-1;
   const dome=Math.sqrt(Math.max(0,1-q*q));
-  const scarCenter=.28-.56*v;
-  const scar=.008*Math.exp(-((q-scarCenter)**2)/.002)*Math.sin(Math.PI*v)**.42;
+  const scarCenter=.28-.56*v+.024*Math.sin(18*v);
+  const scar=.013*Math.exp(-((q-scarCenter)**2)/.0027)*Math.sin(Math.PI*v)**.54;
   const bevel=Math.sin(Math.PI*v)**.65;
-  return [q*(.108-.027*v)-.005*v,visorLine(q)+.103*v-.009*v*Math.abs(q),
-    .136+.057*dome-.039*v*v+.009*bevel-scar];
+  const chip=.020*Math.exp(-((q-.66)**2)/.034)*(1-v)**4;
+  return [q*(.108-.027*v)-.005*v,visorLine(q)+.103*v-.009*v*Math.abs(q)+chip,
+    .136+.057*dome-.039*v*v+.009*bevel-scar-.39*chip];
  };
  surf('One-piece ash enamel visor with a split score','head','ivory',crown,50,24);
  surf('Forged edge turned back under enamel','head','iron',(u,v)=>{
@@ -699,8 +705,16 @@ export function buildFurnaceExecutioner(scene,{batch=false}={}){
   const src=o.geometry.attributes.position, delta=new Float32Array(src.count*3);
   for(let i=0;i<src.count;i++){
    const x=src.getX(i), y=src.getY(i), z=src.getZ(i);
-   const w=T.MathUtils.smoothstep(1.47-y,0,.47)*T.MathUtils.smoothstep(.093-z,0,.36);
-   delta.set([(-.10+.12*Math.sin(8*x))*w,.155*w,-.196*w],i*3);
+   if(o.parent===joints.get('pelvis')){
+    // The waist keeper holds forever. Only the lower fly can trail;
+    // do not apply the shoulder-height wind field to its attachment.
+    const free=T.MathUtils.smoothstep(1.057-y,.069,.516);
+    const side=.054+.022*Math.sin(12*x+5*z);
+    delta.set([-side*free,.059*free,-.108*free],i*3);
+   }else{
+    const w=T.MathUtils.smoothstep(1.47-y,0,.47)*T.MathUtils.smoothstep(.093-z,0,.36);
+    delta.set([(-.10+.12*Math.sin(8*x))*w,.155*w,-.196*w],i*3);
+   }
   }
   o.geometry.morphAttributes.position=[new T.Float32BufferAttribute(delta,3)];
   o.geometry.morphTargetsRelative=true;o.updateMorphTargets();
