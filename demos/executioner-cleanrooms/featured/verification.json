@@ -13,13 +13,18 @@
   "reworkedClips": [
     "Executioner Bellows Break",
     "Executioner Closed Guard",
+    "Executioner Defeat",
+    "Executioner Hit",
     "Executioner Planted Strike and Return",
     "Executioner Stalk"
   ],
-  "unchangedAnimationChannels": 216,
+  "unchangedAnimationChannels": 108,
+  "meshGeometryParity": false,
+  "embeddedTextureParity": false,
+  "materialOnly": false,
   "bakedPbrMaterials": 4,
-  "bytes": 5554376,
-  "comparisonToVerifiedWeightedGuard": {
+  "bytes": 5534336,
+  "comparisonToPriorReforgedRelease": {
     "joints": 18,
     "clips": [
       "Executioner Bellows Break",
@@ -32,15 +37,24 @@
       "Executioner Step Turn R"
     ],
     "reworkedClips": [
-      "Executioner Bellows Break",
-      "Executioner Planted Strike and Return"
+      "Executioner Defeat",
+      "Executioner Hit"
     ],
     "unchangedAnimationChannels": 324,
-    "meshAndTextureParity": true,
+    "meshGeometryParity": true,
+    "embeddedTextureParity": true,
+    "materialOnly": false,
     "bakedPbrMaterials": 4,
-    "bytes": 5554376
+    "bytes": 5534336
   },
-  "generatedModelSha256": "168a5d885ad872b60588915c1182b78d2d03b3cbbb2e03f3fab4f7f87222d631",
+  "groundContact": {
+    "samples": 37,
+    "yMin": 0.0038224033720852986,
+    "yMax": 0.006958461071943367,
+    "endHeadY": 0.2278937873206397,
+    "endChestY": 0.30046755284561927
+  },
+  "generatedModelSha256": "1468b07cc72a39b7880d2ac0e1afbdd535f43083c69bc17bd802d4c492a6dcf7",
   "nativeForgeYard": [
     {
       "attempt": "featured",
@@ -50,14 +64,35 @@
         650
       ],
       "trustedChromiumTouch": false,
-      "stalkShotMeters": 0.592,
+      "stalkShotMeters": 0.56,
       "normalGuardWeight": 0.7143,
       "guardReleasedAtSpecial": true,
-      "approachMeters": 1.84,
+      "approachMeters": 1.856,
       "standingNormalStrikeHp": 102,
       "timedSpecialDodgeHp": 102,
       "defeatHeroHp": 102,
-      "defeatHeadM": 0.47871,
+      "defeatHeadM": 0.22789,
+      "resetEnemyHp": 57,
+      "resetHeroHp": 120
+    }
+  ],
+  "nativePortraitTouch": [
+    {
+      "attempt": "featured",
+      "name": "portrait",
+      "viewport": [
+        402,
+        874
+      ],
+      "trustedChromiumTouch": true,
+      "stalkShotMeters": 0.592,
+      "normalGuardWeight": 0.7143,
+      "guardReleasedAtSpecial": true,
+      "approachMeters": 1.872,
+      "standingNormalStrikeHp": 102,
+      "timedSpecialDodgeHp": 102,
+      "defeatHeroHp": 102,
+      "defeatHeadM": 0.22789,
       "resetEnemyHp": 57,
       "resetHeroHp": 120
     }
@@ -77,46 +112,5 @@
     "errors": []
   },
   "unitTests": 12,
-  "scope": "Native desktop and emulated 402x874 touch verification of the rebalanced iron finish. Only the iron albedo, normal and packed surface channels changed; geometry, all actions, arena, lighting and hit timing are identical. No physical iPhone or public deployment claim.",
-  "nativePortraitTouch": [
-    {
-      "attempt": "featured",
-      "name": "portrait",
-      "viewport": [
-        402,
-        874
-      ],
-      "trustedChromiumTouch": true,
-      "stalkShotMeters": 0.576,
-      "normalGuardWeight": 0.7143,
-      "guardReleasedAtSpecial": true,
-      "approachMeters": 1.872,
-      "standingNormalStrikeHp": 102,
-      "timedSpecialDodgeHp": 102,
-      "defeatHeroHp": 102,
-      "defeatHeadM": 0.47871,
-      "resetEnemyHp": 57,
-      "resetHeroHp": 120
-    }
-  ],
-  "comparisonToPriorImpactRelease": {
-    "joints": 18,
-    "clips": [
-      "Executioner Bellows Break",
-      "Executioner Closed Guard",
-      "Executioner Defeat",
-      "Executioner Hit",
-      "Executioner Planted Strike and Return",
-      "Executioner Stalk",
-      "Executioner Step Turn L",
-      "Executioner Step Turn R"
-    ],
-    "reworkedClips": [],
-    "unchangedAnimationChannels": 432,
-    "meshGeometryParity": true,
-    "embeddedTextureParity": false,
-    "materialOnly": true,
-    "bakedPbrMaterials": 4,
-    "bytes": 5531888
-  }
+  "scope": "Native desktop and emulated 402x874 touch verification of the weighted hit and grounded defeat. Compared with the prior reforge, all geometry, embedded materials and the other six animation clips are byte-identical. No physical iPhone or public deployment claim."
 }

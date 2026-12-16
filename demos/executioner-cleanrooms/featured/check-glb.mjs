@@ -61,7 +61,14 @@ if(options.includes('--surface-delta')){
   'Hardened furnace iron Tangent normals',
  ]);
 }
-const allowed=new Set(options.includes('--impact-delta')?
+if(options.includes('--reaction-delta')){
+ assert.deepEqual(b.meshes,a.meshes,'Reaction-only revision changed exported geometry');
+ assert.deepEqual(b.images,a.images,'Reaction-only revision changed embedded textures');
+}
+const allowed=new Set(options.includes('--reaction-delta')?
+ ['Executioner Defeat','Executioner Hit']:options.includes('--featured-all')?
+ ['Executioner Bellows Break','Executioner Closed Guard','Executioner Defeat','Executioner Hit',
+  'Executioner Planted Strike and Return','Executioner Stalk']:options.includes('--impact-delta')?
  ['Executioner Bellows Break','Executioner Planted Strike and Return']:options.includes('--staged')?
  ['Executioner Bellows Break','Executioner Closed Guard','Executioner Planted Strike and Return','Executioner Stalk']:
  options.includes('--weighted')?['Executioner Closed Guard','Executioner Stalk']:[]);
@@ -69,5 +76,5 @@ const changed=b.clips.filter((c,i)=>JSON.stringify(c)!==JSON.stringify(a.clips[i
 assert.deepEqual(changed,[...allowed],'Only approved action key buffers may change');
 assert.deepEqual(b.clips.map(c=>c.name),a.clips.map(c=>c.name));
 console.log(JSON.stringify({joints:b.joints.length,clips:b.clips.map(c=>c.name),reworkedClips:changed,
- unchangedAnimationChannels:(8-changed.length)*54,meshGeometryParity:options.includes('--impact-delta')||options.includes('--surface-delta'),
- embeddedTextureParity:options.includes('--impact-delta'),materialOnly:options.includes('--surface-delta'),bakedPbrMaterials:b.textureMaterials,bytes:b.size},null,2));
+ unchangedAnimationChannels:(8-changed.length)*54,meshGeometryParity:options.includes('--impact-delta')||options.includes('--surface-delta')||options.includes('--reaction-delta'),
+ embeddedTextureParity:options.includes('--impact-delta')||options.includes('--reaction-delta'),materialOnly:options.includes('--surface-delta'),bakedPbrMaterials:b.textureMaterials,bytes:b.size},null,2));

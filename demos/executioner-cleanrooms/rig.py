@@ -54,6 +54,15 @@ def finish(collection,bindings,anchors,style,output):
         if isinstance(obj,str):obj=collection.objects[obj]
         matrix=obj.matrix_world.copy();obj.parent=r;obj.parent_type='BONE';obj.parent_bone=name
         bpy.context.view_layer.update();obj.matrix_world=matrix
+    ground_geometry=[]
+    if style.get('staged_reaction',False):
+        import numpy as np
+        for obj,_ in bindings:
+            if isinstance(obj,str):obj=collection.objects[obj]
+            if obj.type!='MESH' or not obj.data.vertices:continue
+            xyz=np.empty(len(obj.data.vertices)*3,dtype=np.float32)
+            obj.data.vertices.foreach_get('co',xyz)
+            ground_geometry.append((obj,xyz.reshape(-1,3)))
     r.animation_data_create()
     pose=r.pose.bones
     matrices={b.name:b.matrix_local.copy() for b in m.bones}
@@ -228,6 +237,41 @@ def finish(collection,bindings,anchors,style,output):
                     feet['L']+=Vector((.018+.036*stance,-.149-.056*stance,.029*math.sin(math.pi*stance)))
                     feet['R']+=Vector((-.026-.035*stance,.101+.023*stance,0))
                     apron_clearance=9.0*stance+7.0*opens+21.0*drop
+            if weighted and style.get('staged_reaction',False):
+                if name=='Executioner Hit':
+                    # The blow drives the near shoulder back first. Let the
+                    # hips catch it and get both fists back into guard last.
+                    force=seq(t,[(0,0),(.23,1),(.48,.74),(.79,.12),(1,0)])
+                    catch=seq(t,[(0,0),(.12,0),(.52,1),(.77,.60),(1,0)])
+                    lowered=.112+.074*catch
+                    sway=.018-.074*force+.038*catch
+                    advance=.040-.141*force+.021*catch
+                    tilt=10.8-28*force+8*catch
+                    head=-8.6-10*force+16*catch
+                    torsion=8.1-19*force
+                    feet['L']+=Vector((.018,-.149,0))
+                    feet['R']+=Vector((-.026,.101,0))
+                    left=Vector((.295,-.272,1.346)).lerp(Vector((.306,-.175,1.425)),force)
+                    right=Vector((-.225,-.197,1.282)).lerp(Vector((-.329,-.115,1.178)),force)
+                    apron_clearance=9.5*catch
+                elif name=='Executioner Defeat':
+                    # Read the loss of balance in three beats: the knee stalls,
+                    # the top-heavy plate tips, and the bracing arm folds late.
+                    buckle=seq(t,[(0,0),(.21,.85),(.38,1),(.62,.22),(.77,0),(1,0)])
+                    topple=seq(t,[(0,0),(.17,.02),(.36,.13),(.61,.71),(.82,1),(1,1)])
+                    settle=seq(t,[(0,0),(.53,0),(.69,.75),(.83,1),(1,1)])
+                    rotate('root',(1,0,0),-86*topple-8*settle)
+                    pose['root'].rotation_quaternion=pose['root'].rotation_quaternion@Quaternion(native['root']@Vector((0,1,0)),math.radians(-9*settle+5*buckle))
+                    reaction_root=(-.135*topple,.183*topple,.132*topple-.093*buckle)
+                    translate('root',reaction_root)
+                    rotate('chest',(1,0,0),11*buckle-6*settle)
+                    rotate('head',(1,0,0),-7*buckle+14*settle)
+                    rotate('upperL',(0,0,1),-14*buckle-23*settle)
+                    rotate('upperR',(0,0,1),22*buckle+11*settle)
+                    rotate('foreL',(1,0,0),39*buckle+8*settle)
+                    rotate('shinL',(1,0,0),-24*topple-19*buckle)
+                    rotate('shinR',(1,0,0),-15*buckle+12*settle)
+                    rotate('apron',(1,0,0),-18*buckle+5*settle)
             if name!='Executioner Defeat':
                 translate('pelvis',(sway,-advance,-lowered))
                 rotate('chest',(1,0,0),tilt)
@@ -241,6 +285,17 @@ def finish(collection,bindings,anchors,style,output):
                 limb('upperL','foreL','handL',left,(-.25,.04,-.38))
                 limb('upperR','foreR','handR',right,(.31,.07,-.37))
             update()
+            if name=='Executioner Defeat' and ground_geometry:
+                # Rigid pieces remain in the authored pose; lower or raise the
+                # root from actual vertex height so shoulders and boots land
+                # on the floor without a hover or a cut-through.
+                near=float('inf')
+                for obj,xyz in ground_geometry:
+                    x,y,z,w=obj.matrix_world[2]
+                    near=min(near,float(np.min(x*xyz[:,0]+y*xyz[:,1]+z*xyz[:,2]+w)))
+                x,y,z=reaction_root
+                translate('root',(x,y,z+max(-.23,min(.38,.004-near))))
+                update()
             for bone in pose:
                 bone.keyframe_insert(data_path='location',frame=f,group=bone.name)
                 bone.keyframe_insert(data_path='rotation_quaternion',frame=f,group=bone.name)
