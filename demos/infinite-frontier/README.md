@@ -3457,3 +3457,11 @@ The workshop backs now have recessed service openings, braced decks, rain strips
 ```sh
 node demos/infinite-frontier/capture-frostglass-sea-facing-workshops-native.mjs LOCAL_REVIEW_URL OUTPUT_DIR
 ```
+
+### Frostglass: built edges on the harbor terraces
+
+Four dry-ground masonry ribs and continuous raised coping give the retaining terraces an actual face and top edge. The skiff route, shore heights, and playable walk are unchanged.
+
+```sh
+node demos/infinite-frontier/capture-frostglass-battered-terraces-native.mjs LOCAL_REVIEW_URL OUTPUT_DIR
+```

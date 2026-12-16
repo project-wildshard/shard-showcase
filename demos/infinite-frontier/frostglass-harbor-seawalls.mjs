@@ -1,6 +1,6 @@
 import * as T from 'three';
 import {coldwaterStep} from './frostglass-inlet-field.mjs';
-import {groundAtWalk} from './world.mjs';
+import {groundAtWalk,WATER} from './world.mjs';
 import {coatColdwaterAshlar} from './frostglass-harbor-stone.mjs';
 
 const centre=coldwaterStep(395),V=(x,y,z)=>new T.Vector3(x,y,z),colors=['#82786c','#756e62','#918573','#665f55','#a09680'].map(v=>new T.Color(v));
@@ -16,7 +16,7 @@ export function harborSeawallsNear(x,z){return Math.hypot(x-centre.x,z-centre.z)
 export function buildHarborSeawalls(){
  const root=new T.Group(),P=[],K=[];
  root.position.set(centre.x,0,centre.z);
- let courses=0,openings=0,sections=0;
+ let courses=0,openings=0,sections=0,buttresses=0,coping=0;
  function quad(a,b,c,d,t){for(const v of [a,b,c,a,c,d]){P.push(v.x,v.y,v.z);K.push(t.r,t.g,t.b);}}
  for(let k=0;k<patches.length;k++){
   const [a,b,w,n]=patches[k],segments=Math.ceil((b-a)/.98),length=b-a;
@@ -45,7 +45,50 @@ export function buildHarborSeawalls(){
    const tint=colors[(k+i)%5].clone().lerp(gold,.32);
    quad(A,B,ring(y,1.2,B.y+.075),ring(x,1.2,A.y+.075),tint);
   }
-  // A few salt drains and stairs break up the stone rather than repeating
+  // The exposed retaining face is tied into the bank by battered masonry
+  // ribs, not just saturated courses painted along the slope. Stagger their
+  // spacing and put their toes on dry ground beside the seawall.
+  for(let i=0;i<n;i+=2){
+   const d=a+(i+.41)*length/n,footH=base(d,w-4.88).y;
+   if(footH<WATER+1.33)continue;
+   const bright=colors[(i+k+2)%5].clone().lerp(gold,.19+.18*random(i,k));
+   const deep=bright.clone().lerp(saltWet,.46);
+   const point=(t,k,front)=>{
+    const at=profile(d+k*(.86-.31*t),t);
+    if(front){const inside=base(d+k*(.86-.31*t),w+.25),v=at.clone().sub(inside);v.y=0;at.addScaledVector(v.normalize(),(1.-t)*.91+.10);}
+    else {const inside=base(d+k*(.86-.31*t),w+.25),v=inside.clone().sub(at);v.y=0;at.addScaledVector(v.normalize(),.31);}
+    return at;
+   };
+   for(let j=0;j<10;j++){
+    const a=j/10,b=(j+1)/10,tint=bright.clone().lerp(deep,(1-b)*.65).multiplyScalar(.85+.20*random(i+j,k));
+    quad(point(a,-1,true),point(a,1,true),point(b,1,true),point(b,-1,true),tint);
+    for(const v of [-1,1])quad(point(a,v,false),point(a,v,true),point(b,v,true),point(b,v,false),tint.clone().multiplyScalar(.77+.08*v));
+   }
+   for(const [a,b] of [[.24,.27],[.53,.555],[.89,.91]]){
+    const F=point(a,-1,true),G=point(a,1,true),J=point(b,1,true),K=point(b,-1,true);
+    for(const p of [F,G,J,K]){
+     const back=base(d,w+.42),n=p.clone().sub(back);n.y=0;p.addScaledVector(n.normalize(),.053);
+    }
+    quad(F,G,J,K,deep);
+   }
+   quad(point(1,-1,true),point(1,1,true),point(1,1,false),point(1,-1,false),bright);
+   buttresses++;
+  }
+  // The coping has a thick stone edge in silhouette and points back into
+  // the crest, making the horizontal shelf read as a built terrace.
+  for(let d=a,i=0;d<b;d+=1.48,i++){
+   const A=profile(d+.034,1),B=profile(Math.min(d+1.427,b),1);
+   if(B.distanceToSquared(A)<.007)continue;
+   const top=(p,width,h)=>{
+    const h0=base(d,w+.78);const normal=p.clone().sub(h0);normal.y=0;
+    return p.clone().addScaledVector(normal.normalize(),width).add(V(0,h,0));
+   };
+   const tint=colors[(k+1+i)%5].clone().lerp(gold,.29+.16*random(i,18));
+   quad(top(A,.17,.039),top(B,.17,.040),top(B,-.24,.070),top(A,-.24,.071),tint);
+   quad(top(A,.17,-.106),top(B,.17,-.106),top(B,.17,.040),top(A,.17,.039),tint.clone().multiplyScalar(.77));
+   coping++;
+  }
+  // A few salt drains break up the stone rather than repeating
   // the same open arch every five metres. They are real inset geometry.
   for(let i=1;i<n;i+=2){
    const d=a+(i+.25)*length/n,lo=d-.31,hi=d+.31,foot=.27+.025*(i%3),top=foot+.17;
@@ -63,5 +106,5 @@ export function buildHarborSeawalls(){
  g.computeVertexNormals();g.computeBoundingSphere();
  const mat=coatColdwaterAshlar(new T.MeshStandardMaterial({vertexColors:true,side:T.DoubleSide,roughness:.91}),{weight:.64});
  const mesh=new T.Mesh(g,mat);mesh.castShadow=true;mesh.receiveShadow=true;root.add(mesh);
- return {root,receipt:{courses,saltDrains:openings,foundationSections:sections,tiers:2,stretches:5,draws:1,offFootpath:true},dispose(){g.dispose();mat.dispose();}};
+ return {root,receipt:{courses,saltDrains:openings,foundationSections:sections,buttresses,coping,tiers:2,stretches:5,draws:1,offFootpath:true},dispose(){g.dispose();mat.dispose();}};
 }
