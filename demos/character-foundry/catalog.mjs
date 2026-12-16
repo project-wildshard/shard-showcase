@@ -1,5 +1,5 @@
 export const SLOTS=['body','pants','robe','gloves','shoulders','boots'];
-export const FROST_READY=Object.freeze(['body','shoulders','boots']);
+export const FROST_READY=Object.freeze(['body','pants','robe','gloves','shoulders','boots']);
 export const SUN_EXILE_READY=Object.freeze(['body','pants','robe','gloves','shoulders','boots']);
 const classes=[
  ['ironward','Ironward','Bastion plate','Cuirass','Chausses','Guardcoat','Gauntlets','Pauldrons','Sabatons','plate',0xa78652,0x3b464b],
