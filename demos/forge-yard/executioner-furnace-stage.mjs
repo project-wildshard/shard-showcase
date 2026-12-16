@@ -25,15 +25,60 @@ function floorNoiseTexture(){
  return tex;
 }
 
+function weatherYardFixtures(root,noise){
+ // Keep the same cover footprints and geometry. The old bright teal paint
+ // read out of scale with the iron-clad opponent, so its finish is only
+ // replaced on this encounter's view.
+ const palette=new Map([
+  [0x255359,[0x404c4b,0x72736a]], [0x1e3f46,[0x2c3638,0x6c7974]],
+  [0x855237,[0x634636,0x927457]], [0x734231,[0x584034,0x846447]],
+  [0x798489,[0x717974,0x9b9c86]], [0x376e68,[0x3a5150,0x759391]],
+  [0x8e5030,[0x613a29,0x9a6451]], [0xb98347,[0x81694b,0xb29460]],
+ ]);
+ const materials=new Map();
+ root.traverse(o=>{
+  if(!o.isInstancedMesh||!o.material?.isMeshStandardMaterial)return;
+  const original=o.material, key=original.color.getHex(), finish=palette.get(key);
+  if(!finish)return;
+  if(materials.has(original)){o.material=materials.get(original);return;}
+  const mat=original.clone();
+  mat.color.setHex(finish[0]);
+  mat.roughness=Math.min(.79,original.roughness+.096);
+  mat.emissiveIntensity*=.56;
+  mat.customProgramCacheKey=()=> 'executioner-worn-yard-kit-v1';
+  mat.onBeforeCompile=sh=>{
+   sh.uniforms.forgeKitField={value:noise};
+   sh.uniforms.scuffedMetal={value:new T.Color(finish[1])};
+   sh.vertexShader='varying vec3 vKitWorld;\n'+sh.vertexShader.replace('#include <begin_vertex>',
+    '#include <begin_vertex>\nvKitWorld=(modelMatrix*instanceMatrix*vec4(position,1.)).xyz;');
+   sh.fragmentShader='uniform sampler2D forgeKitField; uniform vec3 scuffedMetal; varying vec3 vKitWorld;\n'+sh.fragmentShader.replace(
+    '#include <roughnessmap_fragment>',`#include <roughnessmap_fragment>
+     vec3 p=vKitWorld;
+     float cloud=texture2D(forgeKitField,(p.xz+p.y*.47)*.13).r;
+     float rub=texture2D(forgeKitField,vec2(p.x*.71+p.z*.58,p.y*1.9)).r;
+     float erode=smoothstep(.53,.82,.58*cloud+.42*rub);
+     float oldDrips=smoothstep(.54,.84,
+          texture2D(forgeKitField,vec2(p.x*1.8+p.z*1.6,p.y*.29)).r)*smoothstep(.12,1.1,p.y);
+     diffuseColor.rgb*=.73+.18*cloud+.19*rub;
+     diffuseColor.rgb=mix(diffuseColor.rgb,scuffedMetal,erode*.62);
+     diffuseColor.rgb*=1.-oldDrips*.23;
+     roughnessFactor=clamp(roughnessFactor+cloud*.13-erode*.24,.37,.88);
+    `);
+  };
+  materials.set(original,mat);o.material=mat;
+ });
+}
 export function createExecutionerFurnaceStage(scene){
  const stage=new T.Group();stage.name='Executioner foundry threshold';scene.add(stage);
- const floor=scene.getObjectByName('Foundry evening shift')?.children.find(
+ const oldYard=scene.getObjectByName('Foundry evening shift');
+ const floor=oldYard?.children.find(
   o=>o.isMesh&&o.geometry.type==='PlaneGeometry'&&o.geometry.parameters.width===26);
  if(!floor)throw Error('Foundry floor missing');
  const mat=floor.material.clone();
  mat.color.setHex(0xa29c8c);
  mat.roughness=.66;
  const noise=floorNoiseTexture();
+ weatherYardFixtures(oldYard,noise);
  mat.onBeforeCompile=shader=>{
   shader.uniforms.forgeFloorNoise={value:noise};
   shader.vertexShader='varying vec3 vFurnaceWorld;\n'+shader.vertexShader.replace(

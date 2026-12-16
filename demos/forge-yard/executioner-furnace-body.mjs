@@ -220,9 +220,13 @@ export function buildFurnaceExecutioner(scene){
  const keel=(u,v)=>{
   const q=2*u-1,k=Math.abs(q);
   return [q*(.135+.133*v)-.019*(1-v),1.082+.49*v+.074*k*(1-v)-.085*k*v,
-   .117+.12*Math.sin(v*2.3)*(1-.74*k)+.043*(1-k**.72)-.025*(v-.4)**2];
+   .116+.116*Math.sin(v*2.3)*(1-.79*k*k)+.038*(1-k**.72)-.025*(v-.4)**2];
  };
- surf('Sloped single breast forge','chest','iron',keel,28,20);
+ surf('Sloped single breast forge','chest','iron',keel,31,24);
+ surf('Rolled breast rim behind the shoulder bands','chest','casing',(u,v)=>{
+  const [x,y,z]=keel(u,1);
+  return [x*(1-.021*v),y-.043*v,z-.047*v];
+ },30,7);
  // Turn the breast into the visible flank and close it with the dark backing.
  for(const k of [-1,1]){
   const travel=k<0?.108:.137;
@@ -407,10 +411,12 @@ export function buildFurnaceExecutioner(scene){
  // A lowered, sculpted steel shoulder in the target's silhouette;
  // behind each overlapping rib is a dark recess carrying a real hot face.
  const shell=(u,v)=>{
-  const a=-1.46+2.92*u,c=Math.cos(a),t=Math.sin(a);
-  const x=.245+(.258-.088*v)*c-.008*v;
-  const y=1.453+.242*v+.057*c*(Math.sin(Math.PI*v)**1.3)+.018*t*v;
-  return [x,y,-.012+(.159-.019*v)*t-.035*v*v];
+  const a=-1.52+3.04*u,c=Math.cos(a),t=Math.sin(a);
+  const dome=Math.sqrt(Math.max(.024,1-Math.pow(.989*v,2.1)));
+  const rise=.012*Math.sin(a*2.3+.9)*Math.sin(Math.PI*v);
+  const x=.278+.229*dome*c-.030*v;
+  const y=1.420+.361*v+.023*c+rise;
+  return [x,y,-.017+.189*dome*t-.026*v*v];
  };
  surf('Domed iron shoulder hood','upperL','casing',shell,30,16);
  for(const v of [0,1])surf('Hemmed shoulder closure','upperL','iron',(u,t)=>{
@@ -418,12 +424,15 @@ export function buildFurnaceExecutioner(scene){
  },24,5);
  for(const u of [0,1])tube('Rolled shoulder return','upperL','edge',Array.from({length:9},(_,j)=>shell(u,j/8)),.008);
  for(let i=0;i<3;i++){
-  const x=.321+i*.029,y=1.655-i*.067,z=.005;
+  const x=.302+i*.026,y=1.613-i*.066,z=.004;
   const hinge=new T.Group();hinge.position.set(x-.041,y+.005,z-.008);hinge.userData.p=hinge.position.toArray();
   const name='Furnace louver '+i;hinge.name=name;bind('upperL',hinge,name);const q=hinge.quaternion.clone();
   const line=(u,v)=>{
    const a=-1.26+2.52*u,c=Math.cos(a),t=Math.sin(a);
-   return [x+(.172+.022*v-.020*i)*c-.029*v,y-.088*v-.048*Math.abs(t)**1.6+.022*c,z+(.163-.008*i+.013*v)*t];
+   const lip=.009*Math.sin(Math.PI*v)*Math.pow(Math.max(0,c),.52);
+   return [x+(.158+.024*v-.014*i)*c-.018*v+lip,
+    y-.077*v-.039*Math.abs(t)**1.6+.017*c,
+    z+(.154-.008*i+.012*v)*t];
   };
   surf('Black sunken gasket','upperL','soot',(u,v)=>{
    const [px,py,pz]=line(u,v);
@@ -433,7 +442,11 @@ export function buildFurnaceExecutioner(scene){
    const [px,py,pz]=line(.1+.80*u,v);
    return [px-.017,py-.037,pz];
   },22,4);
-  surf('Overlapping rolled iron shutter','upperL','iron',line,27,9,name);
+  surf('Overlapping rolled iron shutter','upperL','iron',line,29,11,name);
+  surf('Turned underside of shoulder seam','upperL','casing',(u,v)=>{
+   const [px,py,pz]=line(u,1);
+   return [px-.010*v,py+.016*v,pz-.004*v];
+  },29,4,name);
   tube('Burnished shutter cut','upperL','edge',Array.from({length:14},(_,j)=>line(j/13,1)),.0061,name);
   shutters.push({hinge,q,sign:1-i*.11});
  }
