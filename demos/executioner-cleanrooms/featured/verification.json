@@ -18,9 +18,9 @@
   "embeddedTextureParity": true,
   "materialOnly": false,
   "bakedPbrMaterials": 5,
-  "bytes": 5987544,
-  "comparisonParent": "02e996da39839005e91a8b6b3d3b77141e7de4bd",
-  "generatedModelSha256": "5a1fd7f06b0602aefcfe852e218944f98f4db351872206313f5f65228e670e29",
+  "bytes": 5987548,
+  "comparisonParent": "391b391d57c15daa218849c70491f11bd947ea47",
+  "generatedModelSha256": "440056bb67a1b6db68497b892c1dacb58f9b3250520f0433d643b4b5fa527bda",
   "groundContact": {
     "samples": 37,
     "yMin": 0.0038944241221478895,
@@ -34,21 +34,34 @@
       "Russet_mantle_|_wrapped_weighted_diagonal_cape"
     ]
   },
-  "nativeLeftFlank": {
-    "appearance": "featured",
-    "flank": "left",
-    "viewport": [
-      1180,
-      700
-    ],
-    "nativeKeyboard": true,
-    "gaitMetres": 1.92,
-    "startedDuringPose": "windup",
-    "completedTurnRadians": -1.5708,
-    "visibleModelPixels": 275.84,
-    "pose": "move",
-    "mantleAfterTurn": 0.5209,
-    "errors": []
-  },
-  "scope": "Reshape and remap only the existing pelvis under-layer. Same joints, timing, all eight clips, mantle shape targets and baked channels. Native keyboard flank proof for this exact build; earlier full desktop and emulated touch proof are for the parent."
+  "nativeForgeYard": [
+    {
+      "attempt": "featured",
+      "name": "desktop",
+      "forearmTuck": {
+        "ordinaryMax": 1,
+        "bellowsMax": 0,
+        "bellowsFrames": 39
+      },
+      "viewport": [
+        1024,
+        650
+      ],
+      "trustedChromiumTouch": false,
+      "stalkShotMeters": 0.576,
+      "normalGuardWeight": 0.7143,
+      "guardReleasedAtSpecial": true,
+      "approachMeters": 1.872,
+      "standingNormalStrikeHp": 102,
+      "timedSpecialDodgeHp": 102,
+      "defeatHeroHp": 102,
+      "defeatHeadM": 0.32351,
+      "resetEnemyHp": 57,
+      "resetHeroHp": 120,
+      "mantleAtStalk": 0.4482,
+      "mantleAtBellows": 0.9642,
+      "mantleOnFloor": 0
+    }
+  ],
+  "scope": "Re-cut only the top shoulder shell and its rolled edge to expose the articulated lames. Matched native desktop guard and full fight verification. Same 18 joints, all 432 channels and baked surfaces."
 }

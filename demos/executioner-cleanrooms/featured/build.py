@@ -263,13 +263,16 @@ patch('Gaiter fold pressed under mantle','neck',wool,52,18,collar,.009)
 def pauldron(u,t,k):
  a=-1.27+u*2.58
  if not k:
-  # A single drawn, tapered cap with a reinforced spine over the shoulder.
-  spread=.087+.061*sin(t*pi*.66)+.021*t
-  spine=.029*exp(-((a+.52-.71*t)/.19)**2)*sin(pi*t)
+  # Form the outer cap around the deltoid. The inner edge folds back over
+  # the upper arm instead of projecting as a separate floating steel block.
+  broad=.073+.055*sin(t*pi*.69)+.014*t
+  crest=(.021+.007*t)*exp(-((a+.30-.58*t)/.21)**2)*sin(pi*t)
+  corner=(.021+.015*sin(pi*t))*abs(sin(a))**2
+  tuck=.042*(1-t)**1.35+.018*exp(-((a+.56)/.54)**2)
   return (
-   .243+(.053+.038*cos(a))*sin(pi*t*.74)+(spread*.85+spine)*cos(a)-.040*(1-t),
-   -.016+spread*(1.04+.12*t)*sin(a)+.019*sin(a)*t,
-   1.710-.131*t-.093*abs(sin(a))**1.58+.037*sin(pi*t)*cos(a)-.018*sin(a)*t,
+   .247+(.035+.033*cos(a))*sin(pi*t*.83)+(broad*.78+crest)*cos(a)-tuck,
+   -.017+broad*(1.09+.09*t)*sin(a)+.007*sin(a)*t,
+   1.681-.116*t-.080*abs(sin(a))**1.28+.033*sin(pi*t)*cos(a)-corner*(.23+.62*t),
   )
  a*=1-.075*k
  width=.109-.013*k+.027*sin(pi*t*.84)
