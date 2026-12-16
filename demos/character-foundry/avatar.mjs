@@ -437,6 +437,14 @@ function formFace(p,s,f,hair,hue,preset,facialHair,eyes){
   points[i]+=mirrored*(form[0]*cheekBow+form[2]*jawHinge+form[3]*chinForm*smooth(xa,0,.018)+form[7]*alar);
   points[i+1]+=form[1]*cheekBow+form[5]*chinForm;
   points[i+2]+=form[4]*chinForm+form[6]*tipForm+.60*form[1]*cheekBow;
+  // Paired neck tendons run from the lateral jaw towards the lower
+  // throat. Lift only the front plane, fade before entering the chin,
+  // and leave the vertex count (including the neck bind) unchanged.
+  const neckT=smooth(y,-.152,-.083),tendonX=.019+.038*neckT;
+  const throat=smooth(z,.010,.046)*smooth(y,-.151,-.129)*(1-smooth(y,-.094,-.069));
+  const leftBand=local(xa,tendonX,.008)*throat;
+  const chain=local(xa,(tendonX+.011),.0085)*throat;
+  points[i+2]+=(.0034*leftBand-.0009*chain)*(x>0?1.00:.93);
   // Reconstruct lip landmarks without breaking the atlas or changing the
   // closed mouth topology. The paired philtral columns taper into the nose.
   const faceFall=(d,r)=>Math.exp(-((d/r)**2));
@@ -726,7 +734,14 @@ function anatomicalUpper(spine,mat,b,L,arms,gloveMat,covered,sleeveMat,shortSlee
   const front=T.MathUtils.smoothstep(z,.023,.072),deltoid=bell(ax,.159,.042)*bell(hy,.318,.052);
   const clavicle=bell(ax,.083,.073)*bell(hy,.308+.035*ax,.024)*front;
   const shoulderSlope=(b.feminine?.004:.008)*deltoid;
-  const relief=(b.feminine?.003*upperChest:.015*upperChest-.019*lowChest+.005*sternum)*front-.004*flank*front+.0025*clavicle;
+  const tendonAt=.027+.055*T.MathUtils.smoothstep(hy,.318,.399);
+  const tendon=bell(ax,tendonAt,.009)*bell(hy,.346,.047)*front;
+  const clavDip=bell(ax,.071,.062)*bell(hy,.322+.16*ax,.015)*front;
+  const pectoralShelf=bell(ax,.092,.073)*bell(hy,.168+.12*ax,.019)*front;
+  const lowerSternum=bell(ax,.0,.017)*bell(hy,.210,.052)*front;
+  const relief=(b.feminine?.003*upperChest:.015*upperChest-.018*lowChest+.005*sternum)*front
+   -.004*flank*front+.0037*clavicle+.0028*tendon-.0018*clavDip
+   +(b.feminine?.0019:.0045)*pectoralShelf-.0015*lowerSternum;
   const back=1-T.MathUtils.smoothstep(z,-.067,-.032);
   const medialBlade=bell(ax,.087,.051)*bell(hy,.267-.31*(ax-.07),.067);
   const lumbar=bell(ax,.056,.041)*bell(hy,.119,.052);
