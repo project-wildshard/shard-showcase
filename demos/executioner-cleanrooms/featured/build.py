@@ -155,41 +155,46 @@ def helmet_back(u,t):
  return .126*r*sin(a),.018-.142*r*cos(a),z+.006*sin(a)*t
 patch('Enclosed forged iron headpiece','head',iron,50,28,helmet_back,.009)
 def crown(u,t):
- q=2*u-1;fall=abs(q)
- x=q*(.124-.054*t**1.55)
- y=-.180+(.098-.023*t)*fall**1.86+.093*t*t+.009*t*sin(5*q)
- z=1.832+t*.102-.020*fall*(1-t)-.037*fall**5*t*t+.004*sin(6*q+t*1.5)
+ q=2*u-1
+ side=abs(q)
+ # Pressed center roll and an inclined antiglare shelf: the bottom of the
+ # brow cuts down over the nose and falls away above each swept temple.
+ x=q*(.124-.041*t**1.45)
+ brow=1.829-.022*exp(-(q/.285)**2)+.013*exp(-((side-.66)/.31)**2)-.021*side**4
+ y=-.175+(.103-.024*t)*side**1.76+.082*t*t-.014*exp(-(q/.23)**2)*sin(pi*t*.88)
+ z=brow+.119*t-.018*side**3*t+.003*cos(10*q+4*t)*sin(pi*t)
  return x,y,z
-patch('Pale split enamel brow with overhanging ridge','head',enamel,52,28,crown,.011)
+patch('Pale split enamel brow with overhanging ridge','head',enamel,52,32,crown,.011)
 edge('Scuffed lower visor lip','head',crown,[(i/43,.005) for i in range(44)],steel_edge,.0028)
 for k in (-1,1):
  def cheek(u,t,k=k):
-  inner=.056-.025*t+.011*sin(pi*t)
-  # The lion's share of the face signal must survive the side-on duel camera.
-  # Pull the top cheek around the temple while tapering back into the jaw.
-  outer=.152-.083*t+.016*sin(pi*t)*sin(pi*t)
-  x=k*(inner+(outer-inner)*u)
-  y=-.159+(.116-.030*t)*u**1.75+.022*t-.018*sin(pi*u)*(.94-.46*t)
-  z=1.795-.122*t+.035*u*(1-.93*t)+.018*t**3*u*u+.006*sin(8*u+2*t)*t
+  # The armored side ends in a clipped cheek; the cloth side is longer and
+  # curved into the chin. Both retain an open black eye slot under the shelf.
+  inner=.040-.019*t+.008*sin(pi*t)
+  outer=.153-.061*t+.012*sin(pi*t)*sin(pi*t)
+  x=k*(inner+(outer-inner)*u)+.006*sin(pi*t)*u
+  plane=.020*exp(-((u-.35+.17*t)/.21)**2)*sin(pi*t*.85)
+  y=-.153+(.115-.019*t)*u**1.78+.027*t-plane
+  sweep=(.021 if k==1 else -.010)*u*t**1.7
+  z=1.793-.137*t+.030*u*(1-.41*t)+.030*u*u*t**2+sweep+.002*sin(13*u+2*t)*t
   return x,y,z
- patch('Enamel cheek plate | rolled diagonal return','head',enamel,38,31,cheek,.012,k<0)
+ patch('Enamel cheek plate | rolled diagonal return','head',enamel,38,33,cheek,.012,k<0)
  edge('Cheek folded edge','head',cheek,[(0,i/23) for i in range(24)],dull_edge,.0025)
- for u,t in [(.83,.19),(.79,.70)]:
+ for u,t in [(.83,.20),(.85,.66)]:
   x,y,z=cheek(u,t)
-  base.tube('Recessed flange fastening',[(x,y,z),(x,y-.0026,z)],.0043,copper,'head')
+  base.tube('Recessed flange fastening',[(x,y,z),(x,y-.0033,z)],.0041,copper,'head')
  def sight(u,t,k=k):
-  q=.019+.067*u
-  return k*q,-.170+.062*(q/.124)**2,1.797+.012*u+.018*t-.012*u*u
+  q=.020+.073*u
+  return k*q,-.161+.056*(q/.124)**2,1.792+.020*u+.018*t-.008*u*u
  patch('Smoke-tinted lens deep behind each eye opening','head',base.mat('Smoked visor glass',(.044,.023,.014),.38,.47),24,9,sight,.004,k<0)
-# Raised central baffle leaves the two actual eye apertures open. The narrow
-# enamel bridge is structural, not a decal over the hollow charcoal well.
 def nose(u,t):
  q=2*u-1
- return q*(.020+.009*t),-.188+.039*q*q+.041*t,1.819-.110*t+.013*q*q*t
+ # Cast into the brow at the top and narrowing into a forward keel.
+ return q*(.021-.004*t+.013*t**3),-.188+.036*q*q+.039*t-.006*sin(pi*t),1.834-.146*t+.015*q*q*t
 patch('Pale forged nose bridge and vent keel','head',enamel,28,31,nose,.010)
 def jaw(u,t):
  q=2*u-1
- return q*(.091-.046*t**1.4),-.161+.055*abs(q)**2+.024*t,1.757-.097*t+.023*abs(q)**2
+ return q*(.098-.046*t**1.4),-.163+.050*abs(q)**2+.028*t,1.756-.105*t+.025*abs(q)**2
 patch('Ventral iron jaw | receded below eye line','head',iron,35,22,jaw,.011)
 for j in range(-2,3):
  x=j*.015

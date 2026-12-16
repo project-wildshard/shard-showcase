@@ -14,12 +14,12 @@
   "unchangedAnimationChannels": 432,
   "mantleMorphs": 3,
   "meshGeometryParity": false,
-  "embeddedTextureParity": false,
+  "embeddedTextureParity": true,
   "materialOnly": false,
   "bakedPbrMaterials": 5,
-  "bytes": 5943420,
-  "comparisonParent": "beb078ab85f37164ef3cb75bc89154c41f44561d",
-  "generatedModelSha256": "8ac16374c85ad97686c956810282f8469b03123c7dbfefed4c31730550e26446",
+  "bytes": 5965608,
+  "comparisonParent": "f9259a653ff61b63dd85a9a3e29320b03f2ff97b",
+  "generatedModelSha256": "35d23613b1c4329de209af2ac13c9059315727b928e01e059f2e520158dc195a",
   "groundContact": {
     "samples": 37,
     "yMin": 0.0038944241221478895,
@@ -51,26 +51,35 @@
       "defeatHeadM": 0.32351,
       "resetEnemyHp": 57,
       "resetHeroHp": 120,
-      "mantleAtStalk": 0.4482,
+      "mantleAtStalk": 0.4481,
       "mantleAtBellows": 0.9642,
       "mantleOnFloor": 0
     }
   ],
-  "nativeLeftFlank": {
-    "appearance": "featured",
-    "flank": "left",
-    "viewport": [
-      1180,
-      700
-    ],
-    "nativeKeyboard": true,
-    "gaitMetres": 1.84,
-    "startedDuringPose": "windup",
-    "completedTurnRadians": -1.5708,
-    "visibleModelPixels": 269.81,
-    "pose": "idle",
-    "mantleAfterTurn": 0.4938,
-    "errors": []
-  },
-  "scope": "Map quilted linen onto the existing torso and retone the existing belt. Only those two meshes are remapped. Keep all 18 joints, eight clips, three moving mantle parts, and the fight timing. Native desktop and keyboard-flank verification only for this commit."
+  "emulatedPortraitChromium": [
+    {
+      "attempt": "featured",
+      "name": "portrait",
+      "viewport": [
+        402,
+        874
+      ],
+      "trustedChromiumTouch": true,
+      "stalkShotMeters": 0.592,
+      "normalGuardWeight": 0.7143,
+      "guardReleasedAtSpecial": true,
+      "approachMeters": 1.84,
+      "standingNormalStrikeHp": 102,
+      "timedSpecialDodgeHp": 102,
+      "defeatHeroHp": 102,
+      "defeatHeadM": 0.32351,
+      "resetEnemyHp": 57,
+      "resetHeroHp": 120,
+      "mantleAtStalk": 0.4485,
+      "mantleAtBellows": 0.9642,
+      "mantleOnFloor": 0
+    }
+  ],
+  "unitTests": 16,
+  "scope": "Change the pressed enamel brow, enamel cheek cuts, slit, and jaw of the existing enemy. No other meshes, baked maps, mantle morphs, or combat animation channels changed. Judge both at the unchanged playable camera. Portrait is emulated Chromium touch, not a physical device."
 }
