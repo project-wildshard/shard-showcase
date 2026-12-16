@@ -26,3 +26,29 @@ test('procedural body replaces the visible asset and follows the bind joints',()
  assert.equal(sparks.visible,false);assert(figureFinger.quaternion.angleTo(grip)<1e-6);
  assert(shutter.quaternion.angleTo(closed)<1e-6);assert(hot.material.emissiveIntensity<.02);assert.equal(mantle.morphTargetInfluences[0],0);
 });
+
+test('the loose cape meets the floor without sinking or shifting the combat rig',()=>{
+ const scene=new T.Group();
+ for(const label of ['head','neck','chest','pelvis','apron','upperL','foreL','handL','thighL','shinL','footL','upperR','foreR','handR','thighR','shinR','footR']){
+  const n=new T.Group();n.name=label;scene.add(n);
+ }
+ const body=buildFurnaceExecutioner(scene), chest=scene.getObjectByName('chest');
+ const fabric=scene.getObjectByName('Crimson mourning mantle');
+ const vertices=fabric.geometry.attributes.position;
+ const minimum=()=>{
+  const pos=new T.Vector3();
+  fabric.updateWorldMatrix(true,false);
+  let low=Infinity;
+  for(let i=0;i<vertices.count;i++)low=Math.min(low,pos.fromBufferAttribute(vertices,i).applyMatrix4(fabric.matrixWorld).y);
+  return low;
+ };
+ const neutral=minimum();
+ chest.position.y=-neutral-.15;
+ assert(minimum()<-.14);
+ body.update(0,0,true);
+ assert(minimum()>.011);
+ assert.equal(chest.position.y,-neutral-.15);
+ chest.position.y=0;
+ body.update(0,0,false);
+ assert(Math.abs(minimum()-neutral)<1e-6);
+});

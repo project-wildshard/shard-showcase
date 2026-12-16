@@ -230,7 +230,20 @@ export function buildFurnaceExecutioner(scene){
   rails('Overlapping lower steel rib '+i,'chest',i===0?'casing':'iron',[[y,0,.006,r,.139],[y+.044,0,.005,r+.018,.158]],-1.28,1.28,22);
  }
  tube('Burnished breast break','chest','edge',[keel(0,0),keel(.30,.04),keel(.51,0),keel(.76,.039),keel(1,0)],.0052);
- tube('Offset front harness','chest','belt',[[.178,1.492,.16],[.068,1.382,.226],[-.070,1.275,.219],[-.143,1.163,.190]],.020);
+ const harness=(u,v)=>{
+  const q=2*u-1;
+  const path=.178-.328*v-.015*Math.sin(Math.PI*v);
+  return [path+.023*q,1.494-.347*v+.008*q,
+   .162+.089*Math.sin(Math.PI*v*.91)+.007*(1-q*q)-.013*Math.sin(Math.PI*v)**4];
+ };
+ surf('Flat cut diagonal leather harness','chest','belt',harness,14,23);
+ for(const u of [.035,.965])tube('Pressed leather seam at strap edge','chest','throat',Array.from({length:16},(_,j)=>harness(u,j/15)),.0028);
+ for(const v of [.25,.36,.49,.62,.76]){
+  const pos=harness(.50,v);pos[2]+=.0038;
+  sphere('Blackened harness pin','chest','brass',pos,[.0065,.0065,.0032]);
+ }
+ for(const u of [0,1])tube('Broken harness sliding keeper','chest','brass',[harness(u,.34),harness(u,.29),harness(u,.25)],.0034);
+ tube('Upper keeper join','chest','brass',[harness(0,.25),harness(.50,.249),harness(1,.25)],.0034);
  rails('Wide saddler belt','pelvis','belt',[[.983,0,0,.174,.14],[1.019,0,0,.182,.152],[1.089,0,.002,.16,.148]]);
  sphere('Flat copper buckle','pelvis','brass',[-.033,1.038,.155],[.042,.034,.012]);
  // Two oversized folds, not random ripples. The front part is tailored to
@@ -243,7 +256,16 @@ export function buildFurnaceExecutioner(scene){
   const hem=(.028*Math.cos(7*u)+.017*Math.sin(23*u)+.012*Math.cos(41*u))*v**4;
   return [-.060-span*Math.sin(a),1.659-.034*Math.sin(a)-drop+hem,span*Math.cos(a)-.094*v*rear+.046*v*Math.max(0,Math.cos(a))];
  };
- const mantleParts=[surf('Crimson mourning mantle','chest','cloth',mantle,36,26),
+ const rearTail=(u,v)=>{
+  const a=2.39+u*1.67, lateral=Math.sin(a);
+  const sweep=.156+.239*v+.026*Math.sin(13.2*u+2.7*v)*v;
+  const split=1-.33*Math.exp(-Math.pow((u-.71)/.11,2));
+  const fall=(.34+.24*Math.sin(Math.PI*u)*split)*v**1.14;
+  return [-.046-sweep*lateral-.041*v,1.196-fall+.030*Math.sin(16.1*u)*v**4,-.243-sweep*.30*v+.045*Math.cos(9.0*u+2.4*v)*v];
+ };
+ const mantleParts=[surf('Crimson tapered rear waist fly','pelvis','cloth',rearTail,25,24),
+  tube('Rolled rear fly binding','pelvis','belt',Array.from({length:19},(_,j)=>rearTail(j/18,.988)),.0038),
+  surf('Crimson mourning mantle','chest','cloth',mantle,36,26),
   tube('Weathered black wool binding','chest','throat',Array.from({length:27},(_,i)=>mantle(i/26,.987)),.0045)];
  for(const a of [.23,.44,.59]){
   mantleParts.push(tube('Gathered spine seam','chest','belt',Array.from({length:8},(_,i)=>mantle(a+.027*(i/7)**1.6,.17+.63*i/7).map((v,k)=>v+(k===2?-.004:0))),.0034));
@@ -259,6 +281,43 @@ export function buildFurnaceExecutioner(scene){
   o.geometry.morphAttributes.position=[new T.Float32BufferAttribute(delta,3)];
   o.geometry.morphTargetsRelative=true;o.updateMorphTargets();
  }
+ // During the authored fall the loose cloth may reach the floor before
+ // the rig settles. Resolve only those fabric vertices into the thin
+ // contact band; every pose and gameplay attachment stays untouched.
+ const drapes=mantleParts.map(o=>({
+  o,rest:o.geometry.attributes.position.array.slice(),pressed:false,last:null,
+ }));
+ const downMatrix=new T.Matrix3(), correction=new T.Vector3();
+ const settleCloth=(down)=>{
+  if(down)scene.updateWorldMatrix(true,true);
+  for(const d of drapes){
+   const p=d.o.geometry.attributes.position;
+   if(!down){
+    if(d.pressed){p.array.set(d.rest);p.needsUpdate=true;d.o.geometry.computeVertexNormals();}
+    d.pressed=false;d.last=null;
+    continue;
+   }
+   const m=d.o.matrixWorld.elements;
+   if(d.last&&m.every((value,i)=>value===d.last[i]))continue;
+   if(!d.last)d.last=new Float64Array(16);
+   d.last.set(m);
+   downMatrix.setFromMatrix4(d.o.matrixWorld).invert();
+   let changed=false;
+   for(let i=0;i<p.count;i++){
+    const x=d.rest[i*3],y=d.rest[i*3+1],z=d.rest[i*3+2];
+    const h=m[1]*x+m[5]*y+m[9]*z+m[13];
+    if(h<.048){
+     const f=Math.min(.21,Math.max(0,.012-h));
+     const gather=f*.13*Math.sin(x*31+z*13);
+     const crest=.004*Math.pow(1-T.MathUtils.smoothstep(h,.006,.048),2);
+     correction.set(gather,f+crest,-gather*.72).applyMatrix3(downMatrix);
+     p.setXYZ(i,x+correction.x,y+correction.y,z+correction.z); changed=true;
+    }else if(d.pressed)p.setXYZ(i,x,y,z);
+   }
+   if(changed||d.pressed){p.needsUpdate=true;d.o.geometry.computeVertexNormals();}
+   d.pressed=changed;
+  }
+ };
  const pocket=(u,v,s)=>{
   const q=2*u-1, r=s<0?1:.73, off=s<0?-.073:.022;
   const xs=off-.088*v*r+q*(.050+.036*Math.sin(v*1.45)-.009*v*v);
@@ -277,7 +336,9 @@ export function buildFurnaceExecutioner(scene){
   const side=s>0?'L':'R';
   const sweep=(rows)=>rows.map(([y,x,z,rx,rz])=>[y,s*x,z,rx,rz]);
   const limb=(n,b,f,rows,a,b1)=>rails(n,b+side,f,sweep(rows),a,b1);
-  limb('Worn upper sleeve','upper','throat',[[1.25,.36,.006,.057,.057],[1.38,.32,.005,.079,.071],[1.48,.284,.006,.094,.082],[1.57,.269,.004,.070,.070]]);
+  limb('Made-up coat sleeve through the elbow','upper','throat',[[1.217,.371,.007,.065,.060],[1.273,.355,.008,.067,.068],[1.38,.320,.005,.085,.077],[1.48,.284,.006,.098,.084],[1.58,.269,.004,.078,.074]]);
+  limb('Folded elbow cover','fore','casing',[[1.213,.374,.027,.065,.070],[1.258,.361,.029,.082,.092],[1.301,.355,.012,.078,.082],[1.325,.349,.008,.060,.063]],-1.36,1.36);
+  limb('Upper sleeve brass closing band','upper','belt',[[1.290,.355,.009,.073,.069],[1.322,.347,.006,.078,.073],[1.340,.339,.006,.072,.074]],-2.75,2.75);
   limb('Bound forearm','fore','belt',[[1.046,.43,.053,.048,.057],[1.103,.407,.040,.066,.077],[1.229,.367,.019,.068,.076],[1.289,.355,.013,.066,.061]]);
   limb('Rolled articulated vambrace','fore','iron',[[1.065,.432,.059,.056,.067],[1.117,.408,.047,.079,.088],[1.207,.37,.036,.080,.097],[1.269,.356,.041,.068,.071]],-1.81,1.81);
   // Separate articulated fingers on the existing wrist socket. The hot
@@ -307,7 +368,11 @@ export function buildFurnaceExecutioner(scene){
   tube('Two-piece wrapped thumb',hand,'belt',[[hx-s*.037,1.028,.065],[hx-s*.065,1.001,.075],[hx-s*.060,.978,.064],[hx-s*.038,.971,.055]],.016);
   limb('Heavy diagonal breeches','thigh','throat',[[.53,.17,.025,.065,.077],[.66,.158,.004,.070,.088],[.83,.136,0,.104,.119],[1.008,.116,-.002,.108,.114]]);
   limb('Cased thigh cop','thigh','iron',[[.63,.167,.008,.059,.088],[.73,.146,.017,.095,.103],[.89,.132,.027,.101,.113],[.947,.107,.011,.075,.076]],-1.35,1.35);
-  limb('Tapered roughout gaiter','shin','belt',[[.076,.205,-.004,.064,.057],[.167,.195,-.008,.064,.063],[.386,.177,.003,.082,.087],[.548,.167,.024,.064,.074]]);
+  limb('Tapered roughout gaiter','shin','throat',[[.076,.205,-.004,.064,.057],[.167,.195,-.008,.064,.066],[.386,.177,.003,.082,.087],[.548,.167,.024,.064,.074]]);
+  for(const [h,x,r,depth] of [[.235,.198,.070,.076],[.421,.179,.092,.094]]){
+   limb('Visible leather greave retaining belt','shin','belt',[[h-.019,x,0,r,depth],[h+.010,x,0,r+.005,depth+.005],[h+.021,x,0,r,depth]],1.01,5.27);
+   sphere('Hammered belt runner', 'shin'+side,'brass',[s*(x+r*.54),h,-depth*.91],[.016,.020,.005]);
+  }
   limb('Fluted greave','shin','iron',[[.157,.200,.003,.063,.064],[.249,.195,.006,.073,.090],[.394,.182,.015,.094,.092],[.486,.174,.019,.096,.096]],-1.37,1.37);
   const cop=(u,v)=>{
    const q=2*u-1,a=q*1.40;
@@ -404,6 +469,7 @@ export function buildFurnaceExecutioner(scene){
    sparkPosition.needsUpdate=exhaust.visible;
    sparkAge.needsUpdate=exhaust.visible;
    for(const o of mantleParts)o.morphTargetInfluences[0]=settled?0:Math.min(1,.74*open+.33*float);
+   settleCloth(settled);
    for(const {hinge,q,sign} of shutters)hinge.quaternion.copy(q).multiply(rot.setFromAxisAngle(hingeAxis,-sign*open*.94));
    fire.emissiveIntensity=settled?.015:.075+1.09*heat;
    ember.emissiveIntensity=settled?.01:.03+1.72*heat;
