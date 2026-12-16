@@ -1,3 +1,4 @@
+import {gradeLoadout} from './catalog.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {CLASSES,CATALOG,SLOTS,equip,fieldLoadout} from './catalog.mjs';
@@ -105,4 +106,12 @@ test('Masterwork Ironward has dedicated body art without replacing field default
  const items=CATALOG.filter(i=>i.tier>0&&i.status==='prototype');
  assert.deepEqual(items.map(i=>i.id),['ironward-body-1','ironward-pants-1','ironward-robe-1','ironward-gloves-1','ironward-shoulders-1','ironward-boots-1']);
  assert.equal(fieldLoadout('ironward').body,'ironward-body-0');
+});
+
+test('Masterwork group equips only real pieces, preserving coat slot exclusions',()=>{
+ const a=gradeLoadout('ironward',1),r=gradeLoadout('ironward',1,'robe');
+ assert.deepEqual(Object.keys(a).sort(),['body','boots','gloves','pants','shoulders']);
+ assert.deepEqual(Object.keys(r).sort(),['boots','gloves','robe','shoulders']);
+ assert([...Object.values(a),...Object.values(r)].every(id=>id.endsWith('-1')));
+ assert.equal(gradeLoadout('mirror-duelist',1),null);
 });

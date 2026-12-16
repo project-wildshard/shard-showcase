@@ -2,7 +2,7 @@ import * as T from 'three';
 import {installStudioLight} from './studio-light.mjs';
 import {makeFootContact} from './stage-contact.mjs';
 import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
-import {CLASSES,CATALOG,SLOTS,equip,fieldLoadout} from './catalog.mjs';
+import {CLASSES,CATALOG,SLOTS,equip,fieldLoadout,gradeLoadout} from './catalog.mjs';
 import {BODIES,FACES,HAIR,SKIN,FACIAL_HAIR,EYE_TONES,buildAvatar} from './avatar.mjs';
 import {DEFAULT_LOADOUT,encodeLoadout,decodeLoadout} from './loadout.mjs';
 const q=s=>document.querySelector(s),mount=q('#view'),status=q('#status');
@@ -100,8 +100,15 @@ const line=()=>{
   button.disabled=!outfit||!Object.keys(outfit).length;
   button.onclick=()=>{if(!button.disabled){state.kit={...outfit};refresh();q('#field-status').textContent=c.name+' outfit applied.';}};
  }
+ const hasMasterwork=SLOTS.every(slot=>catalog.some(i=>i.tier===1&&i.slot===slot&&i.status==='prototype'));
+ q('#masterwork-actions').hidden=!hasMasterwork;
+ for(const mode of ['armor','robe']){
+  const outfit=hasMasterwork?gradeLoadout(c.id,1,mode):null,button=q('#masterwork-'+mode);
+  button.disabled=!outfit;
+  button.onclick=()=>{if(outfit){state.kit={...outfit};refresh();q('#field-status').textContent=c.name+' Masterwork outfit applied.';}};
+ }
  q('#field-status').textContent='';
- q('#line').textContent=c.style+' · '+catalog.filter(x=>x.status==='prototype').length+' of '+catalog.length+' items have v1 geometry';
+ q('#line').textContent=c.style+' · '+catalog.filter(x=>x.status==='prototype').length+' of '+catalog.length+' items have playable geometry';
  const list=q('#catalogList');list.replaceChildren();
  for(const item of catalog){
   const li=document.createElement('li'),name=document.createElement('span');name.textContent=item.name;li.append(name);
@@ -110,7 +117,7 @@ const line=()=>{
   list.append(li);
  }
 };cl.onchange=line;line();
-q('#count').textContent=CLASSES.length+' styles · '+CATALOG.length+' catalog entries · '+available.length+' v1 try-on pieces';
+q('#count').textContent=CLASSES.length+' styles · '+CATALOG.length+' catalog entries · '+available.length+' try-on pieces';
 new ResizeObserver(()=>{const w=mount.clientWidth,h=mount.clientHeight;renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();}).observe(mount);
 refresh();const start=performance.now();
 let visibleFrame=true,lastRender=-Infinity,dragging=false,needsPaint=true;

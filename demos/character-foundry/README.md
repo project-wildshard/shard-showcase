@@ -19,4 +19,4 @@ Run `node demos/character-foundry/geometry-smoke.mjs` for a fast all-items/all-b
 
 Use Full figure for silhouette and gait, Outfit detail for torso layers, and Face detail for the selected head and hair. Close-up framing follows body or hairstyle changes without resetting the orbit.
 
-For quick comparison, pick a class in the design catalog, then select Wear field gear or Wear field coat. The action loads only modeled, compatible field pieces; each slot remains individually editable.
+For quick comparison, pick a class in the design catalog, then select Wear field gear or Wear field coat. If the class has a complete Masterwork kit, separate buttons load its matched gear or coat. Both load only modeled compatible pieces, and every slot stays independently editable.

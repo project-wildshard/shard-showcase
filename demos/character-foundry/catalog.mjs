@@ -38,11 +38,14 @@ export const CATALOG=CLASSES.flatMap(c=>SLOTS.flatMap((slot,i)=>['Field','Master
 export const CONFLICTS={robe:['body','pants'],body:['robe'],pants:['robe']};
 export function equip(kit,item){const next={...kit};for(const slot of CONFLICTS[item.slot]||[])delete next[slot];next[item.slot]=item.id;return next;}
 
-export function fieldLoadout(classId,mode='armor',catalog=CATALOG){
- const fields=catalog.filter(item=>item.classId===classId&&item.tier===0&&item.status==='prototype');
- if(!fields.length||(mode==='robe'&&!fields.some(item=>item.slot==='robe')))return null;
- return fields.reduce((kit,item)=>{
+export function gradeLoadout(classId,tier,mode='armor',catalog=CATALOG){
+ const items=catalog.filter(item=>item.classId===classId&&item.tier===tier&&item.status==='prototype');
+ if(!items.length||(mode==='robe'&&!items.some(item=>item.slot==='robe')))return null;
+ return items.reduce((kit,item)=>{
   if(mode==='robe'?(item.slot==='body'||item.slot==='pants'):item.slot==='robe')return kit;
   return equip(kit,item);
  },{});
+}
+export function fieldLoadout(classId,mode='armor',catalog=CATALOG){
+ return gradeLoadout(classId,0,mode,catalog);
 }
