@@ -46,15 +46,27 @@ export function fitStar(slot,rig,draw){
   const fl=(.007*Math.cos(18*a-4*v)+.003*Math.sin(35*a))*Math.sin(Math.PI*v);
   return [(r+fl)*Math.sin(a),(-.057+.383*v-.026*v*q*q+.019*q*q)*L,.023+(.150+fl)*Math.cos(a)];
  };
+ const fittedCuff=(a,single=false)=>{
+  const y0=(single?-.214:-.226)*L;
+  const collar=(u,v)=>{
+   const phi=(u-.5)*Math.PI*2,r=b.arm*(.605+.164*v),scallop=.008*Math.sin(phi*2)*v;
+   return [r*Math.sin(phi),y0+.046*L*v+scallop,(.035+.008*v)*Math.cos(phi)+.002];
+  };
+  surface(a.fore,graphite,collar,32,16);
+  for(const v of [.08,.938])edge(a.fore, v>.8?gold:liner,collar,v,.0021);
+ };
+ const gorget=(u,v)=>{
+  const a=(u-.5)*Math.PI*2,c=Math.cos(a),front=Math.max(0,c);
+  const radius=.048+.061*v,roll=.006*Math.sin(Math.PI*v);
+  return [(radius+roll)*Math.sin(a),(.389-.078*v-.044*front*(.20+.80*v))*L,.014+(.045+.062*v+roll)*c];
+ };
  if(slot==='body'){
-  loft(spine,midnight,fit(trunk.slice(0,-1),.024,.020));
+  loft(spine,midnight,fit(trunk.slice(0,-1),.014,.017));
+  surface(spine,indigo,gorget,43,16);
+  for(const v of [.09,.916])edge(spine,gold,gorget,v,.0018);
   surface(spine,chartCloth(8,10,.48),arch,56,29);
   for(const v of [.027,.964])edge(spine,gold,arch,v,.0024);
-  for(const a of arms){
-   loft(a.arm,midnight,fit(a.bicep.slice(1),.016,.015));
-   loft(a.fore,liner,fit(a.forearm.slice(0,-1),.016,.015));
-   loft(a.fore,indigo,[row(-.211*L,b.arm*.59,.034),row(-.17*L,b.arm*.81,.042)]);
-  }
+  for(const a of arms)fittedCuff(a,true);
   for(const side of [-1,1]){
    const lapel=(u,v)=>{
     const [x,y,z]=arch(.50+side*(.035+.271*v+(u-.5)*.116),.23+.75*v);
@@ -120,18 +132,17 @@ export function fitStar(slot,rig,draw){
   }
  }else if(slot==='robe'){
   const lining=finish(0x442e44,'linen');
-  loft(spine,midnight,fit(trunk.slice(0,-1),.027,.025));
+  loft(spine,midnight,fit(trunk.slice(0,-1),.017,.017));
   surface(spine,chartCloth(8,9,.45),arch,53,27);
   const collar=(u,v)=>{
    const a=(u-.5)*2*Math.PI,c=Math.cos(a),fr=Math.max(0,c),r=.057+.067*v;
-   return [r*Math.sin(a),(.402-.089*v-.066*fr*fr*Math.sin(Math.PI*v*.74))*L,.014+(.056+.057*v)*c];
+   return [r*Math.sin(a),(.382-.072*v-.047*fr*fr*Math.sin(Math.PI*v*.74))*L,.014+(.056+.057*v)*c];
   };
   surface(spine,indigo,collar,47,18);
   for(const v of [.08,.925])edge(spine,v>.5?liner:gold,collar,v,.0028);
   for(const s of [-1,1]){
    const p=arms.find(a=>a.s===s);
-   loft(p.arm,midnight,fit(p.bicep.slice(1),.017,.017));loft(p.fore,midnight,fit(p.forearm.slice(0,-1),.015,.015));
-   loft(p.fore,lining,[row(-.224*L,b.arm*.63,.035),row(-.166*L,b.arm*.78,.046)]);
+   fittedCuff(p);
    const lapel=(u,v)=>{
     const q=2*u-1,[x,y,z]=arch(.50+s*(.033+.272*v)+q*(.038+.025*v),.21+.76*v);
     return [x,y,z+.011+.008*Math.sin(Math.PI*u)];
