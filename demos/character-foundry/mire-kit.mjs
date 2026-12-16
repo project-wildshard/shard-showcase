@@ -5,6 +5,10 @@ import {finish} from './garment-finish.mjs';
 export function fitMire(slot,{spine,b,L,trunk,arms,legs,kit},{loft,row,fit,surface,strip,ball,material,follow}){
  const hide=finish(0x3f4434,'hide'),wax=finish(0x66694a,'linen'),moss=finish(0x6b7048,'linen'),dark=finish(0x30382e,'hide');
  const brass=material(0x887550,.52,.48),bone=material(0xb5aa79,.81),sole=material(0x282c26,.94);
+ const collar=(u,v)=>{
+  const t=(u-.5)*Math.PI*2,c=Math.cos(t),front=Math.max(0,c),span=.067+.055*v;
+  return [span*Math.sin(t),(.389-.072*v-.045*front*v)*L,.016+(.053+.057*v)*c];
+ };
  const sample=(fn,v,n=28)=>Array.from({length:n},(_,i)=>fn(i/(n-1),v));
  const across=(fn,u,n=22)=>Array.from({length:n},(_,i)=>fn(u,i/(n-1)));
  if(slot==='body'){
@@ -51,9 +55,9 @@ export function fitMire(slot,{spine,b,L,trunk,arms,legs,kit},{loft,row,fit,surfa
     const step=j/16,q=2*u-1,t=(step-.5)*3.9;
     const a0=t+q*(.133+.076*Math.sin(Math.PI*v))*(1-v)**.47;
     const [x,y,z]=clamshell(.5+a0/4.15,.11+.85*Math.min(v,.93));
-    const root=.015+.011*Math.sin(Math.PI*step);
+    const root=.015+.011*Math.sin(Math.PI*step),reach=.027*Math.sin(j*2.39996)+.012*Math.cos(j*3.8);
     const lift=.010*Math.sin(Math.PI*v)+.012*v**2;
-    return [x+(root+lift)*Math.sin(t)+a.s*.020*v*v,(y+.027*(1-v)**2-(.028+.046*high)*v**3)*L,
+    return [x+(root+lift)*Math.sin(t)+a.s*.020*v*v,(y+.027*(1-v)**2-(.028+.046*high+reach)*v**3)*L,
      z+(root+lift)*Math.cos(t)];
    };
    for(let j=0;j<=16;j++){
@@ -128,6 +132,8 @@ export function fitMire(slot,{spine,b,L,trunk,arms,legs,kit},{loft,row,fit,surfa
    return [(r+gather)*Math.sin(a),(-.065+.412*v-.046*c**4*Math.max(0,c)*v**3)*L,.018+(.162+gather)*c];
   };
   surface(spine,wax,wrap,63,28);
+  surface(spine,hide,collar,43,17);
+  strip(spine,moss,sample(collar,.13,42),.0027);
   for(const v of [.10,.90,.963])strip(spine,v>.92?dark:moss,sample(wrap,v,51),v>.92?.0049:.00245);
   for(const at of [.41,.60]){
    const seam=(u,v)=>{const [x,y,z]=wrap(at+.06*v+.022*(u-.5),v);return [x,y,z+.013];};
