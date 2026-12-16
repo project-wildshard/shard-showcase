@@ -507,7 +507,7 @@ function formFace(p,s,f,hair,hue,preset,facialHair,eyes){
     const fringe=swept?Math.exp(-((Math.atan2(Math.sin(a+.48),Math.cos(a+.48))/.58)**2)):0;
     const sideAngle=Math.abs(Math.atan2(Math.sin(a),Math.cos(a)));
     const sideburn=Math.exp(-(((sideAngle-1.12)/.104)**2));
-    const breakLine=(.007+.009*face)*Math.sin(43*a+.35*Math.sin(9*a))+.005*Math.sin(69*a);
+    const breakLine=(.004+.006*face)*Math.sin(29*a+.35*Math.sin(9*a))+.003*Math.sin(47*a);
     const edge=-.20+.54*face-.38*back+.026*Math.sin(a*3)+.010*Math.sin(a*5)+.008*face*Math.sin(a*17)
      +(braided?.095*center-.030*face+.15*back:0)-.36*fringe-(braided?.042:.168)*sideburn+breakLine+(waves?-.15*face-.08*back:bob?-.226*face-.12*back:locs?-.047*face-.015*back:0);
     const parted=Math.exp(-((Math.atan2(Math.sin(a-.73),Math.cos(a-.73))/.110)**2))*Math.sin(Math.PI*v);
@@ -532,7 +532,7 @@ function formFace(p,s,f,hair,hue,preset,facialHair,eyes){
    }
    cropCache.set(id,cap);
   }
-  const groom=H.clone();groom.roughness=locs?.84:braided||waves?.61:bob?.68:quiff?.56:swept?.65:.80;groom.customProgramCacheKey=()=>'character-foundry-crop-weft5:'+hair;
+  const groom=H.clone();groom.roughness=locs?.84:braided||waves?.61:bob?.68:quiff?.56:swept?.65:.80;groom.alphaTest=.5;groom.alphaToCoverage=true;groom.customProgramCacheKey=()=>'character-foundry-crop-weft6:'+hair;
   groom.onBeforeCompile=shader=>{
    shader.vertexShader='varying vec2 foundryScalp;\n'+shader.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\nfoundryScalp=uv;');
    shader.fragmentShader='varying vec2 foundryScalp;\n'+shader.fragmentShader.replace('#include <color_fragment>',`#include <color_fragment>
@@ -541,8 +541,11 @@ function formFace(p,s,f,hair,hue,preset,facialHair,eyes){
     float antialias=1.-smoothstep(.26,1.8,fwidth(strand));
     float comb=.5+.5*cos(6.283185*strand);
     float rootShade=smoothstep(.02,.70,foundryScalp.y);
-    float hairline=.035*comb+.014*(.5+.5*sin(foundryScalp.x*603.1858));
-    if(foundryScalp.y<hairline*.70 && antialias>.24) discard;
+    float slowly=.5+.5*sin(foundryScalp.x*221.294+sin(foundryScalp.x*47.)*.4);
+    float fineBoundary=mix(.5,comb,antialias);
+    float edge=.004+.022*slowly+.013*fineBoundary;
+    float rootPx=max(.0039,.64*fwidth(foundryScalp.y));
+    diffuseColor.a*=smoothstep(edge-rootPx,edge+rootPx,foundryScalp.y);
     float density=.81+.19*rootShade+.15*mix(.5,comb,antialias);
     float work=.5+.5*sin(foundryScalp.x*194.78+foundryScalp.y*21.);
     diffuseColor.rgb*=density*(.97+.07*work);
