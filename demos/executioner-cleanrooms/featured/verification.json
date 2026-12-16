@@ -1,0 +1,40 @@
+{
+  "joints": 18,
+  "clips": [
+    "Executioner Bellows Break",
+    "Executioner Closed Guard",
+    "Executioner Defeat",
+    "Executioner Hit",
+    "Executioner Planted Strike and Return",
+    "Executioner Stalk",
+    "Executioner Step Turn L",
+    "Executioner Step Turn R"
+  ],
+  "unchangedAnimationChannels": 432,
+  "bakedPbrMaterials": 4,
+  "bytes": 5551808,
+  "generatedModelSha256": "7cff9a57db3137e4857ba4cb6856a9e1cf509a4ad13cc669db69869c1ff9c26d",
+  "nativeForgeYard": [
+    {
+      "attempt": "featured",
+      "name": "desktop",
+      "viewport": [
+        1024,
+        650
+      ],
+      "trustedChromiumTouch": false,
+      "stalkShotMeters": 0.56,
+      "normalGuardWeight": 0.7143,
+      "guardReleasedAtSpecial": true,
+      "approachMeters": 1.872,
+      "standingNormalStrikeHp": 102,
+      "timedSpecialDodgeHp": 102,
+      "defeatHeroHp": 102,
+      "defeatHeadM": 0.47871,
+      "resetEnemyHp": 57,
+      "resetHeroHp": 120
+    }
+  ],
+  "unitTests": 12,
+  "scope": "Local Forge Yard only. No public deployment or result from a physical iPhone."
+}

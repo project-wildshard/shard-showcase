@@ -12,6 +12,7 @@ for id in "$@"; do
         panel) run "$here/panel/build.py" -- --out "$here/panel" ;;
         sculpt) run "$here/sculpt/build.py" -- --out "$here/sculpt/attempt.glb" ;;
         pattern) run "$here/pattern/build.py" ;;
+        featured) run "$here/featured/build.py" -- "$here/featured/attempt.glb" ;;
         visual-hull) run "$here/visual-hull/build.py" -- "$here/visual-hull/attempt.glb" ;;
         runtime)
             node "$here/runtime/geometry.mjs" "$tmp/geometry.json"
@@ -19,3 +20,4 @@ for id in "$@"; do
         *) printf 'Unknown cleanroom: %s\n' "$id" >&2; exit 2 ;;
     esac
 done
+

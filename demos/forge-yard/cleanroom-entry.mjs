@@ -5,6 +5,7 @@ export const CLEANROOMS=Object.freeze({
  pattern:'Cut-and-sewn shrouded',
  'visual-hull':'Section-built industrial',
  runtime:'JavaScript surface build',
+ featured:'Foundry Executioner',
 });
 export function cleanroomEntry(query){
  const attempt=query.get('attempt');

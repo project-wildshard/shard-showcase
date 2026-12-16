@@ -1,0 +1,323 @@
+"""Foundry Executioner, featured pass. Only the proven body and rest rig carry over."""
+from pathlib import Path
+import argparse, importlib.util, math, sys
+import bpy
+import numpy as np
+from mathutils import Vector
+from math import sin,cos,exp,pi,sqrt
+
+HERE=Path(__file__).resolve().parent
+sys.path.insert(0,str(HERE.parent))
+from rig import finish
+
+spec=importlib.util.spec_from_file_location('visual_hull_plate',HERE.parent/'visual-hull'/'build.py')
+base=importlib.util.module_from_spec(spec);spec.loader.exec_module(base)
+C,A,B=base.C,base.A,base.B
+C.name="Foundry Executioner | split enamel, forge iron, weighted wool"
+delete=('Glove palm','Folded glove finger','Dorsal stitch','Opposed thumb','Helmet shell','Ivory forged brow','Black visor inset','Forged breathing rib','Rounded shroud','Turned hood','Sewn center',
+        'Forged overlapping shoulder','Washed steel cut edge','Peened shoulder','Lapped asymmetrical breast','Worn curled breast','Low round breast',
+        'Open-back folded steel greave','Narrow bright greave fold','Angular kneecap cop','Overlapping toe saddle stitch','Russet shoulder mantle','Mantle rolled','Collar scarf','Long narrow bias-cut','Short staggered bias-cut','Offset skirt','Waxed tabard','Broad cut leather','Harness waxed','Brow anchor')
+for obj,b in B[:]:
+ if obj.name.startswith(delete):
+  B.remove((obj,b));bpy.data.objects.remove(obj,do_unlink=True)
+# Model-space bakes are deliberately not lit textures. Three.js and Blender
+# both get the same albedo, oxide roughness and surface-normal response.
+N=320
+U,V=np.meshgrid(np.linspace(0,1,N,endpoint=False),np.linspace(0,1,N,endpoint=False))
+rng=np.random.default_rng(76362)
+def value(nx,ny):
+ a=rng.random((ny,nx))
+ x=U*nx;y=V*ny;ix=np.floor(x).astype(int);iy=np.floor(y).astype(int)
+ u=x-ix;v=y-iy;u=u*u*(3-2*u);v=v*v*(3-2*v)
+ return (1-v)*((1-u)*a[iy,ix]+u*a[iy,(ix+1)%nx])+v*((1-u)*a[(iy+1)%ny,ix]+u*a[(iy+1)%ny,(ix+1)%nx])
+broad=value(9,12);medium=value(27,34);tiny=value(103,109);grain=rng.random((N,N))
+def image(name,rgb,data=False):
+ if rgb.ndim==2:rgb=np.repeat(rgb[:,:,None],3,axis=-1)
+ img=bpy.data.images.new(name,width=N,height=N,alpha=False)
+ if data:img.colorspace_settings.name='Non-Color'
+ pixels=np.concatenate((rgb,np.ones((N,N,1))),axis=-1)
+ img.pixels.foreach_set(np.clip(pixels,0,1).astype(np.float32).ravel())
+ img.update();img.pack();return img
+def physical(name,family):
+ mat=bpy.data.materials.new(name);mat.use_nodes=True;n=mat.node_tree.nodes;l=mat.node_tree.links
+ surf=n.get("Principled BSDF")
+ if family=='iron':
+  oxid=np.clip((.55*broad+.29*medium+.16*tiny-.58)*3.4,0,.92)
+  parallel=.5+.5*np.sin(U*2*pi*73+medium*1.3+V*.73)
+  scratch=((value(104,18)>.77)*parallel**11)
+  albedo=(.083+.093*broad+.043*medium+.020*tiny+.076*scratch)[:,:,None]*np.array([.81,.93,1.03])[None,None,:]
+  albedo=albedo*(1-oxid[:,:,None]*.31)+oxid[:,:,None]*np.array([.065,.028,.017])
+  h=.45*medium+.25*tiny+.10*parallel-.26*scratch-.15*oxid
+  rough=.29+.32*oxid+.18*(1-broad)+.064*grain
+  metal=.89-.49*oxid;k=.76
+ elif family=='enamel':
+  chips=np.clip((.53*broad+.30*tiny+.17*medium-.68)*5.2,0,.90)
+  ivory=.62+.14*broad+.093*medium-.04*tiny
+  albedo=ivory[:,:,None]*np.array([1.0,.87,.68])[None,None,:]
+  albedo=albedo*(1-chips[:,:,None])+chips[:,:,None]*np.array([.11,.12,.105])
+  h=.28*medium+.19*tiny-.71*chips
+  rough=.36+.29*chips+.19*medium;metal=.17+.72*chips;k=.56
+ else:
+  red=family=='wool'
+  twill=.5+.5*np.sin((U*111+V*124)*2*pi)
+  yarn=.5+.5*np.sin((V*101-U*18)*2*pi)
+  fleck=(grain>.983)*.075
+  mass=.70+.32*broad+.15*medium-.14*tiny+fleck
+  albedo=mass[:,:,None]*np.array([.37,.069,.040] if red else [.082,.090,.090])[None,None,:]
+  h=.22*medium+.20*tiny+.17*twill+.10*yarn
+  rough=.83+.084*tiny+.049*grain;metal=np.zeros_like(rough);k=.29
+ hu=(np.roll(h,-1,axis=1)-np.roll(h,1,axis=1))*k
+ hv=(np.roll(h,-1,axis=0)-np.roll(h,1,axis=0))*k
+ normal=np.stack((-hu,-hv,np.ones_like(h)),axis=-1)
+ normal=normal/np.linalg.norm(normal,axis=-1,keepdims=True)*.5+.5
+ def tex(label,pix,data=False):
+  s=n.new('ShaderNodeTexImage');s.label=label;s.image=image(name+' '+label,pix,data);return s
+ base_color=tex('Base color',albedo)
+ orm=tex('Packed roughness and metallic',np.stack((np.ones_like(rough),rough,metal),axis=-1),True)
+ normals=tex('Tangent normals',normal,True)
+ split=n.new('ShaderNodeSeparateColor');l.new(orm.outputs['Color'],split.inputs['Color'])
+ bump=n.new('ShaderNodeNormalMap');bump.inputs['Strength'].default_value=.9;l.new(normals.outputs['Color'],bump.inputs['Color'])
+ for socket,source in [('Base Color',base_color.outputs['Color']),('Roughness',split.outputs['Green']),('Metallic',split.outputs['Blue']),('Normal',bump.outputs['Normal'])]:
+  l.new(source,surf.inputs[socket])
+ mat.diffuse_color=(*np.mean(albedo,axis=(0,1)),1)
+ return mat
+iron=physical('Hardened furnace iron','iron')
+enamel=physical('Split kiln enamel','enamel')
+wool=physical('Iron-red twilled mantle','wool')
+black_wool=physical('Cinder-washed charcoal twill','charcoal')
+inside=base.mat('Soot in the eye cavity',(.010,.013,.013),.16,.78)
+steel_edge=base.mat('Exposed forged edges',(.28,.295,.30),.82,.37)
+dull_edge=base.mat('Dark seam weld',(.077,.076,.069),.67,.55)
+copper=base.mat('Oxidized copper fastening',(.272,.118,.051),.72,.47)
+
+def patch(name,bone,material,nx,ny,fn,thickness=.007,turn=False):
+ nx=max(12,round(nx*.87));ny=max(7,round(ny*.86))
+ verts=[fn(i/nx,j/ny) for j in range(ny+1) for i in range(nx+1)]
+ fs=[]
+ for j in range(ny):
+  for i in range(nx):
+   a=j*(nx+1)+i
+   f=(a,a+1,a+nx+2,a+nx+1)
+   fs.append(tuple(reversed(f)) if turn else f)
+ o=base.mesh(name,verts,fs,material,bone)
+ uv=o.data.uv_layers.new(name='Cut Pattern')
+ for l in o.data.loops:
+  u=l.vertex_index%(nx+1)/nx;v=l.vertex_index//(nx+1)/ny
+  uv.data[l.index].uv=(u,v)
+ if thickness:
+  m=o.modifiers.new('True material thickness','SOLIDIFY');m.thickness=thickness
+  bpy.context.view_layer.objects.active=o;bpy.ops.object.modifier_apply(modifier=m.name)
+ return o
+
+def edge(name,bone,fn,seq,mat=dull_edge,r=.0026):
+ base.tube(name,[fn(u,t) for u,t in seq],r,mat,bone)
+
+# Deep, visibly dark eye recess rather than a dark stripe printed on iron.
+def socket(u,t):
+ q=2*u-1
+ return q*(.115+.006*sin(t*pi)),-.133+.069*q*q,1.770+.059*t-.028*abs(q)**1.8
+patch('Recessed interior eye well','head',inside,32,8,socket,.008)
+def helmet_back(u,t):
+ a=(u*2-1)*2.25+pi
+ z=1.658+t*.322
+ r=sin(pi*(.19+.79*t))**.66
+ return .126*r*sin(a),.018-.142*r*cos(a),z+.006*sin(a)*t
+patch('Enclosed forged iron headpiece','head',iron,50,28,helmet_back,.009)
+def crown(u,t):
+ q=2*u-1;fall=abs(q)
+ x=q*(.124-.054*t**1.55)
+ y=-.180+(.098-.023*t)*fall**1.86+.093*t*t+.009*t*sin(5*q)
+ z=1.821+t*.112-.020*fall*(1-t)-.037*fall**5*t*t+.004*sin(6*q+t*1.5)
+ return x,y,z
+patch('Pale split enamel brow with overhanging ridge','head',enamel,52,28,crown,.011)
+edge('Scuffed lower visor lip','head',crown,[(i/43,.005) for i in range(44)],steel_edge,.0028)
+for k in (-1,1):
+ def cheek(u,t,k=k):
+  inner=.056-.025*t+.011*sin(pi*t)
+  outer=.123-.055*t+.012*sin(pi*t)
+  x=k*(inner+(outer-inner)*u)
+  y=-.158+.063*u+.017*t-.019*sin(pi*u)*(.94-.46*t)
+  z=1.795-.116*t+.028*u*(1-.9*t)+.021*t**3*u*u
+  return x,y,z
+ patch('Enamel cheek plate | rolled diagonal return','head',enamel,38,31,cheek,.012,k<0)
+ edge('Cheek folded edge','head',cheek,[(0,i/23) for i in range(24)],dull_edge,.0025)
+ for u,t in [(.83,.19),(.79,.70)]:
+  x,y,z=cheek(u,t)
+  base.tube('Recessed flange fastening',[(x,y,z),(x,y-.0026,z)],.0043,copper,'head')
+ def sight(u,t,k=k):
+  q=.019+.067*u
+  return k*q,-.160+.062*(q/.124)**2,1.791+.014*u+.0068*t-.008*u*u
+ patch('Smoke-tinted lens deep behind each eye opening','head',base.mat('Smoked amber visor glass',(.099,.050,.022),.65,.34),24,9,sight,.004,k<0)
+# Raised central baffle leaves the two actual eye apertures open. The narrow
+# enamel bridge is structural, not a decal over the hollow charcoal well.
+def nose(u,t):
+ q=2*u-1
+ return q*(.020+.009*t),-.188+.039*q*q+.041*t,1.819-.110*t+.013*q*q*t
+patch('Pale forged nose bridge and vent keel','head',enamel,28,31,nose,.010)
+def jaw(u,t):
+ q=2*u-1
+ return q*(.091-.046*t**1.4),-.161+.055*abs(q)**2+.024*t,1.757-.097*t+.023*abs(q)**2
+patch('Ventral iron jaw | receded below eye line','head',iron,35,22,jaw,.011)
+for j in range(-2,3):
+ x=j*.015
+ base.tube('Short recessed vent',[(x,-.147,1.721),(x+.009,-.144,1.697)],.0019,inside,'head')
+# Cut-away hood: its seam carries strain at the temple, and the crown collapses
+# at the back with three long unequal folds.
+def hood(u,t):
+ a=.80+u*(2*pi-1.60);r=(1-.79*t**3)
+ ribs=.012*sin(6*a+2*t)+.009*sin(11*a-5*t)+.003*sin(21*a+7*t)
+ taper=(.146+ribs)*r
+ return taper*sin(a)-.018*(t**2),.039-(.174+ribs*.62)*r*cos(a)+.039*t*t,1.594+.390*t+.039*r*sin(2*a-.29)
+patch('Cut and sewn charcoal hood','head',black_wool,58,38,hood,.007)
+for u in (0,1):
+ edge('Twisted seam at the hood opening','head',hood,[(u,i/34) for i in range(35)],dull_edge,.0030)
+# One broad, wrapped weighted mantle: it goes over a counterweight shoulder
+# and then hangs diagonally across the back. Large folds carry at fight range.
+def mantle(u,t):
+ a=-.22+u*3.99
+ weight=sin(pi*u)**.74
+ f=(.015*sin(8.8*a+3*t)+.011*sin(15*a-4*t)+.006*sin(31*a+2*t))*(.28+.72*t)
+ r=.105+.199*sin(t*pi*.63)+.060*t*t*weight+f
+ fall=.465*(.37+.63*weight)*t**1.37
+ return -.075-r*sin(a),-.002-(r*.79+f)*cos(a)-.048*(1-t),1.652-.044*sin(a)-fall+.043*sin(4*a-.8)*t*t
+patch('Russet mantle | wrapped weighted diagonal cape','chest',wool,94,64,mantle,.009)
+edge('Tucked rolled wool hem','chest',mantle,[(i/57,.994) for i in range(58)],dull_edge,.0031)
+for j in range(37):
+ u=(j+.25)/39
+ edge('Broken run of blanket stitches','chest',mantle,[(u,.971),(u+.011,.979)],copper,.0011)
+def collar(u,t):
+ a=(2*u-1)*pi
+ r=.107+.014*sin(a*2+.4)+.014*sin(pi*t)
+ return -.012+(r+.008*sin(11*a+5*t))*sin(a),-.045-(r+.008*cos(8*a-4*t))*cos(a),1.518+.102*t+.034*sin(a-.3)
+patch('Gaiter fold pressed under mantle','neck',wool,52,18,collar,.009)
+# The bare/right shoulder is unequal, with shell thickness, compressed cuts
+# and swept profile. Avoid a stack of identical shoulder pads.
+def pauldron(u,t,k):
+ a=-1.27+u*2.58
+ r=.088+.064*t-.009*k
+ return .273+.046*k+(r+.042*sin(pi*t))*cos(a)-.048*(1-t),-.022+r*1.08*sin(a),1.672-.062*k-.103*t-.090*abs(sin(a))**2+.016*t*sin(a*3)
+for k in range(3):
+ fn=lambda u,t,k=k:pauldron(u,t,k)
+ patch('Asymmetrical forged shoulder, tier %d'%k,'upperL',iron,59,22,fn,.014)
+ edge('Bright edge only where lames wear','upperL',fn,[(i/43,1) for i in range(44)],steel_edge,.0028)
+# Cuirass remains mobile at the belly; broad iron gets contrast from curved
+# planes and forged edges, not rows of identical studs.
+for side in (-1,1):
+ def chest(u,t,side=side):
+  a=.065+u*1.31
+  w=.182+.097*t+.010*sin(t*pi)
+  x=side*(.008+w*sin(a))+.012*t*t
+  y=-.019-(.154+.063*sin(pi*t*.76)+.024*sin(pi*u)*sin(pi*t))*cos(a)
+  z=1.171+.348*t+.035*u-.063*u**2*t**2+.012*sin(6*u+3*t)
+  return x,y,z
+ patch('Cupped forge-iron breast | compressed edge','chest',iron,55,39,chest,.013,side<0)
+ edge('Hand cut cuirass edge','chest',chest,[(0,i/31) for i in range(32)],steel_edge,.0028)
+ edge('Spalled bottom seam','chest',chest,[(i/34,0) for i in range(35)],dull_edge,.0017)
+for side,length,offset in [(-1,.581,.031),(1,.383,.025)]:
+ def fall(u,t,side=side,length=length,offset=offset):
+  q=2*u-1;slip=.035*sin(1.91*t)*side
+  w=.060+.035*sin(pi*t)+.020*t
+  wr=(.014*sin(8*q+3*t)+.006*sin(12*q-9*t)+.004*sin(26*q+9*t))*t
+  return side*(.054+.063*t)+q*w+slip,-.198-.156*t+.038*q*q+wr,1.034-(length+.032*q)*t+offset*sin(2*q+1)*t*t
+ patch('Weighted split-front cloth, one long cut','apron',wool if side<0 else black_wool,47,53,fall,.006)
+ edge('Folded skirt hem','apron',fall,[(i/31,1) for i in range(32)],dull_edge,.0022)
+# Readable equipment at 3–5 m: full-length ribbed greaves, toecaps, and
+# one fortified striking arm rather than two beige open hands. The cuffs
+# and armor are cut around the unchanged motion joints.
+glove=base.mat('Tanned charcoal glove hide',(.039,.030,.027),.06,.77)
+bootmat=base.mat('Pitch-treated roughout boot',(.026,.024,.021),.10,.87)
+neckmat=base.mat('Oiled black mail backing',(.043,.041,.034),.47,.71)
+stud=base.mat('Smoked brass clamps',(.148,.080,.032),.75,.49)
+for o,b in B:
+ if b in ('handR','handL') and o.data.materials:
+  o.data.materials[0]=glove
+ if o.name.startswith(('Ringmail throat','Throat mail ring')):
+  o.data.materials[0]=neckmat
+ if o.name.startswith(('Leather inner cuff','Lasted oiled leather boot','Layered welt','Boot welt stitch','Waist leather belt')):
+  o.data.materials[0]=bootmat
+for k,side in ((1,'L'),(-1,'R')):
+ knee,ankle=(Vector(A[x+side]) for x in ('shin','foot'))
+ axis=ankle-knee; rot=axis.to_track_quat('Z','Y')
+ def greave(u,t):
+  a=(u*2-1)*1.73
+  x=(.071+.023*sin(pi*t)-.022*t)*sin(a)
+  crease=exp(-((u-.51)/.077)**2)*(.016+.007*sin(pi*t))
+  y=-(.085+.016*sin(pi*t)-.018*t+crease)*cos(a)
+  z=axis.length*(.12+.86*t)+.019*abs(sin(a))**1.7
+  return tuple(knee+rot@Vector((x,y,z)))
+ patch('Tall rolled forge greave with a center crease','shin'+side,iron,47,40,greave,.011)
+ for u in (.07,.93):
+  edge('Oxblood darkened greave fold','shin'+side,greave,[(u,j/26) for j in range(27)],dull_edge,.0031)
+ def knee_cop(u,t):
+  q=u*2-1
+  return knee.x+q*(.068+.024*sin(t*pi)),knee.y-.103-.037*sin(pi*t)+.051*q*q,knee.z-.075+.167*t+.031*q*q
+ patch('Beveled center-ridge kneecap','shin'+side,iron,29,19,knee_cop,.014)
+ edge('Ground kneecap rim','shin'+side,knee_cop,[(j/26,.034) for j in range(27)],steel_edge,.0026)
+ def boot_tip(u,t):
+  q=u*2-1
+  x=ankle.x+q*(.068-.018*t)
+  y=ankle.y-.197+.101*t+.023*q*q
+  z=.033+.070*sin(pi*t*.87)*(.49+.51*(1-q*q))
+  return x,y,z
+ patch('Scoured low-toe steel armor','foot'+side,iron,39,21,boot_tip,.006)
+ edge('Toe armor joining leather','foot'+side,boot_tip,[(j/30,.93) for j in range(31)],dull_edge,.0019)
+for k,side in ((1,'L'),(-1,'R')):
+ elbow,wrist=(Vector(A[x+side]) for x in ('fore','hand'))
+ axis=wrist-elbow;rot=axis.to_track_quat('Z','Y')
+ for step in range(3 if side=='L' else 2):
+  def cuff(u,t,step=step,side=side):
+   a=(u*2-1)*1.46
+   tail=(.087 if side=='L' else .065)
+   r=tail+.012*step+.019*sin(pi*t)
+   p=Vector((r*sin(a),-(r+.015*cos(a))*cos(a),axis.length*(.17+.233*step+.23*t)+.014*sin(a)**2))
+   return tuple(elbow+rot@p)
+  patch('Segmented forge gauntlet cuff','fore'+side,iron,39,18,cuff,.009)
+  edge('Gauntlet contact wear','fore'+side,cuff,[(j/28,.95) for j in range(29)],steel_edge,.0023)
+ # Small, deep knuckle defense: recognizably a glove, not a human-colored hand.
+ p=Vector(A['hand'+side])
+ center=p+Vector((.017*k,.028,.065))
+ base.limb('Clenched leather palm','hand'+side,p,center,base.sym([(-.10,.021,.025),(.23,.035,.031),(.66,.047,.035),(1.25,.040,.028)]),glove,step=.010,rounding=.014)
+ for i,(offset,rise) in enumerate(zip((-.029,-.010,.012,.033),(.021,.030,.026,.016))):
+  x=center.x+k*offset
+  pts=[(x,center.y-.021,center.z+.005),(x+.006*k,center.y-.029,center.z+rise),
+       (x+.008*k,center.y-.006,center.z+rise+.007),(x+.005*k,center.y+.019,center.z+rise-.010),
+       (x,center.y+.023,center.z+.003)]
+  base.tube('Folded articulated glove digit',pts,.0106-.00048*i,glove,'hand'+side)
+ thumb=[(center.x-.033*k,center.y-.005,center.z-.027),(center.x-.050*k,center.y+.020,center.z+.010),
+        (center.x-.026*k,center.y+.036,center.z+.029),(center.x-.007*k,center.y+.025,center.z+.032)]
+ base.tube('Folded thumb across glove',thumb,.0152,glove,'hand'+side)
+ def hand_plate(u,t):
+  q=2*u-1
+  return p.x+.020*k+q*(.043+.010*sin(pi*t)),p.y+.053+.018*sin(pi*t)-.013*q*q,p.z+.012+.092*t-.011*q*q
+ patch('Rounded iron knuckle shell','hand'+side,iron,35,25,hand_plate,.008)
+# A half hip skirt of lapped iron, moving with pelvis not the strike arm.
+for k in (1,-1):
+ for j in range(3):
+  def hip(u,t,k=k,j=j):
+   a=(.71+.85*u)*k
+   r=.176+.023*t+.008*j
+   return r*sin(a),-.023-r*.94*cos(a),1.011-.050*j-.087*t+.015*sin(a*3)
+  patch('Shingled hip plates over the belt','pelvis',iron,28,13,hip,.009,k<0)
+  edge('Rolled lower rim on hip armor','pelvis',hip,[(i/25,1) for i in range(26)],dull_edge,.0027)
+# Put the same physically authored cloth and alloy on inherited limbs, with
+# cylindrical UVs instead of stretching all of them to a single pixel.
+for o,b in B:
+ if not o.data.materials or o.data.uv_layers:continue
+ key=o.data.materials[0].name
+ if o.name.startswith(('Fitted sleeve','Fitted upper leg','Recessed leather')):m=black_wool
+ elif key.startswith(('Blue-black tempered','Worn shin','Burnished armor')) and (o.name.startswith(('Tapered vambrace','Greave','Fitted shin','Overlapping'))):m=iron
+ else:continue
+ uv=o.data.uv_layers.new(name='Baked surface')
+ for l in o.data.loops:
+  v=o.data.vertices[l.vertex_index].co
+  uv.data[l.index].uv=((math.atan2(v.y,v.x)%math.tau)/math.tau, v.z*1.21)
+ o.data.materials[0]=m
+if __name__=='__main__':
+ p=argparse.ArgumentParser()
+ p.add_argument('output');p.add_argument('--preview',action='store_true')
+ arg=p.parse_args(sys.argv[sys.argv.index('--')+1:])
+ rig=finish(C,B,A,{'guard':.9,'force':1.12,'stride':.93},str(Path(arg.output).resolve()))
+ if arg.preview:
+  rig.animation_data_clear()
+  for bone in rig.pose.bones:bone.matrix_basis.identity()
+  bpy.context.view_layer.update();base.export_preview(str(Path(arg.output).resolve()))
