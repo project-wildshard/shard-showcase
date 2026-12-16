@@ -30,7 +30,7 @@ const hairPalette=[0x211914,0x3f281a,0x692e21,0xac8351,0xa8a6a4];
 const material=(color,roughness=.72,metalness=.0)=>new T.MeshStandardMaterial({color,roughness,metalness,side:T.DoubleSide});
 function skinSurface(color,region,brow=0x211914,facialHair='Clean-shaven',hero=false){
  const m=new T.MeshPhysicalMaterial({color,roughness:.65,metalness:0,side:T.DoubleSide,ior:1.39,specularIntensity:.57,clearcoat:.12,clearcoatRoughness:.43});
- m.customProgramCacheKey=()=>'foundry-skin-grain-v11:'+region+':'+hero;
+ m.customProgramCacheKey=()=>'foundry-skin-grain-v12:'+region+':'+hero;
  m.onBeforeCompile=sh=>{
   const faceMap=region==='face';
   if(faceMap){sh.uniforms.faceDetail={value:detailMap};sh.uniforms.browTint={value:new T.Color(brow)};sh.uniforms.beardStrength={value:facialHair==='Short beard'?1:facialHair==='Stubble'?.54:0};}
@@ -68,11 +68,15 @@ function skinSurface(color,region,brow=0x211914,facialHair='Clean-shaven',hero=f
    ${faceMap?`
     // Use the CC0 material as a calibrated face detail map rather
     // than forcing every user-selectable skin tone to one complexion.
+    // Preserve photographic pore detail, not baked lighting or the
+    // donor's hairline. A low-frequency sample cancels uneven exposure.
     vec3 texel=texture2D(faceDetail,faceCoord.xy).rgb;
-    float texLuma=dot(texel,vec3(.2126,.7152,.0722));
-    float contrast=clamp(pow(max(.016,texLuma)/.080,.53),.54,1.46);
-    vec3 tint=clamp(texel/max(.021,texLuma),vec3(.62,.61,.60),vec3(1.49,1.16,1.12));
-    float blend=clamp(faceCoord.z,0.,1.)*smoothstep(.034,.063,h.z)*(1.-smoothstep(.069,.100,h.y))*.80;
+    vec3 low=texture2D(faceDetail,faceCoord.xy,4.0).rgb;
+    vec3 ratio=clamp((texel+.026)/(low+.026),vec3(.70),vec3(1.32));
+    float photo=dot(ratio,vec3(.2126,.7152,.0722));
+    float valid=smoothstep(.18,.86,faceCoord.z);
+    float interior=(1.-smoothstep(.037,.062,h.y))*smoothstep(.033,.062,h.z);
+    float blend=valid*interior*.45;
     // Separate broad complexion variation from pores. Olive temples,
     // pink cheeks, and blue-violet beard zones have different hue shifts.
     float temple=flZone(vec2(abs(h.x),h.y),vec2(.061,.036),vec2(.024,.026));
@@ -81,7 +85,7 @@ function skinSurface(color,region,brow=0x211914,facialHair='Clean-shaven',hero=f
     float sun=flNoise(h*vec3(48.,68.,41.));
     vec3 complexion=mix(vec3(1.),vec3(.91,1.025,1.035),.38*temple+.41*chinZone);
     complexion=mix(complexion,vec3(1.08,.906,.927),frontal*(.28+.35*sun)*cheek+.23*nasolabial);
-    diffuseColor.rgb*=complexion*mix(vec3(1.),contrast*mix(vec3(1.),tint,.33),blend);
+    diffuseColor.rgb*=complexion*mix(vec3(1.),mix(vec3(photo),ratio,.14),blend);
     diffuseColor.rgb*=mix(vec3(1.),vec3(.91,.78,.77),frontal*(.31*lowerOrbital+.22*upperOrbital));
     float sunPatch=(.48*cheek+.52*nose)*frontal;
     float spot=smoothstep(.69,.91,flNoise(h*vec3(405.,486.,424.)))*sunPatch;
@@ -112,10 +116,10 @@ function skinSurface(color,region,brow=0x211914,facialHair='Clean-shaven',hero=f
     float outerEar=ear*(1.-frontal);
     diffuseColor.rgb*=mix(vec3(1.),vec3(1.04,.86,.88),outerEar*.38);
     float eyebrowT=(abs(h.x)-.0345)/.0187;
-    float browArc=.035+.0057*(1.-eyebrowT*eyebrowT)-.0052*eyebrowT;
-    float browWidth=.0021*sqrt(max(.0,1.-eyebrowT*eyebrowT))+.00024;
+    float browArc=.0327+.00425*(1.-eyebrowT*eyebrowT)-.0034*eyebrowT;
+    float browWidth=.00255*sqrt(max(.0,1.-eyebrowT*eyebrowT))+.00045;
     float browFade=exp(-pow((h.y-browArc)/browWidth,2.))*(1.-smoothstep(.78,1.,abs(eyebrowT)));
-    diffuseColor.rgb=mix(diffuseColor.rgb,browTint,browFade*frontal*.38);
+    diffuseColor.rgb=mix(diffuseColor.rgb,browTint,browFade*frontal*.54);
     float ax=abs(h.x),jawEdge=-.033+.52*(ax-.062)+.004*sin(34.*h.x);
     float beardL=smoothstep(-.112,-.088,h.y)*(1.-smoothstep(jawEdge-.013,jawEdge+.003,h.y))*smoothstep(.010,.042,h.z)*(.58+.42*(1.-smoothstep(.026,.073,ax)));
     float mouth=(1.-smoothstep(.023,.033,ax))*(1.-smoothstep(.008,.014,abs(h.y+.050)));
@@ -124,7 +128,7 @@ function skinSurface(color,region,brow=0x211914,facialHair='Clean-shaven',hero=f
     float beardArea=max(max(moustache*.89,beardL),sideburn*.59)*(1.-mouth);
     float hairGrain=smoothstep(.24,.78,flNoise(h*vec3(1140.,420.,1100.)));
     float detail=mix(.52,hairGrain,1.-smoothstep(.24,1.1,length(fwidth(h))*1063.));
-    diffuseColor.rgb=mix(diffuseColor.rgb,browTint,beardStrength*beardArea*(.32+.40*detail));
+    diffuseColor.rgb=mix(diffuseColor.rgb,browTint,beardStrength*beardArea*(.42+.23*detail));
 
    `:''}
 
@@ -579,7 +583,7 @@ function formFace(p,s,f,hair,hue,preset,facialHair,eyes){
    const verts=[],indices=[],colors=[];
    for(let i=0;i<276;i++){
     const u=.013+.971*rnd(9*i+1),spread=rnd(9*i+2)+rnd(9*i+3)-1;
-    const thin=.000055+.000076*rnd(9*i+6);
+    const thin=.000076+.000069*rnd(9*i+6);
     const [x,y]=brow(u,spread*.95-.19);
     const length=(.0024+.0034*rnd(9*i+5))*(1-.47*u);
     const moveX=side*length*(.23+.77*T.MathUtils.smoothstep(u,.12,.81));
@@ -590,7 +594,7 @@ function formFace(p,s,f,hair,hue,preset,facialHair,eyes){
      const tx=1.21*moveX*Math.max(.03,t)**.21,ty=moveY-.0024*t*(.3+.7*u),span=Math.max(1e-7,Math.hypot(tx,ty));
      const r=thin*(1-.88*t),dx=-ty*r/span,dy=tx*r/span;
      for(const d of [-1,1]){
-      const px=xx+d*dx,py=yy+d*dy,zz=surfaceZ(px,py)+.00024+.00042*Math.sin(t*Math.PI);
+      const px=xx+d*dx,py=yy+d*dy,zz=surfaceZ(px,py)+.00038+.00026*Math.sin(t*Math.PI);
       verts.push(px,py,zz);
       const z=dye*(.84+.19*Math.sin(.2+2.4*t));colors.push(z,z,z);
      }
@@ -602,7 +606,7 @@ function formFace(p,s,f,hair,hue,preset,facialHair,eyes){
    browGeo.computeVertexNormals();browCache.set(browId,browGeo);
   }
   const matteBrow=H.clone();matteBrow.vertexColors=true;matteBrow.roughness=.77;
-  const hairs=mesh(p,browGeo.clone(),matteBrow);hairs.name='surface-fit eyebrows';hairs.castShadow=false;
+  const hairs=mesh(p,browGeo.clone(),matteBrow);hairs.name='surface-fit eyebrows';hairs.castShadow=false;hairs.receiveShadow=false;
 
  }
  if(hair==='Shaved')return;
