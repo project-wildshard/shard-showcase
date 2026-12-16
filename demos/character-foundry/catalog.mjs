@@ -22,6 +22,6 @@ const classes=[
  ['star-archivist','Star Archivist','Astral brocade','Brocade vest','Gathered trousers','Archive robe','Star cuffs','Astral mantle','Archive shoes','robe',0xc3a86d,0x393752],
 ];
 export const CLASSES=classes.map(([id,name,style,...rest])=>({id,name,style,labels:rest.slice(0,6),family:rest[6],metal:rest[7],cloth:rest[8]}));
-export const CATALOG=CLASSES.flatMap(c=>SLOTS.flatMap((slot,i)=>['Field','Masterwork','Relic'].map((grade,tier)=>({id:c.id+'-'+slot+'-'+tier,classId:c.id,style:c.style,slot,tier,name:grade+' '+c.name+' '+c.labels[i],status:tier===0&&(c.id==='ironward'||c.id==='thornrunner')?'prototype':'planned'}))));
+export const CATALOG=CLASSES.flatMap(c=>SLOTS.flatMap((slot,i)=>['Field','Masterwork','Relic'].map((grade,tier)=>({id:c.id+'-'+slot+'-'+tier,classId:c.id,style:c.style,slot,tier,name:grade+' '+c.name+' '+c.labels[i],status:tier===0&&(['ironward','thornrunner','glass-oracle','salt-marshal'].includes(c.id))?'prototype':'planned'}))));
 export const CONFLICTS={robe:['body','pants'],body:['robe'],pants:['robe']};
 export function equip(kit,item){const next={...kit};for(const slot of CONFLICTS[item.slot]||[])delete next[slot];next[item.slot]=item.id;return next;}

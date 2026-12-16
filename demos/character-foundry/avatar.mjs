@@ -99,19 +99,23 @@ export function buildAvatar(options,catalog,classes){
  const fit=(rows,dx,dz)=>rows.map(([y,x,z,d,c])=>row(y,x+dx,z+dz,d,c));
  for(const [slot,id] of Object.entries(kit)){
   const c=byId.get(id);if(!c||c.status!=='prototype')continue;
-  const style=byClass.get(c.classId),plate=style.family==='plate';
+  const style=byClass.get(c.classId),plate=style.family==='plate',oracle=style.family==='robe',marshal=style.family==='coat';
   const C=material(style.cloth,.87),P=material(plate?0x57656b:style.cloth,plate?.43:.86,plate?.64:.01),Tg=material(style.metal,.53,plate?.58:.08),D=material(plate?0x323b40:0x492e25,.85);
   if(slot==='body'){
-   loft(spine,P,fit(trunk.slice(0,-1),.019,.015),{angle:plate?2.42:Math.PI,start:plate?-2.42:-Math.PI});
+   loft(spine,P,fit(trunk.slice(0,-1),oracle?.024:.019,oracle?.020:.015),{angle:plate?2.42:Math.PI,start:plate?-2.42:-Math.PI});
    loft(spine,D,[row(-.009*L,b.hip+.017,.119),row(.035*L,b.waist+.032,.116)]);
    strip(spine,Tg,[[-b.chest*.68,.253*L,.100],[0,.214*L,.143],[b.chest*.73,.252*L,.098]],plate?.008:.005);
    for(const side of [-1,1])strip(spine,D,[[side*b.chest*.63,.084*L,.091],[side*b.chest*.72,.177*L,.117],[side*b.chest*.72,.283*L,.101]],plate?.003:.009);
+   if(oracle)for(const side of [-1,1])strip(spine,Tg,[[side*.057,.046*L,.122],[side*.093,.154*L,.133],[side*.063,.221*L,.149],[side*.035,.302*L,.122]],.006);
+   if(marshal)for(let i=0;i<4;i++)for(const side of [-1,1])ball(spine,Tg,side*(.026+.007*i),(.081+.048*i)*L,.138,.008,.007,.005);
   }else if(slot==='pants'){
    for(const l of legs){
     l.bareThigh.visible=l.bareShin.visible=l.bareKnee.visible=false;
-    loft(l.upper,plate?D:C,fit(l.thigh,.013,.011));loft(l.lower,C,fit(l.shin,.009,.008));
+    loft(l.upper,plate?D:C,fit(l.thigh,oracle?.027:.013,.011));loft(l.lower,C,fit(l.shin,oracle?.019:.009,.008));
     if(plate)loft(l.upper,P,fit(l.thigh.slice(1),.018,.018),{angle:1.24,start:-1.24});
-    else for(const x of [-1,1])strip(l.upper,Tg,[[x*.053,-.359*L,.047],[x*.070,-.17*L,.068],[x*.075,-.02*L,.068]],.0036);
+    else for(const x of [-1,1])strip(l.upper,Tg,[[x*.053,-.359*L,.047],[x*.070,-.17*L,.068],[x*.075,-.02*L,.068]],oracle?.0058:.0036);
+    if(oracle)for(let i=0;i<3;i++)strip(l.lower,Tg,[[-.037,(-.233+.021*i)*L,.049],[0,(-.245+.021*i)*L,.059],[.037,(-.233+.021*i)*L,.049]],.004);
+    if(marshal)loft(l.upper,D,[row(-.205*L,.086,.092),row(-.178*L,.089,.095)],{angle:.54,start:.8});
    }
   }else if(slot==='robe'){
    loft(spine,C,fit(trunk.slice(0,-1),.022,.020));
@@ -119,7 +123,9 @@ export function buildAvatar(options,catalog,classes){
    for(const [i,l] of legs.entries()){
     l.bareThigh.visible=l.bareShin.visible=l.bareKnee.visible=false;
     loft(l.upper,D,fit(l.thigh,.005,.004));loft(l.lower,D,fit(l.shin,.005,.004));
-    loft(l.upper,plate?D:C,[row(-.39*L,.112,.115),row(-.20*L,.115,.122),row(.041*L,.105,.112)],{angle:1.32,start:i?-.19:-2.46});
+    const skirt=oracle?[row(-.465*L,.139,.135),row(-.252*L,.121,.125),row(.041*L,.105,.112)]:marshal?[row(-.305*L,.111,.112),row(-.170*L,.116,.118),row(.041*L,.105,.112)]:[row(-.39*L,.112,.115),row(-.20*L,.115,.122),row(.041*L,.105,.112)];
+    loft(l.upper,plate?D:C,skirt,{angle:oracle?1.52:1.32,start:i?-.19:-2.46});
+    if(oracle)for(let band=0;band<2;band++)loft(l.upper,Tg,[row((-.447+.023*band)*L,.139-.004*band,.137),row((-.436+.023*band)*L,.137-.003*band,.136)],{angle:1.48,start:i?-.19:-2.46});
    }
    loft(spine,C,[row(-.274*L,b.hip*.38,.132,.048),row(-.130*L,b.hip*.39,.130,.033),row(-.010*L,b.hip*.31,.119,.018)],{angle:.48,start:-.48,sections:24});
    strip(spine,Tg,[[-.04,.04*L,.126],[.015,.16*L,.142],[-.058,.273*L,.119]],.006);
@@ -130,19 +136,29 @@ export function buildAvatar(options,catalog,classes){
     for(let i=0;i<4;i++)ball(a.hand,D,-.021+.013*i,-.081-.005*Math.sin(Math.PI*i/3),.006,.008,.027-.003*(i===3),.009);
     const thumb=ball(a.hand,D,-a.s*.027,-.038,.010,.011,.028,.013);thumb.rotation.z=-a.s*.37;
     loft(a.fore,Tg,[row(-.098*L,b.arm*.79,.049),row(-.084*L,b.arm*.79,.049)]);
+    if(oracle)for(const y of [-.192,-.159,-.122])loft(a.fore,Tg,[row(y*L,b.arm*.76,.044),row((y+.009)*L,b.arm*.76,.044)]);
+    if(marshal)for(const x of [-.015,0,.015])ball(a.fore,Tg,x,-.154*L,.048,.0045,.008,.004);
    }
   }else if(slot==='shoulders'){
    for(const a of arms)for(let k=0;k<3;k++){
     const z=k*.026;
-    loft(a.arm,k===2?Tg:P,[row(.025-z,b.arm*(1.24-.08*k),.071-.004*k),row(.056-z,b.arm*(1.45-.08*k),.075-.006*k),row(.086-z,b.arm*.55,.045)],{angle:plate?1.87:2.28,start:plate?-1.87:-2.28});
+    if(oracle){
+     const prism=mesh(a.arm,new T.OctahedronGeometry(1,0),k===2?Tg:P,a.s*(.015+k*.027),.045-z,.007);
+     prism.scale.set(.037,.064-.009*k,.041);prism.rotation.z=-a.s*.33;
+    }else if(marshal){
+     loft(a.arm,k===2?Tg:P,[row(.025-z,b.arm*(1.33-.08*k),.073),row(.049-z,b.arm*(1.38-.08*k),.075),row(.061-z,b.arm*.75,.049)],{angle:2.16,start:-2.16});
+     if(k===1)for(const x of [-.026,0,.026])strip(a.arm,Tg,[[x,.016,.055],[x,-.027,.058],[x,-.060,.049]],.0043);
+    }else loft(a.arm,k===2?Tg:P,[row(.025-z,b.arm*(1.24-.08*k),.071-.004*k),row(.056-z,b.arm*(1.45-.08*k),.075-.006*k),row(.086-z,b.arm*.55,.045)],{angle:plate?1.87:2.28,start:plate?-1.87:-2.28});
    }
   }else if(slot==='boots'){
    for(const l of legs){
     l.bareFoot.visible=false;
-    loft(l.lower,plate?P:D,fit(l.shin.slice(0,3),.015,.013));
+    loft(l.lower,plate?P:D,fit(l.shin.slice(0,oracle?2:3),.015,.013));
     loft(l.foot,D,[row(-.071,.056,.108,.055),row(-.057,.057,.109,.055),row(-.026,.052,.101,.054),row(.023,.044,.060,.022),row(.050,.036,.048,.002)]);
     if(plate)loft(l.foot,P,[row(-.048,.051,.101,.056),row(-.024,.049,.096,.053),row(-.007,.041,.089,.050)],{angle:1.35,start:-1.35});
-    loft(l.lower,Tg,[row(-.161*L,.062,.075),row(-.145*L,.064,.076)]);
+    loft(l.lower,Tg,oracle?[row(-.302*L,.053,.066),row(-.285*L,.055,.068)]:[row(-.161*L,.062,.075),row(-.145*L,.064,.076)]);
+    if(marshal)for(const y of [.014,-.000,-.016])strip(l.foot,Tg,[[-.027,y,.078],[0,y+.004,.088],[.027,y,.078]],.0034);
+    if(oracle)ball(l.foot,Tg,0,-.015,.128,.020,.008,.030);
    }
   }
  }
