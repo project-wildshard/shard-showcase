@@ -939,7 +939,7 @@ function anatomicalUpper(spine,mat,b,L,arms,gloveMat,covered,sleeveMat,shortSlee
  const tmp=new T.Vector3(),blend=new T.Vector3(),mats=[[],[]];
  let poseKey='';
  return {frame(){
-  const key=arms.map(({arm,fore,hand})=>[arm.rotation.x,arm.rotation.z,fore.rotation.x,hand.rotation.x].join('/')).join(':');
+  const key=arms.map(({arm,fore,hand})=>[arm.rotation.x,arm.rotation.y,arm.rotation.z,fore.rotation.x,fore.rotation.y,fore.rotation.z,hand.rotation.x,hand.rotation.y,hand.rotation.z].join('/')).join(':');
   if(key===poseKey)return;poseKey=key;
   for(let h=0;h<2;h++){
    const [a,b,c]=rigs[h].segments.map(x=>x.node);a.updateMatrix();b.updateMatrix();c.updateMatrix();
@@ -1854,10 +1854,18 @@ export function buildAvatar(options,catalog,classes){
   }
   arms.forEach((j,i)=>{
    const s=i?1:-1;
-   j.arm.rotation.x=-s*.28*a+(walk?0:.032*breath+.017*s);
-   j.arm.rotation.z=s*(.14+(walk?.014*Math.abs(a):.009*breath));
-   j.fore.rotation.x=-.10-(walk?.14*Math.max(0,-s*a):.034*(.58+.42*Math.sin(phase*.28+s)));
-   j.hand.rotation.x=walk?.031*Math.sin(phase+s*.24):.040*Math.sin(phase*.21+s);
+   // Arm swing travels across the torso very slightly. Let the
+   // forearm turn and the hand follow with a delay instead of pinning
+   // shoulder, elbow and fingers to one robotic plane.
+   const counter=walk?Math.sin(phase-.28):0,drag=walk?Math.sin(phase-.47):0;
+   j.arm.rotation.x=-s*.272*a+(walk?0:.032*breath+.017*s);
+   j.arm.rotation.y=s*(.037+(walk?.058*Math.max(0,-s*counter):.018*Math.sin(phase*.31+s)));
+   j.arm.rotation.z=s*(.117+(walk?.026*Math.max(0,s*a):.012*breath));
+   j.fore.rotation.x=-.101-(walk?.157*Math.max(0,-s*counter):.036*(.58+.42*Math.sin(phase*.28+s)));
+   j.fore.rotation.y=-s*(.037+(walk?.066*Math.max(0,-s*counter):.016*Math.sin(phase*.25)));
+   j.hand.rotation.x=walk?.043*drag:.040*Math.sin(phase*.21+s);
+   j.hand.rotation.y=s*(.043+(walk?.026*drag:.008*breath));
+   j.hand.rotation.z=s*(.016+(walk?.023*drag:.012*Math.sin(phase*.28+s)));
   });naturalUpper.frame();naturalLower?.frame();
  };
  pose(0,false);return {root,pose};
