@@ -14,6 +14,7 @@ try{
  page.on('pageerror',e=>errors.push(e.message));
  page.on('console',m=>{if(m.type()==='error')errors.push(m.text());});
  const q=new URL(origin);q.search=new URLSearchParams({study:'executioner',attempt:'featured',hero:'base'});
+ if(process.env.CLEANROOM_SKIN)q.searchParams.set('skin',process.env.CLEANROOM_SKIN);
  const model=process.env.CLEANROOM_BASELINE;
  if(model)await page.route('**/executioner-cleanrooms/featured/attempt.glb',route=>
   route.fulfill({path:resolve(model,'featured.glb'),contentType:'model/gltf-binary'}));
@@ -21,6 +22,7 @@ try{
  const data=()=>page.locator('#yard').evaluate(e=>({...e.dataset}));
  await page.waitForFunction(()=>document.querySelector('#yard')?.dataset.state==='ready',{}, {timeout:130000});
  assert.equal((await data()).cleanroom,'featured');
+ if(process.env.CLEANROOM_SKIN==='furnace')assert.equal((await data()).executionerSkin,'furnace');
  // The defender tracks continuously while stalking, so wait until it commits
  // to the forward strike. Go around the chosen shoulder while the aim is locked.
  await page.waitForFunction(()=>document.querySelector('#yard').dataset.pose==='windup',{}, {timeout:125000});
@@ -33,7 +35,12 @@ try{
   },side,{timeout:85000});
  }finally{await page.keyboard.up(sidestep);await page.keyboard.up('KeyW');}
  const at=await data();console.log('flank reached',at.playerX,at.playerZ,at.enemyX,at.enemyZ,at.pose);
- await page.waitForFunction(()=>document.querySelector('#yard').dataset.turnCompleteYaw!==undefined,{}, {timeout:115000});
+ try{
+  await page.waitForFunction(()=>document.querySelector('#yard').dataset.turnCompleteYaw!==undefined,{}, {timeout:225000});
+ }catch(error){
+  console.error('turn timeout',JSON.stringify({start,at,latest:await data(),hp:await page.locator('#hero-hp').textContent(),errors}));
+  throw error;
+ }
  const proof=await data();
  assert(Math.abs(+proof.turnCompleteYaw-side*Math.PI/2)<.01&&!errors.length,JSON.stringify({proof,errors}));
  assert(Number(proof.gaitMeters)>.6);

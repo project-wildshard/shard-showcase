@@ -77,10 +77,17 @@ export function buildFurnaceExecutioner(scene){
  const fire=new T.MeshStandardMaterial({color:0x28110a,emissive:0xff6325,emissiveIntensity:.08,roughness:.77});
  const ember=new T.MeshStandardMaterial({color:0x5b1c0e,emissive:0xffae64,emissiveIntensity:.05,roughness:.69});
  const groups=new Map(), shutters=[],grips=[];
+ // Render-only pivots leave the original mixer, contacts and gameplay
+ // sockets on the existing skeleton. No additive writes to animated bones.
+ const pressure=new Map();
+ for(const bone of ['head','neck','chest','upperL','upperR','foreL','foreR']){
+  const part=new T.Group();part.name='Pressure visual pivot '+bone;
+  joints.get(bone).add(part);pressure.set(bone,part);
+ }
  const vertex=new T.Vector3(), paint=new T.Color();
  const bind=(bone,o,pivot)=>{
   scene.add(o);
-  joints.get(bone).attach(o);
+  (pressure.get(bone)??joints.get(bone)).attach(o);
   if(pivot)groups.set(pivot,o);
   return o;
  };
@@ -479,6 +486,19 @@ export function buildFurnaceExecutioner(scene){
  bind('upperL',exhaust);
  return {
   update(open,heat,settled,float=0,phase=0){
+   const compress=settled?0:T.MathUtils.smoothstep(phase,.17,.86)*(1-T.MathUtils.smoothstep(phase,.89,1.17));
+   const press=settled?0:T.MathUtils.smoothstep(phase,.93,1.19)*(1-T.MathUtils.smoothstep(phase,1.31,1.69));
+   const h=pressure.get('head'),n=pressure.get('neck'),c=pressure.get('chest');
+   h.rotation.set(.13*compress-.16*press,0,-.047*compress+.055*press);
+   h.position.z=-.020*compress+.021*press;
+   n.rotation.z=-.022*compress+.035*press;
+   c.rotation.set(.068*compress-.085*press,0,-.045*compress+.054*press);
+   c.position.z=-.022*compress+.028*press;
+   const left=pressure.get('upperL'),right=pressure.get('upperR');
+   left.rotation.z=.10*compress-.085*press;
+   right.rotation.z=-.049*compress+.06*press;
+   pressure.get('foreL').rotation.x=.075*compress-.085*press;
+   pressure.get('foreR').rotation.x=-.055*compress+.04*press;
    const fingers=settled?0:Math.min(1,open*1.24);
    for(const {hinge,q,axis,reach} of grips){
     hinge.quaternion.copy(q).multiply(rot.setFromAxisAngle(axis,-fingers*reach));
