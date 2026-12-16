@@ -16,7 +16,7 @@ const hairPalette=[0x211914,0x3f281a,0x692e21,0xac8351,0xa8a6a4];
 const material=(color,roughness=.72,metalness=.0)=>new T.MeshStandardMaterial({color,roughness,metalness,side:T.DoubleSide});
 function skinSurface(color,region,brow=0x211914,facialHair='Clean-shaven'){
  const m=material(color,.69);
- m.customProgramCacheKey=()=>'foundry-skin-grain-v5:'+region;
+ m.customProgramCacheKey=()=>'foundry-skin-grain-v6:'+region;
  m.onBeforeCompile=sh=>{
   const faceMap=region==='face';
   if(faceMap){sh.uniforms.faceDetail={value:detailMap};sh.uniforms.browTint={value:new T.Color(brow)};sh.uniforms.beardStrength={value:facialHair==='Short beard'?1:facialHair==='Stubble'?.54:0};}
@@ -48,13 +48,20 @@ function skinSurface(color,region,brow=0x211914,facialHair='Clean-shaven'){
     // than forcing every user-selectable skin tone to one complexion.
     vec3 texel=texture2D(faceDetail,faceCoord.xy).rgb;
     float texLuma=dot(texel,vec3(.2126,.7152,.0722));
-    float contrast=clamp(pow(max(.017,texLuma)/.080,.31),.65,1.37);
-    vec3 tint=clamp(texel/max(.021,texLuma),vec3(.68,.67,.61),vec3(1.41,1.12,1.10));
+    float contrast=clamp(pow(max(.016,texLuma)/.080,.53),.54,1.46);
+    vec3 tint=clamp(texel/max(.021,texLuma),vec3(.62,.61,.60),vec3(1.49,1.16,1.12));
     float blend=clamp(faceCoord.z,0.,1.)*smoothstep(.034,.063,h.z)*(1.-smoothstep(.069,.100,h.y))*.80;
-    diffuseColor.rgb*=mix(vec3(1.),contrast*mix(vec3(1.),tint,.40),blend);
-    diffuseColor.rgb*=mix(vec3(1.),vec3(.93,.79,.78),frontal*(.25*lowerOrbital+.17*upperOrbital));
-    float lipPigment=lip*smoothstep(.076,.096,h.z);
-    diffuseColor.rgb*=mix(vec3(1.),vec3(1.07,.80,.81),lipPigment*.33);
+    diffuseColor.rgb*=mix(vec3(1.),contrast*mix(vec3(1.),tint,.51),blend);
+    diffuseColor.rgb*=mix(vec3(1.),vec3(.91,.78,.77),frontal*(.31*lowerOrbital+.22*upperOrbital));
+    float sunPatch=(.48*cheek+.52*nose)*frontal;
+    float spot=smoothstep(.69,.91,flNoise(h*vec3(405.,486.,424.)))*sunPatch;
+    float spotAA=1.-smoothstep(.30,1.25,length(fwidth(h))*440.);
+    diffuseColor.rgb*=1.-.15*spot*spotAA;
+    float lipPigment=lip*smoothstep(.074,.094,h.z);
+    float lipLines=sin(h.x*1600.+flNoise(h*317.)*4.)*.014*spotAA;
+    diffuseColor.rgb*=mix(vec3(1.),vec3(1.08,.78,.80)*(1.+lipLines),lipPigment*.46);
+    float outerEar=ear*(1.-frontal);
+    diffuseColor.rgb*=mix(vec3(1.),vec3(1.04,.86,.88),outerEar*.38);
     float eyebrowT=(abs(h.x)-.0345)/.0187;
     float browArc=.035+.0057*(1.-eyebrowT*eyebrowT)-.0052*eyebrowT;
     float browWidth=.0018*sqrt(max(.0,1.-eyebrowT*eyebrowT))+.00024;
@@ -336,6 +343,18 @@ function formFace(p,s,f,hair,hue,preset,facialHair){
    for(let j=0;j<mix.length;j++)d+=faceMorphs[j][i+c]*mix[j];
    points[i+c]+=.009*Math.tanh(d/.009)*blend;
   }
+  if(preset==='Angular'){
+   // A hand-directed hero sculpt, constrained away from the lids/lip seam.
+   // Maintain real asymmetry without changing the head or gear pivots.
+   const bell=(v,c,r)=>Math.exp(-(((v-c)/r)**2));
+   const front=smooth(z,.030,.078),bridge=bell(x,0,.020)*bell(y,.003,.027)*front;
+   const chin=bell(x,.003,.033)*bell(y,-.071,.018)*front;
+   const edge=bell(Math.abs(x),.056,.024)*bell(y,-.054,.029)*front;
+   const cheek=bell(Math.abs(x),.053,.023)*bell(y,-.017,.020)*front;
+   points[i]+=.0032*bridge-.0018*chin+Math.sign(x)*.0026*edge;
+   points[i+1]+=.0027*chin+.0043*cheek*(x<0?.75:1.);
+   points[i+2]+=.0039*bridge+.0053*chin+.0036*cheek-.0022*edge;
+  }
 
  }
  if(faceUv.length!==points.length)throw new Error('Face topology does not match material coordinates');
@@ -430,8 +449,11 @@ function formFace(p,s,f,hair,hue,preset,facialHair){
     const u=i/A,v=j/L,a=2*Math.PI*u,face=Math.max(0,Math.cos(a)),back=Math.max(0,-Math.cos(a));
     const center=Math.exp(-((Math.atan2(Math.sin(a),Math.cos(a))/.13)**2));
     const fringe=swept?Math.exp(-((Math.atan2(Math.sin(a+.48),Math.cos(a+.48))/.58)**2)):0;
+    const sideAngle=Math.abs(Math.atan2(Math.sin(a),Math.cos(a)));
+    const sideburn=Math.exp(-(((sideAngle-1.12)/.104)**2));
+    const breakLine=(.007+.009*face)*Math.sin(43*a+.35*Math.sin(9*a))+.005*Math.sin(69*a);
     const edge=-.20+.54*face-.38*back+.026*Math.sin(a*3)+.010*Math.sin(a*5)+.008*face*Math.sin(a*17)
-     +(braided?.095*center-.030*face+.15*back:0)-.36*fringe;
+     +(braided?.095*center-.030*face+.15*back:0)-.36*fringe-(braided?.042:.168)*sideburn+breakLine;
     const parted=Math.exp(-((Math.atan2(Math.sin(a-.73),Math.cos(a-.73))/.110)**2))*Math.sin(Math.PI*v);
     const sweep=.0102*Math.exp(-((Math.atan2(Math.sin(a-.70),Math.cos(a-.70))/.74)**2))*Math.sin(Math.PI*v)**.74;
     const el=T.MathUtils.lerp(edge,Math.PI*.499,v);
@@ -454,7 +476,7 @@ function formFace(p,s,f,hair,hue,preset,facialHair){
    }
    cropCache.set(id,cap);
   }
-  const groom=H.clone();groom.roughness=braided?.61:swept?.65:.80;groom.customProgramCacheKey=()=>'character-foundry-crop-weft4:'+hair;
+  const groom=H.clone();groom.roughness=braided?.61:swept?.65:.80;groom.customProgramCacheKey=()=>'character-foundry-crop-weft5:'+hair;
   groom.onBeforeCompile=shader=>{
    shader.vertexShader='varying vec2 foundryScalp;\n'+shader.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\nfoundryScalp=uv;');
    shader.fragmentShader='varying vec2 foundryScalp;\n'+shader.fragmentShader.replace('#include <color_fragment>',`#include <color_fragment>
@@ -465,7 +487,9 @@ function formFace(p,s,f,hair,hue,preset,facialHair){
     float rootShade=smoothstep(.02,.70,foundryScalp.y);
     float hairline=.035*comb+.014*(.5+.5*sin(foundryScalp.x*603.1858));
     if(foundryScalp.y<hairline*.70 && antialias>.24) discard;
-    diffuseColor.rgb*=.80+.22*rootShade+.18*mix(.5,comb,antialias);
+    float density=.81+.19*rootShade+.15*mix(.5,comb,antialias);
+    float work=.5+.5*sin(foundryScalp.x*194.78+foundryScalp.y*21.);
+    diffuseColor.rgb*=density*(.97+.07*work);
    `);
   };
   mesh(p,cap.clone(),groom);

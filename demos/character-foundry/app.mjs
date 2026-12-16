@@ -1,5 +1,6 @@
 import * as T from 'three';
 import {installStudioLight} from './studio-light.mjs';
+import {makeFootContact} from './stage-contact.mjs';
 import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
 import {CLASSES,CATALOG,SLOTS,equip} from './catalog.mjs';
 import {BODIES,FACES,HAIR,SKIN,FACIAL_HAIR,buildAvatar} from './avatar.mjs';
@@ -16,12 +17,13 @@ const camera=new T.PerspectiveCamera(34,1,.045,40);
 camera.position.set(1.35,1.20,3.68);
 const controls=new OrbitControls(camera,renderer.domElement);controls.target.set(0,.78,0);controls.enableDamping=true;controls.minDistance=1.60;controls.maxDistance=8;controls.maxPolarAngle=Math.PI*.57;controls.update();
 const hemi=new T.HemisphereLight(0xe8eff3,0x635750,.81);scene.add(hemi);
-const key=new T.DirectionalLight(0xffede2,2.55);key.position.set(2.5,4,3);key.castShadow=true;key.shadow.mapSize.set(1024,1024);key.shadow.camera.left=-2;key.shadow.camera.right=2;key.shadow.camera.top=2;key.shadow.camera.bottom=-2;key.shadow.normalBias=.005;scene.add(key);
+const key=new T.DirectionalLight(0xffede2,2.55);key.position.set(2.5,4,3);key.castShadow=true;key.shadow.mapSize.set(2048,2048);key.shadow.camera.left=-2;key.shadow.camera.right=2;key.shadow.camera.top=2;key.shadow.camera.bottom=-2;key.shadow.normalBias=.005;key.shadow.radius=2;scene.add(key);
 const rim=new T.DirectionalLight(0xc3d9ed,1.25);rim.position.set(-2.7,2.8,-3.7);scene.add(rim);
 installStudioLight(scene,renderer);
 const floor=new T.Mesh(new T.PlaneGeometry(25,25),new T.MeshStandardMaterial({color:0x191e20,roughness:.94}));floor.rotation.x=-Math.PI/2;floor.position.y=-.02;floor.receiveShadow=true;scene.add(floor);
 const pedestal=new T.Mesh(new T.CylinderGeometry(.53,.56,.068,96),new T.MeshStandardMaterial({color:0x353e41,roughness:.72,metalness:.08}));pedestal.position.y=-.034;pedestal.receiveShadow=true;scene.add(pedestal);
 
+const contact=makeFootContact(scene);
 let avatar;
 const available=CATALOG.filter(x=>x.status==='prototype');
 function label(text,id,values,node,callback){
@@ -31,7 +33,7 @@ function label(text,id,values,node,callback){
 }
 function refresh(){
  if(avatar){scene.remove(avatar.root);const mats=new Set();avatar.root.traverse(o=>{if(o.isMesh){o.geometry.dispose();for(const m of (Array.isArray(o.material)?o.material:[o.material]))mats.add(m);}});for(const m of mats)m.dispose();}
- avatar=buildAvatar(state,CATALOG,CLASSES);scene.add(avatar.root);
+ avatar=buildAvatar(state,CATALOG,CLASSES);scene.add(avatar.root);contact.bind(avatar.root);
  for(const k of ['body','face','hair','facialHair','tone','hue'])q('#'+k).value=String(state[k]);
  for(const slot of SLOTS)q('#slot-'+slot).value=state.kit[slot]??'';
  status.textContent='Drag to rotate · Scroll or pinch to zoom';
@@ -68,4 +70,4 @@ const line=()=>{
 q('#count').textContent=CLASSES.length+' styles · '+CATALOG.length+' catalog entries · '+available.length+' v1 try-on pieces';
 new ResizeObserver(()=>{const w=mount.clientWidth,h=mount.clientHeight;renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();}).observe(mount);
 refresh();const start=performance.now();
-renderer.setAnimationLoop(now=>{avatar.pose((now-start)*.0045,state.walk);controls.update();renderer.render(scene,camera);});
+renderer.setAnimationLoop(now=>{avatar.pose((now-start)*.0045,state.walk);contact.update();controls.update();renderer.render(scene,camera);});
