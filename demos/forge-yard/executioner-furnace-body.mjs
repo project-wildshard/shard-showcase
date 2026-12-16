@@ -77,6 +77,7 @@ export function buildFurnaceExecutioner(scene){
  const fire=new T.MeshStandardMaterial({color:0x28110a,emissive:0xff6325,emissiveIntensity:.08,roughness:.77});
  const ember=new T.MeshStandardMaterial({color:0x5b1c0e,emissive:0xffae64,emissiveIntensity:.05,roughness:.69});
  const groups=new Map(), shutters=[],grips=[];
+ let coveredSleeve=null;
  // Render-only pivots leave the original mixer, contacts and gameplay
  // sockets on the existing skeleton. No additive writes to animated bones.
  const pressure=new Map();
@@ -236,10 +237,12 @@ export function buildFurnaceExecutioner(scene){
  },30,7);
  // Turn the breast into the visible flank and close it with the dark backing.
  for(const k of [-1,1]){
-  const travel=k<0?.108:.137;
+  const covered=k<0,travel=covered?.067:.137;
   const flank=(u,v)=>{
-   const a=k*(.81+u*.98),x=(.164+travel*v)*Math.sin(a),z=(.142+.072*Math.sin(v*1.9))*Math.cos(a);
-   return [x,1.172+.390*v+.054*Math.sin(Math.PI*u)*v,z-.013*v];
+   const a=k*(.81+u*.98);
+   const x=((covered?.153:.164)+travel*v)*Math.sin(a);
+   const z=((covered?.131:.142)+(covered?.054:.072)*Math.sin(v*1.9))*Math.cos(a);
+   return [x,1.172+(covered?.361:.390)*v+.054*Math.sin(Math.PI*u)*v,z-.013*v];
   };
   surf('Folded underarm plastron','chest','casing',flank,19,14);
   tube('Roll into the leather cuff','chest','edge',Array.from({length:9},(_,j)=>flank(.07,.18+.57*j/8)),.0042);
@@ -275,7 +278,11 @@ export function buildFurnaceExecutioner(scene){
   const gather=Math.exp(-Math.pow((a-2.90-.32*v)/.42,2));
   const saddle=(.124+.013*Math.cos(2.4*a))*(1-v)+(.211+.094*shoulder+.077*rear)*ease;
   const folds=(.025*Math.sin(7.1*a+.85*v)+.013*Math.sin(11.4*a-2.4*v))*(.28+.72*soft);
-  const r=saddle+folds+.044*tuck*Math.sin(Math.PI*v)-.023*gather*v;
+  // The cloak goes over the bent cloth-side upper arm, rather than
+  // letting the sleeve hardware break through the visible back panel.
+  const shoulderEase=.144*Math.exp(-((a-1.70)**2)/.62)*
+    T.MathUtils.smoothstep(v,.035,.235)*(1-T.MathUtils.smoothstep(v,.62,.95));
+  const r=saddle+folds+.044*tuck*Math.sin(Math.PI*v)-.023*gather*v+shoulderEase;
   const drop=(.155+.29*shoulder+.447*rear+.055*front)*Math.pow(v,1.33);
   const stitchPull=(.025*tuck-.035*gather)*Math.sin(Math.PI*.83*v);
   const hem=(.018*Math.cos(8*u)+.012*Math.sin(19*u)+.008*Math.cos(43*u))*v**4;
@@ -344,6 +351,65 @@ export function buildFurnaceExecutioner(scene){
    d.pressed=changed;
   }
  };
+ // Only the visible red shoulder drape takes this clearance deformation.
+ // The sleeve's own attached transform supplies its live pose; solve in
+ // that local space, then send the small correction back to the cape.
+ const sleeveInv=new T.Matrix4(),sleeveFromCloth=new T.Matrix4(),clothFromSleeve=new T.Matrix3();
+ const sample=new T.Vector3(),raise=new T.Vector3();
+ const sleeveRows=[
+  [1.217,-.371,.007,.061,.057],[1.273,-.355,.008,.063,.068],
+  [1.380,-.285,.005,.058,.062],[1.480,-.249,.006,.066,.068],[1.580,-.234,.004,.053,.060],
+ ];
+ const clearSleeve=active=>{
+  if(!coveredSleeve)return;
+  if(active){
+   scene.updateWorldMatrix(true,true);
+   sleeveInv.copy(coveredSleeve.matrixWorld).invert();
+  }
+  for(const d of drapes){
+   if(d.o.parent!==pressure.get('chest'))continue;
+   const geometry=d.o.geometry,p=geometry.attributes.position;
+   if(!active){
+    if(d.sleeveMoved){p.array.set(d.rest);p.needsUpdate=true;geometry.computeVertexNormals();}
+    d.sleeveMoved=false;d.sleeveMatrix=null;
+    continue;
+   }
+   sleeveFromCloth.multiplyMatrices(sleeveInv,d.o.matrixWorld);
+   const e=sleeveFromCloth.elements, drag=d.o.morphTargetInfluences[0];
+   if(d.sleeveMatrix&&drag===d.sleeveDrag&&e.every((v,i)=>Math.abs(v-d.sleeveMatrix[i])<1e-6))continue;
+   if(!d.sleeveMatrix)d.sleeveMatrix=new Float64Array(16);
+   d.sleeveMatrix.set(e);d.sleeveDrag=drag;
+   const morph=geometry.morphAttributes.position[0].array;
+   clothFromSleeve.setFromMatrix4(sleeveFromCloth).invert();
+   let moved=false;
+   for(let i=0;i<p.count;i++){
+    const j=3*i,x=d.rest[j],y=d.rest[j+1],z=d.rest[j+2];
+    if(x<-.10&&y>1.32&&z>-.32){
+     sample.set(x+drag*morph[j],y+drag*morph[j+1],z+drag*morph[j+2]).applyMatrix4(sleeveFromCloth);
+     if(sample.y>1.195&&sample.y<1.599){
+      let k=0;
+      while(k<sleeveRows.length-2&&sample.y>sleeveRows[k+1][0])k++;
+      const a=sleeveRows[k],b=sleeveRows[k+1];
+      const t=T.MathUtils.clamp((sample.y-a[0])/(b[0]-a[0]),0,1);
+      const cx=T.MathUtils.lerp(a[1],b[1],t),cz=T.MathUtils.lerp(a[2],b[2],t);
+      const pad=.028+.010*T.MathUtils.smoothstep(y,1.39,1.58);
+      const rx=T.MathUtils.lerp(a[3],b[3],t)+pad,rz=T.MathUtils.lerp(a[4],b[4],t)+pad;
+      const dx=sample.x-cx,dz=sample.z-cz;
+      const r=Math.hypot(dx/rx,dz/rz);
+      if(r<1.08){
+       const d2=Math.max(.09,r),lift=Math.min(.088,(1.08-d2)*Math.max(rx,rz));
+       raise.set(r<.09?-lift:lift*dx/(d2*rx),0,r<.09?0:lift*dz/(d2*rz)).applyMatrix3(clothFromSleeve);
+       p.setXYZ(i,x+raise.x,y+raise.y,z+raise.z);
+       moved=true;continue;
+      }
+     }
+    }
+    if(d.sleeveMoved)p.setXYZ(i,x,y,z);
+   }
+   if(moved||d.sleeveMoved){p.needsUpdate=true;geometry.computeVertexNormals();}
+   d.sleeveMoved=moved;
+  }
+ };
  const pocket=(u,v,s)=>{
   const q=2*u-1, r=s<0?1:.73, off=s<0?-.073:.022;
   const xs=off-.088*v*r+q*(.050+.036*Math.sin(v*1.45)-.009*v*v);
@@ -362,9 +428,12 @@ export function buildFurnaceExecutioner(scene){
   const side=s>0?'L':'R';
   const sweep=(rows)=>rows.map(([y,x,z,rx,rz])=>[y,s*x,z,rx,rz]);
   const limb=(n,b,f,rows,a,b1)=>rails(n,b+side,f,sweep(rows),a,b1);
-  limb('Made-up coat sleeve through the elbow','upper','throat',[[1.217,.371,.007,.065,.060],[1.273,.355,.008,.067,.068],[1.38,.320,.005,.085,.077],[1.48,.284,.006,.098,.084],[1.58,.269,.004,.078,.074]]);
+  const sleeve=[[1.217,.371,.007,.065,.060],[1.273,.355,.008,.067,.068],[1.38,.320,.005,.085,.077],[1.48,.284,.006,.098,.084],[1.58,.269,.004,.078,.074]];
+  const sleeved=limb('Made-up coat sleeve through the elbow','upper','throat',s>0?sleeve:sleeve.map(([y,x,z,a,b],i)=>
+   [y,x-(i>1?.035:0),z,a*(i>1?.67:.93),b*(i>1?.80:1)]));
+  if(s<0)coveredSleeve=sleeved;
   limb('Folded elbow cover','fore','casing',[[1.213,.374,.027,.065,.070],[1.258,.361,.029,.082,.092],[1.301,.355,.012,.078,.082],[1.325,.349,.008,.060,.063]],-1.36,1.36);
-  limb('Upper sleeve brass closing band','upper','belt',[[1.290,.355,.009,.073,.069],[1.322,.347,.006,.078,.073],[1.340,.339,.006,.072,.074]],-2.75,2.75);
+  if(s>0)limb('Upper sleeve brass closing band','upper','belt',[[1.290,.355,.009,.073,.069],[1.322,.347,.006,.078,.073],[1.340,.339,.006,.072,.074]],-2.75,2.75);
   limb('Bound forearm','fore','belt',[[1.046,.43,.053,.048,.057],[1.103,.407,.040,.066,.077],[1.229,.367,.019,.068,.076],[1.289,.355,.013,.066,.061]]);
   limb('Rolled articulated vambrace','fore','iron',[[1.065,.432,.059,.056,.067],[1.117,.408,.047,.079,.088],[1.207,.37,.036,.080,.097],[1.269,.356,.041,.068,.071]],-1.81,1.81);
   // Separate articulated fingers on the existing wrist socket. The hot
@@ -517,7 +586,8 @@ export function buildFurnaceExecutioner(scene){
    sparkPosition.needsUpdate=exhaust.visible;
    sparkAge.needsUpdate=exhaust.visible;
    for(const o of mantleParts)o.morphTargetInfluences[0]=settled?0:Math.min(1,.74*open+.33*float);
-   settleCloth(settled);
+   if(settled){clearSleeve(false);settleCloth(true);}
+   else{settleCloth(false);clearSleeve(true);}
    for(const {hinge,q,sign} of shutters)hinge.quaternion.copy(q).multiply(rot.setFromAxisAngle(hingeAxis,-sign*open*.94));
    fire.emissiveIntensity=settled?.015:.075+1.09*heat;
    ember.emissiveIntensity=settled?.01:.03+1.72*heat;

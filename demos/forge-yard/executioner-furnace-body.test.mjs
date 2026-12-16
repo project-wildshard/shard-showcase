@@ -52,3 +52,24 @@ test('the loose cape meets the floor without sinking or shifting the combat rig'
  body.update(0,0,false);
  assert(Math.abs(minimum()-neutral)<1e-6);
 });
+
+test('the moving covered sleeve clears the cape without rewriting a bone or losing the rest fit',()=>{
+ const scene=new T.Group();
+ for(const label of ['head','neck','chest','pelvis','apron','upperL','foreL','handL','thighL','shinL','footL','upperR','foreR','handR','thighR','shinR','footR']){
+  const n=new T.Group();n.name=label;scene.add(n);
+ }
+ const body=buildFurnaceExecutioner(scene);
+ const sleeve=scene.getObjectByName('upperR');
+ const cape=scene.getObjectByName('Crimson mourning mantle');
+ const attr=cape.geometry.attributes.position;
+ body.update(0,0,false);
+ const neutral=attr.array.slice();
+ sleeve.position.set(-.043,.023,.014);
+ body.update(0,0,false);
+ const changed=attr.array.some((n,i)=>Math.abs(n-neutral[i])>.009);
+ assert(changed,'the cape must react to the actual elbow pose');
+ assert.deepEqual(sleeve.position.toArray(),[-.043,.023,.014]);
+ sleeve.position.set(0,0,0);
+ body.update(0,0,false);
+ assert(attr.array.every((n,i)=>Math.abs(n-neutral[i])<1e-6));
+});

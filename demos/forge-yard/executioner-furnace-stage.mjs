@@ -1,3 +1,4 @@
+import {addExecutionerFoundryRoof} from './executioner-foundry-roof.mjs';
 import {addExecutionerMeltBay} from './executioner-melt-bay.mjs';
 // Opt-in encounter lighting and dressing. No authored collision changes.
 import * as T from 'three';
@@ -39,6 +40,7 @@ function weatherYardFixtures(root,noise){
  root.traverse(o=>{
   if(!o.isInstancedMesh||!o.material?.isMeshStandardMaterial)return;
   const original=o.material, key=original.color.getHex(), finish=palette.get(key);
+  if(o.geometry.type==='CylinderGeometry'&&[0x255359,0x1e3f46,0x855237,0x734231].includes(key))o.castShadow=true;
   if(!finish)return;
   if(materials.has(original)){o.material=materials.get(original);return;}
   const mat=original.clone();
@@ -87,7 +89,8 @@ export function createExecutionerFurnaceStage(scene){
    varying vec3 vFurnaceWorld;
    uniform sampler2D forgeFloorNoise;
    float fn(vec2 p){return texture2D(forgeFloorNoise,p*.03125).r;}
-  `+shader.fragmentShader.replace('#include <roughnessmap_fragment>',`#include <roughnessmap_fragment>
+  `+shader.fragmentShader.replace('#include <shadowmap_pars_fragment>',
+   '#include <shadowmap_pars_fragment>\n#include <shadowmask_pars_fragment>').replace('#include <roughnessmap_fragment>',`#include <roughnessmap_fragment>
    vec2 p=vFurnaceWorld.xz;
    vec2 s=p+vec2(.11,-.14)*fn(p*1.33)+.06*fn(p*4.8);
    float cloud=fn(p*1.12), pile=fn(p*15.);
@@ -97,17 +100,25 @@ export function createExecutionerFurnaceStage(scene){
    float stone=smoothstep(.66,.92,pile*.71+cloud*.29);
    float poured=smoothstep(.47,.79,.54*cloud+.46*fn(p*.66+16.8));
    float puddle=.39*smoothstep(.68,.91,.84*fn(p*.73+22.4)+.16*fn(p*6.));
-   vec2 b=vec2(.895*s.x-.446*s.y,.446*s.x+.895*s.y);
+   // Project the west clerestory grid down its actual light direction.
+   // This gives the wall openings and their floor highlights the same grid,
+   // across the route rather than a percentage-stretched screen vignette.
+   float fromWall=s.x+9.62;
+   float glassY=fromWall*.397,glassZ=s.y-fromWall*.326;
+   float paneRun=mod(glassZ+1.403,3.6)-1.8;
+   float paneLead=1.-smoothstep(1.246,1.35,abs(paneRun));
+   float paneHigh=smoothstep(2.875,2.98,glassY)*(1.-smoothstep(4.50,4.61,glassY));
+   float boundaries=(1.-smoothstep(.024,.087,abs(paneRun+.65)))+
+    (1.-smoothstep(.024,.087,abs(paneRun)))+(1.-smoothstep(.024,.087,abs(paneRun-.65)));
+   float centreBar=1.-smoothstep(.024,.085,abs(glassY-3.75));
    float mills=(1.-smoothstep(.008,.043,abs(fract((p.x+.13*p.y)*.23)-.5)))*
                 smoothstep(.38,.81,fn(vec2(p.x*2.,p.y*8.3)));
    diffuseColor.rgb*=.64+.27*cloud+.20*abrasion+.24*grit-.29*mills;
    diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.143,.137,.121),stone*.21);
    diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.094,.105,.102),puddle*.65);
    roughnessFactor=clamp(.77+.11*poured+.05*stone-.31*puddle-.09*mills,.27,.93);
-   float pane=(1.-smoothstep(.39,.47,abs(fract((b.x+.32)/3.12)-.5)))*
-              (1.-smoothstep(.36,.46,abs(fract((b.y+.1)/2.28)-.5)));
-   pane*=smoothstep(-7.4,-4.9,b.y)*(1.-smoothstep(-.96,.46,b.y))*
-         smoothstep(-5.2,-3.7,b.x)*(1.-smoothstep(1.9,3.9,b.x));
+   float pane=paneLead*paneHigh*(1.-.67*clamp(boundaries,0.,1.))*(1.-.74*centreBar);
+   pane*=smoothstep(-8.35,-7.96,glassZ)*(1.-smoothstep(1.61,1.95,glassZ));
    float grainSlope=.0013*pile+.00061*abrasion-.0031*mills+.0014*grit;
   `).replace('#include <normal_fragment_maps>',`#include <normal_fragment_maps>
    vec3 px=dFdx(-vViewPosition),py=dFdy(-vViewPosition);
@@ -116,11 +127,11 @@ export function createExecutionerFurnaceStage(scene){
    vec3 shallow=sign(handed)*(dFdx(grainSlope)*sx+dFdy(grainSlope)*sy)/max(1e-9,abs(handed));
    normal=normalize(normal-shallow*min(.56,.30/max(.00001,length(shallow))));
   `).replace('#include <opaque_fragment>',`
-   outgoingLight+=vec3(.51,.53,.53)*pane*(.045+.16*puddle+.032*grit+.060*abrasion);
+   outgoingLight+=vec3(.73,.75,.72)*pane*(.088+.132*puddle+.023*grit+.051*abrasion)*getShadowMask();
    #include <opaque_fragment>
   `);
  };
- mat.customProgramCacheKey=()=> 'executioner-forge-floor-v2';
+ mat.customProgramCacheKey=()=> 'executioner-forge-floor-v4';
  floor.material=mat;
  const frameMat=new T.MeshStandardMaterial({color:0x2e3335,metalness:.54,roughness:.55});
  const glass=new T.MeshStandardMaterial({color:0x657b86,metalness:.08,roughness:.67,emissive:0x91bbd2,
@@ -154,6 +165,7 @@ export function createExecutionerFurnaceStage(scene){
  }
  stage.add(frames);
  addExecutionerMeltBay(stage);
+ addExecutionerFoundryRoof(stage);
  // A little suspended forge dust, feathered along the actual direction
  // from the high windows. Keep it behind the playable fight and far
  // dimmer than the mask; no bright full-screen fog or gameplay cues.
@@ -175,17 +187,17 @@ export function createExecutionerFurnaceStage(scene){
    }`
  });
  const pos=[],uv=[],indices=[];
- for(const [x,z,wx] of [[-6.15,-9.39,.85],[-2.60,-9.40,.91],[1.05,-9.44,.82]]){
-  const index=pos.length/3;
-  // Cross the strips so the fade stays readable when the camera orbits.
+ for(const z of [-6.8,-3.2,.4]){
+  // Two crossed ribbons in the actual light direction, softly feathered
+  // and visually tied to the projected window grid below.
+  const x=-9.54, wx=.86;
   for(const sign of [-1,1]){
    const i=pos.length/3;
-   pos.push(x-wx,4.08-sign*.21,z,x+wx,4.08+sign*.21,z,
-    x+3.22-wx*1.6,.045,-3.29-sign*.37,x+3.22+wx*1.6,.045,-3.29+sign*.37);
+   pos.push(x,3.75-sign*.20,z-wx,x,3.75+sign*.20,z+wx,
+    -.21,.046,z+3.07-wx*1.31-sign*.37,-.21,.046,z+3.07+wx*1.31+sign*.37);
    uv.push(0,0,1,0,0,1,1,1);
    indices.push(i,i+1,i+2,i+2,i+1,i+3);
   }
-  if(pos.length/3!==index+8)throw Error('Incomplete foundry beam');
  }
  const volumes=new T.BufferGeometry();
  volumes.setAttribute('position',new T.Float32BufferAttribute(pos,3));volumes.setAttribute('uv',new T.Float32BufferAttribute(uv,2));volumes.setIndex(indices);
