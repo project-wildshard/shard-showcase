@@ -479,14 +479,27 @@ function formFace(p,s,f,hair,hue,preset,facialHair,eyes){
   }
   referenceGeo.getAttribute('position').needsUpdate=true;normals.needsUpdate=true;
  };
- const globe=new T.MeshPhysicalMaterial({color:0xffffff,roughness:.35,clearcoat:.69,
-  clearcoatRoughness:.21,ior:1.37,specularIntensity:.72,metalness:0});
+ const makeCornea=()=>{
+  return new T.MeshPhysicalMaterial({color:0xffffff,roughness:.35,clearcoat:.69,
+    clearcoatRoughness:.21,ior:1.37,specularIntensity:.72,metalness:0});
+ };
  const irisColor=shade(EYE_TONES[eyes]??({Square:0x795638,Heart:0x647980,Fine:0x756b44,Long:0x70817a})[preset]??0x56624a,1);
- const gaze={value:new T.Vector2(.056,.023)};
- p.userData.gaze=gaze.value;
- globe.customProgramCacheKey=()=>'foundry-single-cornea-v4';
- globe.onBeforeCompile=shader=>{
-  shader.uniforms.irisTone={value:irisColor};shader.uniforms.ocularGaze=gaze;
+ const gaze=new T.Vector2(.056,.023),leftGaze=new T.Vector2(),rightGaze=new T.Vector2();
+ p.userData.gaze=gaze;
+ p.userData.focusBothEyes=(distance)=>{
+  // Each iris aims at the same point in space while still following the
+  // shared glance. The normalized offset is small enough to avoid a
+  // painted cross-eye on the near-facing iris.
+  const focus=T.MathUtils.clamp(.047/distance,.014,.064);
+  leftGaze.set(gaze.x+focus,gaze.y+.002);
+  rightGaze.set(gaze.x-focus,gaze.y-.002);
+ };
+ p.userData.focusBothEyes(2.2);
+ const litCornea=(localGaze)=>{
+  const globe=makeCornea();
+  globe.customProgramCacheKey=()=>'foundry-binocular-cornea-v5';
+  globe.onBeforeCompile=shader=>{
+   shader.uniforms.irisTone={value:irisColor};shader.uniforms.ocularGaze={value:localGaze};
   shader.vertexShader='varying vec3 ocularRest;\n'+shader.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\nocularRest=position;');
   shader.fragmentShader='varying vec3 ocularRest; uniform vec3 irisTone; uniform vec2 ocularGaze;\n'+shader.fragmentShader.replace('#include <color_fragment>',`#include <color_fragment>
    vec2 lens=(ocularRest.xy-ocularGaze)*vec2(1.09,1.);
@@ -513,12 +526,15 @@ function formFace(p,s,f,hair,hue,preset,facialHair,eyes){
    float iris=1.-smoothstep(.391-w,.421+w,radius);
    diffuseColor.rgb=mix(sclera,stroma*(1.-.19*horizon),iris*step(0.,ocularRest.z));
   `);
+  };
+  return globe;
  };
  const sample=new T.Mesh(referenceGeo,B),ray=new T.Raycaster(),rayDirection=new T.Vector3(0,0,-1);
  const surfaceZ=(x,y)=>{ray.set(new T.Vector3(x,y,.26),rayDirection);return ray.intersectObject(sample,false)[0]?.point.z??.066;};
  for(const side of [-1,1]){
   const x=side*.0308*(1+.10*(w-.079)/.079),y=.01126*(1+.10*(k-1)),z=.05845;
-  const eye=ball(p,globe,x,y,z,.01382,.01160,.01349);
+  const eye=ball(p,litCornea(side<0?leftGaze:rightGaze),x,y,z,.01382,.01160,.01349);
+  eye.name=side<0?'left-cornea':'right-cornea';
   eye.castShadow=false;eye.receiveShadow=false;
   // Project hair centers and both edges to this precise head, rather
   // than laying a black arc on top. Hair turns from vertical at the
@@ -1639,8 +1655,9 @@ export function buildAvatar(options,catalog,classes){
   if(follow){
    const glance=Math.sin((phase+.74)*.12);
    const quick=.069*Math.tanh(3.8*Math.sin(.53*phase+.40));
-   follow.set(walk?.050-.086*a:.047+.125*glance+quick,
-    walk?.018+.038*Math.sin(2*phase):.024+.062*Math.sin(.21*phase+.6));
+   follow.set(walk?.031-.069*a:.027+.128*glance+quick,
+    walk?.014+.035*Math.sin(2*phase):.016+.052*Math.sin(.21*phase+.6));
+   head.userData.focusBothEyes?.(walk?3.4:1.45+.55*Math.sin(phase*.18)**2);
   }
 
   legs.forEach((l,i)=>{
