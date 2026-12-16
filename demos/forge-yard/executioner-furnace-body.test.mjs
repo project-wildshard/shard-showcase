@@ -27,6 +27,40 @@ test('procedural body replaces the visible asset and follows the bind joints',()
  assert(shutter.quaternion.angleTo(closed)<1e-6);assert(hot.material.emissiveIntensity<.02);assert.equal(mantle.morphTargetInfluences[0],0);
 });
 
+test('clinker trap deploys three distinct leaves and closes fully on defeat',()=>{
+ const scene=new T.Group();
+ for(const label of ['head','neck','chest','pelvis','apron','upperL','foreL','handL','thighL','shinL','footL','upperR','foreR','handR','thighR','shinR','footR']){
+  const n=new T.Group();n.name=label;scene.add(n);
+ }
+ const body=buildFurnaceExecutioner(scene);
+ const leaves=[0,1,2].map(i=>scene.getObjectByName('Furnace louver '+i));
+ const bind=leaves.map(leaf=>leaf.quaternion.clone());
+ const span=()=>leaves.map((leaf,i)=>leaf.quaternion.angleTo(bind[i]));
+ body.update(.42,.2,false,0,.66);
+ const early=span();
+ assert(early[0]>.55&&early[2]<.14,'crest leads the smaller, slower lower leaf');
+ body.update(1,.75,false,0,1.12);
+ const deployed=span();
+ assert(deployed[0]>1.2&&deployed[1]>.9&&deployed[2]>.6);
+ assert(deployed[0]-deployed[2]>.59,'silhouette fans out, not a shared flap');
+ body.update(1,.75,true,0,1.12);
+ assert(span().every(n=>n<1e-6),'defeat closes every leaf on the same frame');
+});
+
+test('the draped hood frames the brow without masking the central face',()=>{
+ const scene=new T.Group();
+ for(const label of ['head','neck','chest','pelvis','apron','upperL','foreL','handL','thighL','shinL','footL','upperR','foreR','handR','thighR','shinR','footR']){
+  const n=new T.Group();n.name=label;scene.add(n);
+ }
+ buildFurnaceExecutioner(scene);
+ scene.updateWorldMatrix(true,true);
+ const only=[scene.getObjectByName('Scorched ivory forehead'),scene.getObjectByName('Continuous rolled face of the cowl'),scene.getObjectByName('Tailored swept furnace hood')];
+ const first=(x,y)=>new T.Raycaster(new T.Vector3(x,y,.6),new T.Vector3(0,0,-1)).intersectObjects(only)[0]?.object;
+ assert.equal(first(0,1.865)?.name,'Scorched ivory forehead');
+ assert.equal(first(.12,1.852)?.name,'Continuous rolled face of the cowl');
+ assert.equal(first(-.12,1.852)?.name,'Continuous rolled face of the cowl');
+});
+
 test('the loose cape meets the floor without sinking or shifting the combat rig',()=>{
  const scene=new T.Group();
  for(const label of ['head','neck','chest','pelvis','apron','upperL','foreL','handL','thighL','shinL','footL','upperR','foreR','handR','thighR','shinR','footR']){

@@ -76,6 +76,26 @@ export function buildFurnaceExecutioner(scene){
  }));
  const fire=new T.MeshStandardMaterial({color:0x28110a,emissive:0xff6325,emissiveIntensity:.08,roughness:.77});
  const ember=new T.MeshStandardMaterial({color:0x5b1c0e,emissive:0xffae64,emissiveIntensity:.05,roughness:.69});
+ // Oxide breaks up the area light inside the leaves. It must read as
+ // heated blackened steel, not three flat orange polygons.
+ for(const mat of [fire,ember]){
+  mat.customProgramCacheKey=()=> 'executioner-clinker-incandescence';
+  mat.onBeforeCompile=shader=>{
+   shader.vertexShader='attribute float forgeWear; varying vec3 vClinkerRest; varying float vClinkerEdge;\n'+
+    shader.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\nvClinkerRest=position; vClinkerEdge=forgeWear;');
+   shader.fragmentShader='varying vec3 vClinkerRest; varying float vClinkerEdge;\n'+
+    shader.fragmentShader.replace('#include <emissivemap_fragment>',`#include <emissivemap_fragment>
+     vec3 p=vClinkerRest;
+     float slab=sin(78.*p.y+33.*p.z+2.1*sin(32.*p.z-16.*p.x));
+     float pits=.5+.5*sin(82.*p.z+39.*p.x+2.8*sin(91.*p.y-21.*p.z));
+     float flow=smoothstep(-.53,.48,.71*slab+.68*pits-.4);
+     float flake=smoothstep(.54,.93,pits) * (.5+.5*sin(160.*p.x+77.*p.z-30.*p.y));
+     float edge=1.-clamp(vClinkerEdge,0.,1.);
+     float heat=(.13+.66*flow+.21*flake)*mix(.38,1.,edge);
+     totalEmissiveRadiance*=vec3(heat,heat*(.44+.56*flow),heat*(.30+.70*flow));
+    `);
+  };
+ }
  const groups=new Map(), shutters=[],grips=[];
  let coveredSleeve=null;
  // Render-only pivots leave the original mixer, contacts and gameplay
@@ -168,21 +188,29 @@ export function buildFurnaceExecutioner(scene){
    -.033-.038*v*v+(d+folds*.68)*Math.cos(a)+.037*front*clothEase];
  };
  surf('Tailored swept furnace hood','head','throat',shroud,43,26);
- for(const u of [0,1]){
-  tube('Reinforced hood edge','head','belt',Array.from({length:22},(_,j)=>shroud(u,j/21)),.006);
-  // Cloth intentionally sweeps past the sides of the grill.
-  const bias=u<.5?-1:1;
-  surf('Hood temple return','head','throat',(u,v)=>{
-   const [x,y,z]=shroud(bias<0?0:1,v);
-   return [x-bias*u*.041*(1-.58*v),y+.012*u,z+.011*u];
-  },8,22);
- }
+ // A separate turned facing brings the front of the cowl up and over
+ // the enamel. Its round opening hugs the mask; the rest hangs at the jaw.
+ const cowlFacing=(u,v)=>{
+  const a=(2*u-1)*2.04,k=Math.abs(a),c=Math.cos(a),t=Math.sin(a);
+  const flap=Math.max(0,k-.96), lobe=.011*Math.sin(6.2*a-3.7*v)*v;
+  const x=t*(.103+.056*v+.016*flap)+lobe-.008*v;
+  const y=1.764+(.178+.021*v)*c-.040*flap+.012*Math.sin(a)*v;
+  const z=.150+.034*Math.max(0,c)-(.130+.027*flap)*v-.017*flap+
+    (.014*Math.sin(4.2*a+1.7*v)+.008*Math.sin(9*a))*Math.sin(Math.PI*v);
+  return [x,y,z];
+ };
+ surf('Continuous rolled face of the cowl','head','throat',cowlFacing,47,13);
+ surf('Inturned face opening','head','soot',(u,v)=>{
+  const [x,y,z]=cowlFacing(u,0);return [x*.96,y-.009*v,z-.027*v];
+ },45,5);
+ // The finished edge is dyed cloth, not a bright metallic outline.
+ tube('Roll in the hood opening','head','throat',Array.from({length:36},(_,j)=>cowlFacing(j/35,.025)),.006);
  for(const u of [.32,.53,.70])tube('Long thread seam following the cowl fold','head','casing',Array.from({length:13},(_,j)=>shroud(u+.035*Math.sin(j/6),.14+.74*j/12)),.0026);
  const crown=(u,v)=>{
   const q=2*u-1,k=Math.abs(q);
   const dome=Math.sqrt(Math.max(0,1-q*q));
   const worn=.003*Math.cos(13*q+.8*v)*Math.sin(Math.PI*v);
-  return [q*(.107-.027*v),1.808+.110*v-.032*q*q-.011*q,
+  return [q*(.101-.028*v),1.802+.112*v-.026*q*q-.012*q,
    .137+.055*dome-.041*v*v+worn];
  };
  surf('Scorched ivory forehead','head','ivory',crown,24,16);
@@ -484,53 +512,57 @@ export function buildFurnaceExecutioner(scene){
   limb('Lasted iron toe with low flat sole','foot','throat',[[.014,.207,.062,.077,.144],[.047,.206,.074,.082,.147],[.089,.206,.065,.079,.137],[.142,.204,.007,.063,.069]]);
   limb('Raised toe shell','foot','iron',[[.036,.206,.076,.080,.141],[.067,.206,.077,.079,.147],[.099,.205,.062,.071,.116]],-.99,.99);
  }
- // A lowered, sculpted steel shoulder in the target's silhouette;
- // behind each overlapping rib is a dark recess carrying a real hot face.
+ // The foundry's clinker trap: a closed, swept pauldron that peels into
+ // three leaves. Set the silhouettes with the leaves themselves, not glow.
  const shell=(u,v)=>{
-  const a=-1.52+3.04*u,c=Math.cos(a),t=Math.sin(a);
-  const dome=Math.sqrt(Math.max(.024,1-Math.pow(.989*v,2.1)));
-  const rise=.012*Math.sin(a*2.3+.9)*Math.sin(Math.PI*v);
-  const x=.278+.229*dome*c-.030*v;
-  const y=1.420+.361*v+.023*c+rise;
-  return [x,y,-.017+.189*dome*t-.026*v*v];
+  const a=-1.57+3.14*u,c=Math.cos(a),t=Math.sin(a);
+  const dome=Math.sqrt(Math.max(.015,1-Math.pow(.992*v,1.67)));
+  const crease=Math.max(0,1-Math.abs(u-.64)*4.8);
+  const heel=.055*t*Math.sin(Math.PI*v);
+  return [.251+.174*dome*c-.026*v+.023*crease*Math.sin(Math.PI*v),
+   1.423+.354*v+.020*c+heel,
+   -.060+.165*dome*t-.033*v*v];
  };
  surf('Domed iron shoulder hood','upperL','casing',shell,30,16);
  for(const v of [0,1])surf('Hemmed shoulder closure','upperL','iron',(u,t)=>{
-  const [x,y,z]=shell(u,v);return [T.MathUtils.lerp(x,.252,t),y-(v>.5?1:-1)*.034*t,T.MathUtils.lerp(z,-.025,t*.92)];
+  const [x,y,z]=shell(u,v);return [T.MathUtils.lerp(x,.241,t),y-(v>.5?1:-1)*.026*t,T.MathUtils.lerp(z,-.049,t*.92)];
  },24,5);
- for(const u of [0,1])tube('Rolled shoulder return','upperL','edge',Array.from({length:9},(_,j)=>shell(u,j/8)),.008);
+ for(const u of [0,1])tube('Rolled shoulder return','upperL','edge',Array.from({length:9},(_,j)=>shell(u,j/8)),.006);
  for(let i=0;i<3;i++){
-  const x=.302+i*.026,y=1.613-i*.066,z=.004;
-  const hinge=new T.Group();hinge.position.set(x-.041,y+.005,z-.008);hinge.userData.p=hinge.position.toArray();
+  const x=.300+i*.017,y=1.655-i*.083,z=.021;
+  const hinge=new T.Group();
+  hinge.position.set(x-.041,y-.009,z-.056);hinge.userData.p=hinge.position.toArray();
   const name='Furnace louver '+i;hinge.name=name;bind('upperL',hinge,name);const q=hinge.quaternion.clone();
   const line=(u,v)=>{
-   const a=-1.26+2.52*u,c=Math.cos(a),t=Math.sin(a);
-   const lip=.009*Math.sin(Math.PI*v)*Math.pow(Math.max(0,c),.52);
-   return [x+(.158+.024*v-.014*i)*c-.018*v+lip,
-    y-.077*v-.039*Math.abs(t)**1.6+.017*c,
-    z+(.154-.008*i+.012*v)*t];
+   const a=-1.36+2.65*u,c=Math.cos(a),t=Math.sin(a);
+   const keel=Math.max(0,1-Math.abs(u-.71)*5.1);
+   const sweep=Math.pow(v,.78),tail=Math.max(0,(u-.65)/.35);
+   return [x+(.150+.035*sweep-.014*i)*c+.023*keel*sweep+.012*tail,
+    y-.082*v-.038*Math.abs(t)**1.6+.025*c-.061*keel*v+.042*tail*v,
+    z+(.143-.008*i+.027*v)*t+.043*keel*v+.013*tail];
   };
   surf('Black sunken gasket','upperL','soot',(u,v)=>{
    const [px,py,pz]=line(u,v);
-   return [px-.015,py-.037,pz];
-  },22,6);
+   return [px-.030,py-.039,pz-.017];
+  },28,8);
   surf('Recessed live furnace slit','upperL',i===1?'ember':'fire',(u,v)=>{
-   const [px,py,pz]=line(.1+.80*u,v);
-   return [px-.017,py-.037,pz];
-  },22,4);
-  surf('Overlapping rolled iron shutter','upperL','iron',line,29,11,name);
+   const [px,py,pz]=line(.15+.76*u,.21+.67*v);
+   return [px-.027,py-.039,pz-.015];
+  },24,5);
+  surf('Overlapping rolled iron shutter','upperL','iron',line,38,13,name);
   surf('Turned underside of shoulder seam','upperL','casing',(u,v)=>{
    const [px,py,pz]=line(u,1);
-   return [px-.010*v,py+.016*v,pz-.004*v];
-  },29,4,name);
-  tube('Burnished shutter cut','upperL','edge',Array.from({length:14},(_,j)=>line(j/13,1)),.0061,name);
-  shutters.push({hinge,q,sign:1-i*.11});
+   return [px-.012*v,py+.019*v,pz-.008*v];
+  },33,5,name);
+  tube('Burnished shutter cut','upperL','edge',Array.from({length:17},(_,j)=>line(j/16,1)),.0056,name);
+  const axis=new T.Vector3(-.13+i*.075,-.38+i*.25,1).normalize();
+  shutters.push({hinge,q,axis,index:i,reach:[1.26,.94,.63][i]});
  }
  tube('Rear copper return','upperL','brass',[[.222,1.571,-.088],[.253,1.648,-.162],[.337,1.633,-.176],[.408,1.537,-.147]],.014);
  const spill=new T.PointLight(0xff793a,0,1.23,2);
  spill.position.set(.503,1.61,.115);
  bind('upperL',spill);
- const hingeAxis=new T.Vector3(.15,.06,1).normalize(), rot=new T.Quaternion();
+ const rot=new T.Quaternion();
  // Hot scale from the real relief valves, not a projectile or a screen
  // overlay. Its age follows the attack timer, so reset cannot leave ghosts.
  const sparks=new T.BufferGeometry(), count=24, sparkPositions=new Float32Array(count*3), sparkAges=new Float32Array(count);
@@ -588,7 +620,10 @@ export function buildFurnaceExecutioner(scene){
    for(const o of mantleParts)o.morphTargetInfluences[0]=settled?0:Math.min(1,.74*open+.33*float);
    if(settled){clearSleeve(false);settleCloth(true);}
    else{settleCloth(false);clearSleeve(true);}
-   for(const {hinge,q,sign} of shutters)hinge.quaternion.copy(q).multiply(rot.setFromAxisAngle(hingeAxis,-sign*open*.94));
+   for(const {hinge,q,axis,index,reach} of shutters){
+    const unfold=settled?0:Math.pow(Math.max(0,Math.min(1,open)),.82+index*.52);
+    hinge.quaternion.copy(q).multiply(rot.setFromAxisAngle(axis,-reach*unfold));
+   }
    fire.emissiveIntensity=settled?.015:.075+1.09*heat;
    ember.emissiveIntensity=settled?.01:.03+1.72*heat;
    spill.intensity=settled?0:heat*1.35;
