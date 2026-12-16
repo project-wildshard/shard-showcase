@@ -114,6 +114,7 @@ def finish(collection,bindings,anchors,style,output):
             advance=0.
             tilt=0.
             head=0.
+            head_yaw=0.
             torsion=0.
             apron_clearance=0.
             left,right=anchors['handL'].copy(),anchors['handR'].copy()
@@ -172,6 +173,15 @@ def finish(collection,bindings,anchors,style,output):
                 feet['L'].z+=max(0,math.sin(2*math.pi*t))*.075
                 feet['R'].z+=max(0,-math.sin(2*math.pi*t))*.075
                 left=rturn@left;right=rturn@right
+                if style.get('lead_step_turn',False):
+                    # Spot the flanking player with the visor, then let the
+                    # heavy steel shoulder lag the planted, unmodified step.
+                    look=seq(t,[(0,0),(.13,.49),(.31,1),(.53,.80),(.83,.23),(1,0)])
+                    lag=seq(t,[(0,0),(.14,.22),(.35,.89),(.57,1),(.84,.27),(1,0)])
+                    torsion=-12*sign*lag
+                    head_yaw=sign*(25*look+10*lag)
+                    head=-5*look
+                    tilt=4*lag
             else:
                 lowered=.04+.008*math.sin(phase)
                 sway=.009*math.sin(phase)
@@ -293,6 +303,8 @@ def finish(collection,bindings,anchors,style,output):
                 if torsion:
                     pose['chest'].rotation_quaternion=pose['chest'].rotation_quaternion@Quaternion(native['chest']@Vector((0,0,1)),math.radians(torsion))
                 rotate('head',(1,0,0),head)
+                if head_yaw:
+                    pose['head'].rotation_quaternion=pose['head'].rotation_quaternion@Quaternion(native['head']@Vector((0,0,1)),math.radians(head_yaw))
                 rotate('apron',(1,0,0),-3*math.sin(phase)-advance*24.-apron_clearance)
                 update()
                 for sd,q in feet.items():

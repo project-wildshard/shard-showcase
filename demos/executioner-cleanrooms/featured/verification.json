@@ -10,16 +10,19 @@
     "Executioner Step Turn L",
     "Executioner Step Turn R"
   ],
-  "reworkedClips": [],
-  "unchangedAnimationChannels": 432,
+  "reworkedClips": [
+    "Executioner Step Turn L",
+    "Executioner Step Turn R"
+  ],
+  "unchangedAnimationChannels": 324,
   "mantleMorphs": 39,
   "meshGeometryParity": true,
   "embeddedTextureParity": true,
   "materialOnly": false,
   "bakedPbrMaterials": 4,
-  "bytes": 5898464,
-  "comparisonParent": "11d0004a8af0262deb5d167c211752aa524ee112",
-  "generatedModelSha256": "adb5a0e57da55efb4a707641e37f7030e22ab96b62108080e0a2cbcd96ad38a8",
+  "bytes": 5899952,
+  "comparisonParent": "0a5f3c905bd62be598bc6c7dc83906ab29352968",
+  "generatedModelSha256": "26d9e0b3eb96b187066b7e45945534f118561928d7fb7239f66d72b36c2cdce2",
   "groundContact": {
     "samples": 37,
     "yMin": 0.003820629446506907,
@@ -32,6 +35,49 @@
       "Tucked_rolled_wool_hem",
       "Russet_mantle_|_wrapped_weighted_diagonal_cape"
     ]
+  },
+  "authoredLead": {
+    "phases": [
+      0.13,
+      0.31,
+      0.53,
+      0.81,
+      0.99
+    ],
+    "headLeadRelativeToHipsDeg": {
+      "before": {
+        "Executioner Step Turn L": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "Executioner Step Turn R": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "after": {
+        "Executioner Step Turn L": [
+          -11.94,
+          -23.13,
+          -18.07,
+          -5.5,
+          -0.19
+        ],
+        "Executioner Step Turn R": [
+          11.94,
+          23.13,
+          18.07,
+          5.5,
+          0.19
+        ]
+      }
+    }
   },
   "nativeForgeYard": [
     {
@@ -52,8 +98,8 @@
       "defeatHeadM": 0.32351,
       "resetEnemyHp": 57,
       "resetHeroHp": 120,
-      "mantleAtStalk": 0.4482,
-      "mantleAtBellows": 0.9642,
+      "mantleAtStalk": 0.4483,
+      "mantleAtBellows": 0.9241,
       "mantleOnFloor": 0
     }
   ],
@@ -96,72 +142,6 @@
     "mantleAfterTurn": 0.5667,
     "errors": []
   },
-  "capsuleProxy": {
-    "neutral": {
-      "Executioner Closed Guard": {
-        "n": 18,
-        "max": 3,
-        "mean": 3
-      },
-      "Executioner Stalk": {
-        "n": 18,
-        "max": 3,
-        "mean": 3
-      },
-      "Executioner Planted Strike and Return": {
-        "n": 18,
-        "max": 43,
-        "mean": 9.9
-      },
-      "Executioner Bellows Break": {
-        "n": 18,
-        "max": 49,
-        "mean": 15.7
-      },
-      "Executioner Step Turn L": {
-        "n": 18,
-        "max": 3,
-        "mean": 3
-      },
-      "Executioner Step Turn R": {
-        "n": 18,
-        "max": 3,
-        "mean": 3
-      }
-    },
-    "lifted": {
-      "Executioner Closed Guard": {
-        "n": 18,
-        "max": 3,
-        "mean": 3
-      },
-      "Executioner Stalk": {
-        "n": 18,
-        "max": 3,
-        "mean": 3
-      },
-      "Executioner Planted Strike and Return": {
-        "n": 18,
-        "max": 43,
-        "mean": 9.9
-      },
-      "Executioner Bellows Break": {
-        "n": 18,
-        "max": 49,
-        "mean": 15.8
-      },
-      "Executioner Step Turn L": {
-        "n": 18,
-        "max": 3,
-        "mean": 3
-      },
-      "Executioner Step Turn R": {
-        "n": 18,
-        "max": 3,
-        "mean": 3
-      }
-    }
-  },
   "unitTests": 16,
-  "scope": "The pinned shoulder and all 39 garment pieces share one authored trailing morph. Three applies it on pursuit, the turn and Bellows, then settles it; defeat uses the unchanged grounded neutral pose. Neutral positions/topology, the original rig/actions, and all baked maps are unchanged. Within a 0.00012 tolerance the exporter recalculates only the neutral cape normals. Completed keyboard desktop, keyboard flank and emulated portrait touch. No physical-phone claim."
+  "scope": "The visor looks into the turn before the armor catches up. The existing hip, foot and 90-degree body turn keyframes are identical; rest skeleton, cloth morphs, geometry and baked maps are identical. Both authored directions have the same mirrored lead. Native keyboard flank and both playable layouts passed; portrait is Chromium touch emulation, not a physical phone."
 }

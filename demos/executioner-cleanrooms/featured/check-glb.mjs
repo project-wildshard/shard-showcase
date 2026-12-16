@@ -122,7 +122,18 @@ if(options.includes('--mantle-motion-delta')){
   &&targets.length===1&&targets[0]==='MantleDrag'&&weights.length===1&&weights[0]===0
   &&parts.every(p=>p.length===1&&p[0].includes('POSITION'))));
 }
-const allowed=new Set(options.includes('--silhouette-delta')||options.includes('--defeat-only')||options.includes('--visor-mantle-delta')?['Executioner Defeat']:options.includes('--reaction-delta')?
+if(options.includes('--lead-turn-delta')){
+ assert(JSON.stringify(b.meshes)===JSON.stringify(a.meshes),'Only animation buffers may change');
+ assert.deepEqual(b.images,a.images);
+ assert.deepEqual(b.morphs,a.morphs);
+ for(const clip of a.clips.filter(x=>x.name.startsWith('Executioner Step Turn'))){
+  const preserves=([joint])=>!/^chest$|^head$|^(upper|fore|hand)[LR]$/.test(joint);
+  const changed=b.clips.find(x=>x.name===clip.name);
+  assert.deepEqual(changed.channels.filter(preserves),clip.channels.filter(preserves),
+   'Hips, feet, and the existing ninety degree turn must keep their keyframes');
+ }
+}
+const allowed=new Set(options.includes('--lead-turn-delta')?['Executioner Step Turn L','Executioner Step Turn R']:options.includes('--silhouette-delta')||options.includes('--defeat-only')||options.includes('--visor-mantle-delta')?['Executioner Defeat']:options.includes('--reaction-delta')?
  ['Executioner Defeat','Executioner Hit']:options.includes('--featured-all')?
  ['Executioner Bellows Break','Executioner Closed Guard','Executioner Defeat','Executioner Hit',
   'Executioner Planted Strike and Return','Executioner Stalk']:options.includes('--impact-delta')?
@@ -133,5 +144,5 @@ const changed=b.clips.filter((c,i)=>JSON.stringify(c)!==JSON.stringify(a.clips[i
 assert.deepEqual(changed,[...allowed],'Only approved action key buffers may change');
 assert.deepEqual(b.clips.map(c=>c.name),a.clips.map(c=>c.name));
 console.log(JSON.stringify({joints:b.joints.length,clips:b.clips.map(c=>c.name),reworkedClips:changed,
- unchangedAnimationChannels:(8-changed.length)*54,mantleMorphs:b.morphs.length,meshGeometryParity:options.includes('--mantle-motion-delta')||options.includes('--impact-delta')||options.includes('--surface-delta')||options.includes('--reaction-delta')||options.includes('--defeat-only'),
- embeddedTextureParity:options.includes('--mantle-motion-delta')||options.includes('--impact-delta')||options.includes('--reaction-delta')||options.includes('--silhouette-delta')||options.includes('--defeat-only')||options.includes('--visor-armour-delta')||options.includes('--visor-mantle-delta')||options.includes('--cuisse-delta'),materialOnly:options.includes('--surface-delta'),bakedPbrMaterials:b.textureMaterials,bytes:b.size},null,2));
+ unchangedAnimationChannels:(8-changed.length)*54,mantleMorphs:b.morphs.length,meshGeometryParity:options.includes('--lead-turn-delta')||options.includes('--mantle-motion-delta')||options.includes('--impact-delta')||options.includes('--surface-delta')||options.includes('--reaction-delta')||options.includes('--defeat-only'),
+ embeddedTextureParity:options.includes('--lead-turn-delta')||options.includes('--mantle-motion-delta')||options.includes('--impact-delta')||options.includes('--reaction-delta')||options.includes('--silhouette-delta')||options.includes('--defeat-only')||options.includes('--visor-armour-delta')||options.includes('--visor-mantle-delta')||options.includes('--cuisse-delta'),materialOnly:options.includes('--surface-delta'),bakedPbrMaterials:b.textureMaterials,bytes:b.size},null,2));
