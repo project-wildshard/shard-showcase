@@ -11,17 +11,17 @@
     "Executioner Step Turn R"
   ],
   "reworkedClips": [
-    "Executioner Defeat"
+    "Executioner Bellows Break"
   ],
   "unchangedAnimationChannels": 378,
   "mantleMorphs": 39,
-  "meshGeometryParity": false,
+  "meshGeometryParity": true,
   "embeddedTextureParity": true,
   "materialOnly": false,
   "bakedPbrMaterials": 4,
   "bytes": 5897440,
-  "comparisonParent": "a0d31c83cef3f54932b8a2e8a45e79c6d1bcdef6",
-  "generatedModelSha256": "e85bbbeab4a8d4bb6688244e8b7bbd7a0c3905d8111def8d758f2e6e80ce9f32",
+  "comparisonParent": "b6e954c25495f60dcf119e516e555e4ff5d57c7b",
+  "generatedModelSha256": "a26f1c17eb65f1b3484b97556402a024da016bae5962a8a9cbf167d145e36c97",
   "groundContact": {
     "samples": 37,
     "yMin": 0.0038944241221478895,
@@ -34,6 +34,164 @@
       "Russet_mantle_|_wrapped_weighted_diagonal_cape"
     ]
   },
+  "wristTravel": {
+    "before": [
+      {
+        "t": 0.45,
+        "left": [
+          0.366848678296319,
+          1.4641757725766067,
+          0.20126502925009318
+        ],
+        "right": [
+          -0.30851931756932605,
+          1.4453945798715362,
+          0.16456671337543233
+        ],
+        "head": [
+          0.03258852935082533,
+          1.5685637417873959,
+          0.05872791134608233
+        ],
+        "yDifference": 0.018781192705070504
+      },
+      {
+        "t": 0.85,
+        "left": [
+          0.4613651969886192,
+          1.6195954517834081,
+          0.10818598708291965
+        ],
+        "right": [
+          -0.41842605065603167,
+          1.6602828510442398,
+          0.12184929477574016
+        ],
+        "head": [
+          0.05177694510031132,
+          1.5321704821179725,
+          -0.020666938045219903
+        ],
+        "yDifference": -0.04068739926083165
+      },
+      {
+        "t": 1.04,
+        "left": [
+          0.49063496607330936,
+          1.6676937273961912,
+          0.07937908486256678
+        ],
+        "right": [
+          -0.44793042314221027,
+          1.7193839615559665,
+          0.10565520985818079
+        ],
+        "head": [
+          0.05771618549675355,
+          1.5191839295301837,
+          -0.04519057033654579
+        ],
+        "yDifference": -0.05169023415977536
+      },
+      {
+        "t": 1.3,
+        "left": [
+          0.3018651759761878,
+          0.7614785206255642,
+          0.47795556578186804
+        ],
+        "right": [
+          -0.24363418040386364,
+          0.7308236442789307,
+          0.5324132641509047
+        ],
+        "head": [
+          0.00034667240286633444,
+          1.320344982969222,
+          0.4122145749139963
+        ],
+        "yDifference": 0.030654876346633553
+      }
+    ],
+    "after": [
+      {
+        "t": 0.45,
+        "left": [
+          0.35268269284439474,
+          1.4876806916182315,
+          0.2154161547294442
+        ],
+        "right": [
+          -0.2881206884630573,
+          1.237129986802186,
+          0.16735381268404578
+        ],
+        "head": [
+          0.03258852935082533,
+          1.5685637417873959,
+          0.05872791134608233
+        ],
+        "yDifference": 0.25055070481604536
+      },
+      {
+        "t": 0.85,
+        "left": [
+          0.4445242915875953,
+          1.709451333972242,
+          0.12325943125161345
+        ],
+        "right": [
+          -0.38742248033356974,
+          1.1666924643936882,
+          0.12043500346181207
+        ],
+        "head": [
+          0.05177694510031132,
+          1.5321704821179725,
+          -0.020666938045219903
+        ],
+        "yDifference": 0.5427588695785537
+      },
+      {
+        "t": 1.04,
+        "left": [
+          0.4712097368199281,
+          1.775988616756323,
+          0.09584929389779825
+        ],
+        "right": [
+          -0.41710135444951824,
+          1.1456373057220208,
+          0.10642456396296325
+        ],
+        "head": [
+          0.05771618549675355,
+          1.5191839295301837,
+          -0.04519057033654579
+        ],
+        "yDifference": 0.6303513110343022
+      },
+      {
+        "t": 1.3,
+        "left": [
+          0.3950386909844844,
+          0.8109556783053579,
+          0.48089454729761383
+        ],
+        "right": [
+          -0.5093343316256497,
+          0.814729017855775,
+          0.397374781583324
+        ],
+        "head": [
+          0.00034667240286633444,
+          1.320344982969222,
+          0.4122145749139963
+        ],
+        "yDifference": -0.003773339550417143
+      }
+    ]
+  },
   "nativeForgeYard": [
     {
       "attempt": "featured",
@@ -43,7 +201,7 @@
         650
       ],
       "trustedChromiumTouch": false,
-      "stalkShotMeters": 0.576,
+      "stalkShotMeters": 0.56,
       "normalGuardWeight": 0.7143,
       "guardReleasedAtSpecial": true,
       "approachMeters": 1.856,
@@ -53,8 +211,8 @@
       "defeatHeadM": 0.32351,
       "resetEnemyHp": 57,
       "resetHeroHp": 120,
-      "mantleAtStalk": 0.4488,
-      "mantleAtBellows": 0.9642,
+      "mantleAtStalk": 0.4492,
+      "mantleAtBellows": 0.9241,
       "mantleOnFloor": 0
     }
   ],
@@ -77,13 +235,14 @@
       "defeatHeadM": 0.32351,
       "resetEnemyHp": 57,
       "resetHeroHp": 120,
-      "mantleAtStalk": 0.4485,
+      "mantleAtStalk": 0.4484,
       "mantleAtBellows": 0.9642,
       "mantleOnFloor": 0
     }
   ],
   "nativeLeftFlank": {
     "appearance": "featured",
+    "flank": "left",
     "viewport": [
       1180,
       700
@@ -97,14 +256,18 @@
     "mantleAfterTurn": 0.5667,
     "errors": []
   },
-  "armClearanceCapsuleMax": {
-    "Executioner Closed Guard": 3,
-    "Executioner Stalk": 3,
-    "Executioner Planted Strike and Return": 43,
-    "Executioner Bellows Break": 49,
-    "Executioner Step Turn L": 3,
-    "Executioner Step Turn R": 3
-  },
+  "capeClearanceCapsuleProxy": [
+    {
+      "n": 18,
+      "max": 49,
+      "mean": 15.8
+    },
+    {
+      "n": 18,
+      "max": 3,
+      "mean": 3
+    }
+  ],
   "unitTests": 16,
-  "scope": "The rear mantle tapers to one diagonal tail with a shorter edge on the steel side. The shoulder opening and arm-clearance capsule maxima are unchanged. Only 18 fitted wool/hem/stitch meshes and the grounded defeat root offset change; the other attacks, turns, rig, materials and cloth-drive behaviour remain intact. Passed native left keyboard flank, normal desktop combat and emulated Chromium portrait touch."
+  "scope": "The high iron bracer and low red-side counterweight distinguish Bellows from the planted strike. Only the arm joints in the Bellows clip change. The planted feet, body path, warning and damage timing, rig geometry, cloth morph and textures are untouched. Keyboard and emulated portrait touch verify the tell, timed dodge, defeat and restart; an independent left flank verifies the ninety-degree turn and the cloth from behind. Capsule proximity is a diagnostic, not a guarantee."
 }

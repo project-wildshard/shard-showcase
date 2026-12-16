@@ -246,6 +246,13 @@ def finish(collection,bindings,anchors,style,output):
                     right=rear.lerp(Vector((-.454,-.108,1.73)),opens).lerp(Vector((-.244,-.539,.72)),drop)
                     feet['L']+=Vector((.018+.036*stance,-.149-.056*stance,.029*math.sin(math.pi*stance)))
                     feet['R']+=Vector((-.026-.035*stance,.101+.023*stance,0))
+                    if style.get('sided_bellows',False):
+                        # A high iron bracer and a low red-side counterweight
+                        # make the wider attack read differently from a punch.
+                        wind=seq(f,[(1,0),(9,.13),(21,.75),(32,1),(36,.82),(41,0),(58,0)])
+                        cast=seq(f,[(1,0),(34,0),(38,1),(44,.73),(52,.14),(58,0)])
+                        left=lead.lerp(Vector((.472,-.095,1.778)),wind).lerp(Vector((.396,-.486,.798)),drop)
+                        right=rear.lerp(Vector((-.418,-.106,1.145)),wind).lerp(Vector((-.514,-.402,.806)),cast)
                     apron_clearance=9.0*stance+7.0*opens+21.0*drop
             if weighted and style.get('staged_reaction',False):
                 if name=='Executioner Hit':
