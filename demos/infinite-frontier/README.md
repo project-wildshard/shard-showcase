@@ -3449,3 +3449,11 @@ Seven signs hang from off-lane cedar and iron fittings. The upper edge stays fix
 ```sh
 node demos/infinite-frontier/capture-frostglass-harbor-wind-cloth-native.mjs LOCAL_REVIEW_URL OUTPUT_DIR
 ```
+
+### Frostglass: the working buildings seen from the sea
+
+The workshop backs now have recessed service openings, braced decks, rain strips, and shutters. The route still follows the same ground, and the seawall/sounding geometry is unchanged.
+
+```sh
+node demos/infinite-frontier/capture-frostglass-sea-facing-workshops-native.mjs LOCAL_REVIEW_URL OUTPUT_DIR
+```

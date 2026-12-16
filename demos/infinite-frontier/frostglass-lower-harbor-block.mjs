@@ -32,7 +32,7 @@ export function buildLowerHarborBlock(){
  const root=new T.Group(),P=[[],[]],Tints=[[],[]],inst=[],staticRoot=new T.Object3D(),lamps=[];
  root.position.set(o.x,0,o.z);
  let lampX=Infinity,lampZ=Infinity,activeLights=0;
- let slateFlags=0,bays=0,liveWindows=0,panels=0,bayEnds=0,canopyLights=0;
+ let slateFlags=0,bays=0,liveWindows=0,panels=0,bayEnds=0,canopyLights=0,serviceGalleries=0,serviceOpenings=0;
  function f(a,b,c,t,layer=0){for(const v of [a,b,c]){P[layer].push(...v.toArray());Tints[layer].push(...t.toArray());}}
  function quad(a,b,c,d,t,i=0){f(a,b,c,t,i);f(a,c,d,t,i);}
  const box=(p,w,h,d,t,k=0,q=new T.Quaternion())=>inst.push({p,w,h,d,t,k,q});
@@ -47,7 +47,56 @@ export function buildLowerHarborBlock(){
   let lowest=-.71;
   for(const x of [-W,W])for(const z of [-D,D]){const a=local(x,0,z);lowest=Math.min(lowest,groundAtWalk(a.x+o.x,a.z+o.z)-a.y-.27);}
   put(0,(lowest+.35)/2,0,wide+.53,.35-lowest,deep+.57,stone,1);
-  put(0,h*.55,-D,wide,h*.914,.37,paint,1);
+  // The sea sees the backs of the workshops. Use deep shadowed courts,
+  // loading shutters and braced service decks rather than blank shell walls.
+  const rearLow=h*.39,rearHigh=h*.82;
+  put(0,h*.14,-D,wide,h*.233,.36,stone,1);
+  put(0,h*.945,-D,wide,h*.14,.36,paint,1);
+  const columns=j%2===0?4:3,cell=wide/columns;
+  for(let k=0;k<=columns;k++){
+   const x=-W+k*cell;
+   put(x,h*.59,-D,.32,h*.63,.37,wood);
+   if(k<columns){
+    const x1=x+cell*.50;
+    put(x1,h*.58,-D+.48,cell-.29,h*.65,.15,dark);
+    put(x1,h*.522,-D-.07,cell-.30,.29,.38,wood);
+    for(const e of [-1,1]){
+     const lower=h*.16+rearLow*.55;
+     put(x1+e*cell*.23,lower,-D+.13,.14,rearLow*.70,.145,paint,1);
+    }
+   }
+  }
+  for(let k=0;k<columns;k++){
+   const x=-W+(k+.5)*cell,ww=cell*.73,y=rearHigh-.46;
+   const tint=(k+j)%3===0?colors:paint.clone().lerp(colors,.29);
+   const z=-D+.153;
+   quad(local(x-ww/2,y-1.17,z),local(x+ww/2,y-1.17,z),local(x+ww/2,y-.051,z),local(x-ww/2,y-.051,z),tint);
+   for(let m=0;m<6;m++)put(x+(m-2.5)*ww*.166,y-.61,z-.108,.050,1.071,.105,wood);
+   put(x,y-1.21,z-.142,ww+.14,.09,.245,stone,1);
+   serviceOpenings++;
+  }
+  if(j!==3){
+   const M=Math.min(W-.22,4.94),z=-D-1.07,y=h*.48,rr=y+.88;
+   for(let k=0;k<8;k++){
+    const t=-M+(k+.5)*(M/4);
+    put(t,y,z,M/4-.038,.146,1.75,wood.clone().lerp(colors,.13+.24*r(j,k)));
+   }
+   put(0,y-.18,z+.77,M*2,.25,.252,wood);
+   for(const k of [-1.0,-.55,-.08,.40,.90]){
+    const x=k*M;
+    beam(local(x,y-.08,z+.19),local(x,y-.87,z+1.38),.18,.185,wood);
+    put(x,y+.51,z-.92,.112,.97,.136,wood);
+   }
+   put(0,rr,z-.92,M*2+.03,.123,.151,wood);
+   put(0,y+.30,z-.92,M*2+.03,.087,.113,colors);
+   const awning=(t,q)=>local(t*M,y+2.52-.46*q+.085*Math.sin(t*8+j)*q,q*(-1.32)-D-.24);
+   for(let k=0;k<19;k++){
+    const x=-1+k*2/19,z=-1+(k+1)*2/19;
+    quad(awning(x,0),awning(z,0),awning(z,1),awning(x,1),
+      colors.clone().lerp(cloth[(j+(k%5>2?1:0))%3],.38+.18*r(k,j)));
+   }
+   serviceGalleries++;
+  }
   const h0=h*.45;
   for(const side of [-1,1]){
    put(side*(W-.11),h0*.26,0,.31,h0*.51,deep,stone,1);
@@ -216,7 +265,7 @@ export function buildLowerHarborBlock(){
   const light=new T.PointLight('#ffc089',0,5.9,2);pool.add(light);return light;
  });
  root.add(pool);pool.visible=false;
- return {root,receipt:{houses:sites.length,workingBays:bays,loftWindows:liveWindows,roofPanels:panels,slateFlags,bayEnds,canopyLights,vergeSetts,chippedSetts,drainSetts,draws:3},setLights(x,z){
+ return {root,receipt:{houses:sites.length,workingBays:bays,loftWindows:liveWindows,roofPanels:panels,slateFlags,bayEnds,canopyLights,vergeSetts,chippedSetts,drainSetts,serviceGalleries,serviceOpenings,draws:3},setLights(x,z){
   if(Math.hypot(lampX-x,lampZ-z)<2.2)return activeLights;
   lampX=x;lampZ=z;
   const d=lamps.map(v=>Math.hypot(v.x+o.x-x,v.z+o.z-z));
