@@ -1497,8 +1497,36 @@ export function buildAvatar(options,catalog,classes){
       const y=-.009+n*.016,z=.126-n*.019;
       strip(l.foot,hem,[[-.036,y-.012,z-.011],[0,y+.004,z],[.036,y-.012,z-.011]],.0034);
      }
+    }else if(monk){
+     const twill=finish(0x6b6051,'cloth'),hemp=finish(0x92816a,'cloth'),leather=finish(0x504139,'hide'),sole=material(0x342d28,.97),cord=material(0xba9d74,.89);
+     const sign=legs.indexOf(l)?-1:1;
+     loft(l.foot,sole,[row(-.071,.051,.104,.053),row(-.060,.055,.109,.053),row(-.050,.053,.106,.053)]);
+     loft(l.foot,twill,[row(-.056,.052,.107,.053),row(-.022,.049,.099,.051),row(.014,.040,.076,.027),row(.042,.038,.052,.006)]);
+     const vamp=(u,v)=>{
+      const q=(2*u-1)*1.26,front=Math.cos(q);
+      const split=.013*Math.exp(-(((u-(sign>0?.64:.36))/.047)**2))*(1-v)**2;
+      return [( .045+.005*v)*Math.sin(q),-.044+(.042-.010*q*q)*v+.005*front-split*.40,
+       .051+(.110-.046*v-split)*front];
+     };
+     surface(l.foot,leather,vamp,33,18);
+     strip(l.foot,hemp,Array.from({length:26},(_,j)=>vamp(j/25,.93)),.0022);
+     const toe=sign>0?.64:.36;
+     strip(l.foot,sole,Array.from({length:11},(_,i)=>{const [x,y,z]=vamp(toe,i*.05);return [x,y+.002,z+.0015]}),.00165);
+     loft(l.lower,twill,[row(-.394*L,.043,.052,.004),row(-.329*L,.046,.056,.006),row(-.266*L,.055,.066,.002),row(-.213*L,.058,.070)]);
+     const spiral=(u,v)=>{
+      const a=(u-.5)*2*Math.PI;
+      const r=.045+.012*v;
+      return [r*Math.sin(a),( -.390+.174*v+.017*Math.sin(a+v*6.8))*L,.004+(r+.014)*Math.cos(a)];
+     };
+     for(let k=0;k<5;k++){
+      const v=.10+k*.179;
+      const binding=(u,t)=>{const [x,y,z]=spiral(u,v+t*.123);return [x*1.045,y,z*1.073];};
+      surface(l.lower,hemp,binding,36,6);
+      strip(l.lower,leather,Array.from({length:30},(_,i)=>binding(i/29,.93)),.0017);
+     }
+     strip(l.lower,cord,[[-.035,-.269*L,.038],[.008,-.281*L,.067],[.033,-.306*L,.060],[-.012,-.349*L,.066],[-.027,-.375*L,.048]],.00275);
     }else{
-     loft(l.lower,D,fit(l.shin.slice(0,(oracle||monk)?2:3),.015,.013));
+     loft(l.lower,D,fit(l.shin.slice(0,3),.015,.013));
      loft(l.foot,D,[row(-.071,.056,.108,.055),row(-.057,.057,.109,.055),row(-.026,.052,.101,.054),row(.023,.044,.060,.022),row(.050,.036,.048,.002)]);
      loft(l.lower,Tg,oracle?[row(-.302*L,.053,.066),row(-.285*L,.055,.068)]:[row(-.161*L,.062,.075),row(-.145*L,.064,.076)]);
     }
@@ -1506,7 +1534,6 @@ export function buildAvatar(options,catalog,classes){
      loft(l.foot,P,[row(-.061,.055,.110,.057),row(-.038,.054,.105,.055),row(-.019,.046,.102,.050)],{angle:1.10,start:-1.10});
      for(const x of [-.032,.032])ball(l.foot,Tg,x,-.032,.124,.006,.006,.006);
     }
-    if(monk)for(const x of [-.031,.031])strip(l.foot,Tg,[[x,-.006,.094],[0,.011,.066],[-x,.020,.039]],.006);
     if(reef)for(let j=0;j<4;j++)scalelet(l.lower,0,(-.305+.045*j)*L,.068+.003*j,.020,.023);
     if(moon){crescent(l.foot,0,-.014,.113,.025);loft(l.lower,Tg,[row(-.198*L,.059,.072),row(-.190*L,.061,.074)]);}
 
