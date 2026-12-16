@@ -78,6 +78,23 @@ export function buildFurnaceExecutioner(scene,{batch=false}={}){
        vec3(${id==='wool'||id==='selvedge'||id==='breech'?'.135,.111,.085':'.32,.19,.105'}),worn*.41);
       diffuseColor.rgb*=1.-.18*soot;
       roughnessFactor=clamp(roughnessFactor+.071*nap-.055*worn,0.,1.);\n      float surfaceHeight=.00045*mottles+.00031*cutoff*lean+.00017*cutoff*crossThread;
+      ${id==='cloth'||id==='lining'?`
+       // Give old rust-red wool a dark weft and broad, irregular dye
+       // loss. Tiny threads fade with distance instead of shimmering.
+       float field=forgeNoise(p*vec3(33.,7.,27.));
+       float wane=forgeNoise(vec3(47.*p.x+13.*p.z,13.*p.y,27.*p.z));
+       float stained=smoothstep(.35,.69,field*.69+.31*wane);
+       float weaveA=.5+.5*sin(391.*(p.y+.33*p.x)+1.7*mottles);
+       float weaveB=.5+.5*sin(413.*(p.x-.41*p.y+.16*p.z)+2.3*broad);
+       float yarn=mix(.5,mix(weaveA,weaveB,smoothstep(.30,.71,weaveA)),cutoff);
+       float raw=smoothstep(.33,.79,1.-stained)*(.52+.48*yarn);
+       diffuseColor.rgb*=.73+.15*wane+.20*yarn;
+       diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.226,.095,.041),raw*.41);
+       diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.035,.017,.012),stained*.33);
+       roughnessFactor=clamp(roughnessFactor+.045*stained+.034*yarn,.71,.995);
+       surfaceHeight+=.00058*cutoff*(yarn-.5)+.00078*(field-.5);
+      `:""}
+
      `:`
       float draw=smoothstep(.62,.89,forgeNoise(p*vec3(159.,12.,131.)));
       float lip=clamp(vForgeWear,0.,1.)*(.61+.39*mottles);
@@ -106,10 +123,17 @@ export function buildFurnaceExecutioner(scene,{batch=false}={}){
        float edgeWave=smoothstep(.24,.72,lip+.13*mottles);
        float straw=smoothstep(.43,.78,.68*mottles+.32*draw)*(1.-.73*edgeWave);
        vec3 coat=mix(vec3(.093,.123,.163),vec3(.187,.130,.086),straw);
-       diffuseColor.rgb=mix(diffuseColor.rgb,coat,.34*patina);
-       diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.39,.42,.425),edgeWave*.26);
-       roughnessFactor=clamp(roughnessFactor+.045*patina-.062*edgeWave,.225,.69);
-       surfaceHeight*=.83;
+       // Broad struck facets under black scale, distinct from the
+       // worn bright edges. The texture remains in the joint frame.
+       float lamination=forgeNoise(p*vec3(24.,36.,27.));
+       float face=smoothstep(.33,.69,lamination)*(.63+.37*strokes);
+       float shadowScale=smoothstep(.51,.83,.69*lamination+.31*peen)*(1.-.74*edgeWave);
+       diffuseColor.rgb=mix(diffuseColor.rgb,coat,.43*patina);
+       diffuseColor.rgb*=.75+.37*face;
+       diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.051,.058,.066),.32*shadowScale);
+       diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.43,.43,.405),edgeWave*.35);
+       roughnessFactor=clamp(roughnessFactor+.14*shadowScale-.076*edgeWave-.064*face,.23,.74);
+       surfaceHeight=.83*surfaceHeight+.00115*(lamination-.5)+.00020*(peen-.5);
       `:""}
      `}
     `).replace('#include <normal_fragment_maps>',`#include <normal_fragment_maps>
@@ -463,9 +487,15 @@ export function buildFurnaceExecutioner(scene,{batch=false}={}){
    .089+rib+crown+spine-.019*(v-.44)**2+.012*Math.sin(3.9*q)*v];
  };
  const flankVent=(u,i)=>{
-  const x=(u-.752)/.133,wide=Math.sqrt(Math.max(0,1-x*x));
-  const mid=.354+i*.168+.016*Math.sin(Math.PI*.5*x);
-  return [mid-.048*wide,mid+.052*wide,wide];
+  const x=(u-.752)/.133;
+  const wide=1-T.MathUtils.smoothstep(Math.abs(x),.57,1.0);
+  // Offset the punch along the forming line rather than rounding it
+  // into a row of three matching eyes. The outer corners rise more
+  // on the top plate where the breast curves into the shoulder.
+  const slant=Math.max(-1,Math.min(1,x))*(.021+.006*i);
+  const cam=Math.exp(-((x-.42)**2)/.30)*.009;
+  const mid=.354+i*.168+slant+cam;
+  return [mid-.043*wide,mid+.048*wide,wide];
  };
  const bodyBands=[];
  for(let i=0;i<4;i++)bodyBands.push(surfaceGrid((u,t)=>{
@@ -497,15 +527,16 @@ export function buildFurnaceExecutioner(scene,{batch=false}={}){
    return [x,y,z-depth];
   };
   const shell=(u,v)=>{
-   const t=.604+.302*u,[a,b]=flankVent(t,i),camber=Math.sin(Math.PI*v)**1.23;
-   const shoulder=Math.sin(Math.PI*u)**.82;
-   const swept=.024*u*(.61+.39*Math.sin(Math.PI*v));
-   const [x,y,z]=keel(t,T.MathUtils.lerp(a-.030-.008*shoulder,b+.029+.005*shoulder,v));
-   // A shallow hammered plate, with a tapered turned heel. The lip
-   // covers the aperture, but does not read as a rounded button.
-   return [x,y+swept*.39,z+.0048+.0042*camber+.0049*u-.0022*u*u];
+   const t=.603+.303*u,[a,b,vent]=flankVent(t,i);
+   const turnEdge=.006+.014*T.MathUtils.smoothstep(u,0,.16);
+   const lower=a-.016-.011*vent,upper=b+turnEdge+.007*vent;
+   const [x,y,z]=keel(t,T.MathUtils.lerp(lower,upper,v));
+   const ridge=.004*Math.max(0,1-Math.abs(v-.66)*2.5)*Math.sin(Math.PI*u);
+   // Keep the closed leaves flush to the main steel. At the hinge a
+   // drawn facet rolls into the frame, not an isolated ornament.
+   return [x,y,z+.0044+.0031*u+ridge];
   };
-  surf('Curved outer flank rib '+i,'chest','tempered',shell,33,14,name);
+  surf('Curved outer flank rib '+i,'chest','iron',shell,33,14,name);
   surf('Turned edge of the flank rib '+i,'chest','casing',(u,v)=>{
    const [x,y,z]=shell(u,.03);
    return [x-.006*v*u,y+.005*v,z-.011*v];
@@ -655,13 +686,19 @@ export function buildFurnaceExecutioner(scene,{batch=false}={}){
   const pleats=(.062*top-.059*valley+.042*tail+.041*secondary-.030*inset)*Math.sin(Math.PI*.88*v);
   const sleeve=.091*Math.exp(-((a-1.66)**2)/.47)*
       T.MathUtils.smoothstep(v,.047,.235)*(1-T.MathUtils.smoothstep(v,.62,.98));
-  const radius=.121*(1-v)+(.163+.093*side+.053*back)*reach+pleats+sleeve;
-  const corner=Math.exp(-((u-.17)**2)/.015);
-  const hem=(.124+.154*side+.308*back+.111*corner)*(v**1.46);
-  const irregular=(.010*Math.sin(16*u+.4)+.009*Math.sin(33*u)+.005*Math.sin(51*u))*v**5;
-  return [-.047-radius*Math.sin(a)-.018*back*spread,
-   1.659-.033*Math.sin(a)-hem+irregular-.021*top*spread,
-   radius*Math.cos(a)-.065*back*v+.048*front*spread-.020*inset*front*spread];
+  const radius=.119*(1-v)+(.163+.087*side+.053*back)*reach+pleats+sleeve;
+  // A cut wool yoke, not a smooth one-piece shoulder pad. A weighted
+  // front corner gathers from the pin, the outer edge drops over
+  // the sleeve, and the collar ends at a visibly ripped bias edge.
+  const corner=Math.exp(-((u-.172)**2)/.0085);
+  const notch=Math.exp(-((u-.285)**2)/.0029);
+  const outer=Math.exp(-((u-.451)**2)/.020);
+  const hem=(.125+.167*side+.308*back+.155*corner-.043*notch+.022*outer)*(v**1.46);
+  const worn=(.012*Math.sin(16*u+.4)+.009*Math.sin(33*u)+.006*Math.sin(57*u)+.003*Math.sin(104*u+1.2))*v**5;
+  const foldPress=.017*corner*front*(.32+.68*Math.sin(Math.PI*v));
+  return [-.047-radius*Math.sin(a)-.018*back*spread-.019*outer*spread,
+   1.659-.033*Math.sin(a)-hem+worn-.021*top*spread,
+   radius*Math.cos(a)-.065*back*v+.040*front*spread-.016*inset*front*spread+foldPress];
  };
  // The waist fly is fed through a leather keeper. The width is
  // pinched at attachment and opens into folds before hanging against
