@@ -17,6 +17,7 @@ try{
   p.setDefaultTimeout(95000);
   const errors=[];p.on('pageerror',e=>errors.push(e.message));p.on('console',m=>{if(m.type()==='error')errors.push(m.text());});
   const url=new URL(origin);url.search=new URLSearchParams({study:'executioner',attempt,hero:process.env.CLEANROOM_HERO??'work-armor'});
+  if(process.env.CLEANROOM_SKIN)url.searchParams.set('skin',process.env.CLEANROOM_SKIN);
   const root=p.locator('#yard'),read=()=>root.evaluate(e=>({...e.dataset}));
   const health=async(id)=>+await p.locator('#'+id+'-hp').textContent();
   const waitHp=n=>p.waitForFunction(x=>+document.querySelector('#enemy-hp').textContent===x,n);
@@ -87,6 +88,7 @@ try{
   assert.equal(await health('hero'),102);
   assert.equal(+(await read()).guardWeight,0);
   const dodge=await read();assert.equal(dodge.bellowsCount,'1');
+  if(process.env.CLEANROOM_SKIN==='furnace')assert(+dodge.furnaceOpen>.55,'Louver must physically open for the dodge');
   if(process.env.CLEANROOM_MANTLE)assert(+dodge.mantleDrag>.24,'The Bellows release must visibly pull the wool');
   if(attempt==='featured')await p.screenshot({path:out+'/'+attempt+'-'+name+'-bellows.png'});
   await phase('');

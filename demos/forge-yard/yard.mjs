@@ -1,3 +1,4 @@
+import {buildFurnaceExecutioner} from './executioner-furnace-body.mjs';
 import {bindExecutionerMantle} from './executioner-mantle-motion.mjs';
 import {executionerContact} from './executioner-contact.mjs';
 import {cleanroomEntry,CLEANROOMS} from './cleanroom-entry.mjs';
@@ -55,6 +56,7 @@ try{
  const query=executionerProfile(new URL(location.href).searchParams);
  const spar=query.get('opponent')==='executioner';
  const cleanroom=spar?cleanroomEntry(query):null;
+ const furnaceBody=cleanroom==='featured'&&query.get('skin')==='furnace';
  const heroPreset=query.get('hero')??(cleanroom?'work-armor':'base');
  const heroArmor=['work-armor','floodline','kiln-surveyor','tidemark-salvager','estuary-courier'].includes(heroPreset)?heroPreset:null;
  const returning=spar&&query.get('recovery')==='step';
@@ -89,14 +91,22 @@ try{
  const splitView=framing?createSparFraming({steady:framing==='steady'}):null;
  const coast=!spar&&query.get('arena')==='breakwater';
  const shift=!spar&&query.get('trial')==='double-shift';
- const sky=coast?0x496972:0x172b34;
+ const sky=coast?0x496972:furnaceBody?0x1a272d:0x172b34;
  const scene=new T.Scene(),camera=new T.PerspectiveCamera(DUEL_CAMERA_FOV,1,.09,85);
  scene.background=new T.Color(sky);scene.fog=new T.FogExp2(sky,coast?.028:.036);
  const env=new RoomEnvironment(),pmrem=new T.PMREMGenerator(render);
  scene.environment=pmrem.fromScene(env,.06).texture;scene.environmentIntensity=furnaceLight?.30:.40;env.dispose();pmrem.dispose();
- scene.add(new T.HemisphereLight(0xa6dce7,coast?0x3b4b53:0x302822,coast?1.43:furnaceLight?.86:1.18));
+ scene.add(new T.HemisphereLight(furnaceBody?0xb3d3e0:0xa6dce7,coast?0x3b4b53:0x302822,coast?1.43:furnaceBody?.56:furnaceLight?.86:1.18));
  const key=new T.DirectionalLight(coast?0xffd9bd:0xffdabd,coast?2.8:2.44);key.position.set(-6,11,4);scene.add(key);
- const rim=new T.DirectionalLight(0x86cafa,furnaceLight?1.66:1.28);rim.position.set(8,6,-8);scene.add(rim);
+ const rim=new T.DirectionalLight(0x86cafa,furnaceBody?2.0:furnaceLight?1.66:1.28);rim.position.set(8,6,-8);scene.add(rim);
+ if(furnaceBody){
+  // Two authored light directions, not a glowing outline. Keep the floor
+  // and telegraph visible, let the steel and wool resolve separately.
+  key.color.setHex(0xffc190);key.intensity=2.6;key.position.set(0.4,4.5,2.1);
+  rim.position.set(6,3,-4);
+  scene.environmentIntensity=.29;
+  render.toneMappingExposure=1.09;
+ }
  if(furnaceLight){
   render.shadowMap.enabled=true;render.shadowMap.type=T.PCFShadowMap;
   render.toneMappingExposure=1.12;
@@ -301,6 +311,7 @@ try{
     });
     if(!cleanroom&&settledApron&&tempered)wrap.dataset.finishPlates=String(finishedPlates);
     if(!cleanroom&&authoredRim)wrap.dataset.authoredRims=String(authoredRims);
+    if(furnaceBody){model.furnaceBody=buildFurnaceExecutioner(model.scene);wrap.dataset.executionerSkin='furnace';}
     artists.set(n,model);return model;
    })
    .finally(()=>loadingModels.delete(n));
@@ -454,7 +465,7 @@ try{
    const a=mixer.clipAction(clip).setEffectiveWeight(0).play();a.paused=true;
    guard={a,clock:0,weight:0,seconds:clip.duration-STALK_STEP.firstKey};
   }
-  actor={group,contact,mantle,mixer,guard,sparAction,sparClip,stalk,reaction,stepTurn,bellowsAction,weak:g.scene.getObjectByName('weak_socket'),kit:armor,kiln,clips,mode:null,last:null,yaw:face(...enemy.face),turnFor:0,turnCooldown:0};
+  actor={group,contact,mantle,furnaceBody:g.furnaceBody,mixer,guard,sparAction,sparClip,stalk,reaction,stepTurn,bellowsAction,weak:g.scene.getObjectByName('weak_socket'),kit:armor,kiln,clips,mode:null,last:null,yaw:face(...enemy.face),turnFor:0,turnCooldown:0};
   wrap.dataset.enemy=enemy.id;wrap.dataset.outcome='';wrap.dataset.variant=enemy.variant??'';wrap.dataset.variantParts=String(armor?.children.length??0);wrap.dataset.variantCue='';wrap.dataset.counterHit='';delete wrap.dataset.thrustAxes;delete wrap.dataset.thrustGap;
   updateHealth(s.player);$('win').hidden=true;set($('enemy-name'),enemy.name);say(enemy.rule??('Fight: '+enemy.name),1.4);
   if(shift){
@@ -746,6 +757,13 @@ try{
      if(down)$('win').hidden=enemy.t<fallLength;
     }
     actor.mixer.update(0);
+    if(actor.furnaceBody){
+     const t=enemy.bellows?bellowsPhase(enemy):0;
+     const rise=clamp((t-.19)/.64,0,1), fall=clamp(1-(t-1.23)/.60,0,1);
+     const open=rise*rise*(3-2*rise)*fall;
+     actor.furnaceBody.update(open,open*(.49+.51*clamp((t-.61)/.54,0,1)),down);
+     wrap.dataset.furnaceOpen=open.toFixed(3);
+    }
     actor.contact?.update();
     if(reactions){
      if(!actor.contact)actor.group.updateMatrixWorld(true);

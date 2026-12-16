@@ -45,3 +45,12 @@ To compare clearance of the waist cloth over the animated thighs and shins, run 
 To audit stalk sole contact against the room stride, run `node demos/forge-yard/executioner-stalk-plant-proof.mjs earlier.glb candidate.glb`.
 
 Keep the generated GLB and review captures out of Git. The same builder reproduces them without proprietary dependencies other than the existing project rig and standard creative tooling.
+
+## Procedural furnace body (opt-in)
+
+The original rig and clip timings still drive the fight; the optional Three.js body generates all visible model geometry and materials at runtime. No Dunes assets are used. Open the same playable yard with `&skin=furnace` to compare from the normal fight camera. The three iron shoulder shutters physically rotate during Bellows and expose warmer insets; damage, movement, windows and inputs are unchanged. Without the skin query, the original appearance still loads.
+
+```sh
+CLEANROOM_SKIN=furnace CLEANROOM_BELLOWS_RECOVERY=1 CLEANROOM_HERO=base \
+node demos/forge-yard/cleanroom-smoke.mjs http://127.0.0.1:5355/demos/forge-yard/ /tmp/furnace-spar featured
+```

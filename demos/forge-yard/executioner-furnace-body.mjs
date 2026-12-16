@@ -1,0 +1,232 @@
+// Original procedural visual for one Executioner. Uses the existing bind
+// skeleton and spar timings, never the old visible geometry.
+import * as T from 'three';
+
+const color=(hex)=>new T.Color(hex);
+const materials={
+ iron:[0x252929,0x656057,.76,.56], edge:[0x666056,0xa69779,.68,.43], casing:[0x171d1e,0x3c4443,.73,.61],
+ ivory:[0xb79c71,0xffefd5,.22,.41], throat:[0x1c1a19,0x45403a,.25,.77],
+ cloth:[0x4c1619,0xad4a38,.03,.91], belt:[0x30211d,0x815638,.11,.77],
+ brass:[0x6c3d1f,0xcda15f,.69,.43], soot:[0x090909,0x1c1a19,.03,.90],
+};
+const noise=(x,y,z)=>.5+.5*Math.sin(67*x+48*y+83*z+6*Math.cos(29*y-34*z));
+
+export function buildFurnaceExecutioner(scene){
+ const joints=new Map();
+ const meshes=[];
+ scene.traverse(o=>{if(o.isMesh)meshes.push(o);else joints.set(o.name,o);});
+ const needed=['head','neck','chest','pelvis','apron','upperL','foreL','handL','thighL','shinL','footL','upperR','foreR','handR','thighR','shinR','footR'];
+ if(needed.some(x=>!joints.has(x)))throw Error('Furnace Executioner bind skeleton incomplete');
+ for(const o of meshes)o.visible=false;
+ scene.updateMatrixWorld(true);
+ const mats=Object.fromEntries(Object.entries(materials).map(([id,[a,b,metalness,roughness]])=>{
+  const material=new T.MeshStandardMaterial({vertexColors:true,metalness,roughness,side:T.DoubleSide});
+  if(['iron','edge','casing','ivory','cloth'].includes(id)){
+   material.customProgramCacheKey=()=>`executioner-surface:${id}`;
+   material.onBeforeCompile=shader=>{
+    shader.vertexShader='varying vec3 vFoundryRest;\n'+shader.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\nvFoundryRest=position;');
+    shader.fragmentShader=`
+     varying vec3 vFoundryRest;
+     float forgeHash(vec3 p) {
+      p=fract(p*vec3(.1031,.1030,.0973)); p+=dot(p,p.yxz+33.33);
+      return fract((p.x+p.y)*p.z);
+     }
+     float forgeNoise(vec3 p) {
+      vec3 i=floor(p), f=fract(p);f=f*f*(3.-2.*f);
+      vec4 a=vec4(forgeHash(i),forgeHash(i+vec3(1,0,0)),forgeHash(i+vec3(0,1,0)),forgeHash(i+vec3(1,1,0)));
+      vec4 b=vec4(forgeHash(i+vec3(0,0,1)),forgeHash(i+vec3(1,0,1)),forgeHash(i+vec3(0,1,1)),forgeHash(i+vec3(1,1,1)));
+      vec4 q=mix(a,b,f.z);return mix(mix(q.x,q.y,f.x),mix(q.z,q.w,f.x),f.y);
+     }
+    `+shader.fragmentShader.replace('#include <roughnessmap_fragment>',`#include <roughnessmap_fragment>
+     vec3 p=vFoundryRest;
+     float broad=forgeNoise(p*19.), mottles=forgeNoise(p*67.);
+     float cutoff=1.-smoothstep(.27,.82,length(fwidth(p))*117.);
+     float detail=mix(.5,forgeNoise(p*187.),cutoff);
+     ${id==='ivory'?`
+      float oxide=smoothstep(.54,.79,.66*broad+.34*mottles);
+      float grit=smoothstep(.64,.86,detail);
+      diffuseColor.rgb*=mix(1.,.25,oxide*.73+grit*.14);
+      roughnessFactor=clamp(roughnessFactor+oxide*.36,0.,1.);
+     `:id==='cloth'?`
+      float lean=.5+.5*sin(620.*(p.y+.35*p.x)+6.*broad);
+      diffuseColor.rgb*=.79+.32*broad+.20*mottles+.19*cutoff*lean;
+      roughnessFactor=clamp(roughnessFactor+.051*lean,0.,1.);
+     `:`
+      float draw=smoothstep(.62,.93,forgeNoise(p*vec3(131.,9.,104.)));
+      float scale=smoothstep(.48,.82,.68*broad+.32*mottles);
+      diffuseColor.rgb*=.69+.48*broad+.25*detail+.34*draw;
+      diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.106,.039,.018),scale*.25);
+      roughnessFactor=clamp(roughnessFactor+.31*scale-.15*draw,0.,1.);
+     `}
+    `);
+   };
+  }
+  return [id,{material,a:color(a),b:color(b)}];
+ }));
+ const fire=new T.MeshStandardMaterial({color:0x28110a,emissive:0xff6325,emissiveIntensity:.08,roughness:.77});
+ const ember=new T.MeshStandardMaterial({color:0x5b1c0e,emissive:0xffae64,emissiveIntensity:.05,roughness:.69});
+ const groups=new Map(), shutters=[];
+ const vertex=new T.Vector3(), paint=new T.Color();
+ const bind=(bone,o,pivot)=>{
+  scene.add(o);
+  joints.get(bone).attach(o);
+  if(pivot)groups.set(pivot,o);
+  return o;
+ };
+ const add=(name,bone,g,finish,hinge)=>{
+  const swatch=mats[finish], mat=swatch?.material??(finish==='ember'?ember:fire);
+  if(swatch){
+   const p=g.attributes.position,n=g.attributes.normal, data=new Float32Array(p.count*3);
+   for(let i=0;i<p.count;i++){
+    vertex.fromBufferAttribute(p,i);
+    const coarse=.5+.5*Math.sin(22*vertex.x+13*vertex.y+17*vertex.z);
+    const struck=Math.max(0,n.getZ(i))*Math.max(0,n.getY(i)+.29);
+    const strength=finish==='cloth'?.16:.25;
+    const contrast=T.MathUtils.clamp(.22+coarse*.21+strength*noise(vertex.x,vertex.y,vertex.z)+.31*struck,0,1);
+    paint.copy(swatch.a).lerp(swatch.b,contrast).toArray(data,i*3);
+   }
+   g.setAttribute('color',new T.BufferAttribute(data,3));
+  }
+  const o=new T.Mesh(g,mat);o.name=name;o.castShadow=true;o.receiveShadow=true;
+  if(hinge){const p=groups.get(hinge);g.translate(-p.userData.p[0],-p.userData.p[1],-p.userData.p[2]);p.add(o);}
+  else bind(bone,o);
+  return o;
+ };
+ const surf=(name,bone,finish,fn,n=20,m=12,hinge)=>{
+  const p=[],ind=[];
+  for(let j=0;j<=m;j++)for(let i=0;i<=n;i++)p.push(...fn(i/n,j/m));
+  for(let j=0;j<m;j++)for(let i=0;i<n;i++){const a=j*(n+1)+i;ind.push(a,a+1,a+n+2,a,a+n+2,a+n+1);}
+  const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(p,3));g.setIndex(ind);g.computeVertexNormals();
+  return add(name,bone,g,finish,hinge);
+ };
+ // Cross-section rows: height, x, center z, half width, half depth.
+ const rails=(name,bone,finish,rows,a=-Math.PI,b=Math.PI,n=21,hinge)=>{
+  const g=surf(name,bone,finish,(u,v)=>{
+   const f=Math.min(rows.length-1.00001,v*(rows.length-1)),i=Math.floor(f),t=f-i;
+   const [y,x,z,rx,rz]=rows[i].map((v,k)=>T.MathUtils.lerp(v,rows[i+1][k],t));
+   const q=T.MathUtils.lerp(a,b,u),sh=Math.sin(q),ch=Math.cos(q);
+   return [x+rx*sh,y,z+rz*ch];
+  },n,3*(rows.length-1),hinge);
+  return g;
+ };
+ const tube=(name,bone,finish,pts,r=.009,hinge)=>{
+  const curve=new T.CatmullRomCurve3(pts.map(x=>new T.Vector3(...x)));
+  return add(name,bone,new T.TubeGeometry(curve,Math.max(8,pts.length*4),r,5,false),finish,hinge);
+ };
+ const sphere=(name,bone,finish,where,scale)=>{
+  const g=new T.SphereGeometry(1,14,9).scale(...scale).translate(...where);
+  return add(name,bone,g,finish);
+ };
+ // Tall soot-wrapped head with a single large ivory downward slash. Dark
+ // sidewalls on the face make the opening a physical recess, not a decal.
+ rails('Collapsed cowl','head','throat',[[1.61,0,-.03,.105,.098],[1.70,-.008,-.01,.124,.126],[1.83,-.012,-.015,.140,.131],[1.94,.006,-.025,.099,.100],[1.995,.006,-.048,.014,.018]]);
+ const plate=(u,v,lip=0)=>{
+  const q=2*u-1,k=Math.abs(q);
+  const width=.139*(1-.28*v)+.026*Math.sin(Math.PI*v),x=q*width-.026*v;
+  const bottom=1.775-.141*v+.053*k**1.5-.036*q*v;
+  return [x,bottom,.135+.061*(1-k**.92)+.033*v-.021*v*v-lip];
+ };
+ const crown=(u,v,lip=0)=>{
+  const q=2*u-1,k=Math.abs(q);
+  return [q*(.136-.038*v),1.842+.124*v-.063*k-.042*q+.024*Math.sin(Math.PI*v),.163+.05*(1-k)-.083*v*v-lip];
+ };
+ for(const [label,fn] of [['Slashed ivory brow',crown],['Slashed ivory jaw',plate]]){
+  surf(label,'head','ivory',fn);
+  for(const x of [0,1])surf(label+' iron return','head','edge',(u,v)=>fn(x,v,u*.027),4,12);
+ }
+ surf('Black recessed sight','head','soot',(u,v)=>{
+  const [x,y,z]=crown(u,0);const [_,ly]=plate(u,0);
+  return [x,y+(ly-y)*v,z-.024];
+ });
+ for(const side of [-1,1]){
+  tube('Cut ventilation kerf','head','soot',[[side*.095,1.77,.158],[side*.112,1.738,.153],[side*.102,1.711,.166]],.0074);
+  tube('Recessed mask side brace','head','casing',[[side*.124,1.861,.100],[side*.149,1.815,.096],[side*.138,1.747,.107]],.018);
+ }
+ tube('Broken left seam','head','soot',[[.048,1.909,.172],[.027,1.868,.197],[.049,1.840,.188]],.0046);
+ rails('High collar','neck','belt',[[1.53,0,0,.124,.102],[1.62,-.005,0,.126,.114],[1.67,-.009,-.005,.103,.105]]);
+ // The torso has a long tapered sternum, in one plow shape rather than
+ // pectoral domes. The material break follows the neck-to-belt bias.
+ rails('Quilted undercoat','chest','throat',[[1.03,0,-.012,.154,.116],[1.21,0,-.016,.178,.132],[1.40,.004,-.015,.230,.145],[1.54,0,-.018,.217,.118],[1.595,0,-.01,.139,.083]]);
+ const keel=(u,v)=>{
+  const q=2*u-1,k=Math.abs(q);
+  return [q*(.135+.133*v)-.019*(1-v),1.082+.49*v+.074*k*(1-v)-.085*k*v,
+   .117+.12*Math.sin(v*2.3)*(1-.74*k)+.043*(1-k**.72)-.025*(v-.4)**2];
+ };
+ surf('Sloped single breast forge','chest','iron',keel,28,20);
+ tube('Burnished breast break','chest','edge',[keel(0,0),keel(.30,.04),keel(.51,0),keel(.76,.039),keel(1,0)],.0052);
+ tube('Offset front harness','chest','belt',[[.178,1.492,.16],[.068,1.382,.226],[-.070,1.275,.219],[-.143,1.163,.190]],.020);
+ rails('Wide saddler belt','pelvis','belt',[[.983,0,0,.174,.14],[1.019,0,0,.182,.152],[1.089,0,.002,.16,.148]]);
+ sphere('Flat copper buckle','pelvis','brass',[-.033,1.038,.155],[.042,.034,.012]);
+ // Two oversized folds, not random ripples. The front part is tailored to
+ // the moving apron; the cloth-side shoulder drops diagonally at the back.
+ surf('Crimson diagonal half cape','chest','cloth',(u,v)=>{
+  const a=-.15+4.18*u, rear=Math.max(0,-Math.cos(a));
+  const span=.100+(.258+.126*rear)*Math.sin(v*1.35)+.041*Math.sin(5.5*a+1.15*v)*v;
+  const f=Math.sin(Math.PI*u)**1.1,drop=(.12+.42*f+.38*rear)*v**1.4;
+  return [-.059-span*Math.sin(a),1.647-.056*Math.sin(a)-drop+.013*Math.sin(14*u)*v**3,span*Math.cos(a)-.123*v*rear];
+ },34,24);
+ surf('Scarlet divided apron','apron','cloth',(u,v)=>{
+  const q=2*u-1;return [-.055-.152*v+q*(.059+.065*v),1.028-.54*v+.068*q*q*v,.156+.245*v**.74+.035*Math.sin(4.1*u+.8*v)*v];
+ },22,18);
+ // The body stays lean. The armored arm gets one purposeful divergence:
+ // hooked furnace shoulder, live dark apertures, and a hinged shell.
+ for(const s of [-1,1]){
+  const side=s>0?'L':'R';
+  const sweep=(rows)=>rows.map(([y,x,z,rx,rz])=>[y,s*x,z,rx,rz]);
+  const limb=(n,b,f,rows,a,b1)=>rails(n,b+side,f,sweep(rows),a,b1);
+  limb('Worn upper sleeve','upper','throat',[[1.25,.36,.006,.057,.057],[1.38,.32,.005,.079,.071],[1.48,.284,.006,.094,.082],[1.57,.269,.004,.070,.070]]);
+  limb('Bound forearm','fore','belt',[[1.046,.43,.053,.048,.057],[1.103,.407,.040,.066,.077],[1.229,.367,.019,.068,.076],[1.289,.355,.013,.066,.061]]);
+  limb('Rolled articulated vambrace','fore','iron',[[1.065,.432,.059,.056,.067],[1.117,.408,.047,.079,.088],[1.207,.37,.036,.080,.097],[1.269,.356,.041,.068,.071]],-1.81,1.81);
+  sphere('Closed leather hand','hand'+side,'throat',[s*.444,1.008,.073],[.056,.068,.050]);
+  sphere('Raked striking knuckles','hand'+side,'edge',[s*.457,1.013,.105],[.048,.047,.026]);
+  limb('Heavy diagonal breeches','thigh','throat',[[.53,.17,.025,.065,.077],[.66,.158,.004,.070,.088],[.83,.136,0,.104,.119],[1.008,.116,-.002,.108,.114]]);
+  limb('Cased thigh cop','thigh','iron',[[.63,.167,.008,.059,.088],[.73,.146,.017,.095,.103],[.89,.132,.027,.101,.113],[.947,.107,.011,.075,.076]],-1.35,1.35);
+  limb('Tapered roughout gaiter','shin','belt',[[.076,.205,-.004,.064,.057],[.167,.195,-.008,.064,.063],[.386,.177,.003,.082,.087],[.548,.167,.024,.064,.074]]);
+  limb('Creased greave and knee prow','shin','iron',[[.177,.199,.003,.066,.061],[.309,.193,.006,.078,.076],[.477,.175,.025,.098,.103],[.553,.167,.037,.097,.126],[.601,.169,.018,.066,.077]],-1.36,1.36);
+  limb('Lasted iron toe with low flat sole','foot','throat',[[.014,.207,.062,.077,.144],[.047,.206,.074,.082,.147],[.089,.206,.065,.079,.137],[.142,.204,.007,.063,.069]]);
+  limb('Raised toe shell','foot','iron',[[.036,.206,.076,.080,.141],[.067,.206,.077,.079,.147],[.099,.205,.062,.071,.116]],-.99,.99);
+ }
+ const shell=(u,v)=>{
+  const a=-1.33+2.66*u, c=Math.cos(a), t=Math.sin(a);
+  const x=.319+(.205-.105*v)*c-.061*v;
+  const y=1.471+.394*v+.115*c*(Math.sin(Math.PI*v)**1.6)+.033*t*v;
+  return [x,y,-.023+(.173-.069*v)*t-.102*v*v];
+ };
+ surf('Hooked counterweight carapace','upperL','casing',shell,30,16);
+ for(const v of [0,1])surf('Hemmed carapace closure','upperL','iron',(u,t)=>{
+  const [x,y,z]=shell(u,v);return [T.MathUtils.lerp(x,.297,t),y-(v>.5?1:-1)*.035*t,T.MathUtils.lerp(z,-.062,t*.92)];
+ },24,5);
+ // The inset around the furnace's external-facing hinge makes the cap read
+ // as a counterweight on the shoulder, not an empty tube.
+ for(const j of [0,1])sphere('Hammered carapace hinge pin','upperL','brass',[.419,1.678+j*.083,-.128],[.040,.031,.038]);
+ for(const u of [0,1])tube('Rolled shoulder return','upperL','edge',Array.from({length:9},(_,j)=>shell(u,j/8)),.011);
+ tube('Chipped shoulder crown','upperL','edge',Array.from({length:12},(_,j)=>shell(j/11,.93)),.010);
+ for(let i=0;i<3;i++){
+  const x=.454+i*.002,y=1.673-i*.069,z=.014;
+  const hinge=new T.Group();hinge.position.set(x-.026,y+.020,z-.118);hinge.userData.p=hinge.position.toArray();
+  const name='Furnace louver '+i;hinge.name=name;bind('upperL',hinge,name);const q=hinge.quaternion.clone();
+  const line=(u,v)=>{
+   const t=2*u-1;
+   return [x+.073*(1-t*t)+.037*v,y+.035*t-.034*v-.024*t*t,z+.146*t+.037*v];
+  };
+  surf('Black sunken gasket','upperL','soot',(u,v)=>{
+   const [px,py,pz]=line(u,v);
+   return [px-.004,py-.040,pz];
+  },18,6);
+  surf('Recessed live furnace slit','upperL',i===1?'ember':'fire',(u,v)=>{
+   const [px,py,pz]=line(.12+.76*u,v);
+   return [px-.001,py-.045,pz];
+  },18,4);
+  surf('Overlapping rolled iron shutter','upperL','iron',line,22,8,name);
+  tube('Burnished shutter cut','upperL','edge',Array.from({length:10},(_,j)=>line(j/9,1)),.0062,name);
+  shutters.push({hinge,q,sign:1-i*.11});
+ }
+ const hingeAxis=new T.Vector3(.15,.06,1).normalize(), rot=new T.Quaternion();
+ return {
+  update(open,heat,settled){
+   for(const {hinge,q,sign} of shutters)hinge.quaternion.copy(q).multiply(rot.setFromAxisAngle(hingeAxis,-sign*open*.94));
+   fire.emissiveIntensity=settled?.015:.075+1.09*heat;
+   ember.emissiveIntensity=settled?.01:.03+1.72*heat;
+  },
+ };
+}
