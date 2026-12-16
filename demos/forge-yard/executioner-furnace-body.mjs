@@ -7,7 +7,8 @@ const color=(hex)=>new T.Color(hex);
 const materials={
  iron:[0x424749,0x9d9b92,.66,.39], edge:[0x777b7c,0xc8c5b6,.71,.33], casing:[0x293033,0x65625f,.62,.56],
  ivory:[0xb79c71,0xffefd5,.22,.41], throat:[0x1c1a19,0x45403a,.25,.77],
- cloth:[0x55201f,0xb26350,.03,.91], lining:[0x342522,0x714b39,.02,.92], boot:[0x211914,0x654a3c,.07,.84], belt:[0x30211d,0x815638,.11,.77],
+ saddle:[0x44291b,0xb17e50,.05,.78], thread:[0x74553c,0xc49c71,.01,.94],
+ cloth:[0x4c1f18,0xa85a3a,.03,.91], lining:[0x342522,0x714b39,.02,.92], boot:[0x211914,0x654a3c,.07,.84], belt:[0x30211d,0x815638,.11,.77],
  charcoal:[0x2b2926,0x70675d,.48,.55], flesh:[0x633b2d,0xb98467,.0,.78], nails:[0x8b5e50,0xb98a78,.01,.63], brass:[0x6c3d1f,0xcda15f,.69,.43], soot:[0x090909,0x1c1a19,.03,.90],
 };
 const noise=(x,y,z)=>.5+.5*Math.sin(67*x+48*y+83*z+6*Math.cos(29*y-34*z));
@@ -22,7 +23,7 @@ export function buildFurnaceExecutioner(scene,{batch=false}={}){
  scene.updateMatrixWorld(true);
  const mats=Object.fromEntries(Object.entries(materials).map(([id,[a,b,metalness,roughness]])=>{
   const material=new T.MeshStandardMaterial({vertexColors:true,metalness,roughness,side:T.DoubleSide});
-  if(['iron','edge','casing','ivory','cloth','lining'].includes(id)){
+  if(['iron','edge','casing','ivory','cloth','lining','saddle'].includes(id)){
    material.customProgramCacheKey=()=>`executioner-surface:${id}`;
    material.onBeforeCompile=shader=>{
     shader.vertexShader='attribute vec3 forgeRest; attribute float forgeWear; varying vec3 vFoundryRest; varying float vForgeWear;\n'+shader.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\nvFoundryRest=forgeRest;vForgeWear=forgeWear;');
@@ -48,6 +49,13 @@ export function buildFurnaceExecutioner(scene,{batch=false}={}){
       float grit=smoothstep(.64,.86,detail);
       diffuseColor.rgb*=mix(1.,.25,oxide*.73+grit*.14);
       roughnessFactor=clamp(roughnessFactor+oxide*.36,0.,1.);\n      float surfaceHeight=.0010*mottles-.00034*oxide;
+     `:id==='saddle'?`
+      float polish=clamp(vForgeWear,0.,1.)*(.56+.44*broad);
+      float pore=mix(.5,forgeNoise(p*vec3(370.,291.,337.)),cutoff);
+      float crease=forgeNoise(p*vec3(29.,16.,53.));
+      diffuseColor.rgb*=.59+.52*crease+.16*pore+.20*polish;
+      roughnessFactor=clamp(roughnessFactor+.13*pore-.21*polish,.48,.96);
+      float surfaceHeight=.00065*mottles+.00037*pore;
      `:id==='cloth'||id==='lining'?`
       float lean=.5+.5*sin(548.*(p.y+.36*p.x)+5.*broad);
       float crossThread=.5+.5*sin(560.*(p.x-.36*p.y)+4.*mottles);
@@ -440,43 +448,43 @@ export function buildFurnaceExecutioner(scene,{batch=false}={}){
   surf('Floating lower lame '+i,'chest',i===0?'casing':'iron',lame,23,11);
   tube('Hem on the floating lame '+i,'chest','edge',Array.from({length:15},(_,j)=>lame(j/14,.07)),.0025);
  }
- // Off-centre draping defines one large material division at game
- // distance: one half russet wool and the other half dark casting.
- // The main fall is fitted to the dished steel rather than hovering.
- // A biased cut widens at the collar and draws through the waist pin.
- function fittedWool(u,v){
-  const q=2*u-1, taper=1-T.MathUtils.smoothstep(v,.61,1);
-  const width=.059+.049*taper+.010*Math.sin(1.4*Math.PI*v);
-  const center=-.118+.126*v-.018*Math.sin(Math.PI*v);
-  const x=center+width*q;
-  const y=1.583-.419*v-.034*q*(1-v)+.010*Math.sin(8*u)*v;
-  let lo=0,hi=1,z=0;
-  for(let j=0;j<15;j++){
-   const t=(lo+hi)*.5,k=T.MathUtils.clamp(((x+.015*(1-t))/breadth(t)+1)*.5,0,1),point=keel(k,t);
-   z=point[2];
-   if(point[1]>y)hi=t;else lo=t;
+ // A real saddle harness clears the breastplate, rather than a
+ // second cape lying across it. Two cut leather edges and an adjustable
+ // keeper establish its thickness; the upper end is buried under wool.
+ const strap=(u,v)=>{
+  const q=2*u-1,width=.024+.006*Math.sin(Math.PI*v)+.007*v*v;
+  const x=-.174+.294*v+width*q;
+  const y=1.568-.478*v+.024*q+.031*v*v;
+  let lo=0,hi=1;
+  for(let j=0;j<16;j++){
+   const t=(lo+hi)*.5,k=T.MathUtils.clamp(((x+.015*(1-t))/breadth(t)+1)*.5,0,1);
+   if(keel(k,t)[1]>y)hi=t;else lo=t;
   }
-  const lip=Math.exp(-((u-.20-.036*v)**2)/.025);
-  const seam=Math.exp(-((u-.42+.027*v)**2)/.013);
-  const trade=Math.exp(-((u-.69-.083*v)**2)/.025);
-  const force=.65+.35*Math.cos(v*2.0);
-  return [x,y,z+.018+force*(.030*lip-.010*seam+.018*trade)+.006*Math.sin(14*u+4*v)*Math.sin(Math.PI*v)];
- }
- surf('Wool bib fitted from the fitted shoulder to the waist','chest','cloth',fittedWool,33,28);
- for(const u of [0,1])surf('Turned edge of the diagonal wool bib','chest','lining',(v,t)=>{
-  const [x,y,z]=fittedWool(u,v);
-  return [x+(u<.5?.013:-.013)*t,y,z-.013*t];
- },27,5);
- tube('Sun-faded sewn edge of the bib','chest','lining',Array.from({length:22},(_,i)=>fittedWool(.939,.11+.85*i/21)),.0033);
- const hitch=(u,v)=>{
-  const [x,y,z]=fittedWool(.5+.45*(v-.5),.78+.049*(2*u-1));
-  return [x+.067*(v-.5),y,z+.017];
+  const t=(lo+hi)*.5,k=T.MathUtils.clamp(((x+.015*(1-t))/breadth(t)+1)*.5,0,1);
+  return [x,y,keel(k,t)[2]+.012+.009*(1-q*q)+.005*Math.sin(3.2*Math.PI*v)*Math.sin(Math.PI*v)];
  };
- surf('Waist hitch holding the wool in tension','chest','belt',hitch,13,7);
- const stud=hitch(.45,.38);stud[2]+=.005;
- sphere('Cast copper waist hitch stud','chest','brass',stud,[.010,.010,.0048]);
- rails('Wide saddler belt','pelvis','belt',[[.983,0,0,.174,.14],[1.019,0,0,.182,.152],[1.089,0,.002,.16,.148]]);
- sphere('Flat copper buckle','pelvis','brass',[-.033,1.038,.155],[.042,.034,.012]);
+ const raised=(u,v,d)=>{const q=strap(u,v);q[2]+=d;return q;};
+ surf('Russet leather cross harness','chest','saddle',strap,33,28);
+ for(const u of [0,1])surf('Cut hide thickness','chest','belt',(v,d)=>raised(u,v,-.009*d),28,4);
+ const sewing=[];
+ for(const u of [.11,.89])for(let j=0;j<20;j++){
+  const f=.15+.77*j/20;
+  sewing.push(new T.TubeGeometry(new T.LineCurve3(
+   new T.Vector3(...raised(u,f,.0014)),new T.Vector3(...raised(u+.032,f+.018,.0014))),2,.00087,4,false));
+ }
+ const seams=mergeGeometries(sewing);for(const g of sewing)g.dispose();
+ add('Inset lockstitch on the breast harness','chest',seams,'thread');
+ const keeper=(u,v)=>raised(-.09+1.18*u,.668+.060*v,.0055+.005*Math.sin(Math.PI*u));
+ surf('Keeper sleeve on the diagonal harness','chest','belt',keeper,13,7);
+ const strapBuckle=[[.07,.588],[.93,.588],[.96,.652],[.04,.652],[.07,.588]];
+ tube('Rounded iron ring on the chest harness','chest','edge',strapBuckle.map(([u,v])=>raised(u,v,.0078)),.0031);
+ tube('Pin through the chest keeper','chest','charcoal',[[.53,.587],[.53,.655]].map(([u,v])=>raised(u,v,.012)),.0022);
+ rails('Wide saddler belt','pelvis','saddle',[[.983,0,0,.174,.14],[1.019,0,0,.182,.152],[1.089,0,.002,.16,.148]]);
+ const ring=Array.from({length:26},(_,j)=>{
+  const a=2*Math.PI*j/25;return [-.056+.037*Math.cos(a),1.043+.026*Math.sin(a),.167+.003*Math.cos(a)];
+ });
+ tube('Open brass waist buckle','pelvis','brass',ring,.0052);
+ tube('Tongue inside the waist buckle','pelvis','iron',[[-.086,1.043,.167],[-.060,1.041,.171],[-.025,1.043,.167]],.0024);
  // A single wool shoulder cape with a diagonal cut. Its pinned inner
  // edge sits beside the cowl; taut rays broaden into folds over the
  // sleeve. The front stays short near the forearm and lengthens behind
@@ -488,16 +496,18 @@ export function buildFurnaceExecutioner(scene,{batch=false}={}){
   const top=Math.exp(-((u-.39-.08*v)**2)/.017);
   const valley=Math.exp(-((u-.51-.066*v)**2)/.018);
   const tail=Math.exp(-((u-.66-.10*v)**2)/.024);
-  const pleats=(.075*top-.047*valley+.036*tail)*Math.sin(Math.PI*.84*v);
+  const secondary=Math.exp(-((u-.23+.043*v)**2)/.0055);
+  const inset=Math.exp(-((u-.29+.063*v)**2)/.0053);
+  const pleats=(.059*top-.057*valley+.034*tail+.036*secondary-.028*inset)*Math.sin(Math.PI*.84*v);
   const sleeve=.143*Math.exp(-((a-1.66)**2)/.57)*
       T.MathUtils.smoothstep(v,.047,.235)*(1-T.MathUtils.smoothstep(v,.62,.98));
   const radius=.126*(1-v)+(.166+.101*side+.067*back)*reach+pleats+sleeve;
-  const corner=Math.exp(-((u-.19)**2)/.019);
-  const hem=(.144+.161*side+.377*back+.169*corner)*(v**1.24);
+  const corner=Math.exp(-((u-.17)**2)/.015);
+  const hem=(.115+.133*side+.339*back+.085*corner)*(v**1.42);
   const irregular=(.013*Math.sin(16*u+.4)+.006*Math.sin(46*u))*v**5;
   return [-.047-radius*Math.sin(a)-.018*back*spread,
    1.659-.033*Math.sin(a)-hem+irregular-.021*top*spread,
-   radius*Math.cos(a)-.078*back*v+.104*front*spread];
+   radius*Math.cos(a)-.078*back*v+.063*front*spread-.020*inset*front*spread];
  };
  const rearTail=(u,v)=>{
   const a=2.2+u*1.85,lateral=Math.sin(a),bias=T.MathUtils.smoothstep(v,.12,.91);
@@ -903,11 +913,11 @@ export function buildFurnaceExecutioner(scene,{batch=false}={}){
   const roll=Math.sqrt(Math.max(.065,1-Math.pow(.972*v,2.35)));
   const tail=Math.exp(-((u-.24)**2)/.038);
   const lip=Math.pow(v,3.4);
-  const split=Math.exp(-((u-.54+.11*v)**2)/.011)*lip;
-  const crest=.060*tail*lip-.082*split+.043*lip;
-  const x=.257+.198*roll*c-.021*v+.062*tail*lip-.018*split;
-  const y=1.412+.273*v+.034*c+.029*t*Math.sin(Math.PI*v)+crest;
-  const z=-.051+.184*roll*t-.031*v*v-.029*tail*lip+.014*split;
+  const split=Math.exp(-((u-.56+.11*v)**2)/.011)*lip;
+  const crest=.046*tail*lip-.088*split+.012*lip;
+  const x=.259+.194*roll*c-.034*v+.034*tail*lip-.018*split;
+  const y=1.415+.262*v+.046*c+.018*t*Math.sin(Math.PI*v)+crest;
+  const z=-.051+.185*roll*t-.023*v*v-.015*tail*lip+.014*split;
   return [x,y,z];
  };
  surf('Domed iron shoulder hood','upperL','casing',shell,44,24);
@@ -916,7 +926,7 @@ export function buildFurnaceExecutioner(scene,{batch=false}={}){
   const rim=Math.sin(Math.PI*u)**.6;
   return [x+.008+.008*rim,y+.007*v,z+.010*(2*u-1)];
  },42,18);
- surf('Cast thickness inside the split shoulder rim','upperL','soot',(u,v)=>{
+ surf('Cast thickness inside the split shoulder rim','upperL','charcoal',(u,v)=>{
   const [x,y,z]=shell(u,1);
   return [x-(.018+.025*Math.sin(Math.PI*u))*v,y-.038*v,z+.012*v];
  },40,8);

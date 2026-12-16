@@ -155,22 +155,25 @@ test('Bellows leads with its furnace shoulder and relaxes to the original stance
  assert(original.quaternion.equals(new T.Quaternion()));
 });
 
-test('the fitted diagonal wool stays in front of the dished casting',()=>{
+test('the leather harness stays in front of the dished casting',()=>{
  const scene=new T.Group();
  for(const label of ['head','neck','chest','pelvis','apron','upperL','foreL','handL','thighL','shinL','footL','upperR','foreR','handR','thighR','shinR','footR']){
   const n=new T.Group();n.name=label;scene.add(n);
  }
  buildFurnaceExecutioner(scene);
  scene.updateWorldMatrix(true,true);
- const strap=scene.getObjectByName('Wool bib fitted from the fitted shoulder to the waist');
+ const strap=scene.getObjectByName('Russet leather cross harness');
  const casting=scene.getObjectByName('Drawn and dished chest casting');
  const vertices=strap.geometry.attributes.position;
- for(const j of [4,9,14,19,23]){
-  const n=34*j+17;
+ for(const j of [4,9,14,19,23])for(const i of [4,17,29]){
+  const n=34*j+i;
   const origin=new T.Vector3(vertices.getX(n),vertices.getY(n),.7);
   const hit=new T.Raycaster(origin,new T.Vector3(0,0,-1)).intersectObjects([strap,casting])[0];
-  assert.equal(hit?.object,strap,'the fitted diagonal wool must clear the actual face of the iron');
+  assert.equal(hit?.object,strap,'both stitched edges and the center of the harness must clear the iron');
  }
+ const stitch=scene.getObjectByName('Inset lockstitch on the breast harness');
+ assert(stitch?.parent===strap.parent);
+ assert(stitch.geometry.attributes.position.count>200,'lockstitch should stay part of the strap, not the metal');
 });
 
 test('the eye recess interrupts the mask and three tapered windows read above the jaw',()=>{
