@@ -656,7 +656,7 @@ function formFace(p,s,f,hair,hue,preset,facialHair,eyes){
  }
  if(hair==='Shaved')return;
  if(hair==='Crop'||hair==='Braids'||hair==='Side sweep'||hair==='Waves'||hair==='Locs'||hair==='Bob'||hair==='Quiff'||hair==='Topknot'||hair==='Half-up'||hair==='Twin buns'||hair==='High crest'){
-  const braided=hair==='Braids',swept=hair==='Side sweep',waves=hair==='Waves',locs=hair==='Locs',bob=hair==='Bob',quiff=hair==='Quiff',knot=hair==='Topknot',half=hair==='Half-up',twin=hair==='Twin buns',crest=hair==='High crest',id=f.join(',')+':'+hair;let cap=cropCache.get(id);
+  const crop=hair==='Crop',braided=hair==='Braids',swept=hair==='Side sweep',waves=hair==='Waves',locs=hair==='Locs',bob=hair==='Bob',quiff=hair==='Quiff',knot=hair==='Topknot',half=hair==='Half-up',twin=hair==='Twin buns',crest=hair==='High crest',id=f.join(',')+':'+hair;let cap=cropCache.get(id);
   if(!cap){
    const L=40,A=64,verts=[],uv=[],tris=[],origin=new T.Vector3(0,.041,-.011),look=new T.Vector3(),start=new T.Vector3();
    for(let j=0;j<=L;j++)for(let i=0;i<=A;i++){
@@ -677,9 +677,12 @@ function formFace(p,s,f,hair,hue,preset,facialHair,eyes){
     const hit=ray.intersectObject(sample,false)[0];
     const swell=.0044*Math.exp(-((a-.91)**2)/.46)*Math.sin(Math.PI*v)*face;
     const fibers=.0012*Math.sin(13*a+8*v)*Math.sin(Math.PI*v);
+    const crownLift=crop?.006*Math.exp(-(((v-.48)/.32)**2))*Math.exp(-((Math.atan2(Math.sin(a+.30),Math.cos(a+.30))/.86)**2)):0;
+    const clipped=crop?T.MathUtils.smoothstep(sideAngle,.54,1.27)*(1-T.MathUtils.smoothstep(v,.12,.72)):0;
     const lift=Math.max(swept||waves||bob||half?.0039:.0012,.0009+.0046*Math.sin(Math.PI*.5*v)+.0016*face*v+swell+fibers+(braided?.002*Math.sin(12*a-9*v)*Math.sin(Math.PI*v)-.0035*center*Math.sin(Math.PI*v):bob?.0028*Math.sin(6*a+5*v)*Math.sin(Math.PI*v):sweep)
      +(quiff?.023*quiffLift:0)+(swept?(.019*fringe+.003*Math.cos(a-.35))*Math.sin(Math.PI*v)**.84-.0035*parted:0));
-    const pt=(hit?hit.point:origin.clone().addScaledVector(look,.078)).addScaledVector(look,lift);
+    const clippedLift=T.MathUtils.lerp(lift+crownLift,.00055+.0012*v,clipped);
+    const pt=(hit?hit.point:origin.clone().addScaledVector(look,.078)).addScaledVector(look,clippedLift);
     verts.push(pt.x,pt.y,pt.z);uv.push(u,v);
    }
    for(let j=0;j<L;j++)for(let i=0;i<A;i++){const a=j*(A+1)+i,b=a+A+1;tris.push(a,a+1,b,b,a+1,b+1);}
@@ -697,7 +700,9 @@ function formFace(p,s,f,hair,hue,preset,facialHair,eyes){
    anisotropy:locs?.12:.34,anisotropyRotation:Math.PI*.5,envMapIntensity:.56,
    sheen:.23,sheenColor:shade(H.color.getHex(),1.36),sheenRoughness:.83
   });
-  groom.alphaTest=.5;groom.alphaToCoverage=true;groom.customProgramCacheKey=()=>'character-foundry-crop-weft8:'+hair;
+  groom.alphaTest=crop?.003:.5;groom.alphaToCoverage=!crop;
+  if(crop){groom.transparent=true;groom.side=T.FrontSide;groom.depthWrite=false;}
+  groom.customProgramCacheKey=()=>'character-foundry-crop-weft10:'+hair;
   groom.onBeforeCompile=shader=>{
    shader.vertexShader='varying vec2 foundryScalp;\n'+shader.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\nfoundryScalp=uv;');
    shader.fragmentShader='varying vec2 foundryScalp;\n'+shader.fragmentShader.replace('#include <color_fragment>',`#include <color_fragment>
@@ -721,6 +726,18 @@ function formFace(p,s,f,hair,hue,preset,facialHair,eyes){
     float density=.73+.24*rootShade+.17*mix(.5,comb,antialias)+.13*strandMix;
     float work=.5+.5*sin(foundryScalp.x*194.78+foundryScalp.y*21.);
     diffuseColor.rgb*=density*(.97+.07*work);
+    ${crop?`
+    // Clipper fade is anatomical: the low side and nape show scalp,
+    // while the longer front retains a dark leading edge.
+    float direction=6.283185*foundryScalp.x;
+    float sideBand=smoothstep(.15,.85,1.-cos(direction));
+    float cutStart=.055+.167*sideBand+.014*sin(7.*direction);
+    float grow=smoothstep(cutStart,cutStart+.237,foundryScalp.y);
+    float stubble=.84+.19*cos(6.283185*strand)*antialias;
+    float fineFade=mix(.16*stubble,1.0,grow);
+    diffuseColor.a*=fineFade*smoothstep(0.,.076+.068*sideBand,foundryScalp.y);
+    `:''}
+
    `);
   };
   mesh(p,cap.clone(),groom);
@@ -738,10 +755,10 @@ function formFace(p,s,f,hair,hue,preset,facialHair,eyes){
     pt.copy(v0.fromBufferAttribute(P,a).lerp(v1.fromBufferAttribute(P,a+1),x-i)).lerp(v0.fromBufferAttribute(P,a+65).lerp(v1.fromBufferAttribute(P,a+66),x-i),y-j);
     n.copy(v0.fromBufferAttribute(N,a).lerp(v1.fromBufferAttribute(N,a+1),x-i)).lerp(v0.fromBufferAttribute(N,a+65).lerp(v1.fromBufferAttribute(N,a+66),x-i),y-j).normalize();
    };
-   for(let k=0;k<(quiff?155:swept?120:156);k++){
+   for(let k=0;k<(quiff?155:swept?120:crop?249:156);k++){
     const rand=x=>((Math.sin(x*21.83)*18841.521)%1+1)%1;
-    const key=k*7.191,origin=(rand(key)-.5)*.65,root=.036+rand(key+1)*.62;
-    const reach=(quiff?.26:swept?.19:.12)+.22*rand(key+2),curl=(quiff?-.096:swept?-.10:.040)+.040*rand(key+3),width=.00135+.0031*rand(key+4);
+    const key=k*7.191,origin=(rand(key)-.5)*(crop?.40:.65),root=(crop?.07:.036)+rand(key+1)*(crop?.59:.62);
+    const reach=(quiff?.26:swept?.19:crop?.085:.12)+(crop?.16:.22)*rand(key+2),curl=(quiff?-.096:swept?-.10:crop?-.048:.040)+.040*rand(key+3),width=.00135+(crop?.00175:.0031)*rand(key+4);
     const lift=.00075+(quiff?.0027:.0019)*rand(key+5),base=verts.length/3,tint=.71+.41*rand(key+6);
     for(let j=0;j<=9;j++){
      const t=j/9,center=origin+curl*t**1.34,v=root+reach*t,w=width*3.1*t*(1-t)+width*.12;
