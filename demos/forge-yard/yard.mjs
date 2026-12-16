@@ -1,3 +1,4 @@
+import {createBellowsHeat} from './executioner-bellows-heat.mjs';
 import {createExecutionerFurnaceStage} from './executioner-furnace-stage.mjs';
 import {buildFurnaceExecutioner} from './executioner-furnace-body.mjs';
 import {bindExecutionerMantle} from './executioner-mantle-motion.mjs';
@@ -249,6 +250,7 @@ try{
  const muzzleTrace=mesh(new T.BoxGeometry(.045,.045,1),basic(0xff996b,.88));
  scene.add(shellShot,muzzleTrace);shellShot.visible=muzzleTrace.visible=false;
  let noticeUntil=0,salvoFlash=0,bellowsFlash=null;
+ const bellowsHeat=furnaceBody&&bellows?createBellowsHeat(scene,BELLOWS_BREAK.radius):null;
  const hotDisc=bellows?mesh(new T.CircleGeometry(1,64),basic(0xe87425,.10)):null;
  const hotEdge=bellows?mesh(new T.RingGeometry(.97,1,64),basic(0xffbb62,.92)):null;
  const hotSweep=bellows?mesh(new T.RingGeometry(.91,1,64),basic(0xffd17e,.9)):null;
@@ -818,7 +820,10 @@ try{
    const cast=enemy.bellows&&['windup','active'].includes(enemy.state)&&!enemy.dashHit;
    const origin=cast?enemy.mark:bellowsFlash?.mark;
    const age=bellowsFlash?s.time-bellowsFlash.at:Infinity;
-   hotDisc.visible=hotEdge.visible=!!cast;hotSweep.visible=!cast&&age<.36;
+   hotEdge.visible=!!cast;
+   hotDisc.visible=!!cast&&!bellowsHeat;hotSweep.visible=!bellowsHeat&&!cast&&age<.36;
+   if(bellowsHeat)bellowsHeat.update({origin,casting:!!cast,time:s.time,
+    progress:cast?bellowsPhase(enemy)/BELLOWS_BREAK.wind:0,releaseAge:age});
    if(origin){
     hotDisc.position.set(origin.x,.021,origin.z);hotEdge.position.set(origin.x,.025,origin.z);
     hotDisc.scale.setScalar(BELLOWS_BREAK.radius);hotEdge.scale.setScalar(BELLOWS_BREAK.radius);
