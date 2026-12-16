@@ -272,6 +272,21 @@ def finish(collection,bindings,anchors,style,output):
                     rotate('shinL',(1,0,0),-24*topple-19*buckle)
                     rotate('shinR',(1,0,0),-15*buckle+12*settle)
                     rotate('apron',(1,0,0),-18*buckle+5*settle)
+                    if style.get('heavy_settle',False):
+                        # Knees unfold at different times. Let the boots and open
+                        # palms settle after the plate makes contact, not above it.
+                        heels=seq(t,[(0,0),(.60,0),(.81,.69),(.96,1),(1,1)])
+                        release=seq(t,[(0,0),(.58,0),(.78,.7),(.96,1),(1,1)])
+                        rotate('thighL',(1,0,0),14*heels)
+                        rotate('thighR',(1,0,0),13*heels)
+                        rotate('shinL',(1,0,0),16*heels)
+                        rotate('shinR',(1,0,0),5*heels)
+                        rotate('footL',(1,0,0),16*heels)
+                        rotate('footR',(1,0,0),9*heels)
+                        rotate('upperL',(1,0,0),19*release)
+                        rotate('upperR',(1,0,0),22*release)
+                        rotate('foreL',(1,0,0),48*release)
+                        rotate('foreR',(1,0,0),48*release)
             if name!='Executioner Defeat':
                 translate('pelvis',(sway,-advance,-lowered))
                 rotate('chest',(1,0,0),tilt)

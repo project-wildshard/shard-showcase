@@ -61,7 +61,7 @@ if(options.includes('--surface-delta')){
   'Hardened furnace iron Tangent normals',
  ]);
 }
-if(options.includes('--reaction-delta')){
+if(options.includes('--reaction-delta')||options.includes('--defeat-only')){
  assert.deepEqual(b.meshes,a.meshes,'Reaction-only revision changed exported geometry');
  assert.deepEqual(b.images,a.images,'Reaction-only revision changed embedded textures');
 }
@@ -72,7 +72,7 @@ if(options.includes('--silhouette-delta')){
  assert(specific.length>0&&specific.length<64);
  assert(specific.every(name=>/cheek|enamel cheek|fastening|mantle|wool hem|blanket stitches/i.test(name)),specific.join(', '));
 }
-const allowed=new Set(options.includes('--silhouette-delta')?['Executioner Defeat']:options.includes('--reaction-delta')?
+const allowed=new Set(options.includes('--silhouette-delta')||options.includes('--defeat-only')?['Executioner Defeat']:options.includes('--reaction-delta')?
  ['Executioner Defeat','Executioner Hit']:options.includes('--featured-all')?
  ['Executioner Bellows Break','Executioner Closed Guard','Executioner Defeat','Executioner Hit',
   'Executioner Planted Strike and Return','Executioner Stalk']:options.includes('--impact-delta')?
@@ -83,5 +83,5 @@ const changed=b.clips.filter((c,i)=>JSON.stringify(c)!==JSON.stringify(a.clips[i
 assert.deepEqual(changed,[...allowed],'Only approved action key buffers may change');
 assert.deepEqual(b.clips.map(c=>c.name),a.clips.map(c=>c.name));
 console.log(JSON.stringify({joints:b.joints.length,clips:b.clips.map(c=>c.name),reworkedClips:changed,
- unchangedAnimationChannels:(8-changed.length)*54,meshGeometryParity:options.includes('--impact-delta')||options.includes('--surface-delta')||options.includes('--reaction-delta'),
- embeddedTextureParity:options.includes('--impact-delta')||options.includes('--reaction-delta')||options.includes('--silhouette-delta'),materialOnly:options.includes('--surface-delta'),bakedPbrMaterials:b.textureMaterials,bytes:b.size},null,2));
+ unchangedAnimationChannels:(8-changed.length)*54,meshGeometryParity:options.includes('--impact-delta')||options.includes('--surface-delta')||options.includes('--reaction-delta')||options.includes('--defeat-only'),
+ embeddedTextureParity:options.includes('--impact-delta')||options.includes('--reaction-delta')||options.includes('--silhouette-delta')||options.includes('--defeat-only'),materialOnly:options.includes('--surface-delta'),bakedPbrMaterials:b.textureMaterials,bytes:b.size},null,2));

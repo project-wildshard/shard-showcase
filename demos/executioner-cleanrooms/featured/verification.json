@@ -14,25 +14,30 @@
     "Executioner Defeat"
   ],
   "unchangedAnimationChannels": 378,
-  "meshGeometryParity": false,
+  "meshGeometryParity": true,
   "embeddedTextureParity": true,
   "materialOnly": false,
   "bakedPbrMaterials": 4,
-  "bytes": 5534316,
-  "comparisonParent": "4ca577ed02e424b393ad029860cbb4b8baf8eb91",
-  "generatedModelSha256": "f05203333f8b74889e0f56e00e67071054783536146d516f5d2f6fe171cdcd90",
+  "bytes": 5537364,
+  "comparisonParent": "809e4fd1f4727da3e100d072dc1197f4d04ebe93",
+  "generatedModelSha256": "b2146c805fc69970e55f99d834d1233ba7b5908eca350f37623b81f37d4dd755",
   "groundContact": {
     "samples": 37,
-    "yMin": 0.0037895812798663248,
-    "yMax": 0.007069058848928278,
+    "yMin": 0.0038944241221478895,
+    "yMax": 0.009436719319536213,
     "contacts": [
       "Layered_welt_and_low_heel001",
       "Layered_welt_and_low_heel",
-      "Russet_mantle_|_wrapped_weighted_diagonal_cape",
-      "Broken_run_of_blanket_stitches023"
+      "Russet_mantle_|_wrapped_weighted_diagonal_cape"
     ],
-    "endHeadY": 0.2501133694509801,
-    "endChestY": 0.32268723778914643
+    "endHeadY": 0.3235055874174482,
+    "endChestY": 0.3960792134554544
+  },
+  "settledJointHeightM": {
+    "footL": 0.1314,
+    "footR": 0.2251,
+    "handL": 0.1592,
+    "handR": 0.1717
   },
   "nativeForgeYard": [
     {
@@ -50,7 +55,7 @@
       "standingNormalStrikeHp": 102,
       "timedSpecialDodgeHp": 102,
       "defeatHeroHp": 102,
-      "defeatHeadM": 0.25011,
+      "defeatHeadM": 0.32351,
       "resetEnemyHp": 57,
       "resetHeroHp": 120
     }
@@ -71,11 +76,11 @@
       "standingNormalStrikeHp": 102,
       "timedSpecialDodgeHp": 102,
       "defeatHeroHp": 102,
-      "defeatHeadM": 0.25011,
+      "defeatHeadM": 0.32351,
       "resetEnemyHp": 57,
       "resetHeroHp": 120
     }
   ],
   "unitTests": 14,
-  "scope": "Re-cut mantle, cheeks and their seam geometry only; rest rig and seven actions are unchanged. Defeat re-fits the floor automatically for the new geometry. A one-draw featured-only shadow follows the live rig. Both layouts exercised normal hit, timed Bellows dodge, defeat and restart. No physical phone or public deployment claim."
+  "scope": "Only the featured defeat clip changes. Hands and boots drop asymmetrically after the armor rolls onto the floor. Both desktop and Chromium touch completed pursuit, normal hit, timed Bellows dodge, defeat and reset. Measured actual exported geometry over 37 samples, not just joint height. No physical phone or public deployment claim."
 }
