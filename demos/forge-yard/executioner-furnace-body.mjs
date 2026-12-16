@@ -353,39 +353,46 @@ export function buildFurnaceExecutioner(scene,{batch=false}={}){
  tube('Upper keeper join','chest','brass',[harness(0,.33),harness(.50,.33),harness(1,.33)],.0039);
  rails('Wide saddler belt','pelvis','belt',[[.983,0,0,.174,.14],[1.019,0,0,.182,.152],[1.089,0,.002,.16,.148]]);
  sphere('Flat copper buckle','pelvis','brass',[-.033,1.038,.155],[.042,.034,.012]);
- // Two oversized folds, not random ripples. The front part is tailored to
- // the moving apron; the cloth-side shoulder drops diagonally at the back.
+ // The shoulder cape hangs from an overlap near the collar. Two broad
+ // valleys lead from that pin through the draped side, rather than the
+ // round inflated ruffle of the first cut.
  const mantle=(u,v)=>{
-  const a=-.32+4.46*u;
-  const shoulder=Math.max(0,Math.sin(a)),rear=Math.max(0,-Math.cos(a)),front=Math.max(0,Math.cos(a));
-  const ease=Math.sin(Math.PI*.49*v),soft=v*v*(3-2*v);
-  const tuck=Math.exp(-Math.pow((a-.78+.24*v)/.36,2));
-  const gather=Math.exp(-Math.pow((a-2.90-.32*v)/.42,2));
-  const saddle=(.124+.013*Math.cos(2.4*a))*(1-v)+(.211+.094*shoulder+.077*rear)*ease;
-  const folds=(.025*Math.sin(7.1*a+.85*v)+.013*Math.sin(11.4*a-2.4*v))*(.28+.72*soft);
-  // The cloak goes over the bent cloth-side upper arm, rather than
-  // letting the sleeve hardware break through the visible back panel.
-  const shoulderEase=.144*Math.exp(-((a-1.70)**2)/.62)*
-    T.MathUtils.smoothstep(v,.035,.235)*(1-T.MathUtils.smoothstep(v,.62,.95));
-  const r=saddle+folds+.044*tuck*Math.sin(Math.PI*v)-.023*gather*v+shoulderEase;
-  const drop=(.155+.29*shoulder+.447*rear+.055*front)*Math.pow(v,1.33);
-  const stitchPull=(.025*tuck-.035*gather)*Math.sin(Math.PI*.83*v);
-  const hem=(.018*Math.cos(8*u)+.012*Math.sin(19*u)+.008*Math.cos(43*u))*v**4;
-  return [-.054-r*Math.sin(a),1.661-.044*Math.sin(a)-drop+hem+stitchPull,
-   r*Math.cos(a)-.062*rear*v+.088*front*soft];
+  const a=-.32+4.46*u, shoulder=Math.max(0,Math.sin(a));
+  const rear=Math.max(0,-Math.cos(a)),front=Math.max(0,Math.cos(a));
+  const ease=Math.sin(Math.PI*.48*v), softness=v*v*(3-2*v);
+  const pas=T.MathUtils.smoothstep(v,.17,.91);
+  const crest=Math.exp(-((a-.94-.18*v)**2)/.080);
+  const deep=Math.exp(-((a-1.22-.31*v)**2)/.072);
+  const second=Math.exp(-((a-2.48-.28*v)**2)/.134);
+  const fold=(.054*crest-.039*deep+.038*second)*(.31+.69*softness);
+  const weave=(.012*Math.sin(9.2*a+2.4*v)+.006*Math.sin(15.1*a-2.2*v))*softness;
+  const shoulderEase=.149*Math.exp(-((a-1.70)**2)/.65)*
+   T.MathUtils.smoothstep(v,.035,.235)*(1-T.MathUtils.smoothstep(v,.63,.95));
+  const sweep=(.124+.011*Math.cos(2.4*a))*(1-v)+(.191+.093*shoulder+.066*rear)*ease;
+  const r=sweep+fold+weave+shoulderEase;
+  const droop=(.149+.255*shoulder+.402*rear+.056*front)*(v**1.31);
+  const hem=(.020*Math.cos(9*u)+.011*Math.sin(20*u)+.006*Math.cos(41*u))*v**4;
+  return [-.054-r*Math.sin(a)-.018*rear*pas,1.667-.045*Math.sin(a)-droop+hem+.016*crest*pas,
+   r*Math.cos(a)-.061*rear*v+.088*front*softness];
  };
  const rearTail=(u,v)=>{
-  const a=2.39+u*1.67, lateral=Math.sin(a);
-  const sweep=.156+.239*v+.026*Math.sin(13.2*u+2.7*v)*v;
-  const split=1-.33*Math.exp(-Math.pow((u-.71)/.11,2));
-  const fall=(.34+.24*Math.sin(Math.PI*u)*split)*v**1.14;
-  return [-.046-sweep*lateral-.041*v,1.196-fall+.030*Math.sin(16.1*u)*v**4,-.243-sweep*.30*v+.045*Math.cos(9.0*u+2.4*v)*v];
+  const a=2.38+u*1.7,lateral=Math.sin(a);
+  const deep=Math.exp(-((u-.44-.08*v)**2)/.031);
+  const crest=Math.exp(-((u-.63+.052*v)**2)/.028);
+  const sweep=.143+.215*v+.022*Math.sin(12*u+2.6*v)*v;
+  const fall=(.385+.22*Math.sin(Math.PI*u)-.065*Math.exp(-((u-.72)**2)/.013))*v**1.13;
+  return [-.043-sweep*lateral-.029*v,1.188-fall+.023*Math.sin(13.1*u)*v**4,
+   -.226-sweep*.31*v+.044*crest*v-.036*deep*v];
  };
  const mantleParts=[surf('Crimson tapered rear waist fly','pelvis','cloth',rearTail,25,24),
   tube('Rolled rear fly binding','pelvis','belt',Array.from({length:19},(_,j)=>rearTail(j/18,.988)),.0038),
-  surf('Crimson mourning mantle','chest','cloth',mantle,36,26),
+  surf('Crimson mourning mantle','chest','cloth',mantle,43,31),
   tube('Weathered black wool binding','chest','throat',Array.from({length:27},(_,i)=>mantle(i/26,.987)),.0045)];
- for(const a of [.23,.44,.59]){
+ const mantleAnchor=mantle(.19,.16);mantleAnchor[2]+=.014;
+ sphere('Blackened pin at the shoulder overlap','chest','belt',mantleAnchor,[.018,.018,.009]);
+ const pinFace=mantleAnchor.map((x,k)=>k===2?x+.006:x);
+ sphere('Flattened shoulder fastening','chest','brass',pinFace,[.012,.013,.005]);
+ for(const a of [.21,.40,.59]){
   mantleParts.push(tube('Gathered spine seam','chest','belt',Array.from({length:8},(_,i)=>mantle(a+.027*(i/7)**1.6,.17+.63*i/7).map((v,k)=>v+(k===2?-.004:0))),.0034));
  }
  // Pin the yoke, moving binding, seams, and wool from the same field.
