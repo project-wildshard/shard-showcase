@@ -135,3 +135,40 @@ test('the closer-cut apron follows an advancing knee and rests off the floor',()
   assert(world.y>=.00897,'fallen apron has no cloth vertices underground');
  }
 });
+
+test('Bellows leads with its furnace shoulder and relaxes to the original stance',()=>{
+ const scene=new T.Group();
+ for(const label of ['head','neck','chest','pelvis','apron','upperL','foreL','handL','thighL','shinL','footL','upperR','foreR','handR','thighR','shinR','footR']){
+  const n=new T.Group();n.name=label;scene.add(n);
+ }
+ const body=buildFurnaceExecutioner(scene);
+ const load=scene.getObjectByName('Pressure visual pivot upperL');
+ const breast=scene.getObjectByName('Pressure visual pivot chest');
+ const original=scene.getObjectByName('upperL');
+ body.update(.96,.7,false,0,.8);
+ assert(load.rotation.y<-.16&&breast.rotation.y>.15);
+ body.update(.96,1,false,0,1.24);
+ assert(breast.position.z>.031&&load.rotation.z<-.09);
+ body.update(0,0,false,0,1.87);
+ assert(load.quaternion.equals(new T.Quaternion()));
+ assert.equal(breast.position.lengthSq(),0);
+ assert(original.quaternion.equals(new T.Quaternion()));
+});
+
+test('the fitted leather harness stays in front of the dished casting',()=>{
+ const scene=new T.Group();
+ for(const label of ['head','neck','chest','pelvis','apron','upperL','foreL','handL','thighL','shinL','footL','upperR','foreR','handR','thighR','shinR','footR']){
+  const n=new T.Group();n.name=label;scene.add(n);
+ }
+ buildFurnaceExecutioner(scene);
+ scene.updateWorldMatrix(true,true);
+ const strap=scene.getObjectByName('Fitted oxhide diagonal harness');
+ const casting=scene.getObjectByName('Drawn and dished chest casting');
+ const vertices=strap.geometry.attributes.position;
+ for(const j of [4,9,14,19,23]){
+  const n=17*j+8;
+  const origin=new T.Vector3(vertices.getX(n),vertices.getY(n),.7);
+  const hit=new T.Raycaster(origin,new T.Vector3(0,0,-1)).intersectObjects([strap,casting])[0];
+  assert.equal(hit?.object,strap,'strap seam must stay above the actual face of the iron');
+ }
+});

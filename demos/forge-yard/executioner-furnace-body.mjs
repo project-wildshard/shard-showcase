@@ -250,50 +250,71 @@ export function buildFurnaceExecutioner(scene){
   if(normals.length)add('Woven mail throat: polished links','neck',mergeGeometries(normals),'edge');
   for(const g of [...links,...normals,ring])g.dispose();
  }
- // The torso has a long tapered sternum, in one plow shape rather than
- // pectoral domes. The material break follows the neck-to-belt bias.
+ // The chest is a single dished casting, open at the clavicles and
+ // floating above three lames. Shape the contour rather than paneling it.
  rails('Quilted undercoat','chest','throat',[[1.03,0,-.012,.154,.116],[1.21,0,-.016,.178,.132],[1.40,.004,-.015,.230,.145],[1.54,0,-.018,.217,.118],[1.595,0,-.01,.139,.083]]);
+ const breadth=v=>.141+.108*Math.sin(Math.PI*.72*v);
  const keel=(u,v)=>{
   const q=2*u-1,k=Math.abs(q);
-  return [q*(.135+.133*v)-.019*(1-v),1.082+.49*v+.074*k*(1-v)-.085*k*v,
-   .116+.116*Math.sin(v*2.3)*(1-.79*k*k)+.038*(1-k**.72)-.025*(v-.4)**2];
+  const cut=.09*Math.exp(-((q+.075)**2)/.112)*v**5;
+  const upperCut=.047*k**4*v**3;
+  const rib=.095*Math.sin(v*2.06)*(1-.81*k**2);
+  const crown=.064*(1-k**1.5);
+  return [q*breadth(v)-.013*(1-v),1.141+.430*v+.025*k*(1-v)-upperCut-cut,
+   .091+rib+crown-.022*(v-.45)**2+.008*Math.sin(3.7*q)*v];
  };
- surf('Sloped single breast forge','chest','iron',keel,31,24);
- surf('Rolled breast rim behind the shoulder bands','chest','casing',(u,v)=>{
-  const [x,y,z]=keel(u,1);
-  return [x*(1-.021*v),y-.043*v,z-.047*v];
- },30,7);
- // Turn the breast into the visible flank and close it with the dark backing.
- for(const k of [-1,1]){
-  const covered=k<0,travel=covered?.067:.137;
+ surf('Drawn and dished chest casting','chest','iron',keel,38,28);
+ for(const v of [.01,.998])surf('Turned rim of the chest casting','chest','casing',(u,d)=>{
+  const [x,y,z]=keel(u,v);
+  return [x*(1-.034*d),y+(v<.5?.014:-.016)*d,z-.030*d];
+ },37,5);
+ const rimCurve=(v)=>Array.from({length:27},(_,i)=>keel(i/26,v));
+ tube('Rolled neckline under the mail','chest','edge',rimCurve(.995),.0048);
+ tube('Burnished low arc across the breast','chest','edge',rimCurve(.022),.0037);
+ // The iron curls under each arm; the cloth-side closure remains low
+ // profile, leaving the covered sleeve's clearance field untouched.
+ for(const side of [-1,1]){
+  const covered=side<0,travel=covered?.061:.131;
   const flank=(u,v)=>{
-   const a=k*(.81+u*.98);
-   const x=((covered?.153:.164)+travel*v)*Math.sin(a);
-   const z=((covered?.131:.142)+(covered?.054:.072)*Math.sin(v*1.9))*Math.cos(a);
-   return [x,1.172+(covered?.361:.390)*v+.054*Math.sin(Math.PI*u)*v,z-.013*v];
+   const a=side*(.84+u*.98);
+   const x=((covered?.149:.163)+travel*v)*Math.sin(a);
+   const z=((covered?.128:.141)+(covered?.049:.073)*Math.sin(v*1.9))*Math.cos(a);
+   return [x,1.172+(covered?.352:.383)*v+.048*Math.sin(Math.PI*u)*v,z-.014*v];
   };
-  surf('Folded underarm plastron','chest','casing',flank,19,14);
-  tube('Roll into the leather cuff','chest','edge',Array.from({length:9},(_,j)=>flank(.07,.18+.57*j/8)),.0042);
+  surf('Folded underarm plastron','chest','casing',flank,20,14);
+  tube('Rolled return at the underarm','chest','edge',Array.from({length:10},(_,j)=>flank(.09,.18+.57*j/9)),.0042);
  }
  for(let i=0;i<3;i++){
-  const y=1.11+.052*i,r=.158+.013*i;
-  rails('Overlapping lower steel rib '+i,'chest',i===0?'casing':'iron',[[y,0,.006,r,.139],[y+.044,0,.005,r+.018,.158]],-1.28,1.28,22);
+  const y=1.063+.044*i,w=.15+.011*i;
+  const lame=(u,v)=>{
+   const a=(2*u-1)*1.31,k=Math.cos(a);
+   return [w*Math.sin(a)+.006*i,
+    y+.054*v+.038*(1-k)-.008*Math.sin(2*a)*v,
+    .017+(.137+.009*i)*k+.008*Math.sin(Math.PI*v)*k];
+  };
+  surf('Floating lower lame '+i,'chest',i===0?'casing':'iron',lame,23,11);
+  tube('Hem on the floating lame '+i,'chest','edge',Array.from({length:15},(_,j)=>lame(j/14,.07)),.0025);
  }
- tube('Burnished breast break','chest','edge',[keel(0,0),keel(.30,.04),keel(.51,0),keel(.76,.039),keel(1,0)],.0052);
+ // Project the diagonal strap over the real casting, including its side
+ // return, instead of drawing an independent curve that clips into steel.
  const harness=(u,v)=>{
-  const q=2*u-1;
-  const path=.178-.328*v-.015*Math.sin(Math.PI*v);
-  return [path+.023*q,1.494-.347*v+.008*q,
-   .162+.089*Math.sin(Math.PI*v*.91)+.007*(1-q*q)-.013*Math.sin(Math.PI*v)**4];
+  const q=2*u-1,x=.175-.245*v+.021*q-.027*Math.sin(Math.PI*v),y=1.506-.390*v+.012*q;
+  let lo=0,hi=1,z=0;
+  for(let j=0;j<13;j++){
+   const t=(lo+hi)*.5,k=T.MathUtils.clamp(((x+.013*(1-t))/breadth(t)+1)*.5,0,1),point=keel(k,t);
+   z=point[2];
+   if(point[1]>y)hi=t;else lo=t;
+  }
+  return [x,y,z+.014+.009*(1-q*q)];
  };
- surf('Flat cut diagonal leather harness','chest','belt',harness,14,23);
- for(const u of [.035,.965])tube('Pressed leather seam at strap edge','chest','throat',Array.from({length:16},(_,j)=>harness(u,j/15)),.0028);
- for(const v of [.25,.36,.49,.62,.76]){
+ surf('Fitted oxhide diagonal harness','chest','belt',harness,16,27);
+ for(const u of [.035,.965])tube('Warm seam along the harness','chest','brass',Array.from({length:21},(_,j)=>harness(u,j/20)),.0016);
+ for(const v of [.27,.45,.55,.65,.75]){
   const pos=harness(.50,v);pos[2]+=.0038;
-  sphere('Blackened harness pin','chest','brass',pos,[.0065,.0065,.0032]);
+  sphere('Blackened harness pin','chest','brass',pos,[.0056,.0056,.0028]);
  }
- for(const u of [0,1])tube('Broken harness sliding keeper','chest','brass',[harness(u,.34),harness(u,.29),harness(u,.25)],.0034);
- tube('Upper keeper join','chest','brass',[harness(0,.25),harness(.50,.249),harness(1,.25)],.0034);
+ for(const u of [0,1])tube('Harness sliding keeper','chest','brass',[harness(u,.41),harness(u,.38),harness(u,.33)],.0039);
+ tube('Upper keeper join','chest','brass',[harness(0,.33),harness(.50,.33),harness(1,.33)],.0039);
  rails('Wide saddler belt','pelvis','belt',[[.983,0,0,.174,.14],[1.019,0,0,.182,.152],[1.089,0,.002,.16,.148]]);
  sphere('Flat copper buckle','pelvis','brass',[-.033,1.038,.155],[.042,.034,.012]);
  // Two oversized folds, not random ripples. The front part is tailored to
@@ -667,17 +688,22 @@ export function buildFurnaceExecutioner(scene){
   update(open,heat,settled,float=0,phase=0){
    const compress=settled?0:T.MathUtils.smoothstep(phase,.17,.86)*(1-T.MathUtils.smoothstep(phase,.89,1.17));
    const press=settled?0:T.MathUtils.smoothstep(phase,.93,1.19)*(1-T.MathUtils.smoothstep(phase,1.31,1.69));
+   // Present the firing shoulder to the opponent early, recoil on release,
+   // then let the head reacquire before the chest settles. The display
+   // pivots are separate from the original gameplay and attachment bones.
+   const present=settled?0:T.MathUtils.smoothstep(phase,.27,.72)*(1-T.MathUtils.smoothstep(phase,1.12,1.49));
+   const returnDrag=settled?0:T.MathUtils.smoothstep(phase,1.19,1.36)*(1-T.MathUtils.smoothstep(phase,1.39,1.82));
    const h=pressure.get('head'),n=pressure.get('neck'),c=pressure.get('chest');
-   h.rotation.set(.13*compress-.16*press,0,-.047*compress+.055*press);
-   h.position.z=-.020*compress+.021*press;
-   n.rotation.z=-.022*compress+.035*press;
-   c.rotation.set(.068*compress-.085*press,0,-.045*compress+.054*press);
-   c.position.z=-.022*compress+.028*press;
+   h.rotation.set(.143*compress-.21*press+.064*returnDrag,-.098*present+.09*returnDrag,-.075*compress+.061*press);
+   h.position.z=-.018*compress+.022*press;
+   n.rotation.set(-.018*present,.055*present,-.032*compress+.045*press);
+   c.rotation.set(.081*compress-.144*press+.038*returnDrag,.17*present-.11*press,-.065*compress+.093*press);
+   c.position.set(-.025*compress+.009*press,0,-.026*compress+.038*press);
    const left=pressure.get('upperL'),right=pressure.get('upperR');
-   left.rotation.z=.10*compress-.085*press;
-   right.rotation.z=-.049*compress+.06*press;
-   pressure.get('foreL').rotation.x=.075*compress-.085*press;
-   pressure.get('foreR').rotation.x=-.055*compress+.04*press;
+   left.rotation.set(-.072*present+.088*press,-.19*present+.074*press,.164*compress-.14*press+.077*returnDrag);
+   right.rotation.set(.048*present,-.031*press,-.063*compress+.085*press);
+   pressure.get('foreL').rotation.set(.095*compress-.152*press,.069*present,-.047*press);
+   pressure.get('foreR').rotation.x=-.077*compress+.052*press;
    const fingers=settled?0:Math.min(1,open*1.24);
    for(const {hinge,q,axis,reach} of grips){
     hinge.quaternion.copy(q).multiply(rot.setFromAxisAngle(axis,-fingers*reach));
