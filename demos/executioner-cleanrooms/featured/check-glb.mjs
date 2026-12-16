@@ -151,6 +151,14 @@ if(options.includes('--bellows-silhouette-delta')){
    ([joint])=>!/^(upper|fore|hand)[LR]$/.test(joint));
  assert.deepEqual(nonArm(b),nonArm(a),'The actual stance, release timing and body path cannot change');
 }
+if(options.includes('--gusset-delta')){
+ assert.deepEqual(b.meshes.map(([name])=>name),a.meshes.map(([name])=>name));
+ const altered=b.meshes.filter((m,i)=>JSON.stringify(m)!==JSON.stringify(a.meshes[i]));
+ assert.equal(altered.length,1);
+ assert.match(altered[0][0],/^Waist and saddle pelvis/);
+ assert.deepEqual(b.images,a.images);
+ assert.deepEqual(b.morphs,a.morphs);
+}
 if(options.includes('--fitted-mantle-delta')){
  const cloth=/^(Russet mantle|Tucked rolled wool hem|Broken run of blanket stitches)/;
  assert.deepEqual(b.meshes.map(([name])=>name),a.meshes.map(([name])=>name));
@@ -231,4 +239,4 @@ console.log(JSON.stringify({joints:b.joints.length,clips:b.clips.map(c=>c.name),
  unchangedAnimationChannels:(8-changed.length)*54,
  identicalActionChannels:b.clips.reduce((total,clip,i)=>total+clip.channels.filter((c,j)=>
    JSON.stringify(c)===JSON.stringify(a.clips[i].channels[j])).length,0),mantleMorphs:b.morphs.length,meshGeometryParity:options.includes('--bellows-silhouette-delta')||options.includes('--lead-turn-delta')||options.includes('--mantle-motion-delta')||options.includes('--impact-delta')||options.includes('--surface-delta')||options.includes('--reaction-delta')||options.includes('--defeat-only'),
- embeddedTextureParity:options.includes('--fitted-mantle-delta')||options.includes('--closed-cuirass-delta')||options.includes('--canted-mask-delta')||options.includes('--seam-batch-delta')||options.includes('--bellows-silhouette-delta')||options.includes('--rear-tail-delta')||options.includes('--lead-turn-delta')||options.includes('--mantle-motion-delta')||options.includes('--impact-delta')||options.includes('--reaction-delta')||options.includes('--silhouette-delta')||options.includes('--defeat-only')||options.includes('--visor-armour-delta')||options.includes('--visor-mantle-delta')||options.includes('--cuisse-delta'),materialOnly:options.includes('--surface-delta'),bakedPbrMaterials:b.textureMaterials,bytes:b.size},null,2));
+ embeddedTextureParity:options.includes('--gusset-delta')||options.includes('--fitted-mantle-delta')||options.includes('--closed-cuirass-delta')||options.includes('--canted-mask-delta')||options.includes('--seam-batch-delta')||options.includes('--bellows-silhouette-delta')||options.includes('--rear-tail-delta')||options.includes('--lead-turn-delta')||options.includes('--mantle-motion-delta')||options.includes('--impact-delta')||options.includes('--reaction-delta')||options.includes('--silhouette-delta')||options.includes('--defeat-only')||options.includes('--visor-armour-delta')||options.includes('--visor-mantle-delta')||options.includes('--cuisse-delta'),materialOnly:options.includes('--surface-delta'),bakedPbrMaterials:b.textureMaterials,bytes:b.size},null,2));

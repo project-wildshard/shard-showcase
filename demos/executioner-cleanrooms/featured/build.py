@@ -330,6 +330,20 @@ for o,b in B:
    pattern.data[loop.index].uv=((q.x+.23)/.46,(q.z-1.01)/.615)
  if o.name.startswith('Waist leather belt'):
   o.data.materials[0]=belt_hide
+ if o.name.startswith('Waist and saddle pelvis'):
+  # Pull the back into a tailored trouser gusset below the belt rather
+  # than leaving the oversized solid hip roll from the mannequin.
+  for v in o.data.vertices:
+   x,y,z=v.co
+   aft=max(0,min(1,y/.108))
+   smooth=aft*aft*(3-2*aft)
+   seat=exp(-((z-.935)/.052)**2)
+   v.co=(x*(1-.052*seat*smooth),y-.031*seat*smooth,z+.007*seat*smooth)
+  o.data.materials[0]=black_wool
+  pattern=o.data.uv_layers.new(name='Saddle gusset cut')
+  for loop in o.data.loops:
+   x,y,z=o.data.vertices[loop.vertex_index].co
+   pattern.data[loop.index].uv=((math.atan2(y,x)%math.tau)/math.tau,(z-.88)*2.74)
 neckmat=base.mat('Oiled black mail backing',(.043,.041,.034),.47,.71)
 stud=base.mat('Smoked brass clamps',(.148,.080,.032),.75,.49)
 for o,b in B:

@@ -10,19 +10,17 @@
     "Executioner Step Turn L",
     "Executioner Step Turn R"
   ],
-  "reworkedClips": [
-    "Executioner Defeat"
-  ],
-  "unchangedAnimationChannels": 378,
-  "identicalActionChannels": 431,
+  "reworkedClips": [],
+  "unchangedAnimationChannels": 432,
+  "identicalActionChannels": 432,
   "mantleMorphs": 3,
   "meshGeometryParity": false,
   "embeddedTextureParity": true,
   "materialOnly": false,
   "bakedPbrMaterials": 5,
-  "bytes": 5979408,
-  "comparisonParent": "2426c6349573d2cead7f879d1aab70c33a9c392b",
-  "generatedModelSha256": "4e0685d12b67925f375e164ea961be2a1b1ff34c8890403f7df4160bced14c78",
+  "bytes": 5987544,
+  "comparisonParent": "02e996da39839005e91a8b6b3d3b77141e7de4bd",
+  "generatedModelSha256": "5a1fd7f06b0602aefcfe852e218944f98f4db351872206313f5f65228e670e29",
   "groundContact": {
     "samples": 37,
     "yMin": 0.0038944241221478895,
@@ -36,141 +34,21 @@
       "Russet_mantle_|_wrapped_weighted_diagonal_cape"
     ]
   },
-  "mantleAgainstArmProxyOnly": [
-    {
-      "proxyOnly": true,
-      "vertexSampleCount": 846,
-      "rollup": {
-        "Executioner Closed Guard": {
-          "n": 18,
-          "max": 3,
-          "mean": 3
-        },
-        "Executioner Stalk": {
-          "n": 18,
-          "max": 3,
-          "mean": 3
-        },
-        "Executioner Planted Strike and Return": {
-          "n": 18,
-          "max": 43,
-          "mean": 9.9
-        },
-        "Executioner Bellows Break": {
-          "n": 18,
-          "max": 3,
-          "mean": 3
-        },
-        "Executioner Step Turn L": {
-          "n": 18,
-          "max": 3,
-          "mean": 3
-        },
-        "Executioner Step Turn R": {
-          "n": 18,
-          "max": 3,
-          "mean": 3
-        }
-      }
-    },
-    {
-      "proxyOnly": true,
-      "vertexSampleCount": 846,
-      "rollup": {
-        "Executioner Closed Guard": {
-          "n": 18,
-          "max": 0,
-          "mean": 0
-        },
-        "Executioner Stalk": {
-          "n": 18,
-          "max": 0,
-          "mean": 0
-        },
-        "Executioner Planted Strike and Return": {
-          "n": 18,
-          "max": 43,
-          "mean": 5
-        },
-        "Executioner Bellows Break": {
-          "n": 18,
-          "max": 0,
-          "mean": 0
-        },
-        "Executioner Step Turn L": {
-          "n": 18,
-          "max": 0,
-          "mean": 0
-        },
-        "Executioner Step Turn R": {
-          "n": 18,
-          "max": 0,
-          "mean": 0
-        }
-      }
-    }
-  ],
-  "nativeForgeYard": [
-    {
-      "attempt": "featured",
-      "name": "desktop",
-      "forearmTuck": {
-        "ordinaryMax": 1,
-        "bellowsMax": 0,
-        "bellowsFrames": 39
-      },
-      "viewport": [
-        1024,
-        650
-      ],
-      "trustedChromiumTouch": false,
-      "stalkShotMeters": 0.576,
-      "normalGuardWeight": 0.7143,
-      "guardReleasedAtSpecial": true,
-      "approachMeters": 1.872,
-      "standingNormalStrikeHp": 102,
-      "timedSpecialDodgeHp": 102,
-      "defeatHeroHp": 102,
-      "defeatHeadM": 0.32351,
-      "resetEnemyHp": 57,
-      "resetHeroHp": 120,
-      "mantleAtStalk": 0.4483,
-      "mantleAtBellows": 0.9642,
-      "mantleOnFloor": 0
-    }
-  ],
-  "emulatedPortraitChromium": [
-    {
-      "attempt": "featured",
-      "name": "portrait",
-      "forearmTuck": {
-        "ordinaryMax": 1,
-        "bellowsMax": 0,
-        "bellowsFrames": 39
-      },
-      "viewport": [
-        402,
-        874
-      ],
-      "trustedChromiumTouch": true,
-      "stalkShotMeters": 0.56,
-      "normalGuardWeight": 0.7143,
-      "guardReleasedAtSpecial": true,
-      "approachMeters": 1.856,
-      "standingNormalStrikeHp": 102,
-      "timedSpecialDodgeHp": 102,
-      "defeatHeroHp": 102,
-      "defeatHeadM": 0.32351,
-      "resetEnemyHp": 57,
-      "resetHeroHp": 120,
-      "mantleAtStalk": 0.4526,
-      "mantleAtBellows": 0.9642,
-      "mantleOnFloor": 0
-    }
-  ],
-  "unitTests": {
-    "javascript": 17,
-    "python": 1
+  "nativeLeftFlank": {
+    "appearance": "featured",
+    "flank": "left",
+    "viewport": [
+      1180,
+      700
+    ],
+    "nativeKeyboard": true,
+    "gaitMetres": 1.92,
+    "startedDuringPose": "windup",
+    "completedTurnRadians": -1.5708,
+    "visibleModelPixels": 275.84,
+    "pose": "move",
+    "mantleAfterTurn": 0.5209,
+    "errors": []
   },
-  "scope": "Narrow the forward shoulder of the existing mantle and fit it for the ordinary crossing arm, without altering attack timings or any combat rule. Ordinary turn and Bellows retain the previous trailing wool. Floor re-fit touches only the defeat root translation. The comparison counts sampled vertices near arm capsules, not authoritative mesh collisions; full fight also verified in desktop Chromium and emulated touch. Sparse collar mesh normals discard only components at or below 0.0001."
+  "scope": "Reshape and remap only the existing pelvis under-layer. Same joints, timing, all eight clips, mantle shape targets and baked channels. Native keyboard flank proof for this exact build; earlier full desktop and emulated touch proof are for the parent."
 }
