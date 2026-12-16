@@ -6,14 +6,16 @@ function murmur(seed){let x=(seed|0)^0x3f3f3f3f;x=Math.imul(x^(x>>>16),0x45d9f3b
 // The marks follow the actual cheek and jaw surface. Exclude the lip and
 // nostril regions; keep the beard separate from all heads/skin choices.
 export function beardDensity(x,y,z){
- const a=Math.abs(x),jawEdge=-.028+.44*(a-.063);
+ const a=Math.abs(x),jawEdge=-.033+.52*(a-.062)+.004*Math.sin(34*x);
  const lower=T.MathUtils.smoothstep(y,-.112,-.088);
- const cheek=1-T.MathUtils.smoothstep(y,jawEdge-.009,jawEdge+.005);
+ const cheek=(1-T.MathUtils.smoothstep(y,jawEdge-.013,jawEdge+.003))*(.58+.42*(1-T.MathUtils.smoothstep(a,.026,.073)));
  const front=T.MathUtils.smoothstep(z,.010,.042);
  const mouth=(1-T.MathUtils.smoothstep(a,.023,.033))*(1-T.MathUtils.smoothstep(Math.abs(y+.050),.008,.014));
  const moustache=(1-T.MathUtils.smoothstep(a,.024,.032))*T.MathUtils.smoothstep(y,-.043,-.038)*
   (1-T.MathUtils.smoothstep(y,-.032,-.026))*T.MathUtils.smoothstep(z,.080,.094);
- return Math.max(moustache*.83,lower*cheek*front)*(1-mouth);
+ const sideburn=T.MathUtils.smoothstep(a,.067,.085)*(1-T.MathUtils.smoothstep(a,.095,.108))*
+  T.MathUtils.smoothstep(y,-.070,-.049)*(1-T.MathUtils.smoothstep(y,.013,.031))*T.MathUtils.smoothstep(z,.004,.023);
+ return Math.max(moustache*.89,lower*cheek*front,sideburn*.59)*(1-mouth);
 }
 
 export function addFacialStrands(parent,base,head,key){
@@ -32,7 +34,7 @@ export function addFacialStrands(parent,base,head,key){
    total+=cross.crossVectors(u.subVectors(b,a),v.subVectors(c,a)).length()*.5;
    bundles.push([j,total]);
   }
-  for(let i=1;i<=4200;i++){
+  for(let i=1;i<=5700;i++){
    const k=i*27,draw=murmur(k)*total;let lo=0,hi=bundles.length-1;
    while(lo<hi){const mid=(lo+hi)>>1;if(bundles[mid][1]<draw)lo=mid+1;else hi=mid;}
    if(!bundles.length)break;
@@ -41,11 +43,12 @@ export function addFacialStrands(parent,base,head,key){
    pos.fromBufferAttribute(locations,j0).multiplyScalar(w0).addScaledVector(a.fromBufferAttribute(locations,j1),w1).addScaledVector(b.fromBufferAttribute(locations,j2),w2);
    const d=beardDensity(pos.x,pos.y,pos.z);if(murmur(k+9)>.90*d)continue;
    norm.fromBufferAttribute(normal,j0).multiplyScalar(w0).addScaledVector(n0.fromBufferAttribute(normal,j1),w1).addScaledVector(n1.fromBufferAttribute(normal,j2),w2).normalize();
-   const length=(.0017+.0038*murmur(k+12))*d,width=.00010+.000115*murmur(k+15);
-   tangent.set(.24*Math.sign(pos.x)+.13*(murmur(k+18)-.5),-.95,-.11);
+   const length=(.0017+.0038*murmur(k+12))*d,width=.000055+.000095*murmur(k+15);
+   const upperLip=pos.z>.082&&pos.y>-.043;
+   tangent.set((upperLip?.57:.21)*Math.sign(pos.x)+.30*(murmur(k+18)-.5),-.90,-.20);
    tangent.addScaledVector(norm,-tangent.dot(norm)).normalize();
    perp.crossVectors(norm,tangent).normalize();
-   const vtx=vertices.length/3,light=.57+.44*murmur(k+21);
+   const vtx=vertices.length/3,light=.66+.41*murmur(k+21);
    for(let step=0;step<3;step++){
     const f=step/2,w=width*(1-.94*f);
     q.copy(pos).addScaledVector(tangent,length*f).addScaledVector(norm,.00019+length*.24*f*(1-.58*f));

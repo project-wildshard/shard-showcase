@@ -20,7 +20,7 @@ const hairPalette=[0x211914,0x3f281a,0x692e21,0xac8351,0xa8a6a4];
 const material=(color,roughness=.72,metalness=.0)=>new T.MeshStandardMaterial({color,roughness,metalness,side:T.DoubleSide});
 function skinSurface(color,region,brow=0x211914,facialHair='Clean-shaven'){
  const m=material(color,.69);
- m.customProgramCacheKey=()=>'foundry-skin-grain-v6:'+region;
+ m.customProgramCacheKey=()=>'foundry-skin-grain-v7:'+region;
  m.onBeforeCompile=sh=>{
   const faceMap=region==='face';
   if(faceMap){sh.uniforms.faceDetail={value:detailMap};sh.uniforms.browTint={value:new T.Color(brow)};sh.uniforms.beardStrength={value:facialHair==='Short beard'?1:facialHair==='Stubble'?.54:0};}
@@ -79,14 +79,15 @@ function skinSurface(color,region,brow=0x211914,facialHair='Clean-shaven'){
     float browWidth=.0018*sqrt(max(.0,1.-eyebrowT*eyebrowT))+.00024;
     float browFade=exp(-pow((h.y-browArc)/browWidth,2.))*(1.-smoothstep(.78,1.,abs(eyebrowT)));
     diffuseColor.rgb=mix(diffuseColor.rgb,browTint,browFade*frontal*.49);
-    float ax=abs(h.x),jawEdge=-.028+.44*(ax-.063);
-    float beardL=smoothstep(-.112,-.088,h.y)*(1.-smoothstep(jawEdge-.009,jawEdge+.005,h.y))*smoothstep(.010,.042,h.z);
+    float ax=abs(h.x),jawEdge=-.033+.52*(ax-.062)+.004*sin(34.*h.x);
+    float beardL=smoothstep(-.112,-.088,h.y)*(1.-smoothstep(jawEdge-.013,jawEdge+.003,h.y))*smoothstep(.010,.042,h.z)*(.58+.42*(1.-smoothstep(.026,.073,ax)));
     float mouth=(1.-smoothstep(.023,.033,ax))*(1.-smoothstep(.008,.014,abs(h.y+.050)));
     float moustache=(1.-smoothstep(.024,.032,ax))*smoothstep(-.043,-.038,h.y)*(1.-smoothstep(-.032,-.026,h.y))*smoothstep(.080,.094,h.z);
-    float beardArea=max(moustache*.83,beardL)*(1.-mouth);
-    float hairGrain=smoothstep(.31,.72,flNoise(h*1063.));
+    float sideburn=smoothstep(.067,.085,ax)*(1.-smoothstep(.095,.108,ax))*smoothstep(-.070,-.049,h.y)*(1.-smoothstep(.013,.031,h.y))*smoothstep(.004,.023,h.z);
+    float beardArea=max(max(moustache*.89,beardL),sideburn*.59)*(1.-mouth);
+    float hairGrain=smoothstep(.24,.78,flNoise(h*vec3(1140.,420.,1100.)));
     float detail=mix(.52,hairGrain,1.-smoothstep(.24,1.1,length(fwidth(h))*1063.));
-    diffuseColor.rgb=mix(diffuseColor.rgb,browTint,beardStrength*beardArea*(.34+.42*detail));
+    diffuseColor.rgb=mix(diffuseColor.rgb,browTint,beardStrength*beardArea*(.32+.40*detail));
 
    `:''}
 
