@@ -32,7 +32,7 @@ const hairPalette=[0x211914,0x3f281a,0x692e21,0xac8351,0xa8a6a4];
 const material=(color,roughness=.72,metalness=.0)=>new T.MeshStandardMaterial({color,roughness,metalness,side:T.DoubleSide});
 function skinSurface(color,region,brow=0x211914,facialHair='Clean-shaven',hero=false,mouthWidth=.027){
  const m=new T.MeshPhysicalMaterial({color,roughness:.65,metalness:0,side:T.DoubleSide,ior:1.39,specularIntensity:.57,clearcoat:.12,clearcoatRoughness:.43});
- m.customProgramCacheKey=()=>'foundry-skin-grain-v13:'+region+':'+hero;
+ m.customProgramCacheKey=()=>'foundry-skin-grain-v14:'+region+':'+hero;
  m.onBeforeCompile=sh=>{
   const faceMap=region==='face';
   if(faceMap){sh.uniforms.mouthWidth={value:mouthWidth};sh.uniforms.faceDetail={value:detailMap};sh.uniforms.browTint={value:new T.Color(brow)};sh.uniforms.beardStrength={value:facialHair==='Short beard'?1:facialHair==='Stubble'?.54:0};}
@@ -149,6 +149,25 @@ function skinSurface(color,region,brow=0x211914,facialHair='Clean-shaven',hero=f
    float det=dot(dpdx,tx);
    vec3 dSurface=sign(det)*(dFdx(detailHeight)*tx+dFdy(detailHeight)*ty)*1.14;
    normal=normalize(max(abs(det),1.e-9)*normal-dSurface);
+  `).replace('#include <opaque_fragment>',`
+   #if NUM_DIR_LIGHTS > 0
+    // Thin cartilage passes warm light even on the shadow side. Keep
+    // thicker flesh opaque; strength comes from the device's live lights.
+    float earShell=${faceMap?'ear*smoothstep(.071,.092,abs(h.x))':'0.0'};
+    float noseWing=${faceMap?'flZone(vec2(abs(h.x),h.y),vec2(.015,-.024),vec2(.008,.011))*frontal':'0.0'};
+    float tissueWear=.72+.25*pattern;
+    vec3 lightThrough=vec3(0.);
+    for(int lightIndex=0;lightIndex<NUM_DIR_LIGHTS;lightIndex++){
+     vec3 facing=directionalLights[lightIndex].direction;
+     float nearEdge=pow(1.-max(0.,dot(normal,normalize(vViewPosition))),1.6);
+     float backScatter=pow(max(0.,dot(-normal,facing)),1.9);
+     float edgeScatter=smoothstep(.19,.81,dot(-normalize(vViewPosition),facing));
+     float held=(.027*earShell+.011*noseWing)*tissueWear;
+     lightThrough+=directionalLights[lightIndex].color*held*(.68*backScatter+.32*edgeScatter)*(.41+.59*nearEdge);
+    }
+    outgoingLight+=lightThrough*vec3(1.0,.27,.18)*mix(vec3(.48),vec3(1.0),sqrt(clamp(diffuseColor.rgb,0.,1.)));
+   #endif
+   #include <opaque_fragment>
   `);
  };
  return m;
