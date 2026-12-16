@@ -1,3 +1,4 @@
+import {createExecutionerFurnaceStage} from './executioner-furnace-stage.mjs';
 import {buildFurnaceExecutioner} from './executioner-furnace-body.mjs';
 import {bindExecutionerMantle} from './executioner-mantle-motion.mjs';
 import {executionerContact} from './executioner-contact.mjs';
@@ -132,6 +133,7 @@ try{
  let gantryClock=0;
  const tideNotice=$('tide');
  const dressing=coast?createBreakwaterDressing(scene,COVER):createFoundryDressing(scene,COVER);
+ if(furnaceBody)createExecutionerFurnaceStage(scene);
  if(furnaceLight||furnaceBody)scene.traverse(o=>{
   if(o.isMesh&&o.material&&!o.material.transparent)o.receiveShadow=true;
  });

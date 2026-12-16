@@ -1,10 +1,11 @@
 // Original procedural visual for one Executioner. Uses the existing bind
 // skeleton and spar timings, never the old visible geometry.
 import * as T from 'three';
+import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js';
 
 const color=(hex)=>new T.Color(hex);
 const materials={
- iron:[0x252929,0x656057,.76,.56], edge:[0x666056,0xa69779,.68,.43], casing:[0x171d1e,0x3c4443,.73,.61],
+ iron:[0x373b3c,0x908882,.76,.43], edge:[0x71716e,0xcbc1ac,.68,.37], casing:[0x212727,0x575c5a,.73,.54],
  ivory:[0xb79c71,0xffefd5,.22,.41], throat:[0x1c1a19,0x45403a,.25,.77],
  cloth:[0x4c1619,0xad4a38,.03,.91], belt:[0x30211d,0x815638,.11,.77],
  brass:[0x6c3d1f,0xcda15f,.69,.43], soot:[0x090909,0x1c1a19,.03,.90],
@@ -24,9 +25,9 @@ export function buildFurnaceExecutioner(scene){
   if(['iron','edge','casing','ivory','cloth'].includes(id)){
    material.customProgramCacheKey=()=>`executioner-surface:${id}`;
    material.onBeforeCompile=shader=>{
-    shader.vertexShader='varying vec3 vFoundryRest;\n'+shader.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\nvFoundryRest=position;');
+    shader.vertexShader='attribute float forgeWear; varying vec3 vFoundryRest; varying float vForgeWear;\n'+shader.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\nvFoundryRest=position;vForgeWear=forgeWear;');
     shader.fragmentShader=`
-     varying vec3 vFoundryRest;
+     varying vec3 vFoundryRest; varying float vForgeWear;
      float forgeHash(vec3 p) {
       p=fract(p*vec3(.1031,.1030,.0973)); p+=dot(p,p.yxz+33.33);
       return fract((p.x+p.y)*p.z);
@@ -46,18 +47,28 @@ export function buildFurnaceExecutioner(scene){
       float oxide=smoothstep(.54,.79,.66*broad+.34*mottles);
       float grit=smoothstep(.64,.86,detail);
       diffuseColor.rgb*=mix(1.,.25,oxide*.73+grit*.14);
-      roughnessFactor=clamp(roughnessFactor+oxide*.36,0.,1.);
+      roughnessFactor=clamp(roughnessFactor+oxide*.36,0.,1.);\n      float surfaceHeight=.0010*mottles-.00034*oxide;
      `:id==='cloth'?`
       float lean=.5+.5*sin(620.*(p.y+.35*p.x)+6.*broad);
       diffuseColor.rgb*=.79+.32*broad+.20*mottles+.19*cutoff*lean;
-      roughnessFactor=clamp(roughnessFactor+.051*lean,0.,1.);
+      roughnessFactor=clamp(roughnessFactor+.051*lean,0.,1.);\n      float surfaceHeight=.00095*mottles+.00025*cutoff*lean;
      `:`
-      float draw=smoothstep(.62,.93,forgeNoise(p*vec3(131.,9.,104.)));
+      float draw=smoothstep(.62,.89,forgeNoise(p*vec3(159.,12.,131.)));
+      float lip=clamp(vForgeWear,0.,1.)*(.61+.39*mottles);
+      float gritMask=smoothstep(.57,.82,mottles)*cutoff;
       float scale=smoothstep(.48,.82,.68*broad+.32*mottles);
       diffuseColor.rgb*=.69+.48*broad+.25*detail+.34*draw;
       diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.106,.039,.018),scale*.25);
-      roughnessFactor=clamp(roughnessFactor+.31*scale-.15*draw,0.,1.);
+      diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.38,.37,.33),lip*.52);
+      roughnessFactor=clamp(roughnessFactor+.22*scale-.10*draw-.18*lip,.21,.77);
+      float surfaceHeight=.00114*mottles+.00043*detail-.00050*scale-.00037*gritMask;
      `}
+    `).replace('#include <normal_fragment_maps>',`#include <normal_fragment_maps>
+     vec3 px=dFdx(-vViewPosition),py=dFdy(-vViewPosition);
+     vec3 dx=cross(py,normal),dy=cross(normal,px);
+     float dh=dot(px,dx);
+     vec3 relief=sign(dh)*(dFdx(surfaceHeight)*dx+dFdy(surfaceHeight)*dy)/max(1e-9,abs(dh));
+     normal=normalize(normal-relief*min(.63,.32/max(.00001,length(relief))));
     `);
    };
   }
@@ -76,6 +87,7 @@ export function buildFurnaceExecutioner(scene){
  const add=(name,bone,g,finish,hinge)=>{
   const swatch=mats[finish], mat=swatch?.material??(finish==='ember'?ember:fire);
   if(swatch){
+   if(!g.hasAttribute('forgeWear'))g.setAttribute('forgeWear',new T.Float32BufferAttribute(new Float32Array(g.attributes.position.count),1));
    const p=g.attributes.position,n=g.attributes.normal, data=new Float32Array(p.count*3);
    for(let i=0;i<p.count;i++){
     vertex.fromBufferAttribute(p,i);
@@ -93,20 +105,32 @@ export function buildFurnaceExecutioner(scene){
   return o;
  };
  const surf=(name,bone,finish,fn,n=20,m=12,hinge)=>{
-  const p=[],ind=[];
-  for(let j=0;j<=m;j++)for(let i=0;i<=n;i++)p.push(...fn(i/n,j/m));
+  const p=[],ind=[],wear=[];
+  for(let j=0;j<=m;j++)for(let i=0;i<=n;i++){
+   const u=i/n,v=j/m;
+   p.push(...fn(u,v));
+   wear.push(Math.exp(-Math.min(u,1-u,v,1-v)*22.)*(.70+.30*Math.sin(u*19.7+v*58.3)));
+  }
   for(let j=0;j<m;j++)for(let i=0;i<n;i++){const a=j*(n+1)+i;ind.push(a,a+1,a+n+2,a,a+n+2,a+n+1);}
-  const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(p,3));g.setIndex(ind);g.computeVertexNormals();
+  const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(p,3));g.setAttribute('forgeWear',new T.Float32BufferAttribute(wear,1));g.setIndex(ind);g.computeVertexNormals();
   return add(name,bone,g,finish,hinge);
  };
  // Cross-section rows: height, x, center z, half width, half depth.
  const rails=(name,bone,finish,rows,a=-Math.PI,b=Math.PI,n=21,hinge)=>{
   const g=surf(name,bone,finish,(u,v)=>{
    const f=Math.min(rows.length-1.00001,v*(rows.length-1)),i=Math.floor(f),t=f-i;
-   const [y,x,z,rx,rz]=rows[i].map((v,k)=>T.MathUtils.lerp(v,rows[i+1][k],t));
+   const y=T.MathUtils.lerp(rows[i][0],rows[i+1][0],t);
+   const tangent=(lo,hi)=>lo*hi>0?2*lo*hi/(lo+hi):0;
+   const shape=k=>{
+    const p0=rows[Math.max(0,i-1)][k],p1=rows[i][k],p2=rows[i+1][k],p3=rows[Math.min(rows.length-1,i+2)][k];
+    const v0=tangent(p1-p0,p2-p1),v1=tangent(p2-p1,p3-p2);
+    const h00=(2*t-3)*t*t+1,h10=((t-2)*t+1)*t,h01=(3-2*t)*t*t,h11=(t-1)*t*t;
+    return h00*p1+h10*v0+h01*p2+h11*v1;
+   };
+   const [x,z,rx,rz]=[1,2,3,4].map(shape);
    const q=T.MathUtils.lerp(a,b,u),sh=Math.sin(q),ch=Math.cos(q);
    return [x+rx*sh,y,z+rz*ch];
-  },n,3*(rows.length-1),hinge);
+  },n,4*(rows.length-1),hinge);
   return g;
  };
  const tube=(name,bone,finish,pts,r=.009,hinge)=>{
@@ -160,7 +184,28 @@ export function buildFurnaceExecutioner(scene){
   surf('Rounded mask breathing slat','head','iron',section,20,5);
   tube('Flush collar of worn visor metal','head','edge',Array.from({length:11},(_,j)=>section(j/10,0)),.0026);
  }
- rails('High collar','neck','belt',[[1.53,0,0,.124,.102],[1.62,-.005,0,.126,.114],[1.67,-.009,-.005,.103,.105]]);
+ rails('Mail hood leather backing','neck','throat',[[1.50,0,0,.155,.108],[1.59,-.005,0,.132,.125],[1.667,-.009,-.005,.122,.114]]);
+ // One indexed surface per metal, not a draw per link. Thin blackened
+ // links over the leather make the longer flexible throat read as mail.
+ {
+  const links=[], normals=[];
+  const ring=new T.TorusGeometry(.0080,.00165,4,9);
+  for(let band=0;band<9;band++){
+   const y=1.508+band*.0168;
+   const reach=.154-band*.00385;
+   for(let j=0;j<18;j++){
+    const a=(j-8.5+(band%2)*.5)*.146;
+    const g=ring.clone();
+    g.rotateX((band%2?-1:1)*.57);
+    g.rotateY(a);
+    g.translate(Math.sin(a)*reach,y,.124*Math.cos(a)+.017+.005*Math.sin(11*a));
+    (j%6===band%6?normals:links).push(g);
+   }
+  }
+  if(links.length)add('Woven mail throat: dark interlinked steel','neck',mergeGeometries(links),'casing');
+  if(normals.length)add('Woven mail throat: polished links','neck',mergeGeometries(normals),'edge');
+  for(const g of [...links,...normals,ring])g.dispose();
+ }
  // The torso has a long tapered sternum, in one plow shape rather than
  // pectoral domes. The material break follows the neck-to-belt bias.
  rails('Quilted undercoat','chest','throat',[[1.03,0,-.012,.154,.116],[1.21,0,-.016,.178,.132],[1.40,.004,-.015,.230,.145],[1.54,0,-.018,.217,.118],[1.595,0,-.01,.139,.083]]);
@@ -194,9 +239,9 @@ export function buildFurnaceExecutioner(scene){
   const a=-.20+4.27*u, rear=Math.max(0,-Math.cos(a));
   const fold=(.038*Math.sin(5.7*a+1.6*v)+.022*Math.cos(8.6*a-2.8*v))*v;
   const span=.103+(.244+.117*rear)*Math.sin(v*1.35)+fold;
-  const f=Math.sin(Math.PI*u)**1.1,drop=(.075+.30*f+.37*rear)*v**1.31;
+  const f=Math.sin(Math.PI*u)**1.1,drop=(.105+.29*f+.32*rear+.052*Math.sin(a)**2)*v**1.31;
   const hem=(.028*Math.cos(7*u)+.017*Math.sin(23*u)+.012*Math.cos(41*u))*v**4;
-  return [-.054-span*Math.sin(a),1.653-.05*Math.sin(a)-drop+hem,span*Math.cos(a)-.094*v*rear];
+  return [-.060-span*Math.sin(a),1.659-.034*Math.sin(a)-drop+hem,span*Math.cos(a)-.094*v*rear+.046*v*Math.max(0,Math.cos(a))];
  };
  const mantleParts=[surf('Crimson mourning mantle','chest','cloth',mantle,36,26),
   tube('Weathered black wool binding','chest','throat',Array.from({length:27},(_,i)=>mantle(i/26,.987)),.0045)];
@@ -216,8 +261,8 @@ export function buildFurnaceExecutioner(scene){
  }
  const pocket=(u,v,s)=>{
   const q=2*u-1, r=s<0?1:.73, off=s<0?-.073:.022;
-  const xs=off-.106*v*r+q*(.043+.027*Math.sin(v*1.45)-.009*v*v);
-  const folds=(.015*Math.cos(5.4*u-1.6*v)+.012*Math.cos(12.5*u+2.4*v))*v;
+  const xs=off-.088*v*r+q*(.050+.036*Math.sin(v*1.45)-.009*v*v);
+  const folds=(.026*Math.cos(5.4*u-1.6*v)+.016*Math.cos(12.5*u+2.4*v))*v;
   const cut=.049*q+.028*Math.sin(4*u+.2)-.019*Math.sin(13*u);
   return [xs,1.031-(.49+cut)*v*r,.163+(.224+.025*q)*v**.72+folds+s*.022*v];
  };
@@ -240,7 +285,19 @@ export function buildFurnaceExecutioner(scene){
   limb('Heavy diagonal breeches','thigh','throat',[[.53,.17,.025,.065,.077],[.66,.158,.004,.070,.088],[.83,.136,0,.104,.119],[1.008,.116,-.002,.108,.114]]);
   limb('Cased thigh cop','thigh','iron',[[.63,.167,.008,.059,.088],[.73,.146,.017,.095,.103],[.89,.132,.027,.101,.113],[.947,.107,.011,.075,.076]],-1.35,1.35);
   limb('Tapered roughout gaiter','shin','belt',[[.076,.205,-.004,.064,.057],[.167,.195,-.008,.064,.063],[.386,.177,.003,.082,.087],[.548,.167,.024,.064,.074]]);
-  limb('Creased greave and knee prow','shin','iron',[[.177,.199,.003,.066,.061],[.309,.193,.006,.078,.076],[.477,.175,.025,.098,.103],[.553,.167,.037,.097,.126],[.601,.169,.018,.066,.077]],-1.36,1.36);
+  limb('Fluted greave','shin','iron',[[.157,.200,.003,.063,.064],[.249,.195,.006,.073,.090],[.394,.182,.015,.094,.092],[.486,.174,.019,.096,.096]],-1.37,1.37);
+  const cop=(u,v)=>{
+   const q=2*u-1,a=q*1.40;
+   return [s*.171+(.087+.034*Math.sin(Math.PI*v))*Math.sin(a),
+    .477+.123*v+.036*q*q*(v-.45),.039+(.097+.044*Math.sin(Math.PI*v))*Math.cos(a)-.010*v];
+  };
+  surf('Beaten knee cop with rolled flanges','shin'+side,'iron',cop,24,18);
+  tube('Burnished knee cop edge','shin'+side,'edge',Array.from({length:13},(_,i)=>cop(i/12,.024)),.0037);
+  const leg=(u,v)=>{
+   const q=2*u-1;
+   return [s*(.200-.022*v)+q*(.025+.02*v),.173+.296*v,.082+.024*v+.018*(1-q*q)*Math.sin(Math.PI*v)];
+  };
+  surf('Drawn seam in the curved shin','shin'+side,'iron',leg,14,20);
   limb('Lasted iron toe with low flat sole','foot','throat',[[.014,.207,.062,.077,.144],[.047,.206,.074,.082,.147],[.089,.206,.065,.079,.137],[.142,.204,.007,.063,.069]]);
   limb('Raised toe shell','foot','iron',[[.036,.206,.076,.080,.141],[.067,.206,.077,.079,.147],[.099,.205,.062,.071,.116]],-.99,.99);
  }

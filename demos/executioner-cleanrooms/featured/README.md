@@ -54,3 +54,5 @@ The original rig and clip timings still drive the fight; the optional Three.js b
 CLEANROOM_SKIN=furnace CLEANROOM_BELLOWS_RECOVERY=1 CLEANROOM_HERO=base \
 node demos/forge-yard/cleanroom-smoke.mjs http://127.0.0.1:5355/demos/forge-yard/ /tmp/furnace-spar featured
 ```
+
+The staged Three.js encounter adds clerestory lighting and weathered flooring only to the opt-in route. The linked mail, rolled knee plates, cloth and worn surface response are generated in the browser from source. The original model stays available without the skin switch; the same spar timings and round reset are used for both. Use `hero=base` for local review without optional Walker costume exports.
