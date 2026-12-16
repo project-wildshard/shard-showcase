@@ -5,11 +5,25 @@ export function fitIvory(slot,rig,draw){
  const slate=finish(0x32303b,'linen'),oxblood=finish(0x56373b,'hide'),ivory=finish(0xd8c2a1,'pearl'),edge=finish(0x7e5b46,'hide'),gold=material(0xb29560,.47,.45);
  const dark=material(0x242027,.83);
  const curve=(fn,t,n=24)=>Array.from({length:n},(_,i)=>fn(i/(n-1),t));
+ const vambraceLining=(a,tall=false)=>{
+  const bound=(u,v)=>{
+   const theta=(u-.5)*Math.PI*2,r=b.arm*(.596+.221*v);
+   return [r*Math.sin(theta),(-.221+(.046+(tall?.024:0))*v+.008*Math.sin(theta)*v)*L,
+    .001+(.035+.012*v)*Math.cos(theta)];
+  };
+  surface(a.fore,oxblood,bound,36,15);
+  for(const t of [.045,.942])strip(a.fore,t>.8?edge:dark,curve(bound,t),.00255);
+ };
  if(slot==='body'){
-  loft(spine,slate,fit(trunk.slice(0,-1),.028,.019));
+  loft(spine,slate,fit(trunk.slice(0,-1),.021,.016));
+  const gusset=(u,v)=>{
+   const a=(u-.5)*2*Math.PI,c=Math.cos(a),d=Math.max(0,c);
+   return [(.055+.057*v)*Math.sin(a),(.372-.062*v-.022*d)*L,.011+(.046+.064*v)*c];
+  };
+  surface(spine,oxblood,gusset,46,16);
+  for(const h of [.11,.88])strip(spine,edge,curve(gusset,h,36),.00175);
   for(const a of arms){
-   loft(a.arm,slate,fit(a.bicep.slice(1),.012,.010));
-   loft(a.fore,oxblood,[row(-.211*L,b.arm*.62,.033),row(-.167*L,b.arm*.78,.043)]);
+   vambraceLining(a);
   }
   for(const side of [-1,1])for(const back of [false,true]){
    // Individually curved clavicle and flank arcs meet in a locked center
@@ -145,7 +159,7 @@ export function fitIvory(slot,rig,draw){
    surface(spine,ivory,stole,19,23);
    strip(spine,gold,Array.from({length:23},(_,j)=>stole(.88,j/22)),.0021);
    const arm=arms.find(a=>a.s===side);
-   loft(arm.arm,slate,fit(arm.bicep.slice(1),.015,.015));loft(arm.fore,slate,fit(arm.forearm.slice(0,-1),.015,.017));
+   vambraceLining(arm,true);
   }
   loft(spine,oxblood,[row(-.051*L,b.hip+.036,.139),row(-.025*L,b.hip+.035,.142),row(.018*L,b.waist+.046,.141)]);
   for(const [i,l] of legs.entries()){
