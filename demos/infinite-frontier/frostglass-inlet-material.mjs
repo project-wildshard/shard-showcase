@@ -143,11 +143,26 @@ export function coatFrostglass(material){
        silt=mix(silt,vec3(.339,.275,.189),thinWrack*.53);
        rock=mix(rock,silt,waterfront*.89);
       }
+      // Salt joints and layered warm iron on the outer dry headlands.
+      // Keep the wet shore and the slate waterfront course untouched.
+      float promontory=smoothstep(801.,862.,m.x)*(1.-smoothstep(1318.,1425.,m.x));
+      promontory*=smoothstep(-1225.,-1122.,m.y)*(1.-smoothstep(-812.,-737.,m.y));
+      promontory*=smoothstep(26.,44.,y)*(1.-smoothstep(122.,179.,y));
+      if(promontory>.001){
+       float fold=fBm(vec2(m.x*.035+m.y*.061,y*.048-m.y*.021)+41.);
+       float joint=1.-abs(2.*fBm(vec2(m.x*.047+y*.025,m.y*.013)-27.)-1.);
+       float stripe=y*.248+m.y*.083+m.x*.117+(fold-.52)*4.8;
+       float strata=mix(.50,.5+.5*cos(stripe+.56*sin(stripe*2.29)),1.-smoothstep(.35,1.6,fwidth(stripe)));
+       vec3 cliff=mix(vec3(.112,.160,.157),vec3(.486,.380,.250),.39*strata+.32*fold+.18*grit);
+       cliff*=1.-.33*smoothstep(.52,.88,joint)*slope;
+       cliff=mix(cliff,vec3(.179,.258,.163),smoothstep(.48,.70,fold)*(1.-slope*.85)*.61);
+       rock=mix(rock,cliff,promontory*.90);
+      }
       diffuseColor.rgb=mix(diffuseColor.rgb,rock,fade*.99);
       roughnessFactor=mix(roughnessFactor,.92-.21*wet,fade);
      }
     }
    }`);
  };
- material.customProgramCacheKey=()=>cache()+':frostglass-wet-slate-cold-slip-broken-cliff-stacks-shingle-bank-needle-shale-cathedral-ridge-foothill-cover-tide-coast';
+ material.customProgramCacheKey=()=>cache()+':frostglass-wet-slate-cold-slip-broken-cliff-stacks-shingle-bank-needle-shale-cathedral-ridge-foothill-cover-tide-coast-dry-battered-headlands';
 }

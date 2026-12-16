@@ -1,0 +1,13 @@
+import assert from 'node:assert/strict';
+import {frostBatteredHeadlandHeight as shape,EAST_HEADLANDS as tops} from './frostglass-battered-headlands.mjs';
+import {frostglassSeat} from './frostglass-inlet-field.mjs';
+import {height,noise} from './world.mjs';
+const crest=tops.map(({s,v})=>{const p=frostglassSeat(s,v);return height(p.x,p.z);});
+assert(crest.every(x=>Number.isFinite(x)&&x>48)&&Math.max(...crest)>120);
+assert.equal(shape(1053,-907,7,noise),7);
+assert.equal(shape(462,-712,45,noise),45);
+assert.equal(shape(1222,-647,22,noise),22);
+assert.equal(shape(725,-988,80,noise),80);
+assert.equal(shape(1191,-1004,170,noise),170);
+assert(tops.some(({s,v})=>shape(s,v,60,noise)>94));
+console.log(JSON.stringify({crest:crest.map(Math.round),protectedWater:true}));

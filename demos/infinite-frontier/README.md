@@ -3481,3 +3481,11 @@ Five roof-mounted workshop pots carry small, clock-driven smoke plumes into the 
 ```sh
 node demos/infinite-frontier/capture-frostglass-harbor-roof-flues-native.mjs LOCAL_REVIEW_URL OUTPUT_DIR
 ```
+
+### Frostglass: broken strata on the outer harbor shoulder
+
+Four weathered coastal shoulders replace a smooth crescent beyond the old harbor. Height and color changes stay on dry land above the quay; the street, low waterline and offshore hull route retain their grades.
+
+```sh
+node demos/infinite-frontier/capture-frostglass-battered-headlands-native.mjs LOCAL_REVIEW_URL OUTPUT_DIR
+```
