@@ -20,7 +20,7 @@ const hairPalette=[0x211914,0x3f281a,0x692e21,0xac8351,0xa8a6a4];
 const material=(color,roughness=.72,metalness=.0)=>new T.MeshStandardMaterial({color,roughness,metalness,side:T.DoubleSide});
 function skinSurface(color,region,brow=0x211914,facialHair='Clean-shaven'){
  const m=material(color,.69);
- m.customProgramCacheKey=()=>'foundry-skin-grain-v7:'+region;
+ m.customProgramCacheKey=()=>'foundry-skin-grain-v8:'+region;
  m.onBeforeCompile=sh=>{
   const faceMap=region==='face';
   if(faceMap){sh.uniforms.faceDetail={value:detailMap};sh.uniforms.browTint={value:new T.Color(brow)};sh.uniforms.beardStrength={value:facialHair==='Short beard'?1:facialHair==='Stubble'?.54:0};}
@@ -69,9 +69,14 @@ function skinSurface(color,region,brow=0x211914,facialHair='Clean-shaven'){
     float spot=smoothstep(.69,.91,flNoise(h*vec3(405.,486.,424.)))*sunPatch;
     float spotAA=1.-smoothstep(.30,1.25,length(fwidth(h))*440.);
     diffuseColor.rgb*=1.-.15*spot*spotAA;
-    float lipPigment=lip*smoothstep(.074,.094,h.z);
-    float lipLines=sin(h.x*1600.+flNoise(h*317.)*4.)*.014*spotAA;
-    diffuseColor.rgb*=mix(vec3(1.),vec3(1.08,.78,.80)*(1.+lipLines),lipPigment*.46);
+    float lipFront=smoothstep(.077,.093,h.z);
+    float lipCrest=-.043+.0019*flZone(vec2(abs(h.x),0.),vec2(.007,0.),vec2(.005,1.))-.004*smoothstep(.014,.030,abs(h.x));
+    float upperLip=exp(-pow((h.y-lipCrest)/.0049,2.));
+    float lowerLip=exp(-pow((h.y+.0565)/.005,2.));
+    float lipWidth=1.-smoothstep(.015,.028,abs(h.x));
+    float lipLines=sin(h.x*1900.+flNoise(h*317.)*4.)*.029*spotAA;
+    diffuseColor.rgb*=mix(vec3(1.),vec3(.92,.61,.66)*(1.+lipLines),upperLip*lipWidth*lipFront*.46);
+    diffuseColor.rgb*=mix(vec3(1.),vec3(1.08,.73,.72)*(1.+lipLines),lowerLip*lipWidth*lipFront*.48);
     float outerEar=ear*(1.-frontal);
     diffuseColor.rgb*=mix(vec3(1.),vec3(1.04,.86,.88),outerEar*.38);
     float eyebrowT=(abs(h.x)-.0345)/.0187;
@@ -366,6 +371,18 @@ function formFace(p,s,f,hair,hue,preset,facialHair,eyes){
    for(let j=0;j<mix.length;j++)d+=faceMorphs[j][i+c]*mix[j];
    points[i+c]+=.009*Math.tanh(d/.009)*blend;
   }
+  // Reconstruct lip landmarks without breaking the atlas or changing the
+  // closed mouth topology. The paired philtral columns taper into the nose.
+  const faceFall=(d,r)=>Math.exp(-((d/r)**2));
+  const frontM=smooth(z,.072,.087);
+  const ax=Math.abs(x), cupidY=-.042+.0019*faceFall(ax-.007,.005)-.004*smooth(ax,.014,.030);
+  const deltaLip=.00148*faceFall(y-cupidY,.0042)*faceFall(x,.021)
+   +.00210*faceFall(y+.0569,.0051)*faceFall(x,.021)
+   -.00074*faceFall(y+.0636,.0031)*faceFall(x,.015);
+  const taper=smooth(y,-.043,-.038)*(1-smooth(y,-.030,-.025));
+  const philtrum=taper*(.0013*faceFall(ax-.0067,.0033)-.00115*faceFall(x,.0044));
+  const corner=-.00074*faceFall(ax-.027,.0043)*faceFall(y+.050,.0054);
+  points[i+2]+=(deltaLip+philtrum+corner)*frontM;
   if(preset==='Angular'){
    // A hand-directed hero sculpt, constrained away from the lids/lip seam.
    // Maintain real asymmetry without changing the head or gear pivots.
@@ -408,14 +425,18 @@ function formFace(p,s,f,hair,hue,preset,facialHair,eyes){
  const irisColor=shade(EYE_TONES[eyes]??({Square:0x795638,Heart:0x647980,Fine:0x756b44,Long:0x70817a})[preset]??0x56624a,1);
  const gaze={value:new T.Vector2(.056,.023)};
  p.userData.gaze=gaze.value;
- globe.customProgramCacheKey=()=>'foundry-single-cornea-v2';
+ globe.customProgramCacheKey=()=>'foundry-single-cornea-v3';
  globe.onBeforeCompile=shader=>{
   shader.uniforms.irisTone={value:irisColor};shader.uniforms.ocularGaze=gaze;
   shader.vertexShader='varying vec3 ocularRest;\n'+shader.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\nocularRest=position;');
   shader.fragmentShader='varying vec3 ocularRest; uniform vec3 irisTone; uniform vec2 ocularGaze;\n'+shader.fragmentShader.replace('#include <color_fragment>',`#include <color_fragment>
    vec2 lens=(ocularRest.xy-ocularGaze)*vec2(1.09,1.);
    float radius=length(lens),angle=atan(lens.y,lens.x),w=max(.006,fwidth(radius));
-   float fiber=.57+.17*sin(37.*angle+15.*radius)+.13*cos(69.*angle-9.*radius)+.09*sin(111.*angle+21.*radius);
+   float spokes=angle+.044*sin(angle*7.+17.*radius)+.016*cos(angle*31.-21.*radius);
+   float fibers=.57+.19*sin(37.*spokes+15.*radius)+.13*cos(69.*spokes-9.*radius)+.09*sin(111.*spokes+21.*radius);
+   float fiber=mix(.54,fibers,1.-smoothstep(.025,.16,fwidth(spokes)));
+   float collarette=exp(-pow((radius-.278-.015*sin(8.*angle))/.043,2.));
+   fiber+=.12*collarette;
    float cornealDepth=smoothstep(.15,.31,radius);
    vec3 stroma=mix(irisTone*.43,irisTone*1.24+vec3(.043,.028,.012),clamp(fiber,0.,1.));
    vec3 limbus=mix(stroma,irisTone*.25,smoothstep(.321,.416,radius)*.91);
@@ -423,7 +444,7 @@ function formFace(p,s,f,hair,hue,preset,facialHair,eyes){
    float pupil=1.-smoothstep(.172-w,.172+w,radius);
    stroma=mix(stroma,vec3(.009,.008,.007),pupil);
    float vein=smoothstep(.972,.997,sin(angle*11.+radius*17.+sin(angle*9.)))*smoothstep(.71,.91,radius);
-   vec3 sclera=mix(vec3(.67,.64,.56),vec3(.48,.27,.24),.20*smoothstep(.46,1.,radius)+.12*vein);
+   vec3 sclera=mix(vec3(.64,.60,.55),vec3(.44,.28,.26),.29*smoothstep(.46,1.,radius)+.13*vein);
    float iris=1.-smoothstep(.391-w,.421+w,radius);
    diffuseColor.rgb=mix(sclera,stroma,iris*step(0.,ocularRest.z));
   `);
