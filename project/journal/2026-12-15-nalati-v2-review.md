@@ -30,3 +30,11 @@ captioned "Weak:", most of them fights where the foe hides in the grass,
 and four of the clips are flagged the same way. Those lessons are FM20. The two
 reviewers are now on `08bc26a`, which differs from `ea626aa` only in
 `docs/media/` and `tools/media/`.
+
+Both blind drafts are in. Opus scored V2 6.15 and Codex 6.59, which
+puts the pair close to R1's merged 6.16, short of the jump Dunes made
+today. Both played to the ending. Both loved the horse (Tulpar, the
+herd, the convoy, the race). Both found the fights hidden or toothless:
+grass and rain hide attacks, and a full-heal flask means no one dies.
+Opus also flags the bow staying third person in the saddle and a slow
+first five minutes. The merge is next.
