@@ -354,54 +354,52 @@ export function buildFurnaceExecutioner(scene,{batch=false}={}){
  const jaw=(u,v)=>{
   const q=2*u-1,k=Math.abs(q), chinEase=T.MathUtils.smoothstep(v,.42,1);
   const sill=1.806+(visorLine(q)-1.806)*(1-.74*T.MathUtils.smoothstep(v,.035,.63));
-  return [q*(.106-.042*chinEase)-.015*v,sill-.036-.136*v-.005*Math.sin(Math.PI*v)*q,
-   .137+.046*(1-k**2)-.037*v+.010*Math.sin(Math.PI*v)*k];
+  const keel=Math.max(0,1-Math.abs(q+.11)/.89);
+  const collar=T.MathUtils.smoothstep(v,.60,1);
+  return [q*(.106-.050*chinEase)-.015*v,sill-.036-.143*v+.012*collar*k,
+   .124+.032*(1-k**1.4)+.030*keel-.032*v+.012*Math.sin(Math.PI*v)*k];
+
  };
  surf('Full depth inside the visor slit','head','soot',(u,v)=>{
   const [x,y,z]=crown(u,0),[a,b,c]=jaw(u,0);
   return [T.MathUtils.lerp(x,a,v),T.MathUtils.lerp(y,b,v),Math.min(z,c)-.021*Math.sin(Math.PI*v)];
  },36,8);
- // Punch three full openings through the casting. Each intervening
- // strip is actual surface geometry; the black parts sit behind it.
- const opening=(u,row)=>{
-  const q=2*u-1,w=.83-.113*row,m=.027+.042*row, t=(q-m)/w;
-  const taper=Math.sqrt(Math.max(0,1-t*t));
-  const center=.229+.219*row+.047*q+.028*q*q;
-  return [center-.060*taper,center+.065*taper,w,m,taper];
+ // Hammer a single tapered black-iron chin with three narrow true
+ // vents. Draw the cuts toward the keel instead of stacking round bands
+ // across the face. The uninterrupted cheek planes pick up a hard rim.
+ const opening=(v,intake)=>{
+  const center=.5+[-.271,-.140,.040][intake]*(1-.42*v)+.045*v;
+  const lo=[.30,.235,.192][intake],hi=[.781,.852,.755][intake];
+  const f=T.MathUtils.clamp((v-lo)/(hi-lo),0,1);
+  const w=[.025,.032,.026][intake]*Math.sin(Math.PI*f)**.62;
+  return [center-w,center+w,lo,hi];
  };
- for(let row=0;row<=3;row++){
-  surf('Blackened cheek and jaw shell','head','charcoal',(u,t)=>{
-   const a=row?opening(u,row-1)[1]:0,b=row<3?opening(u,row)[0]:1;
-   const [x,y,z]=jaw(u,T.MathUtils.lerp(a,b,t));
-   const face=Math.sin(Math.PI*t)**.73;
-   return [x,y,z+.0021*face*(1-.47*Math.abs(2*u-1))];
-  },54,8);
+ for(let i=0;i<4;i++){
+  surf('Blackened cheek and jaw shell','head',i===1?'casing':'charcoal',(u,v)=>{
+   const a=i?opening(v,i-1)[1]:0,b=i<3?opening(v,i)[0]:1;
+   return jaw(T.MathUtils.lerp(a,b,u),v);
+  },38,42);
  }
  for(const side of [-1,1])surf('Folded side wall of the chin shell','head','casing',(u,v)=>{
   const [x,y,z]=jaw(side<0?0:1,v);
   return [x+side*.019*u,y+.013*u,z-.046*u];
  },11,19);
- for(let row=0;row<3;row++){
-  const form=(u,v)=>{
-   const [, ,w,m]=opening(.5,row);
-   const t=.5+.5*(m+w*(2*u-1));
-   const [a,b,,,taper]=opening(t,row);
-   const [x,y,z]=jaw(t,T.MathUtils.lerp(a,b,v));
-   return [x,y,z-.020-.004*taper];
+ for(let i=0;i<3;i++){
+  const vent=(u,v)=>{
+   const [,,lo,hi]=opening(.5,i);
+   const h=T.MathUtils.lerp(lo,hi,v);
+   const [a,b]=opening(h,i);
+   return jaw(T.MathUtils.lerp(a,b,u),h);
   };
-  surf('Deep dark swept intake window','head','soot',form,28,6);
-  for(const edge of [0,1]){
-   const curl=(u,v)=>{
-    const [, ,w,m]=opening(.5,row);
-    const t=.5+.5*(m+w*(2*u-1));
-    const [a,b,,,taper]=opening(t,row),[x,y,z]=jaw(t,edge?b:a);
-    return [x+.001*(1-taper)*v,y+(edge?1:-1)*.0037*taper*v,
-     z-.023*v+Math.sin(Math.PI*v)*.0035*taper];
-   };
-   surf('Turned intake lip '+row,'head',edge?'tempered':'charcoal',curl,38,10);
-   if(edge)tube('Raked polished lip '+row,'head','charcoal',
-    Array.from({length:25},(_,j)=>curl(j/24,.063)),.0015);
-  }
+  surf('Deep dark swept intake window','head','soot',(u,v)=>{
+   const [x,y,z]=vent(u,v);
+   return [x,y,z-.025];
+  },28,22);
+  for(const edge of [0,1])surf('Rolled cut in the tapered respirator','head',
+   edge?'charcoal':'casing',(v,d)=>{
+    const [x,y,z]=vent(edge,v);
+    return [x+(edge?-1:1)*.0012*d*Math.sin(Math.PI*v),y,z-.024*d];
+   },38,8);
  }
  for(const side of [-1,1])surf('Drawn cheek reinforcement','head','charcoal',(u,v)=>{
   const q=side<0?.07-.055*u:.93+.055*u;
@@ -1266,6 +1264,29 @@ export function buildFurnaceExecutioner(scene,{batch=false}={}){
    return [px-.027,py-.039,pz-.015];
   },24,5);
   surf('Overlapping rolled iron shutter','upperL','tempered',line,38,13,name);
+  if(i===0){
+   // The top leaf is one cleft, folded plate. Its two long tines
+   // overlap the back of the casing at rest, then break the shoulder
+   // outline as the catch lifts. They are not static spikes on the hood.
+   for(const [start,end,reach] of [[.095,.375,.191],[.514,.830,.143]]){
+    const tine=(u,v,d=0)=>{
+     const taper=.5+(u-.5)*(1-.88*v*v);
+     const q=T.MathUtils.lerp(start,end,taper);
+     const [px,py,pz]=line(q,.46+.13*Math.sin(Math.PI*u));
+     const ridge=Math.max(0,1-Math.abs(2*u-1))*.016*Math.sin(Math.PI*(.18+.71*v));
+     return [px-.034*v*v+ridge-d*(.020-.012*v),
+      py+reach*v+.023*Math.sin(Math.PI*v)-.024*v**5+.008*u*v,
+      pz-(.111+.016*u)*v*v*v+.032*(u-.5)*v+d*.014];
+    };
+    surf('Swept tine on the opening crest','upperL','tempered',
+     (u,v)=>tine(u,v),19,18,name);
+    surf('Black forged underside of the crest','upperL','charcoal',
+     (u,v)=>tine(1-u,v,1),19,18,name);
+    for(const u of [0,1])surf('Folded rim of the split tine','upperL','iron',
+     (v,d)=>tine(u,v,d),17,4,name);
+    surf('Flattened crown end','upperL','casing',(u,d)=>tine(u,1,d),13,4,name);
+   }
+  }
   surf('Turned underside of shoulder seam','upperL','casing',(u,v)=>{
    const [px,py,pz]=line(u,1);
    return [px-.018*v,py+.017*v,pz-.013*v];

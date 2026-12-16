@@ -176,7 +176,7 @@ test('the leather harness stays in front of the dished casting',()=>{
  assert(stitch.geometry.attributes.position.count>200,'lockstitch should stay part of the strap, not the metal');
 });
 
-test('the eye recess interrupts the mask and three tapered windows read above the jaw',()=>{
+test('the eye recess interrupts the mask and three tapered channels pierce the forged jaw',()=>{
  const scene=new T.Group();
  for(const label of ['head','neck','chest','pelvis','apron','upperL','foreL','handL','thighL','shinL','footL','upperR','foreR','handR','thighR','shinR','footR']){
   const n=new T.Group();n.name=label;scene.add(n);
@@ -191,9 +191,9 @@ test('the eye recess interrupts the mask and three tapered windows read above th
  assert.equal(vents.length,3);
  const first=(x,y)=>new T.Raycaster(new T.Vector3(x,y,.7),new T.Vector3(0,0,-1)).intersectObjects(parts)[0];
  for(const vent of vents){
-  const v=vent.geometry.attributes.position, sample=29*3+14;
+  const v=vent.geometry.attributes.position, sample=29*11+14;
   assert.equal(first(v.getX(sample),v.getY(sample))?.object,vent,'a real opening must expose the recessed intake instead of solid iron');
-  const below=first(v.getX(sample),v.getY(sample)-.018);
+  const below=first(v.getX(sample)+.009,v.getY(sample));
   assert.equal(below?.object.name,'Blackened cheek and jaw shell','a forged rib separates each window from the next');
   assert(below.point.z-v.getZ(sample)>.012,'the dark interior must not be painted onto the face');
  }
@@ -465,4 +465,25 @@ test('the flank ribs separate from the breast during Bellows and fully close on 
  body.update(1,.86,true,0,1.13);
  assert(swing().every(a=>a<1e-7));
  assert(scale.every(m=>!m.visible));
+});
+
+test('the cleft crown belongs to the active upper louver, not the fixed shoulder',()=>{
+ const scene=new T.Group();
+ for(const label of ['head','neck','chest','pelvis','apron','upperL','foreL','handL','thighL','shinL','footL','upperR','foreR','handR','thighR','shinR','footR']){
+  const joint=new T.Group();joint.name=label;scene.add(joint);
+ }
+ const body=buildFurnaceExecutioner(scene);
+ const top=scene.getObjectByName('Furnace louver 0');
+ const tines=top.children.filter(o=>o.name==='Swept tine on the opening crest');
+ assert.equal(tines.length,2,'the top casting must break into two tips');
+ const pt=(o,row,col)=>new T.Vector3().fromBufferAttribute(o.geometry.attributes.position,row*20+col);
+ const tips=tines.map(o=>pt(o,18,10));
+ assert(tips[0].distanceTo(tips[1])>.095,'the two tips must read separately');
+ assert(tips[0].distanceTo(pt(tines[0],0,10))>.17,'upper tip extends the original leaf');
+ const sample=()=>{scene.updateMatrixWorld(true);return tines.map((o,i)=>o.localToWorld(tips[i].clone()));};
+ const rest=sample();
+ body.update(1,.86,false,0,1.13);
+ assert(sample().every((p,i)=>p.distanceTo(rest[i])>.125),'both tips move with the attack');
+ body.update(1,.86,true,0,1.13);
+ assert(sample().every((p,i)=>p.distanceTo(rest[i])<1e-6),'the leaf parks on defeat');
 });
