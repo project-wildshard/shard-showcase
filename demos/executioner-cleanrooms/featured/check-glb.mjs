@@ -42,7 +42,19 @@ function glb(file,featured=false){
   const v=d.bufferViews[i.bufferView];
   return [i.name,i.mimeType,createHash('sha256').update(b.subarray(base+(v.byteOffset??0),base+(v.byteOffset??0)+v.byteLength)).digest('hex')];
  }).sort((a,b)=>a[0].localeCompare(b[0]));
- return {joints,clips,meshes,images,textureMaterials:tex.length,size:b.length};
+ const morphs=d.meshes.filter(m=>m.primitives.some(p=>p.targets?.length)).map(m=>[
+  m.name,m.extras?.targetNames??[],m.weights??[],
+  m.primitives.map(p=>(p.targets??[]).map(target=>Object.keys(target).sort())),
+ ]);
+ const capeNormal=d.meshes.find(m=>m.name.startsWith('Russet mantle'))?.primitives[0].attributes.NORMAL;
+ const capeNormals=[];
+ if(capeNormal!==undefined){
+  const a=d.accessors[capeNormal],v=d.bufferViews[a.bufferView],at=base+(v.byteOffset??0)+(a.byteOffset??0);
+  assert(a.componentType===5126&&a.type==='VEC3');
+  const step=v.byteStride??12;
+  for(let i=0;i<a.count;i++)for(let j=0;j<3;j++)capeNormals.push(b.readFloatLE(at+i*step+4*j));
+ }
+ return {joints,clips,meshes,images,morphs,capeNormals,textureMaterials:tex.length,size:b.length};
 }
 const [basePath,finalPath,...options]=process.argv.slice(2);
 const a=glb(basePath),b=glb(finalPath,true);
@@ -93,6 +105,23 @@ if(options.includes('--cuisse-delta')){
  assert.deepEqual(b.meshes.filter(([name])=>!thigh.test(name)),a.meshes,
   'All previously authored meshes must be unchanged');
 }
+if(options.includes('--mantle-motion-delta')){
+ assert.deepEqual(b.images,a.images,'Cloth motion must not change baked materials');
+ const omitCapeNormals=([name,parts])=>[name,parts.map(([attrs,...rest])=>[
+  name.startsWith('Russet mantle')?attrs.filter(([key])=>key!=='NORMAL'):attrs,...rest])];
+ assert(JSON.stringify(b.meshes.map(omitCapeNormals))===JSON.stringify(a.meshes.map(omitCapeNormals)),
+  'The neutral mesh, positions, and cut topology must remain the same');
+ assert(a.capeNormals.length>0&&b.capeNormals.length===a.capeNormals.length);
+ assert(a.capeNormals.every((v,i)=>Math.abs(v-b.capeNormals[i])<=.00012),
+  'The exporter may recalculate neutral cloth normals within 0.00012 only');
+
+ assert.equal(a.morphs.length,0);
+ assert.equal(b.morphs.length,39);
+ assert(b.morphs.every(([name,targets,weights,parts])=>
+  /^(Russet mantle|Tucked rolled wool hem|Broken run of blanket stitches)/.test(name)
+  &&targets.length===1&&targets[0]==='MantleDrag'&&weights.length===1&&weights[0]===0
+  &&parts.every(p=>p.length===1&&p[0].includes('POSITION'))));
+}
 const allowed=new Set(options.includes('--silhouette-delta')||options.includes('--defeat-only')||options.includes('--visor-mantle-delta')?['Executioner Defeat']:options.includes('--reaction-delta')?
  ['Executioner Defeat','Executioner Hit']:options.includes('--featured-all')?
  ['Executioner Bellows Break','Executioner Closed Guard','Executioner Defeat','Executioner Hit',
@@ -104,5 +133,5 @@ const changed=b.clips.filter((c,i)=>JSON.stringify(c)!==JSON.stringify(a.clips[i
 assert.deepEqual(changed,[...allowed],'Only approved action key buffers may change');
 assert.deepEqual(b.clips.map(c=>c.name),a.clips.map(c=>c.name));
 console.log(JSON.stringify({joints:b.joints.length,clips:b.clips.map(c=>c.name),reworkedClips:changed,
- unchangedAnimationChannels:(8-changed.length)*54,meshGeometryParity:options.includes('--impact-delta')||options.includes('--surface-delta')||options.includes('--reaction-delta')||options.includes('--defeat-only'),
- embeddedTextureParity:options.includes('--impact-delta')||options.includes('--reaction-delta')||options.includes('--silhouette-delta')||options.includes('--defeat-only')||options.includes('--visor-armour-delta')||options.includes('--visor-mantle-delta')||options.includes('--cuisse-delta'),materialOnly:options.includes('--surface-delta'),bakedPbrMaterials:b.textureMaterials,bytes:b.size},null,2));
+ unchangedAnimationChannels:(8-changed.length)*54,mantleMorphs:b.morphs.length,meshGeometryParity:options.includes('--mantle-motion-delta')||options.includes('--impact-delta')||options.includes('--surface-delta')||options.includes('--reaction-delta')||options.includes('--defeat-only'),
+ embeddedTextureParity:options.includes('--mantle-motion-delta')||options.includes('--impact-delta')||options.includes('--reaction-delta')||options.includes('--silhouette-delta')||options.includes('--defeat-only')||options.includes('--visor-armour-delta')||options.includes('--visor-mantle-delta')||options.includes('--cuisse-delta'),materialOnly:options.includes('--surface-delta'),bakedPbrMaterials:b.textureMaterials,bytes:b.size},null,2));

@@ -1,3 +1,4 @@
+import {bindExecutionerMantle} from './executioner-mantle-motion.mjs';
 import {executionerContact} from './executioner-contact.mjs';
 import {cleanroomEntry,CLEANROOMS} from './cleanroom-entry.mjs';
 import {temperedPlateFor} from '../executioner-look/tempered-plate.mjs';
@@ -393,6 +394,8 @@ try{
   const g=artists.get(i);const group=joint(scene,enemy.x,0,enemy.z);group.add(g.scene);
   const contact=cleanroom==='featured'&&!furnaceLight?executionerContact(group,g.scene):null;
   if(!contact)shadow(group,enemy.radius*.95);
+  const mantle=cleanroom==='featured'?bindExecutionerMantle(g.scene):null;
+  delete wrap.dataset.mantleDrag;
   const armor=kit(enemy,group);
   if(armor)g.scene.getObjectByName('body')?.attach(armor);
   const mixer=new T.AnimationMixer(g.scene);
@@ -450,7 +453,7 @@ try{
    const a=mixer.clipAction(clip).setEffectiveWeight(0).play();a.paused=true;
    guard={a,clock:0,weight:0,seconds:clip.duration-STALK_STEP.firstKey};
   }
-  actor={group,contact,mixer,guard,sparAction,sparClip,stalk,reaction,stepTurn,bellowsAction,weak:g.scene.getObjectByName('weak_socket'),kit:armor,kiln,clips,mode:null,last:null,yaw:face(...enemy.face),turnFor:0,turnCooldown:0};
+  actor={group,contact,mantle,mixer,guard,sparAction,sparClip,stalk,reaction,stepTurn,bellowsAction,weak:g.scene.getObjectByName('weak_socket'),kit:armor,kiln,clips,mode:null,last:null,yaw:face(...enemy.face),turnFor:0,turnCooldown:0};
   wrap.dataset.enemy=enemy.id;wrap.dataset.outcome='';wrap.dataset.variant=enemy.variant??'';wrap.dataset.variantParts=String(armor?.children.length??0);wrap.dataset.variantCue='';wrap.dataset.counterHit='';delete wrap.dataset.thrustAxes;delete wrap.dataset.thrustGap;
   updateHealth(s.player);$('win').hidden=true;set($('enemy-name'),enemy.name);say(enemy.rule??('Fight: '+enemy.name),1.4);
   if(shift){
@@ -764,6 +767,13 @@ try{
    wrap.dataset.strikeTime=u.toFixed(3);
    wrap.dataset.attackClipTime=actor.sparAction.time.toFixed(3);
   }else{action(enemy,actor.turnFor?'turn':enemy.state);actor.mixer.update(dt);}
+  if(actor.mantle){
+   const drag=actor.mantle.step(dt,enemy.state,{
+    bellows:!!enemy.bellows,stride:actor.stalk?.blend??0,
+    phase:(actor.stalk?.meters??0)/1.04,
+   });
+   wrap.dataset.mantleDrag=drag.toFixed(4);
+  }
   if(actor.kiln){
    const open=wardenOpen(enemy),k=actor.kiln;
    const target=(open||enemy.state==='defeat') ? .30 : 0;

@@ -368,6 +368,25 @@ for o,b in B:
   v=o.data.vertices[l.vertex_index].co
   uv.data[l.index].uv=((math.atan2(v.y,v.x)%math.tau)/math.tau, v.z*1.21)
  o.data.materials[0]=m
+def rig_mantle_drag():
+ # The yoke stays pinned. Carry one coherent silhouette morph through the
+ # wool, turned hem, and its blanket stitches so they cannot part company.
+ for obj,_ in B:
+  if not obj.name.startswith(('Russet mantle |','Tucked rolled wool hem','Broken run of blanket stitches')):
+   continue
+  obj.shape_key_add(name='Basis')
+  key=obj.shape_key_add(name='MantleDrag')
+  for i,v in enumerate(obj.data.vertices):
+   x,y,z=v.co
+   hem=max(0.,min(1.,(1.554-z)/.485))**1.64
+   aft=max(0.,min(1.,(y+.165)/.39))
+   outward=-.044 if x<-.07 else .021
+   knot=hem*(.29+.71*aft)
+   key.data[i].co=(x+outward*knot,
+       y+knot*(.053+.053*aft),
+       z+knot*(.038+.023*aft))
+rig_mantle_drag()
+
 if __name__=='__main__':
  p=argparse.ArgumentParser()
  p.add_argument('output');p.add_argument('--preview',action='store_true')
