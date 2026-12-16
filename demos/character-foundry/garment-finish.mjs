@@ -2,9 +2,10 @@ import * as T from 'three';
 
 export function finish(color,kind){
  const metal=kind==='steel'?.64:kind==='pearl'?.24:0;
- const matte=kind==='steel'?.43:kind==='pearl'?.35:kind==='hide'?.79:.86;
- const m=new T.MeshStandardMaterial({color,roughness:matte,metalness:metal,side:T.DoubleSide});
- m.customProgramCacheKey=()=> 'wardrobe-detail-v1:'+kind;
+ const matte=kind==='steel'?.43:kind==='pearl'?.35:kind==='hide'?.79:kind==='fur'?.92:.86;
+ const common={color,roughness:matte,metalness:metal,side:T.DoubleSide};
+ const m=kind==='fur'?new T.MeshPhysicalMaterial({...common,sheen:.60,sheenRoughness:.79,sheenColor:0x85776d}):new T.MeshStandardMaterial(common);
+ m.customProgramCacheKey=()=> 'wardrobe-detail-v2:'+kind;
  m.onBeforeCompile=shader=>{
   shader.vertexShader='varying vec3 kitRest;\n'+shader.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\nkitRest=position;');
   shader.fragmentShader=`varying vec3 kitRest;
@@ -34,6 +35,15 @@ export function finish(color,kind){
     diffuseColor.rgb*=.81+.19*draw+.16*tide;
     diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.47,.64,.65),.16*tide);
     localGloss=-.08*tide+.05*grain;heightMicro=.00059*tide;
+   `:kind==='fur'?`
+    vec3 fleece=p*vec3(234.,72.,206.);
+    float tuft=wfNoise(fleece);
+    float fleck=mix(.5,wfNoise(fleece*2.18),anti);
+    float under=wfNoise(p*vec3(51.,38.,48.));
+    float grainShear=wfNoise(vec3(326.*p.x+17.*p.y,112.*p.y,238.*p.z));
+    diffuseColor.rgb*=.70+.19*tuft+.14*under+.10*fleck;
+    localGloss=.043*(grainShear-.5);
+    heightMicro=.00095*(tuft-.5)+.00029*(fleck-.5);
    `:kind==='hide'?`
     float folds=wfNoise(p*vec3(37.,13.,42.));
     float pores=mix(.5,wfNoise(p*263.),anti);

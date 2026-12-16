@@ -24,5 +24,5 @@ export function fit(parent,shape,seed,strength){
  }
  const g=new T.BufferGeometry().setIndex(ix).setAttribute('position',new T.Float32BufferAttribute(v,3)).setAttribute('color',new T.Float32BufferAttribute(c,3));
  g.computeVertexNormals();
- parent.add(new T.Mesh(g,new T.MeshStandardMaterial({vertexColors:true,roughness:.96,side:T.DoubleSide})));
+ parent.add(new T.Mesh(g,new T.MeshPhysicalMaterial({vertexColors:true,roughness:.93,sheen:.42,sheenRoughness:.79,sheenColor:0x85766b,side:T.DoubleSide})));
 }

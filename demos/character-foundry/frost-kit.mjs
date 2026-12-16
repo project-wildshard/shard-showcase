@@ -5,7 +5,7 @@ export function fitFrost(slot,rig,draw){
  const {spine,b,L,trunk,arms,legs}=rig,{loft,row,fit,surface,strip,ball,material,follow}=draw;
  const wool=finish(0x394d58,'cloth'),storm=finish(0x52606a,'cloth'),lining=finish(0x333841,'hide');
  const seam=material(0xaaa28e,.79),bone=material(0xc6b6a1,.62,.12),harness=finish(0x6b4d3b,'hide');
- const fleece=finish(0x978477,'cloth');
+ const fleece=finish(0x978477,'fur');
  const fur=(p,shape,seed,strength=1)=>groomFur(p,shape,seed,strength);
  if(slot==='body'){
   loft(spine,wool,fit(trunk.slice(0,-1),.024,.024));
