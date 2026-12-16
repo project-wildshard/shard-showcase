@@ -450,6 +450,47 @@ export function buildFurnaceExecutioner(scene,{batch=false}={}){
   surf('Floating lower lame '+i,'chest',i===0?'casing':'iron',lame,23,11);
   tube('Hem on the floating lame '+i,'chest','edge',Array.from({length:15},(_,j)=>lame(j/14,.07)),.0025);
  }
+ // The back is armored too. A shaped steel shell carries the
+ // hinge-side load down into the saddle belt and meets the underarm
+ // returns; the other edge disappears under the moving wool.
+ const backPlate=(u,v)=>{
+  const q=2*u-1, k=Math.abs(q), rib=Math.sin(Math.PI*v);
+  const shoulder=Math.exp(-((v-.72)**2)/.065);
+  const spine=Math.exp(-((q-.12*v)**2)/.062);
+  const width=.151+.058*shoulder+.016*v;
+  const outer=.022*shoulder*k*k;
+  const notch=.072*Math.exp(-((q+.09)**2)/.16)*v**5;
+  return [width*q+.013*v+.012*spine*rib,
+   1.09+.508*v-.024*k*(1-v)-notch,
+   -.035-(.133+.042*shoulder+.019*spine*rib)*Math.sqrt(1-.59*k*k)+outer];
+ };
+ surf('Dished rear cuirass with a raised load spine','chest','iron',backPlate,41,29);
+ for(const u of [0,1])surf('Forged sides of the rear cuirass','chest','casing',(v,t)=>{
+  const [x,y,z]=backPlate(u,v);return [x+(u===0?1:-1)*.012*t,y+.005*t,z+.026*t];
+ },28,5);
+ for(const v of [.018,.978])tube('Turned upper and lower backplate rims','chest','edge',
+   Array.from({length:21},(_,i)=>backPlate(.035+.93*i/20,v)),.0039);
+ for(const u of [.20,.79]){
+  const a=Array.from({length:16},(_,i)=>{
+   const v=.15+.73*i/15;
+   const [x,y,z]=backPlate(u+.05*Math.sin(Math.PI*v),v);
+   return [x,y,z-.003];
+  });
+  tube('Peened rear load rail','chest','iron',a,.0081);
+  for(const j of [1,6,12]){
+   const [x,y,z]=a[j];sphere('Rear plate steel rivet','chest','charcoal',[x,y,z-.008],[.0062,.0066,.0047]);
+  }
+ }
+ const rearWeb=(u,v)=>{
+  const t=Math.sin(Math.PI*v),x=.157-.207*v-.009*t;
+  const a=v*.93+.027;
+  const uu=T.MathUtils.clamp(.5+(x+.056*(u-.5))/.394,.02,.98);
+  const [px,y,z]=backPlate(uu,.91-.86*a);
+  return [px,y,z-.011-.004*t];
+ };
+ surf('Rear return of the cross harness','chest','saddle',rearWeb,17,25);
+ for(const u of [.04,.96])tube('Leather rear harness cut edge','chest','belt',
+   Array.from({length:19},(_,i)=>rearWeb(u,i/18)),.0022);
  // A real saddle harness clears the breastplate, rather than a
  // second cape lying across it. Two cut leather edges and an adjustable
  // keeper establish its thickness; the upper end is buried under wool.
@@ -512,14 +553,16 @@ export function buildFurnaceExecutioner(scene,{batch=false}={}){
    radius*Math.cos(a)-.078*back*v+.063*front*spread-.020*inset*front*spread];
  };
  const rearTail=(u,v)=>{
-  const a=2.2+u*1.85,lateral=Math.sin(a),bias=T.MathUtils.smoothstep(v,.12,.91);
-  const deep=Math.exp(-((u-.42-.09*v)**2)/.032);
-  const crest=Math.exp(-((u-.68+.073*v)**2)/.034);
-  const sweep=.131+.238*v+.017*Math.sin(12*u+2.6*v)*v;
-  const tip=Math.exp(-((u-.34)**2)/.051);
-  const fall=(.358+.290*tip+.109*Math.sin(Math.PI*u))*v**1.18;
-  return [-.048-sweep*lateral-.038*v,1.186-fall+.019*Math.sin(14*u)*v**4,
-   -.214-sweep*.40*v+.054*crest*bias-.041*deep*bias];
+  const a=2.13+u*1.80,lateral=Math.sin(a),bias=T.MathUtils.smoothstep(v,.14,.89);
+  const gather=Math.exp(-((u-.35-.087*v)**2)/.014);
+  const tuck=Math.exp(-((u-.54-.042*v)**2)/.019);
+  const turn=Math.exp(-((u-.74+.061*v)**2)/.017);
+  const sweep=.141+.102*v+.025*Math.sin(12*u+2.6*v)*v;
+  const tip=Math.exp(-((u-.44)**2)/.058);
+  const fall=(.369+.241*tip+.093*Math.sin(Math.PI*u))*v**1.11;
+  const fray=(.013*Math.sin(13*u)+.006*Math.sin(47*u))*v**5;
+  return [-.049-sweep*lateral-.036*v+.036*tuck*bias,1.064-fall+fray,
+   -.161-.131*v-.052*gather*bias+.033*tuck*bias-.042*turn*bias];
  };
  const mantleParts=[surf('Crimson tapered rear waist fly','pelvis','cloth',rearTail,25,24),
   tube('Rolled rear fly binding','pelvis','belt',Array.from({length:19},(_,j)=>rearTail(j/18,.988)),.0038),

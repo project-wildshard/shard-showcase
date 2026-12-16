@@ -372,3 +372,28 @@ test('the lasted boot remains at the plant height with a broad toe box and narro
   assert(foot.getObjectByName('Brushed low-profile toe thimble'),'toe cover is separately fitted');
  }
 });
+
+test('the rear cuirass and harness cover the undercoat without floating into the cape',()=>{
+ const scene=new T.Group();
+ for(const label of ['head','neck','chest','pelvis','apron','upperL','foreL','handL','thighL','shinL','footL','upperR','foreR','handR','thighR','shinR','footR']){
+  const joint=new T.Group();joint.name=label;scene.add(joint);
+ }
+ buildFurnaceExecutioner(scene);
+ scene.updateMatrixWorld(true);
+ const plate=scene.getObjectByName('Dished rear cuirass with a raised load spine');
+ const wool=scene.getObjectByName('Bias-quilted fitted undercoat');
+ const belt=scene.getObjectByName('Rear return of the cross harness');
+ const vertices=belt.geometry.attributes.position;
+ for(const v of [3,7,13,18,22])for(const u of [3,8,14]){
+  const i=18*v+u, x=vertices.getX(i), y=vertices.getY(i), z=vertices.getZ(i);
+  const cast=new T.Raycaster(new T.Vector3(x,y,-.65),new T.Vector3(0,0,1));
+  const hit=cast.intersectObjects([plate,wool])[0];
+  assert.equal(hit?.object,plate,'steel must sit over the wool at the load points');
+  assert(hit.point.z-z>.005&&hit.point.z-z<.027,'allow leather thickness, not an air gap');
+ }
+ const panel=scene.getObjectByName('Crimson tapered rear waist fly');
+ const cloth=panel.geometry.attributes.position;
+ const at=i=>cloth.getY(i);
+ assert(at(0)<1.09,'rear waist panel begins at its belt holster rather than mid-back');
+ assert(Math.min(...Array.from({length:26},(_,i)=>at(24*26+i)))>.34);
+});
