@@ -33,9 +33,10 @@ def value(nx,ny):
 broad=value(9,12);medium=value(27,34);tiny=value(103,109);grain=rng.random((N,N))
 def image(name,rgb,data=False):
  if rgb.ndim==2:rgb=np.repeat(rgb[:,:,None],3,axis=-1)
- img=bpy.data.images.new(name,width=N,height=N,alpha=False)
+ h,w=rgb.shape[:2]
+ img=bpy.data.images.new(name,width=w,height=h,alpha=False)
  if data:img.colorspace_settings.name='Non-Color'
- pixels=np.concatenate((rgb,np.ones((N,N,1))),axis=-1)
+ pixels=np.concatenate((rgb,np.ones((h,w,1))),axis=-1)
  img.pixels.foreach_set(np.clip(pixels,0,1).astype(np.float32).ravel())
  img.update();img.pack();return img
 def physical(name,family):
@@ -70,6 +71,22 @@ def physical(name,family):
   albedo=albedo*(1-chips[:,:,None])+chips[:,:,None]*np.array([.11,.12,.105])
   h=.28*medium+.19*tiny-.71*chips
   rough=.36+.29*chips+.19*medium;metal=.17+.72*chips;k=.56
+ elif family=='jack':
+  # Quilted forge-worker's jack: pressure-polished, thread-bound cells.
+  # Bend the cloth channels off vertical so this never looks like chainmail.
+  splay=(U-.5)*(.83+.27*V)
+  threads=(.5+.5*np.sin(2*pi*(119*U+88*V)))
+  warp=6.3*splay+2.8*V+.026*np.sin(19*V)
+  weft=6.3*splay-2.8*V+.037*np.sin(12*U+1.9)
+  d=np.minimum(np.abs(warp-np.round(warp)),np.abs(weft-np.round(weft)))
+  needle=np.exp(-((d-.055)/.026)**2)*(.18+.82*threads**5)
+  ditch=np.exp(-(d/.071)**2)
+  cell=(1-ditch)*(.33+.67*np.clip(5.8*d,0,1))
+  fold=(.55+.45*np.sin(62*V+4.0*np.sin(6*U)))*np.exp(-((V-.23-.09*U)/.19)**2)
+  a=.66+.36*medium+.17*tiny+.25*cell-.24*ditch+.20*needle+.13*fold
+  albedo=a[:,:,None]*np.array([.137,.102,.074])[None,None,:]
+  h=.53*cell-.27*ditch+.15*needle+.09*threads+.22*fold
+  rough=np.clip(.88-.13*cell+.08*tiny,.73,.97);metal=np.zeros_like(rough);k=.52
  else:
   red=family=='wool'
   twill=.5+.5*np.sin((U*111+V*124)*2*pi)
@@ -84,6 +101,7 @@ def physical(name,family):
  normal=np.stack((-hu,-hv,np.ones_like(h)),axis=-1)
  normal=normal/np.linalg.norm(normal,axis=-1,keepdims=True)*.5+.5
  def tex(label,pix,data=False):
+  if family=='jack':pix=pix.reshape(N//2,2,N//2,2,3).mean(axis=(1,3))
   s=n.new('ShaderNodeTexImage');s.label=label;s.image=image(name+' '+label,pix,data);return s
  base_color=tex('Base color',albedo)
  orm=tex('Packed roughness and metallic',np.stack((np.ones_like(rough),rough,metal),axis=-1),True)
@@ -273,6 +291,17 @@ for side,length,offset in [(-1,.581,.031),(1,.383,.025)]:
 # and armor are cut around the unchanged motion joints.
 glove=base.mat('Tanned charcoal glove hide',(.039,.030,.027),.06,.77)
 bootmat=base.mat('Pitch-treated roughout boot',(.026,.024,.021),.10,.87)
+jack=physical('Soot-dark quilted saddlers linen','jack')
+belt_hide=base.mat('Auburn oiled strap leather',(.102,.047,.025),.03,.71)
+for o,b in B:
+ if o.name.startswith('Recessed leather cuirass underbody'):
+  o.data.materials[0]=jack
+  pattern=o.data.uv_layers.new(name='Tailored panel cut')
+  for loop in o.data.loops:
+   q=o.data.vertices[loop.vertex_index].co
+   pattern.data[loop.index].uv=((q.x+.23)/.46,(q.z-1.01)/.615)
+ if o.name.startswith('Waist leather belt'):
+  o.data.materials[0]=belt_hide
 neckmat=base.mat('Oiled black mail backing',(.043,.041,.034),.47,.71)
 stud=base.mat('Smoked brass clamps',(.148,.080,.032),.75,.49)
 for o,b in B:
@@ -280,7 +309,7 @@ for o,b in B:
   o.data.materials[0]=glove
  if o.name.startswith(('Ringmail throat','Throat mail ring')):
   o.data.materials[0]=neckmat
- if o.name.startswith(('Leather inner cuff','Lasted oiled leather boot','Layered welt','Boot welt stitch','Waist leather belt')):
+ if o.name.startswith(('Leather inner cuff','Lasted oiled leather boot','Layered welt','Boot welt stitch')):
   o.data.materials[0]=bootmat
 for k,side in ((1,'L'),(-1,'R')):
  knee,ankle=(Vector(A[x+side]) for x in ('shin','foot'))

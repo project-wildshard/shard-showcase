@@ -151,6 +151,27 @@ if(options.includes('--bellows-silhouette-delta')){
    ([joint])=>!/^(upper|fore|hand)[LR]$/.test(joint));
  assert.deepEqual(nonArm(b),nonArm(a),'The actual stance, release timing and body path cannot change');
 }
+if(options.includes('--jack-delta')){
+ const textile=([name])=>/^(Recessed leather cuirass underbody|Waist leather belt)/.test(name);
+ assert.deepEqual(b.meshes.map(([name])=>name),a.meshes.map(([name])=>name));
+ assert(JSON.stringify(b.meshes.filter(m=>!textile(m)))===JSON.stringify(a.meshes.filter(m=>!textile(m))),
+  'Only the existing jacket and belt may be remapped');
+ assert.deepEqual(b.morphs,a.morphs);
+ const prior=new Map(a.images.map(image=>[image[0],image]));
+ const extra=b.images.filter(image=>!prior.has(image[0]));
+ assert.deepEqual(extra.map(image=>image[0]),[
+  'Soot-dark quilted saddlers linen Base color',
+  'Soot-dark quilted saddlers linen Packed roughness and metallic',
+  'Soot-dark quilted saddlers linen Tangent normals',
+ ]);
+ assert.deepEqual(b.images.filter(image=>prior.has(image[0])),a.images);
+ const jacket=b.meshes.find(([name])=>name.startsWith('Recessed leather cuirass underbody'));
+ const belt=b.meshes.find(([name])=>name.startsWith('Waist leather belt'));
+ assert(jacket[1].every(([attrs,,material])=>attrs.some(([key])=>key==='TEXCOORD_0')&&
+  material==='Soot-dark quilted saddlers linen'));
+ assert(belt[1].every(([,,material])=>material==='Auburn oiled strap leather'));
+ assert(b.size-a.size<110_000,'Use the compact jack bake instead of adding three full-resolution textures');
+}
 if(options.includes('--seam-batch-delta')){
  const seam=([name])=>name.startsWith('Broken run of blanket stitches');
  assert.equal(a.meshes.filter(seam).length,37);assert.equal(b.meshes.filter(seam).length,1);
