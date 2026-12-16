@@ -3465,3 +3465,11 @@ Four dry-ground masonry ribs and continuous raised coping give the retaining ter
 ```sh
 node demos/infinite-frontier/capture-frostglass-battered-terraces-native.mjs LOCAL_REVIEW_URL OUTPUT_DIR
 ```
+
+### Frostglass: nets laid out by the tide
+
+Four timber drying racks give the waterfront a working shoreline. The woven nets, floats, and braced frames are real geometry anchored beyond the walking lanes, not surface decals.
+
+```sh
+node demos/infinite-frontier/capture-frostglass-harbor-net-racks-native.mjs LOCAL_REVIEW_URL OUTPUT_DIR
+```
