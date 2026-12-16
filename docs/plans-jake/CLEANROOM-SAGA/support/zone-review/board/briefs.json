@@ -712,72 +712,166 @@
    "P": 6.83
   }
  },
- "cleanroom-nine-dragon": {
-  "round": 1,
+ "cleanroom-nalati-r2": {
+  "round": 2,
   "fix_first": [
-   "Waypoint routed on walkable ground, lethal edges railed",
-   "Crown death resets dragon health, phase, adds together",
-   "Rat Alley wall tap out of the wall, first anchor rung",
-   "Fort Breach door and Dragon Line dock apart",
-   "Mr. Ho reachable, shop open during a quest",
-   "No kill or XP credit for falls",
-   "Camera out of walls, lanes free of snags",
-   "Desktop right-click aim is a toggle",
-   "Dialogue only on interact, pay after the choice",
-   "No message over a control or another message"
+   "Prompts do what they say; rider's actions keep a slot",
+   "Farewell first; activities confirm",
+   "Taken on the run works at night and on slopes",
+   "Saddle bow goes first person; aim toggle default",
+   "Camera never inside rock or spray (Veil, Guardian)",
+   "Riders don't wedge (Coiling Dragon, east edge)",
+   "Barrow chasm: a tell and a 10 % fall",
+   "Nothing covers the strike button",
+   "Minimap shows the barrow underground",
+   "Patrols keep to the two-attacker cap",
+   "The opening: facing, mare, tracker, corral, wolf hunt"
   ],
   "borrows": [
    {
-    "title": "The gangs take turns: fair fights with warnings",
+    "title": "Fights with teeth that read in the grass",
     "criteria": [
      "M7",
-     "A5"
+     "M6",
+     "M5",
+     "M2"
     ],
-    "source": "Cratefall R3"
+    "source": "Cratefall R3 (Mossgate R3, Brasscap R2)"
    },
    {
-    "title": "A map of every street: nine drawn plans",
+    "title": "Finished stone and a camera that pulls in",
     "criteria": [
-     "U7",
+     "P1",
+     "P2",
+     "P3",
+     "P4",
+     "G2",
+     "G4",
      "W10"
     ],
-    "source": "Mossgate R3"
+    "source": "outside bar (Signal Dunes R2 orbit check)"
    },
    {
-    "title": "Other couriers on the ward radio, and people on rounds",
-    "criteria": [
-     "M1",
-     "U10",
-     "M4",
-     "A7",
-     "A6"
-    ],
-    "source": "Driftwood R2 (clean room)"
-   },
-   {
-    "title": "Every find has a whisper",
-    "criteria": [
-     "W8",
-     "W9"
-    ],
-    "source": "Pine Hollow R2 (clean room)"
-   },
-   {
-    "title": "A quiet HUD that teaches once",
+    "title": "A HUD that steps back",
     "criteria": [
      "U3",
-     "U11"
+     "U6",
+     "U5",
+     "U11",
+     "U9",
+     "U2"
     ],
-    "source": "Mossgate R3"
+    "source": "Mossgate R3 (Cratefall R3, Signal Dunes R2)"
+   },
+   {
+    "title": "Blows that land on a body",
+    "criteria": [
+     "A3",
+     "A5",
+     "A2",
+     "G6"
+    ],
+    "source": "Signal Dunes R2 (Mossgate R3, Cratefall R3)"
+   },
+   {
+    "title": "The Long Ear: riders, talk, quick trade",
+    "criteria": [
+     "U10",
+     "M1",
+     "M4",
+     "A7"
+    ],
+    "source": "Signal Dunes R2 (Driftwood R2 riders)"
    }
   ],
   "projected": {
-   "G": 6.67,
+   "G": 6.83,
    "W": 7.33,
-   "M": 6.83,
-   "A": 6.38,
-   "U": 6.5,
-   "P": 6.0
+   "M": 7.0,
+   "A": 6.63,
+   "U": 7.1,
+   "P": 6.67
+  }
+ },
+ "cleanroom-nine-dragon": {
+  "round": 1,
+  "fix_first": [
+   "Waypoint follows walkable ground, first one at Lam",
+   "Dragon resets health, phase and adds once per death",
+   "Rat Alley wall tap out of the wall, alley anchors",
+   "Fort Breach interact takes the door, not the dock",
+   "Mr. Ho at an open counter",
+   "No kills or XP while only falling or climbing",
+   "Every attack under one two-attacker budget, edge arcs",
+   "Camera never inside walls; lanes clear of snags",
+   "Talk, trade and turn-in by choice",
+   "One alert slot and one fire button",
+   "Desktop right-click aim is a toggle",
+   "No Call the Dragon Line prompt before it works"
+  ],
+  "borrows": [
+   {
+    "title": "Routes, not bearings: a plan of every street, and the way there",
+    "criteria": [
+     "U7",
+     "U6",
+     "W10",
+     "W9"
+    ],
+    "source": "Signal Dunes R2; Nalati R2; outside"
+   },
+   {
+    "title": "The Courier's radio and a HUD that rests",
+    "criteria": [
+     "U10",
+     "U3",
+     "U11",
+     "U5",
+     "U2",
+     "M4"
+    ],
+    "source": "Signal Dunes R2; Mossgate R3"
+   },
+   {
+    "title": "Streets that hold up all the way round",
+    "criteria": [
+     "P3",
+     "P2",
+     "P1",
+     "G2",
+     "G3",
+     "G4"
+    ],
+    "source": "Signal Dunes R2; outside"
+   },
+   {
+    "title": "Every blow announced",
+    "criteria": [
+     "A5",
+     "A4",
+     "M7",
+     "W5"
+    ],
+    "source": "Signal Dunes R2; Cratefall R3"
+   },
+   {
+    "title": "A city at work",
+    "criteria": [
+     "A7",
+     "A6",
+     "M1",
+     "W8"
+    ],
+    "source": "Signal Dunes R2; Driftwood R2 (clean room)"
+   }
+  ],
+  "projected": {
+   "G": 7.0,
+   "W": 7.33,
+   "M": 6.75,
+   "A": 6.63,
+   "U": 7.0,
+   "P": 6.83
   }
  },
  "cleanroom-pine-hollow": {
@@ -1083,81 +1177,85 @@
  "cleanroom-sky-reach": {
   "round": 1,
   "fix_first": [
-   "Windglass step stalls the main quest",
-   "Opening route fights the player; elite on the L2 route",
-   "More than two attackers at once",
-   "No loading screen",
-   "Final boss resets on a fall, runs long, Free Zephra marked optional",
-   "Happenings and stale Talk prompts land on fights",
-   "Mossback save loads below the world (confirm fix)",
-   "Snags on marked routes: Crown seam, balloon basket, stalls, Gale Road, slopes, way home",
-   "Bodies pass through each other",
-   "Desktop right-click aim is a hold, not a toggle",
-   "Tracker loses the main quest and miscounts",
-   "Quest items in the sell list",
-   "No clean level 1 to victory run; Belfry glide stall"
+   "Windglass step finishable, board by 12 min",
+   "Opening route: Butterhorn moved, one-at-a-time, bridges",
+   "Storm Crown floor seam",
+   "No happenings during boss or elite fights",
+   "A fall off the Crown keeps the boss phase",
+   "Free Zephra required; phase one tuned",
+   "Desktop right-click aim toggles",
+   "Tracker keeps the main quest and matches the journal",
+   "No quest items in the sell list",
+   "Basket, stall, NPC, glaive and pillar-top snags",
+   "A loading screen (U2 0)",
+   "Belfry glide and Gale Road legs",
+   "Clean level 1 to victory run"
   ],
   "borrows": [
    {
-    "title": "Fights you can read and answer",
+    "title": "Fair fights you can read, and an opening that pays off",
     "criteria": [
      "M7",
      "M2",
-     "G6",
      "A3",
      "A5",
-     "W5"
+     "G6",
+     "W1",
+     "M6",
+     "W9"
     ],
-    "source": "Cratefall R3 (M7, W5); Brasscap R2 (M2)"
+    "source": "Cratefall R3 (cap) and Signal Dunes R2 (tells)"
    },
    {
-    "title": "Kitewick on its rounds, and other riders in the sky",
+    "title": "Edges that hold and a camera that pulls in",
+    "criteria": [
+     "W10",
+     "P4",
+     "G4",
+     "M9"
+    ],
+    "source": "outside"
+   },
+   {
+    "title": "Kitewick lives, and the sky talks",
     "criteria": [
      "M1",
      "A7",
      "U10",
      "M4"
     ],
-    "source": "Driftwood R2 (M1, U10); Mossgate R3 (A7)"
+    "source": "Signal Dunes R2 (with Driftwood R2's crew list)"
    },
    {
-    "title": "Sky roads that hold, and a camera that stays out of the rock",
-    "criteria": [
-     "W10",
-     "P4",
-     "G4",
-     "M9",
-     "M12"
-    ],
-    "source": "outside"
-   },
-   {
-    "title": "A HUD that rests",
+    "title": "A quiet HUD",
     "criteria": [
      "U3",
      "U5",
+     "U6",
      "U11"
     ],
-    "source": "Mossgate R3 (U3); Cratefall R3 (U5)"
+    "source": "Mossgate R3 and Signal Dunes R2"
    },
    {
-    "title": "A board in hand in the first fifteen minutes",
+    "title": "Props and figures that hold up close",
     "criteria": [
-     "W1",
-     "W9",
-     "M6",
-     "M12"
+     "P1",
+     "G2",
+     "A1",
+     "A4",
+     "A6",
+     "P2"
     ],
-    "source": "Brasscap R2"
+    "source": "Signal Dunes R2 (with Cratefall R3, Brasscap R2)"
    }
   ],
   "projected": {
-   "G": 6.7,
+   "G": 6.83,
    "W": 7.0,
    "M": 6.5,
-   "A": 6.4,
-   "U": 6.7,
-   "P": 6.3
+   "A": 6.75,
+   "U": 6.9,
+   "P": 6.83
   }
  }
 }

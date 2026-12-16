@@ -50,3 +50,20 @@ the merge used: `O/`, `B1` to `B3`, `X/`, `XL`, `S/`, `M/`. The
 catalogue and board are rebuilt. The scores page has a new Nalati
 paragraph and a dek that leads with it. Polish is now the weakest
 category in all nine rooms.
+
+Then the briefs: three blind triples at once, Opus and Codex writers
+for Nalati BORROW-R2, Sky Reach and Nine Dragon BORROW-R1, then three
+Opus mergers. Five Opus agents at once was the new cap. Nalati merges
+at 6.93. Every draft led with combat: two attackers at most, tells
+that show in grass, a flask that stops healing everything. Chat came
+in from Signal Dunes as the fifth borrow. The Sky Reach and Nine Dragon
+writers were told to borrow from the two V2 rooms first. Signal Dunes
+gave them nearly everything. Nalati gave Sky Reach nothing, because it
+isn't near the best on the rows those borrows target, and its
+camera-in-wall check went into Nine Dragon. Both writers dropped fixes
+the save and unstuck work had already done since R1 (the Mossback
+save, the Crown respawn). Nine Dragon projects 6.92 and Sky Reach 6.80.
+The mergers wrote each room's 400-word copy themselves this time, in
+the shape I gave, and all three passed `room_copy.check` first time.
+The Dunes and Nalati evidence stays in `tmp/zone-review/` until Jake
+has read the reviews.
