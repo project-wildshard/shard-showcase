@@ -1,5 +1,5 @@
 import {createBellowsHeat} from './executioner-bellows-heat.mjs';
-import {createExecutionerFurnaceStage,gradeWalkerForFurnace} from './executioner-furnace-stage.mjs';
+import {createExecutionerFurnaceStage,gradeWalkerForFurnace,executionerFoundryReflection} from './executioner-furnace-stage.mjs';
 import {buildFurnaceExecutioner} from './executioner-furnace-body.mjs';
 import {bindExecutionerMantle} from './executioner-mantle-motion.mjs';
 import {executionerContact} from './executioner-contact.mjs';
@@ -96,17 +96,28 @@ try{
  const sky=coast?0x496972:furnaceBody?0x1a272d:0x172b34;
  const scene=new T.Scene(),camera=new T.PerspectiveCamera(DUEL_CAMERA_FOV,1,.09,85);
  scene.background=new T.Color(sky);scene.fog=new T.FogExp2(sky,coast?.028:.036);
- const env=new RoomEnvironment(),pmrem=new T.PMREMGenerator(render);
- scene.environment=pmrem.fromScene(env,.06).texture;scene.environmentIntensity=furnaceLight?.30:.40;env.dispose();pmrem.dispose();
- scene.add(new T.HemisphereLight(furnaceBody?0xb3d3e0:0xa6dce7,coast?0x3b4b53:0x302822,coast?1.43:furnaceBody?.34:furnaceLight?.86:1.18));
+ const pmrem=new T.PMREMGenerator(render);
+ if(furnaceBody)scene.environment=executionerFoundryReflection(pmrem).texture;
+ else{
+  const env=new RoomEnvironment();
+  scene.environment=pmrem.fromScene(env,.06).texture;env.dispose();
+ }
+ scene.environmentIntensity=furnaceLight?.30:.40;pmrem.dispose();
+ scene.add(new T.HemisphereLight(furnaceBody?0xb3d3e0:0xa6dce7,coast?0x3b4b53:0x302822,coast?1.43:furnaceBody?.47:furnaceLight?.86:1.18));
  const key=new T.DirectionalLight(coast?0xffd9bd:0xffdabd,coast?2.8:2.44);key.position.set(-6,11,4);scene.add(key);
  const rim=new T.DirectionalLight(0x86cafa,furnaceBody?2.0:furnaceLight?1.66:1.28);rim.position.set(8,6,-8);scene.add(rim);
  if(furnaceBody){
   // Two authored light directions, not a glowing outline. Keep the floor
   // and telegraph visible, let the steel and wool resolve separately.
-  key.color.setHex(0xffd9b0);key.intensity=3.45;key.position.set(-2.5,6.4,3.8);
-  rim.position.set(4,3.4,-4.8);rim.color.setHex(0xabbfe7);rim.intensity=2.05;
-  scene.environmentIntensity=.34;
+  key.color.setHex(0xc2d8ed);key.intensity=3.05;key.position.set(-9.54,3.75,-4.31);
+  rim.position.set(4.2,4.0,-4.8);rim.color.setHex(0xf4c7a7);rim.intensity=1.47;
+  // Soft spill from the work bay lights the face and apron without
+  // lifting the entire far wall out of shadow.
+  const bounce=new T.SpotLight(0xffe2c7,43,16,.58,.91,2);
+  bounce.position.set(2.45,4.25,4.15);
+  bounce.target.position.set(0,1.4,-.70);
+  scene.add(bounce,bounce.target);
+  scene.environmentIntensity=.83;
   render.toneMappingExposure=1.08;
   render.shadowMap.enabled=true;
   render.shadowMap.type=T.PCFShadowMap;

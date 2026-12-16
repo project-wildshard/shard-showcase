@@ -26,6 +26,37 @@ function floorNoiseTexture(){
  return tex;
 }
 
+// Light only, not a skybox: use the same window bearings as the room,
+// then blur the cards to a reflection map for this encounter alone.
+export function executionerFoundryReflection(pmrem){
+ const w=192,h=96,data=new Uint16Array(w*h*4);
+ const s=T.MathUtils.smoothstep, half=T.DataUtils.toHalfFloat;
+ for(let j=0;j<h;j++)for(let i=0;i<w;i++){
+  const phi=((i+.5)/w-.5)*Math.PI*2, theta=((j+.5)/h-.5)*Math.PI;
+  const top=Math.sin(theta),east=Math.cos(phi),south=Math.sin(phi);
+  const cold=Math.max(0,-east),rear=Math.max(0,-south);
+  const deck=s(top,-.16,.02)*(1-s(top,.03,.38));
+  const upper=s(top,.28,.44)*(1-s(top,.72,.86));
+  const slot=.34+.66*s(Math.abs(Math.sin((phi+.14)*13.*Math.PI)),.18,.40);
+  const west=1.86*Math.pow(cold,14.)*upper*slot;
+  const tall=.96*Math.pow(rear,9.)*upper*(.65+.35*slot);
+  const vent=.69*Math.pow(Math.max(0,east),20.)*deck;
+  const rafters=.42*s(top,.64,.93)*(.26+.74*slot);
+  const ground=.028*(.2+.8*Math.max(0,-top));
+  const n=4*(j*w+i);
+  data[n]=half(.047+ground+.68*west+.62*tall+vent+.76*rafters);
+  data[n+1]=half(.058+ground*.62+.86*west+.72*tall+.38*vent+.88*rafters);
+  data[n+2]=half(.071+ground*.48+west+.83*tall+.14*vent+rafters);
+  data[n+3]=half(1.);
+ }
+ const source=new T.DataTexture(data,w,h,T.RGBAFormat,T.HalfFloatType,T.EquirectangularReflectionMapping);
+ source.minFilter=source.magFilter=T.LinearFilter;
+ source.generateMipmaps=false;source.needsUpdate=true;
+ const target=pmrem.fromEquirectangular(source);
+ source.dispose();
+ return target;
+}
+
 function weatherYardFixtures(root,noise){
  // Keep the same cover footprints and geometry. The old bright teal paint
  // read out of scale with the iron-clad opponent, so its finish is only
