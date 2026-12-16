@@ -335,6 +335,25 @@ for k in (1,-1):
    return r*sin(a),-.023-r*.94*cos(a),1.011-.050*j-.087*t+.015*sin(a*3)
   patch('Shingled hip plates over the belt','pelvis',iron,28,13,hip,.009,k<0)
   edge('Rolled lower rim on hip armor','pelvis',hip,[(i/25,1) for i in range(26)],dull_edge,.0027)
+# One formed thigh plate on the uncovered side. Keep the red side open so
+# the cloth passes in front of the leg instead of through another rigid shell.
+upper,knee=(Vector(A[key+'L']) for key in ('thigh','shin'))
+thigh_line=knee-upper
+thigh_along=thigh_line.normalized()
+thigh_forward=Vector((0,-1,0))
+thigh_forward=(thigh_forward-thigh_forward.dot(thigh_along)*thigh_along).normalized()
+thigh_out=thigh_forward.cross(thigh_along).normalized()
+def cuisse(u,t):
+ a=(u-.5)*2.25+.42
+ allowance=.134+.013*sin(pi*t)-.024*t
+ crown=(.018+.016*sin(pi*t))*exp(-((u-.57+.11*t)/.21)**2)
+ forge=(.004*sin(17*u+4*t)+.003*sin(38*u-7*t))*sin(pi*t)
+ cut=(.054*abs(2*u-1)**2-.017*sin(pi*u)+.014*(u-.5))*t
+ return tuple(upper+thigh_out*(.016*sin(pi*t)+allowance*sin(a))+
+   thigh_forward*((allowance+.015+crown+forge)*(1-.51*sin(a)**2))+
+   thigh_along*(thigh_line.length*(.14+.75*t)-cut))
+patch('Long folded steel cuisse','thighL',iron,45,37,cuisse,.010)
+edge('Turned lower edge of thigh guard','thighL',cuisse,[(i/33,.98) for i in range(34)],steel_edge,.0025)
 # Put the same physically authored cloth and alloy on inherited limbs, with
 # cylindrical UVs instead of stretching all of them to a single pixel.
 for o,b in B:

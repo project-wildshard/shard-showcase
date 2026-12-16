@@ -10,29 +10,27 @@
     "Executioner Step Turn L",
     "Executioner Step Turn R"
   ],
-  "reworkedClips": [
-    "Executioner Defeat"
-  ],
-  "unchangedAnimationChannels": 378,
+  "reworkedClips": [],
+  "unchangedAnimationChannels": 432,
   "meshGeometryParity": false,
   "embeddedTextureParity": true,
   "materialOnly": false,
   "bakedPbrMaterials": 4,
-  "bytes": 5537352,
-  "comparisonParent": "81940054ef41a647b71d25d4d7362b682b750642",
-  "generatedModelSha256": "a1d83159265679719e923546fa8db833b2a52ab29623e4ca5935f0a63b53d2e5",
+  "bytes": 5665672,
+  "comparisonParent": "626506cb56840b4648db023c8437d6ab6ea7bc1c",
+  "generatedModelSha256": "2b9e1e4fec4bf4185819c3a006d8c1fe528085d9ed35319426a8f5a1748e2706",
   "groundContact": {
     "samples": 37,
     "yMin": 0.003820629446506907,
     "yMax": 0.0068670468392941775,
+    "endHeadY": 0.3235055874174482,
+    "endChestY": 0.3960792134554544,
     "contacts": [
       "Layered_welt_and_low_heel001",
       "Layered_welt_and_low_heel",
       "Tucked_rolled_wool_hem",
       "Russet_mantle_|_wrapped_weighted_diagonal_cape"
-    ],
-    "endHeadY": 0.3235055874174482,
-    "endChestY": 0.3960792134554544
+    ]
   },
   "nativeForgeYard": [
     {
@@ -46,7 +44,7 @@
       "stalkShotMeters": 0.56,
       "normalGuardWeight": 0.7143,
       "guardReleasedAtSpecial": true,
-      "approachMeters": 1.872,
+      "approachMeters": 1.856,
       "standingNormalStrikeHp": 102,
       "timedSpecialDodgeHp": 102,
       "defeatHeroHp": 102,
@@ -83,79 +81,13 @@
       700
     ],
     "nativeKeyboard": true,
-    "gaitMetres": 1.872,
+    "gaitMetres": 1.856,
     "startedDuringPose": "windup",
     "completedTurnRadians": 1.5708,
     "visibleModelPixels": 271.5,
     "pose": "idle",
     "errors": []
   },
-  "armClearanceCapsuleProxy": {
-    "before": {
-      "Executioner Closed Guard": {
-        "n": 18,
-        "max": 36,
-        "mean": 34.7
-      },
-      "Executioner Stalk": {
-        "n": 18,
-        "max": 45,
-        "mean": 40.3
-      },
-      "Executioner Planted Strike and Return": {
-        "n": 18,
-        "max": 96,
-        "mean": 51.1
-      },
-      "Executioner Bellows Break": {
-        "n": 18,
-        "max": 88,
-        "mean": 54.7
-      },
-      "Executioner Step Turn L": {
-        "n": 18,
-        "max": 86,
-        "mean": 63.7
-      },
-      "Executioner Step Turn R": {
-        "n": 18,
-        "max": 76,
-        "mean": 58.2
-      }
-    },
-    "after": {
-      "Executioner Closed Guard": {
-        "n": 18,
-        "max": 3,
-        "mean": 3
-      },
-      "Executioner Stalk": {
-        "n": 18,
-        "max": 3,
-        "mean": 3
-      },
-      "Executioner Planted Strike and Return": {
-        "n": 18,
-        "max": 43,
-        "mean": 9.9
-      },
-      "Executioner Bellows Break": {
-        "n": 18,
-        "max": 49,
-        "mean": 15.7
-      },
-      "Executioner Step Turn L": {
-        "n": 18,
-        "max": 3,
-        "mean": 3
-      },
-      "Executioner Step Turn R": {
-        "n": 18,
-        "max": 3,
-        "mean": 3
-      }
-    }
-  },
   "unitTests": 14,
-  "scope": "Re-cut eye opening, forged shoulder and mantle arm opening. Mask and shoulder materials retain their baked maps. The changed mantle re-fits the defeat floor contact; other clips and rest joints are unchanged. Error-free desktop flank and 90-degree turn, plus desktop and Chromium touch full spar and reset. Capsule figures are diagnostic proximity estimates, not a collision guarantee. No physical phone or public deployment claim."
+  "scope": "A single sculpted steel thigh plate and rolled edge on the bare side. The red side remains clear. Rest rig, all 8 clips, existing geometry and embedded maps are unchanged. Injury reactions and the full 90-degree native turn passed. Tested keyboard and emulated Chromium portrait touch, not a physical device."
 }

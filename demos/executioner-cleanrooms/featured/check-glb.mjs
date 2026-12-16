@@ -86,6 +86,13 @@ if(options.includes('--visor-mantle-delta')){
  assert(changes.length>=39&&changes.length<64,changes.join(', '));
  assert(changes.every(name=>/Pale split enamel brow|Scuffed lower visor lip|Smoke-tinted lens|Asymmetrical forged shoulder|Bright edge only where lames wear|mantle|wool hem|blanket stitches/i.test(name)),changes.join(', '));
 }
+if(options.includes('--cuisse-delta')){
+ assert.deepEqual(b.images,a.images,'Thigh armour reuses the existing materials');
+ const thigh=/^(Long folded steel cuisse|Turned lower edge of thigh guard)/;
+ assert.equal(b.meshes.filter(([name])=>thigh.test(name)).length,2);
+ assert.deepEqual(b.meshes.filter(([name])=>!thigh.test(name)),a.meshes,
+  'All previously authored meshes must be unchanged');
+}
 const allowed=new Set(options.includes('--silhouette-delta')||options.includes('--defeat-only')||options.includes('--visor-mantle-delta')?['Executioner Defeat']:options.includes('--reaction-delta')?
  ['Executioner Defeat','Executioner Hit']:options.includes('--featured-all')?
  ['Executioner Bellows Break','Executioner Closed Guard','Executioner Defeat','Executioner Hit',
@@ -98,4 +105,4 @@ assert.deepEqual(changed,[...allowed],'Only approved action key buffers may chan
 assert.deepEqual(b.clips.map(c=>c.name),a.clips.map(c=>c.name));
 console.log(JSON.stringify({joints:b.joints.length,clips:b.clips.map(c=>c.name),reworkedClips:changed,
  unchangedAnimationChannels:(8-changed.length)*54,meshGeometryParity:options.includes('--impact-delta')||options.includes('--surface-delta')||options.includes('--reaction-delta')||options.includes('--defeat-only'),
- embeddedTextureParity:options.includes('--impact-delta')||options.includes('--reaction-delta')||options.includes('--silhouette-delta')||options.includes('--defeat-only')||options.includes('--visor-armour-delta')||options.includes('--visor-mantle-delta'),materialOnly:options.includes('--surface-delta'),bakedPbrMaterials:b.textureMaterials,bytes:b.size},null,2));
+ embeddedTextureParity:options.includes('--impact-delta')||options.includes('--reaction-delta')||options.includes('--silhouette-delta')||options.includes('--defeat-only')||options.includes('--visor-armour-delta')||options.includes('--visor-mantle-delta')||options.includes('--cuisse-delta'),materialOnly:options.includes('--surface-delta'),bakedPbrMaterials:b.textureMaterials,bytes:b.size},null,2));
