@@ -367,6 +367,18 @@ function formFace(p,s,f,hair,hue,preset,facialHair,eyes){
  // ears. The template supplies connectivity, not the appearance:
  // our preset deltas remain intentionally subtle and continuous.
  const mix=sculptMixes[preset]??sculptMixes.Oval;
+ // Each head uses different bone landmarks, not the same face uniformly
+ // widened. Values are metres: cheek crest, jaw angle, chin, nose tip.
+ const form={
+  Oval:[.001,.0012,-.0008,.0022,-.0017,0,.0014,0],
+  Square:[.0027,.0009,.0060,.0048,.0020,-.0035,.0018,.0022],
+  Heart:[.0045,.0029,-.0023,-.0034,.0012,.0015,-.0018,-.0014],
+  Long:[-.002,.0005,-.0018,-.0012,.0008,-.0051,.0030,.0012],
+  Broad:[.0065,.0012,.0042,.0026,-.0019,.0008,-.0012,.0033],
+  Fine:[-.0022,.0022,-.0035,-.0014,-.0016,.0013,.0010,-.0027],
+  Angular:[.0026,.0031,.0015,-.0005,.0030,-.0018,.0014,.0012],
+  Rounded:[.0068,-.0016,.0033,.0033,-.0023,.0034,-.0016,.0025]
+ }[preset]??[0,0,0,0,0,0,0,0];
  const points=new Float32Array(referenceHead.length),smooth=(x,a,b)=>T.MathUtils.smoothstep(x,a,b);
  for(let i=0;i<referenceHead.length;i+=3){
   const x=referenceHead[i],y=referenceHead[i+1],z=referenceHead[i+2];
@@ -387,6 +399,16 @@ function formFace(p,s,f,hair,hue,preset,facialHair,eyes){
    for(let j=0;j<mix.length;j++)d+=faceMorphs[j][i+c]*mix[j];
    points[i+c]+=.009*Math.tanh(d/.009)*blend;
   }
+  const local=(v,c,r)=>Math.exp(-(((v-c)/r)**2));
+  const mirrored=Math.sign(x),xa=Math.abs(x);
+  const cheekBow=local(xa,.057,.023)*local(y,-.023,.028)*smooth(z,.019,.071);
+  const jawHinge=local(xa,.062,.024)*local(y,-.062,.025)*smooth(z,.009,.057);
+  const chinForm=local(x,0,.031)*local(y,-.074,.014)*smooth(z,.043,.078);
+  const tipForm=local(x,0,.017)*local(y,-.015,.012)*smooth(z,.085,.105);
+  const alar=local(xa,.013,.010)*local(y,-.024,.013)*smooth(z,.083,.104);
+  points[i]+=mirrored*(form[0]*cheekBow+form[2]*jawHinge+form[3]*chinForm*smooth(xa,0,.018)+form[7]*alar);
+  points[i+1]+=form[1]*cheekBow+form[5]*chinForm;
+  points[i+2]+=form[4]*chinForm+form[6]*tipForm+.60*form[1]*cheekBow;
   // Reconstruct lip landmarks without breaking the atlas or changing the
   // closed mouth topology. The paired philtral columns taper into the nose.
   const faceFall=(d,r)=>Math.exp(-((d/r)**2));
