@@ -10,6 +10,7 @@ const materials={
  ivory:[0xb79c71,0xffefd5,.22,.41], throat:[0x1c1a19,0x45403a,.25,.77],
  saddle:[0x44291b,0xb17e50,.05,.78], thread:[0x74553c,0xc49c71,.01,.94],
  wool:[0x222321,0x5a544a,.01,.91], selvedge:[0x282522,0x6a5a4a,.01,.91],
+ breech:[0x262422,0x686058,.016,.92],
  cloth:[0x4c1f18,0xa85a3a,.03,.91], lining:[0x342522,0x714b39,.02,.92], boot:[0x211914,0x654a3c,.07,.84], belt:[0x30211d,0x815638,.11,.77],
  charcoal:[0x2b2926,0x70675d,.48,.55], flesh:[0x633b2d,0xb98467,.0,.78], nails:[0x8b5e50,0xb98a78,.01,.63], brass:[0x6c3d1f,0xcda15f,.69,.43], soot:[0x090909,0x1c1a19,.03,.90],
 };
@@ -25,7 +26,7 @@ export function buildFurnaceExecutioner(scene,{batch=false}={}){
  scene.updateMatrixWorld(true);
  const mats=Object.fromEntries(Object.entries(materials).map(([id,[a,b,metalness,roughness]])=>{
   const material=new T.MeshStandardMaterial({vertexColors:true,metalness,roughness,side:T.DoubleSide});
-  if(['iron','edge','casing','ivory','cloth','lining','saddle','wool','selvedge','tempered'].includes(id)){
+  if(['iron','edge','casing','ivory','cloth','lining','saddle','wool','selvedge','breech','tempered'].includes(id)){
    material.customProgramCacheKey=()=>`executioner-surface:${id}`;
    material.onBeforeCompile=shader=>{
     shader.vertexShader='attribute vec3 forgeRest; attribute float forgeWear; varying vec3 vFoundryRest; varying float vForgeWear;\n'+shader.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\nvFoundryRest=forgeRest;vForgeWear=forgeWear;');
@@ -47,10 +48,11 @@ export function buildFurnaceExecutioner(scene,{batch=false}={}){
      float cutoff=1.-smoothstep(.27,.82,length(fwidth(p))*117.);
      float detail=mix(.5,forgeNoise(p*187.),cutoff);
      ${id==='ivory'?`
-      float oxide=smoothstep(.54,.79,.66*broad+.34*mottles);
-      float grit=smoothstep(.64,.86,detail);
-      diffuseColor.rgb*=mix(1.,.25,oxide*.73+grit*.14);
-      roughnessFactor=clamp(roughnessFactor+oxide*.36,0.,1.);\n      float surfaceHeight=.0010*mottles-.00034*oxide;
+      float oxide=smoothstep(.55,.80,.66*broad+.34*mottles);
+      float grit=smoothstep(.63,.87,detail);
+      float mottledRim=clamp(vForgeWear,0.,1.)*smoothstep(.45,.79,.52*mottles+.48*detail);
+      diffuseColor.rgb*=mix(1.,.32,oxide*.59+grit*.12+mottledRim*.21);
+      roughnessFactor=clamp(roughnessFactor+oxide*.30+mottledRim*.20,0.,1.);\n      float surfaceHeight=.0010*mottles-.00034*oxide;
      `:id==='saddle'?`
       float polish=clamp(vForgeWear,0.,1.)*(.56+.44*broad);
       float pore=mix(.5,forgeNoise(p*vec3(370.,291.,337.)),cutoff);
@@ -58,17 +60,19 @@ export function buildFurnaceExecutioner(scene,{batch=false}={}){
       diffuseColor.rgb*=.59+.52*crease+.16*pore+.20*polish;
       roughnessFactor=clamp(roughnessFactor+.13*pore-.21*polish,.48,.96);
       float surfaceHeight=.00065*mottles+.00037*pore;
-     `:['cloth','lining','wool','selvedge'].includes(id)?`
+     `:['cloth','lining','wool','selvedge','breech'].includes(id)?`
       float lean=.5+.5*sin(548.*(p.y+.36*p.x)+5.*broad);
       float crossThread=.5+.5*sin(560.*(p.x-.36*p.y)+4.*mottles);
       float nap=mix(.5,.56*lean+.44*crossThread,cutoff);
       float worn=clamp(vForgeWear,0.,1.)*.31+.17*forgeNoise(p*vec3(19.,53.,13.));
       float soot=smoothstep(.44,.82,forgeNoise(p*15.)*.72+mottles*.28);
-      diffuseColor.rgb*=.69+.51*broad+.21*mottles+.16*nap;
+      float dye=forgeNoise(vec3(29.*p.x+9.*p.y,11.*p.y,24.*p.z));
+      float wearRidge=.36*clamp(vForgeWear,0.,1.)+.08*mottles;
+      diffuseColor.rgb*=.81+.23*dye+.11*mottles+.135*nap+wearRidge*.16;
       diffuseColor.rgb=mix(diffuseColor.rgb,
-       vec3(${id==='wool'||id==='selvedge'?'.135,.111,.085':'.32,.19,.105'}),worn*.41);
+       vec3(${id==='wool'||id==='selvedge'||id==='breech'?'.135,.111,.085':'.32,.19,.105'}),worn*.41);
       diffuseColor.rgb*=1.-.18*soot;
-      roughnessFactor=clamp(roughnessFactor+.071*nap-.055*worn,0.,1.);\n      float surfaceHeight=.00095*mottles+.00025*cutoff*lean;
+      roughnessFactor=clamp(roughnessFactor+.071*nap-.055*worn,0.,1.);\n      float surfaceHeight=.00045*mottles+.00031*cutoff*lean+.00017*cutoff*crossThread;
      `:`
       float draw=smoothstep(.62,.89,forgeNoise(p*vec3(159.,12.,131.)));
       float lip=clamp(vForgeWear,0.,1.)*(.61+.39*mottles);
@@ -81,11 +85,15 @@ export function buildFurnaceExecutioner(scene,{batch=false}={}){
       float strokes=forgeNoise(p*vec3(142.,23.,119.));
       float rubbed=smoothstep(.47,.78,.72*draw+.28*strokes);
       float soot=smoothstep(.56,.82,scale*.79+mottles*.21);
-      diffuseColor.rgb*=.76+.39*broad+.16*detail+.36*rubbed;
-      diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.080,.048,.027),soot*.23);
-      diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.38,.39,.375),lip*.43);
-      roughnessFactor=clamp(roughnessFactor+.20*scale-.125*rubbed-.14*lip,.235,.79);
-      float surfaceHeight=.00095*mottles+.00034*detail+.00062*peen-.00043*scale-.00035*gritMask;
+      float grain=forgeNoise(vec3(60.*p.x+19.*p.y,19.*p.y,51.*p.z-9.*p.x));
+      float rubbedArea=smoothstep(.40,.75,.62*rubbed+.38*grain);
+      float burnish=lip*(.69+.31*forgeNoise(p*vec3(22.,36.,17.)));
+      diffuseColor.rgb*=.88+.21*broad+.085*detail+.22*rubbedArea;
+      diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.072,.054,.046),soot*.19);
+      diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.414,.414,.39),burnish*.39);
+      roughnessFactor=clamp(roughnessFactor+.156*scale-.141*rubbedArea-.14*burnish,.235,.75);
+      float scratch=.00033*cutoff*forgeNoise(vec3(205.*p.x+28.*p.y,14.*p.y,193.*p.z));
+      float surfaceHeight=.00049*mottles+.00018*detail+.00036*peen-.00031*scale-.00021*gritMask+scratch;
       ${id==='tempered'?`
        // Blue-black oxide collects in the interior of the worked
        // cap; a polished rim and flashes of bronze survive along the edge.
@@ -160,7 +168,7 @@ export function buildFurnaceExecutioner(scene,{batch=false}={}){
     vertex.fromBufferAttribute(p,i);
     const coarse=.5+.5*Math.sin(22*vertex.x+13*vertex.y+17*vertex.z);
     const struck=Math.max(0,n.getZ(i))*Math.max(0,n.getY(i)+.29);
-    const strength=['cloth','lining','wool','selvedge'].includes(finish)?.16:.25;
+    const strength=['cloth','lining','wool','selvedge','breech'].includes(finish)?.16:.25;
     const contrast=T.MathUtils.clamp(.22+coarse*.21+strength*noise(vertex.x,vertex.y,vertex.z)+.31*struck,0,1);
     paint.copy(swatch.a).lerp(swatch.b,contrast).toArray(data,i*3);
    }
@@ -959,7 +967,37 @@ export function buildFurnaceExecutioner(scene,{batch=false}={}){
   }
   tube('Two-piece wrapped thumb',hand,'belt',[[hx-s*.037,1.028,.065],[hx-s*.065,1.001,.075],[hx-s*.060,.978,.064],[hx-s*.038,.971,.055]],.016);
   }
-  limb('Heavy diagonal breeches','thigh','throat',[[.53,.17,.025,.065,.077],[.66,.158,.004,.070,.088],[.83,.136,0,.104,.119],[1.008,.116,-.002,.108,.114]]);
+  // Fitted breeches, with an angled rear seam and fabric gathering
+  // over the knee. Keep the original padded collision envelope.
+  const trouser=(u,v)=>{
+   const a=-Math.PI+2*Math.PI*u,k=s*Math.sin(a),z=Math.cos(a);
+   const y=.527+.485*v;
+   const bulk=T.MathUtils.smoothstep(v,.14,.78),back=Math.max(0,-z);
+   const pleat=(.007*Math.cos(5.7*a+8.7*v)+.003*Math.cos(10.2*a-11.2*v))*
+    Math.sin(Math.PI*v)**.8*back;
+   const pinches=.009*Math.sin(51.*v+5.*a)*Math.exp(-((v-.205)**2)/.029);
+   const crease=pleat+pinches;
+   return [s*(.172-.053*v)+(.060+.041*bulk+crease)*k,
+    y+.004*Math.cos(4.1*a)*Math.sin(Math.PI*v),
+    .022-.022*bulk+(.073+.041*bulk+.72*crease)*z];
+  };
+  surf('Cut and pleated greatcoat breeches','thigh'+side,'breech',trouser,44,32);
+  const seam=(u,v)=>{
+   const [x,y,z]=trouser(u+.065*v,v);
+   return [x+.0015*s,y,z-.002];
+  };
+  for(const a of [.08,.87])tube('Lapped rear trouser seam','thigh'+side,'selvedge',
+   Array.from({length:15},(_,j)=>seam(a,.09+.83*j/14)),.0027);
+  for(const a of [.097,.887]){
+   const t=[];
+   for(let j=0;j<18;j++){
+    const v=.13+.74*j/18;
+    t.push(new T.TubeGeometry(new T.LineCurve3(
+     new T.Vector3(...seam(a,v)),new T.Vector3(...seam(a+.008,v+.015))),2,.00103,4,false));
+   }
+   add('Waxed thread in the rear trouser seam','thigh'+side,mergeGeometries(t),'selvedge');
+   for(const g of t)g.dispose();
+  }
   if(s>0){
    // A single cuisse made from three nested courses. The profiles sweep
    // outside over the thigh and meet the knee, leaving an inner leather
@@ -990,7 +1028,26 @@ export function buildFurnaceExecutioner(scene,{batch=false}={}){
    limb('Leather buckled thigh coat','thigh','belt',[[.65,.167,.011,.065,.084],[.77,.148,.020,.090,.104],[.926,.122,.026,.108,.110]],-.90,1.20);
    limb('Tapered steel facing behind the cloth','thigh','casing',[[.64,.168,.018,.066,.088],[.72,.155,.027,.082,.103],[.883,.136,.038,.093,.109],[.921,.109,.020,.069,.091]],-.91,.88);
   }
-  limb('Tapered roughout gaiter','shin','throat',[[.076,.205,-.004,.064,.057],[.167,.195,-.008,.064,.066],[.386,.177,.003,.082,.087],[.548,.167,.024,.064,.074]]);
+  // An ankle-to-calf cut and rear seam give the greave a real soft
+  // support. Keep the toe and sole on their existing animated joints.
+  const gaiter=(u,v)=>{
+   const a=(2*u-1)*Math.PI,back=Math.max(0,-Math.cos(a));
+   const y=.076+.471*v, swell=Math.sin(Math.PI*v)**1.45;
+   const fold=.0063*back*Math.sin(42.*v+4.1*a)*
+    (Math.exp(-((v-.16)**2)/.034)+.38*Math.exp(-((v-.69)**2)/.059));
+   const calf=.064+.018*swell+.006*back*swell;
+   const tendon=.058+.025*swell+.012*v;
+   return [s*(.206-.039*v)+Math.sin(a)*(calf+fold),y+.004*swell*Math.sin(a),
+    -.008+.030*v*v+Math.cos(a)*(tendon+fold)];
+  };
+  surf('Fitted wool calf under the forged greave','shin'+side,'breech',gaiter,40,31);
+  const leatherStrip=(u,v)=>{
+   const a=.039+.056*u+.018*v,[x,y,z]=gaiter(a,.041+.91*v),bulge=.0048*Math.sin(Math.PI*u);
+   return [x-s*bulge,y,z-.0058-bulge];
+  };
+  surf('Waxed rear calf seam reinforcement','shin'+side,'saddle',leatherStrip,11,24);
+  for(const u of [.115,.885])tube('Waxed outer stitch on the calf seam','shin'+side,'thread',
+   Array.from({length:18},(_,j)=>leatherStrip(u,.08+.84*j/17)),.00146);
   for(const [h,x,r,depth] of [[.235,.198,.070,.076],[.421,.179,.092,.094]]){
    limb('Visible leather greave retaining belt','shin','belt',[[h-.019,x,0,r,depth],[h+.010,x,0,r+.005,depth+.005],[h+.021,x,0,r,depth]],1.01,5.27);
    sphere('Hammered belt runner', 'shin'+side,'brass',[s*(x+r*.54),h,-depth*.91],[.016,.020,.005]);
