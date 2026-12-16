@@ -781,11 +781,14 @@ export function buildAvatar(options,catalog,classes){
      const q=u*2-1,a=q*1.29+.13*Math.sin(Math.PI*v);
      const waist=b.waist+.033,wide=b.chest+.032;
      const width=T.MathUtils.lerp(waist,wide,Math.sin(Math.PI*.63*v));
-     const wrink=.0046*Math.sin(17*a+5*v)*Math.sin(v*Math.PI);
+     const wrink=.0031*Math.sin(17*a+5*v)*Math.sin(v*Math.PI);
      const y=(-.048+v*.381-.047*Math.abs(q)**1.7)*L;
-     return [width*Math.sin(a),y,.022+(.125+wrink)*Math.cos(a)];
+     return [width*Math.sin(a),y,.025+(.146+wrink)*Math.cos(a)];
     };
     surface(spine,cerulean,drape,42,22);
+    const collar=[row(.271*L,.129,.107,.005),row(.327*L,.088,.085,.011),row(.363*L,.070,.067,.013)];
+    loft(spine,indigo,collar);
+    for(const h of [.01,.99])strip(spine,pale,Array.from({length:22},(_,j)=>drape(j/21,h)),.0026);
     for(const side of [-1,1]){
      strip(spine,pale,Array.from({length:20},(_,j)=>drape(side<0?.13:.87,j/19)),.0043);
      strip(spine,oyster,Array.from({length:20},(_,j)=>drape(side<0?.20:.80,j/19)),.0020);
@@ -793,7 +796,7 @@ export function buildAvatar(options,catalog,classes){
     const sash=loft(spine,indigo,[row(-.061*L,b.hip+.035,.133),row(-.022*L,b.hip+.044,.143),row(.033*L,b.waist+.044,.139),row(.061*L,b.waist+.037,.137)]);
     sash.rotation.z=.065;
     for(const y of [-.028,.030])loft(spine,oyster,[row(y*L,b.hip+.043,.144),row((y+.008)*L,b.hip+.037,.141)]);
-    const clasp=mesh(spine,new T.OctahedronGeometry(.025,.0),oyster,.061,.000,.157);clasp.scale.set(.74,1,.22);clasp.rotation.z=.25;
+    const clasp=mesh(spine,new T.OctahedronGeometry(.025,.0),oyster,.061,.000,.177);clasp.scale.set(.74,1,.22);clasp.rotation.z=.25;
     for(const [i,l] of legs.entries()){
      loft(l.upper,indigo,fit(l.thigh,.006,.007));loft(l.lower,indigo,fit(l.shin,.008,.008));
      const sign=i?1:-1;
@@ -860,11 +863,22 @@ export function buildAvatar(options,catalog,classes){
       const x=(n%2?1:-1)*.021,y=(-.191+.022*n)*L;
       strip(a.fore,Tg,[[x,y,.049],[0,y-.012,.057],[-x,y-.021,.049]],.0018);
      }
+    }else if(oracle){
+     const silk=finish(0x324762,'cloth'),silver=finish(0x9cafb6,'pearl');
+     loft(a.fore,silk,fit(a.forearm.slice(0,-1),.008,.008));
+     const cuff=(u,v)=>{
+      const q=u*2-1,theta=q*1.50;
+      return [(b.arm*.66+.014+.005*v)*Math.sin(theta),(-.222+.096*v+.031*v*(1-q*q))*L,.046*Math.cos(theta)+.007*v*(1-q*q)];
+     };
+     surface(a.fore,silver,cuff,25,12);
+     strip(a.fore,Tg,Array.from({length:18},(_,j)=>cuff(j/17,.95)),.0021);
+     const prism=mesh(a.fore,new T.OctahedronGeometry(.026),P,.003,-.146*L,.052);
+     prism.scale.set(.55,1.0,.26);prism.rotation.z=.24;
+     for(const p of [-1,1])strip(a.fore,D,[[p*.031,-.209*L,.039],[p*.026,-.152*L,.047],[p*.029,-.130*L,.041]],.0027);
     }else{
      loft(a.fore,D,fit(a.forearm.slice(0,3),.014,.012));
      loft(a.fore,Tg,[row(-.098*L,b.arm*.79,.049),row(-.084*L,b.arm*.79,.049)]);
     }
-    if(oracle)for(const y of [-.192,-.159,-.122])loft(a.fore,Tg,[row(y*L,b.arm*.76,.044),row((y+.009)*L,b.arm*.76,.044)]);
     if(marshal)for(const x of [-.015,0,.015])ball(a.fore,Tg,x,-.154*L,.048,.0045,.008,.004);
     if(smith)for(const i of [-1,1])strip(a.fore,Tg,[[i*.028,-.199*L,.032],[i*.040,-.145*L,.042],[i*.045,-.078*L,.045]],.006);
     if(monk)for(let j=0;j<4;j++)loft(a.fore,Tg,[row((-.195+.027*j)*L,b.arm*(.62+.055*j),.036+.003*j),row((-.185+.027*j)*L,b.arm*(.64+.055*j),.037+.003*j)]);
@@ -907,6 +921,23 @@ export function buildAvatar(options,catalog,classes){
      surface(a.arm,leaf===1?hide:green,lamina,27,17);
      strip(a.arm,Tg,Array.from({length:15},(_,j)=>lamina(.48,j/14)),.0024);
      for(const q of [.17,.85])strip(a.arm,D,Array.from({length:13},(_,j)=>lamina(q,j/12)),.0021);
+    }
+   }else if(oracle)for(const a of arms){
+    const lapis=finish(0x375374,'cloth'),porcelain=finish(0xa1b5bd,'pearl'),rim=finish(0x233653,'hide');
+    const crest=(u,v)=>{
+     const q=2*u-1,theta=q*1.78,wing=1-Math.abs(q);
+     const flare=a.s>0?.022:.010;
+     return [a.s*(flare+.015*v)+(b.arm*(1.10+v*.37))*Math.sin(theta),
+       (.092-v*.129+(.021+flare)*wing*Math.sin(Math.PI*v))*L,
+       (.071+.009*Math.sin(Math.PI*v))*Math.cos(theta)-.010+a.s*q*.008];
+    };
+    surface(a.arm,lapis,crest,33,15);
+    strip(a.arm,Tg,Array.from({length:18},(_,j)=>crest(j/17,.945)),.0031);
+    for(const u of [.10,.90])strip(a.arm,rim,Array.from({length:17},(_,j)=>crest(u,j/16)),.0033);
+    for(const [i,v] of [.28,.57].entries()){
+     const [x,y,z]=crest(a.s>0?.61:.43,v);
+     const badge=mesh(a.arm,new T.OctahedronGeometry(i?.020:.031),porcelain,x,y+.008,z+.009);
+     badge.scale.set(.72,1,.39);badge.rotation.z=a.s*.36;
     }
    }else for(const a of arms)for(let k=0;k<3;k++){
     const z=k*.026;
@@ -963,13 +994,22 @@ export function buildAvatar(options,catalog,classes){
       const y=-.355+.029*k,z=.057+.002*k;
       strip(l.lower,Tg,[[-.023,y*L,z],[.002,(y+.012)*L,z+.009],[.026,(y+.019)*L,z]],.0023);
      }
+    }else if(oracle){
+     const silk=finish(0x445c78,'cloth'),hem=finish(0x8da3ab,'pearl'),sole=material(0x293544,.88);
+     loft(l.foot,sole,[row(-.071,.051,.105,.050),row(-.056,.054,.106,.052),row(-.048,.052,.103,.054)]);
+     loft(l.foot,silk,[row(-.057,.054,.109,.050),row(-.026,.049,.099,.049),row(.007,.040,.077,.033),row(.049,.035,.047,.009)]);
+     loft(l.lower,silk,[row(-.394*L,.040,.046,.004),row(-.345*L,.043,.051,.004),row(-.273*L,.053,.064,.001),row(-.242*L,.056,.067,.002)]);
+     loft(l.lower,hem,[row(-.247*L,.056,.067),row(-.235*L,.058,.068)]);
+     for(let n=0;n<3;n++){
+      const y=-.009+n*.016,z=.126-n*.019;
+      strip(l.foot,hem,[[-.036,y-.012,z-.011],[0,y+.004,z],[.036,y-.012,z-.011]],.0034);
+     }
     }else{
      loft(l.lower,D,fit(l.shin.slice(0,(oracle||monk)?2:3),.015,.013));
      loft(l.foot,D,[row(-.071,.056,.108,.055),row(-.057,.057,.109,.055),row(-.026,.052,.101,.054),row(.023,.044,.060,.022),row(.050,.036,.048,.002)]);
      loft(l.lower,Tg,oracle?[row(-.302*L,.053,.066),row(-.285*L,.055,.068)]:[row(-.161*L,.062,.075),row(-.145*L,.064,.076)]);
     }
     if(marshal)for(const y of [.014,-.000,-.016])strip(l.foot,Tg,[[-.027,y,.078],[0,y+.004,.088],[.027,y,.078]],.0034);
-    if(oracle)ball(l.foot,Tg,0,-.015,.128,.020,.008,.030);
     if(smith){
      loft(l.foot,P,[row(-.061,.055,.110,.057),row(-.038,.054,.105,.055),row(-.019,.046,.102,.050)],{angle:1.10,start:-1.10});
      for(const x of [-.032,.032])ball(l.foot,Tg,x,-.032,.124,.006,.006,.006);
