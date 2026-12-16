@@ -3473,3 +3473,11 @@ Four timber drying racks give the waterfront a working shoreline. The woven nets
 ```sh
 node demos/infinite-frontier/capture-frostglass-harbor-net-racks-native.mjs LOCAL_REVIEW_URL OUTPUT_DIR
 ```
+
+### Frostglass: working flues above the harbor roofs
+
+Five roof-mounted workshop pots carry small, clock-driven smoke plumes into the sea breeze. The source is lightweight non-colliding scenery, and the native harbor route is unchanged.
+
+```sh
+node demos/infinite-frontier/capture-frostglass-harbor-roof-flues-native.mjs LOCAL_REVIEW_URL OUTPUT_DIR
+```

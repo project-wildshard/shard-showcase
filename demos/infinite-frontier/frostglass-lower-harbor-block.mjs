@@ -1,3 +1,4 @@
+import {makeHarborSmoke} from './frostglass-harbor-smoke.mjs';
 import * as T from 'three';
 import {coldwaterStep} from './frostglass-inlet-field.mjs';
 import {groundAtWalk} from './world.mjs';
@@ -28,8 +29,8 @@ export function lowerHarborClear(x,z){
  return footprints.every(({p:a,v,q,wide,deep})=>{const d=p.clone().sub(a);return Math.abs(d.dot(v))>wide*.52||Math.abs(d.dot(q))>deep*.52;});
 }
 export function lowerHarborEntry(){const a=coldwaterStep(319),b=coldwaterStep(338);return {...a,yaw:Math.atan2(b.x-a.x,b.z-a.z),pitch:-.075};}
-export function buildLowerHarborBlock(){
- const root=new T.Group(),P=[[],[]],Tints=[[],[]],inst=[],staticRoot=new T.Object3D(),lamps=[];
+export function buildLowerHarborBlock(clock={value:0}){
+ const root=new T.Group(),P=[[],[]],Tints=[[],[]],inst=[],staticRoot=new T.Object3D(),lamps=[],flues=[];
  root.position.set(o.x,0,o.z);
  let lampX=Infinity,lampZ=Infinity,activeLights=0;
  let slateFlags=0,bays=0,liveWindows=0,panels=0,bayEnds=0,canopyLights=0,serviceGalleries=0,serviceOpenings=0;
@@ -191,6 +192,19 @@ export function buildLowerHarborBlock(){
   for(const b of [-1,0,1])for(let j0=0;j0<18;j0++){
    const a=-1+j0/9;beam(ridge(a,b),ridge(a+1/9,b),.116,.18,b===0?dark:colors);
   }
+  // Several real timber workshops have smoke pots. Attach the flues
+  // through the roof planes so the plume starts above functional masonry.
+  if(j===0||j===2||j===4||j===5||j===6){
+   const dx=j%2===0?-W*.36:W*.29,z=D*(j%3===1?.17:-.20),top=h+3.52+.14*(j%3);
+   const base=roofAtFloor(dx/W,z/D);
+   function roofAtFloor(a,b){return ridge(a,b).y-p.y-.40;}
+   const tint=stone.clone().lerp(colors,.19);
+   put(dx,(top+base)*.50,z,.66,top-base,.63,tint,1);
+   put(dx,top-.14,z,.84,.14,.78,pavingCap(),1);
+   put(dx,top+.02,z,.54,.09,.49,dark,0);
+   flues.push(local(dx,top+.09,z));
+   function pavingCap(){return lime.clone().lerp(colors,.34);}
+  }
   // Slight proud drainage ribs cast real profiles across the eave.
   for(let k=0;k<Math.floor(wide*1.28);k++){
    const a=-.97+1.94*k/Math.floor(wide*1.28);
@@ -265,7 +279,8 @@ export function buildLowerHarborBlock(){
   const light=new T.PointLight('#ffc089',0,5.9,2);pool.add(light);return light;
  });
  root.add(pool);pool.visible=false;
- return {root,receipt:{houses:sites.length,workingBays:bays,loftWindows:liveWindows,roofPanels:panels,slateFlags,bayEnds,canopyLights,vergeSetts,chippedSetts,drainSetts,serviceGalleries,serviceOpenings,draws:3},setLights(x,z){
+ const smoke=makeHarborSmoke(flues,clock);root.add(smoke.mesh);
+ return {root,receipt:{houses:sites.length,workingBays:bays,loftWindows:liveWindows,roofPanels:panels,slateFlags,bayEnds,canopyLights,vergeSetts,chippedSetts,drainSetts,roofFlues:smoke.count,smokeDraws:1,serviceGalleries,serviceOpenings,draws:3},setLights(x,z){
   if(Math.hypot(lampX-x,lampZ-z)<2.2)return activeLights;
   lampX=x;lampZ=z;
   const d=lamps.map(v=>Math.hypot(v.x+o.x-x,v.z+o.z-z));
@@ -278,5 +293,5 @@ export function buildLowerHarborBlock(){
    if(attenuation>0)activeLights++;
   });
   return activeLights;
- },dispose(){boxBatch.dispose();[...geos,...m].forEach(a=>a.dispose());}};
+ },dispose(){smoke.dispose();boxBatch.dispose();[...geos,...m].forEach(a=>a.dispose());}};
 }

@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import {buildLowerHarborBlock,lowerHarborClear,lowerHarborEntry} from './frostglass-lower-harbor-block.mjs';
 import {coldwaterStep} from './frostglass-inlet-field.mjs';
 const o=buildLowerHarborBlock(),start=lowerHarborEntry();
-assert(o.receipt.houses===8&&o.receipt.bayEnds===16&&o.receipt.canopyLights===16&&o.receipt.vergeSetts>450&&o.receipt.chippedSetts>=1800&&o.receipt.drainSetts>=550&&o.receipt.serviceGalleries===7&&o.receipt.serviceOpenings===28&&o.receipt.draws===3);
+assert(o.receipt.houses===8&&o.receipt.roofFlues===5&&o.receipt.smokeDraws===1&&o.receipt.bayEnds===16&&o.receipt.canopyLights===16&&o.receipt.vergeSetts>450&&o.receipt.chippedSetts>=1800&&o.receipt.drainSetts>=550&&o.receipt.serviceGalleries===7&&o.receipt.serviceOpenings===28&&o.receipt.draws===3);
 assert(lowerHarborClear(start.x,start.z));
 assert(o.root.children.filter(o=>o.isMesh).every(o=>o.geometry.attributes.position.array.every(Number.isFinite)));
 for(let m=312;m<450;m+=.25){
