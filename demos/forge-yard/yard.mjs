@@ -1,5 +1,5 @@
 import {createBellowsHeat} from './executioner-bellows-heat.mjs';
-import {createExecutionerFurnaceStage} from './executioner-furnace-stage.mjs';
+import {createExecutionerFurnaceStage,gradeWalkerForFurnace} from './executioner-furnace-stage.mjs';
 import {buildFurnaceExecutioner} from './executioner-furnace-body.mjs';
 import {bindExecutionerMantle} from './executioner-mantle-motion.mjs';
 import {executionerContact} from './executioner-contact.mjs';
@@ -98,16 +98,16 @@ try{
  scene.background=new T.Color(sky);scene.fog=new T.FogExp2(sky,coast?.028:.036);
  const env=new RoomEnvironment(),pmrem=new T.PMREMGenerator(render);
  scene.environment=pmrem.fromScene(env,.06).texture;scene.environmentIntensity=furnaceLight?.30:.40;env.dispose();pmrem.dispose();
- scene.add(new T.HemisphereLight(furnaceBody?0xb3d3e0:0xa6dce7,coast?0x3b4b53:0x302822,coast?1.43:furnaceBody?.56:furnaceLight?.86:1.18));
+ scene.add(new T.HemisphereLight(furnaceBody?0xb3d3e0:0xa6dce7,coast?0x3b4b53:0x302822,coast?1.43:furnaceBody?.34:furnaceLight?.86:1.18));
  const key=new T.DirectionalLight(coast?0xffd9bd:0xffdabd,coast?2.8:2.44);key.position.set(-6,11,4);scene.add(key);
  const rim=new T.DirectionalLight(0x86cafa,furnaceBody?2.0:furnaceLight?1.66:1.28);rim.position.set(8,6,-8);scene.add(rim);
  if(furnaceBody){
   // Two authored light directions, not a glowing outline. Keep the floor
   // and telegraph visible, let the steel and wool resolve separately.
-  key.color.setHex(0xffead2);key.intensity=3.05;key.position.set(3.7,6.4,1.15);
-  rim.position.set(-4,4,-5);rim.color.setHex(0xbbd9fa);rim.intensity=1.62;
-  scene.environmentIntensity=.39;
-  render.toneMappingExposure=1.11;
+  key.color.setHex(0xffd9b0);key.intensity=3.45;key.position.set(-2.5,6.4,3.8);
+  rim.position.set(4,3.4,-4.8);rim.color.setHex(0xabbfe7);rim.intensity=2.05;
+  scene.environmentIntensity=.34;
+  render.toneMappingExposure=1.08;
   render.shadowMap.enabled=true;
   render.shadowMap.type=T.PCFShadowMap;
   key.target.position.set(0,0,-1.2);scene.add(key.target);
@@ -172,6 +172,7 @@ try{
   const heroFile=heroArmor?'walker-'+heroArmor+'.glb':'walker.glb';
   const g=await loader.loadAsync(new URL('../../art/actors/forge-walker/'+heroFile,location.href).href);
   if(heroArmor)wrap.dataset.heroArmor=heroArmor;
+  if(furnaceBody)gradeWalkerForFurnace(g.scene);
   const hand=g.scene.getObjectByName('grip_R');
   const clips=Object.fromEntries(g.animations.map(a=>[a.name,a]));
   if(!hand||!g.scene.getObjectByName('ground_socket')||heroClips.some(n=>!clips[n]))throw Error('Walker rig or animation missing');

@@ -192,3 +192,36 @@ export function createExecutionerFurnaceStage(scene){
  const shafts=new T.Mesh(volumes,volume);shafts.name='Clerestory light through suspended dust';stage.add(shafts);
  return {floor,stage};
 }
+
+// A presentation grade for the existing spar partner, not a costume or a
+// stats change. Keep the player's blue/copper identity but reserve high
+// colour contrast for the opponent's signal and the existing action ring.
+export function gradeWalkerForFurnace(scene){
+ const finishes=new Map([
+  ['Pale ceramic mask',[[.29,.33,.35],.49]],
+  ['Deep petrol ceramic enamel',[[.036,.079,.104],.52]],
+  ['Blued steeling',[[.062,.082,.096],.52]],
+  ['Darkened bronze plates',[[.239,.151,.110],.44]],
+  ['Sea-glass visor',[[.025,.171,.194],.32]],
+  ['Brushed edge',[[.23,.26,.28],.45]],
+  ['Ivory heat shield enamel',[[.34,.30,.25],.55]],
+  ['Deep indigo duck canvas',[[.036,.071,.113],.69]],
+  ['Oxblood flameproof wrap',[[.22,.042,.028],.81]],
+ ]);
+ const swapped=new Map();
+ const shade=m=>{
+  const finish=finishes.get(m?.name);
+  if(!finish||!m.isMeshStandardMaterial)return m;
+  if(swapped.has(m))return swapped.get(m);
+  const mat=m.clone(),[rgb,roughness]=finish;
+  mat.color.setRGB(...rgb);
+  mat.roughness=roughness;
+  mat.emissiveIntensity*=.73;
+  swapped.set(m,mat);
+  return mat;
+ };
+ scene.traverse(o=>{
+  if(!o.isMesh||!o.material)return;
+  o.material=Array.isArray(o.material)?o.material.map(shade):shade(o.material);
+ });
+}
