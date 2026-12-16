@@ -1,3 +1,4 @@
+import {fitBastion} from './ironward-masterwork.mjs';
 import {fitStorm} from './storm-kit.mjs';
 import {fitMirror} from './mirror-kit.mjs';
 import {fitBone} from './bone-kit.mjs';
@@ -1084,6 +1085,9 @@ export function buildAvatar(options,catalog,classes){
   const c=byId.get(id);if(!c||c.status!=='prototype')continue;
   if(c.classId==='reef-weaver'&&REEF_TAILORED.includes(slot)){
    fitReefCoast(slot,{spine,b,L,trunk,arms,legs,kit},{loft,row,fit,surface,strip,ball,material,follow});continue;
+  }
+  if(c.id==='ironward-body-1'){
+   fitBastion({spine,b,L,trunk,arms},{loft,row,fit,surface,strip,ball,material});continue;
   }
   if(c.classId==='storm-lancer'&&STORM_READY.includes(slot)){
    fitStorm(slot,{spine,b,L,trunk,arms,legs,kit},{loft,row,fit,surface,strip,ball,material,follow});continue;

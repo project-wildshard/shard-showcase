@@ -1,0 +1,71 @@
+import {finish} from './garment-finish.mjs';
+
+// The bastion masterwork uses a fitted, bevelled rib cage with three
+// articulated waist bands. Engraving follows the curved panel in its
+// local coordinates rather than floating on the wearer.
+export function fitBastion({spine,b,L,trunk,arms},{loft,row,fit,surface,strip,ball,material}){
+ const steel=finish(0x565e65,'steel'),iron=finish(0x353e45,'steel'),edge=finish(0x937b56,'steel');
+ const oxblood=finish(0x54392f,'linen'),suede=finish(0x3e3630,'hide');
+ const brass=material(0xc39b66,.49,.56),dark=material(0x262728,.84);
+ const along=(f,v,n=42)=>Array.from({length:n},(_,i)=>f(i/(n-1),v));
+ const across=(f,u,n=24)=>Array.from({length:n},(_,i)=>f(u,i/(n-1)));
+ loft(spine,suede,fit(trunk.slice(0,-1),.017,.023));
+ const breast=(u,v)=>{
+  const q=2*u-1,t=q*1.40,d=Math.abs(q);
+  const side=b.waist+.031+.056*Math.sin(v*1.94);
+  const crest=(1-d)**5*.021*Math.sin(Math.PI*v)**.5,rib=.0045*Math.cos(7.5*t+v*3)*Math.sin(Math.PI*v)**.78;
+  const top=.340-.051*Math.exp(-((q/.27)**2))-.030*d**3;
+  const bottom=.024+.033*d*d-.014*Math.cos(3*q);
+  return [(side+rib)*Math.sin(t),(bottom+(top-bottom)*v)*L,.024+(.141+.024*Math.sin(v*2.45)+rib)*Math.cos(t)+crest];
+ };
+ surface(spine,steel,breast,54,29);
+ for(const end of [0,1])surface(spine,iron,(u,v)=>{
+  const [x,y,z]=breast(u,end);return [x*(1-.012*v),y+(end===0?.009:-.009)*v,z-.026*v];
+ },54,8);
+ for(const v of [.020,.966])strip(spine,edge,along(breast,v),.0039);
+ for(const u of [.022,.979])strip(spine,iron,across(breast,u),.0064);
+ for(const side of [-1,1]){
+  const shell=(u,v)=>{
+   const t=side*(.97+.23*v)+(2*u-1)*.46,r=b.waist+.050+.031*Math.sin(v*Math.PI*.80);
+   return [r*Math.sin(t),(.021+.273*v+.027*Math.cos(t))*L,.012+(.116+.020*v)*Math.cos(t)];
+  };
+  surface(spine,iron,shell,34,23);
+  for(const v of [.082,.907])strip(spine,edge,along(shell,v,28),.00245);
+  for(const x of [.15,.35,.64,.83]){
+   const [a,y,z]=shell(x,.76);ball(spine,brass,a,y,z+.006,.0056,.0056,.0039);
+  }
+ }
+ for(let band=0;band<3;band++){
+  const laminate=(u,v)=>{
+   const q=2*u-1,t=q*1.57,r=b.waist+.039+.004*band+.009*v;
+   const scallop=.012*(1-Math.cos(5.3*t))*(1-v)**2;
+   return [r*Math.sin(t),(-.086+.037*band+.031*v+scallop)*L,.016+(.117+.009*band+.009*Math.sin(v*Math.PI))*Math.cos(t)];
+  };
+  surface(spine,band===1?iron:steel,laminate,48,15);
+  strip(spine,edge,along(laminate,.091),.0032);
+  for(const u of [.154,.744]){
+   const [x,y,z]=laminate(u,.55);ball(spine,brass,x,y,z+.005,.0046,.0047,.0036);
+  }
+ }
+ const badge=(u,v)=>{
+  const q=2*u-1;
+  const [x,y,z]=breast(.5+q*.155,.40+.24*v-.057*Math.abs(q)*(1-v));
+  return [x,y,z+.007+.008*Math.sin(Math.PI*u)*Math.sin(Math.PI*v)];
+ };
+ surface(spine,iron,badge,31,18);
+ for(const v of [.07,.937])strip(spine,edge,along(badge,v),.00225);
+ for(const u of [.078,.923])strip(spine,edge,across(badge,u),.00225);
+ const ornament=(path)=>strip(spine,brass,path.map(([u,v])=>{const [x,y,z]=badge(u,v);return [x,y,z+.004];}),.0026);
+ ornament([[.19,.25],[.26,.53],[.37,.43],[.50,.79],[.63,.43],[.74,.53],[.81,.25],[.19,.25]]);
+ ornament([[.36,.25],[.42,.40],[.50,.36],[.58,.40],[.64,.25]]);
+ loft(spine,oxblood,[row(.276*L,.122,.087,.015),row(.332*L,.089,.072,.012),row(.376*L,.066,.056,.011)]);
+ loft(spine,edge,[row(.366*L,.072,.061,.011),row(.374*L,.069,.059,.011)]);
+ for(const a of arms){
+  const cut=fit(a.bicep.slice(0,-1),.013,.013);
+  cut[0]=row(-.212*L,b.arm*.90,.051);
+  cut[1]=row(-.195*L,b.arm*.95,.055);
+  loft(a.arm,oxblood,cut);
+  for(const side of [-1,1])strip(a.arm,dark,[[side*.033,-.202*L,.046],[side*.042,-.13*L,.069],[side*.037,-.044*L,.068]],.0020);
+  loft(a.arm,suede,[row(-.221*L,b.arm*.91,.053),row(-.204*L,b.arm*.98,.057)]);
+ }
+}
