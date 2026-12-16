@@ -54,5 +54,26 @@
     "errors": []
   },
   "unitTests": 12,
-  "scope": "Local desktop verification for the weighted guard and stalk. No public deployment or physical-device results."
+  "scope": "Local desktop and Chromium 402x874 portrait touch verification. No physical-iPhone or public deployment claim.",
+  "nativePortraitTouch": [
+    {
+      "attempt": "featured",
+      "name": "portrait",
+      "viewport": [
+        402,
+        874
+      ],
+      "trustedChromiumTouch": true,
+      "stalkShotMeters": 0.576,
+      "normalGuardWeight": 0.7143,
+      "guardReleasedAtSpecial": true,
+      "approachMeters": 1.872,
+      "standingNormalStrikeHp": 102,
+      "timedSpecialDodgeHp": 102,
+      "defeatHeroHp": 102,
+      "defeatHeadM": 0.47871,
+      "resetEnemyHp": 57,
+      "resetHeroHp": 120
+    }
+  ]
 }
