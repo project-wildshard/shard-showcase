@@ -30,3 +30,7 @@ overall and in each zone's line are gone. The table of all 56
 criteria sits open under the matrix instead of folded at the foot,
 and the dek is latest-only. The zone paragraphs still tell the story
 of each remaster.
+
+On the way out, two rows: ZR26 deletes the R2 evidence once Jake has
+read the reviews, and ZR27 holds the offer of a before-and-after
+graphics score, which he hasn't answered.
