@@ -7,6 +7,6 @@ test('versioned loadout round trips a mixed outfit and appearance',()=>{
 });
 test('invalid slots, unknown versions and incompatible items do not enter the rig',()=>{
  assert.equal(decodeLoadout('{}'),null);assert.equal(decodeLoadout('x'.repeat(4501)),null);
- const data=decodeLoadout(JSON.stringify({version:1,face:'Bad',eyes:'Bad',tone:138,kit:{body:'ironward-body-0',robe:'glass-oracle-robe-0',gloves:'thornrunner-pants-0',boots:'mirror-duelist-boots-0'}}));
+ const data=decodeLoadout(JSON.stringify({version:1,face:'Bad',eyes:'Bad',tone:138,kit:{body:'ironward-body-0',robe:'glass-oracle-robe-0',gloves:'thornrunner-pants-0',boots:'storm-lancer-boots-0'}}));
  assert.deepEqual(data,{...DEFAULT_LOADOUT,kit:{robe:'glass-oracle-robe-0'}});
 });

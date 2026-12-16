@@ -1,3 +1,4 @@
+import {fitMirror} from './mirror-kit.mjs';
 import {fitBone} from './bone-kit.mjs';
 import {fitCinder} from './cinder-kit.mjs';
 import {fitMire} from './mire-kit.mjs';
@@ -15,7 +16,7 @@ import {addLocs} from './loc-groom.mjs';
 import {addWaves} from './wave-groom.mjs';
 import {matchNeckBoundary,joinNeck} from './neck-join.mjs';
 import {fitSunExile} from './sun-exile-kit.mjs';
-import {SUN_EXILE_READY,FROST_READY,IVORY_READY,BELL_READY,TIDE_READY,STAR_READY,INK_READY,MIRE_READY,CINDER_READY,BONE_READY} from './catalog.mjs';
+import {SUN_EXILE_READY,FROST_READY,IVORY_READY,BELL_READY,TIDE_READY,STAR_READY,INK_READY,MIRE_READY,CINDER_READY,BONE_READY,MIRROR_READY} from './catalog.mjs';
 import {bindLashes} from './lash-groom.mjs';
 import {fitLids} from './eye-motion.mjs';
 import {addFacialStrands} from './facial-groom.mjs';
@@ -1042,8 +1043,8 @@ export function buildAvatar(options,catalog,classes){
  const mireTunic=kit.body==='mire-stalker-body-0',mireCoat=kit.robe==='mire-stalker-robe-0';
  const boneVest=kit.body==='bone-gardener-body-0';
  const shortSleeve=boneVest||mireTunic||kit.body==='sun-exile-body-0'||kit.robe==='sun-exile-robe-0'||monkTunic;
- const sleeveMat=(boneVest||kit.robe==='bone-gardener-robe-0')?finish(0x64604e,'linen'):(kit.body==='cinder-witch-body-0'||kit.robe==='cinder-witch-robe-0')?finish(0x412d39,'linen'):mireCoat?finish(0x66694a,'linen'):mireTunic?finish(0x3f4434,'hide'):kit.robe==='ink-cartographer-robe-0'?finish(0x374c53,'linen'):kit.body==='ink-cartographer-body-0'?finish(0x585b4c,'linen'):(kit.body==='reef-weaver-body-0'||kit.robe==='reef-weaver-robe-0')?finish(0x304e51,'linen'):(kit.body==='star-archivist-body-0'||kit.robe==='star-archivist-robe-0')?finish(0x282b47,'linen'):(kit.body==='tide-physician-body-0'||kit.robe==='tide-physician-robe-0')?finish(0xa7a697,'linen'):kit.robe==='bell-keeper-robe-0'?finish(0x654338,'linen'):(kit.body==='ivory-arbiter-body-0'||kit.robe==='ivory-arbiter-robe-0')?finish(0x32303b,'linen'):shortSleeve?finish(monkTunic?0x938572:0x6a3e31,'cloth'):(kit.body==='salt-marshal-body-0'||kit.robe==='salt-marshal-robe-0')?finish(0x28394a,'cloth'):(kit.body==='frost-shepherd-body-0'||kit.robe==='frost-shepherd-robe-0')?finish(0x394d58,'cloth'):kit.robe==='thornrunner-robe-0'?finish(0x475942,'cloth'):null;
- const naturalUpper=anatomicalUpper(spine,upperSkin,b,L,arms,gloveMat,Boolean(kit.body||kit.robe),sleeveMat,shortSleeve,head,boneVest||kit.robe==='bone-gardener-robe-0'||kit.body==='cinder-witch-body-0'||kit.robe==='cinder-witch-robe-0'||mireTunic||mireCoat||monkTunic||kit.robe==='tide-physician-robe-0'||kit.body==='star-archivist-body-0'||kit.robe==='star-archivist-robe-0'||kit.body==='ivory-arbiter-body-0'||kit.robe==='ivory-arbiter-robe-0'||kit.body==='reef-weaver-body-0'||kit.robe==='reef-weaver-robe-0'||kit.body==='ink-cartographer-body-0'||kit.robe==='ink-cartographer-robe-0');
+ const sleeveMat=kit.body==='mirror-duelist-body-0'?finish(0x304450,'linen'):(boneVest||kit.robe==='bone-gardener-robe-0')?finish(0x64604e,'linen'):(kit.body==='cinder-witch-body-0'||kit.robe==='cinder-witch-robe-0')?finish(0x412d39,'linen'):mireCoat?finish(0x66694a,'linen'):mireTunic?finish(0x3f4434,'hide'):kit.robe==='ink-cartographer-robe-0'?finish(0x374c53,'linen'):kit.body==='ink-cartographer-body-0'?finish(0x585b4c,'linen'):(kit.body==='reef-weaver-body-0'||kit.robe==='reef-weaver-robe-0')?finish(0x304e51,'linen'):(kit.body==='star-archivist-body-0'||kit.robe==='star-archivist-robe-0')?finish(0x282b47,'linen'):(kit.body==='tide-physician-body-0'||kit.robe==='tide-physician-robe-0')?finish(0xa7a697,'linen'):kit.robe==='bell-keeper-robe-0'?finish(0x654338,'linen'):(kit.body==='ivory-arbiter-body-0'||kit.robe==='ivory-arbiter-robe-0')?finish(0x32303b,'linen'):shortSleeve?finish(monkTunic?0x938572:0x6a3e31,'cloth'):(kit.body==='salt-marshal-body-0'||kit.robe==='salt-marshal-robe-0')?finish(0x28394a,'cloth'):(kit.body==='frost-shepherd-body-0'||kit.robe==='frost-shepherd-robe-0')?finish(0x394d58,'cloth'):kit.robe==='thornrunner-robe-0'?finish(0x475942,'cloth'):null;
+ const naturalUpper=anatomicalUpper(spine,upperSkin,b,L,arms,gloveMat,Boolean(kit.body||kit.robe),sleeveMat,shortSleeve,head,kit.body==='mirror-duelist-body-0'||boneVest||kit.robe==='bone-gardener-robe-0'||kit.body==='cinder-witch-body-0'||kit.robe==='cinder-witch-robe-0'||mireTunic||mireCoat||monkTunic||kit.robe==='tide-physician-robe-0'||kit.body==='star-archivist-body-0'||kit.robe==='star-archivist-robe-0'||kit.body==='ivory-arbiter-body-0'||kit.robe==='ivory-arbiter-robe-0'||kit.body==='reef-weaver-body-0'||kit.robe==='reef-weaver-robe-0'||kit.body==='ink-cartographer-body-0'||kit.robe==='ink-cartographer-robe-0');
  const fit=(rows,dx,dz)=>rows.map(([y,x,z,d,c])=>row(y,x+dx,z+dz,d,c));
  const drapes=[],bells=[];
  const swing=(bell,angle,strength,offset)=>bells.push({bell,angle,strength,offset});
@@ -1055,6 +1056,9 @@ export function buildAvatar(options,catalog,classes){
   const c=byId.get(id);if(!c||c.status!=='prototype')continue;
   if(c.classId==='reef-weaver'&&REEF_TAILORED.includes(slot)){
    fitReefCoast(slot,{spine,b,L,trunk,arms,legs,kit},{loft,row,fit,surface,strip,ball,material,follow});continue;
+  }
+  if(c.classId==='mirror-duelist'&&MIRROR_READY.includes(slot)){
+   fitMirror(slot,{spine,b,L,trunk,arms,legs,kit},{loft,row,fit,surface,strip,ball,material,follow});continue;
   }
   if(c.classId==='bone-gardener'&&BONE_READY.includes(slot)){
    fitBone(slot,{spine,b,L,trunk,arms,legs,kit},{loft,row,fit,surface,strip,ball,material,follow});continue;

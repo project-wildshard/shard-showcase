@@ -6,7 +6,7 @@ test('twenty styles own three tiers of every equipment slot',()=>{
  assert.equal(CATALOG.length,360);
  assert.equal(new Set(CATALOG.map(x=>x.id)).size,360);
  for(const c of CLASSES)for(const s of SLOTS)assert.equal(CATALOG.filter(x=>x.classId===c.id&&x.slot===s).length,3);
- assert.equal(CATALOG.filter(x=>x.status==='prototype').length,108);
+ assert.equal(CATALOG.filter(x=>x.status==='prototype').length,111);
 });
 test('robes replace torso and leg slots and allow other pieces',()=>{
  const kit={body:'b',pants:'p',boots:'s',gloves:'g'};
@@ -53,7 +53,7 @@ test('matching field gear keeps compatible pieces and ignores plans',()=>{
   assert.deepEqual(Object.keys(coat).sort(),['boots','gloves','robe','shoulders']);
   assert(Object.values(gear).every(piece=>piece.startsWith(id+'-')&&piece.endsWith('-0')));
  }
- assert.equal(fieldLoadout('mirror-duelist'),null);
+ assert.equal(fieldLoadout('storm-lancer'),null);
  assert.equal(fieldLoadout('tide-physician','robe',CATALOG.filter(item=>item.slot!=='robe')),null);
 });
 
@@ -82,4 +82,9 @@ test('Cinder Witch gates slots on tested mesh availability',()=>{
 test('Bone Gardener has six distinct field pieces',()=>{
  const items=CATALOG.filter(item=>item.classId==='bone-gardener'&&item.status==='prototype');
  assert.deepEqual(items.map(item=>item.slot),['body','pants','robe','gloves','shoulders','boots']);
+});
+
+test('Mirror Duelist exposes its fitted jacket, shoulders and boots',()=>{
+ const items=CATALOG.filter(item=>item.classId==='mirror-duelist'&&item.status==='prototype');
+ assert.deepEqual(items.map(item=>item.slot),['body','shoulders','boots']);
 });
