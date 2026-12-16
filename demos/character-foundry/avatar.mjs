@@ -732,6 +732,7 @@ function formFace(p,s,f,hair,hue,preset,facialHair,eyes,bodyKind){
  }
  if(hair==='Shaved')return;
  if(hair==='Crop'||hair==='Braids'||hair==='Side sweep'||hair==='Waves'||hair==='Locs'||hair==='Bob'||hair==='Quiff'||hair==='Topknot'||hair==='Half-up'||hair==='Twin buns'||hair==='High crest'){
+  const greying=preset==='Veteran'&&hue<4;
   const crop=hair==='Crop',braided=hair==='Braids',swept=hair==='Side sweep',waves=hair==='Waves',locs=hair==='Locs',bob=hair==='Bob',quiff=hair==='Quiff',knot=hair==='Topknot',half=hair==='Half-up',twin=hair==='Twin buns',crest=hair==='High crest',id=browRigKey+':'+hair;let cap=cropCache.get(id);
   if(!cap){
    const L=40,A=64,verts=[],uv=[],tris=[],origin=new T.Vector3(0,.041,-.011),look=new T.Vector3(),start=new T.Vector3();
@@ -778,7 +779,7 @@ function formFace(p,s,f,hair,hue,preset,facialHair,eyes,bodyKind){
   });
   groom.alphaTest=crop?.003:.5;groom.alphaToCoverage=!crop;
   if(crop){groom.transparent=true;groom.side=T.FrontSide;groom.depthWrite=false;}
-  groom.customProgramCacheKey=()=>'character-foundry-crop-weft10:'+hair;
+  groom.customProgramCacheKey=()=>'character-foundry-crop-weft11:'+hair+':'+greying;
   groom.onBeforeCompile=shader=>{
    shader.vertexShader='varying vec2 foundryScalp;\n'+shader.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\nfoundryScalp=uv;');
    shader.fragmentShader='varying vec2 foundryScalp;\n'+shader.fragmentShader.replace('#include <color_fragment>',`#include <color_fragment>
@@ -802,6 +803,19 @@ function formFace(p,s,f,hair,hue,preset,facialHair,eyes,bodyKind){
     float density=.73+.24*rootShade+.17*mix(.5,comb,antialias)+.13*strandMix;
     float work=.5+.5*sin(foundryScalp.x*194.78+foundryScalp.y*21.);
     diffuseColor.rgb*=density*(.97+.07*work);
+    ${greying?`
+    float around=6.283185*foundryScalp.x;
+    float temple=smoothstep(.39,.96,abs(sin(around)))*smoothstep(-.62,.26,cos(around));
+    float nape=smoothstep(.14,.72,-cos(around));
+    float roots=(.11+.36*temple+.13*nape)*(1.-smoothstep(.31,.86,foundryScalp.y))+.066;
+    float lane=floor((foundryScalp.x+drift)*1117.);
+    float salt=fract(sin(lane*24.81+1.247)*43758.54);
+    float bundle=smoothstep(.61,.91,salt);
+    float densityAA=1.-smoothstep(.36,1.7,fwidth((foundryScalp.x+drift)*1117.));
+    float support=mix(.36,bundle,densityAA);
+    diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.084,.077,.068)*(.90+.14*density),clamp(roots*support,.0,.34));
+    `:''}
+
     ${crop?`
     // Clipper fade is anatomical: the low side and nape show scalp,
     // while the longer front retains a dark leading edge.
@@ -851,6 +865,9 @@ function formFace(p,s,f,hair,hue,preset,facialHair,eyes,bodyKind){
    locks.computeVertexNormals();cropLocks.set(id,locks);
   }
   const dye=H.clone();dye.vertexColors=true;dye.roughness=.61;
+  if(greying){
+   dye.color=H.color.clone().lerp(new T.Color(0x685f56),hue>2?.12:.08);
+  }
   const locksMesh=mesh(p,locks.clone(),dye);locksMesh.castShadow=false;return;
 
  }
