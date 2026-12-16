@@ -1,3 +1,4 @@
+import {addLocs} from './loc-groom.mjs';
 import {addWaves} from './wave-groom.mjs';
 import {matchNeckBoundary,joinNeck} from './neck-join.mjs';
 import {fitSunExile} from './sun-exile-kit.mjs';
@@ -462,8 +463,8 @@ function formFace(p,s,f,hair,hue,preset,facialHair,eyes){
 
  }
  if(hair==='Shaved')return;
- if(hair==='Crop'||hair==='Braids'||hair==='Side sweep'||hair==='Waves'){
-  const braided=hair==='Braids',swept=hair==='Side sweep',waves=hair==='Waves',id=f.join(',')+':'+hair;let cap=cropCache.get(id);
+ if(hair==='Crop'||hair==='Braids'||hair==='Side sweep'||hair==='Waves'||hair==='Locs'){
+  const braided=hair==='Braids',swept=hair==='Side sweep',waves=hair==='Waves',locs=hair==='Locs',id=f.join(',')+':'+hair;let cap=cropCache.get(id);
   if(!cap){
    const L=40,A=64,verts=[],uv=[],tris=[],origin=new T.Vector3(0,.041,-.011),look=new T.Vector3(),start=new T.Vector3();
    for(let j=0;j<=L;j++)for(let i=0;i<=A;i++){
@@ -474,7 +475,7 @@ function formFace(p,s,f,hair,hue,preset,facialHair,eyes){
     const sideburn=Math.exp(-(((sideAngle-1.12)/.104)**2));
     const breakLine=(.007+.009*face)*Math.sin(43*a+.35*Math.sin(9*a))+.005*Math.sin(69*a);
     const edge=-.20+.54*face-.38*back+.026*Math.sin(a*3)+.010*Math.sin(a*5)+.008*face*Math.sin(a*17)
-     +(braided?.095*center-.030*face+.15*back:0)-.36*fringe-(braided?.042:.168)*sideburn+breakLine+(waves?-.15*face-.08*back:0);
+     +(braided?.095*center-.030*face+.15*back:0)-.36*fringe-(braided?.042:.168)*sideburn+breakLine+(waves?-.15*face-.08*back:locs?-.047*face-.015*back:0);
     const parted=Math.exp(-((Math.atan2(Math.sin(a-.73),Math.cos(a-.73))/.110)**2))*Math.sin(Math.PI*v);
     const sweep=.0102*Math.exp(-((Math.atan2(Math.sin(a-.70),Math.cos(a-.70))/.74)**2))*Math.sin(Math.PI*v)**.74;
     const el=T.MathUtils.lerp(edge,Math.PI*.499,v);
@@ -497,7 +498,7 @@ function formFace(p,s,f,hair,hue,preset,facialHair,eyes){
    }
    cropCache.set(id,cap);
   }
-  const groom=H.clone();groom.roughness=braided||waves?.61:swept?.65:.80;groom.customProgramCacheKey=()=>'character-foundry-crop-weft5:'+hair;
+  const groom=H.clone();groom.roughness=locs?.84:braided||waves?.61:swept?.65:.80;groom.customProgramCacheKey=()=>'character-foundry-crop-weft5:'+hair;
   groom.onBeforeCompile=shader=>{
    shader.vertexShader='varying vec2 foundryScalp;\n'+shader.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\nfoundryScalp=uv;');
    shader.fragmentShader='varying vec2 foundryScalp;\n'+shader.fragmentShader.replace('#include <color_fragment>',`#include <color_fragment>
@@ -516,6 +517,7 @@ function formFace(p,s,f,hair,hue,preset,facialHair,eyes){
   mesh(p,cap.clone(),groom);
   if(braided){addBraids(p,H,w);return;}
   if(waves){addWaves(p,H,w,cap);return;}
+  if(locs){addLocs(p,H,cap,w);return;}
   let locks=cropLocks.get(id);
   if(!locks){
    const P=cap.getAttribute('position'),N=cap.getAttribute('normal'),verts=[],indices=[],color=[];
@@ -548,7 +550,7 @@ function formFace(p,s,f,hair,hue,preset,facialHair,eyes){
   const locksMesh=mesh(p,locks.clone(),dye);locksMesh.castShadow=false;return;
 
  }
- const long=['Bob','Locs','Half-up'].includes(hair);
+ const long=['Bob','Half-up'].includes(hair);
  const front=(a)=>.041+.015*Math.cos(a)-((long?.095:.040)*(1-Math.max(0,Math.cos(a)))+.012*Math.sin(a*3));
  const v=[],ix=[],N=56,M=15;
  for(let j=0;j<=M;j++)for(let i=0;i<=N;i++){
@@ -567,10 +569,6 @@ function formFace(p,s,f,hair,hue,preset,facialHair,eyes){
  if(hair==='High crest')for(let j=0;j<6;j++){
   const z=.053-j*.026;
   const tuft=ball(p,H,0,.112-.006*j,z,.026,.037-.003*j,.035);tuft.rotation.x=-.24;
- }
- if(hair==='Locs')for(let j=0;j<9;j++){
-  const a=-1.55+(j/8)*3.13,x=Math.sin(a)*(w*.94+.007),z=-.081-.017*Math.cos(a);
-  strip(p,H,[[x,.042,z],[x*1.16,-.023,z-.016],[x*1.13+.012*Math.sin(j),-.091,z-.027],[x*.92,-.145-.011*Math.sin(j),z-.021]],.0115);
  }
  if(hair==='Half-up'){
   ball(p,H,0,.082,-.085,.043,.031,.040);
