@@ -11,13 +11,36 @@
     "Executioner Step Turn R"
   ],
   "reworkedClips": [
+    "Executioner Bellows Break",
     "Executioner Closed Guard",
+    "Executioner Planted Strike and Return",
     "Executioner Stalk"
   ],
-  "unchangedAnimationChannels": 324,
+  "unchangedAnimationChannels": 216,
   "bakedPbrMaterials": 4,
-  "bytes": 5552948,
-  "generatedModelSha256": "84cb93439e2b9e19f92e484793f43e41f175ff33a3db363b796353bb23984533",
+  "bytes": 5554376,
+  "comparisonToVerifiedWeightedGuard": {
+    "joints": 18,
+    "clips": [
+      "Executioner Bellows Break",
+      "Executioner Closed Guard",
+      "Executioner Defeat",
+      "Executioner Hit",
+      "Executioner Planted Strike and Return",
+      "Executioner Stalk",
+      "Executioner Step Turn L",
+      "Executioner Step Turn R"
+    ],
+    "reworkedClips": [
+      "Executioner Bellows Break",
+      "Executioner Planted Strike and Return"
+    ],
+    "unchangedAnimationChannels": 324,
+    "meshAndTextureParity": true,
+    "bakedPbrMaterials": 4,
+    "bytes": 5554376
+  },
+  "generatedModelSha256": "a491853452b4e7127234251daa29e8f253486b2b94a46a9b054e139f13bdb9db",
   "nativeForgeYard": [
     {
       "attempt": "featured",
@@ -39,7 +62,7 @@
       "resetHeroHp": 120
     }
   ],
-  "nativeFlankAndTurn": {
+  "priorWeightedGuardNativeFlankAndTurn": {
     "appearance": "featured",
     "viewport": [
       1180,
@@ -54,26 +77,5 @@
     "errors": []
   },
   "unitTests": 12,
-  "scope": "Local desktop and Chromium 402x874 portrait touch verification. No physical-iPhone or public deployment claim.",
-  "nativePortraitTouch": [
-    {
-      "attempt": "featured",
-      "name": "portrait",
-      "viewport": [
-        402,
-        874
-      ],
-      "trustedChromiumTouch": true,
-      "stalkShotMeters": 0.576,
-      "normalGuardWeight": 0.7143,
-      "guardReleasedAtSpecial": true,
-      "approachMeters": 1.872,
-      "standingNormalStrikeHp": 102,
-      "timedSpecialDodgeHp": 102,
-      "defeatHeroHp": 102,
-      "defeatHeadM": 0.47871,
-      "resetEnemyHp": 57,
-      "resetHeroHp": 120
-    }
-  ]
+  "scope": "Native local desktop verification of the reworked attacks. Mesh, all embedded PBR textures, guard, gait and turn are identical to the prior weighted release. No external deployment or physical device claim."
 }

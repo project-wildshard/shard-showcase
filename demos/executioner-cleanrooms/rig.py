@@ -106,6 +106,7 @@ def finish(collection,bindings,anchors,style,output):
             tilt=0.
             head=0.
             torsion=0.
+            apron_clearance=0.
             left,right=anchors['handL'].copy(),anchors['handR'].copy()
             left+=Vector((.066,-.157,.192*float(style.get('guard',1))))
             right+=Vector((-.035,-.074,.104))
@@ -187,13 +188,53 @@ def finish(collection,bindings,anchors,style,output):
                 tilt+=7.4;head-=5.7;lowered+=.022
                 left=Vector((.311,-.237-.046*math.sin(phase),1.272+.025*math.cos(phase)))
                 right=Vector((-.256,-.175+.051*math.sin(phase),1.231-.022*math.cos(phase)))
+            if weighted and style.get('staged_impact',False):
+                lead=Vector((.295,-.272,1.346))
+                rear=Vector((-.225,-.197,1.282))
+                if name=='Executioner Planted Strike and Return':
+                    # The rear shoulder loads before release; the lead glove masks
+                    # the chest. The rear boot only moves once the strike is active.
+                    brace=seq(f,[(1,0),(14,.58),(29,1),(40,.08),(49,0),(91,0)])
+                    hit=seq(f,[(1,0),(31,0),(37,.25),(41,1),(47,.82),(61,.25),(80,0),(91,0)])
+                    step=seq(f,[(1,0),(34,0),(40,.66),(43,1),(61,1),(83,0),(91,0)])
+                    foot_lift=seq(f,[(1,0),(34,0),(38,1),(43,0),(61,0),(72,.64),(83,0),(91,0)])
+                    lowered=.112+.041*brace+.073*hit
+                    sway=.018-.091*brace+.057*hit
+                    advance=.040-.055*brace+.190*hit
+                    tilt=10.8-18*brace+23*hit
+                    torsion=8.1-33*brace+29*hit
+                    head=-8.6+14*brace-14*hit
+                    left=lead.lerp(Vector((.27,-.292,1.43)),brace).lerp(Vector((.320,-.245,1.27)),hit)
+                    right=rear.lerp(Vector((-.372,.064,1.52)),brace).lerp(Vector((.21,-.751,1.205)),hit)
+                    feet['L']+=Vector((.018,-.149,0))
+                    feet['R']+=Vector((-.026,.101-.252*step,.088*foot_lift))
+                    # Swing the lower cloth forward around its sewn belt edge;
+                    # translation here would make the waistband appear to float.
+                    apron_clearance=8.0*brace+20.0*hit+9.0*step
+                elif name=='Executioner Bellows Break':
+                    # Make the telegraph an expansion, then drop into a signed,
+                    # readable impact pose. End back in the same low guard pose.
+                    opens=seq(f,[(1,0),(13,.36),(25,.84),(32,1),(35,.87),(39,0),(58,0)])
+                    drop=seq(f,[(1,0),(33,0),(36,.78),(38,1),(44,.74),(53,.15),(58,0)])
+                    stance=seq(f,[(1,0),(15,.62),(28,1),(45,1),(58,0)])
+                    lowered=.112+.077*opens+.200*drop
+                    sway=.018+.040*opens-.018*drop
+                    advance=.040-.041*opens+.126*drop
+                    tilt=10.8-17*opens+26*drop
+                    torsion=8.1-15*opens+4*drop
+                    head=-8.6+15*opens-16*drop
+                    left=lead.lerp(Vector((.492,-.078,1.67)),opens).lerp(Vector((.302,-.482,.75)),drop)
+                    right=rear.lerp(Vector((-.454,-.108,1.73)),opens).lerp(Vector((-.244,-.539,.72)),drop)
+                    feet['L']+=Vector((.018+.036*stance,-.149-.056*stance,.029*math.sin(math.pi*stance)))
+                    feet['R']+=Vector((-.026-.035*stance,.101+.023*stance,0))
+                    apron_clearance=9.0*stance+7.0*opens+21.0*drop
             if name!='Executioner Defeat':
                 translate('pelvis',(sway,-advance,-lowered))
                 rotate('chest',(1,0,0),tilt)
                 if torsion:
                     pose['chest'].rotation_quaternion=pose['chest'].rotation_quaternion@Quaternion(native['chest']@Vector((0,0,1)),math.radians(torsion))
                 rotate('head',(1,0,0),head)
-                rotate('apron',(1,0,0),-3*math.sin(phase)-advance*24.)
+                rotate('apron',(1,0,0),-3*math.sin(phase)-advance*24.-apron_clearance)
                 update()
                 for sd,q in feet.items():
                     limb('thigh'+sd,'shin'+sd,'foot'+sd,q,(-.045 if sd=='L' else .045,-.39,.01),True)

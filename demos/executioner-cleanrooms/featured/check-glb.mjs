@@ -7,7 +7,7 @@ function glb(file,featured=false){
  const d=JSON.parse(b.toString('utf8',20,20+len)),base=28+len;
  const info=i=>{
   const a=d.accessors[i],v=d.bufferViews[a.bufferView];
-  const components={SCALAR:1,VEC3:3,VEC4:4,MAT4:16}[a.type],width={5121:1,5123:2,5125:4,5126:4}[a.componentType],bytes=components*width;
+  const components={SCALAR:1,VEC2:2,VEC3:3,VEC4:4,MAT4:16}[a.type],width={5121:1,5123:2,5125:4,5126:4}[a.componentType],bytes=components*width;
   assert(bytes&&Number.isFinite(a.count));const at=base+(v.byteOffset??0)+(a.byteOffset??0),step=v.byteStride??bytes;
   const hash=createHash('sha256');
   for(let j=0;j<a.count;j++)hash.update(b.subarray(at+j*step,at+j*step+bytes));
@@ -33,14 +33,30 @@ function glb(file,featured=false){
   assert(d.nodes.some(o=>o.name?.includes('eye well')));
   assert(b.length<6_000_000,'Generated asset exceeded the combat budget');
  }
- return {joints,clips,textureMaterials:tex.length,size:b.length};
+ const meshes=d.meshes.map(m=>[m.name,m.primitives.map(p=>[
+  Object.entries(p.attributes).sort().map(([attribute,index])=>[attribute,info(index)]),
+  p.indices===undefined?null:info(p.indices),
+  p.material===undefined?null:d.materials[p.material].name,
+ ])]).sort((a,b)=>a[0].localeCompare(b[0]));
+ const images=(d.images??[]).map(i=>{
+  const v=d.bufferViews[i.bufferView];
+  return [i.name,i.mimeType,createHash('sha256').update(b.subarray(base+(v.byteOffset??0),base+(v.byteOffset??0)+v.byteLength)).digest('hex')];
+ }).sort((a,b)=>a[0].localeCompare(b[0]));
+ return {joints,clips,meshes,images,textureMaterials:tex.length,size:b.length};
 }
 const [basePath,finalPath,...options]=process.argv.slice(2);
 const a=glb(basePath),b=glb(finalPath,true);
 assert.deepEqual(b.joints,a.joints,'Rest joints changed');
-const allowed=new Set(options.includes('--weighted')?['Executioner Closed Guard','Executioner Stalk']:[]);
+if(options.includes('--impact-delta')){
+ assert.deepEqual(b.meshes,a.meshes,'Attack-only revision changed exported geometry');
+ assert.deepEqual(b.images,a.images,'Attack-only revision changed embedded textures');
+}
+const allowed=new Set(options.includes('--impact-delta')?
+ ['Executioner Bellows Break','Executioner Planted Strike and Return']:options.includes('--staged')?
+ ['Executioner Bellows Break','Executioner Closed Guard','Executioner Planted Strike and Return','Executioner Stalk']:
+ options.includes('--weighted')?['Executioner Closed Guard','Executioner Stalk']:[]);
 const changed=b.clips.filter((c,i)=>JSON.stringify(c)!==JSON.stringify(a.clips[i])).map(c=>c.name);
 assert.deepEqual(changed,[...allowed],'Only approved action key buffers may change');
 assert.deepEqual(b.clips.map(c=>c.name),a.clips.map(c=>c.name));
 console.log(JSON.stringify({joints:b.joints.length,clips:b.clips.map(c=>c.name),reworkedClips:changed,
- unchangedAnimationChannels:(8-changed.length)*54,bakedPbrMaterials:b.textureMaterials,bytes:b.size},null,2));
+ unchangedAnimationChannels:(8-changed.length)*54,meshAndTextureParity:options.includes('--impact-delta'),bakedPbrMaterials:b.textureMaterials,bytes:b.size},null,2));
