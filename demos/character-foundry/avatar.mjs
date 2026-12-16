@@ -24,7 +24,7 @@ const hairPalette=[0x211914,0x3f281a,0x692e21,0xac8351,0xa8a6a4];
 const material=(color,roughness=.72,metalness=.0)=>new T.MeshStandardMaterial({color,roughness,metalness,side:T.DoubleSide});
 function skinSurface(color,region,brow=0x211914,facialHair='Clean-shaven'){
  const m=new T.MeshPhysicalMaterial({color,roughness:.65,metalness:0,side:T.DoubleSide,ior:1.39,specularIntensity:.57,clearcoat:.12,clearcoatRoughness:.43});
- m.customProgramCacheKey=()=>'foundry-skin-grain-v9:'+region;
+ m.customProgramCacheKey=()=>'foundry-skin-grain-v10:'+region;
  m.onBeforeCompile=sh=>{
   const faceMap=region==='face';
   if(faceMap){sh.uniforms.faceDetail={value:detailMap};sh.uniforms.browTint={value:new T.Color(brow)};sh.uniforms.beardStrength={value:facialHair==='Short beard'?1:facialHair==='Stubble'?.54:0};}
@@ -93,9 +93,9 @@ function skinSurface(color,region,brow=0x211914,facialHair='Clean-shaven'){
     diffuseColor.rgb*=mix(vec3(1.),vec3(1.04,.86,.88),outerEar*.38);
     float eyebrowT=(abs(h.x)-.0345)/.0187;
     float browArc=.035+.0057*(1.-eyebrowT*eyebrowT)-.0052*eyebrowT;
-    float browWidth=.0018*sqrt(max(.0,1.-eyebrowT*eyebrowT))+.00024;
+    float browWidth=.0021*sqrt(max(.0,1.-eyebrowT*eyebrowT))+.00024;
     float browFade=exp(-pow((h.y-browArc)/browWidth,2.))*(1.-smoothstep(.78,1.,abs(eyebrowT)));
-    diffuseColor.rgb=mix(diffuseColor.rgb,browTint,browFade*frontal*.49);
+    diffuseColor.rgb=mix(diffuseColor.rgb,browTint,browFade*frontal*.38);
     float ax=abs(h.x),jawEdge=-.033+.52*(ax-.062)+.004*sin(34.*h.x);
     float beardL=smoothstep(-.112,-.088,h.y)*(1.-smoothstep(jawEdge-.013,jawEdge+.003,h.y))*smoothstep(.010,.042,h.z)*(.58+.42*(1.-smoothstep(.026,.073,ax)));
     float mouth=(1.-smoothstep(.023,.033,ax))*(1.-smoothstep(.008,.014,abs(h.y+.050)));
@@ -507,34 +507,45 @@ function formFace(p,s,f,hair,hue,preset,facialHair,eyes){
   const x=side*.0308*(1+.10*(w-.079)/.079),y=.01126*(1+.10*(k-1)),z=.05845;
   const eye=ball(p,globe,x,y,z,.01382,.01160,.01349);
   eye.castShadow=false;eye.receiveShadow=false;
-  // Project individual tapered hairs to the orbital ridge. There is
-  // no opaque brow backing, so skin separates the strokes in close-up.
-  const browId=f.join(',')+':'+side;
+  // Project hair centers and both edges to this precise head, rather
+  // than laying a black arc on top. Hair turns from vertical at the
+  // nose to nearly horizontal at each temple, with softer ends.
+  const browId=preset+':'+side;
   let browGeo=browCache.get(browId);
   if(!browGeo){
+   const peak=preset==='Angular'?.0048:preset==='Rounded'?.0036:.0041;
    const brow=(u,v)=>{
-    const t=2*u-1;
-    return [side*(.0345+.0187*t),.034+.0057*(1-t*t)-.0044*t+(v*2-1)*.0035*Math.sin(Math.PI*u)**.56];
+    const t=2*u-1,w=.0017+.0020*Math.sin(Math.PI*u)**.57,delta=side*.00045*Math.sin(2.4*u);
+    return [side*(.017+.0362*u),.033+peak*(1-t*t)-.0034*t+v*w+delta];
    };
    const rnd=(i)=>((Math.sin(i*127.1+side*17.1)*43758.5453)%1+1)%1;
-   const verts=[],indices=[];
-   for(let i=0;i<203;i++){
-    const u=.017+.963*rnd(4*i+1),v=.095+.80*rnd(4*i+2);
-    const [x,y]=brow(u,v),len=(.0017+.0037*rnd(4*i+3))*(1-.61*u);
-    const dx=side*(.0014+.0026*u+.0006*rnd(4*i+4)),width=.00014+.00018*rnd(4*i+5);
-    const index=verts.length/3;
-    for(let n=0;n<=3;n++){
-     const t=n/3,xx=x+dx*t**1.24,yy=y+len*t*(1-.34*u)-.0019*t*t*u;
-     const zz=surfaceZ(xx,yy)+.00046+Math.sin(t*Math.PI)*.00036;
-     const r=width*(1-.91*t);
-     verts.push(xx-r,yy,zz,xx+r,yy,zz);
+   const verts=[],indices=[],colors=[];
+   for(let i=0;i<276;i++){
+    const u=.013+.971*rnd(9*i+1),spread=rnd(9*i+2)+rnd(9*i+3)-1;
+    const thin=.000055+.000076*rnd(9*i+6);
+    const [x,y]=brow(u,spread*.95-.19);
+    const length=(.0024+.0034*rnd(9*i+5))*(1-.47*u);
+    const moveX=side*length*(.23+.77*T.MathUtils.smoothstep(u,.12,.81));
+    const moveY=length*(.83*(1-u)**1.53-.21*u);
+    const dye=.58+.49*rnd(9*i+7),index=verts.length/3;
+    for(let n=0;n<=5;n++){
+     const t=n/5,xx=x+moveX*t**1.21,yy=y+moveY*t-.0012*t*t*(.3+.7*u);
+     const tx=1.21*moveX*Math.max(.03,t)**.21,ty=moveY-.0024*t*(.3+.7*u),span=Math.max(1e-7,Math.hypot(tx,ty));
+     const r=thin*(1-.88*t),dx=-ty*r/span,dy=tx*r/span;
+     for(const d of [-1,1]){
+      const px=xx+d*dx,py=yy+d*dy,zz=surfaceZ(px,py)+.00024+.00042*Math.sin(t*Math.PI);
+      verts.push(px,py,zz);
+      const z=dye*(.84+.19*Math.sin(.2+2.4*t));colors.push(z,z,z);
+     }
      if(n){const j=index+2*n;indices.push(j-2,j-1,j,j,j-1,j+1);}
     }
    }
-   browGeo=new T.BufferGeometry().setAttribute('position',new T.Float32BufferAttribute(verts,3)).setIndex(indices);
+   browGeo=new T.BufferGeometry().setAttribute('position',new T.Float32BufferAttribute(verts,3))
+    .setAttribute('color',new T.Float32BufferAttribute(colors,3)).setIndex(indices);
    browGeo.computeVertexNormals();browCache.set(browId,browGeo);
   }
-  const hairs=mesh(p,browGeo.clone(),H);hairs.castShadow=false;
+  const matteBrow=H.clone();matteBrow.vertexColors=true;matteBrow.roughness=.77;
+  const hairs=mesh(p,browGeo.clone(),matteBrow);hairs.name='surface-fit eyebrows';hairs.castShadow=false;
 
  }
  if(hair==='Shaved')return;
