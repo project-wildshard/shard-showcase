@@ -1,3 +1,4 @@
+import {solvePlantedLeg} from "./gait.mjs";
 import {strict as assert} from 'node:assert';
 import {test} from 'node:test';
 import {solveLeg,strideTarget,soleHeight,standHeight} from './gait.mjs';
@@ -14,5 +15,16 @@ test('soles maintain their target height and swing stays inside anatomical reach
    assert(Math.hypot(ry-y,rz-t.z)<1e-6,'target inside reach');
    if(t.stance)assert.equal(t.y,floor);
   }
+ }
+});
+
+test('lateral planted stance preserves the two independent sole targets',()=>{
+ for(const L of [.938,1.,1.033])for(const x of [-.041,-.032,.025,.040])for(const z of [-.056,.071]){
+  const y=-.775*L,{thigh,shin,roll}=solvePlantedLeg(x,y,z,L);
+  const sy=-.393*L*Math.cos(thigh)-.009*Math.sin(thigh)-.394*L*Math.cos(thigh+shin)-.004*Math.sin(thigh+shin);
+  const sz=-.393*L*Math.sin(thigh)+.009*Math.cos(thigh)-.394*L*Math.sin(thigh+shin)+.004*Math.cos(thigh+shin);
+  assert(Math.abs(-sy*Math.sin(roll)-x)<.000001);
+  assert(Math.abs(sy*Math.cos(roll)-y)<.000001);
+  assert(Math.abs(sz-z)<.000001);
  }
 });

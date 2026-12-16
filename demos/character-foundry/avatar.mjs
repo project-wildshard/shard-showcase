@@ -11,7 +11,7 @@ import {bindLashes} from './lash-groom.mjs';
 import {fitLids} from './eye-motion.mjs';
 import {addFacialStrands} from './facial-groom.mjs';
 import {addBraids} from './braid-groom.mjs';
-import {solveLeg,strideTarget,soleHeight,standHeight} from './gait.mjs';
+import {solveLeg,solvePlantedLeg,strideTarget,soleHeight,standHeight} from './gait.mjs';
 import * as T from 'three';
 import {finish} from './garment-finish.mjs';
 import {faceUv,detailMap,faceMorphs} from './reference-face.mjs';
@@ -1607,13 +1607,15 @@ export function buildAvatar(options,catalog,classes){
  const pose=(phase,walk)=>{
   const a=walk?Math.sin(phase):0;
   const ankleFloor=soleHeight(Boolean(kit.boots));
+  const weight=walk?0:(.026+.0042*Math.sin(phase*.22))*L;
+  pelvis.position.x=weight;
   pelvis.position.y=walk?ankleFloor+(.803+.009*Math.cos(2*phase))*L:standHeight(L,Boolean(kit.boots))-(.010+.0018*Math.sin(phase*.23))*L;
   const breath=walk?0:Math.sin(phase*.28);
   spine.rotation.y=walk?.077*a:.022*Math.sin(phase*.16);
-  spine.rotation.z=walk?.021*Math.cos(phase):.012*breath;
+  spine.rotation.z=walk?.021*Math.cos(phase):.040+.012*breath;
   head.rotation.y=walk?-.029*a:.13*Math.sin(phase*.12);
   head.rotation.x=(walk?.017*Math.cos(2*phase):.032*Math.sin(phase*.17+.8));
-  head.rotation.z=walk?-.015*Math.cos(phase):-.024*Math.sin(phase*.28+.9);
+  head.rotation.z=walk?-.015*Math.cos(phase):-.027-.012*Math.sin(phase*.28+.9);
   head.userData.fitNeck?.();
   head.userData.fitLids?.(phase);
   // Eyes lead the head during a glance, then settle in the same direction.
@@ -1626,16 +1628,20 @@ export function buildAvatar(options,catalog,classes){
   }
 
   legs.forEach((l,i)=>{
+   l.upper.rotation.order='ZXY';
    if(walk){
+    l.upper.rotation.z=0;l.foot.rotation.z=0;
     const target=strideTarget(phase,i,L,ankleFloor);
     const {thigh,shin}=solveLeg(target.y-pelvis.position.y-l.upper.position.y,target.z,L);
     l.upper.rotation.x=thigh;l.lower.rotation.x=shin;l.foot.rotation.x=target.pitch-thigh-shin;
    }else{
     // A small lead foot and relaxed knees keep both soles planted
     // while the torso breathes. The stance uses the same solver as gait.
-    const targetZ=(i?.053:-.046)*L;
-    const {thigh,shin}=solveLeg(ankleFloor-pelvis.position.y-l.upper.position.y,targetZ,L);
-    l.upper.rotation.x=thigh;l.lower.rotation.x=shin;l.foot.rotation.x=-thigh-shin;
+    const targetZ=(i?.056:-.043)*L;
+    const lateral=(i?.018:-.017)*L-weight;
+    const {thigh,shin,roll}=solvePlantedLeg(lateral,ankleFloor-pelvis.position.y-l.upper.position.y,targetZ,L);
+    l.upper.rotation.x=thigh;l.upper.rotation.z=roll;l.lower.rotation.x=shin;
+    l.foot.rotation.x=-thigh-shin;l.foot.rotation.z=-roll;
    }
    if(l.legSkin?.surface.visible)l.legSkin.frame();
   });

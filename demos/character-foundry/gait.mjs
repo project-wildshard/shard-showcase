@@ -23,3 +23,11 @@ export function solveLeg(y,z,L){
  // A rotation about +X moves a downward-directed vector toward -Z.
  return {thigh:alpha-upper,shin:beta-alpha-bend};
 }
+
+// Roll the frontal knee plane about the hip only after solving the
+// sagittal leg. This permits a lateral weight shift without dragging
+// either foot or rolling a planted sole onto its edge.
+export function solvePlantedLeg(x,y,z,L){
+ const roll=Math.atan2(x,-y),vertical=-Math.hypot(x,y);
+ return {...solveLeg(vertical,z,L),roll};
+}
